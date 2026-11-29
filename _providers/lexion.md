@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Centralized intelligent repository for agreements, surfacing contracts, parties, key dates, and metadata. Lexion offers an enterprise integration API to push contract terms and metadata into external '
@@ -99,6 +103,11 @@ common:
   title: ''
   type: FinOps
   url: finops/lexion-finops.yml
+- group: other
+  href: https://artifacts.apis.io/lexion/compliance/lexion-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lexion-compliance.yml
 created: '2026-06-21'
 description: Lexion is an AI-powered contract lifecycle management (CLM) platform that centralizes agreements in an intelligent repository, extracts key terms and dates, and drives no-code intake and approval workflows across legal, sales, procurement, finance, and HR. Founded in 2019 out of the Allen Institute for AI, Lexion was acquired by Docusign in May 2024 for ~$165M and folded into Docusign's Intelligent Agreement Management (IAM) platform and Docusign Navigator. Lexion exposes an enterprise, sales-led integration API but does not publish a self-serve, openly documented public API.
 finops:
@@ -115,24 +124,35 @@ modified: '2026-06-21'
 name: Lexion
 nav: Providers
 network: true
-overview: 'Lexion publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contract Repository, Extraction & Insights, Workflows, and 1 more. Tagged areas include Contract Management, Contract Lifecycle Management, Artificial Intelligence, Legal Tech, and Document Extraction.
+overview: 'Lexion publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Contract Repository, Extraction & Insights, Workflows, and 1 more. Tagged areas include Contract Management, Contract Lifecycle Management, Artificial Intelligence, Legal Tech, and Document Extraction.
 
 
-  Lexion''s developer surface includes documentation, engineering blog, and 7 more developer resources.'
+  Lexion''s developer surface includes documentation, engineering blog, and 8 more developer resources.'
 plans:
 - name: Lexion Plans Pricing
   plan_count: 1
   slug: lexion-plans-pricing
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Lexion Rate Limits
   slug: lexion-rate-limits
 score:
   band: emerging
-  composite: 18.1
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    base: 19.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.4
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
@@ -140,21 +160,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 29.7
+    contract_quality: 33.2
     developer_ergonomics: 11.9
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 18.1
+    operational_transparency: 4.8
+  previous_composite: 18.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

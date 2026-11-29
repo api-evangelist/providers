@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,16 +44,17 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.8
-  scored_at: '2026-11-06'
+  score: 41.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Vlastná databáza európskych subjektov (59M+) naprieč 23 živými trhmi (FR, GB, RO, SK, UA, GR, CZ, BE, NO, IE, FI, CH, PL, AT, CY, LT, LV, EE, SI, ES, IT, NL, HR) nad otvorenými dátami + enrichment (BI
   name: Entyrix API
   slug: entyrix-api
-artifact_total: 13
+artifact_total: 14
 asyncapis:
 - description: ''
   name: Entyrix Com Webhooks
@@ -233,8 +237,36 @@ common:
   title: ''
   type: StatusPage
   url: https://entyrix.com/status
+- group: commercial
+  href: https://artifacts.apis.io/entyrix-com/terms/entyrix-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/entyrix-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/entyrix-com/privacy/entyrix-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/entyrix-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/entyrix-com/eligibility/entyrix-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/entyrix-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/entyrix-com/data-license/entyrix-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/entyrix-com-data-license.yml
 created: '2026-10-30'
 description: Entyrix provides European business data compliance and KYC services via a REST API, offering company identity, ownership, sanctions, credit scoring, insolvency monitoring, NIS2 scope checks, public contract and EU fund data, with quickstart guides, OpenAPI documentation, and data feeds. The platform aggregates registers from 23 markets, delivering up-to-date information for risk assessment and regulatory compliance.
+finops:
+- has_sources: true
+  method: derived
+  name: entyrix-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: entyrix-com-finops
+  template: false
 image: https://entyrix.com/api/v1/public/favicon.svg
 jsonld:
 - class_count: 4
@@ -250,21 +282,21 @@ modified: '2026-10-30'
 name: entyrix-com
 nav: Providers
 network: true
-overview: 'entyrix-com publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Business Data, Compliance, KYC, and European.
+overview: 'entyrix-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Business Data, Compliance, KYC, and European.
 
 
   The entyrix-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  entyrix-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, and 32 more developer resources.'
+  entyrix-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, and 36 more developer resources.'
 plans:
-- name: Entyrix Com Plans Pricing
+- name: entyrix-com Plans Pricing
   plan_count: 5
   slug: entyrix-com-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 9
-  name: Entyrix Com Rate Limits
+  name: entyrix-com Rate Limits
   slug: entyrix-com-rate-limits
 rules:
 - authorship: generated
@@ -280,34 +312,57 @@ rules:
     warn: 1
   slug: entyrix-com-rules
 scopes:
-- name: Entyrix Com Scopes
+- name: entyrix-com Scopes
   scope_count: 3
   slug: entyrix-com-scopes
   summary_line: 3 scopes
 score:
-  band: strong
-  composite: 54.3
+  band: exemplar
+  composite: 67.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.91
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 69.8
+    artifact_dirs: 36
+    catalog_earned: 72.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.0
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 93.6
     contract_governance: 35.6
     contract_quality: 49.4
-    developer_ergonomics: 42.3
-    discoverability: 56.7
-    operational_transparency: 52.6
+    developer_ergonomics: 63.7
+    discoverability: 76.7
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 67.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 66.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -317,32 +372,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/entyrix-com/entyrix-com-2026-11-03T131543.png
 security:
 - kind: authentication
-  name: Entyrix Com Authentication
+  name: entyrix-com Authentication
   slug: entyrix-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Entyrix Com Domain Security
+  name: entyrix-com Domain Security
   slug: entyrix-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Entyrix Com Vulnerability Disclosure
+  name: entyrix-com Vulnerability Disclosure
   slug: entyrix-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Entyrix Com Trust Center
+  name: entyrix-com Trust Center
   slug: entyrix-com-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: GDPR
 skill_count: 1
 skills:
 - name: example-skill

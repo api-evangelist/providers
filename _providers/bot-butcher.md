@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -167,6 +171,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/bot-butcher/privacy/bot-butcher-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bot-butcher-privacy-policy.yml
 created: '2025-01-07'
 description: Bot Butcher is an AI-powered spam detection API that uses a fine-tuned large language model to classify contact form submissions as spam or legitimate messages. The service analyzes messages within the context of what each website is about, providing context-aware classification with 99% reported accuracy against the provider's own human-graded benchmark. It supports multi-tenant architectures and is designed for enterprise scalability across vertical SaaS and website builder platforms. The API has two operations — classify a message, retrieve a message by id — authenticated with a per-form x-api-key header, and is sold on a single usage-based plan whose first ten requests each month are free. Bot Butcher is operated by Hillside Lab Inc, a Delaware corporation based in Pasadena, California.
 finops:
@@ -189,12 +198,12 @@ overview: 'Bot Butcher publishes 1 API contract indexed on the [APIs.io](https:/
   The Bot Butcher catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bot Butcher''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, authentication, and 17 more developer resources.'
+  Bot Butcher''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, authentication, and 18 more developer resources.'
 plans:
 - name: Bot Butcher Plans Pricing
   plan_count: 1
   slug: bot-butcher-plans-pricing
-random_paper: 15
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Bot Butcher Rate Limits
@@ -214,9 +223,26 @@ rules:
   slug: bot-butcher-rules
 score:
   band: thin
-  composite: 37.4
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.35
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -224,9 +250,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 15.0
+    contract_quality: 16.9
     developer_ergonomics: 47.0
     discoverability: 66.1
     operational_transparency: 0.0
@@ -237,7 +263,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.4
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -253,9 +279,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

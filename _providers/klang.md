@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The OpenID Connect and OAuth 2.0 provider behind SEED player accounts. Klang publishes no documentation for it; this entry is recorded from the public discovery documents at seed.game and login.seed.g
@@ -121,6 +125,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/klang-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/klang/terms/klang-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/klang-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/klang/privacy/klang-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/klang-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/klang/eligibility/klang-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/klang-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/klang/ai-preferences/klang-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/klang-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/klang/data-license/klang-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/klang-data-license.yml
 created: '2026-07-17'
 description: 'Klang Games is an entertainment and game development studio headquartered in Berlin, founded in 2013 by three Icelandic co-founders — Mundi Vondi (CEO), Oddur Snær Magnússon (CTO) and Ívar Emilsson (CCO) — several of whom came out of CCP and EVE Online. Its flagship product is SEED, a persistent large-scale MMO society simulator built on Google Cloud, backed by investors including Animoca Brands, Supercell, LEGO Ventures, Anthos Capital, Kingway Capital and Northzone. Klang publishes no developer platform: there is no API documentation, no SDKs and no partner program. The only publicly discoverable machine interface is the OpenID Connect provider behind SEED player accounts, captured in this repo from its discovery documents.'
 image: https://images.ctfassets.net/a9xx8dr17bmr/5223oQiDQ5KEJejerjCXXU/52485195787ac411bfc206caab898ea5/Huge-new-MMO-is-Sims-4-Stardew-Valley-and-Star-Citizen-all-in-one-1536x864.jpeg
@@ -132,18 +161,29 @@ network: true
 overview: 'Klang Games is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Gaming, Game Development, and MMO.
 
 
-  Klang Games'' developer surface includes engineering blog, support, signup flow, authentication, and 13 more developer resources.'
-random_paper: 21
+  Klang Games'' developer surface includes engineering blog, support, signup flow, authentication, and 18 more developer resources.'
+random_paper: 5
 scopes:
-- name: Klang Scopes
+- name: Klang Games Scopes
   scope_count: 5
   slug: klang-scopes
   summary_line: 5 scopes · authorizationCode/deviceCode
 score:
   band: emerging
-  composite: 23.8
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 22.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.65
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -151,12 +191,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -165,7 +205,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 23.8
+  previous_composite: 24.6
   provenance:
     conformance: derived
   regulatory:
@@ -173,9 +213,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -184,11 +224,11 @@ score:
 screenshot: https://apis.io/screenshots/klang/klang-2026-07-25T223927.png
 security:
 - kind: authentication
-  name: Klang Authentication
+  name: Klang Games Authentication
   slug: klang-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Klang Domain Security
+  name: Klang Games Domain Security
   slug: klang-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: klang

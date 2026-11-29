@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Virsec Security Platform Centralized Management Server (CMS) exposes a RESTful API for procuring information from CMS. From VSP 3.0.0 and above, the available APIs are listed by category in the CM
@@ -134,6 +138,11 @@ common:
   title: ''
   type: Conformance
   url: conformance/virsec-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/virsec/privacy/virsec-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/virsec-privacy-policy.yml
 created: '2026-08-05'
 description: 'Virsec Systems is a San Jose, California cybersecurity company that builds the Virsec Security Platform (VSP), a deny-by-default, allow-on-trust zero trust runtime defense for cloud and legacy server workloads. VSP combines host protection, memory exploit protection and web protection with a Centralized Management Server (CMS) and distributed Probes, stopping ransomware, remote code execution, living-off-the-land and zero-day attacks at runtime without patching. The platform is customer-deployed (on-prem VM, EC2/Azure/GCP, Kubernetes/Helm or SaaS CMS) and exposes a customer-facing REST surface: a CMS API reference served from the CMS console under Help > API Documentation, the Centralized Probe Management (CPM) API under /rms for probe install, upgrade, migration, log/stat/data collection and vsp-cli execution, and configurable outbound webhooks that push detected incidents into existing SIEM, ITSM and ticketing systems (QRadar, Splunk, Syslog, Zendesk).'
 image: https://virsec.com/__l5e/assets-v1/f87abfa8-cf1d-4877-98d4-aecff7f5f2c3/virsec-logo.png
@@ -148,13 +157,24 @@ overview: 'Virsec is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Virsec catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Virsec''s developer surface includes documentation, API reference, getting-started guide, support, authentication, changelog, CLI, and 11 more developer resources.'
-random_paper: 4
+  Virsec''s developer surface includes documentation, API reference, getting-started guide, support, authentication, changelog, CLI, and 12 more developer resources.'
+random_paper: 2
 score:
   band: thin
-  composite: 32.4
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 31.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.68
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -162,13 +182,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 35.7
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 32.4
+    operational_transparency: 21.4
+  previous_composite: 31.7
   provenance:
     conformance: first-party
   regulatory:
@@ -176,9 +196,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

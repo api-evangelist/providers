@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-11-28'
 api_count: 15
 apis:
 - baseURL: https://support.zendesk.com
@@ -118,7 +122,7 @@ apis:
   description: The Graph QL API from atVenu — 1 operation(s) for graph ql.
   name: atVenu Graph QL API
   slug: atvenu-graph-ql-api
-artifact_total: 25
+artifact_total: 33
 common:
 - group: design
   href: https://artifacts.apis.io/atvenu/rules/atvenu-rules.yml
@@ -202,6 +206,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://www.atvenu.com/sign-up
+- group: commercial
+  href: https://artifacts.apis.io/atvenu/terms/atvenu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atvenu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atvenu/privacy/atvenu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atvenu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/atvenu/eligibility/atvenu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atvenu-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/atvenu/ai-preferences/atvenu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/atvenu-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/atvenu/data-license/atvenu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/atvenu-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -219,18 +248,42 @@ created: '2026-09-26'
 description: atVenu provides an all‑in‑one payment and commerce platform for live events, enabling venues, festivals, artists, and pop‑up experiences to sell merchandise, food, beverage, tickets and services through a unified POS system. The solution supports mobile ordering, promotions, inventory management, and integrates with existing ticketing and CRM tools, aiming to streamline revenue streams for transient event operators.
 image: https://cdn.prod.website-files.com/6971425127cb32a80d3a8915/6a3016250738cb3116eb4571_f05b49821ad326db4fbd8407918dec35_OpenGraph.png
 json_schemas:
+- name: GetApiIncidentsResponse
+  property_count: 8
+  slug: atvenu-get-api-incidents-response
 - name: GetApiServicesZisRegistryIntegrationBundlesUuidResponse
   property_count: 7
   slug: atvenu-get-api-services-zis-registry-integration-bundles-uuid-response
 - name: GetApiSunshineObjectsRecordsResourceidRelationshipsRelations
   property_count: 6
   slug: atvenu-get-api-sunshine-objects-records-resourceid-relationships-relations
+- name: GetApiV2HelpCenterSectionsSectionidArticlesJsonResponse
+  property_count: 1
+  slug: atvenu-get-api-v2-help-center-sections-sectionid-articles-json-response
 - name: GetApiV2IncrementalItemsJsonResponse
   property_count: 8
   slug: atvenu-get-api-v2-incremental-items-json-response
+- name: GetApiV2Tickets3JsonResponse
+  property_count: 1
+  slug: atvenu-get-api-v2-tickets3-json-response
 - name: GetApiV2UserProfilesEventsResponse
   property_count: 2
   slug: atvenu-get-api-v2-user-profiles-events-response
+- name: GetApiV2UsersUseridResponse
+  property_count: 1
+  slug: atvenu-get-api-v2-users-userid-response
+- name: GetApiV2V2IdResponse
+  property_count: 1
+  slug: atvenu-get-api-v2-v2-id-response
+- name: PostApiV2UsersCreateManyJsonRequest
+  property_count: 1
+  slug: atvenu-post-api-v2-users-create-many-json-request
+- name: PostApiV2UsersUseridEventsRequest
+  property_count: 2
+  slug: atvenu-post-api-v2-users-userid-events-request
+- name: PostApiV2UsersUseridEventsResponse
+  property_count: 1
+  slug: atvenu-post-api-v2-users-userid-events-response
 - name: PutApiV2UserProfilesRequest
   property_count: 7
   slug: atvenu-put-api-v2-user-profiles-request
@@ -253,8 +306,8 @@ overview: 'atVenu is listed with 15 APIs on the [APIs.io](https://apis.io/) netw
   The atVenu catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  atVenu''s developer surface includes authentication, documentation, engineering blog, support, getting-started guide, and 13 more developer resources.'
-random_paper: 11
+  atVenu''s developer surface includes authentication, documentation, engineering blog, support, getting-started guide, and 18 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -269,24 +322,41 @@ rules:
     warn: 1
   slug: atvenu-rules
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.5
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 35.6
-    contract_quality: 25.8
-    developer_ergonomics: 31.0
-    discoverability: 71.4
-    operational_transparency: 2.6
-  previous_composite: 30.6
+    contract_quality: 29.4
+    developer_ergonomics: 40.5
+    discoverability: 78.6
+    operational_transparency: 4.8
+  previous_composite: 33.5
   provenance:
     conformance: first-party
     contracts:
@@ -300,9 +370,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -310,11 +380,11 @@ score:
 screenshot: https://apis.io/screenshots/atvenu/atvenu-2026-10-11T100804.png
 security:
 - kind: authentication
-  name: Atvenu Authentication
+  name: atVenu Authentication
   slug: atvenu-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Atvenu Domain Security
+  name: atVenu Domain Security
   slug: atvenu-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: atvenu

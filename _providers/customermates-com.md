@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.6
-  scored_at: '2026-11-06'
+  score: 71.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 81
+- acting_count: 80
   human_in_the_loop: 2
-  name: Customermates Com Agentic Access
+  name: Customermates Agentic Access
   operation_count: 122
   slug: customermates-com-agentic-access
-  summary_line: 122 operations · 81 acting · 2 human-in-the-loop
+  summary_line: 122 operations · 80 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://customermates.com/api
@@ -122,12 +126,17 @@ apis:
   description: The widgets API from Customermates — 5 operation(s) for widgets.
   name: Customermates Widgets API
   slug: customermates-com-widgets-api
-artifact_total: 27
+artifact_total: 29
 asyncapis:
 - description: ''
   name: Customermates Com Webhooks
   slug: customermates-com-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/customermates-com/mcp/customermates-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/customermates-com-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/customermates-com/capabilities/customermates-com-capability-edges.yml
   title: ''
@@ -263,6 +272,31 @@ common:
   title: ''
   type: Support
   url: https://customermates.com/en/contact
+- group: commercial
+  href: https://artifacts.apis.io/customermates-com/terms/customermates-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/customermates-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/customermates-com/privacy/customermates-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/customermates-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/customermates-com/eligibility/customermates-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/customermates-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/customermates-com/ai-preferences/customermates-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/customermates-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/customermates-com/data-license/customermates-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/customermates-com-data-license.yml
 created: '2026-10-28'
 description: Customermates is an open‑source, AI‑native CRM designed for small client‑facing teams. It offers configurable records, integrated email, LinkedIn and WhatsApp communication, AI‑driven next‑step suggestions, a native MCP endpoint for AI clients, and a self‑hosted deployment model. The platform provides a developer‑friendly API for automation and integration, enabling teams to manage contacts and interactions efficiently.
 image: https://customermates.com/og/image.png
@@ -273,6 +307,12 @@ json_schemas:
 - name: GetMessagingThreadResultSchema
   property_count: 5
   slug: customermates-com-get-messaging-thread-result-schema
+- name: MemberDtoSchema
+  property_count: 10
+  slug: customermates-com-member-dto-schema
+- name: RecordAddress
+  property_count: 9
+  slug: customermates-com-record-address
 - name: RecordSourceOutput
   property_count: 7
   slug: customermates-com-record-source-output
@@ -295,14 +335,14 @@ modified: '2026-10-28'
 name: Customermates
 nav: Providers
 network: true
-overview: 'Customermates publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Data Views API, Files API, and 12 more. Tagged areas include Company, CRM, Open Source, Artificial Intelligence, and Software-as-a-Service.
+overview: 'Customermates publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Addresses API, Data Views API, Files API, and 12 more. Tagged areas include Company, CRM, Open Source, Artificial Intelligence, and Software-as-a-Service.
 
 
   The Customermates catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Customermates'' developer surface includes getting-started guide, API reference, authentication, documentation, engineering blog, pricing, support, and 22 more developer resources.'
-random_paper: 8
+  Customermates'' developer surface includes getting-started guide, API reference, authentication, documentation, engineering blog, pricing, support, and 28 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -318,29 +358,46 @@ rules:
   slug: customermates-com-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 49.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.59
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 68.2
-    developer_ergonomics: 36.9
-    discoverability: 73.2
-    operational_transparency: 7.9
+    contract_quality: 70.0
+    developer_ergonomics: 54.8
+    discoverability: 75.0
+    operational_transparency: 7.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.6
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -349,27 +406,27 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 15
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/customermates-com/customermates-com-2026-11-03T125926.png
 security:
 - kind: authentication
-  name: Customermates Com Authentication
+  name: Customermates Authentication
   slug: customermates-com-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Customermates Com Domain Security
+  name: Customermates Domain Security
   slug: customermates-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: customermates-com

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
-  name: Ditto Live Agentic Access
+  name: Ditto Agentic Access
   operation_count: 32
   slug: ditto-live-agentic-access
   summary_line: 32 operations · 21 acting
@@ -189,27 +193,27 @@ created: '2026-06-12'
 description: Ditto is a peer-to-peer data sync platform for mobile and edge devices that enables real-time synchronization without requiring a central server, using Bluetooth, WiFi Direct, and LAN transports. The platform ships an embeddable SDK for iOS, Android, Flutter, React Native, JavaScript, .NET/C#, C++, Rust, Go, Java, and Kotlin, and backs it with an optional cloud tier (the "Big Peer") that bridges device meshes to the internet. Developers query and mutate data through DQL (Ditto Query Language) on-device, or via a cloud HTTP API (v5) against per-app endpoints. Ditto targets mission-critical mobile and edge workloads — retail, manufacturing, aviation, healthcare — where connectivity is intermittent or absent.
 examples:
 - key_count: 2
-  name: Ditto Live Store Execute Request Example
+  name: Ditto Store Execute Request Example
   slug: ditto-live-store-execute-request-example
 - key_count: 5
-  name: Ditto Live Store Execute Response Example
+  name: Ditto Store Execute Response Example
   slug: ditto-live-store-execute-response-example
 - key_count: 6
-  name: Ditto Live Store Find Request Example
+  name: Ditto Store Find Request Example
   slug: ditto-live-store-find-request-example
 - key_count: 2
-  name: Ditto Live Store Find Response Example
+  name: Ditto Store Find Response Example
   slug: ditto-live-store-find-response-example
 - key_count: 1
-  name: Ditto Live Store Write Request Example
+  name: Ditto Store Write Request Example
   slug: ditto-live-store-write-request-example
 - key_count: 1
-  name: Ditto Live Store Write Response Example
+  name: Ditto Store Write Response Example
   slug: ditto-live-store-write-response-example
 finops:
 - has_sources: true
   method: generated
-  name: Ditto Live Finops
+  name: Ditto Finops
   primary_unit: ''
   service_category: Database / Sync
   slug: ditto-live-finops
@@ -263,7 +267,7 @@ modified: '2026-06-12'
 name: Ditto
 nav: Providers
 network: true
-overview: 'Ditto publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Apps API, BigPeerReplication API, and 4 more. Tagged areas include Developer Tools, Database, Synchronization, Peer-to-Peer, and Edge Computing.
+overview: 'Ditto publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including API Keys API, Apps API, BigPeerReplication API, and 4 more. Tagged areas include Developer Tools, Database, Synchronization, Peer-to-Peer, and Edge Computing.
 
 
   The Ditto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -271,13 +275,13 @@ overview: 'Ditto publishes 7 API contracts indexed on the [APIs.io](https://apis
 
   Ditto''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, developer portal, and 12 more developer resources.'
 plans:
-- name: Ditto Live Plans Pricing
+- name: Ditto Plans Pricing
   plan_count: 3
   slug: ditto-live-plans-pricing
-random_paper: 17
+random_paper: 11
 rate_limits:
 - limit_count: 3
-  name: Ditto Live Rate Limits
+  name: Ditto Rate Limits
   slug: ditto-live-rate-limits
 rules:
 - authorship: generated
@@ -293,7 +297,24 @@ rules:
   slug: ditto-live-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.1
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 36.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.51
   coverage:
     artifact_dirs: 20
     catalog_earned: 49.3
@@ -303,13 +324,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 9.8
-    contract_quality: 51.7
+    contract_quality: 57.1
     developer_ergonomics: 34.5
     discoverability: 60.0
-    operational_transparency: 26.3
-  previous_composite: 37.1
+    operational_transparency: 26.2
+  previous_composite: 36.5
   provenance:
     agentic_access: derived
     contracts:
@@ -323,9 +344,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -333,15 +354,15 @@ score:
 screenshot: https://apis.io/screenshots/ditto-live/ditto-live-2026-06-20T180058.png
 security:
 - kind: authentication
-  name: Ditto Live Authentication
+  name: Ditto Authentication
   slug: ditto-live-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ditto Live Domain Security
+  name: Ditto Domain Security
   slug: ditto-live-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Ditto Live Trust Center
+  name: Ditto Trust Center
   slug: ditto-live-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR
 slug: ditto-live

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -106,6 +110,11 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@86Repairs
+- group: other
+  href: https://artifacts.apis.io/86repairs/privacy/86repairs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/86repairs-privacy-policy.yml
 coverage:
   checked: '2026-09-05'
   detail: 86 Repairs ships its repair-management product only as an end-user web portal and mobile apps — no developer subdomain resolves (docs., developer., developers.86repairs.com all fail DNS), the sitemap lists no API, developer or integrations page, and the private portal backend at eightysix-api.86repairs.com returns a real JSON 404 for /openapi.json, /swagger.json, /graphql and every .well-known path while serving only /health.
@@ -138,21 +147,32 @@ network: true
 overview: '86 Repairs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Restaurant, Food Service, Facilities Management, Maintenance, and Field Service Management.
 
 
-  86 Repairs'' developer surface includes engineering blog, support, YouTube channel, and 12 more developer resources.'
+  86 Repairs'' developer surface includes engineering blog, support, YouTube channel, and 13 more developer resources.'
 plans:
-- name: 86Repairs Plans Pricing
+- name: 86 Repairs Plans Pricing
   plan_count: 0
   slug: 86repairs-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: 86Repairs Rate Limits
+  name: 86 Repairs Rate Limits
   slug: 86repairs-rate-limits
 score:
   band: emerging
-  composite: 11.6
+  composite: 11.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.53
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -160,21 +180,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 11.6
+  previous_composite: 11.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -183,7 +204,7 @@ score:
 screenshot: https://apis.io/screenshots/86repairs/86repairs-2026-10-11T092308.png
 security:
 - kind: domain-security
-  name: 86Repairs Domain Security
+  name: 86 Repairs Domain Security
   slug: 86repairs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: 86repairs
@@ -197,6 +218,5 @@ tags:
 - Asset Management
 - Hospitality
 - Vendor Management
-- No Developer Program
 website: https://www.86repairs.com/
 ---

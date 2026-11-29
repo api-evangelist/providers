@@ -12,54 +12,60 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 43.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 25
   human_in_the_loop: 0
   name: Litmus Agentic Access
-  operation_count: 21
+  operation_count: 57
   slug: litmus-agentic-access
-  summary_line: 21 operations · 5 acting
+  summary_line: 57 operations · 25 acting
 api_count: 4
 apis:
-- baseURL: https://instant-api.litmus.com/v1
-  baseurl_source: declared
+- baseURL: https://analytics-api.litmus.com/api/v1
+  baseurl_source: contract
   description: Campaign engagement metrics and breakdowns
   name: Litmus Analytics API
   slug: litmus-analytics-api
-- baseURL: https://instant-api.litmus.com/v1
-  baseurl_source: declared
+- baseURL: https://analytics-api.litmus.com/api/v1
+  baseurl_source: contract
   description: Email campaign tracking and management
   name: Litmus Campaigns API
   slug: litmus-campaigns-api
 - baseURL: https://instant-api.litmus.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Available email client configurations
   name: Litmus Clients API
   slug: litmus-clients-api
@@ -68,18 +74,18 @@ apis:
   description: Email preview generation and management
   name: Litmus Previews API
   slug: litmus-previews-api
-- baseURL: https://instant-api.litmus.com/v1
-  baseurl_source: declared
+- baseURL: https://previews-api.litmus.com/api/v1
+  baseurl_source: contract
   description: Test result retrieval
   name: Litmus Results API
   slug: litmus-results-api
-- baseURL: https://instant-api.litmus.com/v1
-  baseurl_source: declared
+- baseURL: https://previews-api.litmus.com/api/v1
+  baseurl_source: contract
   description: Email test creation and management
   name: Litmus Tests API
   slug: litmus-tests-api
-- baseURL: https://instant-api.litmus.com/v1
-  baseurl_source: declared
+- baseURL: https://analytics-api.litmus.com
+  baseurl_source: contract
   description: The FtpSites API from Litmus — 1 operation(s) for ftpsites.
   name: Litmus Ftp Sites API
   slug: litmus-ftpsites-api
@@ -218,7 +224,7 @@ modified: '2026-05-19'
 name: Litmus
 nav: Providers
 network: true
-overview: 'Litmus publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Campaigns API, Clients API, and 4 more. Tagged areas include Developer Tools, Email Testing, Marketing Tools, Quality Assurance, and Email.
+overview: 'Litmus publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Analytics API, Campaigns API, Clients API, and 4 more. Tagged areas include Developer Tools, Email Testing, Marketing Tools, Quality Assurance, and Email.
 
 
   The Litmus catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -229,7 +235,7 @@ plans:
 - name: Litmus Plans Pricing
   plan_count: 7
   slug: litmus-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 4
   name: Litmus Rate Limits
@@ -248,7 +254,24 @@ rules:
   slug: litmus-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.47
   coverage:
     artifact_dirs: 18
     catalog_earned: 55.3
@@ -256,15 +279,21 @@ score:
     catalog_gap: 59.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 58.6
+    contract_quality: 65.8
     developer_ergonomics: 40.5
     discoverability: 62.5
-    operational_transparency: 10.5
-  previous_composite: 34.8
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.5
   provenance:
     agentic_access: derived
     contracts:
@@ -277,9 +306,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

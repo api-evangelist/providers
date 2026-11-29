@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The AutoRest Core package (@autorest/core) is the central engine that orchestrates code generation from OpenAPI specifications. It handles input processing, configuration resolution, pipeline manageme
@@ -60,6 +64,16 @@ apis:
   slug: autorest-go
 artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/autorest/hosts/autorest-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/autorest-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/autorest/vendors/autorest-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/autorest-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/autorest/plans/autorest-plans-pricing.yml
   title: ''
@@ -120,19 +134,9 @@ common:
   type: Community
   url: https://github.com/Azure/autorest/discussions
 - group: commercial
-  title: MIT License
+  title: First-party npm packages and language generators
   type: License
   url: https://github.com/Azure/autorest/blob/main/LICENSE
-- group: build
-  href: https://artifacts.apis.io/autorest/packages/autorest-packages.yml
-  title: ''
-  type: Packages
-  url: packages/autorest-packages.yml
-- group: build
-  href: https://artifacts.apis.io/autorest/packages/autorest-packages.yml
-  title: First-party npm packages and language generators
-  type: SDKs
-  url: packages/autorest-packages.yml
 - group: build
   href: https://artifacts.apis.io/autorest/cli/autorest-cli.yml
   title: ''
@@ -171,11 +175,21 @@ common:
   title: ''
   type: Conformance
   url: conformance/autorest-conformance.yml
-- group: agent
-  href: https://artifacts.apis.io/autorest/llms/autorest-llms.txt
+- group: operate
+  href: https://artifacts.apis.io/autorest/deprecation/autorest-deprecation-policy.yml
   title: ''
-  type: LLMsTxt
-  url: llms/autorest-llms.txt
+  type: DeprecationSchedule
+  url: deprecation/autorest-deprecation-policy.yml
+coverage:
+  checked: '2026-11-12'
+  detail: AutoRest is a locally installed, now-retired Microsoft code generator served entirely from github.com/Azure/autorest, with no hosted API, baseURL or contract of its own to probe.
+  evidence:
+  - status: 200
+    url: https://github.com/Azure/autorest
+  - status: 200
+    url: https://github.com/Azure/autorest/blob/main/docs/readme.md
+  reason: no-developer-program
+  state: none
 created: '2026-03-25'
 description: 'AutoRest is an open source tool from Microsoft (MIT License) that generates client libraries for accessing RESTful APIs from OpenAPI specifications. It powers generation of Azure SDKs across C#, Python, Java, TypeScript, Go, PowerShell, and Swift with an extensible plugin architecture. Note: AutoRest is deprecated as of 2026 with retirement on July 1, 2026. The recommended successor is TypeSpec, a modern API description language and code generation platform from Microsoft.'
 features:
@@ -192,7 +206,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Autorest Finops
+  name: AutoRest Finops
   primary_unit: request
   service_category: API
   slug: autorest-finops
@@ -215,19 +229,35 @@ overview: 'AutoRest is listed with 6 APIs on the [APIs.io](https://apis.io/) net
 
   AutoRest''s developer surface includes documentation, getting-started guide, release notes, API reference, support, CLI, changelog, and 19 more developer resources.'
 plans:
-- name: Autorest Plans Pricing
+- name: AutoRest Plans Pricing
   plan_count: 3
   slug: autorest-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 5
-  name: Autorest Rate Limits
+  name: AutoRest Rate Limits
   slug: autorest-rate-limits
 score:
   band: thin
-  composite: 34.7
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 7.21
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 27.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.39
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 46.0
     catalog_earned_first_party: 5.0
     catalog_gap: 69.0
@@ -235,16 +265,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 33.3
     contract_quality: 0.0
     developer_ergonomics: 47.6
-    discoverability: 62.5
-    operational_transparency: 44.7
+    discoverability: 69.6
+    operational_transparency: 47.6
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 34.7
+  previous_composite: 35.4
   provenance:
     conformance: first-party
   regulatory:
@@ -253,8 +283,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -263,7 +293,7 @@ score:
 screenshot: https://apis.io/screenshots/autorest/autorest-2026-06-20T172707.png
 security:
 - kind: vulnerability-disclosure
-  name: Autorest Vulnerability Disclosure
+  name: AutoRest Vulnerability Disclosure
   slug: autorest-vulnerability-disclosure
   summary_line: contact published
 slug: autorest

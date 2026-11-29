@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 0
-  name: Nar Agentic Access
+  name: National Association of REALTORS Agentic Access
   operation_count: 88
   slug: nar-agentic-access
   summary_line: 88 operations · 59 acting
@@ -298,6 +302,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.nar.realtor/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/nar/terms/nar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nar/privacy/nar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nar-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nar/eligibility/nar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nar-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nar/ai-preferences/nar-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nar-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nar/data-license/nar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nar-data-license.yml
 created: '2026-07-26'
 description: 'The National Association of REALTORS (NAR) is the largest trade association in the United States, representing roughly one million members across residential and commercial real estate. NAR is the industry body that sits above the roughly 500 local Multiple Listing Services, and it is the reason the US residential market has a machine-readable contract at all: MLS Policy Statement 7.90 requires MLS organizations owned and operated by associations of REALTORS to implement the RESO Data Dictionary and the RESO Web API and to stay current within one year of each ratification, with compliance demonstrated through the RESO Certification Process. NAR mandates that standard rather than operating it - RESO is a separate organization, and the listing data behind every certified endpoint is licensed through MLS membership, an IDX or VOW agreement, a broker relationship, or a reseller. NAR itself holds no RESO certification and publishes no self-serve developer portal. Its own API surface
   is REALTORS M1, the members-first engagement system that replaces NRDS: the M1 Gateway External API is a live, HTTP-Basic-authenticated REST API over member, office, association and data-extract records, whose Swagger 2.0 definition and Postman collection NAR publishes openly on GitHub for external association management system vendors and NAR partners, but whose credentials NAR issues only under a partner relationship.'
@@ -307,17 +336,17 @@ modified: '2026-07-26'
 name: National Association of REALTORS
 nav: Providers
 network: true
-overview: 'National Association of REALTORS publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Association API, Data Extract Request API, Data Extract Schedule API, and 21 more. Tagged areas include Real Estate, United States, Industry Body, MLS, and RESO.
+overview: 'National Association of REALTORS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Association API, Data Extract Request API, Data Extract Schedule API, and 21 more. Tagged areas include Real Estate, United States, Industry Body, MLS, and RESO.
 
 
   The National Association of REALTORS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  National Association of REALTORS''s developer surface includes authentication, engineering blog, documentation, support, and 23 more developer resources.'
+  National Association of REALTORS''s developer surface includes authentication, engineering blog, documentation, support, and 28 more developer resources.'
 random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Nar Rate Limits
+  name: National Association of REALTORS Rate Limits
   slug: nar-rate-limits
 rules:
 - authorship: generated
@@ -334,9 +363,26 @@ rules:
   slug: nar-rules
 score:
   band: thin
-  composite: 33.7
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.94
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -344,12 +390,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 39.5
+    contract_quality: 43.0
     developer_ergonomics: 34.6
-    discoverability: 67.0
-    operational_transparency: 23.7
+    discoverability: 67.9
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -357,7 +403,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.7
+  previous_composite: 35.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -373,9 +419,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -383,11 +429,11 @@ score:
 screenshot: https://apis.io/screenshots/nar/nar-2026-08-07T184628.png
 security:
 - kind: authentication
-  name: Nar Authentication
+  name: National Association of REALTORS Authentication
   slug: nar-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Nar Domain Security
+  name: National Association of REALTORS Domain Security
   slug: nar-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 6

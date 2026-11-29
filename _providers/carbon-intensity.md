@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Carbon Intensity Agentic Access
+  name: Carbon Intensity API Agentic Access
   operation_count: 27
   slug: carbon-intensity-agentic-access
   summary_line: 27 operations
@@ -52,21 +56,25 @@ api_count: 1
 apis:
 - baseURL: https://api.carbonintensity.org.uk
   baseurl_source: declared
+  conformant_ops: 1
   description: Carbon intensity factors by fuel type
   name: Carbon Intensity API Factors API
   slug: carbon-intensity-factors-api
 - baseURL: https://api.carbonintensity.org.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: Electricity generation mix data (beta)
   name: Carbon Intensity API Generation Mix API
   slug: carbon-intensity-generation-mix-api
 - baseURL: https://api.carbonintensity.org.uk
   baseurl_source: declared
+  conformant_ops: 2
   description: National carbon intensity data for Great Britain
   name: Carbon Intensity API National Intensity API
   slug: carbon-intensity-national-intensity-api
 - baseURL: https://api.carbonintensity.org.uk
   baseurl_source: declared
+  conformant_ops: 5
   description: Regional carbon intensity and generation mix data (beta)
   name: Carbon Intensity API Regional API
   slug: carbon-intensity-regional-api
@@ -150,6 +158,21 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/national-energy-system-operator
+- group: commercial
+  href: https://artifacts.apis.io/carbon-intensity/terms/carbon-intensity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carbon-intensity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/carbon-intensity/eligibility/carbon-intensity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/carbon-intensity-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/carbon-intensity/data-license/carbon-intensity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/carbon-intensity-data-license.yml
 created: '2026-06-13'
 description: The Carbon Intensity API is the official carbon intensity forecasting service for Great Britain, developed by the National Energy System Operator (NESO) in partnership with EDF, the University of Oxford, and WWF. It provides real-time, forecast, and historical carbon intensity data alongside generation mix information for GB electricity, with 96+ hour forecasts and 30-minute temporal resolution across 14 regional DNO boundaries. The API is publicly accessible with no authentication required and is licensed under CC BY 4.0.
 examples:
@@ -171,7 +194,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Carbon Intensity Finops
+  name: Carbon Intensity API Finops
   primary_unit: request
   service_category: API
   slug: carbon-intensity-finops
@@ -200,21 +223,21 @@ modified: '2026-06-13'
 name: Carbon Intensity API
 nav: Providers
 network: true
-overview: 'Carbon Intensity API publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Factors API, Generation Mix API, National Intensity API, and 2 more. Tagged areas include Carbon Intensity, Environment, Energy, Electricity, and Climate.
+overview: 'Carbon Intensity API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Factors API, Generation Mix API, National Intensity API, and 2 more. Tagged areas include Carbon Intensity, Environment, Energy, Electricity, and Climate.
 
 
   The Carbon Intensity API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Carbon Intensity API''s developer surface includes documentation and 12 more developer resources.'
+  Carbon Intensity API''s developer surface includes documentation and 15 more developer resources.'
 plans:
-- name: Carbon Intensity Plans
+- name: Carbon Intensity API Plans
   plan_count: 1
   slug: carbon-intensity-plans
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 3
-  name: Carbon Intensity Rate Limits
+  name: Carbon Intensity API Rate Limits
   slug: carbon-intensity-rate-limits
 rules:
 - authorship: generated
@@ -230,9 +253,20 @@ rules:
   slug: carbon-intensity-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 13.2
+      score: 7.4
+      weight: 0.15
+    base: 33.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.99
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 66.8
     catalog_earned_first_party: 0.0
     catalog_gap: 48.3
@@ -240,18 +274,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 21.3
     contract_governance: 23.5
-    contract_quality: 60.1
+    contract_quality: 66.9
     developer_ergonomics: 9.5
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 30.7
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
     contracts:
@@ -264,9 +298,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -275,7 +309,7 @@ score:
 screenshot: https://apis.io/screenshots/carbon-intensity/carbon-intensity-2026-06-20T173949.png
 security:
 - kind: domain-security
-  name: Carbon Intensity Domain Security
+  name: Carbon Intensity API Domain Security
   slug: carbon-intensity-domain-security
   summary_line: TLSv1.3
 slug: carbon-intensity

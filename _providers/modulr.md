@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.7
-  scored_at: '2026-11-06'
+  score: 53.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 138
-  human_in_the_loop: 4
+  human_in_the_loop: 3
   name: Modulr Agentic Access
   operation_count: 212
   slug: modulr-agentic-access
-  summary_line: 212 operations · 138 acting · 4 human-in-the-loop
+  summary_line: 212 operations · 138 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.modulrfinance.com
@@ -374,6 +378,11 @@ common:
   title: ''
   type: DataModel
   url: data-model/modulr-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/modulr/privacy/modulr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modulr-privacy-policy.yml
 created: '2026-07-24'
 description: 'Modulr is a United Kingdom-based embedded payments and Banking-as-a-Service platform that lets businesses and software platforms open programmable eMoney accounts and move money automatically via a single API. As a licensed e-money institution and direct participant in the UK Faster Payments and Bacs schemes (with SEPA reach in the EU through its Dutch entity), Modulr provides the underlying accounts, payment rails, card issuing, and Open Banking connectivity that fintechs, payroll providers, lenders, marketplaces, and travel and accounting platforms embed into their own products. Its REST API covers account creation, inbound and outbound payments (including bulk, batch, future-dated and SWIFT international), virtual and physical card issuing, Bacs Direct Debit collection, KYC/KYB customer onboarding, Confirmation of Payee and Verification of Payee, Payment Initiation Services and Variable Recurring Payments under Open Banking, plus a rich webhook notification layer. Modulr
   is API-native: it publishes a genuine public developer portal on ReadMe with reference docs and a downloadable OpenAPI 3.1 definition, and offers a self-serve sandbox.'
@@ -395,13 +404,13 @@ modified: '2026-10-06'
 name: Modulr
 nav: Providers
 network: true
-overview: 'Modulr publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Group API, Accounts API, Async API, and 23 more. Tagged areas include Payments, United Kingdom, Banking as a Service, Embedded Finance, and Payment Processing.
+overview: 'Modulr publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Access Group API, Accounts API, Async API, and 23 more. Tagged areas include Payments, United Kingdom, Banking as a Service, Embedded Finance, and Payment Processing.
 
 
   The Modulr catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Modulr''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, changelog, pricing, and 33 more developer resources.'
+  Modulr''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, changelog, pricing, and 34 more developer resources.'
 plans:
 - name: Modulr Plans Pricing
   plan_count: 12
@@ -409,7 +418,7 @@ plans:
 - name: Modulr Price Estimates
   plan_count: 0
   slug: modulr-price-estimates
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Modulr Rate Limits
@@ -429,22 +438,39 @@ rules:
   slug: modulr-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 61.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 19.5
+      score: 24.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 57.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.06
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 36
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.0
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 57.5
+    contract_quality: 60.2
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 63.2
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -453,7 +479,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 57.1
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -469,10 +495,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 24.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 33.3

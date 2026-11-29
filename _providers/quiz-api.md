@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Quiz Api Agentic Access
+  name: QuizAPI Agentic Access
   operation_count: 7
   slug: quiz-api-agentic-access
   summary_line: 7 operations · 2 acting
@@ -53,6 +57,7 @@ api_count: 1
 apis:
 - baseURL: https://quizapi.io
   baseurl_source: spec
+  conformant_ops: 2
   description: Endpoints that require no authentication
   name: QuizAPI Discovery API
   slug: quiz-api-discovery-api
@@ -81,6 +86,11 @@ collections:
   name: QuizAPI
   slug: open-quiz-api
 common:
+- group: other
+  href: https://artifacts.apis.io/quiz-api/capabilities/quiz-api-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/quiz-api-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/quiz-api/plans/quiz-api-plans-pricing.yml
   title: ''
@@ -140,7 +150,7 @@ description: QuizAPI provides programmatic access to thousands of quiz questions
 finops:
 - has_sources: false
   method: generated
-  name: Quiz Api Finops
+  name: QuizAPI Finops
   primary_unit: request
   service_category: API
   slug: quiz-api-finops
@@ -151,21 +161,21 @@ modified: '2026-05-19'
 name: QuizAPI
 nav: Providers
 network: true
-overview: 'QuizAPI publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Discovery API, Questions API, and Quizzes API. Tagged areas include Quizzes, Trivia, Education, Assessment, and Content.
+overview: 'QuizAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Discovery API, Questions API, and Quizzes API. Tagged areas include Quizzes, Trivia, Education, Assessment, and Content.
 
 
   The QuizAPI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  QuizAPI''s developer surface includes authentication, documentation, signup flow, support, engineering blog, and 7 more developer resources.'
+  QuizAPI''s developer surface includes authentication, documentation, signup flow, support, engineering blog, and 8 more developer resources.'
 plans:
-- name: Quiz Api Plans Pricing
+- name: QuizAPI Plans Pricing
   plan_count: 3
   slug: quiz-api-plans-pricing
-random_paper: 0
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Quiz Api Rate Limits
+  name: QuizAPI Rate Limits
   slug: quiz-api-rate-limits
 rules:
 - authorship: generated
@@ -182,23 +192,40 @@ rules:
   slug: quiz-api-rules
 score:
   band: thin
-  composite: 34.2
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.87
+      facet: regulatory
+      mean: 18.4
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.48
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 57.7
+    contract_quality: 62.4
     developer_ergonomics: 35.7
     discoverability: 64.3
-    operational_transparency: 15.8
-  previous_composite: 32.8
+    operational_transparency: 14.3
+  previous_composite: 33.5
   provenance:
     agentic_access: derived
     contracts:
@@ -211,9 +238,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -221,11 +248,11 @@ score:
 screenshot: https://apis.io/screenshots/quiz-api/quiz-api-2026-06-20T192440.png
 security:
 - kind: authentication
-  name: Quiz Api Authentication
+  name: QuizAPI Authentication
   slug: quiz-api-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Quiz Api Domain Security
+  name: QuizAPI Domain Security
   slug: quiz-api-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: quiz-api

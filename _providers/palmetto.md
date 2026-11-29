@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Submit customers, designs and pricing into Palmetto's transparent, auditable clean-energy fulfillment pipeline.
@@ -58,6 +62,7 @@ apis:
   slug: palmetto-bem-api
 - baseURL: https://ei.palmetto.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Palmetto — 1 operation(s) for health.
   name: Palmetto Health API
   slug: palmetto-health-api
@@ -207,6 +212,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/palmetto-model-home-energy.md
+- group: commercial
+  href: https://artifacts.apis.io/palmetto/terms/palmetto-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/palmetto-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/palmetto/privacy/palmetto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/palmetto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/palmetto/eligibility/palmetto-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/palmetto-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/palmetto/ai-preferences/palmetto-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/palmetto-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/palmetto/data-license/palmetto-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/palmetto-data-license.yml
 created: '2026-07-17'
 description: 'Palmetto is a clean-energy technology company that helps homeowners and partners adopt solar, HVAC, battery storage, water heaters and financing. For developers and technology partners it publishes three API products under docs.palmetto.com: the Energy Intelligence API (physics-based building energy modeling and solar simulation for any US home, down to hourly granularity and disaggregated to end use), the Energy Platform API (submit customers, designs and pricing into Palmetto''s fulfillment pipeline), and the Finance (LightReach) API for financing clean-energy projects, complete with webhooks. Backed by Social Capital.'
 finops:
@@ -223,18 +253,18 @@ modified: '2026-07-20'
 name: Palmetto
 nav: Providers
 network: true
-overview: 'Palmetto publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bem API, Health API, and 2 more. Tagged areas include Company, Clean Energy, Solar, Energy, and Building Energy Modeling.
+overview: 'Palmetto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Bem API, Health API, and 2 more. Tagged areas include Company, Clean Energy, Solar, Energy, and Building Energy Modeling.
 
 
   The Palmetto catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Palmetto''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, authentication, and 22 more developer resources.'
+  Palmetto''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, authentication, and 27 more developer resources.'
 plans:
 - name: Palmetto Plans Pricing
   plan_count: 1
   slug: palmetto-plans-pricing
-random_paper: 6
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -250,23 +280,40 @@ rules:
   slug: palmetto-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 55.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.35
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 61.7
+    contract_quality: 63.8
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 53.8
+    operational_transparency: 26.2
+  previous_composite: 55.4
   provenance:
     conformance: derived
     contracts:
@@ -281,9 +328,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

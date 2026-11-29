@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 472
-  human_in_the_loop: 12
-  name: University Of Warsaw Agentic Access
+- acting_count: 468
+  human_in_the_loop: 7
+  name: University of Warsaw Agentic Access
   operation_count: 1076
   slug: university-of-warsaw-agentic-access
-  summary_line: 1076 operations · 472 acting · 12 human-in-the-loop
+  summary_line: 1076 operations · 468 acting · 7 human-in-the-loop
 api_count: 3
 apis:
 - description: 'The University of Warsaw Research Data Repository (Dane Badawcze UW) is a Dataverse-based institutional repository for long-term storage and open sharing of research data across all disciplines, with '
@@ -59,11 +63,13 @@ apis:
   slug: rdr-oai-pmh
 - baseURL: https://usosapps.uw.edu.pl/services/
   baseurl_source: declared
+  conformant_ops: 2
   description: Machine-readable method reference
   name: University of Warsaw Apiref API
   slug: university-of-warsaw-apiref-api
 - baseURL: https://usosapps.uw.edu.pl/services/
   baseurl_source: declared
+  conformant_ops: 1
   description: USOS API server information and time
   name: University of Warsaw Apisrv API
   slug: university-of-warsaw-apisrv-api
@@ -123,6 +129,7 @@ apis:
   slug: university-of-warsaw-analysis-api
 - baseURL: https://danebadawcze.uw.edu.pl/api/
   baseurl_source: declared
+  conformant_ops: 0
   description: The ApiKeyPrincipal API from University of Warsaw — 3 operation(s) for apikeyprincipal.
   name: University of Warsaw API Key Principal API
   slug: university-of-warsaw-apikeyprincipal-api
@@ -927,21 +934,21 @@ description: 'The University of Warsaw (Uniwersytet Warszawski) is Poland''s lar
   runs its own Shibboleth SAML identity provider at login.uw.edu.pl, registered in eduGAIN through the Polish PIONIER.Id federation, and it is a DataCite repository client and a Crossref member with 31 DOI prefixes. What it does NOT have is a single central developer portal: the USOS developers site is the only signup surface, the library discovery layer is an Ex Libris Alma/Primo tenancy, and the LMS is a Moodle install with no public LTI advertisement.'
 examples:
 - key_count: 2
-  name: University Of Warsaw Course Error Example
+  name: University of Warsaw Course Error Example
   slug: university-of-warsaw-course-error-example
 - key_count: 6
-  name: University Of Warsaw Installation Example
+  name: University of Warsaw Installation Example
   slug: university-of-warsaw-installation-example
 - key_count: 2
-  name: University Of Warsaw Now Example
+  name: University of Warsaw Now Example
   slug: university-of-warsaw-now-example
 - key_count: 3
-  name: University Of Warsaw Sp4Eu Tutorial Example
+  name: University of Warsaw Sp4Eu Tutorial Example
   slug: university-of-warsaw-sp4eu-tutorial-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Warsaw Finops
+  name: University of Warsaw Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-warsaw-finops
@@ -964,10 +971,10 @@ json_schemas:
   property_count: 16
   slug: university-of-warsaw-sp4eu-tutorial
 json_structures:
-- name: University Of Warsaw Course Structure
+- name: University of Warsaw Course Structure
   property_count: 9
   slug: university-of-warsaw-course-structure
-- name: University Of Warsaw Installation Structure
+- name: University of Warsaw Installation Structure
   property_count: 9
   slug: university-of-warsaw-installation-structure
 jsonld:
@@ -980,7 +987,7 @@ modified: '2026-09-01'
 name: University of Warsaw
 nav: Providers
 network: true
-overview: 'University of Warsaw publishes 152 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apiref API, Apisrv API, Calendar API, and 149 more. Tagged areas include Education, Higher Education, University, Poland, and Europe.
+overview: 'University of Warsaw publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 152 APIs, including Apiref API, Apisrv API, Calendar API, and 149 more. Tagged areas include Education, Higher Education, University, Poland, and Europe.
 
 
   The University of Warsaw catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -988,13 +995,13 @@ overview: 'University of Warsaw publishes 152 API contracts indexed on the [APIs
 
   University of Warsaw''s developer surface includes authentication, GitHub presence, engineering blog, documentation, API reference, support, and 20 more developer resources.'
 plans:
-- name: University Of Warsaw Plans Pricing
+- name: University of Warsaw Plans Pricing
   plan_count: 2
   slug: university-of-warsaw-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: University Of Warsaw Rate Limits
+  name: University of Warsaw Rate Limits
   slug: university-of-warsaw-rate-limits
 rules:
 - authorship: generated
@@ -1021,9 +1028,26 @@ rules:
   slug: university-of-warsaw-rules
 score:
   band: developing
-  composite: 43.1
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.62
+      facet: regulatory
+      mean: 18.4
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 40.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.25
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 64.3
     catalog_earned_first_party: 0.0
     catalog_gap: 50.8
@@ -1031,12 +1055,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 14.4
-    contract_quality: 60.0
+    contract_quality: 65.2
     developer_ergonomics: 45.2
     discoverability: 71.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1045,7 +1069,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 43.1
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1059,9 +1083,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1069,11 +1093,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-warsaw/university-of-warsaw-2026-06-20T200305.png
 security:
 - kind: authentication
-  name: University Of Warsaw Authentication
+  name: University of Warsaw Authentication
   slug: university-of-warsaw-authentication
   summary_line: apiKey/oauth1a/bearer/saml · 4 schemes
 - kind: domain-security
-  name: University Of Warsaw Domain Security
+  name: University of Warsaw Domain Security
   slug: university-of-warsaw-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: university-of-warsaw

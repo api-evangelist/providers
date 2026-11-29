@@ -4,6 +4,6 @@ layout: provider
 name: agents-skills
 nav: Providers
 network: true
-random_paper: 1
+random_paper: 19
 slug: agents-skills
 ---

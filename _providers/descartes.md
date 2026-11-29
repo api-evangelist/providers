@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
-  human_in_the_loop: 2
-  name: Descartes Agentic Access
+  human_in_the_loop: 1
+  name: Descartes Systems Group Agentic Access
   operation_count: 25
   slug: descartes-agentic-access
-  summary_line: 25 operations · 16 acting · 2 human-in-the-loop
+  summary_line: 25 operations · 16 acting · 1 human-in-the-loop
 api_count: 3
 apis:
 - description: Trade content and classification for customs and regulatory compliance. Delivers Harmonized System (HS) codes and product classification, current tariff and duty rates and preferential-tariff details,
@@ -241,12 +245,27 @@ common:
   title: ''
   type: FinOps
   url: finops/descartes-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/descartes/terms/descartes-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/descartes-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/descartes/eligibility/descartes-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/descartes-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/descartes/data-license/descartes-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/descartes-data-license.yml
 created: '2026-07-05'
 description: 'The Descartes Systems Group is a global logistics and supply chain software company whose cloud-based Global Logistics Network connects manufacturers, distributors, carriers, brokers, and freight forwarders. Descartes delivers its capabilities across a large family of products - real-time freight visibility and carrier sourcing (Descartes MacroPoint), customs and regulatory compliance and trade content (Descartes CustomsInfo, NetCHB), global trade intelligence (Descartes Datamyne), routing and mobile, and B2B connectivity and messaging. Descartes exposes APIs on a per-product basis: the MacroPoint visibility, capacity, and carrier integration APIs are publicly documented (customer credentials required), while trade content, trade data, and B2B connectivity APIs are provisioned through the Descartes API portal or a sales/contract engagement. Most API access is customer/partner-gated rather than open self-service signup.'
 finops:
 - has_sources: true
   method: generated
-  name: Descartes Finops
+  name: Descartes Systems Group Finops
   primary_unit: ''
   service_category: Logistics and Supply Chain Software
   slug: descartes-finops
@@ -257,21 +276,21 @@ modified: '2026-10-06'
 name: Descartes Systems Group
 nav: Providers
 network: true
-overview: 'Descartes Systems Group publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including 3rd Party TMS Integration API, API - XML API, Carrier Data Connection and Communication API, and 10 more. Tagged areas include Logistics, Supply Chain, Freight Visibility, Shipment Tracking, and Customs Compliance.
+overview: 'Descartes Systems Group publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including 3rd Party TMS Integration API, API - XML API, Carrier Data Connection and Communication API, and 10 more. Tagged areas include Logistics, Supply Chain, Freight Visibility, Shipment Tracking, and Customs Compliance.
 
 
   The Descartes Systems Group catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Descartes Systems Group''s developer surface includes pricing, authentication, getting-started guide, documentation, engineering blog, support, and 23 more developer resources.'
+  Descartes Systems Group''s developer surface includes pricing, authentication, getting-started guide, documentation, engineering blog, support, and 26 more developer resources.'
 plans:
-- name: Descartes Plans Pricing
+- name: Descartes Systems Group Plans Pricing
   plan_count: 4
   slug: descartes-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 4
-  name: Descartes Rate Limits
+  name: Descartes Systems Group Rate Limits
   slug: descartes-rate-limits
 rules:
 - authorship: generated
@@ -287,24 +306,41 @@ rules:
     warn: 0
   slug: descartes-rules
 score:
-  band: thin
-  composite: 36.3
+  band: developing
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.86
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 46.0
     catalog_earned_first_party: 0.0
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 30.3
+    access_clarity: 51.1
     contract_governance: 19.7
-    contract_quality: 50.2
-    developer_ergonomics: 45.2
-    discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 43.4
+    contract_quality: 56.7
+    developer_ergonomics: 54.8
+    discoverability: 66.1
+    operational_transparency: 7.1
+  previous_composite: 43.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,21 +355,21 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/descartes/descartes-2026-07-25T211743.png
 security:
 - kind: authentication
-  name: Descartes Authentication
+  name: Descartes Systems Group Authentication
   slug: descartes-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Descartes Domain Security
+  name: Descartes Systems Group Domain Security
   slug: descartes-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: descartes

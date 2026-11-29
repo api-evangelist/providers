@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 19.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Perfectscale Agentic Access
+  name: PerfectScale Agentic Access
   operation_count: 6
   slug: perfectscale-agentic-access
   summary_line: 6 operations · 2 acting
@@ -157,7 +161,7 @@ description: PerfectScale is a Kubernetes cost optimization platform providing a
 finops:
 - has_sources: false
   method: generated
-  name: Perfectscale Finops
+  name: PerfectScale Finops
   primary_unit: request
   service_category: API
   slug: perfectscale-finops
@@ -168,7 +172,7 @@ modified: '2026-10-06'
 name: PerfectScale
 nav: Providers
 network: true
-overview: 'PerfectScale publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Automation API, Clusters API, and 1 more. Tagged areas include FinOps, Kubernetes, and Cost Optimization.
+overview: 'PerfectScale publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Automation API, Clusters API, and 1 more. Tagged areas include FinOps, Kubernetes, and Cost Optimization.
 
 
   The PerfectScale catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -176,13 +180,13 @@ overview: 'PerfectScale publishes 4 API contracts indexed on the [APIs.io](https
 
   PerfectScale''s developer surface includes engineering blog, authentication, documentation, and 11 more developer resources.'
 plans:
-- name: Perfectscale Plans Pricing
+- name: PerfectScale Plans Pricing
   plan_count: 3
   slug: perfectscale-plans-pricing
 random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: Perfectscale Rate Limits
+  name: PerfectScale Rate Limits
   slug: perfectscale-rate-limits
 rules:
 - authorship: generated
@@ -199,7 +203,24 @@ rules:
   slug: perfectscale-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.3
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.5
@@ -209,13 +230,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 50.5
+    contract_quality: 57.0
     developer_ergonomics: 35.7
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 28.7
+    operational_transparency: 11.9
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     contracts:
@@ -228,9 +249,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -238,11 +259,11 @@ score:
 screenshot: https://apis.io/screenshots/perfectscale/perfectscale-2026-06-20T191600.png
 security:
 - kind: authentication
-  name: Perfectscale Authentication
+  name: PerfectScale Authentication
   slug: perfectscale-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Perfectscale Domain Security
+  name: PerfectScale Domain Security
   slug: perfectscale-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: perfectscale

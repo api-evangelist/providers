@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.huobi.pro
@@ -159,6 +163,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/htx-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/htx/terms/htx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/htx-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/htx/eligibility/htx-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/htx-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/htx/data-license/htx-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/htx-data-license.yml
 created: '2026-07-17'
 description: HTX (formerly Huobi Global) is a cryptocurrency exchange founded in 2013 that offers spot trading, futures and derivatives, margin trading, trading bots, copy trading, and earn/staking products across BTC, ETH, XRP and 600+ digital assets. HTX exposes a public developer platform (HTX Open Platform) with a REST API and a WebSocket streaming API covering market data, account and wallet management, sub-user administration, spot and conditional order placement, and cross/isolated margin lending. Requests are authenticated with an AccessKey and an HMAC-SHA256 (Signature Version 2) request signature. Official client SDKs are published under the HuobiRDCenter GitHub organization for Java, Python, Go, C++ and C#, with separate contract/futures variants. HTX was surfaced as a portfolio company of Hongshan (formerly Sequoia Capital China).
 image: https://www.htx.com/favicon.ico
@@ -173,17 +192,28 @@ overview: 'HTX is listed with 2 APIs on the [APIs.io](https://apis.io/) network,
   The HTX catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  HTX''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, changelog, and 16 more developer resources.'
-random_paper: 4
+  HTX''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, changelog, and 19 more developer resources.'
+random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Htx Rate Limits
+  name: HTX Rate Limits
   slug: htx-rate-limits
 score:
   band: developing
-  composite: 44.3
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 44.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.45
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -191,13 +221,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 4.5
     contract_quality: 43.8
     developer_ergonomics: 64.3
     discoverability: 66.1
-    operational_transparency: 47.4
-  previous_composite: 44.3
+    operational_transparency: 45.2
+  previous_composite: 44.5
   provenance:
     conformance: derived
   regulatory:
@@ -206,8 +236,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -216,11 +246,11 @@ score:
 screenshot: https://apis.io/screenshots/htx/htx-2026-07-25T221552.png
 security:
 - kind: authentication
-  name: Htx Authentication
+  name: HTX Authentication
   slug: htx-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Htx Domain Security
+  name: HTX Domain Security
   slug: htx-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: htx

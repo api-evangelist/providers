@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.7
-  scored_at: '2026-11-06'
+  score: 54.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
-  human_in_the_loop: 3
-  name: Gc Ai Agentic Access
+  human_in_the_loop: 0
+  name: GC AI Agentic Access
   operation_count: 58
   slug: gc-ai-agentic-access
-  summary_line: 58 operations · 34 acting · 3 human-in-the-loop
+  summary_line: 58 operations · 34 acting
 api_count: 1
 apis:
 - baseURL: https://app.gc.ai/api/external/v1
@@ -286,12 +290,37 @@ common:
   title: ''
   type: Website
   url: https://gc.ai
+- group: commercial
+  href: https://artifacts.apis.io/gc-ai/terms/gc-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gc-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gc-ai/privacy/gc-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gc-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gc-ai/eligibility/gc-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gc-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gc-ai/ai-preferences/gc-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gc-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gc-ai/data-license/gc-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gc-ai-data-license.yml
 created: '2026-07-17'
 description: GC AI is the AI platform for in-house legal teams, built by three-time General Counsel Cecilia Ziniti. It helps corporate counsel draft and review contracts, run reusable review Playbooks, conduct grounded legal research across 13M+ US court opinions, and work directly inside Microsoft Word. The GC AI External API (v1) gives programmatic access to chat completions, files, folders, projects, playbooks, and skills for workflow automation (Zapier, Make, n8n, or custom apps), and GC AI also operates an OAuth-protected Model Context Protocol (MCP) server. The platform is SOC 2 Type II, SOC 3, and GDPR compliant, with zero data-retention agreements with its model providers.
 finops:
 - has_sources: true
   method: derived
-  name: Gc Ai Finops
+  name: GC AI Finops
   primary_unit: ''
   service_category: ''
   slug: gc-ai-finops
@@ -306,21 +335,21 @@ modified: '2026-10-06'
 name: GC AI
 nav: Providers
 network: true
-overview: 'GC AI publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat API, Files API, Folders API, and 6 more. Tagged areas include Company, Legal, Legal AI, Contracts, and In-House Counsel.
+overview: 'GC AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Chat API, Files API, Folders API, and 6 more. Tagged areas include Company, Legal, Legal AI, Contracts, and In-House Counsel.
 
 
   The GC AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GC AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  GC AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
-- name: Gc Ai Plans Pricing
+- name: GC AI Plans Pricing
   plan_count: 0
   slug: gc-ai-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 2
-  name: Gc Ai Rate Limits
+  name: GC AI Rate Limits
   slug: gc-ai-rate-limits
 rules:
 - authorship: generated
@@ -336,10 +365,27 @@ rules:
     warn: 8
   slug: gc-ai-rules
 score:
-  band: developing
-  composite: 53.6
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.78
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -347,13 +393,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 57.7
+    contract_quality: 61.3
     developer_ergonomics: 60.1
     discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 53.6
+    operational_transparency: 52.4
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -373,9 +419,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -383,15 +429,15 @@ score:
 screenshot: https://apis.io/screenshots/gc-ai/gc-ai-2026-07-25T215510.png
 security:
 - kind: authentication
-  name: Gc Ai Authentication
+  name: GC AI Authentication
   slug: gc-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Gc Ai Domain Security
+  name: GC AI Domain Security
   slug: gc-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Gc Ai Trust Center
+  name: GC AI Trust Center
   slug: gc-ai-trust-center
   summary_line: SOC 2 Type 1, SOC 2 Type 2, SOC 3, GDPR
 skill_count: 3

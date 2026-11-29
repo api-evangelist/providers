@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -167,6 +171,31 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/albertsons-retail-media-api-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/albertsons/terms/albertsons-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/albertsons-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/albertsons/privacy/albertsons-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/albertsons-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/albertsons/eligibility/albertsons-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/albertsons-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/albertsons/ai-preferences/albertsons-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/albertsons-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/albertsons/data-license/albertsons-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/albertsons-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: The Albertsons Media Collective API announced 2025-01-07 is issued only inside an advertising agreement, and the Azure API Management developer portal that fronted it is gone — the entire stratus.albertsons.com DNS zone now returns SERVFAIL from every public resolver, and the recorded base host api.albertsons.com is a stale record pointing at a decommissioned MyWebGrocer address with TCP 80 and 443 filtered, so there is no public reference or spec left to read.
@@ -323,12 +352,12 @@ overview: 'Albertsons is listed with 4 APIs on the [APIs.io](https://apis.io/) n
   The Albertsons catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Albertsons'' developer surface includes authentication, developer portal, support, and 15 more developer resources.'
+  Albertsons'' developer surface includes authentication, developer portal, support, and 20 more developer resources.'
 plans:
 - name: Albertsons Plans Pricing
   plan_count: 0
   slug: albertsons-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Albertsons Rate Limits
@@ -359,9 +388,26 @@ rules:
   slug: albertsons-spectral-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.77
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
@@ -369,13 +415,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 27.3
-    contract_quality: 28.6
+    contract_quality: 32.6
     developer_ergonomics: 25.0
     discoverability: 71.4
     operational_transparency: 0.0
-  previous_composite: 27.5
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     contracts:
@@ -389,9 +435,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -12,36 +12,41 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 181
   human_in_the_loop: 8
-  name: Bernstein Run Agentic Access
+  name: Bernstein Agentic Access
   operation_count: 505
   slug: bernstein-run-agentic-access
   summary_line: 505 operations · 181 acting · 8 human-in-the-loop
@@ -357,7 +362,7 @@ apis:
   description: The Graph QL API from Bernstein — 2 operation(s) for graph ql.
   name: Bernstein Graph QL API
   slug: bernstein-run-graph-ql-api
-artifact_total: 77
+artifact_total: 134
 common:
 - group: agent
   href: https://artifacts.apis.io/bernstein-run/agentic-access/bernstein-run-agentic-access.yml
@@ -500,10 +505,189 @@ common:
   title: ''
   type: Support
   url: mailto:forte@bernstein.run
+- group: commercial
+  href: https://artifacts.apis.io/bernstein-run/terms/bernstein-run-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bernstein-run-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bernstein-run/privacy/bernstein-run-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bernstein-run-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/bernstein-run/ai-preferences/bernstein-run-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bernstein-run-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bernstein-run/data-license/bernstein-run-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bernstein-run-data-license.yml
 created: '2026-11-02'
 description: 'Bernstein is the open-source governance layer for AI agents: a deterministic python scheduler runs them in parallel, with no model in the coordination loop, so the same plan replays byte-identically. It runs on policy as code: you write the policy, Bernstein enforces it, and produces the verifiable record.'
 image: https://bernstein.run/api/og
 json_schemas:
+- name: A2AAgentCardResponse
+  property_count: 6
+  slug: bernstein-run-a2-aagent-card-response
+- name: A2AArtifactResponse
+  property_count: 4
+  slug: bernstein-run-a2-aartifact-response
+- name: A2AMessageRequest
+  property_count: 4
+  slug: bernstein-run-a2-amessage-request
+- name: A2AMessageResponse
+  property_count: 9
+  slug: bernstein-run-a2-amessage-response
+- name: A2ATaskResponse
+  property_count: 9
+  slug: bernstein-run-a2-atask-response
+- name: A2ATaskSendRequest
+  property_count: 3
+  slug: bernstein-run-a2-atask-send-request
+- name: ACPAgentListEntry
+  property_count: 3
+  slug: bernstein-run-acpagent-list-entry
+- name: ACPAgentResponse
+  property_count: 6
+  slug: bernstein-run-acpagent-response
+- name: ACPDiscoveryResponse
+  property_count: 3
+  slug: bernstein-run-acpdiscovery-response
+- name: ACPRunCreateRequest
+  property_count: 3
+  slug: bernstein-run-acprun-create-request
+- name: ACPRunResponse
+  property_count: 7
+  slug: bernstein-run-acprun-response
+- name: AgentKillResponse
+  property_count: 2
+  slug: bernstein-run-agent-kill-response
+- name: AgentLogsResponse
+  property_count: 3
+  slug: bernstein-run-agent-logs-response
+- name: AgentMetrics
+  property_count: 10
+  slug: bernstein-run-agent-metrics
+- name: ApprovalDecisionRequest
+  property_count: 1
+  slug: bernstein-run-approval-decision-request
+- name: AuthProvidersResponse
+  property_count: 4
+  slug: bernstein-run-auth-providers-response
+- name: BatchRequest
+  property_count: 4
+  slug: bernstein-run-batch-request
+- name: BatchResult
+  property_count: 2
+  slug: bernstein-run-batch-result
+- name: BroadcastRequest
+  property_count: 1
+  slug: bernstein-run-broadcast-request
+- name: BulletinMessageResponse
+  property_count: 5
+  slug: bernstein-run-bulletin-message-response
+- name: BulletinPostRequest
+  property_count: 4
+  slug: bernstein-run-bulletin-post-request
+- name: ChannelQueryRequest
+  property_count: 6
+  slug: bernstein-run-channel-query-request
+- name: ChannelQueryResponse
+  property_count: 9
+  slug: bernstein-run-channel-query-response
+- name: ChannelResponseRequest
+  property_count: 2
+  slug: bernstein-run-channel-response-request
+- name: ChannelResponseResponse
+  property_count: 5
+  slug: bernstein-run-channel-response-response
+- name: ClaimGossipRequest
+  property_count: 3
+  slug: bernstein-run-claim-gossip-request
+- name: ClaimGossipResponse
+  property_count: 4
+  slug: bernstein-run-claim-gossip-response
+- name: ClusterStatusResponse
+  property_count: 8
+  slug: bernstein-run-cluster-status-response
+- name: DeviceCodeResponse
+  property_count: 5
+  slug: bernstein-run-device-code-response
+- name: DevicePollRequest
+  property_count: 2
+  slug: bernstein-run-device-poll-request
+- name: DevicePollResponse
+  property_count: 5
+  slug: bernstein-run-device-poll-response
+- name: GraphQLRequest
+  property_count: 3
+  slug: bernstein-run-graph-qlrequest
+- name: GroupMappingsUpdateRequest
+  property_count: 1
+  slug: bernstein-run-group-mappings-update-request
+- name: HealthDepsResponse
+  property_count: 4
+  slug: bernstein-run-health-deps-response
+- name: HealthResponse
+  property_count: 9
+  slug: bernstein-run-health-response
+- name: HeartbeatRequest
+  property_count: 2
+  slug: bernstein-run-heartbeat-request
+- name: HeartbeatResponse
+  property_count: 3
+  slug: bernstein-run-heartbeat-response
+- name: HoldCreateRequest
+  property_count: 2
+  slug: bernstein-run-hold-create-request
+- name: HoldListResponse
+  property_count: 2
+  slug: bernstein-run-hold-list-response
+- name: HoldResponse
+  property_count: 6
+  slug: bernstein-run-hold-response
+- name: ImpactResponse
+  property_count: 4
+  slug: bernstein-run-impact-response
+- name: ListApprovalsResponse
+  property_count: 1
+  slug: bernstein-run-list-approvals-response
+- name: MergeOrderResponse
+  property_count: 1
+  slug: bernstein-run-merge-order-response
+- name: NodeRegisterRequest
+  property_count: 5
+  slug: bernstein-run-node-register-request
+- name: NodeResponse
+  property_count: 9
+  slug: bernstein-run-node-response
+- name: PlanDecisionRequest
+  property_count: 1
+  slug: bernstein-run-plan-decision-request
+- name: PromoteRequest
+  property_count: 2
+  slug: bernstein-run-promote-request
+- name: QueuedApprovalsResponse
+  property_count: 1
+  slug: bernstein-run-queued-approvals-response
+- name: RecordEventRequest
+  property_count: 5
+  slug: bernstein-run-record-event-request
+- name: ResolveRequest
+  property_count: 3
+  slug: bernstein-run-resolve-request
+- name: SBOMGenerateRequest
+  property_count: 4
+  slug: bernstein-run-sbomgenerate-request
+- name: SBOMGenerateResponse
+  property_count: 5
+  slug: bernstein-run-sbomgenerate-response
+- name: SBOMListResponse
+  property_count: 2
+  slug: bernstein-run-sbomlist-response
 - name: TaskArtifactContentResponse
   property_count: 14
   slug: bernstein-run-task-artifact-content-response
@@ -519,9 +703,21 @@ json_schemas:
 - name: TaskResponse
   property_count: 46
   slug: bernstein-run-task-response
+- name: TaskStealResponse
+  property_count: 2
+  slug: bernstein-run-task-steal-response
+- name: UserProfileResponse
+  property_count: 7
+  slug: bernstein-run-user-profile-response
+- name: VerifyChainRequest
+  property_count: 1
+  slug: bernstein-run-verify-chain-request
 - name: WebhookTaskCreate
   property_count: 38
   slug: bernstein-run-webhook-task-create
+- name: WorkspaceResponse
+  property_count: 1
+  slug: bernstein-run-workspace-response
 jsonld:
 - class_count: 120
   name: Bernstein Run Context
@@ -536,14 +732,14 @@ modified: '2026-11-02'
 name: Bernstein
 nav: Providers
 network: true
-overview: 'Bernstein publishes 62 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Acp API, Agent Comparison API, and 59 more. Tagged areas include Artificial Intelligence, Governance, Open Source, Python, and CLI.
+overview: 'Bernstein publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 62 APIs, including A2a API, Acp API, Agent Comparison API, and 59 more. Tagged areas include Artificial Intelligence, Governance, Open Source, Python, and CLI.
 
 
   The Bernstein catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bernstein''s developer surface includes authentication, documentation, getting-started guide, engineering blog, support, and 25 more developer resources.'
-random_paper: 12
+  Bernstein''s developer surface includes authentication, documentation, getting-started guide, engineering blog, support, and 29 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -558,27 +754,46 @@ rules:
     warn: 15
   slug: bernstein-run-rules
 scopes:
-- name: Bernstein Run Scopes
+- name: Bernstein Scopes
   scope_count: 0
   slug: bernstein-run-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.94
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 35.6
-    contract_quality: 57.2
-    developer_ergonomics: 42.1
-    discoverability: 56.7
-    operational_transparency: 7.9
+    contract_quality: 59.0
+    developer_ergonomics: 54.0
+    discoverability: 76.7
+    operational_transparency: 14.3
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -594,24 +809,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Bernstein Run Authentication
+  name: Bernstein Authentication
   slug: bernstein-run-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Bernstein Run Domain Security
+  name: Bernstein Domain Security
   slug: bernstein-run-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Bernstein Run Vulnerability Disclosure
+  name: Bernstein Vulnerability Disclosure
   slug: bernstein-run-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

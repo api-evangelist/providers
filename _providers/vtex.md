@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 382
-  human_in_the_loop: 22
-  name: Vtex Agentic Access
+- acting_count: 379
+  human_in_the_loop: 3
+  name: VTEX Agentic Access
   operation_count: 692
   slug: vtex-agentic-access
-  summary_line: 692 operations · 382 acting · 22 human-in-the-loop
+  summary_line: 692 operations · 379 acting · 3 human-in-the-loop
 api_count: 44
 apis:
 - baseURL: https://{providerApiEndpoint}
@@ -100,6 +104,7 @@ apis:
   slug: vtex-carriers-api
 - baseURL: https://{providerApiEndpoint}
   baseurl_source: declared
+  conformant_ops: 0
   description: The Cart Attachments API from VTEX — 7 operation(s) for cart attachments.
   name: VTEX Cart Attachments API
   slug: vtex-cart-attachments-api
@@ -1295,1375 +1300,1375 @@ created: '2024-06-07'
 description: VTEX is a global enterprise digital commerce platform that provides end-to-end solutions for businesses to create, manage, and scale their online stores. Founded in Brazil, VTEX serves thousands of merchants across 38 countries with capabilities spanning catalog management, checkout, payments, logistics, marketplace, promotions, search, and customer identity. The platform offers an extensive API ecosystem enabling headless commerce, composable architectures, and deep integrations with third-party tools and marketplaces.
 examples:
 - key_count: 6
-  name: Vtex 1Createanewtransaction Example
+  name: VTEX 1Createanewtransaction Example
   slug: vtex-1createanewtransaction-example
 - key_count: 6
-  name: Vtex 1Retrievetoken Example
+  name: VTEX 1Retrievetoken Example
   slug: vtex-1retrievetoken-example
 - key_count: 6
-  name: Vtex 2Sendpaymentswithsavedcreditcard Example
+  name: VTEX 2Sendpaymentswithsavedcreditcard Example
   slug: vtex-2sendpaymentswithsavedcreditcard-example
 - key_count: 6
-  name: Vtex 31Updateadditionaldata Example
+  name: VTEX 31Updateadditionaldata Example
   slug: vtex-31updateadditionaldata-example
 - key_count: 6
-  name: Vtex 3Sendadditionaldata Example
+  name: VTEX 3Sendadditionaldata Example
   slug: vtex-3sendadditionaldata-example
 - key_count: 6
-  name: Vtex 4Doauthorization Example
+  name: VTEX 4Doauthorization Example
   slug: vtex-4doauthorization-example
 - key_count: 6
-  name: Vtex 4Getcredentials Example
+  name: VTEX 4Getcredentials Example
   slug: vtex-4getcredentials-example
 - key_count: 6
-  name: Vtex Accountstatements Example
+  name: VTEX Accountstatements Example
   slug: vtex-accountstatements-example
 - key_count: 6
-  name: Vtex Addanaccountholder Example
+  name: VTEX Addanaccountholder Example
   slug: vtex-addanaccountholder-example
 - key_count: 6
-  name: Vtex Addblockeddeliverywindows Example
+  name: VTEX Addblockeddeliverywindows Example
   slug: vtex-addblockeddeliverywindows-example
 - key_count: 6
-  name: Vtex Addclientpreferences Example
+  name: VTEX Addclientpreferences Example
   slug: vtex-addclientpreferences-example
 - key_count: 6
-  name: Vtex Addclientprofile Example
+  name: VTEX Addclientprofile Example
   slug: vtex-addclientprofile-example
 - key_count: 6
-  name: Vtex Addcomment Example
+  name: VTEX Addcomment Example
   slug: vtex-addcomment-example
 - key_count: 6
-  name: Vtex Addcoupons Example
+  name: VTEX Addcoupons Example
   slug: vtex-addcoupons-example
 - key_count: 6
-  name: Vtex Addlog Example
+  name: VTEX Addlog Example
   slug: vtex-addlog-example
 - key_count: 6
-  name: Vtex Addmarketingdata Example
+  name: VTEX Addmarketingdata Example
   slug: vtex-addmarketingdata-example
 - key_count: 6
-  name: Vtex Addmerchantcontextdata Example
+  name: VTEX Addmerchantcontextdata Example
   slug: vtex-addmerchantcontextdata-example
 - key_count: 6
-  name: Vtex Addpaymentdata Example
+  name: VTEX Addpaymentdata Example
   slug: vtex-addpaymentdata-example
 - key_count: 6
-  name: Vtex Addshippingaddress Example
+  name: VTEX Addshippingaddress Example
   slug: vtex-addshippingaddress-example
 - key_count: 6
-  name: Vtex Affiliationbyid Example
+  name: VTEX Affiliationbyid Example
   slug: vtex-affiliationbyid-example
 - key_count: 6
-  name: Vtex Affiliations Example
+  name: VTEX Affiliations Example
   slug: vtex-affiliations-example
 - key_count: 6
-  name: Vtex Alldocks Example
+  name: VTEX Alldocks Example
   slug: vtex-alldocks-example
 - key_count: 6
-  name: Vtex Allwarehouses Example
+  name: VTEX Allwarehouses Example
   slug: vtex-allwarehouses-example
 - key_count: 6
-  name: Vtex Archivedcoupongroup Example
+  name: VTEX Archivedcoupongroup Example
   slug: vtex-archivedcoupongroup-example
 - key_count: 6
-  name: Vtex Associateattachmentstosku Example
+  name: VTEX Associateattachmentstosku Example
   slug: vtex-associateattachmentstosku-example
 - key_count: 6
-  name: Vtex Authorize Fulfillment Example
+  name: VTEX Authorize Fulfillment Example
   slug: vtex-authorize-fulfillment-example
 - key_count: 6
-  name: Vtex Authorizedispatchforfulfillmentorder Example
+  name: VTEX Authorizedispatchforfulfillmentorder Example
   slug: vtex-authorizedispatchforfulfillmentorder-example
 - key_count: 6
-  name: Vtex Autocomplete Example
+  name: VTEX Autocomplete Example
   slug: vtex-autocomplete-example
 - key_count: 6
-  name: Vtex Availablepaymentmethods Example
+  name: VTEX Availablepaymentmethods Example
   slug: vtex-availablepaymentmethods-example
 - key_count: 6
-  name: Vtex Brand Example
+  name: VTEX Brand Example
   slug: vtex-brand-example
 - key_count: 6
-  name: Vtex Brandlist Example
+  name: VTEX Brandlist Example
   slug: vtex-brandlist-example
 - key_count: 6
-  name: Vtex Calculatesla Example
+  name: VTEX Calculatesla Example
   slug: vtex-calculatesla-example
 - key_count: 6
-  name: Vtex Cancel Order In Marketplace Example
+  name: VTEX Cancel Order In Marketplace Example
   slug: vtex-cancel-order-in-marketplace-example
 - key_count: 6
-  name: Vtex Cancelchangestoppedonerror Example
+  name: VTEX Cancelchangestoppedonerror Example
   slug: vtex-cancelchangestoppedonerror-example
 - key_count: 6
-  name: Vtex Cancelgiftcardtransaction Example
+  name: VTEX Cancelgiftcardtransaction Example
   slug: vtex-cancelgiftcardtransaction-example
 - key_count: 6
-  name: Vtex Cancelorder Example
+  name: VTEX Cancelorder Example
   slug: vtex-cancelorder-example
 - key_count: 6
-  name: Vtex Cancelpayment Example
+  name: VTEX Cancelpayment Example
   slug: vtex-cancelpayment-example
 - key_count: 6
-  name: Vtex Cancelthetransaction Example
+  name: VTEX Cancelthetransaction Example
   slug: vtex-cancelthetransaction-example
 - key_count: 6
-  name: Vtex Cartsimulation Example
+  name: VTEX Cartsimulation Example
   slug: vtex-cartsimulation-example
 - key_count: 6
-  name: Vtex Categorytree Example
+  name: VTEX Categorytree Example
   slug: vtex-categorytree-example
 - key_count: 6
-  name: Vtex Changecreditlimitofanaccount Example
+  name: VTEX Changecreditlimitofanaccount Example
   slug: vtex-changecreditlimitofanaccount-example
 - key_count: 6
-  name: Vtex Changenotification Example
+  name: VTEX Changenotification Example
   slug: vtex-changenotification-example
 - key_count: 6
-  name: Vtex Changetoleranceofanaccount Example
+  name: VTEX Changetoleranceofanaccount Example
   slug: vtex-changetoleranceofanaccount-example
 - key_count: 6
-  name: Vtex Checkprogress Example
+  name: VTEX Checkprogress Example
   slug: vtex-checkprogress-example
 - key_count: 6
-  name: Vtex Clearorderformmessages Example
+  name: VTEX Clearorderformmessages Example
   slug: vtex-clearorderformmessages-example
 - key_count: 6
-  name: Vtex Closeanaccount Example
+  name: VTEX Closeanaccount Example
   slug: vtex-closeanaccount-example
 - key_count: 6
-  name: Vtex Commititemfeedorderstatus Example
+  name: VTEX Commititemfeedorderstatus Example
   slug: vtex-commititemfeedorderstatus-example
 - key_count: 6
-  name: Vtex Configexternalpricesource Example
+  name: VTEX Configexternalpricesource Example
   slug: vtex-configexternalpricesource-example
 - key_count: 3
-  name: Vtex Create Product Example
+  name: VTEX Create Product Example
   slug: vtex-create-product-example
 - key_count: 6
-  name: Vtex Createanewcart Example
+  name: VTEX Createanewcart Example
   slug: vtex-createanewcart-example
 - key_count: 6
-  name: Vtex Createapreauthorization Example
+  name: VTEX Createapreauthorization Example
   slug: vtex-createapreauthorization-example
 - key_count: 6
-  name: Vtex Createapreauthorizationusingid Example
+  name: VTEX Createapreauthorizationusingid Example
   slug: vtex-createapreauthorizationusingid-example
 - key_count: 6
-  name: Vtex Createauthorizationtoken Example
+  name: VTEX Createauthorizationtoken Example
   slug: vtex-createauthorizationtoken-example
 - key_count: 6
-  name: Vtex Createcategory Example
+  name: VTEX Createcategory Example
   slug: vtex-createcategory-example
 - key_count: 6
-  name: Vtex Createchange Example
+  name: VTEX Createchange Example
   slug: vtex-createchange-example
 - key_count: 6
-  name: Vtex Createchannel Example
+  name: VTEX Createchannel Example
   slug: vtex-createchannel-example
 - key_count: 6
-  name: Vtex Createclientaddress Example
+  name: VTEX Createclientaddress Example
   slug: vtex-createclientaddress-example
 - key_count: 6
-  name: Vtex Createclientprofile Example
+  name: VTEX Createclientprofile Example
   slug: vtex-createclientprofile-example
 - key_count: 6
-  name: Vtex Createdkim Example
+  name: VTEX Createdkim Example
   slug: vtex-createdkim-example
 - key_count: 6
-  name: Vtex Createevidence Example
+  name: VTEX Createevidence Example
   slug: vtex-createevidence-example
 - key_count: 6
-  name: Vtex Createfeed Example
+  name: VTEX Createfeed Example
   slug: vtex-createfeed-example
 - key_count: 6
-  name: Vtex Creategiftcard Example
+  name: VTEX Creategiftcard Example
   slug: vtex-creategiftcard-example
 - key_count: 6
-  name: Vtex Creategiftcardcancellationtransaction Example
+  name: VTEX Creategiftcardcancellationtransaction Example
   slug: vtex-creategiftcardcancellationtransaction-example
 - key_count: 6
-  name: Vtex Creategiftcardingiftcardprovider Example
+  name: VTEX Creategiftcardingiftcardprovider Example
   slug: vtex-creategiftcardingiftcardprovider-example
 - key_count: 6
-  name: Vtex Creategiftcardsettlementtransaction Example
+  name: VTEX Creategiftcardsettlementtransaction Example
   slug: vtex-creategiftcardsettlementtransaction-example
 - key_count: 6
-  name: Vtex Creategiftcardtransaction Example
+  name: VTEX Creategiftcardtransaction Example
   slug: vtex-creategiftcardtransaction-example
 - key_count: 6
-  name: Vtex Creategiftcardtransactioncancellation Example
+  name: VTEX Creategiftcardtransactioncancellation Example
   slug: vtex-creategiftcardtransactioncancellation-example
 - key_count: 6
-  name: Vtex Creategiftcardtransactionsettlement Example
+  name: VTEX Creategiftcardtransactionsettlement Example
   slug: vtex-creategiftcardtransactionsettlement-example
 - key_count: 6
-  name: Vtex Creategroupsofcoupons Example
+  name: VTEX Creategroupsofcoupons Example
   slug: vtex-creategroupsofcoupons-example
 - key_count: 6
-  name: Vtex Createinteraction Example
+  name: VTEX Createinteraction Example
   slug: vtex-createinteraction-example
 - key_count: 6
-  name: Vtex Createlabels Example
+  name: VTEX Createlabels Example
   slug: vtex-createlabels-example
 - key_count: 6
-  name: Vtex Createlog Example
+  name: VTEX Createlog Example
   slug: vtex-createlog-example
 - key_count: 6
-  name: Vtex Createnewappkey Example
+  name: VTEX Createnewappkey Example
   slug: vtex-createnewappkey-example
 - key_count: 6
-  name: Vtex Createnewdocument Example
+  name: VTEX Createnewdocument Example
   slug: vtex-createnewdocument-example
 - key_count: 6
-  name: Vtex Createnewsession Example
+  name: VTEX Createnewsession Example
   slug: vtex-createnewsession-example
 - key_count: 6
-  name: Vtex Createnotes Example
+  name: VTEX Createnotes Example
   slug: vtex-createnotes-example
 - key_count: 6
-  name: Vtex Createorchangestoreconfiguration Example
+  name: VTEX Createorchangestoreconfiguration Example
   slug: vtex-createorchangestoreconfiguration-example
 - key_count: 6
-  name: Vtex Createorupdatepartialdocument Example
+  name: VTEX Createorupdatepartialdocument Example
   slug: vtex-createorupdatepartialdocument-example
 - key_count: 6
-  name: Vtex Createorupdateprofileschema Example
+  name: VTEX Createorupdateprofileschema Example
   slug: vtex-createorupdateprofileschema-example
 - key_count: 6
-  name: Vtex Createorupdatesettlement Example
+  name: VTEX Createorupdatesettlement Example
   slug: vtex-createorupdatesettlement-example
 - key_count: 6
-  name: Vtex Createpayment Example
+  name: VTEX Createpayment Example
   slug: vtex-createpayment-example
 - key_count: 6
-  name: Vtex Createprospect Example
+  name: VTEX Createprospect Example
   slug: vtex-createprospect-example
 - key_count: 6
-  name: Vtex Createpurchaseinformation Example
+  name: VTEX Createpurchaseinformation Example
   slug: vtex-createpurchaseinformation-example
 - key_count: 6
-  name: Vtex Createreservation Example
+  name: VTEX Createreservation Example
   slug: vtex-createreservation-example
 - key_count: 6
-  name: Vtex Createseller Example
+  name: VTEX Createseller Example
   slug: vtex-createseller-example
 - key_count: 6
-  name: Vtex Createsellerlead Example
+  name: VTEX Createsellerlead Example
   slug: vtex-createsellerlead-example
 - key_count: 6
-  name: Vtex Createservice Example
+  name: VTEX Createservice Example
   slug: vtex-createservice-example
 - key_count: 6
-  name: Vtex Createskucomplement Example
+  name: VTEX Createskucomplement Example
   slug: vtex-createskucomplement-example
 - key_count: 6
-  name: Vtex Createtoken Example
+  name: VTEX Createtoken Example
   slug: vtex-createtoken-example
 - key_count: 6
-  name: Vtex Createupdatedock Example
+  name: VTEX Createupdatedock Example
   slug: vtex-createupdatedock-example
 - key_count: 6
-  name: Vtex Createupdategiftcardproviderbyid Example
+  name: VTEX Createupdategiftcardproviderbyid Example
   slug: vtex-createupdategiftcardproviderbyid-example
 - key_count: 6
-  name: Vtex Createupdateholiday Example
+  name: VTEX Createupdateholiday Example
   slug: vtex-createupdateholiday-example
 - key_count: 6
-  name: Vtex Createupdatepickuppoint Example
+  name: VTEX Createupdatepickuppoint Example
   slug: vtex-createupdatepickuppoint-example
 - key_count: 6
-  name: Vtex Createupdatepriceorfixedprice Example
+  name: VTEX Createupdatepriceorfixedprice Example
   slug: vtex-createupdatepriceorfixedprice-example
 - key_count: 6
-  name: Vtex Createupdatewarehouse Example
+  name: VTEX Createupdatewarehouse Example
   slug: vtex-createupdatewarehouse-example
 - key_count: 6
-  name: Vtex Createuser Example
+  name: VTEX Createuser Example
   slug: vtex-createuser-example
 - key_count: 6
-  name: Vtex Decreasebalanceofanaccount Example
+  name: VTEX Decreasebalanceofanaccount Example
   slug: vtex-decreasebalanceofanaccount-example
 - key_count: 6
-  name: Vtex Delete Apilicense Managerusersuserid Example
+  name: VTEX Delete Apilicense Managerusersuserid Example
   slug: vtex-delete-apilicense-managerusersuserid-example
 - key_count: 6
-  name: Vtex Deleteanaccountholder Example
+  name: VTEX Deleteanaccountholder Example
   slug: vtex-deleteanaccountholder-example
 - key_count: 6
-  name: Vtex Deletemultiplereviews Example
+  name: VTEX Deletemultiplereviews Example
   slug: vtex-deletemultiplereviews-example
 - key_count: 6
-  name: Vtex Deletereview Example
+  name: VTEX Deletereview Example
   slug: vtex-deletereview-example
 - key_count: 6
-  name: Vtex Dockbyid Example
+  name: VTEX Dockbyid Example
   slug: vtex-dockbyid-example
 - key_count: 6
-  name: Vtex Editcoupongroupconfiguration Example
+  name: VTEX Editcoupongroupconfiguration Example
   slug: vtex-editcoupongroupconfiguration-example
 - key_count: 6
-  name: Vtex Editreview Example
+  name: VTEX Editreview Example
   slug: vtex-editreview-example
 - key_count: 6
-  name: Vtex Editsession Example
+  name: VTEX Editsession Example
   slug: vtex-editsession-example
 - key_count: 6
-  name: Vtex Edittask Example
+  name: VTEX Edittask Example
   slug: vtex-edittask-example
 - key_count: 6
-  name: Vtex Enqueueneworder Example
+  name: VTEX Enqueueneworder Example
   slug: vtex-enqueueneworder-example
 - key_count: 6
-  name: Vtex Facetscategory Example
+  name: VTEX Facetscategory Example
   slug: vtex-facetscategory-example
 - key_count: 6
-  name: Vtex Feedconfiguration Example
+  name: VTEX Feedconfiguration Example
   slug: vtex-feedconfiguration-example
 - key_count: 6
-  name: Vtex Freightvalues Example
+  name: VTEX Freightvalues Example
   slug: vtex-freightvalues-example
 - key_count: 6
-  name: Vtex Fulfillment Simulation Example
+  name: VTEX Fulfillment Simulation Example
   slug: vtex-fulfillment-simulation-example
 - key_count: 6
-  name: Vtex Fulfillment Simulation External Marketplace Example
+  name: VTEX Fulfillment Simulation External Marketplace Example
   slug: vtex-fulfillment-simulation-external-marketplace-example
 - key_count: 6
-  name: Vtex Get Allcollections Example
+  name: VTEX Get Allcollections Example
   slug: vtex-get-allcollections-example
 - key_count: 6
-  name: Vtex Get Allinactivecollections Example
+  name: VTEX Get Allinactivecollections Example
   slug: vtex-get-allinactivecollections-example
 - key_count: 6
-  name: Vtex Get Apiaddonpvtreviewgetproductrateproductid Example
+  name: VTEX Get Apiaddonpvtreviewgetproductrateproductid Example
   slug: vtex-get-apiaddonpvtreviewgetproductrateproductid-example
 - key_count: 6
-  name: Vtex Get Apicatalog Systempubfacetscategorycategoryid Example
+  name: VTEX Get Apicatalog Systempubfacetscategorycategoryid Example
   slug: vtex-get-apicatalog-systempubfacetscategorycategoryid-example
 - key_count: 6
-  name: Vtex Get Apicatalog Systempubproductsoffersproductid Example
+  name: VTEX Get Apicatalog Systempubproductsoffersproductid Example
   slug: vtex-get-apicatalog-systempubproductsoffersproductid-example
 - key_count: 6
-  name: Vtex Get Apicatalog Systempubproductsoffersproductidskuskuid Example
+  name: VTEX Get Apicatalog Systempubproductsoffersproductidskuskuid Example
   slug: vtex-get-apicatalog-systempubproductsoffersproductidskuskuid-example
 - key_count: 6
-  name: Vtex Get Apicatalog Systempvtskustockkeepingunitidsbysaleschannel Example
+  name: VTEX Get Apicatalog Systempvtskustockkeepingunitidsbysaleschannel Example
   slug: vtex-get-apicatalog-systempvtskustockkeepingunitidsbysaleschannel-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtbrandbrandid Example
+  name: VTEX Get Apicatalogpvtbrandbrandid Example
   slug: vtex-get-apicatalogpvtbrandbrandid-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtcategorycategoryid Example
+  name: VTEX Get Apicatalogpvtcategorycategoryid Example
   slug: vtex-get-apicatalogpvtcategorycategoryid-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtcollectioncollectionid Example
+  name: VTEX Get Apicatalogpvtcollectioncollectionid Example
   slug: vtex-get-apicatalogpvtcollectioncollectionid-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtcollectioncollectionidsubcollection Example
+  name: VTEX Get Apicatalogpvtcollectioncollectionidsubcollection Example
   slug: vtex-get-apicatalogpvtcollectioncollectionidsubcollection-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtproductproductidsimilarcategory Example
+  name: VTEX Get Apicatalogpvtproductproductidsimilarcategory Example
   slug: vtex-get-apicatalogpvtproductproductidsimilarcategory-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtskuserviceskuserviceid Example
+  name: VTEX Get Apicatalogpvtskuserviceskuserviceid Example
   slug: vtex-get-apicatalogpvtskuserviceskuserviceid-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtskuservicetypeskuservicetypeid Example
+  name: VTEX Get Apicatalogpvtskuservicetypeskuservicetypeid Example
   slug: vtex-get-apicatalogpvtskuservicetypeskuservicetypeid-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtskuservicevalueskuservicevalueid Example
+  name: VTEX Get Apicatalogpvtskuservicevalueskuservicevalueid Example
   slug: vtex-get-apicatalogpvtskuservicevalueskuservicevalueid-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtspecificationnonstructured Example
+  name: VTEX Get Apicatalogpvtspecificationnonstructured Example
   slug: vtex-get-apicatalogpvtspecificationnonstructured-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtspecificationnonstructuredid Example
+  name: VTEX Get Apicatalogpvtspecificationnonstructuredid Example
   slug: vtex-get-apicatalogpvtspecificationnonstructuredid-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtspecificationspecificationid Example
+  name: VTEX Get Apicatalogpvtspecificationspecificationid Example
   slug: vtex-get-apicatalogpvtspecificationspecificationid-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtspecificationvaluespecificationvalueid Example
+  name: VTEX Get Apicatalogpvtspecificationvaluespecificationvalueid Example
   slug: vtex-get-apicatalogpvtspecificationvaluespecificationvalueid-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtstockkeepingunit Example
+  name: VTEX Get Apicatalogpvtstockkeepingunit Example
   slug: vtex-get-apicatalogpvtstockkeepingunit-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtstockkeepingunitkit Example
+  name: VTEX Get Apicatalogpvtstockkeepingunitkit Example
   slug: vtex-get-apicatalogpvtstockkeepingunitkit-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtstockkeepingunitkitkitid Example
+  name: VTEX Get Apicatalogpvtstockkeepingunitkitkitid Example
   slug: vtex-get-apicatalogpvtstockkeepingunitkitkitid-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtstockkeepingunitskuidattachment Example
+  name: VTEX Get Apicatalogpvtstockkeepingunitskuidattachment Example
   slug: vtex-get-apicatalogpvtstockkeepingunitskuidattachment-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtstockkeepingunitskuidean Example
+  name: VTEX Get Apicatalogpvtstockkeepingunitskuidean Example
   slug: vtex-get-apicatalogpvtstockkeepingunitskuidean-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtstockkeepingunitskuidfile Example
+  name: VTEX Get Apicatalogpvtstockkeepingunitskuidfile Example
   slug: vtex-get-apicatalogpvtstockkeepingunitskuidfile-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtstockkeepingunitskuidspecification Example
+  name: VTEX Get Apicatalogpvtstockkeepingunitskuidspecification Example
   slug: vtex-get-apicatalogpvtstockkeepingunitskuidspecification-example
 - key_count: 6
-  name: Vtex Get Apicatalogpvtsubcollectionsubcollectionid Example
+  name: VTEX Get Apicatalogpvtsubcollectionsubcollectionid Example
   slug: vtex-get-apicatalogpvtsubcollectionsubcollectionid-example
 - key_count: 6
-  name: Vtex Get Apilogistics Capacityresourcescarriercapacitytypeshippin Example
+  name: VTEX Get Apilogistics Capacityresourcescarriercapacitytypeshippin Example
   slug: vtex-get-apilogistics-capacityresourcescarriercapacitytypeshippin-example
 - key_count: 6
-  name: Vtex Get Apirnspubsubscriptionssubscriptionidconversation Message Example
+  name: VTEX Get Apirnspubsubscriptionssubscriptionidconversation Message Example
   slug: vtex-get-apirnspubsubscriptionssubscriptionidconversation-message-example
 - key_count: 6
-  name: Vtex Get Apistorageprofile Systemschemasprofilesystem Example
+  name: VTEX Get Apistorageprofile Systemschemasprofilesystem Example
   slug: vtex-get-apistorageprofile-systemschemasprofilesystem-example
 - key_count: 6
-  name: Vtex Get Autocomplete Suggestions Example
+  name: VTEX Get Autocomplete Suggestions Example
   slug: vtex-get-autocomplete-suggestions-example
 - key_count: 6
-  name: Vtex Get Bannersfacets Example
+  name: VTEX Get Bannersfacets Example
   slug: vtex-get-bannersfacets-example
 - key_count: 6
-  name: Vtex Get Collectionsbyseachterms Example
+  name: VTEX Get Collectionsbyseachterms Example
   slug: vtex-get-collectionsbyseachterms-example
 - key_count: 6
-  name: Vtex Get Correction Search Example
+  name: VTEX Get Correction Search Example
   slug: vtex-get-correction-search-example
 - key_count: 6
-  name: Vtex Get Facetsfacets Example
+  name: VTEX Get Facetsfacets Example
   slug: vtex-get-facetsfacets-example
 - key_count: 6
-  name: Vtex Get Product Searchfacets Example
+  name: VTEX Get Product Searchfacets Example
   slug: vtex-get-product-searchfacets-example
 - key_count: 6
-  name: Vtex Get Productsfromacollection Example
+  name: VTEX Get Productsfromacollection Example
   slug: vtex-get-productsfromacollection-example
 - key_count: 6
-  name: Vtex Get Search Suggestions Example
+  name: VTEX Get Search Suggestions Example
   slug: vtex-get-search-suggestions-example
 - key_count: 6
-  name: Vtex Get Top Searches Example
+  name: VTEX Get Top Searches Example
   slug: vtex-get-top-searches-example
 - key_count: 6
-  name: Vtex Getaccount Example
+  name: VTEX Getaccount Example
   slug: vtex-getaccount-example
 - key_count: 6
-  name: Vtex Getaccountconfig Example
+  name: VTEX Getaccountconfig Example
   slug: vtex-getaccountconfig-example
 - key_count: 6
-  name: Vtex Getaddressbypostalcode Example
+  name: VTEX Getaddressbypostalcode Example
   slug: vtex-getaddressbypostalcode-example
 - key_count: 6
-  name: Vtex Getaddressbyversion Example
+  name: VTEX Getaddressbyversion Example
   slug: vtex-getaddressbyversion-example
 - key_count: 6
-  name: Vtex Getalistofreviews Example
+  name: VTEX Getalistofreviews Example
   slug: vtex-getalistofreviews-example
 - key_count: 6
-  name: Vtex Getallcontenttypes Example
+  name: VTEX Getallcontenttypes Example
   slug: vtex-getallcontenttypes-example
 - key_count: 6
-  name: Vtex Getallpricetablesandrules Example
+  name: VTEX Getallpricetablesandrules Example
   slug: vtex-getallpricetablesandrules-example
 - key_count: 6
-  name: Vtex Getantifraudstatus Example
+  name: VTEX Getantifraudstatus Example
   slug: vtex-getantifraudstatus-example
 - key_count: 6
-  name: Vtex Getappkeysfromaccount Example
+  name: VTEX Getappkeysfromaccount Example
   slug: vtex-getappkeysfromaccount-example
 - key_count: 6
-  name: Vtex Getautoapprovevaluefromconfig Example
+  name: VTEX Getautoapprovevaluefromconfig Example
   slug: vtex-getautoapprovevaluefromconfig-example
 - key_count: 6
-  name: Vtex Getbrand Example
+  name: VTEX Getbrand Example
   slug: vtex-getbrand-example
 - key_count: 6
-  name: Vtex Getbyaccount Example
+  name: VTEX Getbyaccount Example
   slug: vtex-getbyaccount-example
 - key_count: 6
-  name: Vtex Getbyid Example
+  name: VTEX Getbyid Example
   slug: vtex-getbyid-example
 - key_count: 6
-  name: Vtex Getcartinformationbyid Example
+  name: VTEX Getcartinformationbyid Example
   slug: vtex-getcartinformationbyid-example
 - key_count: 6
-  name: Vtex Getcartinstallments Example
+  name: VTEX Getcartinstallments Example
   slug: vtex-getcartinstallments-example
 - key_count: 6
-  name: Vtex Getcategorytree Example
+  name: VTEX Getcategorytree Example
   slug: vtex-getcategorytree-example
 - key_count: 6
-  name: Vtex Getchangedetail Example
+  name: VTEX Getchangedetail Example
   slug: vtex-getchangedetail-example
 - key_count: 6
-  name: Vtex Getchangehistory Example
+  name: VTEX Getchangehistory Example
   slug: vtex-getchangehistory-example
 - key_count: 6
-  name: Vtex Getclientaddresses Example
+  name: VTEX Getclientaddresses Example
   slug: vtex-getclientaddresses-example
 - key_count: 6
-  name: Vtex Getclientprofilebyemail Example
+  name: VTEX Getclientprofilebyemail Example
   slug: vtex-getclientprofilebyemail-example
 - key_count: 6
-  name: Vtex Getcmspage Example
+  name: VTEX Getcmspage Example
   slug: vtex-getcmspage-example
 - key_count: 6
-  name: Vtex Getcomputedpricebypricetable Example
+  name: VTEX Getcomputedpricebypricetable Example
   slug: vtex-getcomputedpricebypricetable-example
 - key_count: 6
-  name: Vtex Getconversation Example
+  name: VTEX Getconversation Example
   slug: vtex-getconversation-example
 - key_count: 6
-  name: Vtex Getcoupongroupcodes Example
+  name: VTEX Getcoupongroupcodes Example
   slug: vtex-getcoupongroupcodes-example
 - key_count: 6
-  name: Vtex Getcoupongroupinformation Example
+  name: VTEX Getcoupongroupinformation Example
   slug: vtex-getcoupongroupinformation-example
 - key_count: 6
-  name: Vtex Getcredentials Example
+  name: VTEX Getcredentials Example
   slug: vtex-getcredentials-example
 - key_count: 6
-  name: Vtex Getdocument Example
+  name: VTEX Getdocument Example
   slug: vtex-getdocument-example
 - key_count: 6
-  name: Vtex Getfeedorderstatus1 Example
+  name: VTEX Getfeedorderstatus1 Example
   slug: vtex-getfeedorderstatus1-example
 - key_count: 6
-  name: Vtex Getfixedprices Example
+  name: VTEX Getfixedprices Example
   slug: vtex-getfixedprices-example
 - key_count: 6
-  name: Vtex Getfixedpricesonapricetable Example
+  name: VTEX Getfixedpricesonapricetable Example
   slug: vtex-getfixedpricesonapricetable-example
 - key_count: 6
-  name: Vtex Getgiftcardauthorizationtransaction Example
+  name: VTEX Getgiftcardauthorizationtransaction Example
   slug: vtex-getgiftcardauthorizationtransaction-example
 - key_count: 6
-  name: Vtex Getgiftcardbyid Example
+  name: VTEX Getgiftcardbyid Example
   slug: vtex-getgiftcardbyid-example
 - key_count: 6
-  name: Vtex Getgiftcardfromgiftcardprovider Example
+  name: VTEX Getgiftcardfromgiftcardprovider Example
   slug: vtex-getgiftcardfromgiftcardprovider-example
 - key_count: 6
-  name: Vtex Getgiftcardfromgiftcardproviderbyid Example
+  name: VTEX Getgiftcardfromgiftcardproviderbyid Example
   slug: vtex-getgiftcardfromgiftcardproviderbyid-example
 - key_count: 6
-  name: Vtex Getgiftcardproviderbyid Example
+  name: VTEX Getgiftcardproviderbyid Example
   slug: vtex-getgiftcardproviderbyid-example
 - key_count: 6
-  name: Vtex Getgiftcardtransactionauthorization Example
+  name: VTEX Getgiftcardtransactionauthorization Example
   slug: vtex-getgiftcardtransactionauthorization-example
 - key_count: 6
-  name: Vtex Getgiftcardtransactionbyid Example
+  name: VTEX Getgiftcardtransactionbyid Example
   slug: vtex-getgiftcardtransactionbyid-example
 - key_count: 6
-  name: Vtex Getgiftcardtransactions Example
+  name: VTEX Getgiftcardtransactions Example
   slug: vtex-getgiftcardtransactions-example
 - key_count: 6
-  name: Vtex Getgroupedarchivedcoupons Example
+  name: VTEX Getgroupedarchivedcoupons Example
   slug: vtex-getgroupedarchivedcoupons-example
 - key_count: 6
-  name: Vtex Getgroupedcoupons Example
+  name: VTEX Getgroupedcoupons Example
   slug: vtex-getgroupedcoupons-example
 - key_count: 6
-  name: Vtex Getindexbyname Example
+  name: VTEX Getindexbyname Example
   slug: vtex-getindexbyname-example
 - key_count: 6
-  name: Vtex Getindices Example
+  name: VTEX Getindices Example
   slug: vtex-getindices-example
 - key_count: 6
-  name: Vtex Getlistroles Example
+  name: VTEX Getlistroles Example
   slug: vtex-getlistroles-example
 - key_count: 6
-  name: Vtex Getlistusers Example
+  name: VTEX Getlistusers Example
   slug: vtex-getlistusers-example
 - key_count: 6
-  name: Vtex Getmatchconfig Example
+  name: VTEX Getmatchconfig Example
   slug: vtex-getmatchconfig-example
 - key_count: 6
-  name: Vtex Getnote Example
+  name: VTEX Getnote Example
   slug: vtex-getnote-example
 - key_count: 6
-  name: Vtex Getnotesbyorderid Example
+  name: VTEX Getnotesbyorderid Example
   slug: vtex-getnotesbyorderid-example
 - key_count: 6
-  name: Vtex Getnumberofusagesofacouponbatch Example
+  name: VTEX Getnumberofusagesofacouponbatch Example
   slug: vtex-getnumberofusagesofacouponbatch-example
 - key_count: 6
-  name: Vtex Getnumberofusagesofasinglecoupon Example
+  name: VTEX Getnumberofusagesofasinglecoupon Example
   slug: vtex-getnumberofusagesofasinglecoupon-example
 - key_count: 6
-  name: Vtex Getofferslist Example
+  name: VTEX Getofferslist Example
   slug: vtex-getofferslist-example
 - key_count: 6
-  name: Vtex Getorder Example
+  name: VTEX Getorder Example
   slug: vtex-getorder-example
 - key_count: 6
-  name: Vtex Getorder2 Example
+  name: VTEX Getorder2 Example
   slug: vtex-getorder2-example
 - key_count: 6
-  name: Vtex Getorderformconfiguration Example
+  name: VTEX Getorderformconfiguration Example
   slug: vtex-getorderformconfiguration-example
 - key_count: 6
-  name: Vtex Getpagedbysellerid Example
+  name: VTEX Getpagedbysellerid Example
   slug: vtex-getpagedbysellerid-example
 - key_count: 6
-  name: Vtex Getpagesbycontenttype Example
+  name: VTEX Getpagesbycontenttype Example
   slug: vtex-getpagesbycontenttype-example
 - key_count: 6
-  name: Vtex Getpaymenttransaction Example
+  name: VTEX Getpaymenttransaction Example
   slug: vtex-getpaymenttransaction-example
 - key_count: 6
-  name: Vtex Getprice Example
+  name: VTEX Getprice Example
   slug: vtex-getprice-example
 - key_count: 6
-  name: Vtex Getpricingconfig Example
+  name: VTEX Getpricingconfig Example
   slug: vtex-getpricingconfig-example
 - key_count: 6
-  name: Vtex Getpricingv2Status Example
+  name: VTEX Getpricingv2Status Example
   slug: vtex-getpricingv2status-example
 - key_count: 6
-  name: Vtex Getproduct Example
+  name: VTEX Getproduct Example
   slug: vtex-getproduct-example
 - key_count: 6
-  name: Vtex Getproductbyid Example
+  name: VTEX Getproductbyid Example
   slug: vtex-getproductbyid-example
 - key_count: 6
-  name: Vtex Getproductdescription Example
+  name: VTEX Getproductdescription Example
   slug: vtex-getproductdescription-example
 - key_count: 6
-  name: Vtex Getproductoffers Example
+  name: VTEX Getproductoffers Example
   slug: vtex-getproductoffers-example
 - key_count: 6
-  name: Vtex Getproductquery Example
+  name: VTEX Getproductquery Example
   slug: vtex-getproductquery-example
 - key_count: 6
-  name: Vtex Getproductrating Example
+  name: VTEX Getproductrating Example
   slug: vtex-getproductrating-example
 - key_count: 6
-  name: Vtex Getproductspecification Example
+  name: VTEX Getproductspecification Example
   slug: vtex-getproductspecification-example
 - key_count: 6
-  name: Vtex Getproductspecificationbyproductid Example
+  name: VTEX Getproductspecificationbyproductid Example
   slug: vtex-getproductspecificationbyproductid-example
 - key_count: 6
-  name: Vtex Getprofile Example
+  name: VTEX Getprofile Example
   slug: vtex-getprofile-example
 - key_count: 6
-  name: Vtex Getprofilebyversion Example
+  name: VTEX Getprofilebyversion Example
   slug: vtex-getprofilebyversion-example
 - key_count: 6
-  name: Vtex Getprospect Example
+  name: VTEX Getprospect Example
   slug: vtex-getprospect-example
 - key_count: 6
-  name: Vtex Getprospects Example
+  name: VTEX Getprospects Example
   slug: vtex-getprospects-example
 - key_count: 6
-  name: Vtex Getpurchaseinformation Example
+  name: VTEX Getpurchaseinformation Example
   slug: vtex-getpurchaseinformation-example
 - key_count: 6
-  name: Vtex Getreviewbyreviewid Example
+  name: VTEX Getreviewbyreviewid Example
   slug: vtex-getreviewbyreviewid-example
 - key_count: 6
-  name: Vtex Getrolesbyuser Example
+  name: VTEX Getrolesbyuser Example
   slug: vtex-getrolesbyuser-example
 - key_count: 6
-  name: Vtex Getrulesforapricetable Example
+  name: VTEX Getrulesforapricetable Example
   slug: vtex-getrulesforapricetable-example
 - key_count: 6
-  name: Vtex Getschemabyname Example
+  name: VTEX Getschemabyname Example
   slug: vtex-getschemabyname-example
 - key_count: 6
-  name: Vtex Getschemas Example
+  name: VTEX Getschemas Example
   slug: vtex-getschemas-example
 - key_count: 6
-  name: Vtex Getsegment Example
+  name: VTEX Getsegment Example
   slug: vtex-getsegment-example
 - key_count: 6
-  name: Vtex Getselleraccountconfig Example
+  name: VTEX Getselleraccountconfig Example
   slug: vtex-getselleraccountconfig-example
 - key_count: 6
-  name: Vtex Getsellersbyregion Example
+  name: VTEX Getsellersbyregion Example
   slug: vtex-getsellersbyregion-example
 - key_count: 6
-  name: Vtex Getservice Example
+  name: VTEX Getservice Example
   slug: vtex-getservice-example
 - key_count: 6
-  name: Vtex Getsession Example
+  name: VTEX Getsession Example
   slug: vtex-getsession-example
 - key_count: 6
-  name: Vtex Getskucomplementbyskucomplementid Example
+  name: VTEX Getskucomplementbyskucomplementid Example
   slug: vtex-getskucomplementbyskucomplementid-example
 - key_count: 6
-  name: Vtex Getskucomplementbyskuid Example
+  name: VTEX Getskucomplementbyskuid Example
   slug: vtex-getskucomplementbyskuid-example
 - key_count: 6
-  name: Vtex Getskucomplementsbycomplementtypeid Example
+  name: VTEX Getskucomplementsbycomplementtypeid Example
   slug: vtex-getskucomplementsbycomplementtypeid-example
 - key_count: 6
-  name: Vtex Getskucomplementsbytype Example
+  name: VTEX Getskucomplementsbytype Example
   slug: vtex-getskucomplementsbytype-example
 - key_count: 6
-  name: Vtex Getskuoffers Example
+  name: VTEX Getskuoffers Example
   slug: vtex-getskuoffers-example
 - key_count: 6
-  name: Vtex Getskuseller Example
+  name: VTEX Getskuseller Example
   slug: vtex-getskuseller-example
 - key_count: 6
-  name: Vtex Gettask Example
+  name: VTEX Gettask Example
   slug: vtex-gettask-example
 - key_count: 6
-  name: Vtex Gettransactionauthorizations Example
+  name: VTEX Gettransactionauthorizations Example
   slug: vtex-gettransactionauthorizations-example
 - key_count: 6
-  name: Vtex Gettransactioncancellations Example
+  name: VTEX Gettransactioncancellations Example
   slug: vtex-gettransactioncancellations-example
 - key_count: 6
-  name: Vtex Gettransactionsettlements Example
+  name: VTEX Gettransactionsettlements Example
   slug: vtex-gettransactionsettlements-example
 - key_count: 6
-  name: Vtex Getunmaskedaddress Example
+  name: VTEX Getunmaskedaddress Example
   slug: vtex-getunmaskedaddress-example
 - key_count: 6
-  name: Vtex Getunmaskedaddressbyversion Example
+  name: VTEX Getunmaskedaddressbyversion Example
   slug: vtex-getunmaskedaddressbyversion-example
 - key_count: 6
-  name: Vtex Getunmaskedclientaddresses Example
+  name: VTEX Getunmaskedclientaddresses Example
   slug: vtex-getunmaskedclientaddresses-example
 - key_count: 6
-  name: Vtex Getunmaskedprofile Example
+  name: VTEX Getunmaskedprofile Example
   slug: vtex-getunmaskedprofile-example
 - key_count: 6
-  name: Vtex Getunmaskedprofilebyversion Example
+  name: VTEX Getunmaskedprofilebyversion Example
   slug: vtex-getunmaskedprofilebyversion-example
 - key_count: 6
-  name: Vtex Getunmaskedprospect Example
+  name: VTEX Getunmaskedprospect Example
   slug: vtex-getunmaskedprospect-example
 - key_count: 6
-  name: Vtex Getunmaskedprospects Example
+  name: VTEX Getunmaskedprospects Example
   slug: vtex-getunmaskedprospects-example
 - key_count: 6
-  name: Vtex Getunmaskedpurchaseinformation Example
+  name: VTEX Getunmaskedpurchaseinformation Example
   slug: vtex-getunmaskedpurchaseinformation-example
 - key_count: 6
-  name: Vtex Getuser Example
+  name: VTEX Getuser Example
   slug: vtex-getuser-example
 - key_count: 6
-  name: Vtex Getversion Example
+  name: VTEX Getversion Example
   slug: vtex-getversion-example
 - key_count: 6
-  name: Vtex Getwindowtochangeseller Example
+  name: VTEX Getwindowtochangeseller Example
   slug: vtex-getwindowtochangeseller-example
 - key_count: 6
-  name: Vtex Hookconfiguration Example
+  name: VTEX Hookconfiguration Example
   slug: vtex-hookconfiguration-example
 - key_count: 6
-  name: Vtex Ignoreprofiledata Example
+  name: VTEX Ignoreprofiledata Example
   slug: vtex-ignoreprofiledata-example
 - key_count: 6
-  name: Vtex Inboundrequestbeta Example
+  name: VTEX Inboundrequestbeta Example
   slug: vtex-inboundrequestbeta-example
 - key_count: 6
-  name: Vtex Insertaffiliation Example
+  name: VTEX Insertaffiliation Example
   slug: vtex-insertaffiliation-example
 - key_count: 6
-  name: Vtex Insertrule Example
+  name: VTEX Insertrule Example
   slug: vtex-insertrule-example
 - key_count: 6
-  name: Vtex Insertskubinding Example
+  name: VTEX Insertskubinding Example
   slug: vtex-insertskubinding-example
 - key_count: 6
-  name: Vtex Installmentsoptions Example
+  name: VTEX Installmentsoptions Example
   slug: vtex-installmentsoptions-example
 - key_count: 6
-  name: Vtex Inventorybysku Example
+  name: VTEX Inventorybysku Example
   slug: vtex-inventorybysku-example
 - key_count: 6
-  name: Vtex Invoicenotification Example
+  name: VTEX Invoicenotification Example
   slug: vtex-invoicenotification-example
 - key_count: 6
-  name: Vtex Invoicenotification2 Example
+  name: VTEX Invoicenotification2 Example
   slug: vtex-invoicenotification2-example
 - key_count: 6
-  name: Vtex Items Example
+  name: VTEX Items Example
   slug: vtex-items-example
 - key_count: 6
-  name: Vtex Itemshandle Example
+  name: VTEX Itemshandle Example
   slug: vtex-itemshandle-example
 - key_count: 6
-  name: Vtex Itemsupdate Example
+  name: VTEX Itemsupdate Example
   slug: vtex-itemsupdate-example
 - key_count: 3
-  name: Vtex List Orders Example
+  name: VTEX List Orders Example
   slug: vtex-list-orders-example
 - key_count: 6
-  name: Vtex Listallgiftcardcancellationtransactions Example
+  name: VTEX Listallgiftcardcancellationtransactions Example
   slug: vtex-listallgiftcardcancellationtransactions-example
 - key_count: 6
-  name: Vtex Listallgiftcardproviders Example
+  name: VTEX Listallgiftcardproviders Example
   slug: vtex-listallgiftcardproviders-example
 - key_count: 6
-  name: Vtex Listallgiftcards Example
+  name: VTEX Listallgiftcards Example
   slug: vtex-listallgiftcards-example
 - key_count: 6
-  name: Vtex Listallgiftcardsettlementtransactions Example
+  name: VTEX Listallgiftcardsettlementtransactions Example
   slug: vtex-listallgiftcardsettlementtransactions-example
 - key_count: 6
-  name: Vtex Listallgiftcardtransactions Example
+  name: VTEX Listallgiftcardtransactions Example
   slug: vtex-listallgiftcardtransactions-example
 - key_count: 6
-  name: Vtex Listallgiftcardtransactionscancellations Example
+  name: VTEX Listallgiftcardtransactionscancellations Example
   slug: vtex-listallgiftcardtransactionscancellations-example
 - key_count: 6
-  name: Vtex Listallgiftcardtransactionssettlements Example
+  name: VTEX Listallgiftcardtransactionssettlements Example
   slug: vtex-listallgiftcardtransactionssettlements-example
 - key_count: 6
-  name: Vtex Listallskuids Example
+  name: VTEX Listallskuids Example
   slug: vtex-listallskuids-example
 - key_count: 6
-  name: Vtex Listbrand Example
+  name: VTEX Listbrand Example
   slug: vtex-listbrand-example
 - key_count: 6
-  name: Vtex Listfeeds Example
+  name: VTEX Listfeeds Example
   slug: vtex-listfeeds-example
 - key_count: 6
-  name: Vtex Listorders Example
+  name: VTEX Listorders Example
   slug: vtex-listorders-example
 - key_count: 6
-  name: Vtex Listorders2 Example
+  name: VTEX Listorders2 Example
   slug: vtex-listorders2-example
 - key_count: 6
-  name: Vtex Listpickupppointsbylocation Example
+  name: VTEX Listpickupppointsbylocation Example
   slug: vtex-listpickupppointsbylocation-example
 - key_count: 6
-  name: Vtex Listpricetables Example
+  name: VTEX Listpricetables Example
   slug: vtex-listpricetables-example
 - key_count: 6
-  name: Vtex Listsku Example
+  name: VTEX Listsku Example
   slug: vtex-listsku-example
 - key_count: 6
-  name: Vtex Listtasksbyassignee Example
+  name: VTEX Listtasksbyassignee Example
   slug: vtex-listtasksbyassignee-example
 - key_count: 6
-  name: Vtex Listversions Example
+  name: VTEX Listversions Example
   slug: vtex-listversions-example
 - key_count: 6
-  name: Vtex Manifest Example
+  name: VTEX Manifest Example
   slug: vtex-manifest-example
 - key_count: 6
-  name: Vtex Markaninvoiceaspaid Example
+  name: VTEX Markaninvoiceaspaid Example
   slug: vtex-markaninvoiceaspaid-example
 - key_count: 6
-  name: Vtex Match Example
+  name: VTEX Match Example
   slug: vtex-match-example
 - key_count: 6
-  name: Vtex Mkp Order Cancellation Example
+  name: VTEX Mkp Order Cancellation Example
   slug: vtex-mkp-order-cancellation-example
 - key_count: 6
-  name: Vtex Newnote Example
+  name: VTEX Newnote Example
   slug: vtex-newnote-example
 - key_count: 6
-  name: Vtex Newtask Example
+  name: VTEX Newtask Example
   slug: vtex-newtask-example
 - key_count: 6
-  name: Vtex Notifycarrierwithapp Example
+  name: VTEX Notifycarrierwithapp Example
   slug: vtex-notifycarrierwithapp-example
 - key_count: 6
-  name: Vtex Onholdservice Example
+  name: VTEX Onholdservice Example
   slug: vtex-onholdservice-example
 - key_count: 6
-  name: Vtex Openanaccount Example
+  name: VTEX Openanaccount Example
   slug: vtex-openanaccount-example
 - key_count: 6
-  name: Vtex Order Placement Example
+  name: VTEX Order Placement Example
   slug: vtex-order-placement-example
 - key_count: 6
-  name: Vtex Partialortotalrefundasettlement Example
+  name: VTEX Partialortotalrefundasettlement Example
   slug: vtex-partialortotalrefundasettlement-example
 - key_count: 6
-  name: Vtex Paymentdetails Example
+  name: VTEX Paymentdetails Example
   slug: vtex-paymentdetails-example
 - key_count: 6
-  name: Vtex Placefulfillmentorder Example
+  name: VTEX Placefulfillmentorder Example
   slug: vtex-placefulfillmentorder-example
 - key_count: 6
-  name: Vtex Placeorder Example
+  name: VTEX Placeorder Example
   slug: vtex-placeorder-example
 - key_count: 6
-  name: Vtex Placeorderfromexistingorderform Example
+  name: VTEX Placeorderfromexistingorderform Example
   slug: vtex-placeorderfromexistingorderform-example
 - key_count: 6
-  name: Vtex Policy Createorupdate Example
+  name: VTEX Policy Createorupdate Example
   slug: vtex-policy-createorupdate-example
 - key_count: 6
-  name: Vtex Policy Evaluate Example
+  name: VTEX Policy Evaluate Example
   slug: vtex-policy-evaluate-example
 - key_count: 6
-  name: Vtex Policy Get Example
+  name: VTEX Policy Get Example
   slug: vtex-policy-get-example
 - key_count: 6
-  name: Vtex Policy List Example
+  name: VTEX Policy List Example
   slug: vtex-policy-list-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtbrand Example
+  name: VTEX Post Apicatalogpvtbrand Example
   slug: vtex-post-apicatalogpvtbrand-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtcategory Example
+  name: VTEX Post Apicatalogpvtcategory Example
   slug: vtex-post-apicatalogpvtcategory-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtcollection Example
+  name: VTEX Post Apicatalogpvtcollection Example
   slug: vtex-post-apicatalogpvtcollection-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtproduct Example
+  name: VTEX Post Apicatalogpvtproduct Example
   slug: vtex-post-apicatalogpvtproduct-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtproductproductidsimilarcategorycategoryid Example
+  name: VTEX Post Apicatalogpvtproductproductidsimilarcategorycategoryid Example
   slug: vtex-post-apicatalogpvtproductproductidsimilarcategorycategoryid-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtproductproductidspecification Example
+  name: VTEX Post Apicatalogpvtproductproductidspecification Example
   slug: vtex-post-apicatalogpvtproductproductidspecification-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtskuattachment Example
+  name: VTEX Post Apicatalogpvtskuattachment Example
   slug: vtex-post-apicatalogpvtskuattachment-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtskuservice Example
+  name: VTEX Post Apicatalogpvtskuservice Example
   slug: vtex-post-apicatalogpvtskuservice-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtskuservicetype Example
+  name: VTEX Post Apicatalogpvtskuservicetype Example
   slug: vtex-post-apicatalogpvtskuservicetype-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtskuservicetypeattachment Example
+  name: VTEX Post Apicatalogpvtskuservicetypeattachment Example
   slug: vtex-post-apicatalogpvtskuservicetypeattachment-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtskuservicevalue Example
+  name: VTEX Post Apicatalogpvtskuservicevalue Example
   slug: vtex-post-apicatalogpvtskuservicevalue-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtspecification Example
+  name: VTEX Post Apicatalogpvtspecification Example
   slug: vtex-post-apicatalogpvtspecification-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtspecificationvalue Example
+  name: VTEX Post Apicatalogpvtspecificationvalue Example
   slug: vtex-post-apicatalogpvtspecificationvalue-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtstockkeepingunit Example
+  name: VTEX Post Apicatalogpvtstockkeepingunit Example
   slug: vtex-post-apicatalogpvtstockkeepingunit-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtstockkeepingunitkit Example
+  name: VTEX Post Apicatalogpvtstockkeepingunitkit Example
   slug: vtex-post-apicatalogpvtstockkeepingunitkit-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtstockkeepingunitskuidfile Example
+  name: VTEX Post Apicatalogpvtstockkeepingunitskuidfile Example
   slug: vtex-post-apicatalogpvtstockkeepingunitskuidfile-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtstockkeepingunitskuidspecification Example
+  name: VTEX Post Apicatalogpvtstockkeepingunitskuidspecification Example
   slug: vtex-post-apicatalogpvtstockkeepingunitskuidspecification-example
 - key_count: 6
-  name: Vtex Post Apicatalogpvtsubcollection Example
+  name: VTEX Post Apicatalogpvtsubcollection Example
   slug: vtex-post-apicatalogpvtsubcollection-example
 - key_count: 6
-  name: Vtex Post Apipricing Hubprices Example
+  name: VTEX Post Apipricing Hubprices Example
   slug: vtex-post-apipricing-hubprices-example
 - key_count: 6
-  name: Vtex Post Apiuser Rightscreateandprocessdeleteuserdata Example
+  name: VTEX Post Apiuser Rightscreateandprocessdeleteuserdata Example
   slug: vtex-post-apiuser-rightscreateandprocessdeleteuserdata-example
 - key_count: 6
-  name: Vtex Post Apivtexidapptokenlogin Example
+  name: VTEX Post Apivtexidapptokenlogin Example
   slug: vtex-post-apivtexidapptokenlogin-example
 - key_count: 6
-  name: Vtex Post Apivtexidaudiencewebstoreprovideroauthexchange Example
+  name: VTEX Post Apivtexidaudiencewebstoreprovideroauthexchange Example
   slug: vtex-post-apivtexidaudiencewebstoreprovideroauthexchange-example
 - key_count: 6
-  name: Vtex Post Apivtexidcredentialvalidate Example
+  name: VTEX Post Apivtexidcredentialvalidate Example
   slug: vtex-post-apivtexidcredentialvalidate-example
 - key_count: 6
-  name: Vtex Post Createcollection Example
+  name: VTEX Post Createcollection Example
   slug: vtex-post-createcollection-example
 - key_count: 6
-  name: Vtex Post Event Example
+  name: VTEX Post Event Example
   slug: vtex-post-event-example
 - key_count: 6
-  name: Vtex Postbrand Example
+  name: VTEX Postbrand Example
   slug: vtex-postbrand-example
 - key_count: 6
-  name: Vtex Postcancelservice Example
+  name: VTEX Postcancelservice Example
   slug: vtex-postcancelservice-example
 - key_count: 6
-  name: Vtex Postproduct Example
+  name: VTEX Postproduct Example
   slug: vtex-postproduct-example
 - key_count: 6
-  name: Vtex Previewchange Example
+  name: VTEX Previewchange Example
   slug: vtex-previewchange-example
 - key_count: 6
-  name: Vtex Pricechange Example
+  name: VTEX Pricechange Example
   slug: vtex-pricechange-example
 - key_count: 6
-  name: Vtex Processorder Example
+  name: VTEX Processorder Example
   slug: vtex-processorder-example
 - key_count: 6
-  name: Vtex Productandskuids Example
+  name: VTEX Productandskuids Example
   slug: vtex-productandskuids-example
 - key_count: 6
-  name: Vtex Productandtradepolicy Example
+  name: VTEX Productandtradepolicy Example
   slug: vtex-productandtradepolicy-example
 - key_count: 6
-  name: Vtex Productbyrefid Example
+  name: VTEX Productbyrefid Example
   slug: vtex-productbyrefid-example
 - key_count: 6
-  name: Vtex Productsearch Example
+  name: VTEX Productsearch Example
   slug: vtex-productsearch-example
 - key_count: 6
-  name: Vtex Productsearchfilteredandordered Example
+  name: VTEX Productsearchfilteredandordered Example
   slug: vtex-productsearchfilteredandordered-example
 - key_count: 6
-  name: Vtex Productsearchwhoboughtalsobought Example
+  name: VTEX Productsearchwhoboughtalsobought Example
   slug: vtex-productsearchwhoboughtalsobought-example
 - key_count: 6
-  name: Vtex Productsearchwhosawalsobought Example
+  name: VTEX Productsearchwhosawalsobought Example
   slug: vtex-productsearchwhosawalsobought-example
 - key_count: 6
-  name: Vtex Productsearchwhosawalsosaw Example
+  name: VTEX Productsearchwhosawalsosaw Example
   slug: vtex-productsearchwhosawalsosaw-example
 - key_count: 6
-  name: Vtex Productvariations Example
+  name: VTEX Productvariations Example
   slug: vtex-productvariations-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtbrandbrandid Example
+  name: VTEX Put Apicatalogpvtbrandbrandid Example
   slug: vtex-put-apicatalogpvtbrandbrandid-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtcategorycategoryid Example
+  name: VTEX Put Apicatalogpvtcategorycategoryid Example
   slug: vtex-put-apicatalogpvtcategorycategoryid-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtcollectioncollectionid Example
+  name: VTEX Put Apicatalogpvtcollectioncollectionid Example
   slug: vtex-put-apicatalogpvtcollectioncollectionid-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtproductproductid Example
+  name: VTEX Put Apicatalogpvtproductproductid Example
   slug: vtex-put-apicatalogpvtproductproductid-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtproductproductidspecificationvalue Example
+  name: VTEX Put Apicatalogpvtproductproductidspecificationvalue Example
   slug: vtex-put-apicatalogpvtproductproductidspecificationvalue-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtskuserviceskuserviceid Example
+  name: VTEX Put Apicatalogpvtskuserviceskuserviceid Example
   slug: vtex-put-apicatalogpvtskuserviceskuserviceid-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtskuservicetypeskuservicetypeid Example
+  name: VTEX Put Apicatalogpvtskuservicetypeskuservicetypeid Example
   slug: vtex-put-apicatalogpvtskuservicetypeskuservicetypeid-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtskuservicevalueskuservicevalueid Example
+  name: VTEX Put Apicatalogpvtskuservicevalueskuservicevalueid Example
   slug: vtex-put-apicatalogpvtskuservicevalueskuservicevalueid-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtspecificationspecificationid Example
+  name: VTEX Put Apicatalogpvtspecificationspecificationid Example
   slug: vtex-put-apicatalogpvtspecificationspecificationid-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtspecificationvaluespecificationvalueid Example
+  name: VTEX Put Apicatalogpvtspecificationvaluespecificationvalueid Example
   slug: vtex-put-apicatalogpvtspecificationvaluespecificationvalueid-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtstockkeepingunitcopyskuidfromskuidtofile Example
+  name: VTEX Put Apicatalogpvtstockkeepingunitcopyskuidfromskuidtofile Example
   slug: vtex-put-apicatalogpvtstockkeepingunitcopyskuidfromskuidtofile-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtstockkeepingunitskuid Example
+  name: VTEX Put Apicatalogpvtstockkeepingunitskuid Example
   slug: vtex-put-apicatalogpvtstockkeepingunitskuid-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtstockkeepingunitskuidfileskufileid Example
+  name: VTEX Put Apicatalogpvtstockkeepingunitskuidfileskufileid Example
   slug: vtex-put-apicatalogpvtstockkeepingunitskuidfileskufileid-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtstockkeepingunitskuidspecification Example
+  name: VTEX Put Apicatalogpvtstockkeepingunitskuidspecification Example
   slug: vtex-put-apicatalogpvtstockkeepingunitskuidspecification-example
 - key_count: 6
-  name: Vtex Put Apicatalogpvtsubcollectionsubcollectionid Example
+  name: VTEX Put Apicatalogpvtsubcollectionsubcollectionid Example
   slug: vtex-put-apicatalogpvtsubcollectionsubcollectionid-example
 - key_count: 6
-  name: Vtex Put Apipolicy Enginepoliciesid Example
+  name: VTEX Put Apipolicy Enginepoliciesid Example
   slug: vtex-put-apipolicy-enginepoliciesid-example
 - key_count: 6
-  name: Vtex Putbrand Example
+  name: VTEX Putbrand Example
   slug: vtex-putbrand-example
 - key_count: 6
-  name: Vtex Putindices Example
+  name: VTEX Putindices Example
   slug: vtex-putindices-example
 - key_count: 6
-  name: Vtex Putrolesinuser Example
+  name: VTEX Putrolesinuser Example
   slug: vtex-putrolesinuser-example
 - key_count: 6
-  name: Vtex Putrulebyid Example
+  name: VTEX Putrulebyid Example
   slug: vtex-putrulebyid-example
 - key_count: 6
-  name: Vtex Putselleraccountconfig Example
+  name: VTEX Putselleraccountconfig Example
   slug: vtex-putselleraccountconfig-example
 - key_count: 6
-  name: Vtex Putversion Example
+  name: VTEX Putversion Example
   slug: vtex-putversion-example
 - key_count: 6
-  name: Vtex Refundpayment Example
+  name: VTEX Refundpayment Example
   slug: vtex-refundpayment-example
 - key_count: 6
-  name: Vtex Refundthetransaction Example
+  name: VTEX Refundthetransaction Example
   slug: vtex-refundthetransaction-example
 - key_count: 6
-  name: Vtex Registerchange Example
+  name: VTEX Registerchange Example
   slug: vtex-registerchange-example
 - key_count: 6
-  name: Vtex Removeallitems Example
+  name: VTEX Removeallitems Example
   slug: vtex-removeallitems-example
 - key_count: 6
-  name: Vtex Removeallpersonaldata Example
+  name: VTEX Removeallpersonaldata Example
   slug: vtex-removeallpersonaldata-example
 - key_count: 6
-  name: Vtex Removeblockeddeliverywindows Example
+  name: VTEX Removeblockeddeliverywindows Example
   slug: vtex-removeblockeddeliverywindows-example
 - key_count: 6
-  name: Vtex Removerolefromuser Example
+  name: VTEX Removerolefromuser Example
   slug: vtex-removerolefromuser-example
 - key_count: 6
-  name: Vtex Removesinglecustomfieldvalue Example
+  name: VTEX Removesinglecustomfieldvalue Example
   slug: vtex-removesinglecustomfieldvalue-example
 - key_count: 6
-  name: Vtex Reservationbyid Example
+  name: VTEX Reservationbyid Example
   slug: vtex-reservationbyid-example
 - key_count: 6
-  name: Vtex Retrieveaaccountbyid Example
+  name: VTEX Retrieveaaccountbyid Example
   slug: vtex-retrieveaaccountbyid-example
 - key_count: 6
-  name: Vtex Retrieveinvoicebyid Example
+  name: VTEX Retrieveinvoicebyid Example
   slug: vtex-retrieveinvoicebyid-example
 - key_count: 6
-  name: Vtex Retrievestoreconfiguration Example
+  name: VTEX Retrievestoreconfiguration Example
   slug: vtex-retrievestoreconfiguration-example
 - key_count: 6
-  name: Vtex Retrychange Example
+  name: VTEX Retrychange Example
   slug: vtex-retrychange-example
 - key_count: 6
-  name: Vtex Rulebyid Example
+  name: VTEX Rulebyid Example
   slug: vtex-rulebyid-example
 - key_count: 6
-  name: Vtex Rules Example
+  name: VTEX Rules Example
   slug: vtex-rules-example
 - key_count: 6
-  name: Vtex Saveautoapproveforaccount Example
+  name: VTEX Saveautoapproveforaccount Example
   slug: vtex-saveautoapproveforaccount-example
 - key_count: 6
-  name: Vtex Saveautoapproveforaccountseller Example
+  name: VTEX Saveautoapproveforaccountseller Example
   slug: vtex-saveautoapproveforaccountseller-example
 - key_count: 6
-  name: Vtex Savemultiplereviews Example
+  name: VTEX Savemultiplereviews Example
   slug: vtex-savemultiplereviews-example
 - key_count: 6
-  name: Vtex Savereview Example
+  name: VTEX Savereview Example
   slug: vtex-savereview-example
 - key_count: 6
-  name: Vtex Saveschemabyname Example
+  name: VTEX Saveschemabyname Example
   slug: vtex-saveschemabyname-example
 - key_count: 6
-  name: Vtex Savesuggestion Example
+  name: VTEX Savesuggestion Example
   slug: vtex-savesuggestion-example
 - key_count: 6
-  name: Vtex Savesupplylot Example
+  name: VTEX Savesupplylot Example
   slug: vtex-savesupplylot-example
 - key_count: 6
-  name: Vtex Scrolldocuments Example
+  name: VTEX Scrolldocuments Example
   slug: vtex-scrolldocuments-example
 - key_count: 6
-  name: Vtex Searchallaccounts Example
+  name: VTEX Searchallaccounts Example
   slug: vtex-searchallaccounts-example
 - key_count: 6
-  name: Vtex Searchallinvoices Example
+  name: VTEX Searchallinvoices Example
   slug: vtex-searchallinvoices-example
 - key_count: 6
-  name: Vtex Searchallinvoicesofaaccount Example
+  name: VTEX Searchallinvoicesofaaccount Example
   slug: vtex-searchallinvoicesofaaccount-example
 - key_count: 6
-  name: Vtex Searchbyproducturl Example
+  name: VTEX Searchbyproducturl Example
   slug: vtex-searchbyproducturl-example
 - key_count: 6
-  name: Vtex Searchdocuments Example
+  name: VTEX Searchdocuments Example
   slug: vtex-searchdocuments-example
 - key_count: 6
-  name: Vtex Searchgiftcardsfromcartdata Example
+  name: VTEX Searchgiftcardsfromcartdata Example
   slug: vtex-searchgiftcardsfromcartdata-example
 - key_count: 6
-  name: Vtex Searchsku Example
+  name: VTEX Searchsku Example
   slug: vtex-searchsku-example
 - key_count: 6
-  name: Vtex Send Invoice Example
+  name: VTEX Send Invoice Example
   slug: vtex-send-invoice-example
 - key_count: 6
-  name: Vtex Send Tracking Information Example
+  name: VTEX Send Tracking Information Example
   slug: vtex-send-tracking-information-example
 - key_count: 6
-  name: Vtex Sendantifrauddata Example
+  name: VTEX Sendantifrauddata Example
   slug: vtex-sendantifrauddata-example
 - key_count: 6
-  name: Vtex Sendantifraudpreanalysisdata Example
+  name: VTEX Sendantifraudpreanalysisdata Example
   slug: vtex-sendantifraudpreanalysisdata-example
 - key_count: 6
-  name: Vtex Setmultiplecustomfieldvalues Example
+  name: VTEX Setmultiplecustomfieldvalues Example
   slug: vtex-setmultiplecustomfieldvalues-example
 - key_count: 6
-  name: Vtex Setsinglecustomfieldvalue Example
+  name: VTEX Setsinglecustomfieldvalue Example
   slug: vtex-setsinglecustomfieldvalue-example
 - key_count: 6
-  name: Vtex Settlegiftcardtransaction Example
+  name: VTEX Settlegiftcardtransaction Example
   slug: vtex-settlegiftcardtransaction-example
 - key_count: 6
-  name: Vtex Settlepayment Example
+  name: VTEX Settlepayment Example
   slug: vtex-settlepayment-example
 - key_count: 6
-  name: Vtex Settlethetransaction Example
+  name: VTEX Settlethetransaction Example
   slug: vtex-settlethetransaction-example
 - key_count: 6
-  name: Vtex Sku Example
+  name: VTEX Sku Example
   slug: vtex-sku-example
 - key_count: 6
-  name: Vtex Skubyalternateid Example
+  name: VTEX Skubyalternateid Example
   slug: vtex-skubyalternateid-example
 - key_count: 6
-  name: Vtex Skubyean Example
+  name: VTEX Skubyean Example
   slug: vtex-skubyean-example
 - key_count: 6
-  name: Vtex Skucontext Example
+  name: VTEX Skucontext Example
   slug: vtex-skucontext-example
 - key_count: 6
-  name: Vtex Skuidbyrefid Example
+  name: VTEX Skuidbyrefid Example
   slug: vtex-skuidbyrefid-example
 - key_count: 6
-  name: Vtex Skuidlistbyrefidlist Example
+  name: VTEX Skuidlistbyrefidlist Example
   slug: vtex-skuidlistbyrefidlist-example
 - key_count: 6
-  name: Vtex Skulistbyproductid Example
+  name: VTEX Skulistbyproductid Example
   slug: vtex-skulistbyproductid-example
 - key_count: 6
-  name: Vtex Specificationgroupinsert2 Example
+  name: VTEX Specificationgroupinsert2 Example
   slug: vtex-specificationgroupinsert2-example
 - key_count: 6
-  name: Vtex Specificationsbycategoryid Example
+  name: VTEX Specificationsbycategoryid Example
   slug: vtex-specificationsbycategoryid-example
 - key_count: 6
-  name: Vtex Specificationsfield Example
+  name: VTEX Specificationsfield Example
   slug: vtex-specificationsfield-example
 - key_count: 6
-  name: Vtex Specificationsgetfieldvalue Example
+  name: VTEX Specificationsgetfieldvalue Example
   slug: vtex-specificationsgetfieldvalue-example
 - key_count: 6
-  name: Vtex Specificationsgroupget Example
+  name: VTEX Specificationsgroupget Example
   slug: vtex-specificationsgroupget-example
 - key_count: 6
-  name: Vtex Specificationsgrouplistbycategory Example
+  name: VTEX Specificationsgrouplistbycategory Example
   slug: vtex-specificationsgrouplistbycategory-example
 - key_count: 6
-  name: Vtex Specificationsinsertfield Example
+  name: VTEX Specificationsinsertfield Example
   slug: vtex-specificationsinsertfield-example
 - key_count: 6
-  name: Vtex Specificationsinsertfieldupdate Example
+  name: VTEX Specificationsinsertfieldupdate Example
   slug: vtex-specificationsinsertfieldupdate-example
 - key_count: 6
-  name: Vtex Specificationsinsertfieldvalue Example
+  name: VTEX Specificationsinsertfieldvalue Example
   slug: vtex-specificationsinsertfieldvalue-example
 - key_count: 6
-  name: Vtex Specificationstreebycategoryid Example
+  name: VTEX Specificationstreebycategoryid Example
   slug: vtex-specificationstreebycategoryid-example
 - key_count: 6
-  name: Vtex Specificationsupdatefieldvalue Example
+  name: VTEX Specificationsupdatefieldvalue Example
   slug: vtex-specificationsupdatefieldvalue-example
 - key_count: 6
-  name: Vtex Specificationsvaluesbyfieldid Example
+  name: VTEX Specificationsvaluesbyfieldid Example
   slug: vtex-specificationsvaluesbyfieldid-example
 - key_count: 6
-  name: Vtex Starthandling Example
+  name: VTEX Starthandling Example
   slug: vtex-starthandling-example
 - key_count: 6
-  name: Vtex Stopantifraudanalysisoptional Example
+  name: VTEX Stopantifraudanalysisoptional Example
   slug: vtex-stopantifraudanalysisoptional-example
 - key_count: 6
-  name: Vtex Testjsonataexpression Example
+  name: VTEX Testjsonataexpression Example
   slug: vtex-testjsonataexpression-example
 - key_count: 6
-  name: Vtex Trackingevents Example
+  name: VTEX Trackingevents Example
   slug: vtex-trackingevents-example
 - key_count: 6
-  name: Vtex Transactiondetails Example
+  name: VTEX Transactiondetails Example
   slug: vtex-transactiondetails-example
 - key_count: 6
-  name: Vtex Transactionsettlementdetails Example
+  name: VTEX Transactionsettlementdetails Example
   slug: vtex-transactionsettlementdetails-example
 - key_count: 6
-  name: Vtex Unarchivedcoupongroup Example
+  name: VTEX Unarchivedcoupongroup Example
   slug: vtex-unarchivedcoupongroup-example
 - key_count: 6
-  name: Vtex Update Tracking Status Example
+  name: VTEX Update Tracking Status Example
   slug: vtex-update-tracking-status-example
 - key_count: 6
-  name: Vtex Updateaffiliation Example
+  name: VTEX Updateaffiliation Example
   slug: vtex-updateaffiliation-example
 - key_count: 6
-  name: Vtex Updateantifraudtransactionsoptional Example
+  name: VTEX Updateantifraudtransactionsoptional Example
   slug: vtex-updateantifraudtransactionsoptional-example
 - key_count: 6
-  name: Vtex Updateappkey Example
+  name: VTEX Updateappkey Example
   slug: vtex-updateappkey-example
 - key_count: 6
-  name: Vtex Updateclientaddress Example
+  name: VTEX Updateclientaddress Example
   slug: vtex-updateclientaddress-example
 - key_count: 6
-  name: Vtex Updateclientprofile Example
+  name: VTEX Updateclientprofile Example
   slug: vtex-updateclientprofile-example
 - key_count: 6
-  name: Vtex Updateemailanddescriptionofaaccount Example
+  name: VTEX Updateemailanddescriptionofaaccount Example
   slug: vtex-updateemailanddescriptionofaaccount-example
 - key_count: 6
-  name: Vtex Updateentiredocument Example
+  name: VTEX Updateentiredocument Example
   slug: vtex-updateentiredocument-example
 - key_count: 6
-  name: Vtex Updatefeed Example
+  name: VTEX Updatefeed Example
   slug: vtex-updatefeed-example
 - key_count: 6
-  name: Vtex Updateinventorybyskuandwarehouse Example
+  name: VTEX Updateinventorybyskuandwarehouse Example
   slug: vtex-updateinventorybyskuandwarehouse-example
 - key_count: 6
-  name: Vtex Updateorderformconfiguration Example
+  name: VTEX Updateorderformconfiguration Example
   slug: vtex-updateorderformconfiguration-example
 - key_count: 6
-  name: Vtex Updateorderstatus Example
+  name: VTEX Updateorderstatus Example
   slug: vtex-updateorderstatus-example
 - key_count: 6
-  name: Vtex Updatepartialdocument Example
+  name: VTEX Updatepartialdocument Example
   slug: vtex-updatepartialdocument-example
 - key_count: 6
-  name: Vtex Updatepartialinvoicesendtrackingnumber Example
+  name: VTEX Updatepartialinvoicesendtrackingnumber Example
   slug: vtex-updatepartialinvoicesendtrackingnumber-example
 - key_count: 6
-  name: Vtex Updateprospect Example
+  name: VTEX Updateprospect Example
   slug: vtex-updateprospect-example
 - key_count: 6
-  name: Vtex Updatepurchaseinformation Example
+  name: VTEX Updatepurchaseinformation Example
   slug: vtex-updatepurchaseinformation-example
 - key_count: 6
-  name: Vtex Updateservice Example
+  name: VTEX Updateservice Example
   slug: vtex-updateservice-example
 - key_count: 6
-  name: Vtex Updatetrackingstatus Example
+  name: VTEX Updatetrackingstatus Example
   slug: vtex-updatetrackingstatus-example
 - key_count: 6
-  name: Vtex Updatewindowtochangeseller Example
+  name: VTEX Updatewindowtochangeseller Example
   slug: vtex-updatewindowtochangeseller-example
 - key_count: 6
-  name: Vtex Uploadfile Example
+  name: VTEX Uploadfile Example
   slug: vtex-uploadfile-example
 - key_count: 6
-  name: Vtex Upsert Merchant Connection Example
+  name: VTEX Upsert Merchant Connection Example
   slug: vtex-upsert-merchant-connection-example
 - key_count: 6
-  name: Vtex Upsertmapping Example
+  name: VTEX Upsertmapping Example
   slug: vtex-upsertmapping-example
 - key_count: 6
-  name: Vtex Userorderdetails Example
+  name: VTEX Userorderdetails Example
   slug: vtex-userorderdetails-example
 - key_count: 6
-  name: Vtex Userorderslist Example
+  name: VTEX Userorderslist Example
   slug: vtex-userorderslist-example
 - key_count: 6
-  name: Vtex Validatedocumentbyclusters Example
+  name: VTEX Validatedocumentbyclusters Example
   slug: vtex-validatedocumentbyclusters-example
 - key_count: 6
-  name: Vtex Warehousebyid Example
+  name: VTEX Warehousebyid Example
   slug: vtex-warehousebyid-example
 features:
 - 'Starter subscription: $250-$500/mo minimum + GMV fees'
@@ -2685,7 +2690,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Vtex Finops
+  name: VTEX Finops
   primary_unit: ''
   service_category: Composable Commerce
   slug: vtex-finops
@@ -4658,10 +4663,10 @@ json_schemas:
   property_count: 3
   slug: vtex-warehousedock1
 json_structures:
-- name: Vtex Order Structure
+- name: VTEX Order Structure
   property_count: 0
   slug: vtex-order-structure
-- name: Vtex Structure
+- name: VTEX Structure
   property_count: 0
   slug: vtex-structure
 jsonld:
@@ -4674,7 +4679,7 @@ modified: '2026-05-19'
 name: VTEX
 nav: Providers
 network: true
-overview: 'VTEX publishes 142 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Addresses API, Anti-Fraud Flow API, and 139 more. Tagged areas include Commerce, E-Commerce, Retail, Marketplace, and Payments.
+overview: 'VTEX publishes 44 API contracts, indexed on the [APIs.io](https://apis.io/) network as 142 APIs, including Account API, Addresses API, Anti-Fraud Flow API, and 139 more. Tagged areas include Commerce, E-Commerce, Retail, Marketplace, and Payments.
 
 
   The VTEX catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -4682,13 +4687,13 @@ overview: 'VTEX publishes 142 API contracts indexed on the [APIs.io](https://api
 
   VTEX''s developer surface includes authentication, developer portal, changelog, support, engineering blog, and 19 more developer resources.'
 plans:
-- name: Vtex Plans Pricing
+- name: VTEX Plans Pricing
   plan_count: 2
   slug: vtex-plans-pricing
-random_paper: 23
+random_paper: 13
 rate_limits:
 - limit_count: 4
-  name: Vtex Rate Limits
+  name: VTEX Rate Limits
   slug: vtex-rate-limits
 rules:
 - authorship: generated
@@ -4716,9 +4721,26 @@ rules:
   slug: vtex-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 19.5
+      score: 20.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 43.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.34
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
@@ -4726,13 +4748,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 56.9
+    contract_quality: 62.5
     developer_ergonomics: 45.2
-    discoverability: 71.4
-    operational_transparency: 55.3
-  previous_composite: 47.5
+    discoverability: 78.6
+    operational_transparency: 54.8
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     contracts:
@@ -4746,8 +4768,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -4755,15 +4777,15 @@ score:
 screenshot: https://apis.io/screenshots/vtex/vtex-2026-06-20T201148.png
 security:
 - kind: authentication
-  name: Vtex Authentication
+  name: VTEX Authentication
   slug: vtex-authentication
   summary_line: apiKey/http · 8 schemes
 - kind: domain-security
-  name: Vtex Domain Security
+  name: VTEX Domain Security
   slug: vtex-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Vtex Vulnerability Disclosure
+  name: VTEX Vulnerability Disclosure
   slug: vtex-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: vtex

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - baseURL: https://portal.example.com/v1
@@ -434,6 +438,41 @@ common:
   title: Solo.io Enterprise Platform Vocabulary
   type: Vocabulary
   url: vocabulary/solo-io-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/solo-io/terms/solo-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/solo-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/solo-io/privacy/solo-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/solo-io-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/solo-io/deprecation/solo-io-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/solo-io-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/solo-io/compliance/solo-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/solo-io-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/solo-io/eligibility/solo-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/solo-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/solo-io/ai-preferences/solo-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/solo-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/solo-io/data-license/solo-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/solo-io-data-license.yml
 crds:
 - name: solo io agentgateway agentgatewaybackends
   url: https://artifacts.apis.io/solo-io/crd/solo-io-agentgateway-agentgatewaybackends.yaml
@@ -481,10 +520,10 @@ created: '2026-08-02'
 description: Solo.io is a cloud-native application-networking company founded in 2017 that builds enterprise and open-source API gateways, service mesh, and agentic-AI infrastructure. Its products include Kgateway Enterprise (formerly Gloo Gateway), an Envoy-powered Kubernetes Gateway API ingress and API gateway; Solo Enterprise for Istio (formerly Gloo Mesh), a hardened Istio service mesh with ambient mode; Agentgateway Enterprise, a Rust-based AI-native gateway for LLM, MCP, and A2A traffic; Kagent Enterprise, a Kubernetes-native agent runtime; and Agentregistry Enterprise, a registry for agents, MCP servers, and AI tools. Solo.io also ships Gloo Portal, a developer portal whose Portal Server REST API manages API products, teams, apps, subscriptions, API keys, and OAuth credentials, and contributes the kgateway, agentgateway, kagent, and Istio ambient-mesh open-source projects.
 examples:
 - key_count: 5
-  name: Solo Io Agentgateway Backend Example
+  name: Solo.io Agentgateway Backend Example
   slug: solo-io-agentgateway-backend-example
 - key_count: 5
-  name: Solo Io Gloo Upstream Kube Example
+  name: Solo.io Gloo Upstream Kube Example
   slug: solo-io-gloo-upstream-kube-example
 features:
 - description: Native support for the Kubernetes Gateway API standard for traffic management.
@@ -510,7 +549,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Solo Io Finops
+  name: Solo.io Finops
   primary_unit: ''
   service_category: ''
   slug: solo-io-finops
@@ -548,10 +587,10 @@ json_schemas:
   property_count: 5
   slug: solo-io-gloo-virtual-service
 json_structures:
-- name: Solo Io Agentgateway Structure
+- name: Solo.io Agentgateway Structure
   property_count: 0
   slug: solo-io-agentgateway-structure
-- name: Solo Io Kgateway Structure
+- name: Solo.io Kgateway Structure
   property_count: 0
   slug: solo-io-kgateway-structure
 jsonld:
@@ -568,21 +607,21 @@ modified: '2026-08-08'
 name: Solo.io
 nav: Providers
 network: true
-overview: 'Solo.io publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, API Products API, Applications API, and 12 more. Tagged areas include Company, API Gateway, Service Mesh, Kubernetes, and Istio.
+overview: 'Solo.io publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including API Keys API, API Products API, Applications API, and 12 more. Tagged areas include Company, API Gateway, Service Mesh, Kubernetes, and Istio.
 
 
   The Solo.io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Solo.io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 53 more developer resources.'
+  Solo.io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 60 more developer resources.'
 plans:
-- name: Solo Io Plans Pricing
+- name: Solo.io Plans Pricing
   plan_count: 0
   slug: solo-io-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Solo Io Rate Limits
+  name: Solo.io Rate Limits
   slug: solo-io-rate-limits
 rules:
 - authorship: generated
@@ -598,26 +637,48 @@ rules:
   slug: solo-io-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 60.4
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: base
+      contribution: -3.71
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 62.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.34
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 47
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 28.0
     contract_quality: 65.2
     developer_ergonomics: 78.6
     discoverability: 76.7
-    operational_transparency: 52.6
+    operational_transparency: 54.8
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 60.2
+  previous_composite: 62.3
   provenance:
     conformance: derived
     contracts:
@@ -633,8 +694,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -642,19 +703,19 @@ score:
 screenshot: https://apis.io/screenshots/solo-io/solo-io-2026-06-20T194151.png
 security:
 - kind: authentication
-  name: Solo Io Authentication
+  name: Solo.io Authentication
   slug: solo-io-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Solo Io Domain Security
+  name: Solo.io Domain Security
   slug: solo-io-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Solo Io Vulnerability Disclosure
+  name: Solo.io Vulnerability Disclosure
   slug: solo-io-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Solo Io Trust Center
+  name: Solo.io Trust Center
   slug: solo-io-trust-center
   summary_line: trust center published
 skill_count: 4

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-11-06'
+  score: 51.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -56,41 +60,123 @@ apis:
   baseurl_source: declared
   description: Create, read, update, and delete workout activities. Activities represent recorded workouts including runs, rides, swims, and 200+ other sport types.
   name: Strava Activities API
+  phrasing_intents:
+  - id: createActivity
+    intent: Create a manual activity
+    question: How do I log a workout I did without a GPS watch?
+  - id: getActivityById
+    intent: Get an activity
+    question: How do I see the details of one workout?
+  - id: updateActivityById
+    intent: Update an activity
+    question: Can I change the name or description of a workout I already logged?
+  - id: getLoggedInAthleteActivities
+    intent: List my activities
+    question: What activities has my athlete account done recently?
+  - id: getLapsByActivityId
+    intent: List an activity's laps
+    question: How do I see the lap splits of a workout?
+  - id: getCommentsByActivityId
+    intent: List comments on an activity
+    question: Who commented on a particular workout?
+  - id: getKudoersByActivityId
+    intent: List who gave kudos on an activity
+    question: Who gave kudos on a workout I posted?
+  phrasing_ops: 7
   slug: strava-activities-api
 - baseURL: https://www.strava.com/api/v3
   baseurl_source: declared
   description: Access athlete profiles and statistics. Retrieve the authenticated athlete's profile and update their preferences.
   name: Strava Athletes API
+  phrasing_intents:
+  - id: getLoggedInAthlete
+    intent: Get my own profile and stats
+    question: What are my own Strava profile details and fitness stats?
+  - id: updateLoggedInAthlete
+    intent: Update my own weight and city
+    question: How do I change my own weight on Strava?
+  - id: getLoggedInAthleteZones
+    intent: Get my own heart rate and power zones
+    question: What are my own heart rate and power zones?
+  - id: getAthleteStats
+    intent: Get an athlete's year-to-date stats
+    question: What are the year-to-date totals for a given athlete?
+  phrasing_ops: 4
   slug: strava-athletes-api
 - baseURL: https://www.strava.com/api/v3
   baseurl_source: declared
   description: Access Strava clubs — groups of athletes. View club details, members, and recent club activities.
   name: Strava Clubs API
+  phrasing_intents:
+  - id: getClubById
+    intent: Get a club
+    question: What are the details of a Strava club?
+  - id: getClubActivitiesById
+    intent: List a club's recent activities
+    question: What have club members been doing recently?
+  - id: getLoggedInAthleteClubs
+    intent: List clubs I belong to
+    question: Which clubs am I a member of?
+  phrasing_ops: 3
   slug: strava-clubs-api
 - baseURL: https://www.strava.com/api/v3
   baseurl_source: declared
   description: Access athlete gear (bikes and shoes) used during activities.
   name: Strava Gear API
+  phrasing_intents:
+  - id: getGearById
+    intent: Get a piece of equipment
+    question: How do I look up a bike or shoe I own by its gear ID?
+  phrasing_ops: 1
   slug: strava-gear-api
 - baseURL: https://www.strava.com/api/v3
   baseurl_source: declared
   description: Access and manage athlete-created routes. Routes are planned courses for rides or runs.
   name: Strava Routes API
+  phrasing_intents:
+  - id: getRoutesByAthleteId
+    intent: List routes I created
+    question: Which routes have I saved on Strava?
+  - id: getRouteById
+    intent: Get one saved route
+    question: How do I look up a route by its ID?
+  phrasing_ops: 2
   slug: strava-routes-api
 - baseURL: https://www.strava.com/api/v3
   baseurl_source: declared
   description: Access segment efforts — an athlete's attempt at a specific segment. Includes time, pace, and power data for each effort.
   name: Strava Segment Efforts API
+  phrasing_intents:
+  - id: getSegmentEffortById
+    intent: Get one of my segment efforts
+    question: How do I see the time and pace of a segment effort I posted?
+  phrasing_ops: 1
   slug: strava-segment-efforts-api
 - baseURL: https://www.strava.com/api/v3
   baseurl_source: declared
   description: Access segments — specific sections of road or trail that athletes compete on. View segment details, starred segments, and leaderboards.
   name: Strava Segments API
+  phrasing_intents:
+  - id: getSegmentById
+    intent: Get a segment
+    question: What are the details of a Strava segment?
+  - id: getLoggedInAthleteStarredSegments
+    intent: List my starred segments
+    question: Which segments have I starred?
+  - id: getLeaderboardBySegmentId
+    intent: Get a segment's leaderboard
+    question: Who has the fastest time on a segment?
+  phrasing_ops: 3
   slug: strava-segments-api
 - baseURL: https://www.strava.com/api/v3
   baseurl_source: declared
   description: Access time-series data streams for activities and segments, including GPS coordinates, heart rate, power, cadence, speed, and altitude.
   name: Strava Streams API
+  phrasing_intents:
+  - id: getActivityStreams
+    intent: Get an activity's streams
+    question: Can I get heart rate and cadence data for a ride as separate streams?
+  phrasing_ops: 1
   slug: strava-streams-api
 artifact_total: 36
 asyncapis:
@@ -243,6 +329,26 @@ common:
   title: ''
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/strava/refs/heads/main/json-ld/strava-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/strava/terms/strava-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/strava-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/strava/privacy/strava-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/strava-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/strava/eligibility/strava-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/strava-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/strava/data-license/strava-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/strava-data-license.yml
 created: '2025-03-01'
 description: 'Strava is a popular fitness tracking app and social network that allows athletes to track and analyze workouts including running, cycling, swimming, and 200+ other sport types. The Strava API enables developers to access athlete profiles, activities, segments, routes, clubs, gear, and time-series data streams. OAuth 2.0 is used for authentication with granular scope control. Rate limits apply: 100 requests per 15 minutes, 1000 per day.'
 examples:
@@ -286,18 +392,18 @@ modified: '2026-05-30'
 name: Strava
 nav: Providers
 network: true
-overview: 'Strava publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Athletes API, Clubs API, and 5 more. Tagged areas include Cycling, Fitness, Fitness Tracking, Running, and Sports.
+overview: 'Strava publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Activities API, Athletes API, Clubs API, and 5 more. Tagged areas include Cycling, Fitness, Fitness Tracking, Running, and Sports.
 
 
   The Strava catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Strava''s developer surface includes authentication, documentation, engineering blog, signup flow, and 23 more developer resources.'
+  Strava''s developer surface includes authentication, documentation, engineering blog, signup flow, and 27 more developer resources.'
 plans:
 - name: Strava Plans Pricing
   plan_count: 3
   slug: strava-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Strava Rate Limits
@@ -345,9 +451,26 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: developing
-  composite: 50.0
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.49
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
@@ -355,13 +478,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 46.8
     contract_governance: 13.6
-    contract_quality: 63.3
+    contract_quality: 65.1
     developer_ergonomics: 48.8
     discoverability: 68.3
-    operational_transparency: 44.7
-  previous_composite: 50.0
+    operational_transparency: 42.9
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     contracts:
@@ -376,8 +499,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

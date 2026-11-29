@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 19.4
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Human Review & Approval REST API as documented
@@ -151,14 +155,14 @@ modified: '2026-10-30'
 name: agentfabric-dev
 nav: Providers
 network: true
-overview: 'agentfabric-dev is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, HumanReview, MCP, and REST.
+overview: 'agentfabric-dev is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Human Review, MCP, and REST.
 
 
   The agentfabric-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   agentfabric-dev''s developer surface includes authentication, documentation, getting-started guide, signup flow, and 11 more developer resources.'
-random_paper: 18
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -173,24 +177,35 @@ rules:
     warn: 1
   slug: agentfabric-dev-rules
 score:
-  band: emerging
-  composite: 22.3
+  band: thin
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    base: 27.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.76
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 22.0
-    contract_quality: 26.0
-    developer_ergonomics: 27.4
-    discoverability: 62.5
+    contract_quality: 28.9
+    developer_ergonomics: 42.9
+    discoverability: 69.6
     operational_transparency: 0.0
-  previous_composite: 26.7
+  previous_composite: 26.8
   provenance:
     conformance: derived
     contracts:
@@ -204,9 +219,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -215,18 +230,18 @@ score:
 screenshot: https://apis.io/screenshots/agentfabric-dev/agentfabric-dev-2026-11-03T120353.png
 security:
 - kind: authentication
-  name: Agentfabric Dev Authentication
+  name: agentfabric-dev Authentication
   slug: agentfabric-dev-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Agentfabric Dev Domain Security
+  name: agentfabric-dev Domain Security
   slug: agentfabric-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: agentfabric-dev
 tags:
 - Company
 - Artificial Intelligence
-- HumanReview
+- Human Review
 - MCP
 - REST
 - Automation

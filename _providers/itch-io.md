@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Itch Io Agentic Access
+  name: Itch.io Agentic Access
   operation_count: 36
   slug: itch-io-agentic-access
   summary_line: 36 operations · 10 acting
@@ -55,56 +59,177 @@ apis:
   baseurl_source: declared
   description: Authentication operations
   name: Itch.io Auth API
+  phrasing_intents:
+  - id: loginWithPassword
+    intent: Log in with username and password
+    question: How do I sign in to itch.io with my username and password?
+  - id: totpVerify
+    intent: Verify a TOTP code
+    question: How do I complete two-factor authentication after the first login step?
+  phrasing_ops: 2
   slug: itch-io-auth-api
 - baseURL: https://api.itch.io
   baseurl_source: declared
   description: Operations related to wharf builds
   name: Itch.io Builds API
+  phrasing_intents:
+  - id: listUploadBuilds
+    intent: List builds of an upload
+    question: What builds exist for a game upload?
+  - id: getBuild
+    intent: Get a build's details
+    question: How do I look up one build by its ID?
+  - id: getBuildUpgradePath
+    intent: Find the path from one build to another
+    question: How do I go from an older build to a newer one?
+  - id: getBuildScannedArchive
+    intent: Get a build's scanned archive metadata
+    question: What did the archive scanner find on a build?
+  phrasing_ops: 4
   slug: itch-io-builds-api
 - baseURL: https://api.itch.io
   baseurl_source: declared
   description: Operations related to game bundles
   name: Itch.io Bundles API
+  phrasing_intents:
+  - id: getBundleGames
+    intent: List the games in a bundle
+    question: Which games are included in a bundle I own?
+  - id: claimBundleGame
+    intent: Claim a download key for a bundle game
+    question: How do I get a download key for a game I bought in a bundle?
+  phrasing_ops: 2
   slug: itch-io-bundles-api
 - baseURL: https://api.itch.io
   baseurl_source: declared
   description: Operations related to user game collections
   name: Itch.io Collections API
+  phrasing_intents:
+  - id: getCollection
+    intent: Get a collection
+    question: How do I look up a collection by its ID?
+  - id: getCollectionGames
+    intent: List the games in a collection
+    question: Which games are in a particular collection?
+  phrasing_ops: 2
   slug: itch-io-collections-api
 - baseURL: https://api.itch.io
   baseurl_source: declared
   description: The Downloads API from Itch.io — 1 operation(s) for downloads.
   name: Itch.io Downloads API
+  phrasing_intents:
+  - id: newDownloadSession
+    intent: Start a download session for a game
+    question: How do I get accurate download analytics for a game?
+  phrasing_ops: 1
   slug: itch-io-downloads-api
 - baseURL: https://api.itch.io
   baseurl_source: declared
   description: Operations related to itch.io game pages
   name: Itch.io Games API
+  phrasing_intents:
+  - id: getGame
+    intent: Get a game by ID
+    question: How do I look up a game's details from its ID?
+  phrasing_ops: 1
   slug: itch-io-games-api
 - baseURL: https://api.itch.io
   baseurl_source: declared
   description: Operations related to the authenticated user's profile
   name: Itch.io Profile API
+  phrasing_intents:
+  - id: getProfile
+    intent: Get my own itch.io profile
+    question: What account details does my API key belong to?
+  - id: listProfileGames
+    intent: List games I develop
+    question: Which games can I edit as a developer?
+  - id: listProfileOwnedKeys
+    intent: List my download keys
+    question: Which download keys do I own?
+  - id: listProfileCollections
+    intent: List my collections
+    question: What collections are linked to my account?
+  - id: listProfileOwnedBundles
+    intent: List bundles I own
+    question: Which bundles has my account purchased?
+  - id: listProfileBuilds
+    intent: List builds across my games
+    question: What builds have I uploaded across all my games?
+  phrasing_ops: 6
   slug: itch-io-profile-api
 - baseURL: https://api.itch.io
   baseurl_source: declared
   description: Search operations
   name: Itch.io Search API
+  phrasing_intents:
+  - id: searchGames
+    intent: Search published games
+    question: How do I find itch.io games by keyword?
+  - id: searchUsers
+    intent: Search itch.io users
+    question: How do I find a developer or user by name?
+  phrasing_ops: 2
   slug: itch-io-search-api
 - baseURL: https://api.itch.io
   baseurl_source: declared
   description: Operations related to game uploads and downloads
   name: Itch.io Uploads API
+  phrasing_intents:
+  - id: listGameUploads
+    intent: List a game's uploads
+    question: Which files have been uploaded for my game?
+  - id: getUpload
+    intent: Get an upload
+    question: What are the details of one upload?
+  - id: listUploadBuilds
+    intent: List builds of an upload
+    question: What builds exist for a file upload?
+  - id: getUploadScannedArchive
+    intent: Get scanned archive metadata for an upload
+    question: What did the virus scan find for a file upload?
+  phrasing_ops: 4
   slug: itch-io-uploads-api
 - baseURL: https://api.itch.io
   baseurl_source: declared
   description: User lookup operations
   name: Itch.io Users API
+  phrasing_intents:
+  - id: getUser
+    intent: Get a user's profile
+    question: How do I look up a user's profile by ID?
+  phrasing_ops: 1
   slug: itch-io-users-api
 - baseURL: https://api.itch.io
   baseurl_source: declared
   description: Wharf build infrastructure operations (butler/CI integration)
   name: Itch.io Wharf API
+  phrasing_intents:
+  - id: wharfStatus
+    intent: Check the Wharf build infrastructure status
+    question: Is the Wharf build infrastructure up right now?
+  - id: listChannels
+    intent: List a game's Wharf channels
+    question: Which channels exist for a game on Wharf?
+  - id: getChannel
+    intent: Get a Wharf channel
+    question: What are the details of one channel on a game?
+  - id: createBuild
+    intent: Create a Wharf build
+    question: How do I push a new build for a game?
+  - id: getWharfBuild
+    intent: Get a Wharf build
+    question: What are the details of a build by its ID?
+  - id: listBuildFiles
+    intent: List files in a Wharf build
+    question: Which files are in a build?
+  - id: createBuildFile
+    intent: Add a file entry to a Wharf build
+    question: How do I register a new file for a build?
+  - id: finalizeBuildFile
+    intent: Finalize a Wharf build file upload
+    question: How do I confirm a file upload for a build?
+  phrasing_ops: 12
   slug: itch-io-wharf-api
 artifact_total: 37
 collections:
@@ -142,6 +267,11 @@ collections:
   name: Itch.io Auth Wharf API
   slug: open-itch-io-wharf-api
 common:
+- group: other
+  href: https://artifacts.apis.io/itch-io/capabilities/itch-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/itch-io-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/itch-io/agentic-access/itch-io-agentic-access.yml
   title: ''
@@ -243,18 +373,18 @@ modified: '2026-06-13'
 name: Itch.io
 nav: Providers
 network: true
-overview: 'Itch.io publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Builds API, Bundles API, and 8 more. Tagged areas include Games, Indie Games, Game Distribution, Game Marketplace, and Developers.
+overview: 'Itch.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Auth API, Builds API, Bundles API, and 8 more. Tagged areas include Games, Indie Games, Game Distribution, Game Marketplace, and Developers.
 
 
   The Itch.io catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Itch.io''s developer surface includes authentication, documentation, engineering blog, pricing, and 10 more developer resources.'
+  Itch.io''s developer surface includes authentication, documentation, engineering blog, pricing, and 11 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -273,9 +403,26 @@ rules:
   slug: itch-io-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.32
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 42.3
     catalog_earned_first_party: 0.0
     catalog_gap: 72.8
@@ -283,13 +430,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 52.7
+    contract_quality: 59.3
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 30.4
+    operational_transparency: 19.0
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     contracts:
@@ -302,9 +449,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -312,11 +459,11 @@ score:
 screenshot: https://apis.io/screenshots/itch-io/itch-io-2026-08-17T123919.png
 security:
 - kind: authentication
-  name: Itch Io Authentication
+  name: Itch.io Authentication
   slug: itch-io-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Itch Io Domain Security
+  name: Itch.io Domain Security
   slug: itch-io-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: itch-io

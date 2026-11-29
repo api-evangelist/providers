@@ -13,41 +13,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: conformant
-    agent_skills: derived
+    agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 68.0
-  scored_at: '2026-11-06'
+  score: 76.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 74
+- acting_count: 72
   human_in_the_loop: 8
-  name: Infiniteaudience Ai Agentic Access
+  name: Infinite Audience Agentic Access
   operation_count: 131
   slug: infiniteaudience-ai-agentic-access
-  summary_line: 131 operations · 74 acting · 8 human-in-the-loop
+  summary_line: 131 operations · 72 acting · 8 human-in-the-loop
 api_count: 1
 apis:
 - description: Remote, OAuth-protected Model Context Protocol server for exploring signals, building segments and running approved workflows from an assistant.
@@ -55,6 +58,7 @@ apis:
   slug: infinite-audience-mcp
 - baseURL: https://api.infiniteaudience.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Agent-to-Agent task protocol
   name: Infinite Audience A2A API
   slug: infiniteaudience-ai-a2a-api
@@ -105,6 +109,7 @@ apis:
   slug: infiniteaudience-ai-mcp-api
 - baseURL: https://api.infiniteaudience.ai
   baseurl_source: declared
+  conformant_ops: 6
   description: OAuth 2.0 authorization server for confidential integrations and delegated REST, MCP, and A2A clients. Authenticate on behalf of one of your customers via the standard authorization-code flow with PKC
   name: Infinite Audience OAuth API
   slug: infiniteaudience-ai-oauth-api
@@ -138,7 +143,7 @@ apis:
   description: Monitor async audience pipeline progress (similarity and propensity subtypes). Poll GET /v1/workflows/{workflow_run_id} or respond to HITL gates via POST /v1/workflows/{workflow_run_id}/resume.
   name: Infinite Audience Workflows API
   slug: infiniteaudience-ai-workflows-api
-artifact_total: 36
+artifact_total: 64
 asyncapis:
 - description: ''
   name: Infiniteaudience Ai Webhooks
@@ -318,7 +323,7 @@ description: Infinite Audience provides an AI-native platform for identity resol
 finops:
 - has_sources: true
   method: derived
-  name: Infiniteaudience Ai Finops
+  name: Infinite Audience Finops
   primary_unit: ''
   service_category: ''
   slug: infiniteaudience-ai-finops
@@ -334,15 +339,99 @@ json_schemas:
 - name: Campaign
   property_count: 7
   slug: infiniteaudience-ai-campaign
+- name: ContinuousPurchaseControlCommand
+  property_count: 0
+  slug: infiniteaudience-ai-continuous-purchase-control-command
+- name: ContinuousPurchaseControlRead
+  property_count: 3
+  slug: infiniteaudience-ai-continuous-purchase-control-read
+- name: DeliveryConfig
+  property_count: 0
+  slug: infiniteaudience-ai-delivery-config
 - name: DeliveryObject
   property_count: 24
   slug: infiniteaudience-ai-delivery-object
+- name: DiscoveryInput
+  property_count: 6
+  slug: infiniteaudience-ai-discovery-input
+- name: DistributionBucket
+  property_count: 2
+  slug: infiniteaudience-ai-distribution-bucket
 - name: FileMatchJob
   property_count: 21
   slug: infiniteaudience-ai-file-match-job
+- name: FilterGroup
+  property_count: 3
+  slug: infiniteaudience-ai-filter-group
+- name: Filter
+  property_count: 5
+  slug: infiniteaudience-ai-filter
+- name: IntegrationMatchCollection
+  property_count: 10
+  slug: infiniteaudience-ai-integration-match-collection
+- name: IntegrationMaterializationPreviewResponse
+  property_count: 2
+  slug: infiniteaudience-ai-integration-materialization-preview-response
+- name: IntegrationMaterializationRequest
+  property_count: 4
+  slug: infiniteaudience-ai-integration-materialization-request
+- name: IntegrationMaterialization
+  property_count: 17
+  slug: infiniteaudience-ai-integration-materialization
+- name: IntegrationRunListResponse
+  property_count: 3
+  slug: infiniteaudience-ai-integration-run-list-response
+- name: IntegrationRun
+  property_count: 19
+  slug: infiniteaudience-ai-integration-run
+- name: MonthlyRenewalAuthorization
+  property_count: 17
+  slug: infiniteaudience-ai-monthly-renewal-authorization
+- name: MonthlyRenewalControlCommand
+  property_count: 0
+  slug: infiniteaudience-ai-monthly-renewal-control-command
+- name: MonthlyRenewalControlRead
+  property_count: 3
+  slug: infiniteaudience-ai-monthly-renewal-control-read
+- name: MonthlyRenewalControlResult
+  property_count: 0
+  slug: infiniteaudience-ai-monthly-renewal-control-result
+- name: NotifiableEventType
+  property_count: 0
+  slug: infiniteaudience-ai-notifiable-event-type
+- name: NotificationPreferencesResponse
+  property_count: 1
+  slug: infiniteaudience-ai-notification-preferences-response
+- name: NotificationPreferences
+  property_count: 6
+  slug: infiniteaudience-ai-notification-preferences
+- name: OAuthClientRegistrationResponse
+  property_count: 8
+  slug: infiniteaudience-ai-oauth-client-registration-response
+- name: OAuthProtectedResourceMetadata
+  property_count: 7
+  slug: infiniteaudience-ai-oauth-protected-resource-metadata
+- name: OAuthServerMetadata
+  property_count: 14
+  slug: infiniteaudience-ai-oauth-server-metadata
+- name: OAuthTokenRequest
+  property_count: 0
+  slug: infiniteaudience-ai-oauth-token-request
+- name: OAuthTokenResponse
+  property_count: 6
+  slug: infiniteaudience-ai-oauth-token-response
+- name: OidcDiscoveryMetadata
+  property_count: 16
+  slug: infiniteaudience-ai-oidc-discovery-metadata
 - name: SegmentObject
   property_count: 36
   slug: infiniteaudience-ai-segment-object
+- name: WebhookSubscriptionCreated
+  property_count: 6
+  slug: infiniteaudience-ai-webhook-subscription-created
+- name: WebhookSubscription
+  property_count: 8
+  slug: infiniteaudience-ai-webhook-subscription
 jsonld:
 - class_count: 83
   name: Infiniteaudience Ai Context
@@ -357,7 +446,7 @@ modified: '2026-10-09'
 name: Infinite Audience
 nav: Providers
 network: true
-overview: 'Infinite Audience publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2A API, Account API, Audiences API, and 15 more. Tagged areas include Company, Identity Resolution, Data Enrichment, Audiences, and Marketing.
+overview: 'Infinite Audience publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including A2A API, Account API, Audiences API, and 15 more. Tagged areas include Company, Identity Resolution, Data Enrichment, Audiences, and Marketing.
 
 
   The Infinite Audience catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -365,69 +454,86 @@ overview: 'Infinite Audience publishes 18 API contracts indexed on the [APIs.io]
 
   Infinite Audience''s developer surface includes getting-started guide, authentication, documentation, API reference, support, engineering blog, and 30 more developer resources.'
 plans:
-- name: Infiniteaudience Ai Plans Pricing
+- name: Infinite Audience Plans Pricing
   plan_count: 1
   slug: infiniteaudience-ai-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Infiniteaudience Ai Rate Limits
+  name: Infinite Audience Rate Limits
   slug: infiniteaudience-ai-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 58
+  effective_rule_count: 112
   extends:
   - spectral:oas
   name: Infinite Audience API Rules
-  rule_count: 17
+  rule_count: 71
   severity_counts:
-    error: 10
+    error: 48
     hint: 0
-    info: 2
-    warn: 5
+    info: 3
+    warn: 20
   slug: infiniteaudience-ai-rules
 scopes:
-- name: Infiniteaudience Ai Scopes
+- name: Infinite Audience Scopes
   scope_count: 4
   slug: infiniteaudience-ai-scopes
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 45.9
+  composite: 51.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.82
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 77.4
-    developer_ergonomics: 43.5
-    discoverability: 75.8
-    operational_transparency: 18.4
-  previous_composite: 47.7
+    contract_quality: 75.3
+    developer_ergonomics: 70.7
+    discoverability: 86.7
+    operational_transparency: 31.0
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 94.1
+      marker_coverage: 0.0
       total: 17
     mcp: first-party
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -435,11 +541,11 @@ score:
 screenshot: https://apis.io/screenshots/infiniteaudience-ai/infiniteaudience-ai-2026-10-11T105924.png
 security:
 - kind: authentication
-  name: Infiniteaudience Ai Authentication
+  name: Infinite Audience Authentication
   slug: infiniteaudience-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Infiniteaudience Ai Domain Security
+  name: Infinite Audience Domain Security
   slug: infiniteaudience-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

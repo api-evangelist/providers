@@ -14,7 +14,8 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,25 +24,29 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: documented
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 52.6
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
 - description: The Nucleus platform API. Every platform capability is exposed over REST, documented with Swagger inside the authenticated customer console, and authenticated with a static API key in an x-apikey head
   name: Nucleus Security Platform REST API
@@ -49,10 +54,15 @@ apis:
 - description: Hosted remote Model Context Protocol server included with the Nucleus platform, reachable at a per-tenant URL. Exposes project, asset, finding/vulnerability and Nucleus Query Language tools to AI clie
   name: Nucleus MCP Server
   slug: nucleus-mcp-server
+- baseURL: https://nucleussec.com/wp-json/nucleussec/v1
+  baseurl_source: contract
+  description: Public, unauthenticated read API behind the Nucleus Security vulnerability intelligence dataset - CVE records enriched with EPSS, CVSS v3/v4, CISA notes, GreyNoise tags, Shadowserver averages, VulnChe
+  name: Nucleus Security Vulnerability Intelligence API
+  slug: nucleus-security-vulnerability-intelligence-api
 - description: 'The public WordPress REST API (wp-json) of the Nucleus Security website at nucleussec.com: the route index of the site''s content management system, catalogued as one site surface rather than as separa'
   name: Nucleus Security Website (WordPress REST)
   slug: nucleussec-com-website-wordpress-rest
-artifact_total: 13
+artifact_total: 14
 common:
 - group: company
   title: ''
@@ -203,6 +213,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/nucleus-security/terms/nucleus-security-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nucleus-security-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nucleus-security/privacy/nucleus-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nucleus-security-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nucleus-security/compliance/nucleus-security-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nucleus-security-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/nucleus-security/eligibility/nucleus-security-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nucleus-security-eligibility.yml
 created: '2026-08-26'
 description: 'Nucleus Security is a risk-based vulnerability and exposure management platform that unifies findings from across an organization''s scanning estate - network, application, cloud, container and penetration-test tooling - into a single normalized view, then prioritizes and automates remediation against it. The platform ingests from roughly thirty first-party connectors (Tenable, Qualys, Rapid7, Snyk, Checkmarx, Crowdstrike, Orca, Prisma and others), enriches findings with threat intelligence including CISA KEV, EPSS, CVSS v3/v4 and Nucleus Insights exploitation signals, and drives remediation through ServiceNow, Jira and other ticketing systems. Programmatic access is a first-class deployment model: every platform capability is exposed through an API-key-authenticated REST API documented in-console with Swagger, and Nucleus ships a hosted Model Context Protocol server so AI clients can query Nucleus data under the same RBAC and Asset Group Access Control enforced in the UI.
   Nucleus also publishes an open, unauthenticated vulnerability intelligence API on its corporate domain, and a FedRAMP Moderate government offering, NucleusGov.'
@@ -216,15 +246,15 @@ modified: '2026-08-26'
 name: Nucleus Security
 nav: Providers
 network: true
-overview: 'Nucleus Security publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Vulnerability Management, and Exposure Management.
+overview: 'Nucleus Security publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Vulnerability Intelligence API, and 3 more. Tagged areas include Company, Security, Cybersecurity, Vulnerability Management, and Exposure Management.
 
 
-  Nucleus Security''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 25 more developer resources.'
+  Nucleus Security''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 29 more developer resources.'
 plans:
 - name: Nucleus Security Plans Pricing
   plan_count: 0
   slug: nucleus-security-plans-pricing
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Nucleus Security Rate Limits
@@ -235,10 +265,27 @@ scopes:
   slug: nucleus-security-scopes
   summary_line: 1 scope
 score:
-  band: thin
-  composite: 35.1
+  band: developing
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.12
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -246,15 +293,26 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 0.0
+    contract_quality: 15.6
     developer_ergonomics: 49.4
-    discoverability: 60.0
-    operational_transparency: 28.9
-  previous_composite: 35.1
+    discoverability: 70.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.1
   provenance:
     conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 2
+      marker_coverage: 100.0
+      total: 2
     mcp: first-party
     skills: derived
   regulatory:
@@ -267,8 +325,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

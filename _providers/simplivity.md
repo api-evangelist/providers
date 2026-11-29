@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 51
+- acting_count: 49
   human_in_the_loop: 3
-  name: Simplivity Agentic Access
+  name: SimpliVity Agentic Access
   operation_count: 87
   slug: simplivity-agentic-access
-  summary_line: 87 operations · 51 acting · 3 human-in-the-loop
+  summary_line: 87 operations · 49 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://management-virtual-appliance/api
@@ -256,14 +260,14 @@ modified: '2026-07-21'
 name: SimpliVity
 nav: Providers
 network: true
-overview: 'SimpliVity publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Backups API, Cluster Groups API, Datastores API, and 7 more. Tagged areas include Company, Big Data, Hyperconverged Infrastructure, Virtualization, and Backup.
+overview: 'SimpliVity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Backups API, Cluster Groups API, Datastores API, and 7 more. Tagged areas include Company, Big Data, Hyperconverged Infrastructure, Virtualization, and Backup.
 
 
   The SimpliVity catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   SimpliVity''s developer surface includes documentation, API reference, and 23 more developer resources.'
-random_paper: 10
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -278,15 +282,37 @@ rules:
     warn: 6
   slug: simplivity-rules
 scopes:
-- name: Simplivity Scopes
+- name: SimpliVity Scopes
   scope_count: 2
   slug: simplivity-scopes
   summary_line: 2 scopes · password
 score:
   band: thin
-  composite: 32.7
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: base
+      contribution: 1.94
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.65
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -296,14 +322,14 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 36.9
+    contract_quality: 40.7
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 32.7
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,9 +345,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -329,11 +355,11 @@ score:
 screenshot: https://apis.io/screenshots/simplivity/simplivity-2026-09-02T155554.png
 security:
 - kind: authentication
-  name: Simplivity Authentication
+  name: SimpliVity Authentication
   slug: simplivity-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Simplivity Domain Security
+  name: SimpliVity Domain Security
   slug: simplivity-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

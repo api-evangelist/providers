@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 46.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Currencyapi Agentic Access
+  name: CurrencyAPI Agentic Access
   operation_count: 6
   slug: currencyapi-agentic-access
   summary_line: 6 operations
@@ -55,31 +59,61 @@ apis:
   baseurl_source: declared
   description: Convert a value between currencies.
   name: CurrencyAPI Convert API
+  phrasing_intents:
+  - id: convertCurrency
+    intent: Convert a value between currencies
+    question: How do I convert US dollars into euros and pounds?
+  phrasing_ops: 1
   slug: currencyapi-convert-api
 - baseURL: https://api.currencyapi.com/v3
   baseurl_source: declared
   description: Supported currency metadata.
   name: CurrencyAPI Currencies API
+  phrasing_intents:
+  - id: listCurrencies
+    intent: List supported currencies
+    question: What symbols and decimal digits do supported currencies have?
+  phrasing_ops: 1
   slug: currencyapi-currencies-api
 - baseURL: https://api.currencyapi.com/v3
   baseurl_source: declared
   description: End-of-day historical exchange rates back to 1999.
   name: CurrencyAPI Historical API
+  phrasing_intents:
+  - id: getHistoricalExchangeRates
+    intent: Get end-of-day exchange rates for a date
+    question: What were the exchange rates on a specific day?
+  phrasing_ops: 1
   slug: currencyapi-historical-api
 - baseURL: https://api.currencyapi.com/v3
   baseurl_source: declared
   description: Latest foreign exchange rates.
   name: CurrencyAPI Latest API
+  phrasing_intents:
+  - id: getLatestExchangeRates
+    intent: Get latest exchange rates
+    question: What is the latest exchange rate from USD to EUR?
+  phrasing_ops: 1
   slug: currencyapi-latest-api
 - baseURL: https://api.currencyapi.com/v3
   baseurl_source: declared
   description: Time-series exchange rates for a datetime range.
   name: CurrencyAPI Range API
+  phrasing_intents:
+  - id: getRangeExchangeRates
+    intent: Get exchange rates over a date range
+    question: Can I get daily exchange rates for a month?
+  phrasing_ops: 1
   slug: currencyapi-range-api
 - baseURL: https://api.currencyapi.com/v3
   baseurl_source: declared
   description: API health and account quota status.
   name: CurrencyAPI Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check API status and quota usage
+    question: Is the CurrencyAPI service up right now?
+  phrasing_ops: 1
   slug: currencyapi-status-api
 artifact_total: 20
 collections:
@@ -105,6 +139,11 @@ collections:
   name: CurrencyAPI
   slug: open-currencyapi
 common:
+- group: other
+  href: https://artifacts.apis.io/currencyapi/capabilities/currencyapi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/currencyapi-capability-edges.yml
 - group: other
   title: ''
   type: PublicAPIsListing
@@ -172,7 +211,7 @@ description: CurrencyAPI (currencyapi.com, an Everapi product) is a foreign exch
 finops:
 - has_sources: true
   method: generated
-  name: Currencyapi Finops
+  name: CurrencyAPI Finops
   primary_unit: ''
   service_category: Financial Data APIs
   slug: currencyapi-finops
@@ -183,21 +222,21 @@ modified: '2026-07-11'
 name: CurrencyAPI
 nav: Providers
 network: true
-overview: 'CurrencyAPI publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Convert API, Currencies API, Historical API, and 3 more. Tagged areas include Foreign Exchange, Currency, Exchange Rates, Currency Conversion, and Financial Data.
+overview: 'CurrencyAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Convert API, Currencies API, Historical API, and 3 more. Tagged areas include Foreign Exchange, Currency, Exchange Rates, Currency Conversion, and Financial Data.
 
 
   The CurrencyAPI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CurrencyAPI''s developer surface includes authentication, documentation, API reference, pricing, and 10 more developer resources.'
+  CurrencyAPI''s developer surface includes authentication, documentation, API reference, pricing, and 11 more developer resources.'
 plans:
-- name: Currencyapi Plans Pricing
+- name: CurrencyAPI Plans Pricing
   plan_count: 5
   slug: currencyapi-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 6
-  name: Currencyapi Rate Limits
+  name: CurrencyAPI Rate Limits
   slug: currencyapi-rate-limits
 rules:
 - authorship: generated
@@ -214,9 +253,20 @@ rules:
   slug: currencyapi-rules
 score:
   band: thin
-  composite: 31.2
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 33.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.64
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -224,13 +274,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 50.8
+    contract_quality: 55.3
     developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 31.2
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 31.6
   provenance:
     agentic_access: derived
     contracts:
@@ -243,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -254,11 +304,11 @@ score:
 screenshot: https://apis.io/screenshots/currencyapi/currencyapi-2026-07-25T210945.png
 security:
 - kind: authentication
-  name: Currencyapi Authentication
+  name: CurrencyAPI Authentication
   slug: currencyapi-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Currencyapi Domain Security
+  name: CurrencyAPI Domain Security
   slug: currencyapi-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: currencyapi

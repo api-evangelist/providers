@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 2
@@ -55,6 +59,7 @@ apis:
   slug: mithril-api-keys-api
 - baseURL: https://api.mithril.ai/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The image versions API from Mithril — 2 operation(s) for image versions.
   name: Mithril image versions API
   slug: mithril-image-versions-api
@@ -328,6 +333,11 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/mithril-agentic-access.yml
+- group: other
+  href: https://artifacts.apis.io/mithril/compliance/mithril-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mithril-compliance.yml
 created: '2026-07-17'
 description: Mithril is an AI omnicloud compute platform, operated by Foundry Technologies, that aggregates GPU, CPU, and storage capacity across multiple cloud providers behind a single interface with transparent, market-based pricing. Developers reserve NVIDIA A100/H100/H200 GPUs on flexible reservations or burst onto interruptible spot capacity via price-limited bids, attach WEKA/NVMe persistent storage, run Kubernetes clusters, and drive it all through the v2 Compute REST API, the `ml` CLI, and a Python batch/inference SDK. Used for training, fine-tuning, inference, and batch workloads; SOC 2 Type II certified. Backed by Lightspeed, Multicoin Capital, and Redpoint.
 finops:
@@ -344,13 +354,13 @@ modified: '2026-07-20'
 name: Mithril
 nav: Providers
 network: true
-overview: 'Mithril publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, image versions API, instance types API, and 11 more. Tagged areas include Company, GPU Cloud, AI Infrastructure, Machine Learning, and Cloud Computing.
+overview: 'Mithril publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including API Keys API, image versions API, instance types API, and 11 more. Tagged areas include Company, GPU Cloud, AI Infrastructure, Machine Learning, and Cloud Computing.
 
 
   The Mithril catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mithril''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 29 more developer resources.'
+  Mithril''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 30 more developer resources.'
 plans:
 - name: Mithril Plans Pricing
   plan_count: 6
@@ -358,7 +368,7 @@ plans:
 - name: Mithril Price Estimates
   plan_count: 0
   slug: mithril-price-estimates
-random_paper: 17
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -374,23 +384,40 @@ rules:
   slug: mithril-rules
 score:
   band: strong
-  composite: 65.0
+  composite: 64.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.59
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 58.1
+    contract_quality: 67.4
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 63.7
+    operational_transparency: 35.7
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -411,8 +438,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.1
-  scored_at: '2026-11-06'
+  score: 54.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 633
+- acting_count: 632
   human_in_the_loop: 25
-  name: Gitlab Ci Agentic Access
+  name: GitLab CI/CD Agentic Access
   operation_count: 1140
   slug: gitlab-ci-agentic-access
-  summary_line: 1140 operations · 633 acting · 25 human-in-the-loop
+  summary_line: 1140 operations · 632 acting · 25 human-in-the-loop
 api_count: 1
 apis:
 - description: GitLab's GraphQL API at /api/graphql. Many CI/CD entities (Pipeline, CiJob, CiRunner, MergeRequest pipelines) are exposed via GraphQL queries and mutations.
@@ -916,7 +920,7 @@ description: GitLab CI/CD is the built-in continuous integration, delivery and d
 finops:
 - has_sources: true
   method: derived
-  name: Gitlab Ci Finops
+  name: GitLab CI/CD Finops
   primary_unit: user
   service_category: ''
   slug: gitlab-ci-finops
@@ -927,7 +931,7 @@ graphqls:
   slug: gitlab-ci-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/gitlab-ci.png
 json_structures:
-- name: Gitlab Ci Structure
+- name: GitLab CI/CD Structure
   property_count: 0
   slug: gitlab-ci-structure
 layout: provider
@@ -939,7 +943,7 @@ modified: '2026-05-19'
 name: GitLab CI/CD
 nav: Providers
 network: true
-overview: 'GitLab CI/CD publishes 98 API contracts indexed on the [APIs.io](https://apis.io/) network, including access_requests API, access_tokens API, Agents API, and 95 more. Tagged areas include DevOps, CI/CD, Pipelines, GitLab, and DevSecOps.
+overview: 'GitLab CI/CD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 98 APIs, including access_requests API, access_tokens API, Agents API, and 95 more. Tagged areas include DevOps, CI/CD, Pipelines, GitLab, and DevSecOps.
 
 
   The GitLab CI/CD catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -947,16 +951,16 @@ overview: 'GitLab CI/CD publishes 98 API contracts indexed on the [APIs.io](http
 
   GitLab CI/CD''s developer surface includes authentication, documentation, pricing, GitHub presence, engineering blog, and 11 more developer resources.'
 plans:
-- name: Gitlab Ci Plans Pricing
+- name: GitLab CI/CD Plans Pricing
   plan_count: 9
   slug: gitlab-ci-plans-pricing
-- name: Gitlab Ci Price Estimates
+- name: GitLab CI/CD Price Estimates
   plan_count: 0
   slug: gitlab-ci-price-estimates
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 2
-  name: Gitlab Ci Rate Limits
+  name: GitLab CI/CD Rate Limits
   slug: gitlab-ci-rate-limits
 rules:
 - authorship: generated
@@ -973,23 +977,40 @@ rules:
   slug: gitlab-ci-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 44.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.31
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 46.8
     contract_governance: 13.6
-    contract_quality: 49.4
+    contract_quality: 54.8
     developer_ergonomics: 31.0
     discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 48.6
+    operational_transparency: 47.6
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     contracts:
@@ -1004,8 +1025,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1013,19 +1034,19 @@ score:
 screenshot: https://apis.io/screenshots/gitlab-ci/gitlab-ci-2026-06-20T181847.png
 security:
 - kind: authentication
-  name: Gitlab Ci Authentication
+  name: GitLab CI/CD Authentication
   slug: gitlab-ci-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Gitlab Ci Domain Security
+  name: GitLab CI/CD Domain Security
   slug: gitlab-ci-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Gitlab Ci Vulnerability Disclosure
+  name: GitLab CI/CD Vulnerability Disclosure
   slug: gitlab-ci-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Gitlab Ci Trust Center
+  name: GitLab CI/CD Trust Center
   slug: gitlab-ci-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, GDPR, CSA STAR
 slug: gitlab-ci

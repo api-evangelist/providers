@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Contract Guard Agentic Access
+  name: Contract Guard / Autonomous Utility Factory Agentic Access
   operation_count: 10
   slug: contract-guard-agentic-access
   summary_line: 10 operations · 6 acting
@@ -166,7 +170,7 @@ description: Contract Guard provides a deterministic JSON Schema validation API 
 finops:
 - has_sources: true
   method: derived
-  name: Contract Guard Finops
+  name: Contract Guard / Autonomous Utility Factory Finops
   primary_unit: subscription
   service_category: ''
   slug: contract-guard-finops
@@ -188,13 +192,13 @@ overview: 'Contract Guard / Autonomous Utility Factory is listed with 1 API on t
 
   Contract Guard / Autonomous Utility Factory''s developer surface includes CLI, authentication, getting-started guide, and 16 more developer resources.'
 plans:
-- name: Contract Guard Plans Pricing
+- name: Contract Guard / Autonomous Utility Factory Plans Pricing
   plan_count: 4
   slug: contract-guard-plans-pricing
-- name: Contract Guard Price Estimates
+- name: Contract Guard / Autonomous Utility Factory Price Estimates
   plan_count: 0
   slug: contract-guard-price-estimates
-random_paper: 22
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -210,7 +214,18 @@ rules:
   slug: contract-guard-rules
 score:
   band: thin
-  composite: 36.8
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 35.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.05
   coverage:
     artifact_dirs: 18
     catalog_earned: 49.5
@@ -218,15 +233,15 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 44.7
     contract_governance: 31.8
     contract_quality: 39.0
-    developer_ergonomics: 25.0
+    developer_ergonomics: 31.0
     discoverability: 63.3
-    operational_transparency: 7.9
-  previous_composite: 45.5
+    operational_transparency: 7.1
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -242,10 +257,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -253,15 +268,15 @@ score:
 screenshot: https://apis.io/screenshots/contract-guard/contract-guard-2026-10-11T103244.png
 security:
 - kind: authentication
-  name: Contract Guard Authentication
+  name: Contract Guard / Autonomous Utility Factory Authentication
   slug: contract-guard-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Contract Guard Domain Security
+  name: Contract Guard / Autonomous Utility Factory Domain Security
   slug: contract-guard-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Contract Guard Trust Center
+  name: Contract Guard / Autonomous Utility Factory Trust Center
   slug: contract-guard-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: contract-guard

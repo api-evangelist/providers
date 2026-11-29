@@ -23,33 +23,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 172
-  human_in_the_loop: 33
-  name: Looot Agentic Access
+- acting_count: 169
+  human_in_the_loop: 20
+  name: looot Agentic Access
   operation_count: 316
   slug: looot-agentic-access
-  summary_line: 316 operations · 172 acting · 33 human-in-the-loop
+  summary_line: 316 operations · 169 acting · 20 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.looot.ai
@@ -139,6 +143,7 @@ apis:
   slug: looot-capacity-api
 - baseURL: https://api.looot.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Catalog API from looot — 5 operation(s) for catalog.
   name: looot Catalog API
   slug: looot-catalog-api
@@ -532,7 +537,7 @@ apis:
   description: The Workspace Files API from looot — 6 operation(s) for workspace files.
   name: looot Workspace Files API
   slug: looot-workspace-files-api
-artifact_total: 112
+artifact_total: 163
 common:
 - group: other
   href: https://artifacts.apis.io/looot/capabilities/looot-capability-edges.yml
@@ -705,36 +710,204 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://looot.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/looot/terms/looot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/looot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/looot/privacy/looot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/looot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/looot/eligibility/looot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/looot-eligibility.yml
 created: '2026-10-05'
 description: looot provides a unified API marketplace that gives agents a single key and prepaid balance to access over 2,350 endpoints from 76 data providers. It offers a platform API (OpenAPI 3.1 with 261 paths) including a public catalog, and an MCP for bearer‑authenticated access. The service integrates with major AI assistants like Claude, Cursor, Codex, and ChatGPT, enabling tasks such as LinkedIn profile lookup, email discovery, SEO ranking, and social media trend analysis. Pricing is usage‑based, and documentation is available at docs.looot.ai.
 finops:
 - has_sources: true
   method: derived
-  name: Looot Finops
+  name: looot Finops
   primary_unit: ''
   service_category: ''
   slug: looot-finops
   template: true
 image: https://looot.ai/opengraph-image
 json_schemas:
+- name: ApplyProviderActivationChange
+  property_count: 2
+  slug: looot-apply-provider-activation-change
+- name: AuditPage
+  property_count: 3
+  slug: looot-audit-page
 - name: CatalogOverview
   property_count: 6
   slug: looot-catalog-overview
 - name: CatalogOverviewTopic
   property_count: 7
   slug: looot-catalog-overview-topic
+- name: ChangeOutputMappingPublication
+  property_count: 2
+  slug: looot-change-output-mapping-publication
 - name: Connection
   property_count: 16
   slug: looot-connection
+- name: CreateActivationProposal
+  property_count: 1
+  slug: looot-create-activation-proposal
+- name: CreateCompatibilityDraft
+  property_count: 1
+  slug: looot-create-compatibility-draft
+- name: CreateNormalizedRoute
+  property_count: 6
+  slug: looot-create-normalized-route
+- name: CreateOnboardingJob
+  property_count: 3
+  slug: looot-create-onboarding-job
+- name: CreateOutputMapping
+  property_count: 4
+  slug: looot-create-output-mapping
+- name: CreateProviderActivationBundle
+  property_count: 1
+  slug: looot-create-provider-activation-bundle
+- name: CreateProviderActivationChangeRequest
+  property_count: 5
+  slug: looot-create-provider-activation-change-request
+- name: CreateProviderPackageDraft
+  property_count: 1
+  slug: looot-create-provider-package-draft
+- name: CreateProviderPackageRevision
+  property_count: 3
+  slug: looot-create-provider-package-revision
+- name: CreateWorkflow
+  property_count: 2
+  slug: looot-create-workflow
+- name: DecideCompatibilityGate
+  property_count: 2
+  slug: looot-decide-compatibility-gate
+- name: DecideOnboardingJob
+  property_count: 4
+  slug: looot-decide-onboarding-job
+- name: DecideProviderActivationChange
+  property_count: 2
+  slug: looot-decide-provider-activation-change
+- name: DecideProviderActivationEvidence
+  property_count: 2
+  slug: looot-decide-provider-activation-evidence
+- name: DecideProviderMapping
+  property_count: 3
+  slug: looot-decide-provider-mapping
+- name: DecideQuarantineReview
+  property_count: 2
+  slug: looot-decide-quarantine-review
+- name: DetectCandidateContradictions
+  property_count: 1
+  slug: looot-detect-candidate-contradictions
+- name: ImportCandidates
+  property_count: 3
+  slug: looot-import-candidates
+- name: ImportDirectEndpoints
+  property_count: 1
+  slug: looot-import-direct-endpoints
+- name: ImportMetadataCandidates
+  property_count: 6
+  slug: looot-import-metadata-candidates
 - name: InspectOutput
   property_count: 7
   slug: looot-inspect-output
+- name: MintWorkflowToken
+  property_count: 1
+  slug: looot-mint-workflow-token
+- name: PatchPlatformKey
+  property_count: 7
+  slug: looot-patch-platform-key
+- name: PlatformKeyList
+  property_count: 1
+  slug: looot-platform-key-list
+- name: PlatformKey
+  property_count: 10
+  slug: looot-platform-key
+- name: PreviewOutputMapping
+  property_count: 3
+  slug: looot-preview-output-mapping
 - name: PublicCatalogItem
   property_count: 19
   slug: looot-public-catalog-item
+- name: PublishProviderRegistry
+  property_count: 2
+  slug: looot-publish-provider-registry
+- name: PublishPublicCatalog
+  property_count: 1
+  slug: looot-publish-public-catalog
+- name: PublishWorkflow
+  property_count: 1
+  slug: looot-publish-workflow
+- name: QuarantineReview
+  property_count: 8
+  slug: looot-quarantine-review
+- name: RegisterDirectEndpoint
+  property_count: 4
+  slug: looot-register-direct-endpoint
+- name: RequestQuarantineReview
+  property_count: 3
+  slug: looot-request-quarantine-review
+- name: ResolveReconciliation
+  property_count: 4
+  slug: looot-resolve-reconciliation
+- name: ResolveWorkflowApproval
+  property_count: 3
+  slug: looot-resolve-workflow-approval
+- name: ResolveWorkflowCallback
+  property_count: 1
+  slug: looot-resolve-workflow-callback
+- name: ReviewCandidate
+  property_count: 2
+  slug: looot-review-candidate
+- name: ReviseOutputMapping
+  property_count: 3
+  slug: looot-revise-output-mapping
+- name: ReviseWorkflow
+  property_count: 1
+  slug: looot-revise-workflow
 - name: RunRequest
   property_count: 6
   slug: looot-run-request
+- name: SessionContext
+  property_count: 8
+  slug: looot-session-context
+- name: SetPlatformKey
+  property_count: 8
+  slug: looot-set-platform-key
+- name: StartWorkflow
+  property_count: 1
+  slug: looot-start-workflow
+- name: SubmitCompatibilityGate
+  property_count: 3
+  slug: looot-submit-compatibility-gate
+- name: SubmitProviderActivationEvidence
+  property_count: 4
+  slug: looot-submit-provider-activation-evidence
+- name: ValidateProviderMapping
+  property_count: 1
+  slug: looot-validate-provider-mapping
+- name: WorkspaceDirectoryMutationResult
+  property_count: 2
+  slug: looot-workspace-directory-mutation-result
+- name: WorkspaceDirectoryPage
+  property_count: 3
+  slug: looot-workspace-directory-page
+- name: WorkspaceFile
+  property_count: 10
+  slug: looot-workspace-file
+- name: WorkspaceRead
+  property_count: 2
+  slug: looot-workspace-read
+- name: WorkspaceUsage
+  property_count: 4
+  slug: looot-workspace-usage
 jsonld:
 - class_count: 79
   name: Looot Context
@@ -749,21 +922,21 @@ modified: '2026-10-05'
 name: looot
 nav: Providers
 network: true
-overview: 'looot publishes 96 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activation Proposals API, Admin API, Artifacts API, and 93 more. Tagged areas include Marketplace, Artificial Intelligence, Data, and Integration.
+overview: 'looot publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 96 APIs, including Activation Proposals API, Admin API, Artifacts API, and 93 more. Tagged areas include Marketplace, Artificial Intelligence, Data, and Integration.
 
 
   The looot catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  looot''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 30 more developer resources.'
+  looot''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 33 more developer resources.'
 plans:
-- name: Looot Plans Pricing
+- name: looot Plans Pricing
   plan_count: 6
   slug: looot-plans-pricing
-- name: Looot Price Estimates
+- name: looot Price Estimates
   plan_count: 0
   slug: looot-price-estimates
-random_paper: 5
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -778,24 +951,41 @@ rules:
     warn: 1
   slug: looot-rules
 score:
-  band: developing
-  composite: 52.2
+  band: strong
+  composite: 65.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 61.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.63
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.4
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 85.1
     contract_governance: 22.0
-    contract_quality: 58.7
-    developer_ergonomics: 48.8
-    discoverability: 66.7
-    operational_transparency: 13.2
-  previous_composite: 64.6
+    contract_quality: 65.9
+    developer_ergonomics: 71.4
+    discoverability: 76.7
+    operational_transparency: 23.8
+  previous_composite: 65.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -810,27 +1000,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 33.3
 screenshot: https://apis.io/screenshots/looot/looot-2026-11-03T135058.png
 security:
 - kind: authentication
-  name: Looot Authentication
+  name: looot Authentication
   slug: looot-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Looot Domain Security
+  name: looot Domain Security
   slug: looot-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Looot Trust Center
+  name: looot Trust Center
   slug: looot-trust-center
-  summary_line: SOC 2
+  summary_line: trust center published
 slug: looot
 tags:
 - Marketplace

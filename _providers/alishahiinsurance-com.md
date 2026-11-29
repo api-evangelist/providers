@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Alishahiinsurance Com Agentic Access
+  name: Alishahi Insurance Agentic Access
   operation_count: 3
   slug: alishahiinsurance-com-agentic-access
   summary_line: 3 operations · 1 acting
@@ -52,11 +56,17 @@ api_count: 2
 apis:
 - baseURL: https://alishahiinsurance.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Agent API from Alishahi Insurance — 3 operation(s) for agent.
   name: Alishahi Insurance Agent API
   slug: alishahiinsurance-com-agent-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/alishahiinsurance-com/capabilities/alishahiinsurance-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/alishahiinsurance-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/alishahiinsurance-com/agentic-access/alishahiinsurance-com-agentic-access.yml
   title: ''
@@ -156,6 +166,26 @@ common:
   title: ''
   type: Support
   url: https://alishahiinsurance.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/alishahiinsurance-com/terms/alishahiinsurance-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alishahiinsurance-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alishahiinsurance-com/privacy/alishahiinsurance-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alishahiinsurance-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alishahiinsurance-com/eligibility/alishahiinsurance-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alishahiinsurance-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/alishahiinsurance-com/ai-preferences/alishahiinsurance-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/alishahiinsurance-com-ai-preferences.yml
 created: '2026-11-01'
 description: Alishahi Insurance is an independent insurance broker based in Beverly Hills, California, serving high‑value homes, landlords, contractors, businesses and trucking across 49 states and the District of Columbia. They place risks directly with over 110 insurance carriers and specialty markets, offering FAIR Plan, DIC, and tailored coverage solutions nationwide.
 image: https://alishahiinsurance.com/img/og.jpg?v=3673cdda59
@@ -168,17 +198,17 @@ modified: '2026-11-01'
 name: Alishahi Insurance
 nav: Providers
 network: true
-overview: 'Alishahi Insurance publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Agent API. Tagged areas include Insurance, Brokerage, Beverly Hills, California, and United States.
+overview: 'Alishahi Insurance publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Agent API. Tagged areas include Insurance, Brokerage, Beverly Hills, California, and United States.
 
 
   The Alishahi Insurance catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Alishahi Insurance''s developer surface includes API reference, support, and 19 more developer resources.'
-random_paper: 7
+  Alishahi Insurance''s developer surface includes API reference, support, and 24 more developer resources.'
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Alishahiinsurance Com Rate Limits
+  name: Alishahi Insurance Rate Limits
   slug: alishahiinsurance-com-rate-limits
 rules:
 - authorship: generated
@@ -194,28 +224,45 @@ rules:
     warn: 1
   slug: alishahiinsurance-com-rules
 scopes:
-- name: Alishahiinsurance Com Scopes
+- name: Alishahi Insurance Scopes
   scope_count: 0
   slug: alishahiinsurance-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.3
+  composite: 38.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 16.6
+      score: 36.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.02
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 43.5
     catalog_earned_first_party: 0.0
     catalog_gap: 71.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 41.8
-    developer_ergonomics: 12.4
-    discoverability: 65.0
-    operational_transparency: 23.7
+    contract_quality: 46.7
+    developer_ergonomics: 18.3
+    discoverability: 85.0
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -223,7 +270,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -239,25 +292,24 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Alishahiinsurance Com Authentication
+  name: Alishahi Insurance Authentication
   slug: alishahiinsurance-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Alishahiinsurance Com Domain Security
+  name: Alishahi Insurance Domain Security
   slug: alishahiinsurance-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Alishahiinsurance Com Vulnerability Disclosure
+  name: Alishahi Insurance Vulnerability Disclosure
   slug: alishahiinsurance-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

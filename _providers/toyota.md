@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -55,66 +59,161 @@ apis:
   baseurl_source: spec
   description: Climate control management
   name: Toyota Climate API
+  phrasing_intents:
+  - id: getClimateStatus
+    intent: Get the vehicle's climate status
+    question: Is the vehicle's climate system on and what is the current temperature?
+  - id: updateClimateSettings
+    intent: Change the vehicle's climate settings
+    question: How do I set the target temperature of the car's climate system?
+  - id: sendClimateCommand
+    intent: Start or stop the vehicle's climate system
+    question: How do I turn on the climate control remotely before I get in the car?
+  phrasing_ops: 3
   slug: toyota-climate-api
 - baseURL: https://api.toyota.com/connected/v1
   baseurl_source: spec
   description: Electric and hybrid vehicle battery data
   name: Toyota Electric API
+  phrasing_intents:
+  - id: getElectricStatus
+    intent: Get a vehicle's EV battery and charging status
+    question: How much charge does my EV have right now?
+  - id: refreshElectricStatus
+    intent: Request a fresh EV battery reading
+    question: Can I force my car to send a new charge reading?
+  phrasing_ops: 2
   slug: toyota-electric-api
 - baseURL: https://api.eig.toyota.com/telematics/v1
   baseurl_source: spec
   description: Fleet vehicle management operations
   name: Toyota Fleet API
+  phrasing_intents:
+  - id: listFleetVehicles
+    intent: List vehicles enrolled in a fleet
+    question: Which vehicles are enrolled in my fleet?
+  - id: enrollVehicle
+    intent: Enroll a vehicle in the fleet program
+    question: How do I enroll a new vehicle into the fleet program?
+  phrasing_ops: 2
   slug: toyota-fleet-api
 - baseURL: https://api.eig.toyota.com/telematics/v1
   baseurl_source: spec
   description: Vehicle health and diagnostics
   name: Toyota Health API
+  phrasing_intents:
+  - id: getVehicleHealth
+    intent: Get a vehicle's health status
+    question: Are any warning lights on my car's dashboard?
+  phrasing_ops: 1
   slug: toyota-health-api
 - baseURL: https://api.toyota.com/connected/v1
   baseurl_source: spec
   description: Service history
   name: Toyota History API
+  phrasing_intents:
+  - id: getServiceHistory
+    intent: Get a vehicle's service history
+    question: What service work has been done on my car?
+  phrasing_ops: 1
   slug: toyota-history-api
 - baseURL: https://api.toyota.com/connected/v1
   baseurl_source: spec
   description: Vehicle location services
   name: Toyota Location API
+  phrasing_intents:
+  - id: getVehiclePosition
+    intent: Get a parked vehicle's last known GPS location
+    question: Where is my car parked right now?
+  phrasing_ops: 1
   slug: toyota-location-api
 - baseURL: https://api.toyota.com/connected/v1
   baseurl_source: spec
   description: Vehicle notification management
   name: Toyota Notifications API
+  phrasing_intents:
+  - id: getVehicleNotifications
+    intent: Get a vehicle's alerts and recalls
+    question: What alerts and recall notices are waiting on my car?
+  phrasing_ops: 1
   slug: toyota-notifications-api
 - baseURL: https://api.toyota.com/connected/v1
   baseurl_source: spec
   description: Remote vehicle commands
   name: Toyota Remote API
+  phrasing_intents:
+  - id: sendRemoteCommand
+    intent: Send a remote command to the car
+    question: How do I lock or unlock a connected car remotely?
+  phrasing_ops: 1
   slug: toyota-remote-api
 - baseURL: https://api.toyota.com/connected/v1
   baseurl_source: spec
   description: Vehicle status and diagnostics
   name: Toyota Status API
+  phrasing_intents:
+  - id: getVehicleStatus
+    intent: Get a vehicle's current status
+    question: What is my car's current status right now?
+  - id: refreshVehicleStatus
+    intent: Wake a vehicle and refresh its status
+    question: How do I wake up a connected car so the agent can read its battery or lock status?
+  - id: getVehicleHealthStatus
+    intent: Get a vehicle's health and warning lights
+    question: Are there any warning lights on my car?
+  phrasing_ops: 3
   slug: toyota-status-api
 - baseURL: https://api.eig.toyota.com/telematics/v1
   baseurl_source: spec
   description: Connected service and satellite radio subscriptions
   name: Toyota Subscriptions API
+  phrasing_intents:
+  - id: getVehicleSubscriptions
+    intent: Get connected service subscriptions for a vehicle
+    question: Which connected services are active on a vehicle?
+  phrasing_ops: 1
   slug: toyota-subscriptions-api
 - baseURL: https://api.eig.toyota.com/telematics/v1
   baseurl_source: spec
   description: Real-time vehicle telemetry data
   name: Toyota Telemetry API
+  phrasing_intents:
+  - id: getVehicleTelemetry
+    intent: Get a vehicle's current telemetry
+    question: What is the current fuel level and odometer reading of a connected vehicle?
+  - id: getVehicleLocation
+    intent: Get a vehicle's current GPS location
+    question: Where is a connected vehicle right now?
+  - id: getVehicleTrips
+    intent: Get a vehicle's trip history
+    question: What trips has a connected vehicle taken between two dates?
+  phrasing_ops: 3
   slug: toyota-telemetry-api
 - baseURL: https://api.toyota.com/connected/v1
   baseurl_source: spec
   description: Trip history and driving data
   name: Toyota Trips API
+  phrasing_intents:
+  - id: getTrips
+    intent: Get a vehicle's trip history
+    question: How do I pull trip history for a car over a date range?
+  phrasing_ops: 1
   slug: toyota-trips-api
 - baseURL: https://api.toyota.com/connected/v1
   baseurl_source: spec
   description: Vehicle registration and management
   name: Toyota Vehicles API
+  phrasing_intents:
+  - id: listConnectedVehicles
+    intent: List my connected vehicles
+    question: Which connected vehicles are registered to my account?
+  - id: getConnectedVehicle
+    intent: Get a connected vehicle's registration
+    question: What registration details are on file for one of my connected cars?
+  - id: updateVehicleAlias
+    intent: Rename a connected vehicle
+    question: How do I change the nickname of one of my connected cars?
+  phrasing_ops: 3
   slug: toyota-vehicles-api
 artifact_total: 44
 collections:
@@ -282,7 +381,7 @@ modified: '2026-05-19'
 name: Toyota
 nav: Providers
 network: true
-overview: 'Toyota publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Climate API, Electric API, Fleet API, and 11 more. Tagged areas include Automobiles, Cars, Vehicles, Connected Vehicles, and Telematics.
+overview: 'Toyota publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Climate API, Electric API, Fleet API, and 11 more. Tagged areas include Automobiles, Cars, Vehicles, Connected Vehicles, and Telematics.
 
 
   The Toyota catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -293,7 +392,7 @@ plans:
 - name: Toyota Plans Pricing
   plan_count: 1
   slug: toyota-plans-pricing
-random_paper: 0
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Toyota Rate Limits
@@ -324,9 +423,26 @@ rules:
   slug: toyota-spectral-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.18
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
@@ -334,12 +450,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 54.0
+    contract_quality: 58.8
     developer_ergonomics: 23.8
     discoverability: 57.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -347,7 +463,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 31.1
+  previous_composite: 32.2
   provenance:
     agentic_access: derived
     contracts:
@@ -361,8 +477,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

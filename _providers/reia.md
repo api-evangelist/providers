@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -155,6 +159,26 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/reiaustralia
+- group: other
+  href: https://artifacts.apis.io/reia/privacy/reia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reia-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/reia/terms/reia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reia/eligibility/reia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reia-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/reia/data-license/reia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/reia-data-license.yml
 created: '2026-07-26'
 description: 'The Real Estate Institute of Australia (REIA), founded in 1924 and based in Canberra, is the national federation of the eight state and territory Real Estate Institutes (REINSW, REIV, REIQ, REIWA, REISA, REIT, REIACT, REINT), which between them represent roughly 85% of Australian real estate businesses and agents. REIA is a policy, research and accreditation body, not an operator of market infrastructure: it administers the REIA National Principles of Conduct that underpin state institute codes and training, awards Associate (AREI) and Fellow accreditations, runs the Australasian Auctioneering Championships (AUSTROS) jointly with REINZ and the National Awards for Excellence (NAFE), makes submissions to the Commonwealth Government, and publishes the quarterly Housing Affordability Report (HAR) and Real Estate Market Facts (REMF) series that Federal Treasury, the Reserve Bank, state treasuries and investment banks subscribe to. It sits well above the transaction rail in the Australian
   value chain - listings run through REA Group''s realestate.com.au and Domain, settlement through PEXA, valuation through PropTrack and CoreLogic, and title through the state land registries - and REIA touches none of those pipes. Its API posture is therefore an honest absence: no developer portal, no API subdomain, no OpenAPI or OData contract, and no RESO reference anywhere on its estate, because RESO is a NAR-mandated United States construct with no Australian counterpart. What REIA sells is data, not access to it - the HAR and REMF reports are AUD 450 subscriptions and each of the 7 HAR and 15 REMF underlying datasets is a separate AUD 280 subscription, delivered as documents through a platformOS/Insites ecommerce storefront with Stripe checkout behind an email-and-password account. Policy submissions, standalone research reports and the strategic plan are freely downloadable PDFs; the quarterly numbers are not, and there is no open data.'
@@ -167,13 +191,24 @@ network: true
 overview: 'Real Estate Institute of Australia is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Australia, Industry Body, Standards, and Membership.
 
 
-  Real Estate Institute of Australia''s developer surface includes pricing, product news, signup flow, and 25 more developer resources.'
-random_paper: 9
+  Real Estate Institute of Australia''s developer surface includes pricing, product news, signup flow, and 29 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 16.7
+  composite: 16.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 16.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.41
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -181,11 +216,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -194,15 +229,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 16.7
+  previous_composite: 16.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -211,7 +247,7 @@ score:
 screenshot: https://apis.io/screenshots/reia/reia-2026-07-27T125402.png
 security:
 - kind: domain-security
-  name: Reia Domain Security
+  name: Real Estate Institute of Australia Domain Security
   slug: reia-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: reia

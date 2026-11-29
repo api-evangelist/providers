@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Appify platform's tenant-facing REST API. Appify's public pricing page lists "REST API access" among the standard capabilities included in a subscription. The API is served from the platform appli
@@ -89,6 +93,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/appify-llms.txt
+- group: other
+  href: https://artifacts.apis.io/appify/privacy/appify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appify-privacy-policy.yml
 coverage:
   checked: '2026-08-06'
   detail: Appify's pricing page sells "REST API access" as a standard subscription capability and the API route is live — https://login.appify.com/api/v1 answers 403 (Spring Security, empty body) while sibling paths answer 404 — but the reference is tenant-only, the site's Resources page renders "No resources yet", and the leftover Springfox Swagger UI at /swagger-ui.html has no reachable document (every /v2/api-docs, /v3/api-docs and /swagger-resources endpoint returns 404).
@@ -120,17 +129,28 @@ network: true
 overview: 'Appify is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Application Development, No-Code, Low-Code, and Enterprise Software.
 
 
-  Appify''s developer surface includes pricing and 9 more developer resources.'
+  Appify''s developer surface includes pricing and 10 more developer resources.'
 plans:
 - name: Appify Plans Pricing
   plan_count: 2
   slug: appify-plans-pricing
-random_paper: 1
+random_paper: 25
 score:
   band: emerging
-  composite: 15.5
+  composite: 14.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 15.1
+      score: 3.6
+      weight: 0.15
+    base: 16.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.67
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -138,21 +158,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 15.5
+  previous_composite: 14.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

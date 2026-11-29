@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -418,6 +422,36 @@ common:
   title: ''
   type: CapabilityMap
   url: capabilities/checkmarx-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/checkmarx/terms/checkmarx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/checkmarx-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/checkmarx/privacy/checkmarx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/checkmarx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/checkmarx/compliance/checkmarx-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/checkmarx-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/checkmarx/eligibility/checkmarx-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/checkmarx-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/checkmarx/ai-preferences/checkmarx-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/checkmarx-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/checkmarx/data-license/checkmarx-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/checkmarx-data-license.yml
 created: '2024'
 description: Checkmarx is a leading application security testing solution provider, offering static application security testing (SAST), software composition analysis (SCA), and other security tools to help organizations identify and remediate vulnerabilities in their code.
 finops:
@@ -560,13 +594,13 @@ modified: '2026-05-19'
 name: Checkmarx
 nav: Providers
 network: true
-overview: 'Checkmarx publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Authentication API, Configuration API, and 12 more. Tagged areas include Application Security, Code Analysis, DevSecOps, SAST, and Security Testing.
+overview: 'Checkmarx publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Applications API, Authentication API, Configuration API, and 12 more. Tagged areas include Application Security, Code Analysis, DevSecOps, SAST, and Security Testing.
 
 
   The Checkmarx catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Checkmarx''s developer surface includes changelog, pricing, getting-started guide, authentication, documentation, support, engineering blog, and 35 more developer resources.'
+  Checkmarx''s developer surface includes changelog, pricing, getting-started guide, authentication, documentation, support, engineering blog, and 41 more developer resources.'
 plans:
 - name: Checkmarx Plans Pricing
   plan_count: 5
@@ -602,22 +636,39 @@ rules:
   slug: checkmarx-rules
 score:
   band: strong
-  composite: 58.2
+  composite: 61.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.67
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 85.1
     contract_governance: 22.0
-    contract_quality: 67.1
-    developer_ergonomics: 44.6
-    discoverability: 87.5
-    operational_transparency: 36.8
+    contract_quality: 75.2
+    developer_ergonomics: 50.6
+    discoverability: 82.1
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -639,9 +690,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -26,28 +26,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 172
   human_in_the_loop: 3
-  name: The Things Network Agentic Access
+  name: The Things Network / The Things Stack Agentic Access
   operation_count: 329
   slug: the-things-network-agentic-access
   summary_line: 329 operations · 172 acting · 3 human-in-the-loop
@@ -1278,7 +1282,7 @@ apis:
     question: What rights do my credentials give me on this user account?
   phrasing_ops: 7
   slug: the-things-network-user-access-api
-artifact_total: 217
+artifact_total: 277
 asyncapis:
 - description: ''
   name: The Things Network Webhooks
@@ -2130,13 +2134,193 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: The Things Network Finops
+  name: The Things Network / The Things Stack Finops
   primary_unit: subscription
   service_category: ''
   slug: the-things-network-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/the-things-network.png
 json_schemas:
+- name: AppAsDecodeDownlinkBody
+  property_count: 5
+  slug: the-things-network-app-as-decode-downlink-body
+- name: AppAsDecodeUplinkBody
+  property_count: 5
+  slug: the-things-network-app-as-decode-uplink-body
+- name: AppAsEncodeDownlinkBody
+  property_count: 5
+  slug: the-things-network-app-as-encode-downlink-body
+- name: AppAsSimulateUplinkBody
+  property_count: 15
+  slug: the-things-network-app-as-simulate-uplink-body
+- name: ApplicationPackageRegistrySetAssociationBody
+  property_count: 2
+  slug: the-things-network-application-package-registry-set-association-body
+- name: ApplicationPackageRegistrySetDefaultAssociationBody
+  property_count: 2
+  slug: the-things-network-application-package-registry-set-default-association-body
+- name: AsSetLinkBody
+  property_count: 3
+  slug: the-things-network-as-set-link-body
+- name: EndDeviceClaimingServerAuthorizeApplicationBody
+  property_count: 2
+  slug: the-things-network-end-device-claiming-server-authorize-application-body
+- name: GatewayClaimingServerAuthorizeGatewayBody
+  property_count: 2
+  slug: the-things-network-gateway-claiming-server-authorize-gateway-body
+- name: googlerpcStatus
+  property_count: 3
+  slug: the-things-network-googlerpc-status
+- name: lorawanv3ContactInfoValidation
+  property_count: 7
+  slug: the-things-network-lorawanv3-contact-info-validation
+- name: lorawanv3GatewayIdentifiers
+  property_count: 2
+  slug: the-things-network-lorawanv3-gateway-identifiers
+- name: v3AppAsDownlinkQueuePushBody
+  property_count: 2
+  slug: the-things-network-v3-app-as-downlink-queue-push-body
+- name: v3AppAsDownlinkQueueReplaceBody
+  property_count: 2
+  slug: the-things-network-v3-app-as-downlink-queue-replace-body
+- name: v3ApplicationActivationSettingRegistrySetBody
+  property_count: 3
+  slug: the-things-network-v3-application-activation-setting-registry-set-body
+- name: v3ApplicationActivationSettings
+  property_count: 4
+  slug: the-things-network-v3-application-activation-settings
+- name: v3ApplicationLink
+  property_count: 2
+  slug: the-things-network-v3-application-link
+- name: v3ApplicationLinkStats
+  property_count: 6
+  slug: the-things-network-v3-application-link-stats
+- name: v3ApplicationPackageAssociation
+  property_count: 5
+  slug: the-things-network-v3-application-package-association
+- name: v3ApplicationPackageAssociations
+  property_count: 1
+  slug: the-things-network-v3-application-package-associations
+- name: v3ApplicationPackageDefaultAssociation
+  property_count: 5
+  slug: the-things-network-v3-application-package-default-association
+- name: v3ApplicationPackageDefaultAssociations
+  property_count: 1
+  slug: the-things-network-v3-application-package-default-associations
+- name: v3ApplicationRegistryCreateBody
+  property_count: 2
+  slug: the-things-network-v3-application-registry-create-body
+- name: v3ApplicationRegistryUpdateBody
+  property_count: 2
+  slug: the-things-network-v3-application-registry-update-body
+- name: v3Application
+  property_count: 14
+  slug: the-things-network-v3-application
+- name: v3Applications
+  property_count: 1
+  slug: the-things-network-v3-applications
+- name: v3BatchUnclaimEndDevicesResponse
+  property_count: 2
+  slug: the-things-network-v3-batch-unclaim-end-devices-response
+- name: v3ClaimEndDeviceRequest
+  property_count: 4
+  slug: the-things-network-v3-claim-end-device-request
+- name: v3ClaimGatewayRequest
+  property_count: 8
+  slug: the-things-network-v3-claim-gateway-request
+- name: v3ClientAccessSetCollaboratorBody
+  property_count: 2
+  slug: the-things-network-v3-client-access-set-collaborator-body
+- name: v3ClientRegistryCreateBody
+  property_count: 2
+  slug: the-things-network-v3-client-registry-create-body
+- name: v3ClientRegistryUpdateBody
+  property_count: 2
+  slug: the-things-network-v3-client-registry-update-body
+- name: v3Client
+  property_count: 19
+  slug: the-things-network-v3-client
+- name: v3Clients
+  property_count: 1
+  slug: the-things-network-v3-clients
+- name: v3Collaborators
+  property_count: 1
+  slug: the-things-network-v3-collaborators
+- name: v3EmailValidation
+  property_count: 6
+  slug: the-things-network-v3-email-validation
+- name: v3EndDeviceIdentifiers
+  property_count: 5
+  slug: the-things-network-v3-end-device-identifiers
+- name: v3EntityIdentifiers
+  property_count: 6
+  slug: the-things-network-v3-entity-identifiers
+- name: v3Event
+  property_count: 12
+  slug: the-things-network-v3-event
+- name: v3FindRelatedEventsResponse
+  property_count: 1
+  slug: the-things-network-v3-find-related-events-response
+- name: v3GetAsConfigurationResponse
+  property_count: 1
+  slug: the-things-network-v3-get-as-configuration-response
+- name: v3GetClaimStatusResponse
+  property_count: 4
+  slug: the-things-network-v3-get-claim-status-response
+- name: v3GetCollaboratorResponse
+  property_count: 2
+  slug: the-things-network-v3-get-collaborator-response
+- name: v3GetGatewayConfigurationResponse
+  property_count: 1
+  slug: the-things-network-v3-get-gateway-configuration-response
+- name: v3GetInfoByGatewayEUIRequest
+  property_count: 1
+  slug: the-things-network-v3-get-info-by-gateway-euirequest
+- name: v3GetInfoByGatewayEUIResponse
+  property_count: 3
+  slug: the-things-network-v3-get-info-by-gateway-euiresponse
+- name: v3GetInfoByJoinEUIRequest
+  property_count: 1
+  slug: the-things-network-v3-get-info-by-join-euirequest
+- name: v3GetInfoByJoinEUIResponse
+  property_count: 2
+  slug: the-things-network-v3-get-info-by-join-euiresponse
+- name: v3GetInfoByJoinEUIsRequest
+  property_count: 1
+  slug: the-things-network-v3-get-info-by-join-euis-request
+- name: v3GetInfoByJoinEUIsResponse
+  property_count: 1
+  slug: the-things-network-v3-get-info-by-join-euis-response
+- name: v3GetPhyVersionsResponse
+  property_count: 1
+  slug: the-things-network-v3-get-phy-versions-response
+- name: v3IssueDevEUIResponse
+  property_count: 1
+  slug: the-things-network-v3-issue-dev-euiresponse
+- name: v3ListBandsResponse
+  property_count: 1
+  slug: the-things-network-v3-list-bands-response
+- name: v3ListFrequencyPlansResponse
+  property_count: 1
+  slug: the-things-network-v3-list-frequency-plans-response
+- name: v3ParseGatewayQRCodeRequest
+  property_count: 2
+  slug: the-things-network-v3-parse-gateway-qrcode-request
+- name: v3ParseGatewayQRCodeResponse
+  property_count: 3
+  slug: the-things-network-v3-parse-gateway-qrcode-response
+- name: v3Rights
+  property_count: 1
+  slug: the-things-network-v3-rights
+- name: v3StreamEventsRequest
+  property_count: 4
+  slug: the-things-network-v3-stream-events-request
+- name: v3UserIdentifiers
+  property_count: 2
+  slug: the-things-network-v3-user-identifiers
+- name: v3ValidateEmailRequest
+  property_count: 2
+  slug: the-things-network-v3-validate-email-request
 - name: v3APIKey
   property_count: 7
   slug: the-things-stack-api-key
@@ -2174,7 +2358,7 @@ json_schemas:
   property_count: 23
   slug: the-things-stack-user
 json_structures:
-- name: The Things Network Structure
+- name: The Things Network / The Things Stack Structure
   property_count: 0
   slug: the-things-network-structure
 jsonld:
@@ -2187,7 +2371,7 @@ modified: '2026-08-27'
 name: The Things Network / The Things Stack
 nav: Providers
 network: true
-overview: 'The Things Network / The Things Stack publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including AppAs API, ApplicationAccess API, ApplicationActivationSettingRegistry API, and 55 more. Tagged areas include LoRaWAN, IoT, Open Source, Network Server, and LPWAN.
+overview: 'The Things Network / The Things Stack publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 58 APIs, including AppAs API, ApplicationAccess API, ApplicationActivationSettingRegistry API, and 55 more. Tagged areas include LoRaWAN, IoT, Open Source, Network Server, and LPWAN.
 
 
   The The Things Network / The Things Stack catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -2195,16 +2379,16 @@ overview: 'The Things Network / The Things Stack publishes 58 API contracts inde
 
   The Things Network / The Things Stack''s developer surface includes authentication, developer portal, documentation, CLI, changelog, tooling, engineering blog, and 93 more developer resources.'
 plans:
-- name: The Things Network Plans Pricing
+- name: The Things Network / The Things Stack Plans Pricing
   plan_count: 6
   slug: the-things-network-plans-pricing
-- name: The Things Network Price Estimates
+- name: The Things Network / The Things Stack Price Estimates
   plan_count: 0
   slug: the-things-network-price-estimates
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 7
-  name: The Things Network Rate Limits
+  name: The Things Network / The Things Stack Rate Limits
   slug: the-things-network-rate-limits
 rules:
 - authorship: generated
@@ -2231,29 +2415,46 @@ rules:
     warn: 2
   slug: the-things-network-rules
 scopes:
-- name: The Things Network Scopes
+- name: The Things Network / The Things Stack Scopes
   scope_count: 70
   slug: the-things-network-scopes
   summary_line: 70 scopes
 score:
   band: exemplar
-  composite: 78.1
+  composite: 73.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 67.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.46
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 84.0
+    artifact_dirs: 42
+    catalog_earned: 79.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 31.0
+    catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: -0.9
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 45.5
     contract_quality: 67.7
     developer_ergonomics: 81.5
-    discoverability: 78.6
-    operational_transparency: 68.4
-  previous_composite: 77.2
+    discoverability: 69.6
+    operational_transparency: 64.3
+  previous_composite: 74.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2270,8 +2471,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2279,15 +2480,15 @@ score:
 screenshot: https://apis.io/screenshots/the-things-network/the-things-network-2026-06-20T195339.png
 security:
 - kind: authentication
-  name: The Things Network Authentication
+  name: The Things Network / The Things Stack Authentication
   slug: the-things-network-authentication
   summary_line: apiKey/oauth2/http · 5 schemes
 - kind: domain-security
-  name: The Things Network Domain Security
+  name: The Things Network / The Things Stack Domain Security
   slug: the-things-network-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: The Things Network Vulnerability Disclosure
+  name: The Things Network / The Things Stack Vulnerability Disclosure
   slug: the-things-network-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 4

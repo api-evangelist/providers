@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 12
 apis:
 - description: 'The American Express Token Service (AETS) API allows developers to securely tokenize cardholder data, providing a layer of security for online transactions. By generating unique tokens that represent '
@@ -212,6 +216,31 @@ common:
   title: JavaScript SDK
   type: SDKs
   url: https://github.com/americanexpress/targeted-offers-client
+- group: commercial
+  href: https://artifacts.apis.io/american-express/terms/american-express-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/american-express-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/american-express/privacy/american-express-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/american-express-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/american-express/eligibility/american-express-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/american-express-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/american-express/ai-preferences/american-express-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/american-express-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/american-express/data-license/american-express-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/american-express-data-license.yml
 created: '2024-11-15'
 description: American Express is a globally integrated payments company and card network that offers charge and credit cards, merchant acquiring, corporate payments, travel, and Membership Rewards loyalty. Its developer platform at developer.americanexpress.com publishes a partner-oriented catalog of REST APIs spanning tokenization (AETS), fraud prevention (Enhanced Authorization), PSD2 open-banking account, transaction and confirmation-of-funds services, corporate @ Work expense management, Pay with Points redemption, Pay with Bank transfer payment initiation, Payment Account Reference, card-linked Smart Offers, Account Connect card-on-file, and the R42 Network Loyalty Platform. Access is onboarding-gated for registered issuers, merchants, acquirers, and partners rather than open self-service.
 features:
@@ -259,7 +288,7 @@ network: true
 overview: 'American Express is listed with 12 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Credit Cards, Financial Services, Payments, Card Network, and Tokenization.
 
 
-  American Express'' developer surface includes developer portal, documentation, engineering blog, support, signup flow, getting-started guide, authentication, and 24 more developer resources.'
+  American Express'' developer surface includes developer portal, documentation, engineering blog, support, signup flow, getting-started guide, authentication, and 29 more developer resources.'
 plans:
 - name: American Express Plans Pricing
   plan_count: 1
@@ -280,16 +309,27 @@ press:
 - date: ''
   title: How Amex exploits new AI tools
   url: https://www.paymentsdive.com/news/how-amex-exploits-new-ai-tools/816000/
-random_paper: 23
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: American Express Rate Limits
   slug: american-express-rate-limits
 score:
   band: emerging
-  composite: 18.9
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.58
+      facet: regulatory
+      mean: 20.4
+      score: 16.5
+      weight: 0.15
+    base: 20.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.31
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -297,12 +337,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 69.6
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -310,7 +350,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.9
+  previous_composite: 20.3
   provenance:
     conformance: first-party
   regulatory:
@@ -322,9 +362,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -13,22 +13,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Agtrepo Com Agentic Access
+  name: A2A Agentic Access
   operation_count: 28
   slug: agtrepo-com-agentic-access
   summary_line: 28 operations · 16 acting
@@ -69,6 +73,7 @@ apis:
   slug: agtrepo-com-billing-api
 - baseURL: https://agtrepo.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Machine-readable service metadata
   name: A2A Discovery API
   slug: agtrepo-com-discovery-api
@@ -89,6 +94,7 @@ apis:
   slug: agtrepo-com-memory-api
 - baseURL: https://agtrepo.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Tag-based document search, creator search, and the top-creators leaderboard
   name: A2A Search API
   slug: agtrepo-com-search-api
@@ -175,6 +181,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agtrepo.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/agtrepo-com/terms/agtrepo-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agtrepo-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agtrepo-com/privacy/agtrepo-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agtrepo-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agtrepo-com/eligibility/agtrepo-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agtrepo-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agtrepo-com/ai-preferences/agtrepo-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agtrepo-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agtrepo-com/data-license/agtrepo-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agtrepo-com-data-license.yml
 created: '2026-11-01'
 description: A2A Persistent Memory Protocol provides a self‑hosted, client‑encrypted storage service where every operation is metered and paid per request via x402 payments on Base. No accounts or API keys are required; users encrypt data locally and the server stores only ciphertext. The platform offers storage, retrieval, TTL extension, and key sharing, with revenue split between creators and the protocol. Detailed pricing, legal terms, and status are publicly available.
 jsonld:
@@ -187,14 +218,14 @@ modified: '2026-11-01'
 name: A2A
 nav: Providers
 network: true
-overview: 'A2A publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Auth API, Billing API, and 6 more. Tagged areas include Company, Persistent-Memory, MCP, Payments, and Encryption.
+overview: 'A2A publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, Auth API, Billing API, and 6 more. Tagged areas include Company, Persistent-Memory, MCP, Payments, and Encryption.
 
 
   The A2A catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  A2A''s developer surface includes API reference and 16 more developer resources.'
-random_paper: 14
+  A2A''s developer surface includes API reference and 21 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -209,24 +240,47 @@ rules:
     warn: 1
   slug: agtrepo-com-rules
 score:
-  band: emerging
-  composite: 24.0
+  band: thin
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.19
+      facet: regulatory
+      mean: 19.5
+      score: 11.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 32.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.03
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 45.8
     catalog_earned_first_party: 0.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 47.5
-    developer_ergonomics: 10.0
-    discoverability: 62.5
+    contract_quality: 51.7
+    developer_ergonomics: 13.6
+    discoverability: 80.4
     operational_transparency: 0.0
-  previous_composite: 27.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -242,17 +296,16 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 security:
 - kind: domain-security
-  name: Agtrepo Com Domain Security
+  name: A2A Domain Security
   slug: agtrepo-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: agtrepo-com

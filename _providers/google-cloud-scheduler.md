@@ -1,43 +1,52 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -52,7 +61,7 @@ apis:
   description: The Projects API from Google Cloud Scheduler — 5 operation(s) for projects.
   name: Google Cloud Scheduler Projects API
   slug: google-cloud-scheduler-projects-api
-artifact_total: 10
+artifact_total: 15
 collections:
 - collection_type: open
   name: Google Cloud Scheduler Projects API
@@ -61,6 +70,131 @@ collections:
   name: Google Cloud Scheduler API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-scheduler/rules/google-cloud-scheduler-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-scheduler-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-scheduler/rules/google-cloud-scheduler-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-scheduler-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-scheduler/json-ld/google-cloud-scheduler-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-scheduler-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-scheduler/vocabulary/google-cloud-scheduler-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-scheduler-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-scheduler/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-scheduler/data-model/google-cloud-scheduler-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-scheduler-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-scheduler/cli/google-cloud-scheduler-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-scheduler-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-scheduler/changelog/google-cloud-scheduler-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-scheduler-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-scheduler/conventions/google-cloud-scheduler-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-scheduler-conventions.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cloud.google.com/
+- group: design
+  href: https://artifacts.apis.io/google-cloud-scheduler/lifecycle/google-cloud-scheduler-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-scheduler-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-scheduler/errors/google-cloud-scheduler-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-scheduler-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-scheduler/conformance/google-cloud-scheduler-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-scheduler-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-scheduler/grpc/google-cloud-scheduler-target.proto
+  title: ''
+  type: Protobuf
+  url: grpc/google-cloud-scheduler-target.proto
+- group: other
+  href: https://artifacts.apis.io/google-cloud-scheduler/grpc/google-cloud-scheduler-job.proto
+  title: ''
+  type: Protobuf
+  url: grpc/google-cloud-scheduler-job.proto
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-scheduler/llms/google-cloud-scheduler-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-scheduler-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-scheduler/well-known/google-cloud-scheduler-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-scheduler-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-scheduler/hosts/google-cloud-scheduler-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-scheduler-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-scheduler/packages/google-cloud-scheduler-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-scheduler-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-scheduler/packages/google-cloud-scheduler-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-scheduler-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-16334756:1794450193699502
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.cloud.google.cn/scheduler/docs/schedule-run-cron-job
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-scheduler/scopes/google-cloud-scheduler-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/google-cloud-scheduler-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-scheduler/authentication/google-cloud-scheduler-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/google-cloud-scheduler-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-scheduler/plans/google-cloud-scheduler-plans-pricing.yml
   title: ''
@@ -79,7 +213,31 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://cloud.google.com/scheduler
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://cloud.google.com/scheduler/docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://cloud.google.com/scheduler/docs/reference/rest
+- group: operate
+  title: ''
+  type: Support
+  url: https://cloud.google.com/scheduler/docs/support
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://cloud.google.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy
+- group: operate
+  title: ''
+  type: SLA
+  url: https://cloud.google.com/scheduler/sla
 - group: agent
   href: https://artifacts.apis.io/google-cloud-scheduler/agentic-access/google-cloud-scheduler-agentic-access.yml
   title: ''
@@ -123,25 +281,30 @@ finops:
   slug: google-cloud-scheduler-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-scheduler.png
+jsonld:
+- class_count: 16
+  name: Google Cloud Scheduler Context
+  property_count: 54
+  slug: google-cloud-scheduler-context
 layout: provider
-modified: '2026-05-19'
+modified: '2026-11-11'
 name: Google Cloud Scheduler
 nav: Providers
 network: true
-overview: 'Google Cloud Scheduler publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Projects API. Tagged areas include Automation, Cron, Google Cloud, Job, and Scheduler.
+overview: 'Google Cloud Scheduler is listed with 1 API on the [APIs.io](https://apis.io/) network: Projects API. Tagged areas include Automation, Cloud, Cron, Google Cloud, and Job.
 
 
-  The Google Cloud Scheduler catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Cloud Scheduler catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Scheduler''s developer surface includes getting-started guide, pricing, and 9 more developer resources.'
+  Google Cloud Scheduler''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, support, and 36 more developer resources.'
 plans:
 - name: Google Cloud Scheduler Plans Pricing
-  plan_count: 3
+  plan_count: 2
   slug: google-cloud-scheduler-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
-- limit_count: 5
+- limit_count: 4
   name: Google Cloud Scheduler Rate Limits
   slug: google-cloud-scheduler-rate-limits
 rules:
@@ -156,46 +319,87 @@ rules:
     info: 2
     warn: 4
   slug: google-cloud-scheduler-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Google Cloud Scheduler API Rules
+  rule_count: 63
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-cloud-scheduler-rules
+scopes:
+- name: Google Cloud Scheduler Scopes
+  scope_count: 1
+  slug: google-cloud-scheduler-scopes
+  summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 27.9
+  band: exemplar
+  composite: 67.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.77
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 51.7
-    catalog_earned_first_party: 0.0
-    catalog_gap: 63.4
+    artifact_dirs: 35
+    catalog_earned: 79.2
+    catalog_earned_first_party: 20.0
+    catalog_gap: 35.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 50.2
-    developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 27.9
+    access_clarity: 53.2
+    contract_governance: 22.0
+    contract_quality: 76.9
+    developer_ergonomics: 78.0
+    discoverability: 73.2
+    operational_transparency: 71.4
+  previous_composite: 67.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 50.0
+      total: 2
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/google-cloud-scheduler/google-cloud-scheduler-2026-06-20T182135.png
 security:
+- kind: authentication
+  name: Google Cloud Scheduler Authentication
+  slug: google-cloud-scheduler-authentication
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Cloud Scheduler Domain Security
   slug: google-cloud-scheduler-domain-security
@@ -204,13 +408,18 @@ security:
   name: Google Cloud Scheduler Vulnerability Disclosure
   slug: google-cloud-scheduler-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: manage-scheduler-jobs
+  slug: google-cloud-scheduler-manage-jobs
 slug: google-cloud-scheduler
 tags:
 - Automation
+- Cloud
 - Cron
 - Google Cloud
 - Job
 - Scheduler
 - Scheduling
-website: https://www.google.com/
+website: https://cloud.google.com/scheduler
 ---

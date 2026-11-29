@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,18 +42,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 67.7
-  scored_at: '2026-11-06'
+  score: 65.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 57
+- acting_count: 73
   human_in_the_loop: 0
-  name: Agentmail Agentic Access
-  operation_count: 119
+  name: AgentMail Agentic Access
+  operation_count: 158
   slug: agentmail-agentic-access
-  summary_line: 119 operations · 57 acting
-api_count: 2
+  summary_line: 158 operations · 73 acting
+api_count: 1
 apis:
 - baseURL: https://api.agentmail.to
   baseurl_source: declared
@@ -194,6 +198,11 @@ apis:
   slug: agentmail-webhooks-api
 - baseURL: https://api.agentmail.to
   baseurl_source: declared
+  description: The API Reference API from AgentMail — 0 operation(s) for api reference.
+  name: AgentMail API Reference API
+  slug: agentmail-api-reference-api
+- baseURL: https://api.agentmail.to
+  baseurl_source: declared
   description: The accounts API from AgentMail — 3 operation(s) for accounts.
   name: AgentMail Accounts API
   slug: agentmail-accounts-api
@@ -237,7 +246,7 @@ apis:
   description: The webhooks > polling API from AgentMail — 2 operation(s) for webhooks > polling.
   name: AgentMail webhooks > polling API
   slug: agentmail-webhooks-polling-api
-artifact_total: 79
+artifact_total: 80
 asyncapis:
 - description: ''
   name: API Reference
@@ -505,12 +514,17 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/agentmail/compliance/agentmail-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/agentmail-compliance.yml
 created: '2026-07-17'
 description: 'AgentMail is an API-first email platform that gives AI agents their own email inboxes to autonomously send, receive, reply to, and act on email. Unlike traditional transactional email APIs built for one-way notifications, AgentMail is designed for two-way threaded conversations: agents create inboxes on demand, read and semantically search messages, manage threads and drafts for human-in-the-loop review, apply labels and allow/block lists, and react to inbound mail in real time over webhooks or WebSockets. It ships a REST API (OpenAPI 3.1), an AsyncAPI 2.6 WebSocket surface, Python/Node/Go SDKs, a CLI, a hosted MCP server, and IMAP/SMTP bridges, with API-key permissions, idempotency, multi-tenant pods, custom domains, and SOC 2 Type I/II compliance.'
 finops:
 - has_sources: true
   method: derived
-  name: Agentmail Finops
+  name: AgentMail Finops
   primary_unit: subscription
   service_category: ''
   slug: agentmail-finops
@@ -525,24 +539,24 @@ modified: '2026-07-17'
 name: AgentMail
 nav: Providers
 network: true
-overview: 'AgentMail publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, API Keys API, Auth API, and 34 more. Tagged areas include Company, Artificial Intelligence, Email, AI Agents, and Inbox.
+overview: 'AgentMail publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Agent API, API Keys API, Auth API, and 35 more. Tagged areas include Company, Artificial Intelligence, Email, AI Agents, and Inbox.
 
 
   The AgentMail catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AgentMail''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 31 more developer resources.'
+  AgentMail''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 32 more developer resources.'
 plans:
-- name: Agentmail Plans Pricing
+- name: AgentMail Plans Pricing
   plan_count: 4
   slug: agentmail-plans-pricing
-- name: Agentmail Price Estimates
+- name: AgentMail Price Estimates
   plan_count: 0
   slug: agentmail-price-estimates
 random_paper: 10
 rate_limits:
 - limit_count: 3
-  name: Agentmail Rate Limits
+  name: AgentMail Rate Limits
   slug: agentmail-rate-limits
 rules:
 - authorship: generated
@@ -559,23 +573,46 @@ rules:
   slug: agentmail-rules
 score:
   band: strong
-  composite: 64.7
+  composite: 61.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 15.1
+      score: 14.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.9
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 36
     catalog_earned: 70.5
     catalog_earned_first_party: 24.0
     catalog_gap: 44.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 68.1
     contract_governance: 24.2
-    contract_quality: 60.9
+    contract_quality: 63.3
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 63.6
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -583,7 +620,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 66
+      total: 67
     mcp: first-party
     skills: first-party
   regulatory:
@@ -591,9 +628,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -601,15 +638,15 @@ score:
 screenshot: https://apis.io/screenshots/agentmail/agentmail-2026-07-25T195240.png
 security:
 - kind: authentication
-  name: Agentmail Authentication
+  name: AgentMail Authentication
   slug: agentmail-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Agentmail Domain Security
+  name: AgentMail Domain Security
   slug: agentmail-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Agentmail Trust Center
+  name: AgentMail Trust Center
   slug: agentmail-trust-center
   summary_line: SOC 2 Type I, SOC 2 Type II
 skill_count: 3

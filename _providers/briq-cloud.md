@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for briq platform
@@ -47,10 +51,11 @@ apis:
   slug: briq-api
 - baseURL: https://api.briq.cloud
   baseurl_source: declared
+  conformant_ops: 4
   description: Services and sandboxes for AI agents.
   name: briq API V1 API
   slug: briq-api-v1-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: design
   href: https://artifacts.apis.io/briq-cloud/rules/briq-cloud-rules.yml
@@ -175,6 +180,26 @@ common:
   title: ''
   type: Blog
   url: https://briq.cloud/blog
+- group: commercial
+  href: https://artifacts.apis.io/briq-cloud/terms/briq-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/briq-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/briq-cloud/privacy/briq-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/briq-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/briq-cloud/eligibility/briq-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/briq-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/briq-cloud/ai-preferences/briq-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/briq-cloud-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -194,6 +219,14 @@ coverage:
   state: gated
 created: '2026-11-03'
 description: briq provides coding agents with real databases, sandboxed environments, and full‑stack applications accessible via a single MCP call. Hosted in the EU, the platform bills by the second, offers a capped budget, and emphasizes security and isolation for AI‑driven workloads. It enables developers to prototype, test, and run code in production‑like settings without managing infrastructure, targeting AI, automation, and low‑latency use cases.
+finops:
+- has_sources: true
+  method: derived
+  name: briq Finops
+  primary_unit: seat
+  service_category: ''
+  slug: briq-cloud-finops
+  template: false
 image: https://briq.cloud/opengraph-image?564364a0b058c19b
 json_schemas:
 - name: Briq
@@ -224,18 +257,18 @@ modified: '2026-11-03'
 name: briq
 nav: Providers
 network: true
-overview: 'briq publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API V1 API, and 1 more. Tagged areas include Artificial Intelligence, Cloud, Sandbox, Database, and Platform.
+overview: 'briq publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API V1 API, and 1 more. Tagged areas include Artificial Intelligence, Cloud, Sandbox, Database, and Platform.
 
 
   The briq catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  briq''s developer surface includes CLI, changelog, sandbox, authentication, signup flow, API reference, documentation, and 20 more developer resources.'
+  briq''s developer surface includes CLI, changelog, sandbox, authentication, signup flow, API reference, documentation, and 24 more developer resources.'
 plans:
-- name: Briq Cloud Plans Pricing
+- name: briq Plans Pricing
   plan_count: 3
   slug: briq-cloud-plans-pricing
-random_paper: 2
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -251,21 +284,46 @@ rules:
   slug: briq-cloud-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.87
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 74.8
+    artifact_dirs: 33
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 41.7
-    discoverability: 66.1
-    operational_transparency: 10.5
+    contract_quality: 60.3
+    developer_ergonomics: 57.1
+    discoverability: 73.2
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.6
   provenance:
     conformance: derived
     mcp: derived
@@ -274,20 +332,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Briq Cloud Authentication
+  name: briq Authentication
   slug: briq-cloud-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Briq Cloud Domain Security
+  name: briq Domain Security
   slug: briq-cloud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: briq-cloud

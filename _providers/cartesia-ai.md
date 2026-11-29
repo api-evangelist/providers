@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 48
+- acting_count: 49
   human_in_the_loop: 0
-  name: Cartesia Ai Agentic Access
-  operation_count: 86
+  name: Cartesia Agentic Access
+  operation_count: 87
   slug: cartesia-ai-agentic-access
-  summary_line: 86 operations · 48 acting
+  summary_line: 87 operations · 49 acting
 api_count: 1
 apis:
 - baseURL: wss://api.cartesia.ai
@@ -316,12 +320,17 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.cartesia.ai/llms.txt
+- group: other
+  href: https://artifacts.apis.io/cartesia-ai/privacy/cartesia-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cartesia-ai-privacy-policy.yml
 created: '2026-07-02'
 description: Cartesia builds real-time voice AI - the Sonic family of text-to-speech models, Ink speech-to-text models, and a Voice Agents platform for building and deploying telephone and web voice agents. The core generation surface is exposed both as REST (bytes and Server-Sent Events) and as a low-latency, bidirectional WebSocket protocol at wss://api.cartesia.ai for streaming TTS and STT with multiplexed contexts, word/phoneme timestamps, and mid-stream flush and cancel.
 finops:
 - has_sources: true
   method: generated
-  name: Cartesia Ai Finops
+  name: Cartesia Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: cartesia-ai-finops
@@ -336,21 +345,21 @@ modified: '2026-08-08'
 name: Cartesia
 nav: Providers
 network: true
-overview: 'Cartesia publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including TTS WebSocket API, STT WebSocket API, Agents API, and 19 more. Tagged areas include Artificial Intelligence, Voice AI, Text-to-Speech, Speech-to-Text, and Real-Time.
+overview: 'Cartesia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including TTS WebSocket API, STT WebSocket API, Agents API, and 19 more. Tagged areas include Artificial Intelligence, Voice AI, Text-to-Speech, Speech-to-Text, and Real-Time.
 
 
   The Cartesia catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cartesia''s developer surface includes authentication, engineering blog, documentation, pricing, and 14 more developer resources.'
+  Cartesia''s developer surface includes authentication, engineering blog, documentation, pricing, and 15 more developer resources.'
 plans:
-- name: Cartesia Ai Plans Pricing
+- name: Cartesia Plans Pricing
   plan_count: 5
   slug: cartesia-ai-plans-pricing
-random_paper: 11
+random_paper: 25
 rate_limits:
 - limit_count: 15
-  name: Cartesia Ai Rate Limits
+  name: Cartesia Rate Limits
   slug: cartesia-ai-rate-limits
 rules:
 - authorship: generated
@@ -367,9 +376,26 @@ rules:
   slug: cartesia-ai-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 37.9
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.89
+      facet: regulatory
+      mean: 17.9
+      score: 5.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.99
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 55.8
     catalog_earned_first_party: 12.0
     catalog_gap: 59.3
@@ -377,13 +403,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 11.4
-    contract_quality: 55.5
+    contract_quality: 57.5
     developer_ergonomics: 35.7
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 37.9
+    operational_transparency: 11.9
+  previous_composite: 37.0
   provenance:
     agentic_access: derived
     contracts:
@@ -397,9 +423,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -407,11 +433,11 @@ score:
 screenshot: https://apis.io/screenshots/cartesia-ai/cartesia-ai-2026-07-25T204650.png
 security:
 - kind: authentication
-  name: Cartesia Ai Authentication
+  name: Cartesia Authentication
   slug: cartesia-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Cartesia Ai Domain Security
+  name: Cartesia Domain Security
   slug: cartesia-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cartesia-ai

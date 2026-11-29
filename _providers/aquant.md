@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 43.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -123,6 +127,11 @@ collections:
   name: FastAPI
   slug: open-aquant-voiceai-api
 common:
+- group: other
+  href: https://artifacts.apis.io/aquant/capabilities/aquant-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/aquant-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/aquant/rules/aquant-rules.yml
   title: ''
@@ -330,6 +339,26 @@ common:
   title: ''
   type: Examples
   url: examples/aquant-mcp-server-examples.yml
+- group: commercial
+  href: https://artifacts.apis.io/aquant/terms/aquant-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aquant-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aquant/privacy/aquant-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aquant-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aquant/eligibility/aquant-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aquant-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aquant/data-license/aquant-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aquant-data-license.yml
 created: '2026-07-31'
 description: 'Aquant is an agentic AI platform built for organizations that manufacture, sell, and service complex equipment. It turns a company''s own service content — manuals, service histories, parts and warranty data, case notes — and the tacit expertise in its technicians'' heads into role-specific AI agents for field technicians, call centers, customer self-service, and service leaders. The platform ships a library of prebuilt agents (Troubleshooting, Knowledge, Parts, IoT, Voice AI, Vision AI, Preventive Maintenance) plus an Agent Studio for building custom agents, and delivers them across web, mobile, voice, offline, and API channels into CRM, FSM, and support-portal workflows. Aquant exposes two public machine-readable surfaces: an MCP server at mcp.aquant.ai that publishes eleven service-intelligence tools over both JSON-RPC Streamable HTTP and REST, and the Aquant Conversation Platform (ACP) voice/chat API at voiceai-api.aquant.ai fronted by a first-party browser SDK.'
 image: https://cdn.prod.website-files.com/687529371c5de2d8428c0a4d/6877cd3487c351b4d9032d3b_logo-aquant-light.svg
@@ -351,14 +380,14 @@ modified: '2026-07-31'
 name: Aquant
 nav: Providers
 network: true
-overview: 'Aquant publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Data API, Asset Location API, Health API, and 8 more. Tagged areas include Company, Artificial Intelligence, Agents, Field Service Management, and Service Management.
+overview: 'Aquant publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Agent Data API, Asset Location API, Health API, and 8 more. Tagged areas include Company, Artificial Intelligence, Agents, Field Service Management, and Service Management.
 
 
   The Aquant catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aquant''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 37 more developer resources.'
-random_paper: 2
+  Aquant''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 42 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -379,9 +408,26 @@ scopes:
   summary_line: 7 scopes · authorizationCode/implicit/deviceCode/password/refreshToken
 score:
   band: developing
-  composite: 50.1
+  composite: 53.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 12.1
+      score: 30.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.04
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 58.4
     catalog_earned_first_party: 0.0
     catalog_gap: 56.6
@@ -389,13 +435,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 19.7
-    contract_quality: 55.2
+    contract_quality: 62.1
     developer_ergonomics: 56.5
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 50.1
+    operational_transparency: 28.6
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -421,9 +467,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

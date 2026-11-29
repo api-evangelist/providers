@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.tryoto.com/rest/v2
@@ -354,12 +358,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/oto-global/terms/oto-global-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oto-global-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oto-global/privacy/oto-global-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oto-global-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oto-global/eligibility/oto-global-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oto-global-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oto-global/ai-preferences/oto-global-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oto-global-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oto-global/data-license/oto-global-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oto-global-data-license.yml
 created: '2026-07-17'
 description: OTO is a multi-carrier shipping and fulfillment platform for e-commerce businesses, headquartered in Saudi Arabia and serving 10,000+ merchants. It connects a single integration to 450+ shipping carriers and provides order management, warehouse and picking/packing automation, real-time tracking with customer notifications, returns management, address validation, and omnichannel order synchronization. The OTO REST API V2 (base https://api.tryoto.com/rest/v2, staging at staging-api.tryoto.com) exposes 74 operations across orders, shipments, returns, tracking, shipping rates, carrier integrations, pickup locations, products, stock management, sales channels, and webhooks. Authentication is a bearer access_token minted from a dashboard refresh_token.
 finops:
 - has_sources: true
   method: derived
-  name: Oto Global Finops
+  name: OTO Global Finops
   primary_unit: subscription
   service_category: ''
   slug: oto-global-finops
@@ -370,18 +399,18 @@ modified: '2026-07-20'
 name: OTO Global
 nav: Providers
 network: true
-overview: 'OTO Global publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Authorization API, Brands API, and 17 more. Tagged areas include Company, Shipping, Logistics, Fulfillment, and E-Commerce.
+overview: 'OTO Global publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Account API, Authorization API, Brands API, and 17 more. Tagged areas include Company, Shipping, Logistics, Fulfillment, and E-Commerce.
 
 
   The OTO Global catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  OTO Global''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  OTO Global''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Oto Global Plans Pricing
+- name: OTO Global Plans Pricing
   plan_count: 5
   slug: oto-global-plans-pricing
-random_paper: 0
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -397,9 +426,26 @@ rules:
   slug: oto-global-rules
 score:
   band: strong
-  composite: 56.7
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 54.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.55
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -407,12 +453,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 58.5
     developer_ergonomics: 67.3
     discoverability: 73.2
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -421,7 +467,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 56.7
+  previous_composite: 54.5
   provenance:
     conformance: derived
     contracts:
@@ -436,9 +482,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -446,11 +492,11 @@ score:
 screenshot: https://apis.io/screenshots/oto-global/oto-global-2026-08-07T191028.png
 security:
 - kind: authentication
-  name: Oto Global Authentication
+  name: OTO Global Authentication
   slug: oto-global-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Oto Global Domain Security
+  name: OTO Global Domain Security
   slug: oto-global-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

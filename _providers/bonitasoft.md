@@ -17,7 +17,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://{subscription}.bonitacloud.com/bonita
@@ -601,6 +605,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/bonitasoft/terms/bonitasoft-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bonitasoft-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bonitasoft/privacy/bonitasoft-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bonitasoft-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bonitasoft/compliance/bonitasoft-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bonitasoft-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bonitasoft/eligibility/bonitasoft-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bonitasoft-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bonitasoft/ai-preferences/bonitasoft-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bonitasoft-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bonitasoft/data-license/bonitasoft-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bonitasoft-data-license.yml
 created: '2026-08-17'
 description: Bonitasoft is the French open-source company behind Bonita, a business process management and process automation platform used to model BPMN processes, build living applications, and orchestrate work across an organization. Bonita ships as Bonita Studio, Bonita Fabric (Process Designer, BPA Studio, UI Builder), Bonita Work Hub and the Bonita Runtime, in a free Community Edition and a commercial Enterprise Edition, plus a managed Bonita Cloud offering. Every Bonita feature reachable over HTTP is described by a single first-party OpenAPI 3.0.2 document — the Bonita Web REST API, 153 paths and 224 operations across BPM, identity, application, BDM and platform resources — published as an open-source repository, a versioned release asset and a live ReDoc reference. In June 2026 the company rebranded to Ofelia and moved its web, documentation and community properties from bonitasoft.com to ofelia.com, adding a governed agentic AI orchestration line (Ofelia Assistant, Ofelia Workflow,
   Ofelia Agentic) alongside the Bonita BPM platform.
@@ -618,18 +652,18 @@ modified: '2026-08-17'
 name: Bonitasoft
 nav: Providers
 network: true
-overview: 'Bonitasoft publishes 76 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Activity Variable API, Actor API, and 73 more. Tagged areas include Company, Software-as-a-Service, Business Process Management, Process Automation, and Workflows.
+overview: 'Bonitasoft publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 76 APIs, including Activity API, Activity Variable API, Actor API, and 73 more. Tagged areas include Company, Software-as-a-Service, Business Process Management, Process Automation, and Workflows.
 
 
   The Bonitasoft catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bonitasoft''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
+  Bonitasoft''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: Bonitasoft Plans Pricing
   plan_count: 2
   slug: bonitasoft-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Bonitasoft Rate Limits
@@ -649,28 +683,45 @@ rules:
   slug: bonitasoft-rules
 score:
   band: exemplar
-  composite: 66.7
+  composite: 69.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 63.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.19
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 57.5
     catalog_earned_first_party: 16.0
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 51.1
+    contract_quality: 58.2
     developer_ergonomics: 85.1
     discoverability: 66.1
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.9
+  previous_composite: 69.2
   provenance:
     conformance: first-party
     contracts:
@@ -690,8 +741,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

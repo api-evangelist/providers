@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -367,7 +371,7 @@ modified: '2026-06-03'
 name: Spoonacular
 nav: Providers
 network: true
-overview: 'Spoonacular publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ingredients API, Meal Planning API, Menu Items API, and 4 more. Tagged areas include Restaurant, Food and Beverage, Recipes, Nutrition, and Meal Planning.
+overview: 'Spoonacular publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Ingredients API, Meal Planning API, Menu Items API, and 4 more. Tagged areas include Restaurant, Food and Beverage, Recipes, Nutrition, and Meal Planning.
 
 
   The Spoonacular catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -381,7 +385,7 @@ plans:
 - name: Spoonacular Price Estimates
   plan_count: 0
   slug: spoonacular-price-estimates
-random_paper: 15
+random_paper: 21
 rate_limits:
 - limit_count: 6
   name: Spoonacular Rate Limits
@@ -412,26 +416,48 @@ rules:
   slug: spoonacular-spectral-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: -5.82
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.05
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 27.3
-    contract_quality: 74.8
+    contract_quality: 81.5
     developer_ergonomics: 77.4
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 51.1
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     contracts:
@@ -444,9 +470,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

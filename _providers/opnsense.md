@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Opnsense Agentic Access
+  name: OPNsense Agentic Access
   operation_count: 6
   slug: opnsense-agentic-access
   summary_line: 6 operations · 1 acting
@@ -54,16 +58,40 @@ apis:
   baseurl_source: declared
   description: Core OPNsense service controllers.
   name: OPNsense Core API
+  phrasing_intents:
+  - id: searchCoreServices
+    intent: Search OPNsense services
+    question: Which services are running on my firewall?
+  - id: getFirmwareStatus
+    intent: Check the firmware status
+    question: Is my firewall firmware up to date?
+  - id: getSystemStatus
+    intent: Get overall system status
+    question: What is the overall system status of the firewall?
+  phrasing_ops: 3
   slug: opnsense-core-api
 - baseURL: https://opnsense.local/api
   baseurl_source: declared
   description: Interface and system diagnostics.
   name: OPNsense Diagnostics API
+  phrasing_intents:
+  - id: getInterfaceNames
+    intent: List network interface names
+    question: Which network interfaces are available on my firewall?
+  phrasing_ops: 1
   slug: opnsense-diagnostics-api
 - baseURL: https://opnsense.local/api
   baseurl_source: declared
   description: Firewall filter and aliases.
   name: OPNsense Firewall API
+  phrasing_intents:
+  - id: getFirewallAliases
+    intent: List firewall aliases
+    question: What aliases are configured on my firewall?
+  - id: reconfigureFirewallAliases
+    intent: Apply firewall alias changes
+    question: How do I reload the firewall aliases after I edit them?
+  phrasing_ops: 2
   slug: opnsense-firewall-api
 artifact_total: 12
 collections:
@@ -140,14 +168,14 @@ modified: '2026-10-06'
 name: OPNsense
 nav: Providers
 network: true
-overview: 'OPNsense publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Core API, Diagnostics API, Firewall API, and 1 more. Tagged areas include Firewall, Networking, Security, VPN, and Routing.
+overview: 'OPNsense publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Core API, Diagnostics API, Firewall API, and 1 more. Tagged areas include Firewall, Networking, Security, VPN, and Routing.
 
 
   The OPNsense catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   OPNsense''s developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
-random_paper: 11
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -162,10 +190,27 @@ rules:
     warn: 1
   slug: opnsense-rules
 score:
-  band: emerging
-  composite: 25.2
+  band: thin
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.28
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -175,11 +220,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 48.4
+    contract_quality: 55.1
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 25.2
+    operational_transparency: 4.8
+  previous_composite: 26.3
   provenance:
     agentic_access: derived
     contracts:
@@ -192,9 +237,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -202,11 +247,11 @@ score:
 screenshot: https://apis.io/screenshots/opnsense/opnsense-2026-06-20T191103.png
 security:
 - kind: authentication
-  name: Opnsense Authentication
+  name: OPNsense Authentication
   slug: opnsense-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Opnsense Domain Security
+  name: OPNsense Domain Security
   slug: opnsense-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: opnsense

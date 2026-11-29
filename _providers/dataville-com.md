@@ -16,22 +16,24 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Dataville Com Agentic Access
+  name: Dataville Agentic Access
   operation_count: 9
   slug: dataville-com-agentic-access
   summary_line: 9 operations · 1 acting
@@ -72,7 +75,7 @@ apis:
   description: Usage and quota for your API key (or your IP when anonymous). Keys are created and revoked from the dashboard's **API Keys** page.
   name: Dataville Usage API
   slug: dataville-com-usage-api
-artifact_total: 11
+artifact_total: 12
 common:
 - group: agent
   href: https://artifacts.apis.io/dataville-com/agentic-access/dataville-com-agentic-access.yml
@@ -194,6 +197,14 @@ common:
   url: https://www.dataville.com/blog
 created: '2026-11-05'
 description: Dataville provides APIs and a Managed Cloud Platform (MCP) that give developers access to trustworthy, production‑ready data from public knowledge sources, research datasets, financial filings and licensed collections. It serves developers building AI applications and knowledge creators who want to monetize their data with attribution and clear usage rights.
+finops:
+- has_sources: true
+  method: derived
+  name: Dataville Finops
+  primary_unit: seat
+  service_category: ''
+  slug: dataville-com-finops
+  template: false
 image: https://cdn.prod.website-files.com/69c2bdec2337adec732a9cc7/6ad277918f4d5280fc21b932_Connect%20to%20Trustworthy%20Data%20(1).png
 json_schemas:
 - name: DataSuccessResponse
@@ -209,7 +220,7 @@ modified: '2026-11-05'
 name: Dataville
 nav: Providers
 network: true
-overview: 'Dataville publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connected sheets API, Data sources API, Export and SQL API, and 1 more. Tagged areas include Data API, AI Applications, Financial Filings, Research Data, and Knowledge Attribution.
+overview: 'Dataville publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Connected sheets API, Data sources API, Export and SQL API, and 1 more. Tagged areas include Data API, AI Applications, Financial Filings, Research Data, and Knowledge Attribution.
 
 
   The Dataville catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -217,10 +228,10 @@ overview: 'Dataville publishes 4 API contracts indexed on the [APIs.io](https://
 
   Dataville''s developer surface includes authentication, signup flow, getting-started guide, API reference, documentation, pricing, engineering blog, and 19 more developer resources.'
 plans:
-- name: Dataville Com Plans Pricing
+- name: Dataville Plans Pricing
   plan_count: 3
   slug: dataville-com-plans-pricing
-random_paper: 18
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -236,21 +247,40 @@ rules:
   slug: dataville-com-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 49.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.46
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 71.2
+    artifact_dirs: 27
+    catalog_earned: 74.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.9
+    catalog_gap: 40.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 62.7
+    contract_quality: 68.6
     developer_ergonomics: 42.9
-    discoverability: 66.1
-    operational_transparency: 5.3
+    discoverability: 73.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -265,20 +295,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Dataville Com Authentication
+  name: Dataville Authentication
   slug: dataville-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Dataville Com Domain Security
+  name: Dataville Domain Security
   slug: dataville-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: dataville-com

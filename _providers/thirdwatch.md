@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API monitoring platform offering authentication handling, performance dashboards, and alerting.
@@ -93,6 +97,26 @@ common:
   title: ''
   type: Support
   url: https://thirdwatch.app/contact
+- group: commercial
+  href: https://artifacts.apis.io/thirdwatch/terms/thirdwatch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thirdwatch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thirdwatch/privacy/thirdwatch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thirdwatch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/thirdwatch/eligibility/thirdwatch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thirdwatch-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/thirdwatch/data-license/thirdwatch-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/thirdwatch-data-license.yml
 coverage:
   checked: '2026-10-19'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other contract found; API docs are not publicly machine‑readable.
@@ -114,31 +138,42 @@ network: true
 overview: 'ThirdWatch is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include API Monitoring, OAuth, JWT, OpenAPI, and Alerting.
 
 
-  ThirdWatch''s developer surface includes documentation, pricing, signup flow, support, and 7 more developer resources.'
+  ThirdWatch''s developer surface includes documentation, pricing, signup flow, support, and 11 more developer resources.'
 plans:
-- name: Thirdwatch Plans Pricing
+- name: ThirdWatch Plans Pricing
   plan_count: 3
   slug: thirdwatch-plans-pricing
-random_paper: 18
+random_paper: 8
 score:
   band: emerging
-  composite: 17.8
+  composite: 23.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 24.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.1
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 14.3
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 24.3
+  previous_composite: 23.1
   provenance:
     mcp: derived
   regulatory:
@@ -146,10 +181,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -157,7 +192,7 @@ score:
 screenshot: https://apis.io/screenshots/thirdwatch/thirdwatch-2026-11-03T144656.png
 security:
 - kind: domain-security
-  name: Thirdwatch Domain Security
+  name: ThirdWatch Domain Security
   slug: thirdwatch-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: thirdwatch

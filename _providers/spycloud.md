@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -36,26 +39,27 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 33.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Spycloud Agentic Access
+  name: SpyCloud Agentic Access
   operation_count: 69
   slug: spycloud-agentic-access
   summary_line: 69 operations · 2 acting
 api_count: 9
 apis:
-- baseURL: https://api.spycloud.io/enterprise-v2
-  baseurl_source: declared
+- baseURL: https://api.spycloud.io/sp-v2
+  baseurl_source: contract
   description: The Breach API from SpyCloud — 23 operation(s) for breach.
   name: SpyCloud Breach API
   slug: spycloud-breach-api
-- baseURL: https://api.spycloud.io/enterprise-v2
-  baseurl_source: declared
+- baseURL: https://api.spycloud.io/sp-v2
+  baseurl_source: contract
   description: The Check API from SpyCloud — 2 operation(s) for check.
   name: SpyCloud Check API
   slug: spycloud-check-api
@@ -64,18 +68,18 @@ apis:
   description: The Compass API from SpyCloud — 5 operation(s) for compass.
   name: SpyCloud Compass API
   slug: spycloud-compass-api
-- baseURL: https://api.spycloud.io/enterprise-v2
-  baseurl_source: declared
+- baseURL: https://api.spycloud.io/fd-v1
+  baseurl_source: contract
   description: The Data API from SpyCloud — 2 operation(s) for data.
   name: SpyCloud Data API
   slug: spycloud-data-api
-- baseURL: https://api.spycloud.io/enterprise-v2
-  baseurl_source: declared
+- baseURL: https://api.spycloud.io/idl-v2
+  baseurl_source: contract
   description: The Query API from SpyCloud — 3 operation(s) for query.
   name: SpyCloud Query API
   slug: spycloud-query-api
-- baseURL: https://api.spycloud.io/enterprise-v2
-  baseurl_source: declared
+- baseURL: https://api.spycloud.io/prospecting-v2
+  baseurl_source: contract
   description: The Stats API from SpyCloud — 2 operation(s) for stats.
   name: SpyCloud Stats API
   slug: spycloud-stats-api
@@ -281,12 +285,42 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/spycloud/terms/spycloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spycloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spycloud/privacy/spycloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spycloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spycloud/compliance/spycloud-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spycloud-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/spycloud/eligibility/spycloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spycloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/spycloud/ai-preferences/spycloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spycloud-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/spycloud/data-license/spycloud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spycloud-data-license.yml
 created: '2026-08-05'
 description: 'SpyCloud is an Austin, Texas based identity threat protection company that operates one of the largest repositories of recaptured darknet data — breach records, infostealer malware logs, phishing captures and combolists — and exposes it programmatically through a family of high-volume REST APIs. Security, fraud, identity and investigations teams query recaptured credentials, session cookies, exposed PII and infected-device telemetry to prevent account takeover, ransomware, session hijacking and online fraud. The public API surface spans nine separately-licensed products: Enterprise (Employee) ATO Prevention, Consumer ATO Prevention, Cybercrime Investigations, Data Partnership, IDLink identity correlation, Compromised Credit Card, Prospecting, NIST Password check, and Session Identity Protection. All are REST/JSON, authenticated with an x-api-key header, IP allow-listed, cursor-paginated at 1,000 records per page, and backed by a 99.9% uptime SLA.'
 finops:
 - has_sources: true
   method: derived
-  name: Spycloud Finops
+  name: SpyCloud Finops
   primary_unit: ''
   service_category: ''
   slug: spycloud-finops
@@ -297,21 +331,21 @@ modified: '2026-08-05'
 name: SpyCloud
 nav: Providers
 network: true
-overview: 'SpyCloud publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Breach API, Check API, Compass API, and 4 more. Tagged areas include Cybersecurity, Threat Intelligence, Identity, Fraud Prevention, and Account Takeover.
+overview: 'SpyCloud publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Breach API, Check API, Compass API, and 4 more. Tagged areas include Cybersecurity, Threat Intelligence, Identity, Fraud Prevention, and Account Takeover.
 
 
   The SpyCloud catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SpyCloud''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
+  SpyCloud''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 37 more developer resources.'
 plans:
-- name: Spycloud Plans Pricing
+- name: SpyCloud Plans Pricing
   plan_count: 3
   slug: spycloud-plans-pricing
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Spycloud Rate Limits
+  name: SpyCloud Rate Limits
   slug: spycloud-rate-limits
 rules:
 - authorship: generated
@@ -328,23 +362,46 @@ rules:
   slug: spycloud-rules
 score:
   band: strong
-  composite: 55.8
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.52
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.8
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 47.7
+    contract_quality: 54.0
     developer_ergonomics: 49.4
     discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 48.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -361,28 +418,28 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/spycloud/spycloud-2026-08-17T082052.png
 security:
 - kind: authentication
-  name: Spycloud Authentication
+  name: SpyCloud Authentication
   slug: spycloud-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Spycloud Domain Security
+  name: SpyCloud Domain Security
   slug: spycloud-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Spycloud Vulnerability Disclosure
+  name: SpyCloud Vulnerability Disclosure
   slug: spycloud-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Spycloud Trust Center
+  name: SpyCloud Trust Center
   slug: spycloud-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 9

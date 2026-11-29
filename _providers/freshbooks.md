@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Freshbooks Agentic Access
+  name: FreshBooks Agentic Access
   operation_count: 27
   slug: freshbooks-agentic-access
   summary_line: 27 operations · 13 acting
@@ -57,56 +61,159 @@ apis:
   baseurl_source: declared
   description: The Auth API from FreshBooks — 1 operation(s) for auth.
   name: FreshBooks Auth API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the authenticated user
+    question: Who am I logged in as?
+  phrasing_ops: 1
   slug: freshbooks-auth-api
 - baseURL: https://api.freshbooks.com
   baseurl_source: declared
   description: The Clients API from FreshBooks — 2 operation(s) for clients.
   name: FreshBooks Clients API
+  phrasing_intents:
+  - id: listClients
+    intent: List clients
+    question: Who are the clients in my accounting account?
+  - id: createClient
+    intent: Add a new client
+    question: How do I add a new client to my accounting account?
+  - id: getClient
+    intent: Get a client
+    question: How do I look up one client by ID?
+  - id: updateClient
+    intent: Update a client
+    question: How do I change a client's details?
+  phrasing_ops: 4
   slug: freshbooks-clients-api
 - baseURL: https://api.freshbooks.com
   baseurl_source: declared
   description: The Estimates API from FreshBooks — 1 operation(s) for estimates.
   name: FreshBooks Estimates API
+  phrasing_intents:
+  - id: listEstimates
+    intent: List estimates
+    question: What estimates have I sent to clients?
+  - id: createEstimate
+    intent: Create an estimate
+    question: How do I send a quote to a client?
+  phrasing_ops: 2
   slug: freshbooks-estimates-api
 - baseURL: https://api.freshbooks.com
   baseurl_source: declared
   description: The Expenses API from FreshBooks — 2 operation(s) for expenses.
   name: FreshBooks Expenses API
+  phrasing_intents:
+  - id: listExpenses
+    intent: List expenses
+    question: What expenses have I recorded?
+  - id: createExpense
+    intent: Record an expense
+    question: How do I record a business expense?
+  - id: getExpense
+    intent: Get an expense
+    question: How do I look up one expense?
+  - id: updateExpense
+    intent: Update an expense
+    question: Can I edit an expense I already recorded?
+  phrasing_ops: 4
   slug: freshbooks-expenses-api
 - baseURL: https://api.freshbooks.com
   baseurl_source: declared
   description: The Invoices API from FreshBooks — 2 operation(s) for invoices.
   name: FreshBooks Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List invoices
+    question: Which invoices have I sent to a client?
+  - id: createInvoice
+    intent: Create an invoice
+    question: How do I send a new invoice to a customer?
+  - id: getInvoice
+    intent: Get an invoice
+    question: What are the line items and totals on one invoice?
+  - id: updateInvoice
+    intent: Update an invoice
+    question: Can I change the amount or due date on an invoice?
+  phrasing_ops: 4
   slug: freshbooks-invoices-api
 - baseURL: https://api.freshbooks.com
   baseurl_source: declared
   description: The Items API from FreshBooks — 1 operation(s) for items.
   name: FreshBooks Items API
+  phrasing_intents:
+  - id: listItems
+    intent: List items in the accounting system
+    question: What items are set up in my FreshBooks account?
+  - id: createItem
+    intent: Create an item
+    question: How do I add a new item to the accounting system?
+  phrasing_ops: 2
   slug: freshbooks-items-api
 - baseURL: https://api.freshbooks.com
   baseurl_source: declared
   description: The Payments API from FreshBooks — 1 operation(s) for payments.
   name: FreshBooks Payments API
+  phrasing_intents:
+  - id: listPayments
+    intent: List payments received
+    question: Which payments have been received on my account?
+  - id: createPayment
+    intent: Record a payment received
+    question: How do I record a payment a customer made?
+  phrasing_ops: 2
   slug: freshbooks-payments-api
 - baseURL: https://api.freshbooks.com
   baseurl_source: declared
   description: The Projects API from FreshBooks — 1 operation(s) for projects.
   name: FreshBooks Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List projects
+    question: What projects are set up in my business?
+  - id: createProject
+    intent: Create a project
+    question: How do I add a new project to a business?
+  phrasing_ops: 2
   slug: freshbooks-projects-api
 - baseURL: https://api.freshbooks.com
   baseurl_source: declared
   description: The Tasks API from FreshBooks — 1 operation(s) for tasks.
   name: FreshBooks Tasks API
+  phrasing_intents:
+  - id: listTasks
+    intent: List tasks in a FreshBooks account
+    question: Which tasks are set up across my FreshBooks account?
+  - id: createTask
+    intent: Create a new project task
+    question: How do I add a new task to my FreshBooks account?
+  phrasing_ops: 2
   slug: freshbooks-tasks-api
 - baseURL: https://api.freshbooks.com
   baseurl_source: declared
   description: The Taxes API from FreshBooks — 1 operation(s) for taxes.
   name: FreshBooks Taxes API
+  phrasing_intents:
+  - id: listTaxes
+    intent: List tax rates
+    question: What tax rates are set up in my accounting?
+  - id: createTax
+    intent: Create a tax rate
+    question: How do I add a new tax rate to FreshBooks?
+  phrasing_ops: 2
   slug: freshbooks-taxes-api
 - baseURL: https://api.freshbooks.com
   baseurl_source: declared
   description: The Time Entries API from FreshBooks — 1 operation(s) for time entries.
   name: FreshBooks Time Entries API
+  phrasing_intents:
+  - id: listTimeEntries
+    intent: List time entries for a business
+    question: How do I see all time entries tracked for a business?
+  - id: createTimeEntry
+    intent: Record a time entry
+    question: How do I log hours worked for a client?
+  phrasing_ops: 2
   slug: freshbooks-time-entries-api
 artifact_total: 30
 asyncapis:
@@ -219,14 +326,14 @@ modified: '2026-05-30'
 name: FreshBooks
 nav: Providers
 network: true
-overview: 'FreshBooks publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including REST API, Webhooks (Callbacks API), Auth API, and 10 more. Tagged areas include Accounting, Invoicing, Expense Tracking, Time Tracking, and Small Business.
+overview: 'FreshBooks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including REST API, Webhooks (Callbacks API), Auth API, and 10 more. Tagged areas include Accounting, Invoicing, Expense Tracking, Time Tracking, and Small Business.
 
 
   The FreshBooks catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   FreshBooks'' developer surface includes authentication, documentation, signup flow, pricing, support, engineering blog, and 8 more developer resources.'
-random_paper: 22
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 33
@@ -242,9 +349,26 @@ rules:
   slug: freshbooks-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 31.2
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.41
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
@@ -252,12 +376,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 19.1
     contract_governance: 11.4
-    contract_quality: 52.1
+    contract_quality: 53.8
     developer_ergonomics: 38.1
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -265,7 +389,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 31.2
+  previous_composite: 31.4
   provenance:
     agentic_access: derived
     contracts:
@@ -278,9 +402,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -288,11 +412,11 @@ score:
 screenshot: https://apis.io/screenshots/freshbooks/freshbooks-2026-06-20T181538.png
 security:
 - kind: authentication
-  name: Freshbooks Authentication
+  name: FreshBooks Authentication
   slug: freshbooks-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Freshbooks Domain Security
+  name: FreshBooks Domain Security
   slug: freshbooks-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: freshbooks

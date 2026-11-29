@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -57,21 +61,44 @@ apis:
   baseurl_source: declared
   description: The Autocomplete API from Nextcloud — 1 operation(s) for autocomplete.
   name: Nextcloud Autocomplete API
+  phrasing_intents:
+  - id: getOcsV2PhpCoreAutocompleteGet
+    intent: Autocomplete usernames, groups and emails
+    question: Can I autocomplete a user's name as they type in a share field?
+  phrasing_ops: 1
   slug: nextcloud-autocomplete-api
 - baseURL: https://your-nextcloud.example/ocs/v2.php
   baseurl_source: declared
   description: The Capabilities API from Nextcloud — 1 operation(s) for capabilities.
   name: Nextcloud Capabilities API
+  phrasing_intents:
+  - id: getOcsV1PhpCloudCapabilities
+    intent: Get server and app capabilities
+    question: Which server and app capabilities does my Nextcloud instance support?
+  phrasing_ops: 1
   slug: nextcloud-capabilities-api
 - baseURL: https://your-nextcloud.example/ocs/v2.php
   baseurl_source: declared
   description: The DAV API from Nextcloud — 1 operation(s) for dav.
   name: Nextcloud DAV API
+  phrasing_intents:
+  - id: postOcsV2PhpAppsDavApiV1Direct
+    intent: Generate a direct download link for a file
+    question: How do I get a shareable link to download a file directly?
+  phrasing_ops: 1
   slug: nextcloud-dav-api
 - baseURL: https://your-nextcloud.example/ocs/v2.php
   baseurl_source: declared
   description: The Users API from Nextcloud — 2 operation(s) for users.
   name: Nextcloud Users API
+  phrasing_intents:
+  - id: getOcsV1PhpCloudUsers
+    intent: List all user IDs
+    question: How do I get the user IDs of every account on my Nextcloud server?
+  - id: getOcsV1PhpCloudUsersByUserId
+    intent: Get a user's metadata
+    question: How do I look up one user's details by ID?
+  phrasing_ops: 2
   slug: nextcloud-users-api
 artifact_total: 17
 collections:
@@ -160,6 +187,11 @@ common:
   title: ''
   type: App Store
   url: https://apps.nextcloud.com
+- group: other
+  href: https://artifacts.apis.io/nextcloud/compliance/nextcloud-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nextcloud-compliance.yml
 created: '2026-05-11'
 description: Nextcloud is an open-source, self-hosted productivity platform offering file sync and share, collaboration, communication (Talk, Mail, Calendar, Contacts), and office (Nextcloud Office) features as a privacy-focused alternative to public cloud suites. Hosted in private datacenters or on-premises, Nextcloud is widely used by enterprises, governments, and individuals. The Nextcloud APIs include OCS REST APIs, WebDAV for file/folder operations, CalDAV/CardDAV, and an OpenAPI-described developer surface for apps and integrations.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nextcloud.png
@@ -168,14 +200,14 @@ modified: '2026-05-11'
 name: Nextcloud
 nav: Providers
 network: true
-overview: 'Nextcloud publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Autocomplete API, Capabilities API, DAV API, and 3 more. Tagged areas include File Sync, File Sharing, Collaboration, Self-Hosted, and Open Source.
+overview: 'Nextcloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Autocomplete API, Capabilities API, DAV API, and 3 more. Tagged areas include File Sync, File Sharing, Collaboration, Self-Hosted, and Open Source.
 
 
   The Nextcloud catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nextcloud''s developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 10 more developer resources.'
-random_paper: 22
+  Nextcloud''s developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 11 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -191,9 +223,26 @@ rules:
   slug: nextcloud-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.19
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -201,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 42.2
+    contract_quality: 48.0
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 33.0
+    operational_transparency: 14.3
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     contracts:
@@ -221,8 +270,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

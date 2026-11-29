@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-06'
+  score: 42.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 1
@@ -345,14 +349,14 @@ modified: '2026-07-20'
 name: Orum
 nav: Providers
 network: true
-overview: 'Orum publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Balance API, Book Transfers API, and 14 more. Tagged areas include Company, Payments, Fintech, Banking, and Instant Payments.
+overview: 'Orum publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Authentication API, Balance API, Book Transfers API, and 14 more. Tagged areas include Company, Payments, Fintech, Banking, and Instant Payments.
 
 
   The Orum catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Orum''s developer surface includes documentation, API reference, getting-started guide, support, authentication, changelog, sandbox, and 22 more developer resources.'
-random_paper: 19
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -373,9 +377,26 @@ scopes:
   summary_line: 29 scopes · clientCredentials
 score:
   band: developing
-  composite: 43.5
+  composite: 42.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 20.4
+      score: 26.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.36
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -383,13 +404,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 18.2
-    contract_quality: 58.0
+    contract_quality: 58.1
     developer_ergonomics: 63.7
     discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 43.5
+    operational_transparency: 33.3
+  previous_composite: 42.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -405,9 +426,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 30.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

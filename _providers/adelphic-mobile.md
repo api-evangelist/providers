@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
+  score: 7.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 7
 common:
@@ -124,6 +128,11 @@ common:
   title: ''
   type: Packages
   url: packages/adelphic-mobile-packages.yml
+- group: other
+  href: https://artifacts.apis.io/adelphic-mobile/privacy/adelphic-mobile-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adelphic-mobile-privacy-policy.yml
 created: '2026-07-17'
 description: 'Adelphic is an enterprise demand-side platform (DSP) for programmatic advertising, originally founded as a mobile-first programmatic buying platform and acquired by Viant Technology in 2017. The Adelphic DSP lets marketers plan, buy, and measure omnichannel campaigns across Connected TV, linear TV, mobile, desktop, streaming audio, and digital out-of-home from a single self-service interface, using Viant''s people-based Household ID identity resolution to activate first- and third-party data and measure outcomes. It is offered as an enterprise SaaS platform with a hosted UI, online knowledge base, and certification/Programmatic University training rather than a public developer API; the adelphic.com domain now operates as a legacy redirect surface pointing to Viant''s product pages. An Adelphic API service does exist and is monitored as its own component on the Adelphic status page, but api.adelphic.com answers every path with HTTP 401 and `WWW-Authenticate: Basic realm="Adelphic"`,
   and the knowledge base is customer-only, so no contract, reference, SDK or pricing is public. Added to the API Evangelist network as a portfolio-company profile surfaced from GV.'
@@ -140,21 +149,32 @@ network: true
 overview: 'Adelphic Mobile * is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Advertising, AdTech, and Programmatic Advertising.
 
 
-  Adelphic Mobile *''s developer surface includes support, engineering blog, authentication, and 15 more developer resources.'
+  Adelphic Mobile *''s developer surface includes support, engineering blog, authentication, and 16 more developer resources.'
 plans:
-- name: Adelphic Mobile Plans Pricing
+- name: Adelphic Mobile * Plans Pricing
   plan_count: 0
   slug: adelphic-mobile-plans-pricing
-random_paper: 15
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Adelphic Mobile Rate Limits
+  name: Adelphic Mobile * Rate Limits
   slug: adelphic-mobile-rate-limits
 score:
   band: emerging
-  composite: 24.3
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    base: 22.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.59
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -162,13 +182,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 58.3
-    operational_transparency: 26.3
-  previous_composite: 24.3
+    operational_transparency: 23.8
+  previous_composite: 24.6
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -178,8 +198,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -188,19 +208,19 @@ score:
 screenshot: https://apis.io/screenshots/adelphic-mobile/adelphic-mobile-2026-07-25T181622.png
 security:
 - kind: authentication
-  name: Adelphic Mobile Authentication
+  name: Adelphic Mobile * Authentication
   slug: adelphic-mobile-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Adelphic Mobile Domain Security
+  name: Adelphic Mobile * Domain Security
   slug: adelphic-mobile-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Adelphic Mobile Vulnerability Disclosure
+  name: Adelphic Mobile * Vulnerability Disclosure
   slug: adelphic-mobile-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Adelphic Mobile Trust Center
+  name: Adelphic Mobile * Trust Center
   slug: adelphic-mobile-trust-center
   summary_line: SOC 2 Type I
 slug: adelphic-mobile

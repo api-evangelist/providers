@@ -16,32 +16,37 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 42.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -67,66 +72,236 @@ apis:
   baseurl_source: declared
   description: Access role and permission management
   name: Wrike Access Roles API
+  phrasing_intents:
+  - id: listAccessRoles
+    intent: List access roles across accounts
+    question: Which access roles can I assign to users across my accounts?
+  phrasing_ops: 1
   slug: wrike-access-roles-api
 - baseURL: https://www.wrike.com/api/v4
   baseurl_source: declared
   description: Account settings and configuration
   name: Wrike Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List accounts I can access
+    question: Which Wrike accounts can I see?
+  - id: updateAccount
+    intent: Update an account's settings
+    question: How do I change settings for one of my accounts?
+  phrasing_ops: 2
   slug: wrike-accounts-api
 - baseURL: https://www.wrike.com/api/v4
   baseurl_source: declared
   description: Available color palette
   name: Wrike Colors API
+  phrasing_intents:
+  - id: listColors
+    intent: List the Wrike color palette
+    question: What colors are available for tasks and projects?
+  phrasing_ops: 1
   slug: wrike-colors-api
 - baseURL: https://www.wrike.com/api/v4
   baseurl_source: declared
   description: Task and folder comment management
   name: Wrike Comments API
+  phrasing_intents:
+  - id: listComments
+    intent: List comments across all accounts
+    question: How do I see every comment across all my accounts?
+  - id: listTaskComments
+    intent: List comments on a task
+    question: What has been said on a particular task?
+  - id: createTaskComment
+    intent: Comment on a task
+    question: How do I add a comment to a task?
+  - id: updateComment
+    intent: Edit a comment
+    question: How do I edit an existing comment?
+  - id: deleteComment
+    intent: Delete a comment
+    question: How do I delete a comment?
+  phrasing_ops: 5
   slug: wrike-comments-api
 - baseURL: https://www.wrike.com/api/v4
   baseurl_source: declared
   description: Users and user groups in Wrike accounts
   name: Wrike Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List all contacts across accounts
+    question: Who are all the contacts across every account I can see?
+  - id: getContact
+    intent: Get contact information
+    question: What is the email and name of a contact?
+  - id: updateContact
+    intent: Update my own contact information
+    question: Can I change my own contact details?
+  phrasing_ops: 3
   slug: wrike-contacts-api
 - baseURL: https://www.wrike.com/api/v4
   baseurl_source: declared
   description: Custom field definitions and management
   name: Wrike Custom Fields API
+  phrasing_intents:
+  - id: listCustomFields
+    intent: List custom field definitions
+    question: What custom fields are defined in my account?
+  - id: createCustomField
+    intent: Create a custom field
+    question: How do I add a custom field to my account?
+  phrasing_ops: 2
   slug: wrike-custom-fields-api
 - baseURL: https://www.wrike.com/api/v4
   baseurl_source: declared
   description: Folder and project hierarchy management
   name: Wrike Folders And Projects API
+  phrasing_intents:
+  - id: listFolders
+    intent: List folders and projects
+    question: What folders and projects do I have access to?
+  - id: getFolder
+    intent: Get a folder or project
+    question: What are the details of a specific folder?
+  - id: updateFolder
+    intent: Update a folder or project
+    question: How do I rename a folder or project?
+  - id: deleteFolder
+    intent: Delete a folder or project
+    question: How do I delete a folder?
+  - id: listFolderSubfolders
+    intent: List a folder's subfolders
+    question: What folders sit inside a given folder?
+  - id: createFolderInFolder
+    intent: Create a folder inside another folder
+    question: How do I create a new folder inside an existing folder?
+  phrasing_ops: 6
   slug: wrike-folders-and-projects-api
 - baseURL: https://www.wrike.com/api/v4
   baseurl_source: declared
   description: User group management
   name: Wrike Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List user groups
+    question: Which user groups exist across my accounts?
+  - id: createGroup
+    intent: Create a user group
+    question: How do I create a new group of users?
+  - id: getGroup
+    intent: Get a user group
+    question: What are the details of a specific user group?
+  - id: updateGroup
+    intent: Update a user group
+    question: How do I rename an existing group?
+  - id: deleteGroup
+    intent: Delete a user group
+    question: How do I delete a user group?
+  phrasing_ops: 5
   slug: wrike-groups-api
 - baseURL: https://www.wrike.com/api/v4
   baseurl_source: declared
   description: Task creation, retrieval, updates, and deletion
   name: Wrike Tasks API
+  phrasing_intents:
+  - id: listTasks
+    intent: Search all tasks across accounts
+    question: How do I find every task in my Wrike account?
+  - id: getTask
+    intent: Get one or more tasks
+    question: How do I fetch the full details of a single task?
+  - id: updateTask
+    intent: Update a task's properties
+    question: How do I change a task's due date or importance?
+  - id: deleteTask
+    intent: Delete a task
+    question: How do I delete a task?
+  - id: listFolderTasks
+    intent: List tasks in a folder or project
+    question: How do I list every task inside a folder?
+  - id: createTask
+    intent: Create a task in a folder
+    question: How do I create a new task in a project?
+  phrasing_ops: 6
   slug: wrike-tasks-api
 - baseURL: https://www.wrike.com/api/v4
   baseurl_source: declared
   description: Time tracking and timelog records
   name: Wrike Time Logs API
+  phrasing_intents:
+  - id: listTimelogs
+    intent: List time logs across all accounts
+    question: How do I see every time log across all my accounts?
+  - id: listContactTimelogs
+    intent: List time logs by a user
+    question: How do I see how much time a teammate has logged?
+  - id: listFolderTimelogs
+    intent: List time logs for a folder
+    question: How do I see time logged on every task in a folder?
+  - id: listTaskTimelogs
+    intent: List time logs for a task
+    question: How do I see how many hours were logged on a task?
+  - id: listAccountTimelogs
+    intent: List time logs for an account
+    question: How do I see time logs for one account?
+  - id: getTimelog
+    intent: Get a time log
+    question: How do I look up one time log by its ID?
+  - id: updateTimelog
+    intent: Edit a time log
+    question: How do I change the hours on a time log?
+  - id: deleteTimelog
+    intent: Delete a time log
+    question: How do I remove a time log I recorded by mistake?
+  phrasing_ops: 8
   slug: wrike-time-logs-api
 - baseURL: https://www.wrike.com/api/v4
   baseurl_source: declared
   description: User management and profile operations
   name: Wrike Users API
+  phrasing_intents:
+  - id: getUser
+    intent: Get a user's profile
+    question: What role and email does a specific user have?
+  - id: updateUser
+    intent: Change a user's role
+    question: How do I change a user's role?
+  phrasing_ops: 2
   slug: wrike-users-api
 - baseURL: https://www.wrike.com/api/v4
   baseurl_source: declared
   description: Event-driven webhook subscriptions
   name: Wrike Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List an account's webhooks
+    question: Which webhooks are set up in my Wrike account?
+  - id: createWebhook
+    intent: Subscribe a URL to account-wide events
+    question: How do I get notified at my own URL when account-wide events happen?
+  - id: updateWebhook
+    intent: Update a webhook's URL or status
+    question: Can I point an existing webhook at a different URL?
+  - id: deleteWebhook
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from sending notifications?
+  phrasing_ops: 4
   slug: wrike-webhooks-api
 - baseURL: https://www.wrike.com/api/v4
   baseurl_source: declared
   description: Workflow and status management
   name: Wrike Workflows API
+  phrasing_intents:
+  - id: listWorkflows
+    intent: List an account's workflows
+    question: What workflows are defined in my account?
+  - id: createWorkflow
+    intent: Create a workflow
+    question: How do I define a new status workflow for tasks?
+  - id: updateWorkflow
+    intent: Update a workflow
+    question: How do I rename an existing workflow?
+  phrasing_ops: 3
   slug: wrike-workflows-api
 artifact_total: 136
 collections:
@@ -337,6 +512,11 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.wrike.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/wrike/privacy/wrike-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wrike-privacy-policy.yml
 created: '2025-01-08'
 description: Wrike is a collaborative work management platform used by 30,000+ organizations. The Wrike Developer Platform exposes a REST API v4 for building integrations and automations against tasks, folders, projects, contacts, workflows, time tracking, custom fields, audit logs, and webhooks. The platform also offers the DataHub Public API for raw analytical data, a BI Export API for piping data into Tableau, Power BI, or Looker, a Cloud Content Connector for managing cloud-based content assets, and a Wrike MCP Server for connecting Wrike to AI assistants such as Claude, ChatGPT, and Microsoft Copilot Studio. Authentication is handled via OAuth 2.0 or permanent access tokens.
 features:
@@ -523,13 +703,13 @@ modified: '2026-05-19'
 name: Wrike
 nav: Providers
 network: true
-overview: 'Wrike publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Roles API, Accounts API, Colors API, and 14 more. Tagged areas include Work Management, Project Management, Collaboration, Productivity, and Workflow Automation.
+overview: 'Wrike publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Access Roles API, Accounts API, Colors API, and 14 more. Tagged areas include Work Management, Project Management, Collaboration, Productivity, and Workflow Automation.
 
 
   The Wrike catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Wrike''s developer surface includes authentication, signup flow, pricing, support, FAQ, engineering blog, training material, and 22 more developer resources.'
+  Wrike''s developer surface includes authentication, signup flow, pricing, support, FAQ, engineering blog, training material, and 23 more developer resources.'
 plans:
 - name: Wrike Plans Pricing
   plan_count: 11
@@ -537,7 +717,7 @@ plans:
 - name: Wrike Price Estimates
   plan_count: 0
   slug: wrike-price-estimates
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Wrike Rate Limits
@@ -561,23 +741,40 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: developing
-  composite: 52.6
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.88
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 52.3
     catalog_earned_first_party: 12.0
     catalog_gap: 62.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 70.2
     contract_governance: 9.8
-    contract_quality: 54.0
+    contract_quality: 61.5
     developer_ergonomics: 29.8
     discoverability: 66.7
-    operational_transparency: 50.0
-  previous_composite: 52.3
+    operational_transparency: 47.6
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     contracts:
@@ -592,8 +789,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

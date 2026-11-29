@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 21
+- acting_count: 20
   human_in_the_loop: 0
-  name: Smsapi Agentic Access
+  name: SMSAPI Agentic Access
   operation_count: 31
   slug: smsapi-agentic-access
-  summary_line: 31 operations · 21 acting
+  summary_line: 31 operations · 20 acting
 api_count: 1
 apis:
 - baseURL: https://api.smsapi.com/sms.do
@@ -197,12 +201,17 @@ common:
   title: ''
   type: Blog
   url: https://www.smsapi.com/blog/feed
+- group: other
+  href: https://artifacts.apis.io/smsapi/compliance/smsapi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/smsapi-compliance.yml
 created: '2026-07-01'
 description: SMSAPI is a European bulk business-messaging provider headquartered in Poland and part of LINK Mobility. Its REST API delivers SMS, MMS, and voice (VMS) messaging, email marketing, two-factor authentication, contact and group management, sender field registration, subuser administration, and account/profile operations, authenticated with OAuth 2.0 bearer tokens over api.smsapi.com and api.smsapi.eu.
 finops:
 - has_sources: true
   method: generated
-  name: Smsapi Finops
+  name: SMSAPI Finops
   primary_unit: ''
   service_category: Communications
   slug: smsapi-finops
@@ -213,21 +222,21 @@ modified: '2026-07-01'
 name: SMSAPI
 nav: Providers
 network: true
-overview: 'SMSAPI publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blacklist API, Contacts API, HLR API, and 8 more. Tagged areas include Messaging, SMS, MMS, Voice, and 2FA.
+overview: 'SMSAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Blacklist API, Contacts API, HLR API, and 8 more. Tagged areas include Messaging, SMS, MMS, Voice, and 2FA.
 
 
   The SMSAPI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SMSAPI''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  SMSAPI''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Smsapi Plans Pricing
+- name: SMSAPI Plans Pricing
   plan_count: 3
   slug: smsapi-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Smsapi Rate Limits
+  name: SMSAPI Rate Limits
   slug: smsapi-rate-limits
 rules:
 - authorship: generated
@@ -244,9 +253,26 @@ rules:
   slug: smsapi-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 20.4
+      score: 9.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.13
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -254,18 +280,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 48.5
+    contract_quality: 52.8
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
+    discoverability: 73.2
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - poland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 29.7
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
@@ -278,9 +304,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -288,15 +314,15 @@ score:
 screenshot: https://apis.io/screenshots/smsapi/smsapi-2026-09-02T155955.png
 security:
 - kind: authentication
-  name: Smsapi Authentication
+  name: SMSAPI Authentication
   slug: smsapi-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Smsapi Domain Security
+  name: SMSAPI Domain Security
   slug: smsapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Smsapi Trust Center
+  name: SMSAPI Trust Center
   slug: smsapi-trust-center
   summary_line: ISO 27001, GDPR
 slug: smsapi

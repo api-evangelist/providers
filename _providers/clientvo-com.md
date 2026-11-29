@@ -14,38 +14,10 @@ access_model:
   - security
   trial: false
   try_now: true
-agent_readiness:
-  band: agent-ready
-  dimensions:
-    agent_card: false
-    agent_skills: unknown
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Clientvo Com Agentic Access
+  name: clientvo-com Agentic Access
   operation_count: 18
   slug: clientvo-com-agentic-access
   summary_line: 18 operations · 14 acting
@@ -58,6 +30,7 @@ apis:
   slug: clientvo-com-dataset-api
 - baseURL: https://clientvo.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from clientvo-com — 1 operation(s) for mcp.
   name: clientvo-com MCP API
   slug: clientvo-com-mcp-api
@@ -199,6 +172,11 @@ common:
   title: ''
   type: SignUp
   url: https://app.clientvo.com/?upgrade=pro
+- group: other
+  href: https://artifacts.apis.io/clientvo-com/privacy/clientvo-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clientvo-com-privacy-policy.yml
 created: '2026-10-29'
 description: 'Clientvo is software for the person at a small United States firm regulated for who its customers are -- a fintech, a lender, a payments company, a money services business, a marketplace -- who owns KYC. It publishes a free know your customer requirements checklist that sizes what has to be collected on a customer at each risk rating, and sells a plan that keeps the file afterwards: every customer, its risk rating, the identity and ownership evidence held against it, who approved it and the date it is next due a review. It runs no screening engine, monitors no transactions, captures no identity documents and publishes no vendor ranking.'
 image: https://clientvo.com/og.png
@@ -207,25 +185,25 @@ mcp_servers:
 - description: Remote MCP server at clientvo.com.
   name: clientvo-com MCP Server
   slug: clientvo-com-mcp-yml
-modified: '2026-10-29'
+modified: '2026-11-09'
 name: clientvo-com
 nav: Providers
 network: true
-overview: 'clientvo-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Dataset API and MCP API. Tagged areas include Company, Fintech, Payments, Lending, and Compliance.
+overview: 'clientvo-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Dataset API and MCP API. Tagged areas include Company, Fintech, Payments, Lending, and Compliance.
 
 
   The clientvo-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  clientvo-com''s developer surface includes getting-started guide, authentication, documentation, support, pricing, signup flow, and 23 more developer resources.'
+  clientvo-com''s developer surface includes getting-started guide, authentication, documentation, support, pricing, signup flow, and 24 more developer resources.'
 plans:
-- name: Clientvo Com Plans Pricing
+- name: clientvo-com Plans Pricing
   plan_count: 2
   slug: clientvo-com-plans-pricing
-random_paper: 8
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Clientvo Com Rate Limits
+  name: clientvo-com Rate Limits
   slug: clientvo-com-rate-limits
 rules:
 - authorship: generated
@@ -240,65 +218,18 @@ rules:
     info: 1
     warn: 1
   slug: clientvo-com-rules
-score:
-  band: thin
-  composite: 39.1
-  coverage:
-    artifact_dirs: 22
-    catalog_earned: 50.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 64.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
-  facets:
-    access_clarity: 43.4
-    contract_governance: 22.0
-    contract_quality: 47.4
-    developer_ergonomics: 38.6
-    discoverability: 75.0
-    operational_transparency: 5.3
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 47.4
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 2
-    mcp: first-party
-    skills: unknown
-  regulatory:
-    applies: true
-    matched_via: tags
-    regime: Payments
-    regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
-  upsert:
-    applies: true
-    score: 0.0
 screenshot: https://apis.io/screenshots/clientvo-com/clientvo-com-2026-11-03T124421.png
 security:
 - kind: authentication
-  name: Clientvo Com Authentication
+  name: clientvo-com Authentication
   slug: clientvo-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Clientvo Com Domain Security
+  name: clientvo-com Domain Security
   slug: clientvo-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Clientvo Com Vulnerability Disclosure
+  name: clientvo-com Vulnerability Disclosure
   slug: clientvo-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

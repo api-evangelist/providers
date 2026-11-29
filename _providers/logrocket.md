@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.0
-  scored_at: '2026-11-06'
+  score: 44.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Logrocket Agentic Access
+  name: LogRocket Agentic Access
   operation_count: 5
   slug: logrocket-agentic-access
   summary_line: 5 operations · 3 acting
@@ -150,12 +154,17 @@ common:
   title: ''
   type: Blog
   url: https://blog.logrocket.com/feed/
+- group: other
+  href: https://artifacts.apis.io/logrocket/compliance/logrocket-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/logrocket-compliance.yml
 created: '2026-05-08'
 description: LogRocket is a session replay, product analytics, and frontend monitoring platform that captures user sessions, errors, and performance data.
 finops:
 - has_sources: true
   method: generated
-  name: Logrocket Finops
+  name: LogRocket Finops
   primary_unit: ''
   service_category: Observability
   slug: logrocket-finops
@@ -206,7 +215,7 @@ json_schemas:
   property_count: 3
   slug: logrocket-useridentificationrequest
 json_structures:
-- name: Logrocket Structure
+- name: LogRocket Structure
   property_count: 0
   slug: logrocket-structure
 jsonld:
@@ -223,21 +232,21 @@ modified: '2026-05-19'
 name: LogRocket
 nav: Providers
 network: true
-overview: 'LogRocket publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Export API, Highlights API, Users API, and 1 more. Tagged areas include Session Replay, Product Analytics, Frontend Monitoring, Logging, and Errors.
+overview: 'LogRocket publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Data Export API, Highlights API, Users API, and 1 more. Tagged areas include Session Replay, Product Analytics, Frontend Monitoring, Logging, and Errors.
 
 
   The LogRocket catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  LogRocket''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
+  LogRocket''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
-- name: Logrocket Plans Pricing
+- name: LogRocket Plans Pricing
   plan_count: 1
   slug: logrocket-plans-pricing
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Logrocket Rate Limits
+  name: LogRocket Rate Limits
   slug: logrocket-rate-limits
 rules:
 - authorship: generated
@@ -265,23 +274,40 @@ rules:
   slug: logrocket-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 33.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.99
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 62.1
+    contract_quality: 64.0
     developer_ergonomics: 23.8
     discoverability: 66.7
-    operational_transparency: 7.9
-  previous_composite: 33.7
+    operational_transparency: 9.5
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     contracts:
@@ -295,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -305,15 +331,15 @@ score:
 screenshot: https://apis.io/screenshots/logrocket/logrocket-2026-06-20T184701.png
 security:
 - kind: authentication
-  name: Logrocket Authentication
+  name: LogRocket Authentication
   slug: logrocket-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Logrocket Domain Security
+  name: LogRocket Domain Security
   slug: logrocket-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Logrocket Trust Center
+  name: LogRocket Trust Center
   slug: logrocket-trust-center
   summary_line: SOC 2, GDPR
 slug: logrocket

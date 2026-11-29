@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 39.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.silnahealth.com/api
@@ -526,6 +530,31 @@ common:
   title: ''
   type: Twitter
   url: https://x.com/SilnaHealth/
+- group: commercial
+  href: https://artifacts.apis.io/silna/terms/silna-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/silna-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/silna/privacy/silna-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/silna-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/silna/eligibility/silna-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/silna-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/silna/ai-preferences/silna-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/silna-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/silna/data-license/silna-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/silna-data-license.yml
 created: '2026-07-17'
 description: Silna Health is a healthcare automation platform that handles prior authorizations, benefit checks, eligibility verification, and insurance monitoring upfront so providers can confirm patients are clear to receive care. Its Public API (OpenAPI 3.0.2, Bearer-authenticated) exposes patients, patient plans, payors, providers, service locations, benefits checks, eligibility, prior authorizations, document validation, payor detection, escalations, and bulk export across 63 operations, with cursor pagination, idempotency keys, source ids, and per-minute rate limiting. Silna is SOC 2 Type II certified (via Vanta) and HIPAA compliant, and was surfaced as a portfolio company of Accel and Bain Capital Ventures.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/silna.png
@@ -534,14 +563,14 @@ modified: '2026-07-21'
 name: Silna
 nav: Providers
 network: true
-overview: 'Silna publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including OldV1PriorAuthorizationResource API, V1BenefitsCheckReportResource API, V1BenefitsCheckResource API, and 39 more. Tagged areas include Company, Automation, Healthcare, Prior Authorization, and Benefits Check.
+overview: 'Silna publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including OldV1PriorAuthorizationResource API, V1BenefitsCheckReportResource API, V1BenefitsCheckResource API, and 39 more. Tagged areas include Company, Automation, Healthcare, Prior Authorization, and Benefits Check.
 
 
   The Silna catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Silna''s developer surface includes authentication, sandbox, developer portal, documentation, API reference, getting-started guide, signup flow, and 25 more developer resources.'
-random_paper: 7
+  Silna''s developer surface includes authentication, sandbox, developer portal, documentation, API reference, getting-started guide, signup flow, and 30 more developer resources.'
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Silna Rate Limits
@@ -560,10 +589,27 @@ rules:
     warn: 7
   slug: silna-rules
 score:
-  band: developing
-  composite: 53.9
+  band: strong
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.32
+      facet: regulatory
+      mean: 16.6
+      score: 25.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 53.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.5
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -571,13 +617,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 49.6
+    contract_quality: 59.7
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 53.9
+    operational_transparency: 38.1
+  previous_composite: 56.5
   provenance:
     conformance: derived
     contracts:
@@ -596,9 +642,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 30.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

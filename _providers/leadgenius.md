@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Leadgenius Agentic Access
+  name: LeadGenius Agentic Access
   operation_count: 11
   slug: leadgenius-agentic-access
   summary_line: 11 operations · 5 acting
@@ -249,6 +253,21 @@ common:
   title: ''
   type: Plans
   url: plans/leadgenius-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/leadgenius/terms/leadgenius-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leadgenius-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leadgenius/privacy/leadgenius-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leadgenius-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leadgenius/eligibility/leadgenius-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leadgenius-eligibility.yml
 created: '2026-07-17'
 description: LeadGenius provides precision B2B contact and account intelligence for go-to-market teams, combining machine learning with a global team of human researchers so every contact and account is human-verified before delivery. The company reports 400+ customers, coverage across 42 countries and 3 billion+ data records served, with products spanning contact behavioral intelligence, advanced contact tags, contact monitoring, social tracking, buying-committee coverage and privacy compliance. Its developer surface is the LeadGenius Enrichment API — a RESTful, API-key authenticated service documented at docs.leadgenius.com that supports company enrichment, contact enrichment and contact append, offered both as asynchronous Campaigns (create a campaign, upload up to 200 records per request, receive a record-finalized webhook, retrieve the enriched results) and as real-time "rapid enrichment" requests submitted and collected by id.
 image: https://cdn.prod.website-files.com/688ff1b200d9d4cf5019d518/68906378722ec3a7e64df624_logo.svg
@@ -257,21 +276,21 @@ modified: '2026-09-16'
 name: LeadGenius
 nav: Providers
 network: true
-overview: 'LeadGenius publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Exclusion API, Rapid Enrichment API, and 3 more. Tagged areas include Company, Data Enrichment, Lead Generation, Sales, and Marketing.
+overview: 'LeadGenius publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Campaigns API, Exclusion API, Rapid Enrichment API, and 3 more. Tagged areas include Company, Data Enrichment, Lead Generation, Sales, and Marketing.
 
 
   The LeadGenius catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LeadGenius'' developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 26 more developer resources.'
+  LeadGenius'' developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 29 more developer resources.'
 plans:
-- name: Leadgenius Plans Pricing
+- name: LeadGenius Plans Pricing
   plan_count: 0
   slug: leadgenius-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 2
-  name: Leadgenius Rate Limits
+  name: LeadGenius Rate Limits
   slug: leadgenius-rate-limits
 rules:
 - authorship: generated
@@ -288,9 +307,26 @@ rules:
   slug: leadgenius-rules
 score:
   band: thin
-  composite: 38.1
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.41
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -298,13 +334,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 60.8
+    contract_quality: 62.7
     developer_ergonomics: 8.9
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 38.1
+    operational_transparency: 23.8
+  previous_composite: 37.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -326,9 +362,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -336,11 +372,11 @@ score:
 screenshot: https://apis.io/screenshots/leadgenius/leadgenius-2026-07-25T224714.png
 security:
 - kind: authentication
-  name: Leadgenius Authentication
+  name: LeadGenius Authentication
   slug: leadgenius-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Leadgenius Domain Security
+  name: LeadGenius Domain Security
   slug: leadgenius-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

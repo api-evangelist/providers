@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,11 +8,12 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 40.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 40
+- acting_count: 76
   human_in_the_loop: 0
-  name: Amazon Iot Sitewise Agentic Access
-  operation_count: 73
+  name: Amazon IoT SiteWise Agentic Access
+  operation_count: 149
   slug: amazon-iot-sitewise-agentic-access
-  summary_line: 73 operations · 40 acting
-api_count: 1
+  summary_line: 149 operations · 76 acting
+api_count: 30
 apis:
 - baseURL: https://iotsitewise.amazonaws.com
   baseurl_source: declared
@@ -198,7 +203,7 @@ apis:
   description: The Iot Sitewise Workspaces API from Amazon IoT SiteWise — 2 operation(s) for iot sitewise workspaces.
   name: Amazon IoT SiteWise Iot Sitewise Workspaces API
   slug: amazon-iot-sitewise-workspaces-api
-artifact_total: 663
+artifact_total: 839
 collections:
 - collection_type: postman
   name: AWS IoT SiteWise Access Policies API
@@ -297,6 +302,131 @@ collections:
   name: AWS IoT SiteWise Access Policies Timeseries API
   slug: open-amazon-iot-sitewise-timeseries-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-sitewise/rules/amazon-iot-sitewise-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-sitewise-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-sitewise/rules/amazon-iot-sitewise-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-sitewise-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-sitewise/rules/amazon-iot-sitewise-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-sitewise-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-sitewise/vocabulary/amazon-iot-sitewise-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-iot-sitewise-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-sitewise/data-model/amazon-iot-sitewise-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-iot-sitewise-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-sitewise/cli/amazon-iot-sitewise-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-iot-sitewise-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-iot-sitewise/changelog/amazon-iot-sitewise-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-iot-sitewise-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-sitewise/conventions/amazon-iot-sitewise-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-iot-sitewise-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-sitewise/conventions/amazon-iot-sitewise-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-iot-sitewise-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/iot-sitewise/latest/appguide/iotsitewise-monitor-availability-change.html
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-sitewise/lifecycle/amazon-iot-sitewise-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-iot-sitewise-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-sitewise/errors/amazon-iot-sitewise-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-iot-sitewise-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-sitewise/conformance/amazon-iot-sitewise-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-iot-sitewise-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-iot-sitewise/llms/amazon-iot-sitewise-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-iot-sitewise-llms.txt
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-sitewise/mcp/amazon-iot-sitewise-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/amazon-iot-sitewise-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-iot-sitewise/mcp/amazon-iot-sitewise-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-iot-sitewise-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-iot-sitewise/well-known/amazon-iot-sitewise-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-iot-sitewise-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-iot-sitewise/well-known/amazon-iot-sitewise-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-iot-sitewise-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-sitewise/hosts/amazon-iot-sitewise-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-iot-sitewise-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-sitewise/vendors/amazon-iot-sitewise-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-iot-sitewise-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-sitewise/packages/amazon-iot-sitewise-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-iot-sitewise-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-sitewise/packages/amazon-iot-sitewise-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-iot-sitewise-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: commercial
   href: https://artifacts.apis.io/amazon-iot-sitewise/plans/amazon-iot-sitewise-plans-pricing.yml
   title: ''
@@ -413,6 +543,26 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-iot-sitewise-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-iot-sitewise/terms/amazon-iot-sitewise-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-iot-sitewise-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-sitewise/privacy/amazon-iot-sitewise-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-iot-sitewise-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-sitewise/compliance/amazon-iot-sitewise-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-iot-sitewise-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-sitewise/eligibility/amazon-iot-sitewise-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-iot-sitewise-eligibility.yml
 created: '2026-03-16'
 description: AWS IoT SiteWise is a managed service that makes it easy to collect, store, organize, and monitor industrial data at scale. It provides tools to create asset models representing your industrial operations and analyze equipment performance across your facilities.
 examples:
@@ -967,7 +1117,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Iot Sitewise Finops
+  name: Amazon IoT SiteWise Finops
   primary_unit: gb-month
   service_category: ''
   slug: amazon-iot-sitewise-finops
@@ -981,6 +1131,528 @@ integrations:
 - description: Visualizes SiteWise industrial data in business dashboards.
   name: Amazon QuickSight
 json_schemas:
+- name: AssociateTimeSeriesToAssetPropertyRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-associate-time-series-to-asset-property-request
+- name: BatchAssociateDataSegmentsToDatasetRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-batch-associate-data-segments-to-dataset-request
+- name: BatchAssociateDataSegmentsToDatasetResponse
+  property_count: 3
+  slug: amazon-iot-sitewise-batch-associate-data-segments-to-dataset-response
+- name: BatchDeleteDatasetDataSegmentsRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-batch-delete-dataset-data-segments-request
+- name: BatchDisassociateDataSegmentsFromDatasetRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-batch-disassociate-data-segments-from-dataset-request
+- name: BatchDisassociateDataSegmentsFromDatasetResponse
+  property_count: 3
+  slug: amazon-iot-sitewise-batch-disassociate-data-segments-from-dataset-response
+- name: BatchDisassociateProjectAssetsRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-batch-disassociate-project-assets-request
+- name: CancelEnrichmentJobRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-cancel-enrichment-job-request
+- name: CancelEnrichmentJobResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-cancel-enrichment-job-response
+- name: CancelPipelineExecutionRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-cancel-pipeline-execution-request
+- name: CancelPipelineExecutionResponse
+  property_count: 1
+  slug: amazon-iot-sitewise-cancel-pipeline-execution-response
+- name: CancelQueryRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-cancel-query-request
+- name: CancelQueryResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-cancel-query-response
+- name: CreateAccessPolicyRequest
+  property_count: 5
+  slug: amazon-iot-sitewise-create-access-policy-request
+- name: CreateApplicationRequest
+  property_count: 6
+  slug: amazon-iot-sitewise-create-application-request
+- name: CreateApplicationResponse
+  property_count: 5
+  slug: amazon-iot-sitewise-create-application-response
+- name: CreateAssetModelCompositeModelRequest
+  property_count: 13
+  slug: amazon-iot-sitewise-create-asset-model-composite-model-request
+- name: CreateAssetModelRequest
+  property_count: 10
+  slug: amazon-iot-sitewise-create-asset-model-request
+- name: CreateAssetRequest
+  property_count: 7
+  slug: amazon-iot-sitewise-create-asset-request
+- name: CreateBulkImportJobRequest
+  property_count: 9
+  slug: amazon-iot-sitewise-create-bulk-import-job-request
+- name: CreateBulkImportJobResponse
+  property_count: 3
+  slug: amazon-iot-sitewise-create-bulk-import-job-response
+- name: CreateComputationModelRequest
+  property_count: 6
+  slug: amazon-iot-sitewise-create-computation-model-request
+- name: CreateComputationModelResponse
+  property_count: 3
+  slug: amazon-iot-sitewise-create-computation-model-response
+- name: CreateDashboardRequest
+  property_count: 6
+  slug: amazon-iot-sitewise-create-dashboard-request
+- name: CreateDatasetExportJobRequest
+  property_count: 6
+  slug: amazon-iot-sitewise-create-dataset-export-job-request
+- name: CreateDatasetExportJobResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-create-dataset-export-job-response
+- name: CreateDatasetRequest
+  property_count: 10
+  slug: amazon-iot-sitewise-create-dataset-request
+- name: CreateEnrichmentJobRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-create-enrichment-job-request
+- name: CreateEnrichmentJobResponse
+  property_count: 3
+  slug: amazon-iot-sitewise-create-enrichment-job-response
+- name: CreateGatewayRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-create-gateway-request
+- name: CreatePipelineRequest
+  property_count: 7
+  slug: amazon-iot-sitewise-create-pipeline-request
+- name: CreatePipelineResponse
+  property_count: 4
+  slug: amazon-iot-sitewise-create-pipeline-response
+- name: CreatePortalRequest
+  property_count: 12
+  slug: amazon-iot-sitewise-create-portal-request
+- name: CreatePortalResponse
+  property_count: 5
+  slug: amazon-iot-sitewise-create-portal-response
+- name: CreateProjectRequest
+  property_count: 5
+  slug: amazon-iot-sitewise-create-project-request
+- name: CreateTaskRequest
+  property_count: 6
+  slug: amazon-iot-sitewise-create-task-request
+- name: CreateTaskResponse
+  property_count: 4
+  slug: amazon-iot-sitewise-create-task-response
+- name: CreateWorkspaceRequest
+  property_count: 5
+  slug: amazon-iot-sitewise-create-workspace-request
+- name: CreateWorkspaceResponse
+  property_count: 3
+  slug: amazon-iot-sitewise-create-workspace-response
+- name: DeleteAccessPolicyRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-delete-access-policy-request
+- name: DeleteApplicationRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-delete-application-request
+- name: DeleteAssetModelCompositeModelRequest
+  property_count: 6
+  slug: amazon-iot-sitewise-delete-asset-model-composite-model-request
+- name: DeleteAssetModelInterfaceRelationshipRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-delete-asset-model-interface-relationship-request
+- name: DeleteAssetModelInterfaceRelationshipResponse
+  property_count: 4
+  slug: amazon-iot-sitewise-delete-asset-model-interface-relationship-response
+- name: DeleteAssetModelRequest
+  property_count: 5
+  slug: amazon-iot-sitewise-delete-asset-model-request
+- name: DeleteAssetRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-delete-asset-request
+- name: DeleteDashboardRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-delete-dashboard-request
+- name: DeleteDatasetRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-delete-dataset-request
+- name: DeletePortalRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-delete-portal-request
+- name: DeleteProjectRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-delete-project-request
+- name: DeleteTimeSeriesRequest
+  property_count: 5
+  slug: amazon-iot-sitewise-delete-time-series-request
+- name: DeleteWorkspaceRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-delete-workspace-request
+- name: DescribeAccessPolicyResponse
+  property_count: 7
+  slug: amazon-iot-sitewise-describe-access-policy-response
+- name: DescribeActionRequest
+  property_count: 1
+  slug: amazon-iot-sitewise-describe-action-request
+- name: DescribeActionResponse
+  property_count: 6
+  slug: amazon-iot-sitewise-describe-action-response
+- name: DescribeApplicationRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-describe-application-request
+- name: DescribeApplicationResponse
+  property_count: 10
+  slug: amazon-iot-sitewise-describe-application-response
+- name: DescribeAssetCompositeModelResponse
+  property_count: 10
+  slug: amazon-iot-sitewise-describe-asset-composite-model-response
+- name: DescribeAssetModelCompositeModelRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-describe-asset-model-composite-model-request
+- name: DescribeAssetModelCompositeModelResponse
+  property_count: 11
+  slug: amazon-iot-sitewise-describe-asset-model-composite-model-response
+- name: DescribeAssetModelInterfaceRelationshipRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-describe-asset-model-interface-relationship-request
+- name: DescribeAssetModelInterfaceRelationshipResponse
+  property_count: 4
+  slug: amazon-iot-sitewise-describe-asset-model-interface-relationship-response
+- name: DescribeAssetModelRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-describe-asset-model-request
+- name: DescribeAssetModelResponse
+  property_count: 16
+  slug: amazon-iot-sitewise-describe-asset-model-response
+- name: DescribeAssetResponse
+  property_count: 13
+  slug: amazon-iot-sitewise-describe-asset-response
+- name: DescribeBulkImportJobRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-describe-bulk-import-job-request
+- name: DescribeBulkImportJobResponse
+  property_count: 13
+  slug: amazon-iot-sitewise-describe-bulk-import-job-response
+- name: DescribeComputationModelResponse
+  property_count: 11
+  slug: amazon-iot-sitewise-describe-computation-model-response
+- name: DescribeDashboardResponse
+  property_count: 8
+  slug: amazon-iot-sitewise-describe-dashboard-response
+- name: DescribeDatasetExportJobRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-describe-dataset-export-job-request
+- name: DescribeDatasetExportJobResponse
+  property_count: 9
+  slug: amazon-iot-sitewise-describe-dataset-export-job-response
+- name: DescribeDatasetResponse
+  property_count: 14
+  slug: amazon-iot-sitewise-describe-dataset-response
+- name: DescribeDefaultEncryptionConfigurationResponse
+  property_count: 3
+  slug: amazon-iot-sitewise-describe-default-encryption-configuration-response
+- name: DescribeEnrichmentJobRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-describe-enrichment-job-request
+- name: DescribeEnrichmentJobResponse
+  property_count: 10
+  slug: amazon-iot-sitewise-describe-enrichment-job-response
+- name: DescribeExecutionResponse
+  property_count: 11
+  slug: amazon-iot-sitewise-describe-execution-response
+- name: DescribeGatewayCapabilityConfigurationRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-describe-gateway-capability-configuration-request
+- name: DescribeGatewayCapabilityConfigurationResponse
+  property_count: 4
+  slug: amazon-iot-sitewise-describe-gateway-capability-configuration-response
+- name: DescribeGatewayResponse
+  property_count: 8
+  slug: amazon-iot-sitewise-describe-gateway-response
+- name: DescribeLoggingOptionsRequest
+  property_count: 1
+  slug: amazon-iot-sitewise-describe-logging-options-request
+- name: DescribeLoggingOptionsResponse
+  property_count: 1
+  slug: amazon-iot-sitewise-describe-logging-options-response
+- name: DescribePipelineExecutionRequest
+  property_count: 5
+  slug: amazon-iot-sitewise-describe-pipeline-execution-request
+- name: DescribePipelineExecutionResponse
+  property_count: 12
+  slug: amazon-iot-sitewise-describe-pipeline-execution-response
+- name: DescribePipelineRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-describe-pipeline-request
+- name: DescribePipelineResponse
+  property_count: 10
+  slug: amazon-iot-sitewise-describe-pipeline-response
+- name: DescribePortalResponse
+  property_count: 17
+  slug: amazon-iot-sitewise-describe-portal-response
+- name: DescribeProjectResponse
+  property_count: 7
+  slug: amazon-iot-sitewise-describe-project-response
+- name: DescribeQueryResponse
+  property_count: 6
+  slug: amazon-iot-sitewise-describe-query-response
+- name: DescribeSearchRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-describe-search-request
+- name: DescribeSearchResponse
+  property_count: 8
+  slug: amazon-iot-sitewise-describe-search-response
+- name: DescribeStorageConfigurationResponse
+  property_count: 9
+  slug: amazon-iot-sitewise-describe-storage-configuration-response
+- name: DescribeTaskRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-describe-task-request
+- name: DescribeTaskResponse
+  property_count: 9
+  slug: amazon-iot-sitewise-describe-task-response
+- name: DescribeTimeSeriesRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-describe-time-series-request
+- name: DescribeTimeSeriesResponse
+  property_count: 10
+  slug: amazon-iot-sitewise-describe-time-series-response
+- name: DescribeWorkspaceResponse
+  property_count: 7
+  slug: amazon-iot-sitewise-describe-workspace-response
+- name: DisassociateTimeSeriesFromAssetPropertyRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-disassociate-time-series-from-asset-property-request
+- name: ExecuteActionRequest
+  property_count: 5
+  slug: amazon-iot-sitewise-execute-action-request
+- name: ExecuteActionResponse
+  property_count: 1
+  slug: amazon-iot-sitewise-execute-action-response
+- name: ExecuteQueryRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-execute-query-request
+- name: ExecuteQueryResponse
+  property_count: 3
+  slug: amazon-iot-sitewise-execute-query-response
+- name: GetAssetPropertyAggregatesRequest
+  property_count: 11
+  slug: amazon-iot-sitewise-get-asset-property-aggregates-request
+- name: GetCaptureDataRequest
+  property_count: 7
+  slug: amazon-iot-sitewise-get-capture-data-request
+- name: GetInterpolatedAssetPropertyValuesRequest
+  property_count: 13
+  slug: amazon-iot-sitewise-get-interpolated-asset-property-values-request
+- name: GetQueryResultsResponse
+  property_count: 3
+  slug: amazon-iot-sitewise-get-query-results-response
+- name: GetSearchResultsRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-get-search-results-request
+- name: InvokeAssistantRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-invoke-assistant-request
+- name: ListAccessPoliciesRequest
+  property_count: 7
+  slug: amazon-iot-sitewise-list-access-policies-request
+- name: ListAccessPoliciesResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-list-access-policies-response
+- name: ListActionsRequest
+  property_count: 6
+  slug: amazon-iot-sitewise-list-actions-request
+- name: ListActionsResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-list-actions-response
+- name: ListApplicationsResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-list-applications-response
+- name: ListAssetModelsRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-list-asset-models-request
+- name: ListAssetRelationshipsRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-list-asset-relationships-request
+- name: ListAssetsRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-list-assets-request
+- name: ListBulkImportJobsRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-list-bulk-import-jobs-request
+- name: ListBulkImportJobsResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-list-bulk-import-jobs-response
+- name: ListCompositionRelationshipsRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-list-composition-relationships-request
+- name: ListComputationModelDataBindingUsagesResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-list-computation-model-data-binding-usages-response
+- name: ListComputationModelsRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-list-computation-models-request
+- name: ListDashboardsRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-list-dashboards-request
+- name: ListDashboardsResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-list-dashboards-response
+- name: ListDatasetDataSegmentsRequest
+  property_count: 5
+  slug: amazon-iot-sitewise-list-dataset-data-segments-request
+- name: ListDatasetExportJobsRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-list-dataset-export-jobs-request
+- name: ListDatasetExportJobsResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-list-dataset-export-jobs-response
+- name: ListDatasetsRequest
+  property_count: 5
+  slug: amazon-iot-sitewise-list-datasets-request
+- name: ListDatasetsResponse
+  property_count: 3
+  slug: amazon-iot-sitewise-list-datasets-response
+- name: ListEnrichmentJobsRequest
+  property_count: 10
+  slug: amazon-iot-sitewise-list-enrichment-jobs-request
+- name: ListEnrichmentJobsResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-list-enrichment-jobs-response
+- name: ListExecutionsRequest
+  property_count: 7
+  slug: amazon-iot-sitewise-list-executions-request
+- name: ListPipelineExecutionsRequest
+  property_count: 9
+  slug: amazon-iot-sitewise-list-pipeline-executions-request
+- name: ListPipelinesRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-list-pipelines-request
+- name: ListPortalsResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-list-portals-response
+- name: ListProjectsRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-list-projects-request
+- name: ListProjectsResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-list-projects-response
+- name: ListQueriesRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-list-queries-request
+- name: ListSearchesRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-list-searches-request
+- name: ListSearchesResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-list-searches-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-iot-sitewise-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-iot-sitewise-list-tags-for-resource-response
+- name: ListTasksRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-list-tasks-request
+- name: ListTimeSeriesRequest
+  property_count: 6
+  slug: amazon-iot-sitewise-list-time-series-request
+- name: ListWorkspacesResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-list-workspaces-response
+- name: PutAssetModelInterfaceRelationshipRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-put-asset-model-interface-relationship-request
+- name: PutAssetModelInterfaceRelationshipResponse
+  property_count: 4
+  slug: amazon-iot-sitewise-put-asset-model-interface-relationship-response
+- name: PutDefaultEncryptionConfigurationRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-put-default-encryption-configuration-request
+- name: PutDefaultEncryptionConfigurationResponse
+  property_count: 3
+  slug: amazon-iot-sitewise-put-default-encryption-configuration-response
+- name: PutLoggingOptionsRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-put-logging-options-request
+- name: PutLoggingOptionsResponse
+  property_count: 0
+  slug: amazon-iot-sitewise-put-logging-options-response
+- name: PutStorageConfigurationRequest
+  property_count: 7
+  slug: amazon-iot-sitewise-put-storage-configuration-request
+- name: PutStorageConfigurationResponse
+  property_count: 8
+  slug: amazon-iot-sitewise-put-storage-configuration-response
+- name: StartPipelineExecutionRequest
+  property_count: 6
+  slug: amazon-iot-sitewise-start-pipeline-execution-request
+- name: StartQueryRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-start-query-request
+- name: StartQueryResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-start-query-response
+- name: StartSearchRequest
+  property_count: 6
+  slug: amazon-iot-sitewise-start-search-request
+- name: StartSearchResponse
+  property_count: 4
+  slug: amazon-iot-sitewise-start-search-response
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-iot-sitewise-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-iot-sitewise-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-iot-sitewise-untag-resource-response
+- name: UpdateAccessPolicyRequest
+  property_count: 5
+  slug: amazon-iot-sitewise-update-access-policy-request
+- name: UpdateAssetModelCompositeModelRequest
+  property_count: 10
+  slug: amazon-iot-sitewise-update-asset-model-composite-model-request
+- name: UpdateAssetModelRequest
+  property_count: 11
+  slug: amazon-iot-sitewise-update-asset-model-request
+- name: UpdateAssetRequest
+  property_count: 5
+  slug: amazon-iot-sitewise-update-asset-request
+- name: UpdateComputationModelRequest
+  property_count: 6
+  slug: amazon-iot-sitewise-update-computation-model-request
+- name: UpdateDashboardRequest
+  property_count: 5
+  slug: amazon-iot-sitewise-update-dashboard-request
+- name: UpdateDatasetRequest
+  property_count: 8
+  slug: amazon-iot-sitewise-update-dataset-request
+- name: UpdateGatewayCapabilityConfigurationRequest
+  property_count: 3
+  slug: amazon-iot-sitewise-update-gateway-capability-configuration-request
+- name: UpdateGatewayCapabilityConfigurationResponse
+  property_count: 2
+  slug: amazon-iot-sitewise-update-gateway-capability-configuration-response
+- name: UpdatePipelineRequest
+  property_count: 5
+  slug: amazon-iot-sitewise-update-pipeline-request
+- name: UpdatePortalRequest
+  property_count: 11
+  slug: amazon-iot-sitewise-update-portal-request
+- name: UpdateProjectRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-update-project-request
+- name: UpdateTaskRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-update-task-request
+- name: UpdateWorkspaceRequest
+  property_count: 4
+  slug: amazon-iot-sitewise-update-workspace-request
 - name: AccessPolicySummaries
   property_count: 0
   slug: iot-sitewise-access-policy-summaries
@@ -2188,25 +2860,29 @@ jsonld:
   property_count: 196
   slug: amazon-iot-sitewise-context
 layout: provider
+mcp_servers:
+- description: MCP server; 73 tools listed.
+  name: AWS IoT SiteWise MCP Server
+  slug: aws-iot-sitewise-mcp-server
 modified: '2026-05-19'
 name: Amazon IoT SiteWise
 nav: Providers
 network: true
-overview: 'Amazon IoT SiteWise publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Policies API, Asset Models API, Assets API, and 27 more. Tagged areas include Amazon Web Services, Asset Management, Industrial IoT, IoT, and Time Series Data.
+overview: 'Amazon IoT SiteWise is listed with 30 APIs on the [APIs.io](https://apis.io/) network, including Access Policies API, Asset Models API, Assets API, and 27 more. Tagged areas include Amazon Web Services, Asset Management, Industrial IoT, IoT, and Time Series Data.
 
 
-  The Amazon IoT SiteWise catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon IoT SiteWise catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon IoT SiteWise''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 19 more developer resources.'
+  Amazon IoT SiteWise''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 49 more developer resources.'
 plans:
-- name: Amazon Iot Sitewise Plans Pricing
+- name: Amazon IoT SiteWise Plans Pricing
   plan_count: 9
   slug: amazon-iot-sitewise-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
-- limit_count: 5
-  name: Amazon Iot Sitewise Rate Limits
+- limit_count: 15
+  name: Amazon IoT SiteWise Rate Limits
   slug: amazon-iot-sitewise-rate-limits
 rules:
 - authorship: generated
@@ -2221,6 +2897,18 @@ rules:
     warn: 3
   slug: amazon-iot-sitewise-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon IoT SiteWise API Rules
+  rule_count: 62
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-iot-sitewise-rules
+- authorship: generated
   effective_rule_count: 61
   extends:
   - spectral:oas
@@ -2233,39 +2921,58 @@ rules:
     warn: 10
   slug: amazon-iot-sitewise-spectral-rules
 score:
-  band: strong
-  composite: 66.1
+  band: exemplar
+  composite: 84.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 77.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 83.99
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 75.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    artifact_dirs: 46
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 65.9
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 64.5
+    access_clarity: 95.7
+    contract_governance: 31.8
+    contract_quality: 85.0
+    developer_ergonomics: 72.6
+    discoverability: 88.3
+    operational_transparency: 78.6
+  previous_composite: 84.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 60.0
-      total: 30
+      marker_coverage: 96.8
+      total: 31
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2273,19 +2980,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-iot-sitewise/amazon-iot-sitewise-2026-06-20T171713.png
 security:
 - kind: authentication
-  name: Amazon Iot Sitewise Authentication
+  name: Amazon IoT SiteWise Authentication
   slug: amazon-iot-sitewise-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Iot Sitewise Domain Security
+  name: Amazon IoT SiteWise Domain Security
   slug: amazon-iot-sitewise-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Iot Sitewise Vulnerability Disclosure
+  name: Amazon IoT SiteWise Vulnerability Disclosure
   slug: amazon-iot-sitewise-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Iot Sitewise Trust Center
+  name: Amazon IoT SiteWise Trust Center
   slug: amazon-iot-sitewise-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-iot-sitewise

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -97,6 +101,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/makani-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/makani/terms/makani-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/makani-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/makani/data-license/makani-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/makani-data-license.yml
 created: '2026-07-17'
 description: Makani was an Alphabet (Google X) moonshot developing airborne wind energy — "energy kites" that flew in crosswind loops to generate electricity and sent power to the grid down a tether. Backed within Alphabet and partnered with Shell, Makani wound down in 2020 after roughly 13 years of development. On closure the team open-sourced its full flight-simulation, autopilot controller, visualization, and avionics software stack under Apache-2.0 and published the Energy Kite Collection of technical reports, designs, and flight logs. Makani has no commercial or developer API surface; this API Evangelist profile tracks the company for network completeness.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/makani.png
@@ -108,13 +122,13 @@ network: true
 overview: 'Makani * is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Frontier Tech, Renewable Energy, Wind Energy, and Airborne Wind.
 
 
-  Makani *''s developer surface includes documentation and 12 more developer resources.'
+  Makani *''s developer surface includes documentation and 14 more developer resources.'
 random_paper: 1
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -133,14 +147,15 @@ score:
     applies: true
     score: 0.0
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -149,11 +164,11 @@ score:
 screenshot: https://apis.io/screenshots/makani/makani-2026-07-25T225932.png
 security:
 - kind: domain-security
-  name: Makani Domain Security
+  name: Makani * Domain Security
   slug: makani-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Makani Vulnerability Disclosure
+  name: Makani * Vulnerability Disclosure
   slug: makani-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: makani

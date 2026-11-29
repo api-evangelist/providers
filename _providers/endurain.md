@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Endurain API is documented at https://docs.endurain.com and provides endpoints for activities, authentication, gear, health data, and integrations. The documentation lists reference pages but no m
@@ -170,7 +174,7 @@ overview: 'Endurain is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
 
   Endurain''s developer surface includes authentication, changelog, API reference, getting-started guide, documentation, and 11 more developer resources.'
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Endurain Rate Limits
@@ -189,24 +193,35 @@ rules:
     warn: 1
   slug: endurain-rules
 score:
-  band: emerging
-  composite: 24.8
+  band: thin
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 29.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.84
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 24.7
-    developer_ergonomics: 26.2
+    contract_quality: 27.4
+    developer_ergonomics: 40.5
     discoverability: 57.1
-    operational_transparency: 42.1
-  previous_composite: 29.0
+    operational_transparency: 47.6
+  previous_composite: 28.8
   provenance:
     conformance: derived
     contracts:
@@ -220,13 +235,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/endurain/endurain-2026-11-03T131513.png
 security:
 - kind: authentication

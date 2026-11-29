@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: partial
+    pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 56
   human_in_the_loop: 0
   name: Megaphone Agentic Access
-  operation_count: 22
+  operation_count: 121
   slug: megaphone-agentic-access
-  summary_line: 22 operations · 7 acting
+  summary_line: 121 operations · 56 acting
 api_count: 1
 apis:
 - baseURL: https://cms.megaphone.fm/api
@@ -83,7 +87,77 @@ apis:
   description: Shows within a network, including feed and monetization settings.
   name: Megaphone Podcasts API
   slug: megaphone-podcasts-api
-artifact_total: 23
+- baseURL: https://cms.megaphone.fm
+  baseurl_source: declared
+  description: The Advertisements API from Megaphone — 4 operation(s) for advertisements.
+  name: Megaphone Advertisements API
+  slug: megaphone-advertisements-api
+- baseURL: https://cms.megaphone.fm
+  baseurl_source: declared
+  description: Megaphone provides an endpoint for listing Advertiser Categories for Advertiser/Podcast association.
+  name: Megaphone Advertiser Categories API
+  slug: megaphone-advertiser-categories-api
+- baseURL: https://cms.megaphone.fm
+  baseurl_source: declared
+  description: '**⚠️ BREAKING CHANGE NOTICE ⚠️** These legacy endpoints will continue to work until **July 14, 2026 11:59:59 UTC**. v2 endpoints become available on **April 15, 2026**. Please migrate to the v2 Advert'
+  name: Megaphone Advertisers API
+  slug: megaphone-advertisers-api
+- baseURL: https://cms.megaphone.fm
+  baseurl_source: declared
+  description: The Agencies API from Megaphone — 2 operation(s) for agencies.
+  name: Megaphone Agencies API
+  slug: megaphone-agencies-api
+- baseURL: https://cms.megaphone.fm
+  baseurl_source: declared
+  description: '**⚠️ BREAKING CHANGE NOTICE ⚠️** These legacy endpoints will continue to work until **July 14, 2026 11:59:59 UTC**. v2 endpoints become available on **April 15, 2026**. Please migrate to the v2 Orders'
+  name: Megaphone Campaign Orders API
+  slug: megaphone-campaign-orders-api
+- baseURL: https://cms.megaphone.fm
+  baseurl_source: declared
+  description: '**⚠️ IMPORTANT: Sponsorship Cuepoints ⚠️** These endpoints manage **all cuepoints** on an episode, including: - **Ad Cuepoints**: Standard ad break markers (preroll, midroll, postroll) - **Sponsorship'
+  name: Megaphone Cuepoints API
+  slug: megaphone-cuepoints-api
+- baseURL: https://cms.megaphone.fm
+  baseurl_source: declared
+  description: '**⚠️ AVAILABILITY ⚠️** The Direct Sales API v2 provides enhanced endpoints for managing advertisers, campaigns, orders, assets, and advertisements for Standard and Priority campaign types. **Base URL:'
+  name: Megaphone Direct Sales API v2 API
+  slug: megaphone-direct-sales-api-v2-api
+- baseURL: https://cms.megaphone.fm
+  baseurl_source: declared
+  description: Megaphone provides an endpoint for listing IAB Advertiser Categories used for Advertiser/Podcast association.
+  name: Megaphone IAB Advertiser Categories API
+  slug: megaphone-iab-advertiser-categories-api
+- baseURL: https://cms.megaphone.fm
+  baseurl_source: declared
+  description: Megaphone provides an endpoint for listing Organization Tags.
+  name: Megaphone Organization Tags API
+  slug: megaphone-organization-tags-api
+- baseURL: https://cms.megaphone.fm
+  baseurl_source: declared
+  description: '**⚠️ AVAILABILITY ⚠️** The Promo API v2 provides endpoints for managing promos, promo advertisements, and promo assets. - **Base URL:**`https://cms.megaphone.fm/api/v2` - **Available From:** May 15, 2'
+  name: Megaphone Promo API v2 API
+  slug: megaphone-promo-api-v2-api
+- baseURL: https://cms.megaphone.fm
+  baseurl_source: declared
+  description: The Promo Orders API from Megaphone — 2 operation(s) for promo orders.
+  name: Megaphone Promo Orders API
+  slug: megaphone-promo-orders-api
+- baseURL: https://cms.megaphone.fm
+  baseurl_source: declared
+  description: '# Search Megaphone provides a top-level search endpoint for various objects in our database. By default, these endpoints will return every instance of the object accessible to the requesting user. Add'
+  name: Megaphone Search Endpoints API
+  slug: megaphone-search-endpoints-api
+- baseURL: https://cms.megaphone.fm
+  baseurl_source: declared
+  description: '**⚠️ AVAILABILITY NOTICE ⚠️** These Sponsorship API endpoints will be available starting in late April. The Sponsorship API provides endpoints for managing sponsorships and sponsors, and for viewing b'
+  name: Megaphone Sponsorships API
+  slug: megaphone-sponsorships-api
+- baseURL: https://cms.megaphone.fm
+  baseurl_source: declared
+  description: '# Targeting Megaphone provides a top-level endpoint for order targeting objects, including Device Targets, IAB Advertiser Categories, MTM Categories, Nielsen Segments, and Geotargeting (Countries, Reg'
+  name: Megaphone Targeting API
+  slug: megaphone-targeting-api
+artifact_total: 37
 collections:
 - collection_type: open
   name: Megaphone Campaigns API
@@ -110,6 +184,11 @@ collections:
   name: Megaphone API
   slug: open-megaphone
 common:
+- group: other
+  href: https://artifacts.apis.io/megaphone/capabilities/megaphone-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/megaphone-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/megaphone/agentic-access/megaphone-agentic-access.yml
   title: ''
@@ -181,13 +260,13 @@ modified: '2026-07-05'
 name: Megaphone
 nav: Providers
 network: true
-overview: 'Megaphone publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Direct Sales v2 API, Episodes API, and 4 more. Tagged areas include Podcasts, Podcast Hosting, Advertising, Ad Monetization, and Dynamic Ad Insertion.
+overview: 'Megaphone publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Campaigns API, Direct Sales v2 API, Episodes API, and 18 more. Tagged areas include Podcasts, Podcast Hosting, Advertising, Ad Monetization, and Dynamic Ad Insertion.
 
 
   The Megaphone catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Megaphone''s developer surface includes authentication, documentation, API reference, pricing, and 8 more developer resources.'
+  Megaphone''s developer surface includes authentication, documentation, API reference, pricing, and 9 more developer resources.'
 plans:
 - name: Megaphone Plans Pricing
   plan_count: 2
@@ -212,29 +291,52 @@ rules:
   slug: megaphone-rules
 score:
   band: thin
-  composite: 34.0
+  composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 28.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.92
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 48.1
+    contract_quality: 39.1
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 33.2
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.9
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 24.1
+      marker_coverage: 0.0
       total: 29
   regulatory:
     applies: true
@@ -242,8 +344,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

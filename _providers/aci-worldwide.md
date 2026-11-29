@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: The core RESTful payment API of the ACI Open Payment Platform (PAY.ON gateway). Server-to-Server integration lets merchants and PSPs run end-to-end payment workflows — preauthorization, debit, capture
@@ -185,6 +189,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/aci-worldwide-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/aci-worldwide/terms/aci-worldwide-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aci-worldwide-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aci-worldwide/privacy/aci-worldwide-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aci-worldwide-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aci-worldwide/eligibility/aci-worldwide-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aci-worldwide-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aci-worldwide/ai-preferences/aci-worldwide-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aci-worldwide-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aci-worldwide/data-license/aci-worldwide-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aci-worldwide-data-license.yml
 created: '2026-07-24'
 description: 'ACI Worldwide (NASDAQ: ACIW) is a US-headquartered payment-software company that builds real-time payment, card, merchant/eCommerce, and bill-payment technology for banks, processors, merchants, and billers around the world. Its enterprise portfolio spans BASE24 card and ATM switching, the ACI Enterprise Payments Platform for real-time and ISO 20022 account-to-account rails, and ACI Speedpay bill payment — most of which ship as licensed, on-premise or hosted software rather than public self-serve APIs. ACI''s genuinely API-native surface is the ACI Open Payment Platform (the PAY.ON global payment gateway): a unified RESTful API documented at docs.aciworldwide.com that lets merchants and PSPs accept and manage card and alternative-payment transactions through Server-to-Server, COPYandPAY, Mobile SDK, BackOffice, and Pay By Link integrations, authenticated with an Authorization Bearer access token plus a channel entityId and complemented by PAYMENT and REGISTRATION webhook notifications.
   Its home market is the United States, inside the deep, fragmented, API-native US payments landscape.'
@@ -204,13 +233,24 @@ overview: 'ACI Worldwide is listed with 5 APIs on the [APIs.io](https://apis.io/
   The ACI Worldwide catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  ACI Worldwide''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 20 more developer resources.'
-random_paper: 3
+  ACI Worldwide''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 25 more developer resources.'
+random_paper: 23
 score:
   band: developing
-  composite: 45.7
+  composite: 46.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 19.5
+      score: 33.9
+      weight: 0.15
+    base: 44.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.49
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -218,12 +258,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 71.4
     discoverability: 76.7
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -231,7 +271,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.7
+  previous_composite: 46.5
   provenance:
     conformance: first-party
   regulatory:
@@ -243,9 +283,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -254,11 +294,11 @@ score:
 screenshot: https://apis.io/screenshots/aci-worldwide/aci-worldwide-2026-07-25T181458.png
 security:
 - kind: authentication
-  name: Aci Worldwide Authentication
+  name: ACI Worldwide Authentication
   slug: aci-worldwide-authentication
   summary_line: http/apiKey · 2 schemes
 - kind: domain-security
-  name: Aci Worldwide Domain Security
+  name: ACI Worldwide Domain Security
   slug: aci-worldwide-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: aci-worldwide

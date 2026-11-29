@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -220,6 +224,36 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.zluri.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/zluri/terms/zluri-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zluri-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zluri/privacy/zluri-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zluri-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zluri/compliance/zluri-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zluri-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zluri/eligibility/zluri-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zluri-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zluri/ai-preferences/zluri-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zluri-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zluri/data-license/zluri-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zluri-data-license.yml
 created: '2025-07-15'
 description: Zluri is a SaaS management and operations platform that helps organizations discover, govern, and optimize all their cloud applications. By connecting to SSO, finance, HR systems, and app APIs, it builds a unified system of record for SaaS usage, users, licenses, and spend. IT, finance, and procurement teams use Zluri to surface shadow IT, eliminate redundant or underused tools, rightsize licenses, and manage renewals and vendor relationships.
 examples:
@@ -316,18 +350,18 @@ modified: '2026-05-19'
 name: Zluri
 nav: Providers
 network: true
-overview: 'Zluri publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Upload API, Instances API, Syncs API, and 1 more. Tagged areas include Identity and Access Management and SaaS Management.
+overview: 'Zluri publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Data Upload API, Instances API, Syncs API, and 1 more. Tagged areas include Identity and Access Management and SaaS Management.
 
 
   The Zluri catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Zluri''s developer surface includes authentication, engineering blog, and 25 more developer resources.'
+  Zluri''s developer surface includes authentication, engineering blog, and 31 more developer resources.'
 plans:
 - name: Zluri Plans Pricing
   plan_count: 3
   slug: zluri-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Zluri Rate Limits
@@ -358,9 +392,26 @@ rules:
   slug: zluri-spectral
 score:
   band: developing
-  composite: 46.4
+  composite: 51.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.67
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 56.0
     catalog_earned_first_party: 0.0
     catalog_gap: 59.0
@@ -368,13 +419,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 27.3
-    contract_quality: 67.7
+    contract_quality: 75.7
     developer_ergonomics: 34.5
     discoverability: 55.4
-    operational_transparency: 21.1
-  previous_composite: 46.4
+    operational_transparency: 21.4
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
     contracts:
@@ -388,8 +439,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

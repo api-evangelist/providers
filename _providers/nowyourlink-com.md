@@ -25,33 +25,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 70.9
-  scored_at: '2026-11-06'
+  score: 69.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 76
-  human_in_the_loop: 4
-  name: Nowyourlink Com Agentic Access
-  operation_count: 152
+- acting_count: 38
+  human_in_the_loop: 2
+  name: nowyourlink-com Agentic Access
+  operation_count: 76
   slug: nowyourlink-com-agentic-access
-  summary_line: 152 operations · 76 acting · 4 human-in-the-loop
+  summary_line: 76 operations · 38 acting · 2 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://nowyourlink.com
@@ -76,20 +80,23 @@ apis:
   slug: nowyourlink-com-checkout-sessions-api
 - baseURL: https://nowyourlink.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Sandbox API from nowyourlink-com — 3 operation(s) for sandbox.
   name: nowyourlink-com Sandbox API
   slug: nowyourlink-com-sandbox-api
 - baseURL: https://nowyourlink.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Spotlight API from nowyourlink-com — 1 operation(s) for spotlight.
   name: nowyourlink-com Spotlight API
   slug: nowyourlink-com-spotlight-api
 - baseURL: https://nowyourlink.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Spotlights API from nowyourlink-com — 4 operation(s) for spotlights.
   name: nowyourlink-com Spotlights API
   slug: nowyourlink-com-spotlights-api
-artifact_total: 21
+artifact_total: 22
 common:
 - group: agent
   href: https://artifacts.apis.io/nowyourlink-com/agentic-access/nowyourlink-com-agentic-access.yml
@@ -263,6 +270,14 @@ common:
   url: https://nowyourlink.com/privacy
 created: '2026-10-29'
 description: nowyourlink is a daily sealed‑bid advertising auction platform that sells a single homepage Spotlight ad slot. Bids start at €1 and only the winning advertiser pays after payment and approval. The public API provides anonymous reads of settled Spotlights, metric purchases, and OAuth‑protected advertiser operations. Documentation and OpenAPI spec are available at https://nowyourlink.com/developers and https://nowyourlink.com/openapi.json.
+finops:
+- has_sources: true
+  method: derived
+  name: nowyourlink-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: nowyourlink-com-finops
+  template: true
 image: https://nowyourlink.com/og-brand-v2.png
 jsonld:
 - class_count: 4
@@ -278,7 +293,7 @@ modified: '2026-10-29'
 name: nowyourlink-com
 nav: Providers
 network: true
-overview: 'nowyourlink-com publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Affiliate API, Agent API, Ask API, and 4 more. Tagged areas include Advertising, Marketplace, Auctions, and Technology.
+overview: 'nowyourlink-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Affiliate API, Agent API, Ask API, and 4 more. Tagged areas include Advertising, Marketplace, Auctions, and Technology.
 
 
   The nowyourlink-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -286,13 +301,13 @@ overview: 'nowyourlink-com publishes 7 API contracts indexed on the [APIs.io](ht
 
   nowyourlink-com''s developer surface includes CLI, sandbox, authentication, getting-started guide, documentation, API reference, support, and 29 more developer resources.'
 plans:
-- name: Nowyourlink Com Plans Pricing
+- name: nowyourlink-com Plans Pricing
   plan_count: 1
   slug: nowyourlink-com-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Nowyourlink Com Rate Limits
+  name: nowyourlink-com Rate Limits
   slug: nowyourlink-com-rate-limits
 rules:
 - authorship: generated
@@ -308,27 +323,44 @@ rules:
     warn: 4
   slug: nowyourlink-com-rules
 scopes:
-- name: Nowyourlink Com Scopes
+- name: nowyourlink-com Scopes
   scope_count: 8
   slug: nowyourlink-com-scopes
   summary_line: 8 scopes
 score:
   band: developing
-  composite: 45.9
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.51
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 38
     catalog_earned: 53.8
     catalog_earned_first_party: 8.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 44.7
     contract_governance: 35.6
-    contract_quality: 54.3
-    developer_ergonomics: 62.4
-    discoverability: 66.7
+    contract_quality: 59.7
+    developer_ergonomics: 85.0
+    discoverability: 76.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -336,7 +368,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.0
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -352,21 +384,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/nowyourlink-com/nowyourlink-com-2026-11-03T140322.png
 security:
 - kind: authentication
-  name: Nowyourlink Com Authentication
+  name: nowyourlink-com Authentication
   slug: nowyourlink-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Nowyourlink Com Domain Security
+  name: nowyourlink-com Domain Security
   slug: nowyourlink-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 5

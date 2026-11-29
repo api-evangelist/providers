@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: OAI-PMH 2.0 metadata-harvesting endpoint for BORIS Portal, the University of Bern's institutional repository and current research information system. Runs on a Bern-operated host under the university'
@@ -174,6 +178,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-bern/terms/university-of-bern-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-bern-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-bern/eligibility/university-of-bern-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-bern-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-bern/data-license/university-of-bern-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-bern-data-license.yml
 coverage:
   checked: '2026-09-01'
   detail: 'Bern''s open surfaces are harvesting protocols and registry memberships; every REST surface it operates is closed to anonymous callers. BORIS Portal (boris-portal.unibe.ch) serves a soft-200 "Temporary Access Restriction" HTML page to the entire public — root and /server/api alike — stating that access "is currently granted exclusively to" the University of Bern network, the Inselspital network and university VPN connections, and boristheses.unibe.ch serves the same page. Only /server/oai/request is exempted, and it returns real OAI-PMH XML. The Bern Open Publishing OJS REST API answers api.403.unauthorized without a token. There is no developer portal, no OpenAPI, and no llms.txt anywhere on a unibe.ch host. This is a correct thin profile, not a failed crawl: the surfaces were reached, read, and are genuinely closed.'
@@ -204,7 +223,7 @@ description: 'The University of Bern (Universität Bern), founded in 1834, is a 
 finops:
 - has_sources: true
   method: generated
-  name: University Of Bern Finops
+  name: University of Bern Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-bern-finops
@@ -226,21 +245,32 @@ overview: 'University of Bern is listed with 10 APIs on the [APIs.io](https://ap
   The University of Bern catalog on APIs.io includes 1 JSON-LD context.
 
 
-  University of Bern''s developer surface includes documentation, status page, GitHub presence, support, engineering blog, and 19 more developer resources.'
+  University of Bern''s developer surface includes documentation, status page, GitHub presence, support, engineering blog, and 22 more developer resources.'
 plans:
-- name: University Of Bern Plans Pricing
+- name: University of Bern Plans Pricing
   plan_count: 2
   slug: university-of-bern-plans-pricing
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: University Of Bern Rate Limits
+  name: University of Bern Rate Limits
   slug: university-of-bern-rate-limits
 score:
   band: emerging
-  composite: 22.4
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 22.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.2
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
@@ -248,12 +278,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 16.7
     discoverability: 62.5
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -262,7 +292,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 22.4
+  previous_composite: 24.2
   provenance:
     conformance: first-party
   regulatory:
@@ -271,8 +301,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -281,11 +311,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-bern/university-of-bern-2026-06-20T200135.png
 security:
 - kind: domain-security
-  name: University Of Bern Domain Security
+  name: University of Bern Domain Security
   slug: university-of-bern-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: University Of Bern Vulnerability Disclosure
+  name: University of Bern Vulnerability Disclosure
   slug: university-of-bern-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: university-of-bern

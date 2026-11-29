@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -89,6 +93,21 @@ common:
   title: ''
   type: SecurityPage
   url: https://apolloagriculture.com/security
+- group: commercial
+  href: https://artifacts.apis.io/apollo-agriculture/terms/apollo-agriculture-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apollo-agriculture-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apollo-agriculture/privacy/apollo-agriculture-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apollo-agriculture-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apollo-agriculture/eligibility/apollo-agriculture-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apollo-agriculture-eligibility.yml
 created: '2026-07-17'
 description: Apollo Agriculture is an agricultural technology company founded in 2016 and headquartered in Nairobi, Kenya, that helps small-scale farmers across Africa maximize their profits. Apollo delivers a full-stack service bundling quality farm inputs (seed and fertilizer), flexible input financing and credit, satellite- and machine-learning-driven agronomic advice, crop insurance, and market access, distributed through a network of local agrodealers and mobile technology. The company serves smallholder farmers in markets including Kenya and Zambia and is backed by investors including Anthemis and the SoftBank Vision Fund. This profile tracks Apollo Agriculture as a company in the API Evangelist network; no public developer API has been identified at this time.
 image: https://static1.squarespace.com/static/6414395791ffc20447907be9/t/64fecaa8728fa92c007c9d35/1694419624777/Apollo_LOGO___Lime.png?format=1500w
@@ -100,13 +119,24 @@ network: true
 overview: 'Apollo Agriculture is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AgTech, Agriculture, Fintech, and Financial Services.
 
 
-  Apollo Agriculture''s developer surface includes engineering blog, support, product news, and 9 more developer resources.'
+  Apollo Agriculture''s developer surface includes engineering blog, support, product news, and 12 more developer resources.'
 random_paper: 11
 score:
   band: minimal
-  composite: 9.9
+  composite: 10.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 11.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.52
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -114,11 +144,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -127,15 +157,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 9.9
+  previous_composite: 10.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

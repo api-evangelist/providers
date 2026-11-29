@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,41 +39,87 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - baseURL: https://tokensniffer.com/api/v2
   baseurl_source: declared
   description: The Address API API from Solidus Labs — 1 operation(s) for address api.
   name: Solidus Labs Address API
+  phrasing_intents:
+  - id: get-address-results
+    intent: Get scam token results for an address
+    question: Which scam tokens are linked to a given address?
+  phrasing_ops: 1
   slug: solidus-labs-address-api-api
 - baseURL: https://tokensniffer.com/api/v2
   baseurl_source: declared
   description: The Corrections API from Solidus Labs — 1 operation(s) for corrections.
   name: Solidus Labs Corrections API
+  phrasing_intents:
+  - id: list-corrected-tokens
+    intent: List tokens un-flagged in the last 24 hours
+    question: Which tokens were un-flagged in the last 24 hours?
+  phrasing_ops: 1
   slug: solidus-labs-corrections-api
 - baseURL: https://tokensniffer.com/api/v2
   baseurl_source: declared
   description: The Latest API from Solidus Labs — 1 operation(s) for latest.
   name: Solidus Labs Latest API
+  phrasing_intents:
+  - id: getting-started-with-your-api
+    intent: List trading pairs created in the last 24 hours
+    question: What is the latest trading pair created on a given chain?
+  phrasing_ops: 1
   slug: solidus-labs-latest-api
 - baseURL: https://tokensniffer.com/api/v2
   baseurl_source: declared
   description: The Scams API from Solidus Labs — 2 operation(s) for scams.
   name: Solidus Labs Scams API
+  phrasing_intents:
+  - id: get-malicious-addresses
+    intent: List scam token deployer addresses
+    question: Which addresses deployed scam tokens in the last 24 hours?
+  - id: list-tokens-with-malicious-pairs
+    intent: List tokens in rug-pulled pairs
+    question: Which tokens are in pairs that were rugpulled in the last 24 hours?
+  phrasing_ops: 2
   slug: solidus-labs-scams-api
 - baseURL: https://tokensniffer.com/api/v2
   baseurl_source: declared
   description: The Token API API from Solidus Labs — 1 operation(s) for token api.
   name: Solidus Labs Token API
+  phrasing_intents:
+  - id: get-token-results
+    intent: Get token information and scam score
+    question: Is this token contract a scam?
+  phrasing_ops: 1
   slug: solidus-labs-token-api-api
 - baseURL: https://tokensniffer.com/api/v2
   baseurl_source: declared
   description: The Webhooks API API from Solidus Labs — 2 operation(s) for webhooks api.
   name: Solidus Labs Webhooks API
+  phrasing_intents:
+  - id: create-webhook
+    intent: Subscribe a callback URL to events
+    question: How do I get notified when a token is flagged?
+  - id: list-webhooks
+    intent: List active webhook subscriptions
+    question: Which webhooks am I subscribed to?
+  - id: delete-webhook
+    intent: Deactivate a webhook subscription
+    question: How do I stop a webhook from firing?
+  - id: get-webhook
+    intent: Get a webhook subscription's details
+    question: What callback URL and events does a webhook use?
+  - id: update-webhook
+    intent: Update a webhook subscription
+    question: Can I change the callback URL of an existing webhook?
+  phrasing_ops: 5
   slug: solidus-labs-webhooks-api-api
 artifact_total: 22
 asyncapis:
@@ -265,6 +314,11 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/solidus-labs-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/solidus-labs/compliance/solidus-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/solidus-labs-compliance.yml
 created: '2026-08-05'
 description: 'Solidus Labs is a crypto-native market-integrity and compliance technology company founded in 2018 by former Goldman Sachs engineers, headquartered in New York with offices in Tel Aviv and London. Its HALO platform is a unified compliance control hub spanning eight modules — Trade Surveillance, Transaction Monitoring, Stablecoin Monitoring, Token Monitoring, Execution Quality, Case Management, Agentic-AI Workflows and Professional Services — used by regulated exchanges, broker-dealers, market makers, custodians, OTC desks, stablecoin issuers and regulators across digital assets, derivatives, equities and fixed income. The publicly documented developer surface is the TokenSniffer API, the programmatic face of Solidus Labs'' Token Monitoring module: a key-authenticated REST API over smart-contract scam detection, the TokenSniffer "Smell Test" risk score, malicious token/pair/address feeds across 15+ chains, and a v3 webhook subscription API for real-time scam and rug-pull notifications.
   The HALO platform itself is delivered to contracted customers through regional dashboards and is not publicly documented.'
@@ -282,13 +336,13 @@ modified: '2026-09-16'
 name: Solidus Labs
 nav: Providers
 network: true
-overview: 'Solidus Labs publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address API, Corrections API, Latest API, and 3 more. Tagged areas include Company, Compliance, RegTech, Trade Surveillance, and market-integrity.
+overview: 'Solidus Labs publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Address API, Corrections API, Latest API, and 3 more. Tagged areas include Company, Compliance, RegTech, Trade Surveillance, and Market Integrity.
 
 
   The Solidus Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Solidus Labs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Solidus Labs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Solidus Labs Plans
   plan_count: 2
@@ -296,7 +350,7 @@ plans:
 - name: Solidus Labs Price Estimates
   plan_count: 0
   slug: solidus-labs-price-estimates
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Solidus Labs Rate Limits
@@ -316,22 +370,39 @@ rules:
   slug: solidus-labs-rules
 score:
   band: exemplar
-  composite: 71.5
+  composite: 68.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.39
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 38
     catalog_earned: 72.5
     catalog_earned_first_party: 25.0
     catalog_gap: 42.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 70.2
     contract_governance: 47.0
-    contract_quality: 67.8
+    contract_quality: 69.8
     developer_ergonomics: 78.6
     discoverability: 78.6
-    operational_transparency: 57.9
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -339,7 +410,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 68.8
+  previous_composite: 68.4
   provenance:
     conformance: first-party
     contracts:
@@ -354,9 +425,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -381,7 +452,7 @@ tags:
 - Compliance
 - RegTech
 - Trade Surveillance
-- market-integrity
+- Market Integrity
 - Transaction Monitoring
 - Digital Assets
 - Cryptocurrency

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The current AIQ SOAP 1.1 integration web service. 219 operations covering customers, suppliers, stock items, sales and purchase invoices, credit and debit notes, orders, deliveries, general journals, '
@@ -182,12 +186,32 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/accountsiq-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/accountsiq/terms/accountsiq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accountsiq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accountsiq/privacy/accountsiq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accountsiq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accountsiq/compliance/accountsiq-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/accountsiq-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/accountsiq/eligibility/accountsiq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accountsiq-eligibility.yml
 created: '2026-09-06'
 description: AccountsIQ is a cloud accounting and financial management platform for mid-sized businesses and multi-entity group structures, headquartered in Dublin, Ireland. The platform covers the general ledger, accounts receivable and payable, banking and bank-feed reconciliation, budgeting, cashflow forecasting, fixed assets, stock, sales and purchase order processing, multi-currency consolidation and business intelligence. Its public integration surface is the AIQ SOAP API, published as two WSDL contracts — Integration 1.1 (session-token Login authentication) and Integration 2.0 (OAuth 2.0 client-credentials via TokenGet/TokenRefresh) — served from four regional deployments (eu1, eu2, uk1, us1) and documented in the openly published AccountsIQ API Wiki, with first-party Postman collections for every region and version.
 finops:
 - has_sources: true
   method: derived
-  name: Accountsiq Finops
+  name: AccountsIQ Finops
   primary_unit: subscription
   service_category: ''
   slug: accountsiq-finops
@@ -201,24 +225,35 @@ network: true
 overview: 'AccountsIQ is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Accounting, Financial Management, Cloud Accounting, and ERP.
 
 
-  AccountsIQ''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  AccountsIQ''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
-- name: Accountsiq Plans Pricing
+- name: AccountsIQ Plans Pricing
   plan_count: 4
   slug: accountsiq-plans-pricing
-- name: Accountsiq Price Estimates
+- name: AccountsIQ Price Estimates
   plan_count: 0
   slug: accountsiq-price-estimates
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Accountsiq Rate Limits
+  name: AccountsIQ Rate Limits
   slug: accountsiq-rate-limits
 score:
   band: strong
-  composite: 55.8
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 54.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.61
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -226,12 +261,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
-    contract_quality: 30.5
+    contract_quality: 36.3
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -240,7 +275,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 55.8
+  previous_composite: 55.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -250,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -261,15 +296,15 @@ score:
 screenshot: https://apis.io/screenshots/accountsiq/accountsiq-2026-10-11T092528.png
 security:
 - kind: authentication
-  name: Accountsiq Authentication
+  name: AccountsIQ Authentication
   slug: accountsiq-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Accountsiq Domain Security
+  name: AccountsIQ Domain Security
   slug: accountsiq-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Accountsiq Trust Center
+  name: AccountsIQ Trust Center
   slug: accountsiq-trust-center
   summary_line: ISO 27001, GDPR
 skill_count: 4

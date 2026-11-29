@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for creating contracts, sending them to signers over WhatsApp/SMS/email, running biometric identity verification, generating documents from templates, sending and verifying OTPs, and register
@@ -159,6 +163,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/keynua/terms/keynua-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/keynua-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/keynua/privacy/keynua-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/keynua-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/keynua/eligibility/keynua-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/keynua-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/keynua/data-license/keynua-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/keynua-data-license.yml
 created: '2026-07-17'
 description: Keynua is a Latin American digital identity and electronic signature platform that lets businesses design signing flows combining video, drawn, OTP, and digital signatures with biometric identity verification — liveness detection, facial matching, 3D and selfie identification, and geopositioning. Its REST API covers contracts, document templates, identity verification, OTP, and Deceval promissory notes, delivering requests to signers over WhatsApp, SMS, or email and emitting webhooks for asynchronous processing events. It supports 20+ Latin American identity documents across 20 countries and serves financial services, real estate, human resources, commercial contracts, and sports betting.
 finops:
@@ -181,17 +205,28 @@ overview: 'Keynua is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Keynua catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Keynua''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, authentication, sandbox, and 17 more developer resources.'
+  Keynua''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, authentication, sandbox, and 21 more developer resources.'
 plans:
 - name: Keynua Plans Pricing
   plan_count: 7
   slug: keynua-plans-pricing
-random_paper: 5
+random_paper: 3
 score:
   band: developing
-  composite: 49.3
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.7
+      facet: regulatory
+      mean: 17.9
+      score: 13.2
+      weight: 0.15
+    base: 48.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.73
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 23
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -199,18 +234,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 49.3
+  previous_composite: 47.7
   provenance:
     mcp: derived
     skills: derived
@@ -219,9 +254,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

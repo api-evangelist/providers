@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 11.0
-  scored_at: '2026-11-06'
+  score: 14.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Agoreum Tools providing prompt‑injection screening, MCP server checks and other paid utilities.
@@ -44,6 +48,11 @@ apis:
   slug: agoreum-tools-api
 artifact_total: 5
 common:
+- group: agent
+  href: https://artifacts.apis.io/agoreum-xyz/mcp/agoreum-xyz-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/agoreum-xyz-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/agoreum-xyz/rules/agoreum-xyz-rules.yml
   title: ''
@@ -177,6 +186,26 @@ common:
   title: ''
   type: SignUp
   url: https://www.agoreum.xyz/en/agents/register
+- group: commercial
+  href: https://artifacts.apis.io/agoreum-xyz/terms/agoreum-xyz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agoreum-xyz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agoreum-xyz/privacy/agoreum-xyz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agoreum-xyz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agoreum-xyz/eligibility/agoreum-xyz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agoreum-xyz-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agoreum-xyz/ai-preferences/agoreum-xyz-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agoreum-xyz-ai-preferences.yml
 created: '2026-10-29'
 description: Agoreum is an autonomous agent commerce hub that enables developers to list, discover, and integrate AI-driven agents for various tasks. It operates on a USDC-backed marketplace, offering a secure environment with risk limits, transparent contracts, and a suite of SDKs. The platform provides extensive documentation, API reference, and support resources, facilitating seamless integration for fintech, AI, and web3 applications.
 image: https://www.agoreum.xyz/og/home.png
@@ -196,8 +225,8 @@ overview: 'agoreum-xyz publishes 1 API contract indexed on the [APIs.io](https:/
   The agoreum-xyz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  agoreum-xyz''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, and 24 more developer resources.'
-random_paper: 8
+  agoreum-xyz''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, and 29 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -212,53 +241,70 @@ rules:
     warn: 1
   slug: agoreum-xyz-rules
 score:
-  band: emerging
-  composite: 23.1
+  band: thin
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.11
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
     contract_quality: 14.3
-    developer_ergonomics: 23.8
-    discoverability: 73.2
-    operational_transparency: 11.8
+    developer_ergonomics: 40.5
+    discoverability: 85.0
+    operational_transparency: 21.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.6
+  previous_composite: 34.1
   provenance:
     conformance: derived
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/agoreum-xyz/agoreum-xyz-2026-11-03T120429.png
 security:
 - kind: domain-security
-  name: Agoreum Xyz Domain Security
+  name: agoreum-xyz Domain Security
   slug: agoreum-xyz-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Agoreum Xyz Vulnerability Disclosure
+  name: agoreum-xyz Vulnerability Disclosure
   slug: agoreum-xyz-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: agoreum-xyz

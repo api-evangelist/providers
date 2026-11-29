@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,16 +36,17 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 2.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Serverless HTTP endpoints that render SVG cards (GitHub stats, top languages, repository pin, gist and WakaTime cards) from GitHub data, called with GET query parameters and embedded as images in Mark
   name: GitHub ReadMe Stats
   slug: github-readme-stats
-artifact_total: 3
+artifact_total: 4
 common:
 - group: commercial
   title: ''
@@ -52,14 +56,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.urlencoder.org/privacy/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://dev.urlencoder.org/
+- group: auth
+  href: https://artifacts.apis.io/github-readme-stats/security/github-readme-stats-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/github-readme-stats-domain-security.yml
+- group: auth
+  href: https://artifacts.apis.io/github-readme-stats/security/github-readme-stats-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/github-readme-stats-vulnerability-disclosure.yml
 - group: docs
   title: ''
   type: Documentation
-  url: https://dev.urlencoder.org/
+  url: https://github.com/anuraghazra/github-readme-stats#readme
 - group: company
   title: ''
   type: Website
-  url: https://www.urlencoder.org/
+  url: https://github.com/anuraghazra/github-readme-stats
+- group: auth
+  title: ''
+  type: SecurityPolicy
+  url: https://github.com/anuraghazra/github-readme-stats/blob/master/SECURITY.md
+- group: commercial
+  title: ''
+  type: License
+  url: https://github.com/anuraghazra/github-readme-stats/blob/master/LICENSE
 - group: design
   href: https://artifacts.apis.io/github-readme-stats/conventions/github-readme-stats-conventions.yml
   title: ''
@@ -75,11 +101,6 @@ common:
   title: ''
   type: Vendors
   url: vendors/github-readme-stats-vendors.yml
-- group: auth
-  href: https://artifacts.apis.io/github-readme-stats/security/github-readme-stats-domain-security.yml
-  title: ''
-  type: DomainSecurity
-  url: security/github-readme-stats-domain-security.yml
 - group: other
   title: ''
   type: PublicAPIsListing
@@ -93,7 +114,7 @@ common:
   type: Support
   url: https://github.com/anuraghazra/github-readme-stats/issues
 coverage:
-  checked: '2026-11-05'
+  checked: '2026-11-12'
   detail: The five SVG-card GET endpoints (/api, /api/pin, /api/top-langs, /api/gist, /api/wakatime) are documented only as README prose on github.com, with no OpenAPI anywhere, and the public instance github-readme-stats.vercel.app answered 503 to every probe.
   evidence:
   - status: 200
@@ -102,6 +123,8 @@ coverage:
     url: https://github-readme-stats.vercel.app/api?username=anuraghazra
   - status: 503
     url: https://github-readme-stats.vercel.app/openapi.json
+  - status: 404
+    url: https://registry.npmjs.org/github-readme-stats
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-05-28'
@@ -115,46 +138,52 @@ network: true
 overview: 'GitHub ReadMe Stats is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Badges, Developer Tools, GitHub, Open Source, and Open Source Projects.
 
 
-  GitHub ReadMe Stats'' developer surface includes documentation, support, and 9 more developer resources.'
-random_paper: 18
+  GitHub ReadMe Stats'' developer surface includes documentation, support, and 13 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Github Readme Stats Rate Limits
+  name: GitHub ReadMe Stats Rate Limits
   slug: github-readme-stats-rate-limits
 score:
   band: emerging
-  composite: 16.5
+  composite: 20.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 19.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.39
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 26.2
-    discoverability: 66.1
-    operational_transparency: 5.3
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
-  previous_composite: 3.6
+    developer_ergonomics: 35.7
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 20.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -162,9 +191,13 @@ score:
 screenshot: https://apis.io/screenshots/github-readme-stats/github-readme-stats-2026-06-20T181844.png
 security:
 - kind: domain-security
-  name: Github Readme Stats Domain Security
+  name: GitHub ReadMe Stats Domain Security
   slug: github-readme-stats-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: GitHub ReadMe Stats Vulnerability Disclosure
+  slug: github-readme-stats-vulnerability-disclosure
+  summary_line: contact published
 slug: github-readme-stats
 tags:
 - Badges
@@ -175,5 +208,5 @@ tags:
 - Profile README
 - Public APIs
 - SVG
-website: https://www.urlencoder.org/
+website: https://dev.urlencoder.org/
 ---

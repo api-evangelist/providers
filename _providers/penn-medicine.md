@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -77,6 +81,7 @@ apis:
   slug: penn-medicine-provider-directory-api
 - baseURL: https://ssproxy.pennhealth.com/PRD-FHIR/api/FHIR/R4
   baseurl_source: declared
+  conformant_ops: 0
   description: SMART on FHIR launch and discovery endpoints.
   name: Penn Medicine SMART API
   slug: penn-medicine-smart-api
@@ -213,6 +218,21 @@ common:
   title: ''
   type: FinOps
   url: finops/penn-medicine-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/penn-medicine/terms/penn-medicine-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/penn-medicine-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/penn-medicine/eligibility/penn-medicine-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/penn-medicine-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/penn-medicine/data-license/penn-medicine-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/penn-medicine-data-license.yml
 created: '2026-05-23'
 description: Penn Medicine is the University of Pennsylvania Health System (UPHS) plus the Perelman School of Medicine. It is an $11.9 billion enterprise powered by nearly 49,000 faculty and staff, operating six hospitals (Hospital of the University of Pennsylvania, Penn Presbyterian Medical Center, Chester County Hospital, Lancaster General Health, Princeton Health, and Pennsylvania Hospital — the first hospital in the United States, chartered in 1751) plus Penn Medicine at Home, Good Shepherd Penn Partners Rehabilitation, Lancaster Behavioral Health Hospital, and Princeton House Behavioral Health. The Perelman School of Medicine was awarded $580 million in NIH funding in fiscal year 2023. From an API perspective, Penn Medicine runs a production Epic-backed HL7 FHIR R4 endpoint at `https://ssproxy.pennhealth.com/PRD-FHIR/api/FHIR/R4` (Epic Organization ID 346, implementation description "University of Pennsylvania Health Systems FHIR Server"). The CapabilityStatement instantiates `us-core-server|6.1.0`
   and the HL7 Bulk Data Access IG, exposes 59 FHIR resource types covering Patient Access (clinical + claims) and Provider Directory per CMS-9115-F, and protects them with OAuth 2.0 / SMART-on-FHIR. Penn Medicine also operates the MyPennMedicine MyChart patient portal and the PhysicianLink referring-provider portal, and publishes open-source informatics work through several Perelman School of Medicine GitHub orgs (Penn-Medicine-CHCI, pennsignals, PMACS, pennbiobank).
@@ -294,18 +314,18 @@ modified: '2026-05-23'
 name: Penn Medicine
 nav: Providers
 network: true
-overview: 'Penn Medicine publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Data API, Patient Access API, Provider Directory API, and 4 more. Tagged areas include Healthcare, Hospitals, Academic Medical Center, FHIR, and SMART on FHIR.
+overview: 'Penn Medicine publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Bulk Data API, Patient Access API, Provider Directory API, and 4 more. Tagged areas include Healthcare, Hospitals, Academic Medical Center, FHIR, and SMART on FHIR.
 
 
   The Penn Medicine catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Penn Medicine''s developer surface includes authentication, developer portal, engineering blog, support, and 22 more developer resources.'
+  Penn Medicine''s developer surface includes authentication, developer portal, engineering blog, support, and 25 more developer resources.'
 plans:
 - name: Penn Medicine Plans Pricing
   plan_count: 3
   slug: penn-medicine-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Penn Medicine Rate Limits
@@ -341,23 +361,34 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 47.1
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.69
+      facet: regulatory
+      mean: 12.1
+      score: 36.7
+      weight: 0.15
+    base: 46.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.04
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.7
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 38.3
     contract_governance: 27.3
-    contract_quality: 62.0
+    contract_quality: 69.6
     developer_ergonomics: 44.0
-    discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 38.4
+    discoverability: 64.3
+    operational_transparency: 21.4
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     contracts:
@@ -371,9 +402,9 @@ score:
     regime: Health
     regime_id: health
     score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

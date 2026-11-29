@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,11 +8,12 @@ access_model:
   source:
   - finops
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,63 +22,37 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 13
+- acting_count: 42
   human_in_the_loop: 0
   name: Microsoft Bookings Agentic Access
-  operation_count: 23
+  operation_count: 76
   slug: microsoft-bookings-agentic-access
-  summary_line: 23 operations · 13 acting
-api_count: 1
+  summary_line: 76 operations · 42 acting
+api_count: 2
 apis:
-- baseURL: https://graph.microsoft.com/
-  baseurl_source: declared
-  description: The Appointments API from Microsoft Bookings — 3 operation(s) for appointments.
-  name: Microsoft Bookings Appointments API
-  slug: microsoft-bookings-appointments-api
-- baseURL: https://graph.microsoft.com/
-  baseurl_source: declared
-  description: The BookingBusinesses API from Microsoft Bookings — 4 operation(s) for bookingbusinesses.
-  name: Microsoft Bookings BookingBusinesses API
-  slug: microsoft-bookings-bookingbusinesses-api
-- baseURL: https://graph.microsoft.com/
-  baseurl_source: declared
-  description: The Currencies API from Microsoft Bookings — 1 operation(s) for currencies.
-  name: Microsoft Bookings Currencies API
-  slug: microsoft-bookings-currencies-api
-- baseURL: https://graph.microsoft.com/
-  baseurl_source: declared
-  description: The Customers API from Microsoft Bookings — 1 operation(s) for customers.
-  name: Microsoft Bookings Customers API
-  slug: microsoft-bookings-customers-api
-- baseURL: https://graph.microsoft.com/
-  baseurl_source: declared
-  description: The CustomQuestions API from Microsoft Bookings — 1 operation(s) for customquestions.
-  name: Microsoft Bookings CustomQuestions API
-  slug: microsoft-bookings-customquestions-api
-- baseURL: https://graph.microsoft.com/
-  baseurl_source: declared
-  description: The Services API from Microsoft Bookings — 2 operation(s) for services.
-  name: Microsoft Bookings Services API
-  slug: microsoft-bookings-services-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The solutions.bookingBusiness API from Microsoft Bookings — 26 operation(s) for solutions.bookingbusiness.
@@ -88,12 +63,7 @@ apis:
   description: The solutions.bookingCurrency API from Microsoft Bookings — 3 operation(s) for solutions.bookingcurrency.
   name: Microsoft Bookings Solutions.booking Currency API
   slug: microsoft-bookings-solutions-bookingcurrency-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Staff Members API from Microsoft Bookings — 1 operation(s) for staff members.
-  name: Microsoft Bookings Staff Members API
-  slug: microsoft-bookings-staff-members-api
-artifact_total: 36
+artifact_total: 30
 collections:
 - collection_type: open
   name: Microsoft Bookings API (Microsoft Graph) Appointments API
@@ -120,6 +90,16 @@ collections:
   name: Microsoft Bookings API (Microsoft Graph)
   slug: open-microsoft-bookings
 common:
+- group: operate
+  href: https://artifacts.apis.io/microsoft-bookings/rate-limits/microsoft-bookings-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/microsoft-bookings-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-bookings/overlays/microsoft-bookings-solutions-bookingbusiness-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-bookings-solutions-bookingbusiness-api-certification-overlay.yaml
 - group: agent
   href: https://artifacts.apis.io/microsoft-bookings/skills/_index.yml
   title: ''
@@ -231,15 +211,23 @@ common:
 - group: company
   title: ''
   type: Blog
-  url: https://techcommunity.microsoft.com/category/azure/blog/analyticsonazure
+  url: https://devblogs.microsoft.com/microsoft365dev/
 - group: start
   title: ''
   type: GettingStarted
-  url: https://learn.microsoft.com/en-us/adaptive-cards/sdk/rendering-cards/android/getting-started
+  url: https://learn.microsoft.com/en-us/graph/api/resources/booking-api-overview
 - group: docs
   title: ''
   type: Documentation
-  url: https://developer.microsoft.com/
+  url: https://learn.microsoft.com/en-us/microsoft-365/bookings/bookings-overview
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://learn.microsoft.com/en-us/graph/api/resources/bookingbusiness
+- group: start
+  title: ''
+  type: Console
+  url: https://developer.microsoft.com/en-us/graph/graph-explorer
 - group: auth
   href: https://artifacts.apis.io/microsoft-bookings/security/microsoft-bookings-trust-center.yml
   title: ''
@@ -298,8 +286,38 @@ common:
   title: ''
   type: Support
   url: https://support.microsoft.com/
+- group: operate
+  href: https://artifacts.apis.io/microsoft-bookings/deprecation/microsoft-bookings-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-bookings-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-bookings/terms/microsoft-bookings-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-bookings-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-bookings/compliance/microsoft-bookings-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-bookings-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-bookings/eligibility/microsoft-bookings-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-bookings-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-bookings/ai-preferences/microsoft-bookings-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-bookings-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-bookings/data-license/microsoft-bookings-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-bookings-data-license.yml
 created: '2026-03-13'
-description: Microsoft Bookings provides scheduling and appointment management APIs through Microsoft Graph for businesses, services, staff, and customers.
+description: Microsoft Bookings provides scheduling and appointment management APIs through Microsoft Graph for businesses, services, staff, and customers. The Bookings API lives under /solutions/bookingBusinesses on graph.microsoft.com, requires a Microsoft 365 Business Premium subscription, and lets apps create booking businesses, publish scheduling pages, and manage appointments, customers, services, staff members and custom questions.
 finops:
 - has_sources: false
   method: generated
@@ -322,6 +340,9 @@ json_schemas:
 - name: microsoft.graph.bookingBusiness
   property_count: 23
   slug: microsoft-bookings-microsoft-graph-booking-business
+- name: microsoft.graph.bookingCurrency
+  property_count: 3
+  slug: microsoft-bookings-microsoft-graph-booking-currency
 - name: microsoft.graph.bookingCustomQuestion
   property_count: 7
   slug: microsoft-bookings-microsoft-graph-booking-custom-question
@@ -340,58 +361,75 @@ jsonld:
   property_count: 248
   slug: microsoft-bookings-context
 layout: provider
-modified: '2026-05-19'
+modified: '2026-11-12'
 name: Microsoft Bookings
 nav: Providers
 network: true
-overview: 'Microsoft Bookings publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, BookingBusinesses API, Currencies API, and 6 more. Tagged areas include Booking, Scheduling, Appointments, and Microsoft Graph.
+overview: 'Microsoft Bookings publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Solutions.booking Business API and Solutions.booking Currency API. Tagged areas include Booking, Scheduling, Appointments, Microsoft Graph, and Calendar.
 
 
   The Microsoft Bookings catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Bookings'' developer surface includes changelog, engineering blog, getting-started guide, documentation, authentication, support, and 33 more developer resources.'
+  Microsoft Bookings'' developer surface includes changelog, engineering blog, getting-started guide, documentation, API reference, developer console, authentication, and 42 more developer resources.'
 plans:
 - name: Microsoft Bookings Plans Pricing
   plan_count: 0
   slug: microsoft-bookings-plans-pricing
 random_paper: 15
 rate_limits:
-- limit_count: 0
+- limit_count: 1
   name: Microsoft Bookings Rate Limits
   slug: microsoft-bookings-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 91
+  effective_rule_count: 80
   extends:
   - spectral:oas
   name: Microsoft Bookings API Rules
-  rule_count: 50
+  rule_count: 39
   severity_counts:
-    error: 42
+    error: 33
     hint: 0
-    info: 4
+    info: 2
     warn: 4
   slug: microsoft-bookings-rules
 score:
-  band: developing
-  composite: 50.6
+  band: strong
+  composite: 61.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.86
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 52.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 62.3
+    artifact_dirs: 40
+    catalog_earned: 70.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 16.0
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 58.6
-    developer_ergonomics: 58.9
-    discoverability: 50.0
-    operational_transparency: 52.6
-  previous_composite: 34.6
+    contract_quality: 64.3
+    developer_ergonomics: 73.2
+    discoverability: 85.7
+    operational_transparency: 66.7
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -399,7 +437,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 10
+      total: 22
     mcp: derived
     skills: derived
   regulatory:
@@ -408,9 +446,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -442,5 +480,7 @@ tags:
 - Scheduling
 - Appointments
 - Microsoft Graph
+- Calendar
+- Microsoft 365
 website: https://www.microsoft.com/
 ---

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.8
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -414,6 +418,11 @@ common:
   title: ''
   type: Overlay
   url: overlays/fabric-origin-videos-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/fabric-origin/privacy/fabric-origin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fabric-origin-privacy-policy.yml
 created: '2025-03-01'
 description: 'Fabric Origin is the entertainment metadata and market-intelligence arm of Fabric, the media software company formed from Xytech and IVA. Origin spans three products: Nexus, a family of 14 REST APIs serving movie, television, game and celebrity metadata plus images, trailers, TV listings, showtimes and licensed third-party ratings from Metacritic, Rotten Tomatoes, Common Sense Media and Katch; Studio, a JSON:API 1.1 metadata management platform with an SNS event surface; and Insights, streaming market intelligence across 1,000+ platforms and 249 countries. Fabric publishes machine-readable OpenAPI 3.1.1 for the whole Nexus surface, an llms.txt index at the company root, and two OAuth-governed hosted MCP servers — Origin Studio and Origin Insights — making it one of the more deliberately agent-ready entertainment-data providers in the catalog.'
 finops:
@@ -434,18 +443,18 @@ modified: '2026-09-07'
 name: Fabric Origin
 nav: Providers
 network: true
-overview: 'Fabric Origin publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Entertainment API, Celebrity API, Video API, and 17 more. Tagged areas include Entertainment, Metadata, Movies, Television, and Games.
+overview: 'Fabric Origin publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Entertainment API, Celebrity API, Video API, and 17 more. Tagged areas include Entertainment, Metadata, Movies, Television, and Games.
 
 
   The Fabric Origin catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fabric Origin''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 46 more developer resources.'
+  Fabric Origin''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 47 more developer resources.'
 plans:
 - name: Fabric Origin Plans Pricing
   plan_count: 1
   slug: fabric-origin-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Fabric Origin Rate Limits
@@ -470,9 +479,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 61.7
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.07
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -480,18 +506,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 49.7
+    contract_quality: 51.5
     developer_ergonomics: 66.1
     discoverability: 80.0
-    operational_transparency: 71.1
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.7
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -507,9 +533,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

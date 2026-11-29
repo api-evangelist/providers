@@ -24,7 +24,7 @@ name: ARMO BioSciences *
 nav: Providers
 network: true
 overview: ARMO BioSciences * is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Life Sciences, Biotechnology, Immuno-Oncology, and Pharmaceuticals.
-random_paper: 3
+random_paper: 23
 slug: armo-biosciences
 tags:
 - Company

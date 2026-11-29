@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
-  name: Safeline Agentic Access
+  name: SafeLine Agentic Access
   operation_count: 30
   slug: safeline-agentic-access
   summary_line: 30 operations · 18 acting · 1 human-in-the-loop
@@ -232,18 +236,18 @@ created: '2026-03-27'
 description: SafeLine is an open-source self-hosted Web Application Firewall (WAF) and reverse proxy developed by Chaitin Technology that protects web applications and APIs from attacks including SQL injection, XSS, code injection, OS command injection, SSRF, path traversal, and RCE. With over 180,000 installations protecting more than 1 million websites, SafeLine handles over 30 billion HTTP requests daily. It provides rate limiting, anti-bot defenses, dynamic code protection, and integrates with API gateways including Apache APISIX and Kong. SafeLine exposes a management API on port 9443 and supports MCP server implementations for AI-assisted management.
 examples:
 - key_count: 2
-  name: Safeline Create Acl Rule Example
+  name: SafeLine Create Acl Rule Example
   slug: safeline-create-acl-rule-example
 - key_count: 2
-  name: Safeline Get Acl Execution Logs Example
+  name: SafeLine Get Acl Execution Logs Example
   slug: safeline-get-acl-execution-logs-example
 - key_count: 2
-  name: Safeline List Websites Example
+  name: SafeLine List Websites Example
   slug: safeline-list-websites-example
 finops:
 - has_sources: false
   method: generated
-  name: Safeline Finops
+  name: SafeLine Finops
   primary_unit: request
   service_category: API
   slug: safeline-finops
@@ -257,10 +261,10 @@ json_schemas:
   property_count: 9
   slug: safeline-website
 json_structures:
-- name: Safeline Acl Rule Structure
+- name: SafeLine Acl Rule Structure
   property_count: 0
   slug: safeline-acl-rule-structure
-- name: Safeline Website Structure
+- name: SafeLine Website Structure
   property_count: 0
   slug: safeline-website-structure
 jsonld:
@@ -273,7 +277,7 @@ modified: '2026-05-19'
 name: SafeLine
 nav: Providers
 network: true
-overview: 'SafeLine publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including ACL Rules API, Authentication API, Reports API, and 6 more. Tagged areas include Proxy, WAF, Security, Open Source, and Reverse Proxy.
+overview: 'SafeLine publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including ACL Rules API, Authentication API, Reports API, and 6 more. Tagged areas include Proxy, WAF, Security, Open Source, and Reverse Proxy.
 
 
   The SafeLine catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -281,13 +285,13 @@ overview: 'SafeLine publishes 9 API contracts indexed on the [APIs.io](https://a
 
   SafeLine''s developer surface includes authentication, documentation, and 20 more developer resources.'
 plans:
-- name: Safeline Plans Pricing
+- name: SafeLine Plans Pricing
   plan_count: 3
   slug: safeline-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Safeline Rate Limits
+  name: SafeLine Rate Limits
   slug: safeline-rate-limits
 rules:
 - authorship: generated
@@ -315,7 +319,29 @@ rules:
   slug: safeline-rules
 score:
   band: thin
-  composite: 31.0
+  composite: 31.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: -0.87
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.48
   coverage:
     artifact_dirs: 18
     catalog_earned: 55.0
@@ -325,16 +351,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 55.7
+    contract_quality: 63.0
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 31.0
+  previous_composite: 31.5
   provenance:
     agentic_access: derived
     contracts:
@@ -347,9 +373,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -357,11 +383,11 @@ score:
 screenshot: https://apis.io/screenshots/safeline/safeline-2026-06-20T193323.png
 security:
 - kind: authentication
-  name: Safeline Authentication
+  name: SafeLine Authentication
   slug: safeline-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Safeline Domain Security
+  name: SafeLine Domain Security
   slug: safeline-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: safeline

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
-  name: Wefitter Agentic Access
+  name: WeFitter Agentic Access
   operation_count: 77
   slug: wefitter-agentic-access
   summary_line: 77 operations · 34 acting
@@ -273,6 +277,11 @@ common:
   title: ''
   type: Website
   url: https://wefitter.com
+- group: other
+  href: https://artifacts.apis.io/wefitter/privacy/wefitter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wefitter-privacy-policy.yml
 created: '2026-07-17'
 description: WeFitter is a health and fitness data platform ("one API to access wearable data, gamification and AI") operated by Thunderbyte.AI in Groningen, Netherlands. Its REST API aggregates health and activity data from 300+ wearables and fitness apps — Fitbit, Garmin, Google Fit, Apple Health, Withings, Polar, Oura, Whoop, Samsung Health, Huawei and more — into a single unified, deduplicated data model, and layers gamification (challenges, leaderboards, teams, points) and AI insights (biological age, recommendations) on top. Organizations use it to build corporate wellbeing, digital fitness, e-health and insurance solutions. WeFitter also ships mobile SDK bridges for Apple Health, Samsung Health and Android Health Connect.
 image: https://www.wefitter.com/static/frontend/img/website/wefitter.png
@@ -281,14 +290,14 @@ modified: '2026-07-21'
 name: WeFitter
 nav: Providers
 network: true
-overview: 'WeFitter publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including App API, Challenge API, Connection API, and 6 more. Tagged areas include Company, Health, Fitness, Wearables, and Health Data.
+overview: 'WeFitter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including App API, Challenge API, Connection API, and 6 more. Tagged areas include Company, Health, Fitness, Wearables, and Health Data.
 
 
   The WeFitter catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  WeFitter''s developer surface includes documentation, getting-started guide, API reference, support, engineering blog, changelog, signup flow, and 25 more developer resources.'
-random_paper: 10
+  WeFitter''s developer surface includes documentation, getting-started guide, API reference, support, engineering blog, changelog, signup flow, and 26 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -304,22 +313,39 @@ rules:
   slug: wefitter-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.91
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 58.8
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   previous_composite: 46.9
   provenance:
     agentic_access: derived
@@ -340,9 +366,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -350,11 +376,11 @@ score:
 screenshot: https://apis.io/screenshots/wefitter/wefitter-2026-08-17T082909.png
 security:
 - kind: authentication
-  name: Wefitter Authentication
+  name: WeFitter Authentication
   slug: wefitter-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Wefitter Domain Security
+  name: WeFitter Domain Security
   slug: wefitter-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

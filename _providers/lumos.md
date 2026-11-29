@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.3
-  scored_at: '2026-11-06'
+  score: 59.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 33
+- acting_count: 44
   human_in_the_loop: 0
   name: Lumos Agentic Access
-  operation_count: 67
+  operation_count: 89
   slug: lumos-agentic-access
-  summary_line: 67 operations · 33 acting
+  summary_line: 89 operations · 44 acting
 api_count: 2
 apis:
 - description: The Lumos Connector SDK allows developers to build custom connectors that integrate third-party applications with the Lumos platform, enabling automated provisioning, deprovisioning, and access manage
@@ -85,6 +89,7 @@ apis:
   slug: lumos-lifecycle-management-api
 - baseURL: https://api.lumos.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Meta API from Lumos — 2 operation(s) for meta.
   name: Lumos Meta API
   slug: lumos-meta-api
@@ -339,6 +344,16 @@ common:
   title: ''
   type: FinOps
   url: finops/lumos-finops.yml
+- group: other
+  href: https://artifacts.apis.io/lumos/privacy/lumos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lumos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lumos/compliance/lumos-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lumos-compliance.yml
 created: '2026-03-16'
 description: Lumos is the first Autonomous Identity Platform that helps organizations discover and manage access to all apps with enhanced security, increased productivity, and reduced cost. Lumos automates access requests, enforces least privilege, speeds up user access reviews, and eliminates extra SaaS app spending through 80+ connectors and an API.
 finops:
@@ -359,18 +374,18 @@ modified: '2026-08-29'
 name: Lumos
 nav: Providers
 network: true
-overview: 'Lumos publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Tasks API, Access Reviews API, Core API, and 7 more. Tagged areas include Identity and Access Management, Access Reviews, Deprovisioning, Identity Governance, and Identity Platform.
+overview: 'Lumos publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Tasks API, Access Reviews API, Core API, and 7 more. Tagged areas include Identity and Access Management, Access Reviews, Deprovisioning, Identity Governance, and Identity Platform.
 
 
   The Lumos catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lumos'' developer surface includes authentication, documentation, support, getting-started guide, engineering blog, signup flow, CLI, and 35 more developer resources.'
+  Lumos'' developer surface includes authentication, documentation, support, getting-started guide, engineering blog, signup flow, CLI, and 37 more developer resources.'
 plans:
 - name: Lumos Plans Pricing
   plan_count: 0
   slug: lumos-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Lumos Rate Limits
@@ -395,23 +410,40 @@ scopes:
   summary_line: 14 scopes · authorization_code
 score:
   band: strong
-  composite: 62.9
+  composite: 63.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 59.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.46
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.8
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 66.0
+    contract_quality: 68.1
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 63.2
-  previous_composite: 56.1
+    operational_transparency: 59.5
+  previous_composite: 63.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -427,10 +459,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

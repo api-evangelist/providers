@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Confido Legal GraphQL API is the unified developer interface for the Confido payments platform. Partners and law-firm developers use it to tokenize payment methods, accept ACH and card payments wi
@@ -290,16 +294,27 @@ plans:
 - name: Confido Legal Price Estimates
   plan_count: 0
   slug: confido-legal-price-estimates
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Confido Legal Rate Limits
   slug: confido-legal-rate-limits
 score:
   band: developing
-  composite: 53.1
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.65
+      facet: regulatory
+      mean: 19.5
+      score: 15.2
+      weight: 0.15
+    base: 49.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.24
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 31
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -307,13 +322,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 51.0
     developer_ergonomics: 66.0
     discoverability: 75.0
-    operational_transparency: 63.2
-  previous_composite: 53.1
+    operational_transparency: 64.3
+  previous_composite: 49.2
   provenance:
     conformance: derived
     mcp: first-party
@@ -323,9 +338,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -362,7 +377,7 @@ tags:
 - GraphQL
 - IOLTA
 - Law
-- LawTech
+- Law Tech
 - Legal
 - Legal Tech
 - Payments

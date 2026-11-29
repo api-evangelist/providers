@@ -17,7 +17,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Proof signing API that provides cryptographic receipts for agent calls. Offers a free tier with 500 proofs/month.
@@ -164,6 +168,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://arkforge.tech/en/privacy.html
+- group: commercial
+  href: https://artifacts.apis.io/arkforge-tech/terms/arkforge-tech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arkforge-tech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arkforge-tech/privacy/arkforge-tech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arkforge-tech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arkforge-tech/eligibility/arkforge-tech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arkforge-tech-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/arkforge-tech/data-license/arkforge-tech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arkforge-tech-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: Provider documentation describes API endpoints but no machine-readable OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec is available.
@@ -187,35 +211,52 @@ network: true
 overview: 'ArkForge is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Trust, Verification, Infrastructure, and Security.
 
 
-  ArkForge''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 18 more developer resources.'
+  ArkForge''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 22 more developer resources.'
 plans:
-- name: Arkforge Tech Plans Pricing
+- name: ArkForge Plans Pricing
   plan_count: 3
   slug: arkforge-tech-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Arkforge Tech Rate Limits
+  name: ArkForge Rate Limits
   slug: arkforge-tech-rate-limits
 score:
-  band: thin
-  composite: 30.6
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 39.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.64
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 70.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 36.9
-    discoverability: 65.0
-    operational_transparency: 47.4
-  previous_composite: 40.3
+    developer_ergonomics: 54.8
+    discoverability: 75.0
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.6
   provenance:
     conformance: unknown
     mcp: first-party
@@ -224,21 +265,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Arkforge Tech Authentication
+  name: ArkForge Authentication
   slug: arkforge-tech-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Arkforge Tech Domain Security
+  name: ArkForge Domain Security
   slug: arkforge-tech-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: arkforge-tech

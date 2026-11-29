@@ -27,31 +27,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: documented
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.7
-  scored_at: '2026-11-06'
+  score: 69.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 68
-  human_in_the_loop: 2
-  name: Astranexo Com Agentic Access
-  operation_count: 188
+- acting_count: 33
+  human_in_the_loop: 1
+  name: Astranexo Agentic Access
+  operation_count: 94
   slug: astranexo-com-agentic-access
-  summary_line: 188 operations · 68 acting · 2 human-in-the-loop
+  summary_line: 94 operations · 33 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://aster.astranexo.com/api/v1
@@ -61,6 +65,7 @@ apis:
   slug: astranexo-com-archivo-api
 - baseURL: https://aster.astranexo.com/api/v1
   baseurl_source: declared
+  conformant_ops: 11
   description: Catálogos públicos de Hacienda (CABYS, partidas arancelarias, ubicaciones y tablas de códigos FE 4.4).
   name: Astranexo Catálogos API
   slug: astranexo-com-cat-logos-api
@@ -71,6 +76,7 @@ apis:
   slug: astranexo-com-claves-api-api
 - baseURL: https://aster.astranexo.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Cuenta, plan, consumo del período y lista pública de precios.
   name: Astranexo Cuenta y uso API
   slug: astranexo-com-cuenta-y-uso-api
@@ -81,6 +87,7 @@ apis:
   slug: astranexo-com-documentos-api
 - baseURL: https://aster.astranexo.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Salud del servicio.
   name: Astranexo Estado API
   slug: astranexo-com-estado-api
@@ -114,7 +121,7 @@ apis:
   description: Notificaciones firmadas de cambios de estado de los documentos.
   name: Astranexo Webhooks API
   slug: astranexo-com-webhooks-api
-artifact_total: 29
+artifact_total: 56
 asyncapis:
 - description: ''
   name: Astranexo Com Webhooks
@@ -246,13 +253,44 @@ common:
   title: ''
   type: Support
   url: https://astranexo.com/en#contacto
+- group: other
+  href: https://artifacts.apis.io/astranexo-com/privacy/astranexo-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/astranexo-com-privacy-policy.yml
 created: '2026-11-01'
 description: Astranexo is a business software provider offering solutions such as Astra, MiClub, AstraChat, WaBot, and Aster. Their platform delivers invoicing, inventory, client management, and work order tools, focusing on clear interfaces and people‑centric design. The company emphasizes customizable development and integrates chat and WhatsApp bot functionalities.
+finops:
+- has_sources: true
+  method: derived
+  name: Astranexo Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: astranexo-com-finops
+  template: false
 image: https://astranexo.com/images/astranexo-logo.svg
 json_schemas:
+- name: Account
+  property_count: 6
+  slug: astranexo-com-account
+- name: AddressSearchResult
+  property_count: 8
+  slug: astranexo-com-address-search-result
 - name: ApiKeyInput
   property_count: 5
   slug: astranexo-com-api-key-input
+- name: ArchiveExportRequest
+  property_count: 3
+  slug: astranexo-com-archive-export-request
+- name: ArchiveExport
+  property_count: 11
+  slug: astranexo-com-archive-export
+- name: CabysCodeDetail
+  property_count: 9
+  slug: astranexo-com-cabys-code-detail
+- name: CabysCode
+  property_count: 11
+  slug: astranexo-com-cabys-code
 - name: CertificateVerification
   property_count: 3
   slug: astranexo-com-certificate-verification
@@ -262,12 +300,72 @@ json_schemas:
 - name: ElectronicDocumentRequest
   property_count: 12
   slug: astranexo-com-electronic-document-request
+- name: Envelope
+  property_count: 5
+  slug: astranexo-com-envelope
+- name: ExchangeRateEntity
+  property_count: 5
+  slug: astranexo-com-exchange-rate-entity
+- name: ExchangeRatePair
+  property_count: 11
+  slug: astranexo-com-exchange-rate-pair
+- name: ExchangeRate
+  property_count: 6
+  slug: astranexo-com-exchange-rate
 - name: ExonetAuthorization
   property_count: 14
   slug: astranexo-com-exonet-authorization
+- name: ImportResult
+  property_count: 3
+  slug: astranexo-com-import-result
+- name: PaginationMeta
+  property_count: 4
+  slug: astranexo-com-pagination-meta
+- name: PriceList
+  property_count: 4
+  slug: astranexo-com-price-list
 - name: ReceptorMessageRequest
   property_count: 18
   slug: astranexo-com-receptor-message-request
+- name: RecipientInput
+  property_count: 15
+  slug: astranexo-com-recipient-input
+- name: Recipient
+  property_count: 18
+  slug: astranexo-com-recipient
+- name: RecipientSummary
+  property_count: 6
+  slug: astranexo-com-recipient-summary
+- name: Retention
+  property_count: 2
+  slug: astranexo-com-retention
+- name: ServiceStatus
+  property_count: 5
+  slug: astranexo-com-service-status
+- name: TariffCodeDetail
+  property_count: 10
+  slug: astranexo-com-tariff-code-detail
+- name: TariffCode
+  property_count: 8
+  slug: astranexo-com-tariff-code
+- name: Usage
+  property_count: 10
+  slug: astranexo-com-usage
+- name: WebhookDelivery
+  property_count: 8
+  slug: astranexo-com-webhook-delivery
+- name: WebhookInput
+  property_count: 6
+  slug: astranexo-com-webhook-input
+- name: Webhook
+  property_count: 14
+  slug: astranexo-com-webhook
+- name: WebhookTestResult
+  property_count: 3
+  slug: astranexo-com-webhook-test-result
+- name: WebhookUpdate
+  property_count: 6
+  slug: astranexo-com-webhook-update
 jsonld:
 - class_count: 93
   name: Astranexo Com Context
@@ -278,21 +376,21 @@ modified: '2026-11-01'
 name: Astranexo
 nav: Providers
 network: true
-overview: 'Astranexo publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Archivo API, Catálogos API, Claves API, and 9 more. Tagged areas include Software, Business, Software-as-a-Service, Spanish, and CRM.
+overview: 'Astranexo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Archivo API, Catálogos API, Claves API, and 9 more. Tagged areas include Software, Business, Software-as-a-Service, Spanish, and CRM.
 
 
   The Astranexo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Astranexo''s developer surface includes changelog, authentication, support, and 23 more developer resources.'
+  Astranexo''s developer surface includes changelog, authentication, support, and 24 more developer resources.'
 plans:
-- name: Astranexo Com Plans Pricing
+- name: Astranexo Plans Pricing
   plan_count: 5
   slug: astranexo-com-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 6
-  name: Astranexo Com Rate Limits
+  name: Astranexo Rate Limits
   slug: astranexo-com-rate-limits
 rules:
 - authorship: generated
@@ -308,29 +406,52 @@ rules:
     warn: 12
   slug: astranexo-com-rules
 scopes:
-- name: Astranexo Com Scopes
+- name: Astranexo Scopes
   scope_count: 25
   slug: astranexo-com-scopes
   summary_line: 25 scopes
 score:
-  band: developing
-  composite: 51.2
+  band: strong
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.29
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 86.8
+    artifact_dirs: 37
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 1.3
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 35.6
-    contract_quality: 74.6
-    developer_ergonomics: 20.7
-    discoverability: 66.1
-    operational_transparency: 63.2
-  previous_composite: 54.1
+    contract_quality: 80.0
+    developer_ergonomics: 23.1
+    discoverability: 83.9
+    operational_transparency: 64.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -346,21 +467,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Astranexo Com Authentication
+  name: Astranexo Authentication
   slug: astranexo-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Astranexo Com Domain Security
+  name: Astranexo Domain Security
   slug: astranexo-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

@@ -20,19 +20,22 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 62.4
-  scored_at: '2026-11-06'
+  score: 66.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -60,78 +64,199 @@ apis:
   baseurl_source: declared
   description: The Articles API from Nordic Financial News — 2 operation(s) for articles.
   name: Nordic Financial News Articles API
+  phrasing_intents:
+  - id: getApiV1ArticlesById
+    intent: Get a financial news article
+    question: Can I read the headline, summary and key points of one Nordic financial news article?
+  - id: getApiV1Articles
+    intent: List financial news articles
+    question: Which Nordic financial news articles cover a particular company ticker?
+  phrasing_ops: 2
   slug: nordic-financial-news-articles-api
 - baseURL: https://nordicfinancialnews.com/api/v1
   baseurl_source: declared
   description: The Calendar Events API from Nordic Financial News — 2 operation(s) for calendar events.
   name: Nordic Financial News Calendar Events API
+  phrasing_intents:
+  - id: getApiV1CalendarEvents
+    intent: List scheduled Nordic financial calendar events
+    question: When are the next earnings calls and AGMs for Nordic companies?
+  - id: getApiV1CalendarEventsById
+    intent: Get a scheduled calendar event
+    question: What are the details of one scheduled earnings call?
+  phrasing_ops: 2
   slug: nordic-financial-news-calendar-events-api
 - baseURL: https://nordicfinancialnews.com/api/v1
   baseurl_source: declared
   description: The Categories API from Nordic Financial News — 1 operation(s) for categories.
   name: Nordic Financial News Categories API
+  phrasing_intents:
+  - id: getApiV1Categories
+    intent: List enabled news categories
+    question: Which categories can I filter Nordic financial news articles by?
+  phrasing_ops: 1
   slug: nordic-financial-news-categories-api
 - baseURL: https://nordicfinancialnews.com/api/v1
   baseurl_source: declared
   description: The Companies API from Nordic Financial News — 6 operation(s) for companies.
   name: Nordic Financial News Companies API
+  phrasing_intents:
+  - id: getApiV1Companies
+    intent: List Nordic companies covered in financial news
+    question: Which Nordic companies are covered in financial news?
+  - id: getApiV1CompaniesByIdentifier
+    intent: Get a company's details
+    question: What is the description and sector of a company?
+  - id: getApiV1CompaniesByIdentifierArticles
+    intent: List articles mentioning a company
+    question: What news articles have been published about a company?
+  - id: getApiV1CompaniesByIdentifierStories
+    intent: List stories mentioning a company
+    question: What stories have been written about a company?
+  - id: getApiV1CompaniesByIdentifierEvents
+    intent: List events a company participates in
+    question: Which events has a company participated in?
+  - id: getApiV1CompaniesByIdentifierCalendarEvents
+    intent: List a company's upcoming calendar events
+    question: When are a company's next earnings reports and AGMs?
+  phrasing_ops: 6
   slug: nordic-financial-news-companies-api
 - baseURL: https://nordicfinancialnews.com/api/v1
   baseurl_source: declared
   description: The Countries API from Nordic Financial News — 2 operation(s) for countries.
   name: Nordic Financial News Countries API
+  phrasing_intents:
+  - id: getApiV1Countries
+    intent: List Nordic countries
+    question: Which Nordic countries does the financial news API cover?
+  - id: getApiV1CountriesByIdentifier
+    intent: Get a Nordic country's details
+    question: What stock exchanges are in a given Nordic country?
+  phrasing_ops: 2
   slug: nordic-financial-news-countries-api
 - baseURL: https://nordicfinancialnews.com/api/v1
   baseurl_source: declared
   description: The Event Types API from Nordic Financial News — 1 operation(s) for event types.
   name: Nordic Financial News Event Types API
+  phrasing_intents:
+  - id: getApiV1EventTypes
+    intent: List economic event types
+    question: What event types can I filter news events by?
+  phrasing_ops: 1
   slug: nordic-financial-news-event-types-api
 - baseURL: https://nordicfinancialnews.com/api/v1
   baseurl_source: declared
   description: The Events API from Nordic Financial News — 2 operation(s) for events.
   name: Nordic Financial News Events API
+  phrasing_intents:
+  - id: getApiV1Events
+    intent: List financial events
+    question: What earnings reports, M&A deals and executive changes have been reported in the Nordics this week?
+  - id: getApiV1EventsById
+    intent: Get a financial event
+    question: What does a single financial event contain?
+  phrasing_ops: 2
   slug: nordic-financial-news-events-api
 - baseURL: https://nordicfinancialnews.com/api/v1
   baseurl_source: declared
   description: The Exchanges API from Nordic Financial News — 3 operation(s) for exchanges.
   name: Nordic Financial News Exchanges API
+  phrasing_intents:
+  - id: getApiV1Exchanges
+    intent: List Nordic stock exchanges
+    question: Which stock exchanges are active in the Nordic region?
+  - id: getApiV1ExchangesByIdentifier
+    intent: Get details of one stock exchange
+    question: What currency and timezone does a particular Nordic exchange use?
+  - id: getApiV1ExchangesByIdentifierCompanies
+    intent: List companies listed on an exchange
+    question: Which companies trade on a given Nordic exchange?
+  phrasing_ops: 3
   slug: nordic-financial-news-exchanges-api
 - baseURL: https://nordicfinancialnews.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from Nordic Financial News — 1 operation(s) for health.
   name: Nordic Financial News Health API
+  phrasing_intents:
+  - id: getApiV1Health
+    intent: Check the API health status
+    question: Is the Nordic Financial News API up and responding?
+  phrasing_ops: 1
   slug: nordic-financial-news-health-api
 - baseURL: https://nordicfinancialnews.com/api/v1
   baseurl_source: declared
   description: The Indices API from Nordic Financial News — 3 operation(s) for indices.
   name: Nordic Financial News Indices API
+  phrasing_intents:
+  - id: getApiV1Indices
+    intent: List Nordic stock indices
+    question: Which Nordic stock indices are available, like the OMXS30 or CRIX?
+  - id: getApiV1IndicesByIdentifier
+    intent: Get details of one index
+    question: What companies are in the OMXS30, and what does its description say?
+  - id: getApiV1IndicesByIdentifierCompanies
+    intent: List companies in an index
+    question: Which companies are members of the CRIX index?
+  phrasing_ops: 3
   slug: nordic-financial-news-indices-api
 - baseURL: https://nordicfinancialnews.com/api/v1
   baseurl_source: declared
   description: The Meta API from Nordic Financial News — 1 operation(s) for meta.
   name: Nordic Financial News Meta API
+  phrasing_intents:
+  - id: getApiV1Meta
+    intent: Get API metadata
+    question: Which API version and rate limits does the Nordic Financial News API use?
+  phrasing_ops: 1
   slug: nordic-financial-news-meta-api
 - baseURL: https://nordicfinancialnews.com/api/v1
   baseurl_source: declared
   description: The Search API from Nordic Financial News — 1 operation(s) for search.
   name: Nordic Financial News Search API
+  phrasing_intents:
+  - id: getApiV1Search
+    intent: Search news articles and related entities
+    question: Can I search Nordic financial news by keyword?
+  phrasing_ops: 1
   slug: nordic-financial-news-search-api
 - baseURL: https://nordicfinancialnews.com/api/v1
   baseurl_source: declared
   description: The Sources API from Nordic Financial News — 1 operation(s) for sources.
   name: Nordic Financial News Sources API
+  phrasing_intents:
+  - id: getApiV1Sources
+    intent: List enabled news sources
+    question: Which news sources does Nordic Financial News cover?
+  phrasing_ops: 1
   slug: nordic-financial-news-sources-api
 - baseURL: https://nordicfinancialnews.com/api/v1
   baseurl_source: declared
   description: The Stories API from Nordic Financial News — 2 operation(s) for stories.
   name: Nordic Financial News Stories API
+  phrasing_intents:
+  - id: getApiV1Stories
+    intent: List published financial stories
+    question: What happened in the Nordic markets today?
+  - id: getApiV1StoriesById
+    intent: Get a story's full details
+    question: What does a single story contain?
+  phrasing_ops: 2
   slug: nordic-financial-news-stories-api
 - baseURL: https://nordicfinancialnews.com/api/v1
   baseurl_source: declared
   description: The Watchlists API from Nordic Financial News — 2 operation(s) for watchlists.
   name: Nordic Financial News Watchlists API
+  phrasing_intents:
+  - id: getApiV1Watchlists
+    intent: List my watchlists
+    question: Which watchlists do I have saved?
+  - id: getApiV1WatchlistsById
+    intent: Get the companies in a watchlist
+    question: Which companies are in a particular watchlist?
+  phrasing_ops: 2
   slug: nordic-financial-news-watchlists-api
-artifact_total: 34
+artifact_total: 48
 common:
 - group: commercial
   href: https://artifacts.apis.io/nordic-financial-news/finops/nordic-financial-news-finops.yml
@@ -290,6 +415,36 @@ common:
   title: ''
   type: Documentation
   url: https://docs.nordicfinancialnews.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.nordicfinancialnews.com/
+- group: start
+  title: ''
+  type: Console
+  url: https://docs.nordicfinancialnews.com/api-reference/introduction
+- group: build
+  title: ''
+  type: Examples
+  url: https://docs.nordicfinancialnews.com/api-examples/calendar-events
+- group: build
+  title: ''
+  type: Examples
+  url: https://docs.nordicfinancialnews.com/api-examples/company-news
+- group: agent
+  href: https://artifacts.apis.io/nordic-financial-news/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/nordic-financial-news/well-known/nordic-financial-news-api-catalog.json
+  title: ''
+  type: APICatalog
+  url: well-known/nordic-financial-news-api-catalog.json
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://docs.nordicfinancialnews.com/llms.txt
 - group: docs
   title: ''
   type: APIReference
@@ -342,6 +497,31 @@ common:
   title: ''
   type: X
   url: https://x.com/nordicfinnews
+- group: commercial
+  href: https://artifacts.apis.io/nordic-financial-news/terms/nordic-financial-news-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nordic-financial-news-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nordic-financial-news/privacy/nordic-financial-news-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nordic-financial-news-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nordic-financial-news/eligibility/nordic-financial-news-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nordic-financial-news-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nordic-financial-news/ai-preferences/nordic-financial-news-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nordic-financial-news-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nordic-financial-news/data-license/nordic-financial-news-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nordic-financial-news-data-license.yml
 created: '2026-10-09'
 description: Nordic Financial News delivers structured, English-translated financial news from 70+ Nordic-language sources across Sweden, Norway, Denmark, Finland and Iceland, with synthesized stories, company and exchange reference data, and a financial calendar of earnings, dividends and AGMs, through a REST API, a remote OAuth MCP server and the nfn CLI.
 finops:
@@ -363,15 +543,51 @@ json_schemas:
 - name: CalendarEventSummary
   property_count: 18
   slug: nordic-financial-news-calendar-event-summary
+- name: CategorySummary
+  property_count: 2
+  slug: nordic-financial-news-category-summary
 - name: CompanyDetail
   property_count: 20
   slug: nordic-financial-news-company-detail
+- name: CompanySummary
+  property_count: 8
+  slug: nordic-financial-news-company-summary
+- name: CountrySummary
+  property_count: 3
+  slug: nordic-financial-news-country-summary
 - name: EventDetail
   property_count: 19
   slug: nordic-financial-news-event-detail
 - name: EventSummary
   property_count: 13
   slug: nordic-financial-news-event-summary
+- name: EventTypeSummary
+  property_count: 5
+  slug: nordic-financial-news-event-type-summary
+- name: ExchangeDetail
+  property_count: 11
+  slug: nordic-financial-news-exchange-detail
+- name: ExchangeSummary
+  property_count: 5
+  slug: nordic-financial-news-exchange-summary
+- name: IndexDetail
+  property_count: 7
+  slug: nordic-financial-news-index-detail
+- name: IndexSummary
+  property_count: 5
+  slug: nordic-financial-news-index-summary
+- name: SourceSummary
+  property_count: 5
+  slug: nordic-financial-news-source-summary
+- name: StoryDetail
+  property_count: 13
+  slug: nordic-financial-news-story-detail
+- name: StorySummary
+  property_count: 11
+  slug: nordic-financial-news-story-summary
+- name: WatchlistSummary
+  property_count: 6
+  slug: nordic-financial-news-watchlist-summary
 jsonld:
 - class_count: 14
   name: Nordic Financial News Context
@@ -386,13 +602,13 @@ modified: '2026-10-09'
 name: Nordic Financial News
 nav: Providers
 network: true
-overview: 'Nordic Financial News publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Articles API, Calendar Events API, Categories API, and 13 more. Tagged areas include Company, Financial News, Nordic, Market Data, and Financial Calendar.
+overview: 'Nordic Financial News publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Articles API, Calendar Events API, Categories API, and 13 more. Tagged areas include Company, Financial News, Nordic, Market Data, and Financial Calendar.
 
 
   The Nordic Financial News catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nordic Financial News'' developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 38 more developer resources.'
+  Nordic Financial News'' developer surface includes CLI, changelog, authentication, documentation, developer console, code examples, API reference, and 50 more developer resources.'
 plans:
 - name: Nordic Financial News Plans Pricing
   plan_count: 3
@@ -400,7 +616,7 @@ plans:
 - name: Nordic Financial News Price Estimates
   plan_count: 0
   slug: nordic-financial-news-price-estimates
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 3
   name: Nordic Financial News Rate Limits
@@ -424,48 +640,60 @@ scopes:
   slug: nordic-financial-news-scopes
   summary_line: 2 scopes
 score:
-  band: strong
-  composite: 58.7
+  band: exemplar
+  composite: 75.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.6
+      score: 43.5
+      weight: 0.15
+    base: 72.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.56
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 46
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 71.9
-    developer_ergonomics: 36.9
-    discoverability: 75.8
-    operational_transparency: 60.5
+    contract_quality: 74.9
+    developer_ergonomics: 77.9
+    discoverability: 86.7
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
     - nordics
-  previous_composite: 68.3
+  previous_composite: 75.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 15
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 39.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 43.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -484,6 +712,12 @@ security:
   name: Nordic Financial News Vulnerability Disclosure
   slug: nordic-financial-news-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: nfn-cli
+  slug: nordic-financial-news-nfn-cli-skill
+- name: NFN
+  slug: nordic-financial-news-nfn-skill
 slug: nordic-financial-news
 tags:
 - Company

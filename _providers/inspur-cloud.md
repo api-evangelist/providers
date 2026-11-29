@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 18
 apis:
 - description: 'REST API for Inspur Cloud''s elastic compute service: create, start, stop, reboot, resize, rebuild and delete cloud servers, manage private images, security-group membership, attached volumes, SSH key '
@@ -228,6 +232,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/OpenInspur
+- group: commercial
+  href: https://artifacts.apis.io/inspur-cloud/terms/inspur-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inspur-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inspur-cloud/privacy/inspur-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inspur-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/inspur-cloud/eligibility/inspur-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inspur-cloud-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/inspur-cloud/data-license/inspur-cloud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/inspur-cloud-data-license.yml
 created: '2026-08-23'
 description: 'Inspur Cloud (浪潮云) is the public-cloud arm of the Chinese IT conglomerate Inspur Group, operating from cloud.inspur.com across the cn-north-3 (华北三), cn-south-1 (华南一) and cn-east-1 (华东一) regions. It publishes a broad IaaS/PaaS catalog — 94 products documented in its GitBook help centre — of which at least 16 ship a public HTTP API reference covering elastic compute (ECS), bare metal (CPS), block storage (EBS), backup (CBS), VPC networking, elastic IP, load balancing, IAM, RDS for MySQL, time-series database, container engine, blockchain and an S3-compatible object storage service (OSS). APIs are authenticated with an AK/SK request signature (x-secret-id / x-sign / x-time / x-random headers) or an IAM-issued bearer token. No OpenAPI, AsyncAPI or other machine-readable contract is published: the entire surface is hand-written HTML reference documentation in Simplified Chinese.'
 image: https://cloud.inspur.com/cn/template/images/favicon.svg
@@ -239,7 +263,7 @@ network: true
 overview: 'Inspur Cloud is listed with 18 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Cloud, Infrastructure, Compute, Storage, and Networking.
 
 
-  Inspur Cloud''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 22 more developer resources.'
+  Inspur Cloud''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 26 more developer resources.'
 plans:
 - name: Inspur Cloud Plans Pricing
   plan_count: 0
@@ -251,9 +275,20 @@ rate_limits:
   slug: inspur-cloud-rate-limits
 score:
   band: thin
-  composite: 34.1
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 32.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.9
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -261,12 +296,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 62.5
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -274,7 +309,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 34.1
+  previous_composite: 34.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -284,8 +319,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

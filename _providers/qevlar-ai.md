@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -80,6 +84,26 @@ common:
   title: ''
   type: Compliance
   url: security/qevlar-ai-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/qevlar-ai/terms/qevlar-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qevlar-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qevlar-ai/privacy/qevlar-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qevlar-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qevlar-ai/compliance/qevlar-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/qevlar-ai-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/qevlar-ai/data-license/qevlar-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/qevlar-ai-data-license.yml
 created: '2026-07-17'
 description: Qevlar AI is an autonomous Security Operations Center (SOC) platform that investigates every security alert the way a top analyst would — without playbooks, without hallucinations, and without adding headcount. Founded in 2023 by Ahmed Achchak and Hamza Sayah and headquartered in Paris, France, the company runs a proprietary graph-based AI orchestrator (not an LLM agent) that delivers deterministic, evidence-based investigations across the full security stack. As soon as an alert fires from SIEM/EDR tools, Qevlar autonomously pulls, enriches, and analyzes internal and external data, then returns a conclusive malicious/benign verdict, a full investigation report, and recommended remediation — typically in under three minutes, closing up to 80% of tickets automatically. The SaaS platform is SOC 2 Type 2 certified, hosted in the EU (Belgium) on GCP, and connects via API to 50+ security tools (Microsoft Sentinel, Splunk, CrowdStrike, Cortex, Google SecOps, and more). It is trusted
   by Fortune Global 500 enterprises and leading MSSPs/MDRs across Europe and the US. Backed by EQT Ventures and Partech.
@@ -92,13 +116,24 @@ network: true
 overview: 'Qevlar AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Engineering Services, Security, Cybersecurity, and Security Operations.
 
 
-  Qevlar AI''s developer surface includes engineering blog, support, and 7 more developer resources.'
-random_paper: 10
+  Qevlar AI''s developer surface includes engineering blog, support, and 11 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 14.7
+  composite: 15.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 15.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.41
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,7 +141,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -120,15 +155,16 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 14.7
+  previous_composite: 15.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -137,11 +173,11 @@ score:
 screenshot: https://apis.io/screenshots/qevlar-ai/qevlar-ai-2026-09-02T152429.png
 security:
 - kind: domain-security
-  name: Qevlar Ai Domain Security
+  name: Qevlar AI Domain Security
   slug: qevlar-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Qevlar Ai Trust Center
+  name: Qevlar AI Trust Center
   slug: qevlar-ai-trust-center
   summary_line: SOC 2 Type 2
 slug: qevlar-ai

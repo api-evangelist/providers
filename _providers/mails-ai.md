@@ -23,30 +23,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 64.7
-  scored_at: '2026-11-06'
+  score: 68.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 3
-  name: Mails Ai Agentic Access
+  name: mails-ai Agentic Access
   operation_count: 74
   slug: mails-ai-agentic-access
   summary_line: 74 operations · 38 acting · 3 human-in-the-loop
@@ -119,6 +123,7 @@ apis:
   slug: mails-ai-metrics-api
 - baseURL: https://api.mails.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Unauthenticated endpoints (health, unsubscribe link targets).
   name: mails-ai Public API
   slug: mails-ai-public-api
@@ -147,7 +152,7 @@ apis:
   description: Endpoint registration, delivery history, test, and replay.
   name: mails-ai Webhooks API
   slug: mails-ai-webhooks-api
-artifact_total: 33
+artifact_total: 34
 asyncapis:
 - description: ''
   name: Mails Ai Webhooks
@@ -333,6 +338,31 @@ common:
   title: ''
   type: Website
   url: https://mails.ai/
+- group: commercial
+  href: https://artifacts.apis.io/mails-ai/terms/mails-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mails-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mails-ai/privacy/mails-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mails-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mails-ai/eligibility/mails-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mails-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mails-ai/ai-preferences/mails-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mails-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mails-ai/data-license/mails-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mails-ai-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: Provider docs are rendered via JavaScript and no machine‑readable OpenAPI spec was found.
@@ -343,6 +373,14 @@ coverage:
   state: unreadable
 created: '2026-10-30'
 description: Mails.ai provides a self‑serve AI email API designed for artificial‑intelligence agents. It offers programmatic email addresses with built‑in parsing, identity verification, and reputation scoring, enabling agents to send, receive, and process emails as a core primitive. The platform includes free tier access, scalable pricing, and features like structured reply events and prompt‑injection scanning, targeting developers building AI‑driven communication workflows.
+finops:
+- has_sources: true
+  method: derived
+  name: mails-ai Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: mails-ai-finops
+  template: false
 image: https://mails.ai/opengraph-image?0a8355ca24bf13de
 jsonld:
 - class_count: 58
@@ -358,18 +396,18 @@ modified: '2026-10-30'
 name: mails-ai
 nav: Providers
 network: true
-overview: 'mails-ai publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agents API, API Keys API, and 16 more. Tagged areas include Company, Artificial Intelligence, Email, Infrastructure, and Agents.
+overview: 'mails-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account API, Agents API, API Keys API, and 16 more. Tagged areas include Company, Artificial Intelligence, Email, Infrastructure, and Agents.
 
 
   The mails-ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  mails-ai''s developer surface includes sandbox, authentication, pricing, changelog, engineering blog, API reference, getting-started guide, and 32 more developer resources.'
+  mails-ai''s developer surface includes sandbox, authentication, pricing, changelog, engineering blog, API reference, getting-started guide, and 37 more developer resources.'
 plans:
-- name: Mails Ai Plans Pricing
+- name: mails-ai Plans Pricing
   plan_count: 3
   slug: mails-ai-plans-pricing
-random_paper: 13
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -384,24 +422,41 @@ rules:
     warn: 3
   slug: mails-ai-rules
 score:
-  band: developing
-  composite: 52.0
+  band: exemplar
+  composite: 67.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.26
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 60.8
+    artifact_dirs: 37
+    catalog_earned: 63.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 54.3
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.4
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 67.7
-    developer_ergonomics: 48.2
-    discoverability: 56.7
-    operational_transparency: 17.1
-  previous_composite: 64.4
+    contract_quality: 72.6
+    developer_ergonomics: 68.5
+    discoverability: 76.7
+    operational_transparency: 31.0
+  previous_composite: 66.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -417,30 +472,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/mails-ai/mails-ai-2026-11-03T135251.png
 security:
 - kind: authentication
-  name: Mails Ai Authentication
+  name: mails-ai Authentication
   slug: mails-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mails Ai Domain Security
+  name: mails-ai Domain Security
   slug: mails-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mails Ai Vulnerability Disclosure
+  name: mails-ai Vulnerability Disclosure
   slug: mails-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Mails Ai Trust Center
+  name: mails-ai Trust Center
   slug: mails-ai-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 skill_count: 4

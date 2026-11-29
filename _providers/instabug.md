@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Instabug Agentic Access
+  name: Instabug (Luciq) Agentic Access
   operation_count: 10
   slug: instabug-agentic-access
   summary_line: 10 operations
@@ -73,31 +77,73 @@ apis:
   baseurl_source: declared
   description: Inspect grouped UI freeze (hang) events for a Luciq application, filterable by date, status, app version, device, OS, and current view.
   name: Instabug (Luciq) App Hangs API
+  phrasing_intents:
+  - id: listAppHangs
+    intent: List UI freeze events for an app
+    question: How do I see the UI freezes reported for my app?
+  phrasing_ops: 1
   slug: instabug-app-hangs-api
 - baseURL: https://api.luciq.ai/api/mcp
   baseurl_source: declared
   description: Enumerate the mobile applications accessible to the authenticated account. Applications are the root scoping primitive for every other MCP tool in this surface.
   name: Instabug (Luciq) Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List applications accessible to my account
+    question: Which mobile applications does Instabug have data for under my account?
+  phrasing_ops: 1
   slug: instabug-applications-api
 - baseURL: https://api.luciq.ai/api/mcp
   baseurl_source: declared
   description: Read user-reported bugs submitted via the Luciq SDK report flow, filterable by status, priority, and app version, with full detail including logs, user data, and device metadata for reproduction.
   name: Instabug (Luciq) Bugs API
+  phrasing_intents:
+  - id: listBugs
+    intent: List user-reported bugs
+    question: Which bugs have users reported in my app?
+  - id: getBugDetails
+    intent: Get a bug's logs and device details
+    question: How do I reproduce a specific bug?
+  phrasing_ops: 2
   slug: instabug-bugs-api
 - baseURL: https://api.luciq.ai/api/mcp
   baseurl_source: declared
   description: Inspect grouped crashes for a Luciq application, including occurrence frequency, affected users, root cause hints, and aggregation patterns by device, OS, app version, view, app status, and experiment
   name: Instabug (Luciq) Crashes API
+  phrasing_intents:
+  - id: listCrashes
+    intent: List crash groups for an app
+    question: Which crashes are most frequent in my app?
+  - id: getCrashDetails
+    intent: Get details of one crash
+    question: What stack trace and severity does a specific crash have?
+  - id: getCrashPatterns
+    intent: Group crashes by device, OS or app version
+    question: Which devices or OS versions concentrate a crash?
+  phrasing_ops: 3
   slug: instabug-crashes-api
 - baseURL: https://api.luciq.ai/api/mcp
   baseurl_source: declared
   description: 'Drill down from a crash group into individual occurrence ULIDs and the full per-occurrence context: device, OS, memory, storage, app status, user identity, and log URLs.'
   name: Instabug (Luciq) Occurrences API
+  phrasing_intents:
+  - id: listOccurrenceTokens
+    intent: List crash occurrence tokens for a crash
+    question: How do I get the individual occurrence ULIDs for a crash so I can drill into user sessions?
+  - id: getOccurrenceDetails
+    intent: Get the context of one crash occurrence
+    question: What device, OS and memory did a specific crash happen on?
+  phrasing_ops: 2
   slug: instabug-occurrences-api
 - baseURL: https://api.luciq.ai/api/mcp
   baseurl_source: declared
   description: Read app store, native-prompt, and custom-prompt reviews captured through the Luciq SDK, with filters for rating, version, country, device, prompt type, and OS.
   name: Instabug (Luciq) Reviews API
+  phrasing_intents:
+  - id: listReviews
+    intent: List app reviews from the store
+    question: What store reviews has my app received?
+  phrasing_ops: 1
   slug: instabug-reviews-api
 artifact_total: 71
 asyncapis:
@@ -335,26 +381,31 @@ common:
   title: ''
   type: BillingModel
   url: ''
+- group: other
+  href: https://artifacts.apis.io/instabug/privacy/instabug-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/instabug-privacy-policy.yml
 created: '2026-05-23'
 description: Instabug — now rebranded as Luciq — is an agentic mobile observability platform covering bug reporting, crash reporting, application performance monitoring, session replay, surveys, feature flags, rollout management, and AI agents (Detect, Resolve, Release). Public agent-facing surface is the Luciq MCP Server at api.luciq.ai/api/mcp; data export, webhooks, and per-platform SDKs (iOS, Android, React Native, Flutter, KMP) round out the API footprint.
 examples:
 - key_count: 2
-  name: Instabug Get Occurrence Details Example
+  name: Instabug (Luciq) Get Occurrence Details Example
   slug: instabug-get-occurrence-details-example
 - key_count: 2
-  name: Instabug List Applications Example
+  name: Instabug (Luciq) List Applications Example
   slug: instabug-list-applications-example
 - key_count: 2
-  name: Instabug List Bugs Example
+  name: Instabug (Luciq) List Bugs Example
   slug: instabug-list-bugs-example
 - key_count: 2
-  name: Instabug List Crashes Example
+  name: Instabug (Luciq) List Crashes Example
   slug: instabug-list-crashes-example
 - key_count: 2
-  name: Instabug List Reviews Example
+  name: Instabug (Luciq) List Reviews Example
   slug: instabug-list-reviews-example
 - key_count: 2
-  name: Instabug Webhook Crash Example
+  name: Instabug (Luciq) Webhook Crash Example
   slug: instabug-webhook-crash-example
 features:
 - 'Observability pillar: crash detection, UI glitches, session replay, user feedback'
@@ -377,7 +428,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Instabug Finops
+  name: Instabug (Luciq) Finops
   primary_unit: ''
   service_category: ''
   slug: instabug-finops
@@ -416,7 +467,7 @@ json_schemas:
   property_count: 0
   slug: instabug-webhook-payload
 json_structures:
-- name: Instabug Structure
+- name: Instabug (Luciq) Structure
   property_count: 0
   slug: instabug-structure
 jsonld:
@@ -429,21 +480,21 @@ modified: '2026-05-23'
 name: Instabug (Luciq)
 nav: Providers
 network: true
-overview: 'Instabug (Luciq) publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Luciq Webhooks, App Hangs API, Applications API, and 10 more. Tagged areas include AI Agents, APM, Application Performance Monitoring, Bug Reporting, and Crash Reporting.
+overview: 'Instabug (Luciq) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Luciq Webhooks, App Hangs API, Applications API, and 10 more. Tagged areas include AI Agents, APM, Application Performance Monitoring, Bug Reporting, and Crash Reporting.
 
 
   The Instabug (Luciq) catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Instabug (Luciq)''s developer surface includes authentication, developer portal, documentation, pricing, changelog, engineering blog, and 37 more developer resources.'
+  Instabug (Luciq)''s developer surface includes authentication, developer portal, documentation, pricing, changelog, engineering blog, and 38 more developer resources.'
 plans:
-- name: Instabug Plans Pricing
+- name: Instabug (Luciq) Plans Pricing
   plan_count: 2
   slug: instabug-plans-pricing
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 7
-  name: Instabug Rate Limits
+  name: Instabug (Luciq) Rate Limits
   slug: instabug-rate-limits
 rules:
 - authorship: generated
@@ -482,15 +533,26 @@ rules:
     warn: 4
   slug: instabug-rules
 scopes:
-- name: Instabug Scopes
+- name: Instabug (Luciq) Scopes
   scope_count: 1
   slug: instabug-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 45.6
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 45.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.22
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 54.0
     catalog_earned_first_party: 8.0
     catalog_gap: 61.0
@@ -498,13 +560,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 40.4
     contract_governance: 27.3
-    contract_quality: 56.4
+    contract_quality: 58.0
     developer_ergonomics: 51.2
-    discoverability: 51.8
-    operational_transparency: 26.3
-  previous_composite: 45.6
+    discoverability: 58.9
+    operational_transparency: 26.2
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     contracts:
@@ -517,9 +579,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -528,11 +590,11 @@ score:
 screenshot: https://apis.io/screenshots/instabug/instabug-2026-06-20T183406.png
 security:
 - kind: authentication
-  name: Instabug Authentication
+  name: Instabug (Luciq) Authentication
   slug: instabug-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Instabug Domain Security
+  name: Instabug (Luciq) Domain Security
   slug: instabug-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: instabug

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.4
-  scored_at: '2026-11-06'
+  score: 53.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Certifier Io Agentic Access
+  name: Certifier Agentic Access
   operation_count: 19
   slug: certifier-io-agentic-access
   summary_line: 19 operations · 11 acting
@@ -73,7 +77,7 @@ apis:
   description: Endpoints for managing certificate and badge design templates
   name: Certifier Design Templates API
   slug: certifier-io-design-templates-api
-artifact_total: 18
+artifact_total: 20
 asyncapis:
 - description: ''
   name: Certifier Io Webhooks
@@ -232,8 +236,36 @@ common:
   title: ''
   type: Website
   url: https://certifier.io/
+- group: commercial
+  href: https://artifacts.apis.io/certifier-io/terms/certifier-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/certifier-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/certifier-io/privacy/certifier-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/certifier-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/certifier-io/eligibility/certifier-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/certifier-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/certifier-io/data-license/certifier-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/certifier-io-data-license.yml
 created: '2026-11-03'
 description: Certifier is the leading software to create, issue, and verify certificates in bulk. An AI‑powered platform for managing digital certificates, credentials, and badges. It offers templates, mass email delivery, and a user‑friendly interface for organizations to automate credential issuance and verification at scale.
+finops:
+- has_sources: true
+  method: derived
+  name: Certifier Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: certifier-io-finops
+  template: false
 image: https://res.cloudinary.com/certifier/image/upload/v1745403347/Certifier_-_Create_distribute_and_manage_digital_credentials_OpenGraph_dvkn5i.jpg
 json_schemas:
 - name: CreateCredential
@@ -248,6 +280,9 @@ json_schemas:
 - name: Credential
   property_count: 11
   slug: certifier-io-credential
+- name: Design
+  property_count: 6
+  slug: certifier-io-design
 - name: Group
   property_count: 8
   slug: certifier-io-group
@@ -264,21 +299,21 @@ modified: '2026-11-03'
 name: Certifier
 nav: Providers
 network: true
-overview: 'Certifier publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Credential Interactions API, Credential Templates API, Credentials API, and 1 more. Tagged areas include Company, Certificate, Artificial Intelligence, Automation, and Credentials.
+overview: 'Certifier publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Credential Interactions API, Credential Templates API, Credentials API, and 1 more. Tagged areas include Company, Certificate, Artificial Intelligence, Automation, and Credentials.
 
 
   The Certifier catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Certifier''s developer surface includes changelog, authentication, support, signup flow, pricing, engineering blog, API reference, and 26 more developer resources.'
+  Certifier''s developer surface includes changelog, authentication, support, signup flow, pricing, engineering blog, API reference, and 30 more developer resources.'
 plans:
-- name: Certifier Io Plans Pricing
+- name: Certifier Plans Pricing
   plan_count: 3
   slug: certifier-io-plans-pricing
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Certifier Io Rate Limits
+  name: Certifier Rate Limits
   slug: certifier-io-rate-limits
 rules:
 - authorship: generated
@@ -294,22 +329,47 @@ rules:
     warn: 2
   slug: certifier-io-rules
 score:
-  band: developing
-  composite: 53.2
+  band: strong
+  composite: 66.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.25
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 82.8
+    artifact_dirs: 38
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 72.7
-    developer_ergonomics: 36.2
-    discoverability: 66.1
-    operational_transparency: 55.3
+    contract_quality: 77.8
+    developer_ergonomics: 54.0
+    discoverability: 83.9
+    operational_transparency: 64.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -325,20 +385,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Certifier Io Authentication
+  name: Certifier Authentication
   slug: certifier-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Certifier Io Domain Security
+  name: Certifier Domain Security
   slug: certifier-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: certifier-io

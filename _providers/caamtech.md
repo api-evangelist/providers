@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the CaaMTech website at caam.tech: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
@@ -142,7 +146,7 @@ overview: 'CaaMTech publishes 1 API contract indexed on the [APIs.io](https://ap
 
 
   CaaMTech''s developer surface includes engineering blog, authentication, and 13 more developer resources.'
-random_paper: 6
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -158,23 +162,40 @@ rules:
   slug: caamtech-rules
 score:
   band: emerging
-  composite: 12.2
+  composite: 12.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 13.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.57
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 1.7
-    developer_ergonomics: 20.8
+    contract_quality: 2.0
+    developer_ergonomics: 25.6
     discoverability: 60.0
     operational_transparency: 0.0
-  previous_composite: 13.2
+  previous_composite: 12.6
   provenance:
     conformance: derived
     contracts:
@@ -189,9 +210,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -199,11 +220,11 @@ score:
 screenshot: https://apis.io/screenshots/caamtech/caamtech-2026-09-02T144955.png
 security:
 - kind: authentication
-  name: Caamtech Authentication
+  name: CaaMTech Authentication
   slug: caamtech-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Caamtech Domain Security
+  name: CaaMTech Domain Security
   slug: caamtech-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

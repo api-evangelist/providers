@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -85,6 +89,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/affinity3-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/affinity3/terms/affinity3-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/affinity3-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/affinity3/privacy/affinity3-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/affinity3-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/affinity3/eligibility/affinity3-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/affinity3-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/affinity3/ai-preferences/affinity3-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/affinity3-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/affinity3/data-license/affinity3-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/affinity3-data-license.yml
 coverage:
   checked: '2026-09-12'
   detail: Affinity Technology, Inc. ships The Lobby only as an end-user SaaS for brands and creators — there is no developer portal, API reference or api.* host on either fromthelobby.com or tryaffinity.com, and its one advertised integration is a Shopify connection configured inside the authenticated brand dashboard rather than a documented API a third party can call.
@@ -113,21 +142,32 @@ network: true
 overview: 'Affinity Technology (The Lobby) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Influencer Marketing, Creator Economy, User Generated Content, and Marketing.
 
 
-  Affinity Technology (The Lobby)''s developer surface includes support, signup flow, and 8 more developer resources.'
+  Affinity Technology (The Lobby)''s developer surface includes support, signup flow, and 13 more developer resources.'
 plans:
-- name: Affinity3 Plans Pricing
+- name: Affinity Technology (The Lobby) Plans Pricing
   plan_count: 0
   slug: affinity3-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Affinity3 Rate Limits
+  name: Affinity Technology (The Lobby) Rate Limits
   slug: affinity3-rate-limits
 score:
   band: emerging
-  composite: 12.4
+  composite: 13.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.21
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -135,21 +175,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 12.4
+  previous_composite: 13.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -158,7 +199,7 @@ score:
 screenshot: https://apis.io/screenshots/affinity3/affinity3-2026-10-11T093039.png
 security:
 - kind: domain-security
-  name: Affinity3 Domain Security
+  name: Affinity Technology (The Lobby) Domain Security
   slug: affinity3-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: affinity3

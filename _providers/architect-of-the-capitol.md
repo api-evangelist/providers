@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-06'
+  score: 21.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Architect Of The Capitol Agentic Access
+  name: Architect of the Capitol Agentic Access
   operation_count: 8
   slug: architect-of-the-capitol-agentic-access
   summary_line: 8 operations
@@ -160,6 +164,26 @@ common:
   title: ''
   type: Support
   url: https://www.aoc.gov/contact
+- group: commercial
+  href: https://artifacts.apis.io/architect-of-the-capitol/terms/architect-of-the-capitol-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/architect-of-the-capitol-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/architect-of-the-capitol/privacy/architect-of-the-capitol-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/architect-of-the-capitol-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/architect-of-the-capitol/eligibility/architect-of-the-capitol-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/architect-of-the-capitol-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/architect-of-the-capitol/data-license/architect-of-the-capitol-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/architect-of-the-capitol-data-license.yml
 coverage:
   checked: '2026-09-06'
   detail: The Architect of the Capitol is a legislative-branch construction and preservation agency with no developer program at all — www.aoc.gov/developers and /api both return 404, there is no pricing, portal or reference page anywhere in its 1,092-URL sitemap, and api.aoc.gov (the host named in the scaffolded OpenAPIs this repo holds) does not resolve in DNS.
@@ -220,7 +244,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Architect Of The Capitol Finops
+  name: Architect of the Capitol Finops
   primary_unit: request
   service_category: API
   slug: architect-of-the-capitol-finops
@@ -292,21 +316,21 @@ modified: '2026-09-06'
 name: Architect of the Capitol
 nav: Providers
 network: true
-overview: 'Architect of the Capitol publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accessibility API, Art Collection API, Buildings API, and 2 more. Tagged areas include Federal Government, Capitol Hill, Congress, Historic Preservation, and Government Services.
+overview: 'Architect of the Capitol publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Accessibility API, Art Collection API, Buildings API, and 2 more. Tagged areas include Federal Government, Capitol Hill, Congress, Historic Preservation, and Government Services.
 
 
   The Architect of the Capitol catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Architect of the Capitol''s developer surface includes developer portal, documentation, engineering blog, support, and 12 more developer resources.'
+  Architect of the Capitol''s developer surface includes developer portal, documentation, engineering blog, support, and 16 more developer resources.'
 plans:
-- name: Architect Of The Capitol Plans Pricing
+- name: Architect of the Capitol Plans Pricing
   plan_count: 0
   slug: architect-of-the-capitol-plans-pricing
-random_paper: 16
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Architect Of The Capitol Rate Limits
+  name: Architect of the Capitol Rate Limits
   slug: architect-of-the-capitol-rate-limits
 rules:
 - authorship: unmarked
@@ -345,9 +369,20 @@ rules:
   slug: architect-of-the-capitol-spectral-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 13.3
+      score: 12.7
+      weight: 0.15
+    base: 34.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.23
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 49.0
     catalog_earned_first_party: 0.0
     catalog_gap: 66.0
@@ -355,9 +390,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 27.3
-    contract_quality: 43.2
+    contract_quality: 47.0
     developer_ergonomics: 38.1
     discoverability: 57.1
     operational_transparency: 0.0
@@ -366,7 +401,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.4
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     contracts:
@@ -379,9 +414,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -390,7 +425,7 @@ score:
 screenshot: https://apis.io/screenshots/architect-of-the-capitol/architect-of-the-capitol-2026-06-20T172408.png
 security:
 - kind: domain-security
-  name: Architect Of The Capitol Domain Security
+  name: Architect of the Capitol Domain Security
   slug: architect-of-the-capitol-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: architect-of-the-capitol

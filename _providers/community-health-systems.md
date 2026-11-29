@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -200,7 +204,7 @@ modified: '2026-05-19'
 name: Community Health Systems
 nav: Providers
 network: true
-overview: 'Community Health Systems publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Claims API, Formulary API, Patient API, and 2 more. Tagged areas include CMS-9115-F, FHIR, Healthcare, Hospitals, and Interoperability.
+overview: 'Community Health Systems publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Claims API, Formulary API, Patient API, and 2 more. Tagged areas include CMS-9115-F, FHIR, Healthcare, Hospitals, and Interoperability.
 
 
   The Community Health Systems catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -263,7 +267,18 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: thin
-  composite: 27.0
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 12.1
+      score: 21.9
+      weight: 0.15
+    base: 26.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.68
   coverage:
     artifact_dirs: 19
     catalog_earned: 50.5
@@ -273,13 +288,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 49.9
+    contract_quality: 56.4
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 27.0
+    operational_transparency: 4.8
+  previous_composite: 27.7
   provenance:
     agentic_access: derived
     contracts:
@@ -292,9 +307,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 26.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

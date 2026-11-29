@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -55,6 +59,7 @@ apis:
   slug: dashlane-teams-api
 - baseURL: https://api.dashlane.com/public
   baseurl_source: declared
+  conformant_ops: 1
   description: The Time API from Dashlane — 1 operation(s) for time.
   name: Dashlane Time API
   slug: dashlane-time-api
@@ -222,6 +227,31 @@ common:
   title: ''
   type: Website
   url: https://www.dashlane.com/
+- group: commercial
+  href: https://artifacts.apis.io/dashlane/terms/dashlane-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dashlane-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dashlane/privacy/dashlane-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dashlane-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dashlane/eligibility/dashlane-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dashlane-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dashlane/ai-preferences/dashlane-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dashlane-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dashlane/data-license/dashlane-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dashlane-data-license.yml
 created: '2026-07-17'
 description: Dashlane is a password manager and credential-security platform for individuals, families, and enterprises, protecting against credential reuse, phishing, and account takeover with zero-knowledge encryption, passkey support, and AI-powered phishing detection. For developers, Dashlane publishes a read-only Public API (OpenAPI 3.0) that returns real-time team data — member roles/status/usage metrics, activated devices, and password-health analytics (weak, reused, compromised credentials) — authenticated with a bearer DLP token. Dashlane also ships an open-source CLI (dcli), a GitHub Action for injecting vault secrets into CI/CD, SCIM provisioning, and SSO federation.
 finops:
@@ -238,18 +268,18 @@ modified: '2026-10-06'
 name: Dashlane
 nav: Providers
 network: true
-overview: 'Dashlane publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Teams API and Time API. Tagged areas include Company, Cybersecurity, Password Management, Identity, and Security.
+overview: 'Dashlane publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Teams API and Time API. Tagged areas include Company, Cybersecurity, Password Management, Identity, and Security.
 
 
   The Dashlane catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dashlane''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
+  Dashlane''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, support, engineering blog, and 32 more developer resources.'
 plans:
 - name: Dashlane Plans Pricing
   plan_count: 3
   slug: dashlane-plans-pricing
-random_paper: 16
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -265,23 +295,40 @@ rules:
   slug: dashlane-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 59.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.6
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 54.4
+    contract_quality: 59.3
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 57.0
+    operational_transparency: 28.6
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -298,8 +345,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

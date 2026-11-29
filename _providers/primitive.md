@@ -12,8 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: true
@@ -22,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +38,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 73.2
-  scored_at: '2026-11-06'
+  score: 76.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 76
   human_in_the_loop: 1
@@ -136,11 +139,13 @@ apis:
   slug: primitive-sending-api
 - baseURL: https://api.primitive.dev/v1
   baseurl_source: spec
+  conformant_ops: 0
   description: Operational endpoints such as the unauthenticated health/liveness probe.
   name: Primitive Service API
   slug: primitive-service-api
 - baseURL: https://api.primitive.dev/v1
   baseurl_source: spec
+  conformant_ops: 1
   description: Public Function template registry reads used to browse installable agent templates.
   name: Primitive Templates API
   slug: primitive-templates-api
@@ -272,11 +277,11 @@ modified: '2026-07-17'
 name: Primitive
 nav: Providers
 network: true
-overview: 'Primitive publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agent API, CLI API, and 19 more. Tagged areas include Company and A2A.
+overview: 'Primitive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Account API, Agent API, CLI API, and 19 more. Tagged areas include Company and A2A.
 
 
   The Primitive catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.'
-random_paper: 1
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 113
@@ -292,9 +297,26 @@ rules:
   slug: primitive-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 26.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.79
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 19.5
     catalog_earned_first_party: 0.0
     catalog_gap: 95.5
@@ -304,17 +326,17 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 62.9
+    contract_quality: 64.9
     developer_ergonomics: 8.3
     discoverability: 38.3
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: no_resolvable_host
-  previous_composite: 30.4
+  previous_composite: 30.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -331,8 +353,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

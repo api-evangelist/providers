@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 43.7
-  scored_at: '2026-11-06'
+  score: 52.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 5
-  name: Amplerun Com Agentic Access
+  name: AmpleRun Agentic Access
   operation_count: 104
   slug: amplerun-com-agentic-access
   summary_line: 104 operations · 54 acting · 5 human-in-the-loop
@@ -49,6 +53,7 @@ api_count: 1
 apis:
 - baseURL: https://amplerun-api.spiry.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Profile, sessions, API keys and third-party tokens for the caller.
   name: AmpleRun Account API
   slug: amplerun-com-account-api
@@ -69,11 +74,13 @@ apis:
   slug: amplerun-com-billing-api
 - baseURL: https://amplerun-api.spiry.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Public templates and GPU offers. No credential needed.
   name: AmpleRun Catalog API
   slug: amplerun-com-catalog-api
 - baseURL: https://amplerun-api.spiry.org
   baseurl_source: declared
+  conformant_ops: 3
   description: Liveness, readiness and public status. No credential needed.
   name: AmpleRun Health API
   slug: amplerun-com-health-api
@@ -97,7 +104,7 @@ apis:
   description: SIWE wallet bindings on Base and the payout destination.
   name: AmpleRun Wallets API
   slug: amplerun-com-wallets-api
-artifact_total: 26
+artifact_total: 36
 common:
 - group: agent
   href: https://artifacts.apis.io/amplerun-com/agentic-access/amplerun-com-agentic-access.yml
@@ -251,26 +258,61 @@ common:
   url: https://docs.amplerun.com/start/renter/
 created: '2026-11-01'
 description: AmpleRun is a GPU marketplace founded in 2026 by Spiry Research that enables users to deploy AI models, render videos, and run any compute workload on a single click. Users can also earn by hosting their own GPU resources, with a 10% platform fee included in the price. The platform supports NVIDIA CUDA, AMD, and Apple silicon GPUs, offering a searchable catalog where hosts set their own pricing. AmpleRun provides a developer‑friendly experience with documentation, pricing details, and a sign‑in portal for both renters and hosts.
+finops:
+- has_sources: true
+  method: derived
+  name: AmpleRun Finops
+  primary_unit: ''
+  service_category: ''
+  slug: amplerun-com-finops
+  template: true
 image: https://amplerun.com/brand/amplerun-symbol.svg
 json_schemas:
+- name: ApiKeyView
+  property_count: 7
+  slug: amplerun-com-api-key-view
+- name: DecimalString
+  property_count: 0
+  slug: amplerun-com-decimal-string
 - name: DepositAddress
   property_count: 9
   slug: amplerun-com-deposit-address
+- name: EvmAddress
+  property_count: 0
+  slug: amplerun-com-evm-address
 - name: Job
   property_count: 16
   slug: amplerun-com-job
+- name: MicroAmount
+  property_count: 0
+  slug: amplerun-com-micro-amount
 - name: OfferSummary
   property_count: 46
   slug: amplerun-com-offer-summary
 - name: Quote
   property_count: 21
   slug: amplerun-com-quote
+- name: Rfc3339Utc
+  property_count: 0
+  slug: amplerun-com-rfc3339-utc
+- name: SettingView
+  property_count: 13
+  slug: amplerun-com-setting-view
+- name: Sha256Hash
+  property_count: 0
+  slug: amplerun-com-sha256-hash
 - name: TelemetrySample
   property_count: 2
   slug: amplerun-com-telemetry-sample
 - name: Template
   property_count: 21
   slug: amplerun-com-template
+- name: UUID
+  property_count: 0
+  slug: amplerun-com-uuid
+- name: WalletBinding
+  property_count: 6
+  slug: amplerun-com-wallet-binding
 jsonld:
 - class_count: 26
   name: Amplerun Com Context
@@ -285,7 +327,7 @@ modified: '2026-11-01'
 name: AmpleRun
 nav: Providers
 network: true
-overview: 'AmpleRun publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Admin API, Agents API, and 7 more. Tagged areas include GPU, Marketplace, Artificial Intelligence, Cloud, and Compute.
+overview: 'AmpleRun publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Admin API, Agents API, and 7 more. Tagged areas include GPU, Marketplace, Artificial Intelligence, Cloud, and Compute.
 
 
   The AmpleRun catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -293,13 +335,13 @@ overview: 'AmpleRun publishes 10 API contracts indexed on the [APIs.io](https://
 
   AmpleRun''s developer surface includes authentication, support, documentation, API reference, pricing, getting-started guide, and 26 more developer resources.'
 plans:
-- name: Amplerun Com Plans Pricing
+- name: AmpleRun Plans Pricing
   plan_count: 0
   slug: amplerun-com-plans-pricing
-random_paper: 8
+random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: Amplerun Com Rate Limits
+  name: AmpleRun Rate Limits
   slug: amplerun-com-rate-limits
 rules:
 - authorship: generated
@@ -315,29 +357,52 @@ rules:
     warn: 1
   slug: amplerun-com-rules
 scopes:
-- name: Amplerun Com Scopes
+- name: AmpleRun Scopes
   scope_count: 0
   slug: amplerun-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.2
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 48.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.31
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 64.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 57.9
-    developer_ergonomics: 42.1
-    discoverability: 65.0
-    operational_transparency: 13.2
-  previous_composite: 49.6
+    contract_quality: 67.3
+    developer_ergonomics: 58.8
+    discoverability: 75.0
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -353,21 +418,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 38.9
 security:
 - kind: authentication
-  name: Amplerun Com Authentication
+  name: AmpleRun Authentication
   slug: amplerun-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Amplerun Com Domain Security
+  name: AmpleRun Domain Security
   slug: amplerun-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

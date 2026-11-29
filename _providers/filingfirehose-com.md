@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Filingfirehose Com Agentic Access
+  name: filingfirehose-com Agentic Access
   operation_count: 8
   slug: filingfirehose-com-agentic-access
   summary_line: 8 operations · 1 acting
@@ -170,6 +174,26 @@ common:
   title: ''
   type: SignUp
   url: https://filingfirehose.com/trial
+- group: commercial
+  href: https://artifacts.apis.io/filingfirehose-com/terms/filingfirehose-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/filingfirehose-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/filingfirehose-com/privacy/filingfirehose-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/filingfirehose-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/filingfirehose-com/eligibility/filingfirehose-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/filingfirehose-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/filingfirehose-com/data-license/filingfirehose-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/filingfirehose-com-data-license.yml
 created: '2026-10-30'
 description: FilingFirehose provides a JSON API that delivers structured, normalized SEC EDGAR filings, including detailed 8‑K body‑text parsing, activist 13D tagging, and ATM offering detection. The service offers a free tier and paid plans starting at $29 per month, targeting retail traders, small funds, and fintech analysts. It also supplies CSV exports, webhooks for new filings, and email support, with higher‑tier plans offering full historical archives and priority SLA.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/default.png
@@ -191,21 +215,21 @@ modified: '2026-10-30'
 name: filingfirehose-com
 nav: Providers
 network: true
-overview: 'filingfirehose-com publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Filings API, Meta API, and 1 more. Tagged areas include SEC, EDGAR, Finance, Data API, and JSON.
+overview: 'filingfirehose-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Billing API, Filings API, Meta API, and 1 more. Tagged areas include SEC, EDGAR, Finance, Data API, and JSON.
 
 
   The filingfirehose-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  filingfirehose-com''s developer surface includes engineering blog, documentation, API reference, pricing, support, signup flow, and 17 more developer resources.'
+  filingfirehose-com''s developer surface includes engineering blog, documentation, API reference, pricing, support, signup flow, and 21 more developer resources.'
 plans:
-- name: Filingfirehose Com Plans Pricing
+- name: filingfirehose-com Plans Pricing
   plan_count: 3
   slug: filingfirehose-com-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Filingfirehose Com Rate Limits
+  name: filingfirehose-com Rate Limits
   slug: filingfirehose-com-rate-limits
 rules:
 - authorship: generated
@@ -221,24 +245,47 @@ rules:
     warn: 1
   slug: filingfirehose-com-rules
 score:
-  band: thin
-  composite: 35.4
+  band: developing
+  composite: 41.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.45
+      facet: regulatory
+      mean: 20.6
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.56
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 66.2
     catalog_earned_first_party: 12.0
     catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 49.0
-    developer_ergonomics: 20.7
-    discoverability: 57.5
+    contract_quality: 55.3
+    developer_ergonomics: 30.2
+    discoverability: 61.7
     operational_transparency: 0.0
-  previous_composite: 42.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -254,22 +301,21 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/filingfirehose-com/filingfirehose-com-2026-11-03T132004.png
 security:
 - kind: authentication
-  name: Filingfirehose Com Authentication
+  name: filingfirehose-com Authentication
   slug: filingfirehose-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Filingfirehose Com Domain Security
+  name: filingfirehose-com Domain Security
   slug: filingfirehose-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

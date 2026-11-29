@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 13.2
-  scored_at: '2026-11-06'
+  score: 14.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Energynorth Uk Agentic Access
+  name: energynorth-uk Agentic Access
   operation_count: 3
   slug: energynorth-uk-agentic-access
   summary_line: 3 operations · 1 acting
@@ -192,6 +196,31 @@ common:
   title: ''
   type: Contact
   url: https://energynorth.uk/contact
+- group: commercial
+  href: https://artifacts.apis.io/energynorth-uk/terms/energynorth-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/energynorth-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/energynorth-uk/privacy/energynorth-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/energynorth-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/energynorth-uk/eligibility/energynorth-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/energynorth-uk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/energynorth-uk/ai-preferences/energynorth-uk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/energynorth-uk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/energynorth-uk/data-license/energynorth-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/energynorth-uk-data-license.yml
 created: '2026-10-19'
 description: Energy North UK connects homeowners with verified local tradespeople such as electricians, plumbers, gas engineers, and builders across the United Kingdom. The platform offers free job posting, instant quotes, and a commission‑free marketplace, leveraging AI to match jobs with qualified professionals quickly and transparently.
 image: https://energynorth.uk/images/og-default.png
@@ -215,12 +244,12 @@ overview: 'energynorth-uk is listed with 1 API on the [APIs.io](https://apis.io/
   The energynorth-uk catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  energynorth-uk''s developer surface includes pricing, engineering blog, and 29 more developer resources.'
+  energynorth-uk''s developer surface includes pricing, engineering blog, and 34 more developer resources.'
 plans:
-- name: Energynorth Uk Plans Pricing
+- name: energynorth-uk Plans Pricing
   plan_count: 0
   slug: energynorth-uk-plans-pricing
-random_paper: 10
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -236,21 +265,32 @@ rules:
   slug: energynorth-uk-rules
 score:
   band: emerging
-  composite: 17.8
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.2
+      score: 10.7
+      weight: 0.15
+    base: 25.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.0
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 10.7
-    developer_ergonomics: 3.0
-    discoverability: 75.0
+    contract_quality: 12.7
+    developer_ergonomics: 4.2
+    discoverability: 85.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -260,7 +300,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 23.0
+  previous_composite: 25.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -271,10 +311,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 10.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -282,7 +322,7 @@ score:
 screenshot: https://apis.io/screenshots/energynorth-uk/energynorth-uk-2026-11-03T131523.png
 security:
 - kind: domain-security
-  name: Energynorth Uk Domain Security
+  name: energynorth-uk Domain Security
   slug: energynorth-uk-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.preauth.io/v1
@@ -179,6 +183,11 @@ common:
   title: ''
   type: WellKnown
   url: well-known/preauth-instacash-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/preauth-instacash/compliance/preauth-instacash-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/preauth-instacash-compliance.yml
 created: '2026-07-17'
 description: Preauth is a Latin American fintech (the payment-guarantee product associated with the Instacash / Reevalúa lineage, surfaced via 500 Global) that lets businesses take and manage payment guarantees through card pre-authorization. A merchant creates an order via the REST API, the buyer's card is pre-authorized (funds reserved) through the hosted Preauth widget, and the merchant can later capture all or part of the reserved amount, update it, cancel it to release the hold, or run a card liveness check. It operates across Chile, Colombia, Mexico, Peru, and Argentina and integrates with Izipay, Kushki, dLocal, Stripe, Mercadopago, and Conekta as payment processors. Authentication is a per-request x-auth-token API key, and order lifecycle events are delivered by webhooks.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/preauth-instacash.png
@@ -193,8 +202,8 @@ overview: 'PreAuth (Instacash) publishes 1 API contract indexed on the [APIs.io]
   The PreAuth (Instacash) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  PreAuth (Instacash)''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, sandbox, and 19 more developer resources.'
-random_paper: 12
+  PreAuth (Instacash)''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, sandbox, and 20 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -210,9 +219,26 @@ rules:
   slug: preauth-instacash-rules
 score:
   band: thin
-  composite: 38.9
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.91
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -220,18 +246,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 25.7
+    contract_quality: 26.3
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 38.9
+  previous_composite: 37.9
   provenance:
     conformance: first-party
     contracts:
@@ -246,9 +272,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -256,15 +282,15 @@ score:
 screenshot: https://apis.io/screenshots/preauth-instacash/preauth-instacash-2026-08-17T124847.png
 security:
 - kind: authentication
-  name: Preauth Instacash Authentication
+  name: PreAuth (Instacash) Authentication
   slug: preauth-instacash-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Preauth Instacash Domain Security
+  name: PreAuth (Instacash) Domain Security
   slug: preauth-instacash-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Preauth Instacash Trust Center
+  name: PreAuth (Instacash) Trust Center
   slug: preauth-instacash-trust-center
   summary_line: ISO 27001:2022, SOC 2 Type II
 skill_count: 2

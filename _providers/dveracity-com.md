@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.dveracity.com
@@ -49,7 +53,7 @@ apis:
   description: 'dVeracity API as documented publicly: 91 operations. Contract generated from the documentation by API Evangelist (2026-11-06); not the provider''s own document.'
   name: dVeracity API
   slug: dveracity-com-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: commercial
   href: https://artifacts.apis.io/dveracity-com/plans/dveracity-com-plans-pricing.yml
@@ -178,6 +182,14 @@ coverage:
   state: unreadable
 created: '2026-11-06'
 description: dVeracity provides an enterprise‑grade emissions verification platform built on Open Group standards. It offers Open Footprint, O‑DEF, and PACT‑compliant carbon accounting, enabling organizations to independently verify and report their greenhouse‑gas emissions with transparent, auditable data models and tools.
+finops:
+- has_sources: true
+  method: derived
+  name: dVeracity Finops
+  primary_unit: seat
+  service_category: ''
+  slug: dveracity-com-finops
+  template: false
 json_schemas:
 - name: PostDdmsEnvironmentV1CalculationsRequest
   property_count: 3
@@ -210,10 +222,10 @@ overview: 'dVeracity is listed with 1 API on the [APIs.io](https://apis.io/) net
 
   dVeracity''s developer surface includes authentication, support, documentation, pricing, and 21 more developer resources.'
 plans:
-- name: Dveracity Com Plans Pricing
+- name: dVeracity Plans Pricing
   plan_count: 7
   slug: dveracity-com-plans-pricing
-random_paper: 15
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -228,27 +240,46 @@ rules:
     warn: 2
   slug: dveracity-com-rules
 scopes:
-- name: Dveracity Com Scopes
+- name: dVeracity Scopes
   scope_count: 7
   slug: dveracity-com-scopes
   summary_line: 7 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.0
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 37.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.9
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 66.8
+    artifact_dirs: 23
+    catalog_earned: 69.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.3
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 78.9
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 21.1
+    contract_quality: 24.3
     developer_ergonomics: 26.2
-    discoverability: 61.7
-    operational_transparency: 10.5
+    discoverability: 81.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.6
   provenance:
     conformance: derived
     contracts:
@@ -263,29 +294,30 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Dveracity Com Authentication
+  name: dVeracity Authentication
   slug: dveracity-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dveracity Com Domain Security
+  name: dVeracity Domain Security
   slug: dveracity-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Dveracity Com Vulnerability Disclosure
+  name: dVeracity Vulnerability Disclosure
   slug: dveracity-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Dveracity Com Trust Center
+  name: dVeracity Trust Center
   slug: dveracity-com-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
 slug: dveracity-com
 tags:
 - Company

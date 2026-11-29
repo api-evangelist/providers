@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - baseURL: https://api.volumental.com
@@ -80,7 +84,7 @@ apis:
   description: The Volumental API API from Volumental — 1 operation(s) for volumental api.
   name: Volumental Volumental API
   slug: volumental-volumental-api-api
-artifact_total: 18
+artifact_total: 21
 common:
 - group: design
   href: https://artifacts.apis.io/volumental/rules/volumental-rules.yml
@@ -177,6 +181,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://volumental.com/policy/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/volumental/terms/volumental-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/volumental-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/volumental/privacy/volumental-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/volumental-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/volumental/eligibility/volumental-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/volumental-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/volumental/data-license/volumental-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/volumental-data-license.yml
 coverage:
   checked: '2026-10-15'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract was found despite accessible developer documentation.
@@ -201,12 +225,21 @@ json_schemas:
 - name: GetV1BetaTenantnameResponse
   property_count: 4
   slug: volumental-get-v1-beta-tenantname-response
+- name: GetV1TenantnameResponse
+  property_count: 1
+  slug: volumental-get-v1-tenantname-response
 - name: PatchV1BetaTenantnameInventoryResponse
   property_count: 4
   slug: volumental-patch-v1-beta-tenantname-inventory-response
 - name: PostApiV1RecommendationsResponse
   property_count: 3
   slug: volumental-post-api-v1-recommendations-response
+- name: PostOauthTokenResponse
+  property_count: 3
+  slug: volumental-post-oauth-token-response
+- name: PostV1AuthResponse
+  property_count: 1
+  slug: volumental-post-v1-auth-response
 jsonld:
 - class_count: 13
   name: Volumental Context
@@ -223,8 +256,8 @@ overview: 'Volumental is listed with 8 APIs on the [APIs.io](https://apis.io/) n
   The Volumental catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Volumental''s developer surface includes authentication, API reference, getting-started guide, documentation, engineering blog, support, and 15 more developer resources.'
-random_paper: 15
+  Volumental''s developer surface includes authentication, API reference, getting-started guide, documentation, engineering blog, support, and 19 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -239,24 +272,41 @@ rules:
     warn: 1
   slug: volumental-rules
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.8
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 26.0
-    developer_ergonomics: 29.8
-    discoverability: 79.5
-    operational_transparency: 2.6
-  previous_composite: 32.0
+    contract_quality: 29.3
+    developer_ergonomics: 47.6
+    discoverability: 91.1
+    operational_transparency: 4.8
+  previous_composite: 34.8
   provenance:
     conformance: derived
     contracts:
@@ -270,10 +320,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

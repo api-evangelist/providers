@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -192,14 +196,14 @@ modified: '2026-07-21'
 name: Tessian
 nav: Providers
 network: true
-overview: 'Tessian publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Beta Endpoints API and Endpoints API. Tagged areas include Company, Enterprise, Email Security, Cybersecurity, and Data Loss Prevention.
+overview: 'Tessian publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Beta Endpoints API and Endpoints API. Tagged areas include Company, Enterprise, Email Security, Cybersecurity, and Data Loss Prevention.
 
 
   The Tessian catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Tessian''s developer surface includes documentation, API reference, authentication, support, and 16 more developer resources.'
-random_paper: 15
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -215,23 +219,40 @@ rules:
   slug: tessian-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.08
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 18.2
-    contract_quality: 51.8
+    contract_quality: 56.4
     developer_ergonomics: 44.6
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 32.7
+    operational_transparency: 4.8
+  previous_composite: 34.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -247,9 +268,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

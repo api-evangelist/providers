@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.0
-  scored_at: '2026-11-06'
+  score: 14.6
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: API for ASAPIO Integration Add‑on connecting SAP to cloud platforms.
@@ -130,6 +134,11 @@ common:
   title: ''
   type: Blog
   url: https://asapio.com/blog/
+- group: other
+  href: https://artifacts.apis.io/asapio/privacy/asapio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/asapio-privacy-policy.yml
 coverage:
   checked: '2026-10-16'
   detail: Documentation pages exist but no OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts were found.
@@ -168,7 +177,7 @@ overview: 'ASAPIO is listed with 4 APIs on the [APIs.io](https://apis.io/) netwo
   The ASAPIO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ASAPIO''s developer surface includes changelog, documentation, getting-started guide, API reference, support, engineering blog, and 11 more developer resources.'
+  ASAPIO''s developer surface includes changelog, documentation, getting-started guide, API reference, support, engineering blog, and 12 more developer resources.'
 random_paper: 13
 rules:
 - authorship: generated
@@ -184,24 +193,35 @@ rules:
     warn: 1
   slug: asapio-rules
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 32.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.99
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 55.8
+    artifact_dirs: 21
+    catalog_earned: 52.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 44.3
+    catalog_gap: 47.9
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 28.6
+    access_clarity: 43.5
     contract_governance: 22.0
-    contract_quality: 20.9
-    developer_ergonomics: 17.9
+    contract_quality: 21.6
+    developer_ergonomics: 35.7
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 35.6
+    operational_transparency: 14.3
+  previous_composite: 32.0
   provenance:
     conformance: derived
     contracts:
@@ -215,10 +235,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -226,7 +246,7 @@ score:
 screenshot: https://apis.io/screenshots/asapio/asapio-2026-11-03T121150.png
 security:
 - kind: domain-security
-  name: Asapio Domain Security
+  name: ASAPIO Domain Security
   slug: asapio-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: asapio

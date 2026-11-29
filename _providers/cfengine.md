@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - baseURL: https://hub.cfengine.com
@@ -90,7 +94,7 @@ apis:
   description: The User API from Cfengine — 2 operation(s) for user.
   name: Cfengine User API
   slug: cfengine-user-api
-artifact_total: 22
+artifact_total: 49
 common:
 - group: design
   href: https://artifacts.apis.io/cfengine/rules/cfengine-rules.yml
@@ -236,6 +240,12 @@ json_schemas:
 - name: DeleteApiBuildProjects1ModulesAutorunResponse
   property_count: 17
   slug: cfengine-delete-api-build-projects1-modules-autorun-response
+- name: DeleteApiHostsDeletePermanentlySha2123F85B38189008Ae12Be159F
+  property_count: 2
+  slug: cfengine-delete-api-hosts-delete-permanently-sha2123-f85-b38189008-ae12-be159-f
+- name: GetApiApiidResponse
+  property_count: 6
+  slug: cfengine-get-api-apiid-response
 - name: GetApiBuildBuildidResponse
   property_count: 17
   slug: cfengine-get-api-build-buildid-response
@@ -245,12 +255,87 @@ json_schemas:
 - name: GetApiBuildModulesAutorun100Response
   property_count: 16
   slug: cfengine-get-api-build-modules-autorun100-response
+- name: GetApiCmdbV2HostkeyHostkeyidResponse
+  property_count: 2
+  slug: cfengine-get-api-cmdb-v2-hostkey-hostkeyid-response
+- name: GetApiCmdbV2HostkeyResponse
+  property_count: 2
+  slug: cfengine-get-api-cmdb-v2-hostkey-response
+- name: GetApiCmdbV2SubentryHostkeyTypeNameResponse
+  property_count: 4
+  slug: cfengine-get-api-cmdb-v2-subentry-hostkey-type-name-response
+- name: GetApiHostsHostidResponse
+  property_count: 3
+  slug: cfengine-get-api-hosts-hostid-response
+- name: GetApiInventoryAttributesDictionaryResponse
+  property_count: 7
+  slug: cfengine-get-api-inventory-attributes-dictionary-response
+- name: GetApiRbacUserPermissionsResponse
+  property_count: 6
+  slug: cfengine-get-api-rbac-user-permissions-response
+- name: GetApiRoleRoleidResponse
+  property_count: 4
+  slug: cfengine-get-api-role-roleid-response
+- name: GetApiRoleRolenamePermissionsResponse
+  property_count: 6
+  slug: cfengine-get-api-role-rolename-permissions-response
+- name: GetApiUserUsernameResponse
+  property_count: 6
+  slug: cfengine-get-api-user-username-response
 - name: PatchApiBuildProjects1ModulesAutorunResponse
   property_count: 17
   slug: cfengine-patch-api-build-projects1-modules-autorun-response
+- name: PatchApiInventoryAttributesDictionaryAttributesdictionaryidR
+  property_count: 2
+  slug: cfengine-patch-api-inventory-attributes-dictionary-attributesdictionaryid-r
+- name: PatchApiInventoryAttributesDictionaryAttributesdictionaryidR2
+  property_count: 6
+  slug: cfengine-patch-api-inventory-attributes-dictionary-attributesdictionaryid-r2
+- name: PostApiAiTextToSqlRequest
+  property_count: 1
+  slug: cfengine-post-api-ai-text-to-sql-request
+- name: PostApiAiTextToSqlResponse
+  property_count: 3
+  slug: cfengine-post-api-ai-text-to-sql-response
+- name: PostApiApiidRequest
+  property_count: 3
+  slug: cfengine-post-api-apiid-request
+- name: PostApiApiidResponse
+  property_count: 2
+  slug: cfengine-post-api-apiid-response
 - name: PostApiBuildProjects1ModulesAutorunResponse
   property_count: 17
   slug: cfengine-post-api-build-projects1-modules-autorun-response
+- name: PostApiCmdbV2HostkeyRequest
+  property_count: 6
+  slug: cfengine-post-api-cmdb-v2-hostkey-request
+- name: PostApiCmdbV2HostkeyResponse
+  property_count: 1
+  slug: cfengine-post-api-cmdb-v2-hostkey-response
+- name: PostApiHostsRestoreDeletedSha2123F85B38189008Ae12Be159Fb9615
+  property_count: 2
+  slug: cfengine-post-api-hosts-restore-deleted-sha2123-f85-b38189008-ae12-be159-fb9615
+- name: PostApiRoleRoleidRequest
+  property_count: 3
+  slug: cfengine-post-api-role-roleid-request
+- name: PostApiRoleRolenamePermissionsRequest
+  property_count: 1
+  slug: cfengine-post-api-role-rolename-permissions-request
+- name: PostApiUserUsernameRequest
+  property_count: 4
+  slug: cfengine-post-api-user-username-request
+- name: PostApiUserUsernameUnlockResponse
+  property_count: 1
+  slug: cfengine-post-api-user-username-unlock-response
+- name: PutApiRoleRoleidRequest
+  property_count: 3
+  slug: cfengine-put-api-role-roleid-request
+- name: PutApiRoleRolenamePermissionsRequest
+  property_count: 1
+  slug: cfengine-put-api-role-rolename-permissions-request
+- name: PutApiUserUsernameRequest
+  property_count: 4
+  slug: cfengine-put-api-user-username-request
 jsonld:
 - class_count: 45
   name: Cfengine Context
@@ -268,7 +353,7 @@ overview: 'Cfengine is listed with 10 APIs on the [APIs.io](https://apis.io/) ne
 
 
   Cfengine''s developer surface includes CLI, changelog, authentication, API reference, documentation, engineering blog, getting-started guide, and 21 more developer resources.'
-random_paper: 15
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -284,23 +369,40 @@ rules:
   slug: cfengine-rules
 score:
   band: thin
-  composite: 28.9
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.27
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 25.9
-    developer_ergonomics: 41.7
-    discoverability: 62.5
-    operational_transparency: 15.8
-  previous_composite: 36.6
+    contract_quality: 29.2
+    developer_ergonomics: 64.3
+    discoverability: 80.4
+    operational_transparency: 28.6
+  previous_composite: 38.3
   provenance:
     conformance: derived
     contracts:
@@ -314,10 +416,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

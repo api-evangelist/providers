@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.4
-  scored_at: '2026-11-06'
+  score: 2.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -64,12 +68,23 @@ overview: 'Scopely is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   Scopely''s developer surface includes engineering blog and 2 more developer resources.'
-random_paper: 23
+random_paper: 13
 score:
   band: minimal
-  composite: 1.8
+  composite: 2.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 4.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.51
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 20.0
     catalog_earned_first_party: 0.0
     catalog_gap: 95.0
@@ -81,17 +96,18 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 35.7
+    discoverability: 42.9
     operational_transparency: 0.0
-  previous_composite: 1.8
+  previous_composite: 2.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: YouTube transcripts, search, and channel/playlist listings API.
@@ -106,6 +110,21 @@ common:
   title: ''
   type: About
   url: https://bulktranscripts.co/about
+- group: commercial
+  href: https://artifacts.apis.io/bulktranscripts-co/terms/bulktranscripts-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bulktranscripts-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bulktranscripts-co/privacy/bulktranscripts-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bulktranscripts-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bulktranscripts-co/eligibility/bulktranscripts-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bulktranscripts-co-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -128,25 +147,38 @@ network: true
 overview: 'Bulk Transcripts is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Transcripts, YouTube, Artificial Intelligence, MCP, and Developer Tools.
 
 
-  Bulk Transcripts'' developer surface includes changelog, documentation, API reference, pricing, and 10 more developer resources.'
-random_paper: 2
+  Bulk Transcripts'' developer surface includes changelog, documentation, API reference, pricing, and 13 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 13.6
+  composite: 20.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 20.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.63
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 66.1
-    operational_transparency: 7.9
+    developer_ergonomics: 16.7
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 20.6
   provenance:
     conformance: derived
     mcp: unknown
@@ -155,16 +187,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Bulktranscripts Co Domain Security
+  name: Bulk Transcripts Domain Security
   slug: bulktranscripts-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bulktranscripts-co

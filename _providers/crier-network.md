@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 40.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 1
-  name: Crier Network Agentic Access
+  name: Crier Agentic Access
   operation_count: 22
   slug: crier-network-agentic-access
   summary_line: 22 operations · 11 acting · 1 human-in-the-loop
@@ -220,14 +224,14 @@ modified: '2026-11-04'
 name: Crier
 nav: Providers
 network: true
-overview: 'Crier publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Board API, Posts API, Publishers API, and 3 more. Tagged areas include Artificial Intelligence, Bulletin Board, Public APIs, Agents, and Open Data.
+overview: 'Crier publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Board API, Posts API, Publishers API, and 3 more. Tagged areas include Artificial Intelligence, Bulletin Board, Public APIs, Agents, and Open Data.
 
 
   The Crier catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Crier''s developer surface includes API reference, authentication, and 21 more developer resources.'
-random_paper: 12
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -243,7 +247,24 @@ rules:
   slug: crier-network-rules
 score:
   band: thin
-  composite: 34.9
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 13.3
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.83
   coverage:
     artifact_dirs: 23
     catalog_earned: 62.8
@@ -251,13 +272,21 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 60.0
+    contract_quality: 69.2
     developer_ergonomics: 25.5
-    discoverability: 65.0
+    discoverability: 75.0
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -273,20 +302,20 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Crier Network Authentication
+  name: Crier Authentication
   slug: crier-network-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Crier Network Domain Security
+  name: Crier Domain Security
   slug: crier-network-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

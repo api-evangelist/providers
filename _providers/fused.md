@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 15.9
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - baseURL: https://www.fused.io
@@ -84,7 +88,7 @@ apis:
   description: The User API from Fused — 1 operation(s) for user.
   name: Fused User API
   slug: fused-user-api
-artifact_total: 21
+artifact_total: 38
 common:
 - group: commercial
   href: https://artifacts.apis.io/fused/plans/fused-plans-pricing.yml
@@ -215,12 +219,48 @@ finops:
   template: false
 image: https://framerusercontent.com/images/feIc3iYdxE3MTKtAmkh9qGbbz4.png
 json_schemas:
+- name: DeleteFilesDeleteResponse
+  property_count: 1
+  slug: fused-delete-files-delete-response
+- name: DeleteSecretsSelfUserKeyResponse
+  property_count: 1
+  slug: fused-delete-secrets-self-user-key-response
+- name: GetFilesFileidResponse
+  property_count: 1
+  slug: fused-get-files-fileid-response
+- name: GetSecretsSelfUserKeyResponse
+  property_count: 2
+  slug: fused-get-secrets-self-user-key-response
+- name: GetSecretsSelfUserResponse
+  property_count: 1
+  slug: fused-get-secrets-self-user-response
+- name: GetServerV1SecretsSelfUserOpenaiapikeyResponse
+  property_count: 2
+  slug: fused-get-server-v1-secrets-self-user-openaiapikey-response
+- name: GetServerV1SecretsSelfUserResponse
+  property_count: 1
+  slug: fused-get-server-v1-secrets-self-user-response
 - name: GetUdfSelfResponse
   property_count: 10
   slug: fused-get-udf-self-response
 - name: GetUserSelfResponse
   property_count: 7
   slug: fused-get-user-self-response
+- name: PostFilesFileidResponse
+  property_count: 1
+  slug: fused-post-files-fileid-response
+- name: PostSecretsSelfUserRequest
+  property_count: 2
+  slug: fused-post-secrets-self-user-request
+- name: PostServerV1RealtimeYourclientidRequest
+  property_count: 4
+  slug: fused-post-server-v1-realtime-yourclientid-request
+- name: PostServerV1SecretsSelfUserRequest
+  property_count: 2
+  slug: fused-post-server-v1-secrets-self-user-request
+- name: PostServerV1UserSelfRequest
+  property_count: 1
+  slug: fused-post-server-v1-user-self-request
 - name: PostSessionTokenByAccessTokenCanvastokenResponse
   property_count: 3
   slug: fused-post-session-token-by-access-token-canvastoken-response
@@ -233,6 +273,21 @@ json_schemas:
 - name: PostUserSelfResponse
   property_count: 7
   slug: fused-post-user-self-response
+- name: PutFilesFileidRequest
+  property_count: 1
+  slug: fused-put-files-fileid-request
+- name: PutFilesFileidResponse
+  property_count: 1
+  slug: fused-put-files-fileid-response
+- name: PutSecretsSelfUserKeyRequest
+  property_count: 1
+  slug: fused-put-secrets-self-user-key-request
+- name: PutSecretsSelfUserKeyResponse
+  property_count: 1
+  slug: fused-put-secrets-self-user-key-response
+- name: PutServerV1SecretsSelfUserOpenaiapikeyRequest
+  property_count: 1
+  slug: fused-put-server-v1-secrets-self-user-openaiapikey-request
 jsonld:
 - class_count: 30
   name: Fused Context
@@ -257,7 +312,7 @@ plans:
 - name: Fused Price Estimates
   plan_count: 0
   slug: fused-price-estimates
-random_paper: 7
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -273,23 +328,40 @@ rules:
   slug: fused-rules
 score:
   band: developing
-  composite: 39.9
+  composite: 44.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 42.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.19
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 27.3
-    developer_ergonomics: 38.1
+    contract_quality: 31.1
+    developer_ergonomics: 50.0
     discoverability: 69.6
-    operational_transparency: 7.9
-  previous_composite: 47.0
+    operational_transparency: 14.3
+  previous_composite: 44.2
   provenance:
     conformance: first-party
     contracts:
@@ -303,10 +375,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

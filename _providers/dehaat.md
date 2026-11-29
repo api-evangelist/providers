@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -82,6 +86,26 @@ common:
   title: ''
   type: Security
   url: https://agrevolution.in/responsible-disclosure
+- group: commercial
+  href: https://artifacts.apis.io/dehaat/terms/dehaat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dehaat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dehaat/privacy/dehaat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dehaat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dehaat/eligibility/dehaat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dehaat-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dehaat/data-license/dehaat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dehaat-data-license.yml
 created: '2026-07-17'
 description: DeHaat (Green Agrevolution Private Limited) is one of India's largest full-stack agritech platforms, connecting smallholder farmers from "seed to market" through a phygital network of 11,000+ DeHaat Centres and 503 Farmer Producer Organisations across 12+ agrarian states. Founded in 2012 by IIT/IIM alumni, the platform serves 1.8 million+ farmers with agri-inputs (seeds, fertilizers, crop protection), AI-enabled crop advisory in multiple regional languages for 30+ crops, soil analysis, crop-health monitoring, market linkage for harvested produce, and agri-financing. Backed by Prosus Ventures and others, DeHaat operates a franchisee micro-entrepreneur model that raises farmer net incomes 30-50% while making procurement more predictable for buyers. This profile was surfaced as a portfolio company of prosus-ventures; the company publishes no public developer API portal or OpenAPI at this time, so enrichment is limited to identity, corporate link-properties, and security posture.
 image: https://agrevolution.in/assets/images/favicon.png
@@ -93,13 +117,24 @@ network: true
 overview: 'DeHaat is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AgTech, Agriculture, Marketplace, and Rural.
 
 
-  DeHaat''s developer surface includes support, engineering blog, and 8 more developer resources.'
-random_paper: 15
+  DeHaat''s developer surface includes support, engineering blog, and 12 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 12.6
+  composite: 14.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 14.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.52
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,12 +142,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -120,15 +155,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 12.6
+  previous_composite: 14.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -137,11 +173,11 @@ score:
 screenshot: https://apis.io/screenshots/dehaat/dehaat-2026-07-25T211629.png
 security:
 - kind: domain-security
-  name: Dehaat Domain Security
+  name: DeHaat Domain Security
   slug: dehaat-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Dehaat Vulnerability Disclosure
+  name: DeHaat Vulnerability Disclosure
   slug: dehaat-vulnerability-disclosure
   summary_line: no policy recorded
 slug: dehaat

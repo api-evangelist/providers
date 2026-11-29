@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Bodytrace Agentic Access
+  name: BodyTrace Agentic Access
   operation_count: 6
   slug: bodytrace-agentic-access
   summary_line: 6 operations · 1 acting
@@ -94,6 +98,11 @@ collections:
   name: BodyTrace RPM Data API
   slug: open-bodytrace
 common:
+- group: other
+  href: https://artifacts.apis.io/bodytrace/capabilities/bodytrace-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bodytrace-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bodytrace/agentic-access/bodytrace-agentic-access.yml
   title: ''
@@ -141,7 +150,7 @@ description: BodyTrace makes cellular-connected remote patient monitoring (RPM) 
 finops:
 - has_sources: true
   method: generated
-  name: Bodytrace Finops
+  name: BodyTrace Finops
   primary_unit: ''
   service_category: Healthcare and Medical Devices
   slug: bodytrace-finops
@@ -152,21 +161,21 @@ modified: '2026-07-05'
 name: BodyTrace
 nav: Providers
 network: true
-overview: 'BodyTrace publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Data Messages API, Devices API, and 2 more. Tagged areas include Remote Patient Monitoring, RPM, Cellular, Medical Devices, and Digital Health.
+overview: 'BodyTrace publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Alerts API, Data Messages API, Devices API, and 2 more. Tagged areas include Remote Patient Monitoring, RPM, Cellular, Medical Devices, and Digital Health.
 
 
   The BodyTrace catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BodyTrace''s developer surface includes authentication, documentation, and 7 more developer resources.'
+  BodyTrace''s developer surface includes authentication, documentation, and 8 more developer resources.'
 plans:
-- name: Bodytrace Plans Pricing
+- name: BodyTrace Plans Pricing
   plan_count: 2
   slug: bodytrace-plans-pricing
 random_paper: 21
 rate_limits:
 - limit_count: 3
-  name: Bodytrace Rate Limits
+  name: BodyTrace Rate Limits
   slug: bodytrace-rate-limits
 rules:
 - authorship: generated
@@ -183,9 +192,26 @@ rules:
   slug: bodytrace-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.11
+      facet: regulatory
+      mean: 12.1
+      score: 4.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 28.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.31
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -193,13 +219,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 50.2
+    contract_quality: 55.2
     developer_ergonomics: 22.6
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 29.1
+    operational_transparency: 7.1
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     contracts:
@@ -212,9 +238,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -222,11 +248,11 @@ score:
 screenshot: https://apis.io/screenshots/bodytrace/bodytrace-2026-07-25T203525.png
 security:
 - kind: authentication
-  name: Bodytrace Authentication
+  name: BodyTrace Authentication
   slug: bodytrace-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Bodytrace Domain Security
+  name: BodyTrace Domain Security
   slug: bodytrace-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: bodytrace

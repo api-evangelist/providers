@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-11-06'
+  score: 42.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -53,53 +57,142 @@ apis:
   baseurl_source: declared
   description: The Auth API from Profit Rhino — 1 operation(s) for auth.
   name: Profit Rhino Auth API
+  phrasing_intents:
+  - id: Auth_POST_Login
+    intent: Log in a user
+    question: How do I log in a user with a username and password?
+  phrasing_ops: 1
   slug: profit-rhino-auth-api
 - baseURL: https://secure.profitrhino.com/api
   baseurl_source: declared
   description: The BusinessInformation API from Profit Rhino — 1 operation(s) for businessinformation.
   name: Profit Rhino Business Information API
+  phrasing_intents:
+  - id: BusinessInformation_GET_Get
+    intent: Get a business type
+    question: What details does ProfitRhino hold for a business type?
+  phrasing_ops: 1
   slug: profit-rhino-businessinformation-api
 - baseURL: https://secure.profitrhino.com/api
   baseurl_source: declared
   description: The Manufacturer API from Profit Rhino — 2 operation(s) for manufacturer.
   name: Profit Rhino Manufacturer API
+  phrasing_intents:
+  - id: Manufacturer_GET_getBrand
+    intent: Search brands
+    question: How do I find a brand by keyword?
+  - id: Manufacturer_GET_getManufacturer
+    intent: Search manufacturers
+    question: How do I find a manufacturer by keyword?
+  phrasing_ops: 2
   slug: profit-rhino-manufacturer-api
 - baseURL: https://secure.profitrhino.com/api
   baseurl_source: declared
   description: The OptionBoard API from Profit Rhino — 2 operation(s) for optionboard.
   name: Profit Rhino Option Board API
+  phrasing_intents:
+  - id: OptionBoard_GET_Get
+    intent: Get an option mask
+    question: How do I look up one option mask by its ID?
+  - id: OptionBoard_GET_GetAll
+    intent: Search option masks
+    question: How do I find option masks that match a keyword?
+  phrasing_ops: 2
   slug: profit-rhino-optionboard-api
 - baseURL: https://secure.profitrhino.com/api
   baseurl_source: declared
   description: The PartCategory API from Profit Rhino — 5 operation(s) for partcategory.
   name: Profit Rhino Part Category API
+  phrasing_intents:
+  - id: PartCategory_GET_GetAll
+    intent: List part categories
+    question: What part categories exist in ProfitRhino?
+  - id: PartCategory_GET_Get
+    intent: Get a part category
+    question: How do I look up one part category by id?
+  - id: PartCategory_GET_GetAllProducLines
+    intent: List product lines in a part category
+    question: Which product lines belong to a given part category?
+  - id: PartCategory_GET_GetProducLine
+    intent: Get a product line
+    question: How do I fetch one product line by id?
+  - id: PartCategory_GET_GetAllProducLine
+    intent: List product lines
+    question: Which product lines are defined in the system?
+  phrasing_ops: 5
   slug: profit-rhino-partcategory-api
 - baseURL: https://secure.profitrhino.com/api
   baseurl_source: declared
   description: The Parts API from Profit Rhino — 4 operation(s) for parts.
   name: Profit Rhino Parts API
+  phrasing_intents:
+  - id: Parts_GET_Get
+    intent: Get a part
+    question: How do I look up one part by its ID?
+  - id: Parts_GET_GetPartTasks
+    intent: List a part's task assignments
+    question: Which tasks are assigned to a given part?
+  - id: Parts_GET_GetPartVendors
+    intent: List a part's vendors
+    question: Who supplies a particular part?
+  - id: Parts_GET_Partbyproductline
+    intent: List parts of a product line
+    question: What parts belong to a product line?
+  phrasing_ops: 4
   slug: profit-rhino-parts-api
 - baseURL: https://secure.profitrhino.com/api
   baseurl_source: declared
   description: The PartsMarkup API from Profit Rhino — 1 operation(s) for partsmarkup.
   name: Profit Rhino Parts Markup API
+  phrasing_intents:
+  - id: PartsMarkup_GET_GetAllMarkups
+    intent: List all parts markups for an account
+    question: What parts markups are set up on my Profit Rhino account?
+  phrasing_ops: 1
   slug: profit-rhino-partsmarkup-api
 - baseURL: https://secure.profitrhino.com/api
   baseurl_source: declared
   description: The TaskCategory API from Profit Rhino — 3 operation(s) for taskcategory.
   name: Profit Rhino Task Category API
+  phrasing_intents:
+  - id: TaskCategory_GET_Categories
+    intent: List task categories
+    question: What task categories exist in ProfitRhino?
+  - id: TaskCategory_GET_GetCategory
+    intent: Get a task category
+    question: How do I look up one task category by ID?
+  - id: TaskCategory_GET_GetAllSubCategories
+    intent: List subcategories of a category
+    question: Which categories sit under a parent category?
+  phrasing_ops: 3
   slug: profit-rhino-taskcategory-api
 - baseURL: https://secure.profitrhino.com/api
   baseurl_source: declared
   description: The Tasks API from Profit Rhino — 2 operation(s) for tasks.
   name: Profit Rhino Tasks API
+  phrasing_intents:
+  - id: Tasks_GET_GetAll
+    intent: List tasks in a category
+    question: What tasks are in a particular category?
+  - id: Tasks_GET_GetAllTasks
+    intent: List all tasks
+    question: Which tasks exist across the whole system?
+  phrasing_ops: 2
   slug: profit-rhino-tasks-api
 - baseURL: https://secure.profitrhino.com/api
   baseurl_source: declared
   description: The Vendors API from Profit Rhino — 2 operation(s) for vendors.
   name: Profit Rhino Vendors API
+  phrasing_intents:
+  - id: Vendors_GET_GetAll
+    intent: List vendors
+    question: Which vendors are in my ProfitRhino account?
+  - id: Vendors_GET_Get
+    intent: Get a vendor
+    question: How do I look up one vendor by ID?
+  phrasing_ops: 2
   slug: profit-rhino-vendors-api
-artifact_total: 33
+artifact_total: 43
 common:
 - group: other
   href: https://artifacts.apis.io/profit-rhino/capabilities/profit-rhino-capability-edges.yml
@@ -222,27 +315,82 @@ common:
   title: ''
   type: Blog
   url: https://profitrhino.com/blog/
+- group: commercial
+  href: https://artifacts.apis.io/profit-rhino/terms/profit-rhino-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/profit-rhino-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/profit-rhino/privacy/profit-rhino-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/profit-rhino-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/profit-rhino/eligibility/profit-rhino-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/profit-rhino-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/profit-rhino/ai-preferences/profit-rhino-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/profit-rhino-ai-preferences.yml
 created: '2026-10-28'
 description: Profit Rhino is a flat‑rate service platform that partners with Callahan Roach, the pioneer of flat‑rate pricing in the HVAC industry. Founded in 2019, the platform provides contractors with tools to simplify quoting, increase profitability, and streamline operations. By integrating Callahan Roach’s extensive flat‑rate guides—covering over 60 million repairs—and modern technology, Profit Rhino offers features such as SmartPrice, Integrate, and C.A.P to help residential trade professionals manage pricing, scheduling, and customer communication, reducing diagnostic fees and growing contractor businesses.
+finops:
+- has_sources: true
+  method: derived
+  name: Profit Rhino Finops
+  primary_unit: seat
+  service_category: ''
+  slug: profit-rhino-finops
+  template: false
 json_schemas:
+- name: AuthModel
+  property_count: 3
+  slug: profit-rhino-auth-model
+- name: PRResponse_BrandsModel_
+  property_count: 3
+  slug: profit-rhino-prresponse-brands-model
 - name: PRResponse_BusinessInformationViewModelV2_
   property_count: 3
   slug: profit-rhino-prresponse-business-information-view-model-v2
+- name: PRResponse_CategoriesModel_
+  property_count: 3
+  slug: profit-rhino-prresponse-categories-model
 - name: PRResponse_List_VendorsViewModel_
   property_count: 3
   slug: profit-rhino-prresponse-list-vendors-view-model
+- name: PRResponse_LoginModel_
+  property_count: 3
+  slug: profit-rhino-prresponse-login-model
+- name: PRResponse_ManufacturersModel_
+  property_count: 3
+  slug: profit-rhino-prresponse-manufacturers-model
+- name: PRResponse_OptionMaskModel_
+  property_count: 3
+  slug: profit-rhino-prresponse-option-mask-model
+- name: PRResponse_optionmasksModel_
+  property_count: 3
+  slug: profit-rhino-prresponse-optionmasks-model
 - name: PRResponse_PartCategoryProductLinesModel_
   property_count: 3
   slug: profit-rhino-prresponse-part-category-product-lines-model
 - name: PRResponse_PartVendorsResultModel_
   property_count: 3
   slug: profit-rhino-prresponse-part-vendors-result-model
+- name: PRResponse_PartsMarkupModel_
+  property_count: 3
+  slug: profit-rhino-prresponse-parts-markup-model
 - name: PRResponse_ProductLineDescriptionModel_
   property_count: 3
   slug: profit-rhino-prresponse-product-line-description-model
 - name: PRResponse_ProductLineDescriptionsModel_
   property_count: 3
   slug: profit-rhino-prresponse-product-line-descriptions-model
+- name: PRResponse_TasksModel_
+  property_count: 3
+  slug: profit-rhino-prresponse-tasks-model
 jsonld:
 - class_count: 62
   name: Profit Rhino Context
@@ -253,13 +401,13 @@ modified: '2026-10-28'
 name: Profit Rhino
 nav: Providers
 network: true
-overview: 'Profit Rhino publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Business Information API, Manufacturer API, and 7 more. Tagged areas include Company, Flat Rate, Contractor, HVAC, and Software.
+overview: 'Profit Rhino publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Auth API, Business Information API, Manufacturer API, and 7 more. Tagged areas include Company, Flat-rate, Contractor, HVAC, and Software.
 
 
   The Profit Rhino catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Profit Rhino''s developer surface includes authentication, API reference, getting-started guide, documentation, pricing, support, engineering blog, and 19 more developer resources.'
+  Profit Rhino''s developer surface includes authentication, API reference, getting-started guide, documentation, pricing, support, engineering blog, and 23 more developer resources.'
 plans:
 - name: Profit Rhino Plans Pricing
   plan_count: 3
@@ -280,29 +428,46 @@ rules:
   slug: profit-rhino-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.53
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 72.0
+    artifact_dirs: 35
+    catalog_earned: 75.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.0
+    catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 1.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 70.2
     contract_governance: 19.7
-    contract_quality: 56.4
-    developer_ergonomics: 36.2
-    discoverability: 69.6
-    operational_transparency: 10.5
+    contract_quality: 61.4
+    developer_ergonomics: 54.0
+    discoverability: 80.4
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.9
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,10 +483,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -362,10 +527,10 @@ skills:
 slug: profit-rhino
 tags:
 - Company
-- Flat Rate
+- Flat-rate
 - Contractor
 - HVAC
 - Software
-- sales-tool
+- Sales Tool
 website: https://profitrhino.com/
 ---

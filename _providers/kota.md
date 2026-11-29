@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-06'
+  score: 47.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 0
@@ -563,6 +567,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/kota-api-reference-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/kota/terms/kota-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kota-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kota/privacy/kota-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kota-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kota/compliance/kota-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kota-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kota/eligibility/kota-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kota-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kota/ai-preferences/kota-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kota-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kota/data-license/kota-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kota-data-license.yml
 created: '2026-07-17'
 description: Kota is a Dublin-headquartered employee benefits platform that gives payroll, HR and employer-of-record platforms embedded access to health insurance, workplace pensions, life assurance, flexible benefits and spend cards across Ireland, the UK, Spain and other markets. Kota Embedded is sold as three developer products — a Hosted redirect experience, an Embed JavaScript SDK (Kota.js) that drops themed employer and employee benefit UIs into a partner platform, and a full REST API for building a completely custom benefits journey. The Kota API is an OpenAPI 3.1 contract at api.kota.io covering employers, employees, groups, group policies, policies, plans, health insurance quotes and offers, contribution reports, associated persons/dependents, and a family of intent resources (group quote, group policy, enrolment, dependents management, policy amendment, policy import) that model each step of the benefits lifecycle. Authentication is API key bearer tokens with pk_test_/pk_live_
   prefixes, POST requests accept an Idempotency-Key header, errors conform to RFC 9457 Problem Details, and a large webhook catalog (v1 and v2 event families) publishes employer, employee, group, policy, quote and contribution-report state changes.
@@ -580,18 +614,18 @@ modified: '2026-07-19'
 name: Kota
 nav: Providers
 network: true
-overview: 'Kota publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Associated Persons API, Contribution Reports API, Dependents Management Intents API, and 21 more. Tagged areas include Company, Fintech, Insurance, Employee Benefits, and Health Insurance.
+overview: 'Kota publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Associated Persons API, Contribution Reports API, Dependents Management Intents API, and 21 more. Tagged areas include Company, Fintech, Insurance, Employee Benefits, and Health Insurance.
 
 
   The Kota catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kota''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
+  Kota''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 40 more developer resources.'
 plans:
 - name: Kota Plans Pricing
   plan_count: 3
   slug: kota-plans-pricing
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -607,22 +641,39 @@ rules:
   slug: kota-rules
 score:
   band: strong
-  composite: 65.7
+  composite: 66.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.13
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
-    contract_quality: 62.0
+    contract_quality: 65.3
     developer_ergonomics: 74.4
     discoverability: 71.7
-    operational_transparency: 34.2
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -631,7 +682,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 64.6
+  previous_composite: 66.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -652,8 +703,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 31.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 44.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -147,8 +151,8 @@ apis:
     question: How is one particular server running my application performing?
   phrasing_ops: 21
   slug: new-relic-applications-api
-- baseURL: https://api.newrelic.com/v2/
-  baseurl_source: declared
+- baseURL: https://insights-collector.newrelic.com
+  baseurl_source: contract
   description: Custom event ingestion endpoints
   name: New Relic Events API
   phrasing_intents:
@@ -170,8 +174,8 @@ apis:
     question: How is one specific key transaction performing right now?
   phrasing_ops: 2
   slug: new-relic-get-api
-- baseURL: https://api.newrelic.com/v2/
-  baseurl_source: declared
+- baseURL: https://log-api.newrelic.com
+  baseurl_source: contract
   description: Log data ingestion endpoints
   name: New Relic Logs API
   phrasing_intents:
@@ -180,8 +184,8 @@ apis:
     question: How do I ship my application's log lines straight to New Relic over HTTP?
   phrasing_ops: 1
   slug: new-relic-logs-api
-- baseURL: https://api.newrelic.com/v2/
-  baseurl_source: declared
+- baseURL: https://metric-api.newrelic.com
+  baseurl_source: contract
   description: Metric data ingestion endpoints
   name: New Relic Metrics API
   phrasing_intents:
@@ -190,8 +194,8 @@ apis:
     question: How do I push my own count, gauge or summary metrics into New Relic?
   phrasing_ops: 1
   slug: new-relic-metrics-api
-- baseURL: https://api.newrelic.com/v2/
-  baseurl_source: declared
+- baseURL: https://trace-api.newrelic.com
+  baseurl_source: contract
   description: Distributed trace span ingestion
   name: New Relic Traces API
   phrasing_intents:
@@ -871,6 +875,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/new-relic-vocabulary.yaml
+- group: other
+  href: https://artifacts.apis.io/new-relic/privacy/new-relic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/new-relic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/new-relic/compliance/new-relic-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/new-relic-compliance.yml
 created: '2025-01-13'
 description: New Relic offers an AI‑powered observability platform that provides application performance monitoring, digital experience monitoring, infrastructure monitoring, log management, and security services. The platform helps enterprises gain real‑time visibility into cloud costs, multi‑cloud and Kubernetes environments, and AI model behavior. It is aimed at engineers and IT teams that need to monitor, troubleshoot, and optimize the performance and reliability of their digital systems.
 examples:
@@ -3457,13 +3471,13 @@ modified: '2026-05-19'
 name: New Relic
 nav: Providers
 network: true
-overview: 'New Relic publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Applications API, Events API, and 15 more. Tagged areas include Analysis, Analytics, APM, DevOps, and Infrastructure.
+overview: 'New Relic publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Alerts API, Applications API, Events API, and 15 more. Tagged areas include Analysis, Analytics, APM, DevOps, and Infrastructure.
 
 
   The New Relic catalog on APIs.io includes 1 event-driven AsyncAPI specification, 10 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  New Relic''s developer surface includes CLI, authentication, developer portal, pricing, documentation, engineering blog, signup flow, and 101 more developer resources.'
+  New Relic''s developer surface includes CLI, authentication, developer portal, pricing, documentation, engineering blog, signup flow, and 103 more developer resources.'
 plans:
 - name: New Relic Plans Pricing
   plan_count: 11
@@ -3471,7 +3485,7 @@ plans:
 - name: New Relic Price Estimates
   plan_count: 0
   slug: new-relic-price-estimates
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 4
   name: New Relic Rate Limits
@@ -3526,31 +3540,59 @@ rules:
   slug: new-relic-spectral-rules
 score:
   band: exemplar
-  composite: 76.5
+  composite: 74.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: base
+      contribution: -0.79
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.43
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 45
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 80.6
     developer_ergonomics: 87.5
-    discoverability: 81.7
-    operational_transparency: 55.3
+    discoverability: 83.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 76.7
+  previous_composite: 74.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3567,8 +3609,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

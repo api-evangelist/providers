@@ -26,32 +26,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: mostly
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 2
   name: Amazon Lex Agentic Access
-  operation_count: 113
+  operation_count: 115
   slug: amazon-lex-agentic-access
-  summary_line: 113 operations · 63 acting · 2 human-in-the-loop
-api_count: 4
+  summary_line: 115 operations · 63 acting · 2 human-in-the-loop
+api_count: 16
 apis:
 - baseURL: https://models-v2-lex.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -64,7 +68,7 @@ apis:
   - id: ListBots
     intent: Create a bot via the POST /bots endpoint
     question: Is there a POST /bots variant for creating a Lex bot with no request fields?
-  - id: getBots
+  - id: GetBots
     intent: List my conversational bots
     question: Which Lex bots do I have in this account?
   - id: DeleteBot
@@ -76,13 +80,13 @@ apis:
   - id: UpdateBot
     intent: Update a bot's configuration
     question: How do I change the configuration of a bot that already exists?
-  - id: ListAggregatedUtterances
-    intent: See what users actually said to a bot
-    question: What phrases are customers typing or saying to my bot, grouped by text?
-  - id: ListIntentMetrics
-    intent: Get summary metrics for a bot's intents
-    question: How many times was each intent in my bot matched or failed last month?
-  phrasing_ops: 80
+  - id: BatchCreateCustomVocabularyItem
+    intent: Add custom vocabulary items in bulk
+    question: How do I teach my bot product names and jargon it keeps mishearing?
+  - id: BatchDeleteCustomVocabularyItem
+    intent: Delete custom vocabulary items in bulk
+    question: Can I remove several specific words from my bot's custom vocabulary at once?
+  phrasing_ops: 79
   slug: amazon-lex-bots-api
 - baseURL: https://models-v2-lex.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -134,18 +138,18 @@ apis:
   description: The imports API from Amazon Lex — 2 operation(s) for imports.
   name: Amazon Lex Imports API
   phrasing_intents:
-  - id: ListImports
-    intent: List recent bot imports
-    question: Which bot imports have run in the last seven days?
-  - id: StartImport
-    intent: Import a bot from an uploaded zip
-    question: How do I import a bot, locale or custom vocabulary from a zip I uploaded?
   - id: DeleteImport
     intent: Delete an import and its uploaded file
     question: How do I remove a previous import and the zip file stored for it?
   - id: DescribeImport
     intent: Get an import's status
     question: Did my bot import succeed or fail?
+  - id: ListImports
+    intent: List recent bot imports
+    question: Which bot imports have run in the last seven days?
+  - id: StartImport
+    intent: Import a bot from an uploaded zip
+    question: How do I import a bot, locale or custom vocabulary from a zip I uploaded?
   phrasing_ops: 4
   slug: amazon-lex-imports-api
 - baseURL: https://models-v2-lex.us-east-1.amazonaws.com
@@ -194,12 +198,12 @@ apis:
   description: The testexecutions API from Amazon Lex — 4 operation(s) for testexecutions.
   name: Amazon Lex Testexecutions API
   phrasing_intents:
-  - id: ListTestExecutions
-    intent: List test set runs
-    question: Which test runs have been executed against my bots?
   - id: DescribeTestExecution
     intent: Get a test run's status
     question: Is my bot test run finished yet?
+  - id: ListTestExecutions
+    intent: List test set runs
+    question: Which test runs have been executed against my bots?
   - id: GetTestExecutionArtifactsUrl
     intent: Get a download link for test run results
     question: Where can I download the full result files from a bot test run?
@@ -223,12 +227,12 @@ apis:
   description: The testsetgenerations API from Amazon Lex — 2 operation(s) for testsetgenerations.
   name: Amazon Lex Testsetgenerations API
   phrasing_intents:
-  - id: StartTestSetGeneration
-    intent: Generate a test set from conversation logs
-    question: Can I build a bot test set automatically from existing conversation logs?
   - id: DescribeTestSetGeneration
     intent: Check a test set generation job
     question: Has my test set generation job finished?
+  - id: StartTestSetGeneration
+    intent: Generate a test set from conversation logs
+    question: Can I build a bot test set automatically from existing conversation logs?
   phrasing_ops: 2
   slug: amazon-lex-testsetgenerations-api
 - baseURL: https://models-v2-lex.us-east-1.amazonaws.com
@@ -236,9 +240,6 @@ apis:
   description: The testsets API from Amazon Lex — 5 operation(s) for testsets.
   name: Amazon Lex Testsets API
   phrasing_intents:
-  - id: ListTestSets
-    intent: List my bot test sets
-    question: Which test sets have I created for testing my Lex bots?
   - id: DeleteTestSet
     intent: Delete a test set
     question: How do I delete a test set I no longer need?
@@ -248,18 +249,128 @@ apis:
   - id: UpdateTestSet
     intent: Rename or redescribe a test set
     question: How do I rename a test set I already have?
-  - id: ListTestSetRecords
-    intent: List the records in a test set
-    question: What conversations and turns are stored inside a test set?
-  - id: StartTestExecution
-    intent: Run a test set against a bot
-    question: How do I run a test set against my bot alias to check its accuracy?
+  - id: ListTestSets
+    intent: List my bot test sets
+    question: Which test sets have I created for testing my Lex bots?
   - id: CreateTestSetDiscrepancyReport
     intent: Compare a test set against a bot
     question: How do I find which intents and slots in a test set don't exist in my bot?
+  - id: StartTestExecution
+    intent: Run a test set against a bot
+    question: How do I run a test set against my bot alias to check its accuracy?
+  - id: ListTestSetRecords
+    intent: List the records in a test set
+    question: What conversations and turns are stored inside a test set?
   phrasing_ops: 7
   slug: amazon-lex-testsets-api
-artifact_total: 50
+- baseURL: https://models-v2-lex.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Lex Aliases API from Amazon Lex — 2 operation(s) for lex aliases.
+  name: Amazon Lex Lex Aliases API
+  phrasing_intents:
+  - id: DeleteBotAlias
+    intent: Delete a bot alias
+    question: How do I remove an alias from a bot?
+  - id: GetBotAlias
+    intent: Get a bot alias
+    question: Which bot version does a given alias point to?
+  - id: PutBotAlias
+    intent: Create or replace a bot alias
+    question: How do I point an alias at a specific version of a bot?
+  - id: GetBotAliases
+    intent: List a bot's aliases
+    question: What aliases exist for my bot?
+  phrasing_ops: 4
+  slug: amazon-lex-aliases-api
+- baseURL: https://models-v2-lex.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Lex Channels API from Amazon Lex — 2 operation(s) for lex channels.
+  name: Amazon Lex Lex Channels API
+  phrasing_intents:
+  - id: DeleteBotChannelAssociation
+    intent: Disconnect a bot from a channel
+    question: How do I stop a bot from messaging on a channel?
+  - id: GetBotChannelAssociation
+    intent: Get one bot-channel association
+    question: How do I look up a single channel a bot is connected to?
+  - id: GetBotChannelAssociations
+    intent: List a bot's channel associations
+    question: Which messaging platforms is my bot connected to?
+  phrasing_ops: 3
+  slug: amazon-lex-channels-api
+- baseURL: https://models-v2-lex.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Lex Migrations API from Amazon Lex — 2 operation(s) for lex migrations.
+  name: Amazon Lex Lex Migrations API
+  phrasing_intents:
+  - id: GetMigration
+    intent: Get a Lex V1 to V2 migration
+    question: Has my bot migration from Lex V1 to V2 finished?
+  - id: GetMigrations
+    intent: List Lex V1 to V2 migrations
+    question: Which bots have I migrated from Lex V1 to V2?
+  - id: StartMigration
+    intent: Migrate a Lex V1 bot to V2
+    question: How do I move my old Lex V1 bot to Lex V2?
+  phrasing_ops: 3
+  slug: amazon-lex-migrations-api
+- baseURL: https://models-v2-lex.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Lex Operations API from Amazon Lex — 6 operation(s) for lex operations.
+  name: Amazon Lex Lex Operations API
+  phrasing_intents:
+  - id: GetIntents
+    intent: List intents
+    question: Which intents are in my bot?
+  - id: GetSlotTypes
+    intent: List slot types
+    question: What slot types have I defined?
+  - id: GetUtterancesView
+    intent: View bot utterances
+    question: Which utterances has my bot failed to recognize?
+  - id: PostText
+    intent: Send text input to a bot
+    question: How do I send a text message to my bot at runtime?
+  - id: DeleteSlotTypeVersion
+    intent: Delete a slot type version
+    question: Can I delete an older version of a slot type?
+  - id: PostContent
+    intent: Send text or audio from a user to a Lex bot
+    question: How do I send a user's text or audio input to a Lex bot through the runtime API?
+  phrasing_ops: 6
+  slug: amazon-lex-operations-api
+- baseURL: https://models-v2-lex.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Lex Versions API from Amazon Lex — 9 operation(s) for lex versions.
+  name: Amazon Lex Lex Versions API
+  phrasing_intents:
+  - id: CreateBotVersion
+    intent: Create a new version of a bot
+    question: How do I publish a new numbered version of my bot?
+  - id: GetBotVersions
+    intent: List a bot's versions
+    question: What versions exist for my Lex bot?
+  - id: CreateIntentVersion
+    intent: Create a new version of an intent
+    question: How do I publish a new numbered version of an intent?
+  - id: GetIntentVersions
+    intent: List an intent's versions
+    question: Which versions of an intent exist?
+  - id: CreateSlotTypeVersion
+    intent: Create a new version of a slot type
+    question: How do I publish a new numbered version of a slot type?
+  - id: GetSlotTypeVersions
+    intent: List a slot type's versions
+    question: What versions exist for a slot type?
+  - id: DeleteBotVersion
+    intent: Delete a bot version
+    question: How do I delete a numbered version of a bot?
+  - id: DeleteIntentVersion
+    intent: Delete an intent version
+    question: How do I delete a numbered version of an intent?
+  phrasing_ops: 15
+  slug: amazon-lex-versions-api
+artifact_total: 85
 collections:
 - collection_type: postman
   name: Amazon Lex Bots API
@@ -274,6 +385,40 @@ collections:
   name: Amazon Lex API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-lex/rules/amazon-lex-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-lex-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-lex/rules/amazon-lex-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-lex-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-lex/rules/amazon-lex-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-lex-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-lex/vocabulary/amazon-lex-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-lex-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-lex/hosts/amazon-lex-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-lex-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-lex/vendors/amazon-lex-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-lex-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: commercial
   href: https://artifacts.apis.io/amazon-lex/finops/amazon-lex-finops.yml
   title: ''
@@ -525,6 +670,26 @@ common:
   title: ''
   type: Examples
   url: examples/amazon-lex-bot-example.json
+- group: commercial
+  href: https://artifacts.apis.io/amazon-lex/terms/amazon-lex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-lex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-lex/compliance/amazon-lex-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-lex-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-lex/eligibility/amazon-lex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-lex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-lex/ai-preferences/amazon-lex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-lex-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon Lex is a fully managed artificial intelligence (AI) service with advanced natural language models to design, build, test, and deploy conversational interfaces in applications. It provides the deep learning functionalities of automatic speech recognition (ASR) for converting speech to text, and natural language understanding (NLU) to recognize the intent of the text, enabling you to build applications with highly engaging user experiences and lifelike conversational interactions.
 examples:
@@ -569,9 +734,96 @@ json_schemas:
 - name: Bot
   property_count: 7
   slug: amazon-lex-bot
+- name: DeleteBotChannelAssociationRequest
+  property_count: 3
+  slug: amazon-lex-delete-bot-channel-association-request
+- name: GetBotAliasRequest
+  property_count: 2
+  slug: amazon-lex-get-bot-alias-request
+- name: GetBotAliasResponse
+  property_count: 8
+  slug: amazon-lex-get-bot-alias-response
+- name: GetBotAliasesRequest
+  property_count: 4
+  slug: amazon-lex-get-bot-aliases-request
+- name: GetBotAliasesResponse
+  property_count: 2
+  slug: amazon-lex-get-bot-aliases-response
+- name: GetBotChannelAssociationRequest
+  property_count: 3
+  slug: amazon-lex-get-bot-channel-association-request
+- name: GetBotChannelAssociationResponse
+  property_count: 9
+  slug: amazon-lex-get-bot-channel-association-response
+- name: GetBotChannelAssociationsRequest
+  property_count: 5
+  slug: amazon-lex-get-bot-channel-associations-request
+- name: GetBotChannelAssociationsResponse
+  property_count: 2
+  slug: amazon-lex-get-bot-channel-associations-response
+- name: GetBotResponse
+  property_count: 18
+  slug: amazon-lex-get-bot-response
+- name: GetIntentsRequest
+  property_count: 3
+  slug: amazon-lex-get-intents-request
+- name: GetMigrationRequest
+  property_count: 1
+  slug: amazon-lex-get-migration-request
+- name: GetMigrationResponse
+  property_count: 10
+  slug: amazon-lex-get-migration-response
+- name: GetMigrationsRequest
+  property_count: 6
+  slug: amazon-lex-get-migrations-request
+- name: GetMigrationsResponse
+  property_count: 2
+  slug: amazon-lex-get-migrations-response
+- name: GetSlotTypesRequest
+  property_count: 3
+  slug: amazon-lex-get-slot-types-request
 - name: Intent
   property_count: 7
   slug: amazon-lex-intent
+- name: PostContentRequest
+  property_count: 9
+  slug: amazon-lex-post-content-request
+- name: PostContentResponse
+  property_count: 18
+  slug: amazon-lex-post-content-response
+- name: PostTextRequest
+  property_count: 7
+  slug: amazon-lex-post-text-request
+- name: PostTextResponse
+  property_count: 14
+  slug: amazon-lex-post-text-response
+- name: PutBotAliasRequest
+  property_count: 7
+  slug: amazon-lex-put-bot-alias-request
+- name: PutBotAliasResponse
+  property_count: 9
+  slug: amazon-lex-put-bot-alias-response
+- name: PutBotRequest
+  property_count: 16
+  slug: amazon-lex-put-bot-request
+- name: PutBotResponse
+  property_count: 20
+  slug: amazon-lex-put-bot-response
+- name: PutIntentRequest
+  property_count: 16
+  slug: amazon-lex-put-intent-request
+- name: PutIntentResponse
+  property_count: 19
+  slug: amazon-lex-put-intent-response
+- name: PutSlotTypeRequest
+  property_count: 8
+  slug: amazon-lex-put-slot-type-request
+- name: StartMigrationRequest
+  property_count: 5
+  slug: amazon-lex-start-migration-request
+- name: StartMigrationResponse
+  property_count: 8
+  slug: amazon-lex-start-migration-response
 json_structures:
 - name: Amazon Lex Bot Structure
   property_count: 7
@@ -593,18 +845,18 @@ modified: '2026-09-17'
 name: Amazon Lex
 nav: Providers
 network: true
-overview: 'Amazon Lex publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bots API, Builtins API, Createuploadurl API, and 8 more. Tagged areas include Artificial Intelligence, Conversational AI, Chatbots, Natural Language Processing, and Speech.
+overview: 'Amazon Lex is listed with 16 APIs on the [APIs.io](https://apis.io/) network, including Bots API, Builtins API, Createuploadurl API, and 13 more. Tagged areas include Artificial Intelligence, Conversational AI, Chatbots, Natural Language Processing, and Speech.
 
 
-  The Amazon Lex catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Lex catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Lex''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 48 more developer resources.'
+  Amazon Lex''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 59 more developer resources.'
 plans:
 - name: Amazon Lex Plans Pricing
   plan_count: 6
   slug: amazon-lex-plans-pricing
-random_paper: 12
+random_paper: 6
 rate_limits:
 - limit_count: 24
   name: Amazon Lex Rate Limits
@@ -622,6 +874,18 @@ rules:
     warn: 2
   slug: amazon-lex-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Amazon Lex API Rules
+  rule_count: 60
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-lex-rules
+- authorship: generated
   effective_rule_count: 65
   extends:
   - spectral:oas
@@ -635,9 +899,26 @@ rules:
   slug: amazon-lex-spectral-rules
 score:
   band: exemplar
-  composite: 79.9
+  composite: 82.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.22
+      facet: regulatory
+      mean: 17.9
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 79.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 82.17
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 48
     catalog_earned: 90.0
     catalog_earned_first_party: 24.0
     catalog_gap: 25.0
@@ -645,26 +926,26 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 93.6
     contract_governance: 45.5
-    contract_quality: 71.4
+    contract_quality: 82.7
     developer_ergonomics: 81.5
-    discoverability: 80.0
-    operational_transparency: 84.2
+    discoverability: 81.7
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 79.9
+  previous_composite: 82.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 11
+      marker_coverage: 80.0
+      total: 20
     mcp: first-party
     skills: derived
   regulatory:
@@ -673,8 +954,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -699,11 +980,11 @@ security:
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 skill_count: 3
 skills:
-- name: Build and ship an Amazon Lex V2 bot
+- name: build-and-ship-an-amazon-lex-v2-bot
   slug: amazon-lex-build-and-ship-a-bot
-- name: Converse with an Amazon Lex V2 bot
+- name: converse-with-an-amazon-lex-v2-bot
   slug: amazon-lex-converse-with-a-bot
-- name: Snapshot an Amazon Lex bot before you destroy anything
+- name: snapshot-an-amazon-lex-bot-before-you-destroy-anything
   slug: amazon-lex-snapshot-before-you-destroy
 slug: amazon-lex
 tags:

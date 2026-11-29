@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Aol Agentic Access
+  name: AOL Agentic Access
   operation_count: 4
   slug: aol-agentic-access
   summary_line: 4 operations · 1 acting
@@ -54,6 +58,7 @@ apis:
   slug: yahoo-developer-network-legacy-documentation-for-the-aol-identity-stack
 - baseURL: https://api.login.aol.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'OpenID Connect userinfo and JWKS endpoints served by AOL at api.login.aol.com under issuer https://api.login.aol.com. Standard claims including sub, name, email, email_verified, locale, birthdate and '
   name: AOL OpenID Connect API
   slug: aol-openid-connect-api
@@ -210,12 +215,37 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://legal.aol.com/privacy/index.html
+- group: commercial
+  href: https://artifacts.apis.io/aol/terms/aol-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aol-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aol/privacy/aol-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aol-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aol/eligibility/aol-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aol-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aol/ai-preferences/aol-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aol-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aol/data-license/aol-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aol-data-license.yml
 created: '2026-03-23'
 description: AOL is a consumer internet media and communications brand — AOL.com news, AOL Mail, AOL Search and AOL Desktop — operated by AOL Media LLC. Founded as America Online, it was acquired by Verizon in 2015, folded into Oath and then Yahoo, and sold on to the Italian software company Bending Spoons in 2026; the security.txt AOL serves today points its PGP key at bendingspoons.com. AOL runs no developer program and publishes no product API. Its one publicly callable, machine-readable contract is the OpenID Connect provider at api.login.aol.com, which serves a full discovery document under its own issuer and lets a third-party application sign a user in with their AOL account. The legacy developer documentation for that identity stack is hosted by Yahoo Inc., which runs a sibling deployment of the same Oath-era OAuth 2.0 / OIDC platform.
 finops:
 - has_sources: true
   method: derived
-  name: Aol Finops
+  name: AOL Finops
   primary_unit: ''
   service_category: ''
   slug: aol-finops
@@ -226,15 +256,15 @@ modified: '2026-10-06'
 name: AOL
 nav: Providers
 network: true
-overview: 'AOL publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including OpenID Connect API, O Auth2 API, and 1 more. Tagged areas include Digital Media, News, Entertainment, Advertising, and Identity.
+overview: 'AOL publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including OpenID Connect API, O Auth2 API, and 1 more. Tagged areas include Digital Media, News, Entertainment, Advertising, and Identity.
 
 
   The AOL catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AOL''s developer surface includes engineering blog, authentication, support, signup flow, and 25 more developer resources.'
+  AOL''s developer surface includes engineering blog, authentication, support, signup flow, and 30 more developer resources.'
 plans:
-- name: Aol Plans Pricing
+- name: AOL Plans Pricing
   plan_count: 0
   slug: aol-plans-pricing
 press:
@@ -256,7 +286,7 @@ press:
 random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Aol Rate Limits
+  name: AOL Rate Limits
   slug: aol-rate-limits
 rules:
 - authorship: generated
@@ -272,15 +302,32 @@ rules:
     warn: 1
   slug: aol-rules
 scopes:
-- name: Aol Scopes
+- name: AOL Scopes
   scope_count: 4
   slug: aol-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 46.2
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.67
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -288,13 +335,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 49.9
+    contract_quality: 57.0
     developer_ergonomics: 44.6
-    discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 46.2
+    discoverability: 83.9
+    operational_transparency: 28.6
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -311,8 +358,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -320,15 +367,15 @@ score:
 screenshot: https://apis.io/screenshots/aol/aol-2026-06-20T172055.png
 security:
 - kind: authentication
-  name: Aol Authentication
+  name: AOL Authentication
   slug: aol-authentication
   summary_line: oauth2/openIdConnect/http · 4 schemes
 - kind: domain-security
-  name: Aol Domain Security
+  name: AOL Domain Security
   slug: aol-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aol Vulnerability Disclosure
+  name: AOL Vulnerability Disclosure
   slug: aol-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

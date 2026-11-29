@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Agentrenderapi Com Agentic Access
+  name: AgentRender Agentic Access
   operation_count: 10
   slug: agentrenderapi-com-agentic-access
   summary_line: 10 operations
@@ -51,11 +55,13 @@ apis:
   slug: agentrender-api
 - baseURL: https://agentreliability.dev
   baseurl_source: declared
+  conformant_ops: 2
   description: 'The knowledge itself: objects, their index and the evidence behind them.'
   name: AgentRender Corpus API
   slug: agentrenderapi-com-corpus-api
 - baseURL: https://agentreliability.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: 'What this deployment is and what it serves: manifests, versions, this document.'
   name: AgentRender Deployment API
   slug: agentrenderapi-com-deployment-api
@@ -135,6 +141,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/corbinvachal48/agentrender-mcp
+- group: commercial
+  href: https://artifacts.apis.io/agentrenderapi-com/terms/agentrenderapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentrenderapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentrenderapi-com/privacy/agentrenderapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentrenderapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentrenderapi-com/eligibility/agentrenderapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentrenderapi-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentrenderapi-com/data-license/agentrenderapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentrenderapi-com-data-license.yml
 created: '2026-11-01'
 description: AgentRender provides a read‑only remote MCP (Multi‑Channel Platform) that captures, screenshots, PDFs and extracts structured data from public webpages. Integrated with ChatGPT, it lets users embed visual QA, competitive analysis, and research briefs directly in AI workflows. The service offers free tier limits, paid plans via Stripe, and open‑source client libraries for Python and other environments. It emphasizes privacy, with no logging of user data, and includes public API documentation and SDKs.
 image: https://agentrenderapi.com/og-image.png
@@ -143,14 +169,14 @@ modified: '2026-11-01'
 name: AgentRender
 nav: Providers
 network: true
-overview: 'AgentRender publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Corpus API, Deployment API, and 1 more. Tagged areas include Artificial Intelligence, Automation, Screenshots, PDF, and Data Extraction.
+overview: 'AgentRender publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Corpus API, Deployment API, and 1 more. Tagged areas include Artificial Intelligence, Automation, Screenshots, PDF, and Data Extraction.
 
 
   The AgentRender catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AgentRender''s developer surface includes documentation, pricing, and 14 more developer resources.'
-random_paper: 21
+  AgentRender''s developer surface includes documentation, pricing, and 18 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -165,24 +191,41 @@ rules:
     warn: 0
   slug: agentrenderapi-com-rules
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 33.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.64
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 42.0
     catalog_earned_first_party: 0.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 19.7
-    contract_quality: 44.7
-    developer_ergonomics: 11.2
+    contract_quality: 50.7
+    developer_ergonomics: 16.0
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 30.7
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -198,17 +241,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Agentrenderapi Com Domain Security
+  name: AgentRender Domain Security
   slug: agentrenderapi-com-domain-security
   summary_line: TLSv1.3
 slug: agentrenderapi-com

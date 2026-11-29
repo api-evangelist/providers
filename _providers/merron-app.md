@@ -1,0 +1,212 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/merron-app/plans/merron-app-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/merron-app-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/merron-app/llms/merron-app-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/merron-app-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/merron-app/well-known/merron-app-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/merron-app-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/merron-app/hosts/merron-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/merron-app-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/merron-app/vendors/merron-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/merron-app-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://merron.app/security
+- group: start
+  title: ''
+  type: Login
+  url: https://merron.app/auth/sign-in
+- group: auth
+  href: https://artifacts.apis.io/merron-app/security/merron-app-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/merron-app-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/merron-app/security/merron-app-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/merron-app-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://merron.app/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://merron.app/guide
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://merron.app/guide
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://merron.app/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://merron.app/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://merron.app/privacy
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://merron.app/guide
+coverage:
+  checked: '2026-11-18'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found; only HTML docs are available.
+  evidence:
+  - status: 404
+    url: https://api.merron.app/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-18'
+description: Merron provides a SaaS platform that automatically extracts evidence of EU AI Act compliance from your code repositories. By scanning code and documentation, it maps AI calls to legal requirements, generating detailed evidence packs for auditors and reviewers. The service offers free starter plans, paid tiers for teams and advisors, and integrates with popular version control systems. It emphasizes privacy, security, and transparent AI usage disclosures.
+image: https://merron.app/opengraph-image?f43ec3b713b303c2
+layout: provider
+modified: '2026-11-18'
+name: Merron
+nav: Providers
+network: true
+overview: 'Merron is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Software-as-a-Service, Artificial Intelligence, Compliance, EU AI Act, and Automation.
+
+
+  Merron''s developer surface includes documentation, pricing, getting-started guide, and 13 more developer resources.'
+plans:
+- name: Merron Plans Pricing
+  plan_count: 9
+  slug: merron-app-plans-pricing
+random_paper: 11
+score:
+  band: thin
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 26.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.74
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 68.1
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 31.0
+    discoverability: 55.4
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 27.7
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Merron Domain Security
+  slug: merron-app-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Merron Trust Center
+  slug: merron-app-trust-center
+  summary_line: trust center published
+slug: merron-app
+tags:
+- Software-as-a-Service
+- Artificial Intelligence
+- Compliance
+- EU AI Act
+- Automation
+- Company
+website: https://merron.app/
+---

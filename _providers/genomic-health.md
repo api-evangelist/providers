@@ -19,7 +19,7 @@ name: Genomic Health
 nav: Providers
 network: true
 overview: Genomic Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Genomics, Diagnostics, and Oncology.
-random_paper: 21
+random_paper: 9
 slug: genomic-health
 tags:
 - Company

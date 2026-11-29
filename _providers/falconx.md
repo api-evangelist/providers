@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'FalconX REST trading API for institutional digital-asset execution: price quotes, order placement and execution, trade history, balances, transfers, and trade limits, across OTC, execution-management '
@@ -118,6 +122,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/falconx-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/falconx/terms/falconx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/falconx-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/falconx/privacy/falconx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/falconx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/falconx/eligibility/falconx-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/falconx-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/falconx/ai-preferences/falconx-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/falconx-ai-preferences.yml
 created: '2026-07-17'
 description: FalconX is an institutional digital-asset prime brokerage that provides trading, credit and financing, custody, and market-access services to banks, asset managers, hedge funds, and other financial institutions. The platform offers spot, derivatives, options, and FX execution across 400+ tokens via an OTC desk, an execution-management system, and direct market access (DMA) with cross-margining and one-click borrowing, alongside margin loans, structured products, staking, and ETF liquidity provision. FalconX exposes a REST trading API (api.falconx.io) for price quotes, order execution, trade history, balances, transfers, and trade limits, documented publicly on a Stoplight developer portal and monitored via an Atlassian status page. FalconX entities are regulated as a CFTC-registered swap dealer and a Malta MFSA crypto-asset service provider.
 image: https://cdn.prod.website-files.com/651c447abe93254c6451b1b3/6555443ed247940a60323128_FalconX_OpenGraph%20(1).png
@@ -129,13 +153,24 @@ network: true
 overview: 'FalconX is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Digital Assets, Prime Brokerage, and Trading.
 
 
-  FalconX''s developer surface includes documentation, API reference, signup flow, engineering blog, support, authentication, and 11 more developer resources.'
-random_paper: 3
+  FalconX''s developer surface includes documentation, API reference, signup flow, engineering blog, support, authentication, and 15 more developer resources.'
+random_paper: 19
 score:
   band: thin
-  composite: 29.2
+  composite: 30.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 29.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.09
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -143,13 +178,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 29.2
+    operational_transparency: 23.8
+  previous_composite: 30.1
   provenance:
     conformance: first-party
   regulatory:
@@ -158,8 +193,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -168,11 +203,11 @@ score:
 screenshot: https://apis.io/screenshots/falconx/falconx-2026-07-25T214203.png
 security:
 - kind: authentication
-  name: Falconx Authentication
+  name: FalconX Authentication
   slug: falconx-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Falconx Domain Security
+  name: FalconX Domain Security
   slug: falconx-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: falconx

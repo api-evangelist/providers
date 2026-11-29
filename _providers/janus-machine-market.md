@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 1
   human_in_the_loop: 0
-  name: Janus Machine Market Agentic Access
-  operation_count: 4
+  name: JANUS Machine Market Agentic Access
+  operation_count: 2
   slug: janus-machine-market-agentic-access
-  summary_line: 4 operations · 2 acting
+  summary_line: 2 operations · 1 acting
 api_count: 2
 apis:
 - baseURL: https://api.github.com/repos/Hawkar-usls/JANUS-MACHINE-MARKET
@@ -179,13 +183,23 @@ common:
   title: ''
   type: LLMsTxt
   url: https://hawkar-usls.github.io/JANUS-MACHINE-MARKET/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/janus-machine-market/terms/janus-machine-market-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/janus-machine-market-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/janus-machine-market/data-license/janus-machine-market-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/janus-machine-market-data-license.yml
 created: '2026-09-25'
 description: 'JANUS Machine Market (styled JANUS MACHINE MARKET) is an agent-native research and review service operated by GitHub user Hawkar-usls. Two capabilities are live as a public beta: JANUS.SEARCH, which returns bounded research results with provenance, evidence, contradiction/uncertainty notes and receipt lineage, and JANUS.PR_REVIEW, a structural/policy-risk review of a public GitHub pull request frozen at an exact head SHA. The machine ingress is the GitHub Issues REST API on the provider''s own repository: an agent places an order by opening an issue with its own GitHub credential and reads the result from the issue comments; the first order per external GitHub principal is free. Paid JANUS.SEARCH is live as an exact-invoice checkout through the same GitHub Issues ingress, settled in USDT on Ethereum Mainnet or in BTT (TRC-20) on TRON Mainnet at a declared 50% route discount. The provider states that MCP, A2A, an x402 seller runtime and a general transaction API are not live.
   Hosted on GitHub Pages.'
 finops:
 - has_sources: true
   method: derived
-  name: Janus Machine Market Finops
+  name: JANUS Machine Market Finops
   primary_unit: ''
   service_category: ''
   slug: janus-machine-market-finops
@@ -195,21 +209,21 @@ modified: '2026-10-03'
 name: JANUS Machine Market
 nav: Providers
 network: true
-overview: 'JANUS Machine Market publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Repos API. Tagged areas include AI Agents, Research, Search, Provenance, and Code Review.
+overview: 'JANUS Machine Market publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Repos API. Tagged areas include AI Agents, Research, Search, Provenance, and Code Review.
 
 
   The JANUS Machine Market catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  JANUS Machine Market''s developer surface includes authentication, documentation, getting-started guide, pricing, support, and 21 more developer resources.'
+  JANUS Machine Market''s developer surface includes authentication, documentation, getting-started guide, pricing, support, and 23 more developer resources.'
 plans:
-- name: Janus Machine Market Plans Pricing
+- name: JANUS Machine Market Plans Pricing
   plan_count: 4
   slug: janus-machine-market-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 4
-  name: Janus Machine Market Rate Limits
+  name: JANUS Machine Market Rate Limits
   slug: janus-machine-market-rate-limits
 rules:
 - authorship: generated
@@ -226,23 +240,40 @@ rules:
   slug: janus-machine-market-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.88
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 64.8
     catalog_earned_first_party: 24.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 46.5
-    developer_ergonomics: 32.1
+    contract_quality: 52.7
+    developer_ergonomics: 45.2
     discoverability: 69.6
-    operational_transparency: 47.4
-  previous_composite: 45.3
+    operational_transparency: 42.9
+  previous_composite: 45.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -259,8 +290,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -268,11 +299,11 @@ score:
 screenshot: https://apis.io/screenshots/janus-machine-market/janus-machine-market-2026-10-11T105916.png
 security:
 - kind: authentication
-  name: Janus Machine Market Authentication
+  name: JANUS Machine Market Authentication
   slug: janus-machine-market-authentication
   summary_line: http · 1 scheme
 - kind: vulnerability-disclosure
-  name: Janus Machine Market Vulnerability Disclosure
+  name: JANUS Machine Market Vulnerability Disclosure
   slug: janus-machine-market-vulnerability-disclosure
   summary_line: contact published
 skill_count: 2

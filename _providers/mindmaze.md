@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 19.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Mindmaze Agentic Access
+  name: MindMaze Agentic Access
   operation_count: 17
   slug: mindmaze-agentic-access
   summary_line: 17 operations
@@ -214,6 +218,11 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/mindmaze-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/mindmaze/privacy/mindmaze-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mindmaze-privacy-policy.yml
 created: '2026-08-01'
 description: 'MindMaze Therapeutics Holding SA (SIX: MMTX) is a Swiss precision-neurotherapeutics company headquartered in Lausanne, with a Geneva holding entity and a US base in Charlotte, North Carolina. Founded in 2012 by Tej Tadi as an EPFL spin-off, MindMaze became Switzerland''s first unicorn and in December 2025 its successor entity NeuroX completed a business combination with Relief Therapeutics to form the SIX-listed MindMaze Therapeutics. The company builds digital neurotherapeutics that pair gamified therapy software with proprietary sensors and AI-driven analytics across the continuum of care - in-hospital, outpatient and at home - for stroke, Parkinson''s disease and at-risk aging. Its FDA-listed and CE-marked portfolio includes Companion, MindMotion GO, MindPod, the Izar smart hand peripheral, the Physilog 3D motion-analytics platform and TOAP Run, deployed in more than 250 clinics and rehabilitation centers globally. MindMaze is a regulated medical-device and digital-therapeutics
   vendor rather than a software platform business: as of 2026-08-01 it publishes no developer portal, no API documentation, no SDKs, no CLI and no product API contract, and no API, docs or developer subdomain resolves on its domains. The one machine-readable surface it does serve is the anonymous WordPress REST API behind its corporate site, which carries 450 posts - 309 of them EQS regulatory and investor-relations disclosure for the SIX-listed issuer - 49 pages and 1,070 media records.'
@@ -229,8 +238,8 @@ overview: 'MindMaze publishes 1 API contract indexed on the [APIs.io](https://ap
   The MindMaze catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MindMaze''s developer surface includes authentication, support, engineering blog, YouTube channel, and 32 more developer resources.'
-random_paper: 13
+  MindMaze''s developer surface includes authentication, support, engineering blog, YouTube channel, and 33 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -245,21 +254,32 @@ rules:
     warn: 1
   slug: mindmaze-rules
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 12.1
+      score: 23.5
+      weight: 0.15
+    base: 25.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.26
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 24.0
-    developer_ergonomics: 25.6
+    contract_quality: 28.6
+    developer_ergonomics: 30.4
     discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
@@ -270,7 +290,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 26.7
+  previous_composite: 27.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -285,9 +305,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 27.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -296,11 +316,11 @@ score:
 screenshot: https://apis.io/screenshots/mindmaze/mindmaze-2026-08-07T172930.png
 security:
 - kind: authentication
-  name: Mindmaze Authentication
+  name: MindMaze Authentication
   slug: mindmaze-authentication
   summary_line: none/http · 2 schemes
 - kind: domain-security
-  name: Mindmaze Domain Security
+  name: MindMaze Domain Security
   slug: mindmaze-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

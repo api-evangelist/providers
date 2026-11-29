@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -67,26 +71,69 @@ apis:
   baseurl_source: declared
   description: Description management
   name: Wikidata Descriptions API
+  phrasing_intents:
+  - id: getItemDescription
+    intent: Get an item's description in a language
+    question: How do I get the description of a Wikidata item in a given language?
+  phrasing_ops: 1
   slug: wikidata-descriptions-api
 - baseURL: https://www.wikidata.org/w/rest.php/wikibase/v0
   baseurl_source: declared
   description: Wikidata item (Q-entity) operations
   name: Wikidata Items API
+  phrasing_intents:
+  - id: getItem
+    intent: Get a Wikidata item
+    question: What labels, descriptions and statements does a Wikidata item have?
+  - id: patchItem
+    intent: Edit a Wikidata item
+    question: How do I add a statement to an existing Wikidata item?
+  - id: createItem
+    intent: Create a Wikidata item
+    question: How do I create a new Wikidata item for a new entity?
+  phrasing_ops: 3
   slug: wikidata-items-api
 - baseURL: https://www.wikidata.org/w/rest.php/wikibase/v0
   baseurl_source: declared
   description: Label management
   name: Wikidata Labels API
+  phrasing_intents:
+  - id: getItemLabel
+    intent: Get an item's label in a language
+    question: What is the English label of a Wikidata item?
+  - id: setItemLabel
+    intent: Set an item's label in a language
+    question: How do I change the label of a Wikidata item?
+  phrasing_ops: 2
   slug: wikidata-labels-api
 - baseURL: https://www.wikidata.org/w/rest.php/wikibase/v0
   baseurl_source: declared
   description: Wikidata property (P-entity) operations
   name: Wikidata Properties API
+  phrasing_intents:
+  - id: getProperty
+    intent: Get a Wikidata property
+    question: What labels and descriptions does a Wikidata property have?
+  phrasing_ops: 1
   slug: wikidata-properties-api
 - baseURL: https://www.wikidata.org/w/rest.php/wikibase/v0
   baseurl_source: declared
   description: Statement (claim) operations
   name: Wikidata Statements API
+  phrasing_intents:
+  - id: getItemStatements
+    intent: Get all statements for a Wikidata item
+    question: What claims does a Wikidata item have?
+  - id: addItemStatement
+    intent: Add a claim to a Wikidata item
+    question: How do I add a new fact to a Wikidata item?
+  - id: getStatement
+    intent: Get one statement by its ID
+    question: What does a specific Wikidata statement say?
+  - id: deleteStatement
+    intent: Remove a statement from an item
+    question: How do I remove a fact from a Wikidata item?
+  phrasing_ops: 4
   slug: wikidata-statements-api
 artifact_total: 80
 collections:
@@ -124,6 +171,11 @@ collections:
   name: Wikidata REST API & MediaWiki Descriptions Statements API
   slug: open-wikidata-statements-api
 common:
+- group: other
+  href: https://artifacts.apis.io/wikidata/capabilities/wikidata-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/wikidata-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/wikidata/plans/wikidata-plans-pricing.yml
   title: ''
@@ -235,6 +287,26 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/wikidata/refs/heads/main/vocabulary/wikidata-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/wikidata/terms/wikidata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wikidata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wikidata/privacy/wikidata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wikidata-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/wikidata/ai-preferences/wikidata-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wikidata-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wikidata/data-license/wikidata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wikidata-data-license.yml
 created: '2025-01-01'
 description: Wikidata is a free, collaborative, multilingual knowledge graph hosted by the Wikimedia Foundation. It provides structured linked data for Wikipedia and other Wikimedia projects, as well as a public platform for anyone to read and edit. Wikidata exposes several APIs including a Wikibase REST API for entity read/write operations, the MediaWiki Action API for batch entity retrieval and editing, a SPARQL endpoint for complex graph queries, Linked Data URIs for individual entity access in multiple RDF formats, a real-time Server-Sent Events stream for change monitoring, and full database dumps for bulk data processing.
 examples:
@@ -372,18 +444,18 @@ modified: '2026-05-19'
 name: Wikidata
 nav: Providers
 network: true
-overview: 'Wikidata publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Descriptions API, Items API, Labels API, and 6 more. Tagged areas include Knowledge Graph, Linked Data, Open Data, Semantic Web, and SPARQL.
+overview: 'Wikidata publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Descriptions API, Items API, Labels API, and 6 more. Tagged areas include Knowledge Graph, Linked Data, Open Data, Semantic Web, and SPARQL.
 
 
   The Wikidata catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Wikidata''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 21 more developer resources.'
+  Wikidata''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 26 more developer resources.'
 plans:
 - name: Wikidata Plans Pricing
   plan_count: 2
   slug: wikidata-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 4
   name: Wikidata Rate Limits
@@ -418,10 +490,27 @@ scopes:
   slug: wikidata-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 52.0
+  band: strong
+  composite: 55.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.04
+      facet: regulatory
+      mean: 13.3
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.38
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 67.4
     catalog_earned_first_party: 0.0
     catalog_gap: 47.6
@@ -429,13 +518,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 27.3
-    contract_quality: 64.4
+    contract_quality: 72.4
     developer_ergonomics: 63.1
     discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 52.0
+    operational_transparency: 35.7
+  previous_composite: 55.4
   provenance:
     agentic_access: derived
     contracts:
@@ -449,8 +538,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

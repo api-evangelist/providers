@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -70,6 +74,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.gismonyc.org/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/new-york-city-geospatial-information-system-and-mapping-organization-gismo/privacy/new-york-city-geospatial-information-system-and-mapping-organization-gismo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/new-york-city-geospatial-information-system-and-mapping-organization-gismo-privacy-policy.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -87,25 +96,36 @@ network: true
 overview: 'New York City Geospatial Information System and Mapping Organization (GISMO) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include GIS, Mapping, Community, Training, and Data.
 
 
-  New York City Geospatial Information System and Mapping Organization (GISMO)''s developer surface includes engineering blog and 6 more developer resources.'
-random_paper: 20
+  New York City Geospatial Information System and Mapping Organization (GISMO)''s developer surface includes engineering blog and 7 more developer resources.'
+random_paper: 24
 score:
   band: minimal
-  composite: 6.1
+  composite: 8.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 9.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.12
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 45.5
+    developer_ergonomics: 2.4
+    discoverability: 46.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -113,15 +133,16 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 9.1
+  previous_composite: 8.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -130,7 +151,7 @@ score:
 screenshot: https://apis.io/screenshots/new-york-city-geospatial-information-system-and-mapping-organization-gismo/new-york-city-geospatial-information-system-and-mapping-organization-gismo-2026-11-03T140147.png
 security:
 - kind: domain-security
-  name: New York City Geospatial Information System And Mapping Organization Gismo Domain Security
+  name: New York City Geospatial Information System and Mapping Organization (GISMO) Domain Security
   slug: new-york-city-geospatial-information-system-and-mapping-organization-gismo-domain-security
   summary_line: TLSv1.3
 slug: new-york-city-geospatial-information-system-and-mapping-organization-gismo

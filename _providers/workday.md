@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -64,231 +68,635 @@ apis:
   baseurl_source: declared
   description: Endpoints for managing absence types.
   name: Workday Absence Types API
+  phrasing_intents:
+  - id: getEligibleAbsenceTypes
+    intent: List absence types a worker is eligible for
+    question: Which absence types is a particular worker eligible to take?
+  phrasing_ops: 1
   slug: workday-absence-types-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing accounting journals.
   name: Workday Accounting API
+  phrasing_intents:
+  - id: getAccountingJournals
+    intent: List accounting journals
+    question: What journal entries have been posted in Workday recently?
+  - id: getAccountingJournalById
+    intent: Get an accounting journal
+    question: How do I see the details of one journal entry?
+  phrasing_ops: 2
   slug: workday-accounting-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing benefit elections.
   name: Workday Benefit Elections API
+  phrasing_intents:
+  - id: getBenefitElections
+    intent: Get a worker's benefit elections
+    question: What benefits is a worker currently enrolled in?
+  - id: changeBenefits
+    intent: Start a benefit change event
+    question: How do I change a worker's benefits after a life event?
+  phrasing_ops: 2
   slug: workday-benefit-elections-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing benefit plans.
   name: Workday Benefit Plans API
+  phrasing_intents:
+  - id: getEligibleBenefitPlans
+    intent: List benefit plans a worker is eligible for
+    question: Which benefit plans is a particular worker eligible to enroll in?
+  - id: getBenefitPlans
+    intent: List benefit plans
+    question: What benefit plans are available to employees?
+  phrasing_ops: 2
   slug: workday-benefit-plans-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing candidates.
   name: Workday Candidates API
+  phrasing_intents:
+  - id: getCandidates
+    intent: Search candidates
+    question: How do I find candidates matching a name?
+  - id: getCandidateById
+    intent: Get a candidate
+    question: How do I look up one candidate by ID?
+  phrasing_ops: 2
   slug: workday-candidates-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing compensation plans and grades.
   name: Workday Compensation Plans API
+  phrasing_intents:
+  - id: getCompensationPlans
+    intent: List a worker's compensation plans
+    question: Which compensation plans are assigned to a worker?
+  - id: requestCompensationChange
+    intent: Request a pay change for a worker
+    question: How do I request a pay change for an employee?
+  - id: getCompensationGrades
+    intent: List compensation grades
+    question: What pay grades exist in the company?
+  phrasing_ops: 3
   slug: workday-compensation-plans-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing contact information.
   name: Workday Contact Information API
+  phrasing_intents:
+  - id: getHomeContactInformation
+    intent: Get a person's home contact details
+    question: What home address and phone number does a worker have on file?
+  - id: getWorkContactInformation
+    intent: Get a person's work contact details
+    question: What work email and phone number is listed for a worker?
+  phrasing_ops: 2
   slug: workday-contact-information-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing data loading tasks.
   name: Workday Data Change Tasks API
+  phrasing_intents:
+  - id: getDataChangeTasks
+    intent: List data change tasks
+    question: Which data change tasks have been created to load data into Prism Analytics datasets?
+  - id: createDataChangeTask
+    intent: Create a data change task
+    question: How do I load a file into a Prism Analytics dataset?
+  - id: getDataChangeTaskById
+    intent: Get a data change task
+    question: What is the status of a specific data change task?
+  - id: getDataChangeTaskActivities
+    intent: List activities of a data change task
+    question: What activities have been recorded for a data change task?
+  phrasing_ops: 4
   slug: workday-data-change-tasks-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for discovering available data sources and fields.
   name: Workday Data Sources API
+  phrasing_intents:
+  - id: getDataSources
+    intent: List WQL data sources
+    question: Which Workday Query Language data sources can I query?
+  - id: getDataSourceById
+    intent: Get a WQL data source
+    question: What fields does a particular WQL data source expose?
+  - id: getDataSourceFields
+    intent: List fields of a WQL data source
+    question: Which fields can I select from a given WQL data source?
+  phrasing_ops: 3
   slug: workday-data-sources-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing Prism Analytics datasets.
   name: Workday Datasets API
+  phrasing_intents:
+  - id: getDatasets
+    intent: List Prism Analytics datasets
+    question: Which Prism Analytics datasets exist in my tenant?
+  - id: createDataset
+    intent: Create a Prism Analytics dataset
+    question: How do I create a new Prism Analytics dataset with its own fields?
+  - id: getDatasetById
+    intent: Get a Prism Analytics dataset
+    question: What fields and metadata does a specific Prism dataset have?
+  - id: updateDataset
+    intent: Update a Prism Analytics dataset
+    question: Can I change the fields of an existing Prism dataset?
+  - id: deleteDataset
+    intent: Delete a Prism Analytics dataset
+    question: How do I delete a Prism Analytics dataset I no longer use?
+  phrasing_ops: 5
   slug: workday-datasets-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing worker dependents.
   name: Workday Dependents API
+  phrasing_intents:
+  - id: getDependents
+    intent: List a worker's dependents
+    question: Who are the dependents on a worker's benefits account?
+  phrasing_ops: 1
   slug: workday-dependents-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing expense reports.
   name: Workday Expenses API
+  phrasing_intents:
+  - id: getExpenseReports
+    intent: List expense reports
+    question: Which expense reports have been submitted in Workday?
+  - id: getExpenseReportById
+    intent: Get an expense report
+    question: How do I view the details of one expense report?
+  phrasing_ops: 2
   slug: workday-expenses-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing feedback and feedback badges.
   name: Workday Feedback API
+  phrasing_intents:
+  - id: getFeedbackBadges
+    intent: List feedback badges a worker received
+    question: Which feedback badges has a worker collected?
+  - id: giveFeedbackBadge
+    intent: Give a feedback badge to a worker
+    question: How do I give a peer a feedback badge?
+  - id: requestFeedback
+    intent: Request feedback on a worker
+    question: How do I start a 360 feedback request for a worker?
+  phrasing_ops: 3
   slug: workday-feedback-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for file upload containers.
   name: Workday File Containers API
+  phrasing_intents:
+  - id: createFileContainer
+    intent: Create a file container for a data change task
+    question: How do I create a file container to upload data files for a Prism data change task?
+  - id: getFileContainerById
+    intent: Get a file container
+    question: What files are in a Prism file container?
+  phrasing_ops: 2
   slug: workday-file-containers-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing worker goals.
   name: Workday Goals API
+  phrasing_intents:
+  - id: getWorkerGoals
+    intent: Get a worker's goals
+    question: What goals has a worker been given?
+  phrasing_ops: 1
   slug: workday-goals-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing job applications.
   name: Workday Job Applications API
+  phrasing_intents:
+  - id: getJobApplications
+    intent: List job applications
+    question: What applications have been submitted to a job posting?
+  - id: getJobApplicationById
+    intent: Get a job application
+    question: What details are on a specific job application?
+  phrasing_ops: 2
   slug: workday-job-applications-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing job postings.
   name: Workday Job Postings API
+  phrasing_intents:
+  - id: getJobPostings
+    intent: List job postings
+    question: Which job postings are open in Workday?
+  - id: getJobPostingById
+    intent: Get a job posting
+    question: What are the details of a specific job posting?
+  phrasing_ops: 2
   slug: workday-job-postings-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing job profiles.
   name: Workday Job Profiles API
+  phrasing_intents:
+  - id: getJobProfiles
+    intent: List job profiles
+    question: Which job profiles exist in Workday?
+  - id: getJobProfileById
+    intent: Get a job profile
+    question: What are the details of a specific job profile?
+  phrasing_ops: 2
   slug: workday-job-profiles-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing job requisitions.
   name: Workday Job Requisitions API
+  phrasing_intents:
+  - id: getJobRequisitions
+    intent: List job requisitions
+    question: Which job requisitions are open for hiring?
+  - id: getJobRequisitionById
+    intent: Get a job requisition
+    question: What are the details of a specific job requisition?
+  phrasing_ops: 2
   slug: workday-job-requisitions-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing leaves of absence.
   name: Workday Leave of Absence API
+  phrasing_intents:
+  - id: getLeavesOfAbsence
+    intent: List a worker's leaves of absence
+    question: What leaves of absence has a worker taken?
+  - id: requestLeaveOfAbsence
+    intent: Request a leave of absence
+    question: How do I request a leave of absence for an employee?
+  phrasing_ops: 2
   slug: workday-leave-of-absence-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing location data.
   name: Workday Locations API
+  phrasing_intents:
+  - id: getLocations
+    intent: List work locations
+    question: Which work locations are set up in Workday?
+  - id: getLocationById
+    intent: Get a work location
+    question: What details are stored for one location?
+  phrasing_ops: 2
   slug: workday-locations-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing mentorship relationships.
   name: Workday Mentorships API
+  phrasing_intents:
+  - id: getMentorships
+    intent: List a worker's mentorships
+    question: Which mentors and mentees is a worker involved in?
+  phrasing_ops: 1
   slug: workday-mentorships-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for one-time payment requests.
   name: Workday One-Time Payments API
+  phrasing_intents:
+  - id: requestOneTimePayment
+    intent: Request a one-time payment for a worker
+    question: How do I pay an employee a one-time bonus?
+  phrasing_ops: 1
   slug: workday-one-time-payments-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing organizational data.
   name: Workday Organizations API
+  phrasing_intents:
+  - id: getSupervisoryOrganizations
+    intent: List supervisory organizations
+    question: Which supervisory organizations exist in Workday?
+  - id: getSupervisoryOrganizationById
+    intent: Get a supervisory organization
+    question: What are the details of one supervisory organization?
+  phrasing_ops: 2
   slug: workday-organizations-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing pay groups and pay periods.
   name: Workday Pay Groups API
+  phrasing_intents:
+  - id: getPayGroups
+    intent: List pay groups
+    question: Which pay groups exist in Workday Payroll?
+  - id: getPayGroupById
+    intent: Get a pay group
+    question: What are the details of one pay group?
+  - id: getPayGroupDetails
+    intent: Get a pay group's pay periods
+    question: What pay periods are set up for a pay group?
+  phrasing_ops: 3
   slug: workday-pay-groups-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing payroll inputs.
   name: Workday Payroll Inputs API
+  phrasing_intents:
+  - id: getPayrollInputs
+    intent: Get a worker's payroll inputs
+    question: What payroll inputs have been recorded for a worker?
+  phrasing_ops: 1
   slug: workday-payroll-inputs-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing person data.
   name: Workday People API
+  phrasing_intents:
+  - id: getPeople
+    intent: Search people
+    question: How do I find a person by name?
+  - id: getPersonById
+    intent: Get a person's profile
+    question: How do I get the full profile of one person?
+  - id: getPersonalInformation
+    intent: Get a person's personal details
+    question: How do I get someone's name and date of birth?
+  phrasing_ops: 3
   slug: workday-people-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing performance reviews.
   name: Workday Performance Reviews API
+  phrasing_intents:
+  - id: getPerformanceReviews
+    intent: List a worker's performance reviews
+    question: What performance reviews have been done for a worker?
+  phrasing_ops: 1
   slug: workday-performance-reviews-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing positions.
   name: Workday Positions API
+  phrasing_intents:
+  - id: getPositions
+    intent: List staffing positions
+    question: Which positions are open in our organization?
+  - id: getPositionById
+    intent: Get a staffing position
+    question: What are the details of one position?
+  phrasing_ops: 2
   slug: workday-positions-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing suppliers and purchase orders.
   name: Workday Procurement API
+  phrasing_intents:
+  - id: getSuppliers
+    intent: List suppliers
+    question: Which suppliers are in our procurement system?
+  - id: getSupplierById
+    intent: Get a supplier
+    question: What are the details of a specific supplier?
+  - id: getPurchaseOrders
+    intent: List purchase orders
+    question: What purchase orders have been raised?
+  phrasing_ops: 3
   slug: workday-procurement-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing recruiting prospects.
   name: Workday Prospects API
+  phrasing_intents:
+  - id: getProspects
+    intent: List recruiting prospects
+    question: Who are the recruiting prospects in Workday Recruiting?
+  phrasing_ops: 1
   slug: workday-prospects-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for executing WQL queries.
   name: Workday Query API
+  phrasing_intents:
+  - id: executeWqlQuery
+    intent: Run a Workday Query Language query
+    question: Can I pull a list of active workers from Workday with a WQL query?
+  phrasing_ops: 1
   slug: workday-query-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for accessing common reference data and lookup values.
   name: Workday Reference Data API
+  phrasing_intents:
+  - id: getCountries
+    intent: List countries
+    question: Which countries are available for employee addresses?
+  - id: getCountryById
+    intent: Get a country
+    question: What details are stored for a specific country?
+  - id: getCurrencies
+    intent: List currencies
+    question: What currencies can I use for payroll?
+  - id: getCurrencyById
+    intent: Get a currency
+    question: What are the details of one currency?
+  - id: getLanguages
+    intent: List the supported languages
+    question: Which languages are supported in Workday?
+  - id: getGenders
+    intent: List gender values
+    question: What gender values can I set on an employee?
+  - id: getMaritalStatuses
+    intent: List marital status values
+    question: What marital status values can I use?
+  phrasing_ops: 7
   slug: workday-reference-data-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for accessing custom report data via RaaS.
   name: Workday Reports API
+  phrasing_intents:
+  - id: getCustomReport
+    intent: Run a custom published report
+    question: How do I get data from a custom report published as a web service?
+  phrasing_ops: 1
   slug: workday-reports-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing customer invoices.
   name: Workday Revenue API
+  phrasing_intents:
+  - id: getCustomerInvoices
+    intent: List customer invoices
+    question: What invoices have been issued to our customers?
+  phrasing_ops: 1
   slug: workday-revenue-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing compensation scorecards and results.
   name: Workday Scorecards API
+  phrasing_intents:
+  - id: getCompensationScorecards
+    intent: List compensation scorecards
+    question: Which compensation scorecards exist for our annual review cycle?
+  - id: getCompensationScorecardById
+    intent: Get a compensation scorecard
+    question: What are the details of one compensation scorecard?
+  - id: getCompensationScorecardResults
+    intent: Get results for a scorecard
+    question: What are the results of a particular compensation scorecard?
+  phrasing_ops: 3
   slug: workday-scorecards-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for staffing events and organization assignments.
   name: Workday Staffing API
+  phrasing_intents:
+  - id: getOrganizationAssignments
+    intent: List a worker's organization assignments
+    question: Which departments and roles has a worker been assigned to?
+  - id: createJobChange
+    intent: Request a job change for a worker
+    question: How do I move a worker to a new position?
+  - id: requestOneTimePayment
+    intent: Request a one-time payment for a worker
+    question: How do I pay a worker a one-off bonus?
+  - id: terminateWorker
+    intent: Terminate a worker
+    question: How do I end an employee's employment?
+  phrasing_ops: 4
   slug: workday-staffing-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing succession plans.
   name: Workday Succession Planning API
+  phrasing_intents:
+  - id: getSuccessionPlans
+    intent: List succession plans
+    question: Which succession plans exist for leadership talent?
+  - id: getSuccessionPlanById
+    intent: Get a succession plan
+    question: What are the details of one succession plan?
+  phrasing_ops: 2
   slug: workday-succession-planning-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing Prism Analytics tables.
   name: Workday Tables API
+  phrasing_intents:
+  - id: getTables
+    intent: List Prism Analytics tables
+    question: Which Prism Analytics tables exist in my tenant?
+  - id: getTableById
+    intent: Get a Prism Analytics table
+    question: How do I see the details of one Prism Analytics table?
+  phrasing_ops: 2
   slug: workday-tables-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing talent profiles and skills.
   name: Workday Talent Profiles API
+  phrasing_intents:
+  - id: getTalentProfile
+    intent: Get a worker's talent profile
+    question: What does a worker's talent profile include?
+  - id: getWorkerSkills
+    intent: List a worker's skills
+    question: What skills does a worker have?
+  - id: getWorkerCertifications
+    intent: List a worker's certifications
+    question: Which certifications does a worker hold?
+  phrasing_ops: 3
   slug: workday-talent-profiles-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing time clock events.
   name: Workday Time Clock API
+  phrasing_intents:
+  - id: getTimeClockEvents
+    intent: List a worker's time clock events
+    question: What did a worker clock in and out for each day this week?
+  - id: createTimeClockEvent
+    intent: Clock a worker in or out
+    question: How do I record a clock-in or clock-out for an employee?
+  phrasing_ops: 2
   slug: workday-time-clock-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing time entries.
   name: Workday Time Entries API
+  phrasing_intents:
+  - id: getTimeEntries
+    intent: List a worker's time entries
+    question: How do I see the hours a worker has logged?
+  - id: requestTimeEntry
+    intent: Request a time entry for a worker
+    question: How do I log hours for an employee?
+  phrasing_ops: 2
   slug: workday-time-entries-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing time-off requests and entries.
   name: Workday Time Off API
+  phrasing_intents:
+  - id: requestTimeOff
+    intent: Submit a time-off request
+    question: How do I submit a vacation request for a worker?
+  - id: getTimeOffEntries
+    intent: List a worker's time-off entries
+    question: What time-off entries have been recorded for a worker?
+  - id: getTimeOffBalances
+    intent: Get a worker's time-off balances
+    question: How much time off does a worker have left?
+  phrasing_ops: 3
   slug: workday-time-off-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing timesheets.
   name: Workday Timesheets API
+  phrasing_intents:
+  - id: getTimesheets
+    intent: List a worker's timesheets
+    question: What timesheets have I submitted as a worker?
+  phrasing_ops: 1
   slug: workday-timesheets-api
 - baseURL: https://wd2-impl-services1.workday.com/ccx/api/
   baseurl_source: declared
   description: Endpoints for managing worker data.
   name: Workday Workers API
+  phrasing_intents:
+  - id: getWorkers
+    intent: List workers
+    question: How do I get a list of all workers in Workday?
+  - id: getWorkerById
+    intent: Get a worker's profile
+    question: What does a single worker's profile contain?
+  - id: getWorkerHistory
+    intent: Get a worker's change history
+    question: What has changed on a worker's record over time?
+  - id: getWorkerPhoto
+    intent: Get a worker's photo
+    question: Where do I get an employee's profile photo?
+  - id: getWorkerBusinessTitleChanges
+    intent: Get a worker's business title history
+    question: What business titles has an employee held?
+  - id: getWorkerInboxTasks
+    intent: Get a worker's inbox tasks
+    question: What tasks are waiting in a worker's inbox?
+  phrasing_ops: 6
   slug: workday-workers-api
 - baseURL: https://api.workdayspend.com/services/
   baseurl_source: declared
   description: Endpoints for accessing pay slips.
   name: Workday Payslips API
+  phrasing_intents:
+  - id: getPaySlips
+    intent: Get a worker's pay slips
+    question: Where can I get a worker's pay slips?
+  phrasing_ops: 1
   slug: workday-payslips-api
 arazzos:
 - description: Read a worker's current benefit elections and eligible plans, then initiate a benefit change event.
@@ -954,6 +1362,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/workday-vocabulary.yaml
+- group: other
+  href: https://artifacts.apis.io/workday/privacy/workday-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday/compliance/workday-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-compliance.yml
 created: '2024-01-15'
 description: Collection of Workday REST and SOAP APIs for human capital management, financial management, enterprise planning, analytics, and platform extensibility.
 examples:
@@ -2700,18 +3118,18 @@ modified: '2026-06-20'
 name: Workday
 nav: Providers
 network: true
-overview: 'Workday publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including Absence Types API, Accounting API, Benefit Elections API, and 47 more. Tagged areas include Cloud Computing, Enterprise Software, Financial Management, HCM, and Software-as-a-Service.
+overview: 'Workday publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Absence Types API, Accounting API, Benefit Elections API, and 47 more. Tagged areas include Cloud Computing, Enterprise Software, Financial Management, HCM, and Software-as-a-Service.
 
 
   The Workday catalog on APIs.io includes 17 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Workday''s developer surface includes CLI, changelog, authentication, getting-started guide, documentation, developer console, engineering blog, and 71 more developer resources.'
+  Workday''s developer surface includes CLI, changelog, authentication, getting-started guide, documentation, developer console, engineering blog, and 73 more developer resources.'
 plans:
 - name: Workday Plans Pricing
   plan_count: 1
   slug: workday-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Workday Rate Limits
@@ -2747,9 +3165,26 @@ scopes:
   summary_line: 29 scopes · authorizationCode
 score:
   band: strong
-  composite: 55.9
+  composite: 56.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.17
+      facet: regulatory
+      mean: 18.8
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 52.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.78
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 44
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
@@ -2757,18 +3192,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 69.2
+    contract_quality: 77.4
     developer_ergonomics: 44.0
     discoverability: 62.5
-    operational_transparency: 39.5
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 55.9
+  previous_composite: 56.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2783,9 +3218,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

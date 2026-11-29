@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,56 +38,189 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.quo.com
   baseurl_source: declared
   description: Operations related to calls
   name: Quo Calls API
+  phrasing_intents:
+  - id: getCallRecordings_v1
+    intent: Get recordings for a call
+    question: Can I download the audio recordings from a call?
+  - id: listCalls_v1
+    intent: List calls between two numbers
+    question: Which calls have been made between my number and another number?
+  - id: getCallById_v1
+    intent: Get a call by ID
+    question: What are the details of one call?
+  - id: getCallSummary_v1
+    intent: Get a summary of a call
+    question: Can I get a summary of a call?
+  - id: getCallTranscript_v1
+    intent: Get a transcript of a call
+    question: Can I get a transcript of a call?
+  - id: getCallVoicemails_v1
+    intent: Get a voicemail for a call
+    question: Can I retrieve the voicemail left on a call?
+  phrasing_ops: 6
   slug: quo-calls-api
 - baseURL: https://api.quo.com
   baseurl_source: declared
   description: The Contact Custom Fields API from Quo — 1 operation(s) for contact custom fields.
   name: Quo Contact Custom Fields API
+  phrasing_intents:
+  - id: getContactCustomFields_v1
+    intent: List contact custom fields
+    question: What custom fields have I defined on contacts?
+  phrasing_ops: 1
   slug: quo-contact-custom-fields-api
 - baseURL: https://api.quo.com
   baseurl_source: declared
   description: Operations related to contacts
   name: Quo Contacts API
+  phrasing_intents:
+  - id: createContact_v1
+    intent: Create a contact
+    question: How do I add a new contact to my workspace?
+  - id: listContacts_v1
+    intent: List contacts
+    question: Which contacts exist in my workspace?
+  - id: getContactById_v1
+    intent: Get a contact
+    question: What details are stored for a specific contact?
+  - id: updateContactById_v1
+    intent: Update a contact
+    question: How do I change a contact's details?
+  - id: deleteContact_v1
+    intent: Delete a contact
+    question: How do I remove a contact from my workspace?
+  phrasing_ops: 5
   slug: quo-contacts-api
 - baseURL: https://api.quo.com
   baseurl_source: declared
   description: Operations related to conversations
   name: Quo Conversations API
+  phrasing_intents:
+  - id: listConversations_v1
+    intent: List conversations
+    question: Which conversations are open in my organization?
+  - id: markConversationAsRead_v1
+    intent: Mark a conversation as read
+    question: How do I clear the unread indicator on a conversation?
+  - id: markConversationAsDone_v1
+    intent: Mark a conversation as done
+    question: How do I remove a conversation from my inbox?
+  - id: markConversationAsOpen_v1
+    intent: Mark a conversation as open
+    question: How do I reopen a conversation I marked done?
+  phrasing_ops: 4
   slug: quo-conversations-api
 - baseURL: https://api.quo.com
   baseurl_source: declared
   description: Operations related to text messages
   name: Quo Messages API
+  phrasing_intents:
+  - id: sendMessage_v1
+    intent: Send a text message
+    question: How do I send a text message from my Quo number to a customer?
+  - id: listMessages_v1
+    intent: List messages between participants
+    question: How do I see the text messages exchanged between my number and a customer?
+  - id: getMessageById_v1
+    intent: Get a message by ID
+    question: How do I look up one message by its ID?
+  phrasing_ops: 3
   slug: quo-messages-api
 - baseURL: https://api.quo.com
   baseurl_source: declared
   description: Operations related to phone numbers
   name: Quo Phone Numbers API
+  phrasing_intents:
+  - id: listPhoneNumbers_v1
+    intent: List phone numbers in my workspace
+    question: Which phone numbers are available in my Quo workspace?
+  - id: getPhoneNumberById_v1
+    intent: Get a phone number by ID
+    question: What are the details of a specific phone number?
+  phrasing_ops: 2
   slug: quo-phone-numbers-api
 - baseURL: https://api.quo.com
   baseurl_source: declared
   description: The Tasks API from Quo — 10 operation(s) for tasks.
   name: Quo Tasks API
+  phrasing_intents:
+  - id: listTasks_v1
+    intent: List tasks
+    question: What tasks do I have in Quo?
+  - id: createTask_v1
+    intent: Create a task
+    question: How do I create a task linked to a phone number or conversation?
+  - id: getTaskById_v1
+    intent: Get a task
+    question: What title and description does a task have?
+  - id: deleteTask_v1
+    intent: Delete a task
+    question: How do I delete a task?
+  - id: updateTask_v1
+    intent: Update a task's title and description
+    question: How do I rename a task or change its description?
+  - id: completeTask_v1
+    intent: Mark a task as completed
+    question: How do I mark a task as done?
+  - id: linkTaskToConversation_v1
+    intent: Link a task to a conversation
+    question: How do I attach a task to a conversation?
+  - id: unlinkTaskFromConversation_v1
+    intent: Unlink a task from a conversation
+    question: How do I detach a task from a conversation?
+  phrasing_ops: 13
   slug: quo-tasks-api
 - baseURL: https://api.quo.com
   baseurl_source: declared
   description: Operations related to users
   name: Quo Users API
+  phrasing_intents:
+  - id: listUsers_v1
+    intent: List users in the workspace
+    question: Who are the users in my Quo workspace?
+  - id: getUserById_v1
+    intent: Get a user by ID
+    question: How do I look up one user's details by their ID?
+  phrasing_ops: 2
   slug: quo-users-api
 - baseURL: https://api.quo.com
   baseurl_source: declared
   description: Operations related to webhooks
   name: Quo Webhooks API
+  phrasing_intents:
+  - id: listWebhooks_v1
+    intent: List all webhooks
+    question: Which webhooks are set up in my workspace?
+  - id: getWebhookById_v1
+    intent: Get a webhook by ID
+    question: How do I look up one webhook by its ID?
+  - id: deleteWebhookById_v1
+    intent: Delete a webhook by ID
+    question: How do I remove a webhook I no longer need?
+  - id: createMessageWebhook_v1
+    intent: Create a webhook for message events
+    question: How do I get notified when messages are sent or received?
+  - id: createCallWebhook_v1
+    intent: Create a webhook for call events
+    question: How do I get call events pushed to my endpoint?
+  - id: createCallSummaryWebhook_v1
+    intent: Create a webhook for call summaries
+    question: How do I get call summaries posted to my webhook URL?
+  - id: createCallTranscriptWebhook_v1
+    intent: Create a webhook for call transcripts
+    question: How do I get call transcripts posted to my endpoint?
+  phrasing_ops: 7
   slug: quo-webhooks-api
 artifact_total: 29
 asyncapis:
@@ -237,6 +373,31 @@ common:
   title: ''
   type: Website
   url: https://www.quo.com/
+- group: commercial
+  href: https://artifacts.apis.io/quo/terms/quo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/quo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/quo/compliance/quo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/quo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/quo/eligibility/quo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/quo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/quo/ai-preferences/quo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/quo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/quo/data-license/quo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/quo-data-license.yml
 created: '2026-07-17'
 description: Quo (formerly OpenPhone) is an AI-powered business communication platform that unifies calls, texts, and contacts in one shared workspace for startups and small businesses. Its REST Public API (https://api.quo.com/v1) lets developers send and receive SMS, manage contacts, conversations, and tasks, retrieve AI-generated call summaries and transcripts, and subscribe to Standard-Webhooks-signed events for messages and calls. Authentication is via a workspace API key sent in the Authorization header. This profile was added to the API Evangelist network from VC portfolio discovery and enriched from Quo's live developer documentation and published OpenAPI.
 finops:
@@ -253,18 +414,18 @@ modified: '2026-10-06'
 name: Quo
 nav: Providers
 network: true
-overview: 'Quo publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calls API, Contact Custom Fields API, Contacts API, and 6 more. Tagged areas include Company, Communications, Messaging, SMS, and Voice.
+overview: 'Quo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Calls API, Contact Custom Fields API, Contacts API, and 6 more. Tagged areas include Company, Communications, Messaging, SMS, and Voice.
 
 
   The Quo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Quo''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, changelog, and 19 more developer resources.'
+  Quo''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, changelog, and 24 more developer resources.'
 plans:
 - name: Quo Plans Pricing
   plan_count: 2
   slug: quo-plans-pricing
-random_paper: 5
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -280,9 +441,26 @@ rules:
   slug: quo-rules
 score:
   band: strong
-  composite: 56.2
+  composite: 55.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 20.4
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 54.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.87
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -290,13 +468,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 61.5
+    contract_quality: 62.9
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 56.2
+    operational_transparency: 28.6
+  previous_composite: 55.9
   provenance:
     conformance: derived
     contracts:
@@ -317,9 +495,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 21.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

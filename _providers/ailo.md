@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -154,6 +158,36 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/ailohq/
+- group: commercial
+  href: https://artifacts.apis.io/ailo/terms/ailo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ailo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ailo/privacy/ailo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ailo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ailo/compliance/ailo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ailo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ailo/eligibility/ailo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ailo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ailo/ai-preferences/ailo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ailo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ailo/data-license/ailo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ailo-data-license.yml
 created: '2026-10-22'
 description: Ailo is an Australian property management platform, co-founded in 2017, that connects the people, work and money involved in property management. Renters, property managers, property investors (owners) and tradespeople use the Ailo Platform and mobile app to see rent, payments, inspections, repair requests and messages in one place, with Ailo handling the financial transactions between them. Surfaced via the API Evangelist harvest backlog (australia-apidays-2026); no public developer API was identified in the identity pass.
 image: https://ailo.io/images/default-social-image-preview.png
@@ -165,30 +199,41 @@ network: true
 overview: 'Ailo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Property Management, Real Estate, PropTech, and Rent Payments.
 
 
-  Ailo''s developer surface includes changelog, signup flow, getting-started guide, documentation, engineering blog, support, and 20 more developer resources.'
+  Ailo''s developer surface includes changelog, signup flow, getting-started guide, documentation, engineering blog, support, and 26 more developer resources.'
 plans:
 - name: Ailo Plans Pricing
   plan_count: 3
   slug: ailo-plans-pricing
-random_paper: 13
+random_paper: 5
 score:
-  band: emerging
-  composite: 21.1
+  band: thin
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 19.5
+      score: 22.3
+      weight: 0.15
+    base: 31.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.32
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 85.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 49.1
-    operational_transparency: 13.2
+    developer_ergonomics: 28.6
+    discoverability: 60.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -202,7 +247,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.9
+  previous_composite: 32.3
   provenance:
     mcp: derived
   regulatory:
@@ -210,10 +255,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 16.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

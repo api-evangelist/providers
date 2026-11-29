@@ -15,40 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 42.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 43
+- acting_count: 50
   human_in_the_loop: 0
   name: Artie Agentic Access
-  operation_count: 60
+  operation_count: 93
   slug: artie-agentic-access
-  summary_line: 60 operations · 43 acting
+  summary_line: 93 operations · 50 acting
 api_count: 1
 apis:
 - baseURL: https://api.artie.com
@@ -301,6 +306,31 @@ common:
   title: ''
   type: AICatalog
   url: ai-catalog/artie-ai-catalog.yml
+- group: commercial
+  href: https://artifacts.apis.io/artie/terms/artie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/artie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/artie/privacy/artie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/artie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/artie/compliance/artie-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/artie-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/artie/eligibility/artie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/artie-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/artie/data-license/artie-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/artie-data-license.yml
 created: '2026-07-17'
 description: Artie is a real-time data replication platform that streams database changes to cloud data warehouses and lakehouses with sub-minute latency and exactly-once delivery. It captures change data (CDC) from sources such as PostgreSQL, MySQL, MongoDB, Oracle, and DynamoDB and continuously merges them into destinations including Snowflake, BigQuery, Databricks, Redshift, and Apache Iceberg, eliminating the need to build and operate Kafka or Debezium infrastructure. Artie handles advanced backfills, schema evolution, column-level encryption and hashing, data catalog search, PrivateLink/SSH connectivity, and observability, and exposes a REST API plus a webhook event stream so teams can programmatically manage pipelines, connectors, and source readers. Artie is venture-backed by Canaan Partners and General Catalyst.
 finops:
@@ -317,13 +347,13 @@ modified: '2026-09-16'
 name: Artie
 nav: Providers
 network: true
-overview: 'Artie publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Column Hashing Salts API, Connectors API, Data Catalog API, and 9 more. Tagged areas include Company, Data Replication, Change Data Capture, Data Integration, and ETL.
+overview: 'Artie publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Column Hashing Salts API, Connectors API, Data Catalog API, and 9 more. Tagged areas include Company, Data Replication, Change Data Capture, Data Integration, and ETL.
 
 
   The Artie catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Artie''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
+  Artie''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 32 more developer resources.'
 plans:
 - name: Artie Plans Pricing
   plan_count: 3
@@ -331,7 +361,7 @@ plans:
 - name: Artie Price Estimates
   plan_count: 0
   slug: artie-price-estimates
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -347,23 +377,40 @@ rules:
   slug: artie-rules
 score:
   band: strong
-  composite: 59.9
+  composite: 59.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.41
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 18.2
-    contract_quality: 63.4
+    contract_quality: 65.4
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 57.9
+    operational_transparency: 26.2
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -379,9 +426,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

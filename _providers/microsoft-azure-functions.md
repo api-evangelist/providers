@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 347
   human_in_the_loop: 32
@@ -467,7 +471,7 @@ apis:
     question: Can I rerun a workflow using the same trigger event that fired before?
   phrasing_ops: 3
   slug: microsoft-azure-functions-workflowtriggerhistories-api
-- baseURL: https://{functionapp}.azurewebsites.net
+- baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Static Sites API from Microsoft Azure Functions — 51 operation(s) for static sites.
   name: Microsoft Azure Functions Static Sites API
@@ -498,7 +502,7 @@ apis:
     question: Is password protection turned on for my static web app?
   phrasing_ops: 75
   slug: microsoft-azure-functions-static-sites-api
-- baseURL: https://{functionapp}.azurewebsites.net
+- baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Web Apps API from Microsoft Azure Functions — 300 operation(s) for web apps.
   name: Microsoft Azure Functions Web Apps API
@@ -529,7 +533,7 @@ apis:
     question: Can I stage a slot's configuration onto production before doing a swap?
   phrasing_ops: 416
   slug: microsoft-azure-functions-web-apps-api
-- baseURL: https://{functionapp}.azurewebsites.net
+- baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Workflow Runs API from Microsoft Azure Functions — 3 operation(s) for workflow runs.
   name: Microsoft Azure Functions Workflow Runs API
@@ -545,7 +549,7 @@ apis:
     question: How do I stop a workflow run that is stuck or running too long?
   phrasing_ops: 3
   slug: microsoft-azure-functions-workflow-runs-api
-- baseURL: https://{functionapp}.azurewebsites.net
+- baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Workflow Triggers API from Microsoft Azure Functions — 5 operation(s) for workflow triggers.
   name: Microsoft Azure Functions Workflow Triggers API
@@ -567,7 +571,7 @@ apis:
     question: What payload shape does a workflow trigger expect?
   phrasing_ops: 5
   slug: microsoft-azure-functions-workflow-triggers-api
-- baseURL: https://{functionapp}.azurewebsites.net
+- baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Workflow Versions API from Microsoft Azure Functions — 2 operation(s) for workflow versions.
   name: Microsoft Azure Functions Workflow Versions API
@@ -614,7 +618,7 @@ arazzos:
 - description: Read the web site configuration, apply changes, then restart the app to pick them up.
   name: Update Function App Site Configuration and Restart
   slug: microsoft-azure-functions-update-site-config-workflow
-artifact_total: 188
+artifact_total: 260
 collections:
 - collection_type: postman
   name: WebApps API Client
@@ -689,6 +693,133 @@ collections:
   name: WebApps API Client AppServiceEnvironments WorkflowVersions API
   slug: open-microsoft-azure-functions-workflowversions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-functions/rules/microsoft-azure-functions-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-functions-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-functions/rules/microsoft-azure-functions-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-functions-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-functions/rules/microsoft-azure-functions-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-functions-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-functions/rules/azure-functions-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/azure-functions-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-functions/json-ld/microsoft-azure-functions-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/microsoft-azure-functions-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-functions/json-ld/azure-functions-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/azure-functions-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-functions/vocabulary/microsoft-azure-functions-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/microsoft-azure-functions-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-functions/data-model/microsoft-azure-functions-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/microsoft-azure-functions-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-functions/cli/microsoft-azure-functions-cli.yml
+  title: ''
+  type: CLI
+  url: cli/microsoft-azure-functions-cli.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-functions/conventions/microsoft-azure-functions-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/microsoft-azure-functions-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.microsoft.com/en-us/trust-center
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-functions/lifecycle/microsoft-azure-functions-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-azure-functions-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-functions/errors/microsoft-azure-functions-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/microsoft-azure-functions-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-functions/conformance/microsoft-azure-functions-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/microsoft-azure-functions-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-functions/overlays/microsoft-azure-functions-appserviceenvironments-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-azure-functions-appserviceenvironments-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-functions/llms/microsoft-azure-functions-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/microsoft-azure-functions-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-functions/well-known/microsoft-azure-functions-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-azure-functions-security.txt
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-functions/well-known/microsoft-azure-functions-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/microsoft-azure-functions-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-functions/hosts/microsoft-azure-functions-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/microsoft-azure-functions-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-functions/integrations/microsoft-azure-functions-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/microsoft-azure-functions-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-functions/vendors/microsoft-azure-functions-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/microsoft-azure-functions-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-functions/packages/microsoft-azure-functions-packages.yml
+  title: ''
+  type: Packages
+  url: packages/microsoft-azure-functions-packages.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://news.microsoft.com/leadership
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-functions/security/microsoft-azure-functions-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/microsoft-azure-functions-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-functions/security/microsoft-azure-functions-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/microsoft-azure-functions-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/microsoft-azure-functions/plans/microsoft-azure-functions-plans-pricing.yml
   title: ''
@@ -920,6 +1051,31 @@ common:
   title: ''
   type: MCPServer
   url: https://github.com/Azure/azure-functions-mcp-extension
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-functions/terms/microsoft-azure-functions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-azure-functions-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-azure-functions/deprecation/microsoft-azure-functions-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-azure-functions-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-functions/eligibility/microsoft-azure-functions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-azure-functions-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-azure-functions/ai-preferences/microsoft-azure-functions-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-azure-functions-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-functions/data-license/microsoft-azure-functions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-azure-functions-data-license.yml
 created: '2024-01-01'
 description: Azure Functions is a serverless compute platform from Microsoft Azure enabling event-driven code execution triggered by HTTP requests, timers, queues, blobs, and other Azure services. The Azure Functions management API provides programmatic access to function app lifecycle management, deployment, configuration, scaling, and monitoring through Azure Resource Manager.
 examples:
@@ -1147,6 +1303,210 @@ json_schemas:
 - name: WebJob
   property_count: 2
   slug: azure-functions-web-job
+- name: AnalysisDefinition
+  property_count: 2
+  slug: microsoft-azure-functions-analysis-definition
+- name: AppServiceEnvironmentResource
+  property_count: 2
+  slug: microsoft-azure-functions-app-service-environment-resource
+- name: AppServicePlan
+  property_count: 5
+  slug: microsoft-azure-functions-app-service-plan
+- name: ApplicationStackCollection
+  property_count: 2
+  slug: microsoft-azure-functions-application-stack-collection
+- name: CertificateCollection
+  property_count: 2
+  slug: microsoft-azure-functions-certificate-collection
+- name: CertificatePatchResource
+  property_count: 5
+  slug: microsoft-azure-functions-certificate-patch-resource
+- name: Certificate
+  property_count: 2
+  slug: microsoft-azure-functions-certificate
+- name: CsmOperationCollection
+  property_count: 2
+  slug: microsoft-azure-functions-csm-operation-collection
+- name: CustomDnsSuffixConfiguration
+  property_count: 2
+  slug: microsoft-azure-functions-custom-dns-suffix-configuration
+- name: DeletedSite
+  property_count: 2
+  slug: microsoft-azure-functions-deleted-site
+- name: DeletedWebAppCollection
+  property_count: 2
+  slug: microsoft-azure-functions-deleted-web-app-collection
+- name: DeploymentLocations
+  property_count: 3
+  slug: microsoft-azure-functions-deployment-locations
+- name: DetectorDefinitionResource
+  property_count: 2
+  slug: microsoft-azure-functions-detector-definition-resource
+- name: DetectorResponse
+  property_count: 2
+  slug: microsoft-azure-functions-detector-response
+- name: DiagnosticCategoryCollection
+  property_count: 2
+  slug: microsoft-azure-functions-diagnostic-category-collection
+- name: DiagnosticCategory
+  property_count: 2
+  slug: microsoft-azure-functions-diagnostic-category
+- name: DiagnosticDetectorCollection
+  property_count: 2
+  slug: microsoft-azure-functions-diagnostic-detector-collection
+- name: DnlResourceNameAvailabilityRequest
+  property_count: 4
+  slug: microsoft-azure-functions-dnl-resource-name-availability-request
+- name: DnlResourceNameAvailability
+  property_count: 4
+  slug: microsoft-azure-functions-dnl-resource-name-availability
+- name: FunctionAppStackCollection
+  property_count: 2
+  slug: microsoft-azure-functions-function-app-stack-collection
+- name: HybridConnectionLimits
+  property_count: 2
+  slug: microsoft-azure-functions-hybrid-connection-limits
+- name: HybridConnection
+  property_count: 2
+  slug: microsoft-azure-functions-hybrid-connection
+- name: JsonSchema
+  property_count: 2
+  slug: microsoft-azure-functions-json-schema
+- name: KubeEnvironmentCollection
+  property_count: 2
+  slug: microsoft-azure-functions-kube-environment-collection
+- name: KubeEnvironmentPatchResource
+  property_count: 5
+  slug: microsoft-azure-functions-kube-environment-patch-resource
+- name: KubeEnvironment
+  property_count: 3
+  slug: microsoft-azure-functions-kube-environment
+- name: Operation
+  property_count: 8
+  slug: microsoft-azure-functions-operation
+- name: RecommendationCollection
+  property_count: 2
+  slug: microsoft-azure-functions-recommendation-collection
+- name: RecommendationRule
+  property_count: 2
+  slug: microsoft-azure-functions-recommendation-rule
+- name: RegenerateActionParameter
+  property_count: 1
+  slug: microsoft-azure-functions-regenerate-action-parameter
+- name: RemotePrivateEndpointConnectionARMResource
+  property_count: 2
+  slug: microsoft-azure-functions-remote-private-endpoint-connection-armresource
+- name: RequestHistoryListResult
+  property_count: 2
+  slug: microsoft-azure-functions-request-history-list-result
+- name: RequestHistory
+  property_count: 1
+  slug: microsoft-azure-functions-request-history
+- name: ResourceHealthMetadataCollection
+  property_count: 2
+  slug: microsoft-azure-functions-resource-health-metadata-collection
+- name: ResourceHealthMetadata
+  property_count: 2
+  slug: microsoft-azure-functions-resource-health-metadata
+- name: ResourceNameAvailabilityRequest
+  property_count: 4
+  slug: microsoft-azure-functions-resource-name-availability-request
+- name: ResourceNameAvailability
+  property_count: 3
+  slug: microsoft-azure-functions-resource-name-availability
+- name: SiteCloneability
+  property_count: 4
+  slug: microsoft-azure-functions-site-cloneability
+- name: Site
+  property_count: 4
+  slug: microsoft-azure-functions-site
+- name: Snapshot
+  property_count: 5
+  slug: microsoft-azure-functions-snapshot
+- name: SourceControlCollection
+  property_count: 2
+  slug: microsoft-azure-functions-source-control-collection
+- name: SourceControl
+  property_count: 2
+  slug: microsoft-azure-functions-source-control
+- name: StaticSiteARMResource
+  property_count: 4
+  slug: microsoft-azure-functions-static-site-armresource
+- name: StaticSiteBasicAuthPropertiesARMResource
+  property_count: 2
+  slug: microsoft-azure-functions-static-site-basic-auth-properties-armresource
+- name: StaticSiteCustomDomainOverviewARMResource
+  property_count: 2
+  slug: microsoft-azure-functions-static-site-custom-domain-overview-armresource
+- name: StaticSiteLinkedBackendARMResource
+  property_count: 2
+  slug: microsoft-azure-functions-static-site-linked-backend-armresource
+- name: StaticSiteUserProvidedFunctionAppARMResource
+  property_count: 2
+  slug: microsoft-azure-functions-static-site-user-provided-function-app-armresource
+- name: User
+  property_count: 2
+  slug: microsoft-azure-functions-user
+- name: ValidateRequest
+  property_count: 4
+  slug: microsoft-azure-functions-validate-request
+- name: VirtualNetworkProfile
+  property_count: 4
+  slug: microsoft-azure-functions-virtual-network-profile
+- name: VnetGateway
+  property_count: 2
+  slug: microsoft-azure-functions-vnet-gateway
+- name: VnetRoute
+  property_count: 2
+  slug: microsoft-azure-functions-vnet-route
+- name: WebAppStackCollection
+  property_count: 2
+  slug: microsoft-azure-functions-web-app-stack-collection
+- name: WorkerPoolResource
+  property_count: 3
+  slug: microsoft-azure-functions-worker-pool-resource
+- name: WorkflowRunActionListResult
+  property_count: 2
+  slug: microsoft-azure-functions-workflow-run-action-list-result
+- name: WorkflowRunActionRepetitionDefinitionCollection
+  property_count: 2
+  slug: microsoft-azure-functions-workflow-run-action-repetition-definition-collection
+- name: WorkflowRunActionRepetitionDefinition
+  property_count: 1
+  slug: microsoft-azure-functions-workflow-run-action-repetition-definition
+- name: WorkflowRunAction
+  property_count: 1
+  slug: microsoft-azure-functions-workflow-run-action
+- name: WorkflowRunListResult
+  property_count: 2
+  slug: microsoft-azure-functions-workflow-run-list-result
+- name: WorkflowRun
+  property_count: 1
+  slug: microsoft-azure-functions-workflow-run
+- name: Workflow
+  property_count: 7
+  slug: microsoft-azure-functions-workflow
+- name: WorkflowTriggerCallbackUrl
+  property_count: 6
+  slug: microsoft-azure-functions-workflow-trigger-callback-url
+- name: WorkflowTriggerHistoryListResult
+  property_count: 2
+  slug: microsoft-azure-functions-workflow-trigger-history-list-result
+- name: WorkflowTriggerHistory
+  property_count: 1
+  slug: microsoft-azure-functions-workflow-trigger-history
+- name: WorkflowTriggerListResult
+  property_count: 2
+  slug: microsoft-azure-functions-workflow-trigger-list-result
+- name: WorkflowTrigger
+  property_count: 1
+  slug: microsoft-azure-functions-workflow-trigger
+- name: WorkflowVersionListResult
+  property_count: 2
+  slug: microsoft-azure-functions-workflow-version-list-result
+- name: WorkflowVersion
+  property_count: 1
+  slug: microsoft-azure-functions-workflow-version
 json_structures:
 - name: Azure Functions App Service Plan Structure
   property_count: 5
@@ -1240,6 +1600,10 @@ jsonld:
   name: Azure Functions Context
   property_count: 158
   slug: azure-functions-context
+- class_count: 120
+  name: Microsoft Azure Functions Context
+  property_count: 324
+  slug: microsoft-azure-functions-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -1249,18 +1613,18 @@ modified: '2026-05-19'
 name: Microsoft Azure Functions
 nav: Providers
 network: true
-overview: 'Microsoft Azure Functions publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including AppServiceEnvironments API, AppServicePlans API, Certificates API, and 20 more. Tagged areas include Microsoft Azure, Cloud, Compute, Event-Driven, and Microsoft.
+overview: 'Microsoft Azure Functions publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including AppServiceEnvironments API, AppServicePlans API, Certificates API, and 20 more. Tagged areas include Microsoft Azure, Cloud, Compute, Event-Driven, and Microsoft.
 
 
-  The Microsoft Azure Functions catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The Microsoft Azure Functions catalog on APIs.io includes 2 JSON-LD contexts and 4 Spectral governance rulesets.
 
 
-  Microsoft Azure Functions'' developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, engineering blog, and 46 more developer resources.'
+  Microsoft Azure Functions'' developer surface includes CLI, authentication, developer portal, getting-started guide, documentation, pricing, support, and 77 more developer resources.'
 plans:
 - name: Microsoft Azure Functions Plans Pricing
   plan_count: 6
   slug: microsoft-azure-functions-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Microsoft Azure Functions Rate Limits
@@ -1289,6 +1653,18 @@ rules:
     warn: 3
   slug: microsoft-azure-functions-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 94
+  extends:
+  - spectral:oas
+  name: Microsoft Azure Functions API Rules
+  rule_count: 53
+  severity_counts:
+    error: 35
+    hint: 0
+    info: 3
+    warn: 15
+  slug: microsoft-azure-functions-rules
+- authorship: generated
   effective_rule_count: 44
   extends:
   - spectral:oas
@@ -1307,41 +1683,65 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 68.5
+  composite: 77.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: base
+      contribution: 3.32
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 66.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.28
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 72.0
+    artifact_dirs: 46
+    catalog_earned: 81.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
-    contract_governance: 27.3
-    contract_quality: 50.2
+    access_clarity: 74.5
+    contract_governance: 31.8
+    contract_quality: 61.3
     developer_ergonomics: 82.1
-    discoverability: 71.7
-    operational_transparency: 52.6
+    discoverability: 83.3
+    operational_transparency: 61.9
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 68.5
+  previous_composite: 77.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 22
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1356,6 +1756,14 @@ security:
   name: Microsoft Azure Functions Domain Security
   slug: microsoft-azure-functions-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Microsoft Azure Functions Vulnerability Disclosure
+  slug: microsoft-azure-functions-vulnerability-disclosure
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Microsoft Azure Functions Trust Center
+  slug: microsoft-azure-functions-trust-center
+  summary_line: GDPR
 slug: microsoft-azure-functions
 solutions:
 - description: Pay-per-execution pricing with automatic scaling and 5-minute execution timeout.

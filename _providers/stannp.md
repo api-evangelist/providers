@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 47.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -410,6 +414,26 @@ common:
   title: ''
   type: FinOps
   url: finops/stannp-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/stannp/terms/stannp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stannp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stannp/compliance/stannp-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/stannp-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/stannp/eligibility/stannp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stannp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stannp/ai-preferences/stannp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stannp-ai-preferences.yml
 created: '2026-06-12'
 description: Stannp is a direct mail platform that enables businesses to send physical postcards and letters programmatically via a REST API. The platform lets developers create campaigns, upload recipient lists, trigger individual mail pieces in real time, and track print and delivery status through webhooks and event endpoints. Authentication uses API key-based HTTP Basic Auth over HTTPS, and the API follows a simple JSON response envelope with success/data or success/error fields. Stannp serves businesses across the UK, US, and Canada with per-item pricing for letters and postcards at scale, and supports no-code integrations through Zapier and Make as well as official SDKs for PHP, Go, and C#.
 examples:
@@ -451,13 +475,13 @@ modified: '2026-08-13'
 name: Stannp
 nav: Providers
 network: true
-overview: 'Stannp publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Campaigns API, Events API, and 4 more. Tagged areas include Direct Mail, Postcards, Letters, Print, and Physical Mail.
+overview: 'Stannp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Campaigns API, Events API, and 4 more. Tagged areas include Direct Mail, Postcards, Letters, Print, and Physical Mail.
 
 
   The Stannp catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Stannp''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 35 more developer resources.'
+  Stannp''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 39 more developer resources.'
 plans:
 - name: Stannp Plans Pricing
   plan_count: 2
@@ -465,7 +489,7 @@ plans:
 - name: Stannp Price Estimates
   plan_count: 0
   slug: stannp-price-estimates
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 4
   name: Stannp Rate Limits
@@ -484,9 +508,26 @@ rules:
   slug: stannp-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 74.2
+  composite: 69.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.07
+      facet: regulatory
+      mean: 20.4
+      score: 34.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.68
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 84.8
     catalog_earned_first_party: 20.0
     catalog_gap: 30.3
@@ -494,13 +535,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 74.5
     contract_governance: 41.7
-    contract_quality: 69.5
+    contract_quality: 71.4
     developer_ergonomics: 74.4
     discoverability: 73.2
-    operational_transparency: 68.4
-  previous_composite: 74.2
+    operational_transparency: 64.3
+  previous_composite: 69.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -517,12 +558,12 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 34.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/stannp/stannp-2026-06-20T194506.png
 security:
 - kind: authentication

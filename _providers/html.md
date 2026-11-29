@@ -42,11 +42,11 @@ name: HTML
 nav: Providers
 network: true
 overview: HTML is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include HTML, Living Standard, Markup Language, Semantic Web, and W3C.
-random_paper: 5
+random_paper: 21
 screenshot: https://apis.io/screenshots/html/html-2026-06-20T183043.png
 security:
 - kind: domain-security
-  name: Html Domain Security
+  name: HTML Domain Security
   slug: html-domain-security
   summary_line: TLSv1.2 · HSTS
 slug: html

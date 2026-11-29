@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CKAN API for Umbria Region Open Data, ~457 datasets.
@@ -86,7 +90,7 @@ description: Umbria Region Open Data is a regional government open-data portal f
 finops:
 - has_sources: false
   method: generated
-  name: Dati Regione Umbria It Finops
+  name: Umbria Region Open Data Finops
   primary_unit: ''
   service_category: ''
   slug: dati-regione-umbria-it-finops
@@ -102,17 +106,28 @@ overview: 'Umbria Region Open Data is listed with 1 API on the [APIs.io](https:/
 
   Umbria Region Open Data''s developer surface includes documentation, engineering blog, and 6 more developer resources.'
 plans:
-- name: Dati Regione Umbria It Plans Pricing
+- name: Umbria Region Open Data Plans Pricing
   plan_count: 0
   slug: dati-regione-umbria-it-plans-pricing
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Dati Regione Umbria It Rate Limits
+  name: Umbria Region Open Data Rate Limits
   slug: dati-regione-umbria-it-rate-limits
 score:
   band: minimal
-  composite: 7.0
+  composite: 6.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 8.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.1
   coverage:
     artifact_dirs: 7
     catalog_earned: 32.0
@@ -136,15 +151,16 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 7.0
+  previous_composite: 6.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -153,7 +169,7 @@ score:
 screenshot: https://apis.io/screenshots/dati-regione-umbria-it/dati-regione-umbria-it-2026-06-20T175707.png
 security:
 - kind: domain-security
-  name: Dati Regione Umbria It Domain Security
+  name: Umbria Region Open Data Domain Security
   slug: dati-regione-umbria-it-domain-security
   summary_line: TLSv1.3
 slug: dati-regione-umbria-it

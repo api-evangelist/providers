@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.8
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Visio Agentic Access
+  name: Microsoft Visio API Agentic Access
   operation_count: 13
   slug: visio-agentic-access
   summary_line: 13 operations · 3 acting
@@ -137,6 +141,11 @@ collections:
   name: Visio JavaScript Application Shapes API
   slug: open-visio-shapes-api
 common:
+- group: build
+  href: https://artifacts.apis.io/visio/packages/visio-packages.yml
+  title: ''
+  type: Packages
+  url: packages/visio-packages.yml
 - group: design
   href: https://artifacts.apis.io/visio/rules/visio-rules.yml
   title: ''
@@ -331,6 +340,26 @@ common:
   title: ''
   type: SpectralRules
   url: rules/visio-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/visio/terms/visio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/visio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/visio/eligibility/visio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/visio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/visio/ai-preferences/visio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/visio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/visio/data-license/visio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/visio-data-license.yml
 coverage:
   checked: '2026-11-05'
   detail: Visio exposes only a client-side Office.js object model loaded from appsforoffice.microsoft.com/embedded/1.0/visio-web-embedded.js; Microsoft publishes no REST/OpenAPI contract for it and Graph has no Visio resource (learn.microsoft.com/en-us/graph/api/resources/visio 404).
@@ -347,15 +376,15 @@ created: '2024'
 description: Microsoft Visio provides APIs for creating, editing, and managing Visio diagrams and drawings. The Visio JavaScript API enables developers to build Office Add-ins that interact with Visio diagrams embedded in SharePoint Online pages, accessing document elements such as pages, shapes, hyperlinks, comments, and shape data. Visio APIs support programmatic diagram manipulation, visual overlay creation, mouse event handling, and data visualization workflows.
 examples:
 - key_count: 2
-  name: Visio Javascript Listpages Example
+  name: Microsoft Visio API Javascript Listpages Example
   slug: visio-javascript-listPages-example
 - key_count: 2
-  name: Visio Javascript Listshapes Example
+  name: Microsoft Visio API Javascript Listshapes Example
   slug: visio-javascript-listShapes-example
 finops:
 - has_sources: true
   method: derived
-  name: Visio Finops
+  name: Microsoft Visio API Finops
   primary_unit: user
   service_category: ''
   slug: visio-finops
@@ -405,7 +434,7 @@ json_schemas:
   property_count: 2
   slug: visio-shape-view-update
 json_structures:
-- name: Visio Shape Structure
+- name: Microsoft Visio API Shape Structure
   property_count: 0
   slug: visio-shape-structure
 jsonld:
@@ -418,24 +447,24 @@ modified: '2026-11-05'
 name: Microsoft Visio API
 nav: Providers
 network: true
-overview: 'Microsoft Visio API publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application API, Comments API, Documents API, and 6 more. Tagged areas include Business Process, Collaboration, Diagramming, Enterprise, and Flowcharts.
+overview: 'Microsoft Visio API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Application API, Comments API, Documents API, and 6 more. Tagged areas include Business Process, Collaboration, Diagramming, Enterprise, and Flowcharts.
 
 
   The Microsoft Visio API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Microsoft Visio API''s developer surface includes changelog, getting-started guide, documentation, support, authentication, pricing, engineering blog, and 35 more developer resources.'
+  Microsoft Visio API''s developer surface includes changelog, getting-started guide, documentation, support, authentication, pricing, engineering blog, and 40 more developer resources.'
 plans:
-- name: Visio Plans Pricing
+- name: Microsoft Visio API Plans Pricing
   plan_count: 5
   slug: visio-plans-pricing
-- name: Visio Price Estimates
+- name: Microsoft Visio API Price Estimates
   plan_count: 0
   slug: visio-price-estimates
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Visio Rate Limits
+  name: Microsoft Visio API Rate Limits
   slug: visio-rate-limits
 rules:
 - authorship: generated
@@ -462,29 +491,46 @@ rules:
     warn: 6
   slug: visio-rules
 scopes:
-- name: Visio Scopes
+- name: Microsoft Visio API Scopes
   scope_count: 2
   slug: visio-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: strong
-  composite: 61.8
+  band: exemplar
+  composite: 68.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.56
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.0
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 66.9
-    developer_ergonomics: 53.6
-    discoverability: 67.9
-    operational_transparency: 28.9
-  previous_composite: 56.8
+    contract_quality: 74.8
+    developer_ergonomics: 65.5
+    discoverability: 85.7
+    operational_transparency: 42.9
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -500,28 +546,28 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/visio/visio-2026-06-20T201052.png
 security:
 - kind: authentication
-  name: Visio Authentication
+  name: Microsoft Visio API Authentication
   slug: visio-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Visio Domain Security
+  name: Microsoft Visio API Domain Security
   slug: visio-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Visio Vulnerability Disclosure
+  name: Microsoft Visio API Vulnerability Disclosure
   slug: visio-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Visio Trust Center
+  name: Microsoft Visio API Trust Center
   slug: visio-trust-center
   summary_line: GDPR
 slug: visio

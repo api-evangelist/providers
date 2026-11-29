@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 17
 common:
@@ -115,10 +119,21 @@ overview: 'Mitchell & Ness is profiled on the [APIs.io](https://apis.io/) networ
 
 
   Mitchell & Ness'' developer surface includes authentication and 5 more developer resources.'
-random_paper: 8
+random_paper: 24
 score:
   band: minimal
-  composite: 9.0
+  composite: 7.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 8.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.84
   coverage:
     artifact_dirs: 3
     catalog_earned: 27.0
@@ -128,21 +143,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.0
+  previous_composite: 7.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -151,7 +167,7 @@ score:
 screenshot: https://apis.io/screenshots/mitchell-and-ness/mitchell-and-ness-2026-10-11T190805.png
 security:
 - kind: domain-security
-  name: Mitchell And Ness Domain Security
+  name: Mitchell & Ness Domain Security
   slug: mitchell-and-ness-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: mitchell-and-ness

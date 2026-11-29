@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -91,6 +95,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://hillhousehome.com/policies/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/hill-house/terms/hill-house-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hill-house-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hill-house/privacy/hill-house-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hill-house-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hill-house/eligibility/hill-house-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hill-house-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hill-house/data-license/hill-house-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hill-house-data-license.yml
 created: '2026-07-17'
 description: Hill House Home is a digital-first lifestyle brand that brings beauty and joy to everyday rituals. Since launching with bedding in 2016 it has extended its collections to bath, baby, accessories and apparel, including the widely beloved Nap Dress. The direct-to-consumer storefront at hillhousehome.com runs on Shopify and exposes a live, public Storefront MCP server (catalog search, cart, and store-policy tools) at /api/mcp, plus Shopify Customer Account OAuth 2.0 / OpenID Connect discovery for customer-scoped access. Surfaced as an 8vc portfolio company and enriched from its public commerce surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hill-house.png
@@ -106,8 +130,8 @@ network: true
 overview: 'Hill House is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Retail, Home Goods, and Apparel.
 
 
-  Hill House''s developer surface includes authentication, support, engineering blog, and 8 more developer resources.'
-random_paper: 10
+  Hill House''s developer surface includes authentication, support, engineering blog, and 12 more developer resources.'
+random_paper: 4
 scopes:
 - name: Hill House Scopes
   scope_count: 4
@@ -115,9 +139,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 16.6
+  composite: 19.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 17.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.97
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -125,13 +160,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 51.7
+    discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 16.6
+  previous_composite: 19.0
   provenance:
     mcp: first-party
   regulatory:
@@ -139,9 +174,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -133,6 +137,21 @@ common:
   title: ''
   type: Pricing
   url: https://www.signaturit.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/signaturit/terms/signaturit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/signaturit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/signaturit/eligibility/signaturit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/signaturit-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/signaturit/data-license/signaturit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/signaturit-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -150,37 +169,48 @@ network: true
 overview: 'Signaturit Group, a Namirial Company is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Digital Transactions, E-Signature, Identity Verification, and E-Government.
 
 
-  Signaturit Group, a Namirial Company''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 15 more developer resources.'
+  Signaturit Group, a Namirial Company''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 18 more developer resources.'
 plans:
-- name: Signaturit Plans Pricing
+- name: Signaturit Group, a Namirial Company Plans Pricing
   plan_count: 4
   slug: signaturit-plans-pricing
-random_paper: 18
+random_paper: 6
 score:
-  band: emerging
-  composite: 22.8
+  band: thin
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 13.3
+      score: 13.7
+      weight: 0.15
+    base: 30.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.51
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 12.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 70.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 25.0
-    discoverability: 52.7
-    operational_transparency: 10.5
+    developer_ergonomics: 42.9
+    discoverability: 53.6
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.6
+  previous_composite: 30.5
   provenance:
     mcp: unknown
   regulatory:
@@ -188,10 +218,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -199,7 +229,7 @@ score:
 screenshot: https://apis.io/screenshots/signaturit/signaturit-2026-11-03T143202.png
 security:
 - kind: domain-security
-  name: Signaturit Domain Security
+  name: Signaturit Group, a Namirial Company Domain Security
   slug: signaturit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: signaturit

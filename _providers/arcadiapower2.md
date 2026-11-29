@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-06'
+  score: 42.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 21
-  human_in_the_loop: 2
+- acting_count: 19
+  human_in_the_loop: 1
   name: Arcadiapower2 Agentic Access
   operation_count: 42
   slug: arcadiapower2-agentic-access
-  summary_line: 42 operations · 21 acting · 2 human-in-the-loop
+  summary_line: 42 operations · 19 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.arcadia.com
@@ -108,7 +112,7 @@ apis:
   description: The Webhooks API from Arcadiapower2 — 7 operation(s) for webhooks.
   name: Arcadiapower2 Webhooks API
   slug: arcadiapower2-webhooks-api
-artifact_total: 31
+artifact_total: 50
 asyncapis:
 - description: ''
   name: Arcadiapower2 Webhooks
@@ -260,6 +264,45 @@ created: '2026-09-25'
 description: Arcadiapower2, operating under the brand Arcadia, provides an energy intelligence platform that unifies utility data, AI‑driven analytics, and advisory services to help enterprises manage energy costs, mitigate risk, and achieve sustainability goals. The platform offers tools for utility bill payment, procurement, carbon management, and detailed reporting, serving thousands of customers across the United States and supporting a significant portion of Fortune 500 enterprises.
 image: https://images.prismic.io/arcadia-marketing-site-2023/82c6fcdf-2cdf-4557-bfd0-725b02c020ad_Arcadia-Global-Meta.png?auto=compress,format
 json_schemas:
+- name: AccessTokenResponse
+  property_count: 5
+  slug: arcadiapower2-access-token-response
+- name: BundleEnrollmentRequestBodyParams
+  property_count: 1
+  slug: arcadiapower2-bundle-enrollment-request-body-params
+- name: BundleEnrollment
+  property_count: 9
+  slug: arcadiapower2-bundle-enrollment
+- name: BundleEnrollmentsArray
+  property_count: 0
+  slug: arcadiapower2-bundle-enrollments-array
+- name: BundleUtilityRemittanceItemCreateRequestBodyParams
+  property_count: 2
+  slug: arcadiapower2-bundle-utility-remittance-item-create-request-body-params
+- name: ConnectUrlResponse
+  property_count: 1
+  slug: arcadiapower2-connect-url-response
+- name: CreateWebhookBodyParams
+  property_count: 2
+  slug: arcadiapower2-create-webhook-body-params
+- name: IneligibilityReasonEnum
+  property_count: 0
+  slug: arcadiapower2-ineligibility-reason-enum
+- name: PaginatedUtilityCredentials
+  property_count: 2
+  slug: arcadiapower2-paginated-utility-credentials
+- name: PaginatedUtilityMeters
+  property_count: 2
+  slug: arcadiapower2-paginated-utility-meters
+- name: PaginatedWebhookEndpoints
+  property_count: 2
+  slug: arcadiapower2-paginated-webhook-endpoints
+- name: PaginatedWebhookEvents
+  property_count: 2
+  slug: arcadiapower2-paginated-webhook-events
+- name: PingResponse
+  property_count: 1
+  slug: arcadiapower2-ping-response
 - name: StorageOptimizationSchedulesRequestParams
   property_count: 22
   slug: arcadiapower2-storage-optimization-schedules-request-params
@@ -272,12 +315,30 @@ json_schemas:
 - name: TariffScenarioCostRequestParams
   property_count: 6
   slug: arcadiapower2-tariff-scenario-cost-request-params
+- name: UpdateWebhookBodyParams
+  property_count: 2
+  slug: arcadiapower2-update-webhook-body-params
 - name: UtilityAccount
   property_count: 22
   slug: arcadiapower2-utility-account
+- name: UtilityCredential
+  property_count: 12
+  slug: arcadiapower2-utility-credential
+- name: UtilityMeter
+  property_count: 9
+  slug: arcadiapower2-utility-meter
+- name: UtilityRemittanceItem
+  property_count: 10
+  slug: arcadiapower2-utility-remittance-item
 - name: UtilityStatement
   property_count: 26
   slug: arcadiapower2-utility-statement
+- name: WebhookEndpoint
+  property_count: 8
+  slug: arcadiapower2-webhook-endpoint
+- name: WebhookEvent
+  property_count: 9
+  slug: arcadiapower2-webhook-event
 jsonld:
 - class_count: 109
   name: Arcadiapower2 Context
@@ -288,14 +349,14 @@ modified: '2026-09-25'
 name: Arcadiapower2
 nav: Providers
 network: true
-overview: 'Arcadiapower2 publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Bundle (Beta) API, Bundle Webhook Events API, and 8 more. Tagged areas include Energy, Software-as-a-Service, Enterprise, Sustainability, and Data.
+overview: 'Arcadiapower2 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Auth API, Bundle (Beta) API, Bundle Webhook Events API, and 8 more. Tagged areas include Energy, Software-as-a-Service, Enterprise, Sustainability, and Data.
 
 
   The Arcadiapower2 catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Arcadiapower2''s developer surface includes changelog, sandbox, authentication, engineering blog, getting-started guide, documentation, and 24 more developer resources.'
-random_paper: 20
+random_paper: 16
 rate_limits:
 - limit_count: 4
   name: Arcadiapower2 Rate Limits
@@ -315,23 +376,40 @@ rules:
   slug: arcadiapower2-rules
 score:
   band: developing
-  composite: 50.6
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 13.2
+      score: 23.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.33
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 76.2
-    developer_ergonomics: 38.7
-    discoverability: 74.1
-    operational_transparency: 65.8
-  previous_composite: 52.1
+    contract_quality: 80.1
+    developer_ergonomics: 44.6
+    discoverability: 85.7
+    operational_transparency: 59.5
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -348,8 +426,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-06'
+  score: 49.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Davisvillelabs Com Agentic Access
+  name: davisvillelabs-com Agentic Access
   operation_count: 8
   slug: davisvillelabs-com-agentic-access
   summary_line: 8 operations · 4 acting
@@ -54,6 +58,7 @@ api_count: 1
 apis:
 - baseURL: https://analytics.davisvillelabs.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent API from davisvillelabs-com — 8 operation(s) for agent.
   name: davisvillelabs-com Agent API
   slug: davisvillelabs-com-agent-api
@@ -191,6 +196,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://davisvillelabs.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/davisvillelabs-com/terms/davisvillelabs-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/davisvillelabs-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/davisvillelabs-com/privacy/davisvillelabs-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/davisvillelabs-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/davisvillelabs-com/eligibility/davisvillelabs-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/davisvillelabs-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/davisvillelabs-com/ai-preferences/davisvillelabs-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/davisvillelabs-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/davisvillelabs-com/data-license/davisvillelabs-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/davisvillelabs-com-data-license.yml
 created: '2026-10-29'
 description: Davisville Labs is an independent California software studio creating AI Agent Analytics, Compass, and California Bitcoin. The studio builds practical software and learning experiences around subjects it cares about, emphasizing thoughtful design, useful technology, and long‑term intention. It offers products for founders, students, and Bitcoin enthusiasts, aiming to make complex topics clear and actionable.
 image: https://davisvillelabs.com/assets/davisville-labs-social-preview-v6.jpg
@@ -218,15 +248,15 @@ overview: 'davisvillelabs-com publishes 1 API contract indexed on the [APIs.io](
   The davisvillelabs-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  davisvillelabs-com''s developer surface includes documentation, API reference, getting-started guide, support, and 24 more developer resources.'
+  davisvillelabs-com''s developer surface includes documentation, API reference, getting-started guide, support, and 29 more developer resources.'
 plans:
-- name: Davisvillelabs Com Plans Pricing
+- name: davisvillelabs-com Plans Pricing
   plan_count: 1
   slug: davisvillelabs-com-plans-pricing
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Davisvillelabs Com Rate Limits
+  name: davisvillelabs-com Rate Limits
   slug: davisvillelabs-com-rate-limits
 rules:
 - authorship: generated
@@ -242,35 +272,52 @@ rules:
     warn: 1
   slug: davisvillelabs-com-rules
 scopes:
-- name: Davisvillelabs Com Scopes
+- name: davisvillelabs-com Scopes
   scope_count: 0
   slug: davisvillelabs-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.3
+  band: developing
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.83
+      facet: regulatory
+      mean: 18.4
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.47
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 39
     catalog_earned: 61.2
     catalog_earned_first_party: 8.0
     catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 51.8
-    developer_ergonomics: 23.1
-    discoverability: 75.0
-    operational_transparency: 13.2
+    contract_quality: 58.4
+    developer_ergonomics: 39.8
+    discoverability: 85.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.7
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -286,25 +333,25 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/davisvillelabs-com/davisvillelabs-com-2026-11-03T130321.png
 security:
 - kind: authentication
-  name: Davisvillelabs Com Authentication
+  name: davisvillelabs-com Authentication
   slug: davisvillelabs-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Davisvillelabs Com Domain Security
+  name: davisvillelabs-com Domain Security
   slug: davisvillelabs-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Davisvillelabs Com Vulnerability Disclosure
+  name: davisvillelabs-com Vulnerability Disclosure
   slug: davisvillelabs-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

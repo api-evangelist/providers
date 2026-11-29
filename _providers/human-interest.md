@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Partner GraphQL API for onboarding 401(k)/403(b) retirement plans, OpenID Connect single sign-on, and webhook event subscriptions.
@@ -149,6 +153,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/human-interest-llms.txt
+- group: other
+  href: https://artifacts.apis.io/human-interest/privacy/human-interest-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/human-interest-privacy-policy.yml
 created: '2026-07-17'
 description: Human Interest is a fintech company providing affordable, full-service 401(k), 403(b), and IRA retirement plans built for small and medium-sized businesses. Founded to close the retirement savings gap, it combines automated plan administration, 600+ payroll integrations, and low-cost index-fund investing. For platforms and partners it publishes a GraphQL API (https://api.humaninterest.com/v1/graphql) that lets them onboard retirement plans end to end, integrate OpenID Connect single sign-on, and subscribe to webhook events, all documented at docs.humaninterest.com. Human Interest maintains a SafeBase trust center with SOC 1, SOC 2 Type 1 & 2, GLBA, and CCPA attestations plus a responsible-disclosure program.
 finops:
@@ -171,7 +180,7 @@ overview: 'Human Interest is listed with 1 API on the [APIs.io](https://apis.io/
   The Human Interest catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Human Interest''s developer surface includes documentation, pricing, signup flow, support, engineering blog, authentication, and 16 more developer resources.'
+  Human Interest''s developer surface includes documentation, pricing, signup flow, support, engineering blog, authentication, and 17 more developer resources.'
 plans:
 - name: Human Interest Plans Pricing
   plan_count: 3
@@ -179,12 +188,23 @@ plans:
 - name: Human Interest Price Estimates
   plan_count: 0
   slug: human-interest-price-estimates
-random_paper: 20
+random_paper: 4
 score:
   band: developing
-  composite: 47.9
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.47
+      facet: regulatory
+      mean: 18.8
+      score: 35.3
+      weight: 0.15
+    base: 42.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.72
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -192,13 +212,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 19.0
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 47.9
+    operational_transparency: 16.7
+  previous_composite: 44.7
   provenance:
     conformance: first-party
   regulatory:
@@ -213,8 +233,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

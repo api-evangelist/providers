@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 2.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -130,6 +134,36 @@ common:
   title: ''
   type: Website
   url: https://obvious.ai/
+- group: commercial
+  href: https://artifacts.apis.io/obvious/terms/obvious-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/obvious-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/obvious/privacy/obvious-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/obvious-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/obvious/compliance/obvious-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/obvious-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/obvious/eligibility/obvious-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/obvious-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/obvious/ai-preferences/obvious-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/obvious-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/obvious/data-license/obvious-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/obvious-data-license.yml
 coverage:
   checked: '2026-10-24'
   detail: Obvious provides no public developer program or API documentation.
@@ -149,37 +183,48 @@ network: true
 overview: 'Obvious is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Analytics, Artificial Intelligence, and Enterprise.
 
 
-  Obvious'' developer surface includes changelog, authentication, pricing, engineering blog, getting-started guide, documentation, and 14 more developer resources.'
+  Obvious'' developer surface includes changelog, authentication, pricing, engineering blog, getting-started guide, documentation, and 20 more developer resources.'
 plans:
 - name: Obvious Plans Pricing
   plan_count: 6
   slug: obvious-plans-pricing
-random_paper: 7
+random_paper: 21
 score:
-  band: emerging
-  composite: 24.3
+  band: thin
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 33.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.65
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 34.0
     catalog_earned_first_party: 12.0
     catalog_gap: 81.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.9
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 83.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 47.3
-    operational_transparency: 21.1
+    developer_ergonomics: 35.7
+    discoverability: 48.2
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.2
+  previous_composite: 34.7
   provenance:
     mcp: derived
   regulatory:
@@ -187,10 +232,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -1,50 +1,190 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
+  - scopes
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
-- description: REST API for Zoho Projects that enables developers to programmatically manage projects, tasks, milestones, bugs, time logs, documents, forums, and user collaboration. Supports OAuth 2.0 authentication
+- baseURL: https://projects.zoho.com
+  baseurl_source: declared
+  description: REST API for Zoho Projects that enables developers to programmatically manage projects, tasks, milestones, bugs, time logs, documents, forums, and user collaboration. Supports OAuth 2.0 authentication
   name: Zoho Projects API
   slug: zoho-projects-api
-artifact_total: 6
+artifact_total: 18
 common:
+- group: agent
+  href: https://artifacts.apis.io/zoho-projects/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-projects/rules/zoho-projects-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoho-projects-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-projects/json-ld/zoho-projects-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/zoho-projects-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/zoho-projects/vocabulary/zoho-projects-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/zoho-projects-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-projects/data-model/zoho-projects-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/zoho-projects-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-projects/conventions/zoho-projects-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/zoho-projects-conventions.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://bugbounty.zohocorp.com/bb/info
+- group: auth
+  href: https://artifacts.apis.io/zoho-projects/authentication/zoho-projects-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/zoho-projects-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/zoho-projects/scopes/zoho-projects-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/zoho-projects-scopes.yml
+- group: operate
+  href: https://artifacts.apis.io/zoho-projects/lifecycle/zoho-projects-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/zoho-projects-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-projects/lifecycle/zoho-projects-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/zoho-projects-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-projects/errors/zoho-projects-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/zoho-projects-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-projects/conformance/zoho-projects-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/zoho-projects-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/zoho-projects/llms/zoho-projects-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/zoho-projects-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/zoho-projects/well-known/zoho-projects-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/zoho-projects-security.txt
+- group: agent
+  href: https://artifacts.apis.io/zoho-projects/well-known/zoho-projects-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/zoho-projects-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-projects/hosts/zoho-projects-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/zoho-projects-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/zoho-projects/integrations/zoho-projects-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/zoho-projects-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-projects/vendors/zoho-projects-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/zoho-projects-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/zoho-projects/packages/zoho-projects-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/zoho-projects-packages.yml
+- group: build
+  href: https://artifacts.apis.io/zoho-projects/packages/zoho-projects-packages.yml
+  title: ''
+  type: Packages
+  url: packages/zoho-projects-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.zoho.com/terms.html
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.zoho.com/portal/en/home
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.zoho.com/signup.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.zoho.com/privacy.html
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.zoho.com/zia/developers/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.zoho.com/portal/en/kb/mail/getting-started-with-zoho-mail/articles/zoho-mail-as-imap-in-iphone-ipad-apple-client
 - group: auth
   href: https://artifacts.apis.io/zoho-projects/security/zoho-projects-vulnerability-disclosure.yml
   title: ''
@@ -113,6 +253,30 @@ finops:
   slug: zoho-projects-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/zoho-projects.png
+json_schemas:
+- name: PatchApiV3PortalPortalIdProjectsExportExportIdRequest
+  property_count: 12
+  slug: zoho-projects-patch-api-v3-portal-portal-id-projects-export-export-id-request
+- name: PatchApiV3PortalPortalIdProjectsProjectidRequest
+  property_count: 17
+  slug: zoho-projects-patch-api-v3-portal-portal-id-projects-projectid-request
+- name: PatchApiV3PortalPortalIdSettingsTimelogRequest
+  property_count: 20
+  slug: zoho-projects-patch-api-v3-portal-portal-id-settings-timelog-request
+- name: PostApiV3PortalPortalIdProjectsExportRequest
+  property_count: 13
+  slug: zoho-projects-post-api-v3-portal-portal-id-projects-export-request
+- name: PostApiV3PortalPortalIdProjectsProjectidBulkTasksRequest
+  property_count: 2
+  slug: zoho-projects-post-api-v3-portal-portal-id-projects-projectid-bulk-tasks-request
+- name: PostApiV3PortalPortalIdProjectsRequest
+  property_count: 15
+  slug: zoho-projects-post-api-v3-portal-portal-id-projects-request
+jsonld:
+- class_count: 120
+  name: Zoho Projects Context
+  property_count: 127
+  slug: zoho-projects-context
 layout: provider
 modified: '2026-06-13'
 name: Zoho Projects
@@ -121,50 +285,95 @@ network: true
 overview: 'Zoho Projects is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Project Management, Task, Milestones, Bug Tracking, and Time Tracking.
 
 
-  Zoho Projects'' developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
+  The Zoho Projects catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Zoho Projects'' developer surface includes authentication, support, signup flow, getting-started guide, documentation, engineering blog, pricing, and 33 more developer resources.'
 plans:
 - name: Zoho Projects Plans Pricing
   plan_count: 4
   slug: zoho-projects-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
-- limit_count: 3
+- limit_count: 2
   name: Zoho Projects Rate Limits
   slug: zoho-projects-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 84
+  extends:
+  - spectral:oas
+  name: Zoho Projects API Rules
+  rule_count: 43
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 1
+    warn: 2
+  slug: zoho-projects-rules
+scopes:
+- name: Zoho Projects Scopes
+  scope_count: 4
+  slug: zoho-projects-scopes
+  summary_line: 4 scopes
 score:
-  band: emerging
-  composite: 23.3
+  band: strong
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 51.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.62
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 43.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.0
+    artifact_dirs: 29
+    catalog_earned: 82.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 27.5
   facets:
-    access_clarity: 18.4
-    contract_governance: 0.0
-    contract_quality: 24.0
-    developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 23.3
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 30.1
+    developer_ergonomics: 66.1
+    discoverability: 83.9
+    operational_transparency: 59.5
+  previous_composite: 28.1
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/zoho-projects/zoho-projects-2026-06-20T201947.png
 security:
+- kind: authentication
+  name: Zoho Projects Authentication
+  slug: zoho-projects-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Zoho Projects Domain Security
   slug: zoho-projects-domain-security
@@ -173,6 +382,12 @@ security:
   name: Zoho Projects Vulnerability Disclosure
   slug: zoho-projects-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: zoho-projects-create-task-in-project
+  slug: zoho-projects-create-task-in-project
+- name: zoho-projects-review-time-logs
+  slug: zoho-projects-review-time-logs
 slug: zoho-projects
 tags:
 - Project Management

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -103,6 +107,31 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UChCtHnYgOUw-XXwwOk_7vNA
+- group: commercial
+  href: https://artifacts.apis.io/lizzyai/terms/lizzyai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lizzyai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lizzyai/privacy/lizzyai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lizzyai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lizzyai/eligibility/lizzyai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lizzyai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lizzyai/ai-preferences/lizzyai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lizzyai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lizzyai/data-license/lizzyai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lizzyai-data-license.yml
 created: '2026-07-17'
 description: Lizzy is a generative-AI platform for legal professionals, delivering a secure Gen AI workspace across all practice areas through both a web application and a Microsoft Word/Outlook add-in. It supports contract drafting, review, analysis, and proofreading, customizable legal workflows and playbooks, in-document citations, redlining and track-changes, and the handling of long, scanned, watermarked, and multiple documents. A multi-LLM approach routes each task to the most capable model, and firms can train a private model that embeds their own know-how. Built for enterprise IT with a zero-trust architecture, no training on customer data, PII anonymization, SSO via SAML and OAuth 2.0, and shared, VPC, or self-hosted deployment options.
 image: https://lizzyai.com/images/preview.png
@@ -114,17 +143,28 @@ network: true
 overview: 'Lizzyai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legal, Legal AI, Generative AI, and Artificial Intelligence.
 
 
-  Lizzyai''s developer surface includes signup flow, pricing, engineering blog, documentation, support, FAQ, YouTube channel, and 8 more developer resources.'
+  Lizzyai''s developer surface includes signup flow, pricing, engineering blog, documentation, support, FAQ, YouTube channel, and 13 more developer resources.'
 plans:
 - name: Lizzyai Plans Pricing
   plan_count: 4
   slug: lizzyai-plans-pricing
-random_paper: 12
+random_paper: 0
 score:
   band: emerging
-  composite: 20.0
+  composite: 19.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 21.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.77
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -132,21 +172,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 20.0
+  previous_composite: 19.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

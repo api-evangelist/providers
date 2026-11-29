@@ -19,33 +19,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 226
-  human_in_the_loop: 20
+- acting_count: 225
+  human_in_the_loop: 7
   name: Nfon Agentic Access
   operation_count: 496
   slug: nfon-agentic-access
-  summary_line: 496 operations · 226 acting · 20 human-in-the-loop
+  summary_line: 496 operations · 225 acting · 7 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://portal-api.nfon.net:8090/api
@@ -65,6 +69,7 @@ apis:
   slug: nfon-address-api
 - baseURL: https://api.nfon.net/configuration/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Everything about authentication
   name: Nfon Authentication API
   slug: nfon-authentication-api
@@ -633,6 +638,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/nfon-pbx-provision-extension.md
+- group: other
+  href: https://artifacts.apis.io/nfon/privacy/nfon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nfon-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/nfon/deprecation/nfon-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/nfon-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nfon/compliance/nfon-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nfon-compliance.yml
 created: '2026-07-17'
 description: 'NFON AG is a European provider of cloud telephony and unified communications (UCaaS/CPaaS), headquartered in Munich and serving businesses across 15+ European countries. Its Cloudya cloud phone system and related products deliver business voice, video, contact centre and AI-assisted communication. For developers and integration partners, NFON publishes a set of RESTful JSON APIs hosted from the NFON-AG GitHub organisation: the flagship PBX Configuration API (OAuth 2.0, ~480 operations for provisioning tenants, extensions, devices, queues, groups, IVRs, phone books, licences and more — the successor to the legacy Service Portal API), the CTI API (server-to-server call control and Server-Sent-Event call/state streaming), and the Call History API offered under "Login with NFON" (OAuth 2.0 Authorization Code + PKCE) for retrieving, streaming and deleting call records with transcriptions and summaries. Use of the APIs is free of charge; access is provisioned by contacting integration@nfon.com.'
 finops:
@@ -649,13 +669,13 @@ modified: '2026-10-06'
 name: Nfon
 nav: Providers
 network: true
-overview: 'Nfon publishes 52 API contracts indexed on the [APIs.io](https://apis.io/) network, including Service Portal API (legacy), Accounts API, Address API, and 49 more. Tagged areas include Company, Telecommunications, Cloud Telephony, UCaaS, and CPaaS.
+overview: 'Nfon publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 52 APIs, including Service Portal API (legacy), Accounts API, Address API, and 49 more. Tagged areas include Company, Telecommunications, Cloud Telephony, UCaaS, and CPaaS.
 
 
   The Nfon catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nfon''s developer surface includes engineering blog, authentication, documentation, API reference, support, changelog, and 30 more developer resources.'
+  Nfon''s developer surface includes engineering blog, authentication, documentation, API reference, support, changelog, and 33 more developer resources.'
 plans:
 - name: Nfon Plans Pricing
   plan_count: 24
@@ -663,7 +683,7 @@ plans:
 - name: Nfon Price Estimates
   plan_count: 0
   slug: nfon-price-estimates
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -679,9 +699,26 @@ rules:
   slug: nfon-rules
 score:
   band: strong
-  composite: 55.8
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 20.4
+      score: 20.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.21
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -689,12 +726,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 49.7
+    contract_quality: 54.4
     developer_ergonomics: 48.2
     discoverability: 78.6
-    operational_transparency: 42.1
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -703,7 +740,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 55.8
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -723,9 +760,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

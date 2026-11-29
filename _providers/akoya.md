@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-06'
+  score: 20.7
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - description: FDX-aligned REST endpoints returning the list of a consumer's permissioned accounts and detailed account information (account identifiers, type, status, nickname, and product details) for the accounts
@@ -229,6 +233,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/akoya-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/akoya/terms/akoya-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/akoya-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/akoya/privacy/akoya-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/akoya-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/akoya/compliance/akoya-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/akoya-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/akoya/eligibility/akoya-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/akoya-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/akoya/ai-preferences/akoya-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/akoya-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/akoya/data-license/akoya-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/akoya-data-license.yml
 created: '2026-05-08'
 description: Akoya operates a tokenized, consumer-permissioned data-access network for US open finance, reaching 4,500+ financial institutions and powering 7,500+ apps and data recipients. It implements the Financial Data Exchange (FDX) API standard to replace screen-scraping with token-permissioned, OAuth 2.0 access to consumer financial data. The Akoya API surface is a 100% API-driven catalog organized into consumer data-access products — Accounts, Balances, Transactions, Investments (holdings and tax lots), Statements, Customers, Tax forms, and Payments (ACH/RTP payment networks) — plus a set of platform/service APIs for Consent, Apps Management, and Notifications. Consumers authenticate at their own financial institution's authorization server; data recipients exchange authorization codes for access tokens and call FDX-aligned REST endpoints. Documentation is published as OpenAPI 3.1.0 (rendered via the docs.akoya.com reference hub); Akoya's GitHub org ships Go code samples for the OAuth
   client-credentials, auth-code, and account-fetch flows. There is no publicly downloadable OpenAPI/Postman artifact — production access requires a network membership agreement.
@@ -252,21 +286,32 @@ overview: 'Akoya is listed with 11 APIs on the [APIs.io](https://apis.io/) netwo
   The Akoya catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Akoya''s developer surface includes engineering blog, developer portal, documentation, support, pricing, API reference, getting-started guide, and 26 more developer resources.'
+  Akoya''s developer surface includes engineering blog, developer portal, documentation, support, pricing, API reference, getting-started guide, and 32 more developer resources.'
 plans:
 - name: Akoya Plans Pricing
   plan_count: 2
   slug: akoya-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Akoya Rate Limits
   slug: akoya-rate-limits
 score:
-  band: developing
-  composite: 53.6
+  band: strong
+  composite: 55.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.48
+      facet: regulatory
+      mean: 20.4
+      score: 23.6
+      weight: 0.15
+    base: 54.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.42
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 50.0
     catalog_earned_first_party: 8.0
     catalog_gap: 65.0
@@ -274,12 +319,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 78.6
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -287,7 +332,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 53.6
+  previous_composite: 55.4
   provenance:
     conformance: first-party
   regulatory:
@@ -296,8 +341,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 9.9
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Impossible Metals website at impossiblemetals.com: the route index of the site''s content management system, catalogued as one site surface rather than as'
@@ -224,6 +228,11 @@ common:
   title: ''
   type: Examples
   url: examples/impossible-metals-examples.yml
+- group: other
+  href: https://artifacts.apis.io/impossible-metals/privacy/impossible-metals-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/impossible-metals-privacy-policy.yml
 created: '2026-08-23'
 description: 'Impossible Metals is a deep-ocean robotics and critical-minerals company founded in 2020 by CEO Oliver Gunasekara, headquartered in San Jose, California with a robotics lab in Canada, and a member of Y Combinator''s W22 cohort. It builds the Eureka autonomous underwater vehicle, a hovering AUV that uses computer vision and robotic arms to pick polymetallic nodules from the seabed one at a time — leaving visible fauna and the sediment layer in place — as an alternative to the dredge-and-riser designs used elsewhere in deep-sea mining. Eureka I and Eureka II have been sea-tested, Eureka III is slated for a 2026 test in the BGR contract area of the Clarion-Clipperton Zone, and the company has applied for a deep-sea mining lease in U.S. federal waters and for observer status with the International Seabed Authority. It is a certified B Corp and publishes environmental data, policy positions and testimony alongside its technical work. Impossible Metals is a robotics and mining company
   rather than a software vendor: it operates no developer program, publishes no product API, SDKs or developer portal, and hosts no api. or developer. subdomain. The only machine-readable interfaces it serves are the WordPress REST content API behind impossiblemetals.com and the two OpenAPI documents its events plugin publishes on that same host, which are captured here for discovery purposes and are anonymously readable and read-only.'
@@ -233,36 +242,53 @@ modified: '2026-08-23'
 name: Impossible Metals
 nav: Providers
 network: true
-overview: 'Impossible Metals publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Deep Sea Mining, Critical Minerals, Battery Metals, and Robotics.
+overview: 'Impossible Metals publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Company, Deep Sea Mining, Critical Minerals, Battery Metals, and Robotics.
 
 
-  Impossible Metals'' developer surface includes engineering blog, support, FAQ, YouTube channel, authentication, code examples, and 33 more developer resources.'
+  Impossible Metals'' developer surface includes engineering blog, support, FAQ, YouTube channel, authentication, code examples, and 34 more developer resources.'
 plans:
 - name: Impossible Metals Plans Pricing
   plan_count: 0
   slug: impossible-metals-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Impossible Metals Rate Limits
   slug: impossible-metals-rate-limits
 score:
   band: emerging
-  composite: 16.0
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 17.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.02
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
-    contract_quality: 7.3
-    developer_ergonomics: 25.6
-    discoverability: 63.4
+    contract_quality: 8.7
+    developer_ergonomics: 30.4
+    discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -286,9 +312,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

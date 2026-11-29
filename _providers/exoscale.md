@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,18 +37,19 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 220
+- acting_count: 230
   human_in_the_loop: 25
   name: Exoscale Agentic Access
-  operation_count: 342
+  operation_count: 360
   slug: exoscale-agentic-access
-  summary_line: 342 operations · 220 acting · 25 human-in-the-loop
-api_count: 2
+  summary_line: 360 operations · 230 acting · 25 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://api-ch-gva-2.exoscale.com/v2
   baseurl_source: declared
@@ -124,6 +128,7 @@ apis:
   slug: exoscale-instance-pool-api
 - baseURL: https://api-ch-gva-2.exoscale.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: An Instance Type is a resource describing the amount of CPU, RAM and GPUs allocated to a Compute instance.
   name: Exoscale Instance Type API
   slug: exoscale-instance-type-api
@@ -457,6 +462,31 @@ common:
   title: ''
   type: Support
   url: https://portal.exoscale.com/tickets
+- group: commercial
+  href: https://artifacts.apis.io/exoscale/terms/exoscale-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/exoscale-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/exoscale/privacy/exoscale-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/exoscale-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/exoscale/compliance/exoscale-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/exoscale-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/exoscale/eligibility/exoscale-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/exoscale-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/exoscale/data-license/exoscale-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/exoscale-data-license.yml
 created: '2025-01-07'
 description: Exoscale is a Swiss cloud infrastructure provider offering secure, reliable, and scalable cloud solutions to businesses of all sizes. Their services include virtual machines, object storage, networking, security, Kubernetes (SKS), Database as a Service (DBaaS), and IAM. Data centers are located in Switzerland, Austria, Germany, and Bulgaria, providing data sovereignty and compliance with European data protection regulations.
 finops:
@@ -473,18 +503,18 @@ modified: '2026-05-19'
 name: Exoscale
 nav: Providers
 network: true
-overview: 'Exoscale publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API Key API, Anti Affinity Group API, API Key API, and 38 more. Tagged areas include Cloud, Infrastructure, Compute, Storage, and Kubernetes.
+overview: 'Exoscale publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including AI API Key API, Anti Affinity Group API, API Key API, and 38 more. Tagged areas include Cloud, Infrastructure, Compute, Storage, and Kubernetes.
 
 
   The Exoscale catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Exoscale''s developer surface includes documentation, developer portal, signup flow, pricing, engineering blog, support, and 14 more developer resources.'
+  Exoscale''s developer surface includes documentation, developer portal, signup flow, pricing, engineering blog, support, and 19 more developer resources.'
 plans:
 - name: Exoscale Plans Pricing
   plan_count: 10
   slug: exoscale-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Exoscale Rate Limits
@@ -504,9 +534,26 @@ rules:
   slug: exoscale-rules
 score:
   band: developing
-  composite: 46.7
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.52
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 26
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -514,12 +561,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 13.6
-    contract_quality: 45.1
+    contract_quality: 49.1
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -527,7 +574,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 46.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     contracts:
@@ -541,8 +594,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

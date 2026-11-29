@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 1
-  name: Askui Agentic Access
+  name: AskUI Agentic Access
   operation_count: 46
   slug: askui-agentic-access
   summary_line: 46 operations · 31 acting · 1 human-in-the-loop
@@ -189,6 +193,16 @@ common:
   title: ''
   type: CapabilityMap
   url: capabilities/askui-capability-edges.yml
+- group: other
+  href: https://artifacts.apis.io/askui/privacy/askui-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/askui-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/askui/compliance/askui-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/askui-compliance.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -339,7 +353,7 @@ description: AskUI is a German (Karlsruhe-based) company building agentic test a
 finops:
 - has_sources: true
   method: derived
-  name: Askui Finops
+  name: AskUI Finops
   primary_unit: ''
   service_category: ''
   slug: askui-finops
@@ -350,18 +364,18 @@ modified: '2026-10-06'
 name: AskUI
 nav: Providers
 network: true
-overview: 'AskUI publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Tokens API, Agent Executions API, Agents API, and 12 more. Tagged areas include Company, Test Automation, UI Automation, AI Agents, and Computer Use.
+overview: 'AskUI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Access Tokens API, Agent Executions API, Agents API, and 12 more. Tagged areas include Company, Test Automation, UI Automation, AI Agents, and Computer Use.
 
 
   The AskUI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AskUI''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, support, signup flow, and 29 more developer resources.'
+  AskUI''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, support, signup flow, and 31 more developer resources.'
 plans:
-- name: Askui Plans Pricing
+- name: AskUI Plans Pricing
   plan_count: 3
   slug: askui-plans-pricing
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -377,22 +391,39 @@ rules:
   slug: askui-rules
 score:
   band: developing
-  composite: 50.8
+  composite: 50.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 49.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.61
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 62.8
     contract_governance: 18.2
-    contract_quality: 47.7
+    contract_quality: 54.1
     developer_ergonomics: 54.2
     discoverability: 71.7
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -401,7 +432,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 49.6
+  previous_composite: 50.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -421,9 +452,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -431,15 +462,15 @@ score:
 screenshot: https://apis.io/screenshots/askui/askui-2026-07-25T201426.png
 security:
 - kind: authentication
-  name: Askui Authentication
+  name: AskUI Authentication
   slug: askui-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Askui Domain Security
+  name: AskUI Domain Security
   slug: askui-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Askui Trust Center
+  name: AskUI Trust Center
   slug: askui-trust-center
   summary_line: ISO/IEC 27001:2022, GDPR
 skill_count: 2

@@ -54,7 +54,7 @@ description: JSON (JavaScript Object Notation) is a lightweight, text-based, lan
 finops:
 - has_sources: false
   method: generated
-  name: Json Finops
+  name: JSON Finops
   primary_unit: request
   service_category: API
   slug: json-finops
@@ -85,13 +85,13 @@ overview: 'JSON is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
   JSON''s developer surface includes documentation and 6 more developer resources.'
 plans:
-- name: Json Plans Pricing
+- name: JSON Plans Pricing
   plan_count: 3
   slug: json-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 5
-  name: Json Rate Limits
+  name: JSON Rate Limits
   slug: json-rate-limits
 rules:
 - authorship: generated
@@ -108,7 +108,7 @@ rules:
 screenshot: https://apis.io/screenshots/json/json-2026-06-20T183812.png
 security:
 - kind: domain-security
-  name: Json Domain Security
+  name: JSON Domain Security
   slug: json-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: json

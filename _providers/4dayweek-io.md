@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: 4Dayweek Io Agentic Access
+  name: 4dayweek-io Agentic Access
   operation_count: 10
   slug: 4dayweek-io-agentic-access
   summary_line: 10 operations · 2 acting
@@ -48,11 +52,13 @@ api_count: 1
 apis:
 - baseURL: https://4dayweek.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The 4dayweek.io Public API API from 4dayweek-io — 1 operation(s) for 4dayweek.io public api.
   name: 4dayweek-io 4dayweek.io Public API
   slug: 4dayweek-io-4dayweek-io-public-api-api
 - baseURL: https://4dayweek.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Jobs API from 4dayweek-io — 2 operation(s) for jobs.
   name: 4dayweek-io Jobs API
   slug: 4dayweek-io-jobs-api
@@ -151,6 +157,31 @@ common:
   title: ''
   type: Website
   url: https://4dayweek.io/
+- group: commercial
+  href: https://artifacts.apis.io/4dayweek-io/terms/4dayweek-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/4dayweek-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/4dayweek-io/privacy/4dayweek-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/4dayweek-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/4dayweek-io/eligibility/4dayweek-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/4dayweek-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/4dayweek-io/ai-preferences/4dayweek-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/4dayweek-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/4dayweek-io/data-license/4dayweek-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/4dayweek-io-data-license.yml
 created: '2026-10-31'
 description: 4dayweek.io operates a job marketplace that lists roles offering a four‑day work week, nine‑day fortnights, half‑day Fridays, flexible hours and other reduced‑hour schedules. The platform serves job seekers looking for better work‑life balance and allows employers with genuine reduced‑hours policies to post openings. It offers free browsing and a paid Pro subscription for early access and alerts, and integrates an auto‑apply service for members.
 image: https://4dayweek.io/api/og/home
@@ -178,14 +209,14 @@ modified: '2026-10-31'
 name: 4dayweek-io
 nav: Providers
 network: true
-overview: '4dayweek-io publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: 4dayweek.io Public API, Jobs API, and MCP API. Tagged areas include Remote Jobs, Flexible Schedule, Work-Life Balance, and Recruiting.
+overview: '4dayweek-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: 4dayweek.io Public API, Jobs API, and MCP API. Tagged areas include Remote Jobs, Flexible Schedule, Work-Life Balance, and Recruiting.
 
 
   The 4dayweek-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  4dayweek-io''s developer surface includes engineering blog, API reference, and 17 more developer resources.'
-random_paper: 3
+  4dayweek-io''s developer surface includes engineering blog, API reference, and 22 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -201,23 +232,46 @@ rules:
   slug: 4dayweek-io-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.02
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 24
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 61.4
-    developer_ergonomics: 4.8
-    discoverability: 57.5
+    contract_quality: 68.8
+    developer_ergonomics: 9.5
+    discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 33.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -232,17 +286,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: 4Dayweek Io Domain Security
+  name: 4dayweek-io Domain Security
   slug: 4dayweek-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: 4dayweek-io

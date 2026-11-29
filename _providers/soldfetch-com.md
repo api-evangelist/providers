@@ -17,6 +17,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: derived
@@ -25,28 +26,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 45.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Soldfetch Com Agentic Access
+  name: soldfetch-com Agentic Access
   operation_count: 13
   slug: soldfetch-com-agentic-access
   summary_line: 13 operations · 3 acting
@@ -59,6 +64,7 @@ apis:
   slug: soldfetch-com-bulk-search-api
 - baseURL: https://soldfetch.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Capabilities API from soldfetch-com — 1 operation(s) for capabilities.
   name: soldfetch-com Capabilities API
   slug: soldfetch-com-capabilities-api
@@ -92,7 +98,7 @@ apis:
   description: The Usage API from soldfetch-com — 1 operation(s) for usage.
   name: soldfetch-com Usage API
   slug: soldfetch-com-usage-api
-artifact_total: 17
+artifact_total: 18
 common:
 - group: agent
   href: https://artifacts.apis.io/soldfetch-com/agentic-access/soldfetch-com-agentic-access.yml
@@ -215,8 +221,41 @@ common:
   title: ''
   type: Support
   url: https://soldfetch.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/soldfetch-com/terms/soldfetch-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/soldfetch-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/soldfetch-com/privacy/soldfetch-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/soldfetch-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/soldfetch-com/eligibility/soldfetch-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/soldfetch-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/soldfetch-com/ai-preferences/soldfetch-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/soldfetch-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/soldfetch-com/data-license/soldfetch-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/soldfetch-com-data-license.yml
 created: '2026-10-31'
 description: SoldFetch offers an eBay Sold Listings & Pricing API that returns up to 200 sold listings per request, including displayed prices, item details, and seller information. Designed for resellers, developers, and enterprises, the service provides free and paid plans, comprehensive documentation, pricing details, and contact support. It enables integration of eBay historical sales data into applications and AI agents.
+finops:
+- has_sources: true
+  method: derived
+  name: soldfetch-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: soldfetch-com-finops
+  template: false
 image: https://soldfetch.com/opengraph-image
 layout: provider
 mcp_servers:
@@ -227,21 +266,21 @@ modified: '2026-10-31'
 name: soldfetch-com
 nav: Providers
 network: true
-overview: 'soldfetch-com publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Search API, Capabilities API, Item API, and 5 more. Tagged areas include Company, eBay, Listings, Pricing, and Reseller.
+overview: 'soldfetch-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Bulk Search API, Capabilities API, Item API, and 5 more. Tagged areas include Company, eBay, Listings, Pricing, and Reseller.
 
 
   The soldfetch-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  soldfetch-com''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, support, and 20 more developer resources.'
+  soldfetch-com''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, support, and 25 more developer resources.'
 plans:
-- name: Soldfetch Com Plans Pricing
+- name: soldfetch-com Plans Pricing
   plan_count: 4
   slug: soldfetch-com-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 4
-  name: Soldfetch Com Rate Limits
+  name: soldfetch-com Rate Limits
   slug: soldfetch-com-rate-limits
 rules:
 - authorship: generated
@@ -257,29 +296,52 @@ rules:
     warn: 1
   slug: soldfetch-com-rules
 scopes:
-- name: Soldfetch Com Scopes
+- name: soldfetch-com Scopes
   scope_count: 0
   slug: soldfetch-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.8
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.87
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 65.5
+    artifact_dirs: 37
+    catalog_earned: 68.5
     catalog_earned_first_party: 24.0
-    catalog_gap: 49.5
+    catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 46.4
-    developer_ergonomics: 28.0
-    discoverability: 65.0
-    operational_transparency: 39.5
-  previous_composite: 50.4
+    contract_quality: 53.6
+    developer_ergonomics: 42.3
+    discoverability: 75.0
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -295,22 +357,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/soldfetch-com/soldfetch-com-2026-11-03T143513.png
 security:
 - kind: authentication
-  name: Soldfetch Com Authentication
+  name: soldfetch-com Authentication
   slug: soldfetch-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Soldfetch Com Domain Security
+  name: soldfetch-com Domain Security
   slug: soldfetch-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

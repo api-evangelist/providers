@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 80
-  human_in_the_loop: 14
+- acting_count: 154
+  human_in_the_loop: 0
   name: Elhub Agentic Access
-  operation_count: 263
+  operation_count: 358
   slug: elhub-agentic-access
-  summary_line: 263 operations · 80 acting · 14 human-in-the-loop
+  summary_line: 358 operations · 154 acting
 api_count: 14
 apis:
 - baseURL: https://api.elhub.no
@@ -510,7 +514,7 @@ apis:
   description: Endpoints under development and not yet part of the stable API contract.
   name: Elhub Work in Progress API
   slug: elhub-work-in-progress-api
-artifact_total: 156
+artifact_total: 216
 common:
 - group: other
   href: https://artifacts.apis.io/elhub/capabilities/elhub-capability-edges.yml
@@ -718,9 +722,18 @@ json_schemas:
 - name: controllable_unit_service_provider_history
   property_count: 12
   slug: elhub-controllable-unit-service-provider-history
+- name: controllable_unit_suspension_comment_history
+  property_count: 11
+  slug: elhub-controllable-unit-suspension-comment-history
+- name: controllable_unit_suspension_history
+  property_count: 9
+  slug: elhub-controllable-unit-suspension-history
 - name: CreateContractRequests
   property_count: 0
   slug: elhub-create-contract-requests
+- name: empty_object
+  property_count: 0
+  slug: elhub-empty-object
 - name: entity_client
   property_count: 10
   slug: elhub-entity-client
@@ -730,6 +743,15 @@ json_schemas:
 - name: entity_lookup_response
   property_count: 1
   slug: elhub-entity-lookup-response
+- name: event_response
+  property_count: 8
+  slug: elhub-event-response
+- name: event
+  property_count: 7
+  slug: elhub-event
+- name: identity_response
+  property_count: 7
+  slug: elhub-identity-response
 - name: jwt_bearer_request
   property_count: 2
   slug: elhub-jwt-bearer-request
@@ -745,18 +767,180 @@ json_schemas:
 - name: GridAreaResponse
   property_count: 4
   slug: elhub-no-elhub-ds-energy-data-models-response-grid-area-response
+- name: MetaResponse
+  property_count: 4
+  slug: elhub-no-elhub-ds-energy-data-models-response-meta-response
 - name: MeteringPointResponse
   property_count: 4
   slug: elhub-no-elhub-ds-energy-data-models-response-metering-point-response
 - name: MunicipalityResponse
   property_count: 4
   slug: elhub-no-elhub-ds-energy-data-models-response-municipality-response
+- name: PartyResponse
+  property_count: 3
+  slug: elhub-no-elhub-ds-energy-data-models-response-party-response
 - name: PriceAreaResponse
   property_count: 4
   slug: elhub-no-elhub-ds-energy-data-models-response-price-area-response
 - name: ProductionGroupResponse
   property_count: 4
   slug: elhub-no-elhub-ds-energy-data-models-response-production-group-response
+- name: notice_response
+  property_count: 9
+  slug: elhub-notice-response
+- name: notice
+  property_count: 8
+  slug: elhub-notice
+- name: notification_response
+  property_count: 8
+  slug: elhub-notification-response
+- name: notification
+  property_count: 6
+  slug: elhub-notification
+- name: notification_update_request
+  property_count: 1
+  slug: elhub-notification-update-request
+- name: party_create_request
+  property_count: 7
+  slug: elhub-party-create-request
+- name: party_history_response
+  property_count: 13
+  slug: elhub-party-history-response
+- name: party_history
+  property_count: 13
+  slug: elhub-party-history
+- name: party_membership_create_request
+  property_count: 3
+  slug: elhub-party-membership-create-request
+- name: party_membership_history_response
+  property_count: 10
+  slug: elhub-party-membership-history-response
+- name: party_membership_history
+  property_count: 9
+  slug: elhub-party-membership-history
+- name: party_membership_response
+  property_count: 8
+  slug: elhub-party-membership-response
+- name: party_membership
+  property_count: 6
+  slug: elhub-party-membership
+- name: party_membership_update_request
+  property_count: 1
+  slug: elhub-party-membership-update-request
+- name: party_response
+  property_count: 11
+  slug: elhub-party-response
+- name: party
+  property_count: 10
+  slug: elhub-party
+- name: party_update_request
+  property_count: 2
+  slug: elhub-party-update-request
+- name: product_type_response
+  property_count: 6
+  slug: elhub-product-type-response
+- name: product_type
+  property_count: 5
+  slug: elhub-product-type
+- name: _rpc_controllable_unit_lookup_check_end_user_matches_accounting_poin_post_request
+  property_count: 2
+  slug: elhub-rpc-controllable-unit-lookup-check-end-user-matches-accounting-poin-post-request
+- name: _rpc_controllable_unit_lookup_post_request
+  property_count: 2
+  slug: elhub-rpc-controllable-unit-lookup-post-request
+- name: _rpc_controllable_unit_lookup_sync_accounting_point_post_request
+  property_count: 3
+  slug: elhub-rpc-controllable-unit-lookup-sync-accounting-point-post-request
+- name: _rpc_current_controllable_unit_accounting_point_post_request
+  property_count: 1
+  slug: elhub-rpc-current-controllable-unit-accounting-point-post-request
+- name: _rpc_entity_lookup_post_request
+  property_count: 3
+  slug: elhub-rpc-entity-lookup-post-request
+- name: service_provider_product_application_comment_create_request
+  property_count: 3
+  slug: elhub-service-provider-product-application-comment-create-request
+- name: service_provider_product_application_comment_history_response
+  property_count: 12
+  slug: elhub-service-provider-product-application-comment-history-response
+- name: service_provider_product_application_comment_history
+  property_count: 11
+  slug: elhub-service-provider-product-application-comment-history
+- name: service_provider_product_application_comment_response
+  property_count: 9
+  slug: elhub-service-provider-product-application-comment-response
+- name: service_provider_product_application_comment
+  property_count: 8
+  slug: elhub-service-provider-product-application-comment
+- name: service_provider_product_application_comment_update_request
+  property_count: 2
+  slug: elhub-service-provider-product-application-comment-update-request
+- name: service_provider_product_application_create_request
+  property_count: 5
+  slug: elhub-service-provider-product-application-create-request
+- name: service_provider_product_application_history_response
+  property_count: 14
+  slug: elhub-service-provider-product-application-history-response
+- name: service_provider_product_application_history
+  property_count: 11
+  slug: elhub-service-provider-product-application-history
+- name: service_provider_product_application_response
+  property_count: 11
+  slug: elhub-service-provider-product-application-response
+- name: service_provider_product_application
+  property_count: 8
+  slug: elhub-service-provider-product-application
+- name: service_provider_product_application_update_request
+  property_count: 3
+  slug: elhub-service-provider-product-application-update-request
+- name: service_provider_product_suspension_comment_create_request
+  property_count: 3
+  slug: elhub-service-provider-product-suspension-comment-create-request
+- name: service_provider_product_suspension_comment_history_response
+  property_count: 12
+  slug: elhub-service-provider-product-suspension-comment-history-response
+- name: service_provider_product_suspension_comment_history
+  property_count: 11
+  slug: elhub-service-provider-product-suspension-comment-history
+- name: service_provider_product_suspension_comment_response
+  property_count: 9
+  slug: elhub-service-provider-product-suspension-comment-response
+- name: service_provider_product_suspension_comment
+  property_count: 8
+  slug: elhub-service-provider-product-suspension-comment
+- name: service_provider_product_suspension_comment_update_request
+  property_count: 2
+  slug: elhub-service-provider-product-suspension-comment-update-request
+- name: service_provider_product_suspension_create_request
+  property_count: 4
+  slug: elhub-service-provider-product-suspension-create-request
+- name: service_provider_product_suspension_history_response
+  property_count: 13
+  slug: elhub-service-provider-product-suspension-history-response
+- name: service_provider_product_suspension_history
+  property_count: 10
+  slug: elhub-service-provider-product-suspension-history
+- name: service_provider_product_suspension_response
+  property_count: 10
+  slug: elhub-service-provider-product-suspension-response
+- name: service_provider_product_suspension
+  property_count: 7
+  slug: elhub-service-provider-product-suspension
+- name: service_provider_product_suspension_update_request
+  property_count: 2
+  slug: elhub-service-provider-product-suspension-update-request
+- name: service_providing_group_grid_prequalification_comment_history
+  property_count: 11
+  slug: elhub-service-providing-group-grid-prequalification-comment-history
+- name: service_providing_group_grid_prequalification_history
+  property_count: 10
+  slug: elhub-service-providing-group-grid-prequalification-history
+- name: service_providing_group_grid_suspension_comment_history
+  property_count: 11
+  slug: elhub-service-providing-group-grid-suspension-comment-history
+- name: service_providing_group_grid_suspension_history
+  property_count: 9
+  slug: elhub-service-providing-group-grid-suspension-history
 - name: service_providing_group_history_response
   property_count: 18
   slug: elhub-service-providing-group-history-response
@@ -842,7 +1026,7 @@ modified: '2026-10-09'
 name: Elhub
 nav: Providers
 network: true
-overview: 'Elhub publishes 92 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Export API, Accounting Point API, Accounting Point Balance Responsible Party API, and 89 more. Tagged areas include Company, Energy, Electricity, Data Hub, and Metering.
+overview: 'Elhub publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 92 APIs, including Data Export API, Accounting Point API, Accounting Point Balance Responsible Party API, and 89 more. Tagged areas include Company, Energy, Electricity, Data Hub, and Metering.
 
 
   The Elhub catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -853,7 +1037,7 @@ plans:
 - name: Elhub Plans Pricing
   plan_count: 0
   slug: elhub-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: Elhub Rate Limits
@@ -890,22 +1074,39 @@ scopes:
   summary_line: 117 scopes
 score:
   band: developing
-  composite: 46.5
+  composite: 51.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 13.2
+      score: 26.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.46
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 35
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 35.6
-    contract_quality: 61.5
-    developer_ergonomics: 47.0
+    contract_quality: 62.1
+    developer_ergonomics: 66.1
     discoverability: 71.4
-    operational_transparency: 57.9
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -914,14 +1115,14 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 53.3
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 14.8
       derived: 0
-      marker_coverage: 1.1
+      marker_coverage: 0.0
       total: 92
     mcp: derived
     skills: derived
@@ -930,10 +1131,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

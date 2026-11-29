@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 3
-  name: Trolie Agentic Access
+  name: TROLIE Agentic Access
   operation_count: 28
   slug: trolie-agentic-access
   summary_line: 28 operations · 13 acting · 3 human-in-the-loop
@@ -81,7 +85,7 @@ apis:
   description: If permitted by the Clearinghouse Provider, its Ratings Providers can use these functions to exchange real-time ratings, supplementing or replacing traditional telemetry protocols like ICCP.
   name: TROLIE Realtime API
   slug: trolie-realtime-api
-artifact_total: 32
+artifact_total: 41
 common:
 - group: agent
   href: https://artifacts.apis.io/trolie/agentic-access/trolie-agentic-access.yml
@@ -249,19 +253,19 @@ created: '2026-10-09'
 description: TROLIE (Transmission Ratings and Operating Limits Information Exchange) is an open-source LF Energy project, hosted under LF Projects, that defines an OpenAPI-based REST specification for exchanging transmission facility ratings and operating limits. It responds to FERC Order 881, which requires North American Transmission Owners, Transmission Operators, Transmission Providers and Reliability Coordinators to exchange ambient-adjusted and forecasted ratings. The project publishes the 1.0 specification, usage examples for forecast, real-time, seasonal and temporary ratings, decision records, a conformance suite and a Java client SDK on GitHub.
 examples:
 - key_count: 4
-  name: Trolie Rc A Monitoring Set
+  name: TROLIE Rc A Monitoring Set
   slug: trolie-RC-A-monitoring-set
 - key_count: 4
-  name: Trolie Rc B Monitoring Set
+  name: TROLIE Rc B Monitoring Set
   slug: trolie-RC-B-monitoring-set
 - key_count: 4
-  name: Trolie Compression Required
+  name: TROLIE Compression Required
   slug: trolie-compression-required
 - key_count: 4
-  name: Trolie Forecast Proposal Late
+  name: TROLIE Forecast Proposal Late
   slug: trolie-forecast-proposal-late
 - key_count: 4
-  name: Trolie Proposal Invalid Units
+  name: TROLIE Proposal Invalid Units
   slug: trolie-proposal-invalid-units
 image: https://trolie.energy/images/TROLIE-icon-white.svg
 json_schemas:
@@ -280,9 +284,36 @@ json_schemas:
 - name: realtime-proposal
   property_count: 3
   slug: trolie-realtime-proposal
+- name: request
+  property_count: 3
+  slug: trolie-request
+- name: response
+  property_count: 5
+  slug: trolie-response
+- name: response_v2
+  property_count: 5
+  slug: trolie-response-v2
+- name: seasonal-override-request
+  property_count: 8
+  slug: trolie-seasonal-override-request
+- name: seasonal-override
+  property_count: 9
+  slug: trolie-seasonal-override
+- name: seasonal-override-set
+  property_count: 0
+  slug: trolie-seasonal-override-set
 - name: seasonal-ratings-proposal-status
   property_count: 5
   slug: trolie-seasonal-ratings-proposal-status
+- name: temporary-aar-exception-request
+  property_count: 7
+  slug: trolie-temporary-aar-exception-request
+- name: temporary-aar-exception
+  property_count: 8
+  slug: trolie-temporary-aar-exception
+- name: temporary-aar-exception-set
+  property_count: 0
+  slug: trolie-temporary-aar-exception-set
 jsonld:
 - class_count: 81
   name: Trolie Context
@@ -293,7 +324,7 @@ modified: '2026-10-09'
 name: TROLIE
 nav: Providers
 network: true
-overview: 'TROLIE publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Forecasting API, Monitoring Sets API, Seasonal API, and 3 more. Tagged areas include Company, Energy, Electric Grid, Transmission, and Open Standard.
+overview: 'TROLIE publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Forecasting API, Monitoring Sets API, Seasonal API, and 3 more. Tagged areas include Company, Energy, Electric Grid, Transmission, and Open Standard.
 
 
   The TROLIE catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -301,13 +332,13 @@ overview: 'TROLIE publishes 6 API contracts indexed on the [APIs.io](https://api
 
   TROLIE''s developer surface includes changelog, authentication, API reference, getting-started guide, FAQ, engineering blog, support, and 28 more developer resources.'
 plans:
-- name: Trolie Plans Pricing
+- name: TROLIE Plans Pricing
   plan_count: 0
   slug: trolie-plans-pricing
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Trolie Rate Limits
+  name: TROLIE Rate Limits
   slug: trolie-rate-limits
 rules:
 - authorship: generated
@@ -336,36 +367,53 @@ rules:
     warn: 5
   slug: trolie-spec-spectral-rules
 scopes:
-- name: Trolie Scopes
+- name: TROLIE Scopes
   scope_count: 15
   slug: trolie-scopes
   summary_line: 15 scopes · clientCredentials
 score:
   band: developing
-  composite: 40.7
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 13.2
+      score: 23.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.74
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 41.7
-    contract_quality: 73.4
-    developer_ergonomics: 38.7
-    discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 43.5
+    contract_quality: 73.9
+    developer_ergonomics: 56.5
+    discoverability: 67.9
+    operational_transparency: 26.2
+  previous_composite: 45.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 6
     mcp: derived
     skills: derived
@@ -374,9 +422,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 27.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -384,11 +432,11 @@ score:
 screenshot: https://apis.io/screenshots/trolie/trolie-2026-10-11T131208.png
 security:
 - kind: authentication
-  name: Trolie Authentication
+  name: TROLIE Authentication
   slug: trolie-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Trolie Domain Security
+  name: TROLIE Domain Security
   slug: trolie-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 6

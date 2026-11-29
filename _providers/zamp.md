@@ -13,32 +13,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 42.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -88,7 +93,7 @@ apis:
   description: The Transactions API from Zamp — 1 operation(s) for transactions.
   name: Zamp Transactions API
   slug: zamp-transactions-api
-artifact_total: 23
+artifact_total: 27
 common:
 - group: agent
   href: https://artifacts.apis.io/zamp/agentic-access/zamp-agentic-access.yml
@@ -251,6 +256,26 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/zamp/workspace
+- group: commercial
+  href: https://artifacts.apis.io/zamp/terms/zamp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zamp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zamp/compliance/zamp-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zamp-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zamp/eligibility/zamp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zamp-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zamp/data-license/zamp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zamp-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -272,12 +297,24 @@ finops:
   template: true
 image: https://cdn.prod.website-files.com/69f3731843be4ce24ae7dea2/6a038f9f6176eacfdaa7dbe4_last-sales-n-scaled.jpg
 json_schemas:
+- name: GetCompaniesResponse
+  property_count: 3
+  slug: zamp-get-companies-response
 - name: GetFilingsResponse
   property_count: 3
   slug: zamp-get-filings-response
 - name: GetRegistrationsResponse
   property_count: 4
   slug: zamp-get-registrations-response
+- name: GetTaxCodesResponse
+  property_count: 3
+  slug: zamp-get-tax-codes-response
+- name: PostAddressesRequest
+  property_count: 5
+  slug: zamp-post-addresses-request
+- name: PostAddressesResponse
+  property_count: 2
+  slug: zamp-post-addresses-response
 - name: PostCalculationsRequest
   property_count: 10
   slug: zamp-post-calculations-request
@@ -310,12 +347,12 @@ overview: 'Zamp is listed with 8 APIs on the [APIs.io](https://apis.io/) network
   The Zamp catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zamp''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
+  Zamp''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 32 more developer resources.'
 plans:
 - name: Zamp Plans Pricing
   plan_count: 3
   slug: zamp-plans-pricing
-random_paper: 8
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -331,23 +368,40 @@ rules:
   slug: zamp-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.37
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 26.2
-    developer_ergonomics: 36.9
-    discoverability: 64.2
-    operational_transparency: 34.2
-  previous_composite: 50.7
+    contract_quality: 29.2
+    developer_ergonomics: 61.9
+    discoverability: 75.0
+    operational_transparency: 38.1
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -362,10 +416,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -1,0 +1,257 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: conformant
+    agent_skills: unknown
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 31.6
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 5
+  human_in_the_loop: 0
+  name: InstaVeil Agentic Access
+  operation_count: 5
+  slug: instaveil-com-agentic-access
+  summary_line: 5 operations · 5 acting
+api_count: 1
+apis:
+- baseURL: https://instaveil.com
+  baseurl_source: declared
+  description: The X402 API from InstaVeil — 5 operation(s) for x402.
+  name: InstaVeil X402 API
+  slug: instaveil-com-x402-api
+artifact_total: 5
+common:
+- group: agent
+  href: https://artifacts.apis.io/instaveil-com/agentic-access/instaveil-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/instaveil-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/instaveil-com/rules/instaveil-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/instaveil-com-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/instaveil-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/instaveil-com/errors/instaveil-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/instaveil-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/instaveil-com/conformance/instaveil-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/instaveil-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/instaveil-com/llms/instaveil-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/instaveil-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/instaveil-com/a2a/instaveil-com-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/instaveil-com-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/instaveil-com/mcp/instaveil-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/instaveil-com-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/instaveil-com/well-known/instaveil-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/instaveil-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/instaveil-com/hosts/instaveil-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/instaveil-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/instaveil-com/vendors/instaveil-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/instaveil-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://instaveil.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://instaveil.com/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://instaveil.com/login
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://instaveil.com/guides
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://instaveil.com/developers
+- group: auth
+  href: https://artifacts.apis.io/instaveil-com/security/instaveil-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/instaveil-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://instaveil.com/
+created: '2026-11-12'
+description: InstaVeil provides an anonymous public Instagram viewer that lets users view public Stories, posts, Reels and Highlights without an Instagram login. It offers free access for up to 50 profiles and paid plans for agencies, creator teams, and researchers to monitor changes, compare profiles and export CSV reports.
+image: https://instaveil.com/brand/social-share-v7.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at instaveil.com.
+  name: InstaVeil MCP Server
+  slug: instaveil-com-mcp-yml
+modified: '2026-11-12'
+name: InstaVeil
+nav: Providers
+network: true
+overview: 'InstaVeil publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: X402 API. Tagged areas include Instagram Viewer, Creator Tools, Agency Tools, and Research.
+
+
+  The InstaVeil catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  InstaVeil''s developer surface includes documentation, API reference, and 16 more developer resources.'
+random_paper: 13
+rules:
+- authorship: generated
+  effective_rule_count: 74
+  extends:
+  - spectral:oas
+  name: InstaVeil API Rules
+  rule_count: 33
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 1
+    warn: 1
+  slug: instaveil-com-rules
+score:
+  band: thin
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.91
+  coverage:
+    artifact_dirs: 16
+    catalog_earned: 36.5
+    catalog_earned_first_party: 0.0
+    catalog_gap: 78.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 27.7
+    contract_governance: 31.8
+    contract_quality: 49.3
+    developer_ergonomics: 23.1
+    discoverability: 66.7
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.9
+  provenance:
+    agentic_access: derived
+    conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
+    mcp: first-party
+    skills: unknown
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: domain-security
+  name: InstaVeil Domain Security
+  slug: instaveil-com-domain-security
+  summary_line: TLSv1.3 · DNSSEC
+slug: instaveil-com
+tags:
+- Instagram Viewer
+- Creator Tools
+- Agency Tools
+- Research
+website: https://instaveil.com/
+---

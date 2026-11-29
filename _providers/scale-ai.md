@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-11-06'
+  score: 42.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
-  human_in_the_loop: 0
-  name: Scale Ai Agentic Access
-  operation_count: 14
+- acting_count: 336
+  human_in_the_loop: 2
+  name: Scale AI Agentic Access
+  operation_count: 598
   slug: scale-ai-agentic-access
-  summary_line: 14 operations · 7 acting
+  summary_line: 598 operations · 336 acting · 2 human-in-the-loop
 api_count: 9
 apis:
 - description: The Scale REST API is the unified programmatic surface for Scale's data engine. It is built on REST principles with resource-oriented URLs, form-encoded request bodies, JSON responses, and standard HT
@@ -509,7 +513,7 @@ apis:
   description: The Health Check API from Scale AI — 1 operation(s) for health check.
   name: Scale AI Health Check API
   slug: scale-ai-health-check-api
-artifact_total: 172
+artifact_total: 231
 collections:
 - collection_type: open
   name: Scale AI REST Batches API
@@ -758,6 +762,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/scaleai
+- group: commercial
+  href: https://artifacts.apis.io/scale-ai/terms/scale-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scale-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scale-ai/privacy/scale-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scale-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scale-ai/compliance/scale-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/scale-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/scale-ai/eligibility/scale-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scale-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/scale-ai/data-license/scale-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scale-ai-data-license.yml
 created: '2026-05-23'
 description: Scale AI is the data engine for AI. The company turns raw data into training data by combining ML-powered pre-labeling with multi-tier human review, and ships an extensive REST API and SDKs for managing labeling, evaluation, and generative-AI data pipelines. The product portfolio spans the Scale Data Engine (foundational labeling and review), the GenAI Data Engine (data for foundation-model training and tuning), the Scale GenAI Platform (deployment and orchestration for generative AI), the Automotive Data Engine (LiDAR, sensor fusion, customer dashboards, Nucleus), and Donovan (Scale's defense / public-sector AI product). The REST API lives at api.scale.com/v1, supports live and sandbox modes, and is wrapped by official Python (scaleapi) and JavaScript (scaleapi) SDKs. The company serves enterprise, insurance, healthcare, and U.S. and global public-sector verticals.
 features:
@@ -786,7 +815,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Scale Ai Finops
+  name: Scale AI Finops
   primary_unit: ''
   service_category: API
   slug: scale-ai-finops
@@ -802,30 +831,126 @@ integrations:
 - description: Test integrations safely against a sandbox environment that mirrors live behavior.
   name: Sandbox Mode
 json_schemas:
+- name: AgentAPIKey
+  property_count: 5
+  slug: scale-ai-agent-apikey
+- name: AgentConfig
+  property_count: 12
+  slug: scale-ai-agent-config
 - name: AgentRunScheduleResponse
   property_count: 23
   slug: scale-ai-agent-run-schedule-response
+- name: AgentTaskTracker
+  property_count: 8
+  slug: scale-ai-agent-task-tracker
+- name: AgentexCloudBuildLogLine
+  property_count: 1
+  slug: scale-ai-agentex-cloud-build-log-line
+- name: AgentexCloudBuild
+  property_count: 20
+  slug: scale-ai-agentex-cloud-build
+- name: AgentexCloudBuildSubmitRequest
+  property_count: 13
+  slug: scale-ai-agentex-cloud-build-submit-request
+- name: AgentexCloudDeployCreateRequest
+  property_count: 8
+  slug: scale-ai-agentex-cloud-deploy-create-request
+- name: AgentexCloudDeployLogsResponse
+  property_count: 4
+  slug: scale-ai-agentex-cloud-deploy-logs-response
+- name: AgentexCloudDeploy
+  property_count: 14
+  slug: scale-ai-agentex-cloud-deploy
+- name: AgentexDeleteAgentResponse
+  property_count: 3
+  slug: scale-ai-agentex-delete-agent-response
+- name: AnnotationTaskBatchUpdateRequest
+  property_count: 4
+  slug: scale-ai-annotation-task-batch-update-request
+- name: APIList_AnnotationTask_
+  property_count: 2
+  slug: scale-ai-apilist-annotation-task
+- name: ApplicationInteractionResponse
+  property_count: 14
+  slug: scale-ai-application-interaction-response
+- name: ApplicationProcessingRequest
+  property_count: 5
+  slug: scale-ai-application-processing-request
+- name: ApplicationSpecRequest
+  property_count: 5
+  slug: scale-ai-application-spec-request
+- name: ApplicationTestCaseOutputRequest
+  property_count: 8
+  slug: scale-ai-application-test-case-output-request
+- name: ApplicationVariantReportWithScoresResponse
+  property_count: 9
+  slug: scale-ai-application-variant-report-with-scores-response
+- name: ApplicationVariantReportWithScoresResponseWithViews
+  property_count: 10
+  slug: scale-ai-application-variant-report-with-scores-response-with-views
 - name: ChatCompletionRequest
   property_count: 29
   slug: scale-ai-chat-completion-request
 - name: ChatCompletionV2Request
   property_count: 58
   slug: scale-ai-chat-completion-v2-request
+- name: ChatThreadFeedbackRequest
+  property_count: 4
+  slug: scale-ai-chat-thread-feedback-request
+- name: ChatThreadFeedbackResponse
+  property_count: 6
+  slug: scale-ai-chat-thread-feedback-response
+- name: ChatThreadRequest
+  property_count: 4
+  slug: scale-ai-chat-thread-request
+- name: ChatThreadResponse
+  property_count: 10
+  slug: scale-ai-chat-thread-response
+- name: CheckpointListItem
+  property_count: 6
+  slug: scale-ai-checkpoint-list-item
+- name: CheckpointTupleResponse
+  property_count: 8
+  slug: scale-ai-checkpoint-tuple-response
 - name: CompletionRequestV2
   property_count: 15
   slug: scale-ai-completion-request-v2
 - name: CompletionV2Request
   property_count: 38
   slug: scale-ai-completion-v2-request
+- name: CreateAccountRequest
+  property_count: 1
+  slug: scale-ai-create-account-request
+- name: CreateAccountResponse
+  property_count: 1
+  slug: scale-ai-create-account-response
+- name: CreateAgentConfigRequest
+  property_count: 8
+  slug: scale-ai-create-agent-config-request
 - name: CreateAgentRunScheduleRequest
   property_count: 11
   slug: scale-ai-create-agent-run-schedule-request
+- name: CreateAPIKeyRequest
+  property_count: 5
+  slug: scale-ai-create-apikey-request
+- name: CreateAPIKeyResponse
+  property_count: 6
+  slug: scale-ai-create-apikey-response
+- name: CreateAsyncTaskV1Response
+  property_count: 1
+  slug: scale-ai-create-async-task-v1-response
 - name: CreateBatchCompletionsV1Request
   property_count: 15
   slug: scale-ai-create-batch-completions-v1-request
 - name: CreateBatchCompletionsV2Request
   property_count: 15
   slug: scale-ai-create-batch-completions-v2-request
+- name: CreateBatchJobV1Request
+  property_count: 6
+  slug: scale-ai-create-batch-job-v1-request
+- name: CreateBatchJobV1Response
+  property_count: 1
+  slug: scale-ai-create-batch-job-v1-response
 - name: CreateChatCompletionRequest
   property_count: 8
   slug: scale-ai-create-chat-completion-request
@@ -835,33 +960,75 @@ json_schemas:
 - name: CreateSpanRequest
   property_count: 10
   slug: scale-ai-create-span-request
+- name: CreateWebhookTriggerRequest
+  property_count: 6
+  slug: scale-ai-create-webhook-trigger-request
+- name: CreateWebhookTriggerResponse
+  property_count: 7
+  slug: scale-ai-create-webhook-trigger-response
 - name: DataSourceEntity
   property_count: 16
   slug: scale-ai-data-source-entity
+- name: DeleteResponse_AgentConfig_
+  property_count: 3
+  slug: scale-ai-delete-response-agent-config
 - name: DeleteResponse
   property_count: 2
   slug: scale-ai-delete-response
 - name: ChatCompletionRequest
   property_count: 29
   slug: scale-ai-egp-api-backend-server-api-apps-public-routers-inference-inference-model-models-chat-completion-request
+- name: ApplicationSpecResponse
+  property_count: 10
+  slug: scale-ai-egp-api-backend-server-api-models-application-models-no-gen-application-spec-response
 - name: ChatCompletionRequest
   property_count: 16
   slug: scale-ai-egp-api-backend-server-utils-model-schemas-completions-chat-completion-request
+- name: EndpointPredictV1Request
+  property_count: 7
+  slug: scale-ai-endpoint-predict-v1-request
 - name: ExecuteAgentRequest
   property_count: 6
   slug: scale-ai-execute-agent-request
 - name: FileEntity
   property_count: 17
   slug: scale-ai-file-entity
+- name: GetAsyncTaskV1Response
+  property_count: 5
+  slug: scale-ai-get-async-task-v1-response
+- name: GetBatchJobV1Response
+  property_count: 5
+  slug: scale-ai-get-batch-job-v1-response
 - name: JobEntity
   property_count: 14
   slug: scale-ai-job-entity
 - name: LegacyEvaluationResponseWithViews
   property_count: 24
   slug: scale-ai-legacy-evaluation-response-with-views
+- name: ListCheckpointsRequest
+  property_count: 5
+  slug: scale-ai-list-checkpoints-request
 - name: MaybePaginatedListResponse[ProjectEntity]
   property_count: 0
   slug: scale-ai-maybe-paginated-list-response-project-entity
+- name: McpTool
+  property_count: 0
+  slug: scale-ai-mcp-tool
+- name: PaginatedApplicationSpecResponse
+  property_count: 4
+  slug: scale-ai-paginated-application-spec-response
+- name: PaginatedList_AgentConfig_
+  property_count: 5
+  slug: scale-ai-paginated-list-agent-config
+- name: PaginatedList_AgentexCloudBuild_
+  property_count: 5
+  slug: scale-ai-paginated-list-agentex-cloud-build
+- name: PaginatedList_AgentexCloudDeploy_
+  property_count: 5
+  slug: scale-ai-paginated-list-agentex-cloud-deploy
+- name: PaginatedThemeResponse
+  property_count: 4
+  slug: scale-ai-paginated-theme-response
 - name: ParseResultEntity
   property_count: 12
   slug: scale-ai-parse-result-entity
@@ -874,6 +1041,12 @@ json_schemas:
 - name: ProjectUpdateRequest
   property_count: 3
   slug: scale-ai-project-update-request
+- name: PutCheckpointRequest
+  property_count: 7
+  slug: scale-ai-put-checkpoint-request
+- name: PutWritesRequest
+  property_count: 5
+  slug: scale-ai-put-writes-request
 - name: RegisterAgentResponse
   property_count: 13
   slug: scale-ai-register-agent-response
@@ -886,6 +1059,12 @@ json_schemas:
 - name: ResponseRequest
   property_count: 17
   slug: scale-ai-response-request
+- name: RestorablePartialApplicationSpecRequest
+  property_count: 0
+  slug: scale-ai-restorable-partial-application-spec-request
+- name: RoleRestriction
+  property_count: 2
+  slug: scale-ai-role-restriction
 - name: SGPVectorStoreCreateRequestBase
   property_count: 5
   slug: scale-ai-sgpvector-store-create-request-base
@@ -913,9 +1092,36 @@ json_schemas:
 - name: TaskSummary
   property_count: 9
   slug: scale-ai-task-summary
+- name: TestApplicationProcessingRequest
+  property_count: 8
+  slug: scale-ai-test-application-processing-request
+- name: ThemeRequest
+  property_count: 4
+  slug: scale-ai-theme-request
+- name: ThemeResponse
+  property_count: 10
+  slug: scale-ai-theme-response
+- name: UndeployedAgent
+  property_count: 3
+  slug: scale-ai-undeployed-agent
+- name: UpdateAgentConfigRequest
+  property_count: 8
+  slug: scale-ai-update-agent-config-request
 - name: UpdateAgentRunScheduleRequest
   property_count: 11
   slug: scale-ai-update-agent-run-schedule-request
+- name: UpdateAgentTaskTrackerRequest
+  property_count: 3
+  slug: scale-ai-update-agent-task-tracker-request
+- name: UpdateBatchJobV1Request
+  property_count: 1
+  slug: scale-ai-update-batch-job-v1-request
+- name: UpdateBatchJobV1Response
+  property_count: 1
+  slug: scale-ai-update-batch-job-v1-response
+- name: UpdateChatThreadRequest
+  property_count: 3
+  slug: scale-ai-update-chat-thread-request
 - name: UpdateModelEndpointV1Request
   property_count: 23
   slug: scale-ai-update-model-endpoint-v1-request
@@ -932,21 +1138,21 @@ modified: '2026-10-27'
 name: Scale AI
 nav: Providers
 network: true
-overview: 'Scale AI publishes 94 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batches API, Projects API, Tasks API, and 91 more. Tagged areas include Data Engine, Labeling, RLHF, GenAI Platform, and Donovan.
+overview: 'Scale AI publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 94 APIs, including Batches API, Projects API, Tasks API, and 91 more. Tagged areas include Data Engine, Labeling, RLHF, GenAI Platform, and Donovan.
 
 
   The Scale AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Scale AI''s developer surface includes pricing, authentication, developer portal, documentation, API reference, getting-started guide, engineering blog, and 44 more developer resources.'
+  Scale AI''s developer surface includes pricing, authentication, developer portal, documentation, API reference, getting-started guide, engineering blog, and 49 more developer resources.'
 plans:
-- name: Scale Ai Plans Pricing
+- name: Scale AI Plans Pricing
   plan_count: 0
   slug: scale-ai-plans-pricing
-random_paper: 23
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Scale Ai Rate Limits
+  name: Scale AI Rate Limits
   slug: scale-ai-rate-limits
 rules:
 - authorship: generated
@@ -962,29 +1168,46 @@ rules:
     warn: 4
   slug: scale-ai-rules
 scopes:
-- name: Scale Ai Scopes
+- name: Scale AI Scopes
   scope_count: 0
   slug: scale-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 61.0
+  band: exemplar
+  composite: 71.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 61.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.56
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 45
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.8
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 62.9
-    developer_ergonomics: 63.7
-    discoverability: 69.6
-    operational_transparency: 55.3
-  previous_composite: 69.8
+    contract_quality: 64.8
+    developer_ergonomics: 66.1
+    discoverability: 80.4
+    operational_transparency: 64.3
+  previous_composite: 71.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1000,29 +1223,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1
 screenshot: https://apis.io/screenshots/scale-ai/scale-ai-2026-06-20T193601.png
 security:
 - kind: authentication
-  name: Scale Ai Authentication
+  name: Scale AI Authentication
   slug: scale-ai-authentication
   summary_line: apiKey/http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Scale Ai Domain Security
+  name: Scale AI Domain Security
   slug: scale-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Scale Ai Vulnerability Disclosure
+  name: Scale AI Vulnerability Disclosure
   slug: scale-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Scale Ai Trust Center
+  name: Scale AI Trust Center
   slug: scale-ai-trust-center
   summary_line: SOC 2, ISO 27001, FedRAMP
 skill_count: 3

@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-11-06'
+  score: 46.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Open-source email API for sending transactional emails and managing inboxes.
@@ -47,11 +51,17 @@ apis:
   slug: e2a-dev-email-api
 - baseURL: https://api.e2a.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: e2a — authenticated email gateway for AI agents. v1 contract.
   name: e2a API API
   slug: e2a-api-api
-artifact_total: 13
+artifact_total: 14
 common:
+- group: agent
+  href: https://artifacts.apis.io/e2a-dev/mcp/e2a-dev-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/e2a-dev-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/e2a-dev/rules/e2a-dev-rules.yml
   title: ''
@@ -177,6 +187,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://e2a.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/e2a-dev/terms/e2a-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/e2a-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/e2a-dev/privacy/e2a-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/e2a-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/e2a-dev/eligibility/e2a-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/e2a-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/e2a-dev/ai-preferences/e2a-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/e2a-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/e2a-dev/data-license/e2a-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/e2a-dev-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -194,6 +229,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: e2a.dev provides an open-source email API designed for applications and AI agents. It enables sending transactional emails, managing two-way inboxes, and integrating email workflows into products. Available as a hosted service or self‑hosted under Apache‑2.0, it targets developers, agent‑native teams, and businesses seeking flexible, privacy‑focused email solutions.
+finops:
+- has_sources: true
+  method: derived
+  name: e2a-dev Finops
+  primary_unit: seat
+  service_category: ''
+  slug: e2a-dev-finops
+  template: false
 image: https://e2a.dev/og-image.png
 json_schemas:
 - name: ContactEngagementView
@@ -224,18 +267,18 @@ modified: '2026-10-30'
 name: e2a-dev
 nav: Providers
 network: true
-overview: 'e2a-dev publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including e2a API API, and 1 more. Tagged areas include Company, Email, Open Source, and Artificial Intelligence.
+overview: 'e2a-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including e2a API API, and 1 more. Tagged areas include Company, Email, Open Source, and Artificial Intelligence.
 
 
   The e2a-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  e2a-dev''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 21 more developer resources.'
+  e2a-dev''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 27 more developer resources.'
 plans:
-- name: E2A Dev Plans Pricing
+- name: e2a-dev Plans Pricing
   plan_count: 4
   slug: e2a-dev-plans-pricing
-random_paper: 12
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -250,54 +293,71 @@ rules:
     warn: 2
   slug: e2a-dev-rules
 score:
-  band: developing
-  composite: 45.2
+  band: strong
+  composite: 54.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 50.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.26
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 69.8
+    artifact_dirs: 34
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 57.3
-    developer_ergonomics: 41.0
-    discoverability: 64.3
-    operational_transparency: 2.6
+    contract_quality: 60.3
+    developer_ergonomics: 56.4
+    discoverability: 66.7
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.7
+  previous_composite: 53.0
   provenance:
     conformance: derived
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/e2a-dev/e2a-dev-2026-11-03T131153.png
 security:
 - kind: authentication
-  name: E2A Dev Authentication
+  name: e2a-dev Authentication
   slug: e2a-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: E2A Dev Domain Security
+  name: e2a-dev Domain Security
   slug: e2a-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: e2a-dev

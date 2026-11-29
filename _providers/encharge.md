@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 0
@@ -540,6 +544,36 @@ common:
   title: ''
   type: Blog
   url: https://encharge.io/feed/
+- group: commercial
+  href: https://artifacts.apis.io/encharge/terms/encharge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/encharge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/encharge/privacy/encharge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/encharge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/encharge/compliance/encharge-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/encharge-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/encharge/eligibility/encharge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/encharge-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/encharge/ai-preferences/encharge-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/encharge-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/encharge/data-license/encharge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/encharge-data-license.yml
 created: '2026-05-11'
 description: 'Encharge is a behavior-based marketing automation platform built for SaaS companies, with a visual flow builder, broadcasts, segments, lead scoring, A/B testing, native forms, custom objects, and 50+ native integrations (HubSpot, Stripe, Salesforce, Segment, Facebook Ads, and more). The platform combines email marketing automation, user profiles, and product-event tracking to send targeted emails based on what users do (or do not do) in a SaaS product. Encharge exposes three developer surfaces: a REST API of 69 operations covering people, person fields, segments, tags, broadcasts, email templates, sending domains, custom objects and event subscriptions, described by a published OpenAPI 3.0 definition; a prose-documented Transactional Email API; and an Ingest API for streaming people and product events from a backend. All three authenticate with the same account token, passed in the X-Encharge-Token header or a token query parameter, with OAuth 2 available for partner apps.'
 finops:
@@ -556,13 +590,13 @@ modified: '2026-08-13'
 name: Encharge
 nav: Providers
 network: true
-overview: 'Encharge publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Transactional Email API, Ingest API, Account API, and 12 more. Tagged areas include Email Marketing, Marketing Automation, Transactional Email, Software-as-a-Service, and Behavioral Email.
+overview: 'Encharge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Transactional Email API, Ingest API, Account API, and 12 more. Tagged areas include Email Marketing, Marketing Automation, Transactional Email, Software-as-a-Service, and Behavioral Email.
 
 
   The Encharge catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Encharge''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 36 more developer resources.'
+  Encharge''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 42 more developer resources.'
 plans:
 - name: Encharge Plans Pricing
   plan_count: 5
@@ -570,7 +604,7 @@ plans:
 - name: Encharge Price Estimates
   plan_count: 0
   slug: encharge-price-estimates
-random_paper: 13
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Encharge Rate Limits
@@ -595,23 +629,40 @@ scopes:
   summary_line: 8 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 71.7
+  composite: 71.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 58.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.79
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 57.3
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 70.5
+    operational_transparency: 31.0
+  previous_composite: 71.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -632,8 +683,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
-  name: Whoisgeni Us Agentic Access
+  name: whoisgeni-us Agentic Access
   operation_count: 52
   slug: whoisgeni-us-agentic-access
   summary_line: 52 operations · 22 acting · 1 human-in-the-loop
@@ -112,7 +116,7 @@ apis:
   description: The webhooks API from whoisgeni-us — 4 operation(s) for webhooks.
   name: whoisgeni-us Webhooks API
   slug: whoisgeni-us-webhooks-api
-artifact_total: 29
+artifact_total: 49
 common:
 - group: agent
   href: https://artifacts.apis.io/whoisgeni-us/agentic-access/whoisgeni-us-agentic-access.yml
@@ -253,10 +257,89 @@ common:
   title: ''
   type: StatusPage
   url: https://whoisgeni.us/status/
+- group: commercial
+  href: https://artifacts.apis.io/whoisgeni-us/terms/whoisgeni-us-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/whoisgeni-us-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/whoisgeni-us/privacy/whoisgeni-us-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/whoisgeni-us-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/whoisgeni-us/eligibility/whoisgeni-us-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/whoisgeni-us-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/whoisgeni-us/ai-preferences/whoisgeni-us-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/whoisgeni-us-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/whoisgeni-us/data-license/whoisgeni-us-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/whoisgeni-us-data-license.yml
 created: '2026-10-31'
 description: WhoisGenius provides a Domain Intelligence API that attributes domain ownership, bypasses GDPR redactions, and reveals hidden operators behind CDNs. It aggregates over 20 signals, delivering confidence scores with full evidence chains for security, compliance, and research use cases. The service offers real-time analysis, historical data, and portfolio discovery across hundreds of millions of domains, supporting teams in phishing attribution, trademark enforcement, and vendor screening.
 image: https://whoisgeni.us/og-image.png
 json_schemas:
+- name: ApiResponse[ApiKeyListResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-api-key-list-response
+- name: ApiResponse[ApiKeyResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-api-key-response
+- name: ApiResponse[BYOKKeyListResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-byokkey-list-response
+- name: ApiResponse[BYOKKeyResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-byokkey-response
+- name: ApiResponse[dict[str, Any]]
+  property_count: 3
+  slug: whoisgeni-us-api-response-dict-str-any
+- name: ApiResponse[DomainPortfolioResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-domain-portfolio-response
+- name: ApiResponse[EmailPreferencesResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-email-preferences-response
+- name: ApiResponse[EntitySearchResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-entity-search-response
+- name: ApiResponse[HistoryResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-history-response
+- name: ApiResponse[JobListResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-job-list-response
+- name: ApiResponse[JobStatusResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-job-status-response
+- name: ApiResponse[list[dict[str, Any]]]
+  property_count: 3
+  slug: whoisgeni-us-api-response-list-dict-str-any
+- name: ApiResponse[PortfolioResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-portfolio-response
+- name: ApiResponse[SignalsResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-signals-response
+- name: ApiResponse[SubdomainsResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-subdomains-response
+- name: ApiResponse[VerifyTokenResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-verify-token-response
+- name: ApiResponse[WebhookSecretResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-webhook-secret-response
+- name: ApiResponse[WebhookStatusResponse]
+  property_count: 3
+  slug: whoisgeni-us-api-response-webhook-status-response
 - name: AutoRechargeUpdateRequest
   property_count: 4
   slug: whoisgeni-us-auto-recharge-update-request
@@ -269,6 +352,12 @@ json_schemas:
 - name: CorrelateRequest
   property_count: 2
   slug: whoisgeni-us-correlate-request
+- name: EmailPreferencesUpdate
+  property_count: 3
+  slug: whoisgeni-us-email-preferences-update
+- name: SaveBYOKKeyRequest
+  property_count: 2
+  slug: whoisgeni-us-save-byokkey-request
 - name: SubmitRequest
   property_count: 7
   slug: whoisgeni-us-submit-request
@@ -285,13 +374,13 @@ modified: '2026-10-31'
 name: whoisgeni-us
 nav: Providers
 network: true
-overview: 'whoisgeni-us publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Analysis API, Authentication API, and 10 more. Tagged areas include Company, Domain Intelligence, Security, Compliance, and Data Enrichment.
+overview: 'whoisgeni-us publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Account API, Analysis API, Authentication API, and 10 more. Tagged areas include Company, Domain Intelligence, Security, Compliance, and Data Enrichment.
 
 
   The whoisgeni-us catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  whoisgeni-us'' developer surface includes authentication, changelog, API reference, documentation, getting-started guide, engineering blog, pricing, and 23 more developer resources.'
+  whoisgeni-us'' developer surface includes authentication, changelog, API reference, documentation, getting-started guide, engineering blog, pricing, and 28 more developer resources.'
 random_paper: 2
 rules:
 - authorship: generated
@@ -308,23 +397,46 @@ rules:
   slug: whoisgeni-us-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.94
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 32
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 60.2
-    developer_ergonomics: 29.2
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 49.9
+    contract_quality: 60.9
+    developer_ergonomics: 44.6
+    discoverability: 83.9
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,25 +452,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Whoisgeni Us Authentication
+  name: whoisgeni-us Authentication
   slug: whoisgeni-us-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Whoisgeni Us Domain Security
+  name: whoisgeni-us Domain Security
   slug: whoisgeni-us-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Whoisgeni Us Vulnerability Disclosure
+  name: whoisgeni-us Vulnerability Disclosure
   slug: whoisgeni-us-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

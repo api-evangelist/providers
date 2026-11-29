@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The DIPS HL7 FHIR R4 API exposes core clinical and administrative data from the DIPS Arena EHR — Patient, Person, RelatedPerson, Practitioner, PractitionerRole, Organization, Location, HealthcareServi
@@ -223,12 +227,17 @@ common:
   title: ''
   type: DataModel
   url: data-model/dips-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/dips/privacy/dips-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dips-privacy-policy.yml
 created: '2026-09-02'
 description: DIPS AS is Norway's largest supplier of electronic health record (EHR) systems to hospitals, in operation since 1987 and headquartered in Bodø. Its DIPS Arena EHR is built on the openEHR reference model and exposes standardised HL7 FHIR R4 and openEHR REST interfaces. Through Open DIPS — a public developer portal and synthetic-data sandbox at dips.developer.azure-api.net — DIPS publishes an OpenID Connect provider (DIPS Federation Service), a FHIR Patient API and a SMART on FHIR launch surface, backed by a public FHIR R4 Implementation Guide and an openEHR archetype repository on GitHub.
 finops:
 - has_sources: true
   method: derived
-  name: Dips Finops
+  name: DIPS Finops
   primary_unit: ''
   service_category: ''
   slug: dips-finops
@@ -239,21 +248,21 @@ modified: '2026-09-02'
 name: DIPS
 nav: Providers
 network: true
-overview: 'DIPS publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Connect API, Consent API, and 7 more. Tagged areas include Company, Healthcare, Electronic Health Records, Health IT, and FHIR.
+overview: 'DIPS publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Connect API, Consent API, and 7 more. Tagged areas include Company, Healthcare, Electronic Health Records, Health IT, and FHIR.
 
 
   The DIPS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DIPS''s developer surface includes pricing, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 21 more developer resources.'
+  DIPS''s developer surface includes pricing, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 22 more developer resources.'
 plans:
-- name: Dips Plans Pricing
+- name: DIPS Plans Pricing
   plan_count: 1
   slug: dips-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Dips Rate Limits
+  name: DIPS Rate Limits
   slug: dips-rate-limits
 rules:
 - authorship: generated
@@ -269,15 +278,32 @@ rules:
     warn: 4
   slug: dips-rules
 scopes:
-- name: Dips Scopes
+- name: DIPS Scopes
   scope_count: 49
   slug: dips-scopes
   summary_line: 49 scopes
 score:
   band: developing
-  composite: 52.8
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.69
+      facet: regulatory
+      mean: 12.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.6
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -285,12 +311,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 42.1
+    contract_quality: 45.8
     developer_ergonomics: 73.2
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -299,7 +325,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 52.8
+  previous_composite: 51.6
   provenance:
     conformance: first-party
     contracts:
@@ -314,9 +340,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 41.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -324,11 +350,11 @@ score:
 screenshot: https://apis.io/screenshots/dips/dips-2026-10-11T103808.png
 security:
 - kind: authentication
-  name: Dips Authentication
+  name: DIPS Authentication
   slug: dips-authentication
   summary_line: apiKey/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Dips Domain Security
+  name: DIPS Domain Security
   slug: dips-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-06'
+  score: 46.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Basile Cc Agentic Access
+  name: Basile Agentic Access
   operation_count: 16
   slug: basile-cc-agentic-access
   summary_line: 16 operations · 4 acting
@@ -174,14 +178,14 @@ modified: '2026-11-02'
 name: Basile
 nav: Providers
 network: true
-overview: 'Basile publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Enrichissement API, Entreprises API, Personnes API, and 1 more. Tagged areas include Company, B2B, Data, Leads, and French.
+overview: 'Basile publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Enrichissement API, Entreprises API, Personnes API, and 1 more. Tagged areas include Company, B2B, Data, Leads, and French.
 
 
   The Basile catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Basile''s developer surface includes engineering blog, API reference, authentication, and 16 more developer resources.'
-random_paper: 3
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -197,26 +201,45 @@ rules:
   slug: basile-cc-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.75
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 57.4
-    developer_ergonomics: 18.5
-    discoverability: 66.1
+    contract_quality: 66.0
+    developer_ergonomics: 23.2
+    discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  previous_composite: 29.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -232,20 +255,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Basile Cc Authentication
+  name: Basile Authentication
   slug: basile-cc-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Basile Cc Domain Security
+  name: Basile Domain Security
   slug: basile-cc-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

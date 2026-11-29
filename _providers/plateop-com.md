@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: na
-    mcp_server: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Het gratis deel van een Plate-op-aankooprapport: registergegevens, keuringen, tellerstandoordeel en terugroepacties voor één voertuig, als JSON met bron en peildatum per feit. Geen persoonsgegevens, g'
@@ -49,6 +53,11 @@ apis:
   slug: plate-op-publiek-voertuigrapport-op-kenteken-well-known-api
 artifact_total: 7
 common:
+- group: agent
+  href: https://artifacts.apis.io/plateop-com/mcp/plateop-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/plateop-com-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/plateop-com/rules/plateop-com-rules.yml
   title: ''
@@ -125,11 +134,11 @@ modified: '2026-10-30'
 name: plateop-com
 nav: Providers
 network: true
-overview: 'plateop-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Plate-op: publiek voertuigrapport op kenteken .well-known API, and 1 more. Tagged areas include Company.
+overview: 'plateop-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Plate-op: publiek voertuigrapport op kenteken .well-known API, and 1 more. Tagged areas include Company.
 
 
   The plateop-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 17
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -145,21 +154,32 @@ rules:
   slug: plateop-com-rules
 score:
   band: emerging
-  composite: 21.5
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 25.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.64
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 41.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.9
-    catalog_max: 100.0
+    catalog_gap: 73.9
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 11.2
-    discoverability: 46.4
+    contract_quality: 57.3
+    developer_ergonomics: 16.0
+    discoverability: 50.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -167,19 +187,19 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 23.3
+  previous_composite: 23.6
   provenance:
     conformance: derived
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -188,7 +208,7 @@ score:
 screenshot: https://apis.io/screenshots/plateop-com/plateop-com-2026-11-03T141258.png
 security:
 - kind: domain-security
-  name: Plateop Com Domain Security
+  name: plateop-com Domain Security
   slug: plateop-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

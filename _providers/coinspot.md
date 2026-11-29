@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://www.coinspot.com.au/api/v2
@@ -202,12 +206,37 @@ common:
   title: ''
   type: Security
   url: https://www.coinspot.com.au/Security
+- group: commercial
+  href: https://artifacts.apis.io/coinspot/terms/coinspot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coinspot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coinspot/privacy/coinspot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coinspot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coinspot/eligibility/coinspot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coinspot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coinspot/ai-preferences/coinspot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coinspot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coinspot/data-license/coinspot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coinspot-data-license.yml
 created: '2026-10-13'
 description: 'CoinSpot is an Australian cryptocurrency exchange (coinspot.com.au, member since 2014) offering buy/sell, swap, market and OTC trading across hundreds of coins. It publishes the CoinSpot API V2 (BETA): an unauthenticated Public API for latest prices and order books, a full-access trading API (quotes, market and instant orders, cancels, coin withdrawals) and a Read Only API for balances and history, all signed with HMAC-SHA512. The legacy V1 API remains active.'
 finops:
 - has_sources: true
   method: derived
-  name: Coinspot Finops
+  name: CoinSpot Finops
   primary_unit: ''
   service_category: ''
   slug: coinspot-finops
@@ -224,15 +253,15 @@ overview: 'CoinSpot is listed with 3 APIs on the [APIs.io](https://apis.io/) net
   The CoinSpot catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CoinSpot''s developer surface includes authentication, documentation, API reference, pricing, support, engineering blog, signup flow, and 24 more developer resources.'
+  CoinSpot''s developer surface includes authentication, documentation, API reference, pricing, support, engineering blog, signup flow, and 29 more developer resources.'
 plans:
-- name: Coinspot Plans Pricing
+- name: CoinSpot Plans Pricing
   plan_count: 5
   slug: coinspot-plans-pricing
-random_paper: 15
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Coinspot Rate Limits
+  name: CoinSpot Rate Limits
   slug: coinspot-rate-limits
 rules:
 - authorship: generated
@@ -248,23 +277,40 @@ rules:
     warn: 1
   slug: coinspot-rules
 score:
-  band: thin
-  composite: 35.4
+  band: developing
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.05
+      facet: regulatory
+      mean: 20.6
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.9
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 65.8
     catalog_earned_first_party: 20.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 13.3
-    developer_ergonomics: 31.0
-    discoverability: 72.3
-    operational_transparency: 34.2
+    contract_quality: 15.9
+    developer_ergonomics: 42.9
+    discoverability: 83.9
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -272,7 +318,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 43.6
+  previous_composite: 44.9
   provenance:
     conformance: derived
     contracts:
@@ -286,25 +332,25 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 30.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/coinspot/coinspot-2026-11-03T124821.png
 security:
 - kind: authentication
-  name: Coinspot Authentication
+  name: CoinSpot Authentication
   slug: coinspot-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Coinspot Domain Security
+  name: CoinSpot Domain Security
   slug: coinspot-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Coinspot Vulnerability Disclosure
+  name: CoinSpot Vulnerability Disclosure
   slug: coinspot-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: coinspot

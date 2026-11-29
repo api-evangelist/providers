@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,16 +40,17 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST over HTTPS with JSON request/response (CSV supported on specific bulk-load endpoints) for integrating Guidewheel with external ERP, MES and CMMS systems. Covers devices and equipment details, min
   name: Guidewheel REST API v1
   slug: rest-api-v1
-artifact_total: 5
+artifact_total: 6
 common:
 - group: company
   title: ''
@@ -161,8 +165,41 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/guidewheel/
+- group: commercial
+  href: https://artifacts.apis.io/guidewheel/terms/guidewheel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/guidewheel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/guidewheel/privacy/guidewheel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/guidewheel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/guidewheel/eligibility/guidewheel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/guidewheel-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/guidewheel/ai-preferences/guidewheel-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/guidewheel-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/guidewheel/data-license/guidewheel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/guidewheel-data-license.yml
 created: '2026-08-01'
 description: Guidewheel is a FactoryOps platform for manufacturing. Non-invasive, clip-on current sensors attach to any machine's power leads — regardless of age, make or model — and stream a real-time heartbeat of machine state (running, idle, down) over cellular, with no PLC, SCADA or plant Wi-Fi access required. The platform turns that signal into real-time OEE, downtime categorization and reasoning, Pareto analysis, cycle-time tracking, scrap tracking, shift and plant reporting, and alerting. Guidewheel exposes a REST/JSON API under /api/v1 for CMMS and ERP integration — devices, telemetry, uptime and load states, energy, issues, production entries, SKUs, tags, device lists, plants, shifts and scrap — authenticated with a company-scoped API key in the x-api-key header. It also ships native SAP integration plus Oracle, Epicor, Microsoft Dynamics, Power BI and MaintainX connections via Workato.
+finops:
+- has_sources: true
+  method: derived
+  name: Guidewheel Finops
+  primary_unit: ''
+  service_category: ''
+  slug: guidewheel-finops
+  template: true
 image: https://cdn.prod.website-files.com/680ab1b52d269fa62a84d433/68a74e2071f0ccbc78d31733_guidewheel.jpg
 layout: provider
 modified: '2026-08-01'
@@ -172,21 +209,32 @@ network: true
 overview: 'Guidewheel is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Industrial IoT, Machine Monitoring, and OEE.
 
 
-  Guidewheel''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 18 more developer resources.'
+  Guidewheel''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 23 more developer resources.'
 plans:
 - name: Guidewheel Plans
   plan_count: 1
   slug: guidewheel-plans
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Guidewheel Rate Limits
   slug: guidewheel-rate-limits
 score:
   band: developing
-  composite: 40.0
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    base: 40.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.29
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 25
     catalog_earned: 53.0
     catalog_earned_first_party: 16.0
     catalog_gap: 62.0
@@ -194,13 +242,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 68.1
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 54.8
-    discoverability: 73.2
-    operational_transparency: 63.2
-  previous_composite: 40.0
+    discoverability: 83.9
+    operational_transparency: 57.1
+  previous_composite: 41.3
   provenance:
     conformance: derived
   regulatory:
@@ -208,9 +256,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -233,7 +281,7 @@ tags:
 - Industrial IoT
 - Machine Monitoring
 - OEE
-- FactoryOps
+- Factory Ops
 - Predictive Maintenance
 - Energy
 - Sensors

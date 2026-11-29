@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,14 +77,25 @@ modified: '2026-10-28'
 name: Citizen Weather Observer Program
 nav: Providers
 network: true
-overview: 'Citizen Weather Observer Program is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Weather, Citizen Science, Data Collection, PublicPrivatePartnership, and Community.
+overview: 'Citizen Weather Observer Program is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Weather, Citizen Science, Data Collection, Public Private Partnership, and Community.
 
 
   Citizen Weather Observer Program''s developer surface includes getting-started guide and 3 more developer resources.'
-random_paper: 9
+random_paper: 25
 score:
   band: minimal
-  composite: 4.3
+  composite: 4.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 6.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.58
   coverage:
     artifact_dirs: 7
     catalog_earned: 25.0
@@ -88,12 +103,12 @@ score:
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
+    developer_ergonomics: 11.9
     discoverability: 44.6
     operational_transparency: 0.0
   needs_work:
@@ -102,7 +117,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 5.5
+  previous_composite: 4.6
   provenance:
     mcp: unknown
   regulatory:
@@ -110,9 +125,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -121,7 +136,7 @@ score:
 screenshot: https://apis.io/screenshots/cwop/cwop-2026-11-03T125930.png
 security:
 - kind: domain-security
-  name: Cwop Domain Security
+  name: Citizen Weather Observer Program Domain Security
   slug: cwop-domain-security
   summary_line: no transport/DNS hardening detected
 slug: cwop
@@ -129,7 +144,7 @@ tags:
 - Weather
 - Citizen Science
 - Data Collection
-- PublicPrivatePartnership
+- Public Private Partnership
 - Community
 website: http://www.wxqa.com/
 ---

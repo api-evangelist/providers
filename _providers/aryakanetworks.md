@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -101,6 +105,31 @@ common:
   title: ''
   type: Website
   url: https://www.aryaka.com
+- group: commercial
+  href: https://artifacts.apis.io/aryakanetworks/terms/aryakanetworks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aryakanetworks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aryakanetworks/privacy/aryakanetworks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aryakanetworks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aryakanetworks/eligibility/aryakanetworks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aryakanetworks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aryakanetworks/ai-preferences/aryakanetworks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aryakanetworks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aryakanetworks/data-license/aryakanetworks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aryakanetworks-data-license.yml
 coverage:
   checked: 2026-09-26
   detail: Documentation at https://docs.aryaka.com is rendered via JavaScript, preventing machine-readable contract extraction.
@@ -120,35 +149,47 @@ network: true
 overview: 'Aryakanetworks is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include SASE, SD-WAN, Network Security, Cloud Acceleration, and Enterprise Networking.
 
 
-  Aryakanetworks'' developer surface includes getting-started guide, engineering blog, documentation, and 11 more developer resources.'
-random_paper: 14
+  Aryakanetworks'' developer surface includes getting-started guide, engineering blog, documentation, and 16 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 14.2
+  composite: 16.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 17.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.82
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
-    discoverability: 57.1
+    developer_ergonomics: 23.8
+    discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 15.5
+  previous_composite: 16.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

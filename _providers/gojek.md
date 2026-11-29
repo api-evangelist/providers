@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The GoBiz Partner Integration API is Gojek's merchant-side REST API. It covers outlet information and outlet linking, GoFood catalog sync and out-of-stock updates, order acceptance / rejection / food-
@@ -170,6 +174,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/gojek-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/gojek/terms/gojek-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gojek-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gojek/privacy/gojek-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gojek-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gojek/eligibility/gojek-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gojek-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gojek/ai-preferences/gojek-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gojek-ai-preferences.yml
 created: '2026-08-22'
 description: Gojek (PT Aplikasi Karya Anak Bangsa, part of GoTo Group) is Indonesia's on-demand super app, running ride hailing (GoRide, GoCar), food delivery (GoFood), parcel and logistics (GoSend, GoBox), shopping (GoMart, GoShop) and payments (GoPay) across Indonesia, Singapore and Vietnam. Its developer-facing surface is not the consumer app but the GoBiz Platform - the merchant operating system Gojek runs its restaurants and small businesses on - which publishes the GoBiz Partner Integration API at developer.gobiz.com. That REST API lets POS vendors, online-food aggregators and enterprise merchants link outlets, sync GoFood catalogs, accept/reject and mark orders ready, create SKU-level promotions, take QRIS payment transactions, pull MokaPOS reporting and subscribe to webhook notifications. It is OAuth 2.0 only - client credentials for direct merchant integrations and authorization code with OpenID Connect for facilitators - across sandbox (api.partner-sandbox.gobiz.co.id) and production
   (api.gobiz.co.id) environments. Gojek Engineering also runs a substantial open-source organisation at github.com/gojek (Heimdall, Courier, Ziggurat, Weaver, Darkroom, Clickstream).
@@ -185,26 +209,37 @@ overview: 'GoJek is listed with 1 API on the [APIs.io](https://apis.io/) network
   The GoJek catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  GoJek''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 19 more developer resources.'
+  GoJek''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 23 more developer resources.'
 plans:
-- name: Gojek Plans Pricing
+- name: GoJek Plans Pricing
   plan_count: 0
   slug: gojek-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Gojek Rate Limits
+  name: GoJek Rate Limits
   slug: gojek-rate-limits
 scopes:
-- name: Gojek Scopes
+- name: GoJek Scopes
   scope_count: 20
   slug: gojek-scopes
   summary_line: 20 scopes · clientCredentials/authorizationCode
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    base: 38.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.87
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -212,12 +247,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -225,7 +260,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 38.8
+  previous_composite: 39.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -234,9 +269,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -245,11 +280,11 @@ score:
 screenshot: https://apis.io/screenshots/gojek/gojek-2026-09-02T145618.png
 security:
 - kind: authentication
-  name: Gojek Authentication
+  name: GoJek Authentication
   slug: gojek-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Gojek Domain Security
+  name: GoJek Domain Security
   slug: gojek-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: gojek

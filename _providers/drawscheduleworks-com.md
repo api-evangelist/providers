@@ -1,45 +1,140 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
+  - authentication
   - security
   trial: false
-  try_now: false
-agent_readiness:
-  band: human-only
-  dimensions:
-    agent_card: false
-    agent_skills: false
-    agentic_access: false
-    agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
-    idempotency: false
-    mcp_server: false
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: false
-    well_known_catalog: false
-  schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
-api_count: 0
-artifact_total: 2
+  try_now: true
+agentic_access:
+- acting_count: 7
+  human_in_the_loop: 0
+  name: DrawScheduleWorks Agentic Access
+  operation_count: 9
+  slug: drawscheduleworks-com-agentic-access
+  summary_line: 9 operations · 7 acting
+api_count: 1
+apis:
+- baseURL: https://drawscheduleworks.com
+  baseurl_source: declared
+  description: dataset
+  name: DrawScheduleWorks Dataset API
+  slug: drawscheduleworks-com-dataset-api
+- baseURL: https://drawscheduleworks.com
+  baseurl_source: declared
+  description: The mcp API from DrawScheduleWorks — 1 operation(s) for mcp.
+  name: DrawScheduleWorks MCP API
+  slug: drawscheduleworks-com-mcp-api
+artifact_total: 10
 common:
+- group: agent
+  href: https://artifacts.apis.io/drawscheduleworks-com/agentic-access/drawscheduleworks-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/drawscheduleworks-com-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/drawscheduleworks-com/plans/drawscheduleworks-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/drawscheduleworks-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/drawscheduleworks-com/rules/drawscheduleworks-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/drawscheduleworks-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/drawscheduleworks-com/vocabulary/drawscheduleworks-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/drawscheduleworks-com-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/drawscheduleworks-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://drawscheduleworks.com/terms
+- group: design
+  href: https://artifacts.apis.io/drawscheduleworks-com/errors/drawscheduleworks-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/drawscheduleworks-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/drawscheduleworks-com/conformance/drawscheduleworks-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/drawscheduleworks-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/drawscheduleworks-com/llms/drawscheduleworks-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/drawscheduleworks-com-llms.txt
+- group: build
+  href: https://artifacts.apis.io/drawscheduleworks-com/mcp/drawscheduleworks-com-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/drawscheduleworks-com-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/drawscheduleworks-com/mcp/drawscheduleworks-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/drawscheduleworks-com-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/drawscheduleworks-com/well-known/drawscheduleworks-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/drawscheduleworks-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/drawscheduleworks-com/well-known/drawscheduleworks-com-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/drawscheduleworks-com-app-security.txt
+- group: agent
+  href: https://artifacts.apis.io/drawscheduleworks-com/well-known/drawscheduleworks-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/drawscheduleworks-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/drawscheduleworks-com/hosts/drawscheduleworks-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/drawscheduleworks-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/drawscheduleworks-com/vendors/drawscheduleworks-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/drawscheduleworks-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://drawscheduleworks.com/terms/
+- group: operate
+  title: ''
+  type: Support
+  url: https://drawscheduleworks.com/support/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://drawscheduleworks.com/privacy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://drawscheduleworks.com/pricing/
+- group: auth
+  href: https://artifacts.apis.io/drawscheduleworks-com/authentication/drawscheduleworks-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/drawscheduleworks-com-authentication.yml
 - group: auth
   href: https://artifacts.apis.io/drawscheduleworks-com/security/drawscheduleworks-com-vulnerability-disclosure.yml
   title: ''
@@ -54,59 +149,66 @@ common:
   title: ''
   type: Website
   url: https://drawscheduleworks.com/
-created: '2026-11-05'
-description: DrawScheduleWorks provides free construction tools for small contractors, including a concrete calculator, cost estimator, and schedule‑of‑values draw. It offers a paid Pro plan for project management, branding, and PDF export. The service focuses on simplifying construction estimating and billing for small businesses.
+created: '2026-11-06'
+description: DrawScheduleWorks provides free construction tools including a concrete calculator, cost estimator, and schedule‑of‑values draw. Built for small contractors, it offers three free tools and a paid plan for project management, branding paperwork, and export features. The platform aims to simplify construction estimating and scheduling for independent builders.
+image: https://drawscheduleworks.com/og.png
 layout: provider
-modified: '2026-11-05'
+mcp_servers:
+- description: Remote MCP server at drawscheduleworks.com requiring an API key.
+  name: DrawScheduleWorks MCP Server
+  slug: drawscheduleworks-com-mcp-yml
+modified: '2026-11-09'
 name: DrawScheduleWorks
 nav: Providers
 network: true
-overview: DrawScheduleWorks is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Construction, Tools, Estimating, Small Business, and FreeSoftware.
+overview: 'DrawScheduleWorks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Dataset API and MCP API. Tagged areas include Construction, Tools, Estimating, Scheduling, and Small Business.
+
+
+  The DrawScheduleWorks catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  DrawScheduleWorks'' developer surface includes support, pricing, authentication, and 21 more developer resources.'
+plans:
+- name: DrawScheduleWorks Plans Pricing
+  plan_count: 2
+  slug: drawscheduleworks-com-plans-pricing
 random_paper: 21
-score:
-  band: minimal
-  composite: 5.3
-  coverage:
-    artifact_dirs: 1
-    catalog_earned: 25.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 90.0
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 0.0
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 0.0
-    discoverability: 44.6
-    operational_transparency: 10.5
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+rules:
+- authorship: generated
+  effective_rule_count: 90
+  extends:
+  - spectral:oas
+  name: DrawScheduleWorks API Rules
+  rule_count: 49
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 5
+    warn: 1
+  slug: drawscheduleworks-com-rules
 security:
+- kind: authentication
+  name: DrawScheduleWorks Authentication
+  slug: drawscheduleworks-com-authentication
+  summary_line: http · 1 scheme
 - kind: domain-security
-  name: Drawscheduleworks Com Domain Security
+  name: DrawScheduleWorks Domain Security
   slug: drawscheduleworks-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Drawscheduleworks Com Vulnerability Disclosure
+  name: DrawScheduleWorks Vulnerability Disclosure
   slug: drawscheduleworks-com-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: dataset
+  slug: drawscheduleworks-com-dataset
 slug: drawscheduleworks-com
 tags:
 - Construction
 - Tools
 - Estimating
+- Scheduling
 - Small Business
-- FreeSoftware
 website: https://drawscheduleworks.com/
 ---

@@ -26,28 +26,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.6
-  scored_at: '2026-11-06'
+  score: 49.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Socially Run Agentic Access
+  name: socially-run Agentic Access
   operation_count: 30
   slug: socially-run-agentic-access
   summary_line: 30 operations · 8 acting
@@ -55,6 +59,7 @@ api_count: 1
 apis:
 - baseURL: https://api.socially.run/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The open-source datasets behind username search and what their licenses ask of you.
   name: socially-run Attributions API
   slug: socially-run-attributions-api
@@ -123,7 +128,7 @@ apis:
   description: 'One signed-event endpoint per account: set it, test-fire it, rotate its secret, read its delivery log.'
   name: socially-run Webhooks API
   slug: socially-run-webhooks-api
-artifact_total: 23
+artifact_total: 24
 common:
 - group: agent
   href: https://artifacts.apis.io/socially-run/agentic-access/socially-run-agentic-access.yml
@@ -247,8 +252,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://socially.run/en/privacy
+- group: commercial
+  href: https://artifacts.apis.io/socially-run/terms/socially-run-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/socially-run-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/socially-run/privacy/socially-run-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/socially-run-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/socially-run/eligibility/socially-run-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/socially-run-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/socially-run/data-license/socially-run-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/socially-run-data-license.yml
 created: '2026-10-31'
 description: Entregue ao seu agente de IA ou ao seu backend os dados públicos de Instagram, TikTok, YouTube, LinkedIn, X, Facebook, GitHub e qualquer página da web em JSON. Uma chave para MCP, SDK, REST e console.
+finops:
+- has_sources: true
+  method: derived
+  name: socially-run Finops
+  primary_unit: ''
+  service_category: ''
+  slug: socially-run-finops
+  template: true
 image: https://socially.run/og/home.png
 jsonld:
 - class_count: 1
@@ -260,21 +293,21 @@ modified: '2026-10-31'
 name: socially-run
 nav: Providers
 network: true
-overview: 'socially-run publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attributions API, Dossiers API, Emails API, and 11 more. Tagged areas include Social Media, Data API, JSON, MCP, and AI Agents.
+overview: 'socially-run publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Attributions API, Dossiers API, Emails API, and 11 more. Tagged areas include Social Media, Data API, JSON, MCP, and AI Agents.
 
 
   The socially-run catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  socially-run''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 21 more developer resources.'
+  socially-run''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 25 more developer resources.'
 plans:
-- name: Socially Run Plans Pricing
+- name: socially-run Plans Pricing
   plan_count: 4
   slug: socially-run-plans-pricing
 random_paper: 2
 rate_limits:
 - limit_count: 4
-  name: Socially Run Rate Limits
+  name: socially-run Rate Limits
   slug: socially-run-rate-limits
 rules:
 - authorship: generated
@@ -290,29 +323,52 @@ rules:
     warn: 2
   slug: socially-run-rules
 scopes:
-- name: Socially Run Scopes
+- name: socially-run Scopes
   scope_count: 0
   slug: socially-run-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 47.1
+  band: strong
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.17
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 71.8
     catalog_earned_first_party: 24.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 52.2
-    developer_ergonomics: 44.5
-    discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 54.6
+    contract_quality: 58.9
+    developer_ergonomics: 63.6
+    discoverability: 73.2
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -328,22 +384,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/socially-run/socially-run-2026-11-03T143428.png
 security:
 - kind: authentication
-  name: Socially Run Authentication
+  name: socially-run Authentication
   slug: socially-run-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Socially Run Domain Security
+  name: socially-run Domain Security
   slug: socially-run-domain-security
   summary_line: TLSv1.3
 skill_count: 1

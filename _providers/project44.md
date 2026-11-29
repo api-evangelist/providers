@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
-  name: Project44 Agentic Access
+  name: project44 Agentic Access
   operation_count: 9
   slug: project44-agentic-access
   summary_line: 9 operations · 4 acting · 1 human-in-the-loop
@@ -158,12 +162,17 @@ common:
   title: ''
   type: Blog
   url: https://www.project44.com/feed/
+- group: other
+  href: https://artifacts.apis.io/project44/compliance/project44-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/project44-compliance.yml
 created: '2026-05-08'
 description: project44 is the supply chain visibility platform that connects, automates, and provides predictive analytics across multimodal shipments worldwide.
 finops:
 - has_sources: true
   method: generated
-  name: Project44 Finops
+  name: project44 Finops
   primary_unit: ''
   service_category: Logistics
   slug: project44-finops
@@ -213,7 +222,7 @@ json_schemas:
   property_count: 3
   slug: project44-webhooksubscriptioncreate
 json_structures:
-- name: Project44 Structure
+- name: project44 Structure
   property_count: 0
   slug: project44-structure
 jsonld:
@@ -226,21 +235,21 @@ modified: '2026-05-19'
 name: project44
 nav: Providers
 network: true
-overview: 'project44 publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Shipments API, Status API, Tracking API, and 1 more. Tagged areas include Logistics, Supply Chain Visibility, Tracking, Freight, and Multi-Modal.
+overview: 'project44 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Shipments API, Status API, Tracking API, and 1 more. Tagged areas include Logistics, Supply Chain Visibility, Tracking, Freight, and Multi-Modal.
 
 
   The project44 catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  project44''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
+  project44''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
 plans:
-- name: Project44 Plans Pricing
+- name: project44 Plans Pricing
   plan_count: 1
   slug: project44-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Project44 Rate Limits
+  name: project44 Rate Limits
   slug: project44-rate-limits
 rules:
 - authorship: generated
@@ -267,15 +276,32 @@ rules:
     warn: 4
   slug: project44-jsonschema-spectral-rules
 scopes:
-- name: Project44 Scopes
+- name: project44 Scopes
   scope_count: 3
   slug: project44-scopes
   summary_line: 3 scopes · clientCredentials
 score:
   band: thin
-  composite: 30.0
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 17.9
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.79
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 48.5
     catalog_earned_first_party: 0.0
     catalog_gap: 66.5
@@ -283,13 +309,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 61.0
+    contract_quality: 62.8
     developer_ergonomics: 11.9
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 30.0
+    discoverability: 64.3
+    operational_transparency: 9.5
+  previous_composite: 30.8
   provenance:
     agentic_access: derived
     contracts:
@@ -302,9 +328,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -312,15 +338,15 @@ score:
 screenshot: https://apis.io/screenshots/project44/project44-2026-06-20T192205.png
 security:
 - kind: authentication
-  name: Project44 Authentication
+  name: project44 Authentication
   slug: project44-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Project44 Domain Security
+  name: project44 Domain Security
   slug: project44-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Project44 Trust Center
+  name: project44 Trust Center
   slug: project44-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR
 slug: project44

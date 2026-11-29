@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.7
-  scored_at: '2026-11-06'
+  score: 9.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read-only remote MCP server (Streamable HTTP, no login) that lets an AI assistant search the live catalogue of diamond painting kits (search_products), get canvas size and price advice for a custom ki
@@ -103,14 +107,19 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@Diamondpaintingwinkel
+- group: other
+  href: https://artifacts.apis.io/diamondpaintingwinkel-nl/privacy/diamondpaintingwinkel-nl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/diamondpaintingwinkel-nl-privacy-policy.yml
 created: '2026-11-05'
 description: 'DiamondPaintingWinkel.nl is a Dutch online shop (founded 2021, serving the Netherlands and Belgium) selling diamond painting kits: complete sets, custom kits made from your own photo, XXL formats and accessories, each package including canvas, drills, pen and wax. The WordPress/WooCommerce site also publishes guides, calculators and size-picker tools, and an AI assistant page. It was surfaced via the MCP registry harvest; no developer API documentation was found on its site.'
 examples:
 - key_count: 3
-  name: Diamondpaintingwinkel Nl Mcp Initialize
+  name: DiamondPaintingWinkel.nl Mcp Initialize
   slug: diamondpaintingwinkel-nl-mcp-initialize
 - key_count: 3
-  name: Diamondpaintingwinkel Nl Mcp Tools List
+  name: DiamondPaintingWinkel.nl Mcp Tools List
   slug: diamondpaintingwinkel-nl-mcp-tools-list
 image: https://diamondpaintingwinkel.nl/wp-content/uploads/2026/03/dp-logo.svg
 json_schemas:
@@ -135,33 +144,60 @@ network: true
 overview: 'DiamondPaintingWinkel.nl is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Diamond Painting, E-Commerce, Arts and Crafts, and Netherlands.
 
 
-  DiamondPaintingWinkel.nl''s developer surface includes authentication, engineering blog, support, FAQ, YouTube channel, and 8 more developer resources.'
+  DiamondPaintingWinkel.nl''s developer surface includes authentication, engineering blog, support, FAQ, YouTube channel, and 9 more developer resources.'
 plans:
-- name: Diamondpaintingwinkel Nl Plans Pricing
+- name: DiamondPaintingWinkel.nl Plans Pricing
   plan_count: 0
   slug: diamondpaintingwinkel-nl-plans-pricing
 random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Diamondpaintingwinkel Nl Rate Limits
+  name: DiamondPaintingWinkel.nl Rate Limits
   slug: diamondpaintingwinkel-nl-rate-limits
 score:
   band: emerging
-  composite: 19.7
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 21.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.46
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 46.0
     catalog_earned_first_party: 0.0
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
-    contract_quality: 18.5
+    contract_quality: 22.1
     developer_ergonomics: 28.6
-    discoverability: 65.0
-    operational_transparency: 5.3
+    discoverability: 68.3
+    operational_transparency: 4.8
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - netherlands
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - benelux
+    - europe
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 20.5
   provenance:
     mcp: first-party
   regulatory:
@@ -169,20 +205,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Diamondpaintingwinkel Nl Authentication
+  name: DiamondPaintingWinkel.nl Authentication
   slug: diamondpaintingwinkel-nl-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Diamondpaintingwinkel Nl Domain Security
+  name: DiamondPaintingWinkel.nl Domain Security
   slug: diamondpaintingwinkel-nl-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: diamondpaintingwinkel-nl

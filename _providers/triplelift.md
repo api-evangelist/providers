@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Real-time bidding API implementing OpenRTB 2.x and Native Ads 1.2 specifications for demand partners to participate in native, banner, and video ad auctions. Supports bid request and response objects,
@@ -200,12 +204,17 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/triplelift/compliance/triplelift-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/triplelift-compliance.yml
 created: '2026-06-13'
 description: TripleLift is a programmatic advertising exchange and supply-side platform built around native inventory, with a public developer surface in two parts. The TripleLift Exchange (TLX) is an IAB OpenRTB 2.x server-to-server auction endpoint for native, banner, video and connected TV, geo-load balanced across four AWS regions, with user-sync endpoints carrying GDPR TCF, us_privacy and GPP consent signals and SKAdNetwork support for iOS attribution. The TripleLift Reporting API is a GraphQL API for publishers and supply partners covering standard and CTV network reporting, with synchronous cursor-paginated queries and asynchronous CSV export by pre-signed download or email. TripleLift also publishes sellers.json, a component-level status page, a dated Reporting API changelog, and Prebid.js and Prebid Server bid adapters.
 finops:
 - has_sources: true
   method: derived
-  name: Triplelift Finops
+  name: TripleLift Finops
   primary_unit: ''
   service_category: ''
   slug: triplelift-finops
@@ -231,40 +240,51 @@ overview: 'TripleLift is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The TripleLift catalog on APIs.io includes 1 JSON-LD context.
 
 
-  TripleLift''s developer surface includes documentation, engineering blog, pricing, API reference, support, authentication, changelog, and 25 more developer resources.'
+  TripleLift''s developer surface includes documentation, engineering blog, pricing, API reference, support, authentication, changelog, and 26 more developer resources.'
 plans:
-- name: Triplelift Plans Pricing
+- name: TripleLift Plans Pricing
   plan_count: 0
   slug: triplelift-plans-pricing
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 2
-  name: Triplelift Rate Limits
+  name: TripleLift Rate Limits
   slug: triplelift-rate-limits
 scopes:
-- name: Triplelift Scopes
+- name: TripleLift Scopes
   scope_count: 51
   slug: triplelift-scopes
   summary_line: 51 scopes
 score:
   band: thin
-  composite: 35.6
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 31.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.38
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 53.0
     catalog_earned_first_party: 8.0
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.8
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 28.0
     discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 39.4
+    operational_transparency: 52.4
+  previous_composite: 33.4
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -274,9 +294,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -285,19 +305,19 @@ score:
 screenshot: https://apis.io/screenshots/triplelift/triplelift-2026-06-20T195728.png
 security:
 - kind: authentication
-  name: Triplelift Authentication
+  name: TripleLift Authentication
   slug: triplelift-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Triplelift Domain Security
+  name: TripleLift Domain Security
   slug: triplelift-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Triplelift Vulnerability Disclosure
+  name: TripleLift Vulnerability Disclosure
   slug: triplelift-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Triplelift Trust Center
+  name: TripleLift Trust Center
   slug: triplelift-trust-center
   summary_line: trust center published
 skill_count: 3

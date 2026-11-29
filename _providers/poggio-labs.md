@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.6
-  scored_at: '2026-11-06'
+  score: 57.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 2
@@ -267,6 +271,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/poggio-labs-goalkeeper-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/poggio-labs/terms/poggio-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/poggio-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/poggio-labs/privacy/poggio-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/poggio-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/poggio-labs/eligibility/poggio-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/poggio-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/poggio-labs/ai-preferences/poggio-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/poggio-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/poggio-labs/data-license/poggio-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/poggio-labs-data-license.yml
 created: '2026-07-17'
 description: Poggio (Poggio Labs) is an AI revenue intelligence platform for enterprise sales teams — a "Revenue Superagent" that unlocks Salesforce investment by combining deep-research AI agents with a unified context engine connecting CRM, call recordings (Gong), documents, and real-time web intelligence to arm sellers with always-current account knowledge, prioritization, relationship maps, and automated account plans. Poggio exposes its intelligence programmatically through a versioned REST API (v2) and a hosted Model Context Protocol (MCP) server, both secured with OAuth 2.0 (authorization code, client credentials, refresh token) and dynamic client registration, plus native Slack, Salesforce/Agentforce, Highspot, and Gong integrations. Poggio Labs also ships Goalkeeper, an Apache-2.0 self-hosted "durable goals" service for teams of people and AI agents, with its own OpenAPI 3.1 REST API and a stateless Streamable HTTP MCP server distributed as container images. Backed by Accel.
 finops:
@@ -287,13 +316,13 @@ modified: '2026-09-16'
 name: Poggio Labs
 nav: Providers
 network: true
-overview: 'Poggio Labs publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Tokens API, Authentication API, Goals API, and 5 more. Tagged areas include Company, Artificial Intelligence, Revenue Intelligence, Sales, and Account Intelligence.
+overview: 'Poggio Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including API Tokens API, Authentication API, Goals API, and 5 more. Tagged areas include Company, Artificial Intelligence, Revenue Intelligence, Sales, and Account Intelligence.
 
 
   The Poggio Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Poggio Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 33 more developer resources.'
+  Poggio Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 38 more developer resources.'
 plans:
 - name: Poggio Labs Plans Pricing
   plan_count: 3
@@ -301,7 +330,7 @@ plans:
 - name: Poggio Labs Price Estimates
   plan_count: 0
   slug: poggio-labs-price-estimates
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Poggio Labs Rate Limits
@@ -327,8 +356,25 @@ scopes:
 score:
   band: strong
   composite: 58.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.79
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -336,12 +382,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 44.1
+    contract_quality: 50.0
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   previous_composite: 58.8
   provenance:
     agentic_access: derived
@@ -358,9 +404,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

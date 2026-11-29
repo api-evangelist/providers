@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 44.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -118,6 +122,11 @@ collections:
   name: Groww Trading Authentication Portfolio API
   slug: open-groww-portfolio-api
 common:
+- group: other
+  href: https://artifacts.apis.io/groww/capabilities/groww-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/groww-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/groww/plans/groww-plans.yml
   title: ''
@@ -271,6 +280,21 @@ common:
   title: ''
   type: Website
   url: https://groww.in/
+- group: commercial
+  href: https://artifacts.apis.io/groww/terms/groww-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/groww-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/groww/eligibility/groww-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/groww-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/groww/data-license/groww-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/groww-data-license.yml
 created: '2026-07-17'
 description: Groww is an Indian fintech company offering investing and trading in stocks, futures & options, mutual funds, ETFs, IPOs and more through its consumer app and web platform. Backed by Iconiq Capital, Ribbit Capital and Y Combinator, Groww also operates the Groww Trading API — an official programmatic interface for algorithmic trading that covers order management (place/modify/cancel), portfolio holdings and positions, margin calculation, live market data (LTP, full quote, OHLC, option chain and greeks) and historical candle data across the CASH (equity) and FNO (derivatives) segments on Indian exchanges. Requests hit https://api.groww.in, are versioned with the X-API-VERSION header, and are authenticated with a daily Bearer access token generated via an API key + secret checksum, a TOTP flow, or an OAuth2 authorization-code flow.
 finops:
@@ -287,18 +311,18 @@ modified: '2026-07-19'
 name: Groww
 nav: Providers
 network: true
-overview: 'Groww publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Historical Data API, Live Data API, and 3 more. Tagged areas include Company, Fintech, Trading, Investing, and Stock Broking.
+overview: 'Groww publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Authentication API, Historical Data API, Live Data API, and 3 more. Tagged areas include Company, Fintech, Trading, Investing, and Stock Broking.
 
 
   The Groww catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Groww''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 26 more developer resources.'
+  Groww''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 30 more developer resources.'
 plans:
 - name: Groww Plans
   plan_count: 1
   slug: groww-plans
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 7
   name: Groww Rate Limits
@@ -323,9 +347,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 55.2
+  composite: 54.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 20.6
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.58
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
@@ -333,12 +374,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 48.1
+    contract_quality: 54.3
     developer_ergonomics: 67.3
     discoverability: 73.2
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -346,7 +387,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 55.2
+  previous_composite: 54.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -362,9 +403,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

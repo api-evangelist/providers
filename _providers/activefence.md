@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
-  human_in_the_loop: 1
-  name: Activefence Agentic Access
+  human_in_the_loop: 0
+  name: ActiveFence Agentic Access
   operation_count: 18
   slug: activefence-agentic-access
-  summary_line: 18 operations · 16 acting · 1 human-in-the-loop
+  summary_line: 18 operations · 16 acting
 api_count: 2
 apis:
 - baseURL: https://api.alice.io
@@ -257,6 +261,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/activefence-alice-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/activefence/terms/activefence-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/activefence-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/activefence/privacy/activefence-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/activefence-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/activefence/eligibility/activefence-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/activefence-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/activefence/ai-preferences/activefence-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/activefence-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/activefence/data-license/activefence-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/activefence-data-license.yml
 created: '2026-08-06'
 description: 'ActiveFence — now operating as Alice — is an AI security, safety and trust & safety company headquartered in New York and Tel Aviv. It sells two product families through one REST API at api.alice.io: ActiveFamily (ActiveScore automated detection plus the ActiveOS moderation workbench) for user-generated-content trust and safety across text, image, video and audio in 120+ languages and 20+ abuse areas; and WonderSuite for generative-AI protection — WonderBuild (pre-deployment red teaming and adversarial assessment of models, apps and agents), WonderFence (real-time runtime guardrails that evaluate prompts and responses for prompt injection, jailbreaks, PII leakage and policy violations) and WonderCheck (ongoing post-launch evaluation and drift detection). The API offers synchronous endpoints for low-latency moderation and asynchronous endpoints that acknowledge receipt and post results back to a customer-configured callback URL, plus configurable action webhooks fired from the
   ActiveOS moderation view or an automated workflow. Authentication is a single af-api-key header issued from the platform console; the default rate limit is 50 requests per second. First-party SDKs ship for Python (wonderfence-sdk) and TypeScript (@alice-io/wonderfence-ts-sdk), with a Parlant integration and the open-source Caterpillar agent-skill security scanner. Alice is SOC 2 and ISO 27001 certified.'
@@ -266,14 +295,14 @@ modified: '2026-10-06'
 name: ActiveFence
 nav: Providers
 network: true
-overview: 'ActiveFence publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including api keys API, Collection API, Content API, and 4 more. Tagged areas include AI Safety, AI Security, Trust and Safety, Content Moderation, and Guardrails.
+overview: 'ActiveFence publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including api keys API, Collection API, Content API, and 4 more. Tagged areas include AI Safety, AI Security, Trust and Safety, Content Moderation, and Guardrails.
 
 
   The ActiveFence catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ActiveFence''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, authentication, and 25 more developer resources.'
-random_paper: 21
+  ActiveFence''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, authentication, and 30 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 116
@@ -288,10 +317,27 @@ rules:
     warn: 4
   slug: activefence-rules
 score:
-  band: developing
-  composite: 53.4
+  band: strong
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 51.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.59
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -299,12 +345,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 60.3
+    contract_quality: 61.3
     developer_ergonomics: 69.6
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -312,7 +358,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 53.4
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -328,9 +374,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -338,11 +384,11 @@ score:
 screenshot: https://apis.io/screenshots/activefence/activefence-2026-08-07T160856.png
 security:
 - kind: authentication
-  name: Activefence Authentication
+  name: ActiveFence Authentication
   slug: activefence-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Activefence Domain Security
+  name: ActiveFence Domain Security
   slug: activefence-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

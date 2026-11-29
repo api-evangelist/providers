@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -70,6 +74,16 @@ common:
   title: ''
   type: Conformance
   url: conformance/auxilius-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/auxilius/privacy/auxilius-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/auxilius-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/auxilius/compliance/auxilius-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/auxilius-compliance.yml
 created: '2026-07-17'
 description: Auxilius is R&D finance automation software for biopharmaceutical companies, purpose-built to manage clinical trial finances. The platform automates clinical expense accruals and financial close with built-in audit controls, tracks investigator grant spend by mapping patient-visit data to site contracts, and models and re-forecasts study spend as trial conditions change. It integrates with clinical (Medrio, Veeva), financial (Oracle NetSuite, Workday, SAP, QuickBooks), procurement (Coupa, Bill.com), and planning (Planful, Anaplan) systems, delivering variance analysis, automated reconciliation, and audit-ready role-based approval workflows. Auxilius is SOC 1 Type 2 and SOC 2 Type 2 compliant and is used by 100+ biopharma companies. It is backed by Bain Capital Ventures. No public developer API is currently published.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/auxilius.png
@@ -81,13 +95,24 @@ network: true
 overview: 'Auxilius is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Biopharma, Clinical Trials, and Finance.
 
 
-  Auxilius'' developer surface includes engineering blog, support, and 5 more developer resources.'
-random_paper: 20
+  Auxilius'' developer surface includes engineering blog, support, and 7 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 12.6
+  composite: 13.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 12.1
+      score: 10.9
+      weight: 0.15
+    base: 13.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.64
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -95,13 +120,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 12.6
+  previous_composite: 13.6
   provenance:
     conformance: first-party
   regulatory:
@@ -113,9 +138,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

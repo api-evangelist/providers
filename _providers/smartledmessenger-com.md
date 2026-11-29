@@ -1,0 +1,211 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 31.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- baseURL: https://www.smartledmessenger.com
+  baseurl_source: declared
+  description: 'Smart Led Messenger API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-25); not the provider''s own document.'
+  name: Smart Led Messenger API
+  slug: smartledmessenger-com-api
+artifact_total: 3
+common:
+- group: design
+  href: https://artifacts.apis.io/smartledmessenger-com/rules/smartledmessenger-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/smartledmessenger-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/smartledmessenger-com/vocabulary/smartledmessenger-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/smartledmessenger-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/smartledmessenger-com/conformance/smartledmessenger-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/smartledmessenger-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/smartledmessenger-com/well-known/smartledmessenger-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/smartledmessenger-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/smartledmessenger-com/hosts/smartledmessenger-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/smartledmessenger-com-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/smartledmessenger-com/security/smartledmessenger-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/smartledmessenger-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://smartledmessenger.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://smartledmessenger.com/developpeurs.html
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://smartledmessenger.com/push.ashx?key=VOTRE_CLE&message=example
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://smartledmessenger.com/confidentialite.html
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/SmartLedMessenger
+- group: operate
+  title: ''
+  type: Support
+  url: https://smartledmessenger.com/faq.html
+coverage:
+  checked: '2026-11-25'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts were found on the API host or documentation pages.
+  evidence:
+  - status: 404
+    url: https://smartledmessenger.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-24'
+description: Smart Led Messenger provides a Wi‑Fi connected LED display that shows time, weather, news, saint of the day, custom messages and other data streams. Users can control the device via a smartphone app, integrate it with Home Assistant or other home‑automation platforms, and access a simple local API for pushing messages. The product is designed and assembled in France and targets both personal and small‑business use cases.
+image: https://www.smartledmessenger.com/img/portfolio/fullsize/1.jpg
+layout: provider
+modified: '2026-11-24'
+name: Smart Led Messenger
+nav: Providers
+network: true
+overview: 'Smart Led Messenger is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, IoT, LED, Home Automation, and French.
+
+
+  The Smart Led Messenger catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Smart Led Messenger''s developer surface includes documentation, API reference, support, and 9 more developer resources.'
+random_paper: 9
+rules:
+- authorship: generated
+  effective_rule_count: 64
+  extends:
+  - spectral:oas
+  name: Smart Led Messenger API Rules
+  rule_count: 23
+  severity_counts:
+    error: 21
+    hint: 0
+    info: 1
+    warn: 1
+  slug: smartledmessenger-com-rules
+score:
+  band: emerging
+  composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 18.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.84
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 42.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 72.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 8.5
+    contract_governance: 22.0
+    contract_quality: 12.2
+    developer_ergonomics: 21.4
+    discoverability: 66.1
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Smart Led Messenger Domain Security
+  slug: smartledmessenger-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: smartledmessenger-com
+tags:
+- Company
+- IoT
+- LED
+- Home Automation
+- French
+website: https://smartledmessenger.com/
+---

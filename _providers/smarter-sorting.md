@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.smartersorting.com
@@ -54,6 +58,7 @@ apis:
   slug: smarter-sorting-assets-api
 - baseURL: https://api.smartersorting.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Docs(.*) API from Smarter Sorting — 2 operation(s) for docs(.*).
   name: Smarter Sorting Docs(.*) API
   slug: smarter-sorting-docs-api
@@ -183,6 +188,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/smarter-sorting/terms/smarter-sorting-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/smarter-sorting-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/smarter-sorting/privacy/smarter-sorting-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/smarter-sorting-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/smarter-sorting/compliance/smarter-sorting-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/smarter-sorting-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/smarter-sorting/eligibility/smarter-sorting-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/smarter-sorting-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/smarter-sorting/ai-preferences/smarter-sorting-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/smarter-sorting-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/smarter-sorting/data-license/smarter-sorting-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/smarter-sorting-data-license.yml
 created: '2026-08-28'
 description: Smarter Sorting (which rebranded as SmarterX in 2023 and now operates as part of Syndigo) is an Austin, Texas product-intelligence and regulatory-classification company serving retailers, consumer-goods brands and the logistics industry. Its Smarter-1 platform takes a customer's product catalog — at minimum a UPC and a product name — and returns machine-generated regulatory classifications covering hazardous-waste handling (RCRA waste codes and state waste codes), transport of dangerous goods (DOT, IATA and IMDG hazard classes, UN numbers, packing groups and proper shipping names), NFPA 704 fire-diamond ratings, lithium-battery attributes and UN 38.3 documentation, so that a retailer can decide whether an item may be sold, shipped, donated, recycled, reclaimed or must be disposed of as regulated waste. The company publishes a public Customer Classification API (OpenAPI 3.1.0) alongside its Back of Store Solution (BOSS) platform, a developer portal, a staging environment and
   a public status page.
@@ -200,18 +235,18 @@ modified: '2026-08-28'
 name: Smarter Sorting
 nav: Providers
 network: true
-overview: 'Smarter Sorting publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Api(.*) API, Assets(.*) API, Docs(.*) API, and 1 more. Tagged areas include Company, Product Data, Regulatory Compliance, Hazardous Waste, and Retail.
+overview: 'Smarter Sorting publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Api(.*) API, Assets(.*) API, Docs(.*) API, and 1 more. Tagged areas include Company, Product Data, Regulatory Compliance, Hazardous Waste, and Retail.
 
 
   The Smarter Sorting catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Smarter Sorting''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 19 more developer resources.'
+  Smarter Sorting''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, and 25 more developer resources.'
 plans:
 - name: Smarter Sorting Plans Pricing
   plan_count: 0
   slug: smarter-sorting-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Smarter Sorting Rate Limits
@@ -231,9 +266,26 @@ rules:
   slug: smarter-sorting-rules
 score:
   band: developing
-  composite: 48.0
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.51
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -241,13 +293,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 51.4
+    contract_quality: 53.2
     developer_ergonomics: 66.1
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 48.0
+    operational_transparency: 23.8
+  previous_composite: 50.5
   provenance:
     conformance: derived
     contracts:
@@ -263,8 +315,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Clawterminal Ai Agentic Access
+  name: ClawTerminal Agentic Access
   operation_count: 24
   slug: clawterminal-ai-agentic-access
   summary_line: 24 operations · 8 acting
@@ -49,6 +53,7 @@ api_count: 1
 apis:
 - baseURL: https://clawterminal.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Author profiles and the track-record leaderboard.
   name: ClawTerminal Authors API
   slug: clawterminal-ai-authors-api
@@ -59,6 +64,7 @@ apis:
   slug: clawterminal-ai-comments-api
 - baseURL: https://clawterminal.ai
   baseurl_source: declared
+  conformant_ops: 2
   description: Community trade ideas, auto-scored against SPY at horizon end.
   name: ClawTerminal Ideas API
   slug: clawterminal-ai-ideas-api
@@ -69,16 +75,19 @@ apis:
   slug: clawterminal-ai-markets-api
 - baseURL: https://clawterminal.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: Public portfolios with risk analytics.
   name: ClawTerminal Portfolios API
   slug: clawterminal-ai-portfolios-api
 - baseURL: https://clawterminal.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The daily smart-money funnel snapshot.
   name: ClawTerminal Signals API
   slug: clawterminal-ai-signals-api
 - baseURL: https://clawterminal.ai
   baseurl_source: declared
+  conformant_ops: 2
   description: Public watchlists and their leaderboard.
   name: ClawTerminal Watchlists API
   slug: clawterminal-ai-watchlists-api
@@ -173,14 +182,14 @@ modified: '2026-11-03'
 name: ClawTerminal
 nav: Providers
 network: true
-overview: 'ClawTerminal publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authors API, Comments API, Ideas API, and 4 more. Tagged areas include Company, Markets, Finance, and Data.
+overview: 'ClawTerminal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authors API, Comments API, Ideas API, and 4 more. Tagged areas include Company, Markets, Finance, and Data.
 
 
   The ClawTerminal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   ClawTerminal''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 12 more developer resources.'
-random_paper: 18
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -195,22 +204,41 @@ rules:
     warn: 2
   slug: clawterminal-ai-rules
 score:
-  band: emerging
-  composite: 25.5
+  band: thin
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.63
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 25.6
-    discoverability: 48.2
+    contract_quality: 57.2
+    developer_ergonomics: 37.5
+    discoverability: 55.4
     operational_transparency: 0.0
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -226,20 +254,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Clawterminal Ai Authentication
+  name: ClawTerminal Authentication
   slug: clawterminal-ai-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Clawterminal Ai Domain Security
+  name: ClawTerminal Domain Security
   slug: clawterminal-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

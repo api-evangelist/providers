@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Nuget Agentic Access
+  name: NuGet Agentic Access
   operation_count: 16
   slug: nuget-agentic-access
   summary_line: 16 operations · 3 acting
@@ -64,6 +68,7 @@ apis:
   slug: nuget-registration-api
 - baseURL: https://api.nuget.org/v3
   baseurl_source: spec
+  conformant_ops: 1
   description: The service index is the entry point for the NuGet V3 API. It is a JSON document that lists all available resources and their capabilities.
   name: NuGet Service Index API
   slug: nuget-service-index-api
@@ -320,12 +325,37 @@ common:
   title: ''
   type: MCPServer
   url: https://devblogs.microsoft.com/dotnet/nuget-mcp-server-preview/
+- group: commercial
+  href: https://artifacts.apis.io/nuget/terms/nuget-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nuget-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/nuget/deprecation/nuget-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/nuget-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nuget/eligibility/nuget-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nuget-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nuget/ai-preferences/nuget-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nuget-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nuget/data-license/nuget-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nuget-data-license.yml
 created: '2025-03-05'
 description: NuGet is the package manager for .NET, providing a centralized repository for developers to discover, share, and consume reusable code libraries. The NuGet developer platform exposes a set of HTTP APIs that enable programmatic access to package search, metadata retrieval, content download, catalog browsing, and package publishing against the nuget.org feed.
 finops:
 - has_sources: true
   method: generated
-  name: Nuget Finops
+  name: NuGet Finops
   primary_unit: request
   service_category: Developer Tools / Package Registry
   slug: nuget-finops
@@ -435,7 +465,7 @@ json_schemas:
   property_count: 2
   slug: nuget-vulnerability
 json_structures:
-- name: Nuget Structure
+- name: NuGet Structure
   property_count: 0
   slug: nuget-structure
 jsonld:
@@ -452,21 +482,21 @@ modified: '2026-05-19'
 name: NuGet
 nav: Providers
 network: true
-overview: 'NuGet publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Package Publish API, Registration API, Service Index API, and 4 more. Tagged areas include Package Management, .NET, Packages, Dependencies, and Software Distribution.
+overview: 'NuGet publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Package Publish API, Registration API, Service Index API, and 4 more. Tagged areas include Package Management, .NET, Packages, Dependencies, and Software Distribution.
 
 
   The NuGet catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  NuGet''s developer surface includes CLI, getting-started guide, support, authentication, developer portal, documentation, engineering blog, and 37 more developer resources.'
+  NuGet''s developer surface includes CLI, getting-started guide, support, authentication, developer portal, documentation, engineering blog, and 42 more developer resources.'
 plans:
-- name: Nuget Plans Pricing
+- name: NuGet Plans Pricing
   plan_count: 1
   slug: nuget-plans-pricing
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 7
-  name: Nuget Rate Limits
+  name: NuGet Rate Limits
   slug: nuget-rate-limits
 rules:
 - authorship: generated
@@ -494,26 +524,48 @@ rules:
   slug: nuget-rules
 score:
   band: strong
-  composite: 61.5
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: base
+      contribution: 4.13
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.38
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 43
     catalog_earned: 68.8
     catalog_earned_first_party: 12.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.6
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 54.0
+    contract_quality: 61.2
     developer_ergonomics: 73.2
-    discoverability: 63.3
-    operational_transparency: 68.4
+    discoverability: 73.3
+    operational_transparency: 69.0
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 51.9
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -530,24 +582,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/nuget/nuget-2026-06-20T190513.png
 security:
 - kind: authentication
-  name: Nuget Authentication
+  name: NuGet Authentication
   slug: nuget-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Nuget Domain Security
+  name: NuGet Domain Security
   slug: nuget-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Nuget Vulnerability Disclosure
+  name: NuGet Vulnerability Disclosure
   slug: nuget-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

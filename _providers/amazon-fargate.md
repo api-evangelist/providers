@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -21,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 1
@@ -106,7 +111,7 @@ arazzos:
 - description: Scale a service to zero, wait for it to drain, then delete it.
   name: Amazon Fargate Tear Down a Service
   slug: amazon-fargate-teardown-service-workflow
-artifact_total: 96
+artifact_total: 105
 collections:
 - collection_type: postman
   name: Amazon Fargate API
@@ -133,6 +138,111 @@ collections:
   name: Amazon Fargate API
   slug: open-amazon-fargate
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-fargate/rules/amazon-fargate-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-fargate-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fargate/rules/amazon-fargate-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-fargate-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fargate/rules/amazon-fargate-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-fargate-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fargate/vocabulary/amazon-fargate-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-fargate-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fargate/data-model/amazon-fargate-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-fargate-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-fargate/cli/amazon-fargate-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-fargate-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fargate/errors/amazon-fargate-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-fargate-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fargate/conformance/amazon-fargate-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-fargate-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-fargate/llms/amazon-fargate-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-fargate-llms.txt
+- group: build
+  href: https://artifacts.apis.io/amazon-fargate/mcp/amazon-fargate-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/amazon-fargate-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-fargate/mcp/amazon-fargate-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-fargate-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-fargate/well-known/amazon-fargate-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-fargate-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-fargate/well-known/amazon-fargate-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-fargate-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-fargate/hosts/amazon-fargate-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-fargate-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-fargate/vendors/amazon-fargate-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-fargate-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-fargate/packages/amazon-fargate-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-fargate-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-fargate/packages/amazon-fargate-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-fargate-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://aws.amazon.com/trust-center/?nc2=h_dsc_aa_trc
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-fargate/plans/amazon-fargate-plans-pricing.yml
   title: ''
@@ -284,6 +394,26 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-fargate-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-fargate/terms/amazon-fargate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-fargate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-fargate/privacy/amazon-fargate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-fargate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-fargate/eligibility/amazon-fargate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-fargate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-fargate/ai-preferences/amazon-fargate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-fargate-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon Fargate is a serverless compute engine for containers that works with both Amazon ECS and Amazon EKS. Fargate removes the need to provision and manage servers, letting you specify and pay for resources per application, and improves security through application isolation by design.
 examples:
@@ -387,6 +517,18 @@ json_schemas:
 - name: KeyValuePair
   property_count: 2
   slug: amazon-fargate-key-value-pair
+- name: ListAccountSettingsRequest
+  property_count: 6
+  slug: amazon-fargate-list-account-settings-request
+- name: ListAccountSettingsResponse
+  property_count: 2
+  slug: amazon-fargate-list-account-settings-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-fargate-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-fargate-list-tags-for-resource-response
 - name: LoadBalancer
   property_count: 4
   slug: amazon-fargate-load-balancer
@@ -399,9 +541,18 @@ json_schemas:
 - name: PortMapping
   property_count: 3
   slug: amazon-fargate-port-mapping
+- name: PutAccountSettingRequest
+  property_count: 3
+  slug: amazon-fargate-put-account-setting-request
+- name: PutAccountSettingResponse
+  property_count: 1
+  slug: amazon-fargate-put-account-setting-response
 - name: Service
   property_count: 13
   slug: amazon-fargate-service
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-fargate-tag-resource-request
 - name: Tag
   property_count: 2
   slug: amazon-fargate-tag
@@ -466,24 +617,28 @@ jsonld:
   property_count: 61
   slug: amazon-fargate-context
 layout: provider
-modified: '2026-09-16'
+mcp_servers:
+- description: Remote MCP server at ecs-mcp.{region}.api.aws; 7 tools listed.
+  name: Amazon ECS MCP Server
+  slug: amazon-ecs-mcp-server
+modified: '2026-11-11'
 name: Amazon Fargate
 nav: Providers
 network: true
 overview: 'Amazon Fargate is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Account Settings API, Clusters API, Services API, and 3 more. Tagged areas include Amazon Web Services, Compute, Containers, ECS, and EKS.
 
 
-  The Amazon Fargate catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Fargate catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Fargate''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 26 more developer resources.'
+  Amazon Fargate''s developer surface includes CLI, signup flow, getting-started guide, authentication, developer portal, documentation, support, and 52 more developer resources.'
 plans:
 - name: Amazon Fargate Plans Pricing
   plan_count: 5
   slug: amazon-fargate-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
-- limit_count: 5
+- limit_count: 40
   name: Amazon Fargate Rate Limits
   slug: amazon-fargate-rate-limits
 rules:
@@ -499,6 +654,18 @@ rules:
     warn: 3
   slug: amazon-fargate-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Amazon Fargate API Rules
+  rule_count: 64
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-fargate-rules
+- authorship: generated
   effective_rule_count: 74
   extends:
   - spectral:oas
@@ -512,38 +679,57 @@ rules:
   slug: amazon-fargate-spectral-rules
 score:
   band: strong
-  composite: 55.4
+  composite: 64.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.49
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 87.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 28.0
+    artifact_dirs: 40
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
-    contract_governance: 27.3
-    contract_quality: 31.8
-    developer_ergonomics: 65.5
-    discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 55.4
+    access_clarity: 87.2
+    contract_governance: 31.8
+    contract_quality: 36.1
+    developer_ergonomics: 79.8
+    discoverability: 85.0
+    operational_transparency: 57.1
+  previous_composite: 64.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 7
       marker_coverage: 100.0
       total: 7
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

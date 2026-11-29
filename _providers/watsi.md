@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/watsi-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/watsi/terms/watsi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/watsi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/watsi/privacy/watsi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/watsi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/watsi/eligibility/watsi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/watsi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/watsi/ai-preferences/watsi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/watsi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/watsi/data-license/watsi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/watsi-data-license.yml
 created: '2026-07-17'
 description: Watsi is a San Francisco-based 501(c)(3) nonprofit crowdfunding platform that lets donors directly fund surgeries and medical care for patients in low-income countries, working through vetted medical partners across Africa, Asia, and Latin America. Founded in 2011 and the first nonprofit funded by Y Combinator, Watsi has directed more than $20 million to patient healthcare. Watsi previously published a read-only JSON API at developers.watsi.org, but that developer portal and api.watsi.org no longer resolve, so no public API surface is currently available.
 image: https://avatars.githubusercontent.com/u/1034505?v=4
@@ -93,13 +122,24 @@ network: true
 overview: 'Watsi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Non-Profit, Healthcare, Crowdfunding, and Donations.
 
 
-  Watsi''s developer surface includes engineering blog, support, and 7 more developer resources.'
-random_paper: 0
+  Watsi''s developer surface includes engineering blog, support, and 12 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 11.7
+  composite: 13.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 13.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.09
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,12 +147,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -120,15 +160,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.7
+  previous_composite: 13.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

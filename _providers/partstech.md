@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.partstech.com
@@ -319,12 +323,37 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/partstech-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/partstech/terms/partstech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/partstech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/partstech/privacy/partstech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/partstech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/partstech/eligibility/partstech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/partstech-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/partstech/ai-preferences/partstech-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/partstech-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/partstech/data-license/partstech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/partstech-data-license.yml
 created: '2026-08-26'
 description: PartsTech is a web-based automotive parts and tire procurement platform for repair shops, tire shops and dealers, connecting more than 30,000 shops to 300+ aftermarket parts and tire suppliers across 30,000+ distribution locations through a single search, quote and ordering workflow. Founded by Greg Kirber and Erik St. Pierre and acquired by OEConnection (OEC) in 2025, PartsTech pairs its shop-facing web application with a partner-facing REST API — the PartsTech External API — used by 35+ shop management systems (SMS), point-of-sale and estimating vendors to embed parts search, VIN and license plate decoding, ACES/PCdb/VCdb taxonomy lookups, live wholesale pricing and availability, punchout carts, quoting, tire search, MOTOR and Mitchell 1 labor/maintenance content, order history and local inventory into their own software.
 finops:
 - has_sources: true
   method: derived
-  name: Partstech Finops
+  name: PartsTech Finops
   primary_unit: subscription
   service_category: ''
   slug: partstech-finops
@@ -335,24 +364,24 @@ modified: '2026-08-26'
 name: PartsTech
 nav: Providers
 network: true
-overview: 'PartsTech publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Auto Connect API, Brands API, and 30 more. Tagged areas include Company, Automotive, Auto Parts, Parts Procurement, and Tires.
+overview: 'PartsTech publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Auth API, Auto Connect API, Brands API, and 30 more. Tagged areas include Company, Automotive, Auto Parts, Parts Procurement, and Tires.
 
 
   The PartsTech catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  PartsTech''s developer surface includes documentation, API reference, support, getting-started guide, engineering blog, pricing, signup flow, and 16 more developer resources.'
+  PartsTech''s developer surface includes documentation, API reference, support, getting-started guide, engineering blog, pricing, signup flow, and 21 more developer resources.'
 plans:
-- name: Partstech Plans Pricing
+- name: PartsTech Plans Pricing
   plan_count: 3
   slug: partstech-plans-pricing
-- name: Partstech Price Estimates
+- name: PartsTech Price Estimates
   plan_count: 0
   slug: partstech-price-estimates
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 4
-  name: Partstech Rate Limits
+  name: PartsTech Rate Limits
   slug: partstech-rate-limits
 rules:
 - authorship: generated
@@ -369,23 +398,40 @@ rules:
   slug: partstech-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.11
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 61.4
+    contract_quality: 61.9
     developer_ergonomics: 56.5
     discoverability: 66.1
-    operational_transparency: 42.1
-  previous_composite: 55.8
+    operational_transparency: 40.5
+  previous_composite: 55.1
   provenance:
     conformance: derived
     contracts:
@@ -400,9 +446,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -410,11 +456,11 @@ score:
 screenshot: https://apis.io/screenshots/partstech/partstech-2026-09-02T150917.png
 security:
 - kind: authentication
-  name: Partstech Authentication
+  name: PartsTech Authentication
   slug: partstech-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Partstech Domain Security
+  name: PartsTech Domain Security
   slug: partstech-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

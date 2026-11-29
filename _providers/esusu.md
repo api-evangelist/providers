@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -96,6 +100,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/esusu-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/esusu/terms/esusu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/esusu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/esusu/privacy/esusu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/esusu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/esusu/compliance/esusu-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/esusu-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/esusu/eligibility/esusu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/esusu-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/esusu/ai-preferences/esusu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/esusu-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/esusu/data-license/esusu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/esusu-data-license.yml
 created: '2026-07-17'
 description: Esusu is a financial technology company that turns rent payments into credit history. Founded in 2018 by Abbey Wemimo and Samir Goel and headquartered in New York City, Esusu reports on-time rental payments to the three major credit bureaus (Equifax, TransUnion, and Experian) so renters can build and improve their credit scores. The platform serves renters, property owners and managers, employers, banks, and fintechs with rent reporting, credit building, rent relief, marketplace rewards, and income, identity, and SSN verification. For partners, Esusu offers embedded rent-reporting APIs, UI tools, and SDKs (behind a sandbox and self-service docs) so banks and fintechs can distribute rent reporting as a service. Backed by SoftBank Vision Fund 2 and Serena Ventures, Esusu reached a $1.2 billion valuation in 2025 and reports across millions of rental units in all 50 US states.
 image: https://cdn.prod.website-files.com/68e4cb3f80596b64cbfc5505/68fb6891b669c716797f564a_Home.png
@@ -107,13 +141,24 @@ network: true
 overview: 'Esusu is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Fintech, Financial Services, and Credit.
 
 
-  Esusu''s developer surface includes developer portal, support, engineering blog, and 10 more developer resources.'
-random_paper: 13
+  Esusu''s developer surface includes developer portal, support, engineering blog, and 16 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 21.7
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 22.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.08
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -121,18 +166,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.7
+  previous_composite: 25.1
   provenance:
     conformance: first-party
   regulatory:
@@ -141,8 +186,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

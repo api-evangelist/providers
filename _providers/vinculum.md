@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.5
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://erp.vineretail.com/RestWS/api/eretail
@@ -269,6 +273,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/vinculum/privacy/vinculum-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vinculum-privacy-policy.yml
 created: '2026-07-17'
 description: Vinculum is an AI-driven SaaS company for omnichannel retail and ecommerce. Its Vin eRetail platform unifies order management (OMS), warehouse management (WMS), product information management (PIM), and endless-aisle omnichannel retail across 150+ sales channels and marketplaces for 1,000+ brands, processing 20M+ orders monthly. The Vin eRetail REST API exposes orders, returns, products/SKUs, inventory/stock, vendors, purchase orders, inbounds, advance shipping notices, transfers, and fulfillment operations, alongside a SellerPanel V3 marketplace API for listing, order, and courier-allocation flows. Originally surfaced as an Accel portfolio company, this profile has been enriched from Vinculum's published Swagger.
 image: https://erp.vineretail.com/swagger/Vinculum-logo.svg
@@ -277,14 +286,14 @@ modified: '2026-07-21'
 name: Vinculum
 nav: Providers
 network: true
-overview: 'Vinculum publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advance Shipping Notice API, Authentication Process API, Common API, and 14 more. Tagged areas include Company, E-Commerce, Omnichannel, Order Management, and Warehouse Management.
+overview: 'Vinculum publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Advance Shipping Notice API, Authentication Process API, Common API, and 14 more. Tagged areas include Company, E-Commerce, Omnichannel, Order Management, and Warehouse Management.
 
 
   The Vinculum catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Vinculum''s developer surface includes documentation, engineering blog, support, authentication, and 15 more developer resources.'
-random_paper: 19
+  Vinculum''s developer surface includes documentation, engineering blog, support, authentication, and 16 more developer resources.'
+random_paper: 25
 rate_limits:
 - limit_count: 3
   name: Vinculum Rate Limits
@@ -304,23 +313,40 @@ rules:
   slug: vinculum-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 32.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.15
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 41.5
+    contract_quality: 46.6
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 32.4
+    operational_transparency: 7.1
+  previous_composite: 34.2
   provenance:
     conformance: derived
     contracts:
@@ -335,9 +361,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

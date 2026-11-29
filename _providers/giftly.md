@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/giftly-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/giftly/terms/giftly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/giftly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/giftly/privacy/giftly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/giftly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/giftly/eligibility/giftly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/giftly-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/giftly/data-license/giftly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/giftly-data-license.yml
 created: '2026-07-17'
 description: Giftly is a digital gifting platform that lets anyone send a flexible monetary gift redeemable at a specific local or national business, or as cash. Senders pick a place or category, customize the card design and tagline, choose a gift amount up to $1,000, and deliver it by email, text, print, or mail. Recipients redeem a Giftly gift as a Visa or Mastercard gift card by mail, as a credit to their bank account, or as a credit to their PayPal account; gifts never expire and carry no inactivity fees. Giftly also runs a corporate and business program for companies sending gifts at scale. This profile was added to the API Evangelist network as a portfolio company of Uncork Capital; Giftly publishes a consumer web product and a business portal, but no public developer API, OpenAPI, or well-known discovery surface was found during enrichment.
 image: https://assets.giftly.com/assets/favicon-c8d2233e.ico
@@ -88,13 +112,24 @@ network: true
 overview: 'Giftly is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gift Cards, Gifting, Payments, and Prepaid.
 
 
-  Giftly''s developer surface includes engineering blog, support, signup flow, and 6 more developer resources.'
-random_paper: 7
+  Giftly''s developer surface includes engineering blog, support, signup flow, and 10 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 12.0
+  composite: 12.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 14.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.46
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,21 +137,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 12.0
+  previous_composite: 12.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

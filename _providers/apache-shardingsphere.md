@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Apache Shardingsphere Agentic Access
+  name: Apache ShardingSphere Agentic Access
   operation_count: 9
   slug: apache-shardingsphere-agentic-access
   summary_line: 9 operations · 3 acting
@@ -155,46 +159,46 @@ created: '2026-03-16'
 description: Apache ShardingSphere is an open-source ecosystem for distributed database systems providing data sharding, distributed transactions, and database governance. It supports MySQL, PostgreSQL, and other databases with transparent sharding capabilities.
 examples:
 - key_count: 2
-  name: Apache Shardingsphere Cluster Status Example
+  name: Apache ShardingSphere Cluster Status Example
   slug: apache-shardingsphere-cluster-status-example
 - key_count: 6
-  name: Apache Shardingsphere Data Source Example
+  name: Apache ShardingSphere Data Source Example
   slug: apache-shardingsphere-data-source-example
 - key_count: 1
-  name: Apache Shardingsphere Data Source List Example
+  name: Apache ShardingSphere Data Source List Example
   slug: apache-shardingsphere-data-source-list-example
 - key_count: 5
-  name: Apache Shardingsphere Data Source Request Example
+  name: Apache ShardingSphere Data Source Request Example
   slug: apache-shardingsphere-data-source-request-example
 - key_count: 2
-  name: Apache Shardingsphere Database Example
+  name: Apache ShardingSphere Database Example
   slug: apache-shardingsphere-database-example
 - key_count: 1
-  name: Apache Shardingsphere Database List Example
+  name: Apache ShardingSphere Database List Example
   slug: apache-shardingsphere-database-list-example
 - key_count: 1
-  name: Apache Shardingsphere Database Request Example
+  name: Apache ShardingSphere Database Request Example
   slug: apache-shardingsphere-database-request-example
 - key_count: 4
-  name: Apache Shardingsphere Instance Example
+  name: Apache ShardingSphere Instance Example
   slug: apache-shardingsphere-instance-example
 - key_count: 4
-  name: Apache Shardingsphere Readwrite Splitting Rule Example
+  name: Apache ShardingSphere Readwrite Splitting Rule Example
   slug: apache-shardingsphere-readwrite-splitting-rule-example
 - key_count: 1
-  name: Apache Shardingsphere Readwrite Splitting Rule List Example
+  name: Apache ShardingSphere Readwrite Splitting Rule List Example
   slug: apache-shardingsphere-readwrite-splitting-rule-list-example
 - key_count: 3
-  name: Apache Shardingsphere Sharding Rule Example
+  name: Apache ShardingSphere Sharding Rule Example
   slug: apache-shardingsphere-sharding-rule-example
 - key_count: 1
-  name: Apache Shardingsphere Sharding Rule List Example
+  name: Apache ShardingSphere Sharding Rule List Example
   slug: apache-shardingsphere-sharding-rule-list-example
 - key_count: 3
-  name: Apache Shardingsphere Sharding Strategy Example
+  name: Apache ShardingSphere Sharding Strategy Example
   slug: apache-shardingsphere-sharding-strategy-example
 - key_count: 4
-  name: Apache Shardingsphere Sharding Table Example
+  name: Apache ShardingSphere Sharding Table Example
   slug: apache-shardingsphere-sharding-table-example
 features:
 - description: Horizontal database sharding with flexible sharding algorithms
@@ -214,7 +218,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Shardingsphere Finops
+  name: Apache ShardingSphere Finops
   primary_unit: request
   service_category: API
   slug: apache-shardingsphere-finops
@@ -275,46 +279,46 @@ json_schemas:
   property_count: 4
   slug: apache-shardingsphere-sharding-table
 json_structures:
-- name: Apache Shardingsphere Cluster Status Structure
+- name: Apache ShardingSphere Cluster Status Structure
   property_count: 2
   slug: apache-shardingsphere-cluster-status-structure
-- name: Apache Shardingsphere Data Source List Structure
+- name: Apache ShardingSphere Data Source List Structure
   property_count: 1
   slug: apache-shardingsphere-data-source-list-structure
-- name: Apache Shardingsphere Data Source Request Structure
+- name: Apache ShardingSphere Data Source Request Structure
   property_count: 5
   slug: apache-shardingsphere-data-source-request-structure
-- name: Apache Shardingsphere Data Source Structure
+- name: Apache ShardingSphere Data Source Structure
   property_count: 6
   slug: apache-shardingsphere-data-source-structure
-- name: Apache Shardingsphere Database List Structure
+- name: Apache ShardingSphere Database List Structure
   property_count: 1
   slug: apache-shardingsphere-database-list-structure
-- name: Apache Shardingsphere Database Request Structure
+- name: Apache ShardingSphere Database Request Structure
   property_count: 1
   slug: apache-shardingsphere-database-request-structure
-- name: Apache Shardingsphere Database Structure
+- name: Apache ShardingSphere Database Structure
   property_count: 2
   slug: apache-shardingsphere-database-structure
-- name: Apache Shardingsphere Instance Structure
+- name: Apache ShardingSphere Instance Structure
   property_count: 4
   slug: apache-shardingsphere-instance-structure
-- name: Apache Shardingsphere Readwrite Splitting Rule List Structure
+- name: Apache ShardingSphere Readwrite Splitting Rule List Structure
   property_count: 1
   slug: apache-shardingsphere-readwrite-splitting-rule-list-structure
-- name: Apache Shardingsphere Readwrite Splitting Rule Structure
+- name: Apache ShardingSphere Readwrite Splitting Rule Structure
   property_count: 4
   slug: apache-shardingsphere-readwrite-splitting-rule-structure
-- name: Apache Shardingsphere Sharding Rule List Structure
+- name: Apache ShardingSphere Sharding Rule List Structure
   property_count: 1
   slug: apache-shardingsphere-sharding-rule-list-structure
-- name: Apache Shardingsphere Sharding Rule Structure
+- name: Apache ShardingSphere Sharding Rule Structure
   property_count: 3
   slug: apache-shardingsphere-sharding-rule-structure
-- name: Apache Shardingsphere Sharding Strategy Structure
+- name: Apache ShardingSphere Sharding Strategy Structure
   property_count: 3
   slug: apache-shardingsphere-sharding-strategy-structure
-- name: Apache Shardingsphere Sharding Table Structure
+- name: Apache ShardingSphere Sharding Table Structure
   property_count: 4
   slug: apache-shardingsphere-sharding-table-structure
 jsonld:
@@ -327,7 +331,7 @@ modified: '2026-09-16'
 name: Apache ShardingSphere
 nav: Providers
 network: true
-overview: 'Apache ShardingSphere publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cluster API, Databases API, ReadwriteSplitting API, and 2 more. Tagged areas include Database, Distributed SQL, Read-Write Splitting, Sharding, and SQL.
+overview: 'Apache ShardingSphere publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Cluster API, Databases API, ReadwriteSplitting API, and 2 more. Tagged areas include Database, Distributed SQL, Read-Write Splitting, Sharding, and SQL.
 
 
   The Apache ShardingSphere catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -335,13 +339,13 @@ overview: 'Apache ShardingSphere publishes 5 API contracts indexed on the [APIs.
 
   Apache ShardingSphere''s developer surface includes documentation and 12 more developer resources.'
 plans:
-- name: Apache Shardingsphere Plans Pricing
+- name: Apache ShardingSphere Plans Pricing
   plan_count: 3
   slug: apache-shardingsphere-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 5
-  name: Apache Shardingsphere Rate Limits
+  name: Apache ShardingSphere Rate Limits
   slug: apache-shardingsphere-rate-limits
 rules:
 - authorship: generated
@@ -369,7 +373,24 @@ rules:
   slug: apache-shardingsphere-spectral-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.51
   coverage:
     artifact_dirs: 17
     catalog_earned: 58.0
@@ -379,13 +400,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 47.9
+    contract_quality: 52.1
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 26.7
+    operational_transparency: 21.4
+  previous_composite: 27.5
   provenance:
     agentic_access: derived
     contracts:
@@ -399,8 +420,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -408,11 +429,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-shardingsphere/apache-shardingsphere-2026-06-20T172141.png
 security:
 - kind: domain-security
-  name: Apache Shardingsphere Domain Security
+  name: Apache ShardingSphere Domain Security
   slug: apache-shardingsphere-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Shardingsphere Vulnerability Disclosure
+  name: Apache ShardingSphere Vulnerability Disclosure
   slug: apache-shardingsphere-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-shardingsphere

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -114,6 +118,21 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/alkera-ai-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/alkera-ai/terms/alkera-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alkera-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alkera-ai/privacy/alkera-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alkera-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alkera-ai/eligibility/alkera-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alkera-ai-eligibility.yml
 created: '2026-07-17'
 description: Alkera is an AI data-engineering agent that works across your data stack from the command line and inside your editor to build, migrate, optimize, and debug data pipelines. It ships as a CLI and an IDE extension (VS Code and Open VSX forks such as Cursor and Windsurf), and pairs a cross-platform column-level lineage engine with a living knowledge base so the agent understands what your data means and what your team already decided about it. Alkera connects natively to 14+ platforms including Snowflake, Databricks, BigQuery, dbt, and Airflow, builds new pipelines end to end (sources, models, tests, orchestration), migrates legacy systems while verifying functional equivalence, removes dead pipelines, refactors slow models, and performs root-cause analysis with blast-radius awareness. It ranked first on DataAgentBench (83.28% Pass@1). Enterprise deployments add SSO/SAML, SCIM & IAM, audit logs, pooled usage, VPC and on-prem deployment, zero data retention by default, data residency
   controls, and SLAs.
@@ -126,13 +145,24 @@ network: true
 overview: 'Alkera Ai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Engineering, AI Agents, Data Pipeline, and Data Lineage.
 
 
-  Alkera Ai''s developer surface includes documentation, getting-started guide, pricing, signup flow, changelog, CLI, and 11 more developer resources.'
-random_paper: 7
+  Alkera Ai''s developer surface includes documentation, getting-started guide, pricing, signup flow, changelog, CLI, and 14 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 21.3
+  composite: 21.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 22.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.16
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -140,21 +170,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 21.3
+    operational_transparency: 14.3
+  previous_composite: 21.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -194,6 +198,11 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/z-league-capture-and-notify.yml
+- group: other
+  href: https://artifacts.apis.io/z-league/privacy/z-league-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/z-league-privacy-policy.yml
 created: '2026-07-17'
 description: 'Z League is an a16z-backed startup that operates the MEGA platform (gomega.ai) — a suite of AI marketing agents that autonomously manage SEO, paid advertising, and website/growth optimization for businesses at a fraction of traditional agency cost. MEGA also ships a built-in CRM, and exposes the MEGA public CRM Lead API: a server-to-server REST API to pull/search leads with cursor pagination, push leads one-at-a-time or in bulk (up to 500) with idempotency and email/phone de-duplication, and register HMAC-signed `lead.created` webhooks. Authentication is an admin-issued, customer-locked, scoped Personal Access Token (Bearer `mega_...`) plus an `x-customer-id` header. The API is documented with an OpenAPI 3.1 spec and a Mintlify developer portal published from the company''s public GitHub org (github.com/zleague).'
 finops:
@@ -210,18 +219,18 @@ modified: '2026-07-21'
 name: Z League
 nav: Providers
 network: true
-overview: 'Z League publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Leads API and Webhooks API. Tagged areas include Company, CRM, Leads, Marketing, and AI Agents.
+overview: 'Z League publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Leads API and Webhooks API. Tagged areas include Company, CRM, Leads, Marketing, and AI Agents.
 
 
   The Z League catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Z League''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 18 more developer resources.'
+  Z League''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 19 more developer resources.'
 plans:
 - name: Z League Plans Pricing
   plan_count: 3
   slug: z-league-plans-pricing
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Z League Rate Limits
@@ -241,9 +250,26 @@ rules:
   slug: z-league-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.69
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 35
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -251,13 +277,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 60.6
+    contract_quality: 62.4
     developer_ergonomics: 20.8
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 48.2
+    operational_transparency: 26.2
+  previous_composite: 45.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -273,9 +299,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

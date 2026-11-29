@@ -1,0 +1,260 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: self
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 19.2
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: API for Kirah wellness booking platform, documented at the Kirah Docs site.
+  name: Kirah API
+  slug: api
+- description: 'Kirah API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-13); not the provider''s own document.'
+  name: Kirah API
+  slug: kirah-ai-api
+artifact_total: 6
+common:
+- group: commercial
+  href: https://artifacts.apis.io/kirah-ai/plans/kirah-ai-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/kirah-ai-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/kirah-ai/rules/kirah-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kirah-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kirah-ai/vocabulary/kirah-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kirah-ai-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/kirah-ai/conformance/kirah-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/kirah-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/kirah-ai/llms/kirah-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/kirah-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/kirah-ai/mcp/kirah-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/kirah-ai-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/kirah-ai/well-known/kirah-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/kirah-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/kirah-ai/hosts/kirah-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kirah-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/kirah-ai/vendors/kirah-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kirah-ai-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://kirah.ai/press
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://kirah.ai/docs/getting-started/describe-review-publish
+- group: auth
+  href: https://artifacts.apis.io/kirah-ai/security/kirah-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/kirah-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://kirah.ai/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://kirah.ai/signup
+- group: start
+  title: ''
+  type: Login
+  url: https://kirah.ai/login
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://kirah.ai/docs
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://kirah.ai/pricing
+- group: operate
+  title: ''
+  type: Support
+  url: https://kirah.ai/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://kirah.ai/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://kirah.ai/terms
+coverage:
+  checked: '2026-11-13'
+  detail: Documentation pages are rendered via JavaScript and do not expose a machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://kirah.ai/docs
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-13'
+description: Kirah provides AI‑enhanced wellness booking websites that let practitioners and clients connect instantly. By integrating personal AI assistants like Muse and ChatGPT, Kirah automates discovery, availability checks, and booking workflows, reducing friction for both service providers and customers. The platform offers customizable branding, real‑time scheduling, and AI‑driven client communication, aiming to streamline the wellness industry’s appointment ecosystem.
+image: https://kirah.ai/og-image.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at kirah.ai.
+  name: Kirah MCP Server
+  slug: kirah-ai-mcp-yml
+modified: '2026-11-13'
+name: Kirah
+nav: Providers
+network: true
+overview: 'Kirah is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Wellness, Artificial Intelligence, Booking, and Healthcare.
+
+
+  The Kirah catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Kirah''s developer surface includes getting-started guide, signup flow, documentation, pricing, support, and 15 more developer resources.'
+plans:
+- name: Kirah Plans Pricing
+  plan_count: 1
+  slug: kirah-ai-plans-pricing
+random_paper: 20
+rules:
+- authorship: generated
+  effective_rule_count: 63
+  extends:
+  - spectral:oas
+  name: Kirah API Rules
+  rule_count: 22
+  severity_counts:
+    error: 20
+    hint: 0
+    info: 1
+    warn: 1
+  slug: kirah-ai-rules
+score:
+  band: thin
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 12.1
+      score: 9.6
+      weight: 0.15
+    base: 28.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.95
+  coverage:
+    artifact_dirs: 14
+    catalog_earned: 45.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 69.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 53.2
+    contract_governance: 22.0
+    contract_quality: 11.9
+    developer_ergonomics: 26.2
+    discoverability: 68.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.0
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 9.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Kirah Domain Security
+  slug: kirah-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: kirah-ai
+tags:
+- Company
+- Wellness
+- Artificial Intelligence
+- Booking
+- Healthcare
+website: https://kirah.ai/
+---

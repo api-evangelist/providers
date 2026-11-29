@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -132,6 +136,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/ground-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/ground/terms/ground-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ground-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ground/privacy/ground-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ground-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ground/eligibility/ground-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ground-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ground/ai-preferences/ground-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ground-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ground/data-license/ground-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ground-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: 'Ground News ships only a consumer news app: its single live machine surface, api.ground.news, is the private Express backend of that app and answers HTTP 418 "I''m a Teapot" to every path including the root, while developer., developers., docs., status. and trust.ground.news do not resolve at all and every well-known, OpenAPI and agent-card path on the four hosts it does serve returns 404 — the only third-party integration point it publishes is a single unauthenticated iframe story widget.'
@@ -172,21 +201,32 @@ network: true
 overview: 'Ground is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, News, Media, Media Bias, and News Aggregation.
 
 
-  Ground''s developer surface includes engineering blog, pricing, signup flow, support, FAQ, and 16 more developer resources.'
+  Ground''s developer surface includes engineering blog, pricing, signup flow, support, FAQ, and 21 more developer resources.'
 plans:
 - name: Ground Plans Pricing
   plan_count: 2
   slug: ground-plans-pricing
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Ground Rate Limits
   slug: ground-rate-limits
 score:
   band: emerging
-  composite: 19.9
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 20.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.49
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -194,21 +234,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 19.9
+  previous_composite: 19.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -18,27 +18,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Unauthenticated remote Model Context Protocol endpoint served from Olaris' own host at https://www.myolaris.com/_api/mcp. It is the Wix platform Site MCP — provisioned by the website platform, not a f
@@ -109,14 +113,25 @@ plans:
 - name: Olaris Plans Pricing
   plan_count: 0
   slug: olaris-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Olaris Rate Limits
   slug: olaris-rate-limits
 score:
   band: minimal
-  composite: 10.3
+  composite: 9.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.15
+      facet: regulatory
+      mean: 12.1
+      score: 4.4
+      weight: 0.15
+    base: 10.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.69
   coverage:
     artifact_dirs: 9
     catalog_earned: 37.0
@@ -132,7 +147,7 @@ score:
     developer_ergonomics: 16.7
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 10.3
+  previous_composite: 9.7
   provenance:
     mcp: platform-generated
   regulatory:
@@ -140,9 +155,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 8.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

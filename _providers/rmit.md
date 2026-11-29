@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.4
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 2
-  name: Rmit Agentic Access
+  name: RMIT University Agentic Access
   operation_count: 157
   slug: rmit-agentic-access
   summary_line: 157 operations · 81 acting · 2 human-in-the-loop
@@ -147,7 +151,7 @@ description: 'RMIT University is a public research university in Melbourne, Aust
 finops:
 - has_sources: true
   method: generated
-  name: Rmit Finops
+  name: RMIT University Finops
   primary_unit: ''
   service_category: Education
   slug: rmit-finops
@@ -163,17 +167,28 @@ overview: 'RMIT University is listed with 1 API on the [APIs.io](https://apis.io
 
   RMIT University''s developer surface includes GitHub presence, engineering blog, and 10 more developer resources.'
 plans:
-- name: Rmit Plans Pricing
+- name: RMIT University Plans Pricing
   plan_count: 2
   slug: rmit-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Rmit Rate Limits
+  name: RMIT University Rate Limits
   slug: rmit-rate-limits
 score:
   band: emerging
-  composite: 12.8
+  composite: 12.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 18.4
+      score: 11.8
+      weight: 0.15
+    base: 13.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.61
   coverage:
     artifact_dirs: 10
     catalog_earned: 36.0
@@ -183,12 +198,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
-    contract_quality: 7.4
+    contract_quality: 8.7
     developer_ergonomics: 11.9
     discoverability: 57.1
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -196,7 +211,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 12.8
+  previous_composite: 12.6
   provenance:
     agentic_access: derived
   regulatory:
@@ -205,8 +220,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -215,11 +230,11 @@ score:
 screenshot: https://apis.io/screenshots/rmit/rmit-2026-06-20T193137.png
 security:
 - kind: domain-security
-  name: Rmit Domain Security
+  name: RMIT University Domain Security
   slug: rmit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Rmit Vulnerability Disclosure
+  name: RMIT University Vulnerability Disclosure
   slug: rmit-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 slug: rmit

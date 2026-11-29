@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.playosmo.com/policies/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/osmo/terms/osmo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/osmo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/osmo/privacy/osmo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/osmo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/osmo/eligibility/osmo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/osmo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/osmo/data-license/osmo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/osmo-data-license.yml
 created: '2026-07-17'
 description: Osmo (Tangible Play) makes hands-on, screen-interactive learning games for iPad and Fire tablet that pair a physical reflector base placed over the device camera with digital games spanning math, coding, spelling, drawing, and problem-solving for children. Backed by Accel and GV, Osmo is a consumer educational-technology brand that sells hardware kits and companion apps direct to families and schools. As of this enrichment pass it does not publish a public developer API, SDK, or developer portal; this profile captures its public web identity and domain-security posture.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/osmo.png
@@ -72,13 +96,24 @@ network: true
 overview: 'Osmo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Education, EdTech, and Children.
 
 
-  Osmo''s developer surface includes support and 4 more developer resources.'
-random_paper: 14
+  Osmo''s developer surface includes support and 8 more developer resources.'
+random_paper: 4
 score:
   band: minimal
-  composite: 9.3
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 12.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.87
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,21 +121,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 9.3
+  previous_composite: 10.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,7 +19,7 @@ name: Avere Systems
 nav: Providers
 network: true
 overview: Avere Systems is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Storage, Cloud Storage, NAS, and File Storage.
-random_paper: 0
+random_paper: 16
 slug: avere-systems
 tags:
 - Company

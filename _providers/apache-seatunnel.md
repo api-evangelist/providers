@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
-  name: Apache Seatunnel Agentic Access
+  name: Apache SeaTunnel Agentic Access
   operation_count: 6
   slug: apache-seatunnel-agentic-access
   summary_line: 6 operations · 2 acting · 1 human-in-the-loop
@@ -131,34 +135,34 @@ created: '2026-03-16'
 description: Apache SeaTunnel is a high-performance, distributed data integration platform that supports real-time and batch data synchronization. It provides a connector API with support for over 100 data sources and sinks.
 examples:
 - key_count: 7
-  name: Apache Seatunnel Cluster Overview Example
+  name: Apache SeaTunnel Cluster Overview Example
   slug: apache-seatunnel-cluster-overview-example
 - key_count: 8
-  name: Apache Seatunnel Job Detail Example
+  name: Apache SeaTunnel Job Detail Example
   slug: apache-seatunnel-job-detail-example
 - key_count: 5
-  name: Apache Seatunnel Job Info Example
+  name: Apache SeaTunnel Job Info Example
   slug: apache-seatunnel-job-info-example
 - key_count: 2
-  name: Apache Seatunnel Job List Example
+  name: Apache SeaTunnel Job List Example
   slug: apache-seatunnel-job-list-example
 - key_count: 4
-  name: Apache Seatunnel Job Metrics Example
+  name: Apache SeaTunnel Job Metrics Example
   slug: apache-seatunnel-job-metrics-example
 - key_count: 2
-  name: Apache Seatunnel Job Stop Request Example
+  name: Apache SeaTunnel Job Stop Request Example
   slug: apache-seatunnel-job-stop-request-example
 - key_count: 3
-  name: Apache Seatunnel Job Stop Result Example
+  name: Apache SeaTunnel Job Stop Result Example
   slug: apache-seatunnel-job-stop-result-example
 - key_count: 3
-  name: Apache Seatunnel Job Submit Request Example
+  name: Apache SeaTunnel Job Submit Request Example
   slug: apache-seatunnel-job-submit-request-example
 - key_count: 2
-  name: Apache Seatunnel Job Submit Result Example
+  name: Apache SeaTunnel Job Submit Result Example
   slug: apache-seatunnel-job-submit-result-example
 - key_count: 6
-  name: Apache Seatunnel System Info Example
+  name: Apache SeaTunnel System Info Example
   slug: apache-seatunnel-system-info-example
 features:
 - description: Over 200 built-in connectors for databases, warehouses, and file systems
@@ -176,7 +180,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Seatunnel Finops
+  name: Apache SeaTunnel Finops
   primary_unit: request
   service_category: API
   slug: apache-seatunnel-finops
@@ -225,34 +229,34 @@ json_schemas:
   property_count: 6
   slug: apache-seatunnel-system-info
 json_structures:
-- name: Apache Seatunnel Cluster Overview Structure
+- name: Apache SeaTunnel Cluster Overview Structure
   property_count: 7
   slug: apache-seatunnel-cluster-overview-structure
-- name: Apache Seatunnel Job Detail Structure
+- name: Apache SeaTunnel Job Detail Structure
   property_count: 8
   slug: apache-seatunnel-job-detail-structure
-- name: Apache Seatunnel Job Info Structure
+- name: Apache SeaTunnel Job Info Structure
   property_count: 5
   slug: apache-seatunnel-job-info-structure
-- name: Apache Seatunnel Job List Structure
+- name: Apache SeaTunnel Job List Structure
   property_count: 2
   slug: apache-seatunnel-job-list-structure
-- name: Apache Seatunnel Job Metrics Structure
+- name: Apache SeaTunnel Job Metrics Structure
   property_count: 4
   slug: apache-seatunnel-job-metrics-structure
-- name: Apache Seatunnel Job Stop Request Structure
+- name: Apache SeaTunnel Job Stop Request Structure
   property_count: 2
   slug: apache-seatunnel-job-stop-request-structure
-- name: Apache Seatunnel Job Stop Result Structure
+- name: Apache SeaTunnel Job Stop Result Structure
   property_count: 3
   slug: apache-seatunnel-job-stop-result-structure
-- name: Apache Seatunnel Job Submit Request Structure
+- name: Apache SeaTunnel Job Submit Request Structure
   property_count: 3
   slug: apache-seatunnel-job-submit-request-structure
-- name: Apache Seatunnel Job Submit Result Structure
+- name: Apache SeaTunnel Job Submit Result Structure
   property_count: 2
   slug: apache-seatunnel-job-submit-result-structure
-- name: Apache Seatunnel System Info Structure
+- name: Apache SeaTunnel System Info Structure
   property_count: 6
   slug: apache-seatunnel-system-info-structure
 jsonld:
@@ -265,7 +269,7 @@ modified: '2026-05-19'
 name: Apache SeaTunnel
 nav: Providers
 network: true
-overview: 'Apache SeaTunnel publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Jobs API and Monitoring API. Tagged areas include Data Integration, ETL, ELT, Batch, and Streaming.
+overview: 'Apache SeaTunnel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Jobs API and Monitoring API. Tagged areas include Data Integration, ETL, ELT, Batch, and Streaming.
 
 
   The Apache SeaTunnel catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -273,13 +277,13 @@ overview: 'Apache SeaTunnel publishes 2 API contracts indexed on the [APIs.io](h
 
   Apache SeaTunnel''s developer surface includes documentation, engineering blog, and 11 more developer resources.'
 plans:
-- name: Apache Seatunnel Plans Pricing
+- name: Apache SeaTunnel Plans Pricing
   plan_count: 3
   slug: apache-seatunnel-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 5
-  name: Apache Seatunnel Rate Limits
+  name: Apache SeaTunnel Rate Limits
   slug: apache-seatunnel-rate-limits
 rules:
 - authorship: generated
@@ -307,7 +311,24 @@ rules:
   slug: apache-seatunnel-spectral-rules
 score:
   band: thin
-  composite: 27.4
+  composite: 28.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.24
   coverage:
     artifact_dirs: 19
     catalog_earned: 58.0
@@ -317,13 +338,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 48.8
+    contract_quality: 53.1
     developer_ergonomics: 11.9
     discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 27.4
+    operational_transparency: 21.4
+  previous_composite: 28.2
   provenance:
     agentic_access: derived
     contracts:
@@ -337,8 +358,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -346,11 +367,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-seatunnel/apache-seatunnel-2026-06-20T172141.png
 security:
 - kind: domain-security
-  name: Apache Seatunnel Domain Security
+  name: Apache SeaTunnel Domain Security
   slug: apache-seatunnel-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Seatunnel Vulnerability Disclosure
+  name: Apache SeaTunnel Vulnerability Disclosure
   slug: apache-seatunnel-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-seatunnel

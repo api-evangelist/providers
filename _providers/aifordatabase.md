@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: documented
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.aifordatabase.com/api/v1
@@ -206,12 +210,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aifordatabase-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/aifordatabase/terms/aifordatabase-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aifordatabase-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aifordatabase/privacy/aifordatabase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aifordatabase-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aifordatabase/compliance/aifordatabase-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aifordatabase-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aifordatabase/eligibility/aifordatabase-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aifordatabase-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aifordatabase/ai-preferences/aifordatabase-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aifordatabase-ai-preferences.yml
 created: '2026-08-26'
 description: 'AI for Database is a natural-language data layer for operational databases, built by Wavicle.tech. It connects read-only to PostgreSQL, MySQL, MariaDB, SQL Server, MongoDB, SQLite and Google Sheets, translates plain-English questions into SQL, returns the SQL alongside the answer, pins results as self-refreshing dashboards, and runs scheduled workflows that fire email, webhook or Slack alerts when a query condition becomes true. The public REST API is explicitly designed for AI agents: a scoped Bearer-auth contract (afd_ keys, nine permission scopes) documented by a live OpenAPI 3.1 spec with 80 operations, a paused-draft workflow lifecycle with a real dry-run preview and a confirmation-gated live action test, human query approval, and agent-native discovery surfaces at llms.txt, llms-full.txt and a JSON capability manifest.'
 finops:
 - has_sources: true
   method: derived
-  name: Aifordatabase Finops
+  name: AI for Database Finops
   primary_unit: user
   service_category: ''
   slug: aifordatabase-finops
@@ -226,24 +255,24 @@ modified: '2026-08-26'
 name: AI for Database
 nav: Providers
 network: true
-overview: 'AI for Database publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat API, Connections API, Conversations API, and 9 more. Tagged areas include Artificial Intelligence, Database, Analytics, Developer Tools, and Natural Language Query.
+overview: 'AI for Database publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Chat API, Connections API, Conversations API, and 9 more. Tagged areas include Artificial Intelligence, Database, Analytics, Developer Tools, and Natural Language Query.
 
 
   The AI for Database catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AI for Database''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 15 more developer resources.'
+  AI for Database''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 20 more developer resources.'
 plans:
-- name: Aifordatabase Plans Pricing
+- name: AI for Database Plans Pricing
   plan_count: 3
   slug: aifordatabase-plans-pricing
-- name: Aifordatabase Price Estimates
+- name: AI for Database Price Estimates
   plan_count: 0
   slug: aifordatabase-price-estimates
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 6
-  name: Aifordatabase Rate Limits
+  name: AI for Database Rate Limits
   slug: aifordatabase-rate-limits
 rules:
 - authorship: generated
@@ -260,23 +289,40 @@ rules:
   slug: aifordatabase-rules
 score:
   band: strong
-  composite: 64.9
+  composite: 63.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 60.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.14
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 67.0
+    contract_quality: 68.9
     developer_ergonomics: 66.1
     discoverability: 71.7
-    operational_transparency: 39.5
-  previous_composite: 63.5
+    operational_transparency: 35.7
+  previous_composite: 63.1
   provenance:
     conformance: derived
     contracts:
@@ -291,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -301,15 +347,15 @@ score:
 screenshot: https://apis.io/screenshots/aifordatabase/aifordatabase-2026-09-02T144117.png
 security:
 - kind: authentication
-  name: Aifordatabase Authentication
+  name: AI for Database Authentication
   slug: aifordatabase-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Aifordatabase Domain Security
+  name: AI for Database Domain Security
   slug: aifordatabase-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Aifordatabase Trust Center
+  name: AI for Database Trust Center
   slug: aifordatabase-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 4
@@ -335,7 +381,7 @@ tags:
 - Workflow Automation
 - Alerts
 - Agent-Native
-- Llms.txt
+- llms.txt
 - OpenAPI
 - Webhook
 - MCP

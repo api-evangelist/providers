@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
-  name: Lets Encrypt Agentic Access
+  name: Let's Encrypt Agentic Access
   operation_count: 12
   slug: lets-encrypt-agentic-access
   summary_line: 12 operations · 7 acting · 1 human-in-the-loop
@@ -51,36 +55,87 @@ apis:
   baseurl_source: declared
   description: ACME account creation and management
   name: Let's Encrypt Account API
+  phrasing_intents:
+  - id: newAccount
+    intent: Create or look up an ACME account
+    question: How do I create a Let's Encrypt account with a new key?
+  - id: updateAccount
+    intent: Deactivate or update an ACME account
+    question: How do I deactivate my Let's Encrypt account?
+  - id: keyChange
+    intent: Rotate an ACME account key
+    question: How do I rotate the key on my ACME account?
+  phrasing_ops: 3
   slug: lets-encrypt-account-api
 - baseURL: https://acme-v02.api.letsencrypt.org
   baseurl_source: declared
   description: Domain control authorizations
   name: Let's Encrypt Authorization API
+  phrasing_intents:
+  - id: getAuthorization
+    intent: Check an authorization's status
+    question: Has my domain authorization been approved yet?
+  phrasing_ops: 1
   slug: lets-encrypt-authorization-api
 - baseURL: https://acme-v02.api.letsencrypt.org
   baseurl_source: declared
   description: Issued certificate retrieval and revocation
   name: Let's Encrypt Certificate API
+  phrasing_intents:
+  - id: getCertificate
+    intent: Download an issued certificate
+    question: How do I download the public certificate for a domain I issued?
+  - id: revokeCertificate
+    intent: Revoke a certificate
+    question: How do I revoke a certificate I issued?
+  phrasing_ops: 2
   slug: lets-encrypt-certificate-api
 - baseURL: https://acme-v02.api.letsencrypt.org
   baseurl_source: declared
   description: Validation challenges (HTTP-01, DNS-01, TLS-ALPN-01)
   name: Let's Encrypt Challenge API
+  phrasing_intents:
+  - id: respondChallenge
+    intent: Respond to a Let's Encrypt challenge
+    question: How do I prove I control a domain during a certificate request?
+  phrasing_ops: 1
   slug: lets-encrypt-challenge-api
 - baseURL: https://acme-v02.api.letsencrypt.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Discovery document listing ACME resources
   name: Let's Encrypt Directory API
+  phrasing_intents:
+  - id: getDirectory
+    intent: Get the ACME directory
+    question: Where are the ACME endpoints for certificate issuance and renewal?
+  phrasing_ops: 1
   slug: lets-encrypt-directory-api
 - baseURL: https://acme-v02.api.letsencrypt.org
   baseurl_source: declared
   description: Anti-replay nonces for JWS-signed requests
   name: Let's Encrypt Nonce API
+  phrasing_intents:
+  - id: newNonce
+    intent: Get a fresh replay nonce
+    question: How do I get a fresh replay-nonce value for signing ACME requests?
+  phrasing_ops: 1
   slug: lets-encrypt-nonce-api
 - baseURL: https://acme-v02.api.letsencrypt.org
   baseurl_source: declared
   description: Certificate issuance orders
   name: Let's Encrypt Order API
+  phrasing_intents:
+  - id: newOrder
+    intent: Request a new certificate order
+    question: How do I request a certificate order from Let's Encrypt?
+  - id: getOrder
+    intent: Check a certificate order's status
+    question: Has my certificate order finished processing?
+  - id: finalizeOrder
+    intent: Finalize a certificate order with a CSR
+    question: How do I finalize an order with a certificate signing request?
+  phrasing_ops: 3
   slug: lets-encrypt-order-api
 artifact_total: 22
 collections:
@@ -169,7 +224,7 @@ description: Let's Encrypt is a free, automated, and open certificate authority 
 finops:
 - has_sources: false
   method: generated
-  name: Lets Encrypt Finops
+  name: Let's Encrypt Finops
   primary_unit: request
   service_category: API
   slug: lets-encrypt-finops
@@ -180,7 +235,7 @@ modified: '2026-05-19'
 name: Let's Encrypt
 nav: Providers
 network: true
-overview: 'Let''s Encrypt publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Authorization API, Certificate API, and 4 more. Tagged areas include Certificates, Linux Foundation, Security, TLS, and ACME.
+overview: 'Let''s Encrypt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Authorization API, Certificate API, and 4 more. Tagged areas include Certificates, Linux Foundation, Security, TLS, and ACME.
 
 
   The Let''s Encrypt catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -188,13 +243,13 @@ overview: 'Let''s Encrypt publishes 7 API contracts indexed on the [APIs.io](htt
 
   Let''s Encrypt''s developer surface includes documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Lets Encrypt Plans Pricing
+- name: Let's Encrypt Plans Pricing
   plan_count: 3
   slug: lets-encrypt-plans-pricing
 random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Lets Encrypt Rate Limits
+  name: Let's Encrypt Rate Limits
   slug: lets-encrypt-rate-limits
 rules:
 - authorship: generated
@@ -211,9 +266,26 @@ rules:
   slug: lets-encrypt-rules
 score:
   band: emerging
-  composite: 24.3
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.61
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -221,13 +293,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 40.8
+    contract_quality: 44.5
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 24.3
+    operational_transparency: 21.4
+  previous_composite: 24.6
   provenance:
     agentic_access: derived
     contracts:
@@ -241,8 +313,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -250,11 +322,11 @@ score:
 screenshot: https://apis.io/screenshots/lets-encrypt/lets-encrypt-2026-06-20T184427.png
 security:
 - kind: domain-security
-  name: Lets Encrypt Domain Security
+  name: Let's Encrypt Domain Security
   slug: lets-encrypt-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Lets Encrypt Vulnerability Disclosure
+  name: Let's Encrypt Vulnerability Disclosure
   slug: lets-encrypt-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: lets-encrypt

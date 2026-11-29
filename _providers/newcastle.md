@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-06'
+  score: 36.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Newcastle Agentic Access
+  name: Newcastle University Agentic Access
   operation_count: 24
   slug: newcastle-agentic-access
   summary_line: 24 operations
@@ -49,6 +53,7 @@ api_count: 2
 apis:
 - baseURL: https://api-dor.ncl.ac.uk
   baseurl_source: declared
+  conformant_ops: 2
   description: A single point-of-truth interface for searching, browsing and displaying the digitised objects held in Newcastle University Library's Special Collections. Eighteen operations across collections, digit
   name: Digitised Objects Repository Search and Data API
   slug: digitised-objects
@@ -78,11 +83,13 @@ apis:
   slug: urban-observatory-summary
 - baseURL: https://api-dor.ncl.ac.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: A set of endpoints for gathering information about the API itself. They can be used for validation, creating types or checking if the service is live.
   name: Newcastle University API Metadata Information API
   slug: newcastle-api-metadata-information-api
 - baseURL: https://api-dor.ncl.ac.uk
   baseurl_source: declared
+  conformant_ops: 2
   description: A set of endpoints describing the collections present in the repository.
   name: Newcastle University Collections API
   slug: newcastle-collections-api
@@ -93,6 +100,7 @@ apis:
   slug: newcastle-contentdm-api
 - baseURL: https://api-dor.ncl.ac.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: A set of endpoints describing the integrants of the given digitised object present in the repository.
   name: Newcastle University Items API
   slug: newcastle-items-api
@@ -101,12 +109,12 @@ apis:
   description: A set of endpoints providing metadata and content definitions of documents encoded using [Text Encoding Initiative](https://tei-c.org/) guidance.
   name: Newcastle University TEI API
   slug: newcastle-tei-api
-- baseURL: https://api-dor.ncl.ac.uk
-  baseurl_source: declared
+- baseURL: https://api.usb.urbanobservatory.ac.uk/api/v2.0a
+  baseurl_source: contract
   description: There may be more than one timeseries associated with a feed, provided for convenience. Ordinarily there will be a plain timeseries, representing raw data from the device. In some cases, there may the
   name: Newcastle University Time Series API
   slug: newcastle-time-series-api
-artifact_total: 46
+artifact_total: 54
 collections:
 - collection_type: open
   name: 'Urban Observatory API: Urban Sciences Building Entity API'
@@ -121,6 +129,11 @@ collections:
   name: 'Urban Observatory API: Urban Sciences Building Entity Timeseries API'
   slug: open-newcastle-timeseries-api
 common:
+- group: other
+  href: https://artifacts.apis.io/newcastle/capabilities/newcastle-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/newcastle-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -225,30 +238,36 @@ description: 'Newcastle University is a public research university in Newcastle 
   2.0 identity provider registered in the UK Access Management Federation with 168 service providers under ncl.ac.uk, which is by volume the institution''s largest machine-readable surface and is a login federation rather than a data API. Its research data repository, data.ncl, is a Figshare tenant: the data and the DOIs are Newcastle''s, the API contract is Figshare''s, and it is recorded here as a tenant relationship rather than credited to the university.'
 examples:
 - key_count: 4
-  name: Newcastle Digitised Objects Collections Example
+  name: Newcastle University Digitised Objects Collections Example
   slug: newcastle-digitised-objects-collections-example
 - key_count: 4
-  name: Newcastle Digitised Objects List Example
+  name: Newcastle University Digitised Objects List Example
   slug: newcastle-digitised-objects-list-example
 - key_count: 2
-  name: Newcastle Ecppec Graphql Example
+  name: Newcastle University Ecppec Graphql Example
   slug: newcastle-ecppec-graphql-example
 - key_count: 3
-  name: Newcastle Entity List Example
+  name: Newcastle University Entity List Example
   slug: newcastle-entity-list-example
 - key_count: 4
-  name: Newcastle Timeseries Entry Example
+  name: Newcastle University Timeseries Entry Example
   slug: newcastle-timeseries-entry-example
 finops:
 - has_sources: true
   method: generated
-  name: Newcastle Finops
+  name: Newcastle University Finops
   primary_unit: ''
   service_category: Education
   slug: newcastle-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/newcastle.png
 json_schemas:
+- name: AutocompleteResponse
+  property_count: 3
+  slug: newcastle-autocomplete-response
+- name: CancellableQuery
+  property_count: 2
+  slug: newcastle-cancellable-query
 - name: DigitisedObject
   property_count: 5
   slug: newcastle-digitised-object
@@ -270,26 +289,44 @@ json_schemas:
 - name: Feed
   property_count: 8
   slug: newcastle-feed
+- name: Filters
+  property_count: 2
+  slug: newcastle-filters
+- name: HateoasLink
+  property_count: 3
+  slug: newcastle-hateoas-link
 - name: HateoasLinks
   property_count: 0
   slug: newcastle-hateoas-links
+- name: HomeLinks
+  property_count: 1
+  slug: newcastle-home-links
+- name: Pagination
+  property_count: 5
+  slug: newcastle-pagination
+- name: Sort
+  property_count: 3
+  slug: newcastle-sort
 - name: Timeseries
   property_count: 8
   slug: newcastle-timeseries
 - name: TimeseriesEntry
   property_count: 6
   slug: newcastle-timeseriesentry
+- name: Version
+  property_count: 0
+  slug: newcastle-version
 json_structures:
-- name: Newcastle Entity Structure
+- name: Newcastle University Entity Structure
   property_count: 5
   slug: newcastle-entity-structure
-- name: Newcastle Feed Structure
+- name: Newcastle University Feed Structure
   property_count: 8
   slug: newcastle-feed-structure
-- name: Newcastle Timeseries Structure
+- name: Newcastle University Timeseries Structure
   property_count: 8
   slug: newcastle-timeseries-structure
-- name: Newcastle Timeseriesentry Structure
+- name: Newcastle University Timeseriesentry Structure
   property_count: 6
   slug: newcastle-timeseriesentry-structure
 jsonld:
@@ -302,21 +339,21 @@ modified: '2026-10-06'
 name: Newcastle University
 nav: Providers
 network: true
-overview: 'Newcastle University publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Digitised Objects Repository Search and Data API, Urban Observatory API (Urban Sciences Building) — Entity, Urban Observatory API (Urban Sciences Building) — Feed, and 10 more. Tagged areas include University, Higher Education, Education, United Kingdom, and Russell Group.
+overview: 'Newcastle University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Digitised Objects Repository Search and Data API, Urban Observatory API (Urban Sciences Building) — Entity, Urban Observatory API (Urban Sciences Building) — Feed, and 10 more. Tagged areas include University, Higher Education, Education, United Kingdom, and Russell Group.
 
 
   The Newcastle University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Newcastle University''s developer surface includes engineering blog, authentication, and 20 more developer resources.'
+  Newcastle University''s developer surface includes engineering blog, authentication, and 21 more developer resources.'
 plans:
-- name: Newcastle Plans Pricing
+- name: Newcastle University Plans Pricing
   plan_count: 2
   slug: newcastle-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Newcastle Rate Limits
+  name: Newcastle University Rate Limits
   slug: newcastle-rate-limits
 rules:
 - authorship: generated
@@ -342,28 +379,39 @@ rules:
     warn: 4
   slug: newcastle-rules
 scopes:
-- name: Newcastle Scopes
+- name: Newcastle University Scopes
   scope_count: 0
   slug: newcastle-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.3
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 18.4
+      score: 20.6
+      weight: 0.15
+    base: 31.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.66
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 46.8
+    artifact_dirs: 26
+    catalog_earned: 53.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.3
+    catalog_gap: 61.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 55.7
+    contract_quality: 64.6
     developer_ergonomics: 31.0
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -372,7 +420,13 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 29.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -386,9 +440,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -397,11 +451,11 @@ score:
 screenshot: https://apis.io/screenshots/newcastle/newcastle-2026-06-20T190237.png
 security:
 - kind: authentication
-  name: Newcastle Authentication
+  name: Newcastle University Authentication
   slug: newcastle-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Newcastle Domain Security
+  name: Newcastle University Domain Security
   slug: newcastle-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: newcastle

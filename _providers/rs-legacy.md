@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -91,7 +95,7 @@ modified: '2026-05-02'
 name: RS Legacy
 nav: Providers
 network: true
-overview: 'RS Legacy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Consumer Electronics, Retail, Electronics Components, and RadioShack.
+overview: 'RS Legacy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Consumer Electronics, Retail, Electronics Components, and Radio Shack.
 
 
   The RS Legacy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -114,7 +118,7 @@ press:
 - date: ''
   title: State AGs Keep Eye On RadioShack Customers' Personal Data
   url: https://www.law360.com/articles/636062/state-ags-keep-eye-on-radioshack-customers-personal-data
-random_paper: 15
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -129,7 +133,18 @@ rules:
   slug: rs-legacy-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 11.0
+  composite: 11.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 11.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.4
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.8
@@ -141,19 +156,20 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 23.5
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 0.0
     discoverability: 39.3
-    operational_transparency: 10.5
-  previous_composite: 11.0
+    operational_transparency: 9.5
+  previous_composite: 11.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,11 +178,11 @@ score:
 screenshot: https://apis.io/screenshots/rs-legacy/rs-legacy-2026-06-20T193241.png
 security:
 - kind: domain-security
-  name: Rs Legacy Domain Security
+  name: RS Legacy Domain Security
   slug: rs-legacy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Rs Legacy Vulnerability Disclosure
+  name: RS Legacy Vulnerability Disclosure
   slug: rs-legacy-vulnerability-disclosure
   summary_line: no policy recorded
 slug: rs-legacy
@@ -174,6 +190,6 @@ tags:
 - Consumer Electronics
 - Retail
 - Electronics Components
-- RadioShack
+- Radio Shack
 website: https://www.radioshack.com
 ---

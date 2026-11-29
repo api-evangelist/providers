@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 1
@@ -55,71 +59,270 @@ apis:
   baseurl_source: declared
   description: User account management and settings
   name: Lemmy Account API
+  phrasing_intents:
+  - id: getMyUser
+    intent: Get my account profile
+    question: What are my own profile settings on Lemmy?
+  - id: deleteAccount
+    intent: Delete my account
+    question: How do I permanently delete my Lemmy account?
+  - id: getUnreadCounts
+    intent: Count unread notifications
+    question: How many unread notifications, messages and mentions do I have?
+  - id: saveUserSettings
+    intent: Update my profile settings
+    question: How do I change my theme or default sort on Lemmy?
+  - id: listNotifications
+    intent: List my notifications
+    question: What notifications have I received?
+  - id: markAllNotificationsRead
+    intent: Mark all notifications read
+    question: How do I clear all my unread notifications at once?
+  phrasing_ops: 6
   slug: lemmy-account-api
 - baseURL: https://lemmy.world/api/v4
   baseurl_source: declared
   description: Administrative actions
   name: Lemmy Admin API
+  phrasing_intents:
+  - id: addAdmin
+    intent: Grant or revoke admin privileges
+    question: How do I make a moderator an admin on my Lemmy instance?
+  - id: banFromSite
+    intent: Ban or unban a user from the instance
+    question: How do I ban a spammer from my Lemmy instance?
+  phrasing_ops: 2
   slug: lemmy-admin-api
 - baseURL: https://lemmy.world/api/v4
   baseurl_source: declared
   description: Account registration, login, and password management
   name: Lemmy Authentication API
+  phrasing_intents:
+  - id: register
+    intent: Register a Lemmy account
+    question: How do I create a new user account on a Lemmy instance?
+  - id: login
+    intent: Log in and get a JWT token
+    question: How do I authenticate to a Lemmy instance and get a JWT?
+  - id: logout
+    intent: Invalidate the current JWT token
+    question: How do I sign out of my Lemmy account?
+  - id: resetPassword
+    intent: Send a password reset email
+    question: How do I get a password reset link sent to my email?
+  - id: changePassword
+    intent: Change my account password
+    question: How do I change my Lemmy password?
+  phrasing_ops: 5
   slug: lemmy-authentication-api
 - baseURL: https://lemmy.world/api/v4
   baseurl_source: declared
   description: Creating and managing comments
   name: Lemmy Comment API
+  phrasing_intents:
+  - id: getComment
+    intent: Get a comment by ID
+    question: How do I fetch a single comment from Lemmy by its ID?
+  - id: createComment
+    intent: Post a comment on a post
+    question: How do I reply to a post with a comment?
+  - id: editComment
+    intent: Edit a comment
+    question: Can I edit a comment I posted?
+  - id: deleteComment
+    intent: Delete or restore a comment
+    question: How do I delete a comment I posted?
+  - id: listComments
+    intent: List comments on a post
+    question: What comments have been posted on a post?
+  - id: likeComment
+    intent: Vote on a comment
+    question: How do I upvote or downvote a comment?
+  - id: saveComment
+    intent: Save or unsave a comment
+    question: How do I bookmark a comment for later?
+  - id: createCommentReport
+    intent: Report a comment
+    question: How do I report a comment to the instance moderators?
+  phrasing_ops: 8
   slug: lemmy-comment-api
 - baseURL: https://lemmy.world/api/v4
   baseurl_source: declared
   description: Community management and discovery
   name: Lemmy Community API
+  phrasing_intents:
+  - id: getCommunity
+    intent: Get a community's details
+    question: What are the details of a Lemmy community?
+  - id: createCommunity
+    intent: Create a new community
+    question: How do I create a new community on my Lemmy instance?
+  - id: editCommunity
+    intent: Edit a community's settings
+    question: How do I rename or change the description of a community?
+  - id: deleteCommunity
+    intent: Delete a community
+    question: How do I delete a community I created?
+  - id: listCommunities
+    intent: List communities
+    question: Which communities exist on this Lemmy instance?
+  - id: followCommunity
+    intent: Follow or unfollow a community
+    question: How do I subscribe to a community?
+  - id: getRandomCommunity
+    intent: Get a random community
+    question: Can I get a random community from the instance?
+  phrasing_ops: 7
   slug: lemmy-community-api
 - baseURL: https://lemmy.world/api/v4
   baseurl_source: declared
   description: ActivityPub federation and cross-instance operations
   name: Lemmy Federation API
+  phrasing_intents:
+  - id: resolveObject
+    intent: Fetch a remote federated object by URL
+    question: How do I fetch a remote ActivityPub object so my instance caches it?
+  - id: getFederatedInstances
+    intent: List federated instances
+    question: Which instances does this Lemmy instance federate with?
+  phrasing_ops: 2
   slug: lemmy-federation-api
 - baseURL: https://lemmy.world/api/v4
   baseurl_source: declared
   description: Image upload and retrieval
   name: Lemmy Images API
+  phrasing_intents:
+  - id: uploadImage
+    intent: Upload an image file
+    question: How do I upload a photo to store on my Lemmy instance?
+  - id: getImage
+    intent: Get an uploaded image
+    question: How do I retrieve an image I uploaded by its filename?
+  - id: imageProxy
+    intent: Proxy an external image
+    question: How do I proxy an external image through the instance?
+  phrasing_ops: 3
   slug: lemmy-images-api
 - baseURL: https://lemmy.world/api/v4
   baseurl_source: declared
   description: User notifications and alerts
   name: Lemmy Notifications API
+  phrasing_intents:
+  - id: listNotifications
+    intent: List my notifications
+    question: What notifications have I received on Lemmy?
+  - id: markAllNotificationsRead
+    intent: Mark all notifications read
+    question: How do I mark every pending notification as read?
+  phrasing_ops: 2
   slug: lemmy-notifications-api
 - baseURL: https://lemmy.world/api/v4
   baseurl_source: declared
   description: User profiles and discovery
   name: Lemmy Person API
+  phrasing_intents:
+  - id: getPerson
+    intent: Get a user's profile
+    question: What profile details can I see for a Lemmy user?
+  - id: listPersons
+    intent: List users on the instance
+    question: Who are the users on this Lemmy instance?
+  phrasing_ops: 2
   slug: lemmy-person-api
 - baseURL: https://lemmy.world/api/v4
   baseurl_source: declared
   description: Creating and managing posts
   name: Lemmy Post API
+  phrasing_intents:
+  - id: getPost
+    intent: Get a post by ID
+    question: How do I fetch a single post by its ID?
+  - id: createPost
+    intent: Create a post in a community
+    question: How do I submit a link post to a community?
+  - id: editPost
+    intent: Edit a post
+    question: How do I change the title or URL of a post I created?
+  - id: deletePost
+    intent: Delete or restore a post
+    question: How do I delete a post I posted?
+  - id: listPosts
+    intent: List posts
+    question: What posts are showing up on the front page?
+  - id: likePost
+    intent: Vote on a post
+    question: How do I upvote or downvote a post?
+  - id: savePost
+    intent: Save or unsave a post
+    question: How do I bookmark a post to read later?
+  - id: createPostReport
+    intent: Report a post to moderators
+    question: How do I report a post for spam or abuse?
+  phrasing_ops: 8
   slug: lemmy-post-api
 - baseURL: https://lemmy.world/api/v4
   baseurl_source: declared
   description: Direct messaging between users
   name: Lemmy Private Messages API
+  phrasing_intents:
+  - id: createPrivateMessage
+    intent: Send a private message
+    question: How do I send a direct message to another Lemmy user?
+  - id: editPrivateMessage
+    intent: Edit a private message
+    question: Can I edit the content of a private message I sent?
+  - id: deletePrivateMessage
+    intent: Delete a private message
+    question: Can I delete a private message I sent?
+  phrasing_ops: 3
   slug: lemmy-private-messages-api
 - baseURL: https://lemmy.world/api/v4
   baseurl_source: declared
   description: Content reporting and moderation
   name: Lemmy Reports API
+  phrasing_intents:
+  - id: createPostReport
+    intent: Report a post to moderators
+    question: How do I report a post for breaking the rules?
+  - id: createCommentReport
+    intent: Report a comment to moderators
+    question: How do I report a comment on a post?
+  - id: listReports
+    intent: List content reports
+    question: What reports have been filed on my instance?
+  phrasing_ops: 3
   slug: lemmy-reports-api
 - baseURL: https://lemmy.world/api/v4
   baseurl_source: declared
   description: Search across posts, comments, communities, and users
   name: Lemmy Search API
+  phrasing_intents:
+  - id: search
+    intent: Search posts, comments, communities and users
+    question: How do I search the Lemmy network for a keyword?
+  phrasing_ops: 1
   slug: lemmy-search-api
 - baseURL: https://lemmy.world/api/v4
   baseurl_source: declared
   description: Site-level information and configuration
   name: Lemmy Site API
+  phrasing_intents:
+  - id: getSite
+    intent: Get site information
+    question: What is my instance's name, description and sidebar?
+  - id: createSite
+    intent: Create the site (initial setup)
+    question: How do I set up a new Lemmy instance for the first time?
+  - id: editSite
+    intent: Edit site settings
+    question: How do I turn off downvotes site-wide?
+  - id: getModLog
+    intent: Get the moderation log
+    question: What has been done to a particular user or community?
+  - id: getFederatedInstances
+    intent: List federated instances
+    question: Which instances does this instance federate with?
+  phrasing_ops: 5
   slug: lemmy-site-api
 artifact_total: 42
 collections:
@@ -166,6 +369,11 @@ collections:
   name: Lemmy REST Account Site API
   slug: open-lemmy-site-api
 common:
+- group: other
+  href: https://artifacts.apis.io/lemmy/capabilities/lemmy-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lemmy-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -281,18 +489,18 @@ modified: '2026-06-13'
 name: Lemmy
 nav: Providers
 network: true
-overview: 'Lemmy publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Admin API, Authentication API, and 11 more. Tagged areas include Community, Federated, Fediverse, Link Aggregator, and Open Source.
+overview: 'Lemmy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Account API, Admin API, Authentication API, and 11 more. Tagged areas include Community, Federated, Fediverse, Link Aggregator, and Open Source.
 
 
   The Lemmy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lemmy''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 13 more developer resources.'
+  Lemmy''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 14 more developer resources.'
 plans:
 - name: Lemmy Plans Pricing
   plan_count: 3
   slug: lemmy-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 6
   name: Lemmy Rate Limits
@@ -311,9 +519,31 @@ rules:
   slug: lemmy-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: -1.25
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.77
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 70.8
     catalog_earned_first_party: 0.0
     catalog_gap: 44.3
@@ -321,16 +551,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 70.8
+    contract_quality: 79.0
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 34.3
+  previous_composite: 35.8
   provenance:
     agentic_access: derived
     contracts:
@@ -344,8 +574,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

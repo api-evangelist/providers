@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.8
-  scored_at: '2026-11-06'
+  score: 15.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Vitality's production API gateway, running WSO2 API Manager at apis.vitality.co.uk (origin wso2-prd-apigw.tvc.vitality.co.uk:8243 behind an AWS load balancer in eu-west-1). The gateway is publicly res
@@ -123,6 +127,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/vitality-uk-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/vitality-uk/terms/vitality-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vitality-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vitality-uk/privacy/vitality-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vitality-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vitality-uk/eligibility/vitality-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vitality-uk-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/vitality-uk/data-license/vitality-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vitality-uk-data-license.yml
 created: '2026-07-25'
 description: 'Vitality is a United Kingdom health and life insurer, operating as VitalityHealth and VitalityLife under the Vitality umbrella brand and owned by the South African financial services group Discovery Limited. Formed from the 2004 PruHealth joint venture with Prudential and the 2010 acquisition of Standard Life Healthcare, and rebranded to Vitality in 2014, it is the UK''s third-largest private medical insurer behind Bupa and AXA, with roughly 1.9 million members and a shared-value model that prices private medical insurance, life cover and protection against member health and activity engagement. Its lines of business are private medical insurance, life insurance and protection, and workplace/employee benefits distributed through intermediaries, employee benefit consultants and bank partnerships rather than direct developer channels. Vitality''s API posture is partner-gated and undocumented in public: it has modernised onto a WSO2 API Manager platform to decouple core policy
   and member services from front-end applications and to shorten partner onboarding, and it runs a publicly resolvable production API gateway at apis.vitality.co.uk, but it publishes no self-serve developer portal, no API reference, no OpenAPI or Swagger definitions and no public quote, bind, issue or FNOL endpoints. Credentials are issued through commercial partner onboarding and the gateway''s OAuth2 client-credentials token endpoint rejects anonymous callers. There is no public ACORD, AL3 or NGDS reference for the UK entity, which is consistent with a life-and-health carrier in a market where ACORD adoption is concentrated in the London subscription market rather than in retail health and protection.'
@@ -135,18 +159,29 @@ network: true
 overview: 'Vitality is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Health Insurance, Life Insurance, and Employee Benefits.
 
 
-  Vitality''s developer surface includes support, authentication, and 14 more developer resources.'
-random_paper: 3
+  Vitality''s developer surface includes support, authentication, and 18 more developer resources.'
+random_paper: 11
 scopes:
-- name: Vitality Uk Scopes
+- name: Vitality Scopes
   scope_count: 5
   slug: vitality-uk-scopes
   summary_line: 5 scopes · authorizationCode/clientCredentials
 score:
   band: emerging
-  composite: 20.4
+  composite: 21.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    base: 19.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.68
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -154,12 +189,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -168,7 +203,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 20.4
+  previous_composite: 21.7
   provenance:
     conformance: first-party
   regulatory:
@@ -176,9 +211,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -187,11 +222,11 @@ score:
 screenshot: https://apis.io/screenshots/vitality-uk/vitality-uk-2026-09-02T170104.png
 security:
 - kind: authentication
-  name: Vitality Uk Authentication
+  name: Vitality Authentication
   slug: vitality-uk-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Vitality Uk Domain Security
+  name: Vitality Domain Security
   slug: vitality-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: vitality-uk

@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -21,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Amazon Privatelink Agentic Access
+  name: Amazon PrivateLink Agentic Access
   operation_count: 13
   slug: amazon-privatelink-agentic-access
   summary_line: 13 operations · 9 acting
@@ -68,7 +73,7 @@ apis:
   description: VPC endpoints (consumer side)
   name: Amazon PrivateLink VPC Endpoints API
   slug: amazon-privatelink-vpc-endpoints-api
-artifact_total: 90
+artifact_total: 91
 collections:
 - collection_type: postman
   name: Amazon PrivateLink Endpoint Connections API
@@ -95,6 +100,106 @@ collections:
   name: Amazon PrivateLink Endpoint Connections VPC Endpoints API
   slug: open-amazon-privatelink-vpc-endpoints-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-privatelink/rules/amazon-privatelink-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-privatelink-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-privatelink/rules/amazon-privatelink-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-privatelink-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-privatelink/rules/amazon-privatelink-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-privatelink-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-privatelink/vocabulary/amazon-privatelink-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-privatelink-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-privatelink/data-model/amazon-privatelink-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-privatelink-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-privatelink/cli/amazon-privatelink-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-privatelink-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-privatelink/changelog/amazon-privatelink-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-privatelink-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-privatelink/conventions/amazon-privatelink-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-privatelink-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-privatelink/conventions/amazon-privatelink-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-privatelink-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-privatelink/errors/amazon-privatelink-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-privatelink-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-privatelink/conformance/amazon-privatelink-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-privatelink-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-privatelink/llms/amazon-privatelink-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-privatelink-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-privatelink/well-known/amazon-privatelink-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-privatelink-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-privatelink/well-known/amazon-privatelink-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-privatelink-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-privatelink/hosts/amazon-privatelink-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-privatelink-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-privatelink/vendors/amazon-privatelink-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-privatelink-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/vpc/latest/privatelink/getting-started.html
 - group: commercial
   href: https://artifacts.apis.io/amazon-privatelink/plans/amazon-privatelink-plans-pricing.yml
   title: ''
@@ -468,62 +573,82 @@ common:
   title: ''
   type: Examples
   url: examples/amazon-privatelink-vpc-endpoint-example.json
+- group: commercial
+  href: https://artifacts.apis.io/amazon-privatelink/terms/amazon-privatelink-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-privatelink-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-privatelink/compliance/amazon-privatelink-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-privatelink-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-privatelink/eligibility/amazon-privatelink-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-privatelink-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-privatelink/ai-preferences/amazon-privatelink-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-privatelink-ai-preferences.yml
 created: '2026-03-16'
 description: AWS PrivateLink provides private connectivity between virtual private clouds (VPCs), AWS services, and your on-premises networks without exposing your traffic to the public internet. It makes it easy to connect services across different accounts and VPCs to simplify your network architecture while maintaining security and compliance.
 examples:
 - key_count: 2
-  name: Amazon Privatelink Accept Vpc Endpoint Connections Request Example
+  name: Amazon PrivateLink Accept Vpc Endpoint Connections Request Example
   slug: amazon-privatelink-accept-vpc-endpoint-connections-request-example
 - key_count: 7
-  name: Amazon Privatelink Create Vpc Endpoint Request Example
+  name: Amazon PrivateLink Create Vpc Endpoint Request Example
   slug: amazon-privatelink-create-vpc-endpoint-request-example
 - key_count: 1
-  name: Amazon Privatelink Create Vpc Endpoint Result Example
+  name: Amazon PrivateLink Create Vpc Endpoint Result Example
   slug: amazon-privatelink-create-vpc-endpoint-result-example
 - key_count: 4
-  name: Amazon Privatelink Create Vpc Endpoint Service Configuration Request Example
+  name: Amazon PrivateLink Create Vpc Endpoint Service Configuration Request Example
   slug: amazon-privatelink-create-vpc-endpoint-service-configuration-request-example
 - key_count: 1
-  name: Amazon Privatelink Create Vpc Endpoint Service Configuration Result Example
+  name: Amazon PrivateLink Create Vpc Endpoint Service Configuration Result Example
   slug: amazon-privatelink-create-vpc-endpoint-service-configuration-result-example
 - key_count: 1
-  name: Amazon Privatelink Delete Vpc Endpoint Service Configurations Request Example
+  name: Amazon PrivateLink Delete Vpc Endpoint Service Configurations Request Example
   slug: amazon-privatelink-delete-vpc-endpoint-service-configurations-request-example
 - key_count: 1
-  name: Amazon Privatelink Delete Vpc Endpoints Request Example
+  name: Amazon PrivateLink Delete Vpc Endpoints Request Example
   slug: amazon-privatelink-delete-vpc-endpoints-request-example
 - key_count: 2
-  name: Amazon Privatelink Describe Vpc Endpoint Connections Result Example
+  name: Amazon PrivateLink Describe Vpc Endpoint Connections Result Example
   slug: amazon-privatelink-describe-vpc-endpoint-connections-result-example
 - key_count: 3
-  name: Amazon Privatelink Describe Vpc Endpoint Services Result Example
+  name: Amazon PrivateLink Describe Vpc Endpoint Services Result Example
   slug: amazon-privatelink-describe-vpc-endpoint-services-result-example
 - key_count: 2
-  name: Amazon Privatelink Describe Vpc Endpoints Result Example
+  name: Amazon PrivateLink Describe Vpc Endpoints Result Example
   slug: amazon-privatelink-describe-vpc-endpoints-result-example
 - key_count: 3
-  name: Amazon Privatelink Modify Vpc Endpoint Request Example
+  name: Amazon PrivateLink Modify Vpc Endpoint Request Example
   slug: amazon-privatelink-modify-vpc-endpoint-request-example
 - key_count: 3
-  name: Amazon Privatelink Modify Vpc Endpoint Service Configuration Request Example
+  name: Amazon PrivateLink Modify Vpc Endpoint Service Configuration Request Example
   slug: amazon-privatelink-modify-vpc-endpoint-service-configuration-request-example
 - key_count: 3
-  name: Amazon Privatelink Modify Vpc Endpoint Service Permissions Request Example
+  name: Amazon PrivateLink Modify Vpc Endpoint Service Permissions Request Example
   slug: amazon-privatelink-modify-vpc-endpoint-service-permissions-request-example
 - key_count: 2
-  name: Amazon Privatelink Reject Vpc Endpoint Connections Request Example
+  name: Amazon PrivateLink Reject Vpc Endpoint Connections Request Example
   slug: amazon-privatelink-reject-vpc-endpoint-connections-request-example
 - key_count: 8
-  name: Amazon Privatelink Service Configuration Example
+  name: Amazon PrivateLink Service Configuration Example
   slug: amazon-privatelink-service-configuration-example
 - key_count: 8
-  name: Amazon Privatelink Service Detail Example
+  name: Amazon PrivateLink Service Detail Example
   slug: amazon-privatelink-service-detail-example
 - key_count: 5
-  name: Amazon Privatelink Vpc Endpoint Connection Example
+  name: Amazon PrivateLink Vpc Endpoint Connection Example
   slug: amazon-privatelink-vpc-endpoint-connection-example
 - key_count: 9
-  name: Amazon Privatelink Vpc Endpoint Example
+  name: Amazon PrivateLink Vpc Endpoint Example
   slug: amazon-privatelink-vpc-endpoint-example
 features:
 - description: Connect to AWS services and endpoint services without using public IP addresses or internet gateways.
@@ -545,7 +670,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Privatelink Finops
+  name: Amazon PrivateLink Finops
   primary_unit: gb of data processed
   service_category: ''
   slug: amazon-privatelink-finops
@@ -607,58 +732,58 @@ json_schemas:
   property_count: 9
   slug: amazon-privatelink-vpc-endpoint
 json_structures:
-- name: Amazon Privatelink Accept Vpc Endpoint Connections Request Structure
+- name: Amazon PrivateLink Accept Vpc Endpoint Connections Request Structure
   property_count: 2
   slug: amazon-privatelink-accept-vpc-endpoint-connections-request-structure
-- name: Amazon Privatelink Create Vpc Endpoint Request Structure
+- name: Amazon PrivateLink Create Vpc Endpoint Request Structure
   property_count: 7
   slug: amazon-privatelink-create-vpc-endpoint-request-structure
-- name: Amazon Privatelink Create Vpc Endpoint Result Structure
+- name: Amazon PrivateLink Create Vpc Endpoint Result Structure
   property_count: 1
   slug: amazon-privatelink-create-vpc-endpoint-result-structure
-- name: Amazon Privatelink Create Vpc Endpoint Service Configuration Request Structure
+- name: Amazon PrivateLink Create Vpc Endpoint Service Configuration Request Structure
   property_count: 4
   slug: amazon-privatelink-create-vpc-endpoint-service-configuration-request-structure
-- name: Amazon Privatelink Create Vpc Endpoint Service Configuration Result Structure
+- name: Amazon PrivateLink Create Vpc Endpoint Service Configuration Result Structure
   property_count: 1
   slug: amazon-privatelink-create-vpc-endpoint-service-configuration-result-structure
-- name: Amazon Privatelink Delete Vpc Endpoint Service Configurations Request Structure
+- name: Amazon PrivateLink Delete Vpc Endpoint Service Configurations Request Structure
   property_count: 1
   slug: amazon-privatelink-delete-vpc-endpoint-service-configurations-request-structure
-- name: Amazon Privatelink Delete Vpc Endpoints Request Structure
+- name: Amazon PrivateLink Delete Vpc Endpoints Request Structure
   property_count: 1
   slug: amazon-privatelink-delete-vpc-endpoints-request-structure
-- name: Amazon Privatelink Describe Vpc Endpoint Connections Result Structure
+- name: Amazon PrivateLink Describe Vpc Endpoint Connections Result Structure
   property_count: 2
   slug: amazon-privatelink-describe-vpc-endpoint-connections-result-structure
-- name: Amazon Privatelink Describe Vpc Endpoint Services Result Structure
+- name: Amazon PrivateLink Describe Vpc Endpoint Services Result Structure
   property_count: 3
   slug: amazon-privatelink-describe-vpc-endpoint-services-result-structure
-- name: Amazon Privatelink Describe Vpc Endpoints Result Structure
+- name: Amazon PrivateLink Describe Vpc Endpoints Result Structure
   property_count: 2
   slug: amazon-privatelink-describe-vpc-endpoints-result-structure
-- name: Amazon Privatelink Modify Vpc Endpoint Request Structure
+- name: Amazon PrivateLink Modify Vpc Endpoint Request Structure
   property_count: 3
   slug: amazon-privatelink-modify-vpc-endpoint-request-structure
-- name: Amazon Privatelink Modify Vpc Endpoint Service Configuration Request Structure
+- name: Amazon PrivateLink Modify Vpc Endpoint Service Configuration Request Structure
   property_count: 3
   slug: amazon-privatelink-modify-vpc-endpoint-service-configuration-request-structure
-- name: Amazon Privatelink Modify Vpc Endpoint Service Permissions Request Structure
+- name: Amazon PrivateLink Modify Vpc Endpoint Service Permissions Request Structure
   property_count: 3
   slug: amazon-privatelink-modify-vpc-endpoint-service-permissions-request-structure
-- name: Amazon Privatelink Reject Vpc Endpoint Connections Request Structure
+- name: Amazon PrivateLink Reject Vpc Endpoint Connections Request Structure
   property_count: 2
   slug: amazon-privatelink-reject-vpc-endpoint-connections-request-structure
-- name: Amazon Privatelink Service Configuration Structure
+- name: Amazon PrivateLink Service Configuration Structure
   property_count: 8
   slug: amazon-privatelink-service-configuration-structure
-- name: Amazon Privatelink Service Detail Structure
+- name: Amazon PrivateLink Service Detail Structure
   property_count: 8
   slug: amazon-privatelink-service-detail-structure
-- name: Amazon Privatelink Vpc Endpoint Connection Structure
+- name: Amazon PrivateLink Vpc Endpoint Connection Structure
   property_count: 5
   slug: amazon-privatelink-vpc-endpoint-connection-structure
-- name: Amazon Privatelink Vpc Endpoint Structure
+- name: Amazon PrivateLink Vpc Endpoint Structure
   property_count: 9
   slug: amazon-privatelink-vpc-endpoint-structure
 jsonld:
@@ -667,25 +792,25 @@ jsonld:
   property_count: 34
   slug: amazon-privatelink-context
 layout: provider
-modified: '2026-09-16'
+modified: '2026-11-11'
 name: Amazon PrivateLink
 nav: Providers
 network: true
 overview: 'Amazon PrivateLink is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Endpoint Connections API, Endpoint Services API, Principals API, and 1 more. Tagged areas include Amazon Web Services, Networking, Private Connectivity, Security, and VPC.
 
 
-  The Amazon PrivateLink catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon PrivateLink catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon PrivateLink''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 70 more developer resources.'
+  Amazon PrivateLink''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 95 more developer resources.'
 plans:
-- name: Amazon Privatelink Plans Pricing
+- name: Amazon PrivateLink Plans Pricing
   plan_count: 6
   slug: amazon-privatelink-plans-pricing
 random_paper: 12
 rate_limits:
-- limit_count: 5
-  name: Amazon Privatelink Rate Limits
+- limit_count: 11
+  name: Amazon PrivateLink Rate Limits
   slug: amazon-privatelink-rate-limits
 rules:
 - authorship: generated
@@ -700,6 +825,18 @@ rules:
     warn: 4
   slug: amazon-privatelink-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon PrivateLink API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-privatelink-rules
+- authorship: generated
   effective_rule_count: 63
   extends:
   - spectral:oas
@@ -712,39 +849,58 @@ rules:
     warn: 10
   slug: amazon-privatelink-spectral-rules
 score:
-  band: developing
-  composite: 51.3
+  band: strong
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.6
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 78.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 37.0
+    artifact_dirs: 41
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 24.2
-    developer_ergonomics: 46.4
-    discoverability: 71.4
-    operational_transparency: 36.8
-  previous_composite: 51.3
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 34.5
+    developer_ergonomics: 53.6
+    discoverability: 91.1
+    operational_transparency: 71.4
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 5
       marker_coverage: 100.0
       total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -752,19 +908,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-privatelink/amazon-privatelink-2026-06-20T171800.png
 security:
 - kind: authentication
-  name: Amazon Privatelink Authentication
+  name: Amazon PrivateLink Authentication
   slug: amazon-privatelink-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Privatelink Domain Security
+  name: Amazon PrivateLink Domain Security
   slug: amazon-privatelink-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Privatelink Vulnerability Disclosure
+  name: Amazon PrivateLink Vulnerability Disclosure
   slug: amazon-privatelink-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Privatelink Trust Center
+  name: Amazon PrivateLink Trust Center
   slug: amazon-privatelink-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-privatelink

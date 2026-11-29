@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.5
-  scored_at: '2026-11-06'
+  score: 58.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 5
@@ -399,6 +403,16 @@ common:
   title: ''
   type: Overlay
   url: overlays/lightrun-public-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/lightrun/privacy/lightrun-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lightrun-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/lightrun/deprecation/lightrun-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/lightrun-deprecation-policy.yml
 created: '2026-07-17'
 description: Lightrun is a developer-native observability and live-debugging platform. Language agents embedded in a running JVM, Python, Node.js or .NET process accept dynamic actions — logs, snapshots, counters, tic-toc timings and custom metrics — placed on a file and line while the application keeps serving traffic, so engineers can inspect production behavior without redeploying, restarting or attaching a traditional debugger. The platform is driven from JetBrains, VS Code and Visual Studio plugins, a Java CLI, a bearer-authenticated Public REST API, and a published MCP server that gives AI coding assistants live runtime context. Around that core it adds agent-pool RBAC, PII redaction, SSO and SCIM provisioning, and a Dynamic SBOM surface that reports which third-party packages are actually reachable at runtime.
 finops:
@@ -419,18 +433,18 @@ modified: '2026-10-06'
 name: Lightrun
 nav: Providers
 network: true
-overview: 'Lightrun publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Agent Pools API, Agents API, and 17 more. Tagged areas include Company, Developer Tools, Observability, Debugging, and Monitoring.
+overview: 'Lightrun publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Actions API, Agent Pools API, Agents API, and 17 more. Tagged areas include Company, Developer Tools, Observability, Debugging, and Monitoring.
 
 
   The Lightrun catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lightrun''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 32 more developer resources.'
+  Lightrun''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 34 more developer resources.'
 plans:
 - name: Lightrun Plans Pricing
   plan_count: 5
   slug: lightrun-plans-pricing
-random_paper: 13
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -451,23 +465,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 65.3
+  composite: 63.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.2
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 59.5
+    contract_quality: 62.1
     developer_ergonomics: 75.0
     discoverability: 75.0
-    operational_transparency: 42.1
-  previous_composite: 64.1
+    operational_transparency: 45.2
+  previous_composite: 63.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -483,9 +514,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

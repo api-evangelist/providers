@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 6
   human_in_the_loop: 0
-  name: Coreweave Agentic Access
-  operation_count: 5
+  name: CoreWeave Agentic Access
+  operation_count: 10
   slug: coreweave-agentic-access
-  summary_line: 5 operations · 3 acting
-api_count: 2
+  summary_line: 10 operations · 6 acting
+api_count: 1
 apis:
 - description: The CKS API provisions and manages CoreWeave Kubernetes Service clusters and node pools on bare-metal GPU and CPU hardware. It exposes operations for cluster lifecycle, node pool configuration, and ha
   name: CoreWeave Kubernetes Service API
@@ -63,12 +67,19 @@ apis:
 - description: The Sandbox Control Plane API provisions ephemeral compute sandboxes for short-lived, isolated workloads on CoreWeave infrastructure.
   name: CoreWeave Sandbox Control Plane API
   slug: sandbox-api
-- baseURL: https://api.coreweave.com
-  baseurl_source: spec
-  description: CKS cluster lifecycle operations
-  name: CoreWeave Clusters API
-  slug: coreweave-clusters-api
-artifact_total: 28
+- description: The Freshdesk API from CoreWeave — 1 operation(s) for freshdesk.
+  name: CoreWeave Freshdesk API
+  slug: coreweave-freshdesk-api
+- description: The Healthz API from CoreWeave — 1 operation(s) for healthz.
+  name: CoreWeave Healthz API
+  slug: coreweave-healthz-api
+- description: The Reconcile API from CoreWeave — 1 operation(s) for reconcile.
+  name: CoreWeave Reconcile API
+  slug: coreweave-reconcile-api
+- description: The Webhooks API from CoreWeave — 2 operation(s) for webhooks.
+  name: CoreWeave Webhooks API
+  slug: coreweave-webhooks-api
+artifact_total: 31
 collections:
 - collection_type: open
   name: CoreWeave Kubernetes Service (CKS) Clusters API
@@ -181,6 +192,11 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.coreweave.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/coreweave/compliance/coreweave-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/coreweave-compliance.yml
 created: '2026-05-23'
 description: CoreWeave is a specialized GPU cloud purpose-built for AI workloads, offering managed Kubernetes (CKS), Slurm-on-Kubernetes (SUNK), dedicated and serverless inference, AI Object Storage, distributed VAST file storage, HPC InfiniBand interconnect, and a Sandbox product. CoreWeave's control plane is Kubernetes-native and exposes APIs for CKS clusters, Inference deployments and gateways, VPCs, Object Storage, and Sandbox control.
 features:
@@ -201,7 +217,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Coreweave Finops
+  name: CoreWeave Finops
   primary_unit: hour
   service_category: ''
   slug: coreweave-finops
@@ -221,24 +237,24 @@ modified: '2026-05-23'
 name: CoreWeave
 nav: Providers
 network: true
-overview: 'CoreWeave publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clusters API, and 5 more. Tagged areas include Artificial Intelligence, Cloud, GPU, HPC, and Inference.
+overview: 'CoreWeave publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Freshdesk API, Healthz API, Reconcile API, and 6 more. Tagged areas include Artificial Intelligence, Cloud, GPU, HPC, and Inference.
 
 
   The CoreWeave catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CoreWeave''s developer surface includes authentication, documentation, developer portal, pricing, engineering blog, support, code examples, and 17 more developer resources.'
+  CoreWeave''s developer surface includes authentication, documentation, developer portal, pricing, engineering blog, support, code examples, and 18 more developer resources.'
 plans:
-- name: Coreweave Plans Pricing
+- name: CoreWeave Plans Pricing
   plan_count: 25
   slug: coreweave-plans-pricing
-- name: Coreweave Price Estimates
+- name: CoreWeave Price Estimates
   plan_count: 0
   slug: coreweave-price-estimates
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 2
-  name: Coreweave Rate Limits
+  name: CoreWeave Rate Limits
   slug: coreweave-rate-limits
 rules:
 - authorship: generated
@@ -255,38 +271,61 @@ rules:
   slug: coreweave-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.23
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 13.6
-    contract_quality: 41.8
+    contract_quality: 43.2
     developer_ergonomics: 47.6
     discoverability: 64.3
-    operational_transparency: 23.7
-  previous_composite: 41.6
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
     contracts:
-      callable: 50.0
+      callable: 40.0
       derived: 0
-      marker_coverage: 57.1
-      total: 7
+      marker_coverage: 0.0
+      total: 6
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -294,15 +333,15 @@ score:
 screenshot: https://apis.io/screenshots/coreweave/coreweave-2026-06-20T175029.png
 security:
 - kind: authentication
-  name: Coreweave Authentication
+  name: CoreWeave Authentication
   slug: coreweave-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Coreweave Domain Security
+  name: CoreWeave Domain Security
   slug: coreweave-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Coreweave Trust Center
+  name: CoreWeave Trust Center
   slug: coreweave-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
 slug: coreweave

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-06'
+  score: 4.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Key-authenticated REST API to ingest content into a knowledge base, run semantic search with AI-generated answers, and generate verified content. Authenticated with an X-API-Key header (keys prefixed '
@@ -152,10 +156,21 @@ overview: 'Senso.ai is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   Senso.ai''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, CLI, authentication, and 13 more developer resources.'
-random_paper: 10
+random_paper: 0
 score:
   band: emerging
-  composite: 19.5
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 19.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.92
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -170,8 +185,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 55.4
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 19.5
+    operational_transparency: 4.8
+  previous_composite: 18.9
   provenance:
     conformance: derived
     mcp: first-party
@@ -181,9 +196,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -192,11 +207,11 @@ score:
 screenshot: https://apis.io/screenshots/sensoai/sensoai-2026-09-02T154912.png
 security:
 - kind: authentication
-  name: Sensoai Authentication
+  name: Senso.ai Authentication
   slug: sensoai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Sensoai Domain Security
+  name: Senso.ai Domain Security
   slug: sensoai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

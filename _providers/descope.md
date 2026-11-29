@@ -22,33 +22,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 350
-  human_in_the_loop: 8
+- acting_count: 348
+  human_in_the_loop: 7
   name: Descope Agentic Access
   operation_count: 459
   slug: descope-agentic-access
-  summary_line: 459 operations · 350 acting · 8 human-in-the-loop
+  summary_line: 459 operations · 348 acting · 7 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.descope.com
@@ -443,6 +447,26 @@ common:
   title: ''
   type: Documentation
   url: https://docs.descope.com
+- group: commercial
+  href: https://artifacts.apis.io/descope/terms/descope-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/descope-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/descope/privacy/descope-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/descope-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/descope/eligibility/descope-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/descope-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/descope/ai-preferences/descope-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/descope-ai-preferences.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Descope is a customer and agentic identity access management (CIAM) platform founded in 2022 by veterans of Sentrigo and Demisto (acquired by Palo Alto Networks). Its signature is drag-and-drop Descope Flows — a visual authentication-flow builder — paired with passwordless methods (passkeys, magic link, OTP, social, biometric), risk-based MFA, SSO/SAML/SCIM, fine-grained authorization, and a growing Agentic Identity Hub that issues scoped OAuth tokens to AI agents and MCP servers. Descope ships SDKs for every mainstream language and framework, a CLI, Terraform/Pulumi providers, self-hostable hosted-auth app, and prebuilt migration tools from Auth0, Cognito, Firebase, and Keycloak. Free tier covers 7,500 MAUs forever; paid tiers start at $249/month.
 features:
@@ -508,13 +532,13 @@ modified: '2026-09-16'
 name: Descope
 nav: Providers
 network: true
-overview: 'Descope publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Auth API, Custom Attributes API, and 12 more. Tagged areas include Authentication, Identity, CIAM, Passwordless, and Passkeys.
+overview: 'Descope publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Apps API, Auth API, Custom Attributes API, and 12 more. Tagged areas include Authentication, Identity, CIAM, Passwordless, and Passkeys.
 
 
   The Descope catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Descope''s developer surface includes authentication, developer portal, documentation, getting-started guide, API reference, developer console, signup flow, and 57 more developer resources.'
+  Descope''s developer surface includes authentication, developer portal, documentation, getting-started guide, API reference, developer console, signup flow, and 61 more developer resources.'
 plans:
 - name: Descope Plans Pricing
   plan_count: 4
@@ -522,7 +546,7 @@ plans:
 - name: Descope Price Estimates
   plan_count: 0
   slug: descope-price-estimates
-random_paper: 19
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -538,9 +562,26 @@ rules:
   slug: descope-rules
 score:
   band: strong
-  composite: 66.0
+  composite: 65.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.96
+      facet: upsert
+      mean: 7.06
+      score: 66.7
+      weight: 0.1
+    base: 59.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.58
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 28
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -548,13 +589,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 13.6
-    contract_quality: 45.6
+    contract_quality: 49.9
     developer_ergonomics: 88.1
     discoverability: 68.3
-    operational_transparency: 21.1
-  previous_composite: 66.0
+    operational_transparency: 23.8
+  previous_composite: 65.6
   provenance:
     agentic_access: derived
     contracts:
@@ -568,9 +609,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

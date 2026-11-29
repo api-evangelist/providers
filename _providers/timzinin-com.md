@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.timzinin.com
@@ -687,6 +691,11 @@ apis:
   slug: timzinin-com-zinin-m2m-hub-api
 artifact_total: 135
 common:
+- group: agent
+  href: https://artifacts.apis.io/timzinin-com/mcp/timzinin-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/timzinin-com-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/timzinin-com/rules/timzinin-com-rules.yml
   title: ''
@@ -768,6 +777,16 @@ common:
   title: ''
   type: Website
   url: https://timzinin.com/
+- group: commercial
+  href: https://artifacts.apis.io/timzinin-com/terms/timzinin-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/timzinin-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/timzinin-com/privacy/timzinin-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/timzinin-com-privacy-policy.yml
 created: '2026-10-29'
 description: Tim Zinin is an AI Transformation Expert who builds multi‑agent systems, trains founders on AI, and automates business processes. He operates several AI agents in production, has conducted thousands of tests, and offers consulting services. The company focuses on AI business transformation, multi‑agent AI systems, process automation, and generative engine optimization.
 image: https://timzinin.com/tim-zinin.jpg
@@ -781,17 +800,17 @@ modified: '2026-10-29'
 name: timzinin-com
 nav: Providers
 network: true
-overview: 'timzinin-com publishes 129 API contracts indexed on the [APIs.io](https://apis.io/) network, including Afad Earthquake Operations Router API, Ai Answer Change Alert API, Ai Crawler Access Checker API, and 126 more. Tagged areas include Company, Artificial Intelligence, Transformation, Multi-Agent, and Automation.
+overview: 'timzinin-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 129 APIs, including Afad Earthquake Operations Router API, Ai Answer Change Alert API, Ai Crawler Access Checker API, and 126 more. Tagged areas include Company, Artificial Intelligence, Transformation, Multi-Agent, and Automation.
 
 
   The timzinin-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  timzinin-com''s developer surface includes authentication and 16 more developer resources.'
-random_paper: 22
+  timzinin-com''s developer surface includes authentication and 19 more developer resources.'
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Timzinin Com Rate Limits
+  name: timzinin-com Rate Limits
   slug: timzinin-com-rate-limits
 rules:
 - authorship: generated
@@ -808,29 +827,46 @@ rules:
   slug: timzinin-com-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 30.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.28
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 44.0
+    contract_quality: 45.4
     developer_ergonomics: 18.3
-    discoverability: 73.2
-    operational_transparency: 2.6
+    discoverability: 75.0
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.7
+  previous_composite: 33.3
   provenance:
     conformance: derived
     contracts:
@@ -838,16 +874,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 129
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -855,11 +891,11 @@ score:
 screenshot: https://apis.io/screenshots/timzinin-com/timzinin-com-2026-11-03T144758.png
 security:
 - kind: authentication
-  name: Timzinin Com Authentication
+  name: timzinin-com Authentication
   slug: timzinin-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Timzinin Com Domain Security
+  name: timzinin-com Domain Security
   slug: timzinin-com-domain-security
   summary_line: TLSv1.3
 skill_count: 1

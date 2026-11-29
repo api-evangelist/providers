@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The Rental business line of the EHI API Marketplace, covering Enterprise Rent-A-Car's network of neighborhood and airport branches. The public overview page describes the capabilities as vehicle renta
@@ -150,6 +154,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/enterprise-mobility
+- group: commercial
+  href: https://artifacts.apis.io/enterprise-mobility/terms/enterprise-mobility-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/enterprise-mobility-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/enterprise-mobility/privacy/enterprise-mobility-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/enterprise-mobility-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/enterprise-mobility/eligibility/enterprise-mobility-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/enterprise-mobility-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/enterprise-mobility/data-license/enterprise-mobility-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/enterprise-mobility-data-license.yml
 created: '2026-07-28'
 description: 'Enterprise Mobility is the Clayton, Missouri parent of Enterprise Rent-A-Car, National Car Rental and Alamo Rent a Car, and the largest car rental provider in the world — 90,000+ team members, 9,500+ rental branches across more than 90 countries and territories, a global fleet of over 2.4 million vehicles and $39 billion in 2025 fiscal-year revenue. Beyond leisure and corporate car rental it operates fleet management, flexible vehicle hire, carsharing, vanpooling, truck rental, car sales, vehicle subscription and the ARMS / Entegral replacement-rental technology used by insurers, collision repairers and dealerships. In the United States travel distribution chain it is a ground-transportation supplier whose inventory reaches buyers through GDS and OTA intermediaries, corporate travel programs and its own direct brand sites, rather than through any published public booking API. Its API posture is partner-gated and honestly so: EHI runs a real API Marketplace at developer.ehi.com
   with public marketing overviews for three business lines — Rental, Replacement Rental and Commute — but the API catalog, API specs, guides and release notes all sit behind Azure AD B2C sign-in and the portal states access is for "an Enterprise employee or trusted Partner" who should "contact your account manager ... to request access". No OpenAPI is published for those business lines; probes of /openapi.json, /swagger.json, /api-docs and /.well-known/ return AEM soft-404 HTML or 404. What is public is the plumbing around the gate: the production API gateway at api.ehi.com is a live Kong Gateway behind Imperva, the marketplace''s own experience API publishes three POST endpoints in the portal''s anonymous page source, the Azure AD B2C tenant serves two readable OpenID Connect discovery documents, and the sign-in link enumerates fourteen OAuth scopes covering catalog search, client-application registration and authorization requests. The published API License Agreement grants only a "limited,
@@ -163,18 +187,29 @@ network: true
 overview: 'Enterprise Mobility is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, United States, Car Rental, Ground Transportation, and Mobility.
 
 
-  Enterprise Mobility''s developer surface includes developer portal, documentation, authentication, support, engineering blog, and 16 more developer resources.'
-random_paper: 15
+  Enterprise Mobility''s developer surface includes developer portal, documentation, authentication, support, engineering blog, and 20 more developer resources.'
+random_paper: 5
 scopes:
 - name: Enterprise Mobility Scopes
   scope_count: 14
   slug: enterprise-mobility-scopes
   summary_line: 14 scopes · authorizationCode
 score:
-  band: emerging
-  composite: 25.5
+  band: thin
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.83
+      facet: regulatory
+      mean: 16.6
+      score: 42.1
+      weight: 0.15
+    base: 23.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.07
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -182,12 +217,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 62.5
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -195,7 +230,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.5
+  previous_composite: 27.1
   provenance:
     conformance: first-party
   regulatory:
@@ -204,8 +239,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 42.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

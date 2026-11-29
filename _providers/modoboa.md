@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 140
   human_in_the_loop: 4
@@ -226,7 +230,7 @@ apis:
   description: The webmail API from Modoboa — 28 operation(s) for webmail.
   name: Modoboa Webmail API
   slug: modoboa-webmail-api
-artifact_total: 51
+artifact_total: 111
 common:
 - group: other
   href: https://artifacts.apis.io/modoboa/capabilities/modoboa-capability-edges.yml
@@ -326,6 +330,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/modoboa
+- group: commercial
+  href: https://artifacts.apis.io/modoboa/terms/modoboa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/modoboa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/modoboa/privacy/modoboa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modoboa-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/modoboa/data-license/modoboa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/modoboa-data-license.yml
 created: '2026-10-28'
 description: Modoboa is an open-source mail hosting and management platform that provides a modern web interface for managing email domains, mailboxes, and related services. It integrates with Postfix and Dovecot, offering RESTful API access for automation and third‑party integration, and supports features such as DKIM, DMARC, SPF, and user-friendly administration tools.
 image: https://modoboa.org/static/img/modoboa_text.da2b75b20668.png
@@ -336,15 +355,195 @@ json_schemas:
 - name: Account
   property_count: 19
   slug: modoboa-account
+- name: AddressBook
+  property_count: 5
+  slug: modoboa-address-book
+- name: AlarmBulkDelete
+  property_count: 1
+  slug: modoboa-alarm-bulk-delete
+- name: Alarm
+  property_count: 8
+  slug: modoboa-alarm
+- name: AlarmSwitchStatus
+  property_count: 1
+  slug: modoboa-alarm-switch-status
+- name: Alias
+  property_count: 8
+  slug: modoboa-alias
+- name: AppParameters
+  property_count: 2
+  slug: modoboa-app-parameters
+- name: Application
+  property_count: 3
+  slug: modoboa-application
+- name: ARMessage
+  property_count: 7
+  slug: modoboa-armessage
+- name: Attendee
+  property_count: 2
+  slug: modoboa-attendee
+- name: Category
+  property_count: 2
+  slug: modoboa-category
+- name: Contact
+  property_count: 16
+  slug: modoboa-contact
+- name: CSVIdentityImport
+  property_count: 4
+  slug: modoboa-csvidentity-import
+- name: DomainAlias
+  property_count: 4
+  slug: modoboa-domain-alias
 - name: Domain
   property_count: 26
   slug: modoboa-domain
+- name: EmailAddressWithName
+  property_count: 4
+  slug: modoboa-email-address-with-name
+- name: EmailProvider
+  property_count: 6
+  slug: modoboa-email-provider
+- name: Email
+  property_count: 16
+  slug: modoboa-email
+- name: FIDO
+  property_count: 5
+  slug: modoboa-fido
+- name: FrontendPluginManifest
+  property_count: 6
+  slug: modoboa-frontend-plugin-manifest
+- name: GetAccountCredentials
+  property_count: 1
+  slug: modoboa-get-account-credentials
+- name: Identity
+  property_count: 7
+  slug: modoboa-identity
+- name: Log
+  property_count: 4
+  slug: modoboa-log
+- name: Mailbox
+  property_count: 8
+  slug: modoboa-mailbox
+- name: Maillog
+  property_count: 8
+  slug: modoboa-maillog
+- name: MarkMessageSelection
+  property_count: 3
+  slug: modoboa-mark-message-selection
+- name: MessageIdentifier
+  property_count: 3
+  slug: modoboa-message-identifier
+- name: Message
+  property_count: 4
+  slug: modoboa-message
+- name: Migration
+  property_count: 4
+  slug: modoboa-migration
+- name: ModoboaComponent
+  property_count: 7
+  slug: modoboa-modoboa-component
+- name: NewsFeedEntry
+  property_count: 3
+  slug: modoboa-news-feed-entry
+- name: Notification
+  property_count: 6
+  slug: modoboa-notification
+- name: PaginatedAlarmList
+  property_count: 4
+  slug: modoboa-paginated-alarm-list
+- name: PaginatedAliasList
+  property_count: 4
+  slug: modoboa-paginated-alias-list
+- name: PaginatedContactList
+  property_count: 4
+  slug: modoboa-paginated-contact-list
+- name: PaginatedLogList
+  property_count: 4
+  slug: modoboa-paginated-log-list
+- name: PaginatedMaillogList
+  property_count: 4
+  slug: modoboa-paginated-maillog-list
+- name: PaginatedMessageList
+  property_count: 6
+  slug: modoboa-paginated-message-list
+- name: PaginatedThreadList
+  property_count: 9
+  slug: modoboa-paginated-thread-list
+- name: Parameter
+  property_count: 6
+  slug: modoboa-parameter
+- name: PatchedAlarmSwitchStatus
+  property_count: 1
+  slug: modoboa-patched-alarm-switch-status
+- name: PatchedAlias
+  property_count: 8
+  slug: modoboa-patched-alias
+- name: PatchedARMessage
+  property_count: 7
+  slug: modoboa-patched-armessage
+- name: PatchedCategory
+  property_count: 2
+  slug: modoboa-patched-category
+- name: PatchedContact
+  property_count: 16
+  slug: modoboa-patched-contact
+- name: PatchedDomainAlias
+  property_count: 4
+  slug: modoboa-patched-domain-alias
 - name: PatchedDomain
   property_count: 26
   slug: modoboa-patched-domain
+- name: PatchedEmailProvider
+  property_count: 6
+  slug: modoboa-patched-email-provider
+- name: PatchedFIDO
+  property_count: 5
+  slug: modoboa-patched-fido
+- name: PatchedPolicy
+  property_count: 6
+  slug: modoboa-patched-policy
+- name: PatchedRelayDomain
+  property_count: 7
+  slug: modoboa-patched-relay-domain
+- name: PatchedResources
+  property_count: 6
+  slug: modoboa-patched-resources
+- name: PatchedSenderAddress
+  property_count: 3
+  slug: modoboa-patched-sender-address
 - name: PatchedWritableAccount
   property_count: 17
   slug: modoboa-patched-writable-account
+- name: Policy
+  property_count: 6
+  slug: modoboa-policy
+- name: RelayDomain
+  property_count: 7
+  slug: modoboa-relay-domain
+- name: Resources
+  property_count: 6
+  slug: modoboa-resources
+- name: SaveEmail
+  property_count: 10
+  slug: modoboa-save-email
+- name: SendEmail
+  property_count: 16
+  slug: modoboa-send-email
+- name: SenderAddress
+  property_count: 3
+  slug: modoboa-sender-address
+- name: Statistics
+  property_count: 4
+  slug: modoboa-statistics
+- name: ThemeLogoUpload
+  property_count: 2
+  slug: modoboa-theme-logo-upload
+- name: Theme
+  property_count: 8
+  slug: modoboa-theme
+- name: TransportBackend
+  property_count: 2
+  slug: modoboa-transport-backend
 - name: WritableAccount
   property_count: 17
   slug: modoboa-writable-account
@@ -358,18 +557,18 @@ modified: '2026-10-28'
 name: Modoboa
 nav: Providers
 network: true
-overview: 'Modoboa publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Accounts API, Address Books API, and 32 more. Tagged areas include Email, Mail Server, Open Source, Webmail, and Management.
+overview: 'Modoboa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Account API, Accounts API, Address Books API, and 32 more. Tagged areas include Email, Mail Server, Open Source, Webmail, and Management.
 
 
   The Modoboa catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Modoboa''s developer surface includes documentation, support, engineering blog, and 18 more developer resources.'
+  Modoboa''s developer surface includes documentation, support, engineering blog, and 21 more developer resources.'
 plans:
 - name: Modoboa Plans Pricing
   plan_count: 2
   slug: modoboa-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Modoboa Rate Limits
@@ -393,24 +592,41 @@ scopes:
   slug: modoboa-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.3
+  band: developing
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.83
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 38
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 57.1
-    developer_ergonomics: 21.9
+    contract_quality: 62.3
+    developer_ergonomics: 30.2
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 40.0
+    operational_transparency: 4.8
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -426,9 +642,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

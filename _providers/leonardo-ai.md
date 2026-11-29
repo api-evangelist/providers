@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.7
-  scored_at: '2026-11-06'
+  score: 42.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 32
+- acting_count: 33
   human_in_the_loop: 0
-  name: Leonardo Ai Agentic Access
-  operation_count: 53
+  name: Leonardo.AI Agentic Access
+  operation_count: 55
   slug: leonardo-ai-agentic-access
-  summary_line: 53 operations · 32 acting
+  summary_line: 55 operations · 33 acting
 api_count: 17
 apis:
 - baseURL: https://cloud.leonardo.ai/api/rest/v1
@@ -120,8 +124,8 @@ apis:
   description: The Variation API from Leonardo.AI — 6 operation(s) for variation.
   name: Leonardo.AI Variation API
   slug: leonardo-ai-variation-api
-- baseURL: https://cloud.leonardo.ai/api/rest/v1
-  baseurl_source: declared
+- baseURL: https://cloud.leonardo.ai/api/rest/v2
+  baseurl_source: contract
   description: The Generations API from Leonardo.AI — 1 operation(s) for generations.
   name: Leonardo.AI Generations API
   slug: leonardo-ai-generations-api
@@ -587,23 +591,53 @@ common:
   title: ''
   type: Pricing
   url: https://docs.leonardo.ai/docs/pricing-and-plans-faq
+- group: commercial
+  href: https://artifacts.apis.io/leonardo-ai/terms/leonardo-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leonardo-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leonardo-ai/privacy/leonardo-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leonardo-ai-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/leonardo-ai/deprecation/leonardo-ai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/leonardo-ai-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leonardo-ai/eligibility/leonardo-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leonardo-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leonardo-ai/ai-preferences/leonardo-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leonardo-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/leonardo-ai/data-license/leonardo-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leonardo-ai-data-license.yml
 created: '2026-05-25'
 description: Leonardo.AI is an Australian generative-AI company (acquired by Canva in July 2024) offering a Production API for AI image generation, video generation, 3D model creation, custom model and element training, realtime canvas editing, upscaling and variations, and Blueprint workflow execution. The platform supports in-house Leonardo models (Phoenix, Lucid Origin, Lucid Realism) and third-party models (FLUX.1/FLUX.2, Ideogram 3.0, GPT Image, Nano Banana, Seedream, Kling, LTX, Veo, Seedance, Hailuo, Rodin) under a unified pay-as-you-go dollar-denominated API surface with webhook callbacks, MCP server integration, and official Python and TypeScript SDKs.
 examples:
 - key_count: 2
-  name: Leonardo Ai Create Generation Example
+  name: Leonardo.AI Create Generation Example
   slug: leonardo-ai-create-generation-example
 - key_count: 2
-  name: Leonardo Ai Get Generation Example
+  name: Leonardo.AI Get Generation Example
   slug: leonardo-ai-get-generation-example
 - key_count: 2
-  name: Leonardo Ai Image To Video Example
+  name: Leonardo.AI Image To Video Example
   slug: leonardo-ai-image-to-video-example
 - key_count: 2
-  name: Leonardo Ai Me Example
+  name: Leonardo.AI Me Example
   slug: leonardo-ai-me-example
 - key_count: 2
-  name: Leonardo Ai Pricing Calculator Example
+  name: Leonardo.AI Pricing Calculator Example
   slug: leonardo-ai-pricing-calculator-example
 features:
 - Production API for image, video, 3D, and workflow generation under a unified dollar-denominated PAYG model
@@ -628,7 +662,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Leonardo Ai Finops
+  name: Leonardo.AI Finops
   primary_unit: ''
   service_category: ''
   slug: leonardo-ai-finops
@@ -660,7 +694,7 @@ json_schemas:
   property_count: 3
   slug: leonardo-ai-portrait-perfect-generation-request
 json_structures:
-- name: Leonardo Ai Generation Structure
+- name: Leonardo.AI Generation Structure
   property_count: 0
   slug: leonardo-ai-generation-structure
 jsonld:
@@ -677,21 +711,21 @@ modified: '2026-10-21'
 name: Leonardo.AI
 nav: Providers
 network: true
-overview: 'Leonardo.AI publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including 3D Model Assets API, Blueprints API, Dataset API, and 12 more. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Generative AI, and Creative.
+overview: 'Leonardo.AI publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including 3D Model Assets API, Blueprints API, Dataset API, and 12 more. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Generative AI, and Creative.
 
 
   The Leonardo.AI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Leonardo.AI''s developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, pricing, tooling, and 67 more developer resources.'
+  Leonardo.AI''s developer surface includes changelog, authentication, developer portal, documentation, getting-started guide, pricing, tooling, and 73 more developer resources.'
 plans:
-- name: Leonardo Ai Plans Pricing
+- name: Leonardo.AI Plans Pricing
   plan_count: 2
   slug: leonardo-ai-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Leonardo Ai Rate Limits
+  name: Leonardo.AI Rate Limits
   slug: leonardo-ai-rate-limits
 rules:
 - authorship: generated
@@ -731,28 +765,51 @@ rules:
   slug: leonardo-ai-rules
 score:
   band: strong
-  composite: 62.5
+  composite: 65.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 17.9
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.74
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 48
     catalog_earned: 79.0
     catalog_earned_first_party: 16.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 31.8
     contract_quality: 66.1
-    developer_ergonomics: 67.3
-    discoverability: 81.7
-    operational_transparency: 64.5
+    developer_ergonomics: 69.6
+    discoverability: 91.7
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - australia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -769,8 +826,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -778,11 +835,11 @@ score:
 screenshot: https://apis.io/screenshots/leonardo-ai/leonardo-ai-2026-06-20T184426.png
 security:
 - kind: authentication
-  name: Leonardo Ai Authentication
+  name: Leonardo.AI Authentication
   slug: leonardo-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Leonardo Ai Domain Security
+  name: Leonardo.AI Domain Security
   slug: leonardo-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Google Fitness Agentic Access
+  name: Google Fit REST Agentic Access
   operation_count: 9
   slug: google-fitness-agentic-access
   summary_line: 9 operations · 5 acting
@@ -55,8 +59,34 @@ apis:
   baseurl_source: declared
   description: The Users API from Google Fit REST — 6 operation(s) for users.
   name: Google Fit REST Users API
+  phrasing_intents:
+  - id: fitness.users.sessions.update
+    intent: Update or insert a session
+    question: How do I rename a workout session I already created?
+  - id: fitness.users.sessions.delete
+    intent: Delete a session
+    question: How do I delete a workout session I recorded by mistake?
+  - id: fitness.users.sessions.list
+    intent: List a user's workout sessions
+    question: What workouts have I recorded in the last month?
+  - id: fitness.users.dataSources.delete
+    intent: Delete a data source
+    question: How do I delete a data source that contains no workout data?
+  - id: fitness.users.dataSources.update
+    intent: Update a data source
+    question: How do I rename a data source that tracks my workouts?
+  - id: fitness.users.dataSources.get
+    intent: Get a data source
+    question: How do I look up the details of one of my data sources?
+  - id: fitness.users.dataSources.list
+    intent: List a user's data sources
+    question: Which data sources are visible to my app?
+  - id: fitness.users.dataSources.create
+    intent: Create a data source
+    question: How do I register a new data source for my own sensor data?
+  phrasing_ops: 13
   slug: google-fitness-users-api
-artifact_total: 15
+artifact_total: 17
 collections:
 - collection_type: open
   name: Google Fit REST API
@@ -65,6 +95,119 @@ collections:
   name: Google Fit REST Users API
   slug: open-google-fitness-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/google-fitness/capabilities/google-fitness-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/google-fitness-capability-edges.yml
+- group: design
+  href: https://artifacts.apis.io/google-fitness/rules/google-fitness-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-fitness-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-fitness/rules/google-fitness-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-fitness-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-fitness/rules/google-fitness-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-fitness-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-fitness/json-ld/google-fitness-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-fitness-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-fitness/vocabulary/google-fitness-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-fitness-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-fitness/data-model/google-fitness-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-fitness-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-fitness/changelog/google-fitness-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-fitness-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-fitness/conventions/google-fitness-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-fitness-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developers.google.com/fit
+- group: design
+  href: https://artifacts.apis.io/google-fitness/lifecycle/google-fitness-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-fitness-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-fitness/errors/google-fitness-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-fitness-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-fitness/conformance/google-fitness-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-fitness-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-fitness/llms/google-fitness-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-fitness-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/google-fitness/well-known/google-fitness-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-fitness-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-fitness/hosts/google-fitness-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-fitness-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-fitness/packages/google-fitness-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-fitness-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-fitness/packages/google-fitness-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-fitness-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-452358027:1794451935844001
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.google.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.google.com/fit/android/reference
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.google.com/
 - group: commercial
   href: https://artifacts.apis.io/google-fitness/plans/google-fitness-plans-pricing.yml
   title: ''
@@ -109,6 +252,14 @@ common:
   title: ''
   type: OAuthScopes
   url: scopes/google-fitness-scopes.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.google.com/fit/rest/v1/reference
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.google.com/fit/overview
 - group: start
   title: ''
   type: GettingStarted
@@ -127,7 +278,7 @@ description: The Google Fit REST API enables you to store and access health and 
 finops:
 - has_sources: false
   method: generated
-  name: Google Fitness Finops
+  name: Google Fit REST Finops
   primary_unit: request
   service_category: API
   slug: google-fitness-finops
@@ -142,26 +293,30 @@ jsonld:
   name: Fitness Context
   property_count: 2
   slug: fitness
+- class_count: 23
+  name: Google Fitness Context
+  property_count: 62
+  slug: google-fitness-context
 layout: provider
 modified: '2026-05-19'
 name: Google Fit REST
 nav: Providers
 network: true
-overview: 'Google Fit REST publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Users API. Tagged areas include Activity Tracking, Fitness, Google, Health, and Sessions.
+overview: 'Google Fit REST is listed with 1 API on the [APIs.io](https://apis.io/) network: Users API. Tagged areas include Activity Tracking, Fitness, Google, Health, and Sessions.
 
 
-  The Google Fit REST catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Google Fit REST catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Fit REST''s developer surface includes authentication, getting-started guide, pricing, and 9 more developer resources.'
+  Google Fit REST''s developer surface includes changelog, API reference, documentation, authentication, getting-started guide, pricing, and 32 more developer resources.'
 plans:
-- name: Google Fitness Plans Pricing
+- name: Google Fit REST Plans Pricing
   plan_count: 3
   slug: google-fitness-plans-pricing
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 5
-  name: Google Fitness Rate Limits
+  name: Google Fit REST Rate Limits
   slug: google-fitness-rate-limits
 rules:
 - authorship: generated
@@ -176,6 +331,18 @@ rules:
     warn: 3
   slug: google-fitness-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Google Fit REST API Rules
+  rule_count: 63
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 2
+  slug: google-fitness-rules
+- authorship: generated
   effective_rule_count: 59
   extends:
   - spectral:oas
@@ -188,44 +355,63 @@ rules:
     warn: 6
   slug: google-fitness-spectral-rules
 scopes:
-- name: Google Fitness Scopes
-  scope_count: 6
+- name: Google Fit REST Scopes
+  scope_count: 22
   slug: google-fitness-scopes
-  summary_line: 6 scopes · authorizationCode
+  summary_line: 22 scopes · authorizationCode
 score:
-  band: thin
-  composite: 36.2
+  band: strong
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.34
+      facet: regulatory
+      mean: 12.1
+      score: 34.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.0
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 60.9
+    artifact_dirs: 36
+    catalog_earned: 65.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.1
+    catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 13.6
-    contract_quality: 59.9
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 36.2
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 76.9
+    developer_ergonomics: 57.1
+    discoverability: 73.2
+    operational_transparency: 38.1
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 50.0
+      total: 2
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -233,15 +419,15 @@ score:
 screenshot: https://apis.io/screenshots/google-fitness/google-fitness-2026-06-20T182201.png
 security:
 - kind: authentication
-  name: Google Fitness Authentication
+  name: Google Fit REST Authentication
   slug: google-fitness-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Google Fitness Domain Security
+  name: Google Fit REST Domain Security
   slug: google-fitness-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Fitness Vulnerability Disclosure
+  name: Google Fit REST Vulnerability Disclosure
   slug: google-fitness-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: google-fitness

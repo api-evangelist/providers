@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.meetalix.com/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/alix/terms/alix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alix/privacy/alix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alix/eligibility/alix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alix-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/alix/data-license/alix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alix-data-license.yml
 created: '2026-07-17'
 description: Alix is an estate settlement service that pairs technology with human experts — Settlement Specialists, fiduciaries, CPAs, and probate attorneys — to execute the 150+ administrative, legal, financial, and tax tasks required to settle an estate after a death. It coordinates probate court filings, asset discovery (50-state unclaimed-property and federal life-insurance searches, hidden 401(k)s and bank accounts), estate bank-account and IRS EIN setup, creditor and debt negotiation, final personal (1040) and estate (1041) tax filings, property liquidation and estate sales, and the legally compliant distribution of funds to beneficiaries — while keeping the executor informed through a dedicated app. Alix charges a flat 1% of gross estate value (minimum $9,000, $2,500 initial deposit). Backed by Initialized Capital.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/alix.png
@@ -89,13 +113,24 @@ network: true
 overview: 'Alix is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Estate Settlement, Legal Tech, and Probate.
 
 
-  Alix''s developer surface includes engineering blog, signup flow, and 7 more developer resources.'
-random_paper: 22
+  Alix''s developer surface includes engineering blog, signup flow, and 11 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 12.6
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.01
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,21 +138,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 12.6
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

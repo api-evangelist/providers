@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-11-06'
+  score: 39.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 89
-  human_in_the_loop: 2
+- acting_count: 85
+  human_in_the_loop: 1
   name: Optum Agentic Access
   operation_count: 419
   slug: optum-agentic-access
-  summary_line: 419 operations · 89 acting · 2 human-in-the-loop
+  summary_line: 419 operations · 85 acting · 1 human-in-the-loop
 api_count: 59
 apis:
 - baseURL: https://apigw.optum.com/oihub/
@@ -58,11 +62,6 @@ apis:
 - description: Optum's payer-side CMS Interoperability and Patient Access (CMS-9115-F) surface — Patient Access, Provider Directory and Payer-to-Payer exchange for the Optum behavioral and physical health plans. The
   name: Optum Interoperability APIs (CMS Patient Access)
   slug: optum-interoperability-apis-cms-patient-access
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The Ambulance Fee Schedule APIs API from Optum — 2 operation(s) for ambulance fee schedule apis.
-  name: Optum Ambulance Fee Schedule APIs API
-  slug: optum-ambulance-fee-schedule-apis-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
   description: The Anesthesia Fee APIs API from Optum — 1 operation(s) for anesthesia fee apis.
@@ -115,24 +114,9 @@ apis:
   slug: optum-authorization-orchestration-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
-  description: The Average Sales Price APIs API from Optum — 1 operation(s) for average sales price apis.
-  name: Optum Average Sales Price APIs API
-  slug: optum-average-sales-price-apis-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
   description: The CC/MCC Code and Excludes List for I10CM and I9V1 APIs API from Optum — 2 operation(s) for cc/mcc code and excludes list for i10cm and i9v1 apis.
   name: Optum CC/MCC Code and Excludes List for I10CM and I9V1 APIs API
   slug: optum-cc-mcc-code-and-excludes-list-for-i10cm-and-i9v1-apis-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The CCI Edits APIs API from Optum — 10 operation(s) for cci edits apis.
-  name: Optum CCI Edits APIs API
-  slug: optum-cci-edits-apis-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The CCI Edits Code Validator API API from Optum — 1 operation(s) for cci edits code validator api.
-  name: Optum CCI Edits Code Validator API
-  slug: optum-cci-edits-code-validator-api-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
   description: The CDI and Coding Support PDF Information API from Optum — 1 operation(s) for cdi and coding support pdf information.
@@ -190,26 +174,6 @@ apis:
   slug: optum-claimprecheck-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
-  description: The Clinical Diagnostic Laboratory APIs API from Optum — 1 operation(s) for clinical diagnostic laboratory apis.
-  name: Optum Clinical Diagnostic Laboratory APIs API
-  slug: optum-clinical-diagnostic-laboratory-apis-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The CMS HCC APIs API from Optum — 3 operation(s) for cms hcc apis.
-  name: Optum CMS HCC APIs API
-  slug: optum-cms-hcc-apis-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The CMS IOM's Policy APIs API from Optum — 1 operation(s) for cms iom's policy apis.
-  name: Optum CMS IOM's Policy APIs API
-  slug: optum-cms-iom-s-policy-apis-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The CMS Transmittal APIs API from Optum — 3 operation(s) for cms transmittal apis.
-  name: Optum CMS Transmittal APIs API
-  slug: optum-cms-transmittal-apis-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
   description: The Code Book APIs API from Optum — 2 operation(s) for code book apis.
   name: Optum Code Book APIs API
   slug: optum-code-book-apis-api
@@ -245,11 +209,6 @@ apis:
   slug: optum-code-specific-guidelines-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
-  description: The Code Specific Guidelines APIs API from Optum — 2 operation(s) for code specific guidelines apis.
-  name: Optum Code Specific Guidelines APIs API
-  slug: optum-code-specific-guidelines-apis-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
   description: The Coding Documentation Guideline APIs API from Optum — 2 operation(s) for coding documentation guideline apis.
   name: Optum Coding Documentation Guideline APIs API
   slug: optum-coding-documentation-guideline-apis-api
@@ -275,16 +234,6 @@ apis:
   slug: optum-color-codes-apis-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
-  description: The Compliance APIs API from Optum — 5 operation(s) for compliance apis.
-  name: Optum Compliance APIs API
-  slug: optum-compliance-apis-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The Consumer Code Manager API API from Optum — 1 operation(s) for consumer code manager api.
-  name: Optum Consumer Code Manager API
-  slug: optum-consumer-code-manager-api-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
   description: Create and retrieve asynchronous Coverage Discovery tasks. Coverage Discovery paths and add-ons are enabled per customer and are not included automatically. These endpoints support direct submission u
   name: Optum Coverage Discovery API
   slug: optum-coverage-discovery-api
@@ -293,11 +242,6 @@ apis:
   description: Operations for creating and uploading attachments.
   name: Optum Create Attachments API
   slug: optum-create-attachments-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The Cross Coder API API from Optum — 3 operation(s) for cross coder api.
-  name: Optum Cross Coder API
-  slug: optum-cross-coder-api-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
   description: The Data File API from Optum — 2 operation(s) for data file.
@@ -340,11 +284,6 @@ apis:
   slug: optum-discovery-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
-  description: The DME and PEN Fee Schedule APIs API from Optum — 3 operation(s) for dme and pen fee schedule apis.
-  name: Optum DME and PEN Fee Schedule APIs API
-  slug: optum-dme-and-pen-fee-schedule-apis-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
   description: The documentRetrieve API from Optum — 1 operation(s) for documentretrieve.
   name: Optum Document Retrieve API
   slug: optum-documentretrieve-api
@@ -370,11 +309,6 @@ apis:
   slug: optum-dtrcapabilitystatement-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
-  description: Medical Eligibility
-  name: Optum Eligibility API
-  slug: optum-eligibility-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
   description: Submit new real-time eligibility transactions. These endpoints accept either a normalized JSON request or a JSON request body with `x12` set to the X12 270 payload, and return a normalized JSON eligib
   name: Optum Eligibility Requests API
   slug: optum-eligibility-requests-api
@@ -393,11 +327,6 @@ apis:
   description: The Exports API from Optum — 1 operation(s) for exports.
   name: Optum Exports API
   slug: optum-exports-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The Facility Compliance APIs API from Optum — 12 operation(s) for facility compliance apis.
-  name: Optum Facility Compliance APIs API
-  slug: optum-facility-compliance-apis-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
   description: The Federal Register Addendum B API API from Optum — 1 operation(s) for federal register addendum b api.
@@ -465,11 +394,6 @@ apis:
   slug: optum-health-care-decision-reason-api-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
-  description: The Health Check API from Optum — 7 operation(s) for health check.
-  name: Optum Health Check API
-  slug: optum-health-check-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
   description: The I-OCE Edits APIs API from Optum — 4 operation(s) for i-oce edits apis.
   name: Optum I-OCE Edits APIs API
   slug: optum-i-oce-edits-apis-api
@@ -493,11 +417,6 @@ apis:
   description: Operations for enabling Image Intelligence for attachments.
   name: Optum Image Intelligence API
   slug: optum-image-intelligence-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The Inquiry API from Optum — 3 operation(s) for inquiry.
-  name: Optum Inquiry API
-  slug: optum-inquiry-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
   description: Institutional Claims
@@ -535,26 +454,6 @@ apis:
   slug: optum-mdc-optimizing-tips-apis-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
-  description: The Medically Unlikely Edits(MUEs) APIs API from Optum — 1 operation(s) for medically unlikely edits(mues) apis.
-  name: Optum Medically Unlikely Edits(MUEs) APIs API
-  slug: optum-medically-unlikely-edits-mues-apis-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The Medicare Carrier Localities API from Optum — 1 operation(s) for medicare carrier localities.
-  name: Optum Medicare Carrier Localities API
-  slug: optum-medicare-carrier-localities-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The Medicare Coverage Policy for part A and Part B APIs API from Optum — 4 operation(s) for medicare coverage policy for part a and part b apis.
-  name: Optum Medicare Coverage Policy for part A and Part B APIs API
-  slug: optum-medicare-coverage-policy-for-part-a-and-part-b-apis-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The Medicare Fee Schedule APIs API from Optum — 10 operation(s) for medicare fee schedule apis.
-  name: Optum Medicare Fee Schedule APIs API
-  slug: optum-medicare-fee-schedule-apis-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
   description: The Medicare Policy API from Optum — 3 operation(s) for medicare policy.
   name: Optum Medicare Policy API
   slug: optum-medicare-policy-api
@@ -563,11 +462,6 @@ apis:
   description: The Merck Manual API API from Optum — 2 operation(s) for merck manual api.
   name: Optum Merck Manual API
   slug: optum-merck-manual-api-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The Modifier CrossWalk API API from Optum — 2 operation(s) for modifier crosswalk api.
-  name: Optum Modifier CrossWalk API
-  slug: optum-modifier-crosswalk-api-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
   description: The Modifiers API from Optum — 5 operation(s) for modifiers.
@@ -590,11 +484,6 @@ apis:
   slug: optum-national-charge-data-api-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
-  description: The National Drug Code API API from Optum — 1 operation(s) for national drug code api.
-  name: Optum National Drug Code API
-  slug: optum-national-drug-code-api-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
   description: The NextQuestion API from Optum — 1 operation(s) for nextquestion.
   name: Optum Next Question API
   slug: optum-nextquestion-api
@@ -603,11 +492,6 @@ apis:
   description: The Noa API from Optum — 2 operation(s) for noa.
   name: Optum Noa API
   slug: optum-noa-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The Not Otherwise Classified (NOC) Drug Pricing APIs API from Optum — 1 operation(s) for not otherwise classified (noc) drug pricing apis.
-  name: Optum Not Otherwise Classified (NOC) Drug Pricing APIs API
-  slug: optum-not-otherwise-classified-noc-drug-pricing-apis-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
   description: The Notes Information APIs API from Optum — 6 operation(s) for notes information apis.
@@ -680,11 +564,6 @@ apis:
   slug: optum-payments-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
-  description: The Policy Lookup APIs API from Optum — 4 operation(s) for policy lookup apis.
-  name: Optum Policy Lookup APIs API
-  slug: optum-policy-lookup-apis-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
   description: The prepaydme API from Optum — 1 operation(s) for prepaydme.
   name: Optum Prepaydme API
   slug: optum-prepaydme-api
@@ -708,11 +587,6 @@ apis:
   description: Professional Claims
   name: Optum Professional Claims API
   slug: optum-professional-claims-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The Prometheus API from Optum — 2 operation(s) for prometheus.
-  name: Optum Prometheus API
-  slug: optum-prometheus-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
   description: The Provider Lookup APIs API from Optum — 1 operation(s) for provider lookup apis.
@@ -760,11 +634,6 @@ apis:
   slug: optum-reference-code-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
-  description: The Release Dates API API from Optum — 1 operation(s) for release dates api.
-  name: Optum Release Dates API
-  slug: optum-release-dates-api-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
   description: The Remittance Advice Remark Codes APIs API from Optum — 1 operation(s) for remittance advice remark codes apis.
   name: Optum Remittance Advice Remark Codes APIs API
   slug: optum-remittance-advice-remark-codes-apis-api
@@ -798,11 +667,6 @@ apis:
   description: The Roster Management API from Optum — 1 operation(s) for roster management.
   name: Optum Roster Management API
   slug: optum-roster-management-api
-- baseURL: https://apigw.optum.com/medicalnetwork/
-  baseurl_source: declared
-  description: The State List Fee Schedule APIs API from Optum — 1 operation(s) for state list fee schedule apis.
-  name: Optum State List Fee Schedule APIs API
-  slug: optum-state-list-fee-schedule-apis-api
 - baseURL: https://apigw.optum.com/medicalnetwork/
   baseurl_source: declared
   description: The Submission API from Optum — 2 operation(s) for submission.
@@ -855,20 +719,205 @@ apis:
   slug: optum-wage-index-api-api
 - baseURL: https://apigw.optum.com/oihub/
   baseurl_source: declared
+  description: The Ambulance Fee Schedule APIs API from Optum — 2 operation(s) for ambulance fee schedule apis.
+  name: Optum Ambulance Fee Schedule APIs API
+  slug: optum-ambulance-fee-schedule-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Average Sales Price APIs API from Optum — 1 operation(s) for average sales price apis.
+  name: Optum Average Sales Price APIs API
+  slug: optum-average-sales-price-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The CCI Edits APIs API from Optum — 10 operation(s) for cci edits apis.
+  name: Optum CCI Edits APIs API
+  slug: optum-cci-edits-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The CCI Edits Code Validator API API from Optum — 1 operation(s) for cci edits code validator api.
+  name: Optum CCI Edits Code Validator API
+  slug: optum-cci-edits-code-validator-api-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Clinical Diagnostic Laboratory APIs API from Optum — 1 operation(s) for clinical diagnostic laboratory apis.
+  name: Optum Clinical Diagnostic Laboratory APIs API
+  slug: optum-clinical-diagnostic-laboratory-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The CMS HCC APIs API from Optum — 3 operation(s) for cms hcc apis.
+  name: Optum CMS HCC APIs API
+  slug: optum-cms-hcc-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The CMS IOM's Policy APIs API from Optum — 1 operation(s) for cms iom's policy apis.
+  name: Optum CMS IOM's Policy APIs API
+  slug: optum-cms-iom-s-policy-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The CMS Transmittal APIs API from Optum — 3 operation(s) for cms transmittal apis.
+  name: Optum CMS Transmittal APIs API
+  slug: optum-cms-transmittal-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Code Specific Guidelines APIs API from Optum — 2 operation(s) for code specific guidelines apis.
+  name: Optum Code Specific Guidelines APIs API
+  slug: optum-code-specific-guidelines-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Compliance APIs API from Optum — 5 operation(s) for compliance apis.
+  name: Optum Compliance APIs API
+  slug: optum-compliance-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Consumer Code Manager API API from Optum — 1 operation(s) for consumer code manager api.
+  name: Optum Consumer Code Manager API
+  slug: optum-consumer-code-manager-api-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Cross Coder API API from Optum — 3 operation(s) for cross coder api.
+  name: Optum Cross Coder API
+  slug: optum-cross-coder-api-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The DME and PEN Fee Schedule APIs API from Optum — 3 operation(s) for dme and pen fee schedule apis.
+  name: Optum DME and PEN Fee Schedule APIs API
+  slug: optum-dme-and-pen-fee-schedule-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
   description: The Document Reference API from Optum — 1 operation(s) for document reference.
   name: Optum Document Reference API
   slug: optum-document-reference-api
 - baseURL: https://apigw.optum.com/oihub/
   baseurl_source: declared
+  description: Medical Eligibility
+  name: Optum Eligibility API
+  slug: optum-eligibility-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Facility Compliance APIs API from Optum — 12 operation(s) for facility compliance apis.
+  name: Optum Facility Compliance APIs API
+  slug: optum-facility-compliance-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Health Check API from Optum — 21 operation(s) for health check.
+  name: Optum Health Check API
+  slug: optum-health-check-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Inquiry API from Optum — 3 operation(s) for inquiry.
+  name: Optum Inquiry API
+  slug: optum-inquiry-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Medically Unlikely Edits(MUEs) APIs API from Optum — 1 operation(s) for medically unlikely edits(mues) apis.
+  name: Optum Medically Unlikely Edits(MUEs) APIs API
+  slug: optum-medically-unlikely-edits-mues-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Medicare Carrier Localities API from Optum — 1 operation(s) for medicare carrier localities.
+  name: Optum Medicare Carrier Localities API
+  slug: optum-medicare-carrier-localities-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Medicare Coverage Policy for part A and Part B APIs API from Optum — 4 operation(s) for medicare coverage policy for part a and part b apis.
+  name: Optum Medicare Coverage Policy for part A and Part B APIs API
+  slug: optum-medicare-coverage-policy-for-part-a-and-part-b-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Medicare Fee Schedule APIs API from Optum — 10 operation(s) for medicare fee schedule apis.
+  name: Optum Medicare Fee Schedule APIs API
+  slug: optum-medicare-fee-schedule-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Modifier CrossWalk API API from Optum — 2 operation(s) for modifier crosswalk api.
+  name: Optum Modifier CrossWalk API
+  slug: optum-modifier-crosswalk-api-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The National Drug Code API API from Optum — 1 operation(s) for national drug code api.
+  name: Optum National Drug Code API
+  slug: optum-national-drug-code-api-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Not Otherwise Classified (NOC) Drug Pricing APIs API from Optum — 1 operation(s) for not otherwise classified (noc) drug pricing apis.
+  name: Optum Not Otherwise Classified (NOC) Drug Pricing APIs API
+  slug: optum-not-otherwise-classified-noc-drug-pricing-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Policy Lookup APIs API from Optum — 4 operation(s) for policy lookup apis.
+  name: Optum Policy Lookup APIs API
+  slug: optum-policy-lookup-apis-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Prometheus API from Optum — 2 operation(s) for prometheus.
+  name: Optum Prometheus API
+  slug: optum-prometheus-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
   description: The Query Service API from Optum — 1 operation(s) for query service.
   name: Optum Query Service API
   slug: optum-query-service-api
-artifact_total: 178
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The Release Dates API API from Optum — 1 operation(s) for release dates api.
+  name: Optum Release Dates API
+  slug: optum-release-dates-api-api
+- baseURL: https://apigw.optum.com/oihub/
+  baseurl_source: declared
+  description: The State List Fee Schedule APIs API from Optum — 1 operation(s) for state list fee schedule apis.
+  name: Optum State List Fee Schedule APIs API
+  slug: optum-state-list-fee-schedule-apis-api
+artifact_total: 350
 asyncapis:
 - description: ''
   name: Optum Webhooks
   slug: optum-webhooks
 common:
+- group: commercial
+  href: https://artifacts.apis.io/optum/finops/optum-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/optum-finops.yml
+- group: design
+  href: https://artifacts.apis.io/optum/rules/optum-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/optum-rules.yml
+- group: design
+  href: https://artifacts.apis.io/optum/json-ld/optum-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/optum-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/optum/vocabulary/optum-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/optum-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/optum/lifecycle/optum-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/optum-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/optum/hosts/optum-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/optum-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/optum/integrations/optum-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/optum-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/optum/vendors/optum-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/optum-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/optum/packages/optum-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/optum-packages.yml
 - group: other
   href: https://artifacts.apis.io/optum/capabilities/optum-capability-edges.yml
   title: ''
@@ -1052,6 +1101,44 @@ common:
   title: ''
   type: Blog
   url: https://www.optum.com/en/newsroom.html
+- group: commercial
+  href: https://artifacts.apis.io/optum/terms/optum-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/optum-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/optum/privacy/optum-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/optum-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/optum/compliance/optum-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/optum-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/optum/eligibility/optum-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/optum-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/optum/ai-preferences/optum-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/optum-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/optum/data-license/optum-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/optum-data-license.yml
+coverage:
+  checked: '2026-11-09'
+  detail: Developer portal pages return HTML without OpenAPI or other machine-readable contracts.
+  evidence:
+  - status: 200
+    url: https://developer.optum.com/eligibilityandclaims/reference/api-overview
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: 'Optum, part of UnitedHealth Group, is a health services and technology company that operates one of the largest medical, dental and pharmacy networks in the United States and runs the clearinghouse formerly known as Change Healthcare. Its developer platform (developer.optum.com) publishes eight product lines of RESTful JSON, native X12 EDI and HL7 FHIR R4 APIs: eligibility and coverage discovery, professional and institutional claim validation and submission, claim status, ERA/remittance reports, attachments, payer directory and outage feeds, prior authorization in both X12 278 and FHIR Da Vinci PAS/DTR/CRD form, provider access and bulk member match, dental pre-care estimates and claims, pharmacy formatting and submitter services, payer enrollment and document tracking, and Optum Insight Platform data, code-search and analytics services. Every API is secured with an OAuth2 client-credentials JWT bearer token over TLS 1.2+, with a free canned-response sandbox on a separate
   host. Optum also publishes an RFC 9727 API catalog at /.well-known/api-catalog, which is how the 59 OpenAPI documents in this repo were harvested.'
@@ -1064,23 +1151,542 @@ finops:
   slug: optum-finops
   template: true
 image: https://www.optum.com/content/dam/optum4/images/logos/optum-logo.svg
+json_schemas:
+- name: ABNForm
+  property_count: 8
+  slug: optum-abnform
+- name: ApcCalculatorRequest
+  property_count: 11
+  slug: optum-apc-calculator-request
+- name: ApiResponseClientOrderDetailsResponse
+  property_count: 4
+  slug: optum-api-response-client-order-details-response
+- name: ApiResponseClientOrderStatusResponse
+  property_count: 4
+  slug: optum-api-response-client-order-status-response
+- name: ApiResponseProviderParticipationResponse
+  property_count: 4
+  slug: optum-api-response-provider-participation-response
+- name: ApiResponseVendorOrderDetailsResponse
+  property_count: 4
+  slug: optum-api-response-vendor-order-details-response
+- name: ApiResponseVendorOrderStatusResponse
+  property_count: 4
+  slug: optum-api-response-vendor-order-status-response
+- name: AttachmentFile
+  property_count: 16
+  slug: optum-attachment-file
+- name: AttachmentRequest
+  property_count: 2
+  slug: optum-attachment-request
+- name: AttachmentResponse
+  property_count: 5
+  slug: optum-attachment-response
+- name: Attachment
+  property_count: 51
+  slug: optum-attachment
+- name: AuthorizationNoaJSON
+  property_count: 9
+  slug: optum-authorization-noa-json
+- name: AuthorizationResponse
+  property_count: 3
+  slug: optum-authorization-response
+- name: AuthorizationSubmissionJSON
+  property_count: 9
+  slug: optum-authorization-submission-json
+- name: AuthorizationX12Request
+  property_count: 3
+  slug: optum-authorization-x12-request
+- name: BulkMemberMatchRequest
+  property_count: 4
+  slug: optum-bulk-member-match-request
+- name: BulkMemberMatchResponse
+  property_count: 4
+  slug: optum-bulk-member-match-response
+- name: BulkMemberMatchStatusResponse
+  property_count: 5
+  slug: optum-bulk-member-match-status-response
+- name: Cci
+  property_count: 2
+  slug: optum-cci
+- name: Cdi
+  property_count: 1
+  slug: optum-cdi
+- name: CheckJob_Request
+  property_count: 1
+  slug: optum-check-job-request
+- name: CheckJob_Response_Success
+  property_count: 9
+  slug: optum-check-job-response-success
+- name: ClaimPaymentAdviceTransactionResponse
+  property_count: 2
+  slug: optum-claim-payment-advice-transaction-response
+- name: ClaimPreCheckRequest
+  property_count: 2
+  slug: optum-claim-pre-check-request
+- name: ClaimPreCheckResponseWrapper
+  property_count: 1
+  slug: optum-claim-pre-check-response-wrapper
+- name: ClaimResponses
+  property_count: 1
+  slug: optum-claim-responses
+- name: ClaimStatusTransactionResponse
+  property_count: 2
+  slug: optum-claim-status-transaction-response
+- name: ClaimSubmissionInput
+  property_count: 2
+  slug: optum-claim-submission-input
+- name: ClaimSubmissionRequest
+  property_count: 18
+  slug: optum-claim-submission-request
+- name: ClaimSubmissionResponse
+  property_count: 4
+  slug: optum-claim-submission-response
+- name: clientOrderRequest
+  property_count: 12
+  slug: optum-client-order-request
+- name: CMSTransmittal
+  property_count: 18
+  slug: optum-cmstransmittal
+- name: CodeProperties
+  property_count: 8
+  slug: optum-code-properties
+- name: CodeRange
+  property_count: 4
+  slug: optum-code-range
+- name: Code
+  property_count: 26
+  slug: optum-code
+- name: CodingSupportResources
+  property_count: 1
+  slug: optum-coding-support-resources
+- name: ColorCodes
+  property_count: 57
+  slug: optum-color-codes
+- name: CompleteCodeHistory
+  property_count: 1
+  slug: optum-complete-code-history
+- name: ContractorList
+  property_count: 1
+  slug: optum-contractor-list
+- name: ContractorPolicies
+  property_count: 1
+  slug: optum-contractor-policies
+- name: ContractorPolicyDetails
+  property_count: 3
+  slug: optum-contractor-policy-details
+- name: ContractorValue
+  property_count: 2
+  slug: optum-contractor-value
+- name: Contractors
+  property_count: 5
+  slug: optum-contractors
+- name: CoverageDiscoveryTask
+  property_count: 11
+  slug: optum-coverage-discovery-task
+- name: CreateAttachmentResponse
+  property_count: 6
+  slug: optum-create-attachment-response
+- name: CrossCodesRequest
+  property_count: 5
+  slug: optum-cross-codes-request
+- name: DecisionSupportRecord
+  property_count: 8
+  slug: optum-decision-support-record
+- name: DetailedResponse
+  property_count: 2
+  slug: optum-detailed-response
+- name: DeterminationResponse
+  property_count: 1
+  slug: optum-determination-response
+- name: DeterminationX12Request
+  property_count: 3
+  slug: optum-determination-x12-request
+- name: DiagnosisCodeList
+  property_count: 6
+  slug: optum-diagnosis-code-list
+- name: DiscoveryResponse
+  property_count: 1
+  slug: optum-discovery-response
+- name: documentCountRespObj
+  property_count: 2
+  slug: optum-document-count-resp-obj
+- name: DocumentInfo
+  property_count: 12
+  slug: optum-document-info
+- name: DocumentReferenceResponse
+  property_count: 6
+  slug: optum-document-reference-response
+- name: DocumentRetrievalRequest
+  property_count: 3
+  slug: optum-document-retrieval-request
+- name: documentStatusRespObj
+  property_count: 2
+  slug: optum-document-status-resp-obj
+- name: DrgCalculatorRequest
+  property_count: 4
+  slug: optum-drg-calculator-request
+- name: DrgCodeDesc
+  property_count: 9
+  slug: optum-drg-code-desc
+- name: DtrCapabilityStatementResponse
+  property_count: 14
+  slug: optum-dtr-capability-statement-response
+- name: EligibilityPreCheckRequest
+  property_count: 2
+  slug: optum-eligibility-pre-check-request
+- name: EligibilityPreCheckResponseWrapper
+  property_count: 1
+  slug: optum-eligibility-pre-check-response-wrapper
+- name: EligibilityRequest
+  property_count: 2
+  slug: optum-eligibility-request
+- name: EligibilityResponse_2
+  property_count: 1
+  slug: optum-eligibility-response-2
+- name: EligibilityResponse
+  property_count: 1
+  slug: optum-eligibility-response
+- name: EnrollmentRoot
+  property_count: 20
+  slug: optum-enrollment-root
+- name: ExtendedClaimStatusResponse
+  property_count: 2
+  slug: optum-extended-claim-status-response
+- name: FacilityClaimDiag
+  property_count: 18
+  slug: optum-facility-claim-diag
+- name: FacilityClaimLine
+  property_count: 9
+  slug: optum-facility-claim-line
+- name: FacilityClaimResponse
+  property_count: 4
+  slug: optum-facility-claim-response
+- name: FacilityClaim
+  property_count: 28
+  slug: optum-facility-claim
+- name: FacilityClaimUpdate
+  property_count: 4
+  slug: optum-facility-claim-update
+- name: FederalRegAddBHistoryRequest
+  property_count: 3
+  slug: optum-federal-reg-add-bhistory-request
+- name: FieldsResponse
+  property_count: 0
+  slug: optum-fields-response
+- name: fileStatusRespObj
+  property_count: 2
+  slug: optum-file-status-resp-obj
+- name: GetClaimFormatRequest
+  property_count: 12
+  slug: optum-get-claim-format-request
+- name: GetClaimFormatResponse
+  property_count: 1
+  slug: optum-get-claim-format-response
+- name: GraphQLClaimStatusRequest
+  property_count: 3
+  slug: optum-graph-qlclaim-status-request
+- name: GraphQLClaimStatusResponse
+  property_count: 2
+  slug: optum-graph-qlclaim-status-response
+- name: GraphQLRequest
+  property_count: 2
+  slug: optum-graph-qlrequest
+- name: Hcc
+  property_count: 6
+  slug: optum-hcc
+- name: HealthCheck_2
+  property_count: 2
+  slug: optum-health-check-2
+- name: HealthCheckResponse_2
+  property_count: 1
+  slug: optum-health-check-response-2
+- name: HealthCheckResponse
+  property_count: 2
+  slug: optum-health-check-response
+- name: Icd10CmColorCodes
+  property_count: 24
+  slug: optum-icd10-cm-color-codes
+- name: Icd10Mapping
+  property_count: 1
+  slug: optum-icd10-mapping
+- name: Icd10pcsCodeSpecificGuidelines
+  property_count: 1
+  slug: optum-icd10pcs-code-specific-guidelines
+- name: Icd10pcsColorCodes
+  property_count: 9
+  slug: optum-icd10pcs-color-codes
+- name: Icd9Mapping
+  property_count: 1
+  slug: optum-icd9-mapping
+- name: ImageIntelligenceMetadata
+  property_count: 5
+  slug: optum-image-intelligence-metadata
+- name: IncludesExcludesNotes
+  property_count: 4
+  slug: optum-includes-excludes-notes
+- name: IndexSearchResults
+  property_count: 1
+  slug: optum-index-search-results
+- name: InquireRequest
+  property_count: 4
+  slug: optum-inquire-request
+- name: InquireResponse
+  property_count: 2
+  slug: optum-inquire-response
+- name: InquiryJSONRequest
+  property_count: 9
+  slug: optum-inquiry-jsonrequest
+- name: InquiryJSONRequestWithDetermination
+  property_count: 11
+  slug: optum-inquiry-jsonrequest-with-determination
+- name: InquiryResponse
+  property_count: 2
+  slug: optum-inquiry-response
+- name: InquiryX12Request
+  property_count: 1
+  slug: optum-inquiry-x12-request
+- name: InstitutionalClaimsRequest
+  property_count: 19
+  slug: optum-institutional-claims-request
+- name: InstructionalNotes
+  property_count: 1
+  slug: optum-instructional-notes
+- name: Items
+  property_count: 1
+  slug: optum-items
+- name: JobSubmission_Response_Success
+  property_count: 4
+  slug: optum-job-submission-response-success
+- name: JobSummission_Request
+  property_count: 1
+  slug: optum-job-summission-request
+- name: Link
+  property_count: 2
+  slug: optum-link
+- name: MedicalEligibility
+  property_count: 11
+  slug: optum-medical-eligibility
+- name: MetadataResponses
+  property_count: 0
+  slug: optum-metadata-responses
+- name: ModifierDesc
+  property_count: 3
+  slug: optum-modifier-desc
+- name: ModifierProperty
+  property_count: 11
+  slug: optum-modifier-property
+- name: Modifier51Exempt
+  property_count: 2
+  slug: optum-modifier51-exempt
+- name: Modifiers
+  property_count: 7
+  slug: optum-modifiers
+- name: NcpdpFormatRequestData
+  property_count: 4
+  slug: optum-ncpdp-format-request-data
+- name: NCPDPRequestConverterV1Response
+  property_count: 2
+  slug: optum-ncpdprequest-converter-v1-response
+- name: NCPDPResponseConverterV1Response
+  property_count: 6
+  slug: optum-ncpdpresponse-converter-v1-response
+- name: NextQuestionRequest
+  property_count: 9
+  slug: optum-next-question-request
+- name: NextQuestionResponse
+  property_count: 8
+  slug: optum-next-question-response
+- name: NoaResponse
+  property_count: 2
+  slug: optum-noa-response
+- name: NoaX12Request
+  property_count: 1
+  slug: optum-noa-x12-request
+- name: Notification
+  property_count: 3
+  slug: optum-notification
+- name: OperationDefinitionResponse
+  property_count: 12
+  slug: optum-operation-definition-response
+- name: OperationOutcome
+  property_count: 2
+  slug: optum-operation-outcome
+- name: OPPSCrossCode
+  property_count: 4
+  slug: optum-oppscross-code
+- name: OptumPageImplCode
+  property_count: 2
+  slug: optum-optum-page-impl-code
+- name: OptumPageImplColorCodes
+  property_count: 2
+  slug: optum-optum-page-impl-color-codes
+- name: OptumPageImplModifiersPopUpValue
+  property_count: 2
+  slug: optum-optum-page-impl-modifiers-pop-up-value
+- name: OptumSpecialtyArticles
+  property_count: 1
+  slug: optum-optum-specialty-articles
+- name: OrderSignRequest
+  property_count: 6
+  slug: optum-order-sign-request
+- name: OrderSignResponseWrapper
+  property_count: 2
+  slug: optum-order-sign-response-wrapper
+- name: OutageListResponse
+  property_count: 4
+  slug: optum-outage-list-response
+- name: PackageInfo
+  property_count: 7
+  slug: optum-package-info
+- name: PasCapabilityStatementResponse
+  property_count: 14
+  slug: optum-pas-capability-statement-response
+- name: PatientInput
+  property_count: 7
+  slug: optum-patient-input
+- name: Patient
+  property_count: 7
+  slug: optum-patient
+- name: PayerListResponse
+  property_count: 4
+  slug: optum-payer-list-response
+- name: PDFDocument
+  property_count: 3
+  slug: optum-pdfdocument
+- name: PhysicianClaimSourceRationale
+  property_count: 8
+  slug: optum-physician-claim-source-rationale
+- name: PhysicianDocs
+  property_count: 1
+  slug: optum-physician-docs
+- name: PlaceOfServiceValue
+  property_count: 2
+  slug: optum-place-of-service-value
+- name: PlaceOrderRequest
+  property_count: 11
+  slug: optum-place-order-request
+- name: Policies
+  property_count: 2
+  slug: optum-policies
+- name: PolicySearchRequest
+  property_count: 7
+  slug: optum-policy-search-request
+- name: PolicyValue
+  property_count: 22
+  slug: optum-policy-value
+- name: PriorAuthSearchProviderInput
+  property_count: 3
+  slug: optum-prior-auth-search-provider-input
+- name: ProviderInput
+  property_count: 9
+  slug: optum-provider-input
+- name: QPPMipsValue
+  property_count: 8
+  slug: optum-qppmips-value
+- name: QuestionnairePackageRequest
+  property_count: 2
+  slug: optum-questionnaire-package-request
+- name: QuestionnairePackageResponse
+  property_count: 2
+  slug: optum-questionnaire-package-response
+- name: RawX12RequestExtension
+  property_count: 2
+  slug: optum-raw-x12-request-extension
+- name: RawX12Request
+  property_count: 1
+  slug: optum-raw-x12-request
+- name: ReferralSubmitProviderInput
+  property_count: 13
+  slug: optum-referral-submit-provider-input
+- name: ReferralSubmitResponse
+  property_count: 9
+  slug: optum-referral-submit-response
+- name: Regions
+  property_count: 1
+  slug: optum-regions
+- name: ReportContent
+  property_count: 2
+  slug: optum-report-content
+- name: ReportDeleted
+  property_count: 2
+  slug: optum-report-deleted
+- name: Reports
+  property_count: 2
+  slug: optum-reports
+- name: Request
+  property_count: 8
+  slug: optum-request
+- name: Response
+  property_count: 4
+  slug: optum-response
+- name: ResultSummary
+  property_count: 6
+  slug: optum-result-summary
+- name: RevCodeDesc
+  property_count: 4
+  slug: optum-rev-code-desc
+- name: RevenueCodeToProcedure
+  property_count: 2
+  slug: optum-revenue-code-to-procedure
+- name: ServiceInput
+  property_count: 5
+  slug: optum-service-input
+- name: SubmissionResponse
+  property_count: 1
+  slug: optum-submission-response
+- name: SubmissionX12Request
+  property_count: 1
+  slug: optum-submission-x12-request
+- name: SubmitRequest
+  property_count: 4
+  slug: optum-submit-request
+- name: SubmitResponse
+  property_count: 2
+  slug: optum-submit-response
+- name: SubmitterRequest
+  property_count: 2
+  slug: optum-submitter-request
+- name: SubmitterResponse
+  property_count: 8
+  slug: optum-submitter-response
+- name: SupportingDocument
+  property_count: 6
+  slug: optum-supporting-document
+- name: TelecomRequestV1
+  property_count: 8
+  slug: optum-telecom-request-v1
+- name: TermSearchGroups
+  property_count: 1
+  slug: optum-term-search-groups
+- name: TermSearchResults
+  property_count: 2
+  slug: optum-term-search-results
+- name: Transaction
+  property_count: 13
+  slug: optum-transaction
+jsonld:
+- class_count: 120
+  name: Optum Context
+  property_count: 520
+  slug: optum-context
 layout: provider
 modified: '2026-09-16'
 name: Optum
 nav: Providers
 network: true
-overview: 'Optum publishes 163 API contracts indexed on the [APIs.io](https://apis.io/) network, including Real (Medical) API, Ambulance Fee Schedule APIs API, Anesthesia Fee APIs API, and 160 more. Tagged areas include Company, Healthcare, Health Insurance, Claims, and Eligibility.
+overview: 'Optum publishes 59 API contracts, indexed on the [APIs.io](https://apis.io/) network as 163 APIs, including Real (Medical) API, Anesthesia Fee APIs API, APC Calculator APIs API, and 160 more. Tagged areas include Company, Healthcare, Health Insurance, Claims, and Eligibility.
 
 
-  The Optum catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Optum catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Optum''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, sandbox, and 33 more developer resources.'
+  Optum''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, sandbox, and 48 more developer resources.'
 plans:
 - name: Optum Plans Pricing
   plan_count: 0
   slug: optum-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Optum Rate Limits
@@ -1104,24 +1710,41 @@ scopes:
   slug: optum-scopes
   summary_line: 7 scopes · clientCredentials/authorizationCode
 score:
-  band: strong
-  composite: 62.5
+  band: exemplar
+  composite: 69.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.03
+      facet: regulatory
+      mean: 12.1
+      score: 52.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.85
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 44.5
+    artifact_dirs: 48
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.0
   facets:
-    access_clarity: 52.6
-    contract_governance: 31.8
-    contract_quality: 60.2
-    developer_ergonomics: 60.1
+    access_clarity: 61.7
+    contract_governance: 35.6
+    contract_quality: 72.4
+    developer_ergonomics: 67.3
     discoverability: 89.3
-    operational_transparency: 52.6
-  previous_composite: 58.6
+    operational_transparency: 57.1
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1142,8 +1765,8 @@ score:
     regime: Health
     regime_id: health
     score: 52.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1164,15 +1787,15 @@ security:
   summary_line: security.txt · contact published
 skill_count: 5
 skills:
-- name: Run a dental pre-care estimate and submit a dental claim
+- name: run-a-dental-pre-care-estimate-and-submit-a-dental-claim
   slug: optum-dental-pre-care-and-claims
-- name: Run a FHIR Da Vinci prior authorization
+- name: run-a-fhir-da-vinci-prior-authorization
   slug: optum-fhir-prior-authorization
-- name: Resolve payers and check connectivity outages
+- name: resolve-payers-and-check-connectivity-outages
   slug: optum-resolve-payers-and-outages
-- name: Validate and submit a professional or institutional claim
+- name: validate-and-submit-a-professional-or-institutional-claim
   slug: optum-validate-and-submit-a-claim
-- name: Verify patient eligibility and benefits
+- name: verify-patient-eligibility-and-benefits
   slug: optum-verify-patient-eligibility
 slug: optum
 tags:

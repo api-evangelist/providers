@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -278,6 +282,11 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/parsec-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/parsec/compliance/parsec-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/parsec-compliance.yml
 created: '2026-07-17'
 description: Parsec is a high-performance, low-latency remote desktop and interactive video streaming product, now a Unity company, used to access graphics-intensive and latency-sensitive applications from anywhere across any device. Its peer-to-peer architecture streams in silky-smooth high definition and is used by game studios (EA, Ubisoft, Blizzard, Square Enix), film/TV, animation, broadcast and architecture teams. Parsec for Teams adds organization-wide administration, and the Parsec for Teams API exposes that admin surface — managing members, groups, team machines (computers), time-limited guest access, application rules, relays, and the team audit log — authenticated with an API key presented as an HTTP Bearer token and governed by a granular team permission model.
 finops:
@@ -294,13 +303,13 @@ modified: '2026-07-20'
 name: Parsec
 nav: Providers
 network: true
-overview: 'Parsec publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Rule API, Audit Log API, Group API, and 5 more. Tagged areas include Company, Remote Desktop, Cloud Gaming, Streaming, and Virtual Desktop.
+overview: 'Parsec publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including App Rule API, Audit Log API, Group API, and 5 more. Tagged areas include Company, Remote Desktop, Cloud Gaming, Streaming, and Virtual Desktop.
 
 
   The Parsec catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Parsec''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, changelog, and 29 more developer resources.'
+  Parsec''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, changelog, and 30 more developer resources.'
 plans:
 - name: Parsec Plans Pricing
   plan_count: 6
@@ -328,23 +337,40 @@ rules:
   slug: parsec-rules
 score:
   band: strong
-  composite: 65.0
+  composite: 62.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.75
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 54.4
+    contract_quality: 59.3
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 65.8
-  previous_composite: 63.7
+    operational_transparency: 61.9
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -361,8 +387,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

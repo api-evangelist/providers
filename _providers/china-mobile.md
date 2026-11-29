@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -246,6 +250,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/china-mobile-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/china-mobile/terms/china-mobile-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/china-mobile-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/china-mobile/eligibility/china-mobile-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/china-mobile-eligibility.yml
 created: '2026-07-25'
 description: China Mobile Limited is the world's largest mobile network operator by subscribers, serving approximately 1,005 million mobile customers and 110 million gigabit broadband customers across all 31 provinces of mainland China plus Hong Kong, with roaming into more than 200 countries. Listed on the Hong Kong Stock Exchange and the Shanghai Stock Exchange and majority-owned by state-held China Mobile Communications Group, it runs mobile, broadband, cellular IoT, satellite internet, data centre, cloud and AI businesses on annual revenue of about RMB 1,050.2 billion. In the network-API value chain China Mobile sits squarely on the operator side, not the aggregator side. It joined the GSMA Open Gateway initiative in June 2023, sponsors and maintains several CAMARA APIs upstream (Click to Dial, the Model as a Service family, High-throughput Elastic Network, Facial Recognition, and co-sponsors Network Slice Booking), and in October 2024 secured GSMA Open Gateway certification for its
   Network-as-a-Service platform after its Quality on Demand API passed 63 conformance tests on ZTE NEF/SCEF exposure functions. None of that is callable from the open internet. Its API posture is partner-gated and domestic — the capability platforms at dev.10086.cn, ct.open.10086.cn and api.iot.10086.cn publish real product and interface documentation but issue credentials only to registered mainland enterprise customers under contract, and China Mobile is not a shareholder in Aduna, so it reaches developers through its own Chinese-language capability marketplaces rather than through the global CPaaS or aggregator channel. The one genuinely self-serve surface is OneNET, its IoT PaaS, which publishes open developer documentation and a live token-authenticated device API.
@@ -255,14 +269,14 @@ modified: '2026-07-25'
 name: China Mobile
 nav: Providers
 network: true
-overview: 'China Mobile publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application Development API, Device Management API, Voice Call Service API, and 4 more. Tagged areas include Telecommunications, China, Mobile Network Operator, Network APIs, and CAMARA.
+overview: 'China Mobile publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Application Development API, Device Management API, Voice Call Service API, and 4 more. Tagged areas include Telecommunications, China, Mobile Network Operator, Network APIs, and CAMARA.
 
 
   The China Mobile catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  China Mobile''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, pricing, signup flow, and 27 more developer resources.'
-random_paper: 16
+  China Mobile''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, pricing, signup flow, and 29 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -278,9 +292,26 @@ rules:
   slug: china-mobile-rules
 score:
   band: developing
-  composite: 40.7
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.0
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -288,12 +319,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 22.0
+    contract_quality: 22.5
     developer_ergonomics: 70.8
     discoverability: 57.1
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -301,7 +332,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 40.7
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -317,9 +348,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

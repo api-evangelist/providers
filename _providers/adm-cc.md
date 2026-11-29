@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,13 +36,29 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-11-28'
 api_count: 0
-artifact_total: 1
+artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/adm-cc/mcp/adm-cc-hosted-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/adm-cc-hosted-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/adm-cc/integrations/adm-cc-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/adm-cc-integration-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/adm-cc/mcp/adm-cc-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/adm-cc-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/adm-cc/hosts/adm-cc-hosts.yml
   title: ''
@@ -83,6 +102,31 @@ common:
   title: ''
   type: Documentation
   url: https://adm.cc/docs/google-ads-skill
+- group: commercial
+  href: https://artifacts.apis.io/adm-cc/terms/adm-cc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adm-cc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adm-cc/privacy/adm-cc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adm-cc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adm-cc/eligibility/adm-cc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adm-cc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adm-cc/ai-preferences/adm-cc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adm-cc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adm-cc/data-license/adm-cc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adm-cc-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -95,6 +139,10 @@ coverage:
 created: '2026-10-11'
 description: ADM provides a remote MCP (Managed Customer Platform) for Google Ads accounts, enabling reading of campaigns and drafting of Search campaigns via a bearer token authentication. The service is accessed through the app.adm.cc domain and documentation is referenced at adm.cc/docs/google-ads-skill. Currently the API endpoints are limited to POST-only access and no public OpenAPI specification is available.
 layout: provider
+mcp_servers:
+- description: Remote MCP server at app.adm.cc requiring OAuth.
+  name: ADM MCP Server
+  slug: adm-cc-hosted-mcp-yml
 modified: '2026-10-11'
 name: ADM
 nav: Providers
@@ -102,38 +150,49 @@ network: true
 overview: 'ADM is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, Marketing, Google Ads, and MCP.
 
 
-  ADM''s developer surface includes pricing, engineering blog, documentation, and 7 more developer resources.'
-random_paper: 21
+  ADM''s developer surface includes pricing, engineering blog, documentation, and 15 more developer resources.'
+random_paper: 3
 score:
-  band: minimal
-  composite: 9.3
+  band: emerging
+  composite: 16.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 17.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.34
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
-    discoverability: 44.6
+    developer_ergonomics: 11.9
+    discoverability: 48.3
     operational_transparency: 0.0
-  previous_composite: 15.6
+  previous_composite: 16.3
   provenance:
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -141,7 +200,7 @@ score:
 screenshot: https://apis.io/screenshots/adm-cc/adm-cc-2026-11-03T120317.png
 security:
 - kind: domain-security
-  name: Adm Cc Domain Security
+  name: ADM Domain Security
   slug: adm-cc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: adm-cc

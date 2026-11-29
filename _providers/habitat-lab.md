@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Habitat Lab provides an overview of Habitat 2.0 with documentation, quickstart code, and reproducing benchmark results for embodied AI research in simulated 3D environments. There is no public REST or
@@ -97,6 +101,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/facebookresearch/habitat-lab
+- group: commercial
+  href: https://artifacts.apis.io/habitat-lab/data-license/habitat-lab-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/habitat-lab-data-license.yml
 created: '2025-02-17'
 description: Habitat Lab is Meta AI Research's embodied AI simulation platform. It provides documentation, quickstart code, and tools for training and evaluating AI agents in photorealistic 3D environments, with Habitat 2.0 focusing on household rearrangement tasks. Habitat Lab is delivered as a Python research library; it does not currently expose a public HTTP API.
 finops:
@@ -116,21 +125,37 @@ network: true
 overview: 'Habitat Lab is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Embodied AI, Research, Robotics, and Simulation.
 
 
-  Habitat Lab''s developer surface includes documentation and 11 more developer resources.'
+  Habitat Lab''s developer surface includes documentation and 12 more developer resources.'
 plans:
 - name: Habitat Lab Plans Pricing
   plan_count: 3
   slug: habitat-lab-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Habitat Lab Rate Limits
   slug: habitat-lab-rate-limits
 score:
   band: emerging
-  composite: 18.6
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: base
+      contribution: 4.99
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 15.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.82
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -138,24 +163,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 18.6
+  previous_composite: 17.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

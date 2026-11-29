@@ -23,30 +23,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 59.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Appdeploy Ai Agentic Access
+  name: appdeploy-ai Agentic Access
   operation_count: 3
   slug: appdeploy-ai-agentic-access
   summary_line: 3 operations · 1 acting
@@ -59,11 +63,17 @@ apis:
   slug: appdeploy-ai-mcp-api
 - baseURL: https://api-v2.appdeploy.ai
   baseurl_source: declared
+  conformant_ops: 2
   description: RFC 8414 authorization-server metadata and RFC 9728 protected-resource metadata
   name: appdeploy-ai OAuth discovery API
   slug: appdeploy-ai-oauth-discovery-api
-artifact_total: 14
+artifact_total: 15
 common:
+- group: agent
+  href: https://artifacts.apis.io/appdeploy-ai/mcp/appdeploy-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/appdeploy-ai-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/appdeploy-ai/agentic-access/appdeploy-ai-agentic-access.yml
   title: ''
@@ -180,6 +190,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://appdeploy.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/appdeploy-ai/terms/appdeploy-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appdeploy-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appdeploy-ai/privacy/appdeploy-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appdeploy-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appdeploy-ai/eligibility/appdeploy-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appdeploy-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/appdeploy-ai/ai-preferences/appdeploy-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/appdeploy-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/appdeploy-ai/data-license/appdeploy-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appdeploy-ai-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -197,6 +232,14 @@ coverage:
   state: gated
 created: '2026-10-29'
 description: AppDeploy AI provides a platform that enables developers to deploy applications directly from AI assistants like ChatGPT and Claude. Users can create, configure, and launch apps without traditional setup or hosting decisions, leveraging AI-generated code and instant deployment URLs. The service offers features such as an AI App Builder, a gallery of example apps, pricing plans, security controls, and extensive documentation to guide developers of all skill levels.
+finops:
+- has_sources: true
+  method: derived
+  name: appdeploy-ai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: appdeploy-ai-finops
+  template: true
 image: https://appdeploy.ai/assets/og-image.BZMnj8tZ.png
 json_schemas:
 - name: AuthorizationServerMetadata
@@ -221,18 +264,18 @@ modified: '2026-10-29'
 name: appdeploy-ai
 nav: Providers
 network: true
-overview: 'appdeploy-ai publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: MCP API and OAuth discovery API. Tagged areas include Company, Artificial Intelligence, Deployment, Platform, and Low-Code.
+overview: 'appdeploy-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: MCP API and OAuth discovery API. Tagged areas include Company, Artificial Intelligence, Deployment, Platform, and Low-Code.
 
 
   The appdeploy-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  appdeploy-ai''s developer surface includes changelog, authentication, documentation, engineering blog, pricing, and 20 more developer resources.'
+  appdeploy-ai''s developer surface includes changelog, authentication, documentation, engineering blog, pricing, and 26 more developer resources.'
 plans:
-- name: Appdeploy Ai Plans Pricing
+- name: appdeploy-ai Plans Pricing
   plan_count: 3
   slug: appdeploy-ai-plans-pricing
-random_paper: 21
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -247,35 +290,52 @@ rules:
     warn: 1
   slug: appdeploy-ai-rules
 scopes:
-- name: Appdeploy Ai Scopes
+- name: appdeploy-ai Scopes
   scope_count: 3
   slug: appdeploy-ai-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: developing
-  composite: 44.2
+  band: strong
+  composite: 55.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.47
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 35
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 64.1
-    developer_ergonomics: 29.0
-    discoverability: 73.2
-    operational_transparency: 13.2
+    contract_quality: 73.1
+    developer_ergonomics: 39.8
+    discoverability: 85.0
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.8
+  previous_composite: 55.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -284,28 +344,28 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 2
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/appdeploy-ai/appdeploy-ai-2026-11-03T121023.png
 security:
 - kind: authentication
-  name: Appdeploy Ai Authentication
+  name: appdeploy-ai Authentication
   slug: appdeploy-ai-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Appdeploy Ai Domain Security
+  name: appdeploy-ai Domain Security
   slug: appdeploy-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

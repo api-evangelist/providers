@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Zus Agentic Access
+  name: Zus Health Agentic Access
   operation_count: 15
   slug: zus-agentic-access
   summary_line: 15 operations · 7 acting
@@ -108,6 +112,11 @@ collections:
   name: Zus Health API
   slug: open-zus
 common:
+- group: other
+  href: https://artifacts.apis.io/zus/capabilities/zus-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/zus-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/zus/agentic-access/zus-agentic-access.yml
   title: ''
@@ -365,12 +374,32 @@ common:
   title: ''
   type: Components
   url: components/zus-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/zus/terms/zus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zus/privacy/zus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zus/compliance/zus-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zus-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zus/eligibility/zus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zus-eligibility.yml
 created: '2026-06-21'
 description: Zus Health is a shared health-data platform that aggregates a patient's clinical history from external networks into the Zus Aggregated Profile (ZAP). It exposes a FHIR R4 (v4.0.1) REST API secured with OAuth2 Bearer tokens, Patient History APIs, document ingestion and retrieval, Zushooks webhooks, a GraphQL FHIR Query Service, and embeddable open-source React components.
 finops:
 - has_sources: true
   method: generated
-  name: Zus Finops
+  name: Zus Health Finops
   primary_unit: ''
   service_category: Healthcare
   slug: zus-finops
@@ -381,21 +410,21 @@ modified: '2026-06-21'
 name: Zus Health
 nav: Providers
 network: true
-overview: 'Zus Health publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Documents API, FHIR API, and 4 more. Tagged areas include Health, FHIR, Interoperability, Patient Data, and Healthcare.
+overview: 'Zus Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Auth API, Documents API, FHIR API, and 4 more. Tagged areas include Health, FHIR, Interoperability, Patient Data, and Healthcare.
 
 
   The Zus Health catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Zus Health''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, signup flow, and 48 more developer resources.'
+  Zus Health''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, signup flow, and 53 more developer resources.'
 plans:
-- name: Zus Plans Pricing
+- name: Zus Health Plans Pricing
   plan_count: 2
   slug: zus-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 4
-  name: Zus Rate Limits
+  name: Zus Health Rate Limits
   slug: zus-rate-limits
 rules:
 - authorship: generated
@@ -412,23 +441,40 @@ rules:
   slug: zus-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.94
+      facet: regulatory
+      mean: 12.1
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.49
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.6
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 57.3
+    contract_quality: 58.5
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 57.9
-  previous_composite: 52.5
+    operational_transparency: 54.8
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -444,9 +490,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -454,11 +500,11 @@ score:
 screenshot: https://apis.io/screenshots/zus/zus-2026-08-17T083124.png
 security:
 - kind: authentication
-  name: Zus Authentication
+  name: Zus Health Authentication
   slug: zus-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Zus Domain Security
+  name: Zus Health Domain Security
   slug: zus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

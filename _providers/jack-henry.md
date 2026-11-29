@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
-  name: Jack Henry Agentic Access
+  name: Jack Henry & Associates Agentic Access
   operation_count: 52
   slug: jack-henry-agentic-access
   summary_line: 52 operations · 19 acting
@@ -75,8 +79,8 @@ apis:
   description: Deposit, loan, line-of-credit, and investment accounts.
   name: Jack Henry & Associates Accounts API
   slug: jack-henry-accounts-api
-- baseURL: https://api.banno.com
-  baseurl_source: declared
+- baseURL: https://api.payments.jackhenry.com
+  baseurl_source: contract
   description: ACH credit and debit origination.
   name: Jack Henry & Associates ACH Origination API
   slug: jack-henry-ach-origination-api
@@ -95,8 +99,8 @@ apis:
   description: Bill-payment payees and payments.
   name: Jack Henry & Associates Bill Pay API
   slug: jack-henry-bill-pay-api
-- baseURL: https://api.banno.com
-  baseurl_source: declared
+- baseURL: https://api.payments.jackhenry.com
+  baseurl_source: contract
   description: Consumer and small-business bill pay.
   name: Jack Henry & Associates Bill Payments API
   slug: jack-henry-bill-payments-api
@@ -110,13 +114,13 @@ apis:
   description: Consumer account administration.
   name: Jack Henry & Associates Consumers API
   slug: jack-henry-consumers-api
-- baseURL: https://api.banno.com
-  baseurl_source: declared
+- baseURL: https://jxchange.jackhenry.com
+  baseurl_source: contract
   description: Customer (CIF) records.
   name: Jack Henry & Associates Customers API
   slug: jack-henry-customers-api
-- baseURL: https://api.banno.com
-  baseurl_source: declared
+- baseURL: https://jxchange.jackhenry.com
+  baseurl_source: contract
   description: DDA/savings/CD deposit accounts.
   name: Jack Henry & Associates Deposit Accounts API
   slug: jack-henry-deposit-accounts-api
@@ -125,8 +129,8 @@ apis:
   description: OpenID Connect discovery and JWKS.
   name: Jack Henry & Associates Discovery API
   slug: jack-henry-discovery-api
-- baseURL: https://api.banno.com
-  baseurl_source: declared
+- baseURL: https://jxchange.jackhenry.com
+  baseurl_source: contract
   description: GL account inquiry.
   name: Jack Henry & Associates General Ledger API
   slug: jack-henry-general-ledger-api
@@ -150,8 +154,8 @@ apis:
   description: Public institution profile lookup.
   name: Jack Henry & Associates Institutions API
   slug: jack-henry-institutions-api
-- baseURL: https://api.banno.com
-  baseurl_source: declared
+- baseURL: https://jxchange.jackhenry.com
+  baseurl_source: contract
   description: Consumer and commercial loans.
   name: Jack Henry & Associates Loan Accounts API
   slug: jack-henry-loan-accounts-api
@@ -165,13 +169,13 @@ apis:
   description: Two-way secure messaging with the institution.
   name: Jack Henry & Associates Messages API
   slug: jack-henry-messages-api
-- baseURL: https://api.banno.com
-  baseurl_source: declared
+- baseURL: https://api.payments.jackhenry.com
+  baseurl_source: contract
   description: Cross-rail routing and virtual accounts.
   name: Jack Henry & Associates Payments Orchestrator API
   slug: jack-henry-payments-orchestrator-api
-- baseURL: https://api.banno.com
-  baseurl_source: declared
+- baseURL: https://api.payments.jackhenry.com
+  baseurl_source: contract
   description: P2P transfers via partner networks.
   name: Jack Henry & Associates Peer To Peer API
   slug: jack-henry-peer-to-peer-api
@@ -190,8 +194,8 @@ apis:
   description: Configure external applications and plugins.
   name: Jack Henry & Associates Plugin Management API
   slug: jack-henry-plugin-management-api
-- baseURL: https://api.banno.com
-  baseurl_source: declared
+- baseURL: https://api.payments.jackhenry.com
+  baseurl_source: contract
   description: Consumer and commercial RDC.
   name: Jack Henry & Associates Remote Deposit Capture API
   slug: jack-henry-remote-deposit-capture-api
@@ -525,7 +529,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Jack Henry Finops
+  name: Jack Henry & Associates Finops
   primary_unit: ''
   service_category: ''
   slug: jack-henry-finops
@@ -573,7 +577,7 @@ modified: '2026-05-23'
 name: Jack Henry & Associates
 nav: Providers
 network: true
-overview: 'Jack Henry & Associates publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Enterprise Event System, Abilities API, Accounts API, and 39 more. Tagged areas include Financial Services, Banking, Core Banking, Digital Banking, and Payments.
+overview: 'Jack Henry & Associates publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Enterprise Event System, Abilities API, Accounts API, and 39 more. Tagged areas include Financial Services, Banking, Core Banking, Digital Banking, and Payments.
 
 
   The Jack Henry & Associates catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 6 Spectral governance rulesets.
@@ -581,13 +585,13 @@ overview: 'Jack Henry & Associates publishes 42 API contracts indexed on the [AP
 
   Jack Henry & Associates'' developer surface includes authentication, documentation, engineering blog, GitHub presence, Stack Overflow tag, support, status page, and 17 more developer resources.'
 plans:
-- name: Jack Henry Plans Pricing
+- name: Jack Henry & Associates Plans Pricing
   plan_count: 2
   slug: jack-henry-plans-pricing
-random_paper: 20
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Jack Henry Rate Limits
+  name: Jack Henry & Associates Rate Limits
   slug: jack-henry-rate-limits
 rules:
 - authorship: unmarked
@@ -663,7 +667,24 @@ rules:
   slug: jxchange-rest-rules
 score:
   band: thin
-  composite: 35.7
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.76
+      facet: regulatory
+      mean: 20.4
+      score: 8.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.89
   coverage:
     artifact_dirs: 22
     catalog_earned: 54.5
@@ -673,13 +694,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 54.1
+    contract_quality: 54.3
     developer_ergonomics: 66.7
-    discoverability: 72.3
-    operational_transparency: 5.3
-  previous_composite: 35.7
+    discoverability: 73.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     contracts:
@@ -692,9 +719,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -702,11 +729,11 @@ score:
 screenshot: https://apis.io/screenshots/jack-henry/jack-henry-2026-06-20T183648.png
 security:
 - kind: authentication
-  name: Jack Henry Authentication
+  name: Jack Henry & Associates Authentication
   slug: jack-henry-authentication
   summary_line: http/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Jack Henry Domain Security
+  name: Jack Henry & Associates Domain Security
   slug: jack-henry-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: jack-henry

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -115,6 +119,11 @@ common:
   title: ''
   type: Conformance
   url: conformance/sling-money-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/sling-money/privacy/sling-money-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sling-money-privacy-policy.yml
 created: '2026-07-17'
 description: Sling Money — now operating as Morse, built by Avian Labs — is a consumer stablecoin-based global money-transfer app that lets people receive, hold, move, spend, send, and invest across 150+ countries and 40+ currencies from a single mobile app. Transfers settle on the Solana blockchain using regulated stablecoins (Paxos USDP, Circle EURC/USDC), and users can spend anywhere with a Visa card issued via Lead Bank. Avian Labs is MiCAR CASP-authorized by the AFM in the Netherlands (registration 41000005), a FinCEN-registered US Money Services Business (31000327638265), NMLS-registered (ID 2639252), and ISO/IEC 27001:2022 certified. Morse is a consumer fintech product and does not currently publish a public developer API, SDKs, or API documentation; this profile captures its identity, legal, security, and compliance surface.
 image: https://morsemoney.com/og-default.png
@@ -126,13 +135,24 @@ network: true
 overview: 'Sling Money is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Stablecoins, Payments, and Money Transfer.
 
 
-  Sling Money''s developer surface includes engineering blog, support, pricing, and 14 more developer resources.'
-random_paper: 10
+  Sling Money''s developer surface includes engineering blog, support, pricing, and 15 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 22.8
+  composite: 22.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 19.5
+      score: 26.8
+      weight: 0.15
+    base: 21.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.48
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -140,13 +160,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 23.7
-  previous_composite: 22.8
+    operational_transparency: 28.6
+  previous_composite: 22.5
   provenance:
     conformance: first-party
   regulatory:
@@ -155,8 +175,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

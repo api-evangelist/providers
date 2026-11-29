@@ -19,7 +19,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -28,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -42,17 +44,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.1
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 55
+- acting_count: 47
   human_in_the_loop: 0
   name: Karrio Agentic Access
-  operation_count: 95
+  operation_count: 80
   slug: karrio-agentic-access
-  summary_line: 95 operations · 55 acting
+  summary_line: 80 operations · 47 acting
 api_count: 1
 apis:
 - baseURL: https://{karrio-instance-host}/
@@ -326,6 +329,26 @@ common:
   title: ''
   type: Authentication
   url: authentication/karrio-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/karrio/terms/karrio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/karrio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/karrio/privacy/karrio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/karrio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/karrio/eligibility/karrio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/karrio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/karrio/data-license/karrio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/karrio-data-license.yml
 created: '2024-03-30'
 description: Karrio is an open-source, headless multi-carrier shipping platform for developers and logistics teams. Its unified REST API and GraphQL management API abstract more than thirty carrier integrations behind one resource-oriented interface covering live rating, label generation and purchase, package tracking, pickups, manifests, orders, customs documents and webhooks. Karrio can be self-hosted from the Apache-2.0 source, run as the managed Karrio Platform, or embedded and white-labelled under a commercial license.
 finops:
@@ -346,13 +369,13 @@ modified: '2026-09-16'
 name: Karrio
 nav: Providers
 network: true
-overview: 'Karrio publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Auth API, Batches API, and 13 more. Tagged areas include Shipping, Logistics, Label Generation, Package Tracking, and Carrier.
+overview: 'Karrio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Addresses API, Auth API, Batches API, and 13 more. Tagged areas include Shipping, Logistics, Label Generation, Package Tracking, and Carrier.
 
 
   The Karrio catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Karrio''s developer surface includes documentation, API reference, engineering blog, support, pricing, CLI, changelog, and 32 more developer resources.'
+  Karrio''s developer surface includes documentation, API reference, engineering blog, support, pricing, CLI, changelog, and 36 more developer resources.'
 plans:
 - name: Karrio Plans Pricing
   plan_count: 3
@@ -360,7 +383,7 @@ plans:
 - name: Karrio Price Estimates
   plan_count: 0
   slug: karrio-price-estimates
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Karrio Rate Limits
@@ -385,23 +408,40 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.1
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.94
+      facet: regulatory
+      mean: 20.4
+      score: 40.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.75
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 43
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 70.2
     contract_governance: 18.2
     contract_quality: 57.5
     developer_ergonomics: 58.9
     discoverability: 65.0
-    operational_transparency: 36.8
-  previous_composite: 55.5
+    operational_transparency: 35.7
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -418,8 +458,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 40.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

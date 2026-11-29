@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -58,6 +62,32 @@ apis:
   baseurl_source: declared
   description: The Oauth2 API from Patreon — 13 operation(s) for oauth2.
   name: Patreon Oauth2 API
+  phrasing_intents:
+  - id: getOauth2Authorize
+    intent: Start the OAuth2 authorization flow
+    question: How do I get a user's Patreon account linked to my app?
+  - id: postApiOauth2Token
+    intent: Exchange an OAuth code for an access token
+    question: How do I turn an OAuth authorization code into an access token?
+  - id: getApiOauth2V2Identity
+    intent: Get the current user's profile
+    question: Which Patreon account is my access token signed in to?
+  - id: getApiOauth2V2Campaigns
+    intent: List my Patreon campaigns
+    question: What Patreon campaigns do I own?
+  - id: getApiOauth2V2CampaignsByCampaignId
+    intent: Get one Patreon campaign
+    question: How do I look up a single campaign by its ID?
+  - id: getApiOauth2V2CampaignsByCampaignIdMembers
+    intent: List members of a campaign
+    question: Who are the members of a Patreon campaign?
+  - id: getApiOauth2V2MembersByMemberId
+    intent: Get one Patreon member
+    question: How do I look up a single patron by ID?
+  - id: getApiOauth2V2CampaignsByCampaignIdPosts
+    intent: List posts on a campaign
+    question: What posts have been published on a Patreon campaign?
+  phrasing_ops: 16
   slug: patreon-oauth2-api
 artifact_total: 12
 collections:
@@ -68,6 +98,11 @@ collections:
   name: Patreon API v2
   slug: open-patreon
 common:
+- group: other
+  href: https://artifacts.apis.io/patreon/capabilities/patreon-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/patreon-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/patreon/agentic-access/patreon-agentic-access.yml
   title: ''
@@ -147,18 +182,18 @@ modified: '2026-05-08'
 name: Patreon
 nav: Providers
 network: true
-overview: 'Patreon publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Oauth2 API, and 1 more. Tagged areas include Creator Economy, Membership, Subscription, Content, and Community.
+overview: 'Patreon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Oauth2 API, and 1 more. Tagged areas include Creator Economy, Membership, Subscription, Content, and Community.
 
 
   The Patreon catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Patreon''s developer surface includes authentication, developer portal, signup flow, pricing, and 10 more developer resources.'
+  Patreon''s developer surface includes authentication, developer portal, signup flow, pricing, and 11 more developer resources.'
 plans:
 - name: Patreon Plans Pricing
   plan_count: 1
   slug: patreon-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 3
   name: Patreon Rate Limits
@@ -178,9 +213,26 @@ rules:
   slug: patreon-rules
 score:
   band: thin
-  composite: 34.2
+  composite: 33.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.58
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -188,13 +240,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 45.2
+    contract_quality: 47.1
     developer_ergonomics: 29.8
     discoverability: 66.1
     operational_transparency: 25.0
-  previous_composite: 34.2
+  previous_composite: 33.6
   provenance:
     agentic_access: derived
     contracts:
@@ -208,8 +260,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

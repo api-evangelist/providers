@@ -19,29 +19,40 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 2015
+  human_in_the_loop: 20
+  name: Oracle Hospitality Agentic Access
+  operation_count: 3534
+  slug: oracle-hospitality-agentic-access
+  summary_line: 3534 operations · 2015 acting · 20 human-in-the-loop
 api_count: 59
 apis:
 - description: Provides information of Sales activities related to Accounts, Contacts, and Blocks for the selected Property. Compatible with OPERA Cloud RnA release 26.1.0.0. Read-only GraphQL subject area in the OP
@@ -422,50 +433,6 @@ apis:
     question: How do I send stay restrictions like closed-to-arrival for a rate plan and room type?
   phrasing_ops: 3
   slug: oracle-hospitality-ari-publication-api
-- baseURL: /hdpba/oauth2/v1
-  baseurl_source: spec
-  description: Authentication service
-  name: Oracle Hospitality Authentication API
-  phrasing_intents:
-  - id: getToken
-    intent: Get a token for the OPERA Cloud Distribution APIs
-    question: How do I get an access token for the OPERA Cloud Distribution REST APIs with my username and password?
-  - id: postTokens
-    intent: Get an OAuth token for OPERA Cloud REST APIs
-    question: How do I obtain an OAuth access token for the Oracle Hospitality OPERA Cloud REST APIs?
-  phrasing_ops: 2
-  slug: oracle-hospitality-authentication-api
-- baseURL: /chl/v1
-  baseurl_source: spec
-  description: The Availability APIs allow you to manage a properties room-rate availability, which is configured for a channel. This also includes operations to manage restrictions and hurdles.
-  name: Oracle Hospitality Availability API
-  phrasing_intents:
-  - id: getRegionalRateParity
-    intent: Compare rate parity across hotels in a region
-    question: Are my rates consistent across channels for all hotels in a chain or region?
-  - id: getChannelInventorySnapshotByRoomType
-    intent: Get channel inventory snapshot for one room type
-    question: What availability and restrictions does a booking channel see for one specific room type?
-  - id: getGeneralAvailabilitySimulator
-    intent: Simulate what a booking channel would see
-    question: How can I preview the availability and rates a channel would return for a sample stay?
-  - id: getChannelInventorySnapshot
-    intent: Get a hotel's channel inventory snapshot
-    question: What rooms and restrictions are all my booking channels seeing for a hotel right now?
-  - id: getRateParity
-    intent: Check a hotel's channel rate parity
-    question: Is my hotel's rate the same on every booking channel?
-  - id: getHotelAvailabilityCRO
-    intent: Check availability across multiple hotels
-    question: Which of my hotels have rooms available for given dates and party size?
-  - id: searchHotelAvailabilityCRO
-    intent: Search multi-hotel availability with a POST body
-    question: Can I send multi-hotel availability criteria in a POST request body instead of a long query string?
-  - id: getHotels
-    intent: Search hotels for the sales process
-    question: Which hotels in a city can I offer a guest for their dates?
-  phrasing_ops: 34
-  slug: oracle-hospitality-availability-api
 - baseURL: /par/async/v1
   baseurl_source: spec
   description: The Availability Asynchronous module provides capability for an external system to retrieve availability related data using an asynchronous approach.
@@ -634,37 +601,6 @@ apis:
     question: Is the block statistics service up?
   phrasing_ops: 2
   slug: oracle-hospitality-blockstats-api
-- baseURL: /csh/v1
-  baseurl_source: spec
-  description: 'Cashiering module provides APIs to service front desk billing requirements, as well as any requirements related to a reservation''s folio. You can retrieve a guest folio, post billing charges to guest '
-  name: Oracle Hospitality Cashiering API
-  phrasing_intents:
-  - id: getCompRedemptions
-    intent: List comp redemptions for a PTS member
-    question: What complimentary redemptions can a guest with a PTS membership use?
-  - id: authorizeCompRedemptions
-    intent: Authorize comp redemptions for a PTS member
-    question: How do I get complimentary redemptions approved for a PTS member before posting them?
-  - id: postCompRedemptions
-    intent: Post comp redemptions against a membership
-    question: How can I post a complimentary redemption directly against a guest's PTS membership number?
-  - id: reverseCompRedemptions
-    intent: Reverse comp redemptions on a membership
-    question: How do I undo a complimentary redemption that was posted to a player's membership?
-  - id: asyncApproveCompPostings
-    intent: Submit bulk comp postings for vendor approval
-    question: Can I send a large batch of comp postings to the vendor for approval asynchronously?
-  - id: approveCompPostings
-    intent: Request approval of comp postings
-    question: How do I request approval for comp postings right away rather than in bulk?
-  - id: reverseCompPostings
-    intent: Request reversal of comp postings
-    question: How can I reverse comp postings that were already approved?
-  - id: getCashierReportPostings
-    intent: Get postings for a cashier report
-    question: Which postings make up a cashier report for a given date range?
-  phrasing_ops: 203
-  slug: oracle-hospitality-cashiering-api
 - baseURL: /csh/async/v1
   baseurl_source: spec
   description: The CashieringAsync API from Oracle Hospitality — 2 operation(s) for cashieringasync.
@@ -709,37 +645,6 @@ apis:
     question: What credit card authorization rules does my hotel have configured?
   phrasing_ops: 270
   slug: oracle-hospitality-cashieringconfig-api
-- baseURL: /blk/config/v1
-  baseurl_source: spec
-  description: The ChainConfigService Web Service offers capability of creating, managing, and retrieving of chain configuration.
-  name: Oracle Hospitality Chain Config API
-  phrasing_intents:
-  - id: getBlockCancellationReasons
-    intent: List block cancellation reasons
-    question: What reasons can a sales manager pick from when a group block is cancelled in OPERA Cloud?
-  - id: postBlockCancellationReasons
-    intent: Create block cancellation reasons
-    question: How do I add a new reason for cancelling a group block?
-  - id: putBlockCancellationReasons
-    intent: Update a block cancellation reason
-    question: Can I rename or reword an existing block cancellation reason?
-  - id: deleteBlockCancellationReasons
-    intent: Delete a block cancellation reason
-    question: Is it possible to remove a block cancellation reason we no longer use?
-  - id: getBlockLostBookingCodes
-    intent: List lost booking codes for blocks
-    question: Which lost booking codes can I use to explain why we lost a group block?
-  - id: postBlockLostBookingCodes
-    intent: Create lost booking codes for blocks
-    question: How do I add a new lost-business code for group blocks?
-  - id: putBlockLostBookingCodes
-    intent: Update a block lost booking code
-    question: Can I edit the wording of an existing block lost booking code?
-  - id: deleteBlockLostBookingCodes
-    intent: Delete a block lost booking code
-    question: Can I permanently delete a block lost booking code?
-  phrasing_ops: 411
-  slug: oracle-hospitality-chainconfig-api
 - baseURL: /chl/v1
   baseurl_source: spec
   description: The Channel APIs allows you to view, configure and manage the mappings for your channel rate codes, negotiated rates, room types, global descriptions, letters, credit card types and channel codes.
@@ -1085,53 +990,6 @@ apis:
     question: How do I send an outbound key request that records the request time and which user asked for it?
   phrasing_ops: 2
   slug: oracle-hospitality-frontofficeexternal-api
-- baseURL: /crm/config/v1
-  baseurl_source: spec
-  description: These APIs will allow you to configure profile related configuration related to Administration.
-  name: Oracle Hospitality Hotel Config API
-  phrasing_intents:
-  - id: getAvailablePreferences
-    intent: List guest preferences available at a property
-    question: Which guest preferences can staff pick from at a given hotel?
-  - id: getCommunicationTypes
-    intent: List communication types
-    question: What communication types (phone, email, fax) are configured?
-  - id: postCommunicationType
-    intent: Create a communication type
-    question: How do I add a new communication type like a messaging app to the configuration?
-  - id: removeCommunicationType
-    intent: Delete a communication type
-    question: Can I remove a communication type we no longer use?
-  - id: changeCommunicationType
-    intent: Update a communication type
-    question: Can I rename or change the role of an existing communication type?
-  - id: pingHotelConfigServices
-    intent: Check the hotel configuration service is up
-    question: Is the hotel configuration service currently available?
-  - id: getTemplateAirports
-    intent: List template airports
-    question: Which airports are defined at the template level for the chain?
-  - id: postTemplateAirports
-    intent: Create template airports
-    question: How do I add an airport to the chain-wide template list?
-  phrasing_ops: 455
-  slug: oracle-hospitality-hotelconfig-api
-- baseURL: /eComm/eToken/v1
-  baseurl_source: spec
-  description: Operations related to e-commerce tokenization for OPERA Cloud Properties.
-  name: Oracle Hospitality Hotels API
-  phrasing_intents:
-  - id: postEcommTokenization
-    intent: Start an e-commerce card tokenization transaction
-    question: How do I start a card tokenization session through the e-commerce token form for a hotel?
-  - id: getEcommTokenizationDetails
-    intent: Check the result of an e-commerce tokenization
-    question: Did the guest's card tokenization through the e-commerce form finish successfully?
-  - id: openPaymentTokenExchange
-    intent: Exchange a card number for a payment token
-    question: Can I convert a raw card number into a token from the payment service provider?
-  phrasing_ops: 3
-  slug: oracle-hospitality-hotels-api
 - baseURL: /hsk/v1
   baseurl_source: spec
   description: 'These APIs allows for retrieving and managing a room''s housekeeping data and front office status, for example update room 101 to be Out Of Order. Additionally, you can view room discrepancies between '
@@ -1176,37 +1034,6 @@ apis:
     question: Can I pull queued business events for just one property instead of the whole chain?
   phrasing_ops: 2
   slug: oracle-hospitality-integrationprocessor-api
-- baseURL: /chl/v1
-  baseurl_source: spec
-  description: The Inventory APIs allow you to manage a properties room inventory, as well as manage overbooking/sell limits at different levels. It also contains operations to get Item Inventory.
-  name: Oracle Hospitality Inventory API
-  phrasing_intents:
-  - id: getChannelSellLimits
-    intent: Review daily sell limits for a channel
-    question: How many rooms is a booking channel allowed to sell at my hotel each day?
-  - id: changeChannelSellLimitsByDate
-    intent: Set channel sell limits on specific dates
-    question: How do I change a channel's sell limit for individual dates?
-  - id: deleteChannelSellLimits
-    intent: Delete a channel sell limit mapping
-    question: How do I remove a channel sell limit mapping I no longer need?
-  - id: changeChannelSellLimitsByDateRange
-    intent: Set channel sell limits over a date range
-    question: How do I apply the same sell limit to a channel across a whole date range?
-  - id: getHotelInventory
-    intent: Get room inventory for a hotel
-    question: How many rooms does my hotel have available over a set of dates?
-  - id: getItemInventory
-    intent: Get item inventory for a date range
-    question: How many rollaway beds or other inventory items are free at my hotel next week?
-  - id: postHoldItemInventory
-    intent: Place item inventory on hold
-    question: How do I reserve inventory items like cribs so nobody else books them?
-  - id: getHoldItemsInventory
-    intent: List item inventory currently on hold
-    question: Which inventory items are currently being held at my hotel?
-  phrasing_ops: 13
-  slug: oracle-hospitality-inventory-api
 - baseURL: /inv/async/v1
   baseurl_source: spec
   description: The Inventory Asynchronous module provides capability for an external system to retrieve inventory related data using an asynchronous approach.
@@ -1461,37 +1288,6 @@ apis:
     question: Which reservations have a breakfast or other package to be consumed on a given date?
   phrasing_ops: 1
   slug: oracle-hospitality-packagecategory-api
-- baseURL: /crm/v1
-  baseurl_source: spec
-  description: The Profile APIs allow you to view, create, update, and delete profiles in OPERA Cloud. Each time a new profile in created in OPERA Cloud, a profileID is assigned. Use this profileID to retrieve and u
-  name: Oracle Hospitality Profile API
-  phrasing_intents:
-  - id: postMembershipNumber
-    intent: Generate a membership number via an external system
-    question: Can a new loyalty membership number be generated through an external system's membership endpoint?
-  - id: getAddress
-    intent: Look up cities and states
-    question: Can I look up which city and state go with a postal code?
-  - id: deleteCertificate
-    intent: Delete a certificate
-    question: How do I remove a certificate using the generic certificates endpoint?
-  - id: postCompanyProfile
-    intent: Create a company, travel agent, group or source profile
-    question: How do I create a new company or travel agent profile in OPERA Cloud?
-  - id: getCompanyProfile
-    intent: Get a company profile by corporate ID
-    question: What details are stored on a company profile if I know its corporate ID?
-  - id: getDuplicateExternalSubscriptions
-    intent: Find profiles linked to multiple external profiles
-    question: Which OPERA Cloud profiles are subscribed to more than one external profile in the same external system?
-  - id: getDuplicateOPERASubscriptions
-    intent: Find external profiles linked to multiple OPERA profiles
-    question: Which external profiles are linked to more than one OPERA Cloud profile?
-  - id: getECertificates
-    intent: List e-certificates on a profile
-    question: What e-certificates does a guest profile have in OPERA Cloud?
-  phrasing_ops: 110
-  slug: oracle-hospitality-profile-api
 - baseURL: /crm/config/v1
   baseurl_source: spec
   description: APIs for Customer Relationship Management (profile) configuration including preference groups and preferences.
@@ -1525,37 +1321,6 @@ apis:
   slug: oracle-hospitality-profileconfiguration-api
 - baseURL: /crm/v1
   baseurl_source: spec
-  description: The Profile External module allows you to retrieve and manage profiles from an external system.
-  name: Oracle Hospitality Profile External API
-  phrasing_intents:
-  - id: getExternalProfiles
-    intent: Search guest profiles in an external system
-    question: How do I look up a guest profile that lives in an external CRM or loyalty system?
-  - id: downloadExternalProfile
-    intent: Download a guest profile from an external system
-    question: Once I find a profile in the external system, how do I pull it into OPERA?
-  - id: getPlayerStatistics
-    intent: Get a guest's gaming player statistics
-    question: Can I see casino player statistics for a hotel guest from the gaming system?
-  - id: getGamingOffers
-    intent: List gaming offers available to a member
-    question: What casino offers can I attach to a guest's profile from the gaming system?
-  - id: checkIataNumber
-    intent: Validate a travel agent's IATA number
-    question: How do I check whether a travel agent's IATA number is valid?
-  - id: getValidatedAddresses
-    intent: Look up address suggestions from a validation vendor
-    question: How do I get validated address suggestions for a guest's partially typed address?
-  - id: getValidatedAddress
-    intent: Get the full address for a validated address ID
-    question: After picking an address suggestion, how do I get the complete address details?
-  - id: validateMembershipNumber
-    intent: Validate a loyalty membership number externally
-    question: How can I check a guest's membership number against the external loyalty system?
-  phrasing_ops: 11
-  slug: oracle-hospitality-profileexternal-api
-- baseURL: /crm/v1
-  baseurl_source: spec
   description: Profiles have many Lists of Values, storing the available options a user can select when updating a profile. This module allows you to get available ListOfValues for Profile Preferences and AR Address
   name: Oracle Hospitality Profile LOV API
   phrasing_intents:
@@ -1567,37 +1332,6 @@ apis:
     question: What guest preferences can be assigned to a profile?
   phrasing_ops: 2
   slug: oracle-hospitality-profilelov-api
-- baseURL: /crm/v1
-  baseurl_source: spec
-  description: This will allow you to create a guest profile enrollment in OPERA Cloud. Enrollment relates to a membership program, so as an example you can enrol the guest Mr Tom Smith into a Membership / loyalty p
-  name: Oracle Hospitality Profile Membership API
-  phrasing_intents:
-  - id: postEnrollment
-    intent: Enroll a guest in an external system's loyalty program
-    question: How do I enroll a guest profile into a membership program run by an external loyalty system?
-  - id: redeemAward
-    intent: Redeem an award on an external system's profile
-    question: How do I redeem a loyalty award for a guest identified by an external system's profile ID?
-  - id: getMembershipDetails
-    intent: Get memberships for an external system's profile
-    question: What loyalty memberships does a guest have when I only know the external system's profile ID?
-  - id: getAirlineTransactionsStatus
-    intent: Check status of airline membership transactions
-    question: Which membership transactions has the airline partner processed so far?
-  - id: getAvailableAwardsBasedOnType
-    intent: Find loyalty awards available by award type
-    question: Which rate, product or room upgrade awards can a member choose from?
-  - id: deleteAwards
-    intent: Cancel an award granted to a member
-    question: How do I cancel a loyalty award that was already granted to a member?
-  - id: getAwardsToGrant
-    intent: List awards that can be granted to a member
-    question: Which awards could I grant to this member right now?
-  - id: postEnrollments
-    intent: Enroll a guest profile in a membership program
-    question: How do I sign an existing guest profile up for our loyalty program in OPERA?
-  phrasing_ops: 45
-  slug: oracle-hospitality-profilemembership-api
 - baseURL: /crm/v1
   baseurl_source: spec
   description: These APIs will allow you to retrieve statistical data for a specified profile.
@@ -1983,6 +1717,112 @@ apis:
     question: What room upgrades or upsell offers can I show a guest before they arrive?
   phrasing_ops: 1
   slug: oracle-hospitality-upsell-offers-api
+- baseURL: /oauth/v1
+  baseurl_source: spec
+  description: Authentication service
+  name: Oracle Hospitality Authentication API
+  phrasing_intents:
+  - id: getToken
+    intent: Get an OAuth token for OPERA Cloud REST APIs
+    question: How do I obtain an OAuth access token for the Oracle Hospitality OPERA Cloud REST APIs?
+  - id: getToken
+    intent: Get a token for the OPERA Cloud Distribution APIs
+    question: How do I get an access token for the OPERA Cloud Distribution REST APIs with my username and password?
+  phrasing_ops: 2
+  slug: oracle-hospitality-authentication-api
+- baseURL: /chl/v1
+  baseurl_source: spec
+  description: The Availability APIs allow you to manage a properties room-rate availability, which is configured for a channel. This also includes operations to manage restrictions and hurdles.
+  name: Oracle Hospitality Availability API
+  phrasing_intents:
+  - id: getRegionalRateParity
+    intent: Compare rate parity across hotels in a region
+    question: Are my rates consistent across channels for all hotels in a chain or region?
+  - id: getChannelInventorySnapshotByRoomType
+    intent: Get channel inventory snapshot for one room type
+    question: What availability and restrictions does a booking channel see for one specific room type?
+  - id: getGeneralAvailabilitySimulator
+    intent: Simulate what a booking channel would see
+    question: How can I preview the availability and rates a channel would return for a sample stay?
+  - id: getChannelInventorySnapshot
+    intent: Get a hotel's channel inventory snapshot
+    question: What rooms and restrictions are all my booking channels seeing for a hotel right now?
+  - id: getRateParity
+    intent: Check a hotel's channel rate parity
+    question: Is my hotel's rate the same on every booking channel?
+  - id: getHotelAvailabilityCRO
+    intent: Check availability across multiple hotels
+    question: Which of my hotels have rooms available for given dates and party size?
+  - id: searchHotelAvailabilityCRO
+    intent: Search multi-hotel availability with a POST body
+    question: Can I send multi-hotel availability criteria in a POST request body instead of a long query string?
+  - id: getHotels
+    intent: Search hotels for the sales process
+    question: Which hotels in a city can I offer a guest for their dates?
+  phrasing_ops: 34
+  slug: oracle-hospitality-availability-api
+- baseURL: /csh/async/v1
+  baseurl_source: spec
+  description: 'Cashiering module provides APIs to service front desk billing requirements, as well as any requirements related to a reservation''s folio. You can retrieve a guest folio, post billing charges to guest '
+  name: Oracle Hospitality Cashiering API
+  phrasing_intents:
+  - id: getFinancialPostingsAsync
+    intent: Get async financial postings results
+    question: How do I fetch the results of an asynchronous financial postings request?
+  - id: getCashierReportPostings
+    intent: Get postings for a cashier report
+    question: Which postings make up a cashier report for a given date range?
+  - id: putCashier
+    intent: Close a cashier
+    question: How do I close out a cashier at the end of a shift?
+  - id: getCashierLock
+    intent: Acquire a lock on a cashier
+    question: How do I lock a cashier before starting its closure?
+  - id: breakCashierLock
+    intent: Break an existing cashier lock
+    question: A cashier is stuck locked by someone else — how can I force the lock off?
+  - id: getCashierTransactions
+    intent: List a cashier's transactions
+    question: What transactions has a particular cashier posted during their shift?
+  - id: releaseCashierLock
+    intent: Release a cashier lock by lock ID
+    question: How do I release the cashier lock I hold once I'm done?
+  - id: getCompAccountingJournal
+    intent: Read the comp journal via the deprecated endpoint
+    question: Is the older, deprecated comp accounting journal call still usable for legacy integrations?
+  phrasing_ops: 203
+  slug: oracle-hospitality-cashiering-api
+- baseURL: /blk/config/v1
+  baseurl_source: spec
+  description: The ChainConfigService Web Service offers capability of creating, managing, and retrieving of chain configuration.
+  name: Oracle Hospitality Chain Config API
+  phrasing_intents:
+  - id: getBlockCancellationReasons
+    intent: List block cancellation reasons
+    question: What reasons can a sales manager pick from when a group block is cancelled in OPERA Cloud?
+  - id: postBlockCancellationReasons
+    intent: Create block cancellation reasons
+    question: How do I add a new reason for cancelling a group block?
+  - id: putBlockCancellationReasons
+    intent: Update a block cancellation reason
+    question: Can I rename or reword an existing block cancellation reason?
+  - id: deleteBlockCancellationReasons
+    intent: Delete a block cancellation reason
+    question: Is it possible to remove a block cancellation reason we no longer use?
+  - id: getBlockLostBookingCodes
+    intent: List lost booking codes for blocks
+    question: Which lost booking codes can I use to explain why we lost a group block?
+  - id: postBlockLostBookingCodes
+    intent: Create lost booking codes for blocks
+    question: How do I add a new lost-business code for group blocks?
+  - id: putBlockLostBookingCodes
+    intent: Update a block lost booking code
+    question: Can I edit the wording of an existing block lost booking code?
+  - id: deleteBlockLostBookingCodes
+    intent: Delete a block lost booking code
+    question: Can I permanently delete a block lost booking code?
+  phrasing_ops: 411
+  slug: oracle-hospitality-chainconfig-api
 - baseURL: /fof/config/v1
   baseurl_source: spec
   description: The Credit Card Internal Service contains operations used internally by OPERA Cloud.
@@ -2070,6 +1910,177 @@ apis:
     question: Can I copy the menus and items from one event to several other events?
   phrasing_ops: 45
   slug: oracle-hospitality-event-management-api
+- baseURL: /crm/config/v1
+  baseurl_source: spec
+  description: These APIs will allow you to configure profile related configuration related to Administration.
+  name: Oracle Hospitality Hotel Config API
+  phrasing_intents:
+  - id: getAvailablePreferences
+    intent: List guest preferences available at a property
+    question: Which guest preferences can staff pick from at a given hotel?
+  - id: getCommunicationTypes
+    intent: List communication types
+    question: What communication types (phone, email, fax) are configured?
+  - id: postCommunicationType
+    intent: Create a communication type
+    question: How do I add a new communication type like a messaging app to the configuration?
+  - id: removeCommunicationType
+    intent: Delete a communication type
+    question: Can I remove a communication type we no longer use?
+  - id: changeCommunicationType
+    intent: Update a communication type
+    question: Can I rename or change the role of an existing communication type?
+  - id: pingHotelConfigServices
+    intent: Check the hotel configuration service is up
+    question: Is the hotel configuration service currently available?
+  - id: getTemplateAirports
+    intent: List template airports
+    question: Which airports are defined at the template level for the chain?
+  - id: postTemplateAirports
+    intent: Create template airports
+    question: How do I add an airport to the chain-wide template list?
+  phrasing_ops: 455
+  slug: oracle-hospitality-hotelconfig-api
+- baseURL: /eComm/eToken/v1
+  baseurl_source: spec
+  description: Operations related to e-commerce tokenization for OPERA Cloud Properties.
+  name: Oracle Hospitality Hotels API
+  phrasing_intents:
+  - id: postEcommTokenization
+    intent: Start an e-commerce card tokenization transaction
+    question: How do I start a card tokenization session through the e-commerce token form for a hotel?
+  - id: getEcommTokenizationDetails
+    intent: Check the result of an e-commerce tokenization
+    question: Did the guest's card tokenization through the e-commerce form finish successfully?
+  - id: openPaymentTokenExchange
+    intent: Exchange a card number for a payment token
+    question: Can I convert a raw card number into a token from the payment service provider?
+  phrasing_ops: 3
+  slug: oracle-hospitality-hotels-api
+- baseURL: /chl/v1
+  baseurl_source: spec
+  description: The Inventory APIs allow you to manage a properties room inventory, as well as manage overbooking/sell limits at different levels. It also contains operations to get Item Inventory.
+  name: Oracle Hospitality Inventory API
+  phrasing_intents:
+  - id: getChannelSellLimits
+    intent: Review daily sell limits for a channel
+    question: How many rooms is a booking channel allowed to sell at my hotel each day?
+  - id: changeChannelSellLimitsByDate
+    intent: Set channel sell limits on specific dates
+    question: How do I change a channel's sell limit for individual dates?
+  - id: deleteChannelSellLimits
+    intent: Delete a channel sell limit mapping
+    question: How do I remove a channel sell limit mapping I no longer need?
+  - id: changeChannelSellLimitsByDateRange
+    intent: Set channel sell limits over a date range
+    question: How do I apply the same sell limit to a channel across a whole date range?
+  - id: getHotelInventory
+    intent: Get room inventory for a hotel
+    question: How many rooms does my hotel have available over a set of dates?
+  - id: getItemInventory
+    intent: Get item inventory for a date range
+    question: How many rollaway beds or other inventory items are free at my hotel next week?
+  - id: postHoldItemInventory
+    intent: Place item inventory on hold
+    question: How do I reserve inventory items like cribs so nobody else books them?
+  - id: getHoldItemsInventory
+    intent: List item inventory currently on hold
+    question: Which inventory items are currently being held at my hotel?
+  phrasing_ops: 13
+  slug: oracle-hospitality-inventory-api
+- baseURL: /crm/v1
+  baseurl_source: spec
+  description: The Profile APIs allow you to view, create, update, and delete profiles in OPERA Cloud. Each time a new profile in created in OPERA Cloud, a profileID is assigned. Use this profileID to retrieve and u
+  name: Oracle Hospitality Profile API
+  phrasing_intents:
+  - id: postMembershipNumber
+    intent: Generate a membership number via an external system
+    question: Can a new loyalty membership number be generated through an external system's membership endpoint?
+  - id: getAddress
+    intent: Look up cities and states
+    question: Can I look up which city and state go with a postal code?
+  - id: deleteCertificate
+    intent: Delete a certificate
+    question: How do I remove a certificate using the generic certificates endpoint?
+  - id: postCompanyProfile
+    intent: Create a company, travel agent, group or source profile
+    question: How do I create a new company or travel agent profile in OPERA Cloud?
+  - id: getCompanyProfile
+    intent: Get a company profile by corporate ID
+    question: What details are stored on a company profile if I know its corporate ID?
+  - id: getDuplicateExternalSubscriptions
+    intent: Find profiles linked to multiple external profiles
+    question: Which OPERA Cloud profiles are subscribed to more than one external profile in the same external system?
+  - id: getDuplicateOPERASubscriptions
+    intent: Find external profiles linked to multiple OPERA profiles
+    question: Which external profiles are linked to more than one OPERA Cloud profile?
+  - id: getECertificates
+    intent: List e-certificates on a profile
+    question: What e-certificates does a guest profile have in OPERA Cloud?
+  phrasing_ops: 110
+  slug: oracle-hospitality-profile-api
+- baseURL: /crm/v1
+  baseurl_source: spec
+  description: The Profile External module allows you to retrieve and manage profiles from an external system.
+  name: Oracle Hospitality Profile External API
+  phrasing_intents:
+  - id: getExternalProfiles
+    intent: Search guest profiles in an external system
+    question: How do I look up a guest profile that lives in an external CRM or loyalty system?
+  - id: downloadExternalProfile
+    intent: Download a guest profile from an external system
+    question: Once I find a profile in the external system, how do I pull it into OPERA?
+  - id: getPlayerStatistics
+    intent: Get a guest's gaming player statistics
+    question: Can I see casino player statistics for a hotel guest from the gaming system?
+  - id: getGamingOffers
+    intent: List gaming offers available to a member
+    question: What casino offers can I attach to a guest's profile from the gaming system?
+  - id: checkIataNumber
+    intent: Validate a travel agent's IATA number
+    question: How do I check whether a travel agent's IATA number is valid?
+  - id: getValidatedAddresses
+    intent: Look up address suggestions from a validation vendor
+    question: How do I get validated address suggestions for a guest's partially typed address?
+  - id: getValidatedAddress
+    intent: Get the full address for a validated address ID
+    question: After picking an address suggestion, how do I get the complete address details?
+  - id: validateMembershipNumber
+    intent: Validate a loyalty membership number externally
+    question: How can I check a guest's membership number against the external loyalty system?
+  phrasing_ops: 11
+  slug: oracle-hospitality-profileexternal-api
+- baseURL: /crm/v1
+  baseurl_source: spec
+  description: This will allow you to create a guest profile enrollment in OPERA Cloud. Enrollment relates to a membership program, so as an example you can enrol the guest Mr Tom Smith into a Membership / loyalty p
+  name: Oracle Hospitality Profile Membership API
+  phrasing_intents:
+  - id: postEnrollment
+    intent: Enroll a guest in an external system's loyalty program
+    question: How do I enroll a guest profile into a membership program run by an external loyalty system?
+  - id: redeemAward
+    intent: Redeem an award on an external system's profile
+    question: How do I redeem a loyalty award for a guest identified by an external system's profile ID?
+  - id: getMembershipDetails
+    intent: Get memberships for an external system's profile
+    question: What loyalty memberships does a guest have when I only know the external system's profile ID?
+  - id: getAirlineTransactionsStatus
+    intent: Check status of airline membership transactions
+    question: Which membership transactions has the airline partner processed so far?
+  - id: getAvailableAwardsBasedOnType
+    intent: Find loyalty awards available by award type
+    question: Which rate, product or room upgrade awards can a member choose from?
+  - id: deleteAwards
+    intent: Cancel an award granted to a member
+    question: How do I cancel a loyalty award that was already granted to a member?
+  - id: getAwardsToGrant
+    intent: List awards that can be granted to a member
+    question: Which awards could I grant to this member right now?
+  - id: postEnrollment
+    intent: Enroll a guest profile in a membership program
+    question: How do I sign an existing guest profile up for our loyalty program in OPERA?
+  phrasing_ops: 45
+  slug: oracle-hospitality-profilemembership-api
 - baseURL: /rtp/v1
   baseurl_source: spec
   description: The Rate Plan APIs allow for creating, managing, and retrieving rates and their related components such as negotiated rates and packages.
@@ -2101,7 +2112,7 @@ apis:
     question: Can I clear best available rates for a rate code over a date range?
   phrasing_ops: 112
   slug: oracle-hospitality-rate-plan-api
-artifact_total: 230
+artifact_total: 526
 asyncapis:
 - description: 'Oracle publishes no AsyncAPI document for Oracle Hospitality. This document is DERIVED, by the API Evangelist enrichment pipeline, from two real, published surfaces: (1) the six outbound Swagger 2.0 s'
   name: Oracle Hospitality event and outbound-callback surface
@@ -2285,6 +2296,55 @@ collections:
   name: OPI Token Exchange Service API
   slug: open-oracle-hospitality-property-v1-tokenexchange
 common:
+- group: agent
+  href: https://artifacts.apis.io/oracle-hospitality/agentic-access/oracle-hospitality-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/oracle-hospitality-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-hospitality/finops/oracle-hospitality-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/oracle-hospitality-finops.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-hospitality/rules/oracle-hospitality-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-hospitality-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-hospitality/json-ld/oracle-hospitality-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oracle-hospitality-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oracle-hospitality/vocabulary/oracle-hospitality-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/oracle-hospitality-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-hospitality/errors/oracle-hospitality-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/oracle-hospitality-error-codes.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-hospitality/hosts/oracle-hospitality-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/oracle-hospitality-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/oracle-hospitality/integrations/oracle-hospitality-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/oracle-hospitality-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-hospitality/vendors/oracle-hospitality-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/oracle-hospitality-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.oracle.com/news/announcement/umusic-hotels-tunes-up-its-operations-with-oracle-cloud-applications-2025-09-18/
 - group: commercial
   href: https://artifacts.apis.io/oracle-hospitality/plans/oracle-hospitality-plans-pricing.yml
   title: ''
@@ -2685,16 +2745,6 @@ common:
   title: ''
   type: Support
   url: https://docs.oracle.com/cd/F29336_01/doc.201/f27480/c_getting_help_and_contacting_support.htm
-- group: build
-  href: https://artifacts.apis.io/oracle-hospitality/packages/oracle-hospitality-packages.yml
-  title: ''
-  type: Packages
-  url: packages/oracle-hospitality-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/oracle-hospitality/llms/oracle-hospitality-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/oracle-hospitality-llms.txt
 - group: design
   href: https://artifacts.apis.io/oracle-hospitality/conformance/oracle-hospitality-conformance.yml
   title: ''
@@ -2782,11 +2832,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: build
-  href: https://artifacts.apis.io/oracle-hospitality/mcp/oracle-hospitality-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/oracle-hospitality-tool-crosswalk.yml
 - group: docs
   title: ''
   type: APIReference
@@ -2824,6 +2869,41 @@ common:
   title: ''
   type: GraphQL
   url: graphql/oracle-hospitality-rna-base.graphql
+- group: commercial
+  href: https://artifacts.apis.io/oracle-hospitality/terms/oracle-hospitality-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oracle-hospitality-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-hospitality/privacy/oracle-hospitality-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oracle-hospitality-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/oracle-hospitality/deprecation/oracle-hospitality-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/oracle-hospitality-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-hospitality/compliance/oracle-hospitality-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/oracle-hospitality-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-hospitality/eligibility/oracle-hospitality-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-hospitality-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oracle-hospitality/ai-preferences/oracle-hospitality-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oracle-hospitality-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-hospitality/data-license/oracle-hospitality-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-hospitality-data-license.yml
 created: '2026-07-28'
 description: 'Oracle Hospitality is Oracle Corporation''s hotel and food-and-beverage technology line, built on the 2014 acquisition of MICROS Systems and anchored by OPERA Cloud, the property management system that runs the front desk, reservations, housekeeping, cashiering and event sales for a large share of the world''s branded hotel rooms, alongside OPERA Cloud Distribution, Simphony point of sale and Nor1 upsell. Home market is the United States. It sits in the middle of the hotel distribution chain rather than at either end: it is the system of record a property runs on, and the switch through which that property''s availability, rates and inventory reach GDS, OTA and web channels and through which reservations come back. Its API posture is unusually open at the specification layer and firmly gated at the credential layer - Oracle publishes 59 Swagger 2.0 specifications covering roughly 3,500 operations to a public GitHub repository under the Universal Permissive License, and publishes
   the full Oracle Hospitality Integration Platform (OHIP) developer guide openly, but there is no self-serve signup: partners must purchase Oracle Hospitality Integration Cloud Service through the Oracle Store or a CPQ form, production access requires an Oracle Partner Network reference number, and distribution channel partners additionally need an Oracle-issued global Channel Code and an Oracle Cloud Marketplace listing.'
@@ -2836,18 +2916,906 @@ finops:
   slug: oracle-hospitality-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/oracle.png
+json_schemas:
+- name: accountsInfo
+  property_count: 9
+  slug: oracle-hospitality-accounts-info
+- name: activitiesBulkUpdate
+  property_count: 3
+  slug: oracle-hospitality-activities-bulk-update
+- name: activitiesInfo
+  property_count: 9
+  slug: oracle-hospitality-activities-info
+- name: activitiesToChange
+  property_count: 6
+  slug: oracle-hospitality-activities-to-change
+- name: activityAttachments
+  property_count: 3
+  slug: oracle-hospitality-activity-attachments
+- name: activityBookingModified
+  property_count: 3
+  slug: oracle-hospitality-activity-booking-modified
+- name: activityBookingsDetails
+  property_count: 3
+  slug: oracle-hospitality-activity-bookings-details
+- name: activityResultsConfigDetails
+  property_count: 9
+  slug: oracle-hospitality-activity-results-config-details
+- name: activityStatistics
+  property_count: 3
+  slug: oracle-hospitality-activity-statistics
+- name: activityTypesConfigDetails
+  property_count: 9
+  slug: oracle-hospitality-activity-types-config-details
+- name: activityTypesConfigInfo
+  property_count: 3
+  slug: oracle-hospitality-activity-types-config-info
+- name: airlineTransactionsStatus
+  property_count: 9
+  slug: oracle-hospitality-airline-transactions-status
+- name: allocationRanges
+  property_count: 4
+  slug: oracle-hospitality-allocation-ranges
+- name: allocation
+  property_count: 3
+  slug: oracle-hospitality-allocation
+- name: arAccountTypes
+  property_count: 3
+  slug: oracle-hospitality-ar-account-types
+- name: arCreditCardPayments
+  property_count: 8
+  slug: oracle-hospitality-ar-credit-card-payments
+- name: arFlaggedReasons
+  property_count: 3
+  slug: oracle-hospitality-ar-flagged-reasons
+- name: associateCommissionAgentToReservations
+  property_count: 5
+  slug: oracle-hospitality-associate-commission-agent-to-reservations
+- name: associatedRoomOwnershipListDetails
+  property_count: 3
+  slug: oracle-hospitality-associated-room-ownership-list-details
+- name: autoTraceCodesDetails
+  property_count: 9
+  slug: oracle-hospitality-auto-trace-codes-details
+- name: autoTraceDefinitionsDetails
+  property_count: 9
+  slug: oracle-hospitality-auto-trace-definitions-details
+- name: autoTraceOwnerAssignmentsDetails
+  property_count: 9
+  slug: oracle-hospitality-auto-trace-owner-assignments-details
+- name: availableARAddresses
+  property_count: 3
+  slug: oracle-hospitality-available-araddresses
+- name: availablePreferences
+  property_count: 3
+  slug: oracle-hospitality-available-preferences
+- name: bankAccountsInfo
+  property_count: 3
+  slug: oracle-hospitality-bank-accounts-info
+- name: bankAccounts
+  property_count: 5
+  slug: oracle-hospitality-bank-accounts
+- name: billingPayment
+  property_count: 4
+  slug: oracle-hospitality-billing-payment
+- name: blockAccessExclusion
+  property_count: 3
+  slug: oracle-hospitality-block-access-exclusion
+- name: blockId
+  property_count: 6
+  slug: oracle-hospitality-block-id
+- name: blockInventoryStatistic
+  property_count: 3
+  slug: oracle-hospitality-block-inventory-statistic
+- name: blockReservationStatistics
+  property_count: 3
+  slug: oracle-hospitality-block-reservation-statistics
+- name: blockRevenueChanges
+  property_count: 9
+  slug: oracle-hospitality-block-revenue-changes
+- name: block
+  property_count: 3
+  slug: oracle-hospitality-block
+- name: blockStats
+  property_count: 3
+  slug: oracle-hospitality-block-stats
+- name: borrowedInventoryToReturn
+  property_count: 8
+  slug: oracle-hospitality-borrowed-inventory-to-return
+- name: businessDate
+  property_count: 3
+  slug: oracle-hospitality-business-date
+- name: businessEvents
+  property_count: 4
+  slug: oracle-hospitality-business-events
+- name: cancelPrepaidCardTransaction
+  property_count: 2
+  slug: oracle-hospitality-cancel-prepaid-card-transaction
+- name: CancelRequestType
+  property_count: 1
+  slug: oracle-hospitality-cancel-request-type
+- name: CancelResponse
+  property_count: 0
+  slug: oracle-hospitality-cancel-response
+- name: cancellationPolicyDetails
+  property_count: 3
+  slug: oracle-hospitality-cancellation-policy-details
+- name: cashiersDetails
+  property_count: 9
+  slug: oracle-hospitality-cashiers-details
+- name: cateringMenuClassesInfo
+  property_count: 9
+  slug: oracle-hospitality-catering-menu-classes-info
+- name: cateringMenuItemClassesInfo
+  property_count: 9
+  slug: oracle-hospitality-catering-menu-item-classes-info
+- name: cateringMenuItemsInfo
+  property_count: 9
+  slug: oracle-hospitality-catering-menu-items-info
+- name: cateringMenusInfo
+  property_count: 9
+  slug: oracle-hospitality-catering-menus-info
+- name: cateringPackagesInfo
+  property_count: 9
+  slug: oracle-hospitality-catering-packages-info
+- name: chainDetails
+  property_count: 5
+  slug: oracle-hospitality-chain-details
+- name: changeAccountForecastsRS
+  property_count: 11
+  slug: oracle-hospitality-change-account-forecasts-rs
+- name: changeActivityBooking
+  property_count: 3
+  slug: oracle-hospitality-change-activity-booking
+- name: changeActivityLocationsRS
+  property_count: 11
+  slug: oracle-hospitality-change-activity-locations-rs
+- name: changeActivityStatusCodesRS
+  property_count: 11
+  slug: oracle-hospitality-change-activity-status-codes-rs
+- name: changeActivityTypesRS
+  property_count: 11
+  slug: oracle-hospitality-change-activity-types-rs
+- name: changeExternalDeviceConfigurations
+  property_count: 3
+  slug: oracle-hospitality-change-external-device-configurations
+- name: ChangeRevenueTransactionCodesDetails
+  property_count: 10
+  slug: oracle-hospitality-change-revenue-transaction-codes-details
+- name: changeRoomOwnerDetails
+  property_count: 3
+  slug: oracle-hospitality-change-room-owner-details
+- name: ChangeRotationPeriodDetails
+  property_count: 11
+  slug: oracle-hospitality-change-rotation-period-details
+- name: changedBlockStatus
+  property_count: 9
+  slug: oracle-hospitality-changed-block-status
+- name: channelAccountContractElements
+  property_count: 9
+  slug: oracle-hospitality-channel-account-contract-elements
+- name: channelBillingStatementSummaries
+  property_count: 9
+  slug: oracle-hospitality-channel-billing-statement-summaries
+- name: ChannelContent
+  property_count: 8
+  slug: oracle-hospitality-channel-content
+- name: channelInventorySnapshot
+  property_count: 3
+  slug: oracle-hospitality-channel-inventory-snapshot
+- name: ChannelPropertyControls
+  property_count: 4
+  slug: oracle-hospitality-channel-property-controls
+- name: ChannelPropertyStatus
+  property_count: 3
+  slug: oracle-hospitality-channel-property-status
+- name: channelSellLimitsByDateRange
+  property_count: 3
+  slug: oracle-hospitality-channel-sell-limits-by-date-range
+- name: channelSellLimitsByDate
+  property_count: 3
+  slug: oracle-hospitality-channel-sell-limits-by-date
+- name: cityPostalCodesDetails
+  property_count: 10
+  slug: oracle-hospitality-city-postal-codes-details
+- name: commissionCodeDetail
+  property_count: 3
+  slug: oracle-hospitality-commission-code-detail
+- name: commissionCodes
+  property_count: 3
+  slug: oracle-hospitality-commission-codes
+- name: commissionCodesSummary
+  property_count: 3
+  slug: oracle-hospitality-commission-codes-summary
+- name: commissionNotesDetails
+  property_count: 5
+  slug: oracle-hospitality-commission-notes-details
+- name: commissionsDetails
+  property_count: 9
+  slug: oracle-hospitality-commissions-details
+- name: compAuthorizers
+  property_count: 9
+  slug: oracle-hospitality-comp-authorizers
+- name: completeRoomRepair
+  property_count: 3
+  slug: oracle-hospitality-complete-room-repair
+- name: convertedHotelCode
+  property_count: 4
+  slug: oracle-hospitality-converted-hotel-code
+- name: convertedValues
+  property_count: 5
+  slug: oracle-hospitality-converted-values
+- name: copySuspendedMatchRuleType
+  property_count: 6
+  slug: oracle-hospitality-copy-suspended-match-rule-type
+- name: createActivityBooking
+  property_count: 3
+  slug: oracle-hospitality-create-activity-booking
+- name: createPublishers
+  property_count: 4
+  slug: oracle-hospitality-create-publishers
+- name: CreateRequestType
+  property_count: 1
+  slug: oracle-hospitality-create-request-type
+- name: createdDvmConversionCodeMappings
+  property_count: 4
+  slug: oracle-hospitality-created-dvm-conversion-code-mappings
+- name: creditCardsMapping
+  property_count: 9
+  slug: oracle-hospitality-credit-cards-mapping
+- name: criteria
+  property_count: 6
+  slug: oracle-hospitality-criteria
+- name: currenciesMapping
+  property_count: 9
+  slug: oracle-hospitality-currencies-mapping
+- name: currencies
+  property_count: 2
+  slug: oracle-hospitality-currencies
+- name: customizedLetter
+  property_count: 3
+  slug: oracle-hospitality-customized-letter
+- name: cutoffCodeCriteria
+  property_count: 3
+  slug: oracle-hospitality-cutoff-code-criteria
+- name: cutoffScheduleDetails
+  property_count: 9
+  slug: oracle-hospitality-cutoff-schedule-details
+- name: deleteARTransactionsCriteriaType
+  property_count: 5
+  slug: oracle-hospitality-delete-artransactions-criteria-type
+- name: deleteDvmMappingResponse
+  property_count: 2
+  slug: oracle-hospitality-delete-dvm-mapping-response
+- name: deleteTransportationRequest
+  property_count: 25
+  slug: oracle-hospitality-delete-transportation-request
+- name: depositPolicyDetails
+  property_count: 3
+  slug: oracle-hospitality-deposit-policy-details
+- name: duplicateExternalSubscriptions
+  property_count: 9
+  slug: oracle-hospitality-duplicate-external-subscriptions
+- name: duplicateOPERASubscriptions
+  property_count: 9
+  slug: oracle-hospitality-duplicate-operasubscriptions
+- name: dvmConversionCodeMappingsToBeUpdated
+  property_count: 3
+  slug: oracle-hospitality-dvm-conversion-code-mappings-to-be-updated
+- name: EcommTokenizationRequest
+  property_count: 2
+  slug: oracle-hospitality-ecomm-tokenization-request
+- name: EcommTokenizationResponse
+  property_count: 5
+  slug: oracle-hospitality-ecomm-tokenization-response
+- name: EcommTokenizationStatusResponse
+  property_count: 4
+  slug: oracle-hospitality-ecomm-tokenization-status-response
+- name: emailFile
+  property_count: 3
+  slug: oracle-hospitality-email-file
+- name: eventForecastsInfo
+  property_count: 9
+  slug: oracle-hospitality-event-forecasts-info
+- name: exclusivePreferencesCopy
+  property_count: 3
+  slug: oracle-hospitality-exclusive-preferences-copy
+- name: exclusivePreferences
+  property_count: 3
+  slug: oracle-hospitality-exclusive-preferences
+- name: exportMappingCodes
+  property_count: 4
+  slug: oracle-hospitality-export-mapping-codes
+- name: exportMappingCodesToLink
+  property_count: 9
+  slug: oracle-hospitality-export-mapping-codes-to-link
+- name: exportMappingLinkedCodes
+  property_count: 4
+  slug: oracle-hospitality-export-mapping-linked-codes
+- name: externalControlSegmentCriteria
+  property_count: 1
+  slug: oracle-hospitality-external-control-segment-criteria
+- name: externalControlSegmentDetails
+  property_count: 3
+  slug: oracle-hospitality-external-control-segment-details
+- name: externalProfiles
+  property_count: 2
+  slug: oracle-hospitality-external-profiles
+- name: ExternalRatePlansResponse
+  property_count: 7
+  slug: oracle-hospitality-external-rate-plans-response
+- name: ExternalRoomTypesResponse
+  property_count: 7
+  slug: oracle-hospitality-external-room-types-response
+- name: fetchRotationPeriod
+  property_count: 6
+  slug: oracle-hospitality-fetch-rotation-period
+- name: fetchedHotelInterfaceErrors
+  property_count: 8
+  slug: oracle-hospitality-fetched-hotel-interface-errors
+- name: fetchedHotelInterfaceFailedMessages
+  property_count: 8
+  slug: oracle-hospitality-fetched-hotel-interface-failed-messages
+- name: fetchedHotelInterfaceSchemas
+  property_count: 8
+  slug: oracle-hospitality-fetched-hotel-interface-schemas
+- name: fileToUpload
+  property_count: 11
+  slug: oracle-hospitality-file-to-upload
+- name: fiscalPeriods
+  property_count: 4
+  slug: oracle-hospitality-fiscal-periods
+- name: flexFieldsResponse
+  property_count: 9
+  slug: oracle-hospitality-flex-fields-response
+- name: folioReportToEmail
+  property_count: 4
+  slug: oracle-hospitality-folio-report-to-email
+- name: generatedExports
+  property_count: 9
+  slug: oracle-hospitality-generated-exports
+- name: genericReports
+  property_count: 3
+  slug: oracle-hospitality-generic-reports
+- name: getReservationRotationPointsDetails
+  property_count: 5
+  slug: oracle-hospitality-get-reservation-rotation-points-details
+- name: getRoomRotationPoints
+  property_count: 13
+  slug: oracle-hospitality-get-room-rotation-points
+- name: guaranteesMapping
+  property_count: 9
+  slug: oracle-hospitality-guarantees-mapping
+- name: hotelInventory
+  property_count: 3
+  slug: oracle-hospitality-hotel-inventory
+- name: hotelPreferences
+  property_count: 3
+  slug: oracle-hospitality-hotel-preferences
+- name: housekeepingBoard
+  property_count: 4
+  slug: oracle-hospitality-housekeeping-board
+- name: hurdleRates
+  property_count: 8
+  slug: oracle-hospitality-hurdle-rates
+- name: imageToUpload
+  property_count: 3
+  slug: oracle-hospitality-image-to-upload
+- name: importInterfaceRooms
+  property_count: 5
+  slug: oracle-hospitality-import-interface-rooms
+- name: inventoryCriteriaType
+  property_count: 7
+  slug: oracle-hospitality-inventory-criteria-type
+- name: inventoryStatisticsDetails
+  property_count: 0
+  slug: oracle-hospitality-inventory-statistics-details
+- name: inventoryStatistics
+  property_count: 0
+  slug: oracle-hospitality-inventory-statistics
+- name: inventoryToBorrow
+  property_count: 9
+  slug: oracle-hospitality-inventory-to-borrow
+- name: invoicesPayments
+  property_count: 10
+  slug: oracle-hospitality-invoices-payments
+- name: Item
+  property_count: 1
+  slug: oracle-hospitality-item
+- name: links
+  property_count: 0
+  slug: oracle-hospitality-links
+- name: listOfValueNames
+  property_count: 3
+  slug: oracle-hospitality-list-of-value-names
+- name: listOfValues
+  property_count: 2
+  slug: oracle-hospitality-list-of-values
+- name: locationNotificationToBeCreated
+  property_count: 9
+  slug: oracle-hospitality-location-notification-to-be-created
+- name: managerReportStatisticsToChange
+  property_count: 5
+  slug: oracle-hospitality-manager-report-statistics-to-change
+- name: memberCardHistoryList
+  property_count: 9
+  slug: oracle-hospitality-member-card-history-list
+- name: memberHistoryList
+  property_count: 9
+  slug: oracle-hospitality-member-history-list
+- name: memberPointsExceptions
+  property_count: 9
+  slug: oracle-hospitality-member-points-exceptions
+- name: memberPointsToExpire
+  property_count: 9
+  slug: oracle-hospitality-member-points-to-expire
+- name: membershipClaims
+  property_count: 9
+  slug: oracle-hospitality-membership-claims
+- name: membershipEnrollmentGroupsInfo
+  property_count: 9
+  slug: oracle-hospitality-membership-enrollment-groups-info
+- name: membershipLevelRatingsInfo
+  property_count: 8
+  slug: oracle-hospitality-membership-level-ratings-info
+- name: modifyRatePlanRoomTypesType
+  property_count: 6
+  slug: oracle-hospitality-modify-rate-plan-room-types-type
+- name: ModifyRequestType
+  property_count: 1
+  slug: oracle-hospitality-modify-request-type
+- name: moveInHouseGuest
+  property_count: 3
+  slug: oracle-hospitality-move-in-house-guest
+- name: netvatcriteriatype
+  property_count: 1
+  slug: oracle-hospitality-netvatcriteriatype
+- name: nextBlockStatusCodeDetails
+  property_count: 4
+  slug: oracle-hospitality-next-block-status-code-details
+- name: noteTypesToBeChanged
+  property_count: 4
+  slug: oracle-hospitality-note-types-to-be-changed
+- name: OAuth2TokenResponse_2
+  property_count: 4
+  slug: oracle-hospitality-oauth2-token-response-2
+- name: OAuth2TokenResponse
+  property_count: 2
+  slug: oracle-hospitality-oauth2-token-response
+- name: oedsConfigData
+  property_count: 3
+  slug: oracle-hospitality-oeds-config-data
+- name: oedsConfigDataStatus
+  property_count: 2
+  slug: oracle-hospitality-oeds-config-data-status
+- name: oedsConfigUpdate
+  property_count: 1
+  slug: oracle-hospitality-oeds-config-update
+- name: OfferDetailsResponse
+  property_count: 5
+  slug: oracle-hospitality-offer-details-response
+- name: OnHoldRequestType
+  property_count: 1
+  slug: oracle-hospitality-on-hold-request-type
+- name: OnHoldResponse
+  property_count: 3
+  slug: oracle-hospitality-on-hold-response
+- name: operaHotelContextDetails
+  property_count: 3
+  slug: oracle-hospitality-opera-hotel-context-details
+- name: operaVersion
+  property_count: 3
+  slug: oracle-hospitality-opera-version
+- name: OTA_HotelInvCountNotifRQ
+  property_count: 1
+  slug: oracle-hospitality-ota-hotel-inv-count-notif-rq
+- name: OTA_HotelRateAmountNotifRQ
+  property_count: 1
+  slug: oracle-hospitality-ota-hotel-rate-amount-notif-rq
+- name: OTA_HotelRestrictionsNotifRQ
+  property_count: 1
+  slug: oracle-hospitality-ota-hotel-restrictions-notif-rq
+- name: packageCategoryReservations
+  property_count: 4
+  slug: oracle-hospitality-package-category-reservations
+- name: paymentInstructionsMassUpdateCriteria
+  property_count: 8
+  slug: oracle-hospitality-payment-instructions-mass-update-criteria
+- name: paymentMethodsInfo
+  property_count: 9
+  slug: oracle-hospitality-payment-methods-info
+- name: pingDetail
+  property_count: 3
+  slug: oracle-hospitality-ping-detail
+- name: postDeletePreCheckInReservationRequest
+  property_count: 58
+  slug: oracle-hospitality-post-delete-pre-check-in-reservation-request
+- name: preferencesCopy
+  property_count: 3
+  slug: oracle-hospitality-preferences-copy
+- name: preferencesMassUpdateCriteria
+  property_count: 3
+  slug: oracle-hospitality-preferences-mass-update-criteria
+- name: processDetails
+  property_count: 4
+  slug: oracle-hospitality-process-details
+- name: profileMembershipStatistics
+  property_count: 9
+  slug: oracle-hospitality-profile-membership-statistics
+- name: profile
+  property_count: 3
+  slug: oracle-hospitality-profile
+- name: profileStatistics
+  property_count: 9
+  slug: oracle-hospitality-profile-statistics
+- name: propertiesMapping
+  property_count: 9
+  slug: oracle-hospitality-properties-mapping
+- name: PropertyAlternateOffersResponse
+  property_count: 1
+  slug: oracle-hospitality-property-alternate-offers-response
+- name: PropertyCalendarResponse
+  property_count: 1
+  slug: oracle-hospitality-property-calendar-response
+- name: PropertyInfoResponse
+  property_count: 1
+  slug: oracle-hospitality-property-info-response
+- name: PropertyInfoSummaryResponse
+  property_count: 6
+  slug: oracle-hospitality-property-info-summary-response
+- name: PropertyOffersResponse
+  property_count: 1
+  slug: oracle-hospitality-property-offers-response
+- name: PropertyPackageAddonsResponse
+  property_count: 1
+  slug: oracle-hospitality-property-package-addons-response
+- name: PropertySearchResponse
+  property_count: 1
+  slug: oracle-hospitality-property-search-response
+- name: ratePlanRatings
+  property_count: 8
+  slug: oracle-hospitality-rate-plan-ratings
+- name: ratePlanSchedulesSyncSummaryType
+  property_count: 3
+  slug: oracle-hospitality-rate-plan-schedules-sync-summary-type
+- name: ratePlanSchedulesSyncType
+  property_count: 5
+  slug: oracle-hospitality-rate-plan-schedules-sync-type
+- name: ratePlansCopy
+  property_count: 3
+  slug: oracle-hospitality-rate-plans-copy
+- name: RatePlansResponse
+  property_count: 6
+  slug: oracle-hospitality-rate-plans-response
+- name: RateRoomsResponse
+  property_count: 6
+  slug: oracle-hospitality-rate-rooms-response
+- name: recalculateCommissionOnCodeChangeStatus
+  property_count: 3
+  slug: oracle-hospitality-recalculate-commission-on-code-change-status
+- name: registrationCard
+  property_count: 3
+  slug: oracle-hospitality-registration-card
+- name: releaseItemInventoryHold
+  property_count: 9
+  slug: oracle-hospitality-release-item-inventory-hold
+- name: reportParameters
+  property_count: 3
+  slug: oracle-hospitality-report-parameters
+- name: reportTextConfigurationMessages
+  property_count: 3
+  slug: oracle-hospitality-report-text-configuration-messages
+- name: reportTextConfigurationsCopy
+  property_count: 3
+  slug: oracle-hospitality-report-text-configurations-copy
+- name: reports
+  property_count: 3
+  slug: oracle-hospitality-reports
+- name: reservationDetailsMassUpdateCriteria
+  property_count: 7
+  slug: oracle-hospitality-reservation-details-mass-update-criteria
+- name: reservationPace
+  property_count: 3
+  slug: oracle-hospitality-reservation-pace
+- name: reservationQueueStatistics
+  property_count: 3
+  slug: oracle-hospitality-reservation-queue-statistics
+- name: reservation
+  property_count: 5
+  slug: oracle-hospitality-reservation
+- name: reservationStatistics
+  property_count: 3
+  slug: oracle-hospitality-reservation-statistics
+- name: reservationStatusStatisticsResponseType
+  property_count: 1
+  slug: oracle-hospitality-reservation-status-statistics-response-type
+- name: restrictions
+  property_count: 2
+  slug: oracle-hospitality-restrictions
+- name: restrictionsStatus
+  property_count: 2
+  slug: oracle-hospitality-restrictions-status
+- name: retrievedGuestMessages
+  property_count: 8
+  slug: oracle-hospitality-retrieved-guest-messages
+- name: revenueInventoryStatisticsDetails
+  property_count: 1
+  slug: oracle-hospitality-revenue-inventory-statistics-details
+- name: revenueInventoryStatisticsSearchType
+  property_count: 6
+  slug: oracle-hospitality-revenue-inventory-statistics-search-type
+- name: roomFeatureRatingsInfo
+  property_count: 8
+  slug: oracle-hospitality-room-feature-ratings-info
+- name: roomKeyExternalDetails
+  property_count: 11
+  slug: oracle-hospitality-room-key-external-details
+- name: roomKeyExternal
+  property_count: 19
+  slug: oracle-hospitality-room-key-external
+- name: roomKeysExternalDetails
+  property_count: 20
+  slug: oracle-hospitality-room-keys-external-details
+- name: roomKeysExternal
+  property_count: 24
+  slug: oracle-hospitality-room-keys-external
+- name: roomKeysOutboundDetails
+  property_count: 19
+  slug: oracle-hospitality-room-keys-outbound-details
+- name: roomKeysOutbound
+  property_count: 21
+  slug: oracle-hospitality-room-keys-outbound
+- name: roomOwnerReferralDetails
+  property_count: 4
+  slug: oracle-hospitality-room-owner-referral-details
+- name: roomOwnersListDetails
+  property_count: 8
+  slug: oracle-hospitality-room-owners-list-details
+- name: roomRatings
+  property_count: 8
+  slug: oracle-hospitality-room-ratings
+- name: roomRepairOutOfOrder
+  property_count: 3
+  slug: oracle-hospitality-room-repair-out-of-order
+- name: roomRepairOutOfService
+  property_count: 3
+  slug: oracle-hospitality-room-repair-out-of-service
+- name: roomRotationRules
+  property_count: 3
+  slug: oracle-hospitality-room-rotation-rules
+- name: roomSpecialRatingsInfo
+  property_count: 8
+  slug: oracle-hospitality-room-special-ratings-info
+- name: roomStatusStatisticsListType
+  property_count: 3
+  slug: oracle-hospitality-room-status-statistics-list-type
+- name: roomTypeTemplatesDetails
+  property_count: 10
+  slug: oracle-hospitality-room-type-templates-details
+- name: roomTypesDetails
+  property_count: 10
+  slug: oracle-hospitality-room-types-details
+- name: RoomTypesResponse
+  property_count: 6
+  slug: oracle-hospitality-room-types-response
+- name: roomingList
+  property_count: 5
+  slug: oracle-hospitality-rooming-list
+- name: routingInstructionsInfo
+  property_count: 3
+  slug: oracle-hospitality-routing-instructions-info
+- name: routingInstructionsMassUpdateCriteria
+  property_count: 4
+  slug: oracle-hospitality-routing-instructions-mass-update-criteria
+- name: routingInstructionsToChange
+  property_count: 3
+  slug: oracle-hospitality-routing-instructions-to-change
+- name: searchAccountOwnersRequest
+  property_count: 7
+  slug: oracle-hospitality-search-account-owners-request
+- name: searchAlternateAvailabilityRequest
+  property_count: 26
+  slug: oracle-hospitality-search-alternate-availability-request
+- name: searchAnalyzeRateAvailabilityRequest
+  property_count: 20
+  slug: oracle-hospitality-search-analyze-rate-availability-request
+- name: SearchARTransactionsRequest
+  property_count: 14
+  slug: oracle-hospitality-search-artransactions-request
+- name: searchBlocksRequest
+  property_count: 69
+  slug: oracle-hospitality-search-blocks-request
+- name: searchCashiersRequest
+  property_count: 6
+  slug: oracle-hospitality-search-cashiers-request
+- name: searchCompAuthorizersRequest
+  property_count: 11
+  slug: oracle-hospitality-search-comp-authorizers-request
+- name: searchEmailsRequest
+  property_count: 26
+  slug: oracle-hospitality-search-emails-request
+- name: searchExternalSystemReservationsRequest
+  property_count: 103
+  slug: oracle-hospitality-search-external-system-reservations-request
+- name: searchFiscalSupportingDocumentsRequest
+  property_count: 16
+  slug: oracle-hospitality-search-fiscal-supporting-documents-request
+- name: searchFolioHistoryRequest
+  property_count: 31
+  slug: oracle-hospitality-search-folio-history-request
+- name: searchHotelAvailabilityCRORequest
+  property_count: 57
+  slug: oracle-hospitality-search-hotel-availability-crorequest
+- name: searchHotelAvailabilityRequest
+  property_count: 52
+  slug: oracle-hospitality-search-hotel-availability-request
+- name: searchHotelReservationsRequest
+  property_count: 158
+  slug: oracle-hospitality-search-hotel-reservations-request
+- name: searchInvoicesOnHoldRequest
+  property_count: 14
+  slug: oracle-hospitality-search-invoices-on-hold-request
+- name: searchProfileMatchRequest
+  property_count: 10
+  slug: oracle-hospitality-search-profile-match-request
+- name: searchProfilesRequest
+  property_count: 57
+  slug: oracle-hospitality-search-profiles-request
+- name: searchReservationRotationPointsRequest
+  property_count: 10
+  slug: oracle-hospitality-search-reservation-rotation-points-request
+- name: searchReservationsForCommissionsRequest
+  property_count: 8
+  slug: oracle-hospitality-search-reservations-for-commissions-request
+- name: searchReservationsRequest
+  property_count: 133
+  slug: oracle-hospitality-search-reservations-request
+- name: searchRoomOwnersRequest
+  property_count: 14
+  slug: oracle-hospitality-search-room-owners-request
+- name: searchSalesManagersMultipleHotelIdsRequest
+  property_count: 6
+  slug: oracle-hospitality-search-sales-managers-multiple-hotel-ids-request
+- name: searchSalesManagersRequest
+  property_count: 5
+  slug: oracle-hospitality-search-sales-managers-request
+- name: searchStagedProfilesRequest
+  property_count: 21
+  slug: oracle-hospitality-search-staged-profiles-request
+- name: searchTierManagementBatchRecordsRequest
+  property_count: 9
+  slug: oracle-hospitality-search-tier-management-batch-records-request
+- name: searchWakeUpCallsRequest
+  property_count: 15
+  slug: oracle-hospitality-search-wake-up-calls-request
+- name: sellLimitByDateStatus
+  property_count: 2
+  slug: oracle-hospitality-sell-limit-by-date-status
+- name: sellLimitByRange
+  property_count: 2
+  slug: oracle-hospitality-sell-limit-by-range
+- name: sellLimit
+  property_count: 2
+  slug: oracle-hospitality-sell-limit
+- name: sellLimitsByDate
+  property_count: 0
+  slug: oracle-hospitality-sell-limits-by-date
+- name: setProcessingInstructions
+  property_count: 3
+  slug: oracle-hospitality-set-processing-instructions
+- name: statistics
+  property_count: 5
+  slug: oracle-hospitality-statistics
+- name: status
+  property_count: 2
+  slug: oracle-hospitality-status
+- name: stayRecordStatus
+  property_count: 2
+  slug: oracle-hospitality-stay-record-status
+- name: stayRecords
+  property_count: 1
+  slug: oracle-hospitality-stay-records
+- name: stopProcessingReasons
+  property_count: 3
+  slug: oracle-hospitality-stop-processing-reasons
+- name: suspendedStayDeleteStatus
+  property_count: 2
+  slug: oracle-hospitality-suspended-stay-delete-status
+- name: suspendedStayDetails
+  property_count: 18
+  slug: oracle-hospitality-suspended-stay-details
+- name: suspendedStayType
+  property_count: 34
+  slug: oracle-hospitality-suspended-stay-type
+- name: taskCompanion
+  property_count: 3
+  slug: oracle-hospitality-task-companion
+- name: taskSheet
+  property_count: 3
+  slug: oracle-hospitality-task-sheet
+- name: taskSheetStatistics
+  property_count: 3
+  slug: oracle-hospitality-task-sheet-statistics
+- name: templateCashierShiftDropLocationsDetails
+  property_count: 3
+  slug: oracle-hospitality-template-cashier-shift-drop-locations-details
+- name: templateExclusivePreferences
+  property_count: 3
+  slug: oracle-hospitality-template-exclusive-preferences
+- name: templatePreferences
+  property_count: 3
+  slug: oracle-hospitality-template-preferences
+- name: tierManagementBatchProcesses
+  property_count: 9
+  slug: oracle-hospitality-tier-management-batch-processes
+- name: tierManagementBatchRecords
+  property_count: 9
+  slug: oracle-hospitality-tier-management-batch-records
+- name: tracesMassUpdateCriteria
+  property_count: 5
+  slug: oracle-hospitality-traces-mass-update-criteria
+- name: UpdateChannelPropertyStatus
+  property_count: 3
+  slug: oracle-hospitality-update-channel-property-status
+- name: UpdateConnectionInformationData
+  property_count: 2
+  slug: oracle-hospitality-update-connection-information-data
+- name: updateSuspendedMatchRuleType
+  property_count: 8
+  slug: oracle-hospitality-update-suspended-match-rule-type
+- name: updatedDvmConversionCodeMappings
+  property_count: 4
+  slug: oracle-hospitality-updated-dvm-conversion-code-mappings
+- name: UpsellOffers
+  property_count: 6
+  slug: oracle-hospitality-upsell-offers
+- name: validateEmail
+  property_count: 4
+  slug: oracle-hospitality-validate-email
+- name: validateEmailStatus
+  property_count: 4
+  slug: oracle-hospitality-validate-email-status
+- name: validateListOfValuesDetails
+  property_count: 3
+  slug: oracle-hospitality-validate-list-of-values-details
+- name: validateListOfValues
+  property_count: 2
+  slug: oracle-hospitality-validate-list-of-values
+- name: validatePhone
+  property_count: 4
+  slug: oracle-hospitality-validate-phone
+- name: validatePhoneStatus
+  property_count: 4
+  slug: oracle-hospitality-validate-phone-status
+- name: validateRateInfo
+  property_count: 2
+  slug: oracle-hospitality-validate-rate-info
+- name: validatedCreditBill
+  property_count: 3
+  slug: oracle-hospitality-validated-credit-bill
+- name: washScheduleDetails
+  property_count: 3
+  slug: oracle-hospitality-wash-schedule-details
+- name: yieldMarketTypeDetails
+  property_count: 3
+  slug: oracle-hospitality-yield-market-type-details
+jsonld:
+- class_count: 120
+  name: Oracle Hospitality Context
+  property_count: 442
+  slug: oracle-hospitality-context
 layout: provider
 modified: '2026-08-21'
 name: Oracle Hospitality
 nav: Providers
 network: true
-overview: 'Oracle Hospitality publishes 153 API contracts indexed on the [APIs.io](https://apis.io/) network, including OPERA Cloud Business Events Streaming API, Accounts Receivables API, Accounts Receivables Config API, and 150 more. Tagged areas include Travel, United States, Hospitality, Hotels, and Property Management.
+overview: 'Oracle Hospitality publishes 59 API contracts, indexed on the [APIs.io](https://apis.io/) network as 153 APIs, including OPERA Cloud Business Events Streaming API, Accounts Receivables API, Accounts Receivables Config API, and 150 more. Tagged areas include Travel, United States, Hospitality, Hotels, and Property Management.
 
 
-  The Oracle Hospitality catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Oracle Hospitality catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Oracle Hospitality''s developer surface includes authentication, developer portal, documentation, support, sandbox, changelog, API reference, and 107 more developer resources.'
+  Oracle Hospitality''s developer surface includes authentication, developer portal, documentation, support, sandbox, changelog, API reference, and 121 more developer resources.'
 plans:
 - name: Oracle Hospitality Plans Pricing
   plan_count: 1
@@ -2880,22 +3848,39 @@ scopes:
   summary_line: 1 scope · clientCredentials/password
 score:
   band: exemplar
-  composite: 81.7
+  composite: 83.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 69.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 83.47
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 62.5
+    artifact_dirs: 48
+    catalog_earned: 74.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 52.5
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 2.1
   facets:
-    access_clarity: 89.5
-    contract_governance: 31.8
-    contract_quality: 57.9
+    access_clarity: 91.5
+    contract_governance: 35.6
+    contract_quality: 61.1
     developer_ergonomics: 70.8
-    discoverability: 69.6
-    operational_transparency: 81.6
+    discoverability: 71.4
+    operational_transparency: 81.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -2903,13 +3888,14 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 81.5
+  previous_composite: 81.4
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 24.7
+      marker_coverage: 0.0
       total: 77
     mcp: derived
     skills: derived
@@ -2923,8 +3909,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2949,19 +3935,19 @@ security:
   summary_line: SOC 1, SOC 2, SOC 3, ISO/IEC 27001, ISO/IEC 27017, ISO/IEC 27018, ISO/IEC 27701, PCI DSS, HIPAA, HITRUST, FedRAMP, CSA STAR, IRAP, C5, ENS, FIPS 140
 skill_count: 7
 skills:
-- name: Run a guest from arrival to departure
+- name: run-a-guest-from-arrival-to-departure
   slug: oracle-hospitality-arrival-to-departure
-- name: Authenticate to the Oracle Hospitality Integration Platform
+- name: authenticate-to-the-oracle-hospitality-integration-platform
   slug: oracle-hospitality-authenticate
-- name: Extract data in bulk from OPERA Cloud
+- name: extract-data-in-bulk-from-opera-cloud
   slug: oracle-hospitality-bulk-extract
-- name: Consume OPERA Cloud Business Events
+- name: consume-opera-cloud-business-events
   slug: oracle-hospitality-business-events
-- name: Connect a distribution channel to OPERA Cloud
+- name: connect-a-distribution-channel-to-opera-cloud
   slug: oracle-hospitality-distribution-channel
-- name: Drive housekeeping room status
+- name: drive-housekeeping-room-status
   slug: oracle-hospitality-housekeeping
-- name: Shop availability and create a reservation
+- name: shop-availability-and-create-a-reservation
   slug: oracle-hospitality-shop-and-book
 slug: oracle-hospitality
 tags:

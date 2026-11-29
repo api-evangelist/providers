@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
-  name: Eventxtra Agentic Access
+  name: EventX Agentic Access
   operation_count: 58
   slug: eventxtra-agentic-access
   summary_line: 58 operations · 33 acting
@@ -294,13 +298,43 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/eventxtra-knowledge-base-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/eventxtra/terms/eventxtra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eventxtra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eventxtra/privacy/eventxtra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eventxtra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eventxtra/compliance/eventxtra-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/eventxtra-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/eventxtra/eligibility/eventxtra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eventxtra-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/eventxtra/ai-preferences/eventxtra-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/eventxtra-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/eventxtra/data-license/eventxtra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eventxtra-data-license.yml
 created: '2026-07-17'
 description: EventX (EventXtra Limited) is an AI-powered, all-in-one event management and marketing platform for in-person, virtual, and hybrid events, headquartered in Hong Kong with offices across APAC. It provides event registration and RSVP, QR-code check-in and badge printing, ticketing and payment with 0% platform fees, AI Lead Finder, event website building, virtual event hosting, sponsor and exhibitor management, lead capture, and WhatsApp/email marketing. EventX serves 5,600+ brands and is ISO 27001 certified and GDPR compliant. It also offers an official hosted MCP server that lets AI assistants query live event data (registrations, sessions, ticket sales, attendance) in natural language, provisioned one-click from the EventX dashboard and compatible with Claude, ChatGPT, Cursor, and OpenCode. EventX publishes a REST Public API documented as an OpenAPI 3.2.0 contract (46 paths, 58 operations) at esaas-api.eventx.io, covering events, attendees, custom fields, ticket classes, orders,
   invoices, media, registration forms and outreach, plus a per-event webhook subscription API delivering five attendee lifecycle actions. Added to the API Evangelist network as a portfolio company of 500 Global and enriched via the pipeline.
 finops:
 - has_sources: true
   method: derived
-  name: Eventxtra Finops
+  name: EventX Finops
   primary_unit: subscription
   service_category: ''
   slug: eventxtra-finops
@@ -315,24 +349,24 @@ modified: '2026-09-16'
 name: EventX
 nav: Providers
 network: true
-overview: 'EventX publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attendee API, Auth API, Custom Field API, and 12 more. Tagged areas include Company, Event Management, Event Registration, Ticketing, and Check-in.
+overview: 'EventX publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Attendee API, Auth API, Custom Field API, and 12 more. Tagged areas include Company, Event Management, Event Registration, Ticketing, and Check-in.
 
 
   The EventX catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  EventX''s developer surface includes authentication, documentation, support, engineering blog, pricing, API reference, getting-started guide, and 29 more developer resources.'
+  EventX''s developer surface includes authentication, documentation, support, engineering blog, pricing, API reference, getting-started guide, and 35 more developer resources.'
 plans:
-- name: Eventxtra Plans Pricing
+- name: EventX Plans Pricing
   plan_count: 4
   slug: eventxtra-plans-pricing
-- name: Eventxtra Price Estimates
+- name: EventX Price Estimates
   plan_count: 0
   slug: eventxtra-price-estimates
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 2
-  name: Eventxtra Rate Limits
+  name: EventX Rate Limits
   slug: eventxtra-rate-limits
 rules:
 - authorship: generated
@@ -349,22 +383,39 @@ rules:
   slug: eventxtra-rules
 score:
   band: strong
-  composite: 60.5
+  composite: 59.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 57.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.83
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 59.1
+    contract_quality: 64.1
     developer_ergonomics: 32.7
     discoverability: 71.7
-    operational_transparency: 47.4
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -372,7 +423,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 59.3
+  previous_composite: 59.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -392,9 +443,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -402,15 +453,15 @@ score:
 screenshot: https://apis.io/screenshots/eventxtra/eventxtra-2026-07-25T213718.png
 security:
 - kind: authentication
-  name: Eventxtra Authentication
+  name: EventX Authentication
   slug: eventxtra-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Eventxtra Domain Security
+  name: EventX Domain Security
   slug: eventxtra-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: trust-center
-  name: Eventxtra Trust Center
+  name: EventX Trust Center
   slug: eventxtra-trust-center
   summary_line: ISO 27001, GDPR
 skill_count: 5

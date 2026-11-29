@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -101,6 +105,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@super-evil-megacorp
+- group: commercial
+  href: https://artifacts.apis.io/super-evil-megacorp/terms/super-evil-megacorp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/super-evil-megacorp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/super-evil-megacorp/privacy/super-evil-megacorp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/super-evil-megacorp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/super-evil-megacorp/eligibility/super-evil-megacorp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/super-evil-megacorp-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/super-evil-megacorp/data-license/super-evil-megacorp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/super-evil-megacorp-data-license.yml
 created: '2026-07-17'
 description: Super Evil Megacorp is an award-winning independent video game studio building shared, cross-platform gaming experiences that push creative and technical boundaries. Founded in 2012, the studio is best known for the mobile MOBA Vainglory and has since shipped titles including Catalyst Black, TMNT Splintered Fate, and Blood Line - Rebel Moon, developed on its own in-house game engine. The company was surfaced as a portfolio company of a16z and Index Ventures; it is a consumer games studio and publishes no public developer API, SDK, or developer portal.
 image: https://a.storyblok.com/f/197775/1920x1080/9cb88d2d90/semc-hero.png/m/1200x627/
@@ -112,13 +136,24 @@ network: true
 overview: 'Super Evil Megacorp is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Games, Gaming, Video Games, and Game Studio.
 
 
-  Super Evil Megacorp''s developer surface includes engineering blog, support, YouTube channel, and 12 more developer resources.'
-random_paper: 7
+  Super Evil Megacorp''s developer surface includes engineering blog, support, YouTube channel, and 16 more developer resources.'
+random_paper: 3
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 12.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.0
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -126,21 +161,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 10.3
+  previous_composite: 12.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Famxplor Family Travel Api Agentic Access
+  name: Famxplor Family Travel API Agentic Access
   operation_count: 4
   slug: famxplor-family-travel-api-agentic-access
   summary_line: 4 operations · 3 acting
@@ -202,12 +206,27 @@ common:
   title: ''
   type: FinOps
   url: finops/famxplor-family-travel-api-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/famxplor-family-travel-api/terms/famxplor-family-travel-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/famxplor-family-travel-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/famxplor-family-travel-api/privacy/famxplor-family-travel-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/famxplor-family-travel-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/famxplor-family-travel-api/eligibility/famxplor-family-travel-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/famxplor-family-travel-api-eligibility.yml
 created: '2024-12-18'
 description: The First API 100% Dedicated to Family Travel. Designed for developers, travel apps, and businesses, the Famxplor API delivers personalized, family-focused recommendations tested and loved by real families. Seamlessly integrate to provide location-based activities, global travel ideas, and engaging content that enhances user experiences and engagement. Famxplor offers tiered pricing from Starter ($4.99/mo) to Enterprise (custom), with a 14-day free trial.
 finops:
 - has_sources: true
   method: derived
-  name: Famxplor Family Travel Api Finops
+  name: Famxplor Family Travel API Finops
   primary_unit: api calls
   service_category: ''
   slug: famxplor-family-travel-api-finops
@@ -222,24 +241,24 @@ modified: '2026-09-07'
 name: Famxplor Family Travel API
 nav: Providers
 network: true
-overview: 'Famxplor Family Travel API publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Nearest Activities API, Nearest Posts API, and 1 more. Tagged areas include Activities, Family, Travel, Artificial Intelligence, and MCP.
+overview: 'Famxplor Family Travel API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Activities API, Nearest Activities API, Nearest Posts API, and 1 more. Tagged areas include Activities, Family, Travel, Artificial Intelligence, and MCP.
 
 
   The Famxplor Family Travel API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Famxplor Family Travel API''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, API reference, code examples, and 21 more developer resources.'
+  Famxplor Family Travel API''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, API reference, code examples, and 24 more developer resources.'
 plans:
-- name: Famxplor Family Travel Api Plans Pricing
+- name: Famxplor Family Travel API Plans Pricing
   plan_count: 4
   slug: famxplor-family-travel-api-plans-pricing
-- name: Famxplor Family Travel Api Price Estimates
+- name: Famxplor Family Travel API Price Estimates
   plan_count: 0
   slug: famxplor-family-travel-api-price-estimates
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 4
-  name: Famxplor Family Travel Api Rate Limits
+  name: Famxplor Family Travel API Rate Limits
   slug: famxplor-family-travel-api-rate-limits
 rules:
 - authorship: generated
@@ -256,23 +275,40 @@ rules:
   slug: famxplor-family-travel-api-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.98
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 57.1
+    contract_quality: 66.7
     developer_ergonomics: 32.7
     discoverability: 65.0
-    operational_transparency: 31.6
-  previous_composite: 49.5
+    operational_transparency: 28.6
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -288,9 +324,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -298,11 +334,11 @@ score:
 screenshot: https://apis.io/screenshots/famxplor-family-travel-api/famxplor-family-travel-api-2026-06-20T181032.png
 security:
 - kind: authentication
-  name: Famxplor Family Travel Api Authentication
+  name: Famxplor Family Travel API Authentication
   slug: famxplor-family-travel-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Famxplor Family Travel Api Domain Security
+  name: Famxplor Family Travel API Domain Security
   slug: famxplor-family-travel-api-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

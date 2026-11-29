@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: AutoNation operates a digital retail platform at autonation.com that enables consumers to browse new and used vehicle inventory, configure purchases, apply for financing, and schedule vehicle deliveri
@@ -132,7 +136,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Autonation Finops
+  name: AutoNation Finops
   primary_unit: ''
   service_category: Automotive Retail
   slug: autonation-finops
@@ -155,7 +159,7 @@ overview: 'AutoNation is listed with 2 APIs on the [APIs.io](https://apis.io/) n
 
   AutoNation''s developer surface includes support and 9 more developer resources.'
 plans:
-- name: Autonation Plans Pricing
+- name: AutoNation Plans Pricing
   plan_count: 1
   slug: autonation-plans-pricing
 press:
@@ -174,16 +178,27 @@ press:
 - date: ''
   title: 'AutoNation on Instagram: "The Stanley Cup stopped by ...'
   url: https://www.instagram.com/reel/DPfLQt8jdpz/
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Autonation Rate Limits
+  name: AutoNation Rate Limits
   slug: autonation-rate-limits
 score:
   band: emerging
-  composite: 16.2
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 17.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.04
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 48.0
     catalog_earned_first_party: 16.0
     catalog_gap: 67.0
@@ -191,21 +206,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 64.3
-    operational_transparency: 21.1
-  previous_composite: 16.2
+    operational_transparency: 19.0
+  previous_composite: 15.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -214,7 +230,7 @@ score:
 screenshot: https://apis.io/screenshots/autonation/autonation-2026-06-20T172705.png
 security:
 - kind: domain-security
-  name: Autonation Domain Security
+  name: AutoNation Domain Security
   slug: autonation-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: autonation

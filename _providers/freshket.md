@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -79,6 +83,26 @@ common:
   title: ''
   type: Careers
   url: https://careers.freshket.co
+- group: commercial
+  href: https://artifacts.apis.io/freshket/terms/freshket-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/freshket-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/freshket/privacy/freshket-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/freshket-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/freshket/eligibility/freshket-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/freshket-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/freshket/data-license/freshket-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/freshket-data-license.yml
 created: '2026-07-17'
 description: Freshket is a Thai agri-food supply chain technology company that operates a B2B online marketplace connecting farmers and food producers directly with restaurants, hotels, catering operations, and food manufacturers. The platform uses technology to manage the fresh-produce and ingredient supply chain more efficiently and transparently, giving buyers quality ingredients at fair prices with reliable next-day delivery while giving growers better market access and pricing. Founded in Bangkok and backed by 500 Global, Freshket covers ordering, sourcing, cold-chain logistics, and account management for foodservice businesses across Thailand. It was added to the API Evangelist network as a portfolio-company lead; as of this enrichment pass Freshket publishes a customer-facing web and mobile ordering platform but no public developer API, SDKs, or documented API surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/freshket.png
@@ -90,13 +114,24 @@ network: true
 overview: 'Freshket is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food and Beverage, Supply Chain, Marketplace, and Agriculture.
 
 
-  Freshket''s developer surface includes engineering blog, signup flow, support, and 7 more developer resources.'
-random_paper: 20
+  Freshket''s developer surface includes engineering blog, signup flow, support, and 11 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 12.0
+  composite: 13.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 15.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.94
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -104,11 +139,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -123,15 +158,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 12.0
+  previous_composite: 13.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

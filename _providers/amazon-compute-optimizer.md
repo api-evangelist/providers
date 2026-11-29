@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,57 +8,77 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
+- acting_count: 12
   human_in_the_loop: 0
   name: Amazon Compute Optimizer Agentic Access
-  operation_count: 21
+  operation_count: 28
   slug: amazon-compute-optimizer-agentic-access
-  summary_line: 21 operations · 9 acting
-api_count: 1
+  summary_line: 28 operations · 12 acting
+api_count: 5
 apis:
 - baseURL: https://compute-optimizer.amazonaws.com
   baseurl_source: declared
   description: The AWS Compute Optimizer API from Amazon Compute Optimizer — 21 operation(s) for aws compute optimizer.
   name: Amazon Compute Optimizer AWS Compute Optimizer API
   slug: amazon-compute-optimizer-aws-compute-optimizer-api
-- baseURL: https://compute-optimizer.amazonaws.com
+- baseURL: https://aco-automation.{region}.amazonaws.com
   baseurl_source: declared
   description: The Compute Optimizer Operations API from Amazon Compute Optimizer — 7 operation(s) for compute optimizer operations.
   name: Amazon Compute Optimizer Compute Optimizer Operations API
   slug: amazon-compute-optimizer-operations-api
-artifact_total: 693
+- baseURL: https://aco-automation.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Compute Optimizer Account API from Amazon Compute Optimizer — 3 operation(s) for compute optimizer account.
+  name: Amazon Compute Optimizer Compute Optimizer Account API
+  slug: amazon-compute-optimizer-account-api
+- baseURL: https://aco-automation.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Compute Optimizer Automation Event API from Amazon Compute Optimizer — 3 operation(s) for compute optimizer automation event.
+  name: Amazon Compute Optimizer Compute Optimizer Automation Event API
+  slug: amazon-compute-optimizer-automation-event-api
+- baseURL: https://aco-automation.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Compute Optimizer Automation Rule API from Amazon Compute Optimizer — 5 operation(s) for compute optimizer automation rule.
+  name: Amazon Compute Optimizer Compute Optimizer Automation Rule API
+  slug: amazon-compute-optimizer-automation-rule-api
+artifact_total: 724
 collections:
 - collection_type: open
   name: 'AWS Compute Optimizer #X Amz Target=ComputeOptimizerService.DeleteRecommendationPreferences #X Amz Target=ComputeOptimizerService.DeleteRecommendationPreferences #X Amz Target=ComputeOptimizerService.DeleteRecommendationPreferences API'
@@ -124,6 +144,101 @@ collections:
   name: 'AWS Compute Optimizer #X Amz Target=ComputeOptimizerService.DeleteRecommendationPreferences #X Amz Target=ComputeOptimizerService.DeleteRecommendationPreferences #X Amz Target=ComputeOptimizerService.UpdateEnrollmentStatus API'
   slug: open-amazon-compute-optimizer-x-amz-target-computeoptimizerservice-updateenrollmentstatus-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/amazon-compute-optimizer/finops/amazon-compute-optimizer-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amazon-compute-optimizer-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-compute-optimizer/rate-limits/amazon-compute-optimizer-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-compute-optimizer-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-compute-optimizer/rules/amazon-compute-optimizer-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-compute-optimizer-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-compute-optimizer/rules/amazon-compute-optimizer-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-compute-optimizer-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-compute-optimizer/rules/amazon-compute-optimizer-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-compute-optimizer-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-compute-optimizer/json-ld/amazon-compute-optimizer-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-compute-optimizer-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-compute-optimizer/vocabulary/amazon-compute-optimizer-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-compute-optimizer-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-compute-optimizer/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-compute-optimizer/data-model/amazon-compute-optimizer-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-compute-optimizer-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-compute-optimizer/cli/amazon-compute-optimizer-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-compute-optimizer-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-compute-optimizer/conventions/amazon-compute-optimizer-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-compute-optimizer-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-compute-optimizer/conventions/amazon-compute-optimizer-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-compute-optimizer-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/sdkref/latest/guide/version-locking.html
+- group: other
+  href: https://artifacts.apis.io/amazon-compute-optimizer/hosts/amazon-compute-optimizer-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-compute-optimizer-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-compute-optimizer/vendors/amazon-compute-optimizer-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-compute-optimizer-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-compute-optimizer/packages/amazon-compute-optimizer-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-compute-optimizer-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: other
   href: https://artifacts.apis.io/amazon-compute-optimizer/capabilities/amazon-compute-optimizer-capability-edges.yml
   title: ''
@@ -246,6 +361,26 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/amazon-compute-optimizer-security.txt
+- group: commercial
+  href: https://artifacts.apis.io/amazon-compute-optimizer/terms/amazon-compute-optimizer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-compute-optimizer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-compute-optimizer/privacy/amazon-compute-optimizer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-compute-optimizer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-compute-optimizer/compliance/amazon-compute-optimizer-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-compute-optimizer-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-compute-optimizer/ai-preferences/amazon-compute-optimizer-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-compute-optimizer-ai-preferences.yml
 created: '2026-03-16'
 description: Amazon Compute Optimizer analyzes the configuration and utilization metrics of your AWS resources and provides recommendations to help you identify optimal AWS resource configurations. It uses machine learning to analyze historical utilization metrics and generates rightsizing recommendations for EC2 instances, Auto Scaling groups, EBS volumes, Lambda functions, ECS services on Fargate, and RDS instances to help reduce costs and improve performance.
 examples:
@@ -572,6 +707,78 @@ integrations:
 - description: Use Systems Manager to implement EC2 instance type changes recommended by Compute Optimizer.
   name: AWS Systems Manager
 json_schemas:
+- name: AssociateAccountsRequest
+  property_count: 2
+  slug: amazon-compute-optimizer-associate-accounts-request
+- name: AssociateAccountsResponse
+  property_count: 2
+  slug: amazon-compute-optimizer-associate-accounts-response
+- name: CreateAutomationRuleRequest
+  property_count: 11
+  slug: amazon-compute-optimizer-create-automation-rule-request
+- name: CreateAutomationRuleResponse
+  property_count: 14
+  slug: amazon-compute-optimizer-create-automation-rule-response
+- name: DisassociateAccountsRequest
+  property_count: 2
+  slug: amazon-compute-optimizer-disassociate-accounts-request
+- name: DisassociateAccountsResponse
+  property_count: 2
+  slug: amazon-compute-optimizer-disassociate-accounts-response
+- name: ExportIdleRecommendationsRequest
+  property_count: 6
+  slug: amazon-compute-optimizer-export-idle-recommendations-request
+- name: ExportLicenseRecommendationsRequest
+  property_count: 6
+  slug: amazon-compute-optimizer-export-license-recommendations-request
+- name: ExportRDSDatabaseRecommendationsRequest
+  property_count: 7
+  slug: amazon-compute-optimizer-export-rdsdatabase-recommendations-request
+- name: GetAutomationEventRequest
+  property_count: 1
+  slug: amazon-compute-optimizer-get-automation-event-request
+- name: GetAutomationEventResponse
+  property_count: 15
+  slug: amazon-compute-optimizer-get-automation-event-response
+- name: GetAutomationRuleResponse
+  property_count: 16
+  slug: amazon-compute-optimizer-get-automation-rule-response
+- name: GetIdleRecommendationsRequest
+  property_count: 6
+  slug: amazon-compute-optimizer-get-idle-recommendations-request
+- name: GetLicenseRecommendationsRequest
+  property_count: 5
+  slug: amazon-compute-optimizer-get-license-recommendations-request
+- name: GetRDSDatabaseRecommendationsRequest
+  property_count: 6
+  slug: amazon-compute-optimizer-get-rdsdatabase-recommendations-request
+- name: ListAccountsRequest
+  property_count: 2
+  slug: amazon-compute-optimizer-list-accounts-request
+- name: ListAccountsResponse
+  property_count: 2
+  slug: amazon-compute-optimizer-list-accounts-response
+- name: ListAutomationEventsRequest
+  property_count: 5
+  slug: amazon-compute-optimizer-list-automation-events-request
+- name: ListAutomationEventsResponse
+  property_count: 2
+  slug: amazon-compute-optimizer-list-automation-events-response
+- name: ListAutomationRulesRequest
+  property_count: 3
+  slug: amazon-compute-optimizer-list-automation-rules-request
+- name: StartAutomationEventRequest
+  property_count: 2
+  slug: amazon-compute-optimizer-start-automation-event-request
+- name: StartAutomationEventResponse
+  property_count: 3
+  slug: amazon-compute-optimizer-start-automation-event-response
+- name: UpdateAutomationRuleRequest
+  property_count: 12
+  slug: amazon-compute-optimizer-update-automation-rule-request
+- name: UpdateAutomationRuleResponse
+  property_count: 13
+  slug: amazon-compute-optimizer-update-automation-rule-response
 - name: AccountEnrollmentStatus
   property_count: 4
   slug: compute-optimizer-account-enrollment-status
@@ -2225,18 +2432,22 @@ modified: '2026-06-20'
 name: Amazon Compute Optimizer
 nav: Providers
 network: true
-overview: 'Amazon Compute Optimizer publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: AWS Compute Optimizer API and Compute Optimizer Operations API. Tagged areas include Amazon Web Services, Cost Optimization, FinOps, Machine Learning, and Resource Recommendations.
+overview: 'Amazon Compute Optimizer is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including AWS Compute Optimizer API, Compute Optimizer Operations API, Compute Optimizer Account API, and 2 more. Tagged areas include Amazon Web Services, Cost Optimization, FinOps, Machine Learning, and Resource Recommendations.
 
 
-  The Amazon Compute Optimizer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Compute Optimizer catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Compute Optimizer''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 20 more developer resources.'
+  Amazon Compute Optimizer''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 44 more developer resources.'
 plans:
 - name: Amazon Compute Optimizer Plans Pricing
   plan_count: 3
   slug: amazon-compute-optimizer-plans-pricing
 random_paper: 0
+rate_limits:
+- limit_count: 1
+  name: Amazon Compute Optimizer Rate Limits
+  slug: amazon-compute-optimizer-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -2250,6 +2461,18 @@ rules:
     warn: 3
   slug: amazon-compute-optimizer-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: Amazon Compute Optimizer API Rules
+  rule_count: 67
+  severity_counts:
+    error: 65
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-compute-optimizer-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -2262,46 +2485,64 @@ rules:
     warn: 14
   slug: amazon-compute-optimizer-spectral-rules
 score:
-  band: strong
-  composite: 64.5
+  band: exemplar
+  composite: 76.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.23
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 77.4
-    catalog_earned_first_party: 12.0
-    catalog_gap: 37.6
+    artifact_dirs: 45
+    catalog_earned: 92.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 65.4
-    developer_ergonomics: 64.3
-    discoverability: 73.2
-    operational_transparency: 28.9
+    contract_quality: 80.4
+    developer_ergonomics: 80.4
+    discoverability: 80.4
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.0
+  previous_composite: 76.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 2
+      marker_coverage: 83.3
+      total: 6
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2324,6 +2565,12 @@ security:
   name: Amazon Compute Optimizer Trust Center
   slug: amazon-compute-optimizer-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: automate-recommended-actions
+  slug: amazon-compute-optimizer-automate-recommended-actions
+- name: rightsize-ec2
+  slug: amazon-compute-optimizer-rightsize-ec2
 slug: amazon-compute-optimizer
 tags:
 - Amazon Web Services

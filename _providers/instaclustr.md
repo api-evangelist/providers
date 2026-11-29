@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.3
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 272
+- acting_count: 269
   human_in_the_loop: 9
   name: Instaclustr Agentic Access
   operation_count: 539
   slug: instaclustr-agentic-access
-  summary_line: 539 operations · 272 acting · 9 human-in-the-loop
+  summary_line: 539 operations · 269 acting · 9 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.instaclustr.com
@@ -514,7 +518,7 @@ apis:
   description: Operations related to encryption keys.
   name: Instaclustr Encryptionkey API
   slug: instaclustr-encryptionkey-api
-artifact_total: 115
+artifact_total: 175
 common:
 - group: other
   href: https://artifacts.apis.io/instaclustr/capabilities/instaclustr-capability-edges.yml
@@ -678,6 +682,11 @@ common:
   title: ''
   type: Support
   url: https://support.instaclustr.com/hc/en-us
+- group: other
+  href: https://artifacts.apis.io/instaclustr/eligibility/instaclustr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/instaclustr-eligibility.yml
 created: '2026-10-13'
 description: NetApp Instaclustr is a managed platform for open source data infrastructure, running and supporting Apache Kafka, Kafka Connect, Apache Cassandra, PostgreSQL, OpenSearch, ClickHouse, Valkey and Cadence clusters in its own cloud accounts or in a customer's cloud (Bring Your Own Cloud). Its public Instaclustr API at api.instaclustr.com provides cluster management (provisioning, firewall rules, peering, users, backups, maintenance events), monitoring metrics, user/organization management with SCIM 2.0, and an MCP Gateway product for AI agents. Instaclustr is part of NetApp.
 finops:
@@ -690,9 +699,90 @@ finops:
   template: true
 image: https://www.instaclustr.com/wp-content/uploads/Insta_Website_Social-Share-Thumbnail_rebrand.png
 json_schemas:
+- name: AccountAwsEncryptionKeysV2
+  property_count: 2
+  slug: instaclustr-account-aws-encryption-keys-v2
+- name: AccountAwsVpcPeersV2
+  property_count: 2
+  slug: instaclustr-account-aws-vpc-peers-v2
+- name: AccountAzureVnetPeersV2
+  property_count: 2
+  slug: instaclustr-account-azure-vnet-peers-v2
+- name: AccountClustersV2
+  property_count: 2
+  slug: instaclustr-account-clusters-v2
+- name: ApacheZookeeperClusterV2
+  property_count: 10
+  slug: instaclustr-apache-zookeeper-cluster-v2
+- name: ApplicationVersionListV2
+  property_count: 1
+  slug: instaclustr-application-version-list-v2
+- name: AwsByocTemplateListV1
+  property_count: 2
+  slug: instaclustr-aws-byoc-template-list-v1
+- name: AwsEncryptionKeyV2
+  property_count: 6
+  slug: instaclustr-aws-encryption-key-v2
+- name: AwsEndpointDnsNamesV2
+  property_count: 2
+  slug: instaclustr-aws-endpoint-dns-names-v2
+- name: AwsEndpointServiceNamesV2
+  property_count: 2
+  slug: instaclustr-aws-endpoint-service-names-v2
+- name: AwsEndpointServicePrincipalsRequest
+  property_count: 2
+  slug: instaclustr-aws-endpoint-service-principals-request
+- name: AwsEndpointServicePrincipalsResponse
+  property_count: 1
+  slug: instaclustr-aws-endpoint-service-principals-response
+- name: AwsFsxOntapFileSystemV2
+  property_count: 6
+  slug: instaclustr-aws-fsx-ontap-file-system-v2
+- name: AwsFsxOntapFilesystemCredentialsRequestV2
+  property_count: 3
+  slug: instaclustr-aws-fsx-ontap-filesystem-credentials-request-v2
+- name: AwsFsxOntapFilesystemRegistrationV2
+  property_count: 2
+  slug: instaclustr-aws-fsx-ontap-filesystem-registration-v2
+- name: AwsPrefixListFirewallRuleV1
+  property_count: 6
+  slug: instaclustr-aws-prefix-list-firewall-rule-v1
+- name: AwsPrefixListFirewallRulesV1
+  property_count: 2
+  slug: instaclustr-aws-prefix-list-firewall-rules-v1
+- name: AwsSecurityGroupFirewallRuleV2
+  property_count: 6
+  slug: instaclustr-aws-security-group-firewall-rule-v2
+- name: AwsSecurityGroupFirewallRulesV2
+  property_count: 2
+  slug: instaclustr-aws-security-group-firewall-rules-v2
+- name: AwsVpcPeerUpdateV2
+  property_count: 1
+  slug: instaclustr-aws-vpc-peer-update-v2
+- name: AwsVpcPeerV2
+  property_count: 9
+  slug: instaclustr-aws-vpc-peer-v2
+- name: AzurePrivateLinkServiceSubscription
+  property_count: 5
+  slug: instaclustr-azure-private-link-service-subscription
+- name: Root Type for AzureVnetPeerV2
+  property_count: 13
+  slug: instaclustr-azure-vnet-peer-v2
 - name: BundleCompatibilityResponseSchema
   property_count: 17
   slug: instaclustr-bundle-compatibility-response-schema
+- name: BundleUserCreateRequest
+  property_count: 4
+  slug: instaclustr-bundle-user-create-request
+- name: BundleUserDeleteRequest
+  property_count: 1
+  slug: instaclustr-bundle-user-delete-request
+- name: BundleUserResetPasswordRequest
+  property_count: 3
+  slug: instaclustr-bundle-user-reset-password-request
+- name: ByocAwsProviderAccountSetupV1
+  property_count: 11
+  slug: instaclustr-byoc-aws-provider-account-setup-v1
 - name: CadenceClusterV2
   property_count: 19
   slug: instaclustr-cadence-cluster-v2
@@ -702,6 +792,15 @@ json_schemas:
 - name: ClickHouseIntegrationS3Fsxn
   property_count: 5
   slug: instaclustr-click-house-integration-s3-fsxn
+- name: CloudProviderNodeSizesListV2
+  property_count: 1
+  slug: instaclustr-cloud-provider-node-sizes-list-v2
+- name: ClusterAllAwsSecurityGroupFirewallRulesV2
+  property_count: 4
+  slug: instaclustr-cluster-all-aws-security-group-firewall-rules-v2
+- name: ClusterDataCentreAllAwsPrefixListFirewallRulesV1
+  property_count: 4
+  slug: instaclustr-cluster-data-centre-all-aws-prefix-list-firewall-rules-v1
 - name: ClusterDetailsResponseForTerraformImport
   property_count: 17
   slug: instaclustr-cluster-details-response-for-terraform-import
@@ -711,15 +810,105 @@ json_schemas:
 - name: DataCentreRequest
   property_count: 8
   slug: instaclustr-data-centre-request
+- name: Type for EncryptionKeyValidationResponse
+  property_count: 3
+  slug: instaclustr-encryption-key-validation-response-v2
+- name: FsxnAdminCredentialResponseV2
+  property_count: 3
+  slug: instaclustr-fsxn-admin-credential-response-v2
+- name: GenericResponse
+  property_count: 1
+  slug: instaclustr-generic-response
+- name: IamPrincipalArnV2
+  property_count: 4
+  slug: instaclustr-iam-principal-arn-v2
+- name: IamPrincipalArnsV2
+  property_count: 2
+  slug: instaclustr-iam-principal-arns-v2
+- name: KafkaAclListV2
+  property_count: 4
+  slug: instaclustr-kafka-acl-list-v2
+- name: KafkaAclListV3
+  property_count: 5
+  slug: instaclustr-kafka-acl-list-v3
+- name: KafkaAclListsV2
+  property_count: 2
+  slug: instaclustr-kafka-acl-lists-v2
 - name: KafkaClusterV2
   property_count: 30
   slug: instaclustr-kafka-cluster-v2
 - name: KafkaClusterV3
   property_count: 30
   slug: instaclustr-kafka-cluster-v3
+- name: KafkaConnectClusterUpdateV2
+  property_count: 4
+  slug: instaclustr-kafka-connect-cluster-update-v2
+- name: KafkaConnectClusterV2
+  property_count: 12
+  slug: instaclustr-kafka-connect-cluster-v2
+- name: KafkaConnectMirrorSummariesV2
+  property_count: 2
+  slug: instaclustr-kafka-connect-mirror-summaries-v2
+- name: KafkaConnectMirrorUpdateV2
+  property_count: 1
+  slug: instaclustr-kafka-connect-mirror-update-v2
+- name: KafkaConnectMirrorV2
+  property_count: 11
+  slug: instaclustr-kafka-connect-mirror-v2
+- name: KafkaRestProxyUserPasswordV2
+  property_count: 1
+  slug: instaclustr-kafka-rest-proxy-user-password-v2
+- name: KafkaRestProxyUserSummariesV2
+  property_count: 2
+  slug: instaclustr-kafka-rest-proxy-user-summaries-v2
+- name: KafkaSchemaRegistryUserPasswordV2
+  property_count: 1
+  slug: instaclustr-kafka-schema-registry-user-password-v2
+- name: KafkaSchemaRegistryUserSummariesV2
+  property_count: 2
+  slug: instaclustr-kafka-schema-registry-user-summaries-v2
+- name: KafkaTieredStorageClusterLevelValidationResponse
+  property_count: 1
+  slug: instaclustr-kafka-tiered-storage-cluster-level-validation-response
+- name: KafkaTieredStorageStatus
+  property_count: 3
+  slug: instaclustr-kafka-tiered-storage-status
+- name: KafkaTieredStorageTopicNames
+  property_count: 1
+  slug: instaclustr-kafka-tiered-storage-topic-names
+- name: KafkaTieredStorageTopicValidationResponse
+  property_count: 2
+  slug: instaclustr-kafka-tiered-storage-topic-validation-response
+- name: KafkaTopicUpdateV3
+  property_count: 2
+  slug: instaclustr-kafka-topic-update-v3
 - name: KafkaTopicV2
   property_count: 6
   slug: instaclustr-kafka-topic-v2
+- name: KafkaTopicV3
+  property_count: 7
+  slug: instaclustr-kafka-topic-v3
+- name: KafkaUserUpdateV2
+  property_count: 6
+  slug: instaclustr-kafka-user-update-v2
+- name: KafkaUserUpdateV3
+  property_count: 7
+  slug: instaclustr-kafka-user-update-v3
+- name: KafkaUserUpdateV4
+  property_count: 7
+  slug: instaclustr-kafka-user-update-v4
+- name: KafkaUserV2
+  property_count: 7
+  slug: instaclustr-kafka-user-v2
+- name: KafkaUserV3
+  property_count: 8
+  slug: instaclustr-kafka-user-v3
+- name: KafkaUserV4
+  property_count: 7
+  slug: instaclustr-kafka-user-v4
+- name: ModifyAwsEndpointServicePrincipalsRequest
+  property_count: 3
+  slug: instaclustr-modify-aws-endpoint-service-principals-request
 - name: OpenSearchClusterV2
   property_count: 47
   slug: instaclustr-open-search-cluster-v2
@@ -736,18 +925,18 @@ modified: '2026-10-13'
 name: Instaclustr
 nav: Providers
 network: true
-overview: 'Instaclustr publishes 93 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Cluster List V2 API, Apache Cassandra Provisioning V2 API, Apache Kafka ACL V2 API, and 90 more. Tagged areas include Company, Apache Kafka, Apache Cassandra, PostgreSQL, and OpenSearch.
+overview: 'Instaclustr publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 93 APIs, including Account Cluster List V2 API, Apache Cassandra Provisioning V2 API, Apache Kafka ACL V2 API, and 90 more. Tagged areas include Company, Apache Kafka, Apache Cassandra, PostgreSQL, and OpenSearch.
 
 
   The Instaclustr catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Instaclustr''s developer surface includes authentication, documentation, API reference, engineering blog, signup flow, pricing, support, and 28 more developer resources.'
+  Instaclustr''s developer surface includes authentication, documentation, API reference, engineering blog, signup flow, pricing, support, and 29 more developer resources.'
 plans:
 - name: Instaclustr Plans Pricing
   plan_count: 0
   slug: instaclustr-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Instaclustr Rate Limits
@@ -766,24 +955,41 @@ rules:
     warn: 4
   slug: instaclustr-rules
 score:
-  band: developing
-  composite: 48.3
+  band: strong
+  composite: 58.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 55.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.08
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 38.3
     contract_governance: 35.6
-    contract_quality: 64.0
-    developer_ergonomics: 32.7
-    discoverability: 73.2
-    operational_transparency: 56.6
-  previous_composite: 57.6
+    contract_quality: 70.2
+    developer_ergonomics: 44.6
+    discoverability: 83.9
+    operational_transparency: 64.3
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -799,10 +1005,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

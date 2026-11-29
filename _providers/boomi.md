@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 47.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -79,61 +84,196 @@ apis:
   baseurl_source: spec_template
   description: Manage Boomi Atoms — the lightweight runtime engines that execute integration processes.
   name: Boomi Atoms API
+  phrasing_intents:
+  - id: getAtom
+    intent: Get an Atom's details
+    question: What is the name and status of a specific Atom?
+  - id: updateAtom
+    intent: Rename or set the purge schedule of an Atom
+    question: Can I rename an Atom or change how long it keeps execution history?
+  - id: deleteAtom
+    intent: Delete an Atom
+    question: How do I remove an Atom from the platform?
+  - id: queryAtoms
+    intent: Find Atoms by filter
+    question: Which Atoms are online in a given environment?
+  phrasing_ops: 4
   slug: boomi-atoms-api
 - baseURL_template: https://api.boomi.com/api/rest/v1/{accountId}
   baseurl_source: spec_template
   description: Manage packaged components and integration pack attachments.
   name: Boomi Components API
+  phrasing_intents:
+  - id: createPackagedComponent
+    intent: Package a component for deployment
+    question: How do I package a process so it can be deployed to an environment?
+  - id: getPackagedComponent
+    intent: Get a packaged component
+    question: What version and notes does a packaged component have?
+  phrasing_ops: 2
   slug: boomi-components-api
 - baseURL_template: https://api.boomi.com/api/rest/v1/{accountId}
   baseurl_source: spec_template
   description: Manage deployed packages and the deployment of integration components to environments.
   name: Boomi Deployments API
+  phrasing_intents:
+  - id: createDeployedPackage
+    intent: Deploy a packaged component to an environment
+    question: How do I deploy a packaged component to a production environment?
+  - id: getDeployedPackage
+    intent: Get a deployed package
+    question: What environment is a deployed package currently in?
+  - id: deleteDeployedPackage
+    intent: Undeploy a packaged component
+    question: How do I remove a deployed package from an environment?
+  - id: queryDeployedPackages
+    intent: List deployed packages
+    question: Which packages are deployed across all my environments?
+  phrasing_ops: 4
   slug: boomi-deployments-api
 - baseURL_template: https://api.boomi.com/api/rest/v1/{accountId}
   baseurl_source: spec_template
   description: Manage runtime environments where Boomi Atoms and Molecules are deployed to run integration processes.
   name: Boomi Environments API
+  phrasing_intents:
+  - id: createEnvironment
+    intent: Create a runtime environment
+    question: How do I add a new environment to run my integrations in?
+  - id: getEnvironment
+    intent: Get a runtime environment
+    question: What are the details of a specific environment?
+  - id: deleteEnvironment
+    intent: Delete a runtime environment
+    question: How do I permanently remove an environment?
+  - id: queryEnvironments
+    intent: List runtime environments
+    question: Which environments exist in my account?
+  phrasing_ops: 4
   slug: boomi-environments-api
 - baseURL_template: https://api.boomi.com/api/rest/v1/{accountId}
   baseurl_source: spec_template
   description: Execute integration processes and retrieve execution statistics and job results.
   name: Boomi Execution API
+  phrasing_intents:
+  - id: executeProcess
+    intent: Run an integration process on an Atom
+    question: How do I trigger an integration process on a specific Atom?
+  - id: queryExecutionRecords
+    intent: Query process execution history
+    question: What were the recent execution results of my processes?
+  phrasing_ops: 2
   slug: boomi-execution-api
 - baseURL: https://mdh.boomi.com/mdh
   baseurl_source: spec
   description: Query and manage the authoritative master records that result from matching and merging source records.
   name: Boomi Golden Records API
+  phrasing_intents:
+  - id: listGoldenRecords
+    intent: List golden records in a master data domain
+    question: How do I list the master records in a DataHub universe?
+  phrasing_ops: 1
   slug: boomi-golden-records-api
 - baseURL_template: https://{topicEndpoint}
   baseurl_source: spec_template
   description: Endpoints for producing messages to Boomi Event Streams topics via HTTP REST calls.
   name: Boomi Messages API
+  phrasing_intents:
+  - id: publishMessages
+    intent: Publish messages to an Event Streams topic
+    question: How do I send messages to an Event Streams topic over HTTP?
+  phrasing_ops: 1
   slug: boomi-messages-api
 - baseURL: https://mdh.boomi.com/mdh
   baseurl_source: spec
   description: Manage data models that define the schema and rules for master data domains.
   name: Boomi Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List data models in a repository
+    question: What data models are defined in my DataHub repository?
+  - id: createModel
+    intent: Create a data model in a repository
+    question: How do I define a new master data domain by creating a model?
+  - id: getModel
+    intent: Get a data model's schema
+    question: What fields does a particular data model have?
+  - id: deleteModel
+    intent: Delete a data model
+    question: How do I permanently remove a data model I no longer need?
+  - id: publishModel
+    intent: Publish a data model
+    question: How do I make a model available for domain deployment?
+  phrasing_ops: 5
   slug: boomi-models-api
 - baseURL_template: https://api.boomi.com/api/rest/v1/{accountId}
   baseurl_source: spec_template
   description: Manage integration processes (recipes) within the Boomi platform.
   name: Boomi Processes API
+  phrasing_intents:
+  - id: createProcess
+    intent: Create an integration process
+    question: How do I create a new integration process in Boomi?
+  - id: getProcess
+    intent: Get an integration process
+    question: What are the details of a specific integration process?
+  - id: updateProcess
+    intent: Rename or move an integration process
+    question: How do I rename an existing integration process?
+  - id: deleteProcess
+    intent: Delete an integration process
+    question: How do I permanently delete an integration process?
+  - id: queryProcesses
+    intent: Find integration processes
+    question: Which integration processes live in a particular folder?
+  - id: getProcessSchedules
+    intent: Get a process's schedule
+    question: When is a specific integration process scheduled to run?
+  - id: updateProcessSchedules
+    intent: Change a process's schedule
+    question: How do I change when an integration process runs?
+  phrasing_ops: 7
   slug: boomi-processes-api
 - baseURL: https://mdh.boomi.com/mdh
   baseurl_source: spec
   description: Manage quarantined records that could not be automatically processed due to data quality issues.
   name: Boomi Quarantine API
+  phrasing_intents:
+  - id: listQuarantineEntries
+    intent: List records in a universe's quarantine
+    question: Which records in a master data universe failed to process and are in quarantine?
+  phrasing_ops: 1
   slug: boomi-quarantine-api
 - baseURL: https://mdh.boomi.com/mdh
   baseurl_source: spec
   description: Manage DataHub repositories that contain master data domains.
   name: Boomi Repositories API
+  phrasing_intents:
+  - id: listRepositories
+    intent: List DataHub repositories
+    question: Which master data repositories exist in my account?
+  - id: createRepository
+    intent: Create a DataHub repository
+    question: How do I create a new repository for master data?
+  - id: getRepository
+    intent: Get a DataHub repository
+    question: What are the details of one DataHub repository?
+  - id: deleteRepository
+    intent: Delete a DataHub repository
+    question: How do I permanently delete a repository and its data?
+  phrasing_ops: 4
   slug: boomi-repositories-api
 - baseURL: https://mdh.boomi.com/mdh
   baseurl_source: spec
   description: Manage data sources that contribute records to the master data hub for matching and merging.
   name: Boomi Sources API
+  phrasing_intents:
+  - id: listSources
+    intent: List data sources in a repository
+    question: Which data sources are configured in my DataHub repository?
+  - id: createSource
+    intent: Create a data source in a repository
+    question: How do I add a new system as a data source in a repository?
+  phrasing_ops: 2
   slug: boomi-sources-api
 arazzos:
 - description: Resolve an environment by name and inspect a deployed package within it.
@@ -595,6 +735,26 @@ common:
   title: ''
   type: LlmsText
   url: https://developer.boomi.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/boomi/terms/boomi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boomi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boomi/privacy/boomi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boomi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/boomi/compliance/boomi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/boomi-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/boomi/eligibility/boomi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/boomi-eligibility.yml
 created: '2025-01-08'
 description: Boomi is a leading integration platform that allows organizations to connect applications, data, and people across cloud and on-premise environments. By leveraging Boomi's intuitive visual interface and pre-built connectors, businesses can quickly and easily create integrations that streamline processes, improve productivity, and enhance the overall customer experience.
 features:
@@ -1069,13 +1229,13 @@ modified: '2026-05-19'
 name: Boomi
 nav: Providers
 network: true
-overview: 'Boomi publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Atoms API, Components API, Deployments API, and 17 more. Tagged areas include AI Agents, Automation, B2B, Data Integration, and EDI.
+overview: 'Boomi publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Atoms API, Components API, Deployments API, and 17 more. Tagged areas include AI Agents, Automation, B2B, Data Integration, and EDI.
 
 
   The Boomi catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Boomi''s developer surface includes getting-started guide, authentication, GitHub presence, pricing, signup flow, engineering blog, training material, and 76 more developer resources.'
+  Boomi''s developer surface includes getting-started guide, authentication, GitHub presence, pricing, signup flow, engineering blog, training material, and 80 more developer resources.'
 plans:
 - name: Boomi Plans Pricing
   plan_count: 9
@@ -1083,7 +1243,7 @@ plans:
 - name: Boomi Price Estimates
   plan_count: 0
   slug: boomi-price-estimates
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 6
   name: Boomi Rate Limits
@@ -1127,8 +1287,25 @@ rules:
 score:
   band: exemplar
   composite: 69.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.02
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 48
     catalog_earned: 70.9
     catalog_earned_first_party: 12.0
     catalog_gap: 44.1
@@ -1136,12 +1313,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 68.2
+    contract_quality: 70.3
     developer_ergonomics: 61.9
-    discoverability: 71.7
-    operational_transparency: 55.3
+    discoverability: 81.7
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1164,8 +1341,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

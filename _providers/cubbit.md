@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The AWS S3-compatible object storage API for Cubbit DS3. Supports bucket create/delete/list, object upload/download/copy/delete, multipart upload, object versioning, object lock (COMPLIANCE and GOVERN
@@ -175,6 +179,16 @@ common:
   title: ''
   type: Security
   url: https://www.cubbit.io/bug-bounty-program
+- group: other
+  href: https://artifacts.apis.io/cubbit/privacy/cubbit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cubbit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cubbit/compliance/cubbit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cubbit-compliance.yml
 created: '2026-07-17'
 description: 'Cubbit is a European cloud storage provider offering DS3, a sovereign, geo-distributed, S3-compatible object storage platform. DS3 encrypts (AES-256), fragments, and replicates data across multiple user-selected locations using Reed-Solomon erasure coding, delivering geo-resilience and data sovereignty within Europe. It ships in two forms: DS3 Cloud, a ready-to-use managed geo-redundant object store (TBs to PBs), and DS3 Composer, self-hosted software-defined storage you run on your own hardware (200 TB+). The storage plane exposes an AWS S3-compatible API at https://s3.cubbit.eu (region eu-west-1), authenticated with access key / secret key and AWS Signature Version 4, so existing S3 SDKs, the AWS CLI, rclone, Cyberduck, Veeam and other S3 tooling work unchanged. Cubbit is certified to ISO/IEC 27001, 27017, 27018, 9001, 20000-1 and 22301, and is GDPR- and NIS2-aligned with Italian ACN PA Cloud qualification.'
 image: https://cdn.prod.website-files.com/67a4c547ac46cdf433fcc313/67c76518961dec2a8b897c21_og-homepage.webp
@@ -186,13 +200,24 @@ network: true
 overview: 'Cubbit is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Object Storage, Cloud Storage, S3 Compatible, Storage, and Data Sovereignty.
 
 
-  Cubbit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  Cubbit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
 random_paper: 9
 score:
   band: thin
   composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 35.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.96
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -200,12 +225,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   previous_composite: 39.0
   provenance:
     conformance: first-party
@@ -221,8 +246,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

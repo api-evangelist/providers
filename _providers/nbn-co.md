@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'B2B Access under the Wholesale Broadband Agreement Platform Interfacing Service: contracted retail service providers integrate their RSP B2B Applications with an API gateway hosted by nbn, using digit'
@@ -124,6 +128,26 @@ common:
   title: ''
   type: PlatformInterfacingServiceTerms
   url: https://www.nbnco.com.au/content/dam/nbn/documents/sell/wba/2024/sfaa-wba-nbn-platform-interfacing-service-service-terms-20241003.pdf.coredownload.pdf
+- group: commercial
+  href: https://artifacts.apis.io/nbn-co/terms/nbn-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nbn-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nbn-co/privacy/nbn-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nbn-co-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/nbn-co/ai-preferences/nbn-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nbn-co-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nbn-co/data-license/nbn-co-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nbn-co-data-license.yml
 created: '2026-10-22'
 description: 'NBN Co (styled "nbn") is the Australian Government-owned wholesale operator of the National Broadband Network, building and running the fixed-line, fixed wireless and satellite access network that retail service providers (RSPs) resell to homes and businesses across Australia. Its website describes the mission as "evolving Australia''s digital backbone to meet the ever-changing needs of people across the country." NBN Co does not publish a public developer API; its Wholesale Broadband Agreement Platform Interfacing Service terms describe B2B Access for contracted RSPs through an API gateway hosted by nbn and an nbn Developer Portal, both gated to wholesale customers. Surfaced via the API Evangelist harvest backlog (source: australia-apidays-2026).'
 image: https://www.nbnco.com.au/content/config/website-footer/_jcr_content/root/container/website_footer_new/imageLogo.coreimg.png/1687751244726/nbn-logo.png
@@ -135,34 +159,45 @@ network: true
 overview: 'NBN Co is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Telecommunications, Broadband, Wholesale, and Australia.
 
 
-  NBN Co''s developer surface includes authentication, signup flow, engineering blog, support, and 14 more developer resources.'
+  NBN Co''s developer surface includes authentication, signup flow, engineering blog, support, and 18 more developer resources.'
 plans:
-- name: Nbn Co Plans Pricing
+- name: NBN Co Plans Pricing
   plan_count: 5
   slug: nbn-co-plans-pricing
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Nbn Co Rate Limits
+  name: NBN Co Rate Limits
   slug: nbn-co-rate-limits
 score:
   band: emerging
-  composite: 19.5
+  composite: 25.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.31
+      facet: regulatory
+      mean: 20.4
+      score: 11.7
+      weight: 0.15
+    base: 26.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.36
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 20.2
-    discoverability: 58.0
-    operational_transparency: 7.9
+    developer_ergonomics: 28.6
+    discoverability: 58.9
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -176,7 +211,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.3
+  previous_composite: 25.4
   provenance:
     mcp: derived
   regulatory:
@@ -184,10 +219,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -195,11 +230,11 @@ score:
 screenshot: https://apis.io/screenshots/nbn-co/nbn-co-2026-11-03T140040.png
 security:
 - kind: authentication
-  name: Nbn Co Authentication
+  name: NBN Co Authentication
   slug: nbn-co-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Nbn Co Domain Security
+  name: NBN Co Domain Security
   slug: nbn-co-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: nbn-co

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.0
-  scored_at: '2026-11-06'
+  score: 19.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 2
-  name: University Of Pennsylvania Agentic Access
-  operation_count: 68
+  name: University of Pennsylvania Agentic Access
+  operation_count: 71
   slug: university-of-pennsylvania-agentic-access
-  summary_line: 68 operations · 30 acting · 2 human-in-the-loop
+  summary_line: 71 operations · 30 acting · 2 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://penncourseplan.com/api
@@ -79,6 +83,7 @@ apis:
   slug: openn
 - baseURL: https://penncourseplan.com/api
   baseurl_source: declared
+  conformant_ops: 2
   description: Bibliographic search and record retrieval.
   name: University of Pennsylvania Catalog API
   slug: university-of-pennsylvania-catalog-api
@@ -279,20 +284,30 @@ common:
   title: ''
   type: x-lifecycle
   url: lifecycle/university-of-pennsylvania-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-pennsylvania/terms/university-of-pennsylvania-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-pennsylvania-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-pennsylvania/data-license/university-of-pennsylvania-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-pennsylvania-data-license.yml
 created: '2026-06-03'
 description: 'The University of Pennsylvania (Penn) is a private Ivy League research university in Philadelphia. Penn operates no central developer portal and publishes no institution-wide API program, and the surface that the 2026-06-03 profile treated as its headline API — the Penn OpenData API on the ISC enterprise service bus — is retired: the host esb.isc-seo.upenn.edu no longer resolves and its documentation page returns a soft-404. What Penn genuinely operates is library and identity infrastructure: the PennKey Shibboleth identity provider, whose signed SAML 2.0 metadata resolves live in the InCommon federation; ScholarlyCommons at Penn, a DSpace 7.6 repository on Penn''s own domain serving a conformant OAI-PMH 2.0 endpoint over real Penn records; the Franklin catalog and the Colenda digital repository, both Blacklight applications with JSON twins on every page under Penn Libraries'' published open-metadata policy; and OPenn, a bulk open-data site of manuscript images and TEI descriptions.
   The far larger and better known surface — Penn Course Alert, Penn Course Plan, Penn Course Review, Penn Degree Plan and Penn Clubs, with a live 45-path OpenAPI at penncourseplan.com/api/openapi/ — is NOT operated by the university. It is built and run by Penn Labs, a non-profit student-run software organization, on domains registered to Penn Labs. Penn''s Office of Student Affairs adopted Penn Clubs as its official student-group registry, which is institutional endorsement of the product, not institutional operation of the API. Those surfaces are recorded here as tenant relationships so the relationship is preserved without crediting Penn for engineering it did not do.'
 examples:
 - key_count: 2
-  name: University Of Pennsylvania Course Detail Example
+  name: University of Pennsylvania Course Detail Example
   slug: university-of-pennsylvania-course-detail-example
 - key_count: 2
-  name: University Of Pennsylvania Section Detail Example
+  name: University of Pennsylvania Section Detail Example
   slug: university-of-pennsylvania-section-detail-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Pennsylvania Finops
+  name: University of Pennsylvania Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-pennsylvania-finops
@@ -309,10 +324,10 @@ json_schemas:
   property_count: 14
   slug: university-of-pennsylvania-section
 json_structures:
-- name: University Of Pennsylvania Course Structure
+- name: University of Pennsylvania Course Structure
   property_count: 11
   slug: university-of-pennsylvania-course-structure
-- name: University Of Pennsylvania Section Structure
+- name: University of Pennsylvania Section Structure
   property_count: 8
   slug: university-of-pennsylvania-section-structure
 jsonld:
@@ -325,21 +340,21 @@ modified: '2026-08-19'
 name: University of Pennsylvania
 nav: Providers
 network: true
-overview: 'University of Pennsylvania publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Penn Courses API (Penn Course Alert / Plan / Review / Degree Plan), Catalog API, Request API, and 7 more. Tagged areas include Education, Higher Education, University, Research University, and Ivy League.
+overview: 'University of Pennsylvania publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Penn Courses API (Penn Course Alert / Plan / Review / Degree Plan), Catalog API, Request API, and 7 more. Tagged areas include Education, Higher Education, University, Research University, and Ivy League.
 
 
   The University of Pennsylvania catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of Pennsylvania''s developer surface includes documentation, engineering blog, and 24 more developer resources.'
+  University of Pennsylvania''s developer surface includes documentation, engineering blog, and 26 more developer resources.'
 plans:
-- name: University Of Pennsylvania Plans Pricing
+- name: University of Pennsylvania Plans Pricing
   plan_count: 2
   slug: university-of-pennsylvania-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: University Of Pennsylvania Rate Limits
+  name: University of Pennsylvania Rate Limits
   slug: university-of-pennsylvania-rate-limits
 rules:
 - authorship: generated
@@ -367,9 +382,26 @@ rules:
   slug: university-of-pennsylvania-rules
 score:
   band: thin
-  composite: 31.0
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.85
+      facet: regulatory
+      mean: 18.4
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 32.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.63
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 51.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
@@ -377,12 +409,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 50.2
+    contract_quality: 54.5
     developer_ergonomics: 19.0
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -390,7 +422,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 31.0
+  previous_composite: 31.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -404,9 +436,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -414,11 +446,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-pennsylvania/university-of-pennsylvania-2026-06-20T200220.png
 security:
 - kind: authentication
-  name: University Of Pennsylvania Authentication
+  name: University of Pennsylvania Authentication
   slug: university-of-pennsylvania-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Pennsylvania Domain Security
+  name: University of Pennsylvania Domain Security
   slug: university-of-pennsylvania-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: university-of-pennsylvania

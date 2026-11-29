@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The RESO Web API is the ratified transport standard for real estate data, defined as a profile of OData 4.0/4.01 (Web API Core 2.0.0 and 2.1.0). Servers MUST expose an OData XML metadata document at /
@@ -297,13 +301,33 @@ common:
   title: ''
   type: SecurityAudit
   url: https://tools.reso.org/security/
+- group: commercial
+  href: https://artifacts.apis.io/reso/terms/reso-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reso-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/reso/deprecation/reso-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/reso-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reso/eligibility/reso-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reso-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/reso/data-license/reso-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/reso-data-license.yml
 created: '2026-07-26'
 description: 'RESO, the Real Estate Standards Organization, is the United States industry body that writes and certifies the machine-readable contract for residential real estate data. It publishes the RESO Data Dictionary (the field, enumeration and lookup vocabulary) and the RESO Web API (an OData 4.0/4.01 profile, Web API Core 2.0.0 ratified Jan 2021 and 2.1.0 ratified Dec 2023), plus the RESO Common Format, EntityEvent replication, Push Replication with Webhooks, Validation Expressions and the URN-based Universal Parcel Identifier (UPI). NAR Policy Statement 7.90 requires MLSs owned and operated by associations of REALTORS to implement the Data Dictionary and the Web API and to adopt new releases within one year of ratification, which makes this the only mandated machine-readable API contract in the API Evangelist sector study that is imposed by an industry body rather than a regulator. RESO itself operates no production API and holds no listing data: it certifies other people''s servers.
   Its specifications, reference OData EDMX metadata and Data Dictionary JSON are freely and anonymously downloadable from transport.reso.org and the RESOStandards GitHub organization (a EULA click-through wraps the reso.org copies), and the certification directory at reso.org/certificates and certification.reso.org is public without login. Reachability is the separate fact: a RESO-certified endpoint is run by a local MLS, and credentials for it are issued only after a data licence with that MLS is signed, so certification here means conformance, never public access.'
 finops:
 - has_sources: true
   method: derived
-  name: Reso Finops
+  name: RESO (Real Estate Standards Organization) Finops
   primary_unit: membership dues
   service_category: ''
   slug: reso-finops
@@ -324,20 +348,31 @@ overview: 'RESO (Real Estate Standards Organization) is listed with 2 APIs on th
   The RESO (Real Estate Standards Organization) catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  RESO (Real Estate Standards Organization)''s developer surface includes documentation, pricing, engineering blog, API reference, getting-started guide, support, signup flow, and 46 more developer resources.'
+  RESO (Real Estate Standards Organization)''s developer surface includes documentation, pricing, engineering blog, API reference, getting-started guide, support, signup flow, and 50 more developer resources.'
 plans:
-- name: Reso Plans Pricing
+- name: RESO (Real Estate Standards Organization) Plans Pricing
   plan_count: 11
   slug: reso-plans-pricing
-- name: Reso Price Estimates
+- name: RESO (Real Estate Standards Organization) Price Estimates
   plan_count: 0
   slug: reso-price-estimates
-random_paper: 9
+random_paper: 25
 score:
-  band: strong
-  composite: 55.0
+  band: developing
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 53.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.52
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 47.0
     catalog_earned_first_party: 12.0
     catalog_gap: 68.0
@@ -345,12 +380,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 44.2
     developer_ergonomics: 80.4
     discoverability: 60.0
-    operational_transparency: 31.6
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -358,7 +393,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.0
+  previous_composite: 53.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -368,9 +403,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -379,11 +414,11 @@ score:
 screenshot: https://apis.io/screenshots/reso/reso-2026-08-17T081530.png
 security:
 - kind: authentication
-  name: Reso Authentication
+  name: RESO (Real Estate Standards Organization) Authentication
   slug: reso-authentication
   summary_line: oauth2/http · 3 schemes
 - kind: domain-security
-  name: Reso Domain Security
+  name: RESO (Real Estate Standards Organization) Domain Security
   slug: reso-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

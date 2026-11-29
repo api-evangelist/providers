@@ -20,63 +20,67 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
-- baseURL: https://tones.lisnr.com/
-  baseurl_source: declared
+- baseURL: https://api.lisnr.com
+  baseurl_source: contract
   description: The Accounts API from LISNR — 1 operation(s) for accounts.
   name: LISNR Accounts API
   slug: lisnr-accounts-api
-- baseURL: https://tones.lisnr.com/
-  baseurl_source: declared
+- baseURL: https://api.lisnr.com
+  baseurl_source: contract
   description: The API Tokens API from LISNR — 2 operation(s) for api tokens.
   name: LISNR API Tokens API
   slug: lisnr-api-tokens-api
-- baseURL: https://tones.lisnr.com/
-  baseurl_source: declared
+- baseURL: https://api.lisnr.com
+  baseurl_source: contract
   description: The Applications API from LISNR — 2 operation(s) for applications.
   name: LISNR Applications API
   slug: lisnr-applications-api
-- baseURL: https://tones.lisnr.com/
-  baseurl_source: declared
+- baseURL: https://api.lisnr.com
+  baseurl_source: contract
   description: The Authentication API from LISNR — 5 operation(s) for authentication.
   name: LISNR Authentication API
   slug: lisnr-authentication-api
-- baseURL: https://tones.lisnr.com/
-  baseurl_source: declared
+- baseURL: https://api.lisnr.com
+  baseurl_source: contract
   description: The Billing API from LISNR — 1 operation(s) for billing.
   name: LISNR Billing API
   slug: lisnr-billing-api
-- baseURL: https://tones.lisnr.com/
-  baseurl_source: declared
+- baseURL: https://api.lisnr.com
+  baseurl_source: contract
   description: The Notifications API from LISNR — 2 operation(s) for notifications.
   name: LISNR Notifications API
   slug: lisnr-notifications-api
-- baseURL: https://tones.lisnr.com/
-  baseurl_source: declared
+- baseURL: https://api.lisnr.com
+  baseurl_source: contract
   description: The SDK Releases API from LISNR — 1 operation(s) for sdk releases.
   name: LISNR SDK Releases API
   slug: lisnr-sdk-releases-api
-- baseURL: https://tones.lisnr.com/
-  baseurl_source: declared
+- baseURL: https://api.lisnr.com
+  baseurl_source: contract
   description: The SDK Tokens API from LISNR — 2 operation(s) for sdk tokens.
   name: LISNR SDK Tokens API
   slug: lisnr-sdk-tokens-api
@@ -85,8 +89,8 @@ apis:
   description: The Tones Service API Reference API from LISNR — 1 operation(s) for tones service api reference.
   name: LISNR Tones Service API Reference API
   slug: lisnr-tones-service-api-reference-api
-- baseURL: https://tones.lisnr.com/
-  baseurl_source: declared
+- baseURL: https://api.lisnr.com
+  baseurl_source: contract
   description: The Users API from LISNR — 3 operation(s) for users.
   name: LISNR Users API
   slug: lisnr-users-api
@@ -237,14 +241,14 @@ modified: '2026-07-19'
 name: LISNR
 nav: Providers
 network: true
-overview: 'LISNR publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, API Tokens API, Applications API, and 7 more. Tagged areas include Company, Ultrasonic, Data Over Audio, Proximity, and Contactless Payments.
+overview: 'LISNR publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, API Tokens API, Applications API, and 7 more. Tagged areas include Company, Ultrasonic, Data Over Audio, Proximity, and Contactless Payments.
 
 
   The LISNR catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   LISNR''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, and 17 more developer resources.'
-random_paper: 0
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -260,9 +264,26 @@ rules:
   slug: lisnr-rules
 score:
   band: emerging
-  composite: 20.7
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 22.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.53
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -272,11 +293,17 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 15.0
+    contract_quality: 16.4
     developer_ergonomics: 42.3
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 20.7
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 20.5
   provenance:
     conformance: derived
     contracts:
@@ -291,9 +318,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -301,11 +328,11 @@ score:
 screenshot: https://apis.io/screenshots/lisnr/lisnr-2026-07-25T225338.png
 security:
 - kind: authentication
-  name: Lisnr Authentication
+  name: LISNR Authentication
   slug: lisnr-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Lisnr Domain Security
+  name: LISNR Domain Security
   slug: lisnr-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

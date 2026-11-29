@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -230,6 +234,36 @@ common:
   title: ''
   type: Security
   url: https://www.dragos.com/reporting-security-issues-to-dragos/
+- group: commercial
+  href: https://artifacts.apis.io/dragos/terms/dragos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dragos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dragos/privacy/dragos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dragos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dragos/compliance/dragos-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dragos-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dragos/eligibility/dragos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dragos-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dragos/ai-preferences/dragos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dragos-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dragos/data-license/dragos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dragos-data-license.yml
 created: '2026-07-17'
 description: Dragos is an industrial (OT/ICS) cybersecurity company whose platform delivers OT asset visibility, threat detection, vulnerability management, and investigation and response purpose-built for industrial control system environments, supporting 600+ ICS protocols. Its public developer surface is the WorldView threat-intelligence API, which exposes Dragos WorldView reports and indicators of compromise (IP, domain, hostname, filename, MD5/SHA1/SHA256) for OT/ICS threats, with STIX 2.0 and CSV exports and tag-based classification. The Dragos Platform additionally offers a customer-gated SiteStore v2 API for tenants to read assets and alerts from the OT monitoring platform. Dragos is ISO/IEC 27001:2022 certified and provides SOC 2 Type II reports under NDA.
 image: https://www.dragos.com/wp-content/uploads/2021/06/dragos-logo.svg
@@ -238,13 +272,13 @@ modified: '2026-07-18'
 name: Dragos
 nav: Providers
 network: true
-overview: 'Dragos publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Indicators API, Products API, Tags API, and 1 more. Tagged areas include Company, Cybersecurity, OT Security, ICS, and Threat Intelligence.
+overview: 'Dragos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Indicators API, Products API, Tags API, and 1 more. Tagged areas include Company, Cybersecurity, OT Security, ICS, and Threat Intelligence.
 
 
   The Dragos catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dragos'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 26 more developer resources.'
+  Dragos'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 32 more developer resources.'
 random_paper: 16
 rules:
 - authorship: generated
@@ -261,23 +295,34 @@ rules:
   slug: dragos-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 49.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.87
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 44.4
+    contract_quality: 49.3
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 48.0
+    operational_transparency: 35.7
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -300,8 +345,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

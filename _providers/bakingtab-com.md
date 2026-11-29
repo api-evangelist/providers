@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Baking conversion API offering ingredient amount, temperature conversion, ingredient search, recipe scaling, and unit listing.
@@ -136,10 +140,10 @@ overview: 'BakingTab is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   BakingTab''s developer surface includes authentication and 11 more developer resources.'
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Bakingtab Com Rate Limits
+  name: BakingTab Rate Limits
   slug: bakingtab-com-rate-limits
 rules:
 - authorship: generated
@@ -155,15 +159,26 @@ rules:
     warn: 1
   slug: bakingtab-com-rules
 scopes:
-- name: Bakingtab Com Scopes
+- name: BakingTab Scopes
   scope_count: 0
   slug: bakingtab-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 19.5
+  composite: 19.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 18.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.24
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 56.2
     catalog_earned_first_party: 8.0
     catalog_gap: 58.9
@@ -173,11 +188,17 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 17.6
+    contract_quality: 19.7
     developer_ergonomics: 11.9
-    discoverability: 56.7
-    operational_transparency: 21.1
-  previous_composite: 19.5
+    discoverability: 60.0
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.2
   provenance:
     conformance: derived
     contracts:
@@ -191,9 +212,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -201,11 +222,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Bakingtab Com Authentication
+  name: BakingTab Authentication
   slug: bakingtab-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bakingtab Com Domain Security
+  name: BakingTab Domain Security
   slug: bakingtab-com-domain-security
   summary_line: TLSv1.3
 slug: bakingtab-com

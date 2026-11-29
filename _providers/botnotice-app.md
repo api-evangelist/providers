@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
-  name: Botnotice App Agentic Access
+  name: BotNotice Agentic Access
   operation_count: 10
   slug: botnotice-app-agentic-access
   summary_line: 10 operations · 6 acting · 1 human-in-the-loop
@@ -65,6 +69,7 @@ apis:
   slug: botnotice-app-free-tools-api
 - baseURL: https://botnotice.app
   baseurl_source: declared
+  conformant_ops: 2
   description: Open data, CC BY 4.0. https://botnotice.app/datasets/ai-disclosure-laws
   name: BotNotice Law dataset API
   slug: botnotice-app-law-dataset-api
@@ -73,7 +78,7 @@ apis:
   description: 'What an AI call must open with, and the receipt per call. Token: the site''s voice token (bni_…).'
   name: BotNotice Voice API
   slug: botnotice-app-voice-api
-artifact_total: 16
+artifact_total: 17
 common:
 - group: agent
   href: https://artifacts.apis.io/botnotice-app/agentic-access/botnotice-app-agentic-access.yml
@@ -198,8 +203,26 @@ common:
   title: ''
   type: LLMS
   url: https://botnotice.app/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/botnotice-app/terms/botnotice-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/botnotice-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/botnotice-app/privacy/botnotice-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/botnotice-app-privacy-policy.yml
 created: '2026-11-02'
 description: BotNotice helps businesses comply with AI disclosure laws by adding clear notices to websites, providing timestamped records, and offering managed compliance plans. It supports major platforms like WordPress, Shopify, Wix, Squarespace, Webflow, and integrates via Google Tag Manager. Plans range from free scans to subscription services with record‑keeping and legal‑track updates.
+finops:
+- has_sources: true
+  method: derived
+  name: BotNotice Finops
+  primary_unit: seat
+  service_category: ''
+  slug: botnotice-app-finops
+  template: false
 image: https://botnotice.app/opengraph-image?8101c44379df9da1
 json_schemas:
 - name: ConsentCheck
@@ -228,18 +251,18 @@ modified: '2026-11-02'
 name: BotNotice
 nav: Providers
 network: true
-overview: 'BotNotice publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Consent API, Content register API, Free tools API, and 2 more. Tagged areas include AI disclosure, chatbot compliance, Recordkeeping, website widget, and managed compliance.
+overview: 'BotNotice publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Consent API, Content register API, Free tools API, and 2 more. Tagged areas include AI disclosure, chatbot compliance, Recordkeeping, Website Widget, and managed compliance.
 
 
   The BotNotice catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BotNotice''s developer surface includes support, getting-started guide, API reference, authentication, documentation, engineering blog, pricing, and 20 more developer resources.'
+  BotNotice''s developer surface includes support, getting-started guide, API reference, authentication, documentation, engineering blog, pricing, and 22 more developer resources.'
 plans:
-- name: Botnotice App Plans Pricing
+- name: BotNotice Plans Pricing
   plan_count: 3
   slug: botnotice-app-plans-pricing
-random_paper: 13
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -254,22 +277,47 @@ rules:
     warn: 2
   slug: botnotice-app-rules
 score:
-  band: developing
-  composite: 43.3
+  band: strong
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 52.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.25
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 71.8
+    artifact_dirs: 31
+    catalog_earned: 71.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.3
+    catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 61.0
-    developer_ergonomics: 29.8
-    discoverability: 65.0
-    operational_transparency: 10.5
+    contract_quality: 65.2
+    developer_ergonomics: 47.6
+    discoverability: 85.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -284,20 +332,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 security:
 - kind: authentication
-  name: Botnotice App Authentication
+  name: BotNotice Authentication
   slug: botnotice-app-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Botnotice App Domain Security
+  name: BotNotice Domain Security
   slug: botnotice-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: botnotice-app
@@ -305,7 +353,7 @@ tags:
 - AI disclosure
 - chatbot compliance
 - Recordkeeping
-- website widget
+- Website Widget
 - managed compliance
 - subscription pricing
 website: https://botnotice.app/

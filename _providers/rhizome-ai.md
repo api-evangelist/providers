@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-06'
+  score: 44.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://rhizomeai.com/api
@@ -175,6 +179,31 @@ common:
   title: ''
   type: Website
   url: https://rhizomeai.com
+- group: commercial
+  href: https://artifacts.apis.io/rhizome-ai/terms/rhizome-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rhizome-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rhizome-ai/eligibility/rhizome-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rhizome-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rhizome-ai/ai-preferences/rhizome-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rhizome-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rhizome-ai/data-license/rhizome-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rhizome-ai-data-license.yml
+- group: other
+  href: https://artifacts.apis.io/rhizome-ai/privacy/rhizome-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rhizome-ai-privacy-policy.yml
 created: '2026-07-17'
 description: Rhizome AI is an AI-powered regulatory research platform for pharmaceutical and medical device companies. It lets regulatory affairs teams ask questions and receive cited answers grounded in primary-source documents from health authorities worldwide (FDA, EMA, Health Canada, Swissmedic, MHRA, TGA and others across 10+ agencies), retrieving from up to a thousand documents without hallucinating. Beyond the web application, Rhizome AI publishes an enterprise HTTP API that exposes BM25 keyword search across the regulatory document corpus and full-text, page-by-page document retrieval, authenticated with an x-api-key header. A YC-backed company, Rhizome AI was surfaced as a portfolio-company lead and enriched from its public developer documentation.
 finops:
@@ -197,7 +226,7 @@ overview: 'Rhizome Ai publishes 1 API contract indexed on the [APIs.io](https://
   The Rhizome Ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rhizome Ai''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, pricing, and 19 more developer resources.'
+  Rhizome Ai''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, pricing, and 24 more developer resources.'
 plans:
 - name: Rhizome Ai Plans Pricing
   plan_count: 5
@@ -205,7 +234,7 @@ plans:
 - name: Rhizome Ai Price Estimates
   plan_count: 0
   slug: rhizome-ai-price-estimates
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Rhizome Ai Rate Limits
@@ -225,9 +254,26 @@ rules:
   slug: rhizome-ai-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 12.1
+      score: 14.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.14
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -235,13 +281,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 15.5
+    contract_quality: 17.4
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 43.7
+    operational_transparency: 19.0
+  previous_composite: 42.1
   provenance:
     conformance: derived
     contracts:
@@ -256,9 +302,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

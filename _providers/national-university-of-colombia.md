@@ -20,45 +20,51 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: National University Of Colombia Agentic Access
-  operation_count: 7
+  name: National University of Colombia Agentic Access
+  operation_count: 8
   slug: national-university-of-colombia-agentic-access
-  summary_line: 7 operations
+  summary_line: 8 operations
 api_count: 2
 apis:
-- baseURL: https://bffrepositorio.unal.edu.co/server
-  baseurl_source: declared
+- baseURL: https://revistas.unal.edu.co/index.php/index
+  baseurl_source: contract
   description: 'OAI-PMH 2.0 metadata harvesting interface of the Repositorio Institucional UNAL, served from the university''s own host. Twelve metadata prefixes (oai_dc, qdc, mods, mets, didl, dim, etdms, marc, ore, '
   name: National University of Colombia OAI-PMH API
   slug: national-university-of-colombia-oai-pmh-api
 - baseURL: https://bffrepositorio.unal.edu.co/server
   baseurl_source: declared
+  conformant_ops: 3
   description: Anonymous HAL+JSON read endpoints for the repository's community/collection structure on UNAL's own host. The contract documents only what a credential-free caller can actually reach on THIS deploymen
   name: National University of Colombia REST - Core API
   slug: national-university-of-colombia-rest-core-api
 - baseURL: https://bffrepositorio.unal.edu.co/server
   baseurl_source: declared
+  conformant_ops: 0
   description: Faceted, anonymous search across archived objects in UNAL's institutional repository, on the university's own host. Verified live 2026-09-01.
   name: National University of Colombia REST - Discover API
   slug: national-university-of-colombia-rest-discover-api
@@ -86,6 +92,11 @@ collections:
   name: National University of Colombia - Institutional Repository OAI-PMH REST - Discover API
   slug: open-national-university-of-colombia-rest-discover-api
 common:
+- group: other
+  href: https://artifacts.apis.io/national-university-of-colombia/capabilities/national-university-of-colombia-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/national-university-of-colombia-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -162,18 +173,18 @@ description: 'The National University of Colombia (Universidad Nacional de Colom
   membership (prefix 10.15446), a ROR identifier, and single sign-on brokered by a commercial vendor rather than a Shibboleth IdP. Colombia has no eduGAIN federation, so the identity-federation surface most universities have does not exist here.'
 examples:
 - key_count: 2
-  name: National University Of Colombia Listcollections Example
+  name: National University of Colombia Listcollections Example
   slug: national-university-of-colombia-listCollections-example
 - key_count: 2
-  name: National University Of Colombia Listcommunities Example
+  name: National University of Colombia Listcommunities Example
   slug: national-university-of-colombia-listCommunities-example
 - key_count: 3
-  name: National University Of Colombia Oairecord Example
+  name: National University of Colombia Oairecord Example
   slug: national-university-of-colombia-oaiRecord-example
 finops:
 - has_sources: true
   method: generated
-  name: National University Of Colombia Finops
+  name: National University of Colombia Finops
   primary_unit: ''
   service_category: Education
   slug: national-university-of-colombia-finops
@@ -187,10 +198,10 @@ json_schemas:
   property_count: 8
   slug: national-university-of-colombia-community
 json_structures:
-- name: National University Of Colombia Collection Structure
+- name: National University of Colombia Collection Structure
   property_count: 6
   slug: national-university-of-colombia-collection-structure
-- name: National University Of Colombia Community Structure
+- name: National University of Colombia Community Structure
   property_count: 6
   slug: national-university-of-colombia-community-structure
 jsonld:
@@ -203,21 +214,21 @@ modified: '2026-09-01'
 name: National University of Colombia
 nav: Providers
 network: true
-overview: 'National University of Colombia publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including OAI-PMH API, REST - Core API, REST - Discover API, and 4 more. Tagged areas include Education, Higher Education, University, Public Research University, and Colombia.
+overview: 'National University of Colombia publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including OAI-PMH API, REST - Core API, REST - Discover API, and 4 more. Tagged areas include Education, Higher Education, University, Public Research University, and Colombia.
 
 
   The National University of Colombia catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  National University of Colombia''s developer surface includes documentation and 15 more developer resources.'
+  National University of Colombia''s developer surface includes documentation and 16 more developer resources.'
 plans:
-- name: National University Of Colombia Plans Pricing
+- name: National University of Colombia Plans Pricing
   plan_count: 2
   slug: national-university-of-colombia-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: National University Of Colombia Rate Limits
+  name: National University of Colombia Rate Limits
   slug: national-university-of-colombia-rate-limits
 rules:
 - authorship: generated
@@ -244,7 +255,18 @@ rules:
   slug: national-university-of-colombia-rules
 score:
   band: emerging
-  composite: 24.1
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.02
+      facet: regulatory
+      mean: 18.4
+      score: 4.9
+      weight: 0.15
+    base: 26.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.71
   coverage:
     artifact_dirs: 19
     catalog_earned: 61.3
@@ -254,12 +276,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 53.9
+    contract_quality: 59.8
     developer_ergonomics: 9.5
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -267,7 +289,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 24.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 24.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -281,9 +309,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -292,7 +320,7 @@ score:
 screenshot: https://apis.io/screenshots/national-university-of-colombia/national-university-of-colombia-2026-10-11T191057.png
 security:
 - kind: domain-security
-  name: National University Of Colombia Domain Security
+  name: National University of Colombia Domain Security
   slug: national-university-of-colombia-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: national-university-of-colombia

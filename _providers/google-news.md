@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Google News Agentic Access
+  name: Google News RSS Agentic Access
   operation_count: 4
   slug: google-news-agentic-access
   summary_line: 4 operations
@@ -62,7 +66,7 @@ apis:
   description: Retrieve news by topic
   name: Google News RSS Topics API
   slug: google-news-topics-api
-artifact_total: 17
+artifact_total: 19
 collections:
 - collection_type: open
   name: Google News RSS Headlines API
@@ -77,6 +81,92 @@ collections:
   name: Google News RSS API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-news/conventions/google-news-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-news-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-news/rules/google-news-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-news-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-news/rules/google-news-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-news-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-news/rules/google-news-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-news-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-news/json-ld/google-news-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-news-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-news/vocabulary/google-news-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-news-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-news/data-model/google-news-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-news-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/google-news/conformance/google-news-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-news-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-news/llms/google-news-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-news-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-news/well-known/google-news-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-news-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-news/well-known/google-news-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-news-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-news/hosts/google-news-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-news-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-news/packages/google-news-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-news-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-news/packages/google-news-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-news-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1580488676:1794453669572446
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.google.com/
 - group: commercial
   href: https://artifacts.apis.io/google-news/plans/google-news-plans-pricing.yml
   title: ''
@@ -135,20 +225,51 @@ common:
   title: ''
   type: Support
   url: https://support.google.com/news
-- group: design
-  title: ''
-  type: JSONLD
-  url: https://raw.githubusercontent.com/api-evangelist/google-news/refs/heads/main/json-ld/google-news.jsonld
 - group: company
   title: ''
   type: Blog
   url: https://blog.google/outreach-initiatives/google-news-initiative/rss/
+- group: commercial
+  href: https://artifacts.apis.io/google-news/terms/google-news-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-news-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-news/privacy/google-news-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-news-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-news/eligibility/google-news-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-news-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-news/ai-preferences/google-news-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-news-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-news/data-license/google-news-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-news-data-license.yml
+coverage:
+  checked: '2026-11-11'
+  detail: Google News serves live RSS 2.0 feeds at news.google.com/rss but publishes no contract or documentation; the old /rss/help page now 302s to an /rss/unsupported feed.
+  evidence:
+  - status: 302
+    url: https://news.google.com/rss/help
+  - status: 301
+    url: https://news.google.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-13'
 description: Google News provides RSS feeds that deliver news headlines organized by topic, location, and search query. The feeds expose structured XML data that can be consumed programmatically to retrieve top stories, topic-based headlines (World, Business, Technology, Sports, etc.), location-specific news, and keyword search results across multiple languages and regions.
 finops:
 - has_sources: false
   method: generated
-  name: Google News Finops
+  name: Google News RSS Finops
   primary_unit: request
   service_category: API
   slug: google-news-finops
@@ -159,6 +280,10 @@ json_schemas:
   property_count: 0
   slug: google-news
 jsonld:
+- class_count: 2
+  name: Google News Context
+  property_count: 6
+  slug: google-news-context
 - class_count: 0
   name: Google News Context
   property_count: 8
@@ -168,21 +293,21 @@ modified: '2026-05-19'
 name: Google News RSS
 nav: Providers
 network: true
-overview: 'Google News RSS publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Headlines API, Search API, and Topics API. Tagged areas include Aggregation, Google News, Headlines, Media, and News.
+overview: 'Google News RSS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Headlines API, Search API, and Topics API. Tagged areas include Aggregation, Google News, Headlines, Media, and News.
 
 
-  The Google News RSS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Google News RSS catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google News RSS''s developer surface includes developer portal, getting-started guide, support, engineering blog, and 11 more developer resources.'
+  Google News RSS''s developer surface includes sandbox, documentation, developer portal, getting-started guide, support, engineering blog, and 31 more developer resources.'
 plans:
-- name: Google News Plans Pricing
+- name: Google News RSS Plans Pricing
   plan_count: 3
   slug: google-news-plans-pricing
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Google News Rate Limits
+  name: Google News RSS Rate Limits
   slug: google-news-rate-limits
 rules:
 - authorship: generated
@@ -197,6 +322,18 @@ rules:
     warn: 3
   slug: google-news-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: Google News RSS API Rules
+  rule_count: 50
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-news-rules
+- authorship: generated
   effective_rule_count: 56
   extends:
   - spectral:oas
@@ -209,39 +346,52 @@ rules:
     warn: 4
   slug: google-news-spectral-rules
 score:
-  band: thin
-  composite: 35.5
+  band: developing
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 45.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.5
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 57.9
+    artifact_dirs: 31
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.1
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 13.6
-    contract_quality: 51.8
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 35.1
+    access_clarity: 48.9
+    contract_governance: 22.0
+    contract_quality: 58.4
+    developer_ergonomics: 38.1
+    discoverability: 83.9
+    operational_transparency: 16.7
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -250,11 +400,11 @@ score:
 screenshot: https://apis.io/screenshots/google-news/google-news-2026-06-20T182219.png
 security:
 - kind: domain-security
-  name: Google News Domain Security
+  name: Google News RSS Domain Security
   slug: google-news-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google News Vulnerability Disclosure
+  name: Google News RSS Vulnerability Disclosure
   slug: google-news-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: google-news

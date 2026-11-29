@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.2
-  scored_at: '2026-11-06'
+  score: 44.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: ''
@@ -204,6 +208,31 @@ common:
   title: ''
   type: Login
   url: https://crispy.sh/login
+- group: commercial
+  href: https://artifacts.apis.io/crispy-sh/terms/crispy-sh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crispy-sh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crispy-sh/privacy/crispy-sh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crispy-sh-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crispy-sh/eligibility/crispy-sh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crispy-sh-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/crispy-sh/ai-preferences/crispy-sh-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/crispy-sh-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/crispy-sh/data-license/crispy-sh-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crispy-sh-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -239,15 +268,15 @@ overview: 'crispy-sh is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The crispy-sh catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  crispy-sh''s developer surface includes CLI, changelog, support, API reference, getting-started guide, documentation, pricing, and 27 more developer resources.'
+  crispy-sh''s developer surface includes CLI, changelog, support, API reference, getting-started guide, documentation, pricing, and 32 more developer resources.'
 plans:
-- name: Crispy Sh Plans Pricing
+- name: crispy-sh Plans Pricing
   plan_count: 1
   slug: crispy-sh-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Crispy Sh Rate Limits
+  name: crispy-sh Rate Limits
   slug: crispy-sh-rate-limits
 rules:
 - authorship: generated
@@ -263,24 +292,41 @@ rules:
     warn: 1
   slug: crispy-sh-rules
 score:
-  band: thin
-  composite: 36.3
+  band: developing
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 47.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.92
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 59.8
     catalog_earned_first_party: 8.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.9
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 19.8
-    developer_ergonomics: 38.6
-    discoverability: 57.1
-    operational_transparency: 25.0
-  previous_composite: 48.2
+    contract_quality: 20.3
+    developer_ergonomics: 56.4
+    discoverability: 75.0
+    operational_transparency: 45.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.9
   provenance:
     conformance: first-party
     contracts:
@@ -295,10 +341,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -306,11 +352,11 @@ score:
 screenshot: https://apis.io/screenshots/crispy-sh/crispy-sh-2026-11-03T125622.png
 security:
 - kind: domain-security
-  name: Crispy Sh Domain Security
+  name: crispy-sh Domain Security
   slug: crispy-sh-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Crispy Sh Vulnerability Disclosure
+  name: crispy-sh Vulnerability Disclosure
   slug: crispy-sh-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

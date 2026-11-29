@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://poke.com
@@ -167,6 +171,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-interaction-company-of-california/terms/the-interaction-company-of-california-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-interaction-company-of-california-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/the-interaction-company-of-california/privacy/the-interaction-company-of-california-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/the-interaction-company-of-california-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/the-interaction-company-of-california/deprecation/the-interaction-company-of-california-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/the-interaction-company-of-california-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/the-interaction-company-of-california/eligibility/the-interaction-company-of-california-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-interaction-company-of-california-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/the-interaction-company-of-california/ai-preferences/the-interaction-company-of-california-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/the-interaction-company-of-california-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-interaction-company-of-california/data-license/the-interaction-company-of-california-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/the-interaction-company-of-california-data-license.yml
 created: '2026-07-17'
 description: The Interaction Company of California (d/b/a Poke) builds Poke, a proactive AI assistant that lives in Apple Messages, WhatsApp, Telegram, and SMS. Poke texts like a human, knows the user, and integrates with their email, calendar, reminders, and dozens of apps to draft replies, reschedule meetings, pay or flag invoices, and book travel. For developers, Poke acts as a Model Context Protocol (MCP) client that third parties extend by connecting remote MCP servers, and it exposes a minimal HTTP API for sending messages to Poke programmatically, plus a first-party `poke` CLI/SDK (npm) and the Kitchen platform for building and publishing shareable Recipes. Founded by Marvin von Hagen and Felix Schlegel; backed by General Catalyst, Spark Capital, Village Global, Earlybird Venture Capital, and Anti Fund.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/the-interaction-company-of-california.png
@@ -181,8 +215,8 @@ overview: 'The Interaction Company Of California publishes 1 API contract indexe
   The The Interaction Company Of California catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  The Interaction Company Of California''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, changelog, and 19 more developer resources.'
-random_paper: 9
+  The Interaction Company Of California''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, changelog, and 25 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -198,9 +232,26 @@ rules:
   slug: the-interaction-company-of-california-rules
 score:
   band: developing
-  composite: 39.6
+  composite: 42.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.2
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 30
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -208,13 +259,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 14.6
+    contract_quality: 16.5
     developer_ergonomics: 70.8
     discoverability: 64.3
-    operational_transparency: 42.1
-  previous_composite: 39.6
+    operational_transparency: 45.2
+  previous_composite: 42.2
   provenance:
     conformance: derived
     contracts:
@@ -228,9 +279,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

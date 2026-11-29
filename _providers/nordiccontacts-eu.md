@@ -1,0 +1,222 @@
+---
+access_model:
+  confidence: medium
+  label: Freemium (free trial)
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: true
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: MCP documentation for NordicContacts exposing tools for AI agents.
+  name: NordicContacts MCP
+  slug: nordiccontacts-mcp
+artifact_total: 4
+common:
+- group: commercial
+  href: https://artifacts.apis.io/nordiccontacts-eu/plans/nordiccontacts-eu-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/nordiccontacts-eu-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/nordiccontacts-eu/conventions/nordiccontacts-eu-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/nordiccontacts-eu-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/nordiccontacts-eu/authentication/nordiccontacts-eu-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/nordiccontacts-eu-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/nordiccontacts-eu/conformance/nordiccontacts-eu-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/nordiccontacts-eu-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/nordiccontacts-eu/llms/nordiccontacts-eu-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/nordiccontacts-eu-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/nordiccontacts-eu/well-known/nordiccontacts-eu-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/nordiccontacts-eu-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/nordiccontacts-eu/hosts/nordiccontacts-eu-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nordiccontacts-eu-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://nordiccontacts.eu/en/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://nordiccontacts.eu/en/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://nordiccontacts.eu/en/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://nordiccontacts.eu/login
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://nordiccontacts.eu/en/agents/docs
+- group: company
+  title: ''
+  type: Blog
+  url: https://nordiccontacts.eu/en/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://nordiccontacts.eu/en/guides/hubspot
+- group: auth
+  href: https://artifacts.apis.io/nordiccontacts-eu/security/nordiccontacts-eu-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/nordiccontacts-eu-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://nordiccontacts.eu/
+coverage:
+  checked: '2026-11-19'
+  detail: Documentation is served as HTML without a machine‑readable OpenAPI, AsyncAPI, GraphQL or other contract.
+  evidence:
+  - status: 200
+    url: https://nordiccontacts.eu/en/agents/docs
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-19'
+description: NordicContacts provides searchable B2B decision‑maker contact data across Finland, Sweden and Estonia. Users can view public data‑quality metrics, download contacts, and integrate the data with AI agents via the MCP. The platform offers free trial, starter and pro plans, and emphasizes transparent quality checks before purchase.
+image: https://nordiccontacts.eu/social/nordiccontacts-social-home.svg
+layout: provider
+modified: '2026-11-19'
+name: NordicContacts
+nav: Providers
+network: true
+overview: 'NordicContacts is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include B2B, Data, Contacts, Artificial Intelligence, and MCP.
+
+
+  NordicContacts'' developer surface includes authentication, pricing, documentation, engineering blog, getting-started guide, and 11 more developer resources.'
+plans:
+- name: NordicContacts Plans Pricing
+  plan_count: 4
+  slug: nordiccontacts-eu-plans-pricing
+random_paper: 23
+score:
+  band: thin
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 28.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.42
+  coverage:
+    artifact_dirs: 12
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 61.7
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 35.7
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.4
+  provenance:
+    conformance: first-party
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: NordicContacts Authentication
+  slug: nordiccontacts-eu-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: NordicContacts Domain Security
+  slug: nordiccontacts-eu-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: nordiccontacts-eu
+tags:
+- B2B
+- Data
+- Contacts
+- Artificial Intelligence
+- MCP
+website: https://nordiccontacts.eu/
+---

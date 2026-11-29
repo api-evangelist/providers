@@ -99,12 +99,12 @@ created: '2025'
 description: SOAP (Simple Object Access Protocol) is an XML-based messaging protocol for exchanging structured information in web services, standardized by W3C as SOAP 1.2 (2003). It provides a platform-independent, language-neutral framework for web service communication with built-in standards for security (WS-Security), reliable messaging (WS-ReliableMessaging), and transactions (WS-Transaction). SOAP messages consist of an Envelope containing an optional Header and a required Body.
 examples:
 - key_count: 4
-  name: Soap Envelope Example
+  name: SOAP Envelope Example
   slug: soap-envelope-example
 finops:
 - has_sources: false
   method: generated
-  name: Soap Finops
+  name: SOAP Finops
   primary_unit: request
   service_category: API
   slug: soap-finops
@@ -127,7 +127,7 @@ json_schemas:
   property_count: 1
   slug: soap-header
 json_structures:
-- name: Soap Envelope Structure
+- name: SOAP Envelope Structure
   property_count: 0
   slug: soap-envelope-structure
 jsonld:
@@ -145,13 +145,13 @@ overview: 'SOAP is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
   The SOAP catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
 plans:
-- name: Soap Plans Pricing
+- name: SOAP Plans Pricing
   plan_count: 3
   slug: soap-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Soap Rate Limits
+  name: SOAP Rate Limits
   slug: soap-rate-limits
 rules:
 - authorship: generated
@@ -168,7 +168,7 @@ rules:
 screenshot: https://apis.io/screenshots/soap/soap-2026-06-20T194116.png
 security:
 - kind: domain-security
-  name: Soap Domain Security
+  name: SOAP Domain Security
   slug: soap-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: soap

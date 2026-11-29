@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
+  score: 7.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'A REST/JSON API hosted on Azure API Management for pairing and driving takepayments card machines (Move5000, PAX A920 Pro) from an integrated app or POS. Documented operations include Authentication, '
@@ -166,6 +170,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/takepayments-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/takepayments/terms/takepayments-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/takepayments-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/takepayments/eligibility/takepayments-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/takepayments-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/takepayments/data-license/takepayments-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/takepayments-data-license.yml
 created: '2026-07-24'
 description: takepayments (a trading name of Payzone UK Limited) is a United Kingdom payment gateway and merchant-services provider that lets businesses accept card payments online, in person, and over the phone. Its online payment gateway offers Hosted (redirect) and Direct (server-to-server) integrations for e-commerce checkouts, delivered as SOAP v1.1 XML and HTTPS form-POST requests authenticated with a merchant ID and a pre-shared-key signature hash, alongside ready-made shopping-cart plugins and backend SDK code packs. Its newer Terminal API is a modern REST/JSON surface hosted on Azure API Management, secured with OAuth 2.0 client-credentials via Microsoft Azure AD, that pairs and drives card machines (Move5000, PAX A920 Pro) for Start-Transaction, Pairing, Split Bill & Gratuity, and Pay at Table flows. takepayments runs a real public developer portal at developer.takepayments.com but does not publish a downloadable OpenAPI/Swagger definition; its API reference is documentation-only,
   and merchant onboarding is sales-led rather than open self-serve.
@@ -178,13 +197,24 @@ network: true
 overview: 'takepayments is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, United Kingdom, Payment Gateway, Payment Processing, and Card Payments.
 
 
-  takepayments'' developer surface includes documentation, API reference, SDKs, engineering blog, support, pricing, authentication, and 20 more developer resources.'
-random_paper: 6
+  takepayments'' developer surface includes documentation, API reference, SDKs, engineering blog, support, pricing, authentication, and 23 more developer resources.'
+random_paper: 2
 score:
   band: thin
-  composite: 31.8
+  composite: 31.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    base: 30.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.47
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -192,12 +222,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -206,7 +236,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 31.8
+  previous_composite: 31.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -215,9 +245,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -226,11 +256,11 @@ score:
 screenshot: https://apis.io/screenshots/takepayments/takepayments-2026-09-02T162434.png
 security:
 - kind: authentication
-  name: Takepayments Authentication
+  name: takepayments Authentication
   slug: takepayments-authentication
   summary_line: oauth2/apiKey · 2 schemes
 - kind: domain-security
-  name: Takepayments Domain Security
+  name: takepayments Domain Security
   slug: takepayments-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: takepayments

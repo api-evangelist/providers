@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: The Zurich Open Repository and Archive (ZORA) is UZH's institutional repository for the peer-reviewed research output of the university. Its OAI-PMH 2.0 interface serves metadata for harvesting with n
@@ -155,13 +159,18 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-zurich/privacy/university-of-zurich-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-zurich-privacy-policy.yml
 created: '2026-06-03'
 description: 'The University of Zurich (UZH) is Switzerland''s largest university, founded in 1833, with roughly 28,000 students across seven faculties. UZH operates no central developer portal, publishes no OpenAPI description of its own, and offers no API key or self-service onboarding of any kind. Its real programmable footprint is four institution-run endpoints that speak someone else''s contract: the ZORA repository''s OAI-PMH 2.0 interface and DSpace 8 REST API at www.zora.uzh.ch, the KlickerUZH audience-response GraphQL API at api.klicker.uzh.ch built and run by the Department of Banking and Finance, and a self-hosted GitLab at gitlab.uzh.ch whose v4 REST API answers unauthenticated reads of public projects. Federated identity is a tenancy, not an operation: the UZH SAML entity aai-idp.uzh.ch is UZH''s namespace but its SSO endpoints run on SWITCH''s hosted edu-ID platform at uzh.login.eduid.ch. The course catalogue, the OLAT learning platform and swisscovery library discovery are
   web and SSO surfaces with no documented public API.'
 finops:
 - has_sources: true
   method: generated
-  name: University Of Zurich Finops
+  name: University of Zurich Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-zurich-finops
@@ -175,21 +184,32 @@ network: true
 overview: 'University of Zurich is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Higher Education, University, Public Research University, and Switzerland.
 
 
-  University of Zurich''s developer surface includes engineering blog, support, GitHub presence, authentication, and 19 more developer resources.'
+  University of Zurich''s developer surface includes engineering blog, support, GitHub presence, authentication, and 20 more developer resources.'
 plans:
-- name: University Of Zurich Plans Pricing
+- name: University of Zurich Plans Pricing
   plan_count: 2
   slug: university-of-zurich-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: University Of Zurich Rate Limits
+  name: University of Zurich Rate Limits
   slug: university-of-zurich-rate-limits
 score:
   band: emerging
   composite: 21.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 21.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.25
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
@@ -197,12 +217,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 0.0
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 28.6
-    discoverability: 71.4
-    operational_transparency: 7.9
+    discoverability: 78.6
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -219,9 +239,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -230,7 +250,7 @@ score:
 screenshot: https://apis.io/screenshots/university-of-zurich/university-of-zurich-2026-06-20T200336.png
 security:
 - kind: domain-security
-  name: University Of Zurich Domain Security
+  name: University of Zurich Domain Security
   slug: university-of-zurich-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: university-of-zurich

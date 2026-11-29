@@ -24,34 +24,38 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.6
-  scored_at: '2026-11-06'
+  score: 61.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 20
-  human_in_the_loop: 1
+- acting_count: 67
+  human_in_the_loop: 9
   name: Meta Agent Tools Agentic Access
-  operation_count: 42
+  operation_count: 159
   slug: meta-agent-tools-agentic-access
-  summary_line: 42 operations · 20 acting · 1 human-in-the-loop
+  summary_line: 159 operations · 67 acting · 9 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://agentalog.com
@@ -61,16 +65,19 @@ apis:
   slug: meta-agent-tools-admin-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Apis.json API from Meta Agent Tools — 1 operation(s) for apis.json.
   name: Meta Agent Tools Apis.json API
   slug: meta-agent-tools-apis-json-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Auth API from Meta Agent Tools — 4 operation(s) for auth.
   name: Meta Agent Tools Auth API
   slug: meta-agent-tools-auth-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Billing API from Meta Agent Tools — 1 operation(s) for billing.
   name: Meta Agent Tools Billing API
   slug: meta-agent-tools-billing-api
@@ -86,16 +93,19 @@ apis:
   slug: meta-agent-tools-contact-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Credito API from Meta Agent Tools — 1 operation(s) for credito.
   name: Meta Agent Tools Credito API
   slug: meta-agent-tools-credito-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Facets API from Meta Agent Tools — 1 operation(s) for facets.
   name: Meta Agent Tools Facets API
   slug: meta-agent-tools-facets-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Feed.json API from Meta Agent Tools — 1 operation(s) for feed.json.
   name: Meta Agent Tools Feed.json API
   slug: meta-agent-tools-feed-json-api
@@ -106,6 +116,7 @@ apis:
   slug: meta-agent-tools-feed-xml-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Fila API from Meta Agent Tools — 1 operation(s) for fila.
   name: Meta Agent Tools Fila API
   slug: meta-agent-tools-fila-api
@@ -121,6 +132,7 @@ apis:
   slug: meta-agent-tools-guest-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Health API from Meta Agent Tools — 1 operation(s) for health.
   name: Meta Agent Tools Health API
   slug: meta-agent-tools-health-api
@@ -166,6 +178,7 @@ apis:
   slug: meta-agent-tools-well-known-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 3
   description: The A2a API from Meta Agent Tools — 5 operation(s) for a2a.
   name: Meta Agent Tools A2a API
   slug: meta-agent-tools-a2a-api
@@ -176,36 +189,43 @@ apis:
   slug: meta-agent-tools-account-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Acesso API from Meta Agent Tools — 1 operation(s) for acesso.
   name: Meta Agent Tools Acesso API
   slug: meta-agent-tools-acesso-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Agent.json API from Meta Agent Tools — 1 operation(s) for agent.json.
   name: Meta Agent Tools Agent.json API
   slug: meta-agent-tools-agent-json-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Agentalog — Agent Auto Log API from Meta Agent Tools — 1 operation(s) for agentalog — agent auto log.
   name: Meta Agent Tools Agentalog — Agent Auto Log API
   slug: meta-agent-tools-agentalog-agent-auto-log-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Boletim API from Meta Agent Tools — 2 operation(s) for boletim.
   name: Meta Agent Tools Boletim API
   slug: meta-agent-tools-boletim-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 2
   description: The Briefings API from Meta Agent Tools — 6 operation(s) for briefings.
   name: Meta Agent Tools Briefings API
   slug: meta-agent-tools-briefings-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Bundles API from Meta Agent Tools — 2 operation(s) for bundles.
   name: Meta Agent Tools Bundles API
   slug: meta-agent-tools-bundles-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Check API from Meta Agent Tools — 1 operation(s) for check.
   name: Meta Agent Tools Check API
   slug: meta-agent-tools-check-api
@@ -216,6 +236,7 @@ apis:
   slug: meta-agent-tools-coleta-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Contadores API from Meta Agent Tools — 1 operation(s) for contadores.
   name: Meta Agent Tools Contadores API
   slug: meta-agent-tools-contadores-api
@@ -226,6 +247,7 @@ apis:
   slug: meta-agent-tools-erro-cliente-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 2
   description: The Feeds API from Meta Agent Tools — 5 operation(s) for feeds.
   name: Meta Agent Tools Feeds API
   slug: meta-agent-tools-feeds-api
@@ -236,6 +258,7 @@ apis:
   slug: meta-agent-tools-funil-api
 - baseURL: https://agentalog.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Indices API from Meta Agent Tools — 3 operation(s) for indices.
   name: Meta Agent Tools Indices API
   slug: meta-agent-tools-indices-api
@@ -428,7 +451,7 @@ modified: '2026-10-06'
 name: Meta Agent Tools
 nav: Providers
 network: true
-overview: 'Meta Agent Tools publishes 46 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Apis.json API, Auth API, and 43 more. Tagged areas include Developer Tools, API Registry, Agent Registry, MCP, and Agent Skills.
+overview: 'Meta Agent Tools publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Admin API, Apis.json API, Auth API, and 43 more. Tagged areas include Developer Tools, API Registry, Agent Registry, MCP, and Agent Skills.
 
 
   The Meta Agent Tools catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -439,7 +462,7 @@ plans:
 - name: Meta Agent Tools Plans Pricing
   plan_count: 3
   slug: meta-agent-tools-plans-pricing
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Meta Agent Tools Rate Limits
@@ -459,22 +482,39 @@ rules:
   slug: meta-agent-tools-rules
 score:
   band: developing
-  composite: 53.0
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.05
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 60.5
     catalog_earned_first_party: 24.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 51.4
+    contract_quality: 58.2
     developer_ergonomics: 47.0
-    discoverability: 66.7
-    operational_transparency: 42.1
+    discoverability: 73.3
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -497,8 +537,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

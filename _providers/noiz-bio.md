@@ -1,0 +1,263 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 2.8
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for Noiz link‑in‑bio platform, documented at the Noiz Docs site.
+  name: Noiz API
+  slug: noiz-api
+artifact_total: 4
+common:
+- group: commercial
+  href: https://artifacts.apis.io/noiz-bio/plans/noiz-bio-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/noiz-bio-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/noiz-bio/changelog/noiz-bio-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/noiz-bio-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/noiz-bio/conformance/noiz-bio-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/noiz-bio-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/noiz-bio/llms/noiz-bio-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/noiz-bio-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/noiz-bio/well-known/noiz-bio-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/noiz-bio-security.txt
+- group: auth
+  href: https://artifacts.apis.io/noiz-bio/well-known/noiz-bio-market-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/noiz-bio-market-security.txt
+- group: auth
+  href: https://artifacts.apis.io/noiz-bio/well-known/noiz-bio-business-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/noiz-bio-business-security.txt
+- group: auth
+  href: https://artifacts.apis.io/noiz-bio/well-known/noiz-bio-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/noiz-bio-app-security.txt
+- group: agent
+  href: https://artifacts.apis.io/noiz-bio/well-known/noiz-bio-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/noiz-bio-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/noiz-bio/hosts/noiz-bio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/noiz-bio-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/noiz-bio/vendors/noiz-bio-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/noiz-bio-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://noiz.bio/tos
+- group: operate
+  title: ''
+  type: Support
+  url: https://noiz.bio/help-center
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://noiz.bio/status
+- group: auth
+  title: ''
+  type: Security
+  url: https://noiz.bio/security
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://noiz.bio/roadmap
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://noiz.bio/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://noiz.bio/pricing
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://noiz.bio/changelog
+- group: company
+  title: ''
+  type: Blog
+  url: https://noiz.bio/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.noiz.bio/quickstart
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.noiz.bio/
+- group: auth
+  href: https://artifacts.apis.io/noiz-bio/security/noiz-bio-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/noiz-bio-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/noiz-bio/security/noiz-bio-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/noiz-bio-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://noiz.bio/
+coverage:
+  checked: '2026-11-19'
+  detail: Docs site renders content via JavaScript, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://docs.noiz.bio
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-19'
+description: Noiz provides a customizable link‑in‑bio and creator‑profile platform for artists, gamers, streamers and VR communities. Operated from Rastatt, Germany by the design studio Scale & Form, it offers a free base plan and a one‑time premium upgrade with extensive widgets, AI integration, and analytics without tracking. The service supports multiple social integrations and aims to give creators a personalized, interactive landing page.
+image: https://noiz.bio/og-image.webp?v=2
+layout: provider
+modified: '2026-11-19'
+name: Noiz
+nav: Providers
+network: true
+overview: 'Noiz is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Link-in-bio, Creator Platform, Gaming, and Virtual Reality.
+
+
+  Noiz''s developer surface includes changelog, support, pricing, engineering blog, getting-started guide, documentation, and 19 more developer resources.'
+plans:
+- name: Noiz Plans Pricing
+  plan_count: 2
+  slug: noiz-bio-plans-pricing
+random_paper: 1
+score:
+  band: thin
+  composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 29.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.91
+  coverage:
+    artifact_dirs: 12
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 42.6
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 28.6
+    discoverability: 75.0
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.9
+  provenance:
+    conformance: first-party
+    mcp: unknown
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Noiz Domain Security
+  slug: noiz-bio-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Noiz Vulnerability Disclosure
+  slug: noiz-bio-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: noiz-bio
+tags:
+- Company
+- Link-in-bio
+- Creator Platform
+- Gaming
+- Virtual Reality
+website: https://noiz.bio/
+---

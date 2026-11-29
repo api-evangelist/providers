@@ -15,7 +15,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -24,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Firstwork API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
@@ -158,6 +161,26 @@ common:
   title: ''
   type: SignUp
   url: https://www.firstwork.com/book-demo
+- group: commercial
+  href: https://artifacts.apis.io/firstwork/terms/firstwork-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/firstwork-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/firstwork/privacy/firstwork-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/firstwork-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/firstwork/compliance/firstwork-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/firstwork-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/firstwork/eligibility/firstwork-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/firstwork-eligibility.yml
 created: '2026-10-29'
 description: Firstwork provides AI‑powered agents that automate frontline workforce operations, including document verification, browser automation, workflow orchestration, continuous compliance, and right‑to‑work screening, enabling enterprises to streamline hiring, onboarding, and ongoing employee management within existing systems. Their platform leverages applied artificial intelligence to reduce manual effort, improve accuracy, and ensure regulatory compliance, serving institutions with over 300+ deployments worldwide.
 image: https://cdn.prod.website-files.com/6796783f35faa4c61a224a54/6a62271953b0458d9c1d9725_ChatGPT%20Image%20Jul%2023%2C%202026%2C%2008_06_57%20PM.png
@@ -176,12 +199,12 @@ overview: 'Firstwork publishes 1 API contract indexed on the [APIs.io](https://a
   The Firstwork catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Firstwork''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 18 more developer resources.'
+  Firstwork''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 22 more developer resources.'
 plans:
 - name: Firstwork Plans Pricing
   plan_count: 0
   slug: firstwork-plans-pricing
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Firstwork Rate Limits
@@ -205,30 +228,41 @@ scopes:
   slug: firstwork-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 18.8
+      score: 36.4
+      weight: 0.15
+    base: 33.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.35
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 9.4
-    developer_ergonomics: 26.7
-    discoverability: 65.2
-    operational_transparency: 10.5
+    contract_quality: 10.7
+    developer_ergonomics: 42.1
+    discoverability: 76.8
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.2
+  previous_composite: 36.4
   provenance:
     conformance: derived
     contracts:
@@ -243,14 +277,14 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/firstwork/firstwork-2026-11-03T132058.png
 security:
 - kind: authentication

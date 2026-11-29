@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Ematic Solutions Core API is a RESTful, JSON-only web service (labelled "beta" by Ematic) that lets an e-commerce site record product events — browse, cart, checkout and conversion — plus batch ev
@@ -162,6 +166,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ematic-solutions-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/ematic-solutions/privacy/ematic-solutions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ematic-solutions-privacy-policy.yml
 created: '2026-07-17'
 description: Ematic Solutions is a digital marketing and marketing-technology consultancy headquartered in Singapore that helps B2C brands across Asia Pacific build integrated, high-ROI digital ecosystems. It combines strategy, implementation, and ongoing optimization across SEO, performance marketing, social media, CRM, conversion-rate optimization, analytics, and e-commerce (Shopify), and it implements and manages enterprise marketing clouds including Salesforce Marketing Cloud, Adobe Experience Cloud, and Braze. The firm also runs social-CRM channels such as WhatsApp, LINE, and Zalo and partners with 100+ martech platforms (Mailchimp, Klaviyo, Iterable, Segment, Mixpanel, and others). Backed by 500 Global, Ematic operates across Singapore, Malaysia, Indonesia, Vietnam, Thailand, the Philippines, Taiwan, Hong Kong, and beyond. Alongside the consultancy Ematic operates its own marketing platform (platform.ematicsolutions.com) with the Hi-iQ, Bye-iQ and Retry-iQ products, and it publishes
   a public developer surface at kb.ematicsolutions.com covering the Ematic.js browser tracker, e-commerce plugins for Magento, Shopify, Haravan and PrestaShop, and a RESTful Core API (beta) for product-event logging and ESP list subscription management.
@@ -174,21 +183,32 @@ network: true
 overview: 'Ematic Solutions is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, Digital Marketing, Marketing Technology, and MarTech.
 
 
-  Ematic Solutions'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 19 more developer resources.'
+  Ematic Solutions'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 20 more developer resources.'
 plans:
 - name: Ematic Solutions Plans Pricing
   plan_count: 0
   slug: ematic-solutions-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Ematic Solutions Rate Limits
   slug: ematic-solutions-rate-limits
 score:
   band: emerging
-  composite: 24.6
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 25.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.99
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -196,7 +216,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 66.1
@@ -207,7 +227,7 @@ score:
     countries:
     - singapore
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 24.6
+  previous_composite: 25.0
   provenance:
     conformance: derived
     mcp: derived
@@ -217,9 +237,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

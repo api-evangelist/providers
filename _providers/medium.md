@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -50,35 +54,74 @@ agentic_access:
   summary_line: 9 operations · 5 acting
 api_count: 2
 apis:
-- baseURL: https://api.medium.com/v1
-  baseurl_source: declared
+- baseURL: https://medium.com/m/oauth
+  baseurl_source: contract
   description: Endpoints for initiating the OAuth2 authorization flow by redirecting users to Medium's authorization page.
   name: medium Authorization API
+  phrasing_intents:
+  - id: authorizeUser
+    intent: Start OAuth2 authorization for a user
+    question: How do I send a user to Medium to grant my app access?
+  phrasing_ops: 1
   slug: medium-authorization-api
 - baseURL: https://api.medium.com/v1
   baseurl_source: declared
   description: Operations for uploading images to Medium for use in posts. Supports JPEG, PNG, GIF, and TIFF formats.
   name: medium Images API
+  phrasing_intents:
+  - id: uploadImage
+    intent: Upload an image for posts
+    question: How do I upload an image so I can reference it in a Medium post?
+  phrasing_ops: 1
   slug: medium-images-api
 - baseURL: https://api.medium.com/v1
   baseurl_source: declared
   description: Operations for creating new posts on a user's profile or within a publication, supporting HTML and Markdown content formats.
   name: medium Posts API
+  phrasing_intents:
+  - id: createUserPost
+    intent: Publish a post on a user's own profile
+    question: How do I write a new post on my own Medium profile?
+  - id: createPublicationPost
+    intent: Create a post in a publication
+    question: As an editor, how do I post an article into a Medium publication?
+  phrasing_ops: 2
   slug: medium-posts-api
 - baseURL: https://api.medium.com/v1
   baseurl_source: declared
   description: Operations for listing publications a user is associated with and retrieving contributors for a given publication.
   name: medium Publications API
+  phrasing_intents:
+  - id: listUserPublications
+    intent: List a user's publications
+    question: Which Medium publications does a user subscribe to, write for or edit?
+  - id: listPublicationContributors
+    intent: List contributors to a publication
+    question: Who are the editors and writers of a publication?
+  phrasing_ops: 2
   slug: medium-publications-api
-- baseURL: https://api.medium.com/v1
-  baseurl_source: declared
+- baseURL: https://medium.com/m/oauth
+  baseurl_source: contract
   description: Endpoints for exchanging authorization codes for access tokens and refreshing expired access tokens.
   name: medium Tokens API
+  phrasing_intents:
+  - id: exchangeAuthorizationCode
+    intent: Exchange an authorization code for tokens
+    question: How do I turn the authorization code from the Medium OAuth callback into an access token?
+  - id: refreshAccessToken
+    intent: Refresh an expired access token
+    question: How do I get a new access token once the old one expires?
+  phrasing_ops: 2
   slug: medium-tokens-api
 - baseURL: https://api.medium.com/v1
   baseurl_source: declared
   description: Operations for retrieving authenticated user profile information including username, name, URL, and avatar image.
   name: medium Users API
+  phrasing_intents:
+  - id: getAuthenticatedUser
+    intent: Get the authenticated user
+    question: How do I find my own user ID on Medium after logging in?
+  phrasing_ops: 1
   slug: medium-users-api
 artifact_total: 28
 collections:
@@ -107,6 +150,11 @@ collections:
   name: Medium OAuth2 Authorization Users API
   slug: open-medium-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/medium/capabilities/medium-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/medium-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/medium/plans/medium-plans-pricing.yml
   title: ''
@@ -274,13 +322,13 @@ modified: '2026-09-17'
 name: Medium
 nav: Providers
 network: true
-overview: 'Medium publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Images API, Posts API, and 3 more. Tagged areas include Publishing, Content, Blogging, Media, and Social.
+overview: 'Medium publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Authorization API, Images API, Posts API, and 3 more. Tagged areas include Publishing, Content, Blogging, Media, and Social.
 
 
   The Medium catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Medium''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, and 23 more developer resources.'
+  Medium''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, and 24 more developer resources.'
 plans:
 - name: Medium Plans Pricing
   plan_count: 0
@@ -309,9 +357,26 @@ scopes:
   summary_line: 4 scopes · authorization_code
 score:
   band: thin
-  composite: 36.2
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.63
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 31
     catalog_earned: 45.3
     catalog_earned_first_party: 0.0
     catalog_gap: 69.8
@@ -321,11 +386,17 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 14.4
-    contract_quality: 52.5
+    contract_quality: 59.1
     developer_ergonomics: 56.5
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 36.2
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -341,9 +412,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

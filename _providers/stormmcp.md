@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 96
-  human_in_the_loop: 15
-  name: Stormmcp Agentic Access
+  human_in_the_loop: 9
+  name: Storm MCP Agentic Access
   operation_count: 181
   slug: stormmcp-agentic-access
-  summary_line: 181 operations · 96 acting · 15 human-in-the-loop
+  summary_line: 181 operations · 96 acting · 9 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://dev.stormmcp.ai/
@@ -242,7 +246,7 @@ apis:
   description: The User Analytics API from Storm MCP — 5 operation(s) for user analytics.
   name: Storm MCP User Analytics API
   slug: stormmcp-user-analytics-api
-artifact_total: 49
+artifact_total: 109
 common:
 - group: agent
   href: https://artifacts.apis.io/stormmcp/agentic-access/stormmcp-agentic-access.yml
@@ -322,24 +326,204 @@ common:
 created: '2026-10-18'
 description: Storm MCP provides a modern Managed Cloud Platform (MCP) that enables enterprises to integrate, orchestrate, and monitor their SaaS and on‑premise applications through a unified API layer. The platform offers robust data pipelines, real‑time event streaming, and comprehensive security controls, allowing businesses to automate workflows, enforce compliance, and gain actionable insights across their software ecosystem. With a focus on scalability, low‑code integration, and developer-friendly tooling, Storm MCP aims to simplify complex multi‑cloud environments and accelerate digital transformation initiatives for organizations of all sizes.
 json_schemas:
+- name: ActiveSessionResponse
+  property_count: 10
+  slug: stormmcp-active-session-response
+- name: ActivityDetailResponse
+  property_count: 7
+  slug: stormmcp-activity-detail-response
+- name: ActivityResponse
+  property_count: 7
+  slug: stormmcp-activity-response
+- name: AdminToolkitResponse
+  property_count: 11
+  slug: stormmcp-admin-toolkit-response
+- name: AnalyticsResponseOfGatewayActivityResponse
+  property_count: 4
+  slug: stormmcp-analytics-response-of-gateway-activity-response
+- name: AppInstructionResponse
+  property_count: 7
+  slug: stormmcp-app-instruction-response
+- name: ApprovalToolScopeRequest
+  property_count: 2
+  slug: stormmcp-approval-tool-scope-request
+- name: AuxiliaryGatewayInventoryDetailResponse
+  property_count: 13
+  slug: stormmcp-auxiliary-gateway-inventory-detail-response
+- name: AuxiliaryGatewayInventoryListResponse
+  property_count: 7
+  slug: stormmcp-auxiliary-gateway-inventory-list-response
+- name: CatalogSeedSweepResult
+  property_count: 12
+  slug: stormmcp-catalog-seed-sweep-result
+- name: ClearConnectionsImpactResponse
+  property_count: 6
+  slug: stormmcp-clear-connections-impact-response
+- name: ConfiguredAppInstructionsResponse
+  property_count: 1
+  slug: stormmcp-configured-app-instructions-response
+- name: ContentResult
+  property_count: 3
+  slug: stormmcp-content-result
+- name: CreateAdminToolkitRequest
+  property_count: 3
+  slug: stormmcp-create-admin-toolkit-request
+- name: CreateCustomServerRequest
+  property_count: 11
+  slug: stormmcp-create-custom-server-request
+- name: CreateCustomServerResponse
+  property_count: 11
+  slug: stormmcp-create-custom-server-response
+- name: CredentialCensusPage
+  property_count: 4
+  slug: stormmcp-credential-census-page
+- name: CredentialTestResult
+  property_count: 7
+  slug: stormmcp-credential-test-result
+- name: CustomServerCredentialBindingBackfillResult
+  property_count: 10
+  slug: stormmcp-custom-server-credential-binding-backfill-result
+- name: CustomServerResponse
+  property_count: 21
+  slug: stormmcp-custom-server-response
+- name: DiscoverDynamicToolsRequest
+  property_count: 2
+  slug: stormmcp-discover-dynamic-tools-request
+- name: DynamicGatewayInventoryResponse
+  property_count: 8
+  slug: stormmcp-dynamic-gateway-inventory-response
+- name: EffectiveApprovalsResponse
+  property_count: 3
+  slug: stormmcp-effective-approvals-response
+- name: EffectiveToolSurfaceResponse
+  property_count: 8
+  slug: stormmcp-effective-tool-surface-response
+- name: FlaggedToolWithholdAllowRequest
+  property_count: 2
+  slug: stormmcp-flagged-tool-withhold-allow-request
+- name: FlaggedToolWithholdSettingRequest
+  property_count: 1
+  slug: stormmcp-flagged-tool-withhold-setting-request
 - name: GatewayConfigurationRequest
   property_count: 17
   slug: stormmcp-gateway-configuration-request
 - name: GatewayConfigurationResponse
   property_count: 21
   slug: stormmcp-gateway-configuration-response
+- name: GatewayMetadataResponse
+  property_count: 4
+  slug: stormmcp-gateway-metadata-response
+- name: GetCustomServersResponse
+  property_count: 7
+  slug: stormmcp-get-custom-servers-response
+- name: GetToolsResponse
+  property_count: 2
+  slug: stormmcp-get-tools-response
+- name: HubConnectionTicketResponse
+  property_count: 2
+  slug: stormmcp-hub-connection-ticket-response
+- name: JsonNode
+  property_count: 0
+  slug: stormmcp-json-node
+- name: JsonRpcMessage
+  property_count: 0
+  slug: stormmcp-json-rpc-message
 - name: KnownMcpServer
   property_count: 28
   slug: stormmcp-known-mcp-server
 - name: KnownMcpServerWithStatus
   property_count: 29
   slug: stormmcp-known-mcp-server-with-status
+- name: LibraryApprovalGrantsResponse
+  property_count: 2
+  slug: stormmcp-library-approval-grants-response
+- name: LibraryApprovalGrantsSummaryRequest
+  property_count: 1
+  slug: stormmcp-library-approval-grants-summary-request
+- name: LibraryApprovalGrantsSummaryResponse
+  property_count: 1
+  slug: stormmcp-library-approval-grants-summary-response
 - name: LibraryCatalogInvalidationResult
   property_count: 13
   slug: stormmcp-library-catalog-invalidation-result
+- name: McpRegistryServerListResponse
+  property_count: 2
+  slug: stormmcp-mcp-registry-server-list-response
+- name: McpRegistryServerResponse
+  property_count: 2
+  slug: stormmcp-mcp-registry-server-response
+- name: OAuthCallbackRequest
+  property_count: 3
+  slug: stormmcp-oauth-callback-request
+- name: OAuthCallbackResponse
+  property_count: 6
+  slug: stormmcp-oauth-callback-response
+- name: OAuthConfigListResponse
+  property_count: 3
+  slug: stormmcp-oauth-config-list-response
+- name: OAuthRedirectRequest
+  property_count: 7
+  slug: stormmcp-oauth-redirect-request
+- name: OAuthRedirectResponse
+  property_count: 2
+  slug: stormmcp-oauth-redirect-response
 - name: OIDCClientRepresentation
   property_count: 55
   slug: stormmcp-oidcclient-representation
+- name: OrganicMemoryAdminRequest
+  property_count: 4
+  slug: stormmcp-organic-memory-admin-request
+- name: OrganicMemoryAdminResponse
+  property_count: 4
+  slug: stormmcp-organic-memory-admin-response
+- name: OrganicMemoryCompartmentRenameResponse
+  property_count: 6
+  slug: stormmcp-organic-memory-compartment-rename-response
+- name: PagedResultOfAdminToolkitResponse
+  property_count: 6
+  slug: stormmcp-paged-result-of-admin-toolkit-response
+- name: PagedResultOfDynamicGatewayInventoryListResponse
+  property_count: 6
+  slug: stormmcp-paged-result-of-dynamic-gateway-inventory-list-response
+- name: PersonalCredentialStatusResponse
+  property_count: 5
+  slug: stormmcp-personal-credential-status-response
+- name: ProviderIntegrationModelRequest
+  property_count: 5
+  slug: stormmcp-provider-integration-model-request
+- name: ProviderIntegrationModelResponse
+  property_count: 9
+  slug: stormmcp-provider-integration-model-response
+- name: ProviderIntegrationStatusResponse
+  property_count: 8
+  slug: stormmcp-provider-integration-status-response
+- name: RadarCacheResponse
+  property_count: 7
+  slug: stormmcp-radar-cache-response
+- name: ReplaceAdminToolkitAssignmentsRequest
+  property_count: 2
+  slug: stormmcp-replace-admin-toolkit-assignments-request
+- name: ReplaceAppApprovalsRequest
+  property_count: 3
+  slug: stormmcp-replace-app-approvals-request
+- name: SaveAppInstructionRequest
+  property_count: 2
+  slug: stormmcp-save-app-instruction-request
+- name: TestYamlResponse
+  property_count: 9
+  slug: stormmcp-test-yaml-response
+- name: ToolkitResponse
+  property_count: 7
+  slug: stormmcp-toolkit-response
+- name: UpdateAdminToolkitRequest
+  property_count: 4
+  slug: stormmcp-update-admin-toolkit-request
+- name: UpdateCustomServerRequest
+  property_count: 11
+  slug: stormmcp-update-custom-server-request
+- name: UserInfoResponse
+  property_count: 4
+  slug: stormmcp-user-info-response
 jsonld:
 - class_count: 120
   name: Stormmcp Context
@@ -350,14 +534,14 @@ modified: '2026-10-18'
 name: Storm MCP
 nav: Providers
 network: true
-overview: 'Storm MCP publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Active Sessions API, Admin Toolkits API, App Instructions API, and 36 more. Tagged areas include Company, Cloud, Integration, Automation, and Security.
+overview: 'Storm MCP publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Active Sessions API, Admin Toolkits API, App Instructions API, and 36 more. Tagged areas include Company, Cloud, Integration, Automation, and Security.
 
 
   The Storm MCP catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Storm MCP''s developer surface includes documentation, pricing, engineering blog, getting-started guide, and 12 more developer resources.'
-random_paper: 21
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -373,23 +557,40 @@ rules:
   slug: stormmcp-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 31.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.53
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.4
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 57.7
-    developer_ergonomics: 11.9
+    contract_quality: 64.8
+    developer_ergonomics: 23.8
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 33.0
+  previous_composite: 33.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -404,9 +605,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -414,7 +615,7 @@ score:
 screenshot: https://apis.io/screenshots/stormmcp/stormmcp-2026-11-03T143936.png
 security:
 - kind: domain-security
-  name: Stormmcp Domain Security
+  name: Storm MCP Domain Security
   slug: stormmcp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: stormmcp

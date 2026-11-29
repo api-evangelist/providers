@@ -18,29 +18,40 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.0
-  scored_at: '2026-11-06'
+  score: 50.1
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 8
+  human_in_the_loop: 0
+  name: MediaCaption API Agentic Access
+  operation_count: 14
+  slug: mediacaption-api-agentic-access
+  summary_line: 14 operations · 8 acting
 api_count: 1
 apis:
 - baseURL: https://api.mediacaption.io/v1
@@ -78,12 +89,51 @@ apis:
   description: Job-level webhook event contracts.
   name: MediaCaption API Webhooks API
   slug: mediacaption-api-webhooks-api
-artifact_total: 19
+artifact_total: 37
 asyncapis:
 - description: ''
   name: Mediacaption Api Webhooks
   slug: mediacaption-api-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/mediacaption-api/agentic-access/mediacaption-api-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/mediacaption-api-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/mediacaption-api/finops/mediacaption-api-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/mediacaption-api-finops.yml
+- group: design
+  href: https://artifacts.apis.io/mediacaption-api/rules/mediacaption-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mediacaption-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mediacaption-api/json-ld/mediacaption-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/mediacaption-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/mediacaption-api/vocabulary/mediacaption-api-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/mediacaption-api-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/mediacaption-api/hosts/mediacaption-api-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mediacaption-api-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/mediacaption-api/vendors/mediacaption-api-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mediacaption-api-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://dev.mediacaption.io/
 - group: other
   href: https://artifacts.apis.io/mediacaption-api/overlays/mediacaption-api-openapi-overlay.yaml
   title: ''
@@ -118,11 +168,6 @@ common:
   title: ''
   type: MCPServer
   url: mcp/mediacaption-api-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/mediacaption-api/llms/mediacaption-api-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/mediacaption-api-llms.txt
 - group: design
   href: https://artifacts.apis.io/mediacaption-api/conformance/mediacaption-api-conformance.yml
   title: ''
@@ -188,17 +233,91 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.mediacaption.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/mediacaption-api/terms/mediacaption-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mediacaption-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mediacaption-api/privacy/mediacaption-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mediacaption-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mediacaption-api/eligibility/mediacaption-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mediacaption-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mediacaption-api/ai-preferences/mediacaption-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mediacaption-api-ai-preferences.yml
 created: '2026-07-18'
 description: A credit-billed REST API for retrieving public YouTube transcripts, with single and bulk transcript jobs, job-level webhooks, and AI transcription/translation capabilities. Backed by a public OpenAPI 3.1 contract with bearer/X-API-Key authentication.
 finops:
 - has_sources: true
   method: derived
-  name: Mediacaption Api Finops
+  name: MediaCaption API Finops
   primary_unit: credit pack
   service_category: ''
   slug: mediacaption-api-finops
   template: false
 image: https://www.mediacaption.io/android-chrome-512x512.png
+json_schemas:
+- name: BalanceResponse
+  property_count: 1
+  slug: mediacaption-api-balance-response
+- name: BulkTranscriptAcceptedResponse
+  property_count: 5
+  slug: mediacaption-api-bulk-transcript-accepted-response
+- name: BulkTranscriptRequest
+  property_count: 2
+  slug: mediacaption-api-bulk-transcript-request
+- name: CloudTranscriptionAcceptedResponse
+  property_count: 7
+  slug: mediacaption-api-cloud-transcription-accepted-response
+- name: CloudTranscriptionRequest
+  property_count: 2
+  slug: mediacaption-api-cloud-transcription-request
+- name: Job
+  property_count: 15
+  slug: mediacaption-api-job
+- name: TranscriptRequest
+  property_count: 3
+  slug: mediacaption-api-transcript-request
+- name: TranscriptResponse
+  property_count: 8
+  slug: mediacaption-api-transcript-response
+- name: Transcription
+  property_count: 11
+  slug: mediacaption-api-transcription
+- name: UploadCompleteRequest
+  property_count: 1
+  slug: mediacaption-api-upload-complete-request
+- name: UploadCreatedResponse
+  property_count: 8
+  slug: mediacaption-api-upload-created-response
+- name: UploadOperationResponse
+  property_count: 4
+  slug: mediacaption-api-upload-operation-response
+- name: UploadPartUrlResponse
+  property_count: 3
+  slug: mediacaption-api-upload-part-url-response
+- name: UploadRequest
+  property_count: 4
+  slug: mediacaption-api-upload-request
+- name: UploadStatusResponse
+  property_count: 14
+  slug: mediacaption-api-upload-status-response
+- name: UserResponse
+  property_count: 1
+  slug: mediacaption-api-user-response
+jsonld:
+- class_count: 32
+  name: Mediacaption Api Context
+  property_count: 67
+  slug: mediacaption-api-context
 layout: provider
 mcp_servers:
 - description: Media Caption ships no MCP server — no hosted endpoint, no stdio package, no MCP mention anywhere in the docs, and a web search finds only unaffiliated third-party YouTube-caption servers. This is a c
@@ -208,24 +327,24 @@ modified: '2026-09-03'
 name: MediaCaption API
 nav: Providers
 network: true
-overview: 'MediaCaption API publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance API, Jobs API, Transcriptions API, and 4 more. Tagged areas include YouTube, Transcription, Captions, Subtitles, and Video.
+overview: 'MediaCaption API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Balance API, Jobs API, Transcriptions API, and 4 more. Tagged areas include YouTube, Transcription, Captions, Subtitles, and Video.
 
 
-  The MediaCaption API catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The MediaCaption API catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  MediaCaption API''s developer surface includes authentication, changelog, pricing, support, and 18 more developer resources.'
+  MediaCaption API''s developer surface includes documentation, authentication, changelog, pricing, support, and 28 more developer resources.'
 plans:
-- name: Mediacaption Api Plans Pricing
+- name: MediaCaption API Plans Pricing
   plan_count: 5
   slug: mediacaption-api-plans-pricing
-- name: Mediacaption Api Price Estimates
+- name: MediaCaption API Price Estimates
   plan_count: 0
   slug: mediacaption-api-price-estimates
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 4
-  name: Mediacaption Api Rate Limits
+  name: MediaCaption API Rate Limits
   slug: mediacaption-api-rate-limits
 rules:
 - authorship: generated
@@ -242,29 +361,47 @@ rules:
   slug: mediacaption-api-rules
 score:
   band: strong
-  composite: 58.1
+  composite: 59.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 57.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.72
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 65.5
+    artifact_dirs: 39
+    catalog_earned: 86.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 49.5
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 18.2
-    contract_quality: 62.3
+    access_clarity: 70.2
+    contract_governance: 22.0
+    contract_quality: 73.9
     developer_ergonomics: 47.0
     discoverability: 60.7
-    operational_transparency: 55.3
-  previous_composite: 56.9
+    operational_transparency: 50.0
+  previous_composite: 59.7
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 85.7
+      marker_coverage: 0.0
       total: 7
     mcp: derived
     skills: derived
@@ -273,9 +410,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -283,11 +420,11 @@ score:
 screenshot: https://apis.io/screenshots/mediacaption-api/mediacaption-api-2026-08-07T172332.png
 security:
 - kind: authentication
-  name: Mediacaption Api Authentication
+  name: MediaCaption API Authentication
   slug: mediacaption-api-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Mediacaption Api Domain Security
+  name: MediaCaption API Domain Security
   slug: mediacaption-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

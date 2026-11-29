@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -89,6 +93,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/alkimiya-llms.txt
+- group: other
+  href: https://artifacts.apis.io/alkimiya/privacy/alkimiya-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alkimiya-privacy-policy.yml
 coverage:
   checked: '2026-09-02'
   detail: Alkimiya's SmartCare product page markets an integration API in prose but the company publishes no developer portal, reference or spec anywhere — every contract-discovery path on www.alkimiya.eu 404s, certificate transparency shows no api/dev/docs subdomain exists, and the only published route to the API is the contact form at /contatti/ and info@alkimiya.eu.
@@ -114,21 +123,32 @@ network: true
 overview: 'Alkimiya is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Clinical Decision Support, and Evidence-Based Medicine.
 
 
-  Alkimiya''s developer surface includes support, engineering blog, and 9 more developer resources.'
+  Alkimiya''s developer surface includes support, engineering blog, and 10 more developer resources.'
 plans:
 - name: Alkimiya Plans Pricing
   plan_count: 0
   slug: alkimiya-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Alkimiya Rate Limits
   slug: alkimiya-rate-limits
 score:
   band: minimal
-  composite: 9.0
+  composite: 9.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 10.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.57
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -136,7 +156,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -150,15 +170,16 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 9.0
+  previous_composite: 9.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

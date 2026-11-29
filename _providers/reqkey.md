@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for API key management, usage credits/metering, rate limiting, and traffic analytics. POST/JSON endpoints authenticated with a project root key via Bearer token; single unauthenticated GET /h
@@ -172,12 +176,27 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/reqkey
+- group: commercial
+  href: https://artifacts.apis.io/reqkey/terms/reqkey-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reqkey-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reqkey/privacy/reqkey-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reqkey-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reqkey/eligibility/reqkey-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reqkey-eligibility.yml
 created: '2026-07-26'
 description: 'ReqKey is out-of-band API key authentication, usage credits, rate limiting and request analytics as a service for teams that sell or expose an API. It never sits in front of customer traffic: your own middleware makes one call to POST /key/validate per request, which checks the key, deducts a credit from that customer''s pool and records the decision, typically in under 5ms over a reused connection. The defining design choice is that credits and rate limits live on the CONSUMER rather than the key, so issuing a customer fifty keys never multiplies their plan into fifty quotas and disabling a consumer stops all of its keys at once. Validation is Redis-backed and runs in multiple AWS regions with a global sync layer reconciling credit balances. A second endpoint, POST /ingest, correlates full request/response logs to a validation by requestId and feeds an Analytics API over two datasets. Seven first-party SDKs wrap both calls as framework middleware.'
 finops:
 - has_sources: true
   method: derived
-  name: Reqkey Finops
+  name: ReqKey Finops
   primary_unit: requests
   service_category: ''
   slug: reqkey-finops
@@ -191,24 +210,35 @@ network: true
 overview: 'ReqKey is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include APIKeys, Authentication, Authorization, Rate Limiting, and Usage Metering.
 
 
-  ReqKey''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 20 more developer resources.'
+  ReqKey''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 23 more developer resources.'
 plans:
-- name: Reqkey Plans
+- name: ReqKey Plans
   plan_count: 9
   slug: reqkey-plans
-- name: Reqkey Price Estimates
+- name: ReqKey Price Estimates
   plan_count: 0
   slug: reqkey-price-estimates
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 6
-  name: Reqkey Rate Limits
+  name: ReqKey Rate Limits
   slug: reqkey-rate-limits
 score:
   band: developing
-  composite: 43.8
+  composite: 42.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 40.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.43
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -216,13 +246,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 43.8
+    operational_transparency: 42.9
+  previous_composite: 42.4
   provenance:
     conformance: derived
     mcp: derived
@@ -232,8 +262,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -242,15 +272,15 @@ score:
 screenshot: https://apis.io/screenshots/reqkey/reqkey-2026-09-02T153516.png
 security:
 - kind: authentication
-  name: Reqkey Authentication
+  name: ReqKey Authentication
   slug: reqkey-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Reqkey Domain Security
+  name: ReqKey Domain Security
   slug: reqkey-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Reqkey Vulnerability Disclosure
+  name: ReqKey Vulnerability Disclosure
   slug: reqkey-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: reqkey

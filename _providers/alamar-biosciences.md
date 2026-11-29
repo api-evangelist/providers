@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 2.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -128,6 +132,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/alamar-biosciences-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/alamar-biosciences/terms/alamar-biosciences-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alamar-biosciences-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/alamar-biosciences/data-license/alamar-biosciences-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alamar-biosciences-data-license.yml
 created: '2026-08-06'
 description: 'Alamar Biosciences is a privately held life sciences company headquartered in Fremont, California, building precision proteomics tools aimed at the earliest detection of disease. Its NULISA (NUcleic acid Linked Immuno-Sandwich Assay) chemistry and Attobody reagents, run on the ARGO and ARGO HT automated immunoassay systems, deliver attomolar-sensitivity, high-multiplex protein measurement for biomarker discovery, translational research, neurodegeneration and immuno-oncology panels. Alamar publishes no public web API. Its developer-facing surface is open source rather than service based: the first-party NULISAseqR R package (GPL-3) for importing, normalizing, quality-controlling and analyzing NULISAseq XML output, documented at nulisaseqr.alamarbio.com, alongside the NULISA Analysis Software (NAS) that ships with the instruments.'
 image: https://avatars.githubusercontent.com/u/72825231?v=4
@@ -139,13 +153,29 @@ network: true
 overview: 'Alamar Biosciences is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Proteomics, Life Sciences, Biotechnology, and Biomarkers.
 
 
-  Alamar Biosciences'' developer surface includes documentation, changelog, engineering blog, support, and 16 more developer resources.'
-random_paper: 2
+  Alamar Biosciences'' developer surface includes documentation, changelog, engineering blog, support, and 18 more developer resources.'
+random_paper: 6
 score:
   band: minimal
-  composite: 9.6
+  composite: 10.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    - against: base
+      contribution: 1.38
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 11.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.76
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -153,12 +183,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
-    discoverability: 48.2
-    operational_transparency: 18.4
+    discoverability: 55.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -169,15 +199,16 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 9.6
+  previous_composite: 10.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

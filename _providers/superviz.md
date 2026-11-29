@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Superviz Agentic Access
+  name: SuperViz Agentic Access
   operation_count: 6
   slug: superviz-agentic-access
   summary_line: 6 operations · 1 acting
@@ -152,7 +156,7 @@ description: SuperViz provides real-time collaboration and data-synchronization 
 finops:
 - has_sources: true
   method: generated
-  name: Superviz Finops
+  name: SuperViz Finops
   primary_unit: ''
   service_category: Developer Tools and Collaboration
   slug: superviz-finops
@@ -163,7 +167,7 @@ modified: '2026-09-16'
 name: SuperViz
 nav: Providers
 network: true
-overview: 'SuperViz publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channels API, Comments API, Meetings API, and 3 more. Tagged areas include Real-Time, Collaboration, Presence, Synchronization, and Video.
+overview: 'SuperViz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Channels API, Comments API, Meetings API, and 3 more. Tagged areas include Real-Time, Collaboration, Presence, Synchronization, and Video.
 
 
   The SuperViz catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -171,13 +175,13 @@ overview: 'SuperViz publishes 6 API contracts indexed on the [APIs.io](https://a
 
   SuperViz''s developer surface includes authentication, engineering blog, and 6 more developer resources.'
 plans:
-- name: Superviz Plans Pricing
+- name: SuperViz Plans Pricing
   plan_count: 3
   slug: superviz-plans-pricing
-random_paper: 16
+random_paper: 20
 rate_limits:
 - limit_count: 4
-  name: Superviz Rate Limits
+  name: SuperViz Rate Limits
   slug: superviz-rate-limits
 rules:
 - authorship: generated
@@ -194,7 +198,24 @@ rules:
   slug: superviz-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.3
   coverage:
     artifact_dirs: 15
     catalog_earned: 46.8
@@ -204,13 +225,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 11.4
     contract_quality: 60.0
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 30.6
+    operational_transparency: 7.1
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     contracts:
@@ -223,9 +244,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -233,11 +254,11 @@ score:
 screenshot: https://apis.io/screenshots/superviz/superviz-2026-08-17T082204.png
 security:
 - kind: authentication
-  name: Superviz Authentication
+  name: SuperViz Authentication
   slug: superviz-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Superviz Domain Security
+  name: SuperViz Domain Security
   slug: superviz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: superviz

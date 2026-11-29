@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Rainwalk's white-label / embedded pet insurance API, used by partners to embed quoting, enrollment, and policy management directly into their own websites and point-of-sale systems. The API is a priva
@@ -81,6 +85,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/rainwalk-technology-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/rainwalk-technology/terms/rainwalk-technology-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rainwalk-technology-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rainwalk-technology/privacy/rainwalk-technology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rainwalk-technology-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rainwalk-technology/eligibility/rainwalk-technology-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rainwalk-technology-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rainwalk-technology/ai-preferences/rainwalk-technology-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rainwalk-technology-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rainwalk-technology/data-license/rainwalk-technology-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rainwalk-technology-data-license.yml
 created: '2026-07-17'
 description: Rainwalk Technology is a white-label, embedded pet insurance provider founded in 2018 and based in Columbia, South Carolina. Rainwalk lets partners such as shelters, breeders, veterinary practices, and consumer platforms launch and distribute accident-and-illness pet insurance directly at the point of sale through its APIs and hosted quoting/enrollment flows, keeping partners in control of the customer experience. Coverage includes accidents, illnesses, diagnostics, surgery, and medications, with hassle-free reimbursements and free virtual vet consultations. The company operates a partner/embedded API surface (api.rainwalk.io) plus hosted quoting, insured, and agent portals, and is backed by Techstars Ventures, ManchesterStory, Insurtech Gateway, Bridge Capital, and Seaplane Ventures. Rainwalk was added to the API Evangelist network as a Techstars portfolio company and enriched via the pipeline.
 image: https://rainwalkpetinsurance.com/wp-content/uploads/2023/02/cropped-favicon-32x32.png
@@ -92,13 +121,24 @@ network: true
 overview: 'Rainwalk Technology is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Pet Insurance, Embedded Insurance, and Insurtech.
 
 
-  Rainwalk Technology''s developer surface includes signup flow, support, engineering blog, and 6 more developer resources.'
-random_paper: 18
+  Rainwalk Technology''s developer surface includes signup flow, support, engineering blog, and 11 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 14.8
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 16.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.89
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -106,7 +146,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
@@ -117,15 +157,16 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 14.8
+  previous_composite: 14.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

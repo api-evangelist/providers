@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The agent-facing commerce surface of the 4th & Heart online store, implemented by Shopify's native Universal Commerce Protocol support on the merchant's own domain. A remote MCP server at https://four
@@ -120,6 +124,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://fourthandheart.com/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/4th-heart/terms/4th-heart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/4th-heart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/4th-heart/privacy/4th-heart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/4th-heart-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/4th-heart/eligibility/4th-heart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/4th-heart-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/4th-heart/ai-preferences/4th-heart-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/4th-heart-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/4th-heart/data-license/4th-heart-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/4th-heart-data-license.yml
 created: '2026-09-05'
 description: '4th & Heart is a California-based consumer packaged goods company that makes grass-fed, pasture-raised ghee (clarified butter) and ghee-based spreads, sold direct-to-consumer from its own Shopify storefront at fourthandheart.com and through national grocery retail. It is not a software vendor and publishes no developer program, but the storefront exposes a real, unauthenticated agent-commerce surface: a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, a live Model Context Protocol server at /api/ucp/mcp serving 13 catalog, cart, checkout and order tools with full JSON Schema, an /llms.txt and /agents.md agent instruction document, and Shopify customer-account OAuth 2.0 / OpenID Connect discovery metadata on its own domain.'
 image: https://fourthandheart.com/cdn/shop/files/4thandHeartGhee.png?v=1730292913
@@ -135,26 +164,37 @@ network: true
 overview: '4th & Heart is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food and Beverage, Consumer Packaged Goods, Retail, and E-Commerce.
 
 
-  4th & Heart''s developer surface includes documentation, engineering blog, support, signup flow, and 12 more developer resources.'
+  4th & Heart''s developer surface includes documentation, engineering blog, support, signup flow, and 17 more developer resources.'
 plans:
-- name: 4Th Heart Plans Pricing
+- name: 4th & Heart Plans Pricing
   plan_count: 0
   slug: 4th-heart-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: 4Th Heart Rate Limits
+  name: 4th & Heart Rate Limits
   slug: 4th-heart-rate-limits
 scopes:
-- name: 4Th Heart Scopes
+- name: 4th & Heart Scopes
   scope_count: 4
   slug: 4th-heart-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: emerging
-  composite: 25.5
+  band: thin
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 24.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.28
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -162,7 +202,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
@@ -175,7 +215,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.5
+  previous_composite: 26.3
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -185,9 +225,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -196,11 +236,11 @@ score:
 screenshot: https://apis.io/screenshots/4th-heart/4th-heart-2026-10-11T092129.png
 security:
 - kind: authentication
-  name: 4Th Heart Authentication
+  name: 4th & Heart Authentication
   slug: 4th-heart-authentication
   summary_line: none/oauth2/openIdConnect · 4 schemes
 - kind: domain-security
-  name: 4Th Heart Domain Security
+  name: 4th & Heart Domain Security
   slug: 4th-heart-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

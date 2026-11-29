@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,63 +38,148 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 9
   human_in_the_loop: 0
-  name: Taxjar Agentic Access
+  name: TaxJar Agentic Access
   operation_count: 22
   slug: taxjar-agentic-access
-  summary_line: 22 operations · 11 acting
+  summary_line: 22 operations · 9 acting
 api_count: 1
 apis:
 - baseURL: https://api.taxjar.com/v2/
   baseurl_source: declared
   description: Product tax categories
   name: TaxJar Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List product tax categories
+    question: Which product tax categories and codes can I use for special tax rates?
+  phrasing_ops: 1
   slug: taxjar-categories-api
 - baseURL: https://api.taxjar.com/v2/
   baseurl_source: declared
   description: Customer exemption management
   name: TaxJar Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List exempt customers
+    question: Which customers have a sales tax exemption on file?
+  - id: createCustomer
+    intent: Add an exempt customer
+    question: How do I add a customer who is exempt from sales tax?
+  - id: showCustomer
+    intent: Get an exempt customer
+    question: What exemption type and address does a specific customer have?
+  - id: updateCustomer
+    intent: Update an exempt customer
+    question: How do I change the address on an existing exempt customer?
+  - id: deleteCustomer
+    intent: Delete an exempt customer
+    question: How do I remove a customer from exemption management?
+  phrasing_ops: 5
   slug: taxjar-customers-api
 - baseURL: https://api.taxjar.com/v2/
   baseurl_source: declared
   description: Nexus region tracking
   name: TaxJar Nexus API
+  phrasing_intents:
+  - id: listNexusRegions
+    intent: List nexus regions
+    question: In which states or countries does my account have nexus?
+  phrasing_ops: 1
   slug: taxjar-nexus-api
 - baseURL: https://api.taxjar.com/v2/
   baseurl_source: declared
   description: Sales tax rate lookups
   name: TaxJar Rates API
+  phrasing_intents:
+  - id: getRatesForLocation
+    intent: Get sales tax rates for a location
+    question: What is the sales tax rate for a given zip code?
+  phrasing_ops: 1
   slug: taxjar-rates-api
 - baseURL: https://api.taxjar.com/v2/
   baseurl_source: declared
   description: Summarized sales tax rates by region
   name: TaxJar Summary Rates API
+  phrasing_intents:
+  - id: listSummaryRates
+    intent: Summarize sales tax rates for a region
+    question: What sales tax rate should I show a customer before they check out?
+  phrasing_ops: 1
   slug: taxjar-summary-rates-api
 - baseURL: https://api.taxjar.com/v2/
   baseurl_source: declared
   description: Sales tax calculation
   name: TaxJar Taxes API
+  phrasing_intents:
+  - id: calculateTaxForOrder
+    intent: Calculate sales tax for an order
+    question: How much sales tax do I collect on an order shipped to a customer?
+  phrasing_ops: 1
   slug: taxjar-taxes-api
 - baseURL: https://api.taxjar.com/v2/
   baseurl_source: declared
   description: Order transaction management
   name: TaxJar Transactions - Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List order transactions
+    question: Which order transactions have I recorded in TaxJar?
+  - id: createOrder
+    intent: Record a completed sale
+    question: How do I record a completed sale for tax reporting?
+  - id: showOrder
+    intent: Get an order transaction
+    question: What are the details of one order transaction?
+  - id: updateOrder
+    intent: Update an order transaction
+    question: How do I correct the amount or tax on an order I already recorded?
+  - id: deleteOrder
+    intent: Delete an order transaction
+    question: Can I delete an order transaction I recorded by mistake?
+  phrasing_ops: 5
   slug: taxjar-transactions-orders-api
 - baseURL: https://api.taxjar.com/v2/
   baseurl_source: declared
   description: Refund transaction management
   name: TaxJar Transactions - Refunds API
+  phrasing_intents:
+  - id: listRefunds
+    intent: List refund transactions
+    question: Which refunds have I issued in a given date range?
+  - id: createRefund
+    intent: Record a refund for an order
+    question: How do I record a refund for a customer order?
+  - id: showRefund
+    intent: Get one refund transaction
+    question: What are the details of a specific refund?
+  - id: updateRefund
+    intent: Update a refund transaction
+    question: Can I correct the amount or tax on a refund I already recorded?
+  - id: deleteRefund
+    intent: Delete a refund transaction
+    question: Can I remove a refund transaction I recorded by mistake?
+  phrasing_ops: 5
   slug: taxjar-transactions-refunds-api
 - baseURL: https://api.taxjar.com/v2/
   baseurl_source: declared
   description: Address and VAT validation
   name: TaxJar Validations API
+  phrasing_intents:
+  - id: validateAddress
+    intent: Validate a US address
+    question: Is this US address valid and standardized?
+  - id: validateVAT
+    intent: Validate a VAT number
+    question: Is this VAT number valid according to VIES?
+  phrasing_ops: 2
   slug: taxjar-validations-api
 artifact_total: 42
 collections:
@@ -253,6 +341,11 @@ common:
   title: ''
   type: BlogFeed
   url: blogs/blogs.json
+- group: other
+  href: https://artifacts.apis.io/taxjar/compliance/taxjar-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/taxjar-compliance.yml
 created: '2026-06-12'
 description: TaxJar is a sales tax automation platform, now a Stripe company, providing APIs for real-time sales tax calculations, rooftop-level rate lookups, transaction recording, and automated filing across US states and international jurisdictions. The platform supports e-commerce businesses of all sizes with sub-20ms response times, 99.999% historical uptime, and AI-powered product tax classification. TaxJar handles nexus tracking, exemption certificate management, and AutoFile returns so merchants can stay compliant without manual effort. Official client libraries are available for Ruby, Python, PHP, Node.js, C#/.NET, Java, and Go.
 examples:
@@ -268,7 +361,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Taxjar Finops
+  name: TaxJar Finops
   primary_unit: 200 orders / mo
   service_category: ''
   slug: taxjar-finops
@@ -291,24 +384,24 @@ modified: '2026-06-12'
 name: TaxJar
 nav: Providers
 network: true
-overview: 'TaxJar publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Categories API, Customers API, Nexus API, and 6 more. Tagged areas include Sales Tax, Tax Compliance, E-Commerce, Tax Calculation, and Tax Automation.
+overview: 'TaxJar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Categories API, Customers API, Nexus API, and 6 more. Tagged areas include Sales Tax, Tax Compliance, E-Commerce, Tax Calculation, and Tax Automation.
 
 
   The TaxJar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TaxJar''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, signup flow, and 16 more developer resources.'
+  TaxJar''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, signup flow, and 17 more developer resources.'
 plans:
-- name: Taxjar Plans Pricing
+- name: TaxJar Plans Pricing
   plan_count: 2
   slug: taxjar-plans-pricing
-- name: Taxjar Price Estimates
+- name: TaxJar Price Estimates
   plan_count: 0
   slug: taxjar-price-estimates
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: Taxjar Rate Limits
+  name: TaxJar Rate Limits
   slug: taxjar-rate-limits
 rules:
 - authorship: generated
@@ -324,9 +417,26 @@ rules:
   slug: taxjar-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 49.3
+  composite: 49.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.41
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 77.8
     catalog_earned_first_party: 8.0
     catalog_gap: 37.3
@@ -334,13 +444,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 23.5
-    contract_quality: 68.2
+    contract_quality: 75.1
     developer_ergonomics: 36.9
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 49.3
+    discoverability: 73.2
+    operational_transparency: 23.8
+  previous_composite: 49.4
   provenance:
     agentic_access: derived
     contracts:
@@ -353,9 +463,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -363,15 +473,15 @@ score:
 screenshot: https://apis.io/screenshots/taxjar/taxjar-2026-06-20T194935.png
 security:
 - kind: authentication
-  name: Taxjar Authentication
+  name: TaxJar Authentication
   slug: taxjar-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Taxjar Domain Security
+  name: TaxJar Domain Security
   slug: taxjar-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Taxjar Trust Center
+  name: TaxJar Trust Center
   slug: taxjar-trust-center
   summary_line: SOC 2, GDPR
 slug: taxjar

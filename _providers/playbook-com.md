@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.playbook.com/v1
@@ -52,6 +56,11 @@ asyncapis:
   name: Playbook Com Webhooks
   slug: playbook-com-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/playbook-com/mcp/playbook-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/playbook-com-hosted-mcp.yml
 - group: auth
   href: https://artifacts.apis.io/playbook-com/well-known/playbook-com-status-security.txt
   title: ''
@@ -180,6 +189,11 @@ common:
   title: ''
   type: Contact
   url: https://www.playbook.com/contact/
+- group: other
+  href: https://artifacts.apis.io/playbook-com/privacy/playbook-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/playbook-com-privacy-policy.yml
 coverage:
   checked: '2026-10-25'
   detail: The API reference page is a JavaScript‑rendered SPA that provides interactive docs but no machine‑readable OpenAPI spec.
@@ -226,12 +240,12 @@ overview: 'Playbook is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Playbook catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Playbook''s developer surface includes authentication, signup flow, API reference, getting-started guide, pricing, engineering blog, and 22 more developer resources.'
+  Playbook''s developer surface includes authentication, signup flow, API reference, getting-started guide, pricing, engineering blog, and 24 more developer resources.'
 plans:
-- name: Playbook Com Plans Pricing
+- name: Playbook Plans Pricing
   plan_count: 4
   slug: playbook-com-plans-pricing
-random_paper: 5
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -246,24 +260,35 @@ rules:
     warn: 3
   slug: playbook-com-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 46.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.83
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 31.7
-    developer_ergonomics: 34.5
-    discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 48.3
+    contract_quality: 32.2
+    developer_ergonomics: 50.0
+    discoverability: 85.0
+    operational_transparency: 31.0
+  previous_composite: 47.8
   provenance:
     conformance: derived
     contracts:
@@ -271,27 +296,28 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/playbook-com/playbook-com-2026-11-03T141406.png
 security:
 - kind: authentication
-  name: Playbook Com Authentication
+  name: Playbook Authentication
   slug: playbook-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Playbook Com Domain Security
+  name: Playbook Domain Security
   slug: playbook-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: playbook-com

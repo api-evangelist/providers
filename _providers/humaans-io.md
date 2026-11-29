@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-06'
+  score: 44.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
-  name: Humaans Io Agentic Access
+  name: Humaans Agentic Access
   operation_count: 63
   slug: humaans-io-agentic-access
   summary_line: 63 operations · 31 acting
@@ -53,76 +57,295 @@ apis:
   baseurl_source: declared
   description: Read-only audit trail
   name: Humaans Audit Events API
+  phrasing_intents:
+  - id: listAuditEvents
+    intent: List audit events
+    question: Who changed what in Humaans recently?
+  phrasing_ops: 1
   slug: humaans-io-audit-events-api
 - baseURL: https://app.humaans.io/api
   baseurl_source: declared
   description: Employee bank account records
   name: Humaans Bank Accounts API
+  phrasing_intents:
+  - id: listBankAccounts
+    intent: List bank accounts
+    question: Which bank accounts are on file for employees?
+  - id: createBankAccount
+    intent: Add a bank account
+    question: How do I add a bank account for an employee?
+  - id: getBankAccount
+    intent: Retrieve a bank account
+    question: What account number and routing number are on file for an employee?
+  - id: updateBankAccount
+    intent: Update a bank account
+    question: Can I correct the account number on an existing bank account?
+  - id: deleteBankAccount
+    intent: Delete a bank account
+    question: How do I remove a bank account from an employee?
+  phrasing_ops: 5
   slug: humaans-io-bank-accounts-api
 - baseURL: https://app.humaans.io/api
   baseurl_source: declared
   description: Tenant company record
   name: Humaans Companies API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List companies
+    question: Which companies are set up in Humaans?
+  - id: getCompany
+    intent: Retrieve a company
+    question: How do I look up one company by ID?
+  - id: updateCompany
+    intent: Update a company
+    question: Can I change a company's details?
+  phrasing_ops: 3
   slug: humaans-io-companies-api
 - baseURL: https://app.humaans.io/api
   baseurl_source: declared
   description: Salary, bonus, and compensation history
   name: Humaans Compensations API
+  phrasing_intents:
+  - id: listCompensations
+    intent: List employee compensation records
+    question: What pay and bonus records exist for my employees?
+  - id: createCompensation
+    intent: Add a new compensation record
+    question: How do I add a new pay or bonus record for an employee?
+  - id: getCompensation
+    intent: Retrieve one compensation record
+    question: What are the details of a specific compensation entry?
+  - id: updateCompensation
+    intent: Update a compensation record
+    question: Can I change an existing pay or bonus record?
+  - id: deleteCompensation
+    intent: Delete a compensation record
+    question: How do I remove a pay or bonus record?
+  phrasing_ops: 5
   slug: humaans-io-compensations-api
 - baseURL: https://app.humaans.io/api
   baseurl_source: declared
   description: Tenant-defined custom field definitions and values
   name: Humaans Custom Fields API
+  phrasing_intents:
+  - id: listCustomFields
+    intent: List custom fields
+    question: What custom fields are defined in Humaans?
+  - id: createCustomField
+    intent: Create a custom field
+    question: How do I add a new custom field to people records?
+  - id: listCustomValues
+    intent: List custom field values
+    question: What values are set on custom fields?
+  - id: createCustomValue
+    intent: Set a custom field value
+    question: How do I set a custom value on a person's record?
+  phrasing_ops: 4
   slug: humaans-io-custom-fields-api
 - baseURL: https://app.humaans.io/api
   baseurl_source: declared
   description: Personal and company document storage
   name: Humaans Documents API
+  phrasing_intents:
+  - id: listDocuments
+    intent: List employee documents
+    question: Which documents are on file for employees?
+  - id: createDocument
+    intent: Add an employee document
+    question: How do I upload an employee's contract or ID?
+  - id: getDocument
+    intent: Retrieve an employee document
+    question: How do I fetch one employee document by id?
+  - id: updateDocument
+    intent: Update an employee document
+    question: How do I edit an existing employee document?
+  - id: deleteDocument
+    intent: Delete an employee document
+    question: How do I remove an employee document?
+  phrasing_ops: 5
   slug: humaans-io-documents-api
 - baseURL: https://app.humaans.io/api
   baseurl_source: declared
   description: Equipment assigned to employees
   name: Humaans Equipment API
+  phrasing_intents:
+  - id: listEquipment
+    intent: List equipment items
+    question: What equipment items are tracked in Humaans?
+  - id: createEquipment
+    intent: Add an equipment item
+    question: How do I add a new piece of equipment?
+  - id: getEquipment
+    intent: Retrieve an equipment item
+    question: How do I look up one equipment item by ID?
+  - id: updateEquipment
+    intent: Update an equipment item
+    question: How do I edit an existing equipment item?
+  - id: deleteEquipment
+    intent: Delete an equipment item
+    question: How do I remove an equipment item?
+  phrasing_ops: 5
   slug: humaans-io-equipment-api
 - baseURL: https://app.humaans.io/api
   baseurl_source: declared
   description: Position and role definitions
   name: Humaans Job Roles API
+  phrasing_intents:
+  - id: listJobRoles
+    intent: List job roles
+    question: What job roles exist in our org?
+  - id: createJobRole
+    intent: Create a job role
+    question: How do I add a new job title like Senior Engineer?
+  - id: getJobRole
+    intent: Retrieve a job role
+    question: What are the details of one job role?
+  - id: updateJobRole
+    intent: Update a job role
+    question: Can I change the title or level of an existing job role?
+  - id: deleteJobRole
+    intent: Delete a job role
+    question: How do I remove a job title we no longer use?
+  phrasing_ops: 5
   slug: humaans-io-job-roles-api
 - baseURL: https://app.humaans.io/api
   baseurl_source: declared
   description: Office and remote work locations
   name: Humaans Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: List company locations
+    question: Which office locations does our company have?
+  - id: createLocation
+    intent: Add a company location
+    question: How do I add a new office location?
+  - id: getLocation
+    intent: Retrieve a company location
+    question: What are the details of one office location?
+  - id: updateLocation
+    intent: Update a company location
+    question: Can I change the details of an existing office location?
+  - id: deleteLocation
+    intent: Delete a company location
+    question: How do I remove an office location?
+  phrasing_ops: 5
   slug: humaans-io-locations-api
 - baseURL: https://app.humaans.io/api
   baseurl_source: declared
   description: Employee records, the canonical resource of the HRIS
   name: Humaans People API
+  phrasing_intents:
+  - id: listPeople
+    intent: List people
+    question: How do I get the employee records in Humaans?
+  - id: createPerson
+    intent: Add a person
+    question: How do I add a new employee record?
+  - id: getPerson
+    intent: Retrieve a person
+    question: How do I look up one employee by ID?
+  - id: updatePerson
+    intent: Update a person
+    question: How do I change an employee's job title or manager?
+  - id: deletePerson
+    intent: Delete a person
+    question: How do I remove an employee record?
+  phrasing_ops: 5
   slug: humaans-io-people-api
 - baseURL: https://app.humaans.io/api
   baseurl_source: declared
   description: Performance reviews, cycles, templates, and ratings
   name: Humaans Performance API
+  phrasing_intents:
+  - id: listPerformanceReviews
+    intent: List performance reviews
+    question: What performance reviews have been completed for my team?
+  - id: listPerformanceCycles
+    intent: List performance cycles
+    question: Which performance cycles are currently open?
+  - id: listPerformanceTemplates
+    intent: List performance review templates
+    question: Which review templates are available for managers to use?
+  phrasing_ops: 3
   slug: humaans-io-performance-api
 - baseURL: https://app.humaans.io/api
   baseurl_source: declared
   description: Time off, holidays, leave allocations, policies, and types
   name: Humaans Time Away API
+  phrasing_intents:
+  - id: listTimeAway
+    intent: List time away requests
+    question: Which time off requests have employees submitted?
+  - id: createTimeAway
+    intent: Request time off
+    question: How do I submit a vacation request?
+  - id: getTimeAway
+    intent: Retrieve a time away request
+    question: What are the details of one leave request?
+  - id: updateTimeAway
+    intent: Update a time away request
+    question: Can I change the dates on a leave request?
+  - id: deleteTimeAway
+    intent: Delete a time away request
+    question: Can I cancel a leave request?
+  - id: listTimeAwayTypes
+    intent: List time off types
+    question: What kinds of leave are configured, like vacation or sick leave?
+  - id: listTimeAwayPolicies
+    intent: List time off policies
+    question: What are the company's time off policies?
+  - id: listTimeAwayAllocations
+    intent: List time off allocations
+    question: How much leave has each employee been allocated?
+  phrasing_ops: 8
   slug: humaans-io-time-away-api
 - baseURL: https://app.humaans.io/api
   baseurl_source: declared
   description: Timesheet entries and submissions
   name: Humaans Timesheet API
+  phrasing_intents:
+  - id: listTimesheetEntries
+    intent: List timesheet entries
+    question: What hours have I logged on my timesheets?
+  - id: createTimesheetEntry
+    intent: Log hours on a timesheet
+    question: How do I record hours worked on my timesheet?
+  - id: listTimesheetSubmissions
+    intent: List timesheet submissions
+    question: Which timesheets have I submitted for approval?
+  phrasing_ops: 3
   slug: humaans-io-timesheet-api
 - baseURL: https://app.humaans.io/api
   baseurl_source: declared
   description: Outbound HMAC-signed event subscriptions
   name: Humaans Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured on my Humaans account?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I subscribe to events with a webhook?
+  - id: getWebhook
+    intent: Retrieve a webhook
+    question: How do I look up one webhook by ID?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: How do I change the URL of an existing webhook?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving events?
+  phrasing_ops: 5
   slug: humaans-io-webhooks-api
 - baseURL: https://app.humaans.io/api
   baseurl_source: declared
   description: Work schedule patterns
   name: Humaans Working Patterns API
+  phrasing_intents:
+  - id: listWorkingPatterns
+    intent: List working patterns
+    question: What working patterns are configured for my company?
+  phrasing_ops: 1
   slug: humaans-io-working-patterns-api
 artifact_total: 60
 collections:
@@ -330,6 +553,11 @@ common:
   title: ''
   type: Review
   url: https://www.g2.com/products/humaans/reviews
+- group: other
+  href: https://artifacts.apis.io/humaans-io/compliance/humaans-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/humaans-io-compliance.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Humaans is a London-headquartered modern HRIS (Human Resources Information System) for fast-growing, distributed teams. The platform combines a best-in-class system of record — employee directory, documents, time off, timesheets, compensation, equipment, locations, custom fields and tables, performance reviews, and onboarding/offboarding workflows — with the Athena agentic AI platform and an AI Companion that automate administrative HR work. Humaans exposes a comprehensive REST API at app.humaans.io/api with Bearer token authentication, OAuth-style scopes, $limit/$skip pagination, rich filter operators, and HMAC SHA-256 signed webhooks. The API spans 70+ documented resource categories including People, Companies, Compensations, Bank Accounts, Documents, Time Away (entries, allocations, policies, types), Equipment, Job Roles, Locations, Custom Fields and Values, Performance, Timesheet entries and submissions, Webhooks, Audit Events, and Working Patterns. Humaans ships pre-built
   integrations across payroll, identity, compliance, finance, ATS, performance, benefits, learning, and automation, plus a Zapier connector and an Apideck HRIS unified-API binding. Trusted by global teams across 300+ locations and rated 4.8/5 on G2.
@@ -357,7 +585,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Humaans Io Finops
+  name: Humaans Finops
   primary_unit: ''
   service_category: ''
   slug: humaans-io-finops
@@ -372,18 +600,18 @@ modified: '2026-05-25'
 name: Humaans
 nav: Providers
 network: true
-overview: 'Humaans publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Events API, Bank Accounts API, Companies API, and 12 more. Tagged areas include Human Resources, HRIS, People Operations, People Analytics, and Onboarding.
+overview: 'Humaans publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Audit Events API, Bank Accounts API, Companies API, and 12 more. Tagged areas include Human Resources, HRIS, People Operations, People Analytics, and Onboarding.
 
 
   The Humaans catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Humaans'' developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 30 more developer resources.'
+  Humaans'' developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 31 more developer resources.'
 plans:
-- name: Humaans Io Plans Pricing
+- name: Humaans Plans Pricing
   plan_count: 3
   slug: humaans-io-plans-pricing
-random_paper: 2
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -399,9 +627,26 @@ rules:
   slug: humaans-io-rules
 score:
   band: developing
-  composite: 53.9
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 18.8
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.88
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -409,12 +654,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 63.8
     contract_governance: 13.6
-    contract_quality: 48.7
+    contract_quality: 55.0
     developer_ergonomics: 66.7
-    discoverability: 68.3
-    operational_transparency: 15.8
+    discoverability: 75.0
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -423,7 +668,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 53.9
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     contracts:
@@ -438,8 +683,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -447,19 +692,19 @@ score:
 screenshot: https://apis.io/screenshots/humaans-io/humaans-io-2026-06-20T182927.png
 security:
 - kind: authentication
-  name: Humaans Io Authentication
+  name: Humaans Authentication
   slug: humaans-io-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Humaans Io Domain Security
+  name: Humaans Domain Security
   slug: humaans-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Humaans Io Vulnerability Disclosure
+  name: Humaans Vulnerability Disclosure
   slug: humaans-io-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Humaans Io Trust Center
+  name: Humaans Trust Center
   slug: humaans-io-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: humaans-io

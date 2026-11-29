@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
-  name: Adafruit Io Agentic Access
+  name: Adafruit IO Agentic Access
   operation_count: 71
   slug: adafruit-io-agentic-access
   summary_line: 71 operations · 42 acting
@@ -407,17 +411,22 @@ common:
   title: ''
   type: FinOps
   url: finops/adafruit-io-finops.yml
+- group: other
+  href: https://artifacts.apis.io/adafruit-io/privacy/adafruit-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adafruit-io-privacy-policy.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Adafruit IO is a cloud Internet of Things platform from Adafruit Industries built for makers, hobbyists, students, and STEM educators. It provides feed-based time-series storage, drag-and-drop dashboards with 20+ visualization block types, actions/triggers for SMS/voice/email/webhook notifications, built-in services (time, weather, randomizer, air quality), and a complete REST + MQTT API surface for Adafruit Feather and Metro boards, ESP32 / ESP8266 / Pico microcontrollers, Raspberry Pi, and any other HTTP- or MQTT-capable hardware. First-class Arduino, CircuitPython, and Python client libraries plus the no-code Wippersnapper firmware make it the easiest way for hobbyists to get their projects onto the Internet of Things.
 examples:
 - key_count: 2
-  name: Adafruit Io Batch Data Example
+  name: Adafruit IO Batch Data Example
   slug: adafruit-io-batch-data-example
 - key_count: 2
-  name: Adafruit Io Create Data Example
+  name: Adafruit IO Create Data Example
   slug: adafruit-io-create-data-example
 - key_count: 2
-  name: Adafruit Io Create Feed Example
+  name: Adafruit IO Create Feed Example
   slug: adafruit-io-create-feed-example
 features:
 - Feed-centric time-series datastore for IoT sensor and actuator values
@@ -441,7 +450,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Adafruit Io Finops
+  name: Adafruit IO Finops
   primary_unit: ''
   service_category: ''
   slug: adafruit-io-finops
@@ -458,10 +467,10 @@ json_schemas:
   property_count: 15
   slug: adafruit-io-feed
 json_structures:
-- name: Adafruit Io Dashboard Structure
+- name: Adafruit IO Dashboard Structure
   property_count: 0
   slug: adafruit-io-dashboard-structure
-- name: Adafruit Io Feed Structure
+- name: Adafruit IO Feed Structure
   property_count: 0
   slug: adafruit-io-feed-structure
 jsonld:
@@ -474,21 +483,21 @@ modified: '2026-05-25'
 name: Adafruit IO
 nav: Providers
 network: true
-overview: 'Adafruit IO publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Blocks API, Dashboards API, and 9 more. Tagged areas include IoT, MQTT, Maker, Hobbyist, and CircuitPython.
+overview: 'Adafruit IO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Activities API, Blocks API, Dashboards API, and 9 more. Tagged areas include IoT, MQTT, Maker, Hobbyist, and Circuit Python.
 
 
   The Adafruit IO catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Adafruit IO''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, signup flow, and 46 more developer resources.'
+  Adafruit IO''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, signup flow, and 47 more developer resources.'
 plans:
-- name: Adafruit Io Plans Pricing
+- name: Adafruit IO Plans Pricing
   plan_count: 3
   slug: adafruit-io-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 4
-  name: Adafruit Io Rate Limits
+  name: Adafruit IO Rate Limits
   slug: adafruit-io-rate-limits
 rules:
 - authorship: generated
@@ -516,23 +525,40 @@ rules:
   slug: adafruit-io-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.46
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 64.5
     catalog_earned_first_party: 0.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 13.6
-    contract_quality: 62.6
+    contract_quality: 68.2
     developer_ergonomics: 67.9
     discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 53.5
+    operational_transparency: 35.7
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     contracts:
@@ -546,8 +572,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -555,15 +581,15 @@ score:
 screenshot: https://apis.io/screenshots/adafruit-io/adafruit-io-2026-06-20T164505.png
 security:
 - kind: authentication
-  name: Adafruit Io Authentication
+  name: Adafruit IO Authentication
   slug: adafruit-io-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Adafruit Io Domain Security
+  name: Adafruit IO Domain Security
   slug: adafruit-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Adafruit Io Vulnerability Disclosure
+  name: Adafruit IO Vulnerability Disclosure
   slug: adafruit-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: adafruit-io
@@ -572,7 +598,7 @@ tags:
 - MQTT
 - Maker
 - Hobbyist
-- CircuitPython
+- Circuit Python
 - Arduino
 - ESP32
 - Feather

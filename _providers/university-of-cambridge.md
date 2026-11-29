@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: University Of Cambridge Agentic Access
+  name: University of Cambridge Agentic Access
   operation_count: 39
   slug: university-of-cambridge-agentic-access
   summary_line: 39 operations
@@ -237,23 +241,48 @@ common:
   title: ''
   type: Errors
   url: errors/university-of-cambridge-errors.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-cambridge/terms/university-of-cambridge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-cambridge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-cambridge/privacy/university-of-cambridge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-cambridge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-cambridge/eligibility/university-of-cambridge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-cambridge-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-cambridge/ai-preferences/university-of-cambridge-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-cambridge-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-cambridge/data-license/university-of-cambridge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-cambridge-data-license.yml
 created: '2026-06-03'
 description: 'The University of Cambridge (founded 1209) is a public collegiate research university and Russell Group member whose programmable footprint is unusually real for a university, and is operated in-house by University Information Services (UIS) rather than bought in. Verified institution-operated surfaces: the Lookup/Ibis directory web service, which publishes a first-party OpenAPI 3.0 document at www.lookup.cam.ac.uk/openapi-3.0.yaml (39 paths, byte-identical to the copy held here); an API Gateway on the University''s own domain (api.apps.cam.ac.uk) whose developer portal lists ten published APIs — Lookup, University Card, University Photo, University Student, University Human Resources, OAuth2, Raven device statistics, Institutional identifier mapping, Undergraduate Admissions and Staff On Costs — fronted by a live OpenID Connect discovery document; a Shibboleth SAML 2.0 identity provider publishing signed IdP metadata; the Apollo institutional repository, self-hosted DSpace
   8.1 on Cambridge IP space with a DSpace REST API and an OAI-PMH endpoint serving eleven metadata formats and minting DataCite DOIs under prefix 10.17863; and the Cambridge Digital Library IIIF Presentation and Image APIs. Honest limits: only the Lookup contract is published as a downloadable machine-readable spec, every gateway API requires registered client credentials before it will answer, and there is no public status page for the API platform. Library discovery (iDiscover, Ex Libris Primo VE) and the research information system (Symplectic Elements) run under Cambridge subdomains but are vendor platforms — they are recorded here as tenant relationships, not as Cambridge contracts.'
 examples:
 - key_count: 1
-  name: University Of Cambridge Group Example
+  name: University of Cambridge Group Example
   slug: university-of-cambridge-group-example
 - key_count: 1
-  name: University Of Cambridge Institution Example
+  name: University of Cambridge Institution Example
   slug: university-of-cambridge-institution-example
 - key_count: 1
-  name: University Of Cambridge Person Example
+  name: University of Cambridge Person Example
   slug: university-of-cambridge-person-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Cambridge Finops
+  name: University of Cambridge Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-cambridge-finops
@@ -270,13 +299,13 @@ json_schemas:
   property_count: 9
   slug: university-of-cambridge-person
 json_structures:
-- name: University Of Cambridge Group Structure
+- name: University of Cambridge Group Structure
   property_count: 6
   slug: university-of-cambridge-group-structure
-- name: University Of Cambridge Institution Structure
+- name: University of Cambridge Institution Structure
   property_count: 4
   slug: university-of-cambridge-institution-structure
-- name: University Of Cambridge Person Structure
+- name: University of Cambridge Person Structure
   property_count: 8
   slug: university-of-cambridge-person-structure
 jsonld:
@@ -289,21 +318,21 @@ modified: '2026-08-19'
 name: University of Cambridge
 nav: Providers
 network: true
-overview: 'University of Cambridge publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Group API, Ibis API, Institution API, and 9 more. Tagged areas include Education, Higher Education, University, Research, and United Kingdom.
+overview: 'University of Cambridge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Group API, Ibis API, Institution API, and 9 more. Tagged areas include Education, Higher Education, University, Research, and United Kingdom.
 
 
   The University of Cambridge catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of Cambridge''s developer surface includes authentication, engineering blog, documentation, API reference, support, and 24 more developer resources.'
+  University of Cambridge''s developer surface includes authentication, engineering blog, documentation, API reference, support, and 29 more developer resources.'
 plans:
-- name: University Of Cambridge Plans Pricing
+- name: University of Cambridge Plans Pricing
   plan_count: 2
   slug: university-of-cambridge-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: University Of Cambridge Rate Limits
+  name: University of Cambridge Rate Limits
   slug: university-of-cambridge-rate-limits
 rules:
 - authorship: generated
@@ -331,22 +360,33 @@ rules:
   slug: university-of-cambridge-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 18.4
+      score: 26.5
+      weight: 0.15
+    base: 45.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.9
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 53.9
     catalog_earned_first_party: 0.0
     catalog_gap: 61.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 60.9
+    contract_quality: 66.1
     developer_ergonomics: 45.2
     discoverability: 57.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -355,7 +395,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 43.9
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -369,9 +409,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -380,11 +420,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-cambridge/university-of-cambridge-2026-06-20T200140.png
 security:
 - kind: authentication
-  name: University Of Cambridge Authentication
+  name: University of Cambridge Authentication
   slug: university-of-cambridge-authentication
   summary_line: http/oauth2/openIdConnect/saml · 3 schemes
 - kind: domain-security
-  name: University Of Cambridge Domain Security
+  name: University of Cambridge Domain Security
   slug: university-of-cambridge-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: university-of-cambridge

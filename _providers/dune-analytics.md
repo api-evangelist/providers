@@ -22,34 +22,38 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 56.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 26
   human_in_the_loop: 0
   name: Dune Analytics Agentic Access
-  operation_count: 5
+  operation_count: 49
   slug: dune-analytics-agentic-access
-  summary_line: 5 operations · 2 acting
+  summary_line: 49 operations · 26 acting
 api_count: 1
 apis:
 - description: REST endpoints for executing pre-saved Dune SQL queries, polling execution status, and paginating results. Powers programmatic access to community and team-built analytics. Authentication via X-Dune-A
@@ -210,6 +214,11 @@ common:
   title: ''
   type: Blog
   url: https://dune.com/blog/feed
+- group: other
+  href: https://artifacts.apis.io/dune-analytics/compliance/dune-analytics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dune-analytics-compliance.yml
 created: '2026-05-08'
 description: 'Dune is a SQL-based crowdsourced blockchain analytics platform. The Dune API exposes Query Execution endpoints (run/poll/results), pre-built Trends endpoints, EVM Transactions API, Echo (real-time multichain wallet data via Sim), a Trino warehouse connector, and dbt integration. Pricing is credit-based: query executions, data exports, and writes consume credits against a plan-tier monthly allowance.'
 finops:
@@ -230,18 +239,18 @@ modified: '2026-05-08'
 name: Dune Analytics
 nav: Providers
 network: true
-overview: 'Dune Analytics publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Execution API, Query API, Contracts API, and 13 more. Tagged areas include Web3, Analytics, SQL, Dashboards, and Blockchain.
+overview: 'Dune Analytics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Execution API, Query API, Contracts API, and 13 more. Tagged areas include Web3, Analytics, SQL, Dashboards, and Blockchain.
 
 
   The Dune Analytics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dune Analytics'' developer surface includes authentication, developer portal, documentation, pricing, GitHub presence, engineering blog, and 10 more developer resources.'
+  Dune Analytics'' developer surface includes authentication, developer portal, documentation, pricing, GitHub presence, engineering blog, and 11 more developer resources.'
 plans:
 - name: Dune Analytics Plans Pricing
   plan_count: 4
   slug: dune-analytics-plans-pricing
-random_paper: 1
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: Dune Analytics Rate Limits
@@ -260,24 +269,41 @@ rules:
     warn: 6
   slug: dune-analytics-rules
 score:
-  band: developing
-  composite: 39.8
+  band: thin
+  composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 38.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.11
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 50.1
+    contract_quality: 63.2
     developer_ergonomics: 33.3
     discoverability: 75.0
-    operational_transparency: 13.2
-  previous_composite: 38.8
+    operational_transparency: 11.9
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
     contracts:
@@ -291,13 +317,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/dune-analytics/dune-analytics-2026-06-20T180421.png
 security:
 - kind: authentication

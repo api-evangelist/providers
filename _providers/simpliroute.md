@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for delivery visits, route plans, route optimization, vehicles, drivers, clients, invoices and lifecycle webhooks. Token-header authenticated, JSON over HTTPS, versioned at /v1.
@@ -162,6 +166,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/simpliroute-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/simpliroute/terms/simpliroute-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simpliroute-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simpliroute/privacy/simpliroute-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simpliroute-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/simpliroute/eligibility/simpliroute-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/simpliroute-eligibility.yml
 created: '2026-07-17'
 description: SimpliRoute is an AI-powered last-mile route optimization and delivery management platform, founded in Chile and operating across Latin America and beyond. Its REST API (base URL https://api.simpliroute.com/v1, authenticated with an Authorization Token header) lets developers create delivery and pickup visits, build daily plans, run the route-optimization engine over vehicles and deliveries, manage vehicles, drivers, couriers, clients, skills, zones and fleets, handle invoices, and subscribe to lifecycle webhooks (route started, on its way, checkout, route finished). First-party Node/TypeScript and Python SDKs are published under the github.com/simpliroute organization.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/simpliroute.png
@@ -176,13 +195,24 @@ overview: 'Simpliroute is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Simpliroute catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Simpliroute''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 18 more developer resources.'
-random_paper: 13
+  Simpliroute''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 21 more developer resources.'
+random_paper: 17
 score:
   band: thin
-  composite: 37.9
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 37.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.3
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -190,13 +220,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 33.0
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 60.1
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 37.9
+    operational_transparency: 11.9
+  previous_composite: 38.3
   provenance:
     conformance: derived
     mcp: derived
@@ -206,9 +236,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

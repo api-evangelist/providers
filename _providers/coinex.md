@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The primary HTTP REST API for CoinEx, providing access to spot trading, futures, perpetual contracts, account management, asset operations, market data, and referral endpoints. Authentication uses HMA
@@ -133,6 +137,26 @@ common:
   title: ''
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/coinex/refs/heads/main/finops/finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/coinex/terms/coinex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coinex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coinex/eligibility/coinex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coinex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coinex/ai-preferences/coinex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coinex-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coinex/data-license/coinex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coinex-data-license.yml
 created: '2026-06-13'
 description: CoinEx is a global cryptocurrency exchange offering REST and WebSocket APIs for spot trading, futures, perpetual contracts, market data, order management, asset operations, and sub-account administration. API v2 launched January 2024 with unified authentication, restructured endpoints, and per-second rate limiting.
 finops:
@@ -152,7 +176,7 @@ network: true
 overview: 'CoinEx is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Cryptocurrency, Exchange, Spot Trading, Futures, and Perpetual Contracts.
 
 
-  CoinEx''s developer surface includes engineering blog, developer console, documentation, authentication, changelog, GitHub presence, and 14 more developer resources.'
+  CoinEx''s developer surface includes engineering blog, developer console, documentation, authentication, changelog, GitHub presence, and 18 more developer resources.'
 plans:
 - name: Plans
   plan_count: 2
@@ -164,9 +188,20 @@ rate_limits:
   slug: rate-limits
 score:
   band: emerging
-  composite: 22.3
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.79
+      facet: regulatory
+      mean: 20.6
+      score: 25.9
+      weight: 0.15
+    base: 23.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.19
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 42.0
     catalog_earned_first_party: 0.0
     catalog_gap: 73.0
@@ -174,21 +209,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 35.7
-    discoverability: 71.4
-    operational_transparency: 31.6
-  previous_composite: 22.3
+    discoverability: 78.6
+    operational_transparency: 28.6
+  previous_composite: 24.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 25.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -197,11 +233,11 @@ score:
 screenshot: https://apis.io/screenshots/coinex/coinex-2026-06-20T174731.png
 security:
 - kind: domain-security
-  name: Coinex Domain Security
+  name: CoinEx Domain Security
   slug: coinex-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Coinex Vulnerability Disclosure
+  name: CoinEx Vulnerability Disclosure
   slug: coinex-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: coinex

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Adobe Commerce (Magento 2) storefront GraphQL API instantiated on Watchmaker Genomics' own host. Fully introspectable without credentials — 636 types, 54 root query fields and 99 mutations coverin
@@ -84,11 +88,13 @@ apis:
   slug: watchmaker-genomics-customeraccountmanagementv1-api
 - baseURL: https://www.watchmakergenomics.com/graphql
   baseurl_source: declared
+  conformant_ops: 1
   description: Country information acquirer interface
   name: Watchmaker Genomics Directory Country Information Acquirer V1 API
   slug: watchmaker-genomics-directorycountryinformationacquirerv1-api
 - baseURL: https://www.watchmakergenomics.com/graphql
   baseurl_source: declared
+  conformant_ops: 1
   description: Currency information acquirer interface
   name: Watchmaker Genomics Directory Currency Information Acquirer V1 API
   slug: watchmaker-genomics-directorycurrencyinformationacquirerv1-api
@@ -159,6 +165,7 @@ apis:
   slug: watchmaker-genomics-magefanblogtagmanagementv1-api
 - baseURL: https://www.watchmakergenomics.com/graphql
   baseurl_source: declared
+  conformant_ops: 0
   description: The magefanBlogVersionV1 API from Watchmaker Genomics — 1 operation(s) for magefanblogversionv1.
   name: Watchmaker Genomics Magefan Blog Version V1 API
   slug: watchmaker-genomics-magefanblogversionv1-api
@@ -184,6 +191,7 @@ apis:
   slug: watchmaker-genomics-paymentservicespaypalpaymentsdkrequestv1-api
 - baseURL: https://www.watchmakergenomics.com/graphql
   baseurl_source: declared
+  conformant_ops: 1
   description: Interface AuthInterface
   name: Watchmaker Genomics Pay Pal Braintree Auth V1 API
   slug: watchmaker-genomics-paypalbraintreeauthv1-api
@@ -346,6 +354,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/watchmaker-genomics-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/watchmaker-genomics/terms/watchmaker-genomics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/watchmaker-genomics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/watchmaker-genomics/privacy/watchmaker-genomics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/watchmaker-genomics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/watchmaker-genomics/eligibility/watchmaker-genomics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/watchmaker-genomics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/watchmaker-genomics/data-license/watchmaker-genomics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/watchmaker-genomics-data-license.yml
 created: '2026-09-04'
 description: 'Watchmaker Genomics is a Boulder, Colorado life-science company that engineers and manufactures high-performance enzymes and next-generation-sequencing library preparation kits for clinical, translational and molecular-diagnostics workflows — DNA and RNA library prep, TAPS+ methylation sequencing, EquiPlex normalization, Equinox Prime amplification, high-fidelity polymerases, reverse transcriptases and MDx reagents. It is a reagents manufacturer rather than an API company: it runs no developer program and publishes no API documentation, but its Adobe Commerce (Magento 2) storefront at www.watchmakergenomics.com serves a live, publicly introspectable GraphQL endpoint, a Swagger 2.0 REST schema and 200 SOAP WSDL services over its own product catalog, and its GitHub organization publishes first-party bioinformatics tools including the TAPS+ Variant Caller (TVC).'
 image: https://www.watchmakergenomics.com/media/codazon/logo/22/default/Watchmaker_Logo_RGB_Wtext_500px.png
@@ -354,18 +382,18 @@ modified: '2026-10-06'
 name: Watchmaker Genomics
 nav: Providers
 network: true
-overview: 'Watchmaker Genomics publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Async Order Async Payment Information Guest Publisher V1 API, Catalog Product Render List V1 API, Checkout Guest Payment Information Management V1 API, and 38 more. Tagged areas include Genomics, Life Sciences, Next-Generation Sequencing, Molecular Diagnostics, and Biotechnology.
+overview: 'Watchmaker Genomics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Async Order Async Payment Information Guest Publisher V1 API, Catalog Product Render List V1 API, Checkout Guest Payment Information Management V1 API, and 38 more. Tagged areas include Genomics, Life Sciences, Next-Generation Sequencing, Molecular Diagnostics, and Biotechnology.
 
 
   The Watchmaker Genomics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Watchmaker Genomics'' developer surface includes engineering blog, documentation, support, pricing, CLI, and 17 more developer resources.'
+  Watchmaker Genomics'' developer surface includes engineering blog, documentation, support, pricing, CLI, and 21 more developer resources.'
 plans:
 - name: Watchmaker Genomics Plans Pricing
   plan_count: 0
   slug: watchmaker-genomics-plans-pricing
-random_paper: 17
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Watchmaker Genomics Rate Limits
@@ -385,9 +413,26 @@ rules:
   slug: watchmaker-genomics-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.91
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -395,13 +440,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 50.6
+    contract_quality: 54.5
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 36.7
+    operational_transparency: 4.8
+  previous_composite: 36.9
   provenance:
     conformance: derived
     contracts:
@@ -416,9 +461,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

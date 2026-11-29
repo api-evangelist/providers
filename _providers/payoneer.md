@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Enables payee registration, account approval, and fund transfers for mass payouts to recipients around the world.
@@ -132,6 +136,11 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/payoneer-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/payoneer/privacy/payoneer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/payoneer-privacy-policy.yml
 created: 2026-06-12
 description: Payoneer is a global payment platform that enables businesses to pay and get paid across borders in multiple currencies. It offers REST APIs for mass payouts, marketplace payment distribution, payment requests, and currency conversion. The Mass Payout API supports payee registration, account approval, and fund transfers at scale, while the Checkout API provides ecommerce platforms with tools to accept and manage global payments. Authentication is handled via OAuth2 bearer tokens using the client credentials flow, with credentials issued after an integration partnership is approved. Payoneer also provides a PSD2-compliant developer portal for European banking integrations, and maintains a Postman workspace with published API collections.
 finops:
@@ -149,7 +158,7 @@ jsonld:
   property_count: 1
   slug: payoneer-context
 layout: provider
-modified: 2026-06-12
+modified: '2026-06-12'
 name: Payoneer
 nav: Providers
 network: true
@@ -159,12 +168,12 @@ overview: 'Payoneer is listed with 4 APIs on the [APIs.io](https://apis.io/) net
   The Payoneer catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Payoneer''s developer surface includes pricing, documentation, engineering blog, and 15 more developer resources.'
+  Payoneer''s developer surface includes pricing, documentation, engineering blog, and 16 more developer resources.'
 plans:
 - name: Payoneer Plans Pricing
   plan_count: 2
   slug: payoneer-plans-pricing
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Payoneer Rate Limits
@@ -172,30 +181,42 @@ rate_limits:
 score:
   band: emerging
   composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 19.5
+      score: 8.0
+      weight: 0.15
+    base: 25.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.16
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.4
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 0.0
-    contract_quality: 10.7
-    developer_ergonomics: 31.0
+    contract_quality: 12.7
+    developer_ergonomics: 33.3
     discoverability: 78.6
-    operational_transparency: 23.7
-  previous_composite: 21.8
+    operational_transparency: 23.8
+  previous_composite: 24.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 2
@@ -308,6 +312,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/howler-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/howler/terms/howler-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/howler-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/howler/privacy/howler-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/howler-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/howler/eligibility/howler-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/howler-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/howler/ai-preferences/howler-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/howler-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/howler/data-license/howler-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/howler-data-license.yml
 created: '2026-07-17'
 description: Howler is a South African event technology platform that consolidates ticketing, RFID cashless payments, and vendor and access-control management into a single system for event organisers and attendees. Founded out of the Barclays Accelerator powered by Techstars (2017) and Techstars-backed, Howler has processed over R1.5 billion in transactions across thousands of events. Its public Howler API v3 consumer portal exposes 67 operations for authentication (OAuth2, JWT, email OTP, third-party OAuth), tickets (buy, assign, transfer), cashless RFID tags, top-ups, and cashout to bank accounts, and a Howler Webhooks v1 surface pushes ticket, event, and payment events to partner endpoints.
 image: https://d1as2iufift1z3.cloudfront.net/assets/opengraph_image-5c147fd54bd5d4a768273fb2aa31296c060de259bc86df716898404aa091830c.jpg
@@ -316,14 +345,14 @@ modified: '2026-07-19'
 name: Howler
 nav: Providers
 network: true
-overview: 'Howler publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artists API, Assign Ticket API, Bank Account API, and 14 more. Tagged areas include Company, Event, Ticketing, Payments, and Cashless.
+overview: 'Howler publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Artists API, Assign Ticket API, Bank Account API, and 14 more. Tagged areas include Company, Event, Ticketing, Payments, and Cashless.
 
 
   The Howler catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Howler''s developer surface includes documentation, API reference, developer portal, support, signup flow, authentication, and 20 more developer resources.'
-random_paper: 9
+  Howler''s developer surface includes documentation, API reference, developer portal, support, signup flow, authentication, and 25 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -344,22 +373,39 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 39.5
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.77
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 48.7
+    contract_quality: 50.6
     developer_ergonomics: 44.6
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -367,7 +413,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 38.4
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -383,9 +429,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

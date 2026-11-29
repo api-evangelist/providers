@@ -11,22 +11,24 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: CurrencyFair API for international money transfers
@@ -45,6 +48,7 @@ apis:
   slug: currencyfair-api
 - baseURL: https://api.currencyfair.com/
   baseurl_source: declared
+  conformant_ops: 11
   description: The CurrencyFair API from Currencyfair — 209 operation(s) for currencyfair.
   name: Currencyfair Currency Fair API
   slug: currencyfair-currencyfair-api
@@ -116,6 +120,31 @@ common:
   title: ''
   type: Documentation
   url: https://support.currencyfair.com/s/?language=en_US
+- group: commercial
+  href: https://artifacts.apis.io/currencyfair/terms/currencyfair-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/currencyfair-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/currencyfair/privacy/currencyfair-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/currencyfair-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/currencyfair/eligibility/currencyfair-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/currencyfair-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/currencyfair/ai-preferences/currencyfair-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/currencyfair-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/currencyfair/data-license/currencyfair-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/currencyfair-data-license.yml
 created: '2026-10-12'
 description: Currencyfair is a fintech platform that enables individuals and businesses to send money internationally with lower fees and competitive exchange rates. Founded in 2009, it offers multi‑currency accounts, rate alerts, and integrations such as Xero, facilitating cross‑border payments, tuition fees, property purchases, and payroll. The service operates in over 150 countries, supporting more than 20 currencies, and is authorised as a payment institution.
 layout: provider
@@ -129,8 +158,8 @@ overview: 'Currencyfair is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The Currencyfair catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Currencyfair''s developer surface includes engineering blog, support, documentation, and 12 more developer resources.'
-random_paper: 21
+  Currencyfair''s developer surface includes engineering blog, support, documentation, and 17 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -146,23 +175,40 @@ rules:
   slug: currencyfair-rules
 score:
   band: thin
-  composite: 27.7
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.63
+      facet: regulatory
+      mean: 19.5
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.62
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 22
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 45.2
-    developer_ergonomics: 14.8
+    contract_quality: 54.5
+    developer_ergonomics: 23.1
     discoverability: 62.5
-    operational_transparency: 5.3
-  previous_composite: 35.1
+    operational_transparency: 9.5
+  previous_composite: 38.6
   provenance:
     conformance: derived
     contracts:
@@ -177,10 +223,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

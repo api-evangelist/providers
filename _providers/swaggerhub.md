@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 22
+- acting_count: 37
   human_in_the_loop: 0
-  name: Swaggerhub Agentic Access
-  operation_count: 38
+  name: SwaggerHub Agentic Access
+  operation_count: 59
   slug: swaggerhub-agentic-access
-  summary_line: 38 operations · 22 acting
+  summary_line: 59 operations · 37 acting
 api_count: 2
 apis:
 - baseURL: https://api.swaggerhub.com
@@ -69,6 +73,7 @@ apis:
   slug: swaggerhub-projects-api
 - baseURL: https://api.swaggerhub.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Search across APIs, domains, and templates
   name: SwaggerHub Search API
   slug: swaggerhub-search-api
@@ -94,6 +99,7 @@ apis:
   slug: swaggerhub-apis-api
 - baseURL: https://api.swaggerhub.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Templates API from SwaggerHub — 14 operation(s) for templates.
   name: SwaggerHub Templates API
   slug: swaggerhub-templates-api
@@ -267,19 +273,29 @@ common:
   title: ''
   type: License
   url: https://swagger.io/license/
+- group: commercial
+  href: https://artifacts.apis.io/swaggerhub/terms/swaggerhub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/swaggerhub-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/swaggerhub/data-license/swaggerhub-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/swaggerhub-data-license.yml
 created: '2026-03-03'
 description: SwaggerHub is SmartBear's enterprise collaborative API design and documentation platform built around the OpenAPI specification. It provides tools for designing, building, documenting, and consuming RESTful APIs with support for OpenAPI 2.0, OpenAPI 3.0, OpenAPI 3.1, and AsyncAPI specifications. The platform offers automated validation, team collaboration, lifecycle management, integrations with CI/CD pipelines, and an organizational API registry.
 examples:
 - key_count: 3
-  name: Swaggerhub Create Api Example
+  name: SwaggerHub Create Api Example
   slug: swaggerhub-create-api-example
 - key_count: 3
-  name: Swaggerhub Search Apis Example
+  name: SwaggerHub Search Apis Example
   slug: swaggerhub-search-apis-example
 finops:
 - has_sources: true
   method: derived
-  name: Swaggerhub Finops
+  name: SwaggerHub Finops
   primary_unit: ''
   service_category: ''
   slug: swaggerhub-finops
@@ -290,7 +306,7 @@ json_schemas:
   property_count: 8
   slug: swaggerhub-api-entry
 json_structures:
-- name: Swaggerhub Api Entry Structure
+- name: SwaggerHub Api Entry Structure
   property_count: 0
   slug: swaggerhub-api-entry-structure
 jsonld:
@@ -303,21 +319,21 @@ modified: '2026-05-19'
 name: SwaggerHub
 nav: Providers
 network: true
-overview: 'SwaggerHub publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Domains API, Integrations API, Organizations API, and 7 more. Tagged areas include API Design, API Management, API Registry, Developer Tools, and Documentation.
+overview: 'SwaggerHub publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Domains API, Integrations API, Organizations API, and 7 more. Tagged areas include API Design, API Management, API Registry, Developer Tools, and Documentation.
 
 
   The SwaggerHub catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SwaggerHub''s developer surface includes authentication, developer portal, signup flow, documentation, getting-started guide, pricing, engineering blog, and 18 more developer resources.'
+  SwaggerHub''s developer surface includes authentication, developer portal, signup flow, documentation, getting-started guide, pricing, engineering blog, and 20 more developer resources.'
 plans:
-- name: Swaggerhub Plans Pricing
+- name: SwaggerHub Plans Pricing
   plan_count: 0
   slug: swaggerhub-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 5
-  name: Swaggerhub Rate Limits
+  name: SwaggerHub Rate Limits
   slug: swaggerhub-rate-limits
 rules:
 - authorship: generated
@@ -345,9 +361,26 @@ rules:
   slug: swaggerhub-rules
 score:
   band: developing
-  composite: 46.8
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 46.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.38
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
@@ -355,13 +388,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 53.9
+    contract_quality: 58.7
     developer_ergonomics: 69.0
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 46.8
+    operational_transparency: 26.2
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
     contracts:
@@ -374,9 +407,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -384,11 +417,11 @@ score:
 screenshot: https://apis.io/screenshots/swaggerhub/swaggerhub-2026-06-20T194753.png
 security:
 - kind: authentication
-  name: Swaggerhub Authentication
+  name: SwaggerHub Authentication
   slug: swaggerhub-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Swaggerhub Domain Security
+  name: SwaggerHub Domain Security
   slug: swaggerhub-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: swaggerhub

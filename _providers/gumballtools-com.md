@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Gumballtools Com Agentic Access
+  name: gumballtools-com Agentic Access
   operation_count: 4
   slug: gumballtools-com-agentic-access
   summary_line: 4 operations
@@ -173,13 +177,13 @@ overview: 'gumballtools-com is listed with 4 APIs on the [APIs.io](https://apis.
 
   gumballtools-com''s developer surface includes changelog, documentation, API reference, getting-started guide, and 15 more developer resources.'
 plans:
-- name: Gumballtools Com Plans Pricing
+- name: gumballtools-com Plans Pricing
   plan_count: 1
   slug: gumballtools-com-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: Gumballtools Com Rate Limits
+  name: gumballtools-com Rate Limits
   slug: gumballtools-com-rate-limits
 rules:
 - authorship: generated
@@ -195,13 +199,24 @@ rules:
     warn: 1
   slug: gumballtools-com-rules
 scopes:
-- name: Gumballtools Com Scopes
+- name: gumballtools-com Scopes
   scope_count: 0
   slug: gumballtools-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.3
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 33.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.07
   coverage:
     artifact_dirs: 25
     catalog_earned: 55.5
@@ -209,21 +224,21 @@ score:
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 24.0
-    developer_ergonomics: 25.5
+    contract_quality: 28.6
+    developer_ergonomics: 44.5
     discoverability: 71.7
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.9
+  previous_composite: 33.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -234,9 +249,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -245,11 +260,11 @@ score:
 screenshot: https://apis.io/screenshots/gumballtools-com/gumballtools-com-2026-11-03T133118.png
 security:
 - kind: authentication
-  name: Gumballtools Com Authentication
+  name: gumballtools-com Authentication
   slug: gumballtools-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Gumballtools Com Domain Security
+  name: gumballtools-com Domain Security
   slug: gumballtools-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

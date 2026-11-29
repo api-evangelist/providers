@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -85,6 +89,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/outpost-bio-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/outpost-bio/privacy/outpost-bio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/outpost-bio-privacy-policy.yml
 created: '2026-07-17'
 description: Outpost Bio builds frontier AI foundation models for the human microbiome. Its "lab-in-the-loop" platform pairs high-throughput wet-lab experiments with machine learning in a continuous cycle to predict how drugs and ingredients interact with microbial ecosystems, helping de-risk drug and ingredient R&D decisions around metabolism, toxicity, and efficacy. The company's public developer surface is the open-source Waypoint Python library and CLI (published to PyPI as waypoint-bio) plus gated Waypoint model checkpoints, the Atlas pretraining dataset, and the Compass benchmark suite on the Hugging Face Hub. Outpost Bio is a Seedcamp portfolio company and does not currently publish a hosted web API.
 image: https://framerusercontent.com/images/jXCgBJzYHj5J1kS9GRrNe7pA.png
@@ -96,13 +105,24 @@ network: true
 overview: 'Outpost Bio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Foundation Models, and Microbiome.
 
 
-  Outpost Bio''s developer surface includes engineering blog, support, CLI, and 7 more developer resources.'
-random_paper: 5
+  Outpost Bio''s developer surface includes engineering blog, support, CLI, and 8 more developer resources.'
+random_paper: 13
 score:
   band: emerging
   composite: 11.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 12.1
+      score: 2.9
+      weight: 0.15
+    base: 13.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.62
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -110,21 +130,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   previous_composite: 11.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

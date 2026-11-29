@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -77,6 +81,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.travl.app/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/ai-unlimited-group/terms/ai-unlimited-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ai-unlimited-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ai-unlimited-group/eligibility/ai-unlimited-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ai-unlimited-group-eligibility.yml
 coverage:
   checked: '2026-09-13'
   detail: 'AI Unlimited Group ships only end-user consumer apps (Lever, Nest Egg, Travl, Resolve Debt) and has no developer program at all; its corporate domain www.aiug.ai now answers every path — including a control path that cannot exist — with an identical 114-byte GoDaddy parking-lander redirect, and api.lever.app, the only API host its DNS names, returns HTTP 503 "This service has been suspended" with the header x-render-routing: suspend.'
@@ -101,21 +115,32 @@ network: true
 overview: 'AI Unlimited Group is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Fintech, Consumer Finance, and Debt Management.
 
 
-  AI Unlimited Group''s developer surface includes support and 7 more developer resources.'
+  AI Unlimited Group''s developer surface includes support and 9 more developer resources.'
 plans:
-- name: Ai Unlimited Group Plans Pricing
+- name: AI Unlimited Group Plans Pricing
   plan_count: 0
   slug: ai-unlimited-group-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Ai Unlimited Group Rate Limits
+  name: AI Unlimited Group Rate Limits
   slug: ai-unlimited-group-rate-limits
 score:
   band: minimal
-  composite: 10.0
+  composite: 9.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 10.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.65
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
@@ -123,21 +148,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 51.8
     operational_transparency: 0.0
-  previous_composite: 10.0
+  previous_composite: 9.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -146,7 +172,7 @@ score:
 screenshot: https://apis.io/screenshots/ai-unlimited-group/ai-unlimited-group-2026-10-11T093226.png
 security:
 - kind: domain-security
-  name: Ai Unlimited Group Domain Security
+  name: AI Unlimited Group Domain Security
   slug: ai-unlimited-group-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: ai-unlimited-group

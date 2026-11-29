@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-06'
+  score: 45.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 144
+- acting_count: 143
   human_in_the_loop: 4
   name: Mastercard Agentic Access
   operation_count: 237
   slug: mastercard-agentic-access
-  summary_line: 237 operations · 144 acting · 4 human-in-the-loop
+  summary_line: 237 operations · 143 acting · 4 human-in-the-loop
 api_count: 37
 apis:
 - description: 'The Universal Specification Submission API is currently being used by Mastercard Issuers to submit PAN related events for the Account Level Management suite of services: Enhanced Value, Product Gradua'
@@ -301,451 +305,1246 @@ apis:
   baseurl_source: declared
   description: The Access API from Mastercard — 4 operation(s) for access.
   name: Mastercard Access API
+  phrasing_intents:
+  - id: getAccessToken
+    intent: Request an SDK token for identity enrollment
+    question: How do I get an SDK token to enroll a user's identity?
+  phrasing_ops: 1
   slug: mastercard-access-api
 - baseURL: https://api.mastercard.com/loyalty/mrs
   baseurl_source: declared
   description: Operations related to Account Groups.
   name: Mastercard Account Groups API
+  phrasing_intents:
+  - id: UpdateAccountGroup
+    intent: Move accounts between account groups
+    question: How do I move an account into another household?
+  phrasing_ops: 1
   slug: mastercard-account-groups-api
 - baseURL: https://idv.mastercard.com/identity/accounts
   baseurl_source: declared
   description: The Account Opening API from Mastercard — 1 operation(s) for account opening.
   name: Mastercard Account  Opening API
+  phrasing_intents:
+  - id: retrieveAccountOpeningInsights
+    intent: Score device, IP and user for account opening
+    question: Can I get device and IP scores to decide whether to open an account?
+  phrasing_ops: 1
   slug: mastercard-account-opening-api
 - baseURL: https://api.mastercard.com/abu/accounts/
   baseurl_source: declared
   description: The Account Subscriptions API from Mastercard — 1 operation(s) for account subscriptions.
   name: Mastercard Account  Subscriptions API
+  phrasing_intents:
+  - id: accountSubscriptionDeletion
+    intent: Unsubscribe from an account's updates
+    question: How do I stop getting automatic updates for a card account?
+  phrasing_ops: 1
   slug: mastercard-account-subscriptions-api
 - baseURL: https://api.mastercard.com/loyalty/mrs
   baseurl_source: declared
   description: The Accounts API from Mastercard — 9 operation(s) for accounts.
   name: Mastercard Accounts API
+  phrasing_intents:
+  - id: updateAccount
+    intent: Update an enrolled account
+    question: How do I change the status of a card account that is already enrolled?
+  - id: enrollAccount
+    intent: Enroll a new card account for a user
+    question: How do I enroll a new card account for a cardholder?
+  - id: getAccount
+    intent: Get an enrolled card account's details
+    question: What is the enrollment date and standing of a card account?
+  phrasing_ops: 3
   slug: mastercard-accounts-api
 - baseURL: https://api.ethocaweb.com/ethoca/merchant-self-services
   baseurl_source: declared
   description: The Acquirer API from Mastercard — 1 operation(s) for acquirer.
   name: Mastercard Acquirer API
+  phrasing_intents:
+  - id: deleteAcceptedAcquirerMerchantId
+    intent: Delete an acquirer merchant ID pair
+    question: How do I remove an acquirer reference ID and card acceptor ID pair from a location?
+  phrasing_ops: 1
   slug: mastercard-acquirer-api
 - baseURL: https://api.ethocaweb.com/ethoca/merchant-self-services
   baseurl_source: declared
   description: The Acquirer Merchant I Ds API from Mastercard — 1 operation(s) for acquirer merchant i ds.
   name: Mastercard Acquirer  Merchant  IDs API
+  phrasing_intents:
+  - id: addAcquirerMerchantIds
+    intent: Add acquirer merchant ID pairs to a location
+    question: How do I add acquirer reference and card acceptor ID pairs to a sub-merchant location?
+  - id: getAcceptedAcquirerMerchantIds
+    intent: List a location's acquirer merchant IDs
+    question: Which acquirer reference and card acceptor ID pairs are accepted for a sub-merchant location?
+  phrasing_ops: 2
   slug: mastercard-acquirer-merchant-i-ds-api
 - baseURL: https://api.mastercard.com/idservice
   baseurl_source: declared
   description: The Activity API from Mastercard — 2 operation(s) for activity.
   name: Mastercard Activity API
+  phrasing_intents:
+  - id: searchRpActivity
+    intent: View identity claim sharing activity
+    question: Which identity claims has a user shared with relying parties over a period?
+  phrasing_ops: 1
   slug: mastercard-activity-api
 - baseURL: https://api.mastercard.com/cts
   baseurl_source: declared
   description: The Aggregate API from Mastercard — 1 operation(s) for aggregate.
   name: Mastercard Aggregate API
+  phrasing_intents:
+  - id: getAggregateCarbonScore
+    intent: Get a user's monthly carbon footprint
+    question: What is a cardholder's carbon footprint for last month?
+  phrasing_ops: 1
   slug: mastercard-aggregate-api
 - baseURL: https://services.mastercard.com/zapp/pbarfp/csp
   baseurl_source: declared
   description: The Agreement API from Mastercard — 4 operation(s) for agreement.
   name: Mastercard Agreement API
+  phrasing_intents:
+  - id: updateAgreement
+    intent: Delete an agreement
+    question: How do I delete an agreement?
+  - id: retrieveAgreementStatus
+    intent: Check an agreement's status
+    question: Is an agreement deleted yet?
+  - id: retrieveAgreement
+    intent: Retrieve debt agreement details
+    question: How do I fetch the details of a debt agreement for a debtor?
+  - id: retrieveAgreementList
+    intent: List active agreements
+    question: Which agreements are still active?
+  phrasing_ops: 4
   slug: mastercard-agreement-api
 - baseURL: https://services.mastercard.com/zapp/pbarfp/csp
   baseurl_source: declared
   description: API endpoints used by CSP to create agreements and manage lifecycle of agreements.
   name: Mastercard Agreements API
+  phrasing_intents:
+  - id: createAgreement
+    intent: Request an account-to-account agreement
+    question: How does a creditor ask a debtor to set up an account-to-account agreement?
+  phrasing_ops: 1
   slug: mastercard-agreements-api
 - baseURL: https://api.ethocaweb.com/ethoca/alerts/merchants
   baseurl_source: declared
   description: The Alert Outcomes API from Mastercard — 1 operation(s) for alert outcomes.
   name: Mastercard Alert  Outcomes API
+  phrasing_intents:
+  - id: submitOutcome
+    intent: Submit an outcome to an Ethoca alert
+    question: How do I tell the issuer what I did about a chargeback alert?
+  phrasing_ops: 1
   slug: mastercard-alert-outcomes-api
 - baseURL: https://api.ethocaweb.com/ethoca/merchant-self-services
   baseurl_source: declared
   description: The Alerts Merchants API from Mastercard — 1 operation(s) for alerts merchants.
   name: Mastercard Alerts  Merchants API
+  phrasing_intents:
+  - id: createAlertsAcquirerReferenceIdConfig
+    intent: Create an acquirer reference ID config
+    question: How do I add a new BIN to a partner's alert matching?
+  - id: updateAlertsAcquirerReferenceIdConfig
+    intent: Update an acquirer reference ID config
+    question: How do I change the BIN matching rule for a partner's acquirer reference ID config?
+  - id: getAlertsAcquirerReferenceIdConfigs
+    intent: List acquirer reference ID configs
+    question: Which BINs does a partner service for alert matching?
+  - id: deleteAlertsAcquirerReferenceIdConfig
+    intent: Delete an acquirer reference ID config
+    question: How do I remove a BIN from a partner's alert matching?
+  phrasing_ops: 4
   slug: mastercard-alerts-merchants-api
 - baseURL: https://api.mastercard.com/installments
   baseurl_source: declared
   description: The API provides ability for the lender to approve a BNPL loan during purchase.
   name: Mastercard Approvals API
+  phrasing_intents:
+  - id: planApproval
+    intent: Approve or decline an installment plan
+    question: How do I approve an installment plan for a consumer?
+  - id: getPlanApprovalStatus
+    intent: Check an installment plan's approval status
+    question: Has the installment plan been approved yet?
+  phrasing_ops: 2
   slug: mastercard-approvals-api
 - baseURL: https://api.mastercard.com/idservice
   baseurl_source: declared
   description: The Audit API from Mastercard — 1 operation(s) for audit.
   name: Mastercard Audit API
+  phrasing_intents:
+  - id: createAuditEvents
+    intent: Record auditable events for identity steps
+    question: How do I log auditable events from the MIDS Audit SDK?
+  phrasing_ops: 1
   slug: mastercard-audit-api
 - baseURL: https://api.mastercard.com/idservice
   baseurl_source: declared
   description: The Authentication API from Mastercard — 1 operation(s) for authentication.
   name: Mastercard Authentication API
+  phrasing_intents:
+  - id: authenticationdecisions
+    intent: Get the outcome of an authentication scan
+    question: Did the user pass the ID authentication scan?
+  phrasing_ops: 1
   slug: mastercard-authentication-api
 - baseURL: https://api.mastercard.com/src/onboarding
   baseurl_source: declared
   description: The Batch API from Mastercard — 3 operation(s) for batch.
   name: Mastercard Batch API
+  phrasing_intents:
+  - id: bulkAddUpdateDpa
+    intent: Add, update or delete DPAs in a batch
+    question: How do I onboard many digital payment applications at once?
+  - id: getDpaBatchStatus
+    intent: Check a DPA batch job's status
+    question: Has my DPA registration batch finished?
+  - id: uploadMerchants
+    intent: Bulk register DPAs for an organization
+    question: How do I register many digital payment applications for my organization?
+  phrasing_ops: 3
   slug: mastercard-batch-api
 - baseURL: https://api.mastercard.com/carbon
   baseurl_source: declared
   description: The Benchmarks API from Mastercard — 1 operation(s) for benchmarks.
   name: Mastercard Benchmarks API
+  phrasing_intents:
+  - id: getBenchmarksForCountry
+    intent: Get a country's carbon benchmarks
+    question: What is the carbon benchmark for a country in 2020?
+  phrasing_ops: 1
   slug: mastercard-benchmarks-api
 - baseURL: https://api.mastercard.com/loyalty/benefits
   baseurl_source: declared
   description: Endpoints to freeze/unfreeze a card and replace a card for a cardholder.
   name: Mastercard Benefit-Allocations-Card-Management API
+  phrasing_intents:
+  - id: cardReplacement
+    intent: Replace a cardholder's card number
+    question: How do I replace a cardholder's card number and keep their benefits?
+  - id: freezeUnfreeze
+    intent: Freeze or unfreeze a card for benefits
+    question: How do I freeze a cardholder's card for benefits?
+  phrasing_ops: 2
   slug: mastercard-benefit-allocations-card-management-api
 - baseURL: https://api.mastercard.com/loyalty/benefits
   baseurl_source: declared
   description: Endpoints to assign, cancel or replace a segment to a card.
   name: Mastercard Benefit-Allocations-Segment-Management API
+  phrasing_intents:
+  - id: assignSegment
+    intent: Assign a segment to a card
+    question: How do I assign a benefits segment to a cardholder's card?
+  - id: replaceSegment
+    intent: Replace a card's segment and benefits
+    question: How do I swap a cardholder's benefits by changing the segment?
+  - id: cancelSegment
+    intent: Cancel a segment from a card
+    question: How do I remove a benefits segment from a card?
+  phrasing_ops: 3
   slug: mastercard-benefit-allocations-segment-management-api
 - baseURL: https://api.mastercard.com/loyalty/eligibility
   baseurl_source: declared
   description: Handles Benefits
   name: Mastercard Benefits API
+  phrasing_intents:
+  - id: searchBenefits
+    intent: Check a cardholder's benefit eligibility
+    question: Is this cardholder eligible for a particular benefit on a given date?
+  phrasing_ops: 1
   slug: mastercard-benefits-api
 - baseURL: https://api.mastercard.com/bin-resources
   baseurl_source: declared
   description: The Bin API from Mastercard — 2 operation(s) for bin.
   name: Mastercard Bin API
+  phrasing_intents:
+  - id: get-bin-resources
+    intent: List BIN account ranges
+    question: Which BIN ranges are available for a card issuer?
+  - id: search-by-account-range-resources
+    intent: Find a BIN account range
+    question: How do I find the BIN range for a card number?
+  phrasing_ops: 2
   slug: mastercard-bin-api
 - baseURL: https://api.mastercard.com/community-pass/payments
   baseurl_source: declared
   description: This API is to be used by the payment provider to notify payment status to relevant Mastercard Applications in case the payment was initiated by the Mastercard Application.
   name: Mastercard Callbacks API
+  phrasing_intents:
+  - id: Callback
+    intent: Notify a payment status callback
+    question: How does a payment provider tell Mastercard whether a payment succeeded?
+  phrasing_ops: 1
   slug: mastercard-callbacks-api
 - baseURL: https://api.ethocaweb.com/ethoca/merchant-self-services
   baseurl_source: declared
   description: The Card API from Mastercard — 14 operation(s) for card.
   name: Mastercard Card API
+  phrasing_intents:
+  - id: createAlertsCardAcceptorIdConfig
+    intent: Create a sub-merchant card acceptor ID config
+    question: How do I assign a card acceptor ID to a sub-merchant?
+  - id: getAlertsCardAcceptorIdConfigs
+    intent: List a sub-merchant's card acceptor ID configs
+    question: Which card acceptor IDs are configured for a sub-merchant?
+  - id: deleteAlertsCardAcceptorIdConfig
+    intent: Delete a sub-merchant card acceptor ID config
+    question: Can I remove a card acceptor ID config from a sub-merchant?
+  - id: createAlertsCardAcceptorNameConfig
+    intent: Create a sub-merchant card acceptor name config
+    question: How do I add a card acceptor name to a sub-merchant?
+  - id: getAlertsCardAcceptorNameConfigs
+    intent: List a sub-merchant's card acceptor name configs
+    question: Which card acceptor names are configured for a sub-merchant?
+  - id: deleteAlertsCardAcceptorNameConfig
+    intent: Clear a sub-merchant's card acceptor name config
+    question: Can I delete a card acceptor name configuration for a sub-merchant?
+  - id: addCardAcceptorNames
+    intent: Add card acceptor names to a sub-merchant location
+    question: How do I add several card acceptor names to a location?
+  - id: getCardAcceptorNames
+    intent: List card acceptor names for a sub-merchant location
+    question: What card acceptor names are set up for a location of a sub-merchant?
+  phrasing_ops: 12
   slug: mastercard-card-api
 - baseURL: https://mea.api.mastercard.com/mi-issuing/card-issuance/
   baseurl_source: declared
   description: The Cards API from Mastercard — 7 operation(s) for cards.
   name: Mastercard Cards API
+  phrasing_intents:
+  - id: createPrepaidCard
+    intent: Issue a prepaid card
+    question: How do I issue a prepaid card to a new or existing client?
+  - id: createDebitCard
+    intent: Issue a debit card
+    question: How do I issue a debit card through the CBS system?
+  phrasing_ops: 2
   slug: mastercard-cards-api
 - baseURL: https://api.mastercard.com/loyalty/rewards
   baseurl_source: declared
   description: The Catalogs API from Mastercard — 2 operation(s) for catalogs.
   name: Mastercard Catalogs API
+  phrasing_intents:
+  - id: getCatalogs
+    intent: List a rewards program's catalogs
+    question: Which catalogs are available for a rewards program?
+  - id: getItems
+    intent: List reward items in a catalog
+    question: What reward items are in a catalog?
+  phrasing_ops: 2
   slug: mastercard-catalogs-api
 - baseURL: https://api.mastercard.com/locations/merchants
   baseurl_source: declared
   description: The Categories API from Mastercard — 2 operation(s) for categories.
   name: Mastercard Categories API
+  phrasing_intents:
+  - id: getMerchantCategories
+    intent: List merchant categories
+    question: What merchant categories can I search locations by?
+  phrasing_ops: 1
   slug: mastercard-categories-api
 - baseURL: https://api.ethocaweb.com/ethoca/merchant-self-services
   baseurl_source: declared
   description: The Changes API from Mastercard — 1 operation(s) for changes.
   name: Mastercard Changes API
+  phrasing_intents:
+  - id: updateAlertsSubMerchantStatus
+    intent: Change a sub-merchant's status
+    question: How do I deactivate a sub-merchant?
+  phrasing_ops: 1
   slug: mastercard-changes-api
 - baseURL: https://api.mastercard.com.au/idservice-idp
   baseurl_source: declared
   description: The Claim API from Mastercard — 2 operation(s) for claim.
   name: Mastercard Claim API
+  phrasing_intents:
+  - id: processClaimShareInsights
+    intent: Send user interaction data for a claim share
+    question: How do I send user activity data back to the merchant for a claim share?
+  - id: retrieveClaimStatus
+    intent: Check the status of an insurance claim
+    question: Has my insurance claim been approved yet?
+  phrasing_ops: 2
   slug: mastercard-claim-api
 - baseURL: https://api.mastercard.com/idservice
   baseurl_source: declared
   description: The Claims API from Mastercard — 1 operation(s) for claims.
   name: Mastercard Claims API
+  phrasing_intents:
+  - id: getClaimsIdentities
+    intent: Share identity claims with a trust provider
+    question: How do I share a user's identity claims with a trust provider?
+  phrasing_ops: 1
   slug: mastercard-claims-api
 - baseURL: https://api.mastercard.com/loyalty/mrs
   baseurl_source: declared
   description: Operations related to CLS activations.
   name: Mastercard CLS Activations API
+  phrasing_intents:
+  - id: createActivation
+    intent: Activate a card offer for a user
+    question: How do I link a customer's card to a CLS offer?
+  - id: getActivations
+    intent: List an account's offer activations
+    question: Which CLS offers are activated on an account?
+  - id: updateActivation
+    intent: Update an existing offer activation
+    question: How do I change the status of an existing offer activation?
+  phrasing_ops: 3
   slug: mastercard-cls-activations-api
 - baseURL: https://services.mastercard.com/zapp/pbarfp/dsp
   baseurl_source: declared
   description: The Confirmations API from Mastercard — 3 operation(s) for confirmations.
   name: Mastercard Confirmations API
+  phrasing_intents:
+  - id: confirmPaymentAdvice
+    intent: Confirm a debtor's acceptance of a payment request
+    question: Has the debtor accepted the payment request I sent them?
+  phrasing_ops: 1
   slug: mastercard-confirmations-api
 - baseURL: https://api.mastercard.com/fld/confirmed-frauds
   baseurl_source: declared
   description: The Confirmed Fraud Management API from Mastercard — 2 operation(s) for confirmed fraud management.
   name: Mastercard Confirmed  Fraud  Management API
+  phrasing_intents:
+  - id: updateMastercardFraud
+    intent: Update a fraud record submitted to FLD
+    question: Can I change a fraud record that was submitted through GFT or a file upload?
+  - id: updateIssuerFraud
+    intent: Update a fraud record with full issuer details
+    question: Can I update a fraud record with the cardholder's name, merchant and transaction details?
+  phrasing_ops: 2
   slug: mastercard-confirmed-fraud-management-api
 - baseURL: https://api.mastercard.com/fld/confirmed-frauds
   baseurl_source: declared
   description: The Confirmed Fraud Submission API from Mastercard — 2 operation(s) for confirmed fraud submission.
   name: Mastercard Confirmed  Fraud  Submission API
+  phrasing_intents:
+  - id: submitMastercardFraud
+    intent: Submit a Mastercard-built fraud record
+    question: How do I report a card transaction as fraud using only the minimal fraud fields?
+  - id: submitIssuerFraud
+    intent: Submit a full fraud record for an issuer
+    question: Can I submit a fraud record with the full issuer transaction details?
+  phrasing_ops: 2
   slug: mastercard-confirmed-fraud-submission-api
 - baseURL: https://api.identity.mastercard.co.in/aes
   baseurl_source: declared
   description: The Consent API from Mastercard — 2 operation(s) for consent.
   name: Mastercard Consent API
+  phrasing_intents:
+  - id: getConsentLanguages
+    intent: Get consent text for enrolled services
+    question: What consent language text do I need for the enrolled services?
+  phrasing_ops: 1
   slug: mastercard-consent-api
 - baseURL: https://api.mastercard.com/installments
   baseurl_source: declared
   description: The Consumers API from Mastercard — 2 operation(s) for consumers.
   name: Mastercard Consumers API
+  phrasing_intents:
+  - id: registerPans
+    intent: Add or create a list of card PANs
+    question: How do I add card numbers to a PAN list for installment plans?
+  - id: deregisterPans
+    intent: Remove card PANs from a list
+    question: How do I remove cards from a PAN list?
+  phrasing_ops: 2
   slug: mastercard-consumers-api
 - baseURL: https://api.mastercard.com/settlement/currencyrate
   baseurl_source: declared
   description: The Conversions API from Mastercard — 2 operation(s) for conversions.
   name: Mastercard Conversions API
+  phrasing_intents:
+  - id: getConversionDetailUsingGET
+    intent: Get a cardholder's currency conversion rate
+    question: How much will a cardholder be charged in their billing currency for a cross-border transaction?
+  - id: isRateIssuedUsingGET
+    intent: Check whether today's conversion rates are issued
+    question: Are today's currency conversion rates published yet?
+  phrasing_ops: 2
   slug: mastercard-conversions-api
 - baseURL: https://api.mastercard.com/locations/merchants
   baseurl_source: declared
   description: Retrieve a list of countries and country subdivisions
   name: Mastercard Countries API
+  phrasing_intents:
+  - id: getCountries
+    intent: List countries
+    question: Which countries are supported for merchant location lookups?
+  - id: getCountrySubdivisions
+    intent: List a country's subdivisions
+    question: What states or provinces exist within a given country?
+  phrasing_ops: 2
   slug: mastercard-countries-api
 - baseURL: https://api.mastercard.com/carbon
   baseurl_source: declared
   description: The Currencies API from Mastercard — 4 operation(s) for currencies.
   name: Mastercard Currencies API
+  phrasing_intents:
+  - id: GetSupportedCurrencies
+    intent: List currencies supported for transactions
+    question: Which currencies can I send a transaction in?
+  - id: getEnhancedMCCurrencyDataUsingGET
+    intent: List currencies for which Mastercard publishes rates
+    question: Which currencies does Mastercard publish conversion rates for?
+  - id: getEcbCurrenciesListUsingGET
+    intent: List currencies with an ECB euro reference rate
+    question: Which currencies have an euro foreign exchange reference rate from the ECB?
+  - id: getCurrencyRateDataUsingGET
+    intent: List settlement currencies with published rates
+    question: What settlement currencies does Mastercard offer standard conversion rates for?
+  phrasing_ops: 4
   slug: mastercard-currencies-api
 - baseURL: https://api.mastercard.com/cts
   baseurl_source: declared
   description: The Dashboards API from Mastercard — 1 operation(s) for dashboards.
   name: Mastercard Dashboards API
+  phrasing_intents:
+  - id: getAuthToken
+    intent: Get a short-lived dashboard URL for a user
+    question: How do I get a temporary link so a cardholder can view their carbon dashboard?
+  phrasing_ops: 1
   slug: mastercard-dashboards-api
 - baseURL: https://api.mastercard.com/idservice
   baseurl_source: declared
   description: The Data API from Mastercard — 8 operation(s) for data.
   name: Mastercard Data API
+  phrasing_intents:
+  - id: updatePdsData
+    intent: Share a user's identity attributes
+    question: How do I share a user's phone number with the ID Network?
+  - id: retrieveDataExtractionAccessToken
+    intent: Get a token for document extraction
+    question: How do I get a provider token for the ID-V SDK?
+  - id: facematchVerification
+    intent: Verify a selfie against an ID provider
+    question: How do I verify a user's selfie against their ID document?
+  - id: extractScannedDocumentData
+    intent: Check a scanned document's verification status
+    question: Has the scanned ID document been verified yet?
+  - id: createUserToken
+    intent: Create a user data token for a claim
+    question: How do I get a user data token for submitting an ID claim?
+  phrasing_ops: 5
   slug: mastercard-data-api
 - baseURL: https://services.mastercard.com/zapp/pbarfp/csp
   baseurl_source: declared
   description: The Debtor API from Mastercard — 1 operation(s) for debtor.
   name: Mastercard Debtor API
+  phrasing_intents:
+  - id: listDebtorServiceProviders
+    intent: List debtor service providers
+    question: Which digital wallets and payment services can I send payments to?
+  phrasing_ops: 1
   slug: mastercard-debtor-api
 - baseURL: https://api.mastercard.com/cts
   baseurl_source: declared
   description: The Deletions API from Mastercard — 3 operation(s) for deletions.
   name: Mastercard Deletions API
+  phrasing_intents:
+  - id: deleteUsers
+    intent: Delete cardholder users and their cards
+    question: How do I permanently remove a cardholder from the system?
+  phrasing_ops: 1
   slug: mastercard-deletions-api
 - baseURL: https://api.mastercard.com/idservice
   baseurl_source: declared
   description: The Documents API from Mastercard — 4 operation(s) for documents.
   name: Mastercard Documents API
+  phrasing_intents:
+  - id: retrieveDocumentData
+    intent: Check a document verification status
+    question: Has my user's ID verification finished processing yet?
+  - id: retrieveMultiDocumentData
+    intent: Check a multi-document verification
+    question: Is the verification still pending for the additional document?
+  - id: confirmDocumentData
+    intent: Confirm extracted document details
+    question: After the user checks the extracted data, how do I confirm it?
+  - id: updateIdentityAttribute
+    intent: Resolve a conflict between identity attributes
+    question: How do I send back the user's confirmed values to resolve an identity attribute conflict?
+  - id: updateIdConfirmation
+    intent: Confirm the identity was stored to the PDS
+    question: After the user confirms the PDS update, how do I delete the verification data?
+  phrasing_ops: 5
   slug: mastercard-documents-api
 - baseURL: https://api.mastercard.com/donations
   baseurl_source: declared
   description: The Donations API from Mastercard — 6 operation(s) for donations.
   name: Mastercard Donations API
+  phrasing_intents:
+  - id: fetchDonationNonMA
+    intent: List non-Mastercard cards registered for donations
+    question: Which cards not issued by Mastercard have been registered for donation?
+  - id: fetchDonationTransactionStatusGET
+    intent: Check a donation transaction's status
+    question: Has a particular donation transaction gone through?
+  - id: getProgramTransactionHistoryUsingPOST
+    intent: Get a program's donation transaction history
+    question: What donations have been made to my program this month?
+  - id: uploadDonationNonMA
+    intent: Upload non-Mastercard brand card transactions
+    question: How do I send non-Mastercard purchase transactions to the donation platform?
+  - id: recordApi
+    intent: Record an external donation
+    question: How do I store a donation made outside the platform?
+  phrasing_ops: 5
   slug: mastercard-donations-api
 - baseURL: https://api.mastercard.com/donations
   baseurl_source: declared
   description: The Donor API from Mastercard — 7 operation(s) for donor.
   name: Mastercard Donor API
+  phrasing_intents:
+  - id: fetchUserUsingGET
+    intent: Get a donor's profile
+    question: How do I look up a donor's profile on the donation platform?
+  - id: updateUserUsingPUT
+    intent: Update a donor's profile
+    question: How do I change a donor's email or address on the platform?
+  - id: deleteUserUsingDELETE
+    intent: Delete a donor's profile
+    question: How do I remove a donor's profile from the platform?
+  - id: getAllCardsUsingGET
+    intent: List a donor's saved cards
+    question: Which cards has a donor saved on the platform?
+  - id: addCardUsingPOST
+    intent: Add a card to a donor's account
+    question: How does a donor add a card to their account?
+  - id: searchCardUsingPOST
+    intent: Find a donor's card by PAN
+    question: Can I find a donor's card using just the card number?
+  - id: retrieveCardUsingGET
+    intent: Get one saved card
+    question: How do I fetch a single saved card by its ID?
+  - id: updateCardUsingPUT
+    intent: Update a saved card
+    question: Can I change the cardholder name or expiry on a saved card?
+  phrasing_ops: 15
   slug: mastercard-donor-api
 - baseURL: https://api.mastercard.com/donations
   baseurl_source: declared
   description: Donors
   name: Mastercard Donors API
+  phrasing_intents:
+  - id: addUserUsingPOST
+    intent: Register a donor
+    question: How do I register a new donor on the donation platform?
+  phrasing_ops: 1
   slug: mastercard-donors-api
 - baseURL: https://api.mastercard.com/idservice
   baseurl_source: declared
   description: The Email API from Mastercard — 2 operation(s) for email.
   name: Mastercard Email API
+  phrasing_intents:
+  - id: createEmailOTP
+    intent: Request an email OTP
+    question: How do I send a one-time code to a user's email address?
+  - id: verifyEmailOTP
+    intent: Verify an email OTP
+    question: How do I confirm the code a user typed into their email OTP?
+  phrasing_ops: 2
   slug: mastercard-email-api
 - baseURL: https://api.mastercard.com/commercial-event-notifications
   baseurl_source: declared
   description: The Field Mapping API from Mastercard — 1 operation(s) for field mapping.
   name: Mastercard Field Mapping API
+  phrasing_intents:
+  - id: getFieldMapping
+    intent: Get field mappings for notifications
+    question: What field mappings are available for payment notification filters?
+  phrasing_ops: 1
   slug: mastercard-field-mapping-api
 - baseURL: https://api.mastercard.com/fld/confirmed-frauds
   baseurl_source: declared
   description: The Fraud API from Mastercard — 2 operation(s) for fraud.
   name: Mastercard Fraud API
+  phrasing_intents:
+  - id: fraudState
+    intent: Delete or confirm a fraud record
+    question: How do I delete a fraud record from the Fraud and Loss Database?
+  - id: fraudRequestStatus
+    intent: Check a fraud record's status
+    question: Has my fraud record been confirmed yet?
+  phrasing_ops: 2
   slug: mastercard-fraud-api
 - baseURL: https://api.ethocaweb.com/ethoca/merchant-self-services
   baseurl_source: declared
   description: The Guid API from Mastercard — 15 operation(s) for guid.
   name: Mastercard Guid API
+  phrasing_intents:
+  - id: updateMerchantLogoByGuid
+    intent: Replace a sub-merchant's logo
+    question: How do I replace a sub-merchant's logo?
+  - id: createMerchantLogo
+    intent: Upload a logo to a sub-merchant
+    question: How do I upload a logo to a sub-merchant?
+  - id: deleteLogoByMerchantGuid
+    intent: Delete a sub-merchant's logo
+    question: How do I remove a sub-merchant's logo?
+  - id: getLogoByMerchantGuid
+    intent: Get a sub-merchant's logo
+    question: How do I fetch the logo of a sub-merchant?
+  - id: updateSubMerchant
+    intent: Update a sub-merchant's details
+    question: How do I change a sub-merchant's identifier?
+  - id: getSubMerchantByGuid
+    intent: Get a sub-merchant's details
+    question: How do I look up a sub-merchant by GUID?
+  - id: changeSubMerchantState
+    intent: Activate or deactivate a sub-merchant
+    question: How do I deactivate a sub-merchant?
+  - id: addLocations
+    intent: Add locations to a sub-merchant
+    question: How do I add new locations to a sub-merchant?
+  phrasing_ops: 12
   slug: mastercard-guid-api
 - baseURL: https://api.mastercard.com/idservice
   baseurl_source: declared
   description: The Initiate API from Mastercard — 2 operation(s) for initiate.
   name: Mastercard Initiate API
+  phrasing_intents:
+  - id: initializeAuthentication
+    intent: Start a liveness-based authentication
+    question: How do I start a liveness assurance authentication for a user?
+  - id: initiateStrongerAuthentication
+    intent: Start a genuine presence authentication
+    question: How do I start a stronger, genuine presence authentication?
+  phrasing_ops: 2
   slug: mastercard-initiate-api
 - baseURL: https://api.mastercard.com/abu/accounts/
   baseurl_source: declared
   description: The Inquiries API from Mastercard — 2 operation(s) for inquiries.
   name: Mastercard Inquiries API
+  phrasing_intents:
+  - id: accountInquiry
+    intent: Inquire for the latest account credentials
+    question: How do I get the most up-to-date card details for an account?
+  - id: subscriptionInquiry
+    intent: Check whether an account is already watched
+    question: Is a particular account already being watched by Automatic Billing Updater?
+  phrasing_ops: 2
   slug: mastercard-inquiries-api
 - baseURL: https://api.mastercard.com/carbon
   baseurl_source: declared
   description: The Insights API from Mastercard — 3 operation(s) for insights.
   name: Mastercard Insights API
+  phrasing_intents:
+  - id: updateUserInsights
+    intent: Get climate profile insights
+    question: How do I get personalized climate profile insights for a cardholder?
+  - id: getInsightsById
+    intent: Read a climate insight
+    question: How do I fetch one climate insight and mark it viewed?
+  phrasing_ops: 2
   slug: mastercard-insights-api
 - baseURL: https://api.mastercard.com/cts
   baseurl_source: declared
   description: Contains APIs which will be consumed by the Issuer's backend system.
   name: Mastercard Issuer API
+  phrasing_intents:
+  - id: getIssuer
+    intent: Get the issuer's carbon calculator details
+    question: What account range and currency does my issuer support for carbon calculations?
+  - id: updateIssuer
+    intent: Update the issuer's carbon calculator settings
+    question: Can I change the privacy notice URL shown to cardholders?
+  - id: userRegistration
+    intent: Enroll a cardholder in carbon calculations
+    question: How do I enroll a cardholder so they can track their carbon footprint?
+  - id: updateUser
+    intent: Update an enrolled user's carbon calculator info
+    question: Can I change a cardholder's billing address in the carbon experience?
+  phrasing_ops: 4
   slug: mastercard-issuer-api
 - baseURL: https://services.mastercard.com/zapp/pbarfp/csp
   baseurl_source: declared
   description: The Lifecycle API from Mastercard — 6 operation(s) for lifecycle.
   name: Mastercard Lifecycle API
+  phrasing_intents:
+  - id: retrievePaymentRequestStatus
+    intent: Check the status of a payment request
+    question: Has the payment request been processed yet?
+  - id: retrieveRefundAccount
+    intent: Get a debtor's refund account details
+    question: Where should I send a refund to the debtor?
+  - id: confirmRefundPayment
+    intent: Confirm a refund payment was made
+    question: How does a creditor confirm a refund was paid?
+  - id: createStepUpAdvice
+    intent: Send a step-up advice to the creditor
+    question: Can the debtor service provider ask the creditor to step up authentication?
+  - id: retrieveRefundStatus
+    intent: Check the status of a refund request
+    question: Has the refund request been processed?
+  phrasing_ops: 5
   slug: mastercard-lifecycle-api
 - baseURL: https://api.mastercard.com/loyalty/mrs
   baseurl_source: declared
   description: Operations related to Lookup Identifiers.
   name: Mastercard Lookup Identifiers API
+  phrasing_intents:
+  - id: getReferenceIds
+    intent: Look up a user's identifiers
+    question: How do I get the RANAC or RANCU for a user?
+  phrasing_ops: 1
   slug: mastercard-lookup-identifiers-api
 - baseURL: https://api.mastercard.com/loyalty/mrs
   baseurl_source: declared
   description: Operations related to Lost Stolen.
   name: Mastercard Lost Stolen API
+  phrasing_intents:
+  - id: lostStolenCard
+    intent: Replace a lost or stolen card
+    question: How do I replace a card my customer lost or had stolen?
+  phrasing_ops: 1
   slug: mastercard-lost-stolen-api
 - baseURL: https://api.ethocaweb.com/ethoca/merchant-self-services
   baseurl_source: declared
   description: The Member API from Mastercard — 6 operation(s) for member.
   name: Mastercard Member API
+  phrasing_intents:
+  - id: createAlertsSubMerchant
+    intent: Add a sub-merchant
+    question: How do I add a sub-merchant under a parent merchant?
+  - id: getAlertsSubMerchants
+    intent: List sub-merchants of a merchant
+    question: Which sub-merchants does a parent merchant have?
+  - id: updateAlertsSubMerchantDetails
+    intent: Update a sub-merchant
+    question: Can I change a sub-merchant's name or MCC?
+  - id: getAlertsSubMerchantByGuid
+    intent: Get a sub-merchant
+    question: What details are stored for one sub-merchant?
+  phrasing_ops: 4
   slug: mastercard-member-api
 - baseURL: https://api.mastercard.com/srci/onboarding
   baseurl_source: declared
   description: The Merchant Registration API from Mastercard — 2 operation(s) for merchant registration.
   name: Mastercard Merchant  Registration API
+  phrasing_intents:
+  - id: updateMerchant
+    intent: Update a DPA's registration details
+    question: Can I change which card brands a DPA supports?
+  - id: deleteMerchant
+    intent: Delete a DPA from an organization
+    question: How do I remove a DPA from my organization?
+  phrasing_ops: 2
   slug: mastercard-merchant-registration-api
 - baseURL: https://api.mastercard.com/carbon
   baseurl_source: declared
   description: The Merchants API from Mastercard — 22 operation(s) for merchants.
   name: Mastercard Merchants API
+  phrasing_intents:
+  - id: GetSupportedMerchantCategories
+    intent: List supported merchant category codes
+    question: Which merchant category codes can I send in transaction data?
+  - id: createSubMerchant
+    intent: Create a sub-merchant
+    question: How do I onboard a sub-merchant?
+  - id: getAlertsOrgProfiles
+    intent: Get organization profile details
+    question: What member names, IDs and types are in my organization profile?
+  - id: postMerchantParticipations
+    intent: Create or update merchant participation
+    question: How do I opt a merchant into or out of Buy Now Pay Later?
+  - id: getMerchantParticipations
+    intent: List merchants' participation status
+    question: Which merchants have successfully completed their participation request?
+  - id: postMerchantSearches
+    intent: Search merchant participation information
+    question: Can I search merchants by name, country or MAID?
+  - id: postMerchantMidSearches
+    intent: Search a merchant's MIDs
+    question: Which merchant IDs does a given merchant hold?
+  - id: getMerchants
+    intent: Search merchants by location
+    question: How do I find merchants near a postal code or latitude and longitude?
+  phrasing_ops: 8
   slug: mastercard-merchants-api
 - baseURL: https://api.mastercard.com/idservice
   baseurl_source: declared
   description: The Multi API from Mastercard — 1 operation(s) for multi.
   name: Mastercard Multi API
+  phrasing_intents:
+  - id: getMultiAccessToken
+    intent: Get a token for multi-document enrollment
+    question: How do I get an SDK token for enrolling several documents at once?
+  phrasing_ops: 1
   slug: mastercard-multi-api
 - baseURL: https://api.mastercard.com/commercial-event-notifications
   baseurl_source: declared
   description: Notification Operations - Retrieving collection of generated notifications
   name: Mastercard Notifications API
+  phrasing_intents:
+  - id: getNotifications
+    intent: List notifications for a date range
+    question: How do I pull notifications generated for my app between two dates?
+  - id: paymentNotification
+    intent: Notify Mastercard of a payment status
+    question: How does a payment provider tell Mastercard that a payment was initiated from outside Mastercard?
+  phrasing_ops: 2
   slug: mastercard-notifications-api
 - baseURL: https://api.mastercard.com/installments
   baseurl_source: declared
   description: The Offers API from Mastercard — 1 operation(s) for offers.
   name: Mastercard Offers API
+  phrasing_intents:
+  - id: approvedOffers
+    intent: Check installment offers for a transaction
+    question: Which installment plans are eligible for a cardholder's transaction?
+  phrasing_ops: 1
   slug: mastercard-offers-api
 - baseURL: https://api.mastercard.com/loyalty/mrs
   baseurl_source: declared
   description: Operations related to PAN Blocks.
   name: Mastercard PAN Blocks API
+  phrasing_intents:
+  - id: PanBlock
+    intent: Block a PAN from auto-enrolling in a program
+    question: How do I stop a card from being auto-enrolled in a rewards program?
+  phrasing_ops: 1
   slug: mastercard-pan-blocks-api
 - baseURL: https://services.mastercard.com/zapp/pbarfp/dsp
   baseurl_source: declared
   description: The Payment Requests API from Mastercard — 4 operation(s) for payment requests.
   name: Mastercard Payment  Requests API
+  phrasing_intents:
+  - id: retrievePaymentRequest
+    intent: Get a payment request for the debtor
+    question: How do I show a debtor the payment request I sent them?
+  phrasing_ops: 1
   slug: mastercard-payment-requests-api
 - baseURL: https://services.mastercard.com/zapp/pbarfp/csp
   baseurl_source: declared
   description: The Payments API from Mastercard — 17 operation(s) for payments.
   name: Mastercard Payments API
+  phrasing_intents:
+  - id: createPaymentRequest
+    intent: Request a payment from a debtor
+    question: How does a creditor ask a debtor to pay?
+  - id: GetPaymentCardTransactionHistory
+    intent: Get a payment card's transaction history
+    question: What transactions have been on a payment card?
+  - id: GetPaymentCardAggregateTransactions
+    intent: Get a payment card's carbon footprint
+    question: How carbon-intensive are my card transactions?
+  - id: RegisterPaymentCard
+    intent: Register a payment card
+    question: How do I add a card to my profile?
+  - id: BatchRegisterPaymentCards
+    intent: Register many payment cards at once
+    question: Can I register up to 100 cards in one call?
+  - id: PaymentCardDeletions
+    intent: Delete payment cards
+    question: How do I permanently remove cards from my profile?
+  - id: guestDonationUsingPOST
+    intent: Donate as a guest
+    question: How does a guest make a one-time donation?
+  - id: oneTimePaymentUsingPOST
+    intent: Donate as a registered donor
+    question: How does a registered donor give a one-time donation?
+  phrasing_ops: 8
   slug: mastercard-payments-api
 - baseURL: https://api.mastercard.com/installments
   baseurl_source: declared
   description: The Plans API from Mastercard — 2 operation(s) for plans.
   name: Mastercard Plans API
+  phrasing_intents:
+  - id: savePlan
+    intent: Confirm a cardholder's installment plan choice
+    question: How do I tell Mastercard that a cardholder picked an installment offer?
+  - id: getPlan
+    intent: Get a Buy Now, Pay Later installment plan
+    question: How do I look up a BNPL installment plan by its ID?
+  phrasing_ops: 2
   slug: mastercard-plans-api
 - baseURL: https://api.mastercard.com/loyalty/eligibility
   baseurl_source: declared
   description: Handles Products
   name: Mastercard Products API
+  phrasing_intents:
+  - id: searchProducts
+    intent: Check a cardholder's benefit eligibility
+    question: Can I check which benefits a cardholder is eligible for?
+  phrasing_ops: 1
   slug: mastercard-products-api
 - baseURL: https://api.mastercard.com/carbon
   baseurl_source: declared
   description: The Profiles API from Mastercard — 5 operation(s) for profiles.
   name: Mastercard Profiles API
+  phrasing_intents:
+  - id: updateUserProfile
+    intent: Calculate a climate profile from survey answers
+    question: How do I calculate a climate profile from a user's survey answers?
+  phrasing_ops: 1
   slug: mastercard-profiles-api
 - baseURL: https://api.mastercard.com/enhanced/settlement/currencyrate/subscribed
   baseurl_source: declared
   description: The Rates API from Mastercard — 4 operation(s) for rates.
   name: Mastercard Rates API
+  phrasing_intents:
+  - id: isEcbMcRateIssuedUsingGET
+    intent: Check whether today's ECB and Mastercard rates are published
+    question: Are the Mastercard and ECB conversion rates available for today?
+  phrasing_ops: 1
   slug: mastercard-rates-api
 - baseURL: https://api.example.com
   baseurl_source: declared
   description: The Routing API from Mastercard — 1 operation(s) for routing.
   name: Mastercard Routing API
+  phrasing_intents:
+  - id: postIsRoutingValid
+    intent: Validate a bill payment before sending it
+    question: Can I check whether a bill payment will be accepted for a biller before I send it?
+  phrasing_ops: 1
   slug: mastercard-routing-api
 - baseURL: https://api.mastercard.com.au/idservice-idp
   baseurl_source: declared
   description: The Scopes API from Mastercard — 3 operation(s) for scopes.
   name: Mastercard Scopes API
+  phrasing_intents:
+  - id: retrieveRPScopes
+    intent: Get the scopes and RP details for an ARID
+    question: What scopes are associated with a given ARID?
+  - id: ProcessClaimsRequestedScopes
+    intent: Process IDP claims for an ARID
+    question: How do I process the identity provider claims for an ARID?
+  - id: retrieveCSScopes
+    intent: Get scope details for a claim share
+    question: What scopes were requested in a claim share?
+  phrasing_ops: 3
   slug: mastercard-scopes-api
 - baseURL: https://api.mastercard.com/consumer/credit-analytics
   baseurl_source: declared
   description: The Scores API from Mastercard — 2 operation(s) for scores.
   name: Mastercard Scores API
+  phrasing_intents:
+  - id: getScores
+    intent: Get delinquency scores for card numbers
+    question: Can I get a delinquency score for a card number using its encrypted PAN?
+  phrasing_ops: 1
   slug: mastercard-scores-api
 - baseURL: https://api.mastercard.com/locations/merchants
   baseurl_source: declared
   description: The Searches API from Mastercard — 11 operation(s) for searches.
   name: Mastercard Searches API
+  phrasing_intents:
+  - id: getMerchants
+    intent: Find merchants near an address or by category
+    question: How do I find gas stations within a radius of a zip code?
+  phrasing_ops: 1
   slug: mastercard-searches-api
 - baseURL: https://api.mastercard.com/carbon
   baseurl_source: declared
   description: The Service API from Mastercard — 3 operation(s) for service.
   name: Mastercard Service API
+  phrasing_intents:
+  - id: GetServiceProviderById
+    intent: Get my service provider profile
+    question: How do I fetch the details of the service provider I registered?
+  - id: UpdateServiceProvider
+    intent: Update my service provider profile
+    question: How do I change the name or supported account range on my service provider profile?
+  - id: BulkRegisterPaymentCards
+    intent: Register many payment cards at once
+    question: How do I add a batch of new payment cards to my service provider profile?
+  - id: PaymentCardDeletion
+    intent: Delete a payment card from my profile
+    question: How do I permanently remove a payment card from my service provider profile?
+  phrasing_ops: 4
   slug: mastercard-service-api
 - baseURL: https://api.mastercard.com.au/idverify
   baseurl_source: declared
   description: The Sources API from Mastercard — 3 operation(s) for sources.
   name: Mastercard Sources API
+  phrasing_intents:
+  - id: verifyMedicareCard
+    intent: Verify a Medicare card
+    question: Can I verify a Medicare card without biometrics?
+  - id: verifyPassport
+    intent: Verify a passport
+    question: Can I verify a passport against a trusted IVP?
+  - id: verifyDriversLicense
+    intent: Verify a driving license
+    question: Can I verify a driving license against a trusted IVP?
+  phrasing_ops: 3
   slug: mastercard-sources-api
 - baseURL: https://api.mastercard.com/commercial-event-notifications
   baseurl_source: declared
   description: Subscription Operations - Creating, retrieving, updating and deleting subscriptions
   name: Mastercard Subscription API
+  phrasing_intents:
+  - id: getSubscription
+    intent: Get a subscription
+    question: What events does a given subscription cover?
+  - id: updateSubscription
+    intent: Update a subscription
+    question: How do I change the event types a subscription listens for?
+  - id: deleteSubscription
+    intent: Delete a subscription
+    question: How do I stop receiving notifications for a subscription?
+  phrasing_ops: 3
   slug: mastercard-subscription-api
 - baseURL: https://api.mastercard.com/abu/accounts/
   baseurl_source: declared
   description: The Subscriptions API from Mastercard — 4 operation(s) for subscriptions.
   name: Mastercard Subscriptions API
+  phrasing_intents:
+  - id: accountSubscription
+    intent: Subscribe to account update notifications
+    question: How do I get notified when an account's balance or status changes?
+  - id: getAllSubscriptions
+    intent: List account update notifications subscriptions
+    question: Which accounts am I subscribed to for automatic update notifications?
+  - id: getSubscription
+    intent: Get an account update subscription
+    question: What events does a particular account update subscription cover?
+  - id: updateSubscription
+    intent: Update an account update subscription
+    question: How do I change the events a subscription watches?
+  - id: deleteSubscription
+    intent: Delete an account update subscription
+    question: How do I stop getting notifications for a subscription?
+  phrasing_ops: 5
   slug: mastercard-subscriptions-api
 - baseURL: https://api.mastercard.com/enhanced/settlement/currencyrate/subscribed
   baseurl_source: declared
   description: The Summaries API from Mastercard — 1 operation(s) for summaries.
   name: Mastercard Summaries API
+  phrasing_intents:
+  - id: getEnhancedConversionDetailsUsingGET
+    intent: Calculate a currency conversion with Mastercard
+    question: What Mastercard conversion rate would apply to a transaction on a given date?
+  phrasing_ops: 1
   slug: mastercard-summaries-api
 - baseURL: https://api.mastercard.com/carbon
   baseurl_source: declared
   description: The Surveys API from Mastercard — 1 operation(s) for surveys.
   name: Mastercard Surveys API
+  phrasing_intents:
+  - id: getSurvey
+    intent: Get a survey to answer
+    question: What climate profile survey questions does the carbon calculator offer?
+  phrasing_ops: 1
   slug: mastercard-surveys-api
 - baseURL: https://api.mastercard.com/carbon
   baseurl_source: declared
   description: The Transaction API from Mastercard — 3 operation(s) for transaction.
   name: Mastercard Transaction API
+  phrasing_intents:
+  - id: FootprintsByTransactionData
+    intent: Calculate carbon footprints for transactions
+    question: How much carbon does a single card transaction emit?
+  phrasing_ops: 1
   slug: mastercard-transaction-api
 - baseURL: https://idv.mastercard.com/identity
   baseurl_source: declared
   description: The Transactions API from Mastercard — 6 operation(s) for transactions.
   name: Mastercard Transactions API
+  phrasing_intents:
+  - id: retrieveTransactionInsights
+    intent: Score a transaction for fraud
+    question: Can I get a fraud score for a card-not-present transaction before authorizing it?
+  phrasing_ops: 1
   slug: mastercard-transactions-api
 - baseURL: https://api.identity.mastercard.co.in/aes
   baseurl_source: declared
   description: The Users API from Mastercard — 21 operation(s) for users.
   name: Mastercard Users API
+  phrasing_intents:
+  - id: revokeUserConsentById
+    intent: Revoke a user's consent
+    question: How do I revoke a user's consent to share their identity?
+  - id: getUserConsentById
+    intent: Check whether a user consent exists
+    question: Has the user already consented to sharing their identity?
+  - id: retrieveIdentities
+    intent: View a user's registered identity
+    question: How do I show the user their registered identity in the app?
+  - id: createUserProfile
+    intent: Register a user profile
+    question: How do I register a new user profile with the ID Network?
+  - id: deleteUserProfile
+    intent: Delete a user profile
+    question: How do I mark a user account as deleted on the ID Network?
+  - id: deleteIdentityAttribute
+    intent: Delete an identity attribute
+    question: How do I remove a single identity attribute from a user's PDS?
+  - id: retrieveUserActivities
+    intent: View a user's identity lifecycle activities
+    question: How do I show a user the lifecycle activities on their identity?
+  - id: extractClaimsUserData
+    intent: Share a user's identity with a relying party
+    question: How do I share a user's identity attributes with a relying party?
+  phrasing_ops: 25
   slug: mastercard-users-api
 - baseURL: https://api.mastercard.com/community-pass/payments
   baseurl_source: declared
   description: This API is to be used to validate customer information present within relevant Mastercard Applications.
   name: Mastercard Validations API
+  phrasing_intents:
+  - id: Validation
+    intent: Validate a student account for Community Pass
+    question: How do I check whether a student's account number is valid for Community Pass?
+  phrasing_ops: 1
   slug: mastercard-validations-api
 - baseURL: https://api.mastercard.com/loyalty/rewards
   baseurl_source: declared
   description: The Vendors API from Mastercard — 1 operation(s) for vendors.
   name: Mastercard Vendors API
+  phrasing_intents:
+  - id: updateOrderStatus
+    intent: Report an order's fulfillment status
+    question: How does a vendor tell Mastercard the status of a loyalty order?
+  phrasing_ops: 1
   slug: mastercard-vendors-api
 - baseURL: https://api.mastercard.com/idservice
   baseurl_source: declared
   description: The Verifications API from Mastercard — 9 operation(s) for verifications.
   name: Mastercard Verifications API
+  phrasing_intents:
+  - id: verifySMSOTP
+    intent: Verify an SMS one-time password
+    question: How do I confirm the code a user typed in after receiving an SMS OTP?
+  phrasing_ops: 1
   slug: mastercard-verifications-api
 - baseURL: https://api.mastercard.com/loyalty/eligibility
   baseurl_source: declared
   description: The Widgets API from Mastercard — 1 operation(s) for widgets.
   name: Mastercard Widgets API
+  phrasing_intents:
+  - id: generateBenefitsAccessToken
+    intent: Get an access token for benefit widgets
+    question: How do I get an access token for the benefit eligibility widgets?
+  phrasing_ops: 1
   slug: mastercard-widgets-api
 - baseURL: https://api.ethocaweb.com/
   baseurl_source: declared
   description: The Apis API from Mastercard — 2 operation(s) for apis.
   name: Mastercard APIS API
+  phrasing_intents:
+  - id: getTransactionDetails
+    intent: Look up order details by transaction
+    question: Can I find the order details behind a disputed transaction?
+  - id: getHealthDetails
+    intent: Check connectivity to the transaction API
+    question: Is the transaction API up and running?
+  phrasing_ops: 2
   slug: mastercard-apis-api
 - baseURL: https://api.mastercard.com/idservice
   baseurl_source: declared
   description: The Otps API from Mastercard — 1 operation(s) for otps.
   name: Mastercard Otps API
+  phrasing_intents:
+  - id: createSMSOTP
+    intent: Send an SMS OTP to a phone number
+    question: How do I send a one-time code to a user's phone for ID verification?
+  phrasing_ops: 1
   slug: mastercard-otps-api
 artifact_total: 1966
 collections:
@@ -1726,6 +2525,26 @@ common:
   title: ''
   type: LlmsText
   url: https://developer.mastercard.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mastercard/terms/mastercard-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mastercard-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mastercard/eligibility/mastercard-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mastercard-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mastercard/ai-preferences/mastercard-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mastercard-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mastercard/data-license/mastercard-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mastercard-data-license.yml
 created: 2023/11/14
 description: Mastercard is a global technology company in the payments industry, providing APIs for payment processing, fraud detection, data analytics, and financial services.
 examples:
@@ -6462,13 +7281,13 @@ modified: '2026-09-16'
 name: Mastercard
 nav: Providers
 network: true
-overview: 'Mastercard publishes 172 API contracts indexed on the [APIs.io](https://apis.io/) network, including Business Payment Controls, Access API, Account Groups API, and 169 more. Tagged areas include Mastercard, Credit Cards, Digital Identity, Financial Services, and Fraud Prevention.
+overview: 'Mastercard publishes 37 API contracts, indexed on the [APIs.io](https://apis.io/) network as 172 APIs, including Business Payment Controls, Access API, Account Groups API, and 169 more. Tagged areas include Mastercard, Credit Cards, Digital Identity, Financial Services, and Fraud Prevention.
 
 
   The Mastercard catalog on APIs.io includes 21 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Mastercard''s developer surface includes authentication, developer portal, engineering blog, signup flow, support, code examples, and 79 more developer resources.'
+  Mastercard''s developer surface includes authentication, developer portal, engineering blog, signup flow, support, code examples, and 83 more developer resources.'
 plans:
 - name: Mastercard Plans Pricing
   plan_count: 1
@@ -6489,7 +7308,7 @@ press:
 - date: ''
   title: Mastercard unveils new tools and collaborations to power ...
   url: https://www.mastercard.com/us/en/news-and-trends/press/2025/september/mastercard-unveils-new-tools-and-collaborations-to-power-smarter,-safer-agentic-commerce.html
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Mastercard Rate Limits
@@ -6532,9 +7351,26 @@ rules:
   slug: mastercard-spectral-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 59.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 20.4
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 57.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.09
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 54.0
     catalog_earned_first_party: 0.0
     catalog_gap: 61.0
@@ -6542,13 +7378,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 58.6
+    contract_quality: 65.7
     developer_ergonomics: 81.0
     discoverability: 60.7
-    operational_transparency: 52.6
-  previous_composite: 57.3
+    operational_transparency: 47.6
+  previous_composite: 59.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -6564,8 +7400,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 22.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

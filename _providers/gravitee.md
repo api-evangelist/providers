@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 187
-  human_in_the_loop: 11
+- acting_count: 416
+  human_in_the_loop: 22
   name: Gravitee Agentic Access
-  operation_count: 381
+  operation_count: 807
   slug: gravitee-agentic-access
-  summary_line: 381 operations · 187 acting · 11 human-in-the-loop
+  summary_line: 807 operations · 416 acting · 22 human-in-the-loop
 api_count: 3
 apis:
 - description: Gravitee Cockpit is the multi-environment, multi-installation control plane for Gravitee. It centralizes management of multiple APIM and AM installations (dev, staging, prod, regions) into one console
@@ -68,11 +72,6 @@ apis:
   slug: gravitee-kubernetes-operator
 - baseURL: https://documentation.gravitee.io/apim
   baseurl_source: declared
-  description: The alerts API from Gravitee — 3 operation(s) for alerts.
-  name: Gravitee Alerts API
-  slug: gravitee-alerts-api
-- baseURL: https://documentation.gravitee.io/apim
-  baseurl_source: declared
   description: Query analytics, time-series, and dashboards
   name: Gravitee Analytics API
   slug: gravitee-analytics-api
@@ -86,16 +85,6 @@ apis:
   description: The application API from Gravitee — 22 operation(s) for application.
   name: Gravitee Application API
   slug: gravitee-application-api
-- baseURL: https://documentation.gravitee.io/apim
-  baseurl_source: declared
-  description: Manage consumer applications
-  name: Gravitee Applications API
-  slug: gravitee-applications-api
-- baseURL: https://documentation.gravitee.io/apim
-  baseurl_source: declared
-  description: The audit API from Gravitee — 4 operation(s) for audit.
-  name: Gravitee Audit API
-  slug: gravitee-audit-api
 - baseURL: https://documentation.gravitee.io/apim
   baseurl_source: declared
   description: The Authentication Device Notifier API from Gravitee — 5 operation(s) for authentication device notifier.
@@ -193,24 +182,9 @@ apis:
   slug: gravitee-logs-api
 - baseURL: https://documentation.gravitee.io/apim
   baseurl_source: declared
-  description: The Newsletter API from Gravitee — 2 operation(s) for newsletter.
-  name: Gravitee Newsletter API
-  slug: gravitee-newsletter-api
-- baseURL: https://documentation.gravitee.io/apim
-  baseurl_source: declared
-  description: The Organizations API from Gravitee — 5 operation(s) for organizations.
-  name: Gravitee Organizations API
-  slug: gravitee-organizations-api
-- baseURL: https://documentation.gravitee.io/apim
-  baseurl_source: declared
   description: The Password Policy API from Gravitee — 5 operation(s) for password policy.
   name: Gravitee Password Policy API
   slug: gravitee-password-policy-api
-- baseURL: https://documentation.gravitee.io/apim
-  baseurl_source: declared
-  description: Manage plans (Keyless, API Key, OAuth2, JWT, mTLS, Push)
-  name: Gravitee Plans API
-  slug: gravitee-plans-api
 - baseURL: https://documentation.gravitee.io/apim
   baseurl_source: declared
   description: The platform API from Gravitee — 45 operation(s) for platform.
@@ -221,11 +195,6 @@ apis:
   description: The Plugin API from Gravitee — 37 operation(s) for plugin.
   name: Gravitee Plugin API
   slug: gravitee-plugin-api
-- baseURL: https://documentation.gravitee.io/apim
-  baseurl_source: declared
-  description: Discover policies, endpoints, entrypoints, and resources installed in the gateway
-  name: Gravitee Plugins API
-  slug: gravitee-plugins-api
 - baseURL: https://documentation.gravitee.io/apim
   baseurl_source: declared
   description: The protected-resource API from Gravitee — 8 operation(s) for protected-resource.
@@ -253,11 +222,6 @@ apis:
   slug: gravitee-scope-api
 - baseURL: https://documentation.gravitee.io/apim
   baseurl_source: declared
-  description: The sharding-tags API from Gravitee — 2 operation(s) for sharding-tags.
-  name: Gravitee Sharding Tags API
-  slug: gravitee-sharding-tags-api
-- baseURL: https://documentation.gravitee.io/apim
-  baseurl_source: declared
   description: Manage subscriptions between applications and plans
   name: Gravitee Subscriptions API
   slug: gravitee-subscriptions-api
@@ -276,21 +240,6 @@ apis:
   description: The user API from Gravitee — 38 operation(s) for user.
   name: Gravitee User API
   slug: gravitee-user-api
-- baseURL: https://documentation.gravitee.io/apim
-  baseurl_source: declared
-  description: The user notifications API from Gravitee — 2 operation(s) for user notifications.
-  name: Gravitee user notifications API
-  slug: gravitee-user-notifications-api
-- baseURL: https://documentation.gravitee.io/apim
-  baseurl_source: declared
-  description: Manage Gravitee users
-  name: Gravitee Users API
-  slug: gravitee-users-api
-- baseURL: https://cockpit.gravitee.io
-  baseurl_source: declared
-  description: Manage APIs (v2 and v4 message-oriented APIs)
-  name: Gravitee APIs API
-  slug: gravitee-apis-api
 - baseURL: https://cockpit.gravitee.io
   baseurl_source: declared
   description: The API Alerts API from Gravitee — 5 operation(s) for api alerts.
@@ -643,9 +592,64 @@ apis:
   slug: gravitee-v4-entrypoints-api
 - baseURL: https://cockpit.gravitee.io
   baseurl_source: declared
+  description: The Alerts API from Gravitee — 4 operation(s) for alerts.
+  name: Gravitee Alerts API
+  slug: gravitee-alerts-api
+- baseURL: https://cockpit.gravitee.io
+  baseurl_source: declared
+  description: Manage APIs (v2 and v4 message-oriented APIs)
+  name: Gravitee APIs API
+  slug: gravitee-apis-api
+- baseURL: https://cockpit.gravitee.io
+  baseurl_source: declared
+  description: Manage consumer applications
+  name: Gravitee Applications API
+  slug: gravitee-applications-api
+- baseURL: https://cockpit.gravitee.io
+  baseurl_source: declared
+  description: The Audit API from Gravitee — 8 operation(s) for audit.
+  name: Gravitee Audit API
+  slug: gravitee-audit-api
+- baseURL: https://cockpit.gravitee.io
+  baseurl_source: declared
   description: The Entry Points API from Gravitee — 6 operation(s) for entry points.
   name: Gravitee Entry Points API
   slug: gravitee-entry-points-api
+- baseURL: https://cockpit.gravitee.io
+  baseurl_source: declared
+  description: The Newsletter API from Gravitee — 6 operation(s) for newsletter.
+  name: Gravitee Newsletter API
+  slug: gravitee-newsletter-api
+- baseURL: https://cockpit.gravitee.io
+  baseurl_source: declared
+  description: The Organizations API from Gravitee — 10 operation(s) for organizations.
+  name: Gravitee Organizations API
+  slug: gravitee-organizations-api
+- baseURL: https://cockpit.gravitee.io
+  baseurl_source: declared
+  description: Manage plans (Keyless, API Key, OAuth2, JWT, mTLS, Push)
+  name: Gravitee Plans API
+  slug: gravitee-plans-api
+- baseURL: https://cockpit.gravitee.io
+  baseurl_source: declared
+  description: Discover policies, endpoints, entrypoints, and resources installed in the gateway
+  name: Gravitee Plugins API
+  slug: gravitee-plugins-api
+- baseURL: https://cockpit.gravitee.io
+  baseurl_source: declared
+  description: The sharding-tags API from Gravitee — 6 operation(s) for sharding-tags.
+  name: Gravitee Sharding Tags API
+  slug: gravitee-sharding-tags-api
+- baseURL: https://cockpit.gravitee.io
+  baseurl_source: declared
+  description: The User Notifications API from Gravitee — 6 operation(s) for user notifications.
+  name: Gravitee User Notifications API
+  slug: gravitee-user-notifications-api
+- baseURL: https://cockpit.gravitee.io
+  baseurl_source: declared
+  description: Manage Gravitee users
+  name: Gravitee Users API
+  slug: gravitee-users-api
 artifact_total: 247
 collections:
 - collection_type: postman
@@ -1184,6 +1188,21 @@ common:
   title: ''
   type: MCPServer
   url: https://github.com/gravitee-io/gravitee-apim-mcp-server
+- group: commercial
+  href: https://artifacts.apis.io/gravitee/terms/gravitee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gravitee-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gravitee/privacy/gravitee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gravitee-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/gravitee/data-license/gravitee-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gravitee-data-license.yml
 crds:
 - name: gravitee.io apidefinitions
   url: https://artifacts.apis.io/gravitee/crd/gravitee.io_apidefinitions.yaml
@@ -1263,13 +1282,13 @@ modified: '2026-05-21'
 name: Gravitee
 nav: Providers
 network: true
-overview: 'Gravitee publishes 121 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Analytics API, API Products API, and 118 more. Tagged areas include API Gateway, API Management, Identity and Access Management, Identity, and Event-Driven.
+overview: 'Gravitee publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 121 APIs, including Analytics API, API Products API, Application API, and 118 more. Tagged areas include API Gateway, API Management, Identity and Access Management, Identity, and Event-Driven.
 
 
   The Gravitee catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Gravitee''s developer surface includes CLI, API reference, signup flow, authentication, documentation, getting-started guide, engineering blog, and 44 more developer resources.'
+  Gravitee''s developer surface includes CLI, API reference, signup flow, authentication, documentation, getting-started guide, engineering blog, and 47 more developer resources.'
 plans:
 - name: Gravitee Plans Pricing
   plan_count: 9
@@ -1277,7 +1296,7 @@ plans:
 - name: Gravitee Price Estimates
   plan_count: 0
   slug: gravitee-price-estimates
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Gravitee Rate Limits
@@ -1307,27 +1326,55 @@ rules:
     warn: 3
   slug: gravitee-rules
 score:
-  band: strong
-  composite: 65.2
+  band: exemplar
+  composite: 67.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: base
+      contribution: -1.26
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 62.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.22
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 45
     catalog_earned: 86.0
     catalog_earned_first_party: 12.0
     catalog_gap: 29.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 83.0
     contract_governance: 37.9
-    contract_quality: 50.8
-    developer_ergonomics: 68.5
-    discoverability: 79.5
-    operational_transparency: 36.8
+    contract_quality: 55.7
+    developer_ergonomics: 74.4
+    discoverability: 80.4
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 67.0
+  previous_composite: 67.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1343,9 +1390,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

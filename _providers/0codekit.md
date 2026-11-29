@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: API for 0CodeKit low-code platform
@@ -169,6 +173,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.0codekit.com/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/0codekit/terms/0codekit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/0codekit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/0codekit/privacy/0codekit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/0codekit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/0codekit/eligibility/0codekit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/0codekit-eligibility.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -181,7 +200,7 @@ description: Relyon, operating under the brand 0CodeKit, offers a low‑code and
 finops:
 - has_sources: true
   method: derived
-  name: 0Codekit Finops
+  name: relyon Finops
   primary_unit: seat
   service_category: ''
   slug: 0codekit-finops
@@ -222,15 +241,15 @@ overview: 'relyon is listed with 6 APIs on the [APIs.io](https://apis.io/) netwo
   The relyon catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  relyon''s developer surface includes authentication, support, getting-started guide, documentation, engineering blog, pricing, and 17 more developer resources.'
+  relyon''s developer surface includes authentication, support, getting-started guide, documentation, engineering blog, pricing, and 20 more developer resources.'
 plans:
-- name: 0Codekit Plans Pricing
+- name: relyon Plans Pricing
   plan_count: 8
   slug: 0codekit-plans-pricing
-- name: 0Codekit Price Estimates
+- name: relyon Price Estimates
   plan_count: 0
   slug: 0codekit-price-estimates
-random_paper: 19
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -245,24 +264,41 @@ rules:
     warn: 1
   slug: 0codekit-rules
 score:
-  band: thin
-  composite: 36.1
+  band: developing
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.97
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 78.7
     contract_governance: 35.6
-    contract_quality: 24.4
-    developer_ergonomics: 26.2
-    discoverability: 62.5
-    operational_transparency: 13.2
-  previous_composite: 44.3
+    contract_quality: 27.9
+    developer_ergonomics: 40.5
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 45.0
   provenance:
     conformance: first-party
     contracts:
@@ -280,21 +316,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/0codekit/0codekit-2026-11-03T120302.png
 security:
 - kind: authentication
-  name: 0Codekit Authentication
+  name: relyon Authentication
   slug: 0codekit-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: 0Codekit Domain Security
+  name: relyon Domain Security
   slug: 0codekit-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: 0codekit

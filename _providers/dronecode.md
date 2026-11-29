@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: PX4 is the open source flight control firmware the Dronecode Foundation stewards — the software running on the vehicle that MAVLink and MAVSDK talk to. It exposes no network API of its own; its progra
@@ -233,12 +237,27 @@ common:
   title: ''
   type: APICatalog
   url: well-known/dronecode-api-catalog.json
+- group: commercial
+  href: https://artifacts.apis.io/dronecode/terms/dronecode-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dronecode-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dronecode/privacy/dronecode-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dronecode-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dronecode/eligibility/dronecode-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dronecode-eligibility.yml
 created: '2026-03-16'
 description: 'The Dronecode Foundation is a vendor-neutral Linux Foundation collaborative project and the home of the open source flight stack the drone industry runs on: PX4 Autopilot, the MAVLink communication protocol, MAVSDK, QGroundControl and the Pixhawk hardware standards. Its machine-readable surface is a gRPC one — MAVSDK-Proto publishes 38 protobuf services and 387 RPCs covering arming, takeoff, missions, geofencing, telemetry, camera, gimbal and parameter control — alongside the MAVLink dialect XML and the component-metadata JSON Schemas that define how vehicles describe themselves. Nothing is hosted: the consumer runs mavsdk_server themselves, and every contract, SDK and firmware is free and open source.'
 finops:
 - has_sources: true
   method: derived
-  name: Dronecode Finops
+  name: Dronecode Foundation Finops
   primary_unit: ''
   service_category: ''
   slug: dronecode-finops
@@ -272,21 +291,32 @@ network: true
 overview: 'Dronecode Foundation is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Drones, UAV, Robotics, MAVLink, and PX4.
 
 
-  Dronecode Foundation''s developer surface includes documentation, API reference, quickstart, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Dronecode Foundation''s developer surface includes documentation, API reference, quickstart, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
-- name: Dronecode Plans Pricing
+- name: Dronecode Foundation Plans Pricing
   plan_count: 0
   slug: dronecode-plans-pricing
 random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Dronecode Rate Limits
+  name: Dronecode Foundation Rate Limits
   slug: dronecode-rate-limits
 score:
   band: developing
-  composite: 46.6
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 47.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.34
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -294,13 +324,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 4.5
-    contract_quality: 36.0
+    contract_quality: 42.9
     developer_ergonomics: 73.2
-    discoverability: 60.7
-    operational_transparency: 39.5
-  previous_composite: 46.6
+    discoverability: 71.4
+    operational_transparency: 35.7
+  previous_composite: 49.3
   provenance:
     conformance: derived
     mcp: derived
@@ -311,8 +341,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -321,15 +351,15 @@ score:
 screenshot: https://apis.io/screenshots/dronecode/dronecode-2026-06-20T180242.png
 security:
 - kind: authentication
-  name: Dronecode Authentication
+  name: Dronecode Foundation Authentication
   slug: dronecode-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Dronecode Domain Security
+  name: Dronecode Foundation Domain Security
   slug: dronecode-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dronecode Vulnerability Disclosure
+  name: Dronecode Foundation Vulnerability Disclosure
   slug: dronecode-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 3

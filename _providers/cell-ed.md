@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -84,6 +88,36 @@ common:
   title: ''
   type: Website
   url: https://www.cell-ed.com
+- group: commercial
+  href: https://artifacts.apis.io/cell-ed/terms/cell-ed-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cell-ed-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cell-ed/privacy/cell-ed-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cell-ed-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cell-ed/compliance/cell-ed-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cell-ed-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cell-ed/eligibility/cell-ed-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cell-ed-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cell-ed/ai-preferences/cell-ed-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cell-ed-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cell-ed/data-license/cell-ed-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cell-ed-data-license.yml
 coverage:
   checked: '2026-10-07'
   detail: Developer portal at https://dev.cell-ed.com/ provides documentation but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract.
@@ -100,30 +134,41 @@ modified: '2026-10-07'
 name: Cell-Ed
 nav: Providers
 network: true
-overview: 'Cell-Ed is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Mobile Learning, Workforce Development, Microlearning, and SkillBuilding.
+overview: 'Cell-Ed is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Mobile Learning, Workforce Development, Microlearning, and Skill Building.
 
 
-  Cell-Ed''s developer surface includes documentation and 9 more developer resources.'
-random_paper: 14
+  Cell-Ed''s developer surface includes documentation and 15 more developer resources.'
+random_paper: 12
 score:
-  band: minimal
-  composite: 9.7
+  band: emerging
+  composite: 16.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.85
+      facet: regulatory
+      mean: 18.4
+      score: 12.7
+      weight: 0.15
+    base: 17.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.27
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 9.5
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 14.8
+    operational_transparency: 4.8
+  previous_composite: 16.3
   provenance:
     mcp: derived
   regulatory:
@@ -131,10 +176,10 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -142,11 +187,11 @@ score:
 screenshot: https://apis.io/screenshots/cell-ed/cell-ed-2026-11-03T123603.png
 security:
 - kind: domain-security
-  name: Cell Ed Domain Security
+  name: Cell-Ed Domain Security
   slug: cell-ed-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Cell Ed Trust Center
+  name: Cell-Ed Trust Center
   slug: cell-ed-trust-center
   summary_line: SOC 2, HIPAA
 slug: cell-ed
@@ -155,7 +200,7 @@ tags:
 - Mobile Learning
 - Workforce Development
 - Microlearning
-- SkillBuilding
+- Skill Building
 - Company
 website: https://www.cell-ed.com
 ---

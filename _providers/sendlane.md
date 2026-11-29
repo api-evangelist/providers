@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.sendlane.com/v2
@@ -300,6 +304,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.sendlane.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/sendlane/terms/sendlane-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sendlane-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sendlane/privacy/sendlane-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sendlane-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sendlane/eligibility/sendlane-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sendlane-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sendlane/ai-preferences/sendlane-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sendlane-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sendlane/data-license/sendlane-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sendlane-data-license.yml
 created: '2026-06-13'
 description: Email and SMS marketing platform built for e-commerce brands, unifying email, SMS, reviews and forms in one account. The Sendlane v2 REST API manages contacts, lists, segments, tags, custom fields, sender profiles, suppression lists and email and SMS consent, returns campaign and SMS performance and revenue reporting, and ingests e-commerce behaviour events such as product views, cart abandonment and orders placed to drive automations and revenue attribution.
 finops:
@@ -321,13 +350,13 @@ modified: '2026-08-13'
 name: Sendlane
 nav: Providers
 network: true
-overview: 'Sendlane publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Automations API, Campaigns API, Contacts API, and 11 more. Tagged areas include Email Marketing, SMS Marketing, E-Commerce, Marketing Automation, and Contacts.
+overview: 'Sendlane publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Automations API, Campaigns API, Contacts API, and 11 more. Tagged areas include Email Marketing, SMS Marketing, E-Commerce, Marketing Automation, and Contacts.
 
 
   The Sendlane catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Sendlane''s developer surface includes authentication, documentation, engineering blog, pricing, sandbox, changelog, getting-started guide, and 32 more developer resources.'
+  Sendlane''s developer surface includes authentication, documentation, engineering blog, pricing, sandbox, changelog, getting-started guide, and 37 more developer resources.'
 plans:
 - name: Sendlane Plans Pricing
   plan_count: 9
@@ -335,7 +364,7 @@ plans:
 - name: Sendlane Price Estimates
   plan_count: 0
   slug: sendlane-price-estimates
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Sendlane Rate Limits
@@ -355,9 +384,26 @@ rules:
   slug: sendlane-rules
 score:
   band: strong
-  composite: 64.0
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.38
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 72.5
     catalog_earned_first_party: 20.0
     catalog_gap: 42.5
@@ -365,13 +411,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 61.1
     developer_ergonomics: 70.8
     discoverability: 66.1
-    operational_transparency: 63.2
-  previous_composite: 64.0
+    operational_transparency: 59.5
+  previous_composite: 62.4
   provenance:
     conformance: derived
     contracts:
@@ -386,9 +432,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

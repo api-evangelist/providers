@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Free MCP server allowing AI agents to call drwho.me tools via Model Context Protocol.
@@ -114,6 +118,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/hikmahtech
+- group: other
+  href: https://artifacts.apis.io/drwho-me/privacy/drwho-me-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/drwho-me-privacy-policy.yml
 created: '2026-10-30'
 description: drwho.me provides free, browser‑based DNS, email, and web security tools, plus an MCP server for AI agents. Built by Hikmah Technologies, the team behind Domain Posture, it offers open‑source code on GitHub and runs checks without requiring accounts, storing no personal data. The service acts as a front‑door to the paid Domain Posture product, giving users a taste of comprehensive domain monitoring.
 examples:
@@ -131,31 +140,48 @@ name: drwho-me
 nav: Providers
 network: true
 overview: drwho-me is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Tools, Free, DNS, and Email.
-random_paper: 11
+random_paper: 23
 scopes:
-- name: Drwho Me Scopes
+- name: drwho-me Scopes
   scope_count: 0
   slug: drwho-me-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 13.3
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 15.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.75
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 65.0
-    operational_transparency: 13.2
-  previous_composite: 16.1
+    discoverability: 85.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 17.8
   provenance:
     conformance: unknown
     mcp: first-party
@@ -164,9 +190,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -174,19 +200,19 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Drwho Me Authentication
+  name: drwho-me Authentication
   slug: drwho-me-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Drwho Me Domain Security
+  name: drwho-me Domain Security
   slug: drwho-me-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Drwho Me Vulnerability Disclosure
+  name: drwho-me Vulnerability Disclosure
   slug: drwho-me-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Drwho Me Trust Center
+  name: drwho-me Trust Center
   slug: drwho-me-trust-center
   summary_line: SOC 2, ISO 27001
 slug: drwho-me

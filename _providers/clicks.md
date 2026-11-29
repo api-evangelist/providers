@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -100,6 +104,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/clicks-ai/
+- group: commercial
+  href: https://artifacts.apis.io/clicks/terms/clicks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clicks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clicks/privacy/clicks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clicks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clicks/compliance/clicks-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clicks-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/clicks/eligibility/clicks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clicks-eligibility.yml
 created: '2026-07-17'
 description: Clicks (Clicks Health) is an AI-native operations company that deploys AI agents to run complete healthcare back-office workflows. Its agents handle revenue cycle management (eligibility and insurance verification, prior authorization, claim status checking, denials management, and patient refunds), patient access, and other repetitive tasks by working inside a customer's existing EHR, practice-management, and payer systems either through APIs or the same screens staff use. Clicks integrates with major health IT platforms including Epic, Cerner, athenahealth, eClinicalWorks, ModMed, NextGen Healthcare, and MEDITECH, and states it is SOC 2 Type II audited and HIPAA compliant with end-to-end encryption for PHI. Founded in 2025, headquartered in Switzerland, and backed by Y Combinator (F2025).
 image: https://www.goclicks.ai/opengraph-image?8641e0259682752b
@@ -111,13 +135,24 @@ network: true
 overview: 'Clicks is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Revenue Cycle Management, AI Agents, and Automation.
 
 
-  Clicks'' developer surface includes engineering blog, changelog, support, and 11 more developer resources.'
+  Clicks'' developer surface includes engineering blog, changelog, support, and 15 more developer resources.'
 random_paper: 9
 score:
   band: emerging
-  composite: 22.2
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.3
+      facet: regulatory
+      mean: 12.1
+      score: 14.1
+      weight: 0.15
+    base: 23.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.22
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -125,18 +160,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 31.6
+    discoverability: 55.4
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - switzerland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 22.2
+  previous_composite: 24.2
   provenance:
     conformance: first-party
   regulatory:
@@ -150,9 +185,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

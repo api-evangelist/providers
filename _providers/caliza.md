@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
   score: 40.3
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 38
+- acting_count: 44
   human_in_the_loop: 1
   name: Caliza Agentic Access
-  operation_count: 68
+  operation_count: 74
   slug: caliza-agentic-access
-  summary_line: 68 operations · 38 acting · 1 human-in-the-loop
+  summary_line: 74 operations · 44 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.caliza.com/core-api/v1
@@ -105,7 +109,7 @@ apis:
   description: Crypto Travel Rule compliance endpoints. Collect wallet ownership proofs for self-hosted (non-custodial) wallet recipients — via wallet signature or microtransfer (Satoshi test) — and retrieve the Tra
   name: Caliza Travel Rule V1 API
   slug: caliza-travel-rule-v1-api
-artifact_total: 29
+artifact_total: 44
 asyncapis:
 - description: ''
   name: Caliza Webhooks
@@ -274,16 +278,72 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/caliza/terms/caliza-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/caliza-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/caliza/privacy/caliza-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/caliza-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/caliza/compliance/caliza-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/caliza-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/caliza/eligibility/caliza-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/caliza-eligibility.yml
 created: '2026-07-17'
 description: Caliza is a financial infrastructure company providing compliant, real-time cross-border payments and USD account infrastructure for global businesses. The Caliza Core API lets integrators create individual and business beneficiaries (with KYC/KYB verification), issue named USD digital-dollar and multi-currency virtual accounts, simulate and execute transactions and payments across fiat and stablecoin rails (ACH, WIRE, SWIFT, RTP, PIX, SPEI, and blockchain networks including Ethereum, Polygon, Tron, Stellar, Base and Solana), run batch and sweep payouts, lock FX rates, manage recipients, and receive HMAC-signed webhook notifications for the full transaction and beneficiary lifecycle. Authentication is OAuth 2.0 (OpenID Connect / Keycloak) and a full sandbox environment with mock deposit simulators is provided. Caliza is backed by Initialized Capital and QED Investors.
 image: https://cdn.prod.website-files.com/677ed676bd7257ea423799b4/6787817b276b304d33d8dd2f_caliza-logo.png
 json_schemas:
+- name: BalanceResponse
+  property_count: 2
+  slug: caliza-balance-response
+- name: IntegratorRequest
+  property_count: 14
+  slug: caliza-integrator-request
+- name: IntegratorResponse
+  property_count: 16
+  slug: caliza-integrator-response
+- name: MockCryptoDepositRequest
+  property_count: 7
+  slug: caliza-mock-crypto-deposit-request
+- name: MockDepositRequest
+  property_count: 2
+  slug: caliza-mock-deposit-request
+- name: MockSpeiDepositRequest
+  property_count: 7
+  slug: caliza-mock-spei-deposit-request
+- name: MockTravelRuleClearanceRequest
+  property_count: 2
+  slug: caliza-mock-travel-rule-clearance-request
+- name: MockUSDepositRequest
+  property_count: 4
+  slug: caliza-mock-usdeposit-request
+- name: MockWithdrawalRequest
+  property_count: 3
+  slug: caliza-mock-withdrawal-request
+- name: PageIntegratorCapabilityResponse
+  property_count: 11
+  slug: caliza-page-integrator-capability-response
 - name: PersonRequest
   property_count: 18
   slug: caliza-person-request
 - name: RecipientResponse
   property_count: 12
   slug: caliza-recipient-response
+- name: SandboxApproveRequest
+  property_count: 1
+  slug: caliza-sandbox-approve-request
+- name: SandboxApproveResponse
+  property_count: 3
+  slug: caliza-sandbox-approve-response
 - name: SimulationRequest
   property_count: 13
   slug: caliza-simulation-request
@@ -296,6 +356,15 @@ json_schemas:
 - name: TravelRuleProofResponse
   property_count: 11
   slug: caliza-travel-rule-proof-response
+- name: VerificationRequest
+  property_count: 1
+  slug: caliza-verification-request
+- name: VerificationResponse
+  property_count: 8
+  slug: caliza-verification-response
+- name: WebhookInfoRequest
+  property_count: 2
+  slug: caliza-webhook-info-request
 jsonld:
 - class_count: 109
   name: Caliza Context
@@ -306,13 +375,13 @@ modified: '2026-07-18'
 name: Caliza
 nav: Providers
 network: true
-overview: 'Caliza publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Beneficiary V1 API, Integrator Capabilities V1 API, Integrator V1 API, and 8 more. Tagged areas include Company, Fintech, Payments, Cross-Border Payments, and Stablecoins.
+overview: 'Caliza publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Beneficiary V1 API, Integrator Capabilities V1 API, Integrator V1 API, and 8 more. Tagged areas include Company, Fintech, Payments, Cross-Border Payments, and Stablecoins.
 
 
   The Caliza catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Caliza''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 28 more developer resources.'
+  Caliza''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 32 more developer resources.'
 random_paper: 4
 rules:
 - authorship: generated
@@ -334,28 +403,45 @@ scopes:
   summary_line: 10 scopes · password
 score:
   band: strong
-  composite: 55.1
+  composite: 56.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.63
+      facet: regulatory
+      mean: 19.5
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.25
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 76.8
+    contract_quality: 77.9
     developer_ergonomics: 53.0
     discoverability: 73.2
-    operational_transparency: 27.6
+    operational_transparency: 29.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 53.7
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -371,9 +457,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

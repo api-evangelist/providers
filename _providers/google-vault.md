@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -52,38 +56,58 @@ agentic_access:
   operation_count: 33
   slug: google-vault-agentic-access
   summary_line: 33 operations · 21 acting
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://vault.googleapis.com
-  baseurl_source: declared
-  description: The Exports API from Google Vault — 2 operation(s) for exports.
-  name: Google Vault Exports API
-  slug: google-vault-exports-api
-- baseURL: https://vault.googleapis.com
-  baseurl_source: declared
-  description: The HeldAccounts API from Google Vault — 2 operation(s) for heldaccounts.
-  name: Google Vault HeldAccounts API
-  slug: google-vault-heldaccounts-api
-- baseURL: https://vault.googleapis.com
-  baseurl_source: declared
-  description: The Holds API from Google Vault — 4 operation(s) for holds.
-  name: Google Vault Holds API
-  slug: google-vault-holds-api
 - baseURL: https://vault.googleapis.com
   baseurl_source: declared
   description: The Matters API from Google Vault — 8 operation(s) for matters.
   name: Google Vault Matters API
+  phrasing_intents:
+  - id: vault.matters.delete
+    intent: Delete a matter
+    question: How do I delete a matter?
+  - id: vault.matters.get
+    intent: Get a matter
+    question: How do I look up a matter by its ID?
+  - id: vault.matters.update
+    intent: Rename or re-describe a matter
+    question: Can I rename a matter or change its description?
+  - id: vault.matters.reopen
+    intent: Reopen a closed matter
+    question: Can I reopen a matter that was closed?
+  - id: vault.matters.undelete
+    intent: Undelete a deleted matter
+    question: Can I bring back a matter I deleted?
+  - id: vault.matters.addPermissions
+    intent: Add a collaborator to a matter
+    question: How do I add someone as a collaborator on a matter?
+  - id: vault.matters.removePermissions
+    intent: Remove a collaborator from a matter
+    question: How do I remove someone as a matter collaborator?
+  - id: vault.matters.list
+    intent: List matters
+    question: Which matters do I have access to?
+  phrasing_ops: 29
   slug: google-vault-matters-api
 - baseURL: https://vault.googleapis.com
   baseurl_source: declared
   description: The Operations API from Google Vault — 3 operation(s) for operations.
   name: Google Vault Operations API
+  phrasing_intents:
+  - id: vault.operations.list
+    intent: List long-running operations
+    question: Which long-running operations have been run in Vault?
+  - id: vault.operations.get
+    intent: Get a long-running operation
+    question: Has my long-running operation finished?
+  - id: vault.operations.delete
+    intent: Delete a long-running operation
+    question: Can I delete an operation I no longer care about?
+  - id: vault.operations.cancel
+    intent: Cancel a long-running operation
+    question: Can I cancel a long-running operation that is still running?
+  phrasing_ops: 4
   slug: google-vault-operations-api
-- baseURL: https://vault.googleapis.com
-  baseurl_source: declared
-  description: The Saved Queries API from Google Vault — 2 operation(s) for saved queries.
-  name: Google Vault Saved Queries API
-  slug: google-vault-saved-queries-api
 artifact_total: 33
 collections:
 - collection_type: open
@@ -108,6 +132,21 @@ collections:
   name: Google Vault API
   slug: open-google-vault
 common:
+- group: other
+  href: https://artifacts.apis.io/google-vault/overlays/google-vault-exports-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-vault-exports-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/google-vault/overlays/google-vault-heldaccounts-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-vault-heldaccounts-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/google-vault/overlays/google-vault-holds-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-vault-holds-api-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/google-vault/rules/google-vault-rules.yml
   title: ''
@@ -356,6 +395,31 @@ common:
   title: ''
   type: X-SandboxAbsent
   url: sandbox/google-vault-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-vault/terms/google-vault-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-vault-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-vault/privacy/google-vault-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-vault-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-vault/compliance/google-vault-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/google-vault-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/google-vault/eligibility/google-vault-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-vault-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-vault/ai-preferences/google-vault-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-vault-ai-preferences.yml
 created: '2025-01-01'
 description: Google Vault is the information-governance, legal-hold and eDiscovery service for Google Workspace. Its REST API (vault.googleapis.com v1) lets an administrator open matters, place and lift legal holds across Gmail, Drive, Groups, Chat, Voice, Calendar and Gemini, save and count search queries, and export matching data to Google Cloud Storage. Access is OAuth 2.0 only, gated on Workspace Vault privileges, and the contract is published as a Google Discovery document rather than an OpenAPI.
 finops:
@@ -368,15 +432,27 @@ finops:
   template: false
 image: https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png
 json_schemas:
+- name: CancelOperationRequest
+  property_count: 0
+  slug: google-vault-cancel-operation-request
+- name: Empty
+  property_count: 0
+  slug: google-vault-empty
 - name: Export
   property_count: 10
   slug: google-vault-export
 - name: Hold
   property_count: 7
   slug: google-vault-hold
+- name: ListOperationsResponse
+  property_count: 3
+  slug: google-vault-list-operations-response
 - name: Matter
   property_count: 5
   slug: google-vault-matter
+- name: Operation
+  property_count: 5
+  slug: google-vault-operation
 - name: Query
   property_count: 7
   slug: google-vault-query
@@ -393,13 +469,13 @@ modified: '2026-09-12'
 name: Google Vault
 nav: Providers
 network: true
-overview: 'Google Vault publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Exports API, HeldAccounts API, Holds API, and 3 more. Tagged areas include eDiscovery, Legal Hold, Information Governance, Compliance, and Archiving.
+overview: 'Google Vault is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Matters API and Operations API. Tagged areas include eDiscovery, Legal Hold, Information Governance, Compliance, and Archiving.
 
 
   The Google Vault catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Google Vault''s developer surface includes authentication, getting-started guide, developer console, changelog, engineering blog, documentation, API reference, and 46 more developer resources.'
+  Google Vault''s developer surface includes authentication, getting-started guide, developer console, changelog, engineering blog, documentation, API reference, and 54 more developer resources.'
 plans:
 - name: Google Vault Plans Pricing
   plan_count: 4
@@ -407,23 +483,23 @@ plans:
 - name: Google Vault Price Estimates
   plan_count: 0
   slug: google-vault-price-estimates
-random_paper: 14
+random_paper: 16
 rate_limits:
 - limit_count: 10
   name: Google Vault Rate Limits
   slug: google-vault-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 89
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Google Vault API Rules
-  rule_count: 48
+  rule_count: 64
   severity_counts:
-    error: 44
+    error: 59
     hint: 0
-    info: 2
-    warn: 2
+    info: 1
+    warn: 4
   slug: google-vault-rules
 scopes:
 - name: Google Vault Scopes
@@ -432,36 +508,53 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 74.5
+  composite: 78.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.14
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 35.6
-    contract_quality: 59.9
+    contract_quality: 81.8
     developer_ergonomics: 66.1
-    discoverability: 73.2
-    operational_transparency: 84.2
+    discoverability: 66.1
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.7
+  previous_composite: 78.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 6
+      marker_coverage: 28.6
+      total: 7
     mcp: derived
     skills: derived
   regulatory:
@@ -470,8 +563,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

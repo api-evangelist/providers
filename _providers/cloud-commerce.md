@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The versioned REST API behind FastShip, Cloud Commerce''s cross-border e-commerce logistics platform. Discovered live at openapi.fastship.co: GET /api/v2 returns "Welcome to API Version 2.0" and POST /'
@@ -122,6 +126,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://fastship.co/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/cloud-commerce/privacy/cloud-commerce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloud-commerce-privacy-policy.yml
 coverage:
   checked: '2026-08-13'
   detail: 'FastShip''s API is live and answers anonymously at openapi.fastship.co/api/v2, but the only public route to it is a lead-capture form: fastship.co/api is a one-paragraph WordPress portfolio page titled "API & Widget", the documentation host docs.fastship.co resolves to 13.251.14.8 and then accepts no TCP connection, and the "FastShip For Business" page that markets API integration ends in a registration form with no reference, no spec and no pricing behind it.'
@@ -149,21 +158,32 @@ network: true
 overview: 'Cloud Commerce is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Logistics, Marketplace, and Influencer Marketing.
 
 
-  Cloud Commerce''s developer surface includes support, engineering blog, signup flow, and 14 more developer resources.'
+  Cloud Commerce''s developer surface includes support, engineering blog, signup flow, and 15 more developer resources.'
 plans:
 - name: Cloud Commerce Plans Pricing
   plan_count: 0
   slug: cloud-commerce-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Cloud Commerce Rate Limits
   slug: cloud-commerce-rate-limits
 score:
   band: emerging
-  composite: 22.6
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 21.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.33
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -171,12 +191,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -184,7 +204,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 22.6
+  previous_composite: 21.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -193,9 +213,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

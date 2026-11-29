@@ -1,43 +1,49 @@
 ---
 access_model:
-  confidence: low
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -217,7 +223,7 @@ apis:
   description: The Untag Resource API from Amazon Verified Permissions — 1 operation(s) for untag resource.
   name: Amazon Verified Permissions Untag Resource API
   slug: amazon-verified-permissions-untag-resource-api
-artifact_total: 82
+artifact_total: 154
 collections:
 - collection_type: open
   name: Amazon Verified Permissions BatchGetPolicy API
@@ -325,6 +331,127 @@ collections:
   name: Amazon Verified Permissions
   slug: open-amazon-verified-permissions
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-permissions/rules/amazon-verified-permissions-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-verified-permissions-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-permissions/rules/amazon-verified-permissions-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-verified-permissions-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-permissions/json-ld/amazon-verified-permissions-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-verified-permissions-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-permissions/vocabulary/amazon-verified-permissions-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-verified-permissions-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-verified-permissions/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-permissions/data-model/amazon-verified-permissions-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-verified-permissions-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-verified-permissions/cli/amazon-verified-permissions-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-verified-permissions-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-verified-permissions/changelog/amazon-verified-permissions-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-verified-permissions-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-permissions/conventions/amazon-verified-permissions-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-verified-permissions-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-permissions/conventions/amazon-verified-permissions-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-verified-permissions-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-permissions/lifecycle/amazon-verified-permissions-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-verified-permissions-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-permissions/errors/amazon-verified-permissions-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-verified-permissions-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-permissions/conformance/amazon-verified-permissions-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-verified-permissions-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-verified-permissions/llms/amazon-verified-permissions-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-verified-permissions-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-verified-permissions/well-known/amazon-verified-permissions-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-verified-permissions-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-verified-permissions/well-known/amazon-verified-permissions-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-verified-permissions-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-verified-permissions/hosts/amazon-verified-permissions-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-verified-permissions-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-verified-permissions/vendors/amazon-verified-permissions-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-verified-permissions-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-verified-permissions/packages/amazon-verified-permissions-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-verified-permissions-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-verified-permissions/packages/amazon-verified-permissions-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-verified-permissions-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/getting-started-first-policy-store.html
+- group: auth
+  href: https://artifacts.apis.io/amazon-verified-permissions/authentication/amazon-verified-permissions-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/amazon-verified-permissions-authentication.yml
 - group: operate
   href: https://artifacts.apis.io/amazon-verified-permissions/rate-limits/amazon-verified-permissions-rate-limits.yml
   title: ''
@@ -413,14 +540,25 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/aws
-- group: design
+- group: docs
   title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-verified-permissions/refs/heads/main/rules/amazon-verified-permissions-spectral-rules.yml
+  type: APIReference
+  url: https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/
 - group: design
+  href: https://artifacts.apis.io/amazon-verified-permissions/vocabulary/amazon-verified-permissions-vocabulary.yaml
   title: ''
   type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-verified-permissions/refs/heads/main/vocabulary/amazon-verified-permissions-vocabulary.yaml
+  url: vocabulary/amazon-verified-permissions-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-verified-permissions/terms/amazon-verified-permissions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-verified-permissions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-verified-permissions/privacy/amazon-verified-permissions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-verified-permissions-privacy-policy.yml
 created: '2026-03-16'
 description: Amazon Verified Permissions is a scalable, fine-grained permissions management and authorization service for the applications you build. Using Cedar, an expressive and analyzable open-source policy language, it helps developers build secure applications faster by externalizing authorization and centralizing policy management.
 examples:
@@ -441,6 +579,211 @@ finops:
   slug: amazon-verified-permissions-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-verified-permissions.png
+json_schemas:
+- name: BatchGetPolicyInput
+  property_count: 1
+  slug: amazon-verified-permissions-batch-get-policy-input
+- name: BatchGetPolicyOutput
+  property_count: 2
+  slug: amazon-verified-permissions-batch-get-policy-output
+- name: BatchIsAuthorizedInput
+  property_count: 3
+  slug: amazon-verified-permissions-batch-is-authorized-input
+- name: BatchIsAuthorizedOutput
+  property_count: 1
+  slug: amazon-verified-permissions-batch-is-authorized-output
+- name: BatchIsAuthorizedWithTokenInput
+  property_count: 5
+  slug: amazon-verified-permissions-batch-is-authorized-with-token-input
+- name: BatchIsAuthorizedWithTokenOutput
+  property_count: 2
+  slug: amazon-verified-permissions-batch-is-authorized-with-token-output
+- name: CreateIdentitySourceInput
+  property_count: 4
+  slug: amazon-verified-permissions-create-identity-source-input
+- name: CreateIdentitySourceOutput
+  property_count: 4
+  slug: amazon-verified-permissions-create-identity-source-output
+- name: CreatePolicyInput
+  property_count: 4
+  slug: amazon-verified-permissions-create-policy-input
+- name: CreatePolicyOutput
+  property_count: 9
+  slug: amazon-verified-permissions-create-policy-output
+- name: CreatePolicyStoreAliasInput
+  property_count: 2
+  slug: amazon-verified-permissions-create-policy-store-alias-input
+- name: CreatePolicyStoreAliasOutput
+  property_count: 4
+  slug: amazon-verified-permissions-create-policy-store-alias-output
+- name: CreatePolicyStoreInput
+  property_count: 6
+  slug: amazon-verified-permissions-create-policy-store-input
+- name: CreatePolicyStoreOutput
+  property_count: 4
+  slug: amazon-verified-permissions-create-policy-store-output
+- name: CreatePolicyTemplateInput
+  property_count: 5
+  slug: amazon-verified-permissions-create-policy-template-input
+- name: CreatePolicyTemplateOutput
+  property_count: 4
+  slug: amazon-verified-permissions-create-policy-template-output
+- name: DeleteIdentitySourceInput
+  property_count: 2
+  slug: amazon-verified-permissions-delete-identity-source-input
+- name: DeleteIdentitySourceOutput
+  property_count: 0
+  slug: amazon-verified-permissions-delete-identity-source-output
+- name: DeletePolicyInput
+  property_count: 2
+  slug: amazon-verified-permissions-delete-policy-input
+- name: DeletePolicyOutput
+  property_count: 0
+  slug: amazon-verified-permissions-delete-policy-output
+- name: DeletePolicyStoreAliasInput
+  property_count: 2
+  slug: amazon-verified-permissions-delete-policy-store-alias-input
+- name: DeletePolicyStoreAliasOutput
+  property_count: 0
+  slug: amazon-verified-permissions-delete-policy-store-alias-output
+- name: DeletePolicyStoreInput
+  property_count: 1
+  slug: amazon-verified-permissions-delete-policy-store-input
+- name: DeletePolicyStoreOutput
+  property_count: 0
+  slug: amazon-verified-permissions-delete-policy-store-output
+- name: DeletePolicyTemplateInput
+  property_count: 2
+  slug: amazon-verified-permissions-delete-policy-template-input
+- name: DeletePolicyTemplateOutput
+  property_count: 0
+  slug: amazon-verified-permissions-delete-policy-template-output
+- name: GetIdentitySourceInput
+  property_count: 2
+  slug: amazon-verified-permissions-get-identity-source-input
+- name: GetIdentitySourceOutput
+  property_count: 7
+  slug: amazon-verified-permissions-get-identity-source-output
+- name: GetPolicyInput
+  property_count: 2
+  slug: amazon-verified-permissions-get-policy-input
+- name: GetPolicyOutput
+  property_count: 11
+  slug: amazon-verified-permissions-get-policy-output
+- name: GetPolicyStoreAliasInput
+  property_count: 1
+  slug: amazon-verified-permissions-get-policy-store-alias-input
+- name: GetPolicyStoreAliasOutput
+  property_count: 5
+  slug: amazon-verified-permissions-get-policy-store-alias-output
+- name: GetPolicyStoreInput
+  property_count: 2
+  slug: amazon-verified-permissions-get-policy-store-input
+- name: GetPolicyStoreOutput
+  property_count: 10
+  slug: amazon-verified-permissions-get-policy-store-output
+- name: GetPolicyTemplateInput
+  property_count: 2
+  slug: amazon-verified-permissions-get-policy-template-input
+- name: GetPolicyTemplateOutput
+  property_count: 7
+  slug: amazon-verified-permissions-get-policy-template-output
+- name: GetSchemaInput
+  property_count: 1
+  slug: amazon-verified-permissions-get-schema-input
+- name: GetSchemaOutput
+  property_count: 5
+  slug: amazon-verified-permissions-get-schema-output
+- name: IsAuthorizedInput
+  property_count: 6
+  slug: amazon-verified-permissions-is-authorized-input
+- name: IsAuthorizedOutput
+  property_count: 3
+  slug: amazon-verified-permissions-is-authorized-output
+- name: IsAuthorizedWithTokenInput
+  property_count: 7
+  slug: amazon-verified-permissions-is-authorized-with-token-input
+- name: IsAuthorizedWithTokenOutput
+  property_count: 4
+  slug: amazon-verified-permissions-is-authorized-with-token-output
+- name: ListIdentitySourcesInput
+  property_count: 4
+  slug: amazon-verified-permissions-list-identity-sources-input
+- name: ListIdentitySourcesOutput
+  property_count: 2
+  slug: amazon-verified-permissions-list-identity-sources-output
+- name: ListPoliciesInput
+  property_count: 4
+  slug: amazon-verified-permissions-list-policies-input
+- name: ListPoliciesOutput
+  property_count: 2
+  slug: amazon-verified-permissions-list-policies-output
+- name: ListPolicyStoreAliasesInput
+  property_count: 3
+  slug: amazon-verified-permissions-list-policy-store-aliases-input
+- name: ListPolicyStoreAliasesOutput
+  property_count: 2
+  slug: amazon-verified-permissions-list-policy-store-aliases-output
+- name: ListPolicyStoresInput
+  property_count: 2
+  slug: amazon-verified-permissions-list-policy-stores-input
+- name: ListPolicyStoresOutput
+  property_count: 2
+  slug: amazon-verified-permissions-list-policy-stores-output
+- name: ListPolicyTemplatesInput
+  property_count: 3
+  slug: amazon-verified-permissions-list-policy-templates-input
+- name: ListPolicyTemplatesOutput
+  property_count: 2
+  slug: amazon-verified-permissions-list-policy-templates-output
+- name: ListTagsForResourceInput
+  property_count: 1
+  slug: amazon-verified-permissions-list-tags-for-resource-input
+- name: ListTagsForResourceOutput
+  property_count: 1
+  slug: amazon-verified-permissions-list-tags-for-resource-output
+- name: PutSchemaInput
+  property_count: 2
+  slug: amazon-verified-permissions-put-schema-input
+- name: PutSchemaOutput
+  property_count: 4
+  slug: amazon-verified-permissions-put-schema-output
+- name: TagResourceInput
+  property_count: 2
+  slug: amazon-verified-permissions-tag-resource-input
+- name: TagResourceOutput
+  property_count: 0
+  slug: amazon-verified-permissions-tag-resource-output
+- name: UntagResourceInput
+  property_count: 2
+  slug: amazon-verified-permissions-untag-resource-input
+- name: UntagResourceOutput
+  property_count: 0
+  slug: amazon-verified-permissions-untag-resource-output
+- name: UpdateIdentitySourceInput
+  property_count: 4
+  slug: amazon-verified-permissions-update-identity-source-input
+- name: UpdateIdentitySourceOutput
+  property_count: 4
+  slug: amazon-verified-permissions-update-identity-source-output
+- name: UpdatePolicyInput
+  property_count: 4
+  slug: amazon-verified-permissions-update-policy-input
+- name: UpdatePolicyOutput
+  property_count: 9
+  slug: amazon-verified-permissions-update-policy-output
+- name: UpdatePolicyStoreInput
+  property_count: 4
+  slug: amazon-verified-permissions-update-policy-store-input
+- name: UpdatePolicyStoreOutput
+  property_count: 4
+  slug: amazon-verified-permissions-update-policy-store-output
+- name: UpdatePolicyTemplateInput
+  property_count: 5
+  slug: amazon-verified-permissions-update-policy-template-input
+- name: UpdatePolicyTemplateOutput
+  property_count: 4
+  slug: amazon-verified-permissions-update-policy-template-output
 jsonld:
 - class_count: 0
   name: Amazon Verified Permissions Context
@@ -454,20 +797,32 @@ network: true
 overview: 'Amazon Verified Permissions is listed with 34 APIs on the [APIs.io](https://apis.io/) network, including BatchGetPolicy API, BatchIsAuthorized API, BatchIsAuthorizedWithToken API, and 31 more. Tagged areas include Authorization, Amazon Web Services, Permissions, and Security.
 
 
-  The Amazon Verified Permissions catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Amazon Verified Permissions catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Amazon Verified Permissions'' developer surface includes pricing, developer portal, documentation, developer console, support, signup flow, and 16 more developer resources.'
+  Amazon Verified Permissions'' developer surface includes CLI, changelog, getting-started guide, authentication, pricing, developer portal, documentation, and 42 more developer resources.'
 plans:
 - name: Amazon Verified Permissions Plans Pricing
   plan_count: 5
   slug: amazon-verified-permissions-plans-pricing
-random_paper: 10
+random_paper: 12
 rate_limits:
-- limit_count: 5
+- limit_count: 27
   name: Amazon Verified Permissions Rate Limits
   slug: amazon-verified-permissions-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: Amazon Verified Permissions API Rules
+  rule_count: 69
+  severity_counts:
+    error: 67
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-verified-permissions-rules
 - authorship: generated
   effective_rule_count: 53
   extends:
@@ -481,45 +836,69 @@ rules:
     warn: 8
   slug: amazon-verified-permissions-spectral-rules
 score:
-  band: developing
-  composite: 52.3
+  band: exemplar
+  composite: 77.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.04
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 66.3
-    catalog_earned_first_party: 12.0
-    catalog_gap: 48.8
+    artifact_dirs: 42
+    catalog_earned: 85.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 25.0
-    contract_quality: 38.9
-    developer_ergonomics: 50.0
-    discoverability: 62.5
-    operational_transparency: 36.8
-  previous_composite: 52.3
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 79.7
+    developer_ergonomics: 78.0
+    discoverability: 82.1
+    operational_transparency: 71.4
+  previous_composite: 77.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 97.1
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 97.1
       total: 35
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/amazon-verified-permissions/amazon-verified-permissions-2026-06-20T171845.png
 security:
+- kind: authentication
+  name: Amazon Verified Permissions Authentication
+  slug: amazon-verified-permissions-authentication
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
   name: Amazon Verified Permissions Domain Security
   slug: amazon-verified-permissions-domain-security
@@ -532,6 +911,12 @@ security:
   name: Amazon Verified Permissions Trust Center
   slug: amazon-verified-permissions-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: authorize-request
+  slug: amazon-verified-permissions-authorize-request
+- name: set-up-policy-store
+  slug: amazon-verified-permissions-set-up-policy-store
 slug: amazon-verified-permissions
 tags:
 - Authorization

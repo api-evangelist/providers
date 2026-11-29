@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -52,81 +56,97 @@ api_count: 1
 apis:
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 4
   description: Dynamic data.
   name: Elexon Balancing Mechanism Dynamic API
   slug: elexon-balancing-mechanism-dynamic-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Physical data consists of PN, QPN, MILS, & MELS.
   name: Elexon Balancing Mechanism Physical API
   slug: elexon-balancing-mechanism-physical-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Adjustment actions (DISBSAD) for a given settlement period, or summarised by settlement period over a time range.
   name: Elexon Balancing Services Adjustment - Disaggregated API
   slug: elexon-balancing-services-adjustment-disaggregated-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Net balancing services adjustment data (NETBSAD), provided as a time series or filtered to events.
   name: Elexon Balancing Services Adjustment - Net API
   slug: elexon-balancing-services-adjustment-net-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 3
   description: Bid-offer acceptance data (BOALF).
   name: Elexon Bid-Offer Acceptances API
   slug: elexon-bid-offer-acceptances-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Bid-offer data.
   name: Elexon Bid-Offer API
   slug: elexon-bid-offer-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 152
   description: Raw datasets as received from the National Grid, with associated metadata. The output in JSON format matches IRIS, and can be used interchangeably with IRIS output.
   name: Elexon BMRS Datasets API
   slug: elexon-bmrs-datasets-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Credit Default Notice data.
   name: Elexon Credit Default Notice API
   slug: elexon-credit-default-notice-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 12
   description: The number of datapoints ingested for a dataset in a given period of time, grouped by settlement period.
   name: Elexon Data Status API
   slug: elexon-data-status-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 10
   description: GB electricity demand, including historic.
   name: Elexon Demand API
   slug: elexon-demand-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 8
   description: Current or historic demand forecasts.
   name: Elexon Demand Forecast API
   slug: elexon-demand-forecast-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 6
   description: GB electricity generation output, including historic.
   name: Elexon Generation API
   slug: elexon-generation-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 9
   description: Current or historic generation forecasts.
   name: Elexon Generation Forecast API
   slug: elexon-generation-forecast-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Provides an endpoint to check the health of the Insights API service.
   name: Elexon Health Check API
   slug: elexon-health-check-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Day-and-day-ahead indicated forecast, categorized as Indicated Generation (INDGEN), Indicated Demand (INDDEM), Imbalance (IMBALNGC) and Margin (MELNGC).
   name: Elexon Indicated Forecast API
   slug: elexon-indicated-forecast-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Data related to the settlement process.
   name: Elexon Indicative Imbalance Settlement API
   slug: elexon-indicative-imbalance-settlement-api
@@ -137,6 +157,7 @@ apis:
   slug: elexon-legacy-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 4
   description: Load shape period data and load shape totals data as calculated by the Load Shaping Service
   name: Elexon Load Shape API
   slug: elexon-load-shape-api
@@ -147,36 +168,43 @@ apis:
   slug: elexon-loss-of-load-probability-and-de-rated-margin-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 3
   description: Generating Plant Operating Margin forecast data, including historical views of data by publish time or forecast date.
   name: Elexon Margin Forecast API
   slug: elexon-margin-forecast-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Market Index prices filtered by time.
   name: Elexon Market Index API
   slug: elexon-market-index-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Short Term Operating Reserves (STOR) data, provided as a time series or filtered to events.
   name: Elexon Non-BM STOR API
   slug: elexon-non-bm-stor-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Balancing services volume data, filtered by BM Unit and time range.
   name: Elexon Non-BM Volumes API
   slug: elexon-non-bm-volumes-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Reference data which can be used to filter other API requests.
   name: Elexon Reference API
   slug: elexon-reference-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 6
   description: REMIT messages, including previous revisions.
   name: Elexon REMIT API
   slug: elexon-remit-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Rolling System Demand API from Elexon — 1 operation(s) for rolling system demand.
   name: Elexon Rolling System Demand API
   slug: elexon-rolling-system-demand-api
@@ -187,26 +215,31 @@ apis:
   slug: elexon-saa-datasets-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: SO-SO Prices (SOSO) data, filtered by start time.
   name: Elexon SO-SO Prices API
   slug: elexon-so-so-prices-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 3
   description: Generating Plant Operating Surplus forecast data, including historical views of data by publish time or forecast date.
   name: Elexon Surplus Forecast API
   slug: elexon-surplus-forecast-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 4
   description: Transmission System data.
   name: Elexon System API
   slug: elexon-system-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Transmission System forecasts
   name: Elexon System forecast API
   slug: elexon-system-forecast-api
 - baseURL: https://data.elexon.co.uk/bmrs/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Daily average & reference temperatures.
   name: Elexon Temperature API
   slug: elexon-temperature-api
@@ -386,6 +419,21 @@ common:
   title: ''
   type: FinOps
   url: finops/elexon-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/elexon/terms/elexon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elexon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elexon/eligibility/elexon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elexon-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/elexon/data-license/elexon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elexon-data-license.yml
 created: '2026-06-13'
 description: Elexon is the UK's Balancing and Settlement Code (BSC) Company, responsible for administering the electricity balancing and settlement arrangements in Great Britain. As the operator of the Balancing Mechanism Reporting Service (BMRS), Elexon publishes a publicly accessible REST API — the Insights Solution API — that provides free, no-key access to real-time and historical data from the UK electricity market. The API covers balancing mechanism dynamic and physical data per Balancing Mechanism Unit (BMU), bid-offer acceptances, balancing services adjustments, physical notifications, generation availability forecasts, settlement reports, meter readings, and UK market transparency data mandated under European legislation. All data is returned in JSON, XML, or CSV format. A companion near-real-time push service (IRIS — Insights Real-time Information Service) streams the same datasets over WebSocket/STOMP for latency-sensitive consumers. The API is freely accessible to industry participants
   and the public with no registration or API key required, and data may be reused with attribution ("Contains BMRS data © Elexon Limited copyright and database right").
@@ -1359,18 +1407,18 @@ modified: '2026-10-06'
 name: Elexon
 nav: Providers
 network: true
-overview: 'Elexon publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balancing Mechanism Dynamic API, Balancing Mechanism Physical API, Balancing Services Adjustment - Disaggregated API, and 29 more. Tagged areas include Electricity, Energy, UK Energy Market, Balancing Mechanism, and Settlement.
+overview: 'Elexon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Balancing Mechanism Dynamic API, Balancing Mechanism Physical API, Balancing Services Adjustment - Disaggregated API, and 29 more. Tagged areas include Electricity, Energy, UK Energy Market, Balancing Mechanism, and Settlement.
 
 
   The Elexon catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  Elexon''s developer surface includes developer portal, documentation, GitHub presence, engineering blog, support, and 13 more developer resources.'
+  Elexon''s developer surface includes developer portal, documentation, GitHub presence, engineering blog, support, and 16 more developer resources.'
 plans:
 - name: Elexon Plans Pricing
   plan_count: 1
   slug: elexon-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 3
   name: Elexon Rate Limits
@@ -1389,22 +1437,33 @@ rules:
   slug: elexon-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 13.2
+      score: 7.4
+      weight: 0.15
+    base: 35.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.9
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 53.3
     catalog_earned_first_party: 0.0
     catalog_gap: 61.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 21.3
     contract_governance: 9.8
-    contract_quality: 55.3
+    contract_quality: 60.3
     developer_ergonomics: 26.2
     discoverability: 66.1
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1413,7 +1472,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 32.4
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     contracts:
@@ -1426,9 +1485,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

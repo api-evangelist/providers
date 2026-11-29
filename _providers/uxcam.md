@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: quarter
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-11-06'
+  score: 39.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.uxcam.com/v2
@@ -217,6 +221,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/uxcam/terms/uxcam-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uxcam-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uxcam/privacy/uxcam-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uxcam-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/uxcam/eligibility/uxcam-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uxcam-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/uxcam/ai-preferences/uxcam-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/uxcam-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/uxcam/data-license/uxcam-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/uxcam-data-license.yml
 created: '2026-07-17'
 description: UXCam is a mobile-first product analytics and session replay platform that helps product, UX, and engineering teams understand how people actually use their apps. SDKs for Android, iOS, React Native, Flutter, Cordova, Xamarin/MAUI, NativeScript, and the web capture session recordings, heatmaps, gestures, crashes, and custom events with built-in PII occlusion, while the Data Access API exposes session, user, and event analytics programmatically and an official MCP server guides agent-driven SDK integration.
 image: https://github.com/uxcam.png
@@ -229,14 +258,14 @@ modified: '2026-07-21'
 name: UXCam
 nav: Providers
 network: true
-overview: 'UXCam publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Events API, Sessions API, and Users API. Tagged areas include Company, Product Analytics, Session Replay, Mobile Analytics, and Heatmaps.
+overview: 'UXCam publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Events API, Sessions API, and Users API. Tagged areas include Company, Product Analytics, Session Replay, Mobile Analytics, and Heatmaps.
 
 
   The UXCam catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  UXCam''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
-random_paper: 14
+  UXCam''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -252,23 +281,34 @@ rules:
   slug: uxcam-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 43.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.96
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 14.3
+    contract_quality: 16.1
     developer_ergonomics: 70.8
     discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 40.7
+    operational_transparency: 42.9
+  previous_composite: 46.0
   provenance:
     conformance: derived
     contracts:
@@ -288,8 +328,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -298,15 +338,15 @@ score:
 screenshot: https://apis.io/screenshots/uxcam/uxcam-2026-08-17T082703.png
 security:
 - kind: authentication
-  name: Uxcam Authentication
+  name: UXCam Authentication
   slug: uxcam-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Uxcam Domain Security
+  name: UXCam Domain Security
   slug: uxcam-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Uxcam Vulnerability Disclosure
+  name: UXCam Vulnerability Disclosure
   slug: uxcam-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

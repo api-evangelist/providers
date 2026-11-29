@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 11
   human_in_the_loop: 1
   name: Stainless Agentic Access
-  operation_count: 22
+  operation_count: 25
   slug: stainless-agentic-access
-  summary_line: 22 operations · 10 acting · 1 human-in-the-loop
+  summary_line: 25 operations · 11 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - description: Generate production-ready SDKs in TypeScript, Python, Go, Java, Kotlin, Ruby, C#, PHP, and Terraform from an OpenAPI specification. Stainless handles HTTP requests, retries with exponential backoff, s
@@ -372,7 +376,7 @@ modified: '2026-05-02'
 name: Stainless
 nav: Providers
 network: true
-overview: 'Stainless publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Build Target Outputs API, Builds API, Orgs API, and 9 more. Tagged areas include Code Generation, Documentation, Developer Experience, MCP, and Platform.
+overview: 'Stainless publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Build Target Outputs API, Builds API, Orgs API, and 9 more. Tagged areas include Code Generation, Documentation, Developer Experience, MCP, and Platform.
 
 
   The Stainless catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -383,7 +387,7 @@ plans:
 - name: Stainless Plans Pricing
   plan_count: 4
   slug: stainless-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Stainless Rate Limits
@@ -402,24 +406,41 @@ rules:
     warn: 2
   slug: stainless-rules
 score:
-  band: developing
-  composite: 53.5
+  band: strong
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.25
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 38
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 54.2
-    discoverability: 64.3
-    operational_transparency: 39.5
-  previous_composite: 55.8
+    contract_quality: 57.3
+    developer_ergonomics: 66.1
+    discoverability: 75.0
+    operational_transparency: 35.7
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -436,8 +457,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

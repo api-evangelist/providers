@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Greif website at www.greif.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
@@ -152,6 +156,11 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UCFa1IzCyPcTp-ckGTcIMwNw
+- group: other
+  href: https://artifacts.apis.io/greif/privacy/greif-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/greif-privacy-policy.yml
 created: '2026-03-24'
 description: Greif is an industrial packaging products and services leader with a vision to be the best performing customer service company in the world. Greif also offers digital tools such as the Greif Green Tool carbon footprint calculator and the Greif+ online platform for customers.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/greif.png
@@ -166,7 +175,7 @@ overview: 'Greif publishes 1 API contract indexed on the [APIs.io](https://apis.
   The Greif catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Greif''s developer surface includes authentication, engineering blog, support, YouTube channel, and 19 more developer resources.'
+  Greif''s developer surface includes authentication, engineering blog, support, YouTube channel, and 20 more developer resources.'
 plans:
 - name: Greif Plans Pricing
   plan_count: 0
@@ -187,7 +196,7 @@ press:
 - date: ''
   title: Greif Inc. Class A (GEF) reports earnings - Quartz
   url: https://qz.com/greif-inc-class-a-gef-reports-earnings-1851727534
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Greif Rate Limits
@@ -206,24 +215,41 @@ rules:
     warn: 3
   slug: greif-rules
 score:
-  band: emerging
-  composite: 25.3
+  band: thin
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.52
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 24.0
-    developer_ergonomics: 25.6
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 26.3
+    contract_quality: 28.6
+    developer_ergonomics: 30.4
+    discoverability: 67.9
+    operational_transparency: 9.5
+  previous_composite: 27.5
   provenance:
     conformance: derived
     mcp: derived
@@ -233,9 +259,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

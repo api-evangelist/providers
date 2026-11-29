@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The SoftwareSuggest software catalog is a browsable and searchable index of over 50,000 B2B software products across 800+ categories. Users can filter by category, features, pricing model, deployment '
@@ -121,19 +125,44 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/SoftwareSuggest/
+- group: other
+  href: https://artifacts.apis.io/softwaresuggest/privacy/softwaresuggest-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/softwaresuggest-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/softwaresuggest/terms/softwaresuggest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/softwaresuggest-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/softwaresuggest/eligibility/softwaresuggest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/softwaresuggest-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/softwaresuggest/ai-preferences/softwaresuggest-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/softwaresuggest-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/softwaresuggest/data-license/softwaresuggest-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/softwaresuggest-data-license.yml
 created: '2025-01-01'
 description: SoftwareSuggest is a business software discovery and recommendation platform that helps organizations find, compare, and select the right software solutions for their needs. Founded in 2014 by AppItSimple Infotek Pvt. Ltd. and headquartered in Ahmedabad, India, the platform covers over 800 software categories, lists more than 50,000 software products, and hosts over 40,000 verified user reviews. The platform serves both software buyers looking to evaluate and purchase solutions and software vendors seeking qualified leads and market visibility. SoftwareSuggest does not currently publish a public developer API but operates as a data provider via marketplaces such as Datarade for business data products.
 examples:
 - key_count: 17
-  name: Softwaresuggest Product Listing Example
+  name: SoftwareSuggest Product Listing Example
   slug: softwaresuggest-product-listing-example
 - key_count: 14
-  name: Softwaresuggest Review Example
+  name: SoftwareSuggest Review Example
   slug: softwaresuggest-review-example
 finops:
 - has_sources: false
   method: generated
-  name: Softwaresuggest Finops
+  name: SoftwareSuggest Finops
   primary_unit: request
   service_category: API
   slug: softwaresuggest-finops
@@ -147,7 +176,7 @@ json_schemas:
   property_count: 14
   slug: softwaresuggest-review
 json_structures:
-- name: Softwaresuggest Product Listing Structure
+- name: SoftwareSuggest Product Listing Structure
   property_count: 0
   slug: softwaresuggest-product-listing-structure
 jsonld:
@@ -166,15 +195,15 @@ overview: 'SoftwareSuggest is listed with 2 APIs on the [APIs.io](https://apis.i
   The SoftwareSuggest catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SoftwareSuggest''s developer surface includes documentation, developer portal, engineering blog, and 13 more developer resources.'
+  SoftwareSuggest''s developer surface includes documentation, developer portal, engineering blog, and 18 more developer resources.'
 plans:
-- name: Softwaresuggest Plans Pricing
+- name: SoftwareSuggest Plans Pricing
   plan_count: 3
   slug: softwaresuggest-plans-pricing
-random_paper: 13
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Softwaresuggest Rate Limits
+  name: SoftwareSuggest Rate Limits
   slug: softwaresuggest-rate-limits
 rules:
 - authorship: generated
@@ -190,9 +219,20 @@ rules:
   slug: softwaresuggest-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 21.7
+  composite: 23.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 23.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.1
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 52.3
     catalog_earned_first_party: 0.0
     catalog_gap: 62.8
@@ -200,12 +240,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 9.8
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 21.4
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -213,15 +253,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 21.7
+  previous_composite: 23.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -230,7 +271,7 @@ score:
 screenshot: https://apis.io/screenshots/softwaresuggest/softwaresuggest-2026-10-11T192605.png
 security:
 - kind: domain-security
-  name: Softwaresuggest Domain Security
+  name: SoftwareSuggest Domain Security
   slug: softwaresuggest-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: softwaresuggest

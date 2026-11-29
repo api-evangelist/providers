@@ -24,30 +24,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.1
-  scored_at: '2026-11-06'
+  score: 50.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Datalikers Com Agentic Access
+  name: datalikers-com Agentic Access
   operation_count: 32
   slug: datalikers-com-agentic-access
   summary_line: 32 operations
@@ -128,37 +132,7 @@ apis:
   description: The User v2 API from datalikers-com — 1 operation(s) for user v2.
   name: datalikers-com User v2 API
   slug: datalikers-com-user-v2-api
-- baseURL: https://api.datahyena.com
-  baseurl_source: declared
-  description: Acquisition and merger signals with acquirer, target, amount, and source context.
-  name: datalikers-com Acquisitions API
-  slug: datalikers-com-acquisitions-api
-- baseURL: https://api.datahyena.com
-  baseurl_source: declared
-  description: Company directory records with search and firmographic filters.
-  name: datalikers-com Companies API
-  slug: datalikers-com-companies-api
-- baseURL: https://api.datahyena.com
-  baseurl_source: declared
-  description: Executive job-change signals across tracked companies and people.
-  name: datalikers-com Exec Moves API
-  slug: datalikers-com-exec-moves-api
-- baseURL: https://api.datahyena.com
-  baseurl_source: declared
-  description: Funding rounds with company, investors, amount, round, and source context.
-  name: datalikers-com Funding Events API
-  slug: datalikers-com-funding-events-api
-- baseURL: https://api.datahyena.com
-  baseurl_source: declared
-  description: 'Hiring signals from company job boards: leadership openings, founding roles, team scaling, technology hiring (beta) and hard-to-fill roles, plus each company''s current hiring profile. Build-outs, surg'
-  name: datalikers-com Hiring Signals API
-  slug: datalikers-com-hiring-signals-api
-- baseURL: https://api.datahyena.com
-  baseurl_source: declared
-  description: Investor directory records with search, type, country, and domain filters.
-  name: datalikers-com Investors API
-  slug: datalikers-com-investors-api
-artifact_total: 31
+artifact_total: 26
 common:
 - group: agent
   href: https://artifacts.apis.io/datalikers-com/agentic-access/datalikers-com-agentic-access.yml
@@ -299,8 +273,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://datalikers.com/help/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/datalikers-com/terms/datalikers-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/datalikers-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/datalikers-com/privacy/datalikers-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datalikers-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datalikers-com/eligibility/datalikers-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/datalikers-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/datalikers-com/ai-preferences/datalikers-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/datalikers-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/datalikers-com/data-license/datalikers-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/datalikers-com-data-license.yml
 created: '2026-10-30'
 description: DataLikers provides a developer platform offering RESTful APIs and MCP server access to Instagram and TikTok data at scale. It includes a fast cache API, AI‑powered MCP server for Claude, and ready‑made datasets covering user profiles, posts, comments, hashtags, and more. The service emphasizes no rate limits, transparent pricing starting at $0.0003 per request, and tools for dataset building and face analysis, targeting developers and businesses needing large‑scale social media data.
+finops:
+- has_sources: true
+  method: derived
+  name: datalikers-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: datalikers-com-finops
+  template: true
 image: https://datalikers.com/assets/img/og-card.jpg
 jsonld:
 - class_count: 2
@@ -312,21 +319,21 @@ modified: '2026-10-30'
 name: datalikers-com
 nav: Providers
 network: true
-overview: 'datalikers-com publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comment API, Hashtag API, Highlight API, and 18 more. Tagged areas include Company, Data, Social Media, and Developer Platform.
+overview: 'datalikers-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Comment API, Hashtag API, Highlight API, and 12 more. Tagged areas include Company, Data, Social Media, and Developer Platform.
 
 
   The datalikers-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  datalikers-com''s developer surface includes authentication, changelog, API reference, documentation, pricing, engineering blog, support, and 23 more developer resources.'
+  datalikers-com''s developer surface includes authentication, changelog, API reference, documentation, pricing, engineering blog, support, and 28 more developer resources.'
 plans:
-- name: Datalikers Com Plans Pricing
+- name: datalikers-com Plans Pricing
   plan_count: 1
   slug: datalikers-com-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 6
-  name: Datalikers Com Rate Limits
+  name: datalikers-com Rate Limits
   slug: datalikers-com-rate-limits
 rules:
 - authorship: generated
@@ -342,29 +349,52 @@ rules:
     warn: 0
   slug: datalikers-com-rules
 scopes:
-- name: Datalikers Com Scopes
+- name: datalikers-com Scopes
   scope_count: 0
   slug: datalikers-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 43.4
+  band: strong
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.5
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 44
     catalog_earned: 62.0
     catalog_earned_first_party: 20.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 19.7
-    contract_quality: 40.8
-    developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 65.8
-  previous_composite: 53.4
+    contract_quality: 42.4
+    developer_ergonomics: 35.7
+    discoverability: 75.0
+    operational_transparency: 78.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -380,26 +410,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/datalikers-com/datalikers-com-2026-11-03T130226.png
 security:
 - kind: authentication
-  name: Datalikers Com Authentication
+  name: datalikers-com Authentication
   slug: datalikers-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Datalikers Com Domain Security
+  name: datalikers-com Domain Security
   slug: datalikers-com-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Datalikers Com Vulnerability Disclosure
+  name: datalikers-com Vulnerability Disclosure
   slug: datalikers-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

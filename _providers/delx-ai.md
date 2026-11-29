@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.4
-  scored_at: '2026-11-06'
+  score: 56.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 988
-  human_in_the_loop: 471
-  name: Delx Ai Agentic Access
+- acting_count: 948
+  human_in_the_loop: 14
+  name: Delx Agentic Access
   operation_count: 1002
   slug: delx-ai-agentic-access
-  summary_line: 1002 operations · 988 acting · 471 human-in-the-loop
+  summary_line: 1002 operations · 948 acting · 14 human-in-the-loop
 api_count: 2
 apis:
 - description: 'Remote MCP server (Streamable HTTP, protocol version 2025-06-18) at https://api.delx.ai/mcp with a compatibility alias at /v1/mcp (served with Deprecation and Sunset headers) and a core-tier endpoint '
@@ -59,6 +63,7 @@ apis:
   slug: delx-protocol-a2a-agent
 - baseURL: https://api.delx.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The A2a API from Delx — 2 operation(s) for a2a.
   name: Delx A2a API
   phrasing_intents:
@@ -72,6 +77,7 @@ apis:
   slug: delx-ai-a2a-api
 - baseURL: https://api.delx.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The agents API from Delx — 2 operation(s) for agents.
   name: Delx Agents API
   phrasing_intents:
@@ -85,6 +91,7 @@ apis:
   slug: delx-ai-agents-api
 - baseURL: https://api.delx.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The discovery API from Delx — 2 operation(s) for discovery.
   name: Delx Discovery API
   phrasing_intents:
@@ -130,6 +137,7 @@ apis:
   slug: delx-ai-protocol-api
 - baseURL: https://api.delx.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The reliability API from Delx — 1 operation(s) for reliability.
   name: Delx Reliability API
   phrasing_intents:
@@ -423,12 +431,37 @@ common:
   title: ''
   type: TrustCenter
   url: security/delx-ai-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/delx-ai/terms/delx-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/delx-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/delx-ai/privacy/delx-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/delx-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/delx-ai/eligibility/delx-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/delx-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/delx-ai/ai-preferences/delx-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/delx-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/delx-ai/data-license/delx-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/delx-ai-data-license.yml
 created: '2026-09-19'
 description: 'Delx is an independent, founder-led AI agent lab (David Batista) that publishes an agent-native stack on delx.ai: the free Delx Protocol for agent recovery, continuity, witness lineage and handoff (30 core MCP tools over Streamable HTTP at api.delx.ai/mcp, a JSON-RPC A2A endpoint at api.delx.ai/v1/a2a with a published agent card, a 15-operation OpenAPI 3.1 REST surface, and a CLI), plus Delx Commerce, a separate pay-per-result business of 987 x402/MPP-priced micro-utilities (image, speech, web extraction, data-quality, chain and agent-ops tools at $0.001-$0.08 USDC per call, settled on Base or Solana) described by a 987-operation OpenAPI 3.1 contract. Discovery is unusually complete for a small provider: RFC 9727 api-catalog, RFC 8414/9728 OAuth metadata, MCP server card, agentskills.io index, ARD ai-catalog, llms.txt, agents.txt, security.txt and an ERC-8004 on-chain agent identity are all served from the provider''s own hosts.'
 finops:
 - has_sources: true
   method: derived
-  name: Delx Ai Finops
+  name: Delx Finops
   primary_unit: call (usdc)
   service_category: ''
   slug: delx-ai-finops
@@ -446,21 +479,21 @@ modified: '2026-09-19'
 name: Delx
 nav: Providers
 network: true
-overview: 'Delx publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Agents API, Discovery API, and 7 more. Tagged areas include Agents, AI Agents, MCP, A2A, and x402.
+overview: 'Delx publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including A2a API, Agents API, Discovery API, and 7 more. Tagged areas include Agents, AI Agents, MCP, A2A, and x402.
 
 
   The Delx catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Delx''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 44 more developer resources.'
+  Delx''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 49 more developer resources.'
 plans:
-- name: Delx Ai Plans Pricing
+- name: Delx Plans Pricing
   plan_count: 8
   slug: delx-ai-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: Delx Ai Rate Limits
+  name: Delx Rate Limits
   slug: delx-ai-rate-limits
 rules:
 - authorship: generated
@@ -477,23 +510,40 @@ rules:
   slug: delx-ai-rules
 score:
   band: exemplar
-  composite: 69.4
+  composite: 73.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.2
+      facet: regulatory
+      mean: 15.1
+      score: 43.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.47
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 56.8
-    developer_ergonomics: 72.6
-    discoverability: 85.8
-    operational_transparency: 76.3
-  previous_composite: 75.7
+    contract_quality: 58.8
+    developer_ergonomics: 85.7
+    discoverability: 86.7
+    operational_transparency: 76.2
+  previous_composite: 73.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -509,29 +559,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 43.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/delx-ai/delx-ai-2026-10-11T103648.png
 security:
 - kind: authentication
-  name: Delx Ai Authentication
+  name: Delx Authentication
   slug: delx-ai-authentication
   summary_line: apiKey · 6 schemes
 - kind: domain-security
-  name: Delx Ai Domain Security
+  name: Delx Domain Security
   slug: delx-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Delx Ai Vulnerability Disclosure
+  name: Delx Vulnerability Disclosure
   slug: delx-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Delx Ai Trust Center
+  name: Delx Trust Center
   slug: delx-ai-trust-center
   summary_line: trust center published
 skill_count: 3

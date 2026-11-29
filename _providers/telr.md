@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
-  human_in_the_loop: 3
+  human_in_the_loop: 0
   name: Telr Agentic Access
   operation_count: 5
   slug: telr-agentic-access
-  summary_line: 5 operations · 4 acting · 3 human-in-the-loop
+  summary_line: 5 operations · 4 acting
 api_count: 1
 apis:
 - description: Marketplace / split-payment Service API for sub-merchant onboarding, multi-split payments, debit/credit of sub-merchant accounts, payouts, and transaction reconciliation. Authenticated with HTTP Basic
@@ -292,6 +296,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://telr.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/telr/terms/telr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/telr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/telr/privacy/telr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/telr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/telr/compliance/telr-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/telr-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/telr/eligibility/telr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/telr-eligibility.yml
 created: '2026-07-17'
 description: Telr is a Dubai-headquartered online payment gateway operating across the MENA region (UAE, Saudi Arabia, Bahrain, Jordan), supporting 120+ currencies and 30 languages. Its HTTPS/JSON gateway exposes a Hosted Payment Page, a Remote (direct) card and wallet API, repeat-billing agreements, mobile SDKs, and a newer REST Payments API - all PCI DSS v4.0 Level 1 and NESA certified.
 finops:
@@ -308,18 +332,18 @@ modified: '2026-10-06'
 name: Telr
 nav: Providers
 network: true
-overview: 'Telr publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agreements API, Hosted Payment Page API, Payments API, and 4 more. Tagged areas include Payments, Payment Gateway, Fintech, MENA, and United Arab Emirates.
+overview: 'Telr publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Agreements API, Hosted Payment Page API, Payments API, and 4 more. Tagged areas include Payments, Payment Gateway, Fintech, MENA, and United Arab Emirates.
 
 
   The Telr catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Telr''s developer surface includes authentication, documentation, engineering blog, sandbox, getting-started guide, support, pricing, and 32 more developer resources.'
+  Telr''s developer surface includes authentication, documentation, engineering blog, sandbox, getting-started guide, support, pricing, and 36 more developer resources.'
 plans:
 - name: Telr Plans Pricing
   plan_count: 8
   slug: telr-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 4
   name: Telr Rate Limits
@@ -339,22 +363,39 @@ rules:
   slug: telr-rules
 score:
   band: strong
-  composite: 65.7
+  composite: 64.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 19.5
+      score: 37.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.89
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 55.8
+    contract_quality: 56.1
     developer_ergonomics: 74.4
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -363,7 +404,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 63.6
+  previous_composite: 64.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -384,8 +425,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

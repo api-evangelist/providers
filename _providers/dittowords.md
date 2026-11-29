@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-11-06'
+  score: 42.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 34
+- acting_count: 35
   human_in_the_loop: 0
-  name: Dittowords Agentic Access
-  operation_count: 47
+  name: Ditto (dittowords.com) Agentic Access
+  operation_count: 52
   slug: dittowords-agentic-access
-  summary_line: 47 operations · 34 acting
+  summary_line: 52 operations · 35 acting
 api_count: 2
 apis:
 - baseURL: https://api.dittowords.com/v2
@@ -104,7 +108,7 @@ apis:
   description: The Styleguides API from Ditto (dittowords.com) — 2 operation(s) for styleguides.
   name: Ditto (dittowords.com) Styleguides API
   slug: dittowords-styleguides-api
-artifact_total: 17
+artifact_total: 18
 asyncapis:
 - description: ''
   name: Dittowords Webhooks
@@ -251,13 +255,21 @@ common:
   url: https://www.dittowords.com/
 created: '2026-10-27'
 description: Ditto is a content system for product copy, providing structured context behind every word to ensure accuracy, consistency, and on‑brand messaging across all channels. It leverages AI to generate, integrate, and ship product copy, supporting multilingual localization and brand guidelines by default.
+finops:
+- has_sources: true
+  method: derived
+  name: Ditto (dittowords.com) Finops
+  primary_unit: ''
+  service_category: ''
+  slug: dittowords-finops
+  template: true
 image: https://www.dittowords.com/assets/webflow/674e3a7fec86042fe6cf1e43/68a75848e908bcfc140ff92a_D.%20Logo.png
 layout: provider
 modified: '2026-10-27'
 name: Ditto (dittowords.com)
 nav: Providers
 network: true
-overview: 'Ditto (dittowords.com) publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Component Folders API, Components API, and 8 more. Tagged areas include Company, Artificial Intelligence, Content, Localization, and Software-as-a-Service.
+overview: 'Ditto (dittowords.com) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Activity API, Component Folders API, Components API, and 8 more. Tagged areas include Company, Artificial Intelligence, Content, Localization, and Software-as-a-Service.
 
 
   The Ditto (dittowords.com) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -265,10 +277,10 @@ overview: 'Ditto (dittowords.com) publishes 11 API contracts indexed on the [API
 
   Ditto (dittowords.com)''s developer surface includes CLI, changelog, authentication, support, pricing, engineering blog, getting-started guide, and 23 more developer resources.'
 plans:
-- name: Dittowords Plans Pricing
+- name: Ditto (dittowords.com) Plans Pricing
   plan_count: 3
   slug: dittowords-plans-pricing
-random_paper: 3
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -284,29 +296,46 @@ rules:
   slug: dittowords-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 15.1
+      score: 15.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 52.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.79
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 22.0
     contract_quality: 59.8
-    developer_ergonomics: 48.8
-    discoverability: 73.2
-    operational_transparency: 31.6
+    developer_ergonomics: 71.4
+    discoverability: 83.9
+    operational_transparency: 40.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.9
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -322,20 +351,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/dittowords/dittowords-2026-11-03T130812.png
 security:
 - kind: authentication
-  name: Dittowords Authentication
+  name: Ditto (dittowords.com) Authentication
   slug: dittowords-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Dittowords Domain Security
+  name: Ditto (dittowords.com) Domain Security
   slug: dittowords-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: dittowords

@@ -1,15 +1,20 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -20,32 +25,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
-  human_in_the_loop: 0
+- acting_count: 29
+  human_in_the_loop: 3
   name: Amazon Certificate Manager Agentic Access
-  operation_count: 4
+  operation_count: 40
   slug: amazon-certificate-manager-agentic-access
-  summary_line: 4 operations · 2 acting
-api_count: 1
+  summary_line: 40 operations · 29 acting · 3 human-in-the-loop
+api_count: 7
 apis:
 - baseURL: https://acm.amazonaws.com
   baseurl_source: declared
@@ -82,12 +91,88 @@ apis:
   description: The Certificate Manager Tag API from Amazon Certificate Manager — 4 operation(s) for certificate manager tag.
   name: Amazon Certificate Manager Certificate Manager Tag API
   slug: amazon-certificate-manager-tag-api
-artifact_total: 44
+artifact_total: 82
 collections:
 - collection_type: open
   name: Amazon Certificate Manager Certificates API
   slug: open-amazon-certificate-manager-certificates-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/amazon-certificate-manager/finops/amazon-certificate-manager-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amazon-certificate-manager-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-certificate-manager/rate-limits/amazon-certificate-manager-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-certificate-manager-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-certificate-manager/rules/amazon-certificate-manager-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-certificate-manager-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-certificate-manager/rules/amazon-certificate-manager-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-certificate-manager-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-certificate-manager/rules/amazon-certificate-manager-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-certificate-manager-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-certificate-manager/vocabulary/amazon-certificate-manager-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-certificate-manager-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-certificate-manager/data-model/amazon-certificate-manager-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-certificate-manager-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-certificate-manager/cli/amazon-certificate-manager-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-certificate-manager-cli.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/acm/latest/userguide/
+- group: other
+  href: https://artifacts.apis.io/amazon-certificate-manager/hosts/amazon-certificate-manager-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-certificate-manager-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-certificate-manager/vendors/amazon-certificate-manager-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-certificate-manager-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-certificate-manager/packages/amazon-certificate-manager-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-certificate-manager-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/cli/latest/reference/acm/index.html
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
+- group: auth
+  href: https://artifacts.apis.io/amazon-certificate-manager/authentication/amazon-certificate-manager-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/amazon-certificate-manager-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/amazon-certificate-manager/plans/amazon-certificate-manager-plans-pricing.yml
   title: ''
@@ -239,6 +324,26 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/amazon-certificate-manager-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-certificate-manager/terms/amazon-certificate-manager-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-certificate-manager-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-certificate-manager/compliance/amazon-certificate-manager-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-certificate-manager-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-certificate-manager/eligibility/amazon-certificate-manager-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-certificate-manager-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-certificate-manager/ai-preferences/amazon-certificate-manager-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-certificate-manager-ai-preferences.yml
 created: '2024-01-15'
 description: AWS Certificate Manager (ACM) handles the complexity of creating, storing, and renewing public and private SSL/TLS X.509 certificates and keys that protect your AWS websites and applications, enabling you to manage certificate lifecycles centrally.
 examples:
@@ -286,9 +391,114 @@ integrations:
 - description: Audit all ACM API calls via CloudTrail for compliance and security monitoring.
   name: AWS CloudTrail
 json_schemas:
+- name: AddTagsToCertificateRequest
+  property_count: 2
+  slug: amazon-certificate-manager-add-tags-to-certificate-request
 - name: Amazon Certificate Manager Certificate
   property_count: 13
   slug: amazon-certificate-manager-certificate
+- name: CreateAcmeDomainValidationRequest
+  property_count: 5
+  slug: amazon-certificate-manager-create-acme-domain-validation-request
+- name: CreateAcmeDomainValidationResponse
+  property_count: 1
+  slug: amazon-certificate-manager-create-acme-domain-validation-response
+- name: CreateAcmeEndpointRequest
+  property_count: 6
+  slug: amazon-certificate-manager-create-acme-endpoint-request
+- name: CreateAcmeExternalAccountBindingRequest
+  property_count: 5
+  slug: amazon-certificate-manager-create-acme-external-account-binding-request
+- name: DeleteAcmeDomainValidationRequest
+  property_count: 1
+  slug: amazon-certificate-manager-delete-acme-domain-validation-request
+- name: DeleteAcmeEndpointRequest
+  property_count: 1
+  slug: amazon-certificate-manager-delete-acme-endpoint-request
+- name: DeleteAcmeExternalAccountBindingRequest
+  property_count: 1
+  slug: amazon-certificate-manager-delete-acme-external-account-binding-request
+- name: DescribeAcmeAccountRequest
+  property_count: 2
+  slug: amazon-certificate-manager-describe-acme-account-request
+- name: DescribeAcmeAccountResponse
+  property_count: 1
+  slug: amazon-certificate-manager-describe-acme-account-response
+- name: DescribeAcmeEndpointRequest
+  property_count: 1
+  slug: amazon-certificate-manager-describe-acme-endpoint-request
+- name: DescribeAcmeExternalAccountBindingRequest
+  property_count: 1
+  slug: amazon-certificate-manager-describe-acme-external-account-binding-request
+- name: ListAcmeAccountsRequest
+  property_count: 3
+  slug: amazon-certificate-manager-list-acme-accounts-request
+- name: ListAcmeAccountsResponse
+  property_count: 2
+  slug: amazon-certificate-manager-list-acme-accounts-response
+- name: ListAcmeDomainValidationsRequest
+  property_count: 3
+  slug: amazon-certificate-manager-list-acme-domain-validations-request
+- name: ListAcmeDomainValidationsResponse
+  property_count: 2
+  slug: amazon-certificate-manager-list-acme-domain-validations-response
+- name: ListAcmeEndpointsRequest
+  property_count: 2
+  slug: amazon-certificate-manager-list-acme-endpoints-request
+- name: ListAcmeEndpointsResponse
+  property_count: 2
+  slug: amazon-certificate-manager-list-acme-endpoints-response
+- name: ListAcmeExternalAccountBindingsRequest
+  property_count: 3
+  slug: amazon-certificate-manager-list-acme-external-account-bindings-request
+- name: ListAcmeExternalAccountBindingsResponse
+  property_count: 2
+  slug: amazon-certificate-manager-list-acme-external-account-bindings-response
+- name: ListCertificateDomainValidationsRequest
+  property_count: 3
+  slug: amazon-certificate-manager-list-certificate-domain-validations-request
+- name: ListCertificateDomainValidationsResponse
+  property_count: 2
+  slug: amazon-certificate-manager-list-certificate-domain-validations-response
+- name: ListTagsForCertificateRequest
+  property_count: 1
+  slug: amazon-certificate-manager-list-tags-for-certificate-request
+- name: ListTagsForCertificateResponse
+  property_count: 1
+  slug: amazon-certificate-manager-list-tags-for-certificate-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-certificate-manager-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-certificate-manager-list-tags-for-resource-response
+- name: PutAccountConfigurationRequest
+  property_count: 2
+  slug: amazon-certificate-manager-put-account-configuration-request
+- name: RemoveTagsFromCertificateRequest
+  property_count: 2
+  slug: amazon-certificate-manager-remove-tags-from-certificate-request
+- name: RenewCertificateRequest
+  property_count: 1
+  slug: amazon-certificate-manager-renew-certificate-request
+- name: RequestCertificateRequest
+  property_count: 10
+  slug: amazon-certificate-manager-request-certificate-request
+- name: ResendValidationEmailRequest
+  property_count: 3
+  slug: amazon-certificate-manager-resend-validation-email-request
+- name: RevokeAcmeAccountRequest
+  property_count: 2
+  slug: amazon-certificate-manager-revoke-acme-account-request
+- name: RevokeAcmeExternalAccountBindingRequest
+  property_count: 1
+  slug: amazon-certificate-manager-revoke-acme-external-account-binding-request
+- name: UpdateAcmeDomainValidationRequest
+  property_count: 2
+  slug: amazon-certificate-manager-update-acme-domain-validation-request
+- name: UpdateAcmeEndpointRequest
+  property_count: 4
+  slug: amazon-certificate-manager-update-acme-endpoint-request
 - name: DescribeCertificateResponse
   property_count: 1
   slug: certificate-manager-describe-certificate-response
@@ -324,18 +534,22 @@ modified: '2026-06-20'
 name: Amazon Certificate Manager
 nav: Providers
 network: true
-overview: 'Amazon Certificate Manager publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Certificates API, Certificate Manager Acme Account API, Certificate Manager Acme Domain Validation API, and 4 more. Tagged areas include Amazon Web Services, Certificates, Encryption, Security, and SSL.
+overview: 'Amazon Certificate Manager is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Certificates API, Certificate Manager Acme Account API, Certificate Manager Acme Domain Validation API, and 4 more. Tagged areas include Amazon Web Services, Certificates, Encryption, Security, and SSL.
 
 
-  The Amazon Certificate Manager catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Certificate Manager catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Certificate Manager''s developer surface includes developer portal, documentation, support, engineering blog, developer console, signup flow, YouTube channel, and 27 more developer resources.'
+  Amazon Certificate Manager''s developer surface includes CLI, API reference, getting-started guide, authentication, developer portal, documentation, support, and 47 more developer resources.'
 plans:
 - name: Amazon Certificate Manager Plans Pricing
   plan_count: 12
   slug: amazon-certificate-manager-plans-pricing
-random_paper: 6
+random_paper: 22
+rate_limits:
+- limit_count: 50
+  name: Amazon Certificate Manager Rate Limits
+  slug: amazon-certificate-manager-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -349,6 +563,18 @@ rules:
     warn: 3
   slug: amazon-certificate-manager-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Amazon Certificate Manager API Rules
+  rule_count: 65
+  severity_counts:
+    error: 63
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-certificate-manager-rules
+- authorship: generated
   effective_rule_count: 73
   extends:
   - spectral:oas
@@ -361,52 +587,73 @@ rules:
     warn: 13
   slug: amazon-certificate-manager-spectral-rules
 score:
-  band: strong
-  composite: 66.3
+  band: exemplar
+  composite: 77.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.19
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 75.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    artifact_dirs: 43
+    catalog_earned: 90.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 71.3
-    developer_ergonomics: 60.7
-    discoverability: 73.2
-    operational_transparency: 28.9
+    contract_quality: 79.9
+    developer_ergonomics: 79.8
+    discoverability: 80.4
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.0
+  previous_composite: 77.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 85.7
-      total: 7
+      marker_coverage: 87.5
+      total: 8
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/amazon-certificate-manager/amazon-certificate-manager-2026-07-25T195941.png
 security:
+- kind: authentication
+  name: Amazon Certificate Manager Authentication
+  slug: amazon-certificate-manager-authentication
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
   name: Amazon Certificate Manager Domain Security
   slug: amazon-certificate-manager-domain-security

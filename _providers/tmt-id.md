@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Tmt Id Agentic Access
+  name: TMT ID Agentic Access
   operation_count: 17
   slug: tmt-id-agentic-access
   summary_line: 17 operations · 11 acting
@@ -53,23 +57,23 @@ apis:
   description: Authenticate user with MNO or OTP. These endpoints can be directly called by the users.
   name: TMT ID Authenticate API
   slug: tmt-id-authenticate-api
-- baseURL: https://api.tmtverify.com
-  baseurl_source: declared
+- baseURL: https://api.tmtvelocity.com/live
+  baseurl_source: contract
   description: The HTTP API API from TMT ID — 3 operation(s) for http api.
   name: TMT ID HTTP API
   slug: tmt-id-http-api-api
-- baseURL: https://api.tmtverify.com
-  baseurl_source: declared
+- baseURL: https://api.tmtid.com
+  baseurl_source: contract
   description: The HTTP API v1.3 API from TMT ID — 2 operation(s) for http api v1.3.
   name: TMT ID HTTP API v1.3 API
   slug: tmt-id-http-api-v1-3-api
-- baseURL: https://api.tmtverify.com
-  baseurl_source: declared
+- baseURL: https://api.tmtid.com
+  baseurl_source: contract
   description: The HTTP API v2.0 API from TMT ID — 3 operation(s) for http api v2.0.
   name: TMT ID HTTP API v2.0 API
   slug: tmt-id-http-api-v2-0-api
-- baseURL: https://api.tmtverify.com
-  baseurl_source: declared
+- baseURL: https://ea.api.phronesis.tech
+  baseurl_source: contract
   description: The Network Biometrics API from TMT ID — 1 operation(s) for network biometrics.
   name: TMT ID Network Biometrics API
   slug: tmt-id-network-biometrics-api
@@ -83,8 +87,8 @@ apis:
   description: The Standard API Call API from TMT ID — 1 operation(s) for standard api call.
   name: TMT ID Standard API Call API
   slug: tmt-id-standard-api-call-api
-- baseURL: https://api.tmtverify.com
-  baseurl_source: declared
+- baseURL: https://ea.api.phronesis.tech
+  baseurl_source: contract
   description: The v2 (deprecated) API from TMT ID — 2 operation(s) for v2 (deprecated).
   name: TMT ID v2 (deprecated) API
   slug: tmt-id-v2-deprecated-api
@@ -322,6 +326,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UCFSippD9W0TL_rNfk8ETCmQ
+- group: commercial
+  href: https://artifacts.apis.io/tmt-id/terms/tmt-id-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tmt-id-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tmt-id/privacy/tmt-id-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tmt-id-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tmt-id/eligibility/tmt-id-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tmt-id-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tmt-id/data-license/tmt-id-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tmt-id-data-license.yml
 created: '2026-07-25'
 description: 'TMT ID (trading name of TMT Analysis Limited, London) is a United Kingdom mobile number intelligence and anti-fraud data provider that sits between the mobile network operators and the businesses that need to trust a phone number. Founded in 2017 as TMT Analysis, it acquired Phronesis Technologies in 2023 and rebranded to TMT ID in 2024. It does not own network infrastructure; it aggregates operator, numbering-plan and ENUM data and resells it as real-time REST lookups — number validity and reachability, current network and portability, SIM-swap and device-change events, subscriber-data matching, risk scoring, telephony-fraud and routing intelligence, and silent network authentication as an alternative to SMS OTP. Its API posture is genuinely open by telecom standards: seven product APIs are documented publicly as ReDoc-rendered OpenAPI 3.0 documents at tmtid.com/developer with no login, and the Viteza portal offers self-serve signup with 500 free queries. Credentials for the
   production APIs are still issued through a commercial onboarding conversation rather than instant key generation. TMT ID states on its own site that it is a GSMA Open Gateway member, but it publishes no CAMARA-conformant API — its SIM-swap and network-authentication products ship under TMT ID''s own proprietary schemas, which is the honest position of most of the identity-and-antifraud layer of this market.'
@@ -331,14 +355,14 @@ modified: '2026-07-25'
 name: TMT ID
 nav: Providers
 network: true
-overview: 'TMT ID publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authenticate API, HTTP API, HTTP API v1.3 API, and 5 more. Tagged areas include Telecommunications, United Kingdom, Identity Verification, Mobile Identity, and SIM Swap.
+overview: 'TMT ID publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Authenticate API, HTTP API, HTTP API v1.3 API, and 5 more. Tagged areas include Telecommunications, United Kingdom, Identity Verification, Mobile Identity, and SIM Swap.
 
 
   The TMT ID catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TMT ID''s developer surface includes sandbox, authentication, documentation, developer portal, signup flow, engineering blog, support, and 39 more developer resources.'
-random_paper: 15
+  TMT ID''s developer surface includes sandbox, authentication, documentation, developer portal, signup flow, engineering blog, support, and 43 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -354,9 +378,26 @@ rules:
   slug: tmt-id-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.19
+      facet: regulatory
+      mean: 20.4
+      score: 35.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.44
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -364,12 +405,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 45.8
+    contract_quality: 49.9
     developer_ergonomics: 54.2
     discoverability: 78.6
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -378,7 +419,13 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 43.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -395,8 +442,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 35.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -404,19 +451,19 @@ score:
 screenshot: https://apis.io/screenshots/tmt-id/tmt-id-2026-08-17T082402.png
 security:
 - kind: authentication
-  name: Tmt Id Authentication
+  name: TMT ID Authentication
   slug: tmt-id-authentication
   summary_line: apiKey/http · 8 schemes
 - kind: domain-security
-  name: Tmt Id Domain Security
+  name: TMT ID Domain Security
   slug: tmt-id-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Tmt Id Vulnerability Disclosure
+  name: TMT ID Vulnerability Disclosure
   slug: tmt-id-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Tmt Id Trust Center
+  name: TMT ID Trust Center
   slug: tmt-id-trust-center
   summary_line: trust center published
 skill_count: 4

@@ -1,0 +1,202 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: deployed
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 9.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API & automation services referenced on the main site, but no machine‑readable contract was found.
+  name: Mike Fluff API
+  slug: mike-fluff-api
+artifact_total: 4
+common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.mikefluff.com/security/policy
+- group: agent
+  href: https://artifacts.apis.io/mikefluff-com/llms/mikefluff-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mikefluff-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/mikefluff-com/mcp/mikefluff-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/mikefluff-com-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/mikefluff-com/well-known/mikefluff-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/mikefluff-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/mikefluff-com/well-known/mikefluff-com-mikefluff-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/mikefluff-com-mikefluff-security.txt
+- group: agent
+  href: https://artifacts.apis.io/mikefluff-com/well-known/mikefluff-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mikefluff-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mikefluff-com/hosts/mikefluff-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mikefluff-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/mikefluff-com/vendors/mikefluff-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mikefluff-com-vendors.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.mikefluff.com/en/blog
+- group: auth
+  href: https://artifacts.apis.io/mikefluff-com/security/mikefluff-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/mikefluff-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/mikefluff-com/security/mikefluff-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/mikefluff-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.mikefluff.com/en
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.mikefluff.com/en/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.mikefluff.com/en/terms
+created: '2026-11-18'
+description: Mike Fluff provides AI automation and business process consulting services, offering courses, workshops, and custom solutions to help businesses leverage artificial intelligence for efficiency and growth. Founded in 2014 by Mikhail Savchenko, the company operates a content-rich site with articles, books, and a consulting practice, targeting small to medium enterprises seeking digital transformation.
+image: https://www.mikefluff.com/en/opengraph-image?361aee2c423f609e
+layout: provider
+mcp_servers:
+- description: Remote MCP server at www.mikefluff.com.
+  name: Mike Fluff MCP Server
+  slug: mikefluff-com-mcp-yml
+modified: '2026-11-18'
+name: Mike Fluff
+nav: Providers
+network: true
+overview: 'Mike Fluff is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Consulting, Automation, Business, and Education.
+
+
+  Mike Fluff''s developer surface includes engineering blog and 13 more developer resources.'
+random_paper: 17
+score:
+  band: emerging
+  composite: 12.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.2
+      weight: 0.15
+    base: 12.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.76
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.4
+    discoverability: 76.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 12.8
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Education & Research
+    regime_id: education
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Mike Fluff Domain Security
+  slug: mikefluff-com-domain-security
+  summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Mike Fluff Vulnerability Disclosure
+  slug: mikefluff-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: mikefluff-com
+tags:
+- Artificial Intelligence
+- Consulting
+- Automation
+- Business
+- Education
+- Small Business
+website: https://www.mikefluff.com/en
+---

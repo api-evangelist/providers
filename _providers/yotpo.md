@@ -15,33 +15,37 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -55,21 +59,71 @@ apis:
   baseurl_source: declared
   description: OAuth token exchange for app key + secret.
   name: Yotpo Authentication API
+  phrasing_intents:
+  - id: createAccessToken
+    intent: Get an OAuth utoken for the Reviews/UGC, SMS and Email APIs
+    question: How do I get a short-lived utoken to call the Reviews, SMS and Email APIs?
+  phrasing_ops: 1
   slug: yotpo-authentication-api
 - baseURL: https://api.yotpo.com
   baseurl_source: declared
   description: Loyalty and referrals customers, orders, and redemptions.
   name: Yotpo Loyalty API
+  phrasing_intents:
+  - id: getLoyaltyCustomer
+    intent: Get a loyalty customer's points balance
+    question: How many loyalty points does a customer have?
+  - id: createLoyaltyOrder
+    intent: Record a customer's order and award points
+    question: How do I award loyalty points for a customer's order?
+  - id: createRedemption
+    intent: Redeem a customer's points for a reward
+    question: How do I redeem a customer's loyalty points for a reward?
+  - id: listRedemptionOptions
+    intent: List loyalty redemption options
+    question: What rewards can customers redeem their points for?
+  phrasing_ops: 4
   slug: yotpo-loyalty-api
 - baseURL: https://api.yotpo.com
   baseurl_source: declared
   description: Reviews and user-generated content.
   name: Yotpo Reviews API
+  phrasing_intents:
+  - id: retrieveAllReviews
+    intent: List all reviews for a store
+    question: How do I pull every review from my store's app key?
+  - id: createReview
+    intent: Submit a customer review asynchronously
+    question: How do I submit a customer review for a product without waiting for a response?
+  - id: getProductBottomLine
+    intent: Get a product's average score and review count
+    question: What is the average review score and total number of reviews for a product?
+  phrasing_ops: 3
   slug: yotpo-reviews-api
 - baseURL: https://api.yotpo.com
   baseurl_source: declared
   description: Core API store sync and webhook subscriptions.
   name: Yotpo Subscriptions API
+  phrasing_intents:
+  - id: retrieveProducts
+    intent: List a store's products
+    question: Which products are set up in my store?
+  - id: createProduct
+    intent: Add a product to a store
+    question: How do I add a new product to my store?
+  - id: createOrder
+    intent: Record an order
+    question: How do I record a customer's order in my store?
+  - id: createOrUpdateCustomer
+    intent: Create or update a customer
+    question: How do I add a new customer to my store?
+  - id: retrieveWebhookSubscriptions
+    intent: List webhook subscriptions
+    question: Which webhooks are subscribed in my store?
+  - id: createWebhookSubscription
+    intent: Subscribe a webhook to an event
+    question: How do I send a webhook when a product is updated?
+  phrasing_ops: 6
   slug: yotpo-subscriptions-api
 artifact_total: 16
 collections:
@@ -162,7 +216,7 @@ modified: '2026-06-25'
 name: Yotpo
 nav: Providers
 network: true
-overview: 'Yotpo publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Loyalty API, Reviews API, and 1 more. Tagged areas include E-Commerce, Reviews, Loyalty, Retention Marketing, and UGC.
+overview: 'Yotpo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Loyalty API, Reviews API, and 1 more. Tagged areas include E-Commerce, Reviews, Loyalty, Retention Marketing, and UGC.
 
 
   The Yotpo catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -173,7 +227,7 @@ plans:
 - name: Yotpo Plans Pricing
   plan_count: 4
   slug: yotpo-plans-pricing
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 4
   name: Yotpo Rate Limits
@@ -193,23 +247,40 @@ rules:
   slug: yotpo-rules
 score:
   band: thin
-  composite: 34.0
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 30.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.6
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 44.1
+    contract_quality: 48.7
     developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 32.4
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     contracts:
@@ -222,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

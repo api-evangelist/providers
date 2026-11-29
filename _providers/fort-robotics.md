@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: FORT Manager API provides programmatic access to Fort Robotics' trust layer for physical AI, enabling safety controls and fleet analytics.
@@ -104,6 +108,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.fortrobotics.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/fort-robotics/terms/fort-robotics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fort-robotics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fort-robotics/privacy/fort-robotics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fort-robotics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fort-robotics/eligibility/fort-robotics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fort-robotics-eligibility.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -126,27 +145,38 @@ network: true
 overview: 'Fort Robotics is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Robotics, Artificial Intelligence, Safety, and Platform.
 
 
-  Fort Robotics'' developer surface includes documentation, changelog, authentication, getting-started guide, engineering blog, and 7 more developer resources.'
-random_paper: 13
+  Fort Robotics'' developer surface includes documentation, changelog, authentication, getting-started guide, engineering blog, and 10 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 18.4
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 23.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.22
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 4.5
-    contract_quality: 10.4
-    developer_ergonomics: 23.8
+    contract_quality: 12.4
+    developer_ergonomics: 35.7
     discoverability: 57.1
-    operational_transparency: 15.8
-  previous_composite: 23.4
+    operational_transparency: 14.3
+  previous_composite: 24.2
   provenance:
     conformance: derived
     contracts:
@@ -159,10 +189,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://prypco.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/prypco/terms/prypco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prypco-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prypco/privacy/prypco-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prypco-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prypco/eligibility/prypco-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prypco-eligibility.yml
 created: '2026-07-17'
 description: PRYPCO is a Dubai-based PropTech platform building an integrated real estate ecosystem for the United Arab Emirates. Its products include Blocks (fractional property investment starting from AED 500), Mint (blockchain-based tokenized real estate buying, selling, and trading, run in partnership with the Dubai Land Department), Mortgage (instant pre-approval and mortgage comparison), Golden Visa application assistance, a general property buy/sell/rent management service, and One (an agent platform with listing and commission tooling). PRYPCO Real Estate LLC is registered in Dubai, UAE. The company operates a consumer web and mobile product surface and publishes no public developer API; this profile is a company identity record in the API Evangelist network, surfaced as a portfolio company of General Catalyst and awaiting any future developer/API surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/prypco.png
@@ -76,13 +95,24 @@ network: true
 overview: 'Prypco is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, PropTech, Real Estate, Tokenization, and Fractional Investment.
 
 
-  Prypco''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 21
+  Prypco''s developer surface includes engineering blog, support, and 7 more developer resources.'
+random_paper: 19
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 11.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.41
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,11 +120,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -104,15 +134,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 10.3
+  previous_composite: 11.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

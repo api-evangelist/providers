@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Wix-platform Site MCP server Photys serves from its own production host. Nine tools over public site content — business details, in-site search, site API docs discovery, an anonymous visitor-token
@@ -118,14 +122,25 @@ plans:
 - name: Photys Therapeutics Plans Pricing
   plan_count: 0
   slug: photys-therapeutics-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Photys Therapeutics Rate Limits
   slug: photys-therapeutics-rate-limits
 score:
   band: emerging
-  composite: 12.6
+  composite: 12.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    base: 12.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.16
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -140,8 +155,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 12.6
+    operational_transparency: 4.8
+  previous_composite: 12.2
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -150,9 +165,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

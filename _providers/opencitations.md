@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Opencitations Agentic Access
+  name: OpenCitations Agentic Access
   operation_count: 9
   slug: opencitations-agentic-access
   summary_line: 9 operations
@@ -50,8 +54,8 @@ apis:
 - description: SPARQL endpoints for structured queries against the OpenCitations Meta and Index datasets. Provides access to the full Linked Open Data graph for both bibliographic metadata and citation entity data u
   name: OpenCitations SPARQL Endpoint
   slug: opencitations-sparql-endpoint
-- baseURL: https://api.opencitations.net/index/v2
-  baseurl_source: declared
+- baseURL: https://api.opencitations.net/meta/v1
+  baseurl_source: contract
   description: Operations for retrieving works by author
   name: OpenCitations Authors API
   slug: opencitations-authors-api
@@ -60,13 +64,13 @@ apis:
   description: Operations for retrieving citation metadata and counts
   name: OpenCitations Citations API
   slug: opencitations-citations-api
-- baseURL: https://api.opencitations.net/index/v2
-  baseurl_source: declared
+- baseURL: https://api.opencitations.net/meta/v1
+  baseurl_source: contract
   description: Operations for retrieving works by editor
   name: OpenCitations Editors API
   slug: opencitations-editors-api
-- baseURL: https://api.opencitations.net/index/v2
-  baseurl_source: declared
+- baseURL: https://api.opencitations.net/meta/v1
+  baseurl_source: contract
   description: Operations for retrieving bibliographic metadata
   name: OpenCitations Metadata API
   slug: opencitations-metadata-api
@@ -93,6 +97,11 @@ collections:
   name: OpenCitations Index REST Authors References API
   slug: open-opencitations-references-api
 common:
+- group: other
+  href: https://artifacts.apis.io/opencitations/capabilities/opencitations-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/opencitations-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -141,14 +150,14 @@ modified: '2026-09-16'
 name: OpenCitations
 nav: Providers
 network: true
-overview: 'OpenCitations publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authors API, Citations API, Editors API, and 3 more. Tagged areas include Citations, Scholarly, Research, Open Science, and Bibliometrics.
+overview: 'OpenCitations publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Authors API, Citations API, Editors API, and 3 more. Tagged areas include Citations, Scholarly, Research, Open Science, and Bibliometrics.
 
 
   The OpenCitations catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenCitations'' developer surface includes authentication and 3 more developer resources.'
-random_paper: 16
+  OpenCitations'' developer surface includes authentication and 4 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -164,9 +173,20 @@ rules:
   slug: opencitations-rules
 score:
   band: thin
-  composite: 27.4
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 28.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.48
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
@@ -176,11 +196,17 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 57.8
+    contract_quality: 64.4
     developer_ergonomics: 21.4
-    discoverability: 73.2
+    discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 27.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 27.5
   provenance:
     agentic_access: derived
     contracts:
@@ -193,9 +219,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -204,11 +230,11 @@ score:
 screenshot: https://apis.io/screenshots/opencitations/opencitations-2026-06-20T190921.png
 security:
 - kind: authentication
-  name: Opencitations Authentication
+  name: OpenCitations Authentication
   slug: opencitations-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Opencitations Domain Security
+  name: OpenCitations Domain Security
   slug: opencitations-domain-security
   summary_line: TLSv1.3
 slug: opencitations

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: 'RESTful API exposing Wynsure''s core insurance platform capabilities for integration with third-party systems. Provides programmatic access to policy administration, underwriting, billing, claims, and '
@@ -125,6 +129,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/wynsure
+- group: other
+  href: https://artifacts.apis.io/wynsure/privacy/wynsure-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wynsure-privacy-policy.yml
 created: '2024-01-01'
 description: Wynsure is an end-to-end insurance policy administration platform from Mphasis Wyde that delivers Quote-to-Claims capabilities across Group, Individual, Life, Annuities, Health, Disability, Accident, Dental, and Vision lines. The multi-language, multi-currency platform combines policy administration, underwriting, billing, claims, enrollment, broker distribution, and analytics with AI-powered modules such as the Wynsure Smart Underwriting Platform (WSUP), Underwriter Assist, and Intelligent Document Processing. Wynsure exposes RESTful APIs and SOA web services through a bundled Talend Enterprise Service Bus (ESB) as part of the Wynsure as a Service (WaaS) offering for integration with third-party systems.
 features:
@@ -180,21 +189,32 @@ network: true
 overview: 'Wynsure is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Insurtech, Policy Administration, Claims Management, and Billing.
 
 
-  Wynsure''s developer surface includes documentation, developer portal, support, and 12 more developer resources.'
+  Wynsure''s developer surface includes documentation, developer portal, support, and 13 more developer resources.'
 plans:
 - name: Wynsure Plans Pricing
   plan_count: 3
   slug: wynsure-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Wynsure Rate Limits
   slug: wynsure-rate-limits
 score:
   band: emerging
-  composite: 22.0
+  composite: 21.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.13
+      facet: regulatory
+      mean: 16.6
+      score: 17.5
+      weight: 0.15
+    base: 21.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.8
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 46.0
     catalog_earned_first_party: 0.0
     catalog_gap: 69.0
@@ -202,21 +222,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 31.0
     discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 22.0
+    operational_transparency: 21.4
+  previous_composite: 21.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

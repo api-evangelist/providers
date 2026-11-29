@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://<chaossearch
@@ -163,6 +167,21 @@ common:
   title: ''
   type: Website
   url: https://www.chaossearch.io/
+- group: commercial
+  href: https://artifacts.apis.io/chaossearch/terms/chaossearch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chaossearch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chaossearch/compliance/chaossearch-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/chaossearch-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/chaossearch/eligibility/chaossearch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chaossearch-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -181,7 +200,7 @@ description: ChaosSearch provides a live analytics platform that transforms clou
 finops:
 - has_sources: true
   method: derived
-  name: Chaossearch Finops
+  name: ChaosSearch Finops
   primary_unit: seat
   service_category: ''
   slug: chaossearch-finops
@@ -219,12 +238,12 @@ overview: 'ChaosSearch is listed with 3 APIs on the [APIs.io](https://apis.io/) 
   The ChaosSearch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ChaosSearch''s developer surface includes authentication, pricing, engineering blog, API reference, getting-started guide, documentation, and 17 more developer resources.'
+  ChaosSearch''s developer surface includes authentication, pricing, engineering blog, API reference, getting-started guide, documentation, and 20 more developer resources.'
 plans:
-- name: Chaossearch Plans Pricing
+- name: ChaosSearch Plans Pricing
   plan_count: 3
   slug: chaossearch-plans-pricing
-random_paper: 4
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -239,24 +258,41 @@ rules:
     warn: 1
   slug: chaossearch-rules
 score:
-  band: thin
-  composite: 36.8
+  band: developing
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.9
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 22.6
-    developer_ergonomics: 27.4
+    contract_quality: 26.1
+    developer_ergonomics: 42.9
     discoverability: 78.6
-    operational_transparency: 13.2
-  previous_composite: 45.1
+    operational_transparency: 23.8
+  previous_composite: 44.9
   provenance:
     conformance: derived
     contracts:
@@ -270,29 +306,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/chaossearch/chaossearch-2026-11-03T123842.png
 security:
 - kind: authentication
-  name: Chaossearch Authentication
+  name: ChaosSearch Authentication
   slug: chaossearch-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Chaossearch Domain Security
+  name: ChaosSearch Domain Security
   slug: chaossearch-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Chaossearch Vulnerability Disclosure
+  name: ChaosSearch Vulnerability Disclosure
   slug: chaossearch-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Chaossearch Trust Center
+  name: ChaosSearch Trust Center
   slug: chaossearch-trust-center
   summary_line: HIPAA, GDPR
 slug: chaossearch

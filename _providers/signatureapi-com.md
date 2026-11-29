@@ -21,30 +21,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.1
-  scored_at: '2026-11-06'
+  score: 61.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Signatureapi Com Agentic Access
+  name: signatureapi-com Agentic Access
   operation_count: 23
   slug: signatureapi-com-agentic-access
   summary_line: 23 operations · 12 acting
@@ -54,38 +58,119 @@ apis:
   baseurl_source: declared
   description: A **deliverable** is the final signed PDF generated after an envelope completes. It contains the signed documents and an audit trail.
   name: signatureapi-com Deliverables API
+  phrasing_intents:
+  - id: CreateDeliverable
+    intent: Create a deliverable from a completed envelope
+    question: How do I generate an extra deliverable from a completed envelope?
+  - id: ListEnvelopeDeliverables
+    intent: List deliverables for an envelope
+    question: What deliverables were created for an envelope?
+  - id: GetDeliverable
+    intent: Get a deliverable's status and download URL
+    question: Is my deliverable ready to download yet?
+  phrasing_ops: 3
   slug: signatureapi-com-deliverables-api
 - baseURL: https://api.signatureapi.com/v1
   baseurl_source: declared
   description: An **envelope** holds documents and recipients, and manages the signing process from start to finish. Create an envelope to send documents for signature.
   name: signatureapi-com Envelopes API
+  phrasing_intents:
+  - id: CreateEnvelope
+    intent: Create and send an envelope
+    question: How do I send a document out for signature?
+  - id: ListEnvelopes
+    intent: List envelopes in the account
+    question: Which envelopes have I sent out in Signature?
+  - id: GetEnvelope
+    intent: Get an envelope's status and details
+    question: Has a particular envelope been completed yet?
+  - id: UpdateEnvelope
+    intent: Change an envelope's label
+    question: Can I change the internal label on an envelope?
+  - id: DeleteEnvelope
+    intent: Delete an envelope
+    question: Can I permanently delete an envelope?
+  - id: CancelEnvelope
+    intent: Cancel an envelope
+    question: How do I stop an envelope that is still in progress?
+  phrasing_ops: 6
   slug: signatureapi-com-envelopes-api
 - baseURL: https://api.signatureapi.com/v1
   baseurl_source: declared
   description: An **event** records a change or action in your account. Events are delivered via webhooks and available through the API.
   name: signatureapi-com Events API
+  phrasing_intents:
+  - id: ListEnvelopeEvents
+    intent: List events for an envelope
+    question: What happened to a specific envelope, like signing and delivery events?
+  - id: ListRecipientEvents
+    intent: List events for a recipient
+    question: Did a specific recipient open, sign or bounce a document?
+  - id: ListEvents
+    intent: List all events across the account
+    question: What are the most recent events across my whole account?
+  phrasing_ops: 3
   slug: signatureapi-com-events-api
 - baseURL: https://api.signatureapi.com/v1
   baseurl_source: declared
   description: A **recipient** is a person who receives an envelope. Recipients can be signers, approvers, or preparers.
   name: signatureapi-com Recipients API
+  phrasing_intents:
+  - id: GetRecipient
+    intent: Check a recipient's signing progress
+    question: Has a particular recipient completed their signing yet?
+  - id: ReplaceRecipient
+    intent: Replace a recipient who can't sign
+    question: How do I swap in a new person for a recipient who bounced or stepped down?
+  - id: ResendRequest
+    intent: Resend an invitation to a recipient
+    question: Can I send the signing invitation to a recipient again after it bounced?
+  - id: CreateRecipientCeremony
+    intent: Create a signing ceremony for a recipient
+    question: How do I set up a signing ceremony for a recipient after the envelope is created?
+  phrasing_ops: 4
   slug: signatureapi-com-recipients-api
 - baseURL: https://api.signatureapi.com/v1
   baseurl_source: declared
   description: The Senders API from signatureapi-com — 2 operation(s) for senders.
   name: signatureapi-com Senders API
+  phrasing_intents:
+  - id: CreateSender
+    intent: Register a sender email for signing
+    question: How do I register a new email address so I can send envelopes?
+  - id: GetSender
+    intent: Check a sender's verification status
+    question: Has my sender email been verified yet?
+  - id: DeleteSender
+    intent: Delete a sender email
+    question: Can I stop using an email address on new envelopes?
+  phrasing_ops: 3
   slug: signatureapi-com-senders-api
 - baseURL: https://api.signatureapi.com/v1
   baseurl_source: declared
   description: An **upload** is a file stored in SignatureAPI for use as a document source in envelopes. Supports PDF, DOCX, and image files.
   name: signatureapi-com Uploads API
+  phrasing_intents:
+  - id: CreateUpload
+    intent: Upload a file for envelopes
+    question: How do I upload a file so I can use it as a document source in an envelope?
+  - id: GetUpload
+    intent: Get an upload's metadata
+    question: What format and size is an upload?
+  - id: GetUploadStructure
+    intent: Analyze an upload's structure
+    question: Are the placeholders and template fields in my DOCX template detected correctly?
+  - id: StoreUpload
+    intent: Make an upload permanent
+    question: How do I keep an uploaded file beyond its 24-hour expiry?
+  phrasing_ops: 4
   slug: signatureapi-com-uploads-api
 - baseURL: https://api.signatureapi.com/v1
   baseurl_source: declared
   description: The Webhooks API from signatureapi-com — 0 operation(s) for webhooks.
   name: signatureapi-com Webhooks API
   slug: signatureapi-com-webhooks-api
-artifact_total: 26
+artifact_total: 37
 asyncapis:
 - description: ''
   name: Signatureapi Com Webhooks
@@ -243,10 +328,49 @@ common:
   title: ''
   type: Website
   url: https://signatureapi.com/
+- group: commercial
+  href: https://artifacts.apis.io/signatureapi-com/terms/signatureapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/signatureapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/signatureapi-com/privacy/signatureapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/signatureapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/signatureapi-com/eligibility/signatureapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/signatureapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/signatureapi-com/ai-preferences/signatureapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/signatureapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/signatureapi-com/data-license/signatureapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/signatureapi-com-data-license.yml
 created: '2026-10-31'
 description: SignatureAPI provides a modern electronic signature API that enables developers to integrate e‑signatures into applications and workflows at scale. The platform offers API endpoints for document creation, template management, envelope handling, and compliance features such as HIPAA, SOC2, GDPR, and CCPA. It includes AI Toolkit integrations, low‑cost pricing, and extensive documentation, making it suitable for businesses seeking automated signing solutions.
+finops:
+- has_sources: true
+  method: derived
+  name: signatureapi-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: signatureapi-com-finops
+  template: false
 image: https://signatureapi.com/og-image.jpg
 json_schemas:
+- name: Deliverable
+  property_count: 0
+  slug: signatureapi-com-deliverable-deliverable-input
+- name: Deliverable
+  property_count: 0
+  slug: signatureapi-com-deliverable-deliverable
 - name: Envelope
   property_count: 15
   slug: signatureapi-com-envelope-envelope-input
@@ -265,6 +389,30 @@ json_schemas:
 - name: Recipient
   property_count: 0
   slug: signatureapi-com-recipient-recipient
+- name: Sender Input
+  property_count: 1
+  slug: signatureapi-com-sender-sender-input
+- name: Sender
+  property_count: 4
+  slug: signatureapi-com-sender-sender
+- name: Pagination Links
+  property_count: 2
+  slug: signatureapi-com-shared-pagination-links
+- name: Upload Key
+  property_count: 0
+  slug: signatureapi-com-upload-key
+- name: Permanent Upload
+  property_count: 8
+  slug: signatureapi-com-upload-permanent-upload
+- name: Structure
+  property_count: 0
+  slug: signatureapi-com-upload-structure
+- name: Temporary Upload
+  property_count: 8
+  slug: signatureapi-com-upload-temporary-upload
+- name: Upload.Upload
+  property_count: 0
+  slug: signatureapi-com-upload-upload
 jsonld:
 - class_count: 116
   name: Signatureapi Com Context
@@ -275,21 +423,21 @@ modified: '2026-10-31'
 name: signatureapi-com
 nav: Providers
 network: true
-overview: 'signatureapi-com publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Deliverables API, Envelopes API, Events API, and 4 more. Tagged areas include Company, E-Signature, Software-as-a-Service, Compliance, and Automation.
+overview: 'signatureapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Deliverables API, Envelopes API, Events API, and 4 more. Tagged areas include Company, E-Signature, Software-as-a-Service, Compliance, and Automation.
 
 
   The signatureapi-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  signatureapi-com''s developer surface includes authentication, support, pricing, documentation, changelog, engineering blog, getting-started guide, and 26 more developer resources.'
+  signatureapi-com''s developer surface includes authentication, support, pricing, documentation, changelog, engineering blog, getting-started guide, and 31 more developer resources.'
 plans:
-- name: Signatureapi Com Plans Pricing
+- name: signatureapi-com Plans Pricing
   plan_count: 3
   slug: signatureapi-com-plans-pricing
-random_paper: 0
+random_paper: 18
 rate_limits:
 - limit_count: 2
-  name: Signatureapi Com Rate Limits
+  name: signatureapi-com Rate Limits
   slug: signatureapi-com-rate-limits
 rules:
 - authorship: generated
@@ -305,24 +453,47 @@ rules:
     warn: 1
   slug: signatureapi-com-rules
 score:
-  band: strong
-  composite: 54.4
+  band: exemplar
+  composite: 67.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.82
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 82.8
+    artifact_dirs: 38
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 1.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 74.5
-    developer_ergonomics: 43.5
-    discoverability: 67.0
-    operational_transparency: 44.7
-  previous_composite: 64.8
+    contract_quality: 81.4
+    developer_ergonomics: 66.1
+    discoverability: 85.7
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -344,22 +515,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/signatureapi-com/signatureapi-com-2026-11-03T143158.png
 security:
 - kind: authentication
-  name: Signatureapi Com Authentication
+  name: signatureapi-com Authentication
   slug: signatureapi-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Signatureapi Com Domain Security
+  name: signatureapi-com Domain Security
   slug: signatureapi-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

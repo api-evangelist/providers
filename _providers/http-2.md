@@ -40,7 +40,7 @@ name: HTTP/2
 nav: Providers
 network: true
 overview: HTTP/2 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Binary Framing, HPACK, HTTP, HTTP/2, and IETF.
-random_paper: 15
+random_paper: 23
 screenshot: https://apis.io/screenshots/http-2/http-2-2026-06-20T182904.png
 slug: http-2
 tags:

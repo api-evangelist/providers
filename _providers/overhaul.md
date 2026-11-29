@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Create and manage shipments and receive status-based data updates, including risk summaries, driver details and next-delivery insights. Marketed as part of Overhaul's tiered API subscription. No publi
@@ -130,6 +134,26 @@ common:
   title: ''
   type: Packages
   url: packages/overhaul-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/overhaul/terms/overhaul-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/overhaul-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/overhaul/privacy/overhaul-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/overhaul-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/overhaul/eligibility/overhaul-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/overhaul-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/overhaul/data-license/overhaul-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/overhaul-data-license.yml
 created: '2026-08-02'
 description: Overhaul is an Austin, Texas based supply-chain visibility, integrity and risk-management platform founded in 2016 that monitors and protects in-transit cargo for global enterprises across pharmaceuticals and life sciences, consumer electronics, AI hardware, automotive, manufacturing, retail and food and beverage. The platform combines data-agnostic multi-modal tracking (customer-owned or Overhaul-supplied IoT loggers, tags and sensors), real-time risk scoring, cold-chain and compliance monitoring, and a 24/7 global risk operations response capability. Product surfaces include Shipment Manager, Shipment Connect and Shipment Connect Go, Risk Monitor, FraudWatch carrier and driver verification, PartView, VINView, InventoryView, DamageView, Asset Manager, SecureBOL and RiskGPT. Overhaul markets a family of transportation and logistics APIs — Shipment, Device, Risk Event, ETA, and FraudWatch carrier performance and risk scoring — sold as a tiered subscription plus standalone offerings,
   but publishes no public developer portal, OpenAPI definition or self-serve API documentation; API access is provisioned to customers.
@@ -139,16 +163,27 @@ modified: '2026-08-02'
 name: Overhaul
 nav: Providers
 network: true
-overview: 'Overhaul is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Supply Chain, Supply Chain Visibility, Logistics, Transportation, and cargo-security.
+overview: 'Overhaul is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Supply Chain, Supply Chain Visibility, Logistics, Transportation, and Cargo Security.
 
 
-  Overhaul''s developer surface includes engineering blog, support, changelog, and 13 more developer resources.'
-random_paper: 6
+  Overhaul''s developer surface includes engineering blog, support, changelog, and 17 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 22.0
+  composite: 23.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 23.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.51
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -156,13 +191,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 78.6
-    operational_transparency: 34.2
-  previous_composite: 22.0
+    operational_transparency: 33.3
+  previous_composite: 23.5
   provenance:
     conformance: first-party
   regulatory:
@@ -170,9 +205,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -194,7 +229,7 @@ tags:
 - Supply Chain Visibility
 - Logistics
 - Transportation
-- cargo-security
+- Cargo Security
 - Risk Management
 - Fraud Prevention
 - Cold Chain

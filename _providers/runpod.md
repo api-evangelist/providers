@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 2
-  name: Runpod Agentic Access
+  name: RunPod Agentic Access
   operation_count: 37
   slug: runpod-agentic-access
   summary_line: 37 operations · 22 acting · 2 human-in-the-loop
@@ -58,41 +62,163 @@ apis:
   baseurl_source: declared
   description: The Billing API from RunPod — 3 operation(s) for billing.
   name: RunPod Billing API
+  phrasing_intents:
+  - id: getBillingPods
+    intent: Get pod billing data
+    question: How much have I been charged for GPU pods?
+  - id: getBillingEndpoints
+    intent: Get serverless endpoint billing
+    question: How much have I been charged for serverless endpoints?
+  - id: getBillingNetworkVolumes
+    intent: Get network volume billing
+    question: How much have I been charged for network volumes?
+  phrasing_ops: 3
   slug: runpod-billing-api
 - baseURL: https://rest.runpod.io/v1
   baseurl_source: declared
   description: The Containerregistryauth API from RunPod — 2 operation(s) for containerregistryauth.
   name: RunPod Containerregistryauth API
+  phrasing_intents:
+  - id: listContainerRegistryAuth
+    intent: List container registry auth entries
+    question: Which container registry credentials are configured for my account?
+  - id: createContainerRegistryAuth
+    intent: Add a container registry credential
+    question: How do I add a Docker registry credential so I can pull images?
+  - id: getContainerRegistryAuth
+    intent: Get a container registry credential
+    question: What registry URL and credentials does a specific entry use?
+  - id: deleteContainerRegistryAuth
+    intent: Delete a container registry credential
+    question: How do I remove a registry credential I no longer use?
+  phrasing_ops: 4
   slug: runpod-containerregistryauth-api
 - baseURL: https://rest.runpod.io/v1
   baseurl_source: declared
   description: The Docs API from RunPod — 1 operation(s) for docs.
   name: RunPod Docs API
+  phrasing_intents:
+  - id: getDocs
+    intent: Open the interactive API docs
+    question: Where is the interactive API reference hosted?
+  phrasing_ops: 1
   slug: runpod-docs-api
 - baseURL: https://rest.runpod.io/v1
   baseurl_source: declared
   description: The Endpoints API from RunPod — 3 operation(s) for endpoints.
   name: RunPod Endpoints API
+  phrasing_intents:
+  - id: listEndpoints
+    intent: List serverless endpoints
+    question: Which serverless endpoints do I have deployed?
+  - id: createEndpoint
+    intent: Create a serverless endpoint
+    question: How do I deploy a new serverless endpoint?
+  - id: getEndpoint
+    intent: Get a serverless endpoint
+    question: What are the settings of one serverless endpoint?
+  - id: patchEndpoint
+    intent: Update a serverless endpoint
+    question: Can I change an endpoint's settings without redeploying?
+  - id: deleteEndpoint
+    intent: Delete a serverless endpoint
+    question: How do I remove a serverless endpoint?
+  - id: updateEndpoint
+    intent: Apply an endpoint update
+    question: What happens to an endpoint after I apply its update?
+  phrasing_ops: 6
   slug: runpod-endpoints-api
 - baseURL: https://rest.runpod.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from RunPod — 1 operation(s) for openapi.json.
   name: RunPod Openapi.json API
+  phrasing_intents:
+  - id: getOpenAPISpec
+    intent: Get the OpenAPI specification
+    question: Where can I download the OpenAPI spec for the RunPod API?
+  phrasing_ops: 1
   slug: runpod-openapi-json-api
 - baseURL: https://rest.runpod.io/v1
   baseurl_source: declared
   description: The Pods API from RunPod — 7 operation(s) for pods.
   name: RunPod Pods API
+  phrasing_intents:
+  - id: listPods
+    intent: List GPU pods
+    question: Which GPU pods am I running?
+  - id: createPod
+    intent: Create a GPU pod
+    question: How do I spin up a new GPU pod?
+  - id: getPod
+    intent: Get a pod's status and details
+    question: Is my pod running, and what resources does it have?
+  - id: patchPod
+    intent: Update a pod's settings
+    question: Can I change a pod's name or settings without recreating it?
+  - id: deletePod
+    intent: Delete a pod
+    question: How do I tear down a pod I no longer need?
+  - id: updatePod
+    intent: Apply a pod update
+    question: How do I apply an update to a pod I already created?
+  - id: startPod
+    intent: Start a pod
+    question: How do I start a stopped pod?
+  - id: stopPod
+    intent: Stop a pod
+    question: How do I stop a pod I'm not using right now?
+  phrasing_ops: 10
   slug: runpod-pods-api
 - baseURL: https://rest.runpod.io/v1
   baseurl_source: declared
   description: The Templates API from RunPod — 3 operation(s) for templates.
   name: RunPod Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List GPU pod templates
+    question: Which GPU pod templates are available to me?
+  - id: createTemplate
+    intent: Create a GPU pod template
+    question: How do I save a custom GPU pod template?
+  - id: getTemplate
+    intent: Get a GPU pod template
+    question: What settings does a particular pod template have?
+  - id: patchTemplate
+    intent: Update a pod template's settings
+    question: Can I change the GPU or memory of an existing pod template?
+  - id: deleteTemplate
+    intent: Delete a GPU pod template
+    question: How do I remove a pod template I no longer use?
+  - id: updateTemplate
+    intent: Apply a pod template update
+    question: What happens when I apply a template update to a pod?
+  phrasing_ops: 6
   slug: runpod-templates-api
 - baseURL: https://api.runpod.io/graphql
   baseurl_source: declared
   description: The Network Volumes API from RunPod — 3 operation(s) for network volumes.
   name: RunPod Network Volumes API
+  phrasing_intents:
+  - id: listNetworkVolumes
+    intent: List network volumes
+    question: Which network volumes exist on my account?
+  - id: createNetworkVolume
+    intent: Create a network volume
+    question: How do I create a new network volume?
+  - id: getNetworkVolume
+    intent: Get a network volume
+    question: What are the details of one network volume?
+  - id: patchNetworkVolume
+    intent: Update a network volume
+    question: Can I patch a network volume's settings?
+  - id: deleteNetworkVolume
+    intent: Delete a network volume
+    question: How do I delete a network volume?
+  - id: updateNetworkVolume
+    intent: Apply a network volume update
+    question: How do I apply a network volume update?
+  phrasing_ops: 6
   slug: runpod-network-volumes-api
 artifact_total: 38
 collections:
@@ -240,6 +366,31 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.runpod.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/runpod/terms/runpod-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/runpod-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/runpod/privacy/runpod-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/runpod-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/runpod/eligibility/runpod-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/runpod-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/runpod/ai-preferences/runpod-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/runpod-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/runpod/data-license/runpod-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/runpod-data-license.yml
 created: '2026-05-23'
 description: RunPod is a managed GPU cloud and serverless inference platform offering on-demand and persistent GPU Pods, autoscaling Serverless endpoints, network volumes, container templates, and a REST + GraphQL control plane for provisioning H100, H200, B200, A100, L40S, and consumer RTX GPUs. RunPod targets AI/ML developers who need flexible, per-second-billed GPU compute for training, fine-tuning, and inference workloads.
 features:
@@ -256,7 +407,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Runpod Finops
+  name: RunPod Finops
   primary_unit: gpu hour
   service_category: ''
   slug: runpod-finops
@@ -282,24 +433,24 @@ modified: '2026-05-23'
 name: RunPod
 nav: Providers
 network: true
-overview: 'RunPod publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Containerregistryauth API, Docs API, and 7 more. Tagged areas include Artificial Intelligence, Cloud, Compute, GPU, and Inference.
+overview: 'RunPod publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Billing API, Containerregistryauth API, Docs API, and 7 more. Tagged areas include Artificial Intelligence, Cloud, Compute, GPU, and Inference.
 
 
   The RunPod catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  RunPod''s developer surface includes authentication, documentation, developer portal, signup flow, pricing, engineering blog, support, and 19 more developer resources.'
+  RunPod''s developer surface includes authentication, documentation, developer portal, signup flow, pricing, engineering blog, support, and 24 more developer resources.'
 plans:
-- name: Runpod Plans Pricing
+- name: RunPod Plans Pricing
   plan_count: 18
   slug: runpod-plans-pricing
-- name: Runpod Price Estimates
+- name: RunPod Price Estimates
   plan_count: 0
   slug: runpod-price-estimates
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 2
-  name: Runpod Rate Limits
+  name: RunPod Rate Limits
   slug: runpod-rate-limits
 rules:
 - authorship: generated
@@ -315,24 +466,41 @@ rules:
     warn: 1
   slug: runpod-rules
 score:
-  band: developing
-  composite: 53.7
+  band: strong
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.01
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 31
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 89.4
     contract_governance: 13.6
-    contract_quality: 53.7
+    contract_quality: 60.7
     developer_ergonomics: 52.4
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 52.4
+    operational_transparency: 28.6
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     contracts:
@@ -346,9 +514,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -356,15 +524,15 @@ score:
 screenshot: https://apis.io/screenshots/runpod/runpod-2026-06-20T193259.png
 security:
 - kind: authentication
-  name: Runpod Authentication
+  name: RunPod Authentication
   slug: runpod-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Runpod Domain Security
+  name: RunPod Domain Security
   slug: runpod-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Runpod Trust Center
+  name: RunPod Trust Center
   slug: runpod-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: runpod

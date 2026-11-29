@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Gregbenza Ai Agentic Access
+  name: gregbenza-ai Agentic Access
   operation_count: 5
   slug: gregbenza-ai-agentic-access
   summary_line: 5 operations · 2 acting
@@ -53,6 +57,7 @@ api_count: 1
 apis:
 - baseURL: https://gregbenza.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Meet API from gregbenza-ai — 4 operation(s) for meet.
   name: gregbenza-ai Meet API
   slug: gregbenza-ai-meet-api
@@ -148,7 +153,7 @@ overview: 'gregbenza-ai publishes 1 API contract indexed on the [APIs.io](https:
 
 
   gregbenza-ai''s developer surface includes sandbox, API reference, getting-started guide, and 12 more developer resources.'
-random_paper: 20
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -163,26 +168,43 @@ rules:
     warn: 1
   slug: gregbenza-ai-rules
 scopes:
-- name: Gregbenza Ai Scopes
+- name: gregbenza-ai Scopes
   scope_count: 0
   slug: gregbenza-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 23.1
+  band: thin
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.27
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 38.6
-    developer_ergonomics: 19.5
+    contract_quality: 44.0
+    developer_ergonomics: 32.6
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -191,7 +213,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.7
+  previous_composite: 26.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -207,9 +229,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -217,11 +239,11 @@ score:
 screenshot: https://apis.io/screenshots/gregbenza-ai/gregbenza-ai-2026-11-03T133039.png
 security:
 - kind: authentication
-  name: Gregbenza Ai Authentication
+  name: gregbenza-ai Authentication
   slug: gregbenza-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Gregbenza Ai Domain Security
+  name: gregbenza-ai Domain Security
   slug: gregbenza-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

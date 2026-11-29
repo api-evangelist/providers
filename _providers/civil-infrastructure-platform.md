@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 9.5
-  scored_at: '2026-11-06'
+  score: 11.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The CIP Kernel is a Super Long-Term Support (SLTS) Linux kernel branch maintained for ten or more years, providing a stable base for industrial systems that must remain in service across multi-decade '
@@ -278,7 +282,7 @@ modified: '2026-09-16'
 name: Civil Infrastructure Platform
 nav: Providers
 network: true
-overview: 'Civil Infrastructure Platform publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Embedded, Industrial, Infrastructure, Linux, and Linux Foundation.
+overview: 'Civil Infrastructure Platform publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs. Tagged areas include Embedded, Industrial, Infrastructure, Linux, and Linux Foundation.
 
 
   The Civil Infrastructure Platform catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -289,7 +293,7 @@ plans:
 - name: Civil Infrastructure Platform Plans Pricing
   plan_count: 0
   slug: civil-infrastructure-platform-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Civil Infrastructure Platform Rate Limits
@@ -309,9 +313,26 @@ rules:
   slug: civil-infrastructure-platform-rules
 score:
   band: thin
-  composite: 34.8
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.78
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 41.8
     catalog_earned_first_party: 0.0
     catalog_gap: 73.3
@@ -319,13 +340,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 31.9
     contract_governance: 29.5
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 37.5
     discoverability: 71.4
-    operational_transparency: 28.9
-  previous_composite: 34.8
+    operational_transparency: 28.6
+  previous_composite: 33.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -336,8 +357,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

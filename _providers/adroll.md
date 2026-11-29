@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: REST API for managing AdRoll advertisers, campaigns, ads, audience segments, and reporting on the NextRoll platform. Supports OAuth 2.0 flows and Personal Access Tokens with the client API key sent as
@@ -239,12 +243,42 @@ common:
   title: ''
   type: Packages
   url: packages/adroll-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/adroll/terms/adroll-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adroll-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adroll/privacy/adroll-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adroll-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adroll/compliance/adroll-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/adroll-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/adroll/eligibility/adroll-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adroll-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adroll/ai-preferences/adroll-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adroll-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adroll/data-license/adroll-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adroll-data-license.yml
 created: '2026-05-11'
 description: AdRoll is a display advertising and retargeting platform from NextRoll that helps direct-to-consumer brands run cross-channel display, social, and email campaigns from a single dashboard powered by the BidIQ machine learning bidder. The platform manages audience segmentation, creative serving, and attribution across the open web and major social networks. The NextRoll API for AdRoll exposes campaign, ad, audience, and reporting endpoints using OAuth 2.0 or Personal Access Token authentication.
 finops:
 - has_sources: true
   method: derived
-  name: Adroll Finops
+  name: AdRoll Finops
   primary_unit: ''
   service_category: ''
   slug: adroll-finops
@@ -262,26 +296,37 @@ network: true
 overview: 'AdRoll is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Display Advertising, Retargeting, Marketing, and AdTech.
 
 
-  AdRoll''s developer surface includes engineering blog, documentation, pricing, signup flow, API reference, getting-started guide, support, and 33 more developer resources.'
+  AdRoll''s developer surface includes engineering blog, documentation, pricing, signup flow, API reference, getting-started guide, support, and 39 more developer resources.'
 plans:
-- name: Adroll Plans Pricing
+- name: AdRoll Plans Pricing
   plan_count: 5
   slug: adroll-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 3
-  name: Adroll Rate Limits
+  name: AdRoll Rate Limits
   slug: adroll-rate-limits
 scopes:
-- name: Adroll Scopes
+- name: AdRoll Scopes
   scope_count: 2
   slug: adroll-scopes
   summary_line: 2 scopes · authorizationCode/implicit/password
 score:
   band: developing
-  composite: 52.2
+  composite: 51.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 46.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.47
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -289,13 +334,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 49.4
     discoverability: 80.0
-    operational_transparency: 68.4
-  previous_composite: 52.2
+    operational_transparency: 64.3
+  previous_composite: 51.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -306,8 +351,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -316,19 +361,19 @@ score:
 screenshot: https://apis.io/screenshots/adroll/adroll-2026-06-20T165128.png
 security:
 - kind: authentication
-  name: Adroll Authentication
+  name: AdRoll Authentication
   slug: adroll-authentication
   summary_line: oauth2/apiKey/http · 5 schemes
 - kind: domain-security
-  name: Adroll Domain Security
+  name: AdRoll Domain Security
   slug: adroll-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Adroll Vulnerability Disclosure
+  name: AdRoll Vulnerability Disclosure
   slug: adroll-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Adroll Trust Center
+  name: AdRoll Trust Center
   slug: adroll-trust-center
   summary_line: SOC 2, SOC 3, ISO 27001, PCI DSS, GDPR, CCPA
 skill_count: 5

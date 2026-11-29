@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://ae.truebiz.io
@@ -119,6 +123,11 @@ collections:
   name: TrueBiz Web Presence Review Async Web Presence Review Website Status API
   slug: open-truebiz-website-status-api
 common:
+- group: other
+  href: https://artifacts.apis.io/truebiz/capabilities/truebiz-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/truebiz-capability-edges.yml
 - group: start
   title: ''
   type: Portal
@@ -214,6 +223,26 @@ common:
   title: ''
   type: Website
   url: https://truebiz.io
+- group: commercial
+  href: https://artifacts.apis.io/truebiz/terms/truebiz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/truebiz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/truebiz/privacy/truebiz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/truebiz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/truebiz/eligibility/truebiz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/truebiz-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/truebiz/ai-preferences/truebiz-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/truebiz-ai-preferences.yml
 created: '2026-07-17'
 description: TrueBiz automates merchant risk assessment by analyzing a business's internet footprint. Its Web Presence Review API scores a merchant's legitimacy and risk from a domain plus submitted business details, returning a rich Company profile with fraud-risk analysis, website content flags, customer reviews, connected people and entities, and domain/hosting intelligence. A Monitoring API watches domains continuously and raises alerts, and Blocklist, Industry Discovery, and Fraud Search endpoints round out the platform. Payments providers and financial institutions use TrueBiz to streamline underwriting and ongoing merchant due diligence. The REST API authenticates with an X-API-KEY header and is documented with an OpenAPI 3.0.2 specification.
 image: https://truebiz.io/favicon.ico
@@ -222,14 +251,14 @@ modified: '2026-07-21'
 name: TrueBiz
 nav: Providers
 network: true
-overview: 'TrueBiz publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Async Web Presence Review API, Fraud Searches API, History API, and 8 more. Tagged areas include Company, Security, Fraud Prevention, Business Verification, and Merchant Risk.
+overview: 'TrueBiz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Async Web Presence Review API, Fraud Searches API, History API, and 8 more. Tagged areas include Company, Security, Fraud Prevention, Business Verification, and Merchant Risk.
 
 
   The TrueBiz catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TrueBiz''s developer surface includes developer portal, documentation, API reference, authentication, engineering blog, support, and 15 more developer resources.'
-random_paper: 5
+  TrueBiz''s developer surface includes developer portal, documentation, API reference, authentication, engineering blog, support, and 20 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -245,9 +274,26 @@ rules:
   slug: truebiz-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.33
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -255,13 +301,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 47.9
+    contract_quality: 54.8
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 34.6
+    operational_transparency: 4.8
+  previous_composite: 38.3
   provenance:
     conformance: derived
     contracts:
@@ -276,9 +322,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -286,11 +332,11 @@ score:
 screenshot: https://apis.io/screenshots/truebiz/truebiz-2026-09-02T164340.png
 security:
 - kind: authentication
-  name: Truebiz Authentication
+  name: TrueBiz Authentication
   slug: truebiz-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Truebiz Domain Security
+  name: TrueBiz Domain Security
   slug: truebiz-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

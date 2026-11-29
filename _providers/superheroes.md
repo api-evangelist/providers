@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Superheroes Agentic Access
+  name: Superhero API (akabab) Agentic Access
   operation_count: 8
   slug: superheroes-agentic-access
   summary_line: 8 operations
@@ -49,21 +53,25 @@ api_count: 1
 apis:
 - baseURL: https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Per-character physical appearance slices.
   name: Superhero API (akabab) Appearance API
   slug: superheroes-appearance-api
 - baseURL: https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Per-character biographical slices.
   name: Superhero API (akabab) Biography API
   slug: superheroes-biography-api
 - baseURL: https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Full character records and the consolidated dataset.
   name: Superhero API (akabab) Characters API
   slug: superheroes-characters-api
 - baseURL: https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Per-character group affiliations and relatives.
   name: Superhero API (akabab) Connections API
   slug: superheroes-connections-api
@@ -74,11 +82,13 @@ apis:
   slug: superheroes-images-api
 - baseURL: https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Per-character powerstats slices (intelligence, strength, etc.).
   name: Superhero API (akabab) Powerstats API
   slug: superheroes-powerstats-api
 - baseURL: https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Per-character occupation and base slices.
   name: Superhero API (akabab) Work API
   slug: superheroes-work-api
@@ -235,10 +245,10 @@ created: '2026-05-28'
 description: Open-source REST API exposing 731 superheroes and villains drawn from multiple comic universes (Marvel, DC, Dark Horse, Image, and more) under a single, unauthenticated JSON surface. The dataset is rebuilt from the original superheroapi.com source, cleaned up, and republished as static JSON files served from GitHub Pages and the jsDelivr CDN. Each character includes powerstats, appearance, biography, work, connections, and a multi-resolution image set.
 examples:
 - key_count: 9
-  name: Superheroes Character Example
+  name: Superhero API (akabab) Character Example
   slug: superheroes-character-example
 - key_count: 6
-  name: Superheroes Powerstats Example
+  name: Superhero API (akabab) Powerstats Example
   slug: superheroes-powerstats-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/superheroes.png
 json_schemas:
@@ -264,7 +274,7 @@ json_schemas:
   property_count: 2
   slug: superheroes-work
 json_structures:
-- name: Superheroes Character Structure
+- name: Superhero API (akabab) Character Structure
   property_count: 9
   slug: superheroes-character-structure
 jsonld:
@@ -277,7 +287,7 @@ modified: '2026-05-29'
 name: Superhero API (akabab)
 nav: Providers
 network: true
-overview: 'Superhero API (akabab) publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appearance API, Biography API, Characters API, and 4 more. Tagged areas include Superheroes, Comic Books, Open Source, Static API, and GitHub Pages.
+overview: 'Superhero API (akabab) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Appearance API, Biography API, Characters API, and 4 more. Tagged areas include Superheroes, Comic Books, Open Source, Static API, and GitHub Pages.
 
 
   The Superhero API (akabab) catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -285,13 +295,13 @@ overview: 'Superhero API (akabab) publishes 7 API contracts indexed on the [APIs
 
   Superhero API (akabab)''s developer surface includes code examples and 25 more developer resources.'
 plans:
-- name: Superheroes Plans Pricing
+- name: Superhero API (akabab) Plans Pricing
   plan_count: 1
   slug: superheroes-plans-pricing
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Superheroes Rate Limits
+  name: Superhero API (akabab) Rate Limits
   slug: superheroes-rate-limits
 rules:
 - authorship: generated
@@ -319,7 +329,18 @@ rules:
   slug: superheroes-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 26.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 28.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.69
   coverage:
     artifact_dirs: 16
     catalog_earned: 56.0
@@ -329,13 +350,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 55.0
+    contract_quality: 59.8
     developer_ergonomics: 9.5
-    discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 27.0
+    discoverability: 66.1
+    operational_transparency: 4.8
+  previous_composite: 26.7
   provenance:
     agentic_access: derived
     contracts:
@@ -348,9 +369,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -359,7 +380,7 @@ score:
 screenshot: https://apis.io/screenshots/superheroes/superheroes-2026-06-20T194712.png
 security:
 - kind: domain-security
-  name: Superheroes Domain Security
+  name: Superhero API (akabab) Domain Security
   slug: superheroes-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: superheroes

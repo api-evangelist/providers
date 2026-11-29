@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read‑only JSON API for AI agents to find first aid courses, venues, sessions and FAQs. No authentication required.
@@ -49,6 +53,11 @@ apis:
   slug: australia-wide-first-aid-agent-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/australiawidefirstaid-com/capabilities/australiawidefirstaid-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/australiawidefirstaid-com-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/australiawidefirstaid-com/plans/australiawidefirstaid-com-plans-pricing.yml
   title: ''
@@ -140,6 +149,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.australiawidefirstaid.com/terms
+- group: other
+  href: https://artifacts.apis.io/australiawidefirstaid-com/privacy/australiawidefirstaid-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/australiawidefirstaid-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/australiawidefirstaid-com/eligibility/australiawidefirstaid-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/australiawidefirstaid-com-eligibility.yml
 created: '2026-10-30'
 description: Australia’s leading first aid training provider, trusted by millions of Australians since 1996. Offers same‑day certificates, nationally accredited courses, and comprehensive health and safety training across the country. Provides online and in‑person classes for workplaces, schools, and community groups, with a focus on practical skills and compliance with Australian standards.
 image: https://www.australiawidefirstaid.com/static/img/og-default.jpg
@@ -163,34 +182,45 @@ overview: 'australiawidefirstaid-com publishes 1 API contract indexed on the [AP
   The australiawidefirstaid-com catalog on APIs.io includes 1 JSON-LD context.
 
 
-  australiawidefirstaid-com''s developer surface includes pricing, documentation, API reference, getting-started guide, support, and 15 more developer resources.'
+  australiawidefirstaid-com''s developer surface includes pricing, documentation, API reference, getting-started guide, support, and 18 more developer resources.'
 plans:
-- name: Australiawidefirstaid Com Plans Pricing
+- name: australiawidefirstaid-com Plans Pricing
   plan_count: 4
   slug: australiawidefirstaid-com-plans-pricing
-random_paper: 17
+random_paper: 9
 scopes:
-- name: Australiawidefirstaid Com Scopes
+- name: australiawidefirstaid-com Scopes
   scope_count: 0
   slug: australiawidefirstaid-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 45.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.4
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 58.3
     catalog_earned_first_party: 12.0
     catalog_gap: 56.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 8.3
-    contract_quality: 54.4
-    developer_ergonomics: 21.4
-    discoverability: 75.0
+    contract_quality: 64.6
+    developer_ergonomics: 42.9
+    discoverability: 85.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -205,7 +235,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.7
+  previous_composite: 47.4
   provenance:
     conformance: derived
     contracts:
@@ -220,10 +250,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -231,11 +261,11 @@ score:
 screenshot: https://apis.io/screenshots/australiawidefirstaid-com/australiawidefirstaid-com-2026-11-03T121351.png
 security:
 - kind: authentication
-  name: Australiawidefirstaid Com Authentication
+  name: australiawidefirstaid-com Authentication
   slug: australiawidefirstaid-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Australiawidefirstaid Com Domain Security
+  name: australiawidefirstaid-com Domain Security
   slug: australiawidefirstaid-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 6

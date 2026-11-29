@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Docket's hosted, read-only remote Model Context Protocol server. It exposes Demand Capture Agents and their performance, captured visitors and leads, engaged accounts, conversation summaries with qual
@@ -175,13 +179,38 @@ common:
   title: ''
   type: TrustCenter
   url: security/docketai-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/docketai/terms/docketai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/docketai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/docketai/privacy/docketai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/docketai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/docketai/compliance/docketai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/docketai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/docketai/eligibility/docketai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/docketai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/docketai/data-license/docketai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/docketai-data-license.yml
 created: '2026-07-17'
 description: 'Docket (docket.io, formerly Docket AI on docketai.com) is an Agentic Marketing platform for B2B revenue teams. Its AI Marketing Agent engages inbound website visitors in real voice or text conversations, answers from approved product knowledge, qualifies intent in real time and produces an Agent Qualified Lead (AQL) with full conversation context. The governed Sales Knowledge Lake ingests 100+ data sources — CRM records, Gong calls, Slack, Google Drive, Notion, SharePoint, Intercom and product documentation — and the agent supports 40+ languages. Docket deploys as a per-agent JavaScript snippet with no engineering work, and syncs to the go-to-market stack through native Salesforce, HubSpot, Marketo, Microsoft Dynamics 365, Demandbase, Zoom and Google Calendar connectors. Docket publishes NO public REST API and no OpenAPI, but it does ship two real developer surfaces: the Docket Demand MCP server, a hosted read-only remote MCP endpoint at demand-mcp.app.docketai.com/mcp secured
   by OAuth 2.0 with dynamic client registration; and the window.AISeller browser JavaScript API for passing visitor context into an agent. The company raised a $15M Series A and is backed by Mayfield.'
 finops:
 - has_sources: true
   method: derived
-  name: Docketai Finops
+  name: Docket Finops
   primary_unit: subscription
   service_category: ''
   slug: docketai-finops
@@ -199,29 +228,40 @@ network: true
 overview: 'Docket is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Agents, Agentic Marketing, Sales Enablement, and Demand Generation.
 
 
-  Docket''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 22 more developer resources.'
+  Docket''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 27 more developer resources.'
 plans:
-- name: Docketai Plans Pricing
+- name: Docket Plans Pricing
   plan_count: 3
   slug: docketai-plans-pricing
-- name: Docketai Price Estimates
+- name: Docket Price Estimates
   plan_count: 0
   slug: docketai-price-estimates
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Docketai Rate Limits
+  name: Docket Rate Limits
   slug: docketai-rate-limits
 scopes:
-- name: Docketai Scopes
+- name: Docket Scopes
   scope_count: 4
   slug: docketai-scopes
   summary_line: 4 scopes · authorizationCode/deviceCode
 score:
   band: developing
-  composite: 42.4
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.31
+      facet: regulatory
+      mean: 17.9
+      score: 33.3
+      weight: 0.15
+    base: 40.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.27
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -229,13 +269,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 97.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 42.4
+    operational_transparency: 16.7
+  previous_composite: 43.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -244,9 +284,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -255,15 +295,15 @@ score:
 screenshot: https://apis.io/screenshots/docketai/docketai-2026-07-25T212205.png
 security:
 - kind: authentication
-  name: Docketai Authentication
+  name: Docket Authentication
   slug: docketai-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Docketai Domain Security
+  name: Docket Domain Security
   slug: docketai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Docketai Trust Center
+  name: Docket Trust Center
   slug: docketai-trust-center
   summary_line: SOC 2 Type 1, SOC 2 Type 2, ISO 27001, GDPR
 slug: docketai

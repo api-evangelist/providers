@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 8.4
+  scored_at: '2026-11-28'
 api_count: 12
 apis:
 - description: Free public REST API that returns whether a given crypto address is identified as sanctioned by OFAC, EU, or UN sanctions authorities. No commercial licence required; widely embedded by wallets, dApps
@@ -212,6 +216,36 @@ common:
   title: ''
   type: Plans
   url: plans/chainalysis-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/chainalysis/terms/chainalysis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chainalysis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chainalysis/privacy/chainalysis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chainalysis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chainalysis/compliance/chainalysis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/chainalysis-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/chainalysis/eligibility/chainalysis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chainalysis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chainalysis/ai-preferences/chainalysis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chainalysis-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chainalysis/data-license/chainalysis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chainalysis-data-license.yml
 created: '2026-05-23'
 description: Chainalysis is a blockchain analysis company providing data, software, and research to government agencies, exchanges, banks, and crypto businesses for compliance, investigation, and risk management. Core products include KYT (real-time transaction monitoring), Address Screening, the publicly hosted Sanctions API, Reactor (investigations and fund tracing), Crypto Investigations, Wallet Scan, Rapid (AI-assisted triage), VASP Risking, and Sentinel (stablecoin risk). Security-side products include Hexagate (web3 threat prevention) and Alterya (fraud prevention). Most APIs are REST-based and gated behind enterprise contracts, except the free public Sanctions Screening API.
 finops:
@@ -231,35 +265,46 @@ network: true
 overview: 'Chainalysis is listed with 12 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Compliance, AML, Transaction Monitoring, Sanctions, and Investigations.
 
 
-  Chainalysis'' developer surface includes documentation, support, engineering blog, signup flow, authentication, and 24 more developer resources.'
+  Chainalysis'' developer surface includes documentation, support, engineering blog, signup flow, authentication, and 30 more developer resources.'
 plans:
 - name: Chainalysis Plans Pricing
   plan_count: 1
   slug: chainalysis-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Chainalysis Rate Limits
   slug: chainalysis-rate-limits
 score:
   band: developing
-  composite: 41.3
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 39.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.34
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 56.0
     catalog_earned_first_party: 16.0
     catalog_gap: 59.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 70.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 78.6
-    operational_transparency: 50.0
-  previous_composite: 40.3
+    operational_transparency: 47.6
+  previous_composite: 42.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -269,8 +314,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

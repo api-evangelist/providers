@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Token-authenticated REST API behind the AccuKnox SaaS console, serving asset inventory, security findings, AI/ML model risk (ModelKnox) and tenant configuration under an /api/v1/ path prefix. Served p
@@ -200,12 +204,32 @@ common:
   title: ''
   type: Security
   url: https://accuknox.com/security-advisories
+- group: commercial
+  href: https://artifacts.apis.io/accuknox/terms/accuknox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accuknox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accuknox/privacy/accuknox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accuknox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accuknox/eligibility/accuknox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accuknox-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/accuknox/data-license/accuknox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/accuknox-data-license.yml
 created: '2026-09-06'
 description: AccuKnox is a cloud-native application protection platform (CNAPP) vendor built on a Zero Trust model, covering cloud security posture management (CSPM), workload and Kubernetes runtime security (CWPP), application security posture management (ASPM), AI/ML model security (AI-SPM / ModelKnox) and API security. It originated the open source KubeArmor eBPF/LSM runtime enforcement engine (a CNCF project) and publishes the Discovery Engine and SentryFlow gRPC services, a knoxctl CLI, a Terraform provider, a first-party Model Context Protocol server, and a token-authenticated REST API on per-tenant cspm.*.accuknox.com hosts.
 finops:
 - has_sources: true
   method: derived
-  name: Accuknox Finops
+  name: AccuKnox Finops
   primary_unit: ''
   service_category: ''
   slug: accuknox-finops
@@ -226,26 +250,37 @@ overview: 'AccuKnox is listed with 4 APIs on the [APIs.io](https://apis.io/) net
   The AccuKnox catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  AccuKnox''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 24 more developer resources.'
+  AccuKnox''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 28 more developer resources.'
 plans:
-- name: Accuknox Plans Pricing
+- name: AccuKnox Plans Pricing
   plan_count: 1
   slug: accuknox-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Accuknox Rate Limits
+  name: AccuKnox Rate Limits
   slug: accuknox-rate-limits
 scopes:
-- name: Accuknox Scopes
+- name: AccuKnox Scopes
   scope_count: 0
   slug: accuknox-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.9
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 48.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.55
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 43.0
     catalog_earned_first_party: 8.0
     catalog_gap: 72.0
@@ -253,13 +288,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 68.3
-    operational_transparency: 52.6
-  previous_composite: 53.9
+    operational_transparency: 54.8
+  previous_composite: 52.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -269,8 +304,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -279,15 +314,15 @@ score:
 screenshot: https://apis.io/screenshots/accuknox/accuknox-2026-10-11T092545.png
 security:
 - kind: authentication
-  name: Accuknox Authentication
+  name: AccuKnox Authentication
   slug: accuknox-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Accuknox Domain Security
+  name: AccuKnox Domain Security
   slug: accuknox-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Accuknox Vulnerability Disclosure
+  name: AccuKnox Vulnerability Disclosure
   slug: accuknox-vulnerability-disclosure
   summary_line: Hackerone · contact published
 slug: accuknox

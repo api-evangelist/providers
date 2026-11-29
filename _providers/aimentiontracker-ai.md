@@ -20,26 +20,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: RankHound is an SEO automation platform offering weekly keyword research, ranking checks, article generation, and AI visibility insights.
@@ -163,6 +167,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aimentiontracker-ai-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/aimentiontracker-ai/terms/aimentiontracker-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aimentiontracker-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aimentiontracker-ai/privacy/aimentiontracker-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aimentiontracker-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aimentiontracker-ai/eligibility/aimentiontracker-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aimentiontracker-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aimentiontracker-ai/ai-preferences/aimentiontracker-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aimentiontracker-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aimentiontracker-ai/data-license/aimentiontracker-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aimentiontracker-ai-data-license.yml
 created: '2026-11-01'
 description: aimentiontracker-ai is a stub entry in the API Evangelist catalog, originating from the MCP registry harvest. The company details are not publicly verifiable at this time, and no official website or documentation could be confirmed. This placeholder record includes basic metadata and will be updated when reliable information becomes available.
 image: https://rankhound.ai/brand/og-e1c0889d8b.png
@@ -201,15 +230,15 @@ overview: 'aimentiontracker-ai is listed with 2 APIs on the [APIs.io](https://ap
   The aimentiontracker-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  aimentiontracker-ai''s developer surface includes authentication, pricing, documentation, engineering blog, getting-started guide, and 19 more developer resources.'
+  aimentiontracker-ai''s developer surface includes authentication, pricing, documentation, engineering blog, getting-started guide, and 24 more developer resources.'
 plans:
-- name: Aimentiontracker Ai Plans Pricing
+- name: aimentiontracker-ai Plans Pricing
   plan_count: 4
   slug: aimentiontracker-ai-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Aimentiontracker Ai Rate Limits
+  name: aimentiontracker-ai Rate Limits
   slug: aimentiontracker-ai-rate-limits
 rules:
 - authorship: generated
@@ -225,24 +254,35 @@ rules:
     warn: 1
   slug: aimentiontracker-ai-rules
 score:
-  band: thin
-  composite: 35.2
+  band: developing
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 44.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.41
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 27.1
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 43.0
+    contract_quality: 30.0
+    developer_ergonomics: 35.7
+    discoverability: 83.9
+    operational_transparency: 23.8
+  previous_composite: 44.4
   provenance:
     conformance: derived
     contracts:
@@ -256,21 +296,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Aimentiontracker Ai Authentication
+  name: aimentiontracker-ai Authentication
   slug: aimentiontracker-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aimentiontracker Ai Domain Security
+  name: aimentiontracker-ai Domain Security
   slug: aimentiontracker-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: aimentiontracker-ai

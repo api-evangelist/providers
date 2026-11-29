@@ -11,6 +11,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -19,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,17 +37,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-06'
+  score: 42.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 192
+- acting_count: 190
   human_in_the_loop: 6
   name: Forsta Agentic Access
   operation_count: 344
   slug: forsta-agentic-access
-  summary_line: 344 operations · 192 acting · 6 human-in-the-loop
+  summary_line: 344 operations · 190 acting · 6 human-in-the-loop
 api_count: 8
 apis:
 - baseURL: https://{server}/api/v1
@@ -868,6 +873,16 @@ common:
   title: ''
   type: Security
   url: https://www.pressganey.com/responsible-disclosure-policy/
+- group: commercial
+  href: https://artifacts.apis.io/forsta/terms/forsta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/forsta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/forsta/privacy/forsta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/forsta-privacy-policy.yml
 created: '2025-02-12'
 description: 'Forsta is the customer experience and market research technology company formed from the 2021 merger of Confirmit, FocusVision and Dapresy, and acquired by Press Ganey in 2022 to trade as PG Forsta. Its HX Platform spans survey data collection (Decipher / Forsta Surveys), panel and sample management, qualitative research, text and social analytics, and dashboard visualization for customer, employee and brand experience programs. Forsta publishes eight OpenAPI documents covering 345 operations at docs.developer.focusvision.com: the Decipher REST API for survey automation and data extraction, the Panel Management Integration, Community, webhook and vendor-callback contracts, and the Sample Marketplace partner contract that sample providers must implement to be listed.'
 finops:
@@ -888,18 +903,18 @@ modified: '2026-09-10'
 name: Forsta
 nav: Providers
 network: true
-overview: 'Forsta publishes 120 API contracts indexed on the [APIs.io](https://apis.io/) network, including Abandon Section API, API Keys API, API Spec API, and 117 more. Tagged areas include Customer Insights, Feedback, Market Research, Surveys, and Customer Experience.
+overview: 'Forsta publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 120 APIs, including Abandon Section API, API Keys API, API Spec API, and 117 more. Tagged areas include Customer Insights, Feedback, Market Research, Surveys, and Customer Experience.
 
 
   The Forsta catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Forsta''s developer surface includes documentation, API reference, support, engineering blog, changelog, authentication, CLI, and 39 more developer resources.'
+  Forsta''s developer surface includes documentation, API reference, support, engineering blog, changelog, authentication, CLI, and 41 more developer resources.'
 plans:
 - name: Forsta Plans Pricing
   plan_count: 0
   slug: forsta-plans-pricing
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Forsta Rate Limits
@@ -924,9 +939,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 56.4
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 50.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.45
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -934,13 +966,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 56.7
+    contract_quality: 57.0
     developer_ergonomics: 42.3
     discoverability: 78.6
-    operational_transparency: 60.5
-  previous_composite: 56.4
+    operational_transparency: 57.1
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -961,8 +993,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

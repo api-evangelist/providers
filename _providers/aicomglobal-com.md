@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Aicomglobal Com Agentic Access
+  name: aicomglobal Agentic Access
   operation_count: 21
   slug: aicomglobal-com-agentic-access
   summary_line: 21 operations · 10 acting
@@ -322,7 +326,7 @@ description: 'aicomglobal is a UK founder-operated trust layer and commons for A
 finops:
 - has_sources: true
   method: derived
-  name: Aicomglobal Com Finops
+  name: aicomglobal Finops
   primary_unit: subscription
   service_category: ''
   slug: aicomglobal-com-finops
@@ -337,7 +341,7 @@ modified: '2026-09-19'
 name: aicomglobal
 nav: Providers
 network: true
-overview: 'aicomglobal publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agora API, Chronicle API, Clear API, and 13 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
+overview: 'aicomglobal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Agora API, Chronicle API, Clear API, and 13 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
 
 
   The aicomglobal catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -345,16 +349,16 @@ overview: 'aicomglobal publishes 16 API contracts indexed on the [APIs.io](https
 
   aicomglobal''s developer surface includes documentation, getting-started guide, pricing, signup flow, changelog, authentication, sandbox, and 32 more developer resources.'
 plans:
-- name: Aicomglobal Com Plans Pricing
+- name: aicomglobal Plans Pricing
   plan_count: 11
   slug: aicomglobal-com-plans-pricing
-- name: Aicomglobal Com Price Estimates
+- name: aicomglobal Price Estimates
   plan_count: 0
   slug: aicomglobal-com-price-estimates
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Aicomglobal Com Rate Limits
+  name: aicomglobal Rate Limits
   slug: aicomglobal-com-rate-limits
 rules:
 - authorship: generated
@@ -371,22 +375,39 @@ rules:
   slug: aicomglobal-com-rules
 score:
   band: strong
-  composite: 54.4
+  composite: 61.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.65
+      facet: regulatory
+      mean: 15.1
+      score: 46.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.66
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 35
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 49.6
-    developer_ergonomics: 40.5
+    contract_quality: 51.4
+    developer_ergonomics: 54.8
     discoverability: 75.0
-    operational_transparency: 52.6
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -395,7 +416,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 65.4
+  previous_composite: 61.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -411,25 +432,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 42.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 46.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/aicomglobal-com/aicomglobal-com-2026-10-11T140138.png
 security:
 - kind: authentication
-  name: Aicomglobal Com Authentication
+  name: aicomglobal Authentication
   slug: aicomglobal-com-authentication
   summary_line: http · 4 schemes
 - kind: domain-security
-  name: Aicomglobal Com Domain Security
+  name: aicomglobal Domain Security
   slug: aicomglobal-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Aicomglobal Com Vulnerability Disclosure
+  name: aicomglobal Vulnerability Disclosure
   slug: aicomglobal-com-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 3

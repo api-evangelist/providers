@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 api_count: 12
 apis:
 - description: Official Model Context Protocol server published by ControlUp as the npm package @controlup-ai/mcp. Runs locally over stdio via npx, authenticates with a ControlUp API key plus organization ID, and ex
   name: ControlUp MCP Server
   slug: controlup-mcp-server
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/edge/api
+  baseurl_source: contract
   description: Alerts let you receive notifications or automatically run an action when certain conditions occur on a device.
   name: ControlUp Alerts API
   phrasing_intents:
@@ -76,8 +80,8 @@ apis:
     question: What alerts has a particular Scout generated recently?
   phrasing_ops: 13
   slug: controlup-alerts-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/events/v1/alerts
+  baseurl_source: contract
   description: The Alerts - Devices API from ControlUp — 2 operation(s) for alerts - devices.
   name: ControlUp Alerts - Devices API
   phrasing_intents:
@@ -95,8 +99,8 @@ apis:
     question: Can I set up a new alert when a device metric crosses a threshold several times?
   phrasing_ops: 4
   slug: controlup-alerts-devices-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/historical
+  baseurl_source: contract
   description: Applications usage reports
   name: ControlUp Applications API
   phrasing_intents:
@@ -121,8 +125,8 @@ apis:
     question: Who changed what in my ControlUp organization in the last 24 hours?
   phrasing_ops: 1
   slug: controlup-audit-log-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Cloud providers API from ControlUp — 3 operation(s) for cloud providers.
   name: ControlUp Cloud providers API
   phrasing_intents:
@@ -137,8 +141,8 @@ apis:
     question: Which authentication types can I use for a particular cloud provider?
   phrasing_ops: 3
   slug: controlup-cloud-providers-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/edge/api
+  baseurl_source: contract
   description: The DAL (data access layer) is an advanced way to get data from an index.
   name: ControlUp Dal API
   phrasing_intents:
@@ -147,8 +151,8 @@ apis:
     question: Can I read a data index but only for devices matching a device query?
   phrasing_ops: 1
   slug: controlup-dal-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/edge/api
+  baseurl_source: contract
   description: These endpoints are for interacting with the raw data stored in data indices.
   name: ControlUp Data API
   phrasing_intents:
@@ -175,8 +179,8 @@ apis:
     question: How is a particular custom report configured?
   phrasing_ops: 7
   slug: controlup-data-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/compliance
+  baseurl_source: contract
   description: Get information about devices.
   name: ControlUp Devices API
   phrasing_intents:
@@ -206,8 +210,8 @@ apis:
     question: Which device tags exist, and how many devices use each?
   phrasing_ops: 13
   slug: controlup-devices-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/historical
+  baseurl_source: contract
   description: Dynamic SQL transformation and execution
   name: ControlUp Dynamic Query API
   phrasing_intents:
@@ -219,8 +223,8 @@ apis:
     question: What tables and columns can I use in a dynamic SQL query?
   phrasing_ops: 2
   slug: controlup-dynamic-query-api-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/edge/api
+  baseurl_source: contract
   description: The System Events log reports important events and alerts in your ControlUp for Desktops environment.
   name: ControlUp Events API
   phrasing_intents:
@@ -241,8 +245,8 @@ apis:
     question: What are the full details of one specific event?
   phrasing_ops: 5
   slug: controlup-events-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Features API from ControlUp — 2 operation(s) for features.
   name: ControlUp Features API
   phrasing_intents:
@@ -254,8 +258,8 @@ apis:
     question: Is a specific feature flag turned on for my organization?
   phrasing_ops: 2
   slug: controlup-features-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Health API from ControlUp — 3 operation(s) for health.
   name: ControlUp Health API
   phrasing_intents:
@@ -270,8 +274,8 @@ apis:
     question: Which build version of the API is currently deployed?
   phrasing_ops: 3
   slug: controlup-health-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/synthetic-monitoring/v2
+  baseurl_source: contract
   description: Hives are the locations from which Scouts (tests) are initiated. Custom Hives allow you to test internal resources from within your network. They must be installed on a computer with access to your ne
   name: ControlUp Hives API
   phrasing_intents:
@@ -283,8 +287,8 @@ apis:
     question: Which Cloud Hives can my Scouts test from?
   phrasing_ops: 2
   slug: controlup-hives-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/historical
+  baseurl_source: contract
   description: Host usage reports
   name: ControlUp Host API
   phrasing_intents:
@@ -296,8 +300,8 @@ apis:
     question: What usage counts does each host report over a period?
   phrasing_ops: 2
   slug: controlup-host-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Host pool cost API from ControlUp — 4 operation(s) for host pool cost.
   name: ControlUp Host pool cost API
   phrasing_intents:
@@ -315,8 +319,8 @@ apis:
     question: Can I download per-host daily cost records as a CSV?
   phrasing_ops: 4
   slug: controlup-host-pool-cost-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Host pool deployments API from ControlUp — 1 operation(s) for host pool deployments.
   name: ControlUp Host pool deployments API
   phrasing_intents:
@@ -325,8 +329,8 @@ apis:
     question: Can I deploy a new Azure Virtual Desktop host pool with its app group and workspace in one job?
   phrasing_ops: 1
   slug: controlup-host-pool-deployments-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Host pool scaling policies API from ControlUp — 2 operation(s) for host pool scaling policies.
   name: ControlUp Host pool scaling policies API
   phrasing_intents:
@@ -344,8 +348,8 @@ apis:
     question: Which scaling profile is active on a host pool at this moment?
   phrasing_ops: 4
   slug: controlup-host-pool-scaling-policies-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Host pool session host deployments API from ControlUp — 1 operation(s) for host pool session host deployments.
   name: ControlUp Host pool session host deployments API
   phrasing_intents:
@@ -354,8 +358,8 @@ apis:
     question: How do I add more session hosts to an existing host pool?
   phrasing_ops: 1
   slug: controlup-host-pool-session-host-deployments-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Host pool session hosts API from ControlUp — 1 operation(s) for host pool session hosts.
   name: ControlUp Host pool session hosts API
   phrasing_intents:
@@ -364,8 +368,8 @@ apis:
     question: Which VMs make up my host pool, and are any in drain mode?
   phrasing_ops: 1
   slug: controlup-host-pool-session-hosts-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Host pool user sessions API from ControlUp — 1 operation(s) for host pool user sessions.
   name: ControlUp Host pool user sessions API
   phrasing_intents:
@@ -374,8 +378,8 @@ apis:
     question: Who is currently logged in anywhere in a host pool?
   phrasing_ops: 1
   slug: controlup-host-pool-user-sessions-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Host pool VM settings API from ControlUp — 2 operation(s) for host pool vm settings.
   name: ControlUp Host pool VM settings API
   phrasing_intents:
@@ -393,8 +397,8 @@ apis:
     question: Can I check a VM settings payload for errors before committing it?
   phrasing_ops: 4
   slug: controlup-host-pool-vm-settings-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Host pools API from ControlUp — 6 operation(s) for host pools.
   name: ControlUp Host pools API
   phrasing_intents:
@@ -421,8 +425,8 @@ apis:
     question: How do I delete a host pool and its session host VMs from Azure entirely?
   phrasing_ops: 7
   slug: controlup-host-pools-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/synthetic-monitoring/v2
+  baseurl_source: contract
   description: The Integrations API from ControlUp — 1 operation(s) for integrations.
   name: ControlUp Integrations API
   phrasing_intents:
@@ -463,8 +467,8 @@ apis:
     question: How do I remove an IP range from the allowlist?
   phrasing_ops: 4
   slug: controlup-ip-allowlist-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Jobs API from ControlUp — 8 operation(s) for jobs.
   name: ControlUp Jobs API
   phrasing_intents:
@@ -494,8 +498,8 @@ apis:
     question: Can I download a job's logs as plain text?
   phrasing_ops: 8
   slug: controlup-jobs-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The License API from ControlUp — 1 operation(s) for license.
   name: ControlUp License API
   phrasing_intents:
@@ -514,8 +518,8 @@ apis:
     question: How many ControlUp licenses did my organization use last month?
   phrasing_ops: 1
   slug: controlup-license-usage-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/historical
+  baseurl_source: contract
   description: Machine usage reports
   name: ControlUp Machine API
   phrasing_intents:
@@ -533,8 +537,8 @@ apis:
     question: What's the average CPU usage per operating system across my fleet?
   phrasing_ops: 4
   slug: controlup-machine-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/vdi/config
+  baseurl_source: contract
   description: Endpoints to manage and query machines
   name: ControlUp Machines API
   phrasing_intents:
@@ -552,8 +556,8 @@ apis:
     question: What are the full details of one machine?
   phrasing_ops: 4
   slug: controlup-machines-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Master images API from ControlUp — 20 operation(s) for master images.
   name: ControlUp Master images API
   phrasing_intents:
@@ -583,8 +587,8 @@ apis:
     question: What would be deleted or kept if I retire a master image?
   phrasing_ops: 20
   slug: controlup-master-images-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/vdi/realtime
+  baseurl_source: contract
   description: Endpoints to manage and query metrics
   name: ControlUp Metrics API
   phrasing_intents:
@@ -599,8 +603,8 @@ apis:
     question: What fields does a given metric table have?
   phrasing_ops: 3
   slug: controlup-metrics-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/synthetic-monitoring/v2
+  baseurl_source: contract
   description: Multi-factor authentication (MFA) is supported for gateway access on all EUC platforms except Citrix Storefront. Use this resource to retrieve the sets of usernames and phone numbers that have been co
   name: ControlUp MF As API
   phrasing_intents:
@@ -609,8 +613,8 @@ apis:
     question: Which usernames have a phone number registered for MFA?
   phrasing_ops: 1
   slug: controlup-mfas-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/historical
+  baseurl_source: contract
   description: Netscaler usage reports
   name: ControlUp Net Scaler API
   phrasing_intents:
@@ -634,8 +638,8 @@ apis:
     question: What were the v1 summary metrics for each NetScaler Gateway in a period?
   phrasing_ops: 6
   slug: controlup-netscaler-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Onboarding API from ControlUp — 5 operation(s) for onboarding.
   name: ControlUp Onboarding API
   phrasing_intents:
@@ -688,8 +692,8 @@ apis:
     question: How do I copy ControlUp for Desktops scripts and dashboards from one tenant to another?
   phrasing_ops: 3
   slug: controlup-organizations-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Overview API from ControlUp — 11 operation(s) for overview.
   name: ControlUp Overview API
   phrasing_intents:
@@ -719,8 +723,8 @@ apis:
     question: How many versions does each DaaS IQ master image have?
   phrasing_ops: 11
   slug: controlup-overview-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/historical
+  baseurl_source: contract
   description: Process usage reports
   name: ControlUp Processes API
   phrasing_intents:
@@ -732,8 +736,8 @@ apis:
     question: What's the daily unique-user count across all processes?
   phrasing_ops: 2
   slug: controlup-processes-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com
+  baseurl_source: contract
   description: The Public API API from ControlUp — 11 operation(s) for public api.
   name: ControlUp Public API
   phrasing_intents:
@@ -804,8 +808,8 @@ apis:
     question: Can SAML SSO be set up automatically from my Entra ID integration?
   phrasing_ops: 4
   slug: controlup-saml-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Scaling profiles API from ControlUp — 3 operation(s) for scaling profiles.
   name: ControlUp Scaling profiles API
   phrasing_intents:
@@ -829,8 +833,8 @@ apis:
     question: Can I change just the color a scaling profile shows on the schedule?
   phrasing_ops: 6
   slug: controlup-scaling-profiles-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/synthetic-monitoring/v2
+  baseurl_source: contract
   description: 'Scouts are the proactive tests that you configure to monitor the availability and health of various resources. There are different types of Scouts, depending on the type of resource you want to test. '
   name: ControlUp Scouts API
   phrasing_intents:
@@ -854,8 +858,8 @@ apis:
     question: Can I pause a Scout's tests without deleting it?
   phrasing_ops: 6
   slug: controlup-scouts-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/edge/api
+  baseurl_source: contract
   description: The Scripts API from ControlUp — 1 operation(s) for scripts.
   name: ControlUp Scripts API
   phrasing_intents:
@@ -864,8 +868,8 @@ apis:
     question: Which scripts are available to run on my devices?
   phrasing_ops: 1
   slug: controlup-scripts-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/historical
+  baseurl_source: contract
   description: Session statistics report
   name: ControlUp Session API
   phrasing_intents:
@@ -883,8 +887,8 @@ apis:
     question: What is the average logon duration per delivery group?
   phrasing_ops: 4
   slug: controlup-session-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Session hosts API from ControlUp — 2 operation(s) for session hosts.
   name: ControlUp Session hosts API
   phrasing_intents:
@@ -915,8 +919,8 @@ apis:
     question: Can I remove an SSO group from my organization?
   phrasing_ops: 4
   slug: controlup-sso-groups-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Subscriptions API from ControlUp — 27 operation(s) for subscriptions.
   name: ControlUp Subscriptions API
   phrasing_intents:
@@ -946,8 +950,8 @@ apis:
     question: What OS disk sizes can I choose for session hosts in a region?
   phrasing_ops: 31
   slug: controlup-subscriptions-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/historical
+  baseurl_source: contract
   description: Provides an additional information about customer's data
   name: ControlUp Support endpoint API
   phrasing_intents:
@@ -956,8 +960,8 @@ apis:
     question: When did the first historical data upload start?
   phrasing_ops: 1
   slug: controlup-support-endpoint-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/edge/api
+  baseurl_source: contract
   description: These endpoints are for interacting with Employee Sentiment surveys.
   name: ControlUp Surveys API
   phrasing_intents:
@@ -1009,8 +1013,8 @@ apis:
     question: Can I remove a tag from my organization?
   phrasing_ops: 5
   slug: controlup-tags-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Tenants API from ControlUp — 23 operation(s) for tenants.
   name: ControlUp Tenants API
   phrasing_intents:
@@ -1040,8 +1044,8 @@ apis:
     question: Can I take a credential out of rotation without deleting it?
   phrasing_ops: 31
   slug: controlup-tenants-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/synthetic-monitoring/v2
+  baseurl_source: contract
   description: The output of the scout tests
   name: ControlUp Tests API
   phrasing_intents:
@@ -1050,8 +1054,8 @@ apis:
     question: What were the results of my Scout tests over the last day?
   phrasing_ops: 1
   slug: controlup-tests-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/vdi/config
+  baseurl_source: contract
   description: The Triggers API from ControlUp — 2 operation(s) for triggers.
   name: ControlUp Triggers API
   phrasing_intents:
@@ -1063,8 +1067,8 @@ apis:
     question: What actions, scope and schedule does a specific trigger have?
   phrasing_ops: 2
   slug: controlup-triggers-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/vdi/config
+  baseurl_source: contract
   description: The TriggerSchedules API from ControlUp — 2 operation(s) for triggerschedules.
   name: ControlUp Trigger Schedules API
   phrasing_intents:
@@ -1076,8 +1080,8 @@ apis:
     question: What does a specific trigger schedule contain, and which triggers use it?
   phrasing_ops: 2
   slug: controlup-triggerschedules-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/historical
+  baseurl_source: contract
   description: User activity reports
   name: ControlUp User API
   phrasing_intents:
@@ -1086,8 +1090,8 @@ apis:
     question: Was a given user active or idle during each five-minute window yesterday?
   phrasing_ops: 1
   slug: controlup-user-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The User sessions API from ControlUp — 1 operation(s) for user sessions.
   name: ControlUp User sessions API
   phrasing_intents:
@@ -1096,8 +1100,8 @@ apis:
     question: How do I send a warning message to a user before maintenance?
   phrasing_ops: 1
   slug: controlup-user-sessions-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/daas-iq/v1
+  baseurl_source: contract
   description: The Users API from ControlUp — 4 operation(s) for users.
   name: ControlUp Users API
   phrasing_intents:
@@ -1121,8 +1125,8 @@ apis:
     question: How do I cut off every API key a departing user created?
   phrasing_ops: 6
   slug: controlup-users-api
-- baseURL: https://api.controlup.com/v1
-  baseurl_source: declared
+- baseURL: https://api.controlup.com/historical
+  baseurl_source: contract
   description: Windows Event Log Monitoring history
   name: ControlUp Windows Events API
   phrasing_intents:
@@ -1573,13 +1577,38 @@ common:
   title: ''
   type: Overlay
   url: overlays/controlup-workflows-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/controlup/terms/controlup-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/controlup-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/controlup/privacy/controlup-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/controlup-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/controlup/deprecation/controlup-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/controlup-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/controlup/eligibility/controlup-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/controlup-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/controlup/data-license/controlup-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/controlup-data-license.yml
 created: '2026-08-04'
 description: ControlUp is a Digital Employee Experience (DEX) and Autonomous Endpoint Management (AEM) platform that monitors, scores and remediates the end-user computing estate — physical desktops and laptops, VDI and DaaS (Citrix CVAD / Citrix Cloud, Omnissa Horizon, Azure Virtual Desktop, Windows 365, Parallels RAS), the applications and sessions running on them, and the network path in between. The ControlUp ONE platform spans ControlUp for Desktops, for VDI, for Apps, for Frontline Workers and for Compliance, plus Synthetic Monitoring (Scouts and Hives), Workflows, and Pulse AI. It publishes a public REST API surface at api.controlup.com documented on a ReadMe hub at api.controlup.io, an RFC 9727 /.well-known/api-catalog linkset enumerating twelve OpenAPI definitions, an official Model Context Protocol server on npm (@controlup-ai/mcp) exposing 106 tools across six product domains, PowerShell cmdlets for monitor and agent automation, and llms.txt indexes on both the documentation and
   API hosts.
 finops:
 - has_sources: true
   method: derived
-  name: Controlup Finops
+  name: ControlUp Finops
   primary_unit: ''
   service_category: ''
   slug: controlup-finops
@@ -1594,21 +1623,21 @@ modified: '2026-09-16'
 name: ControlUp
 nav: Providers
 network: true
-overview: 'ControlUp publishes 61 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Alerts - Devices API, Applications API, and 58 more. Tagged areas include Digital Employee Experience, Endpoint Management, VDI, DaaS, and Virtual Desktop.
+overview: 'ControlUp publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 61 APIs, including Alerts API, Alerts - Devices API, Applications API, and 58 more. Tagged areas include Digital Employee Experience, Endpoint Management, VDI, DaaS, and Virtual Desktop.
 
 
   The ControlUp catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ControlUp''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 48 more developer resources.'
+  ControlUp''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 53 more developer resources.'
 plans:
-- name: Controlup Plans Pricing
+- name: ControlUp Plans Pricing
   plan_count: 6
   slug: controlup-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 6
-  name: Controlup Rate Limits
+  name: ControlUp Rate Limits
   slug: controlup-rate-limits
 rules:
 - authorship: generated
@@ -1625,28 +1654,51 @@ rules:
   slug: controlup-rules
 score:
   band: exemplar
-  composite: 78.9
+  composite: 76.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 67.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.07
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 65.6
+    contract_quality: 66.0
     developer_ergonomics: 64.9
     discoverability: 78.6
-    operational_transparency: 97.4
+    operational_transparency: 95.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 77.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 76.1
   provenance:
     conformance: derived
     contracts:
@@ -1662,8 +1714,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1671,19 +1723,19 @@ score:
 screenshot: https://apis.io/screenshots/controlup/controlup-2026-08-07T163802.png
 security:
 - kind: authentication
-  name: Controlup Authentication
+  name: ControlUp Authentication
   slug: controlup-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Controlup Domain Security
+  name: ControlUp Domain Security
   slug: controlup-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Controlup Vulnerability Disclosure
+  name: ControlUp Vulnerability Disclosure
   slug: controlup-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Controlup Trust Center
+  name: ControlUp Trust Center
   slug: controlup-trust-center
   summary_line: ISO/IEC 27001:2022, ISO/IEC 27017:2015, ISO/IEC 27018:2019, ISO/IEC 27701:2019, SOC 2 Type 2, SOC 3, FIPS 140-2 Level 1, CSA STAR Level 1, GDPR
 skill_count: 5

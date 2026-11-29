@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Neomorph website at neomorph.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
@@ -172,6 +176,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/neomorph/terms/neomorph-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/neomorph-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/neomorph/privacy/neomorph-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/neomorph-privacy-policy.yml
 created: '2026-08-26'
 description: Neomorph, Inc. is a venture-backed, clinical-stage biotechnology company headquartered at 5590 Morehouse Drive in San Diego, California, founded in 2020 to design molecular glue degraders — small molecules that bind an E3 ubiquitin ligase, reshape it into a new "neomorphic" surface, and recruit disease-causing proteins to the proteasome for destruction. The approach targets the roughly 85% of the human proteome considered undruggable by conventional small molecules because it needs no traditional binding pocket. Neomorph's platform reaches beyond cereblon to hundreds of E3 ligases and multiple proprietary degrons, which the company describes as the largest proprietary molecular glue target space in the field. Its lead programme, NEO-811, targets ARNT/HIF-1β in clear cell renal cell carcinoma and entered a Phase 1/2 trial in February 2026; the rest of the pipeline spans undisclosed solid tumors plus partnered oncology/immunology, neurology and cardiometabolic/rare disease targets.
   The company closed a $109 million Series A in December 2020 and a $100 million Series B in April 2026, and runs multi-target discovery collaborations with Novo Nordisk (February 2024), Biogen (October 2024) and AbbVie (January 2025). Philip Chamberlain, DPhil is CEO and Robert J. Hugin was appointed Chairman of the Board in May 2026. Neomorph runs no developer program and publishes no product API, developer portal, API reference, SDK or pricing. The only machine-readable surface reachable without credentials is the WordPress REST content API behind neomorph.com, catalogued here.
@@ -181,38 +195,49 @@ modified: '2026-08-26'
 name: Neomorph
 nav: Providers
 network: true
-overview: 'Neomorph publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Drug Discovery, and Targeted Protein Degradation.
+overview: 'Neomorph publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Company, Biotechnology, Pharmaceuticals, Drug Discovery, and Targeted Protein Degradation.
 
 
-  Neomorph''s developer surface includes product news, authentication, and 26 more developer resources.'
+  Neomorph''s developer surface includes product news, authentication, and 28 more developer resources.'
 plans:
 - name: Neomorph Plans Pricing
   plan_count: 0
   slug: neomorph-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Neomorph Rate Limits
   slug: neomorph-rate-limits
 score:
   band: emerging
-  composite: 18.4
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 12.1
+      score: 19.5
+      weight: 0.15
+    base: 18.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.64
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 18.5
-    discoverability: 65.2
+    developer_ergonomics: 23.2
+    discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 19.4
+  previous_composite: 19.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -222,9 +247,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -257,12 +282,12 @@ tags:
 - Pharmaceuticals
 - Drug Discovery
 - Targeted Protein Degradation
-- MolecularGlue
+- Molecular Glue
 - Oncology
 - Immunology
 - Rare Disease
 - Clinical Trials
 - Life Sciences
-- content-api
+- Content API
 website: https://neomorph.com/
 ---

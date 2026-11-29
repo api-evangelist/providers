@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
-  name: Reqres Agentic Access
+  name: ReqRes Agentic Access
   operation_count: 52
   slug: reqres-agentic-access
   summary_line: 52 operations · 27 acting
@@ -53,6 +57,7 @@ api_count: 6
 apis:
 - baseURL: https://reqres.in
   baseurl_source: spec
+  conformant_ops: 3
   description: Endpoints designed for AI coding agents. Cursor pagination, deeply nested resources, deliberate error scenarios, deterministic seeded fixtures.
   name: ReqRes Agent Sandbox API
   slug: reqres-agent-sandbox-api
@@ -78,6 +83,7 @@ apis:
   slug: reqres-custom-endpoints-api
 - baseURL: https://reqres.in
   baseurl_source: spec
+  conformant_ops: 4
   description: The Legacy API from ReqRes — 4 operation(s) for legacy.
   name: ReqRes Legacy API
   slug: reqres-legacy-api
@@ -192,124 +198,124 @@ created: '2026-05-28'
 description: 'ReqRes (reqres.in) is a hosted REST API originally launched by Ben Howdle as a free no-auth fake-API surface for AJAX prototyping, tutorials, and frontend testing. As of the 2025 relaunch it operates as a freemium SaaS product: every request to /api/* and /app/* now requires an x-api-key header obtained via free signup at app.reqres.in, while the /agent/v1/* Agent Sandbox is open in v1 with IP-based rate limiting. The legacy demo surface (/api/users, /api/login, /api/register, /api/unknown, delayed responses) continues to return the same fixture payloads it always has — what changed is the API-key gate and the addition of persistent collections, app users, custom endpoints, and an agent-targeted sandbox with deliberate failure scenarios. ReqRes remains the default fake-API endpoint cited in countless React, Vue, Angular, and bootcamp tutorials.'
 examples:
 - key_count: 1
-  name: Reqres Agent Health Response Example
+  name: ReqRes Agent Health Response Example
   slug: reqres-agent-health-response-example
 - key_count: 3
-  name: Reqres Agent Money Example
+  name: ReqRes Agent Money Example
   slug: reqres-agent-money-example
 - key_count: 6
-  name: Reqres Agent Pagination Meta Example
+  name: ReqRes Agent Pagination Meta Example
   slug: reqres-agent-pagination-meta-example
 - key_count: 1
-  name: Reqres Agent User Detail Response Example
+  name: ReqRes Agent User Detail Response Example
   slug: reqres-agent-user-detail-response-example
 - key_count: 10
-  name: Reqres Agent User Example
+  name: ReqRes Agent User Example
   slug: reqres-agent-user-example
 - key_count: 2
-  name: Reqres Agent User List Response Example
+  name: ReqRes Agent User List Response Example
   slug: reqres-agent-user-list-response-example
 - key_count: 2
-  name: Reqres App User Create Request Example
+  name: ReqRes App User Create Request Example
   slug: reqres-app-user-create-request-example
 - key_count: 6
-  name: Reqres App User Example
+  name: ReqRes App User Example
   slug: reqres-app-user-example
 - key_count: 1
-  name: Reqres App User List Response Example
+  name: ReqRes App User List Response Example
   slug: reqres-app-user-list-response-example
 - key_count: 3
-  name: Reqres App User Login Request Example
+  name: ReqRes App User Login Request Example
   slug: reqres-app-user-login-request-example
 - key_count: 1
-  name: Reqres App User Login Response Example
+  name: ReqRes App User Login Response Example
   slug: reqres-app-user-login-response-example
 - key_count: 1
-  name: Reqres App User Response Example
+  name: ReqRes App User Response Example
   slug: reqres-app-user-response-example
 - key_count: 1
-  name: Reqres App User Session Response Example
+  name: ReqRes App User Session Response Example
   slug: reqres-app-user-session-response-example
 - key_count: 1
-  name: Reqres App User Total Response Example
+  name: ReqRes App User Total Response Example
   slug: reqres-app-user-total-response-example
 - key_count: 3
-  name: Reqres App User Update Request Example
+  name: ReqRes App User Update Request Example
   slug: reqres-app-user-update-request-example
 - key_count: 1
-  name: Reqres App User Verify Request Example
+  name: ReqRes App User Verify Request Example
   slug: reqres-app-user-verify-request-example
 - key_count: 1
-  name: Reqres App User Verify Response Example
+  name: ReqRes App User Verify Response Example
   slug: reqres-app-user-verify-response-example
 - key_count: 2
-  name: Reqres Auth Request Example
+  name: ReqRes Auth Request Example
   slug: reqres-auth-request-example
 - key_count: 5
-  name: Reqres Collection Create Request Example
+  name: ReqRes Collection Create Request Example
   slug: reqres-collection-create-request-example
 - key_count: 9
-  name: Reqres Collection Example
+  name: ReqRes Collection Example
   slug: reqres-collection-example
 - key_count: 1
-  name: Reqres Collection List Response Example
+  name: ReqRes Collection List Response Example
   slug: reqres-collection-list-response-example
 - key_count: 1
-  name: Reqres Collection Record Create Request Example
+  name: ReqRes Collection Record Create Request Example
   slug: reqres-collection-record-create-request-example
 - key_count: 9
-  name: Reqres Collection Record Example
+  name: ReqRes Collection Record Example
   slug: reqres-collection-record-example
 - key_count: 2
-  name: Reqres Collection Record List Response Example
+  name: ReqRes Collection Record List Response Example
   slug: reqres-collection-record-list-response-example
 - key_count: 1
-  name: Reqres Collection Record Response Example
+  name: ReqRes Collection Record Response Example
   slug: reqres-collection-record-response-example
 - key_count: 1
-  name: Reqres Collection Record Update Request Example
+  name: ReqRes Collection Record Update Request Example
   slug: reqres-collection-record-update-request-example
 - key_count: 1
-  name: Reqres Collection Response Example
+  name: ReqRes Collection Response Example
   slug: reqres-collection-response-example
 - key_count: 4
-  name: Reqres Collection Update Request Example
+  name: ReqRes Collection Update Request Example
   slug: reqres-collection-update-request-example
 - key_count: 0
-  name: Reqres Legacy Mutation Request Example
+  name: ReqRes Legacy Mutation Request Example
   slug: reqres-legacy-mutation-request-example
 - key_count: 3
-  name: Reqres Legacy Mutation Response Example
+  name: ReqRes Legacy Mutation Response Example
   slug: reqres-legacy-mutation-response-example
 - key_count: 5
-  name: Reqres Legacy Unknown Example
+  name: ReqRes Legacy Unknown Example
   slug: reqres-legacy-unknown-example
 - key_count: 6
-  name: Reqres Legacy Unknown List Response Example
+  name: ReqRes Legacy Unknown List Response Example
   slug: reqres-legacy-unknown-list-response-example
 - key_count: 2
-  name: Reqres Legacy Unknown Response Example
+  name: ReqRes Legacy Unknown Response Example
   slug: reqres-legacy-unknown-response-example
 - key_count: 5
-  name: Reqres Legacy User Example
+  name: ReqRes Legacy User Example
   slug: reqres-legacy-user-example
 - key_count: 6
-  name: Reqres Legacy User List Response Example
+  name: ReqRes Legacy User List Response Example
   slug: reqres-legacy-user-list-response-example
 - key_count: 2
-  name: Reqres Legacy User Response Example
+  name: ReqRes Legacy User Response Example
   slug: reqres-legacy-user-response-example
 - key_count: 1
-  name: Reqres Login Response Example
+  name: ReqRes Login Response Example
   slug: reqres-login-response-example
 - key_count: 2
-  name: Reqres Register Response Example
+  name: ReqRes Register Response Example
   slug: reqres-register-response-example
 - key_count: 8
-  name: Reqres Template Example
+  name: ReqRes Template Example
   slug: reqres-template-example
 - key_count: 2
-  name: Reqres Templates Response Example
+  name: ReqRes Templates Response Example
   slug: reqres-templates-response-example
 features:
 - description: Stable /api/users, /api/users/{id}, /api/unknown, /api/unknown/{id} fixture data preserved from the original reqres.in launch — the same payloads tutorials have been wired against for years.
@@ -466,124 +472,124 @@ json_schemas:
   property_count: 2
   slug: reqres-templates-response
 json_structures:
-- name: Reqres Agent Health Response Structure
+- name: ReqRes Agent Health Response Structure
   property_count: 1
   slug: reqres-agent-health-response-structure
-- name: Reqres Agent Money Structure
+- name: ReqRes Agent Money Structure
   property_count: 3
   slug: reqres-agent-money-structure
-- name: Reqres Agent Pagination Meta Structure
+- name: ReqRes Agent Pagination Meta Structure
   property_count: 6
   slug: reqres-agent-pagination-meta-structure
-- name: Reqres Agent User Detail Response Structure
+- name: ReqRes Agent User Detail Response Structure
   property_count: 1
   slug: reqres-agent-user-detail-response-structure
-- name: Reqres Agent User List Response Structure
+- name: ReqRes Agent User List Response Structure
   property_count: 2
   slug: reqres-agent-user-list-response-structure
-- name: Reqres Agent User Structure
+- name: ReqRes Agent User Structure
   property_count: 10
   slug: reqres-agent-user-structure
-- name: Reqres App User Create Request Structure
+- name: ReqRes App User Create Request Structure
   property_count: 2
   slug: reqres-app-user-create-request-structure
-- name: Reqres App User List Response Structure
+- name: ReqRes App User List Response Structure
   property_count: 1
   slug: reqres-app-user-list-response-structure
-- name: Reqres App User Login Request Structure
+- name: ReqRes App User Login Request Structure
   property_count: 3
   slug: reqres-app-user-login-request-structure
-- name: Reqres App User Login Response Structure
+- name: ReqRes App User Login Response Structure
   property_count: 1
   slug: reqres-app-user-login-response-structure
-- name: Reqres App User Response Structure
+- name: ReqRes App User Response Structure
   property_count: 1
   slug: reqres-app-user-response-structure
-- name: Reqres App User Session Response Structure
+- name: ReqRes App User Session Response Structure
   property_count: 1
   slug: reqres-app-user-session-response-structure
-- name: Reqres App User Structure
+- name: ReqRes App User Structure
   property_count: 6
   slug: reqres-app-user-structure
-- name: Reqres App User Total Response Structure
+- name: ReqRes App User Total Response Structure
   property_count: 1
   slug: reqres-app-user-total-response-structure
-- name: Reqres App User Update Request Structure
+- name: ReqRes App User Update Request Structure
   property_count: 3
   slug: reqres-app-user-update-request-structure
-- name: Reqres App User Verify Request Structure
+- name: ReqRes App User Verify Request Structure
   property_count: 1
   slug: reqres-app-user-verify-request-structure
-- name: Reqres App User Verify Response Structure
+- name: ReqRes App User Verify Response Structure
   property_count: 1
   slug: reqres-app-user-verify-response-structure
-- name: Reqres Auth Request Structure
+- name: ReqRes Auth Request Structure
   property_count: 2
   slug: reqres-auth-request-structure
-- name: Reqres Collection Create Request Structure
+- name: ReqRes Collection Create Request Structure
   property_count: 5
   slug: reqres-collection-create-request-structure
-- name: Reqres Collection List Response Structure
+- name: ReqRes Collection List Response Structure
   property_count: 1
   slug: reqres-collection-list-response-structure
-- name: Reqres Collection Record Create Request Structure
+- name: ReqRes Collection Record Create Request Structure
   property_count: 1
   slug: reqres-collection-record-create-request-structure
-- name: Reqres Collection Record List Response Structure
+- name: ReqRes Collection Record List Response Structure
   property_count: 2
   slug: reqres-collection-record-list-response-structure
-- name: Reqres Collection Record Response Structure
+- name: ReqRes Collection Record Response Structure
   property_count: 1
   slug: reqres-collection-record-response-structure
-- name: Reqres Collection Record Structure
+- name: ReqRes Collection Record Structure
   property_count: 9
   slug: reqres-collection-record-structure
-- name: Reqres Collection Record Update Request Structure
+- name: ReqRes Collection Record Update Request Structure
   property_count: 1
   slug: reqres-collection-record-update-request-structure
-- name: Reqres Collection Response Structure
+- name: ReqRes Collection Response Structure
   property_count: 1
   slug: reqres-collection-response-structure
-- name: Reqres Collection Structure
+- name: ReqRes Collection Structure
   property_count: 9
   slug: reqres-collection-structure
-- name: Reqres Collection Update Request Structure
+- name: ReqRes Collection Update Request Structure
   property_count: 4
   slug: reqres-collection-update-request-structure
-- name: Reqres Legacy Mutation Request Structure
+- name: ReqRes Legacy Mutation Request Structure
   property_count: 0
   slug: reqres-legacy-mutation-request-structure
-- name: Reqres Legacy Mutation Response Structure
+- name: ReqRes Legacy Mutation Response Structure
   property_count: 3
   slug: reqres-legacy-mutation-response-structure
-- name: Reqres Legacy Unknown List Response Structure
+- name: ReqRes Legacy Unknown List Response Structure
   property_count: 6
   slug: reqres-legacy-unknown-list-response-structure
-- name: Reqres Legacy Unknown Response Structure
+- name: ReqRes Legacy Unknown Response Structure
   property_count: 2
   slug: reqres-legacy-unknown-response-structure
-- name: Reqres Legacy Unknown Structure
+- name: ReqRes Legacy Unknown Structure
   property_count: 5
   slug: reqres-legacy-unknown-structure
-- name: Reqres Legacy User List Response Structure
+- name: ReqRes Legacy User List Response Structure
   property_count: 6
   slug: reqres-legacy-user-list-response-structure
-- name: Reqres Legacy User Response Structure
+- name: ReqRes Legacy User Response Structure
   property_count: 2
   slug: reqres-legacy-user-response-structure
-- name: Reqres Legacy User Structure
+- name: ReqRes Legacy User Structure
   property_count: 5
   slug: reqres-legacy-user-structure
-- name: Reqres Login Response Structure
+- name: ReqRes Login Response Structure
   property_count: 1
   slug: reqres-login-response-structure
-- name: Reqres Register Response Structure
+- name: ReqRes Register Response Structure
   property_count: 2
   slug: reqres-register-response-structure
-- name: Reqres Template Structure
+- name: ReqRes Template Structure
   property_count: 8
   slug: reqres-template-structure
-- name: Reqres Templates Response Structure
+- name: ReqRes Templates Response Structure
   property_count: 2
   slug: reqres-templates-response-structure
 jsonld:
@@ -604,13 +610,13 @@ overview: 'ReqRes is listed with 6 APIs on the [APIs.io](https://apis.io/) netwo
 
   ReqRes'' developer surface includes authentication, getting-started guide, documentation, signup flow, pricing, engineering blog, and 13 more developer resources.'
 plans:
-- name: Reqres Plans Pricing
+- name: ReqRes Plans Pricing
   plan_count: 7
   slug: reqres-plans-pricing
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Reqres Rate Limits
+  name: ReqRes Rate Limits
   slug: reqres-rate-limits
 rules:
 - authorship: generated
@@ -638,9 +644,26 @@ rules:
   slug: reqres-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.27
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
@@ -648,13 +671,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 27.3
-    contract_quality: 33.9
+    contract_quality: 38.4
     developer_ergonomics: 35.7
     discoverability: 69.6
-    operational_transparency: 13.2
-  previous_composite: 33.4
+    operational_transparency: 11.9
+  previous_composite: 32.3
   provenance:
     agentic_access: derived
     contracts:
@@ -667,9 +690,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -677,11 +700,11 @@ score:
 screenshot: https://apis.io/screenshots/reqres/reqres-2026-06-20T192921.png
 security:
 - kind: authentication
-  name: Reqres Authentication
+  name: ReqRes Authentication
   slug: reqres-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Reqres Domain Security
+  name: ReqRes Domain Security
   slug: reqres-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: reqres

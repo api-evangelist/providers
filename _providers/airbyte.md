@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,33 +43,50 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-06'
+  score: 49.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 52
-  human_in_the_loop: 4
+- acting_count: 0
+  human_in_the_loop: 0
   name: Airbyte Agentic Access
-  operation_count: 91
+  operation_count: 3
   slug: airbyte-agentic-access
-  summary_line: 91 operations · 52 acting · 4 human-in-the-loop
+  summary_line: 3 operations
 api_count: 1
 apis:
 - baseURL: https://api.airbyte.com/v1
   baseurl_source: declared
   description: The Airbyte Marketing Site API from Airbyte — 1 operation(s) for airbyte marketing site.
   name: Airbyte Airbyte Marketing Site API
+  phrasing_intents:
+  - id: getHomepage
+    intent: Get the marketing homepage
+    question: What does the Airbyte marketing site homepage say?
+  phrasing_ops: 1
   slug: airbyte-airbyte-marketing-site-api
 - baseURL: https://api.airbyte.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from Airbyte — 1 operation(s) for .well known.
   name: Airbyte .well Known API
+  phrasing_intents:
+  - id: getApiCatalog
+    intent: Get the API catalog
+    question: Where can I find the catalog of Airbyte APIs?
+  phrasing_ops: 1
   slug: airbyte-well-known-api
 - baseURL: https://api.airbyte.com/v1
   baseurl_source: declared
   description: The X402 API from Airbyte — 1 operation(s) for x402.
   name: Airbyte X402 API
+  phrasing_intents:
+  - id: x402DiscoveryProbe
+    intent: Probe the marketing site for payment discovery
+    question: Does the marketing site return a 402 payment required for agent scanners?
+  phrasing_ops: 1
   slug: airbyte-x402-api
 arazzos:
 - description: Create an API application to mint client credentials, read it back, then exchange those credentials for a bearer access token.
@@ -557,56 +577,6 @@ common:
   title: ''
   type: DataModel
   url: data-model/airbyte-data-model.yml
-- group: design
-  href: https://artifacts.apis.io/airbyte/arazzo/airbyte-application-token-bootstrap-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airbyte-application-token-bootstrap-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/airbyte/arazzo/airbyte-cancel-running-job-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airbyte-cancel-running-job-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/airbyte/arazzo/airbyte-destination-create-verify-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airbyte-destination-create-verify-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/airbyte/arazzo/airbyte-find-connection-and-sync-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airbyte-find-connection-and-sync-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/airbyte/arazzo/airbyte-provision-pipeline-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airbyte-provision-pipeline-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/airbyte/arazzo/airbyte-reset-and-resync-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airbyte-reset-and-resync-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/airbyte/arazzo/airbyte-source-create-verify-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airbyte-source-create-verify-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/airbyte/arazzo/airbyte-tag-connection-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airbyte-tag-connection-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/airbyte/arazzo/airbyte-trigger-sync-and-poll-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airbyte-trigger-sync-and-poll-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/airbyte/arazzo/airbyte-workspace-bootstrap-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/airbyte-workspace-bootstrap-workflow.yml
 - group: company
   title: ''
   type: LinkedIn
@@ -711,6 +681,36 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.airbyte.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/airbyte/terms/airbyte-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/airbyte-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/airbyte/privacy/airbyte-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airbyte-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/airbyte/deprecation/airbyte-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/airbyte-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/airbyte/compliance/airbyte-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/airbyte-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/airbyte/eligibility/airbyte-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/airbyte-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/airbyte/data-license/airbyte-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/airbyte-data-license.yml
 created: '2025-01-08'
 description: Airbyte is an open-source data integration platform that enables businesses to easily and efficiently move and consolidate their data from various sources into one centralized location. With Airbyte, organizations can seamlessly connect and synchronize data from sources such as databases, APIs, and other third-party applications, allowing for real-time insights and analysis. Airbyte offers both self-hosted and cloud-hosted options, with a catalog of hundreds of pre-built connectors.
 examples:
@@ -2697,13 +2697,13 @@ modified: '2026-06-20'
 name: Airbyte
 nav: Providers
 network: true
-overview: 'Airbyte publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Airbyte Marketing Site API, .well Known API, and X402 API. Tagged areas include Data Integration, ETL, ELT, Open Source, and Data Pipeline.
+overview: 'Airbyte publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Airbyte Marketing Site API, .well Known API, and X402 API. Tagged areas include Data Integration, ETL, ELT, Open Source, and Data Pipeline.
 
 
   The Airbyte catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Airbyte''s developer surface includes documentation, API reference, authentication, changelog, CLI, developer portal, developer console, and 69 more developer resources.'
+  Airbyte''s developer surface includes documentation, API reference, authentication, changelog, CLI, developer portal, developer console, and 65 more developer resources.'
 plans:
 - name: Airbyte Plans Pricing
   plan_count: 5
@@ -2711,7 +2711,7 @@ plans:
 - name: Airbyte Price Estimates
   plan_count: 0
   slug: airbyte-price-estimates
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Airbyte Rate Limits
@@ -2759,23 +2759,34 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 77.5
+  composite: 78.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 74.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.95
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 53
     catalog_earned: 77.0
     catalog_earned_first_party: 12.0
     catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 37.9
-    contract_quality: 51.1
+    contract_quality: 56.9
     developer_ergonomics: 95.7
     discoverability: 76.7
-    operational_transparency: 68.4
-  previous_composite: 73.2
+    operational_transparency: 71.4
+  previous_composite: 78.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2791,8 +2802,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

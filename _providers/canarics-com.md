@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.2
-  scored_at: '2026-11-06'
+  score: 48.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Canarics Com Agentic Access
+  name: canarics-com Agentic Access
   operation_count: 21
   slug: canarics-com-agentic-access
   summary_line: 21 operations · 9 acting
@@ -74,6 +78,7 @@ apis:
   slug: canarics-com-campaigns-api
 - baseURL: https://salestick-backend-647994203646.europe-central2.run.app
   baseurl_source: declared
+  conformant_ops: 0
   description: The Canarics API For AI Agents API from canarics-com — 1 operation(s) for canarics api for ai agents.
   name: canarics-com Canarics API For AI Agents API
   slug: canarics-com-canarics-api-for-ai-agents-api
@@ -122,7 +127,7 @@ apis:
   description: The Usage API from canarics-com — 1 operation(s) for usage.
   name: canarics-com Usage API
   slug: canarics-com-usage-api
-artifact_total: 24
+artifact_total: 25
 common:
 - group: agent
   href: https://artifacts.apis.io/canarics-com/agentic-access/canarics-com-agentic-access.yml
@@ -228,8 +233,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://canarics.com/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/canarics-com/terms/canarics-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/canarics-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/canarics-com/privacy/canarics-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canarics-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/canarics-com/eligibility/canarics-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/canarics-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/canarics-com/ai-preferences/canarics-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/canarics-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/canarics-com/data-license/canarics-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/canarics-com-data-license.yml
 created: '2026-10-29'
 description: Canarics provides AI-powered sales intelligence and voice AI solutions that answer, route, and analyze every call, offering infinite memory for customer conversations without replacing telephony. Their platform delivers a zero‑UI sales ecosystem with three products, enabling enterprises to turn phone calls into decisions via an always‑on AI receptionist.
+finops:
+- has_sources: true
+  method: derived
+  name: canarics-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: canarics-com-finops
+  template: false
 image: https://canarics.com/logo.svg
 jsonld:
 - class_count: 5
@@ -245,21 +283,21 @@ modified: '2026-10-29'
 name: canarics-com
 nav: Providers
 network: true
-overview: 'canarics-com publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Callbacks API, Calls API, and 12 more. Tagged areas include Company, Artificial Intelligence, Voice, Sales Intelligence, and Enterprise.
+overview: 'canarics-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Agents API, Callbacks API, Calls API, and 12 more. Tagged areas include Company, Artificial Intelligence, Voice, Sales Intelligence, and Enterprise.
 
 
   The canarics-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  canarics-com''s developer surface includes authentication, documentation, API reference, pricing, and 18 more developer resources.'
+  canarics-com''s developer surface includes authentication, documentation, API reference, pricing, and 23 more developer resources.'
 plans:
-- name: Canarics Com Plans Pricing
+- name: canarics-com Plans Pricing
   plan_count: 3
   slug: canarics-com-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Canarics Com Rate Limits
+  name: canarics-com Rate Limits
   slug: canarics-com-rate-limits
 rules:
 - authorship: generated
@@ -275,26 +313,43 @@ rules:
     warn: 0
   slug: canarics-com-rules
 scopes:
-- name: Canarics Com Scopes
+- name: canarics-com Scopes
   scope_count: 0
   slug: canarics-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.7
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.34
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 65.0
+    artifact_dirs: 38
+    catalog_earned: 68.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 50.0
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 1.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 19.7
-    contract_quality: 55.2
-    developer_ergonomics: 26.7
+    contract_quality: 60.1
+    developer_ergonomics: 35.0
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -303,7 +358,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.1
+  previous_composite: 46.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,21 +374,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/canarics-com/canarics-com-2026-11-03T123107.png
 security:
 - kind: authentication
-  name: Canarics Com Authentication
+  name: canarics-com Authentication
   slug: canarics-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Canarics Com Domain Security
+  name: canarics-com Domain Security
   slug: canarics-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: canarics-com

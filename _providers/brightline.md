@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/brightline-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/brightline/terms/brightline-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brightline-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brightline/privacy/brightline-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brightline-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brightline/eligibility/brightline-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brightline-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/brightline/ai-preferences/brightline-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/brightline-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/brightline/data-license/brightline-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brightline-data-license.yml
 created: '2026-07-17'
 description: Brightline is an award-winning pediatric mental health practice delivering therapy, psychiatry (including medication management), and psychological testing for children and adolescents up to age 18, using an evidence-based, family-focused model that begins with a structured diagnostic evaluation. It treats anxiety, OCD, ADHD, disruptive behavioral disorders, depression, trauma, grief, and autism-spectrum symptoms via in-person clinics in New York and telehealth across NY, NJ, CT, MA, and WA, and operates BrightLife Kids, a free California state-funded behavioral health program for families with children up to age 12. Surfaced as a portfolio company of GV and Threshold Ventures; Brightline is a consumer/clinical healthcare provider with no public developer API surface at this time.
 image: https://www.brightline.com/og/84Q9YxMvuQ6ba4H9jHbOF.jpg
@@ -89,13 +118,24 @@ network: true
 overview: 'Brightline is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Life Sciences, Health, Mental Health, and Pediatrics.
 
 
-  Brightline''s developer surface includes engineering blog, pricing, support, and 6 more developer resources.'
-random_paper: 8
+  Brightline''s developer surface includes engineering blog, pricing, support, and 11 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 14.4
+  composite: 16.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 17.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.31
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,21 +143,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 14.4
+  previous_composite: 16.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

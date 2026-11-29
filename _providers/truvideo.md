@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 19.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.truvideo.com
@@ -242,6 +246,11 @@ common:
   title: ''
   type: Login
   url: https://app.truvideo.com/
+- group: other
+  href: https://artifacts.apis.io/truvideo/privacy/truvideo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/truvideo-privacy-policy.yml
 created: '2026-07-17'
 description: TruVideo is a video-intelligence and omnichannel communication platform for service businesses, built for the automotive service market and expanding into aviation, insurance, and commercial trucking. It lets dealers, service advisors, and technicians capture and share videos, run AI features (noise cancellation, real-time sentiment analysis, and a multilingual virtual assistant), and drive SMS/messaging conversations tied to repair orders. TruVideo's developer surface is SDK-first — modular on-device capture SDKs for iOS, Android, .NET, React Native, and Capacitor — plus a REST Platform API (v2) covering authentication, repair orders, videos, messaging, customers, files, and reporting.
 image: https://truvideo.com/wp-content/uploads/2026/04/Line-6.png
@@ -250,14 +259,14 @@ modified: '2026-10-06'
 name: TruVideo
 nav: Providers
 network: true
-overview: 'TruVideo publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Chat API, Customers API, and 8 more. Tagged areas include Company, Commerce, Video, Messaging, and Automotive.
+overview: 'TruVideo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Authentication API, Chat API, Customers API, and 8 more. Tagged areas include Company, Commerce, Video, Messaging, and Automotive.
 
 
   The TruVideo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TruVideo''s developer surface includes engineering blog, authentication, sandbox, documentation, pricing, support, and 18 more developer resources.'
-random_paper: 18
+  TruVideo''s developer surface includes engineering blog, authentication, sandbox, documentation, pricing, support, and 19 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -272,10 +281,27 @@ rules:
     warn: 8
   slug: truvideo-rules
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.92
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -283,13 +309,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 46.5
+    contract_quality: 50.9
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 38.6
+    operational_transparency: 9.5
+  previous_composite: 39.9
   provenance:
     conformance: derived
     contracts:
@@ -304,9 +330,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -314,11 +340,11 @@ score:
 screenshot: https://apis.io/screenshots/truvideo/truvideo-2026-09-02T164435.png
 security:
 - kind: authentication
-  name: Truvideo Authentication
+  name: TruVideo Authentication
   slug: truvideo-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Truvideo Domain Security
+  name: TruVideo Domain Security
   slug: truvideo-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

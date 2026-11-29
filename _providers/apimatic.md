@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.9
-  scored_at: '2026-11-06'
+  score: 49.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 9
   human_in_the_loop: 0
-  name: Apimatic Agentic Access
+  name: APIMatic Agentic Access
   operation_count: 25
   slug: apimatic-agentic-access
-  summary_line: 25 operations · 11 acting
+  summary_line: 25 operations · 9 acting
 api_count: 5
 apis:
 - description: APIMatic API Transformer converts API definition files between more than 15 supported API specification formats including OpenAPI, RAML, API Blueprint, WSDL, WADL, and Postman Collections.
@@ -333,6 +337,31 @@ common:
   title: ''
   type: APIReference
   url: https://docs.apimatic.io/platform-api/
+- group: commercial
+  href: https://artifacts.apis.io/apimatic/terms/apimatic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apimatic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apimatic/privacy/apimatic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apimatic-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/apimatic/deprecation/apimatic-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/apimatic-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apimatic/eligibility/apimatic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apimatic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apimatic/ai-preferences/apimatic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apimatic-ai-preferences.yml
 created: '2025-01-08'
 description: APIMatic is a developer experience platform for APIs that specializes in automated SDK generation, API documentation portal creation, specification validation and linting, and API format transformation. It supports 15+ API specification formats and generates idiomatic SDKs in 7+ programming languages with CI/CD integration for automating the developer experience suite.
 features:
@@ -353,7 +382,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Apimatic Finops
+  name: APIMatic Finops
   primary_unit: language
   service_category: ''
   slug: apimatic-finops
@@ -411,18 +440,18 @@ overview: 'APIMatic is listed with 5 APIs on the [APIs.io](https://apis.io/) net
   The APIMatic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  APIMatic''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, signup flow, changelog, and 50 more developer resources.'
+  APIMatic''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, signup flow, changelog, and 55 more developer resources.'
 plans:
-- name: Apimatic Plans Pricing
+- name: APIMatic Plans Pricing
   plan_count: 3
   slug: apimatic-plans-pricing
-- name: Apimatic Price Estimates
+- name: APIMatic Price Estimates
   plan_count: 0
   slug: apimatic-price-estimates
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 7
-  name: Apimatic Rate Limits
+  name: APIMatic Rate Limits
   slug: apimatic-rate-limits
 rules:
 - authorship: generated
@@ -438,15 +467,32 @@ rules:
     warn: 0
   slug: apimatic-rules
 scopes:
-- name: Apimatic Scopes
+- name: APIMatic Scopes
   scope_count: 1
   slug: apimatic-scopes
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 63.2
+  composite: 64.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.29
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 44
     catalog_earned: 92.0
     catalog_earned_first_party: 24.0
     catalog_gap: 23.0
@@ -454,13 +500,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 80.9
     contract_governance: 33.3
-    contract_quality: 27.7
+    contract_quality: 32.2
     developer_ergonomics: 95.2
     discoverability: 80.0
-    operational_transparency: 57.9
-  previous_composite: 63.2
+    operational_transparency: 59.5
+  previous_composite: 64.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -476,9 +522,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -486,11 +532,11 @@ score:
 screenshot: https://apis.io/screenshots/apimatic/apimatic-2026-07-25T200631.png
 security:
 - kind: authentication
-  name: Apimatic Authentication
+  name: APIMatic Authentication
   slug: apimatic-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Apimatic Domain Security
+  name: APIMatic Domain Security
   slug: apimatic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

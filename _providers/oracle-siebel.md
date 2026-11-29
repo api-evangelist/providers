@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: high
+  confidence: medium
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
@@ -8,39 +8,49 @@ access_model:
   source:
   - plans
   - authentication
-  - scopes
-  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 40.7
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 18
+  human_in_the_loop: 0
+  name: Oracle Siebel Agentic Access
+  operation_count: 42
+  slug: oracle-siebel-agentic-access
+  summary_line: 42 operations · 18 acting
 api_count: 1
 apis:
 - description: SOAP-based web services for enterprise integration with Siebel CRM, supporting complex business operations and workflows. Siebel provides both inbound web services for external clients to access Siebe
@@ -257,7 +267,7 @@ apis:
     question: How do I delete a duplicate support ticket?
   phrasing_ops: 5
   slug: oracle-siebel-service-requests-api
-artifact_total: 44
+artifact_total: 58
 asyncapis:
 - description: Event-driven integration framework enabling real-time communication between Oracle Siebel CRM and external systems using Apache Kafka. The Event Pub/Sub system supports publishing events from Siebel t
   name: Oracle Siebel CRM Event Pub/Sub
@@ -294,6 +304,50 @@ collections:
   name: Oracle Siebel REST Service Requests API
   slug: open-oracle-siebel-service-requests-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/oracle-siebel/agentic-access/oracle-siebel-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/oracle-siebel-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-siebel/rules/oracle-siebel-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-siebel-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-siebel/rules/oracle-siebel-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-siebel-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-siebel/rules/oracle-siebel-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-siebel-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-siebel/json-ld/oracle-siebel-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oracle-siebel-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oracle-siebel/vocabulary/oracle-siebel-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/oracle-siebel-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-siebel/hosts/oracle-siebel-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/oracle-siebel-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-siebel/vendors/oracle-siebel-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/oracle-siebel-vendors.yml
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.oracle.com/mysql/roadmap/
 - group: other
   href: https://artifacts.apis.io/oracle-siebel/capabilities/oracle-siebel-capability-edges.yml
   title: ''
@@ -311,11 +365,6 @@ common:
   title: ''
   type: ParentCompany
   url: https://apis.io/providers/oracle/
-- group: auth
-  href: https://artifacts.apis.io/oracle-siebel/scopes/oracle-siebel-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/oracle-siebel-scopes.yml
 - group: auth
   href: https://artifacts.apis.io/oracle-siebel/authentication/oracle-siebel-authentication.yml
   title: ''
@@ -398,11 +447,6 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/OracleSiebel/ConfiguringSiebel
-- group: build
-  href: https://artifacts.apis.io/oracle-siebel/packages/oracle-siebel-packages.yml
-  title: ''
-  type: Packages
-  url: packages/oracle-siebel-packages.yml
 - group: agent
   href: https://artifacts.apis.io/oracle-siebel/mcp/oracle-siebel-mcp.yml
   title: ''
@@ -418,11 +462,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: agent
-  href: https://artifacts.apis.io/oracle-siebel/llms/oracle-siebel-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/oracle-siebel-llms.txt
 - group: design
   href: https://artifacts.apis.io/oracle-siebel/conventions/oracle-siebel-conventions.yml
   title: ''
@@ -488,11 +527,6 @@ common:
   title: ''
   type: Plans
   url: plans/oracle-siebel-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/oracle-siebel/rate-limits/oracle-siebel-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/oracle-siebel-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/oracle-siebel/finops/oracle-siebel-finops.yml
   title: ''
@@ -506,6 +540,21 @@ common:
   title: ''
   type: Pricing
   url: https://www.oracle.com/us/corporate/pricing/price-lists/index.html
+- group: commercial
+  href: https://artifacts.apis.io/oracle-siebel/terms/oracle-siebel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oracle-siebel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-siebel/eligibility/oracle-siebel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-siebel-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-siebel/data-license/oracle-siebel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-siebel-data-license.yml
 created: '2024-01-01'
 description: Oracle Siebel CRM APIs provide programmatic access to customer relationship management functionality including sales, marketing, and service automation capabilities. Siebel CRM offers REST, SOAP, scripting, and event-driven integration interfaces for building integrations with enterprise systems.
 finops:
@@ -521,9 +570,47 @@ json_schemas:
 - name: Oracle Siebel CRM Account
   property_count: 22
   slug: oracle-siebel-account
+- name: ActivityInput
+  property_count: 7
+  slug: oracle-siebel-activity-input
+- name: Activity
+  property_count: 13
+  slug: oracle-siebel-activity
+- name: BusinessServiceRequest
+  property_count: 1
+  slug: oracle-siebel-business-service-request
+- name: BusinessServiceResponse
+  property_count: 0
+  slug: oracle-siebel-business-service-response
 - name: Oracle Siebel CRM Contact
   property_count: 20
   slug: oracle-siebel-contact
+- name: LinkObject
+  property_count: 3
+  slug: oracle-siebel-link-object
+- name: OpportunityInput
+  property_count: 7
+  slug: oracle-siebel-opportunity-input
+- name: Opportunity
+  property_count: 12
+  slug: oracle-siebel-opportunity
+- name: Order
+  property_count: 12
+  slug: oracle-siebel-order
+- name: Product
+  property_count: 11
+  slug: oracle-siebel-product
+- name: ServiceRequestInput
+  property_count: 7
+  slug: oracle-siebel-service-request-input
+- name: ServiceRequest
+  property_count: 17
+  slug: oracle-siebel-service-request
+jsonld:
+- class_count: 13
+  name: Oracle Siebel Context
+  property_count: 27
+  slug: oracle-siebel-context
 layout: provider
 mcp_servers:
 - description: 'Oracle ships a first-party MCP capability with Siebel CRM as of the 26.7 update (GA 17 July 2026): Siebel AI Connectors. It is a configuration-driven framework that exposes selected Siebel Open Integr'
@@ -533,20 +620,20 @@ modified: '2026-08-21'
 name: Oracle Siebel
 nav: Providers
 network: true
-overview: 'Oracle Siebel publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Event Pub/Sub API, Accounts API, Activities API, and 13 more. Tagged areas include CRM, Customer Management, Enterprise Software, Marketing Automation, and Oracle.
+overview: 'Oracle Siebel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Event Pub/Sub API, Accounts API, Activities API, and 13 more. Tagged areas include CRM, Customer Management, Enterprise Software, Marketing Automation, and Oracle.
 
 
-  The Oracle Siebel catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
+  The Oracle Siebel catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Oracle Siebel''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, changelog, and 40 more developer resources.'
+  Oracle Siebel''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, changelog, and 48 more developer resources.'
 plans:
 - name: Oracle Siebel Plans Pricing
   plan_count: 3
   slug: oracle-siebel-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
-- limit_count: 4
+- limit_count: 0
   name: Oracle Siebel Rate Limits
   slug: oracle-siebel-rate-limits
 rules:
@@ -573,6 +660,18 @@ rules:
     info: 1
     warn: 3
   slug: oracle-siebel-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: Oracle Siebel API Rules
+  rule_count: 72
+  severity_counts:
+    error: 66
+    hint: 0
+    info: 2
+    warn: 4
+  slug: oracle-siebel-rules
 scopes:
 - name: Oracle Siebel Scopes
   scope_count: 0
@@ -580,24 +679,42 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 68.9
+  composite: 67.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 60.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.51
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 56.9
-    catalog_earned_first_party: 12.0
-    catalog_gap: 58.1
+    artifact_dirs: 47
+    catalog_earned: 60.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.1
   facets:
-    access_clarity: 68.4
-    contract_governance: 18.2
-    contract_quality: 60.8
+    access_clarity: 63.8
+    contract_governance: 22.0
+    contract_quality: 72.3
     developer_ergonomics: 67.3
     discoverability: 63.3
-    operational_transparency: 84.2
-  previous_composite: 68.9
+    operational_transparency: 54.8
+  previous_composite: 67.6
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
@@ -612,8 +729,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -635,7 +752,7 @@ security:
 - kind: trust-center
   name: Oracle Siebel Trust Center
   slug: oracle-siebel-trust-center
-  summary_line: SOC 1, SOC 2, SOC 3, ISO/IEC 27001, ISO/IEC 27017, ISO/IEC 27018, PCI DSS, HIPAA, FedRAMP, GDPR, Cyber Essentials Plus, HMG Cloud Security Principles
+  summary_line: SOC 1 (Oracle Cloud Infrastructure), SOC 2 (Oracle Cloud Infrastructure), SOC 3 (Oracle Cloud Infrastructure), ISO/IEC 27001 (Oracle Cloud Infrastructure), ISO/IEC 27017 (Oracle Cloud Infrastructure), ISO/IEC 27018 (Oracle Cloud Infrastructure), PCI DSS (Oracle Cloud Infrastructure), HIPAA (Oracle Cloud Infrastructure), FedRAMP (Oracle US Government Cloud), GDPR (Oracle corporate / Oracle Cloud), Cyber Essentials Plus (Oracle U.K. Government Cloud), HMG Cloud Security Principles (Oracle U.K. Government Cloud)
 skill_count: 4
 skills:
 - name: oracle-siebel-account-onboarding

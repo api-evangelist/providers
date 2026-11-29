@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.zego.com
@@ -135,6 +139,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.zego.com/privacy/
+- group: other
+  href: https://artifacts.apis.io/zego/privacy/zego-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zego-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zego/eligibility/zego-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zego-eligibility.yml
 created: '2026-07-17'
 description: Zego is an FCA-regulated UK insurtech providing flexible, technology-driven motor and public-liability insurance built for the gig economy. Its telematics app (Sense) rewards safe driving, and it covers food-delivery and courier riders, private-hire and taxi drivers, van drivers, fleets, and learner drivers with monthly or annual policies. Zego works with partners such as Uber, Deliveroo, Just Eat and Amazon Flex, has served around 750,000 drivers and sold over 94 million policies. Beyond consumer products, Zego operates a RESTful Partner API (developer.zego.com, base URL api.zego.com) that lets work providers activate and deactivate insurance cover per shift, register and validate customers, enrol customers on public liability, issue fixed-term policies, and match external users to Zego customers, with signed webhooks for sign-up integration.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/zego.png
@@ -143,14 +157,14 @@ modified: '2026-07-21'
 name: Zego
 nav: Providers
 network: true
-overview: 'Zego publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Customer Integration API, Customers API, Occupations API, and 2 more. Tagged areas include Company, Insurance, Insurtech, Auto Insurance, and Gig Economy.
+overview: 'Zego publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Customer Integration API, Customers API, Occupations API, and 2 more. Tagged areas include Company, Insurance, Insurtech, Auto Insurance, and Gig Economy.
 
 
   The Zego catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Zego''s developer surface includes documentation, engineering blog, support, and 8 more developer resources.'
-random_paper: 5
+  Zego''s developer surface includes documentation, engineering blog, support, and 10 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -166,9 +180,26 @@ rules:
   slug: zego-rules
 score:
   band: thin
-  composite: 28.4
+  composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.93
+      facet: regulatory
+      mean: 16.6
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.46
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -176,13 +207,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 13.6
     contract_quality: 20.8
     developer_ergonomics: 30.4
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 28.4
+    operational_transparency: 31.0
+  previous_composite: 28.5
   provenance:
     contracts:
       callable: 100.0
@@ -197,8 +228,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 22.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

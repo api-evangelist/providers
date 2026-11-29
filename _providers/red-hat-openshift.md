@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: false
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: false
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
-  human_in_the_loop: 0
-  name: Red Hat Openshift Agentic Access
-  operation_count: 30
+- acting_count: 235
+  human_in_the_loop: 8
+  name: Red Hat OpenShift Agentic Access
+  operation_count: 476
   slug: red-hat-openshift-agentic-access
-  summary_line: 30 operations · 15 acting
-api_count: 2
+  summary_line: 476 operations · 235 acting · 8 human-in-the-loop
+api_count: 11
 apis:
 - description: OpenShift Pipelines is a cloud-native CI/CD solution based on Tekton that runs pipelines as Kubernetes-native CRDs. The API provides resources for defining Tasks (individual steps), Pipelines (task gr
   name: Red Hat OpenShift Pipelines (Tekton) API
@@ -63,61 +67,102 @@ apis:
 - description: Red Hat OpenShift Service on AWS (ROSA) is a fully managed OpenShift service co-managed by Red Hat and AWS. The ROSA API, exposed through the OCM service, provides operations for creating and managing
   name: Red Hat OpenShift Service on AWS (ROSA) API
   slug: rosa-api
-- baseURL: https://api.cluster.example.com:6443
-  baseurl_source: declared
-  description: Manage cluster add-on installations
-  name: Red Hat OpenShift Add-ons API
-  slug: red-hat-openshift-add-ons-api
-- baseURL: https://api.cluster.example.com:6443
+- baseURL: https://api.{cluster}:6443
   baseurl_source: declared
   description: Build and BuildConfig resources for source-to-image and Dockerfile builds
   name: Red Hat OpenShift Builds API
+  phrasing_intents:
+  - id: listBuildConfigs
+    intent: List build configs in a namespace
+    question: Which build configs exist in my OpenShift namespace?
+  - id: createBuildConfig
+    intent: Create a build config
+    question: How do I define a source-to-image build process for my images?
+  - id: listBuilds
+    intent: List builds in a namespace
+    question: What builds have run in my namespace?
+  phrasing_ops: 3
   slug: red-hat-openshift-builds-api
-- baseURL: https://api.cluster.example.com:6443
-  baseurl_source: declared
-  description: Manage OpenShift clusters across cloud providers
-  name: Red Hat OpenShift Clusters API
-  slug: red-hat-openshift-clusters-api
-- baseURL: https://api.cluster.example.com:6443
+- baseURL: https://api.{cluster}:6443
   baseurl_source: declared
   description: DeploymentConfig resources for OpenShift-native deployment management
   name: Red Hat OpenShift Deployment Configs API
+  phrasing_intents:
+  - id: listDeploymentConfigs
+    intent: List deployment configs in a namespace
+    question: Which deployment configs exist in my OpenShift namespace?
+  - id: createDeploymentConfig
+    intent: Create a deployment config
+    question: How do I create a new deployment config in a namespace?
+  phrasing_ops: 2
   slug: red-hat-openshift-deployment-configs-api
-- baseURL: https://api.cluster.example.com:6443
-  baseurl_source: declared
-  description: Configure authentication providers for clusters
-  name: Red Hat OpenShift Identity Providers API
-  slug: red-hat-openshift-identity-providers-api
-- baseURL: https://api.cluster.example.com:6443
+- baseURL: https://api.{cluster}:6443
   baseurl_source: declared
   description: ImageStream and ImageStreamTag resources for container image management
   name: Red Hat OpenShift Image Streams API
+  phrasing_intents:
+  - id: listImageStreams
+    intent: List image streams in a namespace
+    question: Which image streams exist in my OpenShift namespace?
+  - id: createImageStream
+    intent: Create an image stream
+    question: How do I track container image versions with an image stream?
+  phrasing_ops: 2
   slug: red-hat-openshift-image-streams-api
-- baseURL: https://api.cluster.example.com:6443
-  baseurl_source: declared
-  description: Manage compute node pools for clusters
-  name: Red Hat OpenShift Machine Pools API
-  slug: red-hat-openshift-machine-pools-api
-- baseURL: https://api.cluster.example.com:6443
+- baseURL: https://api.{cluster}:6443
   baseurl_source: declared
   description: OpenShift Project resources for multi-tenant workspace management
   name: Red Hat OpenShift Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List my OpenShift projects
+    question: Which OpenShift projects do I have access to?
+  - id: createProject
+    intent: Create a new OpenShift project
+    question: How do I create a new OpenShift project to organize my team's work?
+  - id: getProject
+    intent: Get an OpenShift project
+    question: What are the details of one OpenShift project?
+  - id: updateProject
+    intent: Replace an OpenShift project
+    question: How do I replace an existing project's spec?
+  - id: deleteProject
+    intent: Delete an OpenShift project
+    question: How do I delete a project and everything in it?
+  phrasing_ops: 5
   slug: red-hat-openshift-projects-api
-- baseURL: https://api.cluster.example.com:6443
+- baseURL: https://api.{cluster}:6443
   baseurl_source: declared
   description: Route resources for exposing services via HTTP/HTTPS hostnames
   name: Red Hat OpenShift Routes API
+  phrasing_intents:
+  - id: listRoutes
+    intent: List routes in a namespace
+    question: Which routes expose my services to external traffic in a namespace?
+  - id: createRoute
+    intent: Create a route to expose a service
+    question: How do I expose a service to the internet with a hostname?
+  - id: getRoute
+    intent: Get a route's details
+    question: What hostname and TLS settings does a specific route have?
+  - id: updateRoute
+    intent: Replace a route's configuration
+    question: How do I change the hostname or TLS settings of an existing route?
+  - id: deleteRoute
+    intent: Delete a route
+    question: How do I stop external traffic reaching a route?
+  phrasing_ops: 5
   slug: red-hat-openshift-routes-api
-- baseURL: https://api.cluster.example.com:6443
+- baseURL: https://api.{cluster}:6443
   baseurl_source: declared
   description: SCC resources for controlling pod security permissions
   name: Red Hat OpenShift Security Context Constraints API
+  phrasing_intents:
+  - id: listSecurityContextConstraints
+    intent: List security context constraints
+    question: Which security context constraints control how pods run on my cluster?
+  phrasing_ops: 1
   slug: red-hat-openshift-security-context-constraints-api
-- baseURL: https://api.cluster.example.com:6443
-  baseurl_source: declared
-  description: Query available OpenShift versions
-  name: Red Hat OpenShift Versions API
-  slug: red-hat-openshift-versions-api
 - description: OAuth authentication and authorization API for OpenShift.
   name: OpenShift OAuth API
   slug: openshift-oauth-api
@@ -190,7 +235,103 @@ apis:
 - description: Managed service API for installing, modifying, operating, and upgrading Red Hat OpenShift clusters across cloud providers.
   name: OpenShift Cluster Manager API
   slug: openshift-cluster-manager-api
-artifact_total: 105
+- baseURL: https://api.openshift.com
+  baseurl_source: declared
+  description: The Accounts Mgmt API from Red Hat OpenShift — 87 operation(s) for accounts mgmt.
+  name: Red Hat OpenShift Accounts Mgmt API
+  slug: red-hat-openshift-accounts-mgmt-api
+- baseURL: https://api.openshift.com
+  baseurl_source: declared
+  description: The Addons Mgmt API from Red Hat OpenShift — 3 operation(s) for addons mgmt.
+  name: Red Hat OpenShift Addons Mgmt API
+  slug: red-hat-openshift-addons-mgmt-api
+- baseURL: https://api.openshift.com
+  baseurl_source: declared
+  description: The Authorizations API from Red Hat OpenShift — 10 operation(s) for authorizations.
+  name: Red Hat OpenShift Authorizations API
+  slug: red-hat-openshift-authorizations-api
+- baseURL: https://api.openshift.com
+  baseurl_source: declared
+  description: The Clusters Mgmt API from Red Hat OpenShift — 163 operation(s) for clusters mgmt.
+  name: Red Hat OpenShift Clusters Mgmt API
+  slug: red-hat-openshift-clusters-mgmt-api
+- baseURL: https://api.openshift.com
+  baseurl_source: declared
+  description: The Service Logs API from Red Hat OpenShift — 6 operation(s) for service logs.
+  name: Red Hat OpenShift Service Logs API
+  slug: red-hat-openshift-service-logs-api
+- baseURL: https://api.openshift.com
+  baseurl_source: declared
+  description: Manage cluster add-on installations
+  name: Red Hat OpenShift Add Ons API
+  phrasing_intents:
+  - id: listClusterAddons
+    intent: List add-ons installed on a cluster
+    question: Which add-ons are installed on my cluster?
+  - id: installClusterAddon
+    intent: Install an add-on on a cluster
+    question: How do I install an add-on on an existing cluster?
+  phrasing_ops: 2
+  slug: red-hat-openshift-add-ons-api
+- baseURL: https://api.openshift.com
+  baseurl_source: declared
+  description: Manage OpenShift clusters across cloud providers
+  name: Red Hat OpenShift Clusters API
+  phrasing_intents:
+  - id: listClusters
+    intent: List OpenShift clusters registered with the Cluster Manager
+    question: Which OpenShift clusters am I managing through the Cluster Manager?
+  - id: createCluster
+    intent: Create an OpenShift cluster
+    question: How do I provision a new ROSA cluster on AWS?
+  - id: getCluster
+    intent: Get an OpenShift cluster
+    question: What are the details of one of my OpenShift clusters?
+  - id: updateCluster
+    intent: Update an OpenShift cluster
+    question: Can I change the number of nodes on an existing cluster?
+  - id: deleteCluster
+    intent: Delete an OpenShift cluster
+    question: How do I tear down an OpenShift cluster I no longer need?
+  phrasing_ops: 5
+  slug: red-hat-openshift-clusters-api
+- baseURL: https://api.openshift.com
+  baseurl_source: declared
+  description: Configure authentication providers for clusters
+  name: Red Hat OpenShift Identity Providers API
+  phrasing_intents:
+  - id: listIdentityProviders
+    intent: List a cluster's identity providers
+    question: Which identity providers are configured for user authentication on my cluster?
+  - id: createIdentityProvider
+    intent: Add an identity provider to a cluster
+    question: How do I add an OAuth identity provider so users can log in to my cluster?
+  phrasing_ops: 2
+  slug: red-hat-openshift-identity-providers-api
+- baseURL: https://api.openshift.com
+  baseurl_source: declared
+  description: Manage compute node pools for clusters
+  name: Red Hat OpenShift Machine Pools API
+  phrasing_intents:
+  - id: listMachinePools
+    intent: List a cluster's machine pools
+    question: What node groups are configured on my OpenShift cluster?
+  - id: createMachinePool
+    intent: Add a machine pool to a cluster
+    question: How do I add a new node group to an existing cluster?
+  phrasing_ops: 2
+  slug: red-hat-openshift-machine-pools-api
+- baseURL: https://api.openshift.com
+  baseurl_source: declared
+  description: Query available OpenShift versions
+  name: Red Hat OpenShift Versions API
+  phrasing_intents:
+  - id: listVersions
+    intent: List OpenShift versions for clusters
+    question: Which OpenShift Container Platform versions can I create clusters with?
+  phrasing_ops: 1
+  slug: red-hat-openshift-versions-api
+artifact_total: 151
 collections:
 - collection_type: postman
   name: Red Hat OpenShift Container Platform Add-ons API
@@ -265,6 +406,110 @@ collections:
   name: Red Hat OpenShift Container Platform Add-ons Versions API
   slug: open-red-hat-openshift-versions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/red-hat-openshift/rules/red-hat-openshift-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/red-hat-openshift-rules.yml
+- group: design
+  href: https://artifacts.apis.io/red-hat-openshift/rules/red-hat-openshift-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/red-hat-openshift-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/red-hat-openshift/json-ld/red-hat-openshift-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/red-hat-openshift-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/red-hat-openshift/data-model/red-hat-openshift-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/red-hat-openshift-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/red-hat-openshift/cli/red-hat-openshift-cli.yml
+  title: ''
+  type: CLI
+  url: cli/red-hat-openshift-cli.yml
+- group: design
+  href: https://artifacts.apis.io/red-hat-openshift/errors/red-hat-openshift-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/red-hat-openshift-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/red-hat-openshift/conformance/red-hat-openshift-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/red-hat-openshift-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/red-hat-openshift/overlays/red-hat-openshift-add-ons-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/red-hat-openshift-add-ons-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/red-hat-openshift/llms/red-hat-openshift-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/red-hat-openshift-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/red-hat-openshift/well-known/red-hat-openshift-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/red-hat-openshift-security.txt
+- group: agent
+  href: https://artifacts.apis.io/red-hat-openshift/well-known/red-hat-openshift-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/red-hat-openshift-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/red-hat-openshift/hosts/red-hat-openshift-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/red-hat-openshift-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/red-hat-openshift/integrations/red-hat-openshift-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/red-hat-openshift-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/red-hat-openshift/vendors/red-hat-openshift-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/red-hat-openshift-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/red-hat-openshift/packages/red-hat-openshift-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/red-hat-openshift-packages.yml
+- group: build
+  href: https://artifacts.apis.io/red-hat-openshift/packages/red-hat-openshift-packages.yml
+  title: ''
+  type: Packages
+  url: packages/red-hat-openshift-packages.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.redhat.com/en/trust
+- group: auth
+  title: ''
+  type: Security
+  url: https://access.redhat.com/security/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.redhat.com/en/about/newsroom
+- group: other
+  title: ''
+  type: Leadership
+  url: https://access.redhat.com/management
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.redhat.com/zh-cn/technologies/cloud-computing/openshift/get-started
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.redhat.com/
 - group: commercial
   href: https://artifacts.apis.io/red-hat-openshift/plans/red-hat-openshift-plans-pricing.yml
   title: ''
@@ -388,31 +633,72 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/red-hat-openshift-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/red-hat-openshift/privacy/red-hat-openshift-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/red-hat-openshift-privacy-policy.yml
 created: '2026-03-26'
 description: Red Hat OpenShift is an enterprise Kubernetes platform that provides a consistent hybrid cloud foundation for building, deploying, and scaling containerized applications. OpenShift extends Kubernetes with developer productivity tools, built-in CI/CD pipelines, integrated monitoring and logging, automated cluster management, role-based access control, and security policies. It supports deployments on bare metal, virtual machines, public clouds, and managed OpenShift services (ROSA, ARO, RHOIC). The OpenShift REST API exposes hundreds of Kubernetes and OpenShift-specific resource types organized into API groups for workload management, networking, storage, security, builds, pipelines, and cluster configuration.
 examples:
 - key_count: 2
-  name: Red Hat Openshift Create Project Example
+  name: Red Hat OpenShift Create Project Example
   slug: red-hat-openshift-create-project-example
 - key_count: 2
-  name: Red Hat Openshift Create Route Example
+  name: Red Hat OpenShift Create Route Example
   slug: red-hat-openshift-create-route-example
 finops:
 - has_sources: true
   method: derived
-  name: Red Hat Openshift Finops
+  name: Red Hat OpenShift Finops
   primary_unit: hour
   service_category: ''
   slug: red-hat-openshift-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/red-hat-openshift.png
 json_schemas:
+- name: AccessReviewResponse
+  property_count: 10
+  slug: red-hat-openshift-access-review-response
+- name: AccessReview
+  property_count: 7
+  slug: red-hat-openshift-access-review
+- name: AddOnInstallationList
+  property_count: 1
+  slug: red-hat-openshift-add-on-installation-list
+- name: AddOnInstallation
+  property_count: 4
+  slug: red-hat-openshift-add-on-installation
+- name: AddOnList
+  property_count: 5
+  slug: red-hat-openshift-add-on-list
+- name: AddOn
+  property_count: 26
+  slug: red-hat-openshift-add-on
+- name: AddOnVersionList
+  property_count: 5
+  slug: red-hat-openshift-add-on-version-list
+- name: AddOnVersion
+  property_count: 3
+  slug: red-hat-openshift-add-on-version
 - name: AddOnInstallation
   property_count: 4
   slug: red-hat-openshift-addoninstallation
 - name: AddOnInstallationList
   property_count: 1
   slug: red-hat-openshift-addoninstallationlist
+- name: AWS
+  property_count: 24
+  slug: red-hat-openshift-aws
+- name: BuildConfigList
+  property_count: 1
+  slug: red-hat-openshift-build-config-list
+- name: BuildConfig
+  property_count: 4
+  slug: red-hat-openshift-build-config
+- name: BuildList
+  property_count: 1
+  slug: red-hat-openshift-build-list
 - name: Build
   property_count: 4
   slug: red-hat-openshift-build
@@ -425,6 +711,33 @@ json_schemas:
 - name: BuildList
   property_count: 1
   slug: red-hat-openshift-buildlist
+- name: CapabilityReviewRequest
+  property_count: 6
+  slug: red-hat-openshift-capability-review-request
+- name: ClusterAuthorizationRequest
+  property_count: 17
+  slug: red-hat-openshift-cluster-authorization-request
+- name: ClusterAutoscaler
+  property_count: 13
+  slug: red-hat-openshift-cluster-autoscaler
+- name: ClusterList
+  property_count: 5
+  slug: red-hat-openshift-cluster-list
+- name: ClusterLogList
+  property_count: 5
+  slug: red-hat-openshift-cluster-log-list
+- name: ClusterLogNotificationList
+  property_count: 5
+  slug: red-hat-openshift-cluster-log-notification-list
+- name: ClusterLogRequest
+  property_count: 21
+  slug: red-hat-openshift-cluster-log-request
+- name: ClusterLog
+  property_count: 21
+  slug: red-hat-openshift-cluster-log
+- name: ClusterPatch
+  property_count: 2
+  slug: red-hat-openshift-cluster-patch
 - name: Cluster
   property_count: 15
   slug: red-hat-openshift-cluster
@@ -434,6 +747,12 @@ json_schemas:
 - name: ClusterPatch
   property_count: 2
   slug: red-hat-openshift-clusterpatch
+- name: DeploymentConfigList
+  property_count: 1
+  slug: red-hat-openshift-deployment-config-list
+- name: DeploymentConfig
+  property_count: 5
+  slug: red-hat-openshift-deployment-config
 - name: DeploymentConfig
   property_count: 5
   slug: red-hat-openshift-deploymentconfig
@@ -443,56 +762,110 @@ json_schemas:
 - name: Error
   property_count: 5
   slug: red-hat-openshift-error
+- name: IdentityProviderList
+  property_count: 1
+  slug: red-hat-openshift-identity-provider-list
+- name: IdentityProvider
+  property_count: 4
+  slug: red-hat-openshift-identity-provider
 - name: IdentityProvider
   property_count: 4
   slug: red-hat-openshift-identityprovider
 - name: IdentityProviderList
   property_count: 1
   slug: red-hat-openshift-identityproviderlist
+- name: ImageStreamList
+  property_count: 1
+  slug: red-hat-openshift-image-stream-list
+- name: ImageStream
+  property_count: 5
+  slug: red-hat-openshift-image-stream
 - name: ImageStream
   property_count: 5
   slug: red-hat-openshift-imagestream
 - name: ImageStreamList
   property_count: 1
   slug: red-hat-openshift-imagestreamlist
+- name: MachinePoolList
+  property_count: 1
+  slug: red-hat-openshift-machine-pool-list
+- name: MachinePool
+  property_count: 7
+  slug: red-hat-openshift-machine-pool
 - name: MachinePool
   property_count: 7
   slug: red-hat-openshift-machinepool
 - name: MachinePoolList
   property_count: 1
   slug: red-hat-openshift-machinepoollist
+- name: NodePool
+  property_count: 19
+  slug: red-hat-openshift-node-pool
+- name: NotifyDetailsRequest
+  property_count: 9
+  slug: red-hat-openshift-notify-details-request
 - name: ObjectMeta
   property_count: 7
   slug: red-hat-openshift-objectmeta
+- name: ProjectList
+  property_count: 4
+  slug: red-hat-openshift-project-list
 - name: Red Hat OpenShift Project
   property_count: 5
   slug: red-hat-openshift-project
 - name: ProjectList
   property_count: 4
   slug: red-hat-openshift-projectlist
+- name: ResourceReview
+  property_count: 7
+  slug: red-hat-openshift-resource-review
+- name: RouteList
+  property_count: 1
+  slug: red-hat-openshift-route-list
 - name: Route
   property_count: 5
   slug: red-hat-openshift-route
 - name: RouteList
   property_count: 1
   slug: red-hat-openshift-routelist
+- name: SecurityContextConstraintsList
+  property_count: 1
+  slug: red-hat-openshift-security-context-constraints-list
 - name: SecurityContextConstraints
   property_count: 7
   slug: red-hat-openshift-securitycontextconstraints
 - name: SecurityContextConstraintsList
   property_count: 1
   slug: red-hat-openshift-securitycontextconstraintslist
+- name: SelfAccessReview
+  property_count: 6
+  slug: red-hat-openshift-self-access-review
+- name: SelfResourceReview
+  property_count: 6
+  slug: red-hat-openshift-self-resource-review
 - name: Status
   property_count: 6
   slug: red-hat-openshift-status
+- name: SubscriptionPatchRequest
+  property_count: 25
+  slug: red-hat-openshift-subscription-patch-request
+- name: VersionList
+  property_count: 1
+  slug: red-hat-openshift-version-list
+- name: Version
+  property_count: 18
+  slug: red-hat-openshift-version
 - name: VersionList
   property_count: 1
   slug: red-hat-openshift-versionlist
+- name: WarehouseCount
+  property_count: 1
+  slug: red-hat-openshift-warehouse-count
 json_structures:
-- name: Red Hat Openshift Project Structure
+- name: Red Hat OpenShift Project Structure
   property_count: 0
   slug: red-hat-openshift-project-structure
-- name: Red Hat Openshift Structure
+- name: Red Hat OpenShift Structure
   property_count: 0
   slug: red-hat-openshift-structure
 jsonld:
@@ -505,21 +878,21 @@ modified: '2026-09-16'
 name: Red Hat OpenShift
 nav: Providers
 network: true
-overview: 'Red Hat OpenShift publishes 40 API contracts indexed on the [APIs.io](https://apis.io/) network, including Add-ons API, Builds API, Clusters API, and 37 more. Tagged areas include Containers, Enterprise, Hybrid Cloud, Kubernetes, and Platform-as-a-Service.
+overview: 'Red Hat OpenShift publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Builds API, Deployment Configs API, Image Streams API, and 42 more. Tagged areas include Containers, Enterprise, Hybrid Cloud, Kubernetes, and Platform-as-a-Service.
 
 
   The Red Hat OpenShift catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Red Hat OpenShift''s developer surface includes authentication, documentation, pricing, engineering blog, signup flow, support, training material, and 20 more developer resources.'
+  Red Hat OpenShift''s developer surface includes CLI, getting-started guide, authentication, documentation, pricing, engineering blog, signup flow, and 43 more developer resources.'
 plans:
-- name: Red Hat Openshift Plans Pricing
+- name: Red Hat OpenShift Plans Pricing
   plan_count: 5
   slug: red-hat-openshift-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 2
-  name: Red Hat Openshift Rate Limits
+  name: Red Hat OpenShift Rate Limits
   slug: red-hat-openshift-rate-limits
 rules:
 - authorship: generated
@@ -546,55 +919,74 @@ rules:
     warn: 4
   slug: red-hat-openshift-rules
 score:
-  band: strong
-  composite: 55.7
+  band: exemplar
+  composite: 67.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 62.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.93
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 71.0
+    artifact_dirs: 39
+    catalog_earned: 79.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 44.0
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 9.0
   facets:
-    access_clarity: 84.2
-    contract_governance: 27.3
-    contract_quality: 58.4
-    developer_ergonomics: 41.7
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 55.7
+    access_clarity: 78.7
+    contract_governance: 22.0
+    contract_quality: 70.9
+    developer_ergonomics: 65.5
+    discoverability: 92.9
+    operational_transparency: 33.3
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 11
+      total: 16
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 27.8
 screenshot: https://apis.io/screenshots/red-hat-openshift/red-hat-openshift-2026-06-20T192719.png
 security:
 - kind: authentication
-  name: Red Hat Openshift Authentication
+  name: Red Hat OpenShift Authentication
   slug: red-hat-openshift-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Red Hat Openshift Domain Security
+  name: Red Hat OpenShift Domain Security
   slug: red-hat-openshift-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Red Hat Openshift Vulnerability Disclosure
+  name: Red Hat OpenShift Vulnerability Disclosure
   slug: red-hat-openshift-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: red-hat-openshift

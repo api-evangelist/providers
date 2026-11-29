@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 22
@@ -218,6 +222,11 @@ collections:
   name: Bamboo Account Management Withdrawals API
   slug: open-bamboo-withdrawals-api
 common:
+- group: other
+  href: https://artifacts.apis.io/investbamboo-com/capabilities/investbamboo-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/investbamboo-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/investbamboo-com/agentic-access/bamboo-agentic-access.yml
   title: ''
@@ -485,18 +494,18 @@ modified: '2026-06-13'
 name: Bamboo Invest
 nav: Providers
 network: true
-overview: 'Bamboo Invest publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Management API, Authentication API, Deposits API, and 18 more. Tagged areas include Investment, Stocks, Fractional Shares, Africa, and Nigeria.
+overview: 'Bamboo Invest publishes 22 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Account Management API, Authentication API, Deposits API, and 18 more. Tagged areas include Investment, Stocks, Fractional Shares, Africa, and Nigeria.
 
 
   The Bamboo Invest catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bamboo Invest''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
+  Bamboo Invest''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
 plans:
 - name: Bamboo Plans Pricing
   plan_count: 3
   slug: bamboo-plans-pricing
-random_paper: 21
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Bamboo Rate Limits
@@ -515,22 +524,39 @@ rules:
   slug: bamboo-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 24.5
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.25
+      facet: regulatory
+      mean: 20.6
+      score: 5.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.79
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 46.3
     catalog_earned_first_party: 0.0
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 49.9
+    contract_quality: 57.7
     developer_ergonomics: 2.4
     discoverability: 71.4
-    operational_transparency: 13.2
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -538,7 +564,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 27.5
+  previous_composite: 24.8
   provenance:
     agentic_access: derived
     contracts:
@@ -551,9 +577,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 11.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

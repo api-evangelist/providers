@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Sydecar API lets developers programmatically run funding processes on Sydecar's legal, banking, and compliance rails, with the Special Purpose Vehicle (SPV) as the foundational unit — create, find
@@ -98,6 +102,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://sydecar.io/policies/privacy-notice
+- group: commercial
+  href: https://artifacts.apis.io/sydecar/terms/sydecar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sydecar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sydecar/privacy/sydecar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sydecar-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sydecar/eligibility/sydecar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sydecar-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sydecar/ai-preferences/sydecar-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sydecar-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sydecar/data-license/sydecar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sydecar-data-license.yml
 created: '2026-07-17'
 description: Sydecar is a deal execution platform for venture investors that automates the operational back office of Special Purpose Vehicles (SPVs) — banking, compliance, KYC/AML, contracts, capital calls, and investor reporting — so syndicate leads, emerging fund managers, venture firms, and family offices can launch and administer SPVs, syndicates, secondary SPVs, and layered SPVs in hours instead of weeks. Sydecar also publishes a developer API (api-docs.sydecar.io) for programmatically creating and managing SPVs, subscriptions, and documents.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sydecar.png
@@ -109,13 +138,24 @@ network: true
 overview: 'Sydecar is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fintech, Venture Capital, and SPV.
 
 
-  Sydecar''s developer surface includes authentication, sandbox, engineering blog, pricing, signup flow, support, and 6 more developer resources.'
-random_paper: 3
+  Sydecar''s developer surface includes authentication, sandbox, engineering blog, pricing, signup flow, support, and 11 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 22.4
+  composite: 23.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 23.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.29
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -123,21 +163,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 22.4
+  previous_composite: 23.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

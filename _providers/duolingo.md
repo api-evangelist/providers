@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -147,10 +151,21 @@ overview: 'Duolingo is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   Duolingo''s developer surface includes GitHub presence, support, YouTube channel, engineering blog, and 19 more developer resources.'
-random_paper: 1
+random_paper: 7
 score:
   band: minimal
-  composite: 6.5
+  composite: 6.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 18.4
+      score: 11.8
+      weight: 0.15
+    base: 7.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.35
   coverage:
     artifact_dirs: 5
     catalog_earned: 27.0
@@ -164,17 +179,18 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 15.8
-  previous_composite: 6.5
+    discoverability: 50.0
+    operational_transparency: 14.3
+  previous_composite: 6.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

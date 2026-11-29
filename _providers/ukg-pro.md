@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ukg Pro Agentic Access
+  name: UKG Pro Agentic Access
   operation_count: 6
   slug: ukg-pro-agentic-access
   summary_line: 6 operations
@@ -170,14 +174,14 @@ modified: '2026-05-11'
 name: UKG Pro
 nav: Providers
 network: true
-overview: 'UKG Pro publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Benefits API, Employment API, Pay API, and 5 more. Tagged areas include HCM, Human Resources, Payroll, Benefits Administration, and Talent Management.
+overview: 'UKG Pro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Benefits API, Employment API, Pay API, and 5 more. Tagged areas include HCM, Human Resources, Payroll, Benefits Administration, and Talent Management.
 
 
   The UKG Pro catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   UKG Pro''s developer surface includes authentication, documentation, pricing, support, and 10 more developer resources.'
-random_paper: 13
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -192,24 +196,35 @@ rules:
     warn: 1
   slug: ukg-pro-rules
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 26.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.94
+      facet: regulatory
+      mean: 18.8
+      score: 5.9
+      weight: 0.15
+    base: 28.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.67
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 46.2
+    contract_quality: 52.3
     developer_ergonomics: 33.3
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 23.8
+    operational_transparency: 4.8
+  previous_composite: 26.7
   provenance:
     agentic_access: derived
     contracts:
@@ -222,9 +237,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -233,11 +248,11 @@ score:
 screenshot: https://apis.io/screenshots/ukg-pro/ukg-pro-2026-06-20T200008.png
 security:
 - kind: authentication
-  name: Ukg Pro Authentication
+  name: UKG Pro Authentication
   slug: ukg-pro-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Ukg Pro Domain Security
+  name: UKG Pro Domain Security
   slug: ukg-pro-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ukg-pro

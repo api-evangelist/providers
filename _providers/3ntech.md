@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Universal Commerce Protocol shopping service 3N Eyecare exposes on its own storefront host. An anonymous JSON-RPC 2.0 MCP endpoint serves 13 tools for catalog search and lookup, cart create/update
@@ -149,6 +153,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/3ntech/terms/3ntech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/3ntech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/3ntech/privacy/3ntech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/3ntech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/3ntech/eligibility/3ntech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/3ntech-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/3ntech/ai-preferences/3ntech-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/3ntech-ai-preferences.yml
 created: '2026-09-05'
 description: '3N TECH (Suzhou 3N Biological Technology Co., Ltd.) is a Chinese eye-care medical-device maker founded in 2015 and headquartered in Suzhou Industrial Park BioBAY, with an international arm selling in Hong Kong and the United States. It develops active contact-lens care hardware built on its patented Electrophoresis-Disintegration ("Elepy") technology, and shipped the first contact-lens cleaner to hold an FDA 510(k) clearance for that mechanism. The company sells under two brands: 3N in mainland China and ReO2 internationally, through the 3N Eyecare direct-to-consumer storefront. 3N TECH publishes no developer program and no OpenAPI. Its only machine-readable, publicly callable surface is the agentic-commerce layer on its own storefront host: an anonymous UCP (Universal Commerce Protocol) merchant profile at /.well-known/ucp.json, an unauthenticated MCP endpoint at /api/ucp/mcp serving 13 cart, checkout, order and catalog tools, an llms.txt / agents.md pair of agent instructions,
   and Shopify Customer Account OAuth 2.0 / OpenID Connect discovery documents. That surface is platform-authored by Shopify and served under the company''s domain, which this profile records explicitly rather than crediting it as first-party API design.'
@@ -165,26 +189,37 @@ network: true
 overview: '3N TECH is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Eye Care, Medical Devices, Consumer Health, and Contact Lenses.
 
 
-  3N TECH''s developer surface includes documentation, engineering blog, support, signup flow, authentication, and 17 more developer resources.'
+  3N TECH''s developer surface includes documentation, engineering blog, support, signup flow, authentication, and 21 more developer resources.'
 plans:
-- name: 3Ntech Plans Pricing
+- name: 3N TECH Plans Pricing
   plan_count: 0
   slug: 3ntech-plans-pricing
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: 3Ntech Rate Limits
+  name: 3N TECH Rate Limits
   slug: 3ntech-rate-limits
 scopes:
-- name: 3Ntech Scopes
+- name: 3N TECH Scopes
   scope_count: 4
   slug: 3ntech-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 23.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.24
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -192,7 +227,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
@@ -203,7 +238,7 @@ score:
     countries:
     - china
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 25.7
+  previous_composite: 26.2
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -213,9 +248,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -224,11 +259,11 @@ score:
 screenshot: https://apis.io/screenshots/3ntech/3ntech-2026-10-11T092052.png
 security:
 - kind: authentication
-  name: 3Ntech Authentication
+  name: 3N TECH Authentication
   slug: 3ntech-authentication
   summary_line: oauth2/openIdConnect/none · 3 schemes
 - kind: domain-security
-  name: 3Ntech Domain Security
+  name: 3N TECH Domain Security
   slug: 3ntech-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

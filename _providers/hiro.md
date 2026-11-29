@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 10
   human_in_the_loop: 0
   name: Hiro Agentic Access
   operation_count: 159
   slug: hiro-agentic-access
-  summary_line: 159 operations · 11 acting
+  summary_line: 159 operations · 10 acting
 api_count: 4
 apis:
 - description: REST API for Chainhook predicate registration and event streaming for Bitcoin and Stacks.
@@ -69,16 +73,19 @@ apis:
   slug: hiro-atlas-api
 - baseURL: https://api.mainnet.hiro.so
   baseurl_source: declared
+  conformant_ops: 3
   description: The Blocks API from Hiro — 37 operation(s) for blocks.
   name: Hiro Blocks API
   slug: hiro-blocks-api
 - baseURL: https://api.mainnet.hiro.so
   baseurl_source: declared
+  conformant_ops: 1
   description: The Blocks Proposals API from Hiro — 2 operation(s) for blocks proposals.
   name: Hiro Blocks Proposals API
   slug: hiro-blocks-proposals-api
 - baseURL: https://api.mainnet.hiro.so
   baseurl_source: declared
+  conformant_ops: 1
   description: Read-only endpoints to obtain burn block details
   name: Hiro Burn Blocks API
   slug: hiro-burn-blocks-api
@@ -89,6 +96,7 @@ apis:
   slug: hiro-faucets-api
 - baseURL: https://api.mainnet.hiro.so
   baseurl_source: declared
+  conformant_ops: 0
   description: Read-only endpoints to obtain fee details
   name: Hiro Fees API
   slug: hiro-fees-api
@@ -99,11 +107,13 @@ apis:
   slug: hiro-fungible-tokens-api
 - baseURL: https://api.mainnet.hiro.so
   baseurl_source: declared
+  conformant_ops: 4
   description: Read-only endpoints to obtain network, Proof-of-Transfer, Stacking, STX token, and node information
   name: Hiro Info API
   slug: hiro-info-api
 - baseURL: https://api.mainnet.hiro.so
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints to obtain Mempool information
   name: Hiro Mempool API
   slug: hiro-mempool-api
@@ -124,6 +134,7 @@ apis:
   slug: hiro-non-fungible-tokens-api
 - baseURL: https://api.mainnet.hiro.so
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints to get information about the Proof of Transfer consensus mechanism
   name: Hiro Proof of Transfer API
   slug: hiro-proof-of-transfer-api
@@ -154,21 +165,25 @@ apis:
   slug: hiro-stacking-api
 - baseURL: https://api.mainnet.hiro.so
   baseurl_source: declared
+  conformant_ops: 2
   description: Read-only endpoints to obtain Stacking reward details
   name: Hiro Stacking Rewards API
   slug: hiro-stacking-rewards-api
 - baseURL: https://api.mainnet.hiro.so
   baseurl_source: declared
+  conformant_ops: 2
   description: Service status endpoints
   name: Hiro Status API
   slug: hiro-status-api
 - baseURL: https://api.mainnet.hiro.so
   baseurl_source: declared
+  conformant_ops: 1
   description: Token metadata endpoints
   name: Hiro Tokens API
   slug: hiro-tokens-api
 - baseURL: https://api.mainnet.hiro.so
   baseurl_source: declared
+  conformant_ops: 2
   description: Endpoints to obtain transaction details and to broadcast transactions to the network
   name: Hiro Transactions API
   slug: hiro-transactions-api
@@ -252,6 +267,11 @@ collections:
   name: Signer Metrics Accounts Transactions API
   slug: open-hiro-transactions-api
 common:
+- group: other
+  href: https://artifacts.apis.io/hiro/capabilities/hiro-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hiro-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/hiro/agentic-access/hiro-agentic-access.yml
   title: ''
@@ -314,18 +334,18 @@ modified: '2026-05-08'
 name: Hiro
 nav: Providers
 network: true
-overview: 'Hiro publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Atlas API, Blocks API, and 23 more. Tagged areas include Web3, Blockchain, Bitcoin, Stacks, and sBTC.
+overview: 'Hiro publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Accounts API, Atlas API, Blocks API, and 23 more. Tagged areas include Web3, Blockchain, Bitcoin, Stacks, and sBTC.
 
 
   The Hiro catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hiro''s developer surface includes authentication, engineering blog, and 8 more developer resources.'
+  Hiro''s developer surface includes authentication, engineering blog, and 9 more developer resources.'
 plans:
 - name: Hiro Plans Pricing
   plan_count: 3
   slug: hiro-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Hiro Rate Limits
@@ -345,9 +365,26 @@ rules:
   slug: hiro-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.09
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 49.5
     catalog_earned_first_party: 0.0
     catalog_gap: 65.5
@@ -355,13 +392,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 48.1
+    contract_quality: 52.5
     developer_ergonomics: 23.8
     discoverability: 71.4
-    operational_transparency: 7.9
-  previous_composite: 27.0
+    operational_transparency: 9.5
+  previous_composite: 27.1
   provenance:
     agentic_access: derived
     contracts:
@@ -374,9 +411,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

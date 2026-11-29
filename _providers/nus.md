@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 3
-  name: Nus Agentic Access
+  name: National University of Singapore Agentic Access
   operation_count: 8
   slug: nus-agentic-access
   summary_line: 8 operations · 3 human-in-the-loop
@@ -75,6 +79,7 @@ apis:
   slug: nus-authorization-api
 - baseURL: https://vafs.nus.edu.sg/adfs
   baseurl_source: declared
+  conformant_ops: 2
   description: Machine-readable metadata describing the identity service and its signing keys.
   name: National University of Singapore Discovery API
   slug: nus-discovery-api
@@ -223,6 +228,16 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: docs
+  href: https://artifacts.apis.io/nus/ai-preferences/nus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nus-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nus/data-license/nus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nus-data-license.yml
 coverage:
   detail: NUS operates real institution-owned API surfaces, but none of them can be consumed by an unaffiliated caller. The federated identity service at vafs.nus.edu.sg publishes anonymously readable OIDC and SAML metadata, yet a client_id exists only if NUS Information Technology creates one and there is no public or dynamic registration endpoint. The NUS shuttle bus API at nnextbus.nus.edu.sg answers 401 with an HTTP Basic challenge and NUS issues no public credentials for it. The api.nus.edu.sg gateway is live on an NUS-issued certificate and returns HTTP 500 on every probed path, publishing no route at all. Two secondary limits apply and are recorded rather than treated as findings about NUS - the main nus.edu.sg web estate sits behind an Imperva bot challenge that returns 200 with a JavaScript shell for every deep path, so terms-of-use, IT and library pages could not be read and are not claimed as pointers; and nusit.nus.edu.sg answered 403 to the HPC documentation path. Everything
     else that is publicly readable belongs to a platform NUS rents. This is a correct thin profile, not a failed probe - 40+ URLs were fetched successfully across nine hosts.
@@ -273,18 +288,18 @@ description: 'The National University of Singapore is Singapore''s flagship publ
   campus shuttle bus API at nnextbus.nus.edu.sg is genuinely NUS''s and genuinely live, but sits behind HTTP Basic credentials the university does not issue publicly. Most strikingly, NUS''s own course vocabulary — modules, modular credits, prerequisite trees — has no public machine-readable expression from the university at all; the only OpenAPI describing NUS course data is published by NUSMods, a student organisation, from a non-NUS domain. There is no NUS developer portal, no institution-wide GitHub organisation, no public open-data portal, no llms.txt, and no self-service registration path to any NUS API.'
 examples:
 - key_count: 1
-  name: Nus Jwks Example
+  name: National University of Singapore Jwks Example
   slug: nus-jwks-example
 - key_count: 26
-  name: Nus Openid Configuration Example
+  name: National University of Singapore Openid Configuration Example
   slug: nus-openid-configuration-example
 - key_count: 6
-  name: Nus Scholarbank Dspace Root Example
+  name: National University of Singapore Scholarbank Dspace Root Example
   slug: nus-scholarbank-dspace-root-example
 finops:
 - has_sources: true
   method: derived
-  name: Nus Finops
+  name: National University of Singapore Finops
   primary_unit: ''
   service_category: Education
   slug: nus-finops
@@ -313,15 +328,15 @@ overview: 'National University of Singapore is listed with 10 APIs on the [APIs.
   The National University of Singapore catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  National University of Singapore''s developer surface includes engineering blog, code examples, authentication, and 27 more developer resources.'
+  National University of Singapore''s developer surface includes engineering blog, code examples, authentication, and 29 more developer resources.'
 plans:
-- name: Nus Plans Pricing
+- name: National University of Singapore Plans Pricing
   plan_count: 2
   slug: nus-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Nus Rate Limits
+  name: National University of Singapore Rate Limits
   slug: nus-rate-limits
 rules:
 - authorship: derived
@@ -336,15 +351,32 @@ rules:
     warn: 4
   slug: nus-rules
 scopes:
-- name: Nus Scopes
+- name: National University of Singapore Scopes
   scope_count: 9
   slug: nus-scopes
   summary_line: 9 scopes
 score:
   band: thin
-  composite: 26.4
+  composite: 26.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 18.4
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.46
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 65.2
     catalog_earned_first_party: 16.0
     catalog_gap: 49.9
@@ -352,12 +384,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 11.4
-    contract_quality: 24.7
+    contract_quality: 28.4
     developer_ergonomics: 23.8
     discoverability: 62.5
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -365,7 +397,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 26.4
+  previous_composite: 26.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -379,9 +411,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -389,11 +421,11 @@ score:
 screenshot: https://apis.io/screenshots/nus/nus-2026-06-20T190528.png
 security:
 - kind: authentication
-  name: Nus Authentication
+  name: National University of Singapore Authentication
   slug: nus-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Nus Domain Security
+  name: National University of Singapore Domain Security
   slug: nus-domain-security
   summary_line: TLSv1.2 · HSTS
 slug: nus

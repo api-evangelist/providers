@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Consumer AI image and video generation product. No public API is offered yet (stated as coming in the near future); the only machine-readable surface is an llms.txt product/marketing discovery index.
@@ -69,6 +73,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://raphael.app/tos
+- group: commercial
+  href: https://artifacts.apis.io/raphael-ai/terms/raphael-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/raphael-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/raphael-ai/privacy/raphael-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/raphael-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/raphael-ai/eligibility/raphael-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/raphael-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/raphael-ai/data-license/raphael-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/raphael-ai-data-license.yml
 coverage:
   checked: '2026-09-13'
   detail: Raphael AI is a consumer AI image/video web app; its own pricing FAQ states "we don't have a public API at the moment but will be offering one in the near future," and no API host exists (api.raphael.app is NXDOMAIN). The only machine-readable surface is a marketing llms.txt.
@@ -93,17 +117,28 @@ network: true
 overview: 'Raphael AI publishes no API. The 1 entry listed on the [APIs.io](https://apis.io/) network are product areas recorded for completeness, each marked as not an API. Tagged areas include Artificial Intelligence, Image Generation, Image to Image, Image Editing, and Video Generation.
 
 
-  Raphael AI''s developer surface includes pricing and 4 more developer resources.'
+  Raphael AI''s developer surface includes pricing and 8 more developer resources.'
 plans:
-- name: Raphael Ai Plans Pricing
+- name: Raphael AI Plans Pricing
   plan_count: 4
   slug: raphael-ai-plans-pricing
-random_paper: 20
+random_paper: 18
 score:
   band: emerging
-  composite: 17.1
+  composite: 17.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 18.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.24
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
@@ -111,21 +146,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 17.1
+  previous_composite: 17.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 7.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Applyra API as documented publicly: 20 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
@@ -151,6 +155,26 @@ common:
   title: ''
   type: Website
   url: https://www.applyra.io/
+- group: commercial
+  href: https://artifacts.apis.io/applyra-io/terms/applyra-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/applyra-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/applyra-io/privacy/applyra-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/applyra-io-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/applyra-io/ai-preferences/applyra-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/applyra-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/applyra-io/data-license/applyra-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/applyra-io-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: Documentation pages are JavaScript‑rendered SPAs, providing no machine‑readable spec.
@@ -197,15 +221,15 @@ overview: 'Applyra is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Applyra catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Applyra''s developer surface includes changelog, authentication, pricing, documentation, engineering blog, getting-started guide, and 16 more developer resources.'
+  Applyra''s developer surface includes changelog, authentication, pricing, documentation, engineering blog, getting-started guide, and 20 more developer resources.'
 plans:
-- name: Applyra Io Plans Pricing
+- name: Applyra Plans Pricing
   plan_count: 2
   slug: applyra-io-plans-pricing
-random_paper: 14
+random_paper: 8
 rate_limits:
 - limit_count: 2
-  name: Applyra Io Rate Limits
+  name: Applyra Rate Limits
   slug: applyra-io-rate-limits
 rules:
 - authorship: generated
@@ -221,23 +245,40 @@ rules:
     warn: 1
   slug: applyra-io-rules
 score:
-  band: thin
-  composite: 33.6
+  band: developing
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 41.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.0
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 70.8
     catalog_earned_first_party: 16.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 23.1
-    developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 28.9
+    contract_quality: 25.2
+    developer_ergonomics: 35.7
+    discoverability: 64.3
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 42.0
   provenance:
     conformance: first-party
@@ -256,21 +297,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Applyra Io Authentication
+  name: Applyra Authentication
   slug: applyra-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Applyra Io Domain Security
+  name: Applyra Domain Security
   slug: applyra-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: applyra-io

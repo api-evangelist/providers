@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The HTTP API served by every DeSo node. It exposes transaction-construction endpoints (social, financial, NFT, DAO/token, associations, derived keys) and read/data endpoints (users, posts, profiles, N
@@ -143,10 +147,21 @@ overview: 'BitClout is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   BitClout''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 12 more developer resources.'
-random_paper: 6
+random_paper: 12
 score:
   band: emerging
-  composite: 22.7
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 22.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.99
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -161,8 +176,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 22.7
+    operational_transparency: 9.5
+  previous_composite: 22.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -171,9 +186,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -182,11 +197,11 @@ score:
 screenshot: https://apis.io/screenshots/bitclout/bitclout-2026-07-25T203135.png
 security:
 - kind: authentication
-  name: Bitclout Authentication
+  name: BitClout Authentication
   slug: bitclout-authentication
   summary_line: derived-keys/transaction-signing · 3 schemes
 - kind: domain-security
-  name: Bitclout Domain Security
+  name: BitClout Domain Security
   slug: bitclout-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: bitclout

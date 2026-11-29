@@ -15,40 +15,44 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
   name: Transit Agentic Access
-  operation_count: 7
+  operation_count: 13
   slug: transit-agentic-access
-  summary_line: 7 operations
+  summary_line: 13 operations
 api_count: 8
 apis:
 - description: Deep-link URL scheme for launching the Transit mobile app from partner apps and websites. Supports directions and nearby-routes hand-offs without requiring an API key.
@@ -119,7 +123,7 @@ apis:
   description: Multimodal origin-to-destination trip planning.
   name: Transit Trip Planning API
   slug: transit-trip-planning-api
-artifact_total: 37
+artifact_total: 42
 collections:
 - collection_type: open
   name: Transit Alerts API
@@ -149,6 +153,62 @@ collections:
   name: Transit API
   slug: open-transitapp
 common:
+- group: design
+  href: https://artifacts.apis.io/transit/rules/transit-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/transit-rules.yml
+- group: design
+  href: https://artifacts.apis.io/transit/rules/transit-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/transit-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/transit/data-model/transit-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/transit-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/transit/errors/transit-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/transit-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/transit/conformance/transit-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/transit-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/transit/well-known/transit-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/transit-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/transit/hosts/transit-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/transit-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/transit/vendors/transit-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/transit-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://transitapp.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://transitapp.com/privacy?lang=en
+- group: other
+  title: ''
+  type: Leadership
+  url: https://transitapp.com/team
+- group: company
+  title: ''
+  type: Website
+  url: https://transitapp.com
 - group: other
   href: https://artifacts.apis.io/transit/capabilities/transit-capability-edges.yml
   title: ''
@@ -218,10 +278,6 @@ common:
   url: https://help.transitapp.com/
 - group: company
   title: ''
-  type: Careers
-  url: https://transitapp.com/careers
-- group: company
-  title: ''
   type: Press
   url: https://transitapp.com/press
 - group: commercial
@@ -262,6 +318,21 @@ json_schemas:
 - name: Transit Departure
   property_count: 7
   slug: transit-departure
+- name: Itinerary
+  property_count: 4
+  slug: transit-itinerary
+- name: Network
+  property_count: 3
+  slug: transit-network
+- name: RouteDetail
+  property_count: 4
+  slug: transit-route-detail
+- name: Route
+  property_count: 7
+  slug: transit-route
+- name: ServiceAlert
+  property_count: 9
+  slug: transit-service-alert
 - name: Transit Stop
   property_count: 6
   slug: transit-stop
@@ -279,18 +350,18 @@ modified: '2026-05-23'
 name: Transit
 nav: Providers
 network: true
-overview: 'Transit publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Departures API, Mobility API, and 11 more. Tagged areas include Transit, Public Transit, Real-Time, Trip Planning, and Multi-Modal.
+overview: 'Transit publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Alerts API, Departures API, Mobility API, and 11 more. Tagged areas include Transit, Public Transit, Real-Time, Trip Planning, and Multi-Modal.
 
 
   The Transit catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Transit''s developer surface includes authentication, documentation, GitHub presence, engineering blog, support, pricing, signup flow, and 14 more developer resources.'
+  Transit''s developer surface includes authentication, documentation, GitHub presence, engineering blog, support, pricing, signup flow, and 25 more developer resources.'
 plans:
 - name: Transit Plans Pricing
   plan_count: 1
   slug: transit-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Transit Rate Limits
@@ -321,38 +392,51 @@ rules:
   slug: transit-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    base: 49.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.57
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 34
     catalog_earned: 77.0
     catalog_earned_first_party: 8.0
     catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 44.7
-    contract_governance: 27.3
-    contract_quality: 65.0
+    access_clarity: 53.2
+    contract_governance: 31.8
+    contract_quality: 75.3
     developer_ergonomics: 35.7
-    discoverability: 72.3
-    operational_transparency: 13.2
-  previous_composite: 44.1
+    discoverability: 75.0
+    operational_transparency: 11.9
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 13
+    mcp: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -379,5 +463,5 @@ tags:
 - GOFS
 - Mobility
 - Shared Mobility
-website: https://transitapp.com/
+website: https://transitapp.com
 ---

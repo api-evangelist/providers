@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -87,6 +91,11 @@ common:
   title: ''
   type: SignUp
   url: https://dbinfrastructure.com.au/register/
+- group: other
+  href: https://artifacts.apis.io/dalrymple-bay-infrastructure/privacy/dalrymple-bay-infrastructure-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dalrymple-bay-infrastructure-privacy-policy.yml
 created: '2026-10-21'
 description: Dalrymple Bay Infrastructure (DBI) is an ASX-listed Australian infrastructure company whose foundation asset is the Dalrymple Bay Terminal (DBT) in Queensland, described by DBI as the world's largest metallurgical coal export facility and a global gateway from the Bowen Basin. DBI aims to provide safe and efficient terminal infrastructure and services for producers and consumers of Australian coal exports, delivering value to securityholders through stable cashflows and investment in capacity expansion. Its website publishes investor relations material (ASX announcements, reports, distributions), terminal access and regulatory information, sustainability and corporate governance documents. No public developer API, documentation or developer portal was found on its site.
 image: https://dbinfrastructure.com.au/wp-content/uploads/2023/10/logo.svg
@@ -98,32 +107,43 @@ network: true
 overview: 'Dalrymple Bay Infrastructure is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Infrastructure, Ports, Coal Export, and Australia.
 
 
-  Dalrymple Bay Infrastructure''s developer surface includes support, signup flow, and 9 more developer resources.'
+  Dalrymple Bay Infrastructure''s developer surface includes support, signup flow, and 10 more developer resources.'
 plans:
 - name: Dalrymple Bay Infrastructure Plans Pricing
   plan_count: 0
   slug: dalrymple-bay-infrastructure-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Dalrymple Bay Infrastructure Rate Limits
   slug: dalrymple-bay-infrastructure-rate-limits
 score:
   band: minimal
-  composite: 6.6
+  composite: 8.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 10.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.78
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 4.8
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -139,7 +159,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 9.7
+  previous_composite: 8.8
   provenance:
     mcp: derived
   regulatory:
@@ -147,9 +167,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

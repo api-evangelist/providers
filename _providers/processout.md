@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.6
-  scored_at: '2026-11-06'
+  score: 46.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Processout Agentic Access
-  operation_count: 26
+  name: ProcessOut Agentic Access
+  operation_count: 27
   slug: processout-agentic-access
-  summary_line: 26 operations · 16 acting
+  summary_line: 27 operations · 16 acting
 api_count: 1
 apis:
 - baseURL: https://api.processout.com
@@ -136,11 +140,46 @@ collections:
   name: ProcessOut Balances Uploads API
   slug: open-processout-uploads-api
 common:
+- group: other
+  href: https://artifacts.apis.io/processout/capabilities/processout-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/processout-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/processout/rate-limits/processout-rate-limits.yml
   title: ''
   type: RateLimits
   url: rate-limits/processout-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/processout/terms/processout-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/processout-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/processout/privacy/processout-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/processout-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/processout/compliance/processout-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/processout-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/processout/eligibility/processout-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/processout-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/processout/ai-preferences/processout-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/processout-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/processout/data-license/processout-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/processout-data-license.yml
 - group: docs
   href: https://artifacts.apis.io/processout/openapi/_original/processout-openapi.json
   title: ''
@@ -336,17 +375,17 @@ modified: '2026-07-20'
 name: ProcessOut
 nav: Providers
 network: true
-overview: 'ProcessOut publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balances API, Cards API, Customers API, and 7 more. Tagged areas include Payments, Payment Orchestration, Smart Routing, Tokenization, and Checkout.
+overview: 'ProcessOut publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Balances API, Cards API, Customers API, and 7 more. Tagged areas include Payments, Payment Orchestration, Smart Routing, Tokenization, and Checkout.
 
 
   The ProcessOut catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ProcessOut''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 34 more developer resources.'
-random_paper: 7
+  ProcessOut''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 41 more developer resources.'
+random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: Processout Rate Limits
+  name: ProcessOut Rate Limits
   slug: processout-rate-limits
 rules:
 - authorship: generated
@@ -362,24 +401,41 @@ rules:
     warn: 6
   slug: processout-rules
 score:
-  band: developing
-  composite: 53.4
+  band: strong
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 19.5
+      score: 44.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.81
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 54.6
+    contract_quality: 56.4
     developer_ergonomics: 60.1
     discoverability: 71.7
-    operational_transparency: 60.5
-  previous_composite: 51.7
+    operational_transparency: 54.8
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -400,8 +456,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 44.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -409,15 +465,15 @@ score:
 screenshot: https://apis.io/screenshots/processout/processout-2026-08-17T081342.png
 security:
 - kind: authentication
-  name: Processout Authentication
+  name: ProcessOut Authentication
   slug: processout-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Processout Domain Security
+  name: ProcessOut Domain Security
   slug: processout-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Processout Vulnerability Disclosure
+  name: ProcessOut Vulnerability Disclosure
   slug: processout-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 4

@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 2.4
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Magma is a next-generation packet core that delivers cellular network innovation at lower cost of ownership, with REST and gRPC APIs for orchestration, subscriber management, and policy enforcement.
@@ -122,7 +126,7 @@ description: LF Connectivity is a Linux Foundation umbrella initiative, launched
 finops:
 - has_sources: false
   method: generated
-  name: Lf Connectivity Finops
+  name: LF Connectivity Finops
   primary_unit: request
   service_category: API
   slug: lf-connectivity-finops
@@ -138,17 +142,28 @@ overview: 'LF Connectivity is listed with 5 APIs on the [APIs.io](https://apis.i
 
   LF Connectivity''s developer surface includes documentation, engineering blog, and 12 more developer resources.'
 plans:
-- name: Lf Connectivity Plans Pricing
+- name: LF Connectivity Plans Pricing
   plan_count: 3
   slug: lf-connectivity-plans-pricing
 random_paper: 6
 rate_limits:
 - limit_count: 5
-  name: Lf Connectivity Rate Limits
+  name: LF Connectivity Rate Limits
   slug: lf-connectivity-rate-limits
 score:
   band: emerging
   composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.31
+      facet: regulatory
+      mean: 20.4
+      score: 5.0
+      weight: 0.15
+    base: 15.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.95
   coverage:
     artifact_dirs: 8
     catalog_earned: 41.0
@@ -158,21 +173,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 62.5
-    operational_transparency: 39.5
+    discoverability: 69.6
+    operational_transparency: 35.7
   previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
     score: 5.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -181,7 +197,7 @@ score:
 screenshot: https://apis.io/screenshots/lf-connectivity/lf-connectivity-2026-06-20T184450.png
 security:
 - kind: domain-security
-  name: Lf Connectivity Domain Security
+  name: LF Connectivity Domain Security
   slug: lf-connectivity-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: lf-connectivity

@@ -10,40 +10,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: documented
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 43.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 4
   human_in_the_loop: 0
-  name: Trueaccord Agentic Access
+  name: TrueAccord Agentic Access
   operation_count: 6
   slug: trueaccord-agentic-access
-  summary_line: 6 operations
+  summary_line: 6 operations · 4 acting
 api_count: 1
 apis:
 - baseURL: https://api.trueaccord.com/api/v1
@@ -171,6 +175,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/trueaccord/privacy/trueaccord-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trueaccord-privacy-policy.yml
 created: '2026-07-17'
 description: TrueAccord is a digital-first, omnichannel debt collection agency that uses data science and machine learning to recover consumer debt with a consumer-friendly, self-service experience. Through its Recover API, creditors and debt buyers place consumers and their debts for collection and manage customer records — customers, their contact information (addresses, phones, emails), and the debts placed against them — over a simple HTTPS interface secured with HTTP Basic authentication (API key as username) plus an X-TA-CREDITOR header for multi-creditor accounts. TrueAccord also operates first-party collections through its Sentry Credit subsidiary and its HeartBeat and HumAIn platforms, and is ISO 27001 certified.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/trueaccord.png
@@ -185,12 +194,12 @@ overview: 'TrueAccord publishes 1 API contract indexed on the [APIs.io](https://
   The TrueAccord catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TrueAccord''s developer surface includes pricing, engineering blog, documentation, API reference, authentication, and 20 more developer resources.'
+  TrueAccord''s developer surface includes pricing, engineering blog, documentation, API reference, authentication, and 21 more developer resources.'
 plans:
-- name: Trueaccord Plans Pricing
+- name: TrueAccord Plans Pricing
   plan_count: 0
   slug: trueaccord-plans-pricing
-random_paper: 12
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -205,24 +214,41 @@ rules:
     warn: 1
   slug: trueaccord-rules
 score:
-  band: thin
-  composite: 37.3
+  band: developing
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.3
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 57.8
+    contract_quality: 63.0
     developer_ergonomics: 42.3
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 36.9
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -239,8 +265,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -248,7 +274,7 @@ score:
 screenshot: https://apis.io/screenshots/trueaccord/trueaccord-2026-09-02T164334.png
 security:
 - kind: authentication
-  name: Trueaccord Authentication
+  name: TrueAccord Authentication
   slug: trueaccord-authentication
   summary_line: http · 1 scheme
 skill_count: 1

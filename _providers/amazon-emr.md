@@ -1,12 +1,13 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
@@ -20,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
-  human_in_the_loop: 0
-  name: Amazon Emr Agentic Access
-  operation_count: 1
+- acting_count: 49
+  human_in_the_loop: 3
+  name: Amazon EMR Agentic Access
+  operation_count: 65
   slug: amazon-emr-agentic-access
-  summary_line: 1 operation · 1 acting
-api_count: 1
+  summary_line: 65 operations · 49 acting · 3 human-in-the-loop
+api_count: 18
 apis:
 - baseURL: https://elasticmapreduce.amazonaws.com
   baseurl_source: declared
@@ -107,6 +112,36 @@ apis:
   description: The Emr Studio Session Mapping API from Amazon EMR — 5 operation(s) for emr studio session mapping.
   name: Amazon EMR Emr Studio Session Mapping API
   slug: amazon-emr-studio-session-mapping-api
+- baseURL: https://elasticmapreduce.amazonaws.com
+  baseurl_source: declared
+  description: The Emr Applications API from Amazon EMR — 2 operation(s) for emr applications.
+  name: Amazon EMR Emr Applications API
+  slug: amazon-emr-applications-api
+- baseURL: https://elasticmapreduce.amazonaws.com
+  baseurl_source: declared
+  description: The Emr Endpoints API from Amazon EMR — 2 operation(s) for emr endpoints.
+  name: Amazon EMR Emr Endpoints API
+  slug: amazon-emr-endpoints-api
+- baseURL: https://elasticmapreduce.amazonaws.com
+  baseurl_source: declared
+  description: The Emr Jobruns API from Amazon EMR — 4 operation(s) for emr jobruns.
+  name: Amazon EMR Emr Jobruns API
+  slug: amazon-emr-jobruns-api
+- baseURL: https://elasticmapreduce.amazonaws.com
+  baseurl_source: declared
+  description: The Emr Tags API from Amazon EMR — 1 operation(s) for emr tags.
+  name: Amazon EMR Emr Tags API
+  slug: amazon-emr-tags-api
+- baseURL: https://elasticmapreduce.amazonaws.com
+  baseurl_source: declared
+  description: The Job Templates API from Amazon EMR — 2 operation(s) for job templates.
+  name: Amazon EMR Job Templates API
+  slug: amazon-emr-job-templates-api
+- baseURL: https://elasticmapreduce.amazonaws.com
+  baseurl_source: declared
+  description: The Virtual Clusters API from Amazon EMR — 2 operation(s) for virtual clusters.
+  name: Amazon EMR Virtual Clusters API
+  slug: amazon-emr-virtual-clusters-api
 arazzos:
 - description: Create a cluster and queue processing steps to run as soon as it starts.
   name: Amazon EMR Launch a Cluster With Processing Steps
@@ -126,7 +161,7 @@ arazzos:
 - description: Launch a Spark cluster and queue an ETL processing step in one call.
   name: Amazon EMR Run a Spark ETL Job
   slug: amazon-emr-run-spark-etl-job-workflow
-artifact_total: 47
+artifact_total: 151
 collections:
 - collection_type: postman
   name: Amazon EMR API
@@ -138,6 +173,123 @@ collections:
   name: Amazon EMR API
   slug: open-amazon-emr
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-emr/rules/amazon-emr-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-emr-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-emr/rules/amazon-emr-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-emr-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-emr/rules/amazon-emr-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-emr-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-emr/vocabulary/amazon-emr-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-emr-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-emr/data-model/amazon-emr-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-emr-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-emr/cli/amazon-emr-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-emr-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-emr/conventions/amazon-emr-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-emr-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-emr/conventions/amazon-emr-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-emr-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-standard-support.html
+- group: design
+  href: https://artifacts.apis.io/amazon-emr/lifecycle/amazon-emr-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-emr-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-emr/errors/amazon-emr-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-emr-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-emr/errors/amazon-emr-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-emr-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-emr/conformance/amazon-emr-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-emr-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-emr/llms/amazon-emr-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-emr-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-emr/well-known/amazon-emr-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-emr-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-emr/well-known/amazon-emr-repost-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-emr-repost-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-emr/well-known/amazon-emr-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-emr-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-emr/hosts/amazon-emr-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-emr-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-emr/vendors/amazon-emr-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-emr-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-emr/packages/amazon-emr-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-emr-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-emr/packages/amazon-emr-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-emr-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: auth
+  href: https://artifacts.apis.io/amazon-emr/authentication/amazon-emr-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/amazon-emr-authentication.yml
 - group: other
   href: https://artifacts.apis.io/amazon-emr/capabilities/amazon-emr-capability-edges.yml
   title: ''
@@ -302,11 +454,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-emr-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-emr/terms/amazon-emr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-emr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-emr/compliance/amazon-emr-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-emr-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-emr/data-license/amazon-emr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-emr-data-license.yml
 created: '2024-01-15'
 description: Amazon EMR is a cloud big data platform for running large-scale distributed data processing jobs, interactive SQL queries, and machine learning applications using open-source analytics frameworks such as Apache Spark, Apache Hive, Apache HBase, Apache Flink, Apache Hudi, and Presto.
 examples:
 - key_count: 9
-  name: Amazon Emr Example
+  name: Amazon EMR Example
   slug: amazon-emr-example
 features:
 - description: Run Apache Spark jobs for large-scale data processing and machine learning
@@ -322,7 +489,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Emr Finops
+  name: Amazon EMR Finops
   primary_unit: vcpu-hour
   service_category: ''
   slug: amazon-emr-finops
@@ -338,11 +505,299 @@ integrations:
 - description: Hand off processed data to SageMaker for model training
   name: Amazon SageMaker
 json_schemas:
+- name: AddInstanceFleetInput
+  property_count: 2
+  slug: amazon-emr-add-instance-fleet-input
+- name: AddInstanceFleetOutput
+  property_count: 3
+  slug: amazon-emr-add-instance-fleet-output
+- name: AddInstanceGroupsInput
+  property_count: 2
+  slug: amazon-emr-add-instance-groups-input
+- name: AddInstanceGroupsOutput
+  property_count: 3
+  slug: amazon-emr-add-instance-groups-output
+- name: AddJobFlowStepsInput
+  property_count: 3
+  slug: amazon-emr-add-job-flow-steps-input
+- name: CancelStepsInput
+  property_count: 3
+  slug: amazon-emr-cancel-steps-input
+- name: CancelStepsOutput
+  property_count: 1
+  slug: amazon-emr-cancel-steps-output
+- name: CreateApplicationRequest
+  property_count: 20
+  slug: amazon-emr-create-application-request
+- name: CreateApplicationResponse
+  property_count: 3
+  slug: amazon-emr-create-application-response
+- name: CreateJobTemplateRequest
+  property_count: 5
+  slug: amazon-emr-create-job-template-request
+- name: CreateJobTemplateResponse
+  property_count: 4
+  slug: amazon-emr-create-job-template-response
+- name: CreateManagedEndpointRequest
+  property_count: 10
+  slug: amazon-emr-create-managed-endpoint-request
+- name: CreateManagedEndpointResponse
+  property_count: 4
+  slug: amazon-emr-create-managed-endpoint-response
+- name: CreateSecurityConfigurationInput
+  property_count: 2
+  slug: amazon-emr-create-security-configuration-input
+- name: CreateSecurityConfigurationRequest
+  property_count: 5
+  slug: amazon-emr-create-security-configuration-request
+- name: CreateStudioInput
+  property_count: 17
+  slug: amazon-emr-create-studio-input
+- name: CreateStudioOutput
+  property_count: 2
+  slug: amazon-emr-create-studio-output
+- name: CreateStudioSessionMappingInput
+  property_count: 5
+  slug: amazon-emr-create-studio-session-mapping-input
+- name: CreateVirtualClusterRequest
+  property_count: 7
+  slug: amazon-emr-create-virtual-cluster-request
+- name: CreateVirtualClusterResponse
+  property_count: 3
+  slug: amazon-emr-create-virtual-cluster-response
+- name: DeleteJobTemplateRequest
+  property_count: 1
+  slug: amazon-emr-delete-job-template-request
+- name: DeleteManagedEndpointRequest
+  property_count: 2
+  slug: amazon-emr-delete-managed-endpoint-request
+- name: DeleteStudioInput
+  property_count: 1
+  slug: amazon-emr-delete-studio-input
+- name: DescribeJobTemplateRequest
+  property_count: 1
+  slug: amazon-emr-describe-job-template-request
+- name: DescribeManagedEndpointRequest
+  property_count: 2
+  slug: amazon-emr-describe-managed-endpoint-request
+- name: DescribeNotebookExecutionInput
+  property_count: 1
+  slug: amazon-emr-describe-notebook-execution-input
+- name: DescribeReleaseLabelOutput
+  property_count: 4
+  slug: amazon-emr-describe-release-label-output
+- name: DescribeSecurityConfigurationOutput
+  property_count: 3
+  slug: amazon-emr-describe-security-configuration-output
+- name: DescribeStepInput
+  property_count: 2
+  slug: amazon-emr-describe-step-input
+- name: DescribeStepOutput
+  property_count: 1
+  slug: amazon-emr-describe-step-output
+- name: DescribeVirtualClusterRequest
+  property_count: 1
+  slug: amazon-emr-describe-virtual-cluster-request
+- name: EmrServerlessCancelJobRunRequest
+  property_count: 3
+  slug: amazon-emr-emr-serverless-cancel-job-run-request
+- name: EmrServerlessListJobRunsRequest
+  property_count: 7
+  slug: amazon-emr-emr-serverless-list-job-runs-request
+- name: EmrServerlessStartJobRunRequest
+  property_count: 11
+  slug: amazon-emr-emr-serverless-start-job-run-request
+- name: GetApplicationRequest
+  property_count: 1
+  slug: amazon-emr-get-application-request
+- name: GetAutoTerminationPolicyInput
+  property_count: 1
+  slug: amazon-emr-get-auto-termination-policy-input
+- name: GetAutoTerminationPolicyOutput
+  property_count: 1
+  slug: amazon-emr-get-auto-termination-policy-output
+- name: GetJobRunRequest
+  property_count: 3
+  slug: amazon-emr-get-job-run-request
+- name: GetManagedEndpointSessionCredentialsRequest
+  property_count: 7
+  slug: amazon-emr-get-managed-endpoint-session-credentials-request
+- name: GetManagedScalingPolicyInput
+  property_count: 1
+  slug: amazon-emr-get-managed-scaling-policy-input
+- name: GetManagedScalingPolicyOutput
+  property_count: 1
+  slug: amazon-emr-get-managed-scaling-policy-output
+- name: GetOnClusterAppUIPresignedURLInput
+  property_count: 5
+  slug: amazon-emr-get-on-cluster-app-uipresigned-urlinput
+- name: ListApplicationsRequest
+  property_count: 3
+  slug: amazon-emr-list-applications-request
+- name: ListApplicationsResponse
+  property_count: 2
+  slug: amazon-emr-list-applications-response
+- name: ListInstanceFleetsInput
+  property_count: 2
+  slug: amazon-emr-list-instance-fleets-input
+- name: ListInstanceFleetsOutput
+  property_count: 2
+  slug: amazon-emr-list-instance-fleets-output
+- name: ListInstanceGroupsInput
+  property_count: 2
+  slug: amazon-emr-list-instance-groups-input
+- name: ListInstanceGroupsOutput
+  property_count: 2
+  slug: amazon-emr-list-instance-groups-output
+- name: ListInstancesInput
+  property_count: 7
+  slug: amazon-emr-list-instances-input
+- name: ListJobRunsRequest
+  property_count: 7
+  slug: amazon-emr-list-job-runs-request
+- name: ListJobTemplatesRequest
+  property_count: 4
+  slug: amazon-emr-list-job-templates-request
+- name: ListJobTemplatesResponse
+  property_count: 2
+  slug: amazon-emr-list-job-templates-response
+- name: ListManagedEndpointsRequest
+  property_count: 7
+  slug: amazon-emr-list-managed-endpoints-request
+- name: ListManagedEndpointsResponse
+  property_count: 2
+  slug: amazon-emr-list-managed-endpoints-response
+- name: ListNotebookExecutionsInput
+  property_count: 6
+  slug: amazon-emr-list-notebook-executions-input
+- name: ListNotebookExecutionsOutput
+  property_count: 2
+  slug: amazon-emr-list-notebook-executions-output
+- name: ListSecurityConfigurationsOutput
+  property_count: 2
+  slug: amazon-emr-list-security-configurations-output
+- name: ListSecurityConfigurationsRequest
+  property_count: 4
+  slug: amazon-emr-list-security-configurations-request
+- name: ListSecurityConfigurationsResponse
+  property_count: 2
+  slug: amazon-emr-list-security-configurations-response
+- name: ListSessionsInput
+  property_count: 4
+  slug: amazon-emr-list-sessions-input
+- name: ListSessionsRequest
+  property_count: 6
+  slug: amazon-emr-list-sessions-request
+- name: ListSessionsResponse
+  property_count: 2
+  slug: amazon-emr-list-sessions-response
+- name: ListStepsInput
+  property_count: 4
+  slug: amazon-emr-list-steps-input
+- name: ListStepsOutput
+  property_count: 2
+  slug: amazon-emr-list-steps-output
+- name: ListStudiosInput
+  property_count: 1
+  slug: amazon-emr-list-studios-input
+- name: ListStudiosOutput
+  property_count: 2
+  slug: amazon-emr-list-studios-output
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-emr-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-emr-list-tags-for-resource-response
+- name: ListVirtualClustersRequest
+  property_count: 8
+  slug: amazon-emr-list-virtual-clusters-request
+- name: ListVirtualClustersResponse
+  property_count: 2
+  slug: amazon-emr-list-virtual-clusters-response
+- name: ModifyInstanceFleetInput
+  property_count: 2
+  slug: amazon-emr-modify-instance-fleet-input
+- name: ModifyInstanceGroupsInput
+  property_count: 2
+  slug: amazon-emr-modify-instance-groups-input
+- name: PutAutoTerminationPolicyInput
+  property_count: 2
+  slug: amazon-emr-put-auto-termination-policy-input
+- name: PutAutoTerminationPolicyOutput
+  property_count: 0
+  slug: amazon-emr-put-auto-termination-policy-output
+- name: PutManagedScalingPolicyInput
+  property_count: 2
+  slug: amazon-emr-put-managed-scaling-policy-input
+- name: PutManagedScalingPolicyOutput
+  property_count: 0
+  slug: amazon-emr-put-managed-scaling-policy-output
+- name: RemoveAutoTerminationPolicyInput
+  property_count: 1
+  slug: amazon-emr-remove-auto-termination-policy-input
+- name: RemoveAutoTerminationPolicyOutput
+  property_count: 0
+  slug: amazon-emr-remove-auto-termination-policy-output
+- name: RemoveManagedScalingPolicyInput
+  property_count: 1
+  slug: amazon-emr-remove-managed-scaling-policy-input
+- name: RemoveManagedScalingPolicyOutput
+  property_count: 0
+  slug: amazon-emr-remove-managed-scaling-policy-output
+- name: RunJobFlowInput
+  property_count: 35
+  slug: amazon-emr-run-job-flow-input
 - name: Amazon EMR Cluster
   property_count: 9
   slug: amazon-emr
+- name: StartJobRunRequest
+  property_count: 11
+  slug: amazon-emr-start-job-run-request
+- name: StartNotebookExecutionInput
+  property_count: 12
+  slug: amazon-emr-start-notebook-execution-input
+- name: StartNotebookExecutionOutput
+  property_count: 1
+  slug: amazon-emr-start-notebook-execution-output
+- name: StartSessionInput
+  property_count: 8
+  slug: amazon-emr-start-session-input
+- name: StartSessionOutput
+  property_count: 5
+  slug: amazon-emr-start-session-output
+- name: StartSessionRequest
+  property_count: 7
+  slug: amazon-emr-start-session-request
+- name: StopNotebookExecutionInput
+  property_count: 1
+  slug: amazon-emr-stop-notebook-execution-input
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-emr-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-emr-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-emr-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-emr-untag-resource-response
+- name: UpdateApplicationRequest
+  property_count: 18
+  slug: amazon-emr-update-application-request
+- name: UpdateStudioInput
+  property_count: 6
+  slug: amazon-emr-update-studio-input
+- name: UpdateStudioSessionMappingInput
+  property_count: 5
+  slug: amazon-emr-update-studio-session-mapping-input
+- name: UpdateVirtualClusterRequest
+  property_count: 3
+  slug: amazon-emr-update-virtual-cluster-request
 json_structures:
-- name: Amazon Emr Structure
+- name: Amazon EMR Structure
   property_count: 9
   slug: amazon-emr-structure
 jsonld:
@@ -355,21 +810,21 @@ modified: '2026-09-16'
 name: Amazon EMR
 nav: Providers
 network: true
-overview: 'Amazon EMR publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clusters API, Emr Auto Termination Policy API, Emr Instance Fleet API, and 9 more. Tagged areas include Amazon Web Services, Analytics, Apache Spark, Big Data, and Data Processing.
+overview: 'Amazon EMR is listed with 18 APIs on the [APIs.io](https://apis.io/) network, including Clusters API, Emr Auto Termination Policy API, Emr Instance Fleet API, and 15 more. Tagged areas include Amazon Web Services, Analytics, Apache Spark, Big Data, and Data Processing.
 
 
-  The Amazon EMR catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon EMR catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon EMR''s developer surface includes developer portal, documentation, engineering blog, developer console, signup flow, support, FAQ, and 30 more developer resources.'
+  Amazon EMR''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, engineering blog, developer console, and 57 more developer resources.'
 plans:
-- name: Amazon Emr Plans Pricing
+- name: Amazon EMR Plans Pricing
   plan_count: 6
   slug: amazon-emr-plans-pricing
-random_paper: 7
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Amazon Emr Rate Limits
+  name: Amazon EMR Rate Limits
   slug: amazon-emr-rate-limits
 rules:
 - authorship: generated
@@ -384,6 +839,18 @@ rules:
     warn: 3
   slug: amazon-emr-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon EMR API Rules
+  rule_count: 62
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-emr-rules
+- authorship: generated
   effective_rule_count: 62
   extends:
   - spectral:oas
@@ -396,55 +863,78 @@ rules:
     warn: 10
   slug: amazon-emr-spectral-rules
 score:
-  band: strong
-  composite: 62.5
+  band: exemplar
+  composite: 74.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.06
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 74.4
+    artifact_dirs: 44
+    catalog_earned: 81.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.6
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 93.4
-    contract_governance: 27.3
-    contract_quality: 65.1
-    developer_ergonomics: 53.6
-    discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 61.1
+    access_clarity: 91.5
+    contract_governance: 31.8
+    contract_quality: 75.9
+    developer_ergonomics: 79.8
+    discoverability: 91.1
+    operational_transparency: 42.9
+  previous_composite: 74.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 91.7
-      total: 12
+      marker_coverage: 94.7
+      total: 19
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/amazon-emr/amazon-emr-2026-06-20T171642.png
 security:
+- kind: authentication
+  name: Amazon EMR Authentication
+  slug: amazon-emr-authentication
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Emr Domain Security
+  name: Amazon EMR Domain Security
   slug: amazon-emr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Emr Vulnerability Disclosure
+  name: Amazon EMR Vulnerability Disclosure
   slug: amazon-emr-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Emr Trust Center
+  name: Amazon EMR Trust Center
   slug: amazon-emr-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-emr

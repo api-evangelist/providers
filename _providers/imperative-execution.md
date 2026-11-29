@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.8
-  scored_at: '2026-11-06'
+  score: 17.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://s3.amazonaws.com/iqx.imperativex.com/
@@ -150,6 +154,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/imperative-execution-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/imperative-execution/terms/imperative-execution-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/imperative-execution-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/imperative-execution/eligibility/imperative-execution-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/imperative-execution-eligibility.yml
 created: '2026-08-04'
 description: Imperative Execution is a New York financial technology company and the parent of IntelligentCross, an SEC-registered US equities Alternative Trading System (ATS) that applies machine learning to order matching and price discovery. IntelligentCross operates a non-displayed Midpoint book and ASPEN, a full limit order book with optional displayed capability that is split into three independent books by fee model (Fee/Fee, Maker/Taker, Taker/Maker), all under MPID INCR, with primary matching engines in the Equinix NY4 data center in Secaucus, New Jersey. Registered broker-dealer subscribers reach the venue for order entry over FIX 4.2 across Pico cross-connects, and the venue publishes its own IQX market data feed - a binary, multicast-UDP full depth-of-book and execution feed whose message specification, recovery/rerequest specification, daily symbol mapping file and sample PCAP captures are all published openly.
 image: https://cdn.prod.website-files.com/5ee92e3bd621402efc7f2d3f/67e1c4d359b8c0966be92f8d_intelligentCross-logo.png
@@ -164,13 +178,24 @@ overview: 'Imperative Execution is listed with 2 APIs on the [APIs.io](https://a
   The Imperative Execution catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Imperative Execution''s developer surface includes documentation, API reference, support, engineering blog, code examples, sandbox, changelog, and 14 more developer resources.'
-random_paper: 15
+  Imperative Execution''s developer surface includes documentation, API reference, support, engineering blog, code examples, sandbox, changelog, and 16 more developer resources.'
+random_paper: 23
 score:
   band: thin
-  composite: 36.1
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 20.6
+      score: 22.2
+      weight: 0.15
+    base: 35.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.24
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -178,13 +203,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 36.4
     developer_ergonomics: 42.9
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 36.1
+    operational_transparency: 14.3
+  previous_composite: 35.2
   provenance:
     conformance: first-party
   regulatory:
@@ -192,9 +217,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 27.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

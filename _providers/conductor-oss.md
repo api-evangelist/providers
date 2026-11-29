@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.4
-  scored_at: '2026-11-06'
+  score: 18.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 1
-  name: Conductor Oss Agentic Access
+  name: Conductor OSS Agentic Access
   operation_count: 26
   slug: conductor-oss-agentic-access
   summary_line: 26 operations · 15 acting · 1 human-in-the-loop
@@ -197,6 +201,16 @@ common:
   title: ''
   type: CLI
   url: https://github.com/conductor-oss/conductor-cli
+- group: commercial
+  href: https://artifacts.apis.io/conductor-oss/terms/conductor-oss-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/conductor-oss-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/conductor-oss/data-license/conductor-oss-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/conductor-oss-data-license.yml
 created: '2026-05-25'
 description: Conductor OSS is the Netflix-founded, Orkes-stewarded open source workflow and agentic AI orchestration platform. It provides a durable, event-driven workflow engine for coordinating microservices, long-running tasks, human approvals, and LLM-powered agents across any language or cloud, with first class support for HTTP, gRPC, Kafka, AMQP, SQS, and MCP-based tool calling.
 features:
@@ -239,14 +253,14 @@ modified: '2026-05-25'
 name: Conductor OSS
 nav: Providers
 network: true
-overview: 'Conductor OSS publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, Metadata API, Tasks API, and 2 more. Tagged areas include AI Agents, Durable Execution, Event-Driven, Microservices, and Netflix.
+overview: 'Conductor OSS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Events API, Metadata API, Tasks API, and 2 more. Tagged areas include AI Agents, Durable Execution, Event-Driven, Microservices, and Netflix.
 
 
   The Conductor OSS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Conductor OSS''s developer surface includes documentation, getting-started guide, GitHub presence, engineering blog, YouTube channel, pricing, developer portal, and 20 more developer resources.'
-random_paper: 19
+  Conductor OSS''s developer surface includes documentation, getting-started guide, GitHub presence, engineering blog, YouTube channel, pricing, developer portal, and 22 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -262,9 +276,26 @@ rules:
   slug: conductor-oss-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.35
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -272,13 +303,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 44.2
+    contract_quality: 50.1
     developer_ergonomics: 50.0
     discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 34.3
+    operational_transparency: 19.0
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     contracts:
@@ -291,9 +322,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -301,7 +332,7 @@ score:
 screenshot: https://apis.io/screenshots/conductor-oss/conductor-oss-2026-06-20T174846.png
 security:
 - kind: domain-security
-  name: Conductor Oss Domain Security
+  name: Conductor OSS Domain Security
   slug: conductor-oss-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: conductor-oss

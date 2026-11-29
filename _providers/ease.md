@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -52,16 +56,19 @@ apis:
   slug: ease-com-website-wordpress-rest
 - baseURL: https://status.ease.com/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Unresolved and historical incidents, each composed of dated incident updates.
   name: Ease Incidents API
   slug: ease-incidents-api
 - baseURL: https://status.ease.com/api/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: Upcoming, active and historical scheduled maintenance windows.
   name: Ease Maintenance API
   slug: ease-maintenance-api
 - baseURL: https://status.ease.com/api/v2
   baseurl_source: declared
+  conformant_ops: 3
   description: Rollup status indicator and per-component status for the Ease platform.
   name: Ease Status API
   slug: ease-status-api
@@ -230,6 +237,26 @@ common:
   title: ''
   type: Marketplace
   url: https://www.ease.com/marketplace/
+- group: commercial
+  href: https://artifacts.apis.io/ease/terms/ease-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ease-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ease/privacy/ease-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ease-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ease/compliance/ease-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ease-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ease/eligibility/ease-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ease-eligibility.yml
 created: '2026-07-25'
 description: 'Ease (legally Enrollease, Inc., San Francisco, with offices in Las Vegas and Omaha) is a United States benefits administration and HR platform sold through insurance brokers to small and mid-sized employers of roughly 2-250 employees. It covers online benefits enrollment, benefits and plan management, ACA reporting, onboarding and offboarding, and a partner marketplace spanning carriers, general agencies, third-party administrators, payroll providers and agency management systems. Ease is a group-benefits distribution platform rather than a risk carrier, so its lines of business are medical, dental, vision, life, AD&D, STD, LTD and voluntary/supplemental products written by its carrier partners. It was acquired by Employee Navigator in April 2023 and is now in announced end-of-life: Employee Navigator published a dated two-phase sunset on 2026-06-03 under which no new companies can be added to Ease from 2027-01-01 and the platform goes read-only, with integrations and support
   discontinued, on 2027-07-01. Its benefits API posture is partner-gated and closed: Ease publishes no public developer portal and no API reference for the product. developer.ease.com, developers.ease.com, api.ease.com and docs.ease.com all resolve through wildcard DNS to the Ease application sign-in page, and ease.com/developers, /api, /developer and /integrations return 404. The real integration surface is EaseConnect (self-service mapping of ANSI X12 EDI 834 enrollment files to carriers), EaseConnect+ (privately negotiated direct carrier data connections, which in the Principal integration include an Evidence of Insurability API and a Member Benefits API that Ease never documents publicly), marketplace API integrations with payroll and HRIS vendors such as ADP Workforce Now, ADP RUN, BambooHR, Paycor and Paylocity, and a partner portal whose data leaves by scheduled report or SFTP. Ease does however operate two real, anonymous, machine-readable read surfaces that this record captures:
@@ -256,14 +283,14 @@ modified: '2026-07-25'
 name: Ease
 nav: Providers
 network: true
-overview: 'Ease publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Incidents API, Maintenance API, Status API, and 1 more. Tagged areas include Insurance, United States, Employee Benefits, Benefits Administration, and Group Benefits.
+overview: 'Ease publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Incidents API, Maintenance API, Status API, and 1 more. Tagged areas include Insurance, United States, Employee Benefits, Benefits Administration, and Group Benefits.
 
 
   The Ease catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ease''s developer surface includes authentication, code examples, API reference, documentation, engineering blog, support, pricing, and 27 more developer resources.'
-random_paper: 6
+  Ease''s developer surface includes authentication, code examples, API reference, documentation, engineering blog, support, pricing, and 31 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -279,9 +306,20 @@ rules:
   slug: ease-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 42.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.45
+      facet: regulatory
+      mean: 16.6
+      score: 26.3
+      weight: 0.15
+    base: 40.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.39
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -289,12 +327,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 24.3
+    contract_quality: 24.8
     developer_ergonomics: 37.5
     discoverability: 57.1
-    operational_transparency: 42.1
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -302,7 +340,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 40.8
+  previous_composite: 42.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -319,8 +357,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

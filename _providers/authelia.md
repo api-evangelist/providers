@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 33.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 71
-  human_in_the_loop: 11
+  human_in_the_loop: 4
   name: Authelia Agentic Access
   operation_count: 111
   slug: authelia-agentic-access
-  summary_line: 111 operations · 71 acting · 11 human-in-the-loop
+  summary_line: 111 operations · 71 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - description: Authelia acts as an OpenID Certified OpenID Connect 1.0 Provider supporting Authorization Code, Implicit, and Hybrid flows with PKCE, PAR, and various token endpoint authentication methods.
@@ -59,61 +63,271 @@ apis:
   baseurl_source: declared
   description: Authentication endpoints
   name: Authelia Authentication API
+  phrasing_intents:
+  - id: postFirstFactor
+    intent: Log in with username and password
+    question: How do I log in to Authelia with a username and password?
+  - id: postFirstFactorReauthenticate
+    intent: Reauthenticate a user without a username
+    question: How do I ask a logged-in user to prove they still know their password?
+  - id: getFirstFactorPasskey
+    intent: Start passkey first factor
+    question: How do I start passkey authentication for the first factor?
+  - id: postFirstFactorPasskey
+    intent: Complete passkey first factor
+    question: How do I finish passkey login with the FIDO2 assertion?
+  - id: postLogout
+    intent: Log out and destroy the session
+    question: How do I log out and clear my session?
+  - id: getSecondFactorTOTPRegistration
+    intent: Get TOTP registration details
+    question: What does a user need to set up TOTP two-factor authentication?
+  - id: putSecondFactorTOTPRegistration
+    intent: Create a temporary TOTP configuration
+    question: How do I generate a temporary TOTP configuration before validating it?
+  - id: postSecondFactorTOTPRegistration
+    intent: Validate a TOTP setup token
+    question: How do I confirm the TOTP token I generated?
+  phrasing_ops: 25
   slug: authelia-authentication-api
 - baseURL: https://auth.example.com
   baseurl_source: declared
   description: Authorization endpoints
   name: Authelia Authorization API
+  phrasing_intents:
+  - id: getAuthzAuthRequest
+    intent: Check authz for HAProxy/NGINX proxy
+    question: Can I verify a user's permissions against the HAProxy or NGINX authz endpoint?
+  - id: headAuthzAuthRequest
+    intent: Check authz for HAProxy/NGINX proxy (HEAD)
+    question: Can I HEAD a resource through the HAProxy authz endpoint?
+  - id: getAuthzExtAuthz
+    intent: Check ExtAuthz authorization
+    question: How do I verify the user's permissions through Envoy ext-authz?
+  - id: headAuthzExtAuthz
+    intent: Check ExtAuthz authorization (HEAD)
+    question: Can I check the ext-authz state with a HEAD request?
+  - id: optionsAuthzExtAuthz
+    intent: Check authz for Envoy proxy (OPTIONS)
+    question: Can I OPTIONS a resource through the Envoy authz endpoint?
+  - id: postAuthzExtAuthz
+    intent: Check authz for Envoy proxy (POST)
+    question: Can I POST a resource through the Envoy authz endpoint?
+  - id: putAuthzExtAuthz
+    intent: Check authz for Envoy proxy (PUT)
+    question: Can I PUT a resource through the Envoy authz endpoint?
+  - id: patchAuthzExtAuthz
+    intent: Check authz for Envoy proxy (PATCH)
+    question: Can I PATCH a resource through the Envoy authz endpoint?
+  phrasing_ops: 18
   slug: authelia-authorization-api
 - baseURL: https://auth.example.com
   baseurl_source: declared
   description: First Factor Authentication
   name: Authelia First Factor API
+  phrasing_intents:
+  - id: postFirstFactor
+    intent: Log in with username and password
+    question: How do I log in to Authelia with my username and password?
+  - id: postFirstFactorReauthenticate
+    intent: Reconfirm a logged-in user's password
+    question: After a user logs in, how do I ask them to retype their password without entering a username?
+  - id: getFirstFactorPasskey
+    intent: Start passkey first factor authentication
+    question: How do I begin first factor authentication with a passkey?
+  - id: postFirstFactorPasskey
+    intent: Complete passkey first factor authentication
+    question: How do I finish first factor authentication with a passkey?
+  phrasing_ops: 4
   slug: authelia-first-factor-api
 - baseURL: https://auth.example.com
   baseurl_source: declared
   description: OAuth 2.0 Endpoints
   name: Authelia OAuth 2.0 API
+  phrasing_intents:
+  - id: getOAuth2AuthorizationServerMetadata
+    intent: Get OAuth 2.0 authorization server metadata
+    question: Where is the OAuth 2.0 authorization server metadata document for discovery?
+  - id: getOpenIDConnectJSONWebKeySet
+    intent: Get the OpenID Connect JWKS
+    question: Where do I get the public keys to verify ID tokens?
+  - id: getOpenIDConnectAuthorization
+    intent: Start an OpenID Connect authorization request
+    question: How do I send a user to the login page for an OpenID Connect client?
+  - id: postOpenIDConnectAuthorization
+    intent: Submit an OpenID Connect authorization request
+    question: Can I submit an OpenID Connect authorization request in a form body?
+  - id: postOAuth2DeviceAuthorization
+    intent: Start an OAuth 2.0 device authorization
+    question: How do I start an OAuth 2.0 Device Authorization Flow for a device app?
+  - id: putOAuth2DeviceAuthorization
+    intent: Complete the device authorization flow
+    question: How do I finish the device authorization flow with a user code?
+  - id: postOAuth2PushedAuthorizationRequest
+    intent: Submit a pushed authorization request
+    question: Can I send an authorization request to the pushed authorization endpoint?
+  - id: postOpenIDConnectToken
+    intent: Exchange an authorization code for tokens
+    question: How do I exchange an authorization code for an access token?
+  phrasing_ops: 12
   slug: authelia-oauth-2-0-api
 - baseURL: https://auth.example.com
   baseurl_source: declared
   description: OpenID Connect 1.0 Endpoints
   name: Authelia OpenID Connect 1.0 API
+  phrasing_intents:
+  - id: getOpenIDConnectConfiguration
+    intent: Get the OpenID Connect discovery document
+    question: Where is the OpenID Connect discovery document for my client?
+  - id: getOpenIDConnectJSONWebKeySet
+    intent: Get the OpenID Connect signing keys
+    question: Which public keys does the OpenID Provider use to sign tokens?
+  - id: getOpenIDConnectAuthorization
+    intent: Start an OpenID Connect authorization request
+    question: How do I send a user to the OpenID Provider for login?
+  - id: postOpenIDConnectAuthorization
+    intent: Submit an OpenID Connect authorization request
+    question: Can I send an OpenID Connect authorization request in a form body instead of a query string?
+  - id: postOAuth2DeviceAuthorization
+    intent: Start the client side of device authorization
+    question: How does the client start the device authorization flow?
+  - id: putOAuth2DeviceAuthorization
+    intent: Complete the user interaction for device authorization
+    question: How does the user finish the device authorization flow with their code?
+  - id: postOAuth2PushedAuthorizationRequest
+    intent: Submit a pushed authorization request
+    question: Can I push an authorization request to the OpenID Provider before the user logs in?
+  - id: postOpenIDConnectToken
+    intent: Exchange an authorization code for tokens
+    question: How do I get an access token after the user authorizes?
+  phrasing_ops: 14
   slug: authelia-openid-connect-1-0-api
 - baseURL: https://auth.example.com
   baseurl_source: declared
   description: Password change endpoint
   name: Authelia Password Change API
+  phrasing_intents:
+  - id: postChangePassword
+    intent: Change a user's password
+    question: How do I change a user's password through the Authelia API?
+  phrasing_ops: 1
   slug: authelia-password-change-api
 - baseURL: https://auth.example.com
   baseurl_source: declared
   description: Password reset endpoints
   name: Authelia Password Reset API
+  phrasing_intents:
+  - id: postResetPasswordIdentityStart
+    intent: Start a password reset by email
+    question: How do I kick off a password reset for a user?
+  - id: postResetPasswordIdentityFinish
+    intent: Verify the password reset token
+    question: How do I confirm the reset token from the email?
+  - id: postResetPassword
+    intent: Set a new password
+    question: How do I set a new password after verifying the token?
+  - id: deleteResetPassword
+    intent: Revoke a password reset token
+    question: How do I invalidate a password reset token?
+  phrasing_ops: 4
   slug: authelia-password-reset-api
 - baseURL: https://auth.example.com
   baseurl_source: declared
   description: TOTP, WebAuthn and Duo endpoints
   name: Authelia Second Factor API
+  phrasing_intents:
+  - id: getSecondFactorTOTPRegistration
+    intent: Get TOTP setup details
+    question: How do I get the TOTP secret and QR code for two-factor registration?
+  - id: putSecondFactorTOTPRegistration
+    intent: Generate a temporary TOTP configuration
+    question: Can I choose the TOTP token length and period before registering?
+  - id: postSecondFactorTOTPRegistration
+    intent: Validate a TOTP token
+    question: How do I confirm the TOTP token my authenticator generated?
+  - id: deleteSecondFactorTOTPRegistration
+    intent: Discard a temporary TOTP setup
+    question: Can I clear the TOTP setup I started but didn't validate?
+  - id: getSecondFactorTOTPConfiguration
+    intent: Get TOTP settings for the UI
+    question: How many digits and how often does my TOTP token change?
+  - id: postSecondFactorTOTP
+    intent: Submit a TOTP token for 2FA
+    question: How do I pass my TOTP code to complete two-factor authentication?
+  - id: deleteSecondFactorTOTP
+    intent: Remove my TOTP configuration
+    question: How do I remove TOTP from my account?
+  - id: getSecondFactorWebAuthn
+    intent: Start WebAuthn 2FA
+    question: How do I begin signing in with a security key?
+  phrasing_ops: 20
   slug: authelia-second-factor-api
 - baseURL: https://auth.example.com
   baseurl_source: declared
   description: Configuration, health and state endpoints
   name: Authelia State API
+  phrasing_intents:
+  - id: getConfiguration
+    intent: Get the application configuration
+    question: Which second factor methods are available in my Authelia setup?
+  - id: getPasswordPolicyConfiguration
+    intent: Get the password reset policy
+    question: What password policy applies when a user resets their password?
+  - id: headHealth
+    intent: Check Authelia health with a HEAD request
+    question: Can I check Authelia's health with a HEAD request?
+  - id: getHealth
+    intent: Check Authelia's health
+    question: Is Authelia up and responding?
+  - id: getState
+    intent: Get the user's application state
+    question: What is my current authentication level in Authelia?
+  phrasing_ops: 5
   slug: authelia-state-api
 - baseURL: https://auth.example.com
   baseurl_source: declared
   description: User session elevation endpoints
   name: Authelia User Elevation API
+  phrasing_intents:
+  - id: getUserSessionElevation
+    intent: Check whether my session is elevated
+    question: Is my current session elevated after verifying my identity?
+  - id: postUserSessionElevation
+    intent: Request a one-time code to elevate my session
+    question: How do I get a one-time code to elevate my session?
+  - id: putUserSessionElevation
+    intent: Confirm a one-time code to elevate my session
+    question: How do I confirm the one-time code to elevate my session?
+  - id: deleteUserSessionElevation
+    intent: Cancel a pending one-time code
+    question: How do I cancel a pending session elevation code?
+  phrasing_ops: 4
   slug: authelia-user-elevation-api
 - baseURL: https://auth.example.com
   baseurl_source: declared
   description: User configuration endpoints
   name: Authelia User Information API
+  phrasing_intents:
+  - id: getUserInfo
+    intent: Get my user profile and 2FA settings
+    question: What display name and preferred second factor method do I have set?
+  - id: postUserInfo
+    intent: Save my user profile settings
+    question: How do I save my user configuration settings?
+  - id: postUserInfoSecondFactorMethod
+    intent: Set my preferred second factor method
+    question: How do I change which second factor method I prefer?
+  phrasing_ops: 3
   slug: authelia-user-information-api
 - baseURL: https://auth.example.com
   baseurl_source: declared
   description: General utilities used in several operations
   name: Authelia Utilities API
+  phrasing_intents:
+  - id: postCheckSafeRedirection
+    intent: Check a URL for safe redirection
+    question: Is a given URL safe to redirect to after login?
+  phrasing_ops: 1
   slug: authelia-utilities-api
 artifact_total: 51
 collections:
@@ -343,6 +557,21 @@ common:
   title: ''
   type: Versioning
   url: https://www.authelia.com/policies/versioning/
+- group: commercial
+  href: https://artifacts.apis.io/authelia/terms/authelia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/authelia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/authelia/privacy/authelia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/authelia-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/authelia/data-license/authelia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/authelia-data-license.yml
 created: '2026-03-25'
 description: Authelia is an open source authentication and authorization server providing multi-factor authentication and single sign-on for applications behind a reverse proxy. It supports OpenID Connect 1.0, OAuth 2.0, TOTP, WebAuthn, and Duo Push as authentication methods. Authelia exposes a REST API documented with an OpenAPI specification and integrates with nginx, Traefik, Caddy, and other reverse proxies.
 features:
@@ -401,18 +630,18 @@ modified: '2026-09-06'
 name: Authelia
 nav: Providers
 network: true
-overview: 'Authelia publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Authorization API, First Factor API, and 10 more. Tagged areas include Authentication, Authorization, LDAP, MFA, and Open Source.
+overview: 'Authelia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Authentication API, Authorization API, First Factor API, and 10 more. Tagged areas include Authentication, Authorization, LDAP, MFA, and Open Source.
 
 
   The Authelia catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Authelia''s developer surface includes authentication, documentation, changelog, support, CLI, API reference, getting-started guide, and 40 more developer resources.'
+  Authelia''s developer surface includes authentication, documentation, changelog, support, CLI, API reference, getting-started guide, and 43 more developer resources.'
 plans:
 - name: Authelia Plans Pricing
   plan_count: 0
   slug: authelia-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 11
   name: Authelia Rate Limits
@@ -437,9 +666,31 @@ scopes:
   summary_line: 9 scopes
 score:
   band: strong
-  composite: 54.6
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: base
+      contribution: 4.91
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.28
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -447,16 +698,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 19.1
     contract_governance: 31.8
-    contract_quality: 50.8
+    contract_quality: 62.7
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 54.6
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -473,8 +724,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

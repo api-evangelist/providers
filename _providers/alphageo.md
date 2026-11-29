@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public REST API for programmatically accessing AlphaGeo climate risk scoring data for global locations and portfolios. Location-Level Data APIs (Scores/CRRI, Physical Risk, Resilience-adjusted Risk, G
@@ -158,6 +162,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/alphageo-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/alphageo/terms/alphageo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alphageo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alphageo/privacy/alphageo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alphageo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alphageo/compliance/alphageo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/alphageo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/alphageo/eligibility/alphageo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alphageo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/alphageo/data-license/alphageo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alphageo-data-license.yml
 created: '2026-07-17'
 description: AlphaGeo is an AI-powered geospatial predictive analytics company that quantifies climate risk and adaptation for real assets to guide resilient, future-proof investing. Its enterprise SaaS platform (AlphaGeo Explorer) and public REST Data API deliver location-level and portfolio-level climate risk scores, resilience-adjusted risk, physical hazard layers (heat stress, inland and coastal flooding, hurricanes, drought, wildfire), and financial impact metrics across CMIP6 emission scenarios (SSP245, SSP370, SSP585) and time horizons (2025, 2035, 2050, 2100). The Data API returns per-location scores by address, coordinates, or uploaded asset ID, and portfolio aggregates across an institution's assets. Backed by DCVC, AlphaGeo also ships a Snowflake Native App and an agentic AI co-pilot, "Darwin."
 finops:
@@ -177,21 +206,32 @@ network: true
 overview: 'Alphageo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Climate, Climate Risk, Geospatial, and Analytics.
 
 
-  Alphageo''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 18 more developer resources.'
+  Alphageo''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 23 more developer resources.'
 plans:
 - name: Alphageo Plans Pricing
   plan_count: 2
   slug: alphageo-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 6
   name: Alphageo Rate Limits
   slug: alphageo-rate-limits
 score:
-  band: developing
-  composite: 40.4
+  band: thin
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 36.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.59
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 25
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
@@ -199,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 40.4
+    operational_transparency: 38.1
+  previous_composite: 37.6
   provenance:
     mcp: derived
   regulatory:
@@ -214,8 +254,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

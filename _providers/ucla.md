@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ucla Agentic Access
+  name: University of California, Los Angeles Agentic Access
   operation_count: 91
   slug: ucla-agentic-access
   summary_line: 91 operations
@@ -102,8 +106,8 @@ apis:
   description: The Production Calendar Jobs API from University of California, Los Angeles — 1 operation(s) for production calendar jobs.
   name: University of California, Los Angeles Production Calendar Jobs API
   slug: ucla-production-calendar-jobs-api
-- baseURL: https://api.ucla.edu/sis
-  baseurl_source: declared
+- baseURL: https://api.ucla.edu
+  baseurl_source: contract
   description: The Weather API from University of California, Los Angeles — 14 operation(s) for weather.
   name: University of California, Los Angeles Weather API
   slug: ucla-weather-api
@@ -279,6 +283,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/ucla/terms/ucla-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ucla-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ucla/eligibility/ucla-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ucla-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ucla/ai-preferences/ucla-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ucla-ai-preferences.yml
 coverage:
   detail: UCLA is the strongest institution-operated API program measured in this cohort so far and it is still not consumable. Seven real OpenAPI contracts covering 91 operations are anonymously downloadable from the developer portal, and every route they describe is live on UCLA's own Apigee gateway - a documented SIS path returns 401 with oauth.v2.InvalidAccessToken and a conformant RFC 6750 Bearer challenge, which proves the contracts describe real endpoints. But a credential exists only after a developer signs in with a UCLA logon, creates an App, selects an API Product and a campus unit approves the request. There is no public registration, no sandbox, no trial key. The portal states plainly that most APIs are only visible after log on, so the eight catalogued products are a subset of an unknown whole. Two secondary limits are recorded rather than treated as findings about UCLA - dataverse.ucla.edu and digital.library.ucla.edu both answer 200 with an Anubis proof-of-work bot challenge
     on every path, so OAI-PMH, Dataverse version and DOI prefix could not be read and are not claimed; and UCLA Library's Cantaloupe IIIF server answers 403 with a stack trace for every identifier including a deliberate nonsense control, so no manifest could be retrieved. This is a correct gated profile, not a failed probe - roughly 60 URLs were fetched successfully across 15 hosts, including 7 contracts, signed federation metadata and 3 live error surfaces.
@@ -366,15 +385,15 @@ description: 'The University of California, Los Angeles is a public land-grant r
   in total, every one of them a read. UCLA also runs its own Shibboleth identity provider, registered by InCommon under entityID urn:mace:incommon:ucla.edu with REFEDS Research & Scholarship and SIRTFI certification - the most complete machine-readable artifact the university publishes, and the one no API catalogue had looked at. UCLA Library self-hosts a Cantaloupe IIIF image server, a Hyrax digital collections platform and a Dataverse instance, all on ucla.edu hosts under UCLA''s own TLS certificates. What UCLA does not have is any way in: every credential requires a UCLA logon and a human approval, there is no self-service path, no status page, no changelog, no llms.txt, no machine-readable catalog index, and no rate-limit or error documentation. The learning management system, BruinLearn, is Instructure Canvas on a vanity subdomain and is recorded as a tenant relationship rather than as UCLA engineering.'
 examples:
 - key_count: 1
-  name: Ucla Apigee Invalid Token Error
+  name: University of California, Los Angeles Apigee Invalid Token Error
   slug: ucla-apigee-invalid-token-error
 - key_count: 1
-  name: Ucla Bruinlearn Lti Jwks
+  name: University of California, Los Angeles Bruinlearn Lti Jwks
   slug: ucla-bruinlearn-lti-jwks
 finops:
 - has_sources: true
   method: generated
-  name: Ucla Finops
+  name: University of California, Los Angeles Finops
   primary_unit: ''
   service_category: Education
   slug: ucla-finops
@@ -412,21 +431,21 @@ modified: '2026-09-16'
 name: University of California, Los Angeles
 nav: Providers
 network: true
-overview: 'University of California, Los Angeles publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Class Sections API, Classes API, Courses API, and 11 more. Tagged areas include University, Higher Education, Education, United States, and California.
+overview: 'University of California, Los Angeles publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Class Sections API, Classes API, Courses API, and 11 more. Tagged areas include University, Higher Education, Education, United States, and California.
 
 
   The University of California, Los Angeles catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of California, Los Angeles'' developer surface includes API reference, documentation, support, GitHub presence, engineering blog, code examples, authentication, and 31 more developer resources.'
+  University of California, Los Angeles'' developer surface includes API reference, documentation, support, GitHub presence, engineering blog, code examples, authentication, and 34 more developer resources.'
 plans:
-- name: Ucla Plans Pricing
+- name: University of California, Los Angeles Plans Pricing
   plan_count: 2
   slug: ucla-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 2
-  name: Ucla Rate Limits
+  name: University of California, Los Angeles Rate Limits
   slug: ucla-rate-limits
 rules:
 - authorship: derived
@@ -441,15 +460,32 @@ rules:
     warn: 0
   slug: ucla-rules
 scopes:
-- name: Ucla Scopes
+- name: University of California, Los Angeles Scopes
   scope_count: 2
   slug: ucla-scopes
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 41.8
+  composite: 42.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.54
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 62.3
     catalog_earned_first_party: 0.0
     catalog_gap: 52.8
@@ -457,12 +493,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 40.4
     contract_governance: 3.8
-    contract_quality: 58.2
+    contract_quality: 63.2
     developer_ergonomics: 45.2
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -470,7 +506,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 41.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -484,9 +526,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -494,11 +536,11 @@ score:
 screenshot: https://apis.io/screenshots/ucla/ucla-2026-06-20T195941.png
 security:
 - kind: authentication
-  name: Ucla Authentication
+  name: University of California, Los Angeles Authentication
   slug: ucla-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Ucla Domain Security
+  name: University of California, Los Angeles Domain Security
   slug: ucla-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ucla

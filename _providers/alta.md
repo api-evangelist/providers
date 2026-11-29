@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,31 @@ common:
   title: ''
   type: Login
   url: https://altadaily.com/login
+- group: commercial
+  href: https://artifacts.apis.io/alta/terms/alta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alta/privacy/alta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alta-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alta/eligibility/alta-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alta-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/alta/ai-preferences/alta-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/alta-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/alta/data-license/alta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alta-data-license.yml
 created: '2026-07-17'
 description: Alta (Alta Daily) is a New York City-based consumer AI styling and agentic-shopping app built by Flagship AI, Inc. It digitizes a user's wardrobe into a searchable digital closet, generates daily outfit recommendations from natural-language prompts, weather, and occasion, lets users virtually try outfits on a personalized avatar, and surfaces shoppable recommendations across 4,000+ partner brands. Powered by more than a dozen proprietary in-house multimodal generative AI models, Alta was named a TIME Best Invention of 2025 and raised an $11M seed round led by Menlo Ventures. It is offered as a free iOS and Android mobile app; as of this profile there is no public developer API, SDK, or documentation surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/alta.png
@@ -76,13 +105,24 @@ network: true
 overview: 'Alta is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Fashion, Styling, and Shopping.
 
 
-  Alta''s developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 10
+  Alta''s developer surface includes engineering blog and 10 more developer resources.'
+random_paper: 2
 score:
-  band: minimal
-  composite: 10.0
+  band: emerging
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 14.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.95
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,11 +130,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -103,15 +143,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.0
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

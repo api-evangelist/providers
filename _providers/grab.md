@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -103,16 +107,59 @@ apis:
   baseurl_source: declared
   description: The GrabExpress API from Grab — 3 operation(s) for grabexpress.
   name: Grab GrabExpress API
+  phrasing_intents:
+  - id: getDeliveryQuote
+    intent: Get a GrabExpress delivery quote
+    question: How much will it cost to deliver a package from point A to B?
+  - id: createDelivery
+    intent: Create a GrabExpress delivery order
+    question: How do I book a courier to deliver a package?
+  - id: getDelivery
+    intent: Get a GrabExpress delivery's status
+    question: Has my delivery been picked up yet?
+  - id: cancelDelivery
+    intent: Cancel a GrabExpress delivery
+    question: How do I cancel a delivery I no longer need?
+  phrasing_ops: 4
   slug: grab-grabexpress-api
 - baseURL: https://api.grab.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The GrabID API from Grab — 4 operation(s) for grabid.
   name: Grab GrabID API
+  phrasing_intents:
+  - id: getOpenidConfiguration
+    intent: Get the OpenID Connect discovery document
+    question: Where is the OpenID Connect discovery document for GrabID?
+  - id: authorize
+    intent: Start the authorization code flow
+    question: How do I begin the authorization code grant to get an ID token?
+  - id: token
+    intent: Exchange credentials for an access token
+    question: How do I exchange an authorization code for an access token?
+  - id: tokenInfo
+    intent: Verify and decode an ID token
+    question: How do I verify an ID token I received from a user?
+  phrasing_ops: 4
   slug: grab-grabid-api
 - baseURL: https://api.grab.com
   baseurl_source: declared
   description: The GrabPay API from Grab — 4 operation(s) for grabpay.
   name: Grab GrabPay API
+  phrasing_intents:
+  - id: chargeInit
+    intent: Initiate a one-time GrabPay charge
+    question: How do I start a one-time payment for a partner transaction?
+  - id: chargeComplete
+    intent: Complete a previously initiated charge
+    question: How do I finalize a charge I started earlier?
+  - id: getChargeStatus
+    intent: Check a GrabPay charge's status
+    question: Has a GrabPay charge been paid yet?
+  - id: refund
+    intent: Refund a GrabPay charge
+    question: How do I refund a GrabPay charge?
+  phrasing_ops: 4
   slug: grab-grabpay-api
 artifact_total: 31
 collections:
@@ -237,7 +284,7 @@ modified: '2026-05-23'
 name: Grab
 nav: Providers
 network: true
-overview: 'Grab publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including GrabExpress API, GrabID API, GrabPay API, and 16 more. Tagged areas include Ride Hailing, Food Delivery, Last Mile Delivery, Digital Payments, and Super App.
+overview: 'Grab publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including GrabExpress API, GrabID API, GrabPay API, and 16 more. Tagged areas include Ride Hailing, Food Delivery, Last Mile Delivery, Digital Payments, and Super App.
 
 
   The Grab catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -248,7 +295,7 @@ plans:
 - name: Grab Plans Pricing
   plan_count: 1
   slug: grab-plans-pricing
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Grab Rate Limits
@@ -268,9 +315,26 @@ rules:
   slug: grab-rules
 score:
   band: thin
-  composite: 26.8
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 19.5
+      score: 16.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.91
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -278,18 +342,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 41.8
+    contract_quality: 47.6
     developer_ergonomics: 23.8
-    discoverability: 74.1
-    operational_transparency: 21.1
+    discoverability: 75.0
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 26.8
+  previous_composite: 27.9
   provenance:
     agentic_access: derived
     contracts:
@@ -303,8 +367,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 16.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

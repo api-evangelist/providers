@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -95,10 +99,21 @@ overview: 'Global ID is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   Global ID''s developer surface includes authentication and 8 more developer resources.'
-random_paper: 11
+random_paper: 17
 score:
-  band: emerging
-  composite: 11.1
+  band: minimal
+  composite: 10.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 11.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.5
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -113,16 +128,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 11.1
+    operational_transparency: 4.8
+  previous_composite: 10.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -131,11 +147,11 @@ score:
 screenshot: https://apis.io/screenshots/global-id/global-id-2026-07-25T215912.png
 security:
 - kind: authentication
-  name: Global Id Authentication
+  name: Global ID Authentication
   slug: global-id-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Global Id Domain Security
+  name: Global ID Domain Security
   slug: global-id-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: global-id

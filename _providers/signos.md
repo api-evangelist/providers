@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/signos-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/signos/terms/signos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/signos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/signos/privacy/signos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/signos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/signos/eligibility/signos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/signos-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/signos/ai-preferences/signos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/signos-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/signos/data-license/signos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/signos-data-license.yml
 created: '2026-07-17'
 description: Signos is a metabolic health technology company founded by Sharam Fouladgar-Mercer and Bill Tancer that pairs a continuous glucose monitor (CGM) sensor with an AI-powered mobile app to help people understand their individual metabolic responses to food and make data-driven lifestyle changes for weight management. In August 2025 Signos received FDA clearance as the first over-the-counter glucose monitoring system for weight loss, making it available without a prescription to adults not on insulin. The platform integrates with the Dexcom Stelo sensor, Apple Health, Google Health Connect, smartwatches and smart scales, delivers real-time glucose insights, personalized meal and movement recommendations, registered-dietitian support, and daily and weekly metabolism scores, with optional GLP-1 medication access through partner healthcare providers. Signos was surfaced as a portfolio company of GV (Google Ventures). It is a consumer-facing product and does not currently publish a developer
   API, SDK, or developer portal.
@@ -85,13 +114,24 @@ network: true
 overview: 'Signos is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Health, Digital Health, and Metabolic Health.
 
 
-  Signos'' developer surface includes pricing, engineering blog, support, and 5 more developer resources.'
-random_paper: 11
+  Signos'' developer surface includes pricing, engineering blog, support, and 10 more developer resources.'
+random_paper: 9
 score:
   band: emerging
-  composite: 12.4
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 14.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.45
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,21 +139,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 12.4
+  previous_composite: 13.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

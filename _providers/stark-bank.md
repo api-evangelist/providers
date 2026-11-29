@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.starkbank.com
@@ -152,6 +156,7 @@ apis:
   slug: stark-bank-pix-key-api
 - baseURL: https://api.starkbank.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Some of our responses will be signed using our own private key, such as the messages we send by webhook. In order to verify that it was really us that generated the message, you can get our public key
   name: Stark Bank Public Key API
   slug: stark-bank-public-key-api
@@ -466,7 +471,7 @@ modified: '2026-10-06'
 name: Stark Bank
 nav: Providers
 network: true
-overview: 'Stark Bank publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance API, Boleto API, Boleto Holmes API, and 28 more. Tagged areas include Company, Fintech, Banking, Payments, and Pix.
+overview: 'Stark Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Balance API, Boleto API, Boleto Holmes API, and 28 more. Tagged areas include Company, Fintech, Banking, Payments, and Pix.
 
 
   The Stark Bank catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -480,7 +485,7 @@ plans:
 - name: Stark Bank Price Estimates
   plan_count: 0
   slug: stark-bank-price-estimates
-random_paper: 22
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -496,22 +501,39 @@ rules:
   slug: stark-bank-rules
 score:
   band: strong
-  composite: 57.8
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 20.4
+      score: 12.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 54.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.04
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 56.4
+    contract_quality: 58.2
     developer_ergonomics: 72.0
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -519,7 +541,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 55.7
+  previous_composite: 55.0
   provenance:
     conformance: first-party
     contracts:
@@ -534,9 +556,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

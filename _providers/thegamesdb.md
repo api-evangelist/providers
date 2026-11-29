@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Thegamesdb Agentic Access
+  name: TheGamesDB Agentic Access
   operation_count: 26
   slug: thegamesdb-agentic-access
   summary_line: 26 operations
@@ -72,7 +76,7 @@ apis:
   description: The Publishers API from TheGamesDB — 1 operation(s) for publishers.
   name: TheGamesDB Publishers API
   slug: thegamesdb-publishers-api
-artifact_total: 56
+artifact_total: 63
 collections:
 - collection_type: open
   name: TheGamesDB Developers API
@@ -151,28 +155,28 @@ created: '2025-02-08'
 description: An open, online database for video game fans providing game information, artwork, and metadata via API.
 examples:
 - key_count: 12
-  name: Thegamesdb Game Example
+  name: TheGamesDB Game Example
   slug: thegamesdb-game-example
 - key_count: 5
-  name: Thegamesdb Game Image Example
+  name: TheGamesDB Game Image Example
   slug: thegamesdb-game-image-example
 - key_count: 5
-  name: Thegamesdb Games By Game Id Response Example
+  name: TheGamesDB Games By Game Id Response Example
   slug: thegamesdb-games-by-game-id-response-example
 - key_count: 3
-  name: Thegamesdb Games Images Response Example
+  name: TheGamesDB Games Images Response Example
   slug: thegamesdb-games-images-response-example
 - key_count: 3
-  name: Thegamesdb Games Updates Response Example
+  name: TheGamesDB Games Updates Response Example
   slug: thegamesdb-games-updates-response-example
 - key_count: 3
-  name: Thegamesdb Genres Developers Publishers Response Example
+  name: TheGamesDB Genres Developers Publishers Response Example
   slug: thegamesdb-genres-developers-publishers-response-example
 - key_count: 10
-  name: Thegamesdb Platform Example
+  name: TheGamesDB Platform Example
   slug: thegamesdb-platform-example
 - key_count: 3
-  name: Thegamesdb Platforms Response Example
+  name: TheGamesDB Platforms Response Example
   slug: thegamesdb-platforms-response-example
 features:
 - description: Search games by name with optional platform filtering
@@ -192,7 +196,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Thegamesdb Finops
+  name: TheGamesDB Finops
   primary_unit: request
   service_category: API
   slug: thegamesdb-finops
@@ -204,6 +208,9 @@ integrations:
 - description: Game scraper tools using the API for artwork and metadata
   name: Skraper
 json_schemas:
+- name: Developers
+  property_count: 5
+  slug: thegamesdb-developers
 - name: GameImage
   property_count: 5
   slug: thegamesdb-game-image
@@ -222,35 +229,53 @@ json_schemas:
 - name: GenresDevelopersPublishersResponse
   property_count: 3
   slug: thegamesdb-genres-developers-publishers-response
+- name: Genres
+  property_count: 5
+  slug: thegamesdb-genres
 - name: Platform
   property_count: 10
   slug: thegamesdb-platform
+- name: PlatformsByPlatformID
+  property_count: 5
+  slug: thegamesdb-platforms-by-platform-id
+- name: PlatformsByPlatformName
+  property_count: 5
+  slug: thegamesdb-platforms-by-platform-name
+- name: PlatformsImages
+  property_count: 6
+  slug: thegamesdb-platforms-images
 - name: PlatformsResponse
   property_count: 3
   slug: thegamesdb-platforms-response
+- name: Platforms
+  property_count: 5
+  slug: thegamesdb-platforms
+- name: Publishers
+  property_count: 5
+  slug: thegamesdb-publishers
 json_structures:
-- name: Thegamesdb Game Image Structure
+- name: TheGamesDB Game Image Structure
   property_count: 5
   slug: thegamesdb-game-image-structure
-- name: Thegamesdb Game Structure
+- name: TheGamesDB Game Structure
   property_count: 12
   slug: thegamesdb-game-structure
-- name: Thegamesdb Games By Game Id Response Structure
+- name: TheGamesDB Games By Game Id Response Structure
   property_count: 5
   slug: thegamesdb-games-by-game-id-response-structure
-- name: Thegamesdb Games Images Response Structure
+- name: TheGamesDB Games Images Response Structure
   property_count: 3
   slug: thegamesdb-games-images-response-structure
-- name: Thegamesdb Games Updates Response Structure
+- name: TheGamesDB Games Updates Response Structure
   property_count: 3
   slug: thegamesdb-games-updates-response-structure
-- name: Thegamesdb Genres Developers Publishers Response Structure
+- name: TheGamesDB Genres Developers Publishers Response Structure
   property_count: 3
   slug: thegamesdb-genres-developers-publishers-response-structure
-- name: Thegamesdb Platform Structure
+- name: TheGamesDB Platform Structure
   property_count: 10
   slug: thegamesdb-platform-structure
-- name: Thegamesdb Platforms Response Structure
+- name: TheGamesDB Platforms Response Structure
   property_count: 3
   slug: thegamesdb-platforms-response-structure
 jsonld:
@@ -263,7 +288,7 @@ modified: '2026-05-19'
 name: TheGamesDB
 nav: Providers
 network: true
-overview: 'TheGamesDB publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Developers API, Games API, Genres API, and 2 more. Tagged areas include Database, Gaming, Video Games, Metadata, and Artwork.
+overview: 'TheGamesDB publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Developers API, Games API, Genres API, and 2 more. Tagged areas include Database, Gaming, Video Games, Metadata, and Artwork.
 
 
   The TheGamesDB catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -271,13 +296,13 @@ overview: 'TheGamesDB publishes 5 API contracts indexed on the [APIs.io](https:/
 
   TheGamesDB''s developer surface includes documentation, signup flow, authentication, and 9 more developer resources.'
 plans:
-- name: Thegamesdb Plans Pricing
+- name: TheGamesDB Plans Pricing
   plan_count: 3
   slug: thegamesdb-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Thegamesdb Rate Limits
+  name: TheGamesDB Rate Limits
   slug: thegamesdb-rate-limits
 rules:
 - authorship: generated
@@ -305,23 +330,34 @@ rules:
   slug: thegamesdb-spectral-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 33.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.49
   coverage:
     artifact_dirs: 17
-    catalog_earned: 63.4
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.6
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 52.4
+    contract_quality: 59.7
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 32.2
+    operational_transparency: 11.9
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
     contracts:
@@ -334,9 +370,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -345,7 +381,7 @@ score:
 screenshot: https://apis.io/screenshots/thegamesdb/thegamesdb-2026-06-20T195247.png
 security:
 - kind: domain-security
-  name: Thegamesdb Domain Security
+  name: TheGamesDB Domain Security
   slug: thegamesdb-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: thegamesdb

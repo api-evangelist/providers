@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.6
-  scored_at: '2026-11-06'
+  score: 42.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 76
+- acting_count: 41
   human_in_the_loop: 0
   name: Domain Group Agentic Access
-  operation_count: 221
+  operation_count: 121
   slug: domain-group-agentic-access
-  summary_line: 221 operations · 76 acting
+  summary_line: 121 operations · 41 acting
 api_count: 3
 apis:
 - baseURL: https://api.domain.com.au
@@ -504,6 +508,11 @@ common:
   title: ''
   type: DeveloperTermsOfService
   url: https://developer.domain.com.au/docs/latest/support/terms/
+- group: operate
+  href: https://artifacts.apis.io/domain-group/deprecation/domain-group-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/domain-group-deprecation-policy.yml
 created: '2026-07-26'
 description: 'Domain Group (Domain Holdings Australia Ltd, trading as domain.com.au) is the second of Australia''s two national residential property portals, alongside REA Group''s realestate.com.au, and since 27 August 2025 has been a wholly owned subsidiary of CoStar Group. Headquartered in Sydney, Domain operates the domain.com.au consumer marketplace plus commercial, agent, and developer-project brands, and sits in the middle of the Australian value chain between selling and leasing agencies on one side and buyers, renters, banks, and PropTech builders on the other. Unlike most of the real estate sector, Domain runs a genuine, self-serve public developer portal at developer.domain.com.au: a developer signs up with GitHub, Google, or email, creates a project, and is immediately granted the "Agents & Listings" and "Properties & Locations" packages, with the remaining eleven packages - Address Suggestions, Campaign reporting, Listings Management, Price Estimation, Property Enrichment, Property
   Package, PropertyRadar, Rental AVM, Schools Data, and Webhooks - added per project and negotiated with an account manager. Domain publishes three machine-readable OpenAPI 3.0.4 documents (latest, v1, v2) directly from its Libraries page, backs them with an OpenID Connect discovery document at auth.domain.com.au, and serves everything from api.domain.com.au behind API-key or OAuth 2.0 (client credentials, authorization code, implicit) credentials. Write access is a different gate entirely: uploading or updating listings requires sandbox sign-off by email to api@domain.com.au and written permission from the principal agent of each agency, making listing management broker-authorised even though the read surface is self-serve. Domain carries no RESO Web API or RESO Data Dictionary certification, exposes no OData $metadata document and no Universal Property Identifier - RESO is a North American NAR-driven standard with no presence in the Australian portal duopoly - and it publishes no open,
@@ -748,18 +757,18 @@ modified: '2026-10-21'
 name: Domain Group
 nav: Providers
 network: true
-overview: 'Domain Group publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address Locators API, Agencies API, Agents API, and 28 more. Tagged areas include Real Estate, Australia, Property Listings, Property Data, and Valuation.
+overview: 'Domain Group publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Address Locators API, Agencies API, Agents API, and 28 more. Tagged areas include Real Estate, Australia, Property Listings, Property Data, and Valuation.
 
 
   The Domain Group catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Domain Group''s developer surface includes authentication, documentation, API reference, signup flow, getting-started guide, sandbox, support, and 54 more developer resources.'
+  Domain Group''s developer surface includes authentication, documentation, API reference, signup flow, getting-started guide, sandbox, support, and 55 more developer resources.'
 plans:
 - name: Domain Group Plans Pricing
   plan_count: 0
   slug: domain-group-plans-pricing
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Domain Group Rate Limits
@@ -784,22 +793,39 @@ scopes:
   summary_line: 25 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 59.9
+  composite: 58.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 54.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.84
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 39
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 22.0
-    contract_quality: 74.4
+    contract_quality: 74.5
     developer_ergonomics: 63.7
     discoverability: 71.4
-    operational_transparency: 65.8
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -807,7 +833,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 58.7
+  previous_composite: 58.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -823,9 +849,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

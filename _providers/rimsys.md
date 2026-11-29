@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Enterprise API for the Rimsys Regulatory Information Management platform, used to integrate regulatory submissions, product registrations, UDI data, standards, and regulatory intelligence with PLM, ER
@@ -135,6 +139,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/rimsys-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/rimsys/terms/rimsys-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rimsys-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rimsys/privacy/rimsys-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rimsys-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rimsys/compliance/rimsys-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rimsys-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/rimsys/eligibility/rimsys-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rimsys-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rimsys/ai-preferences/rimsys-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rimsys-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rimsys/data-license/rimsys-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rimsys-data-license.yml
 created: '2026-07-17'
 description: Rimsys is a Regulatory Information Management (RIM) platform purpose-built for medical device and MedTech manufacturers. It centralizes regulatory submissions, global product registrations, Unique Device Identification (UDI) management, standards and GSPR maintenance, regulatory intelligence, impact assessments, and market-access operations in a single system of record. Rimsys exposes enterprise APIs and an event-driven change-data-capture layer (Rimsys Connect) to integrate regulatory data with PLM, ERP, QMS, CRM, and BI tools, and provides direct EUDAMED/GUDID UDI transmission. Developer documentation is published at docs.rimsys.io.
 image: https://cdn.prod.website-files.com/69c2116a63e9aeb725071337/6a3248583da864ec36ccd531_OG%20rimsys.png
@@ -146,13 +180,24 @@ network: true
 overview: 'Rimsys is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Vertical Software, Regulatory, Medical Devices, and Medical Technology.
 
 
-  Rimsys'' developer surface includes documentation, API reference, pricing, support, engineering blog, signup flow, authentication, and 14 more developer resources.'
-random_paper: 7
+  Rimsys'' developer surface includes documentation, API reference, pricing, support, engineering blog, signup flow, authentication, and 20 more developer resources.'
+random_paper: 3
 score:
   band: thin
-  composite: 34.7
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    base: 35.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.26
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -160,13 +205,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 34.7
+    operational_transparency: 23.8
+  previous_composite: 36.3
   provenance:
     conformance: first-party
   regulatory:
@@ -178,9 +223,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

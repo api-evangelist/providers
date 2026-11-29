@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -66,11 +70,13 @@ apis:
   slug: sketchfab-bookmarks-api
 - baseURL: https://api.sketchfab.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Public Sketchfab category taxonomy.
   name: Sketchfab Categories API
   slug: sketchfab-categories-api
 - baseURL: https://api.sketchfab.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Group models into themed collections.
   name: Sketchfab Collections API
   slug: sketchfab-collections-api
@@ -86,6 +92,7 @@ apis:
   slug: sketchfab-likes-api
 - baseURL: https://api.sketchfab.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Manage 3D models — upload, list, retrieve, update, delete.
   name: Sketchfab Models API
   slug: sketchfab-models-api
@@ -96,11 +103,13 @@ apis:
   slug: sketchfab-orgs-api
 - baseURL: https://api.sketchfab.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Search public Sketchfab content.
   name: Sketchfab Search API
   slug: sketchfab-search-api
 - baseURL: https://api.sketchfab.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Tag-based discovery.
   name: Sketchfab Tags API
   slug: sketchfab-tags-api
@@ -406,6 +415,31 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/user/Sketchfab
+- group: commercial
+  href: https://artifacts.apis.io/sketchfab/terms/sketchfab-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sketchfab-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sketchfab/privacy/sketchfab-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sketchfab-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sketchfab/eligibility/sketchfab-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sketchfab-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sketchfab/ai-preferences/sketchfab-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sketchfab-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sketchfab/data-license/sketchfab-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sketchfab-data-license.yml
 created: '2026-05-25'
 description: Sketchfab is the largest dedicated platform for publishing, sharing, discovering, buying, and embedding interactive 3D content on the web. Founded in Paris in 2012 by Cedric Pinson and Alban Denoyel and acquired by Epic Games on July 21, 2021, Sketchfab hosts millions of 3D models from artists, museums, scanning rigs, and studios — much of it Creative Commons licensed. The platform exposes a public REST Data API for programmatic upload and content management, a JavaScript Viewer API for controlling the embedded WebGL/WebXR viewer, a Download API delivering glTF/GLB/USDZ, an oEmbed endpoint, and OAuth 2.0 authentication, alongside native exporters for every major 3D / DCC tool. Following the Fab.com launch in 2024 the Sketchfab Store has been retired into Epic's unified content marketplace while the publishing, viewing, and developer APIs remain on sketchfab.com.
 features:
@@ -446,13 +480,13 @@ modified: '2026-09-16'
 name: Sketchfab
 nav: Providers
 network: true
-overview: 'Sketchfab publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Download API, Bookmarks API, Categories API, and 11 more. Tagged areas include 3D, Models, Marketplace, Viewer, and WebGL.
+overview: 'Sketchfab publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Download API, Bookmarks API, Categories API, and 11 more. Tagged areas include 3D, Models, Marketplace, Viewer, and WebGL.
 
 
   The Sketchfab catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Sketchfab''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 50 more developer resources.'
+  Sketchfab''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 55 more developer resources.'
 plans:
 - name: Sketchfab Plans Pricing
   plan_count: 3
@@ -484,9 +518,26 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 55.0
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.3
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 30
     catalog_earned: 63.7
     catalog_earned_first_party: 12.0
     catalog_gap: 51.4
@@ -494,13 +545,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 9.8
-    contract_quality: 63.8
+    contract_quality: 71.5
     developer_ergonomics: 65.5
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 55.0
+    operational_transparency: 11.9
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     contracts:
@@ -513,9 +564,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

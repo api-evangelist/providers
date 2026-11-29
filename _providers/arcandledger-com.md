@@ -18,30 +18,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
-    delegated_identity: served
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.3
-  scored_at: '2026-11-06'
+  score: 56.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Arcandledger Com Agentic Access
+  name: arcandledger-com Agentic Access
   operation_count: 11
   slug: arcandledger-com-agentic-access
   summary_line: 11 operations
@@ -49,41 +53,53 @@ api_count: 1
 apis:
 - baseURL: https://api.arcandledger.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Deadlines API from arcandledger-com — 2 operation(s) for deadlines.
   name: arcandledger-com Deadlines API
   slug: arcandledger-com-deadlines-api
 - baseURL: https://api.arcandledger.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Interest Rates API from arcandledger-com — 1 operation(s) for interest rates.
   name: arcandledger-com Interest Rates API
   slug: arcandledger-com-interest-rates-api
 - baseURL: https://api.arcandledger.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Notices API from arcandledger-com — 2 operation(s) for notices.
   name: arcandledger-com Notices API
   slug: arcandledger-com-notices-api
 - baseURL: https://api.arcandledger.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from arcandledger-com — 1 operation(s) for openapi.json.
   name: arcandledger-com Openapi.json API
   slug: arcandledger-com-openapi-json-api
 - baseURL: https://api.arcandledger.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Tax Documents API from arcandledger-com — 2 operation(s) for tax documents.
   name: arcandledger-com Tax Documents API
   slug: arcandledger-com-tax-documents-api
 - baseURL: https://api.arcandledger.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Tax Parameters API from arcandledger-com — 2 operation(s) for tax parameters.
   name: arcandledger-com Tax Parameters API
   slug: arcandledger-com-tax-parameters-api
 - baseURL: https://api.arcandledger.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Vintages API from arcandledger-com — 1 operation(s) for vintages.
   name: arcandledger-com Vintages API
   slug: arcandledger-com-vintages-api
 artifact_total: 13
 common:
+- group: agent
+  href: https://artifacts.apis.io/arcandledger-com/mcp/arcandledger-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/arcandledger-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/arcandledger-com/agentic-access/arcandledger-com-agentic-access.yml
   title: ''
@@ -194,6 +210,26 @@ common:
   title: ''
   type: Website
   url: https://arcandledger.com/
+- group: commercial
+  href: https://artifacts.apis.io/arcandledger-com/terms/arcandledger-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arcandledger-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arcandledger-com/privacy/arcandledger-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arcandledger-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arcandledger-com/eligibility/arcandledger-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arcandledger-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/arcandledger-com/data-license/arcandledger-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arcandledger-com-data-license.yml
 created: '2026-10-29'
 description: Arc & Ledger Accounting provides plain-English U.S. tax guides, IRS notice explanations, and free calculators tied to primary sources. Based in Los Angeles, the firm offers professional tax preparation, accounting, bookkeeping, and IRS representation services for self‑employed individuals, business owners, and Turkish‑American entrepreneurs. Established in 2016 as TACS Group and rebranded in 2025, it emphasizes transparent pricing and multilingual support.
 image: https://www.arcandledger.com/og-image.png
@@ -211,14 +247,14 @@ modified: '2026-10-29'
 name: arcandledger-com
 nav: Providers
 network: true
-overview: 'arcandledger-com publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Deadlines API, Interest Rates API, Notices API, and 4 more. Tagged areas include Accounting, Tax, Bookkeeping, Financial Services, and Los Angeles.
+overview: 'arcandledger-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Deadlines API, Interest Rates API, Notices API, and 4 more. Tagged areas include Accounting, Tax, Bookkeeping, Financial Services, and Los Angeles.
 
 
   The arcandledger-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  arcandledger-com''s developer surface includes support, signup flow, pricing, documentation, API reference, authentication, and 18 more developer resources.'
-random_paper: 0
+  arcandledger-com''s developer surface includes support, signup flow, pricing, documentation, API reference, authentication, and 23 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -233,22 +269,33 @@ rules:
     warn: 0
   slug: arcandledger-com-rules
 score:
-  band: thin
-  composite: 36.1
+  band: developing
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 44.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.05
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 55.4
     catalog_earned_first_party: 0.0
     catalog_gap: 59.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 19.7
-    contract_quality: 54.0
-    developer_ergonomics: 33.8
-    discoverability: 81.3
+    contract_quality: 59.4
+    developer_ergonomics: 49.3
+    discoverability: 76.7
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -263,7 +310,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.3
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -272,17 +319,17 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 7
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -290,11 +337,11 @@ score:
 screenshot: https://apis.io/screenshots/arcandledger-com/arcandledger-com-2026-11-03T121100.png
 security:
 - kind: authentication
-  name: Arcandledger Com Authentication
+  name: arcandledger-com Authentication
   slug: arcandledger-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Arcandledger Com Domain Security
+  name: arcandledger-com Domain Security
   slug: arcandledger-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: arcandledger-com

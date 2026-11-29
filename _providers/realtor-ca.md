@@ -13,36 +13,41 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Realtor Ca Agentic Access
+  name: REALTOR.ca Agentic Access
   operation_count: 17
   slug: realtor-ca-agentic-access
   summary_line: 17 operations · 1 acting
@@ -280,6 +285,16 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/canadian-real-estate-association/
+- group: commercial
+  href: https://artifacts.apis.io/realtor-ca/terms/realtor-ca-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/realtor-ca-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/realtor-ca/eligibility/realtor-ca-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/realtor-ca-eligibility.yml
 created: '2026-07-26'
 description: 'REALTOR.ca is the national residential property listing portal of the Canadian Real Estate Association (CREA), the cooperative trade association representing roughly 160,000 REALTORS® across some 60 member boards and associations in Canada. Unlike the United States, where roughly 500 independent MLSs each run their own data pipe, Canadian listing distribution is consolidated through CREA''s REALTOR.ca Data Distribution Facility (DDF®), a single national syndication service that normalizes MLS® System data from member boards and republishes it to member websites, franchisor sites, real estate advertising websites and technology providers. CREA sits squarely in the middle of the Canadian value chain — it owns the consumer portal, the national listing pool, and the syndication rails that every downstream site depends on. Its API posture is real but closed: the DDF® Web API is a genuine OData surface at https://ddfapi.realtor.ca/odata/v1 with public, browsable documentation and
   a downloadable OpenAPI 3.0.4 description, yet every endpoint (including the OData $metadata document) returns 401 without a Bearer token, and tokens are only issued via client_credentials against identity.crea.ca using data-feed credentials that a REALTOR® or broker owner must first create and link in the member portal. CREA is a RESO member and states its data is normalized to the RESO Data Dictionary, but no CREA entry could be confirmed in the RESO certification directory, so this profile records the DDF® Web API as RESO-aligned rather than RESO-certified. There is no self-serve developer signup, no sandbox, no open data product, and no public consumer search API for realtor.ca itself.'
@@ -289,14 +304,14 @@ modified: '2026-07-26'
 name: REALTOR.ca
 nav: Providers
 network: true
-overview: 'REALTOR.ca publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Destination API, Lead API, Member API, and 5 more. Tagged areas include Real Estate, Canada, Property Listings, MLS, and RESO.
+overview: 'REALTOR.ca publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Destination API, Lead API, Member API, and 5 more. Tagged areas include Real Estate, Canada, Property Listings, MLS, and RESO.
 
 
   The REALTOR.ca catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  REALTOR.ca''s developer surface includes documentation, API reference, getting-started guide, legal docs, support, engineering blog, changelog, and 34 more developer resources.'
-random_paper: 18
+  REALTOR.ca''s developer surface includes documentation, API reference, getting-started guide, legal docs, support, engineering blog, changelog, and 36 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -311,28 +326,45 @@ rules:
     warn: 1
   slug: realtor-ca-rules
 scopes:
-- name: Realtor Ca Scopes
+- name: REALTOR.ca Scopes
   scope_count: 5
   slug: realtor-ca-scopes
   summary_line: 5 scopes · clientCredentials
 score:
   band: developing
-  composite: 41.0
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.76
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 46.4
+    contract_quality: 53.0
     developer_ergonomics: 49.4
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -340,7 +372,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 39.9
+  previous_composite: 42.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,8 +389,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -366,15 +398,15 @@ score:
 screenshot: https://apis.io/screenshots/realtor-ca/realtor-ca-2026-09-02T153017.png
 security:
 - kind: authentication
-  name: Realtor Ca Authentication
+  name: REALTOR.ca Authentication
   slug: realtor-ca-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Realtor Ca Domain Security
+  name: REALTOR.ca Domain Security
   slug: realtor-ca-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Realtor Ca Vulnerability Disclosure
+  name: REALTOR.ca Vulnerability Disclosure
   slug: realtor-ca-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 3

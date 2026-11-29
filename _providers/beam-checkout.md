@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Beam's v1 REST payments API — payment links, charges, refunds, transactions, card authorizations (auth/capture/cancel), network tokenization, and Beam Bolt in-person payments.
@@ -188,6 +192,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.beamcheckout.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/beam-checkout/terms/beam-checkout-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beam-checkout-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beam-checkout/privacy/beam-checkout-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beam-checkout-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/beam-checkout/deprecation/beam-checkout-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/beam-checkout-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beam-checkout/eligibility/beam-checkout-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beam-checkout-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beam-checkout/ai-preferences/beam-checkout-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beam-checkout-ai-preferences.yml
 created: '2026-07-17'
 description: Beam is a Thailand-focused payments platform that lets businesses accept payments across in-person and online channels. Its products include Beam Checkout (online payments for social media, websites, and apps via hosted payment links and a Charges API), Beam Bolt (an in-person payment device), and Beam Bridge (embedded payments for partner platforms). Beam supports cards, e-wallets, QR PromptPay, installments, and Alipay+, with card authorization/capture, refunds, tokenization, 3DS, and CIT/MIT recurring flows. The v1 REST API uses HTTP Basic auth (merchantId:apiKey), idempotency keys, HMAC-signed webhooks, and a playground sandbox. Beam states it is PCI DSS compliant and compliant with Bank of Thailand regulations. Backed by Peak XV, Partech, and SeaX Ventures.
 finops:
@@ -210,7 +239,7 @@ overview: 'Beam Checkout is listed with 1 API on the [APIs.io](https://apis.io/)
   The Beam Checkout catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Beam Checkout''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, pricing, and 22 more developer resources.'
+  Beam Checkout''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, pricing, and 27 more developer resources.'
 plans:
 - name: Beam Checkout Plans Pricing
   plan_count: 5
@@ -218,12 +247,23 @@ plans:
 - name: Beam Checkout Price Estimates
   plan_count: 0
   slug: beam-checkout-price-estimates
-random_paper: 8
+random_paper: 4
 score:
   band: strong
-  composite: 59.0
+  composite: 58.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 19.5
+      score: 33.9
+      weight: 0.15
+    base: 55.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.97
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 27
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -231,12 +271,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 66.2
     discoverability: 73.2
-    operational_transparency: 39.5
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -244,7 +284,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 59.0
+  previous_composite: 58.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -253,9 +293,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

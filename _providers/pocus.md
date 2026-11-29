@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Pocus core API is a GraphQL endpoint at https://api.pocus.com/graphql, confirmed live and authoritatively named as POCUS_CORE_API_ENDPOINT in Pocus' own published @pocus/cli package. Introspection
@@ -157,6 +161,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/pocus-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/pocus/terms/pocus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pocus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pocus/privacy/pocus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pocus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pocus/eligibility/pocus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pocus-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/pocus/data-license/pocus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pocus-data-license.yml
 created: '2026-08-26'
 description: Pocus is an AI sales intelligence and product-led sales platform that turns product usage, CRM and third-party buying signals into prioritized action for revenue teams. It ingests data from customer data warehouses (Snowflake, Redshift, Postgres, Athena, Databricks) and CRMs (Salesforce, HubSpot), scores and enriches accounts and contacts, and surfaces recommendations to reps through an Intelligent Inbox, Playbooks, Lists, SmartMap and a Chrome extension, with write-back and sequencing into Salesforce, HubSpot, Outreach, Salesloft, Apollo, Gong and Slack. Its programmable surface is a GraphQL core API at api.pocus.com, an OAuth 2.0 / OpenID Connect authorization server at auth.pocus.com, SCIM 2.0 user provisioning and SAML SSO, plus a Snowflake data share for warehouse-native delivery. Pocus was acquired by Apollo.io, announced 2026-03-19.
 image: https://cdn.prod.website-files.com/643354ef999e7685d54b670e/643355a73f44a743d66fa045_apple-icon-256.png
@@ -172,12 +196,12 @@ network: true
 overview: 'Pocus is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sales Intelligence, Product-Led Sales, Revenue Operations, and Go-To-Market.
 
 
-  Pocus'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, CLI, and 17 more developer resources.'
+  Pocus'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, CLI, and 21 more developer resources.'
 plans:
 - name: Pocus Plans Pricing
   plan_count: 0
   slug: pocus-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Pocus Rate Limits
@@ -189,23 +213,34 @@ scopes:
   summary_line: 3 scopes
 score:
   band: thin
-  composite: 31.7
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 30.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.67
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 27.4
+    operational_transparency: 19.0
+  previous_composite: 32.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -214,9 +249,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Consumer-permissioned banking, lending and energy data for Australia and New Zealand, through one API.
@@ -63,6 +67,7 @@ apis:
   slug: fiskil-common-api
 - baseURL: https://api.fiskil.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Consent arrangements and permissions.
   name: FISKIL Consent API
   slug: fiskil-consent-api
@@ -230,6 +235,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.fiskil.com/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/fiskil/terms/fiskil-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fiskil-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fiskil/privacy/fiskil-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fiskil-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fiskil/compliance/fiskil-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fiskil-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fiskil/eligibility/fiskil-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fiskil-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/fiskil/data-license/fiskil-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fiskil-data-license.yml
 created: '2026-10-08'
 description: Fiskil provides an Open Banking and Open Data platform enabling banks and financial institutions to securely share consumer‑permissioned data via standardized APIs. Their solutions support data portability, partner onboarding, credential‑free access, and regulatory readiness, helping organizations reduce compliance risk, eliminate screen‑scraping, and transform data access into a competitive advantage. Targeted at the North American market, Fiskil’s platform offers scalable, auditable data sharing that meets industry standards and modern consumer expectations.
 image: https://www.fiskil.com/images/open-graph-main.png
@@ -243,13 +273,13 @@ modified: '2026-10-08'
 name: FISKIL
 nav: Providers
 network: true
-overview: 'FISKIL publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Banking API, Common API, and 6 more. Tagged areas include Open Banking, Data Sharing, Financial Services, API Platform, and North America.
+overview: 'FISKIL publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Auth API, Banking API, Common API, and 6 more. Tagged areas include Open Banking, Data Sharing, Financial Services, API Platform, and North America.
 
 
   The FISKIL catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  FISKIL''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, support, engineering blog, and 23 more developer resources.'
+  FISKIL''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, support, engineering blog, and 28 more developer resources.'
 random_paper: 18
 rules:
 - authorship: generated
@@ -266,28 +296,45 @@ rules:
   slug: fiskil-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.23
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 34
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 70.9
-    developer_ergonomics: 31.5
-    discoverability: 74.1
-    operational_transparency: 28.9
+    contract_quality: 72.9
+    developer_ergonomics: 49.4
+    discoverability: 75.0
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.7
+  previous_composite: 54.2
   provenance:
     conformance: derived
     contracts:
@@ -302,29 +349,29 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 23.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/fiskil/fiskil-2026-11-03T132107.png
 security:
 - kind: authentication
-  name: Fiskil Authentication
+  name: FISKIL Authentication
   slug: fiskil-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Fiskil Domain Security
+  name: FISKIL Domain Security
   slug: fiskil-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Fiskil Vulnerability Disclosure
+  name: FISKIL Vulnerability Disclosure
   slug: fiskil-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Fiskil Trust Center
+  name: FISKIL Trust Center
   slug: fiskil-trust-center
   summary_line: SOC 2
 skill_count: 3

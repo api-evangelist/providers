@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -150,7 +154,7 @@ overview: 'CH2M Hill is profiled on the [APIs.io](https://apis.io/) network. Tag
 
   CH2M Hill''s developer surface includes engineering blog, product news, and 15 more developer resources.'
 plans:
-- name: Ch2M Hill Plans Pricing
+- name: CH2M Hill Plans Pricing
   plan_count: 0
   slug: ch2m-hill-plans-pricing
 press:
@@ -169,14 +173,25 @@ press:
 - date: ''
   title: Microsoft Virtualization Beats VMware at CH2M Hill - Datamation
   url: https://www.datamation.com/applications/microsoft-virtualization-beats-vmware-at-ch2m-hill/
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Ch2M Hill Rate Limits
+  name: CH2M Hill Rate Limits
   slug: ch2m-hill-rate-limits
 score:
   band: minimal
-  composite: 4.6
+  composite: 4.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 6.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.11
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -190,8 +205,8 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 2.6
+    discoverability: 50.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -199,15 +214,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 4.6
+  previous_composite: 4.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -216,7 +232,7 @@ score:
 screenshot: https://apis.io/screenshots/ch2m-hill/ch2m-hill-2026-06-20T174155.png
 security:
 - kind: domain-security
-  name: Ch2M Hill Domain Security
+  name: CH2M Hill Domain Security
   slug: ch2m-hill-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ch2m-hill

@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Agify Io Agentic Access
+  name: Agify.io Agentic Access
   operation_count: 1
   slug: agify-io-agentic-access
   summary_line: 1 operation
@@ -109,7 +113,7 @@ created: '2025-01-07'
 description: Agify.io is a simple REST API that predicts the age of a person based on their first name. Using a large dataset of name-age associations, it returns an estimated age along with a count of how many data points were used and the name's country-localized variant when a country code is provided. Supports batch requests for up to 10 names per call. Used for demographics research, content personalization, and marketing segmentation.
 examples:
 - key_count: 4
-  name: Agify Io Age Prediction Example
+  name: Agify.io Age Prediction Example
   slug: agify-io-age-prediction-example
 features:
 - description: Estimates a person's age from their first name using a large statistical dataset of name-age associations.
@@ -125,7 +129,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Agify Io Finops
+  name: Agify.io Finops
   primary_unit: request
   service_category: API
   slug: agify-io-finops
@@ -141,7 +145,7 @@ json_schemas:
   property_count: 4
   slug: agify-io-age-prediction
 json_structures:
-- name: Agify Io Age Prediction Structure
+- name: Agify.io Age Prediction Structure
   property_count: 4
   slug: agify-io-age-prediction-structure
 jsonld:
@@ -166,13 +170,13 @@ overview: 'Agify.io is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
   Agify.io''s developer surface includes developer portal, documentation, pricing, and 6 more developer resources.'
 plans:
-- name: Agify Io Plans Pricing
+- name: Agify.io Plans Pricing
   plan_count: 3
   slug: agify-io-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Agify Io Rate Limits
+  name: Agify.io Rate Limits
   slug: agify-io-rate-limits
 rules:
 - authorship: generated
@@ -188,7 +192,18 @@ rules:
   slug: agify-io-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 18.8
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 19.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.01
   coverage:
     artifact_dirs: 19
     catalog_earned: 46.3
@@ -198,13 +213,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 9.8
-    contract_quality: 16.5
+    contract_quality: 19.4
     developer_ergonomics: 19.0
     discoverability: 66.7
-    operational_transparency: 7.9
-  previous_composite: 18.8
+    operational_transparency: 7.1
+  previous_composite: 18.0
   provenance:
     agentic_access: derived
     contracts:
@@ -218,9 +233,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -229,7 +244,7 @@ score:
 screenshot: https://apis.io/screenshots/agify-io/agify-io-2026-06-20T170134.png
 security:
 - kind: domain-security
-  name: Agify Io Domain Security
+  name: Agify.io Domain Security
   slug: agify-io-domain-security
   summary_line: TLSv1.2 · DNSSEC
 slug: agify-io

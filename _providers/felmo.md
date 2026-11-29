@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -83,6 +87,26 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/felmogram/
+- group: commercial
+  href: https://artifacts.apis.io/felmo/terms/felmo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/felmo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/felmo/privacy/felmo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/felmo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/felmo/eligibility/felmo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/felmo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/felmo/data-license/felmo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/felmo-data-license.yml
 created: '2026-07-17'
 description: felmo (felmo GmbH) is a mobile veterinary practice (mobile Tierarztpraxis) headquartered in Berlin, Germany that brings licensed veterinarians directly to pet owners' homes for dogs and cats. Founded in 2019 by CEO Philip Trockels, felmo operates across Berlin, Hamburg, Munich, Cologne, Frankfurt, Stuttgart, Düsseldorf and 25+ additional German cities, and has treated 300,000+ animals with 8,000+ home visits per month via 140+ mobile vets. Services include preventive care and consultations, examinations and diagnostics, laboratory and imaging, surgical procedures (including a fully-equipped mobile operating vehicle / OP-Wagen), dental medicine and holistic pet care, billed per the German veterinary fee schedule (GOT). Customers book appointments, access medical records and lab results, receive reminders, and message support through the felmo iOS and Android app. felmo is backed by HV Capital and additional venture investors. No public developer API or documentation surface was
   found during enrichment; this profile captures the company's public identity and web properties.
@@ -95,13 +119,24 @@ network: true
 overview: 'Felmo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Veterinary, Consumer, and Pet Care.
 
 
-  Felmo''s developer surface includes support and 10 more developer resources.'
-random_paper: 3
+  Felmo''s developer surface includes support and 14 more developer resources.'
+random_paper: 11
 score:
   band: minimal
-  composite: 9.1
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 11.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.87
   coverage:
-    artifact_dirs: 2
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -109,7 +144,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -129,15 +164,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 9.1
+  previous_composite: 10.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 6.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

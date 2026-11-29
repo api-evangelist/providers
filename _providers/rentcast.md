@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 37.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Rentcast Agentic Access
+  name: RentCast Agentic Access
   operation_count: 10
   slug: rentcast-agentic-access
   summary_line: 10 operations
@@ -71,7 +75,7 @@ apis:
   description: The Properties API from RentCast — 3 operation(s) for properties.
   name: RentCast Properties API
   slug: rentcast-properties-api
-artifact_total: 23
+artifact_total: 24
 collections:
 - collection_type: open
   name: RentCast Avm API
@@ -89,6 +93,91 @@ collections:
   name: RentCast API
   slug: open-rentcast
 common:
+- group: design
+  href: https://artifacts.apis.io/rentcast/rules/rentcast-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rentcast-rules.yml
+- group: design
+  href: https://artifacts.apis.io/rentcast/rules/rentcast-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/rentcast-jsonschema-spectral-rules.yml
+- group: operate
+  href: https://artifacts.apis.io/rentcast/changelog/rentcast-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/rentcast-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/rentcast/conventions/rentcast-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/rentcast-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/rentcast/errors/rentcast-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/rentcast-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/rentcast/conformance/rentcast-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/rentcast-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/rentcast/llms/rentcast-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/rentcast-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/rentcast/mcp/rentcast-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/rentcast-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/rentcast/well-known/rentcast-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/rentcast-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/rentcast/well-known/rentcast-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/rentcast-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/rentcast/hosts/rentcast-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/rentcast-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/rentcast/integrations/rentcast-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/rentcast-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/rentcast/vendors/rentcast-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/rentcast-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.rentcast.io/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.rentcast.io/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.rentcast.io/pricing
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.rentcast.io/reference/getting-started-guide
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.rentcast.io/changelog
 - group: commercial
   href: https://artifacts.apis.io/rentcast/plans/rentcast-plans-pricing.yml
   title: ''
@@ -160,15 +249,15 @@ created: '2025-03-01'
 description: RentCast provides a real estate data API with instant access to over 140 million property records, automated valuation models (AVM) for home value and rent estimates, active and historical sale and rental listings, and aggregate real estate market statistics for US zip codes. The API enables real estate investors, property managers, landlords, and proptech applications to programmatically access comprehensive residential and commercial property data across all 50 US states.
 examples:
 - key_count: 4
-  name: Rentcast Property Search Example
+  name: RentCast Property Search Example
   slug: rentcast-property-search-example
 - key_count: 4
-  name: Rentcast Rent Estimate Example
+  name: RentCast Rent Estimate Example
   slug: rentcast-rent-estimate-example
 finops:
 - has_sources: false
   method: generated
-  name: Rentcast Finops
+  name: RentCast Finops
   primary_unit: request
   service_category: API
   slug: rentcast-finops
@@ -182,7 +271,7 @@ json_schemas:
   property_count: 21
   slug: rentcast-property
 json_structures:
-- name: Rentcast Property Structure
+- name: RentCast Property Structure
   property_count: 0
   slug: rentcast-property-structure
 jsonld:
@@ -191,25 +280,29 @@ jsonld:
   property_count: 9
   slug: rentcast-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at developers.rentcast.io requiring an API key.
+  name: RentCast MCP Server
+  slug: rentcast-mcp-yml
 modified: '2026-05-19'
 name: RentCast
 nav: Providers
 network: true
-overview: 'RentCast publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Avm API, Listings API, Markets API, and 1 more. Tagged areas include Real Estate, Property Data, Valuation, Rental Market, and AVM.
+overview: 'RentCast publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Avm API, Listings API, Markets API, and 1 more. Tagged areas include Real Estate, Property Data, Valuation, Rental Market, and AVM.
 
 
   The RentCast catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  RentCast''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 10 more developer resources.'
+  RentCast''s developer surface includes changelog, pricing, getting-started guide, API reference, authentication, developer portal, documentation, and 26 more developer resources.'
 plans:
-- name: Rentcast Plans Pricing
+- name: RentCast Plans Pricing
   plan_count: 3
   slug: rentcast-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Rentcast Rate Limits
+  name: RentCast Rate Limits
   slug: rentcast-rate-limits
 rules:
 - authorship: generated
@@ -236,40 +329,53 @@ rules:
     warn: 3
   slug: rentcast-rules
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 51.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.14
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 65.4
     catalog_earned_first_party: 0.0
     catalog_gap: 49.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 12.8
   facets:
-    access_clarity: 7.9
-    contract_governance: 27.3
-    contract_quality: 66.3
-    developer_ergonomics: 38.1
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 36.5
+    access_clarity: 31.9
+    contract_governance: 31.8
+    contract_quality: 67.9
+    developer_ergonomics: 57.1
+    discoverability: 85.0
+    operational_transparency: 35.7
+  previous_composite: 40.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 4
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -277,11 +383,11 @@ score:
 screenshot: https://apis.io/screenshots/rentcast/rentcast-2026-06-20T192855.png
 security:
 - kind: authentication
-  name: Rentcast Authentication
+  name: RentCast Authentication
   slug: rentcast-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Rentcast Domain Security
+  name: RentCast Domain Security
   slug: rentcast-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: rentcast

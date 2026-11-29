@@ -15,6 +15,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
@@ -23,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 43.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -501,6 +506,31 @@ common:
   title: ''
   type: Contact
   url: mailto:team@redocly.com
+- group: commercial
+  href: https://artifacts.apis.io/redocly/terms/redocly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/redocly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/redocly/privacy/redocly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/redocly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/redocly/eligibility/redocly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/redocly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/redocly/ai-preferences/redocly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/redocly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/redocly/data-license/redocly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/redocly-data-license.yml
 created: '2026-01-05'
 description: Redocly is a company that specializes in API documentation and governance tooling. Their platform helps organizations create, manage, and publish API documentation through Realm (the integrated lifecycle platform that unifies Redoc, Revel, and Reef), Reunite (Git-connected collaboration and deployment for docs/APIs), Revel (developer portal), Reef (internal API catalog and scorecard), and Redoc (open-source OpenAPI renderer). The Redocly CLI provides linting, bundling, splitting, decoration, and documentation generation for OpenAPI, AsyncAPI, and Arazzo specifications. Respect Monitoring adds continuous, Arazzo-powered API monitoring, and the Enterprise tier exposes MCP Servers and AI search for Realm portals — positioning Redocly's catalog as an AI substrate for agentic software.
 examples:
@@ -613,13 +643,13 @@ modified: '2026-09-16'
 name: Redocly
 nav: Providers
 network: true
-overview: 'Redocly publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Metadata API, Remotes API, and 13 more. Tagged areas include Artificial Intelligence, API Catalog, API Documentation, Arazzo, and Developer Portal.
+overview: 'Redocly publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Health API, Metadata API, Remotes API, and 13 more. Tagged areas include Artificial Intelligence, API Catalog, API Documentation, Arazzo, and Developer Portal.
 
 
   The Redocly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Redocly''s developer surface includes authentication, documentation, developer portal, pricing, engineering blog, CLI, support, and 64 more developer resources.'
+  Redocly''s developer surface includes authentication, documentation, developer portal, pricing, engineering blog, CLI, support, and 69 more developer resources.'
 plans:
 - name: Redocly Plans Pricing
   plan_count: 3
@@ -627,7 +657,7 @@ plans:
 - name: Redocly Price Estimates
   plan_count: 0
   slug: redocly-price-estimates
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 9
   name: Redocly Rate Limits
@@ -663,9 +693,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 82.7
+  composite: 82.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 76.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 82.19
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 49
     catalog_earned: 85.0
     catalog_earned_first_party: 24.0
     catalog_gap: 30.0
@@ -673,13 +720,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 45.5
-    contract_quality: 63.3
+    contract_quality: 67.2
     developer_ergonomics: 78.6
     discoverability: 71.7
-    operational_transparency: 100.0
-  previous_composite: 82.7
+    operational_transparency: 95.2
+  previous_composite: 82.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -700,8 +747,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

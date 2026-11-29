@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 15.8
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: ReferralCandy provides referral and affiliate program software for e‑commerce platforms.
@@ -161,6 +165,26 @@ common:
   title: ''
   type: Website
   url: https://referralcandy.com/
+- group: commercial
+  href: https://artifacts.apis.io/referralcandy/terms/referralcandy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/referralcandy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/referralcandy/privacy/referralcandy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/referralcandy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/referralcandy/eligibility/referralcandy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/referralcandy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/referralcandy/ai-preferences/referralcandy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/referralcandy-ai-preferences.yml
 coverage:
   checked: '2026-10-27'
   detail: No OpenAPI, GraphQL, or other machine‑readable API specification was found on ReferralCandy's site; only HTML pages and 404 responses were returned.
@@ -213,12 +237,12 @@ overview: 'ReferralCandy is listed with 2 APIs on the [APIs.io](https://apis.io/
   The ReferralCandy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ReferralCandy''s developer surface includes support, pricing, engineering blog, documentation, and 20 more developer resources.'
+  ReferralCandy''s developer surface includes support, pricing, engineering blog, documentation, and 24 more developer resources.'
 plans:
-- name: Referralcandy Plans Pricing
+- name: ReferralCandy Plans Pricing
   plan_count: 4
   slug: referralcandy-plans-pricing
-random_paper: 10
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -234,23 +258,34 @@ rules:
   slug: referralcandy-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 35.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.07
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 21.3
-    developer_ergonomics: 8.3
-    discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 34.8
+    contract_quality: 23.7
+    developer_ergonomics: 16.7
+    discoverability: 75.0
+    operational_transparency: 14.3
+  previous_composite: 37.1
   provenance:
     conformance: first-party
     contracts:
@@ -268,21 +303,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/referralcandy/referralcandy-2026-11-03T142114.png
 security:
 - kind: domain-security
-  name: Referralcandy Domain Security
+  name: ReferralCandy Domain Security
   slug: referralcandy-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Referralcandy Vulnerability Disclosure
+  name: ReferralCandy Vulnerability Disclosure
   slug: referralcandy-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: referralcandy

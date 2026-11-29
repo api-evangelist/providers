@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: Batch transcription API for pre-recorded audio files supporting uploads up to 2 GB (multipart) or 5 TB (source URL), with results typically available within 15 minutes.
@@ -126,12 +130,17 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/rev-ai-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/rev-ai/compliance/rev-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rev-ai-compliance.yml
 created: 2026-06-12
 description: Rev AI is a speech recognition and transcription API platform from Rev.com that delivers high-accuracy AI-powered speech-to-text for pre-recorded audio and real-time streaming. The platform supports asynchronous batch transcription, real-time streaming via WebSocket, topic extraction, sentiment analysis, language identification, forced alignment, and custom vocabulary to improve accuracy. Rev AI uses Bearer token authentication and offers pay-as-you-go pricing starting at $0.10/hour for Reverb Turbo transcription, plus a free tier of 5 hours of credits for new accounts. Official SDKs are available for Python, Node.js, and Java through the revdotcom GitHub organization.
 finops:
 - has_sources: false
   method: generated
-  name: Rev Ai Finops
+  name: Rev AI Finops
   primary_unit: ''
   service_category: ''
   slug: rev-ai-finops
@@ -143,7 +152,7 @@ jsonld:
   property_count: 36
   slug: rev-ai-context
 layout: provider
-modified: 2026-06-12
+modified: '2026-06-12'
 name: Rev AI
 nav: Providers
 network: true
@@ -153,21 +162,32 @@ overview: 'Rev AI is listed with 7 APIs on the [APIs.io](https://apis.io/) netwo
   The Rev AI catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Rev AI''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
+  Rev AI''s developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
-- name: Rev Ai Plans Pricing
+- name: Rev AI Plans Pricing
   plan_count: 3
   slug: rev-ai-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 10
-  name: Rev Ai Rate Limits
+  name: Rev AI Rate Limits
   slug: rev-ai-rate-limits
 score:
   band: emerging
-  composite: 21.0
+  composite: 21.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 21.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.13
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 54.0
     catalog_earned_first_party: 0.0
     catalog_gap: 61.0
@@ -175,21 +195,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 0.0
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 11.9
-    discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 21.0
+    discoverability: 78.6
+    operational_transparency: 26.2
+  previous_composite: 21.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -198,11 +219,11 @@ score:
 screenshot: https://apis.io/screenshots/rev-ai/rev-ai-2026-06-20T193043.png
 security:
 - kind: domain-security
-  name: Rev Ai Domain Security
+  name: Rev AI Domain Security
   slug: rev-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Rev Ai Trust Center
+  name: Rev AI Trust Center
   slug: rev-ai-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: rev-ai

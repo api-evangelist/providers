@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-11-06'
+  score: 44.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Aihubmix Agentic Access
+  name: AIHubMix Agentic Access
   operation_count: 30
   slug: aihubmix-agentic-access
   summary_line: 30 operations · 16 acting
@@ -50,6 +54,7 @@ api_count: 3
 apis:
 - baseURL: https://aihubmix.com
   baseurl_source: spec
+  conformant_ops: 2
   description: AIHubMix native image, video, task, and model-discovery endpoints.
   name: AIHubMix AIHubMix Unified API
   slug: aihubmix-aihubmix-unified-api-api
@@ -220,6 +225,31 @@ common:
   title: ''
   type: MCPServer
   url: https://aihubmix.com/mcp
+- group: commercial
+  href: https://artifacts.apis.io/aihubmix/terms/aihubmix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aihubmix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aihubmix/privacy/aihubmix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aihubmix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aihubmix/eligibility/aihubmix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aihubmix-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aihubmix/ai-preferences/aihubmix-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aihubmix-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aihubmix/data-license/aihubmix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aihubmix-data-license.yml
 created: '2026-10-13'
 description: AIHubMix is an AI model routing gateway that exposes hundreds of large language, image, video and audio models from many vendors behind one API key, with OpenAI-compatible, Anthropic-compatible and Google Gemini/Vertex-compatible endpoints plus its own unified image, video and task APIs, pay-as-you-go billing, a remote MCP server, a command-line tool and agent skills.
 image: https://aihubmix.com/og/default.png
@@ -256,14 +286,14 @@ modified: '2026-10-13'
 name: AIHubMix
 nav: Providers
 network: true
-overview: 'AIHubMix publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including AIHubMix Unified API, Anthropic Compatible API, Google Vertex AI Compatible API, and 1 more. Tagged areas include Company, Artificial Intelligence, LLM, Model Routing, and AI Gateway.
+overview: 'AIHubMix publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including AIHubMix Unified API, Anthropic Compatible API, Google Vertex AI Compatible API, and 1 more. Tagged areas include Company, Artificial Intelligence, LLM, Model Routing, and AI Gateway.
 
 
   The AIHubMix catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AIHubMix''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, changelog, and 26 more developer resources.'
-random_paper: 15
+  AIHubMix''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, changelog, and 31 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -278,31 +308,48 @@ rules:
     warn: 2
   slug: aihubmix-rules
 score:
-  band: developing
-  composite: 42.5
+  band: strong
+  composite: 55.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.45
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 69.6
-    developer_ergonomics: 50.0
+    contract_quality: 72.8
+    developer_ergonomics: 73.8
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 52.2
+    operational_transparency: 38.1
+  previous_composite: 55.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 4
     mcp: first-party
   regulatory:
@@ -310,21 +357,21 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/aihubmix/aihubmix-2026-11-03T120502.png
 security:
 - kind: authentication
-  name: Aihubmix Authentication
+  name: AIHubMix Authentication
   slug: aihubmix-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Aihubmix Domain Security
+  name: AIHubMix Domain Security
   slug: aihubmix-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: aihubmix

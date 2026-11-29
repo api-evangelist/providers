@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Bud Ecosystem provides an Enterprise AI Operating System with APIs documented at https://docs.budecosystem.com/.
@@ -173,6 +177,26 @@ common:
   title: ''
   type: Blog
   url: https://budecosystem.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/budecosystem/terms/budecosystem-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/budecosystem-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/budecosystem/privacy/budecosystem-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/budecosystem-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/budecosystem/compliance/budecosystem-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/budecosystem-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/budecosystem/eligibility/budecosystem-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/budecosystem-eligibility.yml
 coverage:
   checked: '2026-10-19'
   detail: Documentation pages are rendered via JavaScript, preventing machine-readable spec discovery.
@@ -219,8 +243,8 @@ overview: 'Bud Ecosystem is listed with 2 APIs on the [APIs.io](https://apis.io/
   The Bud Ecosystem catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Bud Ecosystem''s developer surface includes changelog, getting-started guide, documentation, engineering blog, and 22 more developer resources.'
-random_paper: 7
+  Bud Ecosystem''s developer surface includes changelog, getting-started guide, documentation, engineering blog, and 26 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -236,23 +260,34 @@ rules:
   slug: budecosystem-rules
 score:
   band: thin
-  composite: 29.0
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 36.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.52
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 34.5
-    developer_ergonomics: 19.0
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 36.4
+    contract_quality: 33.4
+    developer_ergonomics: 31.0
+    discoverability: 67.9
+    operational_transparency: 26.2
+  previous_composite: 36.5
   provenance:
     conformance: derived
     contracts:
@@ -266,23 +301,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/budecosystem/budecosystem-2026-11-03T122726.png
 security:
 - kind: domain-security
-  name: Budecosystem Domain Security
+  name: Bud Ecosystem Domain Security
   slug: budecosystem-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Budecosystem Trust Center
+  name: Bud Ecosystem Trust Center
   slug: budecosystem-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, FedRAMP
+  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA
 slug: budecosystem
 tags:
 - Company

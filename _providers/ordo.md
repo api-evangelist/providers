@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -224,6 +228,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/ordo/eligibility/ordo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ordo-eligibility.yml
 created: '2026-07-24'
 description: Ordo (operated by The Smart Request Company Ltd, ordohq.com / ordopay.com) is a United Kingdom open-banking payments provider that lets businesses collect money directly from a customer's bank account over the UK Faster Payments rails, avoiding card fees and chargebacks. Built on PSD2 / Open Banking payment initiation, its fully hosted, white-labelled platform delivers Request to Pay, one-off payment requests, e-commerce, Point of Sale / QR code and contact centre payments, plus Variable Recurring Payments (VRP) for fixed, variable and sweeping collections, and account information (AIS) and account verification services. Ordo is FCA-authorised and an Open Banking regulated provider, with a developer surface historically published as a ReadMe.io portal at docs.myordo.com backed by an Azure API Management gateway (test.api.ordopay.com). Ordo has since ceased trading and been acquired by Neonomics; the marketing site at ordopay.com remains live while the developer portal is now
   offline. Its API posture is documented here honestly from six OpenAPI 3.0.1 definitions harvested verbatim from the archived developer portal.
@@ -233,14 +242,14 @@ modified: '2026-09-16'
 name: Ordo
 nav: Providers
 network: true
-overview: 'Ordo publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Data - Client Hosted API, Account Verification - Client Hosted API, Bank accounts API, and 4 more. Tagged areas include Payments, United Kingdom, Open Banking, Account-to-Account, and Payment Initiation.
+overview: 'Ordo publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account Data - Client Hosted API, Account Verification - Client Hosted API, Bank accounts API, and 4 more. Tagged areas include Payments, United Kingdom, Open Banking, Account-to-Account, and Payment Initiation.
 
 
   The Ordo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ordo''s developer surface includes authentication, API reference, getting-started guide, support, and 22 more developer resources.'
-random_paper: 4
+  Ordo''s developer surface includes authentication, API reference, getting-started guide, support, and 23 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -258,7 +267,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -281,6 +290,12 @@ score:
     - europe
     - united-kingdom-ireland
   lifecycle: defunct
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 0.0
   provenance:
     agentic_access: derived
@@ -303,9 +318,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 31.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

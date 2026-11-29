@@ -20,50 +20,58 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 140
-  human_in_the_loop: 2
-  name: Anygas Xyz Agentic Access
-  operation_count: 322
+- acting_count: 72
+  human_in_the_loop: 1
+  name: AnyGas Agentic Access
+  operation_count: 166
   slug: anygas-xyz-agentic-access
-  summary_line: 322 operations · 140 acting · 2 human-in-the-loop
+  summary_line: 166 operations · 72 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: AnyGas Account — yield-native gasless spending, balances, receipts, and event webhooks for agents.
   name: AnyGas Account API
   slug: anygas-xyz-account-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: The adoption API from AnyGas — 6 operation(s) for adoption.
   name: AnyGas Adoption API
   slug: anygas-xyz-adoption-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: One-call and discovery endpoints built for autonomous agents
   name: AnyGas Agents API
   slug: anygas-xyz-agents-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 1
   description: Multi-rail comparator and goal-based intent solver (read-only)
   name: AnyGas Best Execution API
   slug: anygas-xyz-best-execution-api
@@ -74,26 +82,31 @@ apis:
   slug: anygas-xyz-concierge-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 3
   description: Health, mesh and gasless config
   name: AnyGas Discovery API
   slug: anygas-xyz-discovery-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: Anonymized recent-routes feed
   name: AnyGas Explorer API
   slug: anygas-xyz-explorer-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: Robyn's own inventory lane — no bridge in the path
   name: AnyGas Float Lane API
   slug: anygas-xyz-float-lane-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: The floatlane API from AnyGas — 3 operation(s) for floatlane.
   name: AnyGas Floatlane API
   slug: anygas-xyz-floatlane-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: Optional self-serve API keys, quotas and usage
   name: AnyGas Keys API
   slug: anygas-xyz-keys-api
@@ -104,26 +117,31 @@ apis:
   slug: anygas-xyz-keys-hooks-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: Principal-signed spending budgets for autonomous agents, enforced outside the agent and consumed only against on-chain-verified transfers.
   name: AnyGas Mandates API
   slug: anygas-xyz-mandates-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: 'NFT-based membership: free micro-transfers and reduced fees'
   name: AnyGas Membership API
   slug: anygas-xyz-membership-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: Wallet-to-wallet messaging (v2 sealed + unlinkable; v1 plaintext)
   name: AnyGas Messaging API
   slug: anygas-xyz-messaging-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: The netting API from AnyGas — 9 operation(s) for netting.
   name: AnyGas Netting API
   slug: anygas-xyz-netting-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Verifiable agent-to-agent payment requests: signed by the payee, checkable by the payer, provable on-chain once paid.'
   name: AnyGas Payments API
   slug: anygas-xyz-payments-api
@@ -134,6 +152,7 @@ apis:
   slug: anygas-xyz-planning-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: Paid capacity/assurance/cover via unlinkable blind passes
   name: AnyGas Plus API
   slug: anygas-xyz-plus-api
@@ -144,21 +163,25 @@ apis:
   slug: anygas-xyz-primitives-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 1
   description: Selectable, per-request privacy. Oblivious HTTP, stealth addresses, and the proofs that let you check the claims rather than trust them.
   name: AnyGas Privacy API
   slug: anygas-xyz-privacy-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: The privacy-pool API from AnyGas — 5 operation(s) for privacy-pool.
   name: AnyGas Privacy Pool API
   slug: anygas-xyz-privacy-pool-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: The receipts API from AnyGas — 3 operation(s) for receipts.
   name: AnyGas Receipts API
   slug: anygas-xyz-receipts-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: User services for Robinhood Chain (token checker, premium monitor, gas top-up, fast exit, limit orders, corporate actions)
   name: AnyGas Robyn Services API
   slug: anygas-xyz-robyn-services-api
@@ -169,30 +192,35 @@ apis:
   slug: anygas-xyz-routes-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: Quote and execute gasless cross-chain routes
   name: AnyGas Routing API
   slug: anygas-xyz-routing-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: 'EIP-7702 type-4 sponsorship: the relayer pays your gas'
   name: AnyGas Sponsored Transactions API
   slug: anygas-xyz-sponsored-transactions-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 2
   description: The status API from AnyGas — 8 operation(s) for status.
   name: AnyGas Status API
   slug: anygas-xyz-status-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: Where every unit went, what it would have cost elsewhere, how long delivery really takes, and signed proof of spend.
   name: AnyGas Transparency API
   slug: anygas-xyz-transparency-api
 - baseURL: https://api.anygas.xyz/svc
   baseurl_source: declared
+  conformant_ops: 0
   description: Check what actually happened against chain state, with caller-supplied post-conditions.
   name: AnyGas Verification API
   slug: anygas-xyz-verification-api
-artifact_total: 42
+artifact_total: 52
 common:
 - group: agent
   href: https://artifacts.apis.io/anygas-xyz/agentic-access/anygas-xyz-agentic-access.yml
@@ -343,28 +371,78 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/ox31461
+- group: commercial
+  href: https://artifacts.apis.io/anygas-xyz/terms/anygas-xyz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anygas-xyz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anygas-xyz/privacy/anygas-xyz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anygas-xyz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anygas-xyz/eligibility/anygas-xyz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anygas-xyz-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/anygas-xyz/data-license/anygas-xyz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anygas-xyz-data-license.yml
 created: '2026-11-01'
 description: AnyGas provides a frictionless, gasless cross‑chain transaction relay that lets AI agents spend a single USDC balance across 22 networks—including EVM chains, Stellar, Solana, Bitcoin, and Tron. The service is non‑custodial, earns yield (~4% via Aave/Moonwell), and eliminates bridges, faucets, and chain‑switching hassles. It supports x402‑native tokens and aims to simplify decentralized finance interactions for developers and agents.
 image: https://anygas.xyz/og.svg
 json_schemas:
+- name: BatchRequest
+  property_count: 2
+  slug: anygas-xyz-batch-request
+- name: BatchResult
+  property_count: 6
+  slug: anygas-xyz-batch-result
 - name: CompareResult
   property_count: 7
   slug: anygas-xyz-compare-result
+- name: ConditionalRequest
+  property_count: 3
+  slug: anygas-xyz-conditional-request
+- name: ConditionalResult
+  property_count: 7
+  slug: anygas-xyz-conditional-result
 - name: GaslessInfo
   property_count: 12
   slug: anygas-xyz-gasless-info
+- name: HookRegistered
+  property_count: 5
+  slug: anygas-xyz-hook-registered
+- name: KeyCreated
+  property_count: 4
+  slug: anygas-xyz-key-created
+- name: KeyUsage
+  property_count: 4
+  slug: anygas-xyz-key-usage
 - name: Mesh
   property_count: 9
   slug: anygas-xyz-mesh
 - name: Quote
   property_count: 15
   slug: anygas-xyz-quote
+- name: RecentRoutes
+  property_count: 3
+  slug: anygas-xyz-recent-routes
 - name: RouteReceipt
   property_count: 15
   slug: anygas-xyz-route-receipt
 - name: RouteRequest
   property_count: 9
   slug: anygas-xyz-route-request
+- name: ScheduleRequest
+  property_count: 5
+  slug: anygas-xyz-schedule-request
+- name: ScheduleResult
+  property_count: 9
+  slug: anygas-xyz-schedule-result
 jsonld:
 - class_count: 23
   name: Anygas Xyz Context
@@ -379,14 +457,14 @@ modified: '2026-11-01'
 name: AnyGas
 nav: Providers
 network: true
-overview: 'AnyGas publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Adoption API, Agents API, and 26 more. Tagged areas include Fintech, Blockchain, Gasless Transactions, Artificial Intelligence, and Cross-Chain.
+overview: 'AnyGas publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Account API, Adoption API, Agents API, and 26 more. Tagged areas include Fintech, Blockchain, Gasless Transactions, Artificial Intelligence, and Cross-Chain.
 
 
   The AnyGas catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AnyGas'' developer surface includes documentation, API reference, getting-started guide, support, and 28 more developer resources.'
-random_paper: 19
+  AnyGas'' developer surface includes documentation, API reference, getting-started guide, support, and 32 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -401,24 +479,47 @@ rules:
     warn: 2
   slug: anygas-xyz-rules
 score:
-  band: thin
-  composite: 35.4
+  band: developing
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.57
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 58.2
-    developer_ergonomics: 35.0
-    discoverability: 65.0
-    operational_transparency: 15.8
-  previous_composite: 44.4
+    contract_quality: 65.7
+    developer_ergonomics: 56.4
+    discoverability: 85.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -434,21 +535,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Anygas Xyz Domain Security
+  name: AnyGas Domain Security
   slug: anygas-xyz-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Anygas Xyz Vulnerability Disclosure
+  name: AnyGas Vulnerability Disclosure
   slug: anygas-xyz-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

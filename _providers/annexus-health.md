@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The production OpenID Connect / OAuth 2.0 authorization server for the AssistPoint platform, served from Annexus Health's own custom domain. Its discovery document is published anonymously at /.well-k
@@ -139,6 +143,11 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UCLKjak9CEP1Z9DjIjV2op9g
+- group: other
+  href: https://artifacts.apis.io/annexus-health/privacy/annexus-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/annexus-health-privacy-policy.yml
 created: '2026-08-06'
 description: 'Annexus Health is a privately held healthcare technology company headquartered in Cranberry Township, Pennsylvania that builds software to reduce the administrative burden of patient financial navigation across the patient access journey. Its flagship platform, AssistPoint, is an enterprise workflow application used by financial counselors and patient advocates at provider organizations to proactively identify, enroll in, and manage copay assistance, charitable foundation grants, and manufacturer patient support programs. A companion integration layer, AP Connect, creates a two-way secure information exchange between life science and foundation patient support programs and AssistPoint, digitally integrating enrollment, e-signature, and real-time award balance updates. Annexus Health also publishes Adparo, a patient financial navigation service offering. The company reports AssistPoint is licensed by 165+ healthcare organizations across 4,200+ sites of care and has processed
   more than $6 billion in patient financial assistance awards since 2018. Its integration and developer surface is partner-only: AP Connect is delivered through direct life science and foundation partnerships rather than a public developer program, and no public API reference or machine-readable specification is published. The publicly reachable machine-readable surface is the AssistPoint identity tier — an OpenID Connect authorization server on the company''s own custom domain — plus a SafeBase-hosted trust center carrying its HITRUST r2 certification.'
@@ -155,8 +164,8 @@ network: true
 overview: 'Annexus Health is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Tech, Patient Access, and Financial Assistance.
 
 
-  Annexus Health''s developer surface includes documentation, support, engineering blog, signup flow, YouTube channel, and 16 more developer resources.'
-random_paper: 5
+  Annexus Health''s developer surface includes documentation, support, engineering blog, signup flow, YouTube channel, and 17 more developer resources.'
+random_paper: 15
 scopes:
 - name: Annexus Health Scopes
   scope_count: 14
@@ -164,9 +173,20 @@ scopes:
   summary_line: 14 scopes
 score:
   band: emerging
-  composite: 25.9
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.52
+      facet: regulatory
+      mean: 12.1
+      score: 28.9
+      weight: 0.15
+    base: 22.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.16
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -174,11 +194,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
-    discoverability: 68.3
+    discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -187,7 +207,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.9
+  previous_composite: 25.2
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -196,9 +216,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

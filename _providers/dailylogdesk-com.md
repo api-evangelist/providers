@@ -14,38 +14,10 @@ access_model:
   - security
   trial: false
   try_now: true
-agent_readiness:
-  band: agent-ready
-  dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Dailylogdesk Com Agentic Access
+  name: DailyLogDesk Agentic Access
   operation_count: 9
   slug: dailylogdesk-com-agentic-access
   summary_line: 9 operations · 7 acting
@@ -58,10 +30,11 @@ apis:
   slug: dailylogdesk-com-dataset-api
 - baseURL: https://dailylogdesk.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from DailyLogDesk — 1 operation(s) for mcp.
   name: DailyLogDesk MCP API
   slug: dailylogdesk-com-mcp-api
-artifact_total: 12
+artifact_total: 13
 common:
 - group: agent
   title: ''
@@ -207,33 +180,56 @@ common:
   title: ''
   type: LLMsTxt
   url: https://dailylogdesk.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/dailylogdesk-com/terms/dailylogdesk-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dailylogdesk-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dailylogdesk-com/privacy/dailylogdesk-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dailylogdesk-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dailylogdesk-com/eligibility/dailylogdesk-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dailylogdesk-com-eligibility.yml
 created: '2026-11-05'
 description: 'DailyLogDesk is site-record software built only for small construction contractors, sold by Ellul Solutions Ltd (UK). Its site offers 8 free tools: an incident report with the OSHA reporting clock, a 5x5 risk assessment, a risk assessment and method statement (RAMS), a construction quote, a daily activity report, a certificate of completion, a field service report and a post-construction cleaning checklist. DailyLogDesk Pro ($29 per month for a whole site team) keeps the records, and the service publishes an OpenAPI description and an MCP endpoint at dailylogdesk.com.'
+finops:
+- has_sources: true
+  method: derived
+  name: DailyLogDesk Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: dailylogdesk-com-finops
+  template: false
 image: https://dailylogdesk.com/og.png
 layout: provider
 mcp_servers:
 - description: ''
   name: DailyLogDesk MCP Server
   slug: mcp
-modified: '2026-11-05'
+modified: '2026-11-09'
 name: DailyLogDesk
 nav: Providers
 network: true
-overview: 'DailyLogDesk publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Dataset API and MCP API. Tagged areas include Company, Construction, Site Records, Incident Reporting, and Risk Assessment.
+overview: 'DailyLogDesk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Dataset API and MCP API. Tagged areas include Company, Construction, Site Records, Incident Reporting, and Risk Assessment.
 
 
   The DailyLogDesk catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DailyLogDesk''s developer surface includes authentication, pricing, support, and 28 more developer resources.'
+  DailyLogDesk''s developer surface includes authentication, pricing, support, and 31 more developer resources.'
 plans:
-- name: Dailylogdesk Com Plans Pricing
+- name: DailyLogDesk Plans Pricing
   plan_count: 3
   slug: dailylogdesk-com-plans-pricing
-random_paper: 8
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Dailylogdesk Com Rate Limits
+  name: DailyLogDesk Rate Limits
   slug: dailylogdesk-com-rate-limits
 rules:
 - authorship: generated
@@ -248,56 +244,17 @@ rules:
     info: 5
     warn: 1
   slug: dailylogdesk-com-rules
-score:
-  band: developing
-  composite: 43.8
-  coverage:
-    artifact_dirs: 22
-    catalog_earned: 54.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 60.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 76.3
-    contract_governance: 22.0
-    contract_quality: 47.4
-    developer_ergonomics: 18.5
-    discoverability: 71.7
-    operational_transparency: 10.5
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 2
-    mcp: first-party
-    skills: derived
-  regulatory:
-    applies: true
-    matched_via: tags
-    regime: Health
-    regime_id: health
-    score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Dailylogdesk Com Authentication
+  name: DailyLogDesk Authentication
   slug: dailylogdesk-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dailylogdesk Com Domain Security
+  name: DailyLogDesk Domain Security
   slug: dailylogdesk-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Dailylogdesk Com Vulnerability Disclosure
+  name: DailyLogDesk Vulnerability Disclosure
   slug: dailylogdesk-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

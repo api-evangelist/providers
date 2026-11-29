@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The store's Universal Commerce Protocol surface — a live MCP endpoint for agent-driven catalog search, cart, checkout, and fulfillment, gated by an agent profile URI and buyer payment approval, plus r
@@ -97,6 +101,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/shopshops-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/shopshops/terms/shopshops-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shopshops-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shopshops/privacy/shopshops-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shopshops-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shopshops/eligibility/shopshops-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shopshops-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/shopshops/data-license/shopshops-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shopshops-data-license.yml
 created: '2026-07-17'
 description: 'ShopShops is a livestream commerce marketplace for authenticated pre-owned luxury and designer goods — handbags, jewelry, watches, accessories, and shoes sold through live shopping events and an online store. Buyers shop curated secondhand inventory with authentication (via Entrupy), buy-now-pay-later (Afterpay / Shop Pay), and return assurance (Seel). The storefront runs on Shopify and publishes a live agent-commerce surface: a Universal Commerce Protocol (UCP) merchant profile, an MCP endpoint for agent-driven catalog search and buyer-approved checkout, an OIDC/OAuth2 Customer Account API, and an llms.txt describing how AI shopping agents may transact with the store.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/shopshops.png
@@ -112,18 +136,29 @@ network: true
 overview: 'ShopShops is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Commerce, E-Commerce, Marketplace, and Live Shopping.
 
 
-  ShopShops'' developer surface includes support, authentication, and 9 more developer resources.'
-random_paper: 15
+  ShopShops'' developer surface includes support, authentication, and 13 more developer resources.'
+random_paper: 11
 scopes:
-- name: Shopshops Scopes
+- name: ShopShops Scopes
   scope_count: 4
   slug: shopshops-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 17.2
+  composite: 18.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 16.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.06
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -131,13 +166,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 17.2
+  previous_composite: 18.1
   provenance:
     mcp: platform-generated
   regulatory:
@@ -145,9 +180,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -156,11 +191,11 @@ score:
 screenshot: https://apis.io/screenshots/shopshops/shopshops-2026-09-02T155307.png
 security:
 - kind: authentication
-  name: Shopshops Authentication
+  name: ShopShops Authentication
   slug: shopshops-authentication
   summary_line: oauth2/openIdConnect · 1 scheme
 - kind: domain-security
-  name: Shopshops Domain Security
+  name: ShopShops Domain Security
   slug: shopshops-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: shopshops

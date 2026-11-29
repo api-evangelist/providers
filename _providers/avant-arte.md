@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -83,6 +87,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/avant-arte-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/avant-arte/terms/avant-arte-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avant-arte-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avant-arte/privacy/avant-arte-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avant-arte-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avant-arte/eligibility/avant-arte-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avant-arte-eligibility.yml
 created: '2026-07-17'
 description: Avant Arte is a global online art marketplace for discovering and collecting limited edition prints, sculptures and digital works produced in close collaboration with leading contemporary artists. Founded in the Netherlands, the platform works directly with 250+ artists on exclusive editions and release "draws", offering authentication, custom framing, gift cards, and expert collector support. It surfaced in the API Evangelist network as a portfolio company of Bessemer Venture Partners and Prosus Ventures in the marketplaces sector. Avant Arte does not publish a public developer API; this profile has been enriched from its public web, security, and organizational surfaces.
 image: https://avantarte.com/api/og?overline=Avant%20Arte&title=Discover%20and%20buy%20works%20from%20the%20world%27s%20most%20exciting%20artists
@@ -94,13 +113,24 @@ network: true
 overview: 'Avant Arte is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketplace, Art, E-Commerce, and Collectibles.
 
 
-  Avant Arte''s developer surface includes support, signup flow, and 8 more developer resources.'
-random_paper: 3
+  Avant Arte''s developer surface includes support, signup flow, and 11 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 15.7
+  composite: 16.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 16.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.69
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,21 +138,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 15.7
+    operational_transparency: 14.3
+  previous_composite: 16.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

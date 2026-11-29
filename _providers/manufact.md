@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 18.3
-  scored_at: '2026-11-06'
+  score: 23.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Backend API for Manufact Cloud
@@ -156,6 +160,21 @@ common:
   title: ''
   type: Support
   url: https://manufact.com/support
+- group: commercial
+  href: https://artifacts.apis.io/manufact/terms/manufact-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/manufact-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/manufact/privacy/manufact-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/manufact-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/manufact/eligibility/manufact-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/manufact-eligibility.yml
 created: '2026-10-18'
 description: Manufact (formerly mcp-use) is a company that provides manufacturing data APIs, enabling developers to integrate real‑time production metrics, inventory levels, and supply‑chain insights into their applications. The platform offers endpoints for retrieving factory performance, equipment status, and operational analytics, supporting JSON and CSV formats. It aims to streamline manufacturing workflows, improve visibility across production lines, and facilitate data‑driven decision making for enterprises seeking to optimize their operations and reduce downtime.
 image: https://manufact.com/og-image.jpg
@@ -167,31 +186,42 @@ network: true
 overview: 'Manufact (formerly mcp-use) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Data, and Supply Chain.
 
 
-  Manufact (formerly mcp-use)''s developer surface includes CLI, authentication, signup flow, getting-started guide, changelog, API reference, documentation, and 17 more developer resources.'
+  Manufact (formerly mcp-use)''s developer surface includes CLI, authentication, signup flow, getting-started guide, changelog, API reference, documentation, and 20 more developer resources.'
 plans:
-- name: Manufact Plans Pricing
+- name: Manufact (formerly mcp-use) Plans Pricing
   plan_count: 5
   slug: manufact-plans-pricing
-random_paper: 7
+random_paper: 15
 score:
-  band: thin
-  composite: 31.8
+  band: developing
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 39.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.33
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 43.3
+    developer_ergonomics: 61.2
     discoverability: 64.3
-    operational_transparency: 15.8
-  previous_composite: 42.5
+    operational_transparency: 28.6
+  previous_composite: 41.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -207,10 +237,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -218,15 +248,15 @@ score:
 screenshot: https://apis.io/screenshots/manufact/manufact-2026-11-03T135351.png
 security:
 - kind: authentication
-  name: Manufact Authentication
+  name: Manufact (formerly mcp-use) Authentication
   slug: manufact-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Manufact Domain Security
+  name: Manufact (formerly mcp-use) Domain Security
   slug: manufact-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Manufact Vulnerability Disclosure
+  name: Manufact (formerly mcp-use) Vulnerability Disclosure
   slug: manufact-vulnerability-disclosure
   summary_line: no policy recorded
 slug: manufact

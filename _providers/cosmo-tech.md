@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 16
@@ -238,6 +242,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cosmo-tech-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/cosmo-tech/terms/cosmo-tech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cosmo-tech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cosmo-tech/privacy/cosmo-tech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cosmo-tech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cosmo-tech/compliance/cosmo-tech-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cosmo-tech-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/cosmo-tech/data-license/cosmo-tech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cosmo-tech-data-license.yml
 created: '2026-07-17'
 description: Cosmo Tech is a predictive and prescriptive AI-simulation (digital twin) platform for industry, based in Lyon, France and backed by Insight Partners. Its open-source Cosmo Tech Cloud Platform API (Kotlin, MIT) lets teams model organizations, workspaces, solutions, datasets, runners and runs, then configure and execute large-scale what-if simulations across supply chains, asset investment planning and enterprise operations. The API is modular across seven service specs (organization, workspace, solution, dataset, runner, run, meta), authenticates via OAuth2 / OpenID Connect (Keycloak), and ships auto-generated TypeScript and Python clients plus the Babylon CLI.
 image: https://avatars.githubusercontent.com/u/9283409?v=4
@@ -252,8 +276,8 @@ overview: 'Cosmo Tech publishes 7 API contracts indexed on the [APIs.io](https:/
   The Cosmo Tech catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cosmo Tech''s developer surface includes engineering blog, documentation, API reference, support, CLI, authentication, changelog, and 21 more developer resources.'
-random_paper: 2
+  Cosmo Tech''s developer surface includes engineering blog, documentation, API reference, support, CLI, authentication, changelog, and 25 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -274,9 +298,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.8
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 44.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.67
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -284,12 +325,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 44.1
+    contract_quality: 48.0
     developer_ergonomics: 57.7
     discoverability: 78.6
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -298,7 +339,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 44.8
+  previous_composite: 46.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -314,9 +355,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

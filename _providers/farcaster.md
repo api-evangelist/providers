@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.4
-  scored_at: '2026-11-06'
+  score: 18.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 2
   human_in_the_loop: 0
   name: Farcaster Agentic Access
   operation_count: 27
   slug: farcaster-agentic-access
-  summary_line: 27 operations · 3 acting
+  summary_line: 27 operations · 2 acting
 api_count: 1
 apis:
 - description: Query interface for Farcaster's Snapchain network - read casts, reactions, follows, user data, and verifications by FID; submit signed messages; and run a Snapchain node for full replication. Public r
@@ -69,46 +73,145 @@ apis:
   baseurl_source: declared
   description: The Casts API from Farcaster — 4 operation(s) for casts.
   name: Farcaster Casts API
+  phrasing_intents:
+  - id: getV1CastById
+    intent: Get a cast by hash
+    question: How do I fetch a single cast from a hash?
+  - id: getV1CastsByFid
+    intent: List a user's casts
+    question: What casts has a Farcaster user posted?
+  - id: getV1CastsByParent
+    intent: List casts replying to a parent
+    question: Which casts reply to a given parent cast?
+  - id: getV1CastsByMention
+    intent: List casts mentioning a user
+    question: Which casts mention a particular Farcaster user?
+  phrasing_ops: 4
   slug: farcaster-casts-api
 - baseURL: https://snapchain.farcaster.xyz
   baseurl_source: declared
   description: The Events API from Farcaster — 2 operation(s) for events.
   name: Farcaster Events API
+  phrasing_intents:
+  - id: getV1Events
+    intent: Stream Snapchain hub events
+    question: How do I stream Snapchain events from a shard?
+  - id: getV1EventById
+    intent: Get a hub event by id
+    question: How do I look up a single Snapchain event by its id?
+  phrasing_ops: 2
   slug: farcaster-events-api
 - baseURL: https://snapchain.farcaster.xyz
   baseurl_source: declared
   description: The Info API from Farcaster — 2 operation(s) for info.
   name: Farcaster Info API
+  phrasing_intents:
+  - id: getV1Info
+    intent: Get Snapchain hub info
+    question: What version and uptime does my Snapchain hub report?
+  - id: getV1Fids
+    intent: List FIDs known to the hub
+    question: Which user FIDs does my Snapchain hub know about?
+  phrasing_ops: 2
   slug: farcaster-info-api
 - baseURL: https://snapchain.farcaster.xyz
   baseurl_source: declared
   description: The Links API from Farcaster — 3 operation(s) for links.
   name: Farcaster Links API
+  phrasing_intents:
+  - id: getV1LinkById
+    intent: Get a follow between two users
+    question: How do I check whether FID 1000 follows FID 2000?
+  - id: getV1LinksByFid
+    intent: List a user's links
+    question: Which casts and reactions has a Farcaster user authored?
+  - id: getV1LinksByTargetFid
+    intent: List links targeting a user
+    question: Who follows a given Farcaster user?
+  phrasing_ops: 3
   slug: farcaster-links-api
 - baseURL: https://snapchain.farcaster.xyz
   baseurl_source: declared
   description: The Reactions API from Farcaster — 4 operation(s) for reactions.
   name: Farcaster Reactions API
+  phrasing_intents:
+  - id: getV1ReactionById
+    intent: Get one reaction by target
+    question: How do I look up a single reaction a user cast on a target?
+  - id: getV1ReactionsByFid
+    intent: List reactions a user authored
+    question: What reactions has a given Farcaster user posted?
+  - id: getV1ReactionsByCast
+    intent: List reactions on a cast
+    question: Which reactions has a cast received?
+  - id: getV1ReactionsByTarget
+    intent: List reactions on a URL
+    question: What reactions has a URL received across the network?
+  phrasing_ops: 4
   slug: farcaster-reactions-api
 - baseURL: https://snapchain.farcaster.xyz
   baseurl_source: declared
   description: The Submit API from Farcaster — 3 operation(s) for submit.
   name: Farcaster Submit API
+  phrasing_intents:
+  - id: postV1SubmitMessage
+    intent: Submit a signed message to the Snapchain hub
+    question: How do I push a signed cast or reaction onto the Snapchain?
+  - id: postV1SubmitBulkMessages
+    intent: Submit a batch of signed messages
+    question: Can I submit many signed messages in one request?
+  - id: postV1ValidateMessage
+    intent: Validate a signed message without writing
+    question: Can I check a signed message is valid before submitting it?
+  phrasing_ops: 3
   slug: farcaster-submit-api
 - baseURL: https://snapchain.farcaster.xyz
   baseurl_source: declared
   description: The Verifications API from Farcaster — 1 operation(s) for verifications.
   name: Farcaster Verifications API
+  phrasing_intents:
+  - id: getV1VerificationsByFid
+    intent: List a user's verifications
+    question: Which wallet addresses are verified for a Farcaster user?
+  phrasing_ops: 1
   slug: farcaster-verifications-api
 - baseURL: https://snapchain.farcaster.xyz
   baseurl_source: declared
   description: The On Chain API from Farcaster — 4 operation(s) for on chain.
   name: Farcaster On Chain API
+  phrasing_intents:
+  - id: getV1OnChainSignersByFid
+    intent: List a FID's on-chain signers
+    question: Which wallet addresses are signed to a Farcaster ID?
+  - id: getV1OnChainEventsByFid
+    intent: List a FID's on-chain events
+    question: What on-chain events has a FID been involved in?
+  - id: getV1OnChainIdRegistryEventByAddress
+    intent: Find the IdRegistry event for a wallet
+    question: When did a wallet first register on Farcaster?
+  - id: getV1FidAddressType
+    intent: Check an address type for a FID
+    question: Is a given address the primary or a secondary address for a FID?
+  phrasing_ops: 4
   slug: farcaster-on-chain-api
 - baseURL: https://snapchain.farcaster.xyz
   baseurl_source: declared
   description: The User Data API from Farcaster — 4 operation(s) for user data.
   name: Farcaster User Data API
+  phrasing_intents:
+  - id: getV1UserDataByFid
+    intent: List a user's data records
+    question: What user data records exist for a Farcaster ID?
+  - id: getV1StorageLimitsByFid
+    intent: Get a user's storage limits
+    question: How much storage does a Farcaster user have?
+  - id: getV1UserNameProofByName
+    intent: Resolve a username proof by name
+    question: How do I find the FID behind a username?
+  - id: getV1UserNameProofsByFid
+    intent: List a user's username proofs
+    question: Which usernames has a user claimed?
+  phrasing_ops: 4
   slug: farcaster-user-data-api
 artifact_total: 32
 collections:
@@ -143,6 +246,11 @@ collections:
   name: Farcaster Snapchain Hub HTTP API
   slug: open-farcaster
 common:
+- group: other
+  href: https://artifacts.apis.io/farcaster/capabilities/farcaster-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/farcaster-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/farcaster/plans/farcaster-plans-pricing.yml
   title: ''
@@ -216,13 +324,13 @@ modified: '2026-10-06'
 name: Farcaster
 nav: Providers
 network: true
-overview: 'Farcaster publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Casts API, Events API, Info API, and 12 more. Tagged areas include Farcaster, Social, Decentralized, Protocol, and Mini Apps.
+overview: 'Farcaster publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Casts API, Events API, Info API, and 12 more. Tagged areas include Farcaster, Social, Decentralized, Protocol, and Mini Apps.
 
 
   The Farcaster catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Farcaster''s developer surface includes engineering blog, documentation, GitHub presence, and 9 more developer resources.'
+  Farcaster''s developer surface includes engineering blog, documentation, GitHub presence, and 10 more developer resources.'
 plans:
 - name: Farcaster Plans Pricing
   plan_count: 1
@@ -247,9 +355,26 @@ rules:
   slug: farcaster-rules
 score:
   band: emerging
-  composite: 24.5
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.73
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -257,13 +382,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 50.7
+    contract_quality: 56.4
     developer_ergonomics: 19.0
     discoverability: 60.7
-    operational_transparency: 10.5
-  previous_composite: 24.5
+    operational_transparency: 9.5
+  previous_composite: 24.7
   provenance:
     agentic_access: derived
     contracts:
@@ -276,9 +401,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

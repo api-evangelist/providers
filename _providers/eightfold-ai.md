@@ -16,40 +16,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 117
-  human_in_the_loop: 10
-  name: Eightfold Ai Agentic Access
-  operation_count: 218
+  human_in_the_loop: 0
+  name: Eightfold AI Agentic Access
+  operation_count: 221
   slug: eightfold-ai-agentic-access
-  summary_line: 218 operations · 117 acting · 10 human-in-the-loop
+  summary_line: 221 operations · 117 acting
 api_count: 2
 apis:
 - description: Core AI platform that powers candidate matching, skills inference, career-path recommendations, and internal mobility decisions across the Eightfold suite. Customer-facing APIs are made available to e
@@ -309,7 +314,7 @@ apis:
   description: The Users API from Eightfold AI — 3 operation(s) for users.
   name: Eightfold AI Users API
   slug: eightfold-ai-users-api
-artifact_total: 75
+artifact_total: 135
 common:
 - group: other
   href: https://artifacts.apis.io/eightfold-ai/capabilities/eightfold-ai-capability-edges.yml
@@ -522,36 +527,241 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/eightfold-ai-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/eightfold-ai/terms/eightfold-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eightfold-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eightfold-ai/privacy/eightfold-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eightfold-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eightfold-ai/compliance/eightfold-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/eightfold-ai-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/eightfold-ai/ai-preferences/eightfold-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/eightfold-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/eightfold-ai/data-license/eightfold-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eightfold-ai-data-license.yml
 created: '2026-05-23'
 description: Eightfold AI is an agentic Talent Intelligence Platform that combines enterprise HR data with insights from more than a billion career profiles to power talent acquisition, talent management, workforce planning, internal mobility, resource management, and AI-driven interviewing. The platform is delivered as enterprise SaaS with sales-led onboarding; APIs and ATS/HRIS integrations are exposed to customers and certified partners (e.g. Oracle Fusion Cloud Recruiting) under contract rather than via a public, self-serve developer portal.
 finops:
 - has_sources: false
   method: generated
-  name: Eightfold Ai Finops
+  name: Eightfold AI Finops
   primary_unit: ''
   service_category: API
   slug: eightfold-ai-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/eightfold-ai.png
 json_schemas:
+- name: ApprovalWorkflowSchema
+  property_count: 9
+  slug: eightfold-ai-approval-workflow-schema
 - name: ATSPositionDataSchema
   property_count: 53
   slug: eightfold-ai-atsposition-data-schema
+- name: BatchFetchEntityRequestSchema
+  property_count: 1
+  slug: eightfold-ai-batch-fetch-entity-request-schema
+- name: BatchFetchMetaSchema
+  property_count: 1
+  slug: eightfold-ai-batch-fetch-meta-schema
+- name: BookingSchema
+  property_count: 18
+  slug: eightfold-ai-booking-schema
+- name: CareerNavigatorRecommendedCourseSchema
+  property_count: 11
+  slug: eightfold-ai-career-navigator-recommended-course-schema
+- name: CareerNavigatorSearchResponseSchema
+  property_count: 2
+  slug: eightfold-ai-career-navigator-search-response-schema
+- name: CareerPlannerRecommendedCourseSchema
+  property_count: 8
+  slug: eightfold-ai-career-planner-recommended-course-schema
+- name: CareerPlannerRoleSchema
+  property_count: 3
+  slug: eightfold-ai-career-planner-role-schema
+- name: CareerPlannerSkillGapSchema
+  property_count: 2
+  slug: eightfold-ai-career-planner-skill-gap-schema
+- name: CommentBatchFetchByEntityIdsRequestSchema
+  property_count: 2
+  slug: eightfold-ai-comment-batch-fetch-by-entity-ids-request-schema
+- name: CommentBatchFetchByExternalEntityIdsRequestSchema
+  property_count: 2
+  slug: eightfold-ai-comment-batch-fetch-by-external-entity-ids-request-schema
+- name: CommentSchema
+  property_count: 10
+  slug: eightfold-ai-comment-schema
+- name: CourseSchema
+  property_count: 20
+  slug: eightfold-ai-course-schema
 - name: CreateATSProfileSchema
   property_count: 44
   slug: eightfold-ai-create-atsprofile-schema
 - name: CreateOrUpdateOfferSchema
   property_count: 47
   slug: eightfold-ai-create-or-update-offer-schema
+- name: DataTransactionSchema
+  property_count: 1
+  slug: eightfold-ai-data-transaction-schema
+- name: DeleteCommentsByEntityIdResponseSchema
+  property_count: 4
+  slug: eightfold-ai-delete-comments-by-entity-id-response-schema
+- name: DemandSchema
+  property_count: 22
+  slug: eightfold-ai-demand-schema
+- name: EmailDeliveryFeedbackSchema
+  property_count: 5
+  slug: eightfold-ai-email-delivery-feedback-schema
+- name: EmployeeDiversityInsightsSchema
+  property_count: 2
+  slug: eightfold-ai-employee-diversity-insights-schema
+- name: EmployeeRoleSchema
+  property_count: 16
+  slug: eightfold-ai-employee-role-schema
 - name: EmployeeSchema
   property_count: 76
   slug: eightfold-ai-employee-schema
+- name: EntityProfileApplicationSchema
+  property_count: 16
+  slug: eightfold-ai-entity-profile-application-schema
+- name: EventCandidateActivitySchema
+  property_count: 13
+  slug: eightfold-ai-event-candidate-activity-schema
+- name: ExtBookingSchema
+  property_count: 15
+  slug: eightfold-ai-ext-booking-schema
+- name: ExtDemandDataSchema
+  property_count: 32
+  slug: eightfold-ai-ext-demand-data-schema
+- name: ExtDemandEmployeeCreateOrAdvanceApplicationStageSchema
+  property_count: 8
+  slug: eightfold-ai-ext-demand-employee-create-or-advance-application-stage-schema
+- name: ExtDemandOrgUnitSchema
+  property_count: 16
+  slug: eightfold-ai-ext-demand-org-unit-schema
+- name: ExternalJIERoleSchema
+  property_count: 16
+  slug: eightfold-ai-external-jierole-schema
 - name: ExternalProfileSchema
   property_count: 65
   slug: eightfold-ai-external-profile-schema
+- name: ExternalRoleSchema
+  property_count: 9
+  slug: eightfold-ai-external-role-schema
+- name: FetchCommentsByEntityIdsResponseSchema
+  property_count: 3
+  slug: eightfold-ai-fetch-comments-by-entity-ids-response-schema
+- name: FetchCommentsByExternalEntityIdsResponseSchema
+  property_count: 4
+  slug: eightfold-ai-fetch-comments-by-external-entity-ids-response-schema
+- name: FoundationalDataCreateRequestSchema
+  property_count: 8
+  slug: eightfold-ai-foundational-data-create-request-schema
+- name: FoundationalDataPatchRequestSchema
+  property_count: 6
+  slug: eightfold-ai-foundational-data-patch-request-schema
+- name: FoundationalDataResponseSchema
+  property_count: 10
+  slug: eightfold-ai-foundational-data-response-schema
+- name: HiringCompanySchema
+  property_count: 14
+  slug: eightfold-ai-hiring-company-schema
+- name: HolidaySchema
+  property_count: 11
+  slug: eightfold-ai-holiday-schema
 - name: HRISEmployeeSchema
   property_count: 63
   slug: eightfold-ai-hrisemployee-schema
+- name: InsightsSchema
+  property_count: 2
+  slug: eightfold-ai-insights-schema
+- name: JIEInsightsSchema
+  property_count: 1
+  slug: eightfold-ai-jieinsights-schema
+- name: LocationOptionSchema
+  property_count: 2
+  slug: eightfold-ai-location-option-schema
+- name: MatchingDemandsSchema
+  property_count: 6
+  slug: eightfold-ai-matching-demands-schema
+- name: MetaSchema
+  property_count: 3
+  slug: eightfold-ai-meta-schema
+- name: ModifiedEntityIdSchema
+  property_count: 1
+  slug: eightfold-ai-modified-entity-id-schema
+- name: NoteCreateRequestSchema
+  property_count: 4
+  slug: eightfold-ai-note-create-request-schema
+- name: Note
+  property_count: 7
+  slug: eightfold-ai-note
+- name: OrgUnitSchema
+  property_count: 16
+  slug: eightfold-ai-org-unit-schema
+- name: PerformanceFeedbackProvideSchema
+  property_count: 4
+  slug: eightfold-ai-performance-feedback-provide-schema
+- name: PerformanceFeedbackRequestSchema
+  property_count: 6
+  slug: eightfold-ai-performance-feedback-request-schema
+- name: PerformanceFeedbackSchema
+  property_count: 29
+  slug: eightfold-ai-performance-feedback-schema
+- name: PlannedEventSchema
+  property_count: 28
+  slug: eightfold-ai-planned-event-schema
+- name: PlannedEventsSchema
+  property_count: 2
+  slug: eightfold-ai-planned-events-schema
+- name: ProfileApplicationSchema
+  property_count: 30
+  slug: eightfold-ai-profile-application-schema
+- name: ProfileFeedbackSchema
+  property_count: 29
+  slug: eightfold-ai-profile-feedback-schema
+- name: ProfileSuggestSkillSchema
+  property_count: 1
+  slug: eightfold-ai-profile-suggest-skill-schema
+- name: QuestionTemplateSchema
+  property_count: 5
+  slug: eightfold-ai-question-template-schema
+- name: SuccessMessageSchema
+  property_count: 1
+  slug: eightfold-ai-success-message-schema
+- name: SuccessionPlanSchema
+  property_count: 15
+  slug: eightfold-ai-succession-plan-schema
+- name: SuccessionPlanSuccessorSchema
+  property_count: 7
+  slug: eightfold-ai-succession-plan-successor-schema
+- name: TagCreateRequestSchema
+  property_count: 3
+  slug: eightfold-ai-tag-create-request-schema
+- name: Tag
+  property_count: 10
+  slug: eightfold-ai-tag
+- name: TalentPoolSchema
+  property_count: 4
+  slug: eightfold-ai-talent-pool-schema
+- name: TalentTraitSchema
+  property_count: 8
+  slug: eightfold-ai-talent-trait-schema
+- name: TalentTraitsRequestSchema
+  property_count: 6
+  slug: eightfold-ai-talent-traits-request-schema
 jsonld:
 - class_count: 120
   name: Eightfold Ai Context
@@ -562,21 +772,21 @@ modified: '2026-08-08'
 name: Eightfold AI
 nav: Providers
 network: true
-overview: 'Eightfold AI publishes 55 API contracts indexed on the [APIs.io](https://apis.io/) network, including Approval Workflow API, Async API Status API, ATS Candidate API, and 52 more. Tagged areas include Talent Intelligence, Talent Acquisition, Talent Management, AI Interviewing, and Human Resources.
+overview: 'Eightfold AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 55 APIs, including Approval Workflow API, Async API Status API, ATS Candidate API, and 52 more. Tagged areas include Talent Intelligence, Talent Acquisition, Talent Management, AI Interviewing, and Human Resources.
 
 
   The Eightfold AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Eightfold AI''s developer surface includes changelog, engineering blog, documentation, API reference, getting-started guide, authentication, and 40 more developer resources.'
+  Eightfold AI''s developer surface includes changelog, engineering blog, documentation, API reference, getting-started guide, authentication, and 45 more developer resources.'
 plans:
-- name: Eightfold Ai Plans Pricing
+- name: Eightfold AI Plans Pricing
   plan_count: 1
   slug: eightfold-ai-plans-pricing
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 2
-  name: Eightfold Ai Rate Limits
+  name: Eightfold AI Rate Limits
   slug: eightfold-ai-rate-limits
 rules:
 - authorship: generated
@@ -592,29 +802,46 @@ rules:
     warn: 4
   slug: eightfold-ai-rules
 scopes:
-- name: Eightfold Ai Scopes
+- name: Eightfold AI Scopes
   scope_count: 0
   slug: eightfold-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 61.7
+  band: exemplar
+  composite: 67.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.95
+      facet: regulatory
+      mean: 18.8
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 58.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.41
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 66.8
     catalog_earned_first_party: 0.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.6
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 60.3
-    developer_ergonomics: 63.7
-    discoverability: 74.1
-    operational_transparency: 34.2
-  previous_composite: 58.1
+    contract_quality: 65.6
+    developer_ergonomics: 66.1
+    discoverability: 75.0
+    operational_transparency: 33.3
+  previous_composite: 67.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -630,9 +857,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -640,19 +867,19 @@ score:
 screenshot: https://apis.io/screenshots/eightfold-ai/eightfold-ai-2026-07-25T213004.png
 security:
 - kind: authentication
-  name: Eightfold Ai Authentication
+  name: Eightfold AI Authentication
   slug: eightfold-ai-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Eightfold Ai Domain Security
+  name: Eightfold AI Domain Security
   slug: eightfold-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Eightfold Ai Vulnerability Disclosure
+  name: Eightfold AI Vulnerability Disclosure
   slug: eightfold-ai-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Eightfold Ai Trust Center
+  name: Eightfold AI Trust Center
   slug: eightfold-ai-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017
 skill_count: 3

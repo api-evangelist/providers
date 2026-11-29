@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/sukino-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/sukino/terms/sukino-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sukino-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sukino/privacy/sukino-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sukino-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sukino/eligibility/sukino-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sukino-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sukino/ai-preferences/sukino-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sukino-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sukino/data-license/sukino-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sukino-data-license.yml
 created: '2026-07-17'
 description: Sukino Healthcare is a Bangalore, India-based continuum-of-care provider specializing in post-hospitalization recovery, rehabilitation, and transitional care for seniors and patients with chronic and neurological conditions. Founded by Rajinish Menon, it operates in-patient continuum care centers alongside home healthcare services, covering neuro, stroke, and knee-replacement rehabilitation, transitional care, and palliative care. Surfaced as a portfolio company of Bessemer Venture Partners and added to the API Evangelist network, Sukino is a healthcare services operator and publishes no public API, developer portal, or machine-readable specification at this time; this profile captures its identity and web presence for network discovery.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sukino.png
@@ -76,13 +105,24 @@ network: true
 overview: 'Sukino is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Rehabilitation, Continuum Care, and Home Care.
 
 
-  Sukino''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 17
+  Sukino''s developer surface includes engineering blog, support, and 9 more developer resources.'
+random_paper: 15
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 12.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 13.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.47
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,11 +130,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -103,15 +143,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 10.3
+  previous_composite: 12.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

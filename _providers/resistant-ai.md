@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
+  score: 46.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Resistant Ai Agentic Access
+  name: Resistant AI Agentic Access
   operation_count: 19
   slug: resistant-ai-agentic-access
   summary_line: 19 operations · 8 acting
@@ -220,6 +224,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/resistant-ai-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/resistant-ai/privacy/resistant-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/resistant-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/resistant-ai/compliance/resistant-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/resistant-ai-compliance.yml
 created: '2026-07-17'
 description: Resistant AI protects financial-services organizations from fraud and financial crime with AI. Its Documents product detects fake, tampered, forged, and AI-generated documents (PDFs and images) in seconds, and its Transactions product layers 80+ AI models over existing transaction-monitoring systems for AML and fraud detection. The Resistant Documents API provides programmatic document forensics — fraud, quality, classification, content extraction, and Adaptive Decision — through an OAuth2 create/upload/poll workflow across regional cells, with polling, Amazon SQS, and Svix webhook result delivery, plus a Tenant Management API for provisioning tenants and applications.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/resistant-ai.png
@@ -234,11 +248,11 @@ overview: 'Resistant AI publishes 2 API contracts indexed on the [APIs.io](https
   The Resistant AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Resistant AI''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, engineering blog, authentication, and 24 more developer resources.'
-random_paper: 12
+  Resistant AI''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, engineering blog, authentication, and 26 more developer resources.'
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Resistant Ai Rate Limits
+  name: Resistant AI Rate Limits
   slug: resistant-ai-rate-limits
 rules:
 - authorship: generated
@@ -254,29 +268,46 @@ rules:
     warn: 3
   slug: resistant-ai-rules
 scopes:
-- name: Resistant Ai Scopes
+- name: Resistant AI Scopes
   scope_count: 2
   slug: resistant-ai-scopes
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 44.1
+  composite: 44.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.34
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 59.8
+    contract_quality: 60.0
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 43.4
+    operational_transparency: 21.4
+  previous_composite: 44.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,9 +323,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -302,15 +333,15 @@ score:
 screenshot: https://apis.io/screenshots/resistant-ai/resistant-ai-2026-08-17T081532.png
 security:
 - kind: authentication
-  name: Resistant Ai Authentication
+  name: Resistant AI Authentication
   slug: resistant-ai-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Resistant Ai Domain Security
+  name: Resistant AI Domain Security
   slug: resistant-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Resistant Ai Trust Center
+  name: Resistant AI Trust Center
   slug: resistant-ai-trust-center
   summary_line: trust center published
 skill_count: 3

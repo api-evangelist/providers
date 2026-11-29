@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -37,14 +40,16 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - baseURL: https://sandkiste.ehrbase.org/ehrbase
   baseurl_source: declared
+  conformant_ops: 1
   description: The ADL 1.4 TEMPLATE API from vitagroup — 3 operation(s) for adl 1.4 template.
   name: vitagroup ADL 1.4 TEMPLATE API
   slug: vitagroup-adl-1-4-template-api
@@ -80,6 +85,7 @@ apis:
   slug: vitagroup-admin-ehr-merge-api
 - baseURL: https://sandkiste.ehrbase.org/ehrbase
   baseurl_source: declared
+  conformant_ops: 1
   description: The Admin - Heartbeat API from vitagroup — 1 operation(s) for admin - heartbeat.
   name: vitagroup Admin - Heartbeat API
   slug: vitagroup-admin-heartbeat-api
@@ -150,16 +156,19 @@ apis:
   slug: vitagroup-query-api
 - baseURL: https://sandkiste.ehrbase.org/ehrbase
   baseurl_source: declared
+  conformant_ops: 1
   description: Heartbeat, Version info, Status
   name: vitagroup Status API
   slug: vitagroup-status-api
 - baseURL: https://sandkiste.ehrbase.org/ehrbase
   baseurl_source: declared
+  conformant_ops: 1
   description: The STORED_QUERY API from vitagroup — 3 operation(s) for stored_query.
   name: vitagroup STORED QUERY API
   slug: vitagroup-stored-query-api
 - baseURL: https://sandkiste.ehrbase.org/ehrbase
   baseurl_source: declared
+  conformant_ops: 1
   description: The TEMPLATE API from vitagroup — 3 operation(s) for template.
   name: vitagroup TEMPLATE API
   slug: vitagroup-template-api
@@ -364,12 +373,17 @@ common:
   title: ''
   type: Overlay
   url: overlays/vitagroup-hip-ehrbase-openehr-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/vitagroup/privacy/vitagroup-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vitagroup-privacy-policy.yml
 created: '2026-09-02'
 description: vitagroup AG is a German health-technology company (Mannheim, HRB 727147) that builds the Health Intelligence Platform (HIP) — an open, vendor-neutral clinical data platform for hospitals, health regions and research institutions. HIP is built on the openEHR standard and its Clinical Data Repository is HIP EHRbase, the commercially supported distribution of EHRbase, the leading open-source openEHR server. vitagroup operates the EHRbase project (ehrbase.org names vitagroup AG as the responsible entity), publishes the openEHR REST, Admin, Item Tag and HIP Enterprise OpenAPI definitions at docs.ehrbase.org, and runs a public unauthenticated sandbox instance at sandkiste.ehrbase.org. FHIR and HL7v2 interoperability is provided through the CDR Bridge / FHIR Bridge and the openFHIR and FHIRconnect projects.
 finops:
 - has_sources: true
   method: derived
-  name: Vitagroup Finops
+  name: vitagroup Finops
   primary_unit: ''
   service_category: ''
   slug: vitagroup-finops
@@ -380,21 +394,21 @@ modified: '2026-09-02'
 name: vitagroup
 nav: Providers
 network: true
-overview: 'vitagroup publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including ADL 1.4 TEMPLATE API, ADL 2 TEMPLATE API, Admin - Composition API, and 23 more. Tagged areas include Company, Healthcare, Health IT, Electronic Health Records, and openEHR.
+overview: 'vitagroup publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including ADL 1.4 TEMPLATE API, ADL 2 TEMPLATE API, Admin - Composition API, and 23 more. Tagged areas include Company, Healthcare, Health IT, Electronic Health Records, and openEHR.
 
 
   The vitagroup catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  vitagroup''s developer surface includes documentation, API reference, getting-started guide, sandbox, support, engineering blog, signup flow, and 33 more developer resources.'
+  vitagroup''s developer surface includes documentation, API reference, getting-started guide, sandbox, support, engineering blog, signup flow, and 34 more developer resources.'
 plans:
-- name: Vitagroup Plans Pricing
+- name: vitagroup Plans Pricing
   plan_count: 0
   slug: vitagroup-plans-pricing
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Vitagroup Rate Limits
+  name: vitagroup Rate Limits
   slug: vitagroup-rate-limits
 rules:
 - authorship: generated
@@ -410,15 +424,32 @@ rules:
     warn: 9
   slug: vitagroup-rules
 scopes:
-- name: Vitagroup Scopes
+- name: vitagroup Scopes
   scope_count: 0
   slug: vitagroup-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 51.1
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.34
+      facet: regulatory
+      mean: 12.1
+      score: 34.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 46.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.56
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -426,12 +457,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 52.6
+    contract_quality: 52.7
     developer_ergonomics: 66.1
-    discoverability: 71.4
-    operational_transparency: 44.7
+    discoverability: 78.6
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -440,7 +471,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 51.1
+  previous_composite: 51.6
   provenance:
     conformance: derived
     contracts:
@@ -456,8 +487,8 @@ score:
     regime: Health
     regime_id: health
     score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -465,15 +496,15 @@ score:
 screenshot: https://apis.io/screenshots/vitagroup/vitagroup-2026-10-11T133052.png
 security:
 - kind: authentication
-  name: Vitagroup Authentication
+  name: vitagroup Authentication
   slug: vitagroup-authentication
   summary_line: none/http/oauth2 · 0 schemes
 - kind: domain-security
-  name: Vitagroup Domain Security
+  name: vitagroup Domain Security
   slug: vitagroup-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Vitagroup Vulnerability Disclosure
+  name: vitagroup Vulnerability Disclosure
   slug: vitagroup-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 3

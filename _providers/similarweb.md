@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.1
-  scored_at: '2026-11-06'
+  score: 55.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 7
   human_in_the_loop: 0
-  name: Similarweb Agentic Access
+  name: SimilarWeb Agentic Access
   operation_count: 27
   slug: similarweb-agentic-access
-  summary_line: 27 operations · 8 acting
+  summary_line: 27 operations · 7 acting
 api_count: 2
 apis:
 - description: The SimilarWeb Batch API is optimized for large-scale bulk data extraction, supporting jobs of up to one million domains per request. It delivers data asynchronously to cloud storage destinations incl
@@ -473,22 +477,57 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.similarweb.com/corp/legal/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/similarweb/terms/similarweb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/similarweb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/similarweb/privacy/similarweb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/similarweb-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/similarweb/deprecation/similarweb-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/similarweb-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/similarweb/compliance/similarweb-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/similarweb-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/similarweb/eligibility/similarweb-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/similarweb-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/similarweb/ai-preferences/similarweb-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/similarweb-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/similarweb/data-license/similarweb-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/similarweb-data-license.yml
 created: '2026-06-13'
 description: SimilarWeb is a digital intelligence platform offering a REST API for accessing website traffic estimates, audience demographics, keyword analytics, competitive benchmarking, app intelligence data, and lead generation insights. The API provides real-time and historical data covering traffic sources, search behavior, technographics, e-commerce shopper intelligence, and firmographic company data, enabling developers to integrate market intelligence into applications, dashboards, and data pipelines. The current generation is API V5, launched March 2026, which unified the REST and Batch API keys, added multi-metric requests, and shipped a first-party hosted MCP server at mcp.similarweb.com for AI agents; legacy v1-v4 REST endpoints carry a published sunset date of 2026-10-06.
 examples:
 - key_count: 2
-  name: Similarweb Batch Request Example
+  name: SimilarWeb Batch Request Example
   slug: similarweb-batch-request-example
 - key_count: 2
-  name: Similarweb Geography Example
+  name: SimilarWeb Geography Example
   slug: similarweb-geography-example
 - key_count: 2
-  name: Similarweb Visits Desktop Example
+  name: SimilarWeb Visits Desktop Example
   slug: similarweb-visits-desktop-example
 finops:
 - has_sources: true
   method: derived
-  name: Similarweb Finops
+  name: SimilarWeb Finops
   primary_unit: ''
   service_category: ''
   slug: similarweb-finops
@@ -515,21 +554,21 @@ modified: '2026-08-13'
 name: SimilarWeb
 nav: Providers
 network: true
-overview: 'SimilarWeb publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, App Intelligence API, Credits API, and 11 more. Tagged areas include Digital Intelligence, Web Analytics, Traffic Analytics, Competitive Intelligence, and Keyword Analytics.
+overview: 'SimilarWeb publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Account API, App Intelligence API, Credits API, and 11 more. Tagged areas include Digital Intelligence, Web Analytics, Traffic Analytics, Competitive Intelligence, and Keyword Analytics.
 
 
   The SimilarWeb catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  SimilarWeb''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 37 more developer resources.'
+  SimilarWeb''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 44 more developer resources.'
 plans:
-- name: Similarweb Plans Pricing
+- name: SimilarWeb Plans Pricing
   plan_count: 1
   slug: similarweb-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 3
-  name: Similarweb Rate Limits
+  name: SimilarWeb Rate Limits
   slug: similarweb-rate-limits
 rules:
 - authorship: generated
@@ -544,15 +583,32 @@ rules:
     warn: 5
   slug: similarweb-jsonschema-spectral-rules
 scopes:
-- name: Similarweb Scopes
+- name: SimilarWeb Scopes
   scope_count: 1
   slug: similarweb-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 65.1
+  composite: 64.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.69
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 46
     catalog_earned: 71.3
     catalog_earned_first_party: 20.0
     catalog_gap: 43.8
@@ -560,18 +616,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 74.5
     contract_governance: 28.0
-    contract_quality: 64.1
+    contract_quality: 65.8
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 65.8
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.1
+  previous_composite: 64.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -587,9 +643,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -597,15 +653,15 @@ score:
 screenshot: https://apis.io/screenshots/similarweb/similarweb-2026-06-20T193927.png
 security:
 - kind: authentication
-  name: Similarweb Authentication
+  name: SimilarWeb Authentication
   slug: similarweb-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Similarweb Domain Security
+  name: SimilarWeb Domain Security
   slug: similarweb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Similarweb Trust Center
+  name: SimilarWeb Trust Center
   slug: similarweb-trust-center
   summary_line: SOC 2 Type II, ISO 27001
 skill_count: 4

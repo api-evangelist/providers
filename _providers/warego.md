@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: WareGo agent-native content surface. A live, well-formed llms.txt provides a curated sitemap of product, feature, industry and guide pages for LLM discovery, and is currently the only machine-readable
@@ -103,6 +107,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://warego.co/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/warego/terms/warego-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/warego-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/warego/privacy/warego-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/warego-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/warego/eligibility/warego-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/warego-eligibility.yml
 coverage:
   checked: '2026-09-02'
   detail: WareGo's own integration guide says it "provides Open APIs" and tells integrators to access API documentation and set up API keys, but links to no reference and makes step 3 "Engage with Our Product Team" — the docs, endpoints and credentials are handed out through sales onboarding, and no developer portal, API reference or spec exists anywhere on the public web.
@@ -132,21 +151,32 @@ network: true
 overview: 'WareGo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Warehouse Management, WMS, Inventory, Order Management, and Fulfillment.
 
 
-  WareGo''s developer surface includes pricing, signup flow, support, engineering blog, and 9 more developer resources.'
+  WareGo''s developer surface includes pricing, signup flow, support, engineering blog, and 12 more developer resources.'
 plans:
-- name: Warego Plans Pricing
+- name: WareGo Plans Pricing
   plan_count: 0
   slug: warego-plans-pricing
 random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Warego Rate Limits
+  name: WareGo Rate Limits
   slug: warego-rate-limits
 score:
   band: emerging
-  composite: 23.7
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 22.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.97
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -154,13 +184,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 23.7
+  previous_composite: 23.0
   provenance:
     conformance: first-party
   regulatory:
@@ -172,9 +202,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -183,7 +213,7 @@ score:
 screenshot: https://apis.io/screenshots/warego/warego-2026-10-11T193342.png
 security:
 - kind: domain-security
-  name: Warego Domain Security
+  name: WareGo Domain Security
   slug: warego-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: warego

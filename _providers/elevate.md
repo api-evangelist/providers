@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -87,6 +91,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/elevate-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/elevate/terms/elevate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elevate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elevate/privacy/elevate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elevate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elevate/eligibility/elevate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elevate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elevate/ai-preferences/elevate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elevate-ai-preferences.yml
 created: '2026-07-17'
 description: Elevate is an AI-powered, cloud-native consumer-directed benefits administration platform for health savings accounts (HSAs), flexible spending accounts (FSAs), health reimbursement arrangements (HRAs), and commuter, lifestyle, and family-forming accounts. Built API-first and white-label, the platform lets benefits administrators, third-party administrators (TPAs), PEOs, brokers, financial institutions, and health plans embed real-time account management, instant claims processing, and reimbursement into their own front ends. Members view, plan, and manage every pre-tax benefit from a single web and mobile dashboard with one card across all accounts. Founded in 2020, Elevate is backed by Anthemis, Fin Capital, Norwest Venture Partners, Greycroft, Bowery Capital, Firebolt Ventures, and SaaS Ventures. Its complete API set is partner-gated (access via demo/contract); the platform is HIPAA and AICPA SOC compliant.
 image: https://cdn.prod.website-files.com/6537d1496ae55969d9298a91/65b7a3bce315fecbf36ef612_Elevate%20Open%20Graph%20Image.png
@@ -98,13 +122,24 @@ network: true
 overview: 'Elevate is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Benefits Administration, Health Savings, Flexible Spending Accounts, and HRA.
 
 
-  Elevate''s developer surface includes engineering blog, support, signup flow, and 8 more developer resources.'
-random_paper: 22
+  Elevate''s developer surface includes engineering blog, support, signup flow, and 12 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 18.2
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 16.6
+      score: 15.8
+      weight: 0.15
+    base: 18.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.38
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -112,13 +147,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 18.2
+  previous_composite: 18.4
   provenance:
     conformance: first-party
   regulatory:
@@ -130,9 +165,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

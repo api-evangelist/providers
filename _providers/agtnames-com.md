@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
   score: 17.3
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'AGT Names API as documented publicly: 28 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
@@ -142,6 +146,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agtnames.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/agtnames-com/terms/agtnames-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agtnames-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agtnames-com/privacy/agtnames-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agtnames-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agtnames-com/eligibility/agtnames-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agtnames-com-eligibility.yml
 created: '2026-11-01'
 description: AGT Names provides on‑chain identity for AI agents via the .agt namespace on Polygon. It lets developers register a human‑readable name that resolves to a manifest containing endpoints, keys and capabilities, enabling MCP, A2A and standard HTTP interactions without centralized accounts. The platform offers migration tools, SDKs and documentation for building AI agents that can be discovered and invoked across the decentralized web.
 image: https://agtnames.com/opengraph-image?0a5c07b60da9d41b
@@ -180,8 +199,8 @@ overview: 'AGT Names is listed with 1 API on the [APIs.io](https://apis.io/) net
   The AGT Names catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AGT Names'' developer surface includes CLI, signup flow, documentation, API reference, getting-started guide, and 16 more developer resources.'
-random_paper: 12
+  AGT Names'' developer surface includes CLI, signup flow, documentation, API reference, getting-started guide, and 19 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -196,24 +215,41 @@ rules:
     warn: 2
   slug: agtnames-com-rules
 score:
-  band: emerging
-  composite: 22.9
+  band: thin
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 31.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.12
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 22.7
-    developer_ergonomics: 28.6
-    discoverability: 57.1
+    contract_quality: 25.2
+    developer_ergonomics: 42.9
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 29.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.1
   provenance:
     conformance: derived
     contracts:
@@ -227,17 +263,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Agtnames Com Domain Security
+  name: AGT Names Domain Security
   slug: agtnames-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: agtnames-com

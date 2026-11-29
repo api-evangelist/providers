@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Cri O Agentic Access
+  name: CRI-O Agentic Access
   operation_count: 7
   slug: cri-o-agentic-access
   summary_line: 7 operations · 2 acting
@@ -180,12 +184,22 @@ common:
   title: ''
   type: CNCF
   url: https://www.cncf.io/projects/cri-o/
+- group: commercial
+  href: https://artifacts.apis.io/cri-o/terms/cri-o-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cri-o-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/cri-o/data-license/cri-o-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cri-o-data-license.yml
 created: '2025-01-01'
 description: CRI-O is a CNCF graduated, lightweight container runtime built specifically for Kubernetes. It implements the Kubernetes Container Runtime Interface (CRI) gRPC API and uses any Open Container Initiative (OCI) compatible runtime, including runc and crun, as the underlying container executor. CRI-O integrates with the containers/image and containers/storage libraries, the conmon container monitor, and CNI plugins to deliver a minimal kubelet-facing runtime surface, while also exposing an HTTP status API and Prometheus metrics endpoint for operations and observability.
 finops:
 - has_sources: true
   method: generated
-  name: Cri O Finops
+  name: CRI-O Finops
   primary_unit: ''
   service_category: Open Source Container Runtime
   slug: cri-o-finops
@@ -196,21 +210,21 @@ modified: '2026-05-19'
 name: CRI-O
 nav: Providers
 network: true
-overview: 'CRI-O publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Containers API, Debug API, Information API, and 3 more. Tagged areas include Apache 2.0, CNCF, Cloud-Native, conmon, and Container Runtime.
+overview: 'CRI-O publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Containers API, Debug API, Information API, and 3 more. Tagged areas include Apache 2.0, CNCF, Cloud-Native, conmon, and Container Runtime.
 
 
   The CRI-O catalog on APIs.io includes 2 Spectral governance rulesets.
 
 
-  CRI-O''s developer surface includes documentation, getting-started guide, engineering blog, changelog, and 15 more developer resources.'
+  CRI-O''s developer surface includes documentation, getting-started guide, engineering blog, changelog, and 17 more developer resources.'
 plans:
-- name: Cri O Plans Pricing
+- name: CRI-O Plans Pricing
   plan_count: 1
   slug: cri-o-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 4
-  name: Cri O Rate Limits
+  name: CRI-O Rate Limits
   slug: cri-o-rate-limits
 rules:
 - authorship: unmarked
@@ -239,9 +253,31 @@ rules:
   slug: cri-o-status-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: base
+      contribution: 6.9
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.85
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
@@ -249,16 +285,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 11.4
-    contract_quality: 41.3
-    developer_ergonomics: 25.0
+    contract_quality: 46.9
+    developer_ergonomics: 27.4
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 33.3
+  previous_composite: 35.9
   provenance:
     agentic_access: derived
     contracts:
@@ -272,8 +314,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -281,7 +323,7 @@ score:
 screenshot: https://apis.io/screenshots/cri-o/cri-o-2026-06-20T175228.png
 security:
 - kind: domain-security
-  name: Cri O Domain Security
+  name: CRI-O Domain Security
   slug: cri-o-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: cri-o

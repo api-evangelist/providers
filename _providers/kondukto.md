@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -36,83 +39,269 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 21
+- acting_count: 28
   human_in_the_loop: 0
   name: Kondukto Agentic Access
-  operation_count: 51
+  operation_count: 58
   slug: kondukto-agentic-access
-  summary_line: 51 operations · 21 acting
+  summary_line: 58 operations · 28 acting
 api_count: 2
 apis:
 - baseURL: https://api.kondukto.io/api/v2
   baseurl_source: declared
   description: The Authorization Managers API from Kondukto — 1 operation(s) for authorization managers.
   name: Kondukto Authorization Managers API
+  phrasing_intents:
+  - id: get-active-auth-managers
+    intent: List active authorization managers
+    question: Which authorization managers are currently active?
+  phrasing_ops: 1
   slug: kondukto-authorization-managers-api
 - baseURL: https://api.kondukto.io/api/v2
   baseurl_source: declared
   description: The Events API from Kondukto — 1 operation(s) for events.
   name: Kondukto Events API
+  phrasing_intents:
+  - id: get-event-status
+    intent: Check the status of an event
+    question: Has my event finished processing?
+  phrasing_ops: 1
   slug: kondukto-events-api
 - baseURL: https://api.kondukto.io/api/v2
   baseurl_source: declared
   description: The Health API from Kondukto — 1 operation(s) for health.
   name: Kondukto Health API
+  phrasing_intents:
+  - id: health-check
+    intent: Check the API health
+    question: Is the Kondukto API up and responding?
+  phrasing_ops: 1
   slug: kondukto-health-api
 - baseURL: https://api.kondukto.io/api/v2
   baseurl_source: declared
   description: The Labels API from Kondukto — 3 operation(s) for labels.
   name: Kondukto Labels API
+  phrasing_intents:
+  - id: get-business-unit-tags
+    intent: List business unit tags
+    question: Which business unit tags are defined in Invicti?
+  - id: get-labels
+    intent: List labels
+    question: What labels are available for tagging findings?
+  - id: create-label
+    intent: Create a label
+    question: How do I create a new label for findings?
+  - id: delete-label
+    intent: Delete a label
+    question: How do I remove a label I no longer use?
+  phrasing_ops: 4
   slug: kondukto-labels-api
 - baseURL: https://api.kondukto.io/api/v2
   baseurl_source: declared
   description: The Products API from Kondukto — 2 operation(s) for products.
   name: Kondukto Products API
+  phrasing_intents:
+  - id: create-a-product
+    intent: Create a product
+    question: How do I add a new product to a business unit?
+  - id: get-products
+    intent: List products
+    question: Which products exist in my Kondukto account?
+  - id: update-a-product
+    intent: Update a product's projects
+    question: How do I change which projects a product covers?
+  - id: get-a-product-details
+    intent: Get a product's details
+    question: What projects and teams belong to a product?
+  phrasing_ops: 4
   slug: kondukto-products-api
 - baseURL: https://api.kondukto.io/api/v2
   baseurl_source: declared
   description: The Projects API from Kondukto — 7 operation(s) for projects.
   name: Kondukto Projects API
+  phrasing_intents:
+  - id: create-a-project
+    intent: Create a project
+    question: How do I create a new project from my CI/CD pipeline?
+  - id: get-project-list
+    intent: List projects
+    question: Which projects exist in my Kondukto account?
+  - id: check-alm-if-it-exists
+    intent: Check if an ALM project exists
+    question: Has the project from my GitHub or GitLab repository already been created in Kondukto?
+  - id: update-a-project
+    intent: Update a project
+    question: How do I rename an existing project?
+  - id: get-project-detail
+    intent: Get a project's details
+    question: What are the details of a specific project?
+  - id: project-security-criteria-status
+    intent: Check a project's security criteria
+    question: Has my project passed its security criteria?
+  - id: create-project-scan-configuration
+    intent: Add a scan configuration to a project
+    question: How do I add a new scan configuration to a project?
+  - id: get-project-scan-configuration
+    intent: Get a project's scan configuration
+    question: What scans are configured for a project?
+  phrasing_ops: 10
   slug: kondukto-projects-api
 - baseURL: https://api.kondukto.io/api/v2
   baseurl_source: declared
   description: The Scanners API from Kondukto — 1 operation(s) for scanners.
   name: Kondukto Scanners API
+  phrasing_intents:
+  - id: get-active-scanners
+    intent: List active scanners
+    question: Which scanners are currently active in my Kondukto account?
+  phrasing_ops: 1
   slug: kondukto-scanners-api
 - baseURL: https://api.kondukto.io/api/v2
   baseurl_source: declared
   description: The Scans API from Kondukto — 10 operation(s) for scans.
   name: Kondukto Scans API
+  phrasing_intents:
+  - id: get-scans-that-completed
+    intent: List scans that finished
+    question: Which scans finished in my Kondukto project?
+  - id: create-new-scan
+    intent: Start a new scan on a branch
+    question: How do I start a new scan on a Git branch?
+  - id: get-scans-that-failed
+    intent: List scans that failed
+    question: Which scans failed in my Kondukto project?
+  - id: image-scan
+    intent: Scan a container image
+    question: How do I scan a container image for vulnerabilities?
+  - id: import-scan-result
+    intent: Import scan results
+    question: How do I import results from a scanner into Kondukto?
+  - id: get-scans-that-imported
+    intent: List imported scans
+    question: Which scan results have been imported into Kondukto?
+  - id: get-scans-in-the-queue
+    intent: List scans waiting in the queue
+    question: Which scans are waiting in the Kondukto queue?
+  - id: get-scan-detail
+    intent: Get a scan's details
+    question: What are the details of a specific scan?
+  phrasing_ops: 10
   slug: kondukto-scans-api
 - baseURL: https://api.kondukto.io/api/v2
   baseurl_source: declared
   description: The Teams API from Kondukto — 5 operation(s) for teams.
   name: Kondukto Teams API
+  phrasing_intents:
+  - id: get-teams
+    intent: List teams
+    question: Which teams exist in my Kondukto account?
+  - id: create-a-team
+    intent: Create a team
+    question: How do I create a new team for a product?
+  - id: get-teams-with-members
+    intent: List teams with their members
+    question: Which teams have members assigned, and who are they?
+  - id: get-team-details
+    intent: Get a team's details
+    question: Who is the issue owner of a particular team?
+  - id: update-a-team
+    intent: Update a team's details
+    question: Can I rename an existing team?
+  - id: delete-a-team
+    intent: Delete a team
+    question: How do I delete a team I no longer use?
+  - id: update-team-members
+    intent: Add or remove members from a team
+    question: How do I add a developer to a team?
+  - id: get-team-members
+    intent: List a team's members
+    question: Who belongs to a particular team?
+  phrasing_ops: 8
   slug: kondukto-teams-api
 - baseURL: https://api.kondukto.io/api/v2
   baseurl_source: declared
   description: The Users API from Kondukto — 2 operation(s) for users.
   name: Kondukto Users API
+  phrasing_intents:
+  - id: get-users
+    intent: List users
+    question: How do I find the users in my Kondukto account?
+  - id: get-user-details
+    intent: Get a user's details
+    question: What details are stored for a Kondukto user?
+  phrasing_ops: 2
   slug: kondukto-users-api
 - baseURL: https://api.kondukto.io/api/v2
   baseurl_source: declared
   description: The Vulnerabilities API from Kondukto — 9 operation(s) for vulnerabilities.
   name: Kondukto Vulnerabilities API
+  phrasing_intents:
+  - id: get-vulnerabilities
+    intent: List vulnerabilities (legacy v1)
+    question: How do I list vulnerabilities with the older v1 API?
+  - id: get-vulnerability-details
+    intent: Get a vulnerability (legacy v1)
+    question: How do I read one vulnerability with the older v1 API?
+  - id: get-vulnerabilities
+    intent: List vulnerabilities (v2)
+    question: How do I list vulnerabilities with the v2 API?
+  - id: create-a-dast-vulnerability
+    intent: Import DAST vulnerabilities
+    question: How do I import DAST scan results into Kondukto?
+  - id: create-an-infra-vulnerability
+    intent: Import INFRA vulnerabilities
+    question: How do I import infrastructure vulnerabilities?
+  - id: create-a-pentest-vulnerability
+    intent: Import pentest vulnerabilities
+    question: How do I import pentest findings into Kondukto?
+  - id: create-a-sast-vulnerability
+    intent: Import SAST vulnerabilities
+    question: How do I import SAST scan results into Kondukto?
+  - id: create-a-sca-vulnerability
+    intent: Import SCA vulnerabilities
+    question: How do I import SCA vulnerabilities into Kondukto?
+  phrasing_ops: 11
   slug: kondukto-vulnerabilities-api
 - baseURL: https://api.kondukto.io/api/v2
   baseurl_source: declared
   description: The Import API from Kondukto — 5 operation(s) for import.
   name: Kondukto Import API
+  phrasing_intents:
+  - id: create-a-sast-vulnerability
+    intent: Import SAST scan results
+    question: How do I import the results of a static code analysis scan?
+  - id: create-a-dast-vulnerability
+    intent: Import DAST scan results
+    question: How do I import the results of a dynamic application security test?
+  - id: create-a-sca-vulnerability
+    intent: Import SCA scan results
+    question: How do I import the results of a software composition analysis scan?
+  - id: create-a-pentest-vulnerability
+    intent: Import pentest results
+    question: How do I import the results of a penetration test?
+  - id: create-an-infra-vulnerability
+    intent: Import infrastructure scan results
+    question: How do I import the results of an infrastructure security scan?
+  phrasing_ops: 5
   slug: kondukto-import-api
 - baseURL: https://api.kondukto.io/api/v2
   baseurl_source: declared
   description: The Screenshots API from Kondukto — 2 operation(s) for screenshots.
   name: Kondukto Screenshots API
+  phrasing_intents:
+  - id: upload-screenshots
+    intent: Upload screenshots to a vulnerability
+    question: How do I attach a screenshot to a vulnerability?
+  - id: delete-a-screenshot
+    intent: Delete a screenshot from a vulnerability
+    question: How do I remove a screenshot from a vulnerability?
+  phrasing_ops: 2
   slug: kondukto-screenshots-api
 artifact_total: 48
 asyncapis:
@@ -382,7 +571,7 @@ modified: '2026-07-19'
 name: Kondukto
 nav: Providers
 network: true
-overview: 'Kondukto publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization Managers API, Events API, Health API, and 10 more. Tagged areas include Company, Application Security, ASPM, Vulnerability Management, and DevSecOps.
+overview: 'Kondukto publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Authorization Managers API, Events API, Health API, and 10 more. Tagged areas include Company, Application Security, ASPM, Vulnerability Management, and DevSecOps.
 
 
   The Kondukto catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -393,7 +582,7 @@ plans:
 - name: Kondukto Plans
   plan_count: 4
   slug: kondukto-plans
-random_paper: 15
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -408,24 +597,47 @@ rules:
     warn: 9
   slug: kondukto-rules
 score:
-  band: exemplar
-  composite: 67.2
+  band: strong
+  composite: 63.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.34
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 54.8
+    contract_quality: 55.8
     developer_ergonomics: 74.4
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 64.4
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -442,8 +654,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

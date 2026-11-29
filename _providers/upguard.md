@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 1
-  name: Upguard Agentic Access
+  name: UpGuard Agentic Access
   operation_count: 133
   slug: upguard-agentic-access
   summary_line: 133 operations · 37 acting · 1 human-in-the-loop
@@ -368,12 +372,32 @@ common:
   title: ''
   type: DataModel
   url: data-model/upguard-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/upguard/terms/upguard-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/upguard-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/upguard/privacy/upguard-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/upguard-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/upguard/compliance/upguard-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/upguard-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/upguard/data-license/upguard-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/upguard-data-license.yml
 created: '2026-07-17'
 description: UpGuard is a cybersecurity platform that helps organizations manage and reduce their cyber risk. Its products cover third-party vendor risk management (Vendor Risk), attack surface management and external threat monitoring (Breach Risk), and AI-powered security questionnaire automation and trust center tooling (Trust Exchange). The UpGuard CyberRisk API exposes the platform programmatically — vendors and security ratings, risks and vulnerabilities, domains and IPs, data leak disclosures, identity breaches, typosquatting, questionnaires, subsidiaries, labels, notifications, and webhooks — authenticated with an API key from CyberRisk account settings.
 finops:
 - has_sources: true
   method: derived
-  name: Upguard Finops
+  name: UpGuard Finops
   primary_unit: subscription
   service_category: ''
   slug: upguard-finops
@@ -384,21 +408,21 @@ modified: '2026-10-06'
 name: UpGuard
 nav: Providers
 network: true
-overview: 'UpGuard publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Breaches API, Bulk API, Dataleaks API, and 15 more. Tagged areas include Company, Cybersecurity, Third-Party Risk Management, Attack Surface Management, and Vendor Risk.
+overview: 'UpGuard publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Breaches API, Bulk API, Dataleaks API, and 15 more. Tagged areas include Company, Cybersecurity, Third-Party Risk Management, Attack Surface Management, and Vendor Risk.
 
 
   The UpGuard catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  UpGuard''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  UpGuard''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
-- name: Upguard Plans Pricing
+- name: UpGuard Plans Pricing
   plan_count: 4
   slug: upguard-plans-pricing
-- name: Upguard Price Estimates
+- name: UpGuard Price Estimates
   plan_count: 0
   slug: upguard-price-estimates
-random_paper: 16
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -414,9 +438,26 @@ rules:
   slug: upguard-rules
 score:
   band: strong
-  composite: 60.6
+  composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.51
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -424,13 +465,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
-    contract_quality: 52.1
+    contract_quality: 52.5
     developer_ergonomics: 44.6
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 60.6
+    operational_transparency: 50.0
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -447,8 +488,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -456,19 +497,19 @@ score:
 screenshot: https://apis.io/screenshots/upguard/upguard-2026-08-17T082637.png
 security:
 - kind: authentication
-  name: Upguard Authentication
+  name: UpGuard Authentication
   slug: upguard-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Upguard Domain Security
+  name: UpGuard Domain Security
   slug: upguard-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Upguard Vulnerability Disclosure
+  name: UpGuard Vulnerability Disclosure
   slug: upguard-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Upguard Trust Center
+  name: UpGuard Trust Center
   slug: upguard-trust-center
   summary_line: SOC 2 Type II
 skill_count: 4

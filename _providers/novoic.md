@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Direct access to Novoic's speech processing, automated speech recognition, quality control systems, and speech-biomarker models for custom implementations. Access is enterprise/gated; no public develo
@@ -94,6 +98,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/novoic-llms.txt
+- group: other
+  href: https://artifacts.apis.io/novoic/privacy/novoic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/novoic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/novoic/compliance/novoic-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/novoic-compliance.yml
 created: '2026-07-17'
 description: Novoic is a London-based clinical AI company building speech biomarkers for the early detection of Alzheimer's disease and cognitive impairment. Its technology analyzes how people speak - acoustic and linguistic patterns - to screen for subtle cognitive change in about ten minutes on any smart device. Products include Storyteller (automated, browser-based speech-based cognitive testing), Dashboard (an enterprise platform for running screening programs across sites with AI-assisted triage and analytics), and a Speech API for direct access to their speech processing, automated speech recognition, quality control, and speech-biomarker models. Novoic is deployed across 50+ medical institutions, partners with the Alzheimer's Disease Neuroimaging Initiative, and emphasizes HIPAA/GDPR compliance. It also publishes two open-source feature-extraction libraries, surfboard (audio) and blabla (linguistics).
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/novoic.png
@@ -105,13 +119,24 @@ network: true
 overview: 'Novoic is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Speech, Healthcare, and Alzheimers.
 
 
-  Novoic''s developer surface includes engineering blog and 10 more developer resources.'
-random_paper: 6
+  Novoic''s developer surface includes engineering blog and 12 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 14.4
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 12.1
+      score: 6.6
+      weight: 0.15
+    base: 15.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.99
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -119,12 +144,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 9.5
     discoverability: 64.3
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -133,7 +158,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 14.4
+  previous_composite: 15.0
   provenance:
     conformance: first-party
   regulatory:
@@ -147,9 +172,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

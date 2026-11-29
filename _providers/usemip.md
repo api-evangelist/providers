@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Integration Platform API documented at docs.usemip.com
@@ -116,6 +120,11 @@ common:
   title: ''
   type: Support
   url: https://usemip.com/contact-us/
+- group: other
+  href: https://artifacts.apis.io/usemip/privacy/usemip-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/usemip-privacy-policy.yml
 coverage:
   checked: '2026-10-22'
   detail: Docs are rendered via Docusaurus JavaScript and no OpenAPI spec is available.
@@ -155,8 +164,8 @@ overview: 'usemip.com is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The usemip.com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  usemip.com''s developer surface includes authentication, documentation, engineering blog, support, and 10 more developer resources.'
-random_paper: 11
+  usemip.com''s developer surface includes authentication, documentation, engineering blog, support, and 11 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -172,23 +181,34 @@ rules:
   slug: usemip-rules
 score:
   band: emerging
-  composite: 19.0
+  composite: 22.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    base: 22.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.21
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 22.1
-    developer_ergonomics: 20.2
+    contract_quality: 24.6
+    developer_ergonomics: 28.6
     discoverability: 53.6
     operational_transparency: 0.0
-  previous_composite: 21.9
+  previous_composite: 22.2
   provenance:
     conformance: derived
     contracts:
@@ -202,22 +222,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/usemip/usemip-2026-11-03T145532.png
 security:
 - kind: authentication
-  name: Usemip Authentication
+  name: usemip.com Authentication
   slug: usemip-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Usemip Domain Security
+  name: usemip.com Domain Security
   slug: usemip-domain-security
   summary_line: TLSv1.3
 slug: usemip

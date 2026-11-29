@@ -38,7 +38,7 @@ name: Datos Io
 nav: Providers
 network: true
 overview: Datos Io is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Management, Backup and Recovery, Data Protection, and Cloud Databases.
-random_paper: 8
+random_paper: 20
 screenshot: https://apis.io/screenshots/datos-io/datos-io-2026-07-25T211417.png
 slug: datos-io
 tags:

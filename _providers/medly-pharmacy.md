@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -60,6 +64,11 @@ common:
   title: ''
   type: SecondaryMarketListing
   url: https://forgeglobal.com/medly-pharmacy_stock/
+- group: commercial
+  href: https://artifacts.apis.io/medly-pharmacy/data-license/medly-pharmacy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/medly-pharmacy-data-license.yml
 coverage:
   checked: '2026-08-25'
   detail: Medly Health Inc. was liquidated under Chapter 7 on 2023-04-26 after selling its prescription files, inventory and IP to Walgreens, and medly.com is now the acquirer's redirector — port 443 has no listener at all and port 80 answers HTTP 301 to https://www.walgreens.com/ for every path including /openapi.json and every /.well-known/ path, so no probe can reach a Medly-served document.
@@ -86,12 +95,12 @@ name: Medly Pharmacy
 nav: Providers
 network: true
 overview: Medly Pharmacy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Defunct, Healthcare, Pharmacy, and Prescription Delivery.
-random_paper: 21
+random_paper: 7
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -113,14 +122,15 @@ score:
     - owner: catalog
       reason: no_resolvable_host
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

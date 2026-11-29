@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 5
   human_in_the_loop: 0
-  name: Climate Fieldview Agentic Access
-  operation_count: 11
+  name: Climate FieldView Agentic Access
+  operation_count: 28
   slug: climate-fieldview-agentic-access
-  summary_line: 11 operations · 1 acting
+  summary_line: 28 operations · 5 acting
 api_count: 1
 apis:
 - baseURL: https://api.climate.com
@@ -235,12 +239,27 @@ common:
   title: ''
   type: Blog
   url: https://climate.com/en-us/resources/blog.html
+- group: commercial
+  href: https://artifacts.apis.io/climate-fieldview/terms/climate-fieldview-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/climate-fieldview-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/climate-fieldview/eligibility/climate-fieldview-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/climate-fieldview-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/climate-fieldview/ai-preferences/climate-fieldview-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/climate-fieldview-ai-preferences.yml
 created: '2025-03-05'
 description: Climate FieldView is a digital agriculture platform from Bayer (originally developed by The Climate Corporation) that gives growers, agronomists, and agribusiness partners a single view of field-level operations. The platform ingests as-planted, as-applied, and as-harvested data from field equipment, combines it with imagery, weather, and soil layers, and exposes those agronomic datasets through a REST API at api.climate.com. Authentication is via OAuth 2.0 authorization-code grant, and resources include fields, planting and harvest activities, application records, and soil samples.
 finops:
 - has_sources: false
   method: generated
-  name: Climate Fieldview Finops
+  name: Climate FieldView Finops
   primary_unit: request
   service_category: API
   slug: climate-fieldview-finops
@@ -260,21 +279,21 @@ modified: '2026-05-19'
 name: Climate FieldView
 nav: Providers
 network: true
-overview: 'Climate FieldView publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Fields API, Boundaries API, Exports API, and 5 more. Tagged areas include Agriculture, Bayer, Crop Data, Field Boundaries, and Harvest.
+overview: 'Climate FieldView publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Fields API, Boundaries API, Exports API, and 5 more. Tagged areas include Agriculture, Bayer, Crop Data, Field Boundaries, and Harvest.
 
 
   The Climate FieldView catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Climate FieldView''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 19 more developer resources.'
+  Climate FieldView''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 22 more developer resources.'
 plans:
-- name: Climate Fieldview Plans Pricing
+- name: Climate FieldView Plans Pricing
   plan_count: 3
   slug: climate-fieldview-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Climate Fieldview Rate Limits
+  name: Climate FieldView Rate Limits
   slug: climate-fieldview-rate-limits
 rules:
 - authorship: generated
@@ -301,29 +320,46 @@ rules:
     warn: 2
   slug: climate-fieldview-rules
 scopes:
-- name: Climate Fieldview Scopes
+- name: Climate FieldView Scopes
   scope_count: 5
   slug: climate-fieldview-scopes
   summary_line: 5 scopes · authorizationCode
 score:
   band: developing
-  composite: 45.7
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.59
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 55.5
     catalog_earned_first_party: 0.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 60.1
+    contract_quality: 66.2
     developer_ergonomics: 53.6
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 44.9
+    operational_transparency: 26.2
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     contracts:
@@ -336,9 +372,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -346,11 +382,11 @@ score:
 screenshot: https://apis.io/screenshots/climate-fieldview/climate-fieldview-2026-06-20T174520.png
 security:
 - kind: authentication
-  name: Climate Fieldview Authentication
+  name: Climate FieldView Authentication
   slug: climate-fieldview-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Climate Fieldview Domain Security
+  name: Climate FieldView Domain Security
   slug: climate-fieldview-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: climate-fieldview

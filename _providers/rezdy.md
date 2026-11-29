@@ -1,9 +1,9 @@
 ---
 access_model:
   confidence: low
-  label: Paid
+  label: Unknown
   onboarding: unknown
-  pricing: paid
+  pricing: unknown
   public: false
   source:
   - plans
@@ -12,21 +12,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: derived
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 16
+  human_in_the_loop: 0
+  name: Rezdy Agentic Access
+  operation_count: 29
+  slug: rezdy-agentic-access
+  summary_line: 29 operations · 16 acting
 api_count: 8
 apis:
 - baseURL: https://api.rezdy-staging.com
@@ -80,12 +92,32 @@ apis:
   description: The Vouchers API from Rezdy — 1 operation(s) for vouchers.
   name: Rezdy Vouchers API
   slug: rezdy-vouchers-api
-artifact_total: 22
+artifact_total: 29
 asyncapis:
 - description: ''
   name: Rezdy Webhooks
   slug: rezdy-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/rezdy/agentic-access/rezdy-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/rezdy-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/rezdy/finops/rezdy-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/rezdy-finops.yml
+- group: agent
+  href: https://artifacts.apis.io/rezdy/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/rezdy/integrations/rezdy-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/rezdy-integration-edges.yml
 - group: auth
   href: https://artifacts.apis.io/rezdy/well-known/rezdy-status-security.txt
   title: ''
@@ -216,6 +248,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://rezdy.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/rezdy/terms/rezdy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rezdy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rezdy/privacy/rezdy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rezdy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rezdy/eligibility/rezdy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rezdy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rezdy/ai-preferences/rezdy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rezdy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rezdy/data-license/rezdy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rezdy-data-license.yml
 coverage:
   checked: '2026-10-12'
   detail: Developer portal provides HTML documentation but no machine‑readable OpenAPI or other contract files were found.
@@ -236,6 +293,21 @@ finops:
   template: false
 image: https://rezdy.com/wp-content/uploads/2017/09/rezdy-og-image.png
 json_schemas:
+- name: GetCompaniesCompanyaliasResponse
+  property_count: 1
+  slug: rezdy-get-companies-companyalias-response
+- name: GetResourcesResourceidSessionsResponse
+  property_count: 1
+  slug: rezdy-get-resources-resourceid-sessions-response
+- name: GetResourcesResponse
+  property_count: 1
+  slug: rezdy-get-resources-response
+- name: GetResourcesSessionResponse
+  property_count: 1
+  slug: rezdy-get-resources-session-response
+- name: GetVouchersResponse
+  property_count: 1
+  slug: rezdy-get-vouchers-response
 - name: PostBookingsRequest
   property_count: 3
   slug: rezdy-post-bookings-request
@@ -264,13 +336,13 @@ modified: '2026-10-12'
 name: Rezdy
 nav: Providers
 network: true
-overview: 'Rezdy is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Availability API, Bookings API, Categories API, and 5 more. Tagged areas include Company, Travel, Booking, and Software-as-a-Service.
+overview: 'Rezdy is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Availability API, Bookings API, Categories API, and 5 more. Tagged areas include Company, Travel, Booking, Software-as-a-Service, and Tourism.
 
 
   The Rezdy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Rezdy''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  Rezdy''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: Rezdy Plans Pricing
   plan_count: 3
@@ -278,40 +350,58 @@ plans:
 - name: Rezdy Price Estimates
   plan_count: 0
   slug: rezdy-price-estimates
-random_paper: 6
+random_paper: 12
 rules:
 - authorship: generated
-  effective_rule_count: 52
+  effective_rule_count: 84
   extends:
   - spectral:oas
   name: Rezdy API Rules
-  rule_count: 11
+  rule_count: 43
   severity_counts:
-    error: 9
+    error: 41
     hint: 0
     info: 1
     warn: 1
   slug: rezdy-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.23
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 75.8
+    artifact_dirs: 34
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 39.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.8
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 35.5
-    developer_ergonomics: 22.6
-    discoverability: 70.5
-    operational_transparency: 23.7
-  previous_composite: 51.3
+    contract_quality: 36.8
+    developer_ergonomics: 47.0
+    discoverability: 80.4
+    operational_transparency: 35.7
+  previous_composite: 51.2
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
@@ -319,15 +409,16 @@ score:
       marker_coverage: 100.0
       total: 9
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -341,11 +432,16 @@ security:
   name: Rezdy Vulnerability Disclosure
   slug: rezdy-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 1
+skills:
+- name: rezdy-create-product
+  slug: rezdy-create-product
 slug: rezdy
 tags:
 - Company
 - Travel
 - Booking
 - Software-as-a-Service
+- Tourism
 website: https://rezdy.com/
 ---

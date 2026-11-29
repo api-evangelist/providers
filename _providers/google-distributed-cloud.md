@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -74,7 +78,7 @@ apis:
   description: Operations for listing available edge zones
   name: Google Distributed Cloud Zones API
   slug: google-distributed-cloud-zones-api
-artifact_total: 26
+artifact_total: 27
 collections:
 - collection_type: postman
   name: Google Distributed Cloud Edge Network Networks API
@@ -104,6 +108,88 @@ collections:
   name: Google Distributed Cloud Edge Network Networks Zones API
   slug: open-google-distributed-cloud-zones-api
 common:
+- group: design
+  href: https://artifacts.apis.io/google-distributed-cloud/rules/google-distributed-cloud-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-distributed-cloud-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-distributed-cloud/rules/google-distributed-cloud-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-distributed-cloud-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-distributed-cloud/rules/google-distributed-cloud-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-distributed-cloud-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-distributed-cloud/vocabulary/google-distributed-cloud-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-distributed-cloud-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-distributed-cloud/data-model/google-distributed-cloud-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-distributed-cloud-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-distributed-cloud/cli/google-distributed-cloud-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-distributed-cloud-cli.yml
+- group: design
+  href: https://artifacts.apis.io/google-distributed-cloud/lifecycle/google-distributed-cloud-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-distributed-cloud-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-distributed-cloud/conformance/google-distributed-cloud-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-distributed-cloud-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-distributed-cloud/llms/google-distributed-cloud-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-distributed-cloud-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-distributed-cloud/well-known/google-distributed-cloud-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-distributed-cloud-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-distributed-cloud/well-known/google-distributed-cloud-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-distributed-cloud-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-distributed-cloud/hosts/google-distributed-cloud-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-distributed-cloud-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-distributed-cloud/packages/google-distributed-cloud-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-distributed-cloud-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-distributed-cloud/packages/google-distributed-cloud-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-distributed-cloud-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1983413096:1794451879230936
 - group: commercial
   href: https://artifacts.apis.io/google-distributed-cloud/plans/google-distributed-cloud-plans-pricing.yml
   title: ''
@@ -193,15 +279,16 @@ common:
   title: ''
   type: StatusPage
   url: https://status.cloud.google.com/
-- group: operate
-  title: ''
-  type: Support
-  url: https://cloud.google.com/distributed-cloud/docs/support
 - group: design
   href: https://artifacts.apis.io/google-distributed-cloud/json-ld/google-distributed-cloud-context.jsonld
   title: ''
   type: JSONLD
   url: json-ld/google-distributed-cloud-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-distributed-cloud/terms/google-distributed-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-distributed-cloud-terms-of-service.yml
 created: '2026-03-13'
 description: Google Distributed Cloud provides fully managed hardware and software solutions that extend Google Cloud infrastructure and services to the edge and into customer data centers. It supports both connected and air-gapped deployments, enabling organizations to run workloads locally while leveraging Google Cloud management, security, and services.
 finops:
@@ -227,18 +314,18 @@ modified: '2026-05-19'
 name: Google Distributed Cloud
 nav: Providers
 network: true
-overview: 'Google Distributed Cloud publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Networks API, Routers API, Subnets API, and 2 more. Tagged areas include Distributed Infrastructure, Edge Computing, Hardware, Hybrid Cloud, and Kubernetes.
+overview: 'Google Distributed Cloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Networks API, Routers API, Subnets API, and 2 more. Tagged areas include Distributed Infrastructure, Edge Computing, Hardware, Hybrid Cloud, and Kubernetes.
 
 
-  The Google Distributed Cloud catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Google Distributed Cloud catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Google Distributed Cloud''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 16 more developer resources.'
+  Google Distributed Cloud''s developer surface includes CLI, sandbox, authentication, developer portal, getting-started guide, documentation, pricing, and 32 more developer resources.'
 plans:
 - name: Google Distributed Cloud Plans Pricing
   plan_count: 1
   slug: google-distributed-cloud-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Google Distributed Cloud Rate Limits
@@ -255,6 +342,18 @@ rules:
     info: 2
     warn: 3
   slug: google-distributed-cloud-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Google Distributed Cloud API Rules
+  rule_count: 63
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-distributed-cloud-rules
 - authorship: generated
   effective_rule_count: 58
   extends:
@@ -273,39 +372,58 @@ scopes:
   slug: google-distributed-cloud-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 49.4
+  band: strong
+  composite: 57.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.36
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 62.9
+    artifact_dirs: 35
+    catalog_earned: 64.2
     catalog_earned_first_party: 8.0
-    catalog_gap: 52.1
+    catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
-    contract_governance: 13.6
-    contract_quality: 56.1
-    developer_ergonomics: 44.0
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 49.4
+    access_clarity: 48.9
+    contract_governance: 22.0
+    contract_quality: 63.0
+    developer_ergonomics: 65.5
+    discoverability: 83.9
+    operational_transparency: 35.7
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

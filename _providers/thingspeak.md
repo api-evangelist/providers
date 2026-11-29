@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Thingspeak Agentic Access
+  name: ThingSpeak Agentic Access
   operation_count: 21
   slug: thingspeak-agentic-access
   summary_line: 21 operations · 9 acting
@@ -53,6 +57,7 @@ api_count: 2
 apis:
 - baseURL: https://api.thingspeak.com/
   baseurl_source: declared
+  conformant_ops: 0
   description: List, create, read, update, and delete ThingSpeak channels — the primary container for time-series IoT data. Each channel holds up to eight numeric fields plus latitude, longitude, elevation, and a st
   name: ThingSpeak Channels API
   slug: thingspeak-channels-api
@@ -374,23 +379,33 @@ common:
   title: ''
   type: FinOps
   url: https://finops/thingspeak-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/thingspeak/terms/thingspeak-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thingspeak-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thingspeak/eligibility/thingspeak-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thingspeak-eligibility.yml
 created: '2026-05-25T00:00:00.000Z'
 description: ThingSpeak is an IoT analytics platform from MathWorks that lets devices aggregate, visualize, and analyze live data streams in the cloud. Devices push telemetry to channels via a REST update endpoint or the `mqtt3.thingspeak.com` MQTT broker, and the platform layers in MATLAB Analysis for compute, MATLAB Visualizations for plotting, React for rules, TalkBack for cloud-to-device commands, ThingHTTP for outbound webhooks, and TimeControl for scheduling. ThingSpeak is the only mainstream IoT platform with first-class MATLAB and Simulink integration, making it widely used in academic research, environmental monitoring, smart agriculture, and energy applications. Compatible with Arduino, ESP8266/ESP32, Raspberry Pi, Particle, LoRaWAN gateways, and industrial controllers.
 examples:
 - key_count: 2
-  name: Thingspeak Bulk Update Example
+  name: ThingSpeak Bulk Update Example
   slug: thingspeak-bulk-update-example
 - key_count: 6
-  name: Thingspeak Mqtt Publish Example
+  name: ThingSpeak Mqtt Publish Example
   slug: thingspeak-mqtt-publish-example
 - key_count: 2
-  name: Thingspeak Read Channel Feed Example
+  name: ThingSpeak Read Channel Feed Example
   slug: thingspeak-read-channel-feed-example
 - key_count: 2
-  name: Thingspeak Talkback Execute Example
+  name: ThingSpeak Talkback Execute Example
   slug: thingspeak-talkback-execute-example
 - key_count: 2
-  name: Thingspeak Update Channel Example
+  name: ThingSpeak Update Channel Example
   slug: thingspeak-update-channel-example
 features:
 - IoT analytics platform from MathWorks integrating natively with MATLAB and Simulink
@@ -415,7 +430,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Thingspeak Finops
+  name: ThingSpeak Finops
   primary_unit: ''
   service_category: ''
   slug: thingspeak-finops
@@ -438,21 +453,21 @@ modified: '2026-05-25'
 name: ThingSpeak
 nav: Providers
 network: true
-overview: 'ThingSpeak publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channels API, Update API, MQTT API, and 9 more. Tagged areas include IoT, Analytics, Time Series, MQTT, and MATLAB.
+overview: 'ThingSpeak publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Channels API, Update API, MQTT API, and 9 more. Tagged areas include IoT, Analytics, Time Series, MQTT, and MATLAB.
 
 
   The ThingSpeak catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  ThingSpeak''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, support, and 40 more developer resources.'
+  ThingSpeak''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, support, and 42 more developer resources.'
 plans:
-- name: Thingspeak Plans Pricing
+- name: ThingSpeak Plans Pricing
   plan_count: 5
   slug: thingspeak-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 8
-  name: Thingspeak Rate Limits
+  name: ThingSpeak Rate Limits
   slug: thingspeak-rate-limits
 rules:
 - authorship: generated
@@ -491,10 +506,27 @@ rules:
     warn: 3
   slug: thingspeak-rules
 score:
-  band: strong
-  composite: 55.7
+  band: developing
+  composite: 53.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.96
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 69.9
     catalog_earned_first_party: 12.0
     catalog_gap: 45.1
@@ -502,13 +534,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 13.6
     contract_quality: 64.6
     developer_ergonomics: 67.9
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 55.7
+    operational_transparency: 11.9
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     contracts:
@@ -521,9 +553,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -531,11 +563,11 @@ score:
 screenshot: https://apis.io/screenshots/thingspeak/thingspeak-2026-06-20T195303.png
 security:
 - kind: authentication
-  name: Thingspeak Authentication
+  name: ThingSpeak Authentication
   slug: thingspeak-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Thingspeak Domain Security
+  name: ThingSpeak Domain Security
   slug: thingspeak-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: thingspeak

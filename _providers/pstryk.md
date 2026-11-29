@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -87,6 +91,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://pstryk.pl/regulamin-pstryk-polecaj
+- group: commercial
+  href: https://artifacts.apis.io/pstryk/terms/pstryk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pstryk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pstryk/eligibility/pstryk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pstryk-eligibility.yml
 coverage:
   checked: '2026-10-28'
   detail: Pstryk provides energy pricing services and does not expose a public API.
@@ -106,12 +120,12 @@ network: true
 overview: 'Pstryk is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Utilities, Fintech, and Poland.
 
 
-  Pstryk''s developer surface includes engineering blog, pricing, and 8 more developer resources.'
+  Pstryk''s developer surface includes engineering blog, pricing, and 10 more developer resources.'
 plans:
 - name: Pstryk Plans Pricing
   plan_count: 0
   slug: pstryk-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Pstryk Rate Limits
@@ -122,21 +136,32 @@ scopes:
   slug: pstryk-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 10.4
+  band: emerging
+  composite: 12.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 13.2
+      score: 17.2
+      weight: 0.15
+    base: 12.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.72
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
+    developer_ergonomics: 9.5
     discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
@@ -147,7 +172,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 13.0
+  previous_composite: 12.7
   provenance:
     conformance: unknown
     mcp: derived
@@ -156,9 +181,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

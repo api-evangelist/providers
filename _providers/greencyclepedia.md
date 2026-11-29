@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 18.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'GreenCycle Compound Atlas API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-10-24); not the provider''s own document.'
@@ -108,6 +112,26 @@ common:
   title: ''
   type: Website
   url: https://greencyclepedia.com
+- group: commercial
+  href: https://artifacts.apis.io/greencyclepedia/terms/greencyclepedia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/greencyclepedia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/greencyclepedia/privacy/greencyclepedia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/greencyclepedia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/greencyclepedia/eligibility/greencyclepedia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/greencyclepedia-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/greencyclepedia/data-license/greencyclepedia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/greencyclepedia-data-license.yml
 created: '2026-10-24'
 description: GreenCycle Compound Atlas offers an open, community‑curated atlas of cannabis compounds, their receptors, associated medical conditions, and related data. The platform aggregates verified scientific sources and provides JSON endpoints for compounds, targets, structures, conditions, and more, all licensed under CC BY 4.0. It supports researchers, developers, and the public by delivering reliable, machine‑readable cannabis information, complete with source citations and licensing details, enabling integration into applications and AI agents.
 image: https://greencyclepedia.com/assets/og-storybook.png
@@ -126,7 +150,7 @@ overview: 'GreenCycle Compound Atlas is listed with 1 API on the [APIs.io](https
   The GreenCycle Compound Atlas catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GreenCycle Compound Atlas'' developer surface includes changelog, API reference, and 12 more developer resources.'
+  GreenCycle Compound Atlas'' developer surface includes changelog, API reference, and 16 more developer resources.'
 random_paper: 12
 rules:
 - authorship: generated
@@ -143,23 +167,34 @@ rules:
   slug: greencyclepedia-rules
 score:
   band: emerging
-  composite: 18.3
+  composite: 20.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 20.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.19
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 32.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.3
-    catalog_max: 100.0
+    catalog_gap: 82.3
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 28.6
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 9.4
-    developer_ergonomics: 3.6
-    discoverability: 59.2
-    operational_transparency: 7.9
-  previous_composite: 26.4
+    contract_quality: 10.7
+    developer_ergonomics: 7.1
+    discoverability: 60.0
+    operational_transparency: 14.3
+  previous_composite: 20.2
   provenance:
     conformance: derived
     contracts:
@@ -173,18 +208,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/greencyclepedia/greencyclepedia-2026-11-03T133038.png
 security:
 - kind: domain-security
-  name: Greencyclepedia Domain Security
+  name: GreenCycle Compound Atlas Domain Security
   slug: greencyclepedia-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: greencyclepedia

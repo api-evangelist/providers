@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -117,6 +121,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/catch-and-release-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/catch-and-release/terms/catch-and-release-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/catch-and-release-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/catch-and-release/privacy/catch-and-release-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/catch-and-release-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/catch-and-release/eligibility/catch-and-release-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/catch-and-release-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/catch-and-release/ai-preferences/catch-and-release-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/catch-and-release-ai-preferences.yml
 coverage:
   checked: '2026-08-12'
   detail: Catch&Release ships only an end-user web application — its 415-URL sitemap contains zero developer or API pages, its own GitHub organization (github.com/CatchRelease, 35 public repos) contains no OpenAPI or Swagger file, and every path on the product host app.catchandrelease.com returns HTTP 302 to a FusionAuth login, while the terms of use prohibit automated access outright.
@@ -146,21 +170,32 @@ network: true
 overview: 'Catch&Release is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud Saas, Content Licensing, User Generated Content, and Creator Economy.
 
 
-  Catch&Release''s developer surface includes pricing, engineering blog, support, signup flow, and 13 more developer resources.'
+  Catch&Release''s developer surface includes pricing, engineering blog, support, signup flow, and 17 more developer resources.'
 plans:
-- name: Catch And Release Plans Pricing
+- name: Catch&Release Plans Pricing
   plan_count: 4
   slug: catch-and-release-plans-pricing
-random_paper: 17
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Catch And Release Rate Limits
+  name: Catch&Release Rate Limits
   slug: catch-and-release-rate-limits
 score:
   band: emerging
-  composite: 24.4
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 24.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.24
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -168,21 +203,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 24.4
+    operational_transparency: 19.0
+  previous_composite: 23.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -191,7 +227,7 @@ score:
 screenshot: https://apis.io/screenshots/catch-and-release/catch-and-release-2026-10-11T184201.png
 security:
 - kind: domain-security
-  name: Catch And Release Domain Security
+  name: Catch&Release Domain Security
   slug: catch-and-release-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: catch-and-release

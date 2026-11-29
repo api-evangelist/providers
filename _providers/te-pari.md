@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.2
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Documentation, Instruction Manuals & Guides
@@ -100,6 +104,21 @@ common:
   title: ''
   type: GettingStarted
   url: https://www.tepari.com/nz/
+- group: commercial
+  href: https://artifacts.apis.io/te-pari/terms/te-pari-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/te-pari-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/te-pari/privacy/te-pari-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/te-pari-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/te-pari/eligibility/te-pari-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/te-pari-eligibility.yml
 coverage:
   checked: '2026-10-28'
   detail: The public documentation at https://www.tepari.com/nz/docs/ provides manuals but no machine‑readable API specification.
@@ -119,8 +138,8 @@ network: true
 overview: 'Te Pari is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Livestock, Equipment, New Zealand, and Agriculture.
 
 
-  Te Pari''s developer surface includes documentation, engineering blog, support, getting-started guide, and 8 more developer resources.'
-random_paper: 18
+  Te Pari''s developer surface includes documentation, engineering blog, support, getting-started guide, and 11 more developer resources.'
+random_paper: 14
 scopes:
 - name: Te Pari Scopes
   scope_count: 0
@@ -128,21 +147,32 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 12.7
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 19.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.53
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 20.7
-    discoverability: 58.0
+    developer_ergonomics: 35.0
+    discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -157,7 +187,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 18.4
+  previous_composite: 19.5
   provenance:
     conformance: unknown
     mcp: derived
@@ -167,10 +197,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

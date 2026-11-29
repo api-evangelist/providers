@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-06'
+  score: 40.7
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: The HireLayer API API from HireLayer — 1 operation(s) for hirelayer api.
@@ -59,8 +64,13 @@ apis:
 - description: The Skills API from HireLayer — 1 operation(s) for skills.
   name: HireLayer Skills API
   slug: hirelayer-skills-api
-artifact_total: 18
+artifact_total: 19
 common:
+- group: agent
+  href: https://artifacts.apis.io/hirelayer/mcp/hirelayer-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/hirelayer-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/hirelayer/plans/hirelayer-plans-pricing.yml
   title: ''
@@ -167,6 +177,11 @@ common:
   title: ''
   type: Documentation
   url: https://hirelayer.co/api-docs
+- group: other
+  href: https://artifacts.apis.io/hirelayer/privacy/hirelayer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hirelayer-privacy-policy.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -183,13 +198,16 @@ description: HireLayer provides a suite of recruiting APIs that enable developer
 finops:
 - has_sources: true
   method: derived
-  name: Hirelayer Finops
+  name: HireLayer Finops
   primary_unit: seat
   service_category: ''
   slug: hirelayer-finops
   template: false
 image: https://hirelayer.co/images/blog/og-image.png
 json_schemas:
+- name: GetApiV1V1IdResponse
+  property_count: 1
+  slug: hirelayer-get-api-v1-v1-id-response
 - name: PostApiV1JobsExtractCriteriaResponse
   property_count: 1
   slug: hirelayer-post-api-v1-jobs-extract-criteria-response
@@ -218,21 +236,21 @@ modified: '2026-10-12'
 name: HireLayer
 nav: Providers
 network: true
-overview: 'HireLayer is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including HireLayer API, Jobs API, Matching API, and 2 more. Tagged areas include Company, Recruiting, Resume Parsing, and CandidateMatching.
+overview: 'HireLayer is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including HireLayer API, Jobs API, Matching API, and 2 more. Tagged areas include Company, Recruiting, Resume Parsing, and Candidate Matching.
 
 
   The HireLayer catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HireLayer''s developer surface includes authentication, pricing, engineering blog, getting-started guide, documentation, and 18 more developer resources.'
+  HireLayer''s developer surface includes authentication, pricing, engineering blog, getting-started guide, documentation, and 20 more developer resources.'
 plans:
-- name: Hirelayer Plans Pricing
+- name: HireLayer Plans Pricing
   plan_count: 7
   slug: hirelayer-plans-pricing
-- name: Hirelayer Price Estimates
+- name: HireLayer Price Estimates
   plan_count: 0
   slug: hirelayer-price-estimates
-random_paper: 5
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -247,24 +265,41 @@ rules:
     warn: 1
   slug: hirelayer-rules
 score:
-  band: thin
-  composite: 33.9
+  band: developing
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.4
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 24.6
-    developer_ergonomics: 31.0
-    discoverability: 60.7
-    operational_transparency: 2.6
-  previous_composite: 41.7
+    contract_quality: 27.8
+    developer_ergonomics: 42.9
+    discoverability: 63.3
+    operational_transparency: 4.8
+  previous_composite: 39.4
   provenance:
     conformance: derived
     contracts:
@@ -272,27 +307,27 @@ score:
       derived: 6
       marker_coverage: 100.0
       total: 6
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/hirelayer/hirelayer-2026-11-03T133400.png
 security:
 - kind: authentication
-  name: Hirelayer Authentication
+  name: HireLayer Authentication
   slug: hirelayer-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Hirelayer Domain Security
+  name: HireLayer Domain Security
   slug: hirelayer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: hirelayer
@@ -300,6 +335,6 @@ tags:
 - Company
 - Recruiting
 - Resume Parsing
-- CandidateMatching
+- Candidate Matching
 website: https://hirelayer.co
 ---

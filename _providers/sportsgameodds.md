@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Sportsgameodds Agentic Access
+  name: SportsGameOdds Agentic Access
   operation_count: 11
   slug: sportsgameodds-agentic-access
   summary_line: 11 operations
@@ -209,15 +213,15 @@ created: '2025-02-08'
 description: SportsGameOdds API provides real-time sports betting odds data from 80+ sportsbooks across 50+ leagues. The API delivers live and pre-match odds across 3,000+ markets including moneylines, spreads, over/unders, team props, and player props for NFL, NBA, MLB, NHL, NCAAF, NCAAB, EPL, UCL, UFC, PGA, ATP and more. Features include consensus odds calculations, streaming for live data, an interactive data explorer, and official SDKs for JavaScript/TypeScript and Python.
 examples:
 - key_count: 4
-  name: Sportsgameodds List Events Example
+  name: SportsGameOdds List Events Example
   slug: sportsgameodds-list-events-example
 - key_count: 4
-  name: Sportsgameodds List Markets Example
+  name: SportsGameOdds List Markets Example
   slug: sportsgameodds-list-markets-example
 finops:
 - has_sources: true
   method: derived
-  name: Sportsgameodds Finops
+  name: SportsGameOdds Finops
   primary_unit: subscription
   service_category: ''
   slug: sportsgameodds-finops
@@ -231,7 +235,7 @@ json_schemas:
   property_count: 7
   slug: sportsgameodds-market
 json_structures:
-- name: Sportsgameodds Event Structure
+- name: SportsGameOdds Event Structure
   property_count: 0
   slug: sportsgameodds-event-structure
 jsonld:
@@ -244,7 +248,7 @@ modified: '2026-05-19'
 name: SportsGameOdds
 nav: Providers
 network: true
-overview: 'SportsGameOdds publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Events API, Leagues API, and 5 more. Tagged areas include Sports Betting, Odds, Sports Data, Fantasy Sports, and Gambling.
+overview: 'SportsGameOdds publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Events API, Leagues API, and 5 more. Tagged areas include Sports Betting, Odds, Sports Data, Fantasy Sports, and Gambling.
 
 
   The SportsGameOdds catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -252,16 +256,16 @@ overview: 'SportsGameOdds publishes 8 API contracts indexed on the [APIs.io](htt
 
   SportsGameOdds'' developer surface includes authentication, developer portal, documentation, pricing, GitHub presence, engineering blog, and 14 more developer resources.'
 plans:
-- name: Sportsgameodds Plans Pricing
+- name: SportsGameOdds Plans Pricing
   plan_count: 4
   slug: sportsgameodds-plans-pricing
-- name: Sportsgameodds Price Estimates
+- name: SportsGameOdds Price Estimates
   plan_count: 0
   slug: sportsgameodds-price-estimates
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Sportsgameodds Rate Limits
+  name: SportsGameOdds Rate Limits
   slug: sportsgameodds-rate-limits
 rules:
 - authorship: generated
@@ -289,9 +293,20 @@ rules:
   slug: sportsgameodds-rules
 score:
   band: developing
-  composite: 48.8
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 48.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.62
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 67.5
     catalog_earned_first_party: 12.0
     catalog_gap: 47.5
@@ -299,13 +314,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 13.6
-    contract_quality: 55.6
+    contract_quality: 62.6
     developer_ergonomics: 70.2
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 48.8
+    operational_transparency: 11.9
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     contracts:
@@ -318,9 +333,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -329,11 +344,11 @@ score:
 screenshot: https://apis.io/screenshots/sportsgameodds/sportsgameodds-2026-06-20T194349.png
 security:
 - kind: authentication
-  name: Sportsgameodds Authentication
+  name: SportsGameOdds Authentication
   slug: sportsgameodds-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Sportsgameodds Domain Security
+  name: SportsGameOdds Domain Security
   slug: sportsgameodds-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sportsgameodds

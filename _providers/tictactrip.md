@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Tictactrip Agentic Access
+  name: TicTacTrip Agentic Access
   operation_count: 20
   slug: tictactrip-agentic-access
   summary_line: 20 operations · 5 acting
@@ -234,14 +238,14 @@ modified: '2026-10-06'
 name: TicTacTrip
 nav: Providers
 network: true
-overview: 'TicTacTrip publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Autocomplete API, Booking API, Cities API, and 4 more. Tagged areas include Company, Travel, Transportation, Trains, and Bus.
+overview: 'TicTacTrip publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Autocomplete API, Booking API, Cities API, and 4 more. Tagged areas include Company, Travel, Transportation, Trains, and Bus.
 
 
   The TicTacTrip catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   TicTacTrip''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, and 20 more developer resources.'
-random_paper: 23
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -256,10 +260,27 @@ rules:
     warn: 5
   slug: tictactrip-rules
 score:
-  band: thin
-  composite: 37.2
+  band: developing
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 17.9
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.44
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -269,11 +290,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 48.2
+    contract_quality: 57.8
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 37.2
+    operational_transparency: 23.8
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -289,9 +310,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -299,11 +320,11 @@ score:
 screenshot: https://apis.io/screenshots/tictactrip/tictactrip-2026-09-02T163709.png
 security:
 - kind: authentication
-  name: Tictactrip Authentication
+  name: TicTacTrip Authentication
   slug: tictactrip-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Tictactrip Domain Security
+  name: TicTacTrip Domain Security
   slug: tictactrip-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

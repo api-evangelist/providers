@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-06'
+  score: 47.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -64,41 +68,180 @@ apis:
   baseurl_source: declared
   description: The Folder API from Jotform — 3 operation(s) for folder.
   name: Jotform Folder API
+  phrasing_intents:
+  - id: getUserFolders
+    intent: List my form folders
+    question: How do I see all the folders I've made for organizing forms?
+  - id: createFolder
+    intent: Create a folder
+    question: How do I create a new folder to group forms?
+  - id: getFolder
+    intent: Get a folder's details
+    question: What are the details of one folder?
+  - id: updateFolder
+    intent: Rename or recolor a folder
+    question: How do I rename a folder?
+  - id: deleteFolder
+    intent: Delete a folder
+    question: How do I delete a folder?
+  phrasing_ops: 5
   slug: jotform-folder-api
 - baseURL: https://api.jotform.com
   baseurl_source: declared
   description: The Form API from Jotform — 10 operation(s) for form.
   name: Jotform Form API
+  phrasing_intents:
+  - id: getUserForms
+    intent: List the forms I own
+    question: Which forms have I created in Jotform?
+  - id: getForm
+    intent: Get a form's details
+    question: What are the settings of one of my forms?
+  - id: deleteForm
+    intent: Delete a form
+    question: How do I delete a form I no longer need?
+  - id: getFormQuestions
+    intent: List the questions in a form
+    question: What questions are in one of my forms?
+  - id: getFormQuestion
+    intent: Get one question from a form
+    question: How do I read a single question in a form?
+  - id: deleteFormQuestion
+    intent: Delete a question from a form
+    question: How do I remove a question from a form?
+  - id: getFormProperties
+    intent: Get all properties of a form
+    question: What properties does a form have, like its title and settings?
+  - id: getFormProperty
+    intent: Get one property value of a form
+    question: How do I read a single property value of a form?
+  phrasing_ops: 14
   slug: jotform-form-api
 - baseURL: https://api.jotform.com
   baseurl_source: declared
   description: The Label API from Jotform — 4 operation(s) for label.
   name: Jotform Label API
+  phrasing_intents:
+  - id: createLabel
+    intent: Create a label
+    question: How do I create a label to group my forms?
+  - id: updateLabel
+    intent: Rename or recolor a label
+    question: Can I change the name of an existing label?
+  - id: deleteLabel
+    intent: Delete a label
+    question: How do I delete a label I no longer use?
+  - id: addLabelResources
+    intent: Attach forms or submissions to a label
+    question: How do I attach forms to a label so they show up together?
+  - id: removeLabelResources
+    intent: Detach forms or submissions from a label
+    question: How do I take forms off a label without deleting the label?
+  phrasing_ops: 5
   slug: jotform-label-api
 - baseURL: https://api.jotform.com
   baseurl_source: declared
   description: The Report API from Jotform — 3 operation(s) for report.
   name: Jotform Report API
+  phrasing_intents:
+  - id: getUserReports
+    intent: List all reports across my forms
+    question: Which reports have I created across all my forms?
+  - id: getFormReports
+    intent: List reports for one form
+    question: What reports exist for a single form?
+  - id: createFormReport
+    intent: Create a report on a form
+    question: How do I create a new report on a form?
+  - id: getReport
+    intent: Get a report's details
+    question: What fields and settings does a report have?
+  - id: deleteReport
+    intent: Delete a report
+    question: How do I delete a report I no longer need?
+  phrasing_ops: 5
   slug: jotform-report-api
 - baseURL: https://api.jotform.com
   baseurl_source: declared
   description: The Submission API from Jotform — 3 operation(s) for submission.
   name: Jotform Submission API
+  phrasing_intents:
+  - id: getUserSubmissions
+    intent: List all my form submissions
+    question: How do I see every submission across all my forms?
+  - id: getFormSubmissions
+    intent: List a form's submissions
+    question: What submissions have come in on one of my forms?
+  - id: createFormSubmission
+    intent: Submit a form
+    question: How do I submit data to a form through the API?
+  - id: getSubmission
+    intent: Get one submission
+    question: How do I view a single submission's answers?
+  - id: editSubmission
+    intent: Edit an existing submission
+    question: Can I change the answers in a submission that was already submitted?
+  - id: deleteSubmission
+    intent: Delete a submission
+    question: How do I delete a submission I no longer need?
+  phrasing_ops: 6
   slug: jotform-submission-api
 - baseURL: https://api.jotform.com
   baseurl_source: declared
   description: The System API from Jotform — 1 operation(s) for system.
   name: Jotform System API
+  phrasing_intents:
+  - id: getSystemPlan
+    intent: Get an account plan's limits and pricing
+    question: What are the limits and pricing for a given account plan?
+  phrasing_ops: 1
   slug: jotform-system-api
 - baseURL: https://api.jotform.com
   baseurl_source: declared
   description: The User API from Jotform — 13 operation(s) for user.
   name: Jotform User API
+  phrasing_intents:
+  - id: getUser
+    intent: Get my account details
+    question: What email and name are on my Jotform account?
+  - id: getUserUsage
+    intent: Check my API usage and limits
+    question: How many API calls have I used this month?
+  - id: getUserSettings
+    intent: Get my account settings
+    question: What are my account settings, like the default email address?
+  - id: updateUserSettings
+    intent: Update my account settings
+    question: Can I change my account's email address or company name?
+  - id: getUserSettingByKey
+    intent: Get one account setting by key
+    question: What is the value of a specific account setting key?
+  - id: getUserHistory
+    intent: Get my account activity log
+    question: What has my account been doing recently?
+  - id: getUserSubmissions
+    intent: List all my form submissions
+    question: Can I see every submission across all my forms?
+  - id: getUserSubusers
+    intent: List my sub-users
+    question: Who are the sub-users on my account?
+  phrasing_ops: 14
   slug: jotform-user-api
 - baseURL: https://api.jotform.com
   baseurl_source: declared
   description: The Webhook API from Jotform — 2 operation(s) for webhook.
   name: Jotform Webhook API
+  phrasing_intents:
+  - id: getFormWebhooks
+    intent: List a form's webhooks
+    question: Which webhooks are registered on my form?
+  - id: createFormWebhook
+    intent: Register a webhook for a form
+    question: How do I get form submissions posted to my own URL?
+  - id: deleteFormWebhook
+    intent: Delete a form webhook
+    question: How do I stop a form from posting to a webhook URL?
+  phrasing_ops: 3
   slug: jotform-webhook-api
 - description: Official remote Model Context Protocol server (Streamable HTTP, OAuth 2.0 authorization code with PKCE S256, dynamic client registration, scopes readOnly and full). Main server at https://mcp.jotform.
   name: Jotform MCP Server
@@ -398,14 +541,44 @@ common:
   title: ''
   type: MCPDocumentation
   url: https://www.jotform.com/developers/mcp/?tab=mcp
+- group: commercial
+  href: https://artifacts.apis.io/jotform/terms/jotform-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jotform-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jotform/privacy/jotform-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jotform-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jotform/compliance/jotform-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/jotform-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/jotform/eligibility/jotform-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jotform-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jotform/ai-preferences/jotform-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jotform-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jotform/data-license/jotform-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jotform-data-license.yml
 created: '2026-05-08'
 description: Jotform is an online form builder with strong workflow, payments, e-signature and data collection capabilities. The Jotform REST API exposes forms, submissions, reports, folders, users, labels, files and webhooks across three regional/compliance hosts (api.jotform.com US standard, eu-api.jotform.com EU, hipaa-api.jotform.com HIPAA), authenticated with an API key sent as the APIKEY header or apiKey query parameter. Jotform also operates an official remote MCP server at https://mcp.jotform.com (OAuth 2.0 with PKCE, scopes readOnly and full) with product servers for Jotform Sign, Jotform Apps and a website Form Backend, and publishes the full tool reference as JSON.
 finops:
 - has_sources: true
-  method: generated
+  method: derived
   name: Jotform Finops
-  primary_unit: plan-month
-  service_category: Forms / Workflow
+  primary_unit: subscription
+  service_category: ''
   slug: jotform-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/jotform.png
@@ -418,18 +591,18 @@ modified: '2026-11-05'
 name: Jotform
 nav: Providers
 network: true
-overview: 'Jotform publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Folder API, Form API, Label API, and 8 more. Tagged areas include Forms, Surveys, No-Code, Data Collection, and Workflows.
+overview: 'Jotform publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Folder API, Form API, Label API, and 8 more. Tagged areas include Forms, Surveys, No-Code, Data Collection, and Workflows.
 
 
   The Jotform catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 2 Spectral governance rulesets.
 
 
-  Jotform''s developer surface includes authentication, engineering blog, documentation, pricing, API reference, getting-started guide, support, and 49 more developer resources.'
+  Jotform''s developer surface includes authentication, engineering blog, documentation, pricing, API reference, getting-started guide, support, and 55 more developer resources.'
 plans:
 - name: Jotform Plans Pricing
   plan_count: 5
   slug: jotform-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Jotform Rate Limits
@@ -466,28 +639,45 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 70.6
+  composite: 71.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.45
+      facet: regulatory
+      mean: 19.5
+      score: 62.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.01
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 69.8
     catalog_earned_first_party: 24.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 32.8
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 53.0
+    contract_quality: 54.8
     developer_ergonomics: 66.1
-    discoverability: 75.0
-    operational_transparency: 71.1
+    discoverability: 78.3
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 37.8
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -514,9 +704,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 62.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

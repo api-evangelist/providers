@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 54.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Api2Cart Agentic Access
+  name: Lexy Mayko Agentic Access
   operation_count: 1
   slug: api2cart-agentic-access
   summary_line: 1 operation
@@ -55,6 +59,11 @@ apis:
   slug: api2cart-account-failed-webhooks-json-api
 artifact_total: 5
 common:
+- group: agent
+  href: https://artifacts.apis.io/api2cart/mcp/api2cart-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/api2cart-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/api2cart/vocabulary/api2cart-vocabulary.yml
   title: ''
@@ -185,6 +194,31 @@ common:
   title: ''
   type: AboutUs
   url: https://api2cart.com/about-api2cart/
+- group: commercial
+  href: https://artifacts.apis.io/api2cart/terms/api2cart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/api2cart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/api2cart/privacy/api2cart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/api2cart-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/api2cart/eligibility/api2cart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/api2cart-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/api2cart/ai-preferences/api2cart-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/api2cart-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/api2cart/data-license/api2cart-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/api2cart-data-license.yml
 created: '2026-10-19'
 description: API2Cart provides a unified eCommerce API integration solution, enabling developers to connect their applications with over 80 eCommerce platforms through a single API. It offers flexible pricing based on API call volume and store count, comprehensive documentation, SDKs, and webhook support to streamline multi‑store integrations and accelerate time‑to‑market.
 image: https://d3g4zhtkdvou35.cloudfront.net/wp-content/uploads/2025/08/home-og.png
@@ -199,12 +233,12 @@ overview: 'Lexy Mayko publishes 1 API contract indexed on the [APIs.io](https://
   The Lexy Mayko catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lexy Mayko''s developer surface includes changelog, support, engineering blog, getting-started guide, documentation, pricing, and 23 more developer resources.'
+  Lexy Mayko''s developer surface includes changelog, support, engineering blog, getting-started guide, documentation, pricing, and 29 more developer resources.'
 plans:
-- name: Api2Cart Plans Pricing
+- name: Lexy Mayko Plans Pricing
   plan_count: 5
   slug: api2cart-plans-pricing
-random_paper: 22
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -219,24 +253,35 @@ rules:
     warn: 1
   slug: api2cart-rules
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 47.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.28
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 44.8
     catalog_earned_first_party: 12.0
     catalog_gap: 70.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.5
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 38.1
-    developer_ergonomics: 26.2
-    discoverability: 56.3
-    operational_transparency: 22.4
-  previous_composite: 48.4
+    contract_quality: 39.9
+    developer_ergonomics: 45.2
+    discoverability: 60.0
+    operational_transparency: 40.5
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -245,7 +290,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     jurisdictions:
@@ -255,10 +300,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -266,7 +311,7 @@ score:
 screenshot: https://apis.io/screenshots/api2cart/api2cart-2026-11-03T120931.png
 security:
 - kind: domain-security
-  name: Api2Cart Domain Security
+  name: Lexy Mayko Domain Security
   slug: api2cart-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: api2cart

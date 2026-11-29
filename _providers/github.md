@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -41,21 +44,23 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.4
-  scored_at: '2026-11-06'
+  score: 62.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1717
-  human_in_the_loop: 47
-  name: Github Agentic Access
-  operation_count: 3388
+- acting_count: 830
+  human_in_the_loop: 28
+  name: GitHub Agentic Access
+  operation_count: 1655
   slug: github-agentic-access
-  summary_line: 3388 operations · 1717 acting · 47 human-in-the-loop
-api_count: 39
+  summary_line: 1655 operations · 830 acting · 28 human-in-the-loop
+api_count: 8
 apis:
 - baseURL: https://api.github.com/
   baseurl_source: declared
+  conformant_ops: 7
   description: The GitHub Gists API lets you programmatically manage gistslightweight code snippets and notesover HTTP. You can create gists (public or secret/unlisted), read individual gists, list public gists, you
   name: GitHub Gists API
   phrasing_intents:
@@ -87,6 +92,7 @@ apis:
   slug: github-gists-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
+  conformant_ops: 3
   description: The GitHub Issues API lets you programmatically manage issue tracking on GitHub, enabling you to list and filter issues across repositories, create and edit issues, change their state (open/closed), a
   name: GitHub Issues API
   phrasing_intents:
@@ -118,6 +124,7 @@ apis:
   slug: github-issues-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: The GitHub Licenses API lets you programmatically discover and retrieve open source license information across GitHub. It provides endpoints to list the common licenses GitHub supports, get detailed m
   name: GitHub Licenses API
   phrasing_intents:
@@ -147,6 +154,7 @@ apis:
   slug: github-markdown-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
+  conformant_ops: 2
   description: Use the REST API to get meta information about GitHub, including the IP addresses of GitHub services.
   name: GitHub Meta API
   phrasing_intents:
@@ -168,35 +176,10 @@ apis:
   baseurl_source: declared
   description: The GitHub Projects API enables developers to programmatically create and manage GitHub Projects, which are flexible tools for planning and tracking work using customizable boards, tables, and roadmap
   name: GitHub Projects API
-  phrasing_intents:
-  - id: getOrgsByOrgProjects
-    intent: List an organization's project boards
-    question: Which classic project boards does an organization have?
-  - id: projects/create-for-org
-    intent: Create an organization project board
-    question: How do I create a new project board owned by an organization?
-  - id: projects/get-card
-    intent: Get a project card
-    question: What's on a specific project card, and which column is it in?
-  - id: projects/update-card
-    intent: Edit or archive a project card
-    question: How do I archive a project card without deleting it?
-  - id: projects/delete-card
-    intent: Delete a project card
-    question: Can I permanently remove a card from a project board instead of archiving it?
-  - id: projects/move-card
-    intent: Move a card within or between project columns
-    question: How do I move a project card to the top or bottom of a column?
-  - id: projects/get-column
-    intent: Get a project column
-    question: What are the details of a specific column on a project board?
-  - id: projects/update-column
-    intent: Rename a project column
-    question: How do I rename a column on a project board?
-  phrasing_ops: 25
   slug: github-projects-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
+  conformant_ops: 41
   description: The GitHub Repos API is a set of REST endpoints that let you programmatically create, read, update, and delete repositories and their resources, giving you control over a repos lifecycle and configura
   name: GitHub Repos API
   phrasing_intents:
@@ -224,7 +207,7 @@ apis:
   - id: repos/get-autolink
     intent: Get one autolink reference
     question: What URL template does a specific autolink use?
-  phrasing_ops: 163
+  phrasing_ops: 157
   slug: github-repos-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
@@ -256,6 +239,7 @@ apis:
   slug: github-search-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
+  conformant_ops: 15
   description: The GitHub Users API (part of the REST API) lets applications read and, for the authenticated account, manage user-related data on GitHub. It can fetch public profiles for any user or the authenticate
   name: GitHub User API
   phrasing_intents:
@@ -301,18 +285,99 @@ apis:
   slug: github-git-database-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: The GitHub Codespaces API lets you create, manage, start, stop, and delete cloud development environments (codespaces) for repositories. It provides endpoints for managing codespace secrets, machine t
+  conformant_ops: 8
+  description: Endpoints to manage Codespaces using the REST API.
   name: GitHub Codespaces API
+  phrasing_intents:
+  - id: codespaces/list-in-organization
+    intent: List codespaces in an organization
+    question: Which codespaces does my organization have provisioned?
+  - id: codespaces/set-codespaces-access
+    intent: Set codespaces access for an organization
+    question: How do I let only selected members use codespaces in my organization?
+  - id: codespaces/set-codespaces-access-users
+    intent: Grant codespaces billing to selected users
+    question: How do I bill codespaces for specific organization members?
+  - id: codespaces/delete-codespaces-access-users
+    intent: Remove users from codespaces billing
+    question: How do I stop billing codespaces for certain users?
+  - id: codespaces/list-org-secrets
+    intent: List organization codespaces secrets
+    question: What codespaces secrets are defined at the organization level?
+  - id: codespaces/get-org-public-key
+    intent: Get the organization codespaces public key
+    question: Where do I get the public key to encrypt a codespaces secret?
+  - id: codespaces/get-org-secret
+    intent: Get an organization codespaces secret
+    question: Can I read an organization codespaces secret without its value?
+  - id: codespaces/create-or-update-org-secret
+    intent: Create or update an organization codespaces secret
+    question: How do I store an encrypted secret for codespaces in my organization?
+  phrasing_ops: 48
   slug: github-codespaces-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: The GitHub Copilot API lets organization and enterprise owners manage GitHub Copilot seat assignments, retrieve usage metrics and billing information, and configure Copilot policies. It provides endpo
+  conformant_ops: 4
+  description: Endpoints to manage Copilot using the REST API.
   name: GitHub Copilot API
+  phrasing_intents:
+  - id: copilot/copilot-enterprise-one-day-usage-metrics
+    intent: Download the Copilot usage report for one day
+    question: Where can I download Copilot usage metrics for a single day?
+  - id: copilot/copilot-enterprise-usage-metrics
+    intent: Download the latest 28-day Copilot report
+    question: Can I get the most recent 28-day Copilot usage report?
+  - id: copilot/copilot-enterprise-repos-one-day-report
+    intent: Download the per-repository Copilot report for a day
+    question: Can I see Copilot pull request activity per repository for one day?
+  - id: copilot/copilot-enterprise-user-teams-one-day-report
+    intent: Download the user-team membership Copilot report for a day
+    question: Can I get who joined Copilot teams on a specific day?
+  - id: copilot/copilot-users-one-day-usage-metrics
+    intent: Download the user-level Copilot report for a day
+    question: Where can I get user-level Copilot usage for a single day?
+  - id: copilot/copilot-users-usage-metrics
+    intent: Download the latest 28-day user-level Copilot report
+    question: Can I get the most recent 28-day user-level Copilot report?
+  - id: copilot/get-enterprise-code-review-policy
+    intent: Get the enterprise Copilot code review policy
+    question: Is Copilot code review enabled across my enterprise?
+  - id: copilot/set-enterprise-code-review-policy
+    intent: Set the enterprise Copilot code review policy
+    question: How do I turn Copilot code review on or off for the whole enterprise?
+  phrasing_ops: 44
   slug: github-copilot-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: The GitHub Security Advisories API lets you view and manage security advisories for repositories and access the GitHub Advisory Database. It provides endpoints to create, update, and list repository s
+  conformant_ops: 2
+  description: Manage security advisories.
   name: GitHub Security Advisories API
+  phrasing_intents:
+  - id: security-advisories/list-global-advisories
+    intent: List global security advisories
+    question: Which GHSA advisories are published for a given ecosystem?
+  - id: security-advisories/get-global-advisory
+    intent: Get a global security advisory
+    question: What does a particular GHSA advisory say about a vulnerability?
+  - id: security-advisories/list-org-repository-advisories
+    intent: List an organization's security advisories
+    question: What security advisories has my organization published?
+  - id: security-advisories/list-repository-advisories
+    intent: List a repository's security advisories
+    question: Which security advisories exist for a repository?
+  - id: security-advisories/create-repository-advisory
+    intent: Create a repository security advisory
+    question: How do I publish a security advisory for a vulnerability in my repository?
+  - id: security-advisories/create-private-vulnerability-report
+    intent: Report a vulnerability privately to a repository
+    question: How do I privately report a security vulnerability to a repository maintainer?
+  - id: security-advisories/get-repository-advisory
+    intent: Get a repository security advisory
+    question: What does a specific GHSA advisory in my repository say?
+  - id: security-advisories/update-repository-advisory
+    intent: Update a repository security advisory
+    question: How do I change the summary or description of an existing advisory?
+  phrasing_ops: 14
   slug: github-security-advisories-api
 - description: The GitHub Commits API lets you list, retrieve, and compare commits in a repository, as well as manage commit comments and commit statuses. It provides endpoints for viewing commit details, listing pu
   name: GitHub Commits API
@@ -325,8 +390,35 @@ apis:
   slug: github-metrics-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: The GitHub Interactions API lets you temporarily restrict which users can comment, open issues, or create pull requests in public repositories. It supports setting interaction limits at the repository
+  conformant_ops: 5
+  description: Owner or admin management of users interactions.
   name: GitHub Interactions API
+  phrasing_intents:
+  - id: interactions/get-restrictions-for-org
+    intent: Get an organization's interaction limits
+    question: Who is allowed to interact with my organization's public repos right now?
+  - id: interactions/set-restrictions-for-org
+    intent: Set an organization's interaction limits
+    question: How do I stop external users from opening issues in my organization?
+  - id: interactions/remove-restrictions-for-org
+    intent: Remove an organization's interaction limits
+    question: How do I lift the interaction limit on my organization's repos?
+  - id: interactions/get-pull-request-creation-cap-for-org
+    intent: Get an organization's pull request cap
+    question: How many open pull requests can a user have across my organization?
+  - id: interactions/update-pull-request-creation-cap-for-org
+    intent: Update an organization's pull request cap
+    question: How do I raise the open pull request limit for my organization?
+  - id: interactions/get-restrictions-for-repo
+    intent: Get a repo's interaction restrictions
+    question: Who is allowed to open issues in this repository?
+  - id: interactions/set-restrictions-for-repo
+    intent: Restrict interactions on a repo
+    question: How do I limit who can open issues or pull requests in a repo?
+  - id: interactions/remove-restrictions-for-repo
+    intent: Remove a repo's interaction restrictions
+    question: How do I lift all interaction restrictions from a repository?
+  phrasing_ops: 16
   slug: github-interactions-api
 - description: The GitHub Models API provides access to the GitHub Models catalog, letting you list and retrieve details about AI models available on the GitHub platform. It supports browsing model metadata includin
   name: GitHub Models API
@@ -336,31 +428,122 @@ apis:
   slug: github-graphql-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: The GitHub Campaigns API lets organization owners and security managers create and manage security campaigns that coordinate remediation of code scanning alerts across multiple repositories. It provid
+  conformant_ops: 1
+  description: Endpoints to manage campaigns via the REST API.
   name: GitHub Campaigns API
+  phrasing_intents:
+  - id: campaigns/list-org-campaigns
+    intent: List an organization's security campaigns
+    question: Which security campaigns exist in my organization?
+  - id: campaigns/create-campaign
+    intent: Create an organization security campaign
+    question: How do I start a new security campaign in my organization?
+  - id: campaigns/get-campaign-summary
+    intent: Get an organization security campaign
+    question: What are the details of a specific security campaign?
+  - id: campaigns/update-campaign
+    intent: Update an organization security campaign
+    question: Can I change the end date of an existing campaign?
+  - id: campaigns/delete-campaign
+    intent: Delete an organization security campaign
+    question: How do I delete a security campaign?
+  phrasing_ops: 5
   slug: github-campaigns-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: The GitHub Classroom API lets you programmatically interact with GitHub Classroom, providing endpoints to list classrooms, get classroom details, list assignments for a classroom, get assignment detai
+  description: Interact with GitHub Classroom.
   name: GitHub Classroom API
+  phrasing_intents:
+  - id: classroom/get-an-assignment
+    intent: Get a Classroom assignment
+    question: How do I read the details of a Classroom assignment?
+  - id: classroom/list-accepted-assignments-for-an-assignment
+    intent: List accepted Classroom submissions
+    question: Which students have already accepted a Classroom assignment?
+  - id: classroom/get-assignment-grades
+    intent: Get grades for a Classroom assignment
+    question: How do I get the grades for a Classroom assignment?
+  - id: classroom/list-classrooms
+    intent: List classrooms
+    question: Which classrooms exist in my account?
+  - id: classroom/get-a-classroom
+    intent: Get a Classroom (closed)
+    question: The classroom endpoint is closed — what is the sunset notice about?
+  - id: classroom/list-assignments-for-a-classroom
+    intent: List assignments in a classroom
+    question: What assignments are in a classroom?
+  phrasing_ops: 6
   slug: github-classroom-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: The GitHub Code Security API lets organizations and enterprises create and manage reusable code security configurations that standardize security settings across repositories. It provides endpoints to
+  conformant_ops: 2
+  description: Endpoints to manage Code security using the REST API.
   name: GitHub Code Security API
+  phrasing_intents:
+  - id: code-security/get-configurations-for-enterprise
+    intent: List an enterprise's code security configurations
+    question: Which code security configurations are available in my enterprise?
+  - id: code-security/create-configuration-for-enterprise
+    intent: Create an enterprise code security configuration
+    question: How do I create a new code security configuration for my enterprise?
+  - id: code-security/get-default-configurations-for-enterprise
+    intent: List an enterprise's default code security configurations
+    question: What default code security configurations does my enterprise have?
+  - id: code-security/get-single-configuration-for-enterprise
+    intent: Get an enterprise code security configuration
+    question: How do I view one code security configuration in my enterprise?
+  - id: code-security/update-enterprise-configuration
+    intent: Update an enterprise code security configuration
+    question: How do I change the settings of an existing enterprise code security configuration?
+  - id: code-security/delete-configuration-for-enterprise
+    intent: Delete an enterprise code security configuration
+    question: How do I delete a code security configuration from my enterprise?
+  - id: code-security/attach-enterprise-configuration
+    intent: Attach an enterprise configuration to repositories
+    question: How do I apply an enterprise code security configuration to repositories?
+  - id: code-security/set-configuration-as-default-for-enterprise
+    intent: Set an enterprise configuration as the default
+    question: How do I make a code security configuration the default for new repositories in my enterprise?
+  phrasing_ops: 20
   slug: github-code-security-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: The GitHub Credentials API lets you programmatically manage authentication credentials, providing endpoints to revoke a list of credentials such as tokens and keys for security purposes. It enables au
+  description: Revoke compromised or leaked GitHub credentials.
   name: GitHub Credentials API
+  phrasing_intents:
+  - id: credentials/revoke
+    intent: Revoke credentials exposed or left over
+    question: How do I revoke a leaked personal access token?
+  phrasing_ops: 1
   slug: github-credentials-api
 - description: 'The GitHub Enterprise Teams API lets enterprise owners create and manage enterprise-level teams. It provides endpoints to list, create, get, update, and delete teams, manage team membership including '
   name: GitHub Enterprise Teams API
   slug: github-enterprise-teams-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: 'The GitHub Private Registries API lets organizations configure and manage private package registries. It provides endpoints to list, create, get, update, and delete private registry configurations at '
+  conformant_ops: 2
+  description: Manage private registry configurations.
   name: GitHub Private Registries API
+  phrasing_intents:
+  - id: private-registries/list-org-private-registries
+    intent: List an organization's private registries
+    question: Which private registries are configured for my organization?
+  - id: private-registries/create-org-private-registry
+    intent: Create an organization private registry
+    question: How do I add a private registry like npm or RubyGems to my organization?
+  - id: private-registries/get-org-public-key
+    intent: Get an organization's private registry public key
+    question: Where do I get the public key to encrypt a private registry secret?
+  - id: private-registries/get-org-private-registry
+    intent: Get an organization private registry
+    question: What URL and visibility does a specific private registry have?
+  - id: private-registries/update-org-private-registry
+    intent: Update an organization private registry
+    question: Can I rotate the secret on an existing private registry?
+  - id: private-registries/delete-org-private-registry
+    intent: Delete an organization private registry
+    question: How do I remove a private registry from my organization?
+  phrasing_ops: 6
   slug: github-private-registries-api
 - description: The GitHub Starring API lets you bookmark repositories and manage your starred list. It provides endpoints to list stargazers for a repository, list repositories starred by the authenticated user or a
   name: GitHub Starring API
@@ -370,6 +553,7 @@ apis:
   slug: github-watching-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 41
   description: Endpoints to manage GitHub Actions using the REST API.
   name: GitHub Actions API
   phrasing_intents:
@@ -397,10 +581,11 @@ apis:
   - id: actions/disable-selected-repository-github-actions-organization
     intent: Disable Actions for one repo in an org
     question: How do I stop one repository in my org from running GitHub Actions?
-  phrasing_ops: 137
+  phrasing_ops: 130
   slug: github-actions-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 10
   description: The Activity API from GitHub — 25 operation(s) for activity.
   name: GitHub Activity API
   phrasing_intents:
@@ -432,6 +617,7 @@ apis:
   slug: github-activity-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Apps API from GitHub — 23 operation(s) for apps.
   name: GitHub Apps API
   phrasing_intents:
@@ -463,16 +649,9 @@ apis:
   slug: github-apps-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The GitHub Billing API lets you view billing and usage information for organizations and enterprises, including Actions minutes, Packages storage and data transfer, Codespaces usage, and shared storag
   name: GitHub Billing API
-  phrasing_intents:
-  - id: billing/get-github-advanced-security-billing-ghe
-    intent: Get Advanced Security committers for an enterprise
-    question: How many Advanced Security seats is our whole enterprise consuming?
-  - id: billing/get-github-advanced-security-billing-org
-    intent: Get Advanced Security committers for an org
-    question: How many Advanced Security seats is my organization using?
-  phrasing_ops: 2
   slug: github-billing-api
 - baseURL: https://api.github.com
   baseurl_source: declared
@@ -507,6 +686,7 @@ apis:
   slug: github-checks-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 5
   description: Retrieve code scanning alerts from a repository.
   name: GitHub Code-Scanning API
   phrasing_intents:
@@ -534,10 +714,11 @@ apis:
   - id: code-scanning/delete-analysis
     intent: Delete a code scanning analysis
     question: Can I delete a bad code scanning analysis that was uploaded by mistake?
-  phrasing_ops: 13
+  phrasing_ops: 12
   slug: github-code-scanning-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Codes-Of-Conduct API from GitHub — 2 operation(s) for codes-of-conduct.
   name: GitHub Codes-Of-Conduct API
   phrasing_intents:
@@ -551,6 +732,7 @@ apis:
   slug: github-codes-of-conduct-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 6
   description: Endpoints to manage Dependabot.
   name: GitHub Dependabot API
   phrasing_intents:
@@ -598,6 +780,7 @@ apis:
   slug: github-dependency-graph-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Emojis API from GitHub — 1 operation(s) for emojis.
   name: GitHub Emojis API
   phrasing_intents:
@@ -606,47 +789,6 @@ apis:
     question: Which emoji shortcodes can I use in issues and comments on my Enterprise Server?
   phrasing_ops: 1
   slug: github-emojis-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Enterprise Administration
-  name: GitHub Enterprise-Admin API
-  phrasing_intents:
-  - id: enterprise-admin/list-global-webhooks
-    intent: List global webhooks on the instance
-    question: Which global webhooks are configured on our GitHub Enterprise Server instance?
-  - id: enterprise-admin/create-global-webhook
-    intent: Create a global webhook
-    question: How do I set up an instance-wide webhook that fires on user and organization events?
-  - id: enterprise-admin/get-global-webhook
-    intent: Get a global webhook's details
-    question: What events and delivery URL is a particular global webhook configured with?
-  - id: enterprise-admin/update-global-webhook
-    intent: Update a global webhook
-    question: How do I change which events an existing global webhook listens to?
-  - id: enterprise-admin/delete-global-webhook
-    intent: Delete a global webhook
-    question: How do I remove an instance-wide webhook we no longer use?
-  - id: enterprise-admin/ping-global-webhook
-    intent: Send a test ping to a global webhook
-    question: How can I test that a global webhook's endpoint is receiving deliveries?
-  - id: enterprise-admin/list-public-keys
-    intent: List SSH public keys across the instance
-    question: Which user SSH public keys exist on our enterprise instance?
-  - id: enterprise-admin/delete-public-key
-    intent: Delete a user's SSH public key
-    question: As a site admin, how do I revoke a compromised SSH public key for a user?
-  phrasing_ops: 121
-  slug: github-enterprise-admin-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: The Enterprise-Admin - Scim API from GitHub — 1 operation(s) for enterprise-admin - scim.
-  name: GitHub Enterprise-Admin - Scim API
-  phrasing_intents:
-  - id: enterprise-admin/list-provisioned-groups-enterprise
-    intent: List SCIM-provisioned groups in an enterprise
-    question: Which groups has our identity provider provisioned into the enterprise over SCIM?
-  phrasing_ops: 1
-  slug: github-enterprise-admin-scim-api
 - baseURL: https://api.github.com
   baseurl_source: declared
   description: Raw Git functionality.
@@ -680,6 +822,7 @@ apis:
   slug: github-git-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Gitignore API from GitHub — 2 operation(s) for gitignore.
   name: GitHub Gitignore API
   phrasing_intents:
@@ -693,6 +836,7 @@ apis:
   slug: github-gitignore-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The GitHub Migrations API lets you migrate data to and from GitHub. It supports organization migrations that export repositories and metadata as downloadable archives, source imports that convert repo
   name: GitHub Migrations API
   phrasing_intents:
@@ -724,37 +868,7 @@ apis:
   slug: github-migrations-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: OAuth Authorizations API
-  name: GitHub Oauth-Authorizations API
-  phrasing_intents:
-  - id: oauth-authorizations/list-grants
-    intent: List the OAuth apps I've granted access
-    question: Which OAuth applications have I granted access to my account?
-  - id: oauth-authorizations/get-grant
-    intent: Get one OAuth grant
-    question: What scopes did I grant a particular OAuth app?
-  - id: oauth-authorizations/delete-grant
-    intent: Revoke an OAuth grant and its tokens
-    question: How do I cut off an OAuth app's access to my account entirely?
-  - id: oauth-authorizations/list-authorizations
-    intent: List my OAuth authorizations
-    question: What OAuth tokens and authorizations exist on my account?
-  - id: oauth-authorizations/create-authorization
-    intent: Create a new OAuth authorization (deprecated)
-    question: Can I still create a personal token through the OAuth Authorizations API?
-  - id: oauth-authorizations/get-or-create-authorization-for-app
-    intent: Get or create an authorization for an OAuth app
-    question: Can I reuse an existing authorization for an OAuth app instead of making a duplicate?
-  - id: oauth-authorizations/get-or-create-authorization-for-app-and-fingerprint
-    intent: Get or create an app authorization by fingerprint
-    question: Can I keep separate authorizations for the same app per device using a fingerprint?
-  - id: oauth-authorizations/get-authorization
-    intent: Get one OAuth authorization
-    question: What scopes and note are attached to one of my authorizations?
-  phrasing_ops: 10
-  slug: github-oauth-authorizations-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
+  conformant_ops: 1
   description: The Oidc API from GitHub — 1 operation(s) for oidc.
   name: GitHub Oidc API
   phrasing_intents:
@@ -768,6 +882,7 @@ apis:
   slug: github-oidc-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 22
   description: The Orgs API from GitHub — 30 operation(s) for orgs.
   name: GitHub Orgs API
   phrasing_intents:
@@ -795,7 +910,7 @@ apis:
   - id: orgs/update-webhook
     intent: Update an organization webhook's events or status
     question: Can I pause an organization webhook without deleting it?
-  phrasing_ops: 49
+  phrasing_ops: 38
   slug: github-orgs-api
 - baseURL: https://api.github.com
   baseurl_source: declared
@@ -830,6 +945,7 @@ apis:
   slug: github-packages-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 3
   description: Interact with GitHub Pull Requests.
   name: GitHub Pulls API
   phrasing_intents:
@@ -861,6 +977,7 @@ apis:
   slug: github-pulls-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Check your current rate limit status
   name: GitHub Rate-Limit API
   phrasing_intents:
@@ -898,10 +1015,11 @@ apis:
   - id: reactions/create-for-issue
     intent: React to an issue
     question: Can I upvote an issue with a reaction through the API?
-  phrasing_ops: 25
+  phrasing_ops: 15
   slug: github-reactions-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 3
   description: The GitHub Secret Scanning API lets you retrieve and manage secret scanning alerts for repositories, organizations, and enterprises. Secret scanning detects tokens, keys, and other credentials acciden
   name: GitHub Secret Scanning API
   phrasing_intents:
@@ -920,13 +1038,11 @@ apis:
   - id: secret-scanning/list-locations-for-alert
     intent: List where a leaked secret was found
     question: In which files and commits was a leaked secret found?
-  - id: secret-scanning/list-alerts-for-enterprise
-    intent: List leaked-secret alerts across an enterprise
-    question: Where have secrets been leaked across all the organizations in our enterprise?
-  phrasing_ops: 6
+  phrasing_ops: 5
   slug: github-secret-scanning-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Interact with GitHub Teams.
   name: GitHub Teams API
   phrasing_intents:
@@ -954,78 +1070,172 @@ apis:
   - id: teams/add-or-update-membership-for-user-in-org
     intent: Add a user to a team or change their role
     question: How do I add someone in my org to a team?
-  phrasing_ops: 63
+  phrasing_ops: 30
   slug: github-teams-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The GitHub Application API API from GitHub — 0 operation(s) for github application api.
-  name: GitHub GitHub Application API
-  slug: github-github-application-api-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints to manage and interact with agent automations.
   name: GitHub Agent Automations API
+  phrasing_intents:
+  - id: agent-automations/list-automations
+    intent: List my agent automations
+    question: Which agent automations have I created across all my repositories?
+  - id: agent-automations/list-repo-automations
+    intent: List automations in a repository
+    question: What agent automations exist in a particular repository?
+  - id: agent-automations/create-repo-automation
+    intent: Create an agent automation in a repository
+    question: How do I create a personal agent automation in a repository?
+  - id: agent-automations/list-available-repo-automation-tools
+    intent: List tools available to automations in a repo
+    question: Which tools can agent automations use in a repository?
+  - id: agent-automations/list-available-repo-automation-triggers
+    intent: List triggers available to automations in a repo
+    question: What event triggers can agent automations in a repository be set up with?
+  - id: agent-automations/get-repo-automation
+    intent: Get an agent automation
+    question: How do I view the configuration of one agent automation?
+  - id: agent-automations/edit-repo-automation
+    intent: Update an agent automation
+    question: How do I change the prompt or triggers of an existing automation?
+  - id: agent-automations/delete-repo-automation
+    intent: Delete an agent automation
+    question: How do I delete an agent automation from a repository?
+  phrasing_ops: 12
   slug: github-agent-automations-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Endpoints to manage and interact with agent tasks.
   name: GitHub Agent Tasks API
+  phrasing_intents:
+  - id: agent-tasks/list-tasks-for-repo
+    intent: List Copilot agent tasks in a repo
+    question: Which Copilot agent tasks have been run in a specific repository?
+  - id: agent-tasks/create-task-in-repo
+    intent: Start a Copilot agent task in a repo
+    question: How do I ask Copilot to write code for my repository?
+  - id: agent-tasks/get-task-by-repo-and-id
+    intent: Get a Copilot agent task in a repo
+    question: What is the status of one agent task in a repository?
+  - id: agent-tasks/list-tasks
+    intent: List my Copilot agent tasks
+    question: What agent tasks have I started across all my repositories?
+  - id: agent-tasks/get-task-by-id
+    intent: Get a Copilot agent task by ID
+    question: How do I see the sessions of one agent task?
+  phrasing_ops: 5
   slug: github-agent-tasks-api
 - baseURL: https://api.github.com
   baseurl_source: declared
+  conformant_ops: 8
   description: Endpoints for Agents secrets and variables.
   name: GitHub Agents API
+  phrasing_intents:
+  - id: agents/list-org-secrets
+    intent: List an organization's agent secrets
+    question: Which agent secrets are configured in my GitHub organization?
+  - id: agents/get-org-public-key
+    intent: Get an organization's public key for agent secrets
+    question: How do I get the public key needed to encrypt an organization agent secret?
+  - id: agents/get-org-secret
+    intent: Get an organization agent secret
+    question: What is the encrypted value of a specific organization agent secret?
+  - id: agents/create-or-update-org-secret
+    intent: Create or update an organization agent secret
+    question: How do I set an encrypted agent secret for my organization?
+  - id: agents/delete-org-secret
+    intent: Delete an organization agent secret
+    question: How do I delete an organization agent secret?
+  - id: agents/list-selected-repos-for-org-secret
+    intent: List repositories with an organization secret
+    question: Which repositories have access to a given organization agent secret?
+  - id: agents/set-selected-repos-for-org-secret
+    intent: Set repositories for an organization secret
+    question: How do I restrict an organization agent secret to specific repositories?
+  - id: agents/add-selected-repo-to-org-secret
+    intent: Add a repository to an organization secret
+    question: How do I give one more repository access to an organization agent secret?
+  phrasing_ops: 30
   slug: github-agents-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: Endpoints to manage campaigns via the REST API.
-  name: GitHub Campaigns API
-  slug: github-campaigns-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Interact with GitHub Classroom.
-  name: GitHub Classroom API
-  slug: github-classroom-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
+  conformant_ops: 1
   description: Insights into reliability, maintainability, and efficiency of your codebase.
   name: GitHub Code Quality API
+  phrasing_intents:
+  - id: code-quality/list-findings-for-repo
+    intent: List code quality findings in a repo
+    question: Which code quality findings exist in my repository?
+  - id: code-quality/get-finding
+    intent: Get one code quality finding
+    question: What does a specific code quality finding report?
+  - id: code-quality/get-setup
+    intent: Get a repository's code quality setup
+    question: What code quality setup is configured for my repository?
+  - id: code-quality/update-setup
+    intent: Update a repository's code quality setup
+    question: How do I change the languages code quality analyzes in a repo?
+  phrasing_ops: 4
   slug: github-code-quality-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: Endpoints to manage Code security using the REST API.
-  name: GitHub Code Security API
-  slug: github-code-security-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Endpoints to manage Codespaces using the REST API.
-  name: GitHub Codespaces API
-  slug: github-codespaces-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Endpoints to manage Copilot using the REST API.
-  name: GitHub Copilot API
-  slug: github-copilot-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
+  conformant_ops: 2
   description: Endpoints to manage Copilot Spaces using the REST API.
   name: GitHub Copilot Spaces API
+  phrasing_intents:
+  - id: copilot-spaces/list-for-org
+    intent: List an organization's Copilot Spaces
+    question: Which Copilot Spaces does my organization own?
+  - id: copilot-spaces/create-for-org
+    intent: Create an organization Copilot Space
+    question: How do I create a shared Copilot Space for my organization?
+  - id: copilot-spaces/get-for-org
+    intent: Get an organization Copilot Space
+    question: What are the details of a specific organization Copilot Space?
+  - id: copilot-spaces/update-for-org
+    intent: Update a Copilot Space in an organization
+    question: How do I change the base role on an organization-owned Copilot Space?
+  - id: copilot-spaces/delete-for-org
+    intent: Delete an organization Copilot Space
+    question: How do I permanently delete an organization Copilot Space?
+  - id: copilot-spaces/list-collaborators-for-org
+    intent: List collaborators on an organization Copilot Space
+    question: Who has access to a specific organization Copilot Space?
+  - id: copilot-spaces/add-collaborator-for-org
+    intent: Add a user or team to an organization Copilot Space
+    question: How do I give a team admin access to an organization-owned Copilot Space?
+  - id: copilot-spaces/update-collaborator-for-org
+    intent: Change a collaborator's role on an org Copilot Space
+    question: Can I demote a team already in an organization Copilot Space?
+  phrasing_ops: 28
   slug: github-copilot-spaces-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Revoke compromised or leaked GitHub credentials.
-  name: GitHub Credentials API
-  slug: github-credentials-api
 - baseURL: https://api.github.com
   baseurl_source: declared
   description: Manage hosted compute networking resources.
   name: GitHub Hosted Compute API
+  phrasing_intents:
+  - id: hosted-compute/list-network-configurations-for-org
+    intent: List hosted compute network configurations
+    question: Which hosted compute network configurations are set up in my organization?
+  - id: hosted-compute/create-network-configuration-for-org
+    intent: Create a hosted compute network configuration
+    question: How do I create a hosted compute network configuration for my organization?
+  - id: hosted-compute/get-network-configuration-for-org
+    intent: Get a hosted compute network configuration
+    question: What compute service and network settings does a specific hosted compute network configuration use?
+  - id: hosted-compute/update-network-configuration-for-org
+    intent: Update a hosted compute network configuration
+    question: How do I change the network settings on an existing hosted compute network configuration?
+  - id: hosted-compute/delete-network-configuration-from-org
+    intent: Delete a hosted compute network configuration
+    question: How do I remove a hosted compute network configuration from my organization?
+  - id: hosted-compute/get-network-settings-for-org
+    intent: Get a hosted compute network settings resource
+    question: What settings are applied to a hosted compute network settings resource?
+  phrasing_ops: 6
   slug: github-hosted-compute-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Owner or admin management of users interactions.
-  name: GitHub Interactions API
-  slug: github-interactions-api
 - baseURL: https://api.github.com
   baseurl_source: declared
   description: Interact with GitHub Merge Queues.
@@ -1033,302 +1243,325 @@ apis:
   slug: github-merge-queue-api
 - baseURL: https://api.github.com
   baseurl_source: declared
-  description: Manage private registry configurations.
-  name: GitHub Private Registries API
-  slug: github-private-registries-api
-- baseURL: https://api.github.com
-  baseurl_source: declared
-  description: Manage security advisories.
-  name: GitHub Security Advisories API
-  slug: github-security-advisories-api
+  description: Endpoints to manage Agent Merge enrollment for pull requests.
+  name: GitHub Agent Merge API
+  phrasing_intents:
+  - id: agent-merge/get-agent-merge-enrollment
+    intent: Get a pull request's Agent Merge config
+    question: Is Agent Merge enabled on a pull request?
+  - id: agent-merge/put-agent-merge-enrollment
+    intent: Set Agent Merge allowed actions on a PR
+    question: How do I let Copilot commit changes on a pull request?
+  - id: agent-merge/delete-agent-merge-enrollment
+    intent: Disable Agent Merge on a pull request
+    question: How do I turn off Agent Merge on a pull request?
+  phrasing_ops: 3
+  slug: github-agent-merge-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Add API from GitHub — 4 operation(s) for add.
+  description: The Add API from GitHub, for add.
   name: GitHub Add API
   slug: github-add-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The All API from GitHub — 4 operation(s) for all.
+  description: The All API from GitHub, for all.
   name: GitHub All API
   slug: github-all-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Applications API from GitHub — 2 operation(s) for applications.
+  description: The Applications API from GitHub, for applications.
   name: GitHub Applications API
   slug: github-applications-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Attribute API from GitHub — 2 operation(s) for attribute.
+  description: The Attribute API from GitHub, for attribute.
   name: GitHub Attribute API
   slug: github-attribute-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Authorization API from GitHub — 4 operation(s) for authorization.
+  description: The Authorization API from GitHub, for authorization.
   name: GitHub Authorization API
   slug: github-authorization-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Authorized API from GitHub — 1 operation(s) for authorized.
+  description: The Authorized API from GitHub, for authorized.
   name: GitHub Authorized API
   slug: github-authorized-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Card API from GitHub — 3 operation(s) for card.
+  description: The Card API from GitHub, for card.
   name: GitHub Card API
   slug: github-card-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Cards API from GitHub — 1 operation(s) for cards.
+  description: The Cards API from GitHub, for cards.
   name: GitHub Cards API
   slug: github-cards-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Collaborators API from GitHub — 2 operation(s) for collaborators.
+  description: The Collaborators API from GitHub, for collaborators.
   name: GitHub Collaborators API
   slug: github-collaborators-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Column API from GitHub — 1 operation(s) for column.
+  description: The Column API from GitHub, for column.
   name: GitHub Column API
   slug: github-column-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Columns API from GitHub — 2 operation(s) for columns.
+  description: The Columns API from GitHub, for columns.
   name: GitHub Columns API
   slug: github-columns-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Configuration API from GitHub — 2 operation(s) for configuration.
+  description: The Configuration API from GitHub, for configuration.
   name: GitHub Configuration API
   slug: github-configuration-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Create API from GitHub — 10 operation(s) for create.
+  description: The Create API from GitHub, for create.
   name: GitHub Create API
   slug: github-create-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Delete API from GitHub — 7 operation(s) for delete.
+  description: The Delete API from GitHub, for delete.
   name: GitHub Delete API
   slug: github-delete-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Disables API from GitHub — 1 operation(s) for disables.
+  description: The Disables API from GitHub, for disables.
   name: GitHub Disables API
   slug: github-disables-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Enterprise API from GitHub — 4 operation(s) for enterprise.
+  description: Enterprise Administration
+  name: GitHub Enterprise Admin API
+  phrasing_intents:
+  - id: enterprise-admin/list-global-webhooks
+    intent: List global webhooks on the instance
+    question: Which global webhooks are configured on our GitHub Enterprise Server instance?
+  - id: enterprise-admin/create-global-webhook
+    intent: Create a global webhook
+    question: How do I set up an instance-wide webhook that fires on user and organization events?
+  - id: enterprise-admin/get-global-webhook
+    intent: Get a global webhook's details
+    question: What events and delivery URL is a particular global webhook configured with?
+  - id: enterprise-admin/update-global-webhook
+    intent: Update a global webhook
+    question: How do I change which events an existing global webhook listens to?
+  - id: enterprise-admin/delete-global-webhook
+    intent: Delete a global webhook
+    question: How do I remove an instance-wide webhook we no longer use?
+  - id: enterprise-admin/ping-global-webhook
+    intent: Send a test ping to a global webhook
+    question: How can I test that a global webhook's endpoint is receiving deliveries?
+  - id: enterprise-admin/list-public-keys
+    intent: List SSH public keys across the instance
+    question: Which user SSH public keys exist on our enterprise instance?
+  - id: enterprise-admin/delete-public-key
+    intent: Delete a user's SSH public key
+    question: As a site admin, how do I revoke a compromised SSH public key for a user?
+  phrasing_ops: 94
+  slug: github-enterprise-admin-api
+- baseURL: https://api.github.com/
+  baseurl_source: declared
+  description: The Enterprise API from GitHub, for enterprise.
   name: GitHub Enterprise API
   slug: github-enterprise-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Existing API from GitHub — 3 operation(s) for existing.
+  description: The Existing API from GitHub, for existing.
   name: GitHub Existing API
   slug: github-existing-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Fingerprint API from GitHub — 1 operation(s) for fingerprint.
+  description: The Fingerprint API from GitHub, for fingerprint.
   name: GitHub Fingerprint API
   slug: github-fingerprint-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Get API from GitHub — 14 operation(s) for get.
+  description: The Get API from GitHub, for get.
   name: GitHub Get API
   slug: github-get-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The GitHub Auth API API from GitHub — 0 operation(s) for github auth api.
-  name: GitHub GitHub Auth API
-  slug: github-github-auth-api-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The GitHub Manage API API from GitHub — 0 operation(s) for github manage api.
-  name: GitHub GitHub Manage API
-  slug: github-github-manage-api-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The GitHub Projects API API from GitHub — 0 operation(s) for github projects api.
-  name: GitHub GitHub Projects API
-  slug: github-github-projects-api-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The GitHub SCIM API API from GitHub — 0 operation(s) for github scim api.
-  name: GitHub GitHub SCIM API
-  slug: github-github-scim-api-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The GitHub V3 REST API API from GitHub — 0 operation(s) for github v3 rest api.
-  name: GitHub GitHub V3 REST API
-  slug: github-github-v3-rest-api-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Groups API from GitHub — 2 operation(s) for groups.
+  description: The Groups API from GitHub, for groups.
   name: GitHub Groups API
   slug: github-groups-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Identities API from GitHub — 1 operation(s) for identities.
+  description: The Identities API from GitHub, for identities.
   name: GitHub Identities API
   slug: github-identities-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Impersonation API from GitHub — 1 operation(s) for impersonation.
+  description: The Impersonation API from GitHub, for impersonation.
   name: GitHub Impersonation API
   slug: github-impersonation-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Information API from GitHub — 2 operation(s) for information.
+  description: The Information API from GitHub, for information.
   name: GitHub Information API
   slug: github-information-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Keys API from GitHub — 1 operation(s) for keys.
+  description: The Keys API from GitHub, for keys.
   name: GitHub Keys API
   slug: github-keys-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Legacy API from GitHub — 2 operation(s) for legacy.
+  description: The Legacy API from GitHub, for legacy.
   name: GitHub Legacy API
   slug: github-legacy-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Lists API from GitHub — 11 operation(s) for lists.
+  description: The Lists API from GitHub, for lists.
   name: GitHub Lists API
   slug: github-lists-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Move API from GitHub — 2 operation(s) for move.
+  description: The Move API from GitHub, for move.
   name: GitHub Move API
   slug: github-move-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Node API from GitHub — 1 operation(s) for node.
+  description: The Node API from GitHub, for node.
   name: GitHub Node API
   slug: github-node-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Nodes API from GitHub — 3 operation(s) for nodes.
+  description: The Nodes API from GitHub, for nodes.
   name: GitHub Nodes API
   slug: github-nodes-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The OAuth API from GitHub — 1 operation(s) for oauth.
+  description: The OAuth API from GitHub, for oauth.
   name: GitHub OAuth API
   slug: github-oauth-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Organizations API from GitHub — 1 operation(s) for organizations.
+  description: OAuth Authorizations API
+  name: GitHub OAuth Authorizations API
+  phrasing_intents:
+  - id: oauth-authorizations/list-grants
+    intent: List the OAuth apps I've granted access
+    question: Which OAuth applications have I granted access to my account?
+  - id: oauth-authorizations/get-grant
+    intent: Get one OAuth grant
+    question: What scopes did I grant a particular OAuth app?
+  - id: oauth-authorizations/delete-grant
+    intent: Revoke an OAuth grant and its tokens
+    question: How do I cut off an OAuth app's access to my account entirely?
+  phrasing_ops: 3
+  slug: github-oauth-authorizations-api
+- baseURL: https://api.github.com/
+  baseurl_source: declared
+  description: The Organizations API from GitHub, for organizations.
   name: GitHub Organizations API
   slug: github-organizations-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Permission API from GitHub — 1 operation(s) for permission.
+  description: The Permission API from GitHub, for permission.
   name: GitHub Permission API
   slug: github-permission-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Permissions API from GitHub — 2 operation(s) for permissions.
+  description: The Permissions API from GitHub, for permissions.
   name: GitHub Permissions API
   slug: github-permissions-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Project API from GitHub — 1 operation(s) for project.
+  description: The Project API from GitHub, for project.
   name: GitHub Project API
   slug: github-project-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Provision API from GitHub — 2 operation(s) for provision.
+  description: The Provision API from GitHub, for provision.
   name: GitHub Provision API
   slug: github-provision-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Provisioned API from GitHub — 4 operation(s) for provisioned.
+  description: The Provisioned API from GitHub, for provisioned.
   name: GitHub Provisioned API
   slug: github-provisioned-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Provisioning API from GitHub — 2 operation(s) for provisioning.
+  description: The Provisioning API from GitHub, for provisioning.
   name: GitHub Provisioning API
   slug: github-provisioning-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Releases API from GitHub — 1 operation(s) for releases.
-  name: GitHub Releases API
-  slug: github-releases-api
-- baseURL: https://api.github.com/
-  baseurl_source: declared
-  description: The Remove API from GitHub — 4 operation(s) for remove.
+  description: The Remove API from GitHub, for remove.
   name: GitHub Remove API
   slug: github-remove-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Replicas API from GitHub — 1 operation(s) for replicas.
+  description: The Replicas API from GitHub, for replicas.
   name: GitHub Replicas API
   slug: github-replicas-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Repositories API from GitHub — 1 operation(s) for repositories.
+  description: The Repositories API from GitHub, for repositories.
   name: GitHub Repositories API
   slug: github-repositories-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Running API from GitHub — 1 operation(s) for running.
+  description: The Running API from GitHub, for running.
   name: GitHub Running API
   slug: github-running-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The SCIM API from GitHub — 4 operation(s) for scim.
+  description: The SCIM API from GitHub, for scim.
   name: GitHub SCIM API
   slug: github-scim-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Sets API from GitHub — 3 operation(s) for sets.
+  description: The Sets API from GitHub, for sets.
   name: GitHub Sets API
   slug: github-sets-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Settings API from GitHub — 1 operation(s) for settings.
+  description: The Settings API from GitHub, for settings.
   name: GitHub Settings API
   slug: github-settings-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Setup API from GitHub — 1 operation(s) for setup.
+  description: The Setup API from GitHub, for setup.
   name: GitHub Setup API
   slug: github-setup-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Single API from GitHub — 1 operation(s) for single.
+  description: The Single API from GitHub, for single.
   name: GitHub Single API
   slug: github-single-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Specific API from GitHub — 2 operation(s) for specific.
+  description: The Specific API from GitHub, for specific.
   name: GitHub Specific API
   slug: github-specific-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The SSH API from GitHub — 1 operation(s) for ssh.
+  description: The SSH API from GitHub, for ssh.
   name: GitHub SSH API
   slug: github-ssh-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Status API from GitHub — 1 operation(s) for status.
+  description: The Status API from GitHub, for status.
   name: GitHub Status API
   slug: github-status-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Tokens API from GitHub — 1 operation(s) for tokens.
+  description: The Tokens API from GitHub, for tokens.
   name: GitHub Tokens API
   slug: github-tokens-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Update API from GitHub — 8 operation(s) for update.
+  description: The Update API from GitHub, for update.
   name: GitHub Update API
   slug: github-update-api
 - baseURL: https://api.github.com/
   baseurl_source: declared
-  description: The Versions API from GitHub — 1 operation(s) for versions.
+  description: The Versions API from GitHub, for versions.
   name: GitHub Versions API
   slug: github-versions-api
 arazzos:
@@ -1392,7 +1625,7 @@ arazzos:
 - description: Confirm a head branch exists, then merge it into a base branch.
   name: GitHub Verify a Branch and Merge It
   slug: github-verify-and-merge-branch-workflow
-artifact_total: 1454
+artifact_total: 1479
 asyncapis:
 - description: GitHub Webhooks deliver HTTP POST payloads to a configured URL whenever specified events occur on GitHub, such as pushes, pull requests, issues, releases, and more. Webhooks can be configured at the r
   name: GitHub Webhooks
@@ -2985,791 +3218,817 @@ common:
   url: json-ld/github-context.jsonld
 - group: agent
   title: ''
-  type: AgentSkills
-  url: https://github.com/github/Skills-Based-Volunteering-Public
-- group: agent
-  title: ''
   type: LlmsText
   url: https://docs.github.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/github/terms/github-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/github-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/github/privacy/github-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/github-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/github/deprecation/github-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/github-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/github/eligibility/github-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/github-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/github/ai-preferences/github-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/github-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/github/data-license/github-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/github-data-license.yml
 created: 2024/04/14
 description: The GitHub REST API allows developers to programmatically interact with GitHub resources including repositories, users, organizations, pull requests, issues, and more.
 examples:
 - key_count: 7
-  name: Github App Api Application Grant Example
+  name: GitHub App Api Application Grant Example
   slug: github-app-api-application-grant-example
 - key_count: 10
-  name: Github App Api Authorization Example
+  name: GitHub App Api Authorization Example
   slug: github-app-api-authorization-example
 - key_count: 10
-  name: Github App Api Hook Delivery Example
+  name: GitHub App Api Hook Delivery Example
   slug: github-app-api-hook-delivery-example
 - key_count: 10
-  name: Github App Api Installation Example
+  name: GitHub App Api Installation Example
   slug: github-app-api-installation-example
 - key_count: 10
-  name: Github App Api Integration Example
+  name: GitHub App Api Integration Example
   slug: github-app-api-integration-example
 - key_count: 4
-  name: Github App Api Webhook Config Example
+  name: GitHub App Api Webhook Config Example
   slug: github-app-api-webhook-config-example
 - key_count: 10
-  name: Github Auth Api Global Hook 2 Example
+  name: GitHub Auth Api Global Hook 2 Example
   slug: github-auth-api-global-hook-2-example
 - key_count: 10
-  name: Github Auth Api Global Hook Example
+  name: GitHub Auth Api Global Hook Example
   slug: github-auth-api-global-hook-example
 - key_count: 10
-  name: Github Auth Api Ldap Mapping Team Example
+  name: GitHub Auth Api Ldap Mapping Team Example
   slug: github-auth-api-ldap-mapping-team-example
 - key_count: 10
-  name: Github Auth Api Ldap Mapping User Example
+  name: GitHub Auth Api Ldap Mapping User Example
   slug: github-auth-api-ldap-mapping-user-example
 - key_count: 10
-  name: Github Auth Api Organization Simple Example
+  name: GitHub Auth Api Organization Simple Example
   slug: github-auth-api-organization-simple-example
 - key_count: 9
-  name: Github Auth Api Pre Receive Environment Example
+  name: GitHub Auth Api Pre Receive Environment Example
   slug: github-auth-api-pre-receive-environment-example
 - key_count: 10
-  name: Github Auth Api Public Key Full Example
+  name: GitHub Auth Api Public Key Full Example
   slug: github-auth-api-public-key-full-example
 - key_count: 10
-  name: Github Auth Api Root Example
+  name: GitHub Auth Api Root Example
   slug: github-auth-api-root-example
 - key_count: 5
-  name: Github Code Of Conduct Api Code Of Conduct Example
+  name: GitHub Code Of Conduct Api Code Of Conduct Example
   slug: github-code-of-conduct-api-code-of-conduct-example
 - key_count: 7
-  name: Github Code Of Conduct Api Webhook Branch Protection Rule Created Example
+  name: GitHub Code Of Conduct Api Webhook Branch Protection Rule Created Example
   slug: github-code-of-conduct-api-webhook-branch-protection-rule-created-example
 - key_count: 7
-  name: Github Code Of Conduct Api Webhook Branch Protection Rule Deleted Example
+  name: GitHub Code Of Conduct Api Webhook Branch Protection Rule Deleted Example
   slug: github-code-of-conduct-api-webhook-branch-protection-rule-deleted-example
 - key_count: 8
-  name: Github Code Of Conduct Api Webhook Branch Protection Rule Edited Example
+  name: GitHub Code Of Conduct Api Webhook Branch Protection Rule Edited Example
   slug: github-code-of-conduct-api-webhook-branch-protection-rule-edited-example
 - key_count: 9
-  name: Github Code Of Conduct Api Webhook Cache Sync Example
+  name: GitHub Code Of Conduct Api Webhook Cache Sync Example
   slug: github-code-of-conduct-api-webhook-cache-sync-example
 - key_count: 6
-  name: Github Code Of Conduct Api Webhook Check Run Completed Example
+  name: GitHub Code Of Conduct Api Webhook Check Run Completed Example
   slug: github-code-of-conduct-api-webhook-check-run-completed-example
 - key_count: 1
-  name: Github Code Of Conduct Api Webhook Check Run Completed Form Encoded Example
+  name: GitHub Code Of Conduct Api Webhook Check Run Completed Form Encoded Example
   slug: github-code-of-conduct-api-webhook-check-run-completed-form-encoded-example
 - key_count: 6
-  name: Github Code Of Conduct Api Webhook Check Run Created Example
+  name: GitHub Code Of Conduct Api Webhook Check Run Created Example
   slug: github-code-of-conduct-api-webhook-check-run-created-example
 - key_count: 5
-  name: Github Codes Code Of Conduct Example
+  name: GitHub Codes Code Of Conduct Example
   slug: github-codes-code-of-conduct-example
 - key_count: 10
-  name: Github Commit Example
+  name: GitHub Commit Example
   slug: github-commit-example
 - key_count: 7
-  name: Github Emojis Webhook Branch Protection Rule Created Example
+  name: GitHub Emojis Webhook Branch Protection Rule Created Example
   slug: github-emojis-webhook-branch-protection-rule-created-example
 - key_count: 7
-  name: Github Emojis Webhook Branch Protection Rule Deleted Example
+  name: GitHub Emojis Webhook Branch Protection Rule Deleted Example
   slug: github-emojis-webhook-branch-protection-rule-deleted-example
 - key_count: 8
-  name: Github Emojis Webhook Branch Protection Rule Edited Example
+  name: GitHub Emojis Webhook Branch Protection Rule Edited Example
   slug: github-emojis-webhook-branch-protection-rule-edited-example
 - key_count: 9
-  name: Github Emojis Webhook Cache Sync Example
+  name: GitHub Emojis Webhook Cache Sync Example
   slug: github-emojis-webhook-cache-sync-example
 - key_count: 6
-  name: Github Emojis Webhook Check Run Completed Example
+  name: GitHub Emojis Webhook Check Run Completed Example
   slug: github-emojis-webhook-check-run-completed-example
 - key_count: 1
-  name: Github Emojis Webhook Check Run Completed Form Encoded Example
+  name: GitHub Emojis Webhook Check Run Completed Form Encoded Example
   slug: github-emojis-webhook-check-run-completed-form-encoded-example
 - key_count: 10
-  name: Github Events Api Global Hook 2 Example
+  name: GitHub Events Api Global Hook 2 Example
   slug: github-events-api-global-hook-2-example
 - key_count: 10
-  name: Github Events Api Global Hook Example
+  name: GitHub Events Api Global Hook Example
   slug: github-events-api-global-hook-example
 - key_count: 10
-  name: Github Events Api Ldap Mapping Team Example
+  name: GitHub Events Api Ldap Mapping Team Example
   slug: github-events-api-ldap-mapping-team-example
 - key_count: 10
-  name: Github Events Api Ldap Mapping User Example
+  name: GitHub Events Api Ldap Mapping User Example
   slug: github-events-api-ldap-mapping-user-example
 - key_count: 10
-  name: Github Events Api Organization Simple Example
+  name: GitHub Events Api Organization Simple Example
   slug: github-events-api-organization-simple-example
 - key_count: 9
-  name: Github Events Api Pre Receive Environment Example
+  name: GitHub Events Api Pre Receive Environment Example
   slug: github-events-api-pre-receive-environment-example
 - key_count: 10
-  name: Github Events Api Public Key Full Example
+  name: GitHub Events Api Public Key Full Example
   slug: github-events-api-public-key-full-example
 - key_count: 10
-  name: Github Events Api Root Example
+  name: GitHub Events Api Root Example
   slug: github-events-api-root-example
 - key_count: 10
-  name: Github Feeds Feed Example
+  name: GitHub Feeds Feed Example
   slug: github-feeds-feed-example
 - key_count: 7
-  name: Github Feeds Webhook Branch Protection Rule Created Example
+  name: GitHub Feeds Webhook Branch Protection Rule Created Example
   slug: github-feeds-webhook-branch-protection-rule-created-example
 - key_count: 7
-  name: Github Feeds Webhook Branch Protection Rule Deleted Example
+  name: GitHub Feeds Webhook Branch Protection Rule Deleted Example
   slug: github-feeds-webhook-branch-protection-rule-deleted-example
 - key_count: 8
-  name: Github Feeds Webhook Branch Protection Rule Edited Example
+  name: GitHub Feeds Webhook Branch Protection Rule Edited Example
   slug: github-feeds-webhook-branch-protection-rule-edited-example
 - key_count: 9
-  name: Github Feeds Webhook Cache Sync Example
+  name: GitHub Feeds Webhook Cache Sync Example
   slug: github-feeds-webhook-cache-sync-example
 - key_count: 6
-  name: Github Feeds Webhook Check Run Completed Example
+  name: GitHub Feeds Webhook Check Run Completed Example
   slug: github-feeds-webhook-check-run-completed-example
 - key_count: 10
-  name: Github Gists Base Gist Example
+  name: GitHub Gists Base Gist Example
   slug: github-gists-base-gist-example
 - key_count: 4
-  name: Github Gists Basic Error Example
+  name: GitHub Gists Basic Error Example
   slug: github-gists-basic-error-example
 - key_count: 8
-  name: Github Gists Gist Comment Example
+  name: GitHub Gists Gist Comment Example
   slug: github-gists-gist-comment-example
 - key_count: 5
-  name: Github Gists Gist Commit Example
+  name: GitHub Gists Gist Commit Example
   slug: github-gists-gist-commit-example
 - key_count: 10
-  name: Github Gists Gist Simple Example
+  name: GitHub Gists Gist Simple Example
   slug: github-gists-gist-simple-example
 - key_count: 10
-  name: Github Gists Public User Example
+  name: GitHub Gists Public User Example
   slug: github-gists-public-user-example
 - key_count: 3
-  name: Github Gists Validation Error Example
+  name: GitHub Gists Validation Error Example
   slug: github-gists-validation-error-example
 - key_count: 7
-  name: Github Gists Webhook Branch Protection Rule Created Example
+  name: GitHub Gists Webhook Branch Protection Rule Created Example
   slug: github-gists-webhook-branch-protection-rule-created-example
 - key_count: 2
-  name: Github Gitignore Templates Gitignore Template Example
+  name: GitHub Gitignore Templates Gitignore Template Example
   slug: github-gitignore-templates-gitignore-template-example
 - key_count: 7
-  name: Github Gitignore Templates Webhook Branch Protection Rule Created Example
+  name: GitHub Gitignore Templates Webhook Branch Protection Rule Created Example
   slug: github-gitignore-templates-webhook-branch-protection-rule-created-example
 - key_count: 7
-  name: Github Gitignore Templates Webhook Branch Protection Rule Deleted Example
+  name: GitHub Gitignore Templates Webhook Branch Protection Rule Deleted Example
   slug: github-gitignore-templates-webhook-branch-protection-rule-deleted-example
 - key_count: 8
-  name: Github Gitignore Templates Webhook Branch Protection Rule Edited Example
+  name: GitHub Gitignore Templates Webhook Branch Protection Rule Edited Example
   slug: github-gitignore-templates-webhook-branch-protection-rule-edited-example
 - key_count: 9
-  name: Github Gitignore Templates Webhook Cache Sync Example
+  name: GitHub Gitignore Templates Webhook Cache Sync Example
   slug: github-gitignore-templates-webhook-cache-sync-example
 - key_count: 6
-  name: Github Gitignore Templates Webhook Check Run Completed Example
+  name: GitHub Gitignore Templates Webhook Check Run Completed Example
   slug: github-gitignore-templates-webhook-check-run-completed-example
 - key_count: 1
-  name: Github Gitignore Templates Webhook Check Run Completed Form Encoded Example
+  name: GitHub Gitignore Templates Webhook Check Run Completed Form Encoded Example
   slug: github-gitignore-templates-webhook-check-run-completed-form-encoded-example
 - key_count: 6
-  name: Github Gitignore Templates Webhook Check Run Created Example
+  name: GitHub Gitignore Templates Webhook Check Run Created Example
   slug: github-gitignore-templates-webhook-check-run-created-example
 - key_count: 10
-  name: Github Installation App Permissions Example
+  name: GitHub Installation App Permissions Example
   slug: github-installation-app-permissions-example
 - key_count: 4
-  name: Github Installation Basic Error Example
+  name: GitHub Installation Basic Error Example
   slug: github-installation-basic-error-example
 - key_count: 10
-  name: Github Installation Installation Example
+  name: GitHub Installation Installation Example
   slug: github-installation-installation-example
 - key_count: 8
-  name: Github Installation Installation Token Example
+  name: GitHub Installation Installation Token Example
   slug: github-installation-installation-token-example
 - key_count: 5
-  name: Github Installation Integration Installation Request Example
+  name: GitHub Installation Integration Installation Request Example
   slug: github-installation-integration-installation-request-example
 - key_count: 3
-  name: Github Installation Validation Error Example
+  name: GitHub Installation Validation Error Example
   slug: github-installation-validation-error-example
 - key_count: 7
-  name: Github Installation Webhook Branch Protection Rule Created Example
+  name: GitHub Installation Webhook Branch Protection Rule Created Example
   slug: github-installation-webhook-branch-protection-rule-created-example
 - key_count: 7
-  name: Github Installation Webhook Branch Protection Rule Deleted Example
+  name: GitHub Installation Webhook Branch Protection Rule Deleted Example
   slug: github-installation-webhook-branch-protection-rule-deleted-example
 - key_count: 10
-  name: Github Issue Example
+  name: GitHub Issue Example
   slug: github-issue-example
 - key_count: 10
-  name: Github Issues Api Global Hook 2 Example
+  name: GitHub Issues Api Global Hook 2 Example
   slug: github-issues-api-global-hook-2-example
 - key_count: 10
-  name: Github Issues Api Global Hook Example
+  name: GitHub Issues Api Global Hook Example
   slug: github-issues-api-global-hook-example
 - key_count: 10
-  name: Github Issues Api Ldap Mapping Team Example
+  name: GitHub Issues Api Ldap Mapping Team Example
   slug: github-issues-api-ldap-mapping-team-example
 - key_count: 10
-  name: Github Issues Api Ldap Mapping User Example
+  name: GitHub Issues Api Ldap Mapping User Example
   slug: github-issues-api-ldap-mapping-user-example
 - key_count: 10
-  name: Github Issues Api Organization Simple Example
+  name: GitHub Issues Api Organization Simple Example
   slug: github-issues-api-organization-simple-example
 - key_count: 9
-  name: Github Issues Api Pre Receive Environment Example
+  name: GitHub Issues Api Pre Receive Environment Example
   slug: github-issues-api-pre-receive-environment-example
 - key_count: 10
-  name: Github Issues Api Public Key Full Example
+  name: GitHub Issues Api Public Key Full Example
   slug: github-issues-api-public-key-full-example
 - key_count: 10
-  name: Github Issues Api Root Example
+  name: GitHub Issues Api Root Example
   slug: github-issues-api-root-example
 - key_count: 4
-  name: Github Licenses Basic Error Example
+  name: GitHub Licenses Basic Error Example
   slug: github-licenses-basic-error-example
 - key_count: 10
-  name: Github Licenses License Example
+  name: GitHub Licenses License Example
   slug: github-licenses-license-example
 - key_count: 7
-  name: Github Licenses Webhook Branch Protection Rule Created Example
+  name: GitHub Licenses Webhook Branch Protection Rule Created Example
   slug: github-licenses-webhook-branch-protection-rule-created-example
 - key_count: 7
-  name: Github Licenses Webhook Branch Protection Rule Deleted Example
+  name: GitHub Licenses Webhook Branch Protection Rule Deleted Example
   slug: github-licenses-webhook-branch-protection-rule-deleted-example
 - key_count: 8
-  name: Github Licenses Webhook Branch Protection Rule Edited Example
+  name: GitHub Licenses Webhook Branch Protection Rule Edited Example
   slug: github-licenses-webhook-branch-protection-rule-edited-example
 - key_count: 9
-  name: Github Licenses Webhook Cache Sync Example
+  name: GitHub Licenses Webhook Cache Sync Example
   slug: github-licenses-webhook-cache-sync-example
 - key_count: 6
-  name: Github Licenses Webhook Check Run Completed Example
+  name: GitHub Licenses Webhook Check Run Completed Example
   slug: github-licenses-webhook-check-run-completed-example
 - key_count: 1
-  name: Github Licenses Webhook Check Run Completed Form Encoded Example
+  name: GitHub Licenses Webhook Check Run Completed Form Encoded Example
   slug: github-licenses-webhook-check-run-completed-form-encoded-example
 - key_count: 2
-  name: Github Manage Ghes Config Nodes Example
+  name: GitHub Manage Ghes Config Nodes Example
   slug: github-manage-ghes-config-nodes-example
 - key_count: 2
-  name: Github Manage Ghes Replication Status Example
+  name: GitHub Manage Ghes Replication Status Example
   slug: github-manage-ghes-replication-status-example
 - key_count: 7
-  name: Github Manage Webhook Branch Protection Rule Created Example
+  name: GitHub Manage Webhook Branch Protection Rule Created Example
   slug: github-manage-webhook-branch-protection-rule-created-example
 - key_count: 7
-  name: Github Manage Webhook Branch Protection Rule Deleted Example
+  name: GitHub Manage Webhook Branch Protection Rule Deleted Example
   slug: github-manage-webhook-branch-protection-rule-deleted-example
 - key_count: 8
-  name: Github Manage Webhook Branch Protection Rule Edited Example
+  name: GitHub Manage Webhook Branch Protection Rule Edited Example
   slug: github-manage-webhook-branch-protection-rule-edited-example
 - key_count: 9
-  name: Github Manage Webhook Cache Sync Example
+  name: GitHub Manage Webhook Cache Sync Example
   slug: github-manage-webhook-cache-sync-example
 - key_count: 6
-  name: Github Manage Webhook Check Run Completed Example
+  name: GitHub Manage Webhook Check Run Completed Example
   slug: github-manage-webhook-check-run-completed-example
 - key_count: 7
-  name: Github Markdown Webhook Branch Protection Rule Created Example
+  name: GitHub Markdown Webhook Branch Protection Rule Created Example
   slug: github-markdown-webhook-branch-protection-rule-created-example
 - key_count: 7
-  name: Github Markdown Webhook Branch Protection Rule Deleted Example
+  name: GitHub Markdown Webhook Branch Protection Rule Deleted Example
   slug: github-markdown-webhook-branch-protection-rule-deleted-example
 - key_count: 8
-  name: Github Markdown Webhook Branch Protection Rule Edited Example
+  name: GitHub Markdown Webhook Branch Protection Rule Edited Example
   slug: github-markdown-webhook-branch-protection-rule-edited-example
 - key_count: 9
-  name: Github Markdown Webhook Cache Sync Example
+  name: GitHub Markdown Webhook Cache Sync Example
   slug: github-markdown-webhook-cache-sync-example
 - key_count: 6
-  name: Github Markdown Webhook Check Run Completed Example
+  name: GitHub Markdown Webhook Check Run Completed Example
   slug: github-markdown-webhook-check-run-completed-example
 - key_count: 1
-  name: Github Markdown Webhook Check Run Completed Form Encoded Example
+  name: GitHub Markdown Webhook Check Run Completed Form Encoded Example
   slug: github-markdown-webhook-check-run-completed-form-encoded-example
 - key_count: 6
-  name: Github Markdown Webhook Check Run Created Example
+  name: GitHub Markdown Webhook Check Run Created Example
   slug: github-markdown-webhook-check-run-created-example
 - key_count: 1
-  name: Github Markdown Webhook Check Run Created Form Encoded Example
+  name: GitHub Markdown Webhook Check Run Created Form Encoded Example
   slug: github-markdown-webhook-check-run-created-form-encoded-example
 - key_count: 5
-  name: Github Meta Api Overview Example
+  name: GitHub Meta Api Overview Example
   slug: github-meta-api-overview-example
 - key_count: 7
-  name: Github Meta Webhook Branch Protection Rule Created Example
+  name: GitHub Meta Webhook Branch Protection Rule Created Example
   slug: github-meta-webhook-branch-protection-rule-created-example
 - key_count: 7
-  name: Github Meta Webhook Branch Protection Rule Deleted Example
+  name: GitHub Meta Webhook Branch Protection Rule Deleted Example
   slug: github-meta-webhook-branch-protection-rule-deleted-example
 - key_count: 8
-  name: Github Meta Webhook Branch Protection Rule Edited Example
+  name: GitHub Meta Webhook Branch Protection Rule Edited Example
   slug: github-meta-webhook-branch-protection-rule-edited-example
 - key_count: 9
-  name: Github Meta Webhook Cache Sync Example
+  name: GitHub Meta Webhook Cache Sync Example
   slug: github-meta-webhook-cache-sync-example
 - key_count: 6
-  name: Github Meta Webhook Check Run Completed Example
+  name: GitHub Meta Webhook Check Run Completed Example
   slug: github-meta-webhook-check-run-completed-example
 - key_count: 1
-  name: Github Meta Webhook Check Run Completed Form Encoded Example
+  name: GitHub Meta Webhook Check Run Completed Form Encoded Example
   slug: github-meta-webhook-check-run-completed-form-encoded-example
 - key_count: 6
-  name: Github Meta Webhook Check Run Created Example
+  name: GitHub Meta Webhook Check Run Created Example
   slug: github-meta-webhook-check-run-created-example
 - key_count: 4
-  name: Github Networks Basic Error Example
+  name: GitHub Networks Basic Error Example
   slug: github-networks-basic-error-example
 - key_count: 8
-  name: Github Networks Event Example
+  name: GitHub Networks Event Example
   slug: github-networks-event-example
 - key_count: 7
-  name: Github Networks Webhook Branch Protection Rule Created Example
+  name: GitHub Networks Webhook Branch Protection Rule Created Example
   slug: github-networks-webhook-branch-protection-rule-created-example
 - key_count: 7
-  name: Github Networks Webhook Branch Protection Rule Deleted Example
+  name: GitHub Networks Webhook Branch Protection Rule Deleted Example
   slug: github-networks-webhook-branch-protection-rule-deleted-example
 - key_count: 8
-  name: Github Networks Webhook Branch Protection Rule Edited Example
+  name: GitHub Networks Webhook Branch Protection Rule Edited Example
   slug: github-networks-webhook-branch-protection-rule-edited-example
 - key_count: 9
-  name: Github Networks Webhook Cache Sync Example
+  name: GitHub Networks Webhook Cache Sync Example
   slug: github-networks-webhook-cache-sync-example
 - key_count: 6
-  name: Github Networks Webhook Check Run Completed Example
+  name: GitHub Networks Webhook Check Run Completed Example
   slug: github-networks-webhook-check-run-completed-example
 - key_count: 1
-  name: Github Networks Webhook Check Run Completed Form Encoded Example
+  name: GitHub Networks Webhook Check Run Completed Form Encoded Example
   slug: github-networks-webhook-check-run-completed-form-encoded-example
 - key_count: 4
-  name: Github Notifications Basic Error Example
+  name: GitHub Notifications Basic Error Example
   slug: github-notifications-basic-error-example
 - key_count: 9
-  name: Github Notifications Thread Example
+  name: GitHub Notifications Thread Example
   slug: github-notifications-thread-example
 - key_count: 7
-  name: Github Notifications Thread Subscription Example
+  name: GitHub Notifications Thread Subscription Example
   slug: github-notifications-thread-subscription-example
 - key_count: 7
-  name: Github Notifications Webhook Branch Protection Rule Created Example
+  name: GitHub Notifications Webhook Branch Protection Rule Created Example
   slug: github-notifications-webhook-branch-protection-rule-created-example
 - key_count: 7
-  name: Github Notifications Webhook Branch Protection Rule Deleted Example
+  name: GitHub Notifications Webhook Branch Protection Rule Deleted Example
   slug: github-notifications-webhook-branch-protection-rule-deleted-example
 - key_count: 8
-  name: Github Notifications Webhook Branch Protection Rule Edited Example
+  name: GitHub Notifications Webhook Branch Protection Rule Edited Example
   slug: github-notifications-webhook-branch-protection-rule-edited-example
 - key_count: 9
-  name: Github Notifications Webhook Cache Sync Example
+  name: GitHub Notifications Webhook Cache Sync Example
   slug: github-notifications-webhook-cache-sync-example
 - key_count: 6
-  name: Github Notifications Webhook Check Run Completed Example
+  name: GitHub Notifications Webhook Check Run Completed Example
   slug: github-notifications-webhook-check-run-completed-example
 - key_count: 10
-  name: Github Openapi Global Hook 2 Example
+  name: GitHub Openapi Global Hook 2 Example
   slug: github-openapi-global-hook-2-example
 - key_count: 10
-  name: Github Openapi Global Hook Example
+  name: GitHub Openapi Global Hook Example
   slug: github-openapi-global-hook-example
 - key_count: 10
-  name: Github Openapi Ldap Mapping Team Example
+  name: GitHub Openapi Ldap Mapping Team Example
   slug: github-openapi-ldap-mapping-team-example
 - key_count: 10
-  name: Github Openapi Ldap Mapping User Example
+  name: GitHub Openapi Ldap Mapping User Example
   slug: github-openapi-ldap-mapping-user-example
 - key_count: 10
-  name: Github Openapi Organization Simple Example
+  name: GitHub Openapi Organization Simple Example
   slug: github-openapi-organization-simple-example
 - key_count: 9
-  name: Github Openapi Pre Receive Environment Example
+  name: GitHub Openapi Pre Receive Environment Example
   slug: github-openapi-pre-receive-environment-example
 - key_count: 10
-  name: Github Openapi Public Key Full Example
+  name: GitHub Openapi Public Key Full Example
   slug: github-openapi-public-key-full-example
 - key_count: 10
-  name: Github Openapi Root Example
+  name: GitHub Openapi Root Example
   slug: github-openapi-root-example
 - key_count: 10
-  name: Github Organization Example
+  name: GitHub Organization Example
   slug: github-organization-example
 - key_count: 4
-  name: Github Organizations Basic Error Example
+  name: GitHub Organizations Basic Error Example
   slug: github-organizations-basic-error-example
 - key_count: 8
-  name: Github Organizations Organization Custom Repository Role Example
+  name: GitHub Organizations Organization Custom Repository Role Example
   slug: github-organizations-organization-custom-repository-role-example
 - key_count: 10
-  name: Github Organizations Organization Full Example
+  name: GitHub Organizations Organization Full Example
   slug: github-organizations-organization-full-example
 - key_count: 10
-  name: Github Organizations Organization Simple Example
+  name: GitHub Organizations Organization Simple Example
   slug: github-organizations-organization-simple-example
 - key_count: 6
-  name: Github Organizations Scim Error Example
+  name: GitHub Organizations Scim Error Example
   slug: github-organizations-scim-error-example
 - key_count: 10
-  name: Github Organizations Simple User Example
+  name: GitHub Organizations Simple User Example
   slug: github-organizations-simple-user-example
 - key_count: 3
-  name: Github Organizations Validation Error Example
+  name: GitHub Organizations Validation Error Example
   slug: github-organizations-validation-error-example
 - key_count: 3
-  name: Github Organizations Validation Error Simple Example
+  name: GitHub Organizations Validation Error Simple Example
   slug: github-organizations-validation-error-simple-example
 - key_count: 4
-  name: Github Projects Basic Error Example
+  name: GitHub Projects Basic Error Example
   slug: github-projects-basic-error-example
 - key_count: 10
-  name: Github Projects Project Card Example
+  name: GitHub Projects Project Card Example
   slug: github-projects-project-card-example
 - key_count: 2
-  name: Github Projects Project Collaborator Permission Example
+  name: GitHub Projects Project Collaborator Permission Example
   slug: github-projects-project-collaborator-permission-example
 - key_count: 8
-  name: Github Projects Project Column Example
+  name: GitHub Projects Project Column Example
   slug: github-projects-project-column-example
 - key_count: 10
-  name: Github Projects Project Example
+  name: GitHub Projects Project Example
   slug: github-projects-project-example
 - key_count: 10
-  name: Github Projects Team Project Example
+  name: GitHub Projects Team Project Example
   slug: github-projects-team-project-example
 - key_count: 3
-  name: Github Projects Validation Error Example
+  name: GitHub Projects Validation Error Example
   slug: github-projects-validation-error-example
 - key_count: 3
-  name: Github Projects Validation Error Simple Example
+  name: GitHub Projects Validation Error Simple Example
   slug: github-projects-validation-error-simple-example
 - key_count: 10
-  name: Github Pull Request Example
+  name: GitHub Pull Request Example
   slug: github-pull-request-example
 - key_count: 4
-  name: Github Rate Limit  Basic Error Example
+  name: GitHub Rate Limit  Basic Error Example
   slug: github-rate-limit--basic-error-example
 - key_count: 4
-  name: Github Rate Limit  Rate Limit Example
+  name: GitHub Rate Limit  Rate Limit Example
   slug: github-rate-limit--rate-limit-example
 - key_count: 2
-  name: Github Rate Limit  Rate Limit Overview Example
+  name: GitHub Rate Limit  Rate Limit Overview Example
   slug: github-rate-limit--rate-limit-overview-example
 - key_count: 4
-  name: Github Repo Actions Api Basic Error Example
+  name: GitHub Repo Actions Api Basic Error Example
   slug: github-repo-actions-api-basic-error-example
 - key_count: 5
-  name: Github Repo Actions Api Code Of Conduct Example
+  name: GitHub Repo Actions Api Code Of Conduct Example
   slug: github-repo-actions-api-code-of-conduct-example
 - key_count: 6
-  name: Github Repo Actions Api Nullable License Simple Example
+  name: GitHub Repo Actions Api Nullable License Simple Example
   slug: github-repo-actions-api-nullable-license-simple-example
 - key_count: 10
-  name: Github Repo Actions Api Nullable Simple User Example
+  name: GitHub Repo Actions Api Nullable Simple User Example
   slug: github-repo-actions-api-nullable-simple-user-example
 - key_count: 10
-  name: Github Repo Actions Api Repository Example
+  name: GitHub Repo Actions Api Repository Example
   slug: github-repo-actions-api-repository-example
 - key_count: 6
-  name: Github Repo Actions Api Scim Error Example
+  name: GitHub Repo Actions Api Scim Error Example
   slug: github-repo-actions-api-scim-error-example
 - key_count: 10
-  name: Github Repo Actions Api Simple User Example
+  name: GitHub Repo Actions Api Simple User Example
   slug: github-repo-actions-api-simple-user-example
 - key_count: 3
-  name: Github Repo Actions Api Validation Error Simple Example
+  name: GitHub Repo Actions Api Validation Error Simple Example
   slug: github-repo-actions-api-validation-error-simple-example
 - key_count: 4
-  name: Github Repo Autolinks Api Autolink Example
+  name: GitHub Repo Autolinks Api Autolink Example
   slug: github-repo-autolinks-api-autolink-example
 - key_count: 4
-  name: Github Repo Autolinks Api Basic Error Example
+  name: GitHub Repo Autolinks Api Basic Error Example
   slug: github-repo-autolinks-api-basic-error-example
 - key_count: 3
-  name: Github Repo Autolinks Api Validation Error Example
+  name: GitHub Repo Autolinks Api Validation Error Example
   slug: github-repo-autolinks-api-validation-error-example
 - key_count: 4
-  name: Github Repo Branches Api Basic Error Example
+  name: GitHub Repo Branches Api Basic Error Example
   slug: github-repo-branches-api-basic-error-example
 - key_count: 10
-  name: Github Repo Branches Api Integration Example
+  name: GitHub Repo Branches Api Integration Example
   slug: github-repo-branches-api-integration-example
 - key_count: 10
-  name: Github Repo Branches Api Nullable Simple User Example
+  name: GitHub Repo Branches Api Nullable Simple User Example
   slug: github-repo-branches-api-nullable-simple-user-example
 - key_count: 10
-  name: Github Repo Branches Api Nullable Team Simple Example
+  name: GitHub Repo Branches Api Nullable Team Simple Example
   slug: github-repo-branches-api-nullable-team-simple-example
 - key_count: 10
-  name: Github Repo Branches Api Simple User Example
+  name: GitHub Repo Branches Api Simple User Example
   slug: github-repo-branches-api-simple-user-example
 - key_count: 3
-  name: Github Repo Branches Api Validation Error Example
+  name: GitHub Repo Branches Api Validation Error Example
   slug: github-repo-branches-api-validation-error-example
 - key_count: 3
-  name: Github Repo Branches Api Validation Error Simple Example
+  name: GitHub Repo Branches Api Validation Error Simple Example
   slug: github-repo-branches-api-validation-error-simple-example
 - key_count: 4
-  name: Github Repo Code Scanning Api Basic Error Example
+  name: GitHub Repo Code Scanning Api Basic Error Example
   slug: github-repo-code-scanning-api-basic-error-example
 - key_count: 10
-  name: Github Repo Code Scanning Api Nullable Simple User Example
+  name: GitHub Repo Code Scanning Api Nullable Simple User Example
   slug: github-repo-code-scanning-api-nullable-simple-user-example
 - key_count: 6
-  name: Github Repo Code Scanning Api Scim Error Example
+  name: GitHub Repo Code Scanning Api Scim Error Example
   slug: github-repo-code-scanning-api-scim-error-example
 - key_count: 4
-  name: Github Repo Collaborators Api Basic Error Example
+  name: GitHub Repo Collaborators Api Basic Error Example
   slug: github-repo-collaborators-api-basic-error-example
 - key_count: 10
-  name: Github Repo Collaborators Api Collaborator Example
+  name: GitHub Repo Collaborators Api Collaborator Example
   slug: github-repo-collaborators-api-collaborator-example
 - key_count: 10
-  name: Github Repo Collaborators Api Nullable Collaborator Example
+  name: GitHub Repo Collaborators Api Nullable Collaborator Example
   slug: github-repo-collaborators-api-nullable-collaborator-example
 - key_count: 3
-  name: Github Repo Collaborators Api Repository Collaborator Permission Example
+  name: GitHub Repo Collaborators Api Repository Collaborator Permission Example
   slug: github-repo-collaborators-api-repository-collaborator-permission-example
 - key_count: 3
-  name: Github Repo Collaborators Api Validation Error Example
+  name: GitHub Repo Collaborators Api Validation Error Example
   slug: github-repo-collaborators-api-validation-error-example
 - key_count: 4
-  name: Github Repo Dependabot Api Basic Error Example
+  name: GitHub Repo Dependabot Api Basic Error Example
   slug: github-repo-dependabot-api-basic-error-example
 - key_count: 10
-  name: Github Repo Dependabot Api Nullable Simple User Example
+  name: GitHub Repo Dependabot Api Nullable Simple User Example
   slug: github-repo-dependabot-api-nullable-simple-user-example
 - key_count: 6
-  name: Github Repo Dependabot Api Scim Error Example
+  name: GitHub Repo Dependabot Api Scim Error Example
   slug: github-repo-dependabot-api-scim-error-example
 - key_count: 3
-  name: Github Repo Dependabot Api Validation Error Simple Example
+  name: GitHub Repo Dependabot Api Validation Error Simple Example
   slug: github-repo-dependabot-api-validation-error-simple-example
 - key_count: 4
-  name: Github Repo Hooks Api Basic Error Example
+  name: GitHub Repo Hooks Api Basic Error Example
   slug: github-repo-hooks-api-basic-error-example
 - key_count: 10
-  name: Github Repo Hooks Api Hook Delivery Item Example
+  name: GitHub Repo Hooks Api Hook Delivery Item Example
   slug: github-repo-hooks-api-hook-delivery-item-example
 - key_count: 6
-  name: Github Repo Hooks Api Scim Error Example
+  name: GitHub Repo Hooks Api Scim Error Example
   slug: github-repo-hooks-api-scim-error-example
 - key_count: 4
-  name: Github Repo Hooks Api Webhook Config Example
+  name: GitHub Repo Hooks Api Webhook Config Example
   slug: github-repo-hooks-api-webhook-config-example
 - key_count: 5
-  name: Github Repo Invitations Api Code Of Conduct Example
+  name: GitHub Repo Invitations Api Code Of Conduct Example
   slug: github-repo-invitations-api-code-of-conduct-example
 - key_count: 10
-  name: Github Repo Invitations Api Minimal Repository Example
+  name: GitHub Repo Invitations Api Minimal Repository Example
   slug: github-repo-invitations-api-minimal-repository-example
 - key_count: 10
-  name: Github Repo Invitations Api Nullable Simple User Example
+  name: GitHub Repo Invitations Api Nullable Simple User Example
   slug: github-repo-invitations-api-nullable-simple-user-example
 - key_count: 10
-  name: Github Repo Invitations Api Repository Invitation Example
+  name: GitHub Repo Invitations Api Repository Invitation Example
   slug: github-repo-invitations-api-repository-invitation-example
 - key_count: 3
-  name: Github Repo Invitations Api Security And Analysis Example
+  name: GitHub Repo Invitations Api Security And Analysis Example
   slug: github-repo-invitations-api-security-and-analysis-example
 - key_count: 10
-  name: Github Repo Invitations Api Simple User Example
+  name: GitHub Repo Invitations Api Simple User Example
   slug: github-repo-invitations-api-simple-user-example
 - key_count: 4
-  name: Github Repo Issues Api Basic Error Example
+  name: GitHub Repo Issues Api Basic Error Example
   slug: github-repo-issues-api-basic-error-example
 - key_count: 10
-  name: Github Repo Issues Api Integration Example
+  name: GitHub Repo Issues Api Integration Example
   slug: github-repo-issues-api-integration-example
 - key_count: 6
-  name: Github Repo Issues Api Nullable License Simple Example
+  name: GitHub Repo Issues Api Nullable License Simple Example
   slug: github-repo-issues-api-nullable-license-simple-example
 - key_count: 10
-  name: Github Repo Issues Api Nullable Simple User Example
+  name: GitHub Repo Issues Api Nullable Simple User Example
   slug: github-repo-issues-api-nullable-simple-user-example
 - key_count: 10
-  name: Github Repo Issues Api Repository Example
+  name: GitHub Repo Issues Api Repository Example
   slug: github-repo-issues-api-repository-example
 - key_count: 6
-  name: Github Repo Issues Api Scim Error Example
+  name: GitHub Repo Issues Api Scim Error Example
   slug: github-repo-issues-api-scim-error-example
 - key_count: 10
-  name: Github Repo Issues Api Simple User Example
+  name: GitHub Repo Issues Api Simple User Example
   slug: github-repo-issues-api-simple-user-example
 - key_count: 3
-  name: Github Repo Issues Api Validation Error Example
+  name: GitHub Repo Issues Api Validation Error Example
   slug: github-repo-issues-api-validation-error-example
 - key_count: 4
-  name: Github Repo Projects Api Basic Error Example
+  name: GitHub Repo Projects Api Basic Error Example
   slug: github-repo-projects-api-basic-error-example
 - key_count: 10
-  name: Github Repo Projects Api Nullable Simple User Example
+  name: GitHub Repo Projects Api Nullable Simple User Example
   slug: github-repo-projects-api-nullable-simple-user-example
 - key_count: 10
-  name: Github Repo Projects Api Project Example
+  name: GitHub Repo Projects Api Project Example
   slug: github-repo-projects-api-project-example
 - key_count: 3
-  name: Github Repo Projects Api Validation Error Simple Example
+  name: GitHub Repo Projects Api Validation Error Simple Example
   slug: github-repo-projects-api-validation-error-simple-example
 - key_count: 4
-  name: Github Repo Pulls Api Basic Error Example
+  name: GitHub Repo Pulls Api Basic Error Example
   slug: github-repo-pulls-api-basic-error-example
 - key_count: 6
-  name: Github Repo Pulls Api Nullable License Simple Example
+  name: GitHub Repo Pulls Api Nullable License Simple Example
   slug: github-repo-pulls-api-nullable-license-simple-example
 - key_count: 10
-  name: Github Repo Pulls Api Nullable Milestone Example
+  name: GitHub Repo Pulls Api Nullable Milestone Example
   slug: github-repo-pulls-api-nullable-milestone-example
 - key_count: 10
-  name: Github Repo Pulls Api Nullable Simple User Example
+  name: GitHub Repo Pulls Api Nullable Simple User Example
   slug: github-repo-pulls-api-nullable-simple-user-example
 - key_count: 10
-  name: Github Repo Pulls Api Repository Example
+  name: GitHub Repo Pulls Api Repository Example
   slug: github-repo-pulls-api-repository-example
 - key_count: 10
-  name: Github Repo Pulls Api Simple User Example
+  name: GitHub Repo Pulls Api Simple User Example
   slug: github-repo-pulls-api-simple-user-example
 - key_count: 3
-  name: Github Repo Pulls Api Validation Error Example
+  name: GitHub Repo Pulls Api Validation Error Example
   slug: github-repo-pulls-api-validation-error-example
 - key_count: 3
-  name: Github Repo Pulls Api Validation Error Simple Example
+  name: GitHub Repo Pulls Api Validation Error Simple Example
   slug: github-repo-pulls-api-validation-error-simple-example
 - key_count: 4
-  name: Github Repo Subscription Api Basic Error Example
+  name: GitHub Repo Subscription Api Basic Error Example
   slug: github-repo-subscription-api-basic-error-example
 - key_count: 6
-  name: Github Repo Subscription Api Repository Subscription Example
+  name: GitHub Repo Subscription Api Repository Subscription Example
   slug: github-repo-subscription-api-repository-subscription-example
 - key_count: 10
-  name: Github Repo Tags Api App Permissions Example
+  name: GitHub Repo Tags Api App Permissions Example
   slug: github-repo-tags-api-app-permissions-example
 - key_count: 4
-  name: Github Repo Tags Api Basic Error Example
+  name: GitHub Repo Tags Api Basic Error Example
   slug: github-repo-tags-api-basic-error-example
 - key_count: 10
-  name: Github Repo Tags Api Enterprise Example
+  name: GitHub Repo Tags Api Enterprise Example
   slug: github-repo-tags-api-enterprise-example
 - key_count: 10
-  name: Github Repo Tags Api Nullable Simple User Example
+  name: GitHub Repo Tags Api Nullable Simple User Example
   slug: github-repo-tags-api-nullable-simple-user-example
 - key_count: 6
-  name: Github Repo Tags Api Scim Error Example
+  name: GitHub Repo Tags Api Scim Error Example
   slug: github-repo-tags-api-scim-error-example
 - key_count: 10
-  name: Github Repo Tags Api Simple User Example
+  name: GitHub Repo Tags Api Simple User Example
   slug: github-repo-tags-api-simple-user-example
 - key_count: 3
-  name: Github Repo Tags Api Validation Error Example
+  name: GitHub Repo Tags Api Validation Error Example
   slug: github-repo-tags-api-validation-error-example
 - key_count: 3
-  name: Github Repo Tags Api Validation Error Simple Example
+  name: GitHub Repo Tags Api Validation Error Simple Example
   slug: github-repo-tags-api-validation-error-simple-example
 - key_count: 10
-  name: Github Repos Api App Permissions Example
+  name: GitHub Repos Api App Permissions Example
   slug: github-repos-api-app-permissions-example
 - key_count: 4
-  name: Github Repos Api Basic Error Example
+  name: GitHub Repos Api Basic Error Example
   slug: github-repos-api-basic-error-example
 - key_count: 10
-  name: Github Repos Api Enterprise Example
+  name: GitHub Repos Api Enterprise Example
   slug: github-repos-api-enterprise-example
 - key_count: 10
-  name: Github Repos Api Nullable Simple User Example
+  name: GitHub Repos Api Nullable Simple User Example
   slug: github-repos-api-nullable-simple-user-example
 - key_count: 6
-  name: Github Repos Api Scim Error Example
+  name: GitHub Repos Api Scim Error Example
   slug: github-repos-api-scim-error-example
 - key_count: 10
-  name: Github Repos Api Simple User Example
+  name: GitHub Repos Api Simple User Example
   slug: github-repos-api-simple-user-example
 - key_count: 3
-  name: Github Repos Api Validation Error Example
+  name: GitHub Repos Api Validation Error Example
   slug: github-repos-api-validation-error-example
 - key_count: 3
-  name: Github Repos Api Validation Error Simple Example
+  name: GitHub Repos Api Validation Error Simple Example
   slug: github-repos-api-validation-error-simple-example
 - key_count: 10
-  name: Github Repository Example
+  name: GitHub Repository Example
   slug: github-repository-example
 - key_count: 4
-  name: Github Scim Group Response Example
+  name: GitHub Scim Group Response Example
   slug: github-scim-group-response-example
 - key_count: 4
-  name: Github Scim Meta Example
+  name: GitHub Scim Meta Example
   slug: github-scim-meta-example
 - key_count: 6
-  name: Github Scim Scim Error Example
+  name: GitHub Scim Scim Error Example
   slug: github-scim-scim-error-example
 - key_count: 4
-  name: Github Scim User Name Response Example
+  name: GitHub Scim User Name Response Example
   slug: github-scim-user-name-response-example
 - key_count: 8
-  name: Github Scim User Response Example
+  name: GitHub Scim User Response Example
   slug: github-scim-user-response-example
 - key_count: 2
-  name: Github Setup Configuration Status Example
+  name: GitHub Setup Configuration Status Example
   slug: github-setup-configuration-status-example
 - key_count: 2
-  name: Github Setup Enterprise Settings Example
+  name: GitHub Setup Enterprise Settings Example
   slug: github-setup-enterprise-settings-example
 - key_count: 3
-  name: Github Setup Maintenance Status Example
+  name: GitHub Setup Maintenance Status Example
   slug: github-setup-maintenance-status-example
 - key_count: 2
-  name: Github Setup Ssh Key Example
+  name: GitHub Setup Ssh Key Example
   slug: github-setup-ssh-key-example
 - key_count: 4
-  name: Github Teams Basic Error Example
+  name: GitHub Teams Basic Error Example
   slug: github-teams-basic-error-example
 - key_count: 10
-  name: Github Teams Ldap Mapping Team Example
+  name: GitHub Teams Ldap Mapping Team Example
   slug: github-teams-ldap-mapping-team-example
 - key_count: 5
-  name: Github Teams Reaction Example
+  name: GitHub Teams Reaction Example
   slug: github-teams-reaction-example
 - key_count: 10
-  name: Github Teams Team Discussion Comment Example
+  name: GitHub Teams Team Discussion Comment Example
   slug: github-teams-team-discussion-comment-example
 - key_count: 10
-  name: Github Teams Team Discussion Example
+  name: GitHub Teams Team Discussion Example
   slug: github-teams-team-discussion-example
 - key_count: 10
-  name: Github Teams Team Example
+  name: GitHub Teams Team Example
   slug: github-teams-team-example
 - key_count: 10
-  name: Github Teams Team Full Example
+  name: GitHub Teams Team Full Example
   slug: github-teams-team-full-example
 - key_count: 3
-  name: Github Teams Validation Error Example
+  name: GitHub Teams Validation Error Example
   slug: github-teams-validation-error-example
 - key_count: 10
-  name: Github User Example
+  name: GitHub User Example
   slug: github-user-example
 - key_count: 4
-  name: Github Users Api Basic Error Example
+  name: GitHub Users Api Basic Error Example
   slug: github-users-api-basic-error-example
 - key_count: 10
-  name: Github Users Api Ldap Mapping User Example
+  name: GitHub Users Api Ldap Mapping User Example
   slug: github-users-api-ldap-mapping-user-example
 - key_count: 10
-  name: Github Users Api Public User Example
+  name: GitHub Users Api Public User Example
   slug: github-users-api-public-user-example
 - key_count: 6
-  name: Github Users Api Scim Error Example
+  name: GitHub Users Api Scim Error Example
   slug: github-users-api-scim-error-example
 - key_count: 10
-  name: Github Users Api Simple User Example
+  name: GitHub Users Api Simple User Example
   slug: github-users-api-simple-user-example
 - key_count: 2
-  name: Github Users Api Starred Repository Example
+  name: GitHub Users Api Starred Repository Example
   slug: github-users-api-starred-repository-example
 - key_count: 3
-  name: Github Users Api Validation Error Example
+  name: GitHub Users Api Validation Error Example
   slug: github-users-api-validation-error-example
 - key_count: 3
-  name: Github Users Api Validation Error Simple Example
+  name: GitHub Users Api Validation Error Simple Example
   slug: github-users-api-validation-error-simple-example
 - key_count: 10
-  name: Github Webhook Delivery Example
+  name: GitHub Webhook Delivery Example
   slug: github-webhook-delivery-example
 features:
 - REST API and GraphQL API for repositories, issues, PRs, releases, and Actions
@@ -3790,7 +4049,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Github Finops
+  name: GitHub Finops
   primary_unit: user
   service_category: ''
   slug: github-finops
@@ -3801,6 +4060,15 @@ graphqls:
   slug: github-graphql
 image: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
 json_schemas:
+- name: ActionsPublicKey
+  property_count: 6
+  slug: github-actions-public-key
+- name: Actions Secret
+  property_count: 3
+  slug: github-actions-secret
+- name: Actions Variable
+  property_count: 4
+  slug: github-actions-variable
 - name: advanced-security-active-committers
   property_count: 3
   slug: github-advanced-security-active-committers
@@ -3870,6 +4138,12 @@ json_schemas:
 - name: Branch Restriction Policy
   property_count: 7
   slug: github-branch-restriction-policy
+- name: Campaign state
+  property_count: 0
+  slug: github-campaign-state
+- name: Campaign summary
+  property_count: 13
+  slug: github-campaign-summary
 - name: Check Annotation
   property_count: 10
   slug: github-check-annotation
@@ -3909,6 +4183,18 @@ json_schemas:
 - name: Code Of Conduct
   property_count: 5
   slug: github-code-of-conduct
+- name: code-quality-finding
+  property_count: 7
+  slug: github-code-quality-finding
+- name: code-quality-setup
+  property_count: 7
+  slug: github-code-quality-setup
+- name: code-quality-setup-update-response
+  property_count: 2
+  slug: github-code-quality-setup-update-response
+- name: code-quality-setup-update
+  property_count: 5
+  slug: github-code-quality-setup-update
 - name: code-scanning-alert-instance
   property_count: 10
   slug: github-code-scanning-alert-instance
@@ -3921,24 +4207,69 @@ json_schemas:
 - name: code-scanning-analysis
   property_count: 15
   slug: github-code-scanning-analysis
+- name: code-scanning-default-setup-options
+  property_count: 2
+  slug: github-code-scanning-default-setup-options
 - name: code-scanning-default-setup
   property_count: 4
   slug: github-code-scanning-default-setup
+- name: code-scanning-options
+  property_count: 1
+  slug: github-code-scanning-options
 - name: code-scanning-organization-alert-items
   property_count: 16
   slug: github-code-scanning-organization-alert-items
 - name: Code Search Result Item
   property_count: 13
   slug: github-code-search-result-item
+- name: code-security-configuration-for-repository
+  property_count: 2
+  slug: github-code-security-configuration-for-repository
+- name: code-security-configuration-repositories
+  property_count: 2
+  slug: github-code-security-configuration-repositories
+- name: code-security-configuration
+  property_count: 32
+  slug: github-code-security-configuration
+- name: code-security-default-configurations
+  property_count: 0
+  slug: github-code-security-default-configurations
 - name: code-of-conduct
   property_count: 5
   slug: github-codes-code-of-conduct
+- name: Fetches information about an export of a codespace.
+  property_count: 7
+  slug: github-codespace-export-details
+- name: Codespace machine
+  property_count: 7
+  slug: github-codespace-machine
+- name: Codespace
+  property_count: 32
+  slug: github-codespace
+- name: Codespace
+  property_count: 31
+  slug: github-codespace-with-full-repository
 - name: GitHub Commit
   property_count: 11
   slug: github-commit
 - name: Commit Search Result Item
   property_count: 12
   slug: github-commit-search-result-item
+- name: Copilot Organization Details
+  property_count: 7
+  slug: github-copilot-organization-details
+- name: Copilot Business Seat Detail
+  property_count: 10
+  slug: github-copilot-seat-details
+- name: Copilot Space Collaborator
+  property_count: 0
+  slug: github-copilot-space-collaborator
+- name: Copilot Space Resource
+  property_count: 6
+  slug: github-copilot-space-resource
+- name: Space
+  property_count: 13
+  slug: github-copilot-space
 - name: dependabot-alert
   property_count: 15
   slug: github-dependabot-alert
@@ -4113,6 +4444,9 @@ json_schemas:
 - name: webhook-check-run-created
   property_count: 6
   slug: github-gitignore-templates-webhook-check-run-created
+- name: global-advisory
+  property_count: 23
+  slug: github-global-advisory
 - name: GPG Key
   property_count: 15
   slug: github-gpg-key
@@ -4152,6 +4486,15 @@ json_schemas:
 - name: GitHub app
   property_count: 17
   slug: github-integration
+- name: Interaction Limits Pull Request Bypass List
+  property_count: 1
+  slug: github-interaction-limit-pull-request-bypass-list
+- name: Interaction Limits
+  property_count: 3
+  slug: github-interaction-limit-response
+- name: Interaction Restrictions
+  property_count: 2
+  slug: github-interaction-limit
 - name: Issue Comment
   property_count: 14
   slug: github-issue-comment
@@ -4308,6 +4651,12 @@ json_schemas:
 - name: Minimal Repository
   property_count: 87
   slug: github-minimal-repository
+- name: Hosted compute network configuration
+  property_count: 7
+  slug: github-network-configuration
+- name: Hosted compute network settings resource
+  property_count: 5
+  slug: github-network-settings
 - name: basic-error
   property_count: 4
   slug: github-networks-basic-error
@@ -4383,6 +4732,24 @@ json_schemas:
 - name: root
   property_count: 33
   slug: github-openapi-root
+- name: Organization private registry
+  property_count: 24
+  slug: github-org-private-registry-configuration
+- name: Organization private registry
+  property_count: 25
+  slug: github-org-private-registry-configuration-with-selected-repositories
+- name: Actions Secret for an Organization
+  property_count: 5
+  slug: github-organization-actions-secret
+- name: Actions Variable for an Organization
+  property_count: 6
+  slug: github-organization-actions-variable
+- name: Organization Copilot Code Review Runner Configuration
+  property_count: 5
+  slug: github-organization-copilot-code-review-runner
+- name: Organization Copilot Code Review Settings
+  property_count: 2
+  slug: github-organization-copilot-code-review-settings
 - name: Dependabot Secret for an Organization
   property_count: 5
   slug: github-organization-dependabot-secret
@@ -4431,6 +4798,9 @@ json_schemas:
 - name: Private User
   property_count: 42
   slug: github-private-user
+- name: private-vulnerability-report-create
+  property_count: 7
+  slug: github-private-vulnerability-report-create
 - name: Project Card
   property_count: 13
   slug: github-project-card
@@ -4734,6 +5104,18 @@ json_schemas:
 - name: validation-error-simple
   property_count: 3
   slug: github-repos-api-validation-error-simple
+- name: repository-advisory-create
+  property_count: 9
+  slug: github-repository-advisory-create
+- name: repository-advisory
+  property_count: 27
+  slug: github-repository-advisory
+- name: repository-advisory-update
+  property_count: 11
+  slug: github-repository-advisory-update
+- name: Repository Copilot Code Review Settings
+  property_count: 5
+  slug: github-repository-copilot-code-review-settings
 - name: GitHub Repository
   property_count: 35
   slug: github-repository
@@ -4879,781 +5261,781 @@ json_schemas:
   property_count: 36
   slug: github-workflow-run
 json_structures:
-- name: Github App Api Application Grant Structure
+- name: GitHub App Api Application Grant Structure
   property_count: 7
   slug: github-app-api-application-grant-structure
-- name: Github App Api Authorization Structure
+- name: GitHub App Api Authorization Structure
   property_count: 15
   slug: github-app-api-authorization-structure
-- name: Github App Api Hook Delivery Structure
+- name: GitHub App Api Hook Delivery Structure
   property_count: 14
   slug: github-app-api-hook-delivery-structure
-- name: Github App Api Installation Structure
+- name: GitHub App Api Installation Structure
   property_count: 20
   slug: github-app-api-installation-structure
-- name: Github App Api Integration Structure
+- name: GitHub App Api Integration Structure
   property_count: 17
   slug: github-app-api-integration-structure
-- name: Github App Api Webhook Config Structure
+- name: GitHub App Api Webhook Config Structure
   property_count: 4
   slug: github-app-api-webhook-config-structure
-- name: Github Auth Api Global Hook 2 Structure
+- name: GitHub Auth Api Global Hook 2 Structure
   property_count: 10
   slug: github-auth-api-global-hook-2-structure
-- name: Github Auth Api Global Hook Structure
+- name: GitHub Auth Api Global Hook Structure
   property_count: 10
   slug: github-auth-api-global-hook-structure
-- name: Github Auth Api Ldap Mapping Team Structure
+- name: GitHub Auth Api Ldap Mapping Team Structure
   property_count: 13
   slug: github-auth-api-ldap-mapping-team-structure
-- name: Github Auth Api Ldap Mapping User Structure
+- name: GitHub Auth Api Ldap Mapping User Structure
   property_count: 42
   slug: github-auth-api-ldap-mapping-user-structure
-- name: Github Auth Api Organization Simple Structure
+- name: GitHub Auth Api Organization Simple Structure
   property_count: 12
   slug: github-auth-api-organization-simple-structure
-- name: Github Auth Api Pre Receive Environment Structure
+- name: GitHub Auth Api Pre Receive Environment Structure
   property_count: 9
   slug: github-auth-api-pre-receive-environment-structure
-- name: Github Auth Api Public Key Full Structure
+- name: GitHub Auth Api Public Key Full Structure
   property_count: 11
   slug: github-auth-api-public-key-full-structure
-- name: Github Auth Api Root Structure
+- name: GitHub Auth Api Root Structure
   property_count: 33
   slug: github-auth-api-root-structure
-- name: Github Code Of Conduct Api Code Of Conduct Structure
+- name: GitHub Code Of Conduct Api Code Of Conduct Structure
   property_count: 5
   slug: github-code-of-conduct-api-code-of-conduct-structure
-- name: Github Code Of Conduct Api Webhook Branch Protection Rule Created Structure
+- name: GitHub Code Of Conduct Api Webhook Branch Protection Rule Created Structure
   property_count: 7
   slug: github-code-of-conduct-api-webhook-branch-protection-rule-created-structure
-- name: Github Code Of Conduct Api Webhook Branch Protection Rule Deleted Structure
+- name: GitHub Code Of Conduct Api Webhook Branch Protection Rule Deleted Structure
   property_count: 7
   slug: github-code-of-conduct-api-webhook-branch-protection-rule-deleted-structure
-- name: Github Code Of Conduct Api Webhook Branch Protection Rule Edited Structure
+- name: GitHub Code Of Conduct Api Webhook Branch Protection Rule Edited Structure
   property_count: 8
   slug: github-code-of-conduct-api-webhook-branch-protection-rule-edited-structure
-- name: Github Code Of Conduct Api Webhook Cache Sync Structure
+- name: GitHub Code Of Conduct Api Webhook Cache Sync Structure
   property_count: 9
   slug: github-code-of-conduct-api-webhook-cache-sync-structure
-- name: Github Code Of Conduct Api Webhook Check Run Completed Form Encoded Structure
+- name: GitHub Code Of Conduct Api Webhook Check Run Completed Form Encoded Structure
   property_count: 1
   slug: github-code-of-conduct-api-webhook-check-run-completed-form-encoded-structure
-- name: Github Code Of Conduct Api Webhook Check Run Completed Structure
+- name: GitHub Code Of Conduct Api Webhook Check Run Completed Structure
   property_count: 6
   slug: github-code-of-conduct-api-webhook-check-run-completed-structure
-- name: Github Code Of Conduct Api Webhook Check Run Created Structure
+- name: GitHub Code Of Conduct Api Webhook Check Run Created Structure
   property_count: 6
   slug: github-code-of-conduct-api-webhook-check-run-created-structure
-- name: Github Codes Code Of Conduct Structure
+- name: GitHub Codes Code Of Conduct Structure
   property_count: 5
   slug: github-codes-code-of-conduct-structure
-- name: Github Commit Structure
+- name: GitHub Commit Structure
   property_count: 11
   slug: github-commit-structure
-- name: Github Emojis Webhook Branch Protection Rule Created Structure
+- name: GitHub Emojis Webhook Branch Protection Rule Created Structure
   property_count: 7
   slug: github-emojis-webhook-branch-protection-rule-created-structure
-- name: Github Emojis Webhook Branch Protection Rule Deleted Structure
+- name: GitHub Emojis Webhook Branch Protection Rule Deleted Structure
   property_count: 7
   slug: github-emojis-webhook-branch-protection-rule-deleted-structure
-- name: Github Emojis Webhook Branch Protection Rule Edited Structure
+- name: GitHub Emojis Webhook Branch Protection Rule Edited Structure
   property_count: 8
   slug: github-emojis-webhook-branch-protection-rule-edited-structure
-- name: Github Emojis Webhook Cache Sync Structure
+- name: GitHub Emojis Webhook Cache Sync Structure
   property_count: 9
   slug: github-emojis-webhook-cache-sync-structure
-- name: Github Emojis Webhook Check Run Completed Form Encoded Structure
+- name: GitHub Emojis Webhook Check Run Completed Form Encoded Structure
   property_count: 1
   slug: github-emojis-webhook-check-run-completed-form-encoded-structure
-- name: Github Emojis Webhook Check Run Completed Structure
+- name: GitHub Emojis Webhook Check Run Completed Structure
   property_count: 6
   slug: github-emojis-webhook-check-run-completed-structure
-- name: Github Events Api Global Hook 2 Structure
+- name: GitHub Events Api Global Hook 2 Structure
   property_count: 10
   slug: github-events-api-global-hook-2-structure
-- name: Github Events Api Global Hook Structure
+- name: GitHub Events Api Global Hook Structure
   property_count: 10
   slug: github-events-api-global-hook-structure
-- name: Github Events Api Ldap Mapping Team Structure
+- name: GitHub Events Api Ldap Mapping Team Structure
   property_count: 13
   slug: github-events-api-ldap-mapping-team-structure
-- name: Github Events Api Ldap Mapping User Structure
+- name: GitHub Events Api Ldap Mapping User Structure
   property_count: 42
   slug: github-events-api-ldap-mapping-user-structure
-- name: Github Events Api Organization Simple Structure
+- name: GitHub Events Api Organization Simple Structure
   property_count: 12
   slug: github-events-api-organization-simple-structure
-- name: Github Events Api Pre Receive Environment Structure
+- name: GitHub Events Api Pre Receive Environment Structure
   property_count: 9
   slug: github-events-api-pre-receive-environment-structure
-- name: Github Events Api Public Key Full Structure
+- name: GitHub Events Api Public Key Full Structure
   property_count: 11
   slug: github-events-api-public-key-full-structure
-- name: Github Events Api Root Structure
+- name: GitHub Events Api Root Structure
   property_count: 33
   slug: github-events-api-root-structure
-- name: Github Feeds Feed Structure
+- name: GitHub Feeds Feed Structure
   property_count: 11
   slug: github-feeds-feed-structure
-- name: Github Feeds Webhook Branch Protection Rule Created Structure
+- name: GitHub Feeds Webhook Branch Protection Rule Created Structure
   property_count: 7
   slug: github-feeds-webhook-branch-protection-rule-created-structure
-- name: Github Feeds Webhook Branch Protection Rule Deleted Structure
+- name: GitHub Feeds Webhook Branch Protection Rule Deleted Structure
   property_count: 7
   slug: github-feeds-webhook-branch-protection-rule-deleted-structure
-- name: Github Feeds Webhook Branch Protection Rule Edited Structure
+- name: GitHub Feeds Webhook Branch Protection Rule Edited Structure
   property_count: 8
   slug: github-feeds-webhook-branch-protection-rule-edited-structure
-- name: Github Feeds Webhook Cache Sync Structure
+- name: GitHub Feeds Webhook Cache Sync Structure
   property_count: 9
   slug: github-feeds-webhook-cache-sync-structure
-- name: Github Feeds Webhook Check Run Completed Structure
+- name: GitHub Feeds Webhook Check Run Completed Structure
   property_count: 6
   slug: github-feeds-webhook-check-run-completed-structure
-- name: Github Gists Base Gist Structure
+- name: GitHub Gists Base Gist Structure
   property_count: 20
   slug: github-gists-base-gist-structure
-- name: Github Gists Basic Error Structure
+- name: GitHub Gists Basic Error Structure
   property_count: 4
   slug: github-gists-basic-error-structure
-- name: Github Gists Gist Comment Structure
+- name: GitHub Gists Gist Comment Structure
   property_count: 8
   slug: github-gists-gist-comment-structure
-- name: Github Gists Gist Commit Structure
+- name: GitHub Gists Gist Commit Structure
   property_count: 5
   slug: github-gists-gist-commit-structure
-- name: Github Gists Gist Simple Structure
+- name: GitHub Gists Gist Simple Structure
   property_count: 21
   slug: github-gists-gist-simple-structure
-- name: Github Gists Public User Structure
+- name: GitHub Gists Public User Structure
   property_count: 39
   slug: github-gists-public-user-structure
-- name: Github Gists Validation Error Structure
+- name: GitHub Gists Validation Error Structure
   property_count: 3
   slug: github-gists-validation-error-structure
-- name: Github Gists Webhook Branch Protection Rule Created Structure
+- name: GitHub Gists Webhook Branch Protection Rule Created Structure
   property_count: 7
   slug: github-gists-webhook-branch-protection-rule-created-structure
-- name: Github Gitignore Templates Gitignore Template Structure
+- name: GitHub Gitignore Templates Gitignore Template Structure
   property_count: 2
   slug: github-gitignore-templates-gitignore-template-structure
-- name: Github Gitignore Templates Webhook Branch Protection Rule Created Structure
+- name: GitHub Gitignore Templates Webhook Branch Protection Rule Created Structure
   property_count: 7
   slug: github-gitignore-templates-webhook-branch-protection-rule-created-structure
-- name: Github Gitignore Templates Webhook Branch Protection Rule Deleted Structure
+- name: GitHub Gitignore Templates Webhook Branch Protection Rule Deleted Structure
   property_count: 7
   slug: github-gitignore-templates-webhook-branch-protection-rule-deleted-structure
-- name: Github Gitignore Templates Webhook Branch Protection Rule Edited Structure
+- name: GitHub Gitignore Templates Webhook Branch Protection Rule Edited Structure
   property_count: 8
   slug: github-gitignore-templates-webhook-branch-protection-rule-edited-structure
-- name: Github Gitignore Templates Webhook Cache Sync Structure
+- name: GitHub Gitignore Templates Webhook Cache Sync Structure
   property_count: 9
   slug: github-gitignore-templates-webhook-cache-sync-structure
-- name: Github Gitignore Templates Webhook Check Run Completed Form Encoded Structure
+- name: GitHub Gitignore Templates Webhook Check Run Completed Form Encoded Structure
   property_count: 1
   slug: github-gitignore-templates-webhook-check-run-completed-form-encoded-structure
-- name: Github Gitignore Templates Webhook Check Run Completed Structure
+- name: GitHub Gitignore Templates Webhook Check Run Completed Structure
   property_count: 6
   slug: github-gitignore-templates-webhook-check-run-completed-structure
-- name: Github Gitignore Templates Webhook Check Run Created Structure
+- name: GitHub Gitignore Templates Webhook Check Run Created Structure
   property_count: 6
   slug: github-gitignore-templates-webhook-check-run-created-structure
-- name: Github Installation App Permissions Structure
+- name: GitHub Installation App Permissions Structure
   property_count: 45
   slug: github-installation-app-permissions-structure
-- name: Github Installation Basic Error Structure
+- name: GitHub Installation Basic Error Structure
   property_count: 4
   slug: github-installation-basic-error-structure
-- name: Github Installation Installation Structure
+- name: GitHub Installation Installation Structure
   property_count: 20
   slug: github-installation-installation-structure
-- name: Github Installation Installation Token Structure
+- name: GitHub Installation Installation Token Structure
   property_count: 8
   slug: github-installation-installation-token-structure
-- name: Github Installation Integration Installation Request Structure
+- name: GitHub Installation Integration Installation Request Structure
   property_count: 5
   slug: github-installation-integration-installation-request-structure
-- name: Github Installation Validation Error Structure
+- name: GitHub Installation Validation Error Structure
   property_count: 3
   slug: github-installation-validation-error-structure
-- name: Github Installation Webhook Branch Protection Rule Created Structure
+- name: GitHub Installation Webhook Branch Protection Rule Created Structure
   property_count: 7
   slug: github-installation-webhook-branch-protection-rule-created-structure
-- name: Github Installation Webhook Branch Protection Rule Deleted Structure
+- name: GitHub Installation Webhook Branch Protection Rule Deleted Structure
   property_count: 7
   slug: github-installation-webhook-branch-protection-rule-deleted-structure
-- name: Github Issue Structure
+- name: GitHub Issue Structure
   property_count: 24
   slug: github-issue-structure
-- name: Github Issues Api Global Hook 2 Structure
+- name: GitHub Issues Api Global Hook 2 Structure
   property_count: 10
   slug: github-issues-api-global-hook-2-structure
-- name: Github Issues Api Global Hook Structure
+- name: GitHub Issues Api Global Hook Structure
   property_count: 10
   slug: github-issues-api-global-hook-structure
-- name: Github Issues Api Ldap Mapping Team Structure
+- name: GitHub Issues Api Ldap Mapping Team Structure
   property_count: 13
   slug: github-issues-api-ldap-mapping-team-structure
-- name: Github Issues Api Ldap Mapping User Structure
+- name: GitHub Issues Api Ldap Mapping User Structure
   property_count: 42
   slug: github-issues-api-ldap-mapping-user-structure
-- name: Github Issues Api Organization Simple Structure
+- name: GitHub Issues Api Organization Simple Structure
   property_count: 12
   slug: github-issues-api-organization-simple-structure
-- name: Github Issues Api Pre Receive Environment Structure
+- name: GitHub Issues Api Pre Receive Environment Structure
   property_count: 9
   slug: github-issues-api-pre-receive-environment-structure
-- name: Github Issues Api Public Key Full Structure
+- name: GitHub Issues Api Public Key Full Structure
   property_count: 11
   slug: github-issues-api-public-key-full-structure
-- name: Github Issues Api Root Structure
+- name: GitHub Issues Api Root Structure
   property_count: 33
   slug: github-issues-api-root-structure
-- name: Github Licenses Basic Error Structure
+- name: GitHub Licenses Basic Error Structure
   property_count: 4
   slug: github-licenses-basic-error-structure
-- name: Github Licenses License Structure
+- name: GitHub Licenses License Structure
   property_count: 13
   slug: github-licenses-license-structure
-- name: Github Licenses Webhook Branch Protection Rule Created Structure
+- name: GitHub Licenses Webhook Branch Protection Rule Created Structure
   property_count: 7
   slug: github-licenses-webhook-branch-protection-rule-created-structure
-- name: Github Licenses Webhook Branch Protection Rule Deleted Structure
+- name: GitHub Licenses Webhook Branch Protection Rule Deleted Structure
   property_count: 7
   slug: github-licenses-webhook-branch-protection-rule-deleted-structure
-- name: Github Licenses Webhook Branch Protection Rule Edited Structure
+- name: GitHub Licenses Webhook Branch Protection Rule Edited Structure
   property_count: 8
   slug: github-licenses-webhook-branch-protection-rule-edited-structure
-- name: Github Licenses Webhook Cache Sync Structure
+- name: GitHub Licenses Webhook Cache Sync Structure
   property_count: 9
   slug: github-licenses-webhook-cache-sync-structure
-- name: Github Licenses Webhook Check Run Completed Form Encoded Structure
+- name: GitHub Licenses Webhook Check Run Completed Form Encoded Structure
   property_count: 1
   slug: github-licenses-webhook-check-run-completed-form-encoded-structure
-- name: Github Licenses Webhook Check Run Completed Structure
+- name: GitHub Licenses Webhook Check Run Completed Structure
   property_count: 6
   slug: github-licenses-webhook-check-run-completed-structure
-- name: Github Manage Ghes Config Nodes Structure
+- name: GitHub Manage Ghes Config Nodes Structure
   property_count: 2
   slug: github-manage-ghes-config-nodes-structure
-- name: Github Manage Ghes Replication Status Structure
+- name: GitHub Manage Ghes Replication Status Structure
   property_count: 2
   slug: github-manage-ghes-replication-status-structure
-- name: Github Manage Webhook Branch Protection Rule Created Structure
+- name: GitHub Manage Webhook Branch Protection Rule Created Structure
   property_count: 7
   slug: github-manage-webhook-branch-protection-rule-created-structure
-- name: Github Manage Webhook Branch Protection Rule Deleted Structure
+- name: GitHub Manage Webhook Branch Protection Rule Deleted Structure
   property_count: 7
   slug: github-manage-webhook-branch-protection-rule-deleted-structure
-- name: Github Manage Webhook Branch Protection Rule Edited Structure
+- name: GitHub Manage Webhook Branch Protection Rule Edited Structure
   property_count: 8
   slug: github-manage-webhook-branch-protection-rule-edited-structure
-- name: Github Manage Webhook Cache Sync Structure
+- name: GitHub Manage Webhook Cache Sync Structure
   property_count: 9
   slug: github-manage-webhook-cache-sync-structure
-- name: Github Manage Webhook Check Run Completed Structure
+- name: GitHub Manage Webhook Check Run Completed Structure
   property_count: 6
   slug: github-manage-webhook-check-run-completed-structure
-- name: Github Markdown Webhook Branch Protection Rule Created Structure
+- name: GitHub Markdown Webhook Branch Protection Rule Created Structure
   property_count: 7
   slug: github-markdown-webhook-branch-protection-rule-created-structure
-- name: Github Markdown Webhook Branch Protection Rule Deleted Structure
+- name: GitHub Markdown Webhook Branch Protection Rule Deleted Structure
   property_count: 7
   slug: github-markdown-webhook-branch-protection-rule-deleted-structure
-- name: Github Markdown Webhook Branch Protection Rule Edited Structure
+- name: GitHub Markdown Webhook Branch Protection Rule Edited Structure
   property_count: 8
   slug: github-markdown-webhook-branch-protection-rule-edited-structure
-- name: Github Markdown Webhook Cache Sync Structure
+- name: GitHub Markdown Webhook Cache Sync Structure
   property_count: 9
   slug: github-markdown-webhook-cache-sync-structure
-- name: Github Markdown Webhook Check Run Completed Form Encoded Structure
+- name: GitHub Markdown Webhook Check Run Completed Form Encoded Structure
   property_count: 1
   slug: github-markdown-webhook-check-run-completed-form-encoded-structure
-- name: Github Markdown Webhook Check Run Completed Structure
+- name: GitHub Markdown Webhook Check Run Completed Structure
   property_count: 6
   slug: github-markdown-webhook-check-run-completed-structure
-- name: Github Markdown Webhook Check Run Created Form Encoded Structure
+- name: GitHub Markdown Webhook Check Run Created Form Encoded Structure
   property_count: 1
   slug: github-markdown-webhook-check-run-created-form-encoded-structure
-- name: Github Markdown Webhook Check Run Created Structure
+- name: GitHub Markdown Webhook Check Run Created Structure
   property_count: 6
   slug: github-markdown-webhook-check-run-created-structure
-- name: Github Meta Api Overview Structure
+- name: GitHub Meta Api Overview Structure
   property_count: 5
   slug: github-meta-api-overview-structure
-- name: Github Meta Webhook Branch Protection Rule Created Structure
+- name: GitHub Meta Webhook Branch Protection Rule Created Structure
   property_count: 7
   slug: github-meta-webhook-branch-protection-rule-created-structure
-- name: Github Meta Webhook Branch Protection Rule Deleted Structure
+- name: GitHub Meta Webhook Branch Protection Rule Deleted Structure
   property_count: 7
   slug: github-meta-webhook-branch-protection-rule-deleted-structure
-- name: Github Meta Webhook Branch Protection Rule Edited Structure
+- name: GitHub Meta Webhook Branch Protection Rule Edited Structure
   property_count: 8
   slug: github-meta-webhook-branch-protection-rule-edited-structure
-- name: Github Meta Webhook Cache Sync Structure
+- name: GitHub Meta Webhook Cache Sync Structure
   property_count: 9
   slug: github-meta-webhook-cache-sync-structure
-- name: Github Meta Webhook Check Run Completed Form Encoded Structure
+- name: GitHub Meta Webhook Check Run Completed Form Encoded Structure
   property_count: 1
   slug: github-meta-webhook-check-run-completed-form-encoded-structure
-- name: Github Meta Webhook Check Run Completed Structure
+- name: GitHub Meta Webhook Check Run Completed Structure
   property_count: 6
   slug: github-meta-webhook-check-run-completed-structure
-- name: Github Meta Webhook Check Run Created Structure
+- name: GitHub Meta Webhook Check Run Created Structure
   property_count: 6
   slug: github-meta-webhook-check-run-created-structure
-- name: Github Networks Basic Error Structure
+- name: GitHub Networks Basic Error Structure
   property_count: 4
   slug: github-networks-basic-error-structure
-- name: Github Networks Event Structure
+- name: GitHub Networks Event Structure
   property_count: 8
   slug: github-networks-event-structure
-- name: Github Networks Webhook Branch Protection Rule Created Structure
+- name: GitHub Networks Webhook Branch Protection Rule Created Structure
   property_count: 7
   slug: github-networks-webhook-branch-protection-rule-created-structure
-- name: Github Networks Webhook Branch Protection Rule Deleted Structure
+- name: GitHub Networks Webhook Branch Protection Rule Deleted Structure
   property_count: 7
   slug: github-networks-webhook-branch-protection-rule-deleted-structure
-- name: Github Networks Webhook Branch Protection Rule Edited Structure
+- name: GitHub Networks Webhook Branch Protection Rule Edited Structure
   property_count: 8
   slug: github-networks-webhook-branch-protection-rule-edited-structure
-- name: Github Networks Webhook Cache Sync Structure
+- name: GitHub Networks Webhook Cache Sync Structure
   property_count: 9
   slug: github-networks-webhook-cache-sync-structure
-- name: Github Networks Webhook Check Run Completed Form Encoded Structure
+- name: GitHub Networks Webhook Check Run Completed Form Encoded Structure
   property_count: 1
   slug: github-networks-webhook-check-run-completed-form-encoded-structure
-- name: Github Networks Webhook Check Run Completed Structure
+- name: GitHub Networks Webhook Check Run Completed Structure
   property_count: 6
   slug: github-networks-webhook-check-run-completed-structure
-- name: Github Notifications Basic Error Structure
+- name: GitHub Notifications Basic Error Structure
   property_count: 4
   slug: github-notifications-basic-error-structure
-- name: Github Notifications Thread Structure
+- name: GitHub Notifications Thread Structure
   property_count: 9
   slug: github-notifications-thread-structure
-- name: Github Notifications Thread Subscription Structure
+- name: GitHub Notifications Thread Subscription Structure
   property_count: 7
   slug: github-notifications-thread-subscription-structure
-- name: Github Notifications Webhook Branch Protection Rule Created Structure
+- name: GitHub Notifications Webhook Branch Protection Rule Created Structure
   property_count: 7
   slug: github-notifications-webhook-branch-protection-rule-created-structure
-- name: Github Notifications Webhook Branch Protection Rule Deleted Structure
+- name: GitHub Notifications Webhook Branch Protection Rule Deleted Structure
   property_count: 7
   slug: github-notifications-webhook-branch-protection-rule-deleted-structure
-- name: Github Notifications Webhook Branch Protection Rule Edited Structure
+- name: GitHub Notifications Webhook Branch Protection Rule Edited Structure
   property_count: 8
   slug: github-notifications-webhook-branch-protection-rule-edited-structure
-- name: Github Notifications Webhook Cache Sync Structure
+- name: GitHub Notifications Webhook Cache Sync Structure
   property_count: 9
   slug: github-notifications-webhook-cache-sync-structure
-- name: Github Notifications Webhook Check Run Completed Structure
+- name: GitHub Notifications Webhook Check Run Completed Structure
   property_count: 6
   slug: github-notifications-webhook-check-run-completed-structure
-- name: Github Openapi Global Hook 2 Structure
+- name: GitHub Openapi Global Hook 2 Structure
   property_count: 10
   slug: github-openapi-global-hook-2-structure
-- name: Github Openapi Global Hook Structure
+- name: GitHub Openapi Global Hook Structure
   property_count: 10
   slug: github-openapi-global-hook-structure
-- name: Github Openapi Ldap Mapping Team Structure
+- name: GitHub Openapi Ldap Mapping Team Structure
   property_count: 13
   slug: github-openapi-ldap-mapping-team-structure
-- name: Github Openapi Ldap Mapping User Structure
+- name: GitHub Openapi Ldap Mapping User Structure
   property_count: 42
   slug: github-openapi-ldap-mapping-user-structure
-- name: Github Openapi Organization Simple Structure
+- name: GitHub Openapi Organization Simple Structure
   property_count: 12
   slug: github-openapi-organization-simple-structure
-- name: Github Openapi Pre Receive Environment Structure
+- name: GitHub Openapi Pre Receive Environment Structure
   property_count: 9
   slug: github-openapi-pre-receive-environment-structure
-- name: Github Openapi Public Key Full Structure
+- name: GitHub Openapi Public Key Full Structure
   property_count: 11
   slug: github-openapi-public-key-full-structure
-- name: Github Openapi Root Structure
+- name: GitHub Openapi Root Structure
   property_count: 33
   slug: github-openapi-root-structure
-- name: Github Organization Structure
+- name: GitHub Organization Structure
   property_count: 37
   slug: github-organization-structure
-- name: Github Organizations Basic Error Structure
+- name: GitHub Organizations Basic Error Structure
   property_count: 4
   slug: github-organizations-basic-error-structure
-- name: Github Organizations Organization Custom Repository Role Structure
+- name: GitHub Organizations Organization Custom Repository Role Structure
   property_count: 8
   slug: github-organizations-organization-custom-repository-role-structure
-- name: Github Organizations Organization Full Structure
+- name: GitHub Organizations Organization Full Structure
   property_count: 56
   slug: github-organizations-organization-full-structure
-- name: Github Organizations Organization Simple Structure
+- name: GitHub Organizations Organization Simple Structure
   property_count: 12
   slug: github-organizations-organization-simple-structure
-- name: Github Organizations Scim Error Structure
+- name: GitHub Organizations Scim Error Structure
   property_count: 6
   slug: github-organizations-scim-error-structure
-- name: Github Organizations Simple User Structure
+- name: GitHub Organizations Simple User Structure
   property_count: 21
   slug: github-organizations-simple-user-structure
-- name: Github Organizations Validation Error Simple Structure
+- name: GitHub Organizations Validation Error Simple Structure
   property_count: 3
   slug: github-organizations-validation-error-simple-structure
-- name: Github Organizations Validation Error Structure
+- name: GitHub Organizations Validation Error Structure
   property_count: 3
   slug: github-organizations-validation-error-structure
-- name: Github Projects Basic Error Structure
+- name: GitHub Projects Basic Error Structure
   property_count: 4
   slug: github-projects-basic-error-structure
-- name: Github Projects Project Card Structure
+- name: GitHub Projects Project Card Structure
   property_count: 13
   slug: github-projects-project-card-structure
-- name: Github Projects Project Collaborator Permission Structure
+- name: GitHub Projects Project Collaborator Permission Structure
   property_count: 2
   slug: github-projects-project-collaborator-permission-structure
-- name: Github Projects Project Column Structure
+- name: GitHub Projects Project Column Structure
   property_count: 8
   slug: github-projects-project-column-structure
-- name: Github Projects Project Structure
+- name: GitHub Projects Project Structure
   property_count: 15
   slug: github-projects-project-structure
-- name: Github Projects Team Project Structure
+- name: GitHub Projects Team Project Structure
   property_count: 16
   slug: github-projects-team-project-structure
-- name: Github Projects Validation Error Simple Structure
+- name: GitHub Projects Validation Error Simple Structure
   property_count: 3
   slug: github-projects-validation-error-simple-structure
-- name: Github Projects Validation Error Structure
+- name: GitHub Projects Validation Error Structure
   property_count: 3
   slug: github-projects-validation-error-structure
-- name: Github Pull Request Structure
+- name: GitHub Pull Request Structure
   property_count: 36
   slug: github-pull-request-structure
-- name: Github Rate Limit  Basic Error Structure
+- name: GitHub Rate Limit  Basic Error Structure
   property_count: 4
   slug: github-rate-limit--basic-error-structure
-- name: Github Rate Limit  Rate Limit Overview Structure
+- name: GitHub Rate Limit  Rate Limit Overview Structure
   property_count: 2
   slug: github-rate-limit--rate-limit-overview-structure
-- name: Github Rate Limit  Rate Limit Structure
+- name: GitHub Rate Limit  Rate Limit Structure
   property_count: 4
   slug: github-rate-limit--rate-limit-structure
-- name: Github Repo Actions Api Basic Error Structure
+- name: GitHub Repo Actions Api Basic Error Structure
   property_count: 4
   slug: github-repo-actions-api-basic-error-structure
-- name: Github Repo Actions Api Code Of Conduct Structure
+- name: GitHub Repo Actions Api Code Of Conduct Structure
   property_count: 5
   slug: github-repo-actions-api-code-of-conduct-structure
-- name: Github Repo Actions Api Nullable License Simple Structure
+- name: GitHub Repo Actions Api Nullable License Simple Structure
   property_count: 6
   slug: github-repo-actions-api-nullable-license-simple-structure
-- name: Github Repo Actions Api Nullable Simple User Structure
+- name: GitHub Repo Actions Api Nullable Simple User Structure
   property_count: 21
   slug: github-repo-actions-api-nullable-simple-user-structure
-- name: Github Repo Actions Api Repository Structure
+- name: GitHub Repo Actions Api Repository Structure
   property_count: 95
   slug: github-repo-actions-api-repository-structure
-- name: Github Repo Actions Api Scim Error Structure
+- name: GitHub Repo Actions Api Scim Error Structure
   property_count: 6
   slug: github-repo-actions-api-scim-error-structure
-- name: Github Repo Actions Api Simple User Structure
+- name: GitHub Repo Actions Api Simple User Structure
   property_count: 21
   slug: github-repo-actions-api-simple-user-structure
-- name: Github Repo Actions Api Validation Error Simple Structure
+- name: GitHub Repo Actions Api Validation Error Simple Structure
   property_count: 3
   slug: github-repo-actions-api-validation-error-simple-structure
-- name: Github Repo Autolinks Api Autolink Structure
+- name: GitHub Repo Autolinks Api Autolink Structure
   property_count: 4
   slug: github-repo-autolinks-api-autolink-structure
-- name: Github Repo Autolinks Api Basic Error Structure
+- name: GitHub Repo Autolinks Api Basic Error Structure
   property_count: 4
   slug: github-repo-autolinks-api-basic-error-structure
-- name: Github Repo Autolinks Api Validation Error Structure
+- name: GitHub Repo Autolinks Api Validation Error Structure
   property_count: 3
   slug: github-repo-autolinks-api-validation-error-structure
-- name: Github Repo Branches Api Basic Error Structure
+- name: GitHub Repo Branches Api Basic Error Structure
   property_count: 4
   slug: github-repo-branches-api-basic-error-structure
-- name: Github Repo Branches Api Integration Structure
+- name: GitHub Repo Branches Api Integration Structure
   property_count: 17
   slug: github-repo-branches-api-integration-structure
-- name: Github Repo Branches Api Nullable Simple User Structure
+- name: GitHub Repo Branches Api Nullable Simple User Structure
   property_count: 21
   slug: github-repo-branches-api-nullable-simple-user-structure
-- name: Github Repo Branches Api Nullable Team Simple Structure
+- name: GitHub Repo Branches Api Nullable Team Simple Structure
   property_count: 12
   slug: github-repo-branches-api-nullable-team-simple-structure
-- name: Github Repo Branches Api Simple User Structure
+- name: GitHub Repo Branches Api Simple User Structure
   property_count: 21
   slug: github-repo-branches-api-simple-user-structure
-- name: Github Repo Branches Api Validation Error Simple Structure
+- name: GitHub Repo Branches Api Validation Error Simple Structure
   property_count: 3
   slug: github-repo-branches-api-validation-error-simple-structure
-- name: Github Repo Branches Api Validation Error Structure
+- name: GitHub Repo Branches Api Validation Error Structure
   property_count: 3
   slug: github-repo-branches-api-validation-error-structure
-- name: Github Repo Code Scanning Api Basic Error Structure
+- name: GitHub Repo Code Scanning Api Basic Error Structure
   property_count: 4
   slug: github-repo-code-scanning-api-basic-error-structure
-- name: Github Repo Code Scanning Api Nullable Simple User Structure
+- name: GitHub Repo Code Scanning Api Nullable Simple User Structure
   property_count: 21
   slug: github-repo-code-scanning-api-nullable-simple-user-structure
-- name: Github Repo Code Scanning Api Scim Error Structure
+- name: GitHub Repo Code Scanning Api Scim Error Structure
   property_count: 6
   slug: github-repo-code-scanning-api-scim-error-structure
-- name: Github Repo Collaborators Api Basic Error Structure
+- name: GitHub Repo Collaborators Api Basic Error Structure
   property_count: 4
   slug: github-repo-collaborators-api-basic-error-structure
-- name: Github Repo Collaborators Api Collaborator Structure
+- name: GitHub Repo Collaborators Api Collaborator Structure
   property_count: 22
   slug: github-repo-collaborators-api-collaborator-structure
-- name: Github Repo Collaborators Api Nullable Collaborator Structure
+- name: GitHub Repo Collaborators Api Nullable Collaborator Structure
   property_count: 22
   slug: github-repo-collaborators-api-nullable-collaborator-structure
-- name: Github Repo Collaborators Api Repository Collaborator Permission Structure
+- name: GitHub Repo Collaborators Api Repository Collaborator Permission Structure
   property_count: 3
   slug: github-repo-collaborators-api-repository-collaborator-permission-structure
-- name: Github Repo Collaborators Api Validation Error Structure
+- name: GitHub Repo Collaborators Api Validation Error Structure
   property_count: 3
   slug: github-repo-collaborators-api-validation-error-structure
-- name: Github Repo Dependabot Api Basic Error Structure
+- name: GitHub Repo Dependabot Api Basic Error Structure
   property_count: 4
   slug: github-repo-dependabot-api-basic-error-structure
-- name: Github Repo Dependabot Api Nullable Simple User Structure
+- name: GitHub Repo Dependabot Api Nullable Simple User Structure
   property_count: 21
   slug: github-repo-dependabot-api-nullable-simple-user-structure
-- name: Github Repo Dependabot Api Scim Error Structure
+- name: GitHub Repo Dependabot Api Scim Error Structure
   property_count: 6
   slug: github-repo-dependabot-api-scim-error-structure
-- name: Github Repo Dependabot Api Validation Error Simple Structure
+- name: GitHub Repo Dependabot Api Validation Error Simple Structure
   property_count: 3
   slug: github-repo-dependabot-api-validation-error-simple-structure
-- name: Github Repo Hooks Api Basic Error Structure
+- name: GitHub Repo Hooks Api Basic Error Structure
   property_count: 4
   slug: github-repo-hooks-api-basic-error-structure
-- name: Github Repo Hooks Api Hook Delivery Item Structure
+- name: GitHub Repo Hooks Api Hook Delivery Item Structure
   property_count: 12
   slug: github-repo-hooks-api-hook-delivery-item-structure
-- name: Github Repo Hooks Api Scim Error Structure
+- name: GitHub Repo Hooks Api Scim Error Structure
   property_count: 6
   slug: github-repo-hooks-api-scim-error-structure
-- name: Github Repo Hooks Api Webhook Config Structure
+- name: GitHub Repo Hooks Api Webhook Config Structure
   property_count: 4
   slug: github-repo-hooks-api-webhook-config-structure
-- name: Github Repo Invitations Api Code Of Conduct Structure
+- name: GitHub Repo Invitations Api Code Of Conduct Structure
   property_count: 5
   slug: github-repo-invitations-api-code-of-conduct-structure
-- name: Github Repo Invitations Api Minimal Repository Structure
+- name: GitHub Repo Invitations Api Minimal Repository Structure
   property_count: 87
   slug: github-repo-invitations-api-minimal-repository-structure
-- name: Github Repo Invitations Api Nullable Simple User Structure
+- name: GitHub Repo Invitations Api Nullable Simple User Structure
   property_count: 21
   slug: github-repo-invitations-api-nullable-simple-user-structure
-- name: Github Repo Invitations Api Repository Invitation Structure
+- name: GitHub Repo Invitations Api Repository Invitation Structure
   property_count: 10
   slug: github-repo-invitations-api-repository-invitation-structure
-- name: Github Repo Invitations Api Security And Analysis Structure
+- name: GitHub Repo Invitations Api Security And Analysis Structure
   property_count: 3
   slug: github-repo-invitations-api-security-and-analysis-structure
-- name: Github Repo Invitations Api Simple User Structure
+- name: GitHub Repo Invitations Api Simple User Structure
   property_count: 21
   slug: github-repo-invitations-api-simple-user-structure
-- name: Github Repo Issues Api Basic Error Structure
+- name: GitHub Repo Issues Api Basic Error Structure
   property_count: 4
   slug: github-repo-issues-api-basic-error-structure
-- name: Github Repo Issues Api Integration Structure
+- name: GitHub Repo Issues Api Integration Structure
   property_count: 17
   slug: github-repo-issues-api-integration-structure
-- name: Github Repo Issues Api Nullable License Simple Structure
+- name: GitHub Repo Issues Api Nullable License Simple Structure
   property_count: 6
   slug: github-repo-issues-api-nullable-license-simple-structure
-- name: Github Repo Issues Api Nullable Simple User Structure
+- name: GitHub Repo Issues Api Nullable Simple User Structure
   property_count: 21
   slug: github-repo-issues-api-nullable-simple-user-structure
-- name: Github Repo Issues Api Repository Structure
+- name: GitHub Repo Issues Api Repository Structure
   property_count: 95
   slug: github-repo-issues-api-repository-structure
-- name: Github Repo Issues Api Scim Error Structure
+- name: GitHub Repo Issues Api Scim Error Structure
   property_count: 6
   slug: github-repo-issues-api-scim-error-structure
-- name: Github Repo Issues Api Simple User Structure
+- name: GitHub Repo Issues Api Simple User Structure
   property_count: 21
   slug: github-repo-issues-api-simple-user-structure
-- name: Github Repo Issues Api Validation Error Structure
+- name: GitHub Repo Issues Api Validation Error Structure
   property_count: 3
   slug: github-repo-issues-api-validation-error-structure
-- name: Github Repo Projects Api Basic Error Structure
+- name: GitHub Repo Projects Api Basic Error Structure
   property_count: 4
   slug: github-repo-projects-api-basic-error-structure
-- name: Github Repo Projects Api Nullable Simple User Structure
+- name: GitHub Repo Projects Api Nullable Simple User Structure
   property_count: 21
   slug: github-repo-projects-api-nullable-simple-user-structure
-- name: Github Repo Projects Api Project Structure
+- name: GitHub Repo Projects Api Project Structure
   property_count: 15
   slug: github-repo-projects-api-project-structure
-- name: Github Repo Projects Api Validation Error Simple Structure
+- name: GitHub Repo Projects Api Validation Error Simple Structure
   property_count: 3
   slug: github-repo-projects-api-validation-error-simple-structure
-- name: Github Repo Pulls Api Basic Error Structure
+- name: GitHub Repo Pulls Api Basic Error Structure
   property_count: 4
   slug: github-repo-pulls-api-basic-error-structure
-- name: Github Repo Pulls Api Nullable License Simple Structure
+- name: GitHub Repo Pulls Api Nullable License Simple Structure
   property_count: 6
   slug: github-repo-pulls-api-nullable-license-simple-structure
-- name: Github Repo Pulls Api Nullable Milestone Structure
+- name: GitHub Repo Pulls Api Nullable Milestone Structure
   property_count: 16
   slug: github-repo-pulls-api-nullable-milestone-structure
-- name: Github Repo Pulls Api Nullable Simple User Structure
+- name: GitHub Repo Pulls Api Nullable Simple User Structure
   property_count: 21
   slug: github-repo-pulls-api-nullable-simple-user-structure
-- name: Github Repo Pulls Api Repository Structure
+- name: GitHub Repo Pulls Api Repository Structure
   property_count: 95
   slug: github-repo-pulls-api-repository-structure
-- name: Github Repo Pulls Api Simple User Structure
+- name: GitHub Repo Pulls Api Simple User Structure
   property_count: 21
   slug: github-repo-pulls-api-simple-user-structure
-- name: Github Repo Pulls Api Validation Error Simple Structure
+- name: GitHub Repo Pulls Api Validation Error Simple Structure
   property_count: 3
   slug: github-repo-pulls-api-validation-error-simple-structure
-- name: Github Repo Pulls Api Validation Error Structure
+- name: GitHub Repo Pulls Api Validation Error Structure
   property_count: 3
   slug: github-repo-pulls-api-validation-error-structure
-- name: Github Repo Subscription Api Basic Error Structure
+- name: GitHub Repo Subscription Api Basic Error Structure
   property_count: 4
   slug: github-repo-subscription-api-basic-error-structure
-- name: Github Repo Subscription Api Repository Subscription Structure
+- name: GitHub Repo Subscription Api Repository Subscription Structure
   property_count: 6
   slug: github-repo-subscription-api-repository-subscription-structure
-- name: Github Repo Tags Api App Permissions Structure
+- name: GitHub Repo Tags Api App Permissions Structure
   property_count: 45
   slug: github-repo-tags-api-app-permissions-structure
-- name: Github Repo Tags Api Basic Error Structure
+- name: GitHub Repo Tags Api Basic Error Structure
   property_count: 4
   slug: github-repo-tags-api-basic-error-structure
-- name: Github Repo Tags Api Enterprise Structure
+- name: GitHub Repo Tags Api Enterprise Structure
   property_count: 10
   slug: github-repo-tags-api-enterprise-structure
-- name: Github Repo Tags Api Nullable Simple User Structure
+- name: GitHub Repo Tags Api Nullable Simple User Structure
   property_count: 21
   slug: github-repo-tags-api-nullable-simple-user-structure
-- name: Github Repo Tags Api Scim Error Structure
+- name: GitHub Repo Tags Api Scim Error Structure
   property_count: 6
   slug: github-repo-tags-api-scim-error-structure
-- name: Github Repo Tags Api Simple User Structure
+- name: GitHub Repo Tags Api Simple User Structure
   property_count: 21
   slug: github-repo-tags-api-simple-user-structure
-- name: Github Repo Tags Api Validation Error Simple Structure
+- name: GitHub Repo Tags Api Validation Error Simple Structure
   property_count: 3
   slug: github-repo-tags-api-validation-error-simple-structure
-- name: Github Repo Tags Api Validation Error Structure
+- name: GitHub Repo Tags Api Validation Error Structure
   property_count: 3
   slug: github-repo-tags-api-validation-error-structure
-- name: Github Repos Api App Permissions Structure
+- name: GitHub Repos Api App Permissions Structure
   property_count: 45
   slug: github-repos-api-app-permissions-structure
-- name: Github Repos Api Basic Error Structure
+- name: GitHub Repos Api Basic Error Structure
   property_count: 4
   slug: github-repos-api-basic-error-structure
-- name: Github Repos Api Enterprise Structure
+- name: GitHub Repos Api Enterprise Structure
   property_count: 10
   slug: github-repos-api-enterprise-structure
-- name: Github Repos Api Nullable Simple User Structure
+- name: GitHub Repos Api Nullable Simple User Structure
   property_count: 21
   slug: github-repos-api-nullable-simple-user-structure
-- name: Github Repos Api Scim Error Structure
+- name: GitHub Repos Api Scim Error Structure
   property_count: 6
   slug: github-repos-api-scim-error-structure
-- name: Github Repos Api Simple User Structure
+- name: GitHub Repos Api Simple User Structure
   property_count: 21
   slug: github-repos-api-simple-user-structure
-- name: Github Repos Api Validation Error Simple Structure
+- name: GitHub Repos Api Validation Error Simple Structure
   property_count: 3
   slug: github-repos-api-validation-error-simple-structure
-- name: Github Repos Api Validation Error Structure
+- name: GitHub Repos Api Validation Error Structure
   property_count: 3
   slug: github-repos-api-validation-error-structure
-- name: Github Repository Structure
+- name: GitHub Repository Structure
   property_count: 35
   slug: github-repository-structure
-- name: Github Scim Group Response Structure
+- name: GitHub Scim Group Response Structure
   property_count: 4
   slug: github-scim-group-response-structure
-- name: Github Scim Meta Structure
+- name: GitHub Scim Meta Structure
   property_count: 4
   slug: github-scim-meta-structure
-- name: Github Scim Scim Error Structure
+- name: GitHub Scim Scim Error Structure
   property_count: 6
   slug: github-scim-scim-error-structure
-- name: Github Scim User Name Response Structure
+- name: GitHub Scim User Name Response Structure
   property_count: 4
   slug: github-scim-user-name-response-structure
-- name: Github Scim User Response Structure
+- name: GitHub Scim User Response Structure
   property_count: 8
   slug: github-scim-user-response-structure
-- name: Github Setup Configuration Status Structure
+- name: GitHub Setup Configuration Status Structure
   property_count: 2
   slug: github-setup-configuration-status-structure
-- name: Github Setup Enterprise Settings Structure
+- name: GitHub Setup Enterprise Settings Structure
   property_count: 2
   slug: github-setup-enterprise-settings-structure
-- name: Github Setup Maintenance Status Structure
+- name: GitHub Setup Maintenance Status Structure
   property_count: 3
   slug: github-setup-maintenance-status-structure
-- name: Github Setup Ssh Key Structure
+- name: GitHub Setup Ssh Key Structure
   property_count: 2
   slug: github-setup-ssh-key-structure
-- name: Github Teams Basic Error Structure
+- name: GitHub Teams Basic Error Structure
   property_count: 4
   slug: github-teams-basic-error-structure
-- name: Github Teams Ldap Mapping Team Structure
+- name: GitHub Teams Ldap Mapping Team Structure
   property_count: 13
   slug: github-teams-ldap-mapping-team-structure
-- name: Github Teams Reaction Structure
+- name: GitHub Teams Reaction Structure
   property_count: 5
   slug: github-teams-reaction-structure
-- name: Github Teams Team Discussion Comment Structure
+- name: GitHub Teams Team Discussion Comment Structure
   property_count: 13
   slug: github-teams-team-discussion-comment-structure
-- name: Github Teams Team Discussion Structure
+- name: GitHub Teams Team Discussion Structure
   property_count: 18
   slug: github-teams-team-discussion-structure
-- name: Github Teams Team Full Structure
+- name: GitHub Teams Team Full Structure
   property_count: 18
   slug: github-teams-team-full-structure
-- name: Github Teams Team Structure
+- name: GitHub Teams Team Structure
   property_count: 13
   slug: github-teams-team-structure
-- name: Github Teams Validation Error Structure
+- name: GitHub Teams Validation Error Structure
   property_count: 3
   slug: github-teams-validation-error-structure
-- name: Github User Structure
+- name: GitHub User Structure
   property_count: 28
   slug: github-user-structure
-- name: Github Users Api Basic Error Structure
+- name: GitHub Users Api Basic Error Structure
   property_count: 4
   slug: github-users-api-basic-error-structure
-- name: Github Users Api Ldap Mapping User Structure
+- name: GitHub Users Api Ldap Mapping User Structure
   property_count: 42
   slug: github-users-api-ldap-mapping-user-structure
-- name: Github Users Api Public User Structure
+- name: GitHub Users Api Public User Structure
   property_count: 39
   slug: github-users-api-public-user-structure
-- name: Github Users Api Scim Error Structure
+- name: GitHub Users Api Scim Error Structure
   property_count: 6
   slug: github-users-api-scim-error-structure
-- name: Github Users Api Simple User Structure
+- name: GitHub Users Api Simple User Structure
   property_count: 21
   slug: github-users-api-simple-user-structure
-- name: Github Users Api Starred Repository Structure
+- name: GitHub Users Api Starred Repository Structure
   property_count: 2
   slug: github-users-api-starred-repository-structure
-- name: Github Users Api Validation Error Simple Structure
+- name: GitHub Users Api Validation Error Simple Structure
   property_count: 3
   slug: github-users-api-validation-error-simple-structure
-- name: Github Users Api Validation Error Structure
+- name: GitHub Users Api Validation Error Structure
   property_count: 3
   slug: github-users-api-validation-error-structure
-- name: Github Webhook Delivery Structure
+- name: GitHub Webhook Delivery Structure
   property_count: 14
   slug: github-webhook-delivery-structure
 jsonld:
@@ -5670,24 +6052,24 @@ modified: '2026-09-16'
 name: GitHub
 nav: Providers
 network: true
-overview: 'GitHub publishes 129 API contracts indexed on the [APIs.io](https://apis.io/) network, including Gists API, Issues API, Licenses API, and 126 more. Tagged areas include Code, Developer Tools, Pipelines, Platform, and Software Development.
+overview: 'GitHub publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 113 APIs, including Gists API, Issues API, Licenses API, and 110 more. Tagged areas include Code, Developer Tools, Pipelines, Platform, and Software Development.
 
 
   The GitHub catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  GitHub''s developer surface includes CLI, changelog, pricing, authentication, documentation, support, getting-started guide, and 91 more developer resources.'
+  GitHub''s developer surface includes CLI, changelog, pricing, authentication, documentation, support, getting-started guide, and 96 more developer resources.'
 plans:
-- name: Github Plans Pricing
+- name: GitHub Plans Pricing
   plan_count: 6
   slug: github-plans-pricing
-- name: Github Price Estimates
+- name: GitHub Price Estimates
   plan_count: 0
   slug: github-price-estimates
 random_paper: 19
 rate_limits:
 - limit_count: 18
-  name: Github Rate Limits
+  name: GitHub Rate Limits
   slug: github-rate-limits
 rules:
 - authorship: generated
@@ -5714,16 +6096,16 @@ rules:
     warn: 5
   slug: github-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 110
+  effective_rule_count: 106
   extends:
   - spectral:oas
   name: GitHub API Rules
-  rule_count: 69
+  rule_count: 65
   severity_counts:
-    error: 45
+    error: 42
     hint: 0
-    info: 7
-    warn: 17
+    info: 5
+    warn: 18
   slug: github-rules
 - authorship: unmarked
   effective_rule_count: 20
@@ -5737,42 +6119,65 @@ rules:
     warn: 3
   slug: github-spectral-rules
 scopes:
-- name: Github Scopes
+- name: GitHub Scopes
   scope_count: 35
   slug: github-scopes
   summary_line: 35 scopes
 score:
   band: exemplar
-  composite: 86.0
+  composite: 84.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 75.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 84.79
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 55
     catalog_earned: 91.0
     catalog_earned_first_party: 24.0
     catalog_gap: 24.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.6
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 84.4
+    contract_quality: 83.1
     developer_ergonomics: 74.4
     discoverability: 71.7
-    operational_transparency: 100.0
+    operational_transparency: 95.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 81.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 84.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 20.8
-      total: 173
+      marker_coverage: 0.0
+      total: 315
     mcp: first-party
     skills: derived
   regulatory:
@@ -5781,8 +6186,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -5790,11 +6195,11 @@ score:
 screenshot: https://apis.io/screenshots/github/github-2026-06-20T181834.png
 security:
 - kind: authentication
-  name: Github Authentication
+  name: GitHub Authentication
   slug: github-authentication
   summary_line: http · 1 scheme
 - kind: vulnerability-disclosure
-  name: Github Vulnerability Disclosure
+  name: GitHub Vulnerability Disclosure
   slug: github-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 4

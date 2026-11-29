@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: conformant
     agent_skills: derived
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
-  human_in_the_loop: 4
-  name: Crosscheckapi Com Agentic Access
+  human_in_the_loop: 0
+  name: Crosscheck Agentic Access
   operation_count: 19
   slug: crosscheckapi-com-agentic-access
-  summary_line: 19 operations · 15 acting · 4 human-in-the-loop
+  summary_line: 19 operations · 15 acting
 api_count: 1
 apis:
 - baseURL: https://crosscheckapi.com
@@ -204,30 +208,47 @@ modified: '2026-11-04'
 name: Crosscheck
 nav: Providers
 network: true
-overview: 'Crosscheck publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accept API, Accept Lite API, acceptance test API, and 11 more. Tagged areas include Artificial Intelligence, Verification, Payments, x402, and Blockchain.
+overview: 'Crosscheck publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accept API, Accept Lite API, acceptance test API, and 11 more. Tagged areas include Artificial Intelligence, Verification, Payments, x402, and Blockchain.
 
 
   The Crosscheck catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Crosscheck''s developer surface includes authentication and 14 more developer resources.'
-random_paper: 14
+random_paper: 0
 rules:
 - authorship: generated
-  effective_rule_count: 89
+  effective_rule_count: 93
   extends:
   - spectral:oas
   name: Crosscheck API Rules
-  rule_count: 48
+  rule_count: 52
   severity_counts:
-    error: 46
+    error: 50
     hint: 0
     info: 1
     warn: 1
   slug: crosscheckapi-com-rules
 score:
   band: emerging
-  composite: 24.7
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.55
+      facet: regulatory
+      mean: 19.5
+      score: 9.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.52
   coverage:
     artifact_dirs: 19
     catalog_earned: 42.8
@@ -235,13 +256,21 @@ score:
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 48.3
+    contract_quality: 54.6
     developer_ergonomics: 20.8
-    discoverability: 66.1
+    discoverability: 73.2
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -257,20 +286,20 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Crosscheckapi Com Authentication
+  name: Crosscheck Authentication
   slug: crosscheckapi-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Crosscheckapi Com Domain Security
+  name: Crosscheck Domain Security
   slug: crosscheckapi-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

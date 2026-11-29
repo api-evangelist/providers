@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 39.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 255
   human_in_the_loop: 15
-  name: H2O Ai Agentic Access
+  name: H2O.ai Agentic Access
   operation_count: 429
   slug: h2o-ai-agentic-access
   summary_line: 429 operations · 255 acting · 15 human-in-the-loop
@@ -415,14 +419,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-coverage:
-  checked: '2026-10-03'
-  detail: The public documentation pages are HTML without any published OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts.
-  evidence:
-  - status: 200
-    url: https://docs.h2o.ai/enterprise-h2ogpte/guide/apis
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: commercial
+  href: https://artifacts.apis.io/h2o-ai/terms/h2o-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/h2o-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/h2o-ai/privacy/h2o-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/h2o-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/h2o-ai/eligibility/h2o-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/h2o-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/h2o-ai/ai-preferences/h2o-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/h2o-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/h2o-ai/data-license/h2o-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/h2o-ai-data-license.yml
 created: '2026-08-04'
 description: H2O.ai is an open-source artificial-intelligence and machine-learning company whose platform spans H2O-3 (a distributed, in-memory ML engine), H2O Driverless AI (automatic machine learning), H2O MLOps (model deployment, scoring and monitoring), H2O Wave (a Python/R framework for realtime AI apps), H2O LLM Studio, and Enterprise h2oGPTe (a private generative-AI, RAG and agent platform). Enterprise h2oGPTe publishes a 422-operation OpenAPI 3.0.1 contract covering collections, document ingestion, chat, agents, extractors, GraphRAG, guardrails, models, permissions and scheduled tasks, and H2O MLOps publishes an OpenAPI contract for its model-scoring endpoints. H2O.ai also ships a first-party MCP server that proxies the h2oGPTe REST API to agent clients, together with official Python, R, Java and JavaScript client libraries distributed via PyPI, CRAN, Maven Central and npm.
 image: https://avatars.githubusercontent.com/u/1402695?v=4
@@ -747,14 +768,14 @@ modified: '2026-08-04'
 name: H2O.ai
 nav: Providers
 network: true
-overview: 'H2O.ai publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin Sessions API, Agents API, AI Assistants API, and 23 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, MLOps, and Generative AI.
+overview: 'H2O.ai publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Admin Sessions API, Agents API, AI Assistants API, and 23 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, MLOps, and Generative AI.
 
 
   The H2O.ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  H2O.ai''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 28 more developer resources.'
-random_paper: 8
+  H2O.ai''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 33 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -770,28 +791,45 @@ rules:
   slug: h2o-ai-rules
 score:
   band: strong
-  composite: 57.8
+  composite: 61.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.22
+      facet: regulatory
+      mean: 17.9
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 57.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.52
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 61.5
     catalog_earned_first_party: 0.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 69.7
+    contract_quality: 76.2
     developer_ergonomics: 70.8
-    discoverability: 66.1
-    operational_transparency: 44.7
+    discoverability: 73.2
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.5
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -812,8 +850,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -821,19 +859,19 @@ score:
 screenshot: https://apis.io/screenshots/h2o-ai/h2o-ai-2026-08-07T165917.png
 security:
 - kind: authentication
-  name: H2O Ai Authentication
+  name: H2O.ai Authentication
   slug: h2o-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: H2O Ai Domain Security
+  name: H2O.ai Domain Security
   slug: h2o-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: H2O Ai Vulnerability Disclosure
+  name: H2O.ai Vulnerability Disclosure
   slug: h2o-ai-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: H2O Ai Trust Center
+  name: H2O.ai Trust Center
   slug: h2o-ai-trust-center
   summary_line: SOC 2 Type 2, FedRAMP High, IRAP, HITECH
 skill_count: 4

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'A second institution-operated OAI-PMH 2.0 endpoint, for Traces, UAB''s bibliographic database of Catalan language and literature. Identify returns repositoryName "Traces : base de dades de llengua i li'
@@ -166,20 +170,35 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/uab/terms/uab-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uab-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uab/privacy/uab-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uab-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/uab/data-license/uab-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/uab-data-license.yml
 created: '2026-06-03'
 description: 'The Universitat Autònoma de Barcelona (UAB) is a public research university in Bellaterra, Catalonia, founded in 1968. Unusually for this cohort, its programmable footprint is real and is genuinely its own. UAB runs four OAI-PMH 2.0 endpoints on its own RIPE allocation — the Dipòsit Digital de Documents (ddd.uab.cat, 221,931 records, 18 sets, oai_dc / marcxml / edm / oai_openaire), the Traces database of Catalan language and literature, the IFMuC inventory of Catalan music collections, and per-journal endpoints on its self-hosted OJS platform at revistes.uab.cat — and an Invenio search interface that exports MARC21 XML, Dublin Core and BibTeX without a key. It self-publishes a complete SAML 2.0 IdP EntityDescriptor from its own Apereo CAS server at sso.uab.cat, which is the one institution-published machine-readable contract here, and it reaches eduGAIN through the Spanish federation SIR, whose UAB entity is operated on RedIRIS''s gateway rather than UAB''s. UAB is a Crossref
   member in its own name (member 3612, prefix 10.5565, 23,089 DOIs) and holds ROR 052g8jq94. What it does not have is a developer programme: no OpenAPI is published for anything, api.uab.cat, data.uab.cat and opendata.uab.cat do not resolve, there is no API-key or OAuth path, no institutional GitHub organisation was found, and www.uab.cat has no llms.txt. Research data is a tenant relationship, not a UAB contract: the 567 datasets in UAB''s named collection live on the CSUC-operated CORA Repositori de Dades de Recerca and carry CSUC''s DataCite prefix.'
 examples:
 - key_count: 2
-  name: Uab Cora Rdr Dataverse
+  name: Autonomous University of Barcelona Cora Rdr Dataverse
   slug: uab-cora-rdr-dataverse
 - key_count: 4
-  name: Uab Crossref Member 3612
+  name: Autonomous University of Barcelona Crossref Member 3612
   slug: uab-crossref-member-3612
 finops:
 - has_sources: true
   method: generated
-  name: Uab Finops
+  name: Autonomous University of Barcelona Finops
   primary_unit: ''
   service_category: Education
   slug: uab-finops
@@ -195,21 +214,21 @@ modified: '2026-09-16'
 name: Autonomous University of Barcelona
 nav: Providers
 network: true
-overview: 'Autonomous University of Barcelona publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including OAI PMH API, Search API, and 9 more. Tagged areas include Education, Higher Education, University, Spain, and Catalonia.
+overview: 'Autonomous University of Barcelona publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including OAI PMH API, Search API, and 9 more. Tagged areas include Education, Higher Education, University, Spain, and Catalonia.
 
 
   The Autonomous University of Barcelona catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Autonomous University of Barcelona''s developer surface includes documentation, code examples, authentication, and 16 more developer resources.'
+  Autonomous University of Barcelona''s developer surface includes documentation, code examples, authentication, and 19 more developer resources.'
 plans:
-- name: Uab Plans Pricing
+- name: Autonomous University of Barcelona Plans Pricing
   plan_count: 2
   slug: uab-plans-pricing
 random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: Uab Rate Limits
+  name: Autonomous University of Barcelona Rate Limits
   slug: uab-rate-limits
 rules:
 - authorship: generated
@@ -226,9 +245,20 @@ rules:
   slug: uab-rules
 score:
   band: emerging
-  composite: 24.9
+  composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 25.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.68
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 53.5
     catalog_earned_first_party: 0.0
     catalog_gap: 61.5
@@ -236,12 +266,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 22.1
+    contract_quality: 24.5
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -250,7 +280,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 24.9
+  previous_composite: 25.7
   provenance:
     conformance: first-party
     contracts:
@@ -263,9 +293,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -274,11 +304,11 @@ score:
 screenshot: https://apis.io/screenshots/uab/uab-2026-06-20T195920.png
 security:
 - kind: authentication
-  name: Uab Authentication
+  name: Autonomous University of Barcelona Authentication
   slug: uab-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Uab Domain Security
+  name: Autonomous University of Barcelona Domain Security
   slug: uab-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: uab

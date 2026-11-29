@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -84,6 +88,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://jaipurrobotics.com/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/jaipur-robotics/privacy/jaipur-robotics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jaipur-robotics-privacy-policy.yml
 created: '2026-07-17'
 description: Jaipur Robotics is a Manno, Switzerland based deep-tech company building advanced computer vision and deep learning solutions for the waste-to-energy sector. Its product, Jaipur Intelligence, applies patent-pending image recognition to plant bunkers and truck unloading bays to detect oversized and dangerous items, map the calorific value (LHV) of incoming waste in real time, and track crane operations — helping operators cut emissions, improve waste mixing and combustion stability, and minimize unplanned shutdowns. The company operates a gated customer application at app.jaipurrobotics.com and is backed by Techstars, Innosuisse, Venture Kick, CSEM and others. It currently publishes a marketing site and a customer login only; there is no public developer portal, API reference, SDK, or machine-readable API specification.
 image: https://jaipurrobotics.com/wp-content/uploads/2025/01/JR_Logo.svg
@@ -95,13 +104,24 @@ network: true
 overview: 'Jaipur Robotics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Computer Vision, Robotics, Waste-to-Energy, and Artificial Intelligence.
 
 
-  Jaipur Robotics'' developer surface includes engineering blog, support, and 8 more developer resources.'
+  Jaipur Robotics'' developer surface includes engineering blog, support, and 9 more developer resources.'
 random_paper: 5
 score:
-  band: minimal
-  composite: 10.2
+  band: emerging
+  composite: 11.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.13
+      facet: regulatory
+      mean: 13.2
+      score: 12.3
+      weight: 0.15
+    base: 11.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.41
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -109,21 +129,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 5.3
-  previous_composite: 10.2
+    operational_transparency: 4.8
+  previous_composite: 11.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

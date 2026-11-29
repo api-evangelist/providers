@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://briya.com/terms-and-conditions/
+- group: commercial
+  href: https://artifacts.apis.io/briya/terms/briya-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/briya-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/briya/privacy/briya-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/briya-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/briya/eligibility/briya-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/briya-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/briya/ai-preferences/briya-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/briya-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/briya/data-license/briya-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/briya-data-license.yml
 created: '2026-07-17'
 description: Briya builds AIRE (AI Research Environment), a privacy-first AI platform for healthcare and clinical research that lets researchers analyze real-world medical data without writing code. AIRE trains AI models on real-world data and provides domain-specific agents for literature review, hypothesis testing, population and cohort analysis, study design, and manuscript-ready output with built-in validation. Data is accessed across multiple sources without centralizing it into a warehouse, with a compliance posture aimed at HIPAA, GDPR, and FDA/EMA regulatory standards. Briya serves emerging biotech, life sciences organizations, academic institutions, and healthcare systems, with offices in New York, Nashville, and Tel Aviv. The company is backed by Insight Partners. This API Evangelist profile is an enrichment pass on a portfolio lead; Briya publishes no public developer API surface at this time.
 image: https://briya.com/wp-content/uploads/2025/07/Asset-2.svg
@@ -84,13 +113,24 @@ network: true
 overview: 'Briya is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Artificial Intelligence, Clinical Research, and Life Sciences.
 
 
-  Briya''s developer surface includes engineering blog, signup flow, and 6 more developer resources.'
-random_paper: 7
+  Briya''s developer surface includes engineering blog, signup flow, and 11 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 11.9
+  composite: 12.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 12.1
+      score: 5.9
+      weight: 0.15
+    base: 13.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.89
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,21 +138,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 11.9
+  previous_composite: 12.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

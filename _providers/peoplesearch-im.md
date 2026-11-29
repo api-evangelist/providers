@@ -16,34 +16,38 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: partial
-    operation_distinctiveness: na
-    pagination_ratio: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.6
-  scored_at: '2026-11-06'
+  score: 47.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Peoplesearch Im Agentic Access
+  name: PeopleSearch.im Agentic Access
   operation_count: 6
   slug: peoplesearch-im-agentic-access
   summary_line: 6 operations · 3 acting
@@ -79,8 +83,27 @@ apis:
   description: The Tools API from PeopleSearch.im — 1 operation(s) for tools.
   name: PeopleSearch.im Tools API
   slug: peoplesearch-im-tools-api
-artifact_total: 15
+artifact_total: 16
 common:
+- group: commercial
+  href: https://artifacts.apis.io/peoplesearch-im/finops/peoplesearch-im-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/peoplesearch-im-finops.yml
+- group: agent
+  href: https://artifacts.apis.io/peoplesearch-im/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/peoplesearch-im/integrations/peoplesearch-im-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/peoplesearch-im-integration-edges.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://peoplesearch.im/support
 - group: other
   href: https://artifacts.apis.io/peoplesearch-im/capabilities/peoplesearch-im-capability-edges.yml
   title: ''
@@ -198,12 +221,37 @@ common:
   title: ''
   type: Login
   url: https://peoplesearch.im/login
+- group: commercial
+  href: https://artifacts.apis.io/peoplesearch-im/terms/peoplesearch-im-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/peoplesearch-im-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/peoplesearch-im/privacy/peoplesearch-im-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/peoplesearch-im-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/peoplesearch-im/eligibility/peoplesearch-im-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/peoplesearch-im-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/peoplesearch-im/ai-preferences/peoplesearch-im-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/peoplesearch-im-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/peoplesearch-im/data-license/peoplesearch-im-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/peoplesearch-im-data-license.yml
 created: '2026-10-12'
-description: PeopleSearch.im provides AI-powered people search and verified professional email lookup. Users can describe a target person or role in natural language and receive profile details and work emails, paying per credit. The service offers tools for email verification, format checking, and reverse lookup, with a free starter credit and tiered pricing.
+description: PeopleSearch.im is an AI‑powered platform that lets users find professional profiles and verified work email addresses. By entering a name, role, or company, the service returns detailed person data, including contact information, social links, and employment history. It offers email verification, format checking, and reverse lookup tools, with a free starter credit and tiered pricing for pay‑per‑profile usage. The site emphasizes privacy‑friendly data handling and provides documentation, pricing, and a blog for developers and marketers.
 finops:
 - has_sources: true
   method: derived
-  name: Peoplesearch Im Finops
+  name: PeopleSearch.im Finops
   primary_unit: seat
   service_category: ''
   slug: peoplesearch-im-finops
@@ -220,57 +268,74 @@ jsonld:
   slug: peoplesearch-im-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at peoplesearch.im requiring OAuth.
+- description: Remote MCP server at peoplesearch.im.
   name: PeopleSearch.im MCP Server
   slug: peoplesearch-im-mcp-yml
 modified: '2026-10-12'
 name: PeopleSearch.im
 nav: Providers
 network: true
-overview: 'PeopleSearch.im publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Credits API, Deliver API, Email API, and 3 more. Tagged areas include Company, People Search, Email Lookup, Artificial Intelligence, and Software-as-a-Service.
+overview: 'PeopleSearch.im publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Credits API, Deliver API, Email API, and 3 more. Tagged areas include Company, People Search, Email Lookup, Artificial Intelligence, and Software-as-a-Service.
 
 
   The PeopleSearch.im catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PeopleSearch.im''s developer surface includes authentication, documentation, pricing, engineering blog, signup flow, and 20 more developer resources.'
+  PeopleSearch.im''s developer surface includes support, authentication, documentation, pricing, engineering blog, signup flow, and 28 more developer resources.'
 plans:
-- name: Peoplesearch Im Plans Pricing
+- name: PeopleSearch.im Plans Pricing
   plan_count: 3
   slug: peoplesearch-im-plans-pricing
-random_paper: 22
+random_paper: 0
 rules:
 - authorship: generated
-  effective_rule_count: 57
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: PeopleSearch.im API Rules
-  rule_count: 16
+  rule_count: 57
   severity_counts:
-    error: 14
+    error: 55
     hint: 0
     info: 1
     warn: 1
   slug: peoplesearch-im-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.64
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 66.2
     catalog_earned_first_party: 12.0
     catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 55.4
-    developer_ergonomics: 17.9
+    contract_quality: 64.1
+    developer_ergonomics: 30.4
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 45.2
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -280,28 +345,33 @@ score:
       marker_coverage: 0.0
       total: 6
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/peoplesearch-im/peoplesearch-im-2026-11-03T141115.png
 security:
 - kind: authentication
-  name: Peoplesearch Im Authentication
+  name: PeopleSearch.im Authentication
   slug: peoplesearch-im-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Peoplesearch Im Domain Security
+  name: PeopleSearch.im Domain Security
   slug: peoplesearch-im-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: peoplesearch-im-reveal-and-fetch-email
+  slug: peoplesearch-im-reveal-and-fetch-email
 slug: peoplesearch-im
 tags:
 - Company

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -55,36 +59,74 @@ apis:
   baseurl_source: declared
   description: Availability endpoint called in real-time when users view hotel pages on Tripadvisor to retrieve pricing and room availability.
   name: Tripadvisor Availability API
+  phrasing_intents:
+  - id: checkAvailability
+    intent: Check hotel availability and pricing
+    question: How do I check room availability and prices for a hotel?
+  phrasing_ops: 1
   slug: tripadvisor-availability-api
 - baseURL: https://api.content.tripadvisor.com/api/v1
   baseurl_source: declared
   description: Configuration endpoint that Tripadvisor queries to discover the partner's supported features and API version.
   name: Tripadvisor Configuration API
+  phrasing_intents:
+  - id: getConfiguration
+    intent: Get the partner's API configuration
+    question: Which API version and features does my partner configuration support?
+  phrasing_ops: 1
   slug: tripadvisor-configuration-api
 - baseURL: https://api.content.tripadvisor.com/api/v1
   baseurl_source: declared
   description: Hotel inventory endpoint queried daily by Tripadvisor to import the partner's full list of connected hotels.
   name: Tripadvisor Hotel Inventory API
+  phrasing_intents:
+  - id: getHotelInventory
+    intent: List hotel properties connected for availability checks
+    question: Which of my hotel properties are connected for availability checking?
+  phrasing_ops: 1
   slug: tripadvisor-hotel-inventory-api
 - baseURL: https://api.content.tripadvisor.com/api/v1
   baseurl_source: declared
   description: Retrieve comprehensive information about a specific location including name, address, rating, and Tripadvisor listing URLs.
   name: Tripadvisor Location Details API
+  phrasing_intents:
+  - id: getLocationDetails
+    intent: Get a location's details
+    question: What is the rating and address of a hotel or restaurant on Tripadvisor?
+  phrasing_ops: 1
   slug: tripadvisor-location-details-api
 - baseURL: https://api.content.tripadvisor.com/api/v1
   baseurl_source: declared
   description: Access high-quality recent photos for a specific location in multiple size formats.
   name: Tripadvisor Location Photos API
+  phrasing_intents:
+  - id: getLocationPhotos
+    intent: Get recent photos of a location
+    question: What are the latest photos of a hotel or restaurant on Tripadvisor?
+  phrasing_ops: 1
   slug: tripadvisor-location-photos-api
 - baseURL: https://api.content.tripadvisor.com/api/v1
   baseurl_source: declared
   description: Retrieve the most recent reviews for a specific location, up to 5 reviews per request.
   name: Tripadvisor Location Reviews API
+  phrasing_intents:
+  - id: getLocationReviews
+    intent: Get recent reviews for a location
+    question: What are the latest reviews for a hotel or restaurant?
+  phrasing_ops: 1
   slug: tripadvisor-location-reviews-api
 - baseURL: https://api.content.tripadvisor.com/api/v1
   baseurl_source: declared
   description: Search for locations by keyword query or geographic proximity. Returns up to 10 matching locations per request.
   name: Tripadvisor Location Search API
+  phrasing_intents:
+  - id: searchForLocations
+    intent: Search for a location by text
+    question: How do I find a hotel or restaurant by name?
+  - id: searchForNearbyLocations
+    intent: Find locations near a point
+    question: Which restaurants are near a given latitude and longitude?
+  phrasing_ops: 2
   slug: tripadvisor-location-search-api
 artifact_total: 55
 collections:
@@ -284,7 +326,7 @@ modified: '2026-06-03'
 name: Tripadvisor
 nav: Providers
 network: true
-overview: 'Tripadvisor publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availability API, Configuration API, Hotel Inventory API, and 4 more. Tagged areas include Attractions, Hotels, Hospitality, Restaurant, and Reviews.
+overview: 'Tripadvisor publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Availability API, Configuration API, Hotel Inventory API, and 4 more. Tagged areas include Attractions, Hotels, Hospitality, Restaurant, and Reviews.
 
 
   The Tripadvisor catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -295,7 +337,7 @@ plans:
 - name: Tripadvisor Plans Pricing
   plan_count: 2
   slug: tripadvisor-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Tripadvisor Rate Limits
@@ -326,9 +368,26 @@ rules:
   slug: tripadvisor-rules
 score:
   band: thin
-  composite: 37.5
+  composite: 38.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.02
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 56.0
     catalog_earned_first_party: 0.0
     catalog_gap: 59.0
@@ -336,13 +395,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 51.9
+    contract_quality: 61.2
     developer_ergonomics: 33.3
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 37.5
+    operational_transparency: 11.9
+  previous_composite: 38.0
   provenance:
     agentic_access: derived
     contracts:
@@ -355,9 +414,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

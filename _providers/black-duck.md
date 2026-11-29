@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: platform
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 18.1
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: REST API for Black Duck SCA (Hub) — projects, versions, components, vulnerabilities, policies, scans, and reports. Each Black Duck server publishes its own OpenAPI 3 document at /api-doc/openapi3-publ
@@ -226,6 +230,16 @@ common:
   title: ''
   type: Security
   url: https://www.blackduck.com/company/legal/security-commitments.html
+- group: other
+  href: https://artifacts.apis.io/black-duck/privacy/black-duck-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/black-duck-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/black-duck/compliance/black-duck-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/black-duck-compliance.yml
 coverage:
   checked: '2026-10-03'
   detail: No OpenAPI or other machine-readable contract found despite API documentation at https://documentation.blackduck.com/category/api.
@@ -271,12 +285,12 @@ overview: 'Black Duck is listed with 6 APIs on the [APIs.io](https://apis.io/) n
   The Black Duck catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Black Duck''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Black Duck''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Black Duck Plans Pricing
   plan_count: 1
   slug: black-duck-plans-pricing
-random_paper: 17
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -292,23 +306,40 @@ rules:
   slug: black-duck-rules
 score:
   band: developing
-  composite: 50.0
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.84
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 67.8
     catalog_earned_first_party: 8.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 20.8
+    contract_quality: 24.1
     developer_ergonomics: 61.9
     discoverability: 80.0
-    operational_transparency: 44.7
-  previous_composite: 47.3
+    operational_transparency: 42.9
+  previous_composite: 47.8
   provenance:
     conformance: derived
     contracts:
@@ -316,15 +347,15 @@ score:
       derived: 6
       marker_coverage: 100.0
       total: 6
-    mcp: third-party
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Boringtoolskit Com Agentic Access
+  name: BoringToolsKit Agentic Access
   operation_count: 2
   slug: boringtoolskit-com-agentic-access
   summary_line: 2 operations · 1 acting
@@ -146,6 +150,31 @@ common:
   title: ''
   type: MCPServer
   url: https://boringtoolskit.com/.well-known/mcp/server-card.json
+- group: commercial
+  href: https://artifacts.apis.io/boringtoolskit-com/terms/boringtoolskit-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boringtoolskit-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boringtoolskit-com/privacy/boringtoolskit-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boringtoolskit-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/boringtoolskit-com/eligibility/boringtoolskit-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/boringtoolskit-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/boringtoolskit-com/ai-preferences/boringtoolskit-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/boringtoolskit-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/boringtoolskit-com/data-license/boringtoolskit-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/boringtoolskit-com-data-license.yml
 created: '2026-11-02'
 description: BoringToolsKit offers a free collection of private, no‑signup browser calculators and everyday tools covering finance, health, education, construction, and more. All calculations run locally in the user’s browser, ensuring privacy and instant results without accounts or uploads. The site provides detailed formulas, assumptions, and sources for each tool, plus editorial standards and methodology documentation.
 image: https://boringtoolskit.com/assets/brand/social-preview.png?v=20261018-slope-v2
@@ -163,13 +192,13 @@ modified: '2026-11-02'
 name: BoringToolsKit
 nav: Providers
 network: true
-overview: 'BoringToolsKit publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Privacy region API and Usage events API. Tagged areas include Tools, Finance, Health, Education, and Construction.
+overview: 'BoringToolsKit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Privacy region API and Usage events API. Tagged areas include Tools, Finance, Health, Education, and Construction.
 
 
   The BoringToolsKit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BoringToolsKit''s developer surface includes engineering blog, documentation, and 17 more developer resources.'
+  BoringToolsKit''s developer surface includes engineering blog, documentation, and 22 more developer resources.'
 random_paper: 22
 rules:
 - authorship: generated
@@ -185,22 +214,41 @@ rules:
     warn: 1
   slug: boringtoolskit-com-rules
 score:
-  band: emerging
-  composite: 25.3
+  band: thin
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.29
+      facet: regulatory
+      mean: 12.1
+      score: 10.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.78
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 24
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 50.5
-    developer_ergonomics: 6.0
-    discoverability: 65.0
-    operational_transparency: 2.6
+    contract_quality: 57.0
+    developer_ergonomics: 11.9
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -215,16 +263,16 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Boringtoolskit Com Domain Security
+  name: BoringToolsKit Domain Security
   slug: boringtoolskit-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: boringtoolskit-com

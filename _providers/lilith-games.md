@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -79,6 +83,31 @@ common:
   title: ''
   type: WellKnown
   url: well-known/lilith-games-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/lilith-games/terms/lilith-games-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lilith-games-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lilith-games/privacy/lilith-games-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lilith-games-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lilith-games/eligibility/lilith-games-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lilith-games-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lilith-games/ai-preferences/lilith-games-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lilith-games-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lilith-games/data-license/lilith-games-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lilith-games-data-license.yml
 created: '2026-07-17'
 description: 'Lilith Games (上海莉莉丝网络科技有限公司) is a Shanghai-headquartered video game developer and publisher founded in 2013, known for globally distributed mobile and PC titles including Rise of Kingdoms (万国觉醒), AFK Arena (剑与远征), AFK Journey (剑与远征：启程), Farlight 84 (远光84), Warpath (战火勋章), Art of Conquest (剑与家园) and a portfolio of indie games. The company operates as a consumer game publisher rather than an API platform: it publishes no public developer portal, API documentation, or partner API program. Its public engineering surface is the LilithGames GitHub organization, which open-sources backend and build infrastructure (Go networking and reverse-proxy tooling, build caching, Perforce virtual file system work) rather than client SDKs for a Lilith API. Surfaced as a portfolio company of IDG Capital.'
 image: https://lilithimage.lilithcdn.com/allgames-official-web/lilith/pc/cn/favicon.ico
@@ -90,13 +119,24 @@ network: true
 overview: 'Lilith Games is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Video Games, Game Development, and Game Publishing.
 
 
-  Lilith Games'' developer surface includes engineering blog and 8 more developer resources.'
-random_paper: 16
+  Lilith Games'' developer surface includes engineering blog and 13 more developer resources.'
+random_paper: 20
 score:
-  band: minimal
-  composite: 10.4
+  band: emerging
+  composite: 11.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.93
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -104,12 +144,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -117,15 +157,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 10.4
+  previous_composite: 11.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

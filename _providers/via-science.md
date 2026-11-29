@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 18.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'VIA''s OpenID Connect / OAuth 2.0 identity layer, operated on a VIA-run Keycloak server. It is the only machine-readable contract VIA publishes: each product realm serves an anonymous OIDC discovery do'
@@ -166,6 +170,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/via-science-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/via-science/terms/via-science-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/via-science-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/via-science/privacy/via-science-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/via-science-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/via-science/eligibility/via-science-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/via-science-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/via-science/data-license/via-science-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/via-science-data-license.yml
 created: '2026-09-02'
 description: Via Science, Inc. — trading as VIA — is a Somerville, Massachusetts security company founded in 2016 that builds decentralized, quantum-resistant data and identity protection for governments, defense agencies and large enterprises. Its products are VIA ZTF (Zero Trust Fabric), a passwordless authentication fabric built on verifiable credentials, a decentralized identity registry and a mobile holder wallet; VIA QT (Quantum Transfer), an end-to-end quantum-resistant large-file transfer service sold direct and as a metered AWS Marketplace AMI; SLAM AI, which lets organizations use generative AI models without exposing confidential data and keeps an immutable record of every prompt, response and data transformation; VIA Wallet; and VIA Secure Chain. VIA raised a $28M Series B led by Bosch Ventures with BMW i Ventures, MassMutual Ventures and Sentinel Global. Its developer surface is an OpenID Connect identity layer — a Keycloak server at auth.solvewithvia.com that serves anonymous
   OIDC, RFC 8414 and UMA 2.0 discovery documents per product realm — plus ZTF documentation and four runnable reference integrations on GitHub. VIA publishes no OpenAPI or other resource contract for any product.
@@ -178,12 +202,12 @@ network: true
 overview: 'Via Science is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Identity, Authentication, and Zero Trust.
 
 
-  Via Science''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 19 more developer resources.'
+  Via Science''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 23 more developer resources.'
 plans:
 - name: Via Science Plans Pricing
   plan_count: 3
   slug: via-science-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Via Science Rate Limits
@@ -195,9 +219,20 @@ scopes:
   summary_line: 12 scopes
 score:
   band: thin
-  composite: 35.9
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 33.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.05
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -205,13 +240,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 35.9
+    operational_transparency: 4.8
+  previous_composite: 35.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -220,9 +255,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

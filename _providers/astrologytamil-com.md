@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -67,6 +71,31 @@ common:
   title: ''
   type: Support
   url: https://astrologytamil.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/astrologytamil-com/terms/astrologytamil-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/astrologytamil-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/astrologytamil-com/privacy/astrologytamil-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/astrologytamil-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/astrologytamil-com/eligibility/astrologytamil-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/astrologytamil-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/astrologytamil-com/ai-preferences/astrologytamil-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/astrologytamil-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/astrologytamil-com/data-license/astrologytamil-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/astrologytamil-com-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: The site provides astrology tools but does not expose any public API documentation or machine‑readable contract.
@@ -83,43 +112,60 @@ modified: '2026-11-01'
 name: AstrologyTamil.com
 nav: Providers
 network: true
-overview: 'AstrologyTamil.com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Astrology, Tamil, Horoscope, BirthChart, and Compatibility.
+overview: 'AstrologyTamil.com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Astrology, Tamil, Horoscope, Birth Chart, and Compatibility.
 
 
-  AstrologyTamil.com''s developer surface includes support and 5 more developer resources.'
+  AstrologyTamil.com''s developer surface includes support and 10 more developer resources.'
 plans:
-- name: Astrologytamil Com Plans Pricing
+- name: AstrologyTamil.com Plans Pricing
   plan_count: 0
   slug: astrologytamil-com-plans-pricing
 random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Astrologytamil Com Rate Limits
+  name: AstrologyTamil.com Rate Limits
   slug: astrologytamil-com-rate-limits
 scopes:
-- name: Astrologytamil Com Scopes
+- name: AstrologyTamil.com Scopes
   scope_count: 0
   slug: astrologytamil-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 8.1
+  band: emerging
+  composite: 12.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 12.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.54
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 4.8
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 11.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 12.5
   provenance:
     conformance: unknown
     mcp: derived
@@ -128,9 +174,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -138,11 +184,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Astrologytamil Com Authentication
+  name: AstrologyTamil.com Authentication
   slug: astrologytamil-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Astrologytamil Com Domain Security
+  name: AstrologyTamil.com Domain Security
   slug: astrologytamil-com-domain-security
   summary_line: TLSv1.3
 slug: astrologytamil-com
@@ -150,7 +196,7 @@ tags:
 - Astrology
 - Tamil
 - Horoscope
-- BirthChart
+- Birth Chart
 - Compatibility
 website: https://astrologytamil.com/
 ---

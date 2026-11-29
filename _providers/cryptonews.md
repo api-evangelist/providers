@@ -15,7 +15,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Cryptonews Agentic Access
+  name: CryptoNews API Agentic Access
   operation_count: 11
   slug: cryptonews-agentic-access
   summary_line: 11 operations
@@ -181,6 +185,21 @@ common:
   title: ''
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/cryptonews/refs/heads/main/finops/cryptonews-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/cryptonews/terms/cryptonews-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cryptonews-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cryptonews/privacy/cryptonews-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cryptonews-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cryptonews/eligibility/cryptonews-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cryptonews-eligibility.yml
 created: 2026-06-13
 description: REST API aggregating cryptocurrency news, Bitcoin sentiment analysis, and crypto market news from 50+ sources with filtering by currency and time range. Provides AI-powered sentiment analysis, delayed pricing for 600+ coins, whale transaction tracking, and historical data from December 2020.
 examples:
@@ -196,7 +215,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Cryptonews Finops
+  name: CryptoNews API Finops
   primary_unit: ''
   service_category: ''
   slug: cryptonews-finops
@@ -218,25 +237,25 @@ jsonld:
   property_count: 5
   slug: cryptonews-context
 layout: provider
-modified: 2026-06-13
+modified: '2026-06-13'
 name: CryptoNews API
 nav: Providers
 network: true
-overview: 'CryptoNews API publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Categories API, Digest API, and 5 more. Tagged areas include Cryptocurrency, News, Sentiment Analysis, Bitcoin, and Market Data.
+overview: 'CryptoNews API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Categories API, Digest API, and 5 more. Tagged areas include Cryptocurrency, News, Sentiment Analysis, Bitcoin, and Market Data.
 
 
   The CryptoNews API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CryptoNews API''s developer surface includes authentication, documentation, pricing, engineering blog, FAQ, and 10 more developer resources.'
+  CryptoNews API''s developer surface includes authentication, documentation, pricing, engineering blog, FAQ, and 13 more developer resources.'
 plans:
-- name: Cryptonews Plans Pricing
+- name: CryptoNews API Plans Pricing
   plan_count: 4
   slug: cryptonews-plans-pricing
-random_paper: 14
+random_paper: 0
 rate_limits:
 - limit_count: 4
-  name: Cryptonews Rate Limits
+  name: CryptoNews API Rate Limits
   slug: cryptonews-rate-limits
 rules:
 - authorship: generated
@@ -252,9 +271,20 @@ rules:
   slug: cryptonews-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 37.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 36.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.35
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
@@ -262,13 +292,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 42.6
     contract_governance: 9.8
-    contract_quality: 53.8
+    contract_quality: 60.9
     developer_ergonomics: 22.6
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 35.9
+    operational_transparency: 7.1
+  previous_composite: 37.3
   provenance:
     agentic_access: derived
     contracts:
@@ -281,9 +311,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -292,11 +322,11 @@ score:
 screenshot: https://apis.io/screenshots/cryptonews/cryptonews-2026-06-20T175312.png
 security:
 - kind: authentication
-  name: Cryptonews Authentication
+  name: CryptoNews API Authentication
   slug: cryptonews-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Cryptonews Domain Security
+  name: CryptoNews API Domain Security
   slug: cryptonews-domain-security
   summary_line: TLSv1.2
 slug: cryptonews

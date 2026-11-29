@@ -26,28 +26,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.7
-  scored_at: '2026-11-06'
+  score: 54.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
-  name: Spicrawl Com Agentic Access
+  name: spicrawl-com Agentic Access
   operation_count: 27
   slug: spicrawl-com-agentic-access
   summary_line: 27 operations · 10 acting · 1 human-in-the-loop
@@ -57,43 +61,138 @@ apis:
   baseurl_source: declared
   description: Scrape many URLs as one asynchronous job.
   name: spicrawl-com Batch API
+  phrasing_intents:
+  - id: batchCreate
+    intent: Submit a batch of URLs to scrape
+    question: How do I queue a batch of URLs for scraping?
+  - id: batchList
+    intent: List asynchronous scraping jobs
+    question: Which scraping jobs have I submitted?
+  - id: batchGet
+    intent: Get a batch job's progress
+    question: How far along is my scraping job?
+  - id: batchResults
+    intent: Page through finished items of a batch job
+    question: Where do I read the results of finished items in a batch job?
+  - id: batchTaskContent
+    intent: Get the payload of one finished item
+    question: How do I fetch the raw output of a single finished item?
+  - id: batchCancel
+    intent: Cancel a scraping job
+    question: How do I stop a scraping job that is still running?
+  - id: batchRetry
+    intent: Re-run the failed items of a job
+    question: How do I retry only the URLs that failed in a batch job?
+  - id: batchAppend
+    intent: Add URLs to an open batch job
+    question: How do I add more URLs to a batch job that is still accepting items?
+  phrasing_ops: 9
   slug: spicrawl-com-batch-api
 - baseURL: https://api.spicrawl.com
   baseurl_source: declared
   description: Drive a hosted browser over a DevTools Protocol (CDP) WebSocket.
   name: spicrawl-com Browser API
+  phrasing_intents:
+  - id: browserConnect
+    intent: Open a DevTools Protocol WebSocket to a cloud browser
+    question: How do I connect a CDP client to a cloud browser over WebSocket?
+  - id: browserToken
+    intent: Mint a single-use connect URL for the browser WebSocket
+    question: How do I get a short-lived URL to connect a CDP client to a cloud browser?
+  phrasing_ops: 2
   slug: spicrawl-com-browser-api
 - baseURL: https://api.spicrawl.com
   baseurl_source: declared
   description: Deployment capacity and readiness.
   name: spicrawl-com Fleet API
+  phrasing_intents:
+  - id: fleetListWorkers
+    intent: List the deployment's workers by kind
+    question: How many browser, egress, extract and batch workers are publishing and ready?
+  phrasing_ops: 1
   slug: spicrawl-com-fleet-api
 - baseURL: https://api.spicrawl.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Liveness and readiness probes.
   name: spicrawl-com Health API
+  phrasing_intents:
+  - id: healthLive
+    intent: Check liveness
+    question: Is the process up and serving HTTP?
+  - id: healthReady
+    intent: Check readiness
+    question: Are all data-plane workers up?
+  phrasing_ops: 2
   slug: spicrawl-com-health-api
 - baseURL: https://api.spicrawl.com
   baseurl_source: declared
   description: Inspect the history of requests made in this key's project, or with the `read` scope in every project of its organization.
   name: spicrawl-com Requests API
+  phrasing_intents:
+  - id: requestsList
+    intent: List recent requests made by the key
+    question: How do I see every request my API key made recently?
+  - id: requestsGet
+    intent: Get one request record
+    question: How do I look up a single request by its id?
+  phrasing_ops: 2
   slug: spicrawl-com-requests-api
 - baseURL: https://api.spicrawl.com
   baseurl_source: declared
   description: Fetch, render and extract one URL synchronously.
   name: spicrawl-com Scrape API
+  phrasing_intents:
+  - id: scrapeGet
+    intent: Scrape a URL with query parameters
+    question: How do I fetch a page's HTML or text with a GET request?
+  - id: scrapePost
+    intent: Scrape a URL with a JSON body
+    question: Can I scrape a page by sending the URL in a JSON body?
+  phrasing_ops: 2
   slug: spicrawl-com-scrape-api
 - baseURL: https://api.spicrawl.com
   baseurl_source: declared
   description: Reuse cookies, storage and an exit IP across requests.
   name: spicrawl-com Sessions API
+  phrasing_intents:
+  - id: sessionsCreate
+    intent: Create a browser session
+    question: How do I create a session that remembers my login?
+  - id: sessionsList
+    intent: List browser sessions
+    question: Which browser sessions have I created?
+  - id: sessionsGet
+    intent: Get a session's metadata
+    question: What is the status of a session?
+  - id: sessionsDelete
+    intent: Delete a session and its context
+    question: How do I permanently delete a session?
+  - id: sessionsGetContext
+    intent: Dump a session's cookies and storage
+    question: How do I read the cookies stored in a session?
+  - id: sessionsRelease
+    intent: Release a session and purge its context
+    question: How do I end a session and clear its stored cookies?
+  phrasing_ops: 6
   slug: spicrawl-com-sessions-api
 - baseURL: https://api.spicrawl.com
   baseurl_source: declared
   description: Credits and volume over time. Requires the `read` scope.
   name: spicrawl-com Usage API
+  phrasing_intents:
+  - id: usageGet
+    intent: Read billed usage over a window
+    question: How much did my organization use over the last 30 days?
+  - id: usageSummary
+    intent: See current-period usage against the plan allowance
+    question: How much of my monthly credit allowance have I used so far?
+  - id: usageReconciliation
+    intent: Reconcile billed usage against the request log
+    question: Did I get overcharged for a day compared with my request log?
+  phrasing_ops: 3
   slug: spicrawl-com-usage-api
-artifact_total: 26
+artifact_total: 36
 common:
 - group: agent
   href: https://artifacts.apis.io/spicrawl-com/agentic-access/spicrawl-com-agentic-access.yml
@@ -247,8 +346,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://spicrawl.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/spicrawl-com/terms/spicrawl-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spicrawl-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spicrawl-com/privacy/spicrawl-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spicrawl-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/spicrawl-com/ai-preferences/spicrawl-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spicrawl-com-ai-preferences.yml
 created: '2026-10-31'
 description: Spicrawl provides a web data API that fetches, renders, and extracts any URL into clean markdown, HTML, JSON, or PDF. It supports JavaScript rendering, batch processing, login session reuse, and offers flexible output formats for AI agents and developers. The platform includes a REST endpoint at /v1/scrape, detailed documentation, SDKs, and a CLI tool, enabling developers to integrate web content extraction into applications with simple GET/POST calls. Spicrawl aims to simplify web data acquisition while handling anti-bot challenges and providing transparent credit usage.
+finops:
+- has_sources: true
+  method: derived
+  name: spicrawl-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: spicrawl-com-finops
+  template: true
 image: https://spicrawl.com/spicrawl-logo.png
 json_schemas:
 - name: BatchCreateRequest
@@ -260,6 +382,21 @@ json_schemas:
 - name: BatchResultLine
   property_count: 16
   slug: spicrawl-com-batch-result-line
+- name: FleetList
+  property_count: 1
+  slug: spicrawl-com-fleet-list
+- name: HealthLive
+  property_count: 1
+  slug: spicrawl-com-health-live
+- name: HealthReady
+  property_count: 2
+  slug: spicrawl-com-health-ready
+- name: RequestLogEntry
+  property_count: 19
+  slug: spicrawl-com-request-log-entry
+- name: RequestLogPage
+  property_count: 2
+  slug: spicrawl-com-request-log-page
 - name: ScrapeRequest
   property_count: 41
   slug: spicrawl-com-scrape-request
@@ -269,6 +406,18 @@ json_schemas:
 - name: Session
   property_count: 18
   slug: spicrawl-com-session
+- name: UsageBreakdown
+  property_count: 8
+  slug: spicrawl-com-usage-breakdown
+- name: UsageByKey
+  property_count: 3
+  slug: spicrawl-com-usage-by-key
+- name: UsageReconciliation
+  property_count: 6
+  slug: spicrawl-com-usage-reconciliation
+- name: UsageSummary
+  property_count: 10
+  slug: spicrawl-com-usage-summary
 jsonld:
 - class_count: 65
   name: Spicrawl Com Context
@@ -279,21 +428,21 @@ modified: '2026-10-31'
 name: spicrawl-com
 nav: Providers
 network: true
-overview: 'spicrawl-com publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Browser API, Fleet API, and 5 more. Tagged areas include Company, Web Scraping, Data Extraction, Automation, and Artificial Intelligence.
+overview: 'spicrawl-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Batch API, Browser API, Fleet API, and 5 more. Tagged areas include Company, Web Scraping, Data Extraction, Automation, and Artificial Intelligence.
 
 
   The spicrawl-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  spicrawl-com''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
+  spicrawl-com''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 29 more developer resources.'
 plans:
-- name: Spicrawl Com Plans Pricing
+- name: spicrawl-com Plans Pricing
   plan_count: 1
   slug: spicrawl-com-plans-pricing
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 4
-  name: Spicrawl Com Rate Limits
+  name: spicrawl-com Rate Limits
   slug: spicrawl-com-rate-limits
 rules:
 - authorship: generated
@@ -309,29 +458,52 @@ rules:
     warn: 3
   slug: spicrawl-com-rules
 scopes:
-- name: Spicrawl Com Scopes
+- name: spicrawl-com Scopes
   scope_count: 5
   slug: spicrawl-com-scopes
   summary_line: 5 scopes
 score:
-  band: developing
-  composite: 51.3
+  band: strong
+  composite: 65.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 61.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.49
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 63.8
-    developer_ergonomics: 55.2
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 61.2
+    contract_quality: 72.1
+    developer_ergonomics: 77.9
+    discoverability: 83.9
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -347,22 +519,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 screenshot: https://apis.io/screenshots/spicrawl-com/spicrawl-com-2026-11-03T143634.png
 security:
 - kind: authentication
-  name: Spicrawl Com Authentication
+  name: spicrawl-com Authentication
   slug: spicrawl-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Spicrawl Com Domain Security
+  name: spicrawl-com Domain Security
   slug: spicrawl-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 4

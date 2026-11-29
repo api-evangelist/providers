@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 185
+- acting_count: 142
   human_in_the_loop: 1
   name: Trello Agentic Access
-  operation_count: 362
+  operation_count: 277
   slug: trello-agentic-access
-  summary_line: 362 operations · 185 acting · 1 human-in-the-loop
+  summary_line: 277 operations · 142 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.trello.com
@@ -456,6 +460,7 @@ apis:
   slug: trello-batch-api
 - baseURL: https://api.trello.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Emoji API from Trello — 1 operation(s) for emoji.
   name: Trello Emoji API
   phrasing_intents:
@@ -831,6 +836,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/trello-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/trello/terms/trello-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trello-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trello/privacy/trello-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trello-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trello/eligibility/trello-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trello-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/trello/data-license/trello-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trello-data-license.yml
 created: '2026-05-03'
 description: Trello is a web-based, kanban-style, list-making application from Atlassian that lets teams organize tasks, projects and workflows as boards, lists and cards. Its public REST API v1 at https://api.trello.com/1 exposes 261 operations across boards, lists, cards, checklists, labels, custom fields, attachments, members, workspaces, enterprises, actions, notifications, search, webhooks, tokens and Power-Up plugins, with a first-party OpenAPI 3.0.0 definition published by Atlassian. Authorization is an API key plus user token, or OAuth 2.0 3LO with ten granular scopes, generally available since 15 September 2026. Trello also ships a webhook surface signed with HMAC-SHA1, a browser client library (client.js), and the Power-Ups framework for extending the Trello board UI. The platform publishes no MCP server and no A2A agent card, no idempotency mechanism and no rate-limit response headers.
 features:
@@ -886,13 +911,13 @@ modified: '2026-09-17'
 name: Trello
 nav: Providers
 network: true
-overview: 'Trello publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks API, Actions API, Boards API, and 17 more. Tagged areas include Project Management, Kanban, Task Management, Collaboration, and Productivity.
+overview: 'Trello publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Webhooks API, Actions API, Boards API, and 17 more. Tagged areas include Project Management, Kanban, Task Management, Collaboration, and Productivity.
 
 
   The Trello catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Trello''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 47 more developer resources.'
+  Trello''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 51 more developer resources.'
 plans:
 - name: Trello Plans Pricing
   plan_count: 4
@@ -900,7 +925,7 @@ plans:
 - name: Trello Price Estimates
   plan_count: 0
   slug: trello-price-estimates
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Trello Rate Limits
@@ -948,28 +973,45 @@ scopes:
   summary_line: 10 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 75.6
+  composite: 74.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.2
+      facet: regulatory
+      mean: 15.1
+      score: 43.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.84
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 45
     catalog_earned: 81.0
     catalog_earned_first_party: 24.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 45.5
-    contract_quality: 69.4
+    contract_quality: 69.6
     developer_ergonomics: 66.1
-    discoverability: 66.1
-    operational_transparency: 97.4
+    discoverability: 73.2
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.9
+  previous_composite: 74.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -986,8 +1028,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 53.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
@@ -59,16 +63,37 @@ apis:
   baseurl_source: declared
   description: Ring and CGM daily metrics for consented users.
   name: Ultrahuman Metrics API
+  phrasing_intents:
+  - id: getUserMetrics
+    intent: Get a user's daily health metrics
+    question: How do I get a user's daily Ring or CGM metrics?
+  phrasing_ops: 1
   slug: ultrahuman-metrics-api
 - baseURL: https://partner.ultrahuman.com
   baseurl_source: declared
   description: Basic authorized-user profile information.
   name: Ultrahuman User API
+  phrasing_intents:
+  - id: getUserInfo
+    intent: Get the user's basic profile
+    question: What user ID and time zone does the authorized user have?
+  phrasing_ops: 1
   slug: ultrahuman-user-api
 - baseURL: https://partner.ultrahuman.com
   baseurl_source: declared
   description: OAuth 2.0 authorization, token exchange, and revocation.
   name: Ultrahuman O Auth API
+  phrasing_intents:
+  - id: authorize
+    intent: Start OAuth consent for Ring and CGM data
+    question: How do I get a partner access token for a Ring user's health data?
+  - id: token
+    intent: Exchange an authorization code for a token
+    question: How do I turn an authorization code into an access token?
+  - id: revoke
+    intent: Revoke an access or refresh token
+    question: How do I revoke a partner access token?
+  phrasing_ops: 3
   slug: ultrahuman-oauth-api
 artifact_total: 17
 collections:
@@ -82,6 +107,11 @@ collections:
   name: Ultrahuman Partner (UltraSignal) Metrics User API
   slug: open-ultrahuman-user-api
 common:
+- group: other
+  href: https://artifacts.apis.io/ultrahuman/capabilities/ultrahuman-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ultrahuman-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ultrahuman/agentic-access/ultrahuman-agentic-access.yml
   title: ''
@@ -138,6 +168,11 @@ common:
   title: ''
   type: FinOps
   url: finops/ultrahuman-finops.yml
+- group: other
+  href: https://artifacts.apis.io/ultrahuman/compliance/ultrahuman-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ultrahuman-compliance.yml
 created: '2026-07-03'
 description: Ultrahuman makes the Ring AIR and Ring Pro smart rings and the M1 continuous glucose monitor (CGM), a subscription-free metabolic-health wearable ecosystem. Its Partner (UltraSignal) API lets approved partners read user-consented health metrics - sleep, HRV, resting heart rate, skin temperature, SpO2, movement/recovery indexes, VO2 max, and (with the M1 patch) continuous glucose - over an OAuth 2.0-secured REST API. A separate UltraSignal developer program offers raw sensor streams (PPG, temperature, accelerometer) from the Ring AIR via a loaned developer kit. API access is not self-serve - partners apply and are onboarded with client credentials; end users authorize data sharing from the Ultrahuman app.
 finops:
@@ -158,18 +193,18 @@ modified: '2026-07-03'
 name: Ultrahuman
 nav: Providers
 network: true
-overview: 'Ultrahuman publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metrics API, User API, O Auth API, and 1 more. Tagged areas include Wearables, Smart Ring, Health, Metabolic Health, and Sleep.
+overview: 'Ultrahuman publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Metrics API, User API, O Auth API, and 1 more. Tagged areas include Wearables, Smart Ring, Health, Metabolic Health, and Sleep.
 
 
   The Ultrahuman catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ultrahuman''s developer surface includes authentication, documentation, signup flow, and 9 more developer resources.'
+  Ultrahuman''s developer surface includes authentication, documentation, signup flow, and 11 more developer resources.'
 plans:
 - name: Ultrahuman Plans Pricing
   plan_count: 4
   slug: ultrahuman-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 4
   name: Ultrahuman Rate Limits
@@ -189,9 +224,26 @@ rules:
   slug: ultrahuman-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.89
+      facet: regulatory
+      mean: 12.1
+      score: 18.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.5
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -199,13 +251,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 22.3
     contract_governance: 13.6
-    contract_quality: 48.6
+    contract_quality: 54.4
     developer_ergonomics: 29.8
-    discoverability: 68.3
-    operational_transparency: 18.4
-  previous_composite: 33.6
+    discoverability: 75.0
+    operational_transparency: 16.7
+  previous_composite: 35.5
   provenance:
     agentic_access: derived
     contracts:
@@ -220,8 +272,8 @@ score:
     regime: Health
     regime_id: health
     score: 18.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -150,6 +154,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/weave-net-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/weave-net/terms/weave-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/weave-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/weave-net/eligibility/weave-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/weave-net-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/weave-net/data-license/weave-net-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/weave-net-data-license.yml
 created: '2026-03-26'
 description: Weave Net is an open source container networking plugin that creates a virtual network connecting Docker containers and Kubernetes pods across multiple hosts. It provides automatic IP address management (IPAM), DNS resolution via WeaveDNS, network policy enforcement, and optional encryption for container-to-container communication. The Weave Net daemon exposes a local HTTP API on port 6784 for programmatic network management. Weave Net is maintained by Weaveworks and is archived but remains widely used in production environments.
 examples:
@@ -258,12 +277,12 @@ overview: 'Weave Net is listed with 5 APIs on the [APIs.io](https://apis.io/) ne
   The Weave Net catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Weave Net''s developer surface includes changelog, support, and 11 more developer resources.'
+  Weave Net''s developer surface includes changelog, support, and 14 more developer resources.'
 plans:
 - name: Weave Net Plans Pricing
   plan_count: 3
   slug: weave-net-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Weave Net Rate Limits
@@ -294,9 +313,26 @@ rules:
   slug: weave-net-spectral-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.29
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -304,13 +340,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 20.4
+    contract_quality: 23.7
     developer_ergonomics: 21.4
     discoverability: 62.5
-    operational_transparency: 39.5
-  previous_composite: 27.0
+    operational_transparency: 35.7
+  previous_composite: 28.3
   provenance:
     agentic_access: derived
     contracts:
@@ -324,8 +360,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

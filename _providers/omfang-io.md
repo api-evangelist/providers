@@ -1,0 +1,181 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: design
+  href: https://artifacts.apis.io/omfang-io/conformance/omfang-io-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/omfang-io-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/omfang-io/hosts/omfang-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/omfang-io-hosts.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://app.manifest.omfang.io/login
+- group: auth
+  href: https://artifacts.apis.io/omfang-io/security/omfang-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/omfang-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://omfang.io/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://omfang.io/manifest-docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://omfang.io/manifest-docs
+- group: operate
+  title: ''
+  type: Support
+  url: https://omfang.io/contact
+- group: company
+  title: ''
+  type: Blog
+  url: https://omfang.io/blog
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://omfang.io/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://omfang.io/privacy
+created: '2026-11-19'
+description: Omfang AB is a Swedish company building infrastructure for the agentic web. Its Manifest service turns any webpage into a structured JSON action manifest, enabling AI agents to understand and interact with web pages—identifying buttons, forms, required fields, and navigation flows. The platform offers API keys, pricing plans, and documentation for developers building AI agents that need reliable web interaction capabilities.
+image: https://framerusercontent.com/assets/r2XxfQhMvTsdvUnJLBvoUPOZOis.png
+layout: provider
+modified: '2026-11-19'
+name: Omfang
+nav: Providers
+network: true
+overview: 'Omfang is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Infrastructure, Web, Manifests, and Swedish.
+
+
+  Omfang''s developer surface includes documentation, API reference, support, engineering blog, and 7 more developer resources.'
+random_paper: 9
+score:
+  band: emerging
+  composite: 16.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 17.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.81
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 27.7
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 23.8
+    discoverability: 48.2
+    operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - sweden
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 16.8
+  provenance:
+    conformance: first-party
+    mcp: derived
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Omfang Domain Security
+  slug: omfang-io-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: omfang-io
+tags:
+- Artificial Intelligence
+- Infrastructure
+- Web
+- Manifests
+- Swedish
+website: https://omfang.io/
+---

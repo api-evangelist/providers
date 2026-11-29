@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Customer API for managing domains, DNS, email, databases, and other hosting resources.
@@ -50,10 +54,11 @@ apis:
   slug: aderlo-cloud-customer-api
 - baseURL: https://aderlo.cloud
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Hosted MCP endpoint (JSON-RPC 2.0 over Streamable HTTP), its OAuth 2.1 authorization server, and the public domain availability check. Plans and prices: https://aderlo.cloud/llms.txt'
   name: Aderlo Cloud public API API
   slug: aderlo-cloud-public-api-api
-artifact_total: 9
+artifact_total: 10
 common:
 - group: design
   href: https://artifacts.apis.io/aderlo-cloud/rules/aderlo-cloud-rules.yml
@@ -177,6 +182,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aderlo.cloud/privacy
+- group: commercial
+  href: https://artifacts.apis.io/aderlo-cloud/terms/aderlo-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aderlo-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aderlo-cloud/privacy/aderlo-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aderlo-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aderlo-cloud/eligibility/aderlo-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aderlo-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aderlo-cloud/ai-preferences/aderlo-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aderlo-cloud-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -190,6 +215,14 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: Aderlo Cloud provides managed WooCommerce and WordPress hosting on its own enterprise‑grade NVMe and ECC hardware in the European Union. Powered by LiteSpeed Enterprise, dedicated PHP workers, and Redis object cache, it offers a real uptime SLA. The company, ADERLO PROSTA SPÓŁKA AKCYJNA, is based in Warsaw, Poland and serves customers across EU, offering secure, high‑performance hosting solutions.
+finops:
+- has_sources: true
+  method: derived
+  name: Aderlo Cloud Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: aderlo-cloud-finops
+  template: false
 image: https://aderlo.cloud/brand/icon-512.png
 json_schemas:
 - name: JsonRpcRequest
@@ -205,18 +238,18 @@ modified: '2026-10-31'
 name: Aderlo Cloud
 nav: Providers
 network: true
-overview: 'Aderlo Cloud publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including public API API, and 1 more. Tagged areas include Hosting, WooCommerce, WordPress, EU, and Managed.
+overview: 'Aderlo Cloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including public API API, and 1 more. Tagged areas include Hosting, WooCommerce, WordPress, EU, and Managed.
 
 
   The Aderlo Cloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aderlo Cloud''s developer surface includes authentication, documentation, support, pricing, and 22 more developer resources.'
+  Aderlo Cloud''s developer surface includes authentication, documentation, support, pricing, and 26 more developer resources.'
 plans:
 - name: Aderlo Cloud Plans Pricing
   plan_count: 4
   slug: aderlo-cloud-plans-pricing
-random_paper: 11
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -236,23 +269,40 @@ scopes:
   slug: aderlo-cloud-scopes
   summary_line: 6 scopes
 score:
-  band: developing
-  composite: 43.0
+  band: strong
+  composite: 54.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.31
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 65.2
+    artifact_dirs: 32
+    catalog_earned: 68.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 49.9
+    catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 46.9
-    developer_ergonomics: 32.6
-    discoverability: 66.1
-    operational_transparency: 18.4
+    contract_quality: 53.0
+    developer_ergonomics: 39.8
+    discoverability: 83.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -261,7 +311,13 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 50.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.0
   provenance:
     conformance: derived
     mcp: derived
@@ -271,14 +327,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
   name: Aderlo Cloud Authentication

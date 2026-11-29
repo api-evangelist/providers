@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 33
   human_in_the_loop: 0
   name: Amazon License Manager Agentic Access
-  operation_count: 5
+  operation_count: 62
   slug: amazon-license-manager-agentic-access
-  summary_line: 5 operations · 3 acting
-api_count: 1
+  summary_line: 62 operations · 33 acting
+api_count: 13
 apis:
 - baseURL: https://license-manager.amazonaws.com
   baseurl_source: declared
@@ -93,7 +97,27 @@ apis:
   description: The License Manager Token API from Amazon License Manager — 3 operation(s) for license manager token.
   name: Amazon License Manager License Manager Token API
   slug: amazon-license-manager-token-api
-artifact_total: 34
+- baseURL: https://license-manager.amazonaws.com
+  baseurl_source: declared
+  description: The License Manager Identity Provider API from Amazon License Manager — 4 operation(s) for license manager identity provider.
+  name: Amazon License Manager License Manager Identity Provider API
+  slug: amazon-license-manager-identity-provider-api
+- baseURL: https://license-manager.amazonaws.com
+  baseurl_source: declared
+  description: The License Manager License Server API from Amazon License Manager — 3 operation(s) for license manager license server.
+  name: Amazon License Manager License Manager License Server API
+  slug: amazon-license-manager-license-server-api
+- baseURL: https://license-manager.amazonaws.com
+  baseurl_source: declared
+  description: The License Manager Subscription API from Amazon License Manager — 6 operation(s) for license manager subscription.
+  name: Amazon License Manager License Manager Subscription API
+  slug: amazon-license-manager-subscription-api
+- baseURL: https://license-manager.amazonaws.com
+  baseurl_source: declared
+  description: The License Manager User API from Amazon License Manager — 6 operation(s) for license manager user.
+  name: Amazon License Manager License Manager User API
+  slug: amazon-license-manager-user-api
+artifact_total: 112
 collections:
 - collection_type: postman
   name: Amazon License Manager License Configurations API
@@ -105,6 +129,102 @@ collections:
   name: Amazon License Manager API
   slug: open-amazon-license-manager
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-license-manager/rules/amazon-license-manager-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-license-manager-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-license-manager/rules/amazon-license-manager-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-license-manager-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-license-manager/rules/amazon-license-manager-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-license-manager-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-license-manager/vocabulary/amazon-license-manager-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-license-manager-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-license-manager/data-model/amazon-license-manager-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-license-manager-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-license-manager/changelog/amazon-license-manager-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-license-manager-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-license-manager/errors/amazon-license-manager-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-license-manager-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-license-manager/conformance/amazon-license-manager-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-license-manager-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-license-manager/llms/amazon-license-manager-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-license-manager-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-license-manager/mcp/amazon-license-manager-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-license-manager-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-license-manager/well-known/amazon-license-manager-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-license-manager-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-license-manager/well-known/amazon-license-manager-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-license-manager-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-license-manager/hosts/amazon-license-manager-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-license-manager-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-license-manager/vendors/amazon-license-manager-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-license-manager-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-license-manager/packages/amazon-license-manager-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-license-manager-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-license-manager/packages/amazon-license-manager-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-license-manager-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-license-manager/plans/amazon-license-manager-plans-pricing.yml
   title: ''
@@ -215,6 +335,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-license-manager-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-license-manager/terms/amazon-license-manager-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-license-manager-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-license-manager/compliance/amazon-license-manager-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-license-manager-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-license-manager/eligibility/amazon-license-manager-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-license-manager-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-license-manager/ai-preferences/amazon-license-manager-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-license-manager-ai-preferences.yml
 created: '2026-03-16'
 description: AWS License Manager makes it easier to manage licenses in AWS and on-premises servers from software vendors such as Microsoft, SAP, Oracle, and IBM. It helps you control your licensing costs by letting you create rules that emulate the terms of your licensing agreements.
 examples:
@@ -242,9 +382,225 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-license-manager.png
 json_schemas:
+- name: AcceptGrantResponse
+  property_count: 3
+  slug: amazon-license-manager-accept-grant-response
+- name: AssociateUserRequest
+  property_count: 5
+  slug: amazon-license-manager-associate-user-request
+- name: CheckoutBorrowLicenseRequest
+  property_count: 6
+  slug: amazon-license-manager-checkout-borrow-license-request
+- name: CheckoutBorrowLicenseResponse
+  property_count: 8
+  slug: amazon-license-manager-checkout-borrow-license-response
+- name: CreateGrantRequest
+  property_count: 9
+  slug: amazon-license-manager-create-grant-request
+- name: CreateGrantResponse
+  property_count: 3
+  slug: amazon-license-manager-create-grant-response
+- name: CreateGrantVersionRequest
+  property_count: 8
+  slug: amazon-license-manager-create-grant-version-request
+- name: CreateLicenseAssetGroupRequest
+  property_count: 7
+  slug: amazon-license-manager-create-license-asset-group-request
+- name: CreateLicenseAssetGroupResponse
+  property_count: 2
+  slug: amazon-license-manager-create-license-asset-group-response
+- name: CreateLicenseAssetRulesetRequest
+  property_count: 5
+  slug: amazon-license-manager-create-license-asset-ruleset-request
+- name: CreateLicenseAssetRulesetResponse
+  property_count: 1
+  slug: amazon-license-manager-create-license-asset-ruleset-response
+- name: CreateLicenseConversionTaskForResourceRequest
+  property_count: 3
+  slug: amazon-license-manager-create-license-conversion-task-for-resource-request
+- name: CreateLicenseConversionTaskForResourceResponse
+  property_count: 1
+  slug: amazon-license-manager-create-license-conversion-task-for-resource-response
+- name: CreateLicenseManagerReportGeneratorRequest
+  property_count: 7
+  slug: amazon-license-manager-create-license-manager-report-generator-request
+- name: CreateLicenseRequest
+  property_count: 12
+  slug: amazon-license-manager-create-license-request
+- name: CreateLicenseResponse
+  property_count: 3
+  slug: amazon-license-manager-create-license-response
+- name: CreateLicenseServerEndpointRequest
+  property_count: 3
+  slug: amazon-license-manager-create-license-server-endpoint-request
+- name: CreateLicenseServerEndpointResponse
+  property_count: 2
+  slug: amazon-license-manager-create-license-server-endpoint-response
+- name: CreateLicenseVersionRequest
+  property_count: 13
+  slug: amazon-license-manager-create-license-version-request
+- name: CreateTokenRequest
+  property_count: 5
+  slug: amazon-license-manager-create-token-request
+- name: CreateTokenResponse
+  property_count: 3
+  slug: amazon-license-manager-create-token-response
+- name: DeleteGrantRequest
+  property_count: 3
+  slug: amazon-license-manager-delete-grant-request
+- name: DeleteGrantResponse
+  property_count: 3
+  slug: amazon-license-manager-delete-grant-response
+- name: DeleteLicenseAssetRulesetRequest
+  property_count: 1
+  slug: amazon-license-manager-delete-license-asset-ruleset-request
+- name: DeleteLicenseManagerReportGeneratorRequest
+  property_count: 1
+  slug: amazon-license-manager-delete-license-manager-report-generator-request
+- name: DeleteLicenseRequest
+  property_count: 2
+  slug: amazon-license-manager-delete-license-request
+- name: DeleteLicenseResponse
+  property_count: 2
+  slug: amazon-license-manager-delete-license-response
+- name: DeleteLicenseServerEndpointRequest
+  property_count: 2
+  slug: amazon-license-manager-delete-license-server-endpoint-request
+- name: DeleteLicenseServerEndpointResponse
+  property_count: 1
+  slug: amazon-license-manager-delete-license-server-endpoint-response
+- name: DeleteTokenRequest
+  property_count: 1
+  slug: amazon-license-manager-delete-token-request
+- name: DeleteTokenResponse
+  property_count: 0
+  slug: amazon-license-manager-delete-token-response
+- name: DeregisterIdentityProviderRequest
+  property_count: 3
+  slug: amazon-license-manager-deregister-identity-provider-request
+- name: DeregisterIdentityProviderResponse
+  property_count: 1
+  slug: amazon-license-manager-deregister-identity-provider-response
+- name: DisassociateUserRequest
+  property_count: 5
+  slug: amazon-license-manager-disassociate-user-request
+- name: GetLicenseConversionTaskRequest
+  property_count: 1
+  slug: amazon-license-manager-get-license-conversion-task-request
+- name: GetLicenseConversionTaskResponse
+  property_count: 9
+  slug: amazon-license-manager-get-license-conversion-task-response
+- name: GetLicenseManagerReportGeneratorRequest
+  property_count: 1
+  slug: amazon-license-manager-get-license-manager-report-generator-request
+- name: GetRegisteredSubscriptionProviderResponse
+  property_count: 6
+  slug: amazon-license-manager-get-registered-subscription-provider-response
+- name: GetServiceSettingsResponse
+  property_count: 8
+  slug: amazon-license-manager-get-service-settings-response
 - name: LicenseConfiguration
   property_count: 8
   slug: amazon-license-manager-license-configuration
+- name: ListIdentityProvidersRequest
+  property_count: 3
+  slug: amazon-license-manager-list-identity-providers-request
+- name: ListIdentityProvidersResponse
+  property_count: 2
+  slug: amazon-license-manager-list-identity-providers-response
+- name: ListLicenseAssetGroupsRequest
+  property_count: 3
+  slug: amazon-license-manager-list-license-asset-groups-request
+- name: ListLicenseAssetGroupsResponse
+  property_count: 2
+  slug: amazon-license-manager-list-license-asset-groups-response
+- name: ListLicenseAssetRulesetsRequest
+  property_count: 4
+  slug: amazon-license-manager-list-license-asset-rulesets-request
+- name: ListLicenseAssetRulesetsResponse
+  property_count: 2
+  slug: amazon-license-manager-list-license-asset-rulesets-response
+- name: ListLicenseConversionTasksRequest
+  property_count: 3
+  slug: amazon-license-manager-list-license-conversion-tasks-request
+- name: ListLicenseConversionTasksResponse
+  property_count: 2
+  slug: amazon-license-manager-list-license-conversion-tasks-response
+- name: ListLicenseManagerReportGeneratorsRequest
+  property_count: 3
+  slug: amazon-license-manager-list-license-manager-report-generators-request
+- name: ListLicenseManagerReportGeneratorsResponse
+  property_count: 2
+  slug: amazon-license-manager-list-license-manager-report-generators-response
+- name: ListLicenseServerEndpointsRequest
+  property_count: 3
+  slug: amazon-license-manager-list-license-server-endpoints-request
+- name: ListLicenseServerEndpointsResponse
+  property_count: 2
+  slug: amazon-license-manager-list-license-server-endpoints-response
+- name: ListLicensesRequest
+  property_count: 4
+  slug: amazon-license-manager-list-licenses-request
+- name: ListLicensesResponse
+  property_count: 2
+  slug: amazon-license-manager-list-licenses-response
+- name: ListLinuxSubscriptionInstancesRequest
+  property_count: 3
+  slug: amazon-license-manager-list-linux-subscription-instances-request
+- name: ListLinuxSubscriptionsRequest
+  property_count: 3
+  slug: amazon-license-manager-list-linux-subscriptions-request
+- name: ListProductSubscriptionsRequest
+  property_count: 5
+  slug: amazon-license-manager-list-product-subscriptions-request
+- name: ListRegisteredSubscriptionProvidersResponse
+  property_count: 2
+  slug: amazon-license-manager-list-registered-subscription-providers-response
+- name: ListResourceInventoryRequest
+  property_count: 3
+  slug: amazon-license-manager-list-resource-inventory-request
+- name: ListTokensRequest
+  property_count: 4
+  slug: amazon-license-manager-list-tokens-request
+- name: ListTokensResponse
+  property_count: 2
+  slug: amazon-license-manager-list-tokens-response
+- name: ListUserAssociationsRequest
+  property_count: 5
+  slug: amazon-license-manager-list-user-associations-request
+- name: RegisterIdentityProviderRequest
+  property_count: 4
+  slug: amazon-license-manager-register-identity-provider-request
+- name: RegisterSubscriptionProviderRequest
+  property_count: 3
+  slug: amazon-license-manager-register-subscription-provider-request
+- name: RegisterSubscriptionProviderResponse
+  property_count: 3
+  slug: amazon-license-manager-register-subscription-provider-response
+- name: RejectGrantResponse
+  property_count: 3
+  slug: amazon-license-manager-reject-grant-response
+- name: StartProductSubscriptionRequest
+  property_count: 5
+  slug: amazon-license-manager-start-product-subscription-request
+- name: StopProductSubscriptionRequest
+  property_count: 5
+  slug: amazon-license-manager-stop-product-subscription-request
+- name: UpdateIdentityProviderSettingsRequest
+  property_count: 4
+  slug: amazon-license-manager-update-identity-provider-settings-request
+- name: UpdateLicenseAssetGroupRequest
+  property_count: 8
+  slug: amazon-license-manager-update-license-asset-group-request
+- name: UpdateLicenseAssetGroupResponse
+  property_count: 2
+  slug: amazon-license-manager-update-license-asset-group-response
+- name: UpdateLicenseAssetRulesetRequest
+  property_count: 5
+  slug: amazon-license-manager-update-license-asset-ruleset-request
+- name: UpdateLicenseManagerReportGeneratorRequest
+  property_count: 7
+  slug: amazon-license-manager-update-license-manager-report-generator-request
 json_structures:
 - name: Amazon License Manager License Configuration Structure
   property_count: 8
@@ -255,17 +611,21 @@ jsonld:
   property_count: 7
   slug: amazon-license-manager-context
 layout: provider
+mcp_servers:
+- description: ''
+  name: Amazon License Manager MCP
+  slug: amazon-license-manager-mcp
 modified: '2026-09-16'
 name: Amazon License Manager
 nav: Providers
 network: true
-overview: 'Amazon License Manager publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including License Configurations API, License Manager Grant API, License Manager License API, and 6 more. Tagged areas include Amazon Web Services, Compliance, Cost Management, License Management, and Software Licensing.
+overview: 'Amazon License Manager is listed with 13 APIs on the [APIs.io](https://apis.io/) network, including License Configurations API, License Manager Grant API, License Manager License API, and 10 more. Tagged areas include Amazon Web Services, Compliance, Cost Management, License Management, and Software Licensing.
 
 
-  The Amazon License Manager catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon License Manager catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon License Manager''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 18 more developer resources.'
+  Amazon License Manager''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 42 more developer resources.'
 plans:
 - name: Amazon License Manager Plans Pricing
   plan_count: 1
@@ -288,6 +648,18 @@ rules:
     warn: 4
   slug: amazon-license-manager-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon License Manager API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-license-manager-rules
+- authorship: generated
   effective_rule_count: 65
   extends:
   - spectral:oas
@@ -300,39 +672,58 @@ rules:
     warn: 15
   slug: amazon-license-manager-spectral-rules
 score:
-  band: strong
-  composite: 56.1
+  band: exemplar
+  composite: 67.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.01
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 67.4
+    artifact_dirs: 41
+    catalog_earned: 74.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 47.6
+    catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 67.1
-    contract_governance: 27.3
-    contract_quality: 65.5
-    developer_ergonomics: 46.4
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 53.9
+    access_clarity: 78.7
+    contract_governance: 31.8
+    contract_quality: 76.3
+    developer_ergonomics: 53.6
+    discoverability: 88.3
+    operational_transparency: 50.0
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 88.9
-      total: 9
+      marker_coverage: 92.9
+      total: 14
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

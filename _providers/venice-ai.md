@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-06'
+  score: 45.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
-  name: Venice Ai Agentic Access
+  name: Venice.ai Agentic Access
   operation_count: 55
   slug: venice-ai-agentic-access
   summary_line: 55 operations · 33 acting
@@ -50,6 +54,7 @@ api_count: 1
 apis:
 - baseURL: https://api.venice.ai/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The API Keys API from Venice.ai — 5 operation(s) for api keys.
   name: Venice.ai API Keys API
   slug: venice-ai-api-keys-api
@@ -75,6 +80,7 @@ apis:
   slug: venice-ai-characters-api
 - baseURL: https://api.venice.ai/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Proxy JSON-RPC requests to blockchain nodes. Billed per credit.
   name: Venice.ai Crypto RPC API
   slug: venice-ai-crypto-rpc-api
@@ -90,11 +96,13 @@ apis:
   slug: venice-ai-embeddings-api
 - baseURL: https://api.venice.ai/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Generate and manipulate images using AI models.
   name: Venice.ai Image API
   slug: venice-ai-image-api
 - baseURL: https://api.venice.ai/api/v1
   baseurl_source: declared
+  conformant_ops: 3
   description: List and describe the various models available in the API.
   name: Venice.ai Models API
   slug: venice-ai-models-api
@@ -138,7 +146,7 @@ apis:
   description: Given a list of messages comprising a conversation, the model will return a response. Supports multimodal inputs including text, images, audio (input_audio), and video (video_url) for compatible model
   name: Venice.ai Chat Completions API
   slug: venice-ai-chat-completions-api
-artifact_total: 33
+artifact_total: 45
 common:
 - group: other
   href: https://artifacts.apis.io/venice-ai/capabilities/venice-ai-capability-edges.yml
@@ -328,6 +336,36 @@ common:
   title: ''
   type: RateLimits
   url: https://docs.venice.ai/api-reference/rate-limiting
+- group: commercial
+  href: https://artifacts.apis.io/venice-ai/terms/venice-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/venice-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/venice-ai/privacy/venice-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/venice-ai-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/venice-ai/deprecation/venice-ai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/venice-ai-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/venice-ai/eligibility/venice-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/venice-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/venice-ai/ai-preferences/venice-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/venice-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/venice-ai/data-license/venice-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/venice-ai-data-license.yml
 created: '2026-10-13'
 description: Venice.ai is a privacy-first, uncensored AI platform and API offering text generation, image generation, audio synthesis, speech-to-speech voice conversion, video generation, music, embeddings and developer tools (web search, document parsing, blockchain RPC) with zero data retention, through an OpenAI-compatible REST API at api.venice.ai, payable by API key or x402 crypto micropayments.
 image: https://venice.ai/social.webp
@@ -335,6 +373,21 @@ json_schemas:
 - name: ChatCompletionRequest
   property_count: 38
   slug: venice-ai-chat-completion-request
+- name: CreateClonedVoiceRequestSchema
+  property_count: 2
+  slug: venice-ai-create-cloned-voice-request-schema
+- name: CreateDecisionRequestSchema
+  property_count: 3
+  slug: venice-ai-create-decision-request-schema
+- name: CreateEmbeddingRequestSchema
+  property_count: 5
+  slug: venice-ai-create-embedding-request-schema
+- name: CreateSpeechRequestSchema
+  property_count: 10
+  slug: venice-ai-create-speech-request-schema
+- name: CreateTranscriptionRequestSchema
+  property_count: 5
+  slug: venice-ai-create-transcription-request-schema
 - name: GenerateImageRequest
   property_count: 25
   slug: venice-ai-generate-image-request
@@ -344,12 +397,33 @@ json_schemas:
 - name: MultiEditImageRequest
   property_count: 11
   slug: venice-ai-multi-edit-image-request
+- name: QueueAudioRequest
+  property_count: 10
+  slug: venice-ai-queue-audio-request
 - name: QueueVideoRequest
   property_count: 37
   slug: venice-ai-queue-video-request
+- name: QueueVoiceChangerRequest
+  property_count: 6
+  slug: venice-ai-queue-voice-changer-request
+- name: QuoteAudioRequest
+  property_count: 3
+  slug: venice-ai-quote-audio-request
 - name: Responses API Request
   property_count: 17
   slug: venice-ai-responses-request
+- name: WebScrapeRequest
+  property_count: 1
+  slug: venice-ai-web-scrape-request
+- name: WebScrapeResponse
+  property_count: 3
+  slug: venice-ai-web-scrape-response
+- name: WebSearchRequest
+  property_count: 3
+  slug: venice-ai-web-search-request
+- name: WebSearchResponse
+  property_count: 2
+  slug: venice-ai-web-search-response
 jsonld:
 - class_count: 47
   name: Venice Ai Context
@@ -364,17 +438,17 @@ modified: '2026-10-13'
 name: Venice.ai
 nav: Providers
 network: true
-overview: 'Venice.ai publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Audio API, Augment API, and 15 more. Tagged areas include Company, Artificial Intelligence, LLM, Image Generation, and Video Generation.
+overview: 'Venice.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including API Keys API, Audio API, Augment API, and 15 more. Tagged areas include Company, Artificial Intelligence, LLM, Image Generation, and Video Generation.
 
 
   The Venice.ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Venice.ai''s developer surface includes authentication, API reference, engineering blog, changelog, documentation, getting-started guide, signup flow, and 34 more developer resources.'
-random_paper: 17
+  Venice.ai''s developer surface includes authentication, API reference, engineering blog, changelog, documentation, getting-started guide, signup flow, and 40 more developer resources.'
+random_paper: 23
 rate_limits:
 - limit_count: 12
-  name: Venice Ai Rate Limits
+  name: Venice.ai Rate Limits
   slug: venice-ai-rate-limits
 rules:
 - authorship: generated
@@ -390,31 +464,48 @@ rules:
     warn: 4
   slug: venice-ai-rules
 score:
-  band: developing
-  composite: 46.2
+  band: strong
+  composite: 58.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.02
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 70.6
-    developer_ergonomics: 43.5
-    discoverability: 72.5
-    operational_transparency: 46.1
-  previous_composite: 56.3
+    contract_quality: 70.7
+    developer_ergonomics: 66.1
+    discoverability: 73.3
+    operational_transparency: 59.5
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 18
     mcp: first-party
     skills: derived
@@ -423,21 +514,21 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/venice-ai/venice-ai-2026-11-03T145650.png
 security:
 - kind: authentication
-  name: Venice Ai Authentication
+  name: Venice.ai Authentication
   slug: venice-ai-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Venice Ai Domain Security
+  name: Venice.ai Domain Security
   slug: venice-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

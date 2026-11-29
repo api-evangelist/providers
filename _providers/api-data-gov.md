@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-06'
+  score: 23.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Api Data Gov Agentic Access
+  name: api.data.gov Agentic Access
   operation_count: 25
   slug: api-data-gov-agentic-access
   summary_line: 25 operations · 1 acting
@@ -51,23 +55,27 @@ apis:
   description: The Dataset API from api.data.gov — 1 operation(s) for dataset.
   name: api.data.gov Dataset API
   slug: api-data-gov-dataset-api
-- baseURL: https://catalog.data.gov
-  baseurl_source: declared
+- baseURL: https://harvest.data.gov
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Harvest Jobs API from api.data.gov — 4 operation(s) for harvest jobs.
   name: api.data.gov Harvest Jobs API
   slug: api-data-gov-harvest-jobs-api
-- baseURL: https://catalog.data.gov
-  baseurl_source: declared
+- baseURL: https://harvest.data.gov
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Harvest Records API from api.data.gov — 7 operation(s) for harvest records.
   name: api.data.gov Harvest Records API
   slug: api-data-gov-harvest-records-api
-- baseURL: https://catalog.data.gov
-  baseurl_source: declared
+- baseURL: https://harvest.data.gov
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Harvest Sources API from api.data.gov — 1 operation(s) for harvest sources.
   name: api.data.gov Harvest Sources API
   slug: api-data-gov-harvest-sources-api
 - baseURL: https://catalog.data.gov
   baseurl_source: declared
+  conformant_ops: 1
   description: The Keywords API from api.data.gov — 1 operation(s) for keywords.
   name: api.data.gov Keywords API
   slug: api-data-gov-keywords-api
@@ -78,40 +86,46 @@ apis:
   slug: api-data-gov-location-api
 - baseURL: https://catalog.data.gov
   baseurl_source: declared
+  conformant_ops: 1
   description: The Locations API from api.data.gov — 1 operation(s) for locations.
   name: api.data.gov Locations API
   slug: api-data-gov-locations-api
 - baseURL: https://catalog.data.gov
   baseurl_source: declared
+  conformant_ops: 0
   description: The Organizations API from api.data.gov — 4 operation(s) for organizations.
   name: api.data.gov Organizations API
   slug: api-data-gov-organizations-api
 - baseURL: https://catalog.data.gov
   baseurl_source: declared
+  conformant_ops: 1
   description: The Publishers API from api.data.gov — 1 operation(s) for publishers.
   name: api.data.gov Publishers API
   slug: api-data-gov-publishers-api
 - baseURL: https://catalog.data.gov
   baseurl_source: declared
+  conformant_ops: 0
   description: The Search API from api.data.gov — 1 operation(s) for search.
   name: api.data.gov Search API
   slug: api-data-gov-search-api
 - baseURL: https://catalog.data.gov
   baseurl_source: declared
+  conformant_ops: 1
   description: The Stats API from api.data.gov — 1 operation(s) for stats.
   name: api.data.gov Stats API
   slug: api-data-gov-stats-api
-- baseURL: https://catalog.data.gov
-  baseurl_source: declared
+- baseURL: https://harvest.data.gov
+  baseurl_source: contract
   description: The Validate API from api.data.gov — 1 operation(s) for validate.
   name: api.data.gov Validate API
   slug: api-data-gov-validate-api
 - baseURL: https://catalog.data.gov
   baseurl_source: declared
+  conformant_ops: 1
   description: The Open Search API from api.data.gov — 1 operation(s) for open search.
   name: api.data.gov Open Search API
   slug: api-data-gov-open-search-api
-artifact_total: 30
+artifact_total: 32
 common:
 - group: agent
   href: https://artifacts.apis.io/api-data-gov/agentic-access/api-data-gov-agentic-access.yml
@@ -207,9 +221,15 @@ json_schemas:
 - name: KeywordsResults
   property_count: 4
   slug: api-data-gov-keywords-results
+- name: LocationDetail
+  property_count: 2
+  slug: api-data-gov-location-detail
 - name: LocationsResults
   property_count: 3
   slug: api-data-gov-locations-results
+- name: OpensearchHealth
+  property_count: 1
+  slug: api-data-gov-opensearch-health
 - name: OrgInfo
   property_count: 10
   slug: api-data-gov-org-info
@@ -244,17 +264,17 @@ modified: '2026-10-13'
 name: api.data.gov
 nav: Providers
 network: true
-overview: 'api.data.gov publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dataset API, Harvest Jobs API, Harvest Records API, and 10 more. Tagged areas include Company, Government, Data, and Open Data.
+overview: 'api.data.gov publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Dataset API, Harvest Jobs API, Harvest Records API, and 10 more. Tagged areas include Company, Government, Data, and Open Data.
 
 
   The api.data.gov catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   api.data.gov''s developer surface includes signup flow, documentation, API reference, support, and 14 more developer resources.'
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Api Data Gov Rate Limits
+  name: api.data.gov Rate Limits
   slug: api-data-gov-rate-limits
 rules:
 - authorship: generated
@@ -271,23 +291,40 @@ rules:
   slug: api-data-gov-rules
 score:
   band: thin
-  composite: 29.2
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 13.3
+      score: 4.9
+      weight: 0.15
+    base: 33.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.86
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 22.0
-    contract_quality: 56.8
-    developer_ergonomics: 23.8
+    contract_quality: 67.2
+    developer_ergonomics: 31.0
     discoverability: 53.6
     operational_transparency: 0.0
-  previous_composite: 30.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,9 +339,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -313,7 +350,7 @@ score:
 screenshot: https://apis.io/screenshots/api-data-gov/api-data-gov-2026-11-03T120925.png
 security:
 - kind: domain-security
-  name: Api Data Gov Domain Security
+  name: api.data.gov Domain Security
   slug: api-data-gov-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: api-data-gov

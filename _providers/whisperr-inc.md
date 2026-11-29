@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 42.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.whisperr.net
@@ -78,6 +82,11 @@ apis:
   slug: whisperr-inc-users-api
 artifact_total: 19
 common:
+- group: agent
+  href: https://artifacts.apis.io/whisperr-inc/mcp/whisperr-inc-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/whisperr-inc-hosted-mcp.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -220,12 +229,32 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/whisperrai
+- group: commercial
+  href: https://artifacts.apis.io/whisperr-inc/terms/whisperr-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/whisperr-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/whisperr-inc/eligibility/whisperr-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/whisperr-inc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/whisperr-inc/ai-preferences/whisperr-inc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/whisperr-inc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/whisperr-inc/data-license/whisperr-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/whisperr-inc-data-license.yml
 created: '2026-07-17'
 description: 'Whisperr, Inc. builds an autonomous customer-retention platform that detects churn risk and acts on it automatically, without a lifecycle marketing team operating campaigns. Whisperr combines behavioral intelligence, autonomous decisioning, and AI-generated content to spot at-risk customers and deliver interventions in under ten seconds. It serves SaaS, DTC and subscription-commerce, and mobile-game businesses, and publishes churn calculators plus a voice retention agent (Whisperr Recall). Whisperr is a 500 Global portfolio company. It publishes a real developer surface: an OpenAPI 3.0.3 document served at https://api.whisperr.net/openapi.json, a documented three-endpoint ingestion API (track, batch, identify) authenticated with a publishable wrk_ key, ten first-party SDKs spanning JavaScript, Python, PHP, .NET, Dart and Swift, an agentic integration CLI (npx @whisperr/wizard), and a public wire-contract repository whose executable conformance fixtures every SDK runs in CI.'
 finops:
 - has_sources: true
   method: derived
-  name: Whisperr Inc Finops
+  name: Whisperr Finops
   primary_unit: ''
   service_category: ''
   slug: whisperr-inc-finops
@@ -246,21 +275,21 @@ modified: '2026-10-06'
 name: Whisperr
 nav: Providers
 network: true
-overview: 'Whisperr publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Whisperr, Inc. Dashboard API, Whisperr, Inc. Decisioning API, Whisperr, Inc. Delivery API, and 4 more. Tagged areas include Company, Customer Retention, Churn, Marketing Automation, and Artificial Intelligence.
+overview: 'Whisperr publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Whisperr, Inc. Dashboard API, Whisperr, Inc. Decisioning API, Whisperr, Inc. Delivery API, and 4 more. Tagged areas include Company, Customer Retention, Churn, Marketing Automation, and Artificial Intelligence.
 
 
   The Whisperr catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Whisperr''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, engineering blog, signup flow, and 24 more developer resources.'
+  Whisperr''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, engineering blog, signup flow, and 29 more developer resources.'
 plans:
-- name: Whisperr Inc Plans Pricing
+- name: Whisperr Plans Pricing
   plan_count: 0
   slug: whisperr-inc-plans-pricing
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Whisperr Inc Rate Limits
+  name: Whisperr Rate Limits
   slug: whisperr-inc-rate-limits
 rules:
 - authorship: generated
@@ -277,23 +306,40 @@ rules:
   slug: whisperr-inc-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 44.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.43
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 19.1
     contract_governance: 31.8
-    contract_quality: 49.3
+    contract_quality: 59.6
     developer_ergonomics: 68.5
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 43.9
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 48.4
   provenance:
     conformance: first-party
     contracts:
@@ -301,28 +347,28 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 7
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 77.8
+    score: 50.0
 screenshot: https://apis.io/screenshots/whisperr-inc/whisperr-inc-2026-09-02T170705.png
 security:
 - kind: authentication
-  name: Whisperr Inc Authentication
+  name: Whisperr Authentication
   slug: whisperr-inc-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Whisperr Inc Domain Security
+  name: Whisperr Domain Security
   slug: whisperr-inc-domain-security
   summary_line: TLSv1.3
 skill_count: 3

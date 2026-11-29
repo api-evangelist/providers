@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -231,6 +235,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/franklin-whole-home-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/franklin-whole-home/terms/franklin-whole-home-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/franklin-whole-home-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/franklin-whole-home/privacy/franklin-whole-home-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/franklin-whole-home-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/franklin-whole-home/eligibility/franklin-whole-home-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/franklin-whole-home-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/franklin-whole-home/ai-preferences/franklin-whole-home-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/franklin-whole-home-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/franklin-whole-home/data-license/franklin-whole-home-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/franklin-whole-home-data-license.yml
 created: '2026-08-16'
 description: 'Franklin Whole Home (FranklinWH Energy Storage Inc.) builds whole-home energy management and storage hardware for residential solar: the aPower lithium iron phosphate AC battery, the aGate energy management and controller unit, and the FranklinWH mobile app, together forming an ecosystem that coordinates solar, battery, grid, generator and EV power sources for backup, self-consumption, time-of-use arbitrage and off-grid operation. Founded in 2019 and headquartered in the San Francisco Bay Area, the company designs and manufactures nearly all of its own components and sells through a certified installer and distributor channel. FranklinWH publishes a partner API - a unified developer access platform for authorised third-party owners, financiers, installers and service providers to read device and site data, monitor system performance, receive operational alerts and perform approved remote device control.'
 image: https://www.franklinwh.com/icoLogo1.png
@@ -239,18 +268,18 @@ modified: '2026-08-16'
 name: Franklin Whole Home
 nav: Providers
 network: true
-overview: 'Franklin Whole Home publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Device Data API, Devices API, and 9 more. Tagged areas include Company, Energy, Energy Storage, Home Energy Management, and Solar.
+overview: 'Franklin Whole Home publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Authentication API, Device Data API, Devices API, and 9 more. Tagged areas include Company, Energy, Energy Storage, Home Energy Management, and Solar.
 
 
   The Franklin Whole Home catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Franklin Whole Home''s developer surface includes API reference, engineering blog, support, documentation, signup flow, authentication, sandbox, and 19 more developer resources.'
+  Franklin Whole Home''s developer surface includes API reference, engineering blog, support, documentation, signup flow, authentication, sandbox, and 24 more developer resources.'
 plans:
 - name: Franklin Whole Home Plans Pricing
   plan_count: 0
   slug: franklin-whole-home-plans-pricing
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Franklin Whole Home Rate Limits
@@ -270,9 +299,26 @@ rules:
   slug: franklin-whole-home-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.57
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -280,13 +326,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 13.9
+    contract_quality: 16.4
     developer_ergonomics: 37.5
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 27.0
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,9 +348,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.dispatch.me
@@ -61,8 +65,8 @@ apis:
   description: The homeowner or end customer a job belongs to.
   name: Dispatch Customers API
   slug: dispatch-customers-api
-- baseURL: https://api.dispatch.me
-  baseurl_source: declared
+- baseURL: https://files-api.dispatch.me
+  baseurl_source: contract
   description: Files and photos associated with a job.
   name: Dispatch Files API
   slug: dispatch-files-api
@@ -268,6 +272,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/dispatch-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/dispatch/terms/dispatch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dispatch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dispatch/privacy/dispatch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dispatch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dispatch/eligibility/dispatch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dispatch-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dispatch/ai-preferences/dispatch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dispatch-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dispatch/data-license/dispatch-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dispatch-data-license.yml
 created: '2026-07-17'
 description: Dispatch (Dispatch Technologies, Boston MA) is a service-orchestration platform for enterprises that fulfil work through networks of independent contractors and third-party service providers - manufacturer warranty, home and property claims, retail, franchise and proptech. Dispatch gives the brand visibility into work performed by providers who keep using their own field-service tools, and gives the homeowner a tracked, branded service experience. Its public REST API v3 exposes the core business objects - jobs, customers, organizations, appointments, users, sources, brands, survey responses and composite work orders - to job sources such as warranty companies and equipment manufacturers, and to service enterprises running first-party branch networks. The API is secured with OAuth 2.0 bearer tokens, offers a full sandbox environment, and is documented in a public GitHub repository.
 image: https://dispatch.me/wp-content/uploads/2019/11/cropped-favicon-1-300x300.png
@@ -276,14 +305,14 @@ modified: '2026-10-06'
 name: Dispatch
 nav: Providers
 network: true
-overview: 'Dispatch publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, Authentication API, Brands API, and 8 more. Tagged areas include Field Service Management, Service Orchestration, Work Orders, Scheduling, and Contractor Networks.
+overview: 'Dispatch publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Appointments API, Authentication API, Brands API, and 8 more. Tagged areas include Field Service Management, Service Orchestration, Work Orders, Scheduling, and Contractor Networks.
 
 
   The Dispatch catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Dispatch''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 22 more developer resources.'
-random_paper: 8
+  Dispatch''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 27 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -299,9 +328,26 @@ rules:
   slug: dispatch-rules
 score:
   band: developing
-  composite: 39.8
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 39.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.06
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -309,13 +355,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 23.5
+    contract_quality: 24.0
     developer_ergonomics: 63.7
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 39.8
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.1
   provenance:
     conformance: derived
     contracts:
@@ -330,9 +382,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

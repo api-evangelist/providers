@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: quarter
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Dlocal Agentic Access
+  name: dLocal Agentic Access
   operation_count: 34
   slug: dlocal-agentic-access
   summary_line: 34 operations · 18 acting
@@ -136,7 +141,7 @@ arazzos:
 - description: Create an alternative payment, check its status, and cancel it while it is still PENDING.
   name: dLocal Cancel Pending Payment
   slug: dlocal-cancel-pending-payment-workflow
-- description: Create a KYC verification, confirm it persisted, then branch on its status to update state or list documents.
+- description: Create a KYC verification, confirm it persisted, then branch on its status to resolve it or list documents.
   name: dLocal Create and Resolve KYC Verification
   slug: dlocal-create-and-resolve-kyc-verification-workflow
 - description: Discover a supported payment method, create a payment, then poll its status until it settles.
@@ -148,13 +153,13 @@ arazzos:
 - description: Preview the exchange rate for a corridor, then create a payment in the local currency.
   name: dLocal FX Preview and Pay
   slug: dlocal-fx-preview-and-pay-workflow
-- description: Request a payout on hold, review it, then release or cancel based on the review.
+- description: Create a payout, review it, then release or cancel it while it is HELD.
   name: dLocal Hold and Release Payout
   slug: dlocal-hold-and-release-payout-workflow
 - description: Confirm a payment, list all refunds raised against it, then retrieve one refund in detail.
   name: dLocal List and Inspect Payment Refunds
   slug: dlocal-list-payment-refunds-workflow
-- description: Add a bank account to a sub-merchant, list the account's bank accounts, retrieve one, then disable it.
+- description: Add a bank account to a sub-merchant, list the account's bank accounts, then remove it.
   name: dLocal Manage Account Bank Accounts
   slug: dlocal-manage-account-bank-accounts-workflow
 - description: Create a platform sub-merchant account, attach a bank account, then confirm KYC and balance.
@@ -172,7 +177,7 @@ arazzos:
 - description: Create a payment, simulate a chargeback against it in sandbox, then inspect the chargeback and its status.
   name: dLocal Simulate and Inspect Chargeback
   slug: dlocal-simulate-and-inspect-chargeback-workflow
-- description: Tokenize a card, verify the stored token, then charge it in a card payment.
+- description: Tokenize a card, then charge the token in a card payment.
   name: dLocal Tokenize Card and Charge
   slug: dlocal-tokenize-card-and-charge-workflow
 artifact_total: 60
@@ -226,11 +231,6 @@ common:
   type: CapabilityMap
   url: capabilities/dlocal-capability-edges.yml
 - group: design
-  href: https://artifacts.apis.io/dlocal/arazzo/dlocal-authorize-and-capture-payment-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/dlocal-authorize-and-capture-payment-workflow.yml
-- group: design
   href: https://artifacts.apis.io/dlocal/arazzo/dlocal-cancel-pending-payment-workflow.yml
   title: ''
   type: Arazzo
@@ -246,11 +246,6 @@ common:
   type: Arazzo
   url: arazzo/dlocal-create-payment-and-confirm-status-workflow.yml
 - group: design
-  href: https://artifacts.apis.io/dlocal/arazzo/dlocal-enroll-and-charge-recurring-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/dlocal-enroll-and-charge-recurring-workflow.yml
-- group: design
   href: https://artifacts.apis.io/dlocal/arazzo/dlocal-fx-preview-and-pay-workflow.yml
   title: ''
   type: Arazzo
@@ -260,11 +255,6 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/dlocal-hold-and-release-payout-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/dlocal/arazzo/dlocal-list-payment-refunds-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/dlocal-list-payment-refunds-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dlocal/arazzo/dlocal-manage-account-bank-accounts-workflow.yml
   title: ''
@@ -290,11 +280,6 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/dlocal-settle-transfer-between-accounts-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/dlocal/arazzo/dlocal-simulate-and-inspect-chargeback-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/dlocal-simulate-and-inspect-chargeback-workflow.yml
 - group: design
   href: https://artifacts.apis.io/dlocal/arazzo/dlocal-tokenize-card-and-charge-workflow.yml
   title: ''
@@ -499,6 +484,11 @@ common:
   title: ''
   type: FinOps
   url: finops/dlocal-finops.yml
+- group: other
+  href: https://artifacts.apis.io/dlocal/compliance/dlocal-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dlocal-compliance.yml
 created: 2026-06-13
 description: dLocal is an emerging markets payment platform that enables global merchants to accept and disburse local payment methods and currencies through a single REST API. The platform covers 60+ countries across Africa, Asia, and Latin America, providing payins, payouts, and platform-as-a-service capabilities with 1,000+ local payment methods including cards, cash, bank transfers, mobile money, and eWallets.
 examples:
@@ -511,7 +501,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Dlocal Finops
+  name: dLocal Finops
   primary_unit: ''
   service_category: ''
   slug: dlocal-finops
@@ -534,25 +524,25 @@ mcp_servers:
 - description: Remote MCP server at mcp.dlocal.com over HTTP; 1 tool listed.
   name: dLocal MCP Server
   slug: dlocal
-modified: 2026-06-13
+modified: '2026-06-13'
 name: dLocal
 nav: Providers
 network: true
-overview: 'dLocal publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Payouts API, Accounts API, Balance API, and 14 more. Tagged areas include Payments, Emerging Markets, Pay-In, Payouts, and Fintech.
+overview: 'dLocal publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Payouts API, Accounts API, Balance API, and 14 more. Tagged areas include Payments, Emerging Markets, Pay-In, Payouts, and Fintech.
 
 
   The dLocal catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  dLocal''s developer surface includes developer portal, API reference, signup flow, support, code examples, authentication, documentation, and 57 more developer resources.'
+  dLocal''s developer surface includes developer portal, API reference, signup flow, support, code examples, authentication, documentation, and 54 more developer resources.'
 plans:
-- name: Dlocal Plans Pricing
+- name: dLocal Plans Pricing
   plan_count: 1
   slug: dlocal-plans-pricing
-random_paper: 23
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Dlocal Rate Limits
+  name: dLocal Rate Limits
   slug: dlocal-rate-limits
 rules:
 - authorship: generated
@@ -580,29 +570,46 @@ rules:
   slug: dlocal-rules
 score:
   band: developing
-  composite: 45.7
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 19.5
+      score: 14.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.58
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 54.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 57.4
+    contract_quality: 63.3
     developer_ergonomics: 66.7
-    discoverability: 73.3
-    operational_transparency: 18.4
+    discoverability: 80.0
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
     - latin-america
-  previous_composite: 44.8
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     contracts:
@@ -616,9 +623,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -626,11 +633,11 @@ score:
 screenshot: https://apis.io/screenshots/dlocal/dlocal-2026-06-20T180058.png
 security:
 - kind: authentication
-  name: Dlocal Authentication
+  name: dLocal Authentication
   slug: dlocal-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Dlocal Domain Security
+  name: dLocal Domain Security
   slug: dlocal-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: dlocal

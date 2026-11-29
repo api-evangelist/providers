@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.6
-  scored_at: '2026-11-06'
+  score: 55.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -227,6 +231,26 @@ common:
   title: ''
   type: FinOps
   url: finops/turquoise-health-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/turquoise-health/terms/turquoise-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/turquoise-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/turquoise-health/privacy/turquoise-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/turquoise-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/turquoise-health/compliance/turquoise-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/turquoise-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/turquoise-health/eligibility/turquoise-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/turquoise-health-eligibility.yml
 created: '2026-06-13'
 description: Turquoise Health is a healthcare price transparency platform. Its public developer surface is the Consumer Pricing API — a documented OpenAPI 3.1.0 REST API at api.turquoise.health covering providers, payers, networks, Standard Service Packages, and cash and insurer-negotiated rates for shoppable services, plus personalized out-of-pocket estimates computed by layering a member's live X12 270/271 eligibility and accumulators onto a negotiated rate. The same OAuth 2.0 client-credentials token also authenticates a hosted Model Context Protocol server at consumer-mcp.turquoise.health, which exposes five workflow-shaped pricing tools to AI agents. Turquoise also sells platform tiers for market intelligence, contract intelligence and precision contracting to providers, payers and life sciences organizations, generates CMS-compliant machine-readable files, and publishes free public tools including the Medicare Pricer, payer transparency scores and a hospital transparency tracker.
 finops:
@@ -252,18 +276,18 @@ modified: '2026-08-14'
 name: Turquoise Health
 nav: Providers
 network: true
-overview: 'Turquoise Health publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Consumer Pricing API, and 2 more. Tagged areas include Healthcare, Price Transparency, Hospital Rates, Payer Rates, and Machine-Readable Files.
+overview: 'Turquoise Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Consumer Pricing API, and 2 more. Tagged areas include Healthcare, Price Transparency, Hospital Rates, Payer Rates, and Machine-Readable Files.
 
 
   The Turquoise Health catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Turquoise Health''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 29 more developer resources.'
+  Turquoise Health''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 33 more developer resources.'
 plans:
 - name: Turquoise Health Plans Pricing
   plan_count: 7
   slug: turquoise-health-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Turquoise Health Rate Limits
@@ -288,9 +312,26 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: strong
-  composite: 56.6
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.43
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 64.5
     catalog_earned_first_party: 12.0
     catalog_gap: 50.5
@@ -298,13 +339,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 77.7
     contract_governance: 31.8
-    contract_quality: 59.0
+    contract_quality: 68.0
     developer_ergonomics: 61.3
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 56.6
+    operational_transparency: 4.8
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -324,9 +365,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

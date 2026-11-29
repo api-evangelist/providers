@@ -19,33 +19,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.1
-  scored_at: '2026-11-06'
+  score: 55.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 285
-  human_in_the_loop: 15
-  name: Asap Cool Agentic Access
+- acting_count: 283
+  human_in_the_loop: 14
+  name: ASAP Agentic Access
   operation_count: 477
   slug: asap-cool-agentic-access
-  summary_line: 477 operations · 285 acting · 15 human-in-the-loop
+  summary_line: 477 operations · 283 acting · 14 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.asap.cool
@@ -75,6 +79,7 @@ apis:
   slug: asap-cool-automation-api
 - baseURL: https://api.asap.cool
   baseurl_source: declared
+  conformant_ops: 0
   description: Stripe checkout, subscription state, customer portal, and webhook receiver.
   name: ASAP Billing API
   slug: asap-cool-billing-api
@@ -198,7 +203,7 @@ apis:
   description: Outbound signed webhook endpoints (subscriptions) for org events.
   name: ASAP Webhooks API
   slug: asap-cool-webhooks-api
-artifact_total: 47
+artifact_total: 107
 asyncapis:
 - description: ''
   name: Asap Cool Webhooks
@@ -356,24 +361,204 @@ created: '2026-11-01'
 description: ASAP provides an all‑in‑one management platform for freelancers, offering billing, electronic invoicing, electronic signature, client contacts, agenda scheduling, messaging via email and WhatsApp, AI‑driven assistance, and a suite of integrated apps under a single subscription. The service aims to streamline freelance business operations with modern tools and a public REST API for developers.
 image: https://asap.cool/favicon.svg
 json_schemas:
+- name: ActivityEntry
+  property_count: 5
+  slug: asap-cool-activity-entry
+- name: ActivityView
+  property_count: 11
+  slug: asap-cool-activity-view
+- name: AgendaItemView
+  property_count: 17
+  slug: asap-cool-agenda-item-view
+- name: AgentView
+  property_count: 11
+  slug: asap-cool-agent-view
+- name: ApiKeyView
+  property_count: 8
+  slug: asap-cool-api-key-view
+- name: AppView
+  property_count: 10
+  slug: asap-cool-app-view
+- name: AuthContextResponse
+  property_count: 4
+  slug: asap-cool-auth-context-response
+- name: CheckoutSessionRequest
+  property_count: 5
+  slug: asap-cool-checkout-session-request
 - name: CompanyProfileView
   property_count: 41
   slug: asap-cool-company-profile-view
+- name: ComposeRequest
+  property_count: 5
+  slug: asap-cool-compose-request
+- name: ConfirmProposalResponse
+  property_count: 2
+  slug: asap-cool-confirm-proposal-response
 - name: ContactView
   property_count: 32
   slug: asap-cool-contact-view
+- name: CreateAgentRequest
+  property_count: 7
+  slug: asap-cool-create-agent-request
+- name: CreateDealRequest
+  property_count: 8
+  slug: asap-cool-create-deal-request
+- name: CreateEventRequest
+  property_count: 15
+  slug: asap-cool-create-event-request
+- name: CreateExpenseRequest
+  property_count: 8
+  slug: asap-cool-create-expense-request
+- name: CreateFolderRequest
+  property_count: 2
+  slug: asap-cool-create-folder-request
+- name: CreateKbDocumentRequest
+  property_count: 3
+  slug: asap-cool-create-kb-document-request
+- name: CreateRequest
+  property_count: 2
+  slug: asap-cool-create-request
+- name: CreateResponse
+  property_count: 9
+  slug: asap-cool-create-response
+- name: CreateSubscriptionRequest
+  property_count: 4
+  slug: asap-cool-create-subscription-request
+- name: DealStatsView
+  property_count: 8
+  slug: asap-cool-deal-stats-view
+- name: DealView
+  property_count: 17
+  slug: asap-cool-deal-view
+- name: DigestView
+  property_count: 3
+  slug: asap-cool-digest-view
 - name: DocumentView
   property_count: 47
   slug: asap-cool-document-view
+- name: EmailDetailView
+  property_count: 19
+  slug: asap-cool-email-detail-view
+- name: EmailMessageView
+  property_count: 18
+  slug: asap-cool-email-message-view
+- name: EmailTemplateRequest
+  property_count: 3
+  slug: asap-cool-email-template-request
+- name: EmailTemplateView
+  property_count: 6
+  slug: asap-cool-email-template-view
 - name: EnvelopeView
   property_count: 25
   slug: asap-cool-envelope-view
+- name: EventView
+  property_count: 23
+  slug: asap-cool-event-view
+- name: ExpenseListView
+  property_count: 1
+  slug: asap-cool-expense-list-view
+- name: ExpenseView
+  property_count: 18
+  slug: asap-cool-expense-view
+- name: FileListView
+  property_count: 2
+  slug: asap-cool-file-list-view
+- name: FileView
+  property_count: 11
+  slug: asap-cool-file-view
+- name: FiscalCashflowView
+  property_count: 8
+  slug: asap-cool-fiscal-cashflow-view
+- name: FiscalSummaryView
+  property_count: 9
+  slug: asap-cool-fiscal-summary-view
+- name: FolderView
+  property_count: 7
+  slug: asap-cool-folder-view
 - name: InboundView
   property_count: 24
   slug: asap-cool-inbound-view
+- name: InvoiceView
+  property_count: 7
+  slug: asap-cool-invoice-view
+- name: KbDocumentView
+  property_count: 6
+  slug: asap-cool-kb-document-view
+- name: KbQaView
+  property_count: 5
+  slug: asap-cool-kb-qa-view
+- name: MeResponse
+  property_count: 17
+  slug: asap-cool-me-response
+- name: OauthIdentityView
+  property_count: 4
+  slug: asap-cool-oauth-identity-view
+- name: OccurrenceView
+  property_count: 6
+  slug: asap-cool-occurrence-view
+- name: OrgStateView
+  property_count: 5
+  slug: asap-cool-org-state-view
+- name: PaymentMethodView
+  property_count: 6
+  slug: asap-cool-payment-method-view
+- name: PreviewResponse
+  property_count: 4
+  slug: asap-cool-preview-response
+- name: PreviewsView
+  property_count: 3
+  slug: asap-cool-previews-view
+- name: ProposalView
+  property_count: 19
+  slug: asap-cool-proposal-view
+- name: PutOrgStateRequest
+  property_count: 3
+  slug: asap-cool-put-org-state-request
+- name: RegisterView
+  property_count: 7
+  slug: asap-cool-register-view
+- name: RsvpView
+  property_count: 10
+  slug: asap-cool-rsvp-view
+- name: ScheduledEmailView
+  property_count: 9
+  slug: asap-cool-scheduled-email-view
+- name: SettingView
+  property_count: 10
+  slug: asap-cool-setting-view
+- name: SignupRequest
+  property_count: 6
+  slug: asap-cool-signup-request
+- name: StreamMessageRequest
+  property_count: 1
+  slug: asap-cool-stream-message-request
+- name: SubscriptionView
+  property_count: 6
+  slug: asap-cool-subscription-view
+- name: TaskView
+  property_count: 14
+  slug: asap-cool-task-view
+- name: TrustedDeviceView
+  property_count: 6
+  slug: asap-cool-trusted-device-view
+- name: UpdateAgentRequest
+  property_count: 7
+  slug: asap-cool-update-agent-request
 - name: UpdateCompanyProfileRequest
   property_count: 38
   slug: asap-cool-update-company-profile-request
+- name: UpdateEventRequest
+  property_count: 15
+  slug: asap-cool-update-event-request
+- name: UpdateExpenseRequest
+  property_count: 7
+  slug: asap-cool-update-expense-request
+- name: UpdateFileRequest
+  property_count: 5
+  slug: asap-cool-update-file-request
+- name: UpdateTaskRequest
+  property_count: 8
+  slug: asap-cool-update-task-request
 jsonld:
 - class_count: 120
   name: Asap Cool Context
@@ -384,7 +569,7 @@ modified: '2026-11-01'
 name: ASAP
 nav: Providers
 network: true
-overview: 'ASAP publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, API Keys API, Apps API, and 27 more. Tagged areas include Freelance, Billing, CRM, and Productivity.
+overview: 'ASAP publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Agents API, API Keys API, Apps API, and 27 more. Tagged areas include Freelance, Billing, CRM, and Productivity.
 
 
   The ASAP catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -392,13 +577,13 @@ overview: 'ASAP publishes 30 API contracts indexed on the [APIs.io](https://apis
 
   ASAP''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, pricing, and 25 more developer resources.'
 plans:
-- name: Asap Cool Plans Pricing
+- name: ASAP Plans Pricing
   plan_count: 0
   slug: asap-cool-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 3
-  name: Asap Cool Rate Limits
+  name: ASAP Rate Limits
   slug: asap-cool-rate-limits
 rules:
 - authorship: generated
@@ -414,29 +599,52 @@ rules:
     warn: 19
   slug: asap-cool-rules
 scopes:
-- name: Asap Cool Scopes
+- name: ASAP Scopes
   scope_count: 0
   slug: asap-cool-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.3
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 46.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.31
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 66.8
-    developer_ergonomics: 33.8
-    discoverability: 57.1
-    operational_transparency: 52.6
-  previous_composite: 48.0
+    contract_quality: 71.2
+    developer_ergonomics: 49.3
+    discoverability: 75.0
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -453,24 +661,23 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Asap Cool Authentication
+  name: ASAP Authentication
   slug: asap-cool-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Asap Cool Domain Security
+  name: ASAP Domain Security
   slug: asap-cool-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Asap Cool Vulnerability Disclosure
+  name: ASAP Vulnerability Disclosure
   slug: asap-cool-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

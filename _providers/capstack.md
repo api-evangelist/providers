@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,26 @@ common:
   title: ''
   type: News
   url: https://capstack.ai/news
+- group: commercial
+  href: https://artifacts.apis.io/capstack/terms/capstack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/capstack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/capstack/privacy/capstack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/capstack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/capstack/eligibility/capstack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/capstack-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/capstack/data-license/capstack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/capstack-data-license.yml
 created: '2026-07-17'
 description: Capstack Technologies operates a digital bank-to-bank marketplace that lets banks, credit unions, and other financial institutions trade whole loans and loan participations, access liquidity, and manage portfolio concentration risk. Founded in 2023 and headquartered in Miami, FL, the SaaS platform integrates with originating banks' core banking systems and loan-origination systems (LOS) to surface loans available for syndication, then lets participating institutions search by criteria, ask questions live, and submit bids. It adds loan servicing (payment processing, remittance reporting, loan status tracking) and real-time portfolio analytics, specializing in commercial real estate, multifamily residential, and farmland loans. The marketplace has featured over $2B in assets across 200+ registered banks and credit unions. Capstack is backed by Cowboy Ventures and Citi Ventures. This is a private enterprise platform accessed via a demo/onboarding flow; no public developer API,
   SDKs, or documentation are published at this time.
@@ -81,13 +105,24 @@ network: true
 overview: 'Capstack is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Banking, Loan Marketplace, and Loan Trading.
 
 
-  Capstack''s developer surface includes engineering blog, product news, and 5 more developer resources.'
-random_paper: 2
+  Capstack''s developer surface includes engineering blog, product news, and 9 more developer resources.'
+random_paper: 10
 score:
-  band: minimal
-  composite: 9.5
+  band: emerging
+  composite: 11.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 13.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.45
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -95,26 +130,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 9.5
+  previous_composite: 11.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

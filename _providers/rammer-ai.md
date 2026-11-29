@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Symbl.ai provides AI‑powered conversation intelligence APIs for real‑time speech‑to‑text, topic detection, sentiment analysis, and actionable insights.
@@ -90,22 +94,33 @@ nav: Providers
 network: true
 overview: Symbl.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Conversations, Speech, and Natural Language Processing.
 plans:
-- name: Rammer Ai Plans Pricing
+- name: Symbl.ai Plans Pricing
   plan_count: 0
   slug: rammer-ai-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Rammer Ai Rate Limits
+  name: Symbl.ai Rate Limits
   slug: rammer-ai-rate-limits
 scopes:
-- name: Rammer Ai Scopes
+- name: Symbl.ai Scopes
   scope_count: 0
   slug: rammer-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 6.9
+  composite: 6.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 15.1
+      score: 9.1
+      weight: 0.15
+    base: 6.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.09
   coverage:
     artifact_dirs: 20
     catalog_earned: 32.0
@@ -127,7 +142,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 6.9
+  previous_composite: 6.1
   provenance:
     conformance: unknown
     mcp: derived
@@ -137,9 +152,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -147,11 +162,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Rammer Ai Authentication
+  name: Symbl.ai Authentication
   slug: rammer-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Rammer Ai Domain Security
+  name: Symbl.ai Domain Security
   slug: rammer-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: rammer-ai

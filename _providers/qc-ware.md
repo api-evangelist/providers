@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.promethium.qcware.com
@@ -194,18 +198,18 @@ created: '2026-08-26'
 description: QC Ware is a quantum and GPU-accelerated computational chemistry company based in Palo Alto, California. Its commercial product is Promethium, a cloud-native quantum chemistry platform that runs ab initio DFT and TD-DFT calculations on NVIDIA A100/V100 GPUs for systems up to roughly 2,000 atoms, used by pharmaceutical and materials-science discovery teams. Promethium exposes a public REST API at api.promethium.qcware.com covering workflow submission (single point, geometry optimization, conformer search, torsion scan, interaction energy / F-SAPT, reaction path and transition state optimization) and a file/project store, plus a Python SDK and a `promethium`/`pm` command-line tool. QC Ware also ran Forge, an earlier quantum computing cloud service with a Python client library, and hosts the Q2B quantum computing conference series.
 examples:
 - key_count: 5
-  name: Qc Ware Conformer Search Request
+  name: QC Ware Conformer Search Request
   slug: qc-ware-conformer-search-request
 - key_count: 5
-  name: Qc Ware Geometry Optimization Request
+  name: QC Ware Geometry Optimization Request
   slug: qc-ware-geometry-optimization-request
 - key_count: 5
-  name: Qc Ware Single Point Calculation Request
+  name: QC Ware Single Point Calculation Request
   slug: qc-ware-single-point-calculation-request
 finops:
 - has_sources: true
   method: derived
-  name: Qc Ware Finops
+  name: QC Ware Finops
   primary_unit: hour
   service_category: ''
   slug: qc-ware-finops
@@ -216,7 +220,7 @@ modified: '2026-08-26'
 name: QC Ware
 nav: Providers
 network: true
-overview: 'QC Ware publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Files API and Workflows API. Tagged areas include Company, Quantum Computing, Computational Chemistry, Quantum Chemistry, and Drug Discovery.
+overview: 'QC Ware publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Files API and Workflows API. Tagged areas include Company, Quantum Computing, Computational Chemistry, Quantum Chemistry, and Drug Discovery.
 
 
   The QC Ware catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -224,13 +228,13 @@ overview: 'QC Ware publishes 2 API contracts indexed on the [APIs.io](https://ap
 
   QC Ware''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 22 more developer resources.'
 plans:
-- name: Qc Ware Plans Pricing
+- name: QC Ware Plans Pricing
   plan_count: 3
   slug: qc-ware-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Qc Ware Rate Limits
+  name: QC Ware Rate Limits
   slug: qc-ware-rate-limits
 rules:
 - authorship: generated
@@ -247,22 +251,39 @@ rules:
   slug: qc-ware-rules
 score:
   band: strong
-  composite: 57.4
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 12.1
+      score: 19.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.84
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 53.7
+    contract_quality: 58.5
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -270,7 +291,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.2
+  previous_composite: 54.8
   provenance:
     conformance: derived
     contracts:
@@ -285,9 +306,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -295,11 +316,11 @@ score:
 screenshot: https://apis.io/screenshots/qc-ware/qc-ware-2026-09-02T152422.png
 security:
 - kind: authentication
-  name: Qc Ware Authentication
+  name: QC Ware Authentication
   slug: qc-ware-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Qc Ware Domain Security
+  name: QC Ware Domain Security
   slug: qc-ware-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Kubova public REST API for container and pallet loading calculations.
@@ -177,6 +181,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://kubova.com/en/privacy
+- group: commercial
+  href: https://artifacts.apis.io/kubova-com/terms/kubova-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kubova-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kubova-com/privacy/kubova-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kubova-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kubova-com/eligibility/kubova-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kubova-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kubova-com/ai-preferences/kubova-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kubova-com-ai-preferences.yml
 coverage:
   checked: '2026-10-31'
   detail: Public HTML docs exist but no machine‑readable OpenAPI, AsyncAPI, GraphQL, or gRPC spec is provided.
@@ -221,15 +245,15 @@ overview: 'kubova-com is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The kubova-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  kubova-com''s developer surface includes authentication, getting-started guide, documentation, API reference, support, engineering blog, pricing, and 20 more developer resources.'
+  kubova-com''s developer surface includes authentication, getting-started guide, documentation, API reference, support, engineering blog, pricing, and 24 more developer resources.'
 plans:
-- name: Kubova Com Plans Pricing
+- name: kubova-com Plans Pricing
   plan_count: 4
   slug: kubova-com-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Kubova Com Rate Limits
+  name: kubova-com Rate Limits
   slug: kubova-com-rate-limits
 rules:
 - authorship: generated
@@ -245,29 +269,46 @@ rules:
     warn: 1
   slug: kubova-com-rules
 scopes:
-- name: Kubova Com Scopes
+- name: kubova-com Scopes
   scope_count: 0
   slug: kubova-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.7
+  band: developing
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 44.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.29
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 66.8
     catalog_earned_first_party: 20.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 20.1
-    developer_ergonomics: 41.7
-    discoverability: 48.3
-    operational_transparency: 21.1
-  previous_composite: 47.1
+    contract_quality: 22.4
+    developer_ergonomics: 64.3
+    discoverability: 58.3
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.3
   provenance:
     conformance: derived
     contracts:
@@ -281,21 +322,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Kubova Com Authentication
+  name: kubova-com Authentication
   slug: kubova-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Kubova Com Domain Security
+  name: kubova-com Domain Security
   slug: kubova-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: kubova-com

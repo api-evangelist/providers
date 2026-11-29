@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,37 +11,43 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
-    dry_run_mode: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 40.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -53,20 +59,36 @@ api_count: 1
 apis:
 - baseURL: https://cloudbuild.googleapis.com
   baseurl_source: declared
-  description: Operations for creating and managing builds
-  name: Google Cloud Build Builds API
-  slug: google-cloud-build-builds-api
-- baseURL: https://cloudbuild.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing build triggers
-  name: Google Cloud Build Triggers API
-  slug: google-cloud-build-triggers-api
-- baseURL: https://cloudbuild.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing worker pools
-  name: Google Cloud Build Worker Pools API
-  slug: google-cloud-build-worker-pools-api
-artifact_total: 21
+  description: The Cloud Build Projects API from Google Cloud Build — 17 operation(s) for cloud build projects.
+  name: Google Cloud Build Cloud Build Projects API
+  phrasing_intents:
+  - id: cloudbuild.projects.locations.list
+    intent: List Cloud Build locations
+    question: Which regions can I run Cloud Build in?
+  - id: cloudbuild.projects.locations.get
+    intent: Get a Cloud Build location
+    question: What details are available for one Cloud Build location?
+  - id: cloudbuild.projects.locations.operations.get
+    intent: Get a long-running operation
+    question: How do I check the status of a long-running Cloud Build operation?
+  - id: cloudbuild.projects.locations.operations.cancel
+    intent: Cancel a long-running operation
+    question: How do I cancel a long-running Cloud Build operation?
+  - id: cloudbuild.projects.locations.connections.create
+    intent: Create a source connection
+    question: How do I connect Cloud Build to a GitHub or GitLab repository?
+  - id: cloudbuild.projects.locations.connections.list
+    intent: List connections in a region
+    question: Which source connections are set up in a region?
+  - id: cloudbuild.projects.locations.connections.fetchLinkableRepositories
+    intent: List repositories a connection can link
+    question: Which repositories can I add to an existing connection?
+  - id: cloudbuild.projects.locations.connections.getIamPolicy
+    intent: Get a connection's IAM policy
+    question: What IAM permissions are set on a source connection?
+  phrasing_ops: 22
+  slug: google-cloud-build-projects-api
+artifact_total: 26
 collections:
 - collection_type: postman
   name: Google Cloud Build Builds API
@@ -90,6 +112,89 @@ collections:
   name: Google Cloud Build Builds WorkerPools API
   slug: open-google-cloud-build-workerpools-api
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-build/rules/google-cloud-build-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-build-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-build/rules/google-cloud-build-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-build-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-build/vocabulary/google-cloud-build-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-build-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-build/data-model/google-cloud-build-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-build-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-build/changelog/google-cloud-build-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-build-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-build/lifecycle/google-cloud-build-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-build-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-build/errors/google-cloud-build-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-build-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-build/conformance/google-cloud-build-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-build-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-build/llms/google-cloud-build-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-build-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-build/well-known/google-cloud-build-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-build-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-build/well-known/google-cloud-build-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-build-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-build/hosts/google-cloud-build-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-build-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-build/integrations/google-cloud-build-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-cloud-build-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-build/packages/google-cloud-build-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-build-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-build/packages/google-cloud-build-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-build-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1983413096:1794446612397407
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-build/plans/google-cloud-build-plans-pricing.yml
   title: ''
@@ -196,6 +301,21 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-build-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-build/terms/google-cloud-build-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-build-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-build/eligibility/google-cloud-build-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-build-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-cloud-build/ai-preferences/google-cloud-build-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-cloud-build-ai-preferences.yml
 created: '2026-03-13'
 description: Google Cloud Build is a fully managed continuous integration and continuous delivery (CI/CD) platform that lets you build, test, and deploy software quickly across all languages and frameworks. It executes builds on Google Cloud infrastructure, supports building from source code repositories, creating container images, and deploying to various Google Cloud targets including GKE, Cloud Run, and App Engine.
 finops:
@@ -211,6 +331,24 @@ json_schemas:
 - name: Google Cloud Build Build
   property_count: 13
   slug: google-cloud-build-build
+- name: Connection
+  property_count: 13
+  slug: google-cloud-build-connection
+- name: HttpBody
+  property_count: 3
+  slug: google-cloud-build-http-body
+- name: Location
+  property_count: 5
+  slug: google-cloud-build-location
+- name: Operation
+  property_count: 5
+  slug: google-cloud-build-operation
+- name: Policy
+  property_count: 4
+  slug: google-cloud-build-policy
+- name: Repository
+  property_count: 7
+  slug: google-cloud-build-repository
 jsonld:
 - class_count: 0
   name: Google Cloud Build Context
@@ -221,20 +359,20 @@ modified: '2026-05-19'
 name: Google Cloud Build
 nav: Providers
 network: true
-overview: 'Google Cloud Build publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Builds API, Triggers API, and Worker Pools API. Tagged areas include Build Automation, CI/CD, Container Build, Continuous Delivery, and Continuous Integration.
+overview: 'Google Cloud Build is listed with 1 API on the [APIs.io](https://apis.io/) network: Cloud Build Projects API. Tagged areas include Build Automation, CI/CD, Container Build, Continuous Delivery, and Continuous Integration.
 
 
-  The Google Cloud Build catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Build catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Build''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, developer console, CLI, and 17 more developer resources.'
+  Google Cloud Build''s developer surface includes changelog, authentication, developer portal, getting-started guide, documentation, pricing, developer console, and 37 more developer resources.'
 plans:
 - name: Google Cloud Build Plans Pricing
   plan_count: 12
   slug: google-cloud-build-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
-- limit_count: 5
+- limit_count: 8
   name: Google Cloud Build Rate Limits
   slug: google-cloud-build-rate-limits
 rules:
@@ -249,45 +387,76 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-build-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Google Cloud Build API Rules
+  rule_count: 64
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 4
+  slug: google-cloud-build-rules
 scopes:
 - name: Google Cloud Build Scopes
   scope_count: 1
   slug: google-cloud-build-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: strong
-  composite: 55.1
+  band: exemplar
+  composite: 69.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.59
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 68.7
-    catalog_earned_first_party: 12.0
-    catalog_gap: 46.4
+    artifact_dirs: 41
+    catalog_earned: 83.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 56.1
-    developer_ergonomics: 56.0
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 55.1
+    access_clarity: 76.6
+    contract_governance: 22.0
+    contract_quality: 73.1
+    developer_ergonomics: 63.1
+    discoverability: 83.9
+    operational_transparency: 71.4
+  previous_composite: 69.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 20.0
+      total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -297,7 +466,7 @@ security:
 - kind: authentication
   name: Google Cloud Build Authentication
   slug: google-cloud-build-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Cloud Build Domain Security
   slug: google-cloud-build-domain-security

@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 2
@@ -63,13 +67,13 @@ apis:
   description: The Destination Service operates on Project Destinations. Destinations designate where a Broadcast associated with a Project is distributed downstream.
   name: Lightstream DestinationService API
   slug: lightstream-destinationservice-api
-- baseURL: https://live.api.stream/live/v2
-  baseurl_source: declared
+- baseURL: https://live.api.stream/layout/v2
+  baseurl_source: contract
   description: Layers
   name: Lightstream LayerService API
   slug: lightstream-layerservice-api
-- baseURL: https://live.api.stream/live/v2
-  baseurl_source: declared
+- baseURL: https://live.api.stream/layout/v2
+  baseurl_source: contract
   description: Layouts
   name: Lightstream LayoutService API
   slug: lightstream-layoutservice-api
@@ -80,6 +84,7 @@ apis:
   slug: lightstream-projectservice-api
 - baseURL: https://live.api.stream/live/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Public Authentication Service provides token verification services
   name: Lightstream PublicAuthenticationService API
   slug: lightstream-publicauthenticationservice-api
@@ -93,8 +98,8 @@ apis:
   description: The Authentication Service provides token services for clients
   name: Lightstream Authentication Service API
   slug: lightstream-authentication-service-api
-- baseURL: https://live.api.stream/live/v2
-  baseurl_source: declared
+- baseURL: https://live.api.stream/event/v2
+  baseurl_source: contract
   description: The event API provides a mechanism for you to subscribe and publish events between your backend services and the composition, as well as receive events from the live and layout api.
   name: Lightstream Event Service API
   slug: lightstream-event-service-api
@@ -291,6 +296,31 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/lightstream-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightstream/terms/lightstream-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lightstream-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lightstream/privacy/lightstream-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lightstream-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lightstream/eligibility/lightstream-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lightstream-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lightstream/ai-preferences/lightstream-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lightstream-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightstream/data-license/lightstream-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lightstream-data-license.yml
 created: '2026-07-17'
 description: 'Lightstream (Infiniscene, Inc.) is a Techstars-backed live video company best known for Lightstream Studio, a browser-based streaming studio used by creators to broadcast to Twitch, YouTube and other destinations without installing desktop encoding software. Lightstream also operates API.stream, its developer platform, which exposes the same cloud video pipeline to development partners as three API-first services: a Live API for managing collections, projects, sources, destinations and broadcasts; a Layout API for building and animating layered scene compositions; and an Event API for publishing and subscribing to real-time events across collaborators, guests and renderers. All three services are defined as gRPC Protobuf contracts and fronted by gRPC-Web and REST gateways, secured with a JWT access-token model and role-based permissions (HOST, COHOST, CONTRIBUTOR, GUEST, VIEWER), with first-party JavaScript/TypeScript SDKs and a Studio Kit for embedding a full studio experience.'
 image: https://raw.githubusercontent.com/golightstream/api.stream-sdk/main/build/logo-dark.png
@@ -299,14 +329,14 @@ modified: '2026-07-19'
 name: Lightstream
 nav: Providers
 network: true
-overview: 'Lightstream publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including BackendAuthenticationService API, CollectionService API, DestinationService API, and 7 more. Tagged areas include Company, Video, Live Streaming, Broadcasting, and WebRTC.
+overview: 'Lightstream publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including BackendAuthenticationService API, CollectionService API, DestinationService API, and 7 more. Tagged areas include Company, Video, Live Streaming, Broadcasting, and WebRTC.
 
 
   The Lightstream catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lightstream''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 27 more developer resources.'
-random_paper: 12
+  Lightstream''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 32 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -322,23 +352,46 @@ rules:
   slug: lightstream-rules
 score:
   band: developing
-  composite: 49.2
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.43
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 59.5
+    contract_quality: 60.3
     developer_ergonomics: 69.6
     discoverability: 78.6
-    operational_transparency: 34.2
-  previous_composite: 48.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -354,9 +407,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

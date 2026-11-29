@@ -27,35 +27,40 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.6
-  scored_at: '2026-11-06'
+  score: 48.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 139
-  human_in_the_loop: 9
+- acting_count: 138
+  human_in_the_loop: 1
   name: Anthropic Agentic Access
   operation_count: 258
   slug: anthropic-agentic-access
-  summary_line: 258 operations · 139 acting · 9 human-in-the-loop
+  summary_line: 258 operations · 138 acting · 1 human-in-the-loop
 api_count: 5
 apis:
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
+  conformant_ops: 4
   description: Send a structured list of input messages with text and/or image content, and the model will generate the next message in the conversation. The Messages API supports text, images, tool use, extended th
   name: Anthropic Messages API
   phrasing_intents:
@@ -85,8 +90,9 @@ apis:
     question: How do I get the responses back from a completed message batch?
   phrasing_ops: 16
   slug: anthropic-messages-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
+  conformant_ops: 2
   description: List and inspect Claude models including Opus 4.7, Sonnet 4.6, and Haiku 4.5. The response includes max_input_tokens, max_tokens, and a capabilities object for every model so clients can discover mode
   name: Anthropic Models API
   phrasing_intents:
@@ -104,8 +110,9 @@ apis:
     question: Which models does the ?beta=true model listing return?
   phrasing_ops: 4
   slug: anthropic-models-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
+  conformant_ops: 2
   description: 'The Files API lets you upload and manage files for reuse across Messages, Batches, code execution, and Managed Agents without re-uploading content. 500 MB request limit; supports PDFs, images, Office '
   name: Anthropic Files API
   phrasing_intents:
@@ -135,8 +142,9 @@ apis:
     question: Can I delete an uploaded file through the beta files endpoint?
   phrasing_ops: 10
   slug: anthropic-files-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
+  conformant_ops: 3
   description: Create and manage custom Agent Skills. Skills are filesystem-based directories of instructions, scripts, and resources that Claude loads on demand via progressive disclosure. Workspace-wide sharing. T
   name: Anthropic Skills API
   phrasing_intents:
@@ -166,8 +174,8 @@ apis:
     question: How do I delete an old version of a skill without the beta query flag?
   phrasing_ops: 17
   slug: anthropic-skills-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: Reusable, versioned agent configurations
   name: Anthropic Agents API
   phrasing_intents:
@@ -213,8 +221,8 @@ apis:
     question: How do I deactivate an API key without deleting it?
   phrasing_ops: 3
   slug: anthropic-api-keys-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: Service-level cost reporting
   name: Anthropic Cost API
   phrasing_intents:
@@ -223,8 +231,8 @@ apis:
     question: How much has my organization spent on Claude this month?
   phrasing_ops: 1
   slug: anthropic-cost-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: Container configuration for agent sessions
   name: Anthropic Environments API
   phrasing_intents:
@@ -254,8 +262,8 @@ apis:
     question: Can I attach or change metadata on a work item in an environment queue?
   phrasing_ops: 19
   slug: anthropic-environments-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: User messages and tool results sent to a session
   name: Anthropic Events API
   phrasing_intents:
@@ -269,6 +277,7 @@ apis:
   slug: anthropic-events-api
 - baseURL: https://api.anthropic.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Retrieve organization information and settings
   name: Anthropic Organization API
   phrasing_intents:
@@ -315,8 +324,8 @@ apis:
     question: How do I take someone out of my organization?
   phrasing_ops: 4
   slug: anthropic-organization-members-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: APIs for generating well-written prompts for specified tasks
   name: Anthropic Prompt Generation API
   phrasing_intents:
@@ -325,8 +334,8 @@ apis:
     question: Can Claude write a good prompt for me if I just describe the task?
   phrasing_ops: 1
   slug: anthropic-prompt-generation-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: APIs for enhancing existing prompts with feedback
   name: Anthropic Prompt Improvement API
   phrasing_intents:
@@ -335,8 +344,8 @@ apis:
     question: How can I get an existing prompt rewritten to work better?
   phrasing_ops: 1
   slug: anthropic-prompt-improvement-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: APIs for converting prompts into reusable templates with variables
   name: Anthropic Prompt Templatization API
   phrasing_intents:
@@ -345,8 +354,8 @@ apis:
     question: How can I pull the specific values out of a prompt into template variables?
   phrasing_ops: 1
   slug: anthropic-prompt-templatization-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: Stateful agent execution instances
   name: Anthropic Sessions API
   phrasing_intents:
@@ -376,8 +385,8 @@ apis:
     question: Which resources are currently mounted on my agent session?
   phrasing_ops: 25
   slug: anthropic-sessions-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: Token usage and consumption reporting
   name: Anthropic Usage API
   phrasing_intents:
@@ -430,13 +439,13 @@ apis:
     question: What happens to a workspace when I archive it?
   phrasing_ops: 5
   slug: anthropic-workspaces-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Anthropic API API from Anthropic — 0 operation(s) for anthropic api.
   name: Anthropic API
   slug: anthropic-anthropic-api-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Complete API from Anthropic — 1 operation(s) for complete.
   name: Anthropic Complete API
   phrasing_intents:
@@ -445,8 +454,8 @@ apis:
     question: Is there still a legacy endpoint that completes a raw Human/Assistant prompt?
   phrasing_ops: 1
   slug: anthropic-complete-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Deployment Runs API from Anthropic — 1 operation(s) for deployment runs.
   name: Anthropic Deployment Runs API
   phrasing_intents:
@@ -458,8 +467,8 @@ apis:
     question: Which runs has a deployment made recently?
   phrasing_ops: 2
   slug: anthropic-deployment-runs-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Deployments API from Anthropic — 5 operation(s) for deployments.
   name: Anthropic Deployments API
   phrasing_intents:
@@ -489,8 +498,8 @@ apis:
     question: Which deployments are set up for a given agent?
   phrasing_ops: 8
   slug: anthropic-deployments-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Dreams API from Anthropic — 3 operation(s) for dreams.
   name: Anthropic Dreams API
   phrasing_intents:
@@ -511,8 +520,8 @@ apis:
     question: Which dreams have I run recently?
   phrasing_ops: 5
   slug: anthropic-dreams-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Memory Stores API from Anthropic — 7 operation(s) for memory stores.
   name: Anthropic Memory Stores API
   phrasing_intents:
@@ -542,8 +551,9 @@ apis:
     question: What did a memory look like at a specific earlier version?
   phrasing_ops: 14
   slug: anthropic-memory-stores-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Organizations API from Anthropic — 43 operation(s) for organizations.
   name: Anthropic Organizations API
   phrasing_intents:
@@ -573,8 +583,8 @@ apis:
     question: Why would deleting an external key config be rejected?
   phrasing_ops: 68
   slug: anthropic-organizations-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Tunnels API from Anthropic — 7 operation(s) for tunnels.
   name: Anthropic Tunnels API
   phrasing_intents:
@@ -604,8 +614,9 @@ apis:
     question: What hostname was allocated to one of my tunnels?
   phrasing_ops: 10
   slug: anthropic-tunnels-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The User Profiles API from Anthropic — 2 operation(s) for user profiles.
   name: Anthropic User Profiles API
   phrasing_intents:
@@ -626,8 +637,8 @@ apis:
     question: Which user profiles have I created?
   phrasing_ops: 5
   slug: anthropic-user-profiles-api
-- baseURL: https://api.anthropic.com/v1
-  baseurl_source: declared
+- baseURL: https://api.anthropic.com
+  baseurl_source: contract
   description: The Vaults API from Anthropic — 6 operation(s) for vaults.
   name: Anthropic Vaults API
   phrasing_intents:
@@ -1455,6 +1466,31 @@ common:
   title: ''
   type: SpectralRules
   url: rules/anthropic-spectral-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/anthropic/terms/anthropic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anthropic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anthropic/privacy/anthropic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anthropic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anthropic/compliance/anthropic-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/anthropic-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/anthropic/eligibility/anthropic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anthropic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anthropic/ai-preferences/anthropic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anthropic-ai-preferences.yml
 coverage:
   checked: '2026-10-04'
   detail: Docs at https://docs.anthropic.com/en/api return a JavaScript shell with no OpenAPI JSON
@@ -1872,13 +1908,13 @@ modified: '2026-09-23'
 name: Anthropic
 nav: Providers
 network: true
-overview: 'Anthropic publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Messages API, Models API, Files API, and 26 more. Tagged areas include LLM, Anthropic, Artificial Intelligence, Claude, and Foundation Models.
+overview: 'Anthropic publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Messages API, Models API, Files API, and 26 more. Tagged areas include LLM, Anthropic, Artificial Intelligence, Claude, and Foundation Models.
 
 
   The Anthropic catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Anthropic''s developer surface includes pricing, authentication, changelog, CLI, documentation, developer portal, support, and 139 more developer resources.'
+  Anthropic''s developer surface includes pricing, authentication, changelog, CLI, documentation, developer portal, support, and 144 more developer resources.'
 plans:
 - name: Anthropic Plans Pricing
   plan_count: 15
@@ -1886,7 +1922,7 @@ plans:
 - name: Anthropic Price Estimates
   plan_count: 0
   slug: anthropic-price-estimates
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 6
   name: Anthropic Rate Limits
@@ -1941,28 +1977,51 @@ rules:
   slug: anthropic-spectral-rules
 score:
   band: exemplar
-  composite: 87.5
+  composite: 87.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.32
+      facet: regulatory
+      mean: 17.9
+      score: 40.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 80.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 87.02
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 89.8
+    artifact_dirs: 49
+    catalog_earned: 84.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 25.3
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.0
   facets:
-    access_clarity: 94.7
+    access_clarity: 97.9
     contract_governance: 35.6
-    contract_quality: 70.9
+    contract_quality: 73.2
     developer_ergonomics: 96.4
-    discoverability: 81.3
-    operational_transparency: 97.4
+    discoverability: 73.2
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 89.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 87.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1985,8 +2044,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 40.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

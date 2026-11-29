@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 19.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
-  human_in_the_loop: 3
-  name: Apache Nifi Agentic Access
-  operation_count: 11
+- acting_count: 191
+  human_in_the_loop: 10
+  name: Apache NiFi Agentic Access
+  operation_count: 377
   slug: apache-nifi-agentic-access
-  summary_line: 11 operations · 7 acting · 3 human-in-the-loop
+  summary_line: 377 operations · 191 acting · 10 human-in-the-loop
 api_count: 1
 apis:
 - description: NiFi Registry provides a central location for storage and management of shared NiFi flow resources, enabling versioned flows across NiFi environments. It provides its own REST API for managing buckets
@@ -270,6 +274,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.apache.org/licenses/LICENSE-2.0
+- group: commercial
+  href: https://artifacts.apis.io/apache-nifi/terms/apache-nifi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-nifi-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-nifi/data-license/apache-nifi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-nifi-data-license.yml
 created: '2026-03-16'
 description: Apache NiFi is a dataflow management system designed to automate the flow of data between systems. It provides a web-based user interface for designing, controlling, and monitoring data flows with real-time operational control, data provenance tracking, and support for hundreds of processors. NiFi Version 2 is the current major version with enhanced security and performance.
 features:
@@ -296,7 +310,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Nifi Finops
+  name: Apache NiFi Finops
   primary_unit: request
   service_category: API
   slug: apache-nifi-finops
@@ -324,21 +338,21 @@ modified: '2026-04-19'
 name: Apache NiFi
 nav: Providers
 network: true
-overview: 'Apache NiFi publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Connections API, Controller Services API, and 28 more. Tagged areas include Data Integration, Dataflows, ETL, IoT, and Streaming.
+overview: 'Apache NiFi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Access API, Connections API, Controller Services API, and 28 more. Tagged areas include Data Integration, Dataflows, ETL, IoT, and Streaming.
 
 
   The Apache NiFi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Apache NiFi''s developer surface includes authentication, developer portal, engineering blog, and 22 more developer resources.'
+  Apache NiFi''s developer surface includes authentication, developer portal, engineering blog, and 24 more developer resources.'
 plans:
-- name: Apache Nifi Plans Pricing
+- name: Apache NiFi Plans Pricing
   plan_count: 3
   slug: apache-nifi-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Apache Nifi Rate Limits
+  name: Apache NiFi Rate Limits
   slug: apache-nifi-rate-limits
 rules:
 - authorship: generated
@@ -355,26 +369,48 @@ rules:
   slug: apache-nifi-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 15.1
+      score: 21.6
+      weight: 0.15
+    - against: base
+      contribution: 3.62
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.7
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 48.0
+    contract_quality: 52.2
     developer_ergonomics: 47.6
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 40.5
+  previous_composite: 42.7
   provenance:
     agentic_access: derived
     contracts:
@@ -388,8 +424,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -397,15 +433,15 @@ score:
 screenshot: https://apis.io/screenshots/apache-nifi/apache-nifi-2026-06-20T172124.png
 security:
 - kind: authentication
-  name: Apache Nifi Authentication
+  name: Apache NiFi Authentication
   slug: apache-nifi-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Apache Nifi Domain Security
+  name: Apache NiFi Domain Security
   slug: apache-nifi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Nifi Vulnerability Disclosure
+  name: Apache NiFi Vulnerability Disclosure
   slug: apache-nifi-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-nifi

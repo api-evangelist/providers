@@ -18,27 +18,31 @@ agent_readiness:
     agent_skills: true
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.5
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The one public, unauthenticated operation Gigacatalyst publishes on its own behalf. A coding agent reads the project's API surface, builds a JSON description of it (organization, integrations, tools w
@@ -175,6 +179,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/gigacatalyst-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/gigacatalyst/terms/gigacatalyst-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gigacatalyst-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gigacatalyst/privacy/gigacatalyst-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gigacatalyst-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/gigacatalyst/ai-preferences/gigacatalyst-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gigacatalyst-ai-preferences.yml
 created: '2026-07-17'
 description: Gigacatalyst (Giga Next Inc.) is a Y Combinator-backed enterprise AI platform that embeds an API-connected app builder directly into B2B SaaS products, so that customers, solutions engineers, and customer-success teams can describe a dashboard, report, or workflow in natural language and have it generated against the host product's own APIs, design language, permissions, and roles. Generated apps run inside the customer's environment using the signed-in user's session credentials, with granular write control and a choice of a Managed deployment (routed through the Gigacatalyst proxy for caching, rate limiting, and analytics, with AWS Bedrock zero-retention AI) or a Direct deployment where nothing routes through Gigacatalyst and the customer brings their own AI key. Gigacatalyst is primarily an API consumer rather than an API producer, but it does publish one public, unauthenticated, agent-facing operation - the self-serve registration endpoint documented at v2.gigacatalyst.com/agent.md
   - plus an official npm SDK and CLI, an embeddable React chat component, and an open-source browser extension.
@@ -187,35 +206,46 @@ network: true
 overview: 'Gigacatalyst is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Software-as-a-Service, Sales Enablement, and Solutions Engineering.
 
 
-  Gigacatalyst''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, CLI, authentication, and 21 more developer resources.'
+  Gigacatalyst''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, CLI, authentication, and 24 more developer resources.'
 plans:
 - name: Gigacatalyst Plans Pricing
   plan_count: 0
   slug: gigacatalyst-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Gigacatalyst Rate Limits
   slug: gigacatalyst-rate-limits
 score:
   band: thin
-  composite: 31.9
+  composite: 31.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 29.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.76
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 30.5
+    operational_transparency: 14.3
+  previous_composite: 31.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -226,8 +256,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

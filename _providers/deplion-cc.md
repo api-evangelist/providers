@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Remote streamable-HTTP MCP server (registry name cc.deplion/deplion, v0.5.0) that lets an AI assistant create and publish static websites, configure forms and read leads in a Deplion account. Deplion '
@@ -147,6 +151,31 @@ common:
   title: ''
   type: AcceptableUsePolicy
   url: https://deplion.cc/legal/acceptable-use-policy
+- group: commercial
+  href: https://artifacts.apis.io/deplion-cc/terms/deplion-cc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deplion-cc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deplion-cc/privacy/deplion-cc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deplion-cc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deplion-cc/eligibility/deplion-cc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deplion-cc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deplion-cc/ai-preferences/deplion-cc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deplion-cc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/deplion-cc/data-license/deplion-cc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deplion-cc-data-license.yml
 created: '2026-11-05'
 description: Deplion (deplion.cc, operated by Bytech LLP) is a publishing workspace for AI-built websites. Users connect Deplion to the AI assistant they already use (Claude, ChatGPT, Cursor, Codex, VS Code or any MCP client) over a remote streamable-HTTP MCP server, and the assistant can create projects, write files, open previews, publish releases, roll back versions and manage live sites on a subdomain or a custom domain, with forms, submissions, webhooks and CRM features on paid Start and Pro plans.
 image: https://deplion.cc/apple-touch-icon.png
@@ -162,38 +191,57 @@ network: true
 overview: 'Deplion is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, MCP, Website Publishing, and Web Hosting.
 
 
-  Deplion''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, signup flow, and 16 more developer resources.'
+  Deplion''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, signup flow, and 21 more developer resources.'
 plans:
-- name: Deplion Cc Plans Pricing
+- name: Deplion Plans Pricing
   plan_count: 3
   slug: deplion-cc-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Deplion Cc Rate Limits
+  name: Deplion Rate Limits
   slug: deplion-cc-rate-limits
 scopes:
-- name: Deplion Cc Scopes
+- name: Deplion Scopes
   scope_count: 1
   slug: deplion-cc-scopes
   summary_line: 1 scope
 score:
   band: thin
-  composite: 32.0
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 30.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.43
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 40.5
-    discoverability: 67.9
+    discoverability: 70.0
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.4
   provenance:
     mcp: first-party
   regulatory:
@@ -201,20 +249,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Deplion Cc Authentication
+  name: Deplion Authentication
   slug: deplion-cc-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Deplion Cc Domain Security
+  name: Deplion Domain Security
   slug: deplion-cc-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: deplion-cc

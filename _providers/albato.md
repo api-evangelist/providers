@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -55,31 +59,97 @@ apis:
   baseurl_source: declared
   description: Manage automation workflows
   name: Albato Automations API
+  phrasing_intents:
+  - id: listAutomations
+    intent: List automation workflows
+    question: Which automations are in my account?
+  - id: createAutomation
+    intent: Create an automation workflow
+    question: How do I create a new automation workflow?
+  - id: getAutomation
+    intent: Get an automation workflow
+    question: What steps does a particular automation contain?
+  - id: updateAutomation
+    intent: Update an automation workflow
+    question: How do I change the steps of an existing automation?
+  - id: deleteAutomation
+    intent: Delete an automation workflow
+    question: How do I delete an automation I no longer need?
+  - id: enableAutomation
+    intent: Activate an automation
+    question: How do I start an automation processing triggers?
+  - id: disableAutomation
+    intent: Pause an automation
+    question: How do I pause an automation without deleting it?
+  phrasing_ops: 7
   slug: albato-automations-api
 - baseURL: https://albato.com/api/v1
   baseurl_source: declared
   description: Manage app connectors
   name: Albato Connectors API
+  phrasing_intents:
+  - id: listConnectors
+    intent: List app connectors for embedded use
+    question: Which app connectors can I embed in my product?
+  phrasing_ops: 1
   slug: albato-connectors-api
 - baseURL: https://albato.com/api/v1
   baseurl_source: declared
   description: Monitor automation execution history
   name: Albato Executions API
+  phrasing_intents:
+  - id: listExecutions
+    intent: List an automation's execution history
+    question: What runs of an automation have failed recently?
+  phrasing_ops: 1
   slug: albato-executions-api
 - baseURL: https://albato.com/api/v1
   baseurl_source: declared
   description: Manage embedded teams (customer accounts)
   name: Albato Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List embedded customer teams
+    question: Which embedded teams exist in my embedded iPaaS?
+  - id: createTeam
+    intent: Create an embedded customer team
+    question: How do I create a new customer account for embedded iPaaS?
+  - id: getTeam
+    intent: Get an embedded team
+    question: What are the details of one embedded team?
+  - id: updateTeam
+    intent: Update an embedded team
+    question: Can I rename an existing customer account?
+  - id: deleteTeam
+    intent: Delete an embedded team
+    question: Can I delete a customer account and everything in it?
+  phrasing_ops: 5
   slug: albato-teams-api
 - baseURL: https://albato.com/api/v1
   baseurl_source: declared
   description: Manage automation templates
   name: Albato Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List embedded automation templates
+    question: Which automation templates can embedded users choose from?
+  - id: createTemplate
+    intent: Create an embedded automation template
+    question: How do I make a new automation template available to embedded users?
+  phrasing_ops: 2
   slug: albato-templates-api
 - baseURL: https://albato.com/api/v1
   baseurl_source: declared
   description: Manage team users
   name: Albato Users API
+  phrasing_intents:
+  - id: listTeamUsers
+    intent: List the users on a team
+    question: Who are the members of a particular team?
+  - id: createTeamUser
+    intent: Add a user to a team
+    question: How do I invite a new person to a team?
+  phrasing_ops: 2
   slug: albato-users-api
 artifact_total: 72
 collections:
@@ -265,6 +335,26 @@ common:
   title: ''
   type: LlmsText
   url: https://albato.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/albato/terms/albato-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/albato-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/albato/privacy/albato-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/albato-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/albato/compliance/albato-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/albato-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/albato/data-license/albato-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/albato-data-license.yml
 created: '2025-06-06'
 description: Albato is a no-code automation platform and embedded iPaaS that enables businesses to automate workflows by connecting 1,000+ apps without writing code. Supports multi-step automations with triggers, actions, conditions, and delays. Albato Embedded allows SaaS companies to offer white-label native integrations to their customers.
 examples:
@@ -390,13 +480,13 @@ modified: '2026-05-19'
 name: Albato
 nav: Providers
 network: true
-overview: 'Albato publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Automations API, Connectors API, Executions API, and 3 more. Tagged areas include No-Code Automation, Workflow Automation, Embedded iPaaS, App Integration, and Integration.
+overview: 'Albato publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Automations API, Connectors API, Executions API, and 3 more. Tagged areas include No-Code Automation, Workflow Automation, Embedded iPaaS, App Integration, and Integration.
 
 
   The Albato catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Albato''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, FAQ, and 26 more developer resources.'
+  Albato''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, FAQ, and 30 more developer resources.'
 plans:
 - name: Albato Plans Pricing
   plan_count: 6
@@ -434,10 +524,27 @@ rules:
     warn: 15
   slug: albato-spectral-rules
 score:
-  band: developing
-  composite: 54.1
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 52.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.83
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
@@ -445,13 +552,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 66.1
+    contract_quality: 71.9
     developer_ergonomics: 36.9
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 54.1
+    operational_transparency: 11.9
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -466,9 +573,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

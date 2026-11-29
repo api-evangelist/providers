@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -84,6 +88,26 @@ common:
   title: ''
   type: Blog
   url: https://shotanvil.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/shotanvil-com/terms/shotanvil-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shotanvil-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shotanvil-com/privacy/shotanvil-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shotanvil-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shotanvil-com/eligibility/shotanvil-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shotanvil-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/shotanvil-com/ai-preferences/shotanvil-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/shotanvil-com-ai-preferences.yml
 coverage:
   checked: '2026-10-31'
   detail: Provider's documentation site is a JavaScript-rendered single-page app with no machine-readable OpenAPI spec.
@@ -103,27 +127,44 @@ network: true
 overview: 'shotanvil-com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include API Management, Integration, Enterprise, Security, and Scalability.
 
 
-  shotanvil-com''s developer surface includes getting-started guide, engineering blog, and 8 more developer resources.'
-random_paper: 4
+  shotanvil-com''s developer surface includes getting-started guide, engineering blog, and 12 more developer resources.'
+random_paper: 22
 score:
-  band: minimal
-  composite: 8.5
+  band: emerging
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.03
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 48.2
+    developer_ergonomics: 13.1
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 13.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 13.0
   provenance:
     mcp: unknown
   regulatory:
@@ -131,10 +172,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -142,7 +183,7 @@ score:
 screenshot: https://apis.io/screenshots/shotanvil-com/shotanvil-com-2026-11-03T143142.png
 security:
 - kind: domain-security
-  name: Shotanvil Com Domain Security
+  name: shotanvil-com Domain Security
   slug: shotanvil-com-domain-security
   summary_line: TLSv1.3
 slug: shotanvil-com

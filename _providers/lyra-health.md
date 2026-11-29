@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -118,6 +122,11 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/lyrahealth
+- group: other
+  href: https://artifacts.apis.io/lyra-health/compliance/lyra-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lyra-health-compliance.yml
 created: '2026-05-25'
 description: Lyra Health is a Burlingame, California enterprise mental health benefits company founded in 2015 that provides employer-sponsored behavioral health care to more than 20 million members across a network of 30,000+ providers in over 200 countries and territories. The platform combines preventive self-care resources, coaching, evidence-based therapy, medication management, family and pediatric services, and specialized acute care delivered through a benefits-administration model sold to large employers and health plans rather than directly to consumers. Lyra's product surface includes the Lyra App for members, the Lyra Empower AI-powered care platform launched in 2025, Centers of Excellence for pediatric mental health and neurodiversity, a manager coaching program, and a clinical-grade AI guide. Customers include Salesforce, Lululemon, Morgan Stanley, Genentech, Starbucks, JE Dunn, VCA, and the School District of Philadelphia, and in March 2026 the company became Workday Wellness's
   preferred mental health partner. Lyra acquired pediatric and family mental health provider Bend Health in July 2025. Lyra is led by CEO Jennifer Schulz, with Jenny Gonsalves as Chief Product & Technology Officer, Alethea Varra as Chief Clinical Officer, and co-founder Bob Kocher, MD on the board. The company's revenue model is per-member-per- month employer contracts plus utilization-based clinical billing; Lyra does not publish a public developer portal, OpenAPI specification, SDK, CLI, or self-service API, and its only public GitHub repository is an internal fork of an unrelated infrastructure module. All employer, member, HRIS/eligibility, SSO, and EHR integrations are negotiated and delivered through the Lyra customer success and implementation teams rather than through a self-serve developer surface.
@@ -130,13 +139,24 @@ network: true
 overview: 'Lyra Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Mental Health, Behavioral Health, Employee Benefits, Enterprise Benefits, and Workforce Wellness.
 
 
-  Lyra Health''s developer surface includes engineering blog, GitHub presence, and 17 more developer resources.'
-random_paper: 11
+  Lyra Health''s developer surface includes engineering blog, GitHub presence, and 18 more developer resources.'
+random_paper: 23
 score:
   band: minimal
-  composite: 8.5
+  composite: 9.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.6
+      facet: regulatory
+      mean: 12.1
+      score: 8.1
+      weight: 0.15
+    base: 9.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.04
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 5
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -144,21 +164,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 50.0
-    operational_transparency: 15.8
-  previous_composite: 8.5
+    discoverability: 51.8
+    operational_transparency: 14.3
+  previous_composite: 9.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 8.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

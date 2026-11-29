@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 12
   human_in_the_loop: 0
   name: Tradeverifyd Agentic Access
-  operation_count: 46
+  operation_count: 56
   slug: tradeverifyd-agentic-access
-  summary_line: 46 operations · 10 acting
+  summary_line: 56 operations · 12 acting
 api_count: 2
 apis:
 - baseURL: https://api.tradeverifyd.com
@@ -82,8 +86,8 @@ apis:
   description: 'Manage and retrieve events related to entities. This includes real-time updates on critical incidents like supply chain disruptions, compliance issues, or significant changes affecting entities. Stay '
   name: Tradeverifyd Risk Events API
   slug: tradeverifyd-risk-events-api
-- baseURL: https://api.tradeverifyd.com
-  baseurl_source: declared
+- baseURL: http://127.0.0.1:56177
+  baseurl_source: contract
   description: SCRAPI related http resources
   name: Tradeverifyd SCITT Reference APIs API
   slug: tradeverifyd-scitt-reference-apis-api
@@ -97,8 +101,8 @@ apis:
   description: System operations and monitoring
   name: Tradeverifyd System API
   slug: tradeverifyd-system-api
-- baseURL: https://api.tradeverifyd.com
-  baseurl_source: declared
+- baseURL: http://127.0.0.1:56177
+  baseurl_source: contract
   description: Auxillary resources for securing and analyzing supply chain artifacts
   name: Tradeverifyd Transparency Log API
   slug: tradeverifyd-transparency-log-api
@@ -288,6 +292,31 @@ common:
   title: ''
   type: OpenAPI
   url: openapi/_original/tradeverifyd-transparency-service-openapi.yaml
+- group: commercial
+  href: https://artifacts.apis.io/tradeverifyd/terms/tradeverifyd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tradeverifyd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tradeverifyd/privacy/tradeverifyd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tradeverifyd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tradeverifyd/compliance/tradeverifyd-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tradeverifyd-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/tradeverifyd/ai-preferences/tradeverifyd-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tradeverifyd-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tradeverifyd/data-license/tradeverifyd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tradeverifyd-data-license.yml
 created: '2026-07-17'
 description: Tradeverifyd is a supply chain intelligence platform, formed by the combination of Transmute and mesur.io and backed by Techstars, that screens suppliers against 200+ global data sources, maps multi-tier supplier relationship graphs, monitors global risk events, and issues W3C Verifiable Credentials that can be presented to US Customs (CBP). Its coverage spans UFLPA, EU CSDDD, UK Modern Slavery Act, OFAC, EU/UN sanctions, NDAA, and EUDR. The v1 REST API exposes entity search and resolution, relationship graphs, flags, risk events, reports, shipments, supplier information requests, and verifiable-credential issuance, authenticated with an ocp-apim-subscription-key header.
 image: https://app.tradeverifyd.com/tradeverifyd_logo.svg
@@ -296,14 +325,14 @@ modified: '2026-07-21'
 name: Tradeverifyd
 nav: Providers
 network: true
-overview: 'Tradeverifyd publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Entity API, Flags API, and 10 more. Tagged areas include Supply Chain, Trade Compliance, Risk Management, Verifiable Credentials, and Customs.
+overview: 'Tradeverifyd publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Documents API, Entity API, Flags API, and 10 more. Tagged areas include Supply Chain, Trade Compliance, Risk Management, Verifiable Credentials, and Customs.
 
 
   The Tradeverifyd catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tradeverifyd''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, code examples, authentication, and 22 more developer resources.'
-random_paper: 17
+  Tradeverifyd''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, code examples, authentication, and 27 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 113
@@ -319,9 +348,26 @@ rules:
   slug: tradeverifyd-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 45.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.56
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -329,13 +375,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 55.4
+    contract_quality: 60.3
     developer_ergonomics: 38.7
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 42.0
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,9 +403,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

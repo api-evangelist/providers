@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
-    event_surface_described: true
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL_template: '{PARTNER_BASE_URL}'
@@ -217,12 +221,37 @@ common:
   title: ''
   type: Authentication
   url: authentication/videoverse-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/videoverse/terms/videoverse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/videoverse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/videoverse/privacy/videoverse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/videoverse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/videoverse/eligibility/videoverse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/videoverse-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/videoverse/ai-preferences/videoverse-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/videoverse-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/videoverse/data-license/videoverse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/videoverse-data-license.yml
 created: '2026-09-04'
 description: VideoVerse is an AI video technology company founded in 2016 with offices in the United States, Europe and India, whose flagship SaaS platform Magnifi automatically detects key moments in live and archival footage and turns them into broadcast-ready highlights, vertical cuts, multilingual captions and enriched metadata for sports broadcasters, OTT platforms, leagues, teams, rights holders, news and entertainment. Magnifi publishes a partner REST API covering stream ingestion, clip / highlight / highlight-clip retrieval, match-video export, roster (tournament, team, player) and match-schedule management, entity membership, and HMAC-signed webhook event delivery. The company also ships an Adobe Premiere Pro extension and product lines including Digital Highlight Pro, Logo Detection, Content Moderation Pro, Auto Flip, Web Stories and Reely. VideoVerse was acquired by Minute Media in August 2025.
 finops:
 - has_sources: true
   method: derived
-  name: Videoverse Finops
+  name: VideoVerse Finops
   primary_unit: ''
   service_category: ''
   slug: videoverse-finops
@@ -233,21 +262,21 @@ modified: '2026-09-04'
 name: VideoVerse
 nav: Providers
 network: true
-overview: 'VideoVerse publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catch me up API, Clips API, Content API, and 11 more. Tagged areas include Video, Artificial Intelligence, Sports, Media, and Broadcasting.
+overview: 'VideoVerse publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Catch me up API, Clips API, Content API, and 11 more. Tagged areas include Video, Artificial Intelligence, Sports, Media, and Broadcasting.
 
 
   The VideoVerse catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  VideoVerse''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 16 more developer resources.'
+  VideoVerse''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 21 more developer resources.'
 plans:
-- name: Videoverse Plans Pricing
+- name: VideoVerse Plans Pricing
   plan_count: 0
   slug: videoverse-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Videoverse Rate Limits
+  name: VideoVerse Rate Limits
   slug: videoverse-rate-limits
 rules:
 - authorship: generated
@@ -264,9 +293,26 @@ rules:
   slug: videoverse-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.48
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -274,13 +320,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 62.2
+    contract_quality: 64.0
     developer_ergonomics: 51.8
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 42.8
+    operational_transparency: 11.9
+  previous_composite: 44.5
   provenance:
     conformance: derived
     contracts:
@@ -299,9 +345,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -309,15 +355,15 @@ score:
 screenshot: https://apis.io/screenshots/videoverse/videoverse-2026-10-11T132943.png
 security:
 - kind: authentication
-  name: Videoverse Authentication
+  name: VideoVerse Authentication
   slug: videoverse-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Videoverse Domain Security
+  name: VideoVerse Domain Security
   slug: videoverse-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Videoverse Trust Center
+  name: VideoVerse Trust Center
   slug: videoverse-trust-center
   summary_line: ISO/IEC 27001, ISO/IEC 27701, ISO 9001
 skill_count: 3

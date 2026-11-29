@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 40.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The priced projection of the same trust surface: 77 endpoints under /api/x402/* (29 priced GET reads, 46 priced POST transaction-preparation actions, 2 free) paid per call in USDC on Base mainnet with'
@@ -63,6 +67,7 @@ apis:
   slug: theloopbreaker-com-bonds-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Cross-chain trust sync
   name: Vaultfire Protocol Bridge API
   slug: theloopbreaker-com-bridge-api
@@ -73,11 +78,13 @@ apis:
   slug: theloopbreaker-com-compliance-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Agent directory and search
   name: Vaultfire Protocol Discovery API
   slug: theloopbreaker-com-discovery-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Dispute resolution
   name: Vaultfire Protocol Disputes API
   slug: theloopbreaker-com-disputes-api
@@ -88,21 +95,25 @@ apis:
   slug: theloopbreaker-com-governance-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: VNS naming service
   name: Vaultfire Protocol Identity API
   slug: theloopbreaker-com-identity-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Bond insurance pool
   name: Vaultfire Protocol Insurance API
   slug: theloopbreaker-com-insurance-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Vaultfire Key Protocol — session keys, delegation, wallets
   name: Vaultfire Protocol Keys API
   slug: theloopbreaker-com-keys-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Protocol-wide stats and contracts
   name: Vaultfire Protocol Protocol API
   slug: theloopbreaker-com-protocol-api
@@ -113,11 +124,13 @@ apis:
   slug: theloopbreaker-com-routing-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Health and system status
   name: Vaultfire Protocol System API
   slug: theloopbreaker-com-system-api
 - baseURL: https://theloopbreaker.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Task marketplace with USDC escrow
   name: Vaultfire Protocol Tasks API
   slug: theloopbreaker-com-tasks-api
@@ -296,12 +309,37 @@ common:
   title: ''
   type: DataSubjectRequest
   url: https://theloopbreaker.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/theloopbreaker-com/terms/theloopbreaker-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/theloopbreaker-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/theloopbreaker-com/privacy/theloopbreaker-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/theloopbreaker-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/theloopbreaker-com/eligibility/theloopbreaker-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/theloopbreaker-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/theloopbreaker-com/ai-preferences/theloopbreaker-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/theloopbreaker-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/theloopbreaker-com/data-license/theloopbreaker-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/theloopbreaker-com-data-license.yml
 created: '2026-09-19'
 description: Vaultfire Protocol (theloopbreaker.com) is on-chain trust infrastructure for AI agents — "KYA, Know Your Agent". It runs 134 smart contracts across Base, Avalanche, Arbitrum and Polygon for ERC-8004 agent identity, verifiable reputation (Street Cred), partnership and accountability bonds, a USDC task-escrow marketplace, VNS agent names, key delegation (VKP), ZK trust attestations and a cross-chain trust bridge. Its public Agent Hub API exposes 34 free REST operations (OpenAPI 3.1) that read those contracts and return unsigned transactions for the caller to sign, plus 77 x402-priced endpoints paid per call in USDC, an 18-skill A2A agent card, llms.txt, agents.txt, a published Agent Skill and a stdio MCP server on npm.
 finops:
 - has_sources: true
   method: derived
-  name: Theloopbreaker Com Finops
+  name: Vaultfire Protocol Finops
   primary_unit: api call (usdc on base)
   service_category: ''
   slug: theloopbreaker-com-finops
@@ -316,21 +354,21 @@ modified: '2026-09-19'
 name: Vaultfire Protocol
 nav: Providers
 network: true
-overview: 'Vaultfire Protocol publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Analytics API, Bonds API, and 15 more. Tagged areas include AI Agents, Agent Identity, Trust, Reputation, and Blockchain.
+overview: 'Vaultfire Protocol publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Agent API, Analytics API, Bonds API, and 15 more. Tagged areas include AI Agents, Agent Identity, Trust, Reputation, and Blockchain.
 
 
   The Vaultfire Protocol catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Vaultfire Protocol''s developer surface includes getting-started guide, documentation, support, pricing, authentication, changelog, and 28 more developer resources.'
+  Vaultfire Protocol''s developer surface includes getting-started guide, documentation, support, pricing, authentication, changelog, and 33 more developer resources.'
 plans:
-- name: Theloopbreaker Com Plans Pricing
+- name: Vaultfire Protocol Plans Pricing
   plan_count: 5
   slug: theloopbreaker-com-plans-pricing
-random_paper: 11
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Theloopbreaker Com Rate Limits
+  name: Vaultfire Protocol Rate Limits
   slug: theloopbreaker-com-rate-limits
 rules:
 - authorship: generated
@@ -346,24 +384,41 @@ rules:
     warn: 1
   slug: theloopbreaker-com-rules
 score:
-  band: developing
-  composite: 51.8
+  band: strong
+  composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 19.5
+      score: 31.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.46
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 72.3
     contract_governance: 31.8
-    contract_quality: 53.7
-    developer_ergonomics: 42.9
+    contract_quality: 55.7
+    developer_ergonomics: 59.5
     discoverability: 71.7
-    operational_transparency: 55.3
-  previous_composite: 58.3
+    operational_transparency: 54.8
+  previous_composite: 59.5
   provenance:
     conformance: first-party
     contracts:
@@ -378,25 +433,25 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/theloopbreaker-com/theloopbreaker-com-2026-10-11T130849.png
 security:
 - kind: authentication
-  name: Theloopbreaker Com Authentication
+  name: Vaultfire Protocol Authentication
   slug: theloopbreaker-com-authentication
   summary_line: none/erc-8128-http-signature/x402-payment/wallet-signature · 5 schemes
 - kind: domain-security
-  name: Theloopbreaker Com Domain Security
+  name: Vaultfire Protocol Domain Security
   slug: theloopbreaker-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Theloopbreaker Com Vulnerability Disclosure
+  name: Vaultfire Protocol Vulnerability Disclosure
   slug: theloopbreaker-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

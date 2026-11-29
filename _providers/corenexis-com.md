@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 50.2
-  scored_at: '2026-11-06'
+  score: 44.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://cdn.corenexis.com
@@ -169,6 +173,31 @@ common:
   title: ''
   type: SignUp
   url: https://dash.corenexis.com/auth/login
+- group: commercial
+  href: https://artifacts.apis.io/corenexis-com/terms/corenexis-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/corenexis-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/corenexis-com/privacy/corenexis-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/corenexis-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/corenexis-com/eligibility/corenexis-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/corenexis-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/corenexis-com/ai-preferences/corenexis-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/corenexis-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/corenexis-com/data-license/corenexis-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/corenexis-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -222,15 +251,15 @@ overview: 'corenexis-com is listed with 1 API on the [APIs.io](https://apis.io/)
   The corenexis-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  corenexis-com''s developer surface includes authentication, documentation, engineering blog, signup flow, and 21 more developer resources.'
+  corenexis-com''s developer surface includes authentication, documentation, engineering blog, signup flow, and 26 more developer resources.'
 plans:
-- name: Corenexis Com Plans Pricing
+- name: corenexis-com Plans Pricing
   plan_count: 5
   slug: corenexis-com-plans-pricing
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 4
-  name: Corenexis Com Rate Limits
+  name: corenexis-com Rate Limits
   slug: corenexis-com-rate-limits
 rules:
 - authorship: generated
@@ -246,35 +275,46 @@ rules:
     warn: 1
   slug: corenexis-com-rules
 scopes:
-- name: Corenexis Com Scopes
+- name: corenexis-com Scopes
   scope_count: 0
   slug: corenexis-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    base: 43.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.73
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 26.2
-    developer_ergonomics: 29.0
+    contract_quality: 28.9
+    developer_ergonomics: 39.8
     discoverability: 68.3
-    operational_transparency: 39.5
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.5
+  previous_composite: 46.7
   provenance:
     conformance: derived
     contracts:
@@ -289,21 +329,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/corenexis-com/corenexis-com-2026-11-03T125325.png
 security:
 - kind: authentication
-  name: Corenexis Com Authentication
+  name: corenexis-com Authentication
   slug: corenexis-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Corenexis Com Domain Security
+  name: corenexis-com Domain Security
   slug: corenexis-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Payment gateway API for accepting credit card and eCheck.Net payments, storing customer payment profiles (CIM), recurring billing (ARB), hosted/tokenized card capture (Accept.js / Accept Hosted), tran
@@ -60,6 +64,11 @@ apis:
   baseurl_source: declared
   description: Charge, authorize, capture, void and refund transactions.
   name: Authorize.net Transactions API
+  phrasing_intents:
+  - id: submitRequest
+    intent: Send an API request to Authorize.Net
+    question: How do I send an API request to Authorize.Net?
+  phrasing_ops: 1
   slug: authorizenet-transactions-api
 artifact_total: 10
 asyncapis:
@@ -67,6 +76,11 @@ asyncapis:
   name: Authorizenet Webhooks
   slug: authorizenet-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/authorizenet/capabilities/authorizenet-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/authorizenet-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/authorizenet/security/authorizenet-domain-security.yml
   title: ''
@@ -188,6 +202,21 @@ common:
   title: ''
   type: Idempotency
   url: conventions/authorizenet-conventions.yml
+- group: commercial
+  href: https://artifacts.apis.io/authorizenet/terms/authorizenet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/authorizenet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/authorizenet/eligibility/authorizenet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/authorizenet-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/authorizenet/data-license/authorizenet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/authorizenet-data-license.yml
 created: '2026-07-17'
 description: Authorize.net is a payment gateway operated by Visa (Visa Acceptance Solutions) that lets merchants and platforms accept credit card and eCheck.Net payments online, in person, and through mobile apps. Its developer platform exposes a transaction API (the XML/JSON gateway at /xml/v1 and a REST surface at /rest/v1) for one-time and recurring payments, the Customer Information Manager (CIM) for stored payment profiles, Accept.js and Accept Hosted for tokenized/hosted card capture, Automated Recurring Billing (ARB), transaction reporting, fraud detection (Advanced Fraud Detection Suite), and webhooks for asynchronous event notifications. Official server SDKs ship for PHP, .NET, Java, Python, Node.js, and Ruby, plus Accept mobile SDKs for iOS and Android. Authentication uses merchant API Login ID + Transaction Key, with OAuth 2.0 available for partner/Accept integrations. Added to the API Evangelist network from an Insight Partners portfolio lead and enriched from Authorize.net's
   public developer surface.
@@ -197,14 +226,14 @@ modified: '2026-07-18'
 name: Authorize.net
 nav: Providers
 network: true
-overview: 'Authorize.net publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Transactions API, and 5 more. Tagged areas include Company, Payments, Payment Gateway, Credit Cards, and E-Commerce.
+overview: 'Authorize.net publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Transactions API, and 5 more. Tagged areas include Company, Payments, Payment Gateway, Credit Cards, and E-Commerce.
 
 
   The Authorize.net catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Authorize.net''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, pricing, sandbox, and 20 more developer resources.'
-random_paper: 18
+  Authorize.net''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, pricing, sandbox, and 24 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -220,9 +249,26 @@ rules:
   slug: authorizenet-rules
 score:
   band: thin
-  composite: 36.4
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 19.5
+      score: 24.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.53
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -235,8 +281,8 @@ score:
     contract_quality: 8.1
     developer_ergonomics: 61.9
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 36.4
+    operational_transparency: 26.2
+  previous_composite: 35.5
   provenance:
     conformance: derived
     contracts:
@@ -250,9 +296,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -260,11 +306,11 @@ score:
 screenshot: https://apis.io/screenshots/authorizenet/authorizenet-2026-07-25T201810.png
 security:
 - kind: authentication
-  name: Authorizenet Authentication
+  name: Authorize.net Authentication
   slug: authorizenet-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Authorizenet Domain Security
+  name: Authorize.net Domain Security
   slug: authorizenet-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: authorizenet

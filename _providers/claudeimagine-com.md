@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Claude Imagine API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
@@ -133,6 +137,26 @@ common:
   title: ''
   type: Website
   url: https://claudeimagine.com/
+- group: commercial
+  href: https://artifacts.apis.io/claudeimagine-com/terms/claudeimagine-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/claudeimagine-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/claudeimagine-com/privacy/claudeimagine-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/claudeimagine-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/claudeimagine-com/eligibility/claudeimagine-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/claudeimagine-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/claudeimagine-com/data-license/claudeimagine-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/claudeimagine-com-data-license.yml
 coverage:
   checked: '2026-11-04'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts were found despite probing documented API hosts.
@@ -158,18 +182,18 @@ modified: '2026-11-03'
 name: Claude Imagine
 nav: Providers
 network: true
-overview: 'Claude Imagine is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AI Image Generation, Video Generation, and Credit-Pricing.
+overview: 'Claude Imagine is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AI Image Generation, Video Generation, and Credit Pricing.
 
 
   The Claude Imagine catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Claude Imagine''s developer surface includes authentication, pricing, documentation, getting-started guide, and 14 more developer resources.'
+  Claude Imagine''s developer surface includes authentication, pricing, documentation, getting-started guide, and 18 more developer resources.'
 plans:
-- name: Claudeimagine Com Plans Pricing
+- name: Claude Imagine Plans Pricing
   plan_count: 3
   slug: claudeimagine-com-plans-pricing
-random_paper: 12
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -185,21 +209,34 @@ rules:
   slug: claudeimagine-com-rules
 score:
   band: thin
-  composite: 26.3
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    base: 32.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.63
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 55.2
     catalog_earned_first_party: 12.0
     catalog_gap: 59.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 17.6
-    developer_ergonomics: 22.6
-    discoverability: 48.2
+    contract_quality: 19.7
+    developer_ergonomics: 33.3
+    discoverability: 55.4
     operational_transparency: 0.0
+  previous_composite: 32.6
   provenance:
     conformance: derived
     contracts:
@@ -213,26 +250,27 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Claudeimagine Com Authentication
+  name: Claude Imagine Authentication
   slug: claudeimagine-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Claudeimagine Com Domain Security
+  name: Claude Imagine Domain Security
   slug: claudeimagine-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: claudeimagine-com
 tags:
 - AI Image Generation
 - Video Generation
-- Credit-Pricing
+- Credit Pricing
 website: https://claudeimagine.com/
 ---

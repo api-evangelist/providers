@@ -1,18 +1,13 @@
 ---
 access_model:
   confidence: high
-  gated: none
-  gated_source:
-  - onboarding
-  label: Paid · Open access
-  onboarding: open
-  pricing: paid
-  public: true
+  label: Commercial agreement · Accreditation required
+  onboarding: approval
+  pricing: unknown
+  public: false
   source:
-  - plans
-  - authentication
-  - rate-limits
-  - security
+  - https://agencyconnect.qantas.com/en-au/ndc/what-is-ndc
+  - https://agencyconnect.qantas.com/en-au/ndc/distribution-platform-portal/register
   trial: false
   try_now: false
 agent_readiness:
@@ -25,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Qantas Distribution Platform (QDP) is Qantas' NDC XML API for airline retailing — shopping, offer and order creation, ticketing, ancillaries and post-booking servicing of Qantas (QF) content for t
@@ -199,6 +198,11 @@ common:
   title: ''
   type: Partners
   url: https://agencyconnect.qantas.com/en-au/ndc/approved-technology-partners
+- group: other
+  href: https://artifacts.apis.io/qantas/privacy/qantas-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qantas-privacy-policy.yml
 created: '2026-07-28'
 description: Qantas Airways Limited is Australia's flag carrier and, with its low-cost subsidiary Jetstar, one half of a domestic duopoly alongside Virgin Australia. In the distribution chain Qantas is the supplier of its own inventory — it sits upstream of the GDSs (Amadeus, Sabre, Travelport), the aggregators (Duffel, Travelfusion, Mystifly, Verteil, AirGateway, TPConnects, TravelSky) and the large Australian agency groups (Flight Centre, Corporate Travel Management, Webjet). Its API posture is distribution-only and fully gated. Qantas publishes no developer portal, no OpenAPI or Swagger definition, and no public consumer API; developer., developers., docs. and api.qantas.com.au do not resolve, and api.qantas.com returns 404 on every path probed. The one real API is the Qantas Distribution Platform (QDP) NDC XML API, built with Farelogix (now Accelya) and certified by IATA to NDC@Scale. It is documented in prose on Qantas Agency Connect but no endpoint, schema or specification is published;
   a technology partner must sign a Qantas Distribution Platform Access Agreement, subject to Qantas technical and commercial approval, before it is granted test-environment access, and an agency must hold IATA, ARC, TIDS or VTC accreditation. Public docs on how to get in, no public contract and no exit path.
@@ -211,21 +215,32 @@ network: true
 overview: 'Qantas is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, Australia, Aviation, Airlines, and Distribution.
 
 
-  Qantas'' developer surface includes sandbox, developer portal, documentation, changelog, support, engineering blog, pricing, and 26 more developer resources.'
+  Qantas'' developer surface includes sandbox, developer portal, documentation, changelog, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
 - name: Qantas Plans
   plan_count: 4
   slug: qantas-plans
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Qantas Rate Limits
   slug: qantas-rate-limits
 score:
   band: thin
-  composite: 34.0
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 32.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.45
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 52.0
     catalog_earned_first_party: 20.0
     catalog_gap: 63.0
@@ -233,12 +248,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 47.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 57.1
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -246,7 +261,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 34.0
+  previous_composite: 32.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -256,8 +271,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

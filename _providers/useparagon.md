@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Useparagon Agentic Access
+  name: Paragon Agentic Access
   operation_count: 13
   slug: useparagon-agentic-access
   summary_line: 13 operations · 6 acting
@@ -176,7 +180,7 @@ description: Paragon is an embedded integration platform (embedded iPaaS) that l
 finops:
 - has_sources: true
   method: generated
-  name: Useparagon Finops
+  name: Paragon Finops
   primary_unit: ''
   service_category: Integration Platform
   slug: useparagon-finops
@@ -187,7 +191,7 @@ modified: '2026-07-01'
 name: Paragon
 nav: Providers
 network: true
-overview: 'Paragon publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including ActionKit API, Connect API, Integrations API, and 5 more. Tagged areas include Integration, iPaaS, Embedded Integrations, Workflows, and ActionKit.
+overview: 'Paragon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including ActionKit API, Connect API, Integrations API, and 5 more. Tagged areas include Integration, iPaaS, Embedded Integrations, Workflows, and Action Kit.
 
 
   The Paragon catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -195,13 +199,13 @@ overview: 'Paragon publishes 8 API contracts indexed on the [APIs.io](https://ap
 
   Paragon''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Useparagon Plans Pricing
+- name: Paragon Plans Pricing
   plan_count: 4
   slug: useparagon-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 4
-  name: Useparagon Rate Limits
+  name: Paragon Rate Limits
   slug: useparagon-rate-limits
 rules:
 - authorship: generated
@@ -218,7 +222,24 @@ rules:
   slug: useparagon-rules
 score:
   band: thin
-  composite: 29.0
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.89
   coverage:
     artifact_dirs: 15
     catalog_earned: 47.5
@@ -228,13 +249,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 50.4
+    contract_quality: 55.1
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 29.0
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 29.9
   provenance:
     agentic_access: derived
     contracts:
@@ -247,9 +268,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -257,11 +278,11 @@ score:
 screenshot: https://apis.io/screenshots/useparagon/useparagon-2026-09-02T165235.png
 security:
 - kind: authentication
-  name: Useparagon Authentication
+  name: Paragon Authentication
   slug: useparagon-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Useparagon Domain Security
+  name: Paragon Domain Security
   slug: useparagon-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: useparagon
@@ -270,7 +291,7 @@ tags:
 - iPaaS
 - Embedded Integrations
 - Workflows
-- ActionKit
+- Action Kit
 - Managed Sync
 - AI Agents
 website: https://www.useparagon.com/

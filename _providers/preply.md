@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -140,6 +144,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/preply-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/preply/privacy/preply-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/preply-privacy-policy.yml
 created: '2026-07-17'
 description: Preply is a global online language-learning marketplace that connects learners with private tutors across dozens of languages, offering one-on-one video lessons, flexible scheduling and a satisfaction-backed tutor-replacement guarantee. Alongside its consumer marketplace, Preply runs Preply Business, an enterprise language-training offering with SSO, automated user provisioning and LMS integrations. Preply exposes a small public, unauthenticated tutor-search API (originally published as an OpenAI/ChatGPT plugin) that lets applications and agents search tutors by subject, price, availability and language and fetch individual tutor profiles. This profile was enriched by the API Evangelist pipeline from Preply's public surface.
 image: https://static.preply.com/ds/icons/favicon-ua.ico
@@ -154,8 +163,8 @@ overview: 'Preply publishes 1 API contract indexed on the [APIs.io](https://apis
   The Preply catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Preply''s developer surface includes engineering blog, support, and 16 more developer resources.'
-random_paper: 20
+  Preply''s developer surface includes engineering blog, support, and 17 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -171,23 +180,34 @@ rules:
   slug: preply-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 34.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.22
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 57.1
+    access_clarity: 43.5
     contract_governance: 18.2
-    contract_quality: 43.5
+    contract_quality: 47.4
     developer_ergonomics: 8.9
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 36.2
+    operational_transparency: 19.0
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -204,8 +224,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

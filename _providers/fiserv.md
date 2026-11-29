@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 24.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -58,131 +62,309 @@ apis:
   baseurl_source: spec
   description: Create, retrieve, update, and manage deposit and loan accounts.
   name: Fiserv Accounts API
+  phrasing_intents:
+  - id: addAccount
+    intent: Open a new deposit or loan account
+    question: How do I open a checking or savings account for an existing customer?
+  - id: getAccount
+    intent: Get a deposit or loan account's details
+    question: What is the current balance and status of a customer's account?
+  - id: updateAccount
+    intent: Update an existing account
+    question: How do I close or reactivate an existing account?
+  - id: postV2AccountsAccount
+    intent: Open a new card account
+    question: How do I create a new credit card account with a credit limit?
+  - id: getV2AccountsByAccountNumber
+    intent: Get a card account's details
+    question: What is the current balance and credit limit on a card account?
+  phrasing_ops: 5
   slug: fiserv-accounts-api
 - baseURL_template: https://{site}-uat.cardconnect.com/cardconnect/rest
   baseurl_source: spec_template
   description: Authorize payment transactions against a cardholder account.
   name: Fiserv Authorization API
+  phrasing_intents:
+  - id: authorizeTransaction
+    intent: Authorize a card payment
+    question: How do I place a hold on a cardholder's funds before capturing?
+  phrasing_ops: 1
   slug: fiserv-authorization-api
 - baseURL: https://cert.api.fiservapps.com
   baseurl_source: spec
   description: Create and manage transaction authorizations.
   name: Fiserv Authorizations API
+  phrasing_intents:
+  - id: createAuthorization
+    intent: Authorize a card transaction
+    question: How do I put a hold on a cardholder's account for a specific amount?
+  - id: cancelAuthorization
+    intent: Cancel a card authorization
+    question: How do I release the hold on funds from a card authorization?
+  phrasing_ops: 2
   slug: fiserv-authorizations-api
 - baseURL_template: https://{site}-uat.cardconnect.com/cardconnect/rest
   baseurl_source: spec_template
   description: Look up Bank Identification Number (BIN) data for cards.
   name: Fiserv BIN API
+  phrasing_intents:
+  - id: lookupBIN
+    intent: Look up BIN data for a card
+    question: What card brand and issuing country does a BIN number belong to?
+  phrasing_ops: 1
   slug: fiserv-bin-api
 - baseURL: https://connect-cert.fiservapis.com/ch
   baseurl_source: spec
   description: Cancel or void previously authorized transactions.
   name: Fiserv Cancels API
+  phrasing_intents:
+  - id: cancelCharge
+    intent: Cancel or void an authorized transaction
+    question: How do I void a card authorization that hasn't been captured yet?
+  phrasing_ops: 1
   slug: fiserv-cancels-api
 - baseURL_template: https://{site}-uat.cardconnect.com/cardconnect/rest
   baseurl_source: spec_template
   description: Capture previously authorized transactions for settlement.
   name: Fiserv Capture API
+  phrasing_intents:
+  - id: captureTransaction
+    intent: Capture an authorized card transaction
+    question: How do I settle a card authorization so the funds move?
+  phrasing_ops: 1
   slug: fiserv-capture-api
 - baseURL: https://connect-cert.fiservapis.com/ch
   baseurl_source: spec
   description: Capture previously authorized transactions for settlement.
   name: Fiserv Captures API
+  phrasing_intents:
+  - id: captureCharge
+    intent: Capture an authorized payment
+    question: How do I settle a payment that was previously authorized?
+  phrasing_ops: 1
   slug: fiserv-captures-api
 - baseURL: https://cert.api.fiservapps.com
   baseurl_source: spec
   description: Issue, activate, manage, and retrieve card details.
   name: Fiserv Cards API
+  phrasing_intents:
+  - id: issueCard
+    intent: Issue a new card
+    question: How do I issue a new card for an existing account?
+  - id: getCard
+    intent: Get a card's details
+    question: What is the status and expiration of a card?
+  - id: updateCard
+    intent: Activate, deactivate or block a card
+    question: How do I activate a card?
+  phrasing_ops: 3
   slug: fiserv-cards-api
 - baseURL: https://connect-cert.fiservapis.com/ch
   baseurl_source: spec
   description: Process payment charges including authorizations, sales, and pre-authorizations.
   name: Fiserv Charges API
+  phrasing_intents:
+  - id: createCharge
+    intent: Charge a customer's card
+    question: How do I charge a customer's card through CommerceHub?
+  phrasing_ops: 1
   slug: fiserv-charges-api
 - baseURL_template: https://{site}-uat.cardconnect.com/cardconnect/rest
   baseurl_source: spec_template
   description: Retrieve funding information for settled transactions.
   name: Fiserv Funding API
+  phrasing_intents:
+  - id: getFundingInfo
+    intent: Get funding information for a date
+    question: How much money was deposited for my CardPointe merchant on a given day?
+  phrasing_ops: 1
   slug: fiserv-funding-api
 - baseURL_template: https://{site}-uat.cardconnect.com/cardconnect/rest
   baseurl_source: spec_template
   description: Inquire about the status of transactions and merchant information.
   name: Fiserv Inquire API
+  phrasing_intents:
+  - id: inquireTransaction
+    intent: Check a transaction's status by retrieval reference
+    question: Has the transaction with retrieval reference 123456 been settled?
+  - id: inquireTransactionByOrderId
+    intent: Check a transaction's status by order ID
+    question: Can I find a transaction's status using my own order ID?
+  phrasing_ops: 2
   slug: fiserv-inquire-api
 - baseURL: https://cert.api.fiservapps.com
   baseurl_source: spec
   description: Manage credit, temporary credit, and cash limits.
   name: Fiserv Limits API
+  phrasing_intents:
+  - id: getLimits
+    intent: Get an account's credit and cash limits
+    question: What is the credit limit on a card account?
+  - id: updateLimits
+    intent: Update an account's credit or cash limits
+    question: How do I raise the credit limit on an account?
+  phrasing_ops: 2
   slug: fiserv-limits-api
 - baseURL: https://cert.api.fiservapps.com
   baseurl_source: spec
   description: Manage customer and party information including personal details and contact information.
   name: Fiserv Parties API
+  phrasing_intents:
+  - id: addParty
+    intent: Create a customer party
+    question: How do I add a new customer to the party database?
+  - id: getParty
+    intent: Get a customer party's details
+    question: What personal and contact details are stored for a customer party?
+  - id: updateParty
+    intent: Update a customer party's details
+    question: How do I change a customer's phone number or address?
+  phrasing_ops: 3
   slug: fiserv-parties-api
 - baseURL: https://cert.api.fiservapps.com
   baseurl_source: spec
   description: Process payment transactions including credits, debits, and bill payments.
   name: Fiserv Payments API
+  phrasing_intents:
+  - id: createPayment
+    intent: Process a payment through the payments hub
+    question: How do I pay a vendor from my business account through the payments hub?
+  - id: reversePayment
+    intent: Reverse a payment
+    question: How do I reverse a payment I processed by mistake?
+  phrasing_ops: 2
   slug: fiserv-payments-api
 - baseURL_template: https://{site}-uat.cardconnect.com/cardconnect/rest
   baseurl_source: spec_template
   description: Manage stored customer payment profiles for recurring or future transactions.
   name: Fiserv Profile API
+  phrasing_intents:
+  - id: createOrUpdateProfile
+    intent: Create or update a stored customer profile
+    question: How do I store a cardholder's card details for recurring payments?
+  - id: getProfile
+    intent: Retrieve a stored customer profile
+    question: How do I look up a stored customer profile by its ID?
+  - id: deleteProfile
+    intent: Delete a stored customer profile
+    question: How do I remove a customer's stored card details?
+  phrasing_ops: 3
   slug: fiserv-profile-api
 - baseURL_template: https://{site}-uat.cardconnect.com/cardconnect/rest
   baseurl_source: spec_template
   description: Refund previously captured and settled transactions.
   name: Fiserv Refund API
+  phrasing_intents:
+  - id: refundTransaction
+    intent: Refund a settled transaction
+    question: How do I refund a settled CardPointe transaction?
+  phrasing_ops: 1
   slug: fiserv-refund-api
 - baseURL: https://connect-cert.fiservapis.com/ch
   baseurl_source: spec
   description: Process refunds against previously captured transactions.
   name: Fiserv Refunds API
+  phrasing_intents:
+  - id: refundCharge
+    intent: Refund a captured transaction
+    question: How do I refund a settled card transaction?
+  phrasing_ops: 1
   slug: fiserv-refunds-api
 - baseURL_template: https://{site}-uat.cardconnect.com/cardconnect/rest
   baseurl_source: spec_template
   description: Retrieve settlement status for processed transactions.
   name: Fiserv Settlement API
+  phrasing_intents:
+  - id: getSettlementStatus
+    intent: Get the settlement status for a date
+    question: Has my settlement for a given day gone through?
+  phrasing_ops: 1
   slug: fiserv-settlement-api
 - baseURL_template: https://{site}-uat.cardconnect.com/cardconnect/rest
   baseurl_source: spec_template
   description: Submit signature capture data for completed transactions.
   name: Fiserv Signature Capture API
+  phrasing_intents:
+  - id: submitSignatureCapture
+    intent: Submit a signature capture for a transaction
+    question: How do I attach a signed receipt image to a completed transaction?
+  phrasing_ops: 1
   slug: fiserv-signature-capture-api
 - baseURL: https://cert.api.fiservapps.com
   baseurl_source: spec
   description: Retrieve account statements and statement transactions.
   name: Fiserv Statements API
+  phrasing_intents:
+  - id: listStatements
+    intent: List a card account's statements
+    question: What statements exist for a card account?
+  phrasing_ops: 1
   slug: fiserv-statements-api
 - baseURL: https://connect-cert.fiservapis.com/ch
   baseurl_source: spec
   description: Create, manage, and use payment tokens for secure storage of payment credentials.
   name: Fiserv Tokens API
+  phrasing_intents:
+  - id: createToken
+    intent: Tokenize a card number
+    question: How do I turn a card number into a token so I don't store it?
+  phrasing_ops: 1
   slug: fiserv-tokens-api
 - baseURL: https://cert.api.fiservapps.com
   baseurl_source: spec
   description: Retrieve and manage account transaction history and details.
   name: Fiserv Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List transactions on a bank account
+    question: What transactions have been posted to a checking account?
+  - id: getV1AccountsByAccountNumberTransactions
+    intent: List card account transactions
+    question: What transactions has a card account posted?
+  phrasing_ops: 2
   slug: fiserv-transactions-api
 - baseURL: https://cert.api.fiservapps.com
   baseurl_source: spec
   description: Initiate and manage fund transfers between accounts.
   name: Fiserv Transfers API
+  phrasing_intents:
+  - id: createTransfer
+    intent: Transfer funds between accounts
+    question: How do I move money from one of my accounts to another?
+  - id: getTransfer
+    intent: Check a fund transfer's status
+    question: Has my transfer gone through yet?
+  phrasing_ops: 2
   slug: fiserv-transfers-api
 - baseURL: https://connect-cert.fiservapis.com/ch
   baseurl_source: spec
   description: Verify payment cards or tokens before processing a transaction.
   name: Fiserv Verifications API
+  phrasing_intents:
+  - id: verifyAccount
+    intent: Verify a card or token before a transaction
+    question: How do I confirm a card number and CVV are valid before charging?
+  phrasing_ops: 1
   slug: fiserv-verifications-api
 - baseURL_template: https://{site}-uat.cardconnect.com/cardconnect/rest
   baseurl_source: spec_template
   description: Void previously authorized transactions before settlement.
   name: Fiserv Void API
+  phrasing_intents:
+  - id: voidTransaction
+    intent: Void an authorized but unsettled transaction
+    question: How do I cancel a card transaction that hasn't settled yet?
+  phrasing_ops: 1
   slug: fiserv-void-api
 - baseURL: https://connect-cert.fiservapis.com/ch
   baseurl_source: spec
   description: Manage 3-D Secure authentication flows for cardholder verification.
   name: Fiserv 3D Secure API
+  phrasing_intents:
+  - id: authenticate3DS
+    intent: Start 3-D Secure cardholder authentication
+    question: How do I verify a cardholder's identity before charging their card?
+  phrasing_ops: 1
   slug: fiserv-3d-secure-api
 artifact_total: 72
 asyncapis:
@@ -367,6 +549,31 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.fiserv.dev/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/fiserv/terms/fiserv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fiserv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fiserv/privacy/fiserv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fiserv-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fiserv/eligibility/fiserv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fiserv-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fiserv/ai-preferences/fiserv-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fiserv-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fiserv/data-license/fiserv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fiserv-data-license.yml
 created: '2025-02-17'
 description: Fiserv is a global provider of financial services technology solutions, offering a wide range of products and services to help clients in the banking, payments, and wealth management industries.
 features:
@@ -399,13 +606,13 @@ modified: '2026-05-19'
 name: Fiserv
 nav: Providers
 network: true
-overview: 'Fiserv publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Payment Events, Accounts API, Authorization API, and 24 more. Tagged areas include Banking, Finance, Payments, Wealth Management, and Fortune 500.
+overview: 'Fiserv publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Payment Events, Accounts API, Authorization API, and 24 more. Tagged areas include Banking, Finance, Payments, Wealth Management, and Fortune 500.
 
 
   The Fiserv catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Fiserv''s developer surface includes authentication, documentation, signup flow, and 16 more developer resources.'
+  Fiserv''s developer surface includes authentication, documentation, signup flow, and 21 more developer resources.'
 plans:
 - name: Fiserv Plans Pricing
   plan_count: 1
@@ -426,7 +633,7 @@ press:
 - date: ''
   title: Fiserv
   url: https://en.wikipedia.org/wiki/Fiserv
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Fiserv Rate Limits
@@ -457,9 +664,26 @@ rules:
   slug: fiserv-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.6
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 20.4
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 37.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.44
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 43.5
     catalog_earned_first_party: 0.0
     catalog_gap: 71.5
@@ -467,13 +691,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 46.8
     contract_governance: 13.6
-    contract_quality: 62.8
-    developer_ergonomics: 14.3
+    contract_quality: 64.4
+    developer_ergonomics: 16.7
     discoverability: 60.7
-    operational_transparency: 7.9
-  previous_composite: 36.6
+    operational_transparency: 9.5
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
     contracts:
@@ -486,9 +710,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

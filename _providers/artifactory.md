@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 1
-  name: Artifactory Agentic Access
+  name: JFrog Artifactory Agentic Access
   operation_count: 69
   slug: artifactory-agentic-access
   summary_line: 69 operations · 35 acting · 1 human-in-the-loop
@@ -53,86 +57,300 @@ apis:
   baseurl_source: declared
   description: Execute AQL queries to search for artifacts, builds, and entries
   name: JFrog Artifactory AQL Search API
+  phrasing_intents:
+  - id: executeAqlQuery
+    intent: Run an AQL query over artifacts and builds
+    question: How do I find all artifacts matching a file name pattern across repos?
+  phrasing_ops: 1
   slug: artifactory-aql-search-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: Artifactory-specific Docker API extensions
   name: JFrog Artifactory Extensions API
+  phrasing_intents:
+  - id: promoteDockerImage
+    intent: Promote a Docker image between repos
+    question: How do I promote a Docker image from staging to production?
+  phrasing_ops: 1
   slug: artifactory-artifactory-extensions-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: Deploy, retrieve, copy, move, and delete artifacts
   name: JFrog Artifactory Artifacts & Storage API
+  phrasing_intents:
+  - id: getStorageInfo
+    intent: Get storage info for a file or folder
+    question: What size and checksum does a file in my repository have?
+  - id: retrieveArtifact
+    intent: Download an artifact from a repository
+    question: How do I download a binary artifact from a repository?
+  - id: deployArtifact
+    intent: Deploy an artifact to a repository
+    question: How do I upload a new binary to a repository?
+  - id: deleteArtifact
+    intent: Delete an artifact or folder
+    question: How do I remove a file from a repository?
+  - id: copyArtifact
+    intent: Copy an artifact or folder
+    question: How do I copy a file from one repo to another?
+  - id: moveArtifact
+    intent: Move an artifact or folder
+    question: How do I move a file from one repository to another?
+  - id: getItemProperties
+    intent: Get properties on a file or folder
+    question: What properties are set on a file in my repository?
+  - id: setItemProperties
+    intent: Set properties on a file or folder
+    question: How do I tag a file with properties like build number?
+  phrasing_ops: 9
   slug: artifactory-artifacts-storage-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: API version check and health
   name: JFrog Artifactory Base API
+  phrasing_intents:
+  - id: checkApiVersion
+    intent: Check the Docker registry API version
+    question: Does this registry support the Docker Registry HTTP API V2?
+  phrasing_ops: 1
   slug: artifactory-base-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: Push and pull image layers (blobs)
   name: JFrog Artifactory Blobs API
+  phrasing_intents:
+  - id: getBlob
+    intent: Download a Docker layer by digest
+    question: How do I download a Docker layer from Artifactory by its digest?
+  - id: checkBlobExists
+    intent: Check whether a Docker layer exists
+    question: Does a particular Docker layer digest already exist in the registry?
+  - id: deleteBlob
+    intent: Delete a Docker layer by digest
+    question: How do I remove a Docker layer from the registry by its digest?
+  - id: initiateUpload
+    intent: Start a Docker layer upload session
+    question: How do I start uploading a Docker layer to Artifactory?
+  - id: uploadBlobChunk
+    intent: Upload a chunk of a Docker layer
+    question: How do I upload a chunk of a Docker layer during an upload session?
+  - id: completeUpload
+    intent: Finish a Docker layer upload session
+    question: How do I finalize an in-progress Docker layer upload?
+  - id: cancelUpload
+    intent: Cancel an in-progress Docker layer upload
+    question: How do I cancel a Docker layer upload that is still in progress?
+  phrasing_ops: 7
   slug: artifactory-blobs-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: Compare build versions
   name: JFrog Artifactory Build Diff API
+  phrasing_intents:
+  - id: getBuildDiff
+    intent: Compare two versions of a build
+    question: What changed between two versions of a build?
+  phrasing_ops: 1
   slug: artifactory-build-diff-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: Publish and retrieve build information
   name: JFrog Artifactory Build Info API
+  phrasing_intents:
+  - id: publishBuildInfo
+    intent: Publish a build's info to Artifactory
+    question: How does a CI/CD tool record the artifacts and dependencies a build produced?
+  - id: getBuildRuns
+    intent: List all runs of a build
+    question: Which build runs exist for a given build name?
+  - id: getBuildInfo
+    intent: Get a build's modules, artifacts and dependencies
+    question: What modules and artifacts did a specific build produce?
+  phrasing_ops: 3
   slug: artifactory-build-info-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: List, delete, and manage builds
   name: JFrog Artifactory Build Management API
+  phrasing_intents:
+  - id: deleteBuild
+    intent: Delete a build and its runs
+    question: How do I delete a build and all its runs?
+  - id: renameBuild
+    intent: Rename a build
+    question: How do I rename an existing build to a new name?
+  - id: setBuildRetention
+    intent: Set retention for a build
+    question: How do I keep only the most recent builds of a given name?
+  - id: getBuildRetention
+    intent: Get a build's retention configuration
+    question: What retention policy is set for a particular build?
+  phrasing_ops: 4
   slug: artifactory-build-management-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: Promote builds between repositories
   name: JFrog Artifactory Build Promotion API
+  phrasing_intents:
+  - id: promoteBuild
+    intent: Promote a build to production
+    question: How do I promote a staging build to production?
+  phrasing_ops: 1
   slug: artifactory-build-promotion-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: List available repositories
   name: JFrog Artifactory Catalog API
+  phrasing_intents:
+  - id: listRepositories
+    intent: List repositories in the Docker registry
+    question: Which repositories exist in my Docker registry?
+  phrasing_ops: 1
   slug: artifactory-catalog-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: Push and pull image manifests
   name: JFrog Artifactory Manifests API
+  phrasing_intents:
+  - id: getManifest
+    intent: Get a Docker image manifest
+    question: How do I fetch the manifest of a Docker image by tag?
+  - id: putManifest
+    intent: Push a Docker image manifest
+    question: How do I push a manifest for a Docker image I already uploaded layers for?
+  - id: deleteManifest
+    intent: Delete a Docker image manifest by digest
+    question: Can I delete an image manifest using its digest?
+  phrasing_ops: 3
   slug: artifactory-manifests-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: Repository replication configuration and management
   name: JFrog Artifactory Replication API
+  phrasing_intents:
+  - id: getReplicationConfig
+    intent: Get a repository's replication config
+    question: What replication settings are configured for a repository?
+  - id: createOrReplaceReplication
+    intent: Create or replace a repository's replication
+    question: How do I replicate a local repository to a remote URL?
+  - id: deleteReplication
+    intent: Delete a repository's replication config
+    question: How do I stop replicating a repository?
+  phrasing_ops: 3
   slug: artifactory-replication-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: Create, read, update, and delete repositories
   name: JFrog Artifactory Repositories API
+  phrasing_intents:
+  - id: listRepositories
+    intent: List all repositories
+    question: Which repositories are configured in my Artifactory instance?
+  - id: getRepository
+    intent: Get a repository's configuration
+    question: What type and layout does a particular repository have?
+  - id: createOrReplaceRepository
+    intent: Create or replace a repository
+    question: How do I create a new repository or overwrite an existing one?
+  - id: updateRepository
+    intent: Update an existing repository
+    question: How do I change the settings of a repository I already have?
+  - id: deleteRepository
+    intent: Delete a repository
+    question: How do I remove a repository I no longer use?
+  phrasing_ops: 5
   slug: artifactory-repositories-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: Search for artifacts using various criteria
   name: JFrog Artifactory Search API
+  phrasing_intents:
+  - id: searchArtifactByName
+    intent: Search artifacts by name
+    question: How do I find a Maven artifact by its name?
+  - id: searchByGAVC
+    intent: Search Maven artifacts by coordinates
+    question: How do I find a Maven artifact using groupId, artifactId and version?
+  - id: searchByChecksum
+    intent: Search artifacts by checksum
+    question: How do I find an artifact from its SHA-256 checksum?
+  - id: searchByProperty
+    intent: Search artifacts by property
+    question: How do I find artifacts tagged with a specific property?
+  - id: searchByDate
+    intent: Search artifacts by creation or modification date
+    question: How do I find artifacts modified between two dates?
+  - id: searchByCreationDate
+    intent: Search artifacts by creation date
+    question: How do I find artifacts created in a specific date range?
+  phrasing_ops: 6
   slug: artifactory-search-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: Users, groups, permissions, and tokens
   name: JFrog Artifactory Security API
+  phrasing_intents:
+  - id: listUsers
+    intent: List all users in Artifactory
+    question: Which users exist in my Artifactory instance?
+  - id: getUser
+    intent: Get a user's details
+    question: What are the details of a specific user account?
+  - id: createOrReplaceUser
+    intent: Create or replace a user
+    question: How do I add a new user to Artifactory?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I remove a user account?
+  - id: listGroups
+    intent: List all groups
+    question: What groups are defined in Artifactory?
+  - id: getGroup
+    intent: Get a security group's details
+    question: What members and permissions does a particular user group have?
+  - id: createOrReplaceGroup
+    intent: Create or replace a group
+    question: How do I add a new group?
+  - id: deleteGroup
+    intent: Delete a group
+    question: How do I remove a group?
+  phrasing_ops: 16
   slug: artifactory-security-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: System health, version, and configuration management
   name: JFrog Artifactory System & Configuration API
+  phrasing_intents:
+  - id: systemPing
+    intent: Check Artifactory system health
+    question: Is Artifactory up and responding right now?
+  - id: getSystemVersion
+    intent: Get Artifactory version and addons
+    question: Which version of Artifactory am I running?
+  - id: getSystemConfiguration
+    intent: Get the global system configuration
+    question: Where can I see the full artifactory.config.xml?
+  - id: updateSystemConfiguration
+    intent: Patch the system configuration
+    question: How do I change a global setting without replacing the whole config?
+  - id: getLicenseInfo
+    intent: Get the Artifactory license
+    question: When does my Artifactory license expire?
+  - id: getStorageSummary
+    intent: Summarize storage usage across repos
+    question: How much storage is Artifactory using across all repositories?
+  phrasing_ops: 6
   slug: artifactory-system-configuration-api
 - baseURL: https://artifactory.example.com/artifactory/api
   baseurl_source: declared
   description: The Tags API from JFrog Artifactory — 1 operation(s) for tags.
   name: JFrog Artifactory Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List tags for a Docker image
+    question: What tags exist for my Docker image?
+  phrasing_ops: 1
   slug: artifactory-tags-api
 arazzos:
 - description: Run an AQL query to find an artifact, then delete the first match if any.
@@ -552,6 +770,16 @@ common:
   title: Release Notes
   type: ChangeLog
   url: https://jfrog.com/help/r/jfrog-release-information/jfrog-release-notes
+- group: other
+  href: https://artifacts.apis.io/artifactory/privacy/artifactory-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/artifactory-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/artifactory/compliance/artifactory-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/artifactory-compliance.yml
 created: '2024-01-15'
 description: JFrog Artifactory is a universal artifact repository manager supporting all major package formats and build tools including Maven, Gradle, npm, NuGet, PyPI, Docker, Helm, RubyGems, CocoaPods, and more. As the central hub of the JFrog Platform, Artifactory stores, manages, and distributes binary artifacts across the entire software development lifecycle. It integrates with CI/CD pipelines through native plugins for Jenkins, GitHub Actions, CircleCI, and other tools. Artifactory provides comprehensive REST APIs for managing repositories, artifacts, builds, security, and system configuration programmatically.
 features:
@@ -570,7 +798,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Artifactory Finops
+  name: JFrog Artifactory Finops
   primary_unit: subscription
   service_category: ''
   slug: artifactory-finops
@@ -598,24 +826,24 @@ modified: '2026-09-16'
 name: JFrog Artifactory
 nav: Providers
 network: true
-overview: 'JFrog Artifactory publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including AQL Search API, Extensions API, Artifacts & Storage API, and 14 more. Tagged areas include Artifacts, DevOps, CI/CD, docker-registry, and Maven.
+overview: 'JFrog Artifactory publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including AQL Search API, Extensions API, Artifacts & Storage API, and 14 more. Tagged areas include Artifacts, DevOps, CI/CD, Docker Registry, and Maven.
 
 
   The JFrog Artifactory catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  JFrog Artifactory''s developer surface includes authentication, changelog, CLI, pricing, engineering blog, support, developer portal, and 55 more developer resources.'
+  JFrog Artifactory''s developer surface includes authentication, changelog, CLI, pricing, engineering blog, support, developer portal, and 57 more developer resources.'
 plans:
-- name: Artifactory Plans Pricing
+- name: JFrog Artifactory Plans Pricing
   plan_count: 3
   slug: artifactory-plans-pricing
-- name: Artifactory Price Estimates
+- name: JFrog Artifactory Price Estimates
   plan_count: 0
   slug: artifactory-price-estimates
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 4
-  name: Artifactory Rate Limits
+  name: JFrog Artifactory Rate Limits
   slug: artifactory-rate-limits
 rules:
 - authorship: generated
@@ -631,9 +859,26 @@ rules:
   slug: artifactory-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 59.3
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 57.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.04
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 79.3
     catalog_earned_first_party: 24.0
     catalog_gap: 35.8
@@ -641,18 +886,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 74.5
     contract_governance: 14.4
-    contract_quality: 58.1
+    contract_quality: 66.7
     developer_ergonomics: 46.4
     discoverability: 80.0
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.3
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -672,8 +917,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -681,19 +926,19 @@ score:
 screenshot: https://apis.io/screenshots/artifactory/artifactory-2026-06-20T172451.png
 security:
 - kind: authentication
-  name: Artifactory Authentication
+  name: JFrog Artifactory Authentication
   slug: artifactory-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Artifactory Domain Security
+  name: JFrog Artifactory Domain Security
   slug: artifactory-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Artifactory Vulnerability Disclosure
+  name: JFrog Artifactory Vulnerability Disclosure
   slug: artifactory-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Artifactory Trust Center
+  name: JFrog Artifactory Trust Center
   slug: artifactory-trust-center
   summary_line: SOC 2 Type II, ISO/IEC 27001:2013, ISO/IEC 27017:2014, ISO/IEC 27701:2019, FedRAMP, CSA STAR
 slug: artifactory
@@ -701,7 +946,7 @@ tags:
 - Artifacts
 - DevOps
 - CI/CD
-- docker-registry
+- Docker Registry
 - Maven
 - Package Management
 - Repository

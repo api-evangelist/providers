@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -102,6 +106,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/truecoach-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/truecoach/terms/truecoach-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/truecoach-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/truecoach/eligibility/truecoach-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/truecoach-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/truecoach/ai-preferences/truecoach-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/truecoach-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/truecoach/data-license/truecoach-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/truecoach-data-license.yml
 created: '2026-07-17'
 description: TrueCoach is a personal-training and remote-coaching platform for strength coaches, personal trainers, and physical therapists to deliver workouts online and train clients remotely. Started as Fitbot out of Techstars Boulder and now an Xplor Technologies brand, it offers a web app plus iOS and Android client apps with program and workout builders, a video exercise library, nutrition tracking, wearables data, Stripe-powered payments, a MyFitnessPal integration, and a Zapier connector — but publishes no public developer API.
 image: https://avatars.githubusercontent.com/u/20093918?v=4
@@ -113,13 +137,24 @@ network: true
 overview: 'TrueCoach is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fitness, Personal Training, Coaching, and Workouts.
 
 
-  TrueCoach''s developer surface includes support, engineering blog, pricing, signup flow, authentication, and 9 more developer resources.'
+  TrueCoach''s developer surface includes support, engineering blog, pricing, signup flow, authentication, and 13 more developer resources.'
 random_paper: 22
 score:
   band: emerging
-  composite: 18.4
+  composite: 17.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 17.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.61
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -127,13 +162,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 18.4
+    operational_transparency: 4.8
+  previous_composite: 17.6
   provenance:
     conformance: first-party
   regulatory:
@@ -141,9 +176,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -152,11 +187,11 @@ score:
 screenshot: https://apis.io/screenshots/truecoach/truecoach-2026-09-02T164342.png
 security:
 - kind: authentication
-  name: Truecoach Authentication
+  name: TrueCoach Authentication
   slug: truecoach-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Truecoach Domain Security
+  name: TrueCoach Domain Security
   slug: truecoach-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: truecoach

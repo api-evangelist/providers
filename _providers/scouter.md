@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/scouter-llms.txt
+- group: other
+  href: https://artifacts.apis.io/scouter/privacy/scouter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scouter-privacy-policy.yml
 created: '2026-07-17'
 description: Scouter is a Mexican online marketplace, founded in 2021 in Guadalajara, for discovering and booking unique locations — houses, mansions, studios, terraces, haciendas, rooftops and more — for audiovisual productions, events, photo shoots and workshops across Mexico. It connects brands, agencies and production companies with the owners of over 1,500 spaces, handling quotes and reservations directly via WhatsApp (no public list prices, 8-hour minimum booking). Clients have included Netflix, HBO, Puma, Nike and Grupo Modelo. Backed by 500 Global (500 LatAm "Somos Lucha" Batch 16). The public product is a consumer/host web app at wearescouter.com; it exposes no public developer API. Added to the API Evangelist network as a portfolio lead and enriched.
 image: https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e68c34d3-f0f6-4771-a0ab-24b1f3744ef1/id-preview-ecc13c05--cf961fa6-6101-46c6-9a0b-622b064e7ca8.lovable.app-1771288857979.png
@@ -89,13 +98,24 @@ network: true
 overview: 'Scouter is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketplace, Media Production, Location Rental, and Event.
 
 
-  Scouter''s developer surface includes engineering blog, support, signup flow, and 6 more developer resources.'
-random_paper: 5
+  Scouter''s developer surface includes engineering blog, support, signup flow, and 7 more developer resources.'
+random_paper: 19
 score:
   band: minimal
-  composite: 6.0
+  composite: 4.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 6.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.62
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,7 +123,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -116,15 +136,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 6.0
+  previous_composite: 4.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -145,5 +166,9 @@ tags:
 - Event
 - Real Estate
 - Mexico
+- Field Service Management
+- IoT
+- Asset Tracking
+- Predictive Maintenance
 website: https://wearescouter.com
 ---

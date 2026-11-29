@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Low-latency, near-time market data query API delivered as a streaming WebSockets service so clients can process arbitrarily-sized result sets frame-by-frame without pagination. Publicly documented onl
@@ -109,10 +113,21 @@ overview: 'MayStreet is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
 
   MayStreet''s developer surface includes authentication, sandbox, and 8 more developer resources.'
-random_paper: 6
+random_paper: 2
 score:
   band: minimal
-  composite: 10.3
+  composite: 9.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.25
+      facet: regulatory
+      mean: 20.6
+      score: 5.6
+      weight: 0.15
+    base: 12.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.8
   coverage:
     artifact_dirs: 11
     catalog_earned: 32.0
@@ -127,16 +142,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 10.3
+    operational_transparency: 4.8
+  previous_composite: 9.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 11.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -145,11 +161,11 @@ score:
 screenshot: https://apis.io/screenshots/maystreet/maystreet-2026-07-22T202504.png
 security:
 - kind: authentication
-  name: Maystreet Authentication
+  name: MayStreet Authentication
   slug: maystreet-authentication
   summary_line: http-bearer/custom-header · 2 schemes
 - kind: domain-security
-  name: Maystreet Domain Security
+  name: MayStreet Domain Security
   slug: maystreet-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: maystreet

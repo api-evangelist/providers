@@ -17,7 +17,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
-  name: Simpletexting Agentic Access
+  name: SimpleTexting Agentic Access
   operation_count: 38
   slug: simpletexting-agentic-access
   summary_line: 38 operations · 22 acting
@@ -57,61 +60,199 @@ apis:
   baseurl_source: declared
   description: Create and retrieve bulk campaigns to lists and segments.
   name: SimpleTexting Campaigns API
+  phrasing_intents:
+  - id: getCampaigns
+    intent: List my text campaigns
+    question: Which text campaigns have I sent or scheduled?
+  - id: createCampaign
+    intent: Send a text campaign to a list
+    question: How do I text a promotion to everyone on a customer list?
+  - id: getCampaign
+    intent: Look up one campaign
+    question: How did a specific campaign go?
+  phrasing_ops: 3
   slug: simpletexting-campaigns-api
 - baseURL: https://api-app2.simpletexting.com/v2
   baseurl_source: declared
   description: Manage contact lists and list membership.
   name: SimpleTexting Contact Lists API
+  phrasing_intents:
+  - id: updateList
+    intent: Rename a contact list
+    question: How do I rename one of my customer lists?
+  - id: getLists
+    intent: List my contact lists
+    question: What customer lists do I have?
+  - id: createList
+    intent: Create a contact list
+    question: How do I start a new list of customers?
+  - id: addContactToList
+    intent: Add a contact to a list
+    question: How do I put a customer on one of my lists?
+  - id: getList
+    intent: Look up one contact list
+    question: What's in a specific list?
+  - id: deleteList
+    intent: Delete a contact list
+    question: How do I delete a list I don't need?
+  - id: removeContactFromGroup
+    intent: Remove a contact from a list
+    question: How do I take one customer off a list?
+  phrasing_ops: 7
   slug: simpletexting-contact-lists-api
 - baseURL: https://api-app2.simpletexting.com/v2
   baseurl_source: declared
   description: Read dynamic contact segments.
   name: SimpleTexting Contact Segments API
+  phrasing_intents:
+  - id: getSegments
+    intent: List my contact segments
+    question: What customer segments do I have set up?
+  phrasing_ops: 1
   slug: simpletexting-contact-segments-api
 - baseURL: https://api-app2.simpletexting.com/v2
   baseurl_source: declared
   description: Create, read, update, and delete individual contacts.
   name: SimpleTexting Contacts API
+  phrasing_intents:
+  - id: getContact
+    intent: Look up one contact
+    question: What do I have saved about a specific customer?
+  - id: updateContact
+    intent: Update an existing contact
+    question: How do I change a customer's name or birthday on their existing contact?
+  - id: deleteContact
+    intent: Delete a contact
+    question: How do I remove a customer from my contacts?
+  - id: getContacts
+    intent: List my contacts
+    question: Where can I see all my contacts?
+  - id: createContact
+    intent: Add a new contact
+    question: How do I add a new customer with their phone and birthday?
+  phrasing_ops: 5
   slug: simpletexting-contacts-api
 - baseURL: https://api-app2.simpletexting.com/v2
   baseurl_source: declared
   description: Batch update and delete groups of contacts.
   name: SimpleTexting Contacts - Batch Operations API
+  phrasing_intents:
+  - id: processBatchUpdate
+    intent: Update many contacts at once
+    question: How do I update a whole group of contacts in one go?
+  - id: processBatchDelete
+    intent: Delete many contacts at once
+    question: Can I delete a bunch of contacts by phone number at once?
+  - id: getBatchUpdateResults
+    intent: Check results of a bulk contact update
+    question: Did my bulk contact update finish successfully?
+  phrasing_ops: 3
   slug: simpletexting-contacts-batch-operations-api
 - baseURL: https://api-app2.simpletexting.com/v2
   baseurl_source: declared
   description: Read account custom fields / merge tags.
   name: SimpleTexting Custom Fields API
+  phrasing_intents:
+  - id: getCustomFields
+    intent: List my custom contact fields
+    question: What custom fields do I store on contacts?
+  phrasing_ops: 1
   slug: simpletexting-custom-fields-api
 - baseURL: https://api-app2.simpletexting.com/v2
   baseurl_source: declared
   description: Upload and manage MMS media items.
   name: SimpleTexting Media Items API
+  phrasing_intents:
+  - id: upload
+    intent: Upload an image file for texts
+    question: How do I upload a picture from my computer to send in a text?
+  - id: uploadByLink
+    intent: Add media from a web link
+    question: Can I add an image to my media library from a URL?
+  - id: getMediaItems
+    intent: List my uploaded media
+    question: What images have I uploaded?
+  - id: getMediaItem
+    intent: Look up one media file
+    question: What are the details of a specific uploaded image?
+  - id: delete
+    intent: Delete a media file
+    question: How do I remove an image I uploaded?
+  phrasing_ops: 5
   slug: simpletexting-media-items-api
 - baseURL: https://api-app2.simpletexting.com/v2
   baseurl_source: declared
   description: Send and retrieve one-to-one SMS / MMS messages.
   name: SimpleTexting Messages API
+  phrasing_intents:
+  - id: getMessages
+    intent: List my text messages
+    question: Where can I see texts exchanged with a particular customer?
+  - id: createMessage
+    intent: Send a text to one customer
+    question: How do I text a customer a reminder about their appointment?
+  - id: evaluateMessage
+    intent: Preview a message before sending
+    question: Will my text be too long or cost extra credits before I send it?
+  - id: getMessage
+    intent: Look up one text message
+    question: What's the status of a specific text?
+  phrasing_ops: 4
   slug: simpletexting-messages-api
 - baseURL: https://api-app2.simpletexting.com/v2
   baseurl_source: declared
   description: Account information and sending phone numbers.
   name: SimpleTexting Tenant API
+  phrasing_intents:
+  - id: getTenantInfo
+    intent: View my account information
+    question: What account information does SimpleTexting have for me?
+  phrasing_ops: 1
   slug: simpletexting-tenant-api
 - baseURL: https://api-app2.simpletexting.com/v2
   baseurl_source: declared
   description: Subscribe to platform events via HTTP callbacks.
   name: SimpleTexting Webhooks API
+  phrasing_intents:
+  - id: updateWebhook
+    intent: Change an existing webhook
+    question: How do I point an existing webhook to a new URL?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop sending events to a webhook?
+  - id: getWebhooks
+    intent: List my webhooks
+    question: Which webhooks have I set up?
+  - id: createWebhook
+    intent: Set up a new webhook
+    question: How do I get my other software notified when a customer texts back?
+  phrasing_ops: 4
   slug: simpletexting-webhooks-api
 - baseURL: https://api-app2.simpletexting.com/v2
   baseurl_source: declared
   description: The Tenant phones API from SimpleTexting — 1 operation(s) for tenant phones.
   name: SimpleTexting Tenant phones API
+  phrasing_intents:
+  - id: getTenantPhones
+    intent: List my business phone numbers
+    question: Which phone numbers does my account send from?
+  phrasing_ops: 1
   slug: simpletexting-tenant-phones-api
 - baseURL: https://api-app2.simpletexting.com/v2
   baseurl_source: declared
   description: 'Use webhooks to communicate between the SimpleTexting platform and your server. Webhooks can be used to forward messages as well as provide info about unsubscribes and message delivery. SimpleTexting '
   name: SimpleTexting Webhook Reports API
+  phrasing_intents:
+  - id: unsubscribeMessageReport
+    intent: Receive unsubscribe notifications
+    question: What does the notification look like when a customer opts out?
+  - id: incomingMessageReport
+    intent: Receive incoming or outgoing message notifications
+    question: What data comes in when a customer texts me back?
+  - id: deliveryMessageReport
+    intent: Receive delivery status notifications
+    question: How will I find out if a text failed to deliver?
+  phrasing_ops: 3
   slug: simpletexting-webhook-reports-api
 artifact_total: 39
 asyncapis:
@@ -305,12 +446,37 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://simpletexting.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/simpletexting/terms/simpletexting-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simpletexting-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simpletexting/privacy/simpletexting-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simpletexting-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/simpletexting/eligibility/simpletexting-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/simpletexting-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/simpletexting/ai-preferences/simpletexting-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/simpletexting-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/simpletexting/data-license/simpletexting-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/simpletexting-data-license.yml
 created: '2026-06-20'
 description: SimpleTexting is a business SMS and MMS marketing platform. Its v2 REST API lets developers send single text messages, run bulk campaigns to lists and segments, manage contacts and contact lists, upload MMS media, provision sending numbers, and subscribe to delivery and incoming-message webhooks, all authenticated with a bearer token.
 finops:
 - has_sources: true
   method: derived
-  name: Simpletexting Finops
+  name: SimpleTexting Finops
   primary_unit: number
   service_category: ''
   slug: simpletexting-finops
@@ -321,24 +487,24 @@ modified: '2026-08-13'
 name: SimpleTexting
 nav: Providers
 network: true
-overview: 'SimpleTexting publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Contact Lists API, Contact Segments API, and 9 more. Tagged areas include SMS, MMS, Messaging, Marketing, and Text Messaging.
+overview: 'SimpleTexting publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Campaigns API, Contact Lists API, Contact Segments API, and 9 more. Tagged areas include SMS, MMS, Messaging, Marketing, and Text Messaging.
 
 
   The SimpleTexting catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SimpleTexting''s developer surface includes authentication, engineering blog, documentation, API reference, support, pricing, signup flow, and 25 more developer resources.'
+  SimpleTexting''s developer surface includes authentication, engineering blog, documentation, API reference, support, pricing, signup flow, and 30 more developer resources.'
 plans:
-- name: Simpletexting Plans Pricing
+- name: SimpleTexting Plans Pricing
   plan_count: 8
   slug: simpletexting-plans-pricing
-- name: Simpletexting Price Estimates
+- name: SimpleTexting Price Estimates
   plan_count: 0
   slug: simpletexting-price-estimates
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 4
-  name: Simpletexting Rate Limits
+  name: SimpleTexting Rate Limits
   slug: simpletexting-rate-limits
 rules:
 - authorship: generated
@@ -355,9 +521,26 @@ rules:
   slug: simpletexting-rules
 score:
   band: strong
-  composite: 57.7
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 20.4
+      score: 25.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 53.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.12
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -365,13 +548,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 57.7
+    contract_quality: 58.6
     developer_ergonomics: 41.1
     discoverability: 66.1
-    operational_transparency: 55.3
-  previous_composite: 57.7
+    operational_transparency: 50.0
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -387,9 +570,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -397,11 +580,11 @@ score:
 screenshot: https://apis.io/screenshots/simpletexting/simpletexting-2026-06-20T193933.png
 security:
 - kind: authentication
-  name: Simpletexting Authentication
+  name: SimpleTexting Authentication
   slug: simpletexting-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Simpletexting Domain Security
+  name: SimpleTexting Domain Security
   slug: simpletexting-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

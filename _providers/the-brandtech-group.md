@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -135,6 +139,31 @@ common:
   title: ''
   type: Packages
   url: packages/the-brandtech-group-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-brandtech-group/terms/the-brandtech-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-brandtech-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/the-brandtech-group/privacy/the-brandtech-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/the-brandtech-group-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/the-brandtech-group/eligibility/the-brandtech-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-brandtech-group-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/the-brandtech-group/ai-preferences/the-brandtech-group-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/the-brandtech-group-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-brandtech-group/data-license/the-brandtech-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/the-brandtech-group-data-license.yml
 coverage:
   checked: '2026-08-30'
   detail: The Brandtech Group sells agency services and one end-user SaaS product (Pencil) and runs no developer program at all — trypencil.com/openapi.json 404s, app.trypencil.com, pro.trypencil.com and cn.trypencil.com answer every spec, GraphQL and /.well-known path with the same 3,480-byte React shell, and the one production API host in the group, api.acorn-i.com, is an AWS API Gateway that returns "Missing Authentication Token" on its root with no documentation, sign-up or key issuance published anywhere.
@@ -163,34 +192,45 @@ network: true
 overview: 'The Brandtech Group is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, Advertising, Generative AI, and Creative.
 
 
-  The Brandtech Group''s developer surface includes pricing, signup flow, support, engineering blog, changelog, and 16 more developer resources.'
+  The Brandtech Group''s developer surface includes pricing, signup flow, support, engineering blog, changelog, and 21 more developer resources.'
 plans:
 - name: The Brandtech Group Plans Pricing
   plan_count: 3
   slug: the-brandtech-group-plans-pricing
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: The Brandtech Group Rate Limits
   slug: the-brandtech-group-rate-limits
 score:
   band: thin
-  composite: 31.3
+  composite: 29.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 17.9
+      score: 16.4
+      weight: 0.15
+    base: 29.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.99
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   previous_composite: 29.0
   provenance:
     conformance: first-party
@@ -200,9 +240,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

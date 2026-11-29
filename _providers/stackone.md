@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-06'
+  score: 48.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
-  name: Stackone Agentic Access
+  name: StackOne Agentic Access
   operation_count: 78
   slug: stackone-agentic-access
   summary_line: 78 operations · 23 acting
@@ -514,7 +518,7 @@ created: '2025-06-05'
 description: 'StackOne is a Tool Gateway that connects AI agents to business applications, exposed through an MCP gateway, A2A agents and a Platform API, with agent authentication, tool discovery, tool policies, prompt-injection defense (StackOne Defender), an agent execution engine, observability and an AI integration builder. Its earlier Unified APIs (HRIS, ATS, CRM, LMS, IAM, Documents, Marketing, Ticketing, Messaging, Screening) are legacy: no longer in active development, with existing functionality still supported.'
 examples:
 - key_count: 4
-  name: Stackone List Employees Example
+  name: StackOne List Employees Example
   slug: stackone-list-employees-example
 features:
 - name: Unified APIs
@@ -524,7 +528,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Stackone Finops
+  name: StackOne Finops
   primary_unit: seat
   service_category: ''
   slug: stackone-finops
@@ -949,10 +953,10 @@ json_schemas:
   property_count: 3
   slug: stackone-userspaginated
 json_structures:
-- name: Stackone Employee Structure
+- name: StackOne Employee Structure
   property_count: 0
   slug: stackone-employee-structure
-- name: Stackone Structure
+- name: StackOne Structure
   property_count: 0
   slug: stackone-structure
 jsonld:
@@ -972,7 +976,7 @@ modified: '2026-10-14'
 name: StackOne
 nav: Providers
 network: true
-overview: 'StackOne publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Applications API, Campaigns API, and 30 more. Tagged areas include AI Agents, MCP, and AI Agent Infrastructure.
+overview: 'StackOne publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Accounts API, Applications API, Campaigns API, and 30 more. Tagged areas include AI Agents, MCP, and AI Agent Infrastructure.
 
 
   The StackOne catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -980,16 +984,16 @@ overview: 'StackOne publishes 33 API contracts indexed on the [APIs.io](https://
 
   StackOne''s developer surface includes authentication, engineering blog, changelog, documentation, getting-started guide, pricing, and 37 more developer resources.'
 plans:
-- name: Stackone Plans Pricing
+- name: StackOne Plans Pricing
   plan_count: 5
   slug: stackone-plans-pricing
-- name: Stackone Price Estimates
+- name: StackOne Price Estimates
   plan_count: 0
   slug: stackone-price-estimates
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 3
-  name: Stackone Rate Limits
+  name: StackOne Rate Limits
   slug: stackone-rate-limits
 rules:
 - authorship: generated
@@ -1016,9 +1020,26 @@ rules:
   slug: stackone-rules
 score:
   band: developing
-  composite: 51.4
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.08
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 56.3
     catalog_earned_first_party: 12.0
     catalog_gap: 58.8
@@ -1026,13 +1047,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 57.4
     contract_governance: 9.8
-    contract_quality: 52.4
+    contract_quality: 57.5
     developer_ergonomics: 54.8
     discoverability: 58.3
-    operational_transparency: 44.7
-  previous_composite: 51.4
+    operational_transparency: 45.2
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     contracts:
@@ -1046,9 +1067,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1056,15 +1077,15 @@ score:
 screenshot: https://apis.io/screenshots/stackone/stackone-2026-06-20T194449.png
 security:
 - kind: authentication
-  name: Stackone Authentication
+  name: StackOne Authentication
   slug: stackone-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Stackone Domain Security
+  name: StackOne Domain Security
   slug: stackone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Stackone Trust Center
+  name: StackOne Trust Center
   slug: stackone-trust-center
   summary_line: SOC 2, ISO 27001
 slug: stackone

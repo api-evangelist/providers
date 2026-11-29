@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Federal Mediation And Conciliation Service Agentic Access
+  name: Federal Mediation and Conciliation Service Agentic Access
   operation_count: 31
   slug: federal-mediation-and-conciliation-service-agentic-access
   summary_line: 31 operations
@@ -160,6 +164,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.fmcs.gov/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/federal-mediation-and-conciliation-service/terms/federal-mediation-and-conciliation-service-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/federal-mediation-and-conciliation-service-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/federal-mediation-and-conciliation-service/privacy/federal-mediation-and-conciliation-service-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/federal-mediation-and-conciliation-service-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/federal-mediation-and-conciliation-service/eligibility/federal-mediation-and-conciliation-service-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/federal-mediation-and-conciliation-service-eligibility.yml
 created: '2024-12-03'
 description: The Federal Mediation and Conciliation Service (FMCS) is an independent United States federal agency created by the Taft-Hartley Act of 1947 to prevent, minimize and resolve work stoppages and labor disputes. It provides collective bargaining mediation, grievance and workplace mediation, arbitrator panel referral, facilitation, dispute-resolution systems design, regulatory negotiations and labor- management partnership services across seventeen published service lines. FMCS also administers the statutory F-7 notice under 29 U.S.C. 158(d) and publishes those notices monthly as Excel workbooks. FMCS publishes no developer programme and no specification of its own; its public website runs on WordPress and serves an anonymous, read-only REST API at https://www.fmcs.gov/wp-json over the agency's pages, document library, neutrals directory, training events and service taxonomy, which is catalogued here.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/federal-mediation-and-conciliation-service.png
@@ -174,15 +193,15 @@ overview: 'Federal Mediation and Conciliation Service publishes 1 API contract i
   The Federal Mediation and Conciliation Service catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Federal Mediation and Conciliation Service''s developer surface includes authentication, engineering blog, support, and 20 more developer resources.'
+  Federal Mediation and Conciliation Service''s developer surface includes authentication, engineering blog, support, and 23 more developer resources.'
 plans:
-- name: Federal Mediation And Conciliation Service Plans Pricing
+- name: Federal Mediation and Conciliation Service Plans Pricing
   plan_count: 0
   slug: federal-mediation-and-conciliation-service-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Federal Mediation And Conciliation Service Rate Limits
+  name: Federal Mediation and Conciliation Service Rate Limits
   slug: federal-mediation-and-conciliation-service-rate-limits
 rules:
 - authorship: generated
@@ -199,28 +218,39 @@ rules:
   slug: federal-mediation-and-conciliation-service-rules
 score:
   band: thin
-  composite: 28.8
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    base: 29.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.1
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 24.0
-    developer_ergonomics: 25.6
+    contract_quality: 28.6
+    developer_ergonomics: 30.4
     discoverability: 57.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.8
+  previous_composite: 32.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -232,8 +262,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -242,15 +272,15 @@ score:
 screenshot: https://apis.io/screenshots/federal-mediation-and-conciliation-service/federal-mediation-and-conciliation-service-2026-06-20T181124.png
 security:
 - kind: authentication
-  name: Federal Mediation And Conciliation Service Authentication
+  name: Federal Mediation and Conciliation Service Authentication
   slug: federal-mediation-and-conciliation-service-authentication
   summary_line: none · 0 schemes
 - kind: domain-security
-  name: Federal Mediation And Conciliation Service Domain Security
+  name: Federal Mediation and Conciliation Service Domain Security
   slug: federal-mediation-and-conciliation-service-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Federal Mediation And Conciliation Service Vulnerability Disclosure
+  name: Federal Mediation and Conciliation Service Vulnerability Disclosure
   slug: federal-mediation-and-conciliation-service-vulnerability-disclosure
   summary_line: contact published
 skill_count: 2

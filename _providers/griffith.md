@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: Griffith's SAML 2.0 Shibboleth Identity Provider, entityID https://idp1.griffith.edu.au/idp/shibboleth, registered in the Australian Access Federation on 2023-03-06 and exported to eduGAIN as entity 6
@@ -171,7 +175,7 @@ description: 'Griffith University is a public research university in South East 
 finops:
 - has_sources: true
   method: generated
-  name: Griffith Finops
+  name: Griffith University Finops
   primary_unit: ''
   service_category: Education
   slug: griffith-finops
@@ -192,17 +196,28 @@ overview: 'Griffith University is listed with 8 APIs on the [APIs.io](https://ap
 
   The Griffith University catalog on APIs.io includes 1 JSON-LD context.'
 plans:
-- name: Griffith Plans Pricing
+- name: Griffith University Plans Pricing
   plan_count: 2
   slug: griffith-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: Griffith Rate Limits
+  name: Griffith University Rate Limits
   slug: griffith-rate-limits
 score:
   band: emerging
-  composite: 18.3
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 19.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.23
   coverage:
     artifact_dirs: 11
     catalog_earned: 50.0
@@ -212,12 +227,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
-    contract_quality: 18.0
+    contract_quality: 21.2
     developer_ergonomics: 28.6
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -225,7 +240,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 18.3
+  previous_composite: 18.2
   provenance:
     conformance: first-party
   regulatory:
@@ -233,9 +248,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -244,7 +259,7 @@ score:
 screenshot: https://apis.io/screenshots/griffith/griffith-2026-06-20T182409.png
 security:
 - kind: domain-security
-  name: Griffith Domain Security
+  name: Griffith University Domain Security
   slug: griffith-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: griffith

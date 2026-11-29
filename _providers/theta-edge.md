@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 20.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -242,10 +246,21 @@ overview: 'Theta EdgeCloud is profiled on the [APIs.io](https://apis.io/) networ
 
 
   Theta EdgeCloud''s developer surface includes documentation, GitHub presence, engineering blog, YouTube channel, and 43 more developer resources.'
-random_paper: 0
+random_paper: 22
 score:
   band: minimal
-  composite: 6.7
+  composite: 5.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.68
+      facet: regulatory
+      mean: 17.9
+      score: 0.0
+      weight: 0.15
+    base: 8.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.86
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -260,7 +275,7 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 55.4
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -268,15 +283,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 6.7
+  previous_composite: 5.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -285,7 +301,7 @@ score:
 screenshot: https://apis.io/screenshots/theta-edge/theta-edge-2026-06-20T195259.png
 security:
 - kind: domain-security
-  name: Theta Edge Domain Security
+  name: Theta EdgeCloud Domain Security
   slug: theta-edge-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: theta-edge

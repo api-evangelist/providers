@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -96,6 +100,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/spectrum-medical-llms.txt
+- group: other
+  href: https://artifacts.apis.io/spectrum-medical/privacy/spectrum-medical-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spectrum-medical-privacy-policy.yml
 coverage:
   checked: '2026-08-28'
   detail: Spectrum Medical ships perfusion hardware and the on-premise Quantum Informatics / VIPER EMR stack, and its only integration path is HL7 v2 messaging through a Mirth Connect engine installed on the hospital's own Windows/SQL server (QI.yourdomain.com) — there is no public API, no developer portal, no SDK and no GitHub organization, and api./developer./docs.spectrummedical.com do not resolve.
@@ -124,21 +133,32 @@ network: true
 overview: 'Spectrum Medical is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Medical Devices, Healthcare, Health IT, and Electronic Health Records.
 
 
-  Spectrum Medical''s developer surface includes support, engineering blog, and 10 more developer resources.'
+  Spectrum Medical''s developer surface includes support, engineering blog, and 11 more developer resources.'
 plans:
 - name: Spectrum Medical Plans Pricing
   plan_count: 0
   slug: spectrum-medical-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Spectrum Medical Rate Limits
   slug: spectrum-medical-rate-limits
 score:
   band: emerging
-  composite: 16.6
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    base: 14.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.69
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -146,13 +166,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 16.6
+  previous_composite: 15.7
   provenance:
     conformance: first-party
   regulatory:
@@ -160,9 +180,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

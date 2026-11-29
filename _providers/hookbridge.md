@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 19.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Webhook delivery reliability platform API
@@ -46,6 +50,7 @@ apis:
   slug: hookbridge-api
 - baseURL: https://api.hookbridge.io
   baseurl_source: declared
+  conformant_ops: 1
   description: 'HookBridge is a webhook delivery reliability platform that provides:'
   name: HookBridge API API
   slug: hookbridge-api-api
@@ -172,6 +177,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.hookbridge.io/privacy.html
+- group: commercial
+  href: https://artifacts.apis.io/hookbridge/terms/hookbridge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hookbridge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hookbridge/privacy/hookbridge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hookbridge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hookbridge/eligibility/hookbridge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hookbridge-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hookbridge/data-license/hookbridge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hookbridge-data-license.yml
 created: '2026-10-17'
 description: Hookbridge provides a webhook delivery service that ensures reliable event transmission with automatic retries, signature verification, and flexible delivery modes including send, receive, and pull. The platform offers developer tools, a GitHub Action for CI testing, comprehensive documentation, pricing plans, and a blog with engineering guides. It targets SaaS products needing robust webhook infrastructure, simplifying integration and improving reliability for customers.
 json_schemas:
@@ -203,14 +228,14 @@ modified: '2026-10-17'
 name: Hookbridge
 nav: Providers
 network: true
-overview: 'Hookbridge publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API API, and 1 more. Tagged areas include Company, Webhook, Software-as-a-Service, and Integration.
+overview: 'Hookbridge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API API, and 1 more. Tagged areas include Company, Webhook, Software-as-a-Service, and Integration.
 
 
   The Hookbridge catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hookbridge''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 19 more developer resources.'
-random_paper: 22
+  Hookbridge''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 23 more developer resources.'
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Hookbridge Rate Limits
@@ -230,23 +255,40 @@ rules:
   slug: hookbridge-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.84
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 53.7
-    developer_ergonomics: 41.7
+    contract_quality: 59.6
+    developer_ergonomics: 57.1
     discoverability: 60.7
-    operational_transparency: 34.2
-  previous_composite: 49.1
+    operational_transparency: 33.3
+  previous_composite: 46.8
   provenance:
     conformance: derived
     mcp: derived
@@ -255,13 +297,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/hookbridge/hookbridge-2026-11-03T133443.png
 security:
 - kind: authentication

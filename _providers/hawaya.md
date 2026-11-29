@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,21 @@ common:
   title: ''
   type: CookiePolicy
   url: https://www.hawaya.com/cookie.php
+- group: commercial
+  href: https://artifacts.apis.io/hawaya/terms/hawaya-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hawaya-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hawaya/privacy/hawaya-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hawaya-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/hawaya/data-license/hawaya-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hawaya-data-license.yml
 created: '2026-07-17'
 description: Hawaya is a Muslim-focused online dating and matrimonial app that began as Harmonica, an Egyptian matchmaking startup backed by 500 Startups (500 Global), and was later acquired by Match Group and rebranded as Hawaya. The service emphasized serious, marriage-minded connections with privacy controls tailored to Muslim singles across the Middle East, North Africa, and international diaspora markets, offered as consumer iOS and Android mobile apps rather than a developer platform. Hawaya was discontinued in 2023 and no longer accepts new registrations; it exposes no public API, SDK, or developer program. This API Evangelist profile is retained as a company record with identity and legal links captured from the provider's own site.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hawaya.png
@@ -80,13 +99,13 @@ network: true
 overview: 'Hawaya is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Dating, Matchmaking, Muslim, and Consumer App.
 
 
-  Hawaya''s developer surface includes support and 6 more developer resources.'
+  Hawaya''s developer surface includes support and 9 more developer resources.'
 random_paper: 11
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,14 +121,15 @@ score:
     operational_transparency: 0.0
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

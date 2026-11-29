@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 19.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The DNAnexus Platform API is a JSON-over-HTTPS API of roughly 206 documented methods. Each method is invoked with an HTTP POST to a route of the form /class-xxxx/method (for example /file-xxxx/describ
@@ -236,12 +240,17 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/dnanexus/privacy/dnanexus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dnanexus-privacy-policy.yml
 created: '2026-08-04'
 description: DNAnexus operates a cloud-based precision health data platform for genomic and multi-omic research, clinical testing and biopharma R&D. The DNAnexus Platform exposes a documented HTTP API of roughly 206 JSON-over-HTTPS methods at api.dnanexus.com covering projects and data containers, files and other data objects, apps, applets, workflows and analyses, jobs and execution containers, organizations and users, the Omics Data Catalog, and Trusted Research Environments (TREs) with data access requests. Every call is an HTTP POST with a JSON body, authenticated with a bearer token, versioned through an optional DNAnexus-API header, and made idempotent through a documented nonce field on object- and job-creation methods. First-party client libraries ship for Python (dxpy), Java, Scala and C++, alongside the dx command-line client, dxfuse and dxda, and the platform is an OpenID Connect provider for third-party sign-in and for job identity tokens.
 finops:
 - has_sources: true
   method: derived
-  name: Dnanexus Finops
+  name: DNAnexus Finops
   primary_unit: ''
   service_category: ''
   slug: dnanexus-finops
@@ -255,40 +264,51 @@ network: true
 overview: 'DNAnexus is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Genomics, Bioinformatics, Life Sciences, and Healthcare.
 
 
-  DNAnexus'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, developer console, pricing, and 34 more developer resources.'
+  DNAnexus'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, developer console, pricing, and 35 more developer resources.'
 plans:
-- name: Dnanexus Plans Pricing
+- name: DNAnexus Plans Pricing
   plan_count: 0
   slug: dnanexus-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 8
-  name: Dnanexus Rate Limits
+  name: DNAnexus Rate Limits
   slug: dnanexus-rate-limits
 scopes:
-- name: Dnanexus Scopes
+- name: DNAnexus Scopes
   scope_count: 4
   slug: dnanexus-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 50.2
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.4
+      facet: regulatory
+      mean: 12.1
+      score: 41.4
+      weight: 0.15
+    base: 44.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.26
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 78.0
-    discoverability: 73.2
-    operational_transparency: 65.8
-  previous_composite: 48.8
+    discoverability: 83.9
+    operational_transparency: 61.9
+  previous_composite: 49.3
   provenance:
     conformance: first-party
     skills: derived
@@ -298,8 +318,8 @@ score:
     regime: Health
     regime_id: health
     score: 41.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -308,19 +328,19 @@ score:
 screenshot: https://apis.io/screenshots/dnanexus/dnanexus-2026-08-07T164443.png
 security:
 - kind: authentication
-  name: Dnanexus Authentication
+  name: DNAnexus Authentication
   slug: dnanexus-authentication
   summary_line: http/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Dnanexus Domain Security
+  name: DNAnexus Domain Security
   slug: dnanexus-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Dnanexus Vulnerability Disclosure
+  name: DNAnexus Vulnerability Disclosure
   slug: dnanexus-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Dnanexus Trust Center
+  name: DNAnexus Trust Center
   slug: dnanexus-trust-center
   summary_line: ISO 27001, FedRAMP, GovRAMP, Cyber Essentials, Cyber Essentials Plus, HIPAA, PCI, EU-U.S. Data Privacy Framework, EcoVadis
 skill_count: 5

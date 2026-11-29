@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://backend.agpt.co/external-api
@@ -403,13 +407,28 @@ common:
   title: ''
   type: FinOps
   url: finops/autogpt-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/autogpt/terms/autogpt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/autogpt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/autogpt/privacy/autogpt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/autogpt-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/autogpt/eligibility/autogpt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/autogpt-eligibility.yml
 created: '2026-03-27'
 description: 'AutoGPT, from Significant Gravitas, is an open-source platform for building, deploying and running autonomous AI agents that automate digital work — research, outreach, content, support — without writing code. Agents are composed as graphs of reusable blocks in a visual builder, or described in plain language to AutoPilot, then run continuously on schedules and triggers across 45+ connected services. The platform is free to self-host from GitHub and also sold as a managed cloud at agpt.co, where work is metered in automation credits. Developers reach it through the AutoGPT External API at backend.agpt.co/external-api, a 20-operation REST surface authenticated with an X-API-Key header or an OAuth 2.0 token, which can find and run agents, execute individual blocks, create agent graphs, read execution results and manage the third-party credentials agents act on. AutoGPT is also a fluent MCP client: its MCP Tool block connects an agent to any Model Context Protocol server over
   Streamable HTTP with OAuth and PKCE.'
 finops:
 - has_sources: true
   method: derived
-  name: Autogpt Finops
+  name: AutoGPT Finops
   primary_unit: subscription
   service_category: ''
   slug: autogpt-finops
@@ -420,24 +439,24 @@ modified: '2026-08-29'
 name: AutoGPT
 nav: Providers
 network: true
-overview: 'AutoGPT publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Auth Email API, Blocks API, and 38 more. Tagged areas include AI Agents, AI Automation, Agent Platform, Workflow Automation, and MCP.
+overview: 'AutoGPT publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Analytics API, Auth Email API, Blocks API, and 38 more. Tagged areas include AI Agents, AI Automation, Agent Platform, Workflow Automation, and MCP.
 
 
   The AutoGPT catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AutoGPT''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 26 more developer resources.'
+  AutoGPT''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Autogpt Plans Pricing
+- name: AutoGPT Plans Pricing
   plan_count: 4
   slug: autogpt-plans-pricing
-- name: Autogpt Price Estimates
+- name: AutoGPT Price Estimates
   plan_count: 0
   slug: autogpt-price-estimates
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Autogpt Rate Limits
+  name: AutoGPT Rate Limits
   slug: autogpt-rate-limits
 rules:
 - authorship: generated
@@ -453,29 +472,46 @@ rules:
     warn: 17
   slug: autogpt-rules
 scopes:
-- name: Autogpt Scopes
+- name: AutoGPT Scopes
   scope_count: 10
   slug: autogpt-scopes
   summary_line: 10 scopes · authorization_code
 score:
   band: strong
-  composite: 62.5
+  composite: 61.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 57.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.65
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 53.2
+    contract_quality: 55.0
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 62.4
+    operational_transparency: 40.5
+  previous_composite: 61.6
   provenance:
     conformance: derived
     contracts:
@@ -491,8 +527,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -500,15 +536,15 @@ score:
 screenshot: https://apis.io/screenshots/autogpt/autogpt-2026-06-20T172646.png
 security:
 - kind: authentication
-  name: Autogpt Authentication
+  name: AutoGPT Authentication
   slug: autogpt-authentication
   summary_line: apiKey/http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Autogpt Domain Security
+  name: AutoGPT Domain Security
   slug: autogpt-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Autogpt Vulnerability Disclosure
+  name: AutoGPT Vulnerability Disclosure
   slug: autogpt-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 3

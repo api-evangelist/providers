@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Production HAL/HATEOAS (Spring Data REST style) backend API served at api.investly.co. The root returns a hypermedia _links document exposing a profile link; no public OpenAPI/Swagger specification, d
@@ -81,6 +85,26 @@ common:
   title: ''
   type: About
   url: https://www.investly.co/about
+- group: commercial
+  href: https://artifacts.apis.io/investly/terms/investly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/investly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/investly/privacy/investly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/investly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/investly/eligibility/investly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/investly-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/investly/data-license/investly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/investly-data-license.yml
 created: '2026-07-17'
 description: Investly is a European fintech invoice-financing marketplace that helps growing small and medium-sized businesses unlock working capital by financing their outstanding 30-180 day invoices. Businesses sell their approved invoices through a reverse-auction marketplace where investors bid to fund them, giving merchants the best available price from multiple funding providers and access to cash in 1-3 working days rather than waiting on customer payment terms. Founded by Siim Maivel and operating across Estonia and the United Kingdom, Investly is backed by Speedinvest, Startup Wise Guys, and Founders Capital. The platform serves established businesses across manufacturing, wholesale, construction, logistics, and business-services sectors and has funded invoices worth tens of millions of pounds to date. Investly runs a production HAL/HATEOAS backend API at api.investly.co, though it does not currently publish a public developer portal, OpenAPI specification, or API reference documentation.
 image: https://www.investly.co/hubfs/styles/images/Investly_logo_horizontal.svg
@@ -92,13 +116,24 @@ network: true
 overview: 'Investly is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Invoice Finance, Invoice Discounting, and Lending.
 
 
-  Investly''s developer surface includes pricing, engineering blog, support, signup flow, and 5 more developer resources.'
-random_paper: 6
+  Investly''s developer surface includes pricing, engineering blog, support, signup flow, and 9 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 15.4
+  composite: 15.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 16.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.59
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -106,7 +141,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -121,15 +156,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 15.4
+  previous_composite: 15.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

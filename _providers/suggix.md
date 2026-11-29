@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,16 +57,19 @@ apis:
   slug: suggix-mcp
 - baseURL: https://statorigin.org/api/v1
   baseurl_source: spec
+  conformant_ops: 1
   description: Indicator definitions and time series
   name: Suggix Indicators API
   slug: suggix-indicators-api
 - baseURL: https://statorigin.org/api/v1
   baseurl_source: spec
+  conformant_ops: 2
   description: ISIC Rev.4 classification
   name: Suggix Industries API
   slug: suggix-industries-api
 - baseURL: https://statorigin.org/api/v1
   baseurl_source: spec
+  conformant_ops: 1
   description: Countries and supranational groupings
   name: Suggix Regions API
   slug: suggix-regions-api
@@ -73,11 +80,13 @@ apis:
   slug: suggix-search-api
 - baseURL: https://statorigin.org/api/v1
   baseurl_source: spec
+  conformant_ops: 2
   description: Publishing organisations and their documents
   name: Suggix Sources API
   slug: suggix-sources-api
 - baseURL: https://statorigin.org/api/v1
   baseurl_source: spec
+  conformant_ops: 2
   description: Data points with full provenance
   name: Suggix Statistics API
   slug: suggix-statistics-api
@@ -210,6 +219,26 @@ common:
   title: ''
   type: APIReference
   url: https://help.suggix.com/mcp/overview
+- group: commercial
+  href: https://artifacts.apis.io/suggix/terms/suggix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/suggix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/suggix/privacy/suggix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/suggix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/suggix/eligibility/suggix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/suggix-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/suggix/data-license/suggix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/suggix-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -240,18 +269,18 @@ modified: '2026-10-14'
 name: Suggix
 nav: Providers
 network: true
-overview: 'Suggix publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Indicators API, Industries API, Regions API, and 4 more. Tagged areas include Software-as-a-Service, Feedback, Roadmaps, Changelog, and Product Management.
+overview: 'Suggix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Indicators API, Industries API, Regions API, and 4 more. Tagged areas include Software-as-a-Service, Feedback, Roadmaps, Changelog, and Product Management.
 
 
   The Suggix catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Suggix''s developer surface includes authentication, changelog, getting-started guide, documentation, engineering blog, pricing, signup flow, and 21 more developer resources.'
+  Suggix''s developer surface includes authentication, changelog, getting-started guide, documentation, engineering blog, pricing, signup flow, and 25 more developer resources.'
 plans:
 - name: Suggix Plans Pricing
   plan_count: 4
   slug: suggix-plans-pricing
-random_paper: 15
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -266,24 +295,35 @@ rules:
     warn: 1
   slug: suggix-rules
 score:
-  band: thin
-  composite: 35.1
+  band: developing
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 44.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.79
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 60.8
     catalog_earned_first_party: 12.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 18.4
-    developer_ergonomics: 34.5
+    contract_quality: 20.5
+    developer_ergonomics: 57.1
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 46.1
+    operational_transparency: 19.0
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -297,10 +337,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

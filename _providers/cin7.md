@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Cin7 API provides inventory, POS, and ERP integration endpoints as documented on the Swagger page.
@@ -134,6 +138,36 @@ common:
   title: ''
   type: Website
   url: https://www.cin7.com
+- group: commercial
+  href: https://artifacts.apis.io/cin7/terms/cin7-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cin7-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cin7/privacy/cin7-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cin7-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cin7/compliance/cin7-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cin7-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cin7/eligibility/cin7-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cin7-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cin7/ai-preferences/cin7-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cin7-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cin7/data-license/cin7-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cin7-data-license.yml
 coverage:
   checked: '2026-10-14'
   detail: Swagger page redirects to a JS‑rendered UI with no raw OpenAPI JSON available.
@@ -152,31 +186,42 @@ network: true
 overview: 'Cin7 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Inventory, ERP, Retail, and Integration.
 
 
-  Cin7''s developer surface includes support, pricing, engineering blog, API reference, getting-started guide, documentation, and 14 more developer resources.'
+  Cin7''s developer surface includes support, pricing, engineering blog, API reference, getting-started guide, documentation, and 20 more developer resources.'
 plans:
 - name: Cin7 Plans Pricing
   plan_count: 3
   slug: cin7-plans-pricing
-random_paper: 9
+random_paper: 5
 score:
-  band: emerging
-  composite: 24.5
+  band: thin
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 32.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.77
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 18
     catalog_earned: 47.0
     catalog_earned_first_party: 12.0
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 83.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
-    discoverability: 63.4
-    operational_transparency: 10.5
-  previous_composite: 33.0
+    developer_ergonomics: 35.7
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 34.8
   provenance:
     mcp: unknown
   regulatory:
@@ -184,10 +229,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

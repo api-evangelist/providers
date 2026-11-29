@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api2.hiverhq.com/v1
@@ -205,6 +209,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/hiver/terms/hiver-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hiver-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hiver/privacy/hiver-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hiver-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hiver/compliance/hiver-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hiver-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hiver/eligibility/hiver-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hiver-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hiver/ai-preferences/hiver-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hiver-ai-preferences.yml
 created: '2026-08-22'
 description: 'Hiver (Hiver Inc., originally GrexIt) builds an AI-powered customer service platform for teams that run support out of shared email addresses. It ships in two forms: Hiver in Gmail, a Chrome-extension helpdesk that turns shared inboxes like support@ and billing@ into assignable, SLA-tracked queues without leaving Gmail; and Hiver Omni, a standalone omnichannel platform covering email, live chat, Slack, voice, WhatsApp, a help center and a customer portal. Hiver publishes a public REST API for Shared Inboxes, conversations, users, tags and internal notes, documented on a Theneo developer portal with a downloadable OpenAPI 3.0.2 contract, and gates API access to its Pro plan and above.'
 finops:
@@ -221,13 +250,13 @@ modified: '2026-10-06'
 name: Hiver
 nav: Providers
 network: true
-overview: 'Hiver publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Conversations API and Inbox API. Tagged areas include Company, Customer Service, Help Desk, Shared Inbox, and Email.
+overview: 'Hiver publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Conversations API and Inbox API. Tagged areas include Company, Customer Service, Help Desk, Shared Inbox, and Email.
 
 
   The Hiver catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hiver''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 26 more developer resources.'
+  Hiver''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 31 more developer resources.'
 plans:
 - name: Hiver Plans Pricing
   plan_count: 4
@@ -235,7 +264,7 @@ plans:
 - name: Hiver Price Estimates
   plan_count: 0
   slug: hiver-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Hiver Rate Limits
@@ -255,9 +284,26 @@ rules:
   slug: hiver-rules
 score:
   band: strong
-  composite: 63.0
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.56
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -265,13 +311,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 88.2
+    access_clarity: 88.3
     contract_governance: 31.8
     contract_quality: 49.1
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 65.8
-  previous_composite: 63.0
+    operational_transparency: 61.9
+  previous_composite: 62.6
   provenance:
     conformance: first-party
     contracts:
@@ -287,8 +333,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

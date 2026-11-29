@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: quarter
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: 'REST API on api.nefesh.ai (FastAPI): POST /v1/ingest takes a session_id, an ISO 8601 timestamp and at least one of 35+ signal fields and returns the fused state, stress_score, confidence, suggested_ac'
@@ -247,13 +251,38 @@ common:
   title: ''
   type: X-Sitemap
   url: https://nefesh.ai/sitemap.xml
+- group: commercial
+  href: https://artifacts.apis.io/nefesh-ai/terms/nefesh-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nefesh-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nefesh-ai/privacy/nefesh-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nefesh-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nefesh-ai/eligibility/nefesh-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nefesh-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nefesh-ai/ai-preferences/nefesh-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nefesh-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nefesh-ai/data-license/nefesh-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nefesh-ai-data-license.yml
 created: '2026-09-19'
 description: 'Nefesh AI (nefesh.ai) sells a B2B "human state" middleware API for AI agents: POST live biometric signals from any device — heart rate and HRV from a chest strap, webcam rPPG, voice tone, facial expression, text sentiment, plus accepted-but-not-yet-fused glucose, EEG, electrodermal, respiratory, movement and sleep fields — to one endpoint (api.nefesh.ai/v1/ingest) and get back a unified stress score (0-100) mapped to five states with a machine-readable suggested_action and a closed-loop adaptation_effectiveness signal. The same capability is exposed four ways: a REST API with webhooks and a device registry, a hosted Streamable-HTTP MCP server (6 tools, two of them keyless self-provisioning) listed on the official MCP Registry, an A2A agent (4 skills) discovered from a card on mcp.nefesh.ai, and a "Cognitive Compute Router" LLM gateway that rewrites system prompt and temperature from the live state for OpenAI- and Anthropic-shaped clients. It also maintains the open Human State
   Protocol (HSP 1.0) JSON Schema and an official npm CLI. Positioned as a General Wellness product, not a medical device. No OpenAPI is published for any surface.'
 finops:
 - has_sources: true
   method: derived
-  name: Nefesh Ai Finops
+  name: Nefesh AI Finops
   primary_unit: api calls
   service_category: ''
   slug: nefesh-ai-finops
@@ -278,38 +307,49 @@ overview: 'Nefesh AI is listed with 4 APIs on the [APIs.io](https://apis.io/) ne
   The Nefesh AI catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Nefesh AI''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, CLI, authentication, and 33 more developer resources.'
+  Nefesh AI''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, CLI, authentication, and 38 more developer resources.'
 plans:
-- name: Nefesh Ai Plans Pricing
+- name: Nefesh AI Plans Pricing
   plan_count: 3
   slug: nefesh-ai-plans-pricing
-- name: Nefesh Ai Price Estimates
+- name: Nefesh AI Price Estimates
   plan_count: 0
   slug: nefesh-ai-price-estimates
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Nefesh Ai Rate Limits
+  name: Nefesh AI Rate Limits
   slug: nefesh-ai-rate-limits
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 63.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 12.1
+      score: 33.3
+      weight: 0.15
+    base: 59.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.1
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 72.4
     catalog_earned_first_party: 24.0
     catalog_gap: 42.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 46.0
-    developer_ergonomics: 45.2
-    discoverability: 80.0
-    operational_transparency: 52.6
-  previous_composite: 63.3
+    developer_ergonomics: 64.3
+    discoverability: 90.0
+    operational_transparency: 50.0
+  previous_composite: 63.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -318,10 +358,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 30.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -329,15 +369,15 @@ score:
 screenshot: https://apis.io/screenshots/nefesh-ai/nefesh-ai-2026-10-11T111452.png
 security:
 - kind: authentication
-  name: Nefesh Ai Authentication
+  name: Nefesh AI Authentication
   slug: nefesh-ai-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Nefesh Ai Domain Security
+  name: Nefesh AI Domain Security
   slug: nefesh-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Nefesh Ai Vulnerability Disclosure
+  name: Nefesh AI Vulnerability Disclosure
   slug: nefesh-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: nefesh-ai

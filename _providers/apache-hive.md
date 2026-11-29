@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -65,7 +69,7 @@ apis:
   description: Table metadata operations
   name: Apache Hive Tables API
   slug: apache-hive-tables-api
-artifact_total: 48
+artifact_total: 50
 collections:
 - collection_type: open
   name: Apache Hive WebHCat REST Databases API
@@ -156,6 +160,11 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apache-hive-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apache-hive/data-license/apache-hive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-hive-data-license.yml
 created: '2026-03-16'
 description: Apache Hive is a data warehouse software that facilitates reading, writing, and managing large datasets residing in distributed storage using SQL. It provides a SQL-like interface called HiveQL for querying data stored in Hadoop, along with a WebHCat REST API for job submission and metastore access.
 examples:
@@ -204,6 +213,12 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/apache-hive.png
 json_schemas:
+- name: Database
+  property_count: 5
+  slug: apache-hive-database
+- name: Job
+  property_count: 6
+  slug: apache-hive-job
 - name: Column
   property_count: 3
   slug: hive-webhcat-column
@@ -251,18 +266,18 @@ modified: '2026-05-19'
 name: Apache Hive
 nav: Providers
 network: true
-overview: 'Apache Hive publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Databases API, Jobs API, Tables API, and 1 more. Tagged areas include Apache, Big Data, Data Warehouse, ETL, and Hadoop.
+overview: 'Apache Hive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Databases API, Jobs API, Tables API, and 1 more. Tagged areas include Apache, Big Data, Data Warehouse, ETL, and Hadoop.
 
 
   The Apache Hive catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apache Hive''s developer surface includes documentation, getting-started guide, and 15 more developer resources.'
+  Apache Hive''s developer surface includes documentation, getting-started guide, and 16 more developer resources.'
 plans:
 - name: Apache Hive Plans Pricing
   plan_count: 3
   slug: apache-hive-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Apache Hive Rate Limits
@@ -293,9 +308,31 @@ rules:
   slug: apache-hive-spectral-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 1.7
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.25
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 60.4
     catalog_earned_first_party: 0.0
     catalog_gap: 54.6
@@ -303,16 +340,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 8.5
     contract_governance: 27.3
-    contract_quality: 49.3
+    contract_quality: 55.3
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 32.8
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     contracts:
@@ -326,8 +363,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

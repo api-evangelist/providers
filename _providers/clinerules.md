@@ -100,7 +100,7 @@ overview: '.clinerules is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   .clinerules'' developer surface includes engineering blog, documentation, and 13 more developer resources.'
-random_paper: 22
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 4
@@ -116,11 +116,11 @@ rules:
 screenshot: https://apis.io/screenshots/clinerules/clinerules-2026-06-20T174528.png
 security:
 - kind: domain-security
-  name: Clinerules Domain Security
+  name: .clinerules Domain Security
   slug: clinerules-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Clinerules Vulnerability Disclosure
+  name: .clinerules Vulnerability Disclosure
   slug: clinerules-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 slug: clinerules

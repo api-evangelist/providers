@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 14.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.docugami.com
@@ -128,6 +132,31 @@ common:
   title: ''
   type: Website
   url: https://www.docugami.com/
+- group: commercial
+  href: https://artifacts.apis.io/docugami/terms/docugami-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/docugami-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/docugami/privacy/docugami-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/docugami-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/docugami/eligibility/docugami-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/docugami-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/docugami/ai-preferences/docugami-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/docugami-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/docugami/data-license/docugami-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/docugami-data-license.yml
 coverage:
   checked: '2026-10-23'
   detail: The main website renders content via JavaScript, preventing machine‑readable discovery of API specifications.
@@ -174,8 +203,8 @@ overview: 'Docugami is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Docugami catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Docugami''s developer surface includes support, engineering blog, documentation, and 15 more developer resources.'
-random_paper: 1
+  Docugami''s developer surface includes support, engineering blog, documentation, and 20 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -190,24 +219,35 @@ rules:
     warn: 1
   slug: docugami-rules
 score:
-  band: emerging
-  composite: 19.9
+  band: thin
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 27.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.15
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 24.9
-    developer_ergonomics: 15.5
-    discoverability: 67.9
+    contract_quality: 27.6
+    developer_ergonomics: 23.8
+    discoverability: 69.6
     operational_transparency: 0.0
-  previous_composite: 24.4
+  previous_composite: 27.1
   provenance:
     conformance: derived
     contracts:
@@ -221,13 +261,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/docugami/docugami-2026-11-03T130903.png
 security:
 - kind: domain-security

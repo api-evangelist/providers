@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -161,6 +165,26 @@ common:
   title: ''
   type: LlmsText
   url: https://cflowapps.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cflow/terms/cflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cflow/privacy/cflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cflow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cflow/eligibility/cflow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cflow-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cflow/data-license/cflow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cflow-data-license.yml
 created: '2025-01-08'
 description: Cflow is a cloud-based workflow automation platform that helps organizations streamline and optimize business processes. It offers a drag-and-drop workflow builder, customizable forms, rule-based routing, approval flows, integrations with popular business applications, and real-time analytics. Cflow exposes a REST API allowing developers to list workflows, submit and manage requests, approve or reject tasks, and manage users and roles programmatically.
 features:
@@ -219,13 +243,13 @@ modified: '2026-05-19'
 name: Cflow
 nav: Providers
 network: true
-overview: 'Cflow publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Requests API, Users API, and Workflows API. Tagged areas include Automation, Business Process Automation, Integration, No-Code, and Platform.
+overview: 'Cflow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Requests API, Users API, and Workflows API. Tagged areas include Automation, Business Process Automation, Integration, No-Code, and Platform.
 
 
   The Cflow catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cflow''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, and 11 more developer resources.'
+  Cflow''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, and 15 more developer resources.'
 plans:
 - name: Cflow Plans Pricing
   plan_count: 17
@@ -233,7 +257,7 @@ plans:
 - name: Cflow Price Estimates
   plan_count: 0
   slug: cflow-price-estimates
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Cflow Rate Limits
@@ -252,9 +276,26 @@ rules:
   slug: cflow-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.8
+  composite: 49.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.03
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 25
     catalog_earned: 75.3
     catalog_earned_first_party: 12.0
     catalog_gap: 39.8
@@ -262,13 +303,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 9.8
-    contract_quality: 63.0
+    contract_quality: 70.6
     developer_ergonomics: 29.8
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 48.8
+    operational_transparency: 7.1
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
     contracts:
@@ -281,9 +322,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

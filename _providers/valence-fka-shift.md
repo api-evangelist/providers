@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -113,6 +117,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/valence-fka-shift-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/valence-fka-shift/terms/valence-fka-shift-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/valence-fka-shift-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/valence-fka-shift/privacy/valence-fka-shift-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/valence-fka-shift-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/valence-fka-shift/compliance/valence-fka-shift-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/valence-fka-shift-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/valence-fka-shift/eligibility/valence-fka-shift-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/valence-fka-shift-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/valence-fka-shift/ai-preferences/valence-fka-shift-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/valence-fka-shift-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/valence-fka-shift/data-license/valence-fka-shift-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/valence-fka-shift-data-license.yml
 created: '2026-07-17'
 description: Valence (formerly Shift) is an enterprise AI coaching platform backed by Insight Partners. Its flagship product, Nadia, is an AI leadership coach that helps managers and their teams adopt AI, build skills, and improve teamwork, alongside team tools Align, Habit, Perspective, Reflect 360, and Connect. The platform is enterprise SaaS with SAML SSO and SCIM provisioning, certified SOC 2 Type 2, ISO 27001, and ISO 42001, and publishes no public developer API.
 image: https://cdn.prod.website-files.com/615dec181d595dbe552d184b/69bc18035f1aa3f79ee72902_Valence%20Webclip.png
@@ -124,13 +158,24 @@ network: true
 overview: 'Valence (FKA Shift) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Coaching, Leadership Development, and Human Resources.
 
 
-  Valence (FKA Shift)''s developer surface includes engineering blog, support, and 15 more developer resources.'
-random_paper: 16
+  Valence (FKA Shift)''s developer surface includes engineering blog, support, and 21 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 22.7
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 18.8
+      score: 23.6
+      weight: 0.15
+    base: 25.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.83
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -138,13 +183,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 5.3
+    contract_quality: 6.3
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 22.7
+    operational_transparency: 19.0
+  previous_composite: 25.8
   provenance:
     conformance: first-party
   regulatory:
@@ -158,9 +203,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -169,11 +214,11 @@ score:
 screenshot: https://apis.io/screenshots/valence-fka-shift/valence-fka-shift-2026-09-02T165315.png
 security:
 - kind: domain-security
-  name: Valence Fka Shift Domain Security
+  name: Valence (FKA Shift) Domain Security
   slug: valence-fka-shift-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Valence Fka Shift Trust Center
+  name: Valence (FKA Shift) Trust Center
   slug: valence-fka-shift-trust-center
   summary_line: SOC 2 Type 2, ISO 27001, ISO 42001, GDPR, EU AI Act (adherence)
 slug: valence-fka-shift

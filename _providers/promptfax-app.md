@@ -1,0 +1,174 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: true
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 23.8
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 2
+common:
+- group: commercial
+  href: https://artifacts.apis.io/promptfax-app/plans/promptfax-app-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/promptfax-app-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/promptfax-app/llms/promptfax-app-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/promptfax-app-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/promptfax-app/well-known/promptfax-app-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/promptfax-app-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/promptfax-app/hosts/promptfax-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/promptfax-app-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/promptfax-app/security/promptfax-app-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/promptfax-app-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://promptfax.app/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://promptfax.app/faq
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://promptfax.app/pricing
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://promptfax.app/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://promptfax.app/terms
+- group: company
+  title: ''
+  type: Blog
+  url: https://promptfax.app/blog
+created: '2026-11-21'
+description: PromptFax is an online one‑off fax service operated by Cogint Labs LLC. It lets users send faxes without creating an account or subscription. Users upload a PDF or image, enter the destination number, and pay per‑page via Stripe. Pricing starts at $2 for the first five pages and caps at $4.50 for up to 35 pages. Files are kept private and temporary, with delivery reports available for up to 24 hours. The service emphasizes security, privacy, and ease of use for both humans and AI agents.
+image: https://promptfax.app/brand/promptfax-og.png
+layout: provider
+modified: '2026-11-21'
+name: PromptFax
+nav: Providers
+network: true
+overview: 'PromptFax is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fax, Online Service, Payments, and Artificial Intelligence.
+
+
+  PromptFax''s developer surface includes documentation, pricing, engineering blog, and 8 more developer resources.'
+plans:
+- name: PromptFax Plans Pricing
+  plan_count: 1
+  slug: promptfax-app-plans-pricing
+random_paper: 7
+score:
+  band: emerging
+  composite: 15.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 19.5
+      score: 11.7
+      weight: 0.15
+    base: 16.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.44
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 30.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 85.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 42.6
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 11.9
+    discoverability: 57.1
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Payments
+    regime_id: payments
+    score: 11.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: PromptFax Domain Security
+  slug: promptfax-app-domain-security
+  summary_line: TLSv1.3 · DNSSEC · DMARC
+slug: promptfax-app
+tags:
+- Fax
+- Online Service
+- Payments
+- Artificial Intelligence
+website: https://promptfax.app/
+---

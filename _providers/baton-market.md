@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -85,6 +89,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Baton-Market
+- group: commercial
+  href: https://artifacts.apis.io/baton-market/terms/baton-market-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/baton-market-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/baton-market/eligibility/baton-market-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/baton-market-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/baton-market/ai-preferences/baton-market-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/baton-market-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/baton-market/data-license/baton-market-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/baton-market-data-license.yml
 created: '2026-07-17'
 description: Baton Market (baton.com) is a modern online marketplace and technology-driven business brokerage for buying and selling small businesses. It combines self-serve business listings with M&A brokerage support, data-driven business valuations fueled by real financial data pulled from accounting systems, buyer discovery and matching, NDA and deal workflows, and closing support. The company positions itself as a lower-cost, faster alternative to traditional brokers, with the claim that most of its listings close at roughly half the cost of a conventional broker. Baton is backed by Bloomberg Beta. Baton Market has no publicly documented API, developer portal, or SDKs at this time; this profile captures its public web, identity, and security surface.
 image: https://images.ctfassets.net/p2zgtwwed5ac/1ydIwQBucbvoBW6yfMt02r/5e572dcdf3e364285c522dedf73f9efd/Social_Thumb.webp
@@ -96,13 +120,24 @@ network: true
 overview: 'Baton Market is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketplace, Business Brokerage, Mergers and Acquisitions, and Small Business.
 
 
-  Baton Market''s developer surface includes pricing, engineering blog, signup flow, support, and 7 more developer resources.'
-random_paper: 21
+  Baton Market''s developer surface includes pricing, engineering blog, signup flow, support, and 11 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 15.3
+  composite: 15.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 16.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.85
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -110,21 +145,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 15.3
+    discoverability: 55.4
+    operational_transparency: 4.8
+  previous_composite: 15.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

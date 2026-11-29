@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Smartbear Agentic Access
+  name: SmartBear Agentic Access
   operation_count: 29
   slug: smartbear-agentic-access
   summary_line: 29 operations · 16 acting
@@ -319,6 +323,26 @@ common:
   title: ''
   type: MCPServer
   url: https://github.com/SmartBear/smartbear-mcp
+- group: commercial
+  href: https://artifacts.apis.io/smartbear/terms/smartbear-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/smartbear-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/smartbear/data-license/smartbear-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/smartbear-data-license.yml
+- group: other
+  href: https://artifacts.apis.io/smartbear/privacy/smartbear-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/smartbear-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/smartbear/eligibility/smartbear-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/smartbear-eligibility.yml
 coverage:
   checked: '2026-10-11'
   detail: SmartBear provides API documentation but no owned OpenAPI/AsyncAPI/GraphQL spec was found.
@@ -331,15 +355,15 @@ created: '2025-01-08'
 description: SmartBear is a software company that provides AI-powered tools for API lifecycle management including design, testing, documentation, and governance. Their product portfolio includes SwaggerHub for API design and documentation, ReadyAPI for API testing, PactFlow for contract testing, and other tools for software quality and performance. SmartBear's developer API enables programmatic access to manage API definitions, automate lifecycle workflows, and integrate SwaggerHub with CI/CD pipelines and third-party services.
 examples:
 - key_count: 2
-  name: Smartbear Create Integration Example
+  name: SmartBear Create Integration Example
   slug: smartbear-create-integration-example
 - key_count: 2
-  name: Smartbear Get Owner Apis Example
+  name: SmartBear Get Owner Apis Example
   slug: smartbear-get-owner-apis-example
 finops:
 - has_sources: true
   method: derived
-  name: Smartbear Finops
+  name: SmartBear Finops
   primary_unit: ''
   service_category: ''
   slug: smartbear-finops
@@ -368,7 +392,7 @@ json_schemas:
   property_count: 7
   slug: smartbear-project
 json_structures:
-- name: Smartbear Swaggerhub Structure
+- name: SmartBear Swaggerhub Structure
   property_count: 0
   slug: smartbear-swaggerhub-structure
 jsonld:
@@ -385,21 +409,21 @@ modified: '2026-05-19'
 name: SmartBear
 nav: Providers
 network: true
-overview: 'SmartBear publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Domains API, Integrations API, Organizations API, and 4 more. Tagged areas include API Design, API Documentation, API Testing, Contract Testing, and Developer Tools.
+overview: 'SmartBear publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Domains API, Integrations API, Organizations API, and 4 more. Tagged areas include API Design, API Documentation, API Testing, Contract Testing, and Developer Tools.
 
 
   The SmartBear catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SmartBear''s developer surface includes authentication, documentation, engineering blog, pricing, and 44 more developer resources.'
+  SmartBear''s developer surface includes authentication, documentation, engineering blog, pricing, and 48 more developer resources.'
 plans:
-- name: Smartbear Plans Pricing
+- name: SmartBear Plans Pricing
   plan_count: 0
   slug: smartbear-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: Smartbear Rate Limits
+  name: SmartBear Rate Limits
   slug: smartbear-rate-limits
 rules:
 - authorship: generated
@@ -427,22 +451,44 @@ rules:
   slug: smartbear-rules
 score:
   band: strong
-  composite: 54.8
+  composite: 58.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: base
+      contribution: -0.5
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 54.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.14
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 51.1
     contract_governance: 45.5
-    contract_quality: 59.8
-    developer_ergonomics: 51.8
-    discoverability: 66.1
-    operational_transparency: 34.2
+    contract_quality: 65.1
+    developer_ergonomics: 54.2
+    discoverability: 78.6
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -451,7 +497,7 @@ score:
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 55.0
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -474,8 +520,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -483,15 +529,15 @@ score:
 screenshot: https://apis.io/screenshots/smartbear/smartbear-2026-06-20T194038.png
 security:
 - kind: authentication
-  name: Smartbear Authentication
+  name: SmartBear Authentication
   slug: smartbear-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Smartbear Domain Security
+  name: SmartBear Domain Security
   slug: smartbear-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Smartbear Trust Center
+  name: SmartBear Trust Center
   slug: smartbear-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 3

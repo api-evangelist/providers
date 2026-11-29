@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Art Agentic Access
+  name: Artsy Agentic Access
   operation_count: 46
   slug: art-agentic-access
   summary_line: 46 operations · 1 acting
@@ -160,6 +164,7 @@ apis:
   slug: art-shows-api
 - baseURL: https://api.artsy.net/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Status API from Artsy — 1 operation(s) for status.
   name: Artsy Status API
   slug: art-status-api
@@ -382,6 +387,31 @@ common:
   title: ''
   type: Website
   url: https://www.artsy.net
+- group: commercial
+  href: https://artifacts.apis.io/art/terms/art-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/art-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/art/privacy/art-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/art-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/art/eligibility/art-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/art-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/art/ai-preferences/art-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/art-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/art/data-license/art-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/art-data-license.yml
 created: '2026-07-17'
 description: 'Artsy (art.sy) is the online marketplace and platform for discovering, buying, and selling fine art, connecting collectors with galleries, museums, art fairs, and auction houses worldwide. Artsy operates a public developer program: the Artsy Public API (v2) is a HAL hypermedia REST API exposing Artsy''s database of artists, artworks, genes (the Art Genome Project''s classification of artistic characteristics), gallery and museum shows, partners, art fairs, and auction sales. Authentication uses an application-level X-Xapp-Token minted by exchanging a client_id and client_secret. Artsy also runs the Metaphysics GraphQL API that powers its own web and mobile apps. Artsy has announced that the public REST API is being retired and may be taken down without notice; the Partner API remains available to approved partners. Surfaced as a slow-ventures portfolio company and enriched by the API Evangelist pipeline from Artsy''s live API and docs.'
 image: https://github.com/artsy.png
@@ -390,17 +420,17 @@ modified: '2026-10-06'
 name: Artsy
 nav: Providers
 network: true
-overview: 'Artsy publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Artists API, Artworks API, and 22 more. Tagged areas include Art, Marketplace, Culture, Museums, and Galleries.
+overview: 'Artsy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Applications API, Artists API, Artworks API, and 22 more. Tagged areas include Art, Marketplace, Culture, Museums, and Galleries.
 
 
   The Artsy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Artsy''s developer surface includes engineering blog, documentation, API reference, authentication, and 24 more developer resources.'
+  Artsy''s developer surface includes engineering blog, documentation, API reference, authentication, and 29 more developer resources.'
 random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Art Rate Limits
+  name: Artsy Rate Limits
   slug: art-rate-limits
 rules:
 - authorship: generated
@@ -417,9 +447,26 @@ rules:
   slug: art-rules
 score:
   band: thin
-  composite: 28.4
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.05
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -427,13 +474,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 13.4
+    contract_quality: 15.1
     developer_ergonomics: 32.7
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 28.4
+    operational_transparency: 31.0
+  previous_composite: 30.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -449,9 +496,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -459,11 +506,11 @@ score:
 screenshot: https://apis.io/screenshots/art/art-2026-07-25T201312.png
 security:
 - kind: authentication
-  name: Art Authentication
+  name: Artsy Authentication
   slug: art-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Art Domain Security
+  name: Artsy Domain Security
   slug: art-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

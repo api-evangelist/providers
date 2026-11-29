@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -73,6 +77,7 @@ apis:
   slug: atmospore-pollen-forecasts-pollen-top-api
 - baseURL: https://pollenapi.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Species API from Atmospore Pollen Forecasts — 1 operation(s) for species.
   name: Atmospore Pollen Forecasts Species API
   slug: atmospore-pollen-forecasts-species-api
@@ -259,6 +264,31 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/atmospore-pollen-forecasts-regional-risk-board.yml
+- group: commercial
+  href: https://artifacts.apis.io/atmospore-pollen-forecasts/terms/atmospore-pollen-forecasts-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atmospore-pollen-forecasts-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atmospore-pollen-forecasts/privacy/atmospore-pollen-forecasts-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atmospore-pollen-forecasts-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/atmospore-pollen-forecasts/eligibility/atmospore-pollen-forecasts-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atmospore-pollen-forecasts-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/atmospore-pollen-forecasts/ai-preferences/atmospore-pollen-forecasts-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/atmospore-pollen-forecasts-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/atmospore-pollen-forecasts/data-license/atmospore-pollen-forecasts-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/atmospore-pollen-forecasts-data-license.yml
 created: '2026-08-03'
 description: 'Atmospore is an Oslo-based provider of AI-driven global pollen and allergy forecasting. Its model combines GFS weather data with ground-truth observations from professional aerobiology networks to produce species-level forecasts on a ~28 km global grid, covering 25 individual tree, grass and weed species with multilingual metadata (English, Norwegian, Swedish) and published concentration thresholds for low/moderate/high/very-high risk. The surface is delivered three ways: a four-operation REST API at pollenapi.com with a live OpenAPI 3.0.3 contract, a hosted Model Context Protocol server at mcp.atmospore.com exposing the same capability as four agent tools, and a keyless embeddable iframe widget that consumes no API quota. Point forecasts, area averages with min/max across a radius, and severity-ranked top species are all available up to 14 days ahead; species metadata is served unauthenticated.'
 examples:
@@ -289,13 +319,13 @@ modified: '2026-10-06'
 name: Atmospore Pollen Forecasts
 nav: Providers
 network: true
-overview: 'Atmospore Pollen Forecasts publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Pollen API, Pollen Area API, Pollen Top API, and 2 more. Tagged areas include Weather, Pollen, Allergy, Environmental Data, and Health.
+overview: 'Atmospore Pollen Forecasts publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Pollen API, Pollen Area API, Pollen Top API, and 2 more. Tagged areas include Weather, Pollen, Allergy, Environmental Data, and Health.
 
 
   The Atmospore Pollen Forecasts catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Atmospore Pollen Forecasts'' developer surface includes engineering blog, documentation, API reference, support, pricing, signup flow, authentication, and 28 more developer resources.'
+  Atmospore Pollen Forecasts'' developer surface includes engineering blog, documentation, API reference, support, pricing, signup flow, authentication, and 33 more developer resources.'
 plans:
 - name: Atmospore Pollen Forecasts Plans
   plan_count: 5
@@ -303,7 +333,7 @@ plans:
 - name: Atmospore Pollen Forecasts Price Estimates
   plan_count: 0
   slug: atmospore-pollen-forecasts-price-estimates
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 4
   name: Atmospore Pollen Forecasts Rate Limits
@@ -323,22 +353,33 @@ rules:
   slug: atmospore-pollen-forecasts-rules
 score:
   band: strong
-  composite: 58.7
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.18
+      facet: regulatory
+      mean: 12.1
+      score: 26.6
+      weight: 0.15
+    base: 58.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.3
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 58.5
+    contract_quality: 63.7
     developer_ergonomics: 61.3
     discoverability: 68.3
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -347,7 +388,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 57.3
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -363,9 +404,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

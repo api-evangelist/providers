@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
-  name: Prelude So Agentic Access
+  name: Prelude Agentic Access
   operation_count: 7
   slug: prelude-so-agentic-access
   summary_line: 7 operations · 6 acting · 1 human-in-the-loop
@@ -131,7 +135,7 @@ description: Prelude is a phone and email verification API - "the trust layer be
 finops:
 - has_sources: true
   method: generated
-  name: Prelude So Finops
+  name: Prelude Finops
   primary_unit: ''
   service_category: Identity and Anti-Fraud
   slug: prelude-so-finops
@@ -142,7 +146,7 @@ modified: '2026-07-11'
 name: Prelude
 nav: Providers
 network: true
-overview: 'Prelude publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Lookup API, Transactional API, Verification API, and 1 more. Tagged areas include Number Verification, Phone Verification, OTP, Authentication, and Fraud Prevention.
+overview: 'Prelude publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Lookup API, Transactional API, Verification API, and 1 more. Tagged areas include Number Verification, Phone Verification, OTP, Authentication, and Fraud Prevention.
 
 
   The Prelude catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -150,13 +154,13 @@ overview: 'Prelude publishes 4 API contracts indexed on the [APIs.io](https://ap
 
   Prelude''s developer surface includes authentication, documentation, engineering blog, and 6 more developer resources.'
 plans:
-- name: Prelude So Plans Pricing
+- name: Prelude Plans Pricing
   plan_count: 3
   slug: prelude-so-plans-pricing
-random_paper: 16
+random_paper: 10
 rate_limits:
 - limit_count: 3
-  name: Prelude So Rate Limits
+  name: Prelude Rate Limits
   slug: prelude-so-rate-limits
 rules:
 - authorship: generated
@@ -173,7 +177,24 @@ rules:
   slug: prelude-so-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.31
+      facet: regulatory
+      mean: 20.4
+      score: 5.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.37
   coverage:
     artifact_dirs: 14
     catalog_earned: 47.5
@@ -183,13 +204,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 51.1
+    contract_quality: 58.1
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 27.0
+    operational_transparency: 7.1
+  previous_composite: 28.4
   provenance:
     agentic_access: derived
     contracts:
@@ -203,8 +224,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 5.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -212,7 +233,7 @@ score:
 screenshot: https://apis.io/screenshots/prelude-so/prelude-so-2026-10-11T112838.png
 security:
 - kind: authentication
-  name: Prelude So Authentication
+  name: Prelude Authentication
   slug: prelude-so-authentication
   summary_line: http · 1 scheme
 slug: prelude-so

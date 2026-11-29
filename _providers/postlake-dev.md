@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.7
-  scored_at: '2026-11-06'
+  score: 65.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 48
+- acting_count: 47
   human_in_the_loop: 0
-  name: Postlake Dev Agentic Access
+  name: postlake-dev Agentic Access
   operation_count: 102
   slug: postlake-dev-agentic-access
-  summary_line: 102 operations · 48 acting
+  summary_line: 102 operations · 47 acting
 api_count: 1
 apis:
 - baseURL: https://api.postlake.dev
@@ -108,16 +112,19 @@ apis:
   slug: postlake-dev-messages-api
 - baseURL: https://api.postlake.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from postlake-dev — 1 operation(s) for openapi.json.
   name: postlake-dev Openapi.json API
   slug: postlake-dev-openapi-json-api
 - baseURL: https://api.postlake.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Platform API from postlake-dev — 1 operation(s) for platform.
   name: postlake-dev Platform API
   slug: postlake-dev-platform-api
 - baseURL: https://api.postlake.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: Machine-readable platform capabilities (public)
   name: postlake-dev Platforms API
   slug: postlake-dev-platforms-api
@@ -146,7 +153,7 @@ apis:
   description: Register and manage webhook endpoints
   name: postlake-dev Webhooks API
   slug: postlake-dev-webhooks-api
-artifact_total: 32
+artifact_total: 44
 common:
 - group: agent
   href: https://artifacts.apis.io/postlake-dev/skills/_index.yml
@@ -294,6 +301,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://postlake.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/postlake-dev/terms/postlake-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/postlake-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/postlake-dev/privacy/postlake-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/postlake-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/postlake-dev/eligibility/postlake-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/postlake-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/postlake-dev/ai-preferences/postlake-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/postlake-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/postlake-dev/data-license/postlake-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/postlake-dev-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -313,26 +345,67 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: 'PostLake is the social media API and infrastructure for AI agents. It provides a unified REST API and hosted MCP server that lets agents publish, schedule, engage, and measure across nine major social networks through a single interface. Developers can obtain an API key, use bearer token authentication, and leverage features such as idempotent publishing, draft approvals, analytics, and secure credential management. The platform offers a free tier, usage‑based pricing, and enterprise plans, with detailed documentation, pricing, support, and a public OpenAPI specification at https://api.postlake.dev/openapi.json. image: https://postlake.dev/og-image.png?v=2'
+finops:
+- has_sources: true
+  method: derived
+  name: postlake-dev Finops
+  primary_unit: ''
+  service_category: ''
+  slug: postlake-dev-finops
+  template: true
 image: https://postlake.dev/og-image.png?v=2
 json_schemas:
+- name: Comment
+  property_count: 11
+  slug: postlake-dev-comment
+- name: Conversation
+  property_count: 7
+  slug: postlake-dev-conversation
+- name: Credential
+  property_count: 3
+  slug: postlake-dev-credential
 - name: DiscoveredPost
   property_count: 10
   slug: postlake-dev-discovered-post
 - name: MediaAsset
   property_count: 9
   slug: postlake-dev-media-asset
+- name: Message
+  property_count: 6
+  slug: postlake-dev-message
 - name: Metrics
   property_count: 11
   slug: postlake-dev-metrics
+- name: Notification
+  property_count: 10
+  slug: postlake-dev-notification
 - name: PlatformCapabilities
   property_count: 24
   slug: postlake-dev-platform-capabilities
+- name: Platform
+  property_count: 0
+  slug: postlake-dev-platform
 - name: Post
   property_count: 18
   slug: postlake-dev-post
+- name: Profile
+  property_count: 4
+  slug: postlake-dev-profile
+- name: ReadProblem
+  property_count: 3
+  slug: postlake-dev-read-problem
 - name: SocialAccount
   property_count: 10
   slug: postlake-dev-social-account
+- name: SocialActor
+  property_count: 4
+  slug: postlake-dev-social-actor
+- name: WebhookEndpoint
+  property_count: 5
+  slug: postlake-dev-webhook-endpoint
+- name: WebhookEventType
+  property_count: 0
+  slug: postlake-dev-webhook-event-type
 jsonld:
 - class_count: 30
   name: Postlake Dev Context
@@ -347,18 +420,18 @@ modified: '2026-10-31'
 name: postlake-dev
 nav: Providers
 network: true
-overview: 'postlake-dev publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Analytics API, Channels API, and 16 more. Tagged areas include Company, Social Media, AI Agents, MCP, and Software-as-a-Service.
+overview: 'postlake-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account API, Analytics API, Channels API, and 16 more. Tagged areas include Company, Social Media, AI Agents, MCP, and Software-as-a-Service.
 
 
   The postlake-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  postlake-dev''s developer surface includes authentication, changelog, API reference, documentation, getting-started guide, support, engineering blog, and 25 more developer resources.'
+  postlake-dev''s developer surface includes authentication, changelog, API reference, documentation, getting-started guide, support, engineering blog, and 30 more developer resources.'
 plans:
-- name: Postlake Dev Plans Pricing
+- name: postlake-dev Plans Pricing
   plan_count: 4
   slug: postlake-dev-plans-pricing
-random_paper: 7
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -373,24 +446,47 @@ rules:
     warn: 2
   slug: postlake-dev-rules
 score:
-  band: developing
-  composite: 45.8
+  band: strong
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.26
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 61.5
-    developer_ergonomics: 36.2
-    discoverability: 65.0
-    operational_transparency: 18.4
-  previous_composite: 56.8
+    contract_quality: 71.4
+    developer_ergonomics: 54.0
+    discoverability: 75.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -406,22 +502,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/postlake-dev/postlake-dev-2026-11-03T141420.png
 security:
 - kind: authentication
-  name: Postlake Dev Authentication
+  name: postlake-dev Authentication
   slug: postlake-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Postlake Dev Domain Security
+  name: postlake-dev Domain Security
   slug: postlake-dev-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: postlake-dev

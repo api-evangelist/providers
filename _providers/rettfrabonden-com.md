@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 42.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Rettfrabonden Com Agentic Access
+  name: Rett fra Bonden Agentic Access
   operation_count: 14
   slug: rettfrabonden-com-agentic-access
   summary_line: 14 operations · 5 acting
@@ -62,6 +66,7 @@ apis:
   slug: rettfrabonden-com-a2a-api
 - baseURL: https://rettfrabonden.com/api/marketplace
   baseurl_source: declared
+  conformant_ops: 1
   description: The Marketplace API from Rett fra Bonden — 8 operation(s) for marketplace.
   name: Rett fra Bonden Marketplace API
   slug: rettfrabonden-com-marketplace-api
@@ -72,11 +77,13 @@ apis:
   slug: rettfrabonden-com-mcp-api
 - baseURL: https://rettfrabonden.com/api/marketplace
   baseurl_source: declared
+  conformant_ops: 1
   description: The Stats API from Rett fra Bonden — 1 operation(s) for stats.
   name: Rett fra Bonden Stats API
   slug: rettfrabonden-com-stats-api
 - baseURL: https://rettfrabonden.com/api/marketplace
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from Rett fra Bonden — 1 operation(s) for .well known.
   name: Rett fra Bonden .well Known API
   slug: rettfrabonden-com-well-known-api
@@ -259,12 +266,32 @@ common:
   title: ''
   type: Subprocessors
   url: https://rettfrabonden.com/personvern
+- group: commercial
+  href: https://artifacts.apis.io/rettfrabonden-com/terms/rettfrabonden-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rettfrabonden-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rettfrabonden-com/privacy/rettfrabonden-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rettfrabonden-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rettfrabonden-com/eligibility/rettfrabonden-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rettfrabonden-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rettfrabonden-com/ai-preferences/rettfrabonden-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rettfrabonden-com-ai-preferences.yml
 created: '2026-09-19'
 description: 'Rett fra Bonden (rettfrabonden.com) is an open, non-profit discovery layer for local food in Norway — a registry of 1,900+ farms, farm shops, REKO rings, farmers'' markets and cooperatives that is built to be read by AI agents first. It exposes the same producer catalogue through three protocols: a REST API (natural-language and structured search, producer detail, geocoding, an ACP-conformant product feed), a remote MCP server at /mcp with 15 tools including an anonymous shopping-cart and pickup-order flow, and an A2A JSON-RPC endpoint at /a2a described by a signed agent card at /.well-known/agent-card.json. Reads are open without a key; producer registration requires an X-API-Key issued on registration. The code is MIT-licensed at github.com/slookisen/lokal and the platform is operated in Norway by Daniel Fredriksen.'
 finops:
 - has_sources: true
   method: derived
-  name: Rettfrabonden Com Finops
+  name: Rett fra Bonden Finops
   primary_unit: ''
   service_category: ''
   slug: rettfrabonden-com-finops
@@ -279,21 +306,21 @@ modified: '2026-09-19'
 name: Rett fra Bonden
 nav: Providers
 network: true
-overview: 'Rett fra Bonden publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Marketplace API, MCP API, and 4 more. Tagged areas include Local Food, Agriculture, Food, Marketplace, and Directory.
+overview: 'Rett fra Bonden publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including A2a API, Marketplace API, MCP API, and 4 more. Tagged areas include Local Food, Agriculture, Food, Marketplace, and Directory.
 
 
   The Rett fra Bonden catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rett fra Bonden''s developer surface includes pricing, documentation, getting-started guide, API reference, support, signup flow, authentication, and 32 more developer resources.'
+  Rett fra Bonden''s developer surface includes pricing, documentation, getting-started guide, API reference, support, signup flow, authentication, and 36 more developer resources.'
 plans:
-- name: Rettfrabonden Com Plans Pricing
+- name: Rett fra Bonden Plans Pricing
   plan_count: 0
   slug: rettfrabonden-com-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 6
-  name: Rettfrabonden Com Rate Limits
+  name: Rett fra Bonden Rate Limits
   slug: rettfrabonden-com-rate-limits
 rules:
 - authorship: generated
@@ -310,22 +337,39 @@ rules:
   slug: rettfrabonden-com-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.12
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 49.5
-    developer_ergonomics: 35.7
-    discoverability: 75.0
-    operational_transparency: 36.8
+    contract_quality: 56.0
+    developer_ergonomics: 52.4
+    discoverability: 85.0
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -334,7 +378,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 50.0
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -350,21 +394,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/rettfrabonden-com/rettfrabonden-com-2026-10-11T125158.png
 security:
 - kind: authentication
-  name: Rettfrabonden Com Authentication
+  name: Rett fra Bonden Authentication
   slug: rettfrabonden-com-authentication
   summary_line: apiKey/none · 4 schemes
 - kind: domain-security
-  name: Rettfrabonden Com Domain Security
+  name: Rett fra Bonden Domain Security
   slug: rettfrabonden-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

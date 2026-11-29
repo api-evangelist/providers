@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: WPRDC is a regional open data portal led by the University Center for Social and Urban Research (UCSUR) at the University of Pittsburgh, in partnership with Allegheny County and the City of Pittsburgh
@@ -256,20 +260,30 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-pittsburgh/privacy/university-of-pittsburgh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-pittsburgh-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-pittsburgh/ai-preferences/university-of-pittsburgh-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-pittsburgh-ai-preferences.yml
 created: '2026-06-03'
 description: 'The University of Pittsburgh is a public research university in Pittsburgh, Pennsylvania, ranked #271 in the QS World University Rankings 2025. It operates no central developer portal, no API gateway and no institution-wide developer program — developer.pitt.edu and apis.pitt.edu do not resolve, and www.pitt.edu serves neither apis.json nor llms.txt. What it does operate is four unrelated machine-readable surfaces built by four different units that share no identifier, no envelope, no error model and no case convention: Project Tycho, a global epidemiological surveillance API at www.tycho.pitt.edu built in the Public Health Dynamics Laboratory; the Western Pennsylvania Regional Data Center, a CKAN 2.11.6 open data portal led by Pitt''s UCSUR in partnership with Allegheny County and the City of Pittsburgh; the University Library System''s E-Journal Publishing platform, a self-hosted PKP Open Journal Systems estate on ULS''s own machines serving conformant OAI-PMH 2.0 across
   dozens of journals and 14,470 Crossref-registered DOIs; and Pitt Passport, the campus Shibboleth SAML 2.0 identity provider registered in InCommon and eduGAIN. None of the four publishes an OpenAPI, a changelog, a deprecation policy or a status page, and Project Tycho serves a rejected credential with HTTP 200 and an HTML sentence. Two further surfaces carrying Pitt''s name are tenancies rather than Pitt''s engineering: D-Scholarship@Pitt is now a Hyku Commons tenant (d-scholarship.pitt.edu CNAMEs to pittir.hykucommons.org), and PittAPI is an unofficial library written by a student club. This profile was rebuilt on 2026-08-30 under the university pipeline, which settles who operates a surface before saving anything about it.'
 examples:
 - key_count: 11
-  name: University Of Pittsburgh Project Tycho Requests
+  name: University of Pittsburgh Project Tycho Requests
   slug: university-of-pittsburgh-project-tycho-requests
 - key_count: 3
-  name: University Of Pittsburgh Wprdc Ckan Status Show
+  name: University of Pittsburgh Wprdc Ckan Status Show
   slug: university-of-pittsburgh-wprdc-ckan-status-show
 finops:
 - has_sources: true
   method: generated
-  name: University Of Pittsburgh Finops
+  name: University of Pittsburgh Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-pittsburgh-finops
@@ -292,21 +306,21 @@ modified: '2026-09-16'
 name: University of Pittsburgh
 nav: Providers
 network: true
-overview: 'University of Pittsburgh publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data API, Variables API, and 5 more. Tagged areas include University, Higher Education, Education, United States, and Public Research University.
+overview: 'University of Pittsburgh publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Data API, Variables API, and 5 more. Tagged areas include University, Higher Education, Education, United States, and Public Research University.
 
 
   The University of Pittsburgh catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Pittsburgh''s developer surface includes documentation, API reference, status page, support, engineering blog, authentication, code examples, and 36 more developer resources.'
+  University of Pittsburgh''s developer surface includes documentation, API reference, status page, support, engineering blog, authentication, code examples, and 38 more developer resources.'
 plans:
-- name: University Of Pittsburgh Plans Pricing
+- name: University of Pittsburgh Plans Pricing
   plan_count: 2
   slug: university-of-pittsburgh-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 1
-  name: University Of Pittsburgh Rate Limits
+  name: University of Pittsburgh Rate Limits
   slug: university-of-pittsburgh-rate-limits
 rules:
 - authorship: derived
@@ -322,15 +336,26 @@ rules:
     warn: 5
   slug: university-of-pittsburgh-rules
 scopes:
-- name: University Of Pittsburgh Scopes
+- name: University of Pittsburgh Scopes
   scope_count: 0
   slug: university-of-pittsburgh-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.3
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 28.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.68
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
@@ -338,12 +363,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 29.8
     contract_governance: 15.2
-    contract_quality: 24.2
+    contract_quality: 27.6
     developer_ergonomics: 35.7
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -351,7 +376,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.3
+  previous_composite: 29.7
   provenance:
     conformance: derived
     contracts:
@@ -364,9 +389,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -375,11 +400,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-pittsburgh/university-of-pittsburgh-2026-06-20T200224.png
 security:
 - kind: authentication
-  name: University Of Pittsburgh Authentication
+  name: University of Pittsburgh Authentication
   slug: university-of-pittsburgh-authentication
   summary_line: api_key/none/saml · 6 schemes
 - kind: domain-security
-  name: University Of Pittsburgh Domain Security
+  name: University of Pittsburgh Domain Security
   slug: university-of-pittsburgh-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: university-of-pittsburgh

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,16 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://beemaps.com/api/developer
   baseurl_source: declared
+  conformant_ops: 0
   description: Devices, calibration, and query history.
   name: Hivemapper Account API
   slug: hivemapper-account-api
@@ -69,6 +74,7 @@ apis:
   slug: hivemapper-map-features-api
 - baseURL: https://beemaps.com/api/developer
   baseurl_source: declared
+  conformant_ops: 0
   description: Camera calibration data
   name: Hivemapper Devices API
   slug: hivemapper-devices-api
@@ -205,6 +211,31 @@ common:
   title: ''
   type: Discord
   url: https://discord.com/invite/FRWMKyy5v2
+- group: commercial
+  href: https://artifacts.apis.io/hivemapper/terms/hivemapper-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hivemapper-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hivemapper/privacy/hivemapper-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hivemapper-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hivemapper/eligibility/hivemapper-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hivemapper-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hivemapper/ai-preferences/hivemapper-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hivemapper-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hivemapper/data-license/hivemapper-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hivemapper-data-license.yml
 created: '2026-07-17'
 description: Hivemapper (Bee Maps) is a decentralized mapping network that turns a planetary-scale fleet of purpose-built "Bee" dashcams into fresh, structured, queryable street-level data. Contributors passively collect imagery while driving and earn HONEY tokens on Solana; the data is processed through on-device and cloud ML pipelines and delivered to developers as REST APIs. The Bee Maps Developer API offers a Street-Level Imagery API, a Map Features API (ML-detected signs, hydrants, lane lines and more), an AI Event Videos API (harsh braking, swerving, violations with synchronized sensor data), and Burst on-demand mapping, plus Edge AI for deploying custom ML workloads to cameras. Enterprise customers include HERE Technologies, Lyft, Mapbox, and Volkswagen. Billing is consumption-based (API credits plus per-view metering).
 finops:
@@ -225,18 +256,18 @@ modified: '2026-07-19'
 name: Hivemapper
 nav: Providers
 network: true
-overview: 'Hivemapper publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, AI Events API, Bursts API, and 3 more. Tagged areas include Company, Logistics, Mapping, Geospatial, and Imagery.
+overview: 'Hivemapper publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, AI Events API, Bursts API, and 3 more. Tagged areas include Company, Logistics, Mapping, Geospatial, and Imagery.
 
 
   The Hivemapper catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hivemapper''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 19 more developer resources.'
+  Hivemapper''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 24 more developer resources.'
 plans:
 - name: Hivemapper Plans Pricing
   plan_count: 6
   slug: hivemapper-plans-pricing
-random_paper: 17
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -252,23 +283,40 @@ rules:
   slug: hivemapper-rules
 score:
   band: strong
-  composite: 54.6
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.86
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 45.6
+    contract_quality: 49.7
     developer_ergonomics: 80.4
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 53.8
+    operational_transparency: 4.8
+  previous_composite: 54.9
   provenance:
     conformance: derived
     contracts:
@@ -283,9 +331,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

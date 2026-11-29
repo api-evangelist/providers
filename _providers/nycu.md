@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Anonymous OAI-PMH 2.0 metadata-harvesting endpoint over the NYCU Dataverse research-data repository ("NYCU Dataverse Dataverse OAI Archive"). Verified with verb=Identify on 2026-09-01. Serves Datacite
@@ -154,20 +158,30 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/nycu/terms/nycu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nycu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nycu/eligibility/nycu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nycu-eligibility.yml
 created: '2026-06-03'
 description: 'National Yang Ming Chiao Tung University (NYCU) is a public research university in Hsinchu and Taipei, Taiwan, formed in 2021 from the merger of National Yang-Ming University and National Chiao Tung University. Its programmable footprint is small but genuinely its own in one place: the NYCU OAuth service at id.nycu.edu.tw, an OAuth 2.0 (RFC 6749) authorization server run by the university''s Information Technology Service Center that lets approved applications authenticate NYCU single sign-on users and read three consented identity attributes. It is documented publicly, in Chinese and English, with its own terms of service and issue tracker, and it is the only contract in this repo NYCU actually engineered. Everything else is a relationship rather than an interface the university wrote. NYCU self-hosts a Dataverse research-data repository and a DSpace institutional repository on its own network, and both expose an anonymous OAI-PMH 2.0 harvesting endpoint that is institution-operated
   — but the REST contracts underneath them belong to the Dataverse Project and DSpace, not to NYCU. Library discovery is an Ex Libris Primo tenancy. NYCU is a DataCite direct member in its own name, minting DOIs on prefix 10.57770 through its "NYCU Research Data Service" repository, and is registered in ROR. There is no central developer portal, no open-data portal, no course or timetable API, no OpenID Connect discovery document, and no publicly discoverable Shibboleth or SAML identity provider. The course registration and timetable systems are human web applications behind institutional login.'
 examples:
 - key_count: 3
-  name: Nycu Oauth Profile Example
+  name: National Yang Ming Chiao Tung University Oauth Profile Example
   slug: nycu-oauth-profile-example
 - key_count: 3
-  name: Nycu Oauth Token Example
+  name: National Yang Ming Chiao Tung University Oauth Token Example
   slug: nycu-oauth-token-example
 finops:
 - has_sources: true
   method: generated
-  name: Nycu Finops
+  name: National Yang Ming Chiao Tung University Finops
   primary_unit: ''
   service_category: Education
   slug: nycu-finops
@@ -185,21 +199,21 @@ modified: '2026-09-16'
 name: National Yang Ming Chiao Tung University
 nav: Providers
 network: true
-overview: 'National Yang Ming Chiao Tung University publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Profile API, O Auth API, and 7 more. Tagged areas include Education, Higher Education, University, Taiwan, and Identity.
+overview: 'National Yang Ming Chiao Tung University publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Profile API, O Auth API, and 7 more. Tagged areas include Education, Higher Education, University, Taiwan, and Identity.
 
 
   The National Yang Ming Chiao Tung University catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  National Yang Ming Chiao Tung University''s developer surface includes documentation, API reference, support, and 16 more developer resources.'
+  National Yang Ming Chiao Tung University''s developer surface includes documentation, API reference, support, and 18 more developer resources.'
 plans:
-- name: Nycu Plans Pricing
+- name: National Yang Ming Chiao Tung University Plans Pricing
   plan_count: 2
   slug: nycu-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Nycu Rate Limits
+  name: National Yang Ming Chiao Tung University Rate Limits
   slug: nycu-rate-limits
 rules:
 - authorship: generated
@@ -214,15 +228,32 @@ rules:
     warn: 4
   slug: nycu-rules
 scopes:
-- name: Nycu Scopes
+- name: National Yang Ming Chiao Tung University Scopes
   scope_count: 3
   slug: nycu-scopes
   summary_line: 3 scopes
 score:
   band: thin
-  composite: 28.8
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.71
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 46.0
     catalog_earned_first_party: 0.0
     catalog_gap: 69.0
@@ -230,12 +261,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 29.8
     contract_governance: 7.6
-    contract_quality: 19.1
+    contract_quality: 20.8
     developer_ergonomics: 42.9
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -243,7 +274,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 28.8
+  previous_composite: 28.7
   provenance:
     conformance: derived
     contracts:
@@ -256,9 +287,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -266,11 +297,11 @@ score:
 screenshot: https://apis.io/screenshots/nycu/nycu-2026-06-20T190547.png
 security:
 - kind: authentication
-  name: Nycu Authentication
+  name: National Yang Ming Chiao Tung University Authentication
   slug: nycu-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Nycu Domain Security
+  name: National Yang Ming Chiao Tung University Domain Security
   slug: nycu-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: nycu

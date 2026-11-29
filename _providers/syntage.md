@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 40.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 45
+- acting_count: 44
   human_in_the_loop: 1
   name: Syntage Agentic Access
   operation_count: 176
   slug: syntage-agentic-access
-  summary_line: 176 operations · 45 acting · 1 human-in-the-loop
+  summary_line: 176 operations · 44 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.syntage.com
@@ -735,6 +740,31 @@ common:
   title: ''
   type: Website
   url: https://www.syntage.com
+- group: commercial
+  href: https://artifacts.apis.io/syntage/terms/syntage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/syntage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/syntage/privacy/syntage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/syntage-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/syntage/compliance/syntage-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/syntage-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/syntage/eligibility/syntage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/syntage-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/syntage/data-license/syntage-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/syntage-data-license.yml
 created: '2026-07-17'
 description: Syntage is a Mexican fintech data platform that aggregates business and fiscal data from official Mexican sources (the SAT tax authority, RPC, RUG, credit bureaus / Buro de Credito, and blacklists) into a single API and dashboard. Financial institutions use it to analyze credit risk, verify CFDI invoices for factoring operations, run KYB/KYC/PLD compliance checks, and monitor taxpayer data changes in real time. Data is consumable via a REST API (JSON-LD / Hydra), an app dashboard, PDF reports, and Excel exports. Reported scale includes 300+ financial-institution clients and billions of transactions processed. ISO/IEC 27001:2022 certified.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/syntage.png
@@ -743,14 +773,14 @@ modified: '2026-07-21'
 name: Syntage
 nav: Providers
 network: true
-overview: 'Syntage publishes 65 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts Payable Insight API, Accounts Receivable Insight API, Background Checks API, and 62 more. Tagged areas include Company, Fintech, Mexico, Credit Risk, and Financial Data.
+overview: 'Syntage publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including Accounts Payable Insight API, Accounts Receivable Insight API, Background Checks API, and 62 more. Tagged areas include Company, Fintech, Mexico, Credit Risk, and Financial Data.
 
 
   The Syntage catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Syntage''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, support, and 28 more developer resources.'
-random_paper: 19
+  Syntage''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, support, and 33 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -765,23 +795,40 @@ rules:
     warn: 15
   slug: syntage-rules
 score:
-  band: developing
-  composite: 53.9
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.78
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 68.6
+    contract_quality: 70.2
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -789,7 +836,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 52.5
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -805,9 +852,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

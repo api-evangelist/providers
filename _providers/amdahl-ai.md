@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-06'
+  score: 47.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for Amdahl, an eval harness for GTM outputs. Provides Evals, Search, and Agents surfaces.
@@ -51,7 +55,7 @@ apis:
   description: 'REST API for Amdahl, an eval harness for GTM outputs. Three surfaces: **Evals** grades what your agents write against your own customer conversations, **Search** answers questions over the same corpus'
   name: Amdahl Platform API API
   slug: amdahl-platform-api-api
-artifact_total: 9
+artifact_total: 10
 common:
 - group: design
   href: https://artifacts.apis.io/amdahl-ai/rules/amdahl-ai-rules.yml
@@ -214,6 +218,36 @@ common:
   title: ''
   type: Support
   url: https://amdahl.ai/support
+- group: commercial
+  href: https://artifacts.apis.io/amdahl-ai/terms/amdahl-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amdahl-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amdahl-ai/privacy/amdahl-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amdahl-ai-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/amdahl-ai/deprecation/amdahl-ai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/amdahl-ai-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amdahl-ai/compliance/amdahl-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amdahl-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amdahl-ai/eligibility/amdahl-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amdahl-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/amdahl-ai/data-license/amdahl-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amdahl-ai-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -229,27 +263,35 @@ coverage:
   state: gated
 created: '2026-11-01'
 description: Amdahl provides AI-powered marketing automation, offering a one‑click plugin for Claude and ChatGPT that connects to its platform via a custom connector. The service includes an optimizer skill, a suite of cookbooks, and a REST API for message grading, prompt improvement, and research. Amdahl aims to help businesses generate better content, improve outreach, and streamline GTM workflows through AI assistance.
+finops:
+- has_sources: true
+  method: derived
+  name: Amdahl Finops
+  primary_unit: ''
+  service_category: ''
+  slug: amdahl-ai-finops
+  template: true
 image: https://amdahl.ai/opengraph-image
 layout: provider
 modified: '2026-11-01'
 name: Amdahl
 nav: Providers
 network: true
-overview: 'Amdahl publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Platform API API, and 1 more. Tagged areas include Artificial Intelligence, Marketing, Automation, GPT, and Plugins.
+overview: 'Amdahl publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Platform API API, and 1 more. Tagged areas include Artificial Intelligence, Marketing, Automation, GPT, and Plugins.
 
 
   The Amdahl catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Amdahl''s developer surface includes CLI, changelog, authentication, getting-started guide, API reference, documentation, pricing, and 28 more developer resources.'
+  Amdahl''s developer surface includes CLI, changelog, authentication, getting-started guide, API reference, documentation, pricing, and 34 more developer resources.'
 plans:
-- name: Amdahl Ai Plans Pricing
+- name: Amdahl Plans Pricing
   plan_count: 5
   slug: amdahl-ai-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Amdahl Ai Rate Limits
+  name: Amdahl Rate Limits
   slug: amdahl-ai-rate-limits
 rules:
 - authorship: generated
@@ -265,24 +307,47 @@ rules:
     warn: 0
   slug: amdahl-ai-rules
 score:
-  band: developing
-  composite: 43.2
+  band: strong
+  composite: 57.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.24
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 34
     catalog_earned: 66.0
     catalog_earned_first_party: 24.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.6
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 80.9
     contract_governance: 19.7
-    contract_quality: 24.0
-    developer_ergonomics: 41.7
-    discoverability: 66.1
-    operational_transparency: 48.7
-  previous_composite: 54.8
+    contract_quality: 28.6
+    developer_ergonomics: 64.3
+    discoverability: 83.9
+    operational_transparency: 64.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.2
   provenance:
     conformance: derived
     mcp: derived
@@ -291,29 +356,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Amdahl Ai Authentication
+  name: Amdahl Authentication
   slug: amdahl-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Amdahl Ai Domain Security
+  name: Amdahl Domain Security
   slug: amdahl-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amdahl Ai Vulnerability Disclosure
+  name: Amdahl Vulnerability Disclosure
   slug: amdahl-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amdahl Ai Trust Center
+  name: Amdahl Trust Center
   slug: amdahl-ai-trust-center
   summary_line: SOC 2, GDPR
 slug: amdahl-ai

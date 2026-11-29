@@ -1,13 +1,13 @@
 ---
 access_model:
-  confidence: low
-  label: Requires approval
-  onboarding: approval
-  pricing: unknown
+  confidence: high
+  label: NHS partner conformance (IM1 / GP Connect / TPP Integration Request)
+  onboarding: unknown
+  pricing: enterprise
   public: false
   source:
-  - authentication
-  - security
+  - integration-request
+  - im1-pairing
   trial: false
   try_now: false
 agent_readiness:
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: TPP's local client-integration interface allowing an approved third-party application to interact with a running SystmOne client. Communication is performed with XML documents (validated against publi
@@ -130,6 +134,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/tpp-systmone-llms.txt
+- group: other
+  href: https://artifacts.apis.io/tpp-systmone/privacy/tpp-systmone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tpp-systmone-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tpp-systmone/compliance/tpp-systmone-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tpp-systmone-compliance.yml
 created: '2026-07-24'
 description: TPP (The Phoenix Partnership) is a UK healthcare software company founded in 1997 and headquartered in Leeds, England. Its flagship clinical system, SystmOne, is one of the two dominant GP electronic health record platforms in England (alongside EMIS Web) and holds more than 61 million patient records shared across the NHS, serving over 300,000 users and 7,800+ organisations spanning general practice, hospitals, urgent care, mental health, community, and social care. TPP does not operate a public self-serve developer portal; integration is a gated, partner-conformance process. Third parties integrate with SystmOne through NHS England's Interface Mechanism 1 (IM1 Transaction, Bulk, and Patient Facing Services APIs) and the national GP Connect FHIR programme, both governed by the Digital Care Services (DCS) framework and a Supplier Conformance Assessment List (SCAL) approved by NHS England. TPP additionally publishes its own downloadable interface specifications - the SystmOne
   Client Integration API (XML over a TCP socket), a Patient Facing Services (PFS) API, a Generic HTML API, and a Telephony API - and a formal Integration Request process. Home market is the United Kingdom, exclusively within the NHS.
@@ -142,13 +156,24 @@ network: true
 overview: 'TPP (SystmOne) is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, United Kingdom, Electronic Health Records, FHIR, and HL7.
 
 
-  TPP (SystmOne)''s developer surface includes documentation, getting-started guide, engineering blog, support, authentication, and 11 more developer resources.'
-random_paper: 11
+  TPP (SystmOne)''s developer surface includes documentation, getting-started guide, engineering blog, support, authentication, and 13 more developer resources.'
+random_paper: 9
 score:
   band: emerging
-  composite: 23.3
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 12.1
+      score: 21.5
+      weight: 0.15
+    base: 23.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.62
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -156,12 +181,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 9.2
+    access_clarity: 16.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 51.2
     discoverability: 69.6
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -170,7 +195,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 23.3
+  previous_composite: 24.6
   provenance:
     conformance: first-party
   regulatory:
@@ -179,8 +204,8 @@ score:
     regime: Health
     regime_id: health
     score: 21.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -189,11 +214,11 @@ score:
 screenshot: https://apis.io/screenshots/tpp-systmone/tpp-systmone-2026-09-02T164009.png
 security:
 - kind: authentication
-  name: Tpp Systmone Authentication
+  name: TPP (SystmOne) Authentication
   slug: tpp-systmone-authentication
   summary_line: mutualTLS/nhs-jwt/approval-gated-socket · 3 schemes
 - kind: domain-security
-  name: Tpp Systmone Domain Security
+  name: TPP (SystmOne) Domain Security
   slug: tpp-systmone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tpp-systmone

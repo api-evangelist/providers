@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.1
-  scored_at: '2026-11-06'
+  score: 56.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 60
+- acting_count: 72
   human_in_the_loop: 13
-  name: Anchorbrowser Agentic Access
-  operation_count: 98
+  name: Anchor Browser Agentic Access
+  operation_count: 123
   slug: anchorbrowser-agentic-access
-  summary_line: 98 operations · 60 acting · 13 human-in-the-loop
+  summary_line: 123 operations · 72 acting · 13 human-in-the-loop
 api_count: 1
 apis:
 - description: The Anchor Browser REST API exposes cloud browser sessions for AI agents. It covers session lifecycle (create, async create, status, end, list history), batch session creation (up to 5,000 simultaneou
@@ -146,7 +150,27 @@ apis:
   description: The Tools API from Anchor Browser — 4 operation(s) for tools.
   name: Anchor Browser Tools API
   slug: anchorbrowser-tools-api
-artifact_total: 67
+- baseURL: https://api.anchorbrowser.io
+  baseurl_source: declared
+  description: The Agent Access API from Anchor Browser — 3 operation(s) for agent access.
+  name: Anchor Browser Agent Access API
+  slug: anchorbrowser-agent-access-api
+- baseURL: https://api.anchorbrowser.io
+  baseurl_source: declared
+  description: The Volume Files API from Anchor Browser — 6 operation(s) for volume files.
+  name: Anchor Browser Volume Files API
+  slug: anchorbrowser-volume-files-api
+- baseURL: https://api.anchorbrowser.io
+  baseurl_source: declared
+  description: The Volumes API from Anchor Browser — 3 operation(s) for volumes.
+  name: Anchor Browser Volumes API
+  slug: anchorbrowser-volumes-api
+- baseURL: https://api.anchorbrowser.io
+  baseurl_source: declared
+  description: The Webhooks API from Anchor Browser — 5 operation(s) for webhooks.
+  name: Anchor Browser Webhooks API
+  slug: anchorbrowser-webhooks-api
+artifact_total: 71
 collections:
 - collection_type: open
   name: AnchorBrowser Agentic capabilities API
@@ -307,6 +331,16 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.anchorbrowser.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/anchorbrowser/terms/anchorbrowser-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anchorbrowser-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/anchorbrowser/data-license/anchorbrowser-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anchorbrowser-data-license.yml
 created: '2026-05-23'
 description: Anchor Browser is an AI-native cloud browser infrastructure platform that lets AI agents interact with the web the same way a human would. It provides hosted, isolated Chromium sessions ("Anchor Chromium"), built-in stealth and bot-evasion tuning, an authentication layer (OmniConnect) for managing logged-in user credentials, a built-in enterprise VPN, residential and sticky-IP proxies, a Web Action Cache that hardens flaky workflows into deterministic code, and a REST API plus SDKs for Playwright, Puppeteer, MCP, LangChain, and CrewAI. The platform is positioned as the sandbox runtime for agentic browser automation.
 features:
@@ -331,7 +365,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Anchorbrowser Finops
+  name: Anchor Browser Finops
   primary_unit: ''
   service_category: API
   slug: anchorbrowser-finops
@@ -362,21 +396,21 @@ modified: '2026-09-16'
 name: Anchor Browser
 nav: Providers
 network: true
-overview: 'Anchor Browser publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agentic capabilities API, AI Tools API, Applications API, and 17 more. Tagged areas include Browser Infrastructure, AI Agents, Cloud Browser, Browser Automation, and Sandbox.
+overview: 'Anchor Browser publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Agentic capabilities API, AI Tools API, Applications API, and 21 more. Tagged areas include Browser Infrastructure, AI Agents, Cloud Browser, Browser Automation, and Sandbox.
 
 
   The Anchor Browser catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Anchor Browser''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, developer console, engineering blog, and 17 more developer resources.'
+  Anchor Browser''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, developer console, engineering blog, and 19 more developer resources.'
 plans:
-- name: Anchorbrowser Plans Pricing
+- name: Anchor Browser Plans Pricing
   plan_count: 1
   slug: anchorbrowser-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 2
-  name: Anchorbrowser Rate Limits
+  name: Anchor Browser Rate Limits
   slug: anchorbrowser-rate-limits
 rules:
 - authorship: generated
@@ -393,29 +427,52 @@ rules:
   slug: anchorbrowser-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 46.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 44.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.39
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 40.5
     catalog_earned_first_party: 0.0
     catalog_gap: 74.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 55.4
+    contract_quality: 59.8
     developer_ergonomics: 59.5
     discoverability: 66.7
-    operational_transparency: 26.3
-  previous_composite: 45.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 43.6
+      marker_coverage: 0.0
       total: 39
     mcp: first-party
   regulatory:
@@ -423,9 +480,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -433,15 +490,15 @@ score:
 screenshot: https://apis.io/screenshots/anchorbrowser/anchorbrowser-2026-06-20T171955.png
 security:
 - kind: authentication
-  name: Anchorbrowser Authentication
+  name: Anchor Browser Authentication
   slug: anchorbrowser-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Anchorbrowser Domain Security
+  name: Anchor Browser Domain Security
   slug: anchorbrowser-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Anchorbrowser Trust Center
+  name: Anchor Browser Trust Center
   slug: anchorbrowser-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: anchorbrowser

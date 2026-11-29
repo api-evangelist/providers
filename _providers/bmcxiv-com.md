@@ -14,8 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: true
@@ -24,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 45.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://breach402.bmcxiv.com
@@ -145,7 +148,7 @@ description: 'BMC XIV operates Breach402, an agent-native breach-intelligence se
 finops:
 - has_sources: true
   method: derived
-  name: Bmcxiv Com Finops
+  name: BMC XIV Finops
   primary_unit: check
   service_category: ''
   slug: bmcxiv-com-finops
@@ -159,7 +162,7 @@ modified: '2026-09-19'
 name: BMC XIV
 nav: Providers
 network: true
-overview: 'BMC XIV publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Discovery API, Owner Verification API, and Paid Check API. Tagged areas include Company, Security, Cybersecurity, Breach Intelligence, and Identity Protection.
+overview: 'BMC XIV publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Discovery API, Owner Verification API, and Paid Check API. Tagged areas include Company, Security, Cybersecurity, Breach Intelligence, and Identity Protection.
 
 
   The BMC XIV catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -167,13 +170,13 @@ overview: 'BMC XIV publishes 3 API contracts indexed on the [APIs.io](https://ap
 
   BMC XIV''s developer surface includes pricing, documentation, API reference, getting-started guide, and 13 more developer resources.'
 plans:
-- name: Bmcxiv Com Plans Pricing
+- name: BMC XIV Plans Pricing
   plan_count: 1
   slug: bmcxiv-com-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Bmcxiv Com Rate Limits
+  name: BMC XIV Rate Limits
   slug: bmcxiv-com-rate-limits
 rules:
 - authorship: generated
@@ -190,23 +193,40 @@ rules:
   slug: bmcxiv-com-rules
 score:
   band: developing
-  composite: 42.5
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.09
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 50.5
     catalog_earned_first_party: 8.0
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 52.2
+    contract_quality: 59.0
     developer_ergonomics: 54.8
     discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 42.3
+  previous_composite: 40.1
   provenance:
     conformance: derived
     contracts:
@@ -221,21 +241,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/bmcxiv-com/bmcxiv-com-2026-10-11T183856.png
 security:
 - kind: authentication
-  name: Bmcxiv Com Authentication
+  name: BMC XIV Authentication
   slug: bmcxiv-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Bmcxiv Com Domain Security
+  name: BMC XIV Domain Security
   slug: bmcxiv-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

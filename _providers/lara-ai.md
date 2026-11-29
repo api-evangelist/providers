@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -94,6 +98,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/lara-ai-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/lara-ai/privacy/lara-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lara-ai-privacy-policy.yml
 created: '2026-07-17'
 description: 'Lara AI is an AI agent for People and HR teams, built by SIGMA PEOPLE S.R.L. in Argentina and sold across Latin America. Lara talks to every employee in the messaging tools they already use — WhatsApp, Slack, Microsoft Teams and Google Chat — and covers five modules: Employee Experience (continuous listening, custom surveys and people analytics), Helpdesk (an AI help desk the company says automates over 80% of employee FAQs and requests), Onboarding (end-to-end automated flows for new hires), Comunicaciones (personalised, scheduled and segmented employee communications) and People Analytics (dashboards and reports built from people data). It integrates with HR platforms including SAP, BambooHR, Oracle, Buk, Humand, Mandu and Rex+, and targets retail, consumer goods, technology, consulting, banking and finance, education and manufacturing. Lara AI publishes a marketing site, a Spanish help centre and a real llms.txt, but no public API program — there is no developer portal,
   API reference, OpenAPI definition or SDK.'
@@ -106,13 +115,24 @@ network: true
 overview: 'Lara AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Human Resources, Employee Experience, People Analytics, and Onboarding.
 
 
-  Lara AI''s developer surface includes engineering blog, support, and 10 more developer resources.'
-random_paper: 15
+  Lara AI''s developer surface includes engineering blog, support, and 11 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 12.1
+  composite: 12.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.8
+      score: 8.2
+      weight: 0.15
+    base: 14.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.86
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -120,18 +140,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 12.1
+  previous_composite: 12.9
   provenance:
     conformance: first-party
   regulatory:
@@ -139,9 +159,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -150,7 +170,7 @@ score:
 screenshot: https://apis.io/screenshots/lara-ai/lara-ai-2026-07-25T224533.png
 security:
 - kind: domain-security
-  name: Lara Ai Domain Security
+  name: Lara AI Domain Security
   slug: lara-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: lara-ai

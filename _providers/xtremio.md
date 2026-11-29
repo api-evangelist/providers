@@ -31,10 +31,10 @@ name: XtremIO
 nav: Providers
 network: true
 overview: XtremIO is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Storage, Flash Storage, Enterprise Storage, and Data Center.
-random_paper: 8
+random_paper: 22
 security:
 - kind: domain-security
-  name: Xtremio Domain Security
+  name: XtremIO Domain Security
   slug: xtremio-domain-security
   summary_line: DMARC
 slug: xtremio

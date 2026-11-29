@@ -1,0 +1,240 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 14.5
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: Get the ieUnit value, its history and the whole basket as open JSON – free of charge, no key, embeddable anywhere.
+  name: ieUnit API
+  slug: ieunit-api
+- description: 'ieUnit API as documented publicly: 8 operations. Contract generated from the documentation by API Evangelist (2026-11-12); not the provider''s own document.'
+  name: ieUnit API
+  slug: ieunit-org-api
+artifact_total: 9
+common:
+- group: design
+  href: https://artifacts.apis.io/ieunit-org/rules/ieunit-org-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ieunit-org-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ieunit-org/json-ld/ieunit-org-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ieunit-org-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ieunit-org/vocabulary/ieunit-org-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ieunit-org-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/ieunit-org/data-model/ieunit-org-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ieunit-org-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/ieunit-org/conformance/ieunit-org-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ieunit-org-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/ieunit-org/llms/ieunit-org-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ieunit-org-llms.txt
+- group: other
+  href: https://artifacts.apis.io/ieunit-org/hosts/ieunit-org-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ieunit-org-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/ieunit-org/security/ieunit-org-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/ieunit-org-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://ieunit.org/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://ieunit.org/en/documentation/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://ieunit.org/en/api/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://ieunit.org/en/
+- group: operate
+  title: ''
+  type: Support
+  url: https://ieunit.org/en/receipts/
+coverage:
+  checked: '2026-11-12'
+  detail: The provider offers an open API described in HTML but no machine‑readable OpenAPI/AsyncAPI/GraphQL spec is published.
+  evidence:
+  - status: 200
+    url: https://ieunit.org/en/api/
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-12'
+description: ieUnit provides a neutral reference value based on the nine most important currencies, crypto assets and precious metals. It offers an open API and widgets to embed value charts and daily receipts, supporting transparent, rule‑based measurement without relying on any single currency or stablecoin. The service is part of the ieWerk umbrella and is backed by the ieCommunity, ieEdge and Infinity‑Economics initiatives.
+image: https://ieunit.org/assets/img/ieUnit-og.png
+json_schemas:
+- name: GetApiV1BasketPhpResponse
+  property_count: 6
+  slug: ieunit-org-get-api-v1-basket-php-response
+- name: GetApiV1ComponentsPhpResponse
+  property_count: 5
+  slug: ieunit-org-get-api-v1-components-php-response
+- name: GetApiV1HistoryPhpResponse
+  property_count: 5
+  slug: ieunit-org-get-api-v1-history-php-response
+- name: GetApiV1ReceiptPhpResponse
+  property_count: 7
+  slug: ieunit-org-get-api-v1-receipt-php-response
+jsonld:
+- class_count: 4
+  name: Ieunit Org Context
+  property_count: 19
+  slug: ieunit-org-context
+layout: provider
+modified: '2026-11-12'
+name: ieUnit
+nav: Providers
+network: true
+overview: 'ieUnit is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Cryptocurrency, Precious Metals, OpenAPI, and Data Visualization.
+
+
+  The ieUnit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  ieUnit''s developer surface includes documentation, API reference, getting-started guide, support, and 9 more developer resources.'
+random_paper: 13
+rules:
+- authorship: generated
+  effective_rule_count: 79
+  extends:
+  - spectral:oas
+  name: ieUnit API Rules
+  rule_count: 38
+  severity_counts:
+    error: 34
+    hint: 0
+    info: 3
+    warn: 1
+  slug: ieunit-org-rules
+score:
+  band: emerging
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 21.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.3
+  coverage:
+    artifact_dirs: 16
+    catalog_earned: 54.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 60.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 0.0
+    contract_governance: 22.0
+    contract_quality: 24.4
+    developer_ergonomics: 33.3
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 20.3
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: ieUnit Domain Security
+  slug: ieunit-org-domain-security
+  summary_line: TLSv1.3
+slug: ieunit-org
+tags:
+- Finance
+- Cryptocurrency
+- Precious Metals
+- OpenAPI
+- Data Visualization
+- Company
+website: https://ieunit.org/
+---

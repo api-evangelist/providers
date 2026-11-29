@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: derived
@@ -20,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 43.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 115
-  human_in_the_loop: 3
-  name: Manylives Me Agentic Access
+- acting_count: 114
+  human_in_the_loop: 2
+  name: manylives-me Agentic Access
   operation_count: 208
   slug: manylives-me-agentic-access
-  summary_line: 208 operations · 115 acting · 3 human-in-the-loop
+  summary_line: 208 operations · 114 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.manylives.me
@@ -54,6 +59,7 @@ apis:
   slug: manylives-me-buyers-api
 - baseURL: https://api.manylives.me
   baseurl_source: declared
+  conformant_ops: 0
   description: The discovery API from manylives-me — 15 operation(s) for discovery.
   name: manylives-me Discovery API
   slug: manylives-me-discovery-api
@@ -205,6 +211,26 @@ common:
   title: ''
   type: Support
   url: https://manylives.me/faq
+- group: commercial
+  href: https://artifacts.apis.io/manylives-me/terms/manylives-me-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/manylives-me-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/manylives-me/privacy/manylives-me-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/manylives-me-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/manylives-me/eligibility/manylives-me-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/manylives-me-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/manylives-me/ai-preferences/manylives-me-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/manylives-me-ai-preferences.yml
 created: '2026-10-30'
 description: ManyLives provides pay-per-call AI agent tools, enabling developers to integrate human-friendly, crypto-backed services such as web search, text classification, translation, and data extraction. Users can make a single HTTP call per tool without accounts or API keys, with free daily quotas and paid options on Base or Solana networks. The platform emphasizes live payments where buyers fund tasks in crypto before work starts, and sellers are paid after verification, ensuring trust and transparency for AI-driven workflows.
 image: https://manylives.me/icon-512.png
@@ -241,14 +267,14 @@ modified: '2026-10-30'
 name: manylives-me
 nav: Providers
 network: true
-overview: 'manylives-me publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buyers API, Discovery API, Members API, and 2 more. Tagged areas include Company, Artificial Intelligence, Payments, Cryptocurrency, and Tools.
+overview: 'manylives-me publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Buyers API, Discovery API, Members API, and 2 more. Tagged areas include Company, Artificial Intelligence, Payments, Cryptocurrency, and Tools.
 
 
   The manylives-me catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  manylives-me''s developer surface includes authentication, documentation, API reference, pricing, support, and 23 more developer resources.'
-random_paper: 15
+  manylives-me''s developer surface includes authentication, documentation, API reference, pricing, support, and 27 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -263,30 +289,47 @@ rules:
     warn: 1
   slug: manylives-me-rules
 score:
-  band: thin
-  composite: 35.2
+  band: developing
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 19.5
+      score: 25.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.55
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 62.1
-    developer_ergonomics: 24.4
-    discoverability: 75.0
-    operational_transparency: 13.2
+    contract_quality: 69.6
+    developer_ergonomics: 35.1
+    discoverability: 85.0
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.7
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,25 +345,25 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/manylives-me/manylives-me-2026-11-03T135321.png
 security:
 - kind: authentication
-  name: Manylives Me Authentication
+  name: manylives-me Authentication
   slug: manylives-me-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Manylives Me Domain Security
+  name: manylives-me Domain Security
   slug: manylives-me-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Manylives Me Vulnerability Disclosure
+  name: manylives-me Vulnerability Disclosure
   slug: manylives-me-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

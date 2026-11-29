@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.7
-  scored_at: '2026-11-06'
+  score: 12.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://agentlot.io
@@ -100,7 +104,7 @@ overview: 'AgentLot is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   The AgentLot catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 19
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -116,9 +120,20 @@ rules:
   slug: agentlot-io-rules
 score:
   band: emerging
-  composite: 11.2
+  composite: 11.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    base: 13.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.42
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
@@ -128,11 +143,17 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 10.7
+    contract_quality: 12.2
     developer_ergonomics: 0.0
-    discoverability: 66.1
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 11.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 11.4
   provenance:
     conformance: derived
     contracts:
@@ -146,9 +167,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -156,7 +177,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Agentlot Io Domain Security
+  name: AgentLot Domain Security
   slug: agentlot-io-domain-security
   summary_line: TLSv1.3
 slug: agentlot-io

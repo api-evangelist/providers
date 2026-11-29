@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 61
-  human_in_the_loop: 1
-  name: University Of Washington Agentic Access
+  human_in_the_loop: 0
+  name: University of Washington Agentic Access
   operation_count: 157
   slug: university-of-washington-agentic-access
-  summary_line: 157 operations · 61 acting · 1 human-in-the-loop
+  summary_line: 157 operations · 61 acting
 api_count: 10
 apis:
 - description: Enterprise Web Services (EWS) is UW-IT's secure collection of REST/SOAP web services that let enterprise business applications access commonly shared source data in a scalable, real-time, highly avail
@@ -190,8 +194,8 @@ apis:
   description: UW Enterprise Web Services Version API — a discovery resource published at the root of both the Student Web Service and the IdCard Web Service. Per-path servers[] in the specification record which hos
   name: UW Enterprise Web Services Version API
   slug: university-of-washington-version-api
-- baseURL: https://mango.u.washington.edu:646/registry/v3
-  baseurl_source: declared
+- baseURL: https://mango.u.washington.edu:646/registry/v2
+  baseurl_source: contract
   description: The Account API from University of Washington — 3 operation(s) for account.
   name: University of Washington Account API
   slug: university-of-washington-account-api
@@ -235,18 +239,18 @@ apis:
   description: The account.subscription.rule API from University of Washington — 1 operation(s) for account.subscription.rule.
   name: University of Washington Account.subscription.rule API
   slug: university-of-washington-account-subscription-rule-api
-- baseURL: https://mango.u.washington.edu:646/registry/v3
-  baseurl_source: declared
+- baseURL: https://taws.s.uw.edu:716/token/v2
+  baseurl_source: contract
   description: The Auth API from University of Washington — 1 operation(s) for auth.
   name: University of Washington Auth API
   slug: university-of-washington-auth-api
-- baseURL: https://mango.u.washington.edu:646/registry/v3
-  baseurl_source: declared
+- baseURL: https://taws.s.uw.edu:716/token/v2
+  baseurl_source: contract
   description: The Crn API from University of Washington — 1 operation(s) for crn.
   name: University of Washington Crn API
   slug: university-of-washington-crn-api
-- baseURL: https://mango.u.washington.edu:646/registry/v3
-  baseurl_source: declared
+- baseURL: https://mango.u.washington.edu:646/registry/v2
+  baseurl_source: contract
   description: The D_subscription.compat API from University of Washington — 1 operation(s) for d_subscription.compat.
   name: University of Washington D Subscription.compat API
   slug: university-of-washington-d-subscription-compat-api
@@ -320,23 +324,23 @@ apis:
   description: The entity.verify API from University of Washington — 1 operation(s) for entity.verify.
   name: University of Washington Entity.verify API
   slug: university-of-washington-entity-verify-api
-- baseURL: https://mango.u.washington.edu:646/registry/v3
-  baseurl_source: declared
+- baseURL: https://groups.uw.edu/group_sws/v3
+  baseurl_source: contract
   description: Group information--except membership
   name: University of Washington Groups API
   slug: university-of-washington-groups-api
-- baseURL: https://mango.u.washington.edu:646/registry/v3
-  baseurl_source: declared
+- baseURL: https://groups.uw.edu/group_sws/v3
+  baseurl_source: contract
   description: Group membership information
   name: University of Washington Membership API
   slug: university-of-washington-membership-api
-- baseURL: https://mango.u.washington.edu:646/registry/v3
-  baseurl_source: declared
+- baseURL: https://mango.u.washington.edu:646/registry/v2
+  baseurl_source: contract
   description: The Name API from University of Washington — 1 operation(s) for name.
   name: University of Washington Name API
   slug: university-of-washington-name-api
-- baseURL: https://mango.u.washington.edu:646/registry/v3
-  baseurl_source: declared
+- baseURL: https://mango.u.washington.edu:646/registry/v2
+  baseurl_source: contract
   description: The Pdsentry API from University of Washington — 2 operation(s) for pdsentry.
   name: University of Washington Pdsentry API
   slug: university-of-washington-pdsentry-api
@@ -345,23 +349,23 @@ apis:
   description: The reference.subscription.rule API from University of Washington — 1 operation(s) for reference.subscription.rule.
   name: University of Washington Reference.subscription.rule API
   slug: university-of-washington-reference-subscription-rule-api
-- baseURL: https://mango.u.washington.edu:646/registry/v3
-  baseurl_source: declared
+- baseURL: https://mango.u.washington.edu:646/registry/v2
+  baseurl_source: contract
   description: The Regid API from University of Washington — 3 operation(s) for regid.
   name: University of Washington Regid API
   slug: university-of-washington-regid-api
-- baseURL: https://mango.u.washington.edu:646/registry/v3
-  baseurl_source: declared
+- baseURL: https://groups.uw.edu/group_sws/v3
+  baseurl_source: contract
   description: Group and member searches
   name: University of Washington Searches API
   slug: university-of-washington-searches-api
-- baseURL: https://mango.u.washington.edu:646/registry/v3
-  baseurl_source: declared
+- baseURL: https://mango.u.washington.edu:646/registry/v2
+  baseurl_source: contract
   description: The Social API from University of Washington — 1 operation(s) for social.
   name: University of Washington Social API
   slug: university-of-washington-social-api
-- baseURL: https://mango.u.washington.edu:646/registry/v3
-  baseurl_source: declared
+- baseURL: https://mango.u.washington.edu:646/registry/v2
+  baseurl_source: contract
   description: The Subscription.compat API from University of Washington — 1 operation(s) for subscription.compat.
   name: University of Washington Subscription.compat API
   slug: university-of-washington-subscription-compat-api
@@ -596,6 +600,26 @@ common:
   title: ''
   type: Rules
   url: rules/university-of-washington-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-washington/terms/university-of-washington-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-washington-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-washington/privacy/university-of-washington-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-washington-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-washington/eligibility/university-of-washington-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-washington-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-washington/data-license/university-of-washington-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-washington-data-license.yml
 coverage:
   detail: 'The University of Washington genuinely operates its own API estate — six UW-IT Enterprise Web Services with institution-authored OpenAPI descriptions on University of Washington registrable domains. What is NOT open is the data. Specifications and Swagger UIs return 200 unauthenticated, but every SWS/IdCardWS data resource 302s to UW NetID sign-in through Microsoft Entra ID, DSpace REST item retrieval returns 401, and the IRWS and TAWS runtimes do not answer from the public internet at all. Two surfaces ARE open and were verified live: the ResearchWorks OAI-PMH 2.0 endpoint and the signed Shibboleth / InCommon SAML metadata document. No open-data portal exists (data.uw.edu and data.washington.edu do not resolve) and no self-service developer programme was found — access is institutional, requested through UW-IT, and authorised by named ASTRA roles. The 26 per-resource SWS/IdCardWS entries in apis[] are OUR refine step''s split of TWO institution contracts, not 26 independent APIs;
     x-service groups them. Removed 22 pointers to wiki.cac.washington.edu: the whole host times out on connect (curl 28), so the SWS Confluence space UW''s own registry links to is dead.'
@@ -635,15 +659,15 @@ description: 'The University of Washington (UW) is a public research university 
   and named ASTRA authorisation roles, and the IRWS and TAWS runtimes are not reachable from the public internet at all. UW additionally operates two open, unauthenticated machine-readable surfaces of real value — an OAI-PMH 2.0 endpoint over the ResearchWorks DSpace 9.2 repository, and a signed SAML 2.0 / Shibboleth identity-provider metadata document registered in InCommon as urn:mace:incommon:washington.edu. No central open-data portal (data.uw.edu / data.washington.edu do not resolve) and no free public developer programme were found.'
 examples:
 - key_count: 2
-  name: University Of Washington Get Course Example
+  name: University of Washington Get Course Example
   slug: university-of-washington-get-course-example
 - key_count: 2
-  name: University Of Washington Get Photo Example
+  name: University of Washington Get Photo Example
   slug: university-of-washington-get-photo-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Washington Finops
+  name: University of Washington Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-washington-finops
@@ -657,10 +681,10 @@ json_schemas:
   property_count: 11
   slug: university-of-washington-photo
 json_structures:
-- name: University Of Washington Course Structure
+- name: University of Washington Course Structure
   property_count: 16
   slug: university-of-washington-course-structure
-- name: University Of Washington Photo Structure
+- name: University of Washington Photo Structure
   property_count: 11
   slug: university-of-washington-photo-structure
 jsonld:
@@ -673,21 +697,21 @@ modified: '2026-08-30'
 name: University of Washington
 nav: Providers
 network: true
-overview: 'University of Washington publishes 65 API contracts indexed on the [APIs.io](https://apis.io/) network, including Student Web Service (SWS) Campus API, IdCard Web Service (IdCardWS) Card API, Student Web Service (SWS) College API, and 62 more. Tagged areas include University, Higher Education, Education, United States, and Washington.
+overview: 'University of Washington publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including Student Web Service (SWS) Campus API, IdCard Web Service (IdCardWS) Card API, Student Web Service (SWS) College API, and 62 more. Tagged areas include University, Higher Education, Education, United States, and Washington.
 
 
   The University of Washington catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of Washington''s developer surface includes GitHub presence, engineering blog, API reference, documentation, support, authentication, and 27 more developer resources.'
+  University of Washington''s developer surface includes GitHub presence, engineering blog, API reference, documentation, support, authentication, and 31 more developer resources.'
 plans:
-- name: University Of Washington Plans Pricing
+- name: University of Washington Plans Pricing
   plan_count: 2
   slug: university-of-washington-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: University Of Washington Rate Limits
+  name: University of Washington Rate Limits
   slug: university-of-washington-rate-limits
 rules:
 - authorship: generated
@@ -713,23 +737,40 @@ rules:
     warn: 3
   slug: university-of-washington-rules
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 40.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.8
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 23.5
-    contract_quality: 52.4
+    contract_quality: 56.9
     developer_ergonomics: 45.2
     discoverability: 62.5
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -737,7 +778,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 38.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -751,9 +798,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -761,11 +808,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-washington/university-of-washington-2026-06-20T200317.png
 security:
 - kind: authentication
-  name: University Of Washington Authentication
+  name: University of Washington Authentication
   slug: university-of-washington-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Washington Domain Security
+  name: University of Washington Domain Security
   slug: university-of-washington-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: university-of-washington

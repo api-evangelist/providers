@@ -12,40 +12,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: verified
+    idempotency: derived
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.8
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 103
+- acting_count: 110
   human_in_the_loop: 9
   name: Redis Agentic Access
-  operation_count: 179
+  operation_count: 198
   slug: redis-agentic-access
-  summary_line: 179 operations · 103 acting · 9 human-in-the-loop
+  summary_line: 198 operations · 110 acting · 9 human-in-the-loop
 api_count: 1
 apis:
 - description: Core Redis commands and data structure operations. Redis supports strings, hashes, lists, sets, sorted sets, streams, and more. The primary interface is the Redis Serialization Protocol (RESP) over TC
@@ -64,36 +69,137 @@ apis:
   baseurl_source: spec
   description: Current account details.
   name: Redis Account API
+  phrasing_intents:
+  - id: createCostReport
+    intent: Generate a cost report for a time range
+    question: How do I get a cost report for my usage over a specific period?
+  - id: getAccountSessionLogs
+    intent: Get session logs for the account
+    question: Who logged in to my account and when?
+  - id: getSupportedRegions
+    intent: List regions available for Pro subscriptions
+    question: Which cloud regions can I deploy Pro subscriptions into?
+  - id: getSupportedSearchScalingFactors
+    intent: List query performance scaling factors
+    question: What scaling factors affect query performance?
+  - id: getAccountPaymentMethods
+    intent: List payment methods on the account
+    question: What payment methods are on file for my account?
+  - id: getAccountSystemLogs
+    intent: Get system logs for the account
+    question: What system events happened on my account?
+  - id: getSupportedDatabaseModules
+    intent: List advanced database modules
+    question: Which Redis modules are available for my databases?
+  - id: getDataPersistenceOptions
+    intent: List data persistence options
+    question: What data persistence options exist for my account?
+  phrasing_ops: 10
   slug: redis-account-api
 - baseURL: https://packages.redis.io
   baseurl_source: spec
   description: The Actuator API from Redis — 1 operation(s) for actuator.
   name: Redis Actuator API
+  phrasing_intents:
+  - id: get_actuator_health
+    intent: Check the Redis server health
+    question: Is my Redis server up and responding?
+  phrasing_ops: 1
   slug: redis-actuator-api
 - baseURL: https://api.redislabs.com
   baseurl_source: spec
   description: All operations related to Agent Memory store lifecycle
   name: Redis Agent Memory - Stores API
+  phrasing_intents:
+  - id: listMemoryStores
+    intent: List Agent Memory stores
+    question: Which Agent Memory stores exist on my account?
+  - id: createMemoryStore
+    intent: Create an Agent Memory store
+    question: How do I create a memory store backed by a specific database?
+  - id: listMemoryStoreApiKeys
+    intent: List API keys of a memory store
+    question: What API keys exist for my Agent Memory store?
+  - id: createMemoryStoreApiKey
+    intent: Create an API key for a memory store
+    question: How do I generate a new API key for a memory store?
+  - id: getMemoryStore
+    intent: Get an Agent Memory store
+    question: What are the settings of one Agent Memory store?
+  - id: deleteMemoryStore
+    intent: Delete an Agent Memory store
+    question: How do I delete an Agent Memory store?
+  - id: updateMemoryStore
+    intent: Update an Agent Memory store
+    question: How do I rename an existing Agent Memory store?
+  - id: emptyMemoryStore
+    intent: Clear a memory store's session memory
+    question: How do I clear only the session (working) memory of a store?
+  phrasing_ops: 10
   slug: redis-agent-memory-stores-api
 - baseURL: https://packages.redis.io
   baseurl_source: spec
   description: The Ai API from Redis — 1 operation(s) for ai.
   name: Redis AI API
+  phrasing_intents:
+  - id: get_ai_chat_string
+    intent: Ask a question of the AI chat
+    question: Can I ask a question through the AI chat endpoint?
+  phrasing_ops: 1
   slug: redis-ai-api
 - baseURL: https://packages.redis.io
   baseurl_source: spec
   description: The Bdbs API from Redis — 1 operation(s) for bdbs.
   name: Redis Bdbs API
+  phrasing_intents:
+  - id: get_v1_bdbs
+    intent: List backup databases
+    question: Which backup databases are available?
+  phrasing_ops: 1
   slug: redis-bdbs-api
 - baseURL: https://packages.redis.io
   baseurl_source: spec
   description: The Caches API from Redis — 5 operation(s) for caches.
   name: Redis Caches API
+  phrasing_intents:
+  - id: get_v1_caches_CACHE_ID_entries_search
+    intent: Search cache entries
+    question: Can I search the entries stored in a cache?
+  - id: delete_v1_caches_cacheid_entries
+    intent: Clear all entries from a cache
+    question: How do I wipe every entry out of a cache?
+  - id: post_v1_caches_cacheid_entries_search
+    intent: Search a cache with a prompt
+    question: Can I send a prompt to search a cache and get back matching entries?
+  - id: delete_v1_caches_cacheid_entries_entryid
+    intent: Delete one entry from a cache
+    question: How do I remove a single entry from a cache?
+  - id: post_v1_caches_cacheid_id
+    intent: Store a prompt and response in a cache
+    question: How do I store a prompt and its response in a cache?
+  phrasing_ops: 5
   slug: redis-caches-api
 - baseURL: https://api.redislabs.com
   baseurl_source: spec
   description: All operations related to cloud accounts (AWS only).
   name: Redis Cloud Accounts API
+  phrasing_intents:
+  - id: getCloudAccountById
+    intent: Get a cloud account
+    question: What are the details of one cloud account?
+  - id: updateCloudAccount
+    intent: Update a cloud account
+    question: How do I change the access keys or console password of a cloud account?
+  - id: deleteCloudAccount
+    intent: Delete a cloud account
+    question: How do I remove a cloud account?
+  - id: getCloudAccounts
+    intent: List cloud accounts
+    question: Which cloud accounts are configured?
+  - id: createCloudAccount
+    intent: Add a cloud account
+    question: How do I add a cloud account for a provider like AWS?
+  phrasing_ops: 5
   slug: redis-cloud-accounts-api
 - baseURL: https://api.redislabs.com
   baseurl_source: spec
@@ -104,84 +210,325 @@ apis:
   baseurl_source: spec
   description: All Essentials database operations.
   name: Redis Databases - Essentials API
+  phrasing_intents:
+  - id: getSubscriptionDatabaseByID_1
+    intent: Get an Essentials database
+    question: What are the settings of one database in my Essentials subscription?
+  - id: deleteFixedDatabaseByID
+    intent: Rename or update an Essentials database
+    question: Can I rename an existing Essentials database?
+  - id: deleteFixedDatabaseByID_1
+    intent: Delete an Essentials database
+    question: How do I delete a database from my Essentials subscription?
+  - id: getTags_1
+    intent: List tags on an Essentials database
+    question: What tags are applied to my Essentials database?
+  - id: updateTags_1
+    intent: Replace all tags on an Essentials database
+    question: Can I overwrite every tag on an Essentials database at once?
+  - id: createTag_1
+    intent: Add a tag to an Essentials database
+    question: How do I add a single tag to an Essentials database?
+  - id: updateTag_1
+    intent: Change an Essentials database tag's value
+    question: Can I change the value of an existing tag on an Essentials database?
+  - id: deleteTag_1
+    intent: Remove a tag from an Essentials database
+    question: How do I remove a tag from an Essentials database?
+  phrasing_ops: 20
   slug: redis-databases-essentials-api
 - baseURL: https://api.redislabs.com
   baseurl_source: spec
   description: All Pro database operations.
   name: Redis Databases - Pro API
+  phrasing_intents:
+  - id: getSubscriptionDatabaseByID
+    intent: Get a Pro database
+    question: What are the settings of one database in my Pro subscription?
+  - id: updateDatabase
+    intent: Update a Pro database
+    question: Can I change the memory limit of an existing Pro database?
+  - id: deleteDatabaseById
+    intent: Delete a Pro database
+    question: How do I delete a database from my Pro subscription?
+  - id: getTags
+    intent: List tags on a Pro database
+    question: Which tags are attached to my Pro database?
+  - id: updateTags
+    intent: Replace all tags on a Pro database
+    question: How do I overwrite every tag on a Pro database at once?
+  - id: createTag
+    intent: Add a tag to a Pro database
+    question: Can I add a single tag to a Pro database?
+  - id: updateTag
+    intent: Change a Pro database tag's value
+    question: How do I change the value of an existing tag on a Pro database?
+  - id: deleteTag
+    intent: Remove a tag from a Pro database
+    question: How do I remove a tag from a Pro database?
+  phrasing_ops: 23
   slug: redis-databases-pro-api
 - baseURL: https://packages.redis.io
   baseurl_source: spec
   description: The Dedup API from Redis — 2 operation(s) for dedup.
   name: Redis Dedup API
+  phrasing_intents:
+  - id: get_api_dedup_stats
+    intent: Get deduplication statistics
+    question: How many deduplicated events has the deduplication service seen?
+  - id: post_api_dedup_dedupid
+    intent: Deduplicate an event
+    question: How do I deduplicate an event by its dedup ID?
+  phrasing_ops: 2
   slug: redis-dedup-api
 - baseURL: https://api.redislabs.com
   baseurl_source: spec
   description: Dynamic endpoint redirection operations.
   name: Redis Endpoint Redirections API
+  phrasing_intents:
+  - id: createEndpointsRedirection
+    intent: Redirect a database endpoint to another
+    question: How do I point an app's endpoint at a different database?
+  - id: revertEndpointsRedirection
+    intent: Revert an endpoint redirection
+    question: How do I undo an endpoint redirect and restore the original?
+  - id: getEndpointsRedirectionStatus
+    intent: Check an endpoint redirection's status
+    question: Has my endpoint redirection finished?
+  phrasing_ops: 3
   slug: redis-endpoint-redirections-api
 - baseURL: https://packages.redis.io
   baseurl_source: spec
   description: The Gpg API from Redis — 1 operation(s) for gpg.
   name: Redis Gpg API
+  phrasing_intents:
+  - id: get_gpg
+    intent: Get the GPG key
+    question: Where can I fetch the GPG key used to sign Redis releases?
+  phrasing_ops: 1
   slug: redis-gpg-api
 - baseURL: https://packages.redis.io
   baseurl_source: spec
   description: The Homebrew API from Redis — 1 operation(s) for homebrew.
   name: Redis Homebrew API
+  phrasing_intents:
+  - id: get_Homebrew_install_HEAD_install_sh
+    intent: Download the Homebrew install script
+    question: Where do I get the Homebrew install script?
+  phrasing_ops: 1
   slug: redis-homebrew-api
 - baseURL: https://packages.redis.io
   baseurl_source: spec
   description: The Images API from Redis — 1 operation(s) for images.
   name: Redis Images API
+  phrasing_intents:
+  - id: get_images_sy1jschh_production_productionid
+    intent: Get a production image
+    question: How do I fetch a production image by its ID?
+  phrasing_ops: 1
   slug: redis-images-api
 - baseURL: https://packages.redis.io
   baseurl_source: spec
   description: The Long Term Memory API from Redis — 1 operation(s) for long term memory.
   name: Redis Long Term Memory API
+  phrasing_intents:
+  - id: post_v1_long_term_memory
+    intent: Save memories to long-term memory
+    question: How do I store memories so they persist across sessions?
+  phrasing_ops: 1
   slug: redis-long-term-memory-api
 - baseURL: https://packages.redis.io
   baseurl_source: spec
   description: The Redis API API from Redis — 1 operation(s) for redis api.
   name: Redis Redis API
+  phrasing_intents:
+  - id: get
+    intent: Ping the Redis server
+    question: Is my Redis server up and responding?
+  phrasing_ops: 1
   slug: redis-redis-api-api
 - baseURL: https://packages.redis.io
   baseurl_source: spec
   description: The Redis Cli API from Redis — 1 operation(s) for redis cli.
   name: Redis Redis Cli API
+  phrasing_intents:
+  - id: get_redis_cli_install_sh
+    intent: Download the redis-cli install script
+    question: Where do I get the install script for redis-cli?
+  phrasing_ops: 1
   slug: redis-redis-cli-api
 - baseURL: https://api.redislabs.com
   baseurl_source: spec
   description: All operations for [Role-based Access Control](https://redis.io/docs/latest/operate/rc/security/access-control/data-access-control/role-based-access-control/) (RBAC).
   name: Redis Role-based Access Control (RBAC) API
+  phrasing_intents:
+  - id: getUserByID
+    intent: Get an access control user
+    question: What role and password does a specific ACL user have?
+  - id: updateUser_1
+    intent: Change an access control user's role or password
+    question: How do I rotate the database password of an existing ACL user?
+  - id: deleteUser
+    intent: Delete an access control user
+    question: How do I remove an access control user from my account?
+  - id: updateRole
+    intent: Change a database access role's permissions
+    question: How do I change the Redis ACL rules assigned to a database access role?
+  - id: deleteAclRole
+    intent: Delete a database access role
+    question: How do I delete a database access role I no longer use?
+  - id: updateRedisRule
+    intent: Change a Redis ACL rule
+    question: How do I change the pattern of an existing Redis ACL rule?
+  - id: deleteRedisRule
+    intent: Delete a Redis ACL rule
+    question: How do I delete a Redis ACL rule?
+  - id: getAllUsers_1
+    intent: List access control users
+    question: Which access control users exist on my account?
+  phrasing_ops: 13
   slug: redis-role-based-access-control-rbac-api
 - baseURL: https://api.redislabs.com
   baseurl_source: spec
   description: All Essentials subscription operations.
   name: Redis Subscriptions - Essentials API
+  phrasing_intents:
+  - id: getSubscriptionById_1
+    intent: Get an Essentials subscription
+    question: What plan and payment method does a specific Essentials subscription use?
+  - id: updateSubscription_1
+    intent: Change an Essentials subscription
+    question: How do I change the plan on an existing Essentials subscription?
+  - id: deleteSubscriptionById_1
+    intent: Delete an Essentials subscription
+    question: How do I delete an Essentials subscription?
+  - id: getAllSubscriptions_1
+    intent: List Essentials subscriptions
+    question: Which Essentials subscriptions exist in my account?
+  - id: createSubscription_1
+    intent: Create an Essentials subscription
+    question: How do I create a new Essentials subscription?
+  - id: getRedisVersions_1
+    intent: List Redis versions for a subscription
+    question: Which Redis database versions can I choose for an Essentials subscription?
+  - id: getAllFixedSubscriptionsPlans
+    intent: List Essentials plans
+    question: What Essentials plans are available?
+  - id: getFixedSubscriptionsPlanById
+    intent: Get an Essentials plan
+    question: What does a particular Essentials plan include?
+  phrasing_ops: 9
   slug: redis-subscriptions-essentials-api
 - baseURL: https://api.redislabs.com
   baseurl_source: spec
   description: All Pro subscription operations.
   name: Redis Subscriptions - Pro API
+  phrasing_intents:
+  - id: getSubscriptionById
+    intent: Get a Pro subscription
+    question: What are the details of a Pro subscription?
+  - id: updateSubscription
+    intent: Update a Pro subscription
+    question: Can I change the plan on my Pro subscription?
+  - id: deleteSubscriptionById
+    intent: Delete a Pro subscription
+    question: How do I delete a Pro subscription?
+  - id: updateSubscriptionResourceTags
+    intent: Update a Pro subscription's resource tags
+    question: Can I change the resource tags on a Pro subscription?
+  - id: getSubscriptionMaintenanceWindows
+    intent: Get a Pro subscription's maintenance windows
+    question: When are the maintenance windows for my Pro subscription?
+  - id: updateSubscriptionMaintenanceWindows
+    intent: Update a Pro subscription's maintenance windows
+    question: Can I change the maintenance windows on a Pro subscription?
+  - id: getCidrWhiteList
+    intent: Get a Pro subscription's CIDR whitelist
+    question: Which IP ranges are allowed on my Pro subscription?
+  - id: updateSubscriptionCidrWhiteList
+    intent: Update a Pro subscription's CIDR whitelist
+    question: Can I add or change the IP ranges allowed on a Pro subscription?
+  phrasing_ops: 15
   slug: redis-subscriptions-pro-api
 - baseURL: https://api.redislabs.com
   baseurl_source: spec
   description: All Pro subscription connectivity operations.
   name: Redis Subscriptions - Pro - Connectivity API
+  phrasing_intents:
+  - id: updateTgwAttachmentCidrs
+    intent: Update CIDRs on a transit gateway attachment
+    question: How do I change the CIDRs on an existing transit gateway attachment?
+  - id: createTgwAttachment
+    intent: Attach a transit gateway to a subscription
+    question: How do I attach an AWS transit gateway to my Redis subscription?
+  - id: deleteTgwAttachment
+    intent: Detach a transit gateway from a subscription
+    question: How do I detach a transit gateway I already connected to my subscription?
+  - id: rejectTgwResourceShare
+    intent: Reject a transit gateway resource share
+    question: How do I decline an inbound transit gateway resource share?
+  - id: acceptTgwResourceShare
+    intent: Accept a transit gateway resource share
+    question: How do I accept an inbound transit gateway resource share?
+  - id: updateActiveActiveTgwAttachmentCidrs
+    intent: Update CIDRs for a transit gateway attachment
+    question: How do I change the CIDRs on one region's transit gateway attachment in an Active-Active subscription?
+  - id: createActiveActiveTgwAttachment
+    intent: Attach a transit gateway to one region of a subscription
+    question: How do I attach a transit gateway to a specific region in an Active-Active subscription?
+  - id: deleteActiveActiveTgwAttachment
+    intent: Detach a transit gateway from one region of a subscription
+    question: How do I detach a transit gateway from a single region of an Active-Active subscription?
+  phrasing_ops: 54
   slug: redis-subscriptions-pro-connectivity-api
 - baseURL: https://api.redislabs.com
   baseurl_source: spec
   description: Tracks asynchronous background operations. See [API request lifecycle](https://redis.io/docs/latest/operate/rc/api/get-started/process-lifecycle/) for more information.
   name: Redis Tasks API
+  phrasing_intents:
+  - id: getAllTasks
+    intent: List running tasks
+    question: Which tasks are currently running on my account?
+  - id: getTaskById
+    intent: Get a running task's status
+    question: What is the status of a specific task?
+  phrasing_ops: 2
   slug: redis-tasks-api
 - baseURL: https://api.redislabs.com
   baseurl_source: spec
   description: Data and operations related to account's users
   name: Redis Users API
+  phrasing_intents:
+  - id: getUserById
+    intent: Get a single user
+    question: How do I look up one Redis user by ID?
+  - id: updateUser
+    intent: Update a user's name or role
+    question: Can I change a user's name or role?
+  - id: deleteUserById
+    intent: Delete a user
+    question: How do I remove a user from my account?
+  - id: getAllUsers
+    intent: List all account users
+    question: Who are all the users on my account?
+  - id: post_users
+    intent: Create a user with interests and expertise
+    question: How do I add a new user with their interests and expertise?
+  - id: get_users_userid
+    intent: Retrieve a user by ID
+    question: Can I fetch a user's profile by ID?
+  - id: get_users_userid_matches
+    intent: Find matching users for a user
+    question: Who else matches a given user within a radius?
+  phrasing_ops: 7
   slug: redis-users-api
 artifact_total: 75
 common:
+- group: other
+  href: https://artifacts.apis.io/redis/capabilities/redis-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/redis-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/redis/plans/redis-plans-pricing.yml
   title: ''
@@ -367,18 +714,18 @@ modified: '2026-05-04'
 name: Redis
 nav: Providers
 network: true
-overview: 'Redis publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Actuator API, Agent Memory - Stores API, and 25 more. Tagged areas include Cache, Database, In-Memory, Key-Value Store, and NoSQL.
+overview: 'Redis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Account API, Actuator API, Agent Memory - Stores API, and 25 more. Tagged areas include Cache, Database, In-Memory, Key-Value Store, and NoSQL.
 
 
   The Redis catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Redis'' developer surface includes documentation, engineering blog, YouTube channel, support, and 19 more developer resources.'
+  Redis'' developer surface includes documentation, engineering blog, YouTube channel, support, and 20 more developer resources.'
 plans:
 - name: Redis Plans Pricing
   plan_count: 4
   slug: redis-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 4
   name: Redis Rate Limits
@@ -409,9 +756,26 @@ rules:
   slug: redis-rules
 score:
   band: developing
-  composite: 47.4
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.5
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 37
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -419,13 +783,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 44.4
+    contract_quality: 48.5
     developer_ergonomics: 54.8
-    discoverability: 66.7
-    operational_transparency: 39.5
-  previous_composite: 47.4
+    discoverability: 76.7
+    operational_transparency: 35.7
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -442,8 +806,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -12,49 +12,50 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 27
   human_in_the_loop: 0
-  name: Coingate Agentic Access
-  operation_count: 10
+  name: CoinGate Agentic Access
+  operation_count: 70
   slug: coingate-agentic-access
-  summary_line: 10 operations · 4 acting
-api_count: 2
+  summary_line: 70 operations · 27 acting
+api_count: 1
 apis:
 - baseURL: https://api.coingate.com/v2
   baseurl_source: declared
-  description: Convert between currencies in ledger accounts
-  name: CoinGate Conversions API
-  slug: coingate-conversions-api
-- baseURL: https://api.coingate.com/v2
-  baseurl_source: declared
+  conformant_ops: 1
   description: Retrieve supported currencies and platforms
   name: CoinGate Currencies API
   slug: coingate-currencies-api
@@ -95,16 +96,19 @@ apis:
   slug: coingate-contacts-api
 - baseURL: https://api.coingate.com/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Countries API from CoinGate — 2 operation(s) for countries.
   name: CoinGate Countries API
   slug: coingate-countries-api
 - baseURL: https://api.coingate.com/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Deposits API from CoinGate — 1 operation(s) for deposits.
   name: CoinGate Deposits API
   slug: coingate-deposits-api
 - baseURL: https://api.coingate.com/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Industries API from CoinGate — 1 operation(s) for industries.
   name: CoinGate Industries API
   slug: coingate-industries-api
@@ -115,6 +119,7 @@ apis:
   slug: coingate-invoice-api
 - baseURL: https://api.coingate.com/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Ledger API from CoinGate — 7 operation(s) for ledger.
   name: CoinGate Ledger API
   slug: coingate-ledger-api
@@ -153,7 +158,7 @@ apis:
   description: The Rates API from CoinGate — 2 operation(s) for rates.
   name: CoinGate Rates API
   slug: coingate-rates-api
-artifact_total: 35
+artifact_total: 34
 collections:
 - collection_type: open
   name: CoinGate Payment Gateway Conversions API
@@ -299,7 +304,7 @@ modified: '2026-06-13'
 name: CoinGate
 nav: Providers
 network: true
-overview: 'CoinGate publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Conversions API, Currencies API, Orders API, and 18 more. Tagged areas include Cryptocurrency, Payments, Payment Gateway, Fintech, and Bitcoin.
+overview: 'CoinGate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Currencies API, Orders API, Refunds API, and 17 more. Tagged areas include Cryptocurrency, Payments, Payment Gateway, Fintech, and Bitcoin.
 
 
   The CoinGate catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -307,13 +312,13 @@ overview: 'CoinGate publishes 21 API contracts indexed on the [APIs.io](https://
 
   CoinGate''s developer surface includes authentication, API reference, documentation, pricing, engineering blog, GitHub presence, signup flow, and 19 more developer resources.'
 plans:
-- name: Coingate Price Estimates
+- name: CoinGate Price Estimates
   plan_count: 0
   slug: coingate-price-estimates
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -333,38 +338,61 @@ rules:
   slug: coingate-rules
 score:
   band: developing
-  composite: 46.5
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.02
+      facet: regulatory
+      mean: 19.5
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 46.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.37
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 46.0
+    contract_quality: 51.7
     developer_ergonomics: 57.1
-    discoverability: 66.1
-    operational_transparency: 47.4
-  previous_composite: 43.8
+    discoverability: 73.2
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 27
+      total: 26
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -372,15 +400,15 @@ score:
 screenshot: https://apis.io/screenshots/coingate/coingate-2026-06-20T174732.png
 security:
 - kind: authentication
-  name: Coingate Authentication
+  name: CoinGate Authentication
   slug: coingate-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Coingate Domain Security
+  name: CoinGate Domain Security
   slug: coingate-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Coingate Vulnerability Disclosure
+  name: CoinGate Vulnerability Disclosure
   slug: coingate-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: coingate

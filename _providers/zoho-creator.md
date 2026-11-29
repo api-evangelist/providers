@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,37 +11,42 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 36.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -51,37 +56,37 @@ agentic_access:
   summary_line: 27 operations · 10 acting
 api_count: 1
 apis:
-- baseURL: https://creator.zoho.com/api/v2.1/
+- baseURL: https://www.zohoapis.com
   baseurl_source: declared
   description: APIs to insert a large set of data into a form
   name: Zoho Creator Bulk Insert APIs API
   slug: zoho-creator-bulk-insert-apis-api
-- baseURL: https://creator.zoho.com/api/v2.1/
+- baseURL: https://www.zohoapis.com
   baseurl_source: declared
   description: APIs to fetch a large set of data in a report
   name: Zoho Creator Bulk Read APIs API
   slug: zoho-creator-bulk-read-apis-api
-- baseURL: https://creator.zoho.com/api/v2.1/
+- baseURL: https://www.zohoapis.com
   baseurl_source: declared
   description: APIs to add, update, delete or get records in a form/report
   name: Zoho Creator Data APIs API
   slug: zoho-creator-data-apis-api
-- baseURL: https://creator.zoho.com/api/v2.1/
+- baseURL: https://www.zohoapis.com
   baseurl_source: declared
   description: APIs to upload or download files in a report
   name: Zoho Creator File APIs API
   slug: zoho-creator-file-apis-api
-- baseURL: https://creator.zoho.com/api/v2.1/
+- baseURL: https://www.zohoapis.com
   baseurl_source: declared
   description: Get list of applications, forms, reports and fields
   name: Zoho Creator Meta APIs API
   slug: zoho-creator-meta-apis-api
-- baseURL: https://creator.zoho.com/api/v2.1/
+- baseURL: https://www.zohoapis.com
   baseurl_source: declared
   description: APIs to add or get records in a published form/report
   name: Zoho Creator Publish APIs API
   slug: zoho-creator-publish-apis-api
-artifact_total: 31
+artifact_total: 35
 collections:
 - collection_type: open
   name: Zoho Creator API v2 conforming OpenAPI Specification Bulk Insert APIs API
@@ -102,6 +107,93 @@ collections:
   name: Zoho Creator API v2 conforming OpenAPI Specification Bulk Insert APIs Publish APIs API
   slug: open-zoho-creator-publish-apis-api
 common:
+- group: design
+  href: https://artifacts.apis.io/zoho-creator/rules/zoho-creator-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoho-creator-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-creator/rules/zoho-creator-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoho-creator-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-creator/json-ld/zoho-creator-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/zoho-creator-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/zoho-creator/vocabulary/zoho-creator-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/zoho-creator-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/zoho-creator/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-creator/conventions/zoho-creator-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/zoho-creator-conventions.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://bugbounty.zohocorp.com/bb/info
+- group: design
+  href: https://artifacts.apis.io/zoho-creator/errors/zoho-creator-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/zoho-creator-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-creator/errors/zoho-creator-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/zoho-creator-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-creator/conformance/zoho-creator-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/zoho-creator-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/zoho-creator/llms/zoho-creator-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/zoho-creator-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/zoho-creator/well-known/zoho-creator-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/zoho-creator-security.txt
+- group: agent
+  href: https://artifacts.apis.io/zoho-creator/well-known/zoho-creator-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/zoho-creator-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-creator/hosts/zoho-creator-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/zoho-creator-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/zoho-creator/integrations/zoho-creator-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/zoho-creator-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-creator/vendors/zoho-creator-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/zoho-creator-vendors.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.zoho.com/zia/developers/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.zoho.com/portal/en/kb/mail/getting-started-with-zoho-mail/articles/zoho-mail-as-imap-in-iphone-ipad-apple-client
 - group: agent
   href: https://artifacts.apis.io/zoho-creator/agentic-access/zoho-creator-agentic-access.yml
   title: ''
@@ -159,6 +251,26 @@ common:
   title: ''
   type: X
   url: https://twitter.com/ZohoCreator
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.zoho.com/creator/help/api/v2.1/
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.zoho.com/portal/en/home
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.zoho.com/creator/terms.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.zoho.com/privacy.html
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.zoho.com/creator/signup.html
 - group: commercial
   href: https://artifacts.apis.io/zoho-creator/plans/zoho-creator-plans-pricing.yml
   title: ''
@@ -224,20 +336,20 @@ modified: '2026-06-13'
 name: Zoho Creator
 nav: Providers
 network: true
-overview: 'Zoho Creator publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Insert APIs API, Bulk Read APIs API, Data APIs API, and 3 more. Tagged areas include Low-Code, Application Development, No-Code, Forms, and Records.
+overview: 'Zoho Creator publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Bulk Insert APIs API, Bulk Read APIs API, Data APIs API, and 3 more. Tagged areas include Low-Code, Application Development, No-Code, Forms, and Records.
 
 
-  The Zoho Creator catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Zoho Creator catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Zoho Creator''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
+  Zoho Creator''s developer surface includes getting-started guide, authentication, documentation, engineering blog, pricing, API reference, support, and 32 more developer resources.'
 plans:
 - name: Zoho Creator Plans Pricing
-  plan_count: 6
+  plan_count: 4
   slug: zoho-creator-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
-- limit_count: 0
+- limit_count: 12
   name: Zoho Creator Rate Limits
   slug: zoho-creator-rate-limits
 rules:
@@ -252,46 +364,78 @@ rules:
     info: 2
     warn: 3
   slug: zoho-creator-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 95
+  extends:
+  - spectral:oas
+  name: Zoho Creator API Rules
+  rule_count: 54
+  severity_counts:
+    error: 50
+    hint: 0
+    info: 2
+    warn: 2
+  slug: zoho-creator-rules
 scopes:
 - name: Zoho Creator Scopes
   scope_count: 10
   slug: zoho-creator-scopes
   summary_line: 10 scopes · authorizationCode
 score:
-  band: thin
-  composite: 34.0
+  band: strong
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.5
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 51.3
-    catalog_earned_first_party: 0.0
-    catalog_gap: 63.8
+    artifact_dirs: 29
+    catalog_earned: 74.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.3
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 56.6
-    developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 34.0
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 69.0
+    developer_ergonomics: 47.0
+    discoverability: 83.9
+    operational_transparency: 57.1
+  previous_composite: 42.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -309,6 +453,14 @@ security:
   name: Zoho Creator Vulnerability Disclosure
   slug: zoho-creator-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: add-and-update-records
+  slug: zoho-creator-add-and-update-records
+- name: bulk-export
+  slug: zoho-creator-bulk-export
+- name: query-records
+  slug: zoho-creator-query-records
 slug: zoho-creator
 tags:
 - Low-Code

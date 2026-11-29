@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for programmatically uploading and processing video, managing templates/branding/output settings, retrieving results, and accessing analytics. Bearer API-key authentication with signed webhoo
@@ -104,6 +108,31 @@ common:
   title: ''
   type: Conventions
   url: conventions/joyspace-technologies-inc-conventions.yml
+- group: commercial
+  href: https://artifacts.apis.io/joyspace-technologies-inc/terms/joyspace-technologies-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/joyspace-technologies-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/joyspace-technologies-inc/privacy/joyspace-technologies-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/joyspace-technologies-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/joyspace-technologies-inc/eligibility/joyspace-technologies-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/joyspace-technologies-inc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/joyspace-technologies-inc/ai-preferences/joyspace-technologies-inc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/joyspace-technologies-inc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/joyspace-technologies-inc/data-license/joyspace-technologies-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/joyspace-technologies-inc-data-license.yml
 created: '2026-07-17'
 description: JoySpace Technologies, Inc. (Joyspace) operates an enterprise AI video transformation platform that turns long-form video into viral short clips, captions in 99+ languages, and repurposed content at scale for B2B marketing, sales, podcast, agency, and executive-branding teams. It combines AI clip generation, agentic video-processing workflows, and multimodal semantic search across large video archives, processing 10,000+ videos monthly on enterprise-grade infrastructure. Joyspace exposes a REST API (POST /api/v1/videos/process) secured with Bearer API keys, signed webhooks with automatic retry, and cloud-storage connectors for AWS S3, Google Cloud Storage, Azure Blob Storage, Cloudflare R2, and Dropbox Business. The company is a 500 Global portfolio company.
 image: https://joyspace-ai.b-cdn.net/images/ogImage.png
@@ -118,17 +147,28 @@ overview: 'JoySpace Technologies is listed with 1 API on the [APIs.io](https://a
   The JoySpace Technologies catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  JoySpace Technologies'' developer surface includes documentation, API reference, pricing, signup flow, engineering blog, support, authentication, and 6 more developer resources.'
+  JoySpace Technologies'' developer surface includes documentation, API reference, pricing, signup flow, engineering blog, support, authentication, and 11 more developer resources.'
 plans:
-- name: Joyspace Technologies Inc Plans Pricing
+- name: JoySpace Technologies Plans Pricing
   plan_count: 0
   slug: joyspace-technologies-inc-plans-pricing
-random_paper: 6
+random_paper: 2
 score:
   band: thin
-  composite: 31.8
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 33.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.2
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -136,21 +176,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 45.7
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 35.7
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 31.8
+    operational_transparency: 7.1
+  previous_composite: 33.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -159,7 +200,7 @@ score:
 screenshot: https://apis.io/screenshots/joyspace-technologies-inc/joyspace-technologies-inc-2026-07-25T223249.png
 security:
 - kind: authentication
-  name: Joyspace Technologies Inc Authentication
+  name: JoySpace Technologies Authentication
   slug: joyspace-technologies-inc-authentication
   summary_line: http · 1 scheme
 slug: joyspace-technologies-inc

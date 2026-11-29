@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Neurall Io Agentic Access
+  name: neurall-io Agentic Access
   operation_count: 16
   slug: neurall-io-agentic-access
   summary_line: 16 operations · 9 acting
@@ -200,6 +204,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://neurall.io/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/neurall-io/terms/neurall-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/neurall-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/neurall-io/privacy/neurall-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/neurall-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/neurall-io/eligibility/neurall-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/neurall-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/neurall-io/ai-preferences/neurall-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/neurall-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/neurall-io/data-license/neurall-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/neurall-io-data-license.yml
 created: '2026-10-31'
 description: Neurall provides AI-powered video, image, and voice generation services for creators and developers. Their platform offers logo reveals, talking avatar videos, product photos, portraits, YouTube thumbnails, and ads, all priced per piece starting at five cents. Users can access these capabilities via an interactive studio UI, a straightforward API, or integrate them into AI agents, enabling rapid content creation without subscriptions or minimum commitments.
 image: https://neurall.io/opengraph-image?94b3f45eb876a442
@@ -223,21 +252,21 @@ modified: '2026-10-31'
 name: neurall-io
 nav: Providers
 network: true
-overview: 'neurall-io publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Files API, Generations API, MCP API, and 3 more. Tagged areas include Artificial Intelligence, Video, Image, Voice, and Creators.
+overview: 'neurall-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Files API, Generations API, MCP API, and 3 more. Tagged areas include Artificial Intelligence, Video, Image, Voice, and Creators.
 
 
   The neurall-io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  neurall-io''s developer surface includes authentication, pricing, getting-started guide, documentation, API reference, and 20 more developer resources.'
+  neurall-io''s developer surface includes authentication, pricing, getting-started guide, documentation, API reference, and 25 more developer resources.'
 plans:
-- name: Neurall Io Plans Pricing
+- name: neurall-io Plans Pricing
   plan_count: 0
   slug: neurall-io-plans-pricing
-random_paper: 8
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Neurall Io Rate Limits
+  name: neurall-io Rate Limits
   slug: neurall-io-rate-limits
 rules:
 - authorship: generated
@@ -253,28 +282,51 @@ rules:
     warn: 2
   slug: neurall-io-rules
 scopes:
-- name: Neurall Io Scopes
+- name: neurall-io Scopes
   scope_count: 0
   slug: neurall-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.1
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.69
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 59.8
+    artifact_dirs: 40
+    catalog_earned: 56.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.3
+    catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 35.6
-    contract_quality: 68.3
-    developer_ergonomics: 39.8
-    discoverability: 66.1
-    operational_transparency: 15.8
+    contract_quality: 65.8
+    developer_ergonomics: 54.0
+    discoverability: 73.2
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 50.7
   provenance:
     agentic_access: derived
@@ -291,22 +343,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/neurall-io/neurall-io-2026-11-03T140145.png
 security:
 - kind: authentication
-  name: Neurall Io Authentication
+  name: neurall-io Authentication
   slug: neurall-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Neurall Io Domain Security
+  name: neurall-io Domain Security
   slug: neurall-io-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: neurall-io

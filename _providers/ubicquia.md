@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://config.api.ubicquia.com/api/
@@ -81,7 +85,7 @@ apis:
   description: User
   name: Ubicquia User API
   slug: ubicquia-user-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/ubicquia/overlays/ubicquia-config-api-overlay.yaml
@@ -199,27 +203,60 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/ubicquia/terms/ubicquia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ubicquia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ubicquia/privacy/ubicquia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ubicquia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ubicquia/compliance/ubicquia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ubicquia-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ubicquia/eligibility/ubicquia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ubicquia-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ubicquia/data-license/ubicquia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ubicquia-data-license.yml
 created: '2026-09-01'
 description: Ubicquia is a Fort Lauderdale, Florida intelligent-infrastructure company that turns streetlights, distribution transformers, and substations that cities and utilities already own into connected, AI-monitored assets. Its plug-in hardware family — UbiCell (NEMA-socket streetlight controller), UbiHub and UbiHub AI+ (streetlight gigabit switch with cameras, edge AI and LTE), UbiGrid DTM+ (distribution transformer monitoring), UbiMetro (streetlight small cell) and UbiSmart AQM+ (air quality) — feeds the UbiVu analytics and asset-management platform, which the company states analyzes 4.3 billion data points daily. Ubicquia serves cities, electric utilities, public safety agencies and enterprises across grid monitoring, intelligent streetlighting, power quality, safety and security, street audit, substation monitoring, and traffic and curb management. It publicly serves an OpenAPI 3.0 description of its device configuration, provisioning and sales-order API at config.api.ubicquia.com,
   and raised a $106M Series D in 2026.
+finops:
+- has_sources: true
+  method: derived
+  name: Ubicquia Finops
+  primary_unit: ''
+  service_category: ''
+  slug: ubicquia-finops
+  template: true
 image: https://cdn.sanity.io/images/1851a3wt/production/6092260ef60a7711ec4ef0ae4785609ee5608d86-3072x1726.webp?w=1200&h=630&fit=crop&auto=format
 layout: provider
 modified: '2026-09-01'
 name: Ubicquia
 nav: Providers
 network: true
-overview: 'Ubicquia publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth Check API, Customer Detail API, Fulfillment Details API, and 5 more. Tagged areas include Company, Smart Cities, IoT, Energy, and Utilities.
+overview: 'Ubicquia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Auth Check API, Customer Detail API, Fulfillment Details API, and 5 more. Tagged areas include Company, Smart Cities, IoT, Energy, and Utilities.
 
 
   The Ubicquia catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ubicquia''s developer surface includes engineering blog, support, signup flow, pricing, authentication, and 20 more developer resources.'
+  Ubicquia''s developer surface includes engineering blog, support, signup flow, pricing, authentication, and 25 more developer resources.'
 plans:
 - name: Ubicquia Plans Pricing
   plan_count: 0
   slug: ubicquia-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Ubicquia Rate Limits
@@ -239,9 +276,26 @@ rules:
   slug: ubicquia-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.06
+      facet: regulatory
+      mean: 13.2
+      score: 33.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.99
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -249,13 +303,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 44.9
+    contract_quality: 51.2
     developer_ergonomics: 20.8
     discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 40.1
+    operational_transparency: 4.8
+  previous_composite: 43.0
   provenance:
     conformance: first-party
     contracts:
@@ -271,8 +325,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

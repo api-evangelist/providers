@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.3
-  scored_at: '2026-11-06'
+  score: 10.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Single REST API spanning Cryptocurrency endpoints (listings, quotes, OHLCV, market pairs, historical), Exchange endpoints (listings, quotes, market pairs), DEX/on-chain data (networks, dexes, spot pai
@@ -102,7 +106,7 @@ description: CoinMarketCap is the leading crypto market data and rankings platfo
 finops:
 - has_sources: true
   method: generated
-  name: Coinmarketcap Finops
+  name: CoinMarketCap Finops
   primary_unit: ''
   service_category: Crypto Market Data
   slug: coinmarketcap-finops
@@ -122,17 +126,28 @@ overview: 'CoinMarketCap is listed with 1 API on the [APIs.io](https://apis.io/)
 
   CoinMarketCap''s developer surface includes engineering blog, developer portal, documentation, pricing, sandbox, and 7 more developer resources.'
 plans:
-- name: Coinmarketcap Plans Pricing
+- name: CoinMarketCap Plans Pricing
   plan_count: 6
   slug: coinmarketcap-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 8
-  name: Coinmarketcap Rate Limits
+  name: CoinMarketCap Rate Limits
   slug: coinmarketcap-rate-limits
 score:
   band: emerging
-  composite: 15.5
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.25
+      facet: regulatory
+      mean: 20.6
+      score: 5.6
+      weight: 0.15
+    base: 17.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.78
   coverage:
     artifact_dirs: 9
     catalog_earned: 43.0
@@ -142,13 +157,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 25.0
-    discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 15.5
+    discoverability: 75.0
+    operational_transparency: 11.9
+  previous_composite: 14.8
   provenance:
     mcp: first-party
   regulatory:
@@ -156,9 +171,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 11.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -167,7 +182,7 @@ score:
 screenshot: https://apis.io/screenshots/coinmarketcap/coinmarketcap-2026-06-20T174738.png
 security:
 - kind: domain-security
-  name: Coinmarketcap Domain Security
+  name: CoinMarketCap Domain Security
   slug: coinmarketcap-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: coinmarketcap

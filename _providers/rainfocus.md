@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The RainFocus RESTful integration API. Requests are dispatched against api.rainfocus.com and are keyed on an apiProfile identifier - a named API Profile configured per customer in the RainFocus Integr
@@ -152,6 +156,36 @@ common:
   title: ''
   type: APITerms
   url: https://www.rainfocus.com/privacy-security/api-terms-and-conditions/
+- group: commercial
+  href: https://artifacts.apis.io/rainfocus/terms/rainfocus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rainfocus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rainfocus/privacy/rainfocus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rainfocus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rainfocus/compliance/rainfocus-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rainfocus-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/rainfocus/eligibility/rainfocus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rainfocus-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rainfocus/ai-preferences/rainfocus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rainfocus-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rainfocus/data-license/rainfocus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rainfocus-data-license.yml
 created: '2026-08-26'
 description: 'RainFocus is a Lehi, Utah based enterprise event management and event marketing platform used by large B2B organizations to run conferences, roadshows, field-marketing programs, kickoffs and webinars from a single data-first system. The platform spans registration, call for papers, speaker enablement, sponsor and exhibitor activation, meetings management, on-site check-in and badge printing, a mobile app, and portfolio-level analytics, all anchored on a Global Attendee Profile. Its developer surface is delivered as a customer-provisioned "Integration Suite": RESTful APIs at api.rainfocus.com governed by named API Profiles with modular field mappings and OAuth (Global) client credentials, plus RainFocus Nexus MCP Profiles - an OAuth-secured remote Model Context Protocol server at api.rainfocus.com/mcp/ that lets AI agents read live session capacity, check-in status, attendee, exhibitor and session records and write back changes such as closing registration or updating speaker
   details, with per-event scoping and audit logging. No OpenAPI, GraphQL, AsyncAPI, WSDL or Protobuf contract is published to the public web; API and MCP reference material lives behind the RainFocus Help Center and the customer statement of work.'
@@ -168,26 +202,37 @@ network: true
 overview: 'RainFocus is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Event, Event Management, Event Marketing, and Registration.
 
 
-  RainFocus'' developer surface includes documentation, support, engineering blog, signup flow, and 19 more developer resources.'
+  RainFocus'' developer surface includes documentation, support, engineering blog, signup flow, and 25 more developer resources.'
 plans:
-- name: Rainfocus Plans Pricing
+- name: RainFocus Plans Pricing
   plan_count: 0
   slug: rainfocus-plans-pricing
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Rainfocus Rate Limits
+  name: RainFocus Rate Limits
   slug: rainfocus-rate-limits
 scopes:
-- name: Rainfocus Scopes
+- name: RainFocus Scopes
   scope_count: 1
   slug: rainfocus-scopes
   summary_line: 1 scope
 score:
   band: thin
-  composite: 32.7
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 29.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.25
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -195,13 +240,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 68.3
-    operational_transparency: 26.3
-  previous_composite: 32.7
+    operational_transparency: 23.8
+  previous_composite: 34.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -211,8 +256,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -221,19 +266,19 @@ score:
 screenshot: https://apis.io/screenshots/rainfocus/rainfocus-2026-09-02T152828.png
 security:
 - kind: authentication
-  name: Rainfocus Authentication
+  name: RainFocus Authentication
   slug: rainfocus-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Rainfocus Domain Security
+  name: RainFocus Domain Security
   slug: rainfocus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Rainfocus Vulnerability Disclosure
+  name: RainFocus Vulnerability Disclosure
   slug: rainfocus-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Rainfocus Trust Center
+  name: RainFocus Trust Center
   slug: rainfocus-trust-center
   summary_line: SOC 2 (AICPA SOC), ISO/IEC 27001:2022, PCI DSS
 slug: rainfocus

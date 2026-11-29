@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: HKBU's own SAML 2.0 identity provider, entityID https://buidp01.hkbu.edu.hk/idp/shibboleth, registered in eduGAIN by the Hong Kong Access Federation (HKAF) since 2018-03-14 with scope hkbu.edu.hk. The
@@ -143,6 +147,11 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/hong-kong-baptist-university/terms/hong-kong-baptist-university-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hong-kong-baptist-university-terms-of-service.yml
 coverage:
   detail: 'HKBU operates four surfaces of its own and publishes a machine-readable contract for none of them. The Shibboleth/SAML 2.0 IdP metadata at buidp01.hkbu.edu.hk is fully anonymous and complete, but it is federation metadata, not an HTTP API, so it yields no OpenAPI. The GenAI Platform API and the Moodle LTI 1.3 / web-services endpoints are both live and both answer 401/400 for credentials rather than 404, proving the surfaces exist while withholding their shape; neither publishes an OpenAPI or public developer documentation. The mobile-app backend is first-party only. The one place HKBU did publish an OpenAPI — scholars.hkbu.edu.hk/ws/api — is an Elsevier Pure tenancy (scholars.hkbu.edu.hk CNAMEs to hkbu.elsevierpure.com) whose contract belongs to Elsevier and has been removed from this repository along with everything derived from it — 115 files. Two secondary institution hosts could not be read: digital.lib.hkbu.edu.hk returns a 403 "Access Denied" page to every client tried including
     a full browser User-Agent, and scholars.hkbu.edu.hk/en/ sits behind a Cloudflare interstitial. State is gated rather than none because real surfaces were confirmed live behind credentials, and rather than vendor_only because the institution-operated set is genuine.'
@@ -205,21 +214,32 @@ network: true
 overview: 'Hong Kong Baptist University is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, Hong Kong, and UGC-Funded.
 
 
-  Hong Kong Baptist University''s developer surface includes engineering blog, support, GitHub presence, authentication, and 16 more developer resources.'
+  Hong Kong Baptist University''s developer surface includes engineering blog, support, GitHub presence, authentication, and 17 more developer resources.'
 plans:
 - name: Hong Kong Baptist University Plans Pricing
   plan_count: 2
   slug: hong-kong-baptist-university-plans-pricing
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Hong Kong Baptist University Rate Limits
   slug: hong-kong-baptist-university-rate-limits
 score:
   band: emerging
-  composite: 23.6
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 21.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.7
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -227,18 +247,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 28.6
     discoverability: 62.5
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 23.6
+  previous_composite: 22.7
   provenance:
     conformance: first-party
   regulatory:
@@ -246,9 +266,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

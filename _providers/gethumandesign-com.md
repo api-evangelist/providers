@@ -1,0 +1,203 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 21.1
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API providing Human Design chart generation and AI chat functionality.
+  name: Human Design API
+  slug: human-design-api
+artifact_total: 2
+common:
+- group: design
+  href: https://artifacts.apis.io/gethumandesign-com/conformance/gethumandesign-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/gethumandesign-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/gethumandesign-com/llms/gethumandesign-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/gethumandesign-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/gethumandesign-com/well-known/gethumandesign-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/gethumandesign-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/gethumandesign-com/hosts/gethumandesign-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/gethumandesign-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/gethumandesign-com/vendors/gethumandesign-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/gethumandesign-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.gethumandesign.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.gethumandesign.com/support/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.gethumandesign.com
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.gethumandesign.com/signup
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.gethumandesign.com/privacy
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.gethumandesign.com/docs/reference/
+- group: auth
+  href: https://artifacts.apis.io/gethumandesign-com/security/gethumandesign-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/gethumandesign-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.gethumandesign.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.gethumandesign.com/docs/
+coverage:
+  checked: '2026-11-10'
+  detail: Documentation pages are rendered via JavaScript, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://www.gethumandesign.com/docs/reference/
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-09'
+description: Get Human Design offers a free Human Design chart generated from a user's birth date, time, and place, providing insights into bodygraph, type, strategy, and authority. The platform also features an AI chat that answers questions about the chart, supporting users in exploring their personal design.
+image: https://media.gethumandesign.com/social/en.b700e4e0a2.png
+layout: provider
+modified: '2026-11-09'
+name: Get Human Design
+nav: Providers
+network: true
+overview: 'Get Human Design is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Human Design, Artificial Intelligence, Free, Chart, and Personal Development.
+
+
+  Get Human Design''s developer surface includes support, signup flow, API reference, documentation, and 10 more developer resources.'
+random_paper: 9
+score:
+  band: emerging
+  composite: 20.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 20.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.62
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 27.7
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 21.4
+    discoverability: 64.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 20.6
+  provenance:
+    conformance: first-party
+    mcp: derived
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Get Human Design Domain Security
+  slug: gethumandesign-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: gethumandesign-com
+tags:
+- Human Design
+- Artificial Intelligence
+- Free
+- Chart
+- Personal Development
+website: https://www.gethumandesign.com/
+---

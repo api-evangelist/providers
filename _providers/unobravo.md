@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -96,6 +100,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/unobravo-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/unobravo/terms/unobravo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unobravo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unobravo/privacy/unobravo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unobravo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unobravo/eligibility/unobravo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unobravo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/unobravo/ai-preferences/unobravo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/unobravo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/unobravo/data-license/unobravo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unobravo-data-license.yml
 created: '2026-07-17'
 description: Unobravo is Europe's largest online psychology service, founded in 2019 by psychologist Danila De Stefano. It matches people with one of 9,500+ individually vetted psychologists and psychotherapists for individual, couples, and group therapy delivered online, serving Italy, Spain, and France as well as Italians abroad, with 500,000+ people supported across more than 10 million online sessions, plus a B2B mental-wellbeing offering (Unobravo Business) and an ECM training academy. Backed by Insight Partners and Northzone. Its backend API (api.unobravo.com) is private, with no public developer surface.
 image: https://avatars.githubusercontent.com/u/83919141?v=4
@@ -107,13 +136,24 @@ network: true
 overview: 'Unobravo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Mental Health, Psychology, and Telehealth.
 
 
-  Unobravo''s developer surface includes engineering blog, pricing, support, signup flow, and 9 more developer resources.'
-random_paper: 12
+  Unobravo''s developer surface includes engineering blog, pricing, support, signup flow, and 14 more developer resources.'
+random_paper: 18
 score:
   band: emerging
   composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 15.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.79
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -121,21 +161,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   previous_composite: 14.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public SpatioTemporal Asset Catalog (STAC 1.0.0) for Wyvern's Open Data Program, serving free hyperspectral imagery (L2A surface reflectance and L1B radiance) as machine-readable JSON catalogs, collec
@@ -100,6 +104,11 @@ common:
   title: ''
   type: Conformance
   url: conformance/wyvern-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/wyvern/privacy/wyvern-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wyvern-privacy-policy.yml
 created: '2026-07-17'
 description: Wyvern is a Canadian space technology company operating the world's first commercial hyperspectral satellite constellation. Its Dragonette satellites deliver 31-band VNIR imagery at 5.3 metre ground sampling distance for agriculture, forestry, energy, mining, and defence use cases. Wyvern publishes an Open Data Program of free hyperspectral imagery delivered as a public STAC 1.0.0 catalog, alongside a knowledge centre, data product guide, and open notebooks for working with its imagery.
 image: https://wyvern-odp.com/wyvern-logo.png
@@ -111,13 +120,24 @@ network: true
 overview: 'Wyvern is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Space, Earth Observation, Hyperspectral Imaging, Satellite, and Geospatial.
 
 
-  Wyvern''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, support, changelog, and 7 more developer resources.'
-random_paper: 11
+  Wyvern''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, support, changelog, and 8 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 21.8
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.68
+      facet: regulatory
+      mean: 13.3
+      score: 8.8
+      weight: 0.15
+    base: 22.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.48
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -125,18 +145,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - canada
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 21.8
+  previous_composite: 21.5
   provenance:
     conformance: first-party
   regulatory:
@@ -144,9 +164,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: National Archives And Records Administration Nara  Agentic Access
+  name: National Archives and Records Administration (NARA) Agentic Access
   operation_count: 64
   slug: national-archives-and-records-administration-nara--agentic-access
   summary_line: 64 operations · 20 acting
@@ -231,7 +235,7 @@ description: The National Archives and Records Administration (NARA) is the nati
 finops:
 - has_sources: false
   method: generated
-  name: National Archives And Records Administration Nara  Finops
+  name: National Archives and Records Administration (NARA) Finops
   primary_unit: request
   service_category: API
   slug: national-archives-and-records-administration-nara--finops
@@ -242,7 +246,7 @@ modified: '2026-10-06'
 name: National Archives and Records Administration (NARA)
 nav: Providers
 network: true
-overview: 'National Archives and Records Administration (NARA) publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Announcements API, Comments API, and 13 more. Tagged areas include Archives, Federal Government, Records, and Catalog.
+overview: 'National Archives and Records Administration (NARA) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Accounts API, Announcements API, Comments API, and 13 more. Tagged areas include Archives, Federal Government, Records, and Catalog.
 
 
   The National Archives and Records Administration (NARA) catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -250,13 +254,13 @@ overview: 'National Archives and Records Administration (NARA) publishes 16 API 
 
   National Archives and Records Administration (NARA)''s developer surface includes developer portal and 9 more developer resources.'
 plans:
-- name: National Archives And Records Administration Nara  Plans Pricing
+- name: National Archives and Records Administration (NARA) Plans Pricing
   plan_count: 3
   slug: national-archives-and-records-administration-nara--plans-pricing
-random_paper: 22
+random_paper: 0
 rate_limits:
 - limit_count: 5
-  name: National Archives And Records Administration Nara  Rate Limits
+  name: National Archives and Records Administration (NARA) Rate Limits
   slug: national-archives-and-records-administration-nara--rate-limits
 rules:
 - authorship: generated
@@ -273,7 +277,24 @@ rules:
   slug: national-archives-and-records-administration-nara--rules
 score:
   band: thin
-  composite: 26.9
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 26.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.16
   coverage:
     artifact_dirs: 13
     catalog_earned: 42.5
@@ -283,18 +304,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 45.4
+    contract_quality: 50.7
     developer_ergonomics: 19.0
-    discoverability: 64.3
-    operational_transparency: 13.2
+    discoverability: 57.1
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.9
+  previous_composite: 26.2
   provenance:
     agentic_access: derived
     contracts:
@@ -307,9 +328,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -317,7 +338,7 @@ score:
 screenshot: https://apis.io/screenshots/national-archives-and-records-administration-nara-/national-archives-and-records-administration-nara--2026-06-20T190001.png
 security:
 - kind: domain-security
-  name: National Archives And Records Administration Nara  Domain Security
+  name: National Archives and Records Administration (NARA) Domain Security
   slug: national-archives-and-records-administration-nara--domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: national-archives-and-records-administration-nara-

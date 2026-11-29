@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,41 +38,42 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 113
   human_in_the_loop: 0
-  name: Scoutrfp Agentic Access
+  name: Scout RFP (Workday Strategic Sourcing) Agentic Access
   operation_count: 208
   slug: scoutrfp-agentic-access
   summary_line: 208 operations · 113 acting
 api_count: 11
 apis:
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/attachments/v1
+  baseurl_source: contract
   description: 'Use the attachments API to create, update, and delete the attachments in Workday Strategic Sourcing. ## Working with Attachments Creating attachments for Workday Strategic Sourcing objects is a two-st'
   name: Scout RFP (Workday Strategic Sourcing) attachments API
   slug: scoutrfp-attachments-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/awards/v1
+  baseurl_source: contract
   description: 'Use the Award Line Items API to query the Award Line Items in Workday Strategic Sourcing. Award Line Items are used for procurement. ## Award Line Item Object <SchemaDefinition schemaRef="#/components'
   name: Scout RFP (Workday Strategic Sourcing) award_line_items API
   slug: scoutrfp-award-line-items-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/awards/v1
+  baseurl_source: contract
   description: 'Use the Awards API to query the Awards in Workday Strategic Sourcing. Awards are used for procurement. ## Award Object <SchemaDefinition schemaRef="#/components/schemas/Award" showReadOnly={true} show'
   name: Scout RFP (Workday Strategic Sourcing) Awards API
   slug: scoutrfp-awards-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/events/v1
+  baseurl_source: contract
   description: 'Use the bid line items API to query the bid line items in Workday Strategic Sourcing. ## Bid Line Item Object <SchemaDefinition schemaRef="#/components/schemas/BidLineItem" exampleRef="#/components/ex'
   name: Scout RFP (Workday Strategic Sourcing) Bid Line Items API
   slug: scoutrfp-bid-line-items-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/events/v1
+  baseurl_source: contract
   description: 'Use the bids API to query the bids in Workday Strategic Sourcing. Only bids for events of type `RFP` are supported. ## Bid Object <SchemaDefinition schemaRef="#/components/schemas/Bid" exampleRef="#/c'
   name: Scout RFP (Workday Strategic Sourcing) Bids API
   slug: scoutrfp-bids-api
@@ -78,138 +82,138 @@ apis:
   description: 'Use the contact types API to create, update, and query the contact types in Workday Strategic Sourcing. ## ContactType Object <SchemaDefinition schemaRef="#/components/schemas/ContactType" showReadOnl'
   name: Scout RFP (Workday Strategic Sourcing) Contact Types API
   slug: scoutrfp-contact-types-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com
+  baseurl_source: contract
   description: This report returns a list of contract milestone report entries.
   name: Scout RFP (Workday Strategic Sourcing) Contract Milestone Reports API
   slug: scoutrfp-contract-milestone-reports-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com
+  baseurl_source: contract
   description: This report returns a list of contract report entries.
   name: Scout RFP (Workday Strategic Sourcing) Contract Reports API
   slug: scoutrfp-contract-reports-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/contracts/v1
+  baseurl_source: contract
   description: Use the contract types API to query the contract types in Workday Strategic Sourcing. Contract Types are used in the contract resource. On POST and PATCH related endpoints for this resource a contract
   name: Scout RFP (Workday Strategic Sourcing) Contract Types API
   slug: scoutrfp-contract-types-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/contracts/v1
+  baseurl_source: contract
   description: 'Use the contracts API to create, update, and query the contracts in Workday Strategic Sourcing. ## Contract Object <SchemaDefinition schemaRef="#/components/schemas/Contract" exampleRef="#/components/'
   name: Scout RFP (Workday Strategic Sourcing) Contracts API
   slug: scoutrfp-contracts-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/scim/v2
+  baseurl_source: contract
   description: Endpoints to facilitate discovery of SCIM service provider features
   name: Scout RFP (Workday Strategic Sourcing) Discovery API
   slug: scoutrfp-discovery-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com
+  baseurl_source: contract
   description: This report returns a list of event report entries.
   name: Scout RFP (Workday Strategic Sourcing) Event Reports API
   slug: scoutrfp-event-reports-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/events/v1
+  baseurl_source: contract
   description: Use the event supplier companies API to manage event suppliers.
   name: Scout RFP (Workday Strategic Sourcing) Event Supplier Companies API
   slug: scoutrfp-event-supplier-companies-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/events/v1
+  baseurl_source: contract
   description: 'Use the event supplier contacts API to manage event suppliers. This API provides 2 advantages over the event supplier companies APIs: - It allows specifying the supplier contact to be associated/remov'
   name: Scout RFP (Workday Strategic Sourcing) Event Supplier Contacts API
   slug: scoutrfp-event-supplier-contacts-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/events/v1
+  baseurl_source: contract
   description: 'Use the contract types API to query the event templates in Workday Strategic Sourcing. Event Templates are used as a blueprint for newly created events. ## Event Template Object <SchemaDefinition sche'
   name: Scout RFP (Workday Strategic Sourcing) Event Templates API
   slug: scoutrfp-event-templates-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/events/v1
+  baseurl_source: contract
   description: 'Use the events API to create, update, and query the events in Workday Strategic Sourcing. ## Event Object <SchemaDefinition schemaRef="#/components/schemas/Event" exampleRef="#/components/examples/Eve'
   name: Scout RFP (Workday Strategic Sourcing) Events API
   slug: scoutrfp-events-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/fields/v1
+  baseurl_source: contract
   description: Use the fields API to create, update, and query the custom fields groups in Workday Strategic Sourcing. Custom field groups act as a collection of custom fields. Every newly made custom field with req
   name: Scout RFP (Workday Strategic Sourcing) Field Groups API
   slug: scoutrfp-field-groups-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/fields/v1
+  baseurl_source: contract
   description: 'Use the fields API to create, update, and query the custom fields options in Workday Strategic Sourcing. Custom field options exist for single select and multiple select field types. ## Field Option O'
   name: Scout RFP (Workday Strategic Sourcing) Field Options API
   slug: scoutrfp-field-options-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/fields/v1
+  baseurl_source: contract
   description: 'Use the fields API to create, update, and query the custom fields in Workday Strategic Sourcing. ## Field Object <SchemaDefinition schemaRef="#/components/schemas/Field" showReadOnly={true} showWriteO'
   name: Scout RFP (Workday Strategic Sourcing) Fields API
   slug: scoutrfp-fields-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/events/v1
+  baseurl_source: contract
   description: 'Use the line items API to create, update, and query the worksheet line items in Workday Strategic Sourcing. ## Line Item Object <SchemaDefinition schemaRef="#/components/schemas/LineItem" showReadOnly'
   name: Scout RFP (Workday Strategic Sourcing) Line Items API
   slug: scoutrfp-line-items-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/payments/v1
+  baseurl_source: contract
   description: 'Use the payment currencies API to create, update, and query the payment currencies in Workday Strategic Sourcing. ## Payment Currency Object <SchemaDefinition schemaRef="#/components/schemas/PaymentCu'
   name: Scout RFP (Workday Strategic Sourcing) Payment Currencies API
   slug: scoutrfp-payment-currencies-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/payments/v1
+  baseurl_source: contract
   description: 'Use the payment terms API to create, update, and query the payment terms in Workday Strategic Sourcing. ## Payment Term Object <SchemaDefinition schemaRef="#/components/schemas/PaymentTerm" showReadOn'
   name: Scout RFP (Workday Strategic Sourcing) Payment Terms API
   slug: scoutrfp-payment-terms-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/payments/v1
+  baseurl_source: contract
   description: 'Use the payment types API to create, update, and query the payment types in Workday Strategic Sourcing. ## Payment Type Object <SchemaDefinition schemaRef="#/components/schemas/PaymentType" showReadOn'
   name: Scout RFP (Workday Strategic Sourcing) Payment Types API
   slug: scoutrfp-payment-types-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com
+  baseurl_source: contract
   description: This report returns a list of Performance Review Answer report entries.
   name: Scout RFP (Workday Strategic Sourcing) Performance Review Answer Reports API
   slug: scoutrfp-performance-review-answer-reports-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com
+  baseurl_source: contract
   description: This report returns a list of Performance Review report entries.
   name: Scout RFP (Workday Strategic Sourcing) Performance Review Reports API
   slug: scoutrfp-performance-review-reports-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com
+  baseurl_source: contract
   description: This report returns a list of Project Milestone report entries.
   name: Scout RFP (Workday Strategic Sourcing) Project Milestone Reports API
   slug: scoutrfp-project-milestone-reports-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com
+  baseurl_source: contract
   description: This report returns a list of Project report entries.
   name: Scout RFP (Workday Strategic Sourcing) Project Reports API
   slug: scoutrfp-project-reports-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/projects/v1
+  baseurl_source: contract
   description: Use the project supplier companies API to manage project suppliers.
   name: Scout RFP (Workday Strategic Sourcing) Project Supplier Companies API
   slug: scoutrfp-project-supplier-companies-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/projects/v1
+  baseurl_source: contract
   description: 'Use the project supplier contacts API to manage project suppliers. This API provides 2 advantages over the project supplier companies APIs: - It allows specifying the supplier contact to be associated'
   name: Scout RFP (Workday Strategic Sourcing) Project Supplier Contacts API
   slug: scoutrfp-project-supplier-contacts-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/projects/v1
+  baseurl_source: contract
   description: Use the project types API to query the project types in Workday Strategic Sourcing. Project Types are used in the project resource. On POST and PATCH related endpoints for this resource a project_type
   name: Scout RFP (Workday Strategic Sourcing) Project Types API
   slug: scoutrfp-project-types-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/projects/v1
+  baseurl_source: contract
   description: 'Use the projects API to create, update, and query the projects in Workday Strategic Sourcing. ## Project Object <SchemaDefinition schemaRef="#/components/schemas/Project" exampleRef="#/components/exam'
   name: Scout RFP (Workday Strategic Sourcing) Projects API
   slug: scoutrfp-projects-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com
+  baseurl_source: contract
   description: This report returns a list of Savings report entries.
   name: Scout RFP (Workday Strategic Sourcing) Savings Reports API
   slug: scoutrfp-savings-reports-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/spend_categories/v1
+  baseurl_source: contract
   description: Use the Spend Categories API to create, update, and query the Spend Categories in Workday Strategic Sourcing. Spend Categories are used in both the project and contract resources. On POST and PATCH re
   name: Scout RFP (Workday Strategic Sourcing) Spend Categories API
   slug: scoutrfp-spend-categories-api
@@ -253,28 +257,28 @@ apis:
   description: 'Use the supplier groups API to create, update, and query the supplier groups in Workday Strategic Sourcing. ## Supplier Group Object <SchemaDefinition schemaRef="#/components/schemas/SupplierGroup" sh'
   name: Scout RFP (Workday Strategic Sourcing) Supplier Groups API
   slug: scoutrfp-supplier-groups-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com
+  baseurl_source: contract
   description: This report returns a list of Supplier report entries.
   name: Scout RFP (Workday Strategic Sourcing) Supplier Reports API
   slug: scoutrfp-supplier-reports-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com
+  baseurl_source: contract
   description: This report returns a list of Supplier Review report entries.
   name: Scout RFP (Workday Strategic Sourcing) Supplier Review Reports API
   slug: scoutrfp-supplier-review-reports-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com
+  baseurl_source: contract
   description: This report returns a list of Suppliers.
   name: Scout RFP (Workday Strategic Sourcing) Suppliers API
   slug: scoutrfp-suppliers-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/scim/v2
+  baseurl_source: contract
   description: 'Use the users API to create, update, and query the users in Workday Strategic Sourcing. ## User Object <SchemaDefinition schemaRef="#/components/schemas/UserResource" exampleRef="#/components/examples'
   name: Scout RFP (Workday Strategic Sourcing) User API
   slug: scoutrfp-user-api
-- baseURL: https://api.us.workdayspend.com/services/suppliers/v1
-  baseurl_source: declared
+- baseURL: https://api.us.workdayspend.com/services/events/v1
+  baseurl_source: contract
   description: 'Use the worksheets API to create, update, and query the worksheets in Workday Strategic Sourcing. ## Worksheet Object <SchemaDefinition schemaRef="#/components/schemas/WorksheetModel" showReadOnly={tr'
   name: Scout RFP (Workday Strategic Sourcing) Worksheets API
   slug: scoutrfp-worksheets-api
@@ -601,17 +605,17 @@ modified: '2026-07-21'
 name: Scout RFP (Workday Strategic Sourcing)
 nav: Providers
 network: true
-overview: 'Scout RFP (Workday Strategic Sourcing) publishes 55 API contracts indexed on the [APIs.io](https://apis.io/) network, including attachments API, award_line_items API, Awards API, and 52 more. Tagged areas include Company, Enterprise, Procurement, Strategic Sourcing, and Supplier Management.
+overview: 'Scout RFP (Workday Strategic Sourcing) publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 55 APIs, including attachments API, award_line_items API, Awards API, and 52 more. Tagged areas include Company, Enterprise, Procurement, Strategic Sourcing, and Supplier Management.
 
 
   The Scout RFP (Workday Strategic Sourcing) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Scout RFP (Workday Strategic Sourcing)''s developer surface includes documentation, API reference, getting-started guide, changelog, authentication, and 28 more developer resources.'
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Scoutrfp Rate Limits
+  name: Scout RFP (Workday Strategic Sourcing) Rate Limits
   slug: scoutrfp-rate-limits
 rules:
 - authorship: generated
@@ -628,9 +632,26 @@ rules:
   slug: scoutrfp-rules
 score:
   band: developing
-  composite: 45.0
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 43.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.81
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -638,13 +659,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 18.2
-    contract_quality: 58.1
+    contract_quality: 63.3
     developer_ergonomics: 51.8
     discoverability: 78.6
-    operational_transparency: 47.4
-  previous_composite: 45.0
+    operational_transparency: 45.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -666,9 +693,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -676,15 +703,15 @@ score:
 screenshot: https://apis.io/screenshots/scoutrfp/scoutrfp-2026-09-02T154558.png
 security:
 - kind: authentication
-  name: Scoutrfp Authentication
+  name: Scout RFP (Workday Strategic Sourcing) Authentication
   slug: scoutrfp-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Scoutrfp Domain Security
+  name: Scout RFP (Workday Strategic Sourcing) Domain Security
   slug: scoutrfp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Scoutrfp Trust Center
+  name: Scout RFP (Workday Strategic Sourcing) Trust Center
   slug: scoutrfp-trust-center
   summary_line: SOC 2, ISO 27001, FedRAMP, GDPR
 skill_count: 4

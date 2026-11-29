@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 128
+- acting_count: 127
   human_in_the_loop: 0
   name: Flatfile Agentic Access
   operation_count: 222
   slug: flatfile-agentic-access
-  summary_line: 222 operations · 128 acting
+  summary_line: 222 operations · 127 acting
 api_count: 1
 apis:
 - baseURL: https://api.x.flatfile.com/v1
@@ -398,6 +402,11 @@ common:
   title: ''
   type: MCPServer
   url: https://github.com/FlatFilers/mcp-server-flatfile
+- group: other
+  href: https://artifacts.apis.io/flatfile/compliance/flatfile-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/flatfile-compliance.yml
 created: '2026-03-16'
 description: Flatfile is a data exchange platform that helps teams import, transform, validate, and collaborate on file-based data. The Flatfile API provides programmatic access to spaces, workbooks, sheets, records, files, documents, jobs, events, agents, environments, users, guests, and related primitives for building automated data onboarding and ingestion workflows.
 finops:
@@ -418,18 +427,18 @@ modified: '2026-05-19'
 name: Flatfile
 nav: Providers
 network: true
-overview: 'Flatfile publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Subpackage Accounts API, Subpackage Actions API, Subpackage Agent Exports API, and 29 more. Tagged areas include Data Exchange, Data Ingestion, Data Onboarding, Data Validation, and ETL.
+overview: 'Flatfile publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Subpackage Accounts API, Subpackage Actions API, Subpackage Agent Exports API, and 29 more. Tagged areas include Data Exchange, Data Ingestion, Data Onboarding, Data Validation, and ETL.
 
 
   The Flatfile catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Flatfile''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, and 13 more developer resources.'
+  Flatfile''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, and 14 more developer resources.'
 plans:
 - name: Flatfile Plans Pricing
   plan_count: 1
   slug: flatfile-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Flatfile Rate Limits
@@ -449,23 +458,40 @@ rules:
   slug: flatfile-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 43.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 42.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.83
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 38.3
     contract_governance: 13.6
-    contract_quality: 55.3
+    contract_quality: 62.5
     developer_ergonomics: 50.0
     discoverability: 65.0
-    operational_transparency: 10.5
-  previous_composite: 44.3
+    operational_transparency: 11.9
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     contracts:
@@ -478,9 +504,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

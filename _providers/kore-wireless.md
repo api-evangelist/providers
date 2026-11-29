@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 1
-  name: Kore Wireless Agentic Access
+  name: KORE Wireless Agentic Access
   operation_count: 117
   slug: kore-wireless-agentic-access
   summary_line: 117 operations · 46 acting · 1 human-in-the-loop
@@ -58,8 +62,8 @@ apis:
   description: Account details of customer
   name: KORE Wireless Account API
   slug: kore-wireless-account-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://iam.api.korewireless.com
+  baseurl_source: contract
   description: The Accounts API from KORE Wireless — 2 operation(s) for accounts.
   name: KORE Wireless Accounts API
   slug: kore-wireless-accounts-api
@@ -73,23 +77,23 @@ apis:
   description: APIs that provides alerts on subscribed events
   name: KORE Wireless Alerting API
   slug: kore-wireless-alerting-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://api.korewireless.com/api-services
+  baseurl_source: contract
   description: The Auth API from KORE Wireless — 1 operation(s) for auth.
   name: KORE Wireless Auth API
   slug: kore-wireless-auth-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://client.api.korewireless.com
+  baseurl_source: contract
   description: These APIs enable users to perform various operations, including creating, retrieving, updating, and deleting client information. Through these APIs, users can interact with a wide range of client dat
   name: KORE Wireless Clients API
   slug: kore-wireless-clients-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://programmable-wireless.api.korewireless.com
+  baseurl_source: contract
   description: The Commands Resource API from KORE Wireless — 2 operation(s) for commands resource.
   name: KORE Wireless Commands Resource API
   slug: kore-wireless-commands-resource-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://programmable-wireless.api.korewireless.com
+  baseurl_source: contract
   description: The DataSessions Resource API from KORE Wireless — 1 operation(s) for datasessions resource.
   name: KORE Wireless DataSessions Resource API
   slug: kore-wireless-datasessions-resource-api
@@ -108,13 +112,13 @@ apis:
   description: API to manage eSIM Switch related activities for a given account <br> Refer to the <a href="https://korewireless.service-now.com/csm?sys_kb_id=ec87a82f976ee110d038301e6253afa3&id=kb_article_view&syspa
   name: KORE Wireless eSIM Profile Management API
   slug: kore-wireless-esim-profile-management-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://client.api.korewireless.com
+  baseurl_source: contract
   description: ping health service
   name: KORE Wireless Health API
   slug: kore-wireless-health-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://api.korewireless.com/sms
+  baseurl_source: contract
   description: API to send message to the SIMs about any software upgrade/similar things.
   name: KORE Wireless Messages API
   slug: kore-wireless-messages-api
@@ -123,8 +127,8 @@ apis:
   description: Status of requests made by the customer
   name: KORE Wireless Provisioning API
   slug: kore-wireless-provisioning-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://programmable-wireless.api.korewireless.com
+  baseurl_source: contract
   description: The RatePlans Resource API from KORE Wireless — 2 operation(s) for rateplans resource.
   name: KORE Wireless RatePlans Resource API
   slug: kore-wireless-rateplans-resource-api
@@ -133,8 +137,8 @@ apis:
   description: Customers of KORE who pre-configure report schedules have reports automatically generated and securely stored at the scheduled times — when accessed via API, they receive data in the agreed format, wi
   name: KORE Wireless Reports API
   slug: kore-wireless-reports-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://webhook.api.korewireless.com
+  baseurl_source: contract
   description: The Secrets API from KORE Wireless — 2 operation(s) for secrets.
   name: KORE Wireless Secrets API
   slug: kore-wireless-secrets-api
@@ -143,8 +147,8 @@ apis:
   description: 'Customers of KORE having Radius Accounting integrated at carrier level will have session events collected at KORE. Session START and STOP events are correlated, and data is exposed as Session API for '
   name: KORE Wireless Session API
   slug: kore-wireless-session-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://programmable-wireless.api.korewireless.com
+  baseurl_source: contract
   description: The Sims Resource API from KORE Wireless — 2 operation(s) for sims resource.
   name: KORE Wireless Sims Resource API
   slug: kore-wireless-sims-resource-api
@@ -153,63 +157,63 @@ apis:
   description: API provides subscription enquiries made by the customer.
   name: KORE Wireless Subscription API
   slug: kore-wireless-subscription-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://supersim.api.korewireless.com
+  baseurl_source: contract
   description: The SupersimV1BillingPeriod API from KORE Wireless — 1 operation(s) for supersimv1billingperiod.
   name: KORE Wireless Supersim V1 Billing Period API
   slug: kore-wireless-supersimv1billingperiod-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://supersim.api.korewireless.com
+  baseurl_source: contract
   description: The SupersimV1EsimProfile API from KORE Wireless — 2 operation(s) for supersimv1esimprofile.
   name: KORE Wireless Supersim V1 Esim Profile API
   slug: kore-wireless-supersimv1esimprofile-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://supersim.api.korewireless.com
+  baseurl_source: contract
   description: The SupersimV1Fleet API from KORE Wireless — 2 operation(s) for supersimv1fleet.
   name: KORE Wireless Supersim V1 Fleet API
   slug: kore-wireless-supersimv1fleet-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://supersim.api.korewireless.com
+  baseurl_source: contract
   description: The SupersimV1IpCommand API from KORE Wireless — 2 operation(s) for supersimv1ipcommand.
   name: KORE Wireless Supersim V1 Ip Command API
   slug: kore-wireless-supersimv1ipcommand-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://supersim.api.korewireless.com
+  baseurl_source: contract
   description: The SupersimV1Network API from KORE Wireless — 2 operation(s) for supersimv1network.
   name: KORE Wireless Supersim V1 Network API
   slug: kore-wireless-supersimv1network-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://supersim.api.korewireless.com
+  baseurl_source: contract
   description: The SupersimV1NetworkAccessProfile API from KORE Wireless — 2 operation(s) for supersimv1networkaccessprofile.
   name: KORE Wireless Supersim V1 Network Access Profile API
   slug: kore-wireless-supersimv1networkaccessprofile-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://supersim.api.korewireless.com
+  baseurl_source: contract
   description: The SupersimV1NetworkAccessProfileNetwork API from KORE Wireless — 2 operation(s) for supersimv1networkaccessprofilenetwork.
   name: KORE Wireless Supersim V1 Network Access Profile Network API
   slug: kore-wireless-supersimv1networkaccessprofilenetwork-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://supersim.api.korewireless.com
+  baseurl_source: contract
   description: The SupersimV1SettingsUpdate API from KORE Wireless — 1 operation(s) for supersimv1settingsupdate.
   name: KORE Wireless Supersim V1 Settings Update API
   slug: kore-wireless-supersimv1settingsupdate-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://supersim.api.korewireless.com
+  baseurl_source: contract
   description: The SupersimV1Sim API from KORE Wireless — 2 operation(s) for supersimv1sim.
   name: KORE Wireless Supersim V1 Sim API
   slug: kore-wireless-supersimv1sim-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://supersim.api.korewireless.com
+  baseurl_source: contract
   description: The SupersimV1SimIpAddress API from KORE Wireless — 1 operation(s) for supersimv1simipaddress.
   name: KORE Wireless Supersim V1 Sim Ip Address API
   slug: kore-wireless-supersimv1simipaddress-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://supersim.api.korewireless.com
+  baseurl_source: contract
   description: The SupersimV1SmsCommand API from KORE Wireless — 2 operation(s) for supersimv1smscommand.
   name: KORE Wireless Supersim V1 Sms Command API
   slug: kore-wireless-supersimv1smscommand-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://supersim.api.korewireless.com
+  baseurl_source: contract
   description: The SupersimV1UsageRecord API from KORE Wireless — 1 operation(s) for supersimv1usagerecord.
   name: KORE Wireless Supersim V1 Usage Record API
   slug: kore-wireless-supersimv1usagerecord-api
@@ -223,8 +227,8 @@ apis:
   description: A user can retrieve usage records for a given subscription or plan
   name: KORE Wireless Usage API
   slug: kore-wireless-usage-api
-- baseURL: https://api.korewireless.com/connectivity
-  baseurl_source: declared
+- baseURL: https://programmable-wireless.api.korewireless.com
+  baseurl_source: contract
   description: The UsageRecords Resource API from KORE Wireless — 2 operation(s) for usagerecords resource.
   name: KORE Wireless UsageRecords Resource API
   slug: kore-wireless-usagerecords-resource-api
@@ -505,13 +509,28 @@ common:
   title: ''
   type: DataModel
   url: data-model/kore-wireless-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/kore-wireless/terms/kore-wireless-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kore-wireless-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kore-wireless/privacy/kore-wireless-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kore-wireless-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/kore-wireless/data-license/kore-wireless-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kore-wireless-data-license.yml
 created: '2026-07-25'
 description: 'KORE Wireless (KORE Group Holdings) is an Atlanta, Georgia headquartered global IoT connectivity provider operating as a mobile virtual network operator (MVNO) across more than 190 countries, with over 20 million IoT connections under management. KORE sits in the aggregator half of the telecom value chain: it does not own spectrum or radio access network, it resells and orchestrates multi-carrier cellular connectivity, eSIM/iSIM provisioning, device management, and IoT security as a service to enterprises in healthcare, fleet, logistics, utilities, and industrial automation. In 2024 KORE acquired the Twilio IoT business — Super SIM, Programmable Wireless, and Microvisor — inheriting a genuinely developer-first API surface, and it has kept that posture: KORE publishes eight OpenAPI 3.0 specifications in a public GitHub repository (github.com/korewireless/kore-openapi) with a make-based SDK generation workflow, an open GitBook documentation site at docs.korewireless.com requiring
   no login, self-serve account registration at console.korewireless.com, OAuth 2.0 client-credentials authorization, signed webhooks, and CloudEvents-formatted event streams. KORE publishes no CAMARA network APIs and is not a GSMA Open Gateway operator participant — as an MVNO it consumes carrier network capability rather than exposing it, and no CAMARA, Open Gateway, TM Forum, or NEF/SCEF reference appears anywhere in its documentation. In 2026 KORE was taken private by Searchlight Capital Partners and Abry Partners and delisted from the NYSE.'
 finops:
 - has_sources: true
   method: derived
-  name: Kore Wireless Finops
+  name: KORE Wireless Finops
   primary_unit: minimum monthly spend per sim
   service_category: ''
   slug: kore-wireless-finops
@@ -522,21 +541,21 @@ modified: '2026-07-25'
 name: KORE Wireless
 nav: Providers
 network: true
-overview: 'KORE Wireless publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Accounts API, Activation Profiles API, and 32 more. Tagged areas include Telecommunications, United States, IoT, eSIM, and Connectivity.
+overview: 'KORE Wireless publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Account API, Accounts API, Activation Profiles API, and 32 more. Tagged areas include Telecommunications, United States, IoT, eSIM, and Connectivity.
 
 
   The KORE Wireless catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  KORE Wireless'' developer surface includes authentication, documentation, API reference, developer console, signup flow, engineering blog, product news, and 47 more developer resources.'
+  KORE Wireless'' developer surface includes authentication, documentation, API reference, developer console, signup flow, engineering blog, product news, and 50 more developer resources.'
 plans:
-- name: Kore Wireless Plans Pricing
+- name: KORE Wireless Plans Pricing
   plan_count: 7
   slug: kore-wireless-plans-pricing
-- name: Kore Wireless Price Estimates
+- name: KORE Wireless Price Estimates
   plan_count: 0
   slug: kore-wireless-price-estimates
-random_paper: 12
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -551,28 +570,45 @@ rules:
     warn: 10
   slug: kore-wireless-rules
 scopes:
-- name: Kore Wireless Scopes
+- name: KORE Wireless Scopes
   scope_count: 0
   slug: kore-wireless-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 58.1
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.68
+      facet: regulatory
+      mean: 20.4
+      score: 38.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 55.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.19
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 59.3
+    contract_quality: 59.1
     developer_ergonomics: 64.9
-    discoverability: 79.5
-    operational_transparency: 42.1
+    discoverability: 80.4
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -580,7 +616,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -597,8 +639,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 38.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -606,15 +648,15 @@ score:
 screenshot: https://apis.io/screenshots/kore-wireless/kore-wireless-2026-08-07T171327.png
 security:
 - kind: authentication
-  name: Kore Wireless Authentication
+  name: KORE Wireless Authentication
   slug: kore-wireless-authentication
   summary_line: oauth2/apiKey/http · 3 schemes
 - kind: domain-security
-  name: Kore Wireless Domain Security
+  name: KORE Wireless Domain Security
   slug: kore-wireless-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Kore Wireless Vulnerability Disclosure
+  name: KORE Wireless Vulnerability Disclosure
   slug: kore-wireless-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 6

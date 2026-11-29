@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Twine Integrations API provides endpoints for HR and payroll automation integration.
@@ -178,6 +182,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.twine.se/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/twine/terms/twine-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/twine-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/twine/privacy/twine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/twine-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/twine/compliance/twine-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/twine-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/twine/eligibility/twine-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/twine-eligibility.yml
 coverage:
   checked: '2026-10-19'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found on any discovered host.
@@ -224,8 +248,8 @@ overview: 'Twine Integrations is listed with 2 APIs on the [APIs.io](https://api
   The Twine Integrations catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Twine Integrations'' developer surface includes changelog, authentication, API reference, documentation, engineering blog, support, and 22 more developer resources.'
-random_paper: 23
+  Twine Integrations'' developer surface includes changelog, authentication, API reference, documentation, engineering blog, support, and 26 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -240,30 +264,41 @@ rules:
     warn: 1
   slug: twine-rules
 score:
-  band: thin
-  composite: 29.6
+  band: developing
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 18.8
+      score: 29.4
+      weight: 0.15
+    base: 38.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.01
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 25.7
-    developer_ergonomics: 23.8
+    contract_quality: 26.2
+    developer_ergonomics: 35.7
     discoverability: 64.3
-    operational_transparency: 30.3
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
     - nordics
-  previous_composite: 35.8
+  previous_composite: 40.0
   provenance:
     conformance: derived
     contracts:
@@ -277,21 +312,22 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/twine/twine-2026-11-03T145310.png
 security:
 - kind: authentication
-  name: Twine Authentication
+  name: Twine Integrations Authentication
   slug: twine-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Twine Domain Security
+  name: Twine Integrations Domain Security
   slug: twine-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: twine

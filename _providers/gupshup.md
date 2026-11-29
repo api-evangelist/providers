@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -61,16 +65,40 @@ apis:
   baseurl_source: declared
   description: Send WhatsApp session messages.
   name: Gupshup Messaging API
+  phrasing_intents:
+  - id: sendMessage
+    intent: Send a WhatsApp message to a recipient
+    question: How do I send a WhatsApp text message from my business number?
+  phrasing_ops: 1
   slug: gupshup-messaging-api
 - baseURL: https://api.gupshup.io/wa/api/v1
   baseurl_source: declared
   description: Manage user opt-in / opt-out and list interacted users.
   name: Gupshup Opt-In API
+  phrasing_intents:
+  - id: markUserOptIn
+    intent: Record a WhatsApp opt-in for a number
+    question: How do I record that a WhatsApp user has consented to receive messages?
+  - id: markUserOptOut
+    intent: Record a WhatsApp opt-out for a number
+    question: How do I record that a WhatsApp user no longer wants messages?
+  - id: listUsers
+    intent: List WhatsApp users and their opt-in status
+    question: Which WhatsApp numbers have interacted with my business and what is their opt-in status?
+  phrasing_ops: 3
   slug: gupshup-opt-in-api
 - baseURL: https://api.gupshup.io/wa/api/v1
   baseurl_source: declared
   description: Send and list WhatsApp template (HSM) messages.
   name: Gupshup Templates API
+  phrasing_intents:
+  - id: sendTemplateMessage
+    intent: Send a WhatsApp template message
+    question: How do I send a pre-approved WhatsApp template message to a customer?
+  - id: listTemplates
+    intent: List an app's WhatsApp templates
+    question: Which WhatsApp message templates are registered and approved for my app?
+  phrasing_ops: 2
   slug: gupshup-templates-api
 artifact_total: 17
 collections:
@@ -87,6 +115,11 @@ collections:
   name: Gupshup WhatsApp Business API
   slug: open-gupshup
 common:
+- group: other
+  href: https://artifacts.apis.io/gupshup/capabilities/gupshup-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gupshup-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/gupshup/agentic-access/gupshup-agentic-access.yml
   title: ''
@@ -149,18 +182,18 @@ modified: '2026-07-12'
 name: Gupshup
 nav: Providers
 network: true
-overview: 'Gupshup publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Messaging API, Opt-In API, Templates API, and 3 more. Tagged areas include Messaging, WhatsApp, Conversational AI, CPaaS, and SMS.
+overview: 'Gupshup publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Messaging API, Opt-In API, Templates API, and 3 more. Tagged areas include Messaging, WhatsApp, Conversational AI, CPaaS, and SMS.
 
 
   The Gupshup catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Gupshup''s developer surface includes authentication, documentation, engineering blog, and 7 more developer resources.'
+  Gupshup''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
 - name: Gupshup Plans Pricing
   plan_count: 4
   slug: gupshup-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 4
   name: Gupshup Rate Limits
@@ -179,10 +212,27 @@ rules:
     warn: 1
   slug: gupshup-rules
 score:
-  band: emerging
-  composite: 25.3
+  band: thin
+  composite: 26.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.31
+      facet: regulatory
+      mean: 20.4
+      score: 5.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.68
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -190,12 +240,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 51.4
+    contract_quality: 58.7
     developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 7.9
+    discoverability: 64.3
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -203,7 +253,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 25.3
+  previous_composite: 26.7
   provenance:
     agentic_access: derived
     contracts:
@@ -216,9 +266,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

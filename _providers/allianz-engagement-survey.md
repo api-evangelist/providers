@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -75,7 +79,7 @@ apis:
   description: Survey lifecycle management operations
   name: Allianz Engagement Survey Surveys API
   slug: allianz-engagement-survey-surveys-api
-artifact_total: 75
+artifact_total: 83
 collections:
 - collection_type: open
   name: Allianz Engagement Survey Action Plans API
@@ -232,6 +236,30 @@ integrations:
 json_schemas:
 - name: ActionPlanList
   property_count: 2
+  slug: allianz-engagement-survey-action-plan-list
+- name: ActionPlan
+  property_count: 8
+  slug: allianz-engagement-survey-action-plan
+- name: AddParticipantsRequest
+  property_count: 2
+  slug: allianz-engagement-survey-add-participants-request
+- name: AddParticipantsResponse
+  property_count: 3
+  slug: allianz-engagement-survey-add-participants-response
+- name: CreateActionPlanRequest
+  property_count: 4
+  slug: allianz-engagement-survey-create-action-plan-request
+- name: ParticipantList
+  property_count: 4
+  slug: allianz-engagement-survey-participant-list
+- name: ResponseList
+  property_count: 2
+  slug: allianz-engagement-survey-response-list
+- name: SurveyAnalytics
+  property_count: 5
+  slug: allianz-engagement-survey-survey-analytics
+- name: ActionPlanList
+  property_count: 2
   slug: engagement-survey-action-plan-list
 - name: ActionPlan
   property_count: 8
@@ -338,7 +366,7 @@ overview: 'Allianz Engagement Survey is listed with 5 APIs on the [APIs.io](http
 
 
   Allianz Engagement Survey''s developer surface includes authentication, engineering blog, and 12 more developer resources.'
-random_paper: 6
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -370,23 +398,40 @@ scopes:
   summary_line: 5 scopes · clientCredentials
 score:
   band: emerging
-  composite: 24.9
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.2
+      facet: regulatory
+      mean: 16.6
+      score: 24.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.76
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 65.4
+    artifact_dirs: 25
+    catalog_earned: 69.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.6
+    catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 28.9
+    contract_quality: 35.7
     developer_ergonomics: 23.8
     discoverability: 71.4
-    operational_transparency: 5.3
-  previous_composite: 24.9
+    operational_transparency: 4.8
+  previous_composite: 25.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -401,9 +446,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 29.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

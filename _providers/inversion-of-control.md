@@ -4,6 +4,6 @@ layout: provider
 name: inversion-of-control
 nav: Providers
 network: true
-random_paper: 21
+random_paper: 7
 slug: inversion-of-control
 ---

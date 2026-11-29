@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.0
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -167,6 +171,31 @@ common:
   title: ''
   type: ErrorCatalog
   url: errors/colossal-biosciences-problem-types.yml
+- group: commercial
+  href: https://artifacts.apis.io/colossal-biosciences/terms/colossal-biosciences-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/colossal-biosciences-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/colossal-biosciences/privacy/colossal-biosciences-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/colossal-biosciences-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/colossal-biosciences/eligibility/colossal-biosciences-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/colossal-biosciences-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/colossal-biosciences/ai-preferences/colossal-biosciences-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/colossal-biosciences-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/colossal-biosciences/data-license/colossal-biosciences-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/colossal-biosciences-data-license.yml
 created: '2026-08-02'
 description: Colossal Biosciences is a Dallas, Texas based de-extinction and species-preservation biotechnology company founded in 2021 by Ben Lamm and Harvard geneticist George Church. It applies ancient-DNA sequencing, comparative genomics, CRISPR multiplex genome editing, cloning and artificial-womb research to restoring extinct keystone species — the woolly mammoth, thylacine, dodo, moa, dire wolf and blue buck among them — and to conserving critically endangered living species. Colossal spun out the computational life-sciences platform Form Bio, runs the non-profit Colossal Foundation, and publishes its research code through the colossal-compsci GitHub organization. Colossal publishes no product or developer API; the machine-readable surface on colossal.com is the WordPress REST API (wp/v2) that serves the company newsroom, pages, media and site search as JSON, plus a WordPress MCP Adapter endpoint that is present but authentication-gated.
 image: https://colossal.com/wp-content/uploads/Colossal_BrandingRegistered_Logo_Icon_RGB_Wht-1.png
@@ -182,27 +211,38 @@ network: true
 overview: 'Colossal Biosciences is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Genomics, Life Sciences, and Conservation.
 
 
-  Colossal Biosciences'' developer surface includes authentication, engineering blog, signup flow, and 22 more developer resources.'
-random_paper: 4
+  Colossal Biosciences'' developer surface includes authentication, engineering blog, signup flow, and 27 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 20.1
+  composite: 22.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 21.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.38
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 20.8
+    contract_quality: 2.0
+    developer_ergonomics: 25.6
     discoverability: 66.7
-    operational_transparency: 2.6
-  previous_composite: 21.0
+    operational_transparency: 4.8
+  previous_composite: 22.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -218,9 +258,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

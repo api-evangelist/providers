@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 1
-  name: Threatlocker Agentic Access
+  name: ThreatLocker Agentic Access
   operation_count: 83
   slug: threatlocker-agentic-access
   summary_line: 83 operations · 38 acting · 1 human-in-the-loop
@@ -360,12 +364,27 @@ common:
   title: ''
   type: Overlay
   url: overlays/threatlocker-portal-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/threatlocker/terms/threatlocker-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/threatlocker-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/threatlocker/privacy/threatlocker-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/threatlocker-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/threatlocker/eligibility/threatlocker-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/threatlocker-eligibility.yml
 created: '2026-08-02'
 description: ThreatLocker is a Zero Trust endpoint and cloud security platform used by enterprises and managed service providers to enforce least privilege across endpoints, networks, and cloud workloads. Its capabilities include Application Control (allowlisting), Ringfencing, Elevation Control, Storage Control, Network Control / ZTNA, Web Content Control, Patch Management, and ThreatLocker Detect (managed detection and response). The multi-tenant ThreatLocker Portal is exposed programmatically through the PortalAPI — a public OpenAPI 3.0 REST contract covering action logs, applications, approval requests, computers and computer groups, maintenance mode, organizations, policies, reports, saved searches, scheduled agent actions, system audit, tags, upload requests, and agent versions. The platform is deployed as regionally isolated instances (A–H plus AE1, AU1, CA1, EU1, SA1 and a FedRAMP instance), so both the portal and the API are addressed per instance.
 finops:
 - has_sources: true
   method: derived
-  name: Threatlocker Finops
+  name: ThreatLocker Finops
   primary_unit: ''
   service_category: ''
   slug: threatlocker-finops
@@ -376,18 +395,18 @@ modified: '2026-10-06'
 name: ThreatLocker
 nav: Providers
 network: true
-overview: 'ThreatLocker publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application API, Computer API, Computer Checkin API, and 15 more. Tagged areas include Cybersecurity, Zero Trust, Endpoint Security, Application-Control, and allowlisting.
+overview: 'ThreatLocker publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Application API, Computer API, Computer Checkin API, and 15 more. Tagged areas include Cybersecurity, Zero Trust, Endpoint Security, Application-Control, and allowlisting.
 
 
   The ThreatLocker catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ThreatLocker''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
+  ThreatLocker''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
-- name: Threatlocker Plans Pricing
+- name: ThreatLocker Plans Pricing
   plan_count: 1
   slug: threatlocker-plans-pricing
-random_paper: 16
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -402,10 +421,27 @@ rules:
     warn: 8
   slug: threatlocker-rules
 score:
-  band: strong
-  composite: 57.1
+  band: developing
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.06
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -413,13 +449,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 68.1
     contract_governance: 31.8
     contract_quality: 45.3
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 57.1
+    operational_transparency: 35.7
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -435,9 +471,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -445,15 +481,15 @@ score:
 screenshot: https://apis.io/screenshots/threatlocker/threatlocker-2026-08-17T082347.png
 security:
 - kind: authentication
-  name: Threatlocker Authentication
+  name: ThreatLocker Authentication
   slug: threatlocker-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Threatlocker Domain Security
+  name: ThreatLocker Domain Security
   slug: threatlocker-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Threatlocker Trust Center
+  name: ThreatLocker Trust Center
   slug: threatlocker-trust-center
   summary_line: SOC 2 Type II, ISO 27001, FedRAMP
 skill_count: 3

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.6
-  scored_at: '2026-11-06'
+  score: 7.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Open, unauthenticated bulk data files covering every current Australian Airworthiness Directive (AD). combinedadweb.json lists all current ADs with aircraft and equipment references; adweb.csv lists a
@@ -190,10 +194,10 @@ description: 'The Civil Aviation Safety Authority (CASA) is Australia''s indepen
   are named in public PDFs but require a service account, a signed four-year agreement, a CASA onboarding check-out and a paid Airservices Australia airspace data licence. There is no self-serve developer portal, no OpenAPI, and new RPAS Platform onboarding is currently paused pending Airservices'' Flight Information Management System.'
 examples:
 - key_count: 3
-  name: Casa Aviation Aircraft Register Examples
+  name: Civil Aviation Safety Authority (CASA) Aircraft Register Examples
   slug: casa-aviation-aircraft-register-examples
 - key_count: 3
-  name: Casa Aviation Airworthiness Directives Examples
+  name: Civil Aviation Safety Authority (CASA) Airworthiness Directives Examples
   slug: casa-aviation-airworthiness-directives-examples
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
 json_schemas:
@@ -219,10 +223,21 @@ overview: 'Civil Aviation Safety Authority (CASA) is listed with 3 APIs on the [
 
 
   Civil Aviation Safety Authority (CASA)''s developer surface includes code examples, getting-started guide, authentication, documentation, developer portal, support, engineering blog, and 23 more developer resources.'
-random_paper: 16
+random_paper: 12
 score:
   band: emerging
-  composite: 24.9
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 13.3
+      score: 26.5
+      weight: 0.15
+    base: 22.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.71
   coverage:
     artifact_dirs: 18
     catalog_earned: 43.8
@@ -232,12 +247,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 8.3
-    contract_quality: 9.9
+    contract_quality: 11.7
     developer_ergonomics: 37.5
     discoverability: 71.4
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -245,7 +260,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 24.9
+  previous_composite: 24.7
   provenance:
     conformance: derived
     mcp: derived
@@ -256,8 +271,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -266,15 +281,15 @@ score:
 screenshot: https://apis.io/screenshots/casa-aviation/casa-aviation-2026-08-07T163248.png
 security:
 - kind: authentication
-  name: Casa Aviation Authentication
+  name: Civil Aviation Safety Authority (CASA) Authentication
   slug: casa-aviation-authentication
   summary_line: none/service-account · 2 schemes
 - kind: domain-security
-  name: Casa Aviation Domain Security
+  name: Civil Aviation Safety Authority (CASA) Domain Security
   slug: casa-aviation-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Casa Aviation Vulnerability Disclosure
+  name: Civil Aviation Safety Authority (CASA) Vulnerability Disclosure
   slug: casa-aviation-vulnerability-disclosure
   summary_line: disclosure policy published
 skill_count: 3

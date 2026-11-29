@@ -15,33 +15,38 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -61,6 +66,11 @@ apis:
   baseurl_source: declared
   description: The Forms API from Formspree — 1 operation(s) for forms.
   name: Formspree Forms API
+  phrasing_intents:
+  - id: listFormSubmissions
+    intent: List a form's submissions
+    question: How do I see all the responses a user sent to my form?
+  phrasing_ops: 1
   slug: formspree-forms-api
 artifact_total: 14
 collections:
@@ -147,6 +157,11 @@ common:
   title: ''
   type: LlmsText
   url: https://formspree.io/llms.txt
+- group: other
+  href: https://artifacts.apis.io/formspree/compliance/formspree-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/formspree-compliance.yml
 created: '2026-05-08'
 description: 'Formspree is a form backend for static and Jamstack sites. Two API surfaces matter: (1) the public form-submission endpoint (formspree.io/f/{hashid}) that accepts POST submissions and returns JSON when the Accept header is set, and (2) the Forms API (formspree.io/api/0/...) for programmatic submission retrieval, export and form management. Plugins and the Formspree CLI extend the surface.'
 finops:
@@ -163,18 +178,18 @@ modified: '2026-10-06'
 name: Formspree
 nav: Providers
 network: true
-overview: 'Formspree publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Forms API, and 2 more. Tagged areas include Forms, Backend, Static Sites, Email, and Webhook.
+overview: 'Formspree publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Forms API, and 2 more. Tagged areas include Forms, Backend, Static Sites, Email, and Webhook.
 
 
   The Formspree catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Formspree''s developer surface includes engineering blog, authentication, documentation, pricing, GitHub presence, and 12 more developer resources.'
+  Formspree''s developer surface includes engineering blog, authentication, documentation, pricing, GitHub presence, and 13 more developer resources.'
 plans:
 - name: Formspree Plans Pricing
   plan_count: 4
   slug: formspree-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Formspree Rate Limits
@@ -193,10 +208,21 @@ rules:
     warn: 1
   slug: formspree-rules
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 38.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.42
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
@@ -204,13 +230,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 51.4
+    contract_quality: 58.0
     developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 38.6
+    operational_transparency: 28.6
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     contracts:
@@ -224,8 +250,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

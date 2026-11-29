@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 96
-  human_in_the_loop: 4
+  human_in_the_loop: 1
   name: Smartcat Agentic Access
   operation_count: 176
   slug: smartcat-agentic-access
-  summary_line: 176 operations · 96 acting · 4 human-in-the-loop
+  summary_line: 176 operations · 96 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://smartcat.com/api/integration/v1
@@ -431,6 +435,41 @@ common:
   title: ''
   type: Website
   url: https://smartcat.com
+- group: commercial
+  href: https://artifacts.apis.io/smartcat/terms/smartcat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/smartcat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/smartcat/privacy/smartcat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/smartcat-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/smartcat/deprecation/smartcat-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/smartcat-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/smartcat/compliance/smartcat-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/smartcat-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/smartcat/eligibility/smartcat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/smartcat-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/smartcat/ai-preferences/smartcat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/smartcat-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/smartcat/data-license/smartcat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/smartcat-data-license.yml
 created: '2026-07-17'
 description: Smartcat is an AI-powered translation and localization platform that lets teams translate content instantly and at scale across 280+ languages, combining machine translation, AI agents, human linguist workflows, translation memories, and glossaries. Its integration API (/api/integration/v1) provides programmatic access to projects, documents, translation memories, glossaries, quotes, invoices, vendors, teams, and status callbacks, and is designed as a full-fledged equivalent and extension of the Smartcat web UI. The API spans 176 operations across 27 resource groups, uses HTTP Basic authentication (Account ID + API key), is rate limited to four requests per second, and is served from regional hosts for Europe (smartcat.com), the Americas (us.smartcat.com) and Asia (ea.smartcat.com). The company was surfaced as a portfolio company of Matrix Partners and has been enriched from its public developer surface.
 finops:
@@ -447,13 +486,13 @@ modified: '2026-07-21'
 name: Smartcat
 nav: Providers
 network: true
-overview: 'Smartcat publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, AssignmentTemplates API, Audit API, and 26 more. Tagged areas include Company, Artificial Intelligence, Translation, Localization, and Language.
+overview: 'Smartcat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Account API, AssignmentTemplates API, Audit API, and 26 more. Tagged areas include Company, Artificial Intelligence, Translation, Localization, and Language.
 
 
   The Smartcat catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Smartcat''s developer surface includes changelog, CLI, documentation, API reference, getting-started guide, support, engineering blog, and 25 more developer resources.'
+  Smartcat''s developer surface includes changelog, CLI, documentation, API reference, getting-started guide, support, engineering blog, and 32 more developer resources.'
 plans:
 - name: Smartcat Plans Pricing
   plan_count: 4
@@ -461,7 +500,7 @@ plans:
 - name: Smartcat Price Estimates
   plan_count: 0
   slug: smartcat-price-estimates
-random_paper: 23
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -477,9 +516,26 @@ rules:
   slug: smartcat-rules
 score:
   band: exemplar
-  composite: 69.3
+  composite: 68.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 62.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.79
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -492,13 +548,13 @@ score:
     contract_quality: 45.7
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 50.0
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.3
+  previous_composite: 68.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -514,9 +570,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

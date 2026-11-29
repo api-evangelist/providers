@@ -4,6 +4,6 @@ layout: provider
 name: banking-regulation
 nav: Providers
 network: true
-random_paper: 9
+random_paper: 11
 slug: banking-regulation
 ---

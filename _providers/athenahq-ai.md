@@ -16,35 +16,39 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 70.2
-  scored_at: '2026-11-06'
+  score: 59.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 2
-  name: Athenahq Ai Agentic Access
+  name: AthenaHQ Agentic Access
   operation_count: 117
   slug: athenahq-ai-agentic-access
   summary_line: 117 operations · 54 acting · 2 human-in-the-loop
@@ -72,6 +76,7 @@ apis:
   slug: athenahq-ai-attributes-api
 - baseURL: https://api.athenahq.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Core API operations for managing websites and prompts
   name: AthenaHQ Basics API
   slug: athenahq-ai-basics-api
@@ -120,7 +125,7 @@ apis:
   description: Endpoints for managing team members and invitations
   name: AthenaHQ Team Management API
   slug: athenahq-ai-team-management-api
-artifact_total: 30
+artifact_total: 55
 common:
 - group: agent
   href: https://artifacts.apis.io/athenahq-ai/agentic-access/athenahq-ai-agentic-access.yml
@@ -265,6 +270,36 @@ common:
   title: ''
   type: SignUp
   url: https://app.athenahq.ai/login
+- group: commercial
+  href: https://artifacts.apis.io/athenahq-ai/terms/athenahq-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/athenahq-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/athenahq-ai/privacy/athenahq-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/athenahq-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/athenahq-ai/compliance/athenahq-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/athenahq-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/athenahq-ai/eligibility/athenahq-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/athenahq-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/athenahq-ai/ai-preferences/athenahq-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/athenahq-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/athenahq-ai/data-license/athenahq-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/athenahq-ai-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -282,15 +317,72 @@ created: '2026-11-01'
 description: AthenaHQ provides an AI‑search optimization platform that helps brands monitor, understand and act on how artificial‑intelligence driven search engines surface their content. The SaaS solution offers visibility dashboards, citation tracking, prompt intelligence, competitive analysis, and automated content recommendations across major LLMs such as ChatGPT, Claude, Gemini and others. Enterprise teams use AthenaHQ to improve brand presence in AI‑generated answers, increase share‑of‑voice, and drive measurable pipeline growth. The platform serves customers in retail, finance, healthcare, travel and many other industries, and is built for scalability and governance.
 image: https://athenahq.ai/share/ogp.png
 json_schemas:
+- name: AIAccessCheckResponse
+  property_count: 3
+  slug: athenahq-ai-aiaccess-check-response
+- name: ApiFilters
+  property_count: 9
+  slug: athenahq-ai-api-filters
+- name: AttributeMetric
+  property_count: 6
+  slug: athenahq-ai-attribute-metric
+- name: AttributeObservation
+  property_count: 12
+  slug: athenahq-ai-attribute-observation
+- name: AttributeObservationsRequest
+  property_count: 8
+  slug: athenahq-ai-attribute-observations-request
+- name: Attribute
+  property_count: 3
+  slug: athenahq-ai-attribute
+- name: AttributeTimeSeriesEntry
+  property_count: 7
+  slug: athenahq-ai-attribute-time-series-entry
+- name: BrandFactIngestOutcome
+  property_count: 5
+  slug: athenahq-ai-brand-fact-ingest-outcome
+- name: BrandFact
+  property_count: 9
+  slug: athenahq-ai-brand-fact
+- name: BrandFactSearchResult
+  property_count: 6
+  slug: athenahq-ai-brand-fact-search-result
 - name: BulkInviteRequest
   property_count: 8
   slug: athenahq-ai-bulk-invite-request
+- name: CancelSubscriptionRequest
+  property_count: 2
+  slug: athenahq-ai-cancel-subscription-request
+- name: CompetitorAttributeMetric
+  property_count: 8
+  slug: athenahq-ai-competitor-attribute-metric
 - name: ContentDetailResponse
   property_count: 26
   slug: athenahq-ai-content-detail-response
 - name: ContentListRequest
   property_count: 7
   slug: athenahq-ai-content-list-request
+- name: CreateGroupRequest
+  property_count: 4
+  slug: athenahq-ai-create-group-request
+- name: CreatedGroup
+  property_count: 7
+  slug: athenahq-ai-created-group
+- name: CreditsResponse
+  property_count: 1
+  slug: athenahq-ai-credits-response
+- name: Group
+  property_count: 7
+  slug: athenahq-ai-group
+- name: KnowledgeBasePillar
+  property_count: 7
+  slug: athenahq-ai-knowledge-base-pillar
+- name: PitchReport
+  property_count: 6
+  slug: athenahq-ai-pitch-report
+- name: PitchSummary
+  property_count: 9
+  slug: athenahq-ai-pitch-summary
 - name: Prompt
   property_count: 10
   slug: athenahq-ai-prompt
@@ -300,6 +392,24 @@ json_schemas:
 - name: ShoppingMetricsData
   property_count: 9
   slug: athenahq-ai-shopping-metrics-data
+- name: SourcePagesListRequest
+  property_count: 9
+  slug: athenahq-ai-source-pages-list-request
+- name: SourcePagesListResponse
+  property_count: 2
+  slug: athenahq-ai-source-pages-list-response
+- name: SourcesListRequest
+  property_count: 9
+  slug: athenahq-ai-sources-list-request
+- name: SourcesListResponse
+  property_count: 2
+  slug: athenahq-ai-sources-list-response
+- name: SubscriptionProduct
+  property_count: 7
+  slug: athenahq-ai-subscription-product
+- name: UpdateGroupRequest
+  property_count: 5
+  slug: athenahq-ai-update-group-request
 jsonld:
 - class_count: 120
   name: Athenahq Ai Context
@@ -314,18 +424,18 @@ modified: '2026-11-01'
 name: AthenaHQ
 nav: Providers
 network: true
-overview: 'AthenaHQ publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Access API, AI Search Value API, Analytics API, and 11 more. Tagged areas include Artificial Intelligence, Marketing, Search, Platform, and Enterprise.
+overview: 'AthenaHQ publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including AI Access API, AI Search Value API, Analytics API, and 11 more. Tagged areas include Artificial Intelligence, Marketing, Search, Platform, and Enterprise.
 
 
   The AthenaHQ catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AthenaHQ''s developer surface includes API reference, documentation, getting-started guide, pricing, engineering blog, support, signup flow, and 24 more developer resources.'
+  AthenaHQ''s developer surface includes API reference, documentation, getting-started guide, pricing, engineering blog, support, signup flow, and 30 more developer resources.'
 plans:
-- name: Athenahq Ai Plans Pricing
+- name: AthenaHQ Plans Pricing
   plan_count: 0
   slug: athenahq-ai-plans-pricing
-random_paper: 9
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 113
@@ -340,29 +450,52 @@ rules:
     warn: 14
   slug: athenahq-ai-rules
 scopes:
-- name: Athenahq Ai Scopes
+- name: AthenaHQ Scopes
   scope_count: 0
   slug: athenahq-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 41.7
+  band: strong
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.96
+      facet: upsert
+      mean: 7.06
+      score: 66.7
+      weight: 0.1
+    base: 54.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.4
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 68.1
-    developer_ergonomics: 29.0
-    discoverability: 65.0
-    operational_transparency: 10.5
-  previous_composite: 52.4
+    contract_quality: 77.5
+    developer_ergonomics: 51.7
+    discoverability: 85.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -378,25 +511,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 66.7
 security:
 - kind: authentication
-  name: Athenahq Ai Authentication
+  name: AthenaHQ Authentication
   slug: athenahq-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Athenahq Ai Domain Security
+  name: AthenaHQ Domain Security
   slug: athenahq-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Athenahq Ai Vulnerability Disclosure
+  name: AthenaHQ Vulnerability Disclosure
   slug: athenahq-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

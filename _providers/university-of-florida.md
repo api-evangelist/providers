@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The University of Florida's SAML 2.0 identity provider, entityID https://login.ufl.edu/idp/shibboleth, registered in InCommon and interfederated into eduGAIN. Signed SAML metadata is retrievable per-e
@@ -62,28 +66,33 @@ apis:
 - description: The UF events calendar runs on LiveWhale Calendar. calendar.ufl.edu CNAMEs to ufl-prod.lwcal.com — again a vendor platform behind a UF hostname that a hostname-only verdict would credit to UF. The iCa
   name: UF Events Calendar (LiveWhale tenancy)
   slug: events-calendar-livewhale
-- baseURL: https://one.ufl.edu/apix/soc
-  baseurl_source: declared
+- baseURL: https://api.patron.uflib.ufl.edu
+  baseurl_source: contract
+  conformant_ops: 0
   description: Public view statistics.
   name: University of Florida Analytics API
   slug: university-of-florida-analytics-api
-- baseURL: https://one.ufl.edu/apix/soc
-  baseurl_source: declared
+- baseURL: https://api.patron.uflib.ufl.edu
+  baseurl_source: contract
+  conformant_ops: 3
   description: Root index and controlled vocabularies.
   name: University of Florida Discovery API
   slug: university-of-florida-discovery-api
 - baseURL: https://one.ufl.edu/apix/soc
   baseurl_source: declared
+  conformant_ops: 1
   description: Controlled vocabularies backing the SOC search form.
   name: University of Florida Filters API
   slug: university-of-florida-filters-api
-- baseURL: https://one.ufl.edu/apix/soc
-  baseurl_source: declared
+- baseURL: https://api.patron.uflib.ufl.edu
+  baseurl_source: contract
+  conformant_ops: 0
   description: OAI-PMH and RSS harvesting surfaces.
   name: University of Florida Harvest API
   slug: university-of-florida-harvest-api
-- baseURL: https://one.ufl.edu/apix/soc
-  baseurl_source: declared
+- baseURL: https://api.patron.uflib.ufl.edu
+  baseurl_source: contract
+  conformant_ops: 1
   description: Per-item citation, downloads and volume enumeration.
   name: University of Florida Item API
   slug: university-of-florida-item-api
@@ -92,8 +101,9 @@ apis:
   description: Course and section search across a UF academic term.
   name: University of Florida Schedule API
   slug: university-of-florida-schedule-api
-- baseURL: https://one.ufl.edu/apix/soc
-  baseurl_source: declared
+- baseURL: https://api.patron.uflib.ufl.edu
+  baseurl_source: contract
+  conformant_ops: 0
   description: Full-text, exact, geospatial and page-level search.
   name: University of Florida Search API
   slug: university-of-florida-search-api
@@ -228,21 +238,21 @@ description: 'The University of Florida (UF) is a public land-grant research uni
   in InCommon and interfederated into eduGAIN with REFEDS Research & Scholarship and Sirtfi commitments. Everything else in UF''s footprint is somebody else''s engineering under a UF hostname — Canvas, CourseLeaf, LiveWhale — or is gated behind GatorLink authentication, as data.ufl.edu is.'
 examples:
 - key_count: 11
-  name: University Of Florida Libraries Exactsearch Response
+  name: University of Florida Libraries Exactsearch Response
   slug: university-of-florida-libraries-exactsearch-response
 - key_count: 11
-  name: University Of Florida Libraries Root Index
+  name: University of Florida Libraries Root Index
   slug: university-of-florida-libraries-root-index
 - key_count: 11
-  name: University Of Florida Soc Filters Response
+  name: University of Florida Soc Filters Response
   slug: university-of-florida-soc-filters-response
 - key_count: 11
-  name: University Of Florida Soc Schedule Response
+  name: University of Florida Soc Schedule Response
   slug: university-of-florida-soc-schedule-response
 finops:
 - has_sources: true
   method: generated
-  name: University Of Florida Finops
+  name: University of Florida Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-florida-finops
@@ -265,7 +275,7 @@ modified: '2026-09-01'
 name: University of Florida
 nav: Providers
 network: true
-overview: 'University of Florida publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Discovery API, Filters API, and 11 more. Tagged areas include University, Higher Education, Education, Public Research University, and United States.
+overview: 'University of Florida publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Analytics API, Discovery API, Filters API, and 11 more. Tagged areas include University, Higher Education, Education, Public Research University, and United States.
 
 
   The University of Florida catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -273,13 +283,13 @@ overview: 'University of Florida publishes 14 API contracts indexed on the [APIs
 
   University of Florida''s developer surface includes engineering blog, support, documentation, API reference, authentication, and 23 more developer resources.'
 plans:
-- name: University Of Florida Plans Pricing
+- name: University of Florida Plans Pricing
   plan_count: 2
   slug: university-of-florida-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 2
-  name: University Of Florida Rate Limits
+  name: University of Florida Rate Limits
   slug: university-of-florida-rate-limits
 rules:
 - authorship: derived
@@ -295,7 +305,18 @@ rules:
   slug: university-of-florida-rules
 score:
   band: thin
-  composite: 37.5
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 18.4
+      score: 14.7
+      weight: 0.15
+    base: 37.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.11
   coverage:
     artifact_dirs: 21
     catalog_earned: 68.5
@@ -303,14 +324,14 @@ score:
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 15.2
-    contract_quality: 48.9
+    contract_quality: 55.6
     developer_ergonomics: 35.7
     discoverability: 66.1
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -318,7 +339,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 36.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.1
   provenance:
     conformance: first-party
     contracts:
@@ -331,9 +358,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -342,11 +369,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-florida/university-of-florida-2026-06-20T200148.png
 security:
 - kind: authentication
-  name: University Of Florida Authentication
+  name: University of Florida Authentication
   slug: university-of-florida-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Florida Domain Security
+  name: University of Florida Domain Security
   slug: university-of-florida-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-florida

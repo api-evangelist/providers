@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,13 +36,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/telenor/capabilities/telenor-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/telenor-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/telenor/hosts/telenor-hosts.yml
   title: ''
@@ -66,6 +75,26 @@ common:
   title: ''
   type: Website
   url: https://www.telenor.com/
+- group: commercial
+  href: https://artifacts.apis.io/telenor/terms/telenor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/telenor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/telenor/privacy/telenor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/telenor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/telenor/compliance/telenor-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/telenor-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/telenor/data-license/telenor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/telenor-data-license.yml
 coverage:
   checked: '2026-10-13'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other contract was discoverable on api.telenor.com or related hosts.
@@ -83,24 +112,35 @@ name: Telenor
 nav: Providers
 network: true
 overview: Telenor is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Telecommunications, Norway, Mobile, Broadband, and Enterprise.
-random_paper: 17
+random_paper: 7
 score:
   band: minimal
-  composite: 5.2
+  composite: 9.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.05
+      facet: regulatory
+      mean: 20.4
+      score: 6.7
+      weight: 0.15
+    base: 11.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.33
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -110,15 +150,16 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 7.9
+  previous_composite: 9.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 8.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 0bridge provides a single MCP endpoint that aggregates AI tool integrations, allowing unified access to services like Claude, ChatGPT, Codex, and Cursor.
@@ -187,6 +191,21 @@ common:
   title: ''
   type: SignUp
   url: https://0bridge.dev/login
+- group: commercial
+  href: https://artifacts.apis.io/0bridge-dev/terms/0bridge-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/0bridge-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/0bridge-dev/privacy/0bridge-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/0bridge-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/0bridge-dev/eligibility/0bridge-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/0bridge-dev-eligibility.yml
 coverage:
   checked: '2026-10-31'
   detail: Public documentation exists but no machine-readable OpenAPI, GraphQL, or AsyncAPI spec is published.
@@ -233,15 +252,15 @@ overview: '0bridge is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The 0bridge catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  0bridge''s developer surface includes CLI, changelog, sandbox, documentation, API reference, pricing, support, and 22 more developer resources.'
+  0bridge''s developer surface includes CLI, changelog, sandbox, documentation, API reference, pricing, support, and 25 more developer resources.'
 plans:
-- name: 0Bridge Dev Plans Pricing
+- name: 0bridge Plans Pricing
   plan_count: 4
   slug: 0bridge-dev-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: 0Bridge Dev Rate Limits
+  name: 0bridge Rate Limits
   slug: 0bridge-dev-rate-limits
 rules:
 - authorship: generated
@@ -257,29 +276,46 @@ rules:
     warn: 1
   slug: 0bridge-dev-rules
 scopes:
-- name: 0Bridge Dev Scopes
+- name: 0bridge Scopes
   scope_count: 0
   slug: 0bridge-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    base: 45.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.83
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 24.7
-    developer_ergonomics: 32.1
-    discoverability: 58.0
-    operational_transparency: 36.8
-  previous_composite: 47.9
+    contract_quality: 27.4
+    developer_ergonomics: 42.9
+    discoverability: 66.1
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.8
   provenance:
     conformance: derived
     contracts:
@@ -293,21 +329,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: 0Bridge Dev Authentication
+  name: 0bridge Authentication
   slug: 0bridge-dev-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: 0Bridge Dev Domain Security
+  name: 0bridge Domain Security
   slug: 0bridge-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: 0bridge-dev

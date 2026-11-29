@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -185,7 +189,7 @@ modified: '2026-07-03'
 name: Signaturely
 nav: Providers
 network: true
-overview: 'Signaturely publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Folders API, Signature Requests API, and 4 more. Tagged areas include E-Signature, E-Signature API, Contracts, Signature Requests, and Software-as-a-Service.
+overview: 'Signaturely publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Documents API, Folders API, Signature Requests API, and 4 more. Tagged areas include E-Signature, E-Signature API, Contracts, Signature Requests, and Software-as-a-Service.
 
 
   The Signaturely catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -196,7 +200,7 @@ plans:
 - name: Signaturely Plans Pricing
   plan_count: 4
   slug: signaturely-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Signaturely Rate Limits
@@ -216,7 +220,24 @@ rules:
   slug: signaturely-rules
 score:
   band: thin
-  composite: 26.6
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.38
   coverage:
     artifact_dirs: 17
     catalog_earned: 47.5
@@ -224,15 +245,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 45.1
+    contract_quality: 49.2
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 24.7
+    operational_transparency: 7.1
+  previous_composite: 26.4
   provenance:
     agentic_access: derived
     contracts:
@@ -245,9 +266,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

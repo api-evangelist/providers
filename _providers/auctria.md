@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -111,6 +115,26 @@ common:
   title: ''
   type: Support
   url: https://www.auctria.com/contact/
+- group: commercial
+  href: https://artifacts.apis.io/auctria/terms/auctria-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/auctria-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/auctria/privacy/auctria-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/auctria-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/auctria/eligibility/auctria-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/auctria-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/auctria/data-license/auctria-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/auctria-data-license.yml
 coverage:
   checked: '2026-10-27'
   detail: The developer portal at https://www.auctria.com/developers loads a JavaScript‑rendered single‑page app, preventing machine‑readable discovery of an OpenAPI spec.
@@ -130,37 +154,48 @@ network: true
 overview: 'Auctria is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fundraising, Non-Profit, Software-as-a-Service, and Auctions.
 
 
-  Auctria''s developer surface includes getting-started guide, documentation, pricing, engineering blog, support, and 11 more developer resources.'
+  Auctria''s developer surface includes getting-started guide, documentation, pricing, engineering blog, support, and 15 more developer resources.'
 plans:
 - name: Auctria Plans Pricing
   plan_count: 3
   slug: auctria-plans-pricing
-random_paper: 1
+random_paper: 17
 score:
   band: emerging
-  composite: 18.4
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 24.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.6
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 56.3
-    operational_transparency: 2.6
+    developer_ergonomics: 28.6
+    discoverability: 57.1
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.4
+  previous_composite: 24.6
   provenance:
     mcp: unknown
   regulatory:
@@ -168,10 +203,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 10.2
-  scored_at: '2026-11-06'
+  score: 10.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Lumeo provides video analytics APIs as described in their documentation hub.
@@ -152,6 +156,11 @@ common:
   title: ''
   type: Postman
   url: https://www.lumeo.com
+- group: other
+  href: https://artifacts.apis.io/lumeo/privacy/lumeo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lumeo-privacy-policy.yml
 coverage:
   checked: '2026-10-12'
   detail: Documentation site renders via JavaScript, preventing machine‑readable spec discovery.
@@ -183,7 +192,7 @@ network: true
 overview: 'Lumeo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Video Analytics, Platform, and Enterprise.
 
 
-  Lumeo''s developer surface includes changelog, documentation, getting-started guide, pricing, engineering blog, support, signup flow, and 17 more developer resources.'
+  Lumeo''s developer surface includes changelog, documentation, getting-started guide, pricing, engineering blog, support, signup flow, and 18 more developer resources.'
 plans:
 - name: Lumeo Plans Pricing
   plan_count: 4
@@ -191,26 +200,37 @@ plans:
 - name: Lumeo Price Estimates
   plan_count: 0
   slug: lumeo-price-estimates
-random_paper: 18
+random_paper: 0
 score:
-  band: thin
-  composite: 30.6
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 38.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.69
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 47.0
     catalog_earned_first_party: 12.0
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.6
-    discoverability: 66.7
-    operational_transparency: 21.1
-  previous_composite: 41.7
+    developer_ergonomics: 50.0
+    discoverability: 76.7
+    operational_transparency: 23.8
+  previous_composite: 39.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -219,10 +239,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Version 1 of the LetsGetChecked Orders API. Create a pre-activated test-kit order against a client-supplied order identifier (PUT is documented as idempotent), query order status from dispatch through
@@ -215,6 +219,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/letsgetchecked-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/letsgetchecked/terms/letsgetchecked-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/letsgetchecked-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/letsgetchecked/privacy/letsgetchecked-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/letsgetchecked-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/letsgetchecked/compliance/letsgetchecked-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/letsgetchecked-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/letsgetchecked/eligibility/letsgetchecked-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/letsgetchecked-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/letsgetchecked/ai-preferences/letsgetchecked-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/letsgetchecked-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/letsgetchecked/data-license/letsgetchecked-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/letsgetchecked-data-license.yml
 created: '2026-08-04'
 description: 'LetsGetChecked (operating as LetsGetChecked powered by FuzeHealth) is an Irish-American virtual care company that runs an end-to-end diagnostics and care platform: it manufactures at-home sample-collection kits, operates its own CLIA-accredited laboratories in the United States and Europe, and layers telehealth consultations, clinical review and affiliate-pharmacy prescription delivery on top of the results. Its Halo platform is a purpose-built EMR that exposes B2B REST APIs — the Orders API (v1 and v2), the Results API and the Outreach API — plus event-driven webhook notifications, so employers, health plans, providers, public-sector programs and life-sciences partners can order pre-activated test kits, track kit fulfillment, and retrieve laboratory results in JSON, HL7 or PDF form inside their own systems.'
 image: https://images.ctfassets.net/lnbo4srla2av/7bEYT5tJiJCJ62SSjGaWa7/3d7fba1af10b361826b727f988132700/og-image_1200x630.png
@@ -229,13 +263,24 @@ overview: 'LetsGetChecked is listed with 5 APIs on the [APIs.io](https://apis.io
   The LetsGetChecked catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  LetsGetChecked''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 27 more developer resources.'
-random_paper: 7
+  LetsGetChecked''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 33 more developer resources.'
+random_paper: 15
 score:
   band: developing
-  composite: 48.1
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.76
+      facet: regulatory
+      mean: 12.1
+      score: 30.5
+      weight: 0.15
+    base: 47.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.29
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 40.0
     catalog_earned_first_party: 5.0
     catalog_gap: 75.0
@@ -243,13 +288,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 33.3
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 62.5
-    operational_transparency: 31.6
-  previous_composite: 48.1
+    operational_transparency: 31.0
+  previous_composite: 50.3
   provenance:
     conformance: first-party
   regulatory:
@@ -258,8 +303,8 @@ score:
     regime: Health
     regime_id: health
     score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -268,19 +313,19 @@ score:
 screenshot: https://apis.io/screenshots/letsgetchecked/letsgetchecked-2026-08-07T171554.png
 security:
 - kind: authentication
-  name: Letsgetchecked Authentication
+  name: LetsGetChecked Authentication
   slug: letsgetchecked-authentication
   summary_line: oauth2/http · 3 schemes
 - kind: domain-security
-  name: Letsgetchecked Domain Security
+  name: LetsGetChecked Domain Security
   slug: letsgetchecked-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Letsgetchecked Vulnerability Disclosure
+  name: LetsGetChecked Vulnerability Disclosure
   slug: letsgetchecked-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Letsgetchecked Trust Center
+  name: LetsGetChecked Trust Center
   slug: letsgetchecked-trust-center
   summary_line: GDPR, HITRUST, NIST, ISO 13485
 slug: letsgetchecked

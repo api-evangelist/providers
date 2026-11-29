@@ -21,14 +21,17 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-06'
+  score: 52.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 4
@@ -918,6 +922,16 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/salesloft-dev/salesloft
+- group: other
+  href: https://artifacts.apis.io/salesloft/privacy/salesloft-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/salesloft-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/salesloft/compliance/salesloft-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/salesloft-compliance.yml
 created: '2026-05-08'
 description: Salesloft is a sales engagement and revenue orchestration platform, now combined with Clari, Drift and Groove, used by more than 4,000 sales teams to run cadences, dial and email prospects, capture and analyse conversations, and forecast pipeline. The Salesloft Platform API v2 at https://api.salesloft.com/v2 covers accounts, people, cadences, steps and actions, tasks, calls, emails, meetings, notes, opportunities, conversation intelligence, bulk jobs, imports, CRM mirroring, data-redaction governance and Rhythm signals, authenticated with OAuth 2.0 (authorization code and client credentials) or scoped API keys and priced against a 600-cost-per-minute per-team budget. Salesloft also publishes a documented webhook surface with HMAC-signed deliveries and a first-party remote MCP server at https://mcp.salesloft.com/mcp exposing fifteen read-only tools to AI agents.
 examples:
@@ -967,18 +981,18 @@ modified: '2026-08-13'
 name: Salesloft
 nav: Providers
 network: true
-overview: 'Salesloft publishes 85 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks API, Account and People Redaction API, Account Redaction API, and 82 more. Tagged areas include Sales, Sales Engagement, Cadences, CRM, and Email.
+overview: 'Salesloft publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 85 APIs, including Webhooks API, Account and People Redaction API, Account Redaction API, and 82 more. Tagged areas include Sales, Sales Engagement, Cadences, CRM, and Email.
 
 
   The Salesloft catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Salesloft''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 36 more developer resources.'
+  Salesloft''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 38 more developer resources.'
 plans:
 - name: Salesloft Plans Pricing
   plan_count: 0
   slug: salesloft-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Salesloft Rate Limits
@@ -1014,9 +1028,26 @@ scopes:
   summary_line: 57 scopes
 score:
   band: strong
-  composite: 62.5
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 57.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.75
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
@@ -1024,18 +1055,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 51.1
     contract_governance: 31.8
     contract_quality: 56.5
     developer_ergonomics: 61.3
     discoverability: 68.3
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.5
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1052,8 +1083,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

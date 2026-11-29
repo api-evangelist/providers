@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 150
   human_in_the_loop: 1
-  name: Mews Com Agentic Access
+  name: Mews Agentic Access
   operation_count: 291
   slug: mews-com-agentic-access
   summary_line: 291 operations · 150 acting · 1 human-in-the-loop
@@ -1019,6 +1023,21 @@ common:
   title: Mews Engineering and R&D Blog
   type: Blog
   url: https://developers.mews.com/
+- group: commercial
+  href: https://artifacts.apis.io/mews-com/terms/mews-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mews-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mews-com/privacy/mews-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mews-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mews-com/eligibility/mews-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mews-com-eligibility.yml
 created: '2026-05-25'
 description: Mews is a cloud-native hospitality operating system serving 15,000+ hotels, hostels, and vacation-rental properties across 85 countries. Founded in Prague in 2012 by Richard Valtr and Matthijs Welle and reaching unicorn status in 2024, Mews offers an integrated Property Management System, Point of Sale, Revenue Management, embedded Payments, Booking Engine, and a Marketplace of 1,000+ third-party apps. The Mews Open API surface — Connector, Booking Engine, Distributor, Channel Manager, POS, and Loyalty Partner APIs — handles 10M+ messages per day and is the integration backbone for the modern hotel tech stack.
 examples:
@@ -1049,7 +1068,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Mews Com Finops
+  name: Mews Finops
   primary_unit: ''
   service_category: ''
   slug: mews-com-finops
@@ -1063,7 +1082,7 @@ json_schemas:
   property_count: 30
   slug: mews-reservation
 json_structures:
-- name: Mews Com Reservation Structure
+- name: Mews Reservation Structure
   property_count: 0
   slug: mews-com-reservation-structure
 jsonld:
@@ -1076,21 +1095,21 @@ modified: '2026-05-25'
 name: Mews
 nav: Providers
 network: true
-overview: 'Mews publishes 78 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account notes API, Accounting categories API, Accounting items API, and 75 more. Tagged areas include Hospitality, Hotels, PMS, Property Management, and Travel.
+overview: 'Mews publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 78 APIs, including Account notes API, Accounting categories API, Accounting items API, and 75 more. Tagged areas include Hospitality, Hotels, PMS, Property Management, and Travel.
 
 
   The Mews catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Mews'' developer surface includes developer portal, documentation, signup flow, support, engineering blog, pricing, changelog, and 56 more developer resources.'
+  Mews'' developer surface includes developer portal, documentation, signup flow, support, engineering blog, pricing, changelog, and 59 more developer resources.'
 plans:
-- name: Mews Com Plans Pricing
+- name: Mews Plans Pricing
   plan_count: 3
   slug: mews-com-plans-pricing
-random_paper: 16
+random_paper: 2
 rate_limits:
 - limit_count: 3
-  name: Mews Com Rate Limits
+  name: Mews Rate Limits
   slug: mews-com-rate-limits
 rules:
 - authorship: generated
@@ -1118,9 +1137,26 @@ rules:
   slug: mews-com-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 54.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.95
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 73.0
     catalog_earned_first_party: 12.0
     catalog_gap: 42.0
@@ -1128,13 +1164,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 27.3
     contract_quality: 61.2
     developer_ergonomics: 41.7
     discoverability: 62.5
-    operational_transparency: 42.1
-  previous_composite: 57.1
+    operational_transparency: 40.5
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     contracts:
@@ -1147,9 +1183,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1157,11 +1193,11 @@ score:
 screenshot: https://apis.io/screenshots/mews-com/mews-com-2026-06-20T185312.png
 security:
 - kind: domain-security
-  name: Mews Com Domain Security
+  name: Mews Domain Security
   slug: mews-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Mews Com Trust Center
+  name: Mews Trust Center
   slug: mews-com-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
 slug: mews-com

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -72,6 +76,21 @@ common:
   title: ''
   type: WellKnown
   url: https://raw.githubusercontent.com/api-evangelist/howdy/refs/heads/main/well-known/howdy-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/howdy/terms/howdy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/howdy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/howdy/privacy/howdy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/howdy-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/howdy/data-license/howdy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/howdy-data-license.yml
 created: '2026-07-17'
 description: Howdy is a nearshore talent platform that connects US companies with senior software engineers, data, DevOps, design, and product professionals across Latin America. Operating as an employer of record (EOR), Howdy handles recruiting, vetting, payroll, benefits, equipment, compliance, and team performance coaching through physical "Howdy Houses" in cities across the region. Founded in 2018 in Austin, Texas by Jacqueline Samira and Frank Licea, the company went through Y Combinator (W21) and acquired the Brazilian recruiting platform GeekHunter in 2023. It is a services/staffing business with no public developer API; this profile captures its public web, agent-facing, and legal surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/howdy.png
@@ -83,13 +102,24 @@ network: true
 overview: 'Howdy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Staffing, Recruiting, Talent, and Nearshore.
 
 
-  Howdy''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 3
+  Howdy''s developer surface includes engineering blog, support, and 9 more developer resources.'
+random_paper: 9
 score:
   band: minimal
-  composite: 8.1
+  composite: 8.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.24
+      facet: regulatory
+      mean: 18.8
+      score: 3.9
+      weight: 0.15
+    base: 11.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.92
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -97,7 +127,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 3.6
@@ -108,15 +138,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 8.1
+  previous_composite: 8.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

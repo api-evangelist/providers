@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'HOLY''s Shopify-powered storefront and its agentic-commerce surface: a hosted Storefront MCP server (product search, cart, policies), a Universal Commerce Protocol (UCP) endpoint, Shopify Customer Acco'
@@ -123,6 +127,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/holy-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/holy/terms/holy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/holy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/holy/privacy/holy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/holy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/holy/eligibility/holy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/holy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/holy/ai-preferences/holy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/holy-ai-preferences.yml
 created: '2026-07-17'
 description: 'HOLY is a German direct-to-consumer beverage brand offering sugar-free, powdered and syrup-based drink mixes that customers prepare with water or milk. Its product families span HOLY Energy (caffeine and vitamins), HOLY Iced Tea, HOLY Hydration (isotonic electrolytes), HOLY Milkshake (low-calorie), and HOLY Syrup. Founded by three friends (Matze, Fred, and Phil), the company grew from a shared apartment to 50+ employees, 2 million customers, and 500,000+ social followers, positioned on "great taste with a good conscience." HOLY sells online via a Shopify storefront and exposes a modern agentic-commerce surface: a hosted Storefront MCP server, a Universal Commerce Protocol (UCP) endpoint, llms.txt / agents.md agent instructions, and Shopify Customer Account OAuth/OIDC.'
 image: https://de.holy.com/cdn/shop/files/holy-syrup-2.png?v=1775851476
@@ -138,18 +162,29 @@ network: true
 overview: 'HOLY is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Beverages, Direct to Consumer, and E-Commerce.
 
 
-  HOLY''s developer surface includes support, authentication, and 15 more developer resources.'
-random_paper: 12
+  HOLY''s developer surface includes support, authentication, and 19 more developer resources.'
+random_paper: 2
 scopes:
-- name: Holy Scopes
+- name: HOLY Scopes
   scope_count: 4
   slug: holy-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 19.1
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 19.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.77
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -157,7 +192,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
@@ -171,7 +206,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 19.1
+  previous_composite: 20.8
   provenance:
     mcp: first-party
     skills: first-party
@@ -180,9 +215,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -191,11 +226,11 @@ score:
 screenshot: https://apis.io/screenshots/holy/holy-2026-08-07T170240.png
 security:
 - kind: authentication
-  name: Holy Authentication
+  name: HOLY Authentication
   slug: holy-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Holy Domain Security
+  name: HOLY Domain Security
   slug: holy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: holy

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,17 +36,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 2
   human_in_the_loop: 0
   name: Pushover Agentic Access
   operation_count: 6
   slug: pushover-agentic-access
-  summary_line: 6 operations · 3 acting
+  summary_line: 6 operations · 2 acting
 api_count: 1
 apis:
 - description: Real-time client API for Pushover. Combines a WebSocket channel at wss://client.pushover.net/push that streams single-byte control frames (`#` keepalive, `!` new message, `R` reload, `E` permanent err
@@ -53,26 +57,54 @@ apis:
   baseurl_source: declared
   description: The Apps API from Pushover — 1 operation(s) for apps.
   name: Pushover Apps API
+  phrasing_intents:
+  - id: getAppLimits
+    intent: Check an application's rate limit status
+    question: How many Pushover messages can my app send per second?
+  phrasing_ops: 1
   slug: pushover-apps-api
 - baseURL: https://api.pushover.net/1
   baseurl_source: declared
   description: The Messages.json API from Pushover — 1 operation(s) for messages.json.
   name: Pushover Messages.json API
+  phrasing_intents:
+  - id: sendMessage
+    intent: Send a push notification
+    question: How do I send a push notification to a user's phone?
+  phrasing_ops: 1
   slug: pushover-messages-json-api
 - baseURL: https://api.pushover.net/1
   baseurl_source: declared
   description: The Receipts API from Pushover — 2 operation(s) for receipts.
   name: Pushover Receipts API
+  phrasing_intents:
+  - id: getReceipt
+    intent: Check the status of an emergency message receipt
+    question: Has the emergency message I sent been acknowledged yet?
+  - id: cancelReceipt
+    intent: Cancel an emergency message receipt
+    question: Can I cancel an emergency message receipt after it's been sent?
+  phrasing_ops: 2
   slug: pushover-receipts-api
 - baseURL: https://api.pushover.net/1
   baseurl_source: declared
   description: The Sounds.json API from Pushover — 1 operation(s) for sounds.json.
   name: Pushover Sounds.json API
+  phrasing_intents:
+  - id: listSounds
+    intent: List Pushover sounds
+    question: Which sounds can I choose for a Pushover notification?
+  phrasing_ops: 1
   slug: pushover-sounds-json-api
 - baseURL: https://api.pushover.net/1
   baseurl_source: declared
   description: The Users API from Pushover — 1 operation(s) for users.
   name: Pushover Users API
+  phrasing_intents:
+  - id: validateUser
+    intent: Check whether a user or group key is valid
+    question: Is a user key still valid for Pushover?
+  phrasing_ops: 1
   slug: pushover-users-api
 artifact_total: 16
 collections:
@@ -98,6 +130,11 @@ collections:
   name: Pushover Message API
   slug: open-pushover
 common:
+- group: other
+  href: https://artifacts.apis.io/pushover/capabilities/pushover-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/pushover-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/pushover/agentic-access/pushover-agentic-access.yml
   title: ''
@@ -152,14 +189,14 @@ modified: '2026-05-30'
 name: Pushover
 nav: Providers
 network: true
-overview: 'Pushover publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Open Client API, Apps API, Messages.json API, and 3 more. Tagged areas include Notification, Push Notifications, Messaging, Alerts, and Monitoring.
+overview: 'Pushover publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Open Client API, Apps API, Messages.json API, and 3 more. Tagged areas include Notification, Push Notifications, Messaging, Alerts, and Monitoring.
 
 
   The Pushover catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pushover''s developer surface includes documentation, pricing, signup flow, FAQ, support, engineering blog, and 5 more developer resources.'
-random_paper: 4
+  Pushover''s developer surface includes documentation, pricing, signup flow, FAQ, support, engineering blog, and 6 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -175,9 +212,26 @@ rules:
   slug: pushover-rules
 score:
   band: thin
-  composite: 29.2
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.5
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -185,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 50.1
+    contract_quality: 47.9
     developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 29.2
+    operational_transparency: 23.8
+  previous_composite: 27.5
   provenance:
     agentic_access: derived
     contracts:
@@ -204,9 +258,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 3
-  name: Jfrog Agentic Access
+  name: JFrog Agentic Access
   operation_count: 257
   slug: jfrog-agentic-access
   summary_line: 257 operations · 131 acting · 3 human-in-the-loop
@@ -1872,12 +1876,22 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.connect.jfrog.io/llms.txt
+- group: other
+  href: https://artifacts.apis.io/jfrog/privacy/jfrog-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jfrog-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jfrog/compliance/jfrog-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/jfrog-compliance.yml
 created: '2024'
 description: JFrog provides universal DevOps solutions for software supply chain automation and security, offering a unified platform for managing binaries, securing the software supply chain, and automating DevOps workflows.
 finops:
 - has_sources: true
   method: derived
-  name: Jfrog Finops
+  name: JFrog Finops
   primary_unit: subscription
   service_category: ''
   slug: jfrog-finops
@@ -2449,7 +2463,7 @@ json_schemas:
   property_count: 7
   slug: jfrog-workerrequest
 json_structures:
-- name: Jfrog Structure
+- name: JFrog Structure
   property_count: 0
   slug: jfrog-structure
 jsonld:
@@ -2466,24 +2480,24 @@ modified: '2026-05-19'
 name: JFrog
 nav: Providers
 network: true
-overview: 'JFrog publishes 53 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Tokens API, Artifacts & Storage API, Audit API, and 50 more. Tagged areas include Artifactory, CI/CD, Container Registry, Developer Tools, and DevOps.
+overview: 'JFrog publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 53 APIs, including Access Tokens API, Artifacts & Storage API, Audit API, and 50 more. Tagged areas include Artifactory, CI/CD, Container Registry, Developer Tools, and DevOps.
 
 
   The JFrog catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  JFrog''s developer surface includes changelog, authentication, documentation, getting-started guide, engineering blog, support, signup flow, and 87 more developer resources.'
+  JFrog''s developer surface includes changelog, authentication, documentation, getting-started guide, engineering blog, support, signup flow, and 89 more developer resources.'
 plans:
-- name: Jfrog Plans Pricing
+- name: JFrog Plans Pricing
   plan_count: 3
   slug: jfrog-plans-pricing
-- name: Jfrog Price Estimates
+- name: JFrog Price Estimates
   plan_count: 0
   slug: jfrog-price-estimates
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 3
-  name: Jfrog Rate Limits
+  name: JFrog Rate Limits
   slug: jfrog-rate-limits
 rules:
 - authorship: generated
@@ -2511,28 +2525,45 @@ rules:
   slug: jfrog-rules
 score:
   band: exemplar
-  composite: 74.4
+  composite: 76.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 69.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.5
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 42
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 65.7
+    contract_quality: 67.5
     developer_ergonomics: 78.0
-    discoverability: 89.3
-    operational_transparency: 60.5
+    discoverability: 92.9
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.5
+  previous_composite: 76.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2549,8 +2580,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2558,15 +2589,15 @@ score:
 screenshot: https://apis.io/screenshots/jfrog/jfrog-2026-06-20T183730.png
 security:
 - kind: authentication
-  name: Jfrog Authentication
+  name: JFrog Authentication
   slug: jfrog-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Jfrog Domain Security
+  name: JFrog Domain Security
   slug: jfrog-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Jfrog Vulnerability Disclosure
+  name: JFrog Vulnerability Disclosure
   slug: jfrog-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

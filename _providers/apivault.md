@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -239,6 +243,21 @@ common:
   title: ''
   type: FinOps
   url: finops/apivault-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/apivault/terms/apivault-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apivault-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apivault/privacy/apivault-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apivault-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/apivault/data-license/apivault-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apivault-data-license.yml
 created: '2025-03-01'
 description: Apivault is an open-source directory and gateway for discovering public APIs. The platform catalogs thousands of free and public APIs across 51 categories including animals, anime, blockchain, cryptocurrency, finance, health, music, news, and weather, enabling developers to find and explore APIs for application development.
 features:
@@ -268,18 +287,18 @@ modified: '2026-10-06'
 name: Apivault
 nav: Providers
 network: true
-overview: 'Apivault publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including All API, Auth API, Categories API, and 9 more. Tagged areas include API Catalog, API Directory, API Discovery, Open Source, and Public APIs.
+overview: 'Apivault publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including All API, Auth API, Categories API, and 9 more. Tagged areas include API Catalog, API Directory, API Discovery, Open Source, and Public APIs.
 
 
   The Apivault catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Apivault''s developer surface includes engineering blog, authentication, API reference, support, changelog, and 23 more developer resources.'
+  Apivault''s developer surface includes engineering blog, authentication, API reference, support, changelog, and 26 more developer resources.'
 plans:
 - name: Apivault Plans Pricing
   plan_count: 0
   slug: apivault-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Apivault Rate Limits
@@ -299,23 +318,40 @@ rules:
   slug: apivault-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.94
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 44.6
+    contract_quality: 48.5
     developer_ergonomics: 37.5
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 30.9
+    operational_transparency: 19.0
+  previous_composite: 33.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -331,9 +367,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

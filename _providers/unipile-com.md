@@ -20,33 +20,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.0
-  scored_at: '2026-11-06'
+  score: 57.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 45
-  human_in_the_loop: 45
-  name: Unipile Com Agentic Access
+- acting_count: 43
+  human_in_the_loop: 0
+  name: unipile-com Agentic Access
   operation_count: 98
   slug: unipile-com-agentic-access
-  summary_line: 98 operations · 45 acting · 45 human-in-the-loop
+  summary_line: 98 operations · 43 acting
 api_count: 1
 apis:
 - baseURL: https://api1.unipile.com:13111
@@ -89,7 +93,7 @@ apis:
   description: Webhooks management
   name: unipile-com Webhooks API
   slug: unipile-com-webhooks-api
-artifact_total: 15
+artifact_total: 16
 common:
 - group: docs
   title: ''
@@ -241,8 +245,36 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/unipile
+- group: commercial
+  href: https://artifacts.apis.io/unipile-com/terms/unipile-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unipile-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unipile-com/privacy/unipile-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unipile-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unipile-com/eligibility/unipile-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unipile-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/unipile-com/data-license/unipile-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unipile-com-data-license.yml
 created: '2026-10-31'
 description: Unipile provides a unified API platform that enables developers to integrate multi-channel messaging services such as LinkedIn, WhatsApp, Instagram, Facebook Messenger, Gmail, and Outlook into their applications. By offering a single REST and real‑time API, Unipile abstracts the complexities of each provider, delivering consistent endpoints, authentication on behalf, and built‑in account protection. The service includes detailed documentation, pricing plans, and a developer portal, and it complies with GDPR and SOC 2 standards.
+finops:
+- has_sources: true
+  method: derived
+  name: unipile-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: unipile-com-finops
+  template: true
 image: https://www.unipile.com/wp-content/uploads/2026/09/unipile-one-api-multi-channel-messaging-social.png
 layout: provider
 mcp_servers:
@@ -253,18 +285,18 @@ modified: '2026-10-31'
 name: unipile-com
 nav: Providers
 network: true
-overview: 'unipile-com publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Calendars API, Emails API, and 5 more. Tagged areas include Messaging, Integration, Multi-Channel, and Communications.
+overview: 'unipile-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Calendars API, Emails API, and 5 more. Tagged areas include Messaging, Integration, Multi-Channel, and Communications.
 
 
   The unipile-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  unipile-com''s developer surface includes documentation, authentication, changelog, signup flow, getting-started guide, API reference, pricing, and 26 more developer resources.'
+  unipile-com''s developer surface includes documentation, authentication, changelog, signup flow, getting-started guide, API reference, pricing, and 30 more developer resources.'
 plans:
-- name: Unipile Com Plans Pricing
+- name: unipile-com Plans Pricing
   plan_count: 6
   slug: unipile-com-plans-pricing
-random_paper: 18
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -279,24 +311,47 @@ rules:
     warn: 1
   slug: unipile-com-rules
 score:
-  band: developing
-  composite: 45.1
+  band: strong
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.58
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 50.8
-    developer_ergonomics: 48.1
-    discoverability: 56.7
-    operational_transparency: 22.4
-  previous_composite: 57.2
+    contract_quality: 52.6
+    developer_ergonomics: 70.7
+    discoverability: 76.7
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -312,22 +367,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/unipile-com/unipile-com-2026-11-03T145427.png
 security:
 - kind: authentication
-  name: Unipile Com Authentication
+  name: unipile-com Authentication
   slug: unipile-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Unipile Com Domain Security
+  name: unipile-com Domain Security
   slug: unipile-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -92,6 +96,26 @@ common:
   title: ''
   type: Compliance
   url: conformance/jones-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/jones/terms/jones-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jones-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jones/privacy/jones-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jones-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/jones/ai-preferences/jones-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jones-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jones/data-license/jones-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jones-data-license.yml
 created: '2026-07-17'
 description: 'Jones is a full-service SaaS platform purpose-built for insurance compliance in construction and commercial real estate, unifying Certificate of Insurance (COI) collection, deep insurance auditing, workflow automation, and a licensed brokerage in one platform. It pairs hundreds of insurance specialists with AI agents to review COIs and policies at enterprise scale, and is used by general contractors, construction managers, owner-operators, REITs, property management teams, and insurance brokers to manage compliance across large portfolios of subcontractors, vendors, and tenants. Jones offers two engagement models: Jones Software (self-managed) and Jones Operator (an AI-driven concierge that runs day-to-day insurance tasks). Reported scale: 40,000+ projects, 3 billion+ square feet, and 50 million+ insurance documents processed for 300+ industry leaders. Headquartered in New York, NY, Jones was surfaced as a portfolio company of 500 Global and Foundry Group.'
 image: https://getjones.com/wp-content/uploads/uploads-3-0/24-sparkle.svg
@@ -103,13 +127,24 @@ network: true
 overview: 'Jones is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Insurance Compliance, Certificate of Insurance, and COI.
 
 
-  Jones'' developer surface includes pricing, engineering blog, support, and 9 more developer resources.'
-random_paper: 15
+  Jones'' developer surface includes pricing, engineering blog, support, and 13 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 11.2
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 16.6
+      score: 8.8
+      weight: 0.15
+    base: 14.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.47
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -117,7 +152,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -128,7 +163,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.2
+  previous_composite: 13.5
   provenance:
     conformance: first-party
   regulatory:
@@ -136,9 +171,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 14.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
@@ -55,56 +59,147 @@ apis:
   baseurl_source: declared
   description: API that allows merchant and partner systems to retrieve a Chase cardholder's current rewards points balance for use in loyalty experiences and Pay with Points checkouts.
   name: Chase Rewards Balance API
+  phrasing_intents:
+  - id: getRewardsBalance
+    intent: Get a cardholder's rewards balance
+    question: How many Chase Ultimate Rewards points does a cardholder have?
+  phrasing_ops: 1
   slug: rewards-balance-api
 - baseURL: https://api.chase.com/aggregation/fdx
   baseurl_source: declared
   description: The Accounts API from Chase — 2 operation(s) for accounts.
   name: Chase Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List the accounts I can access
+    question: Which of my accounts can I see?
+  - id: getAccount
+    intent: Get details of one account
+    question: What are the details of a specific account?
+  phrasing_ops: 2
   slug: chase-accounts-api
-- baseURL: https://api.chase.com/aggregation/fdx
-  baseurl_source: declared
+- baseURL: https://api.chase.com/aggregation/consent
+  baseurl_source: contract
   description: The Consents API from Chase — 2 operation(s) for consents.
   name: Chase Consents API
+  phrasing_intents:
+  - id: createConsent
+    intent: Request a new data sharing consent
+    question: How do I ask a user to share their account data with a data recipient?
+  - id: listConsents
+    intent: List user consent records
+    question: Which data sharing consents have users given?
+  - id: getConsent
+    intent: Get a consent record
+    question: What permissions and status does a specific consent have?
+  - id: revokeConsent
+    intent: Revoke a consent
+    question: How do I revoke a user's consent to share their account data?
+  phrasing_ops: 4
   slug: chase-consents-api
 - baseURL: https://api.chase.com/aggregation/fdx
   baseurl_source: declared
   description: The Customers API from Chase — 1 operation(s) for customers.
   name: Chase Customers API
+  phrasing_intents:
+  - id: getCurrentCustomer
+    intent: Get the current authenticated customer
+    question: Who am I logged in as on the Chase customer API?
+  phrasing_ops: 1
   slug: chase-customers-api
-- baseURL: https://api.chase.com/aggregation/fdx
-  baseurl_source: declared
+- baseURL: https://api.chase.com/loyalty/pay-with-points/enrollment
+  baseurl_source: contract
   description: The Enrollments API from Chase — 2 operation(s) for enrollments.
   name: Chase Enrollments API
+  phrasing_intents:
+  - id: createEnrollment
+    intent: Enroll a card in Pay with Points
+    question: How do I enroll a card so points can be redeemed on it?
+  - id: getEnrollment
+    intent: Get a Pay with Points enrollment
+    question: What are the details of a Pay with Points enrollment?
+  - id: revokeEnrollment
+    intent: Revoke a Pay with Points enrollment
+    question: How do I stop points being redeemed on a card?
+  phrasing_ops: 3
   slug: chase-enrollments-api
-- baseURL: https://api.chase.com/aggregation/fdx
-  baseurl_source: declared
+- baseURL: https://api.chase.com/loyalty/merchant-relationship-manager
+  baseurl_source: contract
   description: The Merchants API from Chase — 2 operation(s) for merchants.
   name: Chase Merchants API
+  phrasing_intents:
+  - id: createMerchant
+    intent: Onboard a new loyalty merchant
+    question: How do I onboard a new merchant for Pay with Points and Rewards Balance?
+  - id: listMerchants
+    intent: List loyalty merchants
+    question: Which merchants are onboarded to Pay with Points and Rewards Balance?
+  - id: getMerchant
+    intent: Get a loyalty merchant
+    question: What details are stored for one loyalty merchant?
+  - id: updateMerchant
+    intent: Update a loyalty merchant
+    question: Can I change a merchant's details after onboarding?
+  phrasing_ops: 4
   slug: chase-merchants-api
-- baseURL: https://api.chase.com/aggregation/fdx
-  baseurl_source: declared
+- baseURL: https://api.chase.com/loyalty/pay-with-points/orders
+  baseurl_source: contract
   description: The Orders API from Chase — 4 operation(s) for orders.
   name: Chase Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Create a Pay with Points order
+    question: How do I redeem Ultimate Rewards points against a customer's purchase?
+  - id: getOrder
+    intent: Get a Pay with Points order
+    question: What is the status of a Pay with Points order?
+  - id: captureOrder
+    intent: Capture a Pay with Points order
+    question: How do I capture a Pay with Points order after it's created?
+  - id: reverseOrder
+    intent: Reverse a Pay with Points order
+    question: How do I reverse a Pay with Points order?
+  phrasing_ops: 4
   slug: chase-orders-api
-- baseURL: https://api.chase.com/aggregation/fdx
-  baseurl_source: declared
+- baseURL: https://api.chase.com/loyalty/pay-with-points/orders
+  baseurl_source: contract
   description: The Refunds API from Chase — 1 operation(s) for refunds.
   name: Chase Refunds API
+  phrasing_intents:
+  - id: refundOrder
+    intent: Refund a Pay with Points order
+    question: How do I refund a customer's purchase paid with Ultimate Rewards points?
+  phrasing_ops: 1
   slug: chase-refunds-api
 - baseURL: https://api.chase.com/aggregation/fdx
   baseurl_source: declared
   description: The Statements API from Chase — 1 operation(s) for statements.
   name: Chase Statements API
+  phrasing_intents:
+  - id: listStatements
+    intent: List an account's statements
+    question: What statements have been issued for an account?
+  phrasing_ops: 1
   slug: chase-statements-api
 - baseURL: https://api.chase.com/aggregation/fdx
   baseurl_source: declared
   description: The Tax Forms API from Chase — 1 operation(s) for tax forms.
   name: Chase Tax Forms API
+  phrasing_intents:
+  - id: listTaxForms
+    intent: List an account's tax forms
+    question: What tax forms have been issued to a customer's account?
+  phrasing_ops: 1
   slug: chase-tax-forms-api
 - baseURL: https://api.chase.com/aggregation/fdx
   baseurl_source: declared
   description: The Transactions API from Chase — 1 operation(s) for transactions.
   name: Chase Transactions API
+  phrasing_intents:
+  - id: listAccountTransactions
+    intent: List transactions for an account
+    question: How do I see all the transactions on a Chase account?
+  phrasing_ops: 1
   slug: chase-transactions-api
 artifact_total: 39
 collections:
@@ -261,6 +356,31 @@ common:
   title: ''
   type: Spectral
   url: spectral/chase-spectral.yml
+- group: commercial
+  href: https://artifacts.apis.io/chase/terms/chase-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chase-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chase/privacy/chase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chase-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chase/eligibility/chase-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chase-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chase/ai-preferences/chase-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chase-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chase/data-license/chase-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chase-data-license.yml
 created: '2025-02-21'
 description: JPMorgan Chase Bank, N.A. is a leading US financial institution providing consumer and commercial banking, credit cards, mortgages, and merchant services. The Chase Developer Portal exposes APIs for FDX-aligned account aggregation, customer consent, rewards balances, and the Loyalty Pay with Points platform that lets enrolled merchants and partners enable customers to redeem Ultimate Rewards points at checkout.
 finops:
@@ -293,18 +413,18 @@ modified: '2026-05-19'
 name: Chase
 nav: Providers
 network: true
-overview: 'Chase publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Rewards Balance API, Accounts API, Consents API, and 8 more. Tagged areas include Account Aggregation, Banking, Consent, Credit Cards, and FDX.
+overview: 'Chase publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Rewards Balance API, Accounts API, Consents API, and 8 more. Tagged areas include Account Aggregation, Banking, Consent, Credit Cards, and FDX.
 
 
   The Chase catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Chase''s developer surface includes authentication, developer portal, FAQ, support, and 19 more developer resources.'
+  Chase''s developer surface includes authentication, developer portal, FAQ, support, and 24 more developer resources.'
 plans:
 - name: Chase Plans Pricing
   plan_count: 2
   slug: chase-plans-pricing
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Chase Rate Limits
@@ -328,9 +448,26 @@ scopes:
   summary_line: 11 scopes · authorizationCode/clientCredentials
 score:
   band: thin
-  composite: 33.4
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.39
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 52.3
     catalog_earned_first_party: 0.0
     catalog_gap: 62.8
@@ -338,13 +475,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 9.8
-    contract_quality: 45.6
+    contract_quality: 51.7
     developer_ergonomics: 31.0
     discoverability: 71.4
-    operational_transparency: 7.9
-  previous_composite: 33.4
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.4
   provenance:
     agentic_access: derived
     contracts:
@@ -357,9 +500,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 33.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

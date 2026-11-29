@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,17 +36,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 9
   human_in_the_loop: 0
-  name: Agentpay Tools Agentic Access
+  name: AgentPay Agentic Access
   operation_count: 53
   slug: agentpay-tools-agentic-access
-  summary_line: 53 operations · 10 acting
+  summary_line: 53 operations · 9 acting
 api_count: 1
 apis:
 - description: The Agent API from AgentPay — 1 operation(s) for agent.
@@ -275,14 +279,14 @@ modified: '2026-11-01'
 name: AgentPay
 nav: Providers
 network: true
-overview: 'AgentPay publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, AgentPay Gateway API, Auth.md API, and 27 more. Tagged areas include Artificial Intelligence, Fintech, Payments, Agent Tools, and Open Source.
+overview: 'AgentPay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Agent API, AgentPay Gateway API, Auth.md API, and 27 more. Tagged areas include Artificial Intelligence, Fintech, Payments, Agent Tools, and Open Source.
 
 
   The AgentPay catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   AgentPay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 17 more developer resources.'
-random_paper: 23
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -298,23 +302,46 @@ rules:
   slug: agentpay-tools-rules
 score:
   band: thin
-  composite: 26.3
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.3
+      facet: regulatory
+      mean: 19.5
+      score: 4.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.38
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 57.8
+    artifact_dirs: 23
+    catalog_earned: 54.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    catalog_gap: 60.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 53.2
-    developer_ergonomics: 24.3
-    discoverability: 56.7
-    operational_transparency: 2.6
-  previous_composite: 31.3
+    contract_quality: 57.3
+    developer_ergonomics: 42.1
+    discoverability: 76.7
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -330,17 +357,16 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 4.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Agentpay Tools Domain Security
+  name: AgentPay Domain Security
   slug: agentpay-tools-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: agentpay-tools

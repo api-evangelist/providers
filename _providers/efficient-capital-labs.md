@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/efficient-capital-labs-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/efficient-capital-labs/terms/efficient-capital-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/efficient-capital-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/efficient-capital-labs/privacy/efficient-capital-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/efficient-capital-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/efficient-capital-labs/eligibility/efficient-capital-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/efficient-capital-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/efficient-capital-labs/ai-preferences/efficient-capital-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/efficient-capital-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/efficient-capital-labs/data-license/efficient-capital-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/efficient-capital-labs-data-license.yml
 created: '2026-07-17'
 description: Efficient Capital Labs (ECL) is a fintech providing fast, flexible non-dilutive, revenue-based capital to global B2B SaaS and AI companies. Founded in 2022 and backed by QED Investors, ECL turns predictable recurring revenue (ARR) into upfront growth capital without dilution, using its AURA AI underwriting engine for cross-border funding decisions in days rather than months. Its product suite spans Non-Dilutive Capital, ECL Flex (capital, payments, and financial insights), ECL Flow (cross-border payments with up to $1M/month free transfers), and Embedded Finance that lets platforms embed ECL financing into their own experience. ECL reports $200M+ deployed across 250+ founders globally with an 80%+ return-customer rate.
 image: https://cdn.prod.website-files.com/6711ce26e307f8f24769aae2/69731dcb597f1d8b0a7a1920_10e920b909b187e74769354b3d73a6f7_ECL%20open%20graph.png
@@ -89,13 +118,24 @@ network: true
 overview: 'Efficient Capital Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Lending, Non-Dilutive Capital, and Revenue-Based Financing.
 
 
-  Efficient Capital Labs'' developer surface includes signup flow, engineering blog, support, and 6 more developer resources.'
-random_paper: 23
+  Efficient Capital Labs'' developer surface includes signup flow, engineering blog, support, and 11 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 11.3
+  composite: 11.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.92
+      facet: regulatory
+      mean: 19.5
+      score: 6.7
+      weight: 0.15
+    base: 13.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.42
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,21 +143,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 11.3
+  previous_composite: 11.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

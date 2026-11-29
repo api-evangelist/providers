@@ -23,27 +23,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: SocialBee platform API for managing social media posts, content categories, scheduling, recycling evergreen content, and accessing analytics across major social networks. Currently accessible via Zapi
@@ -192,12 +196,17 @@ common:
   title: ''
   type: Login
   url: https://app.socialbee.com/login
+- group: other
+  href: https://artifacts.apis.io/socialbee/privacy/socialbee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/socialbee-privacy-policy.yml
 created: '2026-06-13'
 description: SocialBee is an AI-powered social media management platform for creating, scheduling, recycling and analyzing content across Facebook, Instagram, X (Twitter), LinkedIn, TikTok, Pinterest, YouTube, Threads, Bluesky and Google Business Profiles, built around content categories and evergreen post recycling with AI caption generation. SocialBee publishes NO public REST API — its own help center states a public API is on the long-term roadmap with no committed timeline, and programmatic access is brokered through Zapier, Make and Pabbly connectors. It does, however, operate an undocumented but fully standards-discoverable Model Context Protocol server at socialbee.com/wp-json/mcp/mcp-oauth-server, guarded by OAuth 2.1 with PKCE and advertised via RFC 8414 and RFC 9728 metadata under /.well-known/. SocialBee was acquired by WebPros in August 2024.
 finops:
 - has_sources: true
   method: derived
-  name: Socialbee Finops
+  name: SocialBee Finops
   primary_unit: workspace
   service_category: ''
   slug: socialbee-finops
@@ -215,29 +224,40 @@ network: true
 overview: 'SocialBee is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Social Media Management, Content Scheduling, Content Recycling, Social Media Analytics, and AI Caption Generation.
 
 
-  SocialBee''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, and 25 more developer resources.'
+  SocialBee''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, and 26 more developer resources.'
 plans:
-- name: Socialbee Plans Pricing
+- name: SocialBee Plans Pricing
   plan_count: 11
   slug: socialbee-plans-pricing
-- name: Socialbee Price Estimates
+- name: SocialBee Price Estimates
   plan_count: 0
   slug: socialbee-price-estimates
-random_paper: 23
+random_paper: 25
 rate_limits:
 - limit_count: 6
-  name: Socialbee Rate Limits
+  name: SocialBee Rate Limits
   slug: socialbee-rate-limits
 scopes:
-- name: Socialbee Scopes
+- name: SocialBee Scopes
   scope_count: 1
   slug: socialbee-scopes
   summary_line: 1 scope
 score:
   band: developing
-  composite: 44.6
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 39.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.91
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -245,13 +265,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 75.0
-    operational_transparency: 76.3
-  previous_composite: 44.6
+    operational_transparency: 71.4
+  previous_composite: 42.9
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -261,8 +281,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -271,15 +291,15 @@ score:
 screenshot: https://apis.io/screenshots/socialbee/socialbee-2026-06-20T194123.png
 security:
 - kind: authentication
-  name: Socialbee Authentication
+  name: SocialBee Authentication
   slug: socialbee-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Socialbee Domain Security
+  name: SocialBee Domain Security
   slug: socialbee-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Socialbee Vulnerability Disclosure
+  name: SocialBee Vulnerability Disclosure
   slug: socialbee-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: socialbee

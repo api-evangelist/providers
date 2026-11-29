@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-06'
+  score: 40.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 1
@@ -392,6 +396,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/bem/terms/bem-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bem-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bem/privacy/bem-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bem-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bem/compliance/bem-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bem-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bem/eligibility/bem-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bem-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bem/ai-preferences/bem-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bem-ai-preferences.yml
 created: '2026-07-17'
 description: Bem is the production layer for unstructured data. Its API turns inbound documents — PDFs, images, video, audio, and email — into structured JSON against a schema you define, using versioned, LLM-powered functions (extract, classify, parse, split, join, enrich, payload-shaping, and send) composed into reusable workflows. Bem automates document-heavy tasks such as invoice handling, claims adjudication, and data onboarding, with automatic schema inference, strict type enforcement, confidence scoring and drift detection, human-in-the-loop review, webhooks, and a knowledge graph. It offers US and EU regional endpoints, official SDKs, a CLI, a Terraform provider, and an MCP server, and is SOC 2 Type II, HIPAA, and GDPR compliant.
 finops:
@@ -412,13 +441,13 @@ modified: '2026-10-06'
 name: Bem
 nav: Providers
 network: true
-overview: 'Bem publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buckets API, Calls API, Collections API, and 19 more. Tagged areas include Company, Document Processing, Unstructured Data, Data Extraction, and Artificial Intelligence.
+overview: 'Bem publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Buckets API, Calls API, Collections API, and 19 more. Tagged areas include Company, Document Processing, Unstructured Data, Data Extraction, and Artificial Intelligence.
 
 
   The Bem catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bem''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 29 more developer resources.'
+  Bem''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 34 more developer resources.'
 plans:
 - name: Bem Plans Pricing
   plan_count: 10
@@ -426,7 +455,7 @@ plans:
 - name: Bem Price Estimates
   plan_count: 0
   slug: bem-price-estimates
-random_paper: 20
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -442,9 +471,26 @@ rules:
   slug: bem-rules
 score:
   band: exemplar
-  composite: 69.9
+  composite: 69.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 7.07
+      facet: upsert
+      mean: 7.06
+      score: 77.8
+      weight: 0.1
+    base: 61.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.5
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -452,13 +498,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 57.2
+    contract_quality: 59.0
     developer_ergonomics: 69.6
     discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 69.9
+    operational_transparency: 33.3
+  previous_composite: 69.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -480,9 +526,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

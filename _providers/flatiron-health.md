@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/flatiron-health-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/flatiron-health/terms/flatiron-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flatiron-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flatiron-health/privacy/flatiron-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flatiron-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flatiron-health/eligibility/flatiron-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flatiron-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flatiron-health/ai-preferences/flatiron-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flatiron-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flatiron-health/data-license/flatiron-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flatiron-health-data-license.yml
 created: '2026-07-17'
 description: Flatiron Health is a healthcare technology company focused on oncology, combining real-world data from millions of cancer patients with software and AI to support life sciences research and clinical care. Its platforms include OncoEMR and OncoCloud for oncology practices, Flatiron Vessel (clinical research EDC, formerly Protocol First) and Clinical Pipe for clinical trials, and real-world evidence products for life sciences. Flatiron data has informed thousands of peer-reviewed publications and regulatory submissions. The company is part of Roche.
 image: https://avatars.githubusercontent.com/u/1882640?s=200&v=4
@@ -93,13 +122,24 @@ network: true
 overview: 'Flatiron Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Oncology, Real-World Data, and Real-World Evidence.
 
 
-  Flatiron Health''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 2
+  Flatiron Health''s developer surface includes engineering blog, support, and 13 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 12.7
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 15.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.84
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +147,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 12.7
+    operational_transparency: 23.8
+  previous_composite: 14.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

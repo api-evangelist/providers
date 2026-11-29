@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -85,6 +89,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/oatfi-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/oatfi/terms/oatfi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oatfi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oatfi/privacy/oatfi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oatfi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oatfi/compliance/oatfi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/oatfi-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/oatfi/eligibility/oatfi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oatfi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oatfi/ai-preferences/oatfi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oatfi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oatfi/data-license/oatfi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oatfi-data-license.yml
 created: '2026-07-17'
 description: OatFi is a fintech infrastructure company that describes itself as "The Modern Credit Network for B2B Payments." It provides embedded credit, lending, and working-capital products that platforms and marketplaces can offer inside their own payment workflows. Its product surface spans Accounts Payable (flexible payment terms for buyers), Accounts Receivable (guaranteed or early supplier payouts), and Commercial Charge Cards (scaled credit and capital for commercial card programs), backed by modular components for KYB and fraud verification, underwriting, origination, loan management, capital-markets access, and collections. OatFi exposes these capabilities through APIs for approvals, settlements, and reconciliation. The developer documentation (docs.oatfi.com, a ReadMe hub) and dashboard are access-gated, so no public OpenAPI or API reference is available for cataloging at this time. Backed by QED Investors.
 image: https://cdn.prod.website-files.com/678a04495197cff2a81e6f03/67b673d79dc6335d02e5d2be_OpenGraph.png
@@ -96,13 +130,24 @@ network: true
 overview: 'Oatfi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Embedded Finance, B2B Payments, and Embedded Lending.
 
 
-  Oatfi''s developer surface includes documentation, support, engineering blog, and 8 more developer resources.'
-random_paper: 3
+  Oatfi''s developer surface includes documentation, support, engineering blog, and 14 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 13.0
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.19
+      facet: regulatory
+      mean: 19.5
+      score: 11.6
+      weight: 0.15
+    base: 16.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.7
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -110,21 +155,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 13.0
+  previous_composite: 15.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

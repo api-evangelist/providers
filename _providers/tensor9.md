@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -119,6 +123,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://linkedin.com/company/tensor9
+- group: commercial
+  href: https://artifacts.apis.io/tensor9/terms/tensor9-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tensor9-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tensor9/privacy/tensor9-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tensor9-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tensor9/compliance/tensor9-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tensor9-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tensor9/eligibility/tensor9-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tensor9-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tensor9/data-license/tensor9-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tensor9-data-license.yml
 created: '2026-07-17'
 description: Tensor9 is an enterprise BYOC (bring-your-own-cloud) / any-prem software deployment platform that lets software and AI vendors deploy their existing cloud-native stack into customer-owned environments — other public clouds, private VPCs, Kubernetes, or on-prem data centers — without rearchitecting. It compiles a vendor's existing infrastructure-as-code (Terraform/OpenTofu, CloudFormation, Helm, Docker Compose) into equivalent deployments, running a customer-side appliance and a digital twin so vendors get continuous updates, streamed observability, and zero-trust remote operations while customer data never leaves the customer's boundary. The programmatic surface is the tensor9 CLI / control plane (API-key authenticated); Tensor9 does not publish a public REST/OpenAPI API. Backed by Wing Venture Capital. SOC 2 Type II attested.
 image: https://www.tensor9.com/wp-content/uploads/2026/01/OGImage.jpg
@@ -130,13 +159,24 @@ network: true
 overview: 'Tensor9 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Deployment, BYOC, Cloud Portability, and Infrastructure as Code.
 
 
-  Tensor9''s developer surface includes documentation, getting-started guide, CLI, authentication, pricing, signup flow, support, and 11 more developer resources.'
-random_paper: 4
+  Tensor9''s developer surface includes documentation, getting-started guide, CLI, authentication, pricing, signup flow, support, and 16 more developer resources.'
+random_paper: 22
 score:
   band: thin
-  composite: 29.9
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 29.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.42
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -144,13 +184,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 29.9
+  previous_composite: 30.4
   provenance:
     conformance: first-party
   regulatory:
@@ -158,9 +198,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 33.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'PubMatic''s Model Context Protocol (MCP) server — the company''s public agent-facing API surface for programmatic advertising. It exposes four published tools over JSON-RPC 2.0: deal_management (create '
@@ -265,6 +269,26 @@ common:
   title: ''
   type: DataModel
   url: data-model/pubmatic-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/pubmatic/terms/pubmatic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pubmatic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pubmatic/eligibility/pubmatic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pubmatic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pubmatic/ai-preferences/pubmatic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pubmatic-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pubmatic/data-license/pubmatic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pubmatic-data-license.yml
 created: '2026-05-25'
 description: 'PubMatic is a Redwood City, California-headquartered independent technology company (NASDAQ: PUBM) operating a supply-side platform (SSP) that powers programmatic advertising for publishers, media buyers, commerce media, and AI agents across CTV, mobile app, online video, display, and audio. Its unified platform combines an SSP for monetization and demand access, the OpenWrap header-bidding wrapper (an open-source Prebid-based wrapper with web, iOS, Android, Flutter, and Unity SDKs), Connect for curation and audience activation, Activate for buyer-side supply-path optimization and direct-to-publisher deals, Convert for commerce/retail media, Identity Hub for identity orchestration, and AgenticOS for agent-driven campaign planning and execution. PubMatic processes trillions of bids per day across global infrastructure, and exposes its programmatic surface primarily via the OpenRTB protocol, prebid integrations, and embedded SDKs rather than a public REST developer portal — making
   this profile a directory of PubMatic''s products, OpenWrap repos, sample apps, and supply-chain endpoints rather than a tier-1 OpenAPI-backed catalog. Its one reachable agent-facing API is the PubMatic MCP Server at https://mcp.pubmatic.com/mcp, whose specifications, integration guides and packaged Agent Skills PubMatic publishes openly at github.com/PubMatic/pubmatic-mcp-server even though the endpoint itself is account-gated; the customer API reference at help.pubmatic.com sits behind an Okta/Auth0 login, and no OpenAPI, AsyncAPI, GraphQL or A2A agent card is served on any PubMatic host.'
@@ -281,34 +305,45 @@ network: true
 overview: 'PubMatic is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, AdTech, Programmatic Advertising, Supply Side Platform, and Header Bidding.
 
 
-  PubMatic''s developer surface includes engineering blog, YouTube channel, documentation, authentication, changelog, and 46 more developer resources.'
+  PubMatic''s developer surface includes engineering blog, YouTube channel, documentation, authentication, changelog, and 50 more developer resources.'
 plans:
-- name: Pubmatic Plans Pricing
+- name: PubMatic Plans Pricing
   plan_count: 0
   slug: pubmatic-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Pubmatic Rate Limits
+  name: PubMatic Rate Limits
   slug: pubmatic-rate-limits
 score:
   band: thin
-  composite: 26.7
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 27.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.13
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 38.1
-    discoverability: 75.8
-    operational_transparency: 18.4
+    discoverability: 76.7
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -316,7 +351,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.2
+  previous_composite: 28.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -326,9 +361,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -337,11 +372,11 @@ score:
 screenshot: https://apis.io/screenshots/pubmatic/pubmatic-2026-06-20T192244.png
 security:
 - kind: authentication
-  name: Pubmatic Authentication
+  name: PubMatic Authentication
   slug: pubmatic-authentication
   summary_line: http/apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Pubmatic Domain Security
+  name: PubMatic Domain Security
   slug: pubmatic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
@@ -357,7 +392,7 @@ tags:
 - Programmatic Advertising
 - Supply Side Platform
 - Header Bidding
-- OpenWrap
+- Open Wrap
 - Prebid
 - OpenRTB
 - Connected TV

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The University of Michigan's own Shibboleth SAML 2.0 identity provider, and the most unambiguously institution-operated machine-readable surface U-M publishes. GET https://shibboleth.umich.edu/idp/shi
@@ -239,6 +243,11 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/university-of-michigan-ann-arbor-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/university-of-michigan-ann-arbor/privacy/university-of-michigan-ann-arbor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-michigan-ann-arbor-privacy-policy.yml
 coverage:
   detail: 'U-M''s programmable footprint is real and mostly unreachable, for two different reasons that must not be conflated. FIRST, and this is the finding about the institution: the enterprise API estate — MCommunity, Schedule of Classes, class rosters, room scheduling — lives in the ITS API Directory on Apigee X and requires a U-M uniqname, Duo two-factor authentication and U-M network/VPN presence to even browse. There is no public developer registration path, so no endpoint in it could be probed or described, and none has been. SECOND, and this is a limit on us rather than on them: most of the umich.edu estate sits behind a Cloudflare managed challenge and returns HTTP 403 "Just a moment..." to automated clients — umich.edu, its.umich.edu, documentation.its.umich.edu, deepblue.lib.umich.edu, search.lib.umich.edu, arc.umich.edu, genai.umich.edu, safecomputing.umich.edu, ro.umich.edu and www.icpsr.umich.edu among them. Those pointers are live and real; they are just not readable by us,
     and they should be re-probed with a browser-grade client. Deep Blue Data in particular is a documented public REST API that we could not read, so no contract was written for it. What WAS fully readable is genuinely U-M''s and is described here in full: the Deep Blue Documents OAI-PMH endpoint (all six verbs, twelve metadata formats, 726 sets, four error codes reproduced) and the U-M Shibboleth SAML 2.0 identity provider registered in InCommon. One vendor tenancy is recorded rather than absorbed: Canvas at umich.instructure.com. A suspected Figshare tenancy at umich.figshare.com was REJECTED — a nonsense control subdomain returns the identical AWS WAF 202, so the response is a wildcard artefact and not evidence of a U-M account.'
@@ -295,7 +304,7 @@ description: 'The University of Michigan-Ann Arbor is a public research universi
 finops:
 - has_sources: true
   method: generated
-  name: University Of Michigan Ann Arbor Finops
+  name: University of Michigan-Ann Arbor Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-michigan-ann-arbor-finops
@@ -315,21 +324,21 @@ modified: '2026-10-06'
 name: University of Michigan-Ann Arbor
 nav: Providers
 network: true
-overview: 'University of Michigan-Ann Arbor publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Repository API, and 6 more. Tagged areas include University, Higher Education, Education, Public Research University, and United States.
+overview: 'University of Michigan-Ann Arbor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Repository API, and 6 more. Tagged areas include University, Higher Education, Education, Public Research University, and United States.
 
 
   The University of Michigan-Ann Arbor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Michigan-Ann Arbor''s developer surface includes documentation, support, authentication, code examples, and 34 more developer resources.'
+  University of Michigan-Ann Arbor''s developer surface includes documentation, support, authentication, code examples, and 35 more developer resources.'
 plans:
-- name: University Of Michigan Ann Arbor Plans Pricing
+- name: University of Michigan-Ann Arbor Plans Pricing
   plan_count: 2
   slug: university-of-michigan-ann-arbor-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: University Of Michigan Ann Arbor Rate Limits
+  name: University of Michigan-Ann Arbor Rate Limits
   slug: university-of-michigan-ann-arbor-rate-limits
 rules:
 - authorship: generated
@@ -345,28 +354,39 @@ rules:
     warn: 3
   slug: university-of-michigan-ann-arbor-rules
 scopes:
-- name: University Of Michigan Ann Arbor Scopes
+- name: University of Michigan-Ann Arbor Scopes
   scope_count: 0
   slug: university-of-michigan-ann-arbor-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.6
+  composite: 45.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 18.4
+      score: 32.4
+      weight: 0.15
+    base: 42.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.08
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 54.3
     catalog_earned_first_party: 5.0
     catalog_gap: 60.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 44.7
-    contract_quality: 63.5
+    contract_quality: 71.0
     developer_ergonomics: 47.6
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -374,7 +394,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 42.3
+  previous_composite: 45.1
   provenance:
     conformance: first-party
     contracts:
@@ -387,9 +407,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -398,11 +418,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-michigan-ann-arbor/university-of-michigan-ann-arbor-2026-10-11T131446.png
 security:
 - kind: authentication
-  name: University Of Michigan Ann Arbor Authentication
+  name: University of Michigan-Ann Arbor Authentication
   slug: university-of-michigan-ann-arbor-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Michigan Ann Arbor Domain Security
+  name: University of Michigan-Ann Arbor Domain Security
   slug: university-of-michigan-ann-arbor-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: university-of-michigan-ann-arbor

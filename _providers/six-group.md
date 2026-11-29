@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.6
-  scored_at: '2026-11-06'
+  score: 43.5
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: Single API onto the SIX financial data universe - real-time, intraday, end-of-day, and historical pricing across asset classes, reference data, corporate actions, tax, and ESG datasets from 900+ price
@@ -71,11 +75,13 @@ apis:
   slug: swiss-bank-master-api
 - baseURL: https://api.six-group.com/api/sic/pci_p/status/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Current operational status of the electronic payment services run by SIX Interbank Clearing Ltd, publicly documented with downloadable OpenAPI; GET /servicestatus on the documented production host ret
   name: SIC Service Status API
   slug: sic-service-status-api
 - baseURL: https://api.six-group.com/api/epcd/clearingday/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Scheduling information for the electronic payment services provided by SIX Interbank Clearing Ltd - clearing day calendar lookups - publicly documented on the SIX API portal with a downloadable OpenAP
   name: SIC Clearing Day Calendar API
   slug: sic-clearing-day-calendar-api
@@ -91,6 +97,7 @@ apis:
   slug: six-group-3-ds-api
 - baseURL: https://api.six-group.com/api/debix/bank/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: '**Bankmaster API** All public REST endpoints of the bank master data are located here, such as the bank master data as JSON and downloadable files.'
   name: SIX Bank Master API
   slug: six-group-bank-master-api
@@ -329,6 +336,21 @@ common:
   title: ''
   type: Postman
   url: https://docs.blink.six-group.com/docs/downloads
+- group: commercial
+  href: https://artifacts.apis.io/six-group/terms/six-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/six-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/six-group/privacy/six-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/six-group-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/six-group/data-license/six-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/six-group-data-license.yml
 created: '2026-07-21'
 description: SIX operates the financial market infrastructure of Switzerland and Spain, including SIX Swiss Exchange, BME, and Swiss interbank clearing and securities services, alongside SIX Financial Information, one of the largest global market data vendors. It sells real-time, intraday, end-of-day, and historical pricing, reference data, corporate actions, and regulatory/ESG datasets from more than 900 price sources, delivered via the SIX Web API (REST/JSON, GraphQL, WebSocket), the SIX Bulk API, streaming Market Data Feed, SIX Flex and Valordata Feed files, and Snowflake cloud shares. A public developer portal at developer.six-group.com fronts the bLink open banking platform, the debiX debit card API, and a shared Kong-based API catalog with Swiss interbank clearing and settlement APIs. Financial data access is enterprise and sales-gated with MTLS certificate authentication, while several Swiss payment infrastructure APIs are publicly documented with downloadable OpenAPI.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/six-group.png
@@ -337,13 +359,13 @@ modified: '2026-10-06'
 name: SIX
 nav: Providers
 network: true
-overview: 'SIX publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including bLink API, Debi X API, debiX Auth Provider API, and 8 more. Tagged areas include Finance, Market Data, Stocks, Reference Data, and Corporate Actions.
+overview: 'SIX publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including bLink API, Debi X API, debiX Auth Provider API, and 8 more. Tagged areas include Finance, Market Data, Stocks, Reference Data, and Corporate Actions.
 
 
   The SIX catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SIX''s developer surface includes engineering blog, developer portal, documentation, support, authentication, sandbox, changelog, and 30 more developer resources.'
+  SIX''s developer surface includes engineering blog, developer portal, documentation, support, authentication, sandbox, changelog, and 33 more developer resources.'
 random_paper: 6
 rules:
 - authorship: generated
@@ -360,9 +382,26 @@ rules:
   slug: six-group-rules
 score:
   band: developing
-  composite: 52.8
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.13
+      facet: regulatory
+      mean: 20.4
+      score: 34.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.85
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -370,12 +409,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 55.1
+    contract_quality: 57.0
     developer_ergonomics: 70.8
     discoverability: 69.6
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -384,7 +423,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 52.8
+  previous_composite: 53.8
   provenance:
     conformance: first-party
     contracts:
@@ -400,8 +439,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -409,15 +448,15 @@ score:
 screenshot: https://apis.io/screenshots/six-group/six-group-2026-07-22T202623.png
 security:
 - kind: authentication
-  name: Six Group Authentication
+  name: SIX Authentication
   slug: six-group-authentication
   summary_line: mutualTLS/oauth2/none · 6 schemes
 - kind: domain-security
-  name: Six Group Domain Security
+  name: SIX Domain Security
   slug: six-group-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Six Group Vulnerability Disclosure
+  name: SIX Vulnerability Disclosure
   slug: six-group-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 3

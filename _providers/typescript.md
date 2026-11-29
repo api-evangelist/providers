@@ -121,7 +121,7 @@ common:
 - group: commercial
   title: ''
   type: License
-  url: https://github.com/microsoft/TypeScript/blob/main/LICENSE
+  url: https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt
 - group: auth
   href: https://artifacts.apis.io/typescript/security/typescript-domain-security.yml
   title: ''
@@ -201,13 +201,15 @@ common:
   type: AgentSkills
   url: https://github.com/microsoft/TypeScript-Maintainer-Skills
 coverage:
-  checked: '2026-11-04'
+  checked: '2026-11-12'
   detail: TypeScript is an open-source language and compiler shipped as the npm package typescript (7.0.2); its Compiler/Language Service APIs are in-process libraries, typescriptlang.org serves no hosted HTTP API, llms.txt or OpenAPI (both 404), and the Microsoft GitHub specs the pre-flight found describe Microsoft Graph, not TypeScript.
   evidence:
   - status: 404
     url: https://www.typescriptlang.org/openapi.json
   - status: 404
     url: https://www.typescriptlang.org/llms.txt
+  - status: 404
+    url: https://www.typescriptlang.org/.well-known/agent-card.json
   - status: 200
     url: https://www.typescriptlang.org
   reason: no-developer-program
@@ -217,7 +219,7 @@ description: TypeScript is a strongly typed programming language that builds on 
 finops:
 - has_sources: false
   method: generated
-  name: Typescript Finops
+  name: TypeScript Finops
   primary_unit: request
   service_category: API
   slug: typescript-finops
@@ -231,7 +233,7 @@ json_schemas:
   property_count: 7
   slug: typescript-diagnostic
 json_structures:
-- name: Typescript Diagnostic Structure
+- name: TypeScript Diagnostic Structure
   property_count: 6
   slug: typescript-diagnostic-structure
 jsonld:
@@ -252,13 +254,13 @@ overview: 'TypeScript is listed with 3 APIs on the [APIs.io](https://apis.io/) n
 
   TypeScript''s developer surface includes developer portal, getting-started guide, support, documentation, engineering blog, release notes, and 34 more developer resources.'
 plans:
-- name: Typescript Plans Pricing
+- name: TypeScript Plans Pricing
   plan_count: 3
   slug: typescript-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Typescript Rate Limits
+  name: TypeScript Rate Limits
   slug: typescript-rate-limits
 rules:
 - authorship: generated
@@ -275,11 +277,11 @@ rules:
 screenshot: https://apis.io/screenshots/typescript/typescript-2026-06-20T195902.png
 security:
 - kind: domain-security
-  name: Typescript Domain Security
+  name: TypeScript Domain Security
   slug: typescript-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Typescript Vulnerability Disclosure
+  name: TypeScript Vulnerability Disclosure
   slug: typescript-vulnerability-disclosure
   summary_line: contact published
 skill_count: 1

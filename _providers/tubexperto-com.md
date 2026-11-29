@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,13 +37,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/tubexperto-com/mcp/tubexperto-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/tubexperto-com-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/tubexperto-com/plans/tubexperto-com-plans-pricing.yml
   title: ''
@@ -103,6 +112,26 @@ common:
   title: ''
   type: Website
   url: https://tubexperto.com/
+- group: commercial
+  href: https://artifacts.apis.io/tubexperto-com/terms/tubexperto-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tubexperto-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tubexperto-com/privacy/tubexperto-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tubexperto-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tubexperto-com/eligibility/tubexperto-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tubexperto-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tubexperto-com/data-license/tubexperto-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tubexperto-com-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts were found on the provider's documented hosts.
@@ -122,29 +151,40 @@ network: true
 overview: 'tubexperto-com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Video, YouTube, Analytics, and Content.
 
 
-  tubexperto-com''s developer surface includes signup flow, pricing, engineering blog, getting-started guide, and 10 more developer resources.'
+  tubexperto-com''s developer surface includes signup flow, pricing, engineering blog, getting-started guide, and 15 more developer resources.'
 plans:
-- name: Tubexperto Com Plans Pricing
+- name: tubexperto-com Plans Pricing
   plan_count: 4
   slug: tubexperto-com-plans-pricing
-random_paper: 6
+random_paper: 14
 score:
   band: emerging
-  composite: 17.7
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 23.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.4
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 56.3
+    developer_ergonomics: 14.3
+    discoverability: 60.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -152,18 +192,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.3
+  previous_composite: 23.4
   provenance:
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -171,7 +211,7 @@ score:
 screenshot: https://apis.io/screenshots/tubexperto-com/tubexperto-com-2026-11-03T145223.png
 security:
 - kind: domain-security
-  name: Tubexperto Com Domain Security
+  name: tubexperto-com Domain Security
   slug: tubexperto-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tubexperto-com

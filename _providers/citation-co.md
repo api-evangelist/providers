@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.2
-  scored_at: '2026-11-06'
+  score: 56.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 1
-  name: Citation Co Agentic Access
+  name: Citation Agentic Access
   operation_count: 47
   slug: citation-co-agentic-access
   summary_line: 47 operations · 26 acting · 1 human-in-the-loop
@@ -118,7 +122,7 @@ apis:
   description: The Write API from Citation — 1 operation(s) for write.
   name: Citation Write API
   slug: citation-co-write-api
-artifact_total: 30
+artifact_total: 45
 common:
 - group: agent
   href: https://artifacts.apis.io/citation-co/agentic-access/citation-co-agentic-access.yml
@@ -281,6 +285,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://citation.co/privacy
+- group: commercial
+  href: https://artifacts.apis.io/citation-co/terms/citation-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/citation-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/citation-co/privacy/citation-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/citation-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/citation-co/compliance/citation-co-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/citation-co-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/citation-co/eligibility/citation-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/citation-co-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/citation-co/ai-preferences/citation-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/citation-co-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -296,18 +325,63 @@ created: '2026-10-30'
 description: Citation provides a web-based citation generator and writing workspace that supports APA, MLA, Chicago and other citation styles. Users can create citations by entering URLs, DOIs, ISBNs or titles, manage sources, organize research files, and export bibliographies. The platform offers a free tier with usage limits and paid plans for higher allowances, and includes AI‑assisted suggestions and source verification.
 image: https://citation.co/opengraph-image.jpg
 json_schemas:
+- name: AcceptedJob
+  property_count: 3
+  slug: citation-co-accepted-job
+- name: Balance
+  property_count: 3
+  slug: citation-co-balance
 - name: CheckReview
   property_count: 3
   slug: citation-co-check-review
+- name: check
+  property_count: 4
+  slug: citation-co-check
 - name: Connection
   property_count: 6
   slug: citation-co-connection
 - name: context
   property_count: 2
   slug: citation-co-context
+- name: Deleted
+  property_count: 1
+  slug: citation-co-deleted
+- name: DeliveriesPage
+  property_count: 3
+  slug: citation-co-deliveries-page
+- name: EventsPage
+  property_count: 3
+  slug: citation-co-events-page
+- name: export
+  property_count: 4
+  slug: citation-co-export
+- name: FileResult
+  property_count: 4
+  slug: citation-co-file-result
+- name: import
+  property_count: 4
+  slug: citation-co-import
 - name: Job
   property_count: 11
   slug: citation-co-job
+- name: LedgerPage
+  property_count: 3
+  slug: citation-co-ledger-page
+- name: Pricing
+  property_count: 4
+  slug: citation-co-pricing
+- name: resolve
+  property_count: 2
+  slug: citation-co-resolve
+- name: WebhookCreated
+  property_count: 4
+  slug: citation-co-webhook-created
+- name: webhook
+  property_count: 2
+  slug: citation-co-webhook
+- name: Webhooks
+  property_count: 1
+  slug: citation-co-webhooks
 - name: write
   property_count: 15
   slug: citation-co-write
@@ -328,17 +402,17 @@ modified: '2026-10-30'
 name: Citation
 nav: Providers
 network: true
-overview: 'Citation publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance API, Checks API, Documents API, and 11 more. Tagged areas include Citations, Bibliography, WritingTool, Academic, and Productivity.
+overview: 'Citation publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Balance API, Checks API, Documents API, and 11 more. Tagged areas include Citations, Bibliography, Writing Tool, Academic, and Productivity.
 
 
   The Citation catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Citation''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
-random_paper: 10
+  Citation''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 33 more developer resources.'
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Citation Co Rate Limits
+  name: Citation Rate Limits
   slug: citation-co-rate-limits
 rules:
 - authorship: generated
@@ -354,35 +428,52 @@ rules:
     warn: 0
   slug: citation-co-rules
 scopes:
-- name: Citation Co Scopes
+- name: Citation Scopes
   scope_count: 13
   slug: citation-co-scopes
   summary_line: 13 scopes
 score:
-  band: developing
-  composite: 44.8
+  band: strong
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.01
+      facet: regulatory
+      mean: 18.4
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.46
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.8
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 66.0
     contract_governance: 19.7
-    contract_quality: 64.3
-    developer_ergonomics: 43.3
+    contract_quality: 72.0
+    developer_ergonomics: 61.2
     discoverability: 75.0
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.6
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -398,36 +489,36 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/citation-co/citation-co-2026-11-03T124221.png
 security:
 - kind: authentication
-  name: Citation Co Authentication
+  name: Citation Authentication
   slug: citation-co-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Citation Co Domain Security
+  name: Citation Domain Security
   slug: citation-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Citation Co Vulnerability Disclosure
+  name: Citation Vulnerability Disclosure
   slug: citation-co-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Citation Co Trust Center
+  name: Citation Trust Center
   slug: citation-co-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 slug: citation-co
 tags:
 - Citations
 - Bibliography
-- WritingTool
+- Writing Tool
 - Academic
 - Productivity
 website: https://citation.co/

@@ -73,7 +73,7 @@ overview: 'Perl is profiled on the [APIs.io](https://apis.io/) network. Tagged a
 
 
   Perl''s developer surface includes documentation, engineering blog, product news, and 9 more developer resources.'
-random_paper: 3
+random_paper: 19
 screenshot: https://apis.io/screenshots/perl/perl-2026-06-20T191605.png
 security:
 - kind: domain-security

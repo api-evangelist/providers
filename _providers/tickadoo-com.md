@@ -1,0 +1,259 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: flavored
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: self
+    auth_clarity: false
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 12.9
+  scored_at: '2026-11-28'
+api_count: 2
+artifact_total: 5
+common:
+- group: auth
+  href: https://artifacts.apis.io/tickadoo-com/well-known/tickadoo-com-tickadoo-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/tickadoo-com-tickadoo-security.txt
+- group: design
+  href: https://artifacts.apis.io/tickadoo-com/rules/tickadoo-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tickadoo-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tickadoo-com/json-ld/tickadoo-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tickadoo-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tickadoo-com/vocabulary/tickadoo-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tickadoo-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/tickadoo-com/data-model/tickadoo-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tickadoo-com-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://github.com/tickadoo/.github/security/policy
+- group: design
+  href: https://artifacts.apis.io/tickadoo-com/errors/tickadoo-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tickadoo-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tickadoo-com/conformance/tickadoo-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tickadoo-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/tickadoo-com/llms/tickadoo-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tickadoo-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/tickadoo-com/a2a/tickadoo-com-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/tickadoo-com-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/tickadoo-com/mcp/tickadoo-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/tickadoo-com-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/tickadoo-com/well-known/tickadoo-com-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/tickadoo-com-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/tickadoo-com/well-known/tickadoo-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/tickadoo-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/tickadoo-com/well-known/tickadoo-com-mcp-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/tickadoo-com-mcp-security.txt
+- group: agent
+  href: https://artifacts.apis.io/tickadoo-com/well-known/tickadoo-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tickadoo-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tickadoo-com/hosts/tickadoo-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tickadoo-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/tickadoo-com/vendors/tickadoo-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tickadoo-com-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://www.tickadoo.com/login
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/tickadoo
+- group: auth
+  href: https://artifacts.apis.io/tickadoo-com/security/tickadoo-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/tickadoo-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/tickadoo-com/security/tickadoo-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/tickadoo-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://tickadoo.com/
+created: '2026-11-26'
+description: Tickadoo is a ticketing platform built by the team behind London Theatre Direct. Launched in July 2024, it sells official tickets for West End theatre, Broadway shows, attractions, tours and experiences worldwide, covering over 1,000 cities. The service offers member pricing, instant e‑tickets, and a curated selection of cultural events, aiming to connect audiences with live entertainment across the globe.
+image: https://www.tickadoo.com/og-default.png?v=20261104
+jsonld:
+- class_count: 25
+  name: Tickadoo Com Context
+  property_count: 121
+  slug: tickadoo-com-context
+layout: provider
+mcp_servers:
+- description: Remote MCP server at mcp.tickadoo.com.
+  name: Tickadoo MCP Server
+  slug: tickadoo-com-mcp-yml
+modified: '2026-11-26'
+name: Tickadoo
+nav: Providers
+network: true
+overview: 'Tickadoo publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Ticketing, Entertainment, Travel, Event, and United Kingdom.
+
+
+  The Tickadoo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
+random_paper: 14
+rules:
+- authorship: generated
+  effective_rule_count: 94
+  extends:
+  - spectral:oas
+  name: Tickadoo API Rules
+  rule_count: 53
+  severity_counts:
+    error: 50
+    hint: 0
+    info: 2
+    warn: 1
+  slug: tickadoo-com-rules
+score:
+  band: emerging
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 17.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.36
+  coverage:
+    artifact_dirs: 17
+    catalog_earned: 43.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 71.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 10.6
+    contract_governance: 22.0
+    contract_quality: 17.5
+    developer_ergonomics: 0.0
+    discoverability: 68.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: derived
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: domain-security
+  name: Tickadoo Domain Security
+  slug: tickadoo-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+- kind: vulnerability-disclosure
+  name: Tickadoo Vulnerability Disclosure
+  slug: tickadoo-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: tickadoo-com
+tags:
+- Ticketing
+- Entertainment
+- Travel
+- Event
+- United Kingdom
+website: https://tickadoo.com/
+---

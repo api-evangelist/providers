@@ -13,7 +13,8 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-06'
+  score: 46.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -47,7 +52,7 @@ agentic_access:
   operation_count: 6
   slug: amazon-nova-agentic-access
   summary_line: 6 operations · 5 acting
-api_count: 1
+api_count: 3
 apis:
 - description: The Amazon Nova API provides programmatic access to Amazon Nova foundation models through Amazon Bedrock for text, image, and video generation, understanding, and reasoning tasks. Supports Nova Premie
   name: Amazon Nova API
@@ -78,6 +83,35 @@ collections:
   name: Amazon Nova on Amazon Bedrock Runtime API
   slug: open-amazon-nova
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-nova/rules/amazon-nova-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-nova-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-nova/vocabulary/amazon-nova-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-nova-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-nova/hosts/amazon-nova-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-nova-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-nova/integrations/amazon-nova-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-nova-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-nova/vendors/amazon-nova-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-nova-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: commercial
   href: https://artifacts.apis.io/amazon-nova/finops/amazon-nova-finops.yml
   title: ''
@@ -299,6 +333,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/amazon-nova-async-api-overlay.yaml
+- group: operate
+  href: https://artifacts.apis.io/amazon-nova/deprecation/amazon-nova-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/amazon-nova-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-nova/terms/amazon-nova-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-nova-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-nova/eligibility/amazon-nova-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-nova-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-nova/ai-preferences/amazon-nova-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-nova-ai-preferences.yml
 created: '2026-03-16'
 description: 'Amazon Nova is a new generation of state-of-the-art foundation models from Amazon that deliver a compelling combination of accuracy, speed, and cost efficiency. Amazon Nova models are accessible through Amazon Bedrock and support text, image, video, speech understanding and generation across a range of model types: Nova Premier (1M context), Nova Pro, Nova Lite, Nova Micro (text-only), Nova Canvas (image generation), Nova Reel (video generation), and Nova Sonic (speech).'
 features:
@@ -353,18 +407,18 @@ modified: '2026-09-01'
 name: Amazon Nova
 nav: Providers
 network: true
-overview: 'Amazon Nova publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Async API, Inference API, and 1 more. Tagged areas include Amazon Web Services, Foundation Models, Generative AI, Image Generation, and Machine Learning.
+overview: 'Amazon Nova is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Async API, Inference API, and 1 more. Tagged areas include Amazon Web Services, Foundation Models, Generative AI, Image Generation, and Machine Learning.
 
 
   The Amazon Nova catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Amazon Nova''s developer surface includes authentication, documentation, support, engineering blog, developer console, signup flow, API reference, and 41 more developer resources.'
+  Amazon Nova''s developer surface includes authentication, documentation, support, engineering blog, developer console, signup flow, API reference, and 51 more developer resources.'
 plans:
 - name: Amazon Nova Plans Pricing
   plan_count: 0
   slug: amazon-nova-plans-pricing
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 20
   name: Amazon Nova Rate Limits
@@ -384,28 +438,45 @@ rules:
   slug: amazon-nova-rules
 score:
   band: strong
-  composite: 61.8
+  composite: 64.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.22
+      facet: regulatory
+      mean: 17.9
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.78
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 43.5
+    artifact_dirs: 44
+    catalog_earned: 47.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 71.5
+    catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
-    contract_governance: 31.8
-    contract_quality: 52.8
+    access_clarity: 57.4
+    contract_governance: 35.6
+    contract_quality: 57.6
     developer_ergonomics: 80.4
-    discoverability: 58.3
-    operational_transparency: 81.6
+    discoverability: 65.0
+    operational_transparency: 81.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.8
+  previous_composite: 64.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -413,7 +484,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 2
+      total: 3
     mcp: first-party
     skills: derived
   regulatory:
@@ -422,8 +493,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -448,11 +519,11 @@ security:
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 skill_count: 3
 skills:
-- name: Run a long-running Amazon Nova generation asynchronously
+- name: run-a-long-running-amazon-nova-generation-asynchronously
   slug: amazon-nova-async-generation
-- name: Call an Amazon Nova understanding model with the Converse API
+- name: call-an-amazon-nova-understanding-model-with-the-converse-api
   slug: amazon-nova-converse
-- name: Generate an image with Amazon Nova Canvas
+- name: generate-an-image-with-amazon-nova-canvas
   slug: amazon-nova-invoke-image
 slug: amazon-nova
 tags:

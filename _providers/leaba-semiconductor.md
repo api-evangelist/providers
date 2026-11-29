@@ -29,7 +29,7 @@ name: Leaba Semiconductor
 nav: Providers
 network: true
 overview: Leaba Semiconductor is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Networking, Silicon, and ASIC.
-random_paper: 9
+random_paper: 3
 screenshot: https://apis.io/screenshots/leaba-semiconductor/leaba-semiconductor-2026-07-25T224709.png
 slug: leaba-semiconductor
 tags:

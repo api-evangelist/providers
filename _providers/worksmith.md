@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -88,6 +92,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/worksmith-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/worksmith/terms/worksmith-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/worksmith-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/worksmith/privacy/worksmith-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/worksmith-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/worksmith/compliance/worksmith-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/worksmith-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/worksmith/eligibility/worksmith-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/worksmith-eligibility.yml
 created: '2026-07-17'
 description: Worksmith is a retail operations platform founded in 2015 that unites workplace and workforce management for multi-location retailers. Worksmith Workplace covers facilities management, vendor sourcing, maintenance, and work-order tracking through a curated nationwide network of vetted service providers, while Worksmith Workforce (Progress Retail) covers scheduling, task management, training, and store audits. The company is SOC 2 Type II compliant, publishes a public status page that lists a Worksmith API component, and runs a private GraphQL API at api.worksmith.com with no public developer program. Backed by Battery Ventures.
 image: https://cdn.prod.website-files.com/69c3f5eeaab451f02c13faec/69c69133e4c136e6def8df43_Webclip.png
@@ -99,13 +123,24 @@ network: true
 overview: 'Worksmith is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, Facilities Management, Workforce Management, and Retail Operations.
 
 
-  Worksmith''s developer surface includes support and 10 more developer resources.'
-random_paper: 16
+  Worksmith''s developer surface includes support and 14 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 17.8
+  composite: 19.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 19.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.06
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -113,21 +148,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 17.8
+    operational_transparency: 14.3
+  previous_composite: 19.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

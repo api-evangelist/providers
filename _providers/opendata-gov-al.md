@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Bespoke REST API for opendata.gov.al at same-origin /api, with action-style routes. Known endpoints include POST /api/Dataset/filter (dataset search/listing), GET /api/Dataset/get/{slug}, GET /api/Dca
@@ -77,10 +81,21 @@ overview: 'opendata.gov.al (Open Data Albania) is listed with 2 APIs on the [API
 
 
   opendata.gov.al (Open Data Albania)''s developer surface includes engineering blog and 3 more developer resources.'
-random_paper: 7
+random_paper: 15
 score:
   band: minimal
-  composite: 6.0
+  composite: 5.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 7.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.1
   coverage:
     artifact_dirs: 5
     catalog_earned: 37.0
@@ -103,15 +118,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 6.0
+  previous_composite: 5.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -120,7 +136,7 @@ score:
 screenshot: https://apis.io/screenshots/opendata-gov-al/opendata-gov-al-2026-08-07T190550.png
 security:
 - kind: domain-security
-  name: Opendata Gov Al Domain Security
+  name: opendata.gov.al (Open Data Albania) Domain Security
   slug: opendata-gov-al-domain-security
   summary_line: TLSv1.2
 slug: opendata-gov-al

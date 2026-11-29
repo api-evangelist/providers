@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Treasury infrastructure for autonomous agents.
@@ -194,14 +198,14 @@ modified: '2026-11-04'
 name: Cofferline
 nav: Providers
 network: true
-overview: 'Cofferline publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Treasury, Prediction Markets, Non-Custodial, SIWE Authentication, and Agent Infrastructure.
+overview: 'Cofferline publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Treasury, Prediction Markets, Non-custodial, SIWE Authentication, and Agent Infrastructure.
 
 
   The Cofferline catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Cofferline''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 23 more developer resources.'
-random_paper: 1
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -217,21 +221,40 @@ rules:
   slug: cofferline-com-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 42.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.45
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 22.0
     contract_quality: 53.2
     developer_ergonomics: 54.8
-    discoverability: 66.1
-    operational_transparency: 18.4
+    discoverability: 83.9
+    operational_transparency: 16.7
+  previous_composite: 42.5
   provenance:
     conformance: derived
     mcp: derived
@@ -241,30 +264,30 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Cofferline Com Authentication
+  name: Cofferline Authentication
   slug: cofferline-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Cofferline Com Domain Security
+  name: Cofferline Domain Security
   slug: cofferline-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cofferline Com Vulnerability Disclosure
+  name: Cofferline Vulnerability Disclosure
   slug: cofferline-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: cofferline-com
 tags:
 - Treasury
 - Prediction Markets
-- Non-Custodial
+- Non-custodial
 - SIWE Authentication
 - Agent Infrastructure
 website: https://cofferline.com/

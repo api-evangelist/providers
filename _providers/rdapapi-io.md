@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.7
-  scored_at: '2026-11-06'
+  score: 50.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Rdapapi Io Agentic Access
+  name: rdapapi-io Agentic Access
   operation_count: 9
   slug: rdapapi-io-agentic-access
   summary_line: 9 operations · 1 acting
@@ -54,38 +58,80 @@ apis:
   baseurl_source: declared
   description: Look up an Autonomous System Number.
   name: rdapapi-io ASN API
+  phrasing_intents:
+  - id: lookupAsn
+    intent: Look up an autonomous system number
+    question: Who owns a given ASN and when was it last updated?
+  phrasing_ops: 1
   slug: rdapapi-io-asn-api
 - baseURL: https://rdapapi.io/api/v1
   baseurl_source: declared
   description: Look up one domain, or up to 10 in a single call with the bulk endpoint.
   name: rdapapi-io Domain API
+  phrasing_intents:
+  - id: lookupDomain
+    intent: Look up a domain's registration data
+    question: Who registered a given domain and when does it expire?
+  - id: bulkDomainLookup
+    intent: Look up registration data for several domains
+    question: Can I look up up to ten domains in one request?
+  phrasing_ops: 2
   slug: rdapapi-io-domain-api
 - baseURL: https://rdapapi.io/api/v1
   baseurl_source: declared
   description: Look up a contact or organization by RDAP handle.
   name: rdapapi-io Entity API
+  phrasing_intents:
+  - id: lookupEntity
+    intent: Look up an organization or contact by handle
+    question: How do I find the organization behind an IP or domain handle?
+  phrasing_ops: 1
   slug: rdapapi-io-entity-api
 - baseURL: https://rdapapi.io/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Uptime checks.
   name: rdapapi-io Health API
+  phrasing_intents:
+  - id: ping
+    intent: Check that the RDAP API is up
+    question: Is the RDAP API up right now?
+  phrasing_ops: 1
   slug: rdapapi-io-health-api
 - baseURL: https://rdapapi.io/api/v1
   baseurl_source: declared
   description: Look up an IP address or CIDR block.
   name: rdapapi-io IP API
+  phrasing_intents:
+  - id: lookupIp
+    intent: Look up the network an IP belongs to
+    question: Which network owns an IPv4 or IPv6 address?
+  phrasing_ops: 1
   slug: rdapapi-io-ip-api
 - baseURL: https://rdapapi.io/api/v1
   baseurl_source: declared
   description: Look up a nameserver host record, for the registries that publish one.
   name: rdapapi-io Nameserver API
+  phrasing_intents:
+  - id: lookupNameserver
+    intent: Look up registration data for a nameserver
+    question: Which registrar and expiration date does a nameserver hostname have?
+  phrasing_ops: 1
   slug: rdapapi-io-nameserver-api
 - baseURL: https://rdapapi.io/api/v1
   baseurl_source: declared
   description: Check which TLDs are supported, in bulk or one at a time.
   name: rdapapi-io TLDs API
+  phrasing_intents:
+  - id: listTlds
+    intent: List TLDs with RDAP support
+    question: Which top-level domains does RDAP API support?
+  - id: getTld
+    intent: Get RDAP support details for one TLD
+    question: How do I check whether a TLD has RDAP support?
+  phrasing_ops: 2
   slug: rdapapi-io-tlds-api
-artifact_total: 23
+artifact_total: 24
 common:
 - group: agent
   href: https://artifacts.apis.io/rdapapi-io/agentic-access/rdapapi-io-agentic-access.yml
@@ -244,8 +290,31 @@ common:
   title: ''
   type: SignUp
   url: https://rdapapi.io/register
+- group: commercial
+  href: https://artifacts.apis.io/rdapapi-io/terms/rdapapi-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rdapapi-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rdapapi-io/privacy/rdapapi-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rdapapi-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rdapapi-io/eligibility/rdapapi-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rdapapi-io-eligibility.yml
 created: '2026-10-31'
 description: RDAP API provides developers with a modern, JSON-native WHOIS replacement, delivering normalized domain registration data across over 1,200 top-level domains. It offers a 7‑day free trial and paid plans starting at $9 per month, enabling easy integration of domain lookup capabilities into applications without parsing raw WHOIS text.
+finops:
+- has_sources: true
+  method: derived
+  name: rdapapi-io Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: rdapapi-io-finops
+  template: false
 image: https://rdapapi.io/og-image.jpg
 json_schemas:
 - name: AsnResponse
@@ -276,21 +345,21 @@ modified: '2026-10-31'
 name: rdapapi-io
 nav: Providers
 network: true
-overview: 'rdapapi-io publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including ASN API, Domain API, Entity API, and 4 more. Tagged areas include Company, RDAP, Domain, and WHOIS.
+overview: 'rdapapi-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including ASN API, Domain API, Entity API, and 4 more. Tagged areas include Company, RDAP, Domain, and WHOIS.
 
 
   The rdapapi-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  rdapapi-io''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
+  rdapapi-io''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 30 more developer resources.'
 plans:
-- name: Rdapapi Io Plans Pricing
+- name: rdapapi-io Plans Pricing
   plan_count: 3
   slug: rdapapi-io-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 3
-  name: Rdapapi Io Rate Limits
+  name: rdapapi-io Rate Limits
   slug: rdapapi-io-rate-limits
 rules:
 - authorship: generated
@@ -306,29 +375,52 @@ rules:
     warn: 1
   slug: rdapapi-io-rules
 scopes:
-- name: Rdapapi Io Scopes
+- name: rdapapi-io Scopes
   scope_count: 0
   slug: rdapapi-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 57.6
+  band: exemplar
+  composite: 70.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.57
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 81.8
+    artifact_dirs: 42
+    catalog_earned: 81.2
     catalog_earned_first_party: 24.0
-    catalog_gap: 33.3
+    catalog_gap: 33.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.2
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 78.7
     contract_governance: 35.6
-    contract_quality: 68.4
-    developer_ergonomics: 43.3
-    discoverability: 57.1
-    operational_transparency: 60.5
-  previous_composite: 68.8
+    contract_quality: 73.9
+    developer_ergonomics: 61.2
+    discoverability: 75.0
+    operational_transparency: 71.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -344,26 +436,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/rdapapi-io/rdapapi-io-2026-11-03T142003.png
 security:
 - kind: authentication
-  name: Rdapapi Io Authentication
+  name: rdapapi-io Authentication
   slug: rdapapi-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Rdapapi Io Domain Security
+  name: rdapapi-io Domain Security
   slug: rdapapi-io-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Rdapapi Io Vulnerability Disclosure
+  name: rdapapi-io Vulnerability Disclosure
   slug: rdapapi-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

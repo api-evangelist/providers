@@ -21,27 +21,31 @@ agent_readiness:
     agent_skills: true
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.4
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Approval-gated REST API for WHOIS/RDAP lookups: GET /api/whois/{domain} (single), POST /api/whois/batch (batch), and GET /api/domain-traffic (traffic). Requires an admin-approved API key (qname_ prefi'
@@ -164,6 +168,16 @@ common:
   title: ''
   type: Conformance
   url: conformance/qname-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/qname/terms/qname-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qname-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qname/privacy/qname-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qname-privacy-policy.yml
 created: '2026-09-13'
 description: QName AI (qname.ai) is a domain-research workspace whose WHOIS/RDAP capability is exposed programmatically through a small, approval-gated REST API and an agent-native CLI (@qname/cli). It offers authenticated single-domain and batch WHOIS/domain lookups plus a domain-traffic scope, consumable via the CLI, an installable Agent Skill, or direct REST calls.
 layout: provider
@@ -175,24 +189,35 @@ modified: '2026-10-06'
 name: QName AI WHOIS API
 nav: Providers
 network: true
-overview: 'QName AI WHOIS API is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include WHOIS, RDAP, Domain Search, batch-lookup, and CLI.
+overview: 'QName AI WHOIS API is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include WHOIS, RDAP, Domain Search, Batch Lookup, and CLI.
 
 
-  QName AI WHOIS API''s developer surface includes engineering blog, support, CLI, authentication, changelog, and 20 more developer resources.'
+  QName AI WHOIS API''s developer surface includes engineering blog, support, CLI, authentication, changelog, and 22 more developer resources.'
 plans:
-- name: Qname Plans Pricing
+- name: QName AI WHOIS API Plans Pricing
   plan_count: 0
   slug: qname-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Qname Rate Limits
+  name: QName AI WHOIS API Rate Limits
   slug: qname-rate-limits
 score:
   band: thin
-  composite: 26.6
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 26.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.41
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
@@ -200,13 +225,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 60.7
-    operational_transparency: 23.7
-  previous_composite: 26.6
+    operational_transparency: 23.8
+  previous_composite: 27.4
   provenance:
     conformance: derived
     mcp: derived
@@ -216,9 +241,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -227,11 +252,11 @@ score:
 screenshot: https://apis.io/screenshots/qname/qname-2026-10-11T112949.png
 security:
 - kind: authentication
-  name: Qname Authentication
+  name: QName AI WHOIS API Authentication
   slug: qname-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Qname Domain Security
+  name: QName AI WHOIS API Domain Security
   slug: qname-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
@@ -243,11 +268,11 @@ tags:
 - WHOIS
 - RDAP
 - Domain Search
-- batch-lookup
+- Batch Lookup
 - CLI
 - Agent Tooling
 - Agent Skills
-- Llms.txt
+- llms.txt
 - Developer Tools
 - Domain Intelligence
 website: https://qname.ai

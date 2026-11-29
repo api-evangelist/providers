@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.modelrush.ai/v1
@@ -49,6 +53,7 @@ apis:
   slug: modelrush-audio-api
 - baseURL: https://api.modelrush.ai/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Discovery API from ModelRush — 2 operation(s) for discovery.
   name: ModelRush Discovery API
   slug: modelrush-discovery-api
@@ -174,12 +179,32 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://modelrush.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/modelrush/terms/modelrush-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/modelrush-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/modelrush/privacy/modelrush-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modelrush-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/modelrush/eligibility/modelrush-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/modelrush-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/modelrush/data-license/modelrush-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/modelrush-data-license.yml
 created: '2026-09-10'
 description: A multilingual multimodal AI API platform (text, image, video, speech) serving a hosted model catalog -- open-weight families (DeepSeek, GLM, CosyVoice, Fun-ASR) alongside grok-family entries -- behind one bearer key with a public keyless model inventory and per-model regional pricing.
 finops:
 - has_sources: true
   method: derived
-  name: Modelrush Finops
+  name: ModelRush Finops
   primary_unit: 1m tokens
   service_category: ''
   slug: modelrush-finops
@@ -193,24 +218,24 @@ modified: '2026-09-10'
 name: ModelRush
 nav: Providers
 network: true
-overview: 'ModelRush publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Discovery API, Images API, and 5 more. Tagged areas include Artificial Intelligence, LLM, Inference, Multi-Modal, and Model Hosting.
+overview: 'ModelRush publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Audio API, Discovery API, Images API, and 5 more. Tagged areas include Artificial Intelligence, LLM, Inference, Multi-Modal, and Model Hosting.
 
 
   The ModelRush catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ModelRush''s developer surface includes authentication, engineering blog, support, signup flow, and 14 more developer resources.'
+  ModelRush''s developer surface includes authentication, engineering blog, support, signup flow, and 18 more developer resources.'
 plans:
-- name: Modelrush Plans Pricing
+- name: ModelRush Plans Pricing
   plan_count: 13
   slug: modelrush-plans-pricing
-- name: Modelrush Price Estimates
+- name: ModelRush Price Estimates
   plan_count: 0
   slug: modelrush-price-estimates
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Modelrush Rate Limits
+  name: ModelRush Rate Limits
   slug: modelrush-rate-limits
 rules:
 - authorship: generated
@@ -227,9 +252,26 @@ rules:
   slug: modelrush-rules
 score:
   band: strong
-  composite: 56.3
+  composite: 55.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.55
+      facet: regulatory
+      mean: 17.9
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.94
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 54.5
     catalog_earned_first_party: 12.0
     catalog_gap: 60.5
@@ -237,13 +279,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 55.8
+    contract_quality: 57.6
     developer_ergonomics: 53.7
     discoverability: 69.6
-    operational_transparency: 36.8
-  previous_composite: 56.3
+    operational_transparency: 35.7
+  previous_composite: 55.9
   provenance:
     conformance: derived
     contracts:
@@ -259,8 +301,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -268,15 +310,15 @@ score:
 screenshot: https://apis.io/screenshots/modelrush/modelrush-2026-10-11T111159.png
 security:
 - kind: authentication
-  name: Modelrush Authentication
+  name: ModelRush Authentication
   slug: modelrush-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Modelrush Domain Security
+  name: ModelRush Domain Security
   slug: modelrush-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Modelrush Vulnerability Disclosure
+  name: ModelRush Vulnerability Disclosure
   slug: modelrush-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 2

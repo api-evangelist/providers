@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -93,6 +97,26 @@ common:
   title: ''
   type: Website
   url: https://www.cyrebro.io
+- group: commercial
+  href: https://artifacts.apis.io/cyrebro/terms/cyrebro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cyrebro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cyrebro/privacy/cyrebro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cyrebro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cyrebro/eligibility/cyrebro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cyrebro-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cyrebro/data-license/cyrebro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cyrebro-data-license.yml
 coverage:
   checked: '2026-10-22'
   detail: No public developer program or API documentation is available on cyrebro.com.
@@ -109,26 +133,37 @@ name: Cyrebro
 nav: Providers
 network: true
 overview: Cyrebro is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Security, SOC, Artificial Intelligence, Managed Service, and SIEM.
-random_paper: 14
+random_paper: 4
 score:
-  band: minimal
-  composite: 10.6
+  band: emerging
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 17.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.97
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 45.5
-    operational_transparency: 21.1
-  previous_composite: 16.1
+    discoverability: 57.1
+    operational_transparency: 28.6
+  previous_composite: 18.0
   provenance:
     mcp: unknown
   regulatory:
@@ -136,10 +171,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

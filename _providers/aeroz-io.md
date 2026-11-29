@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Aeroz Io Agentic Access
+  name: Aeroz Agentic Access
   operation_count: 3
   slug: aeroz-io-agentic-access
   summary_line: 3 operations · 1 acting
@@ -159,6 +163,26 @@ common:
   title: ''
   type: Support
   url: https://aeroz.io/contact?intent=call
+- group: commercial
+  href: https://artifacts.apis.io/aeroz-io/terms/aeroz-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aeroz-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aeroz-io/privacy/aeroz-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aeroz-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aeroz-io/eligibility/aeroz-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aeroz-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aeroz-io/data-license/aeroz-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aeroz-io-data-license.yml
 created: '2026-10-31'
 description: Aeroz provides supply chain traceability and product authentication solutions for regulated goods. Their platform uses NFC/UHF chips and GS1 2D codes to give each unit a unique identity, recording custody events via GS1 EPCIS 2.0. It supports compliance with DSCSA, EU Digital Product Passport, battery regulations, and other global standards, offering a secure, end‑to‑end digital product passport and connected packaging.
 image: https://aeroz.io/assets/img/wh/chip-macro.webp
@@ -173,8 +197,8 @@ overview: 'Aeroz is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Aeroz catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aeroz''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, and 17 more developer resources.'
-random_paper: 14
+  Aeroz''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, and 21 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -189,24 +213,41 @@ rules:
     warn: 1
   slug: aeroz-io-rules
 score:
-  band: emerging
-  composite: 19.9
+  band: thin
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 27.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.58
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 29.8
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 26.2
+    developer_ergonomics: 47.6
+    discoverability: 83.9
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -216,25 +257,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Aeroz Io Authentication
+  name: Aeroz Authentication
   slug: aeroz-io-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Aeroz Io Domain Security
+  name: Aeroz Domain Security
   slug: aeroz-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Aeroz Io Vulnerability Disclosure
+  name: Aeroz Vulnerability Disclosure
   slug: aeroz-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: aeroz-io

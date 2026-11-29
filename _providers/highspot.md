@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The Highspot REST API provides programmatic access to the Highspot sales enablement platform, enabling management of content (spots and items), users, groups, pitches, domain settings, and analytics. '
@@ -229,6 +233,36 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/highspot
+- group: commercial
+  href: https://artifacts.apis.io/highspot/terms/highspot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/highspot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/highspot/privacy/highspot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/highspot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/highspot/compliance/highspot-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/highspot-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/highspot/eligibility/highspot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/highspot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/highspot/ai-preferences/highspot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/highspot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/highspot/data-license/highspot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/highspot-data-license.yml
 created: '2026-06-13'
 description: Highspot is a sales enablement and go-to-market platform whose API surface splits in two. A per-tenant REST API at https://api-{instance}.highspot.com/v1.0 covers spots, items, item content, users, groups, pitches and analytics, authenticated with an API client key and secret issued from account settings; it has no public reference and no published OpenAPI. Alongside it Highspot runs a first-party remote MCP server at https://mcp.highspot.com/mcp, verified live, secured with OAuth 2.1 (dynamic client registration, PKCE, scopes mcp:read / mcp:write / offline_access) and discoverable through RFC 8414 and RFC 9728 metadata documents. The MCP server exposes content search, instant answers, deal context, content recommendations, linked pitches, Digital Room generation and Highspot Agents to OpenAI, Anthropic and Microsoft Copilot clients. Both the MCP server and the Insights Layer APIs are gated to the top "Best" subscription tier.
 finops:
@@ -255,12 +289,12 @@ network: true
 overview: 'Highspot is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Sales Enablement, Content Management, Pitch Analytics, CRM Integration, and Buyer Engagement.
 
 
-  Highspot''s developer surface includes pricing, status page, privacy policy, engineering blog, GitHub presence, authentication, support, and 33 more developer resources.'
+  Highspot''s developer surface includes pricing, status page, privacy policy, engineering blog, GitHub presence, authentication, support, and 39 more developer resources.'
 plans:
 - name: Highspot Plans Pricing
   plan_count: 3
   slug: highspot-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Highspot Rate Limits
@@ -272,23 +306,34 @@ scopes:
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 44.2
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    base: 39.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.88
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
-    discoverability: 76.7
-    operational_transparency: 57.9
-  previous_composite: 44.4
+    discoverability: 78.3
+    operational_transparency: 54.8
+  previous_composite: 43.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -298,8 +343,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

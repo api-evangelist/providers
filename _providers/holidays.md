@@ -11,37 +11,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 45.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Holidays Agentic Access
+  name: Holiday API Agentic Access
   operation_count: 5
   slug: holidays-agentic-access
   summary_line: 5 operations
@@ -222,26 +227,46 @@ common:
   title: ''
   type: SDKs
   url: https://github.com/holidayapi/holidayapi-raku
+- group: commercial
+  href: https://artifacts.apis.io/holidays/terms/holidays-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/holidays-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/holidays/eligibility/holidays-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/holidays-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/holidays/ai-preferences/holidays-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/holidays-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/holidays/data-license/holidays-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/holidays-data-license.yml
 created: '2026-05-28'
 description: Holiday API is a commercial reference-data service that delivers verified public holidays, observances, country and language metadata, and workday calculations for 250 countries and 3,680+ state/province subdivisions in 100+ languages. Operated by Gravity Boulevard, LLC, it exposes five JSON endpoints under https://holidayapi.com/v1/ with official client libraries for Go, Node.js, PHP, Python, Ruby, and Raku.
 examples:
 - key_count: 3
-  name: Holidays Error Example
+  name: Holiday API Error Example
   slug: holidays-error-example
 - key_count: 4
-  name: Holidays Get Workday Example
+  name: Holiday API Get Workday Example
   slug: holidays-get-workday-example
 - key_count: 3
-  name: Holidays Get Workdays Example
+  name: Holiday API Get Workdays Example
   slug: holidays-get-workdays-example
 - key_count: 3
-  name: Holidays List Countries Example
+  name: Holiday API List Countries Example
   slug: holidays-list-countries-example
 - key_count: 3
-  name: Holidays List Holidays Example
+  name: Holiday API List Holidays Example
   slug: holidays-list-holidays-example
 - key_count: 3
-  name: Holidays List Languages Example
+  name: Holiday API List Languages Example
   slug: holidays-list-languages-example
 features:
 - description: Proprietary holiday generation system continuously verifies holidays for 250 countries.
@@ -265,7 +290,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Holidays Finops
+  name: Holiday API Finops
   primary_unit: subscription
   service_category: ''
   slug: holidays-finops
@@ -297,19 +322,19 @@ json_schemas:
   property_count: 2
   slug: holidays-workday
 json_structures:
-- name: Holidays Country Structure
+- name: Holiday API Country Structure
   property_count: 8
   slug: holidays-country-structure
-- name: Holidays Holiday Structure
+- name: Holiday API Holiday Structure
   property_count: 8
   slug: holidays-holiday-structure
-- name: Holidays Language Structure
+- name: Holiday API Language Structure
   property_count: 2
   slug: holidays-language-structure
-- name: Holidays Response Structure
+- name: Holiday API Response Structure
   property_count: 4
   slug: holidays-response-structure
-- name: Holidays Workday Structure
+- name: Holiday API Workday Structure
   property_count: 2
   slug: holidays-workday-structure
 jsonld:
@@ -322,24 +347,24 @@ modified: '2026-05-29'
 name: Holiday API
 nav: Providers
 network: true
-overview: 'Holiday API publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Countries API, Holidays API, Languages API, and 1 more. Tagged areas include Calendar, Holidays, Public Holidays, Observances, and Reference Data.
+overview: 'Holiday API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Countries API, Holidays API, Languages API, and 1 more. Tagged areas include Calendar, Holidays, Public Holidays, Observances, and Reference Data.
 
 
   The Holiday API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Holiday API''s developer surface includes developer portal, documentation, pricing, signup flow, code examples, and 24 more developer resources.'
+  Holiday API''s developer surface includes developer portal, documentation, pricing, signup flow, code examples, and 28 more developer resources.'
 plans:
-- name: Holidays Plans Pricing
+- name: Holiday API Plans Pricing
   plan_count: 2
   slug: holidays-plans-pricing
-- name: Holidays Price Estimates
+- name: Holiday API Price Estimates
   plan_count: 0
   slug: holidays-price-estimates
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 1
-  name: Holidays Rate Limits
+  name: Holiday API Rate Limits
   slug: holidays-rate-limits
 rules:
 - authorship: generated
@@ -367,23 +392,34 @@ rules:
   slug: holidays-rules
 score:
   band: developing
-  composite: 45.7
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 48.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.5
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 79.0
     catalog_earned_first_party: 8.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 61.7
     contract_governance: 27.3
-    contract_quality: 64.6
+    contract_quality: 70.4
     developer_ergonomics: 36.9
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 44.5
+    operational_transparency: 9.5
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     contracts:
@@ -396,9 +432,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -407,7 +443,7 @@ score:
 screenshot: https://apis.io/screenshots/holidays/holidays-2026-06-20T182809.png
 security:
 - kind: domain-security
-  name: Holidays Domain Security
+  name: Holiday API Domain Security
   slug: holidays-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: holidays

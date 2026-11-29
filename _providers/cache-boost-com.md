@@ -12,33 +12,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 10
+  human_in_the_loop: 0
+  name: CacheBoost Agentic Access
+  operation_count: 19
+  slug: cache-boost-com-agentic-access
+  summary_line: 19 operations · 10 acting
 api_count: 1
 apis:
 - baseURL: https://api.cache-boost.com/v1
@@ -66,7 +77,7 @@ apis:
   description: The Sites API from CacheBoost — 5 operation(s) for sites.
   name: CacheBoost Sites API
   slug: cache-boost-com-sites-api
-artifact_total: 8
+artifact_total: 19
 common:
 - group: commercial
   href: https://artifacts.apis.io/cache-boost-com/plans/cache-boost-com-plans-pricing.yml
@@ -153,41 +164,118 @@ common:
   title: ''
   type: Login
   url: https://app.cache-boost.com/login
+- group: commercial
+  href: https://artifacts.apis.io/cache-boost-com/terms/cache-boost-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cache-boost-com-terms-of-service.yml
+- group: docs
+  href: https://artifacts.apis.io/cache-boost-com/ai-preferences/cache-boost-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cache-boost-com-ai-preferences.yml
 created: '2026-11-03'
 description: CacheBoost provides automatic cache warming for websites, improving performance, SEO, and user experience. It supports WordPress, Magento, PrestaShop, and other platforms, offering configurable request rates and integration via webhooks for CI/CD pipelines. The service works with any CDN or caching layer, ensuring visitors receive fast page loads from a warm cache.
 image: https://www.cache-boost.com/img/og.png
+json_schemas:
+- name: Boost
+  property_count: 17
+  slug: cache-boost-com-boost
+- name: RunDetail
+  property_count: 13
+  slug: cache-boost-com-run-detail
+- name: Run
+  property_count: 11
+  slug: cache-boost-com-run
+- name: SiteCreated
+  property_count: 5
+  slug: cache-boost-com-site-created
+- name: SiteDetail
+  property_count: 5
+  slug: cache-boost-com-site-detail
+- name: Site
+  property_count: 4
+  slug: cache-boost-com-site
+- name: Sitemap
+  property_count: 6
+  slug: cache-boost-com-sitemap
+- name: WarmRun
+  property_count: 9
+  slug: cache-boost-com-warm-run
+jsonld:
+- class_count: 7
+  name: Cache Boost Com Context
+  property_count: 35
+  slug: cache-boost-com-context
 layout: provider
 modified: '2026-11-03'
 name: CacheBoost
 nav: Providers
 network: true
-overview: 'CacheBoost publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Boosts API, Runs API, and 2 more. Tagged areas include Cache, Performance, SEO, WordPress, and CDN.
+overview: 'CacheBoost publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Auth API, Boosts API, Runs API, and 2 more. Tagged areas include Cache, Performance, SEO, WordPress, and CDN.
 
 
-  CacheBoost''s developer surface includes authentication, documentation, API reference, engineering blog, getting-started guide, support, pricing, and 12 more developer resources.'
+  The CacheBoost catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  CacheBoost''s developer surface includes authentication, documentation, API reference, engineering blog, getting-started guide, support, pricing, and 14 more developer resources.'
 plans:
-- name: Cache Boost Com Plans Pricing
+- name: CacheBoost Plans Pricing
   plan_count: 4
   slug: cache-boost-com-plans-pricing
-random_paper: 20
+random_paper: 4
+rules:
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: CacheBoost API Rules
+  rule_count: 59
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 3
+    warn: 1
+  slug: cache-boost-com-rules
 score:
-  band: thin
-  composite: 34.7
+  band: developing
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.75
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 49.0
+    artifact_dirs: 25
+    catalog_earned: 64.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 66.0
+    catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 48.7
-    contract_governance: 0.0
-    contract_quality: 50.4
-    developer_ergonomics: 29.8
-    discoverability: 66.1
+    access_clarity: 59.6
+    contract_governance: 18.2
+    contract_quality: 70.3
+    developer_ergonomics: 47.6
+    discoverability: 73.2
     operational_transparency: 0.0
+  previous_composite: 47.8
   provenance:
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
@@ -199,20 +287,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Cache Boost Com Authentication
+  name: CacheBoost Authentication
   slug: cache-boost-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Cache Boost Com Domain Security
+  name: CacheBoost Domain Security
   slug: cache-boost-com-domain-security
   summary_line: TLSv1.3
 slug: cache-boost-com

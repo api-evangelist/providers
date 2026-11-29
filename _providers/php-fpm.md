@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Php Fpm Agentic Access
+  name: PHP-FPM Agentic Access
   operation_count: 2
   slug: php-fpm-agentic-access
   summary_line: 2 operations
@@ -130,6 +134,11 @@ common:
   title: ''
   type: Issue Tracker
   url: https://github.com/php/php-src/issues
+- group: commercial
+  href: https://artifacts.apis.io/php-fpm/data-license/php-fpm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/php-fpm-data-license.yml
 created: '2026-05-11'
 description: PHP-FPM (FastCGI Process Manager) is the primary PHP FastCGI implementation bundled with PHP for handling heavy-loaded sites, providing advanced process management with multiple worker pools, graceful start/stop, adaptive process spawning (static, dynamic, ondemand), slowlog tracking, and accelerated upload support. It is configured via php.ini-style pool files and is typically deployed behind a web server such as Nginx, Apache, Caddy, or LiteSpeed via FastCGI. PHP-FPM exposes operational status pages (in plain, JSON, XML, OpenMetrics, and HTML formats) but does not provide a public HTTP API; it runs only on POSIX systems that support fork().
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/php-fpm.png
@@ -138,14 +147,14 @@ modified: '2026-10-06'
 name: PHP-FPM
 nav: Providers
 network: true
-overview: 'PHP-FPM publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ping API, Status API, and 1 more. Tagged areas include PHP, FastCGI, Process-Manager, Web Server, and Application Server.
+overview: 'PHP-FPM publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Ping API, Status API, and 1 more. Tagged areas include PHP, FastCGI, Process-Manager, Web Server, and Application Server.
 
 
   The PHP-FPM catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PHP-FPM''s developer surface includes documentation and 13 more developer resources.'
-random_paper: 0
+  PHP-FPM''s developer surface includes documentation and 14 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -161,9 +170,25 @@ rules:
   slug: php-fpm-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: base
+      contribution: 5.9
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    base: 26.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.4
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
@@ -171,16 +196,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 42.9
+    contract_quality: 48.7
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 29.7
+  previous_composite: 31.4
   provenance:
     agentic_access: derived
     contracts:
@@ -194,8 +219,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -204,11 +229,11 @@ score:
 screenshot: https://apis.io/screenshots/php-fpm/php-fpm-2026-06-20T191655.png
 security:
 - kind: domain-security
-  name: Php Fpm Domain Security
+  name: PHP-FPM Domain Security
   slug: php-fpm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Php Fpm Vulnerability Disclosure
+  name: PHP-FPM Vulnerability Disclosure
   slug: php-fpm-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: php-fpm

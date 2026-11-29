@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 40.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -194,6 +198,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apache-iceberg-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apache-iceberg/terms/apache-iceberg-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-iceberg-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-iceberg/data-license/apache-iceberg-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-iceberg-data-license.yml
 created: '2026-03-16'
 description: Apache Iceberg is an open table format for large analytic datasets that provides ACID transactions, schema evolution, hidden partitioning, and time travel. It works with Spark, Flink, Hive, Presto, Trino, DuckDB, ClickHouse, and many more compute engines. Governed by the Apache Software Foundation under the Apache 2.0 license.
 examples:
@@ -1675,18 +1689,18 @@ modified: '2026-09-16'
 name: Apache Iceberg
 nav: Providers
 network: true
-overview: 'Apache Iceberg publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Configuration API, OAuth2 API, and 2 more. Tagged areas include ACID, Analytics, Apache, Data Lake, and Lakehouse.
+overview: 'Apache Iceberg publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Catalog API, Configuration API, OAuth2 API, and 2 more. Tagged areas include ACID, Analytics, Apache, Data Lake, and Lakehouse.
 
 
   The Apache Iceberg catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apache Iceberg''s developer surface includes authentication, documentation, engineering blog, YouTube channel, release notes, and 20 more developer resources.'
+  Apache Iceberg''s developer surface includes authentication, documentation, engineering blog, YouTube channel, release notes, and 22 more developer resources.'
 plans:
 - name: Apache Iceberg Plans Pricing
   plan_count: 3
   slug: apache-iceberg-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Apache Iceberg Rate Limits
@@ -1722,26 +1736,48 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 46.9
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: base
+      contribution: 3.23
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 42.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.49
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 21.3
     contract_governance: 27.3
-    contract_quality: 56.2
-    developer_ergonomics: 41.7
+    contract_quality: 63.3
+    developer_ergonomics: 44.8
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 47.5
+  previous_composite: 49.5
   provenance:
     agentic_access: derived
     contracts:
@@ -1755,8 +1791,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

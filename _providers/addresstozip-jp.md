@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -67,13 +71,24 @@ network: true
 overview: addresstozip-jp is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
 random_paper: 11
 scopes:
-- name: Addresstozip Jp Scopes
+- name: addresstozip-jp Scopes
   scope_count: 0
   slug: addresstozip-jp-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
   composite: 2.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 3.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.78
   coverage:
     artifact_dirs: 16
     catalog_earned: 20.0
@@ -89,6 +104,17 @@ score:
     developer_ergonomics: 0.0
     discoverability: 35.7
     operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - japan
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 2.8
   provenance:
     conformance: unknown
@@ -99,8 +125,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -108,7 +134,7 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Addresstozip Jp Authentication
+  name: addresstozip-jp Authentication
   slug: addresstozip-jp-authentication
   summary_line: 0 schemes
 slug: addresstozip-jp

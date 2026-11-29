@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 api_count: 21
 apis:
 - baseURL: https://esl.caseys.io/itemapi
@@ -242,10 +246,11 @@ apis:
   slug: caseys-general-stores-graph-ql-api
 - baseURL: https://esl.caseys.io/itemapi
   baseurl_source: declared
+  conformant_ops: 0
   description: The Open API API from Casey's General Stores — 2 operation(s) for open api.
   name: Casey's General Stores Open API
   slug: caseys-general-stores-open-api-api
-artifact_total: 51
+artifact_total: 52
 common:
 - group: other
   href: https://artifacts.apis.io/caseys-general-stores/capabilities/caseys-general-stores-capability-edges.yml
@@ -479,13 +484,21 @@ common:
 created: '2026-03-21'
 description: 'Casey''s General Stores (NASDAQ: CASY) is one of the largest convenience-store chains in the United States, operating more than 2,900 stores selling fuel, made-from-scratch pizza, prepared food and convenience items, primarily in small midwestern communities. Behind the consumer brand Casey''s runs a B2B API estate on Azure API Management at esl.caseys.io: 21 published OpenAPI 3.0.1 contracts and 158 operations covering stores and the division/region/district hierarchy, the Item Master (Pricebook), fuel pricing, per-store tax configuration, fuel tank telemetry, suppliers, vendor check-in, kitchen production planning, shelf-label printing, in-store messaging and IT service-management incidents — plus Conexxus POS Back Office Interface document ingestion carrying Conexxus Open Retailing identifiers. Access is by Azure APIM subscription key requested through the developer portal at developer.esl.caseys.io; a UAT environment mirrors the estate. No pricing, rate limits, SDKs, status
   page, changelog, deprecation policy or MCP server are published.'
+finops:
+- has_sources: true
+  method: derived
+  name: Casey's General Stores Finops
+  primary_unit: ''
+  service_category: ''
+  slug: caseys-general-stores-finops
+  template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/caseys-general-stores.png
 layout: provider
 modified: '2026-09-05'
 name: Casey's General Stores
 nav: Providers
 network: true
-overview: 'Casey''s General Stores publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Casey''s ItemApi, Casey''s StoreApi, Casey''s SupplierApi, and 38 more. Tagged areas include Azure API Management, Conexxus, Convenience Stores, Food Service, and Fortune 500.
+overview: 'Casey''s General Stores publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Casey''s ItemApi, Casey''s StoreApi, Casey''s SupplierApi, and 38 more. Tagged areas include Azure API Management, Conexxus, Convenience Stores, Food Service, and Fortune 500.
 
 
   The Casey''s General Stores catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -493,7 +506,7 @@ overview: 'Casey''s General Stores publishes 41 API contracts indexed on the [AP
 
   Casey''s General Stores'' developer surface includes getting-started guide, authentication, sandbox, and 46 more developer resources.'
 plans:
-- name: Caseys General Stores Plans Pricing
+- name: Casey's General Stores Plans Pricing
   plan_count: 0
   slug: caseys-general-stores-plans-pricing
 press:
@@ -512,10 +525,10 @@ press:
 - date: ''
   title: 'Q&A: The mind behind Casey''s digital transformation efforts'
   url: https://www.cstoredive.com/news/caseys-digital-transformation-art-sebastian-interview/636695/
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Caseys General Stores Rate Limits
+  name: Casey's General Stores Rate Limits
   slug: caseys-general-stores-rate-limits
 rules:
 - authorship: generated
@@ -532,9 +545,26 @@ rules:
   slug: caseys-general-stores-rules
 score:
   band: developing
-  composite: 39.8
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 38.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.71
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -542,13 +572,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 45.0
+    contract_quality: 49.0
     developer_ergonomics: 42.3
-    discoverability: 72.3
+    discoverability: 80.4
     operational_transparency: 0.0
-  previous_composite: 39.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.7
   provenance:
     conformance: first-party
     contracts:
@@ -563,9 +599,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -573,11 +609,11 @@ score:
 screenshot: https://apis.io/screenshots/caseys-general-stores/caseys-general-stores-2026-06-20T174033.png
 security:
 - kind: authentication
-  name: Caseys General Stores Authentication
+  name: Casey's General Stores Authentication
   slug: caseys-general-stores-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Caseys General Stores Domain Security
+  name: Casey's General Stores Domain Security
   slug: caseys-general-stores-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

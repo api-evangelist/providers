@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -62,6 +66,26 @@ common:
   title: ''
   type: Website
   url: https://www.testmart.com
+- group: commercial
+  href: https://artifacts.apis.io/testmart/terms/testmart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/testmart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/testmart/privacy/testmart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/testmart-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/testmart/eligibility/testmart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/testmart-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/testmart/data-license/testmart-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/testmart-data-license.yml
 coverage:
   checked: '2026-10-23'
   detail: The provider's website offers product listings but no machine‑readable API specification.
@@ -77,21 +101,32 @@ modified: '2026-10-22'
 name: TestMart
 nav: Providers
 network: true
-overview: TestMart is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Government, Procurement, TestEquipment, and Marketplace.
-random_paper: 20
+overview: TestMart is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Government, Procurement, Test Equipment, and Marketplace.
+random_paper: 0
 score:
   band: minimal
-  composite: 6.0
+  composite: 9.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 13.3
+      score: 7.8
+      weight: 0.15
+    base: 10.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.6
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
@@ -103,7 +138,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 8.7
+  previous_composite: 9.6
   provenance:
     mcp: unknown
   regulatory:
@@ -111,9 +146,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -121,7 +156,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Testmart Domain Security
+  name: TestMart Domain Security
   slug: testmart-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: testmart
@@ -129,7 +164,7 @@ tags:
 - Company
 - Government
 - Procurement
-- TestEquipment
+- Test Equipment
 - Marketplace
 website: https://www.testmart.com
 ---

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Abuseipdb Agentic Access
+  name: AbuseIPDB Agentic Access
   operation_count: 7
   slug: abuseipdb-agentic-access
   summary_line: 7 operations · 3 acting
@@ -279,22 +283,22 @@ created: '2026-05-28'
 description: AbuseIPDB is a community-driven project to help system administrators, webmasters, and security analysts check the reputation of IP addresses and report malicious activity. The free APIv2 surface lets developers query a single IP, check a CIDR block, retrieve paginated reports, download a curated blacklist, submit single or bulk abuse reports, and clear their own past reports for an address. AbuseIPDB underpins fail2ban, UFW, Cloudflare WAF, Wazuh, Splunk SOAR, and dozens of other firewall and SIEM integrations across the security community.
 examples:
 - key_count: 2
-  name: Abuseipdb Blacklist Example
+  name: AbuseIPDB Blacklist Example
   slug: abuseipdb-blacklist-example
 - key_count: 2
-  name: Abuseipdb Bulk Report Example
+  name: AbuseIPDB Bulk Report Example
   slug: abuseipdb-bulk-report-example
 - key_count: 2
-  name: Abuseipdb Check Block Example
+  name: AbuseIPDB Check Block Example
   slug: abuseipdb-check-block-example
 - key_count: 2
-  name: Abuseipdb Check Example
+  name: AbuseIPDB Check Example
   slug: abuseipdb-check-example
 - key_count: 2
-  name: Abuseipdb Report Example
+  name: AbuseIPDB Report Example
   slug: abuseipdb-report-example
 - key_count: 2
-  name: Abuseipdb Reports Example
+  name: AbuseIPDB Reports Example
   slug: abuseipdb-reports-example
 features:
 - description: Query any IPv4 or IPv6 address for its abuse confidence score, total reports, distinct reporters, and country/ISP metadata.
@@ -316,7 +320,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Abuseipdb Finops
+  name: AbuseIPDB Finops
   primary_unit: subscription
   service_category: ''
   slug: abuseipdb-finops
@@ -356,13 +360,13 @@ json_schemas:
   property_count: 7
   slug: abuseipdb-report
 json_structures:
-- name: Abuseipdb Blacklist Entry Structure
+- name: AbuseIPDB Blacklist Entry Structure
   property_count: 4
   slug: abuseipdb-blacklist-entry-structure
-- name: Abuseipdb Check Response Structure
+- name: AbuseIPDB Check Response Structure
   property_count: 15
   slug: abuseipdb-check-response-structure
-- name: Abuseipdb Report Structure
+- name: AbuseIPDB Report Structure
   property_count: 7
   slug: abuseipdb-report-structure
 jsonld:
@@ -375,7 +379,7 @@ modified: '2026-05-30'
 name: AbuseIPDB
 nav: Providers
 network: true
-overview: 'AbuseIPDB publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blacklist API, Management API, Reports API, and 1 more. Tagged areas include Anti Malware, Blacklist, Cybersecurity, IP Reputation, and Network Security.
+overview: 'AbuseIPDB publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Blacklist API, Management API, Reports API, and 1 more. Tagged areas include Anti Malware, Blacklist, Cybersecurity, IP Reputation, and Network Security.
 
 
   The AbuseIPDB catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -383,16 +387,16 @@ overview: 'AbuseIPDB publishes 4 API contracts indexed on the [APIs.io](https://
 
   AbuseIPDB''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, FAQ, support, and 30 more developer resources.'
 plans:
-- name: Abuseipdb Plans Pricing
+- name: AbuseIPDB Plans Pricing
   plan_count: 6
   slug: abuseipdb-plans-pricing
-- name: Abuseipdb Price Estimates
+- name: AbuseIPDB Price Estimates
   plan_count: 0
   slug: abuseipdb-price-estimates
 random_paper: 7
 rate_limits:
 - limit_count: 25
-  name: Abuseipdb Rate Limits
+  name: AbuseIPDB Rate Limits
   slug: abuseipdb-rate-limits
 rules:
 - authorship: generated
@@ -420,9 +424,26 @@ rules:
   slug: abuseipdb-rules
 score:
   band: developing
-  composite: 49.6
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.23
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
@@ -430,13 +451,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 51.1
     contract_governance: 27.3
-    contract_quality: 66.0
+    contract_quality: 71.9
     developer_ergonomics: 51.2
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 49.6
+    operational_transparency: 11.9
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     contracts:
@@ -449,9 +470,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -459,11 +480,11 @@ score:
 screenshot: https://apis.io/screenshots/abuseipdb/abuseipdb-2026-06-20T163451.png
 security:
 - kind: authentication
-  name: Abuseipdb Authentication
+  name: AbuseIPDB Authentication
   slug: abuseipdb-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Abuseipdb Domain Security
+  name: AbuseIPDB Domain Security
   slug: abuseipdb-domain-security
   summary_line: TLSv1.3 · DNSSEC
 slug: abuseipdb

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.7
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: Access flight schedules and status per individual flight, including on-time performance indicators and diversion and recovery flight information.
@@ -87,7 +91,7 @@ apis:
   description: The Status API from OAG — 1 operation(s) for status.
   name: OAG Status API
   slug: oag-status-api
-artifact_total: 19
+artifact_total: 27
 common:
 - group: company
   title: ''
@@ -179,6 +183,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.oag.com/privacy-notice
+- group: other
+  href: https://artifacts.apis.io/oag/privacy/oag-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oag-privacy-policy.yml
 coverage:
   checked: 2026-09-23
   detail: Developer portal pages are rendered with JavaScript, preventing machine‑readable spec discovery.
@@ -194,21 +203,45 @@ json_schemas:
 - name: GetDeparturedateScheduleinstancekeyResponse
   property_count: 30
   slug: oag-get-departuredate-scheduleinstancekey-response
+- name: GetFlightConnectionsResponse
+  property_count: 5
+  slug: oag-get-flight-connections-response
 - name: GetFlightInstancesDeparturedateScheduleinstancekeyResponse
   property_count: 30
   slug: oag-get-flight-instances-departuredate-scheduleinstancekey-response
+- name: GetFlightsResponse
+  property_count: 5
+  slug: oag-get-flights-response
+- name: GetLocationsResponse
+  property_count: 5
+  slug: oag-get-locations-response
+- name: GetStatusResponse
+  property_count: 6
+  slug: oag-get-status-response
 - name: PatchAlertsRequest
   property_count: 29
   slug: oag-patch-alerts-request
 - name: PatchFlightInfoAlertsAlertsRequest
   property_count: 29
   slug: oag-patch-flight-info-alerts-alerts-request
+- name: PatchProfileAccountidRequest
+  property_count: 7
+  slug: oag-patch-profile-accountid-request
+- name: PatchProfileAccountidResponse
+  property_count: 7
+  slug: oag-patch-profile-accountid-response
 - name: PostAlertsRequest
   property_count: 22
   slug: oag-post-alerts-request
 - name: PostFlightInfoAlertsFlightinfoalertidRequest
   property_count: 22
   slug: oag-post-flight-info-alerts-flightinfoalertid-request
+- name: PostProfileRequest
+  property_count: 7
+  slug: oag-post-profile-request
+- name: PostProfileResponse
+  property_count: 3
+  slug: oag-post-profile-response
 jsonld:
 - class_count: 25
   name: Oag Context
@@ -225,8 +258,8 @@ overview: 'OAG is listed with 10 APIs on the [APIs.io](https://apis.io/) network
   The OAG catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OAG''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, and 14 more developer resources.'
-random_paper: 23
+  OAG''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, and 15 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -241,23 +274,40 @@ rules:
     warn: 2
   slug: oag-rules
 score:
-  band: emerging
-  composite: 24.6
+  band: thin
+  composite: 31.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.77
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 22.0
-    contract_quality: 28.3
-    developer_ergonomics: 22.6
+    contract_quality: 32.3
+    developer_ergonomics: 45.2
     discoverability: 69.6
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   previous_composite: 31.8
   provenance:
     conformance: derived
@@ -272,17 +322,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/oag/oag-2026-10-11T111712.png
 security:
 - kind: domain-security
-  name: Oag Domain Security
+  name: OAG Domain Security
   slug: oag-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: oag

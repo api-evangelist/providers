@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 51.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 8
-  name: Angelcam Agentic Access
+  name: AngelCam Agentic Access
   operation_count: 124
   slug: angelcam-agentic-access
   summary_line: 124 operations · 53 acting · 8 human-in-the-loop
@@ -296,6 +300,11 @@ collections:
   name: Angelcam active-service User API
   slug: open-angelcam-user-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/angelcam/mcp/angelcam-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/angelcam-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/angelcam/capabilities/angelcam-capability-edges.yml
   title: ''
@@ -429,6 +438,26 @@ common:
   title: ''
   type: Website
   url: https://angelcam.com
+- group: commercial
+  href: https://artifacts.apis.io/angelcam/terms/angelcam-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/angelcam-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/angelcam/privacy/angelcam-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/angelcam-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/angelcam/eligibility/angelcam-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/angelcam-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/angelcam/data-license/angelcam-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/angelcam-data-license.yml
 created: '2026-07-17'
 description: Angelcam is a cloud video-surveillance platform that connects any IP camera to the cloud — via ONVIF and the open-source Arrow connector — for live viewing, cloud recording, clip creation and sharing, two-way audio, sensors, and Remote Technical Surveillance (RTS) event notifications. The Angelcam RESTful API (HTTPS-only JSON, organised around Spaces, secured with OAuth2 or a Personal Access Token) exposes 90+ endpoints across cameras, recordings, clips, events, Arrow clients, notifications, speakers, and services.
 image: https://developers.angelcam.com/assets/logo-angelcam.svg
@@ -437,17 +466,17 @@ modified: '2026-07-17'
 name: AngelCam
 nav: Providers
 network: true
-overview: 'AngelCam publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Active Service API, Angelcameras API, Arrow Clients API, and 26 more. Tagged areas include Company, Video Surveillance, Camera, IP Camera, and Cloud Recording.
+overview: 'AngelCam publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Active Service API, Angelcameras API, Arrow Clients API, and 26 more. Tagged areas include Company, Video Surveillance, Camera, IP Camera, and Cloud Recording.
 
 
   The AngelCam catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AngelCam''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, and 23 more developer resources.'
-random_paper: 8
+  AngelCam''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, and 28 more developer resources.'
+random_paper: 18
 rate_limits:
 - limit_count: 2
-  name: Angelcam Rate Limits
+  name: AngelCam Rate Limits
   slug: angelcam-rate-limits
 rules:
 - authorship: generated
@@ -463,29 +492,46 @@ rules:
     warn: 11
   slug: angelcam-rules
 scopes:
-- name: Angelcam Scopes
+- name: AngelCam Scopes
   scope_count: 51
   slug: angelcam-scopes
   summary_line: 51 scopes · authorizationCode/password
 score:
   band: developing
-  composite: 51.7
+  composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.6
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 62.0
+    contract_quality: 63.8
     developer_ergonomics: 58.9
-    discoverability: 73.2
-    operational_transparency: 55.3
-  previous_composite: 50.4
+    discoverability: 75.0
+    operational_transparency: 52.4
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -494,16 +540,16 @@ score:
       derived: 0
       marker_coverage: 100.0
       total: 29
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -511,11 +557,11 @@ score:
 screenshot: https://apis.io/screenshots/angelcam/angelcam-2026-07-25T200231.png
 security:
 - kind: authentication
-  name: Angelcam Authentication
+  name: AngelCam Authentication
   slug: angelcam-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Angelcam Domain Security
+  name: AngelCam Domain Security
   slug: angelcam-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 4

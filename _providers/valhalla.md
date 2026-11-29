@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -51,56 +55,115 @@ apis:
   baseurl_source: declared
   description: The Expansion API from Valhalla — 1 operation(s) for expansion.
   name: Valhalla Expansion API
+  phrasing_intents:
+  - id: expansion
+    intent: Expand the routing graph from locations
+    question: How do I see which edges a routing expansion visited?
+  phrasing_ops: 1
   slug: valhalla-expansion-api
 - baseURL: https://valhalla1.openstreetmap.de
   baseurl_source: declared
   description: The Height API from Valhalla — 1 operation(s) for height.
   name: Valhalla Height API
+  phrasing_intents:
+  - id: height
+    intent: Get elevation along a path
+    question: How do I get elevation values along a route?
+  phrasing_ops: 1
   slug: valhalla-height-api
 - baseURL: https://valhalla1.openstreetmap.de
   baseurl_source: declared
   description: The Isochrone API from Valhalla — 1 operation(s) for isochrone.
   name: Valhalla Isochrone API
+  phrasing_intents:
+  - id: isochrone
+    intent: Draw reachability isochrones from locations
+    question: How far can I reach from a point in a given time?
+  phrasing_ops: 1
   slug: valhalla-isochrone-api
 - baseURL: https://valhalla1.openstreetmap.de
   baseurl_source: declared
   description: The Locate API from Valhalla — 1 operation(s) for locate.
   name: Valhalla Locate API
+  phrasing_intents:
+  - id: locateGet
+    intent: Get graph metadata for nearby edges and nodes (GET)
+    question: How do I get the graph metadata for edges and nodes near a point with the locate GET endpoint?
+  - id: locate
+    intent: Locate nearby edges and nodes for routing
+    question: How do I find the closest road edges and nodes to a set of coordinates?
+  phrasing_ops: 2
   slug: valhalla-locate-api
 - baseURL: https://valhalla1.openstreetmap.de
   baseurl_source: declared
   description: The Optimized Route API from Valhalla — 1 operation(s) for optimized route.
   name: Valhalla Optimized Route API
+  phrasing_intents:
+  - id: optimizedRoute
+    intent: Optimize a tour of many stops
+    question: How do I get the shortest route that visits a whole list of stops?
+  phrasing_ops: 1
   slug: valhalla-optimized-route-api
 - baseURL: https://valhalla1.openstreetmap.de
   baseurl_source: declared
   description: The Route API from Valhalla — 1 operation(s) for route.
   name: Valhalla Route API
+  phrasing_intents:
+  - id: route
+    intent: Get turn-by-turn directions between locations
+    question: How do I get driving directions between several waypoints?
+  phrasing_ops: 1
   slug: valhalla-route-api
 - baseURL: https://valhalla1.openstreetmap.de
   baseurl_source: declared
   description: The Sources To Targets API from Valhalla — 1 operation(s) for sources to targets.
   name: Valhalla Sources To Targets API
+  phrasing_intents:
+  - id: sourcesToTargets
+    intent: Get a time-distance matrix between sources and targets
+    question: How far and how long does it take to get from many starting points to many destinations?
+  phrasing_ops: 1
   slug: valhalla-sources-to-targets-api
 - baseURL: https://valhalla1.openstreetmap.de
   baseurl_source: declared
+  conformant_ops: 0
   description: The Status API from Valhalla — 1 operation(s) for status.
   name: Valhalla Status API
+  phrasing_intents:
+  - id: status
+    intent: Check Valhalla service health and tileset info
+    question: Is the Valhalla routing service up and healthy?
+  phrasing_ops: 1
   slug: valhalla-status-api
 - baseURL: https://valhalla1.openstreetmap.de
   baseurl_source: declared
   description: The Tile API from Valhalla — 1 operation(s) for tile.
   name: Valhalla Tile API
+  phrasing_intents:
+  - id: tile
+    intent: Get a map tile of the routing graph
+    question: Can I get a mapbox vector tile of the routing graph at a zoom and tile coordinate?
+  phrasing_ops: 1
   slug: valhalla-tile-api
 - baseURL: https://valhalla1.openstreetmap.de
   baseurl_source: declared
   description: The Trace Attributes API from Valhalla — 1 operation(s) for trace attributes.
   name: Valhalla Trace Attributes API
+  phrasing_intents:
+  - id: traceAttributes
+    intent: Get attributes of map-matched edges
+    question: Can I get the attributes of the edges a traced route matched to?
+  phrasing_ops: 1
   slug: valhalla-trace-attributes-api
 - baseURL: https://valhalla1.openstreetmap.de
   baseurl_source: declared
   description: The Trace Route API from Valhalla — 1 operation(s) for trace route.
   name: Valhalla Trace Route API
+  phrasing_intents:
+  - id: traceRoute
+    intent: Map-match a GPS trace to a route
+    question: How do I turn a noisy GPS track into a clean turn-by-turn route?
+  phrasing_ops: 1
   slug: valhalla-trace-route-api
 artifact_total: 37
 collections:
@@ -138,6 +201,11 @@ collections:
   name: Valhalla Routing Expansion Trace Route API
   slug: open-valhalla-trace-route-api
 common:
+- group: other
+  href: https://artifacts.apis.io/valhalla/capabilities/valhalla-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/valhalla-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -231,18 +299,18 @@ modified: '2026-09-16'
 name: Valhalla
 nav: Providers
 network: true
-overview: 'Valhalla publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Expansion API, Height API, Isochrone API, and 8 more. Tagged areas include Routing, Navigation, OpenStreetMap, Mapping, and Geospatial.
+overview: 'Valhalla publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Expansion API, Height API, Isochrone API, and 8 more. Tagged areas include Routing, Navigation, OpenStreetMap, Mapping, and Geospatial.
 
 
   The Valhalla catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Valhalla''s developer surface includes GitHub presence, documentation, and 9 more developer resources.'
+  Valhalla''s developer surface includes GitHub presence, documentation, and 10 more developer resources.'
 plans:
 - name: Open Source
   plan_count: 2
   slug: open-source
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Openstreetmap De
@@ -261,9 +329,26 @@ rules:
   slug: valhalla-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 25.7
+  composite: 26.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 27.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.14
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 53.3
     catalog_earned_first_party: 0.0
     catalog_gap: 61.8
@@ -271,13 +356,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 53.9
+    contract_quality: 60.7
     developer_ergonomics: 9.5
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 25.7
+    operational_transparency: 11.9
+  previous_composite: 26.1
   provenance:
     agentic_access: derived
     contracts:
@@ -290,9 +375,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

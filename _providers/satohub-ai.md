@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 3
-  name: Satohub Ai Agentic Access
+  name: satohub-ai Agentic Access
   operation_count: 100
   slug: satohub-ai-agentic-access
   summary_line: 100 operations · 33 acting · 3 human-in-the-loop
@@ -49,6 +53,7 @@ api_count: 1
 apis:
 - baseURL: https://satohub.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Weekly on-chain measurements per venue, chain and lifecycle stage. Nothing in these responses may be summed — read each venue's unit first.
   name: satohub-ai Agent Economy API
   slug: satohub-ai-agent-economy-api
@@ -59,6 +64,7 @@ apis:
   slug: satohub-ai-badges-api
 - baseURL: https://satohub.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Sato Check: what a package, MCP server, skill, repo or x402 endpoint can do with an agent''s keys and funds. A profile describes what was read and run, with dates — never a safety rating.'
   name: satohub-ai Check API
   slug: satohub-ai-check-api
@@ -69,11 +75,13 @@ apis:
   slug: satohub-ai-claims-api
 - baseURL: https://satohub.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: 'create-sato-agent: a runnable agent repo from a goal, generated from a nightly-checked template. The goal is never stored.'
   name: satohub-ai Create API
   slug: satohub-ai-create-api
 - baseURL: https://satohub.ai
   baseurl_source: declared
+  conformant_ops: 3
   description: The catalog of components agents are built from.
   name: satohub-ai Directory API
   slug: satohub-ai-directory-api
@@ -84,11 +92,13 @@ apis:
   slug: satohub-ai-erc8004-api
 - baseURL: https://satohub.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Published agent packages. A listing is a public VIEW of one sealed, immutable version — allowlisted version fields plus secret-scanned owner fields, bound to the version's digest. Public reads need no
   name: satohub-ai Listings API
   slug: satohub-ai-listings-api
 - baseURL: https://satohub.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: One check before an agent installs, connects or pays. A verdict names what was checked and when — never that anything is safe.
   name: satohub-ai Preflight API
   slug: satohub-ai-preflight-api
@@ -99,6 +109,7 @@ apis:
   slug: satohub-ai-projects-api
 - baseURL: https://satohub.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Registered onchain agents and their passports.
   name: satohub-ai Registry API
   slug: satohub-ai-registry-api
@@ -109,6 +120,7 @@ apis:
   slug: satohub-ai-resolve-api
 - baseURL: https://satohub.ai
   baseurl_source: declared
+  conformant_ops: 3
   description: 'Sato Route. A route is a RECOMMENDATION: the venue is chosen by liveness, verification state and quoted price as those fields read on the date in `checked_at`, and `chosen_by` names every field it was'
   name: satohub-ai Route API
   slug: satohub-ai-route-api
@@ -119,31 +131,37 @@ apis:
   slug: satohub-ai-satobot-api
 - baseURL: https://satohub.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Sato Scan: a reading of a payee address, and the marks Sato Scan holds, before money moves. A reading describes what was found and what was not checked; no record on an address is not a statement that'
   name: satohub-ai Scan API
   slug: satohub-ai-scan-api
 - baseURL: https://satohub.ai
   baseurl_source: declared
+  conformant_ops: 3
   description: Response signing. Every Preflight verdict and every Sato Route decision is returned with a detached Ed25519 signature — `Sato-Signature` over the exact response bytes plus `Sato-Signed-At`, and the sa
   name: satohub-ai Signing API
   slug: satohub-ai-signing-api
 - baseURL: https://satohub.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Crypto-relevant agent skills with static disclosures — what a skill declares and does. Descriptions, never safety verdicts.
   name: satohub-ai Skills API
   slug: satohub-ai-skills-api
 - baseURL: https://satohub.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: Sato Swap. One call chooses the venue, discloses that venue's own fee sentence verbatim, checks four targets — both tokens, the venue endpoint and the recipient — against the caller's policy, simulate
   name: satohub-ai Swap API
   slug: satohub-ai-swap-api
 - baseURL: https://satohub.ai
   baseurl_source: declared
+  conformant_ops: 2
   description: Incremental mirroring.
   name: satohub-ai Sync API
   slug: satohub-ai-sync-api
 - baseURL: https://satohub.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The x402 API from satohub-ai — 3 operation(s) for x402.
   name: satohub-ai X402 API
   slug: satohub-ai-x402-api
@@ -152,7 +170,7 @@ apis:
   description: An evidence-ranked index of the sellers who take x402 payments. Every reading is dated and carries its method; `unknown` means no reading is held, never a failure.
   name: satohub-ai X402 Merchants API
   slug: satohub-ai-x402-merchants-api
-artifact_total: 36
+artifact_total: 38
 common:
 - group: auth
   href: https://artifacts.apis.io/satohub-ai/well-known/satohub-ai-ethereum-security.txt
@@ -319,16 +337,42 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://satohub.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/satohub-ai/terms/satohub-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/satohub-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/satohub-ai/privacy/satohub-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/satohub-ai-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/satohub-ai/ai-preferences/satohub-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/satohub-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/satohub-ai/data-license/satohub-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/satohub-ai-data-license.yml
 created: '2026-10-30'
 description: Sato Hub is a daily-rebuilt, evidence-scored index of on‑chain AI agents, listing frameworks, MCP servers, wallets, payment rails and data tools. It provides install checks, agent‑economy metrics, and a searchable directory of 488 scored listings across 28 chains. The platform has no token and is dedicated to transparent AI agent tooling.
 image: https://satohub.ai/brand/satohub-logo-1024.png
 json_schemas:
+- name: facts
+  property_count: 0
+  slug: satohub-ai-facts
 - name: interpretation
   property_count: 4
   slug: satohub-ai-interpretation
 - name: needs-input
   property_count: 6
   slug: satohub-ai-needs-input
+- name: release
+  property_count: 0
+  slug: satohub-ai-release
 - name: scan-recipient
   property_count: 0
   slug: satohub-ai-scan-recipient
@@ -355,14 +399,14 @@ modified: '2026-10-30'
 name: satohub-ai
 nav: Providers
 network: true
-overview: 'satohub-ai publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Economy API, Badges API, Check API, and 18 more. Tagged areas include Company, Artificial Intelligence, Blockchain, Cryptocurrency, and Agents.
+overview: 'satohub-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Agent Economy API, Badges API, Check API, and 18 more. Tagged areas include Company, Artificial Intelligence, Blockchain, Cryptocurrency, and Agents.
 
 
   The satohub-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  satohub-ai''s developer surface includes authentication, signup flow, changelog, documentation, API reference, getting-started guide, support, and 29 more developer resources.'
-random_paper: 21
+  satohub-ai''s developer surface includes authentication, signup flow, changelog, documentation, API reference, getting-started guide, support, and 33 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -377,35 +421,52 @@ rules:
     warn: 12
   slug: satohub-ai-rules
 scopes:
-- name: Satohub Ai Scopes
+- name: satohub-ai Scopes
   scope_count: 0
   slug: satohub-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 42.8
+  band: strong
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.69
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 61.0
-    developer_ergonomics: 38.7
-    discoverability: 75.8
-    operational_transparency: 23.7
+    contract_quality: 68.4
+    developer_ergonomics: 56.5
+    discoverability: 86.7
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.6
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -421,25 +482,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/satohub-ai/satohub-ai-2026-11-03T142735.png
 security:
 - kind: authentication
-  name: Satohub Ai Authentication
+  name: satohub-ai Authentication
   slug: satohub-ai-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Satohub Ai Domain Security
+  name: satohub-ai Domain Security
   slug: satohub-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Satohub Ai Vulnerability Disclosure
+  name: satohub-ai Vulnerability Disclosure
   slug: satohub-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

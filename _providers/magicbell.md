@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 80
+- acting_count: 81
   human_in_the_loop: 0
-  name: Magicbell Agentic Access
-  operation_count: 126
+  name: MagicBell Agentic Access
+  operation_count: 144
   slug: magicbell-agentic-access
-  summary_line: 126 operations · 80 acting
+  summary_line: 144 operations · 81 acting
 api_count: 1
 apis:
 - description: The legacy MagicBell REST API (v1) for notification delivery, user management, and channel configuration. Supports API key and user external ID based authentication. Rate limits are lower than v2 (100
@@ -352,25 +356,30 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/magicbell-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/magicbell/compliance/magicbell-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/magicbell-compliance.yml
 created: '2026-06-12'
 description: MagicBell is a multichannel push notification infrastructure platform that enables developers to deliver in-app, email, mobile push, web push, SMS, Slack, and Microsoft Teams notifications through a single unified REST API. The platform provides a ready-made notification inbox component, built-in user preference management, smart delivery workflows with fallback rules, and full delivery observability with event logging and debugging. MagicBell handles all channel routing and token management so product teams can focus on building rather than maintaining notification infrastructure. It is a Y Combinator (W21) company offering SDKs for JavaScript, React, Go, Swift, Java, and Android along with a CLI for project management.
 examples:
 - key_count: 14
-  name: Magicbell Broadcast Example
+  name: MagicBell Broadcast Example
   slug: magicbell-broadcast-example
 - key_count: 4
-  name: Magicbell Event Example
+  name: MagicBell Event Example
   slug: magicbell-event-example
 - key_count: 6
-  name: Magicbell Notification Send Example
+  name: MagicBell Notification Send Example
   slug: magicbell-notification-send-example
 - key_count: 9
-  name: Magicbell User Example
+  name: MagicBell User Example
   slug: magicbell-user-example
 finops:
 - has_sources: true
   method: derived
-  name: Magicbell Finops
+  name: MagicBell Finops
   primary_unit: subscription
   service_category: ''
   slug: magicbell-finops
@@ -420,24 +429,24 @@ modified: '2026-06-12'
 name: MagicBell
 nav: Providers
 network: true
-overview: 'MagicBell publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including REST API v1, Integrations API, Apns API, and 24 more. Tagged areas include Notification, Push Notifications, In-App Notifications, Email, and SMS.
+overview: 'MagicBell publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including REST API v1, Integrations API, Apns API, and 24 more. Tagged areas include Notification, Push Notifications, In-App Notifications, Email, and SMS.
 
 
   The MagicBell catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MagicBell''s developer surface includes documentation, engineering blog, pricing, changelog, and 16 more developer resources.'
+  MagicBell''s developer surface includes documentation, engineering blog, pricing, changelog, and 17 more developer resources.'
 plans:
-- name: Magicbell Plans Pricing
+- name: MagicBell Plans Pricing
   plan_count: 3
   slug: magicbell-plans-pricing
-- name: Magicbell Price Estimates
+- name: MagicBell Price Estimates
   plan_count: 0
   slug: magicbell-price-estimates
-random_paper: 16
+random_paper: 18
 rate_limits:
 - limit_count: 4
-  name: Magicbell Rate Limits
+  name: MagicBell Rate Limits
   slug: magicbell-rate-limits
 rules:
 - authorship: generated
@@ -453,23 +462,40 @@ rules:
   slug: magicbell-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 47.4
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 20.4
+      score: 13.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 47.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.1
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 24
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 23.5
-    contract_quality: 52.3
+    contract_quality: 61.4
     developer_ergonomics: 35.7
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 46.4
+    operational_transparency: 38.1
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     contracts:
@@ -482,9 +508,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 18.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -492,11 +518,11 @@ score:
 screenshot: https://apis.io/screenshots/magicbell/magicbell-2026-06-20T184842.png
 security:
 - kind: domain-security
-  name: Magicbell Domain Security
+  name: MagicBell Domain Security
   slug: magicbell-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Magicbell Trust Center
+  name: MagicBell Trust Center
   slug: magicbell-trust-center
   summary_line: GDPR
 slug: magicbell

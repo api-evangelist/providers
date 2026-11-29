@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Spaceapi Agentic Access
+  name: SpaceAPI Agentic Access
   operation_count: 1
   slug: spaceapi-agentic-access
   summary_line: 1 operation
@@ -106,12 +110,12 @@ created: '2024-11-07'
 description: SpaceAPI is an open standard for hackerspaces, makerspaces, fablabs, and similar community spaces to publish real-time information about their spaces in a machine-readable JSON format. It provides a central directory (collector) that aggregates endpoints from participating spaces around the world, enabling applications to discover and display space status, location, contact, and operational information.
 examples:
 - key_count: 4
-  name: Spaceapi List Spaces Example
+  name: SpaceAPI List Spaces Example
   slug: spaceapi-list-spaces-example
 finops:
 - has_sources: false
   method: generated
-  name: Spaceapi Finops
+  name: SpaceAPI Finops
   primary_unit: request
   service_category: API
   slug: spaceapi-finops
@@ -122,7 +126,7 @@ json_schemas:
   property_count: 1
   slug: spaceapi-directory-entry
 json_structures:
-- name: Spaceapi Directory Entry Structure
+- name: SpaceAPI Directory Entry Structure
   property_count: 0
   slug: spaceapi-directory-entry-structure
 jsonld:
@@ -143,13 +147,13 @@ overview: 'SpaceAPI publishes 1 API contract indexed on the [APIs.io](https://ap
 
   SpaceAPI''s developer surface includes documentation, GitHub presence, and 7 more developer resources.'
 plans:
-- name: Spaceapi Plans Pricing
+- name: SpaceAPI Plans Pricing
   plan_count: 3
   slug: spaceapi-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 5
-  name: Spaceapi Rate Limits
+  name: SpaceAPI Rate Limits
   slug: spaceapi-rate-limits
 rules:
 - authorship: generated
@@ -176,7 +180,18 @@ rules:
   slug: spaceapi-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 31.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.98
   coverage:
     artifact_dirs: 17
     catalog_earned: 64.2
@@ -186,13 +201,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 55.0
+    contract_quality: 59.9
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 30.1
+    operational_transparency: 11.9
+  previous_composite: 30.0
   provenance:
     agentic_access: derived
     contracts:
@@ -205,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -216,7 +231,7 @@ score:
 screenshot: https://apis.io/screenshots/spaceapi/spaceapi-2026-10-11T130125.png
 security:
 - kind: domain-security
-  name: Spaceapi Domain Security
+  name: SpaceAPI Domain Security
   slug: spaceapi-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: spaceapi

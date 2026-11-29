@@ -13,42 +13,45 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
-- baseURL: https://aggregator-api.kyberswap.com
-  baseurl_source: declared
+- baseURL: https://limit-order.kyberswap.com
+  baseurl_source: contract
   description: The General API from Kyber Network — 2 operation(s) for general.
   name: Kyber Network General API
   slug: kyber-network-general-api
-- baseURL: https://aggregator-api.kyberswap.com
-  baseurl_source: declared
+- baseURL: https://limit-order.kyberswap.com
+  baseurl_source: contract
   description: The Maker API from Kyber Network — 8 operation(s) for maker.
   name: Kyber Network Maker API
   slug: kyber-network-maker-api
@@ -62,8 +65,8 @@ apis:
   description: The swap API from Kyber Network — 3 operation(s) for swap.
   name: Kyber Network Swap API
   slug: kyber-network-swap-api
-- baseURL: https://aggregator-api.kyberswap.com
-  baseurl_source: declared
+- baseURL: https://limit-order.kyberswap.com
+  baseurl_source: contract
   description: The Taker API from Kyber Network — 4 operation(s) for taker.
   name: Kyber Network Taker API
   slug: kyber-network-taker-api
@@ -85,6 +88,11 @@ collections:
   name: KyberSwap Aggregator General Taker API
   slug: open-kyber-network-taker-api
 common:
+- group: other
+  href: https://artifacts.apis.io/kyber-network/capabilities/kyber-network-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kyber-network-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/kyber-network/overlays/kyber-network-aggregator-overlay.yaml
   title: ''
@@ -242,14 +250,14 @@ modified: '2026-07-19'
 name: Kyber Network
 nav: Providers
 network: true
-overview: 'Kyber Network publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including General API, Maker API, Service API, and 2 more. Tagged areas include Company, Cryptocurrency, DeFi, Blockchain, and Decentralized Exchange.
+overview: 'Kyber Network publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including General API, Maker API, Service API, and 2 more. Tagged areas include Company, Cryptocurrency, DeFi, Blockchain, and Decentralized Exchange.
 
 
   The Kyber Network catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kyber Network''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 24 more developer resources.'
-random_paper: 20
+  Kyber Network''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 25 more developer resources.'
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Kyber Network Rate Limits
@@ -269,9 +277,26 @@ rules:
   slug: kyber-network-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 20.6
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.24
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -279,13 +304,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 31.8
-    contract_quality: 43.6
+    contract_quality: 47.3
     developer_ergonomics: 71.4
     discoverability: 76.7
-    operational_transparency: 57.9
-  previous_composite: 49.8
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.2
   provenance:
     conformance: first-party
     contracts:
@@ -300,9 +331,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 20.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

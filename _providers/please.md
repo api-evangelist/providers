@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,26 @@ common:
   title: ''
   type: SignUp
   url: https://apps.apple.com/us/app/please/id6739724516
+- group: commercial
+  href: https://artifacts.apis.io/please/terms/please-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/please-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/please/privacy/please-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/please-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/please/eligibility/please-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/please-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/please/data-license/please-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/please-data-license.yml
 created: '2026-07-17'
 description: Please (Please Platforms) is an AI-powered "thinking" reminders application for iOS that lets people capture a thought, a link, or an image with zero effort, then automatically enriches each reminder with additional context and surfaces intelligent, connected suggestions so nothing gets missed. The company was surfaced as a portfolio company of General Catalyst and added to the API Evangelist network as a lead. Please ships a consumer mobile product and publishes no public developer platform, API, SDK, or documentation surface at this time.
 image: https://framerusercontent.com/images/yfagPQMifoEwGBuBM4sj59CDA.jpg
@@ -84,13 +108,24 @@ network: true
 overview: 'Please is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Reminders, Productivity, Artificial Intelligence, and Consumer App.
 
 
-  Please''s developer surface includes engineering blog, support, signup flow, and 5 more developer resources.'
+  Please''s developer surface includes engineering blog, support, signup flow, and 9 more developer resources.'
 random_paper: 10
 score:
   band: emerging
-  composite: 12.7
+  composite: 13.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 14.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.15
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,21 +133,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 12.7
+  previous_composite: 13.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

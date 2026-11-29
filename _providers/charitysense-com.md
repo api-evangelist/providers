@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Charitysense Com Agentic Access
+  name: CharitySense Agentic Access
   operation_count: 21
   slug: charitysense-com-agentic-access
   summary_line: 21 operations · 3 acting
@@ -59,6 +63,7 @@ apis:
   slug: charitysense-com-assistant-api
 - baseURL: https://data.charitysense.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health and published dataset statistics. Statistics and top lists consume the Advanced allowance.
   name: CharitySense Dataset API
   slug: charitysense-com-dataset-api
@@ -213,13 +218,18 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/charitysense-com-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/charitysense-com/privacy/charitysense-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/charitysense-com-privacy-policy.yml
 created: '2026-09-19'
 description: 'CharitySense is a product of Osci Labs LLC (US) with two public surfaces. charitysense.com is an edge-AI verification platform that plugs into cameras already installed at funded hospitals, schools, water wells and orphanages, processes video on-device, and gives donors, foundations, NGOs and governments live dashboards proving a funded project is actually running. data.charitysense.com is CharitySense Data, an agent-ready nonprofit due-diligence API over public IRS Form 990 filings for about 2.2 million U.S. nonprofits: charity search, bounded profile pages with lazily fetched sections, filing history, money-network and grant-flow evidence, related-organization discovery, dataset statistics and a paid assistant. It is a 21-operation OpenAPI 3.1.0 contract at https://data.charitysense.com/openapi.yaml; research reads need no key (1,000 per UTC day), Advanced operations need a paid key. The host also serves an RFC 9727 API catalog, an A2A-shaped agent card, ai-plugin.json and
   llms.txt.'
 finops:
 - has_sources: true
   method: derived
-  name: Charitysense Com Finops
+  name: CharitySense Finops
   primary_unit: ''
   service_category: ''
   slug: charitysense-com-finops
@@ -230,21 +240,21 @@ modified: '2026-09-19'
 name: CharitySense
 nav: Providers
 network: true
-overview: 'CharitySense publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assistant API, Dataset API, Discovery API, and 2 more. Tagged areas include Non-Profit, Charities, Due Diligence, IRS Form 990, and Donor Research.
+overview: 'CharitySense publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Assistant API, Dataset API, Discovery API, and 2 more. Tagged areas include Non-Profit, Charities, Due Diligence, IRS Form 990, and Donor Research.
 
 
   The CharitySense catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CharitySense''s developer surface includes pricing, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 22 more developer resources.'
+  CharitySense''s developer surface includes pricing, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
 plans:
-- name: Charitysense Com Plans Pricing
+- name: CharitySense Plans Pricing
   plan_count: 2
   slug: charitysense-com-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 3
-  name: Charitysense Com Rate Limits
+  name: CharitySense Rate Limits
   slug: charitysense-com-rate-limits
 rules:
 - authorship: generated
@@ -261,22 +271,39 @@ rules:
   slug: charitysense-com-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 13.3
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.39
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 55.0
-    developer_ergonomics: 36.3
+    contract_quality: 62.1
+    developer_ergonomics: 58.9
     discoverability: 83.9
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -284,7 +311,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 49.3
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -300,21 +327,21 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/charitysense-com/charitysense-com-2026-10-11T102848.png
 security:
 - kind: authentication
-  name: Charitysense Com Authentication
+  name: CharitySense Authentication
   slug: charitysense-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Charitysense Com Domain Security
+  name: CharitySense Domain Security
   slug: charitysense-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

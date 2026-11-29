@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://harpoon.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/harpoon/terms/harpoon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/harpoon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/harpoon/privacy/harpoon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/harpoon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/harpoon/eligibility/harpoon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/harpoon-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/harpoon/ai-preferences/harpoon-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/harpoon-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/harpoon/data-license/harpoon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/harpoon-data-license.yml
 created: '2026-07-17'
 description: Harpoon is a no-code Kubernetes deployment platform that lets teams deploy commercial or open-source software to Kubernetes clusters in seconds using a drag-and-drop interface, without writing code or configuration scripts. It automates cloud account security, cluster provisioning and autoscaling across AWS, Azure, Google Cloud and VMware, and integrates with CI/CD tooling such as GitHub, GitLab, Jenkins, Argo, Docker Hub and Harbor. The product is delivered as a hosted web application (app.harpooncorp.com) aimed at both startups and enterprises; it is surfaced here as an a16z portfolio lead. As of this enrichment pass Harpoon publishes no public REST API, OpenAPI specification, SDK, CLI or webhook surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/harpoon.png
@@ -84,13 +113,24 @@ network: true
 overview: 'Harpoon is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Kubernetes, Deployment, DevOps, and Cloud.
 
 
-  Harpoon''s developer surface includes documentation, pricing, signup flow, and 5 more developer resources.'
-random_paper: 15
+  Harpoon''s developer surface includes documentation, pricing, signup flow, and 10 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 14.2
+  composite: 13.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.71
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,21 +138,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 14.2
+  previous_composite: 13.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

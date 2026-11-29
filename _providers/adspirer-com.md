@@ -14,37 +14,41 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 54.5
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Adspirer MCP server provides AI-powered ad campaign management across Google, Meta, LinkedIn, TikTok and more.
   name: Adspirer MCP API
   slug: adspirer-mcp-api
-artifact_total: 14
+artifact_total: 15
 asyncapis:
 - description: ''
   name: Adspirer Com Webhooks
@@ -198,6 +202,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.adspirer.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/adspirer-com/terms/adspirer-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adspirer-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adspirer-com/privacy/adspirer-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adspirer-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adspirer-com/eligibility/adspirer-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adspirer-com-eligibility.yml
 coverage:
   checked: '2026-11-01'
   detail: Documentation is available in markdown but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract was found.
@@ -208,6 +227,14 @@ coverage:
   state: unreadable
 created: '2026-10-31'
 description: Adspirer is the AI paid media manager — an MCP server that plans, builds, monitors, and optimizes campaigns across Google, Meta, Amazon, LinkedIn, TikTok, and ChatGPT Ads, working inside ChatGPT, Claude, Cursor, and the AI tools your team already uses. You set the goal. It runs the account.
+finops:
+- has_sources: true
+  method: derived
+  name: Adspirer Finops
+  primary_unit: ''
+  service_category: ''
+  slug: adspirer-com-finops
+  template: true
 image: https://www.adspirer.com/opengraph.jpg
 jsonld:
 - class_count: 2
@@ -229,15 +256,15 @@ overview: 'Adspirer publishes 1 API contract indexed on the [APIs.io](https://ap
   The Adspirer catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Adspirer''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 26 more developer resources.'
+  Adspirer''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 29 more developer resources.'
 plans:
-- name: Adspirer Com Plans Pricing
+- name: Adspirer Plans Pricing
   plan_count: 4
   slug: adspirer-com-plans-pricing
-random_paper: 22
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Adspirer Com Rate Limits
+  name: Adspirer Rate Limits
   slug: adspirer-com-rate-limits
 rules:
 - authorship: generated
@@ -254,23 +281,46 @@ rules:
   slug: adspirer-com-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.65
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 35.6
     contract_quality: 45.5
-    developer_ergonomics: 33.8
-    discoverability: 57.5
-    operational_transparency: 18.4
-  previous_composite: 49.8
+    developer_ergonomics: 54.0
+    discoverability: 68.3
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -284,17 +334,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Adspirer Com Domain Security
+  name: Adspirer Domain Security
   slug: adspirer-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 6

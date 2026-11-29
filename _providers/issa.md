@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -74,6 +78,26 @@ common:
   title: ''
   type: Conformance
   url: conformance/issa-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/issa/terms/issa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/issa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/issa/privacy/issa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/issa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/issa/eligibility/issa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/issa-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/issa/data-license/issa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/issa-data-license.yml
 created: '2026-07-17'
 description: 'Issa Compass is a software platform that simplifies Thailand visa applications, operated by Issara Platforms Pte. Ltd. (Singapore) and Issa Systems Co, Ltd. (Bangkok). The platform helps users identify which Thai visa they qualify for and manages the end-to-end application process: a two-minute eligibility questionnaire, document verification and pre-qualification checks, real-time tracking of requirements against thousands of criteria, and a money-back guarantee if a pre-qualified application is rejected. Supported visa types include the Destination Thailand Visa (DTV), Long-Term Resident (LTR), Retirement, Spouse, and Student visas. Issa is a portfolio company of 500 Global. There is no public developer API surface at this time.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/issa.png
@@ -85,13 +109,24 @@ network: true
 overview: 'Issa is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Visa, Immigration, Travel, and Thailand.
 
 
-  Issa''s developer surface includes signup flow, engineering blog, and 6 more developer resources.'
-random_paper: 0
+  Issa''s developer surface includes signup flow, engineering blog, and 10 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 17.2
+  composite: 17.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 17.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.94
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,11 +134,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -112,7 +147,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 17.2
+  previous_composite: 17.9
   provenance:
     conformance: first-party
   regulatory:
@@ -124,9 +159,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

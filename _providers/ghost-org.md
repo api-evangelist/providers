@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 26
+- acting_count: 50
   human_in_the_loop: 0
-  name: Ghost Org Agentic Access
-  operation_count: 56
+  name: Ghost Agentic Access
+  operation_count: 104
   slug: ghost-org-agentic-access
-  summary_line: 56 operations · 26 acting
+  summary_line: 104 operations · 50 acting
 api_count: 3
 apis:
 - baseURL: https://{admin_domain}/ghost/api/admin
@@ -179,6 +183,7 @@ apis:
   slug: ghost-org-admin-posts-api
 - baseURL: https://{admin_domain}/ghost/api/admin
   baseurl_source: declared
+  conformant_ops: 0
   description: Read-only public site metadata.
   name: Ghost Admin - Site API
   phrasing_intents:
@@ -969,12 +974,37 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://ghost.org/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/ghost-org/terms/ghost-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ghost-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ghost-org/privacy/ghost-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ghost-org-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ghost-org/eligibility/ghost-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ghost-org-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ghost-org/ai-preferences/ghost-org-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ghost-org-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ghost-org/data-license/ghost-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ghost-org-data-license.yml
 created: '2026-07-05'
 description: Ghost is an open-source (MIT) publishing platform for professional publications, newsletters, memberships, and paid subscriptions. It can be self-hosted for free or run as the managed Ghost(Pro) service, with all Ghost(Pro) revenue funding the non-profit Ghost Foundation. Every Ghost site exposes two documented public REST APIs under https://{site}/ghost/api/. The Content API is a read-only, key-authenticated interface for delivering published posts, pages, tags, authors, tiers, and settings to front-ends and static sites. The Admin API is a read-write, token-authenticated (JWT) interface for managing posts, pages, members, tags, tiers, offers, newsletters, users, media, themes, and webhooks.
 finops:
 - has_sources: true
   method: derived
-  name: Ghost Org Finops
+  name: Ghost Finops
   primary_unit: site
   service_category: ''
   slug: ghost-org-finops
@@ -1057,7 +1087,7 @@ json_schemas:
   property_count: 4
   slug: ghost-org-webhookinput
 json_structures:
-- name: Ghost Org Structure
+- name: Ghost Structure
   property_count: 0
   slug: ghost-org-structure
 jsonld:
@@ -1074,24 +1104,24 @@ modified: '2026-10-06'
 name: Ghost
 nav: Providers
 network: true
-overview: 'Ghost publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin - Images API, Admin - Labels API, Admin - Members API, and 30 more. Tagged areas include Publishing, Newsletters, Membership, Subscription, and CMS.
+overview: 'Ghost publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Admin - Images API, Admin - Labels API, Admin - Members API, and 30 more. Tagged areas include Publishing, Newsletters, Membership, Subscription, and CMS.
 
 
   The Ghost catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Ghost''s developer surface includes engineering blog, authentication, documentation, changelog, developer portal, pricing, CLI, and 51 more developer resources.'
+  Ghost''s developer surface includes engineering blog, authentication, documentation, changelog, developer portal, pricing, CLI, and 56 more developer resources.'
 plans:
-- name: Ghost Org Plans Pricing
+- name: Ghost Plans Pricing
   plan_count: 5
   slug: ghost-org-plans-pricing
-- name: Ghost Org Price Estimates
+- name: Ghost Price Estimates
   plan_count: 0
   slug: ghost-org-price-estimates
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Ghost Org Rate Limits
+  name: Ghost Rate Limits
   slug: ghost-org-rate-limits
 rules:
 - authorship: generated
@@ -1119,9 +1149,31 @@ rules:
   slug: ghost-org-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 79.4
+  composite: 79.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: base
+      contribution: 2.51
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.98
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 48
     catalog_earned: 76.5
     catalog_earned_first_party: 24.0
     catalog_gap: 38.5
@@ -1129,16 +1181,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 70.5
     developer_ergonomics: 86.9
     discoverability: 80.0
-    operational_transparency: 89.5
+    operational_transparency: 88.1
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 79.4
+  previous_composite: 79.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1155,8 +1207,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1164,15 +1216,15 @@ score:
 screenshot: https://apis.io/screenshots/ghost-org/ghost-org-2026-07-25T215752.png
 security:
 - kind: authentication
-  name: Ghost Org Authentication
+  name: Ghost Authentication
   slug: ghost-org-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Ghost Org Domain Security
+  name: Ghost Domain Security
   slug: ghost-org-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ghost Org Vulnerability Disclosure
+  name: Ghost Vulnerability Disclosure
   slug: ghost-org-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 5

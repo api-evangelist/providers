@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -87,6 +91,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/spread-llms.txt
+- group: other
+  href: https://artifacts.apis.io/spread/compliance/spread-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spread-compliance.yml
 created: '2026-07-17'
 description: SPREAD is a Berlin-based, AI-native engineering intelligence platform for complex product development and manufacturing. It connects fragmented product lifecycle data across PLM, CAD, ERP, requirements, and simulation systems into a unified engineering ontology, so teams building automotive, defense, and industrial products can find issues earlier and ship faster. The platform surfaces a set of engineering intelligence solutions — Requirements Manager, Product Explorer, Error Inspector, and Action Tower — on top of SPREAD Studio, a low-code environment for building custom analyses, with 40+ connectors to systems such as Teamcenter, Windchill, 3DEXPERIENCE, SAP, Polarion, JIRA, CATIA, and Creo. Customers include Volkswagen, Mercedes-Benz, BMW, Ford, Bosch, Audi, and Daimler Truck. Backed by HV Capital; added to the API Evangelist network and enriched from public sources.
 image: https://spread.ai/favicon.ico
@@ -98,13 +107,24 @@ network: true
 overview: 'SPREAD is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Enterprise Software, Engineering Intelligence, PLM, and Manufacturing.
 
 
-  SPREAD''s developer surface includes engineering blog, documentation, getting-started guide, support, and 7 more developer resources.'
+  SPREAD''s developer surface includes engineering blog, documentation, getting-started guide, support, and 8 more developer resources.'
 random_paper: 15
 score:
   band: emerging
-  composite: 15.6
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    base: 16.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.97
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -112,7 +132,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 38.1
@@ -126,15 +146,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 15.6
+  previous_composite: 15.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -143,11 +164,11 @@ score:
 screenshot: https://apis.io/screenshots/spread/spread-2026-09-02T160602.png
 security:
 - kind: domain-security
-  name: Spread Domain Security
+  name: SPREAD Domain Security
   slug: spread-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Spread Trust Center
+  name: SPREAD Trust Center
   slug: spread-trust-center
   summary_line: SOC 2, ISO 27001
 slug: spread

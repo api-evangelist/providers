@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/mero-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/mero/terms/mero-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mero-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mero/privacy/mero-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mero-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mero/eligibility/mero-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mero-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mero/ai-preferences/mero-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mero-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mero/data-license/mero-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mero-data-license.yml
 created: '2026-07-17'
 description: 'Mero is a Canadian SaaS platform for commercial building cleaning operations that uses smart sensors and analytics to automatically log, validate, and prove cleaning activity without manual input from janitorial staff. Its product is organized into three modules: Validate (hands-free proof that cleaning was completed), Dispatch (occupancy- and supply-driven scheduling), and Inspect (in-app QA and inspection tooling). Mero serves janitorial companies, property managers, and commercial facilities, with data captured across roughly 100M square feet at customers including Harvard, Colliers, and Toronto Pearson Airport. The company advertises a data-integration API and a Zapier connector to send and receive data with other tools, but publishes no public developer portal, API reference, or machine-readable specification; API access is gated behind a sales demo.'
 image: https://cdn.prod.website-files.com/6111627014d0c2d40cdc27e0/63be536e464ebd43eebd0c02_logo-mero%20(1).svg
@@ -92,13 +121,24 @@ network: true
 overview: 'Mero is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cleaning, Facilities Management, Janitorial, and Building Operations.
 
 
-  Mero''s developer surface includes engineering blog, pricing, support, and 7 more developer resources.'
-random_paper: 3
+  Mero''s developer surface includes engineering blog, pricing, support, and 12 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 13.7
+  composite: 15.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 16.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.37
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,7 +146,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -117,15 +157,16 @@ score:
     countries:
     - canada
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 13.7
+  previous_composite: 15.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

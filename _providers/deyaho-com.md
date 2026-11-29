@@ -10,44 +10,58 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Deyaho API as documented publicly: 34 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
   name: Deyaho API
   slug: deyaho-com-api
-artifact_total: 11
+artifact_total: 15
 asyncapis:
 - description: ''
   name: Deyaho Com Webhooks
   slug: deyaho-com-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/deyaho-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/deyaho-com/well-known/deyaho-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/deyaho-com-well-known.yml
 - group: design
   href: https://artifacts.apis.io/deyaho-com/rules/deyaho-com-rules.yml
   title: ''
@@ -104,7 +118,7 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://deyaho.com/en/
+  url: https://app.deyaho.com/api-docs
 - group: commercial
   title: ''
   type: Pricing
@@ -113,8 +127,12 @@ common:
   title: ''
   type: Blog
   url: https://deyaho.com/en/blog
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://mcp.deyaho.com/
 created: '2026-11-05'
-description: Deyaho provides AI-powered voice and text agents for businesses, operating 24/7 in 30 languages. Their solutions automate customer service, sales, and management across various sectors, offering multilingual support and integration capabilities for enterprises seeking intelligent automation.
+description: Deyaho offers AI‑powered voice and text agents that operate 24/7 in over 30 languages, enabling businesses to automate customer service, sales, and management tasks. Their platform integrates with existing systems, providing multilingual support, analytics, and customizable workflows for enterprises across diverse sectors, helping improve efficiency and customer experience.
 image: https://deyaho.com/og-home.jpg
 json_schemas:
 - name: GetApiV1AgentsCkq1Response
@@ -141,6 +159,10 @@ jsonld:
   property_count: 44
   slug: deyaho-com-context
 layout: provider
+mcp_servers:
+- description: Public MCP server for real phone calls (provider statement)
+  name: Deyaho MCP Server
+  slug: https-mcp-deyaho-com
 modified: '2026-11-05'
 name: Deyaho
 nav: Providers
@@ -151,8 +173,8 @@ overview: 'Deyaho is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Deyaho catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Deyaho''s developer surface includes documentation, pricing, engineering blog, and 11 more developer resources.'
-random_paper: 14
+  Deyaho''s developer surface includes documentation, pricing, engineering blog, and 14 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -167,22 +189,41 @@ rules:
     warn: 3
   slug: deyaho-com-rules
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    base: 27.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.35
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 35.6
-    contract_quality: 35.0
-    developer_ergonomics: 11.9
-    discoverability: 57.1
-    operational_transparency: 7.9
+    contract_quality: 35.7
+    developer_ergonomics: 13.7
+    discoverability: 64.3
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 26.3
   provenance:
     conformance: first-party
     contracts:
@@ -191,6 +232,7 @@ score:
       marker_coverage: 100.0
       total: 1
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -201,17 +243,26 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Deyaho Com Domain Security
+  name: Deyaho Domain Security
   slug: deyaho-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 3
+skills:
+- name: deyaho-com-create-agent-with-kb-and-channel
+  slug: deyaho-com-create-agent-with-kb-and-channel
+- name: deyaho-com-create-and-fetch-agent
+  slug: deyaho-com-create-and-fetch-agent
+- name: deyaho-com-integrations-setup
+  slug: deyaho-com-integrations-setup
 slug: deyaho-com
 tags:
 - Artificial Intelligence

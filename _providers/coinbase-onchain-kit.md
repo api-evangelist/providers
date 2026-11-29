@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Core @coinbase/onchainkit npm package providing React components and TypeScript utilities for onchain apps. Includes Wallet, Identity, Transaction, Swap, Checkout, Fund, NFT, Token, and Earn component
@@ -119,12 +123,22 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.base.org/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/coinbase-onchain-kit/terms/coinbase-onchain-kit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coinbase-onchain-kit-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/coinbase-onchain-kit/data-license/coinbase-onchain-kit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coinbase-onchain-kit-data-license.yml
 created: '2026-05-23'
 description: Coinbase OnchainKit is a TypeScript React framework from Coinbase for building onchain applications on Base and other EVM networks. It bundles ready-made React components (wallets, identity, transactions, swap, checkout, fund, NFT), TypeScript utilities, and integrations with Smart Wallet, Base Account, Frames, and Mini Apps. OnchainKit is distributed as the @coinbase/onchainkit npm package along with companion CLIs (create-onchain) and a MiniApp manifest generator. It is built on top of Wagmi, Viem, and TailwindCSS and is the recommended client SDK for the Base ecosystem.
 finops:
 - has_sources: false
   method: generated
-  name: Coinbase Onchain Kit Finops
+  name: Coinbase OnchainKit Finops
   primary_unit: ''
   service_category: API
   slug: coinbase-onchain-kit-finops
@@ -138,21 +152,32 @@ network: true
 overview: 'Coinbase OnchainKit is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Onchain, Web3, React, SDK, and Base.
 
 
-  Coinbase OnchainKit''s developer surface includes documentation, GitHub presence, and 13 more developer resources.'
+  Coinbase OnchainKit''s developer surface includes documentation, GitHub presence, and 15 more developer resources.'
 plans:
-- name: Coinbase Onchain Kit Plans Pricing
+- name: Coinbase OnchainKit Plans Pricing
   plan_count: 1
   slug: coinbase-onchain-kit-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 2
-  name: Coinbase Onchain Kit Rate Limits
+  name: Coinbase OnchainKit Rate Limits
   slug: coinbase-onchain-kit-rate-limits
 score:
   band: emerging
-  composite: 12.7
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.93
+      facet: regulatory
+      mean: 19.5
+      score: 0.0
+      weight: 0.15
+    base: 15.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.01
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
@@ -160,21 +185,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 78.6
-    operational_transparency: 23.7
-  previous_composite: 12.7
+    operational_transparency: 23.8
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -183,7 +209,7 @@ score:
 screenshot: https://apis.io/screenshots/coinbase-onchain-kit/coinbase-onchain-kit-2026-06-20T174729.png
 security:
 - kind: domain-security
-  name: Coinbase Onchain Kit Domain Security
+  name: Coinbase OnchainKit Domain Security
   slug: coinbase-onchain-kit-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: coinbase-onchain-kit

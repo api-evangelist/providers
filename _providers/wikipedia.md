@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 1
-  name: Wikipedia Agentic Access
+  name: Wikipedia / MediaWiki Agentic Access
   operation_count: 124
   slug: wikipedia-agentic-access
   summary_line: 124 operations · 46 acting · 1 human-in-the-loop
@@ -55,141 +59,522 @@ apis:
   baseurl_source: declared
   description: On-demand API
   name: Wikipedia / MediaWiki articles API
+  phrasing_intents:
+  - id: getV2ArticlesByName
+    intent: Get an article by name
+    question: How do I fetch the full text of a Wikipedia article by its name?
+  - id: postV2ArticlesByName
+    intent: Create an article by name
+    question: How do I create a new article on a wiki by its name?
+  phrasing_ops: 2
   slug: wikipedia-articles-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: Realtime Batch API
   name: Wikipedia / MediaWiki batches API
+  phrasing_intents:
+  - id: getV2BatchesByDateByHour
+    intent: List Enterprise batch jobs for an hour
+    question: Which batch jobs were created on a given date and hour of the day?
+  - id: postV2BatchesByDateByHour
+    intent: Submit batch jobs for an hour
+    question: How do I submit new batches for a particular date and hour of the day?
+  - id: getV2BatchesByDateByHourByIdentifier
+    intent: Get an hourly batch by identifier
+    question: What is in a specific hourly batch?
+  - id: postV2BatchesByDateByHourByIdentifier
+    intent: Create an hourly batch by identifier
+    question: How do I create a batch with a specific identifier for an hour?
+  - id: headV2BatchesByDateByHourByIdentifierDownload
+    intent: Check an hourly batch download
+    question: How big is an hourly batch download?
+  - id: getV2BatchesByDateByHourByIdentifierDownload
+    intent: Download an hourly batch
+    question: How do I download the data in an hourly batch?
+  phrasing_ops: 6
   slug: wikipedia-batches-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: generation of citation data
   name: Wikipedia / MediaWiki Citation API
+  phrasing_intents:
+  - id: getCitation
+    intent: Get a citation for an article
+    question: How do I generate a citation for a Wikipedia article by its URL?
+  phrasing_ops: 1
   slug: wikipedia-citation-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: Metadata
   name: Wikipedia / MediaWiki Codes API
+  phrasing_intents:
+  - id: getV2Codes
+    intent: List codes
+    question: What codes are available for a given language?
+  - id: postV2Codes
+    intent: Create codes
+    question: How do I create a new code entry?
+  - id: getV2CodesByIdentifier
+    intent: Get a code by identifier
+    question: What does a particular code entry contain?
+  - id: postV2CodesByIdentifier
+    intent: Create a code by identifier
+    question: Can I create a code using its identifier?
+  phrasing_ops: 4
   slug: wikipedia-codes-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: Metadata
   name: Wikipedia / MediaWiki Languages API
+  phrasing_intents:
+  - id: getV2Languages
+    intent: List languages
+    question: Which languages are available for my projects?
+  - id: postV2Languages
+    intent: Create languages
+    question: How do I add a new language to my projects?
+  - id: getV2LanguagesByIdentifier
+    intent: Get a language
+    question: How do I look up one language by its identifier?
+  - id: postV2LanguagesByIdentifier
+    intent: Create a language by identifier
+    question: Can I create a language using its identifier?
+  phrasing_ops: 4
   slug: wikipedia-languages-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: formula rendering
   name: Wikipedia / MediaWiki Math API
+  phrasing_intents:
+  - id: postMediaMathCheckByType
+    intent: Check and normalize a TeX formula
+    question: How do I check whether a TeX formula is valid and get its normalized form?
+  - id: getMediaMathFormulaByHash
+    intent: Get a stored formula by hash
+    question: How do I retrieve a formula I stored earlier by its hash?
+  - id: getMediaMathRenderByFormatByHash
+    intent: Render a stored formula in a format
+    question: How do I render a stored formula as SVG or MathML?
+  phrasing_ops: 3
   slug: wikipedia-math-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: The Mobile API from Wikipedia / MediaWiki — 3 operation(s) for mobile.
   name: Wikipedia / MediaWiki Mobile API
+  phrasing_intents:
+  - id: getDataCssMobileByType
+    intent: Get mobile CSS for apps
+    question: What CSS does a mobile app need to render pages?
+  - id: getDataJavascriptMobileByType
+    intent: Get mobile JavaScript for apps
+    question: What JavaScript does a mobile app need to render pages?
+  - id: getDataI18nByType
+    intent: Get internationalization info for mobile
+    question: What internationalization info does a mobile app need?
+  phrasing_ops: 3
   slug: wikipedia-mobile-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: Metadata
   name: Wikipedia / MediaWiki Namespaces API
+  phrasing_intents:
+  - id: getV2Namespaces
+    intent: List namespaces
+    question: Which namespaces are available for my projects?
+  - id: postV2Namespaces
+    intent: Create namespaces
+    question: How do I create a new namespace?
+  - id: getV2NamespacesByIdentifier
+    intent: Get a namespace by identifier
+    question: How do I look up one namespace by its identifier?
+  - id: postV2NamespacesByIdentifier
+    intent: Create a namespace by identifier
+    question: Can I create a namespace using its identifier?
+  phrasing_ops: 4
   slug: wikipedia-namespaces-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: The offline API from Wikipedia / MediaWiki — 2 operation(s) for offline.
   name: Wikipedia / MediaWiki Offline API
+  phrasing_intents:
+  - id: getPageMobileHtmlOfflineResourcesByTitle
+    intent: Get styles and scripts for offline mobile pages
+    question: How do I get the CSS and JS needed to view a Wikipedia page offline on mobile?
+  - id: getPageMobileHtmlOfflineResourcesByTitleByRevision
+    intent: Get offline resources for a page revision
+    question: Can I get offline mobile resources for an older revision of a page?
+  phrasing_ops: 2
   slug: wikipedia-offline-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: page content in different formats
   name: Wikipedia / MediaWiki Page content API
+  phrasing_intents:
+  - id: getPage
+    intent: List the REST API entry points
+    question: What entry points does the Wikimedia REST API offer?
+  - id: getPageTitleByTitle
+    intent: Get the latest revision of a page
+    question: What is the latest revision ID of a Wikipedia page?
+  - id: getPageTitleByTitleByRevision
+    intent: Get a specific revision of a page
+    question: Can I look up the metadata for an older revision of a page?
+  - id: getPageHtmlByTitle
+    intent: Get the latest HTML of a page
+    question: How do I get the rendered HTML of a Wikipedia page?
+  - id: getFormatRevision
+    intent: Get HTML for a page at a revision
+    question: Can I get the HTML of a page as it looked at a past revision?
+  - id: getPageLintByTitle
+    intent: Get linter errors for a page
+    question: What syntax errors does the linter find on a page?
+  - id: getPageLintByTitleByRevision
+    intent: Get linter errors for a page at a revision
+    question: Are there linter errors on a page in an older revision?
+  - id: getPageSummaryByTitle
+    intent: Get a page's summary and extract
+    question: What is the first paragraph of a Wikipedia page?
+  phrasing_ops: 14
   slug: wikipedia-page-content-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: Metadata
   name: Wikipedia / MediaWiki Projects API
+  phrasing_intents:
+  - id: getV2Projects
+    intent: List projects
+    question: Which Wikimedia Enterprise projects exist?
+  - id: postV2Projects
+    intent: Create projects
+    question: How do I create a new project?
+  - id: getV2ProjectsByIdentifier
+    intent: Get a project by identifier
+    question: How do I look up one project by its identifier?
+  - id: postV2ProjectsByIdentifier
+    intent: Create a project by identifier
+    question: Can I create a project using its identifier?
+  phrasing_ops: 4
   slug: wikipedia-projects-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: Private lists of selected pages
   name: Wikipedia / MediaWiki Reading lists API
+  phrasing_intents:
+  - id: postDataListsSetup
+    intent: Opt in to reading lists
+    question: How do I enable reading lists for my account?
+  - id: postDataListsTeardown
+    intent: Opt out of reading lists
+    question: How do I stop using reading lists entirely?
+  - id: getDataLists
+    intent: List my reading lists
+    question: What reading lists have I created?
+  - id: postDataLists
+    intent: Create a reading list
+    question: How do I create a new empty reading list?
+  - id: putDataListsById
+    intent: Rename or edit a reading list
+    question: How do I rename a reading list I already have?
+  - id: deleteDataListsById
+    intent: Delete a reading list
+    question: How do I delete a reading list?
+  - id: postDataListsBatch
+    intent: Create several reading lists at once
+    question: Can I create multiple reading lists in one request?
+  - id: getListEntries
+    intent: List the pages in a reading list
+    question: Which pages are in one of my reading lists?
+  phrasing_ops: 13
   slug: wikipedia-reading-lists-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: contribution recommendations
   name: Wikipedia / MediaWiki Recommendation API
+  phrasing_intents:
+  - id: getDataRecommendationArticleCreationTranslationByFromLang
+    intent: Recommend articles to translate into a language
+    question: Which articles in English are missing from the French Wikipedia?
+  - id: getDataRecommendationArticleCreationTranslationByFromLangBySeedArticle
+    intent: Recommend articles to translate from a seed article
+    question: What articles similar to a given one should be translated into another language?
+  - id: getDataRecommendationArticleCreationMorelikeBySeedArticle
+    intent: Recommend missing articles similar to a seed
+    question: Can I find articles that are missing from our language Wikipedia but similar to one I name?
+  phrasing_ops: 3
   slug: wikipedia-recommendation-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: Snapshot API
   name: Wikipedia / MediaWiki Snapshots API
+  phrasing_intents:
+  - id: getV2Snapshots
+    intent: List snapshot identifiers
+    question: Which snapshot identifiers are available for my Enterprise account?
+  - id: postV2Snapshots
+    intent: Create a snapshot
+    question: How do I create a new snapshot of Wikipedia data?
+  - id: getV2SnapshotsByIdentifier
+    intent: Get a snapshot by identifier
+    question: What does a specific snapshot identifier contain?
+  - id: postV2SnapshotsByIdentifier
+    intent: Create a snapshot by identifier
+    question: Can I create a snapshot using an identifier I already have?
+  - id: headV2SnapshotsByIdentifierDownload
+    intent: Get headers for a snapshot download
+    question: What size and type is a snapshot download?
+  - id: getV2SnapshotsByIdentifierDownload
+    intent: Download a snapshot
+    question: How do I download a snapshot by its identifier?
+  - id: getV2SnapshotsBySnapshotIdentifierChunks
+    intent: List chunks of a snapshot
+    question: Which chunks make up a snapshot?
+  - id: postV2SnapshotsBySnapshotIdentifierChunks
+    intent: Create chunks of a snapshot
+    question: Can I create snapshot chunks by identifier?
+  phrasing_ops: 12
   slug: wikipedia-snapshots-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: (Beta) Structured Contents On-demand API
   name: Wikipedia / MediaWiki Structured Contents API
+  phrasing_intents:
+  - id: getV2StructuredContentsByName
+    intent: Get structured content by article name
+    question: How do I get the structured content of a Wikipedia article by name?
+  - id: postV2StructuredContentsByName
+    intent: Create structured content by article name
+    question: How do I create structured content for a new article by name?
+  phrasing_ops: 2
   slug: wikipedia-structured-contents-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: (BETA) Structured Contents Snapshot API
   name: Wikipedia / MediaWiki Structured Snapshots API
+  phrasing_intents:
+  - id: getV2SnapshotsStructuredContents
+    intent: List structured content snapshots
+    question: Which structured content snapshots are available for my projects and languages?
+  - id: postV2SnapshotsStructuredContents
+    intent: Create structured content snapshots
+    question: How do I generate structured content snapshots for specific projects?
+  - id: getV2SnapshotsStructuredContentsByIdentifier
+    intent: Get a structured content snapshot
+    question: How do I fetch one structured content snapshot by its identifier?
+  - id: postV2SnapshotsStructuredContentsByIdentifier
+    intent: Get structured contents from a structured contents snapshot
+    question: Can I download structured data from a structured contents snapshot?
+  - id: headV2SnapshotsStructuredContentsByIdentifierDownload
+    intent: Get structured content snapshot download headers
+    question: What size and type is a structured content snapshot download?
+  - id: getV2SnapshotsStructuredContentsByIdentifierDownload
+    intent: Download a structured content snapshot
+    question: How do I download a structured content snapshot file?
+  phrasing_ops: 6
   slug: wikipedia-structured-snapshots-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: The Talk pages API from Wikipedia / MediaWiki — 2 operation(s) for talk pages.
   name: Wikipedia / MediaWiki Talk pages API
+  phrasing_intents:
+  - id: getPageTalkByTitle
+    intent: Get the talk page for a page
+    question: What discussion is on the talk page of a Wikipedia article?
+  - id: getPageTalkByTitleByRevision
+    intent: Get a page's talk page at a revision
+    question: Can I read the talk page for a page as it was at an older revision?
+  phrasing_ops: 2
   slug: wikipedia-talk-pages-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: Wikitext <-> HTML transformation
   name: Wikipedia / MediaWiki Transforms API
+  phrasing_intents:
+  - id: postTransformHtmlToWikitext
+    intent: Convert Parsoid HTML back to wikitext
+    question: How do I turn Parsoid-rendered HTML back into wikitext?
+  - id: postTransformHtmlToWikitextByTitle
+    intent: Convert HTML to wikitext for a page
+    question: Can I convert HTML back to wikitext for a specific page title?
+  - id: postTransformHtmlToWikitextByTitleByRevision
+    intent: Convert Parsoid HTML back to wikitext
+    question: How do I turn a rendered Parsoid HTML version of a page back into wikitext?
+  - id: postTransformWikitextToHtml
+    intent: Convert wikitext to HTML
+    question: How do I render wikitext as HTML?
+  - id: postTransformWikitextToHtmlByTitle
+    intent: Render wikitext into HTML
+    question: How do I render wikitext into HTML to preview it?
+  - id: postTransformWikitextToHtmlByTitleByRevision
+    intent: Render wikitext of a revision into HTML
+    question: How do I preview a specific past revision of a page as HTML?
+  - id: postTransformWikitextToLint
+    intent: Lint wikitext for errors
+    question: How do I check wikitext for lint errors before saving it?
+  - id: postTransformWikitextToLintByTitle
+    intent: Lint wikitext for a page
+    question: Can I lint wikitext against a page's context?
+  phrasing_ops: 10
   slug: wikipedia-transforms-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: The wikidata API from Wikipedia / MediaWiki — 3 operation(s) for wikidata.
   name: Wikipedia / MediaWiki Wikidata API
+  phrasing_intents:
+  - id: getV2WikidataItemsByIdentifier
+    intent: Get a Wikidata item
+    question: What does a Wikidata item Q42 contain?
+  - id: postV2WikidataItemsByIdentifier
+    intent: Create a Wikidata item
+    question: How do I create a new Wikidata item?
+  - id: getV2WikidataPropertiesByIdentifier
+    intent: Get a Wikidata property
+    question: What does a Wikidata property P31 describe?
+  - id: postV2WikidataPropertiesByIdentifier
+    intent: Create a Wikidata property
+    question: How do I create a new Wikidata property?
+  - id: getV2WikidataLabelsByIdentifier
+    intent: Get a Wikidata label
+    question: What label is attached to a Wikidata item or property?
+  - id: postV2WikidataLabelsByIdentifier
+    intent: Create a Wikidata label
+    question: How do I create a Wikidata label for an item or property?
+  phrasing_ops: 6
   slug: wikipedia-wikidata-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: Create/modify page content (action=edit)
   name: Wikipedia / MediaWiki Edit API
+  phrasing_intents:
+  - id: callActionApiPost
+    intent: Edit or upload content via the Action API
+    question: How do I edit a page through the Action API with a CSRF token?
+  phrasing_ops: 1
   slug: wikipedia-edit-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: Media file metadata
   name: Wikipedia / MediaWiki Files API
+  phrasing_intents:
+  - id: getFile
+    intent: Get a file's metadata and download links
+    question: Where can I download a file from Wikimedia Commons?
+  phrasing_ops: 1
   slug: wikipedia-files-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: Page revision history and edit statistics
   name: Wikipedia / MediaWiki History API
+  phrasing_intents:
+  - id: getPageHistory
+    intent: Get a page's edit history
+    question: Who edited a Wikipedia page and when?
+  - id: getPageHistoryCounts
+    intent: Count edits to a page by category
+    question: How many edits has a page had in total?
+  phrasing_ops: 2
   slug: wikipedia-history-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: Page relationships - language and media links
   name: Wikipedia / MediaWiki Links API
+  phrasing_intents:
+  - id: getPageLanguageLinks
+    intent: Get interlanguage links for a page
+    question: Which other-language pages cover the same topic as this one?
+  - id: getPageMediaLinks
+    intent: List media files on a page
+    question: What images or videos are used on a Wikipedia page?
+  phrasing_ops: 2
   slug: wikipedia-links-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
   description: Page metadata, HTML, source, create, update
   name: Wikipedia / MediaWiki Pages API
+  phrasing_intents:
+  - id: getPage
+    intent: Get a wiki page's wikitext
+    question: How do I read the wikitext of a Wikipedia page?
+  - id: updatePage
+    intent: Edit or create a wiki page
+    question: How do I edit an existing Wikipedia page?
+  - id: getPageBare
+    intent: Get a page's metadata without its content
+    question: How do I get a page's metadata without its wikitext?
+  - id: getPageHtml
+    intent: Get a page rendered as HTML
+    question: How do I get the rendered HTML of a Wikipedia page?
+  - id: getPageWithHtml
+    intent: Get a page's metadata and HTML together
+    question: Can I fetch both a page's metadata and its rendered HTML in one call?
+  - id: createPage
+    intent: Create a new wiki page
+    question: How do I create a new Wikipedia page?
+  phrasing_ops: 6
   slug: wikipedia-pages-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
+  conformant_ops: 1
   description: Read-only data retrieval (action=query) — pages, revisions, links, search
   name: Wikipedia / MediaWiki Query API
+  phrasing_intents:
+  - id: callActionApiGet
+    intent: Run a MediaWiki Action API call
+    question: How do I fetch page information from a MediaWiki site?
+  phrasing_ops: 1
   slug: wikipedia-query-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
+  conformant_ops: 3
   description: Individual revision retrieval and comparison
   name: Wikipedia / MediaWiki Revisions API
+  phrasing_intents:
+  - id: getRevision
+    intent: Get a revision with its rendered HTML
+    question: How do I see what a revision looked like rendered as HTML?
+  - id: getRevisionBare
+    intent: Get only a revision's metadata
+    question: Can I fetch just the metadata of a revision without its source?
+  - id: getRevisionSource
+    intent: Get a revision's wikitext source
+    question: Where do I read the raw wikitext of a revision?
+  - id: getRevisionHtml
+    intent: Get a revision rendered as HTML
+    question: How do I get the rendered HTML of a revision?
+  - id: getRevisionWithHtml
+    intent: Get a revision's metadata and rendered HTML
+    question: Can I get both the metadata and rendered HTML of a revision in one call?
+  - id: compareRevisions
+    intent: Compare two revisions of a page
+    question: How do I see the differences between two revisions of the same page?
+  phrasing_ops: 6
   slug: wikipedia-revisions-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
+  conformant_ops: 2
   description: Title and full-text search
   name: Wikipedia / MediaWiki Search API
+  phrasing_intents:
+  - id: searchPages
+    intent: Search page titles and content
+    question: How do I find pages that mention a given term across the wiki?
+  - id: searchTitles
+    intent: Autocomplete page titles
+    question: What page titles start with a given prefix?
+  phrasing_ops: 2
   slug: wikipedia-search-api
 - baseURL: https://en.wikipedia.org/w/api.php
   baseurl_source: declared
+  conformant_ops: 1
   description: SPARQL 1.1 query endpoint
   name: Wikipedia / MediaWiki SPARQL API
+  phrasing_intents:
+  - id: executeSparqlQueryGet
+    intent: Run a SPARQL query against Wikidata
+    question: How do I run a SPARQL query against Wikidata?
+  - id: executeSparqlQueryPost
+    intent: Submit a long SPARQL query in a POST body
+    question: Can I send a very long SPARQL query in the request body?
+  phrasing_ops: 2
   slug: wikipedia-sparql-api
 artifact_total: 317
 collections:
@@ -293,6 +678,11 @@ collections:
   name: MediaWiki Action articles wikidata API
   slug: open-wikipedia-wikidata-api
 common:
+- group: other
+  href: https://artifacts.apis.io/wikipedia/capabilities/wikipedia-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/wikipedia-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/wikipedia/agentic-access/wikipedia-agentic-access.yml
   title: ''
@@ -698,7 +1088,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Wikipedia Finops
+  name: Wikipedia / MediaWiki Finops
   primary_unit: ''
   service_category: ''
   slug: wikipedia-finops
@@ -1222,21 +1612,21 @@ modified: '2026-05-29'
 name: Wikipedia / MediaWiki
 nav: Providers
 network: true
-overview: 'Wikipedia / MediaWiki publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including articles API, batches API, Citation API, and 25 more. Tagged areas include Open Data, Public APIs, Open Knowledge, Encyclopedia, and Knowledge Graph.
+overview: 'Wikipedia / MediaWiki publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including articles API, batches API, Citation API, and 25 more. Tagged areas include Open Data, Public APIs, Open Knowledge, Encyclopedia, and Knowledge Graph.
 
 
   The Wikipedia / MediaWiki catalog on APIs.io includes 6 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Wikipedia / MediaWiki''s developer surface includes authentication, documentation, status page, tooling, engineering blog, and 33 more developer resources.'
+  Wikipedia / MediaWiki''s developer surface includes authentication, documentation, status page, tooling, engineering blog, and 34 more developer resources.'
 plans:
-- name: Wikipedia Plans Pricing
+- name: Wikipedia / MediaWiki Plans Pricing
   plan_count: 2
   slug: wikipedia-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 9
-  name: Wikipedia Rate Limits
+  name: Wikipedia / MediaWiki Rate Limits
   slug: wikipedia-rate-limits
 rules:
 - authorship: generated
@@ -1264,23 +1654,40 @@ rules:
   slug: wikipedia-spectral-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 13.3
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 37.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.0
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 68.0
     catalog_earned_first_party: 8.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 27.3
-    contract_quality: 38.8
+    contract_quality: 42.3
     developer_ergonomics: 42.9
-    discoverability: 83.9
-    operational_transparency: 21.1
-  previous_composite: 42.7
+    discoverability: 76.8
+    operational_transparency: 21.4
+  previous_composite: 42.0
   provenance:
     agentic_access: derived
     contracts:
@@ -1294,8 +1701,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1303,15 +1710,15 @@ score:
 screenshot: https://apis.io/screenshots/wikipedia/wikipedia-2026-06-20T201453.png
 security:
 - kind: authentication
-  name: Wikipedia Authentication
+  name: Wikipedia / MediaWiki Authentication
   slug: wikipedia-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Wikipedia Domain Security
+  name: Wikipedia / MediaWiki Domain Security
   slug: wikipedia-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Wikipedia Vulnerability Disclosure
+  name: Wikipedia / MediaWiki Vulnerability Disclosure
   slug: wikipedia-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: wikipedia

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 980
+- acting_count: 976
   human_in_the_loop: 20
-  name: Sertica Agentic Access
+  name: SERTICA Agentic Access
   operation_count: 3340
   slug: sertica-agentic-access
-  summary_line: 3340 operations · 980 acting · 20 human-in-the-loop
+  summary_line: 3340 operations · 976 acting · 20 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://{sitename}.sertica.com/api
@@ -1455,7 +1459,7 @@ description: 'SERTICA is a maritime fleet and ship management system from RINA (
 finops:
 - has_sources: true
   method: derived
-  name: Sertica Finops
+  name: SERTICA Finops
   primary_unit: ''
   service_category: ''
   slug: sertica-finops
@@ -1466,7 +1470,7 @@ modified: '2026-08-27'
 name: SERTICA
 nav: Providers
 network: true
-overview: 'SERTICA publishes 254 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting Dimensions API, Accounting Dimensions Cache API, Accounts API, and 251 more. Tagged areas include Maritime, Shipping, Fleet Management, Maintenance, and Procurement.
+overview: 'SERTICA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 254 APIs, including Accounting Dimensions API, Accounting Dimensions Cache API, Accounts API, and 251 more. Tagged areas include Maritime, Shipping, Fleet Management, Maintenance, and Procurement.
 
 
   The SERTICA catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -1474,13 +1478,13 @@ overview: 'SERTICA publishes 254 API contracts indexed on the [APIs.io](https://
 
   SERTICA''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, support, and 20 more developer resources.'
 plans:
-- name: Sertica Plans Pricing
+- name: SERTICA Plans Pricing
   plan_count: 0
   slug: sertica-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Sertica Rate Limits
+  name: SERTICA Rate Limits
   slug: sertica-rate-limits
 rules:
 - authorship: generated
@@ -1497,9 +1501,26 @@ rules:
   slug: sertica-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 38.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.04
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -1507,13 +1528,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 18.2
     contract_quality: 53.2
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 46.6
+    operational_transparency: 21.4
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1529,9 +1550,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1539,11 +1560,11 @@ score:
 screenshot: https://apis.io/screenshots/sertica/sertica-2026-06-20T193727.png
 security:
 - kind: authentication
-  name: Sertica Authentication
+  name: SERTICA Authentication
   slug: sertica-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Sertica Domain Security
+  name: SERTICA Domain Security
   slug: sertica-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 4

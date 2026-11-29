@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.0
-  scored_at: '2026-11-06'
+  score: 13.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Real-Time Cryptocurrency derivatives trading platform based in Hong Kong
@@ -85,7 +89,7 @@ overview: 'Bitmex is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Bitmex''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 1
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 37
@@ -101,7 +105,18 @@ rules:
   slug: bitmex-asyncapi-spectral-rules
 score:
   band: emerging
-  composite: 20.5
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 20.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.63
   coverage:
     artifact_dirs: 7
     catalog_earned: 26.5
@@ -115,22 +130,23 @@ score:
     contract_governance: 13.6
     contract_quality: 43.8
     developer_ergonomics: 11.9
-    discoverability: 46.4
-    operational_transparency: 10.5
+    discoverability: 39.3
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 20.5
+  previous_composite: 19.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

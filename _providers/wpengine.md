@@ -19,30 +19,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
-  name: Wpengine Agentic Access
+  name: WP Engine Agentic Access
   operation_count: 60
   slug: wpengine-agentic-access
   summary_line: 60 operations · 29 acting
@@ -115,11 +119,13 @@ apis:
   slug: wpengine-ssh-key-api
 - baseURL: https://api.wpengineapi.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Status API from WP Engine — 1 operation(s) for status.
   name: WP Engine Status API
   slug: wpengine-status-api
 - baseURL: https://api.wpengineapi.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Swagger API from WP Engine — 1 operation(s) for swagger.
   name: WP Engine Swagger API
   slug: wpengine-swagger-api
@@ -445,7 +451,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Wpengine Finops
+  name: WP Engine Finops
   primary_unit: ''
   service_category: ''
   slug: wpengine-finops
@@ -613,7 +619,7 @@ modified: '2026-06-13'
 name: WP Engine
 nav: Providers
 network: true
-overview: 'WP Engine publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account User API, Archive API, and 14 more. Tagged areas include WordPress, Managed Hosting, WordPress Hosting, Site Management, and Digital Experience Platform.
+overview: 'WP Engine publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account API, Account User API, Archive API, and 14 more. Tagged areas include WordPress, Managed Hosting, WordPress Hosting, Site Management, and Digital Experience Platform.
 
 
   The WP Engine catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -621,13 +627,13 @@ overview: 'WP Engine publishes 17 API contracts indexed on the [APIs.io](https:/
 
   WP Engine''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
-- name: Wpengine Plans Pricing
+- name: WP Engine Plans Pricing
   plan_count: 5
   slug: wpengine-plans-pricing
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Wpengine Rate Limits
+  name: WP Engine Rate Limits
   slug: wpengine-rate-limits
 rules:
 - authorship: generated
@@ -643,7 +649,24 @@ rules:
   slug: wpengine-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 29.5
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.21
   coverage:
     artifact_dirs: 20
     catalog_earned: 46.3
@@ -653,13 +676,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 50.6
+    contract_quality: 56.9
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 29.5
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 31.2
   provenance:
     agentic_access: derived
     contracts:
@@ -673,8 +696,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -682,15 +705,15 @@ score:
 screenshot: https://apis.io/screenshots/wpengine/wpengine-2026-06-20T201629.png
 security:
 - kind: authentication
-  name: Wpengine Authentication
+  name: WP Engine Authentication
   slug: wpengine-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Wpengine Domain Security
+  name: WP Engine Domain Security
   slug: wpengine-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Wpengine Vulnerability Disclosure
+  name: WP Engine Vulnerability Disclosure
   slug: wpengine-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: wpengine

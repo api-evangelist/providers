@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -74,6 +78,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/feesable-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/feesable/terms/feesable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/feesable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/feesable/privacy/feesable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/feesable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/feesable/eligibility/feesable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/feesable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/feesable/ai-preferences/feesable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/feesable-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/feesable/data-license/feesable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/feesable-data-license.yml
 created: '2026-07-17'
 description: Feesable is a fintech infrastructure company providing embedded finance and debt capital management (treasury) tooling that connects platforms, lenders, and capital markets. Its Embedded Finance product delivers white-labeled loan origination infrastructure — KYC/KYB verification, credit decisioning, dynamic pricing, fraud detection, and servicing/collections — exposed through APIs, SDKs, and embeddable widgets so SaaS platforms, marketplaces, and B2B lenders can launch embedded lending without building fintech from scratch. Its Debt Capital Management (DCM Engine) product provides institutional-grade treasury management — credit facility modeling, covenant monitoring, borrowing-base calculations, and automated lender/regulatory reporting connected to live portfolio data. Feesable targets GCC markets with Shariah-compliant options and is a portfolio company of 500 Global. The developer surface (APIs, SDKs, sandbox keys, documentation) is partner-gated behind a partnership onboarding
   process rather than publicly self-serve.
@@ -86,13 +115,24 @@ network: true
 overview: 'Feesable is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Embedded Finance, Fintech, Lending, and Loan Origination.
 
 
-  Feesable''s developer surface includes support and 7 more developer resources.'
-random_paper: 7
+  Feesable''s developer surface includes support and 12 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 12.1
+  composite: 13.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 13.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.08
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -100,21 +140,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 12.1
+  previous_composite: 13.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

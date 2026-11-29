@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Quady3D Com Agentic Access
+  name: Quady3D AI Agentic Access
   operation_count: 9
   slug: quady3d-com-agentic-access
   summary_line: 9 operations · 3 acting
@@ -86,7 +90,7 @@ apis:
   description: The Open API API from Quady3D AI — 1 operation(s) for open api.
   name: Quady3D AI Open API
   slug: quady3d-com-open-api-api
-artifact_total: 15
+artifact_total: 16
 common:
 - group: agent
   href: https://artifacts.apis.io/quady3d-com/agentic-access/quady3d-com-agentic-access.yml
@@ -223,6 +227,14 @@ coverage:
   state: unreadable
 created: '2026-11-05'
 description: Quady3D AI provides a cloud-based platform that generates high‑quality 3D models and scene assets from images, text prompts, sketches, or multi‑view inputs. Users can create game props, product visualizations, and virtual environments, then export models directly into Blender or other 3D tools. The service offers tiered credit plans, a creator subscription for unlimited usage, and an API for developers to integrate 3D generation into their applications.
+finops:
+- has_sources: true
+  method: derived
+  name: Quady3D AI Finops
+  primary_unit: seat
+  service_category: ''
+  slug: quady3d-com-finops
+  template: false
 image: https://quady3d.com/assets/marketing/social-cards/v3/pages/home.png
 jsonld:
 - class_count: 9
@@ -234,7 +246,7 @@ modified: '2026-11-05'
 name: Quady3D AI
 nav: Providers
 network: true
-overview: 'Quady3D AI publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Assets API, Jobs API, and 5 more. Tagged areas include Company, Artificial Intelligence, 3D, Generation, and Image.
+overview: 'Quady3D AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Assets API, Jobs API, and 5 more. Tagged areas include Company, Artificial Intelligence, 3D, Generation, and Image.
 
 
   The Quady3D AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -242,10 +254,10 @@ overview: 'Quady3D AI publishes 8 API contracts indexed on the [APIs.io](https:/
 
   Quady3D AI''s developer surface includes changelog, pricing, engineering blog, API reference, authentication, documentation, and 21 more developer resources.'
 plans:
-- name: Quady3D Com Plans Pricing
+- name: Quady3D AI Plans Pricing
   plan_count: 3
   slug: quady3d-com-plans-pricing
-random_paper: 7
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -261,21 +273,46 @@ rules:
   slug: quady3d-com-rules
 score:
   band: developing
-  composite: 46.7
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.22
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 65.8
+    artifact_dirs: 29
+    catalog_earned: 68.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 49.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 51.0
+    contract_quality: 57.6
     developer_ergonomics: 44.5
-    discoverability: 66.1
-    operational_transparency: 15.8
+    discoverability: 73.2
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,20 +328,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Quady3D Com Authentication
+  name: Quady3D AI Authentication
   slug: quady3d-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Quady3D Com Domain Security
+  name: Quady3D AI Domain Security
   slug: quady3d-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1

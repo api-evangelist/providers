@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.0
-  scored_at: '2026-11-06'
+  score: 50.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 101
   human_in_the_loop: 0
-  name: Apiverve Agentic Access
+  name: APIVerve Agentic Access
   operation_count: 367
   slug: apiverve-agentic-access
   summary_line: 367 operations · 101 acting
@@ -205,8 +209,65 @@ apis:
   description: The Weather API from APIVerve — 8 operation(s) for weather.
   name: APIVerve Weather API
   slug: apiverve-weather-api
-artifact_total: 43
+artifact_total: 45
 common:
+- group: commercial
+  href: https://artifacts.apis.io/apiverve/finops/apiverve-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/apiverve-finops.yml
+- group: design
+  href: https://artifacts.apis.io/apiverve/rules/apiverve-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/apiverve-rules.yml
+- group: design
+  href: https://artifacts.apis.io/apiverve/vocabulary/apiverve-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/apiverve-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/apiverve/changelog/apiverve-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/apiverve-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://apiverve.com/security
+- group: other
+  href: https://artifacts.apis.io/apiverve/hosts/apiverve-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apiverve-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/apiverve/integrations/apiverve-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/apiverve-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/apiverve/vendors/apiverve-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/apiverve-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://apiverve.com/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://apiverve.com/marketplace/news
+- group: auth
+  href: https://artifacts.apis.io/apiverve/security/apiverve-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/apiverve-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/apiverve/security/apiverve-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/apiverve-vulnerability-disclosure.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -378,12 +439,42 @@ common:
   title: ''
   type: IncidentNotification
   url: https://evlarsoft.com/legal/data-processing
+- group: commercial
+  href: https://artifacts.apis.io/apiverve/terms/apiverve-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apiverve-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apiverve/privacy/apiverve-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apiverve-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apiverve/compliance/apiverve-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/apiverve-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/apiverve/eligibility/apiverve-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apiverve-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apiverve/ai-preferences/apiverve-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apiverve-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apiverve/data-license/apiverve-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apiverve-data-license.yml
 created: '2026-09-19'
 description: An agent-native API marketplace exposing 300+ (367+ enumerated) ready-made REST APIs behind a single API key with a uniform JSON envelope. Offers REST, an alpha GraphQL gateway, OpenAPI + Postman contracts, a self-hosted apis.json, an llms.txt, and a hosted remote MCP server that turns the whole catalog into agent tools.
 finops:
 - has_sources: true
   method: derived
-  name: Apiverve Finops
+  name: APIVerve Finops
   primary_unit: credits
   service_category: ''
   slug: apiverve-finops
@@ -398,24 +489,24 @@ modified: '2026-10-06'
 name: APIVerve
 nav: Providers
 network: true
-overview: 'APIVerve publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI/Computer Vision API, Astrology API, Calendar API, and 28 more. Tagged areas include API Marketplace, REST, JSON, GraphQL, and OpenAPI.
+overview: 'APIVerve publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including AI/Computer Vision API, Astrology API, Calendar API, and 28 more. Tagged areas include API Marketplace, REST, JSON, GraphQL, and OpenAPI.
 
 
   The APIVerve catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  APIVerve''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
+  APIVerve''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 49 more developer resources.'
 plans:
-- name: Apiverve Plans Pricing
+- name: APIVerve Plans Pricing
   plan_count: 5
   slug: apiverve-plans-pricing
-- name: Apiverve Price Estimates
+- name: APIVerve Price Estimates
   plan_count: 0
   slug: apiverve-price-estimates
-random_paper: 2
+random_paper: 8
 rate_limits:
-- limit_count: 0
-  name: Apiverve Rate Limits
+- limit_count: 8
+  name: APIVerve Rate Limits
   slug: apiverve-rate-limits
 rules:
 - authorship: generated
@@ -431,24 +522,41 @@ rules:
     warn: 4
   slug: apiverve-rules
 score:
-  band: developing
-  composite: 51.3
+  band: exemplar
+  composite: 75.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.2
+      facet: regulatory
+      mean: 15.1
+      score: 43.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.72
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 56.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    artifact_dirs: 46
+    catalog_earned: 69.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.8
+  delta: 0.0
   facets:
-    access_clarity: 61.8
-    contract_governance: 18.2
-    contract_quality: 52.7
-    developer_ergonomics: 60.1
-    discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 64.1
+    access_clarity: 100.0
+    contract_governance: 22.0
+    contract_quality: 57.3
+    developer_ergonomics: 85.1
+    discoverability: 83.3
+    operational_transparency: 76.2
+  previous_composite: 75.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -464,30 +572,38 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 43.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/apiverve/apiverve-2026-10-11T095934.png
 security:
 - kind: authentication
-  name: Apiverve Authentication
+  name: APIVerve Authentication
   slug: apiverve-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Apiverve Domain Security
+  name: APIVerve Domain Security
   slug: apiverve-domain-security
-  summary_line: TLSv1.2 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: APIVerve Vulnerability Disclosure
+  slug: apiverve-vulnerability-disclosure
+  summary_line: no policy recorded
+- kind: trust-center
+  name: APIVerve Trust Center
+  slug: apiverve-trust-center
+  summary_line: ISO 27001, GDPR
 skill_count: 3
 skills:
-- name: Domain intelligence sweep with APIVerve
+- name: domain-intelligence-sweep-with-apiverve
   slug: apiverve-domain-intelligence
-- name: IP risk & geolocation check with APIVerve
+- name: ip-risk-geolocation-check-with-apiverve
   slug: apiverve-ip-risk-check
-- name: Validate a signup with APIVerve
+- name: validate-a-signup-with-apiverve
   slug: apiverve-validate-signup
 slug: apiverve
 tags:
@@ -498,7 +614,7 @@ tags:
 - OpenAPI
 - Postman
 - MCP
-- Llms.txt
+- llms.txt
 - Agent-Native
 - APIKeys
 - IP Geolocation

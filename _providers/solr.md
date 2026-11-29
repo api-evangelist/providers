@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Solr Agentic Access
+  name: Apache Solr Agentic Access
   operation_count: 14
   slug: solr-agentic-access
   summary_line: 14 operations · 10 acting
@@ -164,14 +168,14 @@ modified: '2026-05-11'
 name: Apache Solr
 nav: Providers
 network: true
-overview: 'Apache Solr publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collections API, CollectionsAdminHandler API, Config API, and 5 more. Tagged areas include Search, Enterprise Search, Full-Text Search, Open Source, and Lucene.
+overview: 'Apache Solr publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Collections API, CollectionsAdminHandler API, Config API, and 5 more. Tagged areas include Search, Enterprise Search, Full-Text Search, Open Source, and Lucene.
 
 
   The Apache Solr catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Apache Solr''s developer surface includes authentication, documentation, GitHub presence, engineering blog, and 6 more developer resources.'
-random_paper: 16
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -187,9 +191,26 @@ rules:
   slug: solr-rules
 score:
   band: emerging
-  composite: 24.9
+  composite: 26.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.09
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -199,11 +220,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 40.4
+    contract_quality: 46.0
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 15.8
-  previous_composite: 24.9
+    operational_transparency: 14.3
+  previous_composite: 26.1
   provenance:
     agentic_access: derived
     contracts:
@@ -217,8 +238,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -226,15 +247,15 @@ score:
 screenshot: https://apis.io/screenshots/solr/solr-2026-06-20T194151.png
 security:
 - kind: authentication
-  name: Solr Authentication
+  name: Apache Solr Authentication
   slug: solr-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Solr Domain Security
+  name: Apache Solr Domain Security
   slug: solr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Solr Vulnerability Disclosure
+  name: Apache Solr Vulnerability Disclosure
   slug: solr-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: solr

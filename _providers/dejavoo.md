@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'Dejavoo / iPOSpays APIs as documented publicly on Dejavoo Developer Central (Theneo): iPOSpays iposTransact (sale, preauth, refund, void, tip adjust, ticket, settle batch), recurring-payment subscript'
@@ -261,6 +265,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/dejavoo2006/
+- group: commercial
+  href: https://artifacts.apis.io/dejavoo/terms/dejavoo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dejavoo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dejavoo/privacy/dejavoo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dejavoo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dejavoo/eligibility/dejavoo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dejavoo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dejavoo/data-license/dejavoo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dejavoo-data-license.yml
 created: '2026-11-05'
 description: Dejavoo (Dejavoo Systems, dejavoo.io) is a payment technology company that builds Android and Linux payment terminals (P, QD and Z families), terminal applications, DejaPayPro POS, and the iPOSpays omni-commerce gateway with hosted payment pages, virtual terminal, recurring payments, payment links, tokenization and L2/L3 data enrichment. For ISVs and developers it publishes iPOSpays Developer Central, documenting the SPIn semi-integration API for connecting Dejavoo terminals to POS systems, Freedom to Design.js, Hosted Payment Page, Tap to Pay on Android, peripheral SDKs, FEED, OnBoard and Batch Report APIs. Dejavoo sells through ISO and reseller partners and expanded into Israel through its acquisition of Z-Credit.
 image: https://dejavoo.io/wp-content/uploads/elementor/thumbs/Dejavoo_Logo-Top-Icon_purple-RGB_R-rkeug1u91p1yt7db7vrga67he6dnuhlk9tq7wsxqmu.webp
@@ -299,12 +323,12 @@ overview: 'Dejavoo is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The Dejavoo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dejavoo''s developer surface includes changelog, sandbox, authentication, pricing, getting-started guide, documentation, API reference, and 38 more developer resources.'
+  Dejavoo''s developer surface includes changelog, sandbox, authentication, pricing, getting-started guide, documentation, API reference, and 42 more developer resources.'
 plans:
 - name: Dejavoo Plans Pricing
   plan_count: 0
   slug: dejavoo-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Dejavoo Rate Limits
@@ -324,21 +348,40 @@ rules:
   slug: dejavoo-rules
 score:
   band: developing
-  composite: 47.3
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    base: 49.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.31
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 25.2
+    contract_quality: 28.9
     developer_ergonomics: 73.2
-    discoverability: 64.3
-    operational_transparency: 42.1
+    discoverability: 82.1
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.3
   provenance:
     conformance: first-party
     contracts:
@@ -354,8 +397,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

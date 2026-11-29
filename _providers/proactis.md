@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: Configure the accounting structures that spend is coded against — departments, cost centers, cost accounts and cost dimensions, plus department addresses. Master data, so records are created with POST
@@ -208,6 +212,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.proactis.com/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/proactis/privacy/proactis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/proactis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/proactis/compliance/proactis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/proactis-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/proactis/eligibility/proactis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/proactis-eligibility.yml
 created: '2026-03-16'
 description: 'Proactis is a source-to-pay software provider whose platform covers eSourcing, contract management, supplier management, purchase-to-pay, marketplace and accounts payable automation for mid-market and public-sector organisations. Its developer surface is a set of ten separate REST APIs — accounting, contract, eInvoice, invoice, order, receipt, requisition, supplier, timecard and user — documented at docs.proactis.com and deployed across four regional environments (EU, NL, UK and US), each with a paired UAT and production estate. The APIs are standards-based rather than proprietary: transactional documents move as cXML, electronic invoices as UBL 2.1, identity and department master roles as SCIM 2.0, and timecards as HR-XML, all behind OAuth 2.0 client-credentials tokens paired with a fixed API key. Proactis also pushes transactional documents outbound to customer-configured endpoints. Access is gated: credentials are issued only by Proactis support, and no machine-readable
   contract is published.'
@@ -231,12 +250,12 @@ overview: 'Proactis is listed with 10 APIs on the [APIs.io](https://apis.io/) ne
   The Proactis catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Proactis'' developer surface includes documentation, API reference, getting-started guide, authentication, changelog, release notes, sandbox, and 22 more developer resources.'
+  Proactis'' developer surface includes documentation, API reference, getting-started guide, authentication, changelog, release notes, sandbox, and 25 more developer resources.'
 plans:
 - name: Proactis Plans Pricing
   plan_count: 0
   slug: proactis-plans-pricing
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: Proactis Rate Limits
@@ -248,9 +267,20 @@ scopes:
   summary_line: 6 scopes · clientCredentials
 score:
   band: developing
-  composite: 52.5
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 49.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.18
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -258,13 +288,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 50.5
     developer_ergonomics: 64.3
     discoverability: 78.6
-    operational_transparency: 57.9
-  previous_composite: 52.5
+    operational_transparency: 54.8
+  previous_composite: 52.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -273,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -305,7 +335,7 @@ tags:
 - E-Invoicing
 - Accounts Payable
 - Supplier Management
-- eSourcing
+- E-sourcing
 - cXML
 - UBL
 - SCIM

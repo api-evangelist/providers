@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API reference page not found
@@ -103,6 +107,31 @@ common:
   title: ''
   type: Support
   url: https://artyfile.com/
+- group: commercial
+  href: https://artifacts.apis.io/artyfile-com/terms/artyfile-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/artyfile-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/artyfile-com/privacy/artyfile-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/artyfile-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/artyfile-com/eligibility/artyfile-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/artyfile-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/artyfile-com/ai-preferences/artyfile-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/artyfile-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/artyfile-com/data-license/artyfile-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/artyfile-com-data-license.yml
 created: '2026-11-01'
 description: 'Premium music licensing platform: exclusive recordings by real orchestras and musicians, including the London Symphony Orchestra at Abbey Road Studios. Lifetime worldwide sync + master licenses from €29.90, plus fractional master-rights ownership via Limited Editions.'
 image: https://media.artyfile.com/media/cf/30/2f/1764608728/artyfile-logo100.png
@@ -118,36 +147,53 @@ network: true
 overview: 'Artyfile is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Music Licensing, Sync Licensing, master use license, and orchestral recording.
 
 
-  Artyfile''s developer surface includes engineering blog, pricing, support, and 9 more developer resources.'
+  Artyfile''s developer surface includes engineering blog, pricing, support, and 14 more developer resources.'
 plans:
-- name: Artyfile Com Plans Pricing
+- name: Artyfile Plans Pricing
   plan_count: 2
   slug: artyfile-com-plans-pricing
-random_paper: 4
+random_paper: 6
 scopes:
-- name: Artyfile Com Scopes
+- name: Artyfile Scopes
   scope_count: 0
   slug: artyfile-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 15.3
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 20.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.78
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 65.0
+    developer_ergonomics: 7.1
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 19.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 20.8
   provenance:
     conformance: unknown
     mcp: first-party
@@ -156,9 +202,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -166,11 +212,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Artyfile Com Authentication
+  name: Artyfile Authentication
   slug: artyfile-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Artyfile Com Domain Security
+  name: Artyfile Domain Security
   slug: artyfile-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: artyfile-com

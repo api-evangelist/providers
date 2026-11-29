@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/modern-age-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/modern-age/terms/modern-age-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/modern-age-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/modern-age/privacy/modern-age-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modern-age-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/modern-age/eligibility/modern-age-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/modern-age-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/modern-age/data-license/modern-age-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/modern-age-data-license.yml
 created: '2026-07-17'
 description: Modern Age is a longevity-focused health and wellness clinic based on New York City's Upper East Side. It provides proactive aging interventions including comprehensive Aging Wellness Assessments (blood work, bone-density scans, cognitive testing, and clinician consultation), IV drip therapies, vitamin injections, hormone therapy, medically supervised weight loss, and aesthetic skin and hair treatments. Backed by GV (Google Ventures), the company blends clinical diagnostics with wellness services to help members understand and proactively slow the aging process. Modern Age is a consumer health clinic and does not currently publish a public developer API or documentation surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/modern-age.png
@@ -76,13 +100,24 @@ network: true
 overview: 'Modern Age is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Life Sciences, Health, Wellness, and Longevity.
 
 
-  Modern Age''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 7
+  Modern Age''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 3
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 12.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.33
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +125,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.3
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

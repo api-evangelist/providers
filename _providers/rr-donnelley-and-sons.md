@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 8
 common:
@@ -140,6 +144,21 @@ common:
   title: ''
   type: Login
   url: https://connectone.rrd.com/
+- group: commercial
+  href: https://artifacts.apis.io/rr-donnelley-and-sons/terms/rr-donnelley-and-sons-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rr-donnelley-and-sons-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rr-donnelley-and-sons/eligibility/rr-donnelley-and-sons-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rr-donnelley-and-sons-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/rr-donnelley-and-sons/data-license/rr-donnelley-and-sons-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rr-donnelley-and-sons-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: RRD's own API help page (intl.rrd.com/Help, indexed publicly as "RR Donnelley API" and stating that customer-facing APIs require a Username and APIKey header) refuses TCP 443 from two independent networks, api.rrd.com resolves to 162.27.32.131 with ports 443 and 80 filtered, and the ConnectOne customer storefront answers 401 on every path — the API exists but only contracted customers can read a byte of it.
@@ -177,9 +196,9 @@ overview: 'RR Donnelley And Sons is profiled on the [APIs.io](https://apis.io/) 
   The RR Donnelley And Sons catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  RR Donnelley And Sons'' developer surface includes documentation, engineering blog, support, and 19 more developer resources.'
+  RR Donnelley And Sons'' developer surface includes documentation, engineering blog, support, and 22 more developer resources.'
 plans:
-- name: Rr Donnelley And Sons Plans Pricing
+- name: RR Donnelley And Sons Plans Pricing
   plan_count: 0
   slug: rr-donnelley-and-sons-plans-pricing
 press:
@@ -198,10 +217,10 @@ press:
 - date: ''
   title: 'RRD Survey: Marketers Embrace Technology to ...'
   url: https://www.businesswire.com/news/home/20240411726617/en/RRD-Survey-Marketers-Embrace-Technology-to-Strategically-Integrate-Print-and-Digital
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Rr Donnelley And Sons Rate Limits
+  name: RR Donnelley And Sons Rate Limits
   slug: rr-donnelley-and-sons-rate-limits
 rules:
 - authorship: generated
@@ -217,9 +236,20 @@ rules:
   slug: rr-donnelley-and-sons-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 28.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.22
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
@@ -227,13 +257,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 48.9
     contract_governance: 41.7
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 28.7
+    operational_transparency: 9.5
+  previous_composite: 30.2
   provenance:
     conformance: first-party
   regulatory:
@@ -242,8 +272,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -252,15 +282,15 @@ score:
 screenshot: https://apis.io/screenshots/rr-donnelley-and-sons/rr-donnelley-and-sons-2026-06-20T193234.png
 security:
 - kind: domain-security
-  name: Rr Donnelley And Sons Domain Security
+  name: RR Donnelley And Sons Domain Security
   slug: rr-donnelley-and-sons-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Rr Donnelley And Sons Vulnerability Disclosure
+  name: RR Donnelley And Sons Vulnerability Disclosure
   slug: rr-donnelley-and-sons-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Rr Donnelley And Sons Trust Center
+  name: RR Donnelley And Sons Trust Center
   slug: rr-donnelley-and-sons-trust-center
   summary_line: ISO/IEC 27001, SOC 1 Type 2, SOC 2 Type 2, SOC 2 + HITRUST, PCI DSS, ISO 22301:2019, Cyber Essentials Plus
 slug: rr-donnelley-and-sons

@@ -17,38 +17,42 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.4
-  scored_at: '2026-11-06'
+  score: 64.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 553
-  human_in_the_loop: 166
-  name: Cm Com Agentic Access
-  operation_count: 1092
+- acting_count: 540
+  human_in_the_loop: 16
+  name: CM.com Agentic Access
+  operation_count: 1078
   slug: cm-com-agentic-access
-  summary_line: 1092 operations · 553 acting · 166 human-in-the-loop
+  summary_line: 1078 operations · 540 acting · 16 human-in-the-loop
 api_count: 52
 apis:
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalreseller.nl/webservices
+  baseurl_source: contract
   description: The AddContact API from CM.com — 1 operation(s) for addcontact.
   name: CM.com Add Contact API
   slug: cm-com-addcontact-api
@@ -82,8 +86,8 @@ apis:
   description: Manage archive
   name: CM.com Archive API
   slug: cm-com-archive-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://api.ticketing.cm.com/partnerapi/v1.0
+  baseurl_source: contract
   description: The Auth API from CM.com — 1 operation(s) for auth.
   name: CM.com Auth API
   slug: cm-com-auth-api
@@ -107,8 +111,8 @@ apis:
   description: Bank Transfer payment method allows customers to pay by transferring funds directly from their bank account.
   name: CM.com Bank Transfer API
   slug: cm-com-banktransfer-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://api.ticketing.cm.com/partnerapi/v1.0
+  baseurl_source: contract
   description: The Barcodes API from CM.com — 1 operation(s) for barcodes.
   name: CM.com Barcodes API
   slug: cm-com-barcodes-api
@@ -127,23 +131,23 @@ apis:
   description: Updates sent to the `callbackUrl` provided when creating a transaction
   name: CM.com Callbacks API
   slug: cm-com-callbacks-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: http://api.cm.com
+  baseurl_source: contract
   description: The Campaign API from CM.com — 3 operation(s) for campaign.
   name: CM.com Campaign API
   slug: cm-com-campaign-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: http://api.cm.com
+  baseurl_source: contract
   description: The CampaignTags API from CM.com — 3 operation(s) for campaigntags.
   name: CM.com Campaign Tags API
   slug: cm-com-campaigntags-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalreseller.nl/webservices
+  baseurl_source: contract
   description: The CancelCompleteReservation API from CM.com — 1 operation(s) for cancelcompletereservation.
   name: CM.com Cancel Complete Reservation API
   slug: cm-com-cancelcompletereservation-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalreseller.nl/webservices
+  baseurl_source: contract
   description: The CancelReservation API from CM.com — 1 operation(s) for cancelreservation.
   name: CM.com Cancel Reservation API
   slug: cm-com-cancelreservation-api
@@ -162,8 +166,8 @@ apis:
   description: The Channels API from CM.com — 23 operation(s) for channels.
   name: CM.com Channels API
   slug: cm-com-channels-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalreseller.nl/webservices
+  baseurl_source: contract
   description: The CheckContact API from CM.com — 1 operation(s) for checkcontact.
   name: CM.com Check Contact API
   slug: cm-com-checkcontact-api
@@ -182,8 +186,8 @@ apis:
   description: The Company Profile API from CM.com — 6 operation(s) for company profile.
   name: CM.com Company Profile API
   slug: cm-com-company-profile-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalreseller.nl/webservices
+  baseurl_source: contract
   description: The CompleteReservation API from CM.com — 1 operation(s) for completereservation.
   name: CM.com Complete Reservation API
   slug: cm-com-completereservation-api
@@ -192,8 +196,8 @@ apis:
   description: Configure how transactions behave, such as which image quality checks are enforced for document scans.
   name: CM.com Configuration API
   slug: cm-com-configuration-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://core-node-h3cjyx4jzq-ez.a.run.app
+  baseurl_source: contract
   description: Connect the customer to the adapter they configured in the Connect product
   name: CM.com Connect API
   slug: cm-com-connect-api
@@ -207,13 +211,13 @@ apis:
   description: The Conversations API from CM.com — 7 operation(s) for conversations.
   name: CM.com Conversations API
   slug: cm-com-conversations-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalreseller.nl/webservices
+  baseurl_source: contract
   description: The CreateCompleteReservation API from CM.com — 1 operation(s) for createcompletereservation.
   name: CM.com Create Complete Reservation API
   slug: cm-com-createcompletereservation-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalreseller.nl/webservices
+  baseurl_source: contract
   description: The CreateReservation API from CM.com — 1 operation(s) for createreservation.
   name: CM.com Create Reservation API
   slug: cm-com-createreservation-api
@@ -222,8 +226,8 @@ apis:
   description: The Customer products API from CM.com — 5 operation(s) for customer products.
   name: CM.com Customer products API
   slug: cm-com-customer-products-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://api.ticketing.cm.com/partnerapi/v1.0
+  baseurl_source: contract
   description: The Customerdata API from CM.com — 1 operation(s) for customerdata.
   name: CM.com Customerdata API
   slug: cm-com-customerdata-api
@@ -312,43 +316,43 @@ apis:
   description: The Flow Builder API from CM.com — 1 operation(s) for flow builder.
   name: CM.com Flow Builder API
   slug: cm-com-flow-builder-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: http://api.cm.com
+  baseurl_source: contract
   description: The FromAddress API from CM.com — 2 operation(s) for fromaddress.
   name: CM.com From Address API
   slug: cm-com-fromaddress-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: http://api.cm.com
+  baseurl_source: contract
   description: The FromDomains API from CM.com — 3 operation(s) for fromdomains.
   name: CM.com From Domains API
   slug: cm-com-fromdomains-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalreseller.nl/webservices
+  baseurl_source: contract
   description: The GetAvailability API from CM.com — 1 operation(s) for getavailability.
   name: CM.com Get Availability API
   slug: cm-com-getavailability-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalreseller.nl/webservices
+  baseurl_source: contract
   description: The GetAvailableUsers API from CM.com — 1 operation(s) for getavailableusers.
   name: CM.com Get Available Users API
   slug: cm-com-getavailableusers-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalticket.com/webservices/scanapi
+  baseurl_source: contract
   description: The GetBarcodeStatus API from CM.com — 1 operation(s) for getbarcodestatus.
   name: CM.com Get Barcode Status API
   slug: cm-com-getbarcodestatus-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalticket.com/webservices/scanapi
+  baseurl_source: contract
   description: The GetGroupReservations API from CM.com — 1 operation(s) for getgroupreservations.
   name: CM.com Get Group Reservations API
   slug: cm-com-getgroupreservations-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalreseller.nl/webservices
+  baseurl_source: contract
   description: The GetTicketTypes API from CM.com — 1 operation(s) for gettickettypes.
   name: CM.com Get Ticket Types API
   slug: cm-com-gettickettypes-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalticket.com/webservices/scanapi
+  baseurl_source: contract
   description: The GetTurnover API from CM.com — 1 operation(s) for getturnover.
   name: CM.com Get Turnover API
   slug: cm-com-getturnover-api
@@ -364,6 +368,7 @@ apis:
   slug: cm-com-googlesbusinessmessages-api
 - baseURL: https://api.cm.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Service health check endpoints
   name: CM.com Health API
   slug: cm-com-health-api
@@ -432,13 +437,13 @@ apis:
   description: The Line API from CM.com — 5 operation(s) for line.
   name: CM.com Line API
   slug: cm-com-line-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: http://api.cm.com
+  baseurl_source: contract
   description: The Mail API from CM.com — 3 operation(s) for mail.
   name: CM.com Mail API
   slug: cm-com-mail-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: http://api.cm.com
+  baseurl_source: contract
   description: The Mailing API from CM.com — 2 operation(s) for mailing.
   name: CM.com Mailing API
   slug: cm-com-mailing-api
@@ -582,8 +587,8 @@ apis:
   description: The Regulations API from CM.com — 1 operation(s) for regulations.
   name: CM.com Regulations API
   slug: cm-com-regulations-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalticket.com/webservices/scanapi
+  baseurl_source: contract
   description: The ReleaseCapacity API from CM.com — 1 operation(s) for releasecapacity.
   name: CM.com Release Capacity API
   slug: cm-com-releasecapacity-api
@@ -672,8 +677,8 @@ apis:
   description: Machine-to-machine service token management
   name: CM.com Service tokens API
   slug: cm-com-service-tokens-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalticket.com/webservices/scanapi
+  baseurl_source: contract
   description: The SetBarcodeStatus API from CM.com — 1 operation(s) for setbarcodestatus.
   name: CM.com Set Barcode Status API
   slug: cm-com-setbarcodestatus-api
@@ -737,8 +742,8 @@ apis:
   description: The Suppressions API from CM.com — 3 operation(s) for suppressions.
   name: CM.com Suppressions API
   slug: cm-com-suppressions-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: http://api.cm.com
+  baseurl_source: contract
   description: The Template API from CM.com — 5 operation(s) for template.
   name: CM.com Template API
   slug: cm-com-template-api
@@ -777,13 +782,13 @@ apis:
   description: The Twitter API from CM.com — 5 operation(s) for twitter.
   name: CM.com Twitter API
   slug: cm-com-twitter-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: http://api.cm.com
+  baseurl_source: contract
   description: The Unsubscription API from CM.com — 2 operation(s) for unsubscription.
   name: CM.com Unsubscription API
   slug: cm-com-unsubscription-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: https://globalticket.com/webservices/scanapi
+  baseurl_source: contract
   description: The UpdateReservation API from CM.com — 1 operation(s) for updatereservation.
   name: CM.com Update Reservation API
   slug: cm-com-updatereservation-api
@@ -832,8 +837,8 @@ apis:
   description: The Voices API from CM.com — 2 operation(s) for voices.
   name: CM.com Voices API
   slug: cm-com-voices-api
-- baseURL: https://api.cm.com
-  baseurl_source: declared
+- baseURL: http://api.cm.com
+  baseurl_source: contract
   description: The Webhook API from CM.com — 3 operation(s) for webhook.
   name: CM.com Webhook API
   slug: cm-com-webhook-api
@@ -882,7 +887,7 @@ apis:
   description: The Whats App API from CM.com — 37 operation(s) for whats app.
   name: CM.com Whats App API
   slug: cm-com-whats-app-api
-artifact_total: 322
+artifact_total: 382
 asyncapis:
 - description: ''
   name: Cm Com Webhooks
@@ -1117,17 +1122,25 @@ common:
   title: ''
   type: Newsroom
   url: https://www.cm.com/press/
+- group: other
+  href: https://artifacts.apis.io/cm-com/compliance/cm-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cm-com-compliance.yml
 created: '2026-10-13'
 description: CM.com is a Dutch CPaaS and commerce company providing APIs for business messaging (SMS, WhatsApp, RCS, email), voice, payments, identity verification, electronic signing, live-event ticketing and customer engagement.
 finops:
 - has_sources: true
   method: derived
-  name: Cm Com Finops
+  name: CM.com Finops
   primary_unit: ''
   service_category: ''
   slug: cm-com-finops
   template: true
 json_schemas:
+- name: AnalyticsReportSubscription
+  property_count: 12
+  slug: cm-com-analytics-report-subscription
 - name: Available Numbers
   property_count: 9
   slug: cm-com-api-available-numbers
@@ -1227,6 +1240,9 @@ json_schemas:
 - name: Voice Account
   property_count: 8
   slug: cm-com-api-voice-account
+- name: Archive
+  property_count: 7
+  slug: cm-com-archive
 - name: AuthorizeGooglePayTransaction
   property_count: 4
   slug: cm-com-authorize-google-pay-transaction
@@ -1239,6 +1255,15 @@ json_schemas:
 - name: CardPaymentV2
   property_count: 9
   slug: cm-com-card-payment-v2
+- name: CheckoutPayments
+  property_count: 1
+  slug: cm-com-checkout-payments
+- name: ClientCreate
+  property_count: 8
+  slug: cm-com-client-create
+- name: Client
+  property_count: 7
+  slug: cm-com-client
 - name: CM.Data.Core.Profiles.Api.Models.ApiProfileExport
   property_count: 4
   slug: cm-com-cm-data-core-profiles-api-models-api-profile-export
@@ -1260,9 +1285,45 @@ json_schemas:
 - name: CM.Email.EmailValidation.Api.Models.ApiEmailAddressValidation
   property_count: 3
   slug: cm-com-cm-email-email-validation-api-models-api-email-address-validation
+- name: CM.Platform.Channels.Models.ApiSettings.ApiMTRecipientCountryFilterConfigurationResponse
+  property_count: 3
+  slug: cm-com-cm-platform-channels-models-api-settings-api-mtrecipient-country-filter-configuration-response
+- name: CM.Platform.Channels.Models.ApiSettings.ApiRateLimitingConfigurationResponse
+  property_count: 2
+  slug: cm-com-cm-platform-channels-models-api-settings-api-rate-limiting-configuration-response
+- name: CM.Platform.Channels.Models.ApiSettings.ApiSmssAccountHttp
+  property_count: 11
+  slug: cm-com-cm-platform-channels-models-api-settings-api-smss-account-http
+- name: CM.Platform.Channels.Models.ApiSettings.ApiSmssAccountSmpp
+  property_count: 20
+  slug: cm-com-cm-platform-channels-models-api-settings-api-smss-account-smpp
+- name: CM.Platform.Channels.Models.ApiSettings.ApiStatusReportsConfigurationResponse
+  property_count: 9
+  slug: cm-com-cm-platform-channels-models-api-settings-api-status-reports-configuration-response
+- name: CM.Platform.Channels.Models.ChannelTypes.Abc.ApiAbcAccount
+  property_count: 9
+  slug: cm-com-cm-platform-channels-models-channel-types-abc-api-abc-account
+- name: CM.Platform.Channels.Models.ChannelTypes.Facebook.ApiFacebookAccount
+  property_count: 7
+  slug: cm-com-cm-platform-channels-models-channel-types-facebook-api-facebook-account
+- name: CM.Platform.Channels.Models.ChannelTypes.Facebook.ApiFacebookConnectionBase
+  property_count: 14
+  slug: cm-com-cm-platform-channels-models-channel-types-facebook-api-facebook-connection-base
+- name: CM.Platform.Channels.Models.ChannelTypes.Facebook.ApiFacebookConnection
+  property_count: 18
+  slug: cm-com-cm-platform-channels-models-channel-types-facebook-api-facebook-connection
 - name: CM.Platform.Channels.Models.ChannelTypes.GooglesBusinessMessages.ApiGooglesBusinessMessagesAgent
   property_count: 23
   slug: cm-com-cm-platform-channels-models-channel-types-googles-business-messages-api-googles-business-messages-agent
+- name: CM.Platform.Channels.Models.ChannelTypes.Instagram.ApiInstagramAccount
+  property_count: 7
+  slug: cm-com-cm-platform-channels-models-channel-types-instagram-api-instagram-account
+- name: CM.Platform.Channels.Models.ChannelTypes.Instagram.ApiInstagramConnectionBase
+  property_count: 15
+  slug: cm-com-cm-platform-channels-models-channel-types-instagram-api-instagram-connection-base
+- name: CM.Platform.Channels.Models.ChannelTypes.Instagram.ApiInstagramConnection
+  property_count: 19
+  slug: cm-com-cm-platform-channels-models-channel-types-instagram-api-instagram-connection
 - name: CM.Platform.Channels.Models.ChannelTypes.MobilePush.ApiMobilePushApplication
   property_count: 22
   slug: cm-com-cm-platform-channels-models-channel-types-mobile-push-api-mobile-push-application
@@ -1278,6 +1339,30 @@ json_schemas:
 - name: CM.Platform.Channels.Models.ChannelTypes.WhatsApp.ApiWhatsAppTemplateResponse
   property_count: 29
   slug: cm-com-cm-platform-channels-models-channel-types-whats-app-api-whats-app-template-response
+- name: CM.Platform.Channels.Models.Channels.ChannelConfiguration.ApiChannelConfigurationResponse
+  property_count: 4
+  slug: cm-com-cm-platform-channels-models-channels-channel-configuration-api-channel-configuration-response
+- name: CM.Platform.Channels.Models.Channels.ChannelConfiguration.ApiChannelConfigurations
+  property_count: 2
+  slug: cm-com-cm-platform-channels-models-channels-channel-configuration-api-channel-configurations
+- name: CM.Platform.Channels.Models.Channels.ChannelConfiguration.ApiChannelEmailConfigurationResponse
+  property_count: 5
+  slug: cm-com-cm-platform-channels-models-channels-channel-configuration-api-channel-email-configuration-response
+- name: CM.Platform.Channels.Models.Channels.ChannelConfiguration.ApiChannelEventWebHookConfigurationResponse
+  property_count: 5
+  slug: cm-com-cm-platform-channels-models-channels-channel-configuration-api-channel-event-web-hook-configuration-response
+- name: CM.Platform.Channels.Models.Channels.ChannelConfiguration.ApiChannelMessagingLogConfigurationResponse
+  property_count: 4
+  slug: cm-com-cm-platform-channels-models-channels-channel-configuration-api-channel-messaging-log-configuration-response
+- name: CM.Platform.Channels.Models.Channels.ChannelConfiguration.ApiChannelWebHookConfigurationResponse
+  property_count: 5
+  slug: cm-com-cm-platform-channels-models-channels-channel-configuration-api-channel-web-hook-configuration-response
+- name: CM.Platform.Channels.Models.EventLogging.ApiBusinessMessagingEntityEvent
+  property_count: 8
+  slug: cm-com-cm-platform-channels-models-event-logging-api-business-messaging-entity-event
+- name: CM.Platform.Channels.Models.RequestForms.ApiChannelRequestFormInputResponse
+  property_count: 5
+  slug: cm-com-cm-platform-channels-models-request-forms-api-channel-request-form-input-response
 - name: CM.Platform.Messages.Models.ApiMessageChannel
   property_count: 8
   slug: cm-com-cm-platform-messages-models-api-message-channel
@@ -1299,6 +1384,12 @@ json_schemas:
 - name: CM.Tooling.BulkEmail.Api.Models.ApiCampaign
   property_count: 24
   slug: cm-com-cm-tooling-bulk-email-api-models-api-campaign
+- name: CM.Tooling.BulkEmail.Api.Models.ApiCampaignTag
+  property_count: 9
+  slug: cm-com-cm-tooling-bulk-email-api-models-api-campaign-tag
+- name: CM.Tooling.BulkEmail.Api.Models.ApiFromAddress
+  property_count: 10
+  slug: cm-com-cm-tooling-bulk-email-api-models-api-from-address
 - name: CM.Tooling.BulkEmail.Api.Models.ApiFromDomain
   property_count: 11
   slug: cm-com-cm-tooling-bulk-email-api-models-api-from-domain
@@ -1314,6 +1405,33 @@ json_schemas:
 - name: CM.Tooling.BulkEmail.Api.Models.ApiTemplate
   property_count: 15
   slug: cm-com-cm-tooling-bulk-email-api-models-api-template
+- name: Config
+  property_count: 1
+  slug: cm-com-config
+- name: Configuration_ConfigResponse
+  property_count: 3
+  slug: cm-com-configuration-config-response
+- name: Configuration_DnsRecordGetResponse
+  property_count: 4
+  slug: cm-com-configuration-dns-record-get-response
+- name: Configuration_DomainConfigIEnumerableControllerResponse
+  property_count: 4
+  slug: cm-com-configuration-domain-config-ienumerable-controller-response
+- name: Configuration_DomainConfigPostDto
+  property_count: 4
+  slug: cm-com-configuration-domain-config-post-dto
+- name: Configuration_DomainConfigResponse
+  property_count: 4
+  slug: cm-com-configuration-domain-config-response
+- name: Configuration_DomainValidityResponse
+  property_count: 4
+  slug: cm-com-configuration-domain-validity-response
+- name: Configuration_EmailAlertDto
+  property_count: 4
+  slug: cm-com-configuration-email-alert-dto
+- name: Configuration_EmailAlertListControllerResponse
+  property_count: 4
+  slug: cm-com-configuration-email-alert-list-controller-response
 - name: Configuration_EmailInboundWebhookControllerResponse
   property_count: 4
   slug: cm-com-configuration-email-inbound-webhook-controller-response
@@ -1323,9 +1441,18 @@ json_schemas:
 - name: Configuration_EmailInboundWebhookUpdateRequest
   property_count: 6
   slug: cm-com-configuration-email-inbound-webhook-update-request
+- name: Configuration_Int32ControllerResponse
+  property_count: 4
+  slug: cm-com-configuration-int32-controller-response
+- name: Configuration_MultiDomainConfigResponse
+  property_count: 4
+  slug: cm-com-configuration-multi-domain-config-response
 - name: ConnectCustom
   property_count: 4
   slug: cm-com-connect-custom
+- name: Constraint
+  property_count: 3
+  slug: cm-com-constraint
 - name: ConversationItem
   property_count: 0
   slug: cm-com-conversation-item
@@ -1335,18 +1462,33 @@ json_schemas:
 - name: ConversationsResponse
   property_count: 8
   slug: cm-com-conversations-response
+- name: CreateAnalyticsReportSubscriptionDto
+  property_count: 7
+  slug: cm-com-create-analytics-report-subscription-dto
 - name: CreateAPIKeyRequest
   property_count: 2
   slug: cm-com-create-apikey-request
 - name: CreateAPIKeyResponse
   property_count: 3
   slug: cm-com-create-apikey-response
+- name: CreateCheckout-2
+  property_count: 17
+  slug: cm-com-create-checkout-2
+- name: CreateCheckout
+  property_count: 12
+  slug: cm-com-create-checkout
+- name: CreateConstraintDto
+  property_count: 2
+  slug: cm-com-create-constraint-dto
 - name: CreateDossier
   property_count: 20
   slug: cm-com-create-dossier
 - name: CreateFeedbackScoreRequest
   property_count: 7
   slug: cm-com-create-feedback-score-request
+- name: CreateFilterPresetDto
+  property_count: 3
+  slug: cm-com-create-filter-preset-dto
 - name: Create OTP (Email)
   property_count: 6
   slug: cm-com-create-otp-email
@@ -1380,6 +1522,9 @@ json_schemas:
 - name: CultureView
   property_count: 2
   slug: cm-com-culture-view
+- name: DeleteImportsDto
+  property_count: 1
+  slug: cm-com-delete-imports-dto
 - name: ArrayOfCountries
   property_count: 0
   slug: cm-com-directory-response
@@ -1389,6 +1534,15 @@ json_schemas:
 - name: FeedbackScoreResponse
   property_count: 8
   slug: cm-com-feedback-score-response
+- name: File
+  property_count: 6
+  slug: cm-com-file
+- name: FileUpload
+  property_count: 1
+  slug: cm-com-file-upload
+- name: FilterPreset
+  property_count: 4
+  slug: cm-com-filter-preset
 - name: Filtered Conversations
   property_count: 2
   slug: cm-com-filtered-conversations
@@ -1434,6 +1588,9 @@ json_schemas:
 - name: IdealTransaction
   property_count: 20
   slug: cm-com-ideal-transaction
+- name: Identification
+  property_count: 3
+  slug: cm-com-identification-result
 - name: IdentityMatchMatchResponse
   property_count: 7
   slug: cm-com-identity-match-match-response
@@ -1443,9 +1600,21 @@ json_schemas:
 - name: IdentityMatchScoreResponse
   property_count: 7
   slug: cm-com-identity-match-score-response
+- name: Import
+  property_count: 9
+  slug: cm-com-import
+- name: In3Payment
+  property_count: 5
+  slug: cm-com-in3-payment
 - name: Invite
   property_count: 10
   slug: cm-com-invite
+- name: LoginDto
+  property_count: 4
+  slug: cm-com-login-dto
+- name: LoginOrganisationEntrancePlanDto
+  property_count: 2
+  slug: cm-com-login-organisation-entrance-plan-dto
 - name: Merchant information
   property_count: 5
   slug: cm-com-merchant-response
@@ -1482,6 +1651,9 @@ json_schemas:
 - name: OTP Verification Request
   property_count: 1
   slug: cm-com-otp-verify
+- name: PageDto
+  property_count: 2
+  slug: cm-com-page-dto
 - name: Venue
   property_count: 3
   slug: cm-com-partner-api-venue
@@ -1491,6 +1663,9 @@ json_schemas:
 - name: ReassignRequest
   property_count: 9
   slug: cm-com-reassign-request
+- name: Refund
+  property_count: 2
+  slug: cm-com-refund
 - name: Request Dtmf Instruction
   property_count: 21
   slug: cm-com-request-dtmf-instruction
@@ -1548,9 +1723,24 @@ json_schemas:
 - name: Transaction
   property_count: 16
   slug: cm-com-transaction
+- name: UpdateAnalyticsReportSubscriptionDto
+  property_count: 8
+  slug: cm-com-update-analytics-report-subscription-dto
+- name: UpdateConstraintDto
+  property_count: 2
+  slug: cm-com-update-constraint-dto
+- name: UpdateFilterPresetDto
+  property_count: 3
+  slug: cm-com-update-filter-preset-dto
 - name: UpdateRuleDto
   property_count: 21
   slug: cm-com-update-rule-dto
+- name: UserDto
+  property_count: 7
+  slug: cm-com-user-dto
+- name: UserUsernameDto
+  property_count: 1
+  slug: cm-com-user-username-dto
 - name: Verify request
   property_count: 2
   slug: cm-com-verify-request
@@ -1574,18 +1764,18 @@ modified: '2026-10-13'
 name: CM.com
 nav: Providers
 network: true
-overview: 'CM.com publishes 167 API contracts indexed on the [APIs.io](https://apis.io/) network, including Add Contact API, Analytics API, Analytics - Filter Presets API, and 164 more. Tagged areas include Company, CPaaS, Messaging, SMS, and Voice.
+overview: 'CM.com publishes 52 API contracts, indexed on the [APIs.io](https://apis.io/) network as 167 APIs, including Add Contact API, Analytics API, Analytics - Filter Presets API, and 164 more. Tagged areas include Company, CPaaS, Messaging, SMS, and Voice.
 
 
   The CM.com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  CM.com''s developer surface includes API reference, getting-started guide, authentication, documentation, engineering blog, changelog, signup flow, and 43 more developer resources.'
+  CM.com''s developer surface includes API reference, getting-started guide, authentication, documentation, engineering blog, changelog, signup flow, and 44 more developer resources.'
 plans:
-- name: Cm Com Plans Pricing
+- name: CM.com Plans Pricing
   plan_count: 0
   slug: cm-com-plans-pricing
-random_paper: 20
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -1600,41 +1790,64 @@ rules:
     warn: 3
   slug: cm-com-rules
 scopes:
-- name: Cm Com Scopes
+- name: CM.com Scopes
   scope_count: 0
   slug: cm-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 50.6
+  band: strong
+  composite: 62.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 20.4
+      score: 44.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 56.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.47
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.5
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 46.8
     contract_governance: 22.0
     contract_quality: 72.3
-    developer_ergonomics: 34.5
-    discoverability: 87.5
-    operational_transparency: 31.6
+    developer_ergonomics: 57.1
+    discoverability: 88.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - netherlands
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 80.7
       derived: 0
-      marker_coverage: 16.2
+      marker_coverage: 0.0
       total: 167
     mcp: first-party
   regulatory:
@@ -1642,25 +1855,25 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 38.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 44.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/cm-com/cm-com-2026-11-03T124623.png
 security:
 - kind: authentication
-  name: Cm Com Authentication
+  name: CM.com Authentication
   slug: cm-com-authentication
   summary_line: apiKey/http/oauth2 · 10 schemes
 - kind: domain-security
-  name: Cm Com Domain Security
+  name: CM.com Domain Security
   slug: cm-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Cm Com Vulnerability Disclosure
+  name: CM.com Vulnerability Disclosure
   slug: cm-com-vulnerability-disclosure
   summary_line: Intigriti · security.txt · contact published
 slug: cm-com

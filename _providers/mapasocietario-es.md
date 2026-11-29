@@ -1,0 +1,186 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 2
+common:
+- group: commercial
+  href: https://artifacts.apis.io/mapasocietario-es/plans/mapasocietario-es-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/mapasocietario-es-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/mapasocietario-es/llms/mapasocietario-es-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mapasocietario-es-llms.txt
+- group: other
+  href: https://artifacts.apis.io/mapasocietario-es/hosts/mapasocietario-es-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mapasocietario-es-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/mapasocietario-es/vendors/mapasocietario-es-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mapasocietario-es-vendors.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://mapasocietario.es/en/whats-new/
+- group: auth
+  href: https://artifacts.apis.io/mapasocietario-es/security/mapasocietario-es-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/mapasocietario-es-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://mapasocietario.es/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://mapasocietario.es/about-es
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://mapasocietario.es/pricing?lang=es
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://mapasocietario.es/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://mapasocietario.es/en/privacy-check
+created: '2026-11-17'
+description: Mapa Societario is a free, open‑source tool that visualises the network of Spanish companies and their directors, officers and legal representatives. It extracts data from the official BORME (Boletín Oficial del Registro Mercantil) and enriches it with public datasets, providing an interactive graph for journalists, researchers, investors and legal professionals to explore corporate relationships across Spain.
+image: https://mapasocietario.es/og-image.png
+layout: provider
+modified: '2026-11-17'
+name: Mapa Societario
+nav: Providers
+network: true
+overview: 'Mapa Societario is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Visualization, Spain, and Open Source.
+
+
+  Mapa Societario''s developer surface includes changelog, documentation, pricing, and 8 more developer resources.'
+plans:
+- name: Mapa Societario Plans Pricing
+  plan_count: 3
+  slug: mapasocietario-es-plans-pricing
+random_paper: 8
+score:
+  band: emerging
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 19.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.42
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 51.1
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.5
+    discoverability: 55.4
+    operational_transparency: 14.3
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - spain
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+    - france-iberia
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.4
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Mapa Societario Domain Security
+  slug: mapasocietario-es-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: mapasocietario-es
+tags:
+- Company
+- Data
+- Visualization
+- Spain
+- Open Source
+website: https://mapasocietario.es/
+---

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.5
-  scored_at: '2026-11-06'
+  score: 44.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
-  name: Factorial Hr Agentic Access
+  name: Factorial Agentic Access
   operation_count: 35
   slug: factorial-hr-agentic-access
   summary_line: 35 operations · 20 acting · 1 human-in-the-loop
@@ -113,11 +117,30 @@ apis:
   baseurl_source: spec
   description: The Core::Employees::V2 API from Factorial — 2 operation(s) for core::employees::v2.
   name: Factorial Core::Employees::V2 API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees in the company
+    question: How do I get the full list of employees in my company?
+  - id: createEmployee
+    intent: Add a new employee
+    question: How do I add a new employee to the company?
+  - id: getEmployee
+    intent: Get an employee's profile
+    question: How do I look up one employee's profile?
+  - id: updateEmployee
+    intent: Update an employee's profile
+    question: How do I change an employee's role or manager?
+  phrasing_ops: 4
   slug: factorial-hr-core-employees-v2-api
 - baseURL: https://api.factorialhr.com/api
   baseurl_source: spec
   description: The Core::Me API from Factorial — 1 operation(s) for core::me.
   name: Factorial Core::Me API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get information about the current user
+    question: Who is the user behind my current API token?
+  phrasing_ops: 1
   slug: factorial-hr-core-me-api
 - description: Versioned REST API for managing employees, contracts, leaves, attendance shifts, time off, documents, and other HR resources in Factorial. Supports API key (Bearer token) and OAuth 2.0 authentication,
   name: Factorial Developer API
@@ -126,6 +149,32 @@ apis:
   baseurl_source: declared
   description: The Resources API from Factorial — 16 operation(s) for resources.
   name: Factorial Resources API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees
+    question: Who are the employees on my team?
+  - id: createEmployee
+    intent: Add an employee
+    question: How do I add a new hire to Factorial?
+  - id: getEmployee
+    intent: Get an employee
+    question: What are the details of a specific employee?
+  - id: updateEmployee
+    intent: Update an employee
+    question: How do I change an employee's job title or manager?
+  - id: inviteEmployee
+    intent: Invite an employee to Factorial
+    question: How do I invite a new employee to join Factorial?
+  - id: terminateEmployee
+    intent: Terminate an employee
+    question: How do I end an employee's contract?
+  - id: listContractVersions
+    intent: List contract versions
+    question: What contract versions exist for an employee?
+  - id: createContractVersion
+    intent: Create a contract version
+    question: How do I add a new contract version for an employee?
+  phrasing_ops: 30
   slug: factorial-hr-resources-api
 artifact_total: 60
 collections:
@@ -410,7 +459,7 @@ modified: '2026-05-25'
 name: Factorial
 nav: Providers
 network: true
-overview: 'Factorial publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Core::Employees::V2 API, Core::Me API, Resources API, and 21 more. Tagged areas include Human Resources, Payroll, Time Off, Time Tracking, and Applicant Tracking.
+overview: 'Factorial publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Core::Employees::V2 API, Core::Me API, Resources API, and 21 more. Tagged areas include Human Resources, Payroll, Time Off, Time Tracking, and Applicant Tracking.
 
 
   The Factorial catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -418,13 +467,13 @@ overview: 'Factorial publishes 24 API contracts indexed on the [APIs.io](https:/
 
   Factorial''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, pricing, signup flow, and 44 more developer resources.'
 plans:
-- name: Factorial Hr Price Estimates
+- name: Factorial Price Estimates
   plan_count: 0
   slug: factorial-hr-price-estimates
 - name: Factorial Plans Pricing
   plan_count: 2
   slug: factorial-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Factorial Rate Limits
@@ -454,28 +503,45 @@ rules:
     warn: 2
   slug: factorial-rules
 scopes:
-- name: Factorial Hr Scopes
+- name: Factorial Scopes
   scope_count: 2
   slug: factorial-hr-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 53.8
+  band: strong
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.77
+      facet: regulatory
+      mean: 18.8
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.71
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 57.4
     catalog_earned_first_party: 0.0
     catalog_gap: 57.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.4
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 31.9
     contract_governance: 27.3
-    contract_quality: 62.8
+    contract_quality: 65.9
     developer_ergonomics: 66.7
-    discoverability: 60.0
-    operational_transparency: 52.6
+    discoverability: 66.7
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -484,7 +550,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 48.4
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     contracts:
@@ -499,28 +565,28 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/factorial-hr/factorial-hr-2026-06-20T181038.png
 security:
 - kind: authentication
-  name: Factorial Hr Authentication
+  name: Factorial Authentication
   slug: factorial-hr-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Factorial Hr Domain Security
+  name: Factorial Domain Security
   slug: factorial-hr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Factorial Hr Vulnerability Disclosure
+  name: Factorial Vulnerability Disclosure
   slug: factorial-hr-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Factorial Hr Trust Center
+  name: Factorial Trust Center
   slug: factorial-hr-trust-center
   summary_line: SOC 2, ISO 27001
 slug: factorial-hr

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
+  score: 7.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'An anonymous, read-oriented Model Context Protocol endpoint served from Field Medical''s own corporate domain. It is provided by the Wix website platform (Wix Site MCP), not authored by Field Medical, '
@@ -125,14 +129,25 @@ plans:
 - name: Field Medical Plans Pricing
   plan_count: 0
   slug: field-medical-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Field Medical Rate Limits
   slug: field-medical-rate-limits
 score:
   band: emerging
-  composite: 14.6
+  composite: 13.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    base: 14.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.92
   coverage:
     artifact_dirs: 13
     catalog_earned: 37.0
@@ -148,7 +163,7 @@ score:
     developer_ergonomics: 23.8
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 14.6
+  previous_composite: 13.9
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -157,9 +172,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

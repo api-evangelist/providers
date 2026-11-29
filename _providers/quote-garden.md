@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -211,14 +215,14 @@ modified: '2026-05-30'
 name: Quote Garden
 nav: Providers
 network: true
-overview: 'Quote Garden publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Authors API, Genres API, and Quotes API. Tagged areas include Quotes, Open Source, Free API, Node.js, and MongoDB.
+overview: 'Quote Garden publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Authors API, Genres API, and Quotes API. Tagged areas include Quotes, Open Source, Node.js, MongoDB, and Express.
 
 
   The Quote Garden catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
   Quote Garden''s developer surface includes developer portal and 11 more developer resources.'
-random_paper: 4
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -245,9 +249,20 @@ rules:
   slug: quote-garden-rules
 score:
   band: thin
-  composite: 31.4
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 33.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.19
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 37.0
@@ -257,11 +272,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
-    contract_quality: 60.8
+    contract_quality: 66.2
     developer_ergonomics: 33.3
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 31.4
+    operational_transparency: 4.8
+  previous_composite: 32.2
   provenance:
     agentic_access: derived
     contracts:
@@ -274,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -299,7 +314,6 @@ solutions:
 tags:
 - Quotes
 - Open Source
-- Free API
 - Node.js
 - MongoDB
 - Express

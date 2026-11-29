@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -150,6 +154,21 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/lucidmotors
+- group: commercial
+  href: https://artifacts.apis.io/lucid-motors/terms/lucid-motors-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lucid-motors-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lucid-motors/privacy/lucid-motors-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lucid-motors-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lucid-motors/eligibility/lucid-motors-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lucid-motors-eligibility.yml
 created: '2026-05-25'
 description: 'Lucid Motors is the consumer-vehicle brand of Lucid Group, Inc. (NASDAQ: LCID), a Newark, California–headquartered American luxury electric vehicle manufacturer. The company designs and manufactures high-performance battery-electric sedans and SUVs, with its flagship Lucid Air (Pure, Touring, Grand Touring, and Sapphire trims) and the Lucid Gravity SUV (Touring and Grand Touring), assembled at its AMP-1 factory in Casa Grande, Arizona. Lucid develops its own electric powertrain, battery, and software stack — including the Lucid UX in-vehicle experience, the Lucid mobile app, Lucid Assistant, and over-the-air updates — and operates a vertically integrated direct-to-consumer sales, financing, leasing, and service model across North America, Europe, and the Middle East, supported by a growing network of Lucid Studios, Service Centers, and DC fast charging partnerships. Lucid is majority-owned by Saudi Arabia''s Public Investment Fund (PIF). Beyond consumer vehicles, Lucid licenses
   its powertrain and battery technology to other OEMs (notably Aston Martin) and supplies battery systems through its Lucid energy storage initiatives. Lucid Motors does not publish a public developer API portal, SDK, or OpenAPI specification; the Lucid mobile app and vehicle telematics are powered by private backend services that are not documented for third-party use.'
@@ -162,13 +181,24 @@ network: true
 overview: 'Lucid Motors is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Automotive, Electric Vehicles, Luxury Vehicles, Connected Vehicles, and Battery Technology.
 
 
-  Lucid Motors'' developer surface includes engineering blog, YouTube channel, and 25 more developer resources.'
+  Lucid Motors'' developer surface includes engineering blog, YouTube channel, and 28 more developer resources.'
 random_paper: 2
 score:
-  band: minimal
-  composite: 9.3
+  band: emerging
+  composite: 11.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 11.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.25
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -176,21 +206,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 13.2
-  previous_composite: 9.3
+    discoverability: 50.0
+    operational_transparency: 14.3
+  previous_composite: 11.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

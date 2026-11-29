@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: ASPIRE app is a unique way to develop, digitalize and add dynamics to individual students or classrooms.
@@ -101,6 +105,26 @@ common:
   title: ''
   type: Blog
   url: https://aspirelearning.app/blog
+- group: commercial
+  href: https://artifacts.apis.io/aspirelearning-app/terms/aspirelearning-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aspirelearning-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aspirelearning-app/privacy/aspirelearning-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aspirelearning-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aspirelearning-app/eligibility/aspirelearning-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aspirelearning-app-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aspirelearning-app/data-license/aspirelearning-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aspirelearning-app-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: Developer docs at https://api.aspirelearning.app/docs redirect to a sign‑in page, requiring authentication to view the API reference.
@@ -120,32 +144,49 @@ network: true
 overview: 'Aspire Learning is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Learning, Software-as-a-Service, Platform, and Students.
 
 
-  Aspire Learning''s developer surface includes pricing, support, engineering blog, and 9 more developer resources.'
-random_paper: 10
+  Aspire Learning''s developer surface includes pricing, support, engineering blog, and 13 more developer resources.'
+random_paper: 12
 scopes:
-- name: Aspirelearning App Scopes
+- name: Aspire Learning Scopes
   scope_count: 0
   slug: aspirelearning-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 13.3
+  composite: 19.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.65
+      facet: regulatory
+      mean: 18.4
+      score: 29.4
+      weight: 0.15
+    base: 18.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.8
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
+    developer_ergonomics: 7.1
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 19.1
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.8
   provenance:
     conformance: unknown
     mcp: derived
@@ -154,25 +195,25 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Aspirelearning App Authentication
+  name: Aspire Learning Authentication
   slug: aspirelearning-app-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aspirelearning App Domain Security
+  name: Aspire Learning Domain Security
   slug: aspirelearning-app-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Aspirelearning App Vulnerability Disclosure
+  name: Aspire Learning Vulnerability Disclosure
   slug: aspirelearning-app-vulnerability-disclosure
   summary_line: no policy recorded
 slug: aspirelearning-app

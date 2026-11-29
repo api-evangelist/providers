@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Class Fka Classedu Agentic Access
+  name: Class (fka ClassEDU) Agentic Access
   operation_count: 21
   slug: class-fka-classedu-agentic-access
   summary_line: 21 operations · 13 acting
@@ -228,6 +232,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/class-fka-classedu/terms/class-fka-classedu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/class-fka-classedu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/class-fka-classedu/privacy/class-fka-classedu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/class-fka-classedu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/class-fka-classedu/eligibility/class-fka-classedu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/class-fka-classedu-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/class-fka-classedu/ai-preferences/class-fka-classedu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/class-fka-classedu-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/class-fka-classedu/data-license/class-fka-classedu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/class-fka-classedu-data-license.yml
 created: '2026-07-17'
 description: Class (fka ClassEDU) is a virtual classroom platform, founded in 2020 by education-technology leader Michael Chasen, that adds a full teaching and learning layer on top of Zoom and Microsoft Teams for K-12, higher education, government, and corporate training. The platform provides interactive course setup and templates, real-time engagement analytics and attendance tracking, enhanced breakout rooms, polls, whiteboards, auto transcription, an AI assistant, proctoring, and LMS integrations. Class also publishes a REST developer API (developer.class.com) that lets administrators and integrators provision classes, manage enrollments, generate learner launch links, schedule class dates, manage class templates, manage non-learner users, and pull attendance and engagement reporting, authenticated with a per-organization API key presented as a Bearer token and gated by permission scopes.
 image: https://www.class.com/wp-content/uploads/2022/12/class_logo.svg
@@ -236,14 +265,14 @@ modified: '2026-10-06'
 name: Class (fka ClassEDU)
 nav: Providers
 network: true
-overview: 'Class (fka ClassEDU) publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Classes API, Enrollments API, Launch API, and 4 more. Tagged areas include Company, Education, EdTech, Virtual Classroom, and LMS.
+overview: 'Class (fka ClassEDU) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Classes API, Enrollments API, Launch API, and 4 more. Tagged areas include Company, Education, EdTech, Virtual Classroom, and LMS.
 
 
   The Class (fka ClassEDU) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Class (fka ClassEDU)''s developer surface includes authentication, documentation, API reference, support, engineering blog, and 22 more developer resources.'
-random_paper: 6
+  Class (fka ClassEDU)''s developer surface includes authentication, documentation, API reference, support, engineering blog, and 27 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -259,9 +288,26 @@ rules:
   slug: class-fka-classedu-rules
 score:
   band: thin
-  composite: 35.2
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.77
+      facet: regulatory
+      mean: 18.4
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 33.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.23
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -269,13 +315,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 16.9
+    contract_quality: 18.9
     developer_ergonomics: 44.6
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 35.2
+    operational_transparency: 14.3
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,9 +337,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -301,15 +347,15 @@ score:
 screenshot: https://apis.io/screenshots/class-fka-classedu/class-fka-classedu-2026-07-25T205514.png
 security:
 - kind: authentication
-  name: Class Fka Classedu Authentication
+  name: Class (fka ClassEDU) Authentication
   slug: class-fka-classedu-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Class Fka Classedu Domain Security
+  name: Class (fka ClassEDU) Domain Security
   slug: class-fka-classedu-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Class Fka Classedu Trust Center
+  name: Class (fka ClassEDU) Trust Center
   slug: class-fka-classedu-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 2

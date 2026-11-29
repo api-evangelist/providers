@@ -18,26 +18,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 15.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API documentation is provided at the company website, but no machine‑readable contract (OpenAPI/GraphQL/etc.) was found.
@@ -187,10 +191,10 @@ overview: 'Ceki.me is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
   Ceki.me''s developer surface includes pricing, documentation, and 17 more developer resources.'
 plans:
-- name: Ceki Me Plans Pricing
+- name: Ceki.me Plans Pricing
   plan_count: 6
   slug: ceki-me-plans-pricing
-random_paper: 19
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -206,21 +210,34 @@ rules:
   slug: ceki-me-rules
 score:
   band: thin
-  composite: 27.3
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 32.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.92
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 22.9
-    developer_ergonomics: 4.8
-    discoverability: 57.1
-    operational_transparency: 13.2
+    contract_quality: 25.4
+    developer_ergonomics: 9.5
+    discoverability: 75.0
+    operational_transparency: 14.3
+  previous_composite: 32.9
   provenance:
     conformance: derived
     contracts:
@@ -234,16 +251,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Ceki Me Domain Security
+  name: Ceki.me Domain Security
   slug: ceki-me-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ceki-me

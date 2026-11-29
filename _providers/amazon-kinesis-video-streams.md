@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -21,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 25
   human_in_the_loop: 0
   name: Amazon Kinesis Video Streams Agentic Access
-  operation_count: 9
+  operation_count: 32
   slug: amazon-kinesis-video-streams-agentic-access
-  summary_line: 9 operations · 5 acting
-api_count: 1
+  summary_line: 32 operations · 25 acting
+api_count: 3
 apis:
 - baseURL: https://kinesisvideo.amazonaws.com
   baseurl_source: declared
@@ -63,7 +68,7 @@ apis:
   description: The Kinesis Video Streams Operations API from Amazon Kinesis Video Streams — 23 operation(s) for kinesis video streams operations.
   name: Amazon Kinesis Video Streams Kinesis Video Streams Operations API
   slug: amazon-kinesis-video-streams-operations-api
-artifact_total: 38
+artifact_total: 45
 collections:
 - collection_type: postman
   name: Amazon Kinesis Video Streams Signaling Channels API
@@ -81,6 +86,107 @@ collections:
   name: Amazon Kinesis Video Streams API
   slug: open-amazon-kinesis-video-streams
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/rules/amazon-kinesis-video-streams-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-kinesis-video-streams-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/rules/amazon-kinesis-video-streams-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-kinesis-video-streams-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/rules/amazon-kinesis-video-streams-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-kinesis-video-streams-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/vocabulary/amazon-kinesis-video-streams-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-kinesis-video-streams-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/data-model/amazon-kinesis-video-streams-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-kinesis-video-streams-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/changelog/amazon-kinesis-video-streams-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-kinesis-video-streams-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/conventions/amazon-kinesis-video-streams-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-kinesis-video-streams-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/lifecycle/amazon-kinesis-video-streams-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-kinesis-video-streams-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/errors/amazon-kinesis-video-streams-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-kinesis-video-streams-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/conformance/amazon-kinesis-video-streams-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-kinesis-video-streams-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/llms/amazon-kinesis-video-streams-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-kinesis-video-streams-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/well-known/amazon-kinesis-video-streams-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-kinesis-video-streams-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/well-known/amazon-kinesis-video-streams-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-kinesis-video-streams-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/hosts/amazon-kinesis-video-streams-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-kinesis-video-streams-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/vendors/amazon-kinesis-video-streams-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-kinesis-video-streams-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/packages/amazon-kinesis-video-streams-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-kinesis-video-streams-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/packages/amazon-kinesis-video-streams-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-kinesis-video-streams-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   title: ''
   type: Pricing
@@ -137,10 +243,6 @@ common:
   title: ''
   type: Portal
   url: https://aws.amazon.com/kinesis/video-streams/
-- group: start
-  title: ''
-  type: Portal
-  url: https://aws.amazon.com/kinesis/video-streams/
 - group: docs
   title: ''
   type: Documentation
@@ -157,10 +259,6 @@ common:
   title: ''
   type: Support
   url: https://aws.amazon.com/premiumsupport/
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/media/tag/amazon-kinesis-video-streams/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -195,6 +293,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-kinesis-video-streams-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/terms/amazon-kinesis-video-streams-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-kinesis-video-streams-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/privacy/amazon-kinesis-video-streams-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-kinesis-video-streams-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-kinesis-video-streams/ai-preferences/amazon-kinesis-video-streams-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-kinesis-video-streams-ai-preferences.yml
 created: '2026-03-16'
 description: Amazon Kinesis Video Streams makes it easy to securely stream video from connected devices to AWS for analytics, machine learning, playback, and other processing. It automatically provisions and elastically scales all the infrastructure needed to ingest streaming video data from millions of devices.
 examples:
@@ -235,9 +348,27 @@ json_schemas:
 - name: Channel
   property_count: 5
   slug: amazon-kinesis-video-streams-channel
+- name: DescribeEdgeConfigurationOutput
+  property_count: 8
+  slug: amazon-kinesis-video-streams-describe-edge-configuration-output
+- name: GetDASHStreamingSessionURLInput
+  property_count: 8
+  slug: amazon-kinesis-video-streams-get-dashstreaming-session-urlinput
+- name: GetHLSStreamingSessionURLInput
+  property_count: 9
+  slug: amazon-kinesis-video-streams-get-hlsstreaming-session-urlinput
+- name: GetImagesInput
+  property_count: 12
+  slug: amazon-kinesis-video-streams-get-images-input
+- name: StartEdgeConfigurationUpdateOutput
+  property_count: 7
+  slug: amazon-kinesis-video-streams-start-edge-configuration-update-output
 - name: Stream
   property_count: 5
   slug: amazon-kinesis-video-streams-stream
+- name: UpdateDataRetentionInput
+  property_count: 5
+  slug: amazon-kinesis-video-streams-update-data-retention-input
 json_structures:
 - name: Amazon Kinesis Video Streams Channel Structure
   property_count: 5
@@ -255,13 +386,13 @@ modified: '2026-09-16'
 name: Amazon Kinesis Video Streams
 nav: Providers
 network: true
-overview: 'Amazon Kinesis Video Streams publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Signaling Channels API, Kinesis Video Streams Operations API, and 1 more. Tagged areas include Amazon Web Services, IoT, Machine Learning, Media, and Video Streaming.
+overview: 'Amazon Kinesis Video Streams is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Signaling Channels API, Kinesis Video Streams Operations API, and 1 more. Tagged areas include Amazon Web Services, IoT, Machine Learning, Media, and Video Streaming.
 
 
-  The Amazon Kinesis Video Streams catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Kinesis Video Streams catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Kinesis Video Streams'' developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 19 more developer resources.'
+  Amazon Kinesis Video Streams'' developer surface includes changelog, getting-started guide, pricing, authentication, developer portal, documentation, support, and 41 more developer resources.'
 plans:
 - name: Amazon Kinesis Video Streams Plans Pricing
   plan_count: 5
@@ -269,9 +400,9 @@ plans:
 - name: Amazon Kinesis Video Streams Price Estimates
   plan_count: 0
   slug: amazon-kinesis-video-streams-price-estimates
-random_paper: 9
+random_paper: 7
 rate_limits:
-- limit_count: 5
+- limit_count: 29
   name: Amazon Kinesis Video Streams Rate Limits
   slug: amazon-kinesis-video-streams-rate-limits
 rules:
@@ -287,6 +418,18 @@ rules:
     warn: 4
   slug: amazon-kinesis-video-streams-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Amazon Kinesis Video Streams API Rules
+  rule_count: 57
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-kinesis-video-streams-rules
+- authorship: generated
   effective_rule_count: 65
   extends:
   - spectral:oas
@@ -299,44 +442,63 @@ rules:
     warn: 15
   slug: amazon-kinesis-video-streams-spectral-rules
 score:
-  band: strong
-  composite: 61.9
+  band: exemplar
+  composite: 75.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 71.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.02
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 78.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 37.0
+    artifact_dirs: 42
+    catalog_earned: 90.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 63.4
-    developer_ergonomics: 56.0
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 91.5
+    contract_governance: 31.8
+    contract_quality: 75.4
+    developer_ergonomics: 63.1
+    discoverability: 91.1
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 60.9
+  previous_composite: 75.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 33.3
-      total: 3
+      marker_coverage: 75.0
+      total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

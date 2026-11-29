@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/housewhisper-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/housewhisper/terms/housewhisper-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/housewhisper-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/housewhisper/privacy/housewhisper-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/housewhisper-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/housewhisper/eligibility/housewhisper-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/housewhisper-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/housewhisper/data-license/housewhisper-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/housewhisper-data-license.yml
 created: '2026-07-17'
 description: 'HouseWhisper (legal name Real Estate Productivity, Inc.) is a Seattle-based AI platform for real estate teams and brokerages, founded by former Zillow executives. It acts as a 24/7 AI teammate that automates the full lead lifecycle through personalized voice and text conversations: a Lead Engine that re-engages and revives cold database contacts, a Rules Engine that routes leads to the right agent with fallback escalations, and an AI Teammate that handles CRM updates, follow-ups, scheduling, reminders, and administrative busywork by call or text. It connects to real estate CRM, dialer, and calendar systems via API keys with no data migration, integrating with Follow Up Boss, Sierra Interactive, kvCORE, MoxiWorks, Salesforce, Lofty, HubSpot, and others. Pricing is outcome-based (a small monthly platform fee plus referral fees on closed deals). HouseWhisper has raised roughly $10M in seed funding led by Mayfield. The company does not currently publish a public developer API,
   documentation, or SDKs.'
@@ -94,13 +118,24 @@ network: true
 overview: 'Housewhisper is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, Artificial Intelligence, AI Assistant, and Voice AI.
 
 
-  Housewhisper''s developer surface includes engineering blog, signup flow, support, and 7 more developer resources.'
-random_paper: 22
+  Housewhisper''s developer surface includes engineering blog, signup flow, support, and 11 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 13.0
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 15.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.45
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,7 +143,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -121,15 +156,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 13.0
+  previous_composite: 13.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

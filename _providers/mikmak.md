@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: MikMak Aura provides real-time intelligence, fueled by AI, to connect marketing spend across channels to actual sales performance at retailers.
@@ -310,12 +314,37 @@ common:
   title: ''
   type: OpenAPI
   url: openapi/_original/mikmak-insights-api-openapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/mikmak/terms/mikmak-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mikmak-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mikmak/privacy/mikmak-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mikmak-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mikmak/compliance/mikmak-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mikmak-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mikmak/eligibility/mikmak-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mikmak-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mikmak/data-license/mikmak-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mikmak-data-license.yml
 created: '2025-02-21'
 description: MikMak is an eCommerce enablement and analytics platform for multichannel brands, converting shoppers across social media, retail media, brand-owned websites, search, CTV, display and QR codes. The platform pairs a Headless Commerce API — product lookup, retailer availability, offers, carts and experience configuration across a global retailer network — with the MikMak Insights reporting API that pushes purchase-intent and attributable-sales data into data lakes and BI tools, and a hosted Model Context Protocol server that exposes the same commerce surface to AI agents. MikMak acquired the French shoppable-media company Swaven in 2021, whose where-to-buy tag technology still powers the brand.com widget and whose name persists in the platform's asset hosts.
 finops:
 - has_sources: true
   method: derived
-  name: Mikmak Finops
+  name: MikMak Finops
   primary_unit: ''
   service_category: ''
   slug: mikmak-finops
@@ -330,21 +359,21 @@ modified: '2026-09-16'
 name: MikMak
 nav: Providers
 network: true
-overview: 'MikMak publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Availabilities API, Cart API, and 11 more. Tagged areas include Analytics, Commerce, E-Commerce, Multi-Channel, and Retail Media.
+overview: 'MikMak publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Authentication API, Availabilities API, Cart API, and 11 more. Tagged areas include Analytics, Commerce, E-Commerce, Multi-Channel, and Retail Media.
 
 
   The MikMak catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MikMak''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 36 more developer resources.'
+  MikMak''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 41 more developer resources.'
 plans:
-- name: Mikmak Plans Pricing
+- name: MikMak Plans Pricing
   plan_count: 0
   slug: mikmak-plans-pricing
 random_paper: 10
 rate_limits:
 - limit_count: 3
-  name: Mikmak Rate Limits
+  name: MikMak Rate Limits
   slug: mikmak-rate-limits
 rules:
 - authorship: generated
@@ -360,29 +389,46 @@ rules:
     warn: 8
   slug: mikmak-rules
 scopes:
-- name: Mikmak Scopes
+- name: MikMak Scopes
   scope_count: 1
   slug: mikmak-scopes
   summary_line: 1 scope
 score:
   band: developing
-  composite: 50.4
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.77
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 49.5
+    contract_quality: 53.9
     developer_ergonomics: 51.8
     discoverability: 68.3
-    operational_transparency: 50.0
-  previous_composite: 48.3
+    operational_transparency: 52.4
+  previous_composite: 53.8
   provenance:
     conformance: derived
     contracts:
@@ -397,9 +443,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -407,15 +453,15 @@ score:
 screenshot: https://apis.io/screenshots/mikmak/mikmak-2026-06-20T185553.png
 security:
 - kind: authentication
-  name: Mikmak Authentication
+  name: MikMak Authentication
   slug: mikmak-authentication
   summary_line: apiKey/http/oauth2 · 5 schemes
 - kind: domain-security
-  name: Mikmak Domain Security
+  name: MikMak Domain Security
   slug: mikmak-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Mikmak Trust Center
+  name: MikMak Trust Center
   slug: mikmak-trust-center
   summary_line: SOC 2, ISO 27001, GDPR, CSA STAR
 skill_count: 3

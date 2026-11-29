@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 48
   human_in_the_loop: 0
-  name: Emailrep Agentic Access
-  operation_count: 2
+  name: EmailRep Agentic Access
+  operation_count: 98
   slug: emailrep-agentic-access
-  summary_line: 2 operations · 1 acting
+  summary_line: 98 operations · 48 acting
 api_count: 1
 apis:
 - baseURL_template: '{scheme}://{server}'
@@ -485,7 +489,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Emailrep Finops
+  name: EmailRep Finops
   primary_unit: ''
   service_category: ''
   slug: emailrep-finops
@@ -531,7 +535,7 @@ modified: '2026-08-13'
 name: EmailRep
 nav: Providers
 network: true
-overview: 'EmailRep publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bin Explode API, DLP release requests API, Email Bombs API, and 16 more. Tagged areas include Security, Email, Email Reputation, Threat Intelligence, and Phishing.
+overview: 'EmailRep publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Bin Explode API, DLP release requests API, Email Bombs API, and 16 more. Tagged areas include Security, Email, Email Reputation, Threat Intelligence, and Phishing.
 
 
   The EmailRep catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -539,13 +543,13 @@ overview: 'EmailRep publishes 19 API contracts indexed on the [APIs.io](https://
 
   EmailRep''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, and 57 more developer resources.'
 plans:
-- name: Emailrep Plans Pricing
+- name: EmailRep Plans Pricing
   plan_count: 3
   slug: emailrep-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Emailrep Rate Limits
+  name: EmailRep Rate Limits
   slug: emailrep-rate-limits
 rules:
 - authorship: generated
@@ -573,23 +577,40 @@ rules:
   slug: emailrep-spectral-rules
 score:
   band: strong
-  composite: 59.1
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 55.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.27
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 36
     catalog_earned: 73.0
     catalog_earned_first_party: 24.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 50.0
     contract_governance: 31.8
-    contract_quality: 55.9
+    contract_quality: 66.2
     developer_ergonomics: 70.8
     discoverability: 66.7
-    operational_transparency: 34.2
-  previous_composite: 56.5
+    operational_transparency: 33.3
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -605,9 +626,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -615,15 +636,15 @@ score:
 screenshot: https://apis.io/screenshots/emailrep/emailrep-2026-06-20T180624.png
 security:
 - kind: authentication
-  name: Emailrep Authentication
+  name: EmailRep Authentication
   slug: emailrep-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Emailrep Domain Security
+  name: EmailRep Domain Security
   slug: emailrep-domain-security
   summary_line: TLSv1.2 · DMARC
 - kind: trust-center
-  name: Emailrep Trust Center
+  name: EmailRep Trust Center
   slug: emailrep-trust-center
   summary_line: trust center published
 skill_count: 3

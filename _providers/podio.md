@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-06'
+  score: 42.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -56,26 +60,54 @@ apis:
   baseurl_source: declared
   description: Podio application definitions.
   name: Podio Applications API
+  phrasing_intents:
+  - id: getApp
+    intent: Get an app's configuration
+    question: What fields and configuration does a Podio app have?
+  phrasing_ops: 1
   slug: podio-applications-api
 - baseURL: https://api.podio.com
   baseurl_source: declared
   description: Webhooks.
   name: Podio Hooks API
+  phrasing_intents:
+  - id: createHook
+    intent: Subscribe a webhook to an object
+    question: How do I get notified when an item is created on a contact?
+  phrasing_ops: 1
   slug: podio-hooks-api
 - baseURL: https://api.podio.com
   baseurl_source: declared
   description: Items (records) inside Podio applications.
   name: Podio Items API
+  phrasing_intents:
+  - id: addNewItem
+    intent: Create an item in an app
+    question: How do I add a new record to a Podio app?
+  - id: getItem
+    intent: Get an item
+    question: How do I look up one item by its ID?
+  phrasing_ops: 2
   slug: podio-items-api
 - baseURL: https://api.podio.com
   baseurl_source: declared
   description: Work tasks.
   name: Podio Tasks API
+  phrasing_intents:
+  - id: createTask
+    intent: Create a task
+    question: How do I create a task in Podio?
+  phrasing_ops: 1
   slug: podio-tasks-api
 - baseURL: https://api.podio.com
   baseurl_source: declared
   description: OAuth 2.0 authorization endpoints.
   name: Podio O Auth API
+  phrasing_intents:
+  - id: getAccessToken
+    intent: Exchange credentials for an access token
+    question: How do I get an access token for the Podio API with a client ID and secret?
+  phrasing_ops: 1
   slug: podio-oauth-api
 artifact_total: 19
 collections:
@@ -180,14 +212,14 @@ modified: '2026-05-11'
 name: Podio
 nav: Providers
 network: true
-overview: 'Podio publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Hooks API, Items API, and 3 more. Tagged areas include Work Management, Collaboration, Project Management, CRM, and Workflows.
+overview: 'Podio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Applications API, Hooks API, Items API, and 3 more. Tagged areas include Work Management, Collaboration, Project Management, CRM, and Workflows.
 
 
   The Podio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Podio''s developer surface includes authentication, documentation, pricing, signup flow, and 12 more developer resources.'
-random_paper: 11
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -208,9 +240,26 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: thin
-  composite: 37.8
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 34.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.35
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -218,13 +267,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 46.5
+    contract_quality: 52.7
     developer_ergonomics: 26.2
     discoverability: 68.3
-    operational_transparency: 28.9
-  previous_composite: 37.8
+    operational_transparency: 28.6
+  previous_composite: 38.3
   provenance:
     agentic_access: derived
     contracts:
@@ -239,8 +288,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

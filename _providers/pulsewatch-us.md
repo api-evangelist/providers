@@ -1,0 +1,259 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  band_gated_from: agent-native
+  dimensions:
+    agent_card: false
+    agent_skills: unknown
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: na
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: na
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 39.5
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: PulseWatch Agentic Access
+  operation_count: 3
+  slug: pulsewatch-us-agentic-access
+  summary_line: 3 operations
+api_count: 1
+apis:
+- baseURL: https://api.pulsewatch.us
+  baseurl_source: declared
+  description: The Incidents API from PulseWatch — 1 operation(s) for incidents.
+  name: PulseWatch Incidents API
+  slug: pulsewatch-us-incidents-api
+- baseURL: https://api.pulsewatch.us
+  baseurl_source: declared
+  description: The Status API from PulseWatch — 2 operation(s) for status.
+  name: PulseWatch Status API
+  slug: pulsewatch-us-status-api
+artifact_total: 7
+common:
+- group: agent
+  href: https://artifacts.apis.io/pulsewatch-us/agentic-access/pulsewatch-us-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/pulsewatch-us-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/pulsewatch-us/rules/pulsewatch-us-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pulsewatch-us-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/pulsewatch-us/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/pulsewatch-us/errors/pulsewatch-us-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/pulsewatch-us-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/pulsewatch-us/conformance/pulsewatch-us-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/pulsewatch-us-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/pulsewatch-us/llms/pulsewatch-us-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pulsewatch-us-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/pulsewatch-us/mcp/pulsewatch-us-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/pulsewatch-us-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/pulsewatch-us/well-known/pulsewatch-us-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pulsewatch-us-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pulsewatch-us/hosts/pulsewatch-us-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pulsewatch-us-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/pulsewatch-us/vendors/pulsewatch-us-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pulsewatch-us-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://pulsewatch.us/dashboard/setup-agent
+- group: auth
+  href: https://artifacts.apis.io/pulsewatch-us/security/pulsewatch-us-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/pulsewatch-us-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://pulsewatch.us/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://pulsewatch.us/api-docs
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://pulsewatch.us/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://pulsewatch.us/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://pulsewatch.us/privacy
+- group: company
+  title: ''
+  type: Blog
+  url: https://pulsewatch.us/blog
+- group: operate
+  title: ''
+  type: Support
+  url: https://pulsewatch.us/contact
+created: '2026-11-22'
+description: PulseWatch provides a real‑time outage monitoring and service health intelligence platform for digital services. It aggregates and tracks 11 data types including abuse signals, offering dashboards, alerts, and predictive incident forecasting to help teams manage reliability and transparency across their infrastructure.
+image: https://media.base44.com/images/public/69ea62e908a46f25c623802f/ad663d1ad_logo.png/v1/fill/w_1200,h_630/ad663d1ad_logo.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at api.pulsewatch.us.
+  name: PulseWatch MCP Server
+  slug: pulsewatch-us-mcp-yml
+modified: '2026-11-22'
+name: PulseWatch
+nav: Providers
+network: true
+overview: 'PulseWatch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Incidents API and Status API. Tagged areas include Monitoring, Outage, Service Health, Digital Infrastructure, and Real-Time.
+
+
+  The PulseWatch catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  PulseWatch''s developer surface includes getting-started guide, documentation, pricing, engineering blog, support, and 14 more developer resources.'
+random_paper: 13
+rules:
+- authorship: generated
+  effective_rule_count: 78
+  extends:
+  - spectral:oas
+  name: PulseWatch API Rules
+  rule_count: 37
+  severity_counts:
+    error: 35
+    hint: 0
+    info: 1
+    warn: 1
+  slug: pulsewatch-us-rules
+score:
+  band: thin
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.29
+      facet: regulatory
+      mean: 12.1
+      score: 10.2
+      weight: 0.15
+    base: 36.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.5
+  coverage:
+    artifact_dirs: 17
+    catalog_earned: 41.5
+    catalog_earned_first_party: 0.0
+    catalog_gap: 73.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 25.5
+    contract_governance: 18.2
+    contract_quality: 56.0
+    developer_ergonomics: 35.0
+    discoverability: 85.0
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 2
+    mcp: first-party
+    skills: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+security:
+- kind: domain-security
+  name: PulseWatch Domain Security
+  slug: pulsewatch-us-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: status
+  slug: pulsewatch-us-status
+slug: pulsewatch-us
+tags:
+- Monitoring
+- Outage
+- Service Health
+- Digital Infrastructure
+- Real-Time
+website: https://pulsewatch.us/
+---

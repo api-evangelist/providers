@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: The HTTP/JSON surface of OpenMLDB's optional APIServer module — insert rows into a table, invoke a deployed real-time feature-computation service, run online/offline SQL, read deployment and table met
@@ -251,6 +255,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/4paradigm/terms/4paradigm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/4paradigm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/4paradigm/privacy/4paradigm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/4paradigm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/4paradigm/eligibility/4paradigm-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/4paradigm-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/4paradigm/ai-preferences/4paradigm-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/4paradigm-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/4paradigm/data-license/4paradigm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/4paradigm-data-license.yml
 created: '2026-09-05'
 description: '4Paradigm (Beijing Fourth Paradigm Intelligent Technology, HKEX 6682) is a Chinese enterprise AI company building decision-making and generative AI platforms — the Sage AIOS AI operating system, Sage HyperCycle ML/CV/OCR, SageGPT and the SageOne AI computing appliances — for banking, insurance, securities, retail, energy, healthcare and manufacturing. Its public, machine-readable API surface is published almost entirely through its open-source community at github.com/4paradigm: OpenMLDB, an Apache-2.0 machine-learning feature database with a documented REST APIServer, Protobuf/brpc cluster services and Java/Python/Go/C++ SDKs; OpenAIOS-Platform (Pineapple), a Kubernetes-based AI development platform that ships OpenAPI 3.0.3 contracts; and PhanthyMotus, an MCP-native embodied-AI agent framework whose hardware drivers are Model Context Protocol servers.'
 image: https://www.4paradigm.com/images/logo.png
@@ -263,18 +292,18 @@ modified: '2026-09-05'
 name: 4Paradigm
 nav: Providers
 network: true
-overview: '4Paradigm publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Applications API, Competition API, and 14 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Feature Store, and Database.
+overview: '4Paradigm publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account API, Applications API, Competition API, and 14 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Feature Store, and Database.
 
 
   The 4Paradigm catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  4Paradigm''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, changelog, and 21 more developer resources.'
+  4Paradigm''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, changelog, and 26 more developer resources.'
 plans:
 - name: 4Paradigm Plans Pricing
   plan_count: 0
   slug: 4paradigm-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: 4Paradigm Rate Limits
@@ -293,10 +322,27 @@ rules:
     warn: 8
   slug: 4paradigm-rules
 score:
-  band: thin
-  composite: 37.7
+  band: developing
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 15.1
+      score: 15.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.85
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -304,18 +350,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 43.7
+    contract_quality: 49.8
     developer_ergonomics: 60.1
     discoverability: 68.3
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - china
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 37.7
+  previous_composite: 40.8
   provenance:
     conformance: derived
     contracts:
@@ -330,9 +376,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

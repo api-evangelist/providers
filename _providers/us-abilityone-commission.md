@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Us Abilityone Commission Agentic Access
+  name: US AbilityOne Commission Agentic Access
   operation_count: 6
   slug: us-abilityone-commission-agentic-access
   summary_line: 6 operations
@@ -67,7 +71,7 @@ apis:
   description: AbilityOne Procurement List services
   name: US AbilityOne Commission Services API
   slug: us-abilityone-commission-services-api
-artifact_total: 52
+artifact_total: 53
 collections:
 - collection_type: open
   name: AbilityOne Procurement List API
@@ -183,7 +187,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Us Abilityone Commission Finops
+  name: US AbilityOne Commission Finops
   primary_unit: request
   service_category: API
   slug: us-abilityone-commission-finops
@@ -222,6 +226,9 @@ json_schemas:
 - name: ServiceSearchResponse
   property_count: 4
   slug: procurement-list-api-servicesearchresponse
+- name: AgencyListResponse
+  property_count: 2
+  slug: us-abilityone-commission-agency-list-response
 json_structures:
 - name: Procurement List Api Agency Structure
   property_count: 0
@@ -262,13 +269,13 @@ overview: 'US AbilityOne Commission is listed with 4 APIs on the [APIs.io](https
 
   US AbilityOne Commission''s developer surface includes developer portal, documentation, and 11 more developer resources.'
 plans:
-- name: Us Abilityone Commission Plans Pricing
+- name: US AbilityOne Commission Plans Pricing
   plan_count: 3
   slug: us-abilityone-commission-plans-pricing
-random_paper: 11
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Us Abilityone Commission Rate Limits
+  name: US AbilityOne Commission Rate Limits
   slug: us-abilityone-commission-rate-limits
 rules:
 - authorship: generated
@@ -296,28 +303,39 @@ rules:
   slug: us-abilityone-commission-spectral-rules
 score:
   band: emerging
-  composite: 23.3
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 13.3
+      score: 4.9
+      weight: 0.15
+    base: 23.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.31
   coverage:
     artifact_dirs: 16
-    catalog_earned: 75.0
+    catalog_earned: 71.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 40.0
+    catalog_gap: 43.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 27.4
+    contract_quality: 28.6
     developer_ergonomics: 19.0
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.3
+  previous_composite: 22.3
   provenance:
     agentic_access: derived
     contracts:
@@ -330,9 +348,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -341,7 +359,7 @@ score:
 screenshot: https://apis.io/screenshots/us-abilityone-commission/us-abilityone-commission-2026-06-20T200541.png
 security:
 - kind: domain-security
-  name: Us Abilityone Commission Domain Security
+  name: US AbilityOne Commission Domain Security
   slug: us-abilityone-commission-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: us-abilityone-commission

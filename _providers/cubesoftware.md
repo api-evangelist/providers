@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 167
   human_in_the_loop: 1
-  name: Cubesoftware Agentic Access
+  name: Cube Agentic Access
   operation_count: 296
   slug: cubesoftware-agentic-access
   summary_line: 296 operations · 167 acting · 1 human-in-the-loop
@@ -540,12 +544,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cubesoftware-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/cubesoftware/terms/cubesoftware-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cubesoftware-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cubesoftware/privacy/cubesoftware-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cubesoftware-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cubesoftware/compliance/cubesoftware-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cubesoftware-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cubesoftware/eligibility/cubesoftware-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cubesoftware-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cubesoftware/data-license/cubesoftware-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cubesoftware-data-license.yml
 created: '2026-07-17'
 description: Cube is an AI-powered financial planning and analysis (FP&A) platform for finance teams. It connects a company's source systems and spreadsheets into a single financial data model, letting teams budget, forecast, run scenario and what-if analysis, and report from the comfort of Excel and Google Sheets. The Cube API (OAuth 2.0, 296 operations across data tables, dimensions, formulas, exports, and company administration) exposes the same functionality that powers Cube's universal spreadsheet add-ons and integrations, so teams can push and pull their financial data programmatically. Cube is SOC 2 Type II certified and GDPR-compliant, built on AWS.
 finops:
 - has_sources: true
   method: derived
-  name: Cubesoftware Finops
+  name: Cube Finops
   primary_unit: ''
   service_category: ''
   slug: cubesoftware-finops
@@ -556,18 +585,18 @@ modified: '2026-09-16'
 name: Cube
 nav: Providers
 network: true
-overview: 'Cube publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Attributes API, Audit Trail API, and 39 more. Tagged areas include Company, FP&A, Financial Planning, Finance, and Budgeting.
+overview: 'Cube publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Agents API, Attributes API, Audit Trail API, and 39 more. Tagged areas include Company, FP&A, Financial Planning, Finance, and Budgeting.
 
 
   The Cube catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cube''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
+  Cube''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
-- name: Cubesoftware Plans Pricing
+- name: Cube Plans Pricing
   plan_count: 3
   slug: cubesoftware-plans-pricing
-random_paper: 18
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -582,29 +611,46 @@ rules:
     warn: 13
   slug: cubesoftware-rules
 scopes:
-- name: Cubesoftware Scopes
+- name: Cube Scopes
   scope_count: 3
   slug: cubesoftware-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.2
+  composite: 61.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 56.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.56
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 53.0
+    contract_quality: 57.7
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 61.9
+    operational_transparency: 28.6
+  previous_composite: 61.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -624,9 +670,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -634,15 +680,15 @@ score:
 screenshot: https://apis.io/screenshots/cubesoftware/cubesoftware-2026-07-25T210859.png
 security:
 - kind: authentication
-  name: Cubesoftware Authentication
+  name: Cube Authentication
   slug: cubesoftware-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Cubesoftware Domain Security
+  name: Cube Domain Security
   slug: cubesoftware-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Cubesoftware Trust Center
+  name: Cube Trust Center
   slug: cubesoftware-trust-center
   summary_line: SOC 2 Type II
 skill_count: 3

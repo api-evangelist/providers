@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: conformant
     agent_skills: derived
     agentic_access: false
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 api_count: 1
 artifact_total: 6
 common:
@@ -143,6 +147,21 @@ common:
   title: ''
   type: Website
   url: https://canienter.com/
+- group: commercial
+  href: https://artifacts.apis.io/canienter-com/terms/canienter-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/canienter-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/canienter-com/eligibility/canienter-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/canienter-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/canienter-com/data-license/canienter-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/canienter-com-data-license.yml
 created: '2026-11-04'
 description: 'canienter-com is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
 image: https://canienter.com/og/default.png?v=2026-11-03
@@ -162,8 +181,8 @@ overview: 'canienter-com publishes 1 API contract indexed on the [APIs.io](https
   The canienter-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  canienter-com''s developer surface includes authentication, API reference, and 19 more developer resources.'
-random_paper: 21
+  canienter-com''s developer surface includes authentication, API reference, and 22 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -179,21 +198,40 @@ rules:
   slug: canienter-com-rules
 score:
   band: emerging
-  composite: 17.5
+  composite: 22.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.52
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 38.8
     catalog_earned_first_party: 0.0
     catalog_gap: 76.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 14.7
-    developer_ergonomics: 17.3
-    discoverability: 39.3
-    operational_transparency: 10.5
+    contract_quality: 17.5
+    developer_ergonomics: 20.8
+    discoverability: 57.1
+    operational_transparency: 9.5
+  previous_composite: 22.5
   provenance:
     conformance: derived
     mcp: derived
@@ -203,24 +241,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Canienter Com Authentication
+  name: canienter-com Authentication
   slug: canienter-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Canienter Com Domain Security
+  name: canienter-com Domain Security
   slug: canienter-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Canienter Com Vulnerability Disclosure
+  name: canienter-com Vulnerability Disclosure
   slug: canienter-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

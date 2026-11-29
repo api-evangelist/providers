@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,21 +40,22 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 21
+- acting_count: 20
   human_in_the_loop: 0
   name: Kita Agentic Access
   operation_count: 52
   slug: kita-agentic-access
-  summary_line: 52 operations · 21 acting
+  summary_line: 52 operations · 20 acting
 api_count: 2
 apis:
-- baseURL: https://portal.usekita.com
-  baseurl_source: declared
+- baseURL: https://underwriter.kita.ai/api/v1
+  baseurl_source: contract
   description: Loan application records.
   name: Kita Applications API
   slug: kita-applications-api
@@ -60,23 +64,23 @@ apis:
   description: Process up to 100 documents from URLs in one request.
   name: Kita Batch API
   slug: kita-batch-api
-- baseURL: https://portal.usekita.com
-  baseurl_source: declared
+- baseURL: https://underwriter.kita.ai/api/v1
+  baseurl_source: contract
   description: Borrower message thread.
   name: Kita Conversation API
   slug: kita-conversation-api
-- baseURL: https://portal.usekita.com
-  baseurl_source: declared
+- baseURL: https://underwriter.kita.ai/api/v1
+  baseurl_source: contract
   description: Deterministic credit picture — spread, adjustments, policy decision.
   name: Kita Credit API
   slug: kita-credit-api
-- baseURL: https://portal.usekita.com
-  baseurl_source: declared
+- baseURL: https://underwriter.kita.ai/api/v1
+  baseurl_source: contract
   description: Borrower document upload and extraction.
   name: Kita Documents API
   slug: kita-documents-api
-- baseURL: https://portal.usekita.com
-  baseurl_source: declared
+- baseURL: https://underwriter.kita.ai/api/v1
+  baseurl_source: contract
   description: PDF and XLSX exports.
   name: Kita Exports API
   slug: kita-exports-api
@@ -85,8 +89,8 @@ apis:
   description: Group documents into containers.
   name: Kita Folders API
   slug: kita-folders-api
-- baseURL: https://portal.usekita.com
-  baseurl_source: declared
+- baseURL: https://underwriter.kita.ai/api/v1
+  baseurl_source: contract
   description: Cited credit memo synthesis and retrieval.
   name: Kita Memo API
   slug: kita-memo-api
@@ -105,8 +109,8 @@ apis:
   description: Custom extraction schemas.
   name: Kita Schemas API
   slug: kita-schemas-api
-- baseURL: https://portal.usekita.com
-  baseurl_source: declared
+- baseURL: https://underwriter.kita.ai/api/v1
+  baseurl_source: contract
   description: Plain-text document transcripts.
   name: Kita Transcripts API
   slug: kita-transcripts-api
@@ -403,6 +407,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/kita-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/kita/terms/kita-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kita-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kita/privacy/kita-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kita-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kita/compliance/kita-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kita-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kita/eligibility/kita-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kita-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kita/ai-preferences/kita-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kita-ai-preferences.yml
 created: '2026-07-17'
 description: Kita is an AI-native loan origination and underwriting company (Y Combinator W26, San Francisco) building document intelligence and credit decisioning for lenders in emerging and undertapped markets. Kita ships two developer-facing APIs. Kita Capture is a document-intelligence API that turns scanned or photographed bank statements, payslips, government IDs, credit reports, tax filings and 30+ other document types into structured, validated, fraud-checked JSON, with cross-document verification, batch processing, custom extraction schemas and HMAC-signed webhooks. Kita Underwriter is a credit-file API that creates loan applications, ingests borrower documents, computes a deterministic credit picture (adjusted EBITDA, DSCR, margins, debt-to-worth, sensitivity and a policy-engine decision produced by a versioned calculation engine rather than an LLM) and synthesizes a cited credit memo. The platform is region-pinned across Singapore and Mexico deployments and is used by microfinance
   institutions, SME lenders, CDFIs and community banks across Southeast Asia, Latin America and the United States.
@@ -424,18 +453,18 @@ modified: '2026-07-19'
 name: Kita
 nav: Providers
 network: true
-overview: 'Kita publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Batch API, Conversation API, and 11 more. Tagged areas include Company, Fintech, Lending, Underwriting, and Credit Scoring.
+overview: 'Kita publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Applications API, Batch API, Conversation API, and 11 more. Tagged areas include Company, Fintech, Lending, Underwriting, and Credit Scoring.
 
 
   The Kita catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kita''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 35 more developer resources.'
+  Kita''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 40 more developer resources.'
 plans:
 - name: Kita Plans
   plan_count: 5
   slug: kita-plans
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Kita Rate Limits
@@ -455,9 +484,26 @@ rules:
   slug: kita-rules
 score:
   band: strong
-  composite: 62.5
+  composite: 62.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.93
+      facet: regulatory
+      mean: 16.6
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.87
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -465,13 +511,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 18.2
-    contract_quality: 63.3
+    contract_quality: 65.3
     developer_ergonomics: 74.4
     discoverability: 71.7
-    operational_transparency: 21.1
-  previous_composite: 62.5
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -488,8 +540,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

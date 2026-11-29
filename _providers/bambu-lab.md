@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -99,6 +103,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/bambu-lab-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/bambu-lab/terms/bambu-lab-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bambu-lab-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bambu-lab/privacy/bambu-lab-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bambu-lab-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bambu-lab/eligibility/bambu-lab-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bambu-lab-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bambu-lab/data-license/bambu-lab-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bambu-lab-data-license.yml
 created: '2026-07-17'
 description: 'Bambu Lab is a consumer 3D-printing company (X-series, P-series, and A-series printers, the AMS multi-material system, and the MakerWorld model platform) that connects its printers to the Bambu Handy app and Bambu Studio slicer over a cloud and LAN control plane. There is no open, self-service public REST API: machine control runs over an MQTT interface (us/cn.mqtt.bambulab.com:8883, TLS, authenticated with a Bambu account user id and MQTT token), and a firmware-level "printer control authorization" mechanism now gates binding, firmware updates, camera streams, and print/movement commands. Third parties integrate through Bambu Connect, LAN Developer Mode, or by applying for SDK access; the practical API surface today is community-reverse-engineered (OpenBambuAPI, Bambu-Lab-Cloud-API, and Python/Rust client libraries). Added to the API Evangelist network from the IDG Capital portfolio and enriched from public sources.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bambu-lab.png
@@ -110,13 +134,24 @@ network: true
 overview: 'Bambu Lab is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer Technology, 3D Printing, Hardware, and IoT.
 
 
-  Bambu Lab''s developer surface includes documentation, getting-started guide, support, engineering blog, and 10 more developer resources.'
-random_paper: 3
+  Bambu Lab''s developer surface includes documentation, getting-started guide, support, engineering blog, and 14 more developer resources.'
+random_paper: 9
 score:
   band: emerging
-  composite: 18.8
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 19.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.32
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -124,21 +159,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 18.8
+    operational_transparency: 4.8
+  previous_composite: 19.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

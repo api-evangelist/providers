@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.0
-  scored_at: '2026-11-06'
+  score: 22.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -52,36 +56,98 @@ apis:
   baseurl_source: declared
   description: The automations API from Qualtrics — 1 operation(s) for automations.
   name: Qualtrics Automations API
+  phrasing_intents:
+  - id: getAutomations
+    intent: List automation directories
+    question: Which automations have directories set up for file storage?
+  phrasing_ops: 1
   slug: qualtrics-automations-api
 - baseURL: https://yourdatacenterid.qualtrics.com/API/v3/
   baseurl_source: declared
   description: The Directories API from Qualtrics — 1 operation(s) for directories.
   name: Qualtrics Directories API
+  phrasing_intents:
+  - id: Createcontactinmailinglist
+    intent: Add a contact to a mailing list
+    question: How do I add a new contact to a mailing list?
+  phrasing_ops: 1
   slug: qualtrics-directories-api
 - baseURL: https://yourdatacenterid.qualtrics.com/API/v3/
   baseurl_source: declared
   description: The Distributions API from Qualtrics — 2 operation(s) for distributions.
   name: Qualtrics Distributions API
+  phrasing_intents:
+  - id: Getdistributions
+    intent: List distribution links for a survey
+    question: Which distribution links exist for a survey?
+  - id: Generatedistributionlinks
+    intent: Generate distribution links for a survey
+    question: How do I generate new distribution links for a survey?
+  - id: Retrievedistributionlinks
+    intent: Get the links of a distribution
+    question: What are the links of a distribution?
+  phrasing_ops: 3
   slug: qualtrics-distributions-api
 - baseURL: https://yourdatacenterid.qualtrics.com/API/v3/
   baseurl_source: declared
   description: The file API from Qualtrics — 3 operation(s) for file.
   name: Qualtrics File API
+  phrasing_intents:
+  - id: createFile
+    intent: Upload a file for an automation
+    question: How do I upload a file so an automation can use it?
+  - id: getFile
+    intent: Get an automation file's metadata
+    question: What metadata is stored for an automation file?
+  - id: deleteFile
+    intent: Delete an automation file
+    question: How do I remove a file an automation no longer needs?
+  - id: getFileContent
+    intent: Download an automation file's content
+    question: How do I download the actual content of an automation file?
+  phrasing_ops: 4
   slug: qualtrics-file-api
 - baseURL: https://yourdatacenterid.qualtrics.com/API/v3/
   baseurl_source: declared
   description: The files API from Qualtrics — 1 operation(s) for files.
   name: Qualtrics Files API
+  phrasing_intents:
+  - id: getFiles
+    intent: List files for an automation
+    question: Which files are available to an automation?
+  phrasing_ops: 1
   slug: qualtrics-files-api
 - baseURL: https://yourdatacenterid.qualtrics.com/API/v3/
   baseurl_source: declared
   description: The Survey Definitions API from Qualtrics — 2 operation(s) for survey definitions.
   name: Qualtrics Survey Definitions API
+  phrasing_intents:
+  - id: Getsurveys
+    intent: Get a survey definition by ID
+    question: How do I fetch the definition of a survey by its ID?
+  - id: GetSurvey
+    intent: Get a survey definition
+    question: How do I get the definition of one survey by its ID?
+  phrasing_ops: 2
   slug: qualtrics-survey-definitions-api
 - baseURL: https://yourdatacenterid.qualtrics.com/API/v3/
   baseurl_source: declared
   description: The Event Subscriptions API from Qualtrics — 3 operation(s) for event subscriptions.
   name: Qualtrics Event Subscriptions API
+  phrasing_intents:
+  - id: webhook-trigger
+    intent: Subscribe to response events
+    question: How do I get notified when a survey response comes in?
+  - id: WebhookDelete
+    intent: Remove a response event subscription
+    question: How do I stop receiving response event notifications?
+  - id: Geteventsubscriptions
+    intent: Get a response event subscription
+    question: What URL and settings does my response event subscription use?
+  - id: GetEventSubscriptions
+    intent: Get an event subscription
+    question: How do I look up one event subscription by its ID?
+  phrasing_ops: 4
   slug: qualtrics-event-subscriptions-api
 artifact_total: 33
 collections:
@@ -188,6 +254,11 @@ common:
   title: ''
   type: FinOps
   url: finops/qualtrics-finops.yml
+- group: other
+  href: https://artifacts.apis.io/qualtrics/compliance/qualtrics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/qualtrics-compliance.yml
 created: '2026-06-13'
 description: Qualtrics is an experience management platform providing REST APIs for managing surveys, accessing response data, distributing surveys, managing contacts, and automating XM programs at scale. The Qualtrics v3 API enables developers to automate repetitive processes, integrate data across systems, and build custom extensions for customer, employee, product, and brand experience programs.
 examples:
@@ -238,18 +309,18 @@ modified: '2026-06-13'
 name: Qualtrics
 nav: Providers
 network: true
-overview: 'Qualtrics publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Automations API, Directories API, Distributions API, and 4 more. Tagged areas include Experience Management, Surveys, Customer Experience, Employee Experience, and Market Research.
+overview: 'Qualtrics publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Automations API, Directories API, Distributions API, and 4 more. Tagged areas include Experience Management, Surveys, Customer Experience, Employee Experience, and Market Research.
 
 
   The Qualtrics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Qualtrics'' developer surface includes authentication, documentation, engineering blog, pricing, and 14 more developer resources.'
+  Qualtrics'' developer surface includes authentication, documentation, engineering blog, pricing, and 15 more developer resources.'
 plans:
 - name: Qualtrics Plans Pricing
   plan_count: 3
   slug: qualtrics-plans-pricing
-random_paper: 0
+random_paper: 22
 rate_limits:
 - limit_count: 3
   name: Qualtrics Rate Limits
@@ -268,9 +339,26 @@ rules:
   slug: qualtrics-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 47.3
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.69
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 82.8
     catalog_earned_first_party: 12.0
     catalog_gap: 32.3
@@ -278,13 +366,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 36.2
     contract_governance: 23.5
-    contract_quality: 61.2
+    contract_quality: 67.9
     developer_ergonomics: 28.6
     discoverability: 71.4
-    operational_transparency: 39.5
-  previous_composite: 47.3
+    operational_transparency: 35.7
+  previous_composite: 45.7
   provenance:
     agentic_access: derived
     contracts:
@@ -298,8 +386,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

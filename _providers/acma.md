@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Acma Agentic Access
+  name: ACMA Agentic Access
   operation_count: 22
   slug: acma-agentic-access
   summary_line: 22 operations
@@ -243,42 +247,42 @@ description: 'The Australian Communications and Media Authority (ACMA) is the Co
   antennas, access areas and the 400 MHz band register, capped at 2,000 records per query. The Do Not Call Register''s Real Time Access washing service is a live, publicly-retrievable ColdFusion SOAP WSDL whose three operations require a paid industry subscription, alongside an SFTP automated washing channel at sftp.donotcall.gov.au. ACMA also runs an Azure API Management developer portal at developer.acma.gov.au that is entirely behind a sign-in wall. Public register and licence bulk data is published as daily file downloads and on data.gov.au rather than as a queryable API. ACMA is a regulator, not an operator, so it sits outside the CAMARA and GSMA Open Gateway commitment layer entirely; no CAMARA reference was found anywhere in its public surface.'
 examples:
 - key_count: 1
-  name: Acma 400Mhz Register Search
+  name: ACMA 400Mhz Register Search
   slug: acma-400mhz-register-search
 - key_count: 1
-  name: Acma Access Area
+  name: ACMA Access Area
   slug: acma-access-area
 - key_count: 1
-  name: Acma Antenna Search
+  name: ACMA Antenna Search
   slug: acma-antenna-search
 - key_count: 1
-  name: Acma Assignment Range
+  name: ACMA Assignment Range
   slug: acma-assignment-range
 - key_count: 1
-  name: Acma Category List
+  name: ACMA Category List
   slug: acma-category-list
 - key_count: 1
-  name: Acma Client Search
+  name: ACMA Client Search
   slug: acma-client-search
 - key_count: 1
-  name: Acma Licence List
+  name: ACMA Licence List
   slug: acma-licence-list
 - key_count: 1
-  name: Acma Licence Search
+  name: ACMA Licence Search
   slug: acma-licence-search
 - key_count: 1
-  name: Acma Registration Search
+  name: ACMA Registration Search
   slug: acma-registration-search
 - key_count: 1
-  name: Acma Site By Location
+  name: ACMA Site By Location
   slug: acma-site-by-location
 - key_count: 1
-  name: Acma Site Search
+  name: ACMA Site Search
   slug: acma-site-search
 finops:
 - has_sources: true
   method: derived
-  name: Acma Finops
+  name: ACMA Finops
   primary_unit: wash credits
   service_category: ''
   slug: acma-finops
@@ -289,7 +293,7 @@ modified: '2026-07-25'
 name: ACMA
 nav: Providers
 network: true
-overview: 'ACMA publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access areas API, Antennas API, Clients API, and 5 more. Tagged areas include Telecommunications, Australia, Regulator, Spectrum, and Broadcasting.
+overview: 'ACMA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Access areas API, Antennas API, Clients API, and 5 more. Tagged areas include Telecommunications, Australia, Regulator, Spectrum, and Broadcasting.
 
 
   The ACMA catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -297,16 +301,16 @@ overview: 'ACMA publishes 8 API contracts indexed on the [APIs.io](https://apis.
 
   ACMA''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, pricing, signup flow, and 24 more developer resources.'
 plans:
-- name: Acma Plans
+- name: ACMA Plans
   plan_count: 8
   slug: acma-plans
-- name: Acma Price Estimates
+- name: ACMA Price Estimates
   plan_count: 0
   slug: acma-price-estimates
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 6
-  name: Acma Rate Limits
+  name: ACMA Rate Limits
   slug: acma-rate-limits
 rules:
 - authorship: generated
@@ -323,9 +327,20 @@ rules:
   slug: acma-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 13.3
+      score: 26.5
+      weight: 0.15
+    base: 47.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.18
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -333,12 +348,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 52.3
+    contract_quality: 57.7
     developer_ergonomics: 35.1
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -346,7 +361,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 51.1
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -363,8 +378,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -373,15 +388,15 @@ score:
 screenshot: https://apis.io/screenshots/acma/acma-2026-08-17T082235.png
 security:
 - kind: authentication
-  name: Acma Authentication
+  name: ACMA Authentication
   slug: acma-authentication
   summary_line: none/soap-body-credentials/ssh-key/session · 5 schemes
 - kind: domain-security
-  name: Acma Domain Security
+  name: ACMA Domain Security
   slug: acma-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Acma Vulnerability Disclosure
+  name: ACMA Vulnerability Disclosure
   slug: acma-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 4

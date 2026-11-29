@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.brightback.com
@@ -159,7 +163,7 @@ overview: 'brightback publishes 1 API contract indexed on the [APIs.io](https://
 
 
   brightback''s developer surface includes documentation, API reference, support, authentication, and 16 more developer resources.'
-random_paper: 9
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -175,9 +179,26 @@ rules:
   slug: brightback-rules
 score:
   band: emerging
-  composite: 22.6
+  composite: 22.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 23.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.23
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -187,11 +208,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 15.5
+    contract_quality: 17.4
     developer_ergonomics: 36.3
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 22.6
+    operational_transparency: 19.0
+  previous_composite: 22.2
   provenance:
     conformance: derived
     contracts:
@@ -206,9 +227,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -216,11 +237,11 @@ score:
 screenshot: https://apis.io/screenshots/brightback/brightback-2026-07-25T203931.png
 security:
 - kind: authentication
-  name: Brightback Authentication
+  name: brightback Authentication
   slug: brightback-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Brightback Domain Security
+  name: brightback Domain Security
   slug: brightback-domain-security
   summary_line: TLSv1.2 · DMARC
 skill_count: 1

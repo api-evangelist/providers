@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,11 +8,12 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
-  human_in_the_loop: 0
+- acting_count: 54
+  human_in_the_loop: 2
   name: Amazon Personalize Agentic Access
-  operation_count: 1
+  operation_count: 71
   slug: amazon-personalize-agentic-access
-  summary_line: 1 operation · 1 acting
-api_count: 1
+  summary_line: 71 operations · 54 acting · 2 human-in-the-loop
+api_count: 16
 apis:
 - baseURL: https://personalize.amazonaws.com
   baseurl_source: declared
@@ -132,7 +137,7 @@ arazzos:
 - description: Create an empty Amazon Personalize dataset group for organizing training datasets.
   name: Amazon Personalize Create a Dataset Group
   slug: amazon-personalize-create-dataset-group-workflow
-artifact_total: 47
+artifact_total: 138
 collections:
 - collection_type: postman
   name: Amazon Personalize API
@@ -144,6 +149,115 @@ collections:
   name: Amazon Personalize API
   slug: open-amazon-personalize
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: design
+  href: https://artifacts.apis.io/amazon-personalize/rules/amazon-personalize-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-personalize-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-personalize/rules/amazon-personalize-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-personalize-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-personalize/rules/amazon-personalize-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-personalize-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-personalize/vocabulary/amazon-personalize-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-personalize-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-personalize/data-model/amazon-personalize-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-personalize-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-personalize/changelog/amazon-personalize-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-personalize-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-personalize/conventions/amazon-personalize-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-personalize-conventions.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://health.aws.amazon.com/health/status
+- group: design
+  href: https://artifacts.apis.io/amazon-personalize/lifecycle/amazon-personalize-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-personalize-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-personalize/errors/amazon-personalize-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-personalize-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-personalize/conformance/amazon-personalize-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-personalize-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-personalize/llms/amazon-personalize-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-personalize-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-personalize/well-known/amazon-personalize-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-personalize-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-personalize/well-known/amazon-personalize-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-personalize-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-personalize/hosts/amazon-personalize-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-personalize-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-personalize/integrations/amazon-personalize-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-personalize-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-personalize/vendors/amazon-personalize-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-personalize-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-personalize/packages/amazon-personalize-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-personalize-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
 - group: other
   href: https://artifacts.apis.io/amazon-personalize/capabilities/amazon-personalize-capability-edges.yml
   title: ''
@@ -242,10 +356,6 @@ common:
   title: ''
   type: Pricing
   url: https://aws.amazon.com/personalize/pricing/
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://aws.amazon.com/personalize/getting-started/
 - group: operate
   title: ''
   type: FAQ
@@ -315,8 +425,33 @@ common:
   title: Openapi Solution
   type: JSONSchema
   url: json-schema/openapi-solution-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/amazon-personalize/terms/amazon-personalize-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-personalize-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-personalize/privacy/amazon-personalize-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-personalize-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-personalize/compliance/amazon-personalize-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-personalize-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-personalize/eligibility/amazon-personalize-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-personalize-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-personalize/ai-preferences/amazon-personalize-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-personalize-ai-preferences.yml
 created: '2024-01-15'
-description: Amazon Personalize is a fully managed machine learning service that enables developers to create individualized recommendations for customers using their applications.
+description: Amazon Personalize is a fully managed machine learning service that enables developers to create individualized recommendations for customers using their applications. Its control-plane API manages datasets, schemas, import and export jobs, solutions, campaigns, recommenders and filters, while the separate Personalize Runtime and Personalize Events APIs serve real-time recommendations and ingest interaction events, all signed with AWS Signature Version 4.
 examples:
 - key_count: 12
   name: Amazon Personalize Example
@@ -343,9 +478,279 @@ finops:
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: CreateBatchInferenceJobRequest
+  property_count: 11
+  slug: amazon-personalize-create-batch-inference-job-request
+- name: CreateBatchInferenceJobResponse
+  property_count: 1
+  slug: amazon-personalize-create-batch-inference-job-response
+- name: CreateBatchSegmentJobRequest
+  property_count: 8
+  slug: amazon-personalize-create-batch-segment-job-request
+- name: CreateBatchSegmentJobResponse
+  property_count: 1
+  slug: amazon-personalize-create-batch-segment-job-response
+- name: CreateCampaignRequest
+  property_count: 5
+  slug: amazon-personalize-create-campaign-request
+- name: CreateDataDeletionJobRequest
+  property_count: 5
+  slug: amazon-personalize-create-data-deletion-job-request
+- name: CreateDataDeletionJobResponse
+  property_count: 1
+  slug: amazon-personalize-create-data-deletion-job-response
+- name: CreateDatasetExportJobRequest
+  property_count: 6
+  slug: amazon-personalize-create-dataset-export-job-request
+- name: CreateDatasetExportJobResponse
+  property_count: 1
+  slug: amazon-personalize-create-dataset-export-job-response
+- name: CreateDatasetGroupRequest
+  property_count: 5
+  slug: amazon-personalize-create-dataset-group-request
+- name: CreateDatasetGroupResponse
+  property_count: 2
+  slug: amazon-personalize-create-dataset-group-response
+- name: CreateDatasetImportJobRequest
+  property_count: 7
+  slug: amazon-personalize-create-dataset-import-job-request
+- name: CreateDatasetImportJobResponse
+  property_count: 1
+  slug: amazon-personalize-create-dataset-import-job-response
+- name: CreateEventTrackerRequest
+  property_count: 3
+  slug: amazon-personalize-create-event-tracker-request
+- name: CreateEventTrackerResponse
+  property_count: 2
+  slug: amazon-personalize-create-event-tracker-response
+- name: CreateFilterRequest
+  property_count: 4
+  slug: amazon-personalize-create-filter-request
+- name: CreateFilterResponse
+  property_count: 1
+  slug: amazon-personalize-create-filter-response
+- name: CreateMetricAttributionRequest
+  property_count: 4
+  slug: amazon-personalize-create-metric-attribution-request
+- name: CreateRecommenderRequest
+  property_count: 5
+  slug: amazon-personalize-create-recommender-request
+- name: CreateSchemaRequest
+  property_count: 3
+  slug: amazon-personalize-create-schema-request
+- name: CreateSchemaResponse
+  property_count: 1
+  slug: amazon-personalize-create-schema-response
+- name: CreateSolutionRequest
+  property_count: 10
+  slug: amazon-personalize-create-solution-request
+- name: CreateSolutionVersionRequest
+  property_count: 4
+  slug: amazon-personalize-create-solution-version-request
+- name: CreateSolutionVersionResponse
+  property_count: 1
+  slug: amazon-personalize-create-solution-version-response
+- name: DeleteCampaignRequest
+  property_count: 1
+  slug: amazon-personalize-delete-campaign-request
+- name: DeleteDatasetGroupRequest
+  property_count: 1
+  slug: amazon-personalize-delete-dataset-group-request
+- name: DeleteEventTrackerRequest
+  property_count: 1
+  slug: amazon-personalize-delete-event-tracker-request
+- name: DeleteFilterRequest
+  property_count: 1
+  slug: amazon-personalize-delete-filter-request
+- name: DeleteMetricAttributionRequest
+  property_count: 1
+  slug: amazon-personalize-delete-metric-attribution-request
+- name: DeleteRecommenderRequest
+  property_count: 1
+  slug: amazon-personalize-delete-recommender-request
+- name: DeleteSchemaRequest
+  property_count: 1
+  slug: amazon-personalize-delete-schema-request
+- name: DescribeBatchInferenceJobRequest
+  property_count: 1
+  slug: amazon-personalize-describe-batch-inference-job-request
+- name: DescribeBatchInferenceJobResponse
+  property_count: 1
+  slug: amazon-personalize-describe-batch-inference-job-response
+- name: DescribeBatchSegmentJobRequest
+  property_count: 1
+  slug: amazon-personalize-describe-batch-segment-job-request
+- name: DescribeBatchSegmentJobResponse
+  property_count: 1
+  slug: amazon-personalize-describe-batch-segment-job-response
+- name: DescribeCampaignRequest
+  property_count: 1
+  slug: amazon-personalize-describe-campaign-request
+- name: DescribeDataDeletionJobRequest
+  property_count: 1
+  slug: amazon-personalize-describe-data-deletion-job-request
+- name: DescribeDataDeletionJobResponse
+  property_count: 1
+  slug: amazon-personalize-describe-data-deletion-job-response
+- name: DescribeDatasetExportJobRequest
+  property_count: 1
+  slug: amazon-personalize-describe-dataset-export-job-request
+- name: DescribeDatasetExportJobResponse
+  property_count: 1
+  slug: amazon-personalize-describe-dataset-export-job-response
+- name: DescribeDatasetGroupRequest
+  property_count: 1
+  slug: amazon-personalize-describe-dataset-group-request
+- name: DescribeDatasetImportJobRequest
+  property_count: 1
+  slug: amazon-personalize-describe-dataset-import-job-request
+- name: DescribeDatasetImportJobResponse
+  property_count: 1
+  slug: amazon-personalize-describe-dataset-import-job-response
+- name: DescribeEventTrackerRequest
+  property_count: 1
+  slug: amazon-personalize-describe-event-tracker-request
+- name: DescribeFilterRequest
+  property_count: 1
+  slug: amazon-personalize-describe-filter-request
+- name: DescribeMetricAttributionRequest
+  property_count: 1
+  slug: amazon-personalize-describe-metric-attribution-request
+- name: DescribeRecommenderRequest
+  property_count: 1
+  slug: amazon-personalize-describe-recommender-request
+- name: DescribeSchemaRequest
+  property_count: 1
+  slug: amazon-personalize-describe-schema-request
+- name: DescribeSolutionRequest
+  property_count: 1
+  slug: amazon-personalize-describe-solution-request
+- name: DescribeSolutionVersionRequest
+  property_count: 1
+  slug: amazon-personalize-describe-solution-version-request
+- name: DescribeSolutionVersionResponse
+  property_count: 1
+  slug: amazon-personalize-describe-solution-version-response
+- name: GetActionRecommendationsRequest
+  property_count: 5
+  slug: amazon-personalize-get-action-recommendations-request
+- name: GetPersonalizedRankingRequest
+  property_count: 7
+  slug: amazon-personalize-get-personalized-ranking-request
+- name: GetRecommendationsRequest
+  property_count: 10
+  slug: amazon-personalize-get-recommendations-request
+- name: ListBatchInferenceJobsRequest
+  property_count: 3
+  slug: amazon-personalize-list-batch-inference-jobs-request
+- name: ListBatchInferenceJobsResponse
+  property_count: 2
+  slug: amazon-personalize-list-batch-inference-jobs-response
+- name: ListBatchSegmentJobsRequest
+  property_count: 3
+  slug: amazon-personalize-list-batch-segment-jobs-request
+- name: ListBatchSegmentJobsResponse
+  property_count: 2
+  slug: amazon-personalize-list-batch-segment-jobs-response
+- name: ListCampaignsRequest
+  property_count: 3
+  slug: amazon-personalize-list-campaigns-request
+- name: ListCampaignsResponse
+  property_count: 2
+  slug: amazon-personalize-list-campaigns-response
+- name: ListDataDeletionJobsRequest
+  property_count: 3
+  slug: amazon-personalize-list-data-deletion-jobs-request
+- name: ListDataDeletionJobsResponse
+  property_count: 2
+  slug: amazon-personalize-list-data-deletion-jobs-response
+- name: ListDatasetExportJobsRequest
+  property_count: 3
+  slug: amazon-personalize-list-dataset-export-jobs-request
+- name: ListDatasetExportJobsResponse
+  property_count: 2
+  slug: amazon-personalize-list-dataset-export-jobs-response
+- name: ListDatasetGroupsRequest
+  property_count: 2
+  slug: amazon-personalize-list-dataset-groups-request
+- name: ListDatasetGroupsResponse
+  property_count: 2
+  slug: amazon-personalize-list-dataset-groups-response
+- name: ListDatasetImportJobsRequest
+  property_count: 3
+  slug: amazon-personalize-list-dataset-import-jobs-request
+- name: ListDatasetImportJobsResponse
+  property_count: 2
+  slug: amazon-personalize-list-dataset-import-jobs-response
+- name: ListEventTrackersRequest
+  property_count: 3
+  slug: amazon-personalize-list-event-trackers-request
+- name: ListEventTrackersResponse
+  property_count: 2
+  slug: amazon-personalize-list-event-trackers-response
+- name: ListFiltersRequest
+  property_count: 3
+  slug: amazon-personalize-list-filters-request
+- name: ListFiltersResponse
+  property_count: 2
+  slug: amazon-personalize-list-filters-response
+- name: ListMetricAttributionsRequest
+  property_count: 3
+  slug: amazon-personalize-list-metric-attributions-request
+- name: ListMetricAttributionsResponse
+  property_count: 2
+  slug: amazon-personalize-list-metric-attributions-response
+- name: ListRecipesRequest
+  property_count: 4
+  slug: amazon-personalize-list-recipes-request
+- name: ListRecommendersRequest
+  property_count: 3
+  slug: amazon-personalize-list-recommenders-request
+- name: ListRecommendersResponse
+  property_count: 2
+  slug: amazon-personalize-list-recommenders-response
+- name: ListSchemasRequest
+  property_count: 2
+  slug: amazon-personalize-list-schemas-request
+- name: ListSchemasResponse
+  property_count: 2
+  slug: amazon-personalize-list-schemas-response
+- name: ListSolutionVersionsRequest
+  property_count: 3
+  slug: amazon-personalize-list-solution-versions-request
+- name: ListSolutionVersionsResponse
+  property_count: 2
+  slug: amazon-personalize-list-solution-versions-response
+- name: ListSolutionsRequest
+  property_count: 3
+  slug: amazon-personalize-list-solutions-request
+- name: ListSolutionsResponse
+  property_count: 2
+  slug: amazon-personalize-list-solutions-response
+- name: PutActionInteractionsRequest
+  property_count: 2
+  slug: amazon-personalize-put-action-interactions-request
+- name: PutEventsRequest
+  property_count: 4
+  slug: amazon-personalize-put-events-request
 - name: Amazon Personalize Dataset Group Definition
   property_count: 12
   slug: amazon-personalize
+- name: UpdateCampaignRequest
+  property_count: 4
+  slug: amazon-personalize-update-campaign-request
+- name: UpdateMetricAttributionRequest
+  property_count: 4
+  slug: amazon-personalize-update-metric-attribution-request
+- name: UpdateRecommenderRequest
+  property_count: 2
+  slug: amazon-personalize-update-recommender-request
+- name: UpdateSolutionRequest
+  property_count: 4
+  slug: amazon-personalize-update-solution-request
+- name: UpdateSolutionResponse
+  property_count: 1
+  slug: amazon-personalize-update-solution-response
 - name: Campaign
   property_count: 5
   slug: openapi-campaign
@@ -388,20 +793,20 @@ modified: '2026-05-19'
 name: Amazon Personalize
 nav: Providers
 network: true
-overview: 'Amazon Personalize publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datasets API, Personalize Batch Inference Job API, Personalize Batch Segment Job API, and 13 more. Tagged areas include Artificial Intelligence, Amazon Web Services, Customer Experience, Machine Learning, and Personalization.
+overview: 'Amazon Personalize is listed with 16 APIs on the [APIs.io](https://apis.io/) network, including Datasets API, Personalize Batch Inference Job API, Personalize Batch Segment Job API, and 13 more. Tagged areas include Artificial Intelligence, Amazon Web Services, Customer Experience, Machine Learning, and Personalization.
 
 
-  The Amazon Personalize catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Amazon Personalize catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Personalize''s developer surface includes authentication, engineering blog, support, developer console, documentation, pricing, getting-started guide, and 31 more developer resources.'
+  Amazon Personalize''s developer surface includes getting-started guide, changelog, signup flow, authentication, engineering blog, support, developer console, and 58 more developer resources.'
 plans:
 - name: Amazon Personalize Plans Pricing
   plan_count: 24
   slug: amazon-personalize-plans-pricing
 random_paper: 15
 rate_limits:
-- limit_count: 5
+- limit_count: 9
   name: Amazon Personalize Rate Limits
   slug: amazon-personalize-rate-limits
 rules:
@@ -417,6 +822,18 @@ rules:
     warn: 4
   slug: amazon-personalize-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Amazon Personalize API Rules
+  rule_count: 65
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 5
+  slug: amazon-personalize-rules
+- authorship: generated
   effective_rule_count: 66
   extends:
   - spectral:oas
@@ -429,39 +846,58 @@ rules:
     warn: 13
   slug: amazon-personalize-spectral-rules
 score:
-  band: strong
-  composite: 61.6
+  band: exemplar
+  composite: 75.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.59
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 72.4
-    catalog_earned_first_party: 12.0
-    catalog_gap: 42.6
+    artifact_dirs: 46
+    catalog_earned: 93.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 100.0
-    contract_governance: 27.3
-    contract_quality: 67.8
-    developer_ergonomics: 51.2
-    discoverability: 64.3
-    operational_transparency: 21.1
-  previous_composite: 60.2
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 78.9
+    developer_ergonomics: 60.7
+    discoverability: 91.1
+    operational_transparency: 71.4
+  previous_composite: 75.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 93.8
-      total: 16
+      marker_coverage: 94.1
+      total: 17
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

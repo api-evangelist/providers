@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Stackexchange Agentic Access
+  name: Stack Exchange Agentic Access
   operation_count: 70
   slug: stackexchange-agentic-access
   summary_line: 70 operations
@@ -58,81 +62,299 @@ apis:
   baseurl_source: declared
   description: OAuth access token introspection and invalidation.
   name: Stack Exchange Access Tokens API
+  phrasing_intents:
+  - id: invalidateAccessTokens
+    intent: Invalidate access tokens
+    question: How do I revoke a user's access tokens so they can't call the API anymore?
+  - id: readAccessTokens
+    intent: Inspect access tokens
+    question: What scopes and expiry does a given access token have?
+  - id: deauthenticateApp
+    intent: De-authenticate an app for token holders
+    question: How do I revoke an app's access for the users who hold certain tokens?
+  phrasing_ops: 3
   slug: stackexchange-access-tokens-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Answer objects — list, fetch by id, and per-question answers.
   name: Stack Exchange Answers API
+  phrasing_intents:
+  - id: listAnswers
+    intent: List answers on a Stack Exchange site
+    question: What answers were posted on Stack Overflow in the last week?
+  - id: getAnswersByIds
+    intent: Fetch answers by their IDs
+    question: Can I fetch several answers in one call by their IDs?
+  - id: listCommentsOnAnswers
+    intent: List comments on answers
+    question: What comments have been left on a set of answers?
+  - id: getQuestionsForAnswers
+    intent: Get the questions behind answers
+    question: Which questions do a set of answers belong to?
+  phrasing_ops: 4
   slug: stackexchange-answers-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Badges defined on a site — by id, name, type, and recipients.
   name: Stack Exchange Badges API
+  phrasing_intents:
+  - id: listBadges
+    intent: List all badges on a site
+    question: What badges are defined on a Stack Exchange site?
+  - id: getBadgesByIds
+    intent: Fetch badges by ID
+    question: Can I fetch several badges by their IDs at once?
+  - id: listBadgeRecipients
+    intent: List recent recipients of badges
+    question: Who has recently earned a particular badge?
+  - id: listNamedBadges
+    intent: List non-tag badges
+    question: Which badges are not awarded by tags?
+  - id: listTagBasedBadges
+    intent: List tag-based badges
+    question: What badges are awarded for tagging content?
+  phrasing_ops: 5
   slug: stackexchange-badges-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Comments attached to questions and answers across the network.
   name: Stack Exchange Comments API
+  phrasing_intents:
+  - id: listComments
+    intent: List comments across Stack Overflow
+    question: How do I pull every comment posted on Stack Overflow?
+  - id: getCommentsByIds
+    intent: Fetch comments by id
+    question: How do I fetch specific comments by their ids?
+  phrasing_ops: 2
   slug: stackexchange-comments-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Recent network events (1.5 minute live window) for the authenticated user.
   name: Stack Exchange Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List recent events for me
+    question: What recent events happened on Stack Overflow?
+  phrasing_ops: 1
   slug: stackexchange-events-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Custom response filter creation and inspection.
   name: Stack Exchange Filters API
+  phrasing_intents:
+  - id: createFilter
+    intent: Create a custom response filter
+    question: How do I build a custom filter that returns only the fields I want?
+  - id: getFiltersByIds
+    intent: Inspect existing filters
+    question: How do I see the fields a saved filter returns?
+  phrasing_ops: 2
   slug: stackexchange-filters-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Site-wide statistics, totals, and metadata.
   name: Stack Exchange Info API
+  phrasing_intents:
+  - id: getSiteInfo
+    intent: Get aggregate totals and metadata for a site
+    question: How many questions and answers does a Stack Exchange site have?
+  phrasing_ops: 1
   slug: stackexchange-info-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Convenience surfaces that infer the user from the OAuth access token.
   name: Stack Exchange Me API
+  phrasing_intents:
+  - id: getMe
+    intent: Get my own profile
+    question: What is my own user profile across all Stack Exchange sites?
+  - id: listMyQuestions
+    intent: List my questions
+    question: Which questions have I posted on Stack Overflow?
+  - id: listMyAnswers
+    intent: List my answers
+    question: What answers have I posted across the network?
+  - id: listMyComments
+    intent: List my comments
+    question: Which comments have I left on the network?
+  - id: listMyTags
+    intent: List tags I've used
+    question: Which tags have I posted or answered in?
+  - id: listMyBadges
+    intent: List my badges
+    question: What badges have I earned across the network?
+  - id: getMyReputation
+    intent: Get my reputation changes
+    question: What reputation changes have I had recently?
+  - id: listMyNotifications
+    intent: List my notifications
+    question: What notifications have I received across the network?
+  phrasing_ops: 12
   slug: stackexchange-me-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Generic post surfaces covering both questions and answers as `post` objects.
   name: Stack Exchange Posts API
+  phrasing_intents:
+  - id: listPosts
+    intent: List questions and answers on a site
+    question: How do I pull all questions and answers from Stack Overflow?
+  - id: getPostsByIds
+    intent: Fetch posts by id
+    question: How do I fetch a specific question and its answers by id?
+  - id: listCommentsOnPosts
+    intent: List comments on posts
+    question: How do I read the comments on a question or answer?
+  - id: listPostsRevisions
+    intent: List revision history of posts
+    question: How do I see the edit history of a question or answer?
+  - id: listPostsSuggestedEdits
+    intent: List suggested edits on posts
+    question: How do I see suggested edits on a question?
+  phrasing_ops: 5
   slug: stackexchange-posts-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Question objects across the network — list, fetch, related, linked, search-equivalents.
   name: Stack Exchange Questions API
+  phrasing_intents:
+  - id: listQuestions
+    intent: List questions on a Stack Exchange site
+    question: What questions are being asked on a given Stack Exchange site?
+  - id: listFeaturedQuestions
+    intent: List questions with active bounties
+    question: Which questions on a site have active bounties?
+  - id: listUnansweredQuestions
+    intent: List questions still needing answers
+    question: What questions on a site are still unanswered?
+  - id: listQuestionsWithoutAnswers
+    intent: List questions with zero answers
+    question: Which questions have received no answers yet?
+  - id: getQuestionsByIds
+    intent: Fetch several questions by ID
+    question: Can I fetch up to 100 questions in one call by their IDs?
+  - id: listAnswersOnQuestions
+    intent: List answers to specific questions
+    question: Can I see all answers to a set of questions?
+  - id: listCommentsOnQuestions
+    intent: List comments on specific questions
+    question: Can I read the comments left on certain questions?
+  - id: listLinkedQuestions
+    intent: List questions linked from a question's body
+    question: Which questions are linked from a question's body?
+  phrasing_ops: 9
   slug: stackexchange-questions-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Revision history for posts.
   name: Stack Exchange Revisions API
+  phrasing_intents:
+  - id: getRevisionsByGuids
+    intent: Get revisions by GUID
+    question: Can I fetch several revisions by their GUIDs at once?
+  phrasing_ops: 1
   slug: stackexchange-revisions-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Question search — basic title-match, full-text excerpts, and advanced.
   name: Stack Exchange Search API
+  phrasing_intents:
+  - id: searchQuestions
+    intent: Title-match search for questions
+    question: How do I find questions on a Stack Exchange site that contain a keyword in the title?
+  - id: searchQuestionsAdvanced
+    intent: Advanced search across title, body and tags
+    question: Can I search the full text of question bodies and answers for a keyword?
+  - id: searchExcerpts
+    intent: Full-text excerpt search across questions and answers
+    question: Can I search the full text of answers for a keyword?
+  - id: findSimilarQuestions
+    intent: Find questions similar to a title
+    question: How do I find existing questions that are similar to a title I'm about to ask?
+  phrasing_ops: 4
   slug: stackexchange-search-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Enumeration and metadata for the 180+ Stack Exchange Q&A sites.
   name: Stack Exchange Sites API
+  phrasing_intents:
+  - id: listSites
+    intent: List all Stack Exchange sites
+    question: Which sites are in the Stack Exchange network?
+  phrasing_ops: 1
   slug: stackexchange-sites-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Pending edits proposed by users awaiting review.
   name: Stack Exchange Suggested Edits API
+  phrasing_intents:
+  - id: listSuggestedEdits
+    intent: List suggested edits across the network
+    question: What edits have users suggested across all Stack Exchange sites?
+  - id: getSuggestedEditsByIds
+    intent: Fetch suggested edits by id
+    question: How do I look up specific suggested edits by their ids?
+  phrasing_ops: 2
   slug: stackexchange-suggested-edits-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Tag catalog, synonyms, wikis, top askers/answerers, and related tags.
   name: Stack Exchange Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List tags on a Stack Exchange site
+    question: What tags are used on Stack Overflow?
+  - id: listTagSynonyms
+    intent: List tag synonyms on a site
+    question: Which tag synonyms exist on a site?
+  - id: getTagsInfo
+    intent: Get metadata for tags
+    question: What is the description and popularity of a tag?
+  - id: listTopAskersInTags
+    intent: List top askers in tags
+    question: Who are the top askers in a tag over a period?
+  - id: listTopAnswerersInTags
+    intent: List top answerers in tags
+    question: Who are the top answerers in a tag?
+  - id: listRelatedTags
+    intent: List tags co-occurring with others
+    question: Which tags are often asked together with a tag?
+  - id: getTagWikis
+    intent: Get tag wiki content
+    question: What does a tag's wiki explain?
+  phrasing_ops: 7
   slug: stackexchange-tags-api
 - baseURL: https://api.stackexchange.com/2.3
   baseurl_source: declared
   description: Site users, their reputation, badges, tags, top posts, timeline, and write surfaces.
   name: Stack Exchange Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users on a site
+    question: How do I find users on a Stack Exchange site whose display name contains a word?
+  - id: getUsersByIds
+    intent: Fetch users by ID
+    question: How do I look up several users at once by their IDs?
+  - id: listAnswersByUsers
+    intent: List answers by users
+    question: How do I see all answers a user has posted?
+  - id: listQuestionsByUsers
+    intent: List questions by users
+    question: How do I see all questions a user has asked?
+  - id: listCommentsByUsers
+    intent: List comments by users
+    question: How do I see all comments a user has left?
+  - id: listBadgesEarnedByUsers
+    intent: List badges earned by users
+    question: Which badges has a user earned?
+  - id: listTagsForUsers
+    intent: List tags a user has activity in
+    question: Which tags has a user posted in?
+  - id: listTopAnswerTagsForUsers
+    intent: List a user's top answer tags
+    question: What are the top tags by answer score for a user?
+  phrasing_ops: 11
   slug: stackexchange-users-api
 artifact_total: 127
 collections:
@@ -233,6 +455,11 @@ collections:
   name: Stack Exchange Access Tokens Users API
   slug: open-stackexchange-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/stackexchange/capabilities/stackexchange-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/stackexchange-capability-edges.yml
 - group: company
   title: ''
   type: LinkedIn
@@ -364,74 +591,89 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/stackexchange-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/stackexchange/terms/stackexchange-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stackexchange-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stackexchange/privacy/stackexchange-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stackexchange-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/stackexchange/data-license/stackexchange-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stackexchange-data-license.yml
 created: '2026-05-28'
 description: Stack Exchange is the network of Q&A communities founded by Joel Spolsky and Jeff Atwood and headlined by Stack Overflow, the largest community of software developers on the web. The Stack Exchange API v2.3 (api.stackexchange.com) is a single, read-mostly HTTP/JSON interface that spans 180+ Q&A sites — Stack Overflow, Server Fault, Super User, Ask Ubuntu, Stats, Math Overflow, and the long tail of topical communities — and exposes the entire Q&A graph (questions, answers, comments, users, tags, badges, reputation, revisions, notifications, inbox, suggested-edits, network sites) under a uniform method surface. Stack Exchange also operates Stack Overflow for Teams (private knowledge bases with its own v3 REST API) and ships an official Stack Overflow MCP server that grounds AI agents in community-verified content.
 examples:
 - key_count: 4
-  name: Stackexchange Api V2 3 Access Token Example
+  name: Stack Exchange Api V2 3 Access Token Example
   slug: stackexchange-api-v2-3-access-token-example
 - key_count: 22
-  name: Stackexchange Api V2 3 Answer Example
+  name: Stack Exchange Api V2 3 Answer Example
   slug: stackexchange-api-v2-3-answer-example
 - key_count: 3
-  name: Stackexchange Api V2 3 Badge Count Example
+  name: Stack Exchange Api V2 3 Badge Count Example
   slug: stackexchange-api-v2-3-badge-count-example
 - key_count: 8
-  name: Stackexchange Api V2 3 Badge Example
+  name: Stack Exchange Api V2 3 Badge Example
   slug: stackexchange-api-v2-3-badge-example
 - key_count: 12
-  name: Stackexchange Api V2 3 Comment Example
+  name: Stack Exchange Api V2 3 Comment Example
   slug: stackexchange-api-v2-3-comment-example
 - key_count: 5
-  name: Stackexchange Api V2 3 Event Example
+  name: Stack Exchange Api V2 3 Event Example
   slug: stackexchange-api-v2-3-event-example
 - key_count: 3
-  name: Stackexchange Api V2 3 Filter Example
+  name: Stack Exchange Api V2 3 Filter Example
   slug: stackexchange-api-v2-3-filter-example
 - key_count: 10
-  name: Stackexchange Api V2 3 Inbox Item Example
+  name: Stack Exchange Api V2 3 Inbox Item Example
   slug: stackexchange-api-v2-3-inbox-item-example
 - key_count: 14
-  name: Stackexchange Api V2 3 Info Example
+  name: Stack Exchange Api V2 3 Info Example
   slug: stackexchange-api-v2-3-info-example
 - key_count: 6
-  name: Stackexchange Api V2 3 Notification Example
+  name: Stack Exchange Api V2 3 Notification Example
   slug: stackexchange-api-v2-3-notification-example
 - key_count: 10
-  name: Stackexchange Api V2 3 Post Example
+  name: Stack Exchange Api V2 3 Post Example
   slug: stackexchange-api-v2-3-post-example
 - key_count: 3
-  name: Stackexchange Api V2 3 Privilege Item Example
+  name: Stack Exchange Api V2 3 Privilege Item Example
   slug: stackexchange-api-v2-3-privilege-item-example
 - key_count: 24
-  name: Stackexchange Api V2 3 Question Example
+  name: Stack Exchange Api V2 3 Question Example
   slug: stackexchange-api-v2-3-question-example
 - key_count: 6
-  name: Stackexchange Api V2 3 Reputation Change Example
+  name: Stack Exchange Api V2 3 Reputation Change Example
   slug: stackexchange-api-v2-3-reputation-change-example
 - key_count: 16
-  name: Stackexchange Api V2 3 Revision Example
+  name: Stack Exchange Api V2 3 Revision Example
   slug: stackexchange-api-v2-3-revision-example
 - key_count: 7
-  name: Stackexchange Api V2 3 Shallow User Example
+  name: Stack Exchange Api V2 3 Shallow User Example
   slug: stackexchange-api-v2-3-shallow-user-example
 - key_count: 13
-  name: Stackexchange Api V2 3 Site Example
+  name: Stack Exchange Api V2 3 Site Example
   slug: stackexchange-api-v2-3-site-example
 - key_count: 11
-  name: Stackexchange Api V2 3 Suggested Edit Example
+  name: Stack Exchange Api V2 3 Suggested Edit Example
   slug: stackexchange-api-v2-3-suggested-edit-example
 - key_count: 7
-  name: Stackexchange Api V2 3 Tag Example
+  name: Stack Exchange Api V2 3 Tag Example
   slug: stackexchange-api-v2-3-tag-example
 - key_count: 3
-  name: Stackexchange Api V2 3 Tag Score Example
+  name: Stack Exchange Api V2 3 Tag Score Example
   slug: stackexchange-api-v2-3-tag-score-example
 - key_count: 5
-  name: Stackexchange Api V2 3 Tag Synonym Example
+  name: Stack Exchange Api V2 3 Tag Synonym Example
   slug: stackexchange-api-v2-3-tag-synonym-example
 - key_count: 25
-  name: Stackexchange Api V2 3 User Example
+  name: Stack Exchange Api V2 3 User Example
   slug: stackexchange-api-v2-3-user-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/stackexchange.png
 json_schemas:
@@ -505,70 +747,70 @@ json_schemas:
   property_count: 20
   slug: stackexchange-question
 json_structures:
-- name: Stackexchange Api V2 3 Access Token Structure
+- name: Stack Exchange Api V2 3 Access Token Structure
   property_count: 4
   slug: stackexchange-api-v2-3-access-token-structure
-- name: Stackexchange Api V2 3 Answer Structure
+- name: Stack Exchange Api V2 3 Answer Structure
   property_count: 22
   slug: stackexchange-api-v2-3-answer-structure
-- name: Stackexchange Api V2 3 Badge Count Structure
+- name: Stack Exchange Api V2 3 Badge Count Structure
   property_count: 3
   slug: stackexchange-api-v2-3-badge-count-structure
-- name: Stackexchange Api V2 3 Badge Structure
+- name: Stack Exchange Api V2 3 Badge Structure
   property_count: 8
   slug: stackexchange-api-v2-3-badge-structure
-- name: Stackexchange Api V2 3 Comment Structure
+- name: Stack Exchange Api V2 3 Comment Structure
   property_count: 12
   slug: stackexchange-api-v2-3-comment-structure
-- name: Stackexchange Api V2 3 Event Structure
+- name: Stack Exchange Api V2 3 Event Structure
   property_count: 5
   slug: stackexchange-api-v2-3-event-structure
-- name: Stackexchange Api V2 3 Filter Structure
+- name: Stack Exchange Api V2 3 Filter Structure
   property_count: 3
   slug: stackexchange-api-v2-3-filter-structure
-- name: Stackexchange Api V2 3 Inbox Item Structure
+- name: Stack Exchange Api V2 3 Inbox Item Structure
   property_count: 10
   slug: stackexchange-api-v2-3-inbox-item-structure
-- name: Stackexchange Api V2 3 Info Structure
+- name: Stack Exchange Api V2 3 Info Structure
   property_count: 14
   slug: stackexchange-api-v2-3-info-structure
-- name: Stackexchange Api V2 3 Notification Structure
+- name: Stack Exchange Api V2 3 Notification Structure
   property_count: 6
   slug: stackexchange-api-v2-3-notification-structure
-- name: Stackexchange Api V2 3 Post Structure
+- name: Stack Exchange Api V2 3 Post Structure
   property_count: 10
   slug: stackexchange-api-v2-3-post-structure
-- name: Stackexchange Api V2 3 Privilege Item Structure
+- name: Stack Exchange Api V2 3 Privilege Item Structure
   property_count: 3
   slug: stackexchange-api-v2-3-privilege-item-structure
-- name: Stackexchange Api V2 3 Question Structure
+- name: Stack Exchange Api V2 3 Question Structure
   property_count: 24
   slug: stackexchange-api-v2-3-question-structure
-- name: Stackexchange Api V2 3 Reputation Change Structure
+- name: Stack Exchange Api V2 3 Reputation Change Structure
   property_count: 6
   slug: stackexchange-api-v2-3-reputation-change-structure
-- name: Stackexchange Api V2 3 Revision Structure
+- name: Stack Exchange Api V2 3 Revision Structure
   property_count: 16
   slug: stackexchange-api-v2-3-revision-structure
-- name: Stackexchange Api V2 3 Shallow User Structure
+- name: Stack Exchange Api V2 3 Shallow User Structure
   property_count: 7
   slug: stackexchange-api-v2-3-shallow-user-structure
-- name: Stackexchange Api V2 3 Site Structure
+- name: Stack Exchange Api V2 3 Site Structure
   property_count: 13
   slug: stackexchange-api-v2-3-site-structure
-- name: Stackexchange Api V2 3 Suggested Edit Structure
+- name: Stack Exchange Api V2 3 Suggested Edit Structure
   property_count: 11
   slug: stackexchange-api-v2-3-suggested-edit-structure
-- name: Stackexchange Api V2 3 Tag Score Structure
+- name: Stack Exchange Api V2 3 Tag Score Structure
   property_count: 3
   slug: stackexchange-api-v2-3-tag-score-structure
-- name: Stackexchange Api V2 3 Tag Structure
+- name: Stack Exchange Api V2 3 Tag Structure
   property_count: 7
   slug: stackexchange-api-v2-3-tag-structure
-- name: Stackexchange Api V2 3 Tag Synonym Structure
+- name: Stack Exchange Api V2 3 Tag Synonym Structure
   property_count: 5
   slug: stackexchange-api-v2-3-tag-synonym-structure
-- name: Stackexchange Api V2 3 User Structure
+- name: Stack Exchange Api V2 3 User Structure
   property_count: 25
   slug: stackexchange-api-v2-3-user-structure
 jsonld:
@@ -591,15 +833,15 @@ overview: 'Stack Exchange is listed with 17 APIs on the [APIs.io](https://apis.i
   The Stack Exchange catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Stack Exchange''s developer surface includes signup flow, authentication, documentation, engineering blog, tooling, and 25 more developer resources.'
+  Stack Exchange''s developer surface includes signup flow, authentication, documentation, engineering blog, tooling, and 29 more developer resources.'
 plans:
-- name: Stackexchange Plans Pricing
+- name: Stack Exchange Plans Pricing
   plan_count: 3
   slug: stackexchange-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 6
-  name: Stackexchange Rate Limits
+  name: Stack Exchange Rate Limits
   slug: stackexchange-rate-limits
 rules:
 - authorship: generated
@@ -638,15 +880,26 @@ rules:
     warn: 24
   slug: stackexchange-spectral-rules
 scopes:
-- name: Stackexchange Scopes
+- name: Stack Exchange Scopes
   scope_count: 4
   slug: stackexchange-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.3
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 39.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.2
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 66.0
     catalog_earned_first_party: 0.0
     catalog_gap: 49.0
@@ -654,13 +907,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 27.3
-    contract_quality: 20.8
+    contract_quality: 24.8
     developer_ergonomics: 51.2
-    discoverability: 78.6
-    operational_transparency: 26.3
-  previous_composite: 41.3
+    discoverability: 71.4
+    operational_transparency: 26.2
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     contracts:
@@ -673,9 +926,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -684,11 +937,11 @@ score:
 screenshot: https://apis.io/screenshots/stackexchange/stackexchange-2026-06-20T194445.png
 security:
 - kind: authentication
-  name: Stackexchange Authentication
+  name: Stack Exchange Authentication
   slug: stackexchange-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Stackexchange Domain Security
+  name: Stack Exchange Domain Security
   slug: stackexchange-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: stackexchange

@@ -8,7 +8,6 @@ access_model:
   source:
   - plans
   - authentication
-  - rate-limits
   - security
   - sandbox
   trial: false
@@ -18,18 +17,21 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -37,10 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 838
+  human_in_the_loop: 2
+  name: Red Hat Ansible Automation Platform Agentic Access
+  operation_count: 1766
+  slug: red-hat-ansible-automation-platform-agentic-access
+  summary_line: 1766 operations · 838 acting · 2 human-in-the-loop
 api_count: 5
 apis:
 - description: REST API for the Automation Services Catalog providing a self-service portal where users can order and manage pre-approved automation services with governance controls and approval workflows.
@@ -693,11 +703,6 @@ apis:
   slug: red-hat-ansible-automation-platform-bulk-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
-  description: The config API from Red Hat Ansible Automation Platform — 4 operation(s) for config.
-  name: Red Hat Ansible Automation Platform Config API
-  slug: red-hat-ansible-automation-platform-config-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
   description: The constructed_inventories API from Red Hat Ansible Automation Platform — 2 operation(s) for constructed_inventories.
   name: Red Hat Ansible Automation Platform Constructed Inventories API
   slug: red-hat-ansible-automation-platform-constructed-inventories-api
@@ -796,16 +801,6 @@ apis:
   description: 'The Contentguards: X509 API from Red Hat Ansible Automation Platform — 2 operation(s) for contentguards: x509.'
   name: 'Red Hat Ansible Automation Platform Contentguards: X509 API'
   slug: red-hat-ansible-automation-platform-contentguards-x509-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The credential_input_sources API from Red Hat Ansible Automation Platform — 4 operation(s) for credential_input_sources.
-  name: Red Hat Ansible Automation Platform Credential Input Sources API
-  slug: red-hat-ansible-automation-platform-credential-input-sources-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The credential_types API from Red Hat Ansible Automation Platform — 8 operation(s) for credential_types.
-  name: Red Hat Ansible Automation Platform Credential Types API
-  slug: red-hat-ansible-automation-platform-credential-types-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
   description: The credentials API from Red Hat Ansible Automation Platform — 10 operation(s) for credentials.
@@ -908,16 +903,6 @@ apis:
   slug: red-hat-ansible-automation-platform-exporters-pulp-exports-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
-  description: The feature_flags API from Red Hat Ansible Automation Platform — 8 operation(s) for feature_flags.
-  name: Red Hat Ansible Automation Platform Feature Flags API
-  slug: red-hat-ansible-automation-platform-feature-flags-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The feature_flags_state API from Red Hat Ansible Automation Platform — 3 operation(s) for feature_flags_state.
-  name: Red Hat Ansible Automation Platform Feature Flags State API
-  slug: red-hat-ansible-automation-platform-feature-flags-state-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
   description: 'The Galaxy_Ng: Container-Distribution-Proxy API from Red Hat Ansible Automation Platform — 1 operation(s) for galaxy_ng: container-distribution-proxy.'
   name: 'Red Hat Ansible Automation Platform Galaxy_Ng: Container-Distribution-Proxy API'
   slug: red-hat-ansible-automation-platform-galaxy-ng-container-distribution-proxy-api
@@ -931,11 +916,6 @@ apis:
   description: The Gateway API from Red Hat Ansible Automation Platform — 1 operation(s) for gateway.
   name: Red Hat Ansible Automation Platform Gateway API
   slug: red-hat-ansible-automation-platform-gateway-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The groups API from Red Hat Ansible Automation Platform — 20 operation(s) for groups.
-  name: Red Hat Ansible Automation Platform Groups API
-  slug: red-hat-ansible-automation-platform-groups-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
   description: 'The Groups: Roles API from Red Hat Ansible Automation Platform — 2 operation(s) for groups: roles.'
@@ -1048,11 +1028,6 @@ apis:
   slug: red-hat-ansible-automation-platform-labels-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
-  description: Authenticated user information
-  name: Red Hat Ansible Automation Platform Me API
-  slug: red-hat-ansible-automation-platform-me-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
   description: The mesh_visualizer API from Red Hat Ansible Automation Platform — 1 operation(s) for mesh_visualizer.
   name: Red Hat Ansible Automation Platform Mesh Visualizer API
   slug: red-hat-ansible-automation-platform-mesh-visualizer-api
@@ -1073,11 +1048,6 @@ apis:
   slug: red-hat-ansible-automation-platform-notifications-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
-  description: The organizations API from Red Hat Ansible Automation Platform — 33 operation(s) for organizations.
-  name: Red Hat Ansible Automation Platform Organizations API
-  slug: red-hat-ansible-automation-platform-organizations-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
   description: The Orphans API from Red Hat Ansible Automation Platform — 1 operation(s) for orphans.
   name: Red Hat Ansible Automation Platform Orphans API
   slug: red-hat-ansible-automation-platform-orphans-api
@@ -1088,19 +1058,9 @@ apis:
   slug: red-hat-ansible-automation-platform-orphans-cleanup-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
-  description: The ping API from Red Hat Ansible Automation Platform — 2 operation(s) for ping.
-  name: Red Hat Ansible Automation Platform Ping API
-  slug: red-hat-ansible-automation-platform-ping-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
   description: The project_updates API from Red Hat Ansible Automation Platform — 7 operation(s) for project_updates.
   name: Red Hat Ansible Automation Platform Project Updates API
   slug: red-hat-ansible-automation-platform-project-updates-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The projects API from Red Hat Ansible Automation Platform — 19 operation(s) for projects.
-  name: Red Hat Ansible Automation Platform Projects API
-  slug: red-hat-ansible-automation-platform-projects-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
   description: The Publications API from Red Hat Ansible Automation Platform — 1 operation(s) for publications.
@@ -1463,41 +1423,6 @@ apis:
   slug: red-hat-ansible-automation-platform-repository-versions-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
-  description: The role_definitions API from Red Hat Ansible Automation Platform — 12 operation(s) for role_definitions.
-  name: Red Hat Ansible Automation Platform Role Definitions API
-  slug: red-hat-ansible-automation-platform-role-definitions-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The role_metadata API from Red Hat Ansible Automation Platform — 2 operation(s) for role_metadata.
-  name: Red Hat Ansible Automation Platform Role Metadata API
-  slug: red-hat-ansible-automation-platform-role-metadata-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The role_team_access API from Red Hat Ansible Automation Platform — 6 operation(s) for role_team_access.
-  name: Red Hat Ansible Automation Platform Role Team Access API
-  slug: red-hat-ansible-automation-platform-role-team-access-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The role_team_assignments API from Red Hat Ansible Automation Platform — 6 operation(s) for role_team_assignments.
-  name: Red Hat Ansible Automation Platform Role Team Assignments API
-  slug: red-hat-ansible-automation-platform-role-team-assignments-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The role_user_access API from Red Hat Ansible Automation Platform — 6 operation(s) for role_user_access.
-  name: Red Hat Ansible Automation Platform Role User Access API
-  slug: red-hat-ansible-automation-platform-role-user-access-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The role_user_assignments API from Red Hat Ansible Automation Platform — 6 operation(s) for role_user_assignments.
-  name: Red Hat Ansible Automation Platform Role User Assignments API
-  slug: red-hat-ansible-automation-platform-role-user-assignments-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The roles API from Red Hat Ansible Automation Platform — 6 operation(s) for roles.
-  name: Red Hat Ansible Automation Platform Roles API
-  slug: red-hat-ansible-automation-platform-roles-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
   description: The routes API from Red Hat Ansible Automation Platform — 2 operation(s) for routes.
   name: Red Hat Ansible Automation Platform Routes API
   slug: red-hat-ansible-automation-platform-routes-api
@@ -1516,11 +1441,6 @@ apis:
   description: The service_clusters API from Red Hat Ansible Automation Platform — 10 operation(s) for service_clusters.
   name: Red Hat Ansible Automation Platform Service Clusters API
   slug: red-hat-ansible-automation-platform-service-clusters-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The service-index API from Red Hat Ansible Automation Platform — 49 operation(s) for service-index.
-  name: Red Hat Ansible Automation Platform Service Index API
-  slug: red-hat-ansible-automation-platform-service-index-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
   description: The service_keys API from Red Hat Ansible Automation Platform — 2 operation(s) for service_keys.
@@ -1548,19 +1468,9 @@ apis:
   slug: red-hat-ansible-automation-platform-session-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
-  description: The settings API from Red Hat Ansible Automation Platform — 6 operation(s) for settings.
-  name: Red Hat Ansible Automation Platform Settings API
-  slug: red-hat-ansible-automation-platform-settings-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
   description: The Signing-Services API from Red Hat Ansible Automation Platform — 2 operation(s) for signing-services.
   name: Red Hat Ansible Automation Platform Signing Services API
   slug: red-hat-ansible-automation-platform-signing-services-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The Status API from Red Hat Ansible Automation Platform — 3 operation(s) for status.
-  name: Red Hat Ansible Automation Platform Status API
-  slug: red-hat-ansible-automation-platform-status-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
   description: The system_job_templates API from Red Hat Ansible Automation Platform — 8 operation(s) for system_job_templates.
@@ -1586,11 +1496,6 @@ apis:
   description: The Tasks API from Red Hat Ansible Automation Platform — 11 operation(s) for tasks.
   name: Red Hat Ansible Automation Platform Tasks API
   slug: red-hat-ansible-automation-platform-tasks-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The teams API from Red Hat Ansible Automation Platform — 19 operation(s) for teams.
-  name: Red Hat Ansible Automation Platform Teams API
-  slug: red-hat-ansible-automation-platform-teams-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
   description: The telemetry API from Red Hat Ansible Automation Platform — 1 operation(s) for telemetry.
@@ -1641,11 +1546,6 @@ apis:
   description: The Upstream-Pulps API from Red Hat Ansible Automation Platform — 7 operation(s) for upstream-pulps.
   name: Red Hat Ansible Automation Platform Upstream Pulps API
   slug: red-hat-ansible-automation-platform-upstream-pulps-api
-- baseURL: https://controller-host/api/v2/
-  baseurl_source: declared
-  description: The users API from Red Hat Ansible Automation Platform — 25 operation(s) for users.
-  name: Red Hat Ansible Automation Platform Users API
-  slug: red-hat-ansible-automation-platform-users-api
 - baseURL: https://controller-host/api/v2/
   baseurl_source: declared
   description: 'The Users: Roles API from Red Hat Ansible Automation Platform — 2 operation(s) for users: roles.'
@@ -1706,12 +1606,170 @@ apis:
   description: The Cacertificates API from Red Hat Ansible Automation Platform — 2 operation(s) for cacertificates.
   name: Red Hat Ansible Automation Platform Cacertificates API
   slug: red-hat-ansible-automation-platform-cacertificates-api
-artifact_total: 366
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The Config API from Red Hat Ansible Automation Platform — 4 operation(s) for config.
+  name: Red Hat Ansible Automation Platform Config API
+  slug: red-hat-ansible-automation-platform-config-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The credential_input_sources API from Red Hat Ansible Automation Platform — 4 operation(s) for credential_input_sources.
+  name: Red Hat Ansible Automation Platform Credential Input Sources API
+  slug: red-hat-ansible-automation-platform-credential-input-sources-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The Credential Types API from Red Hat Ansible Automation Platform — 8 operation(s) for credential types.
+  name: Red Hat Ansible Automation Platform Credential Types API
+  slug: red-hat-ansible-automation-platform-credential-types-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The Feature Flags API from Red Hat Ansible Automation Platform — 8 operation(s) for feature flags.
+  name: Red Hat Ansible Automation Platform Feature Flags API
+  slug: red-hat-ansible-automation-platform-feature-flags-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The feature_flags_state API from Red Hat Ansible Automation Platform — 3 operation(s) for feature_flags_state.
+  name: Red Hat Ansible Automation Platform Feature Flags State API
+  slug: red-hat-ansible-automation-platform-feature-flags-state-api
+- baseURL: http://automation-hub-backend-cwa.automation-hub-prod.svc.cluster.local:8000/
+  baseurl_source: declared
+  description: The Groups API from Red Hat Ansible Automation Platform — 20 operation(s) for groups.
+  name: Red Hat Ansible Automation Platform Groups API
+  slug: red-hat-ansible-automation-platform-groups-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: Authenticated user information
+  name: Red Hat Ansible Automation Platform Me API
+  slug: red-hat-ansible-automation-platform-me-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The Organizations API from Red Hat Ansible Automation Platform — 33 operation(s) for organizations.
+  name: Red Hat Ansible Automation Platform Organizations API
+  slug: red-hat-ansible-automation-platform-organizations-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The Ping API from Red Hat Ansible Automation Platform — 2 operation(s) for ping.
+  name: Red Hat Ansible Automation Platform Ping API
+  slug: red-hat-ansible-automation-platform-ping-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The Projects API from Red Hat Ansible Automation Platform — 19 operation(s) for projects.
+  name: Red Hat Ansible Automation Platform Projects API
+  slug: red-hat-ansible-automation-platform-projects-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The role_definitions API from Red Hat Ansible Automation Platform — 12 operation(s) for role_definitions.
+  name: Red Hat Ansible Automation Platform Role Definitions API
+  slug: red-hat-ansible-automation-platform-role-definitions-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The role_metadata API from Red Hat Ansible Automation Platform — 2 operation(s) for role_metadata.
+  name: Red Hat Ansible Automation Platform Role Metadata API
+  slug: red-hat-ansible-automation-platform-role-metadata-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The role_team_access API from Red Hat Ansible Automation Platform — 6 operation(s) for role_team_access.
+  name: Red Hat Ansible Automation Platform Role Team Access API
+  slug: red-hat-ansible-automation-platform-role-team-access-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The role_team_assignments API from Red Hat Ansible Automation Platform — 6 operation(s) for role_team_assignments.
+  name: Red Hat Ansible Automation Platform Role Team Assignments API
+  slug: red-hat-ansible-automation-platform-role-team-assignments-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The role_user_access API from Red Hat Ansible Automation Platform — 6 operation(s) for role_user_access.
+  name: Red Hat Ansible Automation Platform Role User Access API
+  slug: red-hat-ansible-automation-platform-role-user-access-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The role_user_assignments API from Red Hat Ansible Automation Platform — 6 operation(s) for role_user_assignments.
+  name: Red Hat Ansible Automation Platform Role User Assignments API
+  slug: red-hat-ansible-automation-platform-role-user-assignments-api
+- baseURL: http://automation-hub-backend-cwa.automation-hub-prod.svc.cluster.local:8000/
+  baseurl_source: declared
+  description: The Roles API from Red Hat Ansible Automation Platform — 6 operation(s) for roles.
+  name: Red Hat Ansible Automation Platform Roles API
+  slug: red-hat-ansible-automation-platform-roles-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The Service Index API from Red Hat Ansible Automation Platform — 49 operation(s) for service index.
+  name: Red Hat Ansible Automation Platform Service Index API
+  slug: red-hat-ansible-automation-platform-service-index-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The Settings API from Red Hat Ansible Automation Platform — 6 operation(s) for settings.
+  name: Red Hat Ansible Automation Platform Settings API
+  slug: red-hat-ansible-automation-platform-settings-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The Status API from Red Hat Ansible Automation Platform — 3 operation(s) for status.
+  name: Red Hat Ansible Automation Platform Status API
+  slug: red-hat-ansible-automation-platform-status-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The Teams API from Red Hat Ansible Automation Platform — 19 operation(s) for teams.
+  name: Red Hat Ansible Automation Platform Teams API
+  slug: red-hat-ansible-automation-platform-teams-api
+- baseURL: https://catalog-host/api/v1/
+  baseurl_source: declared
+  description: The Users API from Red Hat Ansible Automation Platform — 25 operation(s) for users.
+  name: Red Hat Ansible Automation Platform Users API
+  slug: red-hat-ansible-automation-platform-users-api
+artifact_total: 520
 asyncapis:
 - description: ''
   name: Red Hat Ansible Automation Platform Webhooks
   slug: red-hat-ansible-automation-platform-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/red-hat-ansible-automation-platform/agentic-access/red-hat-ansible-automation-platform-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/red-hat-ansible-automation-platform-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/red-hat-ansible-automation-platform/rules/red-hat-ansible-automation-platform-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/red-hat-ansible-automation-platform-rules.yml
+- group: design
+  href: https://artifacts.apis.io/red-hat-ansible-automation-platform/json-ld/red-hat-ansible-automation-platform-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/red-hat-ansible-automation-platform-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/red-hat-ansible-automation-platform/vocabulary/red-hat-ansible-automation-platform-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/red-hat-ansible-automation-platform-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/red-hat-ansible-automation-platform/llms/red-hat-ansible-automation-platform-redhat-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/red-hat-ansible-automation-platform-redhat-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/red-hat-ansible-automation-platform/hosts/red-hat-ansible-automation-platform-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/red-hat-ansible-automation-platform-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/red-hat-ansible-automation-platform/integrations/red-hat-ansible-automation-platform-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/red-hat-ansible-automation-platform-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/red-hat-ansible-automation-platform/vendors/red-hat-ansible-automation-platform-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/red-hat-ansible-automation-platform-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.redhat.com/en/about/newsroom
+- group: other
+  title: ''
+  type: Leadership
+  url: https://access.redhat.com/management
 - group: commercial
   href: https://artifacts.apis.io/red-hat-ansible-automation-platform/finops/red-hat-ansible-automation-platform-finops.yml
   title: ''
@@ -1779,11 +1837,6 @@ common:
   title: ''
   type: Plans
   url: plans/red-hat-ansible-automation-platform-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/red-hat-ansible-automation-platform/rate-limits/red-hat-ansible-automation-platform-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/red-hat-ansible-automation-platform-rate-limits.yml
 - group: start
   href: https://artifacts.apis.io/red-hat-ansible-automation-platform/sandbox/red-hat-ansible-automation-platform-sandbox.yml
   title: ''
@@ -1937,6 +1990,16 @@ common:
   title: ''
   type: StatusPage
   url: https://status.redhat.com/
+- group: other
+  href: https://artifacts.apis.io/red-hat-ansible-automation-platform/privacy/red-hat-ansible-automation-platform-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/red-hat-ansible-automation-platform-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/red-hat-ansible-automation-platform/compliance/red-hat-ansible-automation-platform-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/red-hat-ansible-automation-platform-compliance.yml
 created: '2024-01-01'
 description: Red Hat Ansible Automation Platform is an enterprise automation solution that provides a framework for building and operating IT automation at scale. It includes the Automation Controller, Automation Hub, Event-Driven Ansible, and Ansible Lightspeed with IBM watsonx Code Assistant, providing REST APIs for managing automation across hybrid cloud infrastructure.
 features:
@@ -1974,6 +2037,468 @@ integrations:
   name: Microsoft Azure
 - description: Cloud automation for GCP services with certified content collections.
   name: Google Cloud
+json_schemas:
+- name: AccessPolicyResponse
+  property_count: 9
+  slug: red-hat-ansible-automation-platform-access-policy-response
+- name: AccessPolicy
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-access-policy
+- name: ActivationCopy
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-activation-copy
+- name: ActivationCreate
+  property_count: 22
+  slug: red-hat-ansible-automation-platform-activation-create
+- name: ActivationInstance
+  property_count: 10
+  slug: red-hat-ansible-automation-platform-activation-instance
+- name: ActivationRead
+  property_count: 44
+  slug: red-hat-ansible-automation-platform-activation-read
+- name: ActivityStream
+  property_count: 13
+  slug: red-hat-ansible-automation-platform-activity-stream
+- name: AdHocCommandDetail
+  property_count: 38
+  slug: red-hat-ansible-automation-platform-ad-hoc-command-detail
+- name: AdHocCommandEvent
+  property_count: 21
+  slug: red-hat-ansible-automation-platform-ad-hoc-command-event
+- name: AdHocCommandListRequest
+  property_count: 12
+  slug: red-hat-ansible-automation-platform-ad-hoc-command-list-request
+- name: AdHocCommandList
+  property_count: 32
+  slug: red-hat-ansible-automation-platform-ad-hoc-command-list
+- name: ansible.AnsibleNamespaceMetadataResponse
+  property_count: 10
+  slug: red-hat-ansible-automation-platform-ansible-ansible-namespace-metadata-response
+- name: ansible.AnsibleNamespaceMetadata
+  property_count: 7
+  slug: red-hat-ansible-automation-platform-ansible-ansible-namespace-metadata
+- name: ansible.CollectionRemoteResponse
+  property_count: 21
+  slug: red-hat-ansible-automation-platform-ansible-collection-remote-response
+- name: ansible.CollectionRemote
+  property_count: 19
+  slug: red-hat-ansible-automation-platform-ansible-collection-remote
+- name: ansible.CollectionResponse
+  property_count: 2
+  slug: red-hat-ansible-automation-platform-ansible-collection-response
+- name: ArtifactResponse
+  property_count: 11
+  slug: red-hat-ansible-automation-platform-artifact-response
+- name: Artifact
+  property_count: 8
+  slug: red-hat-ansible-automation-platform-artifact
+- name: AsyncOperationResponse
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-async-operation-response
+- name: AuditRuleDetail
+  property_count: 8
+  slug: red-hat-ansible-automation-platform-audit-rule-detail
+- name: AuthenticatorAssociate
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-authenticator-associate
+- name: AuthenticatorDisassociate
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-authenticator-disassociate
+- name: AuthenticatorMap
+  property_count: 17
+  slug: red-hat-ansible-automation-platform-authenticator-map
+- name: ClientConfigurationResponse
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-client-configuration-response
+- name: CollectionImportDetailResponse
+  property_count: 8
+  slug: red-hat-ansible-automation-platform-collection-import-detail-response
+- name: CollectionOneShot
+  property_count: 5
+  slug: red-hat-ansible-automation-platform-collection-one-shot
+- name: CollectionResponse
+  property_count: 9
+  slug: red-hat-ansible-automation-platform-collection-response
+- name: CollectionVersionDocsResponse
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-collection-version-docs-response
+- name: CollectionVersionResponse
+  property_count: 17
+  slug: red-hat-ansible-automation-platform-collection-version-response
+- name: CollectionVersionSearchListResponse
+  property_count: 7
+  slug: red-hat-ansible-automation-platform-collection-version-search-list-response
+- name: CollectionVersionSearchList
+  property_count: 6
+  slug: red-hat-ansible-automation-platform-collection-version-search-list
+- name: CurrentUserResponse
+  property_count: 11
+  slug: red-hat-ansible-automation-platform-current-user-response
+- name: CurrentUser
+  property_count: 6
+  slug: red-hat-ansible-automation-platform-current-user
+- name: DistributionResponse
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-distribution-response
+- name: Entry
+  property_count: 14
+  slug: red-hat-ansible-automation-platform-entry
+- name: ExplanationRequest
+  property_count: 6
+  slug: red-hat-ansible-automation-platform-explanation-request
+- name: ExplanationRoleRequest
+  property_count: 6
+  slug: red-hat-ansible-automation-platform-explanation-role-request
+- name: FeatureFlagResponse
+  property_count: 0
+  slug: red-hat-ansible-automation-platform-feature-flag-response
+- name: FeedbackRequest
+  property_count: 12
+  slug: red-hat-ansible-automation-platform-feedback-request
+- name: file.FileAlternateContentSourceResponse
+  property_count: 7
+  slug: red-hat-ansible-automation-platform-file-file-alternate-content-source-response
+- name: file.FileAlternateContentSource
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-file-file-alternate-content-source
+- name: galaxy.LoginResponse
+  property_count: 2
+  slug: red-hat-ansible-automation-platform-galaxy-login-response
+- name: galaxy.Login
+  property_count: 2
+  slug: red-hat-ansible-automation-platform-galaxy-login
+- name: galaxy.NamespaceResponse
+  property_count: 12
+  slug: red-hat-ansible-automation-platform-galaxy-namespace-response
+- name: galaxy.Namespace
+  property_count: 9
+  slug: red-hat-ansible-automation-platform-galaxy-namespace
+- name: GenerationPlaybookRequest
+  property_count: 8
+  slug: red-hat-ansible-automation-platform-generation-playbook-request
+- name: GenerationRoleRequest
+  property_count: 10
+  slug: red-hat-ansible-automation-platform-generation-role-request
+- name: GroupResponse
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-group-response
+- name: Group
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-group
+- name: ImportTaskDetailResponse
+  property_count: 11
+  slug: red-hat-ansible-automation-platform-import-task-detail-response
+- name: JWTToken
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-jwttoken
+- name: Login
+  property_count: 2
+  slug: red-hat-ansible-automation-platform-login
+- name: NestedRoleResponse
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-nested-role-response
+- name: NestedRole
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-nested-role
+- name: OAuth2Application
+  property_count: 21
+  slug: red-hat-ansible-automation-platform-oauth2-application
+- name: OrganizationResponse
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-organization-response
+- name: Organization
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-organization
+- name: PaginatedAccessPolicyResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-access-policy-response-list
+- name: PaginatedActivationInstanceList
+  property_count: 6
+  slug: red-hat-ansible-automation-platform-paginated-activation-instance-list
+- name: PaginatedActivationInstanceLogList
+  property_count: 6
+  slug: red-hat-ansible-automation-platform-paginated-activation-instance-log-list
+- name: PaginatedActivationListList
+  property_count: 6
+  slug: red-hat-ansible-automation-platform-paginated-activation-list-list
+- name: PaginatedActivityStreamList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-activity-stream-list
+- name: PaginatedAdHocCommandEventList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-ad-hoc-command-event-list
+- name: PaginatedAdHocCommandListList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-ad-hoc-command-list-list
+- name: PaginatedAppUrlList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-app-url-list
+- name: PaginatedArtifactResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-artifact-response-list
+- name: PaginatedAuditActionList
+  property_count: 6
+  slug: red-hat-ansible-automation-platform-paginated-audit-action-list
+- name: PaginatedAuditEventList
+  property_count: 6
+  slug: red-hat-ansible-automation-platform-paginated-audit-event-list
+- name: PaginatedAuditRuleListList
+  property_count: 6
+  slug: red-hat-ansible-automation-platform-paginated-audit-rule-list-list
+- name: PaginatedAuthenticatorList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-authenticator-list
+- name: PaginatedAuthenticatorMapList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-authenticator-map-list
+- name: PaginatedCollectionResponseList
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-paginated-collection-response-list
+- name: PaginatedCollectionVersionListResponseList
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-paginated-collection-version-list-response-list
+- name: PaginatedCollectionVersionSearchListResponseList
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-paginated-collection-version-search-list-response-list
+- name: PaginatedDABContentTypeResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-dabcontent-type-response-list
+- name: PaginatedDABPermissionResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-dabpermission-response-list
+- name: PaginatedDistributionResponseList
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-paginated-distribution-response-list
+- name: PaginatedEntryList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-entry-list
+- name: PaginatedGroupResponseList
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-paginated-group-response-list
+- name: PaginatedImportTaskListResponseList
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-paginated-import-task-list-response-list
+- name: PaginatedLegacyRoleTagResponseList
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-paginated-legacy-role-tag-response-list
+- name: PaginatedOAuth2ApplicationList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-oauth2-application-list
+- name: PaginatedOAuth2TokenList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-oauth2-token-list
+- name: PaginatedOrganizationResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-organization-response-list
+- name: PaginatedResourceListResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-resource-list-response-list
+- name: PaginatedResourceTypeResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-resource-type-response-list
+- name: PaginatedRoleDefinitionResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-role-definition-response-list
+- name: PaginatedRoleTeamAssignmentResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-role-team-assignment-response-list
+- name: PaginatedRoleUserAssignmentResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-role-user-assignment-response-list
+- name: PaginatedSearchResultsResponseList
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-paginated-search-results-response-list
+- name: PaginatedServiceRoleTeamAssignmentResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-service-role-team-assignment-response-list
+- name: PaginatedServiceRoleUserAssignmentResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-service-role-user-assignment-response-list
+- name: PaginatedSyncListResponseList
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-paginated-sync-list-response-list
+- name: PaginatedTagResponseList
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-paginated-tag-response-list
+- name: PaginatedTeamAccessViewSet_Team_ResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-team-access-view-set-team-response-list
+- name: PaginatedTeamResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-team-response-list
+- name: PaginatedUserAccessAssignmentResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-user-access-assignment-response-list
+- name: PaginatedUserAccessViewSet_User_ResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-user-access-view-set-user-response-list
+- name: PaginatedUserDetailResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginated-user-detail-response-list
+- name: PaginatedUserResponseList
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-paginated-user-response-list
+- name: Paginatedansible.AnsibleNamespaceMetadataResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginatedansible-ansible-namespace-metadata-response-list
+- name: Paginatedansible.CollectionRemoteResponseList
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-paginatedansible-collection-remote-response-list
+- name: Paginatedansible.CollectionResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginatedansible-collection-response-list
+- name: Paginatedfile.FileAlternateContentSourceResponseList
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-paginatedfile-file-alternate-content-source-response-list
+- name: Paginatedgalaxy.LoginResponseList
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-paginatedgalaxy-login-response-list
+- name: Paginatedgalaxy.NamespaceResponseList
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-paginatedgalaxy-namespace-response-list
+- name: PatchedAccessPolicy
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-patched-access-policy
+- name: PatchedActivationUpdate
+  property_count: 23
+  slug: red-hat-ansible-automation-platform-patched-activation-update
+- name: PatchedAuthenticatorMap
+  property_count: 17
+  slug: red-hat-ansible-automation-platform-patched-authenticator-map
+- name: PatchedCollection
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-patched-collection
+- name: PatchedGroup
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-patched-group
+- name: PatchedOAuth2Application
+  property_count: 21
+  slug: red-hat-ansible-automation-platform-patched-oauth2-application
+- name: PatchedOrganization
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-patched-organization
+- name: PatchedResource
+  property_count: 5
+  slug: red-hat-ansible-automation-platform-patched-resource
+- name: PatchedRoleDefinition
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-patched-role-definition
+- name: PatchedSyncList
+  property_count: 7
+  slug: red-hat-ansible-automation-platform-patched-sync-list
+- name: PatchedTeam
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-patched-team
+- name: PatchedUserCreateUpdateDelete
+  property_count: 9
+  slug: red-hat-ansible-automation-platform-patched-user-create-update-delete
+- name: PatchedUser
+  property_count: 7
+  slug: red-hat-ansible-automation-platform-patched-user
+- name: Patchedansible.AnsibleNamespaceMetadata
+  property_count: 7
+  slug: red-hat-ansible-automation-platform-patchedansible-ansible-namespace-metadata
+- name: Patchedansible.CollectionRemote
+  property_count: 19
+  slug: red-hat-ansible-automation-platform-patchedansible-collection-remote
+- name: Patchedfile.FileAlternateContentSource
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-patchedfile-file-alternate-content-source
+- name: Patchedgalaxy.Namespace
+  property_count: 9
+  slug: red-hat-ansible-automation-platform-patchedgalaxy-namespace
+- name: RefreshToken
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-refresh-token
+- name: RepoMetadataResponse
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-repo-metadata-response
+- name: ResourceResponse
+  property_count: 10
+  slug: red-hat-ansible-automation-platform-resource-response
+- name: Resource
+  property_count: 5
+  slug: red-hat-ansible-automation-platform-resource
+- name: ResourceTypeResponse
+  property_count: 5
+  slug: red-hat-ansible-automation-platform-resource-type-response
+- name: RoleDefinitionDetailResponse
+  property_count: 13
+  slug: red-hat-ansible-automation-platform-role-definition-detail-response
+- name: RoleDefinitionDetail
+  property_count: 3
+  slug: red-hat-ansible-automation-platform-role-definition-detail
+- name: RoleDefinitionResponse
+  property_count: 13
+  slug: red-hat-ansible-automation-platform-role-definition-response
+- name: RoleDefinition
+  property_count: 4
+  slug: red-hat-ansible-automation-platform-role-definition
+- name: RoleMetadataResponse
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-role-metadata-response
+- name: RoleTeamAssignmentResponse
+  property_count: 12
+  slug: red-hat-ansible-automation-platform-role-team-assignment-response
+- name: RoleTeamAssignment
+  property_count: 5
+  slug: red-hat-ansible-automation-platform-role-team-assignment
+- name: RoleUserAssignmentResponse
+  property_count: 12
+  slug: red-hat-ansible-automation-platform-role-user-assignment-response
+- name: RoleUserAssignment
+  property_count: 5
+  slug: red-hat-ansible-automation-platform-role-user-assignment
+- name: ServiceRoleTeamAssignmentResponse
+  property_count: 7
+  slug: red-hat-ansible-automation-platform-service-role-team-assignment-response
+- name: ServiceRoleTeamAssignment
+  property_count: 5
+  slug: red-hat-ansible-automation-platform-service-role-team-assignment
+- name: ServiceRoleUserAssignmentResponse
+  property_count: 7
+  slug: red-hat-ansible-automation-platform-service-role-user-assignment-response
+- name: ServiceRoleUserAssignment
+  property_count: 5
+  slug: red-hat-ansible-automation-platform-service-role-user-assignment
+- name: StreamingChatRequest
+  property_count: 6
+  slug: red-hat-ansible-automation-platform-streaming-chat-request
+- name: SyncListResponse
+  property_count: 9
+  slug: red-hat-ansible-automation-platform-sync-list-response
+- name: SyncList
+  property_count: 7
+  slug: red-hat-ansible-automation-platform-sync-list
+- name: TeamResponse
+  property_count: 5
+  slug: red-hat-ansible-automation-platform-team-response
+- name: Team
+  property_count: 1
+  slug: red-hat-ansible-automation-platform-team
+- name: UnpaginatedCollectionVersionResponse
+  property_count: 15
+  slug: red-hat-ansible-automation-platform-unpaginated-collection-version-response
+- name: UserCreateUpdateDeleteResponse
+  property_count: 8
+  slug: red-hat-ansible-automation-platform-user-create-update-delete-response
+- name: UserCreateUpdateDelete
+  property_count: 9
+  slug: red-hat-ansible-automation-platform-user-create-update-delete
+- name: UserDetailResponse
+  property_count: 11
+  slug: red-hat-ansible-automation-platform-user-detail-response
+- name: UserResponse
+  property_count: 9
+  slug: red-hat-ansible-automation-platform-user-response
+- name: User
+  property_count: 7
+  slug: red-hat-ansible-automation-platform-user
+jsonld:
+- class_count: 120
+  name: Red Hat Ansible Automation Platform Context
+  property_count: 326
+  slug: red-hat-ansible-automation-platform-context
 layout: provider
 mcp_servers:
 - description: 'Red Hat ships a first-party Model Context Protocol server for Ansible Automation Platform. It is a Node.js service (Apache-2.0, github.com/ansible/aap-mcp-server) that reads the AAP component OpenAPI '
@@ -1983,18 +2508,18 @@ modified: '2026-08-29'
 name: Red Hat Ansible Automation Platform
 nav: Providers
 network: true
-overview: 'Red Hat Ansible Automation Platform publishes 333 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Policies API, Acs: File API, Activation Instances API, and 330 more. Tagged areas include Automation, Configuration Management, DevOps, Enterprise, and Red Hat.
+overview: 'Red Hat Ansible Automation Platform publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 333 APIs, including Access Policies API, Acs: File API, Activation Instances API, and 330 more. Tagged areas include Automation, Configuration Management, DevOps, Enterprise, and Red Hat.
 
 
-  The Red Hat Ansible Automation Platform catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Red Hat Ansible Automation Platform catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Red Hat Ansible Automation Platform''s developer surface includes developer console, sandbox, CLI, changelog, authentication, developer portal, documentation, and 41 more developer resources.'
+  Red Hat Ansible Automation Platform''s developer surface includes developer console, sandbox, CLI, changelog, authentication, developer portal, documentation, and 52 more developer resources.'
 plans:
 - name: Red Hat Ansible Automation Platform Plans Pricing
   plan_count: 2
   slug: red-hat-ansible-automation-platform-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Red Hat Ansible Automation Platform Rate Limits
@@ -2019,24 +2544,42 @@ scopes:
   summary_line: 3 scopes · authorizationCode/password
 score:
   band: exemplar
-  composite: 66.6
+  composite: 68.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 63.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.71
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 52.5
+    artifact_dirs: 42
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 62.5
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.1
   facets:
-    access_clarity: 68.4
-    contract_governance: 31.8
-    contract_quality: 50.3
+    access_clarity: 55.3
+    contract_governance: 35.6
+    contract_quality: 63.9
     developer_ergonomics: 80.4
-    discoverability: 76.7
-    operational_transparency: 60.5
-  previous_composite: 66.6
+    discoverability: 90.0
+    operational_transparency: 57.1
+  previous_composite: 64.6
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 0.0
@@ -2051,8 +2594,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

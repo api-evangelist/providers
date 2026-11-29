@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.1
-  scored_at: '2026-11-06'
+  score: 11.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Machine-to-machine REST API for ingesting Product Detail Pages (by Amazon ASIN or by caller-supplied id), submitting standalone images for asynchronous Visual AI scoring, retrieving PDP and image scor
@@ -188,6 +192,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/vizit-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/vizit/terms/vizit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vizit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vizit/privacy/vizit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vizit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vizit/eligibility/vizit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vizit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vizit/ai-preferences/vizit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vizit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vizit/data-license/vizit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vizit-data-license.yml
 created: '2026-08-02'
 description: Vizit (Vizit Labs, Inc.) is a Boston-based Visual AI company whose platform predicts, measures, optimizes and monitors the effectiveness of ecommerce visual content. Its patented Audience Lens technology decomposes every image into thousands of visual components and scores it against deep-learning models trained to simulate the visual preferences of specific consumer audiences, so brands can tell which hero and carousel images will convert on the digital shelf. The Vizit Public API is a machine-to-machine REST API at ext.vizit.com that lets partners and brands ingest Product Detail Pages by Amazon ASIN or by their own product identifiers, submit standalone images for scoring, retrieve listing and image scores (including GS1 hero sub-scores and the agent-ready / mobile-ready shopper-clarity flags), request Spark Ideas and Spark Images generative variations, and queue bulk CSV exports of an organization's PDP and image scores.
 image: https://www.vizit.com/img/logo.svg
@@ -199,17 +228,28 @@ network: true
 overview: 'Vizit is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Visual AI, E-Commerce, Digital Shelf, and Image Analytics.
 
 
-  Vizit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 25 more developer resources.'
-random_paper: 14
+  Vizit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 30 more developer resources.'
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Vizit Rate Limits
   slug: vizit-rate-limits
 score:
   band: thin
-  composite: 35.5
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    base: 36.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.6
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -217,12 +257,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 66.1
-    discoverability: 74.1
-    operational_transparency: 39.5
+    discoverability: 75.0
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -230,7 +270,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 35.5
+  previous_composite: 36.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -240,9 +280,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

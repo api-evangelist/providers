@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.6
-  scored_at: '2026-11-06'
+  score: 58.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: B Well Agentic Access
+  name: b.well Agentic Access
   operation_count: 3
   slug: b-well-agentic-access
   summary_line: 3 operations · 3 acting
@@ -299,13 +303,43 @@ common:
   title: ''
   type: Compliance
   url: security/b-well-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/b-well/terms/b-well-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/b-well-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/b-well/privacy/b-well-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/b-well-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/b-well/compliance/b-well-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/b-well-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/b-well/eligibility/b-well-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/b-well-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/b-well/ai-preferences/b-well-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/b-well-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/b-well/data-license/b-well-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/b-well-data-license.yml
 created: '2026-08-06'
 description: b.well Connected Health is a Baltimore-based digital health platform that unifies a person's fragmented medical, pharmacy, claims, wearable and lab data into a single FHIR-native longitudinal health record, then exposes that record to partner applications through a developer platform. The company operates a consumer-mediated health data network spanning millions of providers, health plans, HIEs/HINs, TEFCA QHINs and CMS-aligned networks, and licenses it to health systems, payers, employers and retail health brands who embed it in their own apps. Its developer surface is built around four Health SDKs (Web/TypeScript, Android/Kotlin, iOS/Swift and an AI SDK that speaks Model Context Protocol), a federated GraphQL gateway, REST endpoints for user data operations and webhooks, and a FHIR R4 server (the open-source Helix FHIR Server) supporting $everything and International Patient Summary retrieval. Authentication is OAuth 2.0 throughout — token exchange with OIDC for end-user context,
   client credentials for system-to-system access, and HMAC-SHA512 request signing on the user data operations API.
 finops:
 - has_sources: true
   method: derived
-  name: B Well Finops
+  name: b.well Finops
   primary_unit: ''
   service_category: ''
   slug: b-well-finops
@@ -320,21 +354,21 @@ modified: '2026-10-06'
 name: b.well
 nav: Providers
 network: true
-overview: 'b.well publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Users API, Webhook API, and 3 more. Tagged areas include Company, Health, Healthcare, Digital Health, and FHIR.
+overview: 'b.well publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Users API, Webhook API, and 3 more. Tagged areas include Company, Health, Healthcare, Digital Health, and FHIR.
 
 
   The b.well catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  b.well''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, changelog, and 38 more developer resources.'
+  b.well''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, changelog, and 44 more developer resources.'
 plans:
-- name: B Well Plans Pricing
+- name: b.well Plans Pricing
   plan_count: 0
   slug: b-well-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: B Well Rate Limits
+  name: b.well Rate Limits
   slug: b-well-rate-limits
 rules:
 - authorship: generated
@@ -350,28 +384,50 @@ rules:
     warn: 1
   slug: b-well-rules
 scopes:
-- name: B Well Scopes
+- name: b.well Scopes
   scope_count: 4
   slug: b-well-scopes
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 58.2
+  composite: 61.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.1
+      facet: regulatory
+      mean: 12.1
+      score: 46.1
+      weight: 0.15
+    - against: base
+      contribution: -0.79
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.54
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.5
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 57.0
     developer_ergonomics: 74.4
     discoverability: 75.0
-    operational_transparency: 39.5
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -382,7 +438,7 @@ score:
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 53.7
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -399,8 +455,8 @@ score:
     regime: Health
     regime_id: health
     score: 46.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -408,19 +464,19 @@ score:
 screenshot: https://apis.io/screenshots/b-well/b-well-2026-08-07T162052.png
 security:
 - kind: authentication
-  name: B Well Authentication
+  name: b.well Authentication
   slug: b-well-authentication
   summary_line: oauth2/apiKey · 7 schemes
 - kind: domain-security
-  name: B Well Domain Security
+  name: b.well Domain Security
   slug: b-well-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: B Well Vulnerability Disclosure
+  name: b.well Vulnerability Disclosure
   slug: b-well-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: B Well Trust Center
+  name: b.well Trust Center
   slug: b-well-trust-center
   summary_line: HITRUST, NIST Cybersecurity Framework (CSF), HIPAA
 skill_count: 5

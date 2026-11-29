@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API for the Cynet 360 SaaS platform (V3). Provides programmatic access to alerts, hosts and host groups, remediation actions, scans, and account/token operations. Authenticated with a tenant-scop
@@ -171,6 +175,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cynet-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cynet/terms/cynet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cynet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cynet/privacy/cynet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cynet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cynet/compliance/cynet-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cynet-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cynet/eligibility/cynet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cynet-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cynet/data-license/cynet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cynet-data-license.yml
 created: '2026-07-17'
 description: Cynet is a unified, AI-powered cybersecurity platform built for MSPs and lean IT/security teams that consolidates endpoint (EDR/EPP), network, email, cloud/SaaS, mobile, and identity protection into a single agent and console. Its CyAI machine-learning engine automatically detects and remediates the majority of threats, CyOps delivers 24x7 managed detection and response, and built-in SOAR playbooks automate response across 80+ pre-built integrations. Cynet exposes a REST API (Cynet 360) for programmatic access to alerts, hosts, remediation, scanning, and account operations, offered as an On-Prem V1 API and a SaaS V3 API, authenticated with a tenant-scoped access token. This profile was surfaced as a portfolio company of Norwest Venture Partners and enriched by the API Evangelist pipeline.
 finops:
@@ -190,17 +219,28 @@ network: true
 overview: 'Cynet is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Security, XDR, and Endpoint Detection and Response.
 
 
-  Cynet''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 21 more developer resources.'
+  Cynet''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 26 more developer resources.'
 plans:
 - name: Cynet Plans Pricing
   plan_count: 3
   slug: cynet-plans-pricing
-random_paper: 19
+random_paper: 1
 score:
   band: developing
-  composite: 46.9
+  composite: 44.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 41.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.57
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 22
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -208,13 +248,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 46.9
+    operational_transparency: 38.1
+  previous_composite: 44.6
   provenance:
     conformance: first-party
   regulatory:
@@ -235,8 +275,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

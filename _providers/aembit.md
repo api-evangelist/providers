@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.7
-  scored_at: '2026-11-06'
+  score: 48.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 98
-  human_in_the_loop: 5
+- acting_count: 99
+  human_in_the_loop: 0
   name: Aembit Agentic Access
-  operation_count: 167
+  operation_count: 169
   slug: aembit-agentic-access
-  summary_line: 167 operations · 98 acting · 5 human-in-the-loop
+  summary_line: 169 operations · 99 acting
 api_count: 2
 apis:
 - description: A first-party hosted Model Context Protocol server that gives AI agents and MCP clients read-only access to a tenant's Aembit event logs. Three tools — get_audit_logs, get_auth_events and get_workload
@@ -1007,6 +1011,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/aembit-edge-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/aembit/terms/aembit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aembit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aembit/privacy/aembit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aembit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aembit/compliance/aembit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aembit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aembit/eligibility/aembit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aembit-eligibility.yml
 created: '2026-09-09'
 description: Aembit is a Workload Identity and Access Management (Workload IAM) platform for non-human identities — AI agents, applications, microservices, CI/CD pipelines, scripts and service accounts. Instead of long-lived, hard-coded secrets, Aembit cryptographically attests a workload against a Trust Provider (AWS, Azure, GCP, GitHub Actions, GitLab, Kubernetes, Terraform Cloud, OIDC, SPIFFE, Kerberos), evaluates an Access Policy with optional conditional-access signals from CrowdStrike and Wiz, and injects a short-lived credential just-in-time so the application never stores one. The platform is delivered as a SaaS control plane (Aembit Cloud) plus a distributed enforcement layer (Aembit Edge — Agent Proxy, Agent Injector, AWS Lambda extension, CLI and Edge SDKs). Aembit publishes two OpenAPI 3.1.1 contracts — the Aembit Cloud API for managing every platform resource and the Aembit Edge API for workload authentication and credential retrieval — alongside a hosted, read-only MCP Server
   for querying audit, authorization and workload events, an MCP Identity Gateway and an MCP Authorization Server for governing AI-agent access to MCP servers.
@@ -1028,13 +1052,13 @@ modified: '2026-09-09'
 name: Aembit
 nav: Providers
 network: true
-overview: 'Aembit publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Authorization Event API, Access Condition API, Access Condition v2 API, and 35 more. Tagged areas include Security, Identity, Identity and Access Management, Workload Identity, and Non-Human Identity.
+overview: 'Aembit publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Access Authorization Event API, Access Condition API, Access Condition v2 API, and 35 more. Tagged areas include Security, Identity, Identity and Access Management, Workload Identity, and Non-Human Identity.
 
 
   The Aembit catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Aembit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
+  Aembit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Aembit Plans Pricing
   plan_count: 6
@@ -1062,9 +1086,26 @@ rules:
   slug: aembit-rules
 score:
   band: exemplar
-  composite: 75.9
+  composite: 75.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 69.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.98
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -1072,13 +1113,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 90.4
     contract_governance: 31.8
-    contract_quality: 60.5
+    contract_quality: 62.3
     developer_ergonomics: 76.8
     discoverability: 68.3
-    operational_transparency: 84.2
-  previous_composite: 75.9
+    operational_transparency: 78.6
+  previous_composite: 75.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1095,8 +1136,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

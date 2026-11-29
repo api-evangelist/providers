@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 25.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Openchargemap Agentic Access
+  name: Open Charge Map Agentic Access
   operation_count: 6
   slug: openchargemap-agentic-access
   summary_line: 6 operations · 3 acting
@@ -177,6 +181,21 @@ common:
   title: ''
   type: FinOps
   url: finops/openchargemap-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/openchargemap/terms/openchargemap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openchargemap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openchargemap/eligibility/openchargemap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openchargemap-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/openchargemap/data-license/openchargemap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openchargemap-data-license.yml
 created: '2026-06-13'
 description: Open Charge Map is the global public registry of electric vehicle charging locations, established in 2011 as a non-commercial, community-driven project. The platform maintains a crowdsourced dataset of 300,000+ charging points worldwide, combining manually entered data with imported open data from government registries and charging networks. The REST API enables developers to search and retrieve POI (Points of Interest) data on EV charging stations, including location details, equipment specifications, connection types, operator information, and user-submitted check-ins and photos. Data can be filtered by geographic coordinates, bounding box, country, operator, connection type, charging level, and operational status. The API is free to use with an API key registration and supports both read (GET) and write (POST) operations for contributing new charging location data.
 examples:
@@ -195,7 +214,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Openchargemap Finops
+  name: Open Charge Map Finops
   primary_unit: ''
   service_category: ''
   slug: openchargemap-finops
@@ -267,21 +286,21 @@ modified: '2026-06-13'
 name: Open Charge Map
 nav: Providers
 network: true
-overview: 'Open Charge Map publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comment API, Mediaitem API, Poi API, and 6 more. Tagged areas include Electric Vehicles, EV Charging, Charging Stations, Points of Interest, and Open Data.
+overview: 'Open Charge Map publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Comment API, Mediaitem API, Poi API, and 6 more. Tagged areas include Electric Vehicles, EV Charging, Charging Stations, Points of Interest, and Open Data.
 
 
   The Open Charge Map catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Open Charge Map''s developer surface includes authentication, documentation, GitHub presence, and 12 more developer resources.'
+  Open Charge Map''s developer surface includes authentication, documentation, GitHub presence, and 15 more developer resources.'
 plans:
-- name: Openchargemap Plans
+- name: Open Charge Map Plans
   plan_count: 2
   slug: openchargemap-plans
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 4
-  name: Openchargemap Rate Limits
+  name: Open Charge Map Rate Limits
   slug: openchargemap-rate-limits
 rules:
 - authorship: generated
@@ -296,10 +315,27 @@ rules:
     warn: 3
   slug: openchargemap-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 24.7
+  band: thin
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.24
+      facet: regulatory
+      mean: 13.2
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.46
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 45.3
     catalog_earned_first_party: 0.0
     catalog_gap: 69.8
@@ -307,13 +343,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 49.8
-    developer_ergonomics: 14.3
+    contract_quality: 56.7
+    developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 24.7
+    operational_transparency: 11.9
+  previous_composite: 27.5
   provenance:
     agentic_access: derived
     contracts:
@@ -326,9 +362,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -336,11 +372,11 @@ score:
 screenshot: https://apis.io/screenshots/openchargemap/openchargemap-2026-06-20T190925.png
 security:
 - kind: authentication
-  name: Openchargemap Authentication
+  name: Open Charge Map Authentication
   slug: openchargemap-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Openchargemap Domain Security
+  name: Open Charge Map Domain Security
   slug: openchargemap-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: openchargemap

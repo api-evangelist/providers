@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Consent-enforced access to normalized patient‑authorized records. Production access is free and self‑serve with a FinchNode account.
@@ -50,10 +54,11 @@ apis:
   slug: finchnode-developer-api
 - baseURL: https://api.finchnode.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Production access is free and self-serve with a FinchNode account at https://finchnode.com/signup. Live access requires production credentials, a supported source, and patient authorization and consen
   name: FinchNode Developer API API
   slug: finchnode-developer-api-api
-artifact_total: 16
+artifact_total: 17
 asyncapis:
 - description: ''
   name: Finchnode Com Webhooks
@@ -170,6 +175,14 @@ common:
   url: https://finchnode.com/signup
 created: '2026-10-30'
 description: FinchNode provides a free, production‑grade, patient‑authorized Electronic Health Record (EHR) API. Developers can self‑serve access to real patient‑authorized records via a unified API that normalizes data from 17+ EHR and payer integrations. The platform offers a synthetic sandbox, hosted consent, webhooks, and tiered pricing, with a free tier for one production application and a paid tier for expanded usage.
+finops:
+- has_sources: true
+  method: derived
+  name: finchnode-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: finchnode-com-finops
+  template: false
 image: https://finchnode.com/og.png?v=finch1
 json_schemas:
 - name: ConformanceReport
@@ -204,7 +217,7 @@ modified: '2026-10-30'
 name: finchnode-com
 nav: Providers
 network: true
-overview: 'finchnode-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including FinchNode Developer API API, and 1 more. Tagged areas include Company, Healthcare, Electronic Health Records, and Open Data.
+overview: 'finchnode-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including FinchNode Developer API API, and 1 more. Tagged areas include Company, Healthcare, Electronic Health Records, and Open Data.
 
 
   The finchnode-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -212,13 +225,13 @@ overview: 'finchnode-com publishes 2 API contracts indexed on the [APIs.io](http
 
   finchnode-com''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, and 17 more developer resources.'
 plans:
-- name: Finchnode Com Plans Pricing
+- name: finchnode-com Plans Pricing
   plan_count: 2
   slug: finchnode-com-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 4
-  name: Finchnode Com Rate Limits
+  name: finchnode-com Rate Limits
   slug: finchnode-com-rate-limits
 rules:
 - authorship: generated
@@ -235,29 +248,46 @@ rules:
   slug: finchnode-com-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 43.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.34
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 77.8
+    artifact_dirs: 28
+    catalog_earned: 80.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 37.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 1.2
   facets:
-    access_clarity: 27.6
+    access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 55.0
-    developer_ergonomics: 27.4
+    contract_quality: 57.4
+    developer_ergonomics: 42.9
     discoverability: 66.7
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.8
+  previous_composite: 45.1
   provenance:
     conformance: derived
     mcp: derived
@@ -266,21 +296,21 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 8.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/finchnode-com/finchnode-com-2026-11-03T132021.png
 security:
 - kind: authentication
-  name: Finchnode Com Authentication
+  name: finchnode-com Authentication
   slug: finchnode-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Finchnode Com Domain Security
+  name: finchnode-com Domain Security
   slug: finchnode-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: finchnode-com

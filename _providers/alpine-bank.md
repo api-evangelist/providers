@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-11-06'
+  score: 11.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -84,6 +88,31 @@ common:
   title: ''
   type: Website
   url: https://www.alpinebank.com/
+- group: commercial
+  href: https://artifacts.apis.io/alpine-bank/terms/alpine-bank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alpine-bank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alpine-bank/privacy/alpine-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alpine-bank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alpine-bank/eligibility/alpine-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alpine-bank-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/alpine-bank/ai-preferences/alpine-bank-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/alpine-bank-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/alpine-bank/data-license/alpine-bank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alpine-bank-data-license.yml
 coverage:
   checked: '2026-10-27'
   detail: Alpine Bank website provides no developer portal or machine‑readable API specifications.
@@ -102,24 +131,35 @@ network: true
 overview: 'Alpine Bank is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Banking, Financial Services, Colorado, and Community.
 
 
-  Alpine Bank''s developer surface includes support, engineering blog, and 8 more developer resources.'
-random_paper: 10
+  Alpine Bank''s developer surface includes support, engineering blog, and 13 more developer resources.'
+random_paper: 24
 score:
-  band: minimal
-  composite: 8.2
+  band: emerging
+  composite: 13.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 20.4
+      score: 11.0
+      weight: 0.15
+    base: 15.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.71
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.5
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
+    developer_ergonomics: 7.1
     discoverability: 51.8
     operational_transparency: 0.0
   jurisdiction:
@@ -129,7 +169,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 12.7
+  previous_composite: 13.7
   provenance:
     mcp: unknown
   regulatory:
@@ -137,9 +177,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 12.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-06'
+  score: 37.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Pge Agentic Access
-  operation_count: 7
+  name: Pacific Gas and Electric Agentic Access
+  operation_count: 11
   slug: pge-agentic-access
-  summary_line: 7 operations
+  summary_line: 11 operations
 api_count: 3
 apis:
 - description: 'The OAuth 2.0 authorization server behind Share My Data, implemented to meet the NAESB ESPI authorization profile. Two token classes are issued separately: a client access token via the client_credent'
@@ -270,6 +274,21 @@ common:
   title: ''
   type: Reference
   url: https://www.greenbuttondata.org/
+- group: commercial
+  href: https://artifacts.apis.io/pge/terms/pge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pge/privacy/pge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pge/eligibility/pge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pge-eligibility.yml
 created: '2026-07-27'
 description: 'Pacific Gas and Electric Company is the investor-owned electric and natural gas utility for northern and central California — incorporated in California in 1905, headquartered in Oakland, roughly 23,000 employees, a 70,000-square- mile service area, about 5.5 million electric accounts and 4.5 million gas accounts, and a subsidiary of PG&E Corporation. It sits in the wires, pipes and metering layer of the United States value chain: a vertically integrated regulated distribution utility that owns the meter and the customer relationship, does not run the wholesale market (CAISO does), and is regulated by the California Public Utilities Commission. Its API posture is the outlier of the American utility sector and deserves to be recorded precisely, because the United States has no federal energy consumer-data mandate at all. PG&E runs Share My Data, its production Green Button Connect My Data implementation, on a live MuleSoft API gateway at https://api.pge.com — a NAESB REQ.21
   ESPI 1.1 surface with roughly two dozen documented resources under /GreenButtonConnect/espi/1_1/resource/, an OAuth 2.0 authorization server at /datacustodian/oauth/v2/, and a separate published test environment at /datacustodian/test/oauth/v2/. Unlike almost every other US utility, PG&E publishes the whole contract anonymously: a complete supported-API reference, an OAuth/ESPI authorization guide, a relational data model, supported data elements, function-block scope-string mappings, the ESPI and Share My Data XSD schemas, sample MeterReadings XML, Python and JavaScript SDKs with development guides, published rate limits (one request per second per vendor, 2,000 calls per hour and 20,000 calls per 24 hours per client ID) and a SoapUI walkthrough — all reachable without a login at pge.com. What is not open is the data itself. Share My Data is application-approval gated: a third party needs a US EIN, eligible standing with the CPUC, a CA-issued TLS 1.2 X.509 certificate (self-signed rejected),
@@ -281,17 +300,17 @@ modified: '2026-07-27'
 name: Pacific Gas and Electric
 nav: Providers
 network: true
-overview: 'Pacific Gas and Electric publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application Information API, Authorization API, Batch API, and 4 more. Tagged areas include Energy, United States, Utilities, Electricity, and Gas.
+overview: 'Pacific Gas and Electric publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Application Information API, Authorization API, Batch API, and 4 more. Tagged areas include Energy, United States, Utilities, Electricity, and Gas.
 
 
   The Pacific Gas and Electric catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Pacific Gas and Electric''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, signup flow, and 32 more developer resources.'
+  Pacific Gas and Electric''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, signup flow, and 35 more developer resources.'
 random_paper: 4
 rate_limits:
 - limit_count: 3
-  name: Pge Rate Limits
+  name: Pacific Gas and Electric Rate Limits
   slug: pge-rate-limits
 rules:
 - authorship: generated
@@ -311,15 +330,26 @@ scopes:
   scope_count: 21
   slug: pg-and-e-scopes
   summary_line: 21 scopes · authorization_code/client_credentials/refresh_token
-- name: Pge Scopes
+- name: Pacific Gas and Electric Scopes
   scope_count: 21
   slug: pge-scopes
   summary_line: 21 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 57.2
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.52
+      facet: regulatory
+      mean: 13.2
+      score: 50.0
+      weight: 0.15
+    base: 52.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.83
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -327,12 +357,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 33.7
+    contract_quality: 35.2
     developer_ergonomics: 82.7
     discoverability: 71.4
-    operational_transparency: 68.4
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -340,7 +370,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 57.2
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -356,8 +386,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 50.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -370,15 +400,15 @@ security:
   slug: pg-and-e-authentication
   summary_line: oauth2/mutualTLS · 2 schemes
 - kind: authentication
-  name: Pge Authentication
+  name: Pacific Gas and Electric Authentication
   slug: pge-authentication
   summary_line: oauth2/mutualTLS/http · 5 schemes
 - kind: domain-security
-  name: Pge Domain Security
+  name: Pacific Gas and Electric Domain Security
   slug: pge-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Pge Vulnerability Disclosure
+  name: Pacific Gas and Electric Vulnerability Disclosure
   slug: pge-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 3

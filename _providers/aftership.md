@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.4
-  scored_at: '2026-11-06'
+  score: 62.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 84
+- acting_count: 81
   human_in_the_loop: 0
-  name: Aftership Agentic Access
+  name: AfterShip Agentic Access
   operation_count: 130
   slug: aftership-agentic-access
-  summary_line: 130 operations · 84 acting
+  summary_line: 130 operations · 81 acting
 api_count: 7
 apis:
 - baseURL: https://api.aftership.com/address/2024-07/
@@ -288,8 +292,8 @@ apis:
     question: What order do fulfillment statuses have to be updated in?
   phrasing_ops: 5
   slug: aftership-fulfillments-api
-- baseURL: https://api.aftership.com/returns/2026-07
-  baseurl_source: declared
+- baseURL: https://api.aftership.com/warranty/2026-07
+  baseurl_source: contract
   description: The Item tags API from AfterShip — 1 operation(s) for item tags.
   name: AfterShip Item tags API
   phrasing_intents:
@@ -910,12 +914,42 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/aftership/workspace/api-aftership-com
+- group: commercial
+  href: https://artifacts.apis.io/aftership/terms/aftership-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aftership-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aftership/privacy/aftership-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aftership-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aftership/compliance/aftership-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aftership-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aftership/eligibility/aftership-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aftership-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aftership/ai-preferences/aftership-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aftership-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aftership/data-license/aftership-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aftership-data-license.yml
 created: '2026-05-08'
 description: AfterShip is a post-purchase experience platform for ecommerce brands, retailers, marketplaces and 3PLs, founded in 2012 and headquartered in Hong Kong. Its products cover shipment tracking across 1,400+ carriers, branded tracking pages, AI-predicted estimated delivery dates, automated returns and exchanges, warranty and claims management, shipping-label generation and rate shopping (Postmen), shipment protection, address validation, AI email parsing, product personalization and discovery, and marketplace feed management. AfterShip publishes ten versioned, date-based REST APIs on api.aftership.com, each with a downloadable OpenAPI 3.1 description, seven first-party SDKs, webhooks, an OAuth 2.0 authorization server, and public and OAuth-gated MCP servers for AI agents.
 finops:
 - has_sources: true
   method: derived
-  name: Aftership Finops
+  name: AfterShip Finops
   primary_unit: subscription
   service_category: ''
   slug: aftership-finops
@@ -1149,24 +1183,24 @@ modified: '2026-10-06'
 name: AfterShip
 nav: Providers
 network: true
-overview: 'AfterShip publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address API, Address Validations (Beta) API, Cancel Labels API, and 31 more. Tagged areas include Shipping, Tracking, E-Commerce, Post-Purchase, and Notification.
+overview: 'AfterShip publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Address API, Address Validations (Beta) API, Cancel Labels API, and 31 more. Tagged areas include Shipping, Tracking, E-Commerce, Post-Purchase, and Notification.
 
 
   The AfterShip catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AfterShip''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, support, and 49 more developer resources.'
+  AfterShip''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, support, and 55 more developer resources.'
 plans:
-- name: Aftership Plans Pricing
+- name: AfterShip Plans Pricing
   plan_count: 4
   slug: aftership-plans-pricing
-- name: Aftership Price Estimates
+- name: AfterShip Price Estimates
   plan_count: 0
   slug: aftership-price-estimates
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 20
-  name: Aftership Rate Limits
+  name: AfterShip Rate Limits
   slug: aftership-rate-limits
 rules:
 - authorship: generated
@@ -1182,34 +1216,57 @@ rules:
     warn: 3
   slug: aftership-rules
 scopes:
-- name: Aftership Scopes
+- name: AfterShip Scopes
   scope_count: 7
   slug: aftership-scopes
   summary_line: 7 scopes
 score:
   band: exemplar
-  composite: 84.1
+  composite: 83.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 20.4
+      score: 44.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 78.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 83.85
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 92.8
     catalog_earned_first_party: 24.0
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 35.6
-    contract_quality: 71.6
+    contract_quality: 73.7
     developer_ergonomics: 81.0
-    discoverability: 80.8
-    operational_transparency: 92.1
+    discoverability: 81.7
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - china
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 84.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 83.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1226,8 +1283,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1235,19 +1292,19 @@ score:
 screenshot: https://apis.io/screenshots/aftership/aftership-2026-06-20T165736.png
 security:
 - kind: authentication
-  name: Aftership Authentication
+  name: AfterShip Authentication
   slug: aftership-authentication
   summary_line: apiKey/hmac-signature/oauth2 · 3 schemes
 - kind: domain-security
-  name: Aftership Domain Security
+  name: AfterShip Domain Security
   slug: aftership-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aftership Vulnerability Disclosure
+  name: AfterShip Vulnerability Disclosure
   slug: aftership-vulnerability-disclosure
   summary_line: Hackerone · security.txt
 - kind: trust-center
-  name: Aftership Trust Center
+  name: AfterShip Trust Center
   slug: aftership-trust-center
   summary_line: SOC 2 Type II, ISO 27001
 skill_count: 4

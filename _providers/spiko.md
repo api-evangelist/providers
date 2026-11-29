@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 40.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 1
@@ -50,38 +54,38 @@ agentic_access:
   summary_line: 107 operations · 36 acting · 1 human-in-the-loop
 api_count: 3
 apis:
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Account transactions API from Spiko — 2 operation(s) for account transactions.
   name: Spiko Account transactions API
   slug: spiko-account-transactions-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Accounting positions API from Spiko — 5 operation(s) for accounting positions.
   name: Spiko Accounting positions API
   slug: spiko-accounting-positions-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Accounts API from Spiko — 7 operation(s) for accounts.
   name: Spiko Accounts API
   slug: spiko-accounts-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Bank accounts API from Spiko — 5 operation(s) for bank accounts.
   name: Spiko Bank accounts API
   slug: spiko-bank-accounts-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Deposit orders API from Spiko — 8 operation(s) for deposit orders.
   name: Spiko Deposit orders API
   slug: spiko-deposit-orders-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Distributor investor contracts API from Spiko — 4 operation(s) for distributor investor contracts.
   name: Spiko Distributor investor contracts API
   slug: spiko-distributor-investor-contracts-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Distributors API from Spiko — 2 operation(s) for distributors.
   name: Spiko Distributors API
   slug: spiko-distributors-api
@@ -97,6 +101,7 @@ apis:
   slug: spiko-fund-assets-api
 - baseURL: https://public-api.spiko.io/v0
   baseurl_source: declared
+  conformant_ops: 2
   description: The Funds API from Spiko — 2 operation(s) for funds.
   name: Spiko Funds API
   slug: spiko-funds-api
@@ -105,18 +110,18 @@ apis:
   description: The Index Values API from Spiko — 2 operation(s) for index values.
   name: Spiko Index Values API
   slug: spiko-index-values-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Investor Documents API from Spiko — 2 operation(s) for investor documents.
   name: Spiko Investor Documents API
   slug: spiko-investor-documents-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Investor tokens API from Spiko — 1 operation(s) for investor tokens.
   name: Spiko Investor tokens API
   slug: spiko-investor-tokens-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Investors API from Spiko — 5 operation(s) for investors.
   name: Spiko Investors API
   slug: spiko-investors-api
@@ -125,63 +130,64 @@ apis:
   description: The Net Asset Values API from Spiko — 3 operation(s) for net asset values.
   name: Spiko Net Asset Values API
   slug: spiko-net-asset-values-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://investor-api.spiko.io/v1
+  baseurl_source: contract
   description: The Portfolio API from Spiko — 2 operation(s) for portfolio.
   name: Spiko Portfolio API
   slug: spiko-portfolio-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Portfolios API from Spiko — 1 operation(s) for portfolios.
   name: Spiko Portfolios API
   slug: spiko-portfolios-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://investor-api.spiko.io/v1
+  baseurl_source: contract
   description: The Redemption Orders (deprecated) API from Spiko — 3 operation(s) for redemption orders (deprecated).
   name: Spiko Redemption Orders (deprecated) API
   slug: spiko-redemption-orders-deprecated-api
 - baseURL: https://public-api.spiko.io/v0
   baseurl_source: declared
+  conformant_ops: 0
   description: The Share Classes API from Spiko — 5 operation(s) for share classes.
   name: Spiko Share Classes API
   slug: spiko-share-classes-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://investor-api.spiko.io/v1
+  baseurl_source: contract
   description: The Subscription Orders (deprecated) API from Spiko — 3 operation(s) for subscription orders (deprecated).
   name: Spiko Subscription Orders (deprecated) API
   slug: spiko-subscription-orders-deprecated-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://investor-api.spiko.io/v1
+  baseurl_source: contract
   description: The Transfer Orders API from Spiko — 2 operation(s) for transfer orders.
   name: Spiko Transfer Orders API
   slug: spiko-transfer-orders-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Users API from Spiko — 6 operation(s) for users.
   name: Spiko Users API
   slug: spiko-users-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Wallets API from Spiko — 1 operation(s) for wallets.
   name: Spiko Wallets API
   slug: spiko-wallets-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Webhook Configurations API from Spiko — 5 operation(s) for webhook configurations.
   name: Spiko Webhook Configurations API
   slug: spiko-webhook-configurations-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Webhook Events API from Spiko — 1 operation(s) for webhook events.
   name: Spiko Webhook Events API
   slug: spiko-webhook-events-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Withdrawal orders API from Spiko — 7 operation(s) for withdrawal orders.
   name: Spiko Withdrawal orders API
   slug: spiko-withdrawal-orders-api
-- baseURL: https://public-api.spiko.io/v0
-  baseurl_source: declared
+- baseURL: https://distributor-api.spiko.io
+  baseurl_source: contract
   description: The Yields API from Spiko — 3 operation(s) for yields.
   name: Spiko Yields API
   slug: spiko-yields-api
@@ -464,7 +470,7 @@ modified: '2026-10-06'
 name: Spiko
 nav: Providers
 network: true
-overview: 'Spiko publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account transactions API, Accounting positions API, Accounts API, and 24 more. Tagged areas include Company, Fintech, Money Market Funds, Treasury Management, and Tokenization.
+overview: 'Spiko publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Account transactions API, Accounting positions API, Accounts API, and 24 more. Tagged areas include Company, Fintech, Money Market Funds, Treasury Management, and Tokenization.
 
 
   The Spiko catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -475,7 +481,7 @@ plans:
 - name: Spiko Plans Pricing
   plan_count: 1
   slug: spiko-plans-pricing
-random_paper: 22
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -495,24 +501,47 @@ scopes:
   slug: spiko-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: strong
-  composite: 57.9
+  band: developing
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.63
+      facet: regulatory
+      mean: 19.5
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 52.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.06
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 57.6
+    contract_quality: 59.5
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 57.6
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -532,9 +561,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

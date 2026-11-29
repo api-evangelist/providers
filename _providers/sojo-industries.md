@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Sojo Shield track-and-trace platform API, versioned in-path at /api/v3/ and consumed by the Sojo Shield web application at sojoshield.com. Sojo publishes a Swagger UI for it at api.sojoshield.com/
@@ -61,6 +65,7 @@ apis:
   slug: sojo-industries-files-api
 - baseURL: https://victoria-agent.sojoshield.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Health probe
   name: Sojo Industries Health API
   slug: sojo-industries-health-api
@@ -178,7 +183,7 @@ modified: '2026-08-28'
 name: Sojo Industries
 nav: Providers
 network: true
-overview: 'Sojo Industries publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat API, Conversations API, Files API, and 2 more. Tagged areas include Company, Supply Chain, Traceability, Food and Beverage, and Manufacturing.
+overview: 'Sojo Industries publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Chat API, Conversations API, Files API, and 2 more. Tagged areas include Company, Supply Chain, Traceability, Food and Beverage, and Manufacturing.
 
 
   The Sojo Industries catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -189,7 +194,7 @@ plans:
 - name: Sojo Industries Plans Pricing
   plan_count: 0
   slug: sojo-industries-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Sojo Industries Rate Limits
@@ -209,19 +214,36 @@ rules:
   slug: sojo-industries-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.04
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 50.3
+    contract_quality: 54.8
     developer_ergonomics: 20.8
     discoverability: 68.3
     operational_transparency: 0.0
@@ -232,7 +254,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.5
+  previous_composite: 27.0
   provenance:
     conformance: first-party
     contracts:
@@ -247,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -134,6 +138,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/liv-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/liv/terms/liv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/liv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/liv/privacy/liv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/liv-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/liv/eligibility/liv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/liv-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/liv/data-license/liv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/liv-data-license.yml
 created: '2026-07-17'
 description: LIV is an XR video capture and live-streaming platform whose flagship product, the LIV Camera Kit (LCK), is a game-engine SDK for Unity and Unreal Engine. It lets extended-reality apps on Meta Quest and PCVR embed user-spawnable in-game cameras for recording video, capturing screenshots, and live streaming to YouTube, Twitch, and custom RTMP endpoints - with no external capture hardware or software. An official Meta Quest partner, LIV ships first-party Unity and Unreal SDKs, a Developer Dashboard for SDK downloads and Tracking IDs, a LIV Hub device-login flow for streaming and subscriptions, and a desktop LIV App URI/command API for mixed-reality capture. The SDK is free for developers and is used by apps serving millions of monthly active users.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/liv.png
@@ -145,13 +169,24 @@ network: true
 overview: 'LIV is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Extended Reality, Virtual Reality, Mixed Reality, and Video Capture.
 
 
-  LIV''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 14 more developer resources.'
+  LIV''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 18 more developer resources.'
 random_paper: 19
 score:
   band: thin
-  composite: 30.4
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 30.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.6
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -159,21 +194,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 55.4
-    operational_transparency: 34.2
-  previous_composite: 30.4
+    operational_transparency: 33.3
+  previous_composite: 30.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -182,11 +218,11 @@ score:
 screenshot: https://apis.io/screenshots/liv/liv-2026-07-25T225347.png
 security:
 - kind: authentication
-  name: Liv Authentication
+  name: LIV Authentication
   slug: liv-authentication
   summary_line: tracking-id/device-login · 2 schemes
 - kind: domain-security
-  name: Liv Domain Security
+  name: LIV Domain Security
   slug: liv-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: liv

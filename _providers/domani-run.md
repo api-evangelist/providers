@@ -22,30 +22,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.3
-  scored_at: '2026-11-06'
+  score: 62.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 141
   human_in_the_loop: 11
-  name: Domani Run Agentic Access
+  name: Domani Agentic Access
   operation_count: 245
   slug: domani-run-agentic-access
   summary_line: 245 operations · 141 acting · 11 human-in-the-loop
@@ -156,7 +160,7 @@ apis:
   description: The Webhooks API from Domani — 5 operation(s) for webhooks.
   name: Domani Webhooks API
   slug: domani-run-webhooks-api
-artifact_total: 36
+artifact_total: 51
 common:
 - group: agent
   href: https://artifacts.apis.io/domani-run/agentic-access/domani-run-agentic-access.yml
@@ -328,6 +332,14 @@ coverage:
   state: gated
 created: '2026-11-05'
 description: Domani provides a platform for managing domains, professional email, and DNS services tailored for agents and developers. The service offers domain search, purchase, automated DNS configuration, email hosting, and integration with popular hosting providers. Users can interact via a web UI, CLI, or REST API, with support for payments in fiat and USDC. The platform emphasizes agent-native workflows, allowing automated provisioning and management of domains and email through programmable interfaces.
+finops:
+- has_sources: true
+  method: derived
+  name: Domani Finops
+  primary_unit: seat
+  service_category: ''
+  slug: domani-run-finops
+  template: false
 image: https://domani.run/og?v=2&title=Domains+and+email.+One+control+plane.&variant=platform
 json_schemas:
 - name: AccountInfo
@@ -339,15 +351,57 @@ json_schemas:
 - name: AssistantWorkItem
   property_count: 28
   slug: domani-run-assistant-work-item
+- name: Backorder
+  property_count: 14
+  slug: domani-run-backorder
+- name: BrokerRequest
+  property_count: 9
+  slug: domani-run-broker-request
+- name: Contact
+  property_count: 10
+  slug: domani-run-contact
+- name: DealInvoice
+  property_count: 13
+  slug: domani-run-deal-invoice
+- name: Deal
+  property_count: 0
+  slug: domani-run-deal
+- name: DnsRecord
+  property_count: 6
+  slug: domani-run-dns-record
 - name: DomainDetail
   property_count: 14
   slug: domani-run-domain-detail
+- name: DsRecord
+  property_count: 4
+  slug: domani-run-ds-record
+- name: HttpRoutePolicy
+  property_count: 3
+  slug: domani-run-http-route-policy
 - name: MailboxConnection
   property_count: 17
   slug: domani-run-mailbox-connection
+- name: Negotiation
+  property_count: 12
+  slug: domani-run-negotiation
+- name: PublicDomainProfile
+  property_count: 7
+  slug: domani-run-public-domain-profile
 - name: SearchResult
   property_count: 11
   slug: domani-run-search-result
+- name: TldInfo
+  property_count: 5
+  slug: domani-run-tld-info
+- name: TokenInfo
+  property_count: 15
+  slug: domani-run-token-info
+- name: TokenList
+  property_count: 0
+  slug: domani-run-token-list
+- name: Watch
+  property_count: 9
+  slug: domani-run-watch
 jsonld:
 - class_count: 88
   name: Domani Run Context
@@ -358,7 +412,7 @@ modified: '2026-11-05'
 name: Domani
 nav: Providers
 network: true
-overview: 'Domani publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, API Tokens API, Auth API, and 18 more. Tagged areas include Company, Domain, Email, DNS, and Platform.
+overview: 'Domani publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Account API, API Tokens API, Auth API, and 18 more. Tagged areas include Company, Domain, Email, DNS, and Platform.
 
 
   The Domani catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -366,10 +420,10 @@ overview: 'Domani publishes 21 API contracts indexed on the [APIs.io](https://ap
 
   Domani''s developer surface includes CLI, changelog, authentication, support, pricing, engineering blog, getting-started guide, and 26 more developer resources.'
 plans:
-- name: Domani Run Plans Pricing
+- name: Domani Plans Pricing
   plan_count: 5
   slug: domani-run-plans-pricing
-random_paper: 10
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -384,22 +438,47 @@ rules:
     warn: 16
   slug: domani-run-rules
 score:
-  band: strong
-  composite: 61.0
+  band: exemplar
+  composite: 68.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 60.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.35
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 74.8
+    artifact_dirs: 31
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 67.4
+    contract_quality: 76.6
     developer_ergonomics: 63.7
-    discoverability: 66.1
-    operational_transparency: 42.1
+    discoverability: 73.2
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 67.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -416,19 +495,19 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 72.2
 security:
 - kind: authentication
-  name: Domani Run Authentication
+  name: Domani Authentication
   slug: domani-run-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Domani Run Domain Security
+  name: Domani Domain Security
   slug: domani-run-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

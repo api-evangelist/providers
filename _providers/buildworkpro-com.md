@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 59.7
-  scored_at: '2026-11-06'
+  score: 59.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 143
   human_in_the_loop: 1
-  name: Buildworkpro Com Agentic Access
+  name: BuildWorkPro Agentic Access
   operation_count: 221
   slug: buildworkpro-com-agentic-access
   summary_line: 221 operations · 143 acting · 1 human-in-the-loop
@@ -182,12 +186,17 @@ apis:
   description: Labor hours logged against projects, with review and cost roll-up.
   name: BuildWorkPro Time Entries API
   slug: buildworkpro-com-time-entries-api
-artifact_total: 47
+artifact_total: 94
 asyncapis:
 - description: ''
   name: Buildworkpro Com Webhooks
   slug: buildworkpro-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/buildworkpro-com/capabilities/buildworkpro-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/buildworkpro-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/buildworkpro-com/agentic-access/buildworkpro-com-agentic-access.yml
   title: ''
@@ -346,28 +355,194 @@ common:
   title: ''
   type: Website
   url: https://buildworkpro.com/
+- group: commercial
+  href: https://artifacts.apis.io/buildworkpro-com/terms/buildworkpro-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buildworkpro-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/buildworkpro-com/privacy/buildworkpro-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buildworkpro-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/buildworkpro-com/eligibility/buildworkpro-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/buildworkpro-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/buildworkpro-com/data-license/buildworkpro-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/buildworkpro-com-data-license.yml
 created: '2026-11-03'
 description: BuildWorkPro provides construction project management software tailored for subcontractors and small businesses. Its platform offers tools for bidding, pay applications, change orders, project tracking, and crew management, all at a flat rate of $79 per month with a 14‑day free trial. The solution aims to streamline field operations, improve financial visibility, and enhance collaboration across construction teams.
+finops:
+- has_sources: true
+  method: derived
+  name: BuildWorkPro Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: buildworkpro-com-finops
+  template: false
 image: https://buildworkpro.com/og-image.png
 json_schemas:
+- name: ApiAuditLog
+  property_count: 14
+  slug: buildworkpro-com-api-audit-log
 - name: BidLineItem
   property_count: 14
   slug: buildworkpro-com-bid-line-item
 - name: Bid
   property_count: 31
   slug: buildworkpro-com-bid
+- name: BrandingSettings
+  property_count: 6
+  slug: buildworkpro-com-branding-settings
+- name: BriefingDismissal
+  property_count: 6
+  slug: buildworkpro-com-briefing-dismissal
+- name: CalendarEvent
+  property_count: 7
+  slug: buildworkpro-com-calendar-event
+- name: ChangeOrder
+  property_count: 14
+  slug: buildworkpro-com-change-order
+- name: Comment
+  property_count: 8
+  slug: buildworkpro-com-comment
+- name: Contact
+  property_count: 9
+  slug: buildworkpro-com-contact
+- name: CreateContact
+  property_count: 11
+  slug: buildworkpro-com-create-contact
+- name: CreateLead
+  property_count: 14
+  slug: buildworkpro-com-create-lead
+- name: CreateLeadStage
+  property_count: 6
+  slug: buildworkpro-com-create-lead-stage
 - name: CreateProject
   property_count: 21
   slug: buildworkpro-com-create-project
+- name: CrewAssignment
+  property_count: 13
+  slug: buildworkpro-com-crew-assignment
+- name: DataRetentionSettings
+  property_count: 5
+  slug: buildworkpro-com-data-retention-settings
+- name: Document
+  property_count: 11
+  slug: buildworkpro-com-document
+- name: InvoiceBillingSourceResult
+  property_count: 6
+  slug: buildworkpro-com-invoice-billing-source-result
+- name: InvoiceLineItem
+  property_count: 7
+  slug: buildworkpro-com-invoice-line-item
+- name: InvoicePayment
+  property_count: 8
+  slug: buildworkpro-com-invoice-payment
+- name: Invoice
+  property_count: 16
+  slug: buildworkpro-com-invoice
+- name: Job
+  property_count: 12
+  slug: buildworkpro-com-job
+- name: Lead
+  property_count: 17
+  slug: buildworkpro-com-lead
+- name: LeadStage
+  property_count: 8
+  slug: buildworkpro-com-lead-stage
+- name: Me
+  property_count: 4
+  slug: buildworkpro-com-me
+- name: MoveResult
+  property_count: 3
+  slug: buildworkpro-com-move-result
+- name: Notification
+  property_count: 10
+  slug: buildworkpro-com-notification
+- name: OauthClientRegistrationRequest
+  property_count: 6
+  slug: buildworkpro-com-oauth-client-registration-request
+- name: OauthClientRegistration
+  property_count: 9
+  slug: buildworkpro-com-oauth-client-registration
+- name: OauthRevokeRequest
+  property_count: 4
+  slug: buildworkpro-com-oauth-revoke-request
+- name: OauthTokenRequest
+  property_count: 8
+  slug: buildworkpro-com-oauth-token-request
+- name: OauthTokenResponse
+  property_count: 5
+  slug: buildworkpro-com-oauth-token-response
+- name: OauthUserinfo
+  property_count: 6
+  slug: buildworkpro-com-oauth-userinfo
 - name: PayApp
   property_count: 20
   slug: buildworkpro-com-pay-app
+- name: ProductKitItem
+  property_count: 6
+  slug: buildworkpro-com-product-kit-item
+- name: Product
+  property_count: 15
+  slug: buildworkpro-com-product
 - name: Project
   property_count: 25
   slug: buildworkpro-com-project
+- name: ProjectTemplate
+  property_count: 5
+  slug: buildworkpro-com-project-template
+- name: ResponseMeta
+  property_count: 2
+  slug: buildworkpro-com-response-meta
+- name: SearchResult
+  property_count: 5
+  slug: buildworkpro-com-search-result
+- name: SignatureRequest
+  property_count: 10
+  slug: buildworkpro-com-signature-request
+- name: SiteLog
+  property_count: 16
+  slug: buildworkpro-com-site-log
+- name: TimeEntry
+  property_count: 15
+  slug: buildworkpro-com-time-entry
+- name: UpdateContact
+  property_count: 11
+  slug: buildworkpro-com-update-contact
+- name: UpdateLead
+  property_count: 14
+  slug: buildworkpro-com-update-lead
+- name: UpdateLeadStage
+  property_count: 6
+  slug: buildworkpro-com-update-lead-stage
 - name: UpdateProject
   property_count: 21
   slug: buildworkpro-com-update-project
+- name: UsageResponse
+  property_count: 2
+  slug: buildworkpro-com-usage-response
+- name: User
+  property_count: 9
+  slug: buildworkpro-com-user
+- name: WebhookDeliveryFull
+  property_count: 13
+  slug: buildworkpro-com-webhook-delivery-full
+- name: WebhookDelivery
+  property_count: 13
+  slug: buildworkpro-com-webhook-delivery
+- name: WebhookEndpoint
+  property_count: 11
+  slug: buildworkpro-com-webhook-endpoint
+- name: WebhookEndpointWithSecret
+  property_count: 12
+  slug: buildworkpro-com-webhook-endpoint-with-secret
 jsonld:
 - class_count: 64
   name: Buildworkpro Com Context
@@ -378,21 +553,21 @@ modified: '2026-11-03'
 name: BuildWorkPro
 nav: Providers
 network: true
-overview: 'BuildWorkPro publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bids API, Briefing API, Calendar API, and 23 more. Tagged areas include Construction, Project Management, Subcontractors, Software-as-a-Service, and Construction Software.
+overview: 'BuildWorkPro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Bids API, Briefing API, Calendar API, and 23 more. Tagged areas include Construction, Project Management, Subcontractors, Software-as-a-Service, and Construction Software.
 
 
   The BuildWorkPro catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BuildWorkPro''s developer surface includes changelog, authentication, support, pricing, documentation, engineering blog, getting-started guide, and 27 more developer resources.'
+  BuildWorkPro''s developer surface includes changelog, authentication, support, pricing, documentation, engineering blog, getting-started guide, and 32 more developer resources.'
 plans:
-- name: Buildworkpro Com Plans Pricing
+- name: BuildWorkPro Plans Pricing
   plan_count: 1
   slug: buildworkpro-com-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 2
-  name: Buildworkpro Com Rate Limits
+  name: BuildWorkPro Rate Limits
   slug: buildworkpro-com-rate-limits
 rules:
 - authorship: generated
@@ -408,27 +583,46 @@ rules:
     warn: 16
   slug: buildworkpro-com-rules
 scopes:
-- name: Buildworkpro Com Scopes
+- name: BuildWorkPro Scopes
   scope_count: 0
   slug: buildworkpro-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 50.2
+  band: strong
+  composite: 63.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.01
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 78.8
+    artifact_dirs: 39
+    catalog_earned: 81.8
     catalog_earned_first_party: 16.0
-    catalog_gap: 36.3
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 36.8
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 68.8
-    developer_ergonomics: 36.3
-    discoverability: 66.1
-    operational_transparency: 46.1
+    contract_quality: 73.2
+    developer_ergonomics: 58.9
+    discoverability: 83.9
+    operational_transparency: 50.0
+  previous_composite: 61.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -444,24 +638,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Buildworkpro Com Authentication
+  name: BuildWorkPro Authentication
   slug: buildworkpro-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Buildworkpro Com Domain Security
+  name: BuildWorkPro Domain Security
   slug: buildworkpro-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Buildworkpro Com Vulnerability Disclosure
+  name: BuildWorkPro Vulnerability Disclosure
   slug: buildworkpro-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

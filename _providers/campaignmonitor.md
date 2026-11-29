@@ -17,7 +17,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: REST API for managing email campaigns, subscriber lists, transactional emails, segments, journeys, templates, and campaign performance analytics.
@@ -282,12 +286,27 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/campaignmonitor-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/campaignmonitor/terms/campaignmonitor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/campaignmonitor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/campaignmonitor/compliance/campaignmonitor-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/campaignmonitor-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/campaignmonitor/eligibility/campaignmonitor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/campaignmonitor-eligibility.yml
 created: '2026-06-13'
 description: Campaign Monitor, a Marigold brand, is an email marketing platform for marketers and agencies. Its REST API — served under the original createsend name at api.createsend.com/api/v3.3 — manages clients, subscriber lists, subscribers and custom fields, segments, campaigns, HTML templates, automated journeys, authenticated sending domains and transactional email, and returns per-recipient reporting for opens, clicks, bounces, unsubscribes and spam complaints. Authentication is OAuth 2.0 with twelve coarse permissions, or an API key over HTTP Basic. Per-list webhooks push Subscribe, Update and Deactivate events. Campaign Monitor publishes no OpenAPI, no AsyncAPI and no MCP server; the contract is HTML reference documentation plus seven official client libraries.
 finops:
 - has_sources: true
   method: derived
-  name: Campaignmonitor Finops
+  name: Campaign Monitor Finops
   primary_unit: subscription
   service_category: ''
   slug: campaignmonitor-finops
@@ -325,15 +344,15 @@ overview: 'Campaign Monitor is listed with 3 APIs on the [APIs.io](https://apis.
   The Campaign Monitor catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Campaign Monitor''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, support, signup flow, and 40 more developer resources.'
+  Campaign Monitor''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, support, signup flow, and 43 more developer resources.'
 plans:
-- name: Campaignmonitor Plans Pricing
+- name: Campaign Monitor Plans Pricing
   plan_count: 5
   slug: campaignmonitor-plans-pricing
-random_paper: 0
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Campaignmonitor Rate Limits
+  name: Campaign Monitor Rate Limits
   slug: campaignmonitor-rate-limits
 rules:
 - authorship: generated
@@ -349,34 +368,45 @@ rules:
     warn: 1
   slug: campaignmonitor-rules
 scopes:
-- name: Campaignmonitor Scopes
+- name: Campaign Monitor Scopes
   scope_count: 12
   slug: campaignmonitor-scopes
   summary_line: 12 scopes
 score:
   band: strong
-  composite: 65.3
+  composite: 64.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 20.4
+      score: 44.2
+      weight: 0.15
+    base: 60.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.1
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 91.5
     contract_governance: 35.6
-    contract_quality: 31.8
-    developer_ergonomics: 60.7
+    contract_quality: 32.2
+    developer_ergonomics: 64.3
     discoverability: 71.4
-    operational_transparency: 84.2
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.0
+  previous_composite: 64.1
   provenance:
     conformance: first-party
     contracts:
@@ -395,28 +425,29 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/campaignmonitor/campaignmonitor-2026-06-20T173912.png
 security:
 - kind: authentication
-  name: Campaignmonitor Authentication
+  name: Campaign Monitor Authentication
   slug: campaignmonitor-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Campaignmonitor Domain Security
+  name: Campaign Monitor Domain Security
   slug: campaignmonitor-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Campaignmonitor Vulnerability Disclosure
+  name: Campaign Monitor Vulnerability Disclosure
   slug: campaignmonitor-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 - kind: trust-center
-  name: Campaignmonitor Trust Center
+  name: Campaign Monitor Trust Center
   slug: campaignmonitor-trust-center
   summary_line: SOC 2, GDPR
 slug: campaignmonitor

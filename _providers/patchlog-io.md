@@ -1,0 +1,188 @@
+---
+access_model:
+  confidence: low
+  gated: none
+  gated_source:
+  - onboarding
+  label: Open access
+  onboarding: open
+  pricing: unknown
+  public: true
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 2.5
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for Patchlog changelog widget integration.
+  name: Patchlog API
+  slug: patchlog-api
+artifact_total: 3
+common:
+- group: auth
+  href: https://artifacts.apis.io/patchlog-io/authentication/patchlog-io-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/patchlog-io-authentication.yml
+- group: agent
+  href: https://artifacts.apis.io/patchlog-io/llms/patchlog-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/patchlog-io-llms.txt
+- group: other
+  href: https://artifacts.apis.io/patchlog-io/hosts/patchlog-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/patchlog-io-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/patchlog-io/vendors/patchlog-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/patchlog-io-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://patchlog.io/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://patchlog.io/login
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://patchlog.io/changelog/roxi
+- group: company
+  title: ''
+  type: Blog
+  url: https://patchlog.io/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://patchlog.io/blog/publish-changelog-from-claude-code-cursor-mcp
+- group: auth
+  href: https://artifacts.apis.io/patchlog-io/security/patchlog-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/patchlog-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://patchlog.io/
+coverage:
+  checked: '2026-11-20'
+  detail: API documentation is public but provides no machine‑readable OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL specifications.
+  evidence:
+  - status: 200
+    url: https://patchlog.io/blog/api-documentation
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-20'
+description: Patchlog provides a changelog widget that lets SaaS products display release notes directly on their website. It integrates with GitHub, GitLab, and other version control systems to automatically generate beautiful, customizable changelog displays. Users can start for free, with no credit card required, and the service offers paid plans for advanced branding and analytics.
+image: https://patchlog.io/og-image.png?v=mulberry-20261008
+layout: provider
+modified: '2026-11-20'
+name: Patchlog
+nav: Providers
+network: true
+overview: 'Patchlog is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Changelog, Widgets, and Integration.
+
+
+  Patchlog''s developer surface includes authentication, changelog, engineering blog, getting-started guide, and 7 more developer resources.'
+random_paper: 19
+score:
+  band: emerging
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 16.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.66
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 19.1
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 26.2
+    discoverability: 55.4
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: Patchlog Authentication
+  slug: patchlog-io-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Patchlog Domain Security
+  slug: patchlog-io-domain-security
+  summary_line: TLSv1.3
+slug: patchlog-io
+tags:
+- Changelog
+- Widgets
+- Integration
+website: https://patchlog.io/
+---

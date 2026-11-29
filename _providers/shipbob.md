@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,68 +39,233 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 28
+- acting_count: 27
   human_in_the_loop: 0
-  name: Shipbob Agentic Access
+  name: ShipBob Agentic Access
   operation_count: 72
   slug: shipbob-agentic-access
-  summary_line: 72 operations · 28 acting
+  summary_line: 72 operations · 27 acting
 api_count: 1
 apis:
 - baseURL: https://api.shipbob.com
   baseurl_source: declared
   description: The subpackage_billing API from ShipBob — 4 operation(s) for subpackage_billing.
   name: ShipBob Subpackage Billing API
+  phrasing_intents:
+  - id: search-transactions
+    intent: Search billing transactions
+    question: How do I find the fees charged on my invoices?
+  - id: get-invoices
+    intent: List invoices
+    question: What invoices have been issued for my account?
+  - id: get-transactions-by-invoice-id
+    intent: List transactions on an invoice
+    question: Which transactions made up a particular invoice?
+  - id: get-transaction-fees
+    intent: List transaction fees
+    question: What fee types can be charged on my account?
+  phrasing_ops: 4
   slug: shipbob-subpackage-billing-api
 - baseURL: https://api.shipbob.com
   baseurl_source: declared
   description: The subpackage_channels API from ShipBob — 1 operation(s) for subpackage_channels.
   name: ShipBob Subpackage Channels API
+  phrasing_intents:
+  - id: get-channels
+    intent: List channels I can access
+    question: Which channels can I see with my access token?
+  phrasing_ops: 1
   slug: shipbob-subpackage-channels-api
 - baseURL: https://api.shipbob.com
   baseurl_source: declared
   description: The subpackage_inventory API from ShipBob — 9 operation(s) for subpackage_inventory.
   name: ShipBob Subpackage Inventory API
+  phrasing_intents:
+  - id: get-all-inventory-levels
+    intent: Get total inventory levels across all locations
+    question: What is the total on-hand quantity of each inventory item across every location?
+  - id: get-inventory-levels
+    intent: Get aggregated inventory levels for one item
+    question: How much of a single inventory item is on hand across all locations combined?
+  - id: get-inventory
+    intent: Get a product's details and variants
+    question: What product details and variant information are stored for an inventory item?
+  - id: get-all-inventories
+    intent: List all inventory items
+    question: Which products are in my inventory, with their tags and attributes?
+  - id: query-inventory-history-events
+    intent: Query inventory movement events
+    question: What inventory movements happened at a fulfillment center over a date range?
+  - id: get-all-inventory-levels-grouped-by-fulfillment-center
+    intent: Get inventory levels per fulfillment center
+    question: How much of each product is held at every fulfillment center?
+  - id: get-inventory-levels-grouped-by-fulfillment-center
+    intent: See how much of an item is in each fulfillment center
+    question: How do I split an inventory item's stock across fulfillment centers?
+  - id: get-all-inventory-levels-grouped-by-lot
+    intent: Get inventory levels per lot
+    question: Which lots of a product are in stock and when do they expire?
+  phrasing_ops: 9
   slug: shipbob-subpackage-inventory-api
 - baseURL: https://api.shipbob.com
   baseurl_source: declared
   description: The subpackage_locations API from ShipBob — 1 operation(s) for subpackage_locations.
   name: ShipBob Subpackage Locations API
+  phrasing_intents:
+  - id: get-locations
+    intent: List fulfillment network locations
+    question: Which ShipBob fulfillment centers are active and receiving inventory?
+  phrasing_ops: 1
   slug: shipbob-subpackage-locations-api
 - baseURL: https://api.shipbob.com
   baseurl_source: declared
   description: The subpackage_orders API from ShipBob — 21 operation(s) for subpackage_orders.
   name: ShipBob Subpackage Orders API
+  phrasing_intents:
+  - id: create-order
+    intent: Create an order
+    question: How do I create a new order in ShipBob from my store?
+  - id: get-orders
+    intent: List orders in ShipBob
+    question: How do I pull all the orders from my ShipBob account?
+  - id: get-order
+    intent: Get an order
+    question: What is the status of a specific order?
+  - id: get-shipment
+    intent: Get a shipment
+    question: What is the tracking status of a shipment?
+  - id: get-shipment-timeline
+    intent: Get a shipment's status timeline
+    question: When did a shipment change status over time?
+  - id: batch-cancel-shipments
+    intent: Cancel several shipments at once
+    question: Can I cancel multiple shipments in one request?
+  - id: mark-tracking-uploaded
+    intent: Mark shipments' tracking as uploaded
+    question: How do I tell ShipBob tracking was synced to my system?
+  - id: update-shipment-address
+    intent: Update a shipment's shipping address
+    question: Can I correct the shipping address on a shipment?
+  phrasing_ops: 22
   slug: shipbob-subpackage-orders-api
 - baseURL: https://api.shipbob.com
   baseurl_source: declared
   description: The subpackage_products API from ShipBob — 11 operation(s) for subpackage_products.
   name: ShipBob Subpackage Products API
+  phrasing_intents:
+  - id: create-product
+    intent: Create a product with variants
+    question: How do I create a new product with several variants?
+  - id: get-products
+    intent: List products
+    question: How do I find products by SKU or barcode?
+  - id: get-product
+    intent: Get a product and its variants
+    question: How do I see every variant of one product?
+  - id: update-product
+    intent: Update a product
+    question: How do I rename a product or change its taxonomy?
+  - id: delete-product-bundle
+    intent: Delete a bundle product
+    question: Can I delete a bundle product by its ID?
+  - id: get-product-variants
+    intent: List a product's variants
+    question: What variants exist for a given product?
+  - id: add-product-variants
+    intent: Add variants to an existing product
+    question: How do I add new variants to a product that already exists in my catalog?
+  - id: update-product-variants
+    intent: Update a product's variants
+    question: How do I change the weight or name of an existing variant?
+  phrasing_ops: 16
   slug: shipbob-subpackage-products-api
 - baseURL: https://api.shipbob.com
   baseurl_source: declared
   description: The subpackage_receiving API from ShipBob — 8 operation(s) for subpackage_receiving.
   name: ShipBob Subpackage Receiving API
+  phrasing_intents:
+  - id: create-warehouse-receiving-order
+    intent: Create a warehouse receiving order
+    question: How do I create a receiving order for boxes arriving at a fulfillment center?
+  - id: get-multiple-warehouse-receiving-orders
+    intent: List warehouse receiving orders
+    question: Which warehouse receiving orders are still pending or in progress?
+  - id: get-warehouse-receiving-order
+    intent: Get a warehouse receiving order
+    question: What are the details of one receiving order?
+  - id: get-fulfillment-centers
+    intent: List fulfillment centers
+    question: Which fulfillment centers can I receive inventory at?
+  - id: get-warehouse-receiving-order-boxes
+    intent: List boxes in a receiving order
+    question: What boxes and inventory items are in a receiving order?
+  - id: get-warehouse-receiving-order-box-labels
+    intent: Download box labels for a receiving order
+    question: Can I print box labels for a receiving order?
+  - id: cancel-warehouse-receiving-order
+    intent: Cancel a warehouse receiving order
+    question: Can I cancel a receiving order that hasn't arrived yet?
+  - id: set-external-sync-flag-for-wros
+    intent: Set the external sync flag on receiving orders
+    question: Can I mark receiving orders as external sync enabled or disabled?
+  phrasing_ops: 9
   slug: shipbob-subpackage-receiving-api
 - baseURL: https://api.shipbob.com
   baseurl_source: declared
   description: The subpackage_returns API from ShipBob — 3 operation(s) for subpackage_returns.
   name: ShipBob Subpackage Returns API
+  phrasing_intents:
+  - id: create-return-order
+    intent: Create a return order
+    question: How do I open a return for a customer's order?
+  - id: get-return-orders
+    intent: List return orders
+    question: Which customer returns have arrived at my fulfillment centers?
+  - id: get-return-order
+    intent: Get a return order
+    question: What is the status and processing history of one return order?
+  - id: edit-return-order
+    intent: Update a return order
+    question: Can I change the items or action on a return order I already created?
+  - id: cancel-return-order
+    intent: Cancel a return order
+    question: How do I cancel a return order that hasn't arrived yet?
+  phrasing_ops: 5
   slug: shipbob-subpackage-returns-api
 - baseURL: https://api.shipbob.com
   baseurl_source: declared
   description: The subpackage_simulations API from ShipBob — 2 operation(s) for subpackage_simulations.
   name: ShipBob Subpackage Simulations API
+  phrasing_intents:
+  - id: simulates-shipment
+    intent: Simulate a shipment in sandbox
+    question: How do I simulate a shipment in the sandbox?
+  - id: get-simulation-status
+    intent: Check a sandbox simulation
+    question: Has my sandbox simulation finished?
+  phrasing_ops: 2
   slug: shipbob-subpackage-simulations-api
 - baseURL: https://api.shipbob.com
   baseurl_source: declared
   description: The subpackage_webhooks API from ShipBob — 2 operation(s) for subpackage_webhooks.
   name: ShipBob Subpackage Webhooks API
+  phrasing_intents:
+  - id: create-subscription
+    intent: Subscribe a URL to webhook topics
+    question: How do I get ShipBob events pushed to my server?
+  - id: get-subscriptions
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions are set up for my account?
+  - id: delete-subscription
+    intent: Delete a webhook subscription
+    question: How do I stop ShipBob from sending webhooks to a URL?
+  phrasing_ops: 3
   slug: shipbob-subpackage-webhooks-api
 artifact_total: 31
 asyncapis:
@@ -215,12 +383,17 @@ common:
   title: ''
   type: Blog
   url: https://www.shipbob.com/blog/feed/
+- group: other
+  href: https://artifacts.apis.io/shipbob/compliance/shipbob-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/shipbob-compliance.yml
 created: '2026-05-08'
 description: ShipBob is a Chicago-based global ecommerce fulfillment network and 3PL operating 60+ fulfillment centers, providing distributed warehousing, inventory, B2B/EDI, and shipping operations for direct-to-consumer brands with a developer-friendly REST API.
 finops:
 - has_sources: true
   method: generated
-  name: Shipbob Finops
+  name: ShipBob Finops
   primary_unit: ''
   service_category: Logistics
   slug: shipbob-finops
@@ -235,21 +408,21 @@ modified: '2026-05-30'
 name: ShipBob
 nav: Providers
 network: true
-overview: 'ShipBob publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Subpackage Billing API, Subpackage Channels API, Subpackage Inventory API, and 7 more. Tagged areas include Logistics, Fulfillment, 3PL, E-Commerce, and Inventory.
+overview: 'ShipBob publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Subpackage Billing API, Subpackage Channels API, Subpackage Inventory API, and 7 more. Tagged areas include Logistics, Fulfillment, 3PL, E-Commerce, and Inventory.
 
 
   The ShipBob catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ShipBob''s developer surface includes authentication, documentation, pricing, engineering blog, and 13 more developer resources.'
+  ShipBob''s developer surface includes authentication, documentation, pricing, engineering blog, and 14 more developer resources.'
 plans:
-- name: Shipbob Plans Pricing
+- name: ShipBob Plans Pricing
   plan_count: 0
   slug: shipbob-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Shipbob Rate Limits
+  name: ShipBob Rate Limits
   slug: shipbob-rate-limits
 rules:
 - authorship: generated
@@ -266,9 +439,26 @@ rules:
   slug: shipbob-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.2
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
@@ -276,12 +466,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 11.4
-    contract_quality: 56.7
+    contract_quality: 58.5
     developer_ergonomics: 35.7
     discoverability: 75.0
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -289,7 +479,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 36.5
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
     contracts:
@@ -303,9 +493,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -313,15 +503,15 @@ score:
 screenshot: https://apis.io/screenshots/shipbob/shipbob-2026-06-20T193812.png
 security:
 - kind: authentication
-  name: Shipbob Authentication
+  name: ShipBob Authentication
   slug: shipbob-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Shipbob Domain Security
+  name: ShipBob Domain Security
   slug: shipbob-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Shipbob Trust Center
+  name: ShipBob Trust Center
   slug: shipbob-trust-center
   summary_line: SOC 2, ISO 27001
 slug: shipbob

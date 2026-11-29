@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -459,6 +463,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/workday-extend-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/workday-extend/privacy/workday-extend-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-extend-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday-extend/compliance/workday-extend-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-extend-compliance.yml
 created: 2025-03-14 00:00:00+00:00
 description: Workday Extend is a platform that enables developers to build custom applications that integrate seamlessly with Workday. It provides APIs, development tools, and a runtime environment for creating tailored solutions that extend Workday's core functionality.
 examples:
@@ -606,18 +620,18 @@ modified: '2026-05-19'
 name: Workday Extend
 nav: Providers
 network: true
-overview: 'Workday Extend publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Configurations API, App Deployments API, App Versions API, and 13 more. Tagged areas include Automation, Custom Applications, Enterprise, Extensions, and HCM.
+overview: 'Workday Extend publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including App Configurations API, App Deployments API, App Versions API, and 13 more. Tagged areas include Automation, Custom Applications, Enterprise, Extensions, and HCM.
 
 
   The Workday Extend catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Workday Extend''s developer surface includes authentication, getting-started guide, developer portal, documentation, API reference, code examples, support, and 43 more developer resources.'
+  Workday Extend''s developer surface includes authentication, getting-started guide, developer portal, documentation, API reference, code examples, support, and 45 more developer resources.'
 plans:
 - name: Workday Extend Plans Pricing
   plan_count: 1
   slug: workday-extend-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Workday Extend Rate Limits
@@ -653,9 +667,26 @@ scopes:
   summary_line: 9 scopes · authorizationCode
 score:
   band: developing
-  composite: 46.5
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.17
+      facet: regulatory
+      mean: 18.8
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 44.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.76
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -663,13 +694,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 40.8
+    access_clarity: 46.8
     contract_governance: 27.3
-    contract_quality: 61.1
+    contract_quality: 68.5
     developer_ergonomics: 25.0
-    discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 46.5
+    discoverability: 71.4
+    operational_transparency: 16.7
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     contracts:
@@ -682,9 +713,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

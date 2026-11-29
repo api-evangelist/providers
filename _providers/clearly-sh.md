@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for Clearly's AI workspace platform, documented at https://www.clearly.sh/docs
@@ -168,6 +172,31 @@ common:
   title: ''
   type: Website
   url: https://clearly.sh/
+- group: commercial
+  href: https://artifacts.apis.io/clearly-sh/terms/clearly-sh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clearly-sh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clearly-sh/privacy/clearly-sh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clearly-sh-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clearly-sh/eligibility/clearly-sh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clearly-sh-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clearly-sh/ai-preferences/clearly-sh-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clearly-sh-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clearly-sh/data-license/clearly-sh-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clearly-sh-data-license.yml
 coverage:
   checked: '2026-11-04'
   detail: Documentation is a JavaScript‑rendered site with no machine‑readable OpenAPI spec.
@@ -190,12 +219,12 @@ overview: 'Clearly is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Clearly catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Clearly''s developer surface includes CLI, authentication, support, pricing, documentation, changelog, engineering blog, and 18 more developer resources.'
+  Clearly''s developer surface includes CLI, authentication, support, pricing, documentation, changelog, engineering blog, and 23 more developer resources.'
 plans:
-- name: Clearly Sh Plans Pricing
+- name: Clearly Plans Pricing
   plan_count: 2
   slug: clearly-sh-plans-pricing
-random_paper: 4
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 66
@@ -210,22 +239,35 @@ rules:
     warn: 1
   slug: clearly-sh-rules
 score:
-  band: thin
-  composite: 29.0
+  band: developing
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 38.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.58
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 23
     catalog_earned: 40.8
     catalog_earned_first_party: 8.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 11.7
-    developer_ergonomics: 27.4
-    discoverability: 48.2
-    operational_transparency: 21.1
+    contract_quality: 13.3
+    developer_ergonomics: 35.7
+    discoverability: 66.1
+    operational_transparency: 38.1
+  previous_composite: 40.6
   provenance:
     conformance: derived
     contracts:
@@ -239,24 +281,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Clearly Sh Authentication
+  name: Clearly Authentication
   slug: clearly-sh-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Clearly Sh Domain Security
+  name: Clearly Domain Security
   slug: clearly-sh-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Clearly Sh Vulnerability Disclosure
+  name: Clearly Vulnerability Disclosure
   slug: clearly-sh-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: clearly-sh

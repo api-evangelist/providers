@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 17.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: S3-compatible object storage API for Akave decentralized storage; works with AWS SDKs, AWS CLI and Terraform. Credentials and a per-credential endpoint URL are issued in Akave Cloud; the documented co
@@ -147,6 +151,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/akave-ai
+- group: commercial
+  href: https://artifacts.apis.io/akave/terms/akave-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/akave-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/akave/privacy/akave-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/akave-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/akave/eligibility/akave-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/akave-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/akave/ai-preferences/akave-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/akave-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/akave/data-license/akave-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/akave-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -196,8 +225,8 @@ overview: 'Akave is listed with 3 APIs on the [APIs.io](https://apis.io/) networ
   The Akave catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Akave''s developer surface includes documentation, getting-started guide, engineering blog, pricing, and 17 more developer resources.'
-random_paper: 16
+  Akave''s developer surface includes documentation, getting-started guide, engineering blog, pricing, and 22 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -212,24 +241,41 @@ rules:
     warn: 0
   slug: akave-rules
 score:
-  band: emerging
-  composite: 23.1
+  band: thin
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.82
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 19.7
-    contract_quality: 22.6
-    developer_ergonomics: 16.7
+    contract_quality: 25.4
+    developer_ergonomics: 33.3
     discoverability: 76.7
-    operational_transparency: 2.6
-  previous_composite: 31.8
+    operational_transparency: 4.8
+  previous_composite: 32.8
   provenance:
     conformance: derived
     contracts:
@@ -243,10 +289,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -11,7 +11,6 @@ access_model:
   source:
   - plans
   - authentication
-  - rate-limits
   - security
   - sandbox
   trial: false
@@ -21,18 +20,21 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,15 +42,23 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 5
+  human_in_the_loop: 0
+  name: WhoisFreaks Agentic Access
+  operation_count: 60
+  slug: whoisfreaks-agentic-access
+  summary_line: 60 operations · 5 acting
 api_count: 1
 apis:
 - description: Official open-source Model Context Protocol server (Java) exposing 14 WhoisFreaks domain-intelligence tools to MCP-compatible AI clients. Distributed as source and as the whoisfreaks/mcp-server Docker
   name: WhoisFreaks MCP Server
-  slug: whoisfreaks-mcp-server
+  slug: mcp-server
 - baseURL: https://api.whoisfreaks.com
   baseurl_source: declared
   description: Account, API key, and usage utilities
@@ -383,7 +393,7 @@ apis:
     question: Which domains are registered by a given company or email?
   phrasing_ops: 4
   slug: whoisfreaks-whois-api
-artifact_total: 59
+artifact_total: 83
 asyncapis:
 - description: ''
   name: Whoisfreaks Monitoring Webhooks
@@ -456,6 +466,51 @@ collections:
   name: WhoisFreaks WHOIS API
   slug: open-whoisfreaks-whois-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/whoisfreaks/agentic-access/whoisfreaks-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/whoisfreaks-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/whoisfreaks/finops/whoisfreaks-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/whoisfreaks-finops.yml
+- group: design
+  href: https://artifacts.apis.io/whoisfreaks/rules/whoisfreaks-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/whoisfreaks-rules.yml
+- group: design
+  href: https://artifacts.apis.io/whoisfreaks/json-ld/whoisfreaks-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/whoisfreaks-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/whoisfreaks/vocabulary/whoisfreaks-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/whoisfreaks-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/whoisfreaks/hosts/whoisfreaks-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/whoisfreaks-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/whoisfreaks/integrations/whoisfreaks-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/whoisfreaks-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/whoisfreaks/vendors/whoisfreaks-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/whoisfreaks-vendors.yml
+- group: agent
+  href: https://artifacts.apis.io/whoisfreaks/mcp/whoisfreaks-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/whoisfreaks-mcp.yml
 - group: company
   title: ''
   type: Website
@@ -549,11 +604,6 @@ common:
   title: ''
   type: Conventions
   url: conventions/whoisfreaks-conventions.yml
-- group: operate
-  href: https://artifacts.apis.io/whoisfreaks/rate-limits/whoisfreaks-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/whoisfreaks-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/whoisfreaks/plans/whoisfreaks-plans.yml
   title: ''
@@ -633,44 +683,146 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/whoisfreaks-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/whoisfreaks/terms/whoisfreaks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/whoisfreaks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/whoisfreaks/privacy/whoisfreaks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/whoisfreaks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/whoisfreaks/compliance/whoisfreaks-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/whoisfreaks-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/whoisfreaks/eligibility/whoisfreaks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/whoisfreaks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/whoisfreaks/ai-preferences/whoisfreaks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/whoisfreaks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/whoisfreaks/data-license/whoisfreaks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/whoisfreaks-data-license.yml
 created: '2026-07-29'
 description: WhoisFreaks is a domain and IP intelligence provider whose REST API suite covers live WHOIS, historical WHOIS, bulk and reverse WHOIS, IP and ASN WHOIS, live/historical/reverse DNS, domain availability with suggestions, typosquatting discovery, SSL certificate lookup, subdomain enumeration, IP geolocation, IP reputation and domain reputation. Alongside the live lookup APIs it ships bulk downloadable databases (WHOIS, DNS, subdomains, IP geolocation, IP security, ASN, newly registered domains, expiring and dropped domains, and daily phishing/malware/spam threat feeds), brand/domain/registrant monitoring services with email, Telegram and webhook alerts, ten officially maintained OpenAPI-generated SDKs, a Go CLI, an n8n community node, and an open-source MCP server exposing fourteen domain-intelligence tools to AI assistants. Authentication is a single apiKey query parameter across every endpoint.
 finops:
 - has_sources: true
   method: derived
-  name: Whoisfreaks Finops
+  name: WhoisFreaks Finops
   primary_unit: subscription
   service_category: ''
   slug: whoisfreaks-finops
   template: false
 image: https://whoisfreaks.com/images/logo.png
+json_schemas:
+- name: AccountUsageResponse
+  property_count: 3
+  slug: whoisfreaks-account-usage-response
+- name: AsnWhoisResponse
+  property_count: 1
+  slug: whoisfreaks-asn-whois-response
+- name: BulkDnsResponse
+  property_count: 1
+  slug: whoisfreaks-bulk-dns-response
+- name: BulkDomainAvailabilityRequest
+  property_count: 2
+  slug: whoisfreaks-bulk-domain-availability-request
+- name: BulkDomainAvailabilityResponse
+  property_count: 1
+  slug: whoisfreaks-bulk-domain-availability-response
+- name: BulkWhoisResponse
+  property_count: 1
+  slug: whoisfreaks-bulk-whois-response
+- name: DatabaseFileStatus
+  property_count: 7
+  slug: whoisfreaks-database-file-status
+- name: DnsResponse
+  property_count: 7
+  slug: whoisfreaks-dns-response
+- name: DomainAvailabilityResponse
+  property_count: 4
+  slug: whoisfreaks-domain-availability-response
+- name: DomainReputationResponse
+  property_count: 10
+  slug: whoisfreaks-domain-reputation-response
+- name: GeolocationResponse
+  property_count: 5
+  slug: whoisfreaks-geolocation-response
+- name: HistoricalDnsResponse
+  property_count: 4
+  slug: whoisfreaks-historical-dns-response
+- name: IpReputationResponse
+  property_count: 5
+  slug: whoisfreaks-ip-reputation-response
+- name: IpWhoisResponse
+  property_count: 14
+  slug: whoisfreaks-ip-whois-response
+- name: ReverseDnsResponse
+  property_count: 4
+  slug: whoisfreaks-reverse-dns-response
+- name: ReverseWhoisResponse
+  property_count: 4
+  slug: whoisfreaks-reverse-whois-response
+- name: SnapshotStatus
+  property_count: 5
+  slug: whoisfreaks-snapshot-status
+- name: SslResponse
+  property_count: 4
+  slug: whoisfreaks-ssl-response
+- name: SubdomainsResponse
+  property_count: 7
+  slug: whoisfreaks-subdomains-response
+- name: TyposquattingResponse
+  property_count: 7
+  slug: whoisfreaks-typosquatting-response
+- name: WhoisHistoricalResponse
+  property_count: 4
+  slug: whoisfreaks-whois-historical-response
+- name: WhoisResponse
+  property_count: 22
+  slug: whoisfreaks-whois-response
+jsonld:
+- class_count: 77
+  name: Whoisfreaks Context
+  property_count: 358
+  slug: whoisfreaks-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at hub.docker.com; 14 tools listed.
+- description: Remote MCP server at mcp.whoisfreaks.com requiring an API key; 22 tools listed.
   name: WhoisFreaks MCP Server
   slug: whoisfreaks
 modified: '2026-08-09'
 name: WhoisFreaks
 nav: Providers
 network: true
-overview: 'WhoisFreaks publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, ASN WHOIS API, Databases - ASN WHOIS API, and 20 more. Tagged areas include WHOIS, DNS, Domain Intelligence, IP Intelligence / Geolocation, and Cybersecurity / Threat Intelligence.
+overview: 'WhoisFreaks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Account API, ASN WHOIS API, Databases - ASN WHOIS API, and 20 more. Tagged areas include WHOIS, DNS, Domain Intelligence, IP Intelligence / Geolocation, and Cybersecurity / Threat Intelligence.
 
 
-  The WhoisFreaks catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The WhoisFreaks catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  WhoisFreaks'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  WhoisFreaks'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 46 more developer resources.'
 plans:
-- name: Whoisfreaks Plans
+- name: WhoisFreaks Plans
   plan_count: 5
   slug: whoisfreaks-plans
-- name: Whoisfreaks Price Estimates
+- name: WhoisFreaks Price Estimates
   plan_count: 0
   slug: whoisfreaks-price-estimates
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 4
-  name: Whoisfreaks Rate Limits
+  name: WhoisFreaks Rate Limits
   slug: whoisfreaks-rate-limits
 rules:
 - authorship: generated
@@ -687,30 +839,48 @@ rules:
   slug: whoisfreaks-rules
 score:
   band: exemplar
-  composite: 70.3
+  composite: 74.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.42
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 68.5
-    catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    artifact_dirs: 49
+    catalog_earned: 88.6
+    catalog_earned_first_party: 12.0
+    catalog_gap: 26.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 18.2
-    contract_quality: 59.4
+    access_clarity: 93.6
+    contract_governance: 35.6
+    contract_quality: 72.9
     developer_ergonomics: 82.7
-    discoverability: 73.2
-    operational_transparency: 73.7
+    discoverability: 75.0
+    operational_transparency: 66.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - pakistan
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.3
+  previous_composite: 74.4
   provenance:
-    conformance: derived
+    agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
@@ -723,9 +893,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -733,24 +903,24 @@ score:
 screenshot: https://apis.io/screenshots/whoisfreaks/whoisfreaks-2026-08-17T080443.png
 security:
 - kind: authentication
-  name: Whoisfreaks Authentication
+  name: WhoisFreaks Authentication
   slug: whoisfreaks-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Whoisfreaks Domain Security
+  name: WhoisFreaks Domain Security
   slug: whoisfreaks-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 5
 skills:
-- name: Brand typosquat sweep
+- name: brand-typosquat-sweep
   slug: whoisfreaks-brand-typosquat-sweep
-- name: Domain due diligence
+- name: domain-due-diligence
   slug: whoisfreaks-domain-due-diligence
-- name: Bulk feed and database ingest
+- name: bulk-feed-and-database-ingest
   slug: whoisfreaks-feed-ingest
-- name: IP address triage
+- name: ip-address-triage
   slug: whoisfreaks-ip-triage
-- name: Threat actor infrastructure pivot
+- name: threat-actor-infrastructure-pivot
   slug: whoisfreaks-threat-actor-pivot
 slug: whoisfreaks
 tags:

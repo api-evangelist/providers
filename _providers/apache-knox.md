@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -170,6 +174,11 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apache-knox-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apache-knox/data-license/apache-knox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-knox-data-license.yml
 created: '2026-03-16'
 description: Apache Knox is a REST API and application gateway for the Apache Hadoop ecosystem. It provides a single access point for all REST and HTTP interactions with Apache Hadoop clusters, with authentication, authorization, SSO, and audit capabilities. Governed by the Apache Software Foundation under Apache 2.0.
 examples:
@@ -277,18 +286,18 @@ modified: '2026-05-19'
 name: Apache Knox
 nav: Providers
 network: true
-overview: 'Apache Knox publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Descriptors API, Providers API, Topologies API, and 1 more. Tagged areas include API Gateway, Authentication, Hadoop, Open Source, and Security.
+overview: 'Apache Knox publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Descriptors API, Providers API, Topologies API, and 1 more. Tagged areas include API Gateway, Authentication, Hadoop, Open Source, and Security.
 
 
   The Apache Knox catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Apache Knox''s developer surface includes authentication, documentation, getting-started guide, and 17 more developer resources.'
+  Apache Knox''s developer surface includes authentication, documentation, getting-started guide, and 18 more developer resources.'
 plans:
 - name: Apache Knox Plans Pricing
   plan_count: 3
   slug: apache-knox-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Apache Knox Rate Limits
@@ -318,27 +327,49 @@ rules:
     warn: 6
   slug: apache-knox-spectral-rules
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: base
+      contribution: 1.23
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.93
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 48.3
-    developer_ergonomics: 34.5
+    contract_quality: 52.6
+    developer_ergonomics: 37.6
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 39.3
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
     contracts:
@@ -352,8 +383,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

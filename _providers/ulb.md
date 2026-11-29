@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: OpenSearch 1.1 description document for the DI-fusion discovery interface, allowing a client to register DI-fusion as a search provider and construct query URLs programmatically. HTTP 200, text/xml, 7
@@ -50,8 +54,8 @@ apis:
   description: Publication lists for a group of ULB scholars.
   name: Université libre de Bruxelles Group API
   slug: ulb-group-api
-- baseURL: https://difusion-svc.ulb.ac.be
-  baseurl_source: declared
+- baseURL: https://difusion.ulb.ac.be/vufind
+  baseurl_source: contract
   description: The six OAI-PMH 2.0 protocol verbs.
   name: Université libre de Bruxelles OAI PMH API
   slug: ulb-oai-pmh-api
@@ -147,13 +151,33 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/ulb/terms/ulb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ulb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ulb/privacy/ulb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ulb-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ulb/eligibility/ulb-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ulb-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ulb/data-license/ulb-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ulb-data-license.yml
 created: '2026-06-03'
 description: 'Université libre de Bruxelles (ULB) is a French-speaking research university in Brussels, Belgium, founded in 1834 and funded through the Fédération Wallonie-Bruxelles. Unusually for this cohort, ULB operates its research infrastructure itself rather than renting it: there is no Figshare, Elsevier Pure, Dataverse or Ex Libris Esploro tenant under ULB''s name, and the one documented API it publishes is its own engineering. DI-fusion, the institutional repository run by the ULB Libraries, exposes a bespoke HTTP export service at difusion-svc.ulb.ac.be that renders a scholar''s or a group''s publication list in APA, BibTeX, RIS, CSV and three ULB XML formats, documented in a 15-page PDF the library publishes itself. ULB also runs a Shibboleth SAML 2.0 identity provider registered in the Belnet R&E Federation and visible in eduGAIN, an OAI-PMH endpoint and an OpenSearch description on its self-hosted VuFind discovery layer, and mints its own info:ulb-repo/semantics/ publication-type
   vocabulary. The footprint is small and visibly under-maintained: the richest documented export format returns 403, the format added by the most recent documentation revision returns 500, the OAI-PMH endpoint answers Identify but rejects the metadata prefix it advertises so nothing can actually be harvested, the advertised unAPI server does not answer, and the DSpace instance behind its full-text links is erroring. There is no developer portal, no changelog, no status page, no OpenAPI of ULB''s own, and every other ULB system — timetable, registrar, library discovery, researcher CVs — is behind the central ULB login or unreachable from the public internet.'
 finops:
 - has_sources: true
   method: generated
-  name: Ulb Finops
+  name: Université libre de Bruxelles Finops
   primary_unit: ''
   service_category: Education
   slug: ulb-finops
@@ -173,21 +197,21 @@ modified: '2026-08-30'
 name: Université libre de Bruxelles
 nav: Providers
 network: true
-overview: 'Université libre de Bruxelles publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Group API, OAI PMH API, Scholar API, and 2 more. Tagged areas include University, Higher Education, Education, Belgium, and Europe.
+overview: 'Université libre de Bruxelles publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Group API, OAI PMH API, Scholar API, and 2 more. Tagged areas include University, Higher Education, Education, Belgium, and Europe.
 
 
   The Université libre de Bruxelles catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Université libre de Bruxelles'' developer surface includes developer portal, documentation, support, engineering blog, and 16 more developer resources.'
+  Université libre de Bruxelles'' developer surface includes developer portal, documentation, support, engineering blog, and 20 more developer resources.'
 plans:
-- name: Ulb Plans Pricing
+- name: Université libre de Bruxelles Plans Pricing
   plan_count: 2
   slug: ulb-plans-pricing
 random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Ulb Rate Limits
+  name: Université libre de Bruxelles Rate Limits
   slug: ulb-rate-limits
 rules:
 - authorship: derived
@@ -202,15 +226,26 @@ rules:
     warn: 0
   slug: ulb-difusion-rules
 scopes:
-- name: Ulb Scopes
+- name: Université libre de Bruxelles Scopes
   scope_count: 0
   slug: ulb-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 31.6
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 31.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.21
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 59.4
     catalog_earned_first_party: 5.0
     catalog_gap: 55.6
@@ -218,12 +253,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 15.2
-    contract_quality: 27.6
+    contract_quality: 30.5
     developer_ergonomics: 38.1
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -232,7 +267,13 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 31.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.2
   provenance:
     conformance: first-party
     contracts:
@@ -245,9 +286,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -256,11 +297,11 @@ score:
 screenshot: https://apis.io/screenshots/ulb/ulb-2026-06-20T200008.png
 security:
 - kind: authentication
-  name: Ulb Authentication
+  name: Université libre de Bruxelles Authentication
   slug: ulb-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ulb Domain Security
+  name: Université libre de Bruxelles Domain Security
   slug: ulb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ulb

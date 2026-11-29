@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.9
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API for Warmly's agent-tools surface — discover available tools, execute read tools (warm visitors, warm accounts, third-party intent signals, credit balance) and async write tools (push contacts
@@ -221,6 +225,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/warmly/terms/warmly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/warmly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/warmly/privacy/warmly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/warmly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/warmly/eligibility/warmly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/warmly-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/warmly/data-license/warmly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/warmly-data-license.yml
 created: '2026-07-17'
 description: Warmly is a signal-based revenue orchestration and AI go-to-market platform that de-anonymizes website visitors down to the individual person, unifies first-, second-, and third-party intent signals in a unified Context Graph, and runs two autonomous agents — an Inbound Agent that converts on-site visitors through AI chat and an outbound TAM Agent that orchestrates prospecting across email, LinkedIn, and ads. Warmly exposes a REST API and a hosted, OAuth-authenticated MCP server (both live at opps-api.getwarmly.com) that let agents list warm visitors and accounts, look up third-party intent signals, check credit balances, and push identified contacts into HubSpot, Salesforce, and sequences — with outbound webhooks reporting agent-tool execution status and delivering intent signals to downstream automations.
 finops:
@@ -247,7 +271,7 @@ overview: 'Warmly is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Warmly catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Warmly''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Warmly''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
 plans:
 - name: Warmly Plans Pricing
   plan_count: 9
@@ -255,7 +279,7 @@ plans:
 - name: Warmly Price Estimates
   plan_count: 0
   slug: warmly-price-estimates
-random_paper: 20
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Warmly Rate Limits
@@ -267,9 +291,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode/refreshToken/clientCredentials
 score:
   band: strong
-  composite: 60.4
+  composite: 58.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 54.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.77
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -277,13 +312,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 49.4
     discoverability: 75.0
-    operational_transparency: 71.1
-  previous_composite: 60.4
+    operational_transparency: 64.3
+  previous_composite: 58.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -300,8 +335,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

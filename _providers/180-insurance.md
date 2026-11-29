@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -93,6 +97,11 @@ asyncapis:
   name: 180 Insurance Webhooks
   slug: 180-insurance-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/180-insurance/capabilities/180-insurance-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/180-insurance-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/180-insurance/agentic-access/180-insurance-agentic-access.yml
   title: ''
@@ -245,6 +254,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/180-insurance/privacy/180-insurance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/180-insurance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/180-insurance/compliance/180-insurance-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/180-insurance-compliance.yml
 created: '2026-07-17'
 description: '180 Seguros (180 Insurance) is the first tech-native insurer in Brazil, an SUSEP-authorized insurtech that lets fintechs, digital banks, credit cooperatives and other financial and non-financial businesses embed insurance into their own products through a single API — the Sagas API. The platform covers the full insurance lifecycle: product/combo listing, quotation (cotação), proposal (proposta), sale/policy issuance (venda), endorsements, renewals (renovações) and claims (sinistros), plus HMAC-signed webhooks for real-time visibility. Authentication is OAuth2 client-credentials via Auth0, errors follow RFC 9457 problem-details, and the company publishes a security posture including AICPA SOC 2, LGPD and SUSEP Circular 638 compliance. 180 Seguros is backed by 8VC, Monashees, Dragoneer, Atlantico and Canary, and was added to the API Evangelist network as an 8VC portfolio company.'
 image: https://files.readme.io/21b0f8e-small-180_seguros_logo.jpeg
@@ -253,14 +272,14 @@ modified: '2026-10-06'
 name: 180 Insurance
 nav: Providers
 network: true
-overview: '180 Insurance publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cotações API, Produtos API, Propostas API, and 4 more. Tagged areas include Company, Insurtech, Insurance, Embedded Insurance, and Brazil.
+overview: '180 Insurance publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Cotações API, Produtos API, Propostas API, and 4 more. Tagged areas include Company, Insurtech, Insurance, Embedded Insurance, and Brazil.
 
 
   The 180 Insurance catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  180 Insurance''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 26 more developer resources.'
-random_paper: 14
+  180 Insurance''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 29 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -281,22 +300,39 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 48.0
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.31
+      facet: regulatory
+      mean: 16.6
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.83
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 35.6
-    contract_quality: 58.4
+    contract_quality: 57.7
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -304,7 +340,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 46.8
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -324,9 +360,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -89,6 +93,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/champ-ai-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/champ-ai/terms/champ-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/champ-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/champ-ai/privacy/champ-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/champ-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/champ-ai/compliance/champ-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/champ-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/champ-ai/eligibility/champ-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/champ-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/champ-ai/ai-preferences/champ-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/champ-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/champ-ai/data-license/champ-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/champ-ai-data-license.yml
 created: '2026-07-17'
 description: Champ AI is an AI operations platform that automates complex, multi-step enterprise back-office workflows through autonomous agents that browse, read, call, and act on behalf of operations teams. Positioned as an AI-native replacement for traditional business process outsourcing (BPO), Champ combines browser automation across legacy portals and internal tools, document intelligence, outbound voice AI, and SOP-to-agent conversion with process mining and more than 100 integrations. The platform targets regulated, operations-heavy verticals such as healthcare and professional employer organizations (PEO), claiming 95%+ accuracy on complex standard operating procedures and 4-10x ROI on operational spend. Founded by Jagannath Putrevu, Ted Cheng, and Peter Lin (early Instacart operators), Champ AI emerged from stealth in May 2026 with an $8.5M seed round led by Redpoint Ventures with participation from defy.vc and SV Angel. This profile was surfaced as a Redpoint Ventures portfolio
   company and enriched from the company's public website; Champ AI does not currently publish a public developer API, SDKs, or API documentation.
@@ -105,17 +139,28 @@ network: true
 overview: 'Champ Ai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Automation, and Business Process Outsourcing.
 
 
-  Champ Ai''s developer surface includes engineering blog, pricing, and 9 more developer resources.'
+  Champ Ai''s developer surface includes engineering blog, pricing, and 15 more developer resources.'
 plans:
 - name: Champ Ai Plans Pricing
   plan_count: 3
   slug: champ-ai-plans-pricing
-random_paper: 0
+random_paper: 14
 score:
   band: emerging
-  composite: 23.7
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.94
+      facet: regulatory
+      mean: 12.1
+      score: 18.4
+      weight: 0.15
+    base: 24.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.09
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -123,13 +168,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 51.7
-    operational_transparency: 10.5
-  previous_composite: 23.7
+    discoverability: 58.3
+    operational_transparency: 9.5
+  previous_composite: 25.1
   provenance:
     mcp: first-party
   regulatory:
@@ -138,8 +183,8 @@ score:
     regime: Health
     regime_id: health
     score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

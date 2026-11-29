@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -55,36 +60,137 @@ apis:
   baseurl_source: declared
   description: Booking (trip) records for downstream reporting. MODELED.
   name: Navan Bookings API
+  phrasing_intents:
+  - id: listBookings
+    intent: List travel bookings
+    question: Which trips has a given employee booked?
+  - id: getBooking
+    intent: Get a travel booking
+    question: What are the details of one booking?
+  phrasing_ops: 2
   slug: navan-bookings-api
 - baseURL: https://api.navan.com/v1/expense
   baseurl_source: declared
   description: Company custom fields used for cost-center / GL coding. CONFIRMED.
   name: Navan Custom Fields API
+  phrasing_intents:
+  - id: listCustomFields
+    intent: List expense custom fields
+    question: Which custom fields are defined for our expense reports?
+  - id: getCustomField
+    intent: Get one expense custom field
+    question: What type and options does a specific custom field have?
+  - id: manageCustomFieldOptions
+    intent: Create or update custom field options
+    question: How do I add new values to an existing custom field?
+  - id: getCustomFieldJob
+    intent: Check a custom field options job
+    question: Has my custom field options job finished?
+  phrasing_ops: 4
   slug: navan-custom-fields-api
 - baseURL: https://api.navan.com/v1/expense
   baseurl_source: declared
   description: Fees, credit/debit adjustments, daily rebates, and disputes. CONFIRMED.
   name: Navan Fees and Adjustments API
+  phrasing_intents:
+  - id: listFees
+    intent: List direct-reimbursement, FX and platform fees
+    question: What direct-reimbursement, FX and platform fees were charged?
+  - id: listAdjustments
+    intent: List credit and debit memo adjustments
+    question: Which credit and debit memo adjustments were made?
+  - id: listDailyRebates
+    intent: List daily rebate transactions
+    question: What daily rebate transactions were posted?
+  - id: listDisputes
+    intent: List dispute transactions
+    question: Which dispute transactions were opened?
+  phrasing_ops: 4
   slug: navan-fees-and-adjustments-api
 - baseURL: https://api.navan.com/v1/expense
   baseurl_source: declared
   description: Receipt URLs and downloads for expense transactions. CONFIRMED.
   name: Navan Receipts API
+  phrasing_intents:
+  - id: getTransactionReceipt
+    intent: Get receipt URLs for an expense transaction
+    question: Where can I get the receipt images for an expense transaction?
+  - id: downloadTransactionReceipt
+    intent: Download a transaction receipt file
+    question: How do I download the actual receipt file for an expense transaction?
+  - id: listReceipts
+    intent: Batch-get receipt URLs for transactions
+    question: Can I fetch receipt URLs for many transactions in one call?
+  phrasing_ops: 3
   slug: navan-receipts-api
 - baseURL: https://api.navan.com/v1/expense
   baseurl_source: declared
   description: Expense transactions across Navan card, Connect, manual, and repayment types. CONFIRMED.
   name: Navan Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List all expense transactions
+    question: How do I see every expense transaction in a date range?
+  - id: updateTransactions
+    intent: Batch update expense transactions
+    question: How do I correct custom field coding on many expense transactions at once?
+  - id: getTransaction
+    intent: Get one expense transaction
+    question: What details are on a single expense transaction?
+  - id: listCardTransactions
+    intent: List corporate card transactions
+    question: What charges did employees make on their Navan corporate cards?
+  - id: listConnectTransactions
+    intent: List Connect card transactions
+    question: What transactions came in from external cards tied to Connect?
+  - id: listManualTransactions
+    intent: List manual and payroll transactions
+    question: Which expense submissions and payroll entries have been recorded?
+  - id: listRepayments
+    intent: List user repayments
+    question: Which users have repaid company card balances?
+  phrasing_ops: 7
   slug: navan-transactions-api
 - baseURL: https://api.navan.com/v1/expense
   baseurl_source: declared
   description: User provisioning and lifecycle under travel/v1. CONFIRMED.
   name: Navan Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users
+    question: Who are the users in my travel program?
+  - id: createUser
+    intent: Create a user
+    question: How do I add a new employee to the travel program?
+  - id: getUser
+    intent: Get a user
+    question: What department and cost center does a user have?
+  - id: updateUser
+    intent: Update a user
+    question: Can I change a user's email address?
+  - id: deactivateUser
+    intent: Deactivate a user
+    question: How do I deactivate a former employee's account?
+  phrasing_ops: 5
   slug: navan-users-api
 - baseURL: https://api.navan.com/v1/expense
   baseurl_source: declared
   description: Webhook subscription management for change notifications. MODELED.
   name: Navan Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List expense webhook subscriptions
+    question: Which webhook subscriptions are configured for my expense app?
+  - id: createWebhook
+    intent: Subscribe an endpoint to expense events
+    question: How do I get expense change notifications sent to my own endpoint?
+  - id: getWebhook
+    intent: Get an expense webhook subscription
+    question: What events and endpoint does one expense webhook subscription cover?
+  - id: deleteWebhook
+    intent: Delete an expense webhook subscription
+    question: How do I stop expense change notifications going to an endpoint?
+  phrasing_ops: 4
   slug: navan-webhooks-api
 artifact_total: 25
 collections:
@@ -198,7 +304,7 @@ modified: '2026-07-03'
 name: Navan
 nav: Providers
 network: true
-overview: 'Navan publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bookings API, Custom Fields API, Fees and Adjustments API, and 4 more. Tagged areas include Corporate Travel, Expense Management, Corporate Cards, Spend Management, and T&E.
+overview: 'Navan publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Bookings API, Custom Fields API, Fees and Adjustments API, and 4 more. Tagged areas include Corporate Travel, Expense Management, Corporate Cards, Spend Management, and T&E.
 
 
   The Navan catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -209,7 +315,7 @@ plans:
 - name: Navan Plans Pricing
   plan_count: 3
   slug: navan-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Navan Rate Limits
@@ -235,8 +341,25 @@ scopes:
 score:
   band: thin
   composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 19.5
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.65
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -244,12 +367,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 53.2
+    contract_quality: 57.9
     developer_ergonomics: 32.1
     discoverability: 68.3
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   previous_composite: 32.7
   provenance:
     agentic_access: derived
@@ -264,9 +387,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

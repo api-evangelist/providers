@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,45 +11,50 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 26
   human_in_the_loop: 0
   name: Google Cloud Vision Agentic Access
-  operation_count: 4
+  operation_count: 38
   slug: google-cloud-vision-agentic-access
-  summary_line: 4 operations · 3 acting
-api_count: 1
+  summary_line: 38 operations · 26 acting
+api_count: 5
 apis:
 - baseURL: https://vision.googleapis.com/v1
   baseurl_source: declared
@@ -61,12 +66,22 @@ apis:
   description: Analyze images for various features
   name: Google Cloud Vision Images API
   slug: google-cloud-vision-images-api
-- baseURL: https://vision.googleapis.com/v1
+- baseURL: https://vision.googleapis.com
   baseurl_source: declared
-  description: Search for products similar to an image
-  name: Google Cloud Vision Product Search API
-  slug: google-cloud-vision-product-search-api
-artifact_total: 19
+  description: The Cloud Vision Locations API from Google Cloud Vision — 1 operation(s) for cloud vision locations.
+  name: Google Cloud Vision Cloud Vision Locations API
+  slug: google-cloud-vision-locations-api
+- baseURL: https://vision.googleapis.com
+  baseurl_source: declared
+  description: The Cloud Vision Operations API from Google Cloud Vision — 3 operation(s) for cloud vision operations.
+  name: Google Cloud Vision Cloud Vision Operations API
+  slug: google-cloud-vision-operations-api
+- baseURL: https://vision.googleapis.com
+  baseurl_source: declared
+  description: The Cloud Vision Projects API from Google Cloud Vision — 21 operation(s) for cloud vision projects.
+  name: Google Cloud Vision Cloud Vision Projects API
+  slug: google-cloud-vision-projects-api
+artifact_total: 26
 collections:
 - collection_type: postman
   name: Google Cloud Vision Files API
@@ -90,6 +105,112 @@ collections:
   name: Google Cloud Vision API
   slug: open-openapi
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S2117149062:1794451874927896
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vision/rules/google-cloud-vision-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-vision-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vision/rules/google-cloud-vision-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-vision-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vision/json-ld/google-cloud-vision-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-vision-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vision/vocabulary/google-cloud-vision-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-vision-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-vision/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vision/data-model/google-cloud-vision-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-vision-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-vision/cli/google-cloud-vision-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-vision-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-vision/changelog/google-cloud-vision-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-vision-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vision/conventions/google-cloud-vision-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-vision-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.cloud.google.com/vision/docs/release-notes
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vision/lifecycle/google-cloud-vision-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-vision-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vision/errors/google-cloud-vision-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-vision-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vision/conformance/google-cloud-vision-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-vision-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-vision/llms/google-cloud-vision-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-vision-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-vision/well-known/google-cloud-vision-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-vision-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-vision/well-known/google-cloud-vision-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-vision-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-vision/hosts/google-cloud-vision-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-vision-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-vision/packages/google-cloud-vision-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-vision-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-vision/packages/google-cloud-vision-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-vision-packages.yml
 - group: other
   href: https://artifacts.apis.io/google-cloud-vision/capabilities/google-cloud-vision-capability-edges.yml
   title: ''
@@ -192,6 +313,16 @@ common:
   title: ''
   type: Blog
   url: https://docs.cloud.google.com/feeds/vision-release-notes.xml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-vision/terms/google-cloud-vision-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-vision-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-vision/eligibility/google-cloud-vision-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-vision-eligibility.yml
 created: '2026-03-13'
 description: Google Cloud Vision API enables developers to integrate image analysis features including label detection, face detection, OCR text extraction, object localization, and explicit content detection into applications.
 finops:
@@ -203,25 +334,30 @@ finops:
   slug: google-cloud-vision-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-vision.png
+jsonld:
+- class_count: 80
+  name: Google Cloud Vision Context
+  property_count: 156
+  slug: google-cloud-vision-context
 layout: provider
 modified: '2026-05-19'
 name: Google Cloud Vision
 nav: Providers
 network: true
-overview: 'Google Cloud Vision publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Files API, Images API, and Product Search API. Tagged areas include Computer Vision, Google Cloud, Image Analysis, Machine Learning, and OCR.
+overview: 'Google Cloud Vision is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Files API, Images API, Cloud Vision Locations API, and 2 more. Tagged areas include Computer Vision, Google Cloud, Image Analysis, Machine Learning, and OCR.
 
 
-  The Google Cloud Vision catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Cloud Vision catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Vision''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, engineering blog, and 16 more developer resources.'
+  Google Cloud Vision''s developer surface includes sandbox, CLI, changelog, authentication, developer portal, getting-started guide, documentation, and 40 more developer resources.'
 plans:
 - name: Google Cloud Vision Plans Pricing
   plan_count: 6
   slug: google-cloud-vision-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
-- limit_count: 5
+- limit_count: 11
   name: Google Cloud Vision Rate Limits
   slug: google-cloud-vision-rate-limits
 rules:
@@ -236,45 +372,77 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-vision-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: Google Cloud Vision API Rules
+  rule_count: 67
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 2
+    warn: 4
+  slug: google-cloud-vision-rules
 scopes:
 - name: Google Cloud Vision Scopes
   scope_count: 2
   slug: google-cloud-vision-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 52.3
+  band: exemplar
+  composite: 73.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.67
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 63.7
-    catalog_earned_first_party: 12.0
-    catalog_gap: 51.4
+    artifact_dirs: 44
+    catalog_earned: 89.2
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 53.3
-    developer_ergonomics: 51.2
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 52.3
+    access_clarity: 74.5
+    contract_governance: 22.0
+    contract_quality: 77.9
+    developer_ergonomics: 74.4
+    discoverability: 89.3
+    operational_transparency: 78.6
+  previous_composite: 73.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 71.4
+      total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -293,6 +461,14 @@ security:
   name: Google Cloud Vision Vulnerability Disclosure
   slug: google-cloud-vision-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: annotate-images
+  slug: google-cloud-vision-annotate-images
+- name: ocr-documents
+  slug: google-cloud-vision-ocr-documents
+- name: product-search
+  slug: google-cloud-vision-product-search
 slug: google-cloud-vision
 tags:
 - Computer Vision

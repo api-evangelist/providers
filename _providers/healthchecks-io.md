@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: Programmatically manage checks and integrations via a RESTful API. Supports creating, updating, pausing, resuming, and deleting checks.
@@ -47,44 +51,122 @@ apis:
   baseurl_source: declared
   description: The 5Bf66975 D4C7 4Bf5 Bcc8 B8D8A82Ea278 API from Healthchecks.io — 3 operation(s) for 5bf66975 d4c7 4bf5 bcc8 b8d8a82ea278.
   name: Healthchecks.io 5Bf66975 D4C7 4Bf5 Bcc8 B8D8A82Ea278 API
+  phrasing_intents:
+  - id: get_5bf66975_d4c7_4bf5_bcc8_b8d8a82ea278
+    intent: Send a success ping by UUID
+    question: How do I tell Healthchecks.io that my cron job finished successfully?
+  - id: post_5bf66975_d4c7_4bf5_bcc8_b8d8a82ea278_log
+    intent: Send a log message to a check
+    question: How do I attach a log message to a check without changing its status?
+  - id: get_5bf66975_d4c7_4bf5_bcc8_b8d8a82ea278_5bf66975d4c74bf5bcc8b8d8a82ea278Id
+    intent: Report a script's exit status
+    question: How do I report my script's exit status to a check?
+  phrasing_ops: 3
   slug: healthchecks-io-5bf66975-d4c7-4bf5-bcc8-b8d8a82ea278-api
 - baseURL: https://healthchecks.io/api/v3
   baseurl_source: declared
   description: The Badges API from Healthchecks.io — 1 operation(s) for badges.
   name: Healthchecks.io Badges API
+  phrasing_intents:
+  - id: get_api_v3_badges
+    intent: List project badges and URLs
+    question: What badge URLs exist for each tag in my project?
+  phrasing_ops: 1
   slug: healthchecks-io-badges-api
 - baseURL: https://healthchecks.io/api/v3
   baseurl_source: declared
   description: The Channels API from Healthchecks.io — 1 operation(s) for channels.
   name: Healthchecks.io Channels API
+  phrasing_intents:
+  - id: get_api_v3_channels
+    intent: List integrations
+    question: Which integrations are set up for my project?
+  phrasing_ops: 1
   slug: healthchecks-io-channels-api
 - baseURL: https://healthchecks.io/api/v3
   baseurl_source: declared
   description: The Checks API from Healthchecks.io — 10 operation(s) for checks.
   name: Healthchecks.io Checks API
+  phrasing_intents:
+  - id: post_api_v3_checks
+    intent: Create a new uptime check
+    question: How do I create a new check to monitor a script or website?
+  - id: get_api_v3_checks
+    intent: List my checks
+    question: Which checks do I have set up?
+  - id: postApiV3Checks
+    intent: Create a check with a slug
+    question: How do I create a check with a custom slug and schedule?
+  - id: delete_api_v3_checks_7918b17b_a745_4db1_8575_9d2e07c97f79
+    intent: Delete check 7918b17b
+    question: Can I permanently delete check 7918b17b?
+  - id: post_api_v3_checks_7918b17b_a745_4db1_8575_9d2e07c97f79
+    intent: Update check 7918b17b's settings
+    question: Can I change the name and tags of check 7918b17b?
+  - id: post_api_v3_checks_7918b17b_a745_4db1_8575_9d2e07c97f79_7918b17ba7454db185759d2e
+    intent: Pause monitoring of check 7918b17b
+    question: Can I temporarily stop monitoring check 7918b17b without deleting it?
+  - id: delete_api_v3_checks_uuid
+    intent: Delete a check by UUID
+    question: How do I delete a check when I only know its UUID?
+  - id: post_api_v3_checks_uuid
+    intent: Update a check by UUID
+    question: How do I change the timeout of a check by UUID?
+  phrasing_ops: 14
   slug: healthchecks-io-checks-api
 - baseURL: https://healthchecks.io/api/v3
   baseurl_source: declared
   description: The Fqood6 F4Mmnucenztu01W API from Healthchecks.io — 3 operation(s) for fqood6 f4mmnucenztu01w.
   name: Healthchecks.io Fqood6 F4Mmnucenztu01W API
+  phrasing_intents:
+  - id: get_fqOOd6_F4MMNuCEnzTU01w_database_backup
+    intent: Ping a database backup check
+    question: How do I send a success ping to a database backup check?
+  - id: post_fqOOd6_F4MMNuCEnzTU01w_database_backup_log
+    intent: Log a message on a database backup check
+    question: How do I log a message on a database backup run?
+  - id: get_fqOOd6_F4MMNuCEnzTU01w_database_backup_databasebackupid
+    intent: Report a backup run's exit status
+    question: How do I report that a database backup run failed?
+  phrasing_ops: 3
   slug: healthchecks-io-fqood6-f4mmnucenztu01w-api
 - baseURL: https://healthchecks.io/api/v3
   baseurl_source: declared
   description: The Healthchecks.io API API from Healthchecks.io — 1 operation(s) for healthchecks.io api.
   name: Healthchecks.io Healthchecks.io API
+  phrasing_intents:
+  - id: get_api_v3_v3id
+    intent: Get a v3 API key
+    question: How do I look up a v3 API key by its v3id?
+  phrasing_ops: 1
   slug: healthchecks-io-healthchecks-io-api-api
 - baseURL: https://healthchecks.io/api/v3
   baseurl_source: declared
   description: The Status API from Healthchecks.io — 1 operation(s) for status.
   name: Healthchecks.io Status API
+  phrasing_intents:
+  - id: get_api_v3_status
+    intent: Check database connectivity
+    question: Is the database connected?
+  phrasing_ops: 1
   slug: healthchecks-io-status-api
 - baseURL: https://healthchecks.io/api/v3
   baseurl_source: declared
   description: The Your Uuid Here API from Healthchecks.io — 1 operation(s) for your uuid here.
   name: Healthchecks.io Your Uuid Here API
+  phrasing_intents:
+  - id: get_your_uuid_here
+    intent: Get my checks UUID
+    question: What is my checks UUID?
+  phrasing_ops: 1
   slug: healthchecks-io-your-uuid-here-api
-artifact_total: 22
+artifact_total: 27
 common:
+- group: other
+  href: https://artifacts.apis.io/healthchecks-io/capabilities/healthchecks-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/healthchecks-io-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/healthchecks-io/plans/healthchecks-io-plans-pricing.yml
   title: ''
@@ -202,6 +284,16 @@ common:
   title: ''
   type: Support
   url: https://healthchecks.io/about/
+- group: commercial
+  href: https://artifacts.apis.io/healthchecks-io/terms/healthchecks-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/healthchecks-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/healthchecks-io/privacy/healthchecks-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/healthchecks-io-privacy-policy.yml
 coverage:
   detail: API documentation is HTML pages without a machine‑readable OpenAPI spec.
   evidence:
@@ -214,7 +306,7 @@ description: Healthchecks.io provides simple, effective cron job and background 
 finops:
 - has_sources: true
   method: derived
-  name: Healthchecks Io Finops
+  name: Healthchecks.io Finops
   primary_unit: ''
   service_category: ''
   slug: healthchecks-io-finops
@@ -224,9 +316,18 @@ json_schemas:
 - name: DeleteApiV3Checks7918B17BA7454Db185759D2E07C97F79Response
   property_count: 29
   slug: healthchecks-io-delete-api-v3-checks7918-b17-ba7454-db185759-d2-e07-c97-f79-response
+- name: GetApiV3BadgesResponse
+  property_count: 1
+  slug: healthchecks-io-get-api-v3-badges-response
+- name: GetApiV3ChannelsResponse
+  property_count: 1
+  slug: healthchecks-io-get-api-v3-channels-response
 - name: GetApiV3ChecksUuidResponse
   property_count: 28
   slug: healthchecks-io-get-api-v3-checks-uuid-response
+- name: GetApiV3V3IdResponse
+  property_count: 1
+  slug: healthchecks-io-get-api-v3-v3-id-response
 - name: PostApiV3ChecksRequest2
   property_count: 12
   slug: healthchecks-io-post-api-v3-checks-request2
@@ -239,6 +340,12 @@ json_schemas:
 - name: PostApiV3Checks7918B17BA7454Db185759D2E07C97F797918B17Ba7454
   property_count: 29
   slug: healthchecks-io-post-api-v3-checks7918-b17-ba7454-db185759-d2-e07-c97-f797918-b17-ba7454
+- name: PostFqood6F4Mmnucenztu01WDatabaseBackupLogRequest
+  property_count: 1
+  slug: healthchecks-io-post-fqood6-f4-mmnucenztu01-wdatabase-backup-log-request
+- name: Post5Bf66975D4C74Bf5Bcc8B8D8A82Ea278LogRequest
+  property_count: 1
+  slug: healthchecks-io-post5-bf66975-d4-c74-bf5-bcc8-b8-d8-a82-ea278-log-request
 jsonld:
 - class_count: 23
   name: Healthchecks Io Context
@@ -255,15 +362,15 @@ overview: 'Healthchecks.io is listed with 9 APIs on the [APIs.io](https://apis.i
   The Healthchecks.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Healthchecks.io''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, and 20 more developer resources.'
+  Healthchecks.io''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, and 23 more developer resources.'
 plans:
-- name: Healthchecks Io Plans Pricing
+- name: Healthchecks.io Plans Pricing
   plan_count: 2
   slug: healthchecks-io-plans-pricing
-- name: Healthchecks Io Price Estimates
+- name: Healthchecks.io Price Estimates
   plan_count: 0
   slug: healthchecks-io-price-estimates
-random_paper: 4
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -278,24 +385,41 @@ rules:
     warn: 1
   slug: healthchecks-io-rules
 score:
-  band: thin
-  composite: 32.9
+  band: developing
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.39
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 28.9
-    developer_ergonomics: 25.0
-    discoverability: 71.4
-    operational_transparency: 15.8
-  previous_composite: 43.6
+    contract_quality: 32.8
+    developer_ergonomics: 42.9
+    discoverability: 82.1
+    operational_transparency: 28.6
+  previous_composite: 44.4
   provenance:
     conformance: derived
     contracts:
@@ -309,21 +433,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/healthchecks-io/healthchecks-io-2026-11-03T133319.png
 security:
 - kind: domain-security
-  name: Healthchecks Io Domain Security
+  name: Healthchecks.io Domain Security
   slug: healthchecks-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Healthchecks Io Vulnerability Disclosure
+  name: Healthchecks.io Vulnerability Disclosure
   slug: healthchecks-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: healthchecks-io

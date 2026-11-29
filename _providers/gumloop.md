@@ -22,14 +22,17 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.8
-  scored_at: '2026-11-06'
+  score: 57.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
-  human_in_the_loop: 5
+  human_in_the_loop: 1
   name: Gumloop Agentic Access
   operation_count: 49
   slug: gumloop-agentic-access
-  summary_line: 49 operations · 23 acting · 5 human-in-the-loop
+  summary_line: 49 operations · 23 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.gumloop.com/api/v1
@@ -326,6 +330,36 @@ common:
   title: ''
   type: Website
   url: https://www.gumloop.com
+- group: commercial
+  href: https://artifacts.apis.io/gumloop/terms/gumloop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gumloop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gumloop/privacy/gumloop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gumloop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gumloop/compliance/gumloop-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gumloop-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/gumloop/eligibility/gumloop-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gumloop-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gumloop/ai-preferences/gumloop-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gumloop-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gumloop/data-license/gumloop-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gumloop-data-license.yml
 created: '2026-07-17'
 description: Gumloop is an AI-agent automation platform for building, deploying, and governing agents that automate real work — data analysis, customer support, CRM management, and back-office tasks — across tools like Slack, Microsoft Teams, and Gmail. Its public REST API (https://api.gumloop.com/api/v1) exposes 49 operations spanning flow execution, agents and sessions, an OpenAI-compatible chat/completions endpoint, Company Brain search, agent skills, artifacts, MCP server management, evaluations, file handling, teams, and organization administration. Gumloop ships first-party Python and JavaScript SDKs, a `gumloop` CLI, a hosted MCP server for Claude/Cursor/ VS Code, OAuth 2.0 with PKCE, webhook/schedule/event triggers, and enterprise controls (SSO/SAML/SCIM, audit logging, app policies).
 finops:
@@ -346,13 +380,13 @@ modified: '2026-07-19'
 name: Gumloop
 nav: Providers
 network: true
-overview: 'Gumloop publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Artifacts API, Brain API, and 11 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Automation, and Workflow Automation.
+overview: 'Gumloop publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Agents API, Artifacts API, Brain API, and 11 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Automation, and Workflow Automation.
 
 
   The Gumloop catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Gumloop''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, changelog, engineering blog, and 27 more developer resources.'
+  Gumloop''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, changelog, engineering blog, and 33 more developer resources.'
 plans:
 - name: Gumloop Plans Pricing
   plan_count: 2
@@ -360,7 +394,7 @@ plans:
 - name: Gumloop Price Estimates
   plan_count: 0
   slug: gumloop-price-estimates
-random_paper: 3
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -381,9 +415,26 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 65.3
+  composite: 65.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 59.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.62
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -391,13 +442,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 57.2
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 65.3
+    operational_transparency: 40.5
+  previous_composite: 65.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -413,9 +464,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

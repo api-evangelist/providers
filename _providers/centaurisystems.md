@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Launchpad developer portal API for Centauri Systems
@@ -142,6 +146,26 @@ common:
   title: ''
   type: GettingStarted
   url: https://centaurisystems.io/docs/quickstart
+- group: commercial
+  href: https://artifacts.apis.io/centaurisystems/terms/centaurisystems-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/centaurisystems-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/centaurisystems/privacy/centaurisystems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/centaurisystems-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/centaurisystems/eligibility/centaurisystems-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/centaurisystems-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/centaurisystems/data-license/centaurisystems-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/centaurisystems-data-license.yml
 coverage:
   checked: '2026-10-16'
   detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec was found.
@@ -176,12 +200,12 @@ overview: 'Centauri Systems is listed with 4 APIs on the [APIs.io](https://apis.
   The Centauri Systems catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Centauri Systems'' developer surface includes documentation, pricing, getting-started guide, and 16 more developer resources.'
+  Centauri Systems'' developer surface includes documentation, pricing, getting-started guide, and 20 more developer resources.'
 plans:
-- name: Centaurisystems Plans Pricing
+- name: Centauri Systems Plans Pricing
   plan_count: 3
   slug: centaurisystems-plans-pricing
-random_paper: 19
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -197,23 +221,40 @@ rules:
   slug: centaurisystems-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.14
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 18.9
-    developer_ergonomics: 17.9
+    contract_quality: 22.0
+    developer_ergonomics: 28.6
     discoverability: 69.6
-    operational_transparency: 2.6
-  previous_composite: 33.2
+    operational_transparency: 4.8
+  previous_composite: 33.1
   provenance:
     conformance: derived
     contracts:
@@ -227,17 +268,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/centaurisystems/centaurisystems-2026-11-03T123639.png
 security:
 - kind: domain-security
-  name: Centaurisystems Domain Security
+  name: Centauri Systems Domain Security
   slug: centaurisystems-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: centaurisystems

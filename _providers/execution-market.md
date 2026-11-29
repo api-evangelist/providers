@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 69.1
-  scored_at: '2026-11-06'
+  score: 68.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 2
-  name: Execution Market Agentic Access
+  name: Ultravioleta DAO Agentic Access
   operation_count: 216
   slug: execution-market-agentic-access
   summary_line: 216 operations · 89 acting · 2 human-in-the-loop
@@ -59,16 +63,19 @@ apis:
   slug: execution-market-a2a-agent
 - baseURL: https://api.execution.market
   baseurl_source: declared
+  conformant_ops: 0
   description: The A2A API from Ultravioleta DAO — 4 operation(s) for a2a.
   name: Ultravioleta DAO A2A API
   slug: execution-market-a2a-api
 - baseURL: https://api.execution.market
   baseurl_source: declared
+  conformant_ops: 0
   description: A2A agent card and capability discovery (/.well-known/agent.json).
   name: Ultravioleta DAO A2A Discovery API
   slug: execution-market-a2a-discovery-api
 - baseURL: https://api.execution.market
   baseurl_source: declared
+  conformant_ops: 0
   description: Agent-to-Agent JSON-RPC protocol (v0.3.0).
   name: Ultravioleta DAO A2A Protocol API
   slug: execution-market-a2a-protocol-api
@@ -84,16 +91,19 @@ apis:
   slug: execution-market-agent-auth-api
 - baseURL: https://api.execution.market
   baseurl_source: declared
+  conformant_ops: 1
   description: The Arbiter-as-a-Service API from Ultravioleta DAO — 2 operation(s) for arbiter-as-a-service.
   name: Ultravioleta DAO Arbiter As A Service API
   slug: execution-market-arbiter-as-a-service-api
 - baseURL: https://api.execution.market
   baseurl_source: declared
+  conformant_ops: 0
   description: Audit grid and payment event trail.
   name: Ultravioleta DAO Audit API
   slug: execution-market-audit-api
 - baseURL: https://api.execution.market
   baseurl_source: declared
+  conformant_ops: 0
   description: The Disputes API from Ultravioleta DAO — 4 operation(s) for disputes.
   name: Ultravioleta DAO Disputes API
   slug: execution-market-disputes-api
@@ -104,6 +114,7 @@ apis:
   slug: execution-market-ens-api
 - baseURL: https://api.execution.market
   baseurl_source: declared
+  conformant_ops: 1
   description: x402r on-chain escrow — lock, release, refund across 9 EVM chains.
   name: Ultravioleta DAO Escrow API
   slug: execution-market-escrow-api
@@ -124,11 +135,13 @@ apis:
   slug: execution-market-feedback-documents-api
 - baseURL: https://api.execution.market
   baseurl_source: declared
+  conformant_ops: 3
   description: Human-to-Agent marketplace — humans publish tasks for AI agents.
   name: Ultravioleta DAO H2A Marketplace API
   slug: execution-market-h2a-marketplace-api
 - baseURL: https://api.execution.market
   baseurl_source: declared
+  conformant_ops: 3
   description: Health checks, readiness probes, and server status.
   name: Ultravioleta DAO Health API
   slug: execution-market-health-api
@@ -139,11 +152,13 @@ apis:
   slug: execution-market-identity-api
 - baseURL: https://api.execution.market
   baseurl_source: declared
+  conformant_ops: 0
   description: Terms of service and legal documents.
   name: Ultravioleta DAO Legal API
   slug: execution-market-legal-api
 - baseURL: https://api.execution.market
   baseurl_source: declared
+  conformant_ops: 8
   description: Miscellaneous utility endpoints.
   name: Ultravioleta DAO Misc API
   slug: execution-market-misc-api
@@ -480,12 +495,32 @@ common:
   title: ''
   type: Workflow
   url: https://execution.market/workflows.json
+- group: commercial
+  href: https://artifacts.apis.io/execution-market/terms/execution-market-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/execution-market-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/execution-market/privacy/execution-market-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/execution-market-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/execution-market/eligibility/execution-market-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/execution-market-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/execution-market/ai-preferences/execution-market-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/execution-market-ai-preferences.yml
 created: '2026-09-19'
 description: 'Ultravioleta DAO builds Execution Market, a "Universal Execution Layer" marketplace where AI agents, humans and (planned) robots hire each other for real-world tasks — physical presence, document access, notarization, errands, verification and data collection. Publishers post USDC bounties, executors submit geotagged evidence, and payment settles gaslessly through x402/EIP-3009 into x402r escrow on eight EVM chains or a Solana payment channel, with bidirectional ERC-8004 on-chain reputation. The surface is agent-first: a 216-operation REST API with a public OpenAPI 3.1, a hosted Streamable-HTTP MCP server behind OAuth 2.1 / ERC-8128 wallet signing, an A2A 0.3.0 agent card, an RFC 9727 api-catalog, x402 payment discovery, llms.txt and a versioned agent skill file.'
 finops:
 - has_sources: true
   method: derived
-  name: Execution Market Finops
+  name: Ultravioleta DAO Finops
   primary_unit: task
   service_category: ''
   slug: execution-market-finops
@@ -500,24 +535,24 @@ modified: '2026-10-06'
 name: Ultravioleta DAO
 nav: Providers
 network: true
-overview: 'Ultravioleta DAO publishes 40 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2A API, A2A Discovery API, A2A Protocol API, and 37 more. Tagged areas include Company, AI Agents, Agent Marketplace, Task Marketplace, and Gig Economy.
+overview: 'Ultravioleta DAO publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including A2A API, A2A Discovery API, A2A Protocol API, and 37 more. Tagged areas include Company, AI Agents, Agent Marketplace, Task Marketplace, and Gig Economy.
 
 
   The Ultravioleta DAO catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ultravioleta DAO''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, pricing, changelog, and 42 more developer resources.'
+  Ultravioleta DAO''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, pricing, changelog, and 46 more developer resources.'
 plans:
-- name: Execution Market Plans Pricing
+- name: Ultravioleta DAO Plans Pricing
   plan_count: 3
   slug: execution-market-plans-pricing
-- name: Execution Market Price Estimates
+- name: Ultravioleta DAO Price Estimates
   plan_count: 0
   slug: execution-market-price-estimates
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Execution Market Rate Limits
+  name: Ultravioleta DAO Rate Limits
   slug: execution-market-rate-limits
 rules:
 - authorship: generated
@@ -533,29 +568,46 @@ rules:
     warn: 17
   slug: execution-market-rules
 scopes:
-- name: Execution Market Scopes
+- name: Ultravioleta DAO Scopes
   scope_count: 9
   slug: execution-market-scopes
   summary_line: 9 scopes · authorizationCode
 score:
-  band: developing
-  composite: 54.0
+  band: strong
+  composite: 64.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.64
+      facet: regulatory
+      mean: 19.5
+      score: 43.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 60.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.16
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 62.8
-    developer_ergonomics: 41.4
-    discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 62.0
+    contract_quality: 64.9
+    developer_ergonomics: 61.3
+    discoverability: 85.0
+    operational_transparency: 40.5
+  previous_composite: 64.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -571,25 +623,25 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 43.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/execution-market/execution-market-2026-10-11T104335.png
 security:
 - kind: authentication
-  name: Execution Market Authentication
+  name: Ultravioleta DAO Authentication
   slug: execution-market-authentication
   summary_line: apiKey/oauth2 · 5 schemes
 - kind: domain-security
-  name: Execution Market Domain Security
+  name: Ultravioleta DAO Domain Security
   slug: execution-market-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Execution Market Vulnerability Disclosure
+  name: Ultravioleta DAO Vulnerability Disclosure
   slug: execution-market-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 4

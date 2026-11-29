@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 49.8
-  scored_at: '2026-11-06'
+  score: 54.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Livetennisapi Com Agentic Access
+  name: Live Tennis API Agentic Access
   operation_count: 49
   slug: livetennisapi-com-agentic-access
   summary_line: 49 operations · 2 acting
@@ -83,6 +87,7 @@ apis:
   slug: livetennisapi-com-h2h-api
 - baseURL: https://api.livetennisapi.com/api/public/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from Live Tennis API — 1 operation(s) for health.
   name: Live Tennis API Health API
   slug: livetennisapi-com-health-api
@@ -136,12 +141,17 @@ apis:
   description: The Ws Token API from Live Tennis API — 1 operation(s) for ws token.
   name: Live Tennis API Ws Token API
   slug: livetennisapi-com-ws-token-api
-artifact_total: 58
+artifact_total: 59
 asyncapis:
 - description: ''
   name: Livetennisapi Com Webhooks
   slug: livetennisapi-com-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/livetennisapi-com/mcp/livetennisapi-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/livetennisapi-com-hosted-mcp.yml
 - group: operate
   href: https://artifacts.apis.io/livetennisapi-com/rate-limits/livetennisapi-com-rate-limits.yml
   title: ''
@@ -350,8 +360,41 @@ common:
   title: ''
   type: SignUp
   url: https://livetennisapi.com/subscribe/free
+- group: commercial
+  href: https://artifacts.apis.io/livetennisapi-com/terms/livetennisapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/livetennisapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/livetennisapi-com/privacy/livetennisapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/livetennisapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/livetennisapi-com/eligibility/livetennisapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/livetennisapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/livetennisapi-com/ai-preferences/livetennisapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/livetennisapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/livetennisapi-com/data-license/livetennisapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/livetennisapi-com-data-license.yml
 created: '2026-10-28'
 description: Live Tennis API provides real-time tennis scores, match statistics, player rankings, and betting odds through a REST and WebSocket API. It covers ATP, WTA, Challenger and ITF events, offering point‑by‑point data, win‑probability models, and market price ticks for developers building dashboards, analytics, or broadcast graphics. Free tier includes 100 requests per day, with paid plans for higher volume and additional data such as historical results and live odds.
+finops:
+- has_sources: true
+  method: derived
+  name: Live Tennis API Finops
+  primary_unit: seat
+  service_category: ''
+  slug: livetennisapi-com-finops
+  template: false
 image: https://livetennisapi.com/og.jpg?v=2
 json_schemas:
 - name: Analysis
@@ -448,21 +491,21 @@ modified: '2026-10-28'
 name: Live Tennis API
 nav: Providers
 network: true
-overview: 'Live Tennis API publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Broadcast API, Charting API, Events API, and 14 more. Tagged areas include Company, Sports, Data, Real-Time, and Tennis.
+overview: 'Live Tennis API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Broadcast API, Charting API, Events API, and 14 more. Tagged areas include Company, Sports, Data, Real-Time, and Tennis.
 
 
   The Live Tennis API catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Live Tennis API''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 37 more developer resources.'
+  Live Tennis API''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 43 more developer resources.'
 plans:
-- name: Livetennisapi Com Plans Pricing
+- name: Live Tennis API Plans Pricing
   plan_count: 4
   slug: livetennisapi-com-plans-pricing
-random_paper: 15
+random_paper: 25
 rate_limits:
 - limit_count: 2
-  name: Livetennisapi Com Rate Limits
+  name: Live Tennis API Rate Limits
   slug: livetennisapi-com-rate-limits
 rules:
 - authorship: generated
@@ -478,35 +521,52 @@ rules:
     warn: 14
   slug: livetennisapi-com-rules
 scopes:
-- name: Livetennisapi Com Scopes
+- name: Live Tennis API Scopes
   scope_count: 0
   slug: livetennisapi-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 57.3
+  band: exemplar
+  composite: 69.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.34
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 82.8
+    artifact_dirs: 47
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 1.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 67.4
-    developer_ergonomics: 43.5
-    discoverability: 73.2
-    operational_transparency: 65.8
+    contract_quality: 69.1
+    developer_ergonomics: 66.1
+    discoverability: 85.0
+    operational_transparency: 61.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 64.3
+  previous_composite: 68.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -515,32 +575,32 @@ score:
       derived: 1
       marker_coverage: 6.3
       total: 16
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/livetennisapi-com/livetennisapi-com-2026-11-03T134941.png
 security:
 - kind: authentication
-  name: Livetennisapi Com Authentication
+  name: Live Tennis API Authentication
   slug: livetennisapi-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Livetennisapi Com Domain Security
+  name: Live Tennis API Domain Security
   slug: livetennisapi-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Livetennisapi Com Vulnerability Disclosure
+  name: Live Tennis API Vulnerability Disclosure
   slug: livetennisapi-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

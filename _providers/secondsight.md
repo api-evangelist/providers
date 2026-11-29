@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -133,6 +137,21 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/secondsight-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/secondsight/terms/secondsight-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/secondsight-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/secondsight/privacy/secondsight-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/secondsight-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/secondsight/eligibility/secondsight-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/secondsight-eligibility.yml
 coverage:
   checked: '2026-08-26'
   detail: SecondSight ships its cyber-insurance AI only as three logged-in SaaS workbenches; the 40-page sitemap on www.secondsight.ai contains no developer, API, docs or integration page, /developers/ /docs/ /integrations/ all 404, and the one live API host api.secondsight.ai answers every unauthenticated path — including /openapi.json, /swagger.json, /graphql and /mcp — with the same JSON 404 body {"error":"requested path is invalid"}.
@@ -159,21 +178,32 @@ network: true
 overview: 'SecondSight is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Cyber Insurance, Insurtech, and Risk Management.
 
 
-  SecondSight''s developer surface includes pricing, signup flow, support, engineering blog, and 17 more developer resources.'
+  SecondSight''s developer surface includes pricing, signup flow, support, engineering blog, and 20 more developer resources.'
 plans:
-- name: Secondsight Plans Pricing
+- name: SecondSight Plans Pricing
   plan_count: 0
   slug: secondsight-plans-pricing
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Secondsight Rate Limits
+  name: SecondSight Rate Limits
   slug: secondsight-rate-limits
 score:
   band: emerging
-  composite: 19.0
+  composite: 20.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.4
+      facet: regulatory
+      mean: 16.6
+      score: 19.3
+      weight: 0.15
+    base: 19.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.98
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -181,13 +211,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 40.8
+    access_clarity: 43.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 19.0
+    operational_transparency: 16.7
+  previous_composite: 20.0
   provenance:
     conformance: first-party
   regulatory:
@@ -202,8 +232,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 19.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -212,15 +242,15 @@ score:
 screenshot: https://apis.io/screenshots/secondsight/secondsight-2026-09-02T154706.png
 security:
 - kind: domain-security
-  name: Secondsight Domain Security
+  name: SecondSight Domain Security
   slug: secondsight-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Secondsight Vulnerability Disclosure
+  name: SecondSight Vulnerability Disclosure
   slug: secondsight-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Secondsight Trust Center
+  name: SecondSight Trust Center
   slug: secondsight-trust-center
   summary_line: SOC 2
 slug: secondsight

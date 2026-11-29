@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -102,6 +106,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/elegen-llms.txt
+- group: other
+  href: https://artifacts.apis.io/elegen/privacy/elegen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elegen-privacy-policy.yml
 created: '2026-07-17'
 description: Elegen is a synthetic biology company founded in 2017 and headquartered in Menlo Park, California that manufactures high-accuracy synthetic DNA through its proprietary cell-free ENFINIA platform. Rather than relying on traditional cell-based cloning, ENFINIA combines microfluidics, artificial intelligence, and robotics to produce long, clonal-quality, high-complexity DNA at speed and low cost. The ENFINIA product line includes Linear DNA up to 7 kb delivered in 6-8 business days, Plasmid DNA up to 15 kb, and IVT Ready DNA with encoded poly(A) tails for mRNA workflows, each NGS-verified to 99.999% per-base accuracy. Elegen serves researchers and therapeutics developers across mRNA vaccines, cell and gene therapy, CRISPR genome editing, and protein expression. Customers submit and order sequences through the online ENFINIA ordering portal; Elegen does not currently publish a public developer API. The company is backed by a16z Bio + Health, KdT Ventures, 8VC, Digitalis Ventures,
   Agilent, and others, and raised a $35M Series B in 2024.
@@ -114,13 +123,24 @@ network: true
 overview: 'Elegen is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Synthetic Biology, DNA Synthesis, Biotechnology, and Genomics.
 
 
-  Elegen''s developer surface includes developer portal, documentation, support, engineering blog, pricing, signup flow, and 9 more developer resources.'
+  Elegen''s developer surface includes developer portal, documentation, support, engineering blog, pricing, signup flow, and 10 more developer resources.'
 random_paper: 0
 score:
   band: emerging
-  composite: 20.2
+  composite: 18.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 19.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.61
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -128,12 +148,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 55.4
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -141,15 +161,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.2
+  previous_composite: 18.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

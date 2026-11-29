@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 40.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 520
   human_in_the_loop: 15
-  name: Mist Ai Agentic Access
+  name: Juniper Mist AI Agentic Access
   operation_count: 1037
   slug: mist-ai-agentic-access
   summary_line: 1037 operations · 520 acting · 15 human-in-the-loop
@@ -55,6 +60,7 @@ apis:
   slug: juniper-mist-webhooks
 - baseURL: https://api.mist.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Admin API calls can be used to create, manage or authenticate Mist administrators. To register administrators into an existing MSP account or Organization, please check: * [Invite Msp Admin](/#operati'
   name: Juniper Mist AI Admins API
   slug: mist-ai-admins-api
@@ -85,16 +91,19 @@ apis:
   slug: mist-ai-admins-recover-password-api
 - baseURL: https://api.mist.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: API Calls to retrieve constant values that can be used in different parts of the configuration
   name: Juniper Mist AI Constants Definitions API
   slug: mist-ai-constants-definitions-api
 - baseURL: https://api.mist.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: API Calls to retrieve the definitions of the Mist events. These definitions are providing example of the Webhook payloads
   name: Juniper Mist AI Constants Events API
   slug: mist-ai-constants-events-api
 - baseURL: https://api.mist.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: API Calls to retrieve the list of Hardware Models and their features
   name: Juniper Mist AI Constants Models API
   slug: mist-ai-constants-models-api
@@ -1942,14 +1951,14 @@ modified: '2026-05-25'
 name: Juniper Mist AI
 nav: Providers
 network: true
-overview: 'Juniper Mist AI publishes 212 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admins API, Admins Login API, Admins Login - OAuth2 API, and 209 more. Tagged areas include Artificial Intelligence, AIOps, Networking, Wi-Fi, and Wireless LAN.
+overview: 'Juniper Mist AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 212 APIs, including Admins API, Admins Login API, Admins Login - OAuth2 API, and 209 more. Tagged areas include Artificial Intelligence, AIOps, Networking, Wi-Fi, and Wireless LAN.
 
 
   The Juniper Mist AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Juniper Mist AI''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, training material, tooling, and 35 more developer resources.'
-random_paper: 20
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -1965,9 +1974,26 @@ rules:
   slug: mist-ai-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 45.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.68
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -1975,13 +2001,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 58.8
+    contract_quality: 68.0
     developer_ergonomics: 66.7
     discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 47.5
+    operational_transparency: 33.3
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     contracts:
@@ -1994,9 +2020,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2004,11 +2030,11 @@ score:
 screenshot: https://apis.io/screenshots/mist-ai/mist-ai-2026-06-20T185612.png
 security:
 - kind: authentication
-  name: Mist Ai Authentication
+  name: Juniper Mist AI Authentication
   slug: mist-ai-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Mist Ai Domain Security
+  name: Juniper Mist AI Domain Security
   slug: mist-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: mist-ai

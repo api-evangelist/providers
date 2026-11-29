@@ -19,7 +19,7 @@ name: IPtronics
 nav: Providers
 network: true
 overview: IPtronics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Photonics, Optical Interconnect, and Hardware.
-random_paper: 3
+random_paper: 25
 slug: iptronics
 tags:
 - Company

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -190,6 +194,21 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/bespoken-spirits-inc
+- group: commercial
+  href: https://artifacts.apis.io/bespoken-spirits/terms/bespoken-spirits-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bespoken-spirits-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bespoken-spirits/privacy/bespoken-spirits-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bespoken-spirits-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bespoken-spirits/eligibility/bespoken-spirits-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bespoken-spirits-eligibility.yml
 created: '2026-08-07'
 description: 'Bespoken Spirits is a Lexington, Kentucky beverage-alcohol technology company that uses a patented, data-driven precision maturation process — micro staves plus machine learning over tasting-panel data — to finish whiskey, bourbon and other spirits in days rather than years, and to produce custom private-label and one-of-one barrel expressions for brands, distillers and retailers. Its public technical surface is not a developer program but an agentic-commerce one: the bespokenspirits.com storefront runs on Shopify and publishes an llms.txt, an agents.md, a Universal Commerce Protocol (UCP) discovery document at /.well-known/ucp, and two anonymous, live MCP endpoints that expose catalog search, cart, checkout and order tools to AI shopping agents.'
 examples:
@@ -209,8 +228,8 @@ network: true
 overview: 'Bespoken Spirits is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Spirits, Beverage Alcohol, E-Commerce, and Agentic Commerce.
 
 
-  Bespoken Spirits'' developer surface includes documentation, authentication, code examples, engineering blog, support, pricing, and 23 more developer resources.'
-random_paper: 2
+  Bespoken Spirits'' developer surface includes documentation, authentication, code examples, engineering blog, support, pricing, and 26 more developer resources.'
+random_paper: 18
 scopes:
 - name: Bespoken Spirits Scopes
   scope_count: 4
@@ -218,9 +237,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 28.2
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 26.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.68
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -228,13 +258,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 35.7
-    discoverability: 80.8
+    discoverability: 81.7
     operational_transparency: 0.0
-  previous_composite: 28.2
+  previous_composite: 28.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -245,9 +275,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

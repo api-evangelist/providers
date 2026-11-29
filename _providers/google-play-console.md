@@ -1,62 +1,74 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  confidence: high
+  label: Paid
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
-  - plans
+  - finops
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 41.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Google Play Console Agentic Access
-  operation_count: 4
+  name: Google Play Console Developer Reporting Agentic Access
+  operation_count: 25
   slug: google-play-console-agentic-access
-  summary_line: 4 operations
-api_count: 1
+  summary_line: 25 operations
+api_count: 3
 apis:
 - baseURL: https://playdeveloperreporting.googleapis.com
   baseurl_source: declared
-  description: The V1alpha1 API from Google Play Console Developer Reporting — 4 operation(s) for v1alpha1.
-  name: Google Play Console Developer Reporting V1alpha1 API
-  slug: google-play-console-v1alpha1-api
-artifact_total: 13
+  description: The Play Console Anomalies API from Google Play Console Developer Reporting — 1 operation(s) for play console anomalies.
+  name: Google Play Console Developer Reporting Play Console Anomalies API
+  slug: google-play-console-anomalies-api
+- baseURL: https://playdeveloperreporting.googleapis.com
+  baseurl_source: declared
+  description: The Play Console Apps API from Google Play Console Developer Reporting — 2 operation(s) for play console apps.
+  name: Google Play Console Developer Reporting Play Console Apps API
+  slug: google-play-console-apps-api
+- baseURL: https://playdeveloperreporting.googleapis.com
+  baseurl_source: declared
+  description: The Play Console Vitals API from Google Play Console Developer Reporting — 22 operation(s) for play console vitals.
+  name: Google Play Console Developer Reporting Play Console Vitals API
+  slug: google-play-console-vitals-api
+artifact_total: 17
 collections:
 - collection_type: postman
   name: Google Play Console Developer Reporting Google Play Developer Reporting V1alpha1 API
@@ -68,11 +80,64 @@ collections:
   name: Google Play Console Developer Reporting Google Play Developer Reporting API
   slug: open-openapi
 common:
-- group: commercial
-  href: https://artifacts.apis.io/google-play-console/plans/google-play-console-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/google-play-console/llms/google-play-console-llms.txt
   title: ''
-  type: Plans
-  url: plans/google-play-console-plans-pricing.yml
+  type: LLMsTxt
+  url: llms/google-play-console-llms.txt
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1580488676:1794453672152587
+- group: design
+  href: https://artifacts.apis.io/google-play-console/rules/google-play-console-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-play-console-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-play-console/rules/google-play-console-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-play-console-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-play-console/json-ld/google-play-console-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-play-console-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-play-console/vocabulary/google-play-console-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-play-console-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-play-console/data-model/google-play-console-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-play-console-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/google-play-console/errors/google-play-console-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-play-console-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-play-console/conformance/google-play-console-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-play-console-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-play-console/well-known/google-play-console-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-play-console-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-play-console/hosts/google-play-console-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-play-console-hosts.yml
 - group: operate
   href: https://artifacts.apis.io/google-play-console/rate-limits/google-play-console-rate-limits.yml
   title: ''
@@ -86,7 +151,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://play.google.com/console/about/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -123,7 +188,7 @@ common:
 - group: start
   title: ''
   type: GettingStarted
-  url: https://developers.google.com/play/developer/reporting/getting-started
+  url: https://developers.google.com/play/developer/reporting/overview
 - group: docs
   title: ''
   type: Documentation
@@ -131,11 +196,7 @@ common:
 - group: auth
   title: ''
   type: Authentication
-  url: https://developers.google.com/play/developer/reporting/getting-started
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://play.google.com/console/about/pricing/
+  url: https://developers.google.com/play/developer/reporting/overview
 - group: commercial
   title: ''
   type: TermsOfService
@@ -148,46 +209,67 @@ common:
   title: ''
   type: StatusPage
   url: https://status.cloud.google.com/
-- group: operate
-  title: ''
-  type: Support
-  url: https://developers.google.com/play/developer/reporting/support
 - group: design
   href: https://artifacts.apis.io/google-play-console/json-ld/json-ld.yml
   title: ''
   type: JSONLD
   url: json-ld/json-ld.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-play-console/terms/google-play-console-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-play-console-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-play-console/privacy/google-play-console-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-play-console-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-play-console/eligibility/google-play-console-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-play-console-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-play-console/data-license/google-play-console-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-play-console-data-license.yml
 created: '2026-03-13'
 description: The Google Play Developer Reporting API provides programmatic access to Play Console data for app performance metrics, error reports, and quality insights. It enables developers to build automated workflows and integrate Play Console analytics into internal business reporting and analysis systems.
 finops:
 - has_sources: false
   method: generated
-  name: Google Play Console Finops
+  name: Google Play Console Developer Reporting Finops
   primary_unit: request
   service_category: API
   slug: google-play-console-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-play-console.png
+jsonld:
+- class_count: 57
+  name: Google Play Console Context
+  property_count: 79
+  slug: google-play-console-context
 layout: provider
 modified: '2026-05-19'
 name: Google Play Console Developer Reporting
 nav: Providers
 network: true
-overview: 'Google Play Console Developer Reporting publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: V1alpha1 API. Tagged areas include Analytics, Android, Application, Google Play Console, and Quality.
+overview: 'Google Play Console Developer Reporting is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Play Console Anomalies API, Play Console Apps API, and Play Console Vitals API. Tagged areas include Analytics, Android, Application, Google Play Console, and Quality.
 
 
-  The Google Play Console Developer Reporting catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Play Console Developer Reporting catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Play Console Developer Reporting''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 14 more developer resources.'
+  Google Play Console Developer Reporting''s developer surface includes authentication, developer portal, getting-started guide, documentation, and 29 more developer resources.'
 plans:
-- name: Google Play Console Plans Pricing
-  plan_count: 3
+- name: Google Play Console Developer Reporting Plans Pricing
+  plan_count: 0
   slug: google-play-console-plans-pricing
-random_paper: 0
+random_paper: 22
 rate_limits:
-- limit_count: 5
-  name: Google Play Console Rate Limits
+- limit_count: 1
+  name: Google Play Console Developer Reporting Rate Limits
   slug: google-play-console-rate-limits
 rules:
 - authorship: generated
@@ -201,45 +283,69 @@ rules:
     info: 2
     warn: 3
   slug: google-play-console-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Google Play Console Developer Reporting API Rules
+  rule_count: 63
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 2
+  slug: google-play-console-rules
 scopes:
-- name: Google Play Console Scopes
+- name: Google Play Console Developer Reporting Scopes
   scope_count: 1
   slug: google-play-console-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 47.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.36
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 51.7
-    catalog_earned_first_party: 0.0
-    catalog_gap: 63.4
+    artifact_dirs: 33
+    catalog_earned: 70.2
+    catalog_earned_first_party: 8.0
+    catalog_gap: 44.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 9.8
-    contract_quality: 52.7
+    access_clarity: 40.4
+    contract_governance: 22.0
+    contract_quality: 77.6
     developer_ergonomics: 20.2
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 38.3
+    discoverability: 78.6
+    operational_transparency: 42.9
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 60.0
+      total: 5
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -248,15 +354,15 @@ score:
 screenshot: https://apis.io/screenshots/google-play-console/google-play-console-2026-06-20T182226.png
 security:
 - kind: authentication
-  name: Google Play Console Authentication
+  name: Google Play Console Developer Reporting Authentication
   slug: google-play-console-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Google Play Console Domain Security
+  name: Google Play Console Developer Reporting Domain Security
   slug: google-play-console-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Play Console Vulnerability Disclosure
+  name: Google Play Console Developer Reporting Vulnerability Disclosure
   slug: google-play-console-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: google-play-console
@@ -267,5 +373,5 @@ tags:
 - Google Play Console
 - Quality
 - Reporting
-website: https://www.google.com/
+website: https://play.google.com/console/about/
 ---

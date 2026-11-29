@@ -20,32 +20,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: false
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 74
-  human_in_the_loop: 2
-  name: Amazon Dms Agentic Access
-  operation_count: 75
+- acting_count: 131
+  human_in_the_loop: 5
+  name: Amazon DMS Agentic Access
+  operation_count: 133
   slug: amazon-dms-agentic-access
-  summary_line: 75 operations · 74 acting · 2 human-in-the-loop
-api_count: 2
+  summary_line: 133 operations · 131 acting · 5 human-in-the-loop
+api_count: 14
 apis:
 - baseURL: https://dms.amazonaws.com
   baseurl_source: declared
@@ -117,7 +121,7 @@ apis:
   description: The Dms Replication Config API from Amazon DMS — 4 operation(s) for dms replication config.
   name: Amazon DMS Dms Replication Config API
   slug: amazon-dms-replication-config-api
-artifact_total: 256
+artifact_total: 335
 collections:
 - collection_type: postman
   name: AWS Database Migration Service Endpoints API
@@ -555,6 +559,105 @@ collections:
   name: Amazon DMS AWS Database Migration Service API
   slug: open-amazon-dms
 common:
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: design
+  href: https://artifacts.apis.io/amazon-dms/rules/amazon-dms-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-dms-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-dms/rules/amazon-dms-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-dms-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-dms/rules/amazon-dms-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-dms-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-dms/json-ld/amazon-dms-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-dms-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-dms/vocabulary/amazon-dms-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-dms-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-dms/data-model/amazon-dms-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-dms-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-dms/errors/amazon-dms-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-dms-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-dms/conformance/amazon-dms-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-dms-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-dms/llms/amazon-dms-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-dms-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-dms/well-known/amazon-dms-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-dms-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-dms/well-known/amazon-dms-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-dms-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-dms/hosts/amazon-dms-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-dms-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-dms/vendors/amazon-dms-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-dms-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-dms/packages/amazon-dms-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-dms-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-dms/packages/amazon-dms-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-dms-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/cli/latest/reference/dms/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: operate
   href: https://artifacts.apis.io/amazon-dms/rate-limits/amazon-dms-rate-limits.yml
   title: ''
@@ -642,10 +745,6 @@ common:
   url: https://github.com/aws
 - group: start
   title: ''
-  type: Console
-  url: https://console.aws.amazon.com/dms/
-- group: start
-  title: ''
   type: Signup
   url: https://portal.aws.amazon.com/billing/signup
 - group: start
@@ -660,91 +759,108 @@ common:
   title: ''
   type: Contact
   url: https://aws.amazon.com/contact-us/
-- group: design
+- group: commercial
+  href: https://artifacts.apis.io/amazon-dms/terms/amazon-dms-terms-of-service.yml
   title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-dms/refs/heads/main/rules/amazon-dms-spectral-rules.yml
-- group: design
+  type: UsageTerms
+  url: terms/amazon-dms-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-dms/privacy/amazon-dms-privacy-policy.yml
   title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-dms/refs/heads/main/vocabulary/amazon-dms-vocabulary.yaml
+  type: DataProcessing
+  url: privacy/amazon-dms-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-dms/compliance/amazon-dms-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-dms-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-dms/eligibility/amazon-dms-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-dms-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-dms/ai-preferences/amazon-dms-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-dms-ai-preferences.yml
 created: '2024-01-15'
 description: AWS Database Migration Service (AWS DMS) helps you migrate databases to AWS quickly and securely. The source database remains fully operational during the migration, minimizing downtime to applications that rely on the database. AWS DMS can migrate your data to and from the most widely used commercial and open-source databases, supporting homogeneous and heterogeneous migrations with continuous data replication.
 examples:
 - key_count: 3
-  name: Amazon Dms Account Quota Example
+  name: Amazon DMS Account Quota Example
   slug: amazon-dms-account-quota-example
 - key_count: 1
-  name: Amazon Dms Availability Zone Example
+  name: Amazon DMS Availability Zone Example
   slug: amazon-dms-availability-zone-example
 - key_count: 10
-  name: Amazon Dms Certificate Example
+  name: Amazon DMS Certificate Example
   slug: amazon-dms-certificate-example
 - key_count: 13
-  name: Amazon Dms Collector Response Example
+  name: Amazon DMS Collector Response Example
   slug: amazon-dms-collector-response-example
 - key_count: 6
-  name: Amazon Dms Connection Example
+  name: Amazon DMS Connection Example
   slug: amazon-dms-connection-example
 - key_count: 7
-  name: Amazon Dms Database Response Example
+  name: Amazon DMS Database Response Example
   slug: amazon-dms-database-response-example
 - key_count: 35
-  name: Amazon Dms Endpoint Example
+  name: Amazon DMS Endpoint Example
   slug: amazon-dms-endpoint-example
 - key_count: 9
-  name: Amazon Dms Event Subscription Example
+  name: Amazon DMS Event Subscription Example
   slug: amazon-dms-event-subscription-example
 - key_count: 6
-  name: Amazon Dms Limitation Example
+  name: Amazon DMS Limitation Example
   slug: amazon-dms-limitation-example
 - key_count: 9
-  name: Amazon Dms Orderable Replication Instance Example
+  name: Amazon DMS Orderable Replication Instance Example
   slug: amazon-dms-orderable-replication-instance-example
 - key_count: 6
-  name: Amazon Dms Pending Maintenance Action Example
+  name: Amazon DMS Pending Maintenance Action Example
   slug: amazon-dms-pending-maintenance-action-example
 - key_count: 5
-  name: Amazon Dms Refresh Schemas Status Example
+  name: Amazon DMS Refresh Schemas Status Example
   slug: amazon-dms-refresh-schemas-status-example
 - key_count: 25
-  name: Amazon Dms Replication Instance Example
+  name: Amazon DMS Replication Instance Example
   slug: amazon-dms-replication-instance-example
 - key_count: 3
-  name: Amazon Dms Replication Instance Task Log Example
+  name: Amazon DMS Replication Instance Task Log Example
   slug: amazon-dms-replication-instance-task-log-example
 - key_count: 6
-  name: Amazon Dms Replication Subnet Group Example
+  name: Amazon DMS Replication Subnet Group Example
   slug: amazon-dms-replication-subnet-group-example
 - key_count: 7
-  name: Amazon Dms Replication Task Assessment Result Example
+  name: Amazon DMS Replication Task Assessment Result Example
   slug: amazon-dms-replication-task-assessment-result-example
 - key_count: 12
-  name: Amazon Dms Replication Task Assessment Run Example
+  name: Amazon DMS Replication Task Assessment Run Example
   slug: amazon-dms-replication-task-assessment-run-example
 - key_count: 19
-  name: Amazon Dms Replication Task Example
+  name: Amazon DMS Replication Task Example
   slug: amazon-dms-replication-task-example
 - key_count: 11
-  name: Amazon Dms Replication Task Stats Example
+  name: Amazon DMS Replication Task Stats Example
   slug: amazon-dms-replication-task-stats-example
 - key_count: 9
-  name: Amazon Dms Schema Response Example
+  name: Amazon DMS Schema Response Example
   slug: amazon-dms-schema-response-example
 - key_count: 3
-  name: Amazon Dms Subnet Example
+  name: Amazon DMS Subnet Example
   slug: amazon-dms-subnet-example
 - key_count: 5
-  name: Amazon Dms Supported Endpoint Type Example
+  name: Amazon DMS Supported Endpoint Type Example
   slug: amazon-dms-supported-endpoint-type-example
 - key_count: 23
-  name: Amazon Dms Table Statistics Example
+  name: Amazon DMS Table Statistics Example
   slug: amazon-dms-table-statistics-example
 - key_count: 3
-  name: Amazon Dms Tag Example
+  name: Amazon DMS Tag Example
   slug: amazon-dms-tag-example
 - key_count: 2
-  name: Amazon Dms Vpc Security Group Membership Example
+  name: Amazon DMS Vpc Security Group Membership Example
   slug: amazon-dms-vpc-security-group-membership-example
 features:
 - description: Migrate between databases of the same engine type with minimal conversion
@@ -762,7 +878,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Dms Finops
+  name: Amazon DMS Finops
   primary_unit: ''
   service_category: ''
   slug: amazon-dms-finops
@@ -775,6 +891,18 @@ json_schemas:
 - name: AvailabilityZone
   property_count: 1
   slug: amazon-dms-availability-zone
+- name: CancelMetadataModelConversionMessage
+  property_count: 2
+  slug: amazon-dms-cancel-metadata-model-conversion-message
+- name: CancelMetadataModelConversionResponse
+  property_count: 1
+  slug: amazon-dms-cancel-metadata-model-conversion-response
+- name: CancelMetadataModelCreationMessage
+  property_count: 2
+  slug: amazon-dms-cancel-metadata-model-creation-message
+- name: CancelMetadataModelCreationResponse
+  property_count: 1
+  slug: amazon-dms-cancel-metadata-model-creation-response
 - name: Certificate
   property_count: 10
   slug: amazon-dms-certificate
@@ -784,18 +912,198 @@ json_schemas:
 - name: Connection
   property_count: 6
   slug: amazon-dms-connection
+- name: CreateDataMigrationMessage
+  property_count: 10
+  slug: amazon-dms-create-data-migration-message
+- name: CreateDataProviderMessage
+  property_count: 6
+  slug: amazon-dms-create-data-provider-message
+- name: CreateDataProviderResponse
+  property_count: 1
+  slug: amazon-dms-create-data-provider-response
+- name: CreateEndpointMessage
+  property_count: 35
+  slug: amazon-dms-create-endpoint-message
+- name: CreateEndpointResponse
+  property_count: 1
+  slug: amazon-dms-create-endpoint-response
+- name: CreateInstanceProfileMessage
+  property_count: 9
+  slug: amazon-dms-create-instance-profile-message
+- name: CreateInstanceProfileResponse
+  property_count: 1
+  slug: amazon-dms-create-instance-profile-response
+- name: CreateMigrationProjectMessage
+  property_count: 8
+  slug: amazon-dms-create-migration-project-message
+- name: CreateReplicationConfigMessage
+  property_count: 10
+  slug: amazon-dms-create-replication-config-message
+- name: CreateReplicationConfigResponse
+  property_count: 1
+  slug: amazon-dms-create-replication-config-response
+- name: CreateReplicationInstanceMessage
+  property_count: 17
+  slug: amazon-dms-create-replication-instance-message
+- name: CreateReplicationInstanceResponse
+  property_count: 1
+  slug: amazon-dms-create-replication-instance-response
+- name: CreateReplicationTaskMessage
+  property_count: 13
+  slug: amazon-dms-create-replication-task-message
 - name: DatabaseResponse
   property_count: 7
   slug: amazon-dms-database-response
+- name: DeleteDataMigrationMessage
+  property_count: 1
+  slug: amazon-dms-delete-data-migration-message
+- name: DeleteDataProviderMessage
+  property_count: 1
+  slug: amazon-dms-delete-data-provider-message
+- name: DeleteEndpointMessage
+  property_count: 1
+  slug: amazon-dms-delete-endpoint-message
+- name: DeleteInstanceProfileMessage
+  property_count: 1
+  slug: amazon-dms-delete-instance-profile-message
+- name: DeleteMigrationProjectMessage
+  property_count: 1
+  slug: amazon-dms-delete-migration-project-message
+- name: DeleteReplicationConfigMessage
+  property_count: 1
+  slug: amazon-dms-delete-replication-config-message
+- name: DeleteReplicationInstanceMessage
+  property_count: 1
+  slug: amazon-dms-delete-replication-instance-message
+- name: DeleteReplicationTaskMessage
+  property_count: 1
+  slug: amazon-dms-delete-replication-task-message
+- name: DescribeDataMigrationsMessage
+  property_count: 5
+  slug: amazon-dms-describe-data-migrations-message
+- name: DescribeDataMigrationsResponse
+  property_count: 2
+  slug: amazon-dms-describe-data-migrations-response
+- name: DescribeDataProvidersMessage
+  property_count: 3
+  slug: amazon-dms-describe-data-providers-message
+- name: DescribeDataProvidersResponse
+  property_count: 2
+  slug: amazon-dms-describe-data-providers-response
+- name: DescribeEndpointsMessage
+  property_count: 3
+  slug: amazon-dms-describe-endpoints-message
+- name: DescribeEndpointsResponse
+  property_count: 2
+  slug: amazon-dms-describe-endpoints-response
+- name: DescribeExtensionPackAssociationsMessage
+  property_count: 4
+  slug: amazon-dms-describe-extension-pack-associations-message
+- name: DescribeInstanceProfilesMessage
+  property_count: 3
+  slug: amazon-dms-describe-instance-profiles-message
+- name: DescribeInstanceProfilesResponse
+  property_count: 2
+  slug: amazon-dms-describe-instance-profiles-response
+- name: DescribeMetadataModelAssessmentsMessage
+  property_count: 4
+  slug: amazon-dms-describe-metadata-model-assessments-message
+- name: DescribeMetadataModelAssessmentsResponse
+  property_count: 2
+  slug: amazon-dms-describe-metadata-model-assessments-response
+- name: DescribeMetadataModelChildrenMessage
+  property_count: 5
+  slug: amazon-dms-describe-metadata-model-children-message
+- name: DescribeMetadataModelConversionsMessage
+  property_count: 4
+  slug: amazon-dms-describe-metadata-model-conversions-message
+- name: DescribeMetadataModelConversionsResponse
+  property_count: 2
+  slug: amazon-dms-describe-metadata-model-conversions-response
+- name: DescribeMetadataModelCreationsMessage
+  property_count: 4
+  slug: amazon-dms-describe-metadata-model-creations-message
+- name: DescribeMetadataModelCreationsResponse
+  property_count: 2
+  slug: amazon-dms-describe-metadata-model-creations-response
+- name: DescribeMetadataModelExportsAsScriptMessage
+  property_count: 4
+  slug: amazon-dms-describe-metadata-model-exports-as-script-message
+- name: DescribeMetadataModelExportsToTargetMessage
+  property_count: 4
+  slug: amazon-dms-describe-metadata-model-exports-to-target-message
+- name: DescribeMetadataModelImportsMessage
+  property_count: 4
+  slug: amazon-dms-describe-metadata-model-imports-message
+- name: DescribeMigrationProjectsMessage
+  property_count: 3
+  slug: amazon-dms-describe-migration-projects-message
+- name: DescribeMigrationProjectsResponse
+  property_count: 2
+  slug: amazon-dms-describe-migration-projects-response
+- name: DescribeReplicationConfigsMessage
+  property_count: 3
+  slug: amazon-dms-describe-replication-configs-message
+- name: DescribeReplicationConfigsResponse
+  property_count: 2
+  slug: amazon-dms-describe-replication-configs-response
+- name: DescribeReplicationInstancesMessage
+  property_count: 3
+  slug: amazon-dms-describe-replication-instances-message
+- name: DescribeReplicationInstancesResponse
+  property_count: 2
+  slug: amazon-dms-describe-replication-instances-response
+- name: DescribeReplicationTasksMessage
+  property_count: 4
+  slug: amazon-dms-describe-replication-tasks-message
+- name: DescribeReplicationTasksResponse
+  property_count: 2
+  slug: amazon-dms-describe-replication-tasks-response
+- name: DescribeReplicationsMessage
+  property_count: 3
+  slug: amazon-dms-describe-replications-message
+- name: DescribeReplicationsResponse
+  property_count: 2
+  slug: amazon-dms-describe-replications-response
 - name: Endpoint
   property_count: 35
   slug: amazon-dms-endpoint
 - name: EventSubscription
   property_count: 9
   slug: amazon-dms-event-subscription
+- name: ExportMetadataModelAssessmentMessage
+  property_count: 4
+  slug: amazon-dms-export-metadata-model-assessment-message
+- name: ExportMetadataModelAssessmentResponse
+  property_count: 2
+  slug: amazon-dms-export-metadata-model-assessment-response
 - name: Limitation
   property_count: 6
   slug: amazon-dms-limitation
+- name: ModifyDataMigrationMessage
+  property_count: 9
+  slug: amazon-dms-modify-data-migration-message
+- name: ModifyDataProviderMessage
+  property_count: 7
+  slug: amazon-dms-modify-data-provider-message
+- name: ModifyEndpointMessage
+  property_count: 34
+  slug: amazon-dms-modify-endpoint-message
+- name: ModifyInstanceProfileMessage
+  property_count: 9
+  slug: amazon-dms-modify-instance-profile-message
+- name: ModifyMigrationProjectMessage
+  property_count: 8
+  slug: amazon-dms-modify-migration-project-message
+- name: ModifyReplicationConfigMessage
+  property_count: 9
+  slug: amazon-dms-modify-replication-config-message
+- name: ModifyReplicationInstanceMessage
+  property_count: 13
+  slug: amazon-dms-modify-replication-instance-message
+- name: ModifyReplicationTaskMessage
+  property_count: 9
+  slug: amazon-dms-modify-replication-task-message
 - name: OrderableReplicationInstance
   property_count: 9
   slug: amazon-dms-orderable-replication-instance
@@ -829,6 +1137,48 @@ json_schemas:
 - name: SchemaResponse
   property_count: 9
   slug: amazon-dms-schema-response
+- name: StartDataMigrationMessage
+  property_count: 2
+  slug: amazon-dms-start-data-migration-message
+- name: StartMetadataModelAssessmentMessage
+  property_count: 2
+  slug: amazon-dms-start-metadata-model-assessment-message
+- name: StartMetadataModelAssessmentResponse
+  property_count: 1
+  slug: amazon-dms-start-metadata-model-assessment-response
+- name: StartMetadataModelConversionMessage
+  property_count: 2
+  slug: amazon-dms-start-metadata-model-conversion-message
+- name: StartMetadataModelConversionResponse
+  property_count: 1
+  slug: amazon-dms-start-metadata-model-conversion-response
+- name: StartMetadataModelCreationMessage
+  property_count: 4
+  slug: amazon-dms-start-metadata-model-creation-message
+- name: StartMetadataModelCreationResponse
+  property_count: 1
+  slug: amazon-dms-start-metadata-model-creation-response
+- name: StartMetadataModelImportMessage
+  property_count: 4
+  slug: amazon-dms-start-metadata-model-import-message
+- name: StartReplicationMessage
+  property_count: 6
+  slug: amazon-dms-start-replication-message
+- name: StartReplicationResponse
+  property_count: 1
+  slug: amazon-dms-start-replication-response
+- name: StartReplicationTaskAssessmentRunMessage
+  property_count: 10
+  slug: amazon-dms-start-replication-task-assessment-run-message
+- name: StartReplicationTaskMessage
+  property_count: 5
+  slug: amazon-dms-start-replication-task-message
+- name: StopReplicationMessage
+  property_count: 1
+  slug: amazon-dms-stop-replication-message
+- name: StopReplicationResponse
+  property_count: 1
+  slug: amazon-dms-stop-replication-response
 - name: Subnet
   property_count: 3
   slug: amazon-dms-subnet
@@ -845,79 +1195,79 @@ json_schemas:
   property_count: 2
   slug: amazon-dms-vpc-security-group-membership
 json_structures:
-- name: Amazon Dms Account Quota Structure
+- name: Amazon DMS Account Quota Structure
   property_count: 3
   slug: amazon-dms-account-quota-structure
-- name: Amazon Dms Availability Zone Structure
+- name: Amazon DMS Availability Zone Structure
   property_count: 1
   slug: amazon-dms-availability-zone-structure
-- name: Amazon Dms Certificate Structure
+- name: Amazon DMS Certificate Structure
   property_count: 10
   slug: amazon-dms-certificate-structure
-- name: Amazon Dms Collector Response Structure
+- name: Amazon DMS Collector Response Structure
   property_count: 13
   slug: amazon-dms-collector-response-structure
-- name: Amazon Dms Connection Structure
+- name: Amazon DMS Connection Structure
   property_count: 6
   slug: amazon-dms-connection-structure
-- name: Amazon Dms Database Response Structure
+- name: Amazon DMS Database Response Structure
   property_count: 7
   slug: amazon-dms-database-response-structure
-- name: Amazon Dms Endpoint Structure
+- name: Amazon DMS Endpoint Structure
   property_count: 35
   slug: amazon-dms-endpoint-structure
-- name: Amazon Dms Event Subscription Structure
+- name: Amazon DMS Event Subscription Structure
   property_count: 9
   slug: amazon-dms-event-subscription-structure
-- name: Amazon Dms Limitation Structure
+- name: Amazon DMS Limitation Structure
   property_count: 6
   slug: amazon-dms-limitation-structure
-- name: Amazon Dms Orderable Replication Instance Structure
+- name: Amazon DMS Orderable Replication Instance Structure
   property_count: 9
   slug: amazon-dms-orderable-replication-instance-structure
-- name: Amazon Dms Pending Maintenance Action Structure
+- name: Amazon DMS Pending Maintenance Action Structure
   property_count: 6
   slug: amazon-dms-pending-maintenance-action-structure
-- name: Amazon Dms Refresh Schemas Status Structure
+- name: Amazon DMS Refresh Schemas Status Structure
   property_count: 5
   slug: amazon-dms-refresh-schemas-status-structure
-- name: Amazon Dms Replication Instance Structure
+- name: Amazon DMS Replication Instance Structure
   property_count: 25
   slug: amazon-dms-replication-instance-structure
-- name: Amazon Dms Replication Instance Task Log Structure
+- name: Amazon DMS Replication Instance Task Log Structure
   property_count: 3
   slug: amazon-dms-replication-instance-task-log-structure
-- name: Amazon Dms Replication Subnet Group Structure
+- name: Amazon DMS Replication Subnet Group Structure
   property_count: 6
   slug: amazon-dms-replication-subnet-group-structure
-- name: Amazon Dms Replication Task Assessment Result Structure
+- name: Amazon DMS Replication Task Assessment Result Structure
   property_count: 7
   slug: amazon-dms-replication-task-assessment-result-structure
-- name: Amazon Dms Replication Task Assessment Run Structure
+- name: Amazon DMS Replication Task Assessment Run Structure
   property_count: 12
   slug: amazon-dms-replication-task-assessment-run-structure
-- name: Amazon Dms Replication Task Stats Structure
+- name: Amazon DMS Replication Task Stats Structure
   property_count: 11
   slug: amazon-dms-replication-task-stats-structure
-- name: Amazon Dms Replication Task Structure
+- name: Amazon DMS Replication Task Structure
   property_count: 19
   slug: amazon-dms-replication-task-structure
-- name: Amazon Dms Schema Response Structure
+- name: Amazon DMS Schema Response Structure
   property_count: 9
   slug: amazon-dms-schema-response-structure
-- name: Amazon Dms Subnet Structure
+- name: Amazon DMS Subnet Structure
   property_count: 3
   slug: amazon-dms-subnet-structure
-- name: Amazon Dms Supported Endpoint Type Structure
+- name: Amazon DMS Supported Endpoint Type Structure
   property_count: 5
   slug: amazon-dms-supported-endpoint-type-structure
-- name: Amazon Dms Table Statistics Structure
+- name: Amazon DMS Table Statistics Structure
   property_count: 23
   slug: amazon-dms-table-statistics-structure
-- name: Amazon Dms Tag Structure
+- name: Amazon DMS Tag Structure
   property_count: 3
   slug: amazon-dms-tag-structure
-- name: Amazon Dms Vpc Security Group Membership Structure
+- name: Amazon DMS Vpc Security Group Membership Structure
   property_count: 2
   slug: amazon-dms-vpc-security-group-membership-structure
 jsonld:
@@ -930,21 +1280,21 @@ modified: '2026-05-19'
 name: Amazon DMS
 nav: Providers
 network: true
-overview: 'Amazon DMS publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Endpoints API, Replication Instances API, Replication Tasks API, and 11 more. Tagged areas include Amazon Web Services, Data Replication, Database, Database Migration, and Migration.
+overview: 'Amazon DMS is listed with 14 APIs on the [APIs.io](https://apis.io/) network, including Endpoints API, Replication Instances API, Replication Tasks API, and 11 more. Tagged areas include Amazon Web Services, Data Replication, Database, Database Migration, and Migration.
 
 
-  The Amazon DMS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon DMS catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon DMS''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 19 more developer resources.'
+  Amazon DMS''s developer surface includes sandbox, API reference, getting-started guide, pricing, authentication, developer portal, documentation, and 42 more developer resources.'
 plans:
-- name: Amazon Dms Plans Pricing
+- name: Amazon DMS Plans Pricing
   plan_count: 0
   slug: amazon-dms-plans-pricing
-random_paper: 7
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Amazon Dms Rate Limits
+  name: Amazon DMS Rate Limits
   slug: amazon-dms-rate-limits
 rules:
 - authorship: generated
@@ -959,6 +1309,18 @@ rules:
     warn: 4
   slug: amazon-dms-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Amazon DMS API Rules
+  rule_count: 65
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-dms-rules
+- authorship: generated
   effective_rule_count: 64
   extends:
   - spectral:oas
@@ -971,39 +1333,58 @@ rules:
     warn: 9
   slug: amazon-dms-spectral-rules
 score:
-  band: developing
-  composite: 53.2
+  band: exemplar
+  composite: 68.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 64.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.98
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 60.0
+    artifact_dirs: 42
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 40.8
-    contract_governance: 27.3
-    contract_quality: 66.7
-    developer_ergonomics: 51.2
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 52.8
+    access_clarity: 66.0
+    contract_governance: 31.8
+    contract_quality: 82.7
+    developer_ergonomics: 65.5
+    discoverability: 91.1
+    operational_transparency: 35.7
+  previous_composite: 68.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 71.4
-      total: 14
+      marker_coverage: 87.5
+      total: 16
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1011,19 +1392,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-dms/amazon-dms-2026-06-20T171625.png
 security:
 - kind: authentication
-  name: Amazon Dms Authentication
+  name: Amazon DMS Authentication
   slug: amazon-dms-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Dms Domain Security
+  name: Amazon DMS Domain Security
   slug: amazon-dms-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Dms Vulnerability Disclosure
+  name: Amazon DMS Vulnerability Disclosure
   slug: amazon-dms-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Dms Trust Center
+  name: Amazon DMS Trust Center
   slug: amazon-dms-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-dms

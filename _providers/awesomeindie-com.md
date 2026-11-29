@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Programmatic access to Awesome Indie platform data.
@@ -106,6 +110,31 @@ common:
   title: ''
   type: Pricing
   url: https://awesomeindie.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/awesomeindie-com/terms/awesomeindie-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/awesomeindie-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/awesomeindie-com/privacy/awesomeindie-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/awesomeindie-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/awesomeindie-com/eligibility/awesomeindie-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/awesomeindie-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/awesomeindie-com/ai-preferences/awesomeindie-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/awesomeindie-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/awesomeindie-com/data-license/awesomeindie-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/awesomeindie-com-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: The provider does not publish any OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
@@ -129,40 +158,57 @@ network: true
 overview: 'Awesome Indie is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Indie, Launchpad, Marketplace, Tech, and Community.
 
 
-  Awesome Indie''s developer surface includes support, pricing, and 11 more developer resources.'
+  Awesome Indie''s developer surface includes support, pricing, and 16 more developer resources.'
 plans:
-- name: Awesomeindie Com Plans Pricing
+- name: Awesome Indie Plans Pricing
   plan_count: 0
   slug: awesomeindie-com-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Awesomeindie Com Rate Limits
+  name: Awesome Indie Rate Limits
   slug: awesomeindie-com-rate-limits
 scopes:
-- name: Awesomeindie Com Scopes
+- name: Awesome Indie Scopes
   scope_count: 0
   slug: awesomeindie-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 12.5
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 17.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.09
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 65.8
-    operational_transparency: 5.3
-  previous_composite: 17.5
+    developer_ergonomics: 4.8
+    discoverability: 76.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 20.1
   provenance:
     conformance: unknown
     mcp: first-party
@@ -171,21 +217,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Awesomeindie Com Authentication
+  name: Awesome Indie Authentication
   slug: awesomeindie-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Awesomeindie Com Domain Security
+  name: Awesome Indie Domain Security
   slug: awesomeindie-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: awesomeindie-com

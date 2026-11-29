@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Oracle E Business Suite Agentic Access
+  name: Oracle E-Business Suite Agentic Access
   operation_count: 53
   slug: oracle-e-business-suite-agentic-access
   summary_line: 53 operations · 15 acting
@@ -529,6 +533,31 @@ common:
   title: ''
   type: CLI
   url: https://github.com/oracle/oci-cli
+- group: commercial
+  href: https://artifacts.apis.io/oracle-e-business-suite/terms/oracle-e-business-suite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oracle-e-business-suite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-e-business-suite/privacy/oracle-e-business-suite-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oracle-e-business-suite-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-e-business-suite/eligibility/oracle-e-business-suite-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-e-business-suite-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oracle-e-business-suite/ai-preferences/oracle-e-business-suite-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oracle-e-business-suite-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-e-business-suite/data-license/oracle-e-business-suite-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-e-business-suite-data-license.yml
 created: '2024-01-01'
 description: A collection of APIs for Oracle E-Business Suite (EBS), Oracle's comprehensive suite of integrated, global business applications that supports today's evolving business models across financials, human capital management, supply chain, and manufacturing.
 examples:
@@ -689,163 +718,163 @@ examples:
   name: Manufacturing Wip Operation Example
   slug: manufacturing-wip-operation-example
 - key_count: 6
-  name: Oracle E Business Suite Completeassembly Example
+  name: Oracle E-Business Suite Completeassembly Example
   slug: oracle-e-business-suite-completeassembly-example
 - key_count: 6
-  name: Oracle E Business Suite Createapinvoice Example
+  name: Oracle E-Business Suite Createapinvoice Example
   slug: oracle-e-business-suite-createapinvoice-example
 - key_count: 6
-  name: Oracle E Business Suite Createarinvoice Example
+  name: Oracle E-Business Suite Createarinvoice Example
   slug: oracle-e-business-suite-createarinvoice-example
 - key_count: 6
-  name: Oracle E Business Suite Creatediscretejob Example
+  name: Oracle E-Business Suite Creatediscretejob Example
   slug: oracle-e-business-suite-creatediscretejob-example
 - key_count: 6
-  name: Oracle E Business Suite Createemployee Example
+  name: Oracle E-Business Suite Createemployee Example
   slug: oracle-e-business-suite-createemployee-example
 - key_count: 6
-  name: Oracle E Business Suite Createjournal Example
+  name: Oracle E-Business Suite Createjournal Example
   slug: oracle-e-business-suite-createjournal-example
 - key_count: 6
-  name: Oracle E Business Suite Createpurchaseorder Example
+  name: Oracle E-Business Suite Createpurchaseorder Example
   slug: oracle-e-business-suite-createpurchaseorder-example
 - key_count: 6
-  name: Oracle E Business Suite Createsalesorder Example
+  name: Oracle E-Business Suite Createsalesorder Example
   slug: oracle-e-business-suite-createsalesorder-example
 - key_count: 6
-  name: Oracle E Business Suite Extractoutboundtransaction Example
+  name: Oracle E-Business Suite Extractoutboundtransaction Example
   slug: oracle-e-business-suite-extractoutboundtransaction-example
 - key_count: 6
-  name: Oracle E Business Suite Getapinvoicebyid Example
+  name: Oracle E-Business Suite Getapinvoicebyid Example
   slug: oracle-e-business-suite-getapinvoicebyid-example
 - key_count: 6
-  name: Oracle E Business Suite Getapinvoices Example
+  name: Oracle E-Business Suite Getapinvoices Example
   slug: oracle-e-business-suite-getapinvoices-example
 - key_count: 6
-  name: Oracle E Business Suite Getarinvoices Example
+  name: Oracle E-Business Suite Getarinvoices Example
   slug: oracle-e-business-suite-getarinvoices-example
 - key_count: 6
-  name: Oracle E Business Suite Getassets Example
+  name: Oracle E-Business Suite Getassets Example
   slug: oracle-e-business-suite-getassets-example
 - key_count: 6
-  name: Oracle E Business Suite Getassignments Example
+  name: Oracle E-Business Suite Getassignments Example
   slug: oracle-e-business-suite-getassignments-example
 - key_count: 6
-  name: Oracle E Business Suite Getbankaccounts Example
+  name: Oracle E-Business Suite Getbankaccounts Example
   slug: oracle-e-business-suite-getbankaccounts-example
 - key_count: 6
-  name: Oracle E Business Suite Getbenefitenrollments Example
+  name: Oracle E-Business Suite Getbenefitenrollments Example
   slug: oracle-e-business-suite-getbenefitenrollments-example
 - key_count: 6
-  name: Oracle E Business Suite Getbillofmaterialbyid Example
+  name: Oracle E-Business Suite Getbillofmaterialbyid Example
   slug: oracle-e-business-suite-getbillofmaterialbyid-example
 - key_count: 6
-  name: Oracle E Business Suite Getbillsofmaterial Example
+  name: Oracle E-Business Suite Getbillsofmaterial Example
   slug: oracle-e-business-suite-getbillsofmaterial-example
 - key_count: 6
-  name: Oracle E Business Suite Getcodeconversions Example
+  name: Oracle E-Business Suite Getcodeconversions Example
   slug: oracle-e-business-suite-getcodeconversions-example
 - key_count: 6
-  name: Oracle E Business Suite Getdeliveries Example
+  name: Oracle E-Business Suite Getdeliveries Example
   slug: oracle-e-business-suite-getdeliveries-example
 - key_count: 6
-  name: Oracle E Business Suite Getdiscretejobbyid Example
+  name: Oracle E-Business Suite Getdiscretejobbyid Example
   slug: oracle-e-business-suite-getdiscretejobbyid-example
 - key_count: 6
-  name: Oracle E Business Suite Getdiscretejobs Example
+  name: Oracle E-Business Suite Getdiscretejobs Example
   slug: oracle-e-business-suite-getdiscretejobs-example
 - key_count: 6
-  name: Oracle E Business Suite Getemployeebyid Example
+  name: Oracle E-Business Suite Getemployeebyid Example
   slug: oracle-e-business-suite-getemployeebyid-example
 - key_count: 6
-  name: Oracle E Business Suite Getemployees Example
+  name: Oracle E-Business Suite Getemployees Example
   slug: oracle-e-business-suite-getemployees-example
 - key_count: 6
-  name: Oracle E Business Suite Getinboundtransactions Example
+  name: Oracle E-Business Suite Getinboundtransactions Example
   slug: oracle-e-business-suite-getinboundtransactions-example
 - key_count: 6
-  name: Oracle E Business Suite Getinventoryitems Example
+  name: Oracle E-Business Suite Getinventoryitems Example
   slug: oracle-e-business-suite-getinventoryitems-example
 - key_count: 6
-  name: Oracle E Business Suite Getjournals Example
+  name: Oracle E-Business Suite Getjournals Example
   slug: oracle-e-business-suite-getjournals-example
 - key_count: 6
-  name: Oracle E Business Suite Getonhandquantities Example
+  name: Oracle E-Business Suite Getonhandquantities Example
   slug: oracle-e-business-suite-getonhandquantities-example
 - key_count: 6
-  name: Oracle E Business Suite Getorganizations Example
+  name: Oracle E-Business Suite Getorganizations Example
   slug: oracle-e-business-suite-getorganizations-example
 - key_count: 6
-  name: Oracle E Business Suite Getoutboundtransactions Example
+  name: Oracle E-Business Suite Getoutboundtransactions Example
   slug: oracle-e-business-suite-getoutboundtransactions-example
 - key_count: 6
-  name: Oracle E Business Suite Getpayments Example
+  name: Oracle E-Business Suite Getpayments Example
   slug: oracle-e-business-suite-getpayments-example
 - key_count: 6
-  name: Oracle E Business Suite Getpayrollruns Example
+  name: Oracle E-Business Suite Getpayrollruns Example
   slug: oracle-e-business-suite-getpayrollruns-example
 - key_count: 6
-  name: Oracle E Business Suite Getpayrolls Example
+  name: Oracle E-Business Suite Getpayrolls Example
   slug: oracle-e-business-suite-getpayrolls-example
 - key_count: 6
-  name: Oracle E Business Suite Getpositions Example
+  name: Oracle E-Business Suite Getpositions Example
   slug: oracle-e-business-suite-getpositions-example
 - key_count: 6
-  name: Oracle E Business Suite Getpurchaseorderbyid Example
+  name: Oracle E-Business Suite Getpurchaseorderbyid Example
   slug: oracle-e-business-suite-getpurchaseorderbyid-example
 - key_count: 6
-  name: Oracle E Business Suite Getpurchaseorders Example
+  name: Oracle E-Business Suite Getpurchaseorders Example
   slug: oracle-e-business-suite-getpurchaseorders-example
 - key_count: 6
-  name: Oracle E Business Suite Getreceipts Example
+  name: Oracle E-Business Suite Getreceipts Example
   slug: oracle-e-business-suite-getreceipts-example
 - key_count: 6
-  name: Oracle E Business Suite Getrequisitions Example
+  name: Oracle E-Business Suite Getrequisitions Example
   slug: oracle-e-business-suite-getrequisitions-example
 - key_count: 6
-  name: Oracle E Business Suite Getroutings Example
+  name: Oracle E-Business Suite Getroutings Example
   slug: oracle-e-business-suite-getroutings-example
 - key_count: 6
-  name: Oracle E Business Suite Getsalesorders Example
+  name: Oracle E-Business Suite Getsalesorders Example
   slug: oracle-e-business-suite-getsalesorders-example
 - key_count: 6
-  name: Oracle E Business Suite Getservicewadl Example
+  name: Oracle E-Business Suite Getservicewadl Example
   slug: oracle-e-business-suite-getservicewadl-example
 - key_count: 6
-  name: Oracle E Business Suite Getsuppliers Example
+  name: Oracle E-Business Suite Getsuppliers Example
   slug: oracle-e-business-suite-getsuppliers-example
 - key_count: 6
-  name: Oracle E Business Suite Gettradingpartnerbyid Example
+  name: Oracle E-Business Suite Gettradingpartnerbyid Example
   slug: oracle-e-business-suite-gettradingpartnerbyid-example
 - key_count: 6
-  name: Oracle E Business Suite Gettradingpartners Example
+  name: Oracle E-Business Suite Gettradingpartners Example
   slug: oracle-e-business-suite-gettradingpartners-example
 - key_count: 6
-  name: Oracle E Business Suite Getwipoperations Example
+  name: Oracle E-Business Suite Getwipoperations Example
   slug: oracle-e-business-suite-getwipoperations-example
 - key_count: 6
-  name: Oracle E Business Suite Importinboundtransaction Example
+  name: Oracle E-Business Suite Importinboundtransaction Example
   slug: oracle-e-business-suite-importinboundtransaction-example
 - key_count: 6
-  name: Oracle E Business Suite Initialize Example
+  name: Oracle E-Business Suite Initialize Example
   slug: oracle-e-business-suite-initialize-example
 - key_count: 6
-  name: Oracle E Business Suite Invokerestmethod Example
+  name: Oracle E-Business Suite Invokerestmethod Example
   slug: oracle-e-business-suite-invokerestmethod-example
 - key_count: 6
-  name: Oracle E Business Suite Issuematerial Example
+  name: Oracle E-Business Suite Issuematerial Example
   slug: oracle-e-business-suite-issuematerial-example
 - key_count: 6
-  name: Oracle E Business Suite Login Example
+  name: Oracle E-Business Suite Login Example
   slug: oracle-e-business-suite-login-example
 - key_count: 6
-  name: Oracle E Business Suite Logout Example
+  name: Oracle E-Business Suite Logout Example
   slug: oracle-e-business-suite-logout-example
 - key_count: 6
-  name: Oracle E Business Suite Updateemployee Example
+  name: Oracle E-Business Suite Updateemployee Example
   slug: oracle-e-business-suite-updateemployee-example
 - key_count: 6
-  name: Oracle E Business Suite Updatepurchaseorder Example
+  name: Oracle E-Business Suite Updatepurchaseorder Example
   slug: oracle-e-business-suite-updatepurchaseorder-example
 - key_count: 17
   name: Supply Chain Delivery Example
@@ -907,7 +936,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Oracle E Business Suite Finops
+  name: Oracle E-Business Suite Finops
   primary_unit: ''
   service_category: ERP / Business Applications
   slug: oracle-e-business-suite-finops
@@ -1486,7 +1515,7 @@ json_structures:
 - name: Manufacturing Wip Operation Structure
   property_count: 15
   slug: manufacturing-wip-operation-structure
-- name: Oracle E Business Suite Structure
+- name: Oracle E-Business Suite Structure
   property_count: 0
   slug: oracle-e-business-suite-structure
 - name: Supply Chain Delivery Structure
@@ -1571,21 +1600,21 @@ modified: '2026-09-16'
 name: Oracle E-Business Suite
 nav: Providers
 network: true
-overview: 'Oracle E-Business Suite publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts Payable API, Accounts Receivable API, Authentication API, and 21 more. Tagged areas include Business Applications, E-Business Suite, Enterprise, ERP, and Oracle.
+overview: 'Oracle E-Business Suite publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Accounts Payable API, Accounts Receivable API, Authentication API, and 21 more. Tagged areas include Business Applications, E-Business Suite, Enterprise, ERP, and Oracle.
 
 
   The Oracle E-Business Suite catalog on APIs.io includes 7 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Oracle E-Business Suite''s developer surface includes authentication, developer portal, documentation, getting-started guide, API reference, support, engineering blog, and 39 more developer resources.'
+  Oracle E-Business Suite''s developer surface includes authentication, developer portal, documentation, getting-started guide, API reference, support, engineering blog, and 44 more developer resources.'
 plans:
-- name: Oracle E Business Suite Plans Pricing
+- name: Oracle E-Business Suite Plans Pricing
   plan_count: 4
   slug: oracle-e-business-suite-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 3
-  name: Oracle E Business Suite Rate Limits
+  name: Oracle E-Business Suite Rate Limits
   slug: oracle-e-business-suite-rate-limits
 rules:
 - authorship: generated
@@ -1613,9 +1642,26 @@ rules:
   slug: oracle-e-business-suite-spectral-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.21
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 67.5
     catalog_earned_first_party: 0.0
     catalog_gap: 47.5
@@ -1623,13 +1669,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 13.6
-    contract_quality: 65.9
+    contract_quality: 73.8
     developer_ergonomics: 82.1
     discoverability: 71.4
-    operational_transparency: 42.1
-  previous_composite: 58.4
+    operational_transparency: 40.5
+  previous_composite: 60.2
   provenance:
     agentic_access: derived
     contracts:
@@ -1642,9 +1688,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1652,11 +1698,11 @@ score:
 screenshot: https://apis.io/screenshots/oracle-e-business-suite/oracle-e-business-suite-2026-06-20T191127.png
 security:
 - kind: authentication
-  name: Oracle E Business Suite Authentication
+  name: Oracle E-Business Suite Authentication
   slug: oracle-e-business-suite-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Oracle E Business Suite Domain Security
+  name: Oracle E-Business Suite Domain Security
   slug: oracle-e-business-suite-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: oracle-e-business-suite

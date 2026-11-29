@@ -15,21 +15,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.bokio.se/v1
@@ -390,6 +395,31 @@ common:
   title: ''
   type: Website
   url: https://bokio.se/
+- group: commercial
+  href: https://artifacts.apis.io/bokio/terms/bokio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bokio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bokio/privacy/bokio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bokio-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/bokio/deprecation/bokio-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/bokio-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bokio/eligibility/bokio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bokio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bokio/data-license/bokio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bokio-data-license.yml
 created: '2026-07-17'
 description: Bokio is a Swedish cloud accounting and bookkeeping platform (a Visma company) for small businesses, sole traders and their accountants, combining automated bookkeeping, invoicing, a business bank account and financial reporting. Its public REST API is split into a Company API (journal entries, invoices, credit notes, customers, items, suppliers and supplier invoices, uploads, bank payments, chart of accounts, fiscal years and SIE export) and a General API that handles OAuth 2.0 token issuance and connection management for public multi-tenant integrations. Authentication is OAuth 2.0 (authorization code and client credentials) with 24 fine-grained resource:action scopes; the API uses URI-path versioning (v1), page-number pagination, per-token rate limits and a documented deprecation, brownout and sunset lifecycle.
 finops:
@@ -406,18 +436,18 @@ modified: '2026-07-18'
 name: Bokio
 nav: Providers
 network: true
-overview: 'Bokio publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Bank Payments API, Chart Of Accounts API, and 13 more. Tagged areas include Company, Fintech, Accounting, Bookkeeping, and Invoicing.
+overview: 'Bokio publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Authorization API, Bank Payments API, Chart Of Accounts API, and 13 more. Tagged areas include Company, Fintech, Accounting, Bookkeeping, and Invoicing.
 
 
   The Bokio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bokio''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Bokio''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
 - name: Bokio Plans Pricing
   plan_count: 4
   slug: bokio-plans-pricing
-random_paper: 4
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 112
@@ -438,22 +468,39 @@ scopes:
   summary_line: 24 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 58.6
+  composite: 59.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 19.5
+      score: 39.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.45
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.4
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 52.4
+    contract_quality: 57.1
     developer_ergonomics: 57.7
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -462,7 +509,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 55.2
+  previous_composite: 59.4
   provenance:
     conformance: derived
     contracts:
@@ -478,8 +525,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

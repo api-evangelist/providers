@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,105 +43,303 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 40
+- acting_count: 22
   human_in_the_loop: 0
   name: Skribble Agentic Access
-  operation_count: 88
+  operation_count: 54
   slug: skribble-agentic-access
-  summary_line: 88 operations · 40 acting
+  summary_line: 54 operations · 22 acting
 api_count: 3
 apis:
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints for authentication, authorization, and user access management.
   name: Skribble Access API
+  phrasing_intents:
+  - id: accessLogin
+    intent: Get an access token for the API
+    question: How do I get an access token to call the Skribble API?
+  phrasing_ops: 1
   slug: skribble-access-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints providing extra metadata or supplementary details for documents.
   name: Skribble Additional Information API
+  phrasing_intents:
+  - id: getInfosValidation
+    intent: Get the validation of a document
+    question: What does the validation of a signed document say about its status?
+  - id: getInfosSigners
+    intent: Get the signers of a document
+    question: Who signed a document and when?
+  - id: getInfosFormat
+    intent: Get the format of a document
+    question: What format was a document submitted in?
+  phrasing_ops: 3
   slug: skribble-additional-information-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints for managing account credits, billing information, and payment operations.
   name: Skribble Billing and Credits API
+  phrasing_intents:
+  - id: getBillingCreditsInfos
+    intent: List credit usage by endpoint
+    question: Which endpoints consume the most billing credits?
+  - id: getBillingCreditsUsage
+    intent: Show current credit usage
+    question: How many credits have I used so far this billing period?
+  - id: getBillingCreditsInvoiced
+    intent: Get invoiced credit details
+    question: How many credits did I get invoiced for last billing period?
+  phrasing_ops: 3
   slug: skribble-billing-and-credits-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints for uploading and managing documents.
   name: Skribble Document API
+  phrasing_intents:
+  - id: uploadDocument
+    intent: Upload a document
+    question: How do I upload a PDF so I can sign it?
+  - id: getDocuments
+    intent: List accessible documents
+    question: Which documents can I access across my account?
+  - id: getDocumentMetadata
+    intent: Get a document's metadata
+    question: What title and status does a document have?
+  - id: deleteDocument
+    intent: Delete a document
+    question: How do I delete a document I no longer need?
+  - id: getDocumentContent
+    intent: Download a document's content
+    question: Can I download the signed PDF of a document?
+  - id: getDocumentPreview
+    intent: Get a page preview of a document
+    question: Can I see a thumbnail of a page in an uploaded PDF?
+  phrasing_ops: 6
   slug: skribble-document-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints for retrieving, checking status, and downloading identification evidence collected during identification.
   name: Skribble Identification API
+  phrasing_intents:
+  - id: getIdentificationEvidenceStatus
+    intent: Check a signer's ID evidence status
+    question: Has the signer's ID evidence been submitted yet?
+  - id: getIdentificationEvidenceJSON
+    intent: Get a signer's ID evidence as JSON
+    question: Can I download the full JSON record of a signer's ID evidence?
+  - id: getIdentificationEvidenceFiles
+    intent: Download a signer's ID evidence files as ZIP
+    question: Can I download all the ID documents a signer submitted as a ZIP?
+  - id: getIdentificationEvidenceJWT
+    intent: Get the JWT for a signer's ID evidence
+    question: Can I verify a signer's ID evidence cryptographically with a JWT?
+  phrasing_ops: 4
   slug: skribble-identification-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints for monitoring system health.
   name: Skribble Monitoring API
+  phrasing_intents:
+  - id: getSystemHealth
+    intent: Check Skribble API system health
+    question: Is the Skribble API up and responding right now?
+  phrasing_ops: 1
   slug: skribble-monitoring-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints for signature activity reporting.
   name: Skribble Report API
+  phrasing_intents:
+  - id: getActivitiesSignaturesByBusiness
+    intent: Get signature activities for a business
+    question: Which documents were signed by my business members in a date range?
+  phrasing_ops: 1
   slug: skribble-report-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints for generating, retrieving, and managing reports related to document processing.
   name: Skribble Reports API
+  phrasing_intents:
+  - id: getSkribbleReport
+    intent: Download a Skribble validation report PDF
+    question: How do I get the signed Skribble validation report as a PDF?
+  - id: getReportsETSI
+    intent: Download the ETSI XML validation report
+    question: Where is the ETSI TS 119 102-2 XML validation report?
+  phrasing_ops: 2
   slug: skribble-reports-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints for applying electronic seals to documents.
   name: Skribble Seal API
+  phrasing_intents:
+  - id: sealDocument
+    intent: Seal a document with a legal entity signature
+    question: How do I affix an electronic seal to a document in one call?
+  phrasing_ops: 1
   slug: skribble-seal-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints for the Send-To signing flow.
   name: Skribble Send To API
+  phrasing_intents:
+  - id: createSendTo
+    intent: Start a signing request for a PDF
+    question: How do I send a PDF out for signature with a title?
+  - id: trackSendTo
+    intent: Track a signing request
+    question: Has the recipient claimed my Send-To request?
+  - id: downloadSendTo
+    intent: Download a signed or open signing request
+    question: Can I download the PDF that was sent for signature?
+  - id: deleteSendTo
+    intent: Delete a signing request
+    question: How do I cancel a signing request before it is claimed?
+  phrasing_ops: 4
   slug: skribble-sendto-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints for creating and managing signature requests.
   name: Skribble Signature API
+  phrasing_intents:
+  - id: createSignatureRequest
+    intent: Create a signature request
+    question: How do I send a document out for signature with Skribble?
+  - id: initiateSignatureRequest
+    intent: Invite signers and start signing
+    question: How do I send out the signing invitations for a signature request?
+  - id: getSignatureRequestDetails
+    intent: Get a signature request
+    question: What is the status of a signature request?
+  - id: deleteSignatureRequest
+    intent: Delete a signature request
+    question: Can I delete a signature request that is still open?
+  - id: withdrawSignatureRequest
+    intent: Withdraw a signature request
+    question: How do I withdraw a signature request because the signing is no longer needed?
+  - id: addDocumentInSignatureRequest
+    intent: Add a document to a draft signature request
+    question: How do I attach an extra document to a signature request that is still a draft?
+  - id: deleteDocumentInSignatureRequest
+    intent: Remove a document from a signature request
+    question: How do I remove a document from a signature request?
+  phrasing_ops: 7
   slug: skribble-signature-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints for managing attachments on a signature request.
   name: Skribble Signature Attachment API
+  phrasing_intents:
+  - id: createSignatureAttachment
+    intent: Attach a document to a signature request
+    question: How do I add a Terms & Conditions document to a signature request?
+  - id: getSignatureAttachmentContent
+    intent: Download a signature request attachment
+    question: Can I download the document I attached to a signature request?
+  - id: deleteSignatureAttachment
+    intent: Remove an attachment from a signature request
+    question: How do I delete an attachment I uploaded to a signature request?
+  phrasing_ops: 3
   slug: skribble-signature-attachment-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints for handling signature requests and callbacks.
   name: Skribble Signature Handling API
+  phrasing_intents:
+  - id: getSignatureRequest
+    intent: List signature requests
+    question: Which signature requests have I sent out?
+  - id: updateSignatureRequest
+    intent: Update a signature request
+    question: Can I change the message or signers on a signature request after it's sent?
+  - id: bulkGetSignatureRequests
+    intent: Fetch multiple signature requests in one call
+    question: Can I fetch several signature requests by ID in a single call?
+  - id: getSignatureRequestDetails
+    intent: Get one signature request
+    question: What are the details of a specific signature request?
+  - id: remindSignatureRequest
+    intent: Remind open signers of a signature request
+    question: Can I send a manual reminder to people who haven't signed a document yet?
+  - id: deleteSignatureRequestExpiresAt
+    intent: Clear a draft signature request's expiry
+    question: Can I remove the expiry date from a signature request still in draft?
+  - id: getSignatureReport
+    intent: Download a signature request's report
+    question: Where do I get a legally valid report of a signature request?
+  - id: getSignatureRequestCallbacks_v3
+    intent: Check callback execution for a signature request
+    question: Has the callback fired for a signature request I created?
+  phrasing_ops: 8
   slug: skribble-signature-handling-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints for managing observers on a signature request.
   name: Skribble Signature Observer API
+  phrasing_intents:
+  - id: addSignatureObserver
+    intent: Add an observer to a signature request
+    question: Can I add someone to a signature request who doesn't sign but gets email updates?
+  - id: listSignatureObservers
+    intent: List observers on a signature request
+    question: Who is watching a signature request without signing it?
+  - id: getSignatureObserver
+    intent: Get one observer on a signature request
+    question: What are the details of a single observer on a signature request?
+  - id: deleteSignatureObserver
+    intent: Remove an observer from a signature request
+    question: Can I stop an observer from watching a signature request?
+  phrasing_ops: 4
   slug: skribble-signature-observer-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints for managing signers on a signature request.
   name: Skribble Signature Signer API
+  phrasing_intents:
+  - id: addSignatureSigner
+    intent: Invite an individual signer to a signature request
+    question: How do I invite a person to sign a document without a Skribble account?
+  - id: removeSignatureSigner
+    intent: Remove a signer from a signature request
+    question: How do I take a signer off a signature request?
+  phrasing_ops: 2
   slug: skribble-signature-signer-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints for user information and signature quality queries.
   name: Skribble User API
+  phrasing_intents:
+  - id: getUserSignatureQualities
+    intent: Get a user's effective signature quality
+    question: Which signature quality will a user actually sign with?
+  phrasing_ops: 1
   slug: skribble-user-api
 - baseURL: https://api.skribble.com/v2
   baseurl_source: declared
   description: Endpoints to validate documents, data formats, and signatures.
   name: Skribble Validation API
+  phrasing_intents:
+  - id: postValidateDocument
+    intent: Validate signatures in a signed PDF or XML
+    question: How do I check that a signed PDF has valid signatures?
+  - id: postValidateSignature
+    intent: Validate a signature without the signed content
+    question: Can I verify a CMS or CAdES signature without the original signed file?
+  - id: deleteValidation
+    intent: Delete a signature validation
+    question: How do I clean up a signature validation I no longer need?
+  phrasing_ops: 3
   slug: skribble-validation-api
-artifact_total: 49
+artifact_total: 60
 common:
 - group: agent
   href: https://artifacts.apis.io/skribble/agentic-access/skribble-agentic-access.yml
@@ -339,16 +540,62 @@ common:
   title: ''
   type: DomainSecurity
   url: security/skribble-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/skribble/terms/skribble-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/skribble-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/skribble/privacy/skribble-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/skribble-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/skribble/eligibility/skribble-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/skribble-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/skribble/ai-preferences/skribble-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/skribble-ai-preferences.yml
 created: '2026-10-18'
 description: Skribble (Skribble AG) is a Swiss electronic signature provider offering simple (SES/EES), advanced (AES/FES) and qualified (QES) electronic signatures that are legally valid under Swiss ZertES and EU eIDAS law, hosted in Switzerland and GDPR-compliant. Beyond its web app, Skribble publishes a developer portal at api.docs.skribble.com documenting the Sign API v2 (stable), Sign API v3 (preview, with draft workflows and multi-document requests) and the Validation API v1 for verifying signed PDFs and certificates.
+finops:
+- has_sources: true
+  method: derived
+  name: Skribble Finops
+  primary_unit: seat
+  service_category: ''
+  slug: skribble-finops
+  template: false
 image: https://images.prismic.io/covebe/aUkWynNYClf9okDs_ThumbnailHomeEN.webp?auto=format,compress&rect=0,0,2400,1260&w=1200&h=630
 json_schemas:
+- name: Activities Signatures by Business Response
+  property_count: 5
+  slug: skribble-activities-signatures-response
 - name: BillingCreditInfos
   property_count: 2
   slug: skribble-billing-credit-infos
 - name: BillingCreditUsage
   property_count: 4
   slug: skribble-billing-credit-usage
+- name: Create Seal Request
+  property_count: 4
+  slug: skribble-create-seal-request
+- name: Create Seal Response
+  property_count: 1
+  slug: skribble-create-seal-response
+- name: Create Send-To Request
+  property_count: 2
+  slug: skribble-create-send-to-request
+- name: Create Send-To Response
+  property_count: 3
+  slug: skribble-create-send-to-response
+- name: Signature Observer
+  property_count: 1
+  slug: skribble-create-signature-observer-request
 - name: Create Signature Request
   property_count: 0
   slug: skribble-create-signature-request
@@ -364,6 +611,9 @@ json_schemas:
 - name: LoginRequest
   property_count: 2
   slug: skribble-login-request
+- name: SignatureObserverResponse
+  property_count: 0
+  slug: skribble-signature-observer-response
 - name: SignatureRecipient
   property_count: 0
   slug: skribble-signature-recipient
@@ -379,9 +629,18 @@ json_schemas:
 - name: SignatureValidationResponse
   property_count: 8
   slug: skribble-signature-validation-response
+- name: System Health Response
+  property_count: 2
+  slug: skribble-system-health-response
+- name: TrackSendToResponse
+  property_count: 3
+  slug: skribble-track-send-to-response
 - name: Update Signature Request
   property_count: 15
   slug: skribble-update-signature-request
+- name: User Signature Qualities Response
+  property_count: 4
+  slug: skribble-user-signature-qualities-response
 - name: ValidationInfosResponse
   property_count: 3
   slug: skribble-validation-infos-response
@@ -395,18 +654,18 @@ modified: '2026-10-18'
 name: Skribble
 nav: Providers
 network: true
-overview: 'Skribble publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Additional Information API, Billing and Credits API, and 14 more. Tagged areas include Company, E-Signature, Digital Signature, Qualified Electronic Signature, and Signature Validation.
+overview: 'Skribble publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Access API, Additional Information API, Billing and Credits API, and 14 more. Tagged areas include Company, E-Signature, Digital Signature, Qualified Electronic Signature, and Signature Validation.
 
 
   The Skribble catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Skribble''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 36 more developer resources.'
+  Skribble''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 40 more developer resources.'
 plans:
 - name: Skribble Plans Pricing
   plan_count: 4
   slug: skribble-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Skribble Rate Limits
@@ -430,23 +689,40 @@ scopes:
   slug: skribble-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 59.6
+  band: exemplar
+  composite: 74.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.52
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 89.8
+    artifact_dirs: 44
+    catalog_earned: 92.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 25.3
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.4
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 68.7
-    developer_ergonomics: 50.6
-    discoverability: 79.5
-    operational_transparency: 52.6
+    contract_quality: 78.1
+    developer_ergonomics: 73.2
+    discoverability: 91.1
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -461,7 +737,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 71.0
+  previous_composite: 73.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -481,10 +757,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

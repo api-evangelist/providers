@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The REST API behind the tvScientific Campaign Management UI, named by tvScientific's own status page as the "Campaign Management API" component running at api.tvscientific.app. Two major versions serv
@@ -133,6 +137,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/tvscientific-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/tvscientific/terms/tvscientific-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tvscientific-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tvscientific/privacy/tvscientific-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tvscientific-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tvscientific/compliance/tvscientific-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tvscientific-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tvscientific/eligibility/tvscientific-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tvscientific-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tvscientific/data-license/tvscientific-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tvscientific-data-license.yml
 created: '2026-07-17'
 description: 'tvScientific is a connected-TV (CTV) advertising platform for performance marketers, pairing premium streaming-TV inventory with AI-powered bidding and optimization and outcome-based measurement so brands can run television campaigns against measurable goals like sales, app installs, and site traffic. It positions itself on "premium inventory, AI-powered optimization, and radical transparency," and offers a self-serve buying platform plus an academy and reporting resources for advertisers and agencies. Originally surfaced as a portfolio company of Norwest Venture Partners, it now brands itself "tvScientific by Pinterest" after Pinterest completed its acquisition of the company in February 2026. tvScientific runs a real Campaign Management REST API at api.tvscientific.app — named as a component on its own status page — whose v1 and v2 version roots publicly enumerate 50 resource collections covering campaigns, line items, creatives, audiences, targeting, bid strategies, billing
   and accounts. It publishes no developer program around it: no portal, no API reference, no OpenAPI or GraphQL contract, no SDK, no CLI, and no MCP or agent surface. Every collection but one is credentialed, both documentation hosts sit behind a customer login, and the machine-readable operational signal is limited to an Atlassian Statuspage API and a first-party Google Tag Manager measurement pixel.'
@@ -145,21 +174,32 @@ network: true
 overview: 'Tvscientific is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, Connected TV, CTV, and Streaming.
 
 
-  Tvscientific''s developer surface includes engineering blog, getting-started guide, support, and 17 more developer resources.'
+  Tvscientific''s developer surface includes engineering blog, getting-started guide, support, and 22 more developer resources.'
 plans:
 - name: Tvscientific Plans Pricing
   plan_count: 0
   slug: tvscientific-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Tvscientific Rate Limits
   slug: tvscientific-rate-limits
 score:
   band: emerging
-  composite: 23.7
+  composite: 24.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 25.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.89
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -167,13 +207,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 23.7
+    operational_transparency: 28.6
+  previous_composite: 24.9
   provenance:
     conformance: first-party
   regulatory:
@@ -181,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.0
-  scored_at: '2026-11-06'
+  score: 61.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -55,51 +59,182 @@ apis:
   baseurl_source: declared
   description: Manage API keys for your clients.
   name: Azupay API Keys API
+  phrasing_intents:
+  - id: apiKeysProvision
+    intent: Create API keys for a sub-merchant
+    question: How do I generate new API keys for a sub-merchant?
+  - id: getApiKeys
+    intent: List API keys for a sub-merchant
+    question: Which API keys have been provisioned for my sub-merchant?
+  - id: getApiKey
+    intent: Get one API key
+    question: What permissions does a specific API key have?
+  - id: updateApiKeys
+    intent: Enable or disable an API key
+    question: Can I deactivate an API key that leaked?
+  - id: enableClientOAuth2
+    intent: Enable OAuth2 for a client
+    question: How do I turn on OAuth2 for a sub-merchant?
+  - id: getClientOAuth2
+    intent: Get a client's OAuth2 configuration
+    question: What OAuth2 settings are configured for a sub-merchant?
+  phrasing_ops: 6
   slug: azupay-api-keys-api
 - baseURL: https://api.azupay.com.au/v1
   baseurl_source: declared
   description: Fetch transaction, billing and other reports.
   name: Azupay Billing and Transaction Reports API
+  phrasing_intents:
+  - id: getReport
+    intent: List billing reports for a month or date range
+    question: Which billing reports are available for a given month?
+  - id: downloadReport
+    intent: Get a download link for a billing report
+    question: How do I download a billing report once I have its ID?
+  phrasing_ops: 2
   slug: azupay-billing-and-transaction-reports-api
 - baseURL: https://api.azupay.com.au/v1
   baseurl_source: declared
   description: Before you submit a Payment you can validate if the PayID or BSB account of the recipient exists and is eligible to receive payments.
   name: Azupay Check Accounts API
+  phrasing_intents:
+  - id: checkAccountDetails
+    intent: Confirm a payee's BSB and account details
+    question: How do I confirm a payee's BSB and account number match their name?
+  - id: enquireAccount
+    intent: Check if a BSB can receive NPP or PayTo payments
+    question: Can I send an NPP or PayTo payment to this BSB?
+  - id: checkPayID
+    intent: Check a PayID's registration and payment status
+    question: Is a PayID registered and able to accept NPP payments?
+  phrasing_ops: 3
   slug: azupay-check-accounts-api
 - baseURL: https://api.azupay.com.au/v1
   baseurl_source: declared
   description: Would let you manage clients
   name: Azupay Clients API
+  phrasing_intents:
+  - id: createClient
+    intent: Create a sub-client
+    question: How do I add a new sub-client to my account?
+  - id: deleteClient
+    intent: Disable a sub-client
+    question: How do I disable a sub-client I no longer use?
+  - id: getClientLowBalanceAlertEmailAddresses
+    intent: Get a client's low balance alert emails
+    question: Who gets emailed when a sub-client's balance runs low?
+  - id: updateClientLowBalanceAlertEmailAddresses
+    intent: Set a client's low balance alert emails
+    question: How do I change who gets notified when a sub-client's balance is low?
+  - id: getClientLowBalanceAlertThreshold
+    intent: Get a client's low balance alert threshold
+    question: At what balance does a sub-client start getting low balance alerts?
+  - id: updateClientLowBalanceAlertThreshold
+    intent: Set a client's low balance alert threshold
+    question: How do I change the balance level that triggers low balance alerts?
+  phrasing_ops: 6
   slug: azupay-clients-api
 - baseURL: https://api.azupay.com.au/v1
   baseurl_source: declared
   description: Obtain current dollar balances for Azupay products
   name: Azupay Current Balances API
+  phrasing_intents:
+  - id: getBalance
+    intent: Get my current account balance
+    question: What is my current Azupay account balance?
+  phrasing_ops: 1
   slug: azupay-current-balances-api
 - baseURL: https://api.azupay.com.au/v1
   baseurl_source: declared
   description: This API allows you to request Payments using mandates.
   name: Azupay Payment Agreement API
+  phrasing_intents:
+  - id: createPaymentAgreement
+    intent: Create a payment agreement
+    question: How do I set up a recurring payment agreement?
+  - id: createPaymentAgreementAmendment
+    intent: Amend a payment agreement
+    question: How do I change the terms of an existing payment agreement?
+  - id: changeStatusOfPaymentAgreement
+    intent: Change a payment agreement's status
+    question: How do I activate or deactivate a payment agreement?
+  - id: searchPaymentAgreement
+    intent: Search payment agreements
+    question: Which payment agreements match a contract?
+  - id: createOrUpdatePaymentScheduler
+    intent: Create or amend a payment agreement scheduler
+    question: How do I set up a recurring schedule on a payment agreement?
+  - id: getPaymentScheduler
+    intent: Get a payment agreement's scheduler
+    question: What schedule is a payment agreement on?
+  phrasing_ops: 6
   slug: azupay-payment-agreement-api
 - baseURL: https://api.azupay.com.au/v1
   baseurl_source: declared
   description: This API generates a link to a one-time UX experience that enables payers to create and approve a PayTo Agreement, facilitating the setup of recurring payments through the Payment Initiation API or ba
   name: Azupay Payment Agreement Request API
+  phrasing_intents:
+  - id: createPaymentAgreementRequest
+    intent: Request a payment agreement
+    question: How do I ask a customer to agree to a recurring payment?
+  phrasing_ops: 1
   slug: azupay-payment-agreement-request-api
 - baseURL: https://api.azupay.com.au/v1
   baseurl_source: declared
   description: This API allows you to make outbound payments to PayID or NPP enabled BSB accounts.
   name: Azupay Payment API
+  phrasing_intents:
+  - id: getPayment
+    intent: Check a payment's status
+    question: Has the payment I made to a PayID actually settled?
+  - id: makePayment
+    intent: Pay a PayID or BSB/Account Number
+    question: How do I pay someone using their PayID?
+  - id: searchPayment
+    intent: Search payments
+    question: Which payments have I made over a period?
+  phrasing_ops: 3
   slug: azupay-payment-api
 - baseURL: https://api.azupay.com.au/v1
   baseurl_source: declared
   description: This API allows you to initiate Payments using mandates.
   name: Azupay Payment Initiation API
+  phrasing_intents:
+  - id: getPaymentInitiation
+    intent: Get a PayTo payment initiation
+    question: How do I look up a PayTo payment initiation by its ID?
+  - id: makePaymentInitiation
+    intent: Initiate a PayTo payment
+    question: How do I send a PayTo payment to a recipient?
+  - id: refundPaymentInitation
+    intent: Refund a PayTo payment
+    question: How do I refund a PayTo payment?
+  - id: searchPaymentInitiation
+    intent: Search PayTo payment initiations
+    question: Which PayTo payments match a search?
+  phrasing_ops: 4
   slug: azupay-payment-initiation-api
 - baseURL: https://api.azupay.com.au/v1
   baseurl_source: declared
   description: This API allows your customers to make payments using PayID on your website, mobile app or over the counter.
   name: Azupay Payment Request API
+  phrasing_intents:
+  - id: createPayIdPaymentRequest
+    intent: Create a payment request for a PayID
+    question: How do I ask a customer to pay me by PayID?
+  - id: deletePaymentRequest
+    intent: Delete a payment request and deregister its PayID
+    question: How do I cancel a payment request and free up its PayID?
+  - id: getPaymentRequest
+    intent: Check whether a customer paid a payment request
+    question: Has my customer paid the payment request I sent them?
+  - id: refundPaymentRequest
+    intent: Refund a settled payment request
+    question: How do I refund money to a customer after their payment request settled?
+  - id: searchPaymentRequest
+    intent: Search payment requests
+    question: Which payment requests have I sent?
+  phrasing_ops: 5
   slug: azupay-payment-request-api
 artifact_total: 72
 asyncapis:
@@ -354,6 +489,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/azupay/terms/azupay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/azupay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/azupay/privacy/azupay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/azupay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/azupay/eligibility/azupay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/azupay-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/azupay/data-license/azupay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/azupay-data-license.yml
 created: '2026-07-24'
 description: 'Azupay is an Australian real-time payments company that moves money over the New Payments Platform (NPP), the account-to-account rails operated by Australian Payments Plus. It is API-first: merchants and platforms embed Azupay to receive payments via PayID (AzupayId), send outbound payments to a PayID or BSB/account number (AzupayOut), and collect recurring or on-demand debits through PayTo mandates and payment agreements (AzupayTo). Azupay also offers Confirmation of Payee (CoP) account checks and PayID enquiry to reduce misdirected-payment and fraud risk, batch/file (ABA and SFTP) processing for bulk payouts and collections, reporting, balance management, sub-client and API-key management, and hosted UX apps (Pay by Bank, Disbursements, Subscriptions). Its public developer portal documents a REST API at api.azupay.com.au/v1 with a UAT environment, authenticated by API key (secret and distributable keys in the Authorization header) with OAuth 2.0 client-credentials available
   as an additional server-to-server option, plus webhooks for asynchronous payment status. Home market is Australia; the surface is genuinely self-serve and documented, though production access and some capabilities (sub-clients, OAuth2) are enabled per client by Azupay.'
@@ -503,18 +658,18 @@ modified: '2026-07-24'
 name: Azupay
 nav: Providers
 network: true
-overview: 'Azupay publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Billing and Transaction Reports API, Check Accounts API, and 7 more. Tagged areas include Payments, Australia, Real-Time Payments, Account-to-Account, and New Payments Platform.
+overview: 'Azupay publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including API Keys API, Billing and Transaction Reports API, Check Accounts API, and 7 more. Tagged areas include Payments, Australia, Real-Time Payments, Account-to-Account, and New Payments Platform.
 
 
   The Azupay catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Azupay''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, changelog, pricing, and 42 more developer resources.'
+  Azupay''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, changelog, pricing, and 46 more developer resources.'
 plans:
 - name: Azupay Plans Pricing
   plan_count: 3
   slug: azupay-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Azupay Rate Limits
@@ -539,22 +694,39 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 63.5
+  composite: 64.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 20.4
+      score: 36.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 59.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.02
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 46
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 69.1
     contract_governance: 22.0
-    contract_quality: 70.2
+    contract_quality: 70.4
     developer_ergonomics: 55.4
-    discoverability: 78.6
-    operational_transparency: 42.1
+    discoverability: 89.3
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -562,7 +734,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 63.3
+  previous_composite: 64.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -579,8 +751,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 36.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

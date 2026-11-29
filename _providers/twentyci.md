@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Twentyci Agentic Access
+  name: TwentyCi Agentic Access
   operation_count: 58
   slug: twentyci-agentic-access
   summary_line: 58 operations · 6 acting
@@ -261,6 +265,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/twentyci
+- group: other
+  href: https://artifacts.apis.io/twentyci/privacy/twentyci-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/twentyci-privacy-policy.yml
 created: '2026-07-26'
 description: TwentyCi is a United Kingdom residential property data and home-mover intelligence company. It aggregates roughly 31.5 million UK addresses and tens of billions of data points from hundreds of primary sources into the DOMUS property database, and sells that data to estate agents, lenders, insurers, conveyancers, house builders, retailers and media agencies through the TwentyCi, TwentyEA and TwentyConvey brands. In the UK value chain it sits on the data-supply side rather than the listing side - there is no UK MLS, listings are controlled by the Rightmove and Zoopla portals, and TwentyCi is one of the private aggregators that resells transaction, valuation and home-mover signal on top of that closed market. Its API posture is honest but commercial - TwentyAPI is a genuine RESTful v2 API at https://api.twentyci.co.uk/api/v2 with a live, publicly readable documentation portal covering roughly 57 documented operations across properties, AVM valuation, transaction triggers, agent
   performance, address matching, schools, housing market metrics and retail propensity - but every endpoint returns 401 without a TwentyCi-issued OAuth 2.0 bearer token, there is no self-serve signup, no published pricing, and the specification download TwentyCi advertises at https://api.twentyci.co.uk/docs/v2/spec.json returns HTTP 404. Access is sales-led and partner-only. RESO is entirely absent - the UK has no MLS or RESO regime and TwentyCi identifies property by UPRN, the Ordnance Survey/GeoPlace Unique Property Reference Number, rather than by any RESO Universal Property Identifier.
@@ -270,14 +279,14 @@ modified: '2026-07-26'
 name: TwentyCi
 nav: Providers
 network: true
-overview: 'TwentyCi publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address Match API, Agent Performance API, Authorisation API, and 6 more. Tagged areas include Real Estate, United Kingdom, PropTech, Property Data, and Valuation.
+overview: 'TwentyCi publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Address Match API, Agent Performance API, Authorisation API, and 6 more. Tagged areas include Real Estate, United Kingdom, PropTech, Property Data, and Valuation.
 
 
   The TwentyCi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TwentyCi''s developer surface includes authentication, code examples, documentation, API reference, getting-started guide, engineering blog, and 29 more developer resources.'
-random_paper: 23
+  TwentyCi''s developer surface includes authentication, code examples, documentation, API reference, getting-started guide, engineering blog, and 30 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -292,15 +301,32 @@ rules:
     warn: 9
   slug: twentyci-rules
 scopes:
-- name: Twentyci Scopes
+- name: TwentyCi Scopes
   scope_count: 1
   slug: twentyci-scopes
   summary_line: 1 scope · password
 score:
   band: thin
-  composite: 34.2
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.31
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 46.5
     catalog_earned_first_party: 5.0
     catalog_gap: 68.5
@@ -308,12 +334,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 47.0
-    contract_quality: 16.4
+    contract_quality: 18.5
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -322,7 +348,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 34.2
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -338,9 +364,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -348,11 +374,11 @@ score:
 screenshot: https://apis.io/screenshots/twentyci/twentyci-2026-09-02T164620.png
 security:
 - kind: authentication
-  name: Twentyci Authentication
+  name: TwentyCi Authentication
   slug: twentyci-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Twentyci Domain Security
+  name: TwentyCi Domain Security
   slug: twentyci-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 6

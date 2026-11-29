@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.3
-  scored_at: '2026-11-06'
+  score: 49.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 25
   human_in_the_loop: 0
-  name: Craft Io Agentic Access
-  operation_count: 27
+  name: Craft.io Agentic Access
+  operation_count: 58
   slug: craft-io-agentic-access
-  summary_line: 27 operations · 5 acting
+  summary_line: 58 operations · 25 acting
 api_count: 1
 apis:
 - description: REST API providing access to workspace data including work items, custom fields, terminology, initiatives, products, epics, features, and stories within Craft.io product workspaces.
@@ -188,21 +192,21 @@ created: '2026-06-13'
 description: Craft.io is a product management platform with a REST API for managing product backlog, specifications, OKRs, roadmaps, and customer feedback across product teams. The public API provides enterprise customers programmatic access to workspace, portfolio, and feedback portal data, enabling integration with BI tools and organizational communication channels.
 examples:
 - key_count: 43
-  name: Craft Io Getitemflat 200 Example
+  name: Craft.io Getitemflat 200 Example
   slug: craft-io-getitemflat-200-example
 - key_count: 2
-  name: Craft Io Getitemsflat 200 Example
+  name: Craft.io Getitemsflat 200 Example
   slug: craft-io-getitemsflat-200-example
 - key_count: 3
-  name: Craft Io Postidea 200 Example
+  name: Craft.io Postidea 200 Example
   slug: craft-io-postidea-200-example
 - key_count: 3
-  name: Craft Io Postplainidea 200 Example
+  name: Craft.io Postplainidea 200 Example
   slug: craft-io-postplainidea-200-example
 finops:
 - has_sources: false
   method: generated
-  name: Craft Io Finops
+  name: Craft.io Finops
   primary_unit: ''
   service_category: ''
   slug: craft-io-finops
@@ -370,7 +374,7 @@ modified: '2026-06-13'
 name: Craft.io
 nav: Providers
 network: true
-overview: 'Craft.io publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Workspace API, Portfolio API, Feedback Portal API, and 7 more. Tagged areas include Product Management, Roadmaps, OKRs, Backlog, and Feedback.
+overview: 'Craft.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Workspace API, Portfolio API, Feedback Portal API, and 7 more. Tagged areas include Product Management, Roadmaps, OKRs, Backlog, and Feedback.
 
 
   The Craft.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -378,13 +382,13 @@ overview: 'Craft.io publishes 10 API contracts indexed on the [APIs.io](https://
 
   Craft.io''s developer surface includes authentication, documentation, engineering blog, pricing, and 11 more developer resources.'
 plans:
-- name: Craft Io Plans Pricing
+- name: Craft.io Plans Pricing
   plan_count: 3
   slug: craft-io-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Craft Io Rate Limits
+  name: Craft.io Rate Limits
   slug: craft-io-rate-limits
 rules:
 - authorship: generated
@@ -400,7 +404,24 @@ rules:
   slug: craft-io-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.4
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 36.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.97
   coverage:
     artifact_dirs: 22
     catalog_earned: 51.3
@@ -408,15 +429,15 @@ score:
     catalog_gap: 63.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 58.4
+    contract_quality: 69.3
     developer_ergonomics: 23.8
-    discoverability: 68.3
-    operational_transparency: 21.1
-  previous_composite: 33.9
+    discoverability: 75.0
+    operational_transparency: 19.0
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     contracts:
@@ -430,9 +451,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -440,11 +461,11 @@ score:
 screenshot: https://apis.io/screenshots/craft-io/craft-io-2026-06-20T175212.png
 security:
 - kind: authentication
-  name: Craft Io Authentication
+  name: Craft.io Authentication
   slug: craft-io-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Craft Io Domain Security
+  name: Craft.io Domain Security
   slug: craft-io-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: craft-io

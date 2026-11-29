@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Siftingio Agentic Access
+  name: SiftingIO Agentic Access
   operation_count: 37
   slug: siftingio-agentic-access
   summary_line: 37 operations
@@ -364,12 +368,42 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://sifting.io/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/siftingio/terms/siftingio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/siftingio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/siftingio/privacy/siftingio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/siftingio-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/siftingio/deprecation/siftingio-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/siftingio-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/siftingio/eligibility/siftingio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/siftingio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/siftingio/ai-preferences/siftingio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/siftingio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/siftingio/data-license/siftingio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/siftingio-data-license.yml
 created: '2026-08-17'
 description: Cross-asset market data APIs covering US equities, forex, cryptocurrency, DeFi/on-chain, commodities, and SEC/EDGAR fundamentals, aggregated across venues and normalized into one JSON schema so every asset class shares the same fields, auth model and integration flow. Delivered over REST (37 operations under a public OpenAPI 3.1 contract), a WebSocket stream described by a public AsyncAPI 3.0 contract, and a documented FIX 4.4 market-data feed. Fundamentals cover filings, filing-text extraction and risk-factor diffs, XBRL financials, ratios, insiders, ownership and 13F holdings; reference data covers market status, hours and holiday calendars; derived data covers technical signals and on-chain TVL. Official Go, Python and JavaScript SDKs, an open-source (locally-run) MCP server with 36 tools, and a provider-published agent ruleset. Operated by SaltingIO LLC, a Wyoming company; explicitly not a broker, exchange or trading venue.
 finops:
 - has_sources: true
   method: derived
-  name: Siftingio Finops
+  name: SiftingIO Finops
   primary_unit: market
   service_category: ''
   slug: siftingio-finops
@@ -387,24 +421,24 @@ modified: '2026-10-06'
 name: SiftingIO
 nav: Providers
 network: true
-overview: 'SiftingIO publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Live Stream, Commodities API, Convert API, and 10 more. Tagged areas include Financial market data, Stocks/equities, Foreign Exchange, Cryptocurrency, and DeFi/on-chain.
+overview: 'SiftingIO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Live Stream, Commodities API, Convert API, and 10 more. Tagged areas include Financial market data, Stocks/equities, Foreign Exchange, Cryptocurrency, and DeFi/on-chain.
 
 
   The SiftingIO catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SiftingIO''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, support, and 46 more developer resources.'
+  SiftingIO''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, support, and 52 more developer resources.'
 plans:
-- name: Siftingio Plans Pricing
+- name: SiftingIO Plans Pricing
   plan_count: 12
   slug: siftingio-plans-pricing
-- name: Siftingio Price Estimates
+- name: SiftingIO Price Estimates
   plan_count: 0
   slug: siftingio-price-estimates
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 9
-  name: Siftingio Rate Limits
+  name: SiftingIO Rate Limits
   slug: siftingio-rate-limits
 rules:
 - authorship: generated
@@ -420,24 +454,35 @@ rules:
     warn: 6
   slug: siftingio-rules
 score:
-  band: strong
-  composite: 65.5
+  band: exemplar
+  composite: 66.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 66.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.46
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 63.5
     catalog_earned_first_party: 24.0
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 59.0
+    contract_quality: 63.8
     developer_ergonomics: 83.3
     discoverability: 63.3
-    operational_transparency: 57.9
-  previous_composite: 64.3
+    operational_transparency: 64.3
+  previous_composite: 66.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -453,9 +498,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -464,11 +509,11 @@ score:
 screenshot: https://apis.io/screenshots/siftingio/siftingio-2026-09-02T155422.png
 security:
 - kind: authentication
-  name: Siftingio Authentication
+  name: SiftingIO Authentication
   slug: siftingio-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Siftingio Domain Security
+  name: SiftingIO Domain Security
   slug: siftingio-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-11-06'
+  score: 54.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.linqalpha.com
@@ -254,6 +258,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/linqalpha-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/linqalpha/terms/linqalpha-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/linqalpha-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/linqalpha/privacy/linqalpha-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/linqalpha-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/linqalpha/compliance/linqalpha-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/linqalpha-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/linqalpha/ai-preferences/linqalpha-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/linqalpha-ai-preferences.yml
 created: '2026-07-17'
 description: LinqAlpha is a domain-specialized multi-agent AI platform for institutional investment research, serving hedge funds, asset managers and investment banks. It runs retrieval-augmented, agentic analysis across SEC filings, earnings-call transcripts, IR materials, news and macroeconomic data covering 57,600+ companies in 120+ countries and 30+ languages, returning answers with inline citations that resolve to the exact source chunks. The LinqAlpha API exposes that engine over a REST surface at api.linqalpha.com — streaming analytics and chat over Server-Sent Events, document search, natural-language-to-SQL, scheduled research briefings, an RMS/Vault ingestion path for a firm's own internal documents, and a source-grounding judge that scores how well each claim in an answer is backed by the sources it cited. LinqAlpha also publishes a first-party remote MCP server exposing 22 financial-data tools to AI assistants.
 image: https://framerusercontent.com/assets/D0IBswEXPvcSQAQJ7aO65K0eLAA.png
@@ -266,17 +290,17 @@ modified: '2026-07-19'
 name: LinqAlpha
 nav: Providers
 network: true
-overview: 'LinqAlpha publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Briefing API, Connectors API, Data API, and 7 more. Tagged areas include Company, Financial Services, Investment Research, Artificial Intelligence, and Agents.
+overview: 'LinqAlpha publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Briefing API, Connectors API, Data API, and 7 more. Tagged areas include Company, Financial Services, Investment Research, Artificial Intelligence, and Agents.
 
 
   The LinqAlpha catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LinqAlpha''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 21 more developer resources.'
+  LinqAlpha''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 25 more developer resources.'
 random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Linqalpha Rate Limits
+  name: LinqAlpha Rate Limits
   slug: linqalpha-rate-limits
 rules:
 - authorship: generated
@@ -292,15 +316,32 @@ rules:
     warn: 11
   slug: linqalpha-rules
 scopes:
-- name: Linqalpha Scopes
+- name: LinqAlpha Scopes
   scope_count: 1
   slug: linqalpha-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 48.8
+  composite: 50.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 20.6
+      score: 29.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.19
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -308,13 +349,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 48.6
+    contract_quality: 52.9
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 48.8
+    operational_transparency: 33.3
+  previous_composite: 50.2
   provenance:
     conformance: first-party
     contracts:
@@ -329,9 +370,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 34.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -339,15 +380,15 @@ score:
 screenshot: https://apis.io/screenshots/linqalpha/linqalpha-2026-07-25T225300.png
 security:
 - kind: authentication
-  name: Linqalpha Authentication
+  name: LinqAlpha Authentication
   slug: linqalpha-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Linqalpha Domain Security
+  name: LinqAlpha Domain Security
   slug: linqalpha-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Linqalpha Trust Center
+  name: LinqAlpha Trust Center
   slug: linqalpha-trust-center
   summary_line: SOC 1 Type II, SOC 2 Type II, ISO 27001
 skill_count: 3

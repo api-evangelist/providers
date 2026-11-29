@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -94,6 +98,11 @@ common:
   title: ''
   type: Documentation
   url: https://www.tanda.com.au/resource-hub
+- group: other
+  href: https://artifacts.apis.io/tanda/privacy/tanda-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tanda-privacy-policy.yml
 created: '2026-10-27'
 description: Tanda provides cloud‑based workforce management software for Australian businesses, offering tools for roster creation, time‑clock integration, payroll processing, and HR administration. Their platform helps companies automate scheduling, track employee hours, manage leave, and ensure compliance with local labor regulations, all through an intuitive web interface and mobile apps.
 image: https://cdn.prod.website-files.com/65aa1c98d591554ddbb5a872/67465d8249e3b3aea783ff69_Open%20Image%20Graph%20(1).png
@@ -105,30 +114,41 @@ network: true
 overview: 'Tanda is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Workforce Management, Payroll, Human Resources, and Scheduling.
 
 
-  Tanda''s developer surface includes changelog, getting-started guide, engineering blog, pricing, documentation, and 7 more developer resources.'
+  Tanda''s developer surface includes changelog, getting-started guide, engineering blog, pricing, documentation, and 8 more developer resources.'
 plans:
 - name: Tanda Plans Pricing
   plan_count: 1
   slug: tanda-plans-pricing
-random_paper: 16
+random_paper: 0
 score:
   band: emerging
-  composite: 12.9
+  composite: 16.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.24
+      facet: regulatory
+      mean: 18.8
+      score: 3.9
+      weight: 0.15
+    base: 19.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.86
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 23.8
     discoverability: 48.2
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -142,7 +162,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 18.7
+  previous_composite: 16.9
   provenance:
     mcp: derived
   regulatory:
@@ -150,10 +170,10 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

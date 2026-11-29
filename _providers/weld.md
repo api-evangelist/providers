@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.8
-  scored_at: '2026-11-06'
+  score: 55.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 32
-  human_in_the_loop: 32
+  human_in_the_loop: 1
   name: Weld Agentic Access
   operation_count: 65
   slug: weld-agentic-access
-  summary_line: 65 operations · 32 acting · 32 human-in-the-loop
+  summary_line: 65 operations · 32 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://connect.weld.app
@@ -292,6 +296,36 @@ common:
   title: ''
   type: Website
   url: https://weld.app
+- group: commercial
+  href: https://artifacts.apis.io/weld/terms/weld-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/weld-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/weld/privacy/weld-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/weld-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/weld/compliance/weld-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/weld-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/weld/eligibility/weld-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/weld-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/weld/ai-preferences/weld-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/weld-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/weld/data-license/weld-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/weld-data-license.yml
 created: '2026-07-17'
 description: Weld is a programmable data-infrastructure platform for moving and transforming data. It runs near real-time ELT/ETL pipelines from 300+ prebuilt connectors, log-based Change Data Capture (CDC), SQL-based data transformations with lineage and version history, and Reverse ETL to activate modeled data back into operational tools. The Weld Connect REST API and a hosted Model Context Protocol (MCP) server let developers and AI agents create connections, run and monitor ELT syncs, build and publish transforms, and orchestrate pipelines programmatically. Weld is a Copenhagen-based company backed by a16z and other leading investors.
 finops:
@@ -312,13 +346,13 @@ modified: '2026-07-21'
 name: Weld
 nav: Providers
 network: true
-overview: 'Weld publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connection Bridge API, Connections API, Custom Reports API, and 10 more. Tagged areas include Company, Data, ETL, ELT, and Reverse ETL.
+overview: 'Weld publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Connection Bridge API, Connections API, Custom Reports API, and 10 more. Tagged areas include Company, Data, ETL, ELT, and Reverse ETL.
 
 
   The Weld catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Weld''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, support, and 23 more developer resources.'
+  Weld''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, support, and 29 more developer resources.'
 plans:
 - name: Weld Plans Pricing
   plan_count: 4
@@ -326,7 +360,7 @@ plans:
 - name: Weld Price Estimates
   plan_count: 0
   slug: weld-price-estimates
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -342,9 +376,26 @@ rules:
   slug: weld-rules
 score:
   band: strong
-  composite: 54.9
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.67
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -352,12 +403,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 18.2
-    contract_quality: 50.5
+    contract_quality: 57.2
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 15.8
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -366,7 +417,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 54.9
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -386,9 +437,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

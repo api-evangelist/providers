@@ -12,33 +12,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'A live, remote Model Context Protocol server on Rock The Bells'' own storefront host implementing the Universal Commerce Protocol shopping service. Thirteen tools let an agent search the catalog, look '
@@ -176,6 +181,31 @@ common:
   title: ''
   type: RefundPolicy
   url: https://shop.rockthebells.com/policies/refund-policy
+- group: commercial
+  href: https://artifacts.apis.io/rock-the-bells/terms/rock-the-bells-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rock-the-bells-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rock-the-bells/privacy/rock-the-bells-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rock-the-bells-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rock-the-bells/eligibility/rock-the-bells-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rock-the-bells-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rock-the-bells/ai-preferences/rock-the-bells-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rock-the-bells-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rock-the-bells/data-license/rock-the-bells-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rock-the-bells-data-license.yml
 created: '2026-08-26'
 description: 'Rock The Bells is the hip-hop culture brand and direct-to-consumer merchandise retailer founded by LL COOL J, describing itself on its own storefront as "The Home For All Things Classic and Timeless Hip-Hop". It sells apparel and accessories and publishes editorial across five blogs (features, artists, videos, From Jamaica to the Bronx, and COHH). It ships no developer program and no OpenAPI, but it does serve a live, anonymously callable agent commerce surface: a Universal Commerce Protocol (UCP 2026-04-08) merchant profile at /.well-known/ucp, a 13-tool Model Context Protocol server at /api/ucp/mcp, a fully introspectable Storefront GraphQL API, and an agent instruction document at /llms.txt and /agents.md that its robots.txt and a purpose-built sitemap_agentic_discovery.xml both point at. Discovery is open; payment is gated by a stated human-approval invariant rather than by a credential.'
 image: https://shop.rockthebells.com/cdn/shop/files/RTB-Logo_dbd6e9a5-9b51-485a-970c-04d742548a60.png?v=1749612774
@@ -195,21 +225,32 @@ network: true
 overview: 'Rock The Bells is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, E-Commerce, Merchandise, and Apparel.
 
 
-  Rock The Bells'' developer surface includes documentation, authentication, engineering blog, support, and 23 more developer resources.'
+  Rock The Bells'' developer surface includes documentation, authentication, engineering blog, support, and 28 more developer resources.'
 plans:
 - name: Rock The Bells Plans Pricing
   plan_count: 0
   slug: rock-the-bells-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Rock The Bells Rate Limits
   slug: rock-the-bells-rate-limits
 score:
   band: thin
-  composite: 26.2
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 27.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.92
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 42.4
     catalog_earned_first_party: 0.0
     catalog_gap: 72.6
@@ -217,13 +258,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 15.1
+    contract_quality: 17.3
     developer_ergonomics: 30.4
     discoverability: 75.0
-    operational_transparency: 7.9
-  previous_composite: 26.2
+    operational_transparency: 7.1
+  previous_composite: 27.9
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -233,9 +274,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

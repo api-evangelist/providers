@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
+  score: 4.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GraphQL API exposed by a running Mina daemon (node) for querying node, account, and chain state and submitting payments, delegations, and zkApp transactions. Bound to localhost:3085 by default. 41 que
@@ -166,6 +170,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/mina/terms/mina-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mina-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mina/privacy/mina-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mina-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mina/eligibility/mina-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mina-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mina/ai-preferences/mina-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mina-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mina/data-license/mina-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mina-data-license.yml
 created: '2026-07-17'
 description: Mina Protocol is a lightweight, layer-1 blockchain powered by zero-knowledge proofs (zk-SNARKs) that keeps the entire chain a constant ~22KB in size so any device can sync and verify the network. Developers build privacy-preserving smart contracts called zkApps using o1js, a TypeScript zk framework, and the mina-signer library for offline transaction signing. Each Mina daemon (node) exposes a GraphQL API on localhost:3085 for querying node/account/chain state and submitting payments, delegations, and zkApp commands; a Rosetta interface and Archive Node support exchange integration and historical data. Mina uses the Ouroboros Samasika proof-of-stake consensus and is stewarded by the Mina Foundation and o1Labs. Surfaced as a portfolio company of pantera-capital.
 image: https://docs.minaprotocol.com/img/favicon.ico
@@ -174,16 +203,27 @@ modified: '2026-07-20'
 name: Mina
 nav: Providers
 network: true
-overview: 'Mina is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Blockchain, Zero Knowledge, and zkApps.
+overview: 'Mina is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Blockchain, Zero Knowledge, and ZK Apps.
 
 
-  Mina''s developer surface includes documentation, getting-started guide, engineering blog, support, CLI, sandbox, changelog, and 19 more developer resources.'
-random_paper: 13
+  Mina''s developer surface includes documentation, getting-started guide, engineering blog, support, CLI, sandbox, changelog, and 24 more developer resources.'
+random_paper: 5
 score:
   band: thin
-  composite: 33.3
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 33.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.44
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -191,13 +231,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 80.4
     discoverability: 64.3
-    operational_transparency: 28.9
-  previous_composite: 33.3
+    operational_transparency: 28.6
+  previous_composite: 35.4
   provenance:
     conformance: derived
     mcp: derived
@@ -208,8 +248,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -241,7 +281,7 @@ tags:
 - Cryptocurrency
 - Blockchain
 - Zero Knowledge
-- zkApps
+- ZK Apps
 - GraphQL
 - Web3
 website: https://minaprotocol.com/

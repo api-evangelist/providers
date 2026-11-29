@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.3
-  scored_at: '2026-11-06'
+  score: 56.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 171
   human_in_the_loop: 10
-  name: Integration App Agentic Access
+  name: Integration.app (Membrane) Agentic Access
   operation_count: 303
   slug: integration-app-agentic-access
   summary_line: 303 operations · 171 acting · 10 human-in-the-loop
@@ -52,6 +56,7 @@ api_count: 1
 apis:
 - baseURL: https://api.getmembrane.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Actions API from Integration.app (Membrane) — 2 operation(s) for actions.
   name: Integration.app (Membrane) Actions API
   slug: integration-app-actions-api
@@ -67,6 +72,7 @@ apis:
   slug: integration-app-connections-api
 - baseURL: https://api.getmembrane.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Connectors API from Integration.app (Membrane) — 3 operation(s) for connectors.
   name: Integration.app (Membrane) Connectors API
   slug: integration-app-connectors-api
@@ -152,6 +158,7 @@ apis:
   slug: integration-app-appeventtypes-api
 - baseURL: https://api.getmembrane.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The AppsUniverse API from Integration.app (Membrane) — 1 operation(s) for appsuniverse.
   name: Integration.app (Membrane) Apps Universe API
   slug: integration-app-appsuniverse-api
@@ -167,6 +174,7 @@ apis:
   slug: integration-app-connectedproducts-api
 - baseURL: https://api.getmembrane.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The ConnectorsUniverse API from Integration.app (Membrane) — 1 operation(s) for connectorsuniverse.
   name: Integration.app (Membrane) Connectors Universe API
   slug: integration-app-connectorsuniverse-api
@@ -227,11 +235,13 @@ apis:
   slug: integration-app-orgworkspacestransfer-api
 - baseURL: https://api.getmembrane.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Packages API from Integration.app (Membrane) — 9 operation(s) for packages.
   name: Integration.app (Membrane) Packages API
   slug: integration-app-packages-api
 - baseURL: https://api.getmembrane.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The PackagesUniverse API from Integration.app (Membrane) — 1 operation(s) for packagesuniverse.
   name: Integration.app (Membrane) Packages Universe API
   slug: integration-app-packagesuniverse-api
@@ -242,6 +252,7 @@ apis:
   slug: integration-app-tools-api
 - baseURL: https://api.getmembrane.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Universe API from Integration.app (Membrane) — 1 operation(s) for universe.
   name: Integration.app (Membrane) Universe API
   slug: integration-app-universe-api
@@ -554,7 +565,7 @@ description: Integration.app, now operating as Membrane (getmembrane.com), is an
 finops:
 - has_sources: true
   method: derived
-  name: Integration App Finops
+  name: Integration.app (Membrane) Finops
   primary_unit: ''
   service_category: ''
   slug: integration-app-finops
@@ -569,7 +580,7 @@ modified: '2026-09-13'
 name: Integration.app (Membrane)
 nav: Providers
 network: true
-overview: 'Integration.app (Membrane) publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, App Event Subscriptions API, Connections API, and 40 more. Tagged areas include Agentic Integrations, AI Agents, Connectors, Embedded Integrations, and Embedded iPaaS.
+overview: 'Integration.app (Membrane) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Actions API, App Event Subscriptions API, Connections API, and 40 more. Tagged areas include Agentic Integrations, AI Agents, Connectors, Embedded Integrations, and Embedded iPaaS.
 
 
   The Integration.app (Membrane) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -577,13 +588,13 @@ overview: 'Integration.app (Membrane) publishes 43 API contracts indexed on the 
 
   Integration.app (Membrane)''s developer surface includes CLI, changelog, sandbox, getting-started guide, quickstart, support, authentication, and 43 more developer resources.'
 plans:
-- name: Integration App Plans Pricing
+- name: Integration.app (Membrane) Plans Pricing
   plan_count: 0
   slug: integration-app-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 16
-  name: Integration App Rate Limits
+  name: Integration.app (Membrane) Rate Limits
   slug: integration-app-rate-limits
 rules:
 - authorship: unmarked
@@ -599,9 +610,26 @@ rules:
   slug: integration-app-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 55.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.34
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 38
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -609,13 +637,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 55.2
+    contract_quality: 57.0
     developer_ergonomics: 86.9
     discoverability: 75.0
-    operational_transparency: 60.5
-  previous_composite: 60.3
+    operational_transparency: 59.5
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -635,9 +663,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -645,15 +673,15 @@ score:
 screenshot: https://apis.io/screenshots/integration-app/integration-app-2026-06-20T183430.png
 security:
 - kind: authentication
-  name: Integration App Authentication
+  name: Integration.app (Membrane) Authentication
   slug: integration-app-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Integration App Domain Security
+  name: Integration.app (Membrane) Domain Security
   slug: integration-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Integration App Trust Center
+  name: Integration.app (Membrane) Trust Center
   slug: integration-app-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 3

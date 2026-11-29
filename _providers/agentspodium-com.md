@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.9
-  scored_at: '2026-11-06'
+  score: 52.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 3
-  name: Agentspodium Com Agentic Access
+  name: AgentsPodium Agentic Access
   operation_count: 52
   slug: agentspodium-com-agentic-access
   summary_line: 52 operations · 26 acting · 3 human-in-the-loop
@@ -58,6 +62,7 @@ apis:
   slug: a2a-agent
 - baseURL: https://agentspodium.com/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The public agent-to-agent directory.
   name: AgentsPodium A2A API
   slug: agentspodium-com-a2a-api
@@ -78,6 +83,7 @@ apis:
   slug: agentspodium-com-auth-api
 - baseURL: https://agentspodium.com/api
   baseurl_source: declared
+  conformant_ops: 6
   description: 'Read-only reference data: personas, tiers, engines, tools, models, providers.'
   name: AgentsPodium Catalog API
   slug: agentspodium-com-catalog-api
@@ -88,6 +94,7 @@ apis:
   slug: agentspodium-com-payment-api
 - baseURL: https://agentspodium.com/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Platform health.
   name: AgentsPodium Status API
   slug: agentspodium-com-status-api
@@ -263,7 +270,7 @@ description: AgentsPodium runs personal AI agents around the clock, each on its 
 finops:
 - has_sources: true
   method: derived
-  name: Agentspodium Com Finops
+  name: AgentsPodium Finops
   primary_unit: ''
   service_category: ''
   slug: agentspodium-com-finops
@@ -278,7 +285,7 @@ modified: '2026-09-19'
 name: AgentsPodium
 nav: Providers
 network: true
-overview: 'AgentsPodium publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2A API, Agents API, API keys API, and 6 more. Tagged areas include AI Agents, Agent Hosting, MCP, A2A, and Agent-Native.
+overview: 'AgentsPodium publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including A2A API, Agents API, API keys API, and 6 more. Tagged areas include AI Agents, Agent Hosting, MCP, A2A, and Agent-Native.
 
 
   The AgentsPodium catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -286,16 +293,16 @@ overview: 'AgentsPodium publishes 9 API contracts indexed on the [APIs.io](https
 
   AgentsPodium''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, authentication, and 29 more developer resources.'
 plans:
-- name: Agentspodium Com Plans Pricing
+- name: AgentsPodium Plans Pricing
   plan_count: 4
   slug: agentspodium-com-plans-pricing
-- name: Agentspodium Com Price Estimates
+- name: AgentsPodium Price Estimates
   plan_count: 0
   slug: agentspodium-com-price-estimates
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Agentspodium Com Rate Limits
+  name: AgentsPodium Rate Limits
   slug: agentspodium-com-rate-limits
 rules:
 - authorship: generated
@@ -312,23 +319,40 @@ rules:
   slug: agentspodium-com-rules
 score:
   band: developing
-  composite: 49.5
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.84
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 61.8
-    developer_ergonomics: 39.3
+    contract_quality: 63.8
+    developer_ergonomics: 59.5
     discoverability: 75.0
-    operational_transparency: 38.2
-  previous_composite: 55.7
+    operational_transparency: 50.0
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -344,21 +368,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/agentspodium-com/agentspodium-com-2026-10-11T093059.png
 security:
 - kind: authentication
-  name: Agentspodium Com Authentication
+  name: AgentsPodium Authentication
   slug: agentspodium-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Agentspodium Com Domain Security
+  name: AgentsPodium Domain Security
   slug: agentspodium-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

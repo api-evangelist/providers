@@ -15,78 +15,218 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 21
   human_in_the_loop: 0
   name: Amazon Entity Resolution Agentic Access
-  operation_count: 16
+  operation_count: 38
   slug: amazon-entity-resolution-agentic-access
-  summary_line: 16 operations · 8 acting
-api_count: 1
+  summary_line: 38 operations · 21 acting
+api_count: 8
 apis:
 - baseURL: https://entityresolution.amazonaws.com
   baseurl_source: declared
   description: The Matchingworkflows API from Amazon Entity Resolution — 5 operation(s) for matchingworkflows.
   name: Amazon Entity Resolution Matchingworkflows API
+  phrasing_intents:
+  - id: CreateMatchingWorkflow
+    intent: Create a matching workflow
+    question: How do I define a workflow that matches records from my input sources?
+  - id: ListMatchingWorkflows
+    intent: List matching workflows
+    question: Which matching workflows exist in my Entity Resolution account?
+  - id: DeleteMatchingWorkflow
+    intent: Delete a matching workflow
+    question: How do I remove a matching workflow I no longer use?
+  - id: GetMatchingWorkflow
+    intent: Get a matching workflow
+    question: What input sources and techniques does a particular workflow use?
+  - id: UpdateMatchingWorkflow
+    intent: Update a matching workflow
+    question: How do I change the input sources of an existing workflow?
+  - id: GetMatchingJob
+    intent: Get a matching job's status
+    question: Has my matching job finished, and what metrics did it produce?
+  - id: ListMatchingJobs
+    intent: List jobs for a matching workflow
+    question: Which jobs have run against a given workflow?
+  - id: StartMatchingJob
+    intent: Start a matching job
+    question: How do I kick off a matching run against a workflow?
+  phrasing_ops: 9
   slug: amazon-entity-resolution-matchingworkflows-api
 - baseURL: https://entityresolution.amazonaws.com
   baseurl_source: declared
   description: The Schemas API from Amazon Entity Resolution — 2 operation(s) for schemas.
   name: Amazon Entity Resolution Schemas API
+  phrasing_intents:
+  - id: CreateSchemaMapping
+    intent: Create a customer record schema mapping
+    question: How do I tell Entity Resolution what my customer data table looks like?
+  - id: ListSchemaMappings
+    intent: List customer record schema mappings
+    question: Which input record schemas have I defined for Entity Resolution?
+  - id: DeleteSchemaMapping
+    intent: Delete a customer record schema mapping
+    question: How do I delete a schema mapping I no longer need?
+  - id: GetSchemaMapping
+    intent: Get a customer record schema mapping
+    question: What input fields and attribute types does one of my schema mappings define?
+  - id: UpdateSchemaMapping
+    intent: Update a customer record schema mapping
+    question: Can I change the input fields of a schema mapping that's already in use?
+  phrasing_ops: 5
   slug: amazon-entity-resolution-schemas-api
 - baseURL: https://entityresolution.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Entity Resolution — 2 operation(s) for tags.
   name: Amazon Entity Resolution Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an Entity Resolution resource
+    question: Which tags are attached to my Entity Resolution schema mapping?
+  - id: TagResource
+    intent: Tag an Entity Resolution resource
+    question: How do I tag a schema mapping so I can group it by environment?
+  - id: UntagResource
+    intent: Remove tags from an Entity Resolution resource
+    question: How do I remove a tag from a schema mapping?
+  phrasing_ops: 3
   slug: amazon-entity-resolution-tags-api
 - baseURL: https://entityresolution.amazonaws.com
   baseurl_source: declared
   description: The Entity Resolution Idmappingworkflows API from Amazon Entity Resolution — 2 operation(s) for entity resolution idmappingworkflows.
   name: Amazon Entity Resolution Entity Resolution Idmappingworkflows API
+  phrasing_intents:
+  - id: CreateIdMappingWorkflow
+    intent: Create an ID mapping workflow
+    question: How do I set up a workflow that matches customer IDs across sources?
+  - id: ListIdMappingWorkflows
+    intent: List ID mapping workflows
+    question: Which ID mapping workflows have I created for record matching?
+  - id: DeleteIdMappingWorkflow
+    intent: Delete an ID mapping workflow
+    question: How do I delete an ID mapping workflow I no longer need?
+  - id: GetIdMappingWorkflow
+    intent: Get an ID mapping workflow
+    question: What input sources and techniques does a specific ID mapping workflow use?
+  - id: UpdateIdMappingWorkflow
+    intent: Update an ID mapping workflow
+    question: How do I change the matching techniques on an existing ID mapping workflow?
+  phrasing_ops: 5
   slug: amazon-entity-resolution-idmappingworkflows-api
 - baseURL: https://entityresolution.amazonaws.com
   baseurl_source: declared
   description: The Entity Resolution Idnamespaces API from Amazon Entity Resolution — 2 operation(s) for entity resolution idnamespaces.
   name: Amazon Entity Resolution Entity Resolution Idnamespaces API
+  phrasing_intents:
+  - id: CreateIdNamespace
+    intent: Create an ID namespace
+    question: How do I create a namespace for my customer data?
+  - id: ListIdNamespaces
+    intent: List ID namespaces
+    question: Which ID namespaces have I created for Entity Resolution?
+  - id: DeleteIdNamespace
+    intent: Delete an ID namespace
+    question: How do I delete an ID namespace I no longer use?
+  - id: GetIdNamespace
+    intent: Get an ID namespace
+    question: What type and role does a given ID namespace have?
+  - id: UpdateIdNamespace
+    intent: Update an ID namespace
+    question: How do I change the role or description of an existing ID namespace?
+  phrasing_ops: 5
   slug: amazon-entity-resolution-idnamespaces-api
 - baseURL: https://entityresolution.amazonaws.com
   baseurl_source: declared
   description: The Entity Resolution Jobs API from Amazon Entity Resolution — 4 operation(s) for entity resolution jobs.
   name: Amazon Entity Resolution Entity Resolution Jobs API
+  phrasing_intents:
+  - id: GetIdMappingJob
+    intent: Get an ID mapping job's status
+    question: Has my ID mapping job finished and what were its metrics?
+  - id: GetMatchingJob
+    intent: Get a matching job's status
+    question: Did my record matching job complete?
+  - id: ListIdMappingJobs
+    intent: List ID mapping jobs for a workflow
+    question: Which ID mapping jobs have run for a workflow?
+  - id: StartIdMappingJob
+    intent: Start an ID mapping job
+    question: How do I kick off an ID mapping job for a workflow?
+  - id: ListMatchingJobs
+    intent: List matching jobs for a workflow
+    question: What matching jobs have run for a workflow?
+  - id: StartMatchingJob
+    intent: Start a matching job
+    question: How do I start a record matching job?
+  phrasing_ops: 6
   slug: amazon-entity-resolution-jobs-api
 - baseURL: https://entityresolution.amazonaws.com
   baseurl_source: declared
   description: The Entity Resolution Operations API from Amazon Entity Resolution — 5 operation(s) for entity resolution operations.
   name: Amazon Entity Resolution Entity Resolution Operations API
+  phrasing_intents:
+  - id: BatchDeleteUniqueId
+    intent: Delete multiple unique IDs from a workflow
+    question: How do I remove several unique IDs from a matching workflow at once?
+  - id: GenerateMatchId
+    intent: Generate or retrieve Match IDs for records
+    question: How do I find matches between records using a matching workflow?
+  - id: GetProviderService
+    intent: Get a provider service
+    question: What does a specific provider service provide?
+  - id: ListProviderServices
+    intent: List provider services
+    question: Which provider services are available in this region?
+  phrasing_ops: 4
   slug: amazon-entity-resolution-operations-api
 - baseURL: https://entityresolution.amazonaws.com
   baseurl_source: declared
   description: The Entity Resolution Policies API from Amazon Entity Resolution — 2 operation(s) for entity resolution policies.
   name: Amazon Entity Resolution Entity Resolution Policies API
+  phrasing_intents:
+  - id: AddPolicyStatement
+    intent: Add a statement to a resource policy
+    question: How do I allow a principal to run an EntityResolution job on a dataset?
+  - id: DeletePolicyStatement
+    intent: Remove a statement from a resource policy
+    question: How do I revoke a single permission statement from a dataset's policy?
+  - id: GetPolicy
+    intent: Get a resource-based policy
+    question: What permissions are currently attached to a dataset?
+  - id: PutPolicy
+    intent: Update a resource-based policy
+    question: How do I replace the full policy on a dataset?
+  phrasing_ops: 4
   slug: amazon-entity-resolution-policies-api
 arazzos:
 - description: List the jobs for a workflow and pull the full status and metrics of the most recent one.
@@ -107,7 +247,7 @@ arazzos:
 - description: Update an existing matching workflow's configuration, then start a fresh job and poll it.
   name: Amazon Entity Resolution Update And Rerun Matching Workflow
   slug: amazon-entity-resolution-update-and-rerun-workflow
-artifact_total: 280
+artifact_total: 310
 collections:
 - collection_type: postman
   name: AWS EntityResolution Matchingworkflows API
@@ -134,6 +274,113 @@ collections:
   name: AWS EntityResolution
   slug: open-amazon-entity-resolution
 common:
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.amazon.com/
+- group: design
+  href: https://artifacts.apis.io/amazon-entity-resolution/rules/amazon-entity-resolution-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-entity-resolution-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-entity-resolution/rules/amazon-entity-resolution-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-entity-resolution-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-entity-resolution/rules/amazon-entity-resolution-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-entity-resolution-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-entity-resolution/vocabulary/amazon-entity-resolution-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-entity-resolution-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-entity-resolution/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-entity-resolution/data-model/amazon-entity-resolution-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-entity-resolution-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-entity-resolution/cli/amazon-entity-resolution-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-entity-resolution-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-entity-resolution/conventions/amazon-entity-resolution-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-entity-resolution-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-entity-resolution/errors/amazon-entity-resolution-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-entity-resolution-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-entity-resolution/errors/amazon-entity-resolution-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-entity-resolution-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-entity-resolution/conformance/amazon-entity-resolution-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-entity-resolution-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-entity-resolution/llms/amazon-entity-resolution-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-entity-resolution-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-entity-resolution/well-known/amazon-entity-resolution-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-entity-resolution-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-entity-resolution/well-known/amazon-entity-resolution-repost-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-entity-resolution-repost-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-entity-resolution/well-known/amazon-entity-resolution-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-entity-resolution-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-entity-resolution/hosts/amazon-entity-resolution-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-entity-resolution-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-entity-resolution/vendors/amazon-entity-resolution-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-entity-resolution-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-entity-resolution/packages/amazon-entity-resolution-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-entity-resolution-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-entity-resolution/packages/amazon-entity-resolution-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-entity-resolution-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   title: ''
   type: Pricing
@@ -229,10 +476,6 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://aws.amazon.com/entity-resolution/
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://docs.aws.amazon.com/entity-resolution/
 - group: company
   title: ''
   type: Blog
@@ -307,6 +550,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-entity-resolution-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-entity-resolution/terms/amazon-entity-resolution-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-entity-resolution-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-entity-resolution/privacy/amazon-entity-resolution-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-entity-resolution-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-entity-resolution/ai-preferences/amazon-entity-resolution-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-entity-resolution-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon Entity Resolution is a service that helps you match and link related records across multiple applications, channels, and data stores using machine learning and configurable matching techniques to identify and consolidate records that refer to the same entity.
 examples:
@@ -496,18 +754,42 @@ json_schemas:
 - name: AccessDeniedException
   property_count: 0
   slug: amazon-entity-resolution-access-denied-exception
+- name: AddPolicyStatementInput
+  property_count: 6
+  slug: amazon-entity-resolution-add-policy-statement-input
+- name: AddPolicyStatementOutput
+  property_count: 3
+  slug: amazon-entity-resolution-add-policy-statement-output
 - name: AttributeMatchingModel
   property_count: 0
   slug: amazon-entity-resolution-attribute-matching-model
 - name: AttributeName
   property_count: 0
   slug: amazon-entity-resolution-attribute-name
+- name: BatchDeleteUniqueIdInput
+  property_count: 3
+  slug: amazon-entity-resolution-batch-delete-unique-id-input
+- name: BatchDeleteUniqueIdOutput
+  property_count: 4
+  slug: amazon-entity-resolution-batch-delete-unique-id-output
 - name: Boolean
   property_count: 0
   slug: amazon-entity-resolution-boolean
 - name: ConflictException
   property_count: 0
   slug: amazon-entity-resolution-conflict-exception
+- name: CreateIdMappingWorkflowInput
+  property_count: 8
+  slug: amazon-entity-resolution-create-id-mapping-workflow-input
+- name: CreateIdMappingWorkflowOutput
+  property_count: 8
+  slug: amazon-entity-resolution-create-id-mapping-workflow-output
+- name: CreateIdNamespaceInput
+  property_count: 7
+  slug: amazon-entity-resolution-create-id-namespace-input
+- name: CreateIdNamespaceOutput
+  property_count: 10
+  slug: amazon-entity-resolution-create-id-namespace-output
 - name: CreateMatchingWorkflowInput
   property_count: 8
   slug: amazon-entity-resolution-create-matching-workflow-input
@@ -526,6 +808,9 @@ json_schemas:
 - name: DeleteMatchingWorkflowOutput
   property_count: 1
   slug: amazon-entity-resolution-delete-matching-workflow-output
+- name: DeletePolicyStatementOutput
+  property_count: 3
+  slug: amazon-entity-resolution-delete-policy-statement-output
 - name: DeleteSchemaMappingInput
   property_count: 0
   slug: amazon-entity-resolution-delete-schema-mapping-input
@@ -544,6 +829,21 @@ json_schemas:
 - name: ExceedsLimitException
   property_count: 0
   slug: amazon-entity-resolution-exceeds-limit-exception
+- name: GenerateMatchIdInput
+  property_count: 3
+  slug: amazon-entity-resolution-generate-match-id-input
+- name: GenerateMatchIdOutput
+  property_count: 2
+  slug: amazon-entity-resolution-generate-match-id-output
+- name: GetIdMappingJobOutput
+  property_count: 8
+  slug: amazon-entity-resolution-get-id-mapping-job-output
+- name: GetIdMappingWorkflowOutput
+  property_count: 11
+  slug: amazon-entity-resolution-get-id-mapping-workflow-output
+- name: GetIdNamespaceOutput
+  property_count: 10
+  slug: amazon-entity-resolution-get-id-namespace-output
 - name: GetMatchIdInput
   property_count: 1
   slug: amazon-entity-resolution-get-match-id-input
@@ -562,6 +862,12 @@ json_schemas:
 - name: GetMatchingWorkflowOutput
   property_count: 11
   slug: amazon-entity-resolution-get-matching-workflow-output
+- name: GetPolicyOutput
+  property_count: 3
+  slug: amazon-entity-resolution-get-policy-output
+- name: GetProviderServiceOutput
+  property_count: 13
+  slug: amazon-entity-resolution-get-provider-service-output
 - name: GetSchemaMappingInput
   property_count: 0
   slug: amazon-entity-resolution-get-schema-mapping-input
@@ -607,6 +913,15 @@ json_schemas:
 - name: KMSArn
   property_count: 0
   slug: amazon-entity-resolution-kms-arn
+- name: ListIdMappingJobsInput
+  property_count: 3
+  slug: amazon-entity-resolution-list-id-mapping-jobs-input
+- name: ListIdMappingWorkflowsOutput
+  property_count: 2
+  slug: amazon-entity-resolution-list-id-mapping-workflows-output
+- name: ListIdNamespacesOutput
+  property_count: 2
+  slug: amazon-entity-resolution-list-id-namespaces-output
 - name: ListMatchingJobsInputMaxResultsInteger
   property_count: 0
   slug: amazon-entity-resolution-list-matching-jobs-input-max-results-integer
@@ -667,6 +982,12 @@ json_schemas:
 - name: OutputSource
   property_count: 4
   slug: amazon-entity-resolution-output-source
+- name: PutPolicyInput
+  property_count: 3
+  slug: amazon-entity-resolution-put-policy-input
+- name: PutPolicyOutput
+  property_count: 3
+  slug: amazon-entity-resolution-put-policy-output
 - name: RecordAttributeMapKeyString
   property_count: 0
   slug: amazon-entity-resolution-record-attribute-map-key-string
@@ -718,6 +1039,12 @@ json_schemas:
 - name: SchemaMappingSummary
   property_count: 4
   slug: amazon-entity-resolution-schema-mapping-summary
+- name: StartIdMappingJobInput
+  property_count: 3
+  slug: amazon-entity-resolution-start-id-mapping-job-input
+- name: StartIdMappingJobOutput
+  property_count: 3
+  slug: amazon-entity-resolution-start-id-mapping-job-output
 - name: StartMatchingJobInput
   property_count: 0
   slug: amazon-entity-resolution-start-matching-job-input
@@ -757,6 +1084,18 @@ json_schemas:
 - name: UntagResourceOutput
   property_count: 0
   slug: amazon-entity-resolution-untag-resource-output
+- name: UpdateIdMappingWorkflowInput
+  property_count: 7
+  slug: amazon-entity-resolution-update-id-mapping-workflow-input
+- name: UpdateIdMappingWorkflowOutput
+  property_count: 8
+  slug: amazon-entity-resolution-update-id-mapping-workflow-output
+- name: UpdateIdNamespaceInput
+  property_count: 5
+  slug: amazon-entity-resolution-update-id-namespace-input
+- name: UpdateIdNamespaceOutput
+  property_count: 9
+  slug: amazon-entity-resolution-update-id-namespace-output
 - name: UpdateMatchingWorkflowInput
   property_count: 6
   slug: amazon-entity-resolution-update-matching-workflow-input
@@ -1056,13 +1395,13 @@ modified: '2026-09-16'
 name: Amazon Entity Resolution
 nav: Providers
 network: true
-overview: 'Amazon Entity Resolution publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Matchingworkflows API, Schemas API, Tags API, and 5 more. Tagged areas include Amazon Web Services, Data Integration, Data Matching, Entity Resolution, and Machine Learning.
+overview: 'Amazon Entity Resolution is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Matchingworkflows API, Schemas API, Tags API, and 5 more. Tagged areas include Amazon Web Services, Data Integration, Data Matching, Entity Resolution, and Machine Learning.
 
 
-  The Amazon Entity Resolution catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Entity Resolution catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Entity Resolution''s developer surface includes pricing, authentication, developer portal, documentation, engineering blog, developer console, signup flow, and 32 more developer resources.'
+  Amazon Entity Resolution''s developer surface includes documentation, CLI, getting-started guide, pricing, authentication, developer portal, engineering blog, and 56 more developer resources.'
 plans:
 - name: Amazon Entity Resolution Plans Pricing
   plan_count: 2
@@ -1085,6 +1424,18 @@ rules:
     warn: 3
   slug: amazon-entity-resolution-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Amazon Entity Resolution API Rules
+  rule_count: 61
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 4
+  slug: amazon-entity-resolution-rules
+- authorship: generated
   effective_rule_count: 66
   extends:
   - spectral:oas
@@ -1097,44 +1448,64 @@ rules:
     warn: 13
   slug: amazon-entity-resolution-spectral-rules
 score:
-  band: strong
-  composite: 63.9
+  band: exemplar
+  composite: 72.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 69.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.23
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 80.0
+    artifact_dirs: 45
+    catalog_earned: 83.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 35.0
+    catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 82.9
-    contract_governance: 27.3
-    contract_quality: 72.8
-    developer_ergonomics: 53.6
-    discoverability: 73.2
-    operational_transparency: 36.8
+    access_clarity: 83.0
+    contract_governance: 31.8
+    contract_quality: 84.4
+    developer_ergonomics: 69.6
+    discoverability: 91.1
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.0
+  previous_composite: 72.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 62.5
-      total: 8
+      marker_coverage: 88.9
+      total: 9
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1157,6 +1528,12 @@ security:
   name: Amazon Entity Resolution Trust Center
   slug: amazon-entity-resolution-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: lookup-match-id
+  slug: amazon-entity-resolution-lookup-match-id
+- name: run-matching-job
+  slug: amazon-entity-resolution-run-matching-job
 slug: amazon-entity-resolution
 tags:
 - Amazon Web Services

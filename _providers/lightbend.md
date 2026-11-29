@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -193,6 +197,31 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/lightbend-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightbend/terms/lightbend-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lightbend-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lightbend/privacy/lightbend-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lightbend-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lightbend/compliance/lightbend-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lightbend-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lightbend/eligibility/lightbend-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lightbend-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightbend/data-license/lightbend-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lightbend-data-license.yml
 created: '2026-07-17'
 description: Lightbend, Inc. (dba Akka) is the company behind the Akka agentic systems platform. Founded as Typesafe by the creators of the Scala language and the Akka actor toolkit, the company built the JVM reactive stack — Akka actors, Akka Streams, Akka HTTP, Akka gRPC, Akka Cluster and Play Framework — before pivoting to a full-stack platform for production agentic AI and rebranding to Akka. The current product line covers the Akka SDK (agents, orchestration, memory, streaming, HTTP/gRPC/MCP endpoints), Akka Automated Operations for multi-region deployment and operations, an in-runtime governance and policy-enforcement engine aligned to the EU AI Act, and Akka Specify, a delivered spec-driven path onto the same platform. lightbend.com now redirects to akka.io; the JVM library API surface is catalogued separately in the api-evangelist akka repository.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lightbend.png
@@ -208,27 +237,38 @@ network: true
 overview: 'Lightbend is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Infrastructure, AI Agents, Actor Model, and Distributed Systems.
 
 
-  Lightbend''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 27 more developer resources.'
+  Lightbend''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 32 more developer resources.'
 random_paper: 9
 score:
   band: developing
-  composite: 43.3
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 41.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.41
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 22
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 78.6
     discoverability: 55.0
-    operational_transparency: 52.6
-  previous_composite: 40.6
+    operational_transparency: 50.0
+  previous_composite: 44.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -238,8 +278,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

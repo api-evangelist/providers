@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 17
-  human_in_the_loop: 1
-  name: Lightroom Agentic Access
-  operation_count: 37
+- acting_count: 12
+  human_in_the_loop: 0
+  name: Adobe Lightroom Agentic Access
+  operation_count: 23
   slug: lightroom-agentic-access
-  summary_line: 37 operations · 17 acting · 1 human-in-the-loop
+  summary_line: 23 operations · 12 acting
 api_count: 5
 apis:
 - baseURL: https://lr.adobe.io/v2
@@ -296,126 +300,126 @@ created: '2024-01-01'
 description: APIs for Adobe Lightroom cloud services, enabling developers to access and manipulate photos, albums, and metadata programmatically. The Lightroom APIs are also available as part of Adobe Firefly Services for AI-powered image editing operations such as auto tone, auto straighten, and preset application.
 examples:
 - key_count: 1
-  name: Lightroom Albums Album Assets Request Example
+  name: Adobe Lightroom Albums Album Assets Request Example
   slug: lightroom-albums-album-assets-request-example
 - key_count: 2
-  name: Lightroom Albums Album Create Request Example
+  name: Adobe Lightroom Albums Album Create Request Example
   slug: lightroom-albums-album-create-request-example
 - key_count: 5
-  name: Lightroom Albums Album Example
+  name: Adobe Lightroom Albums Album Example
   slug: lightroom-albums-album-example
 - key_count: 5
-  name: Lightroom Albums Album Payload Example
+  name: Adobe Lightroom Albums Album Payload Example
   slug: lightroom-albums-album-payload-example
 - key_count: 6
-  name: Lightroom Albums Album Response Example
+  name: Adobe Lightroom Albums Album Response Example
   slug: lightroom-albums-album-response-example
 - key_count: 2
-  name: Lightroom Albums Albums List Response Example
+  name: Adobe Lightroom Albums Albums List Response Example
   slug: lightroom-albums-albums-list-response-example
 - key_count: 2
-  name: Lightroom Albums Assets List Response Example
+  name: Adobe Lightroom Albums Assets List Response Example
   slug: lightroom-albums-assets-list-response-example
 - key_count: 2
-  name: Lightroom Albums Error Response Example
+  name: Adobe Lightroom Albums Error Response Example
   slug: lightroom-albums-error-response-example
 - key_count: 0
-  name: Lightroom Albums Links Example
+  name: Adobe Lightroom Albums Links Example
   slug: lightroom-albums-links-example
 - key_count: 2
-  name: Lightroom Assets Asset Create Request Example
+  name: Adobe Lightroom Assets Asset Create Request Example
   slug: lightroom-assets-asset-create-request-example
 - key_count: 6
-  name: Lightroom Assets Asset Example
+  name: Adobe Lightroom Assets Asset Example
   slug: lightroom-assets-asset-example
 - key_count: 7
-  name: Lightroom Assets Asset Payload Example
+  name: Adobe Lightroom Assets Asset Payload Example
   slug: lightroom-assets-asset-payload-example
 - key_count: 6
-  name: Lightroom Assets Asset Response Example
+  name: Adobe Lightroom Assets Asset Response Example
   slug: lightroom-assets-asset-response-example
 - key_count: 2
-  name: Lightroom Assets Assets List Response Example
+  name: Adobe Lightroom Assets Assets List Response Example
   slug: lightroom-assets-assets-list-response-example
 - key_count: 2
-  name: Lightroom Assets Error Response Example
+  name: Adobe Lightroom Assets Error Response Example
   slug: lightroom-assets-error-response-example
 - key_count: 0
-  name: Lightroom Assets Links Example
+  name: Adobe Lightroom Assets Links Example
   slug: lightroom-assets-links-example
 - key_count: 7
-  name: Lightroom Catalog Catalog Response Example
+  name: Adobe Lightroom Catalog Catalog Response Example
   slug: lightroom-catalog-catalog-response-example
 - key_count: 2
-  name: Lightroom Catalog Error Response Example
+  name: Adobe Lightroom Catalog Error Response Example
   slug: lightroom-catalog-error-response-example
 - key_count: 2
-  name: Lightroom Firefly Services Apply Presets Request Example
+  name: Adobe Lightroom Firefly Services Apply Presets Request Example
   slug: lightroom-firefly-services-apply-presets-request-example
 - key_count: 2
-  name: Lightroom Firefly Services Auto Straighten Request Example
+  name: Adobe Lightroom Firefly Services Auto Straighten Request Example
   slug: lightroom-firefly-services-auto-straighten-request-example
 - key_count: 2
-  name: Lightroom Firefly Services Auto Tone Request Example
+  name: Adobe Lightroom Firefly Services Auto Tone Request Example
   slug: lightroom-firefly-services-auto-tone-request-example
 - key_count: 3
-  name: Lightroom Firefly Services Edit Image Request Example
+  name: Adobe Lightroom Firefly Services Edit Image Request Example
   slug: lightroom-firefly-services-edit-image-request-example
 - key_count: 4
-  name: Lightroom Firefly Services Error Response Example
+  name: Adobe Lightroom Firefly Services Error Response Example
   slug: lightroom-firefly-services-error-response-example
 - key_count: 5
-  name: Lightroom Firefly Services Job Response Example
+  name: Adobe Lightroom Firefly Services Job Response Example
   slug: lightroom-firefly-services-job-response-example
 - key_count: 2
-  name: Lightroom Firefly Services Storage Input Example
+  name: Adobe Lightroom Firefly Services Storage Input Example
   slug: lightroom-firefly-services-storage-input-example
 - key_count: 5
-  name: Lightroom Firefly Services Storage Output Example
+  name: Adobe Lightroom Firefly Services Storage Output Example
   slug: lightroom-firefly-services-storage-output-example
 - key_count: 1
-  name: Lightroom Services Album Assets Request Example
+  name: Adobe Lightroom Services Album Assets Request Example
   slug: lightroom-services-album-assets-request-example
 - key_count: 2
-  name: Lightroom Services Album Create Request Example
+  name: Adobe Lightroom Services Album Create Request Example
   slug: lightroom-services-album-create-request-example
 - key_count: 6
-  name: Lightroom Services Album Example
+  name: Adobe Lightroom Services Album Example
   slug: lightroom-services-album-example
 - key_count: 7
-  name: Lightroom Services Album Response Example
+  name: Adobe Lightroom Services Album Response Example
   slug: lightroom-services-album-response-example
 - key_count: 2
-  name: Lightroom Services Albums List Response Example
+  name: Adobe Lightroom Services Albums List Response Example
   slug: lightroom-services-albums-list-response-example
 - key_count: 7
-  name: Lightroom Services Asset Example
+  name: Adobe Lightroom Services Asset Example
   slug: lightroom-services-asset-example
 - key_count: 7
-  name: Lightroom Services Asset Response Example
+  name: Adobe Lightroom Services Asset Response Example
   slug: lightroom-services-asset-response-example
 - key_count: 2
-  name: Lightroom Services Asset Revision Request Example
+  name: Adobe Lightroom Services Asset Revision Request Example
   slug: lightroom-services-asset-revision-request-example
 - key_count: 2
-  name: Lightroom Services Assets List Response Example
+  name: Adobe Lightroom Services Assets List Response Example
   slug: lightroom-services-assets-list-response-example
 - key_count: 6
-  name: Lightroom Services Catalog Response Example
+  name: Adobe Lightroom Services Catalog Response Example
   slug: lightroom-services-catalog-response-example
 - key_count: 3
-  name: Lightroom Services Error Response Example
+  name: Adobe Lightroom Services Error Response Example
   slug: lightroom-services-error-response-example
 - key_count: 1
-  name: Lightroom Services Health Response Example
+  name: Adobe Lightroom Services Health Response Example
   slug: lightroom-services-health-response-example
 - key_count: 0
-  name: Lightroom Services Links Example
+  name: Adobe Lightroom Services Links Example
   slug: lightroom-services-links-example
 finops:
 - has_sources: false
   method: generated
-  name: Lightroom Finops
+  name: Adobe Lightroom Finops
   primary_unit: request
   service_category: API
   slug: lightroom-finops
@@ -552,121 +556,121 @@ json_schemas:
   property_count: 0
   slug: lightroom-services-links
 json_structures:
-- name: Lightroom Albums Album Assets Request Structure
+- name: Adobe Lightroom Albums Album Assets Request Structure
   property_count: 1
   slug: lightroom-albums-album-assets-request-structure
-- name: Lightroom Albums Album Create Request Structure
+- name: Adobe Lightroom Albums Album Create Request Structure
   property_count: 2
   slug: lightroom-albums-album-create-request-structure
-- name: Lightroom Albums Album Payload Structure
+- name: Adobe Lightroom Albums Album Payload Structure
   property_count: 5
   slug: lightroom-albums-album-payload-structure
-- name: Lightroom Albums Album Response Structure
+- name: Adobe Lightroom Albums Album Response Structure
   property_count: 6
   slug: lightroom-albums-album-response-structure
-- name: Lightroom Albums Album Structure
+- name: Adobe Lightroom Albums Album Structure
   property_count: 5
   slug: lightroom-albums-album-structure
-- name: Lightroom Albums Albums List Response Structure
+- name: Adobe Lightroom Albums Albums List Response Structure
   property_count: 2
   slug: lightroom-albums-albums-list-response-structure
-- name: Lightroom Albums Assets List Response Structure
+- name: Adobe Lightroom Albums Assets List Response Structure
   property_count: 2
   slug: lightroom-albums-assets-list-response-structure
-- name: Lightroom Albums Error Response Structure
+- name: Adobe Lightroom Albums Error Response Structure
   property_count: 2
   slug: lightroom-albums-error-response-structure
-- name: Lightroom Albums Links Structure
+- name: Adobe Lightroom Albums Links Structure
   property_count: 0
   slug: lightroom-albums-links-structure
-- name: Lightroom Assets Asset Create Request Structure
+- name: Adobe Lightroom Assets Asset Create Request Structure
   property_count: 2
   slug: lightroom-assets-asset-create-request-structure
-- name: Lightroom Assets Asset Payload Structure
+- name: Adobe Lightroom Assets Asset Payload Structure
   property_count: 7
   slug: lightroom-assets-asset-payload-structure
-- name: Lightroom Assets Asset Response Structure
+- name: Adobe Lightroom Assets Asset Response Structure
   property_count: 6
   slug: lightroom-assets-asset-response-structure
-- name: Lightroom Assets Asset Structure
+- name: Adobe Lightroom Assets Asset Structure
   property_count: 6
   slug: lightroom-assets-asset-structure
-- name: Lightroom Assets Assets List Response Structure
+- name: Adobe Lightroom Assets Assets List Response Structure
   property_count: 2
   slug: lightroom-assets-assets-list-response-structure
-- name: Lightroom Assets Error Response Structure
+- name: Adobe Lightroom Assets Error Response Structure
   property_count: 2
   slug: lightroom-assets-error-response-structure
-- name: Lightroom Assets Links Structure
+- name: Adobe Lightroom Assets Links Structure
   property_count: 0
   slug: lightroom-assets-links-structure
-- name: Lightroom Catalog Catalog Response Structure
+- name: Adobe Lightroom Catalog Catalog Response Structure
   property_count: 7
   slug: lightroom-catalog-catalog-response-structure
-- name: Lightroom Catalog Error Response Structure
+- name: Adobe Lightroom Catalog Error Response Structure
   property_count: 2
   slug: lightroom-catalog-error-response-structure
-- name: Lightroom Firefly Services Apply Presets Request Structure
+- name: Adobe Lightroom Firefly Services Apply Presets Request Structure
   property_count: 2
   slug: lightroom-firefly-services-apply-presets-request-structure
-- name: Lightroom Firefly Services Auto Straighten Request Structure
+- name: Adobe Lightroom Firefly Services Auto Straighten Request Structure
   property_count: 2
   slug: lightroom-firefly-services-auto-straighten-request-structure
-- name: Lightroom Firefly Services Auto Tone Request Structure
+- name: Adobe Lightroom Firefly Services Auto Tone Request Structure
   property_count: 2
   slug: lightroom-firefly-services-auto-tone-request-structure
-- name: Lightroom Firefly Services Edit Image Request Structure
+- name: Adobe Lightroom Firefly Services Edit Image Request Structure
   property_count: 3
   slug: lightroom-firefly-services-edit-image-request-structure
-- name: Lightroom Firefly Services Error Response Structure
+- name: Adobe Lightroom Firefly Services Error Response Structure
   property_count: 4
   slug: lightroom-firefly-services-error-response-structure
-- name: Lightroom Firefly Services Job Response Structure
+- name: Adobe Lightroom Firefly Services Job Response Structure
   property_count: 5
   slug: lightroom-firefly-services-job-response-structure
-- name: Lightroom Firefly Services Storage Input Structure
+- name: Adobe Lightroom Firefly Services Storage Input Structure
   property_count: 2
   slug: lightroom-firefly-services-storage-input-structure
-- name: Lightroom Firefly Services Storage Output Structure
+- name: Adobe Lightroom Firefly Services Storage Output Structure
   property_count: 5
   slug: lightroom-firefly-services-storage-output-structure
-- name: Lightroom Services Album Assets Request Structure
+- name: Adobe Lightroom Services Album Assets Request Structure
   property_count: 1
   slug: lightroom-services-album-assets-request-structure
-- name: Lightroom Services Album Create Request Structure
+- name: Adobe Lightroom Services Album Create Request Structure
   property_count: 2
   slug: lightroom-services-album-create-request-structure
-- name: Lightroom Services Album Response Structure
+- name: Adobe Lightroom Services Album Response Structure
   property_count: 7
   slug: lightroom-services-album-response-structure
-- name: Lightroom Services Album Structure
+- name: Adobe Lightroom Services Album Structure
   property_count: 6
   slug: lightroom-services-album-structure
-- name: Lightroom Services Albums List Response Structure
+- name: Adobe Lightroom Services Albums List Response Structure
   property_count: 2
   slug: lightroom-services-albums-list-response-structure
-- name: Lightroom Services Asset Response Structure
+- name: Adobe Lightroom Services Asset Response Structure
   property_count: 7
   slug: lightroom-services-asset-response-structure
-- name: Lightroom Services Asset Revision Request Structure
+- name: Adobe Lightroom Services Asset Revision Request Structure
   property_count: 2
   slug: lightroom-services-asset-revision-request-structure
-- name: Lightroom Services Asset Structure
+- name: Adobe Lightroom Services Asset Structure
   property_count: 7
   slug: lightroom-services-asset-structure
-- name: Lightroom Services Assets List Response Structure
+- name: Adobe Lightroom Services Assets List Response Structure
   property_count: 2
   slug: lightroom-services-assets-list-response-structure
-- name: Lightroom Services Catalog Response Structure
+- name: Adobe Lightroom Services Catalog Response Structure
   property_count: 6
   slug: lightroom-services-catalog-response-structure
-- name: Lightroom Services Error Response Structure
+- name: Adobe Lightroom Services Error Response Structure
   property_count: 3
   slug: lightroom-services-error-response-structure
-- name: Lightroom Services Health Response Structure
+- name: Adobe Lightroom Services Health Response Structure
   property_count: 1
   slug: lightroom-services-health-response-structure
-- name: Lightroom Services Links Structure
+- name: Adobe Lightroom Services Links Structure
   property_count: 0
   slug: lightroom-services-links-structure
 jsonld:
@@ -699,7 +703,7 @@ modified: '2026-05-19'
 name: Adobe Lightroom
 nav: Providers
 network: true
-overview: 'Adobe Lightroom publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Album Assets API, Albums API, Assets API, and 7 more. Tagged areas include Cloud Storage, Image Editing, Metadata, Photo Management, and Photography.
+overview: 'Adobe Lightroom publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Album Assets API, Albums API, Assets API, and 7 more. Tagged areas include Cloud Storage, Image Editing, Metadata, Photo Management, and Photography.
 
 
   The Adobe Lightroom catalog on APIs.io includes 6 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -707,13 +711,13 @@ overview: 'Adobe Lightroom publishes 10 API contracts indexed on the [APIs.io](h
 
   Adobe Lightroom''s developer surface includes authentication, documentation, developer console, signup flow, engineering blog, changelog, and 17 more developer resources.'
 plans:
-- name: Lightroom Plans Pricing
+- name: Adobe Lightroom Plans Pricing
   plan_count: 3
   slug: lightroom-plans-pricing
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Lightroom Rate Limits
+  name: Adobe Lightroom Rate Limits
   slug: lightroom-rate-limits
 rules:
 - authorship: generated
@@ -740,15 +744,32 @@ rules:
     warn: 9
   slug: lightroom-spectral-rules
 scopes:
-- name: Lightroom Scopes
+- name: Adobe Lightroom Scopes
   scope_count: 3
   slug: lightroom-scopes
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 54.6
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 48.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.85
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
@@ -756,13 +777,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 58.1
+    contract_quality: 65.3
     developer_ergonomics: 51.2
-    discoverability: 62.5
-    operational_transparency: 55.3
-  previous_composite: 54.6
+    discoverability: 69.6
+    operational_transparency: 50.0
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     contracts:
@@ -776,8 +797,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -785,15 +806,15 @@ score:
 screenshot: https://apis.io/screenshots/lightroom/lightroom-2026-06-20T184522.png
 security:
 - kind: authentication
-  name: Lightroom Authentication
+  name: Adobe Lightroom Authentication
   slug: lightroom-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Lightroom Domain Security
+  name: Adobe Lightroom Domain Security
   slug: lightroom-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Lightroom Vulnerability Disclosure
+  name: Adobe Lightroom Vulnerability Disclosure
   slug: lightroom-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: lightroom

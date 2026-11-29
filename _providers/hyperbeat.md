@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -173,6 +177,21 @@ common:
   title: ''
   type: Website
   url: https://www.hyperbeat.org/
+- group: commercial
+  href: https://artifacts.apis.io/hyperbeat/terms/hyperbeat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hyperbeat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hyperbeat/privacy/hyperbeat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hyperbeat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hyperbeat/eligibility/hyperbeat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hyperbeat-eligibility.yml
 created: '2026-07-17'
 description: 'Hyperbeat is a "Liquid Banking" DeFi platform on Hyperliquid''s HyperEVM, backed by Electric Capital. It combines a self-custodial smart wallet with saving, spending, trading, and yield in one account: multi-chain deposits (BTC/ETH/SOL), up to 40x leveraged trading, up to ~8% APY on idle balances, a crypto-collateralized credit card, and Chat & Pay. Its product suite spans Hyperbeat Pay and the USD+ stablecoin, beHYPE liquid staking, Hyperbeat Earn vaults, delta-neutral tokens (dnHYPE/dnBTC/dnETH), Morphobeat money markets, MasterSwap DEX aggregation, and the Beatpot no-loss prize protocol. For developers and institutions it exposes a Staking API (powered by P2P.org) for programmatic HYPE staking, Builder Codes for beHYPE integration and revenue share, and a public Hyperliquid RPC node.'
 image: https://docs.hyperbeat.org/~gitbook/image?url=https%3A%2F%2F3374536696-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Forganizations%252Fc5pQo8TWkfT3vxsBpjEs%252Fsites%252Fsite_8DCfQ%252Ficon%252F5NvaQNePJxJqfblCFSeI%252FMono-white.png%3Falt%3Dmedia%26token%3D8f675090-98b9-4515-bc9c-ac73d9ea4499&width=256&height=256&sign=717a6d7a&sv=2
@@ -187,8 +206,8 @@ overview: 'Hyperbeat publishes 1 API contract indexed on the [APIs.io](https://a
   The Hyperbeat catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hyperbeat''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, authentication, and 18 more developer resources.'
-random_paper: 4
+  Hyperbeat''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, authentication, and 21 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -204,9 +223,26 @@ rules:
   slug: hyperbeat-rules
 score:
   band: developing
-  composite: 43.0
+  composite: 44.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.33
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -214,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 49.6
+    contract_quality: 54.0
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 43.0
+    operational_transparency: 4.8
+  previous_composite: 44.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -236,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

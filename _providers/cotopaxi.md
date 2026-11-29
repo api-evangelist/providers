@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -92,6 +96,31 @@ common:
   title: ''
   type: SignUp
   url: https://account.cotopaxi.com
+- group: commercial
+  href: https://artifacts.apis.io/cotopaxi/terms/cotopaxi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cotopaxi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cotopaxi/privacy/cotopaxi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cotopaxi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cotopaxi/eligibility/cotopaxi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cotopaxi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cotopaxi/ai-preferences/cotopaxi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cotopaxi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cotopaxi/data-license/cotopaxi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cotopaxi-data-license.yml
 created: '2026-07-17'
 description: 'Cotopaxi is a Certified B Corporation outdoor gear and apparel brand (backpacks, jackets, and accessories) known for its "Do Good" mission and Gear for Good model. It sells direct-to-consumer on a Shopify storefront at cotopaxi.com. Cotopaxi publishes no first-party developer API, but its Shopify platform exposes real machine surfaces: OAuth2/OIDC customer authentication (Shopify Customer Accounts) at account.cotopaxi.com, a hosted Storefront MCP server at /api/mcp, and an authenticated Customer Account MCP API. Surfaced as a portfolio company of Forerunner Ventures.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cotopaxi.png
@@ -107,8 +136,8 @@ network: true
 overview: 'Cotopaxi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Outdoor, Apparel, and E-Commerce.
 
 
-  Cotopaxi''s developer surface includes authentication, support, signup flow, and 8 more developer resources.'
-random_paper: 7
+  Cotopaxi''s developer surface includes authentication, support, signup flow, and 13 more developer resources.'
+random_paper: 13
 scopes:
 - name: Cotopaxi Scopes
   scope_count: 4
@@ -116,9 +145,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 20.4
+  composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 19.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.87
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -126,13 +166,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
-    discoverability: 51.7
+    discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 20.4
+  previous_composite: 21.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -141,9 +181,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

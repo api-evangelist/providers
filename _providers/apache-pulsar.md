@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -54,36 +58,137 @@ apis:
   baseurl_source: declared
   description: The Brokers API from Apache Pulsar — 2 operation(s) for brokers.
   name: Apache Pulsar Brokers API
+  phrasing_intents:
+  - id: getActiveBrokers
+    intent: List active brokers
+    question: Which brokers are currently active in my Pulsar cluster?
+  - id: healthCheck
+    intent: Check broker health
+    question: Is my Pulsar cluster healthy right now?
+  phrasing_ops: 2
   slug: apache-pulsar-brokers-api
 - baseURL: http://localhost:8080/admin/v2
   baseurl_source: declared
   description: The Clusters API from Apache Pulsar — 2 operation(s) for clusters.
   name: Apache Pulsar Clusters API
+  phrasing_intents:
+  - id: getClusters
+    intent: List Pulsar clusters
+    question: Which Pulsar clusters are configured in my deployment?
+  - id: getCluster
+    intent: Get a Pulsar cluster's configuration
+    question: What service URL and broker URL does a given Pulsar cluster use?
+  - id: updateCluster
+    intent: Update a Pulsar cluster's configuration
+    question: How do I change the service URL of an existing Pulsar cluster?
+  - id: deleteCluster
+    intent: Delete a Pulsar cluster
+    question: How do I remove a cluster from my Pulsar deployment?
+  phrasing_ops: 4
   slug: apache-pulsar-clusters-api
 - baseURL: http://localhost:8080/admin/v2
   baseurl_source: declared
   description: The Functions API from Apache Pulsar — 3 operation(s) for functions.
   name: Apache Pulsar Functions API
+  phrasing_intents:
+  - id: listFunctions
+    intent: List Pulsar Functions in a namespace
+    question: Which Pulsar Functions are deployed in a tenant and namespace?
+  - id: getFunctionInfo
+    intent: Get a Pulsar Function's details
+    question: What are the details of a deployed Pulsar Function?
+  - id: deleteFunction
+    intent: Delete a Pulsar Function
+    question: How do I remove a Pulsar Function I no longer need?
+  - id: getFunctionStatus
+    intent: Get a Pulsar Function's status
+    question: Is my Pulsar Function running and how many instances does it have?
+  phrasing_ops: 4
   slug: apache-pulsar-functions-api
 - baseURL: http://localhost:8080/admin/v2
   baseurl_source: declared
   description: The Namespaces API from Apache Pulsar — 3 operation(s) for namespaces.
   name: Apache Pulsar Namespaces API
+  phrasing_intents:
+  - id: getTenantNamespaces
+    intent: List namespaces in a tenant
+    question: Which namespaces exist under a tenant?
+  - id: getNamespacePolicies
+    intent: Get policies for a namespace
+    question: What replication and retention policies apply to a namespace?
+  - id: createNamespace
+    intent: Create a namespace
+    question: How do I create a new namespace for a tenant?
+  - id: deleteNamespace
+    intent: Delete a namespace
+    question: How do I delete a namespace?
+  - id: getRetention
+    intent: Get a namespace's retention settings
+    question: How long are messages retained in a namespace?
+  - id: setRetention
+    intent: Set a namespace's retention settings
+    question: How do I change how long messages are retained in a namespace?
+  phrasing_ops: 6
   slug: apache-pulsar-namespaces-api
 - baseURL: http://localhost:8080/admin/v2
   baseurl_source: declared
   description: The Subscriptions API from Apache Pulsar — 2 operation(s) for subscriptions.
   name: Apache Pulsar Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List a topic's subscriptions
+    question: Which subscriptions exist on a topic?
+  - id: createSubscription
+    intent: Create a subscription on a topic
+    question: How do I create a new consumer group on a topic?
+  - id: deleteSubscription
+    intent: Delete a subscription from a topic
+    question: How do I remove a consumer group from a topic?
+  phrasing_ops: 3
   slug: apache-pulsar-subscriptions-api
 - baseURL: http://localhost:8080/admin/v2
   baseurl_source: declared
   description: The Tenants API from Apache Pulsar — 2 operation(s) for tenants.
   name: Apache Pulsar Tenants API
+  phrasing_intents:
+  - id: getTenants
+    intent: List all tenants
+    question: Which tenants exist in my Pulsar cluster?
+  - id: getTenantAdmin
+    intent: Get a tenant's admin configuration
+    question: What admin roles and allowed clusters does a tenant have?
+  - id: createTenant
+    intent: Create or update a tenant
+    question: How do I create a new tenant with admin roles?
+  - id: deleteTenant
+    intent: Delete a tenant
+    question: How do I delete a tenant?
+  phrasing_ops: 4
   slug: apache-pulsar-tenants-api
 - baseURL: http://localhost:8080/admin/v2
   baseurl_source: declared
   description: The Topics API from Apache Pulsar — 4 operation(s) for topics.
   name: Apache Pulsar Topics API
+  phrasing_intents:
+  - id: listPersistentTopics
+    intent: List persistent topics in a namespace
+    question: Which persistent topics exist in a tenant's namespace?
+  - id: createNonPartitionedTopic
+    intent: Create a non-partitioned topic
+    question: How do I create a single non-partitioned topic?
+  - id: deleteTopic
+    intent: Delete a topic
+    question: How do I delete a persistent topic?
+  - id: getTopicStats
+    intent: Get stats for a topic
+    question: How many messages are queued on a topic?
+  - id: getPartitionedTopicMetadata
+    intent: Get partitioned topic metadata
+    question: How many partitions does a partitioned topic have?
+  - id: createPartitionedTopic
+    intent: Create a partitioned topic
+    question: How do I create a topic with many partitions?
+  phrasing_ops: 6
   slug: apache-pulsar-topics-api
 artifact_total: 60
 asyncapis:
@@ -282,7 +387,7 @@ modified: '2026-05-19'
 name: Apache Pulsar
 nav: Providers
 network: true
-overview: 'Apache Pulsar publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Messaging API, Brokers API, Clusters API, and 5 more. Tagged areas include Cloud-Native, Messaging, Multi-Tenant, Pub/Sub, and Streaming.
+overview: 'Apache Pulsar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Messaging API, Brokers API, Clusters API, and 5 more. Tagged areas include Cloud-Native, Messaging, Multi-Tenant, Pub/Sub, and Streaming.
 
 
   The Apache Pulsar catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -293,7 +398,7 @@ plans:
 - name: Apache Pulsar Plans Pricing
   plan_count: 3
   slug: apache-pulsar-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Apache Pulsar Rate Limits
@@ -336,9 +441,26 @@ rules:
   slug: apache-pulsar-spectral-rules
 score:
   band: thin
-  composite: 30.9
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 29.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.06
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 63.4
     catalog_earned_first_party: 0.0
     catalog_gap: 51.6
@@ -346,13 +468,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 53.9
+    contract_quality: 55.5
     developer_ergonomics: 11.9
     discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 30.9
+    operational_transparency: 21.4
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
@@ -366,8 +488,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

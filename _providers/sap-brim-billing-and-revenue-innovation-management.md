@@ -13,36 +13,41 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
+    agent_card: conformant
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 47.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
-  name: Sap Brim Billing And Revenue Innovation Management Agentic Access
+  name: SAP BRIM (Billing and Revenue Innovation Management) Agentic Access
   operation_count: 43
   slug: sap-brim-billing-and-revenue-innovation-management-agentic-access
   summary_line: 43 operations · 29 acting
@@ -150,7 +155,7 @@ arazzos:
 - description: Submit a usage event for processing, then poll its status until it has been rated.
   name: SAP BRIM Submit a Usage Event and Poll for Rating
   slug: sap-brim-billing-and-revenue-innovation-management-usage-event-rating-poll-workflow
-artifact_total: 85
+artifact_total: 87
 collections:
 - collection_type: postman
   name: SAP BRIM (Billing and Revenue Innovation Management) SAP BRIM Convergent Charging API
@@ -195,6 +200,116 @@ collections:
   name: SAP BRIM (Billing and Revenue Innovation Management) SAP BRIM Subscription Billing API
   slug: open-sap-brim-subscription-billing
 common:
+- group: design
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/rules/sap-brim-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-brim-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/rules/sap-brim-billing-and-revenue-innovation-management-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-brim-billing-and-revenue-innovation-management-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/rules/sap-brim-billing-and-revenue-innovation-management-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-brim-billing-and-revenue-innovation-management-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/json-ld/sap-brim-billing-and-revenue-innovation-management-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sap-brim-billing-and-revenue-innovation-management-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/vocabulary/sap-brim-billing-and-revenue-innovation-management-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sap-brim-billing-and-revenue-innovation-management-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/data-model/sap-brim-billing-and-revenue-innovation-management-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sap-brim-billing-and-revenue-innovation-management-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/security/sap-brim-billing-and-revenue-innovation-management-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/sap-brim-billing-and-revenue-innovation-management-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/errors/sap-brim-billing-and-revenue-innovation-management-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sap-brim-billing-and-revenue-innovation-management-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/conformance/sap-brim-billing-and-revenue-innovation-management-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sap-brim-billing-and-revenue-innovation-management-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/llms/sap-brim-billing-and-revenue-innovation-management-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sap-brim-billing-and-revenue-innovation-management-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/a2a/sap-brim-billing-and-revenue-innovation-management-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/sap-brim-billing-and-revenue-innovation-management-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/well-known/sap-brim-billing-and-revenue-innovation-management-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-brim-billing-and-revenue-innovation-management-support-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/well-known/sap-brim-billing-and-revenue-innovation-management-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-brim-billing-and-revenue-innovation-management-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/well-known/sap-brim-billing-and-revenue-innovation-management-partners-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-brim-billing-and-revenue-innovation-management-partners-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/well-known/sap-brim-billing-and-revenue-innovation-management-partner-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-brim-billing-and-revenue-innovation-management-partner-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/well-known/sap-brim-billing-and-revenue-innovation-management-learning-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-brim-billing-and-revenue-innovation-management-learning-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/well-known/sap-brim-billing-and-revenue-innovation-management-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-brim-billing-and-revenue-innovation-management-help-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/well-known/sap-brim-billing-and-revenue-innovation-management-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-brim-billing-and-revenue-innovation-management-developers-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/well-known/sap-brim-billing-and-revenue-innovation-management-developer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-brim-billing-and-revenue-innovation-management-developer-security.txt
+- group: agent
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/well-known/sap-brim-billing-and-revenue-innovation-management-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sap-brim-billing-and-revenue-innovation-management-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/hosts/sap-brim-billing-and-revenue-innovation-management-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sap-brim-billing-and-revenue-innovation-management-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/vendors/sap-brim-billing-and-revenue-innovation-management-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sap-brim-billing-and-revenue-innovation-management-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/plans/sap-brim-billing-and-revenue-innovation-management-plans-pricing.yml
   title: ''
@@ -440,6 +555,43 @@ common:
   title: ''
   type: GettingStarted
   url: https://support.sap.com/en/product/onboarding-resource-center/brim.html
+- group: commercial
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/terms/sap-brim-billing-and-revenue-innovation-management-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sap-brim-billing-and-revenue-innovation-management-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/privacy/sap-brim-billing-and-revenue-innovation-management-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sap-brim-billing-and-revenue-innovation-management-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/eligibility/sap-brim-billing-and-revenue-innovation-management-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sap-brim-billing-and-revenue-innovation-management-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/ai-preferences/sap-brim-billing-and-revenue-innovation-management-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sap-brim-billing-and-revenue-innovation-management-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sap-brim-billing-and-revenue-innovation-management/data-license/sap-brim-billing-and-revenue-innovation-management-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sap-brim-billing-and-revenue-innovation-management-data-license.yml
+coverage:
+  checked: '2026-11-25'
+  detail: SAP's Business Accelerator Hub (api.sap.com) and help.sap.com/docs/BRIM answer every path with the same ~800-byte JavaScript shell, so no BRIM contract could be fetched to confirm the repo's existing specs, and the pre-flight found its GraphQL/MCP paths opaque (401/403).
+  evidence:
+  - status: 200
+    url: https://api.sap.com/subscription-billing/v1
+  - status: 200
+    url: https://help.sap.com/docs/BRIM
+  - status: 401
+    url: https://api.sap.com/mcp
+  reason: js-rendered-docs
+  state: unreadable
 created: '2024-01-15'
 description: SAP BRIM (Billing and Revenue Innovation Management) is a comprehensive solution for order-to-cash processes, subscription management, usage-based pricing, and revenue management. It enables businesses to manage complex billing scenarios, subscription lifecycle, and revenue recognition.
 examples:
@@ -452,7 +604,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Sap Brim Billing And Revenue Innovation Management Finops
+  name: SAP BRIM (Billing and Revenue Innovation Management) Finops
   primary_unit: ''
   service_category: Billing / Revenue Management
   slug: sap-brim-billing-and-revenue-innovation-management-finops
@@ -544,7 +696,7 @@ json_schemas:
   property_count: 29
   slug: sap-brim-subscription
 json_structures:
-- name: Sap Brim Billing And Revenue Innovation Management Structure
+- name: SAP BRIM (Billing and Revenue Innovation Management) Structure
   property_count: 0
   slug: sap-brim-billing-and-revenue-innovation-management-structure
 - name: Sap Brim Rating Request Structure
@@ -554,6 +706,10 @@ json_structures:
   property_count: 0
   slug: sap-brim-subscription-structure
 jsonld:
+- class_count: 27
+  name: Sap Brim Billing And Revenue Innovation Management Context
+  property_count: 111
+  slug: sap-brim-billing-and-revenue-innovation-management-context
 - class_count: 0
   name: Sap Brim Context
   property_count: 26
@@ -563,21 +719,21 @@ modified: '2026-08-21'
 name: SAP BRIM (Billing and Revenue Innovation Management)
 nav: Providers
 network: true
-overview: 'SAP BRIM (Billing and Revenue Innovation Management) publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balances API, Billing API, Charging API, and 8 more. Tagged areas include Billing, Enterprise, Order-to-Cash, Revenue Management, and SAP.
+overview: 'SAP BRIM (Billing and Revenue Innovation Management) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Balances API, Billing API, Charging API, and 8 more. Tagged areas include Billing, Enterprise, Order-to-Cash, Revenue Management, and SAP.
 
 
-  The SAP BRIM (Billing and Revenue Innovation Management) catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The SAP BRIM (Billing and Revenue Innovation Management) catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  SAP BRIM (Billing and Revenue Innovation Management)''s developer surface includes authentication, developer portal, getting-started guide, support, engineering blog, documentation, Stack Overflow tag, and 46 more developer resources.'
+  SAP BRIM (Billing and Revenue Innovation Management)''s developer surface includes authentication, developer portal, getting-started guide, support, engineering blog, documentation, Stack Overflow tag, and 73 more developer resources.'
 plans:
-- name: Sap Brim Billing And Revenue Innovation Management Plans Pricing
+- name: SAP BRIM (Billing and Revenue Innovation Management) Plans Pricing
   plan_count: 1
   slug: sap-brim-billing-and-revenue-innovation-management-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Sap Brim Billing And Revenue Innovation Management Rate Limits
+  name: SAP BRIM (Billing and Revenue Innovation Management) Rate Limits
   slug: sap-brim-billing-and-revenue-innovation-management-rate-limits
 rules:
 - authorship: generated
@@ -591,6 +747,18 @@ rules:
     info: 3
     warn: 3
   slug: sap-brim-billing-and-revenue-innovation-management-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: SAP BRIM (Billing and Revenue Innovation Management) API Rules
+  rule_count: 71
+  severity_counts:
+    error: 67
+    hint: 0
+    info: 1
+    warn: 3
+  slug: sap-brim-billing-and-revenue-innovation-management-rules
 - authorship: unmarked
   effective_rule_count: 51
   extends:
@@ -604,44 +772,63 @@ rules:
     warn: 8
   slug: sap-brim-rules
 scopes:
-- name: Sap Brim Billing And Revenue Innovation Management Scopes
+- name: SAP BRIM (Billing and Revenue Innovation Management) Scopes
   scope_count: 2
   slug: sap-brim-billing-and-revenue-innovation-management-scopes
   summary_line: 2 scopes · clientCredentials
 score:
-  band: developing
-  composite: 53.4
+  band: strong
+  composite: 57.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 51.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.16
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 63.4
+    artifact_dirs: 41
+    catalog_earned: 63.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.6
+    catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.6
   facets:
-    access_clarity: 39.5
-    contract_governance: 27.3
-    contract_quality: 63.3
+    access_clarity: 46.8
+    contract_governance: 22.0
+    contract_quality: 71.2
     developer_ergonomics: 44.0
-    discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 53.4
+    discoverability: 83.9
+    operational_transparency: 33.3
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 10
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -649,15 +836,15 @@ score:
 screenshot: https://apis.io/screenshots/sap-brim-billing-and-revenue-innovation-management/sap-brim-billing-and-revenue-innovation-management-2026-06-20T193418.png
 security:
 - kind: authentication
-  name: Sap Brim Billing And Revenue Innovation Management Authentication
+  name: SAP BRIM (Billing and Revenue Innovation Management) Authentication
   slug: sap-brim-billing-and-revenue-innovation-management-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Sap Brim Billing And Revenue Innovation Management Domain Security
+  name: SAP BRIM (Billing and Revenue Innovation Management) Domain Security
   slug: sap-brim-billing-and-revenue-innovation-management-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sap Brim Billing And Revenue Innovation Management Vulnerability Disclosure
+  name: SAP BRIM (Billing and Revenue Innovation Management) Vulnerability Disclosure
   slug: sap-brim-billing-and-revenue-innovation-management-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: sap-brim-billing-and-revenue-innovation-management

@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: derived
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: verified
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Decionis Policy Evaluation API
@@ -48,6 +52,7 @@ apis:
   slug: commerce-gate-api
 - baseURL: https://api.decionis.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Decionis evaluates captured execution intent against versioned policies
   name: Decionis Policy Evaluation API .well-known API
   slug: decionis-policy-evaluation-api-well-known-api
@@ -56,8 +61,13 @@ apis:
   description: 'OpenAPI contract for importing Decionis as a governed verification tool in Vertex AI Agent Engine or ADK workflows. This route is a thin adapter over Decionis Protocol: it normalizes agent intent, for'
   name: Decionis Vertex Extension Verify API Openapi API
   slug: decionis-vertex-extension-verify-api-openapi-api
-artifact_total: 22
+artifact_total: 23
 common:
+- group: agent
+  href: https://artifacts.apis.io/decionis-com/mcp/decionis-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/decionis-com-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/decionis-com/rules/decionis-com-rules.yml
   title: ''
@@ -230,8 +240,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://decionis.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/decionis-com/terms/decionis-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/decionis-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/decionis-com/privacy/decionis-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/decionis-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/decionis-com/eligibility/decionis-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/decionis-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/decionis-com/data-license/decionis-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/decionis-com-data-license.yml
 created: '2026-10-30'
 description: Decionis provides AI‑driven autonomous decision‑making for enterprises, allowing policies to approve or block actions such as payments, trades, price changes, or inspections before they are executed. Their platform offers real‑time policy enforcement, signed decision dossiers, and integrations with major services like AWS, SAP, and Adobe, targeting developers, finance, and operations teams.
+finops:
+- has_sources: true
+  method: derived
+  name: decionis-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: decionis-com-finops
+  template: true
 image: https://decionis.com/api/og/homepage
 json_schemas:
 - name: CommerceMarketplaceHistoryAssessment
@@ -280,18 +318,18 @@ modified: '2026-10-30'
 name: decionis-com
 nav: Providers
 network: true
-overview: 'decionis-com publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Decionis Policy Evaluation API .well-known API, Decionis Vertex Extension Verify API Openapi API, and 2 more. Tagged areas include Artificial Intelligence, Decision-Making, Enterprise, Automation, and Finance.
+overview: 'decionis-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Decionis Policy Evaluation API .well-known API, Decionis Vertex Extension Verify API Openapi API, and 2 more. Tagged areas include Artificial Intelligence, Decision-Making, Enterprise, Automation, and Finance.
 
 
   The decionis-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  decionis-com''s developer surface includes sandbox, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
+  decionis-com''s developer surface includes sandbox, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 36 more developer resources.'
 plans:
-- name: Decionis Com Plans Pricing
+- name: decionis-com Plans Pricing
   plan_count: 2
   slug: decionis-com-plans-pricing
-random_paper: 10
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -306,58 +344,75 @@ rules:
     warn: 5
   slug: decionis-com-rules
 score:
-  band: developing
-  composite: 49.7
+  band: strong
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 54.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.26
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -14.0
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 78.7
     contract_governance: 22.0
     contract_quality: 45.6
-    developer_ergonomics: 39.8
-    discoverability: 74.1
-    operational_transparency: 11.8
+    developer_ergonomics: 66.0
+    discoverability: 86.7
+    operational_transparency: 21.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.7
+  previous_composite: 60.3
   provenance:
     conformance: derived
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 66.7
+    score: 38.9
 screenshot: https://apis.io/screenshots/decionis-com/decionis-com-2026-11-03T130405.png
 security:
 - kind: domain-security
-  name: Decionis Com Domain Security
+  name: decionis-com Domain Security
   slug: decionis-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Decionis Com Vulnerability Disclosure
+  name: decionis-com Vulnerability Disclosure
   slug: decionis-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Decionis Com Trust Center
+  name: decionis-com Trust Center
   slug: decionis-com-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: decionis-com

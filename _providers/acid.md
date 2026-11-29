@@ -4,6 +4,6 @@ layout: provider
 name: acid
 nav: Providers
 network: true
-random_paper: 17
+random_paper: 11
 slug: acid
 ---

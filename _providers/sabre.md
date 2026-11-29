@@ -16,34 +16,38 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-11-06'
+  score: 49.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Sabre Agentic Access
+  name: Sabre Corporation Agentic Access
   operation_count: 8
   slug: sabre-agentic-access
   summary_line: 8 operations · 4 acting
@@ -68,23 +72,55 @@ apis:
   baseurl_source: spec
   description: Low-fare search and offer retrieval
   name: Sabre Air Shopping API
+  phrasing_intents:
+  - id: bargainFinderMaxSearch
+    intent: Search for the lowest air fares
+    question: What is the cheapest flight between two cities right now?
+  - id: bargainFinderMaxReShop
+    intent: Re-shop an itinerary for updated pricing
+    question: Can I check current pricing on an itinerary I already picked?
+  phrasing_ops: 2
   slug: sabre-air-shopping-api
 - baseURL: https://api.sabre.com
   baseurl_source: spec
   description: Token-based authentication
   name: Sabre Authentication API
+  phrasing_intents:
+  - id: getAuthToken
+    intent: Get an OAuth2 access token
+    question: How do I get a bearer token to call the Sabre API?
+  phrasing_ops: 1
   slug: sabre-authentication-api
 - baseURL: https://api.sabre.com
   baseurl_source: spec
   description: Reservation management
   name: Sabre Hotel Booking API
+  phrasing_intents:
+  - id: createHotelReservation
+    intent: Book a hotel room
+    question: How do I book a room at a hotel by its code?
+  - id: getHotelReservation
+    intent: Get a hotel reservation
+    question: What are the details of a hotel booking?
+  - id: cancelHotelReservation
+    intent: Cancel a hotel reservation
+    question: Can I cancel a hotel booking before check-in?
+  phrasing_ops: 3
   slug: sabre-hotel-booking-api
 - baseURL: https://api.sabre.com
   baseurl_source: spec
   description: Search and availability operations
   name: Sabre Hotel Search API
+  phrasing_intents:
+  - id: searchHotelAvailability
+    intent: Search hotels and rates in a destination
+    question: Which hotels are available in Paris for my dates?
+  - id: getHotelRates
+    intent: Get room rates and cancellation rules for a hotel
+    question: What room types and rates are available at a specific hotel?
+  phrasing_ops: 2
   slug: sabre-hotel-search-api
-artifact_total: 61
+artifact_total: 73
 collections:
 - collection_type: open
   name: Sabre Bargain Finder Max Air Shopping API
@@ -105,6 +141,75 @@ collections:
   name: Sabre Hotels API
   slug: open-sabre-hotels
 common:
+- group: design
+  href: https://artifacts.apis.io/sabre/rules/sabre-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sabre-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sabre/rules/sabre-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sabre-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sabre/json-ld/sabre-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sabre-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/sabre/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/sabre/data-model/sabre-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sabre-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/sabre/errors/sabre-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sabre-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sabre/conformance/sabre-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sabre-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sabre/llms/sabre-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sabre-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/sabre/mcp/sabre-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/sabre-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/sabre/well-known/sabre-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sabre-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sabre/hosts/sabre-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sabre-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sabre/integrations/sabre-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sabre-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sabre/vendors/sabre-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sabre-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.sabre.com/about/privacy
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -156,14 +261,6 @@ common:
   title: ''
   type: Documentation
   url: https://developer.sabre.com/
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://developer.sabre.com/guides/travel-agency/api-self-service-guide
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://developer.sabre.com/guides/travel-agency/developer-guides/rest-apis-token-credentials
 - group: company
   title: ''
   type: Website
@@ -220,21 +317,21 @@ common:
   type: Vocabulary
   url: vocabulary/sabre-vocabulary.yml
 created: '2026-03-18'
-description: Sabre Corporation is a leading technology provider for the global travel industry, operating one of the world's largest travel marketplaces through its Global Distribution System (GDS). Sabre provides APIs for air shopping, booking, hotel reservations, car rentals, rail ticketing, and travel agency workflow automation to airlines, hotels, travel agencies, and online travel agencies (OTAs).
+description: Sabre Corporation is a leading technology provider for the global travel industry, operating one of the world’s largest travel marketplaces through its Global Distribution System (GDS). Sabre offers a comprehensive suite of APIs enabling air shopping, flight booking, hotel reservations, car rentals, rail ticketing, and travel agency workflow automation. These APIs empower airlines, hotels, travel agencies, and online travel agencies (OTAs) to build innovative travel solutions, integrate with Sabre’s extensive content, and deliver seamless booking experiences for travelers worldwide. Sabre also provides data analytics, loyalty program integration, and a robust developer ecosystem with extensive documentation, SDKs, and support resources to help partners create customized travel solutions.
 examples:
 - key_count: 2
-  name: Sabre Bargain Finder Max Search Example
+  name: Sabre Corporation Bargain Finder Max Search Example
   slug: sabre-bargain-finder-max-search-example
 - key_count: 2
-  name: Sabre Get Auth Token Example
+  name: Sabre Corporation Get Auth Token Example
   slug: sabre-get-auth-token-example
 - key_count: 2
-  name: Sabre Hotel Search Example
+  name: Sabre Corporation Hotel Search Example
   slug: sabre-hotel-search-example
 finops:
 - has_sources: true
   method: generated
-  name: Sabre Finops
+  name: Sabre Corporation Finops
   primary_unit: ''
   service_category: Travel / GDS
   slug: sabre-finops
@@ -258,6 +355,9 @@ json_schemas:
   slug: sabre-bfmresponse
 - name: CancellationResponse
   property_count: 3
+  slug: sabre-cancellation-response
+- name: CancellationResponse
+  property_count: 3
   slug: sabre-cancellationresponse
 - name: CitySearch
   property_count: 2
@@ -274,9 +374,24 @@ json_schemas:
 - name: GuestInfo
   property_count: 6
   slug: sabre-guestinfo
+- name: HotelRatesResponse
+  property_count: 3
+  slug: sabre-hotel-rates-response
+- name: HotelReservationRequest
+  property_count: 8
+  slug: sabre-hotel-reservation-request
+- name: HotelReservationResponse
+  property_count: 8
+  slug: sabre-hotel-reservation-response
 - name: Sabre Hotel
   property_count: 10
   slug: sabre-hotel
+- name: HotelSearchRequest
+  property_count: 6
+  slug: sabre-hotel-search-request
+- name: HotelSearchResponse
+  property_count: 3
+  slug: sabre-hotel-search-response
 - name: HotelRatesResponse
   property_count: 3
   slug: sabre-hotelratesresponse
@@ -318,10 +433,16 @@ json_schemas:
   slug: sabre-rateplan
 - name: ReShopRequest
   property_count: 1
+  slug: sabre-re-shop-request
+- name: ReShopRequest
+  property_count: 1
   slug: sabre-reshoprequest
 - name: RoomType
   property_count: 6
   slug: sabre-roomtype
+- name: TokenResponse
+  property_count: 3
+  slug: sabre-token-response
 - name: TokenResponse
   property_count: 3
   slug: sabre-tokenresponse
@@ -332,13 +453,13 @@ json_schemas:
   property_count: 3
   slug: sabre-travelpreferences
 json_structures:
-- name: Sabre Air Itinerary Structure
+- name: Sabre Corporation Air Itinerary Structure
   property_count: 0
   slug: sabre-air-itinerary-structure
-- name: Sabre Hotel Structure
+- name: Sabre Corporation Hotel Structure
   property_count: 0
   slug: sabre-hotel-structure
-- name: Sabre Structure
+- name: Sabre Corporation Structure
   property_count: 0
   slug: sabre-structure
 jsonld:
@@ -349,21 +470,21 @@ jsonld:
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.sabre.com over HTTP.
-  name: Sabre MCP Server
+  name: Sabre Corporation MCP Server
   slug: sabre
 modified: '2026-05-19'
-name: Sabre
+name: Sabre Corporation
 nav: Providers
 network: true
-overview: 'Sabre publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Air Shopping API, Authentication API, Hotel Booking API, and 6 more. Tagged areas include Travel, GDS, Airlines, Hotels, and Car Rental.
+overview: 'Sabre Corporation publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Sabre Air Shopping API, Sabre Authentication API, Sabre Hotel Booking API, and 6 more. Tagged areas include Travel, GDS, Airlines, Hotels, and Car Rental.
 
 
-  The Sabre catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Sabre Corporation catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sabre''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, and 19 more developer resources.'
+  Sabre Corporation''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 32 more developer resources.'
 plans:
-- name: Sabre Plans Pricing
+- name: Sabre Corporation Plans Pricing
   plan_count: 1
   slug: sabre-plans-pricing
 press:
@@ -382,16 +503,16 @@ press:
 - date: ''
   title: Press Releases Archive
   url: https://www.sabre.com/releases/
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Sabre Rate Limits
+  name: Sabre Corporation Rate Limits
   slug: sabre-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 6
   extends: []
-  name: Sabre — jsonschema rules
+  name: Sabre Corporation — jsonschema rules
   rule_count: 6
   severity_counts:
     error: 0
@@ -403,7 +524,7 @@ rules:
   effective_rule_count: 50
   extends:
   - spectral:oas
-  name: Sabre API Rules
+  name: Sabre Corporation API Rules
   rule_count: 9
   severity_counts:
     error: 1
@@ -412,40 +533,59 @@ rules:
     warn: 4
   slug: sabre-rules
 score:
-  band: thin
-  composite: 35.2
+  band: developing
+  composite: 42.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.52
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 56.0
+    artifact_dirs: 34
+    catalog_earned: 65.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.0
+    catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
-    contract_governance: 27.3
-    contract_quality: 60.6
-    developer_ergonomics: 44.0
-    discoverability: 60.0
-    operational_transparency: 10.5
-  previous_composite: 35.2
+    access_clarity: 12.8
+    contract_governance: 31.8
+    contract_quality: 75.6
+    developer_ergonomics: 50.5
+    discoverability: 66.7
+    operational_transparency: 9.5
+  previous_composite: 42.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
     mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -453,13 +593,23 @@ score:
 screenshot: https://apis.io/screenshots/sabre/sabre-2026-06-20T193316.png
 security:
 - kind: authentication
-  name: Sabre Authentication
+  name: Sabre Corporation Authentication
   slug: sabre-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Sabre Domain Security
+  name: Sabre Corporation Domain Security
   slug: sabre-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: sabre-air-shopping
+  slug: sabre-air-shopping
+- name: sabre-hotel-booking
+  slug: sabre-hotel-booking
+- name: sabre-hotel-search-and-rates
+  slug: sabre-hotel-search-and-rates
+- name: sample-skill
+  slug: sabre-sample-skill
 slug: sabre
 tags:
 - Travel

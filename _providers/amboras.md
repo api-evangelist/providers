@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.5
-  scored_at: '2026-11-06'
+  score: 11.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The multi-tenant commerce backend Amboras operates at api.amboras.com. Every Amboras-built storefront calls it through the Medusa JS SDK, sending a publishable API key (x-publishable-api-key, pk_ pref
@@ -175,6 +179,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/amboras-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/amboras/terms/amboras-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amboras-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amboras/privacy/amboras-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amboras-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amboras/compliance/amboras-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amboras-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amboras/eligibility/amboras-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amboras-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amboras/ai-preferences/amboras-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amboras-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amboras/data-license/amboras-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amboras-data-license.yml
 created: '2026-07-17'
 description: 'Amboras is an AI-native e-commerce platform - positioned as "the AI-native Shopify" - that puts an entire online store on autopilot. Merchants build or rebuild a storefront by talking to AI in natural language, and Amboras then autonomously generates design, copy, and product imagery, runs generative A/B tests, adjusts pricing and offers, and reads first-party analytics to continuously optimize conversion rate, retention, and average order value. It includes integrated checkout via Stripe and PayPal and first-party session, funnel, and revenue tracking with no third-party pixels. Founded in 2025 in San Francisco by Imad and Amin Mokadem, Amboras is a Y Combinator Spring 2026 (P26) company. Amboras publishes no developer portal, API reference, OpenAPI or GraphQL schema, but it does operate a real machine surface: a multi-tenant Medusa v2 backend at api.amboras.com that every storefront calls with a publishable key plus an X-Store-Environment-ID tenant header, a first-party npm
   scope of 33 TypeScript packages (@amboras-dev) implementing a 24-slot storefront plugin system, and a public GitHub organization of 458 provisioned Next.js storefront repositories that each ship Amboras-authored agent operating instructions.'
@@ -195,7 +229,7 @@ network: true
 overview: 'Amboras is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Artificial Intelligence, Generative AI, and Automation.
 
 
-  Amboras'' developer surface includes documentation, pricing, signup flow, support, authentication, changelog, and 22 more developer resources.'
+  Amboras'' developer surface includes documentation, pricing, signup flow, support, authentication, changelog, and 28 more developer resources.'
 plans:
 - name: Amboras Plans Pricing
   plan_count: 7
@@ -203,16 +237,27 @@ plans:
 - name: Amboras Price Estimates
   plan_count: 0
   slug: amboras-price-estimates
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Amboras Rate Limits
   slug: amboras-rate-limits
 score:
   band: developing
-  composite: 44.3
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 19.5
+      score: 30.0
+      weight: 0.15
+    base: 43.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.76
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -224,9 +269,9 @@ score:
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
-    discoverability: 66.1
-    operational_transparency: 44.7
-  previous_composite: 44.3
+    discoverability: 73.2
+    operational_transparency: 42.9
+  previous_composite: 44.8
   provenance:
     conformance: first-party
     skills: first-party
@@ -236,8 +281,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

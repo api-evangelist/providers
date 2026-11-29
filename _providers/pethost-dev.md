@@ -1,0 +1,267 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: true
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 35.8
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: API for managing Docker‑Compose applications, bots and workers via the Pethost web panel.
+  name: Pethost API
+  slug: pethost-api
+- baseURL: https://console.pethost.dev
+  baseurl_source: declared
+  description: 'Pethost API as documented publicly: 29 operations. Contract generated from the documentation by API Evangelist (2026-11-20); not the provider''s own document.'
+  name: Pethost API
+  slug: pethost-dev-api
+artifact_total: 11
+common:
+- group: design
+  href: https://artifacts.apis.io/pethost-dev/rules/pethost-dev-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pethost-dev-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pethost-dev/json-ld/pethost-dev-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/pethost-dev-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/pethost-dev/vocabulary/pethost-dev-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/pethost-dev-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/pethost-dev/data-model/pethost-dev-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/pethost-dev-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/pethost-dev/cli/pethost-dev-cli.yml
+  title: ''
+  type: CLI
+  url: cli/pethost-dev-cli.yml
+- group: design
+  href: https://artifacts.apis.io/pethost-dev/conformance/pethost-dev-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/pethost-dev-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/pethost-dev/well-known/pethost-dev-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pethost-dev-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pethost-dev/hosts/pethost-dev-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pethost-dev-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/pethost-dev/vendors/pethost-dev-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pethost-dev-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/pethost-dev/packages/pethost-dev-packages.yml
+  title: ''
+  type: Packages
+  url: packages/pethost-dev-packages.yml
+- group: build
+  title: ''
+  type: SDKs
+  url: https://github.com/pethost-dev/sdk
+- group: auth
+  href: https://artifacts.apis.io/pethost-dev/security/pethost-dev-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/pethost-dev-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://pethost.dev/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://pethost.dev/docs/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://pethost.dev/docs/api/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://pethost.dev/docs/
+- group: company
+  title: ''
+  type: Blog
+  url: https://pethost.dev/blog/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://pethost.dev/terms/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://pethost.dev/privacy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://pethost.dev/
+created: '2026-11-20'
+description: Pethost provides an agent‑first cloud platform that lets developers deploy, manage, and monitor Docker‑Compose applications, APIs, bots, and workers through a simple web panel or AI agents such as Claude, Code, Cursor, ChatGPT, Gemini, and others. For a flat monthly price starting at €9.99, users get unlimited projects within plan limits, custom domains, email sending, backups, and instant live URLs. The service emphasizes seamless integration with AI agents, offering templates for popular open‑source apps and a plugin for easy deployment via GitHub.
+image: https://pethost.dev/og.png
+json_schemas:
+- name: PostPethostPanelV1PanelserviceCreatedatabaseRequest
+  property_count: 9
+  slug: pethost-dev-post-pethost-panel-v1-panelservice-createdatabase-request
+- name: PostPethostPanelV1PanelserviceDeployprojectRequest
+  property_count: 13
+  slug: pethost-dev-post-pethost-panel-v1-panelservice-deployproject-request
+- name: PostPethostPanelV1PanelserviceQuerycontainerlogsRequest
+  property_count: 9
+  slug: pethost-dev-post-pethost-panel-v1-panelservice-querycontainerlogs-request
+- name: PostPethostPanelV1PanelserviceQueryhttptrafficRequest
+  property_count: 9
+  slug: pethost-dev-post-pethost-panel-v1-panelservice-queryhttptraffic-request
+- name: PostPethostPanelV1PanelserviceQueryhttptrafficResponse
+  property_count: 10
+  slug: pethost-dev-post-pethost-panel-v1-panelservice-queryhttptraffic-response
+- name: PostPethostPanelV1PanelserviceReadpathResponse
+  property_count: 10
+  slug: pethost-dev-post-pethost-panel-v1-panelservice-readpath-response
+jsonld:
+- class_count: 48
+  name: Pethost Dev Context
+  property_count: 128
+  slug: pethost-dev-context
+layout: provider
+modified: '2026-11-20'
+name: Pethost
+nav: Providers
+network: true
+overview: 'Pethost is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Cloud, Hosting, Docker, AI Agents, and Low Cost.
+
+
+  The Pethost catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Pethost''s developer surface includes CLI, documentation, API reference, getting-started guide, engineering blog, pricing, and 14 more developer resources.'
+random_paper: 21
+rules:
+- authorship: generated
+  effective_rule_count: 80
+  extends:
+  - spectral:oas
+  name: Pethost API Rules
+  rule_count: 39
+  severity_counts:
+    error: 35
+    hint: 0
+    info: 3
+    warn: 1
+  slug: pethost-dev-rules
+score:
+  band: thin
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 31.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.62
+  coverage:
+    artifact_dirs: 18
+    catalog_earned: 57.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 57.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 25.5
+    contract_governance: 22.0
+    contract_quality: 30.1
+    developer_ergonomics: 45.2
+    discoverability: 67.9
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Pethost Domain Security
+  slug: pethost-dev-domain-security
+  summary_line: TLSv1.3 · DNSSEC · DMARC
+slug: pethost-dev
+tags:
+- Cloud
+- Hosting
+- Docker
+- AI Agents
+- Low Cost
+website: https://pethost.dev/
+---

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 97
   human_in_the_loop: 2
-  name: Thisisbud Agentic Access
+  name: Bud Financial Limited Agentic Access
   operation_count: 216
   slug: thisisbud-agentic-access
   summary_line: 216 operations · 97 acting · 2 human-in-the-loop
@@ -423,6 +427,36 @@ common:
   title: ''
   type: Website
   url: https://thisisbud.com/
+- group: operate
+  href: https://artifacts.apis.io/thisisbud/deprecation/thisisbud-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/thisisbud-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/thisisbud/terms/thisisbud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thisisbud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thisisbud/privacy/thisisbud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thisisbud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/thisisbud/eligibility/thisisbud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thisisbud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/thisisbud/ai-preferences/thisisbud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/thisisbud-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/thisisbud/data-license/thisisbud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/thisisbud-data-license.yml
 created: '2026-10-21'
 description: Bud Financial Limited is a financial technology company offering digital banking solutions, including personal and business accounts, budgeting tools, and API-driven services for developers. The company focuses on providing seamless, secure, and user-friendly financial experiences through modern APIs, enabling integration with third‑party applications and services. Bud Financial aims to empower users with real‑time insights, automated savings, and flexible payment options, positioning itself as an innovative player in the fintech ecosystem.
 json_schemas:
@@ -460,14 +494,14 @@ modified: '2026-10-21'
 name: Bud Financial Limited
 nav: Providers
 network: true
-overview: 'Bud Financial Limited publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregation Buckets API, Client Secrets API, Correct Financial Data API, and 36 more. Tagged areas include Company, Fintech, Digital Banking, API Platform, and Financial Services.
+overview: 'Bud Financial Limited publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Aggregation Buckets API, Client Secrets API, Correct Financial Data API, and 36 more. Tagged areas include Company, Fintech, Digital Banking, API Platform, and Financial Services.
 
 
   The Bud Financial Limited catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Bud Financial Limited''s developer surface includes signup flow, changelog, sandbox, authentication, support, engineering blog, API reference, and 30 more developer resources.'
-random_paper: 15
+  Bud Financial Limited''s developer surface includes signup flow, changelog, sandbox, authentication, support, engineering blog, API reference, and 36 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -482,29 +516,46 @@ rules:
     warn: 15
   slug: thisisbud-rules
 scopes:
-- name: Thisisbud Scopes
+- name: Bud Financial Limited Scopes
   scope_count: 0
   slug: thisisbud-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 47.5
+  band: strong
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 20.4
+      score: 36.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.24
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 42.6
     contract_governance: 17.4
-    contract_quality: 75.3
-    developer_ergonomics: 38.7
-    discoverability: 75.9
-    operational_transparency: 40.8
-  previous_composite: 53.8
+    contract_quality: 75.5
+    developer_ergonomics: 56.5
+    discoverability: 87.5
+    operational_transparency: 61.9
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     contracts:
@@ -519,21 +570,21 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 33.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/thisisbud/thisisbud-2026-11-03T144700.png
 security:
 - kind: authentication
-  name: Thisisbud Authentication
+  name: Bud Financial Limited Authentication
   slug: thisisbud-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Thisisbud Domain Security
+  name: Bud Financial Limited Domain Security
   slug: thisisbud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

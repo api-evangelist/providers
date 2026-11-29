@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -213,6 +217,11 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.reka.ai/llms.txt
+- group: other
+  href: https://artifacts.apis.io/reka/compliance/reka-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/reka-compliance.yml
 created: '2026-05-23'
 description: Reka is a multimodal foundation model company building natively multimodal large language models capable of joint reasoning over text, image, video, and audio. The Reka model family spans Spark (1B) for embedded use cases, Edge (7B), Flash (21B), and Core (67B) for complex enterprise tasks. Reka exposes its hosted models through the Reka API at api.reka.ai with OpenAI-compatible chat completions, and also ships products including the Reka Vision Platform for enterprise perception, Reka Speech for audio understanding, and Reka Clip for creators. The platform supports flexible deployment across cloud, VPC, on-premises, and fully air-gapped environments, and the company maintains an active open-source presence on Hugging Face and GitHub including the Reka VibeEval benchmark.
 finops:
@@ -233,18 +242,18 @@ modified: '2026-05-23'
 name: Reka
 nav: Providers
 network: true
-overview: 'Reka publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clips API, Models API, QA API, and 6 more. Tagged areas include Artificial Intelligence, Multi-Modal, LLM, Speech, and Foundation Models.
+overview: 'Reka publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Clips API, Models API, QA API, and 6 more. Tagged areas include Artificial Intelligence, Multi-Modal, LLM, Speech, and Foundation Models.
 
 
   The Reka catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Reka''s developer surface includes authentication, documentation, engineering blog, and 16 more developer resources.'
+  Reka''s developer surface includes authentication, documentation, engineering blog, and 17 more developer resources.'
 plans:
 - name: Reka Plans Pricing
   plan_count: 1
   slug: reka-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Reka Rate Limits
@@ -264,9 +273,26 @@ rules:
   slug: reka-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 17.9
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.42
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -274,13 +300,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 49.0
+    contract_quality: 55.3
     developer_ergonomics: 35.7
     discoverability: 75.0
-    operational_transparency: 7.9
-  previous_composite: 31.1
+    operational_transparency: 9.5
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     contracts:
@@ -294,9 +320,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

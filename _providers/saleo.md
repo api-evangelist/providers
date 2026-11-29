@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: SCIM 2.0 (RFC 7643 / RFC 7644) user and group provisioning endpoint for the Saleo platform. Documented for customers through the Saleo Okta Integration Network application, which supports Create Users
@@ -161,6 +165,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/saleo-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/saleo/terms/saleo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/saleo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/saleo/privacy/saleo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/saleo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/saleo/eligibility/saleo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/saleo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/saleo/ai-preferences/saleo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/saleo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/saleo/data-license/saleo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/saleo-data-license.yml
 created: '2026-07-17'
 description: Saleo is an AI-native demo experience platform for go-to-market teams, enabling sales and pre-sales engineers to run high-stakes live demos inside their native product, build self-serve interactive product tours, and deliver autonomous AI-driven demos around the clock. Its products include Live (real demos backed by AI-generated demo data), AI Demo Agent (autonomous multi-lingual discovery and demo agents), Data Creation Agent, Capture (interactive product tours and embeddable sandboxes), and a Partner Portal for resellers. Saleo serves enterprise customers including SAP, Salesforce, 6sense, Seismic, and SailPoint, and is backed by Emergence Capital. Its only standards-based, externally documented API is a SCIM 2.0 user and group provisioning endpoint used by the Saleo app in the Okta Integration Network; the product API that backs the Saleo Portal, Chrome extension and tour viewer is customer-authenticated and undocumented.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/saleo.png
@@ -172,21 +201,32 @@ network: true
 overview: 'Saleo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sales Tech, Demo Automation, Sales Enablement, and Presales.
 
 
-  Saleo''s developer surface includes developer portal, documentation, support, engineering blog, pricing, authentication, and 20 more developer resources.'
+  Saleo''s developer surface includes developer portal, documentation, support, engineering blog, pricing, authentication, and 25 more developer resources.'
 plans:
 - name: Saleo Plans Pricing
   plan_count: 0
   slug: saleo-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Saleo Rate Limits
   slug: saleo-rate-limits
 score:
   band: emerging
-  composite: 20.5
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 23.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.61
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -194,13 +234,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 20.5
+    operational_transparency: 19.0
+  previous_composite: 23.6
   provenance:
     conformance: first-party
   regulatory:
@@ -209,8 +249,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

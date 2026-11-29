@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.heyaristotle.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/aristotle/terms/aristotle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aristotle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aristotle/privacy/aristotle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aristotle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aristotle/eligibility/aristotle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aristotle-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aristotle/ai-preferences/aristotle-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aristotle-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aristotle/data-license/aristotle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aristotle-data-license.yml
 created: '2026-07-17'
 description: 'Aristotle (heyaristotle.com) is an AI tutoring platform that delivers personalized, one-on-one, dialogue-based instruction across all subjects. Rather than lecturing or simply marking answers wrong, it uses a Socratic, voice-first approach to diagnose conceptual misconceptions and verifies each response turn-by-turn before delivering it to the student. Positioned as an affordable alternative to human tutors, its methodology is grounded in learning science (Bloom''s two-sigma work, ICAP, LearnLM benchmarks). Backed by True Ventures. Sector: EdTech / AI education. No public developer API or SDK surface at this time.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aristotle.png
@@ -84,13 +113,24 @@ network: true
 overview: 'Aristotle is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Education, EdTech, and Tutoring.
 
 
-  Aristotle''s developer surface includes getting-started guide, pricing, engineering blog, and 5 more developer resources.'
-random_paper: 23
+  Aristotle''s developer surface includes getting-started guide, pricing, engineering blog, and 10 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 14.5
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.66
+      facet: regulatory
+      mean: 18.4
+      score: 7.3
+      weight: 0.15
+    base: 18.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.96
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,21 +138,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 14.5
+  previous_composite: 17.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

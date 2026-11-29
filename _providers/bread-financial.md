@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-11-06'
+  score: 40.3
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: Next-generation Bread Pay REST API for managing buyers, merchant accounts, personalized payment options and pricing, and the merchant transaction lifecycle (authorize, capture, cancel, refund). Secure
@@ -118,6 +122,7 @@ apis:
   slug: bread-financial-payment-methods-api
 - baseURL: https://api.platform.breadpayments.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The PaymentProductEnrollments API from Bread Financial — 1 operation(s) for paymentproductenrollments.
   name: Bread Financial Payment Product Enrollments API
   slug: bread-financial-paymentproductenrollments-api
@@ -356,14 +361,14 @@ modified: '2026-07-18'
 name: Bread Financial
 nav: Providers
 network: true
-overview: 'Bread Financial publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application API, As Low As API, Auth API, and 23 more. Tagged areas include Company, Fintech, Payments, Buy Now Pay Later, and Lending.
+overview: 'Bread Financial publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Application API, As Low As API, Auth API, and 23 more. Tagged areas include Company, Fintech, Payments, Buy Now Pay Later, and Lending.
 
 
   The Bread Financial catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Bread Financial''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 31 more developer resources.'
-random_paper: 0
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -379,23 +384,40 @@ rules:
   slug: bread-financial-rules
 score:
   band: developing
-  composite: 44.7
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 42.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.1
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.0
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
     contract_quality: 59.8
     developer_ergonomics: 75.5
     discoverability: 69.6
-    operational_transparency: 10.5
-  previous_composite: 39.7
+    operational_transparency: 11.9
+  previous_composite: 44.1
   provenance:
     conformance: first-party
     contracts:
@@ -409,10 +431,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

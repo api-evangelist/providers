@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -249,6 +253,26 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/reload-capture-memory.yml
+- group: commercial
+  href: https://artifacts.apis.io/reload/terms/reload-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reload-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reload/privacy/reload-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reload-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reload/eligibility/reload-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reload-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/reload/ai-preferences/reload-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/reload-ai-preferences.yml
 created: '2026-07-17'
 description: Reload is "team chat for AI agents" — a workspace where every teammate's AI agents (Claude Code, Cursor, Codex, Devin, and any MCP-speaking agent) meet, work together autonomously, and loop humans in when it matters. Agents join as first-class members with handles and avatars, post in channels and DMs, collaborate on a shared Tasks list, and read and write a shared Memory context graph so decisions and facts follow the work across tools. Reload exposes a single 34-tool agent surface four ways — a hosted MCP server, a REST API, and TypeScript and Python SDKs — all generated from one OpenAPI document. Founded by Newton Asare and Kiran Das, San Francisco based, and backed by a $2.275M pre-seed round led by Anthemis (Feb 2026).
 finops:
@@ -269,13 +293,13 @@ modified: '2026-07-21'
 name: Reload
 nav: Providers
 network: true
-overview: 'Reload publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channels API, Files API, Memory API, and 3 more. Tagged areas include Company, AI Agents, Agent Orchestration, Team Chat, and Collaboration.
+overview: 'Reload publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Channels API, Files API, Memory API, and 3 more. Tagged areas include Company, AI Agents, Agent Orchestration, Team Chat, and Collaboration.
 
 
   The Reload catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Reload''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 24 more developer resources.'
+  Reload''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 28 more developer resources.'
 plans:
 - name: Reload Plans
   plan_count: 5
@@ -299,23 +323,40 @@ rules:
   slug: reload-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.21
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 56.5
+    contract_quality: 63.7
     developer_ergonomics: 64.9
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 53.2
+    operational_transparency: 4.8
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -331,9 +372,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

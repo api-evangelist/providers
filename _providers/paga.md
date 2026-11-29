@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -104,6 +108,11 @@ collections:
   name: Paga Developer Business Reference API
   slug: open-paga-reference-api
 common:
+- group: other
+  href: https://artifacts.apis.io/paga/capabilities/paga-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/paga-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -268,6 +277,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.paga.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/paga/terms/paga-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paga-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paga/eligibility/paga-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paga-eligibility.yml
 created: '2026-07-17'
 description: Paga (Pagatech Financial Services Limited) is a Nigerian mobile-money and payments company founded in 2009 and licensed by the Central Bank of Nigeria. Its developer platform exposes REST APIs - the Business API, Collect API, and Direct Debit API - for disbursements, airtime/data and bill payments, bank deposits, and NGN collections via payment requests and persistent (NUBAN) account numbers. Authentication combines a principal/credential key pair with a per-request SHA-512 hash header.
 finops:
@@ -284,18 +303,18 @@ modified: '2026-07-17'
 name: Paga
 nav: Providers
 network: true
-overview: 'Paga publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Business API, Collect API, Direct Debit API, and 2 more. Tagged areas include Payments, Mobile Money, Fintech, Collection, and Nigeria.
+overview: 'Paga publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Business API, Collect API, Direct Debit API, and 2 more. Tagged areas include Payments, Mobile Money, Fintech, Collection, and Nigeria.
 
 
   The Paga catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Paga''s developer surface includes authentication, documentation, sandbox, quickstart, support, engineering blog, and 29 more developer resources.'
+  Paga''s developer surface includes authentication, documentation, sandbox, quickstart, support, engineering blog, and 32 more developer resources.'
 plans:
 - name: Paga Plans Pricing
   plan_count: 2
   slug: paga-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Paga Rate Limits
@@ -315,22 +334,39 @@ rules:
   slug: paga-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 51.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.43
+      facet: regulatory
+      mean: 19.5
+      score: 35.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.48
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 52.8
+    contract_quality: 54.9
     developer_ergonomics: 74.4
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -338,7 +374,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 47.3
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -355,8 +391,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

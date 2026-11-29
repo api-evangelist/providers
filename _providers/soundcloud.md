@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Soundcloud Agentic Access
+  name: SoundCloud Agentic Access
   operation_count: 19
   slug: soundcloud-agentic-access
   summary_line: 19 operations · 12 acting
@@ -58,26 +62,96 @@ apis:
   baseurl_source: declared
   description: Playlist CRUD
   name: SoundCloud Playlists API
+  phrasing_intents:
+  - id: createPlaylist
+    intent: Create a playlist
+    question: How do I create a new playlist on SoundCloud?
+  - id: getPlaylist
+    intent: Get a playlist
+    question: How do I fetch a playlist by ID?
+  - id: updatePlaylist
+    intent: Update a playlist
+    question: How do I rename or change a playlist's metadata?
+  phrasing_ops: 3
   slug: soundcloud-playlists-api
 - baseURL: https://api.soundcloud.com
   baseurl_source: declared
   description: Search and resolution
   name: SoundCloud Search API
+  phrasing_intents:
+  - id: searchTracks
+    intent: Search tracks
+    question: How do I find tracks by keyword?
+  - id: resolveUrl
+    intent: Resolve a SoundCloud URL to a resource
+    question: How do I turn a SoundCloud URL into a track or user object?
+  phrasing_ops: 2
   slug: soundcloud-search-api
 - baseURL: https://api.soundcloud.com
   baseurl_source: declared
   description: Follow and like actions
   name: SoundCloud Social API
+  phrasing_intents:
+  - id: followUser
+    intent: Follow a user
+    question: How do I follow another SoundCloud user?
+  - id: unfollowUser
+    intent: Unfollow a user
+    question: How do I stop following a user?
+  - id: likeTrack
+    intent: Like a track
+    question: How do I like a track?
+  - id: unlikeTrack
+    intent: Unlike a track
+    question: How do I remove a like from a track?
+  - id: likePlaylist
+    intent: Like a playlist
+    question: How do I like a playlist?
+  - id: unlikePlaylist
+    intent: Unlike a playlist
+    question: How do I remove a like from a playlist?
+  phrasing_ops: 6
   slug: soundcloud-social-api
 - baseURL: https://api.soundcloud.com
   baseurl_source: declared
   description: Track CRUD, streaming, and comments
   name: SoundCloud Tracks API
+  phrasing_intents:
+  - id: searchTracks
+    intent: Search tracks
+    question: How do I find tracks by genre or BPM?
+  - id: createTrack
+    intent: Upload an audio track
+    question: How do I upload a new song with its metadata?
+  - id: getTrack
+    intent: Get a track
+    question: How do I fetch the details of one track?
+  - id: updateTrack
+    intent: Update a track's metadata and artwork
+    question: How do I change the title or artwork of an existing track?
+  - id: getTrackStream
+    intent: Stream a track
+    question: How do I get a streaming link for a track?
+  - id: listTrackComments
+    intent: List comments on a track
+    question: What comments have been left on a track?
+  - id: createTrackComment
+    intent: Comment on a track
+    question: How do I leave a comment on a track?
+  phrasing_ops: 7
   slug: soundcloud-tracks-api
 - baseURL: https://api.soundcloud.com
   baseurl_source: declared
   description: Authenticated user and profile actions
   name: SoundCloud Users API
+  phrasing_intents:
+  - id: createOAuthToken
+    intent: Get an access token for SoundCloud
+    question: How do I get an access token for the SoundCloud API?
+  - id: getMe
+    intent: Get my SoundCloud profile
+    question: What profile details are available for the user I'm authenticated as?
+  phrasing_ops: 2
   slug: soundcloud-users-api
 artifact_total: 21
 collections:
@@ -170,7 +244,7 @@ description: SoundCloud is a music and audio streaming platform with a developer
 finops:
 - has_sources: true
   method: generated
-  name: Soundcloud Finops
+  name: SoundCloud Finops
   primary_unit: ''
   service_category: Music Streaming
   slug: soundcloud-finops
@@ -181,7 +255,7 @@ modified: '2026-05-30'
 name: SoundCloud
 nav: Providers
 network: true
-overview: 'SoundCloud publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Playlists API, Search API, Social API, and 3 more. Tagged areas include Music, Streaming, Audio, OAuth, and Tracks.
+overview: 'SoundCloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Playlists API, Search API, Social API, and 3 more. Tagged areas include Music, Streaming, Audio, OAuth, and Tracks.
 
 
   The SoundCloud catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -189,13 +263,13 @@ overview: 'SoundCloud publishes 6 API contracts indexed on the [APIs.io](https:/
 
   SoundCloud''s developer surface includes authentication, engineering blog, and 12 more developer resources.'
 plans:
-- name: Soundcloud Plans Pricing
+- name: SoundCloud Plans Pricing
   plan_count: 2
   slug: soundcloud-plans-pricing
-random_paper: 8
+random_paper: 22
 rate_limits:
 - limit_count: 4
-  name: Soundcloud Rate Limits
+  name: SoundCloud Rate Limits
   slug: soundcloud-rate-limits
 rules:
 - authorship: generated
@@ -211,15 +285,32 @@ rules:
     warn: 1
   slug: soundcloud-rules
 scopes:
-- name: Soundcloud Scopes
+- name: SoundCloud Scopes
   scope_count: 1
   slug: soundcloud-scopes
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: thin
-  composite: 31.0
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.37
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -227,13 +318,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 44.7
+    contract_quality: 50.7
     developer_ergonomics: 33.3
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 31.0
+    operational_transparency: 21.4
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     contracts:
@@ -247,8 +338,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -256,15 +347,15 @@ score:
 screenshot: https://apis.io/screenshots/soundcloud/soundcloud-2026-06-20T194220.png
 security:
 - kind: authentication
-  name: Soundcloud Authentication
+  name: SoundCloud Authentication
   slug: soundcloud-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Soundcloud Domain Security
+  name: SoundCloud Domain Security
   slug: soundcloud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Soundcloud Vulnerability Disclosure
+  name: SoundCloud Vulnerability Disclosure
   slug: soundcloud-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: soundcloud

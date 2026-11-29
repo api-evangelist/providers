@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The ECS Management REST API provides programmatic access to manage Dell EMC Elastic Cloud Storage (ECS) object storage platform. It supports namespace management, user management, storage pool configu
@@ -226,6 +230,11 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/EMCECS
+- group: other
+  href: https://artifacts.apis.io/emc/compliance/emc-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/emc-compliance.yml
 created: '2026-03-24'
 description: 'EMC Corporation, acquired by Dell Technologies in 2016 and now operating as Dell EMC, builds enterprise storage, data management and data protection platforms — ECS/ObjectScale object storage, Unity, VNX, PowerMax (VMAX lineage), PowerScale (Isilon) and PowerFlex (ScaleIO). Two management APIs are profiled: the ECS Management REST API and the Unisphere REST API. Both are appliance APIs served on port 4443 and 8443 by hardware the customer owns, so there is no EMC-operated endpoint, no API key, no plan and no rate limit — a fact that shapes every artifact in this repo. ECS is multi-protocol, implementing the Amazon S3, OpenStack Swift, EMC Atmos, EMC CAS, HDFS and NFSv3 interfaces, which means an S3-speaking application integrates by changing an endpoint rather than writing a connector. No OpenAPI is publicly downloadable: Dell publishes references on developer.dell.com, but the portal is a client-rendered SPA whose specification API returns HTTP 401 to anonymous callers, so
   this profile is built from EMC''s own published client libraries on github.com/EMCECS and github.com/dell.'
@@ -240,7 +249,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Emc Finops
+  name: EMC Finops
   primary_unit: request
   service_category: API
   slug: emc-finops
@@ -262,9 +271,9 @@ network: true
 overview: 'EMC is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Cloud Infrastructure, Data Management, Data Protection, Enterprise Storage, and Object Storage.
 
 
-  EMC''s developer surface includes documentation, support, authentication, changelog, sandbox, API reference, engineering blog, and 30 more developer resources.'
+  EMC''s developer surface includes documentation, support, authentication, changelog, sandbox, API reference, engineering blog, and 31 more developer resources.'
 plans:
-- name: Emc Plans Pricing
+- name: EMC Plans Pricing
   plan_count: 0
   slug: emc-plans-pricing
 press:
@@ -283,16 +292,27 @@ press:
 - date: ''
   title: Comparative Study of AI Methods for EMC Prediction in ...
   url: https://www.mdpi.com/2079-9292/15/1/165
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Emc Rate Limits
+  name: EMC Rate Limits
   slug: emc-rate-limits
 score:
   band: thin
-  composite: 30.4
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    base: 29.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.66
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -300,13 +320,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 31.8
     contract_quality: 0.0
     developer_ergonomics: 52.4
-    discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 30.4
+    discoverability: 83.9
+    operational_transparency: 28.6
+  previous_composite: 31.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -316,8 +336,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -326,19 +346,19 @@ score:
 screenshot: https://apis.io/screenshots/emc/emc-2026-06-20T180631.png
 security:
 - kind: authentication
-  name: Emc Authentication
+  name: EMC Authentication
   slug: emc-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Emc Domain Security
+  name: EMC Domain Security
   slug: emc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Emc Vulnerability Disclosure
+  name: EMC Vulnerability Disclosure
   slug: emc-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 - kind: trust-center
-  name: Emc Trust Center
+  name: EMC Trust Center
   slug: emc-trust-center
   summary_line: ISO 27001, SOC 1 Type 2, SOC 2 Type 2, PCI DSS (Level 2 Merchant), Common Criteria (EAL2+, ALC_FLR.2), O-TTPS / ISO-IEC 20243:2023, TISAX, IRAP, Cyber Essentials, Esquema Nacional de Seguridad (ENS), NHS DSPT, Swift CSP, JOSCAR, CyberGRX, CyberVadis, KY3P, EU Data Act
 slug: emc

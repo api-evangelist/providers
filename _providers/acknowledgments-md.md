@@ -40,7 +40,7 @@ overview: 'ACKNOWLEDGMENTS.md is profiled on the [APIs.io](https://apis.io/) net
 
 
   ACKNOWLEDGMENTS.md''s developer surface includes documentation and getting-started guide.'
-random_paper: 12
+random_paper: 14
 screenshot: https://apis.io/screenshots/acknowledgments-md/acknowledgments-md-2026-06-20T163856.png
 slug: acknowledgments-md
 tags:

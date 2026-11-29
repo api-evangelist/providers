@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,11 @@ common:
   title: ''
   type: Website
   url: https://bonumcoaching.com
+- group: other
+  href: https://artifacts.apis.io/bonum-coaching/privacy/bonum-coaching-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bonum-coaching-privacy-policy.yml
 created: '2026-07-17'
 description: Bonum Coaching is an enterprise coaching platform based in Latin America that pairs personalized human coaching with technology to develop talent and improve organizational performance. Its offering spans one-to-one executive coaching, group and team coaching, structured mentoring programs, and CLARA, an AI coach-bot for practicing workplace conversations in a safe environment. The company positions itself around democratizing access to coaching, leadership development, talent retention, building a growth culture, and diversity, equity and inclusion, and counts enterprises such as Uber, Davivienda, Farmatodo, and Mi Banco among its clients. Backed by 500 Global, Bonum Coaching is tracked in the API Evangelist network as a company profile.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bonum-coaching.png
@@ -76,13 +85,24 @@ network: true
 overview: 'Bonum Coaching is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Coaching, Human Resources, Talent Development, and Leadership.
 
 
-  Bonum Coaching''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 2
+  Bonum Coaching''s developer surface includes engineering blog, support, and 5 more developer resources.'
+random_paper: 14
 score:
   band: minimal
-  composite: 7.7
+  composite: 8.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.28
+      facet: regulatory
+      mean: 18.8
+      score: 3.6
+      weight: 0.15
+    base: 10.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.18
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +110,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 7.7
+  previous_composite: 8.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

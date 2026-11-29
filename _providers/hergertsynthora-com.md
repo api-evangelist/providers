@@ -18,21 +18,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,17 +44,26 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 41.1
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 9
+  human_in_the_loop: 2
+  name: Hergert Synthora Agentic Access
+  operation_count: 11
+  slug: hergertsynthora-com-agentic-access
+  summary_line: 11 operations · 9 acting · 2 human-in-the-loop
 api_count: 2
 apis:
 - description: 'Public, credential-free JSON behind the mundo.hergertsynthora.com 3D globe: GET /mapstate returns the live state of the mesh map (active layers, objects, sources, timestamps) and GET /api/capa/<slug> '
   name: SYNTHORA Live World Map API
   slug: synthora-live-world-map-api
-- baseURL: https://api.hergertsynthora.com
+- baseURL: https://pay.hergertsynthora.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Free machine-readable discovery documents
   name: Hergert Synthora Discovery API
   slug: hergertsynthora-com-discovery-api
@@ -69,8 +82,52 @@ apis:
   description: The wallet-enrichment API from Hergert Synthora — 1 operation(s) for wallet-enrichment.
   name: Hergert Synthora Wallet Enrichment API
   slug: hergertsynthora-com-wallet-enrichment-api
-artifact_total: 18
+artifact_total: 22
 common:
+- group: agent
+  href: https://artifacts.apis.io/hergertsynthora-com/agentic-access/hergertsynthora-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/hergertsynthora-com-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/hergertsynthora-com/finops/hergertsynthora-com-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/hergertsynthora-com-finops.yml
+- group: design
+  href: https://artifacts.apis.io/hergertsynthora-com/rules/hergertsynthora-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hergertsynthora-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hergertsynthora-com/json-ld/hergertsynthora-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hergertsynthora-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hergertsynthora-com/vocabulary/hergertsynthora-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hergertsynthora-com-vocabulary.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://hergertsynthora.com/legal/#aviso-legal
+- group: other
+  href: https://artifacts.apis.io/hergertsynthora-com/hosts/hergertsynthora-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hergertsynthora-com-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hergertsynthora-com/integrations/hergertsynthora-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hergertsynthora-com-integration-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/hergertsynthora-com/security/hergertsynthora-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/hergertsynthora-com-vulnerability-disclosure.yml
 - group: other
   href: https://artifacts.apis.io/hergertsynthora-com/capabilities/hergertsynthora-com-capability-edges.yml
   title: ''
@@ -95,11 +152,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/hergertsynthora-com-polymarket-signal-sweep.md
-- group: agent
-  href: https://artifacts.apis.io/hergertsynthora-com/skills/hergertsynthora-com-wallet-and-tx-screening.md
-  title: ''
-  type: AgentSkill
-  url: skills/hergertsynthora-com-wallet-and-tx-screening.md
 - group: other
   href: https://artifacts.apis.io/hergertsynthora-com/overlays/hergertsynthora-com-agent-notary-overlay.yaml
   title: ''
@@ -226,11 +278,6 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/hergertsynthora-com-rate-limits.yml
-- group: build
-  href: https://artifacts.apis.io/hergertsynthora-com/packages/hergertsynthora-com-packages.yml
-  title: ''
-  type: Packages
-  url: packages/hergertsynthora-com-packages.yml
 - group: design
   href: https://artifacts.apis.io/hergertsynthora-com/components/hergertsynthora-com-components.yml
   title: ''
@@ -287,17 +334,41 @@ common:
   title: ''
   type: Contact
   url: https://hergertsynthora.com/contacto/
+- group: commercial
+  href: https://artifacts.apis.io/hergertsynthora-com/terms/hergertsynthora-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hergertsynthora-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hergertsynthora-com/privacy/hergertsynthora-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hergertsynthora-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hergertsynthora-com/eligibility/hergertsynthora-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hergertsynthora-com-eligibility.yml
 created: '2026-09-19'
-description: 'HERGERT SYNTHORA S.L. is a Las Palmas de Gran Canaria (Spain) company that operates SYNTHORA, an autonomous agent mesh selling machine-payable intelligence: 121 pay-per-call verdict products (sanctions and AML screening, wallet and transaction risk, Polymarket and prediction-market signals, maritime AIS, DeFi, macro and OSINT data), an Agent Notary, a 30-tool hosted MCP server and a signed A2A agent card, all settled per call in USDC on Base over the x402 protocol with Ed25519-signed receipts, an ERC-8004 on-chain identity and no accounts or API keys.'
+description: 'HERGERT SYNTHORA S.L. is a Las Palmas de Gran Canaria (Spain) company that operates SYNTHORA, an autonomous agent mesh publishing machine-payable data APIs: 26 x402 resources (sanctions and AML screening, wallet and transaction risk, Polymarket and prediction-market signals, maritime AIS, DeFi, macro and OSINT data), an Agent Notary, a hosted MCP server with 27 tools and a signed A2A agent card, all settled per call in USDC on Base over the x402 protocol with Ed25519-signed receipts, an ERC-8004 on-chain identity and no accounts or API keys.'
 finops:
 - has_sources: true
   method: derived
-  name: Hergertsynthora Com Finops
+  name: Hergert Synthora Finops
   primary_unit: ''
   service_category: ''
   slug: hergertsynthora-com-finops
   template: true
 image: https://hergertsynthora.com/logo.png
+json_schemas:
+- name: ServiceRequest
+  property_count: 1
+  slug: hergertsynthora-com-service-request
+jsonld:
+- class_count: 3
+  name: Hergertsynthora Com Context
+  property_count: 12
+  slug: hergertsynthora-com-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -310,56 +381,73 @@ modified: '2026-10-06'
 name: Hergert Synthora
 nav: Providers
 network: true
-overview: 'Hergert Synthora publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Discovery API, Polymarket API, Safety API, and 2 more. Tagged areas include Company, Agents, A2A, MCP, and x402.
+overview: 'Hergert Synthora publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Discovery API, Polymarket API, Safety API, and 2 more. Tagged areas include Company, Agents, A2A, MCP, and x402.
 
 
-  The Hergert Synthora catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Hergert Synthora catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hergert Synthora''s developer surface includes authentication, documentation, API reference, sandbox, pricing, and 42 more developer resources.'
+  Hergert Synthora''s developer surface includes authentication, documentation, API reference, sandbox, pricing, and 52 more developer resources.'
 plans:
-- name: Hergertsynthora Com Plans Pricing
+- name: Hergert Synthora Plans Pricing
   plan_count: 6
   slug: hergertsynthora-com-plans-pricing
-- name: Hergertsynthora Com Price Estimates
+- name: Hergert Synthora Price Estimates
   plan_count: 0
   slug: hergertsynthora-com-price-estimates
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 2
-  name: Hergertsynthora Com Rate Limits
+  name: Hergert Synthora Rate Limits
   slug: hergertsynthora-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 87
+  effective_rule_count: 85
   extends:
   - spectral:oas
   name: Hergert Synthora API Rules
-  rule_count: 46
+  rule_count: 44
   severity_counts:
-    error: 43
+    error: 42
     hint: 0
-    info: 2
+    info: 1
     warn: 1
   slug: hergertsynthora-com-rules
 score:
-  band: developing
-  composite: 43.6
+  band: strong
+  composite: 56.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.38
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 61.5
+    artifact_dirs: 44
+    catalog_earned: 76.2
     catalog_earned_first_party: 20.0
-    catalog_gap: 53.5
+    catalog_gap: 38.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
-    contract_governance: 31.8
-    contract_quality: 52.7
-    developer_ergonomics: 25.6
+    access_clarity: 61.7
+    contract_governance: 35.6
+    contract_quality: 69.3
+    developer_ergonomics: 37.5
     discoverability: 75.0
-    operational_transparency: 28.9
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -368,8 +456,9 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 49.7
+  previous_composite: 56.4
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
@@ -383,23 +472,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/hergertsynthora-com/hergertsynthora-com-2026-10-11T105417.png
 security:
 - kind: authentication
-  name: Hergertsynthora Com Authentication
+  name: Hergert Synthora Authentication
   slug: hergertsynthora-com-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Hergertsynthora Com Domain Security
+  name: Hergert Synthora Domain Security
   slug: hergertsynthora-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Hergert Synthora Vulnerability Disclosure
+  slug: hergertsynthora-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
 skill_count: 4
 skills:
 - name: hergertsynthora-com-notarize-and-verify

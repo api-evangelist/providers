@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST-first JSON API to Contently's vetted creative network and project workflow. Search creators, open NDA-scoped projects, brief and message contributors, submit draft reviews, approve and pay out wo
@@ -153,6 +157,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/contently-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/contently/terms/contently-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/contently-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/contently/privacy/contently-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/contently-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/contently/compliance/contently-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/contently-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/contently/eligibility/contently-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/contently-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/contently/data-license/contently-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/contently-data-license.yml
 created: '2026-07-17'
 description: Contently is an end-to-end content marketing platform pairing enterprise content operations software with a vetted global network of 10,000+ freelance writers, editors, designers, and strategists, positioned for regulated industries such as financial services, healthcare, and insurance. Brands use Contently to plan editorial calendars, source and manage creative talent, run review-and-approval workflows with credentialed reviewers, publish across channels, and measure content performance. For developers Contently documents the Talent API, a REST-first JSON API secured with scoped OAuth2 that lets teams search vetted creators, open NDA-scoped projects, brief and message contributors, submit draft reviews, approve and pay out work, and check funded balances, with state-change webhooks over Slack, Teams, or raw HTTP. Contently also advertises an MCP server registering six tools, though no endpoint is published. No OpenAPI specification, reference documentation, or developer portal
   is published; API access is obtained through a sales conversation. Contently maintains SOC 2 Type II, GDPR, CCPA, HIPAA (BAA), and FINRA reviewer-pool posture with a published controls matrix.
@@ -176,21 +205,32 @@ overview: 'Contently is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Contently catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Contently''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 18 more developer resources.'
+  Contently''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 23 more developer resources.'
 plans:
 - name: Contently Plans Pricing
   plan_count: 0
   slug: contently-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Contently Rate Limits
   slug: contently-rate-limits
 score:
   band: developing
-  composite: 40.8
+  composite: 43.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 40.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.69
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -198,13 +238,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 35.7
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 40.8
+    operational_transparency: 21.4
+  previous_composite: 43.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -222,8 +262,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

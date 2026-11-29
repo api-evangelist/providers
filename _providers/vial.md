@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://vial.com/privacy-notice/
+- group: other
+  href: https://artifacts.apis.io/vial/privacy/vial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vial-privacy-policy.yml
 created: '2026-07-17'
 description: Vial is a next-generation biotech company advancing first and best-in-class biologics to treat unmet need in Immunology and Inflammation. The company pairs AI-driven drug discovery with automated, technology-enabled clinical trials, working across target discovery (identifying high-value therapeutic targets), molecule design (generating and optimizing molecular candidates), and experimental validation (high-throughput approaches to accelerate development). Its lead pipeline program is an IL-13 x TSLP bi-specific antibody in Phase 1. Vial was originally built as a tech-enabled contract research organization (CRO) focused on reimagining clinical trials, and was backed by General Catalyst. This profile is maintained in the API Evangelist network; as of this enrichment pass Vial publishes no public developer, API, or documentation surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/vial.png
@@ -72,13 +81,24 @@ network: true
 overview: 'Vial is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Life Sciences, Clinical Trials, and Drug Discovery.
 
 
-  Vial''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 20
+  Vial''s developer surface includes engineering blog and 5 more developer resources.'
+random_paper: 12
 score:
   band: minimal
-  composite: 6.7
+  composite: 6.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 12.1
+      score: 2.9
+      weight: 0.15
+    base: 7.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.48
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,21 +106,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 6.7
+  previous_composite: 6.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

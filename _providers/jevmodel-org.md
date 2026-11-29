@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Provides access to Jev AI models and tools.
@@ -139,6 +143,26 @@ common:
   title: ''
   type: Website
   url: https://jevmodel.org
+- group: commercial
+  href: https://artifacts.apis.io/jevmodel-org/terms/jevmodel-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jevmodel-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jevmodel-org/eligibility/jevmodel-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jevmodel-org-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jevmodel-org/ai-preferences/jevmodel-org-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jevmodel-org-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jevmodel-org/data-license/jevmodel-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jevmodel-org-data-license.yml
 created: '2026-10-28'
 description: Jev Model Guide provides the Jev AI decision model API, a hosted service by TypeSafe that returns choices, scores, or yes/no probabilities for application state queries. It offers a free Playground with 10,000 tokens, paid usage at $0.042 per million tokens, and detailed documentation, pricing, and support pages. The service is closed-source, focused on routing and gating use cases, and integrates via REST endpoints.
 image: https://jevmodel.org/og.png
@@ -160,18 +184,18 @@ modified: '2026-10-28'
 name: Jev Model Guide
 nav: Providers
 network: true
-overview: 'Jev Model Guide is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, DecisionModel, and Type Safe.
+overview: 'Jev Model Guide is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Decision-Model, and Type Safe.
 
 
   The Jev Model Guide catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Jev Model Guide''s developer surface includes authentication, pricing, documentation, getting-started guide, and 15 more developer resources.'
+  Jev Model Guide''s developer surface includes authentication, pricing, documentation, getting-started guide, and 19 more developer resources.'
 plans:
-- name: Jevmodel Org Plans Pricing
+- name: Jev Model Guide Plans Pricing
   plan_count: 9
   slug: jevmodel-org-plans-pricing
-random_paper: 3
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -186,24 +210,35 @@ rules:
     warn: 1
   slug: jevmodel-org-rules
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    base: 30.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.47
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 55.2
     catalog_earned_first_party: 12.0
     catalog_gap: 59.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 17.6
-    developer_ergonomics: 22.6
+    contract_quality: 19.7
+    developer_ergonomics: 33.3
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 30.8
+  previous_composite: 30.5
   provenance:
     conformance: derived
     contracts:
@@ -217,28 +252,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/jevmodel-org/jevmodel-org-2026-11-03T134141.png
 security:
 - kind: authentication
-  name: Jevmodel Org Authentication
+  name: Jev Model Guide Authentication
   slug: jevmodel-org-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Jevmodel Org Domain Security
+  name: Jev Model Guide Domain Security
   slug: jevmodel-org-domain-security
   summary_line: TLSv1.3
 slug: jevmodel-org
 tags:
 - Company
 - Artificial Intelligence
-- DecisionModel
+- Decision-Model
 - Type Safe
 website: https://jevmodel.org
 ---

@@ -24,103 +24,370 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-11-06'
+  score: 46.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
-  human_in_the_loop: 0
+- acting_count: 36
+  human_in_the_loop: 1
   name: Google Drive Agentic Access
-  operation_count: 8
+  operation_count: 64
   slug: google-drive-agentic-access
-  summary_line: 8 operations · 5 acting
-api_count: 2
+  summary_line: 64 operations · 36 acting · 1 human-in-the-loop
+api_count: 18
 apis:
-- baseURL: https://www.googleapis.com/drive/v3
+- baseURL: https://www.googleapis.com
   baseurl_source: declared
-  description: The Google Drive REST API v3 — 64 operations across files, permissions, comments, replies, revisions, shared drives, changes, approvals, access proposals and apps, converted from Google's own Discover
-  name: Google Drive Files API
-  slug: google-drive-files-api
-- baseURL: https://www.googleapis.com/drive/v3
-  baseurl_source: declared
-  description: The about API from Google Drive — 1 operation(s) for about.
+  description: The About API from Google Drive — 1 operation(s) for about.
   name: Google Drive About API
+  phrasing_intents:
+  - id: drive.about.get
+    intent: Get user and Drive info
+    question: What does the signed-in user's Drive account look like?
+  phrasing_ops: 1
   slug: google-drive-about-api
-- baseURL: https://www.googleapis.com/drive/v3
+- baseURL: https://www.googleapis.com
   baseurl_source: declared
-  description: The accessproposals API from Google Drive — 3 operation(s) for accessproposals.
+  description: The Accessproposals API from Google Drive — 3 operation(s) for accessproposals.
   name: Google Drive Accessproposals API
+  phrasing_intents:
+  - id: drive.accessproposals.list
+    intent: List pending access proposals on a file
+    question: Who has asked to access a file and is waiting for approval?
+  - id: drive.accessproposals.get
+    intent: Get one pending access proposal
+    question: What are the details of a specific access proposal?
+  - id: drive.accessproposals.resolve
+    intent: Approve or deny a pending access proposal
+    question: How do I approve a pending request to access a file?
+  phrasing_ops: 3
   slug: google-drive-accessproposals-api
-- baseURL: https://www.googleapis.com/drive/v3
+- baseURL: https://driveactivity.googleapis.com
   baseurl_source: declared
-  description: The approvals API from Google Drive — 8 operation(s) for approvals.
+  description: The Activity API from Google Drive — 1 operation(s) for activity.
+  name: Google Drive Activity API
+  phrasing_intents:
+  - id: driveactivity.activity.query
+    intent: Query Drive activity
+    question: Who edited a file in Drive recently?
+  phrasing_ops: 1
+  slug: google-drive-activity-api
+- baseURL: https://www.googleapis.com
+  baseurl_source: declared
+  description: The Approvals API from Google Drive — 8 operation(s) for approvals.
   name: Google Drive Approvals API
+  phrasing_intents:
+  - id: drive.approvals.reassign
+    intent: Reassign reviewers on an approval
+    question: How do I add new reviewers to an approval that's still in progress?
+  - id: drive.approvals.decline
+    intent: Decline an approval
+    question: How do I decline an approval I was asked to review?
+  - id: drive.approvals.approve
+    intent: Approve an approval
+    question: How do I approve an approval I was asked to review?
+  - id: drive.approvals.start
+    intent: Start an approval on a file
+    question: How do I start an approval on a file so reviewers can sign off?
+  - id: drive.approvals.get
+    intent: Get an approval
+    question: What are the current responses on a specific approval?
+  - id: drive.approvals.comment
+    intent: Comment on an approval
+    question: How do I leave a comment on an approval for reviewers to see?
+  - id: drive.approvals.list
+    intent: List approvals on a file
+    question: Which approvals are open on a file?
+  - id: drive.approvals.cancel
+    intent: Cancel an approval
+    question: How do I cancel an approval that's still in progress?
+  phrasing_ops: 8
   slug: google-drive-approvals-api
-- baseURL: https://www.googleapis.com/drive/v3
+- baseURL: https://www.googleapis.com
   baseurl_source: declared
-  description: The apps API from Google Drive — 2 operation(s) for apps.
+  description: The Apps API from Google Drive — 2 operation(s) for apps.
   name: Google Drive Apps API
+  phrasing_intents:
+  - id: drive.apps.get
+    intent: Get an installed app
+    question: How do I look up one installed app by its ID?
+  - id: drive.apps.list
+    intent: List installed apps
+    question: Which third-party apps are installed on my Drive account?
+  phrasing_ops: 2
   slug: google-drive-apps-api
-- baseURL: https://www.googleapis.com/drive/v3
+- baseURL: https://www.googleapis.com
   baseurl_source: declared
-  description: The changes API from Google Drive — 3 operation(s) for changes.
+  description: The Changes API from Google Drive — 3 operation(s) for changes.
   name: Google Drive Changes API
+  phrasing_intents:
+  - id: drive.changes.list
+    intent: List changes to my Drive
+    question: How do I see what files changed in my Drive recently?
+  - id: drive.changes.watch
+    intent: Watch changes to my Drive
+    question: How do I get notified when files in my Drive change?
+  - id: drive.changes.getStartPageToken
+    intent: Get a page token for future changes
+    question: What page token do I need to start listing changes from?
+  phrasing_ops: 3
   slug: google-drive-changes-api
-- baseURL: https://www.googleapis.com/drive/v3
+- baseURL: https://www.googleapis.com
   baseurl_source: declared
-  description: The channels API from Google Drive — 1 operation(s) for channels.
+  description: The Channels API from Google Drive — 1 operation(s) for channels.
   name: Google Drive Channels API
+  phrasing_intents:
+  - id: drive.channels.stop
+    intent: Stop a notification channel
+    question: How do I stop a channel that is no longer watching my Drive files?
+  phrasing_ops: 1
   slug: google-drive-channels-api
-- baseURL: https://www.googleapis.com/drive/v3
+- baseURL: https://www.googleapis.com
   baseurl_source: declared
-  description: The comments API from Google Drive — 2 operation(s) for comments.
+  description: The Comments API from Google Drive — 2 operation(s) for comments.
   name: Google Drive Comments API
+  phrasing_intents:
+  - id: drive.comments.get
+    intent: Get a comment on a file
+    question: Can I read a single comment on a file by its ID?
+  - id: drive.comments.delete
+    intent: Delete a comment on a file
+    question: How do I remove a comment from a file?
+  - id: drive.comments.update
+    intent: Edit a comment on a file
+    question: Can I change the text of an existing comment?
+  - id: drive.comments.list
+    intent: List comments on a file
+    question: What comments have been posted on a file?
+  - id: drive.comments.create
+    intent: Comment on a file
+    question: How do I leave a comment on a file?
+  phrasing_ops: 5
   slug: google-drive-comments-api
-- baseURL: https://www.googleapis.com/drive/v3
+- baseURL: https://www.googleapis.com
   baseurl_source: declared
-  description: The drives API from Google Drive — 4 operation(s) for drives.
+  description: The Drives API from Google Drive — 4 operation(s) for drives.
   name: Google Drive Drives API
+  phrasing_intents:
+  - id: drive.drives.hide
+    intent: Hide a shared drive from view
+    question: How do I hide a shared drive so it no longer shows up in my default view?
+  - id: drive.drives.update
+    intent: Rename or recolor a shared drive
+    question: Can I rename a shared drive or change its color?
+  - id: drive.drives.get
+    intent: Get a shared drive's metadata
+    question: What are the name and color of a shared drive?
+  - id: drive.drives.delete
+    intent: Permanently delete a shared drive
+    question: How do I permanently delete a shared drive I own?
+  - id: drive.drives.create
+    intent: Create a shared drive
+    question: How do I create a new shared drive for my team?
+  - id: drive.drives.list
+    intent: List shared drives
+    question: Which shared drives do I have access to?
+  - id: drive.drives.unhide
+    intent: Show a hidden shared drive again
+    question: How do I bring a hidden shared drive back into view?
+  phrasing_ops: 7
   slug: google-drive-drives-api
-- baseURL: https://www.googleapis.com/drive/v3
+- baseURL: https://www.googleapis.com
   baseurl_source: declared
-  description: The operations API from Google Drive — 1 operation(s) for operations.
+  description: The Files API from Google Drive — 11 operation(s) for files.
+  name: Google Drive Files API
+  phrasing_intents:
+  - id: drive.files.export
+    intent: Export a Google Workspace document
+    question: How do I export a Google Docs, Sheets or Slides file to PDF or another format?
+  - id: drive.files.create
+    intent: Create a file
+    question: How do I upload a new file to Drive?
+  - id: drive.files.list
+    intent: List files
+    question: How do I find files by name or type in Drive?
+  - id: drive.files.generateCseToken
+    intent: Generate a CSE token for a file
+    question: How do I generate a token to create a CSE file?
+  - id: drive.files.watch
+    intent: Watch a file for changes
+    question: How do I get notified when a file changes?
+  - id: drive.files.modifyLabels
+    intent: Set or clear labels on a file
+    question: How do I set a custom label on a file?
+  - id: drive.files.update
+    intent: Update a file's metadata or content
+    question: How do I rename a file or change its description?
+  - id: drive.files.delete
+    intent: Permanently delete a file
+    question: How do I permanently delete a file instead of trashing it?
+  phrasing_ops: 14
+  slug: google-drive-files-api
+- baseURL: https://drivelabels.googleapis.com
+  baseurl_source: declared
+  description: The Labels API from Google Drive — 18 operation(s) for labels.
+  name: Google Drive Labels API
+  phrasing_intents:
+  - id: drivelabels.labels.get
+    intent: Get a label
+    question: How do I look up a label by its ID?
+  - id: drivelabels.labels.delete
+    intent: Delete a label
+    question: How do I permanently delete a label and its metadata from Drive items?
+  - id: drivelabels.labels.updateLabelEnabledAppSettings
+    intent: Enable a label in apps
+    question: How do I make a label usable in Google Docs or Gmail?
+  - id: drivelabels.labels.updateLabelCopyMode
+    intent: Set how a label copies
+    question: How do I control whether a label's values are copied when a Drive item is copied?
+  - id: drivelabels.labels.list
+    intent: List labels
+    question: Which labels exist in my organization?
+  - id: drivelabels.labels.create
+    intent: Create a label
+    question: How do I create a new label with fields?
+  - id: drivelabels.labels.enable
+    intent: Enable a disabled label
+    question: How do I turn a disabled label back on?
+  - id: drivelabels.labels.disable
+    intent: Disable a published label
+    question: How do I temporarily turn off a label?
+  phrasing_ops: 24
+  slug: google-drive-labels-api
+- baseURL: https://drivelabels.googleapis.com
+  baseurl_source: declared
+  description: The Limits API from Google Drive — 1 operation(s) for limits.
+  name: Google Drive Limits API
+  phrasing_intents:
+  - id: drivelabels.limits.getLabel
+    intent: Get Drive Labels limits
+    question: What is the maximum number of fields a Drive Label can have?
+  phrasing_ops: 1
+  slug: google-drive-limits-api
+- baseURL: https://www.googleapis.com
+  baseurl_source: declared
+  description: The Operations API from Google Drive — 1 operation(s) for operations.
   name: Google Drive Operations API
+  phrasing_intents:
+  - id: drive.operations.get
+    intent: Check a long-running operation
+    question: Has my long-running Drive operation finished?
+  phrasing_ops: 1
   slug: google-drive-operations-api
-- baseURL: https://www.googleapis.com/drive/v3
+- baseURL: https://www.googleapis.com
   baseurl_source: declared
-  description: The permissions API from Google Drive — 1 operation(s) for permissions.
+  description: The Permissions API from Google Drive — 2 operation(s) for permissions.
   name: Google Drive Permissions API
+  phrasing_intents:
+  - id: drive.permissions.get
+    intent: Get a file permission
+    question: How do I look up one share permission on a file?
+  - id: drive.permissions.delete
+    intent: Revoke a file permission
+    question: How do I stop someone from accessing a file by removing their permission?
+  - id: drive.permissions.update
+    intent: Change a file permission
+    question: How do I change the role of an existing share on a file?
+  - id: drive.permissions.list
+    intent: List a file's permissions
+    question: Who has access to a particular file and what roles do they hold?
+  - id: drive.permissions.create
+    intent: Share a file with someone
+    question: How do I share a file with a colleague by email?
+  phrasing_ops: 5
   slug: google-drive-permissions-api
-- baseURL: https://www.googleapis.com/drive/v3
+- baseURL: https://www.googleapis.com
   baseurl_source: declared
-  description: The replies API from Google Drive — 2 operation(s) for replies.
+  description: The Replies API from Google Drive — 2 operation(s) for replies.
   name: Google Drive Replies API
+  phrasing_intents:
+  - id: drive.replies.delete
+    intent: Delete a comment reply
+    question: How do I delete a reply to a comment?
+  - id: drive.replies.get
+    intent: Get a comment reply
+    question: How do I read one reply to a comment on a file?
+  - id: drive.replies.update
+    intent: Edit a comment reply
+    question: How do I edit the text of a reply to a comment?
+  - id: drive.replies.create
+    intent: Reply to a comment
+    question: How do I reply to a comment on a file?
+  - id: drive.replies.list
+    intent: List replies to a comment
+    question: What replies have been posted to a comment on a file?
+  phrasing_ops: 5
   slug: google-drive-replies-api
-- baseURL: https://www.googleapis.com/drive/v3
+- baseURL: https://www.googleapis.com
   baseurl_source: declared
-  description: The revisions API from Google Drive — 2 operation(s) for revisions.
+  description: The Revisions API from Google Drive — 2 operation(s) for revisions.
   name: Google Drive Revisions API
+  phrasing_intents:
+  - id: drive.revisions.delete
+    intent: Delete a file revision
+    question: Can I permanently remove an old version of a file?
+  - id: drive.revisions.get
+    intent: Get a file revision
+    question: How do I fetch the content of one specific revision of a file?
+  - id: drive.revisions.update
+    intent: Update a file revision
+    question: How do I change the keep-forever setting on a revision?
+  - id: drive.revisions.list
+    intent: List a file's revisions
+    question: What revisions exist for a file?
+  phrasing_ops: 4
   slug: google-drive-revisions-api
-- baseURL: https://www.googleapis.com/drive/v3
+- baseURL: https://www.googleapis.com
   baseurl_source: declared
-  description: The teamdrives API from Google Drive — 2 operation(s) for teamdrives.
+  description: The Teamdrives API from Google Drive — 2 operation(s) for teamdrives.
   name: Google Drive Teamdrives API
+  phrasing_intents:
+  - id: drive.teamdrives.list
+    intent: List team drives
+    question: Which team drives exist in my domain?
+  - id: drive.teamdrives.create
+    intent: Create a team drive
+    question: How do I create a shared team drive for my department?
+  - id: drive.teamdrives.delete
+    intent: Delete a team drive
+    question: How do I delete a team drive?
+  - id: drive.teamdrives.update
+    intent: Update a team drive
+    question: How do I change the name of an existing team drive?
+  - id: drive.teamdrives.get
+    intent: Get a team drive
+    question: What are the settings of a specific team drive?
+  phrasing_ops: 5
   slug: google-drive-teamdrives-api
+- baseURL: https://drivelabels.googleapis.com
+  baseurl_source: declared
+  description: The Users API from Google Drive — 1 operation(s) for users.
+  name: Google Drive Users API
+  phrasing_intents:
+  - id: drivelabels.users.getCapabilities
+    intent: Get a user's Drive Labels capabilities
+    question: What can a user do with Drive Labels in my organization?
+  phrasing_ops: 1
+  slug: google-drive-users-api
 arazzos:
 - description: Resolve a file, copy it into an archive folder, verify the backup exists, and only then permanently delete the original.
   name: Google Drive Back Up a File Before Permanently Deleting It
@@ -137,7 +404,7 @@ arazzos:
 - description: Find a file by name within a folder and update it if it exists, otherwise create it.
   name: Google Drive Upsert a File by Name
   slug: google-drive-upsert-file-by-name-workflow
-artifact_total: 81
+artifact_total: 93
 collections:
 - collection_type: open
   name: Google Drive Files API
@@ -394,6 +661,31 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-drive-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-drive/terms/google-drive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-drive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-drive/privacy/google-drive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-drive-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-drive/eligibility/google-drive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-drive-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-drive/ai-preferences/google-drive-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-drive-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-drive/data-license/google-drive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-drive-data-license.yml
 created: '2024-01-15'
 description: The Google Drive API allows developers to integrate with Google Drive to create, read, update, and delete files and folders stored in Google Drive. The v3 REST API supports file metadata operations, content upload and download, folder hierarchies, sharing and permissions, and search across a user's Drive.
 features:
@@ -466,6 +758,30 @@ json_schemas:
 - name: FileList
   property_count: 2
   slug: google-drive-filelist
+- name: GoogleAppsDriveLabelsV2DeltaUpdateLabelRequest
+  property_count: 5
+  slug: google-drive-google-apps-drive-labels-v2-delta-update-label-request
+- name: GoogleAppsDriveLabelsV2DisableLabelRequest
+  property_count: 5
+  slug: google-drive-google-apps-drive-labels-v2-disable-label-request
+- name: GoogleAppsDriveLabelsV2LabelLimits
+  property_count: 7
+  slug: google-drive-google-apps-drive-labels-v2-label-limits
+- name: GoogleAppsDriveLabelsV2LabelPermission
+  property_count: 6
+  slug: google-drive-google-apps-drive-labels-v2-label-permission
+- name: GoogleAppsDriveLabelsV2Label
+  property_count: 23
+  slug: google-drive-google-apps-drive-labels-v2-label
+- name: GoogleAppsDriveLabelsV2UpdateLabelCopyModeRequest
+  property_count: 4
+  slug: google-drive-google-apps-drive-labels-v2-update-label-copy-mode-request
+- name: GoogleAppsDriveLabelsV2UpdateLabelEnabledAppSettingsRequest
+  property_count: 4
+  slug: google-drive-google-apps-drive-labels-v2-update-label-enabled-app-settings-request
+- name: GoogleAppsDriveLabelsV2UserCapabilities
+  property_count: 5
+  slug: google-drive-google-apps-drive-labels-v2-user-capabilities
 - name: ListAccessProposalsResponse
   property_count: 2
   slug: google-drive-list-access-proposals-response
@@ -526,13 +842,13 @@ modified: '2026-11-04'
 name: Google Drive
 nav: Providers
 network: true
-overview: 'Google Drive publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Files API, About API, Accessproposals API, and 11 more. Tagged areas include Cloud Storage, Collaboration, Document Management, Drives, and File.
+overview: 'Google Drive publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including About API, Accessproposals API, Activity API, and 15 more. Tagged areas include Cloud Storage, Collaboration, Document Management, Drives, and File.
 
 
   The Google Drive catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Google Drive''s developer surface includes support, sandbox, documentation, authentication, changelog, developer portal, getting-started guide, and 46 more developer resources.'
+  Google Drive''s developer surface includes support, sandbox, documentation, authentication, changelog, developer portal, getting-started guide, and 51 more developer resources.'
 plans:
 - name: Google Drive Plans Pricing
   plan_count: 4
@@ -540,7 +856,7 @@ plans:
 - name: Google Drive Price Estimates
   plan_count: 0
   slug: google-drive-price-estimates
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 4
   name: Google Drive Rate Limits
@@ -558,16 +874,16 @@ rules:
     warn: 3
   slug: google-drive-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 112
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Google Drive API Rules
-  rule_count: 71
+  rule_count: 66
   severity_counts:
-    error: 54
+    error: 55
     hint: 0
-    info: 4
-    warn: 13
+    info: 1
+    warn: 10
   slug: google-drive-rules
 - authorship: generated
   effective_rule_count: 58
@@ -588,31 +904,48 @@ scopes:
   summary_line: 13 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 67.1
+  composite: 76.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 71.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.36
   coverage:
-    artifact_dirs: 38
-    catalog_earned: 86.8
+    artifact_dirs: 49
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 13.7
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 64.4
-    developer_ergonomics: 58.9
-    discoverability: 68.3
-    operational_transparency: 75.0
-  previous_composite: 53.4
+    contract_quality: 76.6
+    developer_ergonomics: 64.9
+    discoverability: 73.3
+    operational_transparency: 78.6
+  previous_composite: 76.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 14
+      marker_coverage: 54.5
+      total: 33
     mcp: first-party
     skills: derived
   regulatory:
@@ -620,13 +953,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 11.1
 screenshot: https://apis.io/screenshots/google-drive/google-drive-2026-08-17T083537.png
 security:
 - kind: authentication

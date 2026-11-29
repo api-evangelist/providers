@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 13.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Calypso Workstation is the end-user desktop application for the Nasdaq Calypso platform. It delivers real-time market data, trade entry, order management, risk monitoring, P&L, scenario analysis, and '
@@ -110,6 +114,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/calypso-workstation-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/calypso-workstation/terms/calypso-workstation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/calypso-workstation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/calypso-workstation/privacy/calypso-workstation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/calypso-workstation-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/calypso-workstation/eligibility/calypso-workstation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/calypso-workstation-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/calypso-workstation/ai-preferences/calypso-workstation-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/calypso-workstation-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/calypso-workstation/data-license/calypso-workstation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/calypso-workstation-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: Nasdaq publishes no API reference for Calypso at all — the product and Front Office Workstation pages contain zero mentions of an API — and the Calypso technical documentation reachable from them lives in the Okta-authenticated Nasdaq Customer Portal, where /client/resources 302s to /auth/login; the pre-acquisition calypso.com domain that once carried the developer surface now resolves to 72.167.45.186 and times out on both 80 and 443.
@@ -143,21 +172,32 @@ network: true
 overview: 'Calypso Workstation is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Capital Markets, Financial Technology, Market Data, Portfolio Management, and Risk Management.
 
 
-  Calypso Workstation''s developer surface includes support and 13 more developer resources.'
+  Calypso Workstation''s developer surface includes support and 18 more developer resources.'
 plans:
 - name: Calypso Workstation Plans Pricing
   plan_count: 0
   slug: calypso-workstation-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Calypso Workstation Rate Limits
   slug: calypso-workstation-rate-limits
 score:
   band: emerging
-  composite: 13.9
+  composite: 15.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 20.6
+      score: 28.2
+      weight: 0.15
+    base: 14.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.89
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -165,21 +205,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 33.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 13.9
+    operational_transparency: 9.5
+  previous_composite: 15.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

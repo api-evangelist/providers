@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -200,6 +204,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://garnerhealth.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/garner-health/compliance/garner-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/garner-health-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/garner-health/terms/garner-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/garner-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/garner-health/privacy/garner-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/garner-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/garner-health/eligibility/garner-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/garner-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/garner-health/ai-preferences/garner-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/garner-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/garner-health/data-license/garner-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/garner-health-data-license.yml
 created: '2026-07-17'
 description: Garner Health is a healthcare technology company that helps members find high-quality, in-network doctors and helps employers, benefits advisors, health plans, and providers improve care quality while lowering healthcare costs. Garner analyzes more than 60 billion de-identified medical records from 320M+ patients and scores providers on 550+ specialty-specific quality and efficiency metrics across 80+ specialties to identify Top Providers. Its provider-recommendation API returns rank-ordered providers, professional and facility detail, and a provider-annotation endpoint over the base host api.getgarner.com, authenticated with OAuth 2.0 client credentials. Garner is SOC 2 Type II certified.
 image: https://cdn.prod.website-files.com/6994c8f92ae6b0d756f5e541/69b15a86b59f244f1a4d372e_Open%20graph%20img.png
@@ -208,14 +242,14 @@ modified: '2026-07-19'
 name: Garner Health
 nav: Providers
 network: true
-overview: 'Garner Health publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Facilities API, Professionals API, Provider Annotations API, and 1 more. Tagged areas include Company, Healthcare, Health Data, Provider Directory, and Care Navigation.
+overview: 'Garner Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Facilities API, Professionals API, Provider Annotations API, and 1 more. Tagged areas include Company, Healthcare, Health Data, Provider Directory, and Care Navigation.
 
 
   The Garner Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Garner Health''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, pricing, signup flow, and 19 more developer resources.'
-random_paper: 18
+  Garner Health''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, pricing, signup flow, and 25 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -231,9 +265,26 @@ rules:
   slug: garner-health-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 12.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.75
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -241,13 +292,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 49.3
+    contract_quality: 55.0
     developer_ergonomics: 48.2
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 45.2
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -263,9 +314,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: http://{localai-host}:8080
@@ -172,7 +176,7 @@ apis:
   description: The 3 D API from LocalAI — 2 operation(s) for 3 d.
   name: LocalAI 3 D API
   slug: localai-3-d-api
-artifact_total: 38
+artifact_total: 39
 asyncapis:
 - description: The LocalAI Realtime API — an OpenAI Realtime-compatible, low-latency, multi-modal (voice and text) conversation surface carried over WebSocket, with an alternative WebRTC transport negotiated through
   name: LocalAI Realtime API
@@ -350,9 +354,27 @@ common:
   title: ''
   type: gRPC
   url: grpc/localai-backend-proto.yml
+- group: commercial
+  href: https://artifacts.apis.io/localai/terms/localai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/localai-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/localai/data-license/localai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/localai-data-license.yml
 created: '2026-08-27'
 description: 'LocalAI is the open-source, self-hosted AI inference engine that acts as a drop-in replacement for the OpenAI and Anthropic REST APIs. A single Go binary (or container) exposes 123 HTTP operations across chat completions, completions, embeddings, image and video generation, 3D generation, text-to-speech, speech-to-text, audio classification and diarization, object detection, depth estimation, reranking, moderation, tokenization, face and voice recognition, and the OpenAI Realtime API over WebSocket and WebRTC — all running locally on CPU or GPU with no external API calls and no data leaving the host. Beyond OpenAI parity, LocalAI ships its own management surface: a model and backend gallery, P2P and federated distributed inference, an agent/job runtime with a Skills system and Agent Hub, request middleware for NER-based PII redaction and policy-based intelligent model routing, tracing, per-user usage accounting, and a first-party stdio MCP server (`local-ai mcp-server`) that
   exposes the admin surface as agent tools. Authentication spans legacy shared API keys through a full user system with roles, sessions, GitHub OAuth and OIDC single sign-on. Distributed under the MIT licence by Ettore Di Giacinto (mudler) and community contributors.'
+finops:
+- has_sources: true
+  method: derived
+  name: LocalAI Finops
+  primary_unit: ''
+  service_category: ''
+  slug: localai-finops
+  template: true
 image: https://raw.githubusercontent.com/mudler/LocalAI/master/core/http/static/logo_horizontal.png
 layout: provider
 mcp_servers:
@@ -363,21 +385,21 @@ modified: '2026-10-06'
 name: LocalAI
 nav: Providers
 network: true
-overview: 'LocalAI publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Jobs API, Audio API, Backends API, and 23 more. Tagged areas include Artificial Intelligence, Machine Learning, LLM, Inference, and Self-Hosted.
+overview: 'LocalAI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Agent Jobs API, Audio API, Backends API, and 23 more. Tagged areas include Artificial Intelligence, Machine Learning, LLM, Inference, and Self-Hosted.
 
 
   The LocalAI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LocalAI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 30 more developer resources.'
+  LocalAI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 32 more developer resources.'
 plans:
-- name: Localai Plans Pricing
+- name: LocalAI Plans Pricing
   plan_count: 0
   slug: localai-plans-pricing
-random_paper: 5
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Localai Rate Limits
+  name: LocalAI Rate Limits
   slug: localai-rate-limits
 rules:
 - authorship: generated
@@ -394,9 +416,26 @@ rules:
   slug: localai-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.33
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -404,13 +443,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 18.2
     contract_quality: 45.0
     developer_ergonomics: 73.2
     discoverability: 71.7
-    operational_transparency: 36.8
-  previous_composite: 40.2
+    operational_transparency: 35.7
+  previous_composite: 41.3
   provenance:
     conformance: derived
     contracts:
@@ -426,8 +465,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -435,15 +474,15 @@ score:
 screenshot: https://apis.io/screenshots/localai/localai-2026-09-02T150305.png
 security:
 - kind: authentication
-  name: Localai Authentication
+  name: LocalAI Authentication
   slug: localai-authentication
   summary_line: apiKey/http/oauth2/openIdConnect · 1 scheme
 - kind: domain-security
-  name: Localai Domain Security
+  name: LocalAI Domain Security
   slug: localai-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Localai Vulnerability Disclosure
+  name: LocalAI Vulnerability Disclosure
   slug: localai-vulnerability-disclosure
   summary_line: contact published
 skill_count: 4

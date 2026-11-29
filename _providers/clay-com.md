@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -41,18 +44,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.5
-  scored_at: '2026-11-06'
+  score: 60.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Clay Com Agentic Access
-  operation_count: 13
+  name: Clay Agentic Access
+  operation_count: 16
   slug: clay-com-agentic-access
-  summary_line: 13 operations · 7 acting
-api_count: 2
+  summary_line: 16 operations · 7 acting
+api_count: 1
 apis:
 - description: Generic HTTP request column inside Clay Tables that lets users call any external REST or GraphQL endpoint with row-level variables and write the response back into Clay. Acts as Clay's universal API c
   name: Clay HTTP API Enrichment
@@ -79,23 +83,93 @@ apis:
   baseurl_source: declared
   description: Authenticated user and workspace endpoints.
   name: Clay Me API
+  phrasing_intents:
+  - id: getPublicApiMe
+    intent: Get the user behind my API key
+    question: Which Clay user and workspace does my API key belong to?
+  phrasing_ops: 1
   slug: clay-com-me-api
 - baseURL: https://app.clay.com
   baseurl_source: declared
   description: Routine discovery and execution endpoints.
   name: Clay Routines API
+  phrasing_intents:
+  - id: getRoutineRunBatchResults
+    intent: Get results of a batch routine run
+    question: How do I fetch the results of a batch routine run?
+  - id: getRunResults
+    intent: Get results of a routine run
+    question: How do I page through the results of an asynchronous routine run?
+  - id: runRoutine
+    intent: Run a routine on up to 100 items
+    question: How do I run a routine against a batch of up to 100 items?
+  - id: startRoutineRunBatch
+    intent: Start a batch run over an uploaded JSONL file
+    question: How do I start a batch routine run over a JSONL file I already uploaded?
+  - id: runRoutineBatchUploadUrl
+    intent: Get a presigned URL to upload a batch JSONL
+    question: How do I upload a JSONL file for a batch routine run?
+  phrasing_ops: 5
   slug: clay-com-routines-api
 - baseURL: https://app.clay.com
   baseurl_source: declared
   description: Search creation and pagination endpoints.
   name: Clay Search API
+  phrasing_intents:
+  - id: createFilters
+    intent: Start a search from structured filters (deprecated)
+    question: How do I start a Clay search from structured filters instead of a query?
+  - id: fields
+    intent: List filter fields for a source type (deprecated)
+    question: What filter fields does a filters-mode search accept for a source type?
+  - id: run
+    intent: Page a filters-mode search (deprecated)
+    question: How do I get the next page of results for a filters-mode search?
+  - id: createQueryMode
+    intent: Start a search from an advanced query
+    question: How do I start a Clay search by writing an advanced search query?
+  - id: queryModeReference
+    intent: Get the Clay search query reference
+    question: What fields and grammar can I use in a Clay advanced search query?
+  - id: runQueryMode
+    intent: Get the next page of a query-mode search
+    question: How do I fetch the next page of results from a query-mode search?
+  phrasing_ops: 6
   slug: clay-com-search-api
 - baseURL: https://app.clay.com
   baseurl_source: declared
   description: Structured table query endpoints.
   name: Clay Tables API
+  phrasing_intents:
+  - id: query
+    intent: Query records across tables
+    question: How do I run a structured query against Clay tables?
+  phrasing_ops: 1
   slug: clay-com-tables-api
-artifact_total: 46
+- baseURL: https://api.clay.com/public/v0
+  baseurl_source: declared
+  description: Workspace credit balances.
+  name: Clay Credits API
+  phrasing_intents:
+  - id: getCreditBalance
+    intent: Check workspace credit balance
+    question: How many credits does my workspace have left?
+  phrasing_ops: 1
+  slug: clay-com-credits-api
+- baseURL: https://api.clay.com/public/v0
+  baseurl_source: declared
+  description: Search workflow runs by query.
+  name: Clay Workflows Runs API
+  phrasing_intents:
+  - id: runQuery
+    intent: Search workflow runs
+    question: How do I find workflow runs matching a query?
+  - id: queryReference
+    intent: Get the workflow run query reference
+    question: What fields can I query on workflow runs?
+  phrasing_ops: 2
+  slug: clay-com-workflowsruns-api
+artifact_total: 48
 asyncapis:
 - description: ''
   name: Clay Com Webhooks
@@ -313,12 +387,22 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@clay_gtm
+- group: other
+  href: https://artifacts.apis.io/clay-com/privacy/clay-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clay-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clay-com/compliance/clay-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clay-com-compliance.yml
 created: '2026-05-23'
 description: 'Clay is an AI-native sales prospecting and GTM data orchestration platform built around Clay Tables — spreadsheet-like workspaces that combine 150+ data providers, AI research agents, and outbound automations. Clay''s developer surface is integration-oriented rather than a traditional public REST API: HTTP API enrichment columns, incoming and outgoing webhooks, a Chrome extension, and native connectors to CRMs, sequencers, and data providers. External systems push data into Clay Tables and consume enriched rows via webhooks or exports back to systems of record.'
 finops:
 - has_sources: true
   method: derived
-  name: Clay Com Finops
+  name: Clay Finops
   primary_unit: workspace
   service_category: ''
   slug: clay-com-finops
@@ -333,24 +417,24 @@ modified: '2026-08-14'
 name: Clay
 nav: Providers
 network: true
-overview: 'Clay publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Me API, Routines API, Search API, and 8 more. Tagged areas include Prospecting, Go-To-Market, Sales, Data Enrichment, and Automation.
+overview: 'Clay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Me API, Routines API, Search API, and 10 more. Tagged areas include Prospecting, Go-To-Market, Sales, Data Enrichment, and Automation.
 
 
   The Clay catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Clay''s developer surface includes changelog, CLI, API reference, getting-started guide, support, authentication, documentation, and 40 more developer resources.'
+  Clay''s developer surface includes changelog, CLI, API reference, getting-started guide, support, authentication, documentation, and 42 more developer resources.'
 plans:
-- name: Clay Com Plans Pricing
+- name: Clay Plans Pricing
   plan_count: 6
   slug: clay-com-plans-pricing
-- name: Clay Com Price Estimates
+- name: Clay Price Estimates
   plan_count: 0
   slug: clay-com-price-estimates
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Clay Com Rate Limits
+  name: Clay Rate Limits
   slug: clay-com-rate-limits
 rules:
 - authorship: generated
@@ -366,36 +450,59 @@ rules:
     warn: 2
   slug: clay-com-rules
 scopes:
-- name: Clay Com Scopes
+- name: Clay Scopes
   scope_count: 1
   slug: clay-com-scopes
   summary_line: 1 scope · authorizationCode/deviceCode/refreshToken
 score:
-  band: exemplar
-  composite: 68.1
+  band: strong
+  composite: 65.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.47
+      facet: regulatory
+      mean: 15.1
+      score: 38.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.33
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 61.0
+    contract_quality: 62.4
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 73.7
-  previous_composite: 67.3
+    operational_transparency: 69.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 60.0
+      marker_coverage: 0.0
       total: 10
     mcp: first-party
     skills: first-party
@@ -405,8 +512,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -414,19 +521,19 @@ score:
 screenshot: https://apis.io/screenshots/clay-com/clay-com-2026-06-20T174453.png
 security:
 - kind: authentication
-  name: Clay Com Authentication
+  name: Clay Authentication
   slug: clay-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Clay Com Domain Security
+  name: Clay Domain Security
   slug: clay-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Clay Com Vulnerability Disclosure
+  name: Clay Vulnerability Disclosure
   slug: clay-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Clay Com Trust Center
+  name: Clay Trust Center
   slug: clay-com-trust-center
   summary_line: SOC 2 Type II, ISO 27001, GDPR, CCPA
 skill_count: 22

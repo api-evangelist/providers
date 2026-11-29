@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -74,6 +78,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.nirvanatech.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/nirvana-tech/terms/nirvana-tech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nirvana-tech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nirvana-tech/privacy/nirvana-tech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nirvana-tech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nirvana-tech/eligibility/nirvana-tech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nirvana-tech-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nirvana-tech/ai-preferences/nirvana-tech-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nirvana-tech-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nirvana-tech/data-license/nirvana-tech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nirvana-tech-data-license.yml
 created: '2026-07-17'
 description: Nirvana Insurance (Nirvana Tech, Inc.) is a technology-driven commercial trucking insurance provider that pairs A-rated fleet insurance coverage with an AI-powered active safety platform. Nirvana ingests telematics and connected-vehicle data from motor carriers to price risk more accurately, help fleets save up to 20% on premiums, and reduce accidents through real-time safety alerts, driver coaching, and predictive risk scoring. The company serves fleets and independent insurance agents through a digital quoting and policy-management agent portal, and is backed by General Catalyst. Nirvana raised a Series D round to expand its data-driven insurance and safety products across the trucking industry. As of this profile Nirvana operates a marketing site plus an agent sign-in portal and does not publish a public developer API, SDKs, or API documentation.
 image: https://cdn.prod.website-files.com/66b7f3068b19345bbd14c747/69c65dec9be8bcd4289f62e9_OG-Nirvana-Insurance-homepage.webp
@@ -85,13 +114,24 @@ network: true
 overview: 'Nirvana Tech is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Insurtech, Commercial Trucking, and Fleet Safety.
 
 
-  Nirvana Tech''s developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 16
+  Nirvana Tech''s developer surface includes engineering blog and 12 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 12.2
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.03
+      facet: regulatory
+      mean: 16.6
+      score: 16.4
+      weight: 0.15
+    base: 15.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.75
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,21 +139,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 12.2
+    discoverability: 55.4
+    operational_transparency: 9.5
+  previous_composite: 15.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

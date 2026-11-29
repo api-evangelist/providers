@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -182,6 +186,11 @@ common:
   title: ''
   type: Blog
   url: https://www.repsly.com/blog
+- group: other
+  href: https://artifacts.apis.io/repsly/compliance/repsly-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/repsly-compliance.yml
 created: '2026-07-04'
 description: Repsly is a retail execution and field sales platform for CPG brands and field teams - covering in-store activity, merchandising, retail audits, order taking, and territory management. The Repsly Web API (v3) is a REST interface at https://api.repsly.com/v3 designed for ERP/CRM integration - it moves clients and products into Repsly (import) and pulls clients, visits, retail audits, forms, photos, purchase orders, pricelists, representatives, and schedules back out (export). Requests use HTTP Basic authentication over SSL, exchange JSON or XML, and paginate export results in batches of up to 50 records using timestamp or last-ID cursors until the response MetaCollectionResult TotalCount reaches zero.
 finops:
@@ -198,18 +207,18 @@ modified: '2026-07-04'
 name: Repsly
 nav: Providers
 network: true
-overview: 'Repsly publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clients API, Forms API, Import API, and 6 more. Tagged areas include Retail Execution, Field Sales, Merchandising, Consumer Packaged Goods, and Retail Audits.
+overview: 'Repsly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Clients API, Forms API, Import API, and 6 more. Tagged areas include Retail Execution, Field Sales, Merchandising, Consumer Packaged Goods, and Retail Audits.
 
 
   The Repsly catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Repsly''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Repsly''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
 - name: Repsly Plans Pricing
   plan_count: 2
   slug: repsly-plans-pricing
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: Repsly Rate Limits
@@ -229,23 +238,40 @@ rules:
   slug: repsly-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.41
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 44.8
+    contract_quality: 48.8
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 28.1
+    operational_transparency: 7.1
+  previous_composite: 29.4
   provenance:
     agentic_access: derived
     contracts:
@@ -258,9 +284,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

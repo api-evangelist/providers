@@ -21,27 +21,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'RESTful API that exposes IAS viewability, fraud and brand safety metrics for a customer''s own business applications. Job-oriented: POST /report submits a JSON ReportRequest describing teams, date rang'
@@ -218,6 +222,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@integralads
+- group: commercial
+  href: https://artifacts.apis.io/integral-ad-science/terms/integral-ad-science-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/integral-ad-science-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/integral-ad-science/privacy/integral-ad-science-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/integral-ad-science-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/integral-ad-science/eligibility/integral-ad-science-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/integral-ad-science-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/integral-ad-science/data-license/integral-ad-science-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/integral-ad-science-data-license.yml
 coverage:
   checked: '2026-08-12'
   detail: 'Integral Ad Science runs a real, live REST API estate — data.integralplatform.com answers a bearer request with the documented OAuth error "invalid_token: Access token expired" — but between 2024 and 2026 IAS moved every developer article (reporting-api, segment-api-guide, custom-segment-retrieval-api-guide, multimedia-classification-api, gaming-api, admantx-api-guide, auto-tag-light-api, partner-measurement-api-implementation-guide) behind the IAS Signal customer login, leaving only a Developers Center index page that renders with requiredRoles ["loggedIn"] and serves an empty body to anonymous clients.'
@@ -244,34 +268,45 @@ network: true
 overview: 'Integral Ad Science is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Ad Verification, Ad Measurement, Brand Safety, and Ad Fraud.
 
 
-  Integral Ad Science''s developer surface includes authentication, changelog, release notes, support, legal docs, engineering blog, YouTube channel, and 32 more developer resources.'
+  Integral Ad Science''s developer surface includes authentication, changelog, release notes, support, legal docs, engineering blog, YouTube channel, and 36 more developer resources.'
 plans:
 - name: Integral Ad Science Plans Pricing
   plan_count: 0
   slug: integral-ad-science-plans-pricing
-random_paper: 23
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Integral Ad Science Rate Limits
   slug: integral-ad-science-rate-limits
 score:
   band: thin
-  composite: 30.4
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 30.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.67
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 38.1
-    discoverability: 74.1
-    operational_transparency: 18.4
+    discoverability: 75.0
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -279,7 +314,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.1
+  previous_composite: 31.7
   provenance:
     conformance: first-party
   regulatory:
@@ -287,9 +322,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

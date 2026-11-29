@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,8 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -18,35 +20,39 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
-    agent_skills: false
+    agent_card: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: false
-    mcp_server: documented
+    idempotency: na
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.6
-  scored_at: '2026-11-06'
+  score: 51.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Colacloud Us Agentic Access
+  name: COLA Cloud Agentic Access
   operation_count: 1
   slug: colacloud-us-agentic-access
   summary_line: 1 operation
@@ -57,7 +63,7 @@ apis:
   description: Certificate of Label Approval operations
   name: COLA Cloud COLAs API
   slug: colacloud-us-colas-api
-artifact_total: 6
+artifact_total: 22
 common:
 - group: agent
   href: https://artifacts.apis.io/colacloud-us/agentic-access/colacloud-us-agentic-access.yml
@@ -164,9 +170,66 @@ common:
   title: ''
   type: Website
   url: https://colacloud.us/
+- group: commercial
+  href: https://artifacts.apis.io/colacloud-us/terms/colacloud-us-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/colacloud-us-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/colacloud-us/privacy/colacloud-us-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/colacloud-us-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/colacloud-us/eligibility/colacloud-us-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/colacloud-us-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/colacloud-us/ai-preferences/colacloud-us-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/colacloud-us-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/colacloud-us/data-license/colacloud-us-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/colacloud-us-data-license.yml
 created: '2026-11-04'
 description: COLA Cloud provides searchable, enriched data on public alcohol label approvals from the U.S. Alcohol and Tobacco Tax and Trade Bureau (TTB). It aggregates millions of label records into an API, MCP, and data warehouse, enabling developers to query label information, integrate it into applications, and build compliance or analytics solutions. The platform offers a public web interface and programmatic access to facilitate product data discovery and regulatory compliance.
+finops:
+- has_sources: true
+  method: derived
+  name: COLA Cloud Finops
+  primary_unit: seat
+  service_category: ''
+  slug: colacloud-us-finops
+  template: false
 image: https://colacloud.us/static/images/marketing/cola-cloud-link-preview-202607.png
+json_schemas:
+- name: AvaDetail
+  property_count: 14
+  slug: colacloud-us-ava-detail
+- name: AvaSummary
+  property_count: 7
+  slug: colacloud-us-ava-summary
+- name: ColaDetail
+  property_count: 51
+  slug: colacloud-us-cola-detail
+- name: ColaSummary
+  property_count: 12
+  slug: colacloud-us-cola-summary
+- name: FormulaProcessingTime
+  property_count: 6
+  slug: colacloud-us-formula-processing-time
+- name: ProductionReport
+  property_count: 12
+  slug: colacloud-us-production-report
+jsonld:
+- class_count: 20
+  name: Colacloud Us Context
+  property_count: 119
+  slug: colacloud-us-context
 layout: provider
 modified: '2026-11-04'
 name: COLA Cloud
@@ -175,15 +238,19 @@ network: true
 overview: 'COLA Cloud publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: COLAs API. Tagged areas include Company, Data, Alcohol, Compliance, and Open Data.
 
 
-  The COLA Cloud catalog on APIs.io includes 1 Spectral governance ruleset.
+  The COLA Cloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  COLA Cloud''s developer surface includes CLI, authentication, pricing, engineering blog, getting-started guide, documentation, API reference, and 16 more developer resources.'
+  COLA Cloud''s developer surface includes CLI, authentication, pricing, engineering blog, getting-started guide, documentation, API reference, and 21 more developer resources.'
 plans:
-- name: Colacloud Us Plans Pricing
+- name: COLA Cloud Plans Pricing
   plan_count: 3
   slug: colacloud-us-plans-pricing
-random_paper: 3
+random_paper: 5
+rate_limits:
+- limit_count: 9
+  name: COLA Cloud Rate Limits
+  slug: colacloud-us-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -197,23 +264,41 @@ rules:
     info: 1
     warn: 1
   slug: colacloud-us-rules
+scopes:
+- name: COLA Cloud Scopes
+  scope_count: 5
+  slug: colacloud-us-scopes
+  summary_line: 5 scopes
 score:
-  band: developing
-  composite: 49.7
+  band: strong
+  composite: 60.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 13.3
+      score: 28.4
+      weight: 0.15
+    base: 57.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.06
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 54.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 60.3
+    artifact_dirs: 43
+    catalog_earned: 80.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 8.5
   facets:
-    access_clarity: 76.3
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 44.7
+    contract_quality: 56.8
     developer_ergonomics: 50.0
-    discoverability: 66.1
-    operational_transparency: 5.3
+    discoverability: 83.9
+    operational_transparency: 33.3
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -223,27 +308,43 @@ score:
       marker_coverage: 0.0
       total: 1
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Colacloud Us Authentication
+  name: COLA Cloud Authentication
   slug: colacloud-us-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Colacloud Us Domain Security
+  name: COLA Cloud Domain Security
   slug: colacloud-us-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 6
+skills:
+- name: barcode-lookup
+  slug: colacloud-us-barcode-lookup
+- name: check-plan-and-usage
+  slug: colacloud-us-check-plan-and-usage
+- name: permittee-research
+  slug: colacloud-us-permittee-research
+- name: saved-search-alerts
+  slug: colacloud-us-saved-search-alerts
+- name: search-label-approvals
+  slug: colacloud-us-search-label-approvals
+- name: ttb-reference-data
+  slug: colacloud-us-ttb-reference-data
 slug: colacloud-us
 tags:
 - Company

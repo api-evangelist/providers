@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 11.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The REST and SOAP surface the Sepasoft Web Services module exposes. Endpoints are authored by the operator in the Ignition Designer and served from the customer's own Ignition Gateway, mounted beneath
@@ -160,6 +164,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/sepasoft-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/sepasoft/terms/sepasoft-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sepasoft-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sepasoft/privacy/sepasoft-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sepasoft-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sepasoft/eligibility/sepasoft-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sepasoft-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sepasoft/data-license/sepasoft-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sepasoft-data-license.yml
 created: '2025-03-01'
 description: Sepasoft builds Manufacturing Execution System (MES) software delivered as modules for the Inductive Automation Ignition platform, used to control, track and document the transformation of raw materials into finished goods in real time. The suite spans OEE and downtime tracking, track and trace, ISA-88 batch procedure control, statistical process control, settings and changeover, document management, and ERP integration through the Business Connector (B2MML / ISA-95) and an SAP interface, alongside SepaIQ for analytics, machine learning and LLM features. Its integration surface is the Web Services module, which turns a customer's own Ignition Gateway into a REST and SOAP provider and consumer rather than a hosted API Sepasoft operates.
 finops:
@@ -187,21 +211,32 @@ overview: 'Sepasoft is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Sepasoft catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Sepasoft''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 18 more developer resources.'
+  Sepasoft''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 22 more developer resources.'
 plans:
 - name: Sepasoft Plans Pricing
   plan_count: 13
   slug: sepasoft-plans-pricing
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Sepasoft Rate Limits
   slug: sepasoft-rate-limits
 score:
   band: developing
-  composite: 46.4
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 43.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.04
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 75.5
     catalog_earned_first_party: 20.0
     catalog_gap: 39.5
@@ -209,13 +244,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 83.0
     contract_governance: 13.6
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 46.4
+    operational_transparency: 33.3
+  previous_composite: 45.0
   provenance:
     conformance: first-party
   regulatory:
@@ -223,9 +258,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

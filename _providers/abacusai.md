@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Abacus.AI REST API and first-party Python client library for building generative AI, agent, and structured ML applications on the Abacus.AI platform. Authentication is via an API key generated fro
@@ -145,6 +149,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/abacusai-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/abacusai/terms/abacusai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/abacusai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/abacusai/privacy/abacusai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abacusai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/abacusai/compliance/abacusai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/abacusai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/abacusai/eligibility/abacusai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/abacusai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/abacusai/data-license/abacusai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/abacusai-data-license.yml
 created: '2026-07-17'
 description: Abacus.AI is a San Francisco-based artificial intelligence platform that positions itself as an end-to-end AI system for professionals and enterprises. Its ChatLLM product gives individuals and small teams a single interface to more than 100 AI models (GPT, Claude, Gemini and others) plus AI agents and app building, while the Abacus.AI Enterprise platform delivers enterprise generative AI, structured machine learning (predictive modeling, forecasting, personalization) and optimization. Developers integrate the platform through a documented REST API and a first-party Python client library (the abacusai PyPI package), authenticating with an API key. This profile is maintained by the API Evangelist network and enriched from Abacus.AI's public developer surface.
 image: https://abacus.ai/favicon.ico
@@ -156,13 +185,24 @@ network: true
 overview: 'Abacus.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Generative AI, and LLM.
 
 
-  Abacus.ai''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 16 more developer resources.'
-random_paper: 9
+  Abacus.ai''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 21 more developer resources.'
+random_paper: 19
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.22
+      facet: regulatory
+      mean: 17.9
+      score: 32.7
+      weight: 0.15
+    base: 37.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.64
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -170,12 +210,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -183,7 +223,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 38.4
+  previous_composite: 39.6
   provenance:
     conformance: first-party
   regulatory:
@@ -192,8 +232,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -202,19 +242,19 @@ score:
 screenshot: https://apis.io/screenshots/abacusai/abacusai-2026-07-25T181328.png
 security:
 - kind: authentication
-  name: Abacusai Authentication
+  name: Abacus.ai Authentication
   slug: abacusai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Abacusai Domain Security
+  name: Abacus.ai Domain Security
   slug: abacusai-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Abacusai Vulnerability Disclosure
+  name: Abacus.ai Vulnerability Disclosure
   slug: abacusai-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Abacusai Trust Center
+  name: Abacus.ai Trust Center
   slug: abacusai-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: abacusai

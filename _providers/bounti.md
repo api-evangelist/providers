@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://bounti.ai
@@ -195,6 +199,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/bounti-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/bounti/terms/bounti-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bounti-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bounti/privacy/bounti-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bounti-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bounti/eligibility/bounti-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bounti-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bounti/ai-preferences/bounti-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bounti-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bounti/data-license/bounti-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bounti-data-license.yml
 created: '2026-07-17'
 description: Bounti (Bounti Labs, bounti.ai) is an AI-powered real estate visualization and automation platform founded in 2023 by Ashar Rizqi and Matt Cooley and backed by GV (Google Ventures), Bloomberg Beta, Floodgate, Haystack, Octave Ventures and MS&AD. Its products include AI virtual staging and photo enhancement, cinematic listing-photo animation, automated marketing-video creation, before/after reveal videos, collaborative client studios, and B.Claw — an AI operating system that consolidates 13+ real estate tools (Gmail, calendar, CRM, WhatsApp, website builder) into one conversational interface. Bounti does not publish a general integration API, but it does expose an agent-facing, unauthenticated Content API (advertised via an AI-plugin manifest at /.well-known/ai-plugin.json, alongside an MCP discovery manifest at /.well-known/mcp.json) plus /llms.txt and /llms-full.txt so AI assistants can accurately answer questions about its products, pricing, and content. Bounti also publishes
   a catalog of 303 named B.Claw skills as machine-readable schema.org SoftwareApplication definitions at bounti.ai/skills, and 34 connector listings at bounti.ai/integrations — but those skills execute only inside the authenticated B.Claw product, whose API at claw.bounti.ai/api has no published contract.
@@ -212,13 +241,13 @@ modified: '2026-10-06'
 name: Bounti
 nav: Providers
 network: true
-overview: 'Bounti publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Llms Full.txt API and Llms.txt API. Tagged areas include Company, Real Estate, Artificial Intelligence, Marketing, and Sales Enablement.
+overview: 'Bounti publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Llms Full.txt API and Llms.txt API. Tagged areas include Company, Real Estate, Artificial Intelligence, Marketing, and Sales Enablement.
 
 
   The Bounti catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bounti''s developer surface includes engineering blog, pricing, signup flow, support, authentication, and 24 more developer resources.'
+  Bounti''s developer surface includes engineering blog, pricing, signup flow, support, authentication, and 29 more developer resources.'
 plans:
 - name: Bounti Plans Pricing
   plan_count: 5
@@ -226,7 +255,7 @@ plans:
 - name: Bounti Price Estimates
   plan_count: 0
   slug: bounti-price-estimates
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Bounti Rate Limits
@@ -246,23 +275,34 @@ rules:
   slug: bounti-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 44.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.26
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 46.9
+    contract_quality: 53.3
     developer_ergonomics: 33.3
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 44.7
+    operational_transparency: 9.5
+  previous_composite: 46.3
   provenance:
     conformance: derived
     contracts:
@@ -278,8 +318,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

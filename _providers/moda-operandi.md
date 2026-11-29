@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The first-party GraphQL API that powers search, browse and merchandising on modaoperandi.com. It is referenced by the storefront's own client bundle as SEARCH_API_GRAPHQL_ENDPOINT, answers anonymous i
@@ -147,6 +151,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/moda-operandi-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/moda-operandi/terms/moda-operandi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moda-operandi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moda-operandi/privacy/moda-operandi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moda-operandi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moda-operandi/eligibility/moda-operandi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moda-operandi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/moda-operandi/ai-preferences/moda-operandi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/moda-operandi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/moda-operandi/data-license/moda-operandi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moda-operandi-data-license.yml
 created: '2026-08-25'
 description: Moda Operandi is a New York-based luxury fashion e-commerce marketplace founded in 2010 by Lauren Santo Domingo and Aslaug Magnusdottir, built around the "trunkshow" model — customers pre-order directly from designers' full runway collections weeks before the clothes reach stores — alongside a conventional in-season boutique carrying more than 1,000 brands across ready-to-wear, fine jewelry, home and beauty. The company publishes no developer program, no partner API documentation and no OpenAPI definition. It does, however, operate a first-party GraphQL search and merchandising API at search.modaoperandi.com/graphql that powers modaoperandi.com itself, which answers anonymous introspection and exposes a read-only, 37-field catalog graph (trunkshows, designers, looks, product variants, recommendations and faceted search). Moda Operandi also publishes its design system and design tokens as first-party npm packages under the @moda scope.
 graphqls:
@@ -162,21 +191,32 @@ network: true
 overview: 'Moda Operandi is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, E-Commerce, Fashion, and Luxury.
 
 
-  Moda Operandi''s developer surface includes signup flow, support, engineering blog, authentication, and 17 more developer resources.'
+  Moda Operandi''s developer surface includes signup flow, support, engineering blog, authentication, and 22 more developer resources.'
 plans:
 - name: Moda Operandi Plans Pricing
   plan_count: 0
   slug: moda-operandi-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Moda Operandi Rate Limits
   slug: moda-operandi-rate-limits
 score:
   band: thin
-  composite: 28.7
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 30.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.03
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -184,12 +224,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 4.5
-    contract_quality: 35.1
+    contract_quality: 40.2
     developer_ergonomics: 20.8
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -197,7 +237,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.7
+  previous_composite: 31.0
   provenance:
     conformance: derived
     mcp: derived
@@ -207,9 +247,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

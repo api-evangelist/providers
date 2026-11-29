@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.revyze.fr
@@ -191,6 +195,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/revyze-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/revyze/terms/revyze-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/revyze-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/revyze/privacy/revyze-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/revyze-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/revyze/eligibility/revyze-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/revyze-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/revyze/data-license/revyze-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/revyze-data-license.yml
 created: '2026-07-17'
 description: Revyze is a French EdTech mobile learning application that helps secondary and baccalaureate-level students revise by scrolling short-form educational videos and playing quizzes created by a community of young content creators. The app covers all school subjects and is oriented around exam preparation for the French brevet and baccalaureate, reporting more than two million users, a 4.8/5 app-store rating, and 15,000+ videos, all offered free of charge. Revyze is a portfolio company of Speedinvest. This profile also captures the app's publicly reachable backend at api.revyze.fr — a FastAPI service that fronts a GraphQL API, an AI study-coach streaming endpoint, and subscription/content-moderation webhooks — discovered and harvested by the API Evangelist enrichment pipeline. It is the application's own backend rather than a documented public developer program.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/revyze.png
@@ -199,14 +223,14 @@ modified: '2026-10-06'
 name: Revyze
 nav: Providers
 network: true
-overview: 'Revyze publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Coach API, FastAPI API, and 7 more. Tagged areas include Company, EdTech, Education, Mobile, and Video.
+overview: 'Revyze publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Admin API, Coach API, FastAPI API, and 7 more. Tagged areas include Company, EdTech, Education, Mobile, and Video.
 
 
   The Revyze catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Revyze''s developer surface includes engineering blog, authentication, and 11 more developer resources.'
-random_paper: 5
+  Revyze''s developer surface includes engineering blog, authentication, and 15 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -222,22 +246,39 @@ rules:
   slug: revyze-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.7
+      facet: regulatory
+      mean: 18.4
+      score: 13.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.76
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 47.9
+    contract_quality: 49.9
     developer_ergonomics: 14.3
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -246,7 +287,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 27.5
+  previous_composite: 29.8
   provenance:
     contracts:
       callable: 0.0
@@ -258,9 +299,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 0
@@ -47,8 +51,8 @@ agentic_access:
   summary_line: 77 operations · 59 acting
 api_count: 3
 apis:
-- baseURL: https://api.cable.tech
-  baseurl_source: declared
+- baseURL: https://transaction-api.cable.tech
+  baseurl_source: contract
   description: The alerts API from Cable — 1 operation(s) for alerts.
   name: Cable Alerts API
   slug: cable-alerts-api
@@ -62,8 +66,8 @@ apis:
   description: The business API from Cable — 9 operation(s) for business.
   name: Cable Business API
   slug: cable-business-api
-- baseURL: https://api.cable.tech
-  baseurl_source: declared
+- baseURL: https://transaction-api.cable.tech
+  baseurl_source: contract
   description: The checks API from Cable — 1 operation(s) for checks.
   name: Cable Checks API
   slug: cable-checks-api
@@ -102,8 +106,8 @@ apis:
   description: The screening API from Cable — 2 operation(s) for screening.
   name: Cable Screening API
   slug: cable-screening-api
-- baseURL: https://api.cable.tech
-  baseurl_source: declared
+- baseURL: https://transaction-api.cable.tech
+  baseurl_source: contract
   description: The suspiciousActivities API from Cable — 1 operation(s) for suspiciousactivities.
   name: Cable Suspicious Activities API
   slug: cable-suspiciousactivities-api
@@ -357,6 +361,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/cable-transaction-data-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/cable/terms/cable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cable/privacy/cable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cable/compliance/cable-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cable-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/cable/data-license/cable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cable-data-license.yml
 created: '2026-07-17'
 description: 'Cable is an automated compliance and financial-crime assurance platform for banks, fintechs, and crypto companies. Based on transaction, customer, screening, risk-assessment, and onboarding data you send it, Cable continuously tests 100% of activity against your regulatory frameworks (US Bank Secrecy Act, UK Money Laundering Regulations, Reg E/B/Z, UDAAP, and others) to detect any single instance of control failure or regulatory breach, replacing manual dip-sampling. The Cable API is primarily a data-ingestion surface: a REST entry point for transferring raw data from your systems into Cable''s analysis environment, with resource-oriented URLs, JSON request/response bodies, token-based authentication, and standard HTTP verbs and status codes. Cable is backed by Anthemis and CRV.'
 image: https://cable.tech/favicon.ico
@@ -369,14 +393,14 @@ modified: '2026-10-06'
 name: Cable
 nav: Providers
 network: true
-overview: 'Cable publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Authentication API, Business API, and 17 more. Tagged areas include Company, Compliance, Financial Crime, RegTech, and AML.
+overview: 'Cable publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Alerts API, Authentication API, Business API, and 17 more. Tagged areas include Company, Compliance, Financial Crime, RegTech, and AML.
 
 
   The Cable catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cable''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, authentication, and 26 more developer resources.'
-random_paper: 23
+  Cable''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, authentication, and 30 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -392,23 +416,46 @@ rules:
   slug: cable-rules
 score:
   band: developing
-  composite: 46.1
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.82
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 50.4
+    contract_quality: 57.0
     developer_ergonomics: 55.4
     discoverability: 76.7
-    operational_transparency: 26.3
-  previous_composite: 45.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -425,8 +472,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 28.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

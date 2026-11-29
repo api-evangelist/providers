@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
@@ -55,26 +59,81 @@ apis:
   baseurl_source: declared
   description: Reusable credential designs badges are issued against.
   name: Credly Badge Templates API
+  phrasing_intents:
+  - id: listBadgeTemplates
+    intent: List badge templates
+    question: Which badge templates exist for my organization?
+  - id: createBadgeTemplate
+    intent: Create a badge template
+    question: How do I create a new badge template?
+  - id: getBadgeTemplate
+    intent: Get a badge template
+    question: What are the details of one badge template?
+  - id: updateBadgeTemplate
+    intent: Update a badge template
+    question: How do I rename or relabel an existing badge template?
+  - id: deleteBadgeTemplate
+    intent: Delete a badge template
+    question: How do I delete a badge template?
+  phrasing_ops: 5
   slug: credly-badge-templates-api
 - baseURL: https://api.credly.com/v1
   baseurl_source: declared
   description: Organization event feed (mirrors webhook events).
   name: Credly Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List events for an organization
+    question: What events has my organization had, like badges created or deleted?
+  phrasing_ops: 1
   slug: credly-events-api
 - baseURL: https://api.credly.com/v1
   baseurl_source: declared
   description: Badges issued to recipients from a badge template.
   name: Credly Issued Badges API
+  phrasing_intents:
+  - id: listIssuedBadges
+    intent: List issued badges
+    question: Which badges has my organization issued?
+  - id: issueBadge
+    intent: Issue a badge to a recipient
+    question: How do I issue a badge to someone from a template?
+  - id: getIssuedBadge
+    intent: Retrieve an issued badge
+    question: What details are stored on a badge I already issued?
+  - id: replaceIssuedBadge
+    intent: Replace an issued badge
+    question: How do I correct a recipient's name on a badge I already issued?
+  - id: revokeIssuedBadge
+    intent: Revoke an issued badge
+    question: How do I revoke a badge I issued by mistake?
+  phrasing_ops: 5
   slug: credly-issued-badges-api
 - baseURL: https://api.credly.com/v1
   baseurl_source: declared
   description: Open Badges Infrastructure endpoints for public verification.
   name: Credly OBI Recipients API
+  phrasing_intents:
+  - id: getObiIssuer
+    intent: Get an organization's OBI issuer profile
+    question: How do I get the Open Badges issuer profile for my organization?
+  - id: getObiBadgeAssertion
+    intent: Get a recipient's OBI badge assertion
+    question: How do I get a recipient's issued badge as an Open Badges assertion?
+  phrasing_ops: 2
   slug: credly-obi-recipients-api
 - baseURL: https://api.credly.com/v1
   baseurl_source: declared
   description: Organization details and employees directory.
   name: Credly Organizations API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Get an issuing organization's details
+    question: What are the details of my issuing organization?
+  - id: listEmployees
+    intent: List employees of an organization
+    question: Who are the employees in my issuing organization?
+  phrasing_ops: 2
   slug: credly-organizations-api
 artifact_total: 19
 collections:
@@ -173,7 +232,7 @@ modified: '2026-10-06'
 name: Credly
 nav: Providers
 network: true
-overview: 'Credly publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Badge Templates API, Events API, Issued Badges API, and 2 more. Tagged areas include Digital Credentials, Open Badges, Badging, Certification, and Verifiable Credentials.
+overview: 'Credly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Badge Templates API, Events API, Issued Badges API, and 2 more. Tagged areas include Digital Credentials, Open Badges, Badging, Certification, and Verifiable Credentials.
 
 
   The Credly catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -210,8 +269,25 @@ scopes:
 score:
   band: thin
   composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.65
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -219,12 +295,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 50.8
+    contract_quality: 55.3
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   previous_composite: 29.7
   provenance:
     agentic_access: derived
@@ -238,9 +314,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

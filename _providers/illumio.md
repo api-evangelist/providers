@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Illumio Policy Compute Engine (PCE) REST API for managing Zero Trust Segmentation — workloads, labels, label groups, security policy, rulesets, IP lists, services, virtual services, enforcement bo
@@ -148,6 +152,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/illumio-llms.txt
+- group: other
+  href: https://artifacts.apis.io/illumio/privacy/illumio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/illumio-privacy-policy.yml
 created: '2026-07-17'
 description: Illumio is a Zero Trust Segmentation (microsegmentation) cybersecurity company whose platform stops the lateral spread of ransomware and breaches across data centers, cloud, and endpoints. Its Policy Compute Engine (PCE) exposes a REST API (base path /api/v2) for programmatically managing workloads, labels, security policy, rulesets, IP lists, virtual services, enforcement boundaries, and for querying traffic/flow (Illumination) data. Products include Illumio Core for host-based data center and cloud workload segmentation, Illumio CloudSecure for agentless public-cloud segmentation, and Illumio Endpoint. The API is authenticated with an organization-scoped API key (key ID + secret over HTTP Basic) and is accompanied by an official Python REST client, Terraform providers for Illumio Core and CloudSecure, and a certified Ansible collection.
 image: https://www.illumio.com/hubfs/Illumio_Logo.svg
@@ -159,13 +168,24 @@ network: true
 overview: 'Illumio is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Zero Trust, and Microsegmentation.
 
 
-  Illumio''s developer surface includes documentation, API reference, engineering blog, support, pricing, signup flow, authentication, and 16 more developer resources.'
-random_paper: 19
+  Illumio''s developer surface includes documentation, API reference, engineering blog, support, pricing, signup flow, authentication, and 17 more developer resources.'
+random_paper: 9
 score:
   band: thin
-  composite: 30.9
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 28.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.41
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -173,13 +193,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 30.9
+    operational_transparency: 19.0
+  previous_composite: 29.4
   provenance:
     conformance: first-party
   regulatory:
@@ -191,9 +211,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

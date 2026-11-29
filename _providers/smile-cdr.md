@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - description: The core FHIR REST API exposed by every Smile CDR FHIR Endpoint module. Supports the full FHIR REST interaction set (read, vread, update, patch, delete, history, search, transaction, batch, conditiona
@@ -223,6 +227,11 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@SmileCDR
+- group: other
+  href: https://artifacts.apis.io/smile-cdr/privacy/smile-cdr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/smile-cdr-privacy-policy.yml
 created: '2026-05-24'
 description: Smile Digital Health (formerly Smile CDR) is a Toronto-based health interoperability software company and the commercial steward of the open source HAPI FHIR project (the world's most widely deployed Java implementation of the HL7 FHIR standard). Its flagship product, Smile CDR — marketed under the broader Smile Omni portfolio as the OmniVera Health Data Platform — is a FHIR-native clinical data repository and integration platform that ingests HL7 v2.x, CDA, CSV, JSON, XML, and FHIR payloads, normalizes them into FHIR (R4, R5, STU3, DSTU2), and exposes them through a hardened FHIR REST API, SMART on FHIR / OAuth2 / OIDC security, Bulk Data export, Subscriptions, MDM, Terminology Services, CQL-based Quality Measures, and a JSON Admin API. The platform is deployed on-prem and across AWS, Azure, and GCP, with HITRUST v9.4, SOC 2 Type II, ISO 27001, and ONC 2015 Edition certifications, and is used by 190+ global customers, including 30+ US payers running CMS Interoperability and
   Prior Authorization (CMS-0057-F) workloads on its CMS Suite. Adjacent Smile Omni product families include OmniCompli (regulatory compliance, including CMS Suite and CMS Concierge), OmniQ (digital quality measures / HEDIS, Intelligence Hub), and OmniConcierge (managed and professional services). The primary developer surface is the FHIR REST API, with per-endpoint auto-generated OpenAPI / Swagger UI at `{baseUrl}/swagger-ui/`, plus a separate JSON Admin API for cluster, module, user, audit, batch job, MDM, and OpenID Connect administration.
@@ -235,13 +244,24 @@ network: true
 overview: 'Smile Digital Health is listed with 11 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, FHIR, HL7, Clinical Data Repository, and Interoperability.
 
 
-  Smile Digital Health''s developer surface includes engineering blog, developer portal, documentation, YouTube channel, and 33 more developer resources.'
-random_paper: 8
+  Smile Digital Health''s developer surface includes engineering blog, developer portal, documentation, YouTube channel, and 34 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 12.1
+  composite: 12.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 13.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.63
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -249,11 +269,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
-    discoverability: 63.4
+    discoverability: 71.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -262,15 +282,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 12.1
+  previous_composite: 12.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -279,7 +300,7 @@ score:
 screenshot: https://apis.io/screenshots/smile-cdr/smile-cdr-2026-06-20T194049.png
 security:
 - kind: domain-security
-  name: Smile Cdr Domain Security
+  name: Smile Digital Health Domain Security
   slug: smile-cdr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: smile-cdr

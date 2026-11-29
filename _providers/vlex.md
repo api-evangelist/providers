@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Vlex Agentic Access
+  name: vLex Agentic Access
   operation_count: 7
   slug: vlex-agentic-access
   summary_line: 7 operations · 5 acting
@@ -182,12 +186,12 @@ created: '2025-03-01'
 description: vLex (part of Clio) is a global legal intelligence platform that applies AI to ingest, enrich, classify, and deliver insights from over 100 million legal documents across 2,000+ multilingual sources. The vLex Iceberg platform provides REST APIs for legal document anonymization, classification, key phrase extraction, citation detection, and AI-powered legal research. vLex also offers the Fastcase Legal Data API for raw legal data feeds.
 examples:
 - key_count: 5
-  name: Vlex Iceberg Anonymization Anonymize Text Example
+  name: vLex Iceberg Anonymization Anonymize Text Example
   slug: vlex-iceberg-anonymization-anonymize-text-example
 finops:
 - has_sources: true
   method: generated
-  name: Vlex Finops
+  name: vLex Finops
   primary_unit: ''
   service_category: Legal Research / Legal AI
   slug: vlex-finops
@@ -198,7 +202,7 @@ json_schemas:
   property_count: 10
   slug: vlex-legal-document
 json_structures:
-- name: Vlex Legal Document Structure
+- name: vLex Legal Document Structure
   property_count: 0
   slug: vlex-legal-document-structure
 jsonld:
@@ -211,7 +215,7 @@ modified: '2026-05-19'
 name: vLex
 nav: Providers
 network: true
-overview: 'vLex publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Anonymization API, Citations API, Classification API, and 3 more. Tagged areas include Artificial Intelligence, Classification, Legal Research, Legal Tech, and Natural Language Processing.
+overview: 'vLex publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Anonymization API, Citations API, Classification API, and 3 more. Tagged areas include Artificial Intelligence, Classification, Legal Research, Legal Tech, and Natural Language Processing.
 
 
   The vLex catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -219,13 +223,13 @@ overview: 'vLex publishes 6 API contracts indexed on the [APIs.io](https://apis.
 
   vLex''s developer surface includes authentication, documentation, support, engineering blog, and 13 more developer resources.'
 plans:
-- name: Vlex Plans Pricing
+- name: vLex Plans Pricing
   plan_count: 1
   slug: vlex-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Vlex Rate Limits
+  name: vLex Rate Limits
   slug: vlex-rate-limits
 rules:
 - authorship: generated
@@ -253,7 +257,24 @@ rules:
   slug: vlex-rules
 score:
   band: thin
-  composite: 35.5
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 15.1
+      score: 14.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.87
   coverage:
     artifact_dirs: 20
     catalog_earned: 51.5
@@ -263,13 +284,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 60.4
+    contract_quality: 67.7
     developer_ergonomics: 45.2
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 35.5
+    operational_transparency: 9.5
+  previous_composite: 35.9
   provenance:
     agentic_access: derived
     contracts:
@@ -282,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -292,15 +313,15 @@ score:
 screenshot: https://apis.io/screenshots/vlex/vlex-2026-06-20T201112.png
 security:
 - kind: authentication
-  name: Vlex Authentication
+  name: vLex Authentication
   slug: vlex-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Vlex Domain Security
+  name: vLex Domain Security
   slug: vlex-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Vlex Trust Center
+  name: vLex Trust Center
   slug: vlex-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: vlex

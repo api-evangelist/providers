@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -229,6 +233,21 @@ common:
   title: ''
   type: License
   url: https://github.com/zed-industries/zed/blob/main/LICENSE-GPL
+- group: commercial
+  href: https://artifacts.apis.io/zed-editor/terms/zed-editor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zed-editor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zed-editor/privacy/zed-editor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zed-editor-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/zed-editor/data-license/zed-editor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zed-editor-data-license.yml
 created: '2026-05-25'
 description: Zed is an open-source, high-performance multiplayer code editor written from scratch in Rust and built around GPU-accelerated rendering through its own GPUI framework. Created by Zed Industries — founded by Nathan Sobo, Antonio Scandurra, and Max Brunsfeld, the team behind Atom, Electron, and Tree-sitter — Zed combines a native desktop editor with real-time collaboration, native Git integration, Language Server Protocol and Debug Adapter Protocol support, and a first-class AI agent surface that includes edit prediction powered by the open-weight Zeta2 model, an inline assistant, parallel agents, and integrations with external coding agents (Claude, Codex, OpenCode) via the Agent Client Protocol (ACP) and Model Context Protocol (MCP). The editor itself is free and triple-licensed (AGPL / Apache-2.0 / GPL-3.0) with paid Pro and Business tiers that bundle hosted AI capabilities, edit prediction quotas, organization controls, and data governance. Zed runs on macOS, Linux, and Windows
   and exposes a WASM-based extension API (themes, languages, debuggers, snippets, MCP servers, agent servers) with extensions published through the zed-industries/extensions repository.
@@ -241,13 +260,24 @@ network: true
 overview: 'Zed is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Code Editor, Developer Tools, IDE, Rust, and GPU Accelerated.
 
 
-  Zed''s developer surface includes documentation, pricing, release notes, status page, engineering blog, support, FAQ, and 40 more developer resources.'
-random_paper: 7
+  Zed''s developer surface includes documentation, pricing, release notes, status page, engineering blog, support, FAQ, and 43 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 16.1
+  composite: 18.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 19.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.12
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -255,21 +285,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
-    discoverability: 49.1
-    operational_transparency: 23.7
-  previous_composite: 16.1
+    discoverability: 57.1
+    operational_transparency: 23.8
+  previous_composite: 18.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -278,7 +309,7 @@ score:
 screenshot: https://apis.io/screenshots/zed-editor/zed-editor-2026-06-20T201858.png
 security:
 - kind: domain-security
-  name: Zed Editor Domain Security
+  name: Zed Domain Security
   slug: zed-editor-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: zed-editor

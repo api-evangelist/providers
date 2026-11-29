@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: File your acreage report digitally with FSA and RMA. Less paperwork, fewer errors, and more accuracy with your existing field data.
@@ -96,6 +100,31 @@ common:
   title: ''
   type: Support
   url: https://myagdata.com/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/myagdata/terms/myagdata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/myagdata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/myagdata/privacy/myagdata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/myagdata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/myagdata/eligibility/myagdata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/myagdata-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/myagdata/ai-preferences/myagdata-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/myagdata-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/myagdata/data-license/myagdata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/myagdata-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: No API documentation or machine-readable contract was found; attempts to fetch common OpenAPI and GraphQL endpoints returned 404 or no response.
@@ -115,30 +144,41 @@ network: true
 overview: 'MyAgData is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Agriculture, USDA, Reporting, and Data.
 
 
-  MyAgData''s developer surface includes engineering blog, support, and 9 more developer resources.'
-random_paper: 0
+  MyAgData''s developer surface includes engineering blog, support, and 14 more developer resources.'
+random_paper: 8
 scopes:
-- name: Myagdata Scopes
+- name: MyAgData Scopes
   scope_count: 0
   slug: myagdata-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 9.3
+  band: emerging
+  composite: 14.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 13.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.07
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 58.0
+    developer_ergonomics: 7.1
+    discoverability: 58.9
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -146,7 +186,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 12.8
+  previous_composite: 14.1
   provenance:
     conformance: unknown
     mcp: derived
@@ -155,9 +195,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -166,11 +206,11 @@ score:
 screenshot: https://apis.io/screenshots/myagdata/myagdata-2026-11-03T135937.png
 security:
 - kind: authentication
-  name: Myagdata Authentication
+  name: MyAgData Authentication
   slug: myagdata-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Myagdata Domain Security
+  name: MyAgData Domain Security
   slug: myagdata-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: myagdata

@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.3
-  scored_at: '2026-11-06'
+  score: 15.6
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - baseURL: https://{siren-investigate-host}
@@ -69,7 +73,7 @@ apis:
   description: The Status API from Siren — 1 operation(s) for status.
   name: Siren Status API
   slug: siren-io-status-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: design
   href: https://artifacts.apis.io/siren-io/rules/siren-io-rules.yml
@@ -151,6 +155,11 @@ common:
   title: ''
   type: Contact
   url: https://siren.io/contact/
+- group: other
+  href: https://artifacts.apis.io/siren-io/privacy/siren-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/siren-io-privacy-policy.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -164,6 +173,9 @@ created: '2026-10-13'
 description: 'Siren (Siren Solutions, siren.io) builds the Siren Platform for investigative intelligence: Siren Investigate, an Elasticsearch/OpenSearch-based investigation, link-analysis and search application used by law enforcement, intelligence, cyber and financial-crime teams. Siren Investigate exposes documented REST APIs (Status, Health, Query Generator, Dashboard, Search, Object Definitions, Reconciliation, Refresh Fields) plus a JavaScript scripting API, served from each customer''s own self-hosted Siren Investigate instance.'
 image: https://siren.io/wp-content/uploads/img-siren-logo-power-investigations-hq-2400x1260-1.jpg
 json_schemas:
+- name: GetApiOperationsOperationidIdResponse
+  property_count: 2
+  slug: siren-io-get-api-operations-operationid-id-response
 - name: PostApiCollectionsReconciliationRequest
   property_count: 1
   slug: siren-io-post-api-collections-reconciliation-request
@@ -192,8 +204,8 @@ overview: 'Siren is listed with 6 APIs on the [APIs.io](https://apis.io/) networ
   The Siren catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Siren''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, and 13 more developer resources.'
-random_paper: 14
+  Siren''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, and 14 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -209,23 +221,40 @@ rules:
   slug: siren-io-rules
 score:
   band: emerging
-  composite: 20.4
+  composite: 26.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.1
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 23.7
-    developer_ergonomics: 17.9
-    discoverability: 79.5
-    operational_transparency: 2.6
-  previous_composite: 25.8
+    contract_quality: 27.0
+    developer_ergonomics: 35.7
+    discoverability: 80.4
+    operational_transparency: 4.8
+  previous_composite: 26.1
   provenance:
     conformance: derived
     contracts:
@@ -239,17 +268,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/siren-io/siren-io-2026-11-03T143240.png
 security:
 - kind: domain-security
-  name: Siren Io Domain Security
+  name: Siren Domain Security
   slug: siren-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: siren-io

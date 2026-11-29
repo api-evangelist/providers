@@ -14,22 +14,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Pearson's named API program. Historically served the LearningStudio RESTful Course APIs, the SOAP SIS APIs, an eventing surface and a Financial Times Education API via api.pearson.com. The platform wa
@@ -150,6 +154,31 @@ common:
   title: ''
   type: Website
   url: https://www.pearson.com/
+- group: commercial
+  href: https://artifacts.apis.io/pearson/terms/pearson-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pearson-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pearson/privacy/pearson-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pearson-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pearson/eligibility/pearson-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pearson-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pearson/ai-preferences/pearson-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pearson-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pearson/data-license/pearson-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pearson-data-license.yml
 coverage:
   checked: '2026-09-13'
   detail: Every path on developer.pearson.com — the Pearson Developers Network, including the LearningStudio API reference, the available-APIs index and the authentication guide — answers HTTP 401 and SAML-redirects into Pearson's corporate Entra ID tenant and a Salesforce Experience Cloud community, while the program's gateway api.pearson.com returns 403 "We apologize, you have reached a service that has been moved."
@@ -177,12 +206,12 @@ network: true
 overview: 'Pearson is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Learning, Assessment, Certification, and Publishing.
 
 
-  Pearson''s developer surface includes authentication, documentation, support, engineering blog, and 18 more developer resources.'
+  Pearson''s developer surface includes authentication, documentation, support, engineering blog, and 23 more developer resources.'
 plans:
 - name: Pearson Plans Pricing
   plan_count: 0
   slug: pearson-plans-pricing
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Pearson Rate Limits
@@ -194,9 +223,20 @@ scopes:
   summary_line: 36 scopes
 score:
   band: thin
-  composite: 35.0
+  composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.27
+      facet: regulatory
+      mean: 18.4
+      score: 40.2
+      weight: 0.15
+    base: 35.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.07
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -204,13 +244,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 38.1
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 35.0
+    operational_transparency: 28.6
+  previous_composite: 39.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -220,8 +260,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

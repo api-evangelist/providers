@@ -13,38 +13,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.4
-  scored_at: '2026-11-06'
+  score: 65.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 130
   human_in_the_loop: 2
-  name: Blawgy Com Agentic Access
+  name: blawgy-com Agentic Access
   operation_count: 202
   slug: blawgy-com-agentic-access
   summary_line: 202 operations · 130 acting · 2 human-in-the-loop
@@ -52,6 +55,7 @@ api_count: 1
 apis:
 - baseURL: https://app.blawgy.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The caller, their sites, async jobs and the tool escape hatch.
   name: blawgy-com Account API
   slug: blawgy-com-account-api
@@ -145,7 +149,7 @@ apis:
   description: Outbound webhooks and their deliveries.
   name: blawgy-com Webhooks API
   slug: blawgy-com-webhooks-api
-artifact_total: 32
+artifact_total: 33
 asyncapis:
 - description: ''
   name: Blawgy Com Webhooks
@@ -308,6 +312,36 @@ common:
   title: ''
   type: Website
   url: https://blawgy.com/
+- group: commercial
+  href: https://artifacts.apis.io/blawgy-com/terms/blawgy-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blawgy-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blawgy-com/privacy/blawgy-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blawgy-com-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/blawgy-com/deprecation/blawgy-com-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/blawgy-com-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blawgy-com/eligibility/blawgy-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blawgy-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blawgy-com/ai-preferences/blawgy-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blawgy-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/blawgy-com/data-license/blawgy-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blawgy-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -321,6 +355,14 @@ coverage:
   state: gated
 created: '2026-11-02'
 description: Blawgy offers an AI‑driven content platform that writes, publishes, and continuously updates blog articles for businesses to appear in ChatGPT and Google AI search results. It targets high‑intent keywords, integrates with web platforms such as WordPress, Shopify, and Webflow, and provides analytics through Search Console and a cookieless pixel. The service is sold to agencies and direct business customers seeking automated SEO‑focused content.
+finops:
+- has_sources: true
+  method: derived
+  name: blawgy-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: blawgy-com-finops
+  template: false
 image: https://blawgy.com/og-image.png
 json_schemas:
 - name: PublicPost
@@ -336,21 +378,21 @@ modified: '2026-11-02'
 name: blawgy-com
 nav: Providers
 network: true
-overview: 'blawgy-com publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Articles API, Builder API, and 16 more. Tagged areas include Content AI, SEO, Blog Publishing, AI Search, and Agency Tools.
+overview: 'blawgy-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account API, Articles API, Builder API, and 16 more. Tagged areas include Content AI, SEO, Blog Publishing, AI Search, and Agency Tools.
 
 
   The blawgy-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  blawgy-com''s developer surface includes changelog, support, pricing, documentation, engineering blog, getting-started guide, API reference, and 27 more developer resources.'
+  blawgy-com''s developer surface includes changelog, support, pricing, documentation, engineering blog, getting-started guide, API reference, and 33 more developer resources.'
 plans:
-- name: Blawgy Com Plans Pricing
+- name: blawgy-com Plans Pricing
   plan_count: 2
   slug: blawgy-com-plans-pricing
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 4
-  name: Blawgy Com Rate Limits
+  name: blawgy-com Rate Limits
   slug: blawgy-com-rate-limits
 rules:
 - authorship: generated
@@ -366,22 +408,41 @@ rules:
     warn: 12
   slug: blawgy-com-rules
 score:
-  band: developing
-  composite: 47.8
+  band: strong
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 61.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.37
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 76.2
+    artifact_dirs: 40
+    catalog_earned: 79.2
     catalog_earned_first_party: 20.0
-    catalog_gap: 38.9
+    catalog_gap: 35.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 36.8
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 67.9
-    developer_ergonomics: 36.3
-    discoverability: 66.1
-    operational_transparency: 47.4
+    contract_quality: 71.3
+    developer_ergonomics: 58.9
+    discoverability: 83.9
+    operational_transparency: 61.9
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -397,20 +458,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Blawgy Com Authentication
+  name: blawgy-com Authentication
   slug: blawgy-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Blawgy Com Domain Security
+  name: blawgy-com Domain Security
   slug: blawgy-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

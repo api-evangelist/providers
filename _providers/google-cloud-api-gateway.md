@@ -1,50 +1,59 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 17
   human_in_the_loop: 0
-  name: Google Cloud Api Gateway Agentic Access
-  operation_count: 11
+  name: Google Cloud API Gateway Agentic Access
+  operation_count: 30
   slug: google-cloud-api-gateway-agentic-access
-  summary_line: 11 operations · 6 acting
+  summary_line: 30 operations · 17 acting
 api_count: 1
 apis:
 - baseURL: https://apigateway.googleapis.com
@@ -52,7 +61,7 @@ apis:
   description: The Projects API from Google Cloud API Gateway — 5 operation(s) for projects.
   name: Google Cloud API Gateway Projects API
   slug: google-cloud-api-gateway-projects-api
-artifact_total: 12
+artifact_total: 16
 collections:
 - collection_type: postman
   name: Google Cloud API Gateway Projects API
@@ -64,6 +73,107 @@ collections:
   name: Google Cloud API Gateway API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-api-gateway/rules/google-cloud-api-gateway-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-api-gateway-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-api-gateway/rules/google-cloud-api-gateway-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-api-gateway-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-api-gateway/json-ld/google-cloud-api-gateway-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-api-gateway-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-api-gateway/vocabulary/google-cloud-api-gateway-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-api-gateway-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-api-gateway/data-model/google-cloud-api-gateway-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-api-gateway-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-api-gateway/cli/google-cloud-api-gateway-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-api-gateway-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-api-gateway/changelog/google-cloud-api-gateway-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-api-gateway-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-api-gateway/conventions/google-cloud-api-gateway-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-api-gateway-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-api-gateway/authentication/google-cloud-api-gateway-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/google-cloud-api-gateway-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-api-gateway/scopes/google-cloud-api-gateway-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/google-cloud-api-gateway-scopes.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://cloud.google.com/api-gateway/docs/release-notes
+- group: design
+  href: https://artifacts.apis.io/google-cloud-api-gateway/lifecycle/google-cloud-api-gateway-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-api-gateway-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-api-gateway/conformance/google-cloud-api-gateway-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-api-gateway-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-api-gateway/llms/google-cloud-api-gateway-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-api-gateway-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-api-gateway/well-known/google-cloud-api-gateway-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-api-gateway-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-api-gateway/well-known/google-cloud-api-gateway-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-api-gateway-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-api-gateway/hosts/google-cloud-api-gateway-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-api-gateway-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-api-gateway/packages/google-cloud-api-gateway-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-api-gateway-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S86639944:1794444134565818
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-api-gateway/plans/google-cloud-api-gateway-plans-pricing.yml
   title: ''
@@ -168,40 +278,60 @@ common:
   title: ''
   type: Blog
   url: https://docs.cloud.google.com/feeds/apigateway-release-notes.xml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-api-gateway/terms/google-cloud-api-gateway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-api-gateway-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-api-gateway/eligibility/google-cloud-api-gateway-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-api-gateway-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-api-gateway/data-license/google-cloud-api-gateway-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-api-gateway-data-license.yml
 created: '2026-03-13'
 description: Google Cloud API Gateway enables you to provide secure access to your backend services through a well-defined REST API that is consistent across all of your services. It is a fully managed, pay-per-use gateway designed for serverless workloads, supporting Cloud Functions, Cloud Run, and App Engine backends. API Gateway includes security features like authentication and API key validation, as well as monitoring, logging, and tracing capabilities.
 finops:
 - has_sources: true
   method: derived
-  name: Google Cloud Api Gateway Finops
+  name: Google Cloud API Gateway Finops
   primary_unit: gibibyte
   service_category: ''
   slug: google-cloud-api-gateway-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-api-gateway.png
+jsonld:
+- class_count: 7
+  name: Google Cloud Api Gateway Context
+  property_count: 20
+  slug: google-cloud-api-gateway-context
 layout: provider
 modified: '2026-05-19'
 name: Google Cloud API Gateway
 nav: Providers
 network: true
-overview: 'Google Cloud API Gateway publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Projects API. Tagged areas include API Gateway, API Management, Authentication, Google Cloud, and Security.
+overview: 'Google Cloud API Gateway is listed with 1 API on the [APIs.io](https://apis.io/) network: Projects API. Tagged areas include API Gateway, API Management, Authentication, Google Cloud, and Security.
 
 
-  The Google Cloud API Gateway catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Cloud API Gateway catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud API Gateway''s developer surface includes changelog, developer portal, getting-started guide, documentation, authentication, pricing, support, and 17 more developer resources.'
+  Google Cloud API Gateway''s developer surface includes CLI, changelog, authentication, sandbox, developer portal, getting-started guide, documentation, and 41 more developer resources.'
 plans:
-- name: Google Cloud Api Gateway Plans Pricing
+- name: Google Cloud API Gateway Plans Pricing
   plan_count: 11
   slug: google-cloud-api-gateway-plans-pricing
-- name: Google Cloud Api Gateway Price Estimates
+- name: Google Cloud API Gateway Price Estimates
   plan_count: 0
   slug: google-cloud-api-gateway-price-estimates
-random_paper: 23
+random_paper: 9
 rate_limits:
-- limit_count: 5
-  name: Google Cloud Api Gateway Rate Limits
+- limit_count: 4
+  name: Google Cloud API Gateway Rate Limits
   slug: google-cloud-api-gateway-rate-limits
 rules:
 - authorship: generated
@@ -215,52 +345,92 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-api-gateway-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: Google Cloud API Gateway API Rules
+  rule_count: 50
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-cloud-api-gateway-rules
+scopes:
+- name: Google Cloud API Gateway Scopes
+  scope_count: 1
+  slug: google-cloud-api-gateway-scopes
+  summary_line: 1 scope
 score:
-  band: strong
-  composite: 56.2
+  band: exemplar
+  composite: 74.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.51
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 63.7
-    catalog_earned_first_party: 12.0
-    catalog_gap: 51.4
+    artifact_dirs: 42
+    catalog_earned: 86.2
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
-    contract_governance: 9.8
-    contract_quality: 50.2
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 52.6
-  previous_composite: 56.2
+    access_clarity: 83.0
+    contract_governance: 22.0
+    contract_quality: 73.4
+    developer_ergonomics: 72.6
+    discoverability: 83.9
+    operational_transparency: 78.6
+  previous_composite: 74.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 50.0
+      total: 2
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/google-cloud-api-gateway/google-cloud-api-gateway-2026-06-20T182038.png
 security:
+- kind: authentication
+  name: Google Cloud API Gateway Authentication
+  slug: google-cloud-api-gateway-authentication
+  summary_line: 1 scheme
 - kind: domain-security
-  name: Google Cloud Api Gateway Domain Security
+  name: Google Cloud API Gateway Domain Security
   slug: google-cloud-api-gateway-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Cloud Api Gateway Vulnerability Disclosure
+  name: Google Cloud API Gateway Vulnerability Disclosure
   slug: google-cloud-api-gateway-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: google-cloud-api-gateway

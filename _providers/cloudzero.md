@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Cloudzero Agentic Access
+  name: CloudZero Agentic Access
   operation_count: 19
   slug: cloudzero-agentic-access
   summary_line: 19 operations · 13 acting
@@ -230,12 +234,17 @@ common:
   title: ''
   type: MCPDocumentation
   url: https://docs.cloudzero.com/docs/ai-mcp-oauth-clients
+- group: other
+  href: https://artifacts.apis.io/cloudzero/privacy/cloudzero-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudzero-privacy-policy.yml
 created: '2026-01-02'
 description: CloudZero is a cloud cost intelligence and FinOps platform that automates the collection, allocation, and analysis of infrastructure spend to uncover waste and improve unit economics. The CloudZero API V2 is REST-oriented, uses API key authentication, and exposes endpoints for querying billing costs and dimensions, managing insights and budgets, sending unit metric and allocation telemetry, and ingesting cost data from any source via the AnyCost framework.
 finops:
 - has_sources: true
   method: derived
-  name: Cloudzero Finops
+  name: CloudZero Finops
   primary_unit: ''
   service_category: ''
   slug: cloudzero-finops
@@ -282,7 +291,7 @@ json_schemas:
   property_count: 5
   slug: cloudzero-telemetry-record
 json_structures:
-- name: Cloudzero Structure
+- name: CloudZero Structure
   property_count: 0
   slug: cloudzero-structure
 jsonld:
@@ -299,21 +308,21 @@ modified: '2026-09-06'
 name: CloudZero
 nav: Providers
 network: true
-overview: 'CloudZero publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Allocation Telemetry API, AnyCost API, Billing API, and 9 more. Tagged areas include Budgets, Cloud Cost Management, Cost Allocation, Cost Optimization, and FinOps.
+overview: 'CloudZero publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Allocation Telemetry API, AnyCost API, Billing API, and 9 more. Tagged areas include Budgets, Cloud Cost Management, Cost Allocation, Cost Optimization, and FinOps.
 
 
   The CloudZero catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  CloudZero''s developer surface includes authentication, developer portal, documentation, pricing, GitHub presence, privacy policy, engineering blog, and 14 more developer resources.'
+  CloudZero''s developer surface includes authentication, developer portal, documentation, pricing, GitHub presence, privacy policy, engineering blog, and 15 more developer resources.'
 plans:
-- name: Cloudzero Plans Pricing
+- name: CloudZero Plans Pricing
   plan_count: 1
   slug: cloudzero-plans-pricing
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Cloudzero Rate Limits
+  name: CloudZero Rate Limits
   slug: cloudzero-rate-limits
 rules:
 - authorship: generated
@@ -341,23 +350,40 @@ rules:
   slug: cloudzero-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 44.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.6
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 68.5
     catalog_earned_first_party: 8.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 36.2
     contract_governance: 13.6
-    contract_quality: 66.4
+    contract_quality: 74.3
     developer_ergonomics: 34.5
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 44.9
+    operational_transparency: 21.4
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     contracts:
@@ -371,9 +397,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -381,15 +407,15 @@ score:
 screenshot: https://apis.io/screenshots/cloudzero/cloudzero-2026-06-20T174620.png
 security:
 - kind: authentication
-  name: Cloudzero Authentication
+  name: CloudZero Authentication
   slug: cloudzero-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Cloudzero Domain Security
+  name: CloudZero Domain Security
   slug: cloudzero-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Cloudzero Trust Center
+  name: CloudZero Trust Center
   slug: cloudzero-trust-center
   summary_line: SOC 2, GDPR
 slug: cloudzero

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -144,6 +148,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sana-benefits-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sana-benefits/terms/sana-benefits-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sana-benefits-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sana-benefits/privacy/sana-benefits-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sana-benefits-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sana-benefits/eligibility/sana-benefits-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sana-benefits-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sana-benefits/ai-preferences/sana-benefits-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sana-benefits-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sana-benefits/data-license/sana-benefits-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sana-benefits-data-license.yml
 created: '2026-07-25'
 description: 'Sana Benefits is an Austin, Texas health benefits company founded in 2017 that sells level-funded and self-funded small-group health plans to small and midsize employers in the United States, bundling medical, dental and vision coverage with Sana Care, its in-house virtual-first primary care and care navigation service. Sana distributes almost entirely through licensed benefits brokers, underwrites and administers the plan itself with stop-loss insurance included, and prices provider claims off a reference-based percentage of the Medicare fee schedule. State landing pages confirm sales in Texas, Arizona, Illinois, Indiana, Kentucky, Ohio, Oklahoma, Virginia, Wisconsin and Alabama. Its API posture is closed: as of July 2026 Sana publishes no public developer portal, no API reference, no OpenAPI or Postman artifacts, no GraphQL surface and no webhook or event catalog. The developer.*, developers.*, docs.* and api.* subdomains do not resolve, and every /developers, /api, /developer,
   /partners and /integrations path on sanabenefits.com returns 404. The only machine surface is secure.sanabenefits.com, a login-walled JSON application serving the member, employer and broker dashboards; its /openapi.json and /swagger.json paths answer 401 login_required, confirming an internal-only API. No ACORD, AL3, IVANS, NGDS or X12 834 reference appears anywhere in public marketing or FAQ content. Quoting is a human broker workflow — "rates in 48 hours" from a web form — not an API. This is a partner-gated, broker-mediated benefits carrier with zero public self-serve API surface, which is the typical posture for the US benefits-admin tier in a market with no open-insurance mandate.'
@@ -156,13 +185,24 @@ network: true
 overview: 'Sana Benefits is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United States, Health Insurance, Employee Benefits, and Benefits Administration.
 
 
-  Sana Benefits'' developer surface includes engineering blog, support, FAQ, privacy policy, and 21 more developer resources.'
-random_paper: 16
+  Sana Benefits'' developer surface includes engineering blog, support, FAQ, privacy policy, and 26 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 17.9
+  composite: 19.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.79
+      facet: regulatory
+      mean: 16.6
+      score: 21.9
+      weight: 0.15
+    base: 19.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.89
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -170,11 +210,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -183,7 +223,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 17.9
+  previous_composite: 19.9
   provenance:
     conformance: first-party
   regulatory:
@@ -191,9 +231,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 27.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

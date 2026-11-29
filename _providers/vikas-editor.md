@@ -1,0 +1,185 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for Vikas Editor AI providing photo and video editing capabilities. Documentation is available at the Getting Started guide.
+  name: Vikas Editor API
+  slug: vikas-editor-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/vikas-editor/llms/vikas-editor-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/vikas-editor-llms.txt
+- group: other
+  href: https://artifacts.apis.io/vikas-editor/hosts/vikas-editor-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vikas-editor-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/vikas-editor/vendors/vikas-editor-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vikas-editor-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://vikas-editor.net/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://vikas-editor.net/privacy-policy
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://vikas-editor.net/guides/vikas-editor
+- group: auth
+  href: https://artifacts.apis.io/vikas-editor/security/vikas-editor-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/vikas-editor-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://vikas-editor.net/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://vikas-editor.net/create/image
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://vikas-editor.net/pricing
+coverage:
+  checked: '2026-11-08'
+  detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec is available.
+  evidence:
+  - status: 200
+    url: https://vikas-editor.net/guides/vikas-editor
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-08'
+description: Vikas Editor AI is an AI-powered photo and video creative studio based in India, offering cinematic portrait edits, fashion enhancements, festival greetings, couple photography, and photo‑to‑video concepts. Users can explore a library of templates, customize AI prompts, and generate high‑quality visual content for personal or commercial use. The platform supports AI image generation, video creation, and a range of creative tools tailored to Indian creators and a global audience.
+image: https://vikas-editor.net/imgs/vikas/social-card.jpg
+layout: provider
+modified: '2026-11-08'
+name: Vikas Editor AI
+nav: Providers
+network: true
+overview: 'Vikas Editor AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Photo Editing, Video Generation, Creative Studio, and Indian-Market.
+
+
+  Vikas Editor AI''s developer surface includes documentation, getting-started guide, pricing, and 7 more developer resources.'
+random_paper: 12
+score:
+  band: emerging
+  composite: 14.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 15.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.22
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 25.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 21.4
+    discoverability: 64.3
+    operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - india
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 14.2
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: residual_tags
+    regime: AI & Biometrics
+    regime_id: ai_biometrics
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Vikas Editor AI Domain Security
+  slug: vikas-editor-domain-security
+  summary_line: TLSv1.3
+slug: vikas-editor
+tags:
+- Artificial Intelligence
+- Photo Editing
+- Video Generation
+- Creative Studio
+- Indian-Market
+website: https://vikas-editor.net/
+---

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: paginated
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Carchat Io Agentic Access
+  name: CarChat Agentic Access
   operation_count: 5
   slug: carchat-io-agentic-access
   summary_line: 5 operations · 1 acting
@@ -48,11 +52,13 @@ api_count: 1
 apis:
 - baseURL: https://carchat.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Dealers API from CarChat — 1 operation(s) for dealers.
   name: CarChat Dealers API
   slug: carchat-io-dealers-api
 - baseURL: https://carchat.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Inventory API from CarChat — 1 operation(s) for inventory.
   name: CarChat Inventory API
   slug: carchat-io-inventory-api
@@ -63,6 +69,7 @@ apis:
   slug: carchat-io-lead-api
 - baseURL: https://carchat.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Segments API from CarChat — 1 operation(s) for segments.
   name: CarChat Segments API
   slug: carchat-io-segments-api
@@ -155,6 +162,26 @@ common:
   title: ''
   type: Website
   url: https://carchat.io/
+- group: commercial
+  href: https://artifacts.apis.io/carchat-io/terms/carchat-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carchat-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/carchat-io/privacy/carchat-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carchat-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/carchat-io/eligibility/carchat-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/carchat-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/carchat-io/ai-preferences/carchat-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/carchat-io-ai-preferences.yml
 created: '2026-11-03'
 description: CarChat (carchat.io) provides a free live dealership inventory marketplace. It aggregates listings from dealership websites, inventory feeds, and Hammer accounts, refreshing daily. Buyers can search in plain English, view advertised prices, and contact dealers directly without creating an account. The service is intended for both human users and AI assistants, offering an open API at /api/v1 for search and /api/lead for inquiries.
 jsonld:
@@ -171,11 +198,11 @@ modified: '2026-11-03'
 name: CarChat
 nav: Providers
 network: true
-overview: 'CarChat publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dealers API, Inventory API, Lead API, and 2 more. Tagged areas include Company, Marketplace, Automotive, Artificial Intelligence, and OpenAPI.
+overview: 'CarChat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Dealers API, Inventory API, Lead API, and 2 more. Tagged areas include Company, Marketplace, Automotive, Artificial Intelligence, and OpenAPI.
 
 
   The CarChat catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 3
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -190,22 +217,41 @@ rules:
     warn: 1
   slug: carchat-io-rules
 score:
-  band: emerging
-  composite: 22.0
+  band: thin
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.36
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 43.8
     catalog_earned_first_party: 0.0
     catalog_gap: 71.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 47.0
+    contract_quality: 53.1
     developer_ergonomics: 1.8
-    discoverability: 53.3
+    discoverability: 63.3
     operational_transparency: 0.0
+  previous_composite: 27.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -221,16 +267,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Carchat Io Domain Security
+  name: CarChat Domain Security
   slug: carchat-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

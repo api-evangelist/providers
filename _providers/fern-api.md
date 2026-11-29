@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-06'
+  score: 42.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Fern Api Agentic Access
+  name: Fern Agentic Access
   operation_count: 3
   slug: fern-api-agentic-access
   summary_line: 3 operations · 1 acting
@@ -250,12 +255,17 @@ common:
   title: ''
   type: MCP
   url: https://buildwithfern.com/learn/_mcp/server
+- group: other
+  href: https://artifacts.apis.io/fern-api/compliance/fern-api-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fern-api-compliance.yml
 created: '2026-07-11'
 description: 'Fern is a developer-tools platform that turns a single API specification into idiomatic client SDKs, beautiful API documentation, and MCP servers. Given OpenAPI, AsyncAPI, gRPC/Protobuf, or Fern''s own Fern Definition as input, Fern generates type-safe SDKs in TypeScript, Python, Go, Java, C#, PHP, Ruby, Swift, and Rust, publishes them to registries like npm, PyPI, and Maven, and builds a hosted docs site with an interactive API reference, API playground, and an AI-powered "Ask Fern" search. The primary interface is the open-source `fern` CLI (Apache-2.0, github.com/fern-api/fern) driving a hosted platform - the fern-api catalog documents Fern''s SDK-generation, documentation-generation, and Fern Definition capability surfaces as capability areas, plus the one hosted public REST API Fern exposes to customers, the Ask Fern API. Fern is open-core: the CLI and generators are open source, and Docs and SDKs are sold on Hobby (free), Team, and Enterprise plans.'
 finops:
 - has_sources: true
   method: generated
-  name: Fern Api Finops
+  name: Fern Finops
   primary_unit: ''
   service_category: Developer Tools
   slug: fern-api-finops
@@ -285,15 +295,15 @@ overview: 'Fern publishes 1 API contract indexed on the [APIs.io](https://apis.i
   The Fern catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fern''s developer surface includes support, pricing, API reference, authentication, documentation, developer portal, signup flow, and 29 more developer resources.'
+  Fern''s developer surface includes support, pricing, API reference, authentication, documentation, developer portal, signup flow, and 30 more developer resources.'
 plans:
-- name: Fern Api Plans Pricing
+- name: Fern Plans Pricing
   plan_count: 4
   slug: fern-api-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 4
-  name: Fern Api Rate Limits
+  name: Fern Rate Limits
   slug: fern-api-rate-limits
 rules:
 - authorship: generated
@@ -310,23 +320,40 @@ rules:
   slug: fern-api-rules
 score:
   band: thin
-  composite: 29.2
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 18.4
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.84
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 36.2
     contract_governance: 41.7
-    contract_quality: 7.1
-    developer_ergonomics: 49.4
-    discoverability: 60.0
-    operational_transparency: 18.4
-  previous_composite: 34.2
+    contract_quality: 7.7
+    developer_ergonomics: 55.4
+    discoverability: 76.7
+    operational_transparency: 31.0
+  previous_composite: 35.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -346,21 +373,21 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/fern-api/fern-api-2026-07-25T214344.png
 security:
 - kind: authentication
-  name: Fern Api Authentication
+  name: Fern Authentication
   slug: fern-api-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Fern Api Domain Security
+  name: Fern Domain Security
   slug: fern-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

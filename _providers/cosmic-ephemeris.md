@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.4
-  scored_at: '2026-11-06'
+  score: 55.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 70
+- acting_count: 1
   human_in_the_loop: 0
   name: Cosmic Ephemeris Agentic Access
   operation_count: 78
   slug: cosmic-ephemeris-agentic-access
-  summary_line: 78 operations · 70 acting
+  summary_line: 78 operations · 1 acting
 api_count: 1
 apis:
 - baseURL: https://api.cosmicephemeris.com
@@ -67,7 +71,7 @@ apis:
   description: The Pro timeline API from Cosmic Ephemeris — 1 operation(s) for pro timeline.
   name: Cosmic Ephemeris Pro timeline API
   slug: cosmic-ephemeris-pro-timeline-api
-artifact_total: 18
+artifact_total: 23
 common:
 - group: agent
   href: https://artifacts.apis.io/cosmic-ephemeris/agentic-access/cosmic-ephemeris-agentic-access.yml
@@ -207,8 +211,41 @@ common:
   title: ''
   type: Documentation
   url: https://cosmicephemeris.com/docs.html
+- group: commercial
+  href: https://artifacts.apis.io/cosmic-ephemeris/terms/cosmic-ephemeris-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cosmic-ephemeris-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cosmic-ephemeris/privacy/cosmic-ephemeris-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cosmic-ephemeris-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cosmic-ephemeris/eligibility/cosmic-ephemeris-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cosmic-ephemeris-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cosmic-ephemeris/ai-preferences/cosmic-ephemeris-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cosmic-ephemeris-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cosmic-ephemeris/data-license/cosmic-ephemeris-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cosmic-ephemeris-data-license.yml
 created: '2026-10-20'
 description: Cosmic Ephemeris provides a comprehensive suite of astrology calculation APIs, offering 78 live endpoints covering Western, Sidereal, and Vedic astrology, symbolic readings, Tarot interpretations, and Hindu calendar data. The service supports up to 500 free monthly requests and includes SDK and MCP guides for developers.
+finops:
+- has_sources: true
+  method: derived
+  name: Cosmic Ephemeris Finops
+  primary_unit: seat
+  service_category: ''
+  slug: cosmic-ephemeris-finops
+  template: false
 image: https://cosmicephemeris.com/images/cosmic-ephemeris-social.png
 json_schemas:
 - name: BirthChartResponse
@@ -220,6 +257,18 @@ json_schemas:
 - name: ConnectedElectionalCriterionRepairHardeningParetoHierarchyAuditElectionalCriterionRepairHardeningParetoHierarchyAuditResponse
   property_count: 0
   slug: cosmic-ephemeris-connected-electional-criterion-repair-hardening-pareto-hierarchy-audit-electional-criterion-repair-hardening-pareto-hierarchy-audit-response
+- name: ConnectedHoroscopeHoroscopeResponse
+  property_count: 0
+  slug: cosmic-ephemeris-connected-horoscope-horoscope-response
+- name: ConnectedHoroscopeRequest
+  property_count: 0
+  slug: cosmic-ephemeris-connected-horoscope-request
+- name: ConnectedTimelineRequest
+  property_count: 0
+  slug: cosmic-ephemeris-connected-timeline-request
+- name: ConnectedTimelineResponse
+  property_count: 0
+  slug: cosmic-ephemeris-connected-timeline-response
 - name: ConnectedVimshottariResponse
   property_count: 0
   slug: cosmic-ephemeris-connected-vimshottari-response
@@ -243,18 +292,18 @@ modified: '2026-10-20'
 name: Cosmic Ephemeris
 nav: Providers
 network: true
-overview: 'Cosmic Ephemeris publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Calculations API, Interpretation API, and Pro timeline API. Tagged areas include Astrology, Developers, Data, and U.S.-based.
+overview: 'Cosmic Ephemeris publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Calculations API, Interpretation API, and Pro timeline API. Tagged areas include Astrology, Developers, Data, and U.S.-based.
 
 
   The Cosmic Ephemeris catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cosmic Ephemeris'' developer surface includes authentication, signup flow, pricing, getting-started guide, documentation, and 24 more developer resources.'
+  Cosmic Ephemeris'' developer surface includes authentication, signup flow, pricing, getting-started guide, documentation, and 29 more developer resources.'
 plans:
 - name: Cosmic Ephemeris Plans Pricing
   plan_count: 3
   slug: cosmic-ephemeris-plans-pricing
-random_paper: 13
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -269,30 +318,47 @@ rules:
     warn: 1
   slug: cosmic-ephemeris-rules
 score:
-  band: developing
-  composite: 45.4
+  band: strong
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.57
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 69.8
+    artifact_dirs: 32
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 69.3
-    developer_ergonomics: 31.5
-    discoverability: 60.0
-    operational_transparency: 10.5
+    contract_quality: 77.5
+    developer_ergonomics: 42.3
+    discoverability: 76.7
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.5
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -308,10 +374,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

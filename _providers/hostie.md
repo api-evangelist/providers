@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/hostie-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/hostie/terms/hostie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hostie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hostie/privacy/hostie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hostie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hostie/eligibility/hostie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hostie-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hostie/ai-preferences/hostie-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hostie-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hostie/data-license/hostie-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hostie-data-license.yml
 created: '2026-07-17'
 description: Hostie is an AI-powered virtual concierge for restaurants that answers every call, text, email, and message in the restaurant's own voice so operators never miss a guest and staff can stay focused on in-room service. The conversational AI platform handles phone volume, captures reservations and takeout orders, fields private-event inquiries, and unifies guest communication across calls, texts, emails, Instagram, and Google Maps, with live call transcripts, multilingual support (20 languages), guest history, and data ownership. Restaurant partners include Tonchin, Trader Vic's, Flour + Water, The Slanted Door Group, and The Stinking Rose Group. Hostie raised a $12M Series A led by Obvious Ventures (July 2026), bringing total funding to $16M. Hostie is a business SaaS product and does not currently publish a public API, SDKs, or developer documentation; this profile is maintained in the API Evangelist network for company/portfolio tracking.
 image: https://cdn.prod.website-files.com/6803352d10c80e32009ee356/680335ee22d820a342762241_logo.png
@@ -84,13 +113,24 @@ network: true
 overview: 'Hostie is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Restaurant, Hospitality, Conversational AI, and Voice AI.
 
 
-  Hostie''s developer surface includes pricing, engineering blog, signup flow, and 5 more developer resources.'
-random_paper: 4
+  Hostie''s developer surface includes pricing, engineering blog, signup flow, and 10 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 13.6
+  composite: 14.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.51
+      facet: regulatory
+      mean: 17.9
+      score: 7.8
+      weight: 0.15
+    base: 15.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.01
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,21 +138,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 13.6
+  previous_composite: 14.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

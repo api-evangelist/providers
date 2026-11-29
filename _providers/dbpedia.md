@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: Public SPARQL 1.1 query endpoint backed by OpenLink Virtuoso over the DBpedia knowledge graph derived from Wikipedia. Supports up to 10,000 result rows, 120-second query timeout, and 100 requests/seco
@@ -100,12 +104,17 @@ common:
   title: ''
   type: FinOps
   url: finops/dbpedia-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/dbpedia/terms/dbpedia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dbpedia-terms-of-service.yml
 created: '2026-06-13'
 description: DBpedia is a community project that extracts structured data from Wikipedia and publishes it as Linked Open Data on the Web. It provides a SPARQL endpoint, a Lookup Service for entity resolution, a Spotlight API for text annotation, a Live endpoint for real-time Wikipedia data, and Linked Data access via HTTP content negotiation — forming a queryable cross-linked knowledge graph of Wikipedia-derived facts.
 finops:
 - has_sources: true
   method: generated
-  name: Dbpedia Finops
+  name: DBpedia Finops
   primary_unit: ''
   service_category: Data and Analytics
   slug: dbpedia-finops
@@ -119,21 +128,32 @@ network: true
 overview: 'DBpedia is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Linked Data, Knowledge Graph, SPARQL, Semantic Web, and Wikipedia.
 
 
-  DBpedia''s developer surface includes documentation, GitHub presence, engineering blog, and 6 more developer resources.'
+  DBpedia''s developer surface includes documentation, GitHub presence, engineering blog, and 7 more developer resources.'
 plans:
-- name: Dbpedia Plans Pricing
+- name: DBpedia Plans Pricing
   plan_count: 2
   slug: dbpedia-plans-pricing
-random_paper: 17
+random_paper: 11
 rate_limits:
 - limit_count: 7
-  name: Dbpedia Rate Limits
+  name: DBpedia Rate Limits
   slug: dbpedia-rate-limits
 score:
   band: emerging
-  composite: 13.2
+  composite: 12.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.7
+      facet: regulatory
+      mean: 13.3
+      score: 2.0
+      weight: 0.15
+    base: 14.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.65
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 45.0
     catalog_earned_first_party: 0.0
     catalog_gap: 70.0
@@ -141,21 +161,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 15.5
     discoverability: 71.4
-    operational_transparency: 13.2
-  previous_composite: 13.2
+    operational_transparency: 11.9
+  previous_composite: 12.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -164,7 +185,7 @@ score:
 screenshot: https://apis.io/screenshots/dbpedia/dbpedia-2026-06-20T175737.png
 security:
 - kind: domain-security
-  name: Dbpedia Domain Security
+  name: DBpedia Domain Security
   slug: dbpedia-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: dbpedia

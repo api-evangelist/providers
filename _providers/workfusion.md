@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: Launches, feeds and reads results from Business Processes (BPs) and Manual Tasks on the Work.AI platform. Covers the BP lifecycle (draft, processing, paused, completed) with create/start/pause/stop ac
@@ -182,6 +186,21 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UC5tOI66hnD7AbRR9A0AvHGg
+- group: commercial
+  href: https://artifacts.apis.io/workfusion/terms/workfusion-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/workfusion-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/workfusion/privacy/workfusion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workfusion-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workfusion/eligibility/workfusion-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/workfusion-eligibility.yml
 created: '2026-09-04'
 description: 'WorkFusion, Inc. is a New York headquartered enterprise AI company whose Work.AI platform (formerly WorkFusion Intelligent Automation Cloud) ships pre-built AI Agents — Evelyn, Evan, Tara, Edward, Isaac and Kayla — that review financial-crime compliance alerts for banks and financial institutions: name and PEP sanctions screening, payment sanctions screening, adverse media monitoring, enhanced due diligence, AML transaction monitoring and KYC onboarding. The platform is delivered as customer-tenant cloud services or self-hosted software, and its REST API family — Business Process orchestration, Data Stores, Secrets Vault, Packages, Asset Bundle migration, Workspace, OCR and Rules — is documented publicly at doc.workfusion.com but is served only from a customer''s own Control Tower instance. No OpenAPI is published: the platform''s Springfox Swagger UI is disabled by default and requires a login to the customer instance.'
 image: https://www.workfusion.com/wp-content/uploads/2023/01/favicon.png
@@ -193,21 +212,32 @@ network: true
 overview: 'WorkFusion is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include AI Agents, Financial Crime Compliance, AML, Sanctions Screening, and KYC.
 
 
-  WorkFusion''s developer surface includes documentation, API reference, support, engineering blog, changelog, authentication, YouTube channel, and 18 more developer resources.'
+  WorkFusion''s developer surface includes documentation, API reference, support, engineering blog, changelog, authentication, YouTube channel, and 21 more developer resources.'
 plans:
-- name: Workfusion Plans Pricing
+- name: WorkFusion Plans Pricing
   plan_count: 0
   slug: workfusion-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Workfusion Rate Limits
+  name: WorkFusion Rate Limits
   slug: workfusion-rate-limits
 score:
   band: thin
-  composite: 27.6
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.48
+      facet: regulatory
+      mean: 20.4
+      score: 23.6
+      weight: 0.15
+    base: 27.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.87
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -215,13 +245,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 78.6
-    operational_transparency: 26.3
-  previous_composite: 27.6
+    operational_transparency: 26.2
+  previous_composite: 27.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -234,9 +264,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 28.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -245,11 +275,11 @@ score:
 screenshot: https://apis.io/screenshots/workfusion/workfusion-2026-10-11T195744.png
 security:
 - kind: authentication
-  name: Workfusion Authentication
+  name: WorkFusion Authentication
   slug: workfusion-authentication
   summary_line: http/apiKey/mutualTLS/openIdConnect · 5 schemes
 - kind: domain-security
-  name: Workfusion Domain Security
+  name: WorkFusion Domain Security
   slug: workfusion-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: workfusion

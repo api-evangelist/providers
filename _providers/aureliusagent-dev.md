@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Agent-to-Agent (A2A 0.3.0) JSON-RPC surface for Aurelius Agent, WunderCorp's strategic planning and orchestration agent for BuilderStudio. Three published skills (strategic-planning, implementation-co
@@ -240,7 +244,7 @@ description: 'WunderCorp, Inc. is the agentic-software company behind BuilderStu
 finops:
 - has_sources: true
   method: derived
-  name: Aureliusagent Dev Finops
+  name: WunderCorp Finops
   primary_unit: ''
   service_category: ''
   slug: aureliusagent-dev-finops
@@ -255,7 +259,7 @@ modified: '2026-09-19'
 name: WunderCorp
 nav: Providers
 network: true
-overview: 'WunderCorp publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Generation API, App Planning API, Builder Studio API, and 7 more. Tagged areas include Company, Agents, A2A, Machine Payments, and MPP.
+overview: 'WunderCorp publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including AI Generation API, App Planning API, Builder Studio API, and 7 more. Tagged areas include Company, Agents, A2A, Machine Payments, and MPP.
 
 
   The WunderCorp catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -263,13 +267,13 @@ overview: 'WunderCorp publishes 10 API contracts indexed on the [APIs.io](https:
 
   WunderCorp''s developer surface includes documentation, pricing, support, CLI, authentication, changelog, and 24 more developer resources.'
 plans:
-- name: Aureliusagent Dev Plans Pricing
+- name: WunderCorp Plans Pricing
   plan_count: 5
   slug: aureliusagent-dev-plans-pricing
-random_paper: 13
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Aureliusagent Dev Rate Limits
+  name: WunderCorp Rate Limits
   slug: aureliusagent-dev-rate-limits
 rules:
 - authorship: generated
@@ -286,23 +290,40 @@ rules:
   slug: aureliusagent-dev-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 19.5
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.8
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 50.5
-    developer_ergonomics: 28.0
+    contract_quality: 57.1
+    developer_ergonomics: 35.1
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 45.7
+    operational_transparency: 26.2
+  previous_composite: 44.8
   provenance:
     conformance: first-party
     contracts:
@@ -317,9 +338,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -327,11 +348,11 @@ score:
 screenshot: https://apis.io/screenshots/aureliusagent-dev/aureliusagent-dev-2026-10-11T100849.png
 security:
 - kind: authentication
-  name: Aureliusagent Dev Authentication
+  name: WunderCorp Authentication
   slug: aureliusagent-dev-authentication
   summary_line: none/http · 5 schemes
 - kind: domain-security
-  name: Aureliusagent Dev Domain Security
+  name: WunderCorp Domain Security
   slug: aureliusagent-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -63,6 +67,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://actiobiosciences.com/terms-of-use
+- group: commercial
+  href: https://artifacts.apis.io/actio-biosciences/terms/actio-biosciences-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/actio-biosciences-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/actio-biosciences/privacy/actio-biosciences-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/actio-biosciences-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/actio-biosciences/eligibility/actio-biosciences-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/actio-biosciences-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/actio-biosciences/ai-preferences/actio-biosciences-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/actio-biosciences-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/actio-biosciences/data-license/actio-biosciences-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/actio-biosciences-data-license.yml
 created: '2026-07-17'
 description: Actio Biosciences is a San Diego-based clinical-stage biotechnology company developing precision medicines that translate insights from Mendelian (single-gene) genetics into treatments for both rare and common diseases. Its pipeline targets genetically defined conditions including KCNT1-related epilepsy and TRPV4-related Charcot-Marie-Tooth disease type 2C (CMT2C), following a strategy of expanding from rare indications into more prevalent diseases that share the same underlying biology. The company is backed by Canaan Partners. Actio publishes no developer or API surface; this profile captures its public identity and corporate web properties.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/actio-biosciences.png
@@ -74,13 +103,24 @@ network: true
 overview: 'Actio Biosciences is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Precision Medicine, Genetics, and Rare Disease.
 
 
-  Actio Biosciences'' developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 4
+  Actio Biosciences'' developer surface includes engineering blog and 10 more developer resources.'
+random_paper: 16
 score:
   band: minimal
-  composite: 8.4
+  composite: 10.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 11.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.59
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -88,7 +128,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -107,15 +147,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 8.4
+  previous_composite: 10.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

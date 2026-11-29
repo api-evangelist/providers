@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,18 +41,19 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 27
+- acting_count: 17
   human_in_the_loop: 0
   name: Magic Eden Agentic Access
-  operation_count: 151
+  operation_count: 94
   slug: magic-eden-agentic-access
-  summary_line: 151 operations · 27 acting
-api_count: 4
+  summary_line: 94 operations · 17 acting
+api_count: 3
 apis:
 - baseURL: https://api-mainnet.magiceden.dev/v2
   baseurl_source: declared
@@ -83,6 +87,7 @@ apis:
   slug: magic-eden-ixs-api
 - baseURL: https://api-mainnet.magiceden.dev/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Get launchpad information
   name: Magic Eden Launchpad API
   slug: magic-eden-launchpad-api
@@ -93,11 +98,13 @@ apis:
   slug: magic-eden-magic-ticket-api
 - baseURL: https://api-mainnet.magiceden.dev/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Get information about Magic Eden's marketplace!
   name: Magic Eden Marketplace API
   slug: magic-eden-marketplace-api
 - baseURL: https://api-mainnet.magiceden.dev/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Get AMM information
   name: Magic Eden Mmm API
   slug: magic-eden-mmm-api
@@ -146,32 +153,7 @@ apis:
   description: Get information of a wallet
   name: Magic Eden Wallets API
   slug: magic-eden-wallets-api
-- baseURL: https://api-mainnet.magiceden.dev/v2
-  baseurl_source: declared
-  description: Endpoints related to Bitcoin blockchain
-  name: Magic Eden Bitcoin API
-  slug: magic-eden-bitcoin-api
-- baseURL: https://api-mainnet.magiceden.dev/v2
-  baseurl_source: declared
-  description: Endpoints related to Ethereum, Polygon and Base blockchain
-  name: Magic Eden EVM API
-  slug: magic-eden-evm-api
-- baseURL: https://api-mainnet.magiceden.dev/v2
-  baseurl_source: declared
-  description: The General API from Magic Eden — 1 operation(s) for general.
-  name: Magic Eden General API
-  slug: magic-eden-general-api
-- baseURL: https://api-mainnet.magiceden.dev/v2
-  baseurl_source: declared
-  description: Check Diamond Rewards Eligibility
-  name: Magic Eden Rewards API
-  slug: magic-eden-rewards-api
-- baseURL: https://api-mainnet.magiceden.dev/v2
-  baseurl_source: declared
-  description: Endpoints related to Solana blockchain
-  name: Magic Eden Solana API
-  slug: magic-eden-solana-api
-artifact_total: 84
+artifact_total: 74
 collections:
 - collection_type: open
   name: Magic Eden EVM Activity API
@@ -180,23 +162,14 @@ collections:
   name: Magic Eden EVM Activity Assets API
   slug: open-magic-eden-assets-api
 - collection_type: open
-  name: NFTTOOLS API DOCS FOR MAGIC EDEN Bitcoin API
-  slug: open-magic-eden-bitcoin-api
-- collection_type: open
   name: Magic Eden EVM Activity Blocks API
   slug: open-magic-eden-blocks-api
 - collection_type: open
   name: Magic Eden EVM Activity Collections API
   slug: open-magic-eden-collections-api
 - collection_type: open
-  name: NFTTOOLS API DOCS FOR MAGIC EDEN Bitcoin EVM API
-  slug: open-magic-eden-evm-api
-- collection_type: open
   name: Magic Eden EVM API
   slug: open-magic-eden-evm
-- collection_type: open
-  name: NFTTOOLS API DOCS FOR MAGIC EDEN Bitcoin General API
-  slug: open-magic-eden-general-api
 - collection_type: open
   name: Magic Eden EVM Activity instructions API
   slug: open-magic-eden-instructions-api
@@ -225,9 +198,6 @@ collections:
   name: Magic Eden EVM Activity Rare Sats API
   slug: open-magic-eden-rare-sats-api
 - collection_type: open
-  name: NFTTOOLS API DOCS FOR MAGIC EDEN Bitcoin Rewards API
-  slug: open-magic-eden-rewards-api
-- collection_type: open
   name: Magic Eden EVM Activity Runes Info API
   slug: open-magic-eden-runes-info-api
 - collection_type: open
@@ -243,9 +213,6 @@ collections:
   name: Magic Eden EVM Activity Runes Sweeping API
   slug: open-magic-eden-runes-sweeping-api
 - collection_type: open
-  name: NFTTOOLS API DOCS FOR MAGIC EDEN Bitcoin Solana API
-  slug: open-magic-eden-solana-api
-- collection_type: open
   name: Magic Eden Solana API
   slug: open-magic-eden-solana
 - collection_type: open
@@ -255,6 +222,11 @@ collections:
   name: Magic Eden EVM Activity wallets API
   slug: open-magic-eden-wallets-api
 common:
+- group: other
+  href: https://artifacts.apis.io/magic-eden/capabilities/magic-eden-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/magic-eden-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -377,6 +349,26 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/magic-eden-collection.json
+- group: commercial
+  href: https://artifacts.apis.io/magic-eden/terms/magic-eden-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/magic-eden-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/magic-eden/eligibility/magic-eden-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/magic-eden-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/magic-eden/ai-preferences/magic-eden-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/magic-eden-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/magic-eden/data-license/magic-eden-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/magic-eden-data-license.yml
 created: '2026-05-24'
 description: Magic Eden is a multi-chain NFT marketplace offering REST and instruction-generation APIs for Solana, EVM chains (Ethereum, Polygon, Base, ApeChain, Arbitrum, Berachain, BSC, SEI, Abstract), and Bitcoin Ordinals (inscriptions, rare sats, and runes). Developers can fetch collections, tokens, listings, bids, activity, holder stats, AMM pool data, launchpad data, and generate signed transactions or PSBTs for listing, buying, bidding, transferring, swapping, and minting across all supported chains.
 examples:
@@ -447,13 +439,13 @@ modified: '2026-08-08'
 name: Magic Eden
 nav: Providers
 network: true
-overview: 'Magic Eden publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Assets API, Blocks API, and 21 more. Tagged areas include NFT, Web3, Blockchain, Marketplace, and Solana.
+overview: 'Magic Eden publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Activity API, Assets API, Blocks API, and 16 more. Tagged areas include NFT, Web3, Blockchain, Marketplace, and Solana.
 
 
   The Magic Eden catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  Magic Eden''s developer surface includes authentication, developer portal, API reference, getting-started guide, changelog, documentation, and 22 more developer resources.'
+  Magic Eden''s developer surface includes authentication, developer portal, API reference, getting-started guide, changelog, documentation, and 27 more developer resources.'
 plans:
 - name: Magic Eden Plans Pricing
   plan_count: 2
@@ -461,7 +453,7 @@ plans:
 - name: Magic Eden Plans
   plan_count: 2
   slug: magic-eden-plans
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: Magic Eden Rate Limits
@@ -479,10 +471,27 @@ rules:
     warn: 3
   slug: magic-eden-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.12
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 56.3
     catalog_earned_first_party: 0.0
     catalog_gap: 58.8
@@ -490,28 +499,34 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 23.4
     contract_governance: 9.8
-    contract_quality: 49.1
+    contract_quality: 52.7
     developer_ergonomics: 42.9
     discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 38.8
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 24
+      total: 19
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

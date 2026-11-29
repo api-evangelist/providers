@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.6
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -76,22 +80,33 @@ nav: Providers
 network: true
 overview: aeralas-com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
 plans:
-- name: Aeralas Com Plans Pricing
+- name: aeralas-com Plans Pricing
   plan_count: 0
   slug: aeralas-com-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Aeralas Com Rate Limits
+  name: aeralas-com Rate Limits
   slug: aeralas-com-rate-limits
 scopes:
-- name: Aeralas Com Scopes
+- name: aeralas-com Scopes
   scope_count: 0
   slug: aeralas-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 2.8
+  composite: 1.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 2.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 1.89
   coverage:
     artifact_dirs: 21
     catalog_earned: 15.0
@@ -107,7 +122,7 @@ score:
     developer_ergonomics: 0.0
     discoverability: 26.8
     operational_transparency: 0.0
-  previous_composite: 2.8
+  previous_composite: 1.9
   provenance:
     conformance: unknown
     mcp: unknown
@@ -116,9 +131,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -126,11 +141,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Aeralas Com Authentication
+  name: aeralas-com Authentication
   slug: aeralas-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aeralas Com Domain Security
+  name: aeralas-com Domain Security
   slug: aeralas-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: aeralas-com

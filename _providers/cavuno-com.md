@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Freemium
   onboarding: unknown
   pricing: freemium
@@ -8,6 +8,8 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -20,33 +22,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.6
-  scored_at: '2026-11-06'
+  score: 59.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 229
-  human_in_the_loop: 16
-  name: Cavuno Com Agentic Access
+- acting_count: 228
+  human_in_the_loop: 9
+  name: Cavuno Agentic Access
   operation_count: 392
   slug: cavuno-com-agentic-access
-  summary_line: 392 operations · 229 acting · 16 human-in-the-loop
+  summary_line: 392 operations · 228 acting · 9 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.cavuno.com/v1
@@ -254,7 +260,7 @@ apis:
   description: Configure Board-owned outbound webhook endpoints, inspect delivery history, and replay completed deliveries.
   name: Cavuno Webhooks API
   slug: cavuno-com-webhooks-api
-artifact_total: 60
+artifact_total: 127
 asyncapis:
 - description: ''
   name: Cavuno Com Webhooks
@@ -421,28 +427,241 @@ common:
   title: ''
   type: Pricing
   url: https://cavuno.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/cavuno-com/terms/cavuno-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cavuno-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cavuno-com/privacy/cavuno-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cavuno-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cavuno-com/eligibility/cavuno-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cavuno-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cavuno-com/ai-preferences/cavuno-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cavuno-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cavuno-com/data-license/cavuno-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cavuno-com-data-license.yml
 created: '2026-11-04'
 description: Create an AI‑powered job board for your association, publication, community, or business. Cavuno lets you customize the board, automatically add relevant jobs, and grow your platform with ease. It offers a flexible, modern solution for managing job listings and engaging audiences.
+finops:
+- has_sources: true
+  method: derived
+  name: Cavuno Finops
+  primary_unit: seat
+  service_category: ''
+  slug: cavuno-com-finops
+  template: false
 image: https://cavuno.com/api/marketing/og/dashboard?page=home&v=3
 json_schemas:
+- name: AgentFeedbackAccepted
+  property_count: 3
+  slug: cavuno-com-agent-feedback-accepted
+- name: AgentFeedbackReport
+  property_count: 16
+  slug: cavuno-com-agent-feedback-report
+- name: AuditLogEntryDetail
+  property_count: 13
+  slug: cavuno-com-audit-log-entry-detail
+- name: AuditLogEntry
+  property_count: 10
+  slug: cavuno-com-audit-log-entry
+- name: BackfillRule
+  property_count: 9
+  slug: cavuno-com-backfill-rule
+- name: BackfillSettings
+  property_count: 7
+  slug: cavuno-com-backfill-settings
+- name: BackfillStatus
+  property_count: 15
+  slug: cavuno-com-backfill-status
+- name: BillingBuilderCredits
+  property_count: 4
+  slug: cavuno-com-billing-builder-credits
+- name: BillingCheckout
+  property_count: 5
+  slug: cavuno-com-billing-checkout
+- name: BillingConnect
+  property_count: 9
+  slug: cavuno-com-billing-connect
+- name: BillingSubscription
+  property_count: 7
+  slug: cavuno-com-billing-subscription
+- name: BillingTax
+  property_count: 9
+  slug: cavuno-com-billing-tax
+- name: BillingUpgrade
+  property_count: 5
+  slug: cavuno-com-billing-upgrade
+- name: BlogAuthor
+  property_count: 18
+  slug: cavuno-com-blog-author
+- name: BlogPostSummary
+  property_count: 22
+  slug: cavuno-com-blog-post-summary
+- name: BlogPostsBatchRequest
+  property_count: 1
+  slug: cavuno-com-blog-posts-batch-request
+- name: BlogTag
+  property_count: 10
+  slug: cavuno-com-blog-tag
+- name: CandidateProfileProjection
+  property_count: 8
+  slug: cavuno-com-candidate-profile-projection
+- name: Candidate
+  property_count: 12
+  slug: cavuno-com-candidate
+- name: CandidateSyncSnapshot
+  property_count: 11
+  slug: cavuno-com-candidate-sync-snapshot
+- name: Category
+  property_count: 9
+  slug: cavuno-com-category
+- name: CompanyPlanInvoice
+  property_count: 16
+  slug: cavuno-com-company-plan-invoice
+- name: CompanyRoutingRulePreview
+  property_count: 6
+  slug: cavuno-com-company-routing-rule-preview
+- name: CompanySummary
+  property_count: 17
+  slug: cavuno-com-company-summary
+- name: Coupon
+  property_count: 12
+  slug: cavuno-com-coupon
+- name: CreateAuthorBody
+  property_count: 14
+  slug: cavuno-com-create-author-body
+- name: CreateBackfillRuleBody
+  property_count: 5
+  slug: cavuno-com-create-backfill-rule-body
+- name: CreateBlogPostBody
+  property_count: 17
+  slug: cavuno-com-create-blog-post-body
+- name: CreateCategoryBody
+  property_count: 5
+  slug: cavuno-com-create-category-body
+- name: CreateCouponBody
+  property_count: 9
+  slug: cavuno-com-create-coupon-body
+- name: CreateDistributionFeedBody
+  property_count: 6
+  slug: cavuno-com-create-distribution-feed-body
+- name: CreateEmailDomainBody
+  property_count: 3
+  slug: cavuno-com-create-email-domain-body
 - name: CreateJobBody
   property_count: 34
   slug: cavuno-com-create-job-body
+- name: CreatePromotionCodeBody
+  property_count: 6
+  slug: cavuno-com-create-promotion-code-body
+- name: CreateTagBody
+  property_count: 6
+  slug: cavuno-com-create-tag-body
+- name: DevelopmentOrigin
+  property_count: 5
+  slug: cavuno-com-development-origin
+- name: DistributionFeedOrigin
+  property_count: 5
+  slug: cavuno-com-distribution-feed-origin
+- name: DistributionFeed
+  property_count: 18
+  slug: cavuno-com-distribution-feed
+- name: DistributionSettings
+  property_count: 2
+  slug: cavuno-com-distribution-settings
+- name: DomainProbe
+  property_count: 8
+  slug: cavuno-com-domain-probe
+- name: Domain
+  property_count: 14
+  slug: cavuno-com-domain
+- name: EmailDomain
+  property_count: 12
+  slug: cavuno-com-email-domain
+- name: ExportRow
+  property_count: 1
+  slug: cavuno-com-export-row
 - name: Job
   property_count: 45
   slug: cavuno-com-job
 - name: JobSummary
   property_count: 28
   slug: cavuno-com-job-summary
+- name: MergeTaxonomyBody
+  property_count: 1
+  slug: cavuno-com-merge-taxonomy-body
+- name: OperationResource
+  property_count: 12
+  slug: cavuno-com-operation-resource
+- name: OperatorApplicationDetail
+  property_count: 20
+  slug: cavuno-com-operator-application-detail
 - name: PatchSettingsBody
   property_count: 66
   slug: cavuno-com-patch-settings-body
+- name: PromotionCode
+  property_count: 9
+  slug: cavuno-com-promotion-code
+- name: ReconcileCandidateBody
+  property_count: 7
+  slug: cavuno-com-reconcile-candidate-body
+- name: RenameCouponBody
+  property_count: 1
+  slug: cavuno-com-rename-coupon-body
+- name: SearchCompaniesBody
+  property_count: 4
+  slug: cavuno-com-search-companies-body
 - name: SearchConsoleComparisonResponse
   property_count: 9
   slug: cavuno-com-search-console-comparison-response
+- name: TaxonomyMergePreview
+  property_count: 8
+  slug: cavuno-com-taxonomy-merge-preview
+- name: TaxonomyMerge
+  property_count: 7
+  slug: cavuno-com-taxonomy-merge
+- name: UpdateAuthorBody
+  property_count: 14
+  slug: cavuno-com-update-author-body
+- name: UpdateBackfillRuleBody
+  property_count: 5
+  slug: cavuno-com-update-backfill-rule-body
+- name: UpdateBackfillSettingsBody
+  property_count: 5
+  slug: cavuno-com-update-backfill-settings-body
+- name: UpdateBlogPostBody
+  property_count: 17
+  slug: cavuno-com-update-blog-post-body
+- name: UpdateCategoryBody
+  property_count: 4
+  slug: cavuno-com-update-category-body
+- name: UpdateCompanyBody
+  property_count: 11
+  slug: cavuno-com-update-company-body
+- name: UpdateDistributionFeedBody
+  property_count: 6
+  slug: cavuno-com-update-distribution-feed-body
+- name: UpdateDistributionSettingsBody
+  property_count: 1
+  slug: cavuno-com-update-distribution-settings-body
 - name: UpdateJobBody
   property_count: 31
   slug: cavuno-com-update-job-body
+- name: UpdateTagBody
+  property_count: 6
+  slug: cavuno-com-update-tag-body
 jsonld:
 - class_count: 120
   name: Cavuno Com Context
@@ -453,18 +672,22 @@ modified: '2026-11-04'
 name: Cavuno
 nav: Providers
 network: true
-overview: 'Cavuno publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent feedback API, Analytics API, Audit logs API, and 38 more. Tagged areas include Job Board Software, Artificial Intelligence, Community Platforms, and Monetization.
+overview: 'Cavuno publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Agent feedback API, Analytics API, Audit logs API, and 38 more. Tagged areas include Job Board Software, Artificial Intelligence, Community Platforms, and Monetization.
 
 
   The Cavuno catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Cavuno''s developer surface includes signup flow, changelog, authentication, engineering blog, API reference, documentation, getting-started guide, and 28 more developer resources.'
+  Cavuno''s developer surface includes signup flow, changelog, authentication, engineering blog, API reference, documentation, getting-started guide, and 33 more developer resources.'
 plans:
-- name: Cavuno Com Plans Pricing
+- name: Cavuno Plans Pricing
   plan_count: 6
   slug: cavuno-com-plans-pricing
-random_paper: 8
+random_paper: 2
+rate_limits:
+- limit_count: 3
+  name: Cavuno Rate Limits
+  slug: cavuno-com-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -478,23 +701,53 @@ rules:
     info: 1
     warn: 14
   slug: cavuno-com-rules
+scopes:
+- name: Cavuno Scopes
+  scope_count: 32
+  slug: cavuno-com-scopes
+  summary_line: 32 scopes
 score:
-  band: developing
-  composite: 53.3
+  band: exemplar
+  composite: 79.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 7.07
+      facet: upsert
+      mean: 7.06
+      score: 77.8
+      weight: 0.1
+    base: 68.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.59
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 69.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    artifact_dirs: 44
+    catalog_earned: 84.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 6.4
   facets:
-    access_clarity: 65.8
+    access_clarity: 95.7
     contract_governance: 35.6
-    contract_quality: 72.1
-    developer_ergonomics: 36.3
-    discoverability: 57.1
-    operational_transparency: 23.7
+    contract_quality: 75.5
+    developer_ergonomics: 51.8
+    discoverability: 75.0
+    operational_transparency: 64.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 73.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -514,40 +767,48 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 77.8
 security:
 - kind: authentication
-  name: Cavuno Com Authentication
+  name: Cavuno Authentication
   slug: cavuno-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Cavuno Com Domain Security
+  name: Cavuno Domain Security
   slug: cavuno-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Cavuno Com Vulnerability Disclosure
+  name: Cavuno Vulnerability Disclosure
   slug: cavuno-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Cavuno Com Trust Center
+  name: Cavuno Trust Center
   slug: cavuno-com-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
-skill_count: 4
+  summary_line: SOC 2, ISO 27001, PCI DSS
+skill_count: 8
 skills:
+- name: cavuno-com-bulk-job-changes
+  slug: cavuno-com-bulk-job-changes
 - name: cavuno-com-create-and-test-webhook-endpoint
   slug: cavuno-com-create-and-test-webhook-endpoint
 - name: cavuno-com-create-company
   slug: cavuno-com-create-company
 - name: cavuno-com-manage-employer-membership-invites
   slug: cavuno-com-manage-employer-membership-invites
+- name: cavuno-com-post-a-job
+  slug: cavuno-com-post-a-job
+- name: cavuno-com-publish-blog-post
+  slug: cavuno-com-publish-blog-post
 - name: cavuno-com-refund-transaction
   slug: cavuno-com-refund-transaction
+- name: cavuno-com-webhook-endpoint-setup
+  slug: cavuno-com-webhook-endpoint-setup
 slug: cavuno-com
 tags:
 - Job Board Software

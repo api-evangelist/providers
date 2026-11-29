@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 24.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Scrappa API provides web scraping endpoints across various data sources.
@@ -134,6 +138,31 @@ common:
   title: ''
   type: Login
   url: https://scrappa.co/login
+- group: commercial
+  href: https://artifacts.apis.io/scrappa-co/terms/scrappa-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scrappa-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scrappa-co/privacy/scrappa-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scrappa-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scrappa-co/eligibility/scrappa-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scrappa-co-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/scrappa-co/ai-preferences/scrappa-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/scrappa-co-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/scrappa-co/data-license/scrappa-co-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scrappa-co-data-license.yml
 created: '2026-10-31'
 description: Scrappa is a web scraping API platform offering over 80 JSON endpoints that provide structured data from sources such as Google Search, Google Maps, YouTube, LinkedIn, job listings, reviews, travel, and commerce. Developers can retrieve data in a consistent JSON format with a simple API key, benefiting from a free tier of 500 monthly credits and pay‑as‑you‑go pricing. The service aims to simplify data extraction, reduce the need for custom scrapers, and accelerate integration of web‑derived information into applications.
 image: https://scrappa.co/logo.png
@@ -149,36 +178,53 @@ network: true
 overview: 'scrappa-co is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Web Scraping, Data API, Search, Automation, and JSON.
 
 
-  scrappa-co''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, pricing, and 13 more developer resources.'
+  scrappa-co''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, pricing, and 18 more developer resources.'
 plans:
-- name: Scrappa Co Plans Pricing
+- name: scrappa-co Plans Pricing
   plan_count: 3
   slug: scrappa-co-plans-pricing
-random_paper: 17
+random_paper: 13
 scopes:
-- name: Scrappa Co Scopes
+- name: scrappa-co Scopes
   scope_count: 0
   slug: scrappa-co-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.1
+  band: thin
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 32.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.22
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 29.8
-    discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 34.1
+    developer_ergonomics: 47.6
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.2
   provenance:
     conformance: unknown
     mcp: first-party
@@ -187,10 +233,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -198,11 +244,11 @@ score:
 screenshot: https://apis.io/screenshots/scrappa-co/scrappa-co-2026-11-03T142838.png
 security:
 - kind: authentication
-  name: Scrappa Co Authentication
+  name: scrappa-co Authentication
   slug: scrappa-co-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Scrappa Co Domain Security
+  name: scrappa-co Domain Security
   slug: scrappa-co-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: scrappa-co

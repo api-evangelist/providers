@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 60
+- acting_count: 59
   human_in_the_loop: 3
   name: Paystack Agentic Access
   operation_count: 120
   slug: paystack-agentic-access
-  summary_line: 120 operations · 60 acting · 3 human-in-the-loop
+  summary_line: 120 operations · 59 acting · 3 human-in-the-loop
 api_count: 14
 apis:
 - description: Outbound webhook surface that notifies a single merchant-configured POST endpoint of transaction, dispute, refund, transfer, subscription, invoice, payment request, customer identification, and dedica
@@ -143,6 +147,7 @@ apis:
   slug: paystack-transfer-recipient-api
 - baseURL: https://api.paystack.co
   baseurl_source: spec
+  conformant_ops: 0
   description: The Verification API from Paystack — 7 operation(s) for verification.
   name: Paystack Verification API
   slug: paystack-verification-api
@@ -728,6 +733,26 @@ common:
   title: ''
   type: FinOps
   url: finops/paystack-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/paystack/terms/paystack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paystack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paystack/compliance/paystack-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/paystack-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/paystack/eligibility/paystack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paystack-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/paystack/ai-preferences/paystack-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/paystack-ai-preferences.yml
 created: '2026-05-24'
 description: Paystack is an African payment processor (acquired by Stripe in 2020) that lets businesses accept payments in Nigeria, Ghana, South Africa, Kenya, Côte d'Ivoire, and Egypt across cards, bank transfers, USSD, QR, EFT, and mobile money channels. Its single REST API covers one-time charges, recurring subscriptions, marketplace splits, dedicated virtual accounts, invoices, transfers (payouts), refunds, disputes, settlements, and KYC/identity verification — all wrapped in a developer experience that has made it one of the most respected public APIs on the continent.
 examples:
@@ -872,18 +897,18 @@ modified: '2026-09-16'
 name: Paystack
 nav: Providers
 network: true
-overview: 'Paystack publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Balance API, Bulk Charge API, and 18 more. Tagged areas include Payments, Africa, Fintech, Recurring Billing, and Marketplace.
+overview: 'Paystack publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Webhooks, Balance API, Bulk Charge API, and 18 more. Tagged areas include Payments, Africa, Fintech, Recurring Billing, and Marketplace.
 
 
   The Paystack catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Paystack''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, changelog, and 73 more developer resources.'
+  Paystack''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, changelog, and 77 more developer resources.'
 plans:
 - name: Paystack Plans Pricing
   plan_count: 8
   slug: paystack-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 6
   name: Paystack Rate Limits
@@ -926,9 +951,26 @@ rules:
   slug: paystack-rules
 score:
   band: strong
-  composite: 59.7
+  composite: 59.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 19.5
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.37
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
@@ -936,18 +978,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 68.1
     contract_governance: 27.3
     contract_quality: 64.6
     developer_ergonomics: 75.0
     discoverability: 62.5
-    operational_transparency: 34.2
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 59.7
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
     contracts:
@@ -960,9 +1002,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

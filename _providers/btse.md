@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 1
-  name: Btse Agentic Access
+  name: BTSE Agentic Access
   operation_count: 95
   slug: btse-agentic-access
   summary_line: 95 operations · 44 acting · 1 human-in-the-loop
@@ -56,16 +60,19 @@ apis:
   slug: btse-account-api
 - baseURL: https://api.btse.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Investment product endpoints
   name: BTSE Earn API
   slug: btse-earn-api
 - baseURL: https://api.btse.com
   baseurl_source: declared
+  conformant_ops: 9
   description: Public market data shared by spot and futures markets
   name: BTSE Markets API
   slug: btse-markets-api
 - baseURL: https://api.btse.com
   baseurl_source: declared
+  conformant_ops: 1
   description: OTC trading endpoints
   name: BTSE OTC API
   slug: btse-otc-api
@@ -244,6 +251,26 @@ common:
   title: ''
   type: ChangeLog
   url: https://docs.btse.com/spot/changelog
+- group: commercial
+  href: https://artifacts.apis.io/btse/terms/btse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/btse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/btse/privacy/btse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/btse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/btse/eligibility/btse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/btse-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/btse/data-license/btse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/btse-data-license.yml
 created: '2026-10-13'
 description: BTSE is a global cryptocurrency exchange offering spot, perpetual futures, OTC, earn and wallet services. Its developer program at docs.btse.com publishes OpenAPI 3 contracts for the Markets, Spot, Futures, Wallet, Earn and OTC REST APIs, AsyncAPI contracts for its WebSocket streams, a FIX protocol interface, HMAC-SHA384 request signing, and a testnet at testapi.btse.io.
 image: https://docs.btse.com/img/logo.svg
@@ -387,11 +414,11 @@ overview: 'BTSE publishes 8 API contracts indexed on the [APIs.io](https://apis.
   The BTSE catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BTSE''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, API reference, support, and 24 more developer resources.'
-random_paper: 22
+  BTSE''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, API reference, support, and 28 more developer resources.'
+random_paper: 14
 rate_limits:
 - limit_count: 4
-  name: Btse Rate Limits
+  name: BTSE Rate Limits
   slug: btse-rate-limits
 rules:
 - authorship: generated
@@ -407,31 +434,48 @@ rules:
     warn: 2
   slug: btse-rules
 score:
-  band: developing
-  composite: 46.1
+  band: strong
+  composite: 56.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.14
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 78.1
-    developer_ergonomics: 40.5
+    contract_quality: 77.3
+    developer_ergonomics: 61.9
     discoverability: 78.6
-    operational_transparency: 42.1
-  previous_composite: 55.6
+    operational_transparency: 47.6
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 12.5
+      marker_coverage: 0.0
       total: 8
     mcp: derived
   regulatory:
@@ -439,21 +483,21 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/btse/btse-2026-11-03T122724.png
 security:
 - kind: authentication
-  name: Btse Authentication
+  name: BTSE Authentication
   slug: btse-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Btse Domain Security
+  name: BTSE Domain Security
   slug: btse-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: btse

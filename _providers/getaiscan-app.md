@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
-  human_in_the_loop: 1
-  name: Getaiscan App Agentic Access
-  operation_count: 20
+- acting_count: 20
+  human_in_the_loop: 0
+  name: AIScan Agentic Access
+  operation_count: 21
   slug: getaiscan-app-agentic-access
-  summary_line: 20 operations · 19 acting · 1 human-in-the-loop
+  summary_line: 21 operations · 20 acting
 api_count: 3
 apis:
 - description: 'Agent2Agent (A2A) protocol surface: an agent card served from https://getaiscan.app/.well-known/agent-card.json (protocolVersion 0.3.0, JSONRPC transport, card version 5.9.1) advertising 18 skills — t'
@@ -57,6 +61,7 @@ apis:
   slug: aiscan-a2a-agent
 - baseURL: https://api.getaiscan.app
   baseurl_source: declared
+  conformant_ops: 1
   description: The Agent API from AIScan — 2 operation(s) for agent.
   name: AIScan Agent API
   slug: getaiscan-app-agent-api
@@ -187,13 +192,13 @@ overview: 'AIScan publishes 3 API contracts indexed on the [APIs.io](https://api
 
   AIScan''s developer surface includes engineering blog, documentation, API reference, pricing, authentication, and 17 more developer resources.'
 plans:
-- name: Getaiscan App Plans Pricing
+- name: AIScan Plans Pricing
   plan_count: 20
   slug: getaiscan-app-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Getaiscan App Rate Limits
+  name: AIScan Rate Limits
   slug: getaiscan-app-rate-limits
 rules:
 - authorship: generated
@@ -210,7 +215,24 @@ rules:
   slug: getaiscan-app-rules
 score:
   band: thin
-  composite: 36.2
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.82
   coverage:
     artifact_dirs: 26
     catalog_earned: 56.5
@@ -218,15 +240,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 51.2
-    developer_ergonomics: 24.4
+    contract_quality: 56.6
+    developer_ergonomics: 32.7
     discoverability: 78.6
     operational_transparency: 0.0
-  previous_composite: 38.3
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -242,9 +264,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -252,11 +274,11 @@ score:
 screenshot: https://apis.io/screenshots/getaiscan-app/getaiscan-app-2026-10-11T104848.png
 security:
 - kind: authentication
-  name: Getaiscan App Authentication
+  name: AIScan Authentication
   slug: getaiscan-app-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Getaiscan App Domain Security
+  name: AIScan Domain Security
   slug: getaiscan-app-domain-security
   summary_line: TLSv1.3
 skill_count: 3

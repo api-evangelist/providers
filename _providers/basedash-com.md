@@ -12,7 +12,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: false
@@ -21,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Basedash provides an AI‑powered analytics platform with a developer API documented at the public docs site.
@@ -46,6 +49,7 @@ apis:
   slug: basedash-api
 - baseURL: https://charts.basedash.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Basedash API as documented publicly: 9 operations. Contract generated from the documentation by API Evangelist (2026-11-02); not the provider''s own document.'
   name: Basedash API
   slug: basedash-com-api
@@ -169,6 +173,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.basedash.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/basedash-com/terms/basedash-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/basedash-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/basedash-com/privacy/basedash-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/basedash-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/basedash-com/compliance/basedash-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/basedash-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/basedash-com/eligibility/basedash-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/basedash-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/basedash-com/data-license/basedash-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/basedash-com-data-license.yml
 coverage:
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found despite public documentation pages.
   evidence:
@@ -214,12 +243,12 @@ overview: 'Basedash is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Basedash catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Basedash''s developer surface includes changelog, getting-started guide, documentation, engineering blog, pricing, and 21 more developer resources.'
+  Basedash''s developer surface includes changelog, getting-started guide, documentation, engineering blog, pricing, and 26 more developer resources.'
 plans:
-- name: Basedash Com Plans Pricing
+- name: Basedash Plans Pricing
   plan_count: 2
   slug: basedash-com-plans-pricing
-random_paper: 15
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -234,22 +263,41 @@ rules:
     warn: 1
   slug: basedash-com-rules
 score:
-  band: thin
-  composite: 33.0
+  band: developing
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 43.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.84
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 26.3
-    developer_ergonomics: 11.9
-    discoverability: 57.1
-    operational_transparency: 15.8
+    contract_quality: 28.9
+    developer_ergonomics: 23.8
+    discoverability: 64.3
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.8
   provenance:
     conformance: first-party
     contracts:
@@ -271,20 +319,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Basedash Com Domain Security
+  name: Basedash Domain Security
   slug: basedash-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Basedash Com Trust Center
+  name: Basedash Trust Center
   slug: basedash-com-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: basedash-com

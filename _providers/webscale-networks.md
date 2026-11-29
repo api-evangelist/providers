@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.webscale.com/v2
@@ -338,6 +342,21 @@ common:
   title: ''
   type: ErrorCatalog
   url: errors/webscale-networks-problem-types.yml
+- group: commercial
+  href: https://artifacts.apis.io/webscale-networks/terms/webscale-networks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/webscale-networks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/webscale-networks/privacy/webscale-networks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/webscale-networks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/webscale-networks/eligibility/webscale-networks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/webscale-networks-eligibility.yml
 created: '2026-09-04'
 description: Webscale Networks is a commerce infrastructure and application delivery company that runs managed AWS cloud hosting, CDN, WAF and edge traffic control for Adobe Commerce, Magento, Shopware, WooCommerce and headless storefronts, layered with an agentic AI product line (Agentic Commerce OS) covering a customer data platform, AI segmentation and an AI shopping assistant. It absorbed edge-computing company Section.io in 2023 and the MageMojo/Stratus hosting business, and exposes the whole platform through the Webscale APIs — a RESTful v2 control-plane API covering applications, web controls, clusters, environments, servers, monitors, logs, metrics, files, secrets, tasks, SSH hosts, accounts, users, roles and access keys — documented with a public OpenAPI 3.0.3 description served from its own control console.
 finops:
@@ -354,13 +373,13 @@ modified: '2026-09-04'
 name: Webscale Networks
 nav: Providers
 network: true
-overview: 'Webscale Networks publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Address sets API, Application test API, and 22 more. Tagged areas include E-Commerce, Cloud Hosting, CDN, Application Delivery, and Web Application Firewall.
+overview: 'Webscale Networks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Accounts API, Address sets API, Application test API, and 22 more. Tagged areas include E-Commerce, Cloud Hosting, CDN, Application Delivery, and Web Application Firewall.
 
 
   The Webscale Networks catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Webscale Networks'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 29 more developer resources.'
+  Webscale Networks'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 32 more developer resources.'
 plans:
 - name: Webscale Networks Plans Pricing
   plan_count: 3
@@ -368,7 +387,7 @@ plans:
 - name: Webscale Networks Price Estimates
   plan_count: 0
   slug: webscale-networks-price-estimates
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Webscale Networks Rate Limits
@@ -387,24 +406,41 @@ rules:
     warn: 12
   slug: webscale-networks-rules
 score:
-  band: exemplar
-  composite: 66.9
+  band: strong
+  composite: 66.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.03
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 91.5
     contract_governance: 31.8
     contract_quality: 62.1
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 65.6
+    operational_transparency: 45.2
+  previous_composite: 66.0
   provenance:
     conformance: first-party
     contracts:
@@ -419,9 +455,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

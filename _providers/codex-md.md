@@ -51,7 +51,7 @@ overview: 'CODEX.md is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   CODEX.md''s developer surface includes engineering blog, documentation, GitHub presence, and 4 more developer resources.'
-random_paper: 17
+random_paper: 5
 screenshot: https://apis.io/screenshots/codex-md/codex-md-2026-06-20T174708.png
 slug: codex-md
 tags:

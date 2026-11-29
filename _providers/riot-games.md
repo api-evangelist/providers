@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -239,6 +243,26 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/riot-games/refs/heads/main/vocabulary/riot-games-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/riot-games/terms/riot-games-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/riot-games-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/riot-games/privacy/riot-games-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/riot-games-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/riot-games/eligibility/riot-games-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/riot-games-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/riot-games/data-license/riot-games-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/riot-games-data-license.yml
 created: '2025-02-08'
 description: Riot Games provides a comprehensive developer platform for accessing game data across League of Legends, VALORANT, Teamfight Tactics, Legends of Runeterra, and other titles. The Riot Developer Portal offers REST APIs for match history, ranked standings, champion mastery, live spectator data, tournament management, and player account data.
 examples:
@@ -327,18 +351,18 @@ modified: '2026-10-06'
 name: Riot Games
 nav: Providers
 network: true
-overview: 'Riot Games publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Champion API, Champion Mastery API, Clash API, and 10 more. Tagged areas include Esports, Gaming, League of Legends, Legends of Runeterra, and Teamfight Tactics.
+overview: 'Riot Games publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Champion API, Champion Mastery API, Clash API, and 10 more. Tagged areas include Esports, Gaming, League of Legends, Legends of Runeterra, and Teamfight Tactics.
 
 
   The Riot Games catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Riot Games'' developer surface includes engineering blog, authentication, documentation, signup flow, and 20 more developer resources.'
+  Riot Games'' developer surface includes engineering blog, authentication, documentation, signup flow, and 24 more developer resources.'
 plans:
 - name: Riot Games Plans Pricing
   plan_count: 3
   slug: riot-games-plans-pricing
-random_paper: 8
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Riot Games Rate Limits
@@ -368,23 +392,34 @@ rules:
   slug: riot-games-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 41.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.14
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 58.8
     catalog_earned_first_party: 0.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 23.5
-    contract_quality: 56.7
+    contract_quality: 61.1
     developer_ergonomics: 25.0
     discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 39.7
+    operational_transparency: 21.4
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     contracts:
@@ -398,8 +433,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

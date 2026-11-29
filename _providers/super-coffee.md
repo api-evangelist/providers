@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Universal Commerce Protocol (UCP) shopping service that Super Coffee's storefront implements over MCP transport. An anonymous tools/list returns 13 tools covering catalog search and lookup, produc
@@ -133,6 +137,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/super-coffee/terms/super-coffee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/super-coffee-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/super-coffee/privacy/super-coffee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/super-coffee-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/super-coffee/eligibility/super-coffee-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/super-coffee-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/super-coffee/ai-preferences/super-coffee-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/super-coffee-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/super-coffee/data-license/super-coffee-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/super-coffee-data-license.yml
 created: '2026-08-05'
 description: 'Super Coffee is the ready-to-drink coffee brand operated by Kitu Life, Inc., founded in 2015 by brothers Jordan, Jake and Jim DeCicco and distributed across tens of thousands of US retail locations alongside a direct-to-consumer online store at drinksupercoffee.com. The company is not a software vendor and publishes no developer program, but its Shopify-hosted storefront exposes a real, anonymous, machine-readable agent commerce surface: an /llms.txt and /agents.md agent instruction set, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, a live MCP endpoint at /api/ucp/mcp serving 13 catalog, cart, checkout and order tools with full JSON Schema inputs, and OAuth 2.0 / OpenID Connect discovery documents for Shopify customer accounts. Checkout is explicitly gated on contemporaneous human approval.'
 image: https://www.drinksupercoffee.com/cdn/shop/files/super_coffee_logo_49f6a156-94a1-46e2-9440-f09c07a4bf74.jpg?v=1623443564&width=2048
@@ -148,8 +177,8 @@ network: true
 overview: 'Super Coffee is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food and Beverage, Consumer Packaged Goods, Retail, and E-Commerce.
 
 
-  Super Coffee''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 13 more developer resources.'
-random_paper: 20
+  Super Coffee''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 18 more developer resources.'
+random_paper: 24
 scopes:
 - name: Super Coffee Scopes
   scope_count: 4
@@ -157,23 +186,34 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 27.1
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 25.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.5
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.0
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 26.6
+  previous_composite: 27.5
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -183,9 +223,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

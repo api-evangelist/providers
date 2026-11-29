@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -87,6 +91,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.forcetherapeutics.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/force-therapeutics/privacy/force-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/force-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/force-therapeutics/compliance/force-therapeutics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/force-therapeutics-compliance.yml
 created: '2026-07-17'
 description: Force Therapeutics is a healthcare technology company providing a digital patient-engagement and remote-monitoring platform for surgical and musculoskeletal care. The platform delivers personalized patient education, automated collection of Patient-Reported Outcome Measures (PROMs), preoperative optimization, postoperative recovery management, direct patient messaging, and actionable clinical insights for hospitals, ambulatory surgery centers, and private practices. Force integrates with major EHR systems (Epic, Cerner, MEDITECH, NextGen) through the Redox Connection Network and FHIR/HL7-based workflows rather than a public developer API. The platform is SOC 2 Type II and HIPAA compliant, hosted on Amazon Web Services, and backed by Insight Partners.
 image: https://cdn.prod.website-files.com/65e051ecc6c50b11add870c4/660fd50be67707657735bf48_FT%20Icons%202.jpg
@@ -98,13 +112,24 @@ network: true
 overview: 'Force Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Digital Health, Patient Engagement, and Remote Patient Monitoring.
 
 
-  Force Therapeutics'' developer surface includes engineering blog, signup flow, and 9 more developer resources.'
-random_paper: 21
+  Force Therapeutics'' developer surface includes engineering blog, signup flow, and 11 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 18.6
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.3
+      facet: regulatory
+      mean: 12.1
+      score: 14.1
+      weight: 0.15
+    base: 17.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.96
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -112,13 +137,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 18.6
+  previous_composite: 18.0
   provenance:
     conformance: first-party
   regulatory:
@@ -130,9 +155,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

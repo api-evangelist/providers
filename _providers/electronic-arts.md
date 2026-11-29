@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.0
-  scored_at: '2026-11-06'
+  score: 8.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Public-facing presence of Electronic Arts. Covers EA's corporate site, consumer game services, the EA app, EA Play subscription, and EA Help support surfaces. EA does not publish a developer API porta
@@ -179,6 +183,26 @@ common:
   title: ''
   type: Pricing
   url: https://www.ea.com/ea-play
+- group: commercial
+  href: https://artifacts.apis.io/electronic-arts/terms/electronic-arts-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/electronic-arts-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/electronic-arts/privacy/electronic-arts-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/electronic-arts-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/electronic-arts/eligibility/electronic-arts-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/electronic-arts-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/electronic-arts/data-license/electronic-arts-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/electronic-arts-data-license.yml
 created: '2026-03-21'
 description: Electronic Arts (EA) is a global leader in digital interactive entertainment, developing and delivering games, content, and online services for internet-connected consoles, mobile devices, and personal computers. EA's portfolio includes franchises such as EA SPORTS FC, Madden NFL, Battlefield, The Sims, Apex Legends, and Need for Speed, supported by online services like the EA app, EA Play, and EA Help. EA runs no public developer portal and publishes no OpenAPI, GraphQL, AsyncAPI or gRPC contract. Its one API programme is the EA SPORTS FC Community API, announced 2026-07-27, which lets a player grant an approved community site (FUT.GG, FUTBIN, FUTWIZ) delegated read access to Ultimate Team data through EA's OAuth flow; EA states it is not accepting further partner requests. The only machine-readable documents EA serves anywhere are the OpenID Connect Discovery and RFC 8414 authorization-server metadata on accounts.ea.com, plus the JWKS they reference.
 finops:
@@ -198,7 +222,7 @@ network: true
 overview: 'Electronic Arts is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Gaming, Video Games, Entertainment, Consumer, and Player Services.
 
 
-  Electronic Arts'' developer surface includes support, engineering blog, authentication, pricing, and 23 more developer resources.'
+  Electronic Arts'' developer surface includes support, engineering blog, authentication, pricing, and 27 more developer resources.'
 plans:
 - name: Electronic Arts Plans Pricing
   plan_count: 2
@@ -219,7 +243,7 @@ press:
 - date: ''
   title: EA and Stability AI partner to empower artists, designers, ...
   url: https://www.ea.com/news/ea-partners-with-stability-ai
-random_paper: 15
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Electronic Arts Rate Limits
@@ -231,9 +255,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 32.1
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 29.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.89
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 43.0
     catalog_earned_first_party: 8.0
     catalog_gap: 72.0
@@ -241,13 +276,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 21.4
-    discoverability: 62.5
-    operational_transparency: 39.5
-  previous_composite: 32.1
+    discoverability: 69.6
+    operational_transparency: 35.7
+  previous_composite: 32.9
   provenance:
     conformance: first-party
   regulatory:
@@ -256,8 +291,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 72.6
-  scored_at: '2026-11-06'
+  score: 71.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://domscan.net
@@ -138,6 +142,7 @@ apis:
   slug: domscan-ip-intelligence-api
 - baseURL: https://domscan.net
   baseurl_source: spec
+  conformant_ops: 0
   description: API information and system endpoints
   name: DomScan Meta API
   slug: domscan-meta-api
@@ -401,12 +406,37 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/estevecastells
+- group: commercial
+  href: https://artifacts.apis.io/domscan/terms/domscan-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/domscan-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/domscan/privacy/domscan-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/domscan-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/domscan/eligibility/domscan-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/domscan-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/domscan/ai-preferences/domscan-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/domscan-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/domscan/data-license/domscan-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/domscan-data-license.yml
 created: '2026-07-12'
 description: Domain intelligence API for domain availability, DNS, WHOIS/RDAP, valuation, security checks, email posture, social handle checks, and monitoring workflows. Offers REST API, machine-readable contracts, a hosted MCP server, and llms.txt.
 finops:
 - has_sources: true
   method: derived
-  name: Domscan Finops
+  name: DomScan Finops
   primary_unit: credits
   service_category: ''
   slug: domscan-finops
@@ -421,21 +451,21 @@ modified: '2026-10-06'
 name: DomScan
 nav: Providers
 network: true
-overview: 'DomScan publishes 40 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Readiness API, Batch API, Brand Protection API, and 37 more. Tagged areas include Domains, DNS, WHOIS, RDAP, and SSL/TLS.
+overview: 'DomScan publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Agent Readiness API, Batch API, Brand Protection API, and 37 more. Tagged areas include Domains, DNS, WHOIS, RDAP, and SSL/TLS.
 
 
   The DomScan catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  DomScan''s developer surface includes authentication, changelog, CLI, API reference, getting-started guide, engineering blog, pricing, and 25 more developer resources.'
+  DomScan''s developer surface includes authentication, changelog, CLI, API reference, getting-started guide, engineering blog, pricing, and 30 more developer resources.'
 plans:
-- name: Domscan Plans Pricing
+- name: DomScan Plans Pricing
   plan_count: 4
   slug: domscan-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 4
-  name: Domscan Rate Limits
+  name: DomScan Rate Limits
   slug: domscan-rate-limits
 rules:
 - authorship: generated
@@ -451,29 +481,46 @@ rules:
     warn: 25
   slug: domscan-rules
 scopes:
-- name: Domscan Scopes
+- name: DomScan Scopes
   scope_count: 1
   slug: domscan-scopes
   summary_line: 1 scope
 score:
   band: strong
-  composite: 65.9
+  composite: 65.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.41
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 63.5
     catalog_earned_first_party: 24.0
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 64.4
+    contract_quality: 64.7
     developer_ergonomics: 63.7
-    discoverability: 66.7
-    operational_transparency: 57.9
-  previous_composite: 65.1
+    discoverability: 76.7
+    operational_transparency: 54.8
+  previous_composite: 65.4
   provenance:
     conformance: first-party
     contracts:
@@ -488,9 +535,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -498,11 +545,11 @@ score:
 screenshot: https://apis.io/screenshots/domscan/domscan-2026-07-25T212249.png
 security:
 - kind: authentication
-  name: Domscan Authentication
+  name: DomScan Authentication
   slug: domscan-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Domscan Domain Security
+  name: DomScan Domain Security
   slug: domscan-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 67.3
-  scored_at: '2026-11-06'
+  score: 66.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The APILayer marketplace gateway at api.apilayer.com fronts the third-party APIs listed on marketplace.apilayer.com (Bank Data, Tax Data and others) behind a single subscription. Authentication here i
@@ -88,6 +92,11 @@ apis:
   slug: tax-data-api
 artifact_total: 42
 common:
+- group: other
+  href: https://artifacts.apis.io/apilayer/capabilities/apilayer-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/apilayer-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/apilayer/overlays/apilayer-exchangerate-overlay.yaml
   title: ''
@@ -298,7 +307,7 @@ created: '2025-03-01'
 description: APILayer is an API marketplace and hub, an Idera, Inc. brand headquartered in Vienna, Austria, that publishes and operates a portfolio of self-service REST data APIs alongside a gateway marketplace of third-party APIs. The house products cover IP geolocation (IPstack, ipapi), foreign exchange (Fixer, Currencylayer, ExchangeRate.host, Exchange Rates API), weather (Weatherstack), market data (Marketstack), news (Mediastack), aviation (Aviationstack), scraping and SERP (Scrapestack, Serpstack), and validation utilities (Numverify, Mailboxlayer, Vatlayer, Userstack, Countrylayer, Positionstack, Pdflayer, Screenshotlayer). One account and one dashboard cover every product, each product is keyed and billed separately, and every API has a free plan. APILayer publishes 22 OpenAPI documents from its own SwaggerHub organization, an llms.txt, and an OAuth-protected hosted MCP server.
 examples:
 - key_count: 9
-  name: Apilayer Api Example
+  name: APILayer Api Example
   slug: apilayer-api-example
 features:
 - description: Browse and integrate 100+ high-quality APIs across categories including geolocation, currency, weather, dev tools, and more.
@@ -314,7 +323,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Apilayer Finops
+  name: APILayer Finops
   primary_unit: requests
   service_category: ''
   slug: apilayer-finops
@@ -342,7 +351,7 @@ json_schemas:
   property_count: 9
   slug: apilayer-api
 json_structures:
-- name: Apilayer Api Structure
+- name: APILayer Api Structure
   property_count: 9
   slug: apilayer-api-structure
 jsonld:
@@ -359,24 +368,24 @@ modified: '2026-09-12'
 name: APILayer
 nav: Providers
 network: true
-overview: 'APILayer publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Endpoints API, and 3 more. Tagged areas include API Marketplace, API Catalog, API Discovery, Developer Tools, and SaaS APIs.
+overview: 'APILayer publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Endpoints API, and 3 more. Tagged areas include API Marketplace, API Catalog, API Discovery, Developer Tools, and SaaS APIs.
 
 
   The APILayer catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  APILayer''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, FAQ, engineering blog, and 38 more developer resources.'
+  APILayer''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, FAQ, engineering blog, and 39 more developer resources.'
 plans:
-- name: Apilayer Plans Pricing
+- name: APILayer Plans Pricing
   plan_count: 8
   slug: apilayer-plans-pricing
-- name: Apilayer Price Estimates
+- name: APILayer Price Estimates
   plan_count: 0
   slug: apilayer-price-estimates
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 8
-  name: Apilayer Rate Limits
+  name: APILayer Rate Limits
   slug: apilayer-rate-limits
 rules:
 - authorship: generated
@@ -391,15 +400,26 @@ rules:
     warn: 3
   slug: apilayer-jsonschema-spectral-rules
 scopes:
-- name: Apilayer Scopes
+- name: APILayer Scopes
   scope_count: 5
   slug: apilayer-scopes
   summary_line: 5 scopes
 score:
-  band: exemplar
-  composite: 68.3
+  band: strong
+  composite: 64.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 62.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.21
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 88.2
     catalog_earned_first_party: 24.0
     catalog_gap: 26.9
@@ -407,12 +427,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 57.4
     contract_governance: 41.7
-    contract_quality: 59.6
+    contract_quality: 64.9
     developer_ergonomics: 67.3
     discoverability: 80.0
-    operational_transparency: 65.8
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -421,7 +441,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 68.3
+  previous_composite: 64.2
   provenance:
     conformance: first-party
     contracts:
@@ -436,9 +456,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -447,11 +467,11 @@ score:
 screenshot: https://apis.io/screenshots/apilayer/apilayer-2026-06-20T172242.png
 security:
 - kind: authentication
-  name: Apilayer Authentication
+  name: APILayer Authentication
   slug: apilayer-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Apilayer Domain Security
+  name: APILayer Domain Security
   slug: apilayer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

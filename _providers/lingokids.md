@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -135,6 +139,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lingokids-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lingokids/terms/lingokids-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lingokids-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lingokids/privacy/lingokids-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lingokids-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lingokids/compliance/lingokids-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lingokids-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lingokids/eligibility/lingokids-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lingokids-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lingokids/ai-preferences/lingokids-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lingokids-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lingokids/data-license/lingokids-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lingokids-data-license.yml
 created: '2026-07-17'
 description: 'Lingokids is a children''s edutainment platform operated by Monkimun Inc. (Wilmington, Delaware) and Monkimun Labs S.L. (Madrid, Spain), delivering an ad-free "Playlearning" experience of games, animated shows, podcasts and sing-alongs for children aged two to eight. The mobile apps (iOS, Android, Amazon) and web app have been downloaded more than 200 million times. The curriculum is built by parents and educators and covers English-language learning alongside broader academic and life skills. Lingokids is audited and certified by the kidSAFE Seal Program (COPPA+), operates a COPPA-compliant configuration for child data, and honours GDPR rights for EU residents. The company publishes no public developer program or documented API: api.lingokids.com is the private application backend and exposes no discovery surface. Lingokids does publish an RFC 9116 security.txt with a security contact, names a Data Protection Officer, and runs a public help center. Backed by HV Capital.'
 image: https://lingokids.com/wp-content/uploads/2026/06/cropped-Lingokids_Facebook_Avatar-1-192x192.png
@@ -146,13 +180,24 @@ network: true
 overview: 'Lingokids is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Education, EdTech, and Children.
 
 
-  Lingokids'' developer surface includes support, engineering blog, pricing, signup flow, and 18 more developer resources.'
-random_paper: 4
+  Lingokids'' developer surface includes support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 22.4
+  composite: 24.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.65
+      facet: regulatory
+      mean: 18.4
+      score: 29.4
+      weight: 0.15
+    base: 22.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.54
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -160,12 +205,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 56.3
-    operational_transparency: 7.9
+    discoverability: 57.1
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -174,7 +219,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 22.4
+  previous_composite: 24.5
   provenance:
     conformance: first-party
   regulatory:
@@ -183,8 +228,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

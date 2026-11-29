@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Public Model Context Protocol connector (search_hotels) plus an invite-only direct hotel-search API delivering live prices ranked by value, enriched property data, and destination price trends across '
@@ -44,6 +48,11 @@ apis:
   slug: trivago-hotel-search-mcp-direct-api
 artifact_total: 4
 common:
+- group: agent
+  href: https://artifacts.apis.io/trivago/mcp/trivago-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/trivago-hosted-mcp.yml
 - group: company
   title: ''
   type: Website
@@ -127,6 +136,11 @@ common:
   title: ''
   type: Security
   url: https://www.trivago.com/cyber-security
+- group: other
+  href: https://artifacts.apis.io/trivago/privacy/trivago-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trivago-privacy-policy.yml
 created: '2026-07-17'
 description: 'trivago (trivago N.V.) is a global hotel and accommodation metasearch engine, founded in Düsseldorf, Germany in 2005, that aggregates prices, ratings, and reviews from 250+ booking sites across more than 7 million properties in 190 countries and 31 languages. trivago does not hold inventory — its role is to surface the full competitive market and connect travelers to the best available deal, including member, loyalty, and direct-hotel rates that individual booking platforms do not show by default. For programmatic access, trivago is AI-native: it publishes a public, no-auth Model Context Protocol (MCP) connector exposing a search_hotels tool, an invite-only direct hotel-search API, and a partner Connectivity Suite (FastConnect for real-time rates and availability, plus a Conversion Tracking API). It also operates trivago Hotel Manager (Business Studio) for hoteliers.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/trivago.png
@@ -142,13 +156,24 @@ network: true
 overview: 'Trivago is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Travel, Hotels, Accommodation, and Metasearch.
 
 
-  Trivago''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 13 more developer resources.'
-random_paper: 20
+  Trivago''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 15 more developer resources.'
+random_paper: 10
 score:
   band: thin
-  composite: 27.7
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 26.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.64
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -156,13 +181,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 42.9
-    discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 27.7
+    discoverability: 75.0
+    operational_transparency: 14.3
+  previous_composite: 27.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -176,8 +201,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

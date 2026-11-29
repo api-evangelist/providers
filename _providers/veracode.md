@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -104,12 +108,7 @@ apis:
   description: User and API service account management
   name: Veracode Users API
   slug: veracode-users-api
-- baseURL: https://api.veracode.com
-  baseurl_source: declared
-  description: API credential lifecycle management
-  name: Veracode API Credentials API
-  slug: veracode-api-credentials-api
-artifact_total: 70
+artifact_total: 69
 collections:
 - collection_type: open
   name: Veracode Applications REST API Credentials API
@@ -355,6 +354,21 @@ common:
   title: ''
   type: CapabilityMap
   url: capabilities/veracode-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/veracode/terms/veracode-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/veracode-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/veracode/eligibility/veracode-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/veracode-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/veracode/data-license/veracode-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/veracode-data-license.yml
 coverage:
   checked: '2026-10-03'
   detail: OpenAPI specifications require authentication, returning 401 Unauthorized.
@@ -474,18 +488,18 @@ modified: '2026-05-19'
 name: Veracode
 nav: Providers
 network: true
-overview: 'Veracode publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Credentials API, Applications API, Business Units API, and 9 more. Tagged areas include Application Security, SAST, DAST, Software Composition Analysis, and Security Testing.
+overview: 'Veracode publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including API Credentials API, Applications API, Business Units API, and 8 more. Tagged areas include Application Security, SAST, DAST, Software Composition Analysis, and Security Testing.
 
 
   The Veracode catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Veracode''s developer surface includes sandbox, authentication, documentation, getting-started guide, engineering blog, support, and 37 more developer resources.'
+  Veracode''s developer surface includes sandbox, authentication, documentation, getting-started guide, engineering blog, support, and 40 more developer resources.'
 plans:
 - name: Veracode Plans Pricing
   plan_count: 1
   slug: veracode-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Veracode Rate Limits
@@ -515,29 +529,46 @@ rules:
     warn: 5
   slug: veracode-rules
 score:
-  band: developing
-  composite: 50.6
+  band: strong
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.28
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 40
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 67.7
-    developer_ergonomics: 61.3
-    discoverability: 80.4
-    operational_transparency: 21.1
+    contract_quality: 75.8
+    developer_ergonomics: 66.1
+    discoverability: 92.9
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.3
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -553,10 +584,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

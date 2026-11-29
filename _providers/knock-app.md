@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.4
-  scored_at: '2026-11-06'
+  score: 58.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 112
+- acting_count: 111
   human_in_the_loop: 3
-  name: Knock App Agentic Access
-  operation_count: 181
+  name: Knock Agentic Access
+  operation_count: 183
   slug: knock-app-agentic-access
-  summary_line: 181 operations · 112 acting · 3 human-in-the-loop
+  summary_line: 183 operations · 111 acting · 3 human-in-the-loop
 api_count: 2
 apis:
 - description: Outbound webhooks fire message lifecycle (sent, delivered, seen, read, interacted, archived, link_clicked, bounced, undelivered) and environment-change (workflow / email_layout / translation / partial
@@ -1482,7 +1486,7 @@ modified: '2026-06-20'
 name: Knock
 nav: Providers
 network: true
-overview: 'Knock publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Outbound Webhooks, Accounts API, API keys API, and 29 more. Tagged areas include Notification, Messaging, Infrastructure, Workflows, and Cross-Channel.
+overview: 'Knock publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Outbound Webhooks, Accounts API, API keys API, and 29 more. Tagged areas include Notification, Messaging, Infrastructure, Workflows, and Cross-Channel.
 
 
   The Knock catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -1490,13 +1494,13 @@ overview: 'Knock publishes 32 API contracts indexed on the [APIs.io](https://api
 
   Knock''s developer surface includes authentication, sandbox, CLI, developer portal, documentation, getting-started guide, signup flow, and 107 more developer resources.'
 plans:
-- name: Knock App Price Estimates
+- name: Knock Price Estimates
   plan_count: 0
   slug: knock-app-price-estimates
 - name: Knock Plans Pricing
   plan_count: 3
   slug: knock-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Knock Rate Limits
@@ -1539,23 +1543,40 @@ rules:
   slug: knock-app-rules
 score:
   band: strong
-  composite: 59.9
+  composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.36
+      facet: regulatory
+      mean: 20.4
+      score: 11.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 58.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.49
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 43
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 28.7
     contract_governance: 31.8
-    contract_quality: 69.7
+    contract_quality: 75.1
     developer_ergonomics: 82.1
     discoverability: 66.7
-    operational_transparency: 50.0
-  previous_composite: 59.7
+    operational_transparency: 52.4
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1574,9 +1595,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 16.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1584,11 +1605,11 @@ score:
 screenshot: https://apis.io/screenshots/knock-app/knock-app-2026-06-20T184113.png
 security:
 - kind: authentication
-  name: Knock App Authentication
+  name: Knock Authentication
   slug: knock-app-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Knock App Domain Security
+  name: Knock Domain Security
   slug: knock-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: knock-app

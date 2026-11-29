@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -55,46 +59,154 @@ apis:
   baseurl_source: declared
   description: View and manage customer data
   name: Snipcart Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List store customers
+    question: Which customers have I registered in my store?
+  - id: getCustomer
+    intent: Get a customer's profile
+    question: What details are stored for one customer?
+  - id: listCustomerOrders
+    intent: List a customer's orders
+    question: What has a particular customer ordered?
+  phrasing_ops: 3
   slug: snipcart-customers-api
 - baseURL: https://app.snipcart.com/api
   baseurl_source: declared
   description: Manage discount codes and promotions
   name: Snipcart Discounts API
+  phrasing_intents:
+  - id: listDiscounts
+    intent: List all store discounts
+    question: What discount codes are set up on my store?
+  - id: createDiscount
+    intent: Create a discount
+    question: How do I add a percentage discount for my customers?
+  - id: getDiscount
+    intent: Get a discount
+    question: What amount or rate does a particular discount apply?
+  - id: updateDiscount
+    intent: Update a discount
+    question: Can I change the amount of an existing discount?
+  - id: deleteDiscount
+    intent: Delete a discount
+    question: Can I remove a discount that was already used in a completed order?
+  phrasing_ops: 5
   slug: snipcart-discounts-api
 - baseURL: https://app.snipcart.com/api
   baseurl_source: declared
   description: Manage allowed domains for your store
   name: Snipcart Domains API
+  phrasing_intents:
+  - id: getDefaultDomain
+    intent: Get the default domain
+    question: What is my store's default domain?
+  - id: updateDefaultDomain
+    intent: Change the default domain
+    question: How do I point my store at a new domain?
+  - id: listAllowedDomains
+    intent: List allowed domains
+    question: Which domains are allowed for my store?
+  - id: addAllowedDomains
+    intent: Allow new domains
+    question: How do I add a new domain to the allowed list?
+  - id: removeAllowedDomains
+    intent: Remove allowed domains
+    question: How do I stop a domain from being allowed?
+  phrasing_ops: 5
   slug: snipcart-domains-api
 - baseURL: https://app.snipcart.com/api
   baseurl_source: declared
   description: Manage order notifications and emails
   name: Snipcart Notifications API
+  phrasing_intents:
+  - id: listOrderNotifications
+    intent: List notifications sent on an order
+    question: What notifications has Snipcart sent to a customer about their order?
+  - id: createOrderNotification
+    intent: Send a notification to a customer about an order
+    question: How do I send a custom message to a customer about their order?
+  phrasing_ops: 2
   slug: snipcart-notifications-api
 - baseURL: https://app.snipcart.com/api
   baseurl_source: declared
   description: Manage orders and order lifecycle
   name: Snipcart Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List completed orders
+    question: Which orders have been completed in my store?
+  - id: getOrder
+    intent: Get an order
+    question: What items, taxes and promo codes were on a specific order?
+  - id: updateOrder
+    intent: Update an order's status or tracking
+    question: Can I mark an order as shipped and set its tracking number?
+  - id: getOrderDigitalGoods
+    intent: List digital goods on an order
+    question: Which digital downloads are attached to an order?
+  phrasing_ops: 4
   slug: snipcart-orders-api
 - baseURL: https://app.snipcart.com/api
   baseurl_source: declared
   description: Manage product catalog and inventory
   name: Snipcart Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List products
+    question: Which products have been added to my store recently?
+  - id: fetchProduct
+    intent: Import products from a web page
+    question: How do I import products from a URL into my store?
+  - id: getProduct
+    intent: Get a product
+    question: What are the details of a specific product?
+  - id: updateProduct
+    intent: Update a product's stock and settings
+    question: How do I update a product's stock level?
+  - id: archiveProduct
+    intent: Archive a product
+    question: How do I hide a product from listings?
+  phrasing_ops: 5
   slug: snipcart-products-api
 - baseURL: https://app.snipcart.com/api
   baseurl_source: declared
   description: Manage order refunds
   name: Snipcart Refunds API
+  phrasing_intents:
+  - id: listOrderRefunds
+    intent: List refunds on an order
+    question: Which refunds have been issued against a particular order?
+  - id: createRefund
+    intent: Refund part of an order
+    question: How do I issue a partial refund on an order?
+  - id: getRefund
+    intent: Get one refund on an order
+    question: What are the details of a single refund on an order?
+  phrasing_ops: 3
   slug: snipcart-refunds-api
 - baseURL: https://app.snipcart.com/api
   baseurl_source: declared
   description: View and track abandoned shopping carts
   name: Snipcart Abandoned Carts API
+  phrasing_intents:
+  - id: listAbandonedCarts
+    intent: List abandoned carts
+    question: Which shoppers left items in their cart without paying?
+  - id: getAbandonedCart
+    intent: Get an abandoned cart
+    question: Can I retrieve a shopper's abandoned cart by its token?
+  phrasing_ops: 2
   slug: snipcart-abandoned-carts-api
 - baseURL: https://app.snipcart.com/api
   baseurl_source: declared
   description: Retrieve user session information
   name: Snipcart User Sessions API
+  phrasing_intents:
+  - id: getUserSession
+    intent: Get a user session and its user
+    question: How do I look up a user session and see which user it belongs to?
+  phrasing_ops: 1
   slug: snipcart-user-sessions-api
 artifact_total: 26
 collections:
@@ -231,7 +343,7 @@ modified: '2026-06-12'
 name: Snipcart
 nav: Providers
 network: true
-overview: 'Snipcart publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Customers API, Discounts API, Domains API, and 6 more. Tagged areas include E-Commerce, Shopping Cart, Order, Product, and Payments.
+overview: 'Snipcart publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Customers API, Discounts API, Domains API, and 6 more. Tagged areas include E-Commerce, Shopping Cart, Order, Product, and Payments.
 
 
   The Snipcart catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -242,7 +354,7 @@ plans:
 - name: Snipcart Plans Pricing
   plan_count: 3
   slug: snipcart-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Snipcart Rate Limits
@@ -262,9 +374,26 @@ rules:
   slug: snipcart-rules
 score:
   band: thin
-  composite: 37.3
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.16
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 59.0
     catalog_earned_first_party: 0.0
     catalog_gap: 56.0
@@ -272,13 +401,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 27.3
     contract_quality: 56.8
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 47.4
-  previous_composite: 37.3
+    operational_transparency: 50.0
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
     contracts:
@@ -291,9 +420,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

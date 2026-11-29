@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
-    dry_run_mode: na
-    dynamic_client_registration: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Overleaf provides a private API for project management and integration, documented behind a login.
@@ -170,6 +174,36 @@ common:
   title: ''
   type: SignUp
   url: https://www.overleaf.com/register
+- group: commercial
+  href: https://artifacts.apis.io/overleaf/terms/overleaf-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/overleaf-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/overleaf/privacy/overleaf-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/overleaf-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/overleaf/compliance/overleaf-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/overleaf-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/overleaf/eligibility/overleaf-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/overleaf-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/overleaf/ai-preferences/overleaf-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/overleaf-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/overleaf/data-license/overleaf-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/overleaf-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: API documentation is only accessible after logging in.
@@ -216,12 +250,12 @@ overview: 'Overleaf is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Overleaf catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Overleaf''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 20 more developer resources.'
+  Overleaf''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Overleaf Plans Pricing
   plan_count: 0
   slug: overleaf-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Overleaf Rate Limits
@@ -245,24 +279,35 @@ scopes:
   slug: overleaf-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 33.5
+  band: developing
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.01
+      facet: regulatory
+      mean: 18.4
+      score: 45.1
+      weight: 0.15
+    base: 43.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.48
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.6
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 21.4
-    developer_ergonomics: 32.1
+    contract_quality: 23.9
+    developer_ergonomics: 52.4
     discoverability: 64.3
-    operational_transparency: 21.1
-  previous_composite: 45.1
+    operational_transparency: 33.3
+  previous_composite: 47.5
   provenance:
     conformance: derived
     contracts:
@@ -276,14 +321,14 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/overleaf/overleaf-2026-11-03T140827.png
 security:
 - kind: authentication

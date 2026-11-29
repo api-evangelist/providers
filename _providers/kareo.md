@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 17.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -106,6 +110,11 @@ collections:
   slug: open-kareo-providers-api
 common:
 - group: other
+  href: https://artifacts.apis.io/kareo/capabilities/kareo-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kareo-capability-edges.yml
+- group: other
   title: ''
   type: ParentCompany
   url: https://apis.io/providers/tebra/
@@ -171,6 +180,26 @@ common:
   title: ''
   type: FinOps
   url: finops/kareo-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/kareo/terms/kareo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kareo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kareo/compliance/kareo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kareo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kareo/eligibility/kareo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kareo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kareo/data-license/kareo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kareo-data-license.yml
 created: '2026-06-13'
 description: Kareo, now part of Tebra, provides cloud medical software for independent practices. The platform offers SOAP-based web service APIs for integrating with clinical data, patient management, appointment scheduling, billing, collections, and insurance eligibility verification. The Kareo Integration API enables developers to build programs that access practice management data and functionality through authenticated XML-based SOAP requests. The platform also exposes a Clinical Open API for EHR data access.
 examples:
@@ -212,18 +241,18 @@ modified: '2026-06-13'
 name: Kareo
 nav: Providers
 network: true
-overview: 'Kareo publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Administrative API, Appointments API, Billing API, and 5 more. Tagged areas include Healthcare, Medical Software, Electronic Health Records, Practice Management, and Medical Billing.
+overview: 'Kareo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Administrative API, Appointments API, Billing API, and 5 more. Tagged areas include Healthcare, Medical Software, Electronic Health Records, Practice Management, and Medical Billing.
 
 
   The Kareo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kareo''s developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
+  Kareo''s developer surface includes documentation, engineering blog, pricing, and 17 more developer resources.'
 plans:
 - name: Kareo Plans Pricing
   plan_count: 5
   slug: kareo-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Kareo Rate Limits
@@ -242,9 +271,26 @@ rules:
   slug: kareo-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.3
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 12.1
+      score: 10.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 35.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.98
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 56.3
     catalog_earned_first_party: 0.0
     catalog_gap: 58.8
@@ -252,13 +298,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 9.8
-    contract_quality: 55.2
+    contract_quality: 60.1
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 37.3
+    operational_transparency: 23.8
+  previous_composite: 37.0
   provenance:
     agentic_access: derived
     contracts:
@@ -271,9 +317,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Read-only REST API for Axie Infinity: Origins community game data — list and fetch cards, runes, charms and items; list a user''s fighters and fighter configurations; read burned items; list seasons an'
@@ -142,6 +146,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/axie-infinity-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/axie-infinity/terms/axie-infinity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/axie-infinity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/axie-infinity/privacy/axie-infinity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/axie-infinity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/axie-infinity/eligibility/axie-infinity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/axie-infinity-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/axie-infinity/ai-preferences/axie-infinity-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/axie-infinity-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/axie-infinity/data-license/axie-infinity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/axie-infinity-data-license.yml
 created: '2026-08-06'
 description: 'Axie Infinity is a blockchain game franchise built by Sky Mavis on the Ronin network, where players collect, breed and battle creatures called Axies across titles including Axie Infinity: Origins, Homeland and Classic. Its developer-facing surface is published through the Sky Mavis developer platform: the Axie Infinity Origins API exposes read-only community game data — cards, runes, charms, items, user fighter configurations, burned items, seasons, season leaderboards and paginated battle logs — while the Axie Experience Points (AXP) API lets partner games and dApps read and issue AXP, the off-chain progression token that maps to on-chain Axie levels. Both are REST products behind the api-gateway.skymavis.com gateway, authenticated with an X-API-Key issued per application from the Ronin Developer Console, and both require a per-service access grant requested in the console. Sky Mavis publishes a rendered API reference for these products but no downloadable OpenAPI description.'
 layout: provider
@@ -152,17 +181,28 @@ network: true
 overview: 'Axie Infinity is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gaming, Blockchain, Web3, and NFT.
 
 
-  Axie Infinity''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 14 more developer resources.'
-random_paper: 22
+  Axie Infinity''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 19 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Axie Infinity Rate Limits
   slug: axie-infinity-rate-limits
 score:
   band: thin
-  composite: 27.5
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 28.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.59
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -170,13 +210,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 69.6
-    operational_transparency: 2.6
-  previous_composite: 27.5
+    operational_transparency: 4.8
+  previous_composite: 28.6
   provenance:
     conformance: derived
   regulatory:
@@ -184,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Skimbit Agentic Access
+  name: SkimBit Agentic Access
   operation_count: 19
   slug: skimbit-agentic-access
   summary_line: 19 operations
@@ -85,6 +89,7 @@ apis:
   slug: skimbit-reports-api
 - baseURL: https://merchants.skimapis.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Verticals API from SkimBit — 2 operation(s) for verticals.
   name: SkimBit Verticals API
   slug: skimbit-verticals-api
@@ -268,13 +273,33 @@ common:
   title: ''
   type: Documentation
   url: https://developers.skimlinks.com/data-pipe.html
+- group: commercial
+  href: https://artifacts.apis.io/skimbit/terms/skimbit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/skimbit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/skimbit/privacy/skimbit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/skimbit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/skimbit/eligibility/skimbit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/skimbit-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/skimbit/data-license/skimbit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/skimbit-data-license.yml
 created: '2026-07-17'
 description: SkimBit Ltd, operating as Skimlinks, is a London-founded content-monetization and affiliate-marketing platform (now part of Taboola) that helps publishers and content creators earn commerce revenue from the products and merchants they mention in editorial content. Skimlinks automatically affiliates outbound merchant links, tracks the resulting clicks and commissions across thousands of affiliate networks and merchant programs, and pays publishers a share of the revenue. For developers, Skimlinks exposes a suite of publisher-facing REST APIs — the Merchant API (merchant programs, domains, verticals and offers), the Reporting API (raw commissions, aggregated performance, trending/purchased products, payment status and deactivated merchants) and the Product Key API (product details, pricing, availability and merchant alternatives across a billion+ product offers) — plus the Skimlinks JavaScript on-page monetization script and a batch Data Pipe delivering event-level clicks, impressions,
   commissions and product-purchase data to cloud storage.
 finops:
 - has_sources: true
   method: derived
-  name: Skimbit Finops
+  name: SkimBit Finops
   primary_unit: ''
   service_category: ''
   slug: skimbit-finops
@@ -285,21 +310,21 @@ modified: '2026-08-13'
 name: SkimBit
 nav: Providers
 network: true
-overview: 'SkimBit publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Commissions API, Domains API, Merchants API, and 5 more. Tagged areas include Company, Affiliate Marketing, Content Monetization, Commerce, and Publishers.
+overview: 'SkimBit publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Commissions API, Domains API, Merchants API, and 5 more. Tagged areas include Company, Affiliate Marketing, Content Monetization, Commerce, and Publishers.
 
 
   The SkimBit catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SkimBit''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, and 26 more developer resources.'
+  SkimBit''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, and 30 more developer resources.'
 plans:
-- name: Skimbit Plans Pricing
+- name: SkimBit Plans Pricing
   plan_count: 0
   slug: skimbit-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 6
-  name: Skimbit Rate Limits
+  name: SkimBit Rate Limits
   slug: skimbit-rate-limits
 rules:
 - authorship: generated
@@ -316,23 +341,40 @@ rules:
   slug: skimbit-rules
 score:
   band: developing
-  composite: 46.4
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.23
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 57.0
     developer_ergonomics: 47.0
     discoverability: 78.6
-    operational_transparency: 39.5
-  previous_composite: 45.1
+    operational_transparency: 35.7
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -348,9 +390,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -358,11 +400,11 @@ score:
 screenshot: https://apis.io/screenshots/skimbit/skimbit-2026-08-17T081913.png
 security:
 - kind: authentication
-  name: Skimbit Authentication
+  name: SkimBit Authentication
   slug: skimbit-authentication
   summary_line: apiKey/oauth2-like-client-credentials · 1 scheme
 - kind: domain-security
-  name: Skimbit Domain Security
+  name: SkimBit Domain Security
   slug: skimbit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 46.5
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Read and write your memories over plain HTTPS, using the same OAuth token your MCP clients already use. No SDK, no API key.
@@ -172,6 +176,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://agentage.io/docs
+- group: commercial
+  href: https://artifacts.apis.io/agentage-io/terms/agentage-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentage-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentage-io/privacy/agentage-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentage-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentage-io/eligibility/agentage-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentage-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentage-io/ai-preferences/agentage-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentage-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentage-io/data-license/agentage-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentage-io-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: Docs provide a Base URL but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract.
@@ -222,8 +251,8 @@ overview: 'agentage-io is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The agentage-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  agentage-io''s developer surface includes authentication, documentation, engineering blog, support, getting-started guide, and 20 more developer resources.'
-random_paper: 9
+  agentage-io''s developer surface includes authentication, documentation, engineering blog, support, getting-started guide, and 25 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -238,35 +267,46 @@ rules:
     warn: 0
   slug: agentage-io-rules
 scopes:
-- name: Agentage Io Scopes
+- name: agentage-io Scopes
   scope_count: 0
   slug: agentage-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.6
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 33.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.81
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 19.7
-    contract_quality: 26.1
-    developer_ergonomics: 26.2
+    contract_quality: 28.9
+    developer_ergonomics: 40.5
     discoverability: 75.0
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.4
+  previous_composite: 34.8
   provenance:
     conformance: derived
     contracts:
@@ -280,21 +320,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 22.2
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/agentage-io/agentage-io-2026-11-03T120346.png
 security:
 - kind: authentication
-  name: Agentage Io Authentication
+  name: agentage-io Authentication
   slug: agentage-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agentage Io Domain Security
+  name: agentage-io Domain Security
   slug: agentage-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: agentage-io

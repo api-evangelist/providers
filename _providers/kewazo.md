@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -71,6 +75,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.kewazo.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/kewazo/terms/kewazo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kewazo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kewazo/privacy/kewazo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kewazo-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/kewazo/data-license/kewazo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kewazo-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: KEWAZO's website provides product information but no public developer program or API documentation.
@@ -87,15 +106,15 @@ modified: '2026-10-29'
 name: Kewazo
 nav: Providers
 network: true
-overview: 'Kewazo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Robotics, Artificial Intelligence, Industrial Automation, Material Handling, and LiftBot.
+overview: 'Kewazo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Robotics, Artificial Intelligence, Industrial Automation, Material Handling, and Lift Bot.
 
 
-  Kewazo''s developer surface includes engineering blog and 6 more developer resources.'
+  Kewazo''s developer surface includes engineering blog and 9 more developer resources.'
 plans:
 - name: Kewazo Plans Pricing
   plan_count: 0
   slug: kewazo-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Kewazo Rate Limits
@@ -106,21 +125,32 @@ scopes:
   slug: kewazo-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 7.6
+  band: emerging
+  composite: 11.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 10.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.04
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
+    developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
   needs_work:
@@ -129,7 +159,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 10.5
+  previous_composite: 11.0
   provenance:
     conformance: unknown
     mcp: derived
@@ -138,9 +168,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,6 +192,6 @@ tags:
 - Artificial Intelligence
 - Industrial Automation
 - Material Handling
-- LiftBot
+- Lift Bot
 website: https://kewazo.com
 ---

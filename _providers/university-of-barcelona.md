@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: The University of Barcelona's own SAML 2.0 identity provider, published as a signed EntityDescriptor through RedIRIS SIR — the Spanish academic identity federation — and carried into eduGAIN. entityID
@@ -137,7 +141,7 @@ description: 'The University of Barcelona (Universitat de Barcelona, UB) is a pu
 finops:
 - has_sources: true
   method: generated
-  name: University Of Barcelona Finops
+  name: University of Barcelona Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-barcelona-finops
@@ -161,17 +165,28 @@ overview: 'University of Barcelona is listed with 10 APIs on the [APIs.io](https
 
   University of Barcelona''s developer surface includes authentication and 12 more developer resources.'
 plans:
-- name: University Of Barcelona Plans Pricing
+- name: University of Barcelona Plans Pricing
   plan_count: 2
   slug: university-of-barcelona-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 1
-  name: University Of Barcelona Rate Limits
+  name: University of Barcelona Rate Limits
   slug: university-of-barcelona-rate-limits
 score:
   band: emerging
-  composite: 16.5
+  composite: 16.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 17.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.17
   coverage:
     artifact_dirs: 10
     catalog_earned: 50.0
@@ -181,12 +196,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
-    contract_quality: 18.0
+    contract_quality: 21.2
     developer_ergonomics: 21.4
     discoverability: 62.5
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -195,7 +210,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 16.5
+  previous_composite: 16.2
   provenance:
     conformance: first-party
   regulatory:
@@ -203,9 +218,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -213,7 +228,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: University Of Barcelona Domain Security
+  name: University of Barcelona Domain Security
   slug: university-of-barcelona-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: university-of-barcelona

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Professional REST + WebSocket trading API for Spot (INR/USDT), USDT-margined Perpetual Futures, HFT, and Options on the CoinSwitch PRO venue. Ed25519 request signing; v2 base path /trade/api/v2.
@@ -154,6 +158,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/coinswitch-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/coinswitch/privacy/coinswitch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coinswitch-privacy-policy.yml
 created: '2026-07-17'
 description: CoinSwitch is one of India's largest retail crypto investing platforms, based in Bengaluru and backed by a16z, Paradigm, and Ribbit Capital. Alongside its consumer buy/sell app it operates CoinSwitch PRO, a professional trading venue that exposes a public REST and WebSocket API for programmatic trading. The CoinSwitch PRO API (base https://coinswitch.co/trade/api/v2) covers Spot trading on INR and USDT pairs, USDT-margined Perpetual Futures with up to 100x leverage, low-latency High-Frequency Trading (HFT) endpoints, and Options (private beta). Developers can place, cancel, and track orders, read portfolios and trading fees, and subscribe to real-time order, balance, and candlestick streams over Socket.IO. Requests authenticate with an API key and an Ed25519 request signature (X-AUTH-APIKEY / X-AUTH-SIGNATURE / X-AUTH-EPOCH), with reference signing implementations published for Python, Java, Go, and Node.js.
 image: https://api-trading.coinswitch.co/img/social-card.png
@@ -168,17 +177,28 @@ overview: 'CoinSwitch is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The CoinSwitch catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  CoinSwitch''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 16 more developer resources.'
-random_paper: 3
+  CoinSwitch''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 17 more developer resources.'
+random_paper: 17
 rate_limits:
 - limit_count: 17
-  name: Coinswitch Rate Limits
+  name: CoinSwitch Rate Limits
   slug: coinswitch-rate-limits
 score:
   band: developing
-  composite: 41.6
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 20.6
+      score: 13.0
+      weight: 0.15
+    base: 41.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.97
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -186,12 +206,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 71.1
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -199,7 +219,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 41.6
+  previous_composite: 40.0
   provenance:
     mcp: derived
   regulatory:
@@ -207,9 +227,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 18.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -218,11 +238,11 @@ score:
 screenshot: https://apis.io/screenshots/coinswitch/coinswitch-2026-07-25T210036.png
 security:
 - kind: authentication
-  name: Coinswitch Authentication
+  name: CoinSwitch Authentication
   slug: coinswitch-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Coinswitch Domain Security
+  name: CoinSwitch Domain Security
   slug: coinswitch-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: coinswitch

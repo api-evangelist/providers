@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -213,6 +217,11 @@ common:
   title: ''
   type: APIReference
   url: https://wonder.cdc.gov/wonder/help/wonder-api.html
+- group: other
+  href: https://artifacts.apis.io/cdc-gov/privacy/cdc-gov-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cdc-gov-privacy-policy.yml
 created: '2026-06-13'
 description: The US Centers for Disease Control and Prevention (CDC) provides a suite of public APIs for accessing disease surveillance data, vaccination rates, health statistics, environmental public health tracking, and public health datasets. Key offerings include the CDC WONDER API for querying mortality and disease databases, the Open Data API powered by Socrata for thousands of datasets across categories such as flu vaccinations, STDs, injury, and NCHS statistics, the Environmental Public Health Tracking Network API for environmental health data, and the PHIN VADS vocabulary service for public health terminology.
 finops:
@@ -229,18 +238,18 @@ modified: '2026-06-13'
 name: CDC
 nav: Providers
 network: true
-overview: 'CDC publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Notifications API, Code Systems API, Conditions API, and 13 more. Tagged areas include Public Health, Disease Surveillance, Vaccination, Health Statistics, and Government.
+overview: 'CDC publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including App Notifications API, Code Systems API, Conditions API, and 13 more. Tagged areas include Public Health, Disease Surveillance, Vaccination, Health Statistics, and Government.
 
 
   The CDC catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CDC''s developer surface includes developer portal, GitHub presence, authentication, documentation, API reference, and 10 more developer resources.'
+  CDC''s developer surface includes developer portal, GitHub presence, authentication, documentation, API reference, and 11 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 3
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -260,9 +269,26 @@ rules:
   slug: cdc-gov-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 13.3
+      score: 13.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.81
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -270,18 +296,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 44.8
+    contract_quality: 48.9
     developer_ergonomics: 38.1
     discoverability: 62.5
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.9
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     contracts:
@@ -294,9 +320,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.1
-  scored_at: '2026-11-06'
+  score: 56.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 134
   human_in_the_loop: 1
@@ -1249,6 +1253,26 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/svix-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/svix/terms/svix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/svix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/svix/compliance/svix-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/svix-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/svix/eligibility/svix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/svix-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/svix/data-license/svix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/svix-data-license.yml
 created: '2026-05-22'
 description: Svix is an enterprise webhooks-as-a-service platform on the sending side of the webhook market. It provides a single API for delivering reliable, secure, low-latency webhooks at scale, with hosted UIs (Consumer App Portal), a polyglot SDK pipeline, an open source server, and adjacent products for streaming (Stream) and webhook ingestion (Ingest). Hosted offering is multi-region (US, EU, CA, AU, IN) with SOC 2 Type II, HIPAA, PCI-DSS attestations.
 examples:
@@ -1328,13 +1352,13 @@ modified: '2026-08-13'
 name: Svix
 nav: Providers
 network: true
-overview: 'Svix publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application API, Authentication API, Background Task API, and 26 more. Tagged areas include Webhook, Webhooks As A Service, Webhook Delivery, Webhook Sending, and Event-Driven.
+overview: 'Svix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Application API, Authentication API, Background Task API, and 26 more. Tagged areas include Webhook, Webhooks As A Service, Webhook Delivery, Webhook Sending, and Event-Driven.
 
 
   The Svix catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Svix''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, pricing, and 86 more developer resources.'
+  Svix''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, pricing, and 90 more developer resources.'
 plans:
 - name: Svix Plans Pricing
   plan_count: 3
@@ -1342,7 +1366,7 @@ plans:
 - name: Svix Price Estimates
   plan_count: 0
   slug: svix-price-estimates
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 4
   name: Svix Rate Limits
@@ -1373,9 +1397,31 @@ rules:
   slug: svix-rules
 score:
   band: exemplar
-  composite: 74.5
+  composite: 75.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    - against: base
+      contribution: 3.16
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 68.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.57
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 47
     catalog_earned: 67.0
     catalog_earned_first_party: 12.0
     catalog_gap: 48.0
@@ -1383,12 +1429,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 74.5
     contract_governance: 45.5
-    contract_quality: 66.8
+    contract_quality: 70.7
     developer_ergonomics: 79.8
-    discoverability: 60.0
-    operational_transparency: 60.5
+    discoverability: 70.0
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -1397,7 +1443,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 74.5
+  previous_composite: 75.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1414,8 +1460,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 28.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,31 @@ common:
   title: ''
   type: Twitter
   url: https://x.com/Pienso_AI
+- group: commercial
+  href: https://artifacts.apis.io/pienso/terms/pienso-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pienso-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pienso/compliance/pienso-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pienso-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pienso/eligibility/pienso-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pienso-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pienso/ai-preferences/pienso-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pienso-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pienso/data-license/pienso-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pienso-data-license.yml
 created: '2026-07-17'
 description: Pienso is an interactive no-code AI and machine learning platform, founded in 2016 out of MIT by Karthik Dinakar and Birago Jones and headquartered in the Washington, DC / Arlington, VA area. It lets subject-matter experts explore, train, fingerprint, annotate, and deploy deep-learning and large language models over unstructured text — customer calls, emails, documents, and social content — through a point-and-click interface with no coding required. Product capabilities include Ingest, Train & Fingerprint, Annotate, Dataset Analysis, and PromptFactory, applied to use cases such as customer insight, content moderation, document intelligence, and risk detection. Pienso is deployed into the customer's own environment — AWS, Azure, GCP, Gcore, or on-premises — so data never leaves the customer's control, and the company publishes no public developer API, SDK, or documentation surface; integration is sales-led and the platform runs as a self-contained system. Backed by Uncork Capital.
 image: https://cdn.sanity.io/images/4k7oyo92/production/d11f5be9ad3a1341f5d339a550f62fd1a7b8d6df-1200x630.jpg
@@ -89,13 +118,24 @@ network: true
 overview: 'Pienso is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Deep Learning, and LLM.
 
 
-  Pienso''s developer surface includes engineering blog and 8 more developer resources.'
-random_paper: 6
+  Pienso''s developer surface includes engineering blog and 13 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 14.3
+  composite: 15.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 15.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.34
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,13 +143,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 14.3
+  previous_composite: 15.3
   provenance:
     conformance: first-party
   regulatory:
@@ -117,9 +157,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

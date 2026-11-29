@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -55,76 +59,331 @@ apis:
   baseurl_source: declared
   description: The Albums API from Spotify — 7 operation(s) for albums.
   name: Spotify Albums API
+  phrasing_intents:
+  - id: get-an-album
+    intent: Get an album's details
+    question: How do I look up one album's tracks and release date?
+  - id: get-multiple-albums
+    intent: Get several albums at once
+    question: Can I fetch details for many albums in one call?
+  - id: get-an-albums-tracks
+    intent: List an album's tracks
+    question: How do I get every track on an album?
+  - id: get-users-saved-albums
+    intent: List my saved albums
+    question: Which albums have I saved to my library?
+  - id: save-albums-user
+    intent: Save albums to my library
+    question: How do I add albums to my library?
+  - id: remove-albums-user
+    intent: Remove albums from my library
+    question: How do I take albums out of my library?
+  - id: check-users-saved-albums
+    intent: Check if albums are in my library
+    question: Is a particular album already saved in my library?
+  - id: get-new-releases
+    intent: List new album releases
+    question: What new albums are featured on Spotify right now?
+  phrasing_ops: 8
   slug: spotify-albums-api
 - baseURL: https://api.spotify.com/v1
   baseurl_source: declared
   description: The Artists API from Spotify — 7 operation(s) for artists.
   name: Spotify Artists API
+  phrasing_intents:
+  - id: get-an-artist
+    intent: Get an artist's profile
+    question: What are the details of a single artist by their Spotify ID?
+  - id: get-multiple-artists
+    intent: Get several artists at once
+    question: Can I fetch profiles for several artists in one request?
+  - id: get-an-artists-albums
+    intent: List an artist's albums
+    question: Which albums has an artist released?
+  - id: get-an-artists-top-tracks
+    intent: Get an artist's top tracks by country
+    question: What are the most popular tracks of an artist in a given country?
+  - id: get-an-artists-related-artists
+    intent: Find artists similar to one
+    question: Which artists are similar to a given artist?
+  phrasing_ops: 5
   slug: spotify-artists-api
 - baseURL: https://api.spotify.com/v1
   baseurl_source: declared
   description: The Audiobooks API from Spotify — 5 operation(s) for audiobooks.
   name: Spotify Audiobooks API
+  phrasing_intents:
+  - id: get-an-audiobook
+    intent: Get an audiobook
+    question: What is the title and narrator of a specific audiobook?
+  - id: get-multiple-audiobooks
+    intent: Get several audiobooks
+    question: Can I fetch several audiobooks by their IDs at once?
+  - id: get-audiobook-chapters
+    intent: Get an audiobook's chapters
+    question: What chapters does an audiobook have?
+  - id: get-users-saved-audiobooks
+    intent: List my saved audiobooks
+    question: Which audiobooks have I saved to my library?
+  - id: save-audiobooks-user
+    intent: Save audiobooks to my library
+    question: How do I add audiobooks to my library?
+  - id: remove-audiobooks-user
+    intent: Remove audiobooks from my library
+    question: How do I remove audiobooks from my library?
+  - id: check-users-saved-audiobooks
+    intent: Check which audiobooks I've saved
+    question: Have I already saved these audiobooks to my library?
+  phrasing_ops: 7
   slug: spotify-audiobooks-api
 - baseURL: https://api.spotify.com/v1
   baseurl_source: declared
   description: The Categories API from Spotify — 3 operation(s) for categories.
   name: Spotify Categories API
+  phrasing_intents:
+  - id: get-categories
+    intent: List browse categories
+    question: What categories are used to tag playlists and albums in the Spotify player?
+  - id: get-a-category
+    intent: Get one browse category
+    question: How do I get the details of a single browse category?
+  phrasing_ops: 2
   slug: spotify-categories-api
 - baseURL: https://api.spotify.com/v1
   baseurl_source: declared
   description: The Chapters API from Spotify — 3 operation(s) for chapters.
   name: Spotify Chapters API
+  phrasing_intents:
+  - id: get-a-chapter
+    intent: Get one audiobook chapter
+    question: Can I look up a single audiobook chapter by its ID?
+  - id: get-several-chapters
+    intent: Get several audiobook chapters
+    question: Can I fetch several audiobook chapters at once?
+  phrasing_ops: 2
   slug: spotify-chapters-api
 - baseURL: https://api.spotify.com/v1
   baseurl_source: declared
   description: The Episodes API from Spotify — 5 operation(s) for episodes.
   name: Spotify Episodes API
+  phrasing_intents:
+  - id: get-an-episode
+    intent: Get one episode's details
+    question: How do I get the details of a single podcast episode by its ID?
+  - id: get-multiple-episodes
+    intent: Get several episodes' details
+    question: How do I fetch the details of several podcast episodes at once?
+  - id: get-users-saved-episodes
+    intent: List my saved episodes
+    question: Which podcast episodes have I saved to my library?
+  - id: save-episodes-user
+    intent: Save episodes to my library
+    question: How do I save a podcast episode to my library?
+  - id: remove-episodes-user
+    intent: Remove episodes from my library
+    question: How do I remove a saved episode from my library?
+  - id: check-users-saved-episodes
+    intent: Check which episodes I've saved
+    question: Is a particular episode already in my saved episodes?
+  phrasing_ops: 6
   slug: spotify-episodes-api
 - baseURL: https://api.spotify.com/v1
   baseurl_source: declared
   description: The Genres API from Spotify — 1 operation(s) for genres.
   name: Spotify Genres API
+  phrasing_intents:
+  - id: get-recommendation-genres
+    intent: List genres usable in recommendations
+    question: Which music genres can I use as seeds when getting personalized recommendations?
+  phrasing_ops: 1
   slug: spotify-genres-api
 - baseURL: https://api.spotify.com/v1
   baseurl_source: declared
   description: The Library API from Spotify — 18 operation(s) for library.
   name: Spotify Library API
+  phrasing_intents:
+  - id: save-library-items
+    intent: Save tracks or albums to my library
+    question: How do I save a playlist to my library?
+  - id: remove-library-items
+    intent: Remove items from my library
+    question: How do I remove a playlist from my library?
+  - id: check-library-contains
+    intent: Check which items are in my library
+    question: Is a particular track already in my library?
+  phrasing_ops: 3
   slug: spotify-library-api
 - baseURL: https://api.spotify.com/v1
   baseurl_source: declared
   description: The Markets API from Spotify — 1 operation(s) for markets.
   name: Spotify Markets API
+  phrasing_intents:
+  - id: get-available-markets
+    intent: List markets where Spotify is available
+    question: In which countries is Spotify available?
+  phrasing_ops: 1
   slug: spotify-markets-api
 - baseURL: https://api.spotify.com/v1
   baseurl_source: declared
   description: The Player API from Spotify — 13 operation(s) for player.
   name: Spotify Player API
+  phrasing_intents:
+  - id: get-information-about-the-users-current-playback
+    intent: Get the user's current playback state
+    question: Which track or episode is the user currently playing?
+  - id: transfer-a-users-playback
+    intent: Transfer playback to a device
+    question: How do I move playback to another device?
+  - id: get-a-users-available-devices
+    intent: List devices the user can play on
+    question: Which Spotify Connect devices can I play music on?
+  - id: get-the-users-currently-playing-track
+    intent: Get the track being played
+    question: What song is currently playing on my account?
+  - id: start-a-users-playback
+    intent: Start or resume playback
+    question: How do I start a playlist or album on my active device?
+  - id: pause-a-users-playback
+    intent: Pause playback
+    question: How do I pause the music on my active device?
+  - id: skip-users-playback-to-next-track
+    intent: Skip to the next track
+    question: How do I skip to the next song in the queue?
+  - id: skip-users-playback-to-previous-track
+    intent: Skip to the previous track
+    question: How do I go back to the previous song?
+  phrasing_ops: 15
   slug: spotify-player-api
 - baseURL: https://api.spotify.com/v1
   baseurl_source: declared
   description: The Playlists API from Spotify — 10 operation(s) for playlists.
   name: Spotify Playlists API
+  phrasing_intents:
+  - id: get-playlist
+    intent: Get a playlist
+    question: How do I fetch the tracks in a playlist?
+  - id: change-playlist-details
+    intent: Rename or change a playlist's privacy
+    question: How do I make my playlist public or private?
+  - id: get-playlists-tracks
+    intent: List a playlist's tracks (deprecated)
+    question: How do I list the tracks in a playlist using the older deprecated call?
+  - id: add-tracks-to-playlist
+    intent: Add tracks to a playlist (deprecated)
+    question: How do I add tracks to a playlist with the older deprecated call?
+  - id: reorder-or-replace-playlists-tracks
+    intent: Reorder or replace a playlist's tracks (deprecated)
+    question: How do I reorder tracks in a playlist with the older deprecated call?
+  - id: remove-tracks-playlist
+    intent: Remove tracks from a playlist (deprecated)
+    question: How do I remove tracks from a playlist with the older deprecated call?
+  - id: get-playlists-items
+    intent: Get a playlist's items
+    question: How do I fetch the full details of a playlist's items?
+  - id: add-items-to-playlist
+    intent: Add items to a playlist
+    question: How do I add tracks or episodes to a playlist?
+  phrasing_ops: 18
   slug: spotify-playlists-api
 - baseURL: https://api.spotify.com/v1
   baseurl_source: declared
   description: The Search API from Spotify — 1 operation(s) for search.
   name: Spotify Search API
+  phrasing_intents:
+  - id: search
+    intent: Search the Spotify catalog
+    question: How do I find a song, album or artist by keyword?
+  phrasing_ops: 1
   slug: spotify-search-api
 - baseURL: https://api.spotify.com/v1
   baseurl_source: declared
   description: The Shows API from Spotify — 5 operation(s) for shows.
   name: Spotify Shows API
+  phrasing_intents:
+  - id: get-a-show
+    intent: Get a podcast show
+    question: How do I get the details of one podcast show by its ID?
+  - id: get-multiple-shows
+    intent: Get several podcast shows
+    question: How do I fetch details for several podcasts at once?
+  - id: get-a-shows-episodes
+    intent: List a podcast's episodes
+    question: How do I list all episodes of a podcast?
+  - id: get-users-saved-shows
+    intent: List my saved podcasts
+    question: Which podcasts have I saved to my library?
+  - id: save-shows-user
+    intent: Save podcasts to my library
+    question: How do I save a podcast to my library?
+  - id: remove-shows-user
+    intent: Remove podcasts from my library
+    question: How do I remove a podcast from my library?
+  - id: check-users-saved-shows
+    intent: Check which podcasts I've saved
+    question: Is a particular podcast already in my library?
+  phrasing_ops: 7
   slug: spotify-shows-api
 - baseURL: https://api.spotify.com/v1
   baseurl_source: declared
   description: The Tracks API from Spotify — 13 operation(s) for tracks.
   name: Spotify Tracks API
+  phrasing_intents:
+  - id: get-track
+    intent: Get a track's catalog details
+    question: How do I look up one song's name, artist and album from its Spotify ID?
+  - id: get-several-tracks
+    intent: Get several tracks' catalog details
+    question: Can I fetch the name and artist of a batch of songs at once?
+  - id: get-users-saved-tracks
+    intent: List a user's saved songs
+    question: Which songs have I saved to my library?
+  - id: save-tracks-user
+    intent: Save tracks to a user's library
+    question: How do I add songs to my library?
+  - id: remove-tracks-user
+    intent: Remove tracks from a user's library
+    question: How do I take songs out of my library?
+  - id: check-users-saved-tracks
+    intent: Check which tracks a user has saved
+    question: Is a particular song already in my library?
+  - id: get-several-audio-features
+    intent: Get audio features for several tracks
+    question: What tempo, energy and valence do a batch of songs have?
+  - id: get-audio-features
+    intent: Get one track's audio features
+    question: How energetic and how loud is a single song?
+  phrasing_ops: 10
   slug: spotify-tracks-api
 - baseURL: https://api.spotify.com/v1
   baseurl_source: declared
   description: The Users API from Spotify — 8 operation(s) for users.
   name: Spotify Users API
+  phrasing_intents:
+  - id: get-current-users-profile
+    intent: Get my own Spotify profile
+    question: What is my Spotify username and display name?
+  - id: get-users-top-artists-and-tracks
+    intent: Get my top artists or tracks
+    question: Which of my favorite artists have I listened to most recently?
+  - id: get-users-profile
+    intent: Get a user's public profile
+    question: What public profile information is available for a Spotify user?
+  - id: follow-playlist
+    intent: Follow a playlist
+    question: How do I follow a playlist so it shows up in my library?
+  - id: unfollow-playlist
+    intent: Unfollow a playlist
+    question: How do I stop following a playlist?
+  - id: get-followed
+    intent: List followed artists
+    question: Which artists am I currently following?
+  - id: follow-artists-users
+    intent: Follow artists or users
+    question: How do I follow an artist or another user?
+  - id: unfollow-artists-users
+    intent: Unfollow artists or users
+    question: How do I stop following an artist or user?
+  phrasing_ops: 10
   slug: spotify-users-api
 artifact_total: 61
 collections:
@@ -327,6 +586,26 @@ common:
   title: ''
   type: Blog
   url: https://newsroom.spotify.com/feed/
+- group: commercial
+  href: https://artifacts.apis.io/spotify/terms/spotify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spotify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spotify/eligibility/spotify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spotify-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/spotify/ai-preferences/spotify-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spotify-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/spotify/data-license/spotify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spotify-data-license.yml
 created: '2023-11-15'
 description: Spotify is the world's leading music streaming platform with 600M+ users and 100M+ tracks. The Spotify Web API enables developers to discover music and podcasts, manage Spotify libraries, control audio playback, access audio analysis, and build personalized music experiences. Authentication uses OAuth 2.0 with scopes for user-authorized access. The API underwent significant changes in February 2026 with new generic library endpoints and streamlined playlist management.
 examples:
@@ -366,18 +645,18 @@ modified: '2026-05-30'
 name: Spotify
 nav: Providers
 network: true
-overview: 'Spotify publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Albums API, Artists API, Audiobooks API, and 12 more. Tagged areas include Music, Audio, Streaming, Podcasts, and Playlists.
+overview: 'Spotify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Albums API, Artists API, Audiobooks API, and 12 more. Tagged areas include Music, Audio, Streaming, Podcasts, and Playlists.
 
 
   The Spotify catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Spotify''s developer surface includes authentication, getting-started guide, changelog, engineering blog, and 21 more developer resources.'
+  Spotify''s developer surface includes authentication, getting-started guide, changelog, engineering blog, and 25 more developer resources.'
 plans:
 - name: Spotify Plans Pricing
   plan_count: 3
   slug: spotify-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Spotify Rate Limits
@@ -413,23 +692,40 @@ scopes:
   summary_line: 19 scopes · authorizationCode
 score:
   band: developing
-  composite: 49.8
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.77
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 36.2
     contract_governance: 27.3
-    contract_quality: 69.3
+    contract_quality: 77.9
     developer_ergonomics: 41.7
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 48.4
+    operational_transparency: 35.7
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     contracts:
@@ -443,8 +739,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

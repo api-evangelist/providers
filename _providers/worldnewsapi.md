@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 35.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Worldnewsapi Agentic Access
+  name: World News API Agentic Access
   operation_count: 17
   slug: worldnewsapi-agentic-access
   summary_line: 17 operations
@@ -303,13 +307,38 @@ common:
   title: ''
   type: FinOps
   url: finops/worldnewsapi-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/worldnewsapi/terms/worldnewsapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/worldnewsapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/worldnewsapi/privacy/worldnewsapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/worldnewsapi-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/worldnewsapi/deprecation/worldnewsapi-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/worldnewsapi-deprecation-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/worldnewsapi/ai-preferences/worldnewsapi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/worldnewsapi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/worldnewsapi/data-license/worldnewsapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/worldnewsapi-data-license.yml
 created: '2026-07-11'
 description: World News API is a real-time and historical news data API covering thousands of sources across 210+ countries and 86+ languages. It provides full-text and semantic news search, geo-targeted local news search (a radius filter around a latitude/longitude point), article content and link extraction from arbitrary URLs, country-level top news clustering, newspaper front-page images, and news-source discovery. Local news search is a first-class feature - resolve a place name to coordinates with the Geo Coordinates endpoint, then pass those coordinates to Search News via the location-filter parameter to find news published or mentioned near that place. Requests are authenticated with an API key (api-key query parameter or x-api-key header) and metered in points against a daily plan allowance, with X-API-Quota-* headers returning cost and remaining budget on every response. The provider publishes its own OpenAPI 3 document, generated client libraries for two dozen languages, and a
   first-party local-stdio MCP server exposing eight news tools to AI agents.
 finops:
 - has_sources: true
   method: derived
-  name: Worldnewsapi Finops
+  name: World News API Finops
   primary_unit: points/day
   service_category: ''
   slug: worldnewsapi-finops
@@ -324,24 +353,24 @@ modified: '2026-10-06'
 name: World News API
 nav: Providers
 network: true
-overview: 'World News API publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: News API. Tagged areas include News, Local News, News Search, Media Monitoring, and Geo Search.
+overview: 'World News API publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: News API. Tagged areas include News, Local News, News Search, Media Monitoring, and Geo Search.
 
 
   The World News API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  World News API''s developer surface includes engineering blog, authentication, changelog, documentation, API reference, getting-started guide, developer console, and 41 more developer resources.'
+  World News API''s developer surface includes engineering blog, authentication, changelog, documentation, API reference, getting-started guide, developer console, and 46 more developer resources.'
 plans:
-- name: Worldnewsapi Plans Pricing
+- name: World News API Plans Pricing
   plan_count: 4
   slug: worldnewsapi-plans-pricing
-- name: Worldnewsapi Price Estimates
+- name: World News API Price Estimates
   plan_count: 0
   slug: worldnewsapi-price-estimates
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 6
-  name: Worldnewsapi Rate Limits
+  name: World News API Rate Limits
   slug: worldnewsapi-rate-limits
 rules:
 - authorship: generated
@@ -358,9 +387,20 @@ rules:
   slug: worldnewsapi-rules
 score:
   band: strong
-  composite: 64.8
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 63.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.43
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -368,13 +408,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 48.1
+    contract_quality: 52.7
     developer_ergonomics: 78.0
     discoverability: 71.7
-    operational_transparency: 73.7
-  previous_composite: 64.8
+    operational_transparency: 73.8
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -390,9 +430,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -401,11 +441,11 @@ score:
 screenshot: https://apis.io/screenshots/worldnewsapi/worldnewsapi-2026-08-17T080439.png
 security:
 - kind: authentication
-  name: Worldnewsapi Authentication
+  name: World News API Authentication
   slug: worldnewsapi-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Worldnewsapi Domain Security
+  name: World News API Domain Security
   slug: worldnewsapi-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

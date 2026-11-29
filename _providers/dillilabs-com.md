@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Dillilabs Com Agentic Access
+  name: Dilli Labs Agentic Access
   operation_count: 5
   slug: dillilabs-com-agentic-access
   summary_line: 5 operations · 2 acting
@@ -67,6 +71,7 @@ apis:
   slug: dillilabs-com-analyze-api
 - baseURL: https://mindyourtongue.dillilabs.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Dilli Labs — 1 operation(s) for health.
   name: Dilli Labs Health API
   slug: dillilabs-com-health-api
@@ -85,7 +90,7 @@ apis:
   description: The User API from Dilli Labs — 1 operation(s) for user.
   name: Dilli Labs User API
   slug: dillilabs-com-user-api
-artifact_total: 21
+artifact_total: 22
 common:
 - group: agent
   href: https://artifacts.apis.io/dillilabs-com/agentic-access/dillilabs-com-agentic-access.yml
@@ -237,8 +242,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/dillilabs/
+- group: commercial
+  href: https://artifacts.apis.io/dillilabs-com/terms/dillilabs-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dillilabs-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dillilabs-com/privacy/dillilabs-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dillilabs-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dillilabs-com/eligibility/dillilabs-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dillilabs-com-eligibility.yml
 created: '2026-11-05'
 description: 'Dilli Labs LLC is a San Francisco Bay Area (Silicon Valley) software and technology consulting company founded in 2017 by an MIT alumnus. It builds web applications, iOS/Android mobile apps and Amazon Alexa/Google voice skills, offers web hosting and domain registration, and runs SaaS APIs: the Dilli Email Validation API (DEVA), IP Address Validation (DIVA), Profanity Detection (DeVIL), IP Geolocation (DIL) and a broken link checker. DEVA is also published as a remote MCP server (com.dillilabs.deva/dilli-email-validation-api-server at https://deva.dillilabs.com/mcp) in the official MCP registry. The name DILLI stands for ''Do It w/ Love and Love It''.'
+finops:
+- has_sources: true
+  method: derived
+  name: Dilli Labs Finops
+  primary_unit: ''
+  service_category: ''
+  slug: dillilabs-com-finops
+  template: true
 image: https://www.dillilabs.com/wp-content/uploads/2019/01/dillilabs_promo_logo-1.png
 json_schemas:
 - name: AnalyzeRequest
@@ -264,21 +292,21 @@ modified: '2026-11-05'
 name: Dilli Labs
 nav: Providers
 network: true
-overview: 'Dilli Labs publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analyze API, Health API, Privacy API, and 6 more. Tagged areas include Company, Email Verification, IP Geolocation, IP Validation, and Profanity Detection.
+overview: 'Dilli Labs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Analyze API, Health API, Privacy API, and 6 more. Tagged areas include Company, Email Verification, IP Geolocation, IP Validation, and Profanity Detection.
 
 
   The Dilli Labs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dilli Labs'' developer surface includes authentication, developer portal, pricing, signup flow, engineering blog, and 28 more developer resources.'
+  Dilli Labs'' developer surface includes authentication, developer portal, pricing, signup flow, engineering blog, and 31 more developer resources.'
 plans:
-- name: Dillilabs Com Plans Pricing
+- name: Dilli Labs Plans Pricing
   plan_count: 1
   slug: dillilabs-com-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Dillilabs Com Rate Limits
+  name: Dilli Labs Rate Limits
   slug: dillilabs-com-rate-limits
 rules:
 - authorship: generated
@@ -295,21 +323,46 @@ rules:
   slug: dillilabs-com-rules
 score:
   band: developing
-  composite: 48.0
+  composite: 48.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.69
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 53.6
+    contract_quality: 60.4
     developer_ergonomics: 42.3
-    discoverability: 68.3
-    operational_transparency: 15.8
+    discoverability: 71.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -326,19 +379,19 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Dillilabs Com Authentication
+  name: Dilli Labs Authentication
   slug: dillilabs-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Dillilabs Com Domain Security
+  name: Dilli Labs Domain Security
   slug: dillilabs-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

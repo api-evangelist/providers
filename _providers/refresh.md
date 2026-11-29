@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -91,17 +95,28 @@ nav: Providers
 network: true
 overview: refresh is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Digital Marketing, Marketing Agency, Branding, and Slovenia.
 plans:
-- name: Refresh Plans Pricing
+- name: refresh Plans Pricing
   plan_count: 0
   slug: refresh-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Refresh Rate Limits
+  name: refresh Rate Limits
   slug: refresh-rate-limits
 score:
   band: minimal
-  composite: 3.4
+  composite: 2.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.56
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -125,15 +140,16 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 3.4
+  previous_composite: 2.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -142,7 +158,7 @@ score:
 screenshot: https://apis.io/screenshots/refresh/refresh-2026-09-02T153235.png
 security:
 - kind: domain-security
-  name: Refresh Domain Security
+  name: refresh Domain Security
   slug: refresh-domain-security
   summary_line: TLSv1.3
 slug: refresh

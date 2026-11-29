@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,16 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: https://agents.privatedao.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Acquisition API from PrivateDAO — 1 operation(s) for acquisition.
   name: PrivateDAO Acquisition API
   slug: privatedao-org-acquisition-api
@@ -55,11 +60,13 @@ apis:
   slug: privatedao-org-agreements-api
 - baseURL: https://agents.privatedao.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Discovery API from PrivateDAO — 1 operation(s) for discovery.
   name: PrivateDAO Discovery API
   slug: privatedao-org-discovery-api
 - baseURL: https://agents.privatedao.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from PrivateDAO — 1 operation(s) for health.
   name: PrivateDAO Health API
   slug: privatedao-org-health-api
@@ -70,21 +77,25 @@ apis:
   slug: privatedao-org-jobs-api
 - baseURL: https://agents.privatedao.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Logistics API from PrivateDAO — 2 operation(s) for logistics.
   name: PrivateDAO Logistics API
   slug: privatedao-org-logistics-api
 - baseURL: https://agents.privatedao.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Marketplace API from PrivateDAO — 1 operation(s) for marketplace.
   name: PrivateDAO Marketplace API
   slug: privatedao-org-marketplace-api
 - baseURL: https://agents.privatedao.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pricing API from PrivateDAO — 1 operation(s) for pricing.
   name: PrivateDAO Pricing API
   slug: privatedao-org-pricing-api
-- baseURL: https://agents.privatedao.org
-  baseurl_source: declared
+- baseURL: https://api.privatedao.org/api/v1
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Proof Workflows API from PrivateDAO — 5 operation(s) for proof workflows.
   name: PrivateDAO Proof Workflows API
   slug: privatedao-org-proof-workflows-api
@@ -100,6 +111,7 @@ apis:
   slug: privatedao-org-referrals-api
 - baseURL: https://agents.privatedao.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Registry API from PrivateDAO — 2 operation(s) for registry.
   name: PrivateDAO Registry API
   slug: privatedao-org-registry-api
@@ -110,6 +122,7 @@ apis:
   slug: privatedao-org-revenue-api
 - baseURL: https://agents.privatedao.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Services API from PrivateDAO — 1 operation(s) for services.
   name: PrivateDAO Services API
   slug: privatedao-org-services-api
@@ -326,12 +339,27 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@privatedao
+- group: commercial
+  href: https://artifacts.apis.io/privatedao-org/terms/privatedao-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/privatedao-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/privatedao-org/eligibility/privatedao-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/privatedao-org-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/privatedao-org/data-license/privatedao-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/privatedao-org-data-license.yml
 created: '2026-09-19'
 description: 'PrivateDAO (X-PACT) sells privacy-and-proof infrastructure for organizations: confidential payroll, treasury coordination, private governance, sealed auctions and blind/record verification that keep the underlying data private while producing a verifiable outcome. Two public APIs are published: the Agent Exchange on agents.privatedao.org (an unauthenticated, pay-per-job USDC-on-Solana service marketplace exposed over REST, a live A2A agent and a hosted MCP server) and the Blind Policy Verification API on api.privatedao.org (Groth16 zero-knowledge proofs that a private policy was satisfied).'
 finops:
 - has_sources: true
   method: derived
-  name: Privatedao Org Finops
+  name: PrivateDAO Finops
   primary_unit: call
   service_category: ''
   slug: privatedao-org-finops
@@ -346,21 +374,21 @@ modified: '2026-10-06'
 name: PrivateDAO
 nav: Providers
 network: true
-overview: 'PrivateDAO publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Acquisition API, Agreements API, Discovery API, and 12 more. Tagged areas include Company, Agents, A2A, MCP, and Verification.
+overview: 'PrivateDAO publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Acquisition API, Agreements API, Discovery API, and 12 more. Tagged areas include Company, Agents, A2A, MCP, and Verification.
 
 
   The PrivateDAO catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PrivateDAO''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, sandbox, support, and 38 more developer resources.'
+  PrivateDAO''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, sandbox, support, and 41 more developer resources.'
 plans:
-- name: Privatedao Org Plans Pricing
+- name: PrivateDAO Plans Pricing
   plan_count: 16
   slug: privatedao-org-plans-pricing
-random_paper: 4
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Privatedao Org Rate Limits
+  name: PrivateDAO Rate Limits
   slug: privatedao-org-rate-limits
 rules:
 - authorship: generated
@@ -377,23 +405,46 @@ rules:
   slug: privatedao-org-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 48.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 19.5
+      score: 24.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.69
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 38.0
-    developer_ergonomics: 44.6
-    discoverability: 80.0
-    operational_transparency: 10.5
-  previous_composite: 47.7
+    contract_quality: 41.4
+    developer_ergonomics: 66.1
+    discoverability: 90.0
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.7
   provenance:
     conformance: derived
     contracts:
@@ -409,24 +460,24 @@ score:
     regime: Payments
     regime_id: payments
     score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/privatedao-org/privatedao-org-2026-10-11T112757.png
 security:
 - kind: authentication
-  name: Privatedao Org Authentication
+  name: PrivateDAO Authentication
   slug: privatedao-org-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Privatedao Org Domain Security
+  name: PrivateDAO Domain Security
   slug: privatedao-org-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Privatedao Org Vulnerability Disclosure
+  name: PrivateDAO Vulnerability Disclosure
   slug: privatedao-org-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

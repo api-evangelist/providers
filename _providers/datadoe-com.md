@@ -13,7 +13,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,16 +38,17 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'DataDoe API as documented publicly: 68 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
   name: DataDoe API
   slug: datadoe-com-api
-artifact_total: 14
+artifact_total: 15
 asyncapis:
 - description: ''
   name: Datadoe Com Webhooks
@@ -180,6 +183,14 @@ common:
   url: https://www.datadoe.com/changelog
 created: '2026-11-04'
 description: DataDoe provides an Amazon data and action layer for AI agents, aggregating Seller Central, Vendor Central, and Amazon Ads data into a unified schema. It offers MCP, API, and BigQuery access, enabling AI to read fresh Amazon data and perform actions such as listings, pricing, orders, and ad management. Pricing starts at $97/month with a 14‑day free trial.
+finops:
+- has_sources: true
+  method: derived
+  name: DataDoe Finops
+  primary_unit: ''
+  service_category: ''
+  slug: datadoe-com-finops
+  template: true
 image: https://cdn.prod.website-files.com/69c11bffdcac6281fb169db8/6ae1e9e1de86a90afb7ab846_datadoe-og-2026-10-27.png
 json_schemas:
 - name: GetExportsExportidRawResponse
@@ -210,7 +221,7 @@ modified: '2026-11-04'
 name: DataDoe
 nav: Providers
 network: true
-overview: 'DataDoe is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include DataDoe, Amazon, Artificial Intelligence, MCP, and DataLayer.
+overview: 'DataDoe is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Data Doe, Amazon, Artificial Intelligence, MCP, and Data Layer.
 
 
   The DataDoe catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -218,10 +229,10 @@ overview: 'DataDoe is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
   DataDoe''s developer surface includes documentation, changelog, authentication, getting-started guide, API reference, pricing, engineering blog, and 21 more developer resources.'
 plans:
-- name: Datadoe Com Plans Pricing
+- name: DataDoe Plans Pricing
   plan_count: 1
   slug: datadoe-com-plans-pricing
-random_paper: 6
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -237,21 +248,40 @@ rules:
   slug: datadoe-com-rules
 score:
   band: developing
-  composite: 49.2
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 45.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.03
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 55.3
     contract_governance: 35.6
-    contract_quality: 35.0
+    contract_quality: 35.7
     developer_ergonomics: 52.4
-    discoverability: 57.1
-    operational_transparency: 34.2
+    discoverability: 64.3
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.0
   provenance:
     conformance: first-party
     contracts:
@@ -272,32 +302,33 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Datadoe Com Authentication
+  name: DataDoe Authentication
   slug: datadoe-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Datadoe Com Domain Security
+  name: DataDoe Domain Security
   slug: datadoe-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Datadoe Com Trust Center
+  name: DataDoe Trust Center
   slug: datadoe-com-trust-center
   summary_line: GDPR
 slug: datadoe-com
 tags:
-- DataDoe
+- Data Doe
 - Amazon
 - Artificial Intelligence
 - MCP
-- DataLayer
+- Data Layer
 - Software-as-a-Service
 website: https://datadoe.com/
 ---

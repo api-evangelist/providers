@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 2
-  name: Anjal App Agentic Access
+  name: Anjal Agentic Access
   operation_count: 112
   slug: anjal-app-agentic-access
   summary_line: 112 operations · 61 acting · 2 human-in-the-loop
@@ -137,7 +141,7 @@ apis:
   description: Isolated containers under a tenant. Hand scoped keys to your resellers so their customers cannot see each other.
   name: Anjal Workspaces API
   slug: anjal-app-workspaces-api
-artifact_total: 33
+artifact_total: 45
 asyncapis:
 - description: ''
   name: Anjal App Webhooks
@@ -287,28 +291,94 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://anjal.app/privacy
+- group: commercial
+  href: https://artifacts.apis.io/anjal-app/terms/anjal-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anjal-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anjal-app/privacy/anjal-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anjal-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anjal-app/eligibility/anjal-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anjal-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anjal-app/ai-preferences/anjal-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anjal-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/anjal-app/data-license/anjal-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anjal-app-data-license.yml
 created: '2026-11-01'
 description: Anjal provides email infrastructure designed for AI agents, allowing users to connect their preferred AI (Claude, ChatGPT, Codex, etc.) to manage inboxes on custom domains. It offers multi‑tenant workspaces, secure mail protection with prompt‑injection scanning, and a REST API plus TypeScript SDK for developers to integrate email handling into autonomous agents.
+finops:
+- has_sources: true
+  method: derived
+  name: Anjal Finops
+  primary_unit: ''
+  service_category: ''
+  slug: anjal-app-finops
+  template: true
 image: https://anjal.app/og-image.png?v=2
 json_schemas:
 - name: CadenceStepInput
   property_count: 8
   slug: anjal-app-cadence-step-input
+- name: DnsRecord
+  property_count: 6
+  slug: anjal-app-dns-record
+- name: Domain
+  property_count: 9
+  slug: anjal-app-domain
 - name: DraftInput
   property_count: 9
   slug: anjal-app-draft-input
+- name: Inbox
+  property_count: 12
+  slug: anjal-app-inbox
+- name: LinkedInSearchResult
+  property_count: 7
+  slug: anjal-app-linked-in-search-result
+- name: LinkedInSearch
+  property_count: 11
+  slug: anjal-app-linked-in-search
+- name: LinkedInSessionUtilization
+  property_count: 7
+  slug: anjal-app-linked-in-session-utilization
 - name: LinkedInSignalMatch
   property_count: 12
   slug: anjal-app-linked-in-signal-match
 - name: LinkedInSignal
   property_count: 22
   slug: anjal-app-linked-in-signal
+- name: ListEntry
+  property_count: 5
+  slug: anjal-app-list-entry
+- name: List
+  property_count: 6
+  slug: anjal-app-list
 - name: Message
   property_count: 23
   slug: anjal-app-message
+- name: MetricsResponse
+  property_count: 4
+  slug: anjal-app-metrics-response
 - name: WebhookEvent
   property_count: 0
   slug: anjal-app-webhook-event
+- name: WorkspaceKey
+  property_count: 6
+  slug: anjal-app-workspace-key
+- name: Workspace
+  property_count: 7
+  slug: anjal-app-workspace
 jsonld:
 - class_count: 34
   name: Anjal App Context
@@ -319,21 +389,21 @@ modified: '2026-11-01'
 name: Anjal
 nav: Providers
 network: true
-overview: 'Anjal publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Cadences API, Domains API, and 14 more. Tagged areas include Email, Artificial Intelligence, Agents, Software-as-a-Service, and Email API.
+overview: 'Anjal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Addresses API, Cadences API, Domains API, and 14 more. Tagged areas include Email, Artificial Intelligence, Agents, Software-as-a-Service, and Email API.
 
 
   The Anjal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Anjal''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 24 more developer resources.'
+  Anjal''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 29 more developer resources.'
 plans:
-- name: Anjal App Plans Pricing
+- name: Anjal Plans Pricing
   plan_count: 3
   slug: anjal-app-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 2
-  name: Anjal App Rate Limits
+  name: Anjal Rate Limits
   slug: anjal-app-rate-limits
 rules:
 - authorship: generated
@@ -349,29 +419,52 @@ rules:
     warn: 2
   slug: anjal-app-rules
 scopes:
-- name: Anjal App Scopes
+- name: Anjal Scopes
   scope_count: 0
   slug: anjal-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 53.2
+  band: strong
+  composite: 61.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.51
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 66.9
-    developer_ergonomics: 43.5
-    discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 61.6
+    contract_quality: 71.2
+    developer_ergonomics: 58.9
+    discoverability: 73.2
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -387,21 +480,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Anjal App Authentication
+  name: Anjal Authentication
   slug: anjal-app-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Anjal App Domain Security
+  name: Anjal Domain Security
   slug: anjal-app-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

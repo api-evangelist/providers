@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.9
-  scored_at: '2026-11-06'
+  score: 52.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Cryptotaxedge Com Agentic Access
+  name: cryptotaxedge-com Agentic Access
   operation_count: 1
   slug: cryptotaxedge-com-agentic-access
   summary_line: 1 operation · 1 acting
@@ -58,7 +62,7 @@ apis:
   description: The Classify API from cryptotaxedge-com — 1 operation(s) for classify.
   name: cryptotaxedge-com Classify API
   slug: cryptotaxedge-com-classify-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: agent
   href: https://artifacts.apis.io/cryptotaxedge-com/agentic-access/cryptotaxedge-com-agentic-access.yml
@@ -201,6 +205,14 @@ common:
   url: https://dashboard.cryptotaxedge.com/settings#api
 created: '2026-10-30'
 description: CryptoTaxEdge provides a digital-asset tax classification API that transforms on-chain transaction data into tax-ready categories and treatments. It offers an AI-driven classification engine with confidence scores and reasoning, supporting over 100 blockchains and thousands of protocol rules. The service is available via a REST API and an MCP server, with free tier limits and paid plans for higher volume. Documentation, pricing, and a public OpenAPI spec are hosted on the company site.
+finops:
+- has_sources: true
+  method: derived
+  name: cryptotaxedge-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: cryptotaxedge-com-finops
+  template: true
 image: https://cryptotaxedge.com/logo.png
 json_schemas:
 - name: Classification
@@ -227,13 +239,13 @@ overview: 'cryptotaxedge-com publishes 1 API contract indexed on the [APIs.io](h
 
   cryptotaxedge-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 23 more developer resources.'
 plans:
-- name: Cryptotaxedge Com Plans Pricing
+- name: cryptotaxedge-com Plans Pricing
   plan_count: 5
   slug: cryptotaxedge-com-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Cryptotaxedge Com Rate Limits
+  name: cryptotaxedge-com Rate Limits
   slug: cryptotaxedge-com-rate-limits
 rules:
 - authorship: generated
@@ -249,29 +261,52 @@ rules:
     warn: 1
   slug: cryptotaxedge-com-rules
 scopes:
-- name: Cryptotaxedge Com Scopes
+- name: cryptotaxedge-com Scopes
   scope_count: 0
   slug: cryptotaxedge-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.7
+  band: strong
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.75
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 38
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 66.9
-    developer_ergonomics: 43.3
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 57.1
+    contract_quality: 74.8
+    developer_ergonomics: 63.6
+    discoverability: 83.9
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -288,25 +323,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/cryptotaxedge-com/cryptotaxedge-com-2026-11-03T125714.png
 security:
 - kind: authentication
-  name: Cryptotaxedge Com Authentication
+  name: cryptotaxedge-com Authentication
   slug: cryptotaxedge-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Cryptotaxedge Com Domain Security
+  name: cryptotaxedge-com Domain Security
   slug: cryptotaxedge-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cryptotaxedge Com Vulnerability Disclosure
+  name: cryptotaxedge-com Vulnerability Disclosure
   slug: cryptotaxedge-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

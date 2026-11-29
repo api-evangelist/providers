@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -130,6 +134,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/blackpoint-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/blackpoint/terms/blackpoint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blackpoint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blackpoint/privacy/blackpoint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blackpoint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blackpoint/compliance/blackpoint-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/blackpoint-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/blackpoint/ai-preferences/blackpoint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blackpoint-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/blackpoint/data-license/blackpoint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blackpoint-data-license.yml
 created: '2026-07-17'
 description: Blackpoint Cyber is an Accel-backed cybersecurity company whose CompassOne platform unifies prevention, detection, and response into a single security operations product for MSPs, MSSPs, and enterprises. CompassOne combines managed detection and response (MDR), identity threat detection and response (ITDR), and security posture management, backed by a 24/7 human-led, AI-powered security operations center of threat hunters and incident responders. Capabilities span asset discovery and inventory, endpoint and cloud threat detection, cloud posture and configuration-drift management, vulnerability prioritization, application control, SIEM, and compliance and security-maturity assessment. The CompassOne product API (api.blackpointcyber.com) is gated behind an Auth0 OIDC identity tenant and portal-issued API keys; this API Evangelist profile captures Blackpoint's public identity, security, compliance, and developer surface.
 image: https://blackpointcyber.com/wp-content/uploads/2025/01/opengraph.png
@@ -141,8 +170,8 @@ network: true
 overview: 'Blackpoint is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Managed Detection and Response, MDR, and Security Operations.
 
 
-  Blackpoint''s developer surface includes support, engineering blog, authentication, and 17 more developer resources.'
-random_paper: 7
+  Blackpoint''s developer surface includes support, engineering blog, authentication, and 22 more developer resources.'
+random_paper: 23
 scopes:
 - name: Blackpoint Scopes
   scope_count: 6
@@ -150,9 +179,20 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: emerging
-  composite: 22.4
+  composite: 23.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 21.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.78
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -160,13 +200,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 22.4
+    operational_transparency: 4.8
+  previous_composite: 23.8
   provenance:
     conformance: first-party
   regulatory:
@@ -180,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

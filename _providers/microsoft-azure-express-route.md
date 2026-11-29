@@ -24,43 +24,37 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
-  human_in_the_loop: 0
-  name: Microsoft Azure Express Route Agentic Access
-  operation_count: 7
+- acting_count: 56
+  human_in_the_loop: 1
+  name: Azure ExpressRoute Agentic Access
+  operation_count: 107
   slug: microsoft-azure-express-route-agentic-access
-  summary_line: 7 operations · 3 acting
-api_count: 2
+  summary_line: 107 operations · 56 acting · 1 human-in-the-loop
+api_count: 3
 apis:
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: ExpressRoute Circuits operations
-  name: Azure ExpressRoute Circuits API
-  slug: microsoft-azure-express-route-expressroute-circuits-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: Operations operations
-  name: Azure ExpressRoute Operations API
-  slug: microsoft-azure-express-route-operations-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The BgpServiceCommunities API from Azure ExpressRoute — 1 operation(s) for bgpservicecommunities.
@@ -201,7 +195,12 @@ apis:
   description: The ServiceEndpointPolicyDefinitions API from Azure ExpressRoute — 2 operation(s) for serviceendpointpolicydefinitions.
   name: Azure ExpressRoute Service Endpoint Policy Definitions API
   slug: microsoft-azure-express-route-serviceendpointpolicydefinitions-api
-artifact_total: 47
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The ExpressRoute Circuits API from Azure ExpressRoute — 7 operation(s) for expressroute circuits.
+  name: Azure ExpressRoute ExpressRoute Circuits API
+  slug: microsoft-azure-express-route-expressroute-circuits-api
+artifact_total: 106
 collections:
 - collection_type: open
   name: Azure ExpressRoute REST ExpressRoute Circuits API
@@ -213,6 +212,20 @@ collections:
   name: Azure ExpressRoute REST API
   slug: open-microsoft-azure-express-route
 common:
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-express-route/cli/microsoft-azure-express-route-cli.yml
+  title: ''
+  type: CLI
+  url: cli/microsoft-azure-express-route-cli.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://azure.status.microsoft/en-us/status
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-express-route/lifecycle/microsoft-azure-express-route-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-azure-express-route-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-express-route/json-ld/microsoft-azure-express-route-context.jsonld
   title: ''
@@ -393,27 +406,232 @@ common:
   title: ''
   type: LlmsText
   url: https://portal.azure.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-express-route/terms/microsoft-azure-express-route-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-azure-express-route-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-express-route/compliance/microsoft-azure-express-route-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-azure-express-route-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-express-route/eligibility/microsoft-azure-express-route-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-azure-express-route-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-azure-express-route/ai-preferences/microsoft-azure-express-route-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-azure-express-route-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-express-route/data-license/microsoft-azure-express-route-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-azure-express-route-data-license.yml
 created: '2026-03-13'
 description: Azure ExpressRoute lets you create private connections between Azure datacenters and infrastructure on your premises or in a colocation environment. The REST API enables management of circuits, peering, route filters, and ExpressRoute Global Reach for cross-premises connectivity.
 finops:
 - has_sources: false
   method: generated
-  name: Microsoft Azure Express Route Finops
+  name: Azure ExpressRoute Finops
   primary_unit: request
   service_category: API
   slug: microsoft-azure-express-route-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/microsoft-azure-express-route.png
 json_schemas:
+- name: AuthorizationListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-authorization-list-result
+- name: BgpServiceCommunityListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-bgp-service-community-list-result
+- name: ExpressRouteAuthorizationKey
+  property_count: 1
+  slug: microsoft-azure-express-route-express-route-authorization-key
+- name: ExpressRouteCircuitAuthorization
+  property_count: 5
+  slug: microsoft-azure-express-route-express-route-circuit-authorization
+- name: ExpressRouteCircuitConnectionListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-circuit-connection-list-result
+- name: ExpressRouteCircuitConnection
+  property_count: 5
+  slug: microsoft-azure-express-route-express-route-circuit-connection
+- name: ExpressRouteCircuitListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-circuit-list-result
+- name: ExpressRouteCircuitPeeringListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-circuit-peering-list-result
+- name: ExpressRouteCircuitPeering
+  property_count: 5
+  slug: microsoft-azure-express-route-express-route-circuit-peering
+- name: ExpressRouteCircuit
+  property_count: 8
+  slug: microsoft-azure-express-route-express-route-circuit
+- name: ExpressRouteCircuitStats
+  property_count: 4
+  slug: microsoft-azure-express-route-express-route-circuit-stats
+- name: ExpressRouteCircuitsArpTableListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-circuits-arp-table-list-result
+- name: ExpressRouteCircuitsRoutesTableListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-circuits-routes-table-list-result
+- name: ExpressRouteCircuitsRoutesTableSummaryListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-circuits-routes-table-summary-list-result
+- name: ExpressRouteCrossConnectionListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-cross-connection-list-result
+- name: ExpressRouteCrossConnectionPeeringList
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-cross-connection-peering-list
+- name: ExpressRouteCrossConnectionPeering
+  property_count: 4
+  slug: microsoft-azure-express-route-express-route-cross-connection-peering
+- name: ExpressRouteCrossConnection
+  property_count: 7
+  slug: microsoft-azure-express-route-express-route-cross-connection
+- name: ExpressRouteCrossConnectionsRoutesTableSummaryListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-cross-connections-routes-table-summary-list-result
+- name: ExpressRoute Lag Authorization List Result
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-lag-authorization-list-result
+- name: ExpressRoute Lag Authorization
+  property_count: 5
+  slug: microsoft-azure-express-route-express-route-lag-authorization
+- name: ExpressRoute LAG Link List Result
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-lag-link-list-result
+- name: ExpressRouteLagLink
+  property_count: 5
+  slug: microsoft-azure-express-route-express-route-lag-link
+- name: ExpressRoute LAG List Result
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-lag-list-result
+- name: ExpressRoute LAG Member List Result
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-lag-member-list-result
+- name: ExpressRouteLagMember
+  property_count: 5
+  slug: microsoft-azure-express-route-express-route-lag-member
+- name: ExpressRoute LAG
+  property_count: 8
+  slug: microsoft-azure-express-route-express-route-lag
+- name: ExpressRouteLag Update Tags or Identity Request
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-lag-update-tags-or-identity-request
+- name: ExpressRouteLinkFailoverAllTestsDetails
+  property_count: 10
+  slug: microsoft-azure-express-route-express-route-link-failover-all-tests-details
+- name: ExpressRouteLinkFailoverSingleTestDetails
+  property_count: 10
+  slug: microsoft-azure-express-route-express-route-link-failover-single-test-details
+- name: ExpressRouteLinkFailoverStopApiParameters
+  property_count: 4
+  slug: microsoft-azure-express-route-express-route-link-failover-stop-api-parameters
+- name: ExpressRouteLink List Result
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-link-list-result
+- name: ExpressRouteLink
+  property_count: 4
+  slug: microsoft-azure-express-route-express-route-link
+- name: ExpressRoute Port Authorization List Result
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-port-authorization-list-result
+- name: ExpressRoute Port Authorization
+  property_count: 5
+  slug: microsoft-azure-express-route-express-route-port-authorization
+- name: ExpressRoute Port List Result
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-port-list-result
+- name: ExpressRoute Port
+  property_count: 8
+  slug: microsoft-azure-express-route-express-route-port
+- name: ExpressRoutePorts Location List Result
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-ports-location-list-result
+- name: ExpressRoutePorts Peering Location
+  property_count: 6
+  slug: microsoft-azure-express-route-express-route-ports-location
+- name: ExpressRouteProviderPortListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-provider-port-list-result
+- name: ExpressRouteProviderPort
+  property_count: 7
+  slug: microsoft-azure-express-route-express-route-provider-port
+- name: ExpressRouteServiceProviderListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-express-route-service-provider-list-result
+- name: GenerateExpressRouteLagsLOARequest
+  property_count: 2
+  slug: microsoft-azure-express-route-generate-express-route-lags-loarequest
+- name: GenerateExpressRouteLagsLOAResult
+  property_count: 1
+  slug: microsoft-azure-express-route-generate-express-route-lags-loaresult
+- name: GenerateExpressRoutePortsLOARequest
+  property_count: 1
+  slug: microsoft-azure-express-route-generate-express-route-ports-loarequest
+- name: GenerateExpressRoutePortsLOAResult
+  property_count: 1
+  slug: microsoft-azure-express-route-generate-express-route-ports-loaresult
+- name: MigrateExpressRouteCircuitHealthCheckResponse
+  property_count: 9
+  slug: microsoft-azure-express-route-migrate-express-route-circuit-health-check-response
+- name: MigrateExpressRouteCircuitRequest
+  property_count: 3
+  slug: microsoft-azure-express-route-migrate-express-route-circuit-request
+- name: MigrateExpressRouteCircuitValidateAndHealthCheckRequest
+  property_count: 2
+  slug: microsoft-azure-express-route-migrate-express-route-circuit-validate-and-health-check-request
 - name: OperationList
   property_count: 2
   slug: microsoft-azure-express-route-operation-list
+- name: PeerExpressRouteCircuitConnectionListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-peer-express-route-circuit-connection-list-result
+- name: PeerExpressRouteCircuitConnection
+  property_count: 5
+  slug: microsoft-azure-express-route-peer-express-route-circuit-connection
 - name: ResourceList
   property_count: 2
   slug: microsoft-azure-express-route-resource-list
 - name: Resource
   property_count: 6
   slug: microsoft-azure-express-route-resource
+- name: RouteFilterListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-route-filter-list-result
+- name: RouteFilterRuleListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-route-filter-rule-list-result
+- name: RouteFilterRule
+  property_count: 5
+  slug: microsoft-azure-express-route-route-filter-rule
+- name: RouteFilter
+  property_count: 7
+  slug: microsoft-azure-express-route-route-filter
+- name: ServiceEndpointPolicyDefinitionListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-service-endpoint-policy-definition-list-result
+- name: ServiceEndpointPolicyDefinition
+  property_count: 5
+  slug: microsoft-azure-express-route-service-endpoint-policy-definition
+- name: ServiceEndpointPolicyListResult
+  property_count: 2
+  slug: microsoft-azure-express-route-service-endpoint-policy-list-result
+- name: ServiceEndpointPolicy
+  property_count: 8
+  slug: microsoft-azure-express-route-service-endpoint-policy
+- name: TagsObject
+  property_count: 1
+  slug: microsoft-azure-express-route-tags-object
 jsonld:
 - class_count: 5
   name: Microsoft Azure Express Route Context
@@ -424,59 +642,76 @@ modified: '2026-09-16'
 name: Azure ExpressRoute
 nav: Providers
 network: true
-overview: 'Azure ExpressRoute publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Circuits API, Operations API, Bgp Service Communities API, and 27 more. Tagged areas include ExpressRoute, Hybrid Network, Private Connectivity, and WAN.
+overview: 'Azure ExpressRoute publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Bgp Service Communities API, Express Route Circuit Arp Table API, Express Route Circuit Authorizations API, and 26 more. Tagged areas include Express Route, Hybrid Network, Private Connectivity, and WAN.
 
 
   The Azure ExpressRoute catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure ExpressRoute''s developer surface includes changelog, engineering blog, getting-started guide, documentation, authentication, developer portal, pricing, and 32 more developer resources.'
+  Azure ExpressRoute''s developer surface includes CLI, changelog, engineering blog, getting-started guide, documentation, authentication, developer portal, and 40 more developer resources.'
 plans:
-- name: Microsoft Azure Express Route Plans Pricing
+- name: Azure ExpressRoute Plans Pricing
   plan_count: 3
   slug: microsoft-azure-express-route-plans-pricing
-random_paper: 5
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Microsoft Azure Express Route Rate Limits
+  name: Azure ExpressRoute Rate Limits
   slug: microsoft-azure-express-route-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 88
+  effective_rule_count: 100
   extends:
   - spectral:oas
   name: Azure ExpressRoute API Rules
-  rule_count: 47
+  rule_count: 59
   severity_counts:
-    error: 40
+    error: 48
     hint: 0
     info: 1
-    warn: 6
+    warn: 10
   slug: microsoft-azure-express-route-rules
 scopes:
-- name: Microsoft Azure Express Route Scopes
+- name: Azure ExpressRoute Scopes
   scope_count: 1
   slug: microsoft-azure-express-route-scopes
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 56.3
+  composite: 63.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 57.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.39
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 63.8
+    artifact_dirs: 40
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.3
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 17.1
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 55.2
-    developer_ergonomics: 57.1
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 39.2
+    contract_quality: 61.0
+    developer_ergonomics: 64.3
+    discoverability: 82.1
+    operational_transparency: 50.0
+  previous_composite: 63.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -484,7 +719,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 31
+      total: 64
     mcp: derived
   regulatory:
     applies: true
@@ -492,33 +727,33 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/microsoft-azure-express-route/microsoft-azure-express-route-2026-06-20T185415.png
 security:
 - kind: authentication
-  name: Microsoft Azure Express Route Authentication
+  name: Azure ExpressRoute Authentication
   slug: microsoft-azure-express-route-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Microsoft Azure Express Route Domain Security
+  name: Azure ExpressRoute Domain Security
   slug: microsoft-azure-express-route-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Microsoft Azure Express Route Vulnerability Disclosure
+  name: Azure ExpressRoute Vulnerability Disclosure
   slug: microsoft-azure-express-route-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Microsoft Azure Express Route Trust Center
+  name: Azure ExpressRoute Trust Center
   slug: microsoft-azure-express-route-trust-center
   summary_line: GDPR
 slug: microsoft-azure-express-route
 tags:
-- ExpressRoute
+- Express Route
 - Hybrid Network
 - Private Connectivity
 - WAN

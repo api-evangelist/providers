@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.4
-  scored_at: '2026-11-06'
+  score: 52.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 3
@@ -134,6 +138,7 @@ apis:
   slug: fusio-firewall-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
+  conformant_ops: 1
   description: The form API from Fusio — 4 operation(s) for form.
   name: Fusio Form API
   slug: fusio-form-api
@@ -149,6 +154,7 @@ apis:
   slug: fusio-grant-api
 - baseURL: https://demo.fusio-project.org
   baseurl_source: declared
+  conformant_ops: 1
   description: The identity API from Fusio — 7 operation(s) for identity.
   name: Fusio Identity API
   slug: fusio-identity-api
@@ -535,6 +541,16 @@ common:
   title: ''
   type: SDKs
   url: https://docs.fusio-project.org/docs/backend/development/sdk
+- group: commercial
+  href: https://artifacts.apis.io/fusio/terms/fusio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fusio-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/fusio/data-license/fusio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fusio-data-license.yml
 created: '2026-03-16'
 description: 'Fusio is Apache-2.0, self-hosted API management from apioo (Christoph Kappestein, Germany). An operator installs it and builds APIs inside it: an operation binds an HTTP method and path to an action (SQL, HTTP, MongoDB, Elasticsearch, an LLM agent, or code running in a JavaScript, Python, Java or PHP worker) and a TypeSchema-defined request and response shape. Every instance then generates its own machine-readable contract live - OpenAPI 3.0.3, OpenRPC 1.3.0 and TypeAPI - and serves an RFC 9727 api-catalog, RFC 8414 and RFC 9728 OAuth metadata, OpenID Connect discovery and an RFC 9116 security.txt out of the box. It ships its own OAuth2 authorization server, an Angular developer portal, a rate-limiting and monetization layer, a webhook and trigger system, and an MCP server that turns every published operation into an agent tool. There is no vendor-hosted tier and no pricing: the software is the product.'
 features:
@@ -1081,18 +1097,18 @@ modified: '2026-09-16'
 name: Fusio
 nav: Providers
 network: true
-overview: 'Fusio publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Action API, Agent API, and 40 more. Tagged areas include API Management, Open Source, REST API, API Gateway, and Developer Portal.
+overview: 'Fusio publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Account API, Action API, Agent API, and 40 more. Tagged areas include API Management, Open Source, REST API, API Gateway, and Developer Portal.
 
 
   The Fusio catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Fusio''s developer surface includes CLI, sandbox, changelog, API reference, authentication, documentation, getting-started guide, and 49 more developer resources.'
+  Fusio''s developer surface includes CLI, sandbox, changelog, API reference, authentication, documentation, getting-started guide, and 51 more developer resources.'
 plans:
 - name: Fusio Plans Pricing
   plan_count: 0
   slug: fusio-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Fusio Rate Limits
@@ -1117,9 +1133,31 @@ scopes:
   summary_line: 58 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 59.4
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: base
+      contribution: -0.7
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 57.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.98
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 44
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
@@ -1127,16 +1165,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 35.6
     contract_quality: 73.5
     developer_ergonomics: 80.4
-    discoverability: 73.3
-    operational_transparency: 71.1
+    discoverability: 83.3
+    operational_transparency: 66.7
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 59.4
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1153,8 +1191,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

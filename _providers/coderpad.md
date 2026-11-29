@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Coderpad Agentic Access
+  name: CoderPad Agentic Access
   operation_count: 47
   slug: coderpad-agentic-access
   summary_line: 47 operations · 18 acting
@@ -52,63 +56,222 @@ apis:
   baseurl_source: declared
   description: Information about the account the API key belongs to.
   name: CoderPad Account API
+  phrasing_intents:
+  - id: getQuota
+    intent: Check my pad quota
+    question: How many pads do I have left in my billing cycle?
+  - id: getUser
+    intent: Get the user behind my API key
+    question: Which user does my API key belong to?
+  phrasing_ops: 2
   slug: coderpad-account-api
 - baseURL: https://screen.coderpad.io/assessment/api
   baseurl_source: declared
   description: The Campaigns API from CoderPad — 4 operation(s) for campaigns.
   name: CoderPad Campaigns API
+  phrasing_intents:
+  - id: campaigns
+    intent: List test campaigns
+    question: Which coding tests have been created for our team?
+  - id: createCampaign
+    intent: Create a test campaign
+    question: How do I create a new coding test campaign?
+  - id: campaign
+    intent: Get a test campaign
+    question: What questions and settings does a test campaign have?
+  - id: send
+    intent: Send an invitation to a test
+    question: How do I invite a candidate to take a coding test?
+  - id: campaignInsights
+    intent: Get test campaign insights
+    question: What statistics does a test campaign have?
+  phrasing_ops: 5
   slug: coderpad-campaigns-api
 - baseURL: https://screen.coderpad.io/assessment/api
   baseurl_source: declared
   description: The Me API from CoderPad — 1 operation(s) for me.
   name: CoderPad Me API
+  phrasing_intents:
+  - id: me
+    intent: Get the user behind the API token
+    question: Which user does this API key belong to?
+  phrasing_ops: 1
   slug: coderpad-me-api
 - baseURL: https://app.coderpad.io/api
   baseurl_source: declared
   description: Information about your organization, its users and its usage. Requires an organization account.
   name: CoderPad Organization API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Get my organization and its teams
+    question: Which child organizations and teams belong to my CoderPad organization?
+  - id: listOrganizationPads
+    intent: List pads across my organization
+    question: Which pads have been created by users in my organization?
+  - id: listOrganizationQuestions
+    intent: List published questions in my organization
+    question: What questions has my organization published for coding interviews?
+  - id: getOrganizationStats
+    intent: Get pad usage stats for my organization
+    question: How many pads has each user in my organization created?
+  - id: listOrganizationUsers
+    intent: Look up a user in my organization
+    question: Can I find a specific user in my organization by email?
+  phrasing_ops: 5
   slug: coderpad-organization-api
 - baseURL: https://app.coderpad.io/api
   baseurl_source: declared
   description: The language environments of a pad, including their files.
   name: CoderPad Pad environments API
+  phrasing_intents:
+  - id: getPadEnvironment
+    intent: Get a pad environment and its files
+    question: Can I read the current contents of a pad environment?
+  phrasing_ops: 1
   slug: coderpad-pad-environments-api
 - baseURL: https://app.coderpad.io/api
   baseurl_source: declared
   description: A pad is a live interview or take-home session.
   name: CoderPad Pads API
+  phrasing_intents:
+  - id: listPads
+    intent: List my interview pads
+    question: Which pads do I have access to?
+  - id: createPad
+    intent: Create an interview pad
+    question: How do I create a new interview pad?
+  - id: getPad
+    intent: Get an interview pad's state
+    question: What is the current state of a pad?
+  - id: updatePad
+    intent: End, delete or update a pad
+    question: Can I end or delete a pad I no longer need?
+  - id: listPadEvents
+    intent: List events on a pad
+    question: Who joined or left a pad, and when?
+  phrasing_ops: 5
   slug: coderpad-pads-api
 - baseURL: https://app.coderpad.io/api
   baseurl_source: declared
   description: The starter code of a question that can be taken in several languages or project templates. A question with variants has no language of its own; each variant carries one.
   name: CoderPad Question variants API
+  phrasing_intents:
+  - id: listQuestionVariants
+    intent: List the variants of a question
+    question: What variants exist for a given question?
+  - id: createQuestionVariant
+    intent: Add a language or project template variant
+    question: How do I add a new language variant to a question?
+  - id: getQuestionVariant
+    intent: Retrieve a question variant
+    question: How do I fetch one variant of a question?
+  - id: updateQuestionVariant
+    intent: Update a question variant
+    question: How do I change the language of an existing variant?
+  - id: deleteQuestionVariant
+    intent: Delete a question variant
+    question: How do I remove a variant from a question?
+  phrasing_ops: 5
   slug: coderpad-question-variants-api
 - baseURL: https://app.coderpad.io/api
   baseurl_source: declared
   description: Questions from your question bank, which you can use to start pads.
   name: CoderPad Questions API
+  phrasing_intents:
+  - id: listQuestions
+    intent: List my published interview questions
+    question: Which questions have I published that candidates can answer?
+  - id: createQuestion
+    intent: Create a question for my question bank
+    question: How do I add a reusable coding question to my question bank?
+  - id: getQuestion
+    intent: Retrieve a question
+    question: What are the details of one question in my bank?
+  - id: updateQuestion
+    intent: Update a question
+    question: How do I change the instructions on a question I already created?
+  - id: deleteQuestion
+    intent: Delete a question
+    question: How do I remove a question from my question bank?
+  - id: questions
+    intent: List questions via the v1.1 API
+    question: Can I list questions by difficulty, language or domain using the v1.1 API?
+  - id: postV11Questions
+    intent: Create a question via the v1.1 API
+    question: How do I create a question through the v1.1 questions endpoint?
+  - id: question
+    intent: Get a question via the v1.1 API
+    question: Can I fetch one question's details through the v1.1 API?
+  phrasing_ops: 10
   slug: coderpad-questions-api
 - baseURL: https://screen.coderpad.io/assessment/api
   baseurl_source: declared
   description: The TemporaryFile API from CoderPad — 1 operation(s) for temporaryfile.
   name: CoderPad Temporary File API
+  phrasing_intents:
+  - id: upload
+    intent: Upload a file for a temporary file
+    question: How do I upload a file to use in a temporary file reference?
+  phrasing_ops: 1
   slug: coderpad-temporaryfile-api
 - baseURL: https://screen.coderpad.io/assessment/api
   baseurl_source: declared
   description: The Tests API from CoderPad — 8 operation(s) for tests.
   name: CoderPad Tests API
+  phrasing_intents:
+  - id: testsStatus
+    intent: List test sessions
+    question: Which coding test sessions were sent to candidates?
+  - id: testStatus
+    intent: Get one test session status
+    question: Has a specific candidate completed their coding test?
+  - id: delete
+    intent: Delete a test session
+    question: Can I delete a test session I sent by mistake?
+  - id: cancel
+    intent: Cancel a test invitation
+    question: Can I cancel an invitation to a coding test?
+  - id: resend
+    intent: Resend a test invitation
+    question: Can I resend a coding test invitation to a candidate?
+  - id: aiAssistConversations
+    intent: Get AI assistant conversations for a question
+    question: Did the candidate use the AI assistant while answering a question?
+  - id: playbackEvents
+    intent: Get a question's playback events
+    question: What did the candidate type and run while answering a question?
+  - id: candidateProject
+    intent: Download a candidate's project for a question
+    question: Can I download the candidate's project with their changes?
+  phrasing_ops: 9
   slug: coderpad-tests-api
 - baseURL: https://screen.coderpad.io/assessment/api
   baseurl_source: declared
   description: The Webhook API from CoderPad — 1 operation(s) for webhook.
   name: CoderPad Webhook API
+  phrasing_intents:
+  - id: getWebhook
+    intent: Get the webhook URL
+    question: Where is my CoderPad webhook URL?
+  - id: subscribe
+    intent: Subscribe to test status changes
+    question: How do I get notified when a test status changes?
+  - id: unsubscribe
+    intent: Unsubscribe the webhook
+    question: How do I stop receiving test status change notifications?
+  phrasing_ops: 3
   slug: coderpad-webhook-api
-artifact_total: 58
+artifact_total: 59
 asyncapis:
 - description: ''
   name: Coderpad Webhooks
   slug: coderpad-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/coderpad/capabilities/coderpad-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/coderpad-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/coderpad/well-known/coderpad-status-security.txt
   title: ''
@@ -273,8 +436,46 @@ common:
   title: ''
   type: Support
   url: https://coderpad.io/contact/support/
+- group: commercial
+  href: https://artifacts.apis.io/coderpad/terms/coderpad-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coderpad-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coderpad/privacy/coderpad-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coderpad-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coderpad/compliance/coderpad-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/coderpad-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/coderpad/eligibility/coderpad-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coderpad-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coderpad/ai-preferences/coderpad-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coderpad-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coderpad/data-license/coderpad-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coderpad-data-license.yml
 created: '2026-10-27'
 description: CoderPad provides an AI‑ready technical assessment platform that enables companies to create, conduct, and evaluate coding interviews and screening tests. It supports real‑time collaborative coding, AI‑assisted candidate assistance, and integrates with hiring workflows. The service offers features such as interview templates, automated scoring, and detailed analytics to help technical hiring teams evaluate candidates efficiently and fairly across all stages of the hiring process.
+finops:
+- has_sources: true
+  method: derived
+  name: CoderPad Finops
+  primary_unit: seat
+  service_category: ''
+  slug: coderpad-finops
+  template: false
 image: https://coderpad.io/wp-content/uploads/2024/01/coderpad-hire-better-candidates-faster-opengraph-image.png
 json_schemas:
 - name: ai_assist_conversations
@@ -392,18 +593,18 @@ modified: '2026-10-27'
 name: CoderPad
 nav: Providers
 network: true
-overview: 'CoderPad publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Campaigns API, Me API, and 8 more. Tagged areas include Company, Artificial Intelligence, Hiring, Technical Assessment, and InterviewPlatform.
+overview: 'CoderPad publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account API, Campaigns API, Me API, and 8 more. Tagged areas include Company, Artificial Intelligence, Hiring, Technical Assessment, and Interview Platform.
 
 
   The CoderPad catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  CoderPad''s developer surface includes sandbox, changelog, getting-started guide, authentication, documentation, engineering blog, pricing, and 29 more developer resources.'
+  CoderPad''s developer surface includes sandbox, changelog, getting-started guide, authentication, documentation, engineering blog, pricing, and 36 more developer resources.'
 plans:
-- name: Coderpad Plans Pricing
+- name: CoderPad Plans Pricing
   plan_count: 7
   slug: coderpad-plans-pricing
-random_paper: 18
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -418,30 +619,47 @@ rules:
     warn: 15
   slug: coderpad-rules
 score:
-  band: strong
-  composite: 54.8
+  band: exemplar
+  composite: 70.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.14
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 69.8
+    artifact_dirs: 40
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 1.2
   facets:
-    access_clarity: 65.8
+    access_clarity: 100.0
     contract_governance: 35.6
-    contract_quality: 77.5
-    developer_ergonomics: 31.5
-    discoverability: 65.2
-    operational_transparency: 31.6
+    contract_quality: 79.5
+    developer_ergonomics: 49.4
+    discoverability: 76.8
+    operational_transparency: 50.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 64.8
+  previous_composite: 68.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -463,29 +681,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/coderpad/coderpad-2026-11-03T124727.png
 security:
 - kind: authentication
-  name: Coderpad Authentication
+  name: CoderPad Authentication
   slug: coderpad-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Coderpad Domain Security
+  name: CoderPad Domain Security
   slug: coderpad-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Coderpad Vulnerability Disclosure
+  name: CoderPad Vulnerability Disclosure
   slug: coderpad-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Coderpad Trust Center
+  name: CoderPad Trust Center
   slug: coderpad-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 3
@@ -502,6 +720,6 @@ tags:
 - Artificial Intelligence
 - Hiring
 - Technical Assessment
-- InterviewPlatform
+- Interview Platform
 website: https://coderpad.io/
 ---

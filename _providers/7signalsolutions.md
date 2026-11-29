@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.2
-  scored_at: '2026-11-06'
+  score: 54.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Remote, OAuth-protected Model Context Protocol server that lets Claude, ChatGPT, Microsoft Copilot and other agents query 7SIGNAL Wi-Fi telemetry and Eyeris AI analysis in natural language. The endpoi
@@ -345,12 +349,32 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/7signalsolutions/terms/7signalsolutions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/7signalsolutions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/7signalsolutions/privacy/7signalsolutions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/7signalsolutions-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/7signalsolutions/eligibility/7signalsolutions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/7signalsolutions-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/7signalsolutions/data-license/7signalsolutions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/7signalsolutions-data-license.yml
 created: '2026-09-05'
 description: 7SIGNAL is an enterprise wireless and wired network experience monitoring platform, headquartered in Independence, Ohio, that measures Wi-Fi and network performance from the client's point of view using vendor-agnostic Sapphire Eye hardware sensors and Mobile Eye software agents installed on endpoints. The 7SIGNAL Platform exposes a public REST API gateway at api-v2.7signal.com covering agents and sensors, locations, service areas, networks and access points, time-series KPIs, on-demand tests (ping, traceroute, iPerf3, speedtest, MOS, packet capture), RF scans, impact and experience scores, alert rules and incidents with email/webhook/ServiceNow delivery, and Eyeris AI analysis over Server-Sent Events. It also publishes a remote, OAuth-protected MCP server so Claude, ChatGPT and Copilot agents can query live Wi-Fi telemetry in natural language.
 finops:
 - has_sources: true
   method: derived
-  name: 7Signalsolutions Finops
+  name: 7SIGNAL Finops
   primary_unit: ''
   service_category: ''
   slug: 7signalsolutions-finops
@@ -365,21 +389,21 @@ modified: '2026-10-06'
 name: 7SIGNAL
 nav: Providers
 network: true
-overview: '7SIGNAL publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Adapter Driver Report API, Alert Rules API, and 30 more. Tagged areas include Wireless Network Monitoring, Wi-Fi Experience Monitoring, Digital Experience Monitoring, Network Performance Monitoring, and Network Observability.
+overview: '7SIGNAL publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Access API, Adapter Driver Report API, Alert Rules API, and 30 more. Tagged areas include Wireless Network Monitoring, Wi-Fi Experience Monitoring, Digital Experience Monitoring, Network Performance Monitoring, and Network Observability.
 
 
   The 7SIGNAL catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  7SIGNAL''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  7SIGNAL''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
-- name: 7Signalsolutions Plans Pricing
+- name: 7SIGNAL Plans Pricing
   plan_count: 0
   slug: 7signalsolutions-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: 7Signalsolutions Rate Limits
+  name: 7SIGNAL Rate Limits
   slug: 7signalsolutions-rate-limits
 rules:
 - authorship: generated
@@ -395,15 +419,32 @@ rules:
     warn: 16
   slug: 7signalsolutions-rules
 scopes:
-- name: 7Signalsolutions Scopes
+- name: 7SIGNAL Scopes
   scope_count: 10
   slug: 7signalsolutions-scopes
   summary_line: 10 scopes · clientCredentials/authorization_code
 score:
   band: strong
-  composite: 57.6
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.97
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -411,12 +452,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 55.3
     contract_governance: 31.8
     contract_quality: 58.4
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -424,7 +465,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 57.6
+  previous_composite: 57.0
   provenance:
     conformance: first-party
     contracts:
@@ -439,9 +480,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -449,11 +490,11 @@ score:
 screenshot: https://apis.io/screenshots/7signalsolutions/7signalsolutions-2026-10-11T092305.png
 security:
 - kind: authentication
-  name: 7Signalsolutions Authentication
+  name: 7SIGNAL Authentication
   slug: 7signalsolutions-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: 7Signalsolutions Domain Security
+  name: 7SIGNAL Domain Security
   slug: 7signalsolutions-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

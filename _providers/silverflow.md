@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 42.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://eu-west-1.api.silverflow.com/v1
@@ -463,6 +467,11 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/silverflow-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/silverflow/privacy/silverflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/silverflow-privacy-policy.yml
 created: '2026-08-27'
 description: Silverflow is an Amsterdam-based cloud-native card processing platform that connects acquirers, payment service providers, payment facilitators and merchants directly to the card networks (Visa, Mastercard, Amex, Discover, Diners, Maestro, Bancontact) through a single REST API. Founded in 2019, the company replaces legacy acquiring processor infrastructure with a contract-first, OpenAPI 3.0-described platform covering merchant and acceptor onboarding, 3-D Secure and BEP authentication, processor and network tokenization, authorization, clearing and settlement, incremental authorizations, reversals, refunds and payouts, terminal-to-cloud POS charges, ATM card management, dispute and chargeback handling, fraud notifications, transaction risk assessment, interchange and scheme-fee estimation, and a full reconciliation and reporting suite. The Silverflow API exposes 137 operations across 101 paths, emits 31 CloudEvents 1.0 webhook notifications through an event-subscription surface,
   and publishes a sandbox with amount-driven authorization test scenarios.
@@ -480,18 +489,18 @@ modified: '2026-08-27'
 name: Silverflow
 nav: Providers
 network: true
-overview: 'Silverflow publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including 3DS Authentication API, Agents API, AMMF Submission Events API, and 47 more. Tagged areas include Payments, Card Processing, Acquiring, Financial Services, and Tokenization.
+overview: 'Silverflow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including 3DS Authentication API, Agents API, AMMF Submission Events API, and 47 more. Tagged areas include Payments, Card Processing, Acquiring, Financial Services, and Tokenization.
 
 
   The Silverflow catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Silverflow''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 28 more developer resources.'
+  Silverflow''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 29 more developer resources.'
 plans:
 - name: Silverflow Plans Pricing
   plan_count: 0
   slug: silverflow-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Silverflow Rate Limits
@@ -511,22 +520,39 @@ rules:
   slug: silverflow-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.03
+      facet: regulatory
+      mean: 19.5
+      score: 33.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 52.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.05
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 67.6
+    contract_quality: 68.2
     developer_ergonomics: 66.1
-    discoverability: 73.2
-    operational_transparency: 57.9
+    discoverability: 83.9
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -535,7 +561,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 53.5
+  previous_composite: 57.0
   provenance:
     conformance: derived
     contracts:
@@ -551,8 +577,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

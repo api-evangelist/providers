@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.7
-  scored_at: '2026-11-06'
+  score: 0.6
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - description: RealPage's integration marketplace and partner API surface offering standardised APIs across RealPage products for ATS-like data exchange, property data, residents, leases, and financials. Access is p
@@ -171,6 +175,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/realpage/
+- group: commercial
+  href: https://artifacts.apis.io/realpage/terms/realpage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/realpage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/realpage/privacy/realpage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/realpage-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/realpage/eligibility/realpage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/realpage-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/realpage/ai-preferences/realpage-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/realpage-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/realpage/data-license/realpage-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/realpage-data-license.yml
 coverage:
   checked: '2026-10-20'
   detail: developer.realpage.com publicly lists 16 AppPartner APIs (Accounts Payable v2, Knock API, Resident Management, Units...) as route names only, with route-level docs and credentials behind AppPartner vendor registration at /get-started, so no contract was published or generatable.
@@ -188,7 +217,7 @@ description: RealPage is a multifamily and rental-housing software company offer
 finops:
 - has_sources: false
   method: generated
-  name: Realpage Finops
+  name: RealPage Finops
   primary_unit: ''
   service_category: API
   slug: realpage-finops
@@ -202,44 +231,56 @@ network: true
 overview: 'RealPage is listed with 11 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Property Management, Multifamily, Rental Housing, Revenue Management, and Leasing.
 
 
-  RealPage''s developer surface includes engineering blog, API reference, signup flow, training material, support, and 17 more developer resources.'
+  RealPage''s developer surface includes engineering blog, API reference, signup flow, training material, support, and 22 more developer resources.'
 plans:
-- name: Realpage Plans Pricing
+- name: RealPage Plans Pricing
   plan_count: 1
   slug: realpage-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 2
-  name: Realpage Rate Limits
+  name: RealPage Rate Limits
   slug: realpage-rate-limits
 score:
-  band: emerging
-  composite: 18.5
+  band: thin
+  composite: 26.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 24.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.48
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 25.0
-    discoverability: 63.4
-    operational_transparency: 13.2
-  previous_composite: 25.3
+    developer_ergonomics: 33.3
+    discoverability: 64.3
+    operational_transparency: 19.0
+  previous_composite: 26.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -247,11 +288,11 @@ score:
 screenshot: https://apis.io/screenshots/realpage/realpage-2026-06-20T192646.png
 security:
 - kind: domain-security
-  name: Realpage Domain Security
+  name: RealPage Domain Security
   slug: realpage-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Realpage Vulnerability Disclosure
+  name: RealPage Vulnerability Disclosure
   slug: realpage-vulnerability-disclosure
   summary_line: no policy recorded
 slug: realpage

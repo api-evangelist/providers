@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Dibind Com Agentic Access
+  name: Dibblee Industries Agentic Access
   operation_count: 7
   slug: dibind-com-agentic-access
   summary_line: 7 operations
@@ -59,16 +63,23 @@ apis:
   slug: dibind-com-duty-api
 - baseURL: https://daitk-tic.dibind.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Raw tariff schedule and trade-measure lookups
   name: Dibblee Industries Reference API
   slug: dibind-com-reference-api
 - baseURL: https://daitk-tic.dibind.com
   baseurl_source: declared
+  conformant_ops: 1
   description: What this service reads and how current it is
   name: Dibblee Industries Status API
   slug: dibind-com-status-api
-artifact_total: 18
+artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/dibind-com/capabilities/dibind-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dibind-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dibind-com/agentic-access/dibind-com-agentic-access.yml
   title: ''
@@ -219,8 +230,21 @@ common:
   title: ''
   type: LLMsTxt
   url: https://dibind.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/dibind-com/privacy/dibind-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dibind-com-privacy-policy.yml
 created: '2026-11-05'
 description: Dibblee Industries (Les Industries Dibblee) is a Montréal, Québec-based Canadian SMB, in business since 1940 (NCAGE L0TZ1), supplying NATO-catalogued marine hardware, anchor and mining chain, deck fittings, aids to navigation and industrial equipment to Canada's defence, maritime and mining sectors. It also publishes DAITK, a family of AI business tools (DAITK-NSN FLIS/NSN research desk, DAITK-TIC Canadian total import cost, DAITK-Accounting, DAITK-GC, DAITK-Transport) delivered through a web app, AI assistants, a Model Context Protocol (MCP) server and a REST API, plus machine-readable JSON indexes of its catalogue and the DLA FLIS code dictionary.
+finops:
+- has_sources: true
+  method: derived
+  name: Dibblee Industries Finops
+  primary_unit: ''
+  service_category: ''
+  slug: dibind-com-finops
+  template: true
 image: https://dibind.com/images/og-default.jpg
 json_schemas:
 - name: DutyAnswer
@@ -249,21 +273,21 @@ modified: '2026-11-05'
 name: Dibblee Industries
 nav: Providers
 network: true
-overview: 'Dibblee Industries publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Duty API, Reference API, Status API, and 1 more. Tagged areas include Company, Defence, Supply Chain, Marine Hardware, and NATO.
+overview: 'Dibblee Industries publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Duty API, Reference API, Status API, and 1 more. Tagged areas include Company, Defence, Supply Chain, Marine Hardware, and NATO.
 
 
   The Dibblee Industries catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dibblee Industries'' developer surface includes authentication, documentation, API reference, support, engineering blog, and 27 more developer resources.'
+  Dibblee Industries'' developer surface includes authentication, documentation, API reference, support, engineering blog, and 29 more developer resources.'
 plans:
-- name: Dibind Com Plans Pricing
+- name: Dibblee Industries Plans Pricing
   plan_count: 2
   slug: dibind-com-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 1
-  name: Dibind Com Rate Limits
+  name: Dibblee Industries Rate Limits
   slug: dibind-com-rate-limits
 rules:
 - authorship: generated
@@ -280,21 +304,47 @@ rules:
   slug: dibind-com-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    base: 46.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.29
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 35.6
-    contract_quality: 58.1
+    contract_quality: 65.3
     developer_ergonomics: 37.5
-    discoverability: 71.7
-    operational_transparency: 42.1
+    discoverability: 75.0
+    operational_transparency: 38.1
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - canada
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - north-america
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -310,20 +360,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Dibind Com Authentication
+  name: Dibblee Industries Authentication
   slug: dibind-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dibind Com Domain Security
+  name: Dibblee Industries Domain Security
   slug: dibind-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

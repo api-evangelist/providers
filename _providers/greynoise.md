@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Greynoise Agentic Access
+  name: GreyNoise Intelligence Agentic Access
   operation_count: 27
   slug: greynoise-agentic-access
   summary_line: 27 operations · 4 acting
@@ -55,51 +59,146 @@ apis:
   baseurl_source: declared
   description: The Callback API from GreyNoise Intelligence — 4 operation(s) for callback.
   name: GreyNoise Intelligence Callback API
+  phrasing_intents:
+  - id: CallbackExportIPs
+    intent: Export callback IPs as text
+    question: How do I get callback IPs as a plain text list?
+  - id: CallbackGetIP
+    intent: Look up a callback IP
+    question: What stage is a callback IP at and which scanner is it linked to?
+  - id: CallbackListIPs
+    intent: List callback IPs
+    question: Which callback IPs downloaded files from a given scanner?
+  - id: CallbackOverview
+    intent: Summarize callback IPs
+    question: How many callback IPs are at stage 1 versus stage 2?
+  phrasing_ops: 4
   slug: greynoise-callback-api
 - baseURL: https://api.greynoise.io
   baseurl_source: declared
   description: Endpoints for the community level users
   name: GreyNoise Intelligence Community API
+  phrasing_intents:
+  - id: getCommunityIP
+    intent: Look up an IP in the community dataset
+    question: Is this IP address in the GreyNoise community dataset?
+  phrasing_ops: 1
   slug: greynoise-community-api
 - baseURL: https://api.greynoise.io
   baseurl_source: declared
   description: Endpoints that are used for retrieving information about Common Vulnerabilities and Exposures (CVEs).
   name: GreyNoise Intelligence CVE API
+  phrasing_intents:
+  - id: getCVE
+    intent: Look up a CVE
+    question: What does a specific CVE mean?
+  - id: bulkCVELookup
+    intent: Look up many CVEs at once
+    question: Can I fetch information for thousands of CVEs in one request?
+  phrasing_ops: 2
   slug: greynoise-cve-api
 - baseURL: https://api.greynoise.io
   baseurl_source: declared
   description: Calls to interface with GNQL (GreyNoise Query Language).
   name: GreyNoise Intelligence GNQL API
+  phrasing_intents:
+  - id: gnqlV3Query
+    intent: Query IPs with GreyNoise GNQL
+    question: How do I run a GNQL query to find IPs that look like scans?
+  - id: gnqlV3MetadataQuery
+    intent: Query IP metadata without raw data
+    question: Can I get IP intelligence without the raw scan data?
+  - id: gnqlV3Stats
+    intent: Get aggregate stats for a GNQL query
+    question: What are the top organizations and ASNs behind the IPs in my GNQL query?
+  phrasing_ops: 3
   slug: greynoise-gnql-api
 - baseURL: https://api.greynoise.io
   baseurl_source: declared
   description: Calls to identify whether or not an IP address is noise, or get more information about a given IP address.
   name: GreyNoise Intelligence IP Lookup API
+  phrasing_intents:
+  - id: V3MultiIP
+    intent: Look up many IP addresses at once
+    question: Can I check a whole list of IPs for scanner or business service activity in one request?
+  - id: V3IP
+    intent: Look up one IP address
+    question: What does GreyNoise know about a single IP address?
+  phrasing_ops: 2
   slug: greynoise-ip-lookup-api
 - baseURL: https://api.greynoise.io
   baseurl_source: declared
   description: 'Noise data captures internet scanning activity against GreyNoise sensors deployed globally. The IP Timeline APIs allow temporal analysis and presents the user with a view of how this data has changed '
   name: GreyNoise Intelligence IP Timeline API
+  phrasing_intents:
+  - id: getIPTimelineFieldSummary
+    intent: Summarize an IP's noise activity over a field
+    question: How noisy has a given IP address been over a specific field?
+  phrasing_ops: 1
   slug: greynoise-ip-timeline-api
 - baseURL: https://api.greynoise.io
   baseurl_source: declared
   description: Endpoint that are used for retrieving GNQL data over time. Allows users to view hourly snapshots of IP activity for IPs that return for any GNQL query.
   name: GreyNoise Intelligence Recall API
+  phrasing_intents:
+  - id: gnqlTimeSeries
+    intent: Get hourly GNQL records for a time range
+    question: How do I pull hourly GNQL records for a time range?
+  - id: gnqlTimeSeriesStats
+    intent: Count unique IPs per hour or day for a query
+    question: How many unique IPs matched my GNQL query each hour?
+  phrasing_ops: 2
   slug: greynoise-recall-api
 - baseURL: https://api.greynoise.io
   baseurl_source: declared
   description: Endpoints for querying, analyzing, and exporting raw network session (PCAP) data captured by GreyNoise sensors. Use the `scope` parameter to control data access (workspace or demo). Required entitleme
   name: GreyNoise Intelligence Sessions API
+  phrasing_intents:
+  - id: getSessions
+    intent: List network sessions over a time range
+    question: Which IP addresses connected to my network between two dates?
+  - id: getSessionConnections
+    intent: Show source-to-destination connections
+    question: Which source IPs talk to which destination IPs in a time window?
+  - id: getSessionCounts
+    intent: Count sessions grouped by fields
+    question: How many sessions happened each day in a time range?
+  - id: exportSessionsPcap
+    intent: Export PCAP for sessions
+    question: Can I download a PCAP file of network sessions for a time range?
+  - id: getSessionFields
+    intent: List session fields available for queries
+    question: What fields can I query or aggregate on for sessions?
+  - id: getSessionTimeseries
+    intent: Get session volume over time
+    question: How has session volume changed day by day?
+  - id: getSessionUniqueValues
+    intent: Extract unique field values
+    question: What unique IP addresses or ports appear in sessions?
+  - id: getSessionById
+    intent: Get one session by ID
+    question: What full details are stored for a single session?
+  phrasing_ops: 10
   slug: greynoise-sessions-api
 - baseURL: https://api.greynoise.io
   baseurl_source: declared
   description: Endpoints for retrieving tag information, metadata, and associated activity data.
   name: GreyNoise Intelligence Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List GreyNoise tags
+    question: What tags are available in GreyNoise?
+  phrasing_ops: 1
   slug: greynoise-tags-api
 - baseURL: https://api.greynoise.io
   baseurl_source: declared
   description: Endpoints that are used for checking status or retrieving basic metadata
   name: GreyNoise Intelligence Utility API
+  phrasing_intents:
+  - id: ping
+    intent: Check the GreyNoise API is reachable
+    question: Is the GreyNoise API up and accessible right now?
+  phrasing_ops: 1
   slug: greynoise-utility-api
 arazzos:
 - description: Quick-lookup a batch of IPs, then deep-context the first flagged one.
@@ -403,200 +502,225 @@ common:
   title: ''
   type: Tools
   url: https://github.com/GreyNoise-Intelligence/SA-GreyNoise
+- group: commercial
+  href: https://artifacts.apis.io/greynoise/terms/greynoise-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/greynoise-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/greynoise/privacy/greynoise-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/greynoise-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/greynoise/eligibility/greynoise-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/greynoise-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/greynoise/ai-preferences/greynoise-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/greynoise-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/greynoise/data-license/greynoise-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/greynoise-data-license.yml
 created: '2026-05-28'
 description: GreyNoise Intelligence collects and analyzes Internet-wide scan and attack traffic from a global network of sensors. Use GreyNoise to contextualize alerts, filter false positives, identify compromised devices, prioritize vulnerabilities by in-the-wild exploitation, and track emerging threats. The platform exposes a free Community API and a paid Enterprise API surface (IP Lookup, GNQL, RIOT/Business Services, Tags, CVE, Sessions, Callback, Recall, IP Timeline, Utility) plus an MCP server for AI workflows.
 examples:
 - key_count: 8
-  name: Greynoise Business Service Intelligence Example
+  name: GreyNoise Intelligence Business Service Intelligence Example
   slug: greynoise-business-service-intelligence-example
 - key_count: 9
-  name: Greynoise Callback File Response Example
+  name: GreyNoise Intelligence Callback File Response Example
   slug: greynoise-callback-file-response-example
 - key_count: 5
-  name: Greynoise Callback File Summary Example
+  name: GreyNoise Intelligence Callback File Summary Example
   slug: greynoise-callback-file-summary-example
 - key_count: 12
-  name: Greynoise Callback Filter Fields Example
+  name: GreyNoise Intelligence Callback Filter Fields Example
   slug: greynoise-callback-filter-fields-example
 - key_count: 10
-  name: Greynoise Callback Ip Detail Response Example
+  name: GreyNoise Intelligence Callback Ip Detail Response Example
   slug: greynoise-callback-ip-detail-response-example
 - key_count: 10
-  name: Greynoise Callback Ip Summary Example
+  name: GreyNoise Intelligence Callback Ip Summary Example
   slug: greynoise-callback-ip-summary-example
 - key_count: 4
-  name: Greynoise Callback List I Ps Response Example
+  name: GreyNoise Intelligence Callback List I Ps Response Example
   slug: greynoise-callback-list-i-ps-response-example
 - key_count: 14
-  name: Greynoise Callback Overview Response Example
+  name: GreyNoise Intelligence Callback Overview Response Example
   slug: greynoise-callback-overview-response-example
 - key_count: 3
-  name: Greynoise Callback Threat Name Stat Example
+  name: GreyNoise Intelligence Callback Threat Name Stat Example
   slug: greynoise-callback-threat-name-stat-example
 - key_count: 8
-  name: Greynoise Community Response Example
+  name: GreyNoise Intelligence Community Response Example
   slug: greynoise-community-response-example
 - key_count: 6
-  name: Greynoise Cve Advanced Response Example
+  name: GreyNoise Intelligence Cve Advanced Response Example
   slug: greynoise-cve-advanced-response-example
 - key_count: 4
-  name: Greynoise Cve Basic Response Example
+  name: GreyNoise Intelligence Cve Basic Response Example
   slug: greynoise-cve-basic-response-example
 - key_count: 6
-  name: Greynoise Cve Details Example
+  name: GreyNoise Intelligence Cve Details Example
   slug: greynoise-cve-details-example
 - key_count: 7
-  name: Greynoise Cve Exploitation Activity Example
+  name: GreyNoise Intelligence Cve Exploitation Activity Example
   slug: greynoise-cve-exploitation-activity-example
 - key_count: 4
-  name: Greynoise Cve Exploitation Details Example
+  name: GreyNoise Intelligence Cve Exploitation Details Example
   slug: greynoise-cve-exploitation-details-example
 - key_count: 3
-  name: Greynoise Cve Exploitation Stats Example
+  name: GreyNoise Intelligence Cve Exploitation Stats Example
   slug: greynoise-cve-exploitation-stats-example
 - key_count: 2
-  name: Greynoise Cve Minimal Response Example
+  name: GreyNoise Intelligence Cve Minimal Response Example
   slug: greynoise-cve-minimal-response-example
 - key_count: 4
-  name: Greynoise Cve Timeline Example
+  name: GreyNoise Intelligence Cve Timeline Example
   slug: greynoise-cve-timeline-example
 - key_count: 4
-  name: Greynoise Gnql Stats Example
+  name: GreyNoise Intelligence Gnql Stats Example
   slug: greynoise-gnql-stats-example
 - key_count: 3
-  name: Greynoise Gnqlip Context V3 Example
+  name: GreyNoise Intelligence Gnqlip Context V3 Example
   slug: greynoise-gnqlip-context-v3-example
 - key_count: 2
-  name: Greynoise Gnqlv3 Response Example
+  name: GreyNoise Intelligence Gnqlv3 Response Example
   slug: greynoise-gnqlv3-response-example
 - key_count: 7
-  name: Greynoise Gnqlv3 Response Metadata Example
+  name: GreyNoise Intelligence Gnqlv3 Response Metadata Example
   slug: greynoise-gnqlv3-response-metadata-example
 - key_count: 16
-  name: Greynoise Internet Scanner Intelligence Example
+  name: GreyNoise Intelligence Internet Scanner Intelligence Example
   slug: greynoise-internet-scanner-intelligence-example
 - key_count: 3
-  name: Greynoise Ip Response Metadata V3 Example
+  name: GreyNoise Intelligence Ip Response Metadata V3 Example
   slug: greynoise-ip-response-metadata-v3-example
 - key_count: 4
-  name: Greynoise Ip Response V3 Example
+  name: GreyNoise Intelligence Ip Response V3 Example
   slug: greynoise-ip-response-v3-example
 - key_count: 11
-  name: Greynoise Ip Response V3 Tags Example
+  name: GreyNoise Intelligence Ip Response V3 Tags Example
   slug: greynoise-ip-response-v3-tags-example
 - key_count: 2
-  name: Greynoise Ip Timeline Response Example
+  name: GreyNoise Intelligence Ip Timeline Response Example
   slug: greynoise-ip-timeline-response-example
 - key_count: 24
-  name: Greynoise Metadata V3 Example
+  name: GreyNoise Intelligence Metadata V3 Example
   slug: greynoise-metadata-v3-example
 - key_count: 1
-  name: Greynoise Multi Ip Request Example
+  name: GreyNoise Intelligence Multi Ip Request Example
   slug: greynoise-multi-ip-request-example
 - key_count: 2
-  name: Greynoise Multi Ip Response V3 Example
+  name: GreyNoise Intelligence Multi Ip Response V3 Example
   slug: greynoise-multi-ip-response-v3-example
 - key_count: 2
-  name: Greynoise Quick Business Service Intelligence Example
+  name: GreyNoise Intelligence Quick Business Service Intelligence Example
   slug: greynoise-quick-business-service-intelligence-example
 - key_count: 2
-  name: Greynoise Quick Gnqlv3 Response Example
+  name: GreyNoise Intelligence Quick Gnqlv3 Response Example
   slug: greynoise-quick-gnqlv3-response-example
 - key_count: 2
-  name: Greynoise Quick Internet Scanner Intelligence Example
+  name: GreyNoise Intelligence Quick Internet Scanner Intelligence Example
   slug: greynoise-quick-internet-scanner-intelligence-example
 - key_count: 3
-  name: Greynoise Quick Ip Profile Example
+  name: GreyNoise Intelligence Quick Ip Profile Example
   slug: greynoise-quick-ip-profile-example
 - key_count: 2
-  name: Greynoise Quick Multi Ip Response V3 Example
+  name: GreyNoise Intelligence Quick Multi Ip Response V3 Example
   slug: greynoise-quick-multi-ip-response-v3-example
 - key_count: 3
-  name: Greynoise Session Connection Link Example
+  name: GreyNoise Intelligence Session Connection Link Example
   slug: greynoise-session-connection-link-example
 - key_count: 2
-  name: Greynoise Session Connection Node Example
+  name: GreyNoise Intelligence Session Connection Node Example
   slug: greynoise-session-connection-node-example
 - key_count: 4
-  name: Greynoise Session Connections Response Example
+  name: GreyNoise Intelligence Session Connections Response Example
   slug: greynoise-session-connections-response-example
 - key_count: 3
-  name: Greynoise Session Count Item Example
+  name: GreyNoise Intelligence Session Count Item Example
   slug: greynoise-session-count-item-example
 - key_count: 3
-  name: Greynoise Session Counts Response Example
+  name: GreyNoise Intelligence Session Counts Response Example
   slug: greynoise-session-counts-response-example
 - key_count: 12
-  name: Greynoise Session Example
+  name: GreyNoise Intelligence Session Example
   slug: greynoise-session-example
 - key_count: 6
-  name: Greynoise Session Field Example
+  name: GreyNoise Intelligence Session Field Example
   slug: greynoise-session-field-example
 - key_count: 1
-  name: Greynoise Session Fields Response Example
+  name: GreyNoise Intelligence Session Fields Response Example
   slug: greynoise-session-fields-response-example
 - key_count: 4
-  name: Greynoise Session Pagination Example
+  name: GreyNoise Intelligence Session Pagination Example
   slug: greynoise-session-pagination-example
 - key_count: 3
-  name: Greynoise Session Request Metadata Example
+  name: GreyNoise Intelligence Session Request Metadata Example
   slug: greynoise-session-request-metadata-example
 - key_count: 3
-  name: Greynoise Session Timeseries Item Example
+  name: GreyNoise Intelligence Session Timeseries Item Example
   slug: greynoise-session-timeseries-item-example
 - key_count: 2
-  name: Greynoise Session Timeseries Point Example
+  name: GreyNoise Intelligence Session Timeseries Point Example
   slug: greynoise-session-timeseries-point-example
 - key_count: 4
-  name: Greynoise Session Timeseries Response Example
+  name: GreyNoise Intelligence Session Timeseries Response Example
   slug: greynoise-session-timeseries-response-example
 - key_count: 4
-  name: Greynoise Sessions Response Example
+  name: GreyNoise Intelligence Sessions Response Example
   slug: greynoise-sessions-response-example
 - key_count: 1
-  name: Greynoise Tags Metadata Example
+  name: GreyNoise Intelligence Tags Metadata Example
   slug: greynoise-tags-metadata-example
 - key_count: 2
-  name: Greynoise Time Series Hassh Entry Example
+  name: GreyNoise Intelligence Time Series Hassh Entry Example
   slug: greynoise-time-series-hassh-entry-example
 - key_count: 10
-  name: Greynoise Time Series Http Data Example
+  name: GreyNoise Intelligence Time Series Http Data Example
   slug: greynoise-time-series-http-data-example
 - key_count: 14
-  name: Greynoise Time Series Intelligence Example
+  name: GreyNoise Intelligence Time Series Intelligence Example
   slug: greynoise-time-series-intelligence-example
 - key_count: 2
-  name: Greynoise Time Series Ja3 Entry Example
+  name: GreyNoise Intelligence Time Series Ja3 Entry Example
   slug: greynoise-time-series-ja3-entry-example
 - key_count: 8
-  name: Greynoise Time Series Raw Data Example
+  name: GreyNoise Intelligence Time Series Raw Data Example
   slug: greynoise-time-series-raw-data-example
 - key_count: 2
-  name: Greynoise Time Series Record Example
+  name: GreyNoise Intelligence Time Series Record Example
   slug: greynoise-time-series-record-example
 - key_count: 0
-  name: Greynoise Time Series Response Example
+  name: GreyNoise Intelligence Time Series Response Example
   slug: greynoise-time-series-response-example
 - key_count: 2
-  name: Greynoise Time Series Scan Entry Example
+  name: GreyNoise Intelligence Time Series Scan Entry Example
   slug: greynoise-time-series-scan-entry-example
 - key_count: 1
-  name: Greynoise Time Series Source Data Example
+  name: GreyNoise Intelligence Time Series Source Data Example
   slug: greynoise-time-series-source-data-example
 - key_count: 2
-  name: Greynoise Time Series Ssh Data Example
+  name: GreyNoise Intelligence Time Series Ssh Data Example
   slug: greynoise-time-series-ssh-data-example
 - key_count: 2
-  name: Greynoise Time Series Stats Record Example
+  name: GreyNoise Intelligence Time Series Stats Record Example
   slug: greynoise-time-series-stats-record-example
 - key_count: 4
-  name: Greynoise Time Series Stats Response Example
+  name: GreyNoise Intelligence Time Series Stats Response Example
   slug: greynoise-time-series-stats-response-example
 - key_count: 2
-  name: Greynoise Time Series Tcp Data Example
+  name: GreyNoise Intelligence Time Series Tcp Data Example
   slug: greynoise-time-series-tcp-data-example
 - key_count: 2
-  name: Greynoise Time Series Tls Data Example
+  name: GreyNoise Intelligence Time Series Tls Data Example
   slug: greynoise-time-series-tls-data-example
 features:
 - description: Fast IP enrichment with classification, RIOT trust, ASN, geo, tags, and raw scan/web telemetry.
@@ -630,7 +754,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Greynoise Finops
+  name: GreyNoise Intelligence Finops
   primary_unit: ''
   service_category: ''
   slug: greynoise-finops
@@ -878,199 +1002,199 @@ json_schemas:
   property_count: 2
   slug: greynoise-time-series-tls-data
 json_structures:
-- name: Greynoise Business Service Intelligence Structure
+- name: GreyNoise Intelligence Business Service Intelligence Structure
   property_count: 8
   slug: greynoise-business-service-intelligence-structure
-- name: Greynoise Callback File Response Structure
+- name: GreyNoise Intelligence Callback File Response Structure
   property_count: 9
   slug: greynoise-callback-file-response-structure
-- name: Greynoise Callback File Summary Structure
+- name: GreyNoise Intelligence Callback File Summary Structure
   property_count: 5
   slug: greynoise-callback-file-summary-structure
-- name: Greynoise Callback Filter Fields Structure
+- name: GreyNoise Intelligence Callback Filter Fields Structure
   property_count: 12
   slug: greynoise-callback-filter-fields-structure
-- name: Greynoise Callback Ip Detail Response Structure
+- name: GreyNoise Intelligence Callback Ip Detail Response Structure
   property_count: 10
   slug: greynoise-callback-ip-detail-response-structure
-- name: Greynoise Callback Ip Summary Structure
+- name: GreyNoise Intelligence Callback Ip Summary Structure
   property_count: 10
   slug: greynoise-callback-ip-summary-structure
-- name: Greynoise Callback List I Ps Request Structure
+- name: GreyNoise Intelligence Callback List I Ps Request Structure
   property_count: 0
   slug: greynoise-callback-list-i-ps-request-structure
-- name: Greynoise Callback List I Ps Response Structure
+- name: GreyNoise Intelligence Callback List I Ps Response Structure
   property_count: 4
   slug: greynoise-callback-list-i-ps-response-structure
-- name: Greynoise Callback Overview Response Structure
+- name: GreyNoise Intelligence Callback Overview Response Structure
   property_count: 14
   slug: greynoise-callback-overview-response-structure
-- name: Greynoise Callback Threat Name Stat Structure
+- name: GreyNoise Intelligence Callback Threat Name Stat Structure
   property_count: 3
   slug: greynoise-callback-threat-name-stat-structure
-- name: Greynoise Community Response Structure
+- name: GreyNoise Intelligence Community Response Structure
   property_count: 8
   slug: greynoise-community-response-structure
-- name: Greynoise Cve Advanced Response Structure
+- name: GreyNoise Intelligence Cve Advanced Response Structure
   property_count: 6
   slug: greynoise-cve-advanced-response-structure
-- name: Greynoise Cve Basic Response Structure
+- name: GreyNoise Intelligence Cve Basic Response Structure
   property_count: 4
   slug: greynoise-cve-basic-response-structure
-- name: Greynoise Cve Details Structure
+- name: GreyNoise Intelligence Cve Details Structure
   property_count: 6
   slug: greynoise-cve-details-structure
-- name: Greynoise Cve Exploitation Activity Structure
+- name: GreyNoise Intelligence Cve Exploitation Activity Structure
   property_count: 7
   slug: greynoise-cve-exploitation-activity-structure
-- name: Greynoise Cve Exploitation Details Structure
+- name: GreyNoise Intelligence Cve Exploitation Details Structure
   property_count: 4
   slug: greynoise-cve-exploitation-details-structure
-- name: Greynoise Cve Exploitation Stats Structure
+- name: GreyNoise Intelligence Cve Exploitation Stats Structure
   property_count: 3
   slug: greynoise-cve-exploitation-stats-structure
-- name: Greynoise Cve Minimal Response Structure
+- name: GreyNoise Intelligence Cve Minimal Response Structure
   property_count: 2
   slug: greynoise-cve-minimal-response-structure
-- name: Greynoise Cve Timeline Structure
+- name: GreyNoise Intelligence Cve Timeline Structure
   property_count: 4
   slug: greynoise-cve-timeline-structure
-- name: Greynoise Gnql Stats Structure
+- name: GreyNoise Intelligence Gnql Stats Structure
   property_count: 4
   slug: greynoise-gnql-stats-structure
-- name: Greynoise Gnqlip Context V3 Structure
+- name: GreyNoise Intelligence Gnqlip Context V3 Structure
   property_count: 3
   slug: greynoise-gnqlip-context-v3-structure
-- name: Greynoise Gnqlv3 Response Metadata Structure
+- name: GreyNoise Intelligence Gnqlv3 Response Metadata Structure
   property_count: 7
   slug: greynoise-gnqlv3-response-metadata-structure
-- name: Greynoise Gnqlv3 Response Structure
+- name: GreyNoise Intelligence Gnqlv3 Response Structure
   property_count: 2
   slug: greynoise-gnqlv3-response-structure
-- name: Greynoise Internet Scanner Intelligence Structure
+- name: GreyNoise Intelligence Internet Scanner Intelligence Structure
   property_count: 16
   slug: greynoise-internet-scanner-intelligence-structure
-- name: Greynoise Ip Response Metadata V3 Structure
+- name: GreyNoise Intelligence Ip Response Metadata V3 Structure
   property_count: 3
   slug: greynoise-ip-response-metadata-v3-structure
-- name: Greynoise Ip Response V3 Structure
+- name: GreyNoise Intelligence Ip Response V3 Structure
   property_count: 4
   slug: greynoise-ip-response-v3-structure
-- name: Greynoise Ip Response V3 Tags Structure
+- name: GreyNoise Intelligence Ip Response V3 Tags Structure
   property_count: 11
   slug: greynoise-ip-response-v3-tags-structure
-- name: Greynoise Ip Timeline Response Structure
+- name: GreyNoise Intelligence Ip Timeline Response Structure
   property_count: 2
   slug: greynoise-ip-timeline-response-structure
-- name: Greynoise Metadata V3 Structure
+- name: GreyNoise Intelligence Metadata V3 Structure
   property_count: 24
   slug: greynoise-metadata-v3-structure
-- name: Greynoise Multi Ip Request Structure
+- name: GreyNoise Intelligence Multi Ip Request Structure
   property_count: 1
   slug: greynoise-multi-ip-request-structure
-- name: Greynoise Multi Ip Response V3 Structure
+- name: GreyNoise Intelligence Multi Ip Response V3 Structure
   property_count: 2
   slug: greynoise-multi-ip-response-v3-structure
-- name: Greynoise Quick Business Service Intelligence Structure
+- name: GreyNoise Intelligence Quick Business Service Intelligence Structure
   property_count: 2
   slug: greynoise-quick-business-service-intelligence-structure
-- name: Greynoise Quick Gnqlv3 Response Structure
+- name: GreyNoise Intelligence Quick Gnqlv3 Response Structure
   property_count: 2
   slug: greynoise-quick-gnqlv3-response-structure
-- name: Greynoise Quick Internet Scanner Intelligence Structure
+- name: GreyNoise Intelligence Quick Internet Scanner Intelligence Structure
   property_count: 2
   slug: greynoise-quick-internet-scanner-intelligence-structure
-- name: Greynoise Quick Ip Profile Structure
+- name: GreyNoise Intelligence Quick Ip Profile Structure
   property_count: 3
   slug: greynoise-quick-ip-profile-structure
-- name: Greynoise Quick Multi Ip Response V3 Structure
+- name: GreyNoise Intelligence Quick Multi Ip Response V3 Structure
   property_count: 2
   slug: greynoise-quick-multi-ip-response-v3-structure
-- name: Greynoise Session Connection Link Structure
+- name: GreyNoise Intelligence Session Connection Link Structure
   property_count: 3
   slug: greynoise-session-connection-link-structure
-- name: Greynoise Session Connection Node Structure
+- name: GreyNoise Intelligence Session Connection Node Structure
   property_count: 2
   slug: greynoise-session-connection-node-structure
-- name: Greynoise Session Connections Response Structure
+- name: GreyNoise Intelligence Session Connections Response Structure
   property_count: 4
   slug: greynoise-session-connections-response-structure
-- name: Greynoise Session Count Item Structure
+- name: GreyNoise Intelligence Session Count Item Structure
   property_count: 3
   slug: greynoise-session-count-item-structure
-- name: Greynoise Session Counts Response Structure
+- name: GreyNoise Intelligence Session Counts Response Structure
   property_count: 3
   slug: greynoise-session-counts-response-structure
-- name: Greynoise Session Field Structure
+- name: GreyNoise Intelligence Session Field Structure
   property_count: 6
   slug: greynoise-session-field-structure
-- name: Greynoise Session Fields Response Structure
+- name: GreyNoise Intelligence Session Fields Response Structure
   property_count: 1
   slug: greynoise-session-fields-response-structure
-- name: Greynoise Session Pagination Structure
+- name: GreyNoise Intelligence Session Pagination Structure
   property_count: 4
   slug: greynoise-session-pagination-structure
-- name: Greynoise Session Request Metadata Structure
+- name: GreyNoise Intelligence Session Request Metadata Structure
   property_count: 3
   slug: greynoise-session-request-metadata-structure
-- name: Greynoise Session Structure
+- name: GreyNoise Intelligence Session Structure
   property_count: 12
   slug: greynoise-session-structure
-- name: Greynoise Session Timeseries Item Structure
+- name: GreyNoise Intelligence Session Timeseries Item Structure
   property_count: 3
   slug: greynoise-session-timeseries-item-structure
-- name: Greynoise Session Timeseries Point Structure
+- name: GreyNoise Intelligence Session Timeseries Point Structure
   property_count: 2
   slug: greynoise-session-timeseries-point-structure
-- name: Greynoise Session Timeseries Response Structure
+- name: GreyNoise Intelligence Session Timeseries Response Structure
   property_count: 4
   slug: greynoise-session-timeseries-response-structure
-- name: Greynoise Sessions Response Structure
+- name: GreyNoise Intelligence Sessions Response Structure
   property_count: 4
   slug: greynoise-sessions-response-structure
-- name: Greynoise Tags Metadata Structure
+- name: GreyNoise Intelligence Tags Metadata Structure
   property_count: 1
   slug: greynoise-tags-metadata-structure
-- name: Greynoise Time Series Hassh Entry Structure
+- name: GreyNoise Intelligence Time Series Hassh Entry Structure
   property_count: 2
   slug: greynoise-time-series-hassh-entry-structure
-- name: Greynoise Time Series Http Data Structure
+- name: GreyNoise Intelligence Time Series Http Data Structure
   property_count: 10
   slug: greynoise-time-series-http-data-structure
-- name: Greynoise Time Series Intelligence Structure
+- name: GreyNoise Intelligence Time Series Intelligence Structure
   property_count: 14
   slug: greynoise-time-series-intelligence-structure
-- name: Greynoise Time Series Ja3 Entry Structure
+- name: GreyNoise Intelligence Time Series Ja3 Entry Structure
   property_count: 2
   slug: greynoise-time-series-ja3-entry-structure
-- name: Greynoise Time Series Raw Data Structure
+- name: GreyNoise Intelligence Time Series Raw Data Structure
   property_count: 8
   slug: greynoise-time-series-raw-data-structure
-- name: Greynoise Time Series Record Structure
+- name: GreyNoise Intelligence Time Series Record Structure
   property_count: 2
   slug: greynoise-time-series-record-structure
-- name: Greynoise Time Series Response Structure
+- name: GreyNoise Intelligence Time Series Response Structure
   property_count: 0
   slug: greynoise-time-series-response-structure
-- name: Greynoise Time Series Scan Entry Structure
+- name: GreyNoise Intelligence Time Series Scan Entry Structure
   property_count: 2
   slug: greynoise-time-series-scan-entry-structure
-- name: Greynoise Time Series Source Data Structure
+- name: GreyNoise Intelligence Time Series Source Data Structure
   property_count: 1
   slug: greynoise-time-series-source-data-structure
-- name: Greynoise Time Series Ssh Data Structure
+- name: GreyNoise Intelligence Time Series Ssh Data Structure
   property_count: 2
   slug: greynoise-time-series-ssh-data-structure
-- name: Greynoise Time Series Stats Record Structure
+- name: GreyNoise Intelligence Time Series Stats Record Structure
   property_count: 2
   slug: greynoise-time-series-stats-record-structure
-- name: Greynoise Time Series Stats Response Structure
+- name: GreyNoise Intelligence Time Series Stats Response Structure
   property_count: 4
   slug: greynoise-time-series-stats-response-structure
-- name: Greynoise Time Series Tcp Data Structure
+- name: GreyNoise Intelligence Time Series Tcp Data Structure
   property_count: 2
   slug: greynoise-time-series-tcp-data-structure
-- name: Greynoise Time Series Tls Data Structure
+- name: GreyNoise Intelligence Time Series Tls Data Structure
   property_count: 2
   slug: greynoise-time-series-tls-data-structure
 jsonld:
@@ -1083,21 +1207,21 @@ modified: '2026-05-30'
 name: GreyNoise Intelligence
 nav: Providers
 network: true
-overview: 'GreyNoise Intelligence publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Callback API, Community API, CVE API, and 7 more. Tagged areas include Security, Threat Intelligence, Cybersecurity, IP Reputation, and Vulnerability Management.
+overview: 'GreyNoise Intelligence publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Callback API, Community API, CVE API, and 7 more. Tagged areas include Security, Threat Intelligence, Cybersecurity, IP Reputation, and Vulnerability Management.
 
 
   The GreyNoise Intelligence catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  GreyNoise Intelligence''s developer surface includes authentication, developer console, signup flow, pricing, support, FAQ, engineering blog, and 46 more developer resources.'
+  GreyNoise Intelligence''s developer surface includes authentication, developer console, signup flow, pricing, support, FAQ, engineering blog, and 51 more developer resources.'
 plans:
-- name: Greynoise Plans Pricing
+- name: GreyNoise Intelligence Plans Pricing
   plan_count: 4
   slug: greynoise-plans-pricing
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Greynoise Rate Limits
+  name: GreyNoise Intelligence Rate Limits
   slug: greynoise-rate-limits
 rules:
 - authorship: generated
@@ -1125,23 +1249,40 @@ rules:
   slug: greynoise-spectral-rules
 score:
   band: strong
-  composite: 60.7
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.9
+      facet: regulatory
+      mean: 15.1
+      score: 21.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.34
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 34
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 79.8
     contract_governance: 27.3
-    contract_quality: 58.2
+    contract_quality: 63.3
     developer_ergonomics: 86.9
-    discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 56.8
+    discoverability: 66.1
+    operational_transparency: 23.8
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
     contracts:
@@ -1154,9 +1295,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1164,11 +1305,11 @@ score:
 screenshot: https://apis.io/screenshots/greynoise/greynoise-2026-06-20T182405.png
 security:
 - kind: authentication
-  name: Greynoise Authentication
+  name: GreyNoise Intelligence Authentication
   slug: greynoise-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Greynoise Domain Security
+  name: GreyNoise Intelligence Domain Security
   slug: greynoise-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: greynoise

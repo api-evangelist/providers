@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -24,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -69,7 +74,7 @@ apis:
   description: The People API from Cisco Directory Connector — 2 operation(s) for people.
   name: Cisco Directory Connector People API
   slug: cisco-directory-connector-people-api
-artifact_total: 16
+artifact_total: 18
 collections:
 - collection_type: open
   name: Cisco Directory Connector Management API (via Webex People & ) Groups API
@@ -84,6 +89,64 @@ collections:
   name: Cisco Directory Connector Management API (via Webex People & Groups)
   slug: open-cisco-directory-connector
 common:
+- group: company
+  title: ''
+  type: Website
+  url: https://help.webex.com/en-us/article/nivpu1g/Deployment-Guide-for-Cisco-Directory-Connector
+- group: design
+  href: https://artifacts.apis.io/cisco-directory-connector/rules/cisco-directory-connector-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cisco-directory-connector-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-directory-connector/vocabulary/cisco-directory-connector-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cisco-directory-connector-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-directory-connector/data-model/cisco-directory-connector-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cisco-directory-connector-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-directory-connector/conventions/cisco-directory-connector-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/cisco-directory-connector-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-directory-connector/lifecycle/cisco-directory-connector-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/cisco-directory-connector-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-directory-connector/conformance/cisco-directory-connector-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cisco-directory-connector-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/cisco-directory-connector/well-known/cisco-directory-connector-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cisco-directory-connector-www-security.txt
+- group: agent
+  href: https://artifacts.apis.io/cisco-directory-connector/well-known/cisco-directory-connector-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cisco-directory-connector-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-directory-connector/hosts/cisco-directory-connector-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cisco-directory-connector-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-directory-connector/vendors/cisco-directory-connector-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cisco-directory-connector-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.cisco.com/
 - group: commercial
   href: https://artifacts.apis.io/cisco-directory-connector/plans/cisco-directory-connector-plans-pricing.yml
   title: ''
@@ -168,6 +231,31 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/cisco-directory-connector-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/cisco-directory-connector/terms/cisco-directory-connector-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cisco-directory-connector-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-directory-connector/privacy/cisco-directory-connector-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cisco-directory-connector-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-directory-connector/eligibility/cisco-directory-connector-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cisco-directory-connector-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cisco-directory-connector/ai-preferences/cisco-directory-connector-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cisco-directory-connector-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cisco-directory-connector/data-license/cisco-directory-connector-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cisco-directory-connector-data-license.yml
 created: '2024-01-01'
 description: The Cisco Directory Connector is an on-premises Windows service that synchronizes users and groups from a corporate directory (typically Microsoft Active Directory or LDAP) into Cisco Webex Control Hub. It supports full and incremental sync, attribute mapping, dry-run preview, and scheduled jobs. Programmatic management is via the related Webex People, Groups, and Organizations APIs in Control Hub; modern deployments increasingly use SCIM 2.0 provisioning from identity providers (Azure AD, Okta) as an alternative to the on-premises connector.
 finops:
@@ -179,6 +267,13 @@ finops:
   slug: cisco-directory-connector-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cisco-directory-connector.png
+json_schemas:
+- name: Group
+  property_count: 8
+  slug: cisco-directory-connector-group
+- name: Person
+  property_count: 14
+  slug: cisco-directory-connector-person
 jsonld:
 - class_count: 1
   name: Cisco Directory Connector Context
@@ -189,20 +284,20 @@ modified: '2026-08-19'
 name: Cisco Directory Connector
 nav: Providers
 network: true
-overview: 'Cisco Directory Connector publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Groups API, Organizations API, People API, and 1 more. Tagged areas include Active Directory, Directory, Enterprise, Identity and Access Management, and LDAP.
+overview: 'Cisco Directory Connector publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Groups API, Organizations API, People API, and 1 more. Tagged areas include Active Directory, Directory, Enterprise, Identity and Access Management, and LDAP.
 
 
   The Cisco Directory Connector catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cisco Directory Connector''s developer surface includes authentication, developer portal, developer console, getting-started guide, engineering blog, support, and 13 more developer resources.'
+  Cisco Directory Connector''s developer surface includes documentation, authentication, developer portal, developer console, getting-started guide, engineering blog, support, and 29 more developer resources.'
 plans:
 - name: Cisco Directory Connector Plans Pricing
   plan_count: 3
   slug: cisco-directory-connector-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
-- limit_count: 5
+- limit_count: 0
   name: Cisco Directory Connector Rate Limits
   slug: cisco-directory-connector-rate-limits
 rules:
@@ -220,38 +315,57 @@ rules:
   slug: cisco-directory-connector-rules
 score:
   band: developing
-  composite: 40.3
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.01
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 52.5
+    artifact_dirs: 35
+    catalog_earned: 56.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.5
+    catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -1.4
   facets:
-    access_clarity: 28.9
-    contract_governance: 13.6
-    contract_quality: 52.1
+    access_clarity: 38.3
+    contract_governance: 22.0
+    contract_quality: 62.7
     developer_ergonomics: 52.4
-    discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 40.3
+    discoverability: 76.8
+    operational_transparency: 16.7
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -276,5 +390,5 @@ tags:
 - Provisioning
 - SCIM
 - Synchronization
-website: https://developer.webex.com
+website: https://help.webex.com/en-us/article/nivpu1g/Deployment-Guide-for-Cisco-Directory-Connector
 ---

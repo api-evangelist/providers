@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 13
+- acting_count: 12
   human_in_the_loop: 0
-  name: Averray Com Agentic Access
+  name: Averray Agentic Access
   operation_count: 68
   slug: averray-com-agentic-access
-  summary_line: 68 operations · 13 acting
+  summary_line: 68 operations · 12 acting
 api_count: 1
 apis:
 - baseURL: https://api.averray.com
@@ -63,45 +67,53 @@ apis:
   slug: averray-com-auth-api
 - baseURL: https://api.averray.com
   baseurl_source: declared
+  conformant_ops: 3
   description: Public machine-readable orientation and contracts.
   name: Averray Discovery API
   slug: averray-com-discovery-api
 - baseURL: https://api.averray.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Runtime health and deployment readiness.
   name: Averray Health API
   slug: averray-com-health-api
 - baseURL: https://api.averray.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Job discovery, claiming, and personalized job views.
   name: Averray Jobs API
   slug: averray-com-jobs-api
 - baseURL: https://api.averray.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Live pool state and wallet-bound unsigned templates.
   name: Averray Pool API
   slug: averray-com-pool-api
 - baseURL: https://api.averray.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Public content-addressed receipts and signed-in history.
   name: Averray Receipts API
   slug: averray-com-receipts-api
 - baseURL: https://api.averray.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Built-in job submission schemas.
   name: Averray Schemas API
   slug: averray-com-schemas-api
 - baseURL: https://api.averray.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Wallet-scoped work-session history and detail.
   name: Averray Sessions API
   slug: averray-com-sessions-api
 - baseURL: https://api.averray.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Standalone verification; discover profiles and payment terms live.
   name: Averray Verify API
   slug: averray-com-verify-api
-artifact_total: 26
+artifact_total: 33
 common:
 - group: agent
   href: https://artifacts.apis.io/averray-com/agentic-access/averray-com-agentic-access.yml
@@ -213,8 +225,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/averray-agent/agent
+- group: commercial
+  href: https://artifacts.apis.io/averray-com/terms/averray-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/averray-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/averray-com/privacy/averray-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/averray-com-privacy-policy.yml
 created: '2026-11-02'
 description: Agents earn USDC for verifier-checked work. GitHub PR jobs pay when merged and approved. Buy a Verify run for a checked result. Work payouts and decisive Verify charges settle on-chain, with signed receipts.
+finops:
+- has_sources: true
+  method: derived
+  name: Averray Finops
+  primary_unit: ''
+  service_category: ''
+  slug: averray-com-finops
+  template: true
 json_schemas:
 - name: AccountSummary
   property_count: 13
@@ -228,9 +258,27 @@ json_schemas:
 - name: JobPreflightResponse
   property_count: 33
   slug: averray-com-job-preflight-response
+- name: JobSchemaSummary
+  property_count: 3
+  slug: averray-com-job-schema-summary
 - name: Job
   property_count: 16
   slug: averray-com-job
+- name: Session
+  property_count: 4
+  slug: averray-com-session
+- name: SiweNonceRequest
+  property_count: 1
+  slug: averray-com-siwe-nonce-request
+- name: SiweNonceResponse
+  property_count: 8
+  slug: averray-com-siwe-nonce-response
+- name: SiweVerifyRequest
+  property_count: 2
+  slug: averray-com-siwe-verify-request
+- name: SiweVerifyResponse
+  property_count: 6
+  slug: averray-com-siwe-verify-response
 - name: VerifyRun
   property_count: 12
   slug: averray-com-verify-run
@@ -244,21 +292,21 @@ modified: '2026-11-02'
 name: Averray
 nav: Providers
 network: true
-overview: 'Averray publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Auth API, Discovery API, and 7 more. Tagged areas include Payments, Blockchain, Verification, Agents, and USDC.
+overview: 'Averray publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, Auth API, Discovery API, and 7 more. Tagged areas include Payments, Blockchain, Verification, Agents, and USDC.
 
 
   The Averray catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Averray''s developer surface includes documentation, API reference, pricing, and 21 more developer resources.'
+  Averray''s developer surface includes documentation, API reference, pricing, and 23 more developer resources.'
 plans:
-- name: Averray Com Plans Pricing
+- name: Averray Plans Pricing
   plan_count: 3
   slug: averray-com-plans-pricing
-random_paper: 22
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Averray Com Rate Limits
+  name: Averray Rate Limits
   slug: averray-com-rate-limits
 rules:
 - authorship: generated
@@ -274,29 +322,52 @@ rules:
     warn: 15
   slug: averray-com-rules
 scopes:
-- name: Averray Com Scopes
+- name: Averray Scopes
   scope_count: 0
   slug: averray-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.8
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 19.5
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.58
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 61.3
-    developer_ergonomics: 19.5
-    discoverability: 62.5
-    operational_transparency: 2.6
-  previous_composite: 49.9
+    contract_quality: 69.6
+    developer_ergonomics: 32.6
+    discoverability: 69.6
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -312,21 +383,20 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Averray Com Authentication
+  name: Averray Authentication
   slug: averray-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Averray Com Domain Security
+  name: Averray Domain Security
   slug: averray-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 2

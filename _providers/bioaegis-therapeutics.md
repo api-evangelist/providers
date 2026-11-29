@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
+  score: 4.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the BioAegis Therapeutics website at www.bioaegistherapeutics.com: the route index of the site''s content management system, catalogued as one site surface ra'
@@ -189,6 +193,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/bioaegis-therapeutics/terms/bioaegis-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bioaegis-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bioaegis-therapeutics/privacy/bioaegis-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bioaegis-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bioaegis-therapeutics/eligibility/bioaegis-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bioaegis-therapeutics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bioaegis-therapeutics/data-license/bioaegis-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bioaegis-therapeutics-data-license.yml
 created: '2026-08-07'
 description: BioAegis Therapeutics, Inc. is a privately held, clinical-stage biopharmaceutical company headquartered at the NJ Bioscience Center in North Brunswick, New Jersey. Founded in 2011 around the discovery work of the late Dr. Thomas P. Stossel at Harvard Medical School and Brigham and Women's Hospital, the company develops recombinant human plasma gelsolin (rhu-pGSN) — a protein replacement therapy built on plasma gelsolin (pGSN), an abundant naturally occurring human blood protein that acts as a master regulator of the innate immune response by keeping inflammation localized to the site of injury and boosting the body's ability to clear pathogens. Its lead programme, BTI-203, is a 600-patient, 75-site, 13-country randomized double-blind placebo-controlled Phase 2 study of rhu-pGSN in moderate-to-severe acute respiratory distress syndrome (ARDS), supported by a $20M BARDA DRIVe contract (75A50123C00067); a second Phase 2 programme targets inflammasome-driven decompression sickness
   under a U.S. Navy Office of Naval Research contract with the University of Maryland School of Medicine. The FDA has granted Fast Track designation for both ARDS and DCS indications. BioAegis holds an exclusive worldwide license from Brigham and Women's Hospital and more than 40 issued patents spanning inflammatory disease, infection, renal failure, neurologic disease and frailty. BioAegis Therapeutics runs no developer program and publishes no product API, developer portal or API documentation. The only machine-readable surface reachable without credentials is the WordPress REST content API behind www.bioaegistherapeutics.com, catalogued here.
@@ -209,27 +233,38 @@ overview: 'BioAegis Therapeutics publishes 1 API contract indexed on the [APIs.i
   The BioAegis Therapeutics catalog on APIs.io includes 1 JSON-LD context.
 
 
-  BioAegis Therapeutics'' developer surface includes FAQ, product news, support, YouTube channel, authentication, and 28 more developer resources.'
-random_paper: 17
+  BioAegis Therapeutics'' developer surface includes FAQ, product news, support, YouTube channel, authentication, and 32 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 18.0
+  composite: 20.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 19.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.37
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
-    contract_quality: 6.7
-    developer_ergonomics: 23.2
-    discoverability: 58.0
+    contract_quality: 7.9
+    developer_ergonomics: 28.0
+    discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 18.9
+  previous_composite: 20.4
   provenance:
     conformance: derived
     skills: derived
@@ -238,9 +273,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -249,11 +284,11 @@ score:
 screenshot: https://apis.io/screenshots/bioaegis-therapeutics/bioaegis-therapeutics-2026-08-07T162447.png
 security:
 - kind: authentication
-  name: Bioaegis Therapeutics Authentication
+  name: BioAegis Therapeutics Authentication
   slug: bioaegis-therapeutics-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bioaegis Therapeutics Domain Security
+  name: BioAegis Therapeutics Domain Security
   slug: bioaegis-therapeutics-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3
@@ -280,6 +315,6 @@ tags:
 - Rare Disease
 - Drug Development
 - Life Sciences
-- content-api
+- Content API
 website: https://www.bioaegistherapeutics.com/
 ---

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 540
-  human_in_the_loop: 26
+- acting_count: 739
+  human_in_the_loop: 21
   name: Wazo Agentic Access
-  operation_count: 932
+  operation_count: 1188
   slug: wazo-agentic-access
-  summary_line: 932 operations · 540 acting · 26 human-in-the-loop
+  summary_line: 1188 operations · 739 acting · 21 human-in-the-loop
 api_count: 25
 apis:
 - baseURL: https://{wazo_stack}/api/provd/0.2
@@ -615,7 +619,7 @@ apis:
   description: The yealink API from Wazo — 4 operation(s) for yealink.
   name: Wazo Yealink API
   slug: wazo-yealink-api
-artifact_total: 137
+artifact_total: 138
 asyncapis:
 - description: ''
   name: wazo-agentd events
@@ -965,26 +969,54 @@ common:
   title: ''
   type: AsyncAPI
   url: asyncapi/wazo-webhookd-asyncapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/wazo/terms/wazo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wazo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wazo/privacy/wazo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wazo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wazo/eligibility/wazo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wazo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wazo/data-license/wazo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wazo-data-license.yml
 created: '2026-08-17'
 description: 'Wazo Communication Inc. builds the Wazo Platform, an open-source (GPL-3.0) programmable unified-communications and contact-centre platform assembled from Asterisk, Kamailio, RabbitMQ, PostgreSQL and nginx, which MSPs, carriers, telecom integrators and enterprises self-host or resell white-label as UCaaS. The platform is API-first: thirteen HTTP microservices — authentication, stack configuration (confd), runtime call control (calld), call detail records, directories, call-centre agents, presence and chat, phone auto-provisioning, webhooks, plugin management, the Asterisk Manager facade and initial setup — each publish their own Swagger 2.0 contract totalling 932 operations, share a single X-Auth-Token bearer model governed by 788 fine-grained ACL permissions, and emit 327 named events onto a RabbitMQ bus that wazo-webhookd relays as HTTP webhooks and wazo-websocketd streams over WebSocket. There is no public multi-tenant API host: every base URL is the customer''s own stack.'
+finops:
+- has_sources: true
+  method: derived
+  name: Wazo Finops
+  primary_unit: ''
+  service_category: ''
+  slug: wazo-finops
+  template: true
 image: https://wazo-platform.org/images/logo-black.svg
 layout: provider
 modified: '2026-09-16'
 name: Wazo
 nav: Providers
 network: true
-overview: 'Wazo publishes 113 API contracts indexed on the [APIs.io](https://apis.io/) network, including Phone Provisioning API (wazo-provd), Websocket Event Stream (wazo-websocketd), Aastra API, and 110 more. Tagged areas include Telephony, VoIP, Unified Communications, UCaaS, and Contact Center.
+overview: 'Wazo publishes 25 API contracts, indexed on the [APIs.io](https://apis.io/) network as 113 APIs, including Phone Provisioning API (wazo-provd), Websocket Event Stream (wazo-websocketd), Aastra API, and 110 more. Tagged areas include Telephony, VoIP, Unified Communications, UCaaS, and Contact Center.
 
 
   The Wazo catalog on APIs.io includes 13 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Wazo''s developer surface includes developer portal, documentation, API reference, getting-started guide, quickstart, support, engineering blog, and 59 more developer resources.'
+  Wazo''s developer surface includes developer portal, documentation, API reference, getting-started guide, quickstart, support, engineering blog, and 63 more developer resources.'
 plans:
 - name: Wazo Plans Pricing
   plan_count: 0
   slug: wazo-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Wazo Rate Limits
@@ -1004,23 +1036,40 @@ rules:
   slug: wazo-rules
 score:
   band: developing
-  composite: 48.4
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 20.4
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 44.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.9
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.8
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 26.7
+    contract_quality: 26.8
     developer_ergonomics: 80.4
     discoverability: 78.6
-    operational_transparency: 26.3
-  previous_composite: 40.6
+    operational_transparency: 26.2
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1036,10 +1085,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 15.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

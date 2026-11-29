@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -62,8 +66,8 @@ apis:
   description: Train arrival prediction operations
   name: Chicago Transit Authority Arrivals API
   slug: chicago-transit-authority-arrivals-api
-- baseURL: http://lapi.transitchicago.com/api/1.0
-  baseurl_source: declared
+- baseURL: http://www.ctabustracker.com/bustime/api/v2
+  baseurl_source: contract
   description: The Bulletins API from Chicago Transit Authority — 1 operation(s) for bulletins.
   name: Chicago Transit Authority Bulletins API
   slug: chicago-transit-authority-bulletins-api
@@ -77,28 +81,28 @@ apis:
   description: Train geolocation operations
   name: Chicago Transit Authority Locations API
   slug: chicago-transit-authority-locations-api
-- baseURL: http://lapi.transitchicago.com/api/1.0
-  baseurl_source: declared
+- baseURL: http://www.ctabustracker.com/bustime/api/v2
+  baseurl_source: contract
   description: The Predictions API from Chicago Transit Authority — 1 operation(s) for predictions.
   name: Chicago Transit Authority Predictions API
   slug: chicago-transit-authority-predictions-api
-- baseURL: http://lapi.transitchicago.com/api/1.0
-  baseurl_source: declared
+- baseURL: http://www.ctabustracker.com/bustime/api/v2
+  baseurl_source: contract
   description: The Routes API from Chicago Transit Authority — 3 operation(s) for routes.
   name: Chicago Transit Authority Routes API
   slug: chicago-transit-authority-routes-api
-- baseURL: http://lapi.transitchicago.com/api/1.0
-  baseurl_source: declared
+- baseURL: http://www.ctabustracker.com/bustime/api/v2
+  baseurl_source: contract
   description: The Stops API from Chicago Transit Authority — 1 operation(s) for stops.
   name: Chicago Transit Authority Stops API
   slug: chicago-transit-authority-stops-api
-- baseURL: http://lapi.transitchicago.com/api/1.0
-  baseurl_source: declared
+- baseURL: http://www.ctabustracker.com/bustime/api/v2
+  baseurl_source: contract
   description: The System API from Chicago Transit Authority — 1 operation(s) for system.
   name: Chicago Transit Authority System API
   slug: chicago-transit-authority-system-api
-- baseURL: http://lapi.transitchicago.com/api/1.0
-  baseurl_source: declared
+- baseURL: http://www.ctabustracker.com/bustime/api/v2
+  baseurl_source: contract
   description: The Vehicles API from Chicago Transit Authority — 1 operation(s) for vehicles.
   name: Chicago Transit Authority Vehicles API
   slug: chicago-transit-authority-vehicles-api
@@ -226,6 +230,26 @@ common:
   title: ''
   type: Standards
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/chicago-transit-authority/terms/chicago-transit-authority-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chicago-transit-authority-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chicago-transit-authority/privacy/chicago-transit-authority-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chicago-transit-authority-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chicago-transit-authority/eligibility/chicago-transit-authority-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chicago-transit-authority-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/chicago-transit-authority/data-license/chicago-transit-authority-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chicago-transit-authority-data-license.yml
 created: '2025-05-02'
 description: The Chicago Transit Authority (CTA) is the public transit operator for the City of Chicago and 35 surrounding suburbs, operating the second largest public transit system in the United States with bus and rapid-transit (L) train services. The CTA Developer Center publishes open transit data feeds and APIs for developers building rider-facing applications, including the Train Tracker API for real-time L-train arrivals, the Bus Tracker API for real-time bus arrivals and vehicle locations, the Customer Alerts API for service status and disruptions, and GTFS schedule data feeds for the entire CTA bus and rail network.
 features:
@@ -258,18 +282,18 @@ modified: '2026-10-06'
 name: Chicago Transit Authority
 nav: Providers
 network: true
-overview: 'Chicago Transit Authority publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Arrivals API, Bulletins API, Follow API, and 8 more. Tagged areas include Bus, Bus Tracker, Chicago, CTA, and Customer Alerts.
+overview: 'Chicago Transit Authority publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Arrivals API, Bulletins API, Follow API, and 8 more. Tagged areas include Bus, Bus Tracker, Chicago, CTA, and Customer Alerts.
 
 
   The Chicago Transit Authority catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Chicago Transit Authority''s developer surface includes engineering blog, authentication, developer portal, and 16 more developer resources.'
+  Chicago Transit Authority''s developer surface includes engineering blog, authentication, developer portal, and 20 more developer resources.'
 plans:
 - name: Chicago Transit Authority Plans Pricing
   plan_count: 3
   slug: chicago-transit-authority-plans-pricing
-random_paper: 14
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Chicago Transit Authority Rate Limits
@@ -289,9 +313,20 @@ rules:
   slug: chicago-transit-authority-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 37.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.29
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
@@ -299,13 +334,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 13.6
-    contract_quality: 50.5
+    contract_quality: 57.0
     developer_ergonomics: 33.3
-    discoverability: 67.0
-    operational_transparency: 7.9
-  previous_composite: 36.1
+    discoverability: 67.9
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.3
   provenance:
     agentic_access: derived
     contracts:
@@ -318,9 +359,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

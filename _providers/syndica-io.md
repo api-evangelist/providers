@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 18.7
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: High-performance Solana JSON-RPC HTTP endpoints served from a fault-tolerant elastic-node architecture across four global regions (Northern Virginia, Oregon, London, Singapore). Supports the full stan
@@ -206,7 +210,7 @@ overview: 'Syndica is listed with 4 APIs on the [APIs.io](https://apis.io/) netw
 
 
   Syndica''s developer surface includes developer portal, documentation, FAQ, support, engineering blog, signup flow, pricing, and 19 more developer resources.'
-random_paper: 0
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 34
@@ -222,7 +226,18 @@ rules:
   slug: syndica-io-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 36.4
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 35.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.36
   coverage:
     artifact_dirs: 7
     catalog_earned: 39.5
@@ -232,21 +247,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
     contract_quality: 40.6
     developer_ergonomics: 57.1
     discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 36.4
+    operational_transparency: 19.0
+  previous_composite: 34.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -255,7 +271,7 @@ score:
 screenshot: https://apis.io/screenshots/syndica-io/syndica-io-2026-06-20T194826.png
 security:
 - kind: domain-security
-  name: Syndica Io Domain Security
+  name: Syndica Domain Security
   slug: syndica-io-domain-security
   summary_line: TLSv1.2
 slug: syndica-io

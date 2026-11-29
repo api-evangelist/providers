@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.9
-  scored_at: '2026-11-06'
+  score: 51.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 84
+- acting_count: 81
   human_in_the_loop: 4
-  name: Animgen Com Agentic Access
+  name: AnimGen AI Agentic Access
   operation_count: 160
   slug: animgen-com-agentic-access
-  summary_line: 160 operations · 84 acting · 4 human-in-the-loop
+  summary_line: 160 operations · 81 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.animgen.com
@@ -171,7 +175,7 @@ apis:
   description: The Workspaces API from AnimGen AI — 3 operation(s) for workspaces.
   name: AnimGen AI Workspaces API
   slug: animgen-com-workspaces-api
-artifact_total: 38
+artifact_total: 98
 common:
 - group: agent
   href: https://artifacts.apis.io/animgen-com/agentic-access/animgen-com-agentic-access.yml
@@ -287,6 +291,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://animgen.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/animgen-com/terms/animgen-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/animgen-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/animgen-com/privacy/animgen-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/animgen-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/animgen-com/eligibility/animgen-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/animgen-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/animgen-com/ai-preferences/animgen-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/animgen-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/animgen-com/data-license/animgen-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/animgen-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -306,24 +335,204 @@ created: '2026-11-01'
 description: AnimGen AI is a cloud‑based service that transforms a single character image into fully animated 2D sprite sheets for game developers. Powered by generative AI, it produces clean looping animations and exports them as PNG sequences, sprite sheets, or ready‑to‑use packs for Unity, Godot, and Construct 3. The platform is operated by GeekArt Inc. and offers a free tier, paid plans, and an API for programmatic access to generate assets at scale.
 image: https://animgen.com/og/animgen-og.png
 json_schemas:
+- name: AcceptBody
+  property_count: 4
+  slug: animgen-com-accept-body
+- name: AdminAcceptBody
+  property_count: 6
+  slug: animgen-com-admin-accept-body
+- name: AdminDeveloperAccountOut
+  property_count: 9
+  slug: animgen-com-admin-developer-account-out
+- name: AdminDeveloperAccountUpdate
+  property_count: 3
+  slug: animgen-com-admin-developer-account-update
+- name: AdminDeveloperMetricsOut
+  property_count: 4
+  slug: animgen-com-admin-developer-metrics-out
+- name: AdminNotificationInput
+  property_count: 3
+  slug: animgen-com-admin-notification-input
+- name: AdminSignupTrustOut
+  property_count: 13
+  slug: animgen-com-admin-signup-trust-out
+- name: AdminSubscriptionGrantListOut
+  property_count: 10
+  slug: animgen-com-admin-subscription-grant-list-out
+- name: AdminSubscriptionGrantOut
+  property_count: 17
+  slug: animgen-com-admin-subscription-grant-out
+- name: AdminSubscriptionGrantRequest
+  property_count: 6
+  slug: animgen-com-admin-subscription-grant-request
+- name: AdminUserOut
+  property_count: 7
+  slug: animgen-com-admin-user-out
+- name: AnimationCompositionCreateRequest
+  property_count: 5
+  slug: animgen-com-animation-composition-create-request
+- name: AnimationCompositionOut
+  property_count: 10
+  slug: animgen-com-animation-composition-out
+- name: AnimationCompositionUpdateRequest
+  property_count: 3
+  slug: animgen-com-animation-composition-update-request
 - name: AnimationCreateRequest
   property_count: 7
   slug: animgen-com-animation-create-request
+- name: APIKeyCreateRequest
+  property_count: 3
+  slug: animgen-com-apikey-create-request
+- name: APIKeyCreateResponse
+  property_count: 10
+  slug: animgen-com-apikey-create-response
+- name: APIKeyOut
+  property_count: 9
+  slug: animgen-com-apikey-out
+- name: AssetOut
+  property_count: 10
+  slug: animgen-com-asset-out
 - name: AssetResponse
   property_count: 9
   slug: animgen-com-asset-response
+- name: AuthCredentials
+  property_count: 2
+  slug: animgen-com-auth-credentials
+- name: AuthRegisterRequest
+  property_count: 10
+  slug: animgen-com-auth-register-request
+- name: BillingReviewBody
+  property_count: 1
+  slug: animgen-com-billing-review-body
 - name: BillingSubscriptionChangeOut
   property_count: 17
   slug: animgen-com-billing-subscription-change-out
+- name: Body_create_upload_api_uploads_post
+  property_count: 1
+  slug: animgen-com-body-create-upload-api-uploads-post
+- name: Body_import_frame_api_animation_compositions__composition_id__frames__frame_id__images_post
+  property_count: 2
+  slug: animgen-com-body-import-frame-api-animation-compositions-composition-id-frames-frame-id-images-post
+- name: Body_upload_reference_image_api_animation_compositions__composition_id__frames__frame_id__redraw_references_post
+  property_count: 2
+  slug: animgen-com-body-upload-reference-image-api-animation-compositions-composition-id-frames-frame-id-redraw-references-post
+- name: ChallengeBody
+  property_count: 1
+  slug: animgen-com-challenge-body
+- name: CreditLedgerOut
+  property_count: 2
+  slug: animgen-com-credit-ledger-out
+- name: CreditsBalanceOut
+  property_count: 4
+  slug: animgen-com-credits-balance-out
+- name: DeveloperOverviewOut
+  property_count: 12
+  slug: animgen-com-developer-overview-out
+- name: DeveloperUsageOut
+  property_count: 2
+  slug: animgen-com-developer-usage-out
+- name: DirectUploadCompleteRequest
+  property_count: 1
+  slug: animgen-com-direct-upload-complete-request
+- name: DirectUploadPrepareRequest
+  property_count: 6
+  slug: animgen-com-direct-upload-prepare-request
+- name: DirectUploadPrepareResponse
+  property_count: 8
+  slug: animgen-com-direct-upload-prepare-response
+- name: DisplayNameUpdateRequest
+  property_count: 1
+  slug: animgen-com-display-name-update-request
+- name: ForgotPasswordRequest
+  property_count: 2
+  slug: animgen-com-forgot-password-request
+- name: FrameRedrawQuoteRequest
+  property_count: 5
+  slug: animgen-com-frame-redraw-quote-request
+- name: FrameRedrawRequest
+  property_count: 8
+  slug: animgen-com-frame-redraw-request
+- name: GoogleAuthOut
+  property_count: 8
+  slug: animgen-com-google-auth-out
+- name: GoogleAuthRequest
+  property_count: 8
+  slug: animgen-com-google-auth-request
+- name: ImageToVideoJobCreate
+  property_count: 10
+  slug: animgen-com-image-to-video-job-create
+- name: ImageToVideoQuoteRequest
+  property_count: 3
+  slug: animgen-com-image-to-video-quote-request
+- name: JobOut
+  property_count: 18
+  slug: animgen-com-job-out
+- name: MailResolutionBody
+  property_count: 2
+  slug: animgen-com-mail-resolution-body
+- name: OAuthAuthorizationDecisionOut
+  property_count: 1
+  slug: animgen-com-oauth-authorization-decision-out
+- name: OAuthAuthorizationRequestOut
+  property_count: 10
+  slug: animgen-com-oauth-authorization-request-out
+- name: OAuthConnectionOut
+  property_count: 6
+  slug: animgen-com-oauth-connection-out
+- name: PasswordResetTokenRequest
+  property_count: 1
+  slug: animgen-com-password-reset-token-request
+- name: ResetPasswordRequest
+  property_count: 2
+  slug: animgen-com-reset-password-request
+- name: ResourceBatchDeleteRequest
+  property_count: 2
+  slug: animgen-com-resource-batch-delete-request
+- name: ResourceBatchDeleteResponse
+  property_count: 1
+  slug: animgen-com-resource-batch-delete-response
+- name: ResourceOut
+  property_count: 15
+  slug: animgen-com-resource-out
+- name: SignupFingerprintChallengeOut
+  property_count: 5
+  slug: animgen-com-signup-fingerprint-challenge-out
+- name: StorageUsageOut
+  property_count: 10
+  slug: animgen-com-storage-usage-out
 - name: TaskResponse
   property_count: 16
   slug: animgen-com-task-response
+- name: TokenBody
+  property_count: 1
+  slug: animgen-com-token-body
+- name: UploadCreateResponse
+  property_count: 10
+  slug: animgen-com-upload-create-response
+- name: UserOut
+  property_count: 7
+  slug: animgen-com-user-out
 - name: VideoGenerationCreateRequest
   property_count: 5
   slug: animgen-com-video-generation-create-request
+- name: VideoImportJobCreate
+  property_count: 4
+  slug: animgen-com-video-import-job-create
 - name: VideoPreviewResponse
   property_count: 6
   slug: animgen-com-video-preview-response
+- name: VideoStateOut
+  property_count: 3
+  slug: animgen-com-video-state-out
+- name: VideoToFramesJobCreate
+  property_count: 3
+  slug: animgen-com-video-to-frames-job-create
+- name: WorkspaceCreateRequest
+  property_count: 1
+  slug: animgen-com-workspace-create-request
+- name: WorkspaceOut
+  property_count: 6
+  slug: animgen-com-workspace-out
 jsonld:
 - class_count: 120
   name: Animgen Com Context
@@ -334,21 +543,21 @@ modified: '2026-11-01'
 name: AnimGen AI
 nav: Providers
 network: true
-overview: 'AnimGen AI publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account deletion API, Admin API, and 21 more. Tagged areas include Artificial Intelligence, Animation, GameDev, Sprite, and Software-as-a-Service.
+overview: 'AnimGen AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Account API, Account deletion API, Admin API, and 21 more. Tagged areas include Artificial Intelligence, Animation, Game Dev, Sprite, and Software-as-a-Service.
 
 
   The AnimGen AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AnimGen AI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 19 more developer resources.'
+  AnimGen AI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 24 more developer resources.'
 plans:
-- name: Animgen Com Plans Pricing
+- name: AnimGen AI Plans Pricing
   plan_count: 6
   slug: animgen-com-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Animgen Com Rate Limits
+  name: AnimGen AI Rate Limits
   slug: animgen-com-rate-limits
 rules:
 - authorship: generated
@@ -364,24 +573,47 @@ rules:
     warn: 1
   slug: animgen-com-rules
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 48.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.69
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 53.1
-    developer_ergonomics: 22.0
-    discoverability: 67.0
+    contract_quality: 60.6
+    developer_ergonomics: 42.3
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -397,21 +629,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Animgen Com Authentication
+  name: AnimGen AI Authentication
   slug: animgen-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Animgen Com Domain Security
+  name: AnimGen AI Domain Security
   slug: animgen-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1
@@ -422,7 +653,7 @@ slug: animgen-com
 tags:
 - Artificial Intelligence
 - Animation
-- GameDev
+- Game Dev
 - Sprite
 - Software-as-a-Service
 website: https://animgen.com/

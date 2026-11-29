@@ -12,37 +12,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 46.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Email On Acid Agentic Access
+  name: Email on Acid Agentic Access
   operation_count: 23
   slug: email-on-acid-agentic-access
   summary_line: 23 operations · 6 acting
@@ -154,6 +159,11 @@ common:
   title: ''
   type: FinOps
   url: finops/email-on-acid-finops.yml
+- group: other
+  href: https://artifacts.apis.io/email-on-acid/compliance/email-on-acid-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/email-on-acid-compliance.yml
 created: '2026-06-13'
 description: Email on Acid (now branded as Mailgun Inspect) is an email testing and pre-deployment quality assurance platform with a REST API for rendering email previews across 100+ email clients and devices, checking accessibility compliance (WCAG 2.2), validating HTML/CSS compatibility, running spam filter analysis, and automating pre-send email testing workflows via HTTP Basic Authentication.
 examples:
@@ -172,7 +182,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Email On Acid Finops
+  name: Email on Acid Finops
   primary_unit: ''
   service_category: ''
   slug: email-on-acid-finops
@@ -198,21 +208,21 @@ modified: '2026-06-13'
 name: Email on Acid
 nav: Providers
 network: true
-overview: 'Email on Acid publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Email Clients API, Email Testing API, and 1 more. Tagged areas include Email Testing, Email Previews, Email Client, Spam Testing, and Accessibility.
+overview: 'Email on Acid publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Email Clients API, Email Testing API, and 1 more. Tagged areas include Email Testing, Email Previews, Email Client, Spam Testing, and Accessibility.
 
 
   The Email on Acid catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Email on Acid''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
+  Email on Acid''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
-- name: Email On Acid Plans Pricing
+- name: Email on Acid Plans Pricing
   plan_count: 3
   slug: email-on-acid-plans-pricing
-random_paper: 8
+random_paper: 10
 rate_limits:
 - limit_count: 4
-  name: Email On Acid Rate Limits
+  name: Email on Acid Rate Limits
   slug: email-on-acid-rate-limits
 rules:
 - authorship: generated
@@ -228,9 +238,26 @@ rules:
   slug: email-on-acid-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.9
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.43
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 57.3
     catalog_earned_first_party: 0.0
     catalog_gap: 57.8
@@ -238,13 +265,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 59.5
+    contract_quality: 67.0
     developer_ergonomics: 25.0
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 36.9
+    operational_transparency: 26.2
+  previous_composite: 37.4
   provenance:
     agentic_access: derived
     contracts:
@@ -257,9 +284,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -267,15 +294,15 @@ score:
 screenshot: https://apis.io/screenshots/email-on-acid/email-on-acid-2026-06-20T180618.png
 security:
 - kind: authentication
-  name: Email On Acid Authentication
+  name: Email on Acid Authentication
   slug: email-on-acid-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Email On Acid Domain Security
+  name: Email on Acid Domain Security
   slug: email-on-acid-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Email On Acid Trust Center
+  name: Email on Acid Trust Center
   slug: email-on-acid-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: email-on-acid

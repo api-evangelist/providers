@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: The Lumen Developer Center publishes Lumen's enterprise API catalog, including Location, Quoting, Ordering, Service Inventory, Billing, Outbound Notification, and Trouble Ticket APIs. All APIs use OAu
@@ -180,12 +184,32 @@ common:
   title: ''
   type: DomainSecurity
   url: security/centurylink-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/centurylink/terms/centurylink-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/centurylink-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/centurylink/privacy/centurylink-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/centurylink-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/centurylink/eligibility/centurylink-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/centurylink-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/centurylink/data-license/centurylink-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/centurylink-data-license.yml
 created: '2026-03-23'
 description: 'CenturyLink is the residential broadband and home services brand of Lumen Technologies, a Fortune 500 telecommunications provider operating one of the largest fiber networks in North America. Following the Level 3 acquisition and rebrand to Lumen, CenturyLink''s developer surface is exposed through the Lumen Developer Center, which publishes REST APIs secured by OAuth 2.0 for enterprise location qualification, quote-to-order, provisioning, billing, notifications, CDN and edge compute, DDoS mitigation, and Public Sector networking products. The production API gateway answers at api.lumen.com, but no OpenAPI, AsyncAPI or GraphQL contract is published anonymously: the Developer Center is a module-federation single-page app that returns the same HTML shell for every path and loads its specifications from a sign-in-gated service.'
 finops:
 - has_sources: true
   method: generated
-  name: Centurylink Finops
+  name: CenturyLink (Lumen Technologies) Finops
   primary_unit: ''
   service_category: Telecommunications / Network
   slug: centurylink-finops
@@ -199,9 +223,9 @@ network: true
 overview: 'CenturyLink (Lumen Technologies) is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Broadband, Connectivity, Edge, Fiber, and Lumen.
 
 
-  CenturyLink (Lumen Technologies)''s developer surface includes API reference, documentation, getting-started guide, support, engineering blog, authentication, and 21 more developer resources.'
+  CenturyLink (Lumen Technologies)''s developer surface includes API reference, documentation, getting-started guide, support, engineering blog, authentication, and 25 more developer resources.'
 plans:
-- name: Centurylink Plans Pricing
+- name: CenturyLink (Lumen Technologies) Plans Pricing
   plan_count: 2
   slug: centurylink-plans-pricing
 press:
@@ -220,16 +244,27 @@ press:
 - date: ''
   title: Finance Press
   url: https://centurylink.net/finance/category/press
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 2
-  name: Centurylink Rate Limits
+  name: CenturyLink (Lumen Technologies) Rate Limits
   slug: centurylink-rate-limits
 score:
   band: thin
-  composite: 27.7
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 20.4
+      score: 20.8
+      weight: 0.15
+    base: 27.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.86
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 51.0
     catalog_earned_first_party: 16.0
     catalog_gap: 64.0
@@ -237,13 +272,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 31.0
     discoverability: 69.6
-    operational_transparency: 23.7
-  previous_composite: 27.7
+    operational_transparency: 23.8
+  previous_composite: 27.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -252,9 +287,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -263,11 +298,11 @@ score:
 screenshot: https://apis.io/screenshots/centurylink/centurylink-2026-06-20T174132.png
 security:
 - kind: authentication
-  name: Centurylink Authentication
+  name: CenturyLink (Lumen Technologies) Authentication
   slug: centurylink-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Centurylink Domain Security
+  name: CenturyLink (Lumen Technologies) Domain Security
   slug: centurylink-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: centurylink

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,13 +38,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 10.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
+- group: agent
+  href: https://artifacts.apis.io/growthvector-io/mcp/growthvector-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/growthvector-io-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/growthvector-io/plans/growthvector-io-plans-pricing.yml
   title: ''
@@ -91,6 +100,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://growthvector.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/growthvector-io/terms/growthvector-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/growthvector-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/growthvector-io/privacy/growthvector-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/growthvector-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/growthvector-io/eligibility/growthvector-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/growthvector-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/growthvector-io/data-license/growthvector-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/growthvector-io-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract was found after probing common spec URLs on growthvector.io, app.growthvector.io, and api.growthvector.io.
@@ -116,38 +145,49 @@ network: true
 overview: 'growthvector-io is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include SEO, Growth Marketing, Data Extraction, and Small Business.
 
 
-  growthvector-io''s developer surface includes documentation, getting-started guide, pricing, and 8 more developer resources.'
+  growthvector-io''s developer surface includes documentation, getting-started guide, pricing, and 13 more developer resources.'
 plans:
-- name: Growthvector Io Plans Pricing
+- name: growthvector-io Plans Pricing
   plan_count: 2
   slug: growthvector-io-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Growthvector Io Rate Limits
+  name: growthvector-io Rate Limits
   slug: growthvector-io-rate-limits
 scopes:
-- name: Growthvector Io Scopes
+- name: growthvector-io Scopes
   scope_count: 0
   slug: growthvector-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 14.8
+  composite: 20.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 20.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.72
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 30.0
     catalog_earned_first_party: 8.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 10.7
-    discoverability: 46.4
+    developer_ergonomics: 21.4
+    discoverability: 50.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -155,19 +195,19 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 21.6
+  previous_composite: 20.7
   provenance:
     conformance: unknown
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -175,11 +215,11 @@ score:
 screenshot: https://apis.io/screenshots/growthvector-io/growthvector-io-2026-11-03T133105.png
 security:
 - kind: authentication
-  name: Growthvector Io Authentication
+  name: growthvector-io Authentication
   slug: growthvector-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Growthvector Io Domain Security
+  name: growthvector-io Domain Security
   slug: growthvector-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: growthvector-io

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -71,6 +75,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/seamflow-llms.txt
+- group: other
+  href: https://artifacts.apis.io/seamflow/compliance/seamflow-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/seamflow-compliance.yml
 created: '2026-07-17'
 description: 'Seamflow builds AI-native software for the Testing, Inspection, and Certification (TIC) industry, automating end-to-end regulatory certification workflows for notified bodies and certification organizations while preserving human oversight and accreditation compliance. Its platform spans four core products: the Notified Body Suite (intake-to-certificate workflow management), Scheduling Agents (automated auditor assignment and travel optimization), Tech File Review (structured technical-documentation assessment against regulatory requirements), and Report Writing (AI-assisted drafting of compliance reports). Seamflow is an early-stage enterprise-SaaS company ($4.5M seed) backed by Initialized Capital and Northzone. As of this profile it publishes no public API, developer portal, SDKs, or OpenAPI specification; this record captures its verified public company surface.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/seamflow.png
@@ -82,13 +91,24 @@ network: true
 overview: 'Seamflow is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise Saas, Artificial Intelligence, Compliance, and Certification.
 
 
-  Seamflow''s developer surface includes engineering blog, support, and 5 more developer resources.'
-random_paper: 22
+  Seamflow''s developer surface includes engineering blog, support, and 6 more developer resources.'
+random_paper: 4
 score:
   band: minimal
-  composite: 7.9
+  composite: 7.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 12.1
+      score: 3.7
+      weight: 0.15
+    base: 9.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.82
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -96,21 +116,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 7.9
+  previous_composite: 7.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 8.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

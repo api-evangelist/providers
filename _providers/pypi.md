@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 0
   human_in_the_loop: 0
-  name: Pypi Agentic Access
-  operation_count: 11
+  name: PyPI Agentic Access
+  operation_count: 8
   slug: pypi-agentic-access
-  summary_line: 11 operations · 1 acting
+  summary_line: 8 operations
 api_count: 3
 apis:
 - description: 'PyPI provides RSS feeds that allow developers and tools to monitor package activity on the Python Package Index. Three feeds are available: the Newest Packages feed for recently registered projects, t'
@@ -58,16 +62,46 @@ apis:
   baseurl_source: spec
   description: Retrieve aggregate download statistics and time series data for Python packages.
   name: PyPI Downloads API
+  phrasing_intents:
+  - id: getRecentDownloads
+    intent: Get a package's recent downloads
+    question: How many downloads did my package get in the last day, week and month?
+  - id: getOverallDownloads
+    intent: Get a package's overall download time series
+    question: What is the daily download trend for my package over time?
+  - id: getDownloadsByPythonMajor
+    intent: Get a package's downloads by Python major version
+    question: How many downloads does my package get on Python 2 versus Python 3?
+  - id: getDownloadsByPythonMinor
+    intent: Get a package's downloads by Python minor version
+    question: How many downloads has a package had under each Python minor version?
+  - id: getDownloadsBySystem
+    intent: Get a package's downloads by operating system
+    question: How many downloads does my package get on Windows versus Linux?
+  phrasing_ops: 5
   slug: pypi-downloads-api
 - baseURL: https://pypi.org
   baseurl_source: spec
   description: Retrieve metadata about Python packages hosted on PyPI, including release information, download URLs, and vulnerability data.
   name: PyPI Projects API
+  phrasing_intents:
+  - id: getProjectMetadata
+    intent: Get a package's latest version metadata
+    question: What are the latest release, download URLs and known vulnerabilities for a package?
+  - id: getProjectVersionMetadata
+    intent: Get a specific package version's metadata
+    question: What download URLs and hashes does one specific version of a package have?
+  phrasing_ops: 2
   slug: pypi-projects-api
 - baseURL: https://pypi.org
   baseurl_source: spec
   description: Retrieve digital attestations and provenance information for Python package distribution files hosted on PyPI.
   name: PyPI Provenance API
+  phrasing_intents:
+  - id: getFileProvenance
+    intent: Get provenance for a package file
+    question: How do I verify the attestation for a specific wheel or source distribution file?
+  phrasing_ops: 1
   slug: pypi-provenance-api
 artifact_total: 23
 collections:
@@ -167,12 +201,27 @@ common:
   title: ''
   type: Login
   url: https://pypi.org/account/login/
+- group: commercial
+  href: https://artifacts.apis.io/pypi/terms/pypi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pypi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pypi/eligibility/pypi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pypi-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/pypi/data-license/pypi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pypi-data-license.yml
 created: '2025-03-01'
 description: PyPI (Python Package Index) is the official third-party software repository for Python, serving as the central hub where developers publish and distribute Python packages. Their developer platform provides a suite of APIs for querying package metadata, downloading distributions, publishing packages, verifying supply chain integrity, and tracking download statistics across the Python ecosystem.
 finops:
 - has_sources: true
   method: generated
-  name: Pypi Finops
+  name: PyPI Finops
   primary_unit: ''
   service_category: Package Registry
   slug: pypi-finops
@@ -195,21 +244,21 @@ modified: '2026-05-19'
 name: PyPI
 nav: Providers
 network: true
-overview: 'PyPI publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Downloads API, Projects API, Provenance API, and 1 more. Tagged areas include Developer Tools, Open Source, Package Management, Packages, and Python.
+overview: 'PyPI publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Downloads API, Projects API, Provenance API, and 1 more. Tagged areas include Developer Tools, Open Source, Package Management, Packages, and Python.
 
 
   The PyPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PyPI''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 11 more developer resources.'
+  PyPI''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 14 more developer resources.'
 plans:
-- name: Pypi Plans Pricing
+- name: PyPI Plans Pricing
   plan_count: 1
   slug: pypi-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 2
-  name: Pypi Rate Limits
+  name: PyPI Rate Limits
   slug: pypi-rate-limits
 rules:
 - authorship: generated
@@ -224,10 +273,21 @@ rules:
     warn: 5
   slug: pypi-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 36.4
+  band: developing
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 39.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.71
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 47.3
     catalog_earned_first_party: 0.0
     catalog_gap: 67.8
@@ -235,13 +295,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 31.9
     contract_governance: 9.8
-    contract_quality: 51.2
+    contract_quality: 60.4
     developer_ergonomics: 38.1
     discoverability: 62.5
-    operational_transparency: 18.4
-  previous_composite: 36.4
+    operational_transparency: 19.0
+  previous_composite: 40.7
   provenance:
     agentic_access: derived
     contracts:
@@ -255,8 +315,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -265,15 +325,15 @@ score:
 screenshot: https://apis.io/screenshots/pypi/pypi-2026-06-20T192329.png
 security:
 - kind: authentication
-  name: Pypi Authentication
+  name: PyPI Authentication
   slug: pypi-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Pypi Domain Security
+  name: PyPI Domain Security
   slug: pypi-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Pypi Vulnerability Disclosure
+  name: PyPI Vulnerability Disclosure
   slug: pypi-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: pypi

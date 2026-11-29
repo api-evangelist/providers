@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 17
 apis:
 - description: The Enrollments API is typically the first API used in a partner integration and establishes the initial banking relationship for a new end user. It covers account creation, identity capture, KYC (Kno
@@ -246,6 +250,31 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/green-dot-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/green-dot/terms/green-dot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/green-dot-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/green-dot/deprecation/green-dot-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/green-dot-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/green-dot/eligibility/green-dot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/green-dot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/green-dot/ai-preferences/green-dot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/green-dot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/green-dot/data-license/green-dot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/green-dot-data-license.yml
 created: '2026-04-19'
 description: 'Green Dot Corporation (NYSE: GDOT) is a US fintech and bank holding company whose subsidiary Green Dot Bank is a chartered, FDIC-insured member bank. Its Green Dot Arc embedded-finance / Banking-as-a-Service (BaaS) platform lets brands and fintech partners embed banking and payments — account enrollment, KYC/KYB, DDA and prepaid accounts, ACH, transfers, bill pay, card issuing, cash deposits, mobile check deposit, disbursements, and P2P — through a REST API surface. The public developer portal (developer.greendot.com) documents 300+ JSON/OAuth2 endpoints; production access, credentials, and the full Swagger definition are provisioned per-partner after a commercial onboarding.'
 finops:
@@ -268,12 +297,12 @@ overview: 'Green Dot is listed with 17 APIs on the [APIs.io](https://apis.io/) n
   The Green Dot catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Green Dot''s developer surface includes documentation, API reference, authentication, engineering blog, changelog, sandbox, and 26 more developer resources.'
+  Green Dot''s developer surface includes documentation, API reference, authentication, engineering blog, changelog, sandbox, and 31 more developer resources.'
 plans:
 - name: Green Dot Plans Pricing
   plan_count: 1
   slug: green-dot-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Green Dot Rate Limits
@@ -285,22 +314,33 @@ scopes:
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 41.4
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.03
+      facet: regulatory
+      mean: 19.5
+      score: 33.0
+      weight: 0.15
+    base: 40.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.0
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.4
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 39.9
     discoverability: 69.6
-    operational_transparency: 39.5
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -308,7 +348,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.0
+  previous_composite: 43.0
   provenance:
     conformance: first-party
     skills: derived
@@ -321,10 +361,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 38.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 33.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -1,17 +1,21 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,28 +24,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 42.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Coldleads App Agentic Access
+  name: Cold Leads Agentic Access
   operation_count: 15
   slug: coldleads-app-agentic-access
   summary_line: 15 operations · 5 acting
@@ -87,7 +95,7 @@ apis:
   description: The Verify API from Cold Leads — 3 operation(s) for verify.
   name: Cold Leads Verify API
   slug: coldleads-app-verify-api
-artifact_total: 20
+artifact_total: 25
 common:
 - group: agent
   href: https://artifacts.apis.io/coldleads-app/agentic-access/coldleads-app-agentic-access.yml
@@ -227,8 +235,46 @@ common:
   title: ''
   type: Website
   url: https://coldleads.app/
+- group: commercial
+  href: https://artifacts.apis.io/coldleads-app/terms/coldleads-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coldleads-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coldleads-app/privacy/coldleads-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coldleads-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coldleads-app/compliance/coldleads-app-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/coldleads-app-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/coldleads-app/eligibility/coldleads-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coldleads-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coldleads-app/ai-preferences/coldleads-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coldleads-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coldleads-app/data-license/coldleads-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coldleads-app-data-license.yml
 created: '2026-11-04'
 description: Cold Leads provides a simple CRM platform for small businesses, turning website visitors and cold contacts into paying clients. It aggregates enquiries from websites into a single place, offers verified B2B lists, enables personal email campaigns from the user’s own mailbox, and supports multilingual communication in Czech, Ukrainian, German, Spanish, and English. Pricing starts at $19 per month with a cancel‑anytime policy, making it accessible for startups and growing teams.
+finops:
+- has_sources: true
+  method: derived
+  name: Cold Leads Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: coldleads-app-finops
+  template: false
 image: https://coldleads.app/og?p=%2F&l=en&v=2
 json_schemas:
 - name: LeadContext
@@ -254,14 +300,22 @@ modified: '2026-11-04'
 name: Cold Leads
 nav: Providers
 network: true
-overview: 'Cold Leads publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Credits API, Find API, and 5 more. Tagged areas include CRM, Software-as-a-Service, Small Business, Lead Management, and Cold Leads.
+overview: 'Cold Leads publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Activity API, Credits API, Find API, and 5 more. Tagged areas include CRM, Software-as-a-Service, Small Business, Lead Management, and Cold Leads.
 
 
   The Cold Leads catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cold Leads'' developer surface includes support, pricing, getting-started guide, engineering blog, API reference, authentication, and 24 more developer resources.'
-random_paper: 9
+  Cold Leads'' developer surface includes support, pricing, getting-started guide, engineering blog, API reference, authentication, and 30 more developer resources.'
+plans:
+- name: Cold Leads Plans Pricing
+  plan_count: 4
+  slug: coldleads-app-plans-pricing
+random_paper: 5
+rate_limits:
+- limit_count: 3
+  name: Cold Leads Rate Limits
+  slug: coldleads-app-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -276,22 +330,41 @@ rules:
     warn: 1
   slug: coldleads-app-rules
 score:
-  band: developing
-  composite: 51.2
+  band: strong
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.42
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 59.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 55.3
+    artifact_dirs: 40
+    catalog_earned: 83.2
+    catalog_earned_first_party: 24.0
+    catalog_gap: 31.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 10.1
   facets:
-    access_clarity: 60.5
+    access_clarity: 100.0
     contract_governance: 35.6
-    contract_quality: 55.6
+    contract_quality: 59.9
     developer_ergonomics: 47.0
-    discoverability: 71.7
-    operational_transparency: 10.5
+    discoverability: 85.0
+    operational_transparency: 38.1
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -308,31 +381,35 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Coldleads App Authentication
+  name: Cold Leads Authentication
   slug: coldleads-app-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Coldleads App Domain Security
+  name: Cold Leads Domain Security
   slug: coldleads-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Coldleads App Vulnerability Disclosure
+  name: Cold Leads Vulnerability Disclosure
   slug: coldleads-app-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Coldleads App Trust Center
+  name: Cold Leads Trust Center
   slug: coldleads-app-trust-center
-  summary_line: PCI DSS, GDPR
-skill_count: 1
+  summary_line: GDPR
+skill_count: 3
 skills:
+- name: rescue-and-follow-up-leads
+  slug: coldleads-app-rescue-and-follow-up-leads
+- name: schedule-and-answer-social
+  slug: coldleads-app-schedule-and-answer-social
 - name: coldleads-app-verify-email-list
   slug: coldleads-app-verify-email-list
 slug: coldleads-app

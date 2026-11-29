@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Open Finance Brasil endpoints registered by Nubank in the Central Bank directory. Provides consent-driven access to account, credit-card, loan, and payment-initiation data for authorised TPPs under th
@@ -119,7 +123,7 @@ description: Nu Holdings (Nubank) is Latin America's largest digital bank, with 
 finops:
 - has_sources: false
   method: generated
-  name: Nubank Finops
+  name: Nu (Nubank) Finops
   primary_unit: ''
   service_category: API
   slug: nubank-finops
@@ -135,17 +139,28 @@ overview: 'Nu (Nubank) is listed with 5 APIs on the [APIs.io](https://apis.io/) 
 
   Nu (Nubank)''s developer surface includes GitHub presence and 12 more developer resources.'
 plans:
-- name: Nubank Plans Pricing
+- name: Nu (Nubank) Plans Pricing
   plan_count: 1
   slug: nubank-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 2
-  name: Nubank Rate Limits
+  name: Nu (Nubank) Rate Limits
   slug: nubank-rate-limits
 score:
   band: minimal
-  composite: 10.7
+  composite: 10.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.65
+      facet: regulatory
+      mean: 20.4
+      score: 9.4
+      weight: 0.15
+    base: 11.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.19
   coverage:
     artifact_dirs: 9
     catalog_earned: 41.0
@@ -155,12 +170,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
     discoverability: 66.1
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -170,15 +185,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 10.7
+  previous_composite: 10.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -187,11 +203,11 @@ score:
 screenshot: https://apis.io/screenshots/nubank/nubank-2026-06-20T190506.png
 security:
 - kind: domain-security
-  name: Nubank Domain Security
+  name: Nu (Nubank) Domain Security
   slug: nubank-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Nubank Vulnerability Disclosure
+  name: Nu (Nubank) Vulnerability Disclosure
   slug: nubank-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: nubank

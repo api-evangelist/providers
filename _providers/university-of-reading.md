@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The University of Reading's own SAML identity provider entity, registered in the UK Access Management Federation and published in eduGAIN. entityID https://reading.ac.uk/oala/metadata, OrganizationNam
@@ -82,6 +86,11 @@ apis:
   slug: university-of-reading-repository-api
 artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/university-of-reading/capabilities/university-of-reading-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/university-of-reading-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -182,13 +191,33 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-reading/terms/university-of-reading-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-reading-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-reading/privacy/university-of-reading-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-reading-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-reading/ai-preferences/university-of-reading-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-reading-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-reading/data-license/university-of-reading-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-reading-data-license.yml
 created: '2026-06-03'
 description: 'The University of Reading is a public research university in Reading, England, founded in 1926 and ranked #172 in the QS World University Rankings 2025. Its programmable footprint is small, real, and almost entirely scholarly: two OAI-PMH 2.0 harvesting endpoints on its own hosts — CentAUR (64,458 research outputs) and the Research Data Archive — plus the read-only EPrints dataset listings beside them. Both were probed live on 2026-09-01 and both are fully open, with no key, no registration and no advertised rate limit. There is no developer portal, no api.reading.ac.uk, no open-data portal and no OpenAPI, AsyncAPI or apis.json document published by the university anywhere. The institution does operate an Azure API Management gateway on its own domain (esb-prod-api.reading.ac.uk) but publishes no route through it. Its strongest institution-operated machine-readable surface after the repositories is identity: a SAML entity in the UK Access Management Federation (entityID https://reading.ac.uk/oala/metadata,
   scoped reading.ac.uk and reading.edu.my) and a Microsoft Entra ID tenant whose OpenID Connect discovery document is public. It is a registered DataCite member (provider PCLW) and holds a ROR identifier. Almost everything else a reader might mistake for a Reading API is a vendor''s contract running under the university''s name — Elsevier Pure, Talis Aspire, SirsiDynix Enterprise, ProQuest Summon, Springshare LibGuides — and those are recorded here as tenant relationships, not as the university''s engineering.'
 finops:
 - has_sources: true
   method: generated
-  name: University Of Reading Finops
+  name: University of Reading Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-reading-finops
@@ -204,21 +233,21 @@ modified: '2026-09-01'
 name: University of Reading
 nav: Providers
 network: true
-overview: 'University of Reading publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including OAI PMH API, Repository API, and 10 more. Tagged areas include University, Higher Education, Education, Research, and Research Repository.
+overview: 'University of Reading publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including OAI PMH API, Repository API, and 10 more. Tagged areas include University, Higher Education, Education, Research, and Research Repository.
 
 
   The University of Reading catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Reading''s developer surface includes documentation, engineering blog, support, authentication, and 19 more developer resources.'
+  University of Reading''s developer surface includes documentation, engineering blog, support, authentication, and 24 more developer resources.'
 plans:
-- name: University Of Reading Plans Pricing
+- name: University of Reading Plans Pricing
   plan_count: 2
   slug: university-of-reading-plans-pricing
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: University Of Reading Rate Limits
+  name: University of Reading Rate Limits
   slug: university-of-reading-rate-limits
 rules:
 - authorship: generated
@@ -234,10 +263,21 @@ rules:
     warn: 1
   slug: university-of-reading-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 18.4
+      score: 38.2
+      weight: 0.15
+    base: 38.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.25
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 56.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -245,12 +285,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 51.7
+    contract_quality: 58.3
     developer_ergonomics: 28.6
     discoverability: 71.4
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -259,7 +299,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 38.3
+  previous_composite: 41.2
   provenance:
     conformance: derived
     contracts:
@@ -273,8 +313,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -283,15 +323,15 @@ score:
 screenshot: https://apis.io/screenshots/university-of-reading/university-of-reading-2026-06-20T200222.png
 security:
 - kind: authentication
-  name: University Of Reading Authentication
+  name: University of Reading Authentication
   slug: university-of-reading-authentication
   summary_line: none/saml2/oidc · 4 schemes
 - kind: domain-security
-  name: University Of Reading Domain Security
+  name: University of Reading Domain Security
   slug: university-of-reading-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: University Of Reading Vulnerability Disclosure
+  name: University of Reading Vulnerability Disclosure
   slug: university-of-reading-vulnerability-disclosure
   summary_line: no policy recorded
 slug: university-of-reading

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The REST API surface of the 10x SuperCore platform, covering parties, subscriptions, arrangements, transaction/deposit/loan/credit-card products, repayment schedules, interest overrides, cards, statem
@@ -174,6 +178,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/10x-banking-technology-services-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/10x-banking-technology-services/terms/10x-banking-technology-services-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/10x-banking-technology-services-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/10x-banking-technology-services/privacy/10x-banking-technology-services-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/10x-banking-technology-services-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/10x-banking-technology-services/eligibility/10x-banking-technology-services-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/10x-banking-technology-services-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/10x-banking-technology-services/data-license/10x-banking-technology-services-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/10x-banking-technology-services-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: Every path on docs.10xbanking.com — including /, /reference and /changelog — returns HTTP 302 to https://dash.readme.com/to/docs-10xbanking, the ReadMe login for 10x's private documentation project, and the sandbox API host 10x names in its own public Postman environment answers HTTP 401 (code 401.002.001) on every path including /openapi.json and every /.well-known/ location.
@@ -203,34 +227,45 @@ network: true
 overview: '10x Banking Technology Services is listed with 1 API on the [APIs.io](https://apis.io/) network: 10x Banking Platform API. Tagged areas include Financial Services, Banking, Core Banking, Cloud-Native, and Banking as a Service.
 
 
-  10x Banking Technology Services'' developer surface includes documentation, engineering blog, support, signup flow, authentication, changelog, sandbox, and 21 more developer resources.'
+  10x Banking Technology Services'' developer surface includes documentation, engineering blog, support, signup flow, authentication, changelog, sandbox, and 25 more developer resources.'
 plans:
-- name: 10X Banking Technology Services Plans Pricing
+- name: 10x Banking Technology Services Plans Pricing
   plan_count: 0
   slug: 10x-banking-technology-services-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: 10X Banking Technology Services Rate Limits
+  name: 10x Banking Technology Services Rate Limits
   slug: 10x-banking-technology-services-rate-limits
 score:
   band: thin
-  composite: 26.8
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    base: 26.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.81
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
-    discoverability: 74.1
-    operational_transparency: 26.3
+    discoverability: 75.0
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -239,7 +274,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 28.7
+  previous_composite: 27.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -249,8 +284,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -259,15 +294,15 @@ score:
 screenshot: https://apis.io/screenshots/10x-banking-technology-services/10x-banking-technology-services-2026-10-11T092012.png
 security:
 - kind: authentication
-  name: 10X Banking Technology Services Authentication
+  name: 10x Banking Technology Services Authentication
   slug: 10x-banking-technology-services-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: 10X Banking Technology Services Domain Security
+  name: 10x Banking Technology Services Domain Security
   slug: 10x-banking-technology-services-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: 10X Banking Technology Services Vulnerability Disclosure
+  name: 10x Banking Technology Services Vulnerability Disclosure
   slug: 10x-banking-technology-services-vulnerability-disclosure
   summary_line: Hackerone
 slug: 10x-banking-technology-services

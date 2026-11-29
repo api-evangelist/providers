@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 207
   human_in_the_loop: 0
@@ -774,6 +778,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.cenevo.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/cenevo/terms/cenevo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cenevo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cenevo/privacy/cenevo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cenevo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cenevo/eligibility/cenevo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cenevo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cenevo/ai-preferences/cenevo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cenevo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cenevo/data-license/cenevo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cenevo-data-license.yml
 created: '2026-07-17'
 description: Cenevo is an AI-enabled lab automation company (the maker of Labguru and Mosaic, formerly BioData) that helps scientists, research institutions, and biopharmas connect and automate the laboratory. Its platform combines an electronic lab notebook / LIMS (Labguru), cloud-based sample management (Mosaic), AI agents, and 150+ instrument and system integrations to centralize lab data, automate repetitive workflows, and bring governed, auditable agentic intelligence into scientific research. Cenevo exposes the Labguru API, a JSON / REST API providing create, read, update, and delete access to almost all data in Labguru across antibodies, cell lines, compounds, experiments, inventory, storage, equipment, and more, with token-based authentication and webhook subscriptions. It is used by 950+ customers including 8 of the top 10 biopharmas.
 image: https://www.cenevo.com/hubfs/favicon-cenevo-bg-white.svg
@@ -782,13 +811,13 @@ modified: '2026-07-18'
 name: Cenevo
 nav: Providers
 network: true
-overview: 'Cenevo publishes 75 API contracts indexed on the [APIs.io](https://apis.io/) network, including Antibodies API, Attachments API, Authentication API, and 72 more. Tagged areas include Company, Lab Automation, Laboratory Informatics, Electronic Lab Notebook, and LIMS.
+overview: 'Cenevo publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 75 APIs, including Antibodies API, Attachments API, Authentication API, and 72 more. Tagged areas include Company, Lab Automation, Laboratory Informatics, Electronic Lab Notebook, and LIMS.
 
 
   The Cenevo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cenevo''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 19 more developer resources.'
+  Cenevo''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 24 more developer resources.'
 random_paper: 16
 rules:
 - authorship: generated
@@ -805,23 +834,40 @@ rules:
   slug: cenevo-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.67
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 52.4
+    contract_quality: 52.7
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 43.5
+    operational_transparency: 11.9
+  previous_composite: 45.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -837,9 +883,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

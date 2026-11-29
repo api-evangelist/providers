@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 29
+- acting_count: 28
   human_in_the_loop: 0
   name: Simpplr Agentic Access
   operation_count: 74
   slug: simpplr-agentic-access
-  summary_line: 74 operations · 29 acting
+  summary_line: 74 operations · 28 acting
 api_count: 8
 apis:
 - description: Simpplr's REST API for managing intranet content and community — sites, pages, blogs, events, alerts, notifications, people and audiences, content approval/engagement, search, media uploads, and adopt
@@ -264,6 +268,31 @@ common:
   title: ''
   type: Conventions
   url: conventions/simpplr-conventions.yml
+- group: commercial
+  href: https://artifacts.apis.io/simpplr/terms/simpplr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simpplr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simpplr/privacy/simpplr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simpplr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/simpplr/compliance/simpplr-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/simpplr-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/simpplr/eligibility/simpplr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/simpplr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/simpplr/ai-preferences/simpplr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/simpplr-ai-preferences.yml
 created: '2026-07-17'
 description: Simpplr is an AI-powered employee experience platform (modern intranet, employee communications, recognition, and virtual assistant) used by enterprises to inform, engage, and connect their workforce. Built on the Salesforce platform, Simpplr publishes a REST "Extensibility Center" API at developer.simpplr.com that lets developers programmatically manage sites, pages, blogs, events, alerts, notifications, people/audiences, content, search, media, and adoption/engagement analytics. Authentication is OAuth 2.0 (bearer token) via a connected app on the Salesforce platform. Simpplr was founded in 2014, is headquartered in Redwood City, California, and is backed by venture investors including Norwest Venture Partners and Sapphire Ventures. This profile was added to the API Evangelist network from the VC portfolio pipeline and enriched from Simpplr's public developer surface.
 finops:
@@ -280,18 +309,18 @@ modified: '2026-10-06'
 name: Simpplr
 nav: Providers
 network: true
-overview: 'Simpplr publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Analytics API, Audience API, and 9 more. Tagged areas include Company, Employee Experience, Intranet, Employee Communications, and Digital Workplace.
+overview: 'Simpplr publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Alerts API, Analytics API, Audience API, and 9 more. Tagged areas include Company, Employee Experience, Intranet, Employee Communications, and Digital Workplace.
 
 
   The Simpplr catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Simpplr''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Simpplr''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Simpplr Plans Pricing
   plan_count: 1
   slug: simpplr-plans-pricing
-random_paper: 7
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -311,23 +340,40 @@ scopes:
   slug: simpplr-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 52.9
+  band: strong
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.95
+      facet: regulatory
+      mean: 18.8
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.18
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.7
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 57.8
+    contract_quality: 65.2
     developer_ergonomics: 57.1
-    discoverability: 79.5
-    operational_transparency: 10.5
+    discoverability: 80.4
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -335,7 +381,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 49.2
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -350,9 +396,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

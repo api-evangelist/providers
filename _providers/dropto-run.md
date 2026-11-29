@@ -12,40 +12,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 83
+- acting_count: 82
   human_in_the_loop: 10
-  name: Dropto Run Agentic Access
+  name: Dropto Agentic Access
   operation_count: 123
   slug: dropto-run-agentic-access
-  summary_line: 123 operations · 83 acting · 10 human-in-the-loop
+  summary_line: 123 operations · 82 acting · 10 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://dropto.run
@@ -113,7 +117,7 @@ apis:
   description: Long-lived credentials for publishing from a script, a CI job or an agent. A token is shown once when it is created and is recoverable nowhere afterwards, so what is listed here is a name and a prefix
   name: Dropto Tokens API
   slug: dropto-run-tokens-api
-artifact_total: 31
+artifact_total: 73
 common:
 - group: agent
   href: https://artifacts.apis.io/dropto-run/agentic-access/dropto-run-agentic-access.yml
@@ -253,23 +257,154 @@ common:
   url: https://dropto.run/faq
 created: '2026-11-06'
 description: Dropto provides instant static site hosting powered by AI. Users can drop a folder, markdown, PDF, Word, or Excel files and have them published as a live site on a global edge network without sign‑up, build steps, or configuration. The platform offers a Docs section, pricing details, and various hosting options like markdown, Vite, and forms. It also features AI‑generated content publishing, password protection, and a feedback system, aiming to simplify website deployment for developers and creators.
+finops:
+- has_sources: true
+  method: derived
+  name: Dropto Finops
+  primary_unit: seat
+  service_category: ''
+  slug: dropto-run-finops
+  template: false
 image: https://dropto.run/og.png
 json_schemas:
+- name: AcceptInviteResponse
+  property_count: 4
+  slug: dropto-run-accept-invite-response
+- name: AccountResponse
+  property_count: 3
+  slug: dropto-run-account-response
+- name: AnnouncementResponse
+  property_count: 1
+  slug: dropto-run-announcement-response
+- name: ChangePlanRequestBody
+  property_count: 3
+  slug: dropto-run-change-plan-request-body
+- name: ChangeSeatsRequestBody
+  property_count: 1
+  slug: dropto-run-change-seats-request-body
+- name: CheckoutRequestBody
+  property_count: 2
+  slug: dropto-run-checkout-request-body
+- name: ClientAddressResponse
+  property_count: 3
+  slug: dropto-run-client-address-response
+- name: CompleteDeployResponse
+  property_count: 10
+  slug: dropto-run-complete-deploy-response
+- name: CreateSiteFolderRequest
+  property_count: 2
+  slug: dropto-run-create-site-folder-request
+- name: CreateTokenRequest
+  property_count: 2
+  slug: dropto-run-create-token-request
+- name: CreateTokenResponse
+  property_count: 6
+  slug: dropto-run-create-token-response
+- name: DeleteSiteFolderResponse
+  property_count: 4
+  slug: dropto-run-delete-site-folder-response
+- name: DeployDetail
+  property_count: 10
+  slug: dropto-run-deploy-detail
+- name: DeployFileContent
+  property_count: 4
+  slug: dropto-run-deploy-file-content
+- name: DeployManifestPage
+  property_count: 9
+  slug: dropto-run-deploy-manifest-page
+- name: HealthResponse
+  property_count: 2
+  slug: dropto-run-health-response
+- name: InviteMemberRequest
+  property_count: 2
+  slug: dropto-run-invite-member-request
+- name: InviteResponse
+  property_count: 4
+  slug: dropto-run-invite-response
+- name: ListTokensResponse
+  property_count: 2
+  slug: dropto-run-list-tokens-response
 - name: MeResponse
   property_count: 13
   slug: dropto-run-me-response
+- name: MemberRow
+  property_count: 7
+  slug: dropto-run-member-row
+- name: MembersResponse
+  property_count: 4
+  slug: dropto-run-members-response
+- name: MoveSiteFolderItemsRequest
+  property_count: 3
+  slug: dropto-run-move-site-folder-items-request
+- name: MoveSiteFolderItemsResponse
+  property_count: 3
+  slug: dropto-run-move-site-folder-items-response
+- name: OfferedPromotion
+  property_count: 16
+  slug: dropto-run-offered-promotion
+- name: OfferedPromotionsResponse
+  property_count: 1
+  slug: dropto-run-offered-promotions-response
+- name: PlanHistoryResponse
+  property_count: 1
+  slug: dropto-run-plan-history-response
+- name: PlansResponse
+  property_count: 4
+  slug: dropto-run-plans-response
+- name: PrepareDeployResponse
+  property_count: 10
+  slug: dropto-run-prepare-deploy-response
+- name: PreviewPromotionRequest
+  property_count: 1
+  slug: dropto-run-preview-promotion-request
+- name: PromoteDeployResponse
+  property_count: 6
+  slug: dropto-run-promote-deploy-response
+- name: RedeemPromotionRequest
+  property_count: 2
+  slug: dropto-run-redeem-promotion-request
+- name: RedeemPromotionResponse
+  property_count: 3
+  slug: dropto-run-redeem-promotion-response
+- name: ReportAbuseRequest
+  property_count: 3
+  slug: dropto-run-report-abuse-request
+- name: ReportAbuseResponse
+  property_count: 1
+  slug: dropto-run-report-abuse-response
+- name: ReportProblemRequest
+  property_count: 4
+  slug: dropto-run-report-problem-request
+- name: ReportProblemResponse
+  property_count: 1
+  slug: dropto-run-report-problem-response
+- name: RevokeTokenResponse
+  property_count: 2
+  slug: dropto-run-revoke-token-response
 - name: SiteDetail
   property_count: 39
   slug: dropto-run-site-detail
 - name: SiteDomainResponse
   property_count: 16
   slug: dropto-run-site-domain-response
+- name: SiteFoldersResponse
+  property_count: 3
+  slug: dropto-run-site-folders-response
 - name: SiteSettingsResponse
   property_count: 14
   slug: dropto-run-site-settings-response
 - name: SiteTrafficOverview
   property_count: 19
   slug: dropto-run-site-traffic-overview
+- name: SubscriptionResponse
+  property_count: 2
+  slug: dropto-run-subscription-response
+- name: SubscriptionRow
+  property_count: 10
+  slug: dropto-run-subscription-row
+- name: UpdateSiteFolderRequest
+  property_count: 2
+  slug: dropto-run-update-site-folder-request
 - name: UpdateSiteSettingsRequest
   property_count: 11
   slug: dropto-run-update-site-settings-request
@@ -283,7 +418,7 @@ modified: '2026-11-06'
 name: Dropto
 nav: Providers
 network: true
-overview: 'Dropto publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Abuse API, Account API, Announcements API, and 10 more. Tagged areas include Hosting, Artificial Intelligence, Static Sites, Developer Tools, and Cloud.
+overview: 'Dropto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Abuse API, Account API, Announcements API, and 10 more. Tagged areas include Hosting, Artificial Intelligence, Static Sites, Developer Tools, and Cloud.
 
 
   The Dropto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -291,10 +426,10 @@ overview: 'Dropto publishes 13 API contracts indexed on the [APIs.io](https://ap
 
   Dropto''s developer surface includes CLI, changelog, authentication, API reference, documentation, pricing, engineering blog, and 22 more developer resources.'
 plans:
-- name: Dropto Run Plans Pricing
+- name: Dropto Plans Pricing
   plan_count: 4
   slug: dropto-run-plans-pricing
-random_paper: 18
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -309,22 +444,47 @@ rules:
     warn: 14
   slug: dropto-run-rules
 score:
-  band: developing
-  composite: 49.9
+  band: strong
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 52.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.01
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 74.8
+    artifact_dirs: 30
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 52.6
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 59.1
+    contract_quality: 70.5
     developer_ergonomics: 44.6
-    discoverability: 66.1
-    operational_transparency: 26.3
+    discoverability: 83.9
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -345,23 +505,23 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 security:
 - kind: authentication
-  name: Dropto Run Authentication
+  name: Dropto Authentication
   slug: dropto-run-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dropto Run Domain Security
+  name: Dropto Domain Security
   slug: dropto-run-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dropto Run Vulnerability Disclosure
+  name: Dropto Vulnerability Disclosure
   slug: dropto-run-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

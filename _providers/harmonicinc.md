@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for the VOS360 media processing platform — manage assets, channels, services, live events, storage and packaging, DRM/encryption, graphics and jobs. Secured with OAuth 2.0 (Bearer access toke
@@ -120,6 +124,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/harmonicinc-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/harmonicinc/terms/harmonicinc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/harmonicinc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/harmonicinc/privacy/harmonicinc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/harmonicinc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/harmonicinc/eligibility/harmonicinc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/harmonicinc-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/harmonicinc/data-license/harmonicinc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/harmonicinc-data-license.yml
 created: '2026-07-17'
 description: 'Harmonic Inc. (NASDAQ: HLIT) is a video streaming and virtualized broadband technology company. Its VOS®360 Media SaaS orchestrates the entire live and on-demand video pipeline — ingest, transcoding, packaging, encryption, playout and delivery — while its cOS platform delivers virtualized DOCSIS 4.0 and fiber broadband access via Distributed Access Architecture (DAA) and Remote PHY. Harmonic serves 150+ operators worldwide including Comcast, Charter and Vodafone. The VOS 360 platform exposes a public REST API secured with OAuth 2.0 for managing assets, channels, services, live events, storage, DRM and jobs, enabling integration with third-party CMS and media workflows. This profile was surfaced as a portfolio company of Norwest Venture Partners and enriched from Harmonic''s public developer surface.'
 image: https://www.harmonicinc.com/hubfs/Harmonic_Overview_VideoThumbnail.png
@@ -131,35 +155,47 @@ network: true
 overview: 'Harmonic is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Video, Video Streaming, Broadband, and Media.
 
 
-  Harmonic''s developer surface includes engineering blog, documentation, API reference, support, changelog, authentication, and 11 more developer resources.'
-random_paper: 11
+  Harmonic''s developer surface includes engineering blog, documentation, API reference, support, changelog, authentication, and 15 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 18.7
+  composite: 19.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.31
+      facet: regulatory
+      mean: 20.4
+      score: 11.7
+      weight: 0.15
+    base: 21.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.76
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 31.0
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 19.0
+    operational_transparency: 19.0
+  previous_composite: 19.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -168,11 +204,11 @@ score:
 screenshot: https://apis.io/screenshots/harmonicinc/harmonicinc-2026-07-25T220724.png
 security:
 - kind: authentication
-  name: Harmonicinc Authentication
+  name: Harmonic Authentication
   slug: harmonicinc-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Harmonicinc Domain Security
+  name: Harmonic Domain Security
   slug: harmonicinc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: harmonicinc

@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 14.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Access BVAL evaluated prices, yield curves, spread data, and pricing transparency metadata for fixed income securities via BLPAPI and Data License. Supports corporate bonds, municipal bonds, governmen
@@ -49,8 +53,42 @@ apis:
 - description: Evaluated pricing for complex structured finance instruments including ABS, MBS, CMBS, CLOs, and other securitized products using market-consistent models and observable market data inputs.
   name: Bloomberg BVAL Structured Product Pricing
   slug: bval-structured-products
-artifact_total: 19
+artifact_total: 20
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-valuation-service-bval/well-known/bloomberg-valuation-service-bval-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-valuation-service-bval-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-valuation-service-bval/well-known/bloomberg-valuation-service-bval-bloomberg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-valuation-service-bval-bloomberg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-valuation-service-bval/well-known/bloomberg-valuation-service-bval-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-valuation-service-bval-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-valuation-service-bval/hosts/bloomberg-valuation-service-bval-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-valuation-service-bval-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-valuation-service-bval/vendors/bloomberg-valuation-service-bval-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-valuation-service-bval-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-valuation-service-bval/security/bloomberg-valuation-service-bval-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bloomberg-valuation-service-bval-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-valuation-service-bval/plans/bloomberg-valuation-service-bval-plans-pricing.yml
   title: ''
@@ -99,6 +137,26 @@ common:
   title: ''
   type: Support
   url: https://www.bloomberg.com/professional/support/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-valuation-service-bval/terms/bloomberg-valuation-service-bval-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-valuation-service-bval-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-valuation-service-bval/eligibility/bloomberg-valuation-service-bval-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-valuation-service-bval-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-valuation-service-bval/ai-preferences/bloomberg-valuation-service-bval-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-valuation-service-bval-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-valuation-service-bval/data-license/bloomberg-valuation-service-bval-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-valuation-service-bval-data-license.yml
 created: '2024-01-01'
 description: Bloomberg Valuation Service (BVAL) is Bloomberg's evaluated pricing service providing independent fair value prices for over 2.5 million fixed income securities including corporate bonds, municipal bonds, government securities, structured products, and derivatives. BVAL prices are designed for portfolio valuation, NAV calculation, regulatory reporting, and risk management, with full transparency on pricing methodology and inputs.
 features:
@@ -117,7 +175,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Bloomberg Valuation Service Bval Finops
+  name: Bloomberg Valuation Service (BVAL) Finops
   primary_unit: request
   service_category: API
   slug: bloomberg-valuation-service-bval-finops
@@ -131,43 +189,55 @@ network: true
 overview: 'Bloomberg Valuation Service (BVAL) is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include BVAL, Evaluated Pricing, Fixed Income, Fair Value, and Bond Pricing.
 
 
-  Bloomberg Valuation Service (BVAL)''s developer surface includes developer portal, documentation, support, and 8 more developer resources.'
+  Bloomberg Valuation Service (BVAL)''s developer surface includes developer portal, documentation, support, and 19 more developer resources.'
 plans:
-- name: Bloomberg Valuation Service Bval Plans Pricing
+- name: Bloomberg Valuation Service (BVAL) Plans Pricing
   plan_count: 3
   slug: bloomberg-valuation-service-bval-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: Bloomberg Valuation Service Bval Rate Limits
+  name: Bloomberg Valuation Service (BVAL) Rate Limits
   slug: bloomberg-valuation-service-bval-rate-limits
 score:
   band: emerging
-  composite: 17.9
+  composite: 22.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 13.3
+      score: 25.5
+      weight: 0.15
+    base: 21.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.88
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 14
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
-    discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 17.9
+    discoverability: 73.2
+    operational_transparency: 16.7
+  previous_composite: 21.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -176,9 +246,13 @@ score:
 screenshot: https://apis.io/screenshots/bloomberg-valuation-service-bval/bloomberg-valuation-service-bval-2026-07-25T203407.png
 security:
 - kind: domain-security
-  name: Bloomberg Valuation Service Bval Domain Security
+  name: Bloomberg Valuation Service (BVAL) Domain Security
   slug: bloomberg-valuation-service-bval-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Bloomberg Valuation Service (BVAL) Vulnerability Disclosure
+  slug: bloomberg-valuation-service-bval-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: bloomberg-valuation-service-bval
 tags:
 - BVAL

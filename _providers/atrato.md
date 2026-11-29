@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -71,6 +75,11 @@ collections:
   name: Atrato Partners Ecommerce Integration API
   slug: open-atrato-integration-api
 common:
+- group: other
+  href: https://artifacts.apis.io/atrato/capabilities/atrato-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/atrato-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -200,6 +209,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://s3.us-west-2.amazonaws.com/cdn.atratopago.com/Aviso+de+Privacidad+Atrato+Technologies.+2026.pdf
+- group: other
+  href: https://artifacts.apis.io/atrato/privacy/atrato-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atrato-privacy-policy.yml
 created: '2026-07-17'
 description: Atrato (Atrato Technologies S.A.P.I. de C.V., atratopago.com) is a Mexican fintech offering buy-now-pay-later (BNPL) point-of-sale financing. Affiliated merchants let shoppers split purchases of up to $200,000 MXN into installments of up to 24 months, without a credit or debit card, with approval in minutes. Atrato serves furniture, healthcare, mobility, construction, motorcycle, appliance and other verticals, and is regulated by PROFECO. Its Atrato Partners platform exposes a REST integration API (api-partners) covering in-store cash-in payment collection and ecommerce checkout order generation, plus status/disbursement webhooks and WooCommerce, Shopify and Magento plugins. This profile was enriched from Atrato's public developer documentation at docs.atratopago.com.
 image: https://www.atratopago.com/favicon.ico
@@ -208,14 +222,14 @@ modified: '2026-07-18'
 name: Atrato
 nav: Providers
 network: true
-overview: 'Atrato publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Ecommerce API and Integration API. Tagged areas include Company, Fintech, Payments, Buy Now Pay Later, and Lending.
+overview: 'Atrato publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Ecommerce API and Integration API. Tagged areas include Company, Fintech, Payments, Buy Now Pay Later, and Lending.
 
 
   The Atrato catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Atrato''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, engineering blog, support, and 21 more developer resources.'
-random_paper: 3
+  Atrato''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, engineering blog, support, and 23 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -230,23 +244,40 @@ rules:
     warn: 3
   slug: atrato-rules
 score:
-  band: developing
-  composite: 39.5
+  band: thin
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.65
+      facet: regulatory
+      mean: 19.5
+      score: 15.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.95
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 51.9
+    contract_quality: 53.8
     developer_ergonomics: 60.1
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -254,7 +285,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 36.8
+  previous_composite: 37.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -270,9 +301,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

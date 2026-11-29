@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Halcyon's REST API for device/asset data plus a universal API for streaming ransomware alerts into SIEM, SOAR, and XDR platforms. The API and its documentation are customer-authenticated (access-gated
@@ -99,6 +103,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/halcyon-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/halcyon/terms/halcyon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/halcyon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/halcyon/privacy/halcyon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/halcyon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/halcyon/eligibility/halcyon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/halcyon-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/halcyon/ai-preferences/halcyon-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/halcyon-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/halcyon/data-license/halcyon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/halcyon-data-license.yml
 created: '2026-07-17'
 description: Halcyon (Halcyon Tech, Inc.) is a cybersecurity company that builds a purpose-built, adaptive anti-ransomware and cyber-resilience platform. Its lightweight endpoint agent combines automated detection and disruption across the full ransomware attack lifecycle — pre-execution, encryption, and data exfiltration — with encryption-key recovery, a managed 24/7 Ransomware Operations Center (ROC), and a ransomware recovery warranty. Halcyon exposes a REST API for device/asset data and a universal API that streams alerts into SIEM, SOAR, and XDR platforms such as Splunk, Microsoft Sentinel, Google SecOps, Sumo Logic, and Exabeam, alongside backup integrations with Veeam, Cohesity, Acronis, and Commvault. Backed by Bain Capital Ventures and Obvious Ventures.
 image: https://cdn.prod.website-files.com/6568a1bce0ae49e6bedec385/68d553829246f2a4e5ced212_Halcyon_OpenGraph_Homepage.jpg
@@ -110,13 +139,24 @@ network: true
 overview: 'Halcyon is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Infrastructure, Cybersecurity, Ransomware, and Endpoint Security.
 
 
-  Halcyon''s developer surface includes documentation, engineering blog, support, signup flow, and 9 more developer resources.'
-random_paper: 6
+  Halcyon''s developer surface includes documentation, engineering blog, support, signup flow, and 14 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 18.7
+  composite: 19.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 19.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.12
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -124,21 +164,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 18.7
+    operational_transparency: 4.8
+  previous_composite: 19.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

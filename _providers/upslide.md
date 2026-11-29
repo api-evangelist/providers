@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Official remote MCP (Model Context Protocol) server that connects AI assistants such as Claude Desktop and Microsoft 365 Copilot to the UpSlide add-in. Exposes selected UpSlide features (Excel link li
@@ -148,6 +152,26 @@ common:
   title: ''
   type: Contact
   url: https://upslide.com/contact/
+- group: commercial
+  href: https://artifacts.apis.io/upslide/terms/upslide-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/upslide-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/upslide/compliance/upslide-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/upslide-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/upslide/eligibility/upslide-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/upslide-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/upslide/data-license/upslide-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/upslide-data-license.yml
 created: '2026-07-17'
 description: UpSlide is a French B Corp-certified software company whose Microsoft 365 add-in automates document production for financial services firms — investment banking, private equity, advisory, and asset management. UpSlide links Excel data into PowerPoint and Word, manages branded template and content libraries, and layers AI features (slide generation, consistency checking) on dedicated per-client Azure AI Foundry instances. It ships an official remote MCP server (api.upslide.com/mcp) plus downloadable Agent Skills that connect Claude and Microsoft 365 Copilot to the add-in. UpSlide is SOC 2 Type II and ISO 27001 certified, and is backed by Partech.
 image: https://upslide.com/wp-content/uploads/2026/03/UpSlide_monogram_color.png
@@ -163,13 +187,24 @@ network: true
 overview: 'UpSlide is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Applicative Saas, Document Automation, Financial Services, and Microsoft 365.
 
 
-  UpSlide''s developer surface includes developer portal, documentation, support, engineering blog, pricing, signup flow, changelog, and 17 more developer resources.'
-random_paper: 14
+  UpSlide''s developer surface includes developer portal, documentation, support, engineering blog, pricing, signup flow, changelog, and 21 more developer resources.'
+random_paper: 4
 score:
   band: thin
-  composite: 32.2
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 17.9
+      score: 23.5
+      weight: 0.15
+    base: 30.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.38
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -177,18 +212,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 33.3
     discoverability: 75.0
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 32.2
+  previous_composite: 31.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -198,9 +233,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -209,11 +244,11 @@ score:
 screenshot: https://apis.io/screenshots/upslide/upslide-2026-09-02T165117.png
 security:
 - kind: domain-security
-  name: Upslide Domain Security
+  name: UpSlide Domain Security
   slug: upslide-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Upslide Trust Center
+  name: UpSlide Trust Center
   slug: upslide-trust-center
   summary_line: SOC 2 Type II, ISO 27001, B Corporation
 slug: upslide

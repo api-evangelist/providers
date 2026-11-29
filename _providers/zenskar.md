@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Zenskar's REST API for billing, contracts, usage metering, invoicing, payments, credit notes, and accounting/revenue recognition (166+ documented operations).
@@ -138,6 +142,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://zenskar.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/zenskar/terms/zenskar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zenskar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zenskar/privacy/zenskar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zenskar-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zenskar/compliance/zenskar-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zenskar-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zenskar/eligibility/zenskar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zenskar-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zenskar/ai-preferences/zenskar-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zenskar-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zenskar/data-license/zenskar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zenskar-data-license.yml
 created: '2026-07-17'
 description: Zenskar is an AI-native revenue automation and usage-based billing platform for SaaS and subscription businesses. Its order-to-cash suite covers contracts, flexible pricing models, usage metering, invoicing, payments, collections, credit notes, and revenue recognition/accounting, exposed through a REST API (api.zenskar.com), an official hosted Model Context Protocol (MCP) server with 103 tools, webhook alerts, and 100+ data, ERP, and CRM integrations including Stripe, Salesforce, NetSuite, QuickBooks, BigQuery, and Snowflake. It is built to replace finance spreadsheets and manual billing workarounds for finance teams.
 image: https://zenskar.com/favicon.ico
@@ -156,27 +190,38 @@ overview: 'Zenskar is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Zenskar catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Zenskar''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, pricing, signup flow, and 13 more developer resources.'
-random_paper: 22
+  Zenskar''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, pricing, signup flow, and 19 more developer resources.'
+random_paper: 12
 score:
   band: thin
-  composite: 37.6
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 37.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.9
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.4
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 51.1
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 45.2
     discoverability: 71.7
-    operational_transparency: 7.9
-  previous_composite: 35.2
+    operational_transparency: 7.1
+  previous_composite: 38.9
   provenance:
     conformance: derived
     mcp: first-party
@@ -185,9 +230,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.2
-  scored_at: '2026-11-06'
+  score: 9.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Free keyless RESTful JSON API serving random anime/neko images across many categories with rich metadata, a tags endpoint, session mechanism, and content ratings.
@@ -195,29 +199,49 @@ common:
   title: ''
   type: X-Documentation-Source
   url: https://raw.githubusercontent.com/Nekosia-API/documentation/main/endpoints.md
+- group: commercial
+  href: https://artifacts.apis.io/nekosia/terms/nekosia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nekosia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nekosia/privacy/nekosia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nekosia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nekosia/eligibility/nekosia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nekosia-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nekosia/data-license/nekosia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nekosia-data-license.yml
 created: '2026-08-19'
 description: Nekosia is a free, keyless anime-image REST API serving cute anime "neko" (catgirl) imagery and related metadata, backed by the provider's own Booru. Three documented GET operations return JSON carrying dominant colours, original and compressed image variants, dimensions, tags, content ratings, anime and character names, the original source and full artist attribution. No API key, no registration and no account are required; rate limits are enforced per IP address and reported through standards-track RateLimit response headers. Standard public use is free, but commercial use requires prior written consent from the operator.
 examples:
 - key_count: 6
-  name: Nekosia Api Root 200
+  name: Nekosia API Api Root 200
   slug: nekosia-api-root-200
 - key_count: 4
-  name: Nekosia Error 400 No Match
+  name: Nekosia API Error 400 No Match
   slug: nekosia-error-400-no-match
 - key_count: 4
-  name: Nekosia Error 404 Not Found
+  name: Nekosia API Error 404 Not Found
   slug: nekosia-error-404-not-found
 - key_count: 12
-  name: Nekosia Get Image By Id 200
+  name: Nekosia API Get Image By Id 200
   slug: nekosia-get-image-by-id-200
 - key_count: 13
-  name: Nekosia Images Category 200
+  name: Nekosia API Images Category 200
   slug: nekosia-images-category-200
 - key_count: 4
-  name: Nekosia Images Nothing 200
+  name: Nekosia API Images Nothing 200
   slug: nekosia-images-nothing-200
 - key_count: 5
-  name: Nekosia Tags 200
+  name: Nekosia API Tags 200
   slug: nekosia-tags-200
 image: https://nekosia.cat/images/og-preview.gif
 layout: provider
@@ -228,21 +252,32 @@ network: true
 overview: 'Nekosia API is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Anime, neko, nekos, neko api, and booru.
 
 
-  Nekosia API''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, code examples, and 25 more developer resources.'
+  Nekosia API''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, code examples, and 29 more developer resources.'
 plans:
-- name: Nekosia Plans Pricing
+- name: Nekosia API Plans Pricing
   plan_count: 0
   slug: nekosia-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Nekosia Rate Limits
+  name: Nekosia API Rate Limits
   slug: nekosia-rate-limits
 score:
-  band: thin
-  composite: 36.1
+  band: developing
+  composite: 40.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 38.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.54
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -250,13 +285,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 61.9
-    discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 36.1
+    discoverability: 83.9
+    operational_transparency: 40.5
+  previous_composite: 40.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -266,8 +301,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -276,15 +311,15 @@ score:
 screenshot: https://apis.io/screenshots/nekosia/nekosia-2026-09-02T150730.png
 security:
 - kind: authentication
-  name: Nekosia Authentication
+  name: Nekosia API Authentication
   slug: nekosia-authentication
   summary_line: none · 1 scheme
 - kind: domain-security
-  name: Nekosia Domain Security
+  name: Nekosia API Domain Security
   slug: nekosia-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Nekosia Vulnerability Disclosure
+  name: Nekosia API Vulnerability Disclosure
   slug: nekosia-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: nekosia
@@ -297,7 +332,6 @@ tags:
 - Image
 - Media
 - Entertainment
-- Free API
 - Open Access
 website: https://nekosia.cat/
 ---

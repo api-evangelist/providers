@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'REST API for asynchronous AI fashion generation tasks. Authenticates with a single long-lived bearer API key (Authorization: Bearer fd_live_xxx); the secret is shown only once at creation and a key ma'
@@ -113,6 +117,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/fashiondiffusion-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/fashiondiffusion/terms/fashiondiffusion-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fashiondiffusion-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fashiondiffusion/privacy/fashiondiffusion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fashiondiffusion-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fashiondiffusion/eligibility/fashiondiffusion-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fashiondiffusion-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fashiondiffusion/ai-preferences/fashiondiffusion-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fashiondiffusion-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fashiondiffusion/data-license/fashiondiffusion-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fashiondiffusion-data-license.yml
 created: '2026-08-31'
 description: 'AI fashion design and commercial photography platform for brands and creators, offering a generative AI fashion suite — virtual try-on, AI model and outfit generation, flat lay production, background change and removal, garment recolor, face swap and fashion video. Fashion Diffusion exposes a bearer-key REST Public API at https://www.fashiondiffusion.ai/api/public/v1/ built on a submit-and-poll task model: a generation request returns HTTP 202 with a task id, and the caller polls until the task reaches SUCCEEDED or FAILED. The published reference documents four operations across two capabilities — Virtual Try-On and AI Inpainting submission plus task query and cursor-paginated task list — while marketing advertises more than 18 endpoints. There is no OpenAPI, GraphQL schema, Postman collection, MCP server, agent card, SDK, webhook surface, status page or changelog, and the reference states plainly that this version carries no idempotency protection.'
 image: https://zhiyi-image.oss-cn-hangzhou.aliyuncs.com/devops/comfyui/input/demo/web-assets/fd-web/v20260806/images/product-hero/home.webp
@@ -124,21 +153,32 @@ network: true
 overview: 'Fashion Diffusion is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fashion, E-Commerce, Retail, Generative AI, and Image Generation.
 
 
-  Fashion Diffusion''s developer surface includes pricing, signup flow, engineering blog, support, and 11 more developer resources.'
+  Fashion Diffusion''s developer surface includes pricing, signup flow, engineering blog, support, and 16 more developer resources.'
 plans:
-- name: Fashiondiffusion Plans Pricing
+- name: Fashion Diffusion Plans Pricing
   plan_count: 4
   slug: fashiondiffusion-plans-pricing
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Fashiondiffusion Rate Limits
+  name: Fashion Diffusion Rate Limits
   slug: fashiondiffusion-rate-limits
 score:
   band: thin
-  composite: 36.4
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    base: 35.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.64
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -146,13 +186,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 36.4
+    operational_transparency: 4.8
+  previous_composite: 35.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -161,9 +201,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -172,11 +212,11 @@ score:
 screenshot: https://apis.io/screenshots/fashiondiffusion/fashiondiffusion-2026-09-02T145503.png
 security:
 - kind: authentication
-  name: Fashiondiffusion Authentication
+  name: Fashion Diffusion Authentication
   slug: fashiondiffusion-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Fashiondiffusion Domain Security
+  name: Fashion Diffusion Domain Security
   slug: fashiondiffusion-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: fashiondiffusion

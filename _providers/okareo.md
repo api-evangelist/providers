@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 96
+- acting_count: 95
   human_in_the_loop: 1
   name: Okareo Agentic Access
   operation_count: 157
   slug: okareo-agentic-access
-  summary_line: 157 operations · 96 acting · 1 human-in-the-loop
+  summary_line: 157 operations · 95 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.okareo.com
@@ -157,8 +161,13 @@ apis:
   description: Configure voice provider integrations.
   name: Okareo Voice Integrations API
   slug: okareo-voice-integrations-api
-artifact_total: 35
+artifact_total: 96
 common:
+- group: agent
+  href: https://artifacts.apis.io/okareo/mcp/okareo-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/okareo-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/okareo/agentic-access/okareo-agentic-access.yml
   title: ''
@@ -271,8 +280,88 @@ common:
   url: https://okareo.com/terms
 created: '2026-10-18'
 description: Okareo provides a platform to simulate real users for voice and text agents, enabling synthetic data generation, fine‑tuning, and comprehensive evaluation of conversational AI. Their service creates realistic driver simulations across multiple languages and dialects, helping teams detect edge cases, improve agent performance, and ensure compliance. Okareo’s tools support CI integration, RAG, and agent monitoring, delivering scalable, parallel synthetic interactions for robust testing and development.
+finops:
+- has_sources: true
+  method: derived
+  name: Okareo Finops
+  primary_unit: ''
+  service_category: ''
+  slug: okareo-finops
+  template: true
 image: https://framerusercontent.com/images/oCOATXPZSeGlROinQxI6daaezQ.png
 json_schemas:
+- name: AccountDetails
+  property_count: 5
+  slug: okareo-account-details
+- name: ActiveCallItem
+  property_count: 7
+  slug: okareo-active-call-item
+- name: AnalyticsDimensionValuesResponse
+  property_count: 3
+  slug: okareo-analytics-dimension-values-response
+- name: AnalyticsMetaResponse
+  property_count: 1
+  slug: okareo-analytics-meta-response
+- name: AnalyticsQueryRequest
+  property_count: 9
+  slug: okareo-analytics-query-request
+- name: AnalyticsQueryResponse
+  property_count: 1
+  slug: okareo-analytics-query-response
+- name: AnalyticsTraceKeysResponse
+  property_count: 2
+  slug: okareo-analytics-trace-keys-response
+- name: ApiKeyListItem
+  property_count: 10
+  slug: okareo-api-key-list-item
+- name: ChatMessageCreateRequest
+  property_count: 2
+  slug: okareo-chat-message-create-request
+- name: ChatSessionCreateRequest
+  property_count: 4
+  slug: okareo-chat-session-create-request
+- name: ChatSessionMessagesResponse
+  property_count: 3
+  slug: okareo-chat-session-messages-response
+- name: ChatSessionResponse
+  property_count: 13
+  slug: okareo-chat-session-response
+- name: CheckCreateUpdateSchema
+  property_count: 6
+  slug: okareo-check-create-update-schema
+- name: CheckValidateRequest
+  property_count: 3
+  slug: okareo-check-validate-request
+- name: ConversationIngestResponse
+  property_count: 2
+  slug: okareo-conversation-ingest-response
+- name: CreateApiKeyPayload
+  property_count: 2
+  slug: okareo-create-api-key-payload
+- name: CreateApiKeyResponse
+  property_count: 7
+  slug: okareo-create-api-key-response
+- name: CreateNoteRequest
+  property_count: 3
+  slug: okareo-create-note-request
+- name: DashboardCreate
+  property_count: 4
+  slug: okareo-dashboard-create
+- name: DashboardResponse
+  property_count: 11
+  slug: okareo-dashboard-response
+- name: DashboardScenarioTrendsCreateRequest
+  property_count: 6
+  slug: okareo-dashboard-scenario-trends-create-request
+- name: DashboardScenarioTrendsPreviewRequest
+  property_count: 4
+  slug: okareo-dashboard-scenario-trends-preview-request
+- name: DashboardScenarioTrendsPreviewResponse
+  property_count: 2
+  slug: okareo-dashboard-scenario-trends-preview-response
+- name: DashboardUpdate
+  property_count: 4
+  slug: okareo-dashboard-update
 - name: DatapointFilterItem
   property_count: 19
   slug: okareo-datapoint-filter-item
@@ -282,15 +371,123 @@ json_schemas:
 - name: DriverModelSchema
   property_count: 13
   slug: okareo-driver-model-schema
+- name: EvaluatorBriefResponse
+  property_count: 9
+  slug: okareo-evaluator-brief-response
+- name: EvaluatorDetailedResponse
+  property_count: 14
+  slug: okareo-evaluator-detailed-response
+- name: EvaluatorGenerateResponse
+  property_count: 8
+  slug: okareo-evaluator-generate-response
+- name: EvaluatorSpecRequest
+  property_count: 10
+  slug: okareo-evaluator-spec-request
+- name: FindTracesRequest
+  property_count: 3
+  slug: okareo-find-traces-request
+- name: FindTracesResponse
+  property_count: 8
+  slug: okareo-find-traces-response
+- name: GetAvailableModelsResponse
+  property_count: 1
+  slug: okareo-get-available-models-response
+- name: GroupSchema
+  property_count: 2
+  slug: okareo-group-schema
+- name: InboxMessageRequest
+  property_count: 6
+  slug: okareo-inbox-message-request
+- name: InboxMessageResponse
+  property_count: 3
+  slug: okareo-inbox-message-response
+- name: IngestPayload
+  property_count: 3
+  slug: okareo-ingest-payload
+- name: InviteLinkResponse
+  property_count: 2
+  slug: okareo-invite-link-response
+- name: InviteUserPayload
+  property_count: 3
+  slug: okareo-invite-user-payload
+- name: ListNotesResponse
+  property_count: 1
+  slug: okareo-list-notes-response
+- name: ModelUnderTestResponse
+  property_count: 12
+  slug: okareo-model-under-test-response
+- name: ModelUnderTestSchema
+  property_count: 7
+  slug: okareo-model-under-test-schema
+- name: NoteResponse
+  property_count: 9
+  slug: okareo-note-response
+- name: ObserverRegisterRequest
+  property_count: 6
+  slug: okareo-observer-register-request
+- name: ObserverRegisterResponse
+  property_count: 3
+  slug: okareo-observer-register-response
+- name: OrganizationSettings
+  property_count: 1
+  slug: okareo-organization-settings
+- name: ProjectClonePlan
+  property_count: 8
+  slug: okareo-project-clone-plan
+- name: ProjectCloneRequest
+  property_count: 1
+  slug: okareo-project-clone-request
+- name: ProjectPatchSchema
+  property_count: 3
+  slug: okareo-project-patch-schema
+- name: ProjectResponse
+  property_count: 9
+  slug: okareo-project-response
+- name: ProjectSchema
+  property_count: 2
+  slug: okareo-project-schema
+- name: ReceiveTracesResponse
+  property_count: 3
+  slug: okareo-receive-traces-response
 - name: ScenarioSetGenerate
   property_count: 15
   slug: okareo-scenario-set-generate
+- name: TargetModelResponse
+  property_count: 3
+  slug: okareo-target-model-response
+- name: TemplateVariableDefinition
+  property_count: 4
+  slug: okareo-template-variable-definition
 - name: TestRunItem
   property_count: 23
   slug: okareo-test-run-item
 - name: TestRunPayloadV2
   property_count: 13
   slug: okareo-test-run-payload-v2
+- name: TokenExchangeResponse
+  property_count: 2
+  slug: okareo-token-exchange-response
+- name: UpdateAccountPayload
+  property_count: 5
+  slug: okareo-update-account-payload
+- name: UpdateNoteRequest
+  property_count: 1
+  slug: okareo-update-note-request
+- name: UpdateProfilePayload
+  property_count: 4
+  slug: okareo-update-profile-payload
+- name: UsageMetricsResponse
+  property_count: 4
+  slug: okareo-usage-metrics-response
+- name: UserProfile
+  property_count: 6
+  slug: okareo-user-profile
+- name: VoiceUploadRequest
+  property_count: 2
+  slug: okareo-voice-upload-request
+- name: VoiceUploadResponse
+  property_count: 4
+  slug: okareo-voice-upload-response
 jsonld:
 - class_count: 120
   name: Okareo Context
@@ -301,13 +498,13 @@ modified: '2026-10-18'
 name: Okareo
 nav: Providers
 network: true
-overview: 'Okareo publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Analytics API, Auth & API Keys API, and 19 more. Tagged areas include Company, Artificial Intelligence, Synthetic Data, Voice Agents, and Testing.
+overview: 'Okareo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Admin API, Analytics API, Auth & API Keys API, and 19 more. Tagged areas include Company, Artificial Intelligence, Synthetic Data, Voice Agents, and Testing.
 
 
   The Okareo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Okareo''s developer surface includes documentation, getting-started guide, pricing, engineering blog, signup flow, and 19 more developer resources.'
+  Okareo''s developer surface includes documentation, getting-started guide, pricing, engineering blog, signup flow, and 20 more developer resources.'
 plans:
 - name: Okareo Plans Pricing
   plan_count: 2
@@ -328,23 +525,40 @@ rules:
   slug: okareo-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.91
+      facet: regulatory
+      mean: 17.9
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 45.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.27
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 35.6
-    contract_quality: 59.0
-    developer_ergonomics: 20.8
-    discoverability: 74.1
+    contract_quality: 66.2
+    developer_ergonomics: 32.7
+    discoverability: 76.7
     operational_transparency: 0.0
-  previous_composite: 47.6
+  previous_composite: 46.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -353,17 +567,17 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 22
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

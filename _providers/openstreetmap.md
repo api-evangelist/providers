@@ -21,16 +21,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Openstreetmap Agentic Access
-  operation_count: 18
+  name: OpenStreetMap Agentic Access
+  operation_count: 22
   slug: openstreetmap-agentic-access
-  summary_line: 18 operations · 8 acting
+  summary_line: 22 operations · 8 acting
 api_count: 2
 apis:
 - description: The Overpass API is a read-only database engine for complex geospatial queries against the OSM dataset. Accepts Overpass QL or XML queries and returns results in XML, JSON, GeoJSON, or CSV. Safe usage
@@ -56,53 +60,140 @@ apis:
   slug: overpass-api
 - baseURL: https://api.openstreetmap.org/api/0.6
   baseurl_source: declared
+  conformant_ops: 0
   description: API version and limits
   name: OpenStreetMap Capabilities API
+  phrasing_intents:
+  - id: getCapabilities
+    intent: Get API capabilities and limits
+    question: What rate limits and maximum area does the OpenStreetMap API enforce?
+  phrasing_ops: 1
   slug: openstreetmap-capabilities-api
 - baseURL: https://api.openstreetmap.org/api/0.6
   baseurl_source: declared
   description: Changeset management for grouped edits
   name: OpenStreetMap Changesets API
+  phrasing_intents:
+  - id: createChangeset
+    intent: Start a new changeset
+    question: How do I start a new changeset to group my edits?
+  - id: getChangeset
+    intent: Get a changeset's details
+    question: What tags, timestamps and bounding box does a changeset have?
+  - id: updateChangeset
+    intent: Change a changeset's tags
+    question: Can I change the tags on a changeset I own?
+  - id: closeChangeset
+    intent: Close a changeset
+    question: How do I close a changeset so no more edits can be added?
+  - id: uploadChangeset
+    intent: Upload edits to a changeset
+    question: How do I upload a batch of edits to a changeset?
+  phrasing_ops: 5
   slug: openstreetmap-changesets-api
 - baseURL: https://api.openstreetmap.org/api/0.6
   baseurl_source: declared
   description: Bulk map data retrieval by bounding box
   name: OpenStreetMap Map Data API
+  phrasing_intents:
+  - id: getMapData
+    intent: Get map data for a bounding box
+    question: How do I download the map data for an area?
+  phrasing_ops: 1
   slug: openstreetmap-map-data-api
 - baseURL: https://api.openstreetmap.org/api/0.6
   baseurl_source: declared
   description: OSM node (point) operations
   name: OpenStreetMap Nodes API
+  phrasing_intents:
+  - id: getNode
+    intent: Get a node
+    question: How do I fetch the current coordinates of a node?
+  - id: updateNode
+    intent: Update a node's coordinates
+    question: How do I move a node to a new latitude and longitude?
+  - id: deleteNode
+    intent: Delete a node
+    question: How do I remove a node from the map?
+  - id: createNode
+    intent: Create a new node
+    question: How do I add a new point to the map?
+  - id: getNodeVersion
+    intent: Get a historical version of a node
+    question: How do I see where a node was at an earlier version?
+  phrasing_ops: 5
   slug: openstreetmap-nodes-api
 - baseURL: https://api.openstreetmap.org/api/0.6
   baseurl_source: declared
   description: Community map notes
   name: OpenStreetMap Notes API
+  phrasing_intents:
+  - id: searchNotes
+    intent: Search map notes
+    question: How do I find OpenStreetMap notes in a bounding box?
+  - id: createNote
+    intent: Post a map note
+    question: How do I report a missing building on a map?
+  - id: getNote
+    intent: Get a map note
+    question: What does a specific note say?
+  phrasing_ops: 3
   slug: openstreetmap-notes-api
 - baseURL: https://api.openstreetmap.org/api/0.6
   baseurl_source: declared
   description: OSM relation operations
   name: OpenStreetMap Relations API
+  phrasing_intents:
+  - id: getRelation
+    intent: Get an OSM relation and its members
+    question: What does a relation contain, its members?
+  phrasing_ops: 1
   slug: openstreetmap-relations-api
 - baseURL: https://api.openstreetmap.org/api/0.6
   baseurl_source: declared
   description: User account information
   name: OpenStreetMap Users API
+  phrasing_intents:
+  - id: getUserDetails
+    intent: Get the authenticated user's details
+    question: What are my own user details on OpenStreetMap?
+  phrasing_ops: 1
   slug: openstreetmap-users-api
 - baseURL: https://api.openstreetmap.org/api/0.6
   baseurl_source: declared
   description: OSM way (line/polygon) operations
   name: OpenStreetMap Ways API
+  phrasing_intents:
+  - id: getWay
+    intent: Get a way and its nodes
+    question: What nodes make up a way?
+  phrasing_ops: 1
   slug: openstreetmap-ways-api
 - baseURL: https://overpass-api.de/api
   baseurl_source: declared
   description: Forward geocoding, reverse geocoding, and OSM object lookup
   name: OpenStreetMap Geocoding API
+  phrasing_intents:
+  - id: geocodeSearch
+    intent: Find coordinates for an address or place
+    question: How do I get latitude and longitude for a city or street name?
+  - id: geocodeReverse
+    intent: Get an address from coordinates
+    question: How do I turn latitude and longitude into a street address?
+  - id: lookupOSMObjects
+    intent: Look up address details for OSM objects
+    question: How do I get the address details for a specific OpenStreetMap node, way or relation?
+  phrasing_ops: 3
   slug: openstreetmap-geocoding-api
 - baseURL: https://overpass-api.de/api
   baseurl_source: declared
   description: Server status and version information
   name: OpenStreetMap Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check Nominatim server status
+    question: Is the Nominatim geocoding service up and running?
+  phrasing_ops: 1
   slug: openstreetmap-status-api
 artifact_total: 66
 collections:
@@ -288,6 +379,26 @@ common:
   title: ''
   type: JSONLDContext
   url: https://raw.githubusercontent.com/api-evangelist/openstreetmap/refs/heads/main/json-ld/openstreetmap-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/openstreetmap/terms/openstreetmap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openstreetmap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openstreetmap/privacy/openstreetmap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openstreetmap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/openstreetmap/eligibility/openstreetmap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openstreetmap-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/openstreetmap/data-license/openstreetmap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openstreetmap-data-license.yml
 created: '2026-03-18'
 description: 'OpenStreetMap (OSM) is a collaborative project to create a free, editable map of the world. The OSM ecosystem exposes a family of public REST APIs: the main editing API (v0.6) for CRUD operations on map data, the Overpass API for complex read-only geospatial queries, and the Nominatim API for forward and reverse geocoding. Map data is licensed under the Open Database License (ODbL) 1.0 and tile imagery under CC BY-SA 2.0.'
 features:
@@ -310,7 +421,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Openstreetmap Finops
+  name: OpenStreetMap Finops
   primary_unit: ''
   service_category: Open Geospatial Data
   slug: openstreetmap-finops
@@ -345,7 +456,7 @@ json_schemas:
   property_count: 10
   slug: openstreetmap-way
 json_structures:
-- name: Openstreetmap Structure
+- name: OpenStreetMap Structure
   property_count: 0
   slug: openstreetmap-structure
 jsonld:
@@ -358,21 +469,21 @@ modified: '2026-05-19'
 name: OpenStreetMap
 nav: Providers
 network: true
-overview: 'OpenStreetMap publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capabilities API, Changesets API, Map Data API, and 8 more. Tagged areas include Geospatial, Mapping, Open Data, Geocoding, and Editing.
+overview: 'OpenStreetMap publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Capabilities API, Changesets API, Map Data API, and 8 more. Tagged areas include Geospatial, Mapping, Open Data, Geocoding, and Editing.
 
 
   The OpenStreetMap catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenStreetMap''s developer surface includes authentication, developer portal, documentation, engineering blog, support, and 24 more developer resources.'
+  OpenStreetMap''s developer surface includes authentication, developer portal, documentation, engineering blog, support, and 28 more developer resources.'
 plans:
-- name: Openstreetmap Plans Pricing
+- name: OpenStreetMap Plans Pricing
   plan_count: 3
   slug: openstreetmap-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 4
-  name: Openstreetmap Rate Limits
+  name: OpenStreetMap Rate Limits
   slug: openstreetmap-rate-limits
 rules:
 - authorship: generated
@@ -387,15 +498,32 @@ rules:
     warn: 4
   slug: openstreetmap-jsonschema-spectral-rules
 scopes:
-- name: Openstreetmap Scopes
+- name: OpenStreetMap Scopes
   scope_count: 7
   slug: openstreetmap-scopes
   summary_line: 7 scopes · authorizationCode
 score:
   band: developing
-  composite: 44.4
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.04
+      facet: regulatory
+      mean: 13.3
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.39
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 62.7
     catalog_earned_first_party: 0.0
     catalog_gap: 52.4
@@ -403,13 +531,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 9.8
-    contract_quality: 60.5
+    contract_quality: 67.9
     developer_ergonomics: 46.4
     discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 44.4
+    operational_transparency: 21.4
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     contracts:
@@ -423,8 +551,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -432,15 +560,15 @@ score:
 screenshot: https://apis.io/screenshots/openstreetmap/openstreetmap-2026-06-20T191043.png
 security:
 - kind: authentication
-  name: Openstreetmap Authentication
+  name: OpenStreetMap Authentication
   slug: openstreetmap-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Openstreetmap Domain Security
+  name: OpenStreetMap Domain Security
   slug: openstreetmap-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Openstreetmap Vulnerability Disclosure
+  name: OpenStreetMap Vulnerability Disclosure
   slug: openstreetmap-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: openstreetmap

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -74,6 +78,11 @@ common:
   title: ''
   type: Website
   url: https://haasalert.com/
+- group: other
+  href: https://artifacts.apis.io/haas-alert/compliance/haas-alert-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/haas-alert-compliance.yml
 created: '2026-07-17'
 description: HAAS Alert operates Safety Cloud, a connected-vehicle safety platform that delivers real-time digital alerts to nearby motorists about active emergency responses, roadside hazards, work zones, stopped vehicles, and slow-moving equipment. Using vehicle-to-everything (V2X) and cellular messaging, Safety Cloud gives drivers up to roughly 30 seconds of advance warning to help reduce collisions with first responders, tow operators, and roadway workers. HAAS Alert integrates with telematics platforms, fleet manufacturers, OEM vehicles, in-car navigation (including Waze), and roadway infrastructure to form a large connected-vehicle alerting ecosystem. The company is a Techstars portfolio company. This profile was enriched from HAAS Alert's public web surface; no public developer API, OpenAPI specification, or SDKs were found at the time of enrichment.
 image: https://cdn.prod.website-files.com/65ba9670d732a9fcbfe647cf/65c816a67168deba63445df5_haas-favicon.png
@@ -85,13 +94,24 @@ network: true
 overview: 'HAAS Alert is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Connected Vehicles, Road Safety, Emergency Response, and Fleet Telematics.
 
 
-  HAAS Alert''s developer surface includes support, pricing, engineering blog, and 5 more developer resources.'
-random_paper: 10
+  HAAS Alert''s developer surface includes support, pricing, engineering blog, and 6 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 12.2
+  composite: 12.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 14.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.67
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,21 +119,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 12.2
+  previous_composite: 12.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -122,11 +143,11 @@ score:
 screenshot: https://apis.io/screenshots/haas-alert/haas-alert-2026-07-25T220503.png
 security:
 - kind: domain-security
-  name: Haas Alert Domain Security
+  name: HAAS Alert Domain Security
   slug: haas-alert-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Haas Alert Trust Center
+  name: HAAS Alert Trust Center
   slug: haas-alert-trust-center
   summary_line: SOC 2 Type 1, SOC 2 Type 2, SOC 3, ISO/IEC 27001, ISO 9001, GDPR, TX-RAMP, Cyber Essentials
 slug: haas-alert
@@ -136,7 +157,6 @@ tags:
 - Road Safety
 - Emergency Response
 - Fleet Telematics
-- V2X
 - Automotive
 - Public Safety
 - Telematics

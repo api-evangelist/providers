@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 18.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 2
-  name: Flink Agentic Access
+  name: Apache Flink Agentic Access
   operation_count: 29
   slug: flink-agentic-access
   summary_line: 29 operations · 7 acting · 2 human-in-the-loop
@@ -177,7 +181,7 @@ description: Apache Flink is an open-source framework and distributed processing
 finops:
 - has_sources: false
   method: generated
-  name: Flink Finops
+  name: Apache Flink Finops
   primary_unit: request
   service_category: API
   slug: flink-finops
@@ -188,7 +192,7 @@ modified: '2026-05-19'
 name: Apache Flink
 nav: Providers
 network: true
-overview: 'Apache Flink publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checkpoints API, Cluster API, Datasets API, and 4 more. Tagged areas include Big Data, Distributed Computing, Real-Time Analytics, Stream Processing, and Workflows.
+overview: 'Apache Flink publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Checkpoints API, Cluster API, Datasets API, and 4 more. Tagged areas include Big Data, Distributed Computing, Real-Time Analytics, Stream Processing, and Workflows.
 
 
   The Apache Flink catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -196,13 +200,13 @@ overview: 'Apache Flink publishes 7 API contracts indexed on the [APIs.io](https
 
   Apache Flink''s developer surface includes documentation, engineering blog, and 13 more developer resources.'
 plans:
-- name: Flink Plans Pricing
+- name: Apache Flink Plans Pricing
   plan_count: 3
   slug: flink-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Flink Rate Limits
+  name: Apache Flink Rate Limits
   slug: flink-rate-limits
 rules:
 - authorship: generated
@@ -219,7 +223,29 @@ rules:
   slug: flink-rules
 score:
   band: emerging
-  composite: 24.3
+  composite: 25.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: base
+      contribution: 1.49
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.36
   coverage:
     artifact_dirs: 13
     catalog_earned: 42.5
@@ -229,16 +255,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 36.1
-    developer_ergonomics: 14.3
+    contract_quality: 41.3
+    developer_ergonomics: 16.7
     discoverability: 57.1
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 24.3
+  previous_composite: 25.4
   provenance:
     agentic_access: derived
     contracts:
@@ -252,8 +278,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -261,11 +287,11 @@ score:
 screenshot: https://apis.io/screenshots/flink/flink-2026-06-20T181313.png
 security:
 - kind: domain-security
-  name: Flink Domain Security
+  name: Apache Flink Domain Security
   slug: flink-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Flink Vulnerability Disclosure
+  name: Apache Flink Vulnerability Disclosure
   slug: flink-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: flink

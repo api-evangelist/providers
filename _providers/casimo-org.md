@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Casimo Org Agentic Access
+  name: Casimo Agentic Access
   operation_count: 37
   slug: casimo-org-agentic-access
   summary_line: 37 operations · 1 acting
@@ -58,51 +62,61 @@ apis:
   slug: casimo-org-ask-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Brand Discoveries API from Casimo — 1 operation(s) for brand discoveries.
   name: Casimo Brand Discoveries API
   slug: casimo-org-brand-discoveries-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Brands API from Casimo — 2 operation(s) for brands.
   name: Casimo Brands API
   slug: casimo-org-brands-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Catalog API from Casimo — 2 operation(s) for catalog.
   name: Casimo Catalog API
   slug: casimo-org-catalog-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Conditions API from Casimo — 1 operation(s) for conditions.
   name: Casimo Conditions API
   slug: casimo-org-conditions-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Deadlines API from Casimo — 1 operation(s) for deadlines.
   name: Casimo Deadlines API
   slug: casimo-org-deadlines-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Decisions API from Casimo — 2 operation(s) for decisions.
   name: Casimo Decisions API
   slug: casimo-org-decisions-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Discussions API from Casimo — 1 operation(s) for discussions.
   name: Casimo Discussions API
   slug: casimo-org-discussions-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Dna API from Casimo — 1 operation(s) for dna.
   name: Casimo Dna API
   slug: casimo-org-dna-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Editorial API from Casimo — 1 operation(s) for editorial.
   name: Casimo Editorial API
   slug: casimo-org-editorial-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Events API from Casimo — 1 operation(s) for events.
   name: Casimo Events API
   slug: casimo-org-events-api
@@ -113,36 +127,43 @@ apis:
   slug: casimo-org-evidence-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Experience API from Casimo — 1 operation(s) for experience.
   name: Casimo Experience API
   slug: casimo-org-experience-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Games API from Casimo — 2 operation(s) for games.
   name: Casimo Games API
   slug: casimo-org-games-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The History API from Casimo — 1 operation(s) for history.
   name: Casimo History API
   slug: casimo-org-history-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Knowledge Loss API from Casimo — 1 operation(s) for knowledge loss.
   name: Casimo Knowledge Loss API
   slug: casimo-org-knowledge-loss-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Library API from Casimo — 1 operation(s) for library.
   name: Casimo Library API
   slug: casimo-org-library-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Licenses API from Casimo — 1 operation(s) for licenses.
   name: Casimo Licenses API
   slug: casimo-org-licenses-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Market Watch API from Casimo — 1 operation(s) for market watch.
   name: Casimo Market Watch API
   slug: casimo-org-market-watch-api
@@ -158,6 +179,7 @@ apis:
   slug: casimo-org-payments-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Portal API from Casimo — 1 operation(s) for portal.
   name: Casimo Portal API
   slug: casimo-org-portal-api
@@ -168,16 +190,19 @@ apis:
   slug: casimo-org-promises-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Proof Requests API from Casimo — 1 operation(s) for proof requests.
   name: Casimo Proof Requests API
   slug: casimo-org-proof-requests-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Research API from Casimo — 2 operation(s) for research.
   name: Casimo Research API
   slug: casimo-org-research-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Rooms API from Casimo — 2 operation(s) for rooms.
   name: Casimo Rooms API
   slug: casimo-org-rooms-api
@@ -193,11 +218,13 @@ apis:
   slug: casimo-org-source-map-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The States API from Casimo — 1 operation(s) for states.
   name: Casimo States API
   slug: casimo-org-states-api
 - baseURL: https://casimo.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Voices API from Casimo — 1 operation(s) for voices.
   name: Casimo Voices API
   slug: casimo-org-voices-api
@@ -267,6 +294,26 @@ common:
   title: ''
   type: Website
   url: https://casimo.org/
+- group: commercial
+  href: https://artifacts.apis.io/casimo-org/terms/casimo-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/casimo-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/casimo-org/privacy/casimo-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/casimo-org-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/casimo-org/eligibility/casimo-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/casimo-org-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/casimo-org/data-license/casimo-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/casimo-org-data-license.yml
 created: '2026-11-04'
 description: 'Independent casino and game portal: brand records, provider and game entities, state sources, player experiences and practical guides. Casimo offers research, reviews, and guides on online casinos, covering payouts, game fairness, and regulatory compliance across US states. The site aggregates community discussions, news, and curated data to help players make informed decisions before depositing.'
 image: https://casimo.org/og/default.png
@@ -275,14 +322,14 @@ modified: '2026-11-04'
 name: Casimo
 nav: Providers
 network: true
-overview: 'Casimo publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amoe API, Ask API, Brand Discoveries API, and 28 more. Tagged areas include Casinos, Gaming, Research, Reviews, and US.
+overview: 'Casimo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Amoe API, Ask API, Brand Discoveries API, and 28 more. Tagged areas include Casinos, Gaming, Research, Reviews, and US.
 
 
   The Casimo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Casimo''s developer surface includes API reference and 13 more developer resources.'
-random_paper: 1
+  Casimo''s developer surface includes API reference and 17 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 67
@@ -297,22 +344,52 @@ rules:
     warn: 1
   slug: casimo-org-rules
 score:
-  band: emerging
-  composite: 22.7
+  band: thin
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.24
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 39.0
-    developer_ergonomics: 3.6
-    discoverability: 67.0
+    contract_quality: 44.5
+    developer_ergonomics: 7.1
+    discoverability: 75.0
     operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - north-america
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -327,16 +404,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Casimo Org Domain Security
+  name: Casimo Domain Security
   slug: casimo-org-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: casimo-org

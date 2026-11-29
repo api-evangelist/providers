@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Content Sweep offers an API (MCP endpoint) for scanning and monitoring content.
@@ -49,6 +53,11 @@ apis:
   slug: content-sweep-api
 artifact_total: 6
 common:
+- group: agent
+  href: https://artifacts.apis.io/contentsweep-ai/mcp/contentsweep-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/contentsweep-ai-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/contentsweep-ai/plans/contentsweep-ai-plans-pricing.yml
   title: ''
@@ -106,6 +115,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://contentsweep.ai/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/contentsweep-ai/terms/contentsweep-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/contentsweep-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/contentsweep-ai/privacy/contentsweep-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/contentsweep-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/contentsweep-ai/eligibility/contentsweep-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/contentsweep-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/contentsweep-ai/data-license/contentsweep-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/contentsweep-ai-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec was found despite probing common spec locations.
@@ -122,41 +151,52 @@ modified: '2026-10-29'
 name: contentsweep-ai
 nav: Providers
 network: true
-overview: 'contentsweep-ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Adult-Content-Protection, DMCA, Content-Monitoring, and Privacy.
+overview: 'contentsweep-ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Adult-Content-Protection, DMCA, Content Monitoring, and Privacy.
 
 
-  contentsweep-ai''s developer surface includes documentation, pricing, getting-started guide, support, and 9 more developer resources.'
+  contentsweep-ai''s developer surface includes documentation, pricing, getting-started guide, support, and 14 more developer resources.'
 plans:
-- name: Contentsweep Ai Plans Pricing
+- name: contentsweep-ai Plans Pricing
   plan_count: 1
   slug: contentsweep-ai-plans-pricing
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Contentsweep Ai Rate Limits
+  name: contentsweep-ai Rate Limits
   slug: contentsweep-ai-rate-limits
 scopes:
-- name: Contentsweep Ai Scopes
+- name: contentsweep-ai Scopes
   scope_count: 0
   slug: contentsweep-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 18.4
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 25.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.49
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 64.3
+    developer_ergonomics: 26.2
+    discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -164,19 +204,19 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.1
+  previous_composite: 25.5
   provenance:
     conformance: unknown
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -184,11 +224,11 @@ score:
 screenshot: https://apis.io/screenshots/contentsweep-ai/contentsweep-ai-2026-11-03T125201.png
 security:
 - kind: authentication
-  name: Contentsweep Ai Authentication
+  name: contentsweep-ai Authentication
   slug: contentsweep-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Contentsweep Ai Domain Security
+  name: contentsweep-ai Domain Security
   slug: contentsweep-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: contentsweep-ai
@@ -196,7 +236,7 @@ tags:
 - Company
 - Adult-Content-Protection
 - DMCA
-- Content-Monitoring
+- Content Monitoring
 - Privacy
 website: https://contentsweep.ai/
 ---

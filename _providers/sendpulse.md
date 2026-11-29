@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.5
-  scored_at: '2026-11-06'
+  score: 53.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 232
   human_in_the_loop: 1
-  name: Sendpulse Agentic Access
+  name: SendPulse Agentic Access
   operation_count: 411
   slug: sendpulse-agentic-access
   summary_line: 411 operations · 232 acting · 1 human-in-the-loop
@@ -1968,12 +1972,42 @@ common:
   title: ''
   type: Documentation
   url: https://sendpulse.com/knowledge-base/account-settings/mcp-server
+- group: commercial
+  href: https://artifacts.apis.io/sendpulse/terms/sendpulse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sendpulse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sendpulse/privacy/sendpulse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sendpulse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sendpulse/compliance/sendpulse-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sendpulse-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sendpulse/eligibility/sendpulse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sendpulse-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sendpulse/ai-preferences/sendpulse-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sendpulse-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sendpulse/data-license/sendpulse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sendpulse-data-license.yml
 created: '2026-06-25'
 description: SendPulse is a multichannel marketing automation platform covering bulk email, SMTP transactional email, SMS, web push, website pop-ups, a CRM, an online course builder, and chatbots across WhatsApp, Telegram, Facebook Messenger, Instagram, Viber, TikTok and its own live chat widget. It publishes nineteen first-party OpenAPI 3.1 specifications totalling 635 operations from https://api.sendpulse.com/.well-known/openapi/, indexed by a master index.yaml and mirrored by an llms.txt, an llms-full.txt, a service-directory.json and an ai-plugin.json. Authentication is OAuth 2.0 client_credentials against POST /oauth/access_token (one-hour Bearer tokens) or a static account API key in the same Authorization header. SendPulse also operates a first-party remote MCP server at https://mcp.sendpulse.com/mcp with 147 published tools covering chatbots, CRM, courses, email and SMTP.
 finops:
 - has_sources: true
   method: derived
-  name: Sendpulse Finops
+  name: SendPulse Finops
   primary_unit: up to 500 subscribers
   service_category: ''
   slug: sendpulse-finops
@@ -1988,21 +2022,21 @@ modified: '2026-08-13'
 name: SendPulse
 nav: Providers
 network: true
-overview: 'SendPulse publishes 85 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Attachments API, Automation Flows API, and 82 more. Tagged areas include Marketing, Marketing Automation, Email, Transactional Email, and SMS.
+overview: 'SendPulse publishes 20 API contracts, indexed on the [APIs.io](https://apis.io/) network as 85 APIs, including Account API, Attachments API, Automation Flows API, and 82 more. Tagged areas include Marketing, Marketing Automation, Email, Transactional Email, and SMS.
 
 
   The SendPulse catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SendPulse''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 59 more developer resources.'
+  SendPulse''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 65 more developer resources.'
 plans:
-- name: Sendpulse Plans Pricing
+- name: SendPulse Plans Pricing
   plan_count: 8
   slug: sendpulse-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 9
-  name: Sendpulse Rate Limits
+  name: SendPulse Rate Limits
   slug: sendpulse-rate-limits
 rules:
 - authorship: generated
@@ -2018,34 +2052,51 @@ rules:
     warn: 11
   slug: sendpulse-rules
 scopes:
-- name: Sendpulse Scopes
+- name: SendPulse Scopes
   scope_count: 1
   slug: sendpulse-scopes
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 72.4
+  composite: 72.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 20.4
+      score: 44.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 67.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.84
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
-    contract_quality: 53.1
+    contract_quality: 55.3
     developer_ergonomics: 66.1
     discoverability: 80.0
-    operational_transparency: 81.6
+    operational_transparency: 81.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.5
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2066,8 +2117,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2075,19 +2126,19 @@ score:
 screenshot: https://apis.io/screenshots/sendpulse/sendpulse-2026-08-17T080418.png
 security:
 - kind: authentication
-  name: Sendpulse Authentication
+  name: SendPulse Authentication
   slug: sendpulse-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Sendpulse Domain Security
+  name: SendPulse Domain Security
   slug: sendpulse-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sendpulse Vulnerability Disclosure
+  name: SendPulse Vulnerability Disclosure
   slug: sendpulse-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Sendpulse Trust Center
+  name: SendPulse Trust Center
   slug: sendpulse-trust-center
   summary_line: CASA Tier 2
 skill_count: 5
@@ -2118,6 +2169,5 @@ tags:
 - Popups
 - Email Verification
 - MCP
-- Agent Ready
 website: https://sendpulse.com/
 ---

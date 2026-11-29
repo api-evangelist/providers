@@ -15,22 +15,24 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 api_count: 30
 apis:
 - description: 'CivicData.com is Accela''s free open-data platform for government agencies, described on its own site as "a free open data platform built by Accela" and "Built on open source using CKAN". It exposes a '
@@ -52,8 +55,8 @@ apis:
   description: This is to return the version number of the AA server that is running, which allows the mobile app to make decisions as to what API's they have available.
   name: Accela AA Version API
   slug: accela-aa-version-api
-- baseURL: https://apis.accela.com
-  baseurl_source: declared
+- baseURL: http://apis.accela.com
+  baseurl_source: contract
   description: An address provides details about the physical location of a parcel, building, contact, and so forth. An address is part of a property's APO (address, parcel, owner) information that is typically asso
   name: Accela Addresses API
   slug: accela-addresses-api
@@ -267,13 +270,13 @@ apis:
   description: API for tracking vehicle mileage associated with inspections.
   name: Accela Mileage API
   slug: accela-mileage-api
-- baseURL: https://apis.accela.com
-  baseurl_source: declared
+- baseURL: http://apis.accela.com
+  baseurl_source: contract
   description: An owner defines an individual or entity related to a parcel so that the owner becomes the responsible party and point of contact for the parcel. The parcel owner must initiate or approve all work don
   name: Accela Owners API
   slug: accela-owners-api
-- baseURL: https://apis.accela.com
-  baseurl_source: declared
+- baseURL: http://apis.accela.com
+  baseurl_source: contract
   description: A parcel defines a piece of land with a specific location and legally defined boundaries. The county assessor's office typically maintains information about all land parcels within its jurisdiction an
   name: Accela Parcels API
   slug: accela-parcels-api
@@ -432,8 +435,8 @@ apis:
   description: Civic Platform provides a set of standard reports, developed with reporting tools such as Crystal Reports, Microsoft Reporting Services. The Reports API sends requests to the report server to create r
   name: Accela Reports API
   slug: accela-reports-api
-- baseURL: https://apis.accela.com
-  baseurl_source: declared
+- baseURL: http://apis.accela.com
+  baseurl_source: contract
   description: The Search API from Accela — 13 operation(s) for search.
   name: Accela Search API
   slug: accela-search-api
@@ -753,6 +756,31 @@ common:
   title: ''
   type: Components
   url: components/accela-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/accela/terms/accela-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accela-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accela/privacy/accela-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accela-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accela/compliance/accela-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/accela-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/accela/eligibility/accela-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accela-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/accela/data-license/accela-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/accela-data-license.yml
 created: '2026-09-06'
 description: Accela is a San Ramon, California govtech company whose cloud Civic Platform runs permitting, planning, licensing, code enforcement, inspections, asset management and citizen service requests for state and local government agencies worldwide. Its public developer surface is the Accela Construct API (V4) — a 417-operation REST API served from apis.accela.com and documented as fifteen Swagger 2.0 documents on the Accela Developer Portal, covering records, inspections, contacts and professionals, addresses/parcels/owners, assets and assessments, documents, payments and shopping carts, reports, search, citizens, CivicID and platform settings. Access is OAuth 2.0 against auth.accela.com with agency- and environment-scoped tokens, and every request is bound to a specific government tenant through the x-accela-agency and x-accela-environment headers.
 finops:
@@ -769,18 +797,18 @@ modified: '2026-09-06'
 name: Accela
 nav: Providers
 network: true
-overview: 'Accela publishes 109 API contracts indexed on the [APIs.io](https://apis.io/) network, including AA Version API, Addresses API, Agencies API, and 106 more. Tagged areas include GovTech, Government, Permitting, Licensing, and Code Enforcement.
+overview: 'Accela publishes 30 API contracts, indexed on the [APIs.io](https://apis.io/) network as 109 APIs, including AA Version API, Addresses API, Agencies API, and 106 more. Tagged areas include GovTech, Government, Permitting, Licensing, and Code Enforcement.
 
 
   The Accela catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Accela''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 29 more developer resources.'
+  Accela''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 34 more developer resources.'
 plans:
 - name: Accela Plans Pricing
   plan_count: 0
   slug: accela-plans-pricing
-random_paper: 1
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Accela Rate Limits
@@ -804,24 +832,47 @@ scopes:
   slug: accela-scopes
   summary_line: 32 scopes · authorization_code/implicit/password
 score:
-  band: developing
-  composite: 53.9
+  band: strong
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.19
+      facet: regulatory
+      mean: 13.3
+      score: 41.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.01
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 49.7
+    contract_quality: 54.1
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 52.7
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.0
   provenance:
     conformance: first-party
     contracts:
@@ -842,9 +893,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 47.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -1,33 +1,36 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Freemium
   onboarding: unknown
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
-    idempotency: false
+    idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
-    mcp_tool_quality: full
+    mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3518
-  human_in_the_loop: 147
+- acting_count: 3137
+  human_in_the_loop: 135
   name: Amazon Web Services Agentic Access
-  operation_count: 5181
+  operation_count: 4709
   slug: amazon-web-services-agentic-access
-  summary_line: 5181 operations · 3518 acting · 147 human-in-the-loop
+  summary_line: 4709 operations · 3137 acting · 135 human-in-the-loop
 api_count: 377
 apis:
 - description: The Accept Certificate Transfer API from Amazon Web Services — 1 operation(s) for accept certificate transfer.
@@ -4676,11 +4680,21 @@ apis:
   baseurl_source: declared
   description: The Health API from Amazon Web Services — 1 operation(s) for health.
   name: Amazon Web Services Health API
+  phrasing_intents:
+  - id: health_health_get
+    intent: Check system health
+    question: Is the system up and responding?
+  phrasing_ops: 1
   slug: amazon-web-services-health-api
 - baseURL: https://catalog.marketplace.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Systemone API from Amazon Web Services — 1 operation(s) for systemone.
   name: Amazon Web Services Systemone API
+  phrasing_intents:
+  - id: systemone_v1_systemone_post
+    intent: Ask System One a question over a state
+    question: Can System One answer my questions while holding a state?
+  phrasing_ops: 1
   slug: amazon-web-services-systemone-api
 - baseURL: https://bedrock.amazonaws.com
   baseurl_source: declared
@@ -5627,7 +5641,7 @@ apis:
   description: The Workloads Summaries API from Amazon Web Services — 1 operation(s) for workloads summaries.
   name: Amazon Web Services Workloads Summaries API
   slug: amazon-web-services-workloads-summaries-api
-artifact_total: 3537
+artifact_total: 3541
 collections:
 - collection_type: open
   name: Amazon Web Services accessanalyzer 2012 09 25 API
@@ -11033,6 +11047,135 @@ collections:
   name: Amazon Web Services accessanalyzer 2012 09 25 Zonalshifts API
   slug: open-amazon-web-services-zonalshifts-api
 common:
+- group: build
+  href: https://artifacts.apis.io/amazon-web-services/mcp/amazon-web-services-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/amazon-web-services-tool-crosswalk.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-web-services/rules/amazon-web-services-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-web-services-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-web-services/rules/amazon-web-services-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-web-services-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-web-services/json-ld/amazon-web-services-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-web-services-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-web-services/vocabulary/amazon-web-services-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-web-services-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-web-services/data-model/amazon-web-services-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-web-services-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-web-services/cli/amazon-web-services-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-web-services-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-web-services/conventions/amazon-web-services-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-web-services-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-web-services/conventions/amazon-web-services-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-web-services-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: auth
+  href: https://artifacts.apis.io/amazon-web-services/authentication/amazon-web-services-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/amazon-web-services-authentication.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/sdkref/latest/guide/maint-policy.html
+- group: design
+  href: https://artifacts.apis.io/amazon-web-services/lifecycle/amazon-web-services-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-web-services-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-web-services/errors/amazon-web-services-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-web-services-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-web-services/errors/amazon-web-services-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-web-services-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-web-services/conformance/amazon-web-services-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-web-services-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-web-services/llms/amazon-web-services-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-web-services-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-web-services/well-known/amazon-web-services-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-web-services-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-web-services/well-known/amazon-web-services-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-web-services-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-web-services/hosts/amazon-web-services-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-web-services-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-web-services/integrations/amazon-web-services-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-web-services-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-web-services/vendors/amazon-web-services-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-web-services-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-web-services/packages/amazon-web-services-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-web-services-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?hp=icard
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: operate
   href: https://artifacts.apis.io/amazon-web-services/rate-limits/amazon-web-services-rate-limits.yml
   title: ''
@@ -11137,6 +11280,36 @@ common:
   title: ''
   type: MCPServer
   url: https://aws.amazon.com/about-aws/whats-new/2026/05/aws-mcp-server/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-web-services/terms/amazon-web-services-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-web-services-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-web-services/privacy/amazon-web-services-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-web-services-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-web-services/compliance/amazon-web-services-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-web-services-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-web-services/eligibility/amazon-web-services-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-web-services-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-web-services/ai-preferences/amazon-web-services-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-web-services-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-web-services/data-license/amazon-web-services-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-web-services-data-license.yml
 created: '2024-01-01'
 description: A network index of all Amazon Web Services (AWS) API profiles maintained by the API Evangelist organization, covering all AWS services across compute, storage, database, networking, security, AI/ML, and more.
 examples:
@@ -11190,6 +11363,13 @@ finops:
   slug: amazon-web-services-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-web-services.png
+json_schemas:
+- name: SystemOneRequest
+  property_count: 4
+  slug: amazon-web-services-system-one-request
+- name: SystemOneResponse
+  property_count: 3
+  slug: amazon-web-services-system-one-response
 jsonld:
 - class_count: 0
   name: Amazon Web Services Context
@@ -11204,13 +11384,13 @@ modified: '2026-09-16'
 name: Amazon Web Services
 nav: Providers
 network: true
-overview: 'Amazon Web Services publishes 1687 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accept Certificate Transfer API, Acceptresourceshareinvitation API, Access Policies API, and 1684 more. Tagged areas include Amazon, Amazon Web Services, Cloud, Networks, and Index.
+overview: 'Amazon Web Services publishes 377 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1687 APIs, including Accept Certificate Transfer API, Acceptresourceshareinvitation API, Access Policies API, and 1684 more. Tagged areas include Amazon, Amazon Web Services, Cloud, Networks, and Index.
 
 
-  The Amazon Web Services catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Amazon Web Services catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Amazon Web Services'' developer surface includes pricing, engineering blog, developer portal, documentation, authentication, support, developer console, and 17 more developer resources.'
+  Amazon Web Services'' developer surface includes CLI, authentication, signup flow, getting-started guide, pricing, engineering blog, developer portal, and 50 more developer resources.'
 plans:
 - name: Amazon Web Services Plans Pricing
   plan_count: 8
@@ -11218,12 +11398,24 @@ plans:
 - name: Amazon Web Services Price Estimates
   plan_count: 0
   slug: amazon-web-services-price-estimates
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Amazon Web Services Rate Limits
   slug: amazon-web-services-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 77
+  extends:
+  - spectral:oas
+  name: Amazon Web Services API Rules
+  rule_count: 36
+  severity_counts:
+    error: 30
+    hint: 0
+    info: 2
+    warn: 4
+  slug: amazon-web-services-rules
 - authorship: generated
   effective_rule_count: 50
   extends:
@@ -11237,24 +11429,41 @@ rules:
     warn: 6
   slug: amazon-web-services-spectral-rules
 score:
-  band: strong
-  composite: 60.5
+  band: exemplar
+  composite: 68.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 65.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.94
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 52.8
+    artifact_dirs: 45
+    catalog_earned: 58.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 62.3
+    catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 78.9
-    contract_governance: 29.5
-    contract_quality: 38.9
+    access_clarity: 100.0
+    contract_governance: 45.5
+    contract_quality: 40.8
     developer_ergonomics: 78.6
-    discoverability: 58.3
-    operational_transparency: 50.0
-  previous_composite: 60.0
+    discoverability: 70.0
+    operational_transparency: 54.8
+  previous_composite: 68.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -11263,21 +11472,25 @@ score:
       derived: 3
       marker_coverage: 0.2
       total: 1681
-    mcp: unknown
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/amazon-web-services/amazon-web-services-2026-06-20T171845.png
 security:
+- kind: authentication
+  name: Amazon Web Services Authentication
+  slug: amazon-web-services-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Amazon Web Services Domain Security
   slug: amazon-web-services-domain-security

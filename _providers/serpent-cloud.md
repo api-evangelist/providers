@@ -1,0 +1,267 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 23.4
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Serpent Cloud provides a Salesforce DevOps platform with APIs for release automation, rollback, and change management. See the pricing page for API details.
+  name: Serpent Cloud API
+  slug: serpent-cloud-api
+artifact_total: 6
+common:
+- group: commercial
+  href: https://artifacts.apis.io/serpent-cloud/plans/serpent-cloud-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/serpent-cloud-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/serpent-cloud/rules/serpent-cloud-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/serpent-cloud-rules.yml
+- group: design
+  href: https://artifacts.apis.io/serpent-cloud/json-ld/serpent-cloud-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/serpent-cloud-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/serpent-cloud/vocabulary/serpent-cloud-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/serpent-cloud-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/serpent-cloud/data-model/serpent-cloud-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/serpent-cloud-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/serpent-cloud/changelog/serpent-cloud-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/serpent-cloud-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://serpent.cloud/security
+- group: design
+  href: https://artifacts.apis.io/serpent-cloud/errors/serpent-cloud-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/serpent-cloud-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/serpent-cloud/conformance/serpent-cloud-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/serpent-cloud-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/serpent-cloud/llms/serpent-cloud-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/serpent-cloud-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/serpent-cloud/well-known/serpent-cloud-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/serpent-cloud-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/serpent-cloud/hosts/serpent-cloud-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/serpent-cloud-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/serpent-cloud/vendors/serpent-cloud-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/serpent-cloud-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://serpent.cloud/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://serpent.cloud/help-center
+- group: auth
+  title: ''
+  type: Security
+  url: https://serpent.cloud/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://serpent.cloud/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://serpent.cloud/pricing
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://serpent.cloud/whats-new
+- group: company
+  title: ''
+  type: Blog
+  url: https://serpent.cloud/blog
+- group: auth
+  href: https://artifacts.apis.io/serpent-cloud/security/serpent-cloud-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/serpent-cloud-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/serpent-cloud/security/serpent-cloud-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/serpent-cloud-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://serpent.cloud/
+created: '2026-11-24'
+description: Serpent Cloud provides a Salesforce DevOps platform that automates releases, rollbacks, and change management. It enables faster deployments, structured release pipelines, and one‑click rollback, replacing manual change sets and scripts. The service targets development teams seeking reliable, automated Salesforce change management.
+image: https://serpent.cloud/content-assets/serpent/shared/serpent-product-dashboard.png
+jsonld:
+- class_count: 120
+  name: Serpent Cloud Context
+  property_count: 279
+  slug: serpent-cloud-context
+layout: provider
+modified: '2026-11-24'
+name: Serpent Cloud
+nav: Providers
+network: true
+overview: 'Serpent Cloud publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Salesforce, DevOps, Automation, Release Management, and Cloud Platform.
+
+
+  The Serpent Cloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Serpent Cloud''s developer surface includes changelog, support, pricing, engineering blog, and 19 more developer resources.'
+plans:
+- name: Serpent Cloud Plans Pricing
+  plan_count: 3
+  slug: serpent-cloud-plans-pricing
+random_paper: 23
+rules:
+- authorship: generated
+  effective_rule_count: 76
+  extends:
+  - spectral:oas
+  name: Serpent Cloud API Rules
+  rule_count: 35
+  severity_counts:
+    error: 27
+    hint: 0
+    info: 2
+    warn: 6
+  slug: serpent-cloud-rules
+score:
+  band: thin
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.16
+  coverage:
+    artifact_dirs: 18
+    catalog_earned: 60.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 54.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 63.8
+    contract_governance: 22.0
+    contract_quality: 17.5
+    developer_ergonomics: 7.1
+    discoverability: 64.3
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: derived
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: domain-security
+  name: Serpent Cloud Domain Security
+  slug: serpent-cloud-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Serpent Cloud Trust Center
+  slug: serpent-cloud-trust-center
+  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
+slug: serpent-cloud
+tags:
+- Salesforce
+- DevOps
+- Automation
+- Release Management
+- Cloud Platform
+website: https://serpent.cloud/
+---

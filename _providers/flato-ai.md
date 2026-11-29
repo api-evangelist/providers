@@ -1,0 +1,195 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 14.8
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Flato MCP provides an API for AI agents to create, inspect, and update editable Flato canvas projects.
+  name: Flato MCP
+  slug: flato-mcp
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/flato-ai/plans/flato-ai-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/flato-ai-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/flato-ai/llms/flato-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/flato-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/flato-ai/well-known/flato-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/flato-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/flato-ai/hosts/flato-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/flato-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/flato-ai/vendors/flato-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/flato-ai-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/flato-ai/security/flato-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/flato-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://flato.ai/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.flato.ai/docs/how-flato-works
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.flato.ai/docs/mcp
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.flato.ai/price
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.flato.ai/docs/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.flato.ai/docs/privacy-policy
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.flato.ai/blogs
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.flato.ai/docs/mcp#quickstart
+created: '2026-11-08'
+description: Flato gives AI agents and human editors an editable canvas to continuously create, refine, animate, and export presentations from rough draft to ready-to-present. It offers a native canvas runtime for AI design, supporting multi-format output, cross‑modal design, and programmable AI design workflows, enabling both agents and users to collaborate on AI‑generated presentations.
+image: https://www.flato.ai/assets/flato_logo/flato_logo_white.svg
+layout: provider
+modified: '2026-11-08'
+name: Flato.ai
+nav: Providers
+network: true
+overview: 'Flato.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Presentation, Canvas, Design, and MCP.
+
+
+  Flato.ai''s developer surface includes documentation, API reference, pricing, engineering blog, getting-started guide, and 9 more developer resources.'
+plans:
+- name: Flato.ai Plans Pricing
+  plan_count: 7
+  slug: flato-ai-plans-pricing
+random_paper: 1
+score:
+  band: emerging
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 23.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.38
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 49.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 66.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 51.1
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 31.0
+    discoverability: 73.2
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 23.4
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Flato.ai Domain Security
+  slug: flato-ai-domain-security
+  summary_line: TLSv1.3
+slug: flato-ai
+tags:
+- Artificial Intelligence
+- Presentation
+- Canvas
+- Design
+- MCP
+website: https://flato.ai/
+---

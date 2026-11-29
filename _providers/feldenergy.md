@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -89,6 +93,11 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/profile.php?id=61562037239056
+- group: other
+  href: https://artifacts.apis.io/feldenergy/privacy/feldenergy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/feldenergy-privacy-policy.yml
 created: '2026-07-17'
 description: feld.energy (Feld.Energy GmbH) is a Freising, Germany based Agri-PV (agrivoltaics) project developer and investment company that helps farmers and landowners install turnkey agricultural photovoltaic systems on their fields. It combines expertise from agriculture, energy, and project development to co-locate crop or livestock production with solar generation, offering landowners lease income, revenue sharing, or full-ownership models with state-secured grid feed-in over roughly 20 years. The company handles every step from land assessment and permitting through construction and operation. It reports 800+ partner farmers, 900+ hectares of projects, and 320+ MW of secured grid capacity. It is a portfolio company of HV Capital and is in the API Evangelist network as a climate-energy company profile; it publishes no public developer API, portal, SDK, or machine-readable interface.
 image: https://a.storyblok.com/f/292324/331x43/31f45480a2/logo.png
@@ -100,13 +109,24 @@ network: true
 overview: 'feld.energy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Climate Energy, Agri-PV, Agrivoltaics, and Solar Energy.
 
 
-  feld.energy''s developer surface includes engineering blog, support, YouTube channel, and 9 more developer resources.'
-random_paper: 5
+  feld.energy''s developer surface includes engineering blog, support, YouTube channel, and 10 more developer resources.'
+random_paper: 21
 score:
   band: minimal
-  composite: 7.7
+  composite: 7.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.48
+      facet: regulatory
+      mean: 13.2
+      score: 3.3
+      weight: 0.15
+    base: 8.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.5
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -114,11 +134,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -128,15 +148,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 7.7
+  previous_composite: 7.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 8.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -145,7 +166,7 @@ score:
 screenshot: https://apis.io/screenshots/feldenergy/feldenergy-2026-07-25T214328.png
 security:
 - kind: domain-security
-  name: Feldenergy Domain Security
+  name: feld.energy Domain Security
   slug: feldenergy-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: feldenergy

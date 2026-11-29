@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -102,6 +106,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/precisedx-llms.txt
+- group: other
+  href: https://artifacts.apis.io/precisedx/privacy/precisedx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/precisedx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/precisedx/compliance/precisedx-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/precisedx-compliance.yml
 coverage:
   checked: '2026-08-26'
   detail: PreciseDx is a CLIA-certified clinical laboratory whose product is an ordered breast cancer prognostic test, not software — clinicians order PreciseBreast through an email-and-password web portal at portal.precisedx.ai and no api., docs. or developer. subdomain resolves in DNS at all.
@@ -132,21 +146,32 @@ network: true
 overview: 'PreciseDx is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Diagnostics, and Digital Pathology.
 
 
-  PreciseDx''s developer surface includes signup flow, support, engineering blog, and 11 more developer resources.'
+  PreciseDx''s developer surface includes signup flow, support, engineering blog, and 13 more developer resources.'
 plans:
-- name: Precisedx Plans Pricing
+- name: PreciseDx Plans Pricing
   plan_count: 0
   slug: precisedx-plans-pricing
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Precisedx Rate Limits
+  name: PreciseDx Rate Limits
   slug: precisedx-rate-limits
 score:
   band: emerging
-  composite: 18.0
+  composite: 17.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.16
+      facet: regulatory
+      mean: 12.1
+      score: 13.2
+      weight: 0.15
+    base: 17.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.73
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -154,12 +179,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -167,7 +192,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.0
+  previous_composite: 17.7
   provenance:
     conformance: first-party
   regulatory:
@@ -175,9 +200,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -186,7 +211,7 @@ score:
 screenshot: https://apis.io/screenshots/precisedx/precisedx-2026-09-02T151906.png
 security:
 - kind: domain-security
-  name: Precisedx Domain Security
+  name: PreciseDx Domain Security
   slug: precisedx-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: precisedx

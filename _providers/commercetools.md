@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
-  name: Commercetools Agentic Access
+  name: commercetools Agentic Access
   operation_count: 54
   slug: commercetools-agentic-access
   summary_line: 54 operations · 31 acting
@@ -69,71 +73,261 @@ apis:
   baseurl_source: declared
   description: Manage shopping carts with line items, discounts, shipping, and tax calculations.
   name: commercetools Carts API
+  phrasing_intents:
+  - id: listCarts
+    intent: List shopping carts
+    question: Which shopping carts exist in my project?
+  - id: createCart
+    intent: Create a shopping cart
+    question: How do I start a new shopping cart for a customer?
+  - id: getCartById
+    intent: Get a shopping cart
+    question: What line items and discounts are on a specific cart?
+  - id: updateCartById
+    intent: Update a cart with changes
+    question: How do I add a product to an existing cart?
+  - id: deleteCartById
+    intent: Delete a shopping cart
+    question: How do I permanently delete a shopping cart?
+  phrasing_ops: 5
   slug: commercetools-carts-api
 - baseURL: https://api.{region}.commercetools.com
   baseurl_source: declared
   description: Organize products into hierarchical category structures.
   name: commercetools Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List categories in a project
+    question: What categories exist in my commercetools project?
+  - id: createCategory
+    intent: Create a category
+    question: How do I create a category with a parent?
+  - id: getCategoryById
+    intent: Get a category by ID
+    question: How do I see a category's ancestors?
+  - id: updateCategoryById
+    intent: Update a category
+    question: How do I rename a product category or change its parent?
+  - id: deleteCategoryById
+    intent: Delete a category
+    question: How do I permanently delete a category?
+  - id: importCategories
+    intent: Import categories in bulk
+    question: How do I upsert categories from a batch import?
+  phrasing_ops: 6
   slug: commercetools-categories-api
 - baseURL: https://api.{region}.commercetools.com
   baseurl_source: declared
   description: Manage customer accounts, addresses, authentication, and group assignments.
   name: commercetools Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers in a project
+    question: How do I get every customer in my commercetools project?
+  - id: createCustomer
+    intent: Create a customer account
+    question: How do I create a new customer account with an email and password?
+  - id: getCustomerById
+    intent: Get a customer by ID
+    question: How do I look up one customer's profile by its ID?
+  - id: updateCustomerById
+    intent: Update a customer by ID
+    question: How do I change a customer's email or add an address to their profile?
+  - id: deleteCustomerById
+    intent: Delete a customer by ID
+    question: How do I permanently delete a customer account?
+  - id: importCustomers
+    intent: Import customers in bulk
+    question: How do I import many customers at once from a file?
+  phrasing_ops: 6
   slug: commercetools-customers-api
 - baseURL: https://api.{region}.commercetools.com
   baseurl_source: declared
   description: Manage import containers that hold import requests before processing.
   name: commercetools ImportContainers API
+  phrasing_intents:
+  - id: listImportContainers
+    intent: List import containers
+    question: Which import containers exist in my project?
+  - id: createImportContainer
+    intent: Create an import container
+    question: How do I group related import operations into a container?
+  - id: getImportContainerByKey
+    intent: Get an import container
+    question: What resource type scope does an import container have?
+  - id: updateImportContainerByKey
+    intent: Update an import container
+    question: Can I change the resource type scope of an existing container?
+  - id: deleteImportContainerByKey
+    intent: Delete an import container
+    question: What happens to import operations when I delete their container?
+  - id: getImportContainerSummary
+    intent: Summarize an import container's operations
+    question: How many of my container's imports were accepted versus rejected?
+  phrasing_ops: 6
   slug: commercetools-importcontainers-api
 - baseURL: https://api.{region}.commercetools.com
   baseurl_source: declared
   description: Monitor the status of individual import operations.
   name: commercetools ImportOperations API
+  phrasing_intents:
+  - id: listImportOperations
+    intent: List import operations in a container
+    question: Which resources failed to import in my container?
+  - id: getImportOperationById
+    intent: Get an import operation
+    question: What state is a specific import operation in?
+  phrasing_ops: 2
   slug: commercetools-importoperations-api
 - baseURL: https://api.{region}.commercetools.com
   baseurl_source: declared
   description: Manage inventory entries tracking stock levels per channel and SKU.
   name: commercetools Inventory API
+  phrasing_intents:
+  - id: listInventoryEntries
+    intent: List inventory entries
+    question: How much stock do I have for a given SKU?
+  - id: createInventoryEntry
+    intent: Create an inventory entry
+    question: How do I add a new stock entry for a product?
+  - id: importInventoryEntries
+    intent: Import inventory entries in bulk
+    question: How do I bulk upsert stock levels for many SKUs at once?
+  phrasing_ops: 3
   slug: commercetools-inventory-api
 - baseURL: https://api.{region}.commercetools.com
   baseurl_source: declared
   description: Create and manage orders resulting from cart checkouts or quotes.
   name: commercetools Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List orders in a project
+    question: Which orders have been placed in my project?
+  - id: createOrderFromCart
+    intent: Convert a cart to an order
+    question: How do I turn a customer's cart into an order after checkout?
+  - id: getOrderById
+    intent: Get an order by ID
+    question: What are the line items, deliveries and payments on a specific order?
+  - id: updateOrderById
+    intent: Update an order
+    question: How do I change an order's state or add a delivery?
+  - id: deleteOrderById
+    intent: Delete an order
+    question: Can I permanently delete an order that hasn't been shipped or paid?
+  - id: importOrders
+    intent: Import orders in bulk
+    question: How do I import orders that bypassed the checkout flow?
+  phrasing_ops: 6
   slug: commercetools-orders-api
 - baseURL: https://api.{region}.commercetools.com
   baseurl_source: declared
   description: Track payment transactions and PSP interactions associated with orders.
   name: commercetools Payments API
+  phrasing_intents:
+  - id: listPayments
+    intent: List payments in a project
+    question: Which payments have been made in my project?
+  - id: createPayment
+    intent: Create a payment intent
+    question: How do I record a planned payment for an order?
+  - id: getPaymentById
+    intent: Get a payment by ID
+    question: What are the transactions and status of one payment?
+  - id: updatePaymentById
+    intent: Update a payment by ID
+    question: How do I add a transaction to an existing payment?
+  phrasing_ops: 4
   slug: commercetools-payments-api
 - baseURL: https://api.{region}.commercetools.com
   baseurl_source: declared
   description: Manage product catalog entries including variants, images, prices, and attributes.
   name: commercetools Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List products in a project
+    question: Which products exist in my commercetools project?
+  - id: createProduct
+    intent: Create a product
+    question: How do I add a new product to my catalog?
+  - id: getProductById
+    intent: Get a product by ID
+    question: What is in a product's staged and published versions?
+  - id: updateProductById
+    intent: Update a product by ID
+    question: How do I change a product's name or attributes?
+  - id: deleteProductById
+    intent: Delete a product by ID
+    question: How do I permanently remove a product?
+  - id: importProducts
+    intent: Import products into a container
+    question: How do I bulk import products into a container?
+  phrasing_ops: 6
   slug: commercetools-products-api
 - baseURL: https://api.{region}.commercetools.com
   baseurl_source: declared
   description: Read and configure project-level settings including currencies, languages, and messages.
   name: commercetools Project API
+  phrasing_intents:
+  - id: getProject
+    intent: Get a project's settings
+    question: What languages, currencies and countries are configured on my project?
+  phrasing_ops: 1
   slug: commercetools-project-api
 - baseURL: https://api.{region}.commercetools.com
   baseurl_source: declared
   description: Import standalone price resources into the project.
   name: commercetools StandalonePrices API
+  phrasing_intents:
+  - id: importStandalonePrices
+    intent: Import standalone prices
+    question: How do I bulk import standalone prices for SKUs?
+  phrasing_ops: 1
   slug: commercetools-standaloneprices-api
 - baseURL: https://api.{region}.commercetools.com
   baseurl_source: declared
   description: The Subscriptions API from commercetools — 2 operation(s) for subscriptions.
   name: commercetools Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List message delivery subscriptions
+    question: Which message delivery subscriptions are configured in my project?
+  - id: createSubscription
+    intent: Create a message delivery subscription
+    question: How do I route change notifications to an external queue like SQS or Pub/Sub?
+  - id: getSubscriptionById
+    intent: Get a message delivery subscription
+    question: What destination and message filters does a specific subscription use?
+  - id: updateSubscriptionById
+    intent: Update a subscription by ID
+    question: Can I change a subscription's destination or message types?
+  - id: deleteSubscriptionById
+    intent: Delete a message delivery subscription
+    question: What happens to messages after I delete a subscription?
+  phrasing_ops: 5
   slug: commercetools-subscriptions-api
 - baseURL: https://api.{region}.commercetools.com
   baseurl_source: declared
   description: Query the audit log of resource changes across the project.
   name: commercetools Change History API
+  phrasing_intents:
+  - id: listChanges
+    intent: Query the change history of a project
+    question: Who changed what in my project and when?
+  - id: listChangesByResourceId
+    intent: Get the change history of a resource
+    question: What changes were made to a specific product over time?
+  phrasing_ops: 2
   slug: commercetools-change-history-api
 - baseURL: https://api.{region}.commercetools.com
   baseurl_source: declared
   description: Import product variant resources into the project.
   name: commercetools Product Variants API
+  phrasing_intents:
+  - id: importProductVariants
+    intent: Import product variants in bulk
+    question: How do I bulk import product variants into a project?
+  phrasing_ops: 1
   slug: commercetools-product-variants-api
 artifact_total: 184
 asyncapis:
@@ -403,6 +597,11 @@ common:
   title: ''
   type: Blog
   url: https://commercetools.com/blog
+- group: other
+  href: https://artifacts.apis.io/commercetools/privacy/commercetools-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/commercetools-privacy-policy.yml
 created: '2025-09-15'
 description: commercetools is the leading composable, headless, API-first Commerce platform powering large-scale B2C, B2B, and marketplace digital commerce for enterprise brands. The platform exposes a broad API surface organized into the HTTP API (core REST interface), GraphQL API (flexible query and mutation alternative), Import API (bulk data ingestion), Change History API (audit log), Checkout API (managed checkout configuration), and Merchant Center Customizations API (custom UI extensions). It is complemented by official SDKs (TypeScript, Java, PHP, .NET, Python) and AsyncAPI-based subscriptions for event-driven integrations.
 features:
@@ -425,7 +624,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Commercetools Finops
+  name: commercetools Finops
   primary_unit: ''
   service_category: ''
   slug: commercetools-finops
@@ -785,7 +984,7 @@ json_schemas:
   property_count: 6
   slug: commercetools-transaction
 json_structures:
-- name: Commercetools Structure
+- name: commercetools Structure
   property_count: 0
   slug: commercetools-structure
 jsonld:
@@ -802,21 +1001,21 @@ modified: '2026-05-19'
 name: commercetools
 nav: Providers
 network: true
-overview: 'commercetools publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Carts API, Categories API, Customers API, and 16 more. Tagged areas include Commerce, Composable Commerce, E-Commerce, GraphQL, and REST.
+overview: 'commercetools publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Carts API, Categories API, Customers API, and 16 more. Tagged areas include Commerce, Composable Commerce, E-Commerce, GraphQL, and REST.
 
 
   The commercetools catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  commercetools'' developer surface includes support, signup flow, getting-started guide, changelog, authentication, documentation, pricing, and 38 more developer resources.'
+  commercetools'' developer surface includes support, signup flow, getting-started guide, changelog, authentication, documentation, pricing, and 39 more developer resources.'
 plans:
-- name: Commercetools Plans Pricing
+- name: commercetools Plans Pricing
   plan_count: 1
   slug: commercetools-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: Commercetools Rate Limits
+  name: commercetools Rate Limits
   slug: commercetools-rate-limits
 rules:
 - authorship: generated
@@ -855,29 +1054,46 @@ rules:
     warn: 4
   slug: commercetools-rules
 scopes:
-- name: Commercetools Scopes
+- name: commercetools Scopes
   scope_count: 87
   slug: commercetools-scopes
   summary_line: 87 scopes
 score:
   band: strong
-  composite: 57.5
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 57.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.27
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 42
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 71.5
-    developer_ergonomics: 40.5
+    contract_quality: 73.3
+    developer_ergonomics: 48.8
     discoverability: 80.0
-    operational_transparency: 53.9
-  previous_composite: 64.5
+    operational_transparency: 64.3
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -892,25 +1108,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/commercetools/commercetools-2026-06-20T174814.png
 security:
 - kind: authentication
-  name: Commercetools Authentication
+  name: commercetools Authentication
   slug: commercetools-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Commercetools Domain Security
+  name: commercetools Domain Security
   slug: commercetools-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Commercetools Trust Center
+  name: commercetools Trust Center
   slug: commercetools-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR, CSA STAR
 slug: commercetools

@@ -12,7 +12,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for accessing Circleback meeting data, actions, calendar, companies, folders, people, and tags.
@@ -186,6 +189,26 @@ common:
   title: ''
   type: Website
   url: https://circleback.ai/
+- group: commercial
+  href: https://artifacts.apis.io/circleback-ai/terms/circleback-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/circleback-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/circleback-ai/privacy/circleback-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/circleback-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/circleback-ai/compliance/circleback-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/circleback-ai-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/circleback-ai/data-license/circleback-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/circleback-ai-data-license.yml
 coverage:
   checked: '2026-11-04'
   detail: Provider documentation lists API endpoints but no machine‑readable OpenAPI, GraphQL, AsyncAPI or gRPC spec is publicly available.
@@ -236,12 +259,12 @@ overview: 'Circleback is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The Circleback catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Circleback''s developer surface includes CLI, support, changelog, engineering blog, pricing, getting-started guide, API reference, and 23 more developer resources.'
+  Circleback''s developer surface includes CLI, support, changelog, engineering blog, pricing, getting-started guide, API reference, and 27 more developer resources.'
 plans:
-- name: Circleback Ai Plans Pricing
+- name: Circleback Plans Pricing
   plan_count: 4
   slug: circleback-ai-plans-pricing
-random_paper: 2
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -256,22 +279,41 @@ rules:
     warn: 1
   slug: circleback-ai-rules
 score:
-  band: thin
-  composite: 37.4
+  band: developing
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 47.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.72
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 24.8
-    developer_ergonomics: 20.2
-    discoverability: 56.7
-    operational_transparency: 30.3
+    contract_quality: 25.4
+    developer_ergonomics: 33.3
+    discoverability: 76.7
+    operational_transparency: 45.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.7
   provenance:
     conformance: derived
     contracts:
@@ -285,24 +327,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Circleback Ai Domain Security
+  name: Circleback Domain Security
   slug: circleback-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Circleback Ai Vulnerability Disclosure
+  name: Circleback Vulnerability Disclosure
   slug: circleback-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Circleback Ai Trust Center
+  name: Circleback Trust Center
   slug: circleback-ai-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: circleback-ai

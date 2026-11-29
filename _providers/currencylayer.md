@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,26 +59,54 @@ apis:
   baseurl_source: declared
   description: Currency change (margin and percentage) analysis between two dates.
   name: Currencylayer Change API
+  phrasing_intents:
+  - id: getChange
+    intent: Get currency change between two dates
+    question: How much has the euro changed against the dollar between two dates?
+  phrasing_ops: 1
   slug: currencylayer-change-api
 - baseURL: https://api.apilayer.com/currency_data
   baseurl_source: declared
   description: On-demand currency amount conversion.
   name: Currencylayer Conversion API
+  phrasing_intents:
+  - id: convertCurrency
+    intent: Convert an amount between currencies
+    question: How do I convert US dollars to euros at today's exchange rate?
+  phrasing_ops: 1
   slug: currencylayer-conversion-api
 - baseURL: https://api.apilayer.com/currency_data
   baseurl_source: declared
   description: Real-time and historical foreign exchange rate operations.
   name: Currencylayer Rates API
+  phrasing_intents:
+  - id: getLive
+    intent: Get live exchange rates
+    question: What are the latest exchange rates for EUR and GBP?
+  - id: getHistorical
+    intent: Get historical exchange rates
+    question: What were the exchange rates on a past date?
+  phrasing_ops: 2
   slug: currencylayer-rates-api
 - baseURL: https://api.apilayer.com/currency_data
   baseurl_source: declared
   description: Discovery of supported currency symbols.
   name: Currencylayer Symbols API
+  phrasing_intents:
+  - id: listCurrencies
+    intent: List supported currencies
+    question: Which currencies does Currencylayer support?
+  phrasing_ops: 1
   slug: currencylayer-symbols-api
 - baseURL: https://api.apilayer.com/currency_data
   baseurl_source: declared
   description: Daily historical rates between two dates.
   name: Currencylayer Time Frame API
+  phrasing_intents:
+  - id: getTimeFrame
+    intent: Get daily exchange rates between two dates
+    question: Can I pull daily historical rates between two dates?
+  phrasing_ops: 1
   slug: currencylayer-time-frame-api
 artifact_total: 72
 collections:
@@ -221,6 +253,11 @@ common:
   title: APILayer MCP Server Pattern (currencylayer example)
   type: Tools
   url: https://blog.apilayer.com/how-to-turn-any-rest-api-into-an-mcp-server-for-claude-complete-2026-pillar-guide/
+- group: other
+  href: https://artifacts.apis.io/currencylayer/privacy/currencylayer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/currencylayer-privacy-policy.yml
 created: '2026-05-28'
 description: Currencylayer is a real-time and historical foreign exchange rate JSON API delivering bank-grade exchange rate data for 168 world currencies and precious metals, sourced from 15+ commercial-grade providers. The service is delivered through the APILayer marketplace under a freemium subscription model with refresh cadence ranging from hourly on Free up to 60 seconds on Enterprise tiers.
 examples:
@@ -330,13 +367,13 @@ modified: '2026-05-29'
 name: Currencylayer
 nav: Providers
 network: true
-overview: 'Currencylayer publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Change API, Conversion API, Rates API, and 2 more. Tagged areas include Foreign Exchange, Conversion, Historical Rates, Time Frame, and Change Report.
+overview: 'Currencylayer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Change API, Conversion API, Rates API, and 2 more. Tagged areas include Foreign Exchange, Conversion, Historical Rates, Time Frame, and Change Report.
 
 
   The Currencylayer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Currencylayer''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, engineering blog, and 18 more developer resources.'
+  Currencylayer''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, engineering blog, and 19 more developer resources.'
 plans:
 - name: Currencylayer Plans Pricing
   plan_count: 8
@@ -344,7 +381,7 @@ plans:
 - name: Currencylayer Price Estimates
   plan_count: 0
   slug: currencylayer-price-estimates
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Currencylayer Rate Limits
@@ -375,9 +412,20 @@ rules:
   slug: currencylayer-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 56.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.34
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
@@ -385,13 +433,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 27.3
-    contract_quality: 65.3
+    contract_quality: 73.1
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 57.0
+    operational_transparency: 4.8
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     contracts:
@@ -404,9 +452,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

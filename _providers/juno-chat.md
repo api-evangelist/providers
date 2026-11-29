@@ -16,16 +16,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.6
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Remote streamable-HTTP MCP server (serverInfo Juno Health Tools 1.1.0) with five read-only, consent-gated tools (find_symptom_words, build_health_timeline, prepare_appointment_brief, reflect_on_flare,
@@ -64,11 +68,6 @@ common:
   title: ''
   type: MCPServer
   url: mcp/juno-chat-mcp.yml
-- group: agent
-  href: https://artifacts.apis.io/juno-chat/well-known/juno-chat-well-known.yml
-  title: ''
-  type: WellKnown
-  url: well-known/juno-chat-well-known.yml
 - group: other
   href: https://artifacts.apis.io/juno-chat/hosts/juno-chat-hosts.yml
   title: ''
@@ -140,6 +139,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/juno-chat-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/juno-chat/terms/juno-chat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/juno-chat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/juno-chat/privacy/juno-chat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/juno-chat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/juno-chat/eligibility/juno-chat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/juno-chat-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/juno-chat/ai-preferences/juno-chat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/juno-chat-ai-preferences.yml
 coverage:
   checked: '2026-09-28'
   detail: The MCP server provides tool listings via JSON/event-stream but no OpenAPI or other machine‑readable contract is published.
@@ -164,27 +183,38 @@ network: true
 overview: 'Juno Chat is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Digital Health, Chronic Illness, AI Health Assistant, and Symptom Tracking.
 
 
-  Juno Chat''s developer surface includes documentation, engineering blog, signup flow, and 19 more developer resources.'
-random_paper: 17
+  Juno Chat''s developer surface includes documentation, engineering blog, signup flow, and 22 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 17.1
+  composite: 17.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 18.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.88
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 75.8
-    operational_transparency: 5.3
-  previous_composite: 16.3
+    developer_ergonomics: 11.9
+    discoverability: 76.7
+    operational_transparency: 4.8
+  previous_composite: 17.9
   provenance:
     mcp: first-party
   regulatory:
@@ -192,9 +222,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

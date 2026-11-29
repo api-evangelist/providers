@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -215,14 +219,14 @@ modified: '2026-10-06'
 name: Uncapped
 nav: Providers
 network: true
-overview: 'Uncapped publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applicants API, Applications API, Authentication API, and 2 more. Tagged areas include Company, Fintech, Lending, Embedded Finance, and Revenue-Based Financing.
+overview: 'Uncapped publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Applicants API, Applications API, Authentication API, and 2 more. Tagged areas include Company, Fintech, Lending, Embedded Finance, and Revenue-Based Financing.
 
 
   The Uncapped catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Uncapped''s developer surface includes engineering blog, authentication, documentation, getting-started guide, API reference, changelog, sandbox, and 17 more developer resources.'
-random_paper: 8
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -238,9 +242,26 @@ rules:
   slug: uncapped-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.69
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -250,11 +271,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 60.8
+    contract_quality: 62.6
     developer_ergonomics: 23.2
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 32.6
+    operational_transparency: 38.1
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -270,9 +291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

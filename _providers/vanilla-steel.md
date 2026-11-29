@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -96,6 +100,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/vanilla-steel-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/vanilla-steel/terms/vanilla-steel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vanilla-steel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vanilla-steel/privacy/vanilla-steel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vanilla-steel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vanilla-steel/eligibility/vanilla-steel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vanilla-steel-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vanilla-steel/ai-preferences/vanilla-steel-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vanilla-steel-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vanilla-steel/data-license/vanilla-steel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vanilla-steel-data-license.yml
 created: '2026-07-17'
 description: Vanilla Steel is a Berlin-based B2B steel trading platform (Vanilla Steel GmbH, backed by seedcamp) that matches European steel buyers and sellers, arranges financing, and manages logistics end-to-end, connecting 500+ European suppliers with 5,000+ buyers and sellers and returning a best offer within 48 hours from a single format-agnostic request. Its SaaS products — the RFQ Classifier Outlook add-in, the RFQ Extractor OAuth mailbox-ingestion service for Microsoft 365 and Gmail, and the Quoting App — use AI to turn inbound Requests for Quotation into structured trading workflows. Vanilla Steel publishes no public developer API.
 image: https://cdn.prod.website-files.com/675269acd09605f5a8107201/6757b240ba8e952843e01281_Opengraph.png
@@ -105,12 +134,23 @@ name: Vanilla Steel
 nav: Providers
 network: true
 overview: Vanilla Steel is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Steel, Metals, Marketplace, and Trading.
-random_paper: 9
+random_paper: 3
 score:
   band: emerging
-  composite: 15.9
+  composite: 19.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 20.6
+      score: 32.4
+      weight: 0.15
+    base: 18.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.87
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -118,12 +158,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 55.4
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -132,7 +172,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 15.9
+  previous_composite: 19.9
   provenance:
     conformance: first-party
   regulatory:
@@ -144,9 +184,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 26.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

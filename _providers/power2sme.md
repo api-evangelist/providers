@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,16 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-11-06'
+  score: 18.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.power2sme.com/api/ws/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: ''
   name: Power2SME Bank Master API
   slug: power2sme-bank-master-api
@@ -55,11 +60,13 @@ apis:
   slug: power2sme-customer-contact-api
 - baseURL: https://api.power2sme.com/api/ws/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: ''
   name: Power2SME Email Verification API
   slug: power2sme-email-verification-api
 - baseURL: https://api.power2sme.com/api/ws/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: ''
   name: Power2SME Employee Login API
   slug: power2sme-employee-login-api
@@ -75,11 +82,13 @@ apis:
   slug: power2sme-general-mobile-otp-service-by-template-api
 - baseURL: https://api.power2sme.com/api/ws/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: ''
   name: Power2SME Holiday Calendar API
   slug: power2sme-holiday-calendar-api
 - baseURL: https://api.power2sme.com/api/ws/v4
   baseurl_source: declared
+  conformant_ops: 1
   description: ''
   name: Power2SME Location Master API
   slug: power2sme-location-master-api
@@ -105,21 +114,25 @@ apis:
   slug: power2sme-notification-service-api
 - baseURL: https://api.power2sme.com/api/ws/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: ''
   name: Power2SME P2S RPT API
   slug: power2sme-p2s-rpt-api
 - baseURL: https://api.power2sme.com/api/ws/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: ''
   name: Power2SME SKU Navision API
   slug: power2sme-sku-navision-api
 - baseURL: https://api.power2sme.com/api/ws/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: ''
   name: Power2SME SKU's information API
   slug: power2sme-sku-s-information-api
 - baseURL: https://api.power2sme.com/api/ws/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: ''
   name: Power2SME Static information API
   slug: power2sme-static-information-api
@@ -232,6 +245,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/power2sme-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/power2sme/terms/power2sme-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/power2sme-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/power2sme/privacy/power2sme-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/power2sme-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/power2sme/eligibility/power2sme-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/power2sme-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/power2sme/ai-preferences/power2sme-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/power2sme-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/power2sme/data-license/power2sme-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/power2sme-data-license.yml
 created: '2026-07-17'
 description: Power2SME operates "India's First Buying Club for SMEs" — a B2B raw-materials procurement and SME-financing platform that aggregates demand from small and medium enterprises to secure better pricing and access to working capital. The company exposes a public version 4 platform API (POWER2SME API) covering SME onboarding (Sign Up, Sign In, OTP verification, TrueCaller), password lifecycle, SKU and catalog master data, bank/location/entity reference masters, credit and holiday-calendar utilities, and email/SMS notification services. Surfaced as a portfolio company of Accel and enriched into the API Evangelist network from its live Swagger 2.0 documentation.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/power2sme.png
@@ -240,14 +278,14 @@ modified: '2026-07-20'
 name: Power2SME
 nav: Providers
 network: true
-overview: 'Power2SME publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bank Master API, Customer Contact API, Email Verification API, and 14 more. Tagged areas include Company, Marketplace, Small Business, Procurement, and India.
+overview: 'Power2SME publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Bank Master API, Customer Contact API, Email Verification API, and 14 more. Tagged areas include Company, Marketplace, Small Business, Procurement, and India.
 
 
   The Power2SME catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Power2SME''s developer surface includes documentation, API reference, authentication, and 8 more developer resources.'
-random_paper: 20
+  Power2SME''s developer surface includes documentation, API reference, authentication, and 13 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -262,10 +300,27 @@ rules:
     warn: 6
   slug: power2sme-rules
 score:
-  band: emerging
-  composite: 24.8
+  band: thin
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.84
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -273,9 +328,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 41.1
+    contract_quality: 44.7
     developer_ergonomics: 30.4
     discoverability: 73.2
     operational_transparency: 0.0
@@ -286,7 +341,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 24.8
+  previous_composite: 27.8
   provenance:
     conformance: derived
     contracts:
@@ -301,9 +356,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -311,11 +366,11 @@ score:
 screenshot: https://apis.io/screenshots/power2sme/power2sme-2026-09-02T151843.png
 security:
 - kind: authentication
-  name: Power2Sme Authentication
+  name: Power2SME Authentication
   slug: power2sme-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Power2Sme Domain Security
+  name: Power2SME Domain Security
   slug: power2sme-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

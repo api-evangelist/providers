@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -310,6 +314,16 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/elastic
+- group: other
+  href: https://artifacts.apis.io/elasticsearch/privacy/elasticsearch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elasticsearch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elasticsearch/compliance/elasticsearch-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/elasticsearch-compliance.yml
 created: '2024-01-01'
 description: Elasticsearch is an open source search and analytics engine for all types of data, including textual, numerical, geospatial, structured, and unstructured. It provides a RESTful API for indexing, searching, and managing data, with powerful aggregation capabilities and real-time analytics at scale.
 features:
@@ -343,18 +357,18 @@ modified: '2026-06-20'
 name: Elasticsearch
 nav: Providers
 network: true
-overview: 'Elasticsearch publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cat API, Cluster API, Document API, and 2 more. Tagged areas include Analytics, Database, Full-Text Search, NoSQL, and Search.
+overview: 'Elasticsearch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Cat API, Cluster API, Document API, and 2 more. Tagged areas include Analytics, Database, Full-Text Search, NoSQL, and Search.
 
 
   The Elasticsearch catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Elasticsearch''s developer surface includes changelog, CLI, authentication, documentation, getting-started guide, engineering blog, pricing, and 33 more developer resources.'
+  Elasticsearch''s developer surface includes changelog, CLI, authentication, documentation, getting-started guide, engineering blog, pricing, and 35 more developer resources.'
 plans:
 - name: Elasticsearch Plans Pricing
   plan_count: 0
   slug: elasticsearch-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Elasticsearch Rate Limits
@@ -374,9 +388,26 @@ rules:
   slug: elasticsearch-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 44.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.34
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 38.5
     catalog_earned_first_party: 0.0
     catalog_gap: 76.5
@@ -384,13 +415,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 42.2
+    contract_quality: 48.0
     developer_ergonomics: 47.6
     discoverability: 63.3
-    operational_transparency: 50.0
-  previous_composite: 42.6
+    operational_transparency: 47.6
+  previous_composite: 44.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -406,8 +437,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -1,77 +1,75 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Paid · Self-serve signup
-  onboarding: self-serve
+  confidence: high
+  label: Paid
+  onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
-  human_in_the_loop: 0
+- acting_count: 108
+  human_in_the_loop: 1
   name: Google Cloud Security Command Center Agentic Access
-  operation_count: 7
+  operation_count: 208
   slug: google-cloud-security-command-center-agentic-access
-  summary_line: 7 operations · 3 acting
-api_count: 1
+  summary_line: 208 operations · 108 acting · 1 human-in-the-loop
+api_count: 5
 apis:
 - baseURL: https://securitycenter.googleapis.com
   baseurl_source: declared
-  description: Operations for listing and managing cloud assets
-  name: Google Cloud Security Command Center Assets API
-  slug: google-cloud-security-command-center-assets-api
+  description: The Folders API from Google Cloud Security Command Center — 31 operation(s) for folders.
+  name: Google Cloud Security Command Center Folders API
+  slug: google-cloud-security-command-center-folders-api
 - baseURL: https://securitycenter.googleapis.com
   baseurl_source: declared
-  description: Operations for managing security findings
-  name: Google Cloud Security Command Center Findings API
-  slug: google-cloud-security-command-center-findings-api
+  description: The Organizations API from Google Cloud Security Command Center — 68 operation(s) for organizations.
+  name: Google Cloud Security Command Center Organizations API
+  slug: google-cloud-security-command-center-organizations-api
 - baseURL: https://securitycenter.googleapis.com
   baseurl_source: declared
-  description: Operations for managing notification configurations
-  name: Google Cloud Security Command Center NotificationConfigs API
-  slug: google-cloud-security-command-center-notificationconfigs-api
-- baseURL: https://securitycenter.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing security sources
-  name: Google Cloud Security Command Center Sources API
-  slug: google-cloud-security-command-center-sources-api
-artifact_total: 24
+  description: The Projects API from Google Cloud Security Command Center — 41 operation(s) for projects.
+  name: Google Cloud Security Command Center Projects API
+  slug: google-cloud-security-command-center-projects-api
+artifact_total: 44
 collections:
 - collection_type: postman
   name: Google Cloud Security Command Center Assets API
@@ -101,6 +99,112 @@ collections:
   name: Google Cloud Security Command Center API
   slug: open-security-command-center-api
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1708942444:1794450195930550
+- group: design
+  href: https://artifacts.apis.io/google-cloud-security-command-center/rules/google-cloud-security-command-center-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-security-command-center-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-security-command-center/rules/google-cloud-security-command-center-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-security-command-center-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-security-command-center/vocabulary/google-cloud-security-command-center-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-security-command-center-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-security-command-center/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-security-command-center/data-model/google-cloud-security-command-center-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-security-command-center-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-security-command-center/cli/google-cloud-security-command-center-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-security-command-center-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-security-command-center/changelog/google-cloud-security-command-center-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-security-command-center-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-security-command-center/conventions/google-cloud-security-command-center-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-security-command-center-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://cloud.google.com/feeds/scc-release-notes.xml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-security-command-center/lifecycle/google-cloud-security-command-center-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-security-command-center-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-security-command-center/errors/google-cloud-security-command-center-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-security-command-center-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-security-command-center/conformance/google-cloud-security-command-center-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-security-command-center-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-security-command-center/llms/google-cloud-security-command-center-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-security-command-center-llms.txt
+- group: build
+  href: https://artifacts.apis.io/google-cloud-security-command-center/mcp/google-cloud-security-command-center-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/google-cloud-security-command-center-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-security-command-center/mcp/google-cloud-security-command-center-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/google-cloud-security-command-center-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-security-command-center/well-known/google-cloud-security-command-center-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-security-command-center-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-security-command-center/hosts/google-cloud-security-command-center-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-security-command-center-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-security-command-center/packages/google-cloud-security-command-center-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-security-command-center-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-security-command-center/packages/google-cloud-security-command-center-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-security-command-center-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-security-command-center/plans/google-cloud-security-command-center-plans-pricing.yml
   title: ''
@@ -124,7 +228,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://cloud.google.com/security-command-center
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -203,6 +307,21 @@ common:
   title: ''
   type: Blog
   url: https://cloud.google.com/feeds/scc-release-notes.xml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-security-command-center/terms/google-cloud-security-command-center-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-security-command-center-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-security-command-center/eligibility/google-cloud-security-command-center-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-security-command-center-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-security-command-center/data-license/google-cloud-security-command-center-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-security-command-center-data-license.yml
 created: '2026-03-13'
 description: Google Cloud Security Command Center (SCC) is a security and risk management platform for Google Cloud that helps organizations identify misconfigurations, vulnerabilities, and threats across their cloud assets. It provides centralized visibility into cloud resources, security findings, and compliance status, enabling security teams to detect, investigate, and respond to threats.
 finops:
@@ -215,33 +334,88 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-security-command-center.png
 json_schemas:
+- name: EffectiveEventThreatDetectionCustomModule
+  property_count: 7
+  slug: google-cloud-security-command-center-effective-event-threat-detection-custom-module
+- name: EventThreatDetectionCustomModule
+  property_count: 10
+  slug: google-cloud-security-command-center-event-threat-detection-custom-module
 - name: Google Cloud Security Command Center Finding
   property_count: 12
   slug: google-cloud-security-command-center-finding
+- name: GoogleCloudSecuritycenterV1ExternalSystem
+  property_count: 11
+  slug: google-cloud-security-command-center-google-cloud-securitycenter-v1-external-system
+- name: GoogleCloudSecuritycenterV1MuteConfig
+  property_count: 9
+  slug: google-cloud-security-command-center-google-cloud-securitycenter-v1-mute-config
+- name: GoogleCloudSecuritycenterV1ResourceValueConfig
+  property_count: 11
+  slug: google-cloud-security-command-center-google-cloud-securitycenter-v1-resource-value-config
+- name: GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule
+  property_count: 8
+  slug: google-cloud-security-command-center-google-cloud-securitycenter-v1-security-health-analytics-custom-module
+- name: ListCrawledUrlsResponse
+  property_count: 2
+  slug: google-cloud-security-command-center-list-crawled-urls-response
+- name: ListFindingsResponse
+  property_count: 2
+  slug: google-cloud-security-command-center-list-findings-response
+- name: ListScanConfigsResponse
+  property_count: 2
+  slug: google-cloud-security-command-center-list-scan-configs-response
+- name: Location
+  property_count: 5
+  slug: google-cloud-security-command-center-location
+- name: Operation
+  property_count: 5
+  slug: google-cloud-security-command-center-operation
+- name: PostureDeployment
+  property_count: 15
+  slug: google-cloud-security-command-center-posture-deployment
+- name: Posture
+  property_count: 11
+  slug: google-cloud-security-command-center-posture
+- name: PostureTemplate
+  property_count: 6
+  slug: google-cloud-security-command-center-posture-template
+- name: Report
+  property_count: 4
+  slug: google-cloud-security-command-center-report
+- name: ScanConfig
+  property_count: 15
+  slug: google-cloud-security-command-center-scan-config
+- name: ScanRun
+  property_count: 11
+  slug: google-cloud-security-command-center-scan-run
 jsonld:
 - class_count: 0
   name: Google Cloud Security Command Center Context
   property_count: 4
   slug: google-cloud-security-command-center-context
 layout: provider
-modified: '2026-05-19'
+mcp_servers:
+- description: MCP server requiring OAuth; 6 tools listed.
+  name: Google Cloud Security Command Center MCP server
+  slug: google-cloud-security-command-center-mcp-server
+modified: '2026-11-11'
 name: Google Cloud Security Command Center
 nav: Providers
 network: true
-overview: 'Google Cloud Security Command Center publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Findings API, NotificationConfigs API, and 1 more. Tagged areas include Cloud Security, Compliance, Risk Management, Security, and Threat Detection.
+overview: 'Google Cloud Security Command Center publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Folders API, Organizations API, and Projects API. Tagged areas include Cloud Security, Compliance, Risk Management, Security, and Threat Detection.
 
 
-  The Google Cloud Security Command Center catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Security Command Center catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Security Command Center''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, engineering blog, and 16 more developer resources.'
+  Google Cloud Security Command Center''s developer surface includes sandbox, CLI, changelog, authentication, developer portal, getting-started guide, documentation, and 41 more developer resources.'
 plans:
 - name: Google Cloud Security Command Center Plans Pricing
   plan_count: 17
   slug: google-cloud-security-command-center-plans-pricing
-random_paper: 16
+random_paper: 2
 rate_limits:
-- limit_count: 5
+- limit_count: 3
   name: Google Cloud Security Command Center Rate Limits
   slug: google-cloud-security-command-center-rate-limits
 rules:
@@ -256,45 +430,77 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-security-command-center-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Google Cloud Security Command Center API Rules
+  rule_count: 62
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 5
+  slug: google-cloud-security-command-center-rules
 scopes:
 - name: Google Cloud Security Command Center Scopes
-  scope_count: 1
+  scope_count: 2
   slug: google-cloud-security-command-center-scopes
-  summary_line: 1 scope · authorizationCode
+  summary_line: 2 scopes · authorizationCode
 score:
-  band: strong
-  composite: 54.3
+  band: exemplar
+  composite: 70.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.44
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 68.7
-    catalog_earned_first_party: 12.0
-    catalog_gap: 46.4
+    artifact_dirs: 44
+    catalog_earned: 86.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 56.7
-    developer_ergonomics: 51.2
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 54.3
+    access_clarity: 76.6
+    contract_governance: 22.0
+    contract_quality: 66.6
+    developer_ergonomics: 74.4
+    discoverability: 76.7
+    operational_transparency: 78.6
+  previous_composite: 70.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
+      marker_coverage: 37.5
+      total: 8
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -304,7 +510,7 @@ security:
 - kind: authentication
   name: Google Cloud Security Command Center Authentication
   slug: google-cloud-security-command-center-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Cloud Security Command Center Domain Security
   slug: google-cloud-security-command-center-domain-security
@@ -313,6 +519,12 @@ security:
   name: Google Cloud Security Command Center Vulnerability Disclosure
   slug: google-cloud-security-command-center-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: resolve-finding
+  slug: google-cloud-security-command-center-resolve-finding
+- name: triage-findings
+  slug: google-cloud-security-command-center-triage-findings
 slug: google-cloud-security-command-center
 tags:
 - Cloud Security
@@ -321,5 +533,5 @@ tags:
 - Security
 - Threat Detection
 - Vulnerability Management
-website: https://www.google.com/
+website: https://cloud.google.com/security-command-center
 ---

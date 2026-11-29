@@ -20,35 +20,40 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Tsinghua Agentic Access
-  operation_count: 4
+  name: Tsinghua University Agentic Access
+  operation_count: 5
   slug: tsinghua-agentic-access
-  summary_line: 4 operations
+  summary_line: 5 operations
 api_count: 3
 apis:
 - baseURL: https://mirrors.tuna.tsinghua.edu.cn
   baseurl_source: declared
+  conformant_ops: 1
   description: 'The TUNA open-source software mirror is the one surface Tsinghua publishes that behaves like a public API. It is operated by TUNA (Tsinghua University TUNA Association), a student association, on the '
   name: Tsinghua University TUNA Open Source Mirror
   slug: tsinghua-mirror-status-api
@@ -176,18 +181,23 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/tsinghua/data-license/tsinghua-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tsinghua-data-license.yml
 created: '2026-06-03'
 description: 'Tsinghua University (清华大学) is a public national research university in Beijing, China, a member of the C9 League and the Double First-Class construction programme, and one of the highest-ranked universities in Asia. Its programmable footprint is small, real, and almost entirely invisible from outside the campus network. Tsinghua operates no developer portal, no open data portal and no API key issuance of any kind: api.tsinghua.edu.cn, open.tsinghua.edu.cn and data.tsinghua.edu.cn do not resolve. Every system the university runs for its own community — the learning platform (learn.tsinghua.edu.cn), course registration (zhjwxk.cic.tsinghua.edu.cn), the institutional GitLab (git.tsinghua.edu.cn), Tsinghua Cloud (cloud.tsinghua.edu.cn), the information portal and the campus card — terminates at one electronic identity service, id.tsinghua.edu.cn, and is unreachable without institutional affiliation. What Tsinghua does publish, unauthenticated and machine-readable, is three things,
   and all three are the institution''s own rather than a vendor''s. First, the TUNA open-source mirror (mirrors.tuna.tsinghua.edu.cn), run by the student TUNA association on the university''s own domain and infrastructure, which serves two live JSON documents: the tunasync synchronization status of every mirrored repository, and a catalog of the installable images for 66 distributions, font collections and applications. Second, and more consequential for a university, Tsinghua runs its own Shibboleth Identity Provider at idp.tsinghua.edu.cn and publishes SAML 2.0 federation metadata about it — entityID https://idp.tsinghua.edu.cn/idp/shibboleth, shibmd:Scope tsinghua.edu.cn — with every SingleSignOnService and SingleLogoutService location resolving to a Tsinghua host rather than to a federation vendor. Third, the university library holds a DataCite direct membership in its own name (symbol TSINGHUA, joined 2016) under which 194 DOIs are registered on prefix 10.23650, resolving to datacite.lib.tsinghua.edu.cn.
   Two honest qualifications belong in this description. The DOI landing-page host completes TCP and TLS but returns nothing to an HTTP GET after 60 seconds from outside China, so those 194 DOIs are registered but unresolvable from here. And the mirror''s edge answers HTTP 403 to requests carrying a desktop-browser User-Agent while answering the same request 200 for a plain tool User-Agent — the inverse of the usual bot filter, and enough to lock out any agent that spoofs a browser. Notably, Tsinghua holds no Figshare, Elsevier Pure, Symplectic, Ex Libris or Dataverse tenancy that could be found: unlike most of this cohort, there is no vendor contract masquerading as this institution''s engineering. Tsinghua research groups (THUDM, THUNLP, THUML, TUNA) publish substantial open-source code on GitHub, but those are project repositories, not an institutional API programme, and they are recorded as pointers rather than as surfaces.'
 examples:
 - key_count: 2
-  name: Tsinghua Getmirrorisocatalog Example
+  name: Tsinghua University Getmirrorisocatalog Example
   slug: tsinghua-getMirrorIsoCatalog-example
 finops:
 - has_sources: true
   method: derived
-  name: Tsinghua Finops
+  name: Tsinghua University Finops
   primary_unit: ''
   service_category: Education
   slug: tsinghua-finops
@@ -201,7 +211,7 @@ json_schemas:
   property_count: 13
   slug: tsinghua-mirror-status
 json_structures:
-- name: Tsinghua Mirror Status Structure
+- name: Tsinghua University Mirror Status Structure
   property_count: 13
   slug: tsinghua-mirror-status-structure
 jsonld:
@@ -214,21 +224,21 @@ modified: '2026-08-19'
 name: Tsinghua University
 nav: Providers
 network: true
-overview: 'Tsinghua University publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including TUNA Open Source Mirror, Identity Provider — SAML 2.0 Federation Metadata, and 2 more. Tagged areas include Education, Higher Education, University, China, and Beijing.
+overview: 'Tsinghua University publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including TUNA Open Source Mirror, Identity Provider — SAML 2.0 Federation Metadata, and 2 more. Tagged areas include Education, Higher Education, University, China, and Beijing.
 
 
   The Tsinghua University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tsinghua University''s developer surface includes GitHub presence, documentation, authentication, and 21 more developer resources.'
+  Tsinghua University''s developer surface includes GitHub presence, documentation, authentication, and 22 more developer resources.'
 plans:
-- name: Tsinghua Plans Pricing
+- name: Tsinghua University Plans Pricing
   plan_count: 2
   slug: tsinghua-plans-pricing
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Tsinghua Rate Limits
+  name: Tsinghua University Rate Limits
   slug: tsinghua-rate-limits
 rules:
 - authorship: generated
@@ -256,9 +266,20 @@ rules:
   slug: tsinghua-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 35.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.67
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 73.8
     catalog_earned_first_party: 16.0
     catalog_gap: 41.3
@@ -266,12 +287,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 19.1
     contract_governance: 17.4
-    contract_quality: 60.0
+    contract_quality: 65.1
     developer_ergonomics: 21.4
     discoverability: 62.5
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -279,7 +300,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 35.0
+  previous_composite: 34.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -293,9 +314,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -304,11 +325,11 @@ score:
 screenshot: https://apis.io/screenshots/tsinghua/tsinghua-2026-06-20T195921.png
 security:
 - kind: authentication
-  name: Tsinghua Authentication
+  name: Tsinghua University Authentication
   slug: tsinghua-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Tsinghua Domain Security
+  name: Tsinghua University Domain Security
   slug: tsinghua-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tsinghua

@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,62 +11,57 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: derived
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
-  human_in_the_loop: 0
+- acting_count: 87
+  human_in_the_loop: 2
   name: Google Cloud Dataproc Agentic Access
-  operation_count: 12
+  operation_count: 180
   slug: google-cloud-dataproc-agentic-access
-  summary_line: 12 operations · 7 acting
-api_count: 1
+  summary_line: 180 operations · 87 acting · 2 human-in-the-loop
+api_count: 2
 apis:
-- baseURL: https://dataproc.googleapis.com/v1
+- baseURL: https://dataproc.googleapis.com
   baseurl_source: declared
-  description: Operations on Dataproc clusters
-  name: Google Cloud Dataproc Clusters API
-  slug: google-cloud-dataproc-clusters-api
-- baseURL: https://dataproc.googleapis.com/v1
-  baseurl_source: declared
-  description: Operations on Dataproc jobs
-  name: Google Cloud Dataproc Jobs API
-  slug: google-cloud-dataproc-jobs-api
-- baseURL: https://dataproc.googleapis.com/v1
-  baseurl_source: declared
-  description: Operations on workflow templates
-  name: Google Cloud Dataproc Workflow Templates API
-  slug: google-cloud-dataproc-workflow-templates-api
-artifact_total: 21
+  description: The Projects API from Google Cloud Dataproc — 143 operation(s) for projects.
+  name: Google Cloud Dataproc Projects API
+  slug: google-cloud-dataproc-projects-api
+artifact_total: 33
 collections:
 - collection_type: postman
   name: Google Cloud Dataproc Clusters API
@@ -90,6 +85,112 @@ collections:
   name: Google Cloud Dataproc Clusters WorkflowTemplates API
   slug: open-google-cloud-dataproc-workflowtemplates-api
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataproc/rules/google-cloud-dataproc-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-dataproc-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataproc/rules/google-cloud-dataproc-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-dataproc-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataproc/vocabulary/google-cloud-dataproc-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-dataproc-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-dataproc/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataproc/data-model/google-cloud-dataproc-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-dataproc-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-dataproc/cli/google-cloud-dataproc-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-dataproc-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-dataproc/changelog/google-cloud-dataproc-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-dataproc-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataproc/conventions/google-cloud-dataproc-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/google-cloud-dataproc-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataproc/conventions/google-cloud-dataproc-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-dataproc-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://cloud.google.com/dataproc/docs/concepts/versioning/dataproc-version-clusters
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataproc/lifecycle/google-cloud-dataproc-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-dataproc-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataproc/errors/google-cloud-dataproc-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-dataproc-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataproc/conformance/google-cloud-dataproc-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-dataproc-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-dataproc/llms/google-cloud-dataproc-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-dataproc-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-dataproc/well-known/google-cloud-dataproc-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-dataproc-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-dataproc/well-known/google-cloud-dataproc-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-dataproc-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-dataproc/hosts/google-cloud-dataproc-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-dataproc-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-dataproc/packages/google-cloud-dataproc-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-dataproc-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-dataproc/packages/google-cloud-dataproc-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-dataproc-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S322151389:1794446619128046
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-dataproc/plans/google-cloud-dataproc-plans-pricing.yml
   title: ''
@@ -188,6 +289,26 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-dataproc-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-dataproc/terms/google-cloud-dataproc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-dataproc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-dataproc/eligibility/google-cloud-dataproc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-dataproc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-cloud-dataproc/ai-preferences/google-cloud-dataproc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-cloud-dataproc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-dataproc/data-license/google-cloud-dataproc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-dataproc-data-license.yml
 created: '2026-03-13'
 description: Google Cloud Dataproc is a fully managed and highly scalable service for running Apache Spark, Apache Hadoop, Apache Flink, Presto, and other open-source data processing frameworks. It enables batch processing, querying, streaming, and machine learning use cases with cluster management that takes seconds instead of minutes, along with per-second billing and autoscaling capabilities.
 finops:
@@ -203,6 +324,39 @@ json_schemas:
 - name: Google Cloud Dataproc Cluster
   property_count: 6
   slug: cluster
+- name: Batch
+  property_count: 18
+  slug: google-cloud-dataproc-batch
+- name: Cluster
+  property_count: 9
+  slug: google-cloud-dataproc-cluster
+- name: Federation
+  property_count: 11
+  slug: google-cloud-dataproc-federation
+- name: Job
+  property_count: 22
+  slug: google-cloud-dataproc-job
+- name: MigrationExecution
+  property_count: 7
+  slug: google-cloud-dataproc-migration-execution
+- name: Operation
+  property_count: 5
+  slug: google-cloud-dataproc-operation
+- name: Policy
+  property_count: 3
+  slug: google-cloud-dataproc-policy
+- name: RestoreServiceRequest
+  property_count: 4
+  slug: google-cloud-dataproc-restore-service-request
+- name: Service
+  property_count: 26
+  slug: google-cloud-dataproc-service
+- name: Session
+  property_count: 16
+  slug: google-cloud-dataproc-session
+- name: WorkflowTemplate
+  property_count: 11
+  slug: google-cloud-dataproc-workflow-template
 jsonld:
 - class_count: 21
   name: Google Cloud Dataproc Context
@@ -213,20 +367,20 @@ modified: '2026-05-19'
 name: Google Cloud Dataproc
 nav: Providers
 network: true
-overview: 'Google Cloud Dataproc publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Clusters API, Jobs API, and Workflow Templates API. Tagged areas include Big Data, Data Processing, Google Cloud, Hadoop, and Spark.
+overview: 'Google Cloud Dataproc publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Projects API. Tagged areas include Big Data, Data Processing, Google Cloud, Hadoop, and Spark.
 
 
-  The Google Cloud Dataproc catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Dataproc catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Dataproc''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 16 more developer resources.'
+  Google Cloud Dataproc''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, getting-started guide, documentation, and 41 more developer resources.'
 plans:
 - name: Google Cloud Dataproc Plans Pricing
   plan_count: 14
   slug: google-cloud-dataproc-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
-- limit_count: 5
+- limit_count: 9
   name: Google Cloud Dataproc Rate Limits
   slug: google-cloud-dataproc-rate-limits
 rules:
@@ -241,45 +395,76 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-dataproc-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Google Cloud Dataproc API Rules
+  rule_count: 64
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 8
+  slug: google-cloud-dataproc-rules
 scopes:
 - name: Google Cloud Dataproc Scopes
-  scope_count: 1
+  scope_count: 3
   slug: google-cloud-dataproc-scopes
-  summary_line: 1 scope · authorizationCode
+  summary_line: 3 scopes · authorizationCode
 score:
-  band: strong
-  composite: 54.3
+  band: exemplar
+  composite: 72.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.42
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 71.7
-    catalog_earned_first_party: 12.0
-    catalog_gap: 43.4
+    artifact_dirs: 44
+    catalog_earned: 86.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 58.7
-    developer_ergonomics: 48.8
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 54.3
+    access_clarity: 78.7
+    contract_governance: 22.0
+    contract_quality: 71.9
+    developer_ergonomics: 72.0
+    discoverability: 83.9
+    operational_transparency: 78.6
+  previous_composite: 72.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 20.0
+      total: 5
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -289,7 +474,7 @@ security:
 - kind: authentication
   name: Google Cloud Dataproc Authentication
   slug: google-cloud-dataproc-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Cloud Dataproc Domain Security
   slug: google-cloud-dataproc-domain-security
@@ -298,6 +483,12 @@ security:
   name: Google Cloud Dataproc Vulnerability Disclosure
   slug: google-cloud-dataproc-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: cluster-job
+  slug: google-cloud-dataproc-cluster-job
+- name: run-spark-batch
+  slug: google-cloud-dataproc-run-spark-batch
 slug: google-cloud-dataproc
 tags:
 - Big Data

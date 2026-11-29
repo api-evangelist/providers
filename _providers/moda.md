@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 12.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: HTTP ingestion API for sending LLM/agent conversation events to Moda. Accepts batched events (conversation_id, role, message, plus token/model/trace metadata) over a single POST endpoint, authenticate
@@ -170,6 +174,26 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/moda-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/moda/terms/moda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moda-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moda/privacy/moda-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moda-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moda/eligibility/moda-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moda-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/moda/data-license/moda-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moda-data-license.yml
 created: '2026-07-17'
 description: Moda is a continual-learning and observability layer for AI agents and LLM-native software, built by ModaLabs (YC W26, San Francisco). It turns production agent traces into validated improvements to the agent harness (prompts, tools, workflows, retrieval, memory, evals) rather than the model weights. The platform ingests conversations via a lightweight SDK plus OpenTelemetry/OTLP intake, then provides intent discovery, behavioral failure detection, tool-call failure taxonomies, frustration root-cause attribution, and prompt management. Moda exposes an HTTP ingestion API, a read-only Data API for analytics, first-party Python and TypeScript SDKs, a CLI, a production MCP server, and Claude Code skills so teams and agents can query and act on their agent analytics.
 image: https://avatars.githubusercontent.com/u/242691421?v=4
@@ -185,13 +209,24 @@ network: true
 overview: 'Moda is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Agents, LLM Observability, Agent Analytics, and Continual Learning.
 
 
-  Moda''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, pricing, support, and 20 more developer resources.'
-random_paper: 9
+  Moda''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, pricing, support, and 24 more developer resources.'
+random_paper: 1
 score:
   band: thin
-  composite: 35.7
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 36.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.01
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -199,13 +234,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 78.6
     discoverability: 63.3
-    operational_transparency: 18.4
-  previous_composite: 35.7
+    operational_transparency: 19.0
+  previous_composite: 37.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -215,9 +250,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

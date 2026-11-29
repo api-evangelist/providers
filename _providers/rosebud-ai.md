@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -71,6 +75,31 @@ common:
   title: ''
   type: Engineering
   url: https://rosebud.ai/engineering
+- group: commercial
+  href: https://artifacts.apis.io/rosebud-ai/terms/rosebud-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rosebud-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rosebud-ai/privacy/rosebud-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rosebud-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rosebud-ai/eligibility/rosebud-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rosebud-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rosebud-ai/ai-preferences/rosebud-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rosebud-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rosebud-ai/data-license/rosebud-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rosebud-ai-data-license.yml
 created: '2026-07-17'
 description: Rosebud AI is an AI-powered game creation platform that lets anyone build and deploy playable 3D games and interactive worlds from natural-language prompts, a workflow the company calls "Vibe Coding" — you describe scenes, rules, and behaviors and an AI assistant named "Rosie" writes and applies the underlying JavaScript. The platform runs on a custom engine designed for AI-era game development, featuring deterministic WASM-based physics, native real-time multiplayer, instant link-based sharing, and a built-in "Juice API" for camera effects, particle systems, and spatial audio. Founded in 2019 in San Francisco by CEO Lisha Li (Ph.D. in machine learning, UC Berkeley), Rosebud AI is backed by a16z. As of this enrichment pass the company ships a hosted consumer product and publishes no public developer API, OpenAPI/AsyncAPI specification, SDK packages, MCP server, or developer portal.
 image: https://rosebud.ai/_next/static/media/rosebud-og-img.1yqlqo5pvhv8-.jpg
@@ -82,25 +111,36 @@ network: true
 overview: 'Rosebud AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Game Development, Game Creation, and No-Code.
 
 
-  Rosebud AI''s developer surface includes engineering blog, pricing, support, and 5 more developer resources.'
-random_paper: 19
+  Rosebud AI''s developer surface includes engineering blog, pricing, support, and 10 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 11.0
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 15.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.45
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -108,15 +148,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 8.9
+  previous_composite: 13.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 7.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

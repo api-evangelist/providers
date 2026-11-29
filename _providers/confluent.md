@@ -27,31 +27,35 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.2
-  scored_at: '2026-11-06'
+  score: 47.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 265
-  human_in_the_loop: 5
+- acting_count: 317
+  human_in_the_loop: 6
   name: Confluent Agentic Access
-  operation_count: 528
+  operation_count: 624
   slug: confluent-agentic-access
-  summary_line: 528 operations · 265 acting · 5 human-in-the-loop
+  summary_line: 624 operations · 317 acting · 6 human-in-the-loop
 api_count: 7
 apis:
 - description: Stream, connect, process, and govern your data with an all-in-one, real-time platform from the pioneer in data streaming. Build faster, scale smarter, and turn data chaos into instantly accessible and
@@ -2376,8 +2380,8 @@ apis:
     question: How do I switch a user between SSO and password login?
   phrasing_ops: 5
   slug: confluent-users-iam-v2-api
-- baseURL: https://api.confluent.cloud
-  baseurl_source: declared
+- baseURL: https://api.telemetry.confluent.cloud
+  baseurl_source: contract
   description: '![generally-available](https://img.shields.io/badge/Lifecycle%20Stage-Generally%20Available-%230074A2) Version 2 of the Metrics API adds the ability to query metrics for Kafka Connect, ksqlDB, and Sch'
   name: Confluent Version 2 API
   phrasing_intents:
@@ -2418,126 +2422,419 @@ apis:
   baseurl_source: declared
   description: The Associations API from Confluent — 4 operation(s) for associations.
   name: Confluent Associations API
+  phrasing_intents:
+  - id: createAssociation
+    intent: Create an association between resources
+    question: How do I associate a subject with a schema registry resource?
+  - id: getAssociationsByResourceId
+    intent: List associations for a resource
+    question: Which associations point to a given resource ID?
+  - id: createOrUpdateAssociation
+    intent: Create or replace associations on a resource
+    question: How do I set associations on a resource in one call?
+  - id: deleteAssociations
+    intent: Delete associations from a resource
+    question: How do I remove associations from a resource?
+  - id: getAssociationsByResourceName
+    intent: List associations for a resource by name
+    question: Which associations reference a resource by its name and namespace?
+  - id: getAssociationsBySubject
+    intent: List associations for a subject
+    question: What resources are associated with a given subject?
+  phrasing_ops: 6
   slug: confluent-associations-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: The Associations:batch API from Confluent — 1 operation(s) for associations:batch.
   name: Confluent Associations:batch API
+  phrasing_intents:
+  - id: mutateAssociations
+    intent: Set or clear associations in bulk
+    question: Can I set several schema subject associations in one request?
+  phrasing_ops: 1
   slug: confluent-associations-batch-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: Configuration of what events get logged, and where those audit log events are sent.
   name: Confluent Audit Log Configuration API
+  phrasing_intents:
+  - id: getConfig
+    intent: Get the audit log configuration
+    question: What audit destinations and retention are configured on my MDS cluster?
+  - id: putConfig
+    intent: Update the audit log configuration
+    question: How do I change which Kafka clusters audit events are sent to?
+  - id: listRoutes
+    intent: List audit log routes
+    question: Which audit log routes match a given resource name?
+  - id: resolveResourceRoute
+    intent: Find the audit log route for a resource
+    question: Which audit log route would a given resource name be routed to?
+  phrasing_ops: 4
   slug: confluent-audit-log-configuration-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: For components to find service nodes and call Authorize. KSQL, Schema Registry, Connect would use these methods to enforce role permissions on their specfic resources.
   name: Confluent Authorization API
+  phrasing_intents:
+  - id: authorize
+    intent: Authorize a user to perform actions on a resource
+    question: How do I grant a user permission to perform certain actions on a resource type?
+  phrasing_ops: 1
   slug: confluent-authorization-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: Tracking and naming clusters.
   name: Confluent Cluster Registry API
+  phrasing_intents:
+  - id: clusterRegistryList
+    intent: List clusters in the registry
+    question: Which clusters are registered in the cluster registry?
+  - id: updateClusters
+    intent: Define or overwrite clusters in the registry
+    question: How do I register a new cluster in the registry?
+  - id: deleteNamedCluster
+    intent: Remove a cluster from the registry
+    question: How do I remove a cluster from the registry?
+  - id: getNamedCluster
+    intent: Get a named cluster's registry info
+    question: What hosts and protocol does a registered cluster use?
+  phrasing_ops: 4
   slug: confluent-cluster-registry-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: The Confluent Schema Registry API from Confluent — 1 operation(s) for confluent schema registry.
   name: Confluent Confluent Schema Registry API
+  phrasing_intents:
+  - id: get
+    intent: Get the Schema Registry root
+    question: What does the Schema Registry root resource return?
+  - id: post
+    intent: Post a schema to the registry
+    question: How do I register a new schema with the schema registry?
+  phrasing_ops: 2
   slug: confluent-confluent-schema-registry-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: The Dek Registry API from Confluent — 10 operation(s) for dek registry.
   name: Confluent Dek Registry API
+  phrasing_intents:
+  - id: getDekSubjects
+    intent: List the DEK subjects of a KMS key
+    question: Which data encryption key subjects are registered under a KMS key?
+  - id: createDek
+    intent: Create a DEK under a KMS key
+    question: How do I register a new data encryption key under a KMS key?
+  - id: getKekNames
+    intent: List KMS key names
+    question: What KMS keys are registered in the DEK registry?
+  - id: createKek
+    intent: Create a KMS key
+    question: How do I register a new KMS key in the DEK registry?
+  - id: getKek
+    intent: Get a KMS key
+    question: What type and properties does a particular KMS key have?
+  - id: putKek
+    intent: Update a KMS key
+    question: How do I change the description or sharing setting of a KMS key?
+  - id: deleteKek
+    intent: Delete a KMS key
+    question: How do I delete a KMS key from the DEK registry?
+  - id: getDek
+    intent: Get a DEK by subject
+    question: What algorithm and encrypted material does a DEK hold?
+  phrasing_ops: 17
   slug: confluent-dek-registry-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: Endpoints to create, delete, and list Kafka ACLs.
   name: Confluent Kafka ACL Management API
+  phrasing_intents:
+  - id: removeAclBindings
+    intent: Delete Kafka ACL bindings
+    question: How do I revoke a user's access to a topic?
+  - id: addAclBinding
+    intent: Create a Kafka ACL binding
+    question: How do I grant a user permission to read a topic?
+  - id: searchAclBinding
+    intent: List Kafka ACL bindings
+    question: Which users have access to a particular topic?
+  phrasing_ops: 3
   slug: confluent-kafka-acl-management-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: Metadata Service operational information.
   name: Confluent Metadata Service Operations API
+  phrasing_intents:
+  - id: activenodes
+    intent: List Metadata Service REST nodes
+    question: Which nodes are running the Metadata Service REST API?
+  - id: metadataClusterId
+    intent: Get the Kafka cluster MDS runs on
+    question: Which Kafka cluster is the Metadata Service running on?
+  - id: features
+    intent: List features Metadata Service supports
+    question: What features does the running Metadata Service version support?
+  phrasing_ops: 3
   slug: confluent-metadata-service-operations-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: The MDS system caches some information from LDAP; while incomplete, it is suitable for autocomplete in the Confluent Control Center UI. Do not rely on for any purpose other than autocomplete.
   name: Confluent Private RBAC UI - Cached User Store Information API
+  phrasing_intents:
+  - id: usersGroupsList
+    intent: List cached users and groups
+    question: Which users and groups are cached in MDS for a scope?
+  phrasing_ops: 1
   slug: confluent-private-rbac-ui-cached-user-store-information-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: Identify which clusters a user has access to.
   name: Confluent Private RBAC UI - Cluster Visibility API
+  phrasing_intents:
+  - id: visibility
+    intent: Check a principal's cluster visibility
+    question: Which Kafka clusters can a given user or group see?
+  - id: listManagedClusters
+    intent: List clusters a principal can see
+    question: What clusters can a user or group see, including decommissioned ones?
+  phrasing_ops: 2
   slug: confluent-private-rbac-ui-cluster-visibility-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: Provides guidelines for topic, connector, and rolebinding creation in Confluent Control Center.
   name: Confluent Private RBAC UI - Creation Guidelines API
+  phrasing_intents:
+  - id: lookupCreateGuidelines
+    intent: Check what a principal can create
+    question: What resources can a given user or group create?
+  phrasing_ops: 1
   slug: confluent-private-rbac-ui-creation-guidelines-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: Endpoints that power the Manage RoleBindings UI in Confluent Control Center.
   name: Confluent Private RBAC UI - Manage RoleBindings API
+  phrasing_intents:
+  - id: clusterAccessInfo
+    intent: Check a principal's cluster access
+    question: Can I see which clusters a user or group has view or manage access to?
+  - id: managedRoleBindings
+    intent: List rolebindings a principal can see and manage
+    question: Which rolebindings can a user or group see and manage?
+  phrasing_ops: 2
   slug: confluent-private-rbac-ui-manage-rolebindings-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: Endpoints that power the My Rolebindings UI in Confluent Control Center.
   name: Confluent Private RBAC UI - My RoleBindings API
+  phrasing_intents:
+  - id: myRoleBindingsAll
+    intent: List a principal's role bindings across all scopes
+    question: Which role bindings does a given user or group hold across every cluster scope?
+  - id: myRoleBindingsSingleScope
+    intent: List a principal's role bindings for specific clusters
+    question: What role bindings does a user or group have on a particular set of clusters?
+  phrasing_ops: 2
   slug: confluent-private-rbac-ui-my-rolebindings-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: Basic information about the roles that the system defines.
   name: Confluent RBAC - Role Definitions API
+  phrasing_intents:
+  - id: roles
+    intent: List all roles in the system
+    question: Which roles are defined in the system?
+  - id: roleDetail
+    intent: Show what a role allows
+    question: What resource types and operations does a given role allow?
+  - id: rolenames
+    intent: List only role names
+    question: Can I get just the role names without their permissions?
+  phrasing_ops: 3
   slug: confluent-rbac-role-definitions-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: CRUD rolebindings for users and groups.
   name: Confluent RBAC - RoleBinding CRUD API
+  phrasing_intents:
+  - id: deleteRoleForPrincipal
+    intent: Revoke a principal's role
+    question: How do I take a cluster role away from a user?
+  - id: addRoleForPrincipal
+    intent: Grant a principal a cluster role
+    question: How do I give a user a cluster-scoped role like SuperUser?
+  - id: getRoleResourcesForPrincipal
+    intent: List resources a principal's role grants
+    question: Which resources does a principal's role grant access to?
+  - id: removeRoleResourcesForPrincipal
+    intent: Remove resource grants from a principal's role
+    question: How do I take a principal's resource access away?
+  - id: addRoleResourcesForPrincipal
+    intent: Add resource grants to a principal's role
+    question: How do I add more resource patterns to a principal's role binding?
+  - id: setRoleResourcesForPrincipal
+    intent: Replace a principal's resource grants
+    question: How do I overwrite a principal's resource grants for a role?
+  phrasing_ops: 6
   slug: confluent-rbac-rolebinding-crud-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: Endpoints that roll up rolebinding information in various ways.
   name: Confluent RBAC - RoleBinding Summaries API
+  phrasing_intents:
+  - id: scopedPrincipalRolenames
+    intent: List effective roles for a principal
+    question: Which roles does a particular user or group have across my clusters?
+  - id: lookupResourcesForPrincipal
+    intent: List resource bindings for a principal
+    question: What resource bindings does a given user or group have?
+  - id: lookupPrincipalsWithRole
+    intent: Find principals holding a role
+    question: Who holds a given role across my clusters?
+  - id: lookupPrincipalsWithRoleOnResource
+    intent: Find principals with a role on a resource
+    question: Which principals hold a role on a specific resource?
+  phrasing_ops: 4
   slug: confluent-rbac-rolebinding-summaries-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: '[![General Availability](https://img.shields.io/badge/Lifecycle%20Stage-General%20Availability-%2345c6e8)](#section/Versioning/API-Lifecycle-Policy) `ScimToken` objects represent bearer tokens used fo'
   name: Confluent Scim Tokens (org/v2) API
+  phrasing_intents:
+  - id: listOrgV2ScimTokens
+    intent: List SCIM tokens
+    question: Which SCIM tokens exist for my organization?
+  - id: createOrgV2ScimToken
+    intent: Create a SCIM token
+    question: How do I generate a SCIM token for my organization?
+  - id: deleteOrgV2ScimToken
+    intent: Delete a SCIM token
+    question: Can I revoke a SCIM token?
+  phrasing_ops: 3
   slug: confluent-scim-tokens-org-v2-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: The Server Metadata (v1) API from Confluent — 3 operation(s) for server metadata (v1).
   name: Confluent Server Metadata (v1) API
+  phrasing_intents:
+  - id: getClusterId
+    intent: Get the Schema Registry cluster ID
+    question: Which cluster ID is my Schema Registry server on?
+  - id: getSchemaRegistryVersion
+    intent: Get the Schema Registry server version
+    question: What version of Schema Registry is my server running?
+  - id: getSchemaRegistryDeployment
+    intent: Get the Schema Registry deployment
+    question: Is my Schema Registry deployed as a standalone server or a cluster?
+  phrasing_ops: 3
   slug: confluent-server-metadata-v1-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: Endpoints for the OAuth 2.0 Device Authorization Grant flow. This flow is used by CLI to enable SSO login.
   name: Confluent SSO - Device Authorization API
+  phrasing_intents:
+  - id: postSecurity10OidcDeviceAuthenticate
+    intent: Start an OIDC device login
+    question: How do I start a device login with a user code?
+  - id: checkDeviceAuth
+    intent: Check a device login's status
+    question: Has the user authorized my device login yet?
+  - id: extendDeviceAuth
+    intent: Extend a device login session
+    question: Can I refresh a device auth session with a refresh token?
+  phrasing_ops: 3
   slug: confluent-sso-device-authorization-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: The Subjects API from Confluent — 1 operation(s) for subjects.
   name: Confluent Subjects API
+  phrasing_intents:
+  - id: getLatestWithMetadata
+    intent: Get the latest schema version with metadata
+    question: Which version of a schema has a given metadata key and value?
+  phrasing_ops: 1
   slug: confluent-subjects-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: '[![Early Access](https://img.shields.io/badge/Lifecycle%20Stage-Early%20Access-%2345c6e8)](#section/Versioning/API-Lifecycle-Policy) [![Request Access To Switchover API (Kafka Disaster Recovery)](http'
   name: Confluent Switchover Endpoints (switchover/v1) API
+  phrasing_intents:
+  - id: listSwitchoverV1SwitchoverEndpoints
+    intent: List switchover endpoints
+    question: Which switchover endpoints exist for a disaster recovery pair?
+  - id: createSwitchoverV1SwitchoverEndpoint
+    intent: Create a switchover endpoint
+    question: How do I set up a switchover endpoint for disaster recovery?
+  - id: getSwitchoverV1SwitchoverEndpoint
+    intent: Read a switchover endpoint
+    question: What is the current state of a switchover endpoint?
+  - id: updateSwitchoverV1SwitchoverEndpoint
+    intent: Update a switchover endpoint
+    question: Can I change the desired state of an existing switchover endpoint?
+  - id: deleteSwitchoverV1SwitchoverEndpoint
+    intent: Delete a switchover endpoint
+    question: How do I remove a switchover endpoint I no longer need?
+  phrasing_ops: 5
   slug: confluent-switchover-endpoints-switchover-v1-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: '[![Early Access](https://img.shields.io/badge/Lifecycle%20Stage-Early%20Access-%2345c6e8)](#section/Versioning/API-Lifecycle-Policy) [![Request Access To Switchover API (Kafka Disaster Recovery)](http'
   name: Confluent Switchover Pairs (switchover/v1) API
+  phrasing_intents:
+  - id: listSwitchoverV1SwitchoverPairs
+    intent: List switchover pairs
+    question: Which switchover pairs exist for disaster recovery?
+  - id: createSwitchoverV1SwitchoverPair
+    intent: Create a switchover pair for disaster recovery
+    question: Can I set up a switchover pair to protect my Kafka cluster?
+  - id: getSwitchoverV1SwitchoverPair
+    intent: Get a switchover pair
+    question: What is the status of one switchover pair?
+  - id: updateSwitchoverV1SwitchoverPair
+    intent: Update a switchover pair
+    question: How do I change the spec of an existing switchover pair?
+  - id: deleteSwitchoverV1SwitchoverPair
+    intent: Delete a switchover pair
+    question: How do I remove a switchover pair?
+  - id: failoverSwitchoverV1SwitchoverPair
+    intent: Fail over a switchover pair
+    question: How do I promote the standby cluster to primary?
+  phrasing_ops: 6
   slug: confluent-switchover-pairs-switchover-v1-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: The Tokens and Authentication API from Confluent — 1 operation(s) for tokens and authentication.
   name: Confluent Tokens and Authentication API
+  phrasing_intents:
+  - id: getToken
+    intent: Get a bearer token for the Metadata API
+    question: How do I get a bearer token to call the Metadata API?
+  phrasing_ops: 1
   slug: confluent-tokens-and-authentication-api
 - baseURL: https://api.confluent.cloud
   baseurl_source: declared
   description: '[![General Availability](https://img.shields.io/badge/Lifecycle%20Stage-General%20Availability-%2345c6e8)](#section/Versioning/API-Lifecycle-Policy) `Users` objects represent user accounts in your Con'
   name: Confluent Users (scim/v2) API
+  phrasing_intents:
+  - id: createScimV2User
+    intent: Provision a user in an SSO connection
+    question: How do I add a new user to my SSO connection?
+  - id: findScimV2User
+    intent: Find a user in an SSO connection
+    question: How do I check whether a user already exists in my SSO connection?
+  - id: getScimV2User
+    intent: Read a user in an SSO connection
+    question: How do I look up a user's details in an SSO connection?
+  - id: updateScimV2User
+    intent: Replace a user's details in an SSO connection
+    question: How do I fully replace a user's details in an SSO connection?
+  - id: deleteScimV2User
+    intent: Delete a user from an SSO connection
+    question: How do I permanently remove a user from my SSO connection?
+  - id: patchScimV2User
+    intent: Patch a user in an SSO connection
+    question: How do I deactivate a user in an SSO connection with a patch?
+  phrasing_ops: 6
   slug: confluent-users-scim-v2-api
 artifact_total: 247
 asyncapis:
@@ -2815,6 +3112,36 @@ common:
   title: ''
   type: Blog
   url: https://www.confluent.io/feed/
+- group: commercial
+  href: https://artifacts.apis.io/confluent/terms/confluent-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/confluent-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/confluent/privacy/confluent-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/confluent-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/confluent/compliance/confluent-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/confluent-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/confluent/eligibility/confluent-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/confluent-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/confluent/ai-preferences/confluent-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/confluent-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/confluent/data-license/confluent-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/confluent-data-license.yml
 created: '2025-08-19'
 description: Stream, connect, process, and govern your data with an all-in-one, real-time platform from the pioneer in data streaming. Build faster, scale smarter, and turn data chaos into instantly accessible and usable data products with the market leading Data Streaming Platform.
 finops:
@@ -3021,13 +3348,13 @@ modified: '2026-08-27'
 name: Confluent
 nav: Providers
 network: true
-overview: 'Confluent publishes 152 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Clusters API, Consumer Groups API, and 149 more. Tagged areas include Data Streaming, Apache Kafka, Event Streaming, Stream Processing, and Schema Registry.
+overview: 'Confluent publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 152 APIs, including API Keys API, Clusters API, Consumer Groups API, and 149 more. Tagged areas include Data Streaming, Apache Kafka, Event Streaming, Stream Processing, and Schema Registry.
 
 
   The Confluent catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Confluent''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 45 more developer resources.'
+  Confluent''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 51 more developer resources.'
 plans:
 - name: Confluent Plans Pricing
   plan_count: 4
@@ -3035,7 +3362,7 @@ plans:
 - name: Confluent Price Estimates
   plan_count: 0
   slug: confluent-price-estimates
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 6
   name: Confluent Rate Limits
@@ -3060,28 +3387,51 @@ scopes:
   summary_line: 5 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 88.0
+  composite: 87.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 78.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 87.41
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 48
     catalog_earned: 87.8
     catalog_earned_first_party: 24.0
     catalog_gap: 27.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 35.6
-    contract_quality: 78.8
+    contract_quality: 79.8
     developer_ergonomics: 80.4
     discoverability: 71.7
-    operational_transparency: 92.1
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 86.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 87.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3098,8 +3448,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

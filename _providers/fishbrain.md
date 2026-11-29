@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -92,6 +96,31 @@ common:
   title: ''
   type: Security
   url: https://fishbrain.com/security
+- group: commercial
+  href: https://artifacts.apis.io/fishbrain/terms/fishbrain-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fishbrain-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fishbrain/privacy/fishbrain-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fishbrain-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fishbrain/eligibility/fishbrain-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fishbrain-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fishbrain/ai-preferences/fishbrain-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fishbrain-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fishbrain/data-license/fishbrain-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fishbrain-data-license.yml
 created: '2026-07-17'
 description: Fishbrain is a Stockholm-based consumer technology company behind the largest social network and mobile app for recreational anglers, with a community of around 20 million fishermen and roughly 14 million logged catch locations. The app blends a social feed, a digital catch logbook with AI-powered species recognition, depth charts (from Garmin), local fishing reports with weather and bait intelligence, an AI-driven fishing-spot prediction map, and a searchable database of fishing regulations covering seasons, bag limits, and size rules. Fishbrain monetizes through a Fishbrain Pro subscription and is backed by Northzone and Seedcamp. It exposes no public developer API — api.fishbrain.com is a private backend for the iOS/Android apps — so this profile captures the company's public security, engineering, and web surface rather than an API.
 image: https://fishbrain.com/_next/static/media/og_image_homepage.17dqb6i1ii3es.png
@@ -103,13 +132,24 @@ network: true
 overview: 'Fishbrain is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Fishing, Mobile App, and Social Network.
 
 
-  Fishbrain''s developer surface includes engineering blog, support, pricing, and 9 more developer resources.'
+  Fishbrain''s developer surface includes engineering blog, support, pricing, and 14 more developer resources.'
 random_paper: 14
 score:
   band: emerging
-  composite: 15.0
+  composite: 16.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 16.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.85
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -117,12 +157,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -131,15 +171,16 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 15.0
+  previous_composite: 16.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

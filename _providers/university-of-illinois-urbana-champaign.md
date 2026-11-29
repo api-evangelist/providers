@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 114
   human_in_the_loop: 3
-  name: University Of Illinois Urbana Champaign Agentic Access
+  name: University of Illinois Urbana-Champaign Agentic Access
   operation_count: 196
   slug: university-of-illinois-urbana-champaign-agentic-access
   summary_line: 196 operations · 114 acting · 3 human-in-the-loop
@@ -295,20 +299,40 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-illinois-urbana-champaign/terms/university-of-illinois-urbana-champaign-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-illinois-urbana-champaign-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-illinois-urbana-champaign/privacy/university-of-illinois-urbana-champaign-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-illinois-urbana-champaign-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-illinois-urbana-champaign/eligibility/university-of-illinois-urbana-champaign-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-illinois-urbana-champaign-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-illinois-urbana-champaign/ai-preferences/university-of-illinois-urbana-champaign-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-illinois-urbana-champaign-ai-preferences.yml
 created: '2026-06-03'
 description: 'The University of Illinois Urbana-Champaign (UIUC) is the public land-grant flagship of the University of Illinois System and a founding Big Ten institution. It is one of the few universities in this cohort that genuinely ENGINEERS a public API estate rather than buying one: the Rokwire platform behind the official Illinois app is UIUC''s own open-source work, published under Apache 2.0 in github.com/rokwire and deployed on the institution''s own host at api.rokwire.illinois.edu, where nine building blocks answer an unauthenticated /version endpoint and two of them (Core 1.62.0, Gateway 2.21.1) publish OpenAPI 3.0 through Swagger UI. Around it sit four more institution-operated machine-readable surfaces: the Course Information Suite (CISAPI) Course Explorer, which serves class schedule and catalog XML with no authentication; the IDEALS institutional repository''s OAI-PMH 2.0 endpoint, running on Illinois Library''s own Rails application rather than a vendor platform; the Illinois
   Data Bank, an in-house research data repository that has minted 1,306 DataCite DOIs under prefix 10.13012 and exposes its catalog as JSON; and the campus Shibboleth identity provider, registered in InCommon as urn:mace:incommon:uiuc.edu. The estate is real but uneven — errors are documented in prose with no schemas, no deprecation policy or Sunset header exists anywhere, seven live Rokwire building blocks ship no contract at all, and illinois.edu answers /llms.txt and /.well-known/security.txt with a soft-404 that returns HTTP 200. Research profiles (Illinois Experts / Elsevier Pure) and library discovery (Ex Libris Primo) are vendor platforms recorded here as tenant relationships: the data is the university''s, the contract is not.'
 examples:
 - key_count: 17
-  name: University Of Illinois Urbana Champaign Building Example
+  name: University of Illinois Urbana-Champaign Building Example
   slug: university-of-illinois-urbana-champaign-building-example
 - key_count: 4
-  name: University Of Illinois Urbana Champaign Organization Example
+  name: University of Illinois Urbana-Champaign Organization Example
   slug: university-of-illinois-urbana-champaign-organization-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Illinois Urbana Champaign Finops
+  name: University of Illinois Urbana-Champaign Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-illinois-urbana-champaign-finops
@@ -325,10 +349,10 @@ json_schemas:
   property_count: 4
   slug: university-of-illinois-urbana-champaign-organization
 json_structures:
-- name: University Of Illinois Urbana Champaign Building Structure
+- name: University of Illinois Urbana-Champaign Building Structure
   property_count: 17
   slug: university-of-illinois-urbana-champaign-building-structure
-- name: University Of Illinois Urbana Champaign Organization Structure
+- name: University of Illinois Urbana-Champaign Organization Structure
   property_count: 4
   slug: university-of-illinois-urbana-champaign-organization-structure
 jsonld:
@@ -341,21 +365,21 @@ modified: '2026-08-19'
 name: University of Illinois Urbana-Champaign
 nav: Providers
 network: true
-overview: 'University of Illinois Urbana-Champaign publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Rokwire Core Building Block API, Rokwire Gateway Building Block API, and 6 more. Tagged areas include University, Higher Education, Education, Public Research University, and United States.
+overview: 'University of Illinois Urbana-Champaign publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Rokwire Core Building Block API, Rokwire Gateway Building Block API, and 6 more. Tagged areas include University, Higher Education, Education, Public Research University, and United States.
 
 
   The University of Illinois Urbana-Champaign catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of Illinois Urbana-Champaign''s developer surface includes API reference, documentation, GitHub presence, status page, support, engineering blog, authentication, and 33 more developer resources.'
+  University of Illinois Urbana-Champaign''s developer surface includes API reference, documentation, GitHub presence, status page, support, engineering blog, authentication, and 37 more developer resources.'
 plans:
-- name: University Of Illinois Urbana Champaign Plans Pricing
+- name: University of Illinois Urbana-Champaign Plans Pricing
   plan_count: 2
   slug: university-of-illinois-urbana-champaign-plans-pricing
-random_paper: 15
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: University Of Illinois Urbana Champaign Rate Limits
+  name: University of Illinois Urbana-Champaign Rate Limits
   slug: university-of-illinois-urbana-champaign-rate-limits
 rules:
 - authorship: generated
@@ -381,28 +405,45 @@ rules:
     warn: 4
   slug: university-of-illinois-urbana-champaign-rules
 scopes:
-- name: University Of Illinois Urbana Champaign Scopes
+- name: University of Illinois Urbana-Champaign Scopes
   scope_count: 0
   slug: university-of-illinois-urbana-champaign-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.6
+  composite: 43.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.68
+      facet: regulatory
+      mean: 18.4
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.73
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 59.6
+    contract_quality: 64.6
     developer_ergonomics: 35.7
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -410,7 +451,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 41.4
+  previous_composite: 43.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -424,9 +465,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 42.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -434,11 +475,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-illinois-urbana-champaign/university-of-illinois-urbana-champaign-2026-06-20T200155.png
 security:
 - kind: authentication
-  name: University Of Illinois Urbana Champaign Authentication
+  name: University of Illinois Urbana-Champaign Authentication
   slug: university-of-illinois-urbana-champaign-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: University Of Illinois Urbana Champaign Domain Security
+  name: University of Illinois Urbana-Champaign Domain Security
   slug: university-of-illinois-urbana-champaign-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-illinois-urbana-champaign

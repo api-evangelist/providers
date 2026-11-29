@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 23.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Prometheus Io Agentic Access
+  name: Prometheus Agentic Access
   operation_count: 57
   slug: prometheus-io-agentic-access
   summary_line: 57 operations · 14 acting
@@ -59,91 +63,292 @@ apis:
   baseurl_source: declared
   description: Administrative operations for TSDB management.
   name: Prometheus Admin API
+  phrasing_intents:
+  - id: deleteSeriesPut
+    intent: Delete time series data over a range (PUT)
+    question: How do I drop old time series data from Prometheus over a time range?
+  - id: deleteSeriesPost
+    intent: Delete time series data over a range (POST)
+    question: Is there a POST form of the series deletion endpoint?
+  - id: cleanTombstonesPut
+    intent: Clean tombstones from the TSDB (PUT)
+    question: How do I clean up tombstones in the storage using PUT?
+  - id: cleanTombstonesPost
+    intent: Clean tombstones from the TSDB
+    question: What does the POST form of the tombstone cleanup do?
+  - id: snapshotPut
+    intent: Create a TSDB snapshot (PUT)
+    question: How do I take a snapshot of the storage with a PUT request?
+  - id: snapshotPost
+    intent: Create a TSDB snapshot
+    question: Is there a POST form of the snapshot creation?
+  phrasing_ops: 6
   slug: prometheus-io-admin-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: Everything related to Alertmanager alerts
   name: Prometheus Alert API
+  phrasing_intents:
+  - id: getAlerts
+    intent: List active and silenced alerts
+    question: Which alerts are currently firing and which are silenced or inhibited?
+  - id: postAlerts
+    intent: Send new alerts to Alertmanager
+    question: How do I push new alerts into Alertmanager?
+  phrasing_ops: 2
   slug: prometheus-io-alert-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: The alertgroup API from Prometheus — 1 operation(s) for alertgroup.
   name: Prometheus Alertgroup API
+  phrasing_intents:
+  - id: getAlertGroups
+    intent: List alert groups
+    question: Which alert groups are firing right now?
+  phrasing_ops: 1
   slug: prometheus-io-alertgroup-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: Query active alerts and alertmanager discovery.
   name: Prometheus Alerts API
+  phrasing_intents:
+  - id: alerts
+    intent: List active alerts
+    question: Which alerts are firing right now?
+  - id: alertmanagers
+    intent: Discover Alertmanager instances
+    question: Which Alertmanager instances are Prometheus discovering?
+  phrasing_ops: 2
   slug: prometheus-io-alerts-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: Query enabled features.
   name: Prometheus Features API
+  phrasing_intents:
+  - id: get-features
+    intent: List Prometheus features
+    question: Which features does Prometheus support?
+  phrasing_ops: 1
   slug: prometheus-io-features-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: General Alertmanager operations
   name: Prometheus General API
+  phrasing_intents:
+  - id: getStatus
+    intent: Get Alertmanager status
+    question: Is my Alertmanager instance up?
+  phrasing_ops: 1
   slug: prometheus-io-general-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: Query label names and values.
   name: Prometheus Labels API
+  phrasing_intents:
+  - id: labels
+    intent: List label names for a selector
+    question: Which label names exist across my metrics?
+  - id: labels-post
+    intent: List label names for a selector (POST)
+    question: Can I POST a series selector to get its label names?
+  - id: label-values
+    intent: List values of a label
+    question: What values does a given label take?
+  - id: search-label-names
+    intent: Search label names
+    question: Which label names match a search term?
+  - id: search-label-names-post
+    intent: Search label names (POST)
+    question: Can I POST search terms to find label names?
+  - id: search-label-values
+    intent: Search values of a label
+    question: Which values of a label match a search term?
+  - id: search-label-values-post
+    intent: Search label values (POST)
+    question: Can I POST a label value search?
+  phrasing_ops: 7
   slug: prometheus-io-labels-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: Retrieve metric metadata such as type and unit.
   name: Prometheus Metadata API
+  phrasing_intents:
+  - id: search-metric-names
+    intent: Search metric names
+    question: How do I find metric names that match a pattern?
+  - id: search-metric-names-post
+    intent: Search metric names via POST
+    question: Can I POST a list of metric names to search?
+  - id: get-metadata
+    intent: Get metric metadata
+    question: What metadata is recorded for a metric?
+  phrasing_ops: 3
   slug: prometheus-io-metadata-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: Server notifications and events.
   name: Prometheus Notifications API
+  phrasing_intents:
+  - id: get-notifications
+    intent: List notifications
+    question: What notifications have been sent?
+  phrasing_ops: 1
   slug: prometheus-io-notifications-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: OpenTelemetry Protocol metrics ingestion.
   name: Prometheus Otlp API
+  phrasing_intents:
+  - id: otlpWrite
+    intent: Ingest OpenTelemetry Protocol metrics
+    question: How do I send OpenTelemetry metrics over OTLP?
+  phrasing_ops: 1
   slug: prometheus-io-otlp-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: Query and evaluate PromQL expressions.
   name: Prometheus Query API
+  phrasing_intents:
+  - id: query
+    intent: Evaluate a PromQL instant query
+    question: How do I run a PromQL expression against Prometheus right now?
+  - id: query-post
+    intent: Evaluate a PromQL instant query (POST)
+    question: Can I POST a PromQL expression to get an instant result?
+  - id: query-range
+    intent: Evaluate a PromQL range query
+    question: How do I get Prometheus time series over a range of time?
+  - id: query-range-post
+    intent: Evaluate a PromQL range query (POST)
+    question: Can I POST a PromQL range query with a step size?
+  - id: query-exemplars
+    intent: Query exemplars for a metric
+    question: How do I find the exemplars behind a particular metric?
+  - id: query-exemplars-post
+    intent: Query exemplars for a metric (POST)
+    question: Can I POST a PromQL query to get exemplars?
+  - id: format-query
+    intent: Format a PromQL query
+    question: How do I make a PromQL expression readable with proper indentation?
+  - id: format-query-post
+    intent: Format a PromQL query (POST)
+    question: Can I POST a PromQL expression to get it formatted?
+  phrasing_ops: 10
   slug: prometheus-io-query-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: Everything related to Alertmanager receivers
   name: Prometheus Receiver API
+  phrasing_intents:
+  - id: getReceivers
+    intent: List Alertmanager notification receivers
+    question: Which notification receivers are configured in Alertmanager?
+  phrasing_ops: 1
   slug: prometheus-io-receiver-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: Remote read and write endpoints.
   name: Prometheus Remote API
+  phrasing_intents:
+  - id: remoteRead
+    intent: Read time series data over remote read
+    question: How do I federate time series data from a remote read endpoint?
+  - id: remoteWrite
+    intent: Write metrics to a remote write endpoint
+    question: How do I send metrics to a remote write endpoint?
+  phrasing_ops: 2
   slug: prometheus-io-remote-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: Query recording and alerting rules.
   name: Prometheus Rules API
+  phrasing_intents:
+  - id: rules
+    intent: List alerting and recording rules
+    question: Which alerting and recording rules are configured on my Prometheus server?
+  phrasing_ops: 1
   slug: prometheus-io-rules-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: Query and manage time series.
   name: Prometheus Series API
+  phrasing_intents:
+  - id: series
+    intent: Find time series by label matchers
+    question: How do I find all time series matching a label selector?
+  - id: series-post
+    intent: Find series by label matchers (POST)
+    question: Can I POST label matchers to find series instead of using query parameters?
+  phrasing_ops: 2
   slug: prometheus-io-series-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: Everything related to Alertmanager silences
   name: Prometheus Silence API
+  phrasing_intents:
+  - id: getSilences
+    intent: List silences
+    question: Which alert silences are currently active?
+  - id: postSilences
+    intent: Silence alerts for a period
+    question: How do I silence alerts matching a matcher for a set time?
+  - id: getSilence
+    intent: Get a silence
+    question: What are the details of one silence?
+  - id: deleteSilence
+    intent: Delete a silence
+    question: How do I remove a silence?
+  phrasing_ops: 4
   slug: prometheus-io-silence-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: Retrieve server status and configuration.
   name: Prometheus Status API
+  phrasing_intents:
+  - id: get-status-config
+    intent: Get Prometheus configuration status
+    question: What is the current configuration status of my Prometheus instance?
+  - id: get-status-runtimeinfo
+    intent: Get Prometheus runtime information
+    question: What runtime information does Prometheus report about itself?
+  - id: get-status-buildinfo
+    intent: Get Prometheus build information
+    question: Which version and build details does Prometheus report?
+  - id: get-status-flags
+    intent: Get Prometheus command-line flags
+    question: What command-line flags is Prometheus running with?
+  - id: status-tsdb
+    intent: Get TSDB status
+    question: What is the status of the Prometheus time series database?
+  - id: status-tsdb-blocks
+    intent: Get TSDB block information
+    question: Which blocks make up the Prometheus time series database?
+  - id: get-status-walreplay
+    intent: Get WAL replay status
+    question: Has Prometheus replayed its write-ahead log since the last restart?
+  - id: get-status-self-metrics
+    intent: Get Prometheus self-instrumentation metrics
+    question: What metrics does Prometheus expose about itself?
+  phrasing_ops: 8
   slug: prometheus-io-status-api
 - baseURL: http://localhost:9090/api/v1
   baseurl_source: declared
   description: Retrieve target and scrape pool information.
   name: Prometheus Targets API
+  phrasing_intents:
+  - id: get-scrape-pools
+    intent: List scrape pools
+    question: Which scrape pools are configured in Prometheus?
+  - id: get-targets
+    intent: List targets in a scrape pool
+    question: Which targets are up in a given scrape pool?
+  - id: get-targets-metadata
+    intent: Get target metadata for a metric
+    question: What labels and help text does a metric expose on its targets?
+  - id: get-targets-relabel-steps
+    intent: Apply relabel rules to labels
+    question: How would Prometheus relabel a set of labels for a scrape pool?
+  phrasing_ops: 4
   slug: prometheus-io-targets-api
 artifact_total: 51
 collections:
@@ -387,6 +592,16 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/PrometheusIO
+- group: commercial
+  href: https://artifacts.apis.io/prometheus-io/terms/prometheus-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prometheus-io-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/prometheus-io/data-license/prometheus-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/prometheus-io-data-license.yml
 created: 2026-05-25 00:00:00+00:00
 description: Prometheus is a Cloud Native Computing Foundation graduated open source systems monitoring and alerting toolkit. A Prometheus server scrapes metrics over HTTP from instrumented targets, stores them in an embedded time series database, and lets operators query, alert, and aggregate them with the PromQL query language. The project pairs the Prometheus server with Alertmanager for alert routing and silencing, official client libraries for Go, Java, Python, Ruby, and Rust, and a large ecosystem of exporters (node, blackbox, snmp, statsd, jmx, mysqld, cloudwatch, consul, graphite, memcached, pushgateway, etc.) for pulling metrics out of existing systems. Prometheus also drives the OpenMetrics exposition format and an experimental Remote Write 2.0 protocol for shipping samples to long-term storage backends.
 examples:
@@ -413,18 +628,18 @@ jsonld:
   property_count: 6
   slug: prometheus-io-context
 layout: provider
-modified: 2026-05-25 00:00:00+00:00
+modified: '2026-05-25'
 name: Prometheus
 nav: Providers
 network: true
-overview: 'Prometheus publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Alert API, Alertgroup API, and 18 more. Tagged areas include Prometheus, Monitoring, Metrics, Observability, and Time Series.
+overview: 'Prometheus publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Admin API, Alert API, Alertgroup API, and 18 more. Tagged areas include Prometheus, Monitoring, Metrics, Observability, and Time Series.
 
 
   The Prometheus catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Prometheus'' developer surface includes developer portal, documentation, changelog, engineering blog, tooling, and 39 more developer resources.'
-random_paper: 17
+  Prometheus'' developer surface includes developer portal, documentation, changelog, engineering blog, tooling, and 41 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -451,9 +666,26 @@ rules:
   slug: prometheus-io-rules
 score:
   band: thin
-  composite: 35.4
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.75
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 53.5
     catalog_earned_first_party: 0.0
     catalog_gap: 61.5
@@ -461,13 +693,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 56.3
+    contract_quality: 63.6
     developer_ergonomics: 42.9
     discoverability: 57.1
-    operational_transparency: 31.6
-  previous_composite: 35.4
+    operational_transparency: 28.6
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
     contracts:
@@ -481,8 +713,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -490,7 +722,7 @@ score:
 screenshot: https://apis.io/screenshots/prometheus-io/prometheus-io-2026-06-20T192153.png
 security:
 - kind: domain-security
-  name: Prometheus Io Domain Security
+  name: Prometheus Domain Security
   slug: prometheus-io-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: prometheus-io

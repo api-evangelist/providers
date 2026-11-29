@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.4
-  scored_at: '2026-11-06'
+  score: 53.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 75
-  human_in_the_loop: 8
-  name: Volai Cz Agentic Access
+  human_in_the_loop: 7
+  name: volai-cz Agentic Access
   operation_count: 129
   slug: volai-cz-agentic-access
-  summary_line: 129 operations · 75 acting · 8 human-in-the-loop
+  summary_line: 129 operations · 75 acting · 7 human-in-the-loop
 api_count: 1
 apis:
 - description: 'Czech Twilio for vibecoders: numbers, calls, SMS and an AI voice agent through a single REST API.'
@@ -84,6 +88,7 @@ apis:
   slug: volai-cz-calls-api
 - baseURL: https://volai.cz
   baseurl_source: declared
+  conformant_ops: 1
   description: The Changelog API from volai-cz — 1 operation(s) for changelog.
   name: volai-cz Changelog API
   slug: volai-cz-changelog-api
@@ -167,12 +172,17 @@ apis:
   description: The Webhook API from volai-cz — 3 operation(s) for webhook.
   name: volai-cz Webhook API
   slug: volai-cz-webhook-api
-artifact_total: 32
+artifact_total: 33
 asyncapis:
 - description: ''
   name: Volai Cz Webhooks
   slug: volai-cz-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/volai-cz/capabilities/volai-cz-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/volai-cz-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/volai-cz/agentic-access/volai-cz-agentic-access.yml
   title: ''
@@ -309,6 +319,26 @@ common:
   title: ''
   type: Website
   url: https://volai.cz/
+- group: commercial
+  href: https://artifacts.apis.io/volai-cz/terms/volai-cz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/volai-cz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/volai-cz/privacy/volai-cz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/volai-cz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/volai-cz/eligibility/volai-cz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/volai-cz-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/volai-cz/ai-preferences/volai-cz-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/volai-cz-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -324,24 +354,32 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: Volai provides a Czech‑based telecommunication API platform offering phone numbers, voice calls, SMS, and AI‑driven voice agents through a single RESTful interface. Developers can quickly integrate voice and messaging capabilities, access pricing, and manage accounts without contracts. The service includes a free credit upon registration and supports various industry use‑cases such as dental offices, auto‑service, and restaurants.
+finops:
+- has_sources: true
+  method: derived
+  name: volai-cz Finops
+  primary_unit: seat
+  service_category: ''
+  slug: volai-cz-finops
+  template: false
 image: https://volai.cz/cs/opengraph-image/og?b998a108c0ec35c0
 layout: provider
 modified: '2026-10-31'
 name: volai-cz
 nav: Providers
 network: true
-overview: 'volai-cz publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agents API, Api Keys API, and 21 more. Tagged areas include Company, Telecommunication, Voice, and SMS.
+overview: 'volai-cz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Account API, Agents API, Api Keys API, and 21 more. Tagged areas include Company, Telecommunication, Voice, and SMS.
 
 
   The volai-cz catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  volai-cz''s developer surface includes CLI, changelog, authentication, pricing, documentation, engineering blog, getting-started guide, and 22 more developer resources.'
+  volai-cz''s developer surface includes CLI, changelog, authentication, pricing, documentation, engineering blog, getting-started guide, and 27 more developer resources.'
 plans:
-- name: Volai Cz Plans Pricing
+- name: volai-cz Plans Pricing
   plan_count: 3
   slug: volai-cz-plans-pricing
-random_paper: 13
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -356,24 +394,47 @@ rules:
     warn: 2
   slug: volai-cz-rules
 score:
-  band: developing
-  composite: 44.0
+  band: strong
+  composite: 56.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 20.4
+      score: 25.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 54.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.94
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 48.5
+    artifact_dirs: 33
+    catalog_earned: 51.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 66.5
+    catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 1.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 58.7
-    developer_ergonomics: 41.0
-    discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 52.6
+    contract_quality: 60.1
+    developer_ergonomics: 56.4
+    discoverability: 75.0
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -389,25 +450,24 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 security:
 - kind: authentication
-  name: Volai Cz Authentication
+  name: volai-cz Authentication
   slug: volai-cz-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Volai Cz Domain Security
+  name: volai-cz Domain Security
   slug: volai-cz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Volai Cz Vulnerability Disclosure
+  name: volai-cz Vulnerability Disclosure
   slug: volai-cz-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

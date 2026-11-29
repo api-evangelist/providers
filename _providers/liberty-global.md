@@ -13,32 +13,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -203,6 +208,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/liberty-global-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/liberty-global/terms/liberty-global-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/liberty-global-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/liberty-global/privacy/liberty-global-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/liberty-global-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/liberty-global/compliance/liberty-global-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/liberty-global-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/liberty-global/data-license/liberty-global-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/liberty-global-data-license.yml
 created: '2026-07-25'
 description: 'Liberty Global is a London-headquartered converged connectivity group that owns and operates fixed-broadband and mobile networks across Europe, mostly through joint ventures rather than under its own brand — Virgin Media O2 in the United Kingdom (50/50 with Telefonica), VodafoneZiggo in the Netherlands (50/50 with Vodafone Group), Telenet in Belgium, and Virgin Media Ireland — serving roughly 80 million connections over fibre-rich broadband and 5G. It sits in the value chain as a network owner and holding company, not as a developer-facing platform. Liberty Global has been a GSMA Open Gateway participant since the initiative launched at MWC 2023 and announced a Network-as-a-Service framework with AWS in February 2024 built on CAMARA standard APIs, but its API posture toward developers is partner-gated and indirect: there is no first-party developer portal on libertyglobal.com — the developer.libertyglobal.com hostname advertised on its own GitHub organisation profile does not
   resolve — and every callable CAMARA network API reaches the market through the operating joint ventures (Virgin Media O2''s UK KYC Age Verify, KYC Tenure and SIM Swap APIs; VodafoneZiggo''s four Dutch network APIs) or through the operators'' shared channels, never from the parent. The only OpenAPI definitions Liberty Global itself publishes are the Apache-2.0 RDK App Store service specs in its public GitHub organisation.'
@@ -218,8 +243,8 @@ overview: 'Liberty Global publishes 3 API contracts indexed on the [APIs.io](htt
   The Liberty Global catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Liberty Global''s developer surface includes engineering blog, authentication, changelog, sandbox, and 25 more developer resources.'
-random_paper: 17
+  Liberty Global''s developer surface includes engineering blog, authentication, changelog, sandbox, and 29 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -235,9 +260,26 @@ rules:
   slug: liberty-global-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.19
+      facet: regulatory
+      mean: 20.4
+      score: 35.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.82
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -245,12 +287,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 41.2
+    contract_quality: 44.8
     developer_ergonomics: 39.9
     discoverability: 69.6
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -259,7 +301,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 40.1
+  previous_composite: 42.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -276,8 +318,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 35.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

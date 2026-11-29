@@ -1,0 +1,230 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 4
+common:
+- group: other
+  href: https://artifacts.apis.io/justonce-ai/vendors/justonce-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/justonce-ai-vendors.yml
+- group: commercial
+  href: https://artifacts.apis.io/justonce-ai/plans/justonce-ai-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/justonce-ai-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/justonce-ai/llms/justonce-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/justonce-ai-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/justonce-ai/well-known/justonce-ai-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/justonce-ai-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/justonce-ai/well-known/justonce-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/justonce-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/justonce-ai/hosts/justonce-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/justonce-ai-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://justonce.ai/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.justonce.ai/en/
+- group: auth
+  title: ''
+  type: Security
+  url: https://justonce.ai/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://justonce.ai/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://app.justonce.ai/login
+- group: company
+  title: ''
+  type: Blog
+  url: https://justonce.ai/blog
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://justonce.ai/pricing
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.justonce.ai/en/articles/16847619-the-five-minute-setup-checklist
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.justonce.ai/
+- group: auth
+  href: https://artifacts.apis.io/justonce-ai/security/justonce-ai-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/justonce-ai-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/justonce-ai/security/justonce-ai-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/justonce-ai-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/justonce-ai/security/justonce-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/justonce-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://justonce.ai/
+coverage:
+  checked: '2026-11-13'
+  detail: The provider's website provides no public API documentation or developer program.
+  evidence:
+  - status: 200
+    url: https://justonce.ai
+  reason: no-developer-program
+  state: none
+created: '2026-11-13'
+description: JustOnce provides a memory and document store for AI agents, enabling a single persistent memory across multiple assistants. Users can store documents, share spaces, and manage prompts, with free and paid plans. The platform offers features like prompt sharing, secure storage, and integration via API for developers.
+image: https://justonce.ai/og-image.png
+layout: provider
+modified: '2026-11-13'
+name: JustOnce
+nav: Providers
+network: true
+overview: 'JustOnce is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Memory, Document Store, Productivity, and Software-as-a-Service.
+
+
+  JustOnce''s developer surface includes support, engineering blog, pricing, getting-started guide, documentation, and 14 more developer resources.'
+plans:
+- name: JustOnce Plans Pricing
+  plan_count: 5
+  slug: justonce-ai-plans-pricing
+random_paper: 4
+score:
+  band: thin
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 27.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.33
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 68.1
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 28.6
+    discoverability: 66.1
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.3
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: JustOnce Domain Security
+  slug: justonce-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: JustOnce Vulnerability Disclosure
+  slug: justonce-ai-vulnerability-disclosure
+  summary_line: Bugcrowd
+- kind: trust-center
+  name: JustOnce Trust Center
+  slug: justonce-ai-trust-center
+  summary_line: trust center published
+slug: justonce-ai
+tags:
+- Artificial Intelligence
+- Memory
+- Document Store
+- Productivity
+- Software-as-a-Service
+website: https://justonce.ai/
+---

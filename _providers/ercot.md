@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-06'
+  score: 40.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Energy Storage Resource public data, launched May 29, 2025 per the ERCOT Public Data API release notes, beginning with four-second ESR charging MW telemetry (GET /rptesr-m/4_sec_esr_charging_mw). Docu
@@ -427,6 +431,11 @@ common:
   title: ''
   type: Issues
   url: https://github.com/ercot/api-specs/issues
+- group: other
+  href: https://artifacts.apis.io/ercot/privacy/ercot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ercot-privacy-policy.yml
 created: '2026-07-27'
 description: 'The Electric Reliability Council of Texas (ERCOT) is the independent system operator that manages the flow of electric power to roughly 27 million Texas customers on the ERCOT Interconnection, running the wholesale Day-Ahead and Real-Time energy markets, ancillary services, congestion revenue rights, and retail switching for the competitive Texas market. Its home market is the United States (Texas). ERCOT sits at the wholesale/system-operator layer of the energy value chain, upstream of the transmission and distribution utilities (Oncor, CenterPoint, AEP Texas, TNMP) and the retail electric providers that serve end customers. Its API posture is a clean split: market and grid data are genuinely open — ERCOT publishes a real, versioned OpenAPI 3.0 for the Public Data API covering 106 EMIL data-product endpoints (locational marginal prices, settlement point prices, system load, wind and solar production, ancillary services, outage capacity), and the Market Information System still
   serves public report archives anonymously with no account at all. Consumer energy data is a different story: ERCOT operates no consumer usage API and implements no Green Button / ESPI surface. Texas residential interval data lives in Smart Meter Texas, which is operated by the joint Transmission and Distribution Utilities under PUCT oversight, not by ERCOT. The market-participant SOAP estate (ERCOT Web Services, MarkeTrak, Retail API) is documented publicly on GitHub but reachable only by certified market participants.'
@@ -435,17 +444,17 @@ modified: '2026-10-06'
 name: ERCOT
 nav: Providers
 network: true
-overview: 'ERCOT publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including EMIL Products API, NP3 233 CD API, NP3 565 CD API, and 38 more. Tagged areas include Energy, United States, Electricity, Energy Markets, and Grid.
+overview: 'ERCOT publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including EMIL Products API, NP3 233 CD API, NP3 565 CD API, and 38 more. Tagged areas include Energy, United States, Electricity, Energy Markets, and Grid.
 
 
   The ERCOT catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ERCOT''s developer surface includes engineering blog, authentication, changelog, documentation, API reference, getting-started guide, signup flow, and 33 more developer resources.'
-random_paper: 13
+  ERCOT''s developer surface includes engineering blog, authentication, changelog, documentation, API reference, getting-started guide, signup flow, and 34 more developer resources.'
+random_paper: 21
 rate_limits:
 - limit_count: 2
-  name: Ercot Rate Limits
+  name: ERCOT Rate Limits
   slug: ercot-rate-limits
 rules:
 - authorship: generated
@@ -461,28 +470,39 @@ rules:
     warn: 7
   slug: ercot-rules
 scopes:
-- name: Ercot Scopes
+- name: ERCOT Scopes
   scope_count: 3
   slug: ercot-scopes
   summary_line: 3 scopes · password
 score:
   band: developing
-  composite: 53.1
+  composite: 51.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.44
+      facet: regulatory
+      mean: 13.2
+      score: 36.1
+      weight: 0.15
+    base: 48.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.51
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 42.5
     catalog_earned_first_party: 8.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 59.4
     developer_ergonomics: 58.9
     discoverability: 60.7
-    operational_transparency: 55.3
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -490,7 +510,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.8
+  previous_composite: 51.5
   provenance:
     conformance: derived
     contracts:
@@ -505,9 +525,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 41.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -516,11 +536,11 @@ score:
 screenshot: https://apis.io/screenshots/ercot/ercot-2026-08-07T164957.png
 security:
 - kind: authentication
-  name: Ercot Authentication
+  name: ERCOT Authentication
   slug: ercot-authentication
   summary_line: apiKey/http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Ercot Domain Security
+  name: ERCOT Domain Security
   slug: ercot-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

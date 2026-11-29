@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: quarter
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 33.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
-  human_in_the_loop: 1
-  name: 01Mind Net Agentic Access
+  human_in_the_loop: 0
+  name: 01Mind Agentic Access
   operation_count: 28
   slug: 01mind-net-agentic-access
-  summary_line: 28 operations · 18 acting · 1 human-in-the-loop
+  summary_line: 28 operations · 18 acting
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server at https://01mind.net/mcp (Streamable HTTP, POST only, protocol version 2025-06-18, serverInfo 01Mind 3.0.0). tools/list and initialize answer anonymously with thr
@@ -66,11 +70,13 @@ apis:
   slug: 01mind-net-campaigns-api
 - baseURL: https://01mind.net/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Charon API from 01Mind — 1 operation(s) for charon.
   name: 01Mind Charon API
   slug: 01mind-net-charon-api
 - baseURL: https://01mind.net/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Document Templates API from 01Mind — 2 operation(s) for document templates.
   name: 01Mind Document Templates API
   slug: 01mind-net-document-templates-api
@@ -81,6 +87,7 @@ apis:
   slug: 01mind-net-execute-api
 - baseURL: https://01mind.net/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Research API from 01Mind — 2 operation(s) for research.
   name: 01Mind Research API
   slug: 01mind-net-research-api
@@ -96,11 +103,13 @@ apis:
   slug: 01mind-net-token-topups-api
 - baseURL: https://01mind.net/mcp
   baseurl_source: declared
+  conformant_ops: 1
   description: The Tool Requests API from 01Mind — 7 operation(s) for tool requests.
   name: 01Mind Tool Requests API
   slug: 01mind-net-tool-requests-api
 - baseURL: https://01mind.net/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Venue API from 01Mind — 4 operation(s) for venue.
   name: 01Mind Venue API
   slug: 01mind-net-venue-api
@@ -232,12 +241,37 @@ common:
   title: ''
   type: Subprocessors
   url: https://01mind.net/privacy
+- group: commercial
+  href: https://artifacts.apis.io/01mind-net/terms/01mind-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/01mind-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/01mind-net/privacy/01mind-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/01mind-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/01mind-net/eligibility/01mind-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/01mind-net-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/01mind-net/ai-preferences/01mind-net-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/01mind-net-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/01mind-net/data-license/01mind-net-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/01mind-net-data-license.yml
 created: '2026-09-19'
 description: '01Mind is a Melbourne, Australia software and intelligence-system maker (a registered business name of a sole trader, ABN 36 557 232 677) that runs an agent-facing "superstore" at 01mind.net: paid, per-call API services for autonomous agents — document rendering to real .docx/.xlsx files, plaintext email sending, live legal-research answers, AI-written compliance reference packs, agent-economy venue intelligence and an on-demand safe tool-generation engine (Charon) — settled in USDC on Base through the x402 protocol with no account required. The same catalogue is exposed three ways: a 28-operation OpenAPI 3.0.3 REST contract at https://01mind.net/openapi.json, a remote MCP server at https://01mind.net/mcp that answers an anonymous tools/list, and an A2A 0.3.0 agent card at /.well-known/agent-card.json declaring ten skills purchasable through the a2a-x402 payment extension.'
 finops:
 - has_sources: true
   method: derived
-  name: 01Mind Net Finops
+  name: 01Mind Finops
   primary_unit: document
   service_category: ''
   slug: 01mind-net-finops
@@ -251,21 +285,21 @@ modified: '2026-09-19'
 name: 01Mind
 nav: Providers
 network: true
-overview: '01Mind publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Charon API, Document Templates API, and 8 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
+overview: '01Mind publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Campaigns API, Charon API, Document Templates API, and 8 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
 
 
   The 01Mind catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  01Mind''s developer surface includes documentation, pricing, support, authentication, sandbox, and 22 more developer resources.'
+  01Mind''s developer surface includes documentation, pricing, support, authentication, sandbox, and 27 more developer resources.'
 plans:
-- name: 01Mind Net Plans Pricing
+- name: 01Mind Plans Pricing
   plan_count: 12
   slug: 01mind-net-plans-pricing
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: 01Mind Net Rate Limits
+  name: 01Mind Rate Limits
   slug: 01mind-net-rate-limits
 rules:
 - authorship: generated
@@ -282,22 +316,39 @@ rules:
   slug: 01mind-net-rules
 score:
   band: developing
-  composite: 49.7
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.86
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 62.5
     catalog_earned_first_party: 20.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 31.8
-    contract_quality: 48.3
+    contract_quality: 52.6
     developer_ergonomics: 42.3
     discoverability: 65.0
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -305,7 +356,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 48.5
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -321,9 +372,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -331,11 +382,11 @@ score:
 screenshot: https://apis.io/screenshots/01mind-net/01mind-net-2026-10-11T091958.png
 security:
 - kind: authentication
-  name: 01Mind Net Authentication
+  name: 01Mind Authentication
   slug: 01mind-net-authentication
   summary_line: apiKey · 4 schemes
 - kind: domain-security
-  name: 01Mind Net Domain Security
+  name: 01Mind Domain Security
   slug: 01mind-net-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

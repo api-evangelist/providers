@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Departi's Model Context Protocol server (JSON-RPC 2.0 over HTTP, server version 3.2.0) for AI agents, chatbots and travel automation. It exposes seven tools - visa requirements, Schengen 90/180 tracki
@@ -177,11 +181,36 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/departi-travel
+- group: commercial
+  href: https://artifacts.apis.io/departi-eu/terms/departi-eu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/departi-eu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/departi-eu/privacy/departi-eu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/departi-eu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/departi-eu/eligibility/departi-eu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/departi-eu-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/departi-eu/ai-preferences/departi-eu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/departi-eu-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/departi-eu/data-license/departi-eu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/departi-eu-data-license.yml
 created: '2026-11-05'
 description: 'Departi (departi.eu) is a European travel platform built by Crint Consulting BV, based in Belgium, covering 189 destinations across 46 countries with curated accommodation, local experiences and practical guidance. It offers two memberships: Departi Explorer (EUR 4.90/mo) with member accommodation rates, experience booking, an AI travel concierge and group trip coordination, and Departi Nomad (EUR 9.90/mo) adding visa guidance, tax and fiscal analysis, Schengen tracking and a compliance concierge for digital nomads, remote workers and relocators. Developers integrate via a Model Context Protocol (MCP) server to search workation stays, query destination intelligence and book flights programmatically.'
 examples:
 - key_count: 3
-  name: Departi Eu Mcp Tools List
+  name: Departi Mcp Tools List
   slug: departi-eu-mcp-tools-list
 image: https://departi.eu/favicon.svg
 layout: provider
@@ -196,38 +225,64 @@ network: true
 overview: 'Departi is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Travel, Digital Nomads, Accommodation, and Visa.
 
 
-  Departi''s developer surface includes authentication, documentation, engineering blog, pricing, and 24 more developer resources.'
+  Departi''s developer surface includes authentication, documentation, engineering blog, pricing, and 29 more developer resources.'
 plans:
-- name: Departi Eu Plans Pricing
+- name: Departi Plans Pricing
   plan_count: 3
   slug: departi-eu-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 2
-  name: Departi Eu Rate Limits
+  name: Departi Rate Limits
   slug: departi-eu-rate-limits
 scopes:
-- name: Departi Eu Scopes
+- name: Departi Scopes
   scope_count: 1
   slug: departi-eu-scopes
   summary_line: 1 scope
 score:
   band: thin
-  composite: 38.5
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 36.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.08
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 33.3
-    discoverability: 71.7
-    operational_transparency: 21.1
+    discoverability: 75.0
+    operational_transparency: 19.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - belgium
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -236,20 +291,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Departi Eu Authentication
+  name: Departi Authentication
   slug: departi-eu-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Departi Eu Domain Security
+  name: Departi Domain Security
   slug: departi-eu-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: departi-eu

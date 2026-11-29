@@ -19,7 +19,7 @@ name: Minit
 nav: Providers
 network: true
 overview: Minit is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Process Mining, Business Process Management, Process Automation, and Analytics.
-random_paper: 17
+random_paper: 25
 slug: minit
 tags:
 - Company

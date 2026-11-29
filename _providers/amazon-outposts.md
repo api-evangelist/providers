@@ -1,103 +1,113 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 38.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 13
+- acting_count: 21
   human_in_the_loop: 0
   name: Amazon Outposts Agentic Access
-  operation_count: 26
+  operation_count: 45
   slug: amazon-outposts-agentic-access
-  summary_line: 26 operations · 13 acting
-api_count: 1
+  summary_line: 45 operations · 21 acting
+api_count: 11
 apis:
-- baseURL: https://outposts.amazonaws.com
+- baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Catalog API from Amazon Outposts — 2 operation(s) for catalog.
   name: Amazon Outposts Catalog API
   slug: amazon-outposts-catalog-api
-- baseURL: https://outposts.amazonaws.com
+- baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Connections API from Amazon Outposts — 2 operation(s) for connections.
   name: Amazon Outposts Connections API
   slug: amazon-outposts-connections-api
-- baseURL: https://outposts.amazonaws.com
+- baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The List Orders API from Amazon Outposts — 1 operation(s) for list orders.
   name: Amazon Outposts List Orders API
   slug: amazon-outposts-list-orders-api
-- baseURL: https://outposts.amazonaws.com
+- baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Orders API from Amazon Outposts — 3 operation(s) for orders.
   name: Amazon Outposts Orders API
   slug: amazon-outposts-orders-api
-- baseURL: https://outposts.amazonaws.com
+- baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Outposts API from Amazon Outposts — 4 operation(s) for outposts.
   name: Amazon Outposts API
   slug: amazon-outposts-outposts-api
-- baseURL: https://outposts.amazonaws.com
+- baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Sites API from Amazon Outposts — 5 operation(s) for sites.
   name: Amazon Outposts Sites API
   slug: amazon-outposts-sites-api
-- baseURL: https://outposts.amazonaws.com
+- baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon Outposts — 2 operation(s) for tags.
   name: Amazon Outposts Tags API
   slug: amazon-outposts-tags-api
-- baseURL: https://outposts.amazonaws.com
+- baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Outposts Capacity API from Amazon Outposts — 3 operation(s) for outposts capacity.
   name: Amazon Outposts Outposts Capacity API
   slug: amazon-outposts-capacity-api
-- baseURL: https://outposts.amazonaws.com
+- baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Outposts Operations API from Amazon Outposts — 14 operation(s) for outposts operations.
   name: Amazon Outposts Outposts Operations API
   slug: amazon-outposts-operations-api
-- baseURL: https://outposts.amazonaws.com
+- baseURL: https://outposts.{region}.amazonaws.com
   baseurl_source: declared
   description: The Outposts Quotes API from Amazon Outposts — 2 operation(s) for outposts quotes.
   name: Amazon Outposts Outposts Quotes API
   slug: amazon-outposts-quotes-api
-artifact_total: 557
+- baseURL: https://s3-outposts.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Outposts S3Outposts API from Amazon Outposts — 5 operation(s) for outposts s3outposts.
+  name: Amazon Outposts Outposts S3Outposts API
+  slug: amazon-outposts-s3outposts-api
+artifact_total: 618
 collections:
 - collection_type: postman
   name: AWS Outposts Catalog API
@@ -145,6 +155,127 @@ collections:
   name: AWS Outposts
   slug: open-amazon-outposts
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-outposts/rules/amazon-outposts-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-outposts-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-outposts/rules/amazon-outposts-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-outposts-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-outposts/rules/amazon-outposts-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-outposts-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-outposts/json-ld/amazon-outposts-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-outposts-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-outposts/vocabulary/amazon-outposts-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-outposts-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-outposts/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-outposts/data-model/amazon-outposts-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-outposts-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-outposts/cli/amazon-outposts-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-outposts-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-outposts/changelog/amazon-outposts-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-outposts-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-outposts/conventions/amazon-outposts-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-outposts-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-outposts/conventions/amazon-outposts-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-outposts-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-outposts/errors/amazon-outposts-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-outposts-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-outposts/errors/amazon-outposts-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-outposts-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-outposts/conformance/amazon-outposts-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-outposts-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-outposts/llms/amazon-outposts-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-outposts-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-outposts/well-known/amazon-outposts-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-outposts-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-outposts/well-known/amazon-outposts-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-outposts-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-outposts/hosts/amazon-outposts-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-outposts-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-outposts/vendors/amazon-outposts-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-outposts-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-outposts/packages/amazon-outposts-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-outposts-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-outposts/packages/amazon-outposts-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-outposts-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-outposts/plans/amazon-outposts-plans-pricing.yml
   title: ''
@@ -286,6 +417,26 @@ common:
   title: Openapi Address Line3
   type: JSONSchema
   url: json-schema/openapi-address-line3-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/amazon-outposts/terms/amazon-outposts-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-outposts-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-outposts/compliance/amazon-outposts-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-outposts-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-outposts/eligibility/amazon-outposts-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-outposts-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-outposts/ai-preferences/amazon-outposts-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-outposts-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Outposts is a family of fully managed solutions delivering AWS infrastructure and services to virtually any on-premises or edge location for a truly consistent hybrid experience. It allows you to extend AWS infrastructure, AWS services, APIs, and tools to virtually any data center, co-location space, or on-premises facility.
 examples:
@@ -770,6 +921,174 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-outposts.png
 json_schemas:
+- name: CancelCapacityTaskInput
+  property_count: 2
+  slug: amazon-outposts-cancel-capacity-task-input
+- name: CreateEndpointRequest
+  property_count: 5
+  slug: amazon-outposts-create-endpoint-request
+- name: CreateOrderInput
+  property_count: 6
+  slug: amazon-outposts-create-order-input
+- name: CreateOrderOutput
+  property_count: 1
+  slug: amazon-outposts-create-order-output
+- name: CreateOutpostInput
+  property_count: 7
+  slug: amazon-outposts-create-outpost-input
+- name: CreateQuoteInput
+  property_count: 7
+  slug: amazon-outposts-create-quote-input
+- name: CreateRenewalInput
+  property_count: 4
+  slug: amazon-outposts-create-renewal-input
+- name: CreateRenewalOutput
+  property_count: 6
+  slug: amazon-outposts-create-renewal-output
+- name: CreateSiteInput
+  property_count: 7
+  slug: amazon-outposts-create-site-input
+- name: DeleteOutpostInput
+  property_count: 1
+  slug: amazon-outposts-delete-outpost-input
+- name: DeleteQuoteInput
+  property_count: 1
+  slug: amazon-outposts-delete-quote-input
+- name: DeleteSiteInput
+  property_count: 1
+  slug: amazon-outposts-delete-site-input
+- name: GetCapacityTaskInput
+  property_count: 2
+  slug: amazon-outposts-get-capacity-task-input
+- name: GetCapacityTaskOutput
+  property_count: 13
+  slug: amazon-outposts-get-capacity-task-output
+- name: GetCatalogItemInput
+  property_count: 1
+  slug: amazon-outposts-get-catalog-item-input
+- name: GetCatalogItemOutput
+  property_count: 1
+  slug: amazon-outposts-get-catalog-item-output
+- name: GetConnectionRequest
+  property_count: 1
+  slug: amazon-outposts-get-connection-request
+- name: GetConnectionResponse
+  property_count: 2
+  slug: amazon-outposts-get-connection-response
+- name: GetOrderInput
+  property_count: 1
+  slug: amazon-outposts-get-order-input
+- name: GetOrderOutput
+  property_count: 1
+  slug: amazon-outposts-get-order-output
+- name: GetOutpostBillingInformationOutput
+  property_count: 5
+  slug: amazon-outposts-get-outpost-billing-information-output
+- name: GetOutpostInput
+  property_count: 1
+  slug: amazon-outposts-get-outpost-input
+- name: GetQuoteInput
+  property_count: 1
+  slug: amazon-outposts-get-quote-input
+- name: GetSiteInput
+  property_count: 1
+  slug: amazon-outposts-get-site-input
+- name: ListAssetInstancesInput
+  property_count: 7
+  slug: amazon-outposts-list-asset-instances-input
+- name: ListAssetsInput
+  property_count: 6
+  slug: amazon-outposts-list-assets-input
+- name: ListCapacityTasksInput
+  property_count: 4
+  slug: amazon-outposts-list-capacity-tasks-input
+- name: ListCatalogItemsInput
+  property_count: 5
+  slug: amazon-outposts-list-catalog-items-input
+- name: ListCatalogItemsOutput
+  property_count: 2
+  slug: amazon-outposts-list-catalog-items-output
+- name: ListEndpointsResult
+  property_count: 2
+  slug: amazon-outposts-list-endpoints-result
+- name: ListOrdersInput
+  property_count: 3
+  slug: amazon-outposts-list-orders-input
+- name: ListOrdersOutput
+  property_count: 2
+  slug: amazon-outposts-list-orders-output
+- name: ListOutpostsInput
+  property_count: 5
+  slug: amazon-outposts-list-outposts-input
+- name: ListOutpostsOutput
+  property_count: 2
+  slug: amazon-outposts-list-outposts-output
+- name: ListOutpostsWithS3Request
+  property_count: 2
+  slug: amazon-outposts-list-outposts-with-s3-request
+- name: ListOutpostsWithS3Result
+  property_count: 2
+  slug: amazon-outposts-list-outposts-with-s3-result
+- name: ListQuotesInput
+  property_count: 2
+  slug: amazon-outposts-list-quotes-input
+- name: ListQuotesOutput
+  property_count: 2
+  slug: amazon-outposts-list-quotes-output
+- name: ListSharedEndpointsRequest
+  property_count: 3
+  slug: amazon-outposts-list-shared-endpoints-request
+- name: ListSharedEndpointsResult
+  property_count: 2
+  slug: amazon-outposts-list-shared-endpoints-result
+- name: ListSitesInput
+  property_count: 5
+  slug: amazon-outposts-list-sites-input
+- name: ListSitesOutput
+  property_count: 2
+  slug: amazon-outposts-list-sites-output
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-outposts-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-outposts-list-tags-for-resource-response
+- name: StartCapacityTaskInput
+  property_count: 7
+  slug: amazon-outposts-start-capacity-task-input
+- name: StartCapacityTaskOutput
+  property_count: 13
+  slug: amazon-outposts-start-capacity-task-output
+- name: StartConnectionRequest
+  property_count: 4
+  slug: amazon-outposts-start-connection-request
+- name: StartConnectionResponse
+  property_count: 2
+  slug: amazon-outposts-start-connection-response
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-outposts-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-outposts-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-outposts-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-outposts-untag-resource-response
+- name: UpdateOutpostInput
+  property_count: 4
+  slug: amazon-outposts-update-outpost-input
+- name: UpdateQuoteInput
+  property_count: 8
+  slug: amazon-outposts-update-quote-input
+- name: UpdateSiteInput
+  property_count: 4
+  slug: amazon-outposts-update-site-input
+- name: UpdateSiteRackPhysicalPropertiesInput
+  property_count: 10
+  slug: amazon-outposts-update-site-rack-physical-properties-input
 - name: AccessDeniedException
   property_count: 0
   slug: openapi-access-denied-exception
@@ -1864,6 +2183,10 @@ json_structures:
   property_count: 0
   slug: openapi-wire-guard-public-key-structure
 jsonld:
+- class_count: 120
+  name: Amazon Outposts Context
+  property_count: 204
+  slug: amazon-outposts-context
 - class_count: 118
   name: Amazon Outposts Openapi Context
   property_count: 101
@@ -1873,20 +2196,20 @@ modified: '2026-09-16'
 name: Amazon Outposts
 nav: Providers
 network: true
-overview: 'Amazon Outposts publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Connections API, List Orders API, and 7 more. Tagged areas include Amazon Web Services, Edge Computing, Hybrid Cloud, Infrastructure, and On-Premises.
+overview: 'Amazon Outposts is listed with 11 APIs on the [APIs.io](https://apis.io/) network, including Catalog API, Connections API, List Orders API, and 8 more. Tagged areas include Amazon Web Services, Edge Computing, Hybrid Cloud, Infrastructure, and On-Premises.
 
 
-  The Amazon Outposts catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Outposts catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Outposts'' developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 24 more developer resources.'
+  Amazon Outposts'' developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 53 more developer resources.'
 plans:
 - name: Amazon Outposts Plans Pricing
   plan_count: 0
   slug: amazon-outposts-plans-pricing
-random_paper: 20
+random_paper: 18
 rate_limits:
-- limit_count: 5
+- limit_count: 2
   name: Amazon Outposts Rate Limits
   slug: amazon-outposts-rate-limits
 rules:
@@ -1902,6 +2225,18 @@ rules:
     warn: 4
   slug: amazon-outposts-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Amazon Outposts API Rules
+  rule_count: 58
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-outposts-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -1914,39 +2249,59 @@ rules:
     warn: 15
   slug: amazon-outposts-spectral-rules
 score:
-  band: strong
-  composite: 54.3
+  band: exemplar
+  composite: 71.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.67
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 60.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    artifact_dirs: 45
+    catalog_earned: 77.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 46.1
-    contract_governance: 27.3
-    contract_quality: 65.8
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 52.7
+    access_clarity: 61.7
+    contract_governance: 31.8
+    contract_quality: 84.6
+    developer_ergonomics: 74.4
+    discoverability: 91.1
+    operational_transparency: 61.9
+  previous_composite: 71.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 30.0
-      total: 10
+      marker_coverage: 91.7
+      total: 12
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1969,6 +2324,12 @@ security:
   name: Amazon Outposts Trust Center
   slug: amazon-outposts-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: manage-capacity
+  slug: amazon-outposts-manage-capacity
+- name: order-outpost
+  slug: amazon-outposts-order-outpost
 slug: amazon-outposts
 tags:
 - Amazon Web Services

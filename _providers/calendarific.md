@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -214,6 +218,31 @@ common:
   title: ''
   type: Tools
   url: https://github.com/noalimoy/calendarific-mcp-server
+- group: commercial
+  href: https://artifacts.apis.io/calendarific/terms/calendarific-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/calendarific-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/calendarific/privacy/calendarific-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/calendarific-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/calendarific/eligibility/calendarific-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/calendarific-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/calendarific/ai-preferences/calendarific-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/calendarific-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/calendarific/data-license/calendarific-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/calendarific-data-license.yml
 created: '2026-05-28'
 description: Worldwide public holidays REST API covering 230+ countries. Calendarific provides national, local, religious, and observance holiday data with localization across many ISO-639 languages. Used for ecommerce scheduling, HR systems, travel planning, payroll, and global operations.
 examples:
@@ -289,13 +318,13 @@ modified: '2026-10-06'
 name: Calendarific
 nav: Providers
 network: true
-overview: 'Calendarific publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Countries API, Holidays API, and Languages API. Tagged areas include Calendar, Public APIs, Holidays, Worldwide, and Localization.
+overview: 'Calendarific publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Countries API, Holidays API, and Languages API. Tagged areas include Calendar, Public APIs, Holidays, Worldwide, and Localization.
 
 
   The Calendarific catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Calendarific''s developer surface includes engineering blog, authentication, signup flow, pricing, support, tooling, and 23 more developer resources.'
+  Calendarific''s developer surface includes engineering blog, authentication, signup flow, pricing, support, tooling, and 28 more developer resources.'
 plans:
 - name: Calendarific Plans Pricing
   plan_count: 8
@@ -303,7 +332,7 @@ plans:
 - name: Calendarific Price Estimates
   plan_count: 0
   slug: calendarific-price-estimates
-random_paper: 13
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Calendarific Rate Limits
@@ -334,28 +363,39 @@ rules:
   slug: calendarific-rules
 score:
   band: strong
-  composite: 55.5
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 55.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.02
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 78.0
+    artifact_dirs: 29
+    catalog_earned: 74.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.0
+    catalog_gap: 40.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 27.3
-    contract_quality: 63.9
+    contract_quality: 66.9
     developer_ergonomics: 58.3
-    discoverability: 73.2
-    operational_transparency: 2.6
+    discoverability: 66.1
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - global
-  previous_composite: 55.5
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     contracts:
@@ -368,9 +408,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

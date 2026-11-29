@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: First-party REST API gateway behind the STARFIRE customer dashboard. Route prefixes observed in the provider's own published dashboard bundle include /api/v1/tasking-orders, /api/v1/images/, /api/v1/t
@@ -107,6 +111,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://turionspace.com/terms-conditions
+- group: other
+  href: https://artifacts.apis.io/turion-space/privacy/turion-space-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/turion-space-privacy-policy.yml
 coverage:
   checked: '2026-09-01'
   detail: Turion Space runs a real first-party REST API — its own runtime config at app.turionspace.com/config.js names URL_API_GATEWAY as https://api.app.turionspace.com, and the gateway answers live — but there is no /developers, /docs or /pricing page anywhere in the turionspace.com sitemap, and the only entry point is the STARFIRE dashboard SPA, which serves a login shell and holds the entire reference behind an authenticated customer session.
@@ -132,21 +141,32 @@ network: true
 overview: 'Turion Space is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Space, Satellite, Space Domain Awareness, and Non-Earth Imaging.
 
 
-  Turion Space''s developer surface includes engineering blog and 13 more developer resources.'
+  Turion Space''s developer surface includes engineering blog and 14 more developer resources.'
 plans:
 - name: Turion Space Plans Pricing
   plan_count: 0
   slug: turion-space-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Turion Space Rate Limits
   slug: turion-space-rate-limits
 score:
   band: emerging
-  composite: 13.5
+  composite: 13.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 14.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.73
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -154,13 +174,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 13.5
+    operational_transparency: 4.8
+  previous_composite: 13.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -169,9 +189,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -393,7 +397,7 @@ modified: '2026-05-19'
 name: Tango
 nav: Providers
 network: true
-overview: 'Tango publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Catalog API, Customers API, and 6 more. Tagged areas include Catalog Management, Digital Rewards, Gift Cards, Incentives, and Loyalty.
+overview: 'Tango publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Accounts API, Catalog API, Customers API, and 6 more. Tagged areas include Catalog Management, Digital Rewards, Gift Cards, Incentives, and Loyalty.
 
 
   The Tango catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -404,7 +408,7 @@ plans:
 - name: Tango Plans Pricing
   plan_count: 3
   slug: tango-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Tango Rate Limits
@@ -435,23 +439,40 @@ rules:
   slug: tango-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.73
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.2
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 57.2
+    contract_quality: 64.2
     developer_ergonomics: 47.6
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 40.0
+    operational_transparency: 21.4
+  previous_composite: 42.7
   provenance:
     agentic_access: derived
     contracts:
@@ -465,9 +486,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

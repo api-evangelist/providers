@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/squadle-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/squadle/terms/squadle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/squadle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/squadle/eligibility/squadle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/squadle-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/squadle/data-license/squadle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/squadle-data-license.yml
 created: '2026-07-17'
 description: Squadle is a food safety and operational compliance platform for multi-unit restaurant and foodservice operations. It combines IoT remote temperature monitoring (its Remote Temperature System) with digital food-safety checklists, shift management, and patented ZeroTouch technology that automates temperature logging and triggers corrective actions. The platform reports 3.3B+ completed tasks and 100M+ temperatures measured. Squadle was acquired by Crunchtime and now operates as part of the Crunchtime Operations Execution platform; the squadle.com domain redirects to crunchtime.com/squadle. No public API or developer platform is currently published.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/squadle.png
@@ -87,12 +106,23 @@ name: Squadle
 nav: Providers
 network: true
 overview: Squadle is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food Safety, Restaurant Operations, Compliance, and IoT.
-random_paper: 7
+random_paper: 23
 score:
   band: emerging
-  composite: 15.4
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 14.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.82
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -100,13 +130,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 37.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 15.4
+  previous_composite: 14.8
   provenance:
     conformance: first-party
   regulatory:
@@ -114,9 +144,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

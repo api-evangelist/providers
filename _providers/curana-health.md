@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Standards-based FHIR R4 (4.0.1) Patient Access API published for CMS-9115-F / ONC 21st Century Cures Act compliance. Lets Medicare Advantage members authorize third-party applications via OAuth 2.0 to
@@ -159,6 +163,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/curana-health-domain-security.yml
+- group: operate
+  href: https://artifacts.apis.io/curana-health/deprecation/curana-health-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/curana-health-deprecation-policy.yml
 created: '2026-07-17'
 description: Curana Health is a value-based senior-living healthcare company delivering on-site primary care, behavioral health, palliative care, integrated care management, and chronic-condition management to 250,000+ residents across 2,000+ senior living and skilled-nursing communities in more than 30 states, supported by 1,400+ providers, a national medical group, Accountable Care Organizations (ACOs), and Medicare Advantage Special Needs Plans. In support of the CMS Interoperability and Patient Access final rule (CMS-9115-F) and the ONC 21st Century Cures Act final rule (45 CFR 170.213 / 170.215), Curana Health publishes a standards-based FHIR R4 Interoperability (Patient Access) API at fhir.curanahealth.com that lets Medicare Advantage members authorize third-party apps to access their claims, encounter, and clinical data using OAuth 2.0, alongside a public provider-directory surface.
 image: https://curanahealth.com/wp-content/uploads/2025/04/Curana-Health-Logo-Full-Color-1000px-300x84.webp
@@ -170,8 +179,8 @@ network: true
 overview: 'Curana Health is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Digital Health, Healthcare, FHIR, and Interoperability.
 
 
-  Curana Health''s developer surface includes engineering blog, documentation, API reference, signup flow, authentication, changelog, sandbox, and 17 more developer resources.'
-random_paper: 13
+  Curana Health''s developer surface includes engineering blog, documentation, API reference, signup flow, authentication, changelog, sandbox, and 18 more developer resources.'
+random_paper: 9
 scopes:
 - name: Curana Health Scopes
   scope_count: 0
@@ -179,9 +188,20 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.3
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.15
+      facet: regulatory
+      mean: 12.1
+      score: 39.8
+      weight: 0.15
+    base: 27.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.69
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -189,13 +209,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 33.3
+    operational_transparency: 26.2
+  previous_composite: 31.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -210,9 +230,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 44.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://yoursubdomain.zendesk.com/qa
@@ -262,7 +266,7 @@ plans:
 - name: Klaus Price Estimates
   plan_count: 0
   slug: klaus-price-estimates
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 4
   name: Klaus Rate Limits
@@ -282,23 +286,40 @@ rules:
   slug: klaus-rules
 score:
   band: strong
-  composite: 64.7
+  composite: 61.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.28
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 46.3
+    contract_quality: 50.4
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 76.3
-  previous_composite: 63.5
+    operational_transparency: 71.4
+  previous_composite: 61.3
   provenance:
     conformance: derived
     contracts:
@@ -314,8 +335,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 4.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -147,6 +151,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/daz-3d-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/daz-3d/terms/daz-3d-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/daz-3d-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/daz-3d/privacy/daz-3d-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/daz-3d-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/daz-3d/eligibility/daz-3d-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/daz-3d-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/daz-3d/ai-preferences/daz-3d-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/daz-3d-ai-preferences.yml
 coverage:
   checked: '2026-08-12'
   detail: Daz 3D publishes a complete, public DAZ Script API reference and its own DSON JSON file format spec as human-readable DokuWiki pages, but ships no OpenAPI, GraphQL SDL, AsyncAPI, Postman collection or JSON Schema anywhere — and api.daz3d.com, the only API-shaped hostname it owns, 302s every path to the marketing site root.
@@ -174,21 +198,32 @@ network: true
 overview: 'DAZ 3D is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include 3D, 3D Content, Digital Assets, Graphics, and Rendering.
 
 
-  DAZ 3D''s developer surface includes documentation, API reference, getting-started guide, SDKs, engineering blog, support, pricing, and 17 more developer resources.'
+  DAZ 3D''s developer surface includes documentation, API reference, getting-started guide, SDKs, engineering blog, support, pricing, and 21 more developer resources.'
 plans:
-- name: Daz 3D Plans Pricing
+- name: DAZ 3D Plans Pricing
   plan_count: 3
   slug: daz-3d-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Daz 3D Rate Limits
+  name: DAZ 3D Rate Limits
   slug: daz-3d-rate-limits
 score:
   band: thin
-  composite: 33.8
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 32.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.6
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -196,13 +231,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 42.9
     discoverability: 48.3
-    operational_transparency: 18.4
-  previous_composite: 33.8
+    operational_transparency: 19.0
+  previous_composite: 32.6
   provenance:
     conformance: first-party
     mcp: third-party
@@ -211,9 +246,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -222,7 +257,7 @@ score:
 screenshot: https://apis.io/screenshots/daz-3d/daz-3d-2026-09-02T145219.png
 security:
 - kind: domain-security
-  name: Daz 3D Domain Security
+  name: DAZ 3D Domain Security
   slug: daz-3d-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: daz-3d

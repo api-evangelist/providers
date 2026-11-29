@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -217,6 +221,21 @@ common:
   title: SimpleOAIHarvester — Reference Harvester Script
   type: CodeExamples
   url: https://github.com/Q42/SimpleOAIHarvester
+- group: commercial
+  href: https://artifacts.apis.io/rijksmuseum/terms/rijksmuseum-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rijksmuseum-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rijksmuseum/eligibility/rijksmuseum-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rijksmuseum-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/rijksmuseum/data-license/rijksmuseum-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rijksmuseum-data-license.yml
 created: '2026-05-28'
 description: Rijksmuseum is the Dutch national museum dedicated to Dutch arts and history, located in Amsterdam. Its RijksData open-data programme exposes more than 800,000 collection object metadata records, 600,000+ public-domain images, 320,000 bibliographic records, 160,000 actor / institution records, and 70,000 controlled-vocabulary terms through a family of JSON-based REST APIs, an OAI-PMH harvesting endpoint, IIIF tile services, and linked-data dumps.
 examples:
@@ -284,12 +303,12 @@ overview: 'Rijksmuseum is listed with 5 APIs on the [APIs.io](https://apis.io/) 
   The Rijksmuseum catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Rijksmuseum''s developer surface includes engineering blog, authentication, documentation, signup flow, tooling, code examples, and 23 more developer resources.'
+  Rijksmuseum''s developer surface includes engineering blog, authentication, documentation, signup flow, tooling, code examples, and 26 more developer resources.'
 plans:
 - name: Rijksmuseum Plans Pricing
   plan_count: 1
   slug: rijksmuseum-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Rijksmuseum Rate Limits
@@ -320,9 +339,20 @@ rules:
   slug: rijksmuseum-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 13.3
+      score: 14.7
+      weight: 0.15
+    base: 30.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.89
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 73.0
     catalog_earned_first_party: 0.0
     catalog_gap: 42.0
@@ -330,18 +360,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 27.3
-    contract_quality: 31.2
+    contract_quality: 35.4
     developer_ergonomics: 19.0
-    discoverability: 78.6
-    operational_transparency: 7.9
+    discoverability: 71.4
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - netherlands
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 30.6
+  previous_composite: 30.9
   provenance:
     agentic_access: derived
     contracts:
@@ -354,9 +384,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

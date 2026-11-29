@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.1
-  scored_at: '2026-11-06'
+  score: 42.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Spothero Agentic Access
+  name: SpotHero Agentic Access
   operation_count: 8
   slug: spothero-agentic-access
   summary_line: 8 operations · 2 acting
@@ -59,26 +63,60 @@ apis:
   baseurl_source: declared
   description: Check real-time parking availability
   name: SpotHero Availability API
+  phrasing_intents:
+  - id: get-facility-availability
+    intent: Check real-time parking availability
+    question: How many spots are still available at a facility for my time window?
+  phrasing_ops: 1
   slug: spothero-availability-api
 - baseURL: https://api.spothero.com/v2
   baseurl_source: declared
   description: Retrieve facility details, amenities, pricing, and directions
   name: SpotHero Facilities API
+  phrasing_intents:
+  - id: get-facility
+    intent: Get a parking facility's details
+    question: What are the operating hours and pricing of a specific parking facility?
+  phrasing_ops: 1
   slug: spothero-facilities-api
 - baseURL: https://api.spothero.com/v2
   baseurl_source: declared
   description: Retrieve pricing and rate information
   name: SpotHero Rates API
+  phrasing_intents:
+  - id: get-facility-rates
+    intent: Get hourly, daily and monthly rates for a facility
+    question: What hourly and daily rates does a parking facility charge?
+  phrasing_ops: 1
   slug: spothero-rates-api
 - baseURL: https://api.spothero.com/v2
   baseurl_source: declared
   description: Create, manage, and cancel parking reservations
   name: SpotHero Reservations API
+  phrasing_intents:
+  - id: list-reservations
+    intent: List my partner parking reservations
+    question: Which parking reservations have I made as a partner?
+  - id: create-reservation
+    intent: Reserve a parking spot at a facility
+    question: How do I book a parking spot at a facility for a driver and vehicle?
+  - id: get-reservation
+    intent: Get a parking reservation
+    question: What are the details of one of my reservations?
+  - id: cancel-reservation
+    intent: Cancel a parking reservation
+    question: How do I cancel a parking reservation I made?
+  phrasing_ops: 4
   slug: spothero-reservations-api
 - baseURL: https://api.spothero.com/v2
   baseurl_source: declared
   description: Search for available parking locations and facilities
   name: SpotHero Search API
+  phrasing_intents:
+  - id: search-parking
+    intent: Search parking near a location
+    question: Where is parking available near a given address or coordinates?
+  phrasing_ops: 1
   slug: spothero-search-api
 artifact_total: 33
 collections:
@@ -230,15 +268,15 @@ created: '2025-02-06'
 description: SpotHero is the leading digital parking marketplace in North America, offering a flexible parking API and developer toolkit that connects vehicles, drivers, and mobility apps with the largest network of off-street parking facilities. The platform enables navigation apps, rideshare services, connected cars, and enterprise fleets to seamlessly book and manage parking reservations. SpotHero was acquired by Uber in 2026 to power parking reservation experiences within the Uber app.
 examples:
 - key_count: 3
-  name: Spothero Create Reservation Example
+  name: SpotHero Create Reservation Example
   slug: spothero-create-reservation-example
 - key_count: 3
-  name: Spothero Search Parking Example
+  name: SpotHero Search Parking Example
   slug: spothero-search-parking-example
 finops:
 - has_sources: false
   method: generated
-  name: Spothero Finops
+  name: SpotHero Finops
   primary_unit: request
   service_category: API
   slug: spothero-finops
@@ -252,10 +290,10 @@ json_schemas:
   property_count: 15
   slug: spothero-reservation
 json_structures:
-- name: Spothero Facility Structure
+- name: SpotHero Facility Structure
   property_count: 0
   slug: spothero-facility-structure
-- name: Spothero Reservation Structure
+- name: SpotHero Reservation Structure
   property_count: 0
   slug: spothero-reservation-structure
 jsonld:
@@ -272,7 +310,7 @@ modified: '2026-05-19'
 name: SpotHero
 nav: Providers
 network: true
-overview: 'SpotHero publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availability API, Facilities API, Rates API, and 3 more. Tagged areas include Parking, Mobility, Transportation, Navigation, and Reservations.
+overview: 'SpotHero publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Availability API, Facilities API, Rates API, and 3 more. Tagged areas include Parking, Mobility, Transportation, Navigation, and Reservations.
 
 
   The SpotHero catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -280,13 +318,13 @@ overview: 'SpotHero publishes 6 API contracts indexed on the [APIs.io](https://a
 
   SpotHero''s developer surface includes authentication, documentation, engineering blog, and 21 more developer resources.'
 plans:
-- name: Spothero Plans Pricing
+- name: SpotHero Plans Pricing
   plan_count: 3
   slug: spothero-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 5
-  name: Spothero Rate Limits
+  name: SpotHero Rate Limits
   slug: spothero-rate-limits
 rules:
 - authorship: generated
@@ -314,9 +352,26 @@ rules:
   slug: spothero-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.66
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
@@ -324,13 +379,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 56.7
+    contract_quality: 64.3
     developer_ergonomics: 25.0
     discoverability: 68.3
-    operational_transparency: 13.2
-  previous_composite: 32.1
+    operational_transparency: 11.9
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     contracts:
@@ -344,9 +399,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -354,11 +409,11 @@ score:
 screenshot: https://apis.io/screenshots/spothero/spothero-2026-06-20T194352.png
 security:
 - kind: authentication
-  name: Spothero Authentication
+  name: SpotHero Authentication
   slug: spothero-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Spothero Domain Security
+  name: SpotHero Domain Security
   slug: spothero-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: spothero

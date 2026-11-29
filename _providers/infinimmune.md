@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/infinimmune
+- group: other
+  href: https://artifacts.apis.io/infinimmune/privacy/infinimmune-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/infinimmune-privacy-policy.yml
 created: '2026-07-17'
 description: Infinimmune is a biotechnology company that discovers and engineers human-derived antibody therapeutics. Its Complete Human Sequencing and Anthrobody library-on-B-cell platform surface rare antibodies that evolution has already proven in people, and its GLIMPSE antibody language model characterizes and optimizes candidates in silico for clinical development. Its lead program, IFX-101, is an IL-22 inhibitor for moderate-to-severe atopic dermatitis, with additional pipeline programs targeting IL-13, APRIL, and IL-17F. Backed by Playground Global. Infinimmune publishes no public developer API, SDKs, or machine-readable specifications; this API Evangelist profile captures the company identity and its public web, security, and legal surface.
 image: https://cdn.prod.website-files.com/690cad571d73e7d22fcd17e0/691fb88457f315754d06806d_0537e5d67857b8b6b32813b7197f4784_Frame%201597880071.png
@@ -72,13 +81,24 @@ network: true
 overview: 'Infinimmune is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Engineered Biology, Biotechnology, Antibody Discovery, and Therapeutics.
 
 
-  Infinimmune''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 7
+  Infinimmune''s developer surface includes engineering blog and 5 more developer resources.'
+random_paper: 13
 score:
   band: minimal
-  composite: 6.5
+  composite: 6.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 15.1
+      score: 3.6
+      weight: 0.15
+    base: 7.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.14
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,21 +106,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 6.5
+  previous_composite: 6.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

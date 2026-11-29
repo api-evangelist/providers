@@ -18,30 +18,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.4
-  scored_at: '2026-11-06'
+  score: 54.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 4
-  name: Cayra Io Agentic Access
+  name: Cayra Agentic Access
   operation_count: 95
   slug: cayra-io-agentic-access
   summary_line: 95 operations · 50 acting · 4 human-in-the-loop
@@ -137,7 +141,7 @@ apis:
   description: The whatsapp-webhook API from Cayra — 1 operation(s) for whatsapp-webhook.
   name: Cayra Whatsapp Webhook API
   slug: cayra-io-whatsapp-webhook-api
-artifact_total: 29
+artifact_total: 68
 common:
 - group: agent
   href: https://artifacts.apis.io/cayra-io/agentic-access/cayra-io-agentic-access.yml
@@ -246,6 +250,21 @@ common:
   title: ''
   type: Website
   url: https://cayra.io/
+- group: commercial
+  href: https://artifacts.apis.io/cayra-io/terms/cayra-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cayra-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cayra-io/privacy/cayra-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cayra-io-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/cayra-io/ai-preferences/cayra-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cayra-io-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -261,24 +280,141 @@ created: '2026-11-04'
 description: Cayra is an enterprise decision intelligence platform that lets sales, finance, and operations teams query ERP and enterprise databases in plain language for verifiable analysis. It can be deployed on-premises or in the cloud, offering secure, governed workflows and AI‑driven insights across the organization.
 image: https://cayra.io/og-image.png
 json_schemas:
+- name: ActivationRequest
+  property_count: 6
+  slug: cayra-io-activation-request
+- name: ActivationResponse
+  property_count: 7
+  slug: cayra-io-activation-response
+- name: AgreementAcceptanceRequest
+  property_count: 10
+  slug: cayra-io-agreement-acceptance-request
+- name: AgreementAcceptanceResponse
+  property_count: 11
+  slug: cayra-io-agreement-acceptance-response
+- name: AgreementCreateRequest
+  property_count: 4
+  slug: cayra-io-agreement-create-request
+- name: AgreementResponse
+  property_count: 6
+  slug: cayra-io-agreement-response
+- name: AgreementVersionCreateRequest
+  property_count: 6
+  slug: cayra-io-agreement-version-create-request
+- name: AgreementVersionResponse
+  property_count: 8
+  slug: cayra-io-agreement-version-response
 - name: BillingResponse
   property_count: 20
   slug: cayra-io-billing-response
+- name: Body_handle_incoming_whatsapp_api_v1_whatsapp_webhook_incoming_post
+  property_count: 5
+  slug: cayra-io-body-handle-incoming-whatsapp-api-v1-whatsapp-webhook-incoming-post
+- name: Body_whatsapp_status_callback_api_v1_messaging_whatsapp_status_callback_post
+  property_count: 5
+  slug: cayra-io-body-whatsapp-status-callback-api-v1-messaging-whatsapp-status-callback-post
+- name: CheckoutRequest
+  property_count: 2
+  slug: cayra-io-checkout-request
+- name: CheckoutResponse
+  property_count: 1
+  slug: cayra-io-checkout-response
 - name: CompanyCreateRequest
   property_count: 16
   slug: cayra-io-company-create-request
+- name: CreditPackListResponse
+  property_count: 1
+  slug: cayra-io-credit-pack-list-response
+- name: DailyUsageListResponse
+  property_count: 5
+  slug: cayra-io-daily-usage-list-response
 - name: DeploymentDetails
   property_count: 30
   slug: cayra-io-deployment-details
+- name: HealthResponse
+  property_count: 3
+  slug: cayra-io-health-response
+- name: HeartbeatResponse
+  property_count: 9
+  slug: cayra-io-heartbeat-response
+- name: InviteCreateRequest
+  property_count: 3
+  slug: cayra-io-invite-create-request
+- name: InviteCreateResponse
+  property_count: 2
+  slug: cayra-io-invite-create-response
+- name: InviteResolveResponse
+  property_count: 3
+  slug: cayra-io-invite-resolve-response
 - name: LicenseCreateRequest
   property_count: 14
   slug: cayra-io-license-create-request
 - name: LicenseDetails
   property_count: 27
   slug: cayra-io-license-details
+- name: LicenseStatusResponse
+  property_count: 10
+  slug: cayra-io-license-status-response
+- name: LicenseUsageEventRequest
+  property_count: 9
+  slug: cayra-io-license-usage-event-request
+- name: MarkUsedRequest
+  property_count: 1
+  slug: cayra-io-mark-used-request
 - name: PlaudWebhookPayload
   property_count: 8
   slug: cayra-io-plaud-webhook-payload
+- name: PoolStatusResponse
+  property_count: 10
+  slug: cayra-io-pool-status-response
+- name: ReplenishResponse
+  property_count: 2
+  slug: cayra-io-replenish-response
+- name: ReportFeedbackRequest
+  property_count: 7
+  slug: cayra-io-report-feedback-request
+- name: ReportFeedbackResponse
+  property_count: 2
+  slug: cayra-io-report-feedback-response
+- name: RoutingRegisterRequest
+  property_count: 3
+  slug: cayra-io-routing-register-request
+- name: RoutingResponse
+  property_count: 3
+  slug: cayra-io-routing-response
+- name: RoutingUnregisterRequest
+  property_count: 2
+  slug: cayra-io-routing-unregister-request
+- name: SelfServiceDeploymentResponse
+  property_count: 12
+  slug: cayra-io-self-service-deployment-response
+- name: SelfServiceWorkspaceSummaryResponse
+  property_count: 13
+  slug: cayra-io-self-service-workspace-summary-response
+- name: SetupIntentResponse
+  property_count: 1
+  slug: cayra-io-setup-intent-response
+- name: SubscriptionResponse
+  property_count: 10
+  slug: cayra-io-subscription-response
+- name: UpgradePreviewResponse
+  property_count: 8
+  slug: cayra-io-upgrade-preview-response
+- name: UsageBalanceResponse
+  property_count: 1
+  slug: cayra-io-usage-balance-response
+- name: UsageEventRequest
+  property_count: 10
+  slug: cayra-io-usage-event-request
+- name: UsageEventResponse
+  property_count: 3
+  slug: cayra-io-usage-event-response
+- name: WhatsAppSendRequest
+  property_count: 7
+  slug: cayra-io-whats-app-send-request
+- name: WhatsAppSendResponse
+  property_count: 6
+  slug: cayra-io-whats-app-send-response
 jsonld:
 - class_count: 120
   name: Cayra Io Context
@@ -289,18 +425,18 @@ modified: '2026-11-04'
 name: Cayra
 nav: Providers
 network: true
-overview: 'Cayra publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Admin Vm Pool API, Agreements API, and 15 more. Tagged areas include Artificial Intelligence, Enterprise, Decision Intelligence, ERP, and Database.
+overview: 'Cayra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Admin API, Admin Vm Pool API, Agreements API, and 15 more. Tagged areas include Artificial Intelligence, Enterprise, Decision Intelligence, ERP, and Database.
 
 
   The Cayra catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cayra''s developer surface includes support, pricing, documentation, engineering blog, and 19 more developer resources.'
+  Cayra''s developer surface includes support, pricing, documentation, engineering blog, and 22 more developer resources.'
 plans:
-- name: Cayra Io Plans Pricing
+- name: Cayra Plans Pricing
   plan_count: 3
   slug: cayra-io-plans-pricing
-random_paper: 21
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -315,22 +451,47 @@ rules:
     warn: 9
   slug: cayra-io-rules
 score:
-  band: thin
-  composite: 36.2
+  band: developing
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.77
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 56.3
-    developer_ergonomics: 8.3
-    discoverability: 66.1
+    contract_quality: 58.2
+    developer_ergonomics: 16.7
+    discoverability: 73.2
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,16 +506,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Cayra Io Domain Security
+  name: Cayra Domain Security
   slug: cayra-io-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: cayra-io

@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Apache Cloudstack Agentic Access
+  name: Apache CloudStack Agentic Access
   operation_count: 8
   slug: apache-cloudstack-agentic-access
   summary_line: 8 operations
@@ -203,6 +207,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apache-cloudstack-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apache-cloudstack/terms/apache-cloudstack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-cloudstack-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-cloudstack/data-license/apache-cloudstack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-cloudstack-data-license.yml
 created: '2026-03-16'
 description: Apache CloudStack is an open-source cloud computing platform developed by the Apache Software Foundation for creating, managing, and deploying infrastructure cloud services. It provides a comprehensive IaaS platform supporting multiple hypervisors (KVM, VMware vSphere, XenServer) and a rich API for programmatic cloud resource management. CloudStack is used by service providers and enterprises to build public, private, and hybrid cloud environments with virtual machine management, networking, storage, and multi-tenancy features.
 examples:
@@ -239,7 +253,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Cloudstack Finops
+  name: Apache CloudStack Finops
   primary_unit: request
   service_category: API
   slug: apache-cloudstack-finops
@@ -308,15 +322,15 @@ overview: 'Apache CloudStack is listed with 4 APIs on the [APIs.io](https://apis
   The Apache CloudStack catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apache CloudStack''s developer surface includes authentication, documentation, getting-started guide, support, changelog, and 19 more developer resources.'
+  Apache CloudStack''s developer surface includes authentication, documentation, getting-started guide, support, changelog, and 21 more developer resources.'
 plans:
-- name: Apache Cloudstack Plans Pricing
+- name: Apache CloudStack Plans Pricing
   plan_count: 3
   slug: apache-cloudstack-plans-pricing
-random_paper: 20
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Apache Cloudstack Rate Limits
+  name: Apache CloudStack Rate Limits
   slug: apache-cloudstack-rate-limits
 rules:
 - authorship: generated
@@ -343,10 +357,26 @@ rules:
     warn: 15
   slug: apache-cloudstack-spectral-rules
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: base
+      contribution: 6.87
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 31.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.88
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -354,16 +384,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 21.3
     contract_governance: 27.3
-    contract_quality: 20.6
+    contract_quality: 23.9
     developer_ergonomics: 34.5
     discoverability: 62.5
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 38.0
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
     contracts:
@@ -377,24 +407,25 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/apache-cloudstack/apache-cloudstack-2026-06-20T172047.png
 security:
 - kind: authentication
-  name: Apache Cloudstack Authentication
+  name: Apache CloudStack Authentication
   slug: apache-cloudstack-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Apache Cloudstack Domain Security
+  name: Apache CloudStack Domain Security
   slug: apache-cloudstack-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Cloudstack Vulnerability Disclosure
+  name: Apache CloudStack Vulnerability Disclosure
   slug: apache-cloudstack-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-cloudstack

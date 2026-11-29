@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-06'
+  score: 46.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 128
+- acting_count: 126
   human_in_the_loop: 7
-  name: Openobserve Agentic Access
+  name: OpenObserve Agentic Access
   operation_count: 219
   slug: openobserve-agentic-access
-  summary_line: 219 operations · 128 acting · 7 human-in-the-loop
+  summary_line: 219 operations · 126 acting · 7 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.openobserve.ai
@@ -406,12 +410,17 @@ common:
   title: ''
   type: Blog
   url: https://openobserve.ai/blog/
+- group: other
+  href: https://artifacts.apis.io/openobserve/compliance/openobserve-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/openobserve-compliance.yml
 created: '2026-03-25'
 description: OpenObserve is an open source petabyte-scale observability platform with unified logs, metrics, traces, and front-end telemetry in a single UI with SQL and PromQL querying. The HTTP API exposes ingestion, search, alerting, dashboards, pipelines, RUM, and administration endpoints.
 finops:
 - has_sources: false
   method: generated
-  name: Openobserve Finops
+  name: OpenObserve Finops
   primary_unit: request
   service_category: API
   slug: openobserve-finops
@@ -426,21 +435,21 @@ modified: '2026-05-19'
 name: OpenObserve
 nav: Providers
 network: true
-overview: 'OpenObserve publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Alerts API, Clusters API, and 30 more. Tagged areas include Observability, Logs, Metrics, Traces, and RUM.
+overview: 'OpenObserve publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Actions API, Alerts API, Clusters API, and 30 more. Tagged areas include Observability, Logs, Metrics, Traces, and RUM.
 
 
   The OpenObserve catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OpenObserve''s developer surface includes authentication, documentation, engineering blog, and 16 more developer resources.'
+  OpenObserve''s developer surface includes authentication, documentation, engineering blog, and 17 more developer resources.'
 plans:
-- name: Openobserve Plans Pricing
+- name: OpenObserve Plans Pricing
   plan_count: 3
   slug: openobserve-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Openobserve Rate Limits
+  name: OpenObserve Rate Limits
   slug: openobserve-rate-limits
 rules:
 - authorship: generated
@@ -457,9 +466,31 @@ rules:
   slug: openobserve-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 4.99
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 35.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.96
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -467,16 +498,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 46.6
+    contract_quality: 52.7
     developer_ergonomics: 23.8
     discoverability: 75.0
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 41.8
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     contracts:
@@ -491,8 +522,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -500,15 +531,15 @@ score:
 screenshot: https://apis.io/screenshots/openobserve/openobserve-2026-06-20T191019.png
 security:
 - kind: authentication
-  name: Openobserve Authentication
+  name: OpenObserve Authentication
   slug: openobserve-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Openobserve Domain Security
+  name: OpenObserve Domain Security
   slug: openobserve-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Openobserve Trust Center
+  name: OpenObserve Trust Center
   slug: openobserve-trust-center
   summary_line: SOC 2, ISO 27001
 slug: openobserve

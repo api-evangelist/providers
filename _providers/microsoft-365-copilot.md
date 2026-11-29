@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   gated: none
   gated_source:
   - onboarding
@@ -10,6 +10,7 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -23,32 +24,36 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 33
   human_in_the_loop: 0
   name: Microsoft 365 Copilot Agentic Access
-  operation_count: 13
+  operation_count: 66
   slug: microsoft-365-copilot-agentic-access
-  summary_line: 13 operations · 6 acting
-api_count: 1
+  summary_line: 66 operations · 33 acting
+api_count: 2
 apis:
 - description: Microsoft Copilot Studio allows developers to create, customize, and extend Copilot experiences with custom plugins and connectors to integrate business-specific data and workflows.
   name: Microsoft Copilot Studio API
@@ -79,7 +84,37 @@ apis:
   description: The User Content API from Microsoft 365 Copilot — 4 operation(s) for user content.
   name: Microsoft 365 Copilot User Content API
   slug: microsoft-365-copilot-user-content-api
-artifact_total: 44
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The copilot.aiInteractionHistory API from Microsoft 365 Copilot — 2 operation(s) for copilot.aiinteractionhistory.
+  name: Microsoft 365 Copilot Copilot.ai Interaction History API
+  slug: microsoft-365-copilot-copilot-aiinteractionhistory-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The copilot.aiUser API from Microsoft 365 Copilot — 11 operation(s) for copilot.aiuser.
+  name: Microsoft 365 Copilot Copilot.ai User API
+  slug: microsoft-365-copilot-copilot-aiuser-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The copilot.copilotAdmin API from Microsoft 365 Copilot — 8 operation(s) for copilot.copilotadmin.
+  name: Microsoft 365 Copilot Copilot.copilot Admin API
+  slug: microsoft-365-copilot-copilot-copilotadmin-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The copilot.copilotReportRoot API from Microsoft 365 Copilot — 4 operation(s) for copilot.copilotreportroot.
+  name: Microsoft 365 Copilot Copilot.copilot Report Root API
+  slug: microsoft-365-copilot-copilot-copilotreportroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The copilot.copilotRoot.Actions API from Microsoft 365 Copilot — 1 operation(s) for copilot.copilotroot.actions.
+  name: Microsoft 365 Copilot Copilot.copilot Root.Actions API
+  slug: microsoft-365-copilot-copilot-copilotroot-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The copilot.copilotRoot API from Microsoft 365 Copilot — 1 operation(s) for copilot.copilotroot.
+  name: Microsoft 365 Copilot Copilot.copilot Root API
+  slug: microsoft-365-copilot-copilot-copilotroot-api
+artifact_total: 59
 collections:
 - collection_type: open
   name: Microsoft 365 Copilot (Microsoft Graph) Connectors API
@@ -97,6 +132,125 @@ collections:
   name: Microsoft 365 Copilot (Microsoft Graph)
   slug: open-microsoft-365-copilot
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://learn.microsoft.com/en-us/adaptive-cards/sdk/rendering-cards/android/getting-started
+- group: design
+  href: https://artifacts.apis.io/microsoft-365-copilot/rules/microsoft-365-copilot-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-365-copilot-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-365-copilot/json-ld/microsoft-365-copilot-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/microsoft-365-copilot-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/microsoft-365-copilot/vocabulary/microsoft-365-copilot-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/microsoft-365-copilot-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-365-copilot/data-model/microsoft-365-copilot-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/microsoft-365-copilot-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-365-copilot/changelog/microsoft-365-copilot-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/microsoft-365-copilot-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-365-copilot/conventions/microsoft-365-copilot-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/microsoft-365-copilot-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.microsoft.com/en-us/trust-center
+- group: design
+  href: https://artifacts.apis.io/microsoft-365-copilot/lifecycle/microsoft-365-copilot-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-365-copilot-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-365-copilot/errors/microsoft-365-copilot-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/microsoft-365-copilot-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-365-copilot/conformance/microsoft-365-copilot-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/microsoft-365-copilot-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-365-copilot/overlays/microsoft-365-copilot-copilot-aiinteractionhistory-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-365-copilot-copilot-aiinteractionhistory-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-365-copilot/llms/microsoft-365-copilot-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/microsoft-365-copilot-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/microsoft-365-copilot/well-known/microsoft-365-copilot-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-365-copilot-security.txt
+- group: agent
+  href: https://artifacts.apis.io/microsoft-365-copilot/well-known/microsoft-365-copilot-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/microsoft-365-copilot-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-365-copilot/hosts/microsoft-365-copilot-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/microsoft-365-copilot-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-365-copilot/integrations/microsoft-365-copilot-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/microsoft-365-copilot-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-365-copilot/vendors/microsoft-365-copilot-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/microsoft-365-copilot-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-365-copilot/packages/microsoft-365-copilot-packages.yml
+  title: ''
+  type: Packages
+  url: packages/microsoft-365-copilot-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.microsoft.com/security
+- group: other
+  title: ''
+  type: Leadership
+  url: https://news.microsoft.com/leadership
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.microsoft.com/en-us/changelog
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.microsoft.com/
+- group: auth
+  href: https://artifacts.apis.io/microsoft-365-copilot/security/microsoft-365-copilot-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/microsoft-365-copilot-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/microsoft-365-copilot/security/microsoft-365-copilot-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/microsoft-365-copilot-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/microsoft-365-copilot/plans/microsoft-365-copilot-plans-pricing.yml
   title: ''
@@ -136,10 +290,6 @@ common:
   title: ''
   type: OAuthScopes
   url: scopes/microsoft-365-copilot-scopes.yml
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/showcase/copilot-for-microsoft-365
 - group: start
   title: ''
   type: Portal
@@ -176,6 +326,26 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/microsoft/skills-for-copilot-studio
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-365-copilot/terms/microsoft-365-copilot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-365-copilot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-365-copilot/eligibility/microsoft-365-copilot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-365-copilot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-365-copilot/ai-preferences/microsoft-365-copilot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-365-copilot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-365-copilot/data-license/microsoft-365-copilot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-365-copilot-data-license.yml
 created: '2024-01-15'
 description: Microsoft 365 Copilot is an AI-powered productivity tool that combines large language models (LLMs) with Microsoft 365 apps and business data to enhance creativity, productivity, and skills across Microsoft 365 applications.
 finops:
@@ -187,39 +357,63 @@ finops:
   slug: microsoft-365-copilot-finops
   template: true
 image: https://www.microsoft.com/en-us/microsoft-365/copilot/copilot-logo.png
+json_schemas:
+- name: microsoft.graph.aiInteraction
+  property_count: 16
+  slug: microsoft-365-copilot-microsoft-graph-ai-interaction
+- name: microsoft.graph.aiUser
+  property_count: 4
+  slug: microsoft-365-copilot-microsoft-graph-ai-user
+- name: microsoft.graph.callAiInsight
+  property_count: 9
+  slug: microsoft-365-copilot-microsoft-graph-call-ai-insight
+- name: microsoft.graph.copilotAdmin
+  property_count: 4
+  slug: microsoft-365-copilot-microsoft-graph-copilot-admin
+- name: microsoft.graph.copilotPackageDetail
+  property_count: 38
+  slug: microsoft-365-copilot-microsoft-graph-copilot-package-detail
+- name: copilotRoot
+  property_count: 5
+  slug: microsoft-365-copilot-microsoft-graph-copilot-root
+jsonld:
+- class_count: 46
+  name: Microsoft 365 Copilot Context
+  property_count: 65
+  slug: microsoft-365-copilot-context
 layout: provider
 modified: '2026-05-19'
 name: Microsoft 365 Copilot
 nav: Providers
 network: true
-overview: 'Microsoft 365 Copilot publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connectors API, External Items API, Search API, and 4 more. Tagged areas include Artificial Intelligence, Copilot, Enterprise, LLM, and Microsoft 365.
+overview: 'Microsoft 365 Copilot publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Connectors API, External Items API, Search API, and 10 more. Tagged areas include Artificial Intelligence, Copilot, Enterprise, LLM, and Microsoft 365.
 
 
-  The Microsoft 365 Copilot catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Microsoft 365 Copilot catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft 365 Copilot''s developer surface includes authentication, developer portal, support, engineering blog, and 14 more developer resources.'
+  Microsoft 365 Copilot''s developer surface includes getting-started guide, changelog, documentation, authentication, developer portal, support, engineering blog, and 39 more developer resources.'
 plans:
 - name: Microsoft 365 Copilot Plans Pricing
   plan_count: 0
   slug: microsoft-365-copilot-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
-- limit_count: 5
+- limit_count: 2
   name: Microsoft 365 Copilot Rate Limits
   slug: microsoft-365-copilot-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 84
+  effective_rule_count: 95
   extends:
   - spectral:oas
   name: Microsoft 365 Copilot API Rules
-  rule_count: 43
+  rule_count: 54
   severity_counts:
-    error: 41
+    error: 47
     hint: 0
-    info: 1
-    warn: 1
+    info: 3
+    warn: 4
   slug: microsoft-365-copilot-rules
 scopes:
 - name: Microsoft 365 Copilot Scopes
@@ -227,39 +421,58 @@ scopes:
   slug: microsoft-365-copilot-scopes
   summary_line: 7 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 50.4
+  band: strong
+  composite: 64.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 59.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.77
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 44.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    artifact_dirs: 41
+    catalog_earned: 61.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
-    contract_governance: 13.6
-    contract_quality: 48.6
+    access_clarity: 48.9
+    contract_governance: 22.0
+    contract_quality: 64.3
     developer_ergonomics: 70.7
-    discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 50.4
+    discoverability: 85.7
+    operational_transparency: 61.9
+  previous_composite: 64.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 4
+      total: 10
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -274,6 +487,14 @@ security:
   name: Microsoft 365 Copilot Domain Security
   slug: microsoft-365-copilot-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Microsoft 365 Copilot Vulnerability Disclosure
+  slug: microsoft-365-copilot-vulnerability-disclosure
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Microsoft 365 Copilot Trust Center
+  slug: microsoft-365-copilot-trust-center
+  summary_line: GDPR
 skill_count: 31
 skills:
 - name: add-action

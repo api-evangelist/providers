@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 20.0
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: https://api.bonsai.io
@@ -216,6 +220,31 @@ common:
   title: ''
   type: Support
   url: https://bonsai.io/support
+- group: commercial
+  href: https://artifacts.apis.io/bonsai-io/terms/bonsai-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bonsai-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bonsai-io/privacy/bonsai-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bonsai-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bonsai-io/eligibility/bonsai-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bonsai-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bonsai-io/ai-preferences/bonsai-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bonsai-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bonsai-io/data-license/bonsai-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bonsai-io-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -230,7 +259,7 @@ description: Bonsai, made by One More Cloud, is a fully managed hosted Elasticse
 finops:
 - has_sources: true
   method: derived
-  name: Bonsai Io Finops
+  name: Bonsai Finops
   primary_unit: subscription
   service_category: ''
   slug: bonsai-io-finops
@@ -268,18 +297,18 @@ overview: 'Bonsai is listed with 4 APIs on the [APIs.io](https://apis.io/) netwo
   The Bonsai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bonsai''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, and 26 more developer resources.'
+  Bonsai''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, and 31 more developer resources.'
 plans:
-- name: Bonsai Io Plans Pricing
+- name: Bonsai Plans Pricing
   plan_count: 12
   slug: bonsai-io-plans-pricing
-- name: Bonsai Io Price Estimates
+- name: Bonsai Price Estimates
   plan_count: 0
   slug: bonsai-io-price-estimates
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 2
-  name: Bonsai Io Rate Limits
+  name: Bonsai Rate Limits
   slug: bonsai-io-rate-limits
 rules:
 - authorship: generated
@@ -295,29 +324,46 @@ rules:
     warn: 1
   slug: bonsai-io-rules
 scopes:
-- name: Bonsai Io Scopes
+- name: Bonsai Scopes
   scope_count: 3
   slug: bonsai-io-scopes
   summary_line: 3 scopes
 score:
-  band: developing
-  composite: 42.3
+  band: strong
+  composite: 55.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.37
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 88.8
     catalog_earned_first_party: 20.0
     catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.9
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 30.3
-    developer_ergonomics: 31.0
-    discoverability: 71.4
-    operational_transparency: 36.8
-  previous_composite: 54.2
+    contract_quality: 34.4
+    developer_ergonomics: 54.8
+    discoverability: 82.1
+    operational_transparency: 47.6
+  previous_composite: 55.4
   provenance:
     conformance: derived
     contracts:
@@ -331,21 +377,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/bonsai-io/bonsai-io-2026-11-03T122214.png
 security:
 - kind: authentication
-  name: Bonsai Io Authentication
+  name: Bonsai Authentication
   slug: bonsai-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Bonsai Io Domain Security
+  name: Bonsai Domain Security
   slug: bonsai-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bonsai-io

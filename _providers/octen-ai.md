@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.1
-  scored_at: '2026-11-06'
+  score: 51.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Octen Ai Agentic Access
+  name: Octen Agentic Access
   operation_count: 18
   slug: octen-ai-agentic-access
   summary_line: 18 operations · 15 acting
@@ -60,83 +64,169 @@ apis:
   baseurl_source: declared
   description: The Answer API from Octen — 1 operation(s) for answer.
   name: Octen Answer API
+  phrasing_intents:
+  - id: answer
+    intent: Answer a complex question with search and synthesis
+    question: How do I get an answer to a long, multi-part question by decomposing it and searching?
+  phrasing_ops: 1
   slug: octen-ai-answer-api
 - baseURL: https://api.octen.ai
   baseurl_source: declared
   description: The Broad Search API from Octen — 1 operation(s) for broad search.
   name: Octen Broad Search API
+  phrasing_intents:
+  - id: broad-search
+    intent: Decompose and search a query from many angles
+    question: How do I break a complex question into several search angles?
+  phrasing_ops: 1
   slug: octen-ai-broad-search-api
 - baseURL: https://api.octen.ai
   baseurl_source: declared
   description: The Business Search API from Octen — 1 operation(s) for business search.
   name: Octen Business Search API
+  phrasing_intents:
+  - id: business-search
+    intent: Search the web for business content
+    question: How do I find companies and people mentioned in news articles?
+  phrasing_ops: 1
   slug: octen-ai-business-search-api
 - baseURL: https://api.octen.ai
   baseurl_source: declared
   description: The Embedding API from Octen — 1 operation(s) for embedding.
   name: Octen Embedding API
+  phrasing_intents:
+  - id: embedding
+    intent: Convert text to vector embeddings
+    question: How do I turn a search query into a vector for retrieval?
+  phrasing_ops: 1
   slug: octen-ai-embedding-api
 - baseURL: https://api.octen.ai
   baseurl_source: declared
   description: The Extract API from Octen — 1 operation(s) for extract.
   name: Octen Extract API
+  phrasing_intents:
+  - id: extract
+    intent: Extract clean content from URLs
+    question: How do I pull clean markdown text out of a web page?
+  phrasing_ops: 1
   slug: octen-ai-extract-api
 - baseURL: https://api.octen.ai
   baseurl_source: declared
   description: The Grounded Generation API from Octen — 2 operation(s) for grounded generation.
   name: Octen Grounded Generation API
+  phrasing_intents:
+  - id: post-grounded-generation
+    intent: Generate an image or video from a prompt
+    question: Can I generate a video from a text prompt that is grounded in search results?
+  - id: get-grounded-generation
+    intent: Get a grounded generation result
+    question: Has my grounded generation finished, and what did it produce?
+  phrasing_ops: 2
   slug: octen-ai-grounded-generation-api
 - baseURL: https://api.octen.ai
   baseurl_source: declared
   description: The Image Search API from Octen — 1 operation(s) for image search.
   name: Octen Image Search API
+  phrasing_intents:
+  - id: image-search
+    intent: Search the web for images
+    question: How do I find images on the web with Octen?
+  phrasing_ops: 1
   slug: octen-ai-image-search-api
 - baseURL: https://api.octen.ai
   baseurl_source: declared
   description: The Images API from Octen — 1 operation(s) for images.
   name: Octen Images API
+  phrasing_intents:
+  - id: images-generations
+    intent: Generate an image from a text prompt
+    question: How do I generate an image from a text prompt?
+  phrasing_ops: 1
   slug: octen-ai-images-api
 - baseURL: https://api.octen.ai
   baseurl_source: declared
   description: The Messages API from Octen — 1 operation(s) for messages.
   name: Octen Messages API
+  phrasing_intents:
+  - id: messages
+    intent: Send a message to the model
+    question: How do I send a message to Claude and get a streamed response?
+  phrasing_ops: 1
   slug: octen-ai-messages-api
 - baseURL: https://api.octen.ai
   baseurl_source: declared
   description: The News Search API from Octen — 1 operation(s) for news search.
   name: Octen News Search API
+  phrasing_intents:
+  - id: news-search
+    intent: Search live news articles
+    question: How do I find the latest news articles about a topic?
+  phrasing_ops: 1
   slug: octen-ai-news-search-api
 - baseURL: https://api.octen.ai
   baseurl_source: declared
   description: The Research API from Octen — 1 operation(s) for research.
   name: Octen Research API
+  phrasing_intents:
+  - id: deep-research
+    intent: Generate a deep research report
+    question: Can I get a research report with images and videos?
+  phrasing_ops: 1
   slug: octen-ai-research-api
 - baseURL: https://api.octen.ai
   baseurl_source: declared
   description: The Search API from Octen — 1 operation(s) for search.
   name: Octen Search API
+  phrasing_intents:
+  - id: search
+    intent: Search the live web and return highlights
+    question: How do I search the web and get model-ready highlights?
+  phrasing_ops: 1
   slug: octen-ai-search-api
 - baseURL: https://api.octen.ai
   baseurl_source: declared
   description: The Video Search API from Octen — 1 operation(s) for video search.
   name: Octen Video Search API
+  phrasing_intents:
+  - id: video-search
+    intent: Search the web for videos
+    question: How do I find videos on a topic from a text query?
+  phrasing_ops: 1
   slug: octen-ai-video-search-api
 - baseURL: https://api.octen.ai
   baseurl_source: declared
   description: The Videos API from Octen — 2 operation(s) for videos.
   name: Octen Videos API
+  phrasing_intents:
+  - id: post-video
+    intent: Generate a video from a prompt
+    question: How do I generate a video from a text prompt?
+  - id: get-video
+    intent: Download a generated video
+    question: How do I download a video I generated?
+  phrasing_ops: 2
   slug: octen-ai-videos-api
 - baseURL: https://api.octen.ai
   baseurl_source: declared
   description: The Vl Embedding API from Octen — 1 operation(s) for vl embedding.
   name: Octen Vl Embedding API
+  phrasing_intents:
+  - id: vl-embedding
+    intent: Embed multimodal input into vectors
+    question: How do I turn text, images and video into vectors in one call?
+  phrasing_ops: 1
   slug: octen-ai-vl-embedding-api
 - baseURL: https://mcp.octen.ai
   baseurl_source: declared
   description: The Chat Completions API from Octen — 1 operation(s) for chat completions.
   name: Octen Chat Completions API
+  phrasing_intents:
+  - id: chat-completions
+    intent: Get a chat completion with tools
+    question: How do I get a chat reply that searches the web for me?
+  phrasing_ops: 1
   slug: octen-ai-chat-completions-api
-artifact_total: 38
+artifact_total: 63
 common:
 - group: other
   href: https://artifacts.apis.io/octen-ai/capabilities/octen-ai-capability-edges.yml
@@ -342,18 +432,38 @@ common:
   title: ''
   type: DomainSecurity
   url: security/octen-ai-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/octen-ai/compliance/octen-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/octen-ai-compliance.yml
 created: '2026-10-07'
 description: Octen (Octen.AI) is an AI-native web search and retrieval platform built for LLM applications and agents. Its REST API at api.octen.ai exposes Broad Search (multi-angle query decomposition), Web Search, News Search, Business Search, Image Search, Video Search, URL Extract, text and vision-language Embeddings, Answer, Deep Research, Grounded Generation, and an OpenAI/Anthropic-compatible Model Gateway, alongside a hosted MCP server (mcp.octen.ai), a CLI, a Python SDK, and published agent skills.
 finops:
 - has_sources: true
   method: derived
-  name: Octen Ai Finops
+  name: Octen Finops
   primary_unit: subscription
   service_category: ''
   slug: octen-ai-finops
   template: false
 image: https://octen.ai/_next/static/media/octen-cover.dc74905e.png
 json_schemas:
+- name: AnswerChunk
+  property_count: 9
+  slug: octen-ai-answer-chunk
+- name: AnswerRequest
+  property_count: 6
+  slug: octen-ai-answer-request
+- name: AnswerResponse
+  property_count: 9
+  slug: octen-ai-answer-response
+- name: BroadSearchRequest
+  property_count: 3
+  slug: octen-ai-broad-search-request
+- name: BroadSearchResponse
+  property_count: 4
+  slug: octen-ai-broad-search-response
 - name: BusinessSearchRequest
   property_count: 12
   slug: octen-ai-business-search-request
@@ -363,15 +473,75 @@ json_schemas:
 - name: DeepResearchChunk
   property_count: 18
   slug: octen-ai-deep-research-chunk
+- name: EmbeddingRequest
+  property_count: 4
+  slug: octen-ai-embedding-request
+- name: EmbeddingResponse
+  property_count: 5
+  slug: octen-ai-embedding-response
 - name: ExtractRequest
   property_count: 10
   slug: octen-ai-extract-request
+- name: GroundedGenerationRequest
+  property_count: 5
+  slug: octen-ai-grounded-generation-request
+- name: GroundedGenerationResponse
+  property_count: 5
+  slug: octen-ai-grounded-generation-response
+- name: GroundedGenerationTask
+  property_count: 11
+  slug: octen-ai-grounded-generation-task
+- name: ImageGenerationFormRequest
+  property_count: 19
+  slug: octen-ai-image-generation-form-request
+- name: ImageGenerationRequest
+  property_count: 18
+  slug: octen-ai-image-generation-request
+- name: ImageGenerationResponse
+  property_count: 10
+  slug: octen-ai-image-generation-response
+- name: ImageGenerationStreamEvent
+  property_count: 10
+  slug: octen-ai-image-generation-stream-event
+- name: ImageSearchRequest
+  property_count: 7
+  slug: octen-ai-image-search-request
+- name: ImageSearchResponse
+  property_count: 5
+  slug: octen-ai-image-search-response
 - name: MessagesRequest
   property_count: 15
   slug: octen-ai-messages-request
 - name: NewsSearchRequest
   property_count: 12
   slug: octen-ai-news-search-request
+- name: SearchRequest
+  property_count: 16
+  slug: octen-ai-search-request
+- name: SearchResponse
+  property_count: 5
+  slug: octen-ai-search-response
+- name: VideoGenerationRequest
+  property_count: 10
+  slug: octen-ai-video-generation-request
+- name: VideoGenerationResponse
+  property_count: 4
+  slug: octen-ai-video-generation-response
+- name: VideoSearchRequest
+  property_count: 6
+  slug: octen-ai-video-search-request
+- name: VideoSearchResponse
+  property_count: 5
+  slug: octen-ai-video-search-response
+- name: VideoTask
+  property_count: 11
+  slug: octen-ai-video-task
+- name: VLEmbeddingRequest
+  property_count: 6
+  slug: octen-ai-vlembedding-request
+- name: VLEmbeddingResponse
+  property_count: 5
+  slug: octen-ai-vlembedding-response
 jsonld:
 - class_count: 120
   name: Octen Ai Context
@@ -386,24 +556,24 @@ modified: '2026-10-07'
 name: Octen
 nav: Providers
 network: true
-overview: 'Octen publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Answer API, Broad Search API, Business Search API, and 14 more. Tagged areas include Search, Web Search, Artificial Intelligence, LLM, and Embeddings.
+overview: 'Octen publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Answer API, Broad Search API, Business Search API, and 14 more. Tagged areas include Search, Web Search, Artificial Intelligence, LLM, and Embeddings.
 
 
   The Octen catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Octen''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, signup flow, and 37 more developer resources.'
+  Octen''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, signup flow, and 38 more developer resources.'
 plans:
-- name: Octen Ai Plans Pricing
+- name: Octen Plans Pricing
   plan_count: 5
   slug: octen-ai-plans-pricing
-- name: Octen Ai Price Estimates
+- name: Octen Price Estimates
   plan_count: 0
   slug: octen-ai-price-estimates
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 17
-  name: Octen Ai Rate Limits
+  name: Octen Rate Limits
   slug: octen-ai-rate-limits
 rules:
 - authorship: generated
@@ -419,31 +589,48 @@ rules:
     warn: 1
   slug: octen-ai-rules
 score:
-  band: strong
-  composite: 63.1
+  band: exemplar
+  composite: 71.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.08
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 40
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 85.1
     contract_governance: 35.6
-    contract_quality: 72.7
-    developer_ergonomics: 53.0
+    contract_quality: 74.7
+    developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 73.1
+    operational_transparency: 66.7
+  previous_composite: 71.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 16
     mcp: first-party
     skills: derived
@@ -458,25 +645,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/octen-ai/octen-ai-2026-10-11T111925.png
 security:
 - kind: authentication
-  name: Octen Ai Authentication
+  name: Octen Authentication
   slug: octen-ai-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Octen Ai Domain Security
+  name: Octen Domain Security
   slug: octen-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Octen Ai Trust Center
+  name: Octen Trust Center
   slug: octen-ai-trust-center
   summary_line: SOC 2 Type II (Certified), HIPAA (In progress)
 skill_count: 4

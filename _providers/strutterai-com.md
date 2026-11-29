@@ -1,0 +1,249 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 29.0
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: Public REST API for accessing RFP data, available on select plans.
+  name: Strutter AI API
+  slug: strutter-ai-api
+- baseURL: https://rfp.strutterai.com
+  baseurl_source: declared
+  description: Strutter AI API as documented publicly. Contract generated from the documentation by API Evangelist (2026-11-26); not the provider's own document.
+  name: Strutter AI API
+  slug: strutterai-com-api
+artifact_total: 10
+common:
+- group: commercial
+  href: https://artifacts.apis.io/strutterai-com/plans/strutterai-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/strutterai-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/strutterai-com/rules/strutterai-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/strutterai-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/strutterai-com/json-ld/strutterai-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/strutterai-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/strutterai-com/vocabulary/strutterai-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/strutterai-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/strutterai-com/data-model/strutterai-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/strutterai-com-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/strutterai-com/conformance/strutterai-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/strutterai-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/strutterai-com/well-known/strutterai-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/strutterai-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/strutterai-com/hosts/strutterai-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/strutterai-com-hosts.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Strutterai
+- group: auth
+  href: https://artifacts.apis.io/strutterai-com/security/strutterai-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/strutterai-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://strutterai.com/
+- group: company
+  title: ''
+  type: Blog
+  url: https://strutterai.com/blog
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://strutterai.com/docs
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://strutterai.com/docs/getting-started
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://strutterai.com/pricing
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://strutterai.com/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://strutterai.com/terms
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://strutterai.com/releases
+created: '2026-11-25'
+description: Strutter AI provides an AI‑powered request‑for‑proposal (RFP) platform that helps issuers create, manage and score RFPs, and enables responders to draft and submit winning proposals quickly. The service automates content generation, scoring and recommendation, offering a streamlined, data‑driven experience for both sides of the procurement process.
+image: https://strutterai.com/og-default.png
+json_schemas:
+- name: GetApiV1RfpsResponse
+  property_count: 1
+  slug: strutterai-com-get-api-v1-rfps-response
+- name: GetApiV1RfpsRfpidResponse
+  property_count: 12
+  slug: strutterai-com-get-api-v1-rfps-rfpid-response
+- name: GetApiV1RfpsRfpidResponsesResponse
+  property_count: 4
+  slug: strutterai-com-get-api-v1-rfps-rfpid-responses-response
+- name: GetApiV1VendorsResponse
+  property_count: 7
+  slug: strutterai-com-get-api-v1-vendors-response
+jsonld:
+- class_count: 4
+  name: Strutterai Com Context
+  property_count: 22
+  slug: strutterai-com-context
+layout: provider
+modified: '2026-11-25'
+name: Strutter AI
+nav: Providers
+network: true
+overview: 'Strutter AI is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include RFP Management, Artificial Intelligence, Procurement, and Data Integration.
+
+
+  The Strutter AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Strutter AI''s developer surface includes engineering blog, documentation, getting-started guide, pricing, changelog, and 13 more developer resources.'
+plans:
+- name: Strutter AI Plans Pricing
+  plan_count: 4
+  slug: strutterai-com-plans-pricing
+random_paper: 19
+rules:
+- authorship: generated
+  effective_rule_count: 81
+  extends:
+  - spectral:oas
+  name: Strutter AI API Rules
+  rule_count: 40
+  severity_counts:
+    error: 38
+    hint: 0
+    info: 1
+    warn: 1
+  slug: strutterai-com-rules
+score:
+  band: thin
+  composite: 31.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 31.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.77
+  coverage:
+    artifact_dirs: 17
+    catalog_earned: 61.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 53.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 26.1
+    developer_ergonomics: 23.8
+    discoverability: 48.2
+    operational_transparency: 19.0
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Strutter AI Domain Security
+  slug: strutterai-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: strutterai-com
+tags:
+- RFP Management
+- Artificial Intelligence
+- Procurement
+- Data Integration
+website: https://strutterai.com/
+---

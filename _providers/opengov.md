@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.3
-  scored_at: '2026-11-06'
+  score: 60.1
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The activity API from OpenGov — 1 operation(s) for activity.
   name: OpenGov Activity API
   slug: opengov-activity-api
@@ -57,13 +61,13 @@ apis:
   description: Approval Steps are one step type that can be found in a record's workflow.
   name: OpenGov Approval Steps API
   slug: opengov-approval-steps-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The attachment API from OpenGov — 6 operation(s) for attachment.
   name: OpenGov Attachment API
   slug: opengov-attachment-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The attachmentLimits API from OpenGov — 2 operation(s) for attachmentlimits.
   name: OpenGov Attachment Limits API
   slug: opengov-attachmentlimits-api
@@ -72,18 +76,18 @@ apis:
   description: The Attachments API from OpenGov — 5 operation(s) for attachments.
   name: OpenGov Attachments API
   slug: opengov-attachments-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.bnp.opengov.com
+  baseurl_source: contract
   description: Operations for retrieving budget data.
   name: OpenGov Budget API
   slug: opengov-budget-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.procurement.opengov.com
+  baseurl_source: contract
   description: The Categories API from OpenGov — 2 operation(s) for categories.
   name: OpenGov Categories API
   slug: opengov-categories-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The changeOrderByPo API from OpenGov — 10 operation(s) for changeorderbypo.
   name: OpenGov Change Order By Po API
   slug: opengov-changeorderbypo-api
@@ -97,8 +101,8 @@ apis:
   description: A Checklist Template is a single item in an Inspection Type Template's checklist.
   name: OpenGov Checklist Templates API
   slug: opengov-checklist-templates-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The claims API from OpenGov — 2 operation(s) for claims.
   name: OpenGov Claims API
   slug: opengov-claims-api
@@ -107,13 +111,13 @@ apis:
   description: The Classes API from OpenGov — 3 operation(s) for classes.
   name: OpenGov Classes API
   slug: opengov-classes-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The coAttachment API from OpenGov — 4 operation(s) for coattachment.
   name: OpenGov Co Attachment API
   slug: opengov-coattachment-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The coComment API from OpenGov — 2 operation(s) for cocomment.
   name: OpenGov Co Comment API
   slug: opengov-cocomment-api
@@ -122,38 +126,38 @@ apis:
   description: The Commands API from OpenGov — 1 operation(s) for commands.
   name: OpenGov Commands API
   slug: opengov-commands-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The comment API from OpenGov — 2 operation(s) for comment.
   name: OpenGov Comment API
   slug: opengov-comment-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.procurement.opengov.com
+  baseurl_source: contract
   description: The Contracts API from OpenGov — 10 operation(s) for contracts.
   name: OpenGov Contracts API
   slug: opengov-contracts-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The coReason API from OpenGov — 2 operation(s) for coreason.
   name: OpenGov Co Reason API
   slug: opengov-coreason-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The coSurfaceVersions API from OpenGov — 1 operation(s) for cosurfaceversions.
   name: OpenGov Co Surface Versions API
   slug: opengov-cosurfaceversions-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The coTerms API from OpenGov — 1 operation(s) for coterms.
   name: OpenGov Co Terms API
   slug: opengov-coterms-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The coTermsAttachment API from OpenGov — 2 operation(s) for cotermsattachment.
   name: OpenGov Co Terms Attachment API
   slug: opengov-cotermsattachment-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.procurement.opengov.com
+  baseurl_source: contract
   description: '**Datasets** are collections of data that can be retrieved using the API. Datasets can be retrieved by using `GET` requests. The base url for datasets is `https://api.procurement.opengov.com/gateway/d'
   name: OpenGov Datasets API
   slug: opengov-datasets-api
@@ -167,18 +171,18 @@ apis:
   description: Document Steps are one step type that can be found in a record's workflow.
   name: OpenGov Document Steps API
   slug: opengov-document-steps-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.vendor.opengov.com
+  baseurl_source: contract
   description: The entity-custom-fields API from OpenGov — 2 operation(s) for entity-custom-fields.
   name: OpenGov Entity Custom Fields API
   slug: opengov-entity-custom-fields-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.vendor.opengov.com
+  baseurl_source: contract
   description: The entity-settings API from OpenGov — 1 operation(s) for entity-settings.
   name: OpenGov Entity Settings API
   slug: opengov-entity-settings-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.vendor.opengov.com
+  baseurl_source: contract
   description: The entity-users API from OpenGov — 1 operation(s) for entity-users.
   name: OpenGov Entity Users API
   slug: opengov-entity-users-api
@@ -197,13 +201,14 @@ apis:
   description: 'Files in OpenGov Permitting & Licensing are managed in a two-step process: 1. **File Upload** - First, create a file entry to receive a pre-signed Azure Blob Storage URL - Use this URL to upload your '
   name: OpenGov Files API
   slug: opengov-files-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The glSuggestions API from OpenGov — 1 operation(s) for glsuggestions.
   name: OpenGov Gl Suggestions API
   slug: opengov-glsuggestions-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://cloudcity.ogopendata.com/api/3/action
+  baseurl_source: contract
+  conformant_ops: 0
   description: Groups are used to group datasets together in categories.
   name: OpenGov Group API
   slug: opengov-group-api
@@ -232,8 +237,8 @@ apis:
   description: An Inspection Record Workflow Step has one or more Inspection Types.
   name: OpenGov Inspection Types API
   slug: opengov-inspection-types-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The invoiceSync API from OpenGov — 1 operation(s) for invoicesync.
   name: OpenGov Invoice Sync API
   slug: opengov-invoicesync-api
@@ -257,18 +262,20 @@ apis:
   description: A Location can be added as the Primary Location or an Additional Location of a Record. A Location can be a Point, Segment, or Parcel.
   name: OpenGov Locations API
   slug: opengov-locations-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The operationError API from OpenGov — 1 operation(s) for operationerror.
   name: OpenGov Operation Error API
   slug: opengov-operationerror-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://cloudcity.ogopendata.com/api/3/action
+  baseurl_source: contract
+  conformant_ops: 0
   description: Organizations are used to create, manage and publish datasets.
   name: OpenGov Organization API
   slug: opengov-organization-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://cloudcity.ogopendata.com/api/3/action
+  baseurl_source: contract
+  conformant_ops: 0
   description: On early CKAN versions, datasets were called packages and this name has stuck in some places, specially internally and on API calls. Package has exactly the same meaning as dataset.
   name: OpenGov Package API
   slug: opengov-package-api
@@ -277,8 +284,8 @@ apis:
   description: Payment Steps are one step type that can be found in a record's workflow.
   name: OpenGov Payment Steps API
   slug: opengov-payment-steps-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The print API from OpenGov — 5 operation(s) for print.
   name: OpenGov Print API
   slug: opengov-print-api
@@ -287,38 +294,38 @@ apis:
   description: Project APIs allow you to work with projects that group related records
   name: OpenGov Projects API
   slug: opengov-projects-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The purchaseOrderType API from OpenGov — 1 operation(s) for purchaseordertype.
   name: OpenGov Purchase Order Type API
   slug: opengov-purchaseordertype-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-receipts.procurement.opengov.com
+  baseurl_source: contract
   description: The receiptActivity API from OpenGov — 1 operation(s) for receiptactivity.
   name: OpenGov Receipt Activity API
   slug: opengov-receiptactivity-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-receipts.procurement.opengov.com
+  baseurl_source: contract
   description: The receiptAttachments API from OpenGov — 6 operation(s) for receiptattachments.
   name: OpenGov Receipt Attachments API
   slug: opengov-receiptattachments-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-receipts.procurement.opengov.com
+  baseurl_source: contract
   description: The receiptComments API from OpenGov — 2 operation(s) for receiptcomments.
   name: OpenGov Receipt Comments API
   slug: opengov-receiptcomments-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-receipts.procurement.opengov.com
+  baseurl_source: contract
   description: The receipts API from OpenGov — 9 operation(s) for receipts.
   name: OpenGov Receipts API
   slug: opengov-receipts-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-receipts.procurement.opengov.com
+  baseurl_source: contract
   description: The receiptSurfaceVersions API from OpenGov — 1 operation(s) for receiptsurfaceversions.
   name: OpenGov Receipt Surface Versions API
   slug: opengov-receiptsurfaceversions-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The receiptSync API from OpenGov — 1 operation(s) for receiptsync.
   name: OpenGov Receipt Sync API
   slug: opengov-receiptsync-api
@@ -422,23 +429,23 @@ apis:
   description: '**Records** are created in the OpenGov Permitting & Licensing Employee Portal and/or Citizen Portal. A **Record** can have a **Form**, a **Workflow**, one or more public **Contacts** (the applicant an'
   name: OpenGov Records API
   slug: opengov-records-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://cloudcity.ogopendata.com/api/3/action
+  baseurl_source: contract
   description: A resource holds the data itself. A resource can be a CSV or Excel spreadsheet, XML file, PDF document, image file, linked data, etc. A dataset can contain any number of resources.
   name: OpenGov Resource API
   slug: opengov-resource-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The revisions API from OpenGov — 1 operation(s) for revisions.
   name: OpenGov Revisions API
   slug: opengov-revisions-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.vendor.opengov.com
+  baseurl_source: contract
   description: The saved-views API from OpenGov — 2 operation(s) for saved-views.
   name: OpenGov Saved Views API
   slug: opengov-saved-views-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The spendSummary API from OpenGov — 1 operation(s) for spendsummary.
   name: OpenGov Spend Summary API
   slug: opengov-spendsummary-api
@@ -452,33 +459,35 @@ apis:
   description: A Record's Workflow is represented as a collection of **Steps**. Steps are automatically created on a Record at the time it is submitted, based on the Workflow Template defined in the Record Type sett
   name: OpenGov Steps API
   slug: opengov-steps-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The surfaceVersions API from OpenGov — 1 operation(s) for surfaceversions.
   name: OpenGov Surface Versions API
   slug: opengov-surfaceversions-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://cloudcity.ogopendata.com/api/3/action
+  baseurl_source: contract
+  conformant_ops: 1
   description: The system API from OpenGov — 1 operation(s) for system.
   name: OpenGov System API
   slug: opengov-system-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://cloudcity.ogopendata.com/api/3/action
+  baseurl_source: contract
+  conformant_ops: 1
   description: The tag API from OpenGov — 3 operation(s) for tag.
   name: OpenGov Tag API
   slug: opengov-tag-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.procurement.opengov.com
+  baseurl_source: contract
   description: The Tags API from OpenGov — 18 operation(s) for tags.
   name: OpenGov Tags API
   slug: opengov-tags-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The terms API from OpenGov — 1 operation(s) for terms.
   name: OpenGov Terms API
   slug: opengov-terms-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The termsAttachment API from OpenGov — 2 operation(s) for termsattachment.
   name: OpenGov Terms Attachment API
   slug: opengov-termsattachment-api
@@ -497,58 +506,58 @@ apis:
   description: Users can be attached to Records as the Applicant or as a Guest.
   name: OpenGov Users API
   slug: opengov-users-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.vendor.opengov.com
+  baseurl_source: contract
   description: The vendor-imports API from OpenGov — 7 operation(s) for vendor-imports.
   name: OpenGov Vendor Imports API
   slug: opengov-vendor-imports-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.vendor.opengov.com
+  baseurl_source: contract
   description: The vendor-notes API from OpenGov — 2 operation(s) for vendor-notes.
   name: OpenGov Vendor Notes API
   slug: opengov-vendor-notes-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.vendor.opengov.com
+  baseurl_source: contract
   description: The vendor-search API from OpenGov — 4 operation(s) for vendor-search.
   name: OpenGov Vendor Search API
   slug: opengov-vendor-search-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.vendor.opengov.com
+  baseurl_source: contract
   description: The vendor-taskmaster API from OpenGov — 3 operation(s) for vendor-taskmaster.
   name: OpenGov Vendor Taskmaster API
   slug: opengov-vendor-taskmaster-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.vendor.opengov.com
+  baseurl_source: contract
   description: The vendorRecommendations API from OpenGov — 1 operation(s) for vendorrecommendations.
   name: OpenGov Vendor Recommendations API
   slug: opengov-vendorrecommendations-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.vendor.opengov.com
+  baseurl_source: contract
   description: The vendors API from OpenGov — 5 operation(s) for vendors.
   name: OpenGov Vendors API
   slug: opengov-vendors-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The Admin Settings API from OpenGov — 1 operation(s) for admin settings.
   name: OpenGov Admin Settings API
   slug: opengov-admin-settings-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The Change Order API from OpenGov — 1 operation(s) for change order.
   name: OpenGov Change Order API
   slug: opengov-change-order-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api.bnp.opengov.com
+  baseurl_source: contract
   description: Operations for retrieving Chart of Accounts data.
   name: OpenGov Chart Of Accounts API
   slug: opengov-chart-of-accounts-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The Line Item API from OpenGov — 3 operation(s) for line item.
   name: OpenGov Line Item API
   slug: opengov-line-item-api
-- baseURL: https://api.plce.opengov.com/plce
-  baseurl_source: declared
+- baseURL: https://api-purchase-order.procurement.opengov.com
+  baseurl_source: contract
   description: The Purchase Order API from OpenGov — 13 operation(s) for purchase order.
   name: OpenGov Purchase Order API
   slug: opengov-purchase-order-api
@@ -1044,6 +1053,26 @@ common:
   title: ''
   type: OpenIDConnect
   url: well-known/opengov-openid-configuration.json
+- group: commercial
+  href: https://artifacts.apis.io/opengov/terms/opengov-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/opengov-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/opengov/privacy/opengov-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opengov-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/opengov/eligibility/opengov-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/opengov-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/opengov/data-license/opengov-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/opengov-data-license.yml
 created: '2026-08-04'
 description: OpenGov builds cloud enterprise resource planning and public service software for state and local government, serving more than 2,000 communities across budgeting and performance, financial management, procurement and contract management, vendor management, permitting and licensing, enterprise asset management, tax and revenue, utility billing, grants management, 311 request management and open data. The OpenGov Public Service Platform exposes a public developer portal at developer.opengov.com with a catalog of ten OpenAPI 3.x definitions covering roughly 358 operations, an integration/app model with scoped permissions and per-integration API keys, a JSON:API-shaped Permitting & Licensing API, a webhook event catalog of 31 Permitting & Licensing events, SCIM 2.0 identity provisioning, and an in-browser API test console.
 image: https://opengov.com/wp-content/uploads/2025/02/opengov-2025.svg
@@ -1052,17 +1081,17 @@ modified: '2026-10-06'
 name: OpenGov
 nav: Providers
 network: true
-overview: 'OpenGov publishes 102 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Activity Logs API, Approval Steps API, and 99 more. Tagged areas include Government, GovTech, Public Sector, Permitting, and Licensing.
+overview: 'OpenGov publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 102 APIs, including Activity API, Activity Logs API, Approval Steps API, and 99 more. Tagged areas include Government, GovTech, Public Sector, Permitting, and Licensing.
 
 
   The OpenGov catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  OpenGov''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, signup flow, and 32 more developer resources.'
-random_paper: 22
+  OpenGov''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, signup flow, and 36 more developer resources.'
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Opengov Rate Limits
+  name: OpenGov Rate Limits
   slug: opengov-rate-limits
 rules:
 - authorship: generated
@@ -1078,15 +1107,32 @@ rules:
     warn: 18
   slug: opengov-rules
 scopes:
-- name: Opengov Scopes
+- name: OpenGov Scopes
   scope_count: 0
   slug: opengov-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 46.0
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.19
+      facet: regulatory
+      mean: 13.3
+      score: 41.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 41.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.96
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -1094,13 +1140,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 60.6
+    contract_quality: 60.1
     developer_ergonomics: 23.2
-    discoverability: 71.4
-    operational_transparency: 36.8
-  previous_composite: 46.0
+    discoverability: 78.6
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.0
   provenance:
     conformance: derived
     contracts:
@@ -1116,8 +1168,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1125,19 +1177,19 @@ score:
 screenshot: https://apis.io/screenshots/opengov/opengov-2026-08-07T190607.png
 security:
 - kind: authentication
-  name: Opengov Authentication
+  name: OpenGov Authentication
   slug: opengov-authentication
   summary_line: apiKey/http/openIdConnect · 6 schemes
 - kind: domain-security
-  name: Opengov Domain Security
+  name: OpenGov Domain Security
   slug: opengov-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Opengov Vulnerability Disclosure
+  name: OpenGov Vulnerability Disclosure
   slug: opengov-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Opengov Trust Center
+  name: OpenGov Trust Center
   slug: opengov-trust-center
   summary_line: SOC 2 Type 2, SOC 3, TX-RAMP, AZ RAMP, GovRAMP, GDPR, CCPA, CPRA, VPAT
 skill_count: 5

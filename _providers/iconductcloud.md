@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -111,6 +115,11 @@ common:
   title: ''
   type: SignUp
   url: https://iconductcloud.com/contact-us/
+- group: other
+  href: https://artifacts.apis.io/iconductcloud/compliance/iconductcloud-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/iconductcloud-compliance.yml
 coverage:
   checked: '2026-10-20'
   detail: The API reference page https://iconductcloud.com/api-docs/ returns an error and appears to be a JavaScript‑rendered portal with no machine‑readable spec.
@@ -130,30 +139,41 @@ network: true
 overview: 'IConduct Ltd is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Integration, Platform, Enterprise, and Israel.
 
 
-  IConduct Ltd''s developer surface includes changelog, documentation, getting-started guide, support, engineering blog, pricing, signup flow, and 9 more developer resources.'
+  IConduct Ltd''s developer surface includes changelog, documentation, getting-started guide, support, engineering blog, pricing, signup flow, and 10 more developer resources.'
 plans:
-- name: Iconductcloud Plans Pricing
+- name: IConduct Ltd Plans Pricing
   plan_count: 9
   slug: iconductcloud-plans-pricing
-random_paper: 0
+random_paper: 14
 score:
   band: emerging
-  composite: 19.3
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 25.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.15
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 34.0
     catalog_earned_first_party: 12.0
     catalog_gap: 81.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 28.6
     discoverability: 46.4
-    operational_transparency: 13.2
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -168,7 +188,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 28.3
+  previous_composite: 25.1
   provenance:
     mcp: unknown
   regulatory:
@@ -176,10 +196,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 8.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -187,11 +207,11 @@ score:
 screenshot: https://apis.io/screenshots/iconductcloud/iconductcloud-2026-11-03T133623.png
 security:
 - kind: domain-security
-  name: Iconductcloud Domain Security
+  name: IConduct Ltd Domain Security
   slug: iconductcloud-domain-security
   summary_line: TLSv1.3
 - kind: trust-center
-  name: Iconductcloud Trust Center
+  name: IConduct Ltd Trust Center
   slug: iconductcloud-trust-center
   summary_line: SOC 2, ISO 27001
 slug: iconductcloud

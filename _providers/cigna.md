@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -51,8 +55,8 @@ agentic_access:
   summary_line: 22 operations
 api_count: 4
 apis:
-- baseURL: https://fhir.cigna.com/PatientAccess/v1
-  baseurl_source: declared
+- baseURL: https://fhir.cigna.com/ProviderAccess/v1
+  baseurl_source: contract
   description: The Bulk Data API from Cigna — 1 operation(s) for bulk data.
   name: Cigna Bulk Data API
   slug: cigna-bulk-data-api
@@ -76,13 +80,14 @@ apis:
   description: The ExplanationOfBenefit API from Cigna — 1 operation(s) for explanationofbenefit.
   name: Cigna ExplanationOfBenefit API
   slug: cigna-explanationofbenefit-api
-- baseURL: https://fhir.cigna.com/PatientAccess/v1
-  baseurl_source: declared
+- baseURL: https://fhir.cigna.com/ProviderDirectory/v1
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Location API from Cigna — 1 operation(s) for location.
   name: Cigna Location API
   slug: cigna-location-api
-- baseURL: https://fhir.cigna.com/PatientAccess/v1
-  baseurl_source: declared
+- baseURL: https://fhir.cigna.com/DrugFormulary/v1
+  baseurl_source: contract
   description: The MedicationKnowledge API from Cigna — 1 operation(s) for medicationknowledge.
   name: Cigna MedicationKnowledge API
   slug: cigna-medicationknowledge-api
@@ -91,28 +96,32 @@ apis:
   description: The Observation API from Cigna — 1 operation(s) for observation.
   name: Cigna Observation API
   slug: cigna-observation-api
-- baseURL: https://fhir.cigna.com/PatientAccess/v1
-  baseurl_source: declared
+- baseURL: https://fhir.cigna.com/ProviderDirectory/v1
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Organization API from Cigna — 1 operation(s) for organization.
   name: Cigna Organization API
   slug: cigna-organization-api
 - baseURL: https://fhir.cigna.com/PatientAccess/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Patient API from Cigna — 4 operation(s) for patient.
   name: Cigna Patient API
   slug: cigna-patient-api
-- baseURL: https://fhir.cigna.com/PatientAccess/v1
-  baseurl_source: declared
+- baseURL: https://fhir.cigna.com/ProviderDirectory/v1
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Practitioner API from Cigna — 2 operation(s) for practitioner.
   name: Cigna Practitioner API
   slug: cigna-practitioner-api
-- baseURL: https://fhir.cigna.com/PatientAccess/v1
-  baseurl_source: declared
+- baseURL: https://fhir.cigna.com/ProviderDirectory/v1
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Healthcare Service API from Cigna — 1 operation(s) for healthcare service.
   name: Cigna Healthcare Service API
   slug: cigna-healthcare-service-api
-- baseURL: https://fhir.cigna.com/PatientAccess/v1
-  baseurl_source: declared
+- baseURL: https://fhir.cigna.com/DrugFormulary/v1
+  baseurl_source: contract
   description: The Insurance Plan API from Cigna — 2 operation(s) for insurance plan.
   name: Cigna Insurance Plan API
   slug: cigna-insurance-plan-api
@@ -121,8 +130,9 @@ apis:
   description: The Medication Request API from Cigna — 1 operation(s) for medication request.
   name: Cigna Medication Request API
   slug: cigna-medication-request-api
-- baseURL: https://fhir.cigna.com/PatientAccess/v1
-  baseurl_source: declared
+- baseURL: https://fhir.cigna.com/ProviderDirectory/v1
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Practitioner Role API from Cigna — 1 operation(s) for practitioner role.
   name: Cigna Practitioner Role API
   slug: cigna-practitioner-role-api
@@ -369,7 +379,7 @@ modified: '2026-05-19'
 name: Cigna
 nav: Providers
 network: true
-overview: 'Cigna publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Data API, Condition API, Coverage API, and 12 more. Tagged areas include CMS Interoperability, Da Vinci, Drug Formulary, FHIR, and Health Insurance.
+overview: 'Cigna publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Bulk Data API, Condition API, Coverage API, and 12 more. Tagged areas include CMS Interoperability, Da Vinci, Drug Formulary, FHIR, and Health Insurance.
 
 
   The Cigna catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -405,7 +415,7 @@ press:
 - date: ''
   title: Cigna Corporation Announces Appearance at the Credit Suisse 29th Annual Healthcare Conference
   url: https://www.cigna.com/newsroom/news-releases/2020/cigna-corporation-announces-appearance-at-the-credit-suisse-29th-annual-healthcare-conference.html
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: Cigna Rate Limits
@@ -429,9 +439,20 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: thin
-  composite: 32.8
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.47
+      facet: regulatory
+      mean: 12.1
+      score: 35.2
+      weight: 0.15
+    base: 30.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.86
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 53.3
     catalog_earned_first_party: 0.0
     catalog_gap: 61.8
@@ -439,13 +460,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 46.7
+    contract_quality: 52.9
     developer_ergonomics: 15.5
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 32.8
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.9
   provenance:
     agentic_access: derived
     contracts:
@@ -459,8 +486,8 @@ score:
     regime: Health
     regime_id: health
     score: 35.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

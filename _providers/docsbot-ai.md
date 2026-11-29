@@ -23,30 +23,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.7
-  scored_at: '2026-11-06'
+  score: 51.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Docsbot Ai Agentic Access
+  name: docsbot-ai Agentic Access
   operation_count: 20
   slug: docsbot-ai-agentic-access
   summary_line: 20 operations · 13 acting
@@ -67,7 +71,7 @@ apis:
   description: The Teams API from docsbot-ai — 16 operation(s) for teams.
   name: docsbot-ai Teams API
   slug: docsbot-ai-teams-api
-artifact_total: 20
+artifact_total: 23
 common:
 - group: auth
   href: https://artifacts.apis.io/docsbot-ai/well-known/docsbot-ai-blog-security.txt
@@ -211,8 +215,46 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/uglyrobot/
+- group: commercial
+  href: https://artifacts.apis.io/docsbot-ai/terms/docsbot-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/docsbot-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/docsbot-ai/privacy/docsbot-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/docsbot-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/docsbot-ai/compliance/docsbot-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/docsbot-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/docsbot-ai/eligibility/docsbot-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/docsbot-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/docsbot-ai/ai-preferences/docsbot-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/docsbot-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/docsbot-ai/data-license/docsbot-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/docsbot-ai-data-license.yml
 created: '2026-10-30'
 description: DocsBot provides AI agents that integrate trusted knowledge bases with real-time actions, enabling businesses to automate customer support, internal knowledge retrieval, and workflow automation. Users can create, train, test, and launch agents that ingest content from over 37 sources, including documentation, websites, and cloud services. The platform offers a free tier and paid plans with AI credits, supports multiple AI models, and integrates with tools like Zapier and Make. DocsBot’s API allows programmatic access to its AI capabilities, and its documentation details usage, pricing, and security.
+finops:
+- has_sources: true
+  method: derived
+  name: docsbot-ai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: docsbot-ai-finops
+  template: true
 image: https://docsbot.ai/images/og/main.jpeg
 json_schemas:
 - name: AgentAsk
@@ -224,6 +266,12 @@ json_schemas:
 - name: Ask
   property_count: 8
   slug: docsbot-ai-ask
+- name: BotResults
+  property_count: 1
+  slug: docsbot-ai-bot-results
+- name: Error
+  property_count: 1
+  slug: docsbot-ai-error
 - name: Query
   property_count: 9
   slug: docsbot-ai-query
@@ -243,21 +291,21 @@ modified: '2026-10-30'
 name: docsbot-ai
 nav: Providers
 network: true
-overview: 'docsbot-ai publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: DocsBot Chat API, Libraries API, and Teams API. Tagged areas include Company, Artificial Intelligence, Chatbots, Automation, and Customer Service.
+overview: 'docsbot-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: DocsBot Chat API, Libraries API, and Teams API. Tagged areas include Company, Artificial Intelligence, Chatbots, Automation, and Customer Service.
 
 
   The docsbot-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  docsbot-ai''s developer surface includes authentication, support, engineering blog, documentation, API reference, pricing, and 25 more developer resources.'
+  docsbot-ai''s developer surface includes authentication, support, engineering blog, documentation, API reference, pricing, and 31 more developer resources.'
 plans:
-- name: Docsbot Ai Plans Pricing
+- name: docsbot-ai Plans Pricing
   plan_count: 5
   slug: docsbot-ai-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Docsbot Ai Rate Limits
+  name: docsbot-ai Rate Limits
   slug: docsbot-ai-rate-limits
 rules:
 - authorship: generated
@@ -273,29 +321,52 @@ rules:
     warn: 1
   slug: docsbot-ai-rules
 scopes:
-- name: Docsbot Ai Scopes
+- name: docsbot-ai Scopes
   scope_count: 0
   slug: docsbot-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 43.5
+  band: strong
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.58
+      facet: regulatory
+      mean: 17.9
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.26
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 44
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 93.6
     contract_governance: 22.0
-    contract_quality: 48.7
-    developer_ergonomics: 25.6
-    discoverability: 67.0
-    operational_transparency: 7.9
-  previous_composite: 53.2
+    contract_quality: 55.2
+    developer_ergonomics: 37.5
+    discoverability: 78.6
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,30 +382,29 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/docsbot-ai/docsbot-ai-2026-11-03T130853.png
 security:
 - kind: authentication
-  name: Docsbot Ai Authentication
+  name: docsbot-ai Authentication
   slug: docsbot-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Docsbot Ai Domain Security
+  name: docsbot-ai Domain Security
   slug: docsbot-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Docsbot Ai Vulnerability Disclosure
+  name: docsbot-ai Vulnerability Disclosure
   slug: docsbot-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Docsbot Ai Trust Center
+  name: docsbot-ai Trust Center
   slug: docsbot-ai-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 1

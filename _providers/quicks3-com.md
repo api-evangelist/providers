@@ -1,0 +1,204 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 22.7
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for quickS3 storage management as documented in the Getting Started guide.
+  name: quickS3 API
+  slug: quicks3-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/quicks3-com/plans/quicks3-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/quicks3-com-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/quicks3-com/changelog/quicks3-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/quicks3-com-changelog.yml
+- group: agent
+  href: https://artifacts.apis.io/quicks3-com/llms/quicks3-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/quicks3-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/quicks3-com/well-known/quicks3-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/quicks3-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/quicks3-com/hosts/quicks3-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/quicks3-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/quicks3-com/vendors/quicks3-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/quicks3-com-vendors.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://quicks3.com/changelog/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://quicks3.com/docs/reference/faq/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://quicks3.com/docs/get-started/admin/
+- group: auth
+  href: https://artifacts.apis.io/quicks3-com/security/quicks3-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/quicks3-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://quicks3.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://quicks3.com/docs/
+- group: company
+  title: ''
+  type: Blog
+  url: https://quicks3.com/blog/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://quicks3.com/privacy/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://quicks3.com/terms/
+coverage:
+  checked: '2026-11-22'
+  detail: Documentation pages are served as HTML shells requiring JavaScript to view the API reference.
+  evidence:
+  - status: 200
+    url: https://quicks3.com/docs/
+  - status: 200
+    url: https://quicks3.com/docs/get-started/owner/
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-22'
+description: quickS3 provides a web UI and MCP server that enables teams, customers, and AI agents to securely share and manage files stored in Amazon S3 and compatible object storage. Users can browse, upload, download, and set granular permissions without exposing cloud credentials. The platform offers role‑based access control, audit logs, and integrations with AI assistants like Claude and ChatGPT, supporting multiple storage backends such as Backblaze B2, Cloudflare R2, DigitalOcean Spaces, and Wasabi.
+image: https://quicks3.com/quicks3-og-image-v2.jpg
+layout: provider
+modified: '2026-11-22'
+name: quickS3
+nav: Providers
+network: true
+overview: 'quickS3 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include File Sharing and Cloud Storage Gateway.
+
+
+  quickS3''s developer surface includes changelog, API reference, getting-started guide, documentation, engineering blog, and 10 more developer resources.'
+plans:
+- name: quickS3 Plans Pricing
+  plan_count: 1
+  slug: quicks3-com-plans-pricing
+random_paper: 5
+score:
+  band: emerging
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 21.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.26
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 35.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 80.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 34.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 31.0
+    discoverability: 66.1
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: quickS3 Domain Security
+  slug: quicks3-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC
+slug: quicks3-com
+tags:
+- File Sharing
+- Cloud Storage Gateway
+website: https://quicks3.com/
+---

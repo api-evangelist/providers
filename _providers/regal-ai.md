@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.9
-  scored_at: '2026-11-06'
+  score: 58.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Regal Ai Agentic Access
-  operation_count: 9
+  name: Regal Agentic Access
+  operation_count: 13
   slug: regal-ai-agentic-access
-  summary_line: 9 operations · 5 acting
+  summary_line: 13 operations · 5 acting
 api_count: 6
 apis:
 - description: Regal publishes 40+ reporting webhook event types covering agent activity, call lifecycle (placed, completed, IVR triggered, wrapup), call recording and transcript availability, AI call analysis, task
@@ -617,6 +621,31 @@ common:
   title: ''
   type: Examples
   url: examples/regal-call-completed-webhook-example.json
+- group: commercial
+  href: https://artifacts.apis.io/regal-ai/terms/regal-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/regal-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/regal-ai/compliance/regal-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/regal-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/regal-ai/eligibility/regal-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/regal-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/regal-ai/ai-preferences/regal-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/regal-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/regal-ai/data-license/regal-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/regal-ai-data-license.yml
 created: '2026-05-24'
 description: Regal is a New York City-based AI Agent Platform purpose-built for contact center operations. The Regal platform lets enterprises design, test, deploy, monitor, and continuously improve AI Phone Agents, SMS Agents, Chat Agents, and WebRTC Voice Agents for inbound and outbound use cases including sales, customer support, scheduling, collections, and lead qualification. The product surface includes an Agent Builder (no-code prompts, actions, knowledge base, variants, languages, LLM models), a Sales Dialer, Journey Builder for orchestrating multi-channel customer experiences, Conversation Intelligence for QA and analytics, and a Copilot that automates agent design. Regal exposes a public REST API spanning a Custom Events ingest endpoint (events.regalvoice.com/events) for contact and event ingestion plus a v1 management API (api.regal.ai/v1) covering Branded Phone Numbers, Business Profiles, Active Phone Numbers, Campaigns, Dispositions, and outbound SMS message sending. The platform
   also publishes 40+ reporting webhook event types covering calls, SMS, MMS, email, voicemail, agent activity, contacts, and journey state, plus a Custom Actions framework that lets voice agents call out to customer-owned HTTP endpoints during conversations. Regal integrates natively with Segment, mParticle, HubSpot, Salesforce, Zendesk, Kustomer, Klaviyo, Braze, Marketo, Customer.io, Iterable, Microsoft Dynamics 365, Zoho, Hightouch, Cal.com, Calendly, Snowflake, S3, Slack, Microsoft Teams, Five9, Talkdesk, and 8x8.
@@ -656,7 +685,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Regal Ai Finops
+  name: Regal Finops
   primary_unit: ''
   service_category: ''
   slug: regal-ai-finops
@@ -696,21 +725,21 @@ modified: '2026-10-06'
 name: Regal
 nav: Providers
 network: true
-overview: 'Regal publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Reporting Webhooks, Campaigns API, Dispositions API, and 7 more. Tagged areas include Artificial Intelligence, AI Agents, Voice AI, Contact Center, and Outbound Calling.
+overview: 'Regal publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Reporting Webhooks, Campaigns API, Dispositions API, and 7 more. Tagged areas include Artificial Intelligence, AI Agents, Voice AI, Contact Center, and Outbound Calling.
 
 
   The Regal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Regal''s developer surface includes authentication, developer portal, documentation, getting-started guide, FAQ, signup flow, pricing, and 83 more developer resources.'
+  Regal''s developer surface includes authentication, developer portal, documentation, getting-started guide, FAQ, signup flow, pricing, and 88 more developer resources.'
 plans:
-- name: Regal Ai Plans Pricing
+- name: Regal Plans Pricing
   plan_count: 1
   slug: regal-ai-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 8
-  name: Regal Ai Rate Limits
+  name: Regal Rate Limits
   slug: regal-ai-rate-limits
 rules:
 - authorship: generated
@@ -749,28 +778,45 @@ rules:
     warn: 2
   slug: regal-rules
 scopes:
-- name: Regal Ai Scopes
+- name: Regal Scopes
   scope_count: 4
   slug: regal-ai-scopes
   summary_line: 4 scopes · authorizationCode/refreshToken
 score:
   band: exemplar
-  composite: 72.8
+  composite: 72.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.27
+      facet: regulatory
+      mean: 20.4
+      score: 42.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.7
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 46
     catalog_earned: 81.0
     catalog_earned_first_party: 20.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 64.5
+    access_clarity: 61.7
     contract_governance: 45.5
-    contract_quality: 72.8
+    contract_quality: 77.4
     developer_ergonomics: 78.0
     discoverability: 71.7
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -778,7 +824,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 70.0
+  previous_composite: 72.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -795,8 +841,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 42.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -804,19 +850,19 @@ score:
 screenshot: https://apis.io/screenshots/regal-ai/regal-ai-2026-06-20T192753.png
 security:
 - kind: authentication
-  name: Regal Ai Authentication
+  name: Regal Authentication
   slug: regal-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Regal Ai Domain Security
+  name: Regal Domain Security
   slug: regal-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Regal Ai Vulnerability Disclosure
+  name: Regal Vulnerability Disclosure
   slug: regal-ai-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Regal Ai Trust Center
+  name: Regal Trust Center
   slug: regal-ai-trust-center
   summary_line: SOC 2, HIPAA, GDPR, CCPA
 skill_count: 4

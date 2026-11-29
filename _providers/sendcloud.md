@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-11-06'
+  score: 48.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 42
+- acting_count: 37
   human_in_the_loop: 0
   name: Sendcloud Agentic Access
-  operation_count: 94
+  operation_count: 89
   slug: sendcloud-agentic-access
-  summary_line: 94 operations · 42 acting
+  summary_line: 89 operations · 37 acting
 api_count: 20
 apis:
 - baseURL: https://panel.sendcloud.sc/api/v3
@@ -108,8 +112,8 @@ apis:
     question: What happens to my subscriptions if I delete a connection?
   phrasing_ops: 5
   slug: sendcloud-connections-api
-- baseURL: https://panel.sendcloud.sc/api/v3
-  baseurl_source: declared
+- baseURL: https://panel.sendcloud.sc/api/v2
+  baseurl_source: contract
   description: The Customs Documents Download API from Sendcloud — 2 operation(s) for customs documents download.
   name: Sendcloud Customs Documents Download API
   phrasing_intents:
@@ -137,8 +141,8 @@ apis:
     question: How can my integration report a failed shop request so the merchant sees it?
   phrasing_ops: 3
   slug: sendcloud-exception-logs-api
-- baseURL: https://panel.sendcloud.sc/api/v3
-  baseurl_source: declared
+- baseURL: https://panel.sendcloud.sc/api/v2
+  baseurl_source: contract
   description: The Integrations API from Sendcloud — 6 operation(s) for integrations.
   name: Sendcloud Integrations API
   phrasing_intents:
@@ -168,8 +172,8 @@ apis:
     question: How does my integration add an entry to the merchant's connection issue log?
   phrasing_ops: 12
   slug: sendcloud-integrations-api
-- baseURL: https://panel.sendcloud.sc/api/v3
-  baseurl_source: declared
+- baseURL: https://panel.sendcloud.sc/api/v2
+  baseurl_source: contract
   description: The Label Download API from Sendcloud — 4 operation(s) for label download.
   name: Sendcloud Label Download API
   phrasing_intents:
@@ -187,8 +191,8 @@ apis:
     question: Can I bulk download labels for several parcels sized for a label printer?
   phrasing_ops: 4
   slug: sendcloud-label-download-api
-- baseURL: https://panel.sendcloud.sc/api/v3
-  baseurl_source: declared
+- baseURL: https://panel.sendcloud.sc/api/v2
+  baseurl_source: contract
   description: The Labels API from Sendcloud — 2 operation(s) for labels.
   name: Sendcloud Labels API
   phrasing_intents:
@@ -248,8 +252,8 @@ apis:
     question: Can Sendcloud track a parcel I shipped outside of Sendcloud?
   phrasing_ops: 2
   slug: sendcloud-parcel-tracking-api
-- baseURL: https://panel.sendcloud.sc/api/v3
-  baseurl_source: declared
+- baseURL: https://panel.sendcloud.sc/api/v2
+  baseurl_source: contract
   description: Get insights about parcels
   name: Sendcloud Parcels API
   phrasing_intents:
@@ -279,8 +283,8 @@ apis:
     question: Can I cancel a parcel after it has been announced?
   phrasing_ops: 9
   slug: sendcloud-parcels-api
-- baseURL: https://panel.sendcloud.sc/api/v3
-  baseurl_source: declared
+- baseURL: https://panel.sendcloud.sc/api/v2
+  baseurl_source: contract
   description: Get insights about products
   name: Sendcloud Products API
   phrasing_intents:
@@ -292,8 +296,8 @@ apis:
     question: Which products do I ship most to each country?
   phrasing_ops: 2
   slug: sendcloud-products-api
-- baseURL: https://panel.sendcloud.sc/api/v3
-  baseurl_source: declared
+- baseURL: https://panel.sendcloud.sc/api/v2
+  baseurl_source: contract
   description: Generate data exports and reports.
   name: Sendcloud Reporting API
   phrasing_intents:
@@ -415,8 +419,8 @@ apis:
     question: What's the way to stop receiving an event type for good?
   phrasing_ops: 5
   slug: sendcloud-subscriptions-api
-- baseURL: https://panel.sendcloud.sc/api/v3
-  baseurl_source: declared
+- baseURL: https://panel.sendcloud.sc/api/v2
+  baseurl_source: contract
   description: The Tracking API from Sendcloud — 1 operation(s) for tracking.
   name: Sendcloud Tracking API
   phrasing_intents:
@@ -425,8 +429,8 @@ apis:
     question: Where is my parcel and what has happened to it so far?
   phrasing_ops: 1
   slug: sendcloud-tracking-api
-- baseURL: https://panel.sendcloud.sc/api/v3
-  baseurl_source: declared
+- baseURL: https://panel.sendcloud.sc/api/v2
+  baseurl_source: contract
   description: Get insights about average transit times per carriers and shipping methods
   name: Sendcloud Transit times API
   phrasing_intents:
@@ -438,8 +442,8 @@ apis:
     question: How long does a particular shipping method usually take?
   phrasing_ops: 2
   slug: sendcloud-transit-times-api
-- baseURL: https://panel.sendcloud.sc/api/v3
-  baseurl_source: declared
+- baseURL: https://panel.sendcloud.sc/api/v2
+  baseurl_source: contract
   description: Get list of carriers and shipping methods a user ever used
   name: Sendcloud User Carriers and Shipping Methods API
   phrasing_intents:
@@ -456,8 +460,8 @@ apis:
   description: The Events API from Sendcloud — 0 operation(s) for events.
   name: Sendcloud Events API
   slug: sendcloud-events-api
-- baseURL: https://panel.sendcloud.sc/api/v3
-  baseurl_source: declared
+- baseURL: https://www.shop_url.com/webhook
+  baseurl_source: contract
   description: The Webhooks API from Sendcloud — 0 operation(s) for webhooks.
   name: Sendcloud Webhooks API
   slug: sendcloud-webhooks-api
@@ -1029,7 +1033,7 @@ modified: '2026-05-25'
 name: Sendcloud
 nav: Providers
 network: true
-overview: 'Sendcloud publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address API, Analytics API, Broadcast API, and 23 more. Tagged areas include Shipping, Logistics, E-Commerce, Carrier, and Labels.
+overview: 'Sendcloud publishes 20 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Address API, Analytics API, Broadcast API, and 23 more. Tagged areas include Shipping, Logistics, E-Commerce, Carrier, and Labels.
 
 
   The Sendcloud catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -1043,7 +1047,7 @@ plans:
 - name: Sendcloud Price Estimates
   plan_count: 0
   slug: sendcloud-price-estimates
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 3
   name: Sendcloud Rate Limits
@@ -1079,22 +1083,39 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: exemplar
-  composite: 68.9
+  composite: 67.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.07
+      facet: regulatory
+      mean: 20.4
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 61.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.87
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 46.8
     contract_governance: 27.3
-    contract_quality: 74.1
+    contract_quality: 83.1
     developer_ergonomics: 69.0
     discoverability: 80.0
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1103,7 +1124,13 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 68.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 67.9
   provenance:
     agentic_access: derived
     contracts:
@@ -1117,9 +1144,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 32.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

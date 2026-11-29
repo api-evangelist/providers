@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.screenleap.com/v2
@@ -163,6 +167,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/screenleap/terms/screenleap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/screenleap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/screenleap/privacy/screenleap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/screenleap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/screenleap/eligibility/screenleap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/screenleap-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/screenleap/ai-preferences/screenleap-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/screenleap-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/screenleap/data-license/screenleap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/screenleap-data-license.yml
 created: '2026-07-17'
 description: Screenleap is a screen sharing and online meeting service that lets anyone share their screen instantly from a browser with no software install required for viewers. Beyond the consumer product, Screenleap offers a REST-style developer API (api.screenleap.com/v2) that lets businesses embed live interaction — screen sharing, video conferencing, audio conferencing, chat and cloud recording — directly into their own websites and online services. The API creates and manages screen share sessions, returns a viewer URL and the screenShareData used by the screenleap.js JavaScript library to start sharing, and reports session usage and participant detail. Authentication uses an account id and auth token passed as request headers over SSL. Screenleap is backed by Andreessen Horowitz (a16z).
 image: https://www.screenleap.com/img/logo.png
@@ -177,8 +206,8 @@ overview: 'Screenleap publishes 1 API contract indexed on the [APIs.io](https://
   The Screenleap catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Screenleap''s developer surface includes documentation, API reference, getting-started guide, FAQ, engineering blog, support, pricing, and 18 more developer resources.'
-random_paper: 2
+  Screenleap''s developer surface includes documentation, API reference, getting-started guide, FAQ, engineering blog, support, pricing, and 23 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -194,9 +223,26 @@ rules:
   slug: screenleap-rules
 score:
   band: thin
-  composite: 34.5
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.47
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -204,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 12.9
+    contract_quality: 14.1
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 34.5
+    operational_transparency: 4.8
+  previous_composite: 35.5
   provenance:
     conformance: derived
     contracts:
@@ -225,9 +271,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

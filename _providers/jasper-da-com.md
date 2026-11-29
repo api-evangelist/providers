@@ -19,30 +19,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-06'
+  score: 51.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
-  name: Jasper Da Com Agentic Access
+  name: Jasper Agentic Access
   operation_count: 65
   slug: jasper-da-com-agentic-access
   summary_line: 65 operations · 33 acting
@@ -133,7 +137,7 @@ apis:
   description: The Voices API from Jasper — 2 operation(s) for voices.
   name: Jasper Voices API
   slug: jasper-da-com-voices-api
-artifact_total: 31
+artifact_total: 32
 common:
 - group: agent
   href: https://artifacts.apis.io/jasper-da-com/agentic-access/jasper-da-com-agentic-access.yml
@@ -287,8 +291,41 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/gojasper
+- group: commercial
+  href: https://artifacts.apis.io/jasper-da-com/terms/jasper-da-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jasper-da-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jasper-da-com/privacy/jasper-da-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jasper-da-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jasper-da-com/compliance/jasper-da-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/jasper-da-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/jasper-da-com/eligibility/jasper-da-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jasper-da-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jasper-da-com/ai-preferences/jasper-da-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jasper-da-com-ai-preferences.yml
 created: '2026-10-22'
 description: Jasper provides an AI-powered platform that helps marketers create, optimize, and automate content and campaigns. It offers intelligent agents that can generate copy, plan strategies, and execute end‑to‑end marketing workflows, delivering speed, control, and measurable impact for businesses of all sizes.
+finops:
+- has_sources: true
+  method: derived
+  name: Jasper Finops
+  primary_unit: seat
+  service_category: ''
+  slug: jasper-da-com-finops
+  template: false
 image: https://cdn.prod.website-files.com/6807ee8d73c233fb82842313/6846454bda26628fcf51d54c_9650916b48ce089735bcc21cc8e43f2f_OpenGraph%20-%20Home.png
 jsonld:
 - class_count: 120
@@ -300,15 +337,15 @@ modified: '2026-10-22'
 name: Jasper
 nav: Providers
 network: true
-overview: 'Jasper publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attachments API, Audiences API, Command API, and 14 more. Tagged areas include Artificial Intelligence, Marketing, Automation, Content, and Platform.
+overview: 'Jasper publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Attachments API, Audiences API, Command API, and 14 more. Tagged areas include Artificial Intelligence, Marketing, Automation, Content, and Platform.
 
 
   The Jasper catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Jasper''s developer surface includes support, pricing, engineering blog, documentation, authentication, API reference, and 27 more developer resources.'
+  Jasper''s developer surface includes support, pricing, engineering blog, documentation, authentication, API reference, and 32 more developer resources.'
 plans:
-- name: Jasper Da Com Plans Pricing
+- name: Jasper Plans Pricing
   plan_count: 3
   slug: jasper-da-com-plans-pricing
 random_paper: 3
@@ -326,35 +363,46 @@ rules:
     warn: 2
   slug: jasper-da-com-rules
 scopes:
-- name: Jasper Da Com Scopes
+- name: Jasper Scopes
   scope_count: 2
   slug: jasper-da-com-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 51.7
+  band: strong
+  composite: 58.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.9
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 55.8
+    artifact_dirs: 36
+    catalog_earned: 58.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 59.3
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 1.3
   facets:
-    access_clarity: 75.0
+    access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 66.8
-    developer_ergonomics: 35.1
-    discoverability: 56.3
-    operational_transparency: 13.2
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 50.2
+    contract_quality: 77.5
+    developer_ergonomics: 37.5
+    discoverability: 67.9
+    operational_transparency: 14.3
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -370,9 +418,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -380,19 +428,19 @@ score:
 screenshot: https://apis.io/screenshots/jasper-da-com/jasper-da-com-2026-11-03T134141.png
 security:
 - kind: authentication
-  name: Jasper Da Com Authentication
+  name: Jasper Authentication
   slug: jasper-da-com-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Jasper Da Com Domain Security
+  name: Jasper Domain Security
   slug: jasper-da-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Jasper Da Com Vulnerability Disclosure
+  name: Jasper Vulnerability Disclosure
   slug: jasper-da-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Jasper Da Com Trust Center
+  name: Jasper Trust Center
   slug: jasper-da-com-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 5

@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-11-06'
+  score: 20.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 12
+- acting_count: 14
   human_in_the_loop: 0
-  name: Eclipse Rdf4J Agentic Access
-  operation_count: 20
+  name: Eclipse RDF4J Agentic Access
+  operation_count: 24
   slug: eclipse-rdf4j-agentic-access
-  summary_line: 20 operations · 12 acting
+  summary_line: 24 operations · 14 acting
 api_count: 1
 apis:
 - baseURL: http://localhost:8080/rdf4j-server
@@ -190,7 +194,7 @@ description: Eclipse RDF4J is a powerful open-source Java framework for processi
 finops:
 - has_sources: false
   method: generated
-  name: Eclipse Rdf4J Finops
+  name: Eclipse RDF4J Finops
   primary_unit: request
   service_category: API
   slug: eclipse-rdf4j-finops
@@ -201,7 +205,7 @@ modified: '2026-05-19'
 name: Eclipse RDF4J
 nav: Providers
 network: true
-overview: 'Eclipse RDF4J publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Namespaces API, Protocol API, Repositories API, and 3 more. Tagged areas include Eclipse Foundation, Java, Linked Data, Open Source, and RDF.
+overview: 'Eclipse RDF4J publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Namespaces API, Protocol API, Repositories API, and 3 more. Tagged areas include Eclipse Foundation, Java, Linked Data, Open Source, and RDF.
 
 
   The Eclipse RDF4J catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -209,13 +213,13 @@ overview: 'Eclipse RDF4J publishes 6 API contracts indexed on the [APIs.io](http
 
   Eclipse RDF4J''s developer surface includes getting-started guide, documentation, changelog, support, engineering blog, and 14 more developer resources.'
 plans:
-- name: Eclipse Rdf4J Plans Pricing
+- name: Eclipse RDF4J Plans Pricing
   plan_count: 3
   slug: eclipse-rdf4j-plans-pricing
 random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Eclipse Rdf4J Rate Limits
+  name: Eclipse RDF4J Rate Limits
   slug: eclipse-rdf4j-rate-limits
 rules:
 - authorship: generated
@@ -232,7 +236,24 @@ rules:
   slug: eclipse-rdf4j-rules
 score:
   band: emerging
-  composite: 24.7
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.19
   coverage:
     artifact_dirs: 14
     catalog_earned: 42.5
@@ -240,15 +261,15 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 39.1
+    contract_quality: 42.7
     developer_ergonomics: 16.7
     discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 24.3
+    operational_transparency: 35.7
+  previous_composite: 25.2
   provenance:
     agentic_access: derived
     contracts:
@@ -262,8 +283,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -271,7 +292,7 @@ score:
 screenshot: https://apis.io/screenshots/eclipse-rdf4j/eclipse-rdf4j-2026-06-20T180427.png
 security:
 - kind: domain-security
-  name: Eclipse Rdf4J Domain Security
+  name: Eclipse RDF4J Domain Security
   slug: eclipse-rdf4j-domain-security
   summary_line: TLSv1.3
 slug: eclipse-rdf4j

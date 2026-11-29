@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The anonymous Model Context Protocol endpoint ZBiotics serves on its own domain, implementing the Universal Commerce Protocol dev.ucp.shopping service at version 2026-08-25. tools/list answers without
@@ -158,6 +162,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/zbiotics/terms/zbiotics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zbiotics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zbiotics/privacy/zbiotics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zbiotics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zbiotics/eligibility/zbiotics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zbiotics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zbiotics/ai-preferences/zbiotics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zbiotics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zbiotics/data-license/zbiotics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zbiotics-data-license.yml
 created: '2026-09-05'
 description: 'ZBiotics is a San Francisco biotechnology company that makes the world''s first genetically engineered probiotics, sold direct to consumers - Pre-Alcohol, a drink containing the patented B. subtilis ZB183 strain engineered to break down acetaldehyde after drinking, and Sugar-to-Fiber, which converts dietary sugar into fiber in the gut. It publishes no developer program, no OpenAPI and no SDKs, but its storefront is a fully instrumented agentic-commerce surface: an anonymous Model Context Protocol server at zbiotics.com/api/ucp/mcp implementing the Universal Commerce Protocol dev.ucp.shopping service with 13 catalog, cart, checkout and order tools; a /.well-known/ucp.json merchant manifest; OIDC and RFC 9728 discovery documents for customer accounts; and a first-party /llms.txt and /agents.md that tell agents how to transact.'
 image: https://zbiotics.com/cdn/shop/files/zbiotics-logo.svg?v=1714027569
@@ -173,26 +202,37 @@ network: true
 overview: 'ZBiotics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Biotechnology, Probiotics, Consumer Health, Direct to Consumer, and E-Commerce.
 
 
-  ZBiotics'' developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 18 more developer resources.'
+  ZBiotics'' developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 23 more developer resources.'
 plans:
-- name: Zbiotics Plans Pricing
+- name: ZBiotics Plans Pricing
   plan_count: 0
   slug: zbiotics-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Zbiotics Rate Limits
+  name: ZBiotics Rate Limits
   slug: zbiotics-rate-limits
 scopes:
-- name: Zbiotics Scopes
+- name: ZBiotics Scopes
   scope_count: 4
   slug: zbiotics-scopes
   summary_line: 4 scopes · authorization_code
 score:
   band: thin
-  composite: 30.6
+  composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 28.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.85
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -200,13 +240,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
     discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 30.6
+    operational_transparency: 19.0
+  previous_composite: 30.9
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -216,9 +256,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -226,11 +266,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Zbiotics Authentication
+  name: ZBiotics Authentication
   slug: zbiotics-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Zbiotics Domain Security
+  name: ZBiotics Domain Security
   slug: zbiotics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

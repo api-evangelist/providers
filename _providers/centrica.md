@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.dev.fieldops.centrica.com/api/v1/identity
@@ -194,6 +198,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/ConnectedHomes
+- group: commercial
+  href: https://artifacts.apis.io/centrica/terms/centrica-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/centrica-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/centrica/privacy/centrica-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/centrica-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/centrica/eligibility/centrica-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/centrica-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/centrica/data-license/centrica-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/centrica-data-license.yml
 created: '2026-07-27'
 description: 'Centrica plc is the FTSE-listed British energy and services group behind British Gas, the United Kingdom''s largest household energy supplier, along with Bord Gais Energy in Ireland, Centrica Business Solutions, Centrica Energy (its wholesale power, gas and LNG trading arm) and the Hive connected-home brand. It sits across the whole value chain — upstream gas and storage at Rough, generation and battery flexibility, wholesale trading and route-to-market, retail supply to roughly ten million UK homes, and a field-service engineering business — after exiting North America with the sale of Direct Energy to NRG in January 2021 to refocus on the UK and Ireland. Its API posture is honestly closed: Britain mandated the smart-metering INFRASTRUCTURE (the licensed Smart DCC monopoly and the SMETS2 rollout) rather than a consumer data right, so Centrica has no Consumer Data Right, no Green Button and no standards-conformant consumer usage endpoint. The DESNZ non-domestic smart meter
   data access requirement that does bind it is discharged by a written request answered within ten working days, not by an API. Household consumers reach their own data only through the British Gas app and account login; business customers through the Energy360 DataView portal. The single publicly reachable developer surface found is the Centrica FieldOps Azure API Management developer portal — a partner field-operations platform in its development environment — and Centrica publishes no open grid or market data of its own, leaving that to NESO, Elexon and the DNOs.'
@@ -201,10 +225,10 @@ finops:
 - has_sources: true
   method: derived
   name: Centrica Finops
-  primary_unit: ''
+  primary_unit: requests
   service_category: ''
   slug: centrica-finops
-  template: true
+  template: false
 image: https://www.britishgas.co.uk/aem6/etc/designs/britishgas/favicons/favicon-152x152.png
 layout: provider
 modified: '2026-07-27'
@@ -217,12 +241,12 @@ overview: 'Centrica publishes 1 API contract indexed on the [APIs.io](https://ap
   The Centrica catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Centrica''s developer surface includes authentication, sandbox, documentation, signup flow, API reference, engineering blog, and 24 more developer resources.'
+  Centrica''s developer surface includes authentication, sandbox, documentation, signup flow, API reference, engineering blog, and 28 more developer resources.'
 plans:
 - name: Centrica Plans
   plan_count: 2
   slug: centrica-plans
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: Centrica Rate Limits
@@ -242,22 +266,39 @@ rules:
   slug: centrica-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 13.2
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.34
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 61.5
+    artifact_dirs: 33
+    catalog_earned: 64.5
     catalog_earned_first_party: 20.0
-    catalog_gap: 53.5
+    catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
-    access_clarity: 55.3
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 45.9
+    contract_quality: 50.0
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -267,7 +308,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 49.8
+  previous_composite: 51.1
   provenance:
     conformance: derived
     contracts:
@@ -283,8 +324,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 32.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

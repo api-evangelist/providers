@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Spacetrack Agentic Access
+  name: Space-Track Agentic Access
   operation_count: 22
   slug: spacetrack-agentic-access
   summary_line: 22 operations · 1 acting
@@ -214,7 +218,7 @@ modified: '2026-09-16'
 name: Space-Track
 nav: Providers
 network: true
-overview: 'Space-Track publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ancillary API, Authentication API, Conjunction Data API, and 4 more. Tagged areas include Space, Satellite, TLE, Orbital Data, and Space Surveillance.
+overview: 'Space-Track publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Ancillary API, Authentication API, Conjunction Data API, and 4 more. Tagged areas include Space, Satellite, TLE, Orbital Data, and Space Surveillance.
 
 
   The Space-Track catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -225,7 +229,7 @@ plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -244,7 +248,24 @@ rules:
   slug: spacetrack-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 36.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.12
   coverage:
     artifact_dirs: 16
     catalog_earned: 58.8
@@ -254,13 +275,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 23.4
     contract_governance: 23.5
-    contract_quality: 62.6
+    contract_quality: 69.9
     developer_ergonomics: 31.0
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 35.0
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     contracts:
@@ -273,9 +294,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -283,11 +304,11 @@ score:
 screenshot: https://apis.io/screenshots/spacetrack/spacetrack-2026-06-20T194237.png
 security:
 - kind: authentication
-  name: Spacetrack Authentication
+  name: Space-Track Authentication
   slug: spacetrack-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Spacetrack Domain Security
+  name: Space-Track Domain Security
   slug: spacetrack-domain-security
   summary_line: TLSv1.3
 slug: spacetrack

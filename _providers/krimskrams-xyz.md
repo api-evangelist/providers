@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
-  name: Krimskrams Xyz Agentic Access
+  name: krimskrams-xyz Agentic Access
   operation_count: 145
   slug: krimskrams-xyz-agentic-access
   summary_line: 145 operations · 28 acting
@@ -542,8 +546,13 @@ apis:
   description: The X API from krimskrams-xyz — 1 operation(s) for x.
   name: krimskrams-xyz X API
   slug: krimskrams-xyz-x-api
-artifact_total: 145
+artifact_total: 147
 common:
+- group: agent
+  href: https://artifacts.apis.io/krimskrams-xyz/mcp/krimskrams-xyz-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/krimskrams-xyz-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/krimskrams-xyz/agentic-access/krimskrams-xyz-agentic-access.yml
   title: ''
@@ -629,6 +638,9 @@ json_schemas:
 - name: BatchResponse
   property_count: 7
   slug: krimskrams-xyz-batch-response
+- name: BoardHealthResponse
+  property_count: 4
+  slug: krimskrams-xyz-board-health-response
 - name: BoardReliabilityResponse
   property_count: 12
   slug: krimskrams-xyz-board-reliability-response
@@ -746,6 +758,9 @@ json_schemas:
 - name: TimeWindow
   property_count: 0
   slug: krimskrams-xyz-time-window
+- name: WalletWinsResponse
+  property_count: 7
+  slug: krimskrams-xyz-wallet-wins-response
 jsonld:
 - class_count: 95
   name: Krimskrams Xyz Context
@@ -756,18 +771,18 @@ modified: '2026-10-30'
 name: krimskrams-xyz
 nav: Providers
 network: true
-overview: 'krimskrams-xyz publishes 99 API contracts indexed on the [APIs.io](https://apis.io/) network, including About API, Award Settlement API, Board Health API, and 96 more. Tagged areas include API Marketplace, AI Agents, Paid APIs, x402 Payments, and MPP Payments.
+overview: 'krimskrams-xyz publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 99 APIs, including About API, Award Settlement API, Board Health API, and 96 more. Tagged areas include API Marketplace, AI Agents, Paid APIs, x402 Payments, and MPP Payments.
 
 
   The krimskrams-xyz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  krimskrams-xyz''s developer surface includes documentation, getting-started guide, pricing, engineering blog, and 12 more developer resources.'
+  krimskrams-xyz''s developer surface includes documentation, getting-started guide, pricing, engineering blog, and 13 more developer resources.'
 plans:
-- name: Krimskrams Xyz Plans Pricing
+- name: krimskrams-xyz Plans Pricing
   plan_count: 3
   slug: krimskrams-xyz-plans-pricing
-random_paper: 12
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -783,7 +798,24 @@ rules:
   slug: krimskrams-xyz-rules
 score:
   band: thin
-  composite: 31.7
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.25
+      facet: regulatory
+      mean: 19.5
+      score: 4.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.57
   coverage:
     artifact_dirs: 22
     catalog_earned: 77.8
@@ -791,13 +823,13 @@ score:
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.4
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 54.3
-    developer_ergonomics: 11.9
-    discoverability: 78.6
+    contract_quality: 61.3
+    developer_ergonomics: 23.8
+    discoverability: 80.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -805,7 +837,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.1
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -814,15 +846,15 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 99
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -830,7 +862,7 @@ score:
 screenshot: https://apis.io/screenshots/krimskrams-xyz/krimskrams-xyz-2026-11-03T134534.png
 security:
 - kind: domain-security
-  name: Krimskrams Xyz Domain Security
+  name: krimskrams-xyz Domain Security
   slug: krimskrams-xyz-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: krimskrams-xyz

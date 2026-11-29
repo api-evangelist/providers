@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: verified
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 0
@@ -424,6 +428,21 @@ common:
   title: ''
   type: Website
   url: https://reonic.de
+- group: commercial
+  href: https://artifacts.apis.io/reonic/terms/reonic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reonic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reonic/privacy/reonic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reonic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reonic/eligibility/reonic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reonic-eligibility.yml
 created: '2026-07-17'
 description: Reonic is a German climate-tech company (founded 2021, Augsburg) building an AI-powered operating system for renewable-energy installers. Its platform covers the full workflow for selling and installing photovoltaic systems, heat pumps, EV chargers, and battery storage — CRM and lead management, 3D roof planning and shading simulation, instant pricing, proposal generation with digital signature, project and installation tracking, and documentation. The Reonic REST API v3 exposes 111 endpoints across 33 resource areas (contacts, residential and commercial projects, tasks, files, components, planning templates, time tracking, wiki, photogrammetry, and more), authenticated with rnc_v3_ API keys, plus a 17-event signed webhook surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/reonic.png
@@ -432,13 +451,13 @@ modified: '2026-07-20'
 name: Reonic
 nav: Providers
 network: true
-overview: 'Reonic publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Appointments API, Calendar Categories API, and 27 more. Tagged areas include Company, Climate Energy, Solar, Renewable Energy, and Photovoltaics.
+overview: 'Reonic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Activities API, Appointments API, Calendar Categories API, and 27 more. Tagged areas include Company, Climate Energy, Solar, Renewable Energy, and Photovoltaics.
 
 
   The Reonic catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Reonic''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, changelog, and 21 more developer resources.'
+  Reonic''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, changelog, and 24 more developer resources.'
 random_paper: 16
 rules:
 - authorship: generated
@@ -455,28 +474,45 @@ rules:
   slug: reonic-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.22
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 55.7
+    contract_quality: 58.7
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 41.4
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -492,9 +528,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

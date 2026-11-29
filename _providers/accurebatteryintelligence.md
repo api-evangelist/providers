@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The authenticated API gateway behind the ACCURE battery analytics platform. Established by probe, not by documentation: the platform single-page application at accure-platform.com declares VITE_AUTH0_'
@@ -106,6 +110,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/accurebatteryintelligence-llms.txt
+- group: other
+  href: https://artifacts.apis.io/accurebatteryintelligence/privacy/accurebatteryintelligence-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accurebatteryintelligence-privacy-policy.yml
 coverage:
   checked: '2026-09-06'
   detail: ACCURE's only API is the gateway behind its customer platform — accure-platform.com is an Auth0-protected SPA and its gateway at gateway.accure-platform.com answers every anonymous request with an nginx 403 or a Fastify JSON 404 — and there is no developer portal, reference or spec anywhere on accure.net, whose 216-URL sitemap contains no developer, API, docs or pricing page at all.
@@ -131,21 +140,32 @@ network: true
 overview: 'ACCURE Battery Intelligence is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Battery, Energy Storage, and Analytics.
 
 
-  ACCURE Battery Intelligence''s developer surface includes engineering blog, support, authentication, and 10 more developer resources.'
+  ACCURE Battery Intelligence''s developer surface includes engineering blog, support, authentication, and 11 more developer resources.'
 plans:
-- name: Accurebatteryintelligence Plans Pricing
+- name: ACCURE Battery Intelligence Plans Pricing
   plan_count: 0
   slug: accurebatteryintelligence-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Accurebatteryintelligence Rate Limits
+  name: ACCURE Battery Intelligence Rate Limits
   slug: accurebatteryintelligence-rate-limits
 score:
   band: emerging
-  composite: 19.3
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 13.2
+      score: 15.4
+      weight: 0.15
+    base: 19.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.59
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -153,7 +173,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -167,7 +187,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 19.3
+  previous_composite: 19.6
   provenance:
     conformance: first-party
   regulatory:
@@ -175,9 +195,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -186,11 +206,11 @@ score:
 screenshot: https://apis.io/screenshots/accurebatteryintelligence/accurebatteryintelligence-2026-10-11T092552.png
 security:
 - kind: authentication
-  name: Accurebatteryintelligence Authentication
+  name: ACCURE Battery Intelligence Authentication
   slug: accurebatteryintelligence-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Accurebatteryintelligence Domain Security
+  name: ACCURE Battery Intelligence Domain Security
   slug: accurebatteryintelligence-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: accurebatteryintelligence

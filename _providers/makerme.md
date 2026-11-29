@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -68,15 +72,26 @@ name: Maker.me
 nav: Providers
 network: true
 overview: Maker.me is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company and A2A.
-random_paper: 18
+random_paper: 10
 scopes:
-- name: Makerme Scopes
+- name: Maker.me Scopes
   scope_count: 2
   slug: makerme-scopes
   summary_line: 2 scopes
 score:
   band: minimal
   composite: 4.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 4.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.46
   coverage:
     artifact_dirs: 16
     catalog_earned: 15.0
@@ -108,8 +123,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -118,11 +133,11 @@ score:
 screenshot: https://apis.io/screenshots/makerme/makerme-2026-07-25T225948.png
 security:
 - kind: authentication
-  name: Makerme Authentication
+  name: Maker.me Authentication
   slug: makerme-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Makerme Domain Security
+  name: Maker.me Domain Security
   slug: makerme-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: makerme

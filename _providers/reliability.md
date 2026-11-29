@@ -4,6 +4,6 @@ layout: provider
 name: reliability
 nav: Providers
 network: true
-random_paper: 2
+random_paper: 8
 slug: reliability
 ---

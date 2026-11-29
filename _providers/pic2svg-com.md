@@ -21,30 +21,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Pic2Svg Com Agentic Access
+  name: pic2svg Agentic Access
   operation_count: 1
   slug: pic2svg-com-agentic-access
   summary_line: 1 operation · 1 acting
@@ -174,6 +178,31 @@ common:
   title: ''
   type: APIReference
   url: https://api.pic2svg.com
+- group: commercial
+  href: https://artifacts.apis.io/pic2svg-com/terms/pic2svg-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pic2svg-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pic2svg-com/privacy/pic2svg-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pic2svg-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pic2svg-com/eligibility/pic2svg-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pic2svg-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pic2svg-com/ai-preferences/pic2svg-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pic2svg-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pic2svg-com/data-license/pic2svg-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pic2svg-com-data-license.yml
 created: '2026-10-28'
 description: pic2svg provides an online service that converts raster images such as JPG, PNG, and WebP into editable SVG vector graphics. The platform offers free conversions with no account required, while paid plans add support for PDF, EPS, AI, and DXF outputs. It targets designers, developers, and anyone needing scalable vector assets from bitmap sources.
 image: https://pic2svg.com/pic2svg-card.jpg?v=20261023
@@ -197,12 +226,12 @@ overview: 'pic2svg publishes 1 API contract indexed on the [APIs.io](https://api
   The pic2svg catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  pic2svg''s developer surface includes CLI, changelog, pricing, API reference, and 21 more developer resources.'
+  pic2svg''s developer surface includes CLI, changelog, pricing, API reference, and 26 more developer resources.'
 plans:
-- name: Pic2Svg Com Plans Pricing
+- name: pic2svg Plans Pricing
   plan_count: 3
   slug: pic2svg-com-plans-pricing
-random_paper: 10
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -217,23 +246,40 @@ rules:
     warn: 1
   slug: pic2svg-com-rules
 score:
-  band: thin
-  composite: 36.1
+  band: developing
+  composite: 43.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.83
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 49.3
-    developer_ergonomics: 10.7
-    discoverability: 63.3
-    operational_transparency: 7.9
+    contract_quality: 53.0
+    developer_ergonomics: 14.3
+    discoverability: 73.3
+    operational_transparency: 14.3
   previous_composite: 43.8
   provenance:
     agentic_access: derived
@@ -253,17 +299,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/pic2svg-com/pic2svg-com-2026-11-03T141205.png
 security:
 - kind: domain-security
-  name: Pic2Svg Com Domain Security
+  name: pic2svg Domain Security
   slug: pic2svg-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pic2svg-com

@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.2
-  scored_at: '2026-11-06'
+  score: 55.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.openworklabs.com
@@ -58,6 +62,7 @@ apis:
   slug: openwork-api-keys-api
 - baseURL: https://api.openworklabs.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Auth API from Openwork — 11 operation(s) for auth.
   name: Openwork Auth API
   slug: openwork-auth-api
@@ -128,6 +133,7 @@ apis:
   slug: openwork-marketplaces-api
 - baseURL: https://api.openworklabs.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Mcp API from Openwork — 3 operation(s) for mcp.
   name: Openwork Mcp API
   slug: openwork-mcp-api
@@ -522,6 +528,36 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/different-ai/openwork/blob/70c948c2abfc9b875c2971c6306c1603ac62f587/.spectral.yaml
+- group: commercial
+  href: https://artifacts.apis.io/openwork/terms/openwork-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openwork-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openwork/privacy/openwork-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openwork-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/openwork/compliance/openwork-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/openwork-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/openwork/eligibility/openwork-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openwork-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/openwork/ai-preferences/openwork-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/openwork-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/openwork/data-license/openwork-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openwork-data-license.yml
 created: '2026-07-17'
 description: OpenWork is an open-source, enterprise-ready alternative to Claude Cowork — a desktop application and agent runtime, built as a GUI for OpenCode, that lets people work on their local files with AI agents using any of 50+ model providers and their own keys. Teams package skills, MCP servers, plugins, and configs into shareable one-click setups, and administer rollout, SSO, audit, and policy through OpenWork Den, the cloud control plane. The Den API (OpenAPI 3.1, 214 operations) exposes organizations, members, roles, SSO and SCIM provisioning, connectors, capability sources, LLM providers, workers, marketplaces, plugins, and MCP connections, secured by session bearer tokens and organization API keys with an OAuth 2.0 / OIDC authorization server.
 finops:
@@ -542,13 +578,13 @@ modified: '2026-07-20'
 name: Openwork
 nav: Providers
 network: true
-overview: 'Openwork publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, API Keys API, Auth API, and 34 more. Tagged areas include Company, AI Agents, Open Source, Desktop, and Agent Runtime.
+overview: 'Openwork publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Admin API, API Keys API, Auth API, and 34 more. Tagged areas include Company, AI Agents, Open Source, Desktop, and Agent Runtime.
 
 
   The Openwork catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Openwork''s developer surface includes authentication, documentation, API reference, signup flow, pricing, changelog, and 32 more developer resources.'
+  Openwork''s developer surface includes authentication, documentation, API reference, signup flow, pricing, changelog, and 38 more developer resources.'
 plans:
 - name: Openwork Plans Pricing
   plan_count: 3
@@ -556,7 +592,7 @@ plans:
 - name: Openwork Price Estimates
   plan_count: 0
   slug: openwork-price-estimates
-random_paper: 21
+random_paper: 1
 rules:
 - authorship: provider
   effective_rule_count: 46
@@ -577,9 +613,26 @@ scopes:
   summary_line: 6 scopes
 score:
   band: strong
-  composite: 65.6
+  composite: 65.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.62
+      facet: regulatory
+      mean: 15.1
+      score: 39.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 60.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.95
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 67.0
     catalog_earned_first_party: 27.0
     catalog_gap: 48.0
@@ -589,11 +642,11 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 50.0
-    contract_quality: 58.9
+    contract_quality: 60.7
     developer_ergonomics: 37.5
     discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 65.6
+    operational_transparency: 35.7
+  previous_composite: 65.9
   provenance:
     conformance: derived
     contracts:
@@ -609,8 +662,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

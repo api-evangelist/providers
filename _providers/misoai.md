@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.askmiso.com
@@ -124,6 +128,11 @@ collections:
   name: Miso Ask APIs User Recommendations API
   slug: open-misoai-user-recommendations-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/misoai/mcp/misoai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/misoai-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/misoai/plans/misoai-plans-pricing.yml
   title: ''
@@ -268,12 +277,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/misoai/terms/misoai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/misoai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/misoai/privacy/misoai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/misoai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/misoai/eligibility/misoai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/misoai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/misoai/ai-preferences/misoai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/misoai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/misoai/data-license/misoai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/misoai-data-license.yml
 created: '2026-07-17'
 description: Miso (Miso Technologies, askmiso.com) is an AI personalization, search, and answers platform for publishers, media companies, and retailers. Miso trains machine-learning "Engines" on three data sets a site already has — its log of historical and real-time user interactions, its catalog of products/content, and its users — and exposes the output as REST APIs for personalized semantic search, typo-tolerant autocomplete, product and user recommendations, and an LLM-grounded Q&A / "Answers" experience that answers questions using only the customer's own content (reducing hallucination). The platform ships JavaScript (client + server), Python, and PHP SDKs, a WordPress plugin, embeddable Ask / Explore / Hybrid Search web modules, and the Dojo console for training engines and managing API keys and environments.
 finops:
 - has_sources: true
   method: derived
-  name: Misoai Finops
+  name: miso.ai Finops
   primary_unit: ''
   service_category: ''
   slug: misoai-finops
@@ -284,15 +318,15 @@ modified: '2026-10-06'
 name: miso.ai
 nav: Providers
 network: true
-overview: 'miso.ai publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ask APIs API, Bulk API, Experiment APIs API, and 7 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Search, and Recommendations.
+overview: 'miso.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Ask APIs API, Bulk API, Experiment APIs API, and 7 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Search, and Recommendations.
 
 
   The miso.ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  miso.ai''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, authentication, pricing, and 25 more developer resources.'
+  miso.ai''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, authentication, pricing, and 31 more developer resources.'
 plans:
-- name: Misoai Plans Pricing
+- name: miso.ai Plans Pricing
   plan_count: 1
   slug: misoai-plans-pricing
 random_paper: 18
@@ -311,23 +345,40 @@ rules:
   slug: misoai-rules
 score:
   band: developing
-  composite: 51.0
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 50.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.86
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.2
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 53.0
+    contract_quality: 58.7
     developer_ergonomics: 66.1
-    discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 41.8
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 50.9
   provenance:
     conformance: derived
     contracts:
@@ -335,28 +386,28 @@ score:
       derived: 0
       marker_coverage: 100.0
       total: 10
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/misoai/misoai-2026-08-07T183747.png
 security:
 - kind: authentication
-  name: Misoai Authentication
+  name: miso.ai Authentication
   slug: misoai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Misoai Domain Security
+  name: miso.ai Domain Security
   slug: misoai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

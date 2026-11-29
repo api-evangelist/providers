@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.6
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -113,6 +117,11 @@ common:
   title: ''
   type: Conformance
   url: conformance/adversa-ai-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/adversa-ai/privacy/adversa-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adversa-ai-privacy-policy.yml
 created: '2026-07-17'
 description: Adversa AI is an autonomous AI red-teaming and security company (founded 2021, Tel Aviv) that provides continuous security assessment for AI agents, LLMs, and GenAI applications. Its platform runs 300+ attack techniques — jailbreaks, prompt injection, and adversarial attacks — is OWASP- and NIST-mapped, runs its detection models on-prem so customer data is never exposed to external AI providers, and prioritizes every finding by real business impact with auto-generated remediation. Offerings include AI Threat Modelling, Continuous Security Assessment, Hardening & Remediation, and the AI Risk Quadrant (AIRQ) scoring framework. Adversa AI experts are co-leads and core members of NIST AI RMF, OWASP ASI, CoSAI, and CSA AI initiatives, and the company ships the open-source SecureClaw plugin/skill for hardening OpenClaw agents.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/adversa-ai.png
@@ -124,13 +133,24 @@ network: true
 overview: 'Adversa AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Security, AI Red Teaming, LLM Security, and AI Agents.
 
 
-  Adversa AI''s developer surface includes engineering blog, signup flow, CLI, and 13 more developer resources.'
-random_paper: 5
+  Adversa AI''s developer surface includes engineering blog, signup flow, CLI, and 14 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 22.2
+  composite: 21.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 20.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.72
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -138,13 +158,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 22.2
+    operational_transparency: 14.3
+  previous_composite: 21.7
   provenance:
     conformance: first-party
     skills: first-party
@@ -162,8 +182,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -172,15 +192,15 @@ score:
 screenshot: https://apis.io/screenshots/adversa-ai/adversa-ai-2026-07-25T181710.png
 security:
 - kind: domain-security
-  name: Adversa Ai Domain Security
+  name: Adversa AI Domain Security
   slug: adversa-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Adversa Ai Vulnerability Disclosure
+  name: Adversa AI Vulnerability Disclosure
   slug: adversa-ai-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Adversa Ai Trust Center
+  name: Adversa AI Trust Center
   slug: adversa-ai-trust-center
   summary_line: SOC 2 Type I, SOC 2 Type II, ISO 27001, GDPR, CCPA
 skill_count: 1

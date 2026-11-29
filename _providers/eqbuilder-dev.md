@@ -17,7 +17,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: near-conformant
     agent_skills: derived
@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-11-06'
+  score: 38.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Official remote MCP server (streamable HTTP, protocol 2025-06-18) at https://eqbuilder.dev/api/mcp with no authentication. Eight free, read-only tools — score_text (three trial scores), list_profiles,
@@ -481,7 +485,7 @@ description: 'Marz Greta-Lock Network operates eqbuilder.dev, an EQ benchmark fo
 finops:
 - has_sources: true
   method: derived
-  name: Eqbuilder Dev Finops
+  name: Marz Greta-Lock Network Finops
   primary_unit: pack
   service_category: ''
   slug: eqbuilder-dev-finops
@@ -496,7 +500,7 @@ modified: '2026-10-06'
 name: Marz Greta-Lock Network
 nav: Providers
 network: true
-overview: 'Marz Greta-Lock Network publishes 57 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Bots API, Bundle API, and 54 more. Tagged areas include Company, AI Agents, Agent Evaluation, Benchmarking, and Text Analysis.
+overview: 'Marz Greta-Lock Network publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Admin API, Bots API, Bundle API, and 54 more. Tagged areas include Company, AI Agents, Agent Evaluation, Benchmarking, and Text Analysis.
 
 
   The Marz Greta-Lock Network catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -504,13 +508,13 @@ overview: 'Marz Greta-Lock Network publishes 57 API contracts indexed on the [AP
 
   Marz Greta-Lock Network''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, authentication, sandbox, and 24 more developer resources.'
 plans:
-- name: Eqbuilder Dev Plans Pricing
+- name: Marz Greta-Lock Network Plans Pricing
   plan_count: 12
   slug: eqbuilder-dev-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 4
-  name: Eqbuilder Dev Rate Limits
+  name: Marz Greta-Lock Network Rate Limits
   slug: eqbuilder-dev-rate-limits
 rules:
 - authorship: generated
@@ -527,23 +531,40 @@ rules:
   slug: eqbuilder-dev-rules
 score:
   band: developing
-  composite: 47.2
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.31
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 35
     catalog_earned: 63.5
     catalog_earned_first_party: 24.0
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 40.4
+    contract_quality: 46.2
     developer_ergonomics: 58.9
     discoverability: 66.7
-    operational_transparency: 47.4
-  previous_composite: 46.6
+    operational_transparency: 42.9
+  previous_composite: 45.3
   provenance:
     conformance: first-party
     contracts:
@@ -558,9 +579,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -568,11 +589,11 @@ score:
 screenshot: https://apis.io/screenshots/eqbuilder-dev/eqbuilder-dev-2026-10-11T104244.png
 security:
 - kind: authentication
-  name: Eqbuilder Dev Authentication
+  name: Marz Greta-Lock Network Authentication
   slug: eqbuilder-dev-authentication
   summary_line: none (anonymous free surface)/x402 payment-as-authorization (header)/apiKey-style secret token (header)/ownership proof (query)/apiKey (header) + cookie session (operator/admin only) · 7 schemes
 - kind: domain-security
-  name: Eqbuilder Dev Domain Security
+  name: Marz Greta-Lock Network Domain Security
   slug: eqbuilder-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

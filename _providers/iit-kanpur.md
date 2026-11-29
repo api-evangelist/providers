@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 154
+- acting_count: 156
   human_in_the_loop: 0
-  name: Iit Kanpur Agentic Access
-  operation_count: 286
+  name: Indian Institute of Technology Kanpur Agentic Access
+  operation_count: 290
   slug: iit-kanpur-agentic-access
-  summary_line: 286 operations · 154 acting
+  summary_line: 290 operations · 156 acting
 api_count: 2
 apis:
 - baseURL: https://libserv.iitk.ac.in/api/v1
@@ -330,15 +334,15 @@ description: 'The Indian Institute of Technology Kanpur (IIT Kanpur), founded in
   is NOT available — its describe page renders 200 but every actual call returns "ILS-DI is disabled" — and this repository''s 64 apis[] entries were one Koha contract split by tag, presenting a single library API as 64 surfaces. Pingala, the ERP/SIS, is login-gated with no documented public API. No Shibboleth/SAML identity federation, no DataCite or Crossref membership, and no research-data repository were found; the institution is registered in ROR. Numerous student clubs and departments run their own GitHub organizations, but none is institution-operated.'
 examples:
 - key_count: 3
-  name: Iit Kanpur Get Items Example
+  name: Indian Institute of Technology Kanpur Get Items Example
   slug: iit-kanpur-get-items-example
 - key_count: 3
-  name: Iit Kanpur List Libraries Example
+  name: Indian Institute of Technology Kanpur List Libraries Example
   slug: iit-kanpur-list-libraries-example
 finops:
 - has_sources: true
   method: generated
-  name: Iit Kanpur Finops
+  name: Indian Institute of Technology Kanpur Finops
   primary_unit: ''
   service_category: Education
   slug: iit-kanpur-finops
@@ -352,10 +356,10 @@ json_schemas:
   property_count: 26
   slug: iit-kanpur-library
 json_structures:
-- name: Iit Kanpur Item Structure
+- name: Indian Institute of Technology Kanpur Item Structure
   property_count: 50
   slug: iit-kanpur-item-structure
-- name: Iit Kanpur Library Structure
+- name: Indian Institute of Technology Kanpur Library Structure
   property_count: 26
   slug: iit-kanpur-library-structure
 jsonld:
@@ -368,7 +372,7 @@ modified: '2026-09-01'
 name: Indian Institute of Technology Kanpur
 nav: Providers
 network: true
-overview: 'Indian Institute of Technology Kanpur publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including IIT Kanpur PKK Library Koha REST API, IIT Kanpur PKK Library OAI-PMH API, OAUTH API, and 2 more. Tagged areas include Education, Higher Education, University, Institute of Technology, and India.
+overview: 'Indian Institute of Technology Kanpur publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including IIT Kanpur PKK Library Koha REST API, IIT Kanpur PKK Library OAI-PMH API, OAUTH API, and 2 more. Tagged areas include Education, Higher Education, University, Institute of Technology, and India.
 
 
   The Indian Institute of Technology Kanpur catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -376,13 +380,13 @@ overview: 'Indian Institute of Technology Kanpur publishes 5 API contracts index
 
   Indian Institute of Technology Kanpur''s developer surface includes documentation, API reference, and 11 more developer resources.'
 plans:
-- name: Iit Kanpur Plans Pricing
+- name: Indian Institute of Technology Kanpur Plans Pricing
   plan_count: 2
   slug: iit-kanpur-plans-pricing
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Iit Kanpur Rate Limits
+  name: Indian Institute of Technology Kanpur Rate Limits
   slug: iit-kanpur-rate-limits
 rules:
 - authorship: derived
@@ -410,7 +414,24 @@ rules:
   slug: iit-kanpur-rules
 score:
   band: thin
-  composite: 28.8
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.02
+      facet: regulatory
+      mean: 18.4
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 27.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.86
   coverage:
     artifact_dirs: 18
     catalog_earned: 53.5
@@ -420,12 +441,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 56.6
+    contract_quality: 61.4
     developer_ergonomics: 13.1
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -433,7 +454,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 28.8
+  previous_composite: 28.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -447,9 +468,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -457,7 +478,7 @@ score:
 screenshot: https://apis.io/screenshots/iit-kanpur/iit-kanpur-2026-06-20T183236.png
 security:
 - kind: domain-security
-  name: Iit Kanpur Domain Security
+  name: Indian Institute of Technology Kanpur Domain Security
   slug: iit-kanpur-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: iit-kanpur

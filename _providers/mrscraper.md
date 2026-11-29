@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.6
-  scored_at: '2026-11-06'
+  score: 56.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Mrscraper Agentic Access
-  operation_count: 15
+  name: MrScraper Agentic Access
+  operation_count: 18
   slug: mrscraper-agentic-access
-  summary_line: 15 operations · 8 acting
+  summary_line: 18 operations · 8 acting
 api_count: 2
 apis:
 - description: Synchronous Google SERP endpoint (POST https://sync.scraper.mrscraper.com/api/google/serp/v2/sync) returning structured search results in JSON or HTML from a query or a complete Google search URL; doc
@@ -60,45 +64,115 @@ apis:
 - description: 'Official Model Context Protocol server: hosted Streamable HTTP endpoint at https://mcp.mrscraper.com/mcp behind OAuth 2.1 (PKCE, dynamic client registration, scopes scrape:read / scrape:write / accoun'
   name: MrScraper MCP Server
   slug: mrscraper-mcp-server
-- baseURL: https://api.mrscraper.com
-  baseurl_source: declared
+- baseURL: https://api.app.mrscraper.com
+  baseurl_source: contract
   description: The Analytic API from MrScraper — 1 operation(s) for analytic.
   name: MrScraper Analytic API
+  phrasing_intents:
+  - id: get_api_v1_analytic_statuses
+    intent: Get analytic statuses for a domain
+    question: How do I see the analytic statuses for a domain?
+  phrasing_ops: 1
   slug: mrscraper-analytic-api
 - baseURL: https://api.mrscraper.com
   baseurl_source: declared
   description: The auth API from MrScraper — 1 operation(s) for auth.
   name: MrScraper Auth API
+  phrasing_intents:
+  - id: getSubscriptionAccounts
+    intent: List accounts with subscription access
+    question: Which accounts have subscription access to the scraper service?
+  phrasing_ops: 1
   slug: mrscraper-auth-api
 - baseURL: https://api.mrscraper.com
   baseurl_source: declared
   description: The gateway API from MrScraper — 1 operation(s) for gateway.
   name: MrScraper Gateway API
+  phrasing_intents:
+  - id: getRoot
+    intent: Scrape a URL
+    question: How do I scrape a website through the gateway?
+  - id: postRoot
+    intent: Queue a scraping task
+    question: How do I queue a scrape without waiting for the result?
+  phrasing_ops: 2
   slug: mrscraper-gateway-api
 - baseURL: https://api.mrscraper.com
   baseurl_source: declared
   description: The jobs API from MrScraper — 2 operation(s) for jobs.
   name: MrScraper Jobs API
+  phrasing_intents:
+  - id: getJobs
+    intent: List scraping jobs
+    question: Which scraping jobs have I created?
+  - id: postJobs
+    intent: Create a scraping job
+    question: How do I schedule a new web scraping job?
+  - id: getJobsById
+    intent: Get a scraping job
+    question: What status is a particular scraping job in?
+  - id: putJobsById
+    intent: Replace a scraping job
+    question: How do I update an existing scraping job's name or status?
+  phrasing_ops: 4
   slug: mrscraper-jobs-api
-- baseURL: https://api.mrscraper.com
-  baseurl_source: declared
+- baseURL: https://api.app.mrscraper.com
+  baseurl_source: contract
   description: The Proxies API from MrScraper — 1 operation(s) for proxies.
   name: MrScraper Proxies API
+  phrasing_intents:
+  - id: get_api_v1_proxies_user_requests_bandwidth
+    intent: Get proxy request bandwidth
+    question: How much bandwidth have my proxy requests used?
+  phrasing_ops: 1
   slug: mrscraper-proxies-api
-- baseURL: https://api.mrscraper.com
-  baseurl_source: declared
+- baseURL: https://api.app.mrscraper.com
+  baseurl_source: contract
   description: The Results API from MrScraper — 1 operation(s) for results.
   name: MrScraper Results API
+  phrasing_intents:
+  - id: get_api_v1_results_resultId
+    intent: Get one stored result
+    question: How do I fetch the full output data and metadata for a stored result?
+  phrasing_ops: 1
   slug: mrscraper-results-api
 - baseURL: https://api.mrscraper.com
   baseurl_source: declared
   description: The storage API from MrScraper — 1 operation(s) for storage.
   name: MrScraper Storage API
+  phrasing_intents:
+  - id: getStorageByKey
+    intent: Get a stored scraped result
+    question: How do I fetch a stored scraped result by its key?
+  phrasing_ops: 1
   slug: mrscraper-storage-api
 - baseURL: https://api.mrscraper.com
   baseurl_source: declared
   description: The tasks API from MrScraper — 4 operation(s) for tasks.
   name: MrScraper Tasks API
+  phrasing_intents:
+  - id: getTasks
+    intent: List scraping tasks
+    question: Which scraping tasks were created between two dates?
+  - id: postTasks
+    intent: Create a scraping task
+    question: How do I queue a new browser task to scrape a website?
+  - id: putTasksBulk
+    intent: Replace all tasks in a batch
+    question: Can I overwrite every task in a batch at once?
+  - id: postTasksBulk
+    intent: Create tasks in bulk
+    question: How do I queue many scraping tasks in one request?
+  - id: getTasksById
+    intent: Get a scraping task
+    question: What status and result does one task have?
+  - id: putTasksById
+    intent: Replace a scrape task
+    question: How do I override a scraped job's details and result?
+  - id: putTasksByIdStatus
+    intent: Set a task's status and solution
+    question: How do I mark a task as completed with a solution?
+  phrasing_ops: 7
   slug: mrscraper-tasks-api
 artifact_total: 35
 asyncapis:
@@ -106,6 +180,11 @@ asyncapis:
   name: Mrscraper Webhooks
   slug: mrscraper-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/mrscraper/capabilities/mrscraper-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/mrscraper-capability-edges.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -306,12 +385,27 @@ common:
   title: ''
   type: Login
   url: https://app.mrscraper.com
+- group: commercial
+  href: https://artifacts.apis.io/mrscraper/terms/mrscraper-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mrscraper-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mrscraper/privacy/mrscraper-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mrscraper-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mrscraper/compliance/mrscraper-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mrscraper-compliance.yml
 created: '2026-10-07'
 description: 'MrScraper is an AI-powered web scraping platform: a Scraper API (Web Renderer fetch, Scrape JSON/Markdown, screenshots, listing pages and sitemaps on api.mrscraper.com), a Platform API for creating, rerunning and managing scrapers and results (api.app.mrscraper.com/api/v1), Google SERP, residential proxies, a hosted OAuth 2.1 MCP server (mcp.mrscraper.com/mcp), a CLI with agent skills, Node, Python, LangChain and n8n SDKs, and webhooks.'
 finops:
 - has_sources: true
   method: derived
-  name: Mrscraper Finops
+  name: MrScraper Finops
   primary_unit: subscription
   service_category: ''
   slug: mrscraper-finops
@@ -356,24 +450,24 @@ modified: '2026-10-07'
 name: MrScraper
 nav: Providers
 network: true
-overview: 'MrScraper publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytic API, Auth API, Gateway API, and 7 more. Tagged areas include Company, Web Scraping, Data Extraction, Proxies, and AI Agents.
+overview: 'MrScraper publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Analytic API, Auth API, Gateway API, and 7 more. Tagged areas include Company, Web Scraping, Data Extraction, Proxies, and AI Agents.
 
 
   The MrScraper catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  MrScraper''s developer surface includes CLI, changelog, authentication, API reference, engineering blog, documentation, getting-started guide, and 36 more developer resources.'
+  MrScraper''s developer surface includes CLI, changelog, authentication, API reference, engineering blog, documentation, getting-started guide, and 40 more developer resources.'
 plans:
-- name: Mrscraper Plans Pricing
+- name: MrScraper Plans Pricing
   plan_count: 4
   slug: mrscraper-plans-pricing
-- name: Mrscraper Price Estimates
+- name: MrScraper Price Estimates
   plan_count: 0
   slug: mrscraper-price-estimates
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 3
-  name: Mrscraper Rate Limits
+  name: MrScraper Rate Limits
   slug: mrscraper-rate-limits
 rules:
 - authorship: generated
@@ -389,29 +483,52 @@ rules:
     warn: 1
   slug: mrscraper-rules
 scopes:
-- name: Mrscraper Scopes
+- name: MrScraper Scopes
   scope_count: 4
   slug: mrscraper-scopes
   summary_line: 4 scopes
 score:
-  band: strong
-  composite: 58.5
+  band: exemplar
+  composite: 70.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.41
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -14.4
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 93.6
     contract_governance: 35.6
-    contract_quality: 50.2
-    developer_ergonomics: 50.0
+    contract_quality: 50.3
+    developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 72.9
+    operational_transparency: 73.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 70.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -427,25 +544,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/mrscraper/mrscraper-2026-10-11T111318.png
 security:
 - kind: authentication
-  name: Mrscraper Authentication
+  name: MrScraper Authentication
   slug: mrscraper-authentication
   summary_line: apiKey/oauth2 · 4 schemes
 - kind: domain-security
-  name: Mrscraper Domain Security
+  name: MrScraper Domain Security
   slug: mrscraper-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: trust-center
-  name: Mrscraper Trust Center
+  name: MrScraper Trust Center
   slug: mrscraper-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 4

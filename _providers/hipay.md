@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 23
+- acting_count: 21
   human_in_the_loop: 0
-  name: Hipay Agentic Access
-  operation_count: 55
+  name: HiPay Agentic Access
+  operation_count: 51
   slug: hipay-agentic-access
-  summary_line: 55 operations · 23 acting
+  summary_line: 51 operations · 21 acting
 api_count: 9
 apis:
 - baseURL: https://api-gateway.hipay.com
@@ -211,6 +215,11 @@ collections:
   name: Hipay Payment Gateway balance withdrawal API
   slug: open-hipay-withdrawal-api
 common:
+- group: other
+  href: https://artifacts.apis.io/hipay/capabilities/hipay-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hipay-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/hipay/agentic-access/hipay-agentic-access.yml
   title: ''
@@ -286,18 +295,18 @@ modified: '2026-06-13'
 name: HiPay
 nav: Providers
 network: true
-overview: 'HiPay publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance API, Bank Info API, Captcha Generation API, and 17 more. Tagged areas include Payments, Fintech, Europe, Omnichannel, and Point-of-Sale.
+overview: 'HiPay publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Balance API, Bank Info API, Captcha Generation API, and 17 more. Tagged areas include Payments, Fintech, Europe, Omnichannel, and Point-of-Sale.
 
 
   The HiPay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HiPay''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 9 more developer resources.'
+  HiPay''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 10 more developer resources.'
 plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: Rate Limits
@@ -317,22 +326,39 @@ rules:
   slug: hipay-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 19.5
+      score: 5.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.83
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 49.5
     catalog_earned_first_party: 0.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 47.2
+    contract_quality: 47.7
     developer_ergonomics: 38.1
     discoverability: 71.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -340,7 +366,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 29.5
+  previous_composite: 28.8
   provenance:
     agentic_access: derived
     contracts:
@@ -353,9 +379,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -363,11 +389,11 @@ score:
 screenshot: https://apis.io/screenshots/hipay/hipay-2026-06-20T182747.png
 security:
 - kind: authentication
-  name: Hipay Authentication
+  name: HiPay Authentication
   slug: hipay-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Hipay Domain Security
+  name: HiPay Domain Security
   slug: hipay-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: hipay

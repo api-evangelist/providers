@@ -27,82 +27,181 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 8
   human_in_the_loop: 0
-  name: Fatsecret Agentic Access
-  operation_count: 23
+  name: fatsecret Agentic Access
+  operation_count: 25
   slug: fatsecret-agentic-access
-  summary_line: 23 operations · 6 acting
+  summary_line: 25 operations · 8 acting
 api_count: 1
 apis:
 - baseURL: https://platform.fatsecret.com/rest
   baseurl_source: declared
   description: Daily exercise tracking
   name: fatsecret Exercise Diary API
+  phrasing_intents:
+  - id: getExerciseEntries
+    intent: List exercise diary entries
+    question: What exercises have I logged in my diary?
+  - id: commitExerciseEntries
+    intent: Log exercises in the diary
+    question: How do I record a workout in my exercise diary?
+  phrasing_ops: 2
   slug: fatsecret-exercise-diary-api
 - baseURL: https://platform.fatsecret.com/rest
   baseurl_source: declared
   description: Daily food entries and summaries
   name: fatsecret Food Diary API
+  phrasing_intents:
+  - id: getFoodEntries
+    intent: Get a day's food diary entries
+    question: What did I eat today according to my food diary?
+  - id: createFoodEntry
+    intent: Add a food entry to the diary
+    question: How do I log a meal in my food diary?
+  - id: getFoodEntriesMonth
+    intent: Summarize the food diary for a month
+    question: What is my monthly food diary summary?
+  phrasing_ops: 3
   slug: fatsecret-food-diary-api
 - baseURL: https://platform.fatsecret.com/rest
   baseurl_source: declared
   description: Search and retrieve food nutrition data
   name: fatsecret Foods API
+  phrasing_intents:
+  - id: searchFoods
+    intent: Search the food database
+    question: What is the fat content of a banana in the food database?
+  - id: autocompleteFoods
+    intent: Autocomplete a food search
+    question: Can I get food name suggestions as I type a food search?
+  - id: findFoodByBarcode
+    intent: Find a food by barcode
+    question: How do I look up a packaged food's nutrition facts by its barcode?
+  - id: getFood
+    intent: Get a food's nutrition facts
+    question: What are the calories and protein of a specific food?
+  phrasing_ops: 4
   slug: fatsecret-foods-api
 - baseURL: https://platform.fatsecret.com/rest
   baseurl_source: declared
   description: Identify foods and their nutrition from a photograph
   name: fatsecret Image Recognition API
+  phrasing_intents:
+  - id: recognizeFoodsInImage
+    intent: Recognize foods in a photo
+    question: How many calories did I eat based on a photo of my meal?
+  phrasing_ops: 1
   slug: fatsecret-image-recognition-api
 - baseURL: https://platform.fatsecret.com/rest
   baseurl_source: declared
   description: Turn a free-text meal description into matched foods and nutrition
   name: fatsecret Natural Language Processing API
+  phrasing_intents:
+  - id: processNaturalLanguageMeal
+    intent: Parse a free-text meal description
+    question: How do I estimate serving sizes and calories from a sentence like 'I had toast and eggs for breakfast'?
+  phrasing_ops: 1
   slug: fatsecret-natural-language-processing-api
 - baseURL: https://platform.fatsecret.com/rest
   baseurl_source: declared
   description: User-managed custom foods and favorites
   name: fatsecret Profile Foods API
+  phrasing_intents:
+  - id: getFavoriteFoods
+    intent: List favorite foods
+    question: Which foods have I marked as favorites?
+  - id: addFavoriteFood
+    intent: Add a food to favorites
+    question: How do I mark a food as a favorite?
+  - id: deleteFavoriteFood
+    intent: Remove a food from favorites
+    question: Can I remove a food from my favorites?
+  phrasing_ops: 3
   slug: fatsecret-profile-foods-api
 - baseURL: https://platform.fatsecret.com/rest
   baseurl_source: declared
   description: Saved meals and meal items
   name: fatsecret Profile Meals API
+  phrasing_intents:
+  - id: listSavedMeals
+    intent: List my saved meals
+    question: What meals have I saved to my food diary?
+  - id: createSavedMeal
+    intent: Save a meal to my diary
+    question: How do I save a meal I ate to my food diary?
+  phrasing_ops: 2
   slug: fatsecret-profile-meals-api
 - baseURL: https://platform.fatsecret.com/rest
   baseurl_source: declared
   description: Search and retrieve recipes
   name: fatsecret Recipes API
+  phrasing_intents:
+  - id: searchRecipes
+    intent: Search recipes
+    question: Can I find recipes that match a search expression?
+  - id: getRecipe
+    intent: Get a recipe
+    question: Can I look up one recipe by its ID?
+  - id: listRecipeTypes
+    intent: List recipe types
+    question: What recipe types are available to search by?
+  phrasing_ops: 3
   slug: fatsecret-recipes-api
 - baseURL: https://platform.fatsecret.com/rest
   baseurl_source: declared
   description: Reference data for brands, categories, and exercises
   name: fatsecret Reference API
+  phrasing_intents:
+  - id: listFoodBrands
+    intent: List food brands
+    question: Which food brands are available to search by?
+  - id: listFoodCategories
+    intent: List food categories
+    question: What food categories can I search by?
+  - id: listFoodSubCategories
+    intent: List food sub-categories
+    question: What sub-categories exist under each food category?
+  - id: listExercises
+    intent: List exercises
+    question: What exercises are available to log?
+  phrasing_ops: 4
   slug: fatsecret-reference-api
 - baseURL: https://platform.fatsecret.com/rest
   baseurl_source: declared
   description: User weight history
   name: fatsecret Weight Tracking API
+  phrasing_intents:
+  - id: getWeights
+    intent: Get weight history
+    question: What has my weight history looked like over time?
+  - id: updateWeight
+    intent: Record a weight entry
+    question: How do I record today's weight?
+  phrasing_ops: 2
   slug: fatsecret-weight-tracking-api
 artifact_total: 36
 collections:
@@ -140,6 +239,11 @@ collections:
   name: fatsecret Weight Tracking API
   slug: open-fatsecret-weight-tracking-api
 common:
+- group: other
+  href: https://artifacts.apis.io/fatsecret/capabilities/fatsecret-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fatsecret-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/fatsecret/agentic-access/fatsecret-agentic-access.yml
   title: ''
@@ -299,12 +403,37 @@ common:
   title: ''
   type: Blog
   url: https://blog.fatsecret.com/rss
+- group: commercial
+  href: https://artifacts.apis.io/fatsecret/terms/fatsecret-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fatsecret-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fatsecret/privacy/fatsecret-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fatsecret-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fatsecret/eligibility/fatsecret-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fatsecret-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fatsecret/ai-preferences/fatsecret-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fatsecret-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fatsecret/data-license/fatsecret-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fatsecret-data-license.yml
 created: '2025-03-01'
 description: fatsecret is a global nutrition and wellness platform whose Platform API exposes a verified database of more than 2.3 million foods across 58 countries and 26 languages, plus recipes, exercises, image recognition, natural language processing, and user-scoped food diary, exercise diary, and weight tracking. The API is used by more than 50,000 developers and serves over 700 million calls per month. Bootstrapped and profitable since 2006, fatsecret has never raised venture funding.
 finops:
 - has_sources: true
   method: derived
-  name: Fatsecret Finops
+  name: fatsecret Finops
   primary_unit: ''
   service_category: ''
   slug: fatsecret-finops
@@ -325,21 +454,21 @@ modified: '2026-08-12'
 name: fatsecret
 nav: Providers
 network: true
-overview: 'fatsecret publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Exercise Diary API, Food Diary API, Foods API, and 7 more. Tagged areas include Artificial Intelligence, Barcode Scanning, Calories, Diets, and Image Recognition.
+overview: 'fatsecret publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Exercise Diary API, Food Diary API, Foods API, and 7 more. Tagged areas include Artificial Intelligence, Barcode Scanning, Calories, Diets, and Image Recognition.
 
 
   The fatsecret catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  fatsecret''s developer surface includes authentication, sandbox, documentation, API reference, signup flow, pricing, support, and 28 more developer resources.'
+  fatsecret''s developer surface includes authentication, sandbox, documentation, API reference, signup flow, pricing, support, and 34 more developer resources.'
 plans:
-- name: Fatsecret Plans Pricing
+- name: fatsecret Plans Pricing
   plan_count: 3
   slug: fatsecret-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 3
-  name: Fatsecret Rate Limits
+  name: fatsecret Rate Limits
   slug: fatsecret-rate-limits
 rules:
 - authorship: generated
@@ -354,15 +483,32 @@ rules:
     warn: 4
   slug: fatsecret-jsonschema-spectral-rules
 scopes:
-- name: Fatsecret Scopes
+- name: fatsecret Scopes
   scope_count: 7
   slug: fatsecret-scopes
   summary_line: 7 scopes · clientCredentials
 score:
   band: developing
-  composite: 53.6
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.04
+      facet: regulatory
+      mean: 12.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.05
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 73.3
     catalog_earned_first_party: 24.0
     catalog_gap: 41.8
@@ -370,13 +516,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 14.4
-    contract_quality: 45.2
+    contract_quality: 49.7
     developer_ergonomics: 56.5
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 53.6
+    operational_transparency: 33.3
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -392,9 +538,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -402,11 +548,11 @@ score:
 screenshot: https://apis.io/screenshots/fatsecret/fatsecret-2026-06-20T181056.png
 security:
 - kind: authentication
-  name: Fatsecret Authentication
+  name: fatsecret Authentication
   slug: fatsecret-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Fatsecret Domain Security
+  name: fatsecret Domain Security
   slug: fatsecret-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

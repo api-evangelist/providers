@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Raise Commerce API (business/v2) — browse gift card brands and categories, purchase fixed- and variable-load gift cards, retrieve and act on individual cards (balance check, mark redeemed, update '
@@ -105,10 +109,21 @@ overview: 'Raise is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   Raise''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, and 6 more developer resources.'
-random_paper: 4
+random_paper: 12
 score:
   band: emerging
-  composite: 18.2
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    base: 18.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.37
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -124,7 +139,7 @@ score:
     developer_ergonomics: 54.8
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 18.2
+  previous_composite: 17.4
   provenance:
     conformance: derived
     mcp: derived
@@ -133,9 +148,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

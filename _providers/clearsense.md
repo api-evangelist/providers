@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -90,6 +94,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://clearsense.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/clearsense/privacy/clearsense-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clearsense-privacy-policy.yml
 coverage:
   checked: '2026-10-09'
   detail: Clearsense provides a public developer portal but no machine‑readable API specification (OpenAPI/GraphQL/AsyncAPI) is published.
@@ -109,31 +118,42 @@ network: true
 overview: 'Clearsense is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Data Platform, Cloud, and Enterprise.
 
 
-  Clearsense''s developer surface includes documentation, support, engineering blog, and 8 more developer resources.'
+  Clearsense''s developer surface includes documentation, support, engineering blog, and 9 more developer resources.'
 plans:
 - name: Clearsense Plans Pricing
   plan_count: 1
   slug: clearsense-plans-pricing
-random_paper: 5
+random_paper: 21
 score:
   band: emerging
-  composite: 13.7
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 12.1
+      score: 7.0
+      weight: 0.15
+    base: 16.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.72
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 49.1
+    developer_ergonomics: 16.7
+    discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 16.8
+  previous_composite: 15.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -146,9 +166,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

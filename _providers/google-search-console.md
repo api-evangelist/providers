@@ -23,27 +23,31 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -51,35 +55,25 @@ agentic_access:
   operation_count: 13
   slug: google-search-console-agentic-access
   summary_line: 13 operations · 7 acting
-api_count: 5
+api_count: 2
 apis:
-- baseURL: https://searchconsole.googleapis.com
-  baseurl_source: declared
-  description: Query search traffic data for your site. Retrieve impressions, clicks, click-through rate, and average position grouped by dimensions such as query, page, country, device, search type, and date.
-  name: Google Search Console Search Analytics API
-  phrasing_intents:
-  - id: querySearchAnalytics
-    intent: Query search traffic clicks and impressions
-    question: Which search queries brought the most clicks to my site last month?
-  phrasing_ops: 1
-  slug: google-search-console-search-analytics-api
 - baseURL: https://searchconsole.googleapis.com
   baseurl_source: declared
   description: Submit and manage sitemaps and sitemap indexes for your site. List submitted sitemaps, check their processing status, submit new sitemaps, and delete previously submitted sitemaps.
   name: Google Search Console Sitemaps API
   phrasing_intents:
-  - id: listSitemaps
-    intent: List the sitemaps submitted for a site
-    question: Which sitemaps has Google picked up for my site, including ones found through robots.txt?
-  - id: getSitemap
-    intent: Check the status of one sitemap
-    question: Did Google report errors or warnings when it processed my sitemap?
-  - id: submitSitemap
+  - id: webmasters.sitemaps.submit
     intent: Submit or resubmit a sitemap
     question: How do I tell Google about a new sitemap for my site?
-  - id: deleteSitemap
+  - id: webmasters.sitemaps.get
+    intent: Check the status of one sitemap
+    question: Did Google report errors or warnings when it processed my sitemap?
+  - id: webmasters.sitemaps.delete
     intent: Remove a sitemap from Search Console
     question: How do I remove an old sitemap from my Search Console list?
+  - id: webmasters.sitemaps.list
+    intent: List the sitemaps submitted for a site
+    question: Which sitemaps has Google picked up for my site, including ones found through robots.txt?
   phrasing_ops: 4
   slug: google-search-console-sitemaps-api
 - baseURL: https://searchconsole.googleapis.com
@@ -87,49 +81,46 @@ apis:
   description: Manage site-level access and verification. List verified sites, get details about a specific site, add new sites, and remove sites from your Search Console account.
   name: Google Search Console Sites API
   phrasing_intents:
-  - id: listSites
-    intent: List my Search Console properties
-    question: Which websites do I have access to in Search Console?
-  - id: getSite
+  - id: webmasters.sites.get
     intent: Check my permission level on a site
     question: What permission level do I have on a particular Search Console property?
-  - id: addSite
-    intent: Add a site to Search Console
-    question: How do I add a new website or domain property to my Search Console account?
-  - id: deleteSite
+  - id: webmasters.sites.delete
     intent: Remove a site from Search Console
     question: How can I take a property off my Search Console site list?
+  - id: webmasters.sites.add
+    intent: Add a site to Search Console
+    question: How do I add a new website or domain property to my Search Console account?
+  - id: webmasters.sites.list
+    intent: List my Search Console properties
+    question: Which websites do I have access to in Search Console?
   phrasing_ops: 4
   slug: google-search-console-sites-api
 - baseURL: https://searchconsole.googleapis.com
   baseurl_source: declared
-  description: Inspect individual URLs to retrieve detailed indexing, crawling, and serving information. Check whether a URL is indexed, view crawl details, mobile usability status, and rich results eligibility.
+  description: The Search Console Searchanalytics API from Google Search Console — 1 operation(s) for search console searchanalytics.
+  name: Google Search Console Search Console Searchanalytics API
+  phrasing_intents:
+  - id: webmasters.searchanalytics.query
+    intent: Query search performance data
+    question: How do I pull clicks and impressions for my site from Search Console?
+  phrasing_ops: 1
+  slug: google-search-console-searchanalytics-api
+- baseURL: https://searchconsole.googleapis.com
+  baseurl_source: declared
+  description: The UrlInspection API from Google Search Console — 1 operation(s) for urlinspection.
   name: Google Search Console URL Inspection API
   phrasing_intents:
-  - id: inspectUrl
+  - id: searchconsole.urlInspection.index.inspect
     intent: Inspect a URL's index status
-    question: Is a specific page on my site indexed by Google, and when was it last crawled?
+    question: Is my page indexed in Google Search?
   phrasing_ops: 1
-  slug: google-search-console-url-inspection-api
+  slug: google-search-console-urlinspection-api
 - baseURL: https://searchconsole.googleapis.com
   baseurl_source: declared
-  description: The urlNotifications API from Google Search Console — 2 operation(s) for urlnotifications.
-  name: Google Search Console URL Notifications API
-  phrasing_intents:
-  - id: indexing_urlNotifications_publish
-    intent: Notify Google a URL was updated or deleted
-    question: How do I tell Google's Indexing API that a page on my site just changed?
-  - id: indexing_urlNotifications_getMetadata
-    intent: Get Indexing API notification metadata for a URL
-    question: What was the latest Indexing API notification Google received for my page?
-  phrasing_ops: 2
-  slug: google-search-console-urlnotifications-api
-- baseURL: https://searchconsole.googleapis.com
-  baseurl_source: declared
-  description: The urlTestingTools API from Google Search Console — 1 operation(s) for urltestingtools.
+  description: The UrlTestingTools API from Google Search Console — 1 operation(s) for urltestingtools.
   name: Google Search Console URL Testing Tools API
   slug: google-search-console-urltestingtools-api
-artifact_total: 120
+artifact_total: 119
 collections:
 - collection_type: postman
   name: Google Search Console Search Analytics API
@@ -165,6 +156,16 @@ collections:
   name: Google Search Console URL Testing Tools API
   slug: open-google-search-console-url-testing-tools-api
 common:
+- group: other
+  href: https://artifacts.apis.io/google-search-console/overlays/google-search-console-url-inspection-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-search-console-url-inspection-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/google-search-console/overlays/google-search-console-search-analytics-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-search-console-search-analytics-api-overlay.yaml
 - group: build
   href: https://artifacts.apis.io/google-search-console/mcp/google-search-console-tool-crosswalk.yml
   title: ''
@@ -420,6 +421,31 @@ common:
   title: ''
   type: SpectralRules
   url: rules/google-search-console-spectral-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-search-console/terms/google-search-console-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-search-console-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-search-console/privacy/google-search-console-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-search-console-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-search-console/eligibility/google-search-console-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-search-console-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-search-console/ai-preferences/google-search-console-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-search-console-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-search-console/data-license/google-search-console-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-search-console-data-license.yml
 created: '2024-01-01'
 description: 'Google Search Console gives site owners programmatic access to how their site appears in Google Search. Three separately versioned Google APIs make up the surface: the Search Console API for search analytics, sitemaps, site management and URL inspection; the URL Testing Tools API for the mobile-friendly test; and the Web Search Indexing API for telling Google that a page was published, updated or removed. All three are free of charge, authenticate with Google OAuth 2.0 against accounts.google.com, are authorized per verified property rather than per Cloud project, and are described by Google Discovery documents rather than a published OpenAPI.'
 examples:
@@ -681,18 +707,18 @@ modified: '2026-08-13'
 name: Google Search Console
 nav: Providers
 network: true
-overview: 'Google Search Console publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Search Analytics API, Sitemaps API, Sites API, and 3 more. Tagged areas include Analytics, Google, Indexing, Search, and Search Analytics.
+overview: 'Google Search Console publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Sitemaps API, Sites API, Search Console Searchanalytics API, and 2 more. Tagged areas include Analytics, Google, Indexing, Search, and Search Analytics.
 
 
   The Google Search Console catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Google Search Console''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, signup flow, authentication, and 48 more developer resources.'
+  Google Search Console''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, signup flow, authentication, and 55 more developer resources.'
 plans:
 - name: Google Search Console Plans Pricing
   plan_count: 1
   slug: google-search-console-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 11
   name: Google Search Console Rate Limits
@@ -710,16 +736,16 @@ rules:
     warn: 4
   slug: google-search-console-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 111
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Google Search Console API Rules
-  rule_count: 70
+  rule_count: 64
   severity_counts:
-    error: 66
+    error: 59
     hint: 0
     info: 1
-    warn: 3
+    warn: 4
   slug: google-search-console-rules
 - authorship: generated
   effective_rule_count: 58
@@ -740,36 +766,59 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 70.4
+  composite: 71.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.19
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 83.0
+    artifact_dirs: 48
+    catalog_earned: 80.0
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.0
+    catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.2
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 65.8
+    contract_quality: 74.1
     developer_ergonomics: 75.6
-    discoverability: 78.6
-    operational_transparency: 84.2
+    discoverability: 68.3
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 71.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 6
+      marker_coverage: 45.5
+      total: 11
     mcp: first-party
     skills: derived
   regulatory:
@@ -778,8 +827,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

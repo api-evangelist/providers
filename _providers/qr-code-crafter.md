@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-11-06'
+  score: 39.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Qr Code Crafter Agentic Access
+  name: QR Code Crafter Agentic Access
   operation_count: 19
   slug: qr-code-crafter-agentic-access
   summary_line: 19 operations · 13 acting
@@ -223,12 +227,37 @@ common:
   title: ''
   type: APIsJSON
   url: https://qrcodecrafter.com/apis.json
+- group: commercial
+  href: https://artifacts.apis.io/qr-code-crafter/terms/qr-code-crafter-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qr-code-crafter-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qr-code-crafter/privacy/qr-code-crafter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qr-code-crafter-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qr-code-crafter/eligibility/qr-code-crafter-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qr-code-crafter-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/qr-code-crafter/ai-preferences/qr-code-crafter-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/qr-code-crafter-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/qr-code-crafter/data-license/qr-code-crafter-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/qr-code-crafter-data-license.yml
 created: '2026-07-24'
 description: 'Public QR code generation API by Brand Aspect Ltd (England & Wales, company 05105266) supporting 27 payload types — URL, GS1 Digital Link, Wi-Fi, vCard, event, location, crypto and fifteen payment schemes including PIX, UPI, PromptPay, VietQR, Swiss QR-bill and SEPA/GiroCode — exported as SVG, PNG, JPG, WebP, PDF or EPS at up to 4096px. Adds bounded bulk ZIP generation (50 rows with a manifest), a generate-and-verify endpoint that decodes the finished asset and returns an evidence receipt, and capability-managed dynamic URL redirects and vaults with privacy-preserving aggregate counts and no accounts or visitor tracking. Unusually agent-native for its size: it self-publishes an APIs.json index, OpenAPI 3.0.1 in both JSON and YAML, an ai-plugin manifest, a WebMCP browser-agent context with eight tool schemas, llms.txt, ai.txt, an Atom change feed for agents, and Markdown variants of every public page.'
 finops:
 - has_sources: true
   method: derived
-  name: Qr Code Crafter Finops
+  name: QR Code Crafter Finops
   primary_unit: ''
   service_category: ''
   slug: qr-code-crafter-finops
@@ -239,21 +268,21 @@ modified: '2026-08-11'
 name: QR Code Crafter
 nav: Providers
 network: true
-overview: 'QR Code Crafter publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dynamic Qr API, Dynamic Qr Vaults API, .netlify API, and 2 more. Tagged areas include QR Codes, QR Code Generation, Static Qr, Dynamic QR, and dynamic redirects.
+overview: 'QR Code Crafter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Dynamic Qr API, Dynamic Qr Vaults API, .netlify API, and 2 more. Tagged areas include QR Codes, QR Code Generation, Static Qr, Dynamic QR, and dynamic redirects.
 
 
   The QR Code Crafter catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  QR Code Crafter''s developer surface includes documentation, API reference, pricing, support, authentication, changelog, code examples, and 23 more developer resources.'
+  QR Code Crafter''s developer surface includes documentation, API reference, pricing, support, authentication, changelog, code examples, and 28 more developer resources.'
 plans:
-- name: Qr Code Crafter Plans Pricing
+- name: QR Code Crafter Plans Pricing
   plan_count: 1
   slug: qr-code-crafter-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 4
-  name: Qr Code Crafter Rate Limits
+  name: QR Code Crafter Rate Limits
   slug: qr-code-crafter-rate-limits
 rules:
 - authorship: generated
@@ -270,23 +299,40 @@ rules:
   slug: qr-code-crafter-rules
 score:
   band: developing
-  composite: 49.5
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.05
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 20.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 60.5
+    contract_quality: 66.1
     developer_ergonomics: 42.3
-    discoverability: 63.3
-    operational_transparency: 47.4
-  previous_composite: 48.1
+    discoverability: 70.0
+    operational_transparency: 42.9
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,9 +348,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -312,11 +358,11 @@ score:
 screenshot: https://apis.io/screenshots/qr-code-crafter/qr-code-crafter-2026-08-17T081420.png
 security:
 - kind: authentication
-  name: Qr Code Crafter Authentication
+  name: QR Code Crafter Authentication
   slug: qr-code-crafter-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Qr Code Crafter Domain Security
+  name: QR Code Crafter Domain Security
   slug: qr-code-crafter-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 4
@@ -344,7 +390,7 @@ tags:
 - Browser Agents
 - payments (QR)
 - Agent Readiness
-- Llms.txt
+- llms.txt
 - capability tokens
 website: https://qrcodecrafter.com
 ---

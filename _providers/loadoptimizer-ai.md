@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,21 +41,23 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.9
-  scored_at: '2026-11-06'
+  score: 69.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
-  human_in_the_loop: 0
-  name: Loadoptimizer Ai Agentic Access
-  operation_count: 3
+- acting_count: 11
+  human_in_the_loop: 1
+  name: LoadOptimizer.ai Agentic Access
+  operation_count: 24
   slug: loadoptimizer-ai-agentic-access
-  summary_line: 3 operations · 2 acting
+  summary_line: 24 operations · 11 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.loadoptimizer.ai/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from LoadOptimizer.ai — 1 operation(s) for health.
   name: LoadOptimizer.ai Health API
   slug: loadoptimizer-ai-health-api
@@ -77,6 +82,11 @@ asyncapis:
   name: Loadoptimizer Ai Webhooks
   slug: loadoptimizer-ai-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/loadoptimizer-ai/mcp/loadoptimizer-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/loadoptimizer-ai-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/loadoptimizer-ai/capabilities/loadoptimizer-ai-capability-edges.yml
   title: ''
@@ -175,12 +185,32 @@ common:
   title: ''
   type: Documentation
   url: https://www.loadoptimizer.ai/docs/
+- group: commercial
+  href: https://artifacts.apis.io/loadoptimizer-ai/terms/loadoptimizer-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/loadoptimizer-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/loadoptimizer-ai/eligibility/loadoptimizer-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/loadoptimizer-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/loadoptimizer-ai/ai-preferences/loadoptimizer-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/loadoptimizer-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/loadoptimizer-ai/data-license/loadoptimizer-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/loadoptimizer-ai-data-license.yml
 created: '2026-10-02'
 description: LoadOptimizer.ai provides an AI‑powered 3‑D load‑planning service for containers, trucks and pallets. Its API lets developers submit a job describing items, dimensions and constraints, then poll for a detailed load plan that optimizes space utilization, reduces trips and cuts costs. The platform supports REST/JSON with OpenAPI 3.1, offers idempotent job handling, and includes authentication via API keys. It targets logistics, shipping and warehousing companies seeking automated load optimization.
 finops:
 - has_sources: true
   method: derived
-  name: Loadoptimizer Ai Finops
+  name: LoadOptimizer.ai Finops
   primary_unit: ''
   service_category: ''
   slug: loadoptimizer-ai-finops
@@ -190,21 +220,21 @@ modified: '2026-10-02'
 name: LoadOptimizer.ai
 nav: Providers
 network: true
-overview: 'LoadOptimizer.ai publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Jobs API, Libraries API, and 1 more. Tagged areas include Logistics, Artificial Intelligence, Load Planning, Optimization, and Shipping.
+overview: 'LoadOptimizer.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Health API, Jobs API, Libraries API, and 1 more. Tagged areas include Logistics, Artificial Intelligence, Load Planning, Optimization, and Shipping.
 
 
   The LoadOptimizer.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LoadOptimizer.ai''s developer surface includes authentication, pricing, engineering blog, getting-started guide, documentation, and 16 more developer resources.'
+  LoadOptimizer.ai''s developer surface includes authentication, pricing, engineering blog, getting-started guide, documentation, and 21 more developer resources.'
 plans:
-- name: Loadoptimizer Ai Plans Pricing
+- name: LoadOptimizer.ai Plans Pricing
   plan_count: 5
   slug: loadoptimizer-ai-plans-pricing
-- name: Loadoptimizer Ai Price Estimates
+- name: LoadOptimizer.ai Price Estimates
   plan_count: 0
   slug: loadoptimizer-ai-price-estimates
-random_paper: 2
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -220,23 +250,40 @@ rules:
   slug: loadoptimizer-ai-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 47.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.09
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 64.6
-    developer_ergonomics: 25.6
-    discoverability: 69.6
-    operational_transparency: 7.9
-  previous_composite: 48.8
+    contract_quality: 66.8
+    developer_ergonomics: 37.5
+    discoverability: 71.7
+    operational_transparency: 7.1
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -245,28 +292,28 @@ score:
       derived: 0
       marker_coverage: 57.1
       total: 7
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/loadoptimizer-ai/loadoptimizer-ai-2026-10-11T110541.png
 security:
 - kind: authentication
-  name: Loadoptimizer Ai Authentication
+  name: LoadOptimizer.ai Authentication
   slug: loadoptimizer-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Loadoptimizer Ai Domain Security
+  name: LoadOptimizer.ai Domain Security
   slug: loadoptimizer-ai-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1

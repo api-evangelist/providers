@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Digital Shadows SearchLight Portal API — the REST surface behind the SearchLight / GreyMatter DRP portal. Exposes incidents, intelligence incidents, intelligence threats, data breaches and breach '
@@ -138,6 +142,11 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/digital-shadows_stock/
+- group: other
+  href: https://artifacts.apis.io/digital-shadows/privacy/digital-shadows-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/digital-shadows-privacy-policy.yml
 created: '2026-08-12'
 description: Digital Shadows is a London-founded digital risk protection (DRP) company whose SearchLight platform monitors the open, deep and dark web for data leakage, exposed credentials, brand impersonation, exposed infrastructure and threat-actor activity affecting a customer's organization. ReliaQuest acquired Digital Shadows in July 2022 and the entity now trades as ReliaQuest UK Limited, with SearchLight folded into ReliaQuest GreyMatter Digital Risk Protection. The SearchLight Portal API remains live at portal-digitalshadows.com/api/ and is consumed by first-party tooling (the shadowline Python CLI and the Splunk SOAR connector) and by a wide third-party integration surface (Cortex XSOAR, ThreatConnect, Splunk, Sekoia, Axonius, TheHive, Atlassian Marketplace). The API reference itself is published only inside the authenticated customer portal.
 image: https://avatars.githubusercontent.com/u/11042971?v=4
@@ -149,21 +158,32 @@ network: true
 overview: 'Digital Shadows is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Threat Intelligence, Digital Risk Protection, and Dark Web Monitoring.
 
 
-  Digital Shadows'' developer surface includes developer portal, engineering blog, CLI, authentication, and 16 more developer resources.'
+  Digital Shadows'' developer surface includes developer portal, engineering blog, CLI, authentication, and 17 more developer resources.'
 plans:
 - name: Digital Shadows Plans Pricing
   plan_count: 0
   slug: digital-shadows-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Digital Shadows Rate Limits
   slug: digital-shadows-rate-limits
 score:
   band: emerging
-  composite: 20.1
+  composite: 21.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 21.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.07
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -171,13 +191,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 38.1
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 20.1
+    discoverability: 73.2
+    operational_transparency: 23.8
+  previous_composite: 21.1
   provenance:
     conformance: derived
   regulatory:
@@ -185,9 +205,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

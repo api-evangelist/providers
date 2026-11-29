@@ -1,15 +1,15 @@
 ---
 access_model:
-  confidence: low
+  confidence: high
   gated: partner
   gated_source:
   - tag:Partner Gated
-  label: Unknown
+  label: No public API · Partner/agent-gated
   onboarding: unknown
   pricing: unknown
   public: false
   source:
-  - security
+  - review
   trial: false
   try_now: false
 agent_readiness:
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -105,6 +109,21 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/brown-brown-insurance
+- group: commercial
+  href: https://artifacts.apis.io/brown-brown/terms/brown-brown-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brown-brown-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brown-brown/privacy/brown-brown-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brown-brown-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brown-brown/eligibility/brown-brown-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brown-brown-eligibility.yml
 created: '2026-07-25'
 description: 'Brown & Brown, Inc. (NYSE: BRO) is a Daytona Beach, Florida headquartered insurance brokerage and risk-management intermediary founded in 1939, and one of the largest independent brokers in the United States. Following the 2025 acquisition of Accession Risk Management Group (Risk Strategies and One80 Intermediaries), it reports through two segments: Retail — property and casualty insurance, employee benefits, private client, captive solutions and financial/wealth services — and Specialty Distribution — programs, wholesale brokerage and MGA/binding-authority businesses including Arrowhead. As a distributor rather than a carrier, Brown & Brown places risk with insurers instead of underwriting it, and its US home market has no federal insurance regulator and no open-insurance mandate. Its API posture reflects that honestly: Brown & Brown publishes no public developer portal and no self-serve API. developer.bbrown.com, developers.bbrown.com, docs.bbrown.com and api.bbrown.com do
   not resolve, and every /developers, /api, /partners and /integrations path returns 404. Every discoverable application subdomain is a login wall — agent, client and vendor portals behind Microsoft Entra ID SSO or third-party sign-in. The only real programmatic surface is partner-gated: the Arrowhead Programs "Enterprise API" (EAPI), a quoting integration distributed through comparative raters and aggregators such as CoverHound, Tarmika, Semsee and DAIS, with no public documentation, base URL or specification. No ACORD, AL3, ACORD XML or NGDS reference is published on any Brown & Brown first-party property; carrier data exchange runs, as it does across US retail brokerage, through the agency management system layer — Brown & Brown is a publicly referenced Vertafore AMS360 agency — and IVANS agency download rather than through any API Brown & Brown itself exposes. In July 2026 the company announced an AI-first transformation with Anthropic, McKinsey and Accenture, deploying Claude across
@@ -118,13 +137,24 @@ network: true
 overview: 'Brown & Brown is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United States, Brokerage, Property and Casualty, and Employee Benefits.
 
 
-  Brown & Brown''s developer surface includes engineering blog, support, and 13 more developer resources.'
-random_paper: 21
+  Brown & Brown''s developer surface includes engineering blog, support, and 16 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 11.2
+  composite: 12.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 14.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.64
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -132,11 +162,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -145,15 +175,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.2
+  previous_composite: 12.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,7 +193,7 @@ score:
 screenshot: https://apis.io/screenshots/brown-brown/brown-brown-2026-07-25T203954.png
 security:
 - kind: domain-security
-  name: Brown Brown Domain Security
+  name: Brown & Brown Domain Security
   slug: brown-brown-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: brown-brown

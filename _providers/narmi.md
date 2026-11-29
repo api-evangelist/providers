@@ -17,6 +17,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,24 +26,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 2
@@ -56,221 +61,816 @@ apis:
   baseurl_source: declared
   description: The account balances API from Narmi — 2 operation(s) for account balances.
   name: Narmi account balances API
+  phrasing_intents:
+  - id: account_balances_list
+    intent: List balances for all accounts
+    question: What is the current balance of each of my accounts?
+  - id: account_balances_retrieve
+    intent: Get balances for one account
+    question: What is the balance of a specific account?
+  phrasing_ops: 2
   slug: narmi-account-balances-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The accounts API from Narmi — 10 operation(s) for accounts.
   name: Narmi Accounts API
+  phrasing_intents:
+  - id: accounts_list
+    intent: List the user's accounts
+    question: Which accounts does the logged-in user have access to?
+  - id: accounts_create
+    intent: Link an external bank account
+    question: How do I link a customer's bank account to their profile?
+  - id: transactions_list
+    intent: List transactions across accounts
+    question: How do I see all transactions across the user's accounts?
+  - id: accounts_documents_retrieve
+    intent: Download a statement
+    question: How do I download a customer's bank statement?
+  - id: accounts_holds_list
+    intent: List holds on an account
+    question: What holds are currently on an account?
+  - id: accounts_stops_list
+    intent: List stop payments on an account
+    question: Which stop payments have been issued on an account?
+  - id: accounts_stops_create
+    intent: Stop a check payment
+    question: How do I stop a check payment?
+  - id: accounts_transactions_download_retrieve
+    intent: Export account transactions to a file
+    question: How do I export an account's transaction history to a file?
+  phrasing_ops: 14
   slug: narmi-accounts-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The ach companies API from Narmi — 1 operation(s) for ach companies.
   name: Narmi ach companies API
+  phrasing_intents:
+  - id: ach_companies_list
+    intent: List ACH companies
+    question: Which ACH companies can I originate ACH payments to?
+  phrasing_ops: 1
   slug: narmi-ach-companies-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The ach destinations API from Narmi — 1 operation(s) for ach destinations.
   name: Narmi ach destinations API
+  phrasing_intents:
+  - id: ach_details_create
+    intent: Create ACH details for a payment destination
+    question: How do I set up a bank account as an ACH destination for payments?
+  phrasing_ops: 1
   slug: narmi-ach-destinations-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The ach import API from Narmi — 6 operation(s) for ach import.
   name: Narmi ach import API
+  phrasing_intents:
+  - id: ach_import_csv_import_create
+    intent: Preview rows of an ACH CSV
+    question: How do I preview the rows of an ACH file I'm about to import?
+  - id: ach_import_csv_mappings_list
+    intent: List saved ACH CSV mappings
+    question: Which saved CSV field mappings exist for my organization?
+  - id: ach_import_csv_mappings_create
+    intent: Save a CSV mapping for ACH imports
+    question: How do I save a named CSV mapping so I can import ACH payments from a file?
+  - id: ach_import_csv_mappings_destroy
+    intent: Delete a saved ACH CSV mapping
+    question: How do I delete a saved ACH CSV field mapping?
+  - id: ach_import_csv_parse_create
+    intent: Parse an ACH CSV with a mapping
+    question: How do I turn an uploaded ACH CSV into structured payment rows?
+  - id: ach_import_nacha_download_retrieve
+    intent: Download an uploaded NACHA file
+    question: How do I download a NACHA file I uploaded earlier for audit?
+  - id: ach_import_nacha_import_create
+    intent: Import a NACHA file
+    question: How do I import a NACHA file and validate it against my account?
+  phrasing_ops: 7
   slug: narmi-ach-import-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The ach payments API from Narmi — 5 operation(s) for ach payments.
   name: Narmi ach payments API
+  phrasing_intents:
+  - id: ach_payments_list
+    intent: List ACH payments
+    question: Which ACH payments has the authenticated user sent?
+  - id: ach_payments_create
+    intent: Send an ACH payment
+    question: How do I send a one-time ACH payment from a company account?
+  - id: ach_payments_retrieve
+    intent: Get an ACH payment
+    question: What are the details of a specific ACH payment?
+  - id: ach_payments_scheduled_list
+    intent: List scheduled ACH payments
+    question: Which ACH payments are scheduled to run?
+  - id: ach_payments_scheduled_create
+    intent: Schedule an ACH payment
+    question: How do I schedule a recurring ACH payment?
+  - id: ach_payments_scheduled_retrieve
+    intent: Check a scheduled ACH payment
+    question: Has my ACH payment actually been scheduled and is it ready to send?
+  - id: ach_payments_scheduled_destroy
+    intent: Cancel a scheduled ACH payment
+    question: How do I cancel a scheduled ACH payment?
+  - id: loan_payments_ach_create
+    intent: Pay a loan from an external account
+    question: How do I pay a loan from an external account using ACH?
+  phrasing_ops: 8
   slug: narmi-ach-payments-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The ach transfers API from Narmi — 1 operation(s) for ach transfers.
   name: Narmi ach transfers API
+  phrasing_intents:
+  - id: ach_transfers_list
+    intent: List ACH transfers
+    question: Which ACH transfers have I moved between my accounts?
+  - id: ach_transfers_create
+    intent: Move funds between accounts with ACH
+    question: How do I move money from one of my accounts to another?
+  phrasing_ops: 2
   slug: narmi-ach-transfers-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The alerts API from Narmi — 6 operation(s) for alerts.
   name: Narmi Alerts API
+  phrasing_intents:
+  - id: account_alert_list
+    intent: List account alerts
+    question: Which account balance alerts are active for me?
+  - id: account_alert_create
+    intent: Activate an account alert
+    question: How do I get an alert when my account balance drops below a threshold?
+  - id: account_alert_retrieve
+    intent: Get an account alert
+    question: What threshold and channels does one of my account alerts use?
+  - id: account_alert_update
+    intent: Update an account alert
+    question: Can I change the threshold on an account alert I already have?
+  - id: account_alert_delete
+    intent: Deactivate an account alert
+    question: How do I stop an account alert from firing?
+  - id: loan_alert_list
+    intent: List loan alerts
+    question: Which loan payment reminders and overdue alerts are active?
+  - id: loan_alert_create
+    intent: Activate a loan alert
+    question: How do I get a reminder before a loan payment is due?
+  - id: loan_alert_retrieve
+    intent: Get a loan alert
+    question: What offset and channels does one of my loan alerts use?
+  phrasing_ops: 15
   slug: narmi-alerts-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The automatic savings enrollment API from Narmi — 1 operation(s) for automatic savings enrollment.
   name: Narmi automatic savings enrollment API
+  phrasing_intents:
+  - id: automatic_savings_enrollment_retrieve
+    intent: Get a user's automatic savings enrollment
+    question: Is automatic savings enrolled for this user?
+  - id: automatic_savings_enrollment_list
+    intent: Enroll a user in automatic savings
+    question: How do I set up automatic savings that takes 3% of every deposit?
+  - id: automatic_savings_enrollment_destroy
+    intent: Unenroll a user from automatic savings
+    question: How do I stop automatic savings for a user?
+  phrasing_ops: 3
   slug: narmi-automatic-savings-enrollment-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The card linked offers API from Narmi — 2 operation(s) for card linked offers.
   name: Narmi card linked offers API
+  phrasing_intents:
+  - id: card_linked_offers_retrieve
+    intent: List card-linked offers
+    question: What card-linked offers are available to a user?
+  - id: card_linked_offers_enrollment_retrieve
+    intent: Check card-linked offers enrollment
+    question: Is the user enrolled in card-linked offers?
+  - id: card_linked_offers_enrollment_create
+    intent: Enroll in card-linked offers
+    question: How do I enroll a user in card-linked offers?
+  - id: card_linked_offers_enrollment_destroy
+    intent: Unenroll from card-linked offers
+    question: How do I unenroll a user from card-linked offers?
+  phrasing_ops: 4
   slug: narmi-card-linked-offers-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The cards API from Narmi — 10 operation(s) for cards.
   name: Narmi Cards API
+  phrasing_intents:
+  - id: cards_list
+    intent: List a user's cards
+    question: Which cards does a user have issued?
+  - id: cards_retrieve
+    intent: Get a card
+    question: What is the status of a specific card?
+  - id: cards_update
+    intent: Activate or deactivate a card
+    question: How do I freeze a card so it can't be used?
+  - id: cards_address_retrieve
+    intent: Get a card's registered address
+    question: Where is a card's registered address on file?
+  - id: cards_limits_retrieve
+    intent: Get a card's spending limits
+    question: What are the daily and monthly spending limits on a card?
+  - id: cards_limits_create
+    intent: Update a card's spending limits
+    question: How do I raise a card's daily spending limit?
+  - id: cards_lock_create
+    intent: Lock a card
+    question: How do I freeze a card that was lost or stolen?
+  - id: cards_replace_card_create
+    intent: Request a replacement card
+    question: How do I get a replacement card if mine was stolen?
+  phrasing_ops: 14
   slug: narmi-cards-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The data access management API from Narmi — 2 operation(s) for data access management.
   name: Narmi data access management API
+  phrasing_intents:
+  - id: data_access_management_list
+    intent: List third-party data access connections
+    question: Which third-party apps have access to a member's data?
+  - id: data_access_management_revoke_create
+    intent: Revoke a third-party data access connection
+    question: How do I disconnect a third-party app from a member's data?
+  phrasing_ops: 2
   slug: narmi-data-access-management-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The deposits API from Narmi — 2 operation(s) for deposits.
   name: Narmi Deposits API
+  phrasing_intents:
+  - id: deposits_list
+    intent: List check deposits
+    question: Which checks have I deposited?
+  - id: deposits_create
+    intent: Deposit a check
+    question: How do I deposit a check through the API?
+  - id: deposits_retrieve
+    intent: Get a check deposit
+    question: What is the status of one check deposit?
+  phrasing_ops: 3
   slug: narmi-deposits-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The documents API from Narmi — 3 operation(s) for documents.
   name: Narmi Documents API
+  phrasing_intents:
+  - id: documents_list
+    intent: List my statements and tax forms
+    question: Which statements and tax forms do I have access to?
+  - id: documents_retrieve
+    intent: Get a statement
+    question: How do I download a single statement by ID?
+  - id: documents_download_zip
+    intent: Download selected documents as a zip
+    question: Can I download several statements in one zip file?
+  phrasing_ops: 3
   slug: narmi-documents-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The enrollments API from Narmi — 5 operation(s) for enrollments.
   name: Narmi Enrollments API
+  phrasing_intents:
+  - id: enroll_create
+    intent: Create a digital banking user
+    question: How do I create a digital banking user from a user's SSN and DOB?
+  - id: enroll_verify_create
+    intent: Verify an enrollment code
+    question: How do I verify the enrollment code a user received?
+  - id: enrollments_create
+    intent: Create an enrollment URL
+    question: How do I generate a link that skips the first step of enrollment?
+  - id: users_enrollment_code_create
+    intent: Regenerate an enrollment code
+    question: How do I resend the enrollment code email to a user?
+  - id: users_enrollment_complete_create
+    intent: Mark a user as enrolled
+    question: How do I mark a user as having completed enrollment?
+  phrasing_ops: 5
   slug: narmi-enrollments-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The express-checkout API from Narmi — 2 operation(s) for express-checkout.
   name: Narmi Express Checkout API
+  phrasing_intents:
+  - id: express_checkout_setup_intent_create
+    intent: Collect a card for Express Checkout
+    question: How do I collect a card for Express Checkout without charging right away?
+  - id: express_checkout_payment_method_retrieve
+    intent: Show a saved card
+    question: What card brand and last four digits does a saved payment method have?
+  phrasing_ops: 2
   slug: narmi-express-checkout-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The fedwire destinations API from Narmi — 2 operation(s) for fedwire destinations.
   name: Narmi fedwire destinations API
+  phrasing_intents:
+  - id: fedwire_destinations_create
+    intent: Add a Fedwire destination
+    question: How do I add a bank account and routing number as a Fedwire destination?
+  - id: fedwire_destinations_update
+    intent: Update a Fedwire destination
+    question: How do I change the account number on an existing Fedwire destination?
+  phrasing_ops: 2
   slug: narmi-fedwire-destinations-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The fedwire templates API from Narmi — 2 operation(s) for fedwire templates.
   name: Narmi fedwire templates API
+  phrasing_intents:
+  - id: fedwire_templates_list
+    intent: List Fedwire templates
+    question: Which wire templates do I have access to for sending Fedwire wires?
+  - id: fedwire_templates_create
+    intent: Create a Fedwire template
+    question: How do I save a recipient and source account as a template for sending wires?
+  - id: fedwire_templates_retrieve
+    intent: Get a Fedwire template
+    question: What recipient and amount does a specific Fedwire template use?
+  - id: fedwire_templates_update
+    intent: Replace a Fedwire template
+    question: How do I overwrite a Fedwire template's recipient and source account?
+  - id: fedwire_templates_partial_update
+    intent: Edit fields on a Fedwire template
+    question: Can I change just the memo on a Fedwire template without resending everything?
+  - id: fedwire_templates_destroy
+    intent: Delete a Fedwire template
+    question: How do I delete a Fedwire template I no longer use?
+  phrasing_ops: 6
   slug: narmi-fedwire-templates-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The income source API from Narmi — 2 operation(s) for income source.
   name: Narmi income source API
+  phrasing_intents:
+  - id: income_source_create
+    intent: Add a self-reported income source
+    question: How do I record a borrower's self-reported income?
+  - id: income_source_update
+    intent: Edit a self-reported income source
+    question: Can I change the amount on an existing income source?
+  phrasing_ops: 2
   slug: narmi-income-source-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The instant transfers API from Narmi — 4 operation(s) for instant transfers.
   name: Narmi instant transfers API
+  phrasing_intents:
+  - id: fednow_transaction_retrieve
+    intent: Get a FedNow instant transfer
+    question: How do I check the status of a FedNow transfer?
+  - id: transfers_instant_retrieve
+    intent: Get an instant transfer by payment ID
+    question: Can I look up an instant transfer by its payment identification?
+  - id: transfers_instant_eligibility_retrieve
+    intent: Check eligibility for instant transfer
+    question: Is this routing number enrolled in FedNow for instant transfers?
+  - id: transfers_instant_fees_retrieve
+    intent: Get the fee schedule for instant transfers
+    question: What fees apply to instant transfers?
+  phrasing_ops: 4
   slug: narmi-instant-transfers-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The institution API from Narmi — 2 operation(s) for institution.
   name: Narmi Institution API
+  phrasing_intents:
+  - id: institution_get
+    intent: Get the active institution's branding and settings
+    question: What colors and URLs does the active institution use?
+  - id: institution_name_retrieve
+    intent: Look up a financial institution by routing number
+    question: What is the name of the bank with a given routing number?
+  phrasing_ops: 2
   slug: narmi-institution-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The international wires API from Narmi — 4 operation(s) for international wires.
   name: Narmi international wires API
+  phrasing_intents:
+  - id: swift_transactions_list
+    intent: List Swift wire transactions
+    question: Which international wire transactions has my user sent?
+  - id: swift_transactions_create
+    intent: Send a Swift wire transaction
+    question: How do I send an international wire from my account?
+  - id: swift_transactions_retrieve
+    intent: Get a Swift wire transaction
+    question: What are the details of one international wire transaction?
+  - id: swift_transactions_payment_codes_retrieve
+    intent: Get Swift payment codes for a BIC
+    question: What purpose codes can I use for international wires?
+  - id: swift_transactions_templates_create
+    intent: Send a Swift wire from a template
+    question: Can I send an international wire using a saved template?
+  phrasing_ops: 5
   slug: narmi-international-wires-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The me API from Narmi — 1 operation(s) for me.
   name: Narmi Me API
+  phrasing_intents:
+  - id: me_list
+    intent: Get my own user profile
+    question: What profile information is available for the user I'm authenticated as?
+  phrasing_ops: 1
   slug: narmi-me-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The merchants API from Narmi — 1 operation(s) for merchants.
   name: Narmi Merchants API
+  phrasing_intents:
+  - id: merchants_list
+    intent: List popular merchants for subscriptions
+    question: Which merchants are popular for subscriptions?
+  phrasing_ops: 1
   slug: narmi-merchants-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The mfa API from Narmi — 3 operation(s) for mfa.
   name: Narmi Mfa API
+  phrasing_intents:
+  - id: mfa_list
+    intent: List my multi-factor devices
+    question: Which two-factor devices are registered to my account?
+  - id: mfa_destroy
+    intent: Remove an MFA device
+    question: How do I remove a compromised two-factor device?
+  - id: sudo_retrieve
+    intent: Check my sudo permissions
+    question: Do I currently have elevated admin permissions?
+  - id: sudo_create
+    intent: Elevate to admin with 2FA
+    question: How do I get admin privileges using two-factor authentication?
+  phrasing_ops: 4
   slug: narmi-mfa-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The payees API from Narmi — 2 operation(s) for payees.
   name: Narmi Payees API
+  phrasing_intents:
+  - id: payees_list
+    intent: List bill payment payees
+    question: Which recipients have I saved for bill payments?
+  - id: payees_create
+    intent: Add a bill payment payee
+    question: How do I add a person or business as a payee for bill payments?
+  - id: payees_retrieve
+    intent: Get a bill payment payee
+    question: What details are saved for one of my payees?
+  - id: payees_update
+    intent: Update a bill payment payee
+    question: How do I change a payee's account number or email?
+  - id: payees_destroy
+    intent: Delete a bill payment payee
+    question: How do I remove a payee I no longer pay?
+  phrasing_ops: 5
   slug: narmi-payees-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The payments API from Narmi — 2 operation(s) for payments.
   name: Narmi Payments API
+  phrasing_intents:
+  - id: payments_list
+    intent: List bill payments
+    question: Which of my bill payments have already gone out?
+  - id: payments_create
+    intent: Pay a bill
+    question: How do I pay a bill through the third-party processor?
+  - id: payments_destroy
+    intent: Delete a bill payment
+    question: Can I cancel a bill payment before it goes out?
+  phrasing_ops: 3
   slug: narmi-payments-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The ping API from Narmi — 1 operation(s) for ping.
   name: Narmi Ping API
+  phrasing_intents:
+  - id: ping_retrieve
+    intent: Check that the API is reachable
+    question: Is the Narmi API up and responding right now?
+  phrasing_ops: 1
   slug: narmi-ping-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The recipients API from Narmi — 2 operation(s) for recipients.
   name: Narmi Recipients API
+  phrasing_intents:
+  - id: recipients_list
+    intent: List recipients
+    question: Which recipients have I saved for wire payments?
+  - id: recipients_create
+    intent: Create a recipient
+    question: How do I add a recipient for ACH or wire payments?
+  - id: recipients_retrieve
+    intent: Get a recipient
+    question: What details are stored for one recipient?
+  - id: recipients_update
+    intent: Update a recipient
+    question: How do I change a recipient's nickname?
+  - id: recipients_destroy
+    intent: Delete a recipient
+    question: How do I remove a recipient I no longer use?
+  phrasing_ops: 5
   slug: narmi-recipients-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The reports API from Narmi — 3 operation(s) for reports.
   name: Narmi Reports API
+  phrasing_intents:
+  - id: reports_bai_transaction_types_list
+    intent: List BAI transaction type codes
+    question: What BAI transaction type codes does my institution use?
+  - id: reports_transactions_download_create
+    intent: Export multi-account transactions
+    question: Can I export transactions across several accounts as a CSV or BAI2 file?
+  - id: reports_transactions_stats_create
+    intent: Get multi-account transaction statistics
+    question: Can I get a count and net total of transactions across several accounts?
+  phrasing_ops: 3
   slug: narmi-reports-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The same-day transfers API from Narmi — 1 operation(s) for same-day transfers.
   name: Narmi same-day transfers API
+  phrasing_intents:
+  - id: transfers_same_day_fees_retrieve
+    intent: Get same-day transfer fees
+    question: What are the fees for sending a same-day transfer?
+  phrasing_ops: 1
   slug: narmi-same-day-transfers-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The scheduled transfers API from Narmi — 1 operation(s) for scheduled transfers.
   name: Narmi scheduled transfers API
+  phrasing_intents:
+  - id: transfers_scheduled_list
+    intent: List scheduled transfers
+    question: Which transfers have I scheduled to move money?
+  - id: transfers_scheduled_create
+    intent: Schedule a recurring transfer
+    question: How do I schedule a recurring transfer between two accounts?
+  - id: transfers_scheduled_update
+    intent: Edit a scheduled transfer
+    question: Can I change the amount or date of a scheduled transfer?
+  - id: transfers_scheduled_destroy
+    intent: Delete a scheduled transfer
+    question: How do I cancel a scheduled transfer?
+  phrasing_ops: 4
   slug: narmi-scheduled-transfers-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The subscriptions API from Narmi — 2 operation(s) for subscriptions.
   name: Narmi Subscriptions API
+  phrasing_intents:
+  - id: subscriptions_list
+    intent: List my webhook subscriptions
+    question: Which webhook subscriptions have I set up to receive callback events?
+  - id: subscriptions_create
+    intent: Subscribe a URL to a webhook event
+    question: How do I get a webhook callback when a user logs in?
+  - id: subscriptions_retrieve
+    intent: Get a webhook subscription
+    question: What URL and event type does a particular webhook subscription use?
+  - id: subscriptions_update
+    intent: Replace a webhook subscription
+    question: How do I replace a webhook subscription's URL and event type in full?
+  - id: subscriptions_partial_update
+    intent: Change fields on a webhook subscription
+    question: Can I deactivate a webhook subscription without resending its URL?
+  - id: subscriptions_destroy
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from being sent by removing its subscription?
+  phrasing_ops: 6
   slug: narmi-subscriptions-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The support API from Narmi — 1 operation(s) for support.
   name: Narmi Support API
+  phrasing_intents:
+  - id: support_info_retrieve
+    intent: Get support contact info and response time
+    question: Who should I contact for support, and how long do I have to wait for a reply?
+  phrasing_ops: 1
   slug: narmi-support-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The surveys API from Narmi — 3 operation(s) for surveys.
   name: Narmi Surveys API
+  phrasing_intents:
+  - id: survey_impressions_list
+    intent: List survey impressions
+    question: How do I see every impression recorded for a survey?
+  - id: survey_impressions_create
+    intent: Record a survey impression
+    question: How do I log that a member viewed a survey?
+  - id: survey_impressions_create_answer_create
+    intent: Answer a survey question
+    question: How do I record a member's answer to a survey question?
+  - id: surveys_retrieve
+    intent: Get the survey a member should see
+    question: Which survey should the logged-in member see right now?
+  phrasing_ops: 4
   slug: narmi-surveys-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The swift wire templates API from Narmi — 2 operation(s) for swift wire templates.
   name: Narmi swift wire templates API
+  phrasing_intents:
+  - id: swiftwire_templates_list
+    intent: List Swift Wire templates
+    question: Which Swift Wire templates have I saved for recurring transfers?
+  - id: swiftwire_templates_create
+    intent: Create a Swift Wire template
+    question: How do I save a template for sending a recurring wire transfer?
+  - id: swiftwire_templates_retrieve
+    intent: Get a Swift Wire template
+    question: What recipient and amount does a particular wire template use?
+  - id: swiftwire_templates_update
+    intent: Replace a Swift Wire template
+    question: How do I overwrite a wire template's amount or memo?
+  - id: swiftwire_templates_partial_update
+    intent: Edit fields of a Swift Wire template
+    question: Can I change just the memo on a wire template without resending the rest?
+  - id: swiftwire_templates_destroy
+    intent: Delete a Swift Wire template
+    question: How do I delete a wire template I no longer use?
+  phrasing_ops: 6
   slug: narmi-swift-wire-templates-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The teams API from Narmi — 1 operation(s) for teams.
   name: Narmi Teams API
+  phrasing_intents:
+  - id: teams_list
+    intent: List message center teams
+    question: Which message center teams can I message?
+  phrasing_ops: 1
   slug: narmi-teams-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The threads API from Narmi — 6 operation(s) for threads.
   name: Narmi Threads API
+  phrasing_intents:
+  - id: thread_files_policies_create
+    intent: Create an upload policy for a file
+    question: How do I upload a file to S3 for a support thread?
+  - id: threads_list
+    intent: List a user's support message threads
+    question: Which support threads have I opened?
+  - id: threads_create
+    intent: Open a new support message thread
+    question: How do I start a new support thread?
+  - id: threads_messages_list
+    intent: List messages in several threads
+    question: What have been said in several support threads?
+  - id: user_messages_create
+    intent: Reply to a support thread
+    question: How do I reply to a support thread?
+  - id: threads_messages_retrieve
+    intent: Get one message in a thread
+    question: How do I read a single message in a thread?
+  - id: threads_retrieve
+    intent: Get a support message thread
+    question: What is in a support thread?
+  - id: threads_update
+    intent: Close or reopen a support thread
+    question: How do I close a support thread?
+  phrasing_ops: 9
   slug: narmi-threads-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The transactions API from Narmi — 3 operation(s) for transactions.
   name: Narmi Transactions API
+  phrasing_intents:
+  - id: transactions_list_2
+    intent: List a user's transactions
+    question: How do I see all the transactions across the accounts a user belongs to?
+  - id: transactions_retrieve
+    intent: Get a transaction
+    question: How do I fetch one transaction by its ID?
+  - id: transactions_update
+    intent: Update a transaction
+    question: Can I add a note or tag to a transaction?
+  - id: transactions_images_list
+    intent: Get a transaction's check images
+    question: How do I get the front and back images of a check transaction?
+  phrasing_ops: 4
   slug: narmi-transactions-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The unverified ach transactions API from Narmi — 4 operation(s) for unverified ach transactions.
   name: Narmi unverified ach transactions API
+  phrasing_intents:
+  - id: unverified_ach_transactions_list
+    intent: List unverified ACH transactions
+    question: Which ACH transactions have I sent but not yet verified?
+  - id: unverified_ach_transactions_create
+    intent: Send an unverified ACH payment
+    question: How do I send a one-time ACH payment without verifying it first?
+  - id: unverified_ach_transactions_retrieve
+    intent: Get an unverified ACH transaction
+    question: What are the details of one unverified ACH payment?
+  - id: unverified_ach_transactions_scheduled_list
+    intent: List scheduled unverified ACH transactions
+    question: Which scheduled ACH transactions haven't been verified yet on my account?
+  - id: unverified_ach_transactions_scheduled_create
+    intent: Schedule an unverified ACH payment
+    question: How do I schedule an ACH payment that hasn't been verified yet?
+  - id: unverified_ach_transactions_scheduled_retrieve
+    intent: Retrieve a scheduled unverified ACH transaction
+    question: How do I look up one scheduled unverified ACH transaction by its id?
+  - id: unverified_ach_transactions_scheduled_destroy
+    intent: Delete a scheduled unverified ACH transaction
+    question: How do I cancel a scheduled unverified ACH payment?
+  phrasing_ops: 7
   slug: narmi-unverified-ach-transactions-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The users API from Narmi — 3 operation(s) for users.
   name: Narmi Users API
+  phrasing_intents:
+  - id: users_list
+    intent: List joint users (deprecated)
+    question: Which joint users have access to my account?
+  - id: users_retrieve
+    intent: Get a user by UUID
+    question: How do I look up a user by their UUID?
+  - id: users_update
+    intent: Set a user's paper statement preference
+    question: Can I make a user stop getting paper statements?
+  - id: users_estatements_create
+    intent: Stop paper statements, keep eStatements
+    question: How do I stop a user from getting paper statements?
+  - id: users_estatements_destroy
+    intent: Switch a user to paper statements
+    question: How do I switch a user back to receiving mailed paper statements?
+  phrasing_ops: 5
   slug: narmi-users-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The whatismyip API from Narmi — 1 operation(s) for whatismyip.
   name: Narmi Whatismyip API
+  phrasing_intents:
+  - id: whatismyip_retrieve
+    intent: Get the IP address of the client
+    question: What IP address is my device showing to the internet?
+  phrasing_ops: 1
   slug: narmi-whatismyip-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The wire recipients API from Narmi — 2 operation(s) for wire recipients.
   name: Narmi wire recipients API
+  phrasing_intents:
+  - id: wire_recipients_list
+    intent: List saved wire recipients
+    question: Which bank accounts have I saved for wire transfers?
+  - id: wire_recipients_create
+    intent: Save a wire recipient
+    question: How do I save a bank account for future wire transfers?
+  - id: wire_recipients_retrieve
+    intent: Get a wire recipient
+    question: What routing and account details are saved for one wire recipient?
+  - id: wire_recipients_update
+    intent: Replace a wire recipient's details
+    question: How do I overwrite a wire recipient's account details?
+  - id: wire_recipients_partial_update
+    intent: Change a wire recipient's details
+    question: Can I change just the account number of a wire recipient?
+  - id: wire_recipients_destroy
+    intent: Delete a wire recipient
+    question: How do I remove a saved wire recipient?
+  phrasing_ops: 6
   slug: narmi-wire-recipients-api
 - baseURL: https://api.sandbox.narmi.dev/
   baseurl_source: declared
   description: The wires API from Narmi — 3 operation(s) for wires.
   name: Narmi Wires API
+  phrasing_intents:
+  - id: wires_list
+    intent: List wire transactions
+    question: Which wire transfers have I sent?
+  - id: wires_create
+    intent: Send a wire transfer
+    question: How do I send a wire from my account?
+  - id: wires_retrieve
+    intent: Get a wire transaction
+    question: What are the details of a wire I sent?
+  - id: wires_fedwire_templates_create
+    intent: Send a wire using a Fedwire template
+    question: Can I send a wire using a Fedwire template?
+  phrasing_ops: 4
   slug: narmi-wires-api
 arazzos:
 - description: Pick a funding account and create an ACH payment idempotently, then read it back.
@@ -770,6 +1370,31 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/narmi-originate-ach-payment.yml
+- group: commercial
+  href: https://artifacts.apis.io/narmi/terms/narmi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/narmi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/narmi/privacy/narmi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/narmi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/narmi/eligibility/narmi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/narmi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/narmi/ai-preferences/narmi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/narmi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/narmi/data-license/narmi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/narmi-data-license.yml
 created: '2026-07-17'
 description: Narmi is a digital banking platform for community banks and credit unions in the United States. The Narmi One platform unifies consumer and business digital banking, omnichannel account opening (Narmi Grow), instant payments over FedNow (Narmi Now), fraud prevention (Narmi Guard), lending (Narmi Lend), a digital back-office (Narmi Command), an API-driven open architecture (Narmi Open), and agentic AI capabilities (Narmi AI). Narmi integrates with major core banking systems including Corelation Keystone, Symitar, Jack Henry Silverlake, Fiserv DNA/Premier, FIS Horizon/IBS, and COCC. The Narmi Public API is a REST API (OAuth 2.0, 189 operations) exposing accounts, balances, transactions, cards, ACH, Fedwire, FedNow, SWIFT wires, deposits, alerts, and messaging. Narmi launched the first MCP server deployed by a U.S. bank (with Grasshopper Bank, August 2025).
 finops:
@@ -1153,18 +1778,18 @@ modified: '2026-07-20'
 name: Narmi
 nav: Providers
 network: true
-overview: 'Narmi publishes 44 API contracts indexed on the [APIs.io](https://apis.io/) network, including account balances API, Accounts API, ach companies API, and 41 more. Tagged areas include Company, Fintech, Digital Banking, Banking, and Payments.
+overview: 'Narmi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including account balances API, Accounts API, ach companies API, and 41 more. Tagged areas include Company, Fintech, Digital Banking, Banking, and Payments.
 
 
   The Narmi catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Narmi''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 40 more developer resources.'
+  Narmi''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 45 more developer resources.'
 plans:
 - name: Narmi Plans Pricing
   plan_count: 4
   slug: narmi-plans-pricing
-random_paper: 7
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -1185,23 +1810,40 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 67.1
+  composite: 67.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 19.5
+      score: 36.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.91
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 47
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 75.0
+    contract_quality: 75.4
     developer_ergonomics: 74.4
-    discoverability: 74.1
-    operational_transparency: 44.7
-  previous_composite: 68.3
+    discoverability: 75.0
+    operational_transparency: 42.9
+  previous_composite: 67.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1218,8 +1860,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 36.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'A conceptual, API-Evangelist-derived domain model of Ally Financial''s consumer platform spanning deposit accounts (checking, savings, money market, CDs, IRAs), lending (auto, personal, mortgage, home '
@@ -76,6 +80,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/ally
+- group: other
+  href: https://artifacts.apis.io/ally-financial/privacy/ally-financial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ally-financial-privacy-policy.yml
 created: '2026-05-05'
 description: 'Ally Financial (NYSE: ALLY) is a US super-regional, all-digital bank holding company and one of the country''s largest auto finance providers, offering online deposit accounts, auto and personal lending, mortgages, credit cards, and self-directed and robo brokerage through Ally Invest. Ally does not operate a live, self-serve first-party public developer portal for its consumer banking products. Programmatic access to Ally Bank account and transaction data is delivered through third-party open-finance aggregators (Plaid and Flinks are documented), and the legacy Ally Invest brokerage REST API (inherited from the 2016 TradeKing acquisition) has effectively been retired as Ally Invest shifted toward managed and robo portfolios.'
 features:
@@ -103,7 +112,7 @@ network: true
 overview: 'Ally Financial is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Auto Finance, Investing, Lending, and Open Finance.
 
 
-  Ally Financial''s developer surface includes engineering blog, support, and 5 more developer resources.'
+  Ally Financial''s developer surface includes engineering blog, support, and 6 more developer resources.'
 press:
 - date: ''
   title: Ally Financial rolls out proprietary AI platform enterprise-wide
@@ -120,12 +129,23 @@ press:
 - date: ''
   title: MediaRoom - Multimedia Library
   url: https://media.ally.com/multimedia
-random_paper: 20
+random_paper: 8
 score:
   band: minimal
-  composite: 9.6
+  composite: 10.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.59
+      facet: regulatory
+      mean: 20.4
+      score: 3.1
+      weight: 0.15
+    base: 12.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.36
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -133,12 +153,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
-    discoverability: 57.1
-    operational_transparency: 2.6
+    discoverability: 64.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -146,15 +166,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 9.6
+  previous_composite: 10.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 7.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

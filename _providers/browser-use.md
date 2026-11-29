@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -41,32 +44,23 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.4
-  scored_at: '2026-11-06'
+  score: 61.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 53
-  human_in_the_loop: 10
+- acting_count: 39
+  human_in_the_loop: 1
   name: Browser Use Agentic Access
-  operation_count: 103
+  operation_count: 78
   slug: browser-use-agentic-access
-  summary_line: 103 operations · 53 acting · 10 human-in-the-loop
-api_count: 4
+  summary_line: 78 operations · 39 acting · 1 human-in-the-loop
+api_count: 1
 apis:
 - description: Browser Use's hosted remote Model Context Protocol server. An anonymous tools/list returns six real tools — browser_task, monitor_task, list_skills, execute_skill, get_cookies and list_browser_profile
   name: Browser Use MCP Server
   slug: browser-use-mcp
-- baseURL: https://api.browser-use.com/api/v4
-  baseurl_source: declared
-  description: The Billing API from Browser Use — 1 operation(s) for billing.
-  name: Browser Use Billing API
-  phrasing_intents:
-  - id: get_account_billing_billing_account_get
-    intent: Check my account's credit balance
-    question: How many Browser Use credits do I have left on my account?
-  phrasing_ops: 1
-  slug: browser-use-billing-api
 - baseURL: https://api.browser-use.com/api/v4
   baseurl_source: declared
   description: The Browsers API from Browser Use — 3 operation(s) for browsers.
@@ -89,22 +83,6 @@ apis:
     question: What files did the cloud browser download during my session?
   phrasing_ops: 5
   slug: browser-use-browsers-api
-- baseURL: https://api.browser-use.com/api/v4
-  baseurl_source: declared
-  description: The Files API from Browser Use — 3 operation(s) for files.
-  name: Browser Use Files API
-  phrasing_intents:
-  - id: agent_session_upload_file_presigned_url_files_sessions__session_id__presigned_url_post
-    intent: Get an upload URL for a file in an agent session
-    question: How do I give the AI agent a file to work with during its session?
-  - id: browser_session_upload_file_presigned_url_files_browsers__session_id__presigned_url_post
-    intent: Get an upload URL for a file in a browser session
-    question: How can I upload a file into a standalone cloud browser session I'm controlling?
-  - id: get_task_output_file_presigned_url_files_tasks__task_id__output_files__file_id__get
-    intent: Download a file an agent task produced
-    question: How do I download a file the AI agent generated while running a task?
-  phrasing_ops: 3
-  slug: browser-use-files-api
 - baseURL: https://api.browser-use.com/api/v4
   baseurl_source: declared
   description: The Profiles API from Browser Use — 2 operation(s) for profiles.
@@ -163,9 +141,9 @@ apis:
   - id: list_sessions_sessions_get
     intent: List AI agent sessions
     question: Which AI agent sessions are currently active in my project?
-  - id: create_session_sessions_post
-    intent: Start a new AI agent session
-    question: How do I open an agent session that I can send several tasks to in turn?
+  - id: purge_session_sessions__session_id__purge_post
+    intent: Purge all stored data for a session
+    question: How do I immediately wipe screenshots, logs and files for a session on a zero-data-retention project?
   - id: get_session_sessions__session_id__get
     intent: Get an agent session's status and tasks
     question: What's the live URL and current status of my agent session?
@@ -175,103 +153,28 @@ apis:
   - id: delete_session_sessions__session_id__delete
     intent: Delete an agent session and its tasks
     question: How do I delete an agent session together with every task in it?
-  - id: purge_session_sessions__session_id__purge_post
-    intent: Purge all stored data for a session
-    question: How do I immediately wipe screenshots, logs and files for a session on a zero-data-retention project?
-  - id: get_session_public_share_sessions__session_id__public_share_get
-    intent: Get a session's public share link and stats
-    question: What's the public share URL for a session I already shared?
-  - id: create_session_public_share_sessions__session_id__public_share_post
-    intent: Create a public share link for a session
-    question: How can I share a replay of an agent session with someone who doesn't have an account?
-  phrasing_ops: 15
+  - id: queue_session_message_sessions__session_id__queue_post
+    intent: Send a follow-up message to a session
+    question: How do I give an agent a follow-up instruction while it's still busy?
+  - id: list_session_queue_sessions__session_id__queue_get
+    intent: View a session's pending message queue
+    question: Which of my follow-up messages are still waiting in a session's queue?
+  - id: get_session_queue_message_sessions__session_id__queue__message_id__get
+    intent: Check one queued message's status
+    question: Has the follow-up message I queued been picked up by the agent yet?
+  phrasing_ops: 9
   slug: browser-use-sessions-api
-- baseURL: https://api.browser-use.com/api/v4
-  baseurl_source: declared
-  description: The Skills API from Browser Use — 8 operation(s) for skills.
-  name: Browser Use Skills API
-  phrasing_intents:
-  - id: list_skills_skills_get
-    intent: List my project's skills
-    question: Which skills has my project built so far?
-  - id: create_skill_skills_post
-    intent: Generate a new automation skill
-    question: How do I turn a repeatable browser workflow into a reusable skill?
-  - id: get_skill_skills__skill_id__get
-    intent: Get one of my skills
-    question: What are the details and current generation state of a skill I own?
-  - id: delete_skill_skills__skill_id__delete
-    intent: Delete a skill I own
-    question: How do I get rid of a skill my project no longer needs?
-  - id: update_skill_skills__skill_id__patch
-    intent: Edit a skill's title, categories or status
-    question: How do I disable a skill without deleting it?
-  - id: cancel_generation_skills__skill_id__cancel_post
-    intent: Cancel a skill's in-progress generation
-    question: How do I stop a skill that's still being generated?
-  - id: rollback_skill_skills__skill_id__rollback_post
-    intent: Roll a skill back to its previous version
-    question: How do I revert a skill after a refinement made it worse?
-  - id: execute_skill_skills__skill_id__execute_post
-    intent: Run one of my own skills
-    question: How do I run a skill my project created with specific inputs?
-  phrasing_ops: 11
-  slug: browser-use-skills-api
-- baseURL: https://api.browser-use.com/api/v4
-  baseurl_source: declared
-  description: The Skills Marketplace API from Browser Use — 4 operation(s) for skills marketplace.
-  name: Browser Use Skills Marketplace API
-  phrasing_intents:
-  - id: list_skills_marketplace_skills_get
-    intent: Browse public skills in the marketplace
-    question: What public skills are available in the Browser Use marketplace?
-  - id: get_skill_marketplace_skills__skill_slug__get
-    intent: View a public marketplace skill
-    question: What does a particular public marketplace skill do?
-  - id: clone_skill_marketplace_skills__skill_id__clone_post
-    intent: Copy a marketplace skill into my project
-    question: How do I copy a public skill into my own project so I can customize it?
-  - id: execute_skill_marketplace_skills__skill_id__execute_post
-    intent: Run a public marketplace skill
-    question: Can I run a public marketplace skill directly without cloning it first?
-  phrasing_ops: 4
-  slug: browser-use-skills-marketplace-api
-- baseURL: https://api.browser-use.com/api/v4
-  baseurl_source: declared
-  description: The Tasks API from Browser Use — 4 operation(s) for tasks.
-  name: Browser Use Tasks API
-  phrasing_intents:
-  - id: list_tasks_tasks_get
-    intent: List AI agent tasks
-    question: Which browser agent tasks have I run, and which are still in progress?
-  - id: create_task_tasks_post
-    intent: Start a browser agent task
-    question: How do I tell an AI agent to go do something in a browser for me?
-  - id: get_task_tasks__task_id__get
-    intent: Get a task's full details, steps and files
-    question: How do I see every step the agent took on a task and the files it produced?
-  - id: update_task_tasks__task_id__patch
-    intent: Pause, resume or stop a task
-    question: Can I pause an agent task partway through and resume it later?
-  - id: get_task_status_tasks__task_id__status_get
-    intent: Poll a task's status, output and cost
-    question: What's the most efficient way to poll whether my agent task is done?
-  - id: get_task_logs_tasks__task_id__logs_get
-    intent: Download a task's execution logs
-    question: Where can I download the detailed execution logs for a task?
-  phrasing_ops: 6
-  slug: browser-use-tasks-api
 - baseURL: https://api.browser-use.com/api/v4
   baseurl_source: declared
   description: The Workspaces API from Browser Use — 5 operation(s) for workspaces.
   name: Browser Use Workspaces API
   phrasing_intents:
-  - id: list_workspaces_workspaces_get
-    intent: List my workspaces
-    question: Which shared file workspaces exist in my project?
   - id: create_workspace_workspaces_post
     intent: Create a workspace for shared file storage
     question: How do I keep files available to the agent across multiple sessions?
+  - id: upload_workspace_files_workspaces__workspace_id__files_upload_post
+    intent: Get upload URLs for files in a workspace
+    question: How do I upload several files into a workspace at once?
   - id: get_workspace_workspaces__workspace_id__get
     intent: Get a workspace's details
     question: What are the details of a specific workspace?
@@ -281,43 +184,72 @@ apis:
   - id: delete_workspace_workspaces__workspace_id__delete
     intent: Delete a workspace and all its files
     question: How do I delete a whole workspace including everything stored in it?
+  - id: get_workspace_size_workspaces__workspace_id__size_get
+    intent: Check a workspace's storage usage
+    question: How much storage is a workspace using right now?
   - id: list_workspace_files_workspaces__workspace_id__files_get
     intent: List files in a workspace
     question: What files are stored in my workspace?
   - id: delete_workspace_file_workspaces__workspace_id__files_delete
     intent: Delete one file from a workspace
     question: How do I delete a single file from a workspace without removing the workspace?
-  - id: get_workspace_size_workspaces__workspace_id__size_get
-    intent: Check a workspace's storage usage
-    question: How much storage is a workspace using right now?
-  phrasing_ops: 9
+  phrasing_ops: 8
   slug: browser-use-workspaces-api
-- baseURL: https://api.browser-use.com/api/v4
-  baseurl_source: declared
-  description: The x402 API from Browser Use — 1 operation(s) for x402.
-  name: Browser Use X402 API
-  phrasing_intents:
-  - id: x402_balance_x402_balance_post
-    intent: Check a wallet project's credit balance
-    question: How do I check the credit balance of a project tied to my crypto wallet?
-  phrasing_ops: 1
-  slug: browser-use-x402-api
 - baseURL: https://api.browser-use.com/api/v4
   baseurl_source: declared
   description: The Extensions API from Browser Use — 2 operation(s) for extensions.
   name: Browser Use Extensions API
+  phrasing_intents:
+  - id: upload_extension_extensions_post
+    intent: Upload a browser extension
+    question: How do I upload a browser extension as a ZIP file?
+  - id: list_extensions_extensions_get
+    intent: List uploaded browser extensions
+    question: Which browser extensions have I uploaded to this project?
+  - id: get_extension_extensions__extension_id__get
+    intent: Get an uploaded extension
+    question: What details are stored for one of my uploaded extensions?
+  - id: delete_extension_extensions__extension_id__delete
+    intent: Delete an uploaded extension
+    question: How do I permanently delete an extension I uploaded?
+  phrasing_ops: 4
   slug: browser-use-extensions-api
 - baseURL: https://api.browser-use.com/api/v4
   baseurl_source: declared
   description: The Integrations API from Browser Use — 5 operation(s) for integrations.
   name: Browser Use Integrations API
+  phrasing_intents:
+  - id: list_integrations_integrations_get
+    intent: List integrations with connection status
+    question: Which integrations are connected to my project?
+  - id: list_categories_integrations_categories_get
+    intent: List integration categories
+    question: What categories are integrations grouped into?
+  - id: authorize_integration_integrations__provider__authorize_post
+    intent: Start connecting an integration
+    question: How do I connect a new integration to my project?
+  - id: get_connection_status_integrations__provider__status_get
+    intent: Check if an integration is connected
+    question: Has my project finished connecting to an integration?
+  - id: disconnect_integration_integrations__provider__delete
+    intent: Disconnect an integration
+    question: How do I disconnect an integration from my project?
+  phrasing_ops: 5
   slug: browser-use-integrations-api
 - baseURL: https://api.browser-use.com/api/v4
   baseurl_source: declared
   description: The Wallets API from Browser Use — 2 operation(s) for wallets.
   name: Browser Use Wallets API
+  phrasing_intents:
+  - id: list_agentcard_wallets_agentcard_wallets_get
+    intent: List AgentCard wallets
+    question: Which AgentCard wallets does my project have?
+  - id: get_stripe_link_status_stripe_link_get
+    intent: Get the Stripe Link connection
+    question: Is my project connected to Stripe Link?
+  phrasing_ops: 2
   slug: browser-use-wallets-api
-artifact_total: 29
+artifact_total: 23
 asyncapis:
 - description: ''
   name: Browser Use Webhooks
@@ -518,6 +450,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/browser-use-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/browser-use/terms/browser-use-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/browser-use-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/browser-use/privacy/browser-use-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/browser-use-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/browser-use/eligibility/browser-use-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/browser-use-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/browser-use/ai-preferences/browser-use-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/browser-use-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/browser-use/data-license/browser-use-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/browser-use-data-license.yml
 created: '2026-03-27'
 description: Browser Use makes websites accessible to AI agents. It ships two commercial products on one managed browser platform — Browser Use Agents, which take a natural-language goal and return completed web work, and Browser Infrastructure, which rents stealth cloud Chromium browsers over SDK, REST, or CDP to automation you already own. The public Cloud API is versioned (v4 for long-horizon agent runs, v3 for sessions and workspaces, v2 for low-cost step-based tasks), authenticates with an X-Browser-Use-API-Key header, and is complemented by an OAuth-protected remote MCP server, signed webhooks, an A2A agent card, a published agent skill, first-party Python and TypeScript SDKs, and a CLI. The open-source browser-use Python library is a separate developer tool with its own API.
 finops:
@@ -538,18 +495,18 @@ modified: '2026-08-29'
 name: Browser Use
 nav: Providers
 network: true
-overview: 'Browser Use publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Browsers API, Files API, and 12 more. Tagged areas include AI Automation, Browser Automation, Web Agents, Web Scraping, and Agent Infrastructure.
+overview: 'Browser Use publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Browsers API, Profiles API, Runs API, and 6 more. Tagged areas include AI Automation, Browser Automation, Web Agents, Web Scraping, and Agent Infrastructure.
 
 
   The Browser Use catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Browser Use''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
+  Browser Use''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 40 more developer resources.'
 plans:
 - name: Browser Use Plans Pricing
   plan_count: 8
   slug: browser-use-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 7
   name: Browser Use Rate Limits
@@ -574,23 +531,46 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 72.5
+  composite: 71.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.15
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 71.5
+    artifact_dirs: 44
+    catalog_earned: 68.5
     catalog_earned_first_party: 24.0
-    catalog_gap: 43.5
+    catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 60.9
+    contract_quality: 62.7
     developer_ergonomics: 77.9
-    discoverability: 80.0
-    operational_transparency: 65.8
-  previous_composite: 72.5
+    discoverability: 75.0
+    operational_transparency: 66.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 71.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -598,7 +578,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 31
+      total: 25
     mcp: first-party
     skills: unknown
   regulatory:
@@ -606,9 +586,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

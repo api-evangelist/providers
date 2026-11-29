@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.workmarket.com/api/v1
@@ -91,7 +95,7 @@ apis:
   description: The Address Book API from Work Market — 5 operation(s) for address book.
   name: Work Market Address Book API
   slug: work-market-address-book-api
-artifact_total: 37
+artifact_total: 46
 asyncapis:
 - description: ''
   name: Work Market Webhooks
@@ -268,22 +272,65 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/work-market/terms/work-market-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/work-market-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/work-market/privacy/work-market-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/work-market-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/work-market/eligibility/work-market-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/work-market-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/work-market/ai-preferences/work-market-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/work-market-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/work-market/data-license/work-market-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/work-market-data-license.yml
 created: '2026-07-17'
 description: WorkMarket, an ADP company, is an independent contractor management platform that helps businesses organize, manage, and pay their extended workforce of 1099 contractors and freelancers. The platform covers contractor onboarding and verification, Labor Clouds for organizing talent by skill and location, assignment creation and tracking, compliance support, and fast payment processing. The WorkMarket Employer API exposes assignments, talent pools, address book, custom fields, labels, projects, and payment approval as a REST API, with webhooks, a Relay automation tool, and a certified MuleSoft connector for enterprise integration.
 image: https://files.readme.io/df14adf-wm.dev.portal.logo.png
 json_schemas:
+- name: ApiV1Response
+  property_count: 1
+  slug: work-market-api-v1-response
 - name: AssignmentDetails
   property_count: 49
   slug: work-market-assignment-details
 - name: AssignmentListItem
   property_count: 32
   slug: work-market-assignment-list-item
+- name: Authorization
+  property_count: 1
+  slug: work-market-authorization
 - name: Client
   property_count: 3
   slug: work-market-client
 - name: CustomField
   property_count: 6
   slug: work-market-custom-field
+- name: dress_code
+  property_count: 2
+  slug: work-market-dress-code
+- name: Industry
+  property_count: 3
+  slug: work-market-industry
+- name: ListLabel
+  property_count: 2
+  slug: work-market-list-label
+- name: LocationType
+  property_count: 2
+  slug: work-market-location-type
 - name: Location
   property_count: 12
   slug: work-market-location
@@ -296,25 +343,34 @@ json_schemas:
 - name: Project
   property_count: 2
   slug: work-market-project
+- name: Substatus
+  property_count: 2
+  slug: work-market-substatus
 - name: TalentPool
   property_count: 6
   slug: work-market-talent-pool
 - name: Template
   property_count: 43
   slug: work-market-template
+- name: v1Meta
+  property_count: 6
+  slug: work-market-v1-meta
+- name: v1Status
+  property_count: 1
+  slug: work-market-v1-status
 layout: provider
 modified: '2026-07-21'
 name: Work Market
 nav: Providers
 network: true
-overview: 'Work Market publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assignments API, Authorization API, Constants API, and 7 more. Tagged areas include Workforce Management, Contractors, Freelance, Gig Economy, and Human Resources.
+overview: 'Work Market publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Assignments API, Authorization API, Constants API, and 7 more. Tagged areas include Workforce Management, Contractors, Freelance, Gig Economy, and Human Resources.
 
 
   The Work Market catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Work Market''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, sandbox, and 24 more developer resources.'
-random_paper: 12
+  Work Market''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, sandbox, and 29 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -330,23 +386,40 @@ rules:
   slug: work-market-rules
 score:
   band: developing
-  composite: 46.1
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.98
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.3
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 49.9
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 40.8
+    operational_transparency: 26.2
+  previous_composite: 47.0
   provenance:
     conformance: derived
     contracts:
@@ -361,10 +434,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

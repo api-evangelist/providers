@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Manageprompt Agentic Access
+  name: ManagePrompt Agentic Access
   operation_count: 4
   slug: manageprompt-agentic-access
   summary_line: 4 operations · 3 acting
@@ -143,14 +147,14 @@ modified: '2026-10-18'
 name: ManagePrompt
 nav: Providers
 network: true
-overview: 'ManagePrompt publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Actions API and Sessions API. Tagged areas include Company, LLM, Debugging, Open Source, and Developer Tools.
+overview: 'ManagePrompt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Actions API and Sessions API. Tagged areas include Company, LLM, Debugging, Open Source, and Developer Tools.
 
 
   The ManagePrompt catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   ManagePrompt''s developer surface includes authentication and 12 more developer resources.'
-random_paper: 19
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -166,9 +170,26 @@ rules:
   slug: manageprompt-rules
 score:
   band: emerging
-  composite: 22.6
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.24
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 41.8
     catalog_earned_first_party: 0.0
     catalog_gap: 73.3
@@ -178,11 +199,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 53.8
+    contract_quality: 59.5
     developer_ergonomics: 13.7
     discoverability: 44.6
     operational_transparency: 0.0
-  previous_composite: 22.6
+  previous_composite: 23.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -198,9 +219,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -208,11 +229,11 @@ score:
 screenshot: https://apis.io/screenshots/manageprompt/manageprompt-2026-11-03T135307.png
 security:
 - kind: authentication
-  name: Manageprompt Authentication
+  name: ManagePrompt Authentication
   slug: manageprompt-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Manageprompt Domain Security
+  name: ManagePrompt Domain Security
   slug: manageprompt-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

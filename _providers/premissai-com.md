@@ -1,0 +1,187 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Premiss provides an AI‑powered backtesting and paper‑trading platform with a developer portal at https://www.premissai.com/.
+  name: Premiss API
+  slug: premiss-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/premissai-com/plans/premissai-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/premissai-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/premissai-com/llms/premissai-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/premissai-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/premissai-com/hosts/premissai-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/premissai-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/premissai-com/vendors/premissai-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/premissai-com-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://dev.premissai.com/
+- group: auth
+  href: https://artifacts.apis.io/premissai-com/security/premissai-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/premissai-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.premissai.com/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.premissai.com/learn
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.premissai.com/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.premissai.com/legal/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.premissai.com/legal/privacy
+coverage:
+  checked: '2026-11-21'
+  detail: Docs are public but no OpenAPI/AsyncAPI/GraphQL spec could be found at any known endpoint.
+  evidence:
+  - status: 404
+    url: https://api.premissai.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-21'
+description: Premiss is an AI-powered backtesting and paper‑trading platform for stocks and cryptocurrency. It lets users build trading strategies using a visual block‑based interface, test them against years of historical market data, and receive automated signals via Discord, Telegram or email. Founded by Mårten Saltin and Mathias Ahlgren in Stockholm, Premiss aims to democratize quantitative research and provide educational tools for traders without requiring direct account access to brokers.
+image: https://www.premissai.com/opengraph-image.png?opengraph-image.0g17er-jezgc4.png?dpl=dpl_9cQe1Y3mGPGmJCnHD3HywmAuvoSM
+layout: provider
+modified: '2026-11-21'
+name: Premiss
+nav: Providers
+network: true
+overview: 'Premiss is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Fintech, Trading, Backtesting, and Cryptocurrency.
+
+
+  Premiss'' developer surface includes documentation, engineering blog, pricing, and 8 more developer resources.'
+plans:
+- name: Premiss Plans Pricing
+  plan_count: 3
+  slug: premissai-com-plans-pricing
+random_paper: 11
+score:
+  band: emerging
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.28
+      facet: regulatory
+      mean: 20.6
+      score: 12.1
+      weight: 0.15
+    base: 19.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.76
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 51.1
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 11.9
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: weak_tags
+    regime: Securities & Market Data
+    regime_id: securities_market_data
+    score: 12.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Premiss Domain Security
+  slug: premissai-com-domain-security
+  summary_line: TLSv1.3 · HSTS
+slug: premissai-com
+tags:
+- Artificial Intelligence
+- Fintech
+- Trading
+- Backtesting
+- Cryptocurrency
+website: https://www.premissai.com/
+---

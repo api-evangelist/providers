@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -99,6 +103,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/firstbase-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/firstbase/terms/firstbase-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/firstbase-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/firstbase/privacy/firstbase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/firstbase-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/firstbase/eligibility/firstbase-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/firstbase-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/firstbase/ai-preferences/firstbase-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/firstbase-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/firstbase/data-license/firstbase-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/firstbase-data-license.yml
 created: '2026-07-17'
 description: Firstbase is an all-in-one startup operating system that helps founders form, run, and grow a US business from anywhere in the world. Its products cover incorporation (Firstbase Start for LLCs and C-Corps in Delaware, Wyoming, New York, Texas and more), ongoing compliance and registered-agent services (Firstbase Agent), bookkeeping, invoicing and tax-ready financials (Firstbase Accounting), tax filing, and a virtual business address (Firstbase Mailroom). Firstbase markets an embedded "Incorporation API" for platforms that want to offer company formation to their own users, but publishes no public developer documentation, OpenAPI specification, or self-serve developer portal for it. Firstbase is a venture-backed company (a16z portfolio) added to the API Evangelist network and enriched from its public web surface.
 image: https://cdn.prod.website-files.com/609486d2fafa37698a57db5b/66fc614f8036f0625a063de1_Hero-new.png
@@ -110,13 +139,24 @@ network: true
 overview: 'Firstbase is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Incorporation, Company Formation, Compliance, and Accounting.
 
 
-  Firstbase''s developer surface includes getting-started guide, support, engineering blog, pricing, signup flow, and 9 more developer resources.'
-random_paper: 3
+  Firstbase''s developer surface includes getting-started guide, support, engineering blog, pricing, signup flow, and 14 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 20.1
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 21.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.32
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -124,21 +164,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 20.1
+    operational_transparency: 14.3
+  previous_composite: 20.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

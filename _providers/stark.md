@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -116,6 +120,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/stark-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/stark/terms/stark-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stark-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stark/privacy/stark-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stark-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stark/eligibility/stark-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stark-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/stark/data-license/stark-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stark-data-license.yml
 created: '2026-07-17'
 description: Stark is a digital accessibility compliance platform used by more than 50,000 companies as their accessibility infrastructure across the entire software product lifecycle, from issue detection and remediation to insights and governance. Stark ships design-tool plug-ins for Figma, Sketch, and Adobe XD, browser extensions for Chrome, Firefox, Edge, Safari, Arc, and Brave, a web dashboard for project management and real-time reporting, and a Compliance Center for managing accessibility posture against regulatory frameworks such as WCAG, ADA, and the European Accessibility Act. Stark does not currently publish a public developer API; this profile captures its identity and the security, trust, and operational-transparency surfaces it publishes.
 image: https://res.cloudinary.com/stark-lab/image/upload/v1761273066/marketing/meta/homepage_fzpkxd.png
@@ -127,13 +151,24 @@ network: true
 overview: 'Stark is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Accessibility, Compliance, Design Tools, and Developer Tools.
 
 
-  Stark''s developer surface includes engineering blog, support, pricing, signup flow, and 14 more developer resources.'
-random_paper: 21
+  Stark''s developer surface includes engineering blog, support, pricing, signup flow, and 18 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 20.8
+  composite: 21.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 20.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.71
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -141,21 +176,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 56.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 20.8
+    operational_transparency: 21.4
+  previous_composite: 21.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

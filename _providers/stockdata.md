@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Stockdata Agentic Access
+  name: StockData Agentic Access
   operation_count: 16
   slug: stockdata-agentic-access
   summary_line: 16 operations
@@ -258,19 +262,44 @@ common:
   title: ''
   type: Pricing
   url: https://www.stockdata.org/pricing
+- group: commercial
+  href: https://artifacts.apis.io/stockdata/terms/stockdata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stockdata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stockdata/privacy/stockdata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stockdata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stockdata/eligibility/stockdata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stockdata-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stockdata/ai-preferences/stockdata-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stockdata-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stockdata/data-license/stockdata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stockdata-data-license.yml
 created: '2025-02-24'
 description: StockData.org provides real-time, intraday, and historical stock, forex, and cryptocurrency data along with global financial news and sentiment analysis. The REST API delivers market data for US-listed stocks including OHLCV data, splits, dividends, and entity-level news sentiment from 5,000+ sources in 30+ languages.
 examples:
 - key_count: 2
-  name: Stockdata Get Financial News Example
+  name: StockData Get Financial News Example
   slug: stockdata-get-financial-news-example
 - key_count: 2
-  name: Stockdata Get Stock Quote Example
+  name: StockData Get Stock Quote Example
   slug: stockdata-get-stock-quote-example
 finops:
 - has_sources: true
   method: derived
-  name: Stockdata Finops
+  name: StockData Finops
   primary_unit: subscription
   service_category: ''
   slug: stockdata-finops
@@ -284,7 +313,7 @@ json_schemas:
   property_count: 16
   slug: stockdata-quote
 json_structures:
-- name: Stockdata Quote Structure
+- name: StockData Quote Structure
   property_count: 0
   slug: stockdata-quote-structure
 jsonld:
@@ -297,24 +326,24 @@ modified: '2026-07-22'
 name: StockData
 nav: Providers
 network: true
-overview: 'StockData publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Entities API, News API, and Stock Data API. Tagged areas include Finance, Financial Data, Stock Market, Market Data, and News.
+overview: 'StockData publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Entities API, News API, and Stock Data API. Tagged areas include Finance, Financial Data, Stock Market, Market Data, and News.
 
 
   The StockData catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  StockData''s developer surface includes authentication, code examples, developer portal, documentation, API reference, getting-started guide, support, and 29 more developer resources.'
+  StockData''s developer surface includes authentication, code examples, developer portal, documentation, API reference, getting-started guide, support, and 34 more developer resources.'
 plans:
-- name: Stockdata Plans Pricing
+- name: StockData Plans Pricing
   plan_count: 10
   slug: stockdata-plans-pricing
-- name: Stockdata Price Estimates
+- name: StockData Price Estimates
   plan_count: 0
   slug: stockdata-price-estimates
 random_paper: 22
 rate_limits:
 - limit_count: 6
-  name: Stockdata Rate Limits
+  name: StockData Rate Limits
   slug: stockdata-rate-limits
 rules:
 - authorship: generated
@@ -342,9 +371,20 @@ rules:
   slug: stockdata-rules
 score:
   band: strong
-  composite: 57.6
+  composite: 58.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 58.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.71
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 81.0
     catalog_earned_first_party: 24.0
     catalog_gap: 34.0
@@ -352,13 +392,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 59.0
+    contract_quality: 64.2
     developer_ergonomics: 57.7
     discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 57.6
+    operational_transparency: 28.6
+  previous_composite: 58.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -374,9 +414,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -385,11 +425,11 @@ score:
 screenshot: https://apis.io/screenshots/stockdata/stockdata-2026-06-20T194552.png
 security:
 - kind: authentication
-  name: Stockdata Authentication
+  name: StockData Authentication
   slug: stockdata-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Stockdata Domain Security
+  name: StockData Domain Security
   slug: stockdata-domain-security
   summary_line: TLSv1.3 · DNSSEC
 skill_count: 3

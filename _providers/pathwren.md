@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,24 +43,28 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.0
-  scored_at: '2026-11-06'
+  score: 46.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.pathwren.workers.dev
   baseurl_source: spec
+  conformant_ops: 1
   description: The whole dataset in several shapes.
   name: AI Crawler Index Bulk API
   slug: pathwren-bulk-api
 - baseURL: https://www.pathwren.workers.dev
   baseurl_source: spec
+  conformant_ops: 57
   description: One record per crawler.
   name: AI Crawler Index Crawlers API
   slug: pathwren-crawlers-api
 - baseURL: https://www.pathwren.workers.dev
   baseurl_source: spec
+  conformant_ops: 0
   description: Operator-published prefixes, normalised.
   name: AI Crawler Index Ip Ranges API
   slug: pathwren-ip-ranges-api
@@ -68,6 +75,7 @@ apis:
   slug: pathwren-robots-api
 - baseURL: https://www.pathwren.workers.dev
   baseurl_source: spec
+  conformant_ops: 1
   description: Freshness of the upstream sources.
   name: AI Crawler Index Status API
   slug: pathwren-status-api
@@ -186,7 +194,7 @@ description: 'Every AI crawler on the web, what it is for, what blocking it cost
 finops:
 - has_sources: true
   method: derived
-  name: Pathwren Finops
+  name: AI Crawler Index Finops
   primary_unit: ''
   service_category: ''
   slug: pathwren-finops
@@ -205,7 +213,7 @@ modified: '2026-09-16'
 name: AI Crawler Index
 nav: Providers
 network: true
-overview: 'AI Crawler Index publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk API, Crawlers API, Ip Ranges API, and 2 more. Tagged areas include AI crawlers, web crawlers, Robots.txt, User Agents, and Bot Detection.
+overview: 'AI Crawler Index publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Bulk API, Crawlers API, Ip Ranges API, and 2 more. Tagged areas include AI Crawlers, Web Crawlers, User Agents, Bot Detection, and GPTBot.
 
 
   The AI Crawler Index catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -213,13 +221,13 @@ overview: 'AI Crawler Index publishes 5 API contracts indexed on the [APIs.io](h
 
   AI Crawler Index''s developer surface includes pricing, documentation, support, changelog, and 19 more developer resources.'
 plans:
-- name: Pathwren Plans Pricing
+- name: AI Crawler Index Plans Pricing
   plan_count: 1
   slug: pathwren-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Pathwren Rate Limits
+  name: AI Crawler Index Rate Limits
   slug: pathwren-rate-limits
 rules:
 - authorship: generated
@@ -236,23 +244,34 @@ rules:
   slug: pathwren-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 13.3
+      score: 22.5
+      weight: 0.15
+    base: 45.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.14
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 49.9
     catalog_earned_first_party: 8.0
     catalog_gap: 65.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 31.8
-    contract_quality: 45.6
+    contract_quality: 51.7
     developer_ergonomics: 56.5
-    discoverability: 73.3
-    operational_transparency: 42.1
-  previous_composite: 47.0
+    discoverability: 76.7
+    operational_transparency: 38.1
+  previous_composite: 47.1
   provenance:
     conformance: first-party
     contracts:
@@ -268,8 +287,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -278,15 +297,15 @@ score:
 screenshot: https://apis.io/screenshots/pathwren/pathwren-2026-09-02T150912.png
 security:
 - kind: authentication
-  name: Pathwren Authentication
+  name: AI Crawler Index Authentication
   slug: pathwren-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Pathwren Domain Security
+  name: AI Crawler Index Domain Security
   slug: pathwren-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Pathwren Vulnerability Disclosure
+  name: AI Crawler Index Vulnerability Disclosure
   slug: pathwren-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4
@@ -301,15 +320,14 @@ skills:
   slug: pathwren-verify-crawler-ip
 slug: pathwren
 tags:
-- AI crawlers
-- web crawlers
-- Robots.txt
+- AI Crawlers
+- Web Crawlers
 - User Agents
 - Bot Detection
 - GPTBot
-- ClaudeBot
+- Claude Bot
 - crawler IP ranges
-- Llms.txt
+- llms.txt
 - Open Data
 - A2A
 website: https://pathwren.workers.dev

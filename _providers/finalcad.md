@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - baseURL: https://developer.finalcad.cloud/api
@@ -362,7 +366,7 @@ modified: '2026-08-17'
 name: Finalcad
 nav: Providers
 network: true
-overview: 'Finalcad publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Chunk Upload API, Companies API, and 22 more. Tagged areas include Company, Construction, Construction Technology, Field Management, and Project Management.
+overview: 'Finalcad publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Authentication API, Chunk Upload API, Companies API, and 22 more. Tagged areas include Company, Construction, Construction Technology, Field Management, and Project Management.
 
 
   The Finalcad catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -373,7 +377,7 @@ plans:
 - name: Finalcad Plans Pricing
   plan_count: 0
   slug: finalcad-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Finalcad Rate Limits
@@ -394,8 +398,25 @@ rules:
 score:
   band: developing
   composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 51.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.21
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -403,12 +424,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 63.3
+    contract_quality: 65.1
     developer_ergonomics: 70.8
     discoverability: 71.4
-    operational_transparency: 42.1
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -429,9 +450,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

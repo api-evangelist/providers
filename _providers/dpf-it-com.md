@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.7
-  scored_at: '2026-11-06'
+  score: 50.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 4
-  name: Dpf It Com Agentic Access
+  name: DPF Agentic Access
   operation_count: 36
   slug: dpf-it-com-agentic-access
   summary_line: 36 operations · 28 acting · 4 human-in-the-loop
@@ -107,7 +111,7 @@ apis:
   description: Workspace management and collaboration endpoints
   name: DPF Workspaces API
   slug: dpf-it-com-workspaces-api
-artifact_total: 27
+artifact_total: 59
 common:
 - group: agent
   href: https://artifacts.apis.io/dpf-it-com/agentic-access/dpf-it-com-agentic-access.yml
@@ -215,26 +219,127 @@ common:
   url: https://www.dpf-it.com/privacy-policy.html
 created: '2026-11-05'
 description: DPF is an AI‑powered data processing platform offering zero‑ETL transformation to Apache Iceberg. It enables users to ingest, transform, and load data in open formats via natural‑language prompts, provides a built‑in query engine, and supports bring‑your‑own‑compute integrations for collaborative data workflows.
+finops:
+- has_sources: true
+  method: derived
+  name: DPF Finops
+  primary_unit: seat
+  service_category: ''
+  slug: dpf-it-com-finops
+  template: false
 image: https://www.dpf-it.com/logo.jpg
 json_schemas:
 - name: Check Spec Files Response
   property_count: 2
   slug: dpf-it-com-check-spec-files-response
+- name: ClearProcessedFilesRequest
+  property_count: 3
+  slug: dpf-it-com-clear-processed-files-request
+- name: ClearProcessedFilesResponse
+  property_count: 2
+  slug: dpf-it-com-clear-processed-files-response
+- name: ContactRequest
+  property_count: 4
+  slug: dpf-it-com-contact-request
+- name: CreateConnectionRequest
+  property_count: 6
+  slug: dpf-it-com-create-connection-request
+- name: CreateConnectionResponse
+  property_count: 2
+  slug: dpf-it-com-create-connection-response
+- name: CreateCustomerResponse
+  property_count: 2
+  slug: dpf-it-com-create-customer-response
 - name: Create Spec
   property_count: 15
   slug: dpf-it-com-create-spec-request
+- name: CreateTriggerRequest
+  property_count: 13
+  slug: dpf-it-com-create-trigger-request
+- name: CreateWorkspaceResponse
+  property_count: 2
+  slug: dpf-it-com-create-workspace-response
+- name: DeleteConnectionRequest
+  property_count: 3
+  slug: dpf-it-com-delete-connection-request
+- name: DeleteConnectionResponse
+  property_count: 2
+  slug: dpf-it-com-delete-connection-response
+- name: DeleteTriggerResponse
+  property_count: 2
+  slug: dpf-it-com-delete-trigger-response
+- name: GetBalanceResponse
+  property_count: 2
+  slug: dpf-it-com-get-balance-response
+- name: GetConnectionsResponse
+  property_count: 2
+  slug: dpf-it-com-get-connections-response
 - name: Get Status Response (queried by jobId)
   property_count: 2
   slug: dpf-it-com-get-status-by-job-id-response
 - name: Get Status Response (queried by specId)
   property_count: 2
   slug: dpf-it-com-get-status-by-spec-id-response
+- name: GetTriggersResponse
+  property_count: 2
+  slug: dpf-it-com-get-triggers-response
+- name: GetWorkspacesResponse
+  property_count: 2
+  slug: dpf-it-com-get-workspaces-response
+- name: ListBytesAccessedResponse
+  property_count: 2
+  slug: dpf-it-com-list-bytes-accessed-response
+- name: List Maintenance Runs
+  property_count: 9
+  slug: dpf-it-com-list-maintenance-runs-request
+- name: ListProcessedFilesRequest
+  property_count: 10
+  slug: dpf-it-com-list-processed-files-request
+- name: ListQueriesResponse
+  property_count: 2
+  slug: dpf-it-com-list-queries-response
+- name: LoginRequest
+  property_count: 2
+  slug: dpf-it-com-login-request
+- name: LoginResponse
+  property_count: 2
+  slug: dpf-it-com-login-response
+- name: ModifySubscriptionResponse
+  property_count: 2
+  slug: dpf-it-com-modify-subscription-response
+- name: PurchaseCreditsResponse
+  property_count: 2
+  slug: dpf-it-com-purchase-credits-response
 - name: QueryResponse
   property_count: 2
   slug: dpf-it-com-query-response
+- name: RefreshTokenResponse
+  property_count: 2
+  slug: dpf-it-com-refresh-token-response
+- name: RegisterRequest
+  property_count: 5
+  slug: dpf-it-com-register-request
+- name: RegisterResponse
+  property_count: 2
+  slug: dpf-it-com-register-response
+- name: ResetPasswordRequest
+  property_count: 3
+  slug: dpf-it-com-reset-password-request
+- name: SetNotificationPreferenceRequest
+  property_count: 4
+  slug: dpf-it-com-set-notification-preference-request
+- name: TestConnectionResponse
+  property_count: 2
+  slug: dpf-it-com-test-connection-response
 - name: Update Spec
   property_count: 16
   slug: dpf-it-com-update-spec-request
+- name: UpdateTriggerRequest
+  property_count: 11
+  slug: dpf-it-com-update-trigger-request
+- name: VerifyOtpRequest
+  property_count: 2
+  slug: dpf-it-com-verify-otp-request
 jsonld:
 - class_count: 100
   name: Dpf It Com Context
@@ -249,7 +354,7 @@ modified: '2026-11-05'
 name: DPF
 nav: Providers
 network: true
-overview: 'DPF publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Authentication API, Connections API, and 8 more. Tagged areas include Data, Artificial Intelligence, ETL, Apache Iceberg, and Platform.
+overview: 'DPF publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account API, Authentication API, Connections API, and 8 more. Tagged areas include Data, Artificial Intelligence, ETL, Apache Iceberg, and Platform.
 
 
   The DPF catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -257,7 +362,7 @@ overview: 'DPF publishes 11 API contracts indexed on the [APIs.io](https://apis.
 
   DPF''s developer surface includes API reference, authentication, documentation, pricing, and 18 more developer resources.'
 plans:
-- name: Dpf It Com Plans Pricing
+- name: DPF Plans Pricing
   plan_count: 4
   slug: dpf-it-com-plans-pricing
 random_paper: 8
@@ -276,21 +381,40 @@ rules:
   slug: dpf-it-com-rules
 score:
   band: developing
-  composite: 47.0
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 47.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.94
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 74.8
+    artifact_dirs: 25
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 65.3
+    contract_quality: 71.5
     developer_ergonomics: 30.4
-    discoverability: 65.0
+    discoverability: 75.0
     operational_transparency: 0.0
+  previous_composite: 46.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -310,20 +434,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Dpf It Com Authentication
+  name: DPF Authentication
   slug: dpf-it-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dpf It Com Domain Security
+  name: DPF Domain Security
   slug: dpf-it-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.6
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Hp Agentic Access
+  name: HP Agentic Access
   operation_count: 6
   slug: hp-agentic-access
   summary_line: 6 operations · 2 acting
@@ -52,8 +56,8 @@ apis:
   description: Device analytics operations
   name: HP Analytics API
   slug: hp-analytics-api
-- baseURL: https://daas.api.hp.com
-  baseurl_source: declared
+- baseURL: https://printos.api.hp.com
+  baseurl_source: contract
   description: Print device management operations
   name: HP Devices API
   slug: hp-devices-api
@@ -126,12 +130,32 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://developers.hp.com/
+- group: commercial
+  href: https://artifacts.apis.io/hp/terms/hp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hp/privacy/hp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hp/eligibility/hp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hp-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hp/data-license/hp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hp-data-license.yml
 created: '2026-03-21'
 description: HP Inc. is a global technology company that provides personal computing devices, printers, 3D printing solutions, hyperscale computing solutions, and related supplies, services, and software.
 finops:
 - has_sources: true
   method: generated
-  name: Hp Finops
+  name: HP Finops
   primary_unit: ''
   service_category: Device Management & Industrial Printing
   slug: hp-finops
@@ -142,12 +166,12 @@ modified: '2026-05-19'
 name: HP
 nav: Providers
 network: true
-overview: 'HP publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Analytics API, Devices API, and Incidents API. Tagged areas include Computer Hardware, Device Management, Printing, Technology, and Fortune 100.
+overview: 'HP publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Analytics API, Devices API, and Incidents API. Tagged areas include Computer Hardware, Device Management, Printing, Technology, and Fortune 100.
 
 
   The HP catalog on APIs.io includes 1 Spectral governance ruleset.'
 plans:
-- name: Hp Plans Pricing
+- name: HP Plans Pricing
   plan_count: 3
   slug: hp-plans-pricing
 press:
@@ -166,10 +190,10 @@ press:
 - date: ''
   title: HP acquires Humane Platform and team for $116M
   url: https://www.facebook.com/groups/AIUGM/posts/4020109041603394/
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 2
-  name: Hp Rate Limits
+  name: HP Rate Limits
   slug: hp-rate-limits
 rules:
 - authorship: generated
@@ -185,24 +209,47 @@ rules:
     warn: 1
   slug: hp-rules
 score:
-  band: emerging
-  composite: 24.8
+  band: thin
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.28
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 46.1
+    contract_quality: 52.2
     developer_ergonomics: 19.0
     discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 25.4
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     contracts:
@@ -216,8 +263,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -225,11 +272,11 @@ score:
 screenshot: https://apis.io/screenshots/hp/hp-2026-06-20T182854.png
 security:
 - kind: domain-security
-  name: Hp Domain Security
+  name: HP Domain Security
   slug: hp-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Hp Vulnerability Disclosure
+  name: HP Vulnerability Disclosure
   slug: hp-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: hp

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Standards-based on-device programmability in the PICOS network operating system. RESTCONF (RFC 8040) exposes OPTIONS/HEAD/GET/POST/PATCH/PUT/DELETE over YANG-modelled configuration and state at /restc
@@ -242,6 +246,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/pica8/terms/pica8-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pica8-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pica8/privacy/pica8-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pica8-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pica8/eligibility/pica8-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pica8-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/pica8/data-license/pica8-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pica8-data-license.yml
 created: '2026-08-26'
 description: 'Pica8 is a Palo Alto, California open-networking software company, first to market with a commercial SDN network operating system in 2012. It publishes PICOS, a Debian-Linux-based network operating system that runs on third-party white-box and brite-box switches (Edgecore, UfiSpace, FS and others), and AmpCon, a centralized controller that automates zero-touch provisioning, configuration templating, image upgrade, licensing and Ansible playbook execution across a fleet of PICOS switches. PICOS exposes standards-based programmatic interfaces on the device itself - RESTCONF over YANG-modelled datastores, NETCONF with get/get-config/get-schema/edit-config, gNMI-over-gRPC streaming telemetry, sFlow v5, OpenFlow 1.3/1.4 and OVSDB in CrossFlow mode - while AmpCon exposes a JWT-authenticated JSON REST API covering templates, global and per-switch configuration, backup and rollback, switch lifecycle (stage/import/DECOM/RMA/upgrade), grouping, licensing, settings and Ansible playbooks
   and jobs. Both are customer-deployed: there is no Pica8-hosted API endpoint, so every base URL is the operator''s own controller or switch address.'
@@ -251,18 +275,18 @@ modified: '2026-09-16'
 name: Pica8
 nav: Providers
 network: true
-overview: 'Pica8 publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Backup API, Configuration API, Configuration File API, and 9 more. Tagged areas include Networking, Open Networking, Software Defined Networking, Network Automation, and Network Operating System.
+overview: 'Pica8 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Backup API, Configuration API, Configuration File API, and 9 more. Tagged areas include Networking, Open Networking, Software Defined Networking, Network Automation, and Network Operating System.
 
 
   The Pica8 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pica8''s developer surface includes documentation, API reference, support, engineering blog, authentication, changelog, CLI, and 24 more developer resources.'
+  Pica8''s developer surface includes documentation, API reference, support, engineering blog, authentication, changelog, CLI, and 28 more developer resources.'
 plans:
 - name: Pica8 Plans Pricing
   plan_count: 0
   slug: pica8-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Pica8 Rate Limits
@@ -282,9 +306,26 @@ rules:
   slug: pica8-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 35.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.71
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -292,13 +333,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 13.3
+    contract_quality: 15.0
     developer_ergonomics: 54.2
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 36.5
+    operational_transparency: 19.0
+  previous_composite: 38.7
   provenance:
     conformance: first-party
     contracts:
@@ -313,9 +354,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -345,7 +386,7 @@ tags:
 - Software Defined Networking
 - Network Automation
 - Network Operating System
-- white-box-switching
+- White Box Switching
 - Network Management
 - Campus Networking
 - Data Center Networking

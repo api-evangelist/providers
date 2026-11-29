@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -52,36 +56,143 @@ apis:
   baseurl_source: declared
   description: The Cart API from Loop Returns — 2 operation(s) for cart.
   name: Loop Returns Cart API
+  phrasing_intents:
+  - id: createCart
+    intent: Create a cart with product variants
+    question: How do I start a new cart for a customer?
+  - id: getCart
+    intent: Get a cart by token
+    question: What's in a customer's cart?
+  - id: updateCart
+    intent: Replace a cart's contents
+    question: How do I change what's in a cart?
+  - id: deleteCart
+    intent: Delete a cart
+    question: How do I clear a customer's cart?
+  phrasing_ops: 4
   slug: loop-returns-cart-api
 - baseURL: https://api.loopreturns.com
   baseurl_source: declared
   description: The Destinations API from Loop Returns — 2 operation(s) for destinations.
   name: Loop Returns Destinations API
+  phrasing_intents:
+  - id: getAllDestinations
+    intent: List return destinations
+    question: Which warehouses and donation centers can I send returns to?
+  - id: createDestination
+    intent: Create a return destination
+    question: How do I add a new warehouse for returns?
+  - id: getDestinationDetails
+    intent: Get a return destination
+    question: What address and status does a specific return destination have?
+  - id: updateDestination
+    intent: Update a return destination
+    question: How do I change the address of an existing return destination?
+  - id: deleteDestination
+    intent: Delete a return destination
+    question: How do I remove a warehouse from my return destinations?
+  phrasing_ops: 5
   slug: loop-returns-destinations-api
 - baseURL: https://api.loopreturns.com
   baseurl_source: declared
   description: The Fraud Reports API from Loop Returns — 1 operation(s) for fraud reports.
   name: Loop Returns Fraud Reports API
+  phrasing_intents:
+  - id: createFraudReport
+    intent: Flag a return as fraudulent
+    question: How do I mark a return as fraudulent?
+  phrasing_ops: 1
   slug: loop-returns-fraud-reports-api
 - baseURL: https://api.loopreturns.com
   baseurl_source: declared
   description: The Label Requests API from Loop Returns — 6 operation(s) for label requests.
   name: Loop Returns Label Requests API
+  phrasing_intents:
+  - id: list-label-requests
+    intent: List return label requests
+    question: Which return label requests have been created recently?
+  - id: get-label-request
+    intent: Get a return label request
+    question: What carrier and tracking number does a label request have?
+  - id: create-label-request-error
+    intent: Report an error generating a label
+    question: How do I tell Loop about a problem generating a label?
+  - id: create-label-request-label
+    intent: Create a label for a label request
+    question: How do I record the tracking number and carrier of a label?
+  - id: update-label-status
+    intent: Update a label's status
+    question: How do I mark a label as shipped or voided?
+  - id: generate-label
+    intent: Queue label generation for a return
+    question: How do I trigger label generation for a return?
+  phrasing_ops: 6
   slug: loop-returns-label-requests-api
 - baseURL: https://api.loopreturns.com
   baseurl_source: declared
   description: The Programmatic Webhooks API from Loop Returns — 2 operation(s) for programmatic webhooks.
   name: Loop Returns Programmatic Webhooks API
+  phrasing_intents:
+  - id: getWebhooks
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions exist on my account?
+  - id: createWebhook
+    intent: Create a webhook subscription
+    question: How do I subscribe a URL to a topic and trigger?
+  - id: deleteWebhook
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from firing?
+  - id: updateWebhook
+    intent: Update a webhook subscription
+    question: Can I change the URL or trigger of an existing webhook?
+  phrasing_ops: 4
   slug: loop-returns-programmatic-webhooks-api
 - baseURL: https://api.loopreturns.com
   baseurl_source: declared
   description: The Return Actions API from Loop Returns — 9 operation(s) for return actions.
   name: Loop Returns Return Actions API
+  phrasing_intents:
+  - id: processReturn
+    intent: Process a return
+    question: How do I process a return so its outcomes like exchanges or gift cards are fulfilled?
+  - id: removeLineItems
+    intent: Remove line items from a return
+    question: How do I remove a line item from a return and process it?
+  - id: cancelReturn
+    intent: Cancel a return
+    question: How do I cancel a return so the customer can return the same items again?
+  - id: flagReturn
+    intent: Flag a return for review
+    question: How do I flag a return so it gets reviewed by a human?
+  - id: closeReturn
+    intent: Close a return
+    question: How do I close a return without fulfilling its exchanges or gift cards?
+  - id: getReturnNotes
+    intent: Get notes on a return
+    question: What notes have been added to a specific return?
+  - id: createReturnNote
+    intent: Add a note to a return
+    question: How do I add a note to a return?
+  - id: createReturnDeepLink
+    intent: Create a return link for a customer
+    question: How do I generate a link a customer can use to start a return?
+  phrasing_ops: 9
   slug: loop-returns-return-actions-api
 - baseURL: https://api.loopreturns.com
   baseurl_source: declared
   description: The Return Data API from Loop Returns — 3 operation(s) for return data.
   name: Loop Returns Return Data API
+  phrasing_intents:
+  - id: getDetailedReturnsList
+    intent: List returns created in a date range
+    question: Which returns were created between two dates?
+  - id: getReturnDetails
+    intent: Get a return's details
+    question: What are the details of a specific return?
+  - id: getAdvancedShippingNotice
+    intent: Get the ASN report for a date range
+    question: Which packages shipped in a given timeframe?
+  phrasing_ops: 3
   slug: loop-returns-return-data-api
 artifact_total: 38
 collections:
@@ -227,6 +338,11 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/loop-returns-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/loop-returns/compliance/loop-returns-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/loop-returns-compliance.yml
 created: '2026-06-12'
 description: Loop Returns is an AI-powered post-purchase operations platform built for e-commerce retention that unites tracking, returns, exchanges, fraud prevention, and shipping into a single platform. Originally built for Shopify, Loop now supports all e-commerce platforms and enables brands to transform returns into revenue-retaining exchanges. The platform provides a REST API for creating return authorizations, tracking return status, managing exchange workflows, generating labels, and triggering refunds. Developers can also configure programmatic webhooks to receive real-time event notifications for returns, shipments, labels, and gift cards. API access is gated by scoped API keys passed via the X-Authorization header, with OAuth 2.0 required for the Label and Webhooks APIs.
 examples:
@@ -268,13 +384,13 @@ modified: '2026-06-12'
 name: Loop Returns
 nav: Providers
 network: true
-overview: 'Loop Returns publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cart API, Destinations API, Fraud Reports API, and 4 more. Tagged areas include Returns, E-Commerce, Refunds, Shipping, and Post-Purchase.
+overview: 'Loop Returns publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Cart API, Destinations API, Fraud Reports API, and 4 more. Tagged areas include Returns, E-Commerce, Refunds, Shipping, and Post-Purchase.
 
 
   The Loop Returns catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Loop Returns'' developer surface includes authentication, documentation, pricing, engineering blog, changelog, and 17 more developer resources.'
+  Loop Returns'' developer surface includes authentication, documentation, pricing, engineering blog, changelog, and 18 more developer resources.'
 plans:
 - name: Loop Returns Plans Pricing
   plan_count: 3
@@ -282,7 +398,7 @@ plans:
 - name: Loop Returns Price Estimates
   plan_count: 0
   slug: loop-returns-price-estimates
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Loop Returns Rate Limits
@@ -306,9 +422,26 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: developing
-  composite: 50.0
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.09
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
@@ -316,13 +449,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 23.5
-    contract_quality: 62.6
+    contract_quality: 71.2
     developer_ergonomics: 29.8
-    discoverability: 71.4
-    operational_transparency: 39.5
-  previous_composite: 50.0
+    discoverability: 78.6
+    operational_transparency: 42.9
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     contracts:
@@ -335,9 +468,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

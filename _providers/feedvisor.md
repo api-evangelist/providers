@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Feedvisor's External API for exporting configuration reports and importing pricing/repricing feeds. OAuth2 client-credentials auth; asynchronous report/feed jobs are submitted then polled by request_i
@@ -93,6 +97,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/feedvisor-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/feedvisor/terms/feedvisor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/feedvisor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/feedvisor/privacy/feedvisor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/feedvisor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/feedvisor/eligibility/feedvisor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/feedvisor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/feedvisor/ai-preferences/feedvisor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/feedvisor-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/feedvisor/data-license/feedvisor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/feedvisor-data-license.yml
 created: '2026-07-17'
 description: Feedvisor is an AI-powered agentic commerce platform for brands and large sellers on Amazon, unifying advertising optimization, dynamic pricing, and competitive market intelligence in a single system. Its Agentis platform and ProductSphere pricing technology apply machine learning to manage Buy Box share, sponsored-ads spend (TACoS), and margin across an $8B+ GMV base. Feedvisor also exposes an External API secured with OAuth2 client-credentials for exporting configuration reports and importing pricing and repricing feeds programmatically, letting brands automate listing and repricing operations.
 image: https://feedvisor.com/wp-content/uploads/2026/02/Feedvisor_Wordmark_G_RGB-square-200x200-1.png
@@ -104,13 +133,24 @@ network: true
 overview: 'Feedvisor is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Amazon, E-Commerce, Retail, and Advertising.
 
 
-  Feedvisor''s developer surface includes engineering blog, support, authentication, and 8 more developer resources.'
-random_paper: 7
+  Feedvisor''s developer surface includes engineering blog, support, authentication, and 13 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 17.4
+  composite: 19.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 20.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.9
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -118,21 +158,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 17.4
+    operational_transparency: 4.8
+  previous_composite: 19.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

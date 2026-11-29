@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 13
   human_in_the_loop: 0
-  name: Swift Agentic Access
-  operation_count: 22
+  name: SWIFT Agentic Access
+  operation_count: 119
   slug: swift-agentic-access
-  summary_line: 22 operations
+  summary_line: 119 operations · 13 acting
 api_count: 7
 apis:
 - baseURL: https://api.swift.com/swift-preval/v2
@@ -99,21 +103,25 @@ apis:
   slug: swift-ibans-api
 - baseURL: https://virtserver.swaggerhub.com/SWIFT-API/corporate-to_bank_account_balance_information/1.0.9
   baseurl_source: declared
+  conformant_ops: 1
   description: The Account Information API from SWIFT — 3 operation(s) for account information.
   name: SWIFT Account Information API
   slug: swift-account-information-api
 - baseURL: https://virtserver.swaggerhub.com/SWIFT-API/Swift-Messaging/2.0.0
   baseurl_source: declared
+  conformant_ops: 2
   description: The distributions API from SWIFT — 4 operation(s) for distributions.
   name: SWIFT Distributions API
   slug: swift-distributions-api
 - baseURL: https://virtserver.swaggerhub.com/SWIFT-API/Swift-Messaging/2.0.0
   baseurl_source: declared
+  conformant_ops: 3
   description: The fileact API from SWIFT — 10 operation(s) for fileact.
   name: SWIFT Fileact API
   slug: swift-fileact-api
 - baseURL: https://virtserver.swaggerhub.com/SWIFT-API/Swift-Messaging/2.0.0
   baseurl_source: declared
+  conformant_ops: 6
   description: The fin API from SWIFT — 13 operation(s) for fin.
   name: SWIFT Fin API
   slug: swift-fin-api
@@ -134,6 +142,7 @@ apis:
   slug: swift-iban-national-ids-api
 - baseURL: https://virtserver.swaggerhub.com/SWIFT-API/Swift-Messaging/2.0.0
   baseurl_source: declared
+  conformant_ops: 6
   description: The interact API from SWIFT — 13 operation(s) for interact.
   name: SWIFT Interact API
   slug: swift-interact-api
@@ -152,7 +161,7 @@ apis:
   description: Payment Transactions - Updating the Status of a gCCT Payment Transaction
   name: SWIFT Status Confirmations API
   slug: swift-status-confirmations-api
-artifact_total: 93
+artifact_total: 95
 collections:
 - collection_type: postman
   name: SWIFT SwiftRef Account Numbers API
@@ -403,19 +412,24 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/swiftinc/api-sample-code
+- group: operate
+  href: https://artifacts.apis.io/swift/deprecation/swift-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/swift-deprecation-policy.yml
 created: '2025-02-06'
 description: SWIFT (Society for Worldwide Interbank Financial Telecommunication) is a global member-owned cooperative providing secure financial messaging services and reference data to financial institutions worldwide. SWIFT offers REST APIs for cross-border payment tracking (GPI), payment pre-validation, reference data lookup (SwiftRef), transaction screening, instant payments, and more. APIs use OAuth 2.0 authentication and are documented using OpenAPI 3.0.
 examples:
 - key_count: 4
-  name: Swift Get Bic Details Example
+  name: SWIFT Get Bic Details Example
   slug: swift-get-bic-details-example
 - key_count: 4
-  name: Swift Validate Iban Example
+  name: SWIFT Validate Iban Example
   slug: swift-validate-iban-example
 finops:
 - has_sources: true
   method: generated
-  name: Swift Finops
+  name: SWIFT Finops
   primary_unit: ''
   service_category: Financial Messaging & Cross-Border Payments
   slug: swift-finops
@@ -428,6 +442,9 @@ json_schemas:
 - name: AccountVerificationRequest
   property_count: 9
   slug: swift-account-verification-request
+- name: BbanElements
+  property_count: 1
+  slug: swift-bban-elements
 - name: BicDetails
   property_count: 7
   slug: swift-bic-details
@@ -467,6 +484,9 @@ json_schemas:
 - name: IbanDetails
   property_count: 5
   slug: swift-iban-details
+- name: IbanOfBban
+  property_count: 1
+  slug: swift-iban-of-bban
 - name: SWIFT IBAN
   property_count: 6
   slug: swift-iban
@@ -531,7 +551,7 @@ json_schemas:
   property_count: 3
   slug: swift-validity-result
 json_structures:
-- name: Swift Bic Structure
+- name: SWIFT Bic Structure
   property_count: 0
   slug: swift-bic-structure
 jsonld:
@@ -544,21 +564,21 @@ modified: '2026-11-05'
 name: SWIFT
 nav: Providers
 network: true
-overview: 'SWIFT publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Payment Pre-validation API, Account Numbers API, BBANs API, and 18 more. Tagged areas include Banking, Cross-Border Payments, Financial Messaging, Financial Services, and GPI.
+overview: 'SWIFT publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Payment Pre-validation API, Account Numbers API, BBANs API, and 18 more. Tagged areas include Banking, Cross-Border Payments, Financial Messaging, Financial Services, and GPI.
 
 
   The SWIFT catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SWIFT''s developer surface includes changelog, sandbox, documentation, authentication, API reference, support, and 37 more developer resources.'
+  SWIFT''s developer surface includes changelog, sandbox, documentation, authentication, API reference, support, and 38 more developer resources.'
 plans:
-- name: Swift Plans Pricing
+- name: SWIFT Plans Pricing
   plan_count: 0
   slug: swift-plans-pricing
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Swift Rate Limits
+  name: SWIFT Rate Limits
   slug: swift-rate-limits
 rules:
 - authorship: generated
@@ -585,29 +605,46 @@ rules:
     warn: 7
   slug: swift-rules
 scopes:
-- name: Swift Scopes
+- name: SWIFT Scopes
   scope_count: 2
   slug: swift-scopes
   summary_line: 2 scopes · password/clientCredentials
 score:
   band: developing
-  composite: 44.0
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 20.4
+      score: 25.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.06
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 43
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.9
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 19.1
     contract_governance: 22.0
-    contract_quality: 66.3
-    developer_ergonomics: 41.1
-    discoverability: 62.5
-    operational_transparency: 42.1
-  previous_composite: 34.1
+    contract_quality: 72.6
+    developer_ergonomics: 53.0
+    discoverability: 69.6
+    operational_transparency: 45.2
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -623,22 +660,21 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 29.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 25.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/swift/swift-2026-06-20T194804.png
 security:
 - kind: authentication
-  name: Swift Authentication
+  name: SWIFT Authentication
   slug: swift-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Swift Domain Security
+  name: SWIFT Domain Security
   slug: swift-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 6

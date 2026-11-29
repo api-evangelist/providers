@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,68 +20,74 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 12
   human_in_the_loop: 0
-  name: Bitoasis Agentic Access
-  operation_count: 23
+  name: BitOasis Agentic Access
+  operation_count: 47
   slug: bitoasis-agentic-access
-  summary_line: 23 operations · 6 acting
-api_count: 2
+  summary_line: 47 operations · 12 acting
+api_count: 1
 apis:
 - baseURL: https://api.bitoasis.net/v1
   baseurl_source: declared
-  description: Authenticated account balances and registered banks.
-  name: BitOasis Account API
-  slug: bitoasis-account-api
-- baseURL: https://api.bitoasis.net/v1
-  baseurl_source: declared
-  description: Digital-asset deposit history and address generation.
-  name: BitOasis Coin Deposits API
-  slug: bitoasis-coin-deposits-api
-- baseURL: https://api.bitoasis.net/v1
-  baseurl_source: declared
-  description: Digital-asset withdrawal history, fees, and creation.
-  name: BitOasis Coin Withdrawals API
-  slug: bitoasis-coin-withdrawals-api
-- baseURL: https://api.bitoasis.net/v1
-  baseurl_source: declared
-  description: Fiat deposit history.
-  name: BitOasis Fiat Deposits API
-  slug: bitoasis-fiat-deposits-api
-- baseURL: https://api.bitoasis.net/v1
-  baseurl_source: declared
-  description: Fiat withdrawal history, creation, and cancellation.
-  name: BitOasis Fiat Withdrawals API
-  slug: bitoasis-fiat-withdrawals-api
-- baseURL: https://api.bitoasis.net/v1
-  baseurl_source: declared
+  conformant_ops: 0
   description: Public market data endpoints (no authentication required).
   name: BitOasis Market Data API
   slug: bitoasis-market-data-api
-- baseURL: https://api.bitoasis.net/v1
+- baseURL: https://api.bitoasis.net/v1/
   baseurl_source: declared
-  description: Place, cancel, and read Pro exchange orders.
-  name: BitOasis Orders API
-  slug: bitoasis-orders-api
+  description: The Accounts API from BitOasis — 1 operation(s) for accounts.
+  name: BitOasis Accounts API
+  slug: bitoasis-accounts-api
+- baseURL: https://api.bitoasis.net/v1/
+  baseurl_source: declared
+  description: The Banks API from BitOasis — 1 operation(s) for banks.
+  name: BitOasis Banks API
+  slug: bitoasis-banks-api
+- baseURL: https://api.bitoasis.net/v1/
+  baseurl_source: declared
+  description: The Deposit API from BitOasis — 5 operation(s) for deposit.
+  name: BitOasis Deposit API
+  slug: bitoasis-deposit-api
+- baseURL: https://api.bitoasis.net/v1/
+  baseurl_source: declared
+  description: All API calls can generate those error responses bellow.
+  name: BitOasis Error responses API
+  slug: bitoasis-error-responses-api
+- baseURL: https://api.bitoasis.net/v1/
+  baseurl_source: declared
+  description: The Order API from BitOasis — 4 operation(s) for order.
+  name: BitOasis Order API
+  slug: bitoasis-order-api
+- baseURL: https://api.bitoasis.net/v1/
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Withdrawal API from BitOasis — 7 operation(s) for withdrawal.
+  name: BitOasis Withdrawal API
+  slug: bitoasis-withdrawal-api
 artifact_total: 21
 collections:
 - collection_type: open
@@ -229,6 +235,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/bitoasis-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitoasis/terms/bitoasis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bitoasis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bitoasis/privacy/bitoasis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitoasis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bitoasis/compliance/bitoasis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bitoasis-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bitoasis/eligibility/bitoasis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bitoasis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bitoasis/ai-preferences/bitoasis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bitoasis-ai-preferences.yml
 created: '2026-07-17'
 description: BitOasis is a Middle East and North Africa (MENA) cryptocurrency exchange, licensed as a Virtual Asset Service Provider by Dubai's Virtual Assets Regulatory Authority (VARA). It lets customers buy, sell, and trade Bitcoin, Ether, XRP, and other digital assets against the UAE Dirham (AED) and other fiat currencies. BitOasis exposes a public v1 Exchange REST API (https://api.bitoasis.net/v1) covering market data (markets, tickers, order books, trades) and authenticated account operations (balances, banks, Pro order placement and cancellation, and crypto and fiat deposits and withdrawals), authenticated with a Bearer API token. BitOasis also publishes an official open-source MCP server (bitoasis-mcp) that exposes the exchange as 23 tools for AI agents, over stdio or a hosted SSE endpoint. Originally added to the API Evangelist network as a pantera-capital portfolio lead, this profile has been enriched from BitOasis' first-party public developer surface.
 image: https://bitoasis.net/favicon.ico
@@ -241,14 +272,14 @@ modified: '2026-10-06'
 name: BitOasis
 nav: Providers
 network: true
-overview: 'BitOasis publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Coin Deposits API, Coin Withdrawals API, and 4 more. Tagged areas include Company, Cryptocurrency, Exchange, Trading, and Digital Assets.
+overview: 'BitOasis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Market Data API, Accounts API, Banks API, and 4 more. Tagged areas include Company, Cryptocurrency, Exchange, Trading, and Digital Assets.
 
 
   The BitOasis catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BitOasis'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 20 more developer resources.'
-random_paper: 22
+  BitOasis'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 25 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -264,36 +295,59 @@ rules:
   slug: bitoasis-rules
 score:
   band: thin
-  composite: 31.9
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 20.6
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.7
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 26.2
+    contract_quality: 31.3
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - mena
-  previous_composite: 29.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 15
-      marker_coverage: 100.0
-      total: 21
+      derived: 8
+      marker_coverage: 53.3
+      total: 15
     mcp: first-party
     skills: derived
   regulatory:
@@ -301,9 +355,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 20.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -311,11 +365,11 @@ score:
 screenshot: https://apis.io/screenshots/bitoasis/bitoasis-2026-07-25T203200.png
 security:
 - kind: authentication
-  name: Bitoasis Authentication
+  name: BitOasis Authentication
   slug: bitoasis-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Bitoasis Domain Security
+  name: BitOasis Domain Security
   slug: bitoasis-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

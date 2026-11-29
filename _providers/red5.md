@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 18
-  human_in_the_loop: 1
+- acting_count: 16
+  human_in_the_loop: 0
   name: Red5 Agentic Access
-  operation_count: 35
+  operation_count: 26
   slug: red5-agentic-access
-  summary_line: 35 operations · 18 acting · 1 human-in-the-loop
+  summary_line: 26 operations · 16 acting
 api_count: 3
 apis:
 - baseURL: https://{streamManagerDomain}/as/v1
@@ -71,51 +75,149 @@ apis:
   baseurl_source: declared
   description: Node metrics, system info, and autoscaling management
   name: Red5 Admin API
+  phrasing_intents:
+  - id: listNodeGroups
+    intent: List node groups
+    question: Which node groups are configured for autoscaling in my cluster?
+  - id: listNodes
+    intent: List nodes in a node group
+    question: Which streaming nodes are active in a given node group?
+  - id: getSystemInfo
+    intent: Get Stream Manager system info
+    question: What version and Java runtime is my Stream Manager running?
+  phrasing_ops: 3
   slug: red5-admin-api
 - baseURL: http://{host}:5080
   baseurl_source: declared
   description: Restream recorded FLV or MP4 files as pseudo-live streams
   name: Red5 File Restreamer API
+  phrasing_intents:
+  - id: createFileRestreamProvision
+    intent: Restream a recorded file as pseudo-live
+    question: How do I broadcast a recorded FLV or MP4 file as a pseudo-live stream?
+  - id: deleteFileRestreamProvision
+    intent: Stop and remove a file restream
+    question: How do I stop broadcasting a recorded file as pseudo-live?
+  phrasing_ops: 2
   slug: red5-file-restreamer-api
 - baseURL: http://{host}:5080
   baseurl_source: declared
   description: Image overlay management for mixer sessions
   name: Red5 Images API
+  phrasing_intents:
+  - id: addImageOverlay
+    intent: Add a logo or watermark to a mixer
+    question: How do I put a logo in the corner of a live stream?
+  - id: removeImageOverlay
+    intent: Remove an image overlay from a mixer
+    question: How do I take a watermark off a live stream?
+  phrasing_ops: 2
   slug: red5-images-api
 - baseURL: http://{host}:5080
   baseurl_source: declared
   description: Input stream management for mixer sessions
   name: Red5 Inputs API
+  phrasing_intents:
+  - id: listMixerInputs
+    intent: List inputs on a brew mixer
+    question: Which live streams are currently connected to my brew mixer?
+  - id: addMixerInput
+    intent: Add a stream to a brew mixer
+    question: How do I add a live stream to my brew mixer?
+  - id: updateMixerInput
+    intent: Move or resize a mixer input
+    question: Can I move an existing stream on my brew mixer?
+  - id: removeMixerInput
+    intent: Remove a stream from a brew mixer
+    question: How do I drop a stream from my brew mixer?
+  phrasing_ops: 4
   slug: red5-inputs-api
 - baseURL: http://{host}:5080
   baseurl_source: declared
   description: Mixer session lifecycle management
   name: Red5 Mixers API
+  phrasing_intents:
+  - id: listMixers
+    intent: List active brew mixer sessions
+    question: Which live video mixers are currently running on my Red5 Pro server?
+  - id: createMixer
+    intent: Create a brew mixer session
+    question: How do I combine several live streams into one mixed output stream?
+  - id: getMixer
+    intent: Get a brew mixer's details
+    question: What inputs and output settings does a specific brew mixer have?
+  - id: deleteMixer
+    intent: Delete a brew mixer session
+    question: How do I stop and tear down a brew mixer session?
+  phrasing_ops: 4
   slug: red5-mixers-api
 - baseURL: https://{streamManagerDomain}/as/v1
   baseurl_source: declared
   description: Stream provisioning, authentication, and configuration
   name: Red5 Provision API
+  phrasing_intents:
+  - id: getStreamProvision
+    intent: Get a stream's provisioning settings
+    question: What authentication and recording settings are configured for a stream?
+  - id: createStreamProvision
+    intent: Provision a stream with credentials and settings
+    question: How do I set up a stream with a username and password before publishing?
+  - id: deleteStreamProvision
+    intent: Delete a stream's provisioning settings
+    question: How do I clear the provisioning settings for a stream?
+  phrasing_ops: 3
   slug: red5-provision-api
 - baseURL: https://{streamManagerDomain}/as/v1
   baseurl_source: declared
   description: WHIP, WHEP, and WebSocket proxy endpoints
   name: Red5 Proxy API
+  phrasing_intents:
+  - id: whipPublish
+    intent: Publish a WebRTC stream through WHIP
+    question: How do I publish a live stream over WebRTC through the Stream Manager proxy?
+  - id: whepSubscribe
+    intent: Subscribe to a live stream over WHEP
+    question: How do I subscribe to a live stream over WebRTC through the Stream Manager proxy?
+  phrasing_ops: 2
   slug: red5-proxy-api
 - baseURL: http://{host}:5080
   baseurl_source: declared
   description: Configure RTMP and RTMPS push/pull restreaming
   name: Red5 RTMP Restreamer API
+  phrasing_intents:
+  - id: createRtmpProvision
+    intent: Push a live stream to RTMP destinations
+    question: How do I push a live stream to YouTube or Facebook Live?
+  - id: deleteRtmpProvision
+    intent: Stop pushing a stream to RTMP destinations
+    question: How do I stop retransmitting a stream to its RTMP destinations?
+  - id: createRtmpPullProvision
+    intent: Pull a live stream from an RTMP source
+    question: How do I pull a live stream from an external encoder and make it available locally?
+  phrasing_ops: 3
   slug: red5-rtmp-restreamer-api
 - baseURL: http://{host}:5080
   baseurl_source: declared
   description: Server-level restreamer plugin configuration
   name: Red5 Servlet Configuration API
+  phrasing_intents:
+  - id: getRestreamConfig
+    intent: Get the restreamer servlet configuration
+    question: What is the current server-level restreamer configuration?
+  phrasing_ops: 1
   slug: red5-servlet-configuration-api
 - baseURL: https://{streamManagerDomain}/as/v1
   baseurl_source: declared
   description: Live stream enumeration, statistics, and control
   name: Red5 Streams API
+  phrasing_intents:
+  - id: getPublishStreamEndpoint
+    intent: Get a publish endpoint for a stream
+    question: Which node should a broadcaster connect to for a stream?
+  - id: getSubscribeStreamEndpoint
+    intent: Get a subscribe endpoint for a stream
+    question: Where should a viewer connect to watch a stream?
+  phrasing_ops: 2
   slug: red5-streams-api
 - description: REST/JSON API embedded in the Red5 Pro media server providing server info/ping/statistics, applications, streams, recorded content (VOD), shared objects, client control, and log access. Base URL is in
   name: Red5 Pro Server API
@@ -442,6 +544,31 @@ common:
   title: ''
   type: ServiceLevelAgreement
   url: https://www.red5.net/legal/service-level-agreement/
+- group: commercial
+  href: https://artifacts.apis.io/red5/terms/red5-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/red5-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/red5/privacy/red5-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/red5-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/red5/compliance/red5-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/red5-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/red5/eligibility/red5-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/red5-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/red5/data-license/red5-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/red5-data-license.yml
 created: '2026-03-01'
 description: Red5 provides real-time streaming infrastructure for live video and audio delivery at scale. The Red5 Pro platform includes a media server, Stream Manager 2.0 for autoscaling cloud deployments, the Brew Mixer for composite stream production, a Restreamer for pushing live streams to social media and RTMP destinations, and WebRTC and native SDKs for browser and mobile integration. Red5 APIs enable programmatic management of streams, mixers, restreaming, cluster orchestration, and node monitoring. Use cases include live events, sports broadcasting, interactive video, gaming, surveillance, and enterprise communications requiring ultra-low latency streaming.
 examples:
@@ -481,13 +608,13 @@ modified: '2026-09-04'
 name: Red5
 nav: Providers
 network: true
-overview: 'Red5 publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Pro WebRTC SDK, Admin API, File Restreamer API, and 14 more. Tagged areas include Live Streaming, Media, Real-Time, RTMP, and Streaming.
+overview: 'Red5 publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Pro WebRTC SDK, Admin API, File Restreamer API, and 14 more. Tagged areas include Live Streaming, Media, Real-Time, RTMP, and Streaming.
 
 
   The Red5 catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Red5''s developer surface includes authentication, documentation, pricing, engineering blog, changelog, sandbox, code examples, and 49 more developer resources.'
+  Red5''s developer surface includes authentication, documentation, pricing, engineering blog, changelog, sandbox, code examples, and 54 more developer resources.'
 plans:
 - name: Red5 Plans Pricing
   plan_count: 8
@@ -495,7 +622,7 @@ plans:
 - name: Red5 Price Estimates
   plan_count: 0
   slug: red5-price-estimates
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Red5 Rate Limits
@@ -538,9 +665,26 @@ rules:
   slug: red5-rules
 score:
   band: strong
-  composite: 65.2
+  composite: 64.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.18
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 64.0
     catalog_earned_first_party: 12.0
     catalog_gap: 51.0
@@ -548,13 +692,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 58.7
+    contract_quality: 60.3
     developer_ergonomics: 78.6
     discoverability: 69.6
-    operational_transparency: 42.1
-  previous_composite: 65.2
+    operational_transparency: 45.2
+  previous_composite: 64.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -576,9 +720,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

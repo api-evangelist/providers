@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Stepzen Agentic Access
+  name: StepZen Agentic Access
   operation_count: 8
   slug: stepzen-agentic-access
   summary_line: 8 operations · 4 acting
@@ -154,12 +158,12 @@ created: '2026-03-16'
 description: StepZen (now IBM API Connect Essentials) is a GraphQL-as-a-Service platform that enables developers to build, deploy, and manage GraphQL APIs by connecting to multiple backends including REST APIs, SQL databases, NoSQL databases, GraphQL endpoints, and SOAP services. APIs are defined declaratively using GraphQL SDL with custom directives like @rest and @dbquery. StepZen runs a high-performance in-memory Golang GraphQL engine deployed on Kubernetes, optimizing queries at runtime for low latency and high throughput.
 examples:
 - key_count: 4
-  name: Stepzen List Endpoints Example
+  name: StepZen List Endpoints Example
   slug: stepzen-list-endpoints-example
 finops:
 - has_sources: false
   method: generated
-  name: Stepzen Finops
+  name: StepZen Finops
   primary_unit: request
   service_category: API
   slug: stepzen-finops
@@ -174,7 +178,7 @@ json_schemas:
   property_count: 7
   slug: stepzen-endpoint
 json_structures:
-- name: Stepzen Endpoint Structure
+- name: StepZen Endpoint Structure
   property_count: 0
   slug: stepzen-endpoint-structure
 jsonld:
@@ -187,7 +191,7 @@ modified: '2026-05-19'
 name: StepZen
 nav: Providers
 network: true
-overview: 'StepZen publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, API Keys API, Endpoints API, and 2 more. Tagged areas include Backend Integration, GraphQL, API Gateway, REST to GraphQL, and IBM.
+overview: 'StepZen publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, API Keys API, Endpoints API, and 2 more. Tagged areas include Backend Integration, GraphQL, API Gateway, REST to GraphQL, and IBM.
 
 
   The StepZen catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -195,13 +199,13 @@ overview: 'StepZen publishes 5 API contracts indexed on the [APIs.io](https://ap
 
   StepZen''s developer surface includes authentication, developer portal, documentation, and 11 more developer resources.'
 plans:
-- name: Stepzen Plans Pricing
+- name: StepZen Plans Pricing
   plan_count: 3
   slug: stepzen-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Stepzen Rate Limits
+  name: StepZen Rate Limits
   slug: stepzen-rate-limits
 rules:
 - authorship: generated
@@ -229,7 +233,24 @@ rules:
   slug: stepzen-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.39
   coverage:
     artifact_dirs: 21
     catalog_earned: 50.5
@@ -239,13 +260,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 55.6
+    contract_quality: 60.6
     developer_ergonomics: 32.1
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 30.1
+    operational_transparency: 11.9
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
     contracts:
@@ -258,20 +279,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 security:
 - kind: authentication
-  name: Stepzen Authentication
+  name: StepZen Authentication
   slug: stepzen-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Stepzen Domain Security
+  name: StepZen Domain Security
   slug: stepzen-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: stepzen

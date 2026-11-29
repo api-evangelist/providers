@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: OAI-PMH 2.0 metadata harvesting over Enlighten, the University of Glasgow's EPrints institutional repository of research outputs — journal articles, conference papers, books, book sections and theses.
@@ -186,17 +190,37 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/university-of-glasgow-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/university-of-glasgow/terms/university-of-glasgow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-glasgow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-glasgow/privacy/university-of-glasgow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-glasgow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-glasgow/eligibility/university-of-glasgow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-glasgow-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-glasgow/data-license/university-of-glasgow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-glasgow-data-license.yml
 created: '2026-06-03'
 description: 'The University of Glasgow is a public research university in Glasgow, Scotland, founded in 1451 and a member of the Russell Group. Its programmable footprint is entirely its own — no part of it was found to be a vendor''s contract running under the university''s name — but it is small, unadvertised and library-shaped rather than product-shaped. What the institution actually operates and runs itself, verified live on 2026-08-30, is the Enlighten repository estate on its own EPrints deployment: three OAI-PMH 2.0 endpoints (Publications, Research Data and Theses, the last of which was not previously catalogued) and an anonymous read REST interface over the same repositories that the university does not describe anywhere. Alongside them it operates a Shibboleth SAML 2.0 identity provider scoped gla.ac.uk and registered in the UK Access Management Federation, which by volume and maintenance is the institution''s largest machine-readable artifact and is a login federation rather
   than a data API. It mints its own DataCite DOIs under prefix 10.5525 and is Crossref member 21131. Two further surfaces are live on Glasgow hosts but run a third party''s contract — the self-hosted Moodle VLE''s LTI 1.3 platform endpoints and the library''s Innovative Interfaces Sierra API, both credentialed. Its discovery layer and its research guides are vendor tenancies on OCLC WorldCat and Springshare LibGuides, recorded here as tenant relationships and deliberately not credited to the university. There is no central developer portal, no API key issuance, no changelog, no status page and no developer support channel anywhere on gla.ac.uk.'
 examples:
 - key_count: 1
-  name: University Of Glasgow Moodle Lti Jwks Example
+  name: University of Glasgow Moodle Lti Jwks Example
   slug: university-of-glasgow-moodle-lti-jwks-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Glasgow Finops
+  name: University of Glasgow Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-glasgow-finops
@@ -212,21 +236,21 @@ modified: '2026-10-06'
 name: University of Glasgow
 nav: Providers
 network: true
-overview: 'University of Glasgow publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Repository API, and 7 more. Tagged areas include University, Higher Education, Education, United Kingdom, and Scotland.
+overview: 'University of Glasgow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Repository API, and 7 more. Tagged areas include University, Higher Education, Education, United Kingdom, and Scotland.
 
 
   The University of Glasgow catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Glasgow''s developer surface includes engineering blog, GitHub presence, support, authentication, and 23 more developer resources.'
+  University of Glasgow''s developer surface includes engineering blog, GitHub presence, support, authentication, and 27 more developer resources.'
 plans:
-- name: University Of Glasgow Plans Pricing
+- name: University of Glasgow Plans Pricing
   plan_count: 2
   slug: university-of-glasgow-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: University Of Glasgow Rate Limits
+  name: University of Glasgow Rate Limits
   slug: university-of-glasgow-rate-limits
 rules:
 - authorship: generated
@@ -242,10 +266,21 @@ rules:
     warn: 1
   slug: university-of-glasgow-rules
 score:
-  band: emerging
-  composite: 25.3
+  band: thin
+  composite: 26.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 26.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.65
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 48.5
     catalog_earned_first_party: 0.0
     catalog_gap: 66.5
@@ -253,12 +288,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 20.3
+    contract_quality: 22.1
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -267,7 +302,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 25.3
+  previous_composite: 26.7
   provenance:
     conformance: derived
     contracts:
@@ -280,9 +315,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -291,11 +326,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-glasgow/university-of-glasgow-2026-06-20T200152.png
 security:
 - kind: authentication
-  name: University Of Glasgow Authentication
+  name: University of Glasgow Authentication
   slug: university-of-glasgow-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Glasgow Domain Security
+  name: University of Glasgow Domain Security
   slug: university-of-glasgow-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: university-of-glasgow

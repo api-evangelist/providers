@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.novo.co
@@ -110,12 +114,17 @@ common:
   title: ''
   type: Documentation
   url: https://plaid.com/institutions/novo/
+- group: other
+  href: https://artifacts.apis.io/novo-bank/compliance/novo-bank-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/novo-bank-compliance.yml
 created: '2026-06-20'
 description: Novo is a U.S. business banking platform built for small businesses, freelancers, and self-employed professionals, offering a free business checking account, invoicing, reserves, AI-assisted bookkeeping, a business credit card, and funding. Banking services are provided by Middlesex Federal Savings, F.A. Novo does not publish a public self-service developer API; programmatic access to Novo account data is currently delivered through third-party aggregators (Plaid), and product integrations connect Novo accounts to tools like Stripe, Shopify, QuickBooks, Xero, Wise, and Square.
 finops:
 - has_sources: true
   method: generated
-  name: Novo Bank Finops
+  name: Novo Finops
   primary_unit: ''
   service_category: Financial Services
   slug: novo-bank-finops
@@ -126,24 +135,35 @@ modified: '2026-07-25'
 name: Novo
 nav: Providers
 network: true
-overview: 'Novo publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Accounts, Transactions, and Payments. Tagged areas include Banking, Business Banking, Fintech, Small Business, and Freelancers.
+overview: 'Novo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Accounts, Transactions, and Payments. Tagged areas include Banking, Business Banking, Fintech, Small Business, and Freelancers.
 
 
-  Novo''s developer surface includes documentation, engineering blog, and 9 more developer resources.'
+  Novo''s developer surface includes documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Novo Bank Plans Pricing
+- name: Novo Plans Pricing
   plan_count: 4
   slug: novo-bank-plans-pricing
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Novo Bank Rate Limits
+  name: Novo Rate Limits
   slug: novo-bank-rate-limits
 score:
   band: emerging
-  composite: 19.6
+  composite: 20.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.48
+      facet: regulatory
+      mean: 20.4
+      score: 3.9
+      weight: 0.15
+    base: 23.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.73
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -151,21 +171,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 32.1
+    contract_quality: 35.8
     developer_ergonomics: 19.0
-    discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 19.6
+    discoverability: 64.3
+    operational_transparency: 4.8
+  previous_composite: 20.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 8.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -174,11 +195,11 @@ score:
 screenshot: https://apis.io/screenshots/novo-bank/novo-bank-2026-06-20T190435.png
 security:
 - kind: domain-security
-  name: Novo Bank Domain Security
+  name: Novo Domain Security
   slug: novo-bank-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Novo Bank Trust Center
+  name: Novo Trust Center
   slug: novo-bank-trust-center
   summary_line: SOC 2
 slug: novo-bank

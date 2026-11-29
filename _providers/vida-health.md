@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -125,6 +129,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/vida-health_stock/
+- group: commercial
+  href: https://artifacts.apis.io/vida-health/terms/vida-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vida-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vida-health/privacy/vida-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vida-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vida-health/eligibility/vida-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vida-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vida-health/ai-preferences/vida-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vida-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vida-health/data-license/vida-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vida-health-data-license.yml
 coverage:
   checked: '2026-08-15'
   detail: 'Vida''s production API host api.vida.com is live but returns a uniform HTTP 401 ({"error": "Invalid or expired access token"}) on every path — including /openapi.json, /graphql, /mcp and the whole /.well-known/ tree, so even the anonymous OAuth discovery documents RFC 8414 and RFC 9728 require are behind the token wall — and there is no developer host at all (developer.vida.com, developers.vida.com and docs.vida.com have no DNS record); the Partners page advertises "streamlined integrations with existing healthcare ecosystems" and "smooth and secure data sharing" but publishes no reference, spec or standard, routing every technical question to a get-a-demo form.'
@@ -158,21 +187,32 @@ network: true
 overview: 'Vida Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Digital Health, and Virtual Care.
 
 
-  Vida Health''s developer surface includes engineering blog, support, signup flow, and 16 more developer resources.'
+  Vida Health''s developer surface includes engineering blog, support, signup flow, and 21 more developer resources.'
 plans:
 - name: Vida Health Plans Pricing
   plan_count: 0
   slug: vida-health-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Vida Health Rate Limits
   slug: vida-health-rate-limits
 score:
   band: emerging
-  composite: 18.2
+  composite: 19.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 12.1
+      score: 24.2
+      weight: 0.15
+    base: 17.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.18
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -180,12 +220,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -193,7 +233,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.2
+  previous_composite: 19.2
   provenance:
     conformance: first-party
   regulatory:
@@ -201,9 +241,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

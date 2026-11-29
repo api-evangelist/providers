@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Jaxa Agentic Access
+  name: JAXA Agentic Access
   operation_count: 3
   slug: jaxa-agentic-access
   summary_line: 3 operations
@@ -131,6 +135,11 @@ common:
   title: ''
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/jaxa/refs/heads/main/finops/finops.yml
+- group: other
+  href: https://artifacts.apis.io/jaxa/privacy/jaxa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jaxa-privacy-policy.yml
 created: '2026-06-13'
 description: Japan Aerospace Exploration Agency (JAXA) provides public APIs and data services for satellite Earth observation data, including GCOM/ALOS satellite imagery, global precipitation mapping, greenhouse gas monitoring, and scientific mission data from Japanese space programs.
 finops:
@@ -147,18 +156,18 @@ modified: '2026-09-16'
 name: JAXA
 nav: Providers
 network: true
-overview: 'JAXA publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including CSW API, WCS API, WMS API, and 5 more. Tagged areas include Space, Satellite, Earth Observation, Remote Sensing, and Geospatial.
+overview: 'JAXA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including CSW API, WCS API, WMS API, and 5 more. Tagged areas include Space, Satellite, Earth Observation, Remote Sensing, and Geospatial.
 
 
   The JAXA catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  JAXA''s developer surface includes developer portal, GitHub presence, and 8 more developer resources.'
+  JAXA''s developer surface includes developer portal, GitHub presence, and 9 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -177,10 +186,21 @@ rules:
     warn: 1
   slug: jaxa-rules
 score:
-  band: emerging
-  composite: 26.0
+  band: thin
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.48
+      facet: regulatory
+      mean: 13.2
+      score: 3.3
+      weight: 0.15
+    base: 28.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.08
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 43.5
     catalog_earned_first_party: 0.0
     catalog_gap: 71.5
@@ -188,12 +208,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 43.5
+    contract_quality: 50.0
     developer_ergonomics: 19.0
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -201,7 +221,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 26.0
+  previous_composite: 27.1
   provenance:
     agentic_access: derived
     contracts:
@@ -214,9 +234,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 8.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -225,7 +245,7 @@ score:
 screenshot: https://apis.io/screenshots/jaxa/jaxa-2026-06-20T183708.png
 security:
 - kind: domain-security
-  name: Jaxa Domain Security
+  name: JAXA Domain Security
   slug: jaxa-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: jaxa

@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.4
-  scored_at: '2026-11-06'
+  score: 61.6
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Two hosted, remote Model Context Protocol servers for the nCino Mortgage platform — an LO server for loan officers and an Admin server for organization administrators. Both use OAuth 2.1 authorization
@@ -51,13 +55,13 @@ apis:
   description: Webhook events pertaining to account assignment records
   name: nCino Account Assignment Webhooks API
   slug: ncino-account-assignment-webhooks-api
-- baseURL: https://api.ncinomortgage.com
-  baseurl_source: declared
+- baseURL: https://evault.ncino.com/api
+  baseurl_source: contract
   description: The Audit Logs API from nCino — 1 operation(s) for audit logs.
   name: nCino Audit Logs API
   slug: ncino-audit-logs-api
-- baseURL: https://api.ncinomortgage.com
-  baseurl_source: declared
+- baseURL: https://evault.ncino.com/api
+  baseurl_source: contract
   description: The Authentication API from nCino — 3 operation(s) for authentication.
   name: nCino Authentication API
   slug: ncino-authentication-api
@@ -131,8 +135,8 @@ apis:
   description: Endpoints pertaining to <<glossary:company>> state licenses
   name: nCino Company State Licenses API
   slug: ncino-company-state-licenses-api
-- baseURL: https://api.ncinomortgage.com
-  baseurl_source: declared
+- baseURL: https://evault.ncino.com/api
+  baseurl_source: contract
   description: The Connectivity API from nCino — 1 operation(s) for connectivity.
   name: nCino Connectivity API
   slug: ncino-connectivity-api
@@ -151,8 +155,8 @@ apis:
   description: Webhook events pertaining to loan document changes
   name: nCino Document Webhooks API
   slug: ncino-document-webhooks-api
-- baseURL: https://api.ncinomortgage.com
-  baseurl_source: declared
+- baseURL: https://evault.ncino.com/api
+  baseurl_source: contract
   description: The Enotes API from nCino — 6 operation(s) for enotes.
   name: nCino Enotes API
   slug: ncino-enotes-api
@@ -431,8 +435,8 @@ apis:
   description: Endpoints pertaining to team members
   name: nCino Team Members API
   slug: ncino-team-members-api
-- baseURL: https://api.ncinomortgage.com
-  baseurl_source: declared
+- baseURL: https://evault.ncino.com/api
+  baseurl_source: contract
   description: The Transactions API from nCino — 8 operation(s) for transactions.
   name: nCino Transactions API
   slug: ncino-transactions-api
@@ -461,13 +465,13 @@ apis:
   description: Endpoints pertaining to <<glossary:verification>>s
   name: nCino Verifications API
   slug: ncino-verifications-api
-- baseURL: https://api.ncinomortgage.com
-  baseurl_source: declared
+- baseURL: https://evault.ncino.com/api
+  baseurl_source: contract
   description: The Webhook Events API from nCino — 0 operation(s) for webhook events.
   name: nCino Webhook Events API
   slug: ncino-webhook-events-api
-- baseURL: https://api.ncinomortgage.com
-  baseurl_source: declared
+- baseURL: https://evault.ncino.com/api
+  baseurl_source: contract
   description: The Webhooks API from nCino — 6 operation(s) for webhooks.
   name: nCino Webhooks API
   slug: ncino-webhooks-api
@@ -893,6 +897,31 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/ncino-tool-crosswalk.yml
+- group: commercial
+  href: https://artifacts.apis.io/ncino/terms/ncino-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ncino-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ncino/compliance/ncino-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ncino-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ncino/eligibility/ncino-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ncino-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ncino/ai-preferences/ncino-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ncino-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ncino/data-license/ncino-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ncino-data-license.yml
 created: '2026-08-04'
 description: 'nCino is a cloud banking software company whose platform runs commercial, small business, consumer and mortgage lending, deposit account opening, and portfolio analytics for banks and credit unions. Its public developer surface is split across two portals: the nCino Mortgage API (formerly SimpleNexus) at developer.ncinomortgage.com, an OAuth 2.0 client-credentials REST API of 251 operations across foundation, loans, loan applications, organizations, user management, RBAC, services and webhooks — plus 35 OpenAPI 3.1 webhook events and two OAuth-protected remote MCP servers for loan officers and administrators — and the nCino eVault API at developer.ncino.com, a 24-operation eNote registry, transfer and audit-log API. Platform, AI and Consumer Banking API reference sections on the developer portal are behind customer login.'
 image: https://files.readme.io/38d104d-nCino_Logo-Full_color-Dark_bgWEB.png
@@ -905,14 +934,14 @@ modified: '2026-08-04'
 name: nCino
 nav: Providers
 network: true
-overview: 'nCino publishes 86 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Assignment Webhooks API, Audit Logs API, Authentication API, and 83 more. Tagged areas include Company, Banking, Financial Services, Lending, and Mortgage.
+overview: 'nCino publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 86 APIs, including Account Assignment Webhooks API, Audit Logs API, Authentication API, and 83 more. Tagged areas include Company, Banking, Financial Services, Lending, and Mortgage.
 
 
   The nCino catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  nCino''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 28 more developer resources.'
-random_paper: 7
+  nCino''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 33 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -927,29 +956,52 @@ rules:
     warn: 17
   slug: ncino-rules
 scopes:
-- name: Ncino Scopes
+- name: nCino Scopes
   scope_count: 1
   slug: ncino-scopes
   summary_line: 1 scope · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 47.7
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.02
+      facet: regulatory
+      mean: 20.4
+      score: 27.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.27
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.7
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 61.0
+    contract_quality: 63.0
     developer_ergonomics: 57.7
     discoverability: 80.0
-    operational_transparency: 26.3
-  previous_composite: 37.0
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.3
   provenance:
     conformance: derived
     contracts:
@@ -968,25 +1020,25 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 31.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 27.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/ncino/ncino-2026-08-07T184748.png
 security:
 - kind: authentication
-  name: Ncino Authentication
+  name: nCino Authentication
   slug: ncino-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Ncino Domain Security
+  name: nCino Domain Security
   slug: ncino-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Ncino Trust Center
+  name: nCino Trust Center
   slug: ncino-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 4
@@ -1010,8 +1062,8 @@ tags:
 - Deposits
 - Credit Union
 - Salesforce
-- eVault
-- eNote
+- E Vault
+- E Note
 - Webhook
 - MCP
 website: https://www.ncino.com/

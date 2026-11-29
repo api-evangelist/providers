@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 9.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Cardvolume Com Agentic Access
+  name: CardVolume Agentic Access
   operation_count: 5
   slug: cardvolume-com-agentic-access
   summary_line: 5 operations
@@ -121,6 +125,31 @@ common:
   title: ''
   type: Website
   url: https://cardvolume.com/
+- group: commercial
+  href: https://artifacts.apis.io/cardvolume-com/terms/cardvolume-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cardvolume-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cardvolume-com/privacy/cardvolume-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cardvolume-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cardvolume-com/eligibility/cardvolume-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cardvolume-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cardvolume-com/ai-preferences/cardvolume-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cardvolume-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cardvolume-com/data-license/cardvolume-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cardvolume-com-data-license.yml
 created: '2026-11-03'
 description: CardVolume provides documented sales, graded populations and plain‑language research for trading cards that collectors search for. It tracks every price to a sale, publishes market indexes and record sales for categories such as Pokémon, Magic, Yu‑Gi‑Oh! and sports cards, and shows sources and data timestamps. The service does not display asking prices or averages and marks data as “unknown” when evidence is thin.
 layout: provider
@@ -132,14 +161,14 @@ modified: '2026-11-03'
 name: CardVolume
 nav: Providers
 network: true
-overview: 'CardVolume is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include CardVolume, Trading Cards, Collectibles, and Market Data.
+overview: 'CardVolume is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Card Volume, Trading Cards, Collectibles, and Market Data.
 
 
   The CardVolume catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CardVolume''s developer surface includes pricing, API reference, and 13 more developer resources.'
-random_paper: 22
+  CardVolume''s developer surface includes pricing, API reference, and 18 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -154,22 +183,35 @@ rules:
     warn: 1
   slug: cardvolume-com-rules
 score:
-  band: minimal
-  composite: 10.4
+  band: emerging
+  composite: 18.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.45
+      facet: regulatory
+      mean: 20.6
+      score: 17.6
+      weight: 0.15
+    base: 19.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.56
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 34.5
     catalog_earned_first_party: 0.0
     catalog_gap: 80.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 53.3
+    developer_ergonomics: 7.1
+    discoverability: 73.3
     operational_transparency: 0.0
+  previous_composite: 18.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -179,21 +221,22 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Cardvolume Com Domain Security
+  name: CardVolume Domain Security
   slug: cardvolume-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: cardvolume-com
 tags:
-- CardVolume
+- Card Volume
 - Trading Cards
 - Collectibles
 - Market Data

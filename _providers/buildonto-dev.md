@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-06'
+  score: 49.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Buildonto Dev Agentic Access
+  name: Onto Agentic Access
   operation_count: 7
   slug: buildonto-dev-agentic-access
   summary_line: 7 operations · 6 acting
@@ -87,7 +91,7 @@ apis:
   description: Plan quota, concurrent-slot state, and credit balance.
   name: Onto Usage API
   slug: buildonto-dev-usage-api
-artifact_total: 21
+artifact_total: 22
 common:
 - group: agent
   href: https://artifacts.apis.io/buildonto-dev/agentic-access/buildonto-dev-agentic-access.yml
@@ -222,8 +226,26 @@ common:
   title: ''
   type: Website
   url: https://buildonto.dev/
+- group: other
+  href: https://artifacts.apis.io/buildonto-dev/privacy/buildonto-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buildonto-dev-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/buildonto-dev/data-license/buildonto-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/buildonto-dev-data-license.yml
 created: '2026-11-03'
 description: Onto provides a platform that makes website content readable to AI agents by serving clean Markdown at the same URLs. It offers a Read API, an MCP server, and tools for indexing, training data collection, and AI search integration. Free tier includes 1,000 credits per month with no credit card required. The service helps improve AI citation accuracy and reduces hallucinations by providing agents with exact page content.
+finops:
+- has_sources: true
+  method: derived
+  name: Onto Finops
+  primary_unit: seat
+  service_category: ''
+  slug: buildonto-dev-finops
+  template: false
 image: https://buildonto.dev/opengraph-image.png?opengraph-image.789f9c1d.png
 json_schemas:
 - name: ReadAndScoreResponse
@@ -254,18 +276,18 @@ modified: '2026-11-03'
 name: Onto
 nav: Providers
 network: true
-overview: 'Onto publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Extract API, Map API, and 4 more. Tagged areas include Artificial Intelligence, Content, Markdown, Read API, and Platform.
+overview: 'Onto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Batch API, Extract API, Map API, and 4 more. Tagged areas include Artificial Intelligence, Content, Markdown, Read API, and Platform.
 
 
   The Onto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Onto''s developer surface includes authentication, pricing, changelog, engineering blog, getting-started guide, documentation, API reference, and 22 more developer resources.'
+  Onto''s developer surface includes authentication, pricing, changelog, engineering blog, getting-started guide, documentation, API reference, and 24 more developer resources.'
 plans:
-- name: Buildonto Dev Plans Pricing
+- name: Onto Plans Pricing
   plan_count: 8
   slug: buildonto-dev-plans-pricing
-random_paper: 20
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -280,22 +302,41 @@ rules:
     warn: 2
   slug: buildonto-dev-rules
 score:
-  band: developing
-  composite: 46.4
+  band: strong
+  composite: 58.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.9
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 74.8
+    artifact_dirs: 30
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 68.3
-    developer_ergonomics: 29.2
-    discoverability: 66.1
-    operational_transparency: 15.8
+    contract_quality: 76.3
+    developer_ergonomics: 44.6
+    discoverability: 83.9
+    operational_transparency: 28.6
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,24 +352,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Buildonto Dev Authentication
+  name: Onto Authentication
   slug: buildonto-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Buildonto Dev Domain Security
+  name: Onto Domain Security
   slug: buildonto-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Buildonto Dev Vulnerability Disclosure
+  name: Onto Vulnerability Disclosure
   slug: buildonto-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

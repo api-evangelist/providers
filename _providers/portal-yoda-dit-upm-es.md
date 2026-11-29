@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CKAN API for UPM YODA Open Data Portal, ~201 datasets.
@@ -82,7 +86,7 @@ description: UPM YODA Open Data Portal is a university open-data portal for Spai
 finops:
 - has_sources: false
   method: generated
-  name: Portal Yoda Dit Upm Es Finops
+  name: UPM YODA Open Data Portal Finops
   primary_unit: ''
   service_category: ''
   slug: portal-yoda-dit-upm-es-finops
@@ -98,17 +102,28 @@ overview: 'UPM YODA Open Data Portal is listed with 1 API on the [APIs.io](https
 
   UPM YODA Open Data Portal''s developer surface includes documentation and 6 more developer resources.'
 plans:
-- name: Portal Yoda Dit Upm Es Plans Pricing
+- name: UPM YODA Open Data Portal Plans Pricing
   plan_count: 0
   slug: portal-yoda-dit-upm-es-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Portal Yoda Dit Upm Es Rate Limits
+  name: UPM YODA Open Data Portal Rate Limits
   slug: portal-yoda-dit-upm-es-rate-limits
 score:
   band: minimal
-  composite: 5.7
+  composite: 4.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.76
+      facet: regulatory
+      mean: 18.4
+      score: 0.0
+      weight: 0.15
+    base: 7.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.85
   coverage:
     artifact_dirs: 7
     catalog_earned: 32.0
@@ -132,15 +147,16 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 5.7
+  previous_composite: 4.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +165,7 @@ score:
 screenshot: https://apis.io/screenshots/portal-yoda-dit-upm-es/portal-yoda-dit-upm-es-2026-06-20T191931.png
 security:
 - kind: domain-security
-  name: Portal Yoda Dit Upm Es Domain Security
+  name: UPM YODA Open Data Portal Domain Security
   slug: portal-yoda-dit-upm-es-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: portal-yoda-dit-upm-es

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -95,6 +99,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/peregrine-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/peregrine/terms/peregrine-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/peregrine-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/peregrine/privacy/peregrine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/peregrine-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/peregrine/compliance/peregrine-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/peregrine-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/peregrine/eligibility/peregrine-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/peregrine-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/peregrine/ai-preferences/peregrine-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/peregrine-ai-preferences.yml
 created: '2026-07-17'
 description: Peregrine Technologies is a public-safety operational-intelligence platform that unifies fragmented data sources into actionable context for law enforcement, corrections, fire-rescue, EMS, emergency management, and 911 agencies. Its full-stack platform pairs Peregrine Foundation for data integration with Peregrine AI for analysis, surfacing connections across otherwise disconnected datasets to speed decision-making and situational awareness. FedRAMP High authorized and operating within AWS GovCloud, it is used by agencies including the Atlanta, Miami, and Edmonton police departments and Ada County Paramedics. The product is delivered as a login-gated enterprise/government SaaS with no public developer API surface at this time.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/peregrine.png
@@ -106,36 +135,48 @@ network: true
 overview: 'Peregrine is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Infrastructure, Public Safety, Law Enforcement, and Government.
 
 
-  Peregrine''s developer surface includes engineering blog, signup flow, support, and 10 more developer resources.'
-random_paper: 1
+  Peregrine''s developer surface includes engineering blog, signup flow, support, and 15 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 19.4
+  composite: 21.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 13.3
+      score: 22.7
+      weight: 0.15
+    base: 19.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.99
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.0
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 13.2
-  previous_composite: 10.4
+    operational_transparency: 14.3
+  previous_composite: 21.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

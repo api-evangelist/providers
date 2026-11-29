@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for AccountingQB, documented at the developer portal.
@@ -119,6 +123,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://accountingqb.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/accountingqb-com/terms/accountingqb-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accountingqb-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accountingqb-com/privacy/accountingqb-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accountingqb-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accountingqb-com/eligibility/accountingqb-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accountingqb-com-eligibility.yml
 coverage:
   checked: '2026-10-31'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract found on discovered hosts.
@@ -138,31 +157,48 @@ network: true
 overview: 'AccountingQB is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Accounting, Artificial Intelligence, Bookkeeping, Financial Analysis, and Invoice Reconciliation.
 
 
-  AccountingQB''s developer surface includes changelog, API reference, getting-started guide, support, engineering blog, pricing, and 11 more developer resources.'
+  AccountingQB''s developer surface includes changelog, API reference, getting-started guide, support, engineering blog, pricing, and 14 more developer resources.'
 plans:
-- name: Accountingqb Com Plans Pricing
+- name: AccountingQB Plans Pricing
   plan_count: 3
   slug: accountingqb-com-plans-pricing
-random_paper: 10
+random_paper: 4
 score:
-  band: emerging
-  composite: 20.7
+  band: thin
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 29.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.69
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 30.1
+    developer_ergonomics: 26.2
+    discoverability: 64.3
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.7
   provenance:
     mcp: unknown
   regulatory:
@@ -170,17 +206,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Accountingqb Com Domain Security
+  name: AccountingQB Domain Security
   slug: accountingqb-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: accountingqb-com

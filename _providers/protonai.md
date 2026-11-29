@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.proton.ai
@@ -212,6 +216,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.proton.ai/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/protonai/terms/protonai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/protonai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/protonai/privacy/protonai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/protonai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/protonai/eligibility/protonai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/protonai-eligibility.yml
 created: '2026-07-17'
 description: Proton.ai is an AI industry cloud platform built for B2B distributors, combining an AI-guided CRM, product information management, e-commerce recommendation engine, and order-capture automation on top of a distributor's existing ERP and e-commerce systems. Proton exposes a public REST API (documented via Postman at api.proton.ai) offering an AI-powered suite of endpoints for product recommendations (cart, reorder, similar items, bought-also-bought, recently viewed), behavioral tracking, and CRM operations across customers, contacts, opportunities and pipelines, quotes, leads, call notes, tasks, and tenant-defined custom fields. Authentication is a static API key supplied at onboarding and sent in the X-Api-Key header, with an X-Company tenant header scoping every request. Proton is backed by Battery Ventures and headquartered around a distribution-industry focus.
 image: https://content.pstmn.io/9e57cb73-9d7b-4c3a-8915-f860c9e82380/bG9nby0yMDIzLnBuZw==
@@ -220,14 +239,14 @@ modified: '2026-07-20'
 name: Proton.ai
 nav: Providers
 network: true
-overview: 'Proton.ai publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Call Notes API, Contacts API, Custom Fields API, and 10 more. Tagged areas include Company, CRM, Sales, Distribution, and Artificial Intelligence.
+overview: 'Proton.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Call Notes API, Contacts API, Custom Fields API, and 10 more. Tagged areas include Company, CRM, Sales, Distribution, and Artificial Intelligence.
 
 
   The Proton.ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Proton.ai''s developer surface includes authentication, documentation, API reference, support, engineering blog, signup flow, and 10 more developer resources.'
-random_paper: 12
+  Proton.ai''s developer surface includes authentication, documentation, API reference, support, engineering blog, signup flow, and 13 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -243,9 +262,26 @@ rules:
   slug: protonai-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 42.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.64
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -253,13 +289,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 48.0
+    contract_quality: 54.3
     developer_ergonomics: 42.3
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 41.6
+    operational_transparency: 14.3
+  previous_composite: 42.6
   provenance:
     conformance: derived
     contracts:
@@ -274,9 +310,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -288,15 +324,15 @@ security:
   slug: proton-authentication
   summary_line: apiKey · 1 scheme
 - kind: authentication
-  name: Protonai Authentication
+  name: Proton.ai Authentication
   slug: protonai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Protonai Domain Security
+  name: Proton.ai Domain Security
   slug: protonai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Protonai Trust Center
+  name: Proton.ai Trust Center
   slug: protonai-trust-center
   summary_line: trust center published
 skill_count: 2

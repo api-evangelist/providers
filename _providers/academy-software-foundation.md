@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 1
@@ -103,7 +107,7 @@ apis:
   description: Manage shows (productions) in OpenCue
   name: Academy Software Foundation Shows API
   slug: academy-software-foundation-shows-api
-artifact_total: 89
+artifact_total: 92
 collections:
 - collection_type: open
   name: Academy Software Foundation - OpenCue Hosts API
@@ -320,6 +324,16 @@ common:
   title: ''
   type: Pricing
   url: https://www.aswf.io/join/
+- group: commercial
+  href: https://artifacts.apis.io/academy-software-foundation/terms/academy-software-foundation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/academy-software-foundation-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/academy-software-foundation/data-license/academy-software-foundation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/academy-software-foundation-data-license.yml
 created: '2026-03-16'
 description: The Academy Software Foundation (ASWF) is a Linux Foundation project that supports open source software development for the motion picture, visual effects, and animation industries. ASWF hosts a portfolio of production-proven open source projects including OpenEXR, OpenVDB, OpenColorIO, OpenTimelineIO, OpenShadingLanguage, MaterialX, and more. These projects form the backbone of modern film and media production pipelines worldwide.
 examples:
@@ -401,6 +415,9 @@ json_schemas:
 - name: ErrorResponse
   property_count: 2
   slug: academy-software-foundation-errorresponse
+- name: HostList
+  property_count: 1
+  slug: academy-software-foundation-host-list
 - name: Host
   property_count: 9
   slug: academy-software-foundation-host
@@ -413,12 +430,18 @@ json_schemas:
 - name: JobList
   property_count: 1
   slug: academy-software-foundation-joblist
+- name: LayerList
+  property_count: 1
+  slug: academy-software-foundation-layer-list
 - name: Layer
   property_count: 9
   slug: academy-software-foundation-layer
 - name: LayerList
   property_count: 1
   slug: academy-software-foundation-layerlist
+- name: ShowList
+  property_count: 1
+  slug: academy-software-foundation-show-list
 - name: Show
   property_count: 5
   slug: academy-software-foundation-show
@@ -496,12 +519,12 @@ overview: 'Academy Software Foundation is listed with 14 APIs on the [APIs.io](h
   The Academy Software Foundation catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Academy Software Foundation''s developer surface includes documentation, engineering blog, getting-started guide, CLI, authentication, changelog, sandbox, and 37 more developer resources.'
+  Academy Software Foundation''s developer surface includes documentation, engineering blog, getting-started guide, CLI, authentication, changelog, sandbox, and 39 more developer resources.'
 plans:
 - name: Academy Software Foundation Plans Pricing
   plan_count: 10
   slug: academy-software-foundation-plans-pricing
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: Academy Software Foundation Rate Limits
@@ -532,9 +555,25 @@ rules:
   slug: academy-software-foundation-spectral-rules
 score:
   band: strong
-  composite: 62.5
+  composite: 62.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: base
+      contribution: 4.45
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 55.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.21
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 41
     catalog_earned: 83.4
     catalog_earned_first_party: 20.0
     catalog_gap: 31.6
@@ -542,16 +581,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 26.0
+    contract_quality: 29.7
     developer_ergonomics: 70.8
-    discoverability: 69.6
-    operational_transparency: 57.9
+    discoverability: 80.4
+    operational_transparency: 54.8
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 62.5
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -568,8 +607,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

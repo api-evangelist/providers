@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-11-06'
+  score: 51.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
-  human_in_the_loop: 9
-  name: Gojiberry Ai Agentic Access
-  operation_count: 28
+- acting_count: 23
+  human_in_the_loop: 0
+  name: Gojiberry AI Agentic Access
+  operation_count: 51
   slug: gojiberry-ai-agentic-access
-  summary_line: 28 operations · 9 acting · 9 human-in-the-loop
+  summary_line: 51 operations · 23 acting
 api_count: 1
 apis:
 - baseURL: https://ext.gojiberry.ai
@@ -293,12 +297,27 @@ common:
   title: ''
   type: X
   url: https://x.com/gojiberryai
+- group: commercial
+  href: https://artifacts.apis.io/gojiberry-ai/terms/gojiberry-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gojiberry-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gojiberry-ai/privacy/gojiberry-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gojiberry-ai-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/gojiberry-ai/ai-preferences/gojiberry-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gojiberry-ai-ai-preferences.yml
 created: '2026-07-17'
 description: Gojiberry AI is a Y Combinator-backed (P26), EU-hosted AI sales development platform that turns a company website into an autonomous go-to-market agent. The agent detects buying and social intent signals, scores prospects against an ideal customer profile, builds warm-lead lists, and runs multichannel (email and LinkedIn) outreach automatically. Gojiberry exposes a REST External API at ext.gojiberry.ai for programmatic access to contacts, campaigns, lists, lead-source agents, and the unified LinkedIn/email inbox (Unibox), plus a hosted Model Context Protocol (MCP) server so agents like Claude can run outreach and pull pipeline insights conversationally. Trusted by 2,000+ sales and GTM teams worldwide.
 finops:
 - has_sources: true
   method: derived
-  name: Gojiberry Ai Finops
+  name: Gojiberry AI Finops
   primary_unit: subscription
   service_category: ''
   slug: gojiberry-ai-finops
@@ -313,24 +332,24 @@ modified: '2026-10-06'
 name: Gojiberry AI
 nav: Providers
 network: true
-overview: 'Gojiberry AI publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including AppExternal API, Campaigns API, Contacts API, and 7 more. Tagged areas include Company, Sales, Lead Generation, Sales Intelligence, and AI Agents.
+overview: 'Gojiberry AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including AppExternal API, Campaigns API, Contacts API, and 7 more. Tagged areas include Company, Sales, Lead Generation, Sales Intelligence, and AI Agents.
 
 
   The Gojiberry AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Gojiberry AI''s developer surface includes engineering blog, developer portal, documentation, API reference, authentication, pricing, signup flow, and 29 more developer resources.'
+  Gojiberry AI''s developer surface includes engineering blog, developer portal, documentation, API reference, authentication, pricing, signup flow, and 32 more developer resources.'
 plans:
-- name: Gojiberry Ai Plans Pricing
+- name: Gojiberry AI Plans Pricing
   plan_count: 2
   slug: gojiberry-ai-plans-pricing
-- name: Gojiberry Ai Price Estimates
+- name: Gojiberry AI Price Estimates
   plan_count: 0
   slug: gojiberry-ai-price-estimates
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Gojiberry Ai Rate Limits
+  name: Gojiberry AI Rate Limits
   slug: gojiberry-ai-rate-limits
 rules:
 - authorship: generated
@@ -346,29 +365,46 @@ rules:
     warn: 7
   slug: gojiberry-ai-rules
 scopes:
-- name: Gojiberry Ai Scopes
+- name: Gojiberry AI Scopes
   scope_count: 2
   slug: gojiberry-ai-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 57.4
+  composite: 55.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 50.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.65
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 60.5
     catalog_earned_first_party: 16.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 58.9
+    contract_quality: 59.0
     developer_ergonomics: 47.0
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 56.7
+    operational_transparency: 42.9
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -384,9 +420,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -394,11 +430,11 @@ score:
 screenshot: https://apis.io/screenshots/gojiberry-ai/gojiberry-ai-2026-07-25T220016.png
 security:
 - kind: authentication
-  name: Gojiberry Ai Authentication
+  name: Gojiberry AI Authentication
   slug: gojiberry-ai-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Gojiberry Ai Domain Security
+  name: Gojiberry AI Domain Security
   slug: gojiberry-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

@@ -4,6 +4,6 @@ layout: provider
 name: six-sigma
 nav: Providers
 network: true
-random_paper: 2
+random_paper: 4
 slug: six-sigma
 ---

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Sila Money Agentic Access
+  name: Sila Agentic Access
   operation_count: 19
   slug: sila-money-agentic-access
   summary_line: 19 operations · 13 acting
@@ -161,7 +165,7 @@ description: Sila is an embedded-finance / banking-as-a-service platform that ex
 finops:
 - has_sources: true
   method: generated
-  name: Sila Money Finops
+  name: Sila Finops
   primary_unit: ''
   service_category: Embedded Finance and Payments
   slug: sila-money-finops
@@ -172,7 +176,7 @@ modified: '2026-10-06'
 name: Sila
 nav: Providers
 network: true
-overview: 'Sila publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Identity API, Payment Methods API, and 3 more. Tagged areas include Embedded Finance, Banking as a Service, Payments, Digital Wallet, and ACH.
+overview: 'Sila publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Accounts API, Identity API, Payment Methods API, and 3 more. Tagged areas include Embedded Finance, Banking as a Service, Payments, Digital Wallet, and ACH.
 
 
   The Sila catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -180,13 +184,13 @@ overview: 'Sila publishes 6 API contracts indexed on the [APIs.io](https://apis.
 
   Sila''s developer surface includes engineering blog, authentication, documentation, and 10 more developer resources.'
 plans:
-- name: Sila Money Plans Pricing
+- name: Sila Plans Pricing
   plan_count: 2
   slug: sila-money-plans-pricing
-random_paper: 14
+random_paper: 8
 rate_limits:
 - limit_count: 3
-  name: Sila Money Rate Limits
+  name: Sila Rate Limits
   slug: sila-money-rate-limits
 rules:
 - authorship: generated
@@ -203,7 +207,24 @@ rules:
   slug: sila-money-rules
 score:
   band: thin
-  composite: 27.6
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 19.5
+      score: 5.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.63
   coverage:
     artifact_dirs: 17
     catalog_earned: 46.5
@@ -211,15 +232,15 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 50.2
+    contract_quality: 54.7
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 26.0
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     contracts:
@@ -232,9 +253,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -242,11 +263,11 @@ score:
 screenshot: https://apis.io/screenshots/sila-money/sila-money-2026-09-02T155444.png
 security:
 - kind: authentication
-  name: Sila Money Authentication
+  name: Sila Authentication
   slug: sila-money-authentication
   summary_line: signature · 3 schemes
 - kind: domain-security
-  name: Sila Money Domain Security
+  name: Sila Domain Security
   slug: sila-money-domain-security
   summary_line: HSTS · DMARC
 slug: sila-money

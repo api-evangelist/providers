@@ -1,0 +1,265 @@
+---
+access_model:
+  confidence: medium
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 4.9
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: AgentReady Agentic Access
+  operation_count: 3
+  slug: agentready-getingeniousai-com-agentic-access
+  summary_line: 3 operations · 1 acting
+api_count: 4
+apis:
+- description: AgentReady API
+  name: AgentReady API
+  slug: agentready-api
+- description: ADMT API
+  name: ADMT API
+  slug: admt-api
+- description: AgentBlock API
+  name: AgentBlock API
+  slug: agentblock-api
+- description: AgentGate API
+  name: AgentGate API
+  slug: agentgate-api
+artifact_total: 9
+common:
+- group: agent
+  href: https://artifacts.apis.io/agentready-getingeniousai-com/agentic-access/agentready-getingeniousai-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/agentready-getingeniousai-com-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentready-getingeniousai-com/plans/agentready-getingeniousai-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/agentready-getingeniousai-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/agentready-getingeniousai-com/rules/agentready-getingeniousai-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/agentready-getingeniousai-com-rules.yml
+- group: auth
+  href: https://artifacts.apis.io/agentready-getingeniousai-com/authentication/agentready-getingeniousai-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/agentready-getingeniousai-com-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/agentready-getingeniousai-com/errors/agentready-getingeniousai-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/agentready-getingeniousai-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/agentready-getingeniousai-com/conformance/agentready-getingeniousai-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/agentready-getingeniousai-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/agentready-getingeniousai-com/llms/agentready-getingeniousai-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/agentready-getingeniousai-com-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/agentready-getingeniousai-com/well-known/agentready-getingeniousai-com-breachhunter-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/agentready-getingeniousai-com-breachhunter-security.txt
+- group: auth
+  href: https://artifacts.apis.io/agentready-getingeniousai-com/well-known/agentready-getingeniousai-com-authgateway-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/agentready-getingeniousai-com-authgateway-security.txt
+- group: agent
+  href: https://artifacts.apis.io/agentready-getingeniousai-com/well-known/agentready-getingeniousai-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/agentready-getingeniousai-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/agentready-getingeniousai-com/hosts/agentready-getingeniousai-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/agentready-getingeniousai-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/agentready-getingeniousai-com/vendors/agentready-getingeniousai-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/agentready-getingeniousai-com-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://console.getingeniousai.com/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://agentready.getingeniousai.com/guides/agency-onboarding-a-client-store
+- group: auth
+  href: https://artifacts.apis.io/agentready-getingeniousai-com/security/agentready-getingeniousai-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/agentready-getingeniousai-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://agentready.getingeniousai.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://agentready.getingeniousai.com/openapi.json
+- group: operate
+  title: ''
+  type: Support
+  url: https://agentready.getingeniousai.com/contact
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://agentready.getingeniousai.com/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://agentready.getingeniousai.com/terms
+created: '2026-11-17'
+description: AgentReady provides automated readiness scans for e‑commerce platforms such as WooCommerce and WordPress, evaluating catalog access, data hygiene, and price accuracy to determine suitability for AI shopping agents. The free scan generates a detailed report, while paid plans add continuous monitoring, alerts for misrepresentations, and deeper analysis to help merchants keep their stores compliant with emerging AI agent requirements.
+image: https://agentready.getingeniousai.com/static/hub-master.jpg
+layout: provider
+modified: '2026-11-17'
+name: AgentReady
+nav: Providers
+network: true
+overview: 'AgentReady is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, E-Commerce, Store, and Catalog.
+
+
+  The AgentReady catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  AgentReady''s developer surface includes authentication, getting-started guide, documentation, support, pricing, and 15 more developer resources.'
+plans:
+- name: AgentReady Plans Pricing
+  plan_count: 2
+  slug: agentready-getingeniousai-com-plans-pricing
+random_paper: 4
+rules:
+- authorship: generated
+  effective_rule_count: 79
+  extends:
+  - spectral:oas
+  name: AgentReady API Rules
+  rule_count: 38
+  severity_counts:
+    error: 36
+    hint: 0
+    info: 1
+    warn: 1
+  slug: agentready-getingeniousai-com-rules
+score:
+  band: thin
+  composite: 29.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    base: 28.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.51
+  coverage:
+    artifact_dirs: 15
+    catalog_earned: 52.5
+    catalog_earned_first_party: 8.0
+    catalog_gap: 62.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 44.7
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 38.1
+    discoverability: 89.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.5
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: AgentReady Authentication
+  slug: agentready-getingeniousai-com-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: AgentReady Domain Security
+  slug: agentready-getingeniousai-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: agentready-getingeniousai-com
+tags:
+- Company
+- Artificial Intelligence
+- E-Commerce
+- Store
+- Catalog
+website: https://agentready.getingeniousai.com
+---

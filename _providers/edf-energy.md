@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 42.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Edf Energy Agentic Access
+  name: EDF Energy Agentic Access
   operation_count: 43
   slug: edf-energy-agentic-access
   summary_line: 43 operations · 18 acting
@@ -377,6 +381,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/edf-energy
+- group: commercial
+  href: https://artifacts.apis.io/edf-energy/terms/edf-energy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/edf-energy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/edf-energy/privacy/edf-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/edf-energy-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/edf-energy/deprecation/edf-energy-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/edf-energy-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/edf-energy/eligibility/edf-energy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/edf-energy-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/edf-energy/data-license/edf-energy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/edf-energy-data-license.yml
 created: '2026-07-27'
 description: 'EDF Energy Ltd is the British integrated energy business wholly owned by Electricite de France (EDF), the French state-owned utility. Formed in 2002 from London Electricity, SWEB and SEEBOARD and enlarged by the 2009 acquisition of British Energy, it is one of the largest suppliers of electricity and gas in Great Britain with roughly five million customer accounts, and it is also Britain''s largest generator of zero-carbon electricity — it operates the country''s fleet of operating nuclear power stations (the advanced gas-cooled reactors at Hartlepool, Heysham 1, Heysham 2 and Torness, and the Sizewell B pressurised water reactor), is building Hinkley Point C, and owns wind, solar, battery (Pivot Power) and EV charging (Pod Point) businesses. It therefore sits at both ends of the GB value chain: a licensed generator and wholesale market participant, and the retailer of record holding the customer relationship, the billing account and the meter data. Its API posture is the opposite
   of the mandated-utility pattern. The United Kingdom has no consumer energy data-portability right — no Consumer Data Right, no Green Button obligation. Britain mandated infrastructure instead: the licensed Smart DCC monopoly carries smart-meter traffic under the Smart Energy Code, and EDF is bound by that as a licensed supplier, but it confers no third-party consumer data API. And yet EDF publishes one of the more substantial public API programmes of any European utility, because it does not run its own retail platform: in 2023 EDF licensed Kraken from Octopus Energy Group and completed the migration of 5.8 million customer accounts in fifteen months, so EDF''s API is Kraken''s API, branded for EDF GB at developer.edfgb-kraken.energy. That portal is fully public and was confirmed live at HTTP 200 on 2026-07-27. It publishes a first-party OpenAPI 3.0.3 document for a 27-path REST API, a second OpenAPI 3.0.3 document for a 16-path customer-migration API, and a GraphQL API whose schema —
@@ -392,17 +421,17 @@ modified: '2026-07-27'
 name: EDF Energy
 nav: Providers
 network: true
-overview: 'EDF Energy publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Import API, Data Import API, External Client Healthcheck API, and 13 more. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Gas.
+overview: 'EDF Energy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Account Import API, Data Import API, External Client Healthcheck API, and 13 more. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Gas.
 
 
   The EDF Energy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  EDF Energy''s developer surface includes authentication, changelog, sandbox, developer console, documentation, API reference, getting-started guide, and 45 more developer resources.'
-random_paper: 14
+  EDF Energy''s developer surface includes authentication, changelog, sandbox, developer console, documentation, API reference, getting-started guide, and 50 more developer resources.'
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Edf Energy Rate Limits
+  name: EDF Energy Rate Limits
   slug: edf-energy-rate-limits
 rules:
 - authorship: generated
@@ -418,28 +447,45 @@ rules:
     warn: 5
   slug: edf-energy-rules
 scopes:
-- name: Edf Energy Scopes
+- name: EDF Energy Scopes
   scope_count: 111
   slug: edf-energy-scopes
   summary_line: 111 scopes · authorizationCode/clientCredentials/deviceCode/tokenExchange
 score:
   band: strong
-  composite: 64.8
+  composite: 66.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.41
+      facet: regulatory
+      mean: 13.2
+      score: 42.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 57.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.33
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 57.7
+    contract_quality: 62.3
     developer_ergonomics: 66.1
-    discoverability: 74.1
-    operational_transparency: 57.9
+    discoverability: 75.0
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -448,7 +494,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 63.8
+  previous_composite: 66.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -468,9 +514,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 47.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 42.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -478,11 +524,11 @@ score:
 screenshot: https://apis.io/screenshots/edf-energy/edf-energy-2026-08-07T164723.png
 security:
 - kind: authentication
-  name: Edf Energy Authentication
+  name: EDF Energy Authentication
   slug: edf-energy-authentication
   summary_line: apiKey/http/oauth2/openIdConnect · 8 schemes
 - kind: domain-security
-  name: Edf Energy Domain Security
+  name: EDF Energy Domain Security
   slug: edf-energy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

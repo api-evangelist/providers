@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: verified
+    idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - baseURL: https://app.endpointblank.com/api/v1
@@ -99,7 +103,7 @@ apis:
   description: The .well Known API from Bengal Technologies — 1 operation(s) for .well known.
   name: Bengal Technologies .well Known API
   slug: endpointblank-well-known-api
-artifact_total: 25
+artifact_total: 37
 common:
 - group: commercial
   href: https://artifacts.apis.io/endpointblank/plans/endpointblank-plans-pricing.yml
@@ -204,6 +208,26 @@ common:
   title: ''
   type: SignUp
   url: https://endpointblank.com/users/register
+- group: commercial
+  href: https://artifacts.apis.io/endpointblank/terms/endpointblank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/endpointblank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/endpointblank/privacy/endpointblank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/endpointblank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/endpointblank/eligibility/endpointblank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/endpointblank-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/endpointblank/data-license/endpointblank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/endpointblank-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -216,7 +240,7 @@ description: Bengal Technologies provides a platform for API lifecycle managemen
 finops:
 - has_sources: true
   method: derived
-  name: Endpointblank Finops
+  name: Bengal Technologies Finops
   primary_unit: seat
   service_category: ''
   slug: endpointblank-finops
@@ -226,6 +250,30 @@ json_schemas:
 - name: DeleteClientsClientidEnvironmentsIdResponse
   property_count: 6
   slug: endpointblank-delete-clients-clientid-environments-id-response
+- name: DeleteEnvironmentsIdResponse
+  property_count: 6
+  slug: endpointblank-delete-environments-id-response
+- name: GetCredentialsResponse
+  property_count: 4
+  slug: endpointblank-get-credentials-response
+- name: GetEndpointsResponse
+  property_count: 5
+  slug: endpointblank-get-endpoints-response
+- name: GetEnvironmentsIdResponse
+  property_count: 4
+  slug: endpointblank-get-environments-id-response
+- name: GetEnvironmentsResponse
+  property_count: 4
+  slug: endpointblank-get-environments-response
+- name: GetOrganizationResponse
+  property_count: 3
+  slug: endpointblank-get-organization-response
+- name: GetWellKnownOauthProtectedResourceMcpResponse
+  property_count: 2
+  slug: endpointblank-get-well-known-oauth-protected-resource-mcp-response
+- name: PatchEnvironmentsIdResponse
+  property_count: 6
+  slug: endpointblank-patch-environments-id-response
 - name: PostAgentOauthAgentoauthidRequest
   property_count: 4
   slug: endpointblank-post-agent-oauth-agentoauthid-request
@@ -235,12 +283,24 @@ json_schemas:
 - name: PostApplicationsApplicationidEnvironmentsResponse
   property_count: 6
   slug: endpointblank-post-applications-applicationid-environments-response
+- name: PostCallbackRequest
+  property_count: 2
+  slug: endpointblank-post-callback-request
+- name: PostCallbackResponse
+  property_count: 2
+  slug: endpointblank-post-callback-response
 - name: PostClientsClientidCredentialsIdRotateResponse
   property_count: 8
   slug: endpointblank-post-clients-clientid-credentials-id-rotate-response
 - name: PostClientsResponse
   property_count: 8
   slug: endpointblank-post-clients-response
+- name: PostEnvironmentsRequest
+  property_count: 3
+  slug: endpointblank-post-environments-request
+- name: PostEnvironmentsResponse
+  property_count: 5
+  slug: endpointblank-post-environments-response
 jsonld:
 - class_count: 48
   name: Endpointblank Context
@@ -257,15 +317,15 @@ overview: 'Bengal Technologies is listed with 11 APIs on the [APIs.io](https://a
   The Bengal Technologies catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bengal Technologies'' developer surface includes authentication, getting-started guide, documentation, pricing, signup flow, and 17 more developer resources.'
+  Bengal Technologies'' developer surface includes authentication, getting-started guide, documentation, pricing, signup flow, and 21 more developer resources.'
 plans:
-- name: Endpointblank Plans Pricing
+- name: Bengal Technologies Plans Pricing
   plan_count: 5
   slug: endpointblank-plans-pricing
-- name: Endpointblank Price Estimates
+- name: Bengal Technologies Price Estimates
   plan_count: 0
   slug: endpointblank-price-estimates
-random_paper: 17
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -280,29 +340,46 @@ rules:
     warn: 1
   slug: endpointblank-rules
 scopes:
-- name: Endpointblank Scopes
+- name: Bengal Technologies Scopes
   scope_count: 0
   slug: endpointblank-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.8
+  band: developing
+  composite: 44.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.17
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 28.5
-    developer_ergonomics: 29.8
-    discoverability: 71.4
+    contract_quality: 32.4
+    developer_ergonomics: 40.5
+    discoverability: 78.6
     operational_transparency: 0.0
-  previous_composite: 44.0
+  previous_composite: 44.2
   provenance:
     conformance: derived
     contracts:
@@ -316,21 +393,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/endpointblank/endpointblank-2026-11-03T131510.png
 security:
 - kind: authentication
-  name: Endpointblank Authentication
+  name: Bengal Technologies Authentication
   slug: endpointblank-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Endpointblank Domain Security
+  name: Bengal Technologies Domain Security
   slug: endpointblank-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: endpointblank

@@ -21,31 +21,35 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.9
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Energyx Agentic Access
+  name: EnergyX Agentic Access
   operation_count: 59
   slug: energyx-agentic-access
   summary_line: 59 operations
@@ -241,6 +245,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/energyx-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/energyx/privacy/energyx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/energyx-privacy-policy.yml
 created: '2026-08-12'
 description: 'EnergyX (Energy Exploration Technologies, Inc.) is a critical-materials technology company founded in 2018 by Teague Egan and headquartered in Austin, Texas, with operations in Texarkana, Antofagasta in Chile, and San Juan, Puerto Rico. It develops direct lithium extraction (DLE) technology — a modular, brine-agnostic flow sheet combining adsorbents, solvent extraction and its own selective membranes under the GET-Lit platform — together with SoLiS lithium-metal battery technology and NUKE-it membranes for lithium-6/7 isotope separation and nuclear fuel-cycle applications. The company produces lithium hydroxide, lithium carbonate and lithium dihydrogen phosphate, holds a large patent portfolio, and controls lithium resources in Chile and the United States including the Black Giant project. EnergyX is a materials and process-technology company rather than a software vendor: it publishes no developer program, no API documentation, no SDKs and no developer portal. The only machine-readable
   interface it exposes is the WordPress REST content API behind its corporate website at energyx.com, which is captured here for discovery purposes and is anonymously readable but read-only.'
@@ -253,33 +262,44 @@ network: true
 overview: 'EnergyX is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Lithium, Direct Lithium Extraction, Critical Minerals, and Battery Technology.
 
 
-  EnergyX''s developer surface includes engineering blog, product news, FAQ, YouTube channel, authentication, code examples, and 34 more developer resources.'
+  EnergyX''s developer surface includes engineering blog, product news, FAQ, YouTube channel, authentication, code examples, and 35 more developer resources.'
 plans:
-- name: Energyx Plans Pricing
+- name: EnergyX Plans Pricing
   plan_count: 0
   slug: energyx-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Energyx Rate Limits
+  name: EnergyX Rate Limits
   slug: energyx-rate-limits
 score:
   band: emerging
-  composite: 15.7
+  composite: 16.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.13
+      facet: regulatory
+      mean: 13.2
+      score: 12.3
+      weight: 0.15
+    base: 17.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.87
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
-    contract_quality: 7.3
-    developer_ergonomics: 20.8
-    discoverability: 65.2
+    contract_quality: 8.7
+    developer_ergonomics: 25.6
+    discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -288,7 +308,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.7
+  previous_composite: 16.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -304,9 +324,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -315,11 +335,11 @@ score:
 screenshot: https://apis.io/screenshots/energyx/energyx-2026-09-02T145402.png
 security:
 - kind: authentication
-  name: Energyx Authentication
+  name: EnergyX Authentication
   slug: energyx-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Energyx Domain Security
+  name: EnergyX Domain Security
   slug: energyx-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 6

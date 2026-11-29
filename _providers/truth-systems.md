@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Get Context Output API from Truth Systems — 1 operation(s) for get context output.
@@ -153,7 +157,7 @@ overview: 'Truth Systems publishes 1 API contract indexed on the [APIs.io](https
 
 
   Truth Systems'' developer surface includes developer portal, documentation, support, authentication, and 14 more developer resources.'
-random_paper: 12
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -169,9 +173,26 @@ rules:
   slug: truth-systems-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.98
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -181,11 +202,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 44.4
+    contract_quality: 50.3
     developer_ergonomics: 63.7
     discoverability: 63.3
-    operational_transparency: 2.6
-  previous_composite: 32.0
+    operational_transparency: 4.8
+  previous_composite: 33.0
   provenance:
     conformance: derived
     contracts:
@@ -200,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

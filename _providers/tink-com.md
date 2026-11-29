@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 1
-  name: Tink Com Agentic Access
+  name: Tink Agentic Access
   operation_count: 63
   slug: tink-com-agentic-access
   summary_line: 63 operations · 25 acting · 1 human-in-the-loop
@@ -625,6 +629,16 @@ common:
   title: ''
   type: FinOps
   url: finops/tink-com-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/tink-com/terms/tink-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tink-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tink-com/eligibility/tink-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tink-com-eligibility.yml
 created: '2026-05-25'
 description: Tink, a Visa solution acquired in 2022, is a European Open Banking platform with 6,000+ bank connections across Europe and a US Pay by Bank stack. Tink exposes a single API for PSD2-aggregated bank data (Accounts, Transactions, Balances, Identities, Investments, Loans), value-added risk reports (Account Check, Business Account Check, Income Check, Expense Check, Risk Insights, Risk Categorisation), Money Manager BFM, Data Enrichment, and PSD2 Payment Initiation Services (Pay by Bank, Auto Payments, Variable Recurring Payments, Mandates, Refunds, Payouts). Authentication is OAuth 2.0 with delegated user consent through the Tink Link hosted flow.
 examples:
@@ -663,7 +677,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Tink Com Finops
+  name: Tink Finops
   primary_unit: ''
   service_category: ''
   slug: tink-com-finops
@@ -702,21 +716,21 @@ modified: '2026-05-25'
 name: Tink
 nav: Providers
 network: true
-overview: 'Tink publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, AccountVerificationReports API, BalanceRefresh API, and 22 more. Tagged areas include Open Banking, PSD2, Payment Initiation, Account Aggregation, and Risk Decisioning.
+overview: 'Tink publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Accounts API, AccountVerificationReports API, BalanceRefresh API, and 22 more. Tagged areas include Open Banking, PSD2, Payment Initiation, Account Aggregation, and Risk Decisioning.
 
 
   The Tink catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Tink''s developer surface includes authentication, developer portal, documentation, developer console, signup flow, pricing, changelog, and 55 more developer resources.'
+  Tink''s developer surface includes authentication, developer portal, documentation, developer console, signup flow, pricing, changelog, and 57 more developer resources.'
 plans:
-- name: Tink Com Plans Pricing
+- name: Tink Plans Pricing
   plan_count: 2
   slug: tink-com-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Tink Com Rate Limits
+  name: Tink Rate Limits
   slug: tink-com-rate-limits
 rules:
 - authorship: generated
@@ -755,34 +769,51 @@ rules:
     warn: 3
   slug: tink-rules
 scopes:
-- name: Tink Com Scopes
+- name: Tink Scopes
   scope_count: 6
   slug: tink-com-scopes
   summary_line: 6 scopes
 score:
   band: strong
-  composite: 62.3
+  composite: 63.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.61
+      facet: regulatory
+      mean: 20.4
+      score: 37.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.4
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 41
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 67.6
+    contract_quality: 75.6
     developer_ergonomics: 71.4
-    discoverability: 79.5
-    operational_transparency: 68.4
+    discoverability: 91.1
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 63.7
+  previous_composite: 63.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -798,8 +829,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 37.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -807,15 +838,15 @@ score:
 screenshot: https://apis.io/screenshots/tink-com/tink-com-2026-06-20T195409.png
 security:
 - kind: authentication
-  name: Tink Com Authentication
+  name: Tink Authentication
   slug: tink-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Tink Com Domain Security
+  name: Tink Domain Security
   slug: tink-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tink Com Vulnerability Disclosure
+  name: Tink Vulnerability Disclosure
   slug: tink-com-vulnerability-disclosure
   summary_line: security.txt
 slug: tink-com

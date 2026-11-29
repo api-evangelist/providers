@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -118,6 +122,16 @@ common:
   title: ''
   type: Website
   url: https://polotno.com/
+- group: commercial
+  href: https://artifacts.apis.io/polotno/terms/polotno-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/polotno-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/polotno/privacy/polotno-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/polotno-privacy-policy.yml
 coverage:
   checked: '2026-10-27'
   detail: Polotno provides HTML documentation but no machine‑readable OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL contracts were found.
@@ -137,27 +151,38 @@ network: true
 overview: 'Polotno is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Canvas, Design Tools, Open Source, and JavaScript.
 
 
-  Polotno''s developer surface includes pricing, documentation, changelog, engineering blog, getting-started guide, and 13 more developer resources.'
-random_paper: 11
+  Polotno''s developer surface includes pricing, documentation, changelog, engineering blog, getting-started guide, and 15 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 16.8
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 24.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.96
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 31.0
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 26.3
+    operational_transparency: 28.6
+  previous_composite: 26.0
   provenance:
     mcp: unknown
   regulatory:
@@ -165,10 +190,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Td Ameritrade Agentic Access
+  name: TD Ameritrade Agentic Access
   operation_count: 36
   slug: td-ameritrade-agentic-access
   summary_line: 36 operations · 12 acting
@@ -158,6 +162,11 @@ collections:
   name: TD Ameritrade Accounts and Trading Watchlist API
   slug: open-td-ameritrade-watchlist-api
 common:
+- group: other
+  href: https://artifacts.apis.io/td-ameritrade/capabilities/td-ameritrade-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/td-ameritrade-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -229,7 +238,7 @@ created: '2024-01-01'
 description: TD Ameritrade was a US retail brokerage that provided REST APIs for trading equities and options, accessing streaming market data, managing brokerage accounts, and retrieving historical and real-time market data. Following the Charles Schwab acquisition, the TD Ameritrade API was shut down on May 10, 2024. Schwab has ported much of the original functionality into the Schwab Trader API.
 examples:
 - key_count: 1
-  name: Td Ameritrade Examples
+  name: TD Ameritrade Examples
   slug: td-ameritrade-examples
 finops:
 - has_sources: false
@@ -254,18 +263,18 @@ modified: '2026-09-16'
 name: TD Ameritrade
 nav: Providers
 network: true
-overview: 'TD Ameritrade publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Instruments API, Authentication API, Accounts and Trading API, and 12 more. Tagged areas include Brokerage, Trading, Finance, Stocks, and Options.
+overview: 'TD Ameritrade publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Instruments API, Authentication API, Accounts and Trading API, and 12 more. Tagged areas include Brokerage, Trading, Finance, Stocks, and Options.
 
 
   The TD Ameritrade catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TD Ameritrade''s developer surface includes authentication, developer portal, getting-started guide, documentation, and 12 more developer resources.'
+  TD Ameritrade''s developer surface includes authentication, developer portal, getting-started guide, documentation, and 13 more developer resources.'
 plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -286,7 +295,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.3
     catalog_earned_first_party: 0.0
     catalog_gap: 67.8
@@ -314,20 +323,20 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 security:
 - kind: authentication
-  name: Td Ameritrade Authentication
+  name: TD Ameritrade Authentication
   slug: td-ameritrade-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Td Ameritrade Domain Security
+  name: TD Ameritrade Domain Security
   slug: td-ameritrade-domain-security
   summary_line: DMARC
 slug: td-ameritrade

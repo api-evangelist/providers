@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
+- acting_count: 14
   human_in_the_loop: 4
-  name: Worldcat Agentic Access
+  name: WorldCat Agentic Access
   operation_count: 58
   slug: worldcat-agentic-access
-  summary_line: 58 operations · 15 acting · 4 human-in-the-loop
+  summary_line: 58 operations · 14 acting · 4 human-in-the-loop
 api_count: 4
 apis:
 - description: Provides developer-level access to a library's information in the WorldCat Knowledge Base, combining data about a library's e-content with access through linking features. Supports OpenURL requests fo
@@ -283,7 +287,7 @@ description: OCLC WorldCat REST API for searching 500 million+ library holdings 
 finops:
 - has_sources: false
   method: generated
-  name: Worldcat Finops
+  name: WorldCat Finops
   primary_unit: ''
   service_category: ''
   slug: worldcat-finops
@@ -312,7 +316,7 @@ modified: '2026-06-13'
 name: WorldCat
 nav: Providers
 network: true
-overview: 'WorldCat publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bibliographic Resources API, Local Bib Resources API, Local Holdings Resources API, and 17 more. Tagged areas include Library, Bibliographic Records, WorldCat, OCLC, and Cataloging.
+overview: 'WorldCat publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Bibliographic Resources API, Local Bib Resources API, Local Holdings Resources API, and 17 more. Tagged areas include Library, Bibliographic Records, WorldCat, OCLC, and Cataloging.
 
 
   The WorldCat catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -320,13 +324,13 @@ overview: 'WorldCat publishes 20 API contracts indexed on the [APIs.io](https://
 
   WorldCat''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
-- name: Worldcat Plans Pricing
+- name: WorldCat Plans Pricing
   plan_count: 4
   slug: worldcat-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 4
-  name: Worldcat Rate Limits
+  name: WorldCat Rate Limits
   slug: worldcat-rate-limits
 rules:
 - authorship: generated
@@ -341,13 +345,30 @@ rules:
     warn: 3
   slug: worldcat-jsonschema-spectral-rules
 scopes:
-- name: Worldcat Scopes
+- name: WorldCat Scopes
   scope_count: 26
   slug: worldcat-scopes
   summary_line: 26 scopes · clientCredentials/authorizationCode
 score:
   band: thin
   composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 18.4
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.24
   coverage:
     artifact_dirs: 18
     catalog_earned: 57.3
@@ -357,12 +378,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 57.2
+    contract_quality: 63.4
     developer_ergonomics: 23.8
     discoverability: 71.4
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   previous_composite: 33.2
   provenance:
     agentic_access: derived
@@ -376,9 +397,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -386,11 +407,11 @@ score:
 screenshot: https://apis.io/screenshots/worldcat/worldcat-2026-06-20T201621.png
 security:
 - kind: authentication
-  name: Worldcat Authentication
+  name: WorldCat Authentication
   slug: worldcat-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Worldcat Domain Security
+  name: WorldCat Domain Security
   slug: worldcat-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: worldcat

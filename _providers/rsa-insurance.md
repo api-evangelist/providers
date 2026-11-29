@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -137,6 +141,31 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/rsainsurance
+- group: commercial
+  href: https://artifacts.apis.io/rsa-insurance/terms/rsa-insurance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rsa-insurance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rsa-insurance/privacy/rsa-insurance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rsa-insurance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rsa-insurance/eligibility/rsa-insurance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rsa-insurance-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rsa-insurance/ai-preferences/rsa-insurance-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rsa-insurance-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rsa-insurance/data-license/rsa-insurance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rsa-insurance-data-license.yml
 created: '2026-07-25'
 description: 'RSA Insurance is a British property and casualty insurer whose lineage runs back to the Sun Fire Office of 1710, making it one of the oldest general insurance brands in the United Kingdom. It writes commercial lines through intermediaries — property, liability, motor fleet, marine, construction, engineering and renewable energy, cyber, professional and financial lines, rail, and accident and health — alongside a residual personal lines book. RSA Insurance Group was acquired by Intact Financial Corporation in 2021, and on 6 October 2025 RSA and NIG formally rebranded to Intact Insurance across the UK, Ireland and Europe; rsainsurance.co.uk now survives as a legacy broker-tools site while corporate, investor, careers and news content has moved to intactinsurance.co.uk. RSA has no public developer portal and publishes no self-serve API. developer., developers., docs. and api. subdomains do not serve (wildcard DNS resolves but no TLS service answers), and /developers, /api, /developer,
   /partners, /integrations and /brokers all return HTTP 404. Every integration surface is broker-gated behind a user ID and password issued to registered intermediaries: RSA Connect (the "Connect Intermediary Website"), RSA Online for intermediated personal home and commercial trading, RSA Claims Online, an eFNOL commercial property claims form, the MID2 Motor Insurance Database portal, and the RSAred risk management customer portal. Machine-to-machine trading reaches RSA the way it reaches most UK carriers — through broker software houses (Acturis, Applied, Open GI, SSP, Bravo Digital Trader) and the Polaris imarket commercial e-trading hub, which lists Intact among its participating insurers and runs on Polaris Standards rather than an openly documented carrier API. No ACORD, AL3, ACORD XML, NGDS or IVANS reference appears anywhere on RSA''s public site, and no Lloyd''s PPL, Whitespace or Blueprint Two participation was found. This is a partner-gated carrier with no public API surface.'
@@ -149,13 +178,24 @@ network: true
 overview: 'RSA Insurance is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Property and Casualty, Commercial Lines, and Carrier.
 
 
-  RSA Insurance''s developer surface includes documentation, developer portal, support, engineering blog, authentication, YouTube channel, and 16 more developer resources.'
-random_paper: 19
+  RSA Insurance''s developer surface includes documentation, developer portal, support, engineering blog, authentication, YouTube channel, and 21 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 22.6
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 16.6
+      score: 21.1
+      weight: 0.15
+    base: 23.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.68
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -163,7 +203,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 38.1
@@ -177,7 +217,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 22.6
+  previous_composite: 23.7
   provenance:
     conformance: first-party
   regulatory:
@@ -185,9 +225,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -196,11 +236,11 @@ score:
 screenshot: https://apis.io/screenshots/rsa-insurance/rsa-insurance-2026-09-02T154150.png
 security:
 - kind: authentication
-  name: Rsa Insurance Authentication
+  name: RSA Insurance Authentication
   slug: rsa-insurance-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Rsa Insurance Domain Security
+  name: RSA Insurance Domain Security
   slug: rsa-insurance-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: rsa-insurance

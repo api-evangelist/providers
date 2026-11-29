@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: unknown
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,16 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-06'
+  score: 52.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://btcwar.net
   baseurl_source: spec
+  conformant_ops: 0
   description: Sourced and timestamped Binance Spot observations.
   name: BTC War Live Market Data API Market data API
   slug: btc-war-live-market-data-api-market-data-api
@@ -234,12 +239,12 @@ created: '2026-07-18'
 description: 'Public, keyless, read-only real-time crypto market-data API from btcwar.net, exposing live Binance Spot snapshots and single-market observations for nine USDT pairs as JSON and Schema.org JSON-LD. Every response carries provenance, a source timestamp, a rolling 24-hour window definition and an explicit limitations statement, and the service fails closed rather than serving a stale or partial value. It ships one of the most complete agent-native discovery stacks in the catalog: OpenAPI 3.1 (canonical and self-contained bundle), an Arazzo 1.1 workflow, JSON Schema 2020-12 validation contracts, a hosted Streamable HTTP MCP server, a published Agent Skill, an agentic-access execution contract, an error catalog, an interpretation vocabulary, an RFC 9727 API catalog, a W3C DCAT 3 catalog, llms.txt and RFC 9116 security.txt.'
 examples:
 - key_count: 5
-  name: Btc War Live Market Data Api Examples
+  name: BTC War Live Market Data API Examples
   slug: btc-war-live-market-data-api-examples
 finops:
 - has_sources: true
   method: derived
-  name: Btc War Live Market Data Api Finops
+  name: BTC War Live Market Data API Finops
   primary_unit: ''
   service_category: ''
   slug: btc-war-live-market-data-api-finops
@@ -270,7 +275,7 @@ modified: '2026-10-06'
 name: BTC War Live Market Data API
 nav: Providers
 network: true
-overview: 'BTC War Live Market Data API publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Market data API. Tagged areas include Finance, Cryptocurrency, Market Data, Bitcoin, and Crypto Price.
+overview: 'BTC War Live Market Data API publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Market data API. Tagged areas include Finance, Cryptocurrency, Market Data, Bitcoin, and Crypto Price.
 
 
   The BTC War Live Market Data API catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
@@ -278,13 +283,13 @@ overview: 'BTC War Live Market Data API publishes 1 API contract indexed on the 
 
   BTC War Live Market Data API''s developer surface includes pricing, code examples, authentication, changelog, support, engineering blog, and 31 more developer resources.'
 plans:
-- name: Btc War Live Market Data Api Plans Pricing
+- name: BTC War Live Market Data API Plans Pricing
   plan_count: 1
   slug: btc-war-live-market-data-api-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Btc War Live Market Data Api Rate Limits
+  name: BTC War Live Market Data API Rate Limits
   slug: btc-war-live-market-data-api-rate-limits
 rules:
 - authorship: generated
@@ -301,23 +306,34 @@ rules:
   slug: btc-war-live-market-data-api-rules
 score:
   band: developing
-  composite: 47.6
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.94
+      facet: regulatory
+      mean: 20.6
+      score: 26.9
+      weight: 0.15
+    base: 48.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.32
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 36
     catalog_earned: 66.0
     catalog_earned_first_party: 8.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 31.8
-    contract_quality: 68.0
+    contract_quality: 76.3
     developer_ergonomics: 35.7
     discoverability: 76.7
-    operational_transparency: 44.7
-  previous_composite: 47.4
+    operational_transparency: 42.9
+  previous_composite: 49.3
   provenance:
     agentic_access: unknown
     conformance: derived
@@ -334,8 +350,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 26.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -344,15 +360,15 @@ score:
 screenshot: https://apis.io/screenshots/btc-war-live-market-data-api/btc-war-live-market-data-api-2026-08-17T123059.png
 security:
 - kind: authentication
-  name: Btc War Live Market Data Api Authentication
+  name: BTC War Live Market Data API Authentication
   slug: btc-war-live-market-data-api-authentication
   summary_line: none · 0 schemes
 - kind: domain-security
-  name: Btc War Live Market Data Api Domain Security
+  name: BTC War Live Market Data API Domain Security
   slug: btc-war-live-market-data-api-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Btc War Live Market Data Api Vulnerability Disclosure
+  name: BTC War Live Market Data API Vulnerability Disclosure
   slug: btc-war-live-market-data-api-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
@@ -366,9 +382,9 @@ tags:
 - Market Data
 - Bitcoin
 - Crypto Price
-- binance-spot
+- Binance Spot
 - Orderflow
-- market-depth
+- Market Depth
 - JSON-LD
 - Schema.org
 - OpenAPI

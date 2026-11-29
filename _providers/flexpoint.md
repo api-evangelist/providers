@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -92,6 +96,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/flexpoint-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/flexpoint/terms/flexpoint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flexpoint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flexpoint/privacy/flexpoint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flexpoint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flexpoint/compliance/flexpoint-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/flexpoint-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/flexpoint/eligibility/flexpoint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flexpoint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flexpoint/ai-preferences/flexpoint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flexpoint-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flexpoint/data-license/flexpoint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flexpoint-data-license.yml
 created: '2026-07-17'
 description: 'FlexPoint is an AI-native billing and accounts receivable (AR) platform built specifically for managed service providers (MSPs). It automates the invoice-to-cash lifecycle across five jobs: Sync (pull billing data from PSA and accounting systems), Send (issue invoices), Collect (chase and recover overdue invoices), Process (card and ACH payments including Same-Day ACH and AutoPay), and Reconcile (match deposits to the general ledger via GL Connect). FlexPoint''s AR Agents autonomously send payment reminders, follow up on overdue invoices, and surface collection priorities. The platform integrates with the accounting, ERP, PSA, quoting, and automation tools MSPs already run (QuickBooks, Xero, Sage Intacct, NetSuite, Business Central, ConnectWise, HaloPSA, Autotask, SuperOps, Quoter, QuoteWerks, Rewst, DataGate) and offers API access for custom integrations. FlexPoint is backed by Foundry Group and Techstars.'
 image: https://cdn.prod.website-files.com/69ef8b6cd862368a6d41227b/6a1f38cf17e2844bed866a79_Open%20Graph%20FlexPoint.png
@@ -103,13 +137,24 @@ network: true
 overview: 'FlexPoint is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Payments, Billing, and Accounts Receivable.
 
 
-  FlexPoint''s developer surface includes pricing, support, engineering blog, and 9 more developer resources.'
-random_paper: 1
+  FlexPoint''s developer surface includes pricing, support, engineering blog, and 15 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 20.0
+  composite: 21.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.55
+      facet: regulatory
+      mean: 19.5
+      score: 23.2
+      weight: 0.15
+    base: 20.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.18
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -117,13 +162,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 20.0
+  previous_composite: 21.2
   provenance:
     conformance: first-party
   regulatory:
@@ -131,9 +176,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 28.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -142,11 +187,11 @@ score:
 screenshot: https://apis.io/screenshots/flexpoint/flexpoint-2026-07-25T214752.png
 security:
 - kind: domain-security
-  name: Flexpoint Domain Security
+  name: FlexPoint Domain Security
   slug: flexpoint-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Flexpoint Trust Center
+  name: FlexPoint Trust Center
   slug: flexpoint-trust-center
   summary_line: PCI DSS Level 1
 slug: flexpoint

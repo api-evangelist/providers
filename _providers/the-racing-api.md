@@ -11,7 +11,8 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-11-06'
+  score: 42.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: The Racing Api Agentic Access
+  name: The Racing API Agentic Access
   operation_count: 58
   slug: the-racing-api-agentic-access
   summary_line: 58 operations
@@ -117,7 +122,7 @@ apis:
   description: The Trainers API from The Racing API — 7 operation(s) for trainers.
   name: The Racing API Trainers API
   slug: the-racing-api-trainers-api
-artifact_total: 419
+artifact_total: 422
 collections:
 - collection_type: open
   name: The Racing Australia API
@@ -174,6 +179,11 @@ collections:
   name: The Racing API
   slug: open-the-racing-api
 common:
+- group: other
+  href: https://artifacts.apis.io/the-racing-api/capabilities/the-racing-api-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/the-racing-api-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/the-racing-api/plans/the-racing-api-plans-pricing.yml
   title: ''
@@ -249,374 +259,389 @@ common:
   title: ''
   type: Pricing
   url: https://www.theracingapi.com/
+- group: commercial
+  href: https://artifacts.apis.io/the-racing-api/terms/the-racing-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-racing-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/the-racing-api/eligibility/the-racing-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-racing-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/the-racing-api/ai-preferences/the-racing-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/the-racing-api-ai-preferences.yml
 created: '2025-02-06'
 description: High performance API for horse racing statistical modelling, application development and web content. Complete coverage of UK, Irish and Hong Kong horse racing with real-time data updates every 3 minutes.
 examples:
 - key_count: 6
-  name: The Racing Api App__Models__Aus_Meets__ Meet Example
+  name: The Racing API App__Models__Aus_Meets__ Meet Example
   slug: the-racing-api-app__models__aus_meets__-meet-example
 - key_count: 1
-  name: The Racing Api App__Models__Aus_Meets__ Meets Example
+  name: The Racing API App__Models__Aus_Meets__ Meets Example
   slug: the-racing-api-app__models__aus_meets__-meets-example
 - key_count: 21
-  name: The Racing Api App__Models__Aus_Races__ Race Example
+  name: The Racing API App__Models__Aus_Races__ Race Example
   slug: the-racing-api-app__models__aus_races__-race-example
 - key_count: 29
-  name: The Racing Api App__Models__Aus_Races__ Runner Example
+  name: The Racing API App__Models__Aus_Races__ Runner Example
   slug: the-racing-api-app__models__aus_races__-runner-example
 - key_count: 3
-  name: The Racing Api App__Models__Aus_Races__ Runner Odds Example
+  name: The Racing API App__Models__Aus_Races__ Runner Odds Example
   slug: the-racing-api-app__models__aus_races__-runner-odds-example
 - key_count: 4
-  name: The Racing Api App__Models__Courses__ Course Example
+  name: The Racing API App__Models__Courses__ Course Example
   slug: the-racing-api-app__models__courses__-course-example
 - key_count: 9
-  name: The Racing Api App__Models__Dams__ Class Example
+  name: The Racing API App__Models__Dams__ Class Example
   slug: the-racing-api-app__models__dams__-class-example
 - key_count: 12
-  name: The Racing Api App__Models__Dams__ Distance Example
+  name: The Racing API App__Models__Dams__ Distance Example
   slug: the-racing-api-app__models__dams__-distance-example
 - key_count: 9
-  name: The Racing Api App__Models__Damsires__ Class Example
+  name: The Racing API App__Models__Damsires__ Class Example
   slug: the-racing-api-app__models__damsires__-class-example
 - key_count: 12
-  name: The Racing Api App__Models__Damsires__ Distance Example
+  name: The Racing API App__Models__Damsires__ Distance Example
   slug: the-racing-api-app__models__damsires__-distance-example
 - key_count: 11
-  name: The Racing Api App__Models__Jockeys__ Course Example
+  name: The Racing API App__Models__Jockeys__ Course Example
   slug: the-racing-api-app__models__jockeys__-course-example
 - key_count: 12
-  name: The Racing Api App__Models__Jockeys__ Distance Example
+  name: The Racing API App__Models__Jockeys__ Distance Example
   slug: the-racing-api-app__models__jockeys__-distance-example
 - key_count: 2
-  name: The Racing Api App__Models__Jockeys__ Jockey Example
+  name: The Racing API App__Models__Jockeys__ Jockey Example
   slug: the-racing-api-app__models__jockeys__-jockey-example
 - key_count: 10
-  name: The Racing Api App__Models__Jockeys__ Owner Example
+  name: The Racing API App__Models__Jockeys__ Owner Example
   slug: the-racing-api-app__models__jockeys__-owner-example
 - key_count: 10
-  name: The Racing Api App__Models__Jockeys__ Trainer Example
+  name: The Racing API App__Models__Jockeys__ Trainer Example
   slug: the-racing-api-app__models__jockeys__-trainer-example
 - key_count: 7
-  name: The Racing Api App__Models__Na_Entries__ Jockey Example
+  name: The Racing API App__Models__Na_Entries__ Jockey Example
   slug: the-racing-api-app__models__na_entries__-jockey-example
 - key_count: 35
-  name: The Racing Api App__Models__Na_Entries__ Race Example
+  name: The Racing API App__Models__Na_Entries__ Race Example
   slug: the-racing-api-app__models__na_entries__-race-example
 - key_count: 21
-  name: The Racing Api App__Models__Na_Entries__ Runner Example
+  name: The Racing API App__Models__Na_Entries__ Runner Example
   slug: the-racing-api-app__models__na_entries__-runner-example
 - key_count: 7
-  name: The Racing Api App__Models__Na_Entries__ Trainer Example
+  name: The Racing API App__Models__Na_Entries__ Trainer Example
   slug: the-racing-api-app__models__na_entries__-trainer-example
 - key_count: 5
-  name: The Racing Api App__Models__Na_Entries__ Weather Example
+  name: The Racing API App__Models__Na_Entries__ Weather Example
   slug: the-racing-api-app__models__na_entries__-weather-example
 - key_count: 5
-  name: The Racing Api App__Models__Na_Meets__ Meet Example
+  name: The Racing API App__Models__Na_Meets__ Meet Example
   slug: the-racing-api-app__models__na_meets__-meet-example
 - key_count: 4
-  name: The Racing Api App__Models__Na_Meets__ Meets Example
+  name: The Racing API App__Models__Na_Meets__ Meets Example
   slug: the-racing-api-app__models__na_meets__-meets-example
 - key_count: 33
-  name: The Racing Api App__Models__Na_Results__ Race Example
+  name: The Racing API App__Models__Na_Results__ Race Example
   slug: the-racing-api-app__models__na_results__-race-example
 - key_count: 16
-  name: The Racing Api App__Models__Na_Results__ Runner Example
+  name: The Racing API App__Models__Na_Results__ Runner Example
   slug: the-racing-api-app__models__na_results__-runner-example
 - key_count: 7
-  name: The Racing Api App__Models__Na_Results__ Weather Example
+  name: The Racing API App__Models__Na_Results__ Weather Example
   slug: the-racing-api-app__models__na_results__-weather-example
 - key_count: 11
-  name: The Racing Api App__Models__Owners__ Course Example
+  name: The Racing API App__Models__Owners__ Course Example
   slug: the-racing-api-app__models__owners__-course-example
 - key_count: 12
-  name: The Racing Api App__Models__Owners__ Distance Example
+  name: The Racing API App__Models__Owners__ Distance Example
   slug: the-racing-api-app__models__owners__-distance-example
 - key_count: 10
-  name: The Racing Api App__Models__Owners__ Jockey Example
+  name: The Racing API App__Models__Owners__ Jockey Example
   slug: the-racing-api-app__models__owners__-jockey-example
 - key_count: 2
-  name: The Racing Api App__Models__Owners__ Owner Example
+  name: The Racing API App__Models__Owners__ Owner Example
   slug: the-racing-api-app__models__owners__-owner-example
 - key_count: 10
-  name: The Racing Api App__Models__Owners__ Trainer Example
+  name: The Racing API App__Models__Owners__ Trainer Example
   slug: the-racing-api-app__models__owners__-trainer-example
 - key_count: 26
-  name: The Racing Api App__Models__Racecards__ Runner Basic Example
+  name: The Racing API App__Models__Racecards__ Runner Basic Example
   slug: the-racing-api-app__models__racecards__-runner-basic-example
 - key_count: 48
-  name: The Racing Api App__Models__Racecards__ Runner Example
+  name: The Racing API App__Models__Racecards__ Runner Example
   slug: the-racing-api-app__models__racecards__-runner-example
 - key_count: 49
-  name: The Racing Api App__Models__Racecards__ Runner Odds Example
+  name: The Racing API App__Models__Racecards__ Runner Odds Example
   slug: the-racing-api-app__models__racecards__-runner-odds-example
 - key_count: 34
-  name: The Racing Api App__Models__Result__ Runner Basic Example
+  name: The Racing API App__Models__Result__ Runner Basic Example
   slug: the-racing-api-app__models__result__-runner-basic-example
 - key_count: 9
-  name: The Racing Api App__Models__Sires__ Class Example
+  name: The Racing API App__Models__Sires__ Class Example
   slug: the-racing-api-app__models__sires__-class-example
 - key_count: 12
-  name: The Racing Api App__Models__Sires__ Distance Example
+  name: The Racing API App__Models__Sires__ Distance Example
   slug: the-racing-api-app__models__sires__-distance-example
 - key_count: 11
-  name: The Racing Api App__Models__Trainers__ Course Example
+  name: The Racing API App__Models__Trainers__ Course Example
   slug: the-racing-api-app__models__trainers__-course-example
 - key_count: 12
-  name: The Racing Api App__Models__Trainers__ Distance Example
+  name: The Racing API App__Models__Trainers__ Distance Example
   slug: the-racing-api-app__models__trainers__-distance-example
 - key_count: 10
-  name: The Racing Api App__Models__Trainers__ Jockey Example
+  name: The Racing API App__Models__Trainers__ Jockey Example
   slug: the-racing-api-app__models__trainers__-jockey-example
 - key_count: 10
-  name: The Racing Api App__Models__Trainers__ Owner Example
+  name: The Racing API App__Models__Trainers__ Owner Example
   slug: the-racing-api-app__models__trainers__-owner-example
 - key_count: 2
-  name: The Racing Api App__Models__Trainers__ Trainer Example
+  name: The Racing API App__Models__Trainers__ Trainer Example
   slug: the-racing-api-app__models__trainers__-trainer-example
 - key_count: 2
-  name: The Racing Api Change Example
+  name: The Racing API Change Example
   slug: the-racing-api-change-example
 - key_count: 2
-  name: The Racing Api Courses Page Example
+  name: The Racing API Courses Page Example
   slug: the-racing-api-courses-page-example
 - key_count: 5
-  name: The Racing Api Dam Class Analysis Example
+  name: The Racing API Dam Class Analysis Example
   slug: the-racing-api-dam-class-analysis-example
 - key_count: 5
-  name: The Racing Api Dam Distance Analysis Example
+  name: The Racing API Dam Distance Analysis Example
   slug: the-racing-api-dam-distance-analysis-example
 - key_count: 2
-  name: The Racing Api Dam Example
+  name: The Racing API Dam Example
   slug: the-racing-api-dam-example
 - key_count: 1
-  name: The Racing Api Dams Example
+  name: The Racing API Dams Example
   slug: the-racing-api-dams-example
 - key_count: 5
-  name: The Racing Api Damsire Class Analysis Example
+  name: The Racing API Damsire Class Analysis Example
   slug: the-racing-api-damsire-class-analysis-example
 - key_count: 5
-  name: The Racing Api Damsire Distance Analysis Example
+  name: The Racing API Damsire Distance Analysis Example
   slug: the-racing-api-damsire-distance-analysis-example
 - key_count: 2
-  name: The Racing Api Damsire Example
+  name: The Racing API Damsire Example
   slug: the-racing-api-damsire-example
 - key_count: 1
-  name: The Racing Api Damsires Example
+  name: The Racing API Damsires Example
   slug: the-racing-api-damsires-example
 - key_count: 13
-  name: The Racing Api Distances Example
+  name: The Racing API Distances Example
   slug: the-racing-api-distances-example
 - key_count: 7
-  name: The Racing Api Entries Example
+  name: The Racing API Entries Example
   slug: the-racing-api-entries-example
 - key_count: 6
-  name: The Racing Api Fraction Example
+  name: The Racing API Fraction Example
   slug: the-racing-api-fraction-example
 - key_count: 9
-  name: The Racing Api Horse Ages Example
+  name: The Racing API Horse Ages Example
   slug: the-racing-api-horse-ages-example
 - key_count: 11
-  name: The Racing Api Horse Distance Time Analysis Example
+  name: The Racing API Horse Distance Time Analysis Example
   slug: the-racing-api-horse-distance-time-analysis-example
 - key_count: 8
-  name: The Racing Api Horse Example
+  name: The Racing API Horse Example
   slug: the-racing-api-horse-example
 - key_count: 4
-  name: The Racing Api Horse Pool Example
+  name: The Racing API Horse Pool Example
   slug: the-racing-api-horse-pool-example
 - key_count: 14
-  name: The Racing Api Horse Pro Example
+  name: The Racing API Horse Pro Example
   slug: the-racing-api-horse-pro-example
 - key_count: 1
-  name: The Racing Api Horses Example
+  name: The Racing API Horses Example
   slug: the-racing-api-horses-example
 - key_count: 5
-  name: The Racing Api Jockey Course Analysis Example
+  name: The Racing API Jockey Course Analysis Example
   slug: the-racing-api-jockey-course-analysis-example
 - key_count: 5
-  name: The Racing Api Jockey Distance Analysis Example
+  name: The Racing API Jockey Distance Analysis Example
   slug: the-racing-api-jockey-distance-analysis-example
 - key_count: 5
-  name: The Racing Api Jockey Owner Analysis Example
+  name: The Racing API Jockey Owner Analysis Example
   slug: the-racing-api-jockey-owner-analysis-example
 - key_count: 5
-  name: The Racing Api Jockey Trainer Analysis Example
+  name: The Racing API Jockey Trainer Analysis Example
   slug: the-racing-api-jockey-trainer-analysis-example
 - key_count: 1
-  name: The Racing Api Jockeys Example
+  name: The Racing API Jockeys Example
   slug: the-racing-api-jockeys-example
 - key_count: 7
-  name: The Racing Api Meet Races Example
+  name: The Racing API Meet Races Example
   slug: the-racing-api-meet-races-example
 - key_count: 7
-  name: The Racing Api Odds History Example
+  name: The Racing API Odds History Example
   slug: the-racing-api-odds-history-example
 - key_count: 6
-  name: The Racing Api Odds No History Example
+  name: The Racing API Odds No History Example
   slug: the-racing-api-odds-no-history-example
 - key_count: 5
-  name: The Racing Api Owner Course Analysis Example
+  name: The Racing API Owner Course Analysis Example
   slug: the-racing-api-owner-course-analysis-example
 - key_count: 5
-  name: The Racing Api Owner Distance Analysis Example
+  name: The Racing API Owner Distance Analysis Example
   slug: the-racing-api-owner-distance-analysis-example
 - key_count: 5
-  name: The Racing Api Owner Jockey Analysis Example
+  name: The Racing API Owner Jockey Analysis Example
   slug: the-racing-api-owner-jockey-analysis-example
 - key_count: 5
-  name: The Racing Api Owner Trainer Analysis Example
+  name: The Racing API Owner Trainer Analysis Example
   slug: the-racing-api-owner-trainer-analysis-example
 - key_count: 1
-  name: The Racing Api Owners Example
+  name: The Racing API Owners Example
   slug: the-racing-api-owners-example
 - key_count: 9
-  name: The Racing Api Payoff Example
+  name: The Racing API Payoff Example
   slug: the-racing-api-payoff-example
 - key_count: 2
-  name: The Racing Api Race Key Example
+  name: The Racing API Race Key Example
   slug: the-racing-api-race-key-example
 - key_count: 7
-  name: The Racing Api Race Pool Example
+  name: The Racing API Race Pool Example
   slug: the-racing-api-race-pool-example
 - key_count: 7
-  name: The Racing Api Race Runner Odds Bookmakers Example
+  name: The Racing API Race Runner Odds Bookmakers Example
   slug: the-racing-api-race-runner-odds-bookmakers-example
 - key_count: 4
-  name: The Racing Api Race Runner Odds Example
+  name: The Racing API Race Runner Odds Example
   slug: the-racing-api-race-runner-odds-example
 - key_count: 3
-  name: The Racing Api Race Runner Odds History Example
+  name: The Racing API Race Runner Odds History Example
   slug: the-racing-api-race-runner-odds-history-example
 - key_count: 20
-  name: The Racing Api Racecard Basic Example
+  name: The Racing API Racecard Basic Example
   slug: the-racing-api-racecard-basic-example
 - key_count: 29
-  name: The Racing Api Racecard Example
+  name: The Racing API Racecard Example
   slug: the-racing-api-racecard-example
 - key_count: 33
-  name: The Racing Api Racecard Odds Example
+  name: The Racing API Racecard Odds Example
   slug: the-racing-api-racecard-odds-example
 - key_count: 33
-  name: The Racing Api Racecard Odds Pro Example
+  name: The Racing API Racecard Odds Pro Example
   slug: the-racing-api-racecard-odds-pro-example
 - key_count: 11
-  name: The Racing Api Racecard Summary Example
+  name: The Racing API Racecard Summary Example
   slug: the-racing-api-racecard-summary-example
 - key_count: 5
-  name: The Racing Api Racecards Basic Page Example
+  name: The Racing API Racecards Basic Page Example
   slug: the-racing-api-racecards-basic-page-example
 - key_count: 5
-  name: The Racing Api Racecards Odds Page Example
+  name: The Racing API Racecards Odds Page Example
   slug: the-racing-api-racecards-odds-page-example
 - key_count: 5
-  name: The Racing Api Racecards Odds Pro Page Example
+  name: The Racing API Racecards Odds Pro Page Example
   slug: the-racing-api-racecards-odds-pro-page-example
 - key_count: 5
-  name: The Racing Api Racecards Page Example
+  name: The Racing API Racecards Page Example
   slug: the-racing-api-racecards-page-example
 - key_count: 2
-  name: The Racing Api Racecards Summary Example
+  name: The Racing API Racecards Summary Example
   slug: the-racing-api-racecards-summary-example
 - key_count: 1
-  name: The Racing Api Races Example
+  name: The Racing API Races Example
   slug: the-racing-api-races-example
 - key_count: 2
-  name: The Racing Api Region Example
+  name: The Racing API Region Example
   slug: the-racing-api-region-example
 - key_count: 31
-  name: The Racing Api Result Basic Example
+  name: The Racing API Result Basic Example
   slug: the-racing-api-result-basic-example
 - key_count: 17
-  name: The Racing Api Result Free Example
+  name: The Racing API Result Free Example
   slug: the-racing-api-result-free-example
 - key_count: 31
-  name: The Racing Api Result Standard Example
+  name: The Racing API Result Standard Example
   slug: the-racing-api-result-standard-example
 - key_count: 5
-  name: The Racing Api Results Basic Page Example
+  name: The Racing API Results Basic Page Example
   slug: the-racing-api-results-basic-page-example
 - key_count: 7
-  name: The Racing Api Results Example
+  name: The Racing API Results Example
   slug: the-racing-api-results-example
 - key_count: 5
-  name: The Racing Api Results Free Page Example
+  name: The Racing API Results Free Page Example
   slug: the-racing-api-results-free-page-example
 - key_count: 5
-  name: The Racing Api Results Standard Page Example
+  name: The Racing API Results Standard Page Example
   slug: the-racing-api-results-standard-page-example
 - key_count: 23
-  name: The Racing Api Runner Free Example
+  name: The Racing API Runner Free Example
   slug: the-racing-api-runner-free-example
 - key_count: 2
-  name: The Racing Api Runner Medical Example
+  name: The Racing API Runner Medical Example
   slug: the-racing-api-runner-medical-example
 - key_count: 49
-  name: The Racing Api Runner Odds Pro Example
+  name: The Racing API Runner Odds Pro Example
   slug: the-racing-api-runner-odds-pro-example
 - key_count: 3
-  name: The Racing Api Runner Prev Owner Example
+  name: The Racing API Runner Prev Owner Example
   slug: the-racing-api-runner-prev-owner-example
 - key_count: 3
-  name: The Racing Api Runner Prev Trainer Example
+  name: The Racing API Runner Prev Trainer Example
   slug: the-racing-api-runner-prev-trainer-example
 - key_count: 10
-  name: The Racing Api Runner Quote Example
+  name: The Racing API Runner Quote Example
   slug: the-racing-api-runner-quote-example
 - key_count: 1
-  name: The Racing Api Runner Stable Tour Example
+  name: The Racing API Runner Stable Tour Example
   slug: the-racing-api-runner-stable-tour-example
 - key_count: 35
-  name: The Racing Api Runner Standard Example
+  name: The Racing API Runner Standard Example
   slug: the-racing-api-runner-standard-example
 - key_count: 4
-  name: The Racing Api Runner Stats Breakdown Example
+  name: The Racing API Runner Stats Breakdown Example
   slug: the-racing-api-runner-stats-breakdown-example
 - key_count: 19
-  name: The Racing Api Runner Stats Example
+  name: The Racing API Runner Stats Example
   slug: the-racing-api-runner-stats-example
 - key_count: 3
-  name: The Racing Api Runner Trainer14 Days Example
+  name: The Racing API Runner Trainer14 Days Example
   slug: the-racing-api-runner-trainer14-days-example
 - key_count: 5
-  name: The Racing Api Sire Class Analysis Example
+  name: The Racing API Sire Class Analysis Example
   slug: the-racing-api-sire-class-analysis-example
 - key_count: 5
-  name: The Racing Api Sire Distance Analysis Example
+  name: The Racing API Sire Distance Analysis Example
   slug: the-racing-api-sire-distance-analysis-example
 - key_count: 2
-  name: The Racing Api Sire Example
+  name: The Racing API Sire Example
   slug: the-racing-api-sire-example
 - key_count: 1
-  name: The Racing Api Sires Example
+  name: The Racing API Sires Example
   slug: the-racing-api-sires-example
 - key_count: 8
-  name: The Racing Api Time Data Example
+  name: The Racing API Time Data Example
   slug: the-racing-api-time-data-example
 - key_count: 6
-  name: The Racing Api Times Going Example
+  name: The Racing API Times Going Example
   slug: the-racing-api-times-going-example
 - key_count: 5
-  name: The Racing Api Trainer Course Analysis Example
+  name: The Racing API Trainer Course Analysis Example
   slug: the-racing-api-trainer-course-analysis-example
 - key_count: 5
-  name: The Racing Api Trainer Distance Analysis Example
+  name: The Racing API Trainer Distance Analysis Example
   slug: the-racing-api-trainer-distance-analysis-example
 - key_count: 5
-  name: The Racing Api Trainer Horse Age Analysis Example
+  name: The Racing API Trainer Horse Age Analysis Example
   slug: the-racing-api-trainer-horse-age-analysis-example
 - key_count: 5
-  name: The Racing Api Trainer Jockey Analysis Example
+  name: The Racing API Trainer Jockey Analysis Example
   slug: the-racing-api-trainer-jockey-analysis-example
 - key_count: 5
-  name: The Racing Api Trainer Owner Analysis Example
+  name: The Racing API Trainer Owner Analysis Example
   slug: the-racing-api-trainer-owner-analysis-example
 - key_count: 1
-  name: The Racing Api Trainers Example
+  name: The Racing API Trainers Example
   slug: the-racing-api-trainers-example
 - key_count: 3
-  name: The Racing Api Wager Type Example
+  name: The Racing API Wager Type Example
   slug: the-racing-api-wager-type-example
 features:
 - 'The Racing API: free public API'
@@ -625,7 +650,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: The Racing Api Finops
+  name: The Racing API Finops
   primary_unit: ''
   service_category: ''
   slug: the-racing-api-finops
@@ -641,6 +666,15 @@ integrations:
 - description: Integration via remote MCP server
   name: Grok
 json_schemas:
+- name: Meets
+  property_count: 1
+  slug: the-racing-api-app-models-aus-meets-meets
+- name: Race
+  property_count: 21
+  slug: the-racing-api-app-models-aus-races-race
+- name: Meets
+  property_count: 4
+  slug: the-racing-api-app-models-na-meets-meets
 - name: app__models__aus_meets__Meet
   property_count: 6
   slug: the-racing-api-app__models__aus_meets__-meet
@@ -1008,370 +1042,370 @@ json_schemas:
   property_count: 3
   slug: the-racing-api-wager-type
 json_structures:
-- name: The Racing Api App__Models__Aus_Meets__ Meet Structure
+- name: The Racing API App__Models__Aus_Meets__ Meet Structure
   property_count: 6
   slug: the-racing-api-app__models__aus_meets__-meet-structure
-- name: The Racing Api App__Models__Aus_Meets__ Meets Structure
+- name: The Racing API App__Models__Aus_Meets__ Meets Structure
   property_count: 1
   slug: the-racing-api-app__models__aus_meets__-meets-structure
-- name: The Racing Api App__Models__Aus_Races__ Race Structure
+- name: The Racing API App__Models__Aus_Races__ Race Structure
   property_count: 21
   slug: the-racing-api-app__models__aus_races__-race-structure
-- name: The Racing Api App__Models__Aus_Races__ Runner Odds Structure
+- name: The Racing API App__Models__Aus_Races__ Runner Odds Structure
   property_count: 3
   slug: the-racing-api-app__models__aus_races__-runner-odds-structure
-- name: The Racing Api App__Models__Aus_Races__ Runner Structure
+- name: The Racing API App__Models__Aus_Races__ Runner Structure
   property_count: 29
   slug: the-racing-api-app__models__aus_races__-runner-structure
-- name: The Racing Api App__Models__Courses__ Course Structure
+- name: The Racing API App__Models__Courses__ Course Structure
   property_count: 4
   slug: the-racing-api-app__models__courses__-course-structure
-- name: The Racing Api App__Models__Dams__ Class Structure
+- name: The Racing API App__Models__Dams__ Class Structure
   property_count: 9
   slug: the-racing-api-app__models__dams__-class-structure
-- name: The Racing Api App__Models__Dams__ Distance Structure
+- name: The Racing API App__Models__Dams__ Distance Structure
   property_count: 12
   slug: the-racing-api-app__models__dams__-distance-structure
-- name: The Racing Api App__Models__Damsires__ Class Structure
+- name: The Racing API App__Models__Damsires__ Class Structure
   property_count: 9
   slug: the-racing-api-app__models__damsires__-class-structure
-- name: The Racing Api App__Models__Damsires__ Distance Structure
+- name: The Racing API App__Models__Damsires__ Distance Structure
   property_count: 12
   slug: the-racing-api-app__models__damsires__-distance-structure
-- name: The Racing Api App__Models__Jockeys__ Course Structure
+- name: The Racing API App__Models__Jockeys__ Course Structure
   property_count: 11
   slug: the-racing-api-app__models__jockeys__-course-structure
-- name: The Racing Api App__Models__Jockeys__ Distance Structure
+- name: The Racing API App__Models__Jockeys__ Distance Structure
   property_count: 12
   slug: the-racing-api-app__models__jockeys__-distance-structure
-- name: The Racing Api App__Models__Jockeys__ Jockey Structure
+- name: The Racing API App__Models__Jockeys__ Jockey Structure
   property_count: 2
   slug: the-racing-api-app__models__jockeys__-jockey-structure
-- name: The Racing Api App__Models__Jockeys__ Owner Structure
+- name: The Racing API App__Models__Jockeys__ Owner Structure
   property_count: 10
   slug: the-racing-api-app__models__jockeys__-owner-structure
-- name: The Racing Api App__Models__Jockeys__ Trainer Structure
+- name: The Racing API App__Models__Jockeys__ Trainer Structure
   property_count: 10
   slug: the-racing-api-app__models__jockeys__-trainer-structure
-- name: The Racing Api App__Models__Na_Entries__ Jockey Structure
+- name: The Racing API App__Models__Na_Entries__ Jockey Structure
   property_count: 7
   slug: the-racing-api-app__models__na_entries__-jockey-structure
-- name: The Racing Api App__Models__Na_Entries__ Race Structure
+- name: The Racing API App__Models__Na_Entries__ Race Structure
   property_count: 36
   slug: the-racing-api-app__models__na_entries__-race-structure
-- name: The Racing Api App__Models__Na_Entries__ Runner Structure
+- name: The Racing API App__Models__Na_Entries__ Runner Structure
   property_count: 21
   slug: the-racing-api-app__models__na_entries__-runner-structure
-- name: The Racing Api App__Models__Na_Entries__ Trainer Structure
+- name: The Racing API App__Models__Na_Entries__ Trainer Structure
   property_count: 7
   slug: the-racing-api-app__models__na_entries__-trainer-structure
-- name: The Racing Api App__Models__Na_Entries__ Weather Structure
+- name: The Racing API App__Models__Na_Entries__ Weather Structure
   property_count: 5
   slug: the-racing-api-app__models__na_entries__-weather-structure
-- name: The Racing Api App__Models__Na_Meets__ Meet Structure
+- name: The Racing API App__Models__Na_Meets__ Meet Structure
   property_count: 5
   slug: the-racing-api-app__models__na_meets__-meet-structure
-- name: The Racing Api App__Models__Na_Meets__ Meets Structure
+- name: The Racing API App__Models__Na_Meets__ Meets Structure
   property_count: 4
   slug: the-racing-api-app__models__na_meets__-meets-structure
-- name: The Racing Api App__Models__Na_Results__ Race Structure
+- name: The Racing API App__Models__Na_Results__ Race Structure
   property_count: 33
   slug: the-racing-api-app__models__na_results__-race-structure
-- name: The Racing Api App__Models__Na_Results__ Runner Structure
+- name: The Racing API App__Models__Na_Results__ Runner Structure
   property_count: 16
   slug: the-racing-api-app__models__na_results__-runner-structure
-- name: The Racing Api App__Models__Na_Results__ Weather Structure
+- name: The Racing API App__Models__Na_Results__ Weather Structure
   property_count: 7
   slug: the-racing-api-app__models__na_results__-weather-structure
-- name: The Racing Api App__Models__Owners__ Course Structure
+- name: The Racing API App__Models__Owners__ Course Structure
   property_count: 11
   slug: the-racing-api-app__models__owners__-course-structure
-- name: The Racing Api App__Models__Owners__ Distance Structure
+- name: The Racing API App__Models__Owners__ Distance Structure
   property_count: 12
   slug: the-racing-api-app__models__owners__-distance-structure
-- name: The Racing Api App__Models__Owners__ Jockey Structure
+- name: The Racing API App__Models__Owners__ Jockey Structure
   property_count: 10
   slug: the-racing-api-app__models__owners__-jockey-structure
-- name: The Racing Api App__Models__Owners__ Owner Structure
+- name: The Racing API App__Models__Owners__ Owner Structure
   property_count: 2
   slug: the-racing-api-app__models__owners__-owner-structure
-- name: The Racing Api App__Models__Owners__ Trainer Structure
+- name: The Racing API App__Models__Owners__ Trainer Structure
   property_count: 10
   slug: the-racing-api-app__models__owners__-trainer-structure
-- name: The Racing Api App__Models__Racecards__ Runner Basic Structure
+- name: The Racing API App__Models__Racecards__ Runner Basic Structure
   property_count: 26
   slug: the-racing-api-app__models__racecards__-runner-basic-structure
-- name: The Racing Api App__Models__Racecards__ Runner Odds Structure
+- name: The Racing API App__Models__Racecards__ Runner Odds Structure
   property_count: 49
   slug: the-racing-api-app__models__racecards__-runner-odds-structure
-- name: The Racing Api App__Models__Racecards__ Runner Structure
+- name: The Racing API App__Models__Racecards__ Runner Structure
   property_count: 48
   slug: the-racing-api-app__models__racecards__-runner-structure
-- name: The Racing Api App__Models__Result__ Runner Basic Structure
+- name: The Racing API App__Models__Result__ Runner Basic Structure
   property_count: 34
   slug: the-racing-api-app__models__result__-runner-basic-structure
-- name: The Racing Api App__Models__Sires__ Class Structure
+- name: The Racing API App__Models__Sires__ Class Structure
   property_count: 9
   slug: the-racing-api-app__models__sires__-class-structure
-- name: The Racing Api App__Models__Sires__ Distance Structure
+- name: The Racing API App__Models__Sires__ Distance Structure
   property_count: 12
   slug: the-racing-api-app__models__sires__-distance-structure
-- name: The Racing Api App__Models__Trainers__ Course Structure
+- name: The Racing API App__Models__Trainers__ Course Structure
   property_count: 11
   slug: the-racing-api-app__models__trainers__-course-structure
-- name: The Racing Api App__Models__Trainers__ Distance Structure
+- name: The Racing API App__Models__Trainers__ Distance Structure
   property_count: 12
   slug: the-racing-api-app__models__trainers__-distance-structure
-- name: The Racing Api App__Models__Trainers__ Jockey Structure
+- name: The Racing API App__Models__Trainers__ Jockey Structure
   property_count: 10
   slug: the-racing-api-app__models__trainers__-jockey-structure
-- name: The Racing Api App__Models__Trainers__ Owner Structure
+- name: The Racing API App__Models__Trainers__ Owner Structure
   property_count: 10
   slug: the-racing-api-app__models__trainers__-owner-structure
-- name: The Racing Api App__Models__Trainers__ Trainer Structure
+- name: The Racing API App__Models__Trainers__ Trainer Structure
   property_count: 2
   slug: the-racing-api-app__models__trainers__-trainer-structure
-- name: The Racing Api Change Structure
+- name: The Racing API Change Structure
   property_count: 2
   slug: the-racing-api-change-structure
-- name: The Racing Api Courses Page Structure
+- name: The Racing API Courses Page Structure
   property_count: 2
   slug: the-racing-api-courses-page-structure
-- name: The Racing Api Dam Class Analysis Structure
+- name: The Racing API Dam Class Analysis Structure
   property_count: 5
   slug: the-racing-api-dam-class-analysis-structure
-- name: The Racing Api Dam Distance Analysis Structure
+- name: The Racing API Dam Distance Analysis Structure
   property_count: 5
   slug: the-racing-api-dam-distance-analysis-structure
-- name: The Racing Api Dam Structure
+- name: The Racing API Dam Structure
   property_count: 2
   slug: the-racing-api-dam-structure
-- name: The Racing Api Dams Structure
+- name: The Racing API Dams Structure
   property_count: 1
   slug: the-racing-api-dams-structure
-- name: The Racing Api Damsire Class Analysis Structure
+- name: The Racing API Damsire Class Analysis Structure
   property_count: 5
   slug: the-racing-api-damsire-class-analysis-structure
-- name: The Racing Api Damsire Distance Analysis Structure
+- name: The Racing API Damsire Distance Analysis Structure
   property_count: 5
   slug: the-racing-api-damsire-distance-analysis-structure
-- name: The Racing Api Damsire Structure
+- name: The Racing API Damsire Structure
   property_count: 2
   slug: the-racing-api-damsire-structure
-- name: The Racing Api Damsires Structure
+- name: The Racing API Damsires Structure
   property_count: 1
   slug: the-racing-api-damsires-structure
-- name: The Racing Api Distances Structure
+- name: The Racing API Distances Structure
   property_count: 13
   slug: the-racing-api-distances-structure
-- name: The Racing Api Entries Structure
+- name: The Racing API Entries Structure
   property_count: 7
   slug: the-racing-api-entries-structure
-- name: The Racing Api Fraction Structure
+- name: The Racing API Fraction Structure
   property_count: 6
   slug: the-racing-api-fraction-structure
-- name: The Racing Api Horse Ages Structure
+- name: The Racing API Horse Ages Structure
   property_count: 9
   slug: the-racing-api-horse-ages-structure
-- name: The Racing Api Horse Distance Time Analysis Structure
+- name: The Racing API Horse Distance Time Analysis Structure
   property_count: 11
   slug: the-racing-api-horse-distance-time-analysis-structure
-- name: The Racing Api Horse Pool Structure
+- name: The Racing API Horse Pool Structure
   property_count: 4
   slug: the-racing-api-horse-pool-structure
-- name: The Racing Api Horse Pro Structure
+- name: The Racing API Horse Pro Structure
   property_count: 14
   slug: the-racing-api-horse-pro-structure
-- name: The Racing Api Horse Structure
+- name: The Racing API Horse Structure
   property_count: 8
   slug: the-racing-api-horse-structure
-- name: The Racing Api Horses Structure
+- name: The Racing API Horses Structure
   property_count: 1
   slug: the-racing-api-horses-structure
-- name: The Racing Api Jockey Course Analysis Structure
+- name: The Racing API Jockey Course Analysis Structure
   property_count: 5
   slug: the-racing-api-jockey-course-analysis-structure
-- name: The Racing Api Jockey Distance Analysis Structure
+- name: The Racing API Jockey Distance Analysis Structure
   property_count: 5
   slug: the-racing-api-jockey-distance-analysis-structure
-- name: The Racing Api Jockey Owner Analysis Structure
+- name: The Racing API Jockey Owner Analysis Structure
   property_count: 5
   slug: the-racing-api-jockey-owner-analysis-structure
-- name: The Racing Api Jockey Trainer Analysis Structure
+- name: The Racing API Jockey Trainer Analysis Structure
   property_count: 5
   slug: the-racing-api-jockey-trainer-analysis-structure
-- name: The Racing Api Jockeys Structure
+- name: The Racing API Jockeys Structure
   property_count: 1
   slug: the-racing-api-jockeys-structure
-- name: The Racing Api Meet Races Structure
+- name: The Racing API Meet Races Structure
   property_count: 7
   slug: the-racing-api-meet-races-structure
-- name: The Racing Api Odds History Structure
+- name: The Racing API Odds History Structure
   property_count: 7
   slug: the-racing-api-odds-history-structure
-- name: The Racing Api Odds No History Structure
+- name: The Racing API Odds No History Structure
   property_count: 6
   slug: the-racing-api-odds-no-history-structure
-- name: The Racing Api Owner Course Analysis Structure
+- name: The Racing API Owner Course Analysis Structure
   property_count: 5
   slug: the-racing-api-owner-course-analysis-structure
-- name: The Racing Api Owner Distance Analysis Structure
+- name: The Racing API Owner Distance Analysis Structure
   property_count: 5
   slug: the-racing-api-owner-distance-analysis-structure
-- name: The Racing Api Owner Jockey Analysis Structure
+- name: The Racing API Owner Jockey Analysis Structure
   property_count: 5
   slug: the-racing-api-owner-jockey-analysis-structure
-- name: The Racing Api Owner Trainer Analysis Structure
+- name: The Racing API Owner Trainer Analysis Structure
   property_count: 5
   slug: the-racing-api-owner-trainer-analysis-structure
-- name: The Racing Api Owners Structure
+- name: The Racing API Owners Structure
   property_count: 1
   slug: the-racing-api-owners-structure
-- name: The Racing Api Payoff Structure
+- name: The Racing API Payoff Structure
   property_count: 9
   slug: the-racing-api-payoff-structure
-- name: The Racing Api Race Key Structure
+- name: The Racing API Race Key Structure
   property_count: 2
   slug: the-racing-api-race-key-structure
-- name: The Racing Api Race Pool Structure
+- name: The Racing API Race Pool Structure
   property_count: 7
   slug: the-racing-api-race-pool-structure
-- name: The Racing Api Race Runner Odds Bookmakers Structure
+- name: The Racing API Race Runner Odds Bookmakers Structure
   property_count: 7
   slug: the-racing-api-race-runner-odds-bookmakers-structure
-- name: The Racing Api Race Runner Odds History Structure
+- name: The Racing API Race Runner Odds History Structure
   property_count: 3
   slug: the-racing-api-race-runner-odds-history-structure
-- name: The Racing Api Race Runner Odds Structure
+- name: The Racing API Race Runner Odds Structure
   property_count: 4
   slug: the-racing-api-race-runner-odds-structure
-- name: The Racing Api Racecard Basic Structure
+- name: The Racing API Racecard Basic Structure
   property_count: 20
   slug: the-racing-api-racecard-basic-structure
-- name: The Racing Api Racecard Odds Pro Structure
+- name: The Racing API Racecard Odds Pro Structure
   property_count: 33
   slug: the-racing-api-racecard-odds-pro-structure
-- name: The Racing Api Racecard Odds Structure
+- name: The Racing API Racecard Odds Structure
   property_count: 33
   slug: the-racing-api-racecard-odds-structure
-- name: The Racing Api Racecard Structure
+- name: The Racing API Racecard Structure
   property_count: 29
   slug: the-racing-api-racecard-structure
-- name: The Racing Api Racecard Summary Structure
+- name: The Racing API Racecard Summary Structure
   property_count: 11
   slug: the-racing-api-racecard-summary-structure
-- name: The Racing Api Racecards Basic Page Structure
+- name: The Racing API Racecards Basic Page Structure
   property_count: 5
   slug: the-racing-api-racecards-basic-page-structure
-- name: The Racing Api Racecards Odds Page Structure
+- name: The Racing API Racecards Odds Page Structure
   property_count: 5
   slug: the-racing-api-racecards-odds-page-structure
-- name: The Racing Api Racecards Odds Pro Page Structure
+- name: The Racing API Racecards Odds Pro Page Structure
   property_count: 5
   slug: the-racing-api-racecards-odds-pro-page-structure
-- name: The Racing Api Racecards Page Structure
+- name: The Racing API Racecards Page Structure
   property_count: 5
   slug: the-racing-api-racecards-page-structure
-- name: The Racing Api Racecards Summary Structure
+- name: The Racing API Racecards Summary Structure
   property_count: 2
   slug: the-racing-api-racecards-summary-structure
-- name: The Racing Api Races Structure
+- name: The Racing API Races Structure
   property_count: 1
   slug: the-racing-api-races-structure
-- name: The Racing Api Region Structure
+- name: The Racing API Region Structure
   property_count: 2
   slug: the-racing-api-region-structure
-- name: The Racing Api Result Basic Structure
+- name: The Racing API Result Basic Structure
   property_count: 31
   slug: the-racing-api-result-basic-structure
-- name: The Racing Api Result Free Structure
+- name: The Racing API Result Free Structure
   property_count: 17
   slug: the-racing-api-result-free-structure
-- name: The Racing Api Result Standard Structure
+- name: The Racing API Result Standard Structure
   property_count: 31
   slug: the-racing-api-result-standard-structure
-- name: The Racing Api Results Basic Page Structure
+- name: The Racing API Results Basic Page Structure
   property_count: 5
   slug: the-racing-api-results-basic-page-structure
-- name: The Racing Api Results Free Page Structure
+- name: The Racing API Results Free Page Structure
   property_count: 5
   slug: the-racing-api-results-free-page-structure
-- name: The Racing Api Results Standard Page Structure
+- name: The Racing API Results Standard Page Structure
   property_count: 5
   slug: the-racing-api-results-standard-page-structure
-- name: The Racing Api Results Structure
+- name: The Racing API Results Structure
   property_count: 7
   slug: the-racing-api-results-structure
-- name: The Racing Api Runner Free Structure
+- name: The Racing API Runner Free Structure
   property_count: 23
   slug: the-racing-api-runner-free-structure
-- name: The Racing Api Runner Medical Structure
+- name: The Racing API Runner Medical Structure
   property_count: 2
   slug: the-racing-api-runner-medical-structure
-- name: The Racing Api Runner Odds Pro Structure
+- name: The Racing API Runner Odds Pro Structure
   property_count: 49
   slug: the-racing-api-runner-odds-pro-structure
-- name: The Racing Api Runner Prev Owner Structure
+- name: The Racing API Runner Prev Owner Structure
   property_count: 3
   slug: the-racing-api-runner-prev-owner-structure
-- name: The Racing Api Runner Prev Trainer Structure
+- name: The Racing API Runner Prev Trainer Structure
   property_count: 3
   slug: the-racing-api-runner-prev-trainer-structure
-- name: The Racing Api Runner Quote Structure
+- name: The Racing API Runner Quote Structure
   property_count: 10
   slug: the-racing-api-runner-quote-structure
-- name: The Racing Api Runner Stable Tour Structure
+- name: The Racing API Runner Stable Tour Structure
   property_count: 1
   slug: the-racing-api-runner-stable-tour-structure
-- name: The Racing Api Runner Standard Structure
+- name: The Racing API Runner Standard Structure
   property_count: 35
   slug: the-racing-api-runner-standard-structure
-- name: The Racing Api Runner Stats Breakdown Structure
+- name: The Racing API Runner Stats Breakdown Structure
   property_count: 4
   slug: the-racing-api-runner-stats-breakdown-structure
-- name: The Racing Api Runner Stats Structure
+- name: The Racing API Runner Stats Structure
   property_count: 19
   slug: the-racing-api-runner-stats-structure
-- name: The Racing Api Runner Trainer14 Days Structure
+- name: The Racing API Runner Trainer14 Days Structure
   property_count: 3
   slug: the-racing-api-runner-trainer14-days-structure
-- name: The Racing Api Sire Class Analysis Structure
+- name: The Racing API Sire Class Analysis Structure
   property_count: 5
   slug: the-racing-api-sire-class-analysis-structure
-- name: The Racing Api Sire Distance Analysis Structure
+- name: The Racing API Sire Distance Analysis Structure
   property_count: 5
   slug: the-racing-api-sire-distance-analysis-structure
-- name: The Racing Api Sire Structure
+- name: The Racing API Sire Structure
   property_count: 2
   slug: the-racing-api-sire-structure
-- name: The Racing Api Sires Structure
+- name: The Racing API Sires Structure
   property_count: 1
   slug: the-racing-api-sires-structure
-- name: The Racing Api Time Data Structure
+- name: The Racing API Time Data Structure
   property_count: 8
   slug: the-racing-api-time-data-structure
-- name: The Racing Api Times Going Structure
+- name: The Racing API Times Going Structure
   property_count: 6
   slug: the-racing-api-times-going-structure
-- name: The Racing Api Trainer Course Analysis Structure
+- name: The Racing API Trainer Course Analysis Structure
   property_count: 5
   slug: the-racing-api-trainer-course-analysis-structure
-- name: The Racing Api Trainer Distance Analysis Structure
+- name: The Racing API Trainer Distance Analysis Structure
   property_count: 5
   slug: the-racing-api-trainer-distance-analysis-structure
-- name: The Racing Api Trainer Horse Age Analysis Structure
+- name: The Racing API Trainer Horse Age Analysis Structure
   property_count: 5
   slug: the-racing-api-trainer-horse-age-analysis-structure
-- name: The Racing Api Trainer Jockey Analysis Structure
+- name: The Racing API Trainer Jockey Analysis Structure
   property_count: 5
   slug: the-racing-api-trainer-jockey-analysis-structure
-- name: The Racing Api Trainer Owner Analysis Structure
+- name: The Racing API Trainer Owner Analysis Structure
   property_count: 5
   slug: the-racing-api-trainer-owner-analysis-structure
-- name: The Racing Api Trainers Structure
+- name: The Racing API Trainers Structure
   property_count: 1
   slug: the-racing-api-trainers-structure
-- name: The Racing Api Wager Type Structure
+- name: The Racing API Wager Type Structure
   property_count: 3
   slug: the-racing-api-wager-type-structure
 jsonld:
@@ -1388,21 +1422,21 @@ modified: '2026-05-19'
 name: The Racing API
 nav: Providers
 network: true
-overview: 'The Racing API publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Australia API, Courses API, Dams API, and 11 more. Tagged areas include Horse Racing, Sports, Statistics, Betting, and Analytics.
+overview: 'The Racing API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Australia API, Courses API, Dams API, and 11 more. Tagged areas include Horse Racing, Sports, Statistics, Betting, and Analytics.
 
 
   The The Racing API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  The Racing API''s developer surface includes authentication, documentation, signup flow, pricing, and 13 more developer resources.'
+  The Racing API''s developer surface includes authentication, documentation, signup flow, pricing, and 17 more developer resources.'
 plans:
-- name: The Racing Api Plans Pricing
+- name: The Racing API Plans Pricing
   plan_count: 0
   slug: the-racing-api-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: The Racing Api Rate Limits
+  name: The Racing API Rate Limits
   slug: the-racing-api-rate-limits
 rules:
 - authorship: generated
@@ -1429,24 +1463,35 @@ rules:
     warn: 17
   slug: the-racing-api-spectral-rules
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 42.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.7
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 64.4
+    artifact_dirs: 22
+    catalog_earned: 68.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.6
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 27.3
-    contract_quality: 64.4
+    contract_quality: 76.9
     developer_ergonomics: 21.4
-    discoverability: 68.3
-    operational_transparency: 7.9
-  previous_composite: 39.2
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 42.7
   provenance:
     agentic_access: derived
     contracts:
@@ -1460,9 +1505,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -1471,11 +1516,11 @@ score:
 screenshot: https://apis.io/screenshots/the-racing-api/the-racing-api-2026-06-20T195235.png
 security:
 - kind: authentication
-  name: The Racing Api Authentication
+  name: The Racing API Authentication
   slug: the-racing-api-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: The Racing Api Domain Security
+  name: The Racing API Domain Security
   slug: the-racing-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: the-racing-api

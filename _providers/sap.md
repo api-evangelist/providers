@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 57.8
-  scored_at: '2026-11-06'
+  score: 55.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
-  name: Sap Agentic Access
+  name: SAP Agentic Access
   operation_count: 33
   slug: sap-agentic-access
   summary_line: 33 operations · 14 acting · 1 human-in-the-loop
@@ -101,78 +105,207 @@ apis:
   baseurl_source: spec_template
   description: Business partner address management
   name: SAP Addresses API
+  phrasing_intents:
+  - id: listBusinessPartnerAddresses
+    intent: List addresses for business partners
+    question: Which addresses are stored for a business partner?
+  phrasing_ops: 1
   slug: sap-addresses-api
 - baseURL_template: https://api.ai.{region}.cfapps.{landscape}.hana.ondemand.com/v2
   baseurl_source: spec_template
   description: Model artifacts and dataset management
   name: SAP Artifacts API
+  phrasing_intents:
+  - id: listArtifacts
+    intent: List AI artifacts in a resource group
+    question: Which models and datasets are registered in my AI resource group?
+  - id: createArtifact
+    intent: Register a model or dataset artifact
+    question: How do I register a new model so it can be deployed?
+  phrasing_ops: 2
   slug: sap-artifacts-api
 - baseURL_template: https://{server}:50000/b1s/v1
   baseurl_source: spec_template
   description: Login and session management
   name: SAP Authentication API
+  phrasing_intents:
+  - id: login
+    intent: Log in to SAP Business One and get a session
+    question: How do I authenticate against SAP Business One and get a session cookie?
+  - id: logout
+    intent: End the current SAP Business One session
+    question: How do I log out of SAP Business One and invalidate my session cookie?
+  phrasing_ops: 2
   slug: sap-authentication-api
 - baseURL_template: https://{host}/sap/opu/odata/sap/API_BUSINESS_PARTNER
   baseurl_source: spec_template
   description: Business partner bank account details
   name: SAP Bank Accounts API
+  phrasing_intents:
+  - id: listBusinessPartnerBankAccounts
+    intent: List bank accounts for business partners
+    question: Which bank accounts are set up for a business partner?
+  phrasing_ops: 1
   slug: sap-bank-accounts-api
-- baseURL_template: https://{server}:50000/b1s/v1
-  baseurl_source: spec_template
-  description: Manage customers, vendors, and leads
-  name: SAP Business Partners API
-  slug: sap-business-partners-api
 - baseURL_template: https://api.ai.{region}.cfapps.{landscape}.hana.ondemand.com/v2
   baseurl_source: spec_template
   description: Execution and deployment configurations
   name: SAP Configurations API
+  phrasing_intents:
+  - id: listConfigurations
+    intent: List execution and deployment configurations
+    question: Which configurations exist for a scenario in my resource group?
+  - id: createConfiguration
+    intent: Create an execution or deployment configuration
+    question: How do I create a configuration to run a scenario?
+  phrasing_ops: 2
   slug: sap-configurations-api
 - baseURL_template: https://api.ai.{region}.cfapps.{landscape}.hana.ondemand.com/v2
   baseurl_source: spec_template
   description: Model deployment and serving management
   name: SAP Deployments API
+  phrasing_intents:
+  - id: listDeployments
+    intent: List model deployments
+    question: Which models are deployed for serving in my resource group?
+  - id: createDeployment
+    intent: Deploy a model for serving
+    question: How do I deploy a model so it can serve predictions?
+  phrasing_ops: 2
   slug: sap-deployments-api
 - baseURL_template: https://api.ai.{region}.cfapps.{landscape}.hana.ondemand.com/v2
   baseurl_source: spec_template
   description: Training execution lifecycle management
   name: SAP Executions API
+  phrasing_intents:
+  - id: listExecutions
+    intent: List training executions
+    question: Which training executions are running in my resource group?
+  - id: createExecution
+    intent: Start a training execution
+    question: How do I kick off a new training run?
+  - id: getExecution
+    intent: Get a training execution
+    question: What are the details of one training execution?
+  - id: deleteExecution
+    intent: Stop or delete a training execution
+    question: How do I stop a training run that is still running?
+  phrasing_ops: 4
   slug: sap-executions-api
 - baseURL_template: https://{server}:50000/b1s/v1
   baseurl_source: spec_template
   description: AR and AP invoice management
   name: SAP Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List accounts receivable invoices
+    question: Which customer invoices are outstanding?
+  - id: createInvoice
+    intent: Create an accounts receivable invoice
+    question: How do I create a new customer invoice with line items?
+  phrasing_ops: 2
   slug: sap-invoices-api
 - baseURL_template: https://{server}:50000/b1s/v1
   baseurl_source: spec_template
   description: Product and item master data management
   name: SAP Items API
+  phrasing_intents:
+  - id: listItems
+    intent: List items in the item master data
+    question: What items are in our item master data?
+  phrasing_ops: 1
   slug: sap-items-api
 - baseURL_template: https://{server}:50000/b1s/v1
   baseurl_source: spec_template
   description: Financial journal entries and postings
   name: SAP Journal Entries API
+  phrasing_intents:
+  - id: listJournalEntries
+    intent: List financial journal entries
+    question: How do I pull journal entries from SAP Business One?
+  - id: createJournalEntry
+    intent: Post a financial journal entry
+    question: How do I post a journal entry with debits and credits?
+  phrasing_ops: 2
   slug: sap-journal-entries-api
 - baseURL_template: https://{server}:50000/b1s/v1
   baseurl_source: spec_template
   description: Sales orders, purchase orders, and delivery management
   name: SAP Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List sales orders
+    question: Which sales orders have I created?
+  - id: createOrder
+    intent: Create a sales order
+    question: How do I create a new sales order for a customer?
+  phrasing_ops: 2
   slug: sap-orders-api
 - baseURL_template: https://{host}/sap/opu/odata/sap/API_BUSINESS_PARTNER
   baseurl_source: spec_template
   description: Business partner role assignments (customer, supplier)
   name: SAP Roles API
+  phrasing_intents:
+  - id: listBusinessPartnerRoles
+    intent: List business partner role assignments
+    question: Which business partners are set up as customers or suppliers?
+  phrasing_ops: 1
   slug: sap-roles-api
 - baseURL_template: https://api.ai.{region}.cfapps.{landscape}.hana.ondemand.com/v2
   baseurl_source: spec_template
   description: AI scenario definitions and metadata
   name: SAP Scenarios API
+  phrasing_intents:
+  - id: listScenarios
+    intent: List AI scenarios in a resource group
+    question: Which AI scenarios are available in my resource group?
+  - id: listScenarioVersions
+    intent: List versions of an AI scenario
+    question: What versions exist for a given AI scenario?
+  phrasing_ops: 2
   slug: sap-scenarios-api
 - baseURL_template: https://{host}/sap/opu/odata/sap/API_BUSINESS_PARTNER
   baseurl_source: spec_template
   description: Business partner tax identification numbers
   name: SAP Tax Numbers API
+  phrasing_intents:
+  - id: listBusinessPartnerTaxNumbers
+    intent: List tax numbers for business partners
+    question: Which tax numbers are registered for a business partner?
+  phrasing_ops: 1
   slug: sap-tax-numbers-api
-artifact_total: 199
+- baseURL_template: https://{server}:50000/b1s/v1
+  baseurl_source: spec_template
+  description: Manage customers, vendors, and leads
+  name: SAP Business Partners API
+  phrasing_intents:
+  - id: listBusinessPartners
+    intent: List business partners in Business One
+    question: Which customers, vendors and leads are in my SAP Business One system?
+  - id: createBusinessPartner
+    intent: Create a business partner in Business One
+    question: How do I add a new customer or vendor to SAP Business One?
+  - id: getBusinessPartner
+    intent: Get a business partner in Business One
+    question: What are the details of one business partner in SAP Business One?
+  - id: updateBusinessPartner
+    intent: Update a business partner in Business One
+    question: How do I change a customer's phone number in SAP Business One?
+  - id: listBusinessPartners
+    intent: List business partners in S/4HANA Cloud
+    question: Which business partner master records exist in S/4HANA Cloud?
+  - id: createBusinessPartner
+    intent: Create a business partner in S/4HANA Cloud
+    question: How do I create a person or organization business partner in S/4HANA Cloud?
+  - id: getBusinessPartner
+    intent: Get a business partner in S/4HANA Cloud
+    question: What are the details of one business partner in S/4HANA Cloud?
+  - id: updateBusinessPartner
+    intent: Update a business partner in S/4HANA Cloud
+    question: How do I change a person's last name in S/4HANA Cloud?
+  phrasing_ops: 8
+  slug: sap-business-partners-api
+artifact_total: 200
 asyncapis:
 - description: Event-driven messaging API for SAP Business Technology Platform supporting AMQP, MQTT, and REST protocols. Enables publish/subscribe patterns for business events across SAP and third-party application
   name: SAP Event Mesh Events
@@ -278,6 +411,21 @@ collections:
   name: SAP AI Core Addresses Tax Numbers API
   slug: open-sap-tax-numbers-api
 common:
+- group: build
+  href: https://artifacts.apis.io/sap/cli/sap-cli.yml
+  title: ''
+  type: CLI
+  url: cli/sap-cli.yml
+- group: other
+  href: https://artifacts.apis.io/sap/overlays/sap-addresses-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/sap-addresses-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/sap/packages/sap-packages.yml
+  title: ''
+  type: Packages
+  url: packages/sap-packages.yml
 - group: design
   href: https://artifacts.apis.io/sap/rules/sap-spectral-rules.yml
   title: ''
@@ -637,83 +785,108 @@ common:
   title: ''
   type: Subsidiary
   url: https://apis.io/providers/sybase/
+- group: commercial
+  href: https://artifacts.apis.io/sap/terms/sap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sap/privacy/sap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sap/eligibility/sap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sap-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sap/ai-preferences/sap-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sap-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sap/data-license/sap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sap-data-license.yml
 created: '2024-01-15'
 description: Collection of SAP's enterprise APIs for business applications and cloud services.
 examples:
 - key_count: 2
-  name: Sap Ai Core Artifact Binding Example
+  name: SAP Ai Core Artifact Binding Example
   slug: sap-ai-core-artifact-binding-example
 - key_count: 5
-  name: Sap Ai Core Artifact Create Example
+  name: SAP Ai Core Artifact Create Example
   slug: sap-ai-core-artifact-create-example
 - key_count: 8
-  name: Sap Ai Core Artifact Example
+  name: SAP Ai Core Artifact Example
   slug: sap-ai-core-artifact-example
 - key_count: 5
-  name: Sap Ai Core Configuration Create Example
+  name: SAP Ai Core Configuration Create Example
   slug: sap-ai-core-configuration-create-example
 - key_count: 7
-  name: Sap Ai Core Configuration Example
+  name: SAP Ai Core Configuration Example
   slug: sap-ai-core-configuration-example
 - key_count: 1
-  name: Sap Ai Core Deployment Create Example
+  name: SAP Ai Core Deployment Create Example
   slug: sap-ai-core-deployment-create-example
 - key_count: 7
-  name: Sap Ai Core Deployment Example
+  name: SAP Ai Core Deployment Example
   slug: sap-ai-core-deployment-example
 - key_count: 1
-  name: Sap Ai Core Execution Create Example
+  name: SAP Ai Core Execution Create Example
   slug: sap-ai-core-execution-create-example
 - key_count: 8
-  name: Sap Ai Core Execution Example
+  name: SAP Ai Core Execution Example
   slug: sap-ai-core-execution-example
 - key_count: 2
-  name: Sap Ai Core Parameter Binding Example
+  name: SAP Ai Core Parameter Binding Example
   slug: sap-ai-core-parameter-binding-example
 - key_count: 5
-  name: Sap Ai Core Scenario Example
+  name: SAP Ai Core Scenario Example
   slug: sap-ai-core-scenario-example
 - key_count: 9
-  name: Sap Business One Service Layer Business Partner Example
+  name: SAP Business One Service Layer Business Partner Example
   slug: sap-business-one-service-layer-business-partner-example
 - key_count: 6
-  name: Sap Business One Service Layer Document Line Example
+  name: SAP Business One Service Layer Document Line Example
   slug: sap-business-one-service-layer-document-line-example
 - key_count: 7
-  name: Sap Business One Service Layer Invoice Example
+  name: SAP Business One Service Layer Invoice Example
   slug: sap-business-one-service-layer-invoice-example
 - key_count: 8
-  name: Sap Business One Service Layer Item Example
+  name: SAP Business One Service Layer Item Example
   slug: sap-business-one-service-layer-item-example
 - key_count: 4
-  name: Sap Business One Service Layer Journal Entry Example
+  name: SAP Business One Service Layer Journal Entry Example
   slug: sap-business-one-service-layer-journal-entry-example
 - key_count: 5
-  name: Sap Business One Service Layer Journal Entry Line Example
+  name: SAP Business One Service Layer Journal Entry Line Example
   slug: sap-business-one-service-layer-journal-entry-line-example
 - key_count: 3
-  name: Sap Business One Service Layer Login Request Example
+  name: SAP Business One Service Layer Login Request Example
   slug: sap-business-one-service-layer-login-request-example
 - key_count: 3
-  name: Sap Business One Service Layer Login Response Example
+  name: SAP Business One Service Layer Login Response Example
   slug: sap-business-one-service-layer-login-response-example
 - key_count: 8
-  name: Sap Business One Service Layer Order Example
+  name: SAP Business One Service Layer Order Example
   slug: sap-business-one-service-layer-order-example
 - key_count: 8
-  name: Sap S4Hana Cloud Business Partner Business Partner Address Example
+  name: SAP S4Hana Cloud Business Partner Business Partner Address Example
   slug: sap-s4hana-cloud-business-partner-business-partner-address-example
 - key_count: 7
-  name: Sap S4Hana Cloud Business Partner Business Partner Bank Example
+  name: SAP S4Hana Cloud Business Partner Business Partner Bank Example
   slug: sap-s4hana-cloud-business-partner-business-partner-bank-example
 - key_count: 10
-  name: Sap S4Hana Cloud Business Partner Business Partner Example
+  name: SAP S4Hana Cloud Business Partner Business Partner Example
   slug: sap-s4hana-cloud-business-partner-business-partner-example
 - key_count: 2
-  name: Sap S4Hana Cloud Business Partner Business Partner Role Example
+  name: SAP S4Hana Cloud Business Partner Business Partner Role Example
   slug: sap-s4hana-cloud-business-partner-business-partner-role-example
 - key_count: 3
-  name: Sap S4Hana Cloud Business Partner Business Partner Tax Number Example
+  name: SAP S4Hana Cloud Business Partner Business Partner Tax Number Example
   slug: sap-s4hana-cloud-business-partner-business-partner-tax-number-example
 features:
 - ERP and business suite APIs for finance, HR, procurement, and supply chain
@@ -724,7 +897,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Sap Finops
+  name: SAP Finops
   primary_unit: ''
   service_category: Enterprise Software / Cloud Platform
   slug: sap-finops
@@ -878,79 +1051,79 @@ json_schemas:
   property_count: 5
   slug: sap-scenario
 json_structures:
-- name: Sap Ai Core Artifact Binding Structure
+- name: SAP Ai Core Artifact Binding Structure
   property_count: 2
   slug: sap-ai-core-artifact-binding-structure
-- name: Sap Ai Core Artifact Create Structure
+- name: SAP Ai Core Artifact Create Structure
   property_count: 5
   slug: sap-ai-core-artifact-create-structure
-- name: Sap Ai Core Artifact Structure
+- name: SAP Ai Core Artifact Structure
   property_count: 8
   slug: sap-ai-core-artifact-structure
-- name: Sap Ai Core Configuration Create Structure
+- name: SAP Ai Core Configuration Create Structure
   property_count: 5
   slug: sap-ai-core-configuration-create-structure
-- name: Sap Ai Core Configuration Structure
+- name: SAP Ai Core Configuration Structure
   property_count: 7
   slug: sap-ai-core-configuration-structure
-- name: Sap Ai Core Deployment Create Structure
+- name: SAP Ai Core Deployment Create Structure
   property_count: 1
   slug: sap-ai-core-deployment-create-structure
-- name: Sap Ai Core Deployment Structure
+- name: SAP Ai Core Deployment Structure
   property_count: 7
   slug: sap-ai-core-deployment-structure
-- name: Sap Ai Core Execution Create Structure
+- name: SAP Ai Core Execution Create Structure
   property_count: 1
   slug: sap-ai-core-execution-create-structure
-- name: Sap Ai Core Execution Structure
+- name: SAP Ai Core Execution Structure
   property_count: 8
   slug: sap-ai-core-execution-structure
-- name: Sap Ai Core Parameter Binding Structure
+- name: SAP Ai Core Parameter Binding Structure
   property_count: 2
   slug: sap-ai-core-parameter-binding-structure
-- name: Sap Ai Core Scenario Structure
+- name: SAP Ai Core Scenario Structure
   property_count: 5
   slug: sap-ai-core-scenario-structure
-- name: Sap Business One Service Layer Business Partner Structure
+- name: SAP Business One Service Layer Business Partner Structure
   property_count: 9
   slug: sap-business-one-service-layer-business-partner-structure
-- name: Sap Business One Service Layer Document Line Structure
+- name: SAP Business One Service Layer Document Line Structure
   property_count: 6
   slug: sap-business-one-service-layer-document-line-structure
-- name: Sap Business One Service Layer Invoice Structure
+- name: SAP Business One Service Layer Invoice Structure
   property_count: 7
   slug: sap-business-one-service-layer-invoice-structure
-- name: Sap Business One Service Layer Item Structure
+- name: SAP Business One Service Layer Item Structure
   property_count: 8
   slug: sap-business-one-service-layer-item-structure
-- name: Sap Business One Service Layer Journal Entry Line Structure
+- name: SAP Business One Service Layer Journal Entry Line Structure
   property_count: 5
   slug: sap-business-one-service-layer-journal-entry-line-structure
-- name: Sap Business One Service Layer Journal Entry Structure
+- name: SAP Business One Service Layer Journal Entry Structure
   property_count: 4
   slug: sap-business-one-service-layer-journal-entry-structure
-- name: Sap Business One Service Layer Login Request Structure
+- name: SAP Business One Service Layer Login Request Structure
   property_count: 3
   slug: sap-business-one-service-layer-login-request-structure
-- name: Sap Business One Service Layer Login Response Structure
+- name: SAP Business One Service Layer Login Response Structure
   property_count: 3
   slug: sap-business-one-service-layer-login-response-structure
-- name: Sap Business One Service Layer Order Structure
+- name: SAP Business One Service Layer Order Structure
   property_count: 8
   slug: sap-business-one-service-layer-order-structure
-- name: Sap S4Hana Cloud Business Partner Business Partner Address Structure
+- name: SAP S4Hana Cloud Business Partner Business Partner Address Structure
   property_count: 8
   slug: sap-s4hana-cloud-business-partner-business-partner-address-structure
-- name: Sap S4Hana Cloud Business Partner Business Partner Bank Structure
+- name: SAP S4Hana Cloud Business Partner Business Partner Bank Structure
   property_count: 7
   slug: sap-s4hana-cloud-business-partner-business-partner-bank-structure
-- name: Sap S4Hana Cloud Business Partner Business Partner Role Structure
+- name: SAP S4Hana Cloud Business Partner Business Partner Role Structure
   property_count: 2
   slug: sap-s4hana-cloud-business-partner-business-partner-role-structure
-- name: Sap S4Hana Cloud Business Partner Business Partner Structure
+- name: SAP S4Hana Cloud Business Partner Business Partner Structure
   property_count: 10
   slug: sap-s4hana-cloud-business-partner-business-partner-structure
-- name: Sap S4Hana Cloud Business Partner Business Partner Tax Number Structure
+- name: SAP S4Hana Cloud Business Partner Business Partner Tax Number Structure
   property_count: 3
   slug: sap-s4hana-cloud-business-partner-business-partner-tax-number-structure
 jsonld:
@@ -984,6 +1157,9 @@ mcp_servers:
 - description: Remote MCP server at developers.sap.com over HTTP.
   name: SAP MCP Server
   slug: sap-3
+- description: MCP server; 33 tools listed.
+  name: SAP MCP Server
+  slug: sap-mcp-yml
 - description: Remote MCP server at developers.sap.com over HTTP.
   name: SAP MCP Server
   slug: sap-4
@@ -991,21 +1167,21 @@ modified: '2026-09-16'
 name: SAP
 nav: Providers
 network: true
-overview: 'SAP publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Event Mesh API, Addresses API, Artifacts API, and 28 more. Tagged areas include SAP, Artificial Intelligence, BTP, Business Applications, and Cloud.
+overview: 'SAP publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Event Mesh API, Addresses API, Artifacts API, and 28 more. Tagged areas include SAP, Artificial Intelligence, BTP, Business Applications, and Cloud.
 
 
   The SAP catalog on APIs.io includes 1 event-driven AsyncAPI specification, 4 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  SAP''s developer surface includes authentication, engineering blog, support, getting-started guide, training material, developer portal, signup flow, and 72 more developer resources.'
+  SAP''s developer surface includes CLI, authentication, engineering blog, support, getting-started guide, training material, developer portal, and 80 more developer resources.'
 plans:
-- name: Sap Plans Pricing
+- name: SAP Plans Pricing
   plan_count: 1
   slug: sap-plans-pricing
 random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Sap Rate Limits
+  name: SAP Rate Limits
   slug: sap-rate-limits
 rules:
 - authorship: generated
@@ -1056,29 +1232,46 @@ rules:
     warn: 4
   slug: sap-spectral-rules
 scopes:
-- name: Sap Scopes
+- name: SAP Scopes
   scope_count: 1
   slug: sap-scopes
   summary_line: 1 scope · clientCredentials
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.47
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 47
     catalog_earned: 50.0
     catalog_earned_first_party: 0.0
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: 1.5
   facets:
-    access_clarity: 32.9
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 67.4
-    developer_ergonomics: 60.1
-    discoverability: 58.3
-    operational_transparency: 50.0
-  previous_composite: 51.2
+    contract_quality: 68.9
+    developer_ergonomics: 67.3
+    discoverability: 61.7
+    operational_transparency: 52.4
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1095,8 +1288,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1104,15 +1297,15 @@ score:
 screenshot: https://apis.io/screenshots/sap/sap-2026-06-20T193411.png
 security:
 - kind: authentication
-  name: Sap Authentication
+  name: SAP Authentication
   slug: sap-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Sap Domain Security
+  name: SAP Domain Security
   slug: sap-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Sap Vulnerability Disclosure
+  name: SAP Vulnerability Disclosure
   slug: sap-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.apptimize.com
@@ -162,14 +166,14 @@ modified: '2026-07-18'
 name: Apptimize
 nav: Providers
 network: true
-overview: 'Apptimize publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Events API and Experiments API. Tagged areas include Company, A/B Testing, Feature Flags, Feature Management, and Experimentation.
+overview: 'Apptimize publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Events API and Experiments API. Tagged areas include Company, A/B Testing, Feature Flags, Feature Management, and Experimentation.
 
 
   The Apptimize catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Apptimize''s developer surface includes documentation, API reference, support, authentication, and 16 more developer resources.'
-random_paper: 19
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -185,9 +189,26 @@ rules:
   slug: apptimize-rules
 score:
   band: thin
-  composite: 32.5
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.26
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -197,11 +218,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 52.3
+    contract_quality: 59.0
     developer_ergonomics: 51.8
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 32.5
+  previous_composite: 33.3
   provenance:
     conformance: derived
     contracts:
@@ -216,9 +237,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.2
-  scored_at: '2026-11-06'
+  score: 7.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: RESTful JSON API for accepting crypto, stock, and card donations on behalf of nonprofits in The Giving Block network. Provides organization management, currency and exchange-rate lookups, crypto depos
@@ -150,7 +154,18 @@ overview: 'The Giving Block is listed with 1 API on the [APIs.io](https://apis.i
 random_paper: 18
 score:
   band: emerging
-  composite: 18.1
+  composite: 17.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    base: 18.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.21
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -165,8 +180,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 18.1
+    operational_transparency: 7.1
+  previous_composite: 17.2
   provenance:
     conformance: derived
     mcp: derived
@@ -176,9 +191,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

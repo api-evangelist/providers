@@ -19,26 +19,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.0
-  scored_at: '2026-11-06'
+  score: 63.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
@@ -198,6 +202,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/speko-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/speko/terms/speko-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/speko-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/speko/privacy/speko-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/speko-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/speko/eligibility/speko-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/speko-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/speko/data-license/speko-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/speko-data-license.yml
 created: '2026-07-17'
 description: Speko is a voice-AI gateway - "one API for the whole voice stack." It continuously benchmarks speech-to-text, LLM, and text-to-speech providers and routes every call to the best provider for your language, latency, and cost intent, with transparent server-side failover. Developers ship voice agents in minutes over one REST API (no provider keys required, or bring your own), deploying to phone numbers, web widgets, or one-shot transcribe/synthesize/ complete calls. Speko is a Y Combinator (S26) company based in San Francisco, founded by Beknazar Abdikamalov. The platform advertises SOC 2 Type II, HIPAA, and GDPR posture and ships TypeScript and Python SDKs, a browser SDK, a LiveKit adapter, and a hosted MCP server.
 finops:
@@ -218,18 +242,18 @@ modified: '2026-09-16'
 name: Speko
 nav: Providers
 network: true
-overview: 'Speko publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Providers API, Telephony API, and 1 more. Tagged areas include Voice, Voice AI, Speech-to-Text, Text-to-Speech, and LLM.
+overview: 'Speko publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Agents API, Providers API, Telephony API, and 1 more. Tagged areas include Voice, Voice AI, Speech-to-Text, Text-to-Speech, and LLM.
 
 
   The Speko catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Speko''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 18 more developer resources.'
+  Speko''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 22 more developer resources.'
 plans:
 - name: Speko Plans Pricing
   plan_count: 4
   slug: speko-plans-pricing
-random_paper: 18
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -245,9 +269,26 @@ rules:
   slug: speko-rules
 score:
   band: strong
-  composite: 59.7
+  composite: 60.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.02
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -255,12 +296,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 61.0
+    contract_quality: 65.0
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 26.3
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -268,7 +309,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 59.7
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -290,9 +331,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

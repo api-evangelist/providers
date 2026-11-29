@@ -14,52 +14,60 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://seed.radicle.xyz/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Repository issues (collaborative objects)
   name: Radicle Issues API
   slug: radicle-issues-api
 - baseURL: https://seed.radicle.xyz/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Node identity, configuration and peers
   name: Radicle Node API
   slug: radicle-node-api
 - baseURL: https://seed.radicle.xyz/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Repository patches (change proposals)
   name: Radicle Patches API
   slug: radicle-patches-api
 - baseURL: https://seed.radicle.xyz/api/v1
   baseurl_source: declared
+  conformant_ops: 4
   description: Radicle repositories seeded by the node
   name: Radicle Repositories API
   slug: radicle-repositories-api
@@ -70,11 +78,13 @@ apis:
   slug: radicle-service-api
 - baseURL: https://seed.radicle.xyz/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Commits, trees, blobs and READMEs
   name: Radicle Source API
   slug: radicle-source-api
 - baseURL: https://seed.radicle.xyz/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Aggregate node statistics
   name: Radicle Stats API
   slug: radicle-stats-api
@@ -230,6 +240,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://radicle.dev/legal
+- group: commercial
+  href: https://artifacts.apis.io/radicle/terms/radicle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/radicle-terms-of-service.yml
 created: '2026-07-17'
 description: 'Radicle is a sovereign, peer-to-peer code collaboration stack built on Git, developed by Radicle (radicle.dev) and backed by Electric Capital. Instead of relying on a central host, every user runs their own node, and repositories, issues and patches replicate across the network as cryptographically-signed Collaborative Objects (COBs). The stack ships the `rad` command-line tooling, the Heartwood protocol and node, a terminal UI, a desktop app, and a web explorer. Each node can run `radicle-httpd`, a lightweight HTTP daemon that exposes a read-oriented JSON API over the node''s storage — repositories, issues, patches, commits, source trees, node info and network statistics — which powers the Radicle web explorer and third-party tooling. Identity is key-based (DIDs / did:key), so there are no accounts, passwords or platform lock-in. This profile was enriched from Radicle''s public surface: the live seed node API, the security.txt, the Heartwood source, and the CLI manuals.'
 image: https://radicle.dev/assets/images/radicle.svg
@@ -238,14 +253,14 @@ modified: '2026-07-20'
 name: Radicle
 nav: Providers
 network: true
-overview: 'Radicle publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Issues API, Node API, Patches API, and 4 more. Tagged areas include Company, Developer Tools, Code Collaboration, Version Control, and Peer-to-Peer.
+overview: 'Radicle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Issues API, Node API, Patches API, and 4 more. Tagged areas include Company, Developer Tools, Code Collaboration, Version Control, and Peer-to-Peer.
 
 
   The Radicle catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Radicle''s developer surface includes documentation, getting-started guide, API reference, engineering blog, FAQ, support, CLI, and 21 more developer resources.'
-random_paper: 4
+  Radicle''s developer surface includes documentation, getting-started guide, API reference, engineering blog, FAQ, support, CLI, and 22 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -261,23 +276,34 @@ rules:
   slug: radicle-rules
 score:
   band: developing
-  composite: 47.0
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 46.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.2
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 28.6
+    access_clarity: 26.1
     contract_governance: 18.2
-    contract_quality: 47.7
+    contract_quality: 54.6
     developer_ergonomics: 72.0
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 45.8
+    operational_transparency: 28.6
+  previous_composite: 48.2
   provenance:
     conformance: derived
     contracts:
@@ -293,8 +319,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

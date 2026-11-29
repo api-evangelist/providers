@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.3
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: COM-based Automation Interface providing programmatic access to Enterprise Architect repositories, models, packages, elements, diagrams, connectors, attributes, and tagged values. Supports creating, r
@@ -210,6 +214,26 @@ common:
   title: ''
   type: SignUp
   url: https://www.sparxsystems.us/enterprise-architect/download-free-trial
+- group: commercial
+  href: https://artifacts.apis.io/sparx-enterprise-architect/terms/sparx-enterprise-architect-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sparx-enterprise-architect-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sparx-enterprise-architect/privacy/sparx-enterprise-architect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sparx-enterprise-architect-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sparx-enterprise-architect/eligibility/sparx-enterprise-architect-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sparx-enterprise-architect-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sparx-enterprise-architect/data-license/sparx-enterprise-architect-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sparx-enterprise-architect-data-license.yml
 created: '2026-03-16'
 description: Sparx Enterprise Architect is a comprehensive modeling, design, and management platform for enterprise architecture, software engineering, and systems engineering. It provides automation APIs including a COM Automation Interface, Add-In Framework, and scripting capabilities for programmatic access to models, diagrams, elements, connectors, and repository management.
 features:
@@ -261,21 +285,32 @@ network: true
 overview: 'Sparx Enterprise Architect is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Enterprise Architecture, Modeling, Software Engineering, Systems Engineering, and UML.
 
 
-  Sparx Enterprise Architect''s developer surface includes engineering blog, documentation, getting-started guide, pricing, support, FAQ, training material, and 27 more developer resources.'
+  Sparx Enterprise Architect''s developer surface includes engineering blog, documentation, getting-started guide, pricing, support, FAQ, training material, and 31 more developer resources.'
 plans:
 - name: Sparx Enterprise Architect Plans Pricing
   plan_count: 5
   slug: sparx-enterprise-architect-plans-pricing
-random_paper: 0
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Sparx Enterprise Architect Rate Limits
   slug: sparx-enterprise-architect-rate-limits
 score:
   band: thin
-  composite: 37.6
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 35.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.18
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 47.0
     catalog_earned_first_party: 12.0
     catalog_gap: 68.0
@@ -283,13 +318,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 49.4
     discoverability: 68.3
-    operational_transparency: 15.8
-  previous_composite: 37.6
+    operational_transparency: 14.3
+  previous_composite: 36.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -299,9 +334,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

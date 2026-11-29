@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -96,6 +100,21 @@ common:
   title: ''
   type: Support
   url: https://theobald-software.com/kontakt
+- group: commercial
+  href: https://artifacts.apis.io/theobald-software/terms/theobald-software-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/theobald-software-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/theobald-software/privacy/theobald-software-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/theobald-software-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/theobald-software/data-license/theobald-software-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/theobald-software-data-license.yml
 created: '2026-10-21'
 description: Theobald Software GmbH provides a comprehensive suite of integration solutions that enable seamless SAP data extraction, process integration, and connectivity to a wide range of analytics and cloud platforms. Their products, such as Xtract Universal, ERPConnect, and Metadata API, support data movement between SAP and environments like Azure, AWS, Google Cloud, and popular BI tools, helping enterprises modernize and automate data workflows.
 image: https://cdn.prod.website-files.com/67f791a6220a35d497b4923a/6810f2dd5ccc1973913c6bdf_theobald-banner.png
@@ -107,33 +126,44 @@ network: true
 overview: 'Theobald Software is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Integration, SAP, and Data.
 
 
-  Theobald Software''s developer surface includes engineering blog, documentation, support, and 10 more developer resources.'
-random_paper: 3
+  Theobald Software''s developer surface includes engineering blog, documentation, support, and 13 more developer resources.'
+random_paper: 13
 score:
-  band: minimal
-  composite: 8.7
+  band: emerging
+  composite: 15.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 15.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.35
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 47.3
-    operational_transparency: 7.9
+    developer_ergonomics: 16.7
+    discoverability: 48.2
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.1
+  previous_composite: 15.3
   provenance:
     mcp: unknown
   regulatory:
@@ -141,10 +171,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

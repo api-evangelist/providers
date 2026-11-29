@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -102,6 +106,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/casma-therapeutics_stock/
+- group: commercial
+  href: https://artifacts.apis.io/casma-therapeutics/terms/casma-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/casma-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/casma-therapeutics/privacy/casma-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/casma-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/casma-therapeutics/eligibility/casma-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/casma-therapeutics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/casma-therapeutics/ai-preferences/casma-therapeutics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/casma-therapeutics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/casma-therapeutics/data-license/casma-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/casma-therapeutics-data-license.yml
 created: '2026-08-02'
 description: Casma Therapeutics is a privately held clinical-stage biotechnology company founded in 2018 and headquartered at 201 Brookline Ave, Suite 1401, Boston, MA. Casma develops novel cellular degradation medicines built on the autophagy pathway — the conserved process cells use to clear damaged components. Its PHLYT (Phagosome-Lysosome Targeting) platform initiates target-specific autophagic degradation of disease targets independent of size or complexity, reaching beyond single proteins to organelles, protein aggregates and large signaling complexes, with programs spanning oncology, inflammation, neurodegeneration and metabolic disease. Casma was named to the Fierce 15 list in 2019. The company publishes no public developer API, developer portal, SDKs or machine-readable API contract; it is catalogued here as a company profile only.
 image: https://www.casmatx.com/wp-content/themes/casma/images/brand-logo.svg
@@ -113,13 +142,24 @@ network: true
 overview: 'Casma Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Life Sciences, and Drug Discovery.
 
 
-  Casma Therapeutics'' developer surface includes engineering blog and 14 more developer resources.'
-random_paper: 11
+  Casma Therapeutics'' developer surface includes engineering blog and 19 more developer resources.'
+random_paper: 13
 score:
-  band: minimal
-  composite: 10.1
+  band: emerging
+  composite: 11.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 12.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.53
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -127,21 +167,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 10.1
+  previous_composite: 11.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

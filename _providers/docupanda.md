@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
-  name: Docupanda Agentic Access
+  name: DocuPipe Agentic Access
   operation_count: 90
   slug: docupanda-agentic-access
   summary_line: 90 operations · 46 acting
@@ -81,16 +85,6 @@ apis:
   description: Fetch the current account profile including remaining credits, plan tier, and workspace context. Pair with the Jobs API to build internal usage dashboards.
   name: DocuPipe Account API
   slug: docupanda-account-api
-- baseURL: https://app.docupipe.ai
-  baseurl_source: declared
-  description: The Account API from DocuPipe — 1 operation(s) for account.
-  name: DocuPipe Account API
-  slug: docupanda-account-api
-- baseURL: https://app.docupipe.ai
-  baseurl_source: declared
-  description: The Analysis API from DocuPipe — 4 operation(s) for analysis.
-  name: DocuPipe Analysis API
-  slug: docupanda-analysis-api
 - baseURL: https://app.docupipe.ai
   baseurl_source: declared
   description: The Classification API from DocuPipe — 6 operation(s) for classification.
@@ -136,7 +130,7 @@ apis:
   description: The Workflow API from DocuPipe — 5 operation(s) for workflow.
   name: DocuPipe Workflow API
   slug: docupanda-workflow-api
-artifact_total: 61
+artifact_total: 94
 common:
 - group: agent
   href: https://artifacts.apis.io/docupanda/agentic-access/docupanda-agentic-access.yml
@@ -342,9 +336,75 @@ integrations:
 - description: DocuPipe integration on the Boost.space platform.
   name: Boost.space
 json_schemas:
+- name: AddUpdateSchemaResponse
+  property_count: 4
+  slug: docupanda-add-update-schema-response
+- name: Analysis
+  property_count: 10
+  slug: docupanda-analysis
+- name: AnalyzeDataRequest
+  property_count: 5
+  slug: docupanda-analyze-data-request
+- name: AnalyzeDocumentRequest
+  property_count: 4
+  slug: docupanda-analyze-document-request
+- name: ApplyTransformationRequest
+  property_count: 3
+  slug: docupanda-apply-transformation-request
+- name: ApplyTransformationResponse
+  property_count: 7
+  slug: docupanda-apply-transformation-response
+- name: AutoGenerateSchemaRequest
+  property_count: 8
+  slug: docupanda-auto-generate-schema-request
+- name: AutoGenerateSchemaResponse
+  property_count: 6
+  slug: docupanda-auto-generate-schema-response
+- name: ClassAddRequest
+  property_count: 2
+  slug: docupanda-class-add-request
+- name: ClassCopyRequest
+  property_count: 2
+  slug: docupanda-class-copy-request
+- name: ClassObject
+  property_count: 4
+  slug: docupanda-class-object
+- name: ClassifyBatchRequest
+  property_count: 8
+  slug: docupanda-classify-batch-request
+- name: ClassifyBatchResponse
+  property_count: 6
+  slug: docupanda-classify-batch-response
+- name: CreateTransformationRequest
+  property_count: 6
+  slug: docupanda-create-transformation-request
+- name: CreateWebhookEndpointRequest
+  property_count: 2
+  slug: docupanda-create-webhook-endpoint-request
+- name: CreateWebhookEndpointResponse
+  property_count: 1
+  slug: docupanda-create-webhook-endpoint-response
+- name: DeleteAnalysesRequest
+  property_count: 1
+  slug: docupanda-delete-analyses-request
+- name: DeleteWebhookEndpointRequest
+  property_count: 1
+  slug: docupanda-delete-webhook-endpoint-request
+- name: DeleteWebhookEndpointResponse
+  property_count: 1
+  slug: docupanda-delete-webhook-endpoint-response
+- name: DeletionResponse
+  property_count: 1
+  slug: docupanda-deletion-response
 - name: Document
   property_count: 20
   slug: docupanda-document
+- name: EditClassRequest
+  property_count: 3
+  slug: docupanda-edit-class-request
+- name: EditSchemaRequest
+  property_count: 4
+  slug: docupanda-edit-schema-request
 - name: GetAccountResponse
   property_count: 16
   slug: docupanda-get-account-response
@@ -354,12 +414,51 @@ json_schemas:
 - name: JobTransformationAuthoring
   property_count: 25
   slug: docupanda-job-transformation-authoring
+- name: ListTransformationsResponse
+  property_count: 1
+  slug: docupanda-list-transformations-response
+- name: PostAnalyzeResponse
+  property_count: 3
+  slug: docupanda-post-analyze-response
+- name: PostSchemaRequest
+  property_count: 3
+  slug: docupanda-post-schema-request
 - name: Review
   property_count: 17
   slug: docupanda-review
+- name: Schema
+  property_count: 11
+  slug: docupanda-schema
 - name: StandardizeV2BatchRequest
   property_count: 11
   slug: docupanda-standardize-v2-batch-request
+- name: TransformationResultResponse
+  property_count: 12
+  slug: docupanda-transformation-result-response
+- name: TransformationSummary
+  property_count: 9
+  slug: docupanda-transformation-summary
+- name: WebhookEndpointResponse
+  property_count: 8
+  slug: docupanda-webhook-endpoint-response
+- name: WebhookPortalResponse
+  property_count: 4
+  slug: docupanda-webhook-portal-response
+- name: WorkflowOnSubmitDocumentRequest
+  property_count: 7
+  slug: docupanda-workflow-on-submit-document-request
+- name: WorkflowPostResponse
+  property_count: 2
+  slug: docupanda-workflow-post-response
+- name: Workflow
+  property_count: 5
+  slug: docupanda-workflow
+- name: WorkflowV2RunRequest
+  property_count: 2
+  slug: docupanda-workflow-v2-run-request
+- name: WorkflowV2RunResponse
+  property_count: 4
+  slug: docupanda-workflow-v2-run-response
 jsonld:
 - class_count: 120
   name: Docupanda Context
@@ -370,7 +469,7 @@ modified: '2026-10-06'
 name: DocuPipe
 nav: Providers
 network: true
-overview: 'DocuPipe publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analysis API, Account API, and 19 more. Tagged areas include Artificial Intelligence, Document Extraction, Document Intelligence, Intelligent Document Processing, and OCR.
+overview: 'DocuPipe publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Analysis API, Account API, Classification API, and 16 more. Tagged areas include Artificial Intelligence, Document Extraction, Document Intelligence, Intelligent Document Processing, and OCR.
 
 
   The DocuPipe catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -392,24 +491,41 @@ rules:
     warn: 1
   slug: docupanda-rules
 score:
-  band: developing
-  composite: 52.0
+  band: strong
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 15.1
+      score: 20.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.19
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 26.6
     contract_governance: 22.0
-    contract_quality: 70.1
-    developer_ergonomics: 65.5
-    discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 47.9
+    contract_quality: 78.6
+    developer_ergonomics: 67.9
+    discoverability: 83.9
+    operational_transparency: 42.9
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -425,8 +541,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -434,15 +550,15 @@ score:
 screenshot: https://apis.io/screenshots/docupanda/docupanda-2026-06-20T180119.png
 security:
 - kind: authentication
-  name: Docupanda Authentication
+  name: DocuPipe Authentication
   slug: docupanda-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Docupanda Domain Security
+  name: DocuPipe Domain Security
   slug: docupanda-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Docupanda Trust Center
+  name: DocuPipe Trust Center
   slug: docupanda-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: docupanda

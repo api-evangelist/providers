@@ -25,14 +25,17 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.9
-  scored_at: '2026-11-06'
+  score: 57.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 151
   human_in_the_loop: 7
@@ -55,6 +59,7 @@ api_count: 3
 apis:
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Store and retrieve custom data against Confluence content.
   name: Confluence Content Properties API
   phrasing_intents:
@@ -121,6 +126,7 @@ apis:
   slug: confluence-content-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage Confluence spaces including creation, configuration, permissions, and settings.
   name: Confluence Space API
   phrasing_intents:
@@ -181,6 +187,7 @@ apis:
   slug: confluence-analytics-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 3
   description: Access and manage audit log records for compliance and security tracking in Confluence Cloud.
   name: Confluence Audit API
   phrasing_intents:
@@ -206,6 +213,7 @@ apis:
   slug: confluence-audit-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 2
   description: Manage content templates and blueprints for standardized page creation in Confluence Cloud.
   name: Confluence Template API
   phrasing_intents:
@@ -231,6 +239,7 @@ apis:
   slug: confluence-template-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 2
   description: Manage user groups and group membership in Confluence Cloud.
   name: Confluence Group API
   phrasing_intents:
@@ -262,6 +271,7 @@ apis:
   slug: confluence-group-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 2
   description: Retrieve user information, manage user properties, and check permissions in Confluence Cloud.
   name: Confluence Users API
   phrasing_intents:
@@ -290,6 +300,7 @@ apis:
   slug: confluence-users-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage content workflow states such as draft, in progress, and review in Confluence Cloud.
   name: Confluence Content States API
   phrasing_intents:
@@ -558,6 +569,7 @@ apis:
   slug: confluence-label-info-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 2
   description: Monitor the status and results of long-running asynchronous tasks in Confluence.
   name: Confluence Long-Running Task API
   phrasing_intents:
@@ -593,6 +605,7 @@ apis:
   slug: confluence-relation-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 2
   description: Retrieve and manage Confluence site settings and configuration.
   name: Confluence Settings API
   phrasing_intents:
@@ -628,6 +641,7 @@ apis:
   slug: confluence-space-settings-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Retrieve theme information for Confluence spaces and the global site.
   name: Confluence Themes API
   phrasing_intents:
@@ -762,6 +776,7 @@ apis:
   slug: confluence-v2-admin-key-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage file attachments on content
   name: Confluence Attachment API
   phrasing_intents:
@@ -793,6 +808,7 @@ apis:
   slug: confluence-attachment-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Create, retrieve, update, and delete blog posts
   name: Confluence Blog Post API
   phrasing_intents:
@@ -821,6 +837,7 @@ apis:
   slug: confluence-blog-post-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Create, retrieve, update, and delete comments on pages and blog posts
   name: Confluence Comment API
   phrasing_intents:
@@ -852,6 +869,7 @@ apis:
   slug: confluence-comment-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 2
   description: Manage labels on content
   name: Confluence Label API
   phrasing_intents:
@@ -883,6 +901,7 @@ apis:
   slug: confluence-label-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Create, retrieve, update, and delete pages
   name: Confluence Page API
   phrasing_intents:
@@ -914,6 +933,7 @@ apis:
   slug: confluence-page-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Retrieve and manage Confluence spaces
   name: Confluence Space API
   phrasing_intents:
@@ -980,6 +1000,7 @@ apis:
   slug: confluence-analytics-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Ancestors API from Confluence — 5 operation(s) for ancestors.
   name: Confluence Ancestors API
   phrasing_intents:
@@ -1021,6 +1042,7 @@ apis:
   slug: confluence-app-properties-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 3
   description: The Audit API from Confluence — 4 operation(s) for audit.
   name: Confluence Audit API
   phrasing_intents:
@@ -1046,6 +1068,7 @@ apis:
   slug: confluence-audit-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The Children API from Confluence — 7 operation(s) for children.
   name: Confluence Children API
   phrasing_intents:
@@ -1074,6 +1097,7 @@ apis:
   slug: confluence-children-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Classification Level API from Confluence — 10 operation(s) for classification level.
   name: Confluence Classification Level API
   phrasing_intents:
@@ -1232,6 +1256,7 @@ apis:
   slug: confluence-content-permissions-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Content Properties API from Confluence — 18 operation(s) for content properties.
   name: Confluence Content Properties API
   phrasing_intents:
@@ -1294,6 +1319,7 @@ apis:
   slug: confluence-content-restrictions-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Content states API from Confluence — 6 operation(s) for content states.
   name: Confluence Content states API
   phrasing_intents:
@@ -1429,6 +1455,7 @@ apis:
   slug: confluence-database-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Descendants API from Confluence — 5 operation(s) for descendants.
   name: Confluence Descendants API
   phrasing_intents:
@@ -1502,6 +1529,7 @@ apis:
   slug: confluence-folder-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 2
   description: '**[WARNING](https://support.atlassian.com/user-management/docs/create-and-update-groups/) The standard Atlassian group names are default names only and can be edited or deleted.** For example, an admi'
   name: Confluence Group API
   phrasing_intents:
@@ -1543,6 +1571,7 @@ apis:
   slug: confluence-label-info-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Like API from Confluence — 8 operation(s) for like.
   name: Confluence Like API
   phrasing_intents:
@@ -1574,6 +1603,7 @@ apis:
   slug: confluence-like-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The Long-running task API from Confluence — 2 operation(s) for long-running task.
   name: Confluence Long-running task API
   phrasing_intents:
@@ -1587,6 +1617,7 @@ apis:
   slug: confluence-long-running-task-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The Operation API from Confluence — 11 operation(s) for operation.
   name: Confluence Operation API
   phrasing_intents:
@@ -1666,6 +1697,7 @@ apis:
   slug: confluence-search-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The Settings API from Confluence — 3 operation(s) for settings.
   name: Confluence Settings API
   phrasing_intents:
@@ -1704,6 +1736,7 @@ apis:
   slug: confluence-smart-link-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Space Permission Transition API from Confluence — 4 operation(s) for space permission transition.
   name: Confluence Space Permission Transition API
   phrasing_intents:
@@ -1748,6 +1781,7 @@ apis:
   slug: confluence-space-permissions-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Space Properties API from Confluence — 2 operation(s) for space properties.
   name: Confluence Space Properties API
   phrasing_intents:
@@ -1770,6 +1804,7 @@ apis:
   slug: confluence-space-properties-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 4
   description: The Space Roles API from Confluence — 4 operation(s) for space roles.
   name: Confluence Space Roles API
   phrasing_intents:
@@ -1814,6 +1849,7 @@ apis:
   slug: confluence-space-settings-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Task API from Confluence — 2 operation(s) for task.
   name: Confluence Task API
   phrasing_intents:
@@ -1830,6 +1866,7 @@ apis:
   slug: confluence-task-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The Template API from Confluence — 4 operation(s) for template.
   name: Confluence Template API
   phrasing_intents:
@@ -1855,6 +1892,7 @@ apis:
   slug: confluence-template-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Themes API from Confluence — 4 operation(s) for themes.
   name: Confluence Themes API
   phrasing_intents:
@@ -1918,6 +1956,7 @@ apis:
   slug: confluence-user-properties-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The Users API from Confluence — 7 operation(s) for users.
   name: Confluence Users API
   phrasing_intents:
@@ -1946,6 +1985,7 @@ apis:
   slug: confluence-users-api
 - baseURL: https://your-domain.atlassian.net/wiki/rest/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Version API from Confluence — 12 operation(s) for version.
   name: Confluence Version API
   phrasing_intents:
@@ -2501,6 +2541,31 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/confluence-upsert-page-by-title-workflow.yml
+- group: commercial
+  href: https://artifacts.apis.io/confluence/terms/confluence-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/confluence-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/confluence/privacy/confluence-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/confluence-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/confluence/compliance/confluence-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/confluence-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/confluence/eligibility/confluence-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/confluence-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/confluence/data-license/confluence-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/confluence-data-license.yml
 created: '2024'
 description: APIs for Atlassian Confluence - team collaboration and knowledge management software.
 examples:
@@ -2958,13 +3023,13 @@ modified: '2026-06-20'
 name: Confluence
 nav: Providers
 network: true
-overview: 'Confluence publishes 117 API contracts indexed on the [APIs.io](https://apis.io/) network, including Content Properties API, Search API, Content API, and 114 more. Tagged areas include Collaboration, Content Management, Documentation, Knowledge Base, and Wiki.
+overview: 'Confluence publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 117 APIs, including Content Properties API, Search API, Content API, and 114 more. Tagged areas include Collaboration, Content Management, Documentation, Knowledge Base, and Wiki.
 
 
   The Confluence catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Confluence''s developer surface includes API reference, signup flow, changelog, CLI, sandbox, authentication, developer portal, and 87 more developer resources.'
+  Confluence''s developer surface includes API reference, signup flow, changelog, CLI, sandbox, authentication, developer portal, and 92 more developer resources.'
 plans:
 - name: Confluence Plans Pricing
   plan_count: 4
@@ -2972,7 +3037,7 @@ plans:
 - name: Confluence Price Estimates
   plan_count: 0
   slug: confluence-price-estimates
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Confluence Rate Limits
@@ -3020,28 +3085,45 @@ scopes:
   summary_line: 9 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 78.0
+  composite: 77.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.2
+      facet: regulatory
+      mean: 15.1
+      score: 43.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 70.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.02
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 49
     catalog_earned: 61.5
     catalog_earned_first_party: 12.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 70.7
     developer_ergonomics: 94.6
-    discoverability: 78.3
-    operational_transparency: 55.3
+    discoverability: 71.7
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - australia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 76.7
+  previous_composite: 77.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3058,8 +3140,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

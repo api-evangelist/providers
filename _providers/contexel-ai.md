@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Contexel provides AI memory APIs for storing and retrieving shared context across AI assistants. Documentation is at https://contexel.ai/docs.
@@ -183,7 +187,7 @@ modified: '2026-11-04'
 name: Contexel
 nav: Providers
 network: true
-overview: 'Contexel is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include AI memory, Family workspace, Personal workspace, ChatGPT, and Claude.
+overview: 'Contexel is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include AI Memory, Family workspace, Personal workspace, ChatGPT, and Claude.
 
 
   The Contexel catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -191,10 +195,10 @@ overview: 'Contexel is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
   Contexel''s developer surface includes CLI, changelog, sandbox, documentation, pricing, and 20 more developer resources.'
 plans:
-- name: Contexel Ai Plans Pricing
+- name: Contexel Plans Pricing
   plan_count: 4
   slug: contexel-ai-plans-pricing
-random_paper: 9
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 62
@@ -210,21 +214,40 @@ rules:
   slug: contexel-ai-rules
 score:
   band: thin
-  composite: 38.3
+  composite: 37.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 34.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.25
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 9.4
+    contract_quality: 10.7
     developer_ergonomics: 23.8
-    discoverability: 56.7
-    operational_transparency: 31.6
+    discoverability: 76.7
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.3
   provenance:
     conformance: derived
     contracts:
@@ -239,28 +262,29 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Contexel Ai Domain Security
+  name: Contexel Domain Security
   slug: contexel-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Contexel Ai Vulnerability Disclosure
+  name: Contexel Vulnerability Disclosure
   slug: contexel-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Contexel Ai Trust Center
+  name: Contexel Trust Center
   slug: contexel-ai-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA
+  summary_line: trust center published
 slug: contexel-ai
 tags:
-- AI memory
+- AI Memory
 - Family workspace
 - Personal workspace
 - ChatGPT

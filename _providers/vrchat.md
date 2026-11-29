@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The HTTP API at api.vrchat.cloud/api/1 that backs the VRChat client and the vrchat.com website — authentication, users, friends, worlds, avatars, instances, groups, files and notifications. VRChat ope
@@ -166,6 +170,11 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/vrchat-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/vrchat/privacy/vrchat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vrchat-privacy-policy.yml
 created: '2026-08-05'
 description: 'VRChat is a social virtual-reality platform where users create avatars and worlds in Unity with the first-party VRChat SDK (Worlds, Avatars, Udon and UdonSharp), publish them through the VRChat Package Manager, and meet inside a persistent multi-user universe playable on PC VR, standalone headsets and desktop. VRChat operates a live web API at api.vrchat.cloud that powers its own client and website, but it explicitly does not document, version, or support that API for public use: its Creator Guidelines state endpoints may be added, removed, or changed with no warning. The machine-readable surface VRChat does publish is the creator toolchain — the VPM package listings at packages.vrchat.com, the vpm CLI on NuGet, the OSC and OSCQuery interfaces for external avatar and input control, an llms.txt documentation index, and a public Statuspage.'
 image: https://static1.squarespace.com/static/5f0770791aaf57311515b23d/t/6508c787b8ced41ca3404f36/1718212268632/VRC_Logo.png?format=1500w
@@ -177,13 +186,24 @@ network: true
 overview: 'VRChat is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Virtual Reality, Social Network, Gaming, and Metaverse.
 
 
-  VRChat''s developer surface includes documentation, getting-started guide, engineering blog, support, signup flow, changelog, CLI, and 20 more developer resources.'
-random_paper: 0
+  VRChat''s developer surface includes documentation, getting-started guide, engineering blog, support, signup flow, changelog, CLI, and 21 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 33.2
+  composite: 31.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 32.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.75
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -191,13 +211,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 33.2
+    operational_transparency: 33.3
+  previous_composite: 31.8
   provenance:
     conformance: first-party
   regulatory:
@@ -205,9 +225,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -216,7 +236,7 @@ score:
 screenshot: https://apis.io/screenshots/vrchat/vrchat-2026-09-02T170305.png
 security:
 - kind: domain-security
-  name: Vrchat Domain Security
+  name: VRChat Domain Security
   slug: vrchat-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: vrchat

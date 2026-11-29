@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -103,6 +107,11 @@ common:
   title: ''
   type: Contact
   url: https://www.wearepay.uk/what-we-do/overlay-services/confirmation-of-payee/
+- group: other
+  href: https://artifacts.apis.io/pay-uk/privacy/pay-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pay-uk-privacy-policy.yml
 created: '2026-07-24'
 description: 'Pay.UK Limited is the recognised operator and standards body for the United Kingdom''s interbank retail payment systems. It runs the domestic rails that move most of the money in the UK economy: Bacs (batch Direct Debit and Direct Credit), the Faster Payment System (24/7 real-time account-to-account payments), and the Image Clearing System for cheques, alongside the Current Account Switch Service. On top of the rails it owns industry overlay services including Confirmation of Payee (the API-based account name-checking service that fights Authorised Push Payment fraud) and Request to Pay, and through its Standards Authority it defines UK payments standards and the ISO 20022 migration underpinning the New Payments Architecture. Pay.UK is a scheme and standards operator, not a self-serve API platform: it publishes rulebooks, participation requirements, and ISO 20022 message specifications rather than an open public API, and its technical standards are distributed through the gated
   Standards Source and Faster Payment System Standards Library portals (single-login, registration required). Confirmation of Payee is a documented, API-based peer-to-peer scheme that participants and approved vendors implement against Pay.UK''s technical standards. Home market is the United Kingdom.'
@@ -115,13 +124,24 @@ network: true
 overview: 'Pay.UK is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, United Kingdom, Real-Time Payments, ISO 20022, and Account-to-Account.
 
 
-  Pay.UK''s developer surface includes documentation, getting-started guide, engineering blog, support, and 11 more developer resources.'
-random_paper: 23
+  Pay.UK''s developer surface includes documentation, getting-started guide, engineering blog, support, and 12 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 18.4
+  composite: 17.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 19.5
+      score: 18.8
+      weight: 0.15
+    base: 17.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.6
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -129,7 +149,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
@@ -143,7 +163,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 18.4
+  previous_composite: 17.6
   provenance:
     conformance: first-party
   regulatory:
@@ -151,9 +171,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,7 +182,7 @@ score:
 screenshot: https://apis.io/screenshots/pay-uk/pay-uk-2026-08-07T191623.png
 security:
 - kind: domain-security
-  name: Pay Uk Domain Security
+  name: Pay.UK Domain Security
   slug: pay-uk-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: pay-uk

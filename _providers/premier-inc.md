@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Premier Inc runs an API gateway host at api.premierinc.com that answers 503 to anonymous requests; no public developer portal, documentation or contract is published (developer.premierinc.com does not
@@ -107,6 +111,26 @@ common:
   title: ''
   type: Newsroom
   url: https://premierinc.com/newsroom
+- group: commercial
+  href: https://artifacts.apis.io/premier-inc/terms/premier-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/premier-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/premier-inc/privacy/premier-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/premier-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/premier-inc/eligibility/premier-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/premier-inc-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/premier-inc/data-license/premier-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/premier-inc-data-license.yml
 coverage:
   checked: '2026-10-20'
   detail: premierinc.com links no developer or API pages, developer.premierinc.com does not resolve, the PremierInc GitHub org has no public repos, and api.premierinc.com answers 503 to every anonymous path.
@@ -138,43 +162,55 @@ network: true
 overview: 'Premier Inc is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Group Purchasing, Analytics, Supply Chain, and Value-Based Care.
 
 
-  Premier Inc''s developer surface includes engineering blog and 13 more developer resources.'
+  Premier Inc''s developer surface includes engineering blog and 17 more developer resources.'
 plans:
 - name: Premier Inc Plans Pricing
   plan_count: 1
   slug: premier-inc-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Premier Inc Rate Limits
   slug: premier-inc-rate-limits
 score:
-  band: minimal
-  composite: 10.8
+  band: emerging
+  composite: 14.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 15.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.61
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 67.9
-    operational_transparency: 7.9
-  previous_composite: 13.5
+    discoverability: 69.6
+    operational_transparency: 9.5
+  previous_composite: 14.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Programmatic access to create and manage screenshot capture projects, retrieve embed URLs, and manage API tokens.
@@ -110,6 +114,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/bikker
+- group: commercial
+  href: https://artifacts.apis.io/screenshotagent-com/terms/screenshotagent-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/screenshotagent-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/screenshotagent-com/privacy/screenshotagent-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/screenshotagent-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/screenshotagent-com/eligibility/screenshotagent-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/screenshotagent-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/screenshotagent-com/ai-preferences/screenshotagent-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/screenshotagent-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/screenshotagent-com/data-license/screenshotagent-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/screenshotagent-com-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: Documentation is publicly readable but no OpenAPI/GraphQL/AsyncAPI spec is published.
@@ -129,36 +158,53 @@ network: true
 overview: 'screenshotagent-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Screenshots, Automation, UI, Documentation, and Productivity.
 
 
-  screenshotagent-com''s developer surface includes changelog, documentation, API reference, pricing, signup flow, and 9 more developer resources.'
+  screenshotagent-com''s developer surface includes changelog, documentation, API reference, pricing, signup flow, and 14 more developer resources.'
 plans:
-- name: Screenshotagent Com Plans Pricing
+- name: screenshotagent-com Plans Pricing
   plan_count: 4
   slug: screenshotagent-com-plans-pricing
-random_paper: 9
+random_paper: 1
 scopes:
-- name: Screenshotagent Com Scopes
+- name: screenshotagent-com Scopes
   scope_count: 0
   slug: screenshotagent-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 21.1
+  band: thin
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 27.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.82
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 29.2
+    developer_ergonomics: 16.7
+    discoverability: 64.3
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.8
   provenance:
     conformance: unknown
     mcp: derived
@@ -167,10 +213,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -178,11 +224,11 @@ score:
 screenshot: https://apis.io/screenshots/screenshotagent-com/screenshotagent-com-2026-11-03T142843.png
 security:
 - kind: authentication
-  name: Screenshotagent Com Authentication
+  name: screenshotagent-com Authentication
   slug: screenshotagent-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Screenshotagent Com Domain Security
+  name: screenshotagent-com Domain Security
   slug: screenshotagent-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: screenshotagent-com

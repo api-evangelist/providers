@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 19
-  name: Apiclarity Agentic Access
+  name: APIClarity Agentic Access
   operation_count: 100
   slug: apiclarity-agentic-access
   summary_line: 100 operations · 46 acting · 19 human-in-the-loop
@@ -384,6 +388,16 @@ common:
   title: ''
   type: Slack
   url: https://outshift.slack.com
+- group: commercial
+  href: https://artifacts.apis.io/apiclarity/terms/apiclarity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apiclarity-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apiclarity/data-license/apiclarity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apiclarity-data-license.yml
 created: '2026-03-26'
 description: 'APIClarity is an open source (Apache-2.0) API security and observability tool that captures API traffic in a Kubernetes environment, reconstructs OpenAPI specifications from what it observes, and detects shadow APIs, zombie APIs, specification drift and broken function-level authorization. It integrates with Istio, Kong, Tyk, Kuma, a tap DaemonSet and an OpenTelemetry Collector as traffic sources, and ships as a Helm chart you deploy into your own cluster — there is no hosted service, no vendor account and no vendor API host. It was part of the OpenClarity project. APIClarity has reached end of life: the source repository was archived read-only by its owner on 2026-05-29, the last release was v0.14.5 on 2023-05-05, and both project websites (openclarity.io and apiclarity.io) now return HTTP 404. The source, the eleven published specifications, the Helm chart repository and the container images all remain publicly readable, which is what this profile is built from.'
 features:
@@ -404,7 +418,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apiclarity Finops
+  name: APIClarity Finops
   primary_unit: request
   service_category: API
   slug: apiclarity-finops
@@ -415,21 +429,21 @@ modified: '2026-09-04'
 name: APIClarity
 nav: Providers
 network: true
-overview: 'APIClarity publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Control API, Features API, API Events API, and 18 more. Tagged areas include API Observability, API Security, API Traffic Analysis, Cisco, and Kubernetes.
+overview: 'APIClarity publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Control API, Features API, API Events API, and 18 more. Tagged areas include API Observability, API Security, API Traffic Analysis, Cisco, and Kubernetes.
 
 
   The APIClarity catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  APIClarity''s developer surface includes changelog, sandbox, getting-started guide, API reference, support, authentication, documentation, and 36 more developer resources.'
+  APIClarity''s developer surface includes changelog, sandbox, getting-started guide, API reference, support, authentication, documentation, and 38 more developer resources.'
 plans:
-- name: Apiclarity Plans Pricing
+- name: APIClarity Plans Pricing
   plan_count: 0
   slug: apiclarity-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Apiclarity Rate Limits
+  name: APIClarity Rate Limits
   slug: apiclarity-rate-limits
 rules:
 - authorship: generated
@@ -446,9 +460,26 @@ rules:
   slug: apiclarity-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.11
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -456,13 +487,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 18.2
     contract_quality: 45.9
     developer_ergonomics: 61.3
-    discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 36.0
+    discoverability: 78.6
+    operational_transparency: 26.2
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -478,9 +509,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -488,11 +519,11 @@ score:
 screenshot: https://apis.io/screenshots/apiclarity/apiclarity-2026-06-20T172238.png
 security:
 - kind: authentication
-  name: Apiclarity Authentication
+  name: APIClarity Authentication
   slug: apiclarity-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Apiclarity Domain Security
+  name: APIClarity Domain Security
   slug: apiclarity-domain-security
   summary_line: no transport/DNS hardening detected
 skill_count: 3
@@ -512,7 +543,7 @@ tags:
 - Kubernetes
 - Open Source
 - OpenAPI Reconstruction
-- OpenClarity
+- Open Clarity
 - Service Mesh
 - Shadow APIs
 use_cases:

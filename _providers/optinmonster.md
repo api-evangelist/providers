@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The OptinMonster application REST API. Versioned path segments (`/v1`, `/v2`) sit on api.optinmonster.com and cover campaigns, leads, sites, site origins, integrations, account, revenue attribution an
@@ -165,13 +169,38 @@ common:
   title: ''
   type: Components
   url: components/optinmonster-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/optinmonster/terms/optinmonster-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/optinmonster-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/optinmonster/privacy/optinmonster-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/optinmonster-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/optinmonster/eligibility/optinmonster-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/optinmonster-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/optinmonster/ai-preferences/optinmonster-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/optinmonster-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/optinmonster/data-license/optinmonster-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/optinmonster-data-license.yml
 created: '2026-08-12'
 description: OptinMonster is a lead-generation and conversion-optimization SaaS from Awesome Motive that serves on-site campaigns — popups, floating bars, slide-ins, fullscreen fills, inline forms and gamified spin-to-win wheels — targeted by display rules such as Exit Intent, page-level targeting, geolocation, referrer and on-site behavior. Campaigns are built in a hosted visual builder at app.optinmonster.com and rendered on customer sites by a JavaScript embed served from the a.omappapi.com CDN. The platform exposes a private-key REST API at api.optinmonster.com (v1 and v2) and a mirror at api.omwpapi.com used by the first-party WordPress plugin, covering campaigns, leads, sites, integrations, revenue attribution and templates; a client-side JavaScript Events API of roughly sixty `om.*` lifecycle events for hooking campaign display, conversion and analytics; and an outbound webhook that POSTs captured lead data to a customer endpoint. Leads are routed to more than sixty marketing platforms
   through built-in integrations.
 finops:
 - has_sources: true
   method: derived
-  name: Optinmonster Finops
+  name: OptinMonster Finops
   primary_unit: site
   service_category: ''
   slug: optinmonster-finops
@@ -188,24 +217,35 @@ overview: 'OptinMonster is listed with 3 APIs on the [APIs.io](https://apis.io/)
   The OptinMonster catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  OptinMonster''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 16 more developer resources.'
+  OptinMonster''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 21 more developer resources.'
 plans:
-- name: Optinmonster Plans Pricing
+- name: OptinMonster Plans Pricing
   plan_count: 6
   slug: optinmonster-plans-pricing
-- name: Optinmonster Price Estimates
+- name: OptinMonster Price Estimates
   plan_count: 0
   slug: optinmonster-price-estimates
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Optinmonster Rate Limits
+  name: OptinMonster Rate Limits
   slug: optinmonster-rate-limits
 score:
   band: developing
-  composite: 53.8
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 50.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.11
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
@@ -213,13 +253,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 78.6
-    operational_transparency: 39.5
-  previous_composite: 53.8
+    operational_transparency: 35.7
+  previous_composite: 53.1
   provenance:
     conformance: derived
   regulatory:
@@ -228,8 +268,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -238,15 +278,15 @@ score:
 screenshot: https://apis.io/screenshots/optinmonster/optinmonster-2026-08-17T081135.png
 security:
 - kind: authentication
-  name: Optinmonster Authentication
+  name: OptinMonster Authentication
   slug: optinmonster-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Optinmonster Domain Security
+  name: OptinMonster Domain Security
   slug: optinmonster-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Optinmonster Vulnerability Disclosure
+  name: OptinMonster Vulnerability Disclosure
   slug: optinmonster-vulnerability-disclosure
   summary_line: Hackerone
 slug: optinmonster

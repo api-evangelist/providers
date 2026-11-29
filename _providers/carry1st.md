@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Carry1St Agentic Access
+  name: Carry1st Agentic Access
   operation_count: 6
   slug: carry1st-agentic-access
   summary_line: 6 operations · 4 acting
@@ -226,6 +230,31 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/carry1st-collect-payment.yml
+- group: commercial
+  href: https://artifacts.apis.io/carry1st/terms/carry1st-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carry1st-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/carry1st/privacy/carry1st-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carry1st-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/carry1st/deprecation/carry1st-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/carry1st-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/carry1st/eligibility/carry1st-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/carry1st-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/carry1st/data-license/carry1st-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/carry1st-data-license.yml
 created: '2026-07-17'
 description: Carry1st is Africa's leading mobile games publisher and digital commerce platform, headquartered in South Africa and operating across high-growth African markets including Nigeria, South Africa, Kenya, Ghana, Egypt, and Morocco. Beyond publishing and distributing mobile games from partners such as Riot Games, Activision, and Supercell, Carry1st operates Pay1st, a payment gateway that lets digital-content and game developers accept payments through 120+ local payment methods across six African geographies. Pay1st offers a single unified API, acts as Merchant of Record (handling compliance, taxation, FX, and risk so businesses collect in USD), and supports hosted-payment, game-client, and Carry1st Shop marketplace integration styles. Carry1st is backed by a16z. This profile was enriched by the API Evangelist pipeline from the public Pay1st developer documentation.
 image: https://www.carry1st.com/favicon.ico
@@ -234,14 +263,14 @@ modified: '2026-07-18'
 name: Carry1st
 nav: Providers
 network: true
-overview: 'Carry1st publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Payment Methods API, Payments API, and 1 more. Tagged areas include Company, Payments, Payment Gateway, Fintech, and Gaming.
+overview: 'Carry1st publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Payment Methods API, Payments API, and 1 more. Tagged areas include Company, Payments, Payment Gateway, Fintech, and Gaming.
 
 
   The Carry1st catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Carry1st''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 22 more developer resources.'
-random_paper: 9
+  Carry1st''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 27 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -257,22 +286,39 @@ rules:
   slug: carry1st-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.16
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 22.6
+    contract_quality: 23.4
     developer_ergonomics: 53.0
     discoverability: 73.2
-    operational_transparency: 31.6
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -280,7 +326,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 32.1
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -296,9 +342,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -306,11 +352,11 @@ score:
 screenshot: https://apis.io/screenshots/carry1st/carry1st-2026-07-25T204645.png
 security:
 - kind: authentication
-  name: Carry1St Authentication
+  name: Carry1st Authentication
   slug: carry1st-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Carry1St Domain Security
+  name: Carry1st Domain Security
   slug: carry1st-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

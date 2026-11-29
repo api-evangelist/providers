@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-11-06'
+  score: 41.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'canopypay-io API as documented publicly: 11 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
@@ -186,6 +190,21 @@ common:
   title: ''
   type: Blog
   url: https://www.canopypay.io/articles
+- group: commercial
+  href: https://artifacts.apis.io/canopypay-io/terms/canopypay-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/canopypay-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/canopypay-io/privacy/canopypay-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canopypay-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/canopypay-io/eligibility/canopypay-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/canopypay-io-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -233,11 +252,11 @@ overview: 'canopypay-io is listed with 1 API on the [APIs.io](https://apis.io/) 
   The canopypay-io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  canopypay-io''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 23 more developer resources.'
-random_paper: 17
+  canopypay-io''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 26 more developer resources.'
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Canopypay Io Rate Limits
+  name: canopypay-io Rate Limits
   slug: canopypay-io-rate-limits
 rules:
 - authorship: generated
@@ -253,24 +272,41 @@ rules:
     warn: 2
   slug: canopypay-io-rules
 score:
-  band: thin
-  composite: 30.9
+  band: developing
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    base: 39.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.29
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 32.4
-    developer_ergonomics: 36.9
-    discoverability: 48.2
-    operational_transparency: 35.5
-  previous_composite: 39.8
+    contract_quality: 32.9
+    developer_ergonomics: 54.8
+    discoverability: 55.4
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.3
   provenance:
     conformance: derived
     contracts:
@@ -284,10 +320,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -295,11 +331,11 @@ score:
 screenshot: https://apis.io/screenshots/canopypay-io/canopypay-io-2026-11-03T123137.png
 security:
 - kind: authentication
-  name: Canopypay Io Authentication
+  name: canopypay-io Authentication
   slug: canopypay-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Canopypay Io Domain Security
+  name: canopypay-io Domain Security
   slug: canopypay-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: canopypay-io

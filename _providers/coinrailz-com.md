@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-11-06'
+  score: 41.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Remote MCP server on the primary domain: POST https://coinrailz.com/mcp (JSON-RPC 2.0). tools/list is open and returns 80 tools with input and output schemas; tool calls are metered (X-API-KEY prepaid'
@@ -94,11 +98,13 @@ apis:
   slug: coinrailz-com-market-intelligence-api
 - baseURL: https://coinrailz.com/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: MPP (Machine Payments Protocol) endpoints — pathUSD via Tempo. See /.well-known/mpp.json
   name: Coin Railz MPP API
   slug: coinrailz-com-mpp-api
 - baseURL: https://coinrailz.com/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: Get an API key or checkout session — no wallet required
   name: Coin Railz Onboarding API
   slug: coinrailz-com-onboarding-api
@@ -139,6 +145,7 @@ apis:
   slug: coinrailz-com-satellite-intelligence-api
 - baseURL: https://coinrailz.com/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: Non-custodial USDC yield portal on Solana — deposits into Kamino Lending. Agent signs and submits transactions; Coin Railz never holds funds.
   name: Coin Railz Solana Yield API
   slug: coinrailz-com-solana-yield-api
@@ -149,6 +156,7 @@ apis:
   slug: coinrailz-com-trading-intelligence-api
 - baseURL: https://coinrailz.com/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: Non-custodial USDC yield vault — ERC-4626 auto-routing across Aave v3, Compound v3, and Morpho Blue on Base. No lockup, 0% exit fee.
   name: Coin Railz Yield API
   slug: coinrailz-com-yield-api
@@ -349,12 +357,37 @@ common:
   title: ''
   type: X402
   url: well-known/coinrailz-com-x402.json
+- group: commercial
+  href: https://artifacts.apis.io/coinrailz-com/terms/coinrailz-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coinrailz-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coinrailz-com/privacy/coinrailz-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coinrailz-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coinrailz-com/eligibility/coinrailz-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coinrailz-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coinrailz-com/ai-preferences/coinrailz-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coinrailz-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coinrailz-com/data-license/coinrailz-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coinrailz-com-data-license.yml
 created: '2026-09-19'
 description: 'Coin Railz (Kellogg Holdings LLC) is pay-per-call financial and data infrastructure built for autonomous AI agents: 80 metered services - crypto and DeFi intelligence, trading signals, wallet and contract risk, prediction-market odds (Kalshi, Polymarket), NASA/ESA satellite data, IoT/DePIN feeds, AI inference, real estate and compliance checks - paid per request with x402 USDC micropayments on Base, Arc and Solana, or with card-funded prepaid credits. It publishes two OpenAPIs, a conformant A2A agent card, an open remote MCP server with 80 tools, an llms.txt, MPP and AP2 payment manifests, and an ERC-4626 USDC yield vault.'
 finops:
 - has_sources: true
   method: derived
-  name: Coinrailz Com Finops
+  name: Coin Railz Finops
   primary_unit: call (usdc)
   service_category: ''
   slug: coinrailz-com-finops
@@ -369,21 +402,21 @@ modified: '2026-10-06'
 name: Coin Railz
 nav: Providers
 network: true
-overview: 'Coin Railz publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Services API, Base Native API, DeFi & Yield API, and 19 more. Tagged areas include Company, Payments, Agents, x402, and Micropayments.
+overview: 'Coin Railz publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including AI Services API, Base Native API, DeFi & Yield API, and 19 more. Tagged areas include Company, Payments, Agents, x402, and Micropayments.
 
 
   The Coin Railz catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Coin Railz''s developer surface includes engineering blog, authentication, documentation, getting-started guide, API reference, pricing, signup flow, and 35 more developer resources.'
+  Coin Railz''s developer surface includes engineering blog, authentication, documentation, getting-started guide, API reference, pricing, signup flow, and 40 more developer resources.'
 plans:
-- name: Coinrailz Com Plans Pricing
+- name: Coin Railz Plans Pricing
   plan_count: 11
   slug: coinrailz-com-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Coinrailz Com Rate Limits
+  name: Coin Railz Rate Limits
   slug: coinrailz-com-rate-limits
 rules:
 - authorship: generated
@@ -399,24 +432,41 @@ rules:
     warn: 10
   slug: coinrailz-com-rules
 score:
-  band: strong
-  composite: 54.7
+  band: developing
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 19.5
+      score: 20.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.7
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 58.4
+    contract_quality: 63.6
     developer_ergonomics: 47.0
     discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 53.2
+    operational_transparency: 42.9
+  previous_composite: 52.7
   provenance:
     conformance: first-party
     contracts:
@@ -432,24 +482,24 @@ score:
     regime: Payments
     regime_id: payments
     score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/coinrailz-com/coinrailz-com-2026-10-11T103128.png
 security:
 - kind: authentication
-  name: Coinrailz Com Authentication
+  name: Coin Railz Authentication
   slug: coinrailz-com-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Coinrailz Com Domain Security
+  name: Coin Railz Domain Security
   slug: coinrailz-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Coinrailz Com Vulnerability Disclosure
+  name: Coin Railz Vulnerability Disclosure
   slug: coinrailz-com-vulnerability-disclosure
   summary_line: contact published
 skill_count: 4

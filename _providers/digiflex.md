@@ -39,7 +39,7 @@ name: Digiflex
 nav: Providers
 network: true
 overview: Digiflex is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Battery Ventures, Acquired, Digital Printing, and Manufacturing.
-random_paper: 4
+random_paper: 12
 screenshot: https://apis.io/screenshots/digiflex/digiflex-2026-07-25T212005.png
 slug: digiflex
 tags:

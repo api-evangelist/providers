@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The HAL+JSON REST API of ANU's self-hosted DSpace 7.6.7 repository, reachable anonymously at /server/api for the root and discovery resources; /server/api/core/items returns 401, so the surface is gen
@@ -214,23 +218,33 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/anu/terms/anu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anu-terms-of-service.yml
+- group: docs
+  href: https://artifacts.apis.io/anu/ai-preferences/anu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anu-ai-preferences.yml
 created: '2026-06-03'
 description: 'The Australian National University (ANU) is a public research university in Canberra and a member of the Group of Eight, ranked #27 in the QS World University Rankings order used by this cohort. Like almost every university, ANU is a federation of buyers rather than an API producer: it operates no central developer portal, no institutional API gateway (api.anu.edu.au and developer.anu.edu.au do not resolve), and publishes no OpenAPI for anything. What it does operate is small, real and genuinely its own — the ANU Quantum Numbers (AQN) service serving live quantum random numbers from the ANU Quantum Optics group, a deprecated predecessor endpoint at qrng.anu.edu.au throttled to one request per minute, a self-hosted DSpace 7.6.7 institutional repository exposing a conformant OAI-PMH 2.0 interface across twelve metadata formats plus a HAL+JSON REST API, and a Shibboleth identity provider registered in the Australian Access Federation and interfederated through eduGAIN. ANU is
   a DataCite member in its own right, holding DOI prefix 10.25911 with 25,559 registered DOIs. Its research information portal, by contrast, is an Elsevier Pure tenancy (researchportalplus.anu.edu.au CNAMEs to elsevierpure.com) — ANU''s data on Elsevier''s contract, recorded here as a tenant relationship and deliberately not credited as ANU engineering. Course, timetable and student systems are gated; the widely used ANU timetable tool is student-built by the Computer Science Students'' Association on a non-ANU domain and is not endorsed on ANU''s own timetabling pages.'
 examples:
 - key_count: 5
-  name: Anu Qrng Legacy Uint8 Example
+  name: Australian National University Qrng Legacy Uint8 Example
   slug: anu-qrng-legacy-uint8-example
 - key_count: 2
-  name: Anu Quantum Numbers Forbidden Example
+  name: Australian National University Quantum Numbers Forbidden Example
   slug: anu-quantum-numbers-forbidden-example
 - key_count: 6
-  name: Anu Quantum Numbers Hex16 Example
+  name: Australian National University Quantum Numbers Hex16 Example
   slug: anu-quantum-numbers-hex16-example
 finops:
 - has_sources: true
   method: generated
-  name: Anu Finops
+  name: Australian National University Finops
   primary_unit: ''
   service_category: Education
   slug: anu-finops
@@ -253,21 +267,21 @@ modified: '2026-09-16'
 name: Australian National University
 nav: Providers
 network: true
-overview: 'Australian National University publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Harvesting API, Random Numbers API, and 3 more. Tagged areas include University, Higher Education, Education, Research, and Australia.
+overview: 'Australian National University publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Harvesting API, Random Numbers API, and 3 more. Tagged areas include University, Higher Education, Education, Research, and Australia.
 
 
   The Australian National University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Australian National University''s developer surface includes API reference, documentation, GitHub presence, support, engineering blog, code examples, authentication, and 27 more developer resources.'
+  Australian National University''s developer surface includes API reference, documentation, GitHub presence, support, engineering blog, code examples, authentication, and 29 more developer resources.'
 plans:
-- name: Anu Plans Pricing
+- name: Australian National University Plans Pricing
   plan_count: 3
   slug: anu-plans-pricing
 random_paper: 12
 rate_limits:
 - limit_count: 3
-  name: Anu Rate Limits
+  name: Australian National University Rate Limits
   slug: anu-rate-limits
 rules:
 - authorship: generated
@@ -282,28 +296,39 @@ rules:
     warn: 3
   slug: anu-rules
 scopes:
-- name: Anu Scopes
+- name: Australian National University Scopes
   scope_count: 0
   slug: anu-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.6
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.68
+      facet: regulatory
+      mean: 18.4
+      score: 36.3
+      weight: 0.15
+    base: 37.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.74
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 59.3
     catalog_earned_first_party: 0.0
     catalog_gap: 55.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 40.4
     contract_governance: 11.4
-    contract_quality: 44.1
+    contract_quality: 49.1
     developer_ergonomics: 28.6
     discoverability: 71.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -311,7 +336,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 39.0
+  previous_composite: 39.7
   provenance:
     conformance: first-party
     contracts:
@@ -324,9 +349,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 42.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -335,11 +360,11 @@ score:
 screenshot: https://apis.io/screenshots/anu/anu-2026-06-20T172029.png
 security:
 - kind: authentication
-  name: Anu Authentication
+  name: Australian National University Authentication
   slug: anu-authentication
   summary_line: apiKey/none/saml2 · 5 schemes
 - kind: domain-security
-  name: Anu Domain Security
+  name: Australian National University Domain Security
   slug: anu-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: anu

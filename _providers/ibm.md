@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 2
-  name: Ibm Agentic Access
+  name: IBM Agentic Access
   operation_count: 81
   slug: ibm-agentic-access
   summary_line: 81 operations · 46 acting · 2 human-in-the-loop
@@ -197,146 +201,441 @@ apis:
   baseurl_source: declared
   description: Create and manage API keys for users and service IDs
   name: IBM API Keys API
+  phrasing_intents:
+  - id: listApiKeys
+    intent: List API keys
+    question: Which API keys exist in my IBM Cloud account?
+  - id: createApiKey
+    intent: Create an API key
+    question: How do I generate a new API key for a user or service ID?
+  - id: getApiKeysDetails
+    intent: Look up an API key by its value
+    question: How do I find the details of an API key when I only have its value?
+  - id: getApiKey
+    intent: Get an API key's details
+    question: What are the name and description of a specific API key?
+  - id: updateApiKey
+    intent: Update an API key
+    question: How do I rename an existing API key?
+  - id: deleteApiKey
+    intent: Delete an API key
+    question: How do I permanently remove an API key?
+  - id: lockApiKey
+    intent: Lock an API key
+    question: How do I prevent an API key from being deleted or modified?
+  - id: unlockApiKey
+    intent: Unlock a locked API key
+    question: Can I unlock an API key I locked so it can be modified again?
+  phrasing_ops: 10
   slug: ibm-api-keys-api
 - baseURL: https://api.us-south.assistant.watson.cloud.ibm.com
   baseurl_source: declared
   description: Manage claim rules for trusted profiles
   name: IBM Claim Rules API
+  phrasing_intents:
+  - id: listClaimRules
+    intent: List claim rules for a trusted profile
+    question: Which claim rules are defined on a trusted profile?
+  - id: createClaimRule
+    intent: Create a claim rule for a trusted profile
+    question: How do I let federated users apply a trusted profile only if their token meets conditions?
+  - id: getClaimRule
+    intent: Get a claim rule on a trusted profile
+    question: What conditions does a specific claim rule on a trusted profile require?
+  - id: updateClaimRule
+    intent: Update a claim rule on a trusted profile
+    question: Can I change the conditions of an existing claim rule?
+  - id: deleteClaimRule
+    intent: Delete a claim rule from a trusted profile
+    question: Can I remove a claim rule from a trusted profile?
+  phrasing_ops: 5
   slug: ibm-claim-rules-api
 - baseURL: https://api.us-south.assistant.watson.cloud.ibm.com
   baseurl_source: declared
   description: Create and manage IAM access policies
   name: IBM Policies API
+  phrasing_intents:
+  - id: listPolicies
+    intent: List access policies in an account
+    question: Which access policies grant a user or service access to resources in my account?
+  - id: createPolicy
+    intent: Grant a subject access to resources
+    question: How do I let an IBM Cloud service ID read some resources?
+  - id: getPolicy
+    intent: Get an access policy
+    question: What roles and resources does a specific policy grant?
+  - id: replacePolicy
+    intent: Replace an access policy
+    question: How do I overwrite an existing policy with a new definition?
+  - id: deletePolicy
+    intent: Delete an access policy
+    question: How do I revoke a user's access by deleting their policy?
+  - id: updatePolicyState
+    intent: Activate or deactivate a policy
+    question: How do I temporarily turn off a policy without deleting it?
+  phrasing_ops: 6
   slug: ibm-policies-api
 - baseURL: https://api.us-south.assistant.watson.cloud.ibm.com
   baseurl_source: declared
   description: List and manage IAM roles
   name: IBM Roles API
+  phrasing_intents:
+  - id: listRoles
+    intent: List IAM roles
+    question: Which roles are defined in my account?
+  - id: createRole
+    intent: Create a custom role
+    question: How do I define a custom role with specific actions for a service?
+  - id: getRole
+    intent: Get a role
+    question: What actions does a particular role grant?
+  - id: replaceRole
+    intent: Replace a custom role
+    question: How do I change the actions on an existing custom role?
+  - id: deleteRole
+    intent: Delete a custom role
+    question: How do I remove a custom role I no longer need?
+  phrasing_ops: 5
   slug: ibm-roles-api
 - baseURL: https://api.us-south.assistant.watson.cloud.ibm.com
   baseurl_source: declared
   description: Create and manage service IDs for applications and services
   name: IBM Service IDs API
+  phrasing_intents:
+  - id: listServiceIds
+    intent: List service IDs
+    question: Which service IDs exist in my account?
+  - id: createServiceId
+    intent: Create a service ID
+    question: How do I create a service ID for an application to authenticate with IBM Cloud?
+  - id: getServiceId
+    intent: Get a service ID
+    question: What are the details of a service ID?
+  - id: updateServiceId
+    intent: Update a service ID
+    question: Can I rename a service ID or change its description?
+  - id: deleteServiceId
+    intent: Delete a service ID
+    question: How do I delete a service ID and its API keys?
+  - id: lockServiceId
+    intent: Lock a service ID
+    question: Can I prevent a service ID from being modified or deleted?
+  - id: unlockServiceId
+    intent: Unlock a locked service ID
+    question: How do I unlock a service ID I locked?
+  phrasing_ops: 7
   slug: ibm-service-ids-api
 - baseURL: https://api.us-south.assistant.watson.cloud.ibm.com
   baseurl_source: declared
   description: Create and manage IAM access tokens
   name: IBM Tokens API
+  phrasing_intents:
+  - id: createAccessToken
+    intent: Get an IAM access token
+    question: How do I get an access token for a user or service ID?
+  phrasing_ops: 1
   slug: ibm-tokens-api
 - baseURL: https://api.us-south.assistant.watson.cloud.ibm.com
   baseurl_source: declared
   description: Create and manage trusted profiles for federated identities
   name: IBM Trusted Profiles API
+  phrasing_intents:
+  - id: listProfiles
+    intent: List trusted profiles
+    question: Which trusted profiles exist in my account?
+  - id: createProfile
+    intent: Create a trusted profile
+    question: How do I let federated users trust an account?
+  - id: getProfile
+    intent: Get a trusted profile
+    question: What are the details of one trusted profile?
+  - id: updateProfile
+    intent: Update a trusted profile
+    question: Can I rename a trusted profile?
+  - id: deleteProfile
+    intent: Delete a trusted profile
+    question: How do I remove a trusted profile?
+  phrasing_ops: 5
   slug: ibm-trusted-profiles-api
 - baseURL: https://api.us-south.natural-language-understanding.watson.cloud.ibm.com
   baseurl_source: spec
   description: Analyze text content.
   name: IBM Analyze API
+  phrasing_intents:
+  - id: analyze
+    intent: Analyze text for sentiment, entities and keywords
+    question: How do I get sentiment and entities from a block of text?
+  phrasing_ops: 1
   slug: ibm-analyze-api
 - baseURL: https://s3.us-south.cloud-object-storage.appdomain.cloud
   baseurl_source: spec
   description: Manage storage buckets.
   name: IBM Buckets API
+  phrasing_intents:
+  - id: listBuckets
+    intent: List buckets in the service instance
+    question: Which buckets exist in my service instance?
+  - id: createBucket
+    intent: Create a new bucket
+    question: How do I create a new bucket?
+  - id: deleteBucket
+    intent: Delete an empty bucket
+    question: How do I delete a bucket I no longer need?
+  phrasing_ops: 3
   slug: ibm-buckets-api
 - baseURL: https://containers.cloud.ibm.com
   baseurl_source: spec
   description: Manage Kubernetes clusters.
   name: IBM Clusters API
+  phrasing_intents:
+  - id: getClusters
+    intent: List Kubernetes and OpenShift clusters
+    question: Which Kubernetes and OpenShift clusters exist in my account?
+  - id: getCluster
+    intent: Get a cluster's details
+    question: What are the details of one specific cluster?
+  - id: createCluster
+    intent: Create a Kubernetes or OpenShift cluster
+    question: How do I create a new Kubernetes cluster?
+  - id: removeCluster
+    intent: Delete a cluster and its worker nodes
+    question: How do I delete a cluster and all its worker nodes?
+  phrasing_ops: 4
   slug: ibm-clusters-api
 - baseURL: https://api.us-south.speech-to-text.watson.cloud.ibm.com
   baseurl_source: spec
   description: Create and manage custom language models.
   name: IBM Custom Language Models API
+  phrasing_intents:
+  - id: listLanguageModels
+    intent: List custom language models
+    question: Which custom language models have I created?
+  - id: createLanguageModel
+    intent: Create a custom language model
+    question: How do I create a custom language model for my own base model?
+  phrasing_ops: 2
   slug: ibm-custom-language-models-api
 - baseURL: https://us-south.ml.cloud.ibm.com
   baseurl_source: spec
   description: Generate text embeddings.
   name: IBM Embeddings API
+  phrasing_intents:
+  - id: textEmbeddings
+    intent: Generate vector embeddings for text
+    question: How do I turn a search phrase into vector embeddings?
+  phrasing_ops: 1
   slug: ibm-embeddings-api
 - baseURL: https://api.us-south.assistant.watson.cloud.ibm.com
   baseurl_source: spec
   description: Manage assistant environments.
   name: IBM Environments API
+  phrasing_intents:
+  - id: listEnvironments
+    intent: List an assistant's environments
+    question: Which environments exist for my assistant?
+  phrasing_ops: 1
   slug: ibm-environments-api
 - baseURL: https://us-south.iaas.cloud.ibm.com
   baseurl_source: spec
   description: Manage virtual server instances.
   name: IBM Instances API
+  phrasing_intents:
+  - id: listInstances
+    intent: List virtual server instances in a region
+    question: Which virtual server instances are running in my region?
+  - id: createInstance
+    intent: Create a virtual server instance
+    question: How do I launch a new virtual server in a VPC?
+  phrasing_ops: 2
   slug: ibm-instances-api
 - baseURL: https://api.us-south.assistant.watson.cloud.ibm.com
   baseurl_source: spec
   description: Send messages to an assistant.
   name: IBM Messages API
+  phrasing_intents:
+  - id: message
+    intent: Send a user message to an assistant in a session
+    question: How do I send a user's input to an assistant and get a response back in the same session?
+  - id: messageStateless
+    intent: Send a user message to an assistant without a session
+    question: Can I get an assistant's response to a user message without opening a session?
+  phrasing_ops: 2
   slug: ibm-messages-api
 - baseURL: https://api.us-south.natural-language-understanding.watson.cloud.ibm.com
   baseurl_source: spec
   description: Manage custom models.
   name: IBM Models API
+  phrasing_intents:
+  - id: listSentimentModels
+    intent: List custom sentiment models
+    question: Which custom sentiment models can I train and deploy?
+  - id: listCategoriesModels
+    intent: List custom categories models
+    question: Which custom categories models can I train?
+  - id: listModels
+    intent: List all language models
+    question: What language models are available to me?
+  - id: getModel
+    intent: Get a language model's details
+    question: What details are available for a specific language model?
+  - id: listFoundationModels
+    intent: List foundation models
+    question: Which foundation models are available to me?
+  phrasing_ops: 5
   slug: ibm-models-api
 - baseURL: https://s3.us-south.cloud-object-storage.appdomain.cloud
   baseurl_source: spec
   description: Manage objects within buckets.
   name: IBM Objects API
+  phrasing_intents:
+  - id: listObjects
+    intent: List objects in a bucket
+    question: What files are stored in my Cloud Object Storage bucket?
+  - id: putObject
+    intent: Upload an object to a bucket
+    question: How do I upload a file into a bucket?
+  - id: getObject
+    intent: Get an object from a bucket
+    question: How do I download a file stored in a bucket?
+  - id: deleteObject
+    intent: Delete an object from a bucket
+    question: How do I delete a file from a bucket?
+  phrasing_ops: 4
   slug: ibm-objects-api
 - baseURL: https://api.us-south.text-to-speech.watson.cloud.ibm.com
   baseurl_source: spec
   description: Get word pronunciations.
   name: IBM Pronunciation API
+  phrasing_intents:
+  - id: getPronunciation
+    intent: Get the phonetic pronunciation of a word
+    question: How do I get the phonetic pronunciation of a word in a specific voice?
+  phrasing_ops: 1
   slug: ibm-pronunciation-api
 - baseURL: https://api.us-south.speech-to-text.watson.cloud.ibm.com
   baseurl_source: spec
   description: Recognize and transcribe audio.
   name: IBM Recognition API
+  phrasing_intents:
+  - id: recognize
+    intent: Transcribe spoken audio to text
+    question: How do I get a transcript of a recorded voice message?
+  phrasing_ops: 1
   slug: ibm-recognition-api
 - baseURL: https://us-south.iaas.cloud.ibm.com
   baseurl_source: spec
   description: Manage security groups.
   name: IBM Security Groups API
+  phrasing_intents:
+  - id: listSecurityGroups
+    intent: List all security groups in a region
+    question: Which security groups exist in my VPC region?
+  phrasing_ops: 1
   slug: ibm-security-groups-api
 - baseURL: https://api.us-south.assistant.watson.cloud.ibm.com
   baseurl_source: spec
   description: Manage conversation sessions.
   name: IBM Sessions API
+  phrasing_intents:
+  - id: createSession
+    intent: Start a session with an assistant
+    question: How do I begin a conversation with an assistant?
+  - id: deleteSession
+    intent: End a session with an assistant
+    question: How do I end a conversation with an assistant?
+  phrasing_ops: 2
   slug: ibm-sessions-api
 - baseURL: https://us-south.iaas.cloud.ibm.com
   baseurl_source: spec
   description: Manage subnets.
   name: IBM Subnets API
+  phrasing_intents:
+  - id: listSubnets
+    intent: List subnets in the region
+    question: Which subnets exist in the current region?
+  phrasing_ops: 1
   slug: ibm-subnets-api
 - baseURL: https://api.us-south.text-to-speech.watson.cloud.ibm.com
   baseurl_source: spec
   description: Synthesize text to audio.
   name: IBM Synthesis API
+  phrasing_intents:
+  - id: synthesize
+    intent: Convert text to speech
+    question: How do I turn a script into spoken audio?
+  phrasing_ops: 1
   slug: ibm-synthesis-api
 - baseURL: https://us-south.ml.cloud.ibm.com
   baseurl_source: spec
   description: Generate text using foundation models.
   name: IBM Text Generation API
+  phrasing_intents:
+  - id: textGeneration
+    intent: Generate text from a prompt
+    question: How do I get a model to continue a prompt?
+  - id: textGenerationStream
+    intent: Stream generated text token by token
+    question: Can I stream the model's output as it generates tokens?
+  - id: textTokenization
+    intent: Tokenize text with a model
+    question: How do I see what a model splits my text into tokens?
+  phrasing_ops: 3
   slug: ibm-text-generation-api
 - baseURL: https://api.us-south.text-to-speech.watson.cloud.ibm.com
   baseurl_source: spec
   description: Manage available voices.
   name: IBM Voices API
+  phrasing_intents:
+  - id: listVoices
+    intent: List available text-to-speech voices
+    question: Which voices can I use to speak text in a given language?
+  - id: getVoice
+    intent: Get details about one voice
+    question: What gender and accent does a specific voice have?
+  phrasing_ops: 2
   slug: ibm-voices-api
 - baseURL: https://us-south.iaas.cloud.ibm.com
   baseurl_source: spec
   description: Manage block storage volumes.
   name: IBM Volumes API
+  phrasing_intents:
+  - id: listVolumes
+    intent: List block storage volumes
+    question: Which block storage volumes exist in my region?
+  phrasing_ops: 1
   slug: ibm-volumes-api
 - baseURL: https://containers.cloud.ibm.com
   baseurl_source: spec
   description: Manage worker nodes.
   name: IBM Worker Nodes API
+  phrasing_intents:
+  - id: getWorkers
+    intent: List worker nodes in a cluster
+    question: Which worker nodes are running in my cluster?
+  phrasing_ops: 1
   slug: ibm-worker-nodes-api
 - baseURL: https://containers.cloud.ibm.com
   baseurl_source: spec
   description: Manage worker pools.
   name: IBM Worker Pools API
+  phrasing_intents:
+  - id: getWorkerPools
+    intent: List a cluster's worker pools
+    question: Which worker pools are in my cluster?
+  phrasing_ops: 1
   slug: ibm-worker-pools-api
 - baseURL: https://us-south.iaas.cloud.ibm.com
   baseurl_source: spec
   description: Manage Virtual Private Clouds.
   name: IBM VP Cs API
+  phrasing_intents:
+  - id: listVpcs
+    intent: List virtual private clouds
+    question: Which VPCs exist in my region?
+  - id: createVpc
+    intent: Create a virtual private cloud
+    question: How do I create a new VPC?
+  phrasing_ops: 2
   slug: ibm-vpcs-api
 arazzos:
 - description: Authenticate, inventory an account's API keys, and pull the full history and activity for one.
@@ -426,6 +725,10 @@ collections:
   name: IBM Cloud IAM API Keys Trusted Profiles API
   slug: open-ibm-trusted-profiles-api
 common:
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.ibm.com/think/leadership/the-way-work-moves/taking-control-ai-economics?lnk=hprc3us
 - group: build
   href: https://artifacts.apis.io/ibm/integrations/ibm-integration-edges.yml
   title: ''
@@ -844,6 +1147,16 @@ common:
   title: ''
   type: Subsidiary
   url: https://apis.io/providers/watson-natural-language-understanding/
+- group: other
+  href: https://artifacts.apis.io/ibm/privacy/ibm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ibm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ibm/compliance/ibm-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ibm-compliance.yml
 created: '2024'
 description: IBM offers solutions that protect identities and sensitive access for enterprise customers. Its IBM Vault® product is highlighted as a tool for identity protection and regulatory compliance, and IBM hosts webinars on trust, identity, and governance in the AI era. The company targets organizations seeking secure identity management and access control across their systems.
 features:
@@ -866,7 +1179,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Ibm Finops
+  name: IBM Finops
   primary_unit: tb
   service_category: ''
   slug: ibm-finops
@@ -914,15 +1227,15 @@ modified: '2026-08-21'
 name: IBM
 nav: Providers
 network: true
-overview: 'IBM publishes 77 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Claim Rules API, Policies API, and 74 more. Tagged areas include Database, IBM, API Management, Artificial Intelligence, and Billing.
+overview: 'IBM publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 77 APIs, including API Keys API, Claim Rules API, Policies API, and 74 more. Tagged areas include Database, IBM, API Management, Artificial Intelligence, and Billing.
 
 
   The IBM catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  IBM''s developer surface includes signup flow, documentation, authentication, changelog, CLI, developer portal, getting-started guide, and 86 more developer resources.'
+  IBM''s developer surface includes signup flow, documentation, authentication, changelog, CLI, developer portal, getting-started guide, and 89 more developer resources.'
 plans:
-- name: Ibm Plans Pricing
+- name: IBM Plans Pricing
   plan_count: 2
   slug: ibm-plans-pricing
 press:
@@ -944,7 +1257,7 @@ press:
 random_paper: 0
 rate_limits:
 - limit_count: 2
-  name: Ibm Rate Limits
+  name: IBM Rate Limits
   slug: ibm-rate-limits
 rules:
 - authorship: generated
@@ -959,41 +1272,58 @@ rules:
     warn: 5
   slug: ibm-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 58
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: IBM API Rules
-  rule_count: 17
+  rule_count: 69
   severity_counts:
-    error: 14
+    error: 51
     hint: 0
     info: 2
-    warn: 1
+    warn: 16
   slug: ibm-rules
 scopes:
-- name: Ibm Scopes
+- name: IBM Scopes
   scope_count: 7
   slug: ibm-scopes
   summary_line: 7 scopes
 score:
-  band: strong
-  composite: 64.9
+  band: exemplar
+  composite: 67.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.58
+      facet: regulatory
+      mean: 17.9
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.12
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 48
     catalog_earned: 63.8
     catalog_earned_first_party: 8.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.1
   facets:
-    access_clarity: 78.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 58.4
+    contract_quality: 65.6
     developer_ergonomics: 72.0
-    discoverability: 79.2
-    operational_transparency: 53.9
-  previous_composite: 67.9
+    discoverability: 75.0
+    operational_transparency: 54.8
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1009,9 +1339,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 39.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1019,19 +1349,19 @@ score:
 screenshot: https://apis.io/screenshots/ibm/ibm-2026-06-20T183117.png
 security:
 - kind: authentication
-  name: Ibm Authentication
+  name: IBM Authentication
   slug: ibm-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ibm Domain Security
+  name: IBM Domain Security
   slug: ibm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ibm Vulnerability Disclosure
+  name: IBM Vulnerability Disclosure
   slug: ibm-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Ibm Trust Center
+  name: IBM Trust Center
   slug: ibm-trust-center
   summary_line: SOC 1, SOC 2, SOC 3, ISO 27001, ISO 27017, ISO 27018, ISO 27701, ISO 9001, ISO 22301, FedRAMP, HIPAA, PCI DSS, GDPR
 skill_count: 3

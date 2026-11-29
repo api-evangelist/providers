@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for CorneaGen services (no public documentation found)
@@ -75,6 +79,26 @@ common:
   title: ''
   type: Website
   url: https://corneagen.com/
+- group: commercial
+  href: https://artifacts.apis.io/corneagen/terms/corneagen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/corneagen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/corneagen/privacy/corneagen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/corneagen-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/corneagen/eligibility/corneagen-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/corneagen-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/corneagen/data-license/corneagen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/corneagen-data-license.yml
 coverage:
   checked: '2026-10-11'
   detail: No OpenAPI, AsyncAPI, GraphQL, or MCP spec found on api.corneagen.com or corneagen.com.
@@ -95,24 +119,35 @@ network: true
 overview: CorneaGen is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Ophthalmology, Surgery, and Tissue.
 random_paper: 10
 score:
-  band: minimal
-  composite: 7.2
+  band: emerging
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 11.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.07
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 53.6
-    operational_transparency: 2.6
-  previous_composite: 10.1
+    operational_transparency: 4.8
+  previous_composite: 11.1
   provenance:
     mcp: unknown
   regulatory:
@@ -120,9 +155,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -131,7 +166,7 @@ score:
 screenshot: https://apis.io/screenshots/corneagen/corneagen-2026-11-03T125337.png
 security:
 - kind: domain-security
-  name: Corneagen Domain Security
+  name: CorneaGen Domain Security
   slug: corneagen-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: corneagen

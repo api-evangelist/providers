@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 62.2
-  scored_at: '2026-11-06'
+  score: 62.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 158
+- acting_count: 157
   human_in_the_loop: 3
-  name: Apicontext Agentic Access
+  name: APIContext Agentic Access
   operation_count: 334
   slug: apicontext-agentic-access
-  summary_line: 334 operations · 158 acting · 3 human-in-the-loop
+  summary_line: 334 operations · 157 acting · 3 human-in-the-loop
 api_count: 5
 apis:
 - baseURL: https://client.apimetrics.io
@@ -569,6 +573,21 @@ common:
   title: ''
   type: Overlay
   url: overlays/apicontext-platform-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apicontext/terms/apicontext-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apicontext-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apicontext/eligibility/apicontext-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apicontext-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/apicontext/data-license/apicontext-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apicontext-data-license.yml
 created: '2025-01-08'
 description: APIContext (formerly APImetrics) is a synthetic API testing, monitoring and conformance platform. It calls the APIs you depend on from cloud locations around the world on a schedule, measures latency and availability from the outside in, validates responses against expected schemas and security profiles, and enforces SLOs with alerting, dashboards and reports. The platform monitors REST APIs, browser journeys and — since 2025 — MCP servers, exports its telemetry over OpenTelemetry to nineteen downstream destinations, and publishes an API directory with performance data on 300+ top API providers. Its own platform API is a 325-operation OpenAPI 3.1 contract served at client.apimetrics.io across two live versions, with an Auth0 OAuth2 tenant, a Go command-line client and provider-authored Agent Skills.
 features:
@@ -593,7 +612,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Apicontext Finops
+  name: APIContext Finops
   primary_unit: call
   service_category: ''
   slug: apicontext-finops
@@ -608,24 +627,24 @@ modified: '2026-09-04'
 name: APIContext
 nav: Providers
 network: true
-overview: 'APIContext publishes 56 API contracts indexed on the [APIs.io](https://apis.io/) network, including Schedules API, Workflows API, Results API, and 53 more. Tagged areas include API Directory, API Monitoring, Agent Skills, Conformance, and MCP Monitoring.
+overview: 'APIContext publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 56 APIs, including Schedules API, Workflows API, Results API, and 53 more. Tagged areas include API Directory, API Monitoring, Agent Skills, Conformance, and MCP Monitoring.
 
 
   The APIContext catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  APIContext''s developer surface includes documentation, API reference, getting-started guide, support, changelog, engineering blog, pricing, and 32 more developer resources.'
+  APIContext''s developer surface includes documentation, API reference, getting-started guide, support, changelog, engineering blog, pricing, and 35 more developer resources.'
 plans:
-- name: Apicontext Plans Pricing
+- name: APIContext Plans Pricing
   plan_count: 13
   slug: apicontext-plans-pricing
-- name: Apicontext Price Estimates
+- name: APIContext Price Estimates
   plan_count: 0
   slug: apicontext-price-estimates
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Apicontext Rate Limits
+  name: APIContext Rate Limits
   slug: apicontext-rate-limits
 rules:
 - authorship: generated
@@ -641,29 +660,46 @@ rules:
     warn: 21
   slug: apicontext-rules
 scopes:
-- name: Apicontext Scopes
+- name: APIContext Scopes
   scope_count: 3
   slug: apicontext-scopes
   summary_line: 3 scopes · authorizationCode/deviceCode/clientCredentials
 score:
   band: strong
-  composite: 60.9
+  composite: 61.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 59.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.76
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 60.9
+    contract_quality: 63.3
     developer_ergonomics: 71.4
-    discoverability: 80.0
-    operational_transparency: 26.3
-  previous_composite: 59.6
+    discoverability: 90.0
+    operational_transparency: 26.2
+  previous_composite: 61.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -679,9 +715,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -689,11 +725,11 @@ score:
 screenshot: https://apis.io/screenshots/apicontext/apicontext-2026-06-20T172235.png
 security:
 - kind: authentication
-  name: Apicontext Authentication
+  name: APIContext Authentication
   slug: apicontext-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Apicontext Domain Security
+  name: APIContext Domain Security
   slug: apicontext-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

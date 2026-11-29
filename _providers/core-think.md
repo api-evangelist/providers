@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 15.8
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Advanced agentic reasoning API providing state‑of‑the‑art accuracy for complex tasks, with observable reasoning traces and OpenAI‑compatible integration.
@@ -123,6 +127,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://corethink.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/core-think/terms/core-think-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/core-think-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/core-think/privacy/core-think-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/core-think-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/core-think/eligibility/core-think-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/core-think-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/core-think/ai-preferences/core-think-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/core-think-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/core-think/data-license/core-think-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/core-think-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Documentation provides API overview and base URL but no machine‑readable spec is published.
@@ -154,8 +183,8 @@ overview: 'Core Think is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The Core Think catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Core Think''s developer surface includes documentation, support, engineering blog, and 13 more developer resources.'
-random_paper: 4
+  Core Think''s developer surface includes documentation, support, engineering blog, and 18 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -175,30 +204,41 @@ scopes:
   slug: core-think-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 17.9
+  band: thin
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 25.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.78
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 16.4
-    developer_ergonomics: 13.1
-    discoverability: 57.1
-    operational_transparency: 2.6
+    contract_quality: 18.4
+    developer_ergonomics: 26.2
+    discoverability: 64.3
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 23.6
+  previous_composite: 26.8
   provenance:
     conformance: derived
     contracts:
@@ -212,13 +252,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/core-think/core-think-2026-11-03T125316.png
 security:
 - kind: authentication

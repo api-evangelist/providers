@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,61 +36,157 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.7
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: https://parcelservices-se.dbschenker.com/Apipartner
   baseurl_source: declared
   description: Responsible for all Web API functions related to Service Points
   name: DB Schenker Delivery Point API
+  phrasing_intents:
+  - id: DeliveryPoint_GetAllServicePoints
+    intent: List service points in a country
+    question: Which DB Schenker service points exist in a given country?
+  - id: DeliveryPoint_GetNearestServicePoint
+    intent: Find service points near a location
+    question: What service points are nearest to a postal code or address?
+  phrasing_ops: 2
   slug: db-schenker-deliverypoint-api
 - baseURL: https://parcelservices-se.dbschenker.com/Apipartner
   baseurl_source: declared
   description: Responsible for all Web API functions related to Service Points
   name: DB Schenker Delivery Point2 API
+  phrasing_intents:
+  - id: DeliveryPoint2_GetServicePoint
+    intent: Get a service point by number
+    question: How do I look up a DB Schenker service point by its number?
+  - id: DeliveryPoint2_GetAllServicePoints
+    intent: List all service points in a country
+    question: Which service points exist in a given country?
+  - id: DeliveryPoint2_GetNearestServicePoint
+    intent: Find service points near a location
+    question: Which service points are nearest to a postal code or address?
+  phrasing_ops: 3
   slug: db-schenker-deliverypoint2-api
 - baseURL: https://parcelservices-se.dbschenker.com/Apipartner
   baseurl_source: declared
   description: Responsible for all Web API functions related to Service Points
   name: DB Schenker Delivery Point3 API
+  phrasing_intents:
+  - id: DeliveryPoint3_GetServicePoint
+    intent: Look up a service point by number
+    question: How do I find the address of a specific service point?
+  - id: DeliveryPoint3_GetAllServicePoints
+    intent: List all service points in a country
+    question: Which service points exist in a given country?
+  - id: DeliveryPoint3_GetNearestServicePoint
+    intent: Find the nearest service point to an address
+    question: What is the closest service point to a given address?
+  - id: DeliveryPoint3_GetBox
+    intent: Get an iBox by address
+    question: How do I find the iBox at a given address?
+  - id: DeliveryPoint3_GetNearestBoxes
+    intent: Find iBoxes near a location
+    question: Which iBoxes are nearest to a customer's address?
+  - id: DeliveryPoint3_GetNearestTerminal
+    intent: Find terminals near an address
+    question: What terminals are closest to a given address?
+  phrasing_ops: 6
   slug: db-schenker-deliverypoint3-api
 - baseURL: https://parcelservices-se.dbschenker.com/Apipartner
   baseurl_source: declared
   description: Responsible for all Web API functions related to Service Points
   name: DB Schenker Delivery Point4 API
+  phrasing_intents:
+  - id: DeliveryPoint4_GetServicePoint
+    intent: Look up a service point
+    question: How do I find the address and hours of a service point in a country?
+  - id: DeliveryPoint4_GetAllServicePoints
+    intent: List all service points in a country
+    question: Which service points exist in a given country?
+  - id: DeliveryPoint4_GetNearestServicePoint
+    intent: Find service points near a location
+    question: Which service points are closest to a postal code or address?
+  - id: DeliveryPoint4_GetTerminal
+    intent: Look up a terminal
+    question: How do I find the address and hours of a terminal?
+  - id: DeliveryPoint4_GetAllTerminals
+    intent: List all terminals in a country
+    question: Which terminals exist in a given country?
+  - id: DeliveryPoint4_GetNearestTerminal
+    intent: Find terminals near a location
+    question: Which terminals are closest to a postal code or address?
+  phrasing_ops: 6
   slug: db-schenker-deliverypoint4-api
 - baseURL: https://parcelservices-se.dbschenker.com/Apipartner
   baseurl_source: declared
   description: 'Responsible for all Web API functions related to EDI (For example: Register, Register Return)'
   name: DB Schenker Edi API
+  phrasing_intents:
+  - id: Edi_RegisterEdi
+    intent: Register an EDI shipment
+    question: How do I create a new EDI shipment for a customer?
+  - id: Edi_RegisterReturnEdi
+    intent: Register a return EDI shipment
+    question: How do I register a return shipment over EDI?
+  phrasing_ops: 2
   slug: db-schenker-edi-api
 - baseURL: https://parcelservices-se.dbschenker.com/Apipartner
   baseurl_source: declared
   description: Responsible for all Web API functions related to HITTA
   name: DB Schenker Extended Delivery Point API
+  phrasing_intents:
+  - id: ExtendedDeliveryPoint_GetAllServicePoints
+    intent: List service points in a country
+    question: Which service points exist in a given country?
+  phrasing_ops: 1
   slug: db-schenker-extendeddeliverypoint-api
 - baseURL: https://parcelservices-se.dbschenker.com/Apipartner
   baseurl_source: declared
   description: Responsible for (QR) print codes.
   name: DB Schenker Print Code API
+  phrasing_intents:
+  - id: PrintCode_GetQRCode
+    intent: Get a shipment's QR print code
+    question: How do I get the QR print code for a shipment?
+  - id: PrintCode_GetQRCodeImage
+    intent: Get a shipment's QR code as an image
+    question: Can I download a shipment's QR code as a PNG image?
+  phrasing_ops: 2
   slug: db-schenker-printcode-api
 - baseURL: https://parcelservices-se.dbschenker.com/Apipartner
   baseurl_source: declared
   description: Responsible for all Web API functions related to handling sorting codes in MANET.
   name: DB Schenker Sorting Code API
+  phrasing_intents:
+  - id: SortingCode_GetSortingCode
+    intent: Get a sorting code for a postal code
+    question: What sorting code corresponds to a given postal code?
+  phrasing_ops: 1
   slug: db-schenker-sortingcode-api
 - baseURL: https://parcelservices-se.dbschenker.com/Apipartner
   baseurl_source: declared
   description: Responsible for all Web API functions related to Advanced Track and Trace.
   name: DB Schenker Track And Trace Advanced2 API
+  phrasing_intents:
+  - id: TrackAndTraceAdvanced2_GetParcel
+    intent: Track a parcel by reference
+    question: How do I track a shipment using a reference number?
+  phrasing_ops: 1
   slug: db-schenker-trackandtraceadvanced2-api
 - baseURL: https://parcelservices-se.dbschenker.com/Apipartner
   baseurl_source: declared
   description: Responsible for all Web API functions related to Boxes Track and Trace.
   name: DB Schenker Track And Trace Boxes API
+  phrasing_intents:
+  - id: TrackAndTraceBoxes_GetParcel
+    intent: Track a parcel by reference
+    question: How do I track a shipment using its barcode?
+  phrasing_ops: 1
   slug: db-schenker-trackandtraceboxes-api
 artifact_total: 15
 collections:
@@ -146,14 +245,14 @@ modified: '2026-07-30'
 name: DB Schenker
 nav: Providers
 network: true
-overview: 'DB Schenker publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Delivery Point API, Delivery Point2 API, Delivery Point3 API, and 7 more. Tagged areas include Logistics, Supply Chain, Germany, Freight Forwarding, and Parcel.
+overview: 'DB Schenker publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Delivery Point API, Delivery Point2 API, Delivery Point3 API, and 7 more. Tagged areas include Logistics, Supply Chain, Germany, Freight Forwarding, and Parcel.
 
 
   The DB Schenker catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   DB Schenker''s developer surface includes API reference, documentation, and 6 more developer resources.'
-random_paper: 14
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -169,9 +268,26 @@ rules:
   slug: db-schenker-rules
 score:
   band: emerging
-  composite: 23.2
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.43
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -181,10 +297,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 43.3
+    contract_quality: 47.2
     developer_ergonomics: 31.0
     discoverability: 71.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -193,7 +309,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 23.2
+  previous_composite: 24.4
   provenance:
     contracts:
       callable: 100.0
@@ -206,8 +322,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -12,34 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 55.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -241,6 +244,31 @@ common:
   title: ''
   type: Support
   url: https://getunblocked.com/dashboard?showIntercom=true
+- group: commercial
+  href: https://artifacts.apis.io/unblocked/terms/unblocked-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unblocked-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unblocked/privacy/unblocked-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unblocked-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unblocked/eligibility/unblocked-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unblocked-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/unblocked/ai-preferences/unblocked-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/unblocked-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/unblocked/data-license/unblocked-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unblocked-data-license.yml
 created: '2026-07-17'
 description: Unblocked is an AI context engine for engineering teams that consolidates code, documentation, tickets, and conversations from sources like GitHub, Slack, Jira, Confluence, Notion, and Google Drive into grounded, cited answers for engineers and AI coding agents. The product spans developer Q&A, AI code review with risk assessment, a CI failure agent, an official MCP server (local via the Unblocked CLI and hosted remote), open-source Agent Skills, and a Public API for ingesting custom documents and asking questions programmatically. Built by Next Chapter Software Inc and backed by Amplify Partners.
 finops:
@@ -261,13 +289,13 @@ modified: '2026-10-06'
 name: Unblocked
 nav: Providers
 network: true
-overview: 'Unblocked publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Answers API, Collections API, and Documents API. Tagged areas include Company, Developer Tools, Artificial Intelligence, Developer Experience, and Knowledge Management.
+overview: 'Unblocked publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Answers API, Collections API, and Documents API. Tagged areas include Company, Developer Tools, Artificial Intelligence, Developer Experience, and Knowledge Management.
 
 
   The Unblocked catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Unblocked''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 29 more developer resources.'
+  Unblocked''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 34 more developer resources.'
 plans:
 - name: Unblocked Plans Pricing
   plan_count: 2
@@ -291,9 +319,26 @@ rules:
   slug: unblocked-rules
 score:
   band: strong
-  composite: 63.2
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 63.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.44
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -301,18 +346,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 54.8
+    contract_quality: 62.4
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 26.3
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - canada
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.2
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -332,9 +377,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

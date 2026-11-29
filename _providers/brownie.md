@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Programmatic access to trigger AI-driven incident investigations, poll investigation status and results, and read/update hierarchical team configuration. Authenticated with team or admin bearer tokens
@@ -178,6 +182,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/brownie/terms/brownie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brownie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brownie/eligibility/brownie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brownie-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/brownie/ai-preferences/brownie-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/brownie-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/brownie/data-license/brownie-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brownie-data-license.yml
 created: '2026-07-17'
 description: IncidentFox (the company was surfaced in the API Evangelist network under its Y Combinator portfolio codename "Brownie") is an open-source, AI-powered SRE platform that automates production incident investigation and response. Its multi-agent system triages alerts, queries logs, metrics, traces and deployment history across 300+ integrations (Kubernetes, AWS, Datadog, Grafana, Prometheus, Sentry, Coralogix, and more), correlates signals, finds root causes, and proposes remediation - operating primarily from Slack, Microsoft Teams, or Google Chat with human approval gates on all write actions. IncidentFox exposes a REST API (base https://api.incidentfox.ai/api/v1) for triggering investigations, polling status, and managing hierarchical team configuration, authenticated with team/admin bearer tokens or OIDC/SSO. It ships as Apache-2.0 open source (with a Business Source License security layer) or as managed SaaS with self-hosted and on-premises options.
 image: https://incidentfox.ai/public/logo.png
@@ -192,17 +216,28 @@ overview: 'IncidentFox (Brownie) is listed with 1 API on the [APIs.io](https://a
   The IncidentFox (Brownie) catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  IncidentFox (Brownie)''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, signup flow, authentication, and 21 more developer resources.'
-random_paper: 14
+  IncidentFox (Brownie)''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, signup flow, authentication, and 25 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 3
-  name: Brownie Rate Limits
+  name: IncidentFox (Brownie) Rate Limits
   slug: brownie-rate-limits
 score:
   band: developing
-  composite: 48.7
+  composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 46.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.83
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -210,13 +245,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 45.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 48.7
+    operational_transparency: 50.0
+  previous_composite: 48.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -231,8 +266,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -241,19 +276,19 @@ score:
 screenshot: https://apis.io/screenshots/brownie/brownie-2026-07-25T203958.png
 security:
 - kind: authentication
-  name: Brownie Authentication
+  name: IncidentFox (Brownie) Authentication
   slug: brownie-authentication
   summary_line: http/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Brownie Domain Security
+  name: IncidentFox (Brownie) Domain Security
   slug: brownie-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Brownie Vulnerability Disclosure
+  name: IncidentFox (Brownie) Vulnerability Disclosure
   slug: brownie-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Brownie Trust Center
+  name: IncidentFox (Brownie) Trust Center
   slug: brownie-trust-center
   summary_line: SOC 2 Type II, GDPR
 skill_count: 2

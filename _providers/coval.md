@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.7
-  scored_at: '2026-11-06'
+  score: 60.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 85
   human_in_the_loop: 0
@@ -487,6 +491,36 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/coval-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/coval/terms/coval-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coval-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coval/privacy/coval-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coval-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coval/compliance/coval-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/coval-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/coval/eligibility/coval-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coval-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coval/ai-preferences/coval-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coval-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coval/data-license/coval-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coval-data-license.yml
 created: '2026-07-17'
 description: Coval is the deployment-readiness platform for voice and chat AI agents. Teams simulate thousands of realistic conversation scenarios before launch, monitor real production calls, and improve reliability with metrics and human review. Coval supports inbound/outbound voice, standard chat, chat over WebSocket, chat A2A (JSON-RPC), voice-to-voice models (OpenAI Realtime, Gemini Live), SMS, Pipecat, and LiveKit agents. Its v1 REST API, TypeScript and Python SDKs, Homebrew CLI, and hosted MCP server let developers connect agents, define personas and test sets, launch simulation runs, ingest production conversations and OpenTelemetry traces, define deterministic/statistical/ML/LLM-judge metrics, and route critical calls to human reviewers. Coval is backed by General Catalyst and is SOC 2 Type II, GDPR, and HIPAA compliant.
 finops:
@@ -507,13 +541,13 @@ modified: '2026-09-16'
 name: Coval
 nav: Providers
 network: true
-overview: 'Coval publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, API Keys API, Audio API, and 22 more. Tagged areas include Company, AI Agents, Voice AI, Testing, and Evaluation.
+overview: 'Coval publishes 20 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Agents API, API Keys API, Audio API, and 22 more. Tagged areas include Company, AI Agents, Voice AI, Testing, and Evaluation.
 
 
   The Coval catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Coval''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 29 more developer resources.'
+  Coval''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 35 more developer resources.'
 plans:
 - name: Coval Plans Pricing
   plan_count: 3
@@ -521,7 +555,7 @@ plans:
 - name: Coval Price Estimates
   plan_count: 0
   slug: coval-price-estimates
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 113
@@ -537,9 +571,26 @@ rules:
   slug: coval-rules
 score:
   band: strong
-  composite: 60.8
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.03
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -547,13 +598,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 64.0
+    contract_quality: 64.7
     developer_ergonomics: 74.4
     discoverability: 80.0
-    operational_transparency: 42.1
-  previous_composite: 60.8
+    operational_transparency: 40.5
+  previous_composite: 61.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -575,9 +626,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

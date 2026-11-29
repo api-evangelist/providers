@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 0
@@ -223,6 +227,11 @@ collections:
   name: Inthegame admin wiki API
   slug: open-inthegame-wiki-api
 common:
+- group: other
+  href: https://artifacts.apis.io/inthegame/capabilities/inthegame-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/inthegame-capability-edges.yml
 - group: docs
   title: ''
   type: Documentation
@@ -335,6 +344,26 @@ common:
   title: ''
   type: Website
   url: https://www.inthegame.io/
+- group: commercial
+  href: https://artifacts.apis.io/inthegame/terms/inthegame-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inthegame-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inthegame/privacy/inthegame-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inthegame-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/inthegame/eligibility/inthegame-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inthegame-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/inthegame/data-license/inthegame-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/inthegame-data-license.yml
 created: '2026-07-17'
 description: 'Inthegame (Synced Apps Technologies Ltd.) is a viewer-interaction and CTV/OTT engagement platform. Its patented no-code layer injects interactive in-stream overlays — polls, trivia, ratings, wikis, offers and a points shop — into live and recorded video across smart TVs and mobile devices, driving engagement and monetization for streaming platforms and broadcasters. The API exposes two surfaces: an adminApi for broadcasters to manage streamers/channels and inject engagements, and a userApi for end-viewers to register, play, answer, chat, buy and climb real-time leaderboards, with a Socket.IO channel pushing live engagement events.'
 examples:
@@ -347,13 +376,13 @@ modified: '2026-07-19'
 name: Inthegame
 nav: Providers
 network: true
-overview: 'Inthegame publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Analytics API, Category API, and 18 more. Tagged areas include Company, Streaming, CTV, OTT, and Video.
+overview: 'Inthegame publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Admin API, Analytics API, Category API, and 18 more. Tagged areas include Company, Streaming, CTV, OTT, and Video.
 
 
   The Inthegame catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Inthegame''s developer surface includes documentation, API reference, authentication, code examples, sandbox, engineering blog, support, and 17 more developer resources.'
+  Inthegame''s developer surface includes documentation, API reference, authentication, code examples, sandbox, engineering blog, support, and 22 more developer resources.'
 random_paper: 10
 rules:
 - authorship: generated
@@ -370,9 +399,26 @@ rules:
   slug: inthegame-rules
 score:
   band: thin
-  composite: 38.0
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.72
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -380,13 +426,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 59.1
     developer_ergonomics: 38.7
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 38.0
+    operational_transparency: 7.1
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -402,9 +448,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

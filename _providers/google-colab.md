@@ -15,41 +15,45 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
-    dry_run_mode: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
-    mcp_server: false
+    idempotency: na
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 42.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 0
   human_in_the_loop: 0
   name: Google Colab Agentic Access
-  operation_count: 8
+  operation_count: 3
   slug: google-colab-agentic-access
-  summary_line: 8 operations · 5 acting
-api_count: 1
+  summary_line: 3 operations
+api_count: 3
 apis:
 - description: Google Colab provides internal APIs for managing notebook runtimes and kernels, including connecting to hosted runtimes, local runtimes, and custom GCE VM backends. The runtime API handles kernel life
   name: Colab Runtime and Kernel Management
@@ -57,17 +61,12 @@ apis:
 - description: The Colab Enterprise API on Google Cloud provides managed notebook runtimes integrated with Vertex AI. It enables creating and managing notebook execution schedules, runtime templates, and managed run
   name: Colab Enterprise API
   slug: colab-enterprise-api
-- baseURL: https://www.googleapis.com/drive/v3
+- baseURL: https://colaboratory.googleapis.com
   baseurl_source: declared
-  description: Notebook file operations
-  name: Google Colab Files API
-  slug: google-colab-files-api
-- baseURL: https://www.googleapis.com/drive/v3
-  baseurl_source: declared
-  description: Sharing and access control
-  name: Google Colab Permissions API
-  slug: google-colab-permissions-api
-artifact_total: 18
+  description: The Colab Operations API from Google Colab — 3 operation(s) for colab operations.
+  name: Google Colab Colab Operations API
+  slug: google-colab-operations-api
+artifact_total: 20
 collections:
 - collection_type: open
   name: Google Colab Notebooks via Drive API
@@ -79,6 +78,91 @@ collections:
   name: Google Colab Notebooks via Drive Files Permissions API
   slug: open-google-colab-permissions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/google-colab/rules/google-colab-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-colab-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-colab/rules/google-colab-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-colab-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-colab/vocabulary/google-colab-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-colab-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-colab/data-model/google-colab-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-colab-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-colab/cli/google-colab-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-colab-cli.yml
+- group: design
+  href: https://artifacts.apis.io/google-colab/errors/google-colab-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-colab-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-colab/conformance/google-colab-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-colab-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-colab/llms/google-colab-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-colab-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/google-colab/well-known/google-colab-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-colab-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-colab/hosts/google-colab-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-colab-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-colab/integrations/google-colab-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-colab-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/google-colab/packages/google-colab-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-colab-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-colab/packages/google-colab-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-colab-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy?hl=en&fg=1
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1964969195:1794451878055006
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.google.com/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -101,7 +185,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://colab.research.google.com/
 - group: agent
   href: https://artifacts.apis.io/google-colab/agentic-access/google-colab-agentic-access.yml
   title: ''
@@ -172,9 +256,15 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-colab.png
 json_schemas:
+- name: ListOperationsResponse
+  property_count: 2
+  slug: google-colab-list-operations-response
 - name: Google Colab Notebook
   property_count: 4
   slug: google-colab-notebook
+- name: Operation
+  property_count: 5
+  slug: google-colab-operation
 jsonld:
 - class_count: 0
   name: Google Colab Context
@@ -185,18 +275,18 @@ modified: '2026-05-19'
 name: Google Colab
 nav: Providers
 network: true
-overview: 'Google Colab publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Files API, Permissions API, and 2 more. Tagged areas include Collaboration, Data Science, Google Cloud, Jupyter, and Machine Learning.
+overview: 'Google Colab is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Colab Operations API, and 2 more. Tagged areas include Collaboration, Data Science, Google Cloud, Jupyter, and Machine Learning.
 
 
-  The Google Colab catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Colab catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Colab''s developer surface includes authentication, getting-started guide, pricing, support, and 14 more developer resources.'
+  Google Colab''s developer surface includes CLI, sandbox, documentation, authentication, getting-started guide, pricing, support, and 29 more developer resources.'
 plans:
 - name: Google Colab Plans Pricing
   plan_count: 5
   slug: google-colab-plans-pricing
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 7
   name: Google Colab Rate Limits
@@ -213,49 +303,75 @@ rules:
     info: 1
     warn: 4
   slug: google-colab-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Google Colab API Rules
+  rule_count: 57
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-colab-rules
 scopes:
 - name: Google Colab Scopes
   scope_count: 2
   slug: google-colab-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 40.8
+  band: strong
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.78
+      facet: regulatory
+      mean: 15.1
+      score: 33.6
+      weight: 0.15
+    base: 51.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.52
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 56.7
+    artifact_dirs: 35
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.4
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 60.7
-    developer_ergonomics: 39.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 40.8
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 71.4
+    developer_ergonomics: 60.7
+    discoverability: 76.7
+    operational_transparency: 35.7
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 2
+      marker_coverage: 25.0
+      total: 4
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/google-colab/google-colab-2026-06-20T182152.png
 security:
 - kind: authentication
@@ -279,5 +395,5 @@ tags:
 - Machine Learning
 - Notebooks
 - Python
-website: https://www.google.com/
+website: https://colab.research.google.com/
 ---

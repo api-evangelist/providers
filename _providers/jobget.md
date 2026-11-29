@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.6
-  scored_at: '2026-11-06'
+  score: 7.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The production API host that backs the JobGet mobile applications and employer web experience. The host is publicly reachable over HTTPS and returns a structured RFC 9457 application/problem+json erro
@@ -148,6 +152,31 @@ common:
   title: ''
   type: Conformance
   url: conformance/jobget-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/jobget/terms/jobget-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jobget-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jobget/privacy/jobget-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jobget-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jobget/eligibility/jobget-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jobget-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jobget/ai-preferences/jobget-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jobget-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jobget/data-license/jobget-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jobget-data-license.yml
 created: '2026-08-04'
 description: JobGet is a Boston, Massachusetts based hourly and frontline hiring network that operates a mobile-first job marketplace for workers in food service, retail, hospitality, healthcare, warehousing and trucking. Job seekers build a profile in the JobGet app, receive AI matched recommendations from the JobGenie assistant, apply with one tap, and message or interview with hiring managers directly in the app. On the employer side JobGet sells SMB self-serve job posting and an enterprise suite (SpendSmart budget reallocation, HireReady screening and interview scheduling, and Network Access) that plugs into existing applicant tracking systems including Workday, Greenhouse, ADP, UKG, SAP SuccessFactors, SmartRecruiters, Bullhorn and Fountain. Through its acquisitions of Snagajob, Seasoned and Foh&Boh the company reaches a stated network of 100M+ everyday workers. JobGet publishes no public developer portal, API documentation or machine-readable API specification; its production API host
   api.jobget.com is publicly reachable but undocumented, and ATS connectivity is delivered as a managed integration rather than a self-serve API.
@@ -164,13 +193,24 @@ network: true
 overview: 'JobGet is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Job, Recruiting, Hiring, and Human Resources.
 
 
-  JobGet''s developer surface includes engineering blog, support, pricing, signup flow, authentication, and 18 more developer resources.'
+  JobGet''s developer surface includes engineering blog, support, pricing, signup flow, authentication, and 23 more developer resources.'
 random_paper: 11
 score:
   band: emerging
-  composite: 23.7
+  composite: 24.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.03
+      facet: regulatory
+      mean: 18.8
+      score: 18.6
+      weight: 0.15
+    base: 24.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.47
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -178,13 +218,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 75.8
-    operational_transparency: 2.6
-  previous_composite: 23.7
+    discoverability: 76.7
+    operational_transparency: 4.8
+  previous_composite: 24.5
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -193,9 +233,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -204,11 +244,11 @@ score:
 screenshot: https://apis.io/screenshots/jobget/jobget-2026-08-07T171009.png
 security:
 - kind: authentication
-  name: Jobget Authentication
+  name: JobGet Authentication
   slug: jobget-authentication
   summary_line: visitor-token · 1 scheme
 - kind: domain-security
-  name: Jobget Domain Security
+  name: JobGet Domain Security
   slug: jobget-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: jobget

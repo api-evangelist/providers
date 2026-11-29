@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -139,6 +143,21 @@ common:
   title: ''
   type: Conformance
   url: conformance/cookieyes-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/cookieyes/terms/cookieyes-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cookieyes-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cookieyes/privacy/cookieyes-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cookieyes-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cookieyes/eligibility/cookieyes-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cookieyes-eligibility.yml
 created: '2026-07-17'
 description: CookieYes is a Google-certified consent management platform (CMP) that helps websites comply with privacy laws such as GDPR, CCPA/CPRA, LGPD, PIPEDA and POPIA. It provides customizable cookie consent banners, an automatic cookie scanner with AI-based classification, geo-targeted banner display, consent logging and export, multilingual support, Google Consent Mode v2 and IAB TCF v2.2 compliance, and policy generators. CookieYes ships apps and plugins for WordPress, Shopify, Wix, Webflow and any HTML site, plus a client-side JavaScript consent API (getCkyConsent, performBannerAction). CookieYes runs an OAuth 2.0 / OpenID Connect authorization server and a hosted, OAuth-gated Model Context Protocol (MCP) server for agent access. Part of Mozilor Technologies, it is used by over 1.5 million websites.
 image: https://www.cookieyes.com/favicon.ico
@@ -154,8 +173,8 @@ network: true
 overview: 'Cookieyes is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consent Management, Privacy, GDPR, and CCPA.
 
 
-  Cookieyes'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 15 more developer resources.'
-random_paper: 11
+  Cookieyes'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 18 more developer resources.'
+random_paper: 9
 scopes:
 - name: Cookieyes Scopes
   scope_count: 5
@@ -163,9 +182,20 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: thin
-  composite: 33.8
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 29.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.94
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -173,13 +203,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 33.8
+  previous_composite: 31.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -192,9 +222,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

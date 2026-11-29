@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
-  human_in_the_loop: 4
+  human_in_the_loop: 0
   name: Pendle Agentic Access
   operation_count: 34
   slug: pendle-agentic-access
-  summary_line: 34 operations · 4 acting · 4 human-in-the-loop
+  summary_line: 34 operations · 4 acting
 api_count: 1
 apis:
 - baseURL: https://api-v2.pendle.finance/core
@@ -911,7 +915,7 @@ modified: '2026-09-16'
 name: Pendle
 nav: Providers
 network: true
-overview: 'Pendle publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Chains API, Dashboard API, and 7 more. Tagged areas include Web3, DeFi, Yield Tokenization, Cryptocurrency, and Principal Tokens.
+overview: 'Pendle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Assets API, Chains API, Dashboard API, and 7 more. Tagged areas include Web3, DeFi, Yield Tokenization, Cryptocurrency, and Principal Tokens.
 
 
   The Pendle catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -941,7 +945,24 @@ rules:
   slug: pendle-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.9
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.72
   coverage:
     artifact_dirs: 17
     catalog_earned: 46.3
@@ -949,15 +970,15 @@ score:
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 43.6
+    contract_quality: 48.0
     developer_ergonomics: 33.3
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 29.8
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     contracts:
@@ -971,8 +992,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,17 +38,23 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Brainiall's industrial AI platform.
   name: Brainiall API
   slug: brainiall-api
-artifact_total: 22
+artifact_total: 23
 common:
+- group: agent
+  href: https://artifacts.apis.io/brainiall-com/mcp/brainiall-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/brainiall-com-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/brainiall-com/rules/brainiall-com-rules.yml
   title: ''
@@ -242,8 +251,46 @@ common:
   title: ''
   type: APIReference
   url: https://app.brainiall.com/openapi.json
+- group: commercial
+  href: https://artifacts.apis.io/brainiall-com/terms/brainiall-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brainiall-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brainiall-com/privacy/brainiall-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brainiall-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brainiall-com/compliance/brainiall-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/brainiall-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/brainiall-com/eligibility/brainiall-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brainiall-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/brainiall-com/ai-preferences/brainiall-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/brainiall-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/brainiall-com/data-license/brainiall-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brainiall-com-data-license.yml
 created: '2026-10-29'
 description: Brainiall provides industrial AI autopilot solutions, delivering full‑stack artificial intelligence across energy, process industries, manufacturing, and mining. Their platform offers domain‑specific AI agents and fine‑tuned models for regulated sectors where precision and reliability are critical. By unifying data ingestion, model training, and real‑time inference, Brainiall enables enterprises to optimize operations, reduce downtime, and accelerate innovation.
+finops:
+- has_sources: true
+  method: derived
+  name: brainiall-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: brainiall-com-finops
+  template: true
 image: https://www.brainiall.com/h/og/home.jpg?v=e023fbaa
 jsonld:
 - class_count: 24
@@ -261,15 +308,15 @@ overview: 'brainiall-com publishes 1 API contract indexed on the [APIs.io](https
   The brainiall-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  brainiall-com''s developer surface includes changelog, authentication, engineering blog, documentation, getting-started guide, pricing, signup flow, and 36 more developer resources.'
+  brainiall-com''s developer surface includes changelog, authentication, engineering blog, documentation, getting-started guide, pricing, signup flow, and 43 more developer resources.'
 plans:
-- name: Brainiall Com Plans Pricing
+- name: brainiall-com Plans Pricing
   plan_count: 0
   slug: brainiall-com-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 2
-  name: Brainiall Com Rate Limits
+  name: brainiall-com Rate Limits
   slug: brainiall-com-rate-limits
 rules:
 - authorship: generated
@@ -285,69 +332,86 @@ rules:
     warn: 0
   slug: brainiall-com-rules
 scopes:
-- name: Brainiall Com Scopes
+- name: brainiall-com Scopes
   scope_count: 0
   slug: brainiall-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 39.9
+  band: strong
+  composite: 56.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.14
+      facet: regulatory
+      mean: 13.2
+      score: 40.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.11
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 61.0
     catalog_earned_first_party: 8.0
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.7
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 68.1
     contract_governance: 33.3
-    contract_quality: 14.7
-    developer_ergonomics: 48.1
-    discoverability: 73.2
-    operational_transparency: 44.7
+    contract_quality: 17.5
+    developer_ergonomics: 70.7
+    discoverability: 85.0
+    operational_transparency: 61.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.6
+  previous_composite: 56.1
   provenance:
     conformance: first-party
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 35.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/brainiall-com/brainiall-com-2026-11-03T122440.png
 security:
 - kind: authentication
-  name: Brainiall Com Authentication
+  name: brainiall-com Authentication
   slug: brainiall-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Brainiall Com Domain Security
+  name: brainiall-com Domain Security
   slug: brainiall-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Brainiall Com Vulnerability Disclosure
+  name: brainiall-com Vulnerability Disclosure
   slug: brainiall-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Brainiall Com Trust Center
+  name: brainiall-com Trust Center
   slug: brainiall-com-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: GDPR
 skill_count: 12
 skills:
 - name: nlp-suite

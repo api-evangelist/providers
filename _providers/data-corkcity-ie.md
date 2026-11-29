@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CKAN Action API for Cork City Open Data, ~32 datasets.
@@ -44,6 +48,10 @@ apis:
   slug: catalog
 artifact_total: 5
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://data.corkcity.ie/user/login
 - group: auth
   href: https://artifacts.apis.io/data-corkcity-ie/security/data-corkcity-ie-domain-security.yml
   title: ''
@@ -78,7 +86,7 @@ description: Cork City Open Data is a municipal government open-data portal for 
 finops:
 - has_sources: false
   method: generated
-  name: Data Corkcity Ie Finops
+  name: Cork City Open Data Finops
   primary_unit: ''
   service_category: ''
   slug: data-corkcity-ie-finops
@@ -91,17 +99,28 @@ nav: Providers
 network: true
 overview: Cork City Open Data is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data, CKAN, Data Catalog, DCAT, and Government Data.
 plans:
-- name: Data Corkcity Ie Plans Pricing
+- name: Cork City Open Data Plans Pricing
   plan_count: 0
   slug: data-corkcity-ie-plans-pricing
 random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Data Corkcity Ie Rate Limits
+  name: Cork City Open Data Rate Limits
   slug: data-corkcity-ie-rate-limits
 score:
   band: minimal
-  composite: 6.5
+  composite: 5.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 7.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.62
   coverage:
     artifact_dirs: 6
     catalog_earned: 32.0
@@ -125,15 +144,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 6.5
+  previous_composite: 5.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -142,7 +162,7 @@ score:
 screenshot: https://apis.io/screenshots/data-corkcity-ie/data-corkcity-ie-2026-06-20T175523.png
 security:
 - kind: domain-security
-  name: Data Corkcity Ie Domain Security
+  name: Cork City Open Data Domain Security
   slug: data-corkcity-ie-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: data-corkcity-ie

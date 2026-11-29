@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -115,6 +119,26 @@ common:
   title: ''
   type: Support
   url: https://sunflower-labs.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/sunflower-labs/terms/sunflower-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sunflower-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sunflower-labs/privacy/sunflower-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sunflower-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sunflower-labs/eligibility/sunflower-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sunflower-labs-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sunflower-labs/data-license/sunflower-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sunflower-labs-data-license.yml
 created: '2026-10-23'
 description: Sunflower Labs is an innovative technology company focused on developing advanced AI-driven solutions for agricultural optimization. Founded with the mission to empower farmers through data-driven insights, Sunflower Labs offers a suite of APIs that provide real-time environmental monitoring, crop health analytics, and predictive yield modeling. Backed by leading venture capital firms including Sequoia Capital, the company leverages cutting‑edge machine learning and IoT sensor integration to deliver actionable recommendations that improve sustainability, increase productivity, and reduce resource waste across the agricultural sector. Their platform integrates seamlessly with existing farm management systems, offering developers robust documentation, SDKs, and support to build custom applications that drive the future of smart farming.
 image: https://framerusercontent.com/images/pwziuWTwQF0SJfWWKvegVdkbCA.png
@@ -126,33 +150,44 @@ network: true
 overview: 'Sunflower Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Agriculture, IoT, and Data Analytics.
 
 
-  Sunflower Labs'' developer surface includes changelog, documentation, support, and 14 more developer resources.'
-random_paper: 20
+  Sunflower Labs'' developer surface includes changelog, documentation, support, and 18 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 15.0
+  composite: 23.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 22.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.12
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 56.3
-    operational_transparency: 15.8
+    developer_ergonomics: 14.3
+    discoverability: 57.1
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 23.7
+  previous_composite: 23.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -161,10 +196,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

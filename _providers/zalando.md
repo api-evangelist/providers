@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -359,14 +363,14 @@ modified: '2026-09-16'
 name: Zalando
 nav: Providers
 network: true
-overview: 'Zalando publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including AnnouncedReturns API, Attribute Types API, Attribute Values API, and 17 more. Tagged areas include Company, Consumer Marketplace, Fashion, E-Commerce, and Retail.
+overview: 'Zalando publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including AnnouncedReturns API, Attribute Types API, Attribute Values API, and 17 more. Tagged areas include Company, Consumer Marketplace, Fashion, E-Commerce, and Retail.
 
 
   The Zalando catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Zalando''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, signup flow, engineering blog, and 23 more developer resources.'
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -387,9 +391,26 @@ scopes:
   summary_line: 16 scopes · clientCredentials
 score:
   band: developing
-  composite: 39.7
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 19.5
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.32
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -397,13 +418,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 44.0
+    contract_quality: 49.2
     developer_ergonomics: 61.3
     discoverability: 78.6
-    operational_transparency: 28.9
-  previous_composite: 39.7
+    operational_transparency: 26.2
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -419,9 +440,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

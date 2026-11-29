@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 18.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The gRPC surface a HARIX skill application uses to drive a CloudMinds cloud robot and to consume HARIX cloud AI. Five robotSkillApi services cover control (move/rotate/stop/emergency-stop, RCU reboot/
@@ -144,6 +148,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cloudminds-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cloudminds/privacy/cloudminds-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudminds-privacy-policy.yml
 created: '2026-07-17'
 description: CloudMinds — now operating as Dataa Robotics (达闼机器人股份有限公司) — is a cloud-robotics company founded in 2015, originally with dual headquarters in Beijing, China and Santa Clara/Irvine, California, and backed by SoftBank and Foxconn. It builds cloud-connected smart machines and the HARIX ("Human Augmented Robot Intelligence with eXtreme reality") cloud AI robot brain, operating cloud robots over its robot secure private network and a digital-twin simulation layer. Its developer offering is the HARIX Robot Development Kit (RDK) — an app behavior blueprint editor, motion/dance editor, scene-map tools, and a robot simulation/training platform — distributed through the HARIX RDK portal, the HarixRDK GitHub organization, and the official "harix" Python SDK on PyPI. CloudMinds publishes no OpenAPI and no public REST API; its machine-readable contract is gRPC/protobuf3 — 14 services and 88 RPCs across robot control, navigation, configuration, TTS, skill dispatch, speech recognition, vision
   recognition and NLU — shipped as compiled descriptors inside the first-party Python SDK. The US-facing cloudminds.com domain no longer answers; the live corporate surface is dataarobotics.com. Added to the U.S. BIS Entity List in May 2020.
@@ -159,21 +168,32 @@ overview: 'CloudMinds is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The CloudMinds catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  CloudMinds'' developer surface includes engineering blog, support, authentication, and 17 more developer resources.'
+  CloudMinds'' developer surface includes engineering blog, support, authentication, and 18 more developer resources.'
 plans:
-- name: Cloudminds Plans Pricing
+- name: CloudMinds Plans Pricing
   plan_count: 0
   slug: cloudminds-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Cloudminds Rate Limits
+  name: CloudMinds Rate Limits
   slug: cloudminds-rate-limits
 score:
   band: thin
-  composite: 27.0
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    base: 27.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.8
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -181,13 +201,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 31.0
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 27.0
+    operational_transparency: 11.9
+  previous_composite: 26.8
   provenance:
     conformance: derived
   regulatory:
@@ -195,9 +215,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -206,11 +226,11 @@ score:
 screenshot: https://apis.io/screenshots/cloudminds/cloudminds-2026-10-11T103244.png
 security:
 - kind: authentication
-  name: Cloudminds Authentication
+  name: CloudMinds Authentication
   slug: cloudminds-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Cloudminds Domain Security
+  name: CloudMinds Domain Security
   slug: cloudminds-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: cloudminds

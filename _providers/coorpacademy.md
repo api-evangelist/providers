@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 api_count: 14
 apis:
 - baseURL: https://content.coorpacademy.com/api/v2
@@ -512,6 +516,16 @@ common:
   title: ''
   type: Plans
   url: plans/coorpacademy-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/coorpacademy/terms/coorpacademy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coorpacademy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coorpacademy/privacy/coorpacademy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coorpacademy-privacy-policy.yml
 created: '2026-08-17'
 description: 'Coorpacademy is a Swiss-French corporate digital-learning platform, founded in 2013 and acquired by Australian edtech Go1 in April 2022, now marketed as "Coorpacademy by Go1". It sells a B2B SaaS learning experience platform built on inverted-pedagogy, gamified micro-learning: brand-scoped learning portals, a course and certification catalogue, skills taxonomies, learner progression and adaptive review, battles/leaderboards, and HR analytics. The platform is fronted by a public Swagger UI at api.coorpacademy.com that indexes fourteen internal-but-publicly-documented REST services — content, platform/brand management, progression, progression aggregations, SCIM 2.0 user provisioning, SCORM and SCORM-content players, H5P, transactional email, mobile, review mode, media, external upload and PDF rendering. Access to every service is key-gated; there is no self-serve developer signup, no published pricing, and no partner developer portal, so the specifications are the only machine-readable
   public surface.'
@@ -529,13 +543,13 @@ modified: '2026-08-17'
 name: Coorpacademy
 nav: Providers
 network: true
-overview: 'Coorpacademy publishes 63 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Analytics API, Answers API, and 60 more. Tagged areas include Company, Software-as-a-Service, Corporate Learning, LMS, and Learning Experience Platform.
+overview: 'Coorpacademy publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Actions API, Analytics API, Answers API, and 60 more. Tagged areas include Company, Software-as-a-Service, Corporate Learning, LMS, and Learning Experience Platform.
 
 
   The Coorpacademy catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Coorpacademy''s developer surface includes API reference, documentation, support, engineering blog, authentication, and 27 more developer resources.'
+  Coorpacademy''s developer surface includes API reference, documentation, support, engineering blog, authentication, and 29 more developer resources.'
 plans:
 - name: Coorpacademy Plans Pricing
   plan_count: 0
@@ -560,22 +574,39 @@ rules:
   slug: coorpacademy-rules
 score:
   band: developing
-  composite: 45.3
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.77
+      facet: regulatory
+      mean: 18.4
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 43.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.68
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 52.2
+    contract_quality: 52.9
     developer_ergonomics: 37.5
     discoverability: 71.4
-    operational_transparency: 18.4
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -586,7 +617,7 @@ score:
     - dach
     - europe
     - france-iberia
-  previous_composite: 45.0
+  previous_composite: 46.7
   provenance:
     conformance: first-party
     contracts:
@@ -601,9 +632,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

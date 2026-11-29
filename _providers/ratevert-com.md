@@ -1,0 +1,261 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: true
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 37.1
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Ratevert Agentic Access
+  operation_count: 1
+  slug: ratevert-com-agentic-access
+  summary_line: 1 operation
+api_count: 1
+apis:
+- baseURL: https://ratevert.com
+  baseurl_source: declared
+  description: Public read‑only Ratevert APIs for asset search, live pair quotes, multi‑asset comparisons, and service status.
+  name: Ratevert Public API
+  slug: ratevert-public-api
+artifact_total: 7
+common:
+- group: agent
+  href: https://artifacts.apis.io/ratevert-com/agentic-access/ratevert-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/ratevert-com-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/ratevert-com/plans/ratevert-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/ratevert-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/ratevert-com/rules/ratevert-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ratevert-com-rules.yml
+- group: auth
+  href: https://artifacts.apis.io/ratevert-com/security/ratevert-com-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/ratevert-com-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/ratevert-com/conformance/ratevert-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ratevert-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/ratevert-com/mcp/ratevert-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/ratevert-com-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/ratevert-com/well-known/ratevert-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ratevert-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ratevert-com/well-known/ratevert-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ratevert-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ratevert-com/hosts/ratevert-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ratevert-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ratevert-com/vendors/ratevert-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ratevert-com-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://ratevert.com/team/usd
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://ratevert.com/docs/api
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/ratevert
+- group: auth
+  href: https://artifacts.apis.io/ratevert-com/security/ratevert-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/ratevert-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/ratevert-com/security/ratevert-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/ratevert-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://ratevert.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://ratevert.com/about
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://ratevert.com/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://ratevert.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://ratevert.com/privacy-policy
+- group: operate
+  title: ''
+  type: Support
+  url: https://ratevert.com/contact
+created: '2026-11-22'
+description: Ratevert provides a free, web‑based rate board, price scanner and multi‑market converter for exchange shops, travelers, market researchers and spreadsheet users. It offers tools such as a TV‑mode rate board, camera‑based price scanner, multi‑currency converter, and a Google Sheets add‑on, allowing users to convert currencies, stocks, ETFs, funds and crypto in real time. The platform is free for basic use and includes paid plans for higher limits and additional features.
+layout: provider
+mcp_servers:
+- description: Remote MCP server at ratevert.com.
+  name: Ratevert MCP Server
+  slug: ratevert-com-mcp-yml
+modified: '2026-11-22'
+name: Ratevert
+nav: Providers
+network: true
+overview: 'Ratevert is listed with 1 API on the [APIs.io](https://apis.io/) network: Public API. Tagged areas include Currency Conversion, Exchange Rate Board, Price Scanner, Google Sheets Add‑on, and Foreign Exchange.
+
+
+  The Ratevert catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Ratevert''s developer surface includes API reference, documentation, pricing, support, and 17 more developer resources.'
+plans:
+- name: Ratevert Plans Pricing
+  plan_count: 4
+  slug: ratevert-com-plans-pricing
+random_paper: 19
+rules:
+- authorship: generated
+  effective_rule_count: 61
+  extends:
+  - spectral:oas
+  name: Ratevert API Rules
+  rule_count: 20
+  severity_counts:
+    error: 18
+    hint: 0
+    info: 1
+    warn: 1
+  slug: ratevert-com-rules
+score:
+  band: thin
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 33.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.66
+  coverage:
+    artifact_dirs: 13
+    catalog_earned: 51.5
+    catalog_earned_first_party: 12.0
+    catalog_gap: 63.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 51.1
+    contract_governance: 18.2
+    contract_quality: 28.6
+    developer_ergonomics: 21.4
+    discoverability: 76.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Ratevert Domain Security
+  slug: ratevert-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC
+- kind: vulnerability-disclosure
+  name: Ratevert Vulnerability Disclosure
+  slug: ratevert-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: ratevert-com
+tags:
+- Currency Conversion
+- Exchange Rate Board
+- Price Scanner
+- Google Sheets Add‑on
+- Foreign Exchange
+- Cryptocurrency
+website: https://ratevert.com/
+---

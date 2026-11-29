@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -85,6 +89,11 @@ common:
   title: ''
   type: Website
   url: https://www.blackpanda.com
+- group: other
+  href: https://artifacts.apis.io/blackpanda/compliance/blackpanda-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/blackpanda-compliance.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -102,27 +111,38 @@ network: true
 overview: 'Blackpanda is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Cybersecurity, Incident Response, Digital Forensics, Cyber Insurance, and Asia.
 
 
-  Blackpanda''s developer surface includes pricing, engineering blog, and 8 more developer resources.'
-random_paper: 17
+  Blackpanda''s developer surface includes pricing, engineering blog, and 9 more developer resources.'
+random_paper: 11
 score:
   band: minimal
-  composite: 8.5
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 16.6
+      score: 9.6
+      weight: 0.15
+    base: 11.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.89
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
+    developer_ergonomics: 11.9
     discoverability: 44.6
     operational_transparency: 0.0
-  previous_composite: 11.8
+  previous_composite: 10.9
   provenance:
     mcp: unknown
   regulatory:
@@ -130,9 +150,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

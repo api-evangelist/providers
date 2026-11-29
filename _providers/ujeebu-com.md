@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 16.8
-  scored_at: '2026-11-06'
+  score: 13.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ujeebu Com Agentic Access
+  name: ujeebu-com Agentic Access
   operation_count: 1
   slug: ujeebu-com-agentic-access
   summary_line: 1 operation
@@ -184,6 +188,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://ujeebu.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/ujeebu-com/terms/ujeebu-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ujeebu-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ujeebu-com/privacy/ujeebu-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ujeebu-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ujeebu-com/eligibility/ujeebu-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ujeebu-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ujeebu-com/ai-preferences/ujeebu-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ujeebu-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ujeebu-com/data-license/ujeebu-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ujeebu-com-data-license.yml
 created: '2026-10-31'
 description: Ujeebu builds APIs that fetch, extract and structure public web data, and publishes original data charts and the weekly AI Citation Index. Their Web Scraper API enables developers to automate data scraping and extraction from any web page within minutes, offering features like rotating proxies, CAPTCHA handling, and scalable credit-based pricing.
 image: https://ujeebu.com/images/v3/ujeebu-emblem.png
@@ -202,12 +231,12 @@ overview: 'ujeebu-com publishes 1 API contract indexed on the [APIs.io](https://
   The ujeebu-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ujeebu-com''s developer surface includes authentication, sandbox, getting-started guide, documentation, support, engineering blog, pricing, and 21 more developer resources.'
+  ujeebu-com''s developer surface includes authentication, sandbox, getting-started guide, documentation, support, engineering blog, pricing, and 26 more developer resources.'
 plans:
-- name: Ujeebu Com Plans Pricing
+- name: ujeebu-com Plans Pricing
   plan_count: 5
   slug: ujeebu-com-plans-pricing
-random_paper: 20
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -222,29 +251,52 @@ rules:
     warn: 1
   slug: ujeebu-com-rules
 scopes:
-- name: Ujeebu Com Scopes
+- name: ujeebu-com Scopes
   scope_count: 0
   slug: ujeebu-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 32.2
+  band: developing
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.51
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 0.0
-    developer_ergonomics: 48.1
-    discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 42.1
+    developer_ergonomics: 70.7
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -255,22 +307,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/ujeebu-com/ujeebu-com-2026-11-03T145352.png
 security:
 - kind: authentication
-  name: Ujeebu Com Authentication
+  name: ujeebu-com Authentication
   slug: ujeebu-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ujeebu Com Domain Security
+  name: ujeebu-com Domain Security
   slug: ujeebu-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 7

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 33.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Remote Model Context Protocol server operated by HackNotice, speaking JSON-RPC 2.0 over Streamable HTTP at https://mcp.hacknotice.com:13330/mcp. It publishes 80 tools across third-party, first-party, '
@@ -254,12 +258,22 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/hacknotice-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/hacknotice/terms/hacknotice-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hacknotice-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hacknotice/privacy/hacknotice-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hacknotice-privacy-policy.yml
 created: '2026-08-22'
 description: HackNotice is an external threat-intelligence and cyber-risk platform founded in 2018 and headquartered in Austin, Texas. It continuously collects intelligence from ransomware groups, infostealer malware logs, data breaches, dark-web marketplaces, hacker forums and public disclosures, then matches that intelligence against the domains, employees, customers and vendors an organization asks it to watch. The product is organized around four monitoring services — first-party domain monitoring, third-party vendor risk monitoring, end-user credential monitoring, and threat research and investigations — plus AI-assisted vendor security assessments. HackNotice exposes this surface programmatically through a REST API documented as a public Postman collection at api-docs.hacknotice.com, a remote Model Context Protocol server at mcp.hacknotice.com whose tool catalogue answers anonymously, first-party n8n automation nodes on npm, and webhook, Splunk HEC and SIEM/SOAR alert delivery.
 finops:
 - has_sources: true
   method: derived
-  name: Hacknotice Finops
+  name: HackNotice Finops
   primary_unit: credits
   service_category: ''
   slug: hacknotice-finops
@@ -274,24 +288,24 @@ modified: '2026-09-16'
 name: HackNotice
 nav: Providers
 network: true
-overview: 'HackNotice publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, All Business Accounts API, Calc endpoints API, and 6 more. Tagged areas include Company, Security, Threat Intelligence, Cybersecurity, and Dark Web Monitoring.
+overview: 'HackNotice publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Alerts API, All Business Accounts API, Calc endpoints API, and 6 more. Tagged areas include Company, Security, Threat Intelligence, Cybersecurity, and Dark Web Monitoring.
 
 
   The HackNotice catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  HackNotice''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  HackNotice''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
-- name: Hacknotice Plans Pricing
+- name: HackNotice Plans Pricing
   plan_count: 15
   slug: hacknotice-plans-pricing
-- name: Hacknotice Price Estimates
+- name: HackNotice Price Estimates
   plan_count: 0
   slug: hacknotice-price-estimates
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Hacknotice Rate Limits
+  name: HackNotice Rate Limits
   slug: hacknotice-rate-limits
 rules:
 - authorship: generated
@@ -307,10 +321,27 @@ rules:
     warn: 9
   slug: hacknotice-rules
 score:
-  band: strong
-  composite: 54.5
+  band: developing
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.65
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -318,12 +349,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 60.0
+    contract_quality: 61.8
     developer_ergonomics: 49.4
     discoverability: 68.3
-    operational_transparency: 31.6
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -331,7 +362,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 54.5
+  previous_composite: 52.7
   provenance:
     conformance: derived
     contracts:
@@ -346,9 +377,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -356,11 +387,11 @@ score:
 screenshot: https://apis.io/screenshots/hacknotice/hacknotice-2026-09-02T145647.png
 security:
 - kind: authentication
-  name: Hacknotice Authentication
+  name: HackNotice Authentication
   slug: hacknotice-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Hacknotice Domain Security
+  name: HackNotice Domain Security
   slug: hacknotice-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

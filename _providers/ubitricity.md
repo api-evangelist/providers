@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -92,6 +96,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ubitricity-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/ubitricity/privacy/ubitricity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ubitricity-privacy-policy.yml
 created: '2026-07-17'
 description: Ubitricity is a Berlin-based electric vehicle charging company and wholly-owned subsidiary of Shell, best known for integrating EV charge points into existing street infrastructure such as lampposts and bollards. It operates the UK's largest public on-street charging network, with further networks in Germany and France, providing charge point hardware (Simple Socket lamppost units, AC and DC chargers), a managed charging platform built on the Open Charge Point Protocol (OCPP), and Pay-As-You-Go driver charging. The company does not currently publish a public developer API or developer portal.
 image: https://ubitricity.com/wp-content/uploads/cropped-ubitricity-favicon-720-192x192.png
@@ -103,13 +112,24 @@ network: true
 overview: 'Ubitricity is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, EV Charging, Electric Vehicles, and Charging Infrastructure.
 
 
-  Ubitricity''s developer surface includes engineering blog, support, and 10 more developer resources.'
-random_paper: 16
+  Ubitricity''s developer surface includes engineering blog, support, and 11 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 16.8
+  composite: 16.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 13.2
+      score: 14.8
+      weight: 0.15
+    base: 16.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.95
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -117,12 +137,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -131,7 +151,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 16.8
+  previous_composite: 16.9
   provenance:
     conformance: first-party
   regulatory:
@@ -139,9 +159,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.3
-  scored_at: '2026-11-06'
+  score: 42.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -53,46 +57,181 @@ apis:
   baseurl_source: declared
   description: The ACH Payment API from Helcim — 8 operation(s) for ach payment.
   name: Helcim ACH Payment API
+  phrasing_intents:
+  - id: ach-withdraw
+    intent: Withdraw funds from a customer's bank account
+    question: How do I pull money from a customer's bank account with ACH?
+  - id: get-many-ach-transactions
+    intent: List ACH transactions
+    question: What ACH transactions have been processed?
+  - id: get-ach-transaction-by-id
+    intent: Get one ACH transaction
+    question: What happened on a specific ACH transaction?
+  - id: ach-refund
+    intent: Refund an ACH transaction
+    question: How do I refund money back to a customer after an ACH withdrawal?
+  - id: ach-void
+    intent: Void an ACH transaction
+    question: How do I void an ACH transaction that hasn't settled yet?
+  - id: ach-cancel
+    intent: Cancel a pending ACH transaction
+    question: How do I cancel an ACH transaction that is still pending?
+  - id: get-many-ach-batches
+    intent: List ACH batches
+    question: What ACH batches have been created?
+  - id: ach-batch-settle
+    intent: Settle an ACH batch
+    question: How do I settle an ACH batch so funds move?
+  phrasing_ops: 8
   slug: helcim-ach-payment-api
 - baseURL: https://api.helcim.com/v2
   baseurl_source: declared
   description: The Card Batch API from Helcim — 3 operation(s) for card batch.
   name: Helcim Card Batch API
+  phrasing_intents:
+  - id: get-card-batches
+    intent: List card batches
+    question: Which card batches have I opened?
+  - id: get-card-batch
+    intent: Get a card batch
+    question: How do I see the transactions in one card batch?
+  - id: settle-card-batch
+    intent: Settle a card batch
+    question: How do I close and settle an open card batch?
+  phrasing_ops: 3
   slug: helcim-card-batch-api
 - baseURL: https://api.helcim.com/v2
   baseurl_source: declared
   description: The Card Terminal API from Helcim — 1 operation(s) for card terminal.
   name: Helcim Card Terminal API
+  phrasing_intents:
+  - id: card-terminals
+    intent: List card terminals
+    question: Which card terminals are active on my account?
+  phrasing_ops: 1
   slug: helcim-card-terminal-api
 - baseURL: https://api.helcim.com/v2
   baseurl_source: declared
   description: The Card Transaction API from Helcim — 2 operation(s) for card transaction.
   name: Helcim Card Transaction API
+  phrasing_intents:
+  - id: get-card-transactions
+    intent: List card transactions
+    question: How do I pull all card transactions for a customer?
+  - id: get-card-transaction
+    intent: Get one card transaction
+    question: How do I look up a single card transaction by its ID?
+  phrasing_ops: 2
   slug: helcim-card-transaction-api
 - baseURL: https://api.helcim.com/v2
   baseurl_source: declared
   description: The Customer API from Helcim — 11 operation(s) for customer.
   name: Helcim Customer API
+  phrasing_intents:
+  - id: get-customers
+    intent: List customers
+    question: How do I find a customer by name or email?
+  - id: create-customer
+    intent: Create a customer
+    question: How do I add a new customer to my account?
+  - id: get-customer
+    intent: Get a customer
+    question: What details are stored for one customer?
+  - id: update-customer
+    intent: Update a customer
+    question: How do I change a customer's phone number?
+  - id: get-customer-cards
+    intent: List a customer's cards
+    question: Which credit cards are on file for a customer?
+  - id: get-customer-card
+    intent: Get one customer card
+    question: What details are stored on a specific card on a customer?
+  - id: delete-customer-card
+    intent: Remove a card from a customer
+    question: How do I remove a card from a customer?
+  - id: set-customer-card-default
+    intent: Make a customer card the default
+    question: How do I make a card the default payment card for a customer?
+  phrasing_ops: 17
   slug: helcim-customer-api
 - baseURL: https://api.helcim.com/v2
   baseurl_source: declared
   description: The Device API from Helcim — 5 operation(s) for device.
   name: Helcim Device API
+  phrasing_intents:
+  - id: get-devices
+    intent: List card readers
+    question: Which card readers are registered to my account?
+  - id: get-device
+    intent: Get a card reader
+    question: What is the status of one card reader?
+  - id: start-purchase
+    intent: Start a payment on a card reader
+    question: How do I take a card payment on a reader?
+  - id: start-refund
+    intent: Refund a payment from a card reader
+    question: How do I refund a sale made on a reader?
+  - id: ping-device
+    intent: Ping a card reader
+    question: Can I ping a card reader to check it's online?
+  phrasing_ops: 5
   slug: helcim-device-api
 - baseURL: https://api.helcim.com/v2
   baseurl_source: declared
   description: The General API from Helcim — 1 operation(s) for general.
   name: Helcim General API
+  phrasing_intents:
+  - id: connectionTest
+    intent: Test connectivity to the Helcim API
+    question: Is my API key working and can I reach the Helcim servers?
+  phrasing_ops: 1
   slug: helcim-general-api
 - baseURL: https://api.helcim.com/v2
   baseurl_source: declared
   description: The Invoice API from Helcim — 2 operation(s) for invoice.
   name: Helcim Invoice API
+  phrasing_intents:
+  - id: create-invoice
+    intent: Create an invoice
+    question: How do I send a customer a new invoice for a product or service?
+  - id: get-invoices
+    intent: List invoices
+    question: Which invoices have been sent to a particular customer?
+  - id: get-invoice
+    intent: Get an invoice
+    question: What are the line items and totals on a specific invoice?
+  - id: update-invoice
+    intent: Update an invoice
+    question: How do I change the line items on an invoice after it's created?
+  phrasing_ops: 4
   slug: helcim-invoice-api
 - baseURL: https://api.helcim.com/v2
   baseurl_source: declared
   description: The Payment API from Helcim — 7 operation(s) for payment.
   name: Helcim Payment API
+  phrasing_intents:
+  - id: purchase
+    intent: Process a card purchase transaction
+    question: Can I charge a card in one transaction and capture it later?
+  - id: preauth
+    intent: Authorize a card payment (preauth)
+    question: Can I hold funds on a card without capturing them yet?
+  - id: capture
+    intent: Capture a pre-authorized amount
+    question: How do I capture the amount held by a pre-authorization?
+  - id: verify
+    intent: Verify a card is valid
+    question: How do I check a card is valid before charging it?
+  - id: refund
+    intent: Refund a purchase
+    question: How do I refund a customer's purchase?
+  - id: reverse
+    intent: Reverse a failed transaction
+    question: How do I reverse a transaction that failed?
+  - id: withdraw
+    intent: Withdraw funds to a bank account
+    question: How do I withdraw funds from my account to a bank account?
+  phrasing_ops: 7
   slug: helcim-payment-api
 artifact_total: 20
 asyncapis:
@@ -297,6 +436,31 @@ common:
   title: ''
   type: Support
   url: https://devdocs.helcim.com/docs/get-help
+- group: commercial
+  href: https://artifacts.apis.io/helcim/terms/helcim-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/helcim-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/helcim/privacy/helcim-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/helcim-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/helcim/deprecation/helcim-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/helcim-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/helcim/eligibility/helcim-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/helcim-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/helcim/ai-preferences/helcim-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/helcim-ai-preferences.yml
 created: '2026-07-24'
 description: 'Helcim is a Calgary, Canada based payment processor and merchant services provider serving small and medium-sized businesses across Canada and the United States with interchange-plus pricing and no monthly fees. Beyond its merchant dashboard, Smart Terminal hardware, and online store, Helcim ships a genuine developer surface: the versioned Helcim API (v2) for taking card and ACH payments, managing customers, cards, bank accounts and pre-authorized debits (PADs), issuing invoices, settling card and ACH batches, and driving in-person Card Terminal devices, alongside HelcimPay.js hosted checkout and connected-account webhooks. Authentication is a permissioned API access token passed in an api-token header, and the public developer portal publishes a downloadable OpenAPI 3.0 definition. In Canada''s small, concentrated payments market, Helcim is one of the API-native SMB money-movement fintechs building above the incumbent acquiring and Interac rails.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
@@ -305,13 +469,13 @@ modified: '2026-10-06'
 name: Helcim
 nav: Providers
 network: true
-overview: 'Helcim publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including ACH Payment API, Card Batch API, Card Terminal API, and 6 more. Tagged areas include Payments, Canada, Payment Gateway, Payment Processing, and Acquiring.
+overview: 'Helcim publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including ACH Payment API, Card Batch API, Card Terminal API, and 6 more. Tagged areas include Payments, Canada, Payment Gateway, Payment Processing, and Acquiring.
 
 
   The Helcim catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Helcim''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, sandbox, changelog, and 35 more developer resources.'
+  Helcim''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, sandbox, changelog, and 40 more developer resources.'
 random_paper: 2
 rate_limits:
 - limit_count: 3
@@ -333,21 +497,38 @@ rules:
 score:
   band: strong
   composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.79
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.1
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 52.1
+    contract_quality: 53.3
     developer_ergonomics: 70.4
     discoverability: 73.2
-    operational_transparency: 81.6
+    operational_transparency: 81.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -355,7 +536,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 54.7
+  previous_composite: 60.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -371,10 +552,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 28.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

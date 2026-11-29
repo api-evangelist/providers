@@ -20,16 +20,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.4
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Belcome API accessed via MCP JSON-RPC endpoint. Provides salon and spa booking operations.
@@ -126,6 +130,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.belcome.app/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/belcome-app/terms/belcome-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/belcome-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/belcome-app/privacy/belcome-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/belcome-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/belcome-app/eligibility/belcome-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/belcome-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/belcome-app/ai-preferences/belcome-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/belcome-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/belcome-app/data-license/belcome-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/belcome-app-data-license.yml
 created: '2026-11-02'
 description: Belcome provides 24/7 online booking for salons, barbershops, spas, and med spas worldwide, supporting six languages. It offers a customizable booking page, client self‑service tools, automated waitlists, group bookings, and integration with existing websites via a simple embed. Users can start a 14‑day free trial, and pricing starts at $25 per location per month with additional team member fees. The platform is built by Design Master Solutions LLC and emphasizes HIPAA‑compliant handling of client data for med spas.
 image: https://www.belcome.app/assets/icons/belcome-mark-512.png
@@ -141,38 +170,57 @@ network: true
 overview: 'Belcome is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Booking, Salon, Spa, Software-as-a-Service, and Healthcare.
 
 
-  Belcome''s developer surface includes authentication, support, documentation, pricing, and 13 more developer resources.'
+  Belcome''s developer surface includes authentication, support, documentation, pricing, and 18 more developer resources.'
 plans:
-- name: Belcome App Plans Pricing
+- name: Belcome Plans Pricing
   plan_count: 2
   slug: belcome-app-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Belcome App Rate Limits
+  name: Belcome Rate Limits
   slug: belcome-app-rate-limits
 scopes:
-- name: Belcome App Scopes
+- name: Belcome Scopes
   scope_count: 0
   slug: belcome-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 23.2
+  band: thin
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.1
+      facet: regulatory
+      mean: 12.1
+      score: 32.8
+      weight: 0.15
+    base: 27.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.74
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 65.0
-    operational_transparency: 5.3
+    developer_ergonomics: 26.2
+    discoverability: 75.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -181,20 +229,21 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Belcome App Authentication
+  name: Belcome Authentication
   slug: belcome-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Belcome App Domain Security
+  name: Belcome Domain Security
   slug: belcome-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: belcome-app

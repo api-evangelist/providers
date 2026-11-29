@@ -12,41 +12,46 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: mostly
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 46.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
-  human_in_the_loop: 0
-  name: Turbonomic Agentic Access
-  operation_count: 32
+- acting_count: 168
+  human_in_the_loop: 2
+  name: IBM Turbonomic Agentic Access
+  operation_count: 450
   slug: turbonomic-agentic-access
-  summary_line: 32 operations · 10 acting
-api_count: 1
+  summary_line: 450 operations · 168 acting · 2 human-in-the-loop
+api_count: 3
 apis:
 - baseURL: https://{turbonomic_host}/api/v3
   baseurl_source: declared
@@ -98,7 +103,137 @@ apis:
   description: Explore infrastructure topology and supply chains
   name: IBM Turbonomic Topology API
   slug: turbonomic-topology-api
-artifact_total: 50
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Admin API from IBM Turbonomic — 9 operation(s) for admin.
+  name: IBM Turbonomic Admin API
+  slug: turbonomic-admin-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Authorization API from IBM Turbonomic — 2 operation(s) for authorization.
+  name: IBM Turbonomic Authorization API
+  slug: turbonomic-authorization-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Business Units API from IBM Turbonomic — 8 operation(s) for business units.
+  name: IBM Turbonomic Business Units API
+  slug: turbonomic-business-units-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Clients API from IBM Turbonomic — 4 operation(s) for clients.
+  name: IBM Turbonomic Clients API
+  slug: turbonomic-clients-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The [IN DEVELOPMENT] API from IBM Turbonomic — 106 operation(s) for [in development].
+  name: IBM Turbonomic [IN DEVELOPMENT] API
+  slug: turbonomic-in-development-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The [INTERNAL USE - NOT SUPPORTED] API from IBM Turbonomic — 36 operation(s) for [internal use - not supported].
+  name: IBM Turbonomic [INTERNAL USE - NOT SUPPORTED] API
+  slug: turbonomic-internal-use-not-supported-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Licenses API from IBM Turbonomic — 3 operation(s) for licenses.
+  name: IBM Turbonomic Licenses API
+  slug: turbonomic-licenses-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Notifications API from IBM Turbonomic — 3 operation(s) for notifications.
+  name: IBM Turbonomic Notifications API
+  slug: turbonomic-notifications-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Parking API from IBM Turbonomic — 5 operation(s) for parking.
+  name: IBM Turbonomic Parking API
+  slug: turbonomic-parking-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Plan Destinations API from IBM Turbonomic — 2 operation(s) for plan destinations.
+  name: IBM Turbonomic Plan Destinations API
+  slug: turbonomic-plan-destinations-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Reporting API from IBM Turbonomic — 1 operation(s) for reporting.
+  name: IBM Turbonomic Reporting API
+  slug: turbonomic-reporting-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Reservations API from IBM Turbonomic — 3 operation(s) for reservations.
+  name: IBM Turbonomic Reservations API
+  slug: turbonomic-reservations-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Reserved Instances API from IBM Turbonomic — 3 operation(s) for reserved instances.
+  name: IBM Turbonomic Reserved Instances API
+  slug: turbonomic-reserved-instances-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Savings Investments API from IBM Turbonomic — 1 operation(s) for savings investments.
+  name: IBM Turbonomic Savings Investments API
+  slug: turbonomic-savings-investments-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Scenarios API from IBM Turbonomic — 2 operation(s) for scenarios.
+  name: IBM Turbonomic Scenarios API
+  slug: turbonomic-scenarios-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Schedule API from IBM Turbonomic — 6 operation(s) for schedule.
+  name: IBM Turbonomic Schedule API
+  slug: turbonomic-schedule-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Search API from IBM Turbonomic — 4 operation(s) for search.
+  name: IBM Turbonomic Search API
+  slug: turbonomic-search-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Settings API from IBM Turbonomic — 3 operation(s) for settings.
+  name: IBM Turbonomic Settings API
+  slug: turbonomic-settings-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Settings Policies API from IBM Turbonomic — 2 operation(s) for settings policies.
+  name: IBM Turbonomic Settings Policies API
+  slug: turbonomic-settings-policies-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Stats API from IBM Turbonomic — 2 operation(s) for stats.
+  name: IBM Turbonomic Stats API
+  slug: turbonomic-stats-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Supply Chains API from IBM Turbonomic — 3 operation(s) for supply chains.
+  name: IBM Turbonomic Supply Chains API
+  slug: turbonomic-supply-chains-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Sustainability API from IBM Turbonomic — 3 operation(s) for sustainability.
+  name: IBM Turbonomic Sustainability API
+  slug: turbonomic-sustainability-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Tags API from IBM Turbonomic — 4 operation(s) for tags.
+  name: IBM Turbonomic Tags API
+  slug: turbonomic-tags-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Topology Definitions API from IBM Turbonomic — 2 operation(s) for topology definitions.
+  name: IBM Turbonomic Topology Definitions API
+  slug: turbonomic-topology-definitions-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Users API from IBM Turbonomic — 10 operation(s) for users.
+  name: IBM Turbonomic Users API
+  slug: turbonomic-users-api
+- baseURL: https://try.turbonomic.io/api/v3
+  baseurl_source: declared
+  description: The Workflows API from IBM Turbonomic — 4 operation(s) for workflows.
+  name: IBM Turbonomic Workflows API
+  slug: turbonomic-workflows-api
+artifact_total: 98
 collections:
 - collection_type: postman
   name: Turbonomic REST Actions API
@@ -164,6 +299,103 @@ collections:
   name: Turbonomic REST Actions Topology API
   slug: open-turbonomic-topology-api
 common:
+- group: design
+  href: https://artifacts.apis.io/turbonomic/rules/turbonomic-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/turbonomic-rules.yml
+- group: design
+  href: https://artifacts.apis.io/turbonomic/rules/turbonomic-rest-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/turbonomic-rest-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/turbonomic/rules/turbonomic-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/turbonomic-jsonschema-spectral-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/turbonomic/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/turbonomic/data-model/turbonomic-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/turbonomic-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/turbonomic/conventions/turbonomic-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/turbonomic-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/turbonomic/security/turbonomic-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/turbonomic-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/turbonomic/errors/turbonomic-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/turbonomic-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/turbonomic/conformance/turbonomic-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/turbonomic-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/turbonomic/llms/turbonomic-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/turbonomic-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/turbonomic/well-known/turbonomic-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/turbonomic-security.txt
+- group: agent
+  href: https://artifacts.apis.io/turbonomic/well-known/turbonomic-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/turbonomic-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/turbonomic/hosts/turbonomic-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/turbonomic-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/turbonomic/integrations/turbonomic-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/turbonomic-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/turbonomic/vendors/turbonomic-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/turbonomic-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/turbonomic/packages/turbonomic-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/turbonomic-packages.yml
+- group: build
+  href: https://artifacts.apis.io/turbonomic/packages/turbonomic-packages.yml
+  title: ''
+  type: Packages
+  url: packages/turbonomic-packages.yml
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://www.ibm.com/products/turbonomic/integrations/webhooks
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.ibm.com/account/reg/signup?formid=urx-53965
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.ibm.com/
 - group: commercial
   href: https://artifacts.apis.io/turbonomic/plans/turbonomic-plans-pricing.yml
   title: ''
@@ -301,41 +533,98 @@ created: '2026-03-16'
 description: IBM Turbonomic is an Application Resource Management (ARM) platform that uses AI-powered automation to continuously analyze and optimize application performance and cloud costs across hybrid and multi-cloud environments. Turbonomic provides a comprehensive REST API enabling programmatic access to resource management data, workload actions, markets, policies, groups, templates, and topology information. The platform integrates with AWS, Azure, GCP, Kubernetes, VMware, and dozens of APM and ITSM tools.
 examples:
 - key_count: 2
-  name: Turbonomic Creategroup Example
+  name: IBM Turbonomic Creategroup Example
   slug: turbonomic-createGroup-example
 - key_count: 2
-  name: Turbonomic Getentities Example
+  name: IBM Turbonomic Getentities Example
   slug: turbonomic-getEntities-example
 - key_count: 2
-  name: Turbonomic Getentitystats Example
+  name: IBM Turbonomic Getentitystats Example
   slug: turbonomic-getEntityStats-example
 - key_count: 2
-  name: Turbonomic Getmarketactions Example
+  name: IBM Turbonomic Getmarketactions Example
   slug: turbonomic-getMarketActions-example
 - key_count: 2
-  name: Turbonomic Loginuser Example
+  name: IBM Turbonomic Loginuser Example
   slug: turbonomic-loginUser-example
 finops:
 - has_sources: true
   method: derived
-  name: Turbonomic Finops
+  name: IBM Turbonomic Finops
   primary_unit: ''
   service_category: ''
   slug: turbonomic-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/turbonomic.png
 json_schemas:
+- name: ActionApiDTO
+  property_count: 47
+  slug: turbonomic-action-api-dto
+- name: ActionApiInputDTO
+  property_count: 40
+  slug: turbonomic-action-api-input-dto
+- name: ActionFilter
+  property_count: 2
+  slug: turbonomic-action-filter
 - name: Turbonomic Action
   property_count: 14
   slug: turbonomic-action
+- name: AuthToken
+  property_count: 4
+  slug: turbonomic-auth-token
 - name: Turbonomic Entity
   property_count: 10
   slug: turbonomic-entity
+- name: GroupApiDTO
+  property_count: 34
+  slug: turbonomic-group-api-dto
+- name: GroupInput
+  property_count: 5
+  slug: turbonomic-group-input
+- name: Group
+  property_count: 5
+  slug: turbonomic-group
+- name: Market
+  property_count: 4
+  slug: turbonomic-market
+- name: ParkableEntityApiDTO
+  property_count: 34
+  slug: turbonomic-parkable-entity-api-dto
+- name: ParkableEntityDetailsApiDTO
+  property_count: 34
+  slug: turbonomic-parkable-entity-details-api-dto
+- name: PolicyApiDTO
+  property_count: 20
+  slug: turbonomic-policy-api-dto
+- name: PolicyInput
+  property_count: 3
+  slug: turbonomic-policy-input
+- name: Policy
+  property_count: 4
+  slug: turbonomic-policy
+- name: StatFilter
+  property_count: 2
+  slug: turbonomic-stat-filter
+- name: StatSnapshot
+  property_count: 2
+  slug: turbonomic-stat-snapshot
+- name: Target
+  property_count: 5
+  slug: turbonomic-target
+- name: TemplateInput
+  property_count: 2
+  slug: turbonomic-template-input
+- name: Template
+  property_count: 4
+  slug: turbonomic-template
+- name: TopologyDefinition
+  property_count: 3
+  slug: turbonomic-topology-definition
 json_structures:
-- name: Turbonomic Action Structure
+- name: IBM Turbonomic Action Structure
   property_count: 0
   slug: turbonomic-action-structure
-- name: Turbonomic Entity Structure
+- name: IBM Turbonomic Entity Structure
   property_count: 0
   slug: turbonomic-entity-structure
 jsonld:
@@ -348,21 +637,21 @@ modified: '2026-08-21'
 name: IBM Turbonomic
 nav: Providers
 network: true
-overview: 'IBM Turbonomic publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Authentication API, Entities API, and 7 more. Tagged areas include Application Resource Management, Cloud Cost Optimization, Cloud Management, Hybrid Cloud, and IBM.
+overview: 'IBM Turbonomic publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Actions API, Authentication API, Entities API, and 33 more. Tagged areas include Application Resource Management, Cloud Cost Optimization, Cloud Management, Hybrid Cloud, and IBM.
 
 
-  The IBM Turbonomic catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The IBM Turbonomic catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  IBM Turbonomic''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, support, and 23 more developer resources.'
+  IBM Turbonomic''s developer surface includes signup flow, authentication, documentation, getting-started guide, engineering blog, pricing, support, and 42 more developer resources.'
 plans:
-- name: Turbonomic Plans Pricing
+- name: IBM Turbonomic Plans Pricing
   plan_count: 4
   slug: turbonomic-plans-pricing
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Turbonomic Rate Limits
+  name: IBM Turbonomic Rate Limits
   slug: turbonomic-rate-limits
 rules:
 - authorship: generated
@@ -388,58 +677,96 @@ rules:
     info: 3
     warn: 7
   slug: turbonomic-rest-api-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: IBM Turbonomic API Rules
+  rule_count: 64
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 4
+    warn: 13
+  slug: turbonomic-rules
 score:
-  band: developing
-  composite: 50.7
+  band: strong
+  composite: 55.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.7
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 66.0
+    artifact_dirs: 39
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 49.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.2
   facets:
-    access_clarity: 63.2
-    contract_governance: 27.3
-    contract_quality: 53.4
-    developer_ergonomics: 48.8
-    discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 50.7
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 52.1
+    developer_ergonomics: 67.3
+    discoverability: 89.3
+    operational_transparency: 28.6
+  previous_composite: 49.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 10
+      total: 36
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/turbonomic/turbonomic-2026-06-20T195852.png
 security:
 - kind: authentication
-  name: Turbonomic Authentication
+  name: IBM Turbonomic Authentication
   slug: turbonomic-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Turbonomic Domain Security
+  name: IBM Turbonomic Domain Security
   slug: turbonomic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Turbonomic Vulnerability Disclosure
+  name: IBM Turbonomic Vulnerability Disclosure
   slug: turbonomic-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
+skill_count: 2
+skills:
+- name: turbonomic-inspect-entity
+  slug: turbonomic-inspect-entity
+- name: turbonomic-review-and-execute-actions
+  slug: turbonomic-review-and-execute-actions
 slug: turbonomic
 tags:
 - Application Resource Management

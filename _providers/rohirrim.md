@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -66,6 +70,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/rohirrim-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/rohirrim/privacy/rohirrim-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rohirrim-privacy-policy.yml
 created: '2026-07-17'
 description: Rohirrim is an AI-native Unified Acquisition Platform that automates and accelerates government procurement for both agencies and contractors. Its UnifiedAcquire product helps government agencies manage procurements from market research through award by automating acquisition documents and centralizing institutional knowledge, while UnifiedRespond (RohanRFP) helps companies identify, match, and draft RFP responses faster and at lower cost. The company targets federal agencies, government contractors, Fortune 500 firms, and healthcare organizations, and is backed by Bessemer Venture Partners and Insight Partners. Rohirrim publishes no public developer API surface today; this profile captures its public web, content, and security-posture footprint.
 image: https://rohirrim.ai/wp-content/uploads/2026/05/ROHIRRIM-Featured.webp
@@ -77,13 +86,24 @@ network: true
 overview: 'Rohirrim is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Government, Procurement, and Acquisition.
 
 
-  Rohirrim''s developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 12
+  Rohirrim''s developer surface includes engineering blog and 6 more developer resources.'
+random_paper: 18
 score:
   band: minimal
-  composite: 9.7
+  composite: 9.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.77
+      facet: regulatory
+      mean: 13.3
+      score: 8.2
+      weight: 0.15
+    base: 9.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.08
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -91,21 +111,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 9.7
+  previous_composite: 9.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

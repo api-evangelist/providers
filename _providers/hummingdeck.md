@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.4
-  scored_at: '2026-11-06'
+  score: 49.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
-  name: Hummingdeck Agentic Access
+  name: HummingDeck Agentic Access
   operation_count: 48
   slug: hummingdeck-agentic-access
   summary_line: 48 operations · 32 acting
@@ -109,7 +113,7 @@ apis:
   description: The Views API from HummingDeck — 1 operation(s) for views.
   name: HummingDeck Views API
   slug: hummingdeck-views-api
-artifact_total: 27
+artifact_total: 42
 common:
 - group: agent
   href: https://artifacts.apis.io/hummingdeck/agentic-access/hummingdeck-agentic-access.yml
@@ -226,28 +230,103 @@ common:
   title: ''
   type: Website
   url: https://hummingdeck.com
+- group: commercial
+  href: https://artifacts.apis.io/hummingdeck/terms/hummingdeck-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hummingdeck-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hummingdeck/privacy/hummingdeck-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hummingdeck-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hummingdeck/eligibility/hummingdeck-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hummingdeck-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hummingdeck/ai-preferences/hummingdeck-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hummingdeck-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hummingdeck/data-license/hummingdeck-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hummingdeck-data-license.yml
 created: '2026-10-24'
 description: HummingDeck provides a secure document sharing platform with engagement analytics, enabling businesses to create digital sales rooms, mutual action plans, client portals, and investor data rooms. The service integrates with CRM, Slack, and other tools, offering analytics on document interactions, proposal tracking, and sales workflows. It targets sales teams, fundraising efforts, marketing, and HR use cases, delivering branded portals and comprehensive tracking for shared documents.
+finops:
+- has_sources: true
+  method: derived
+  name: HummingDeck Finops
+  primary_unit: seat
+  service_category: ''
+  slug: hummingdeck-finops
+  template: false
 image: https://hummingdeck.com/og-image.png
 json_schemas:
+- name: Company
+  property_count: 8
+  slug: hummingdeck-company
+- name: Contact
+  property_count: 10
+  slug: hummingdeck-contact
+- name: CreateRoomLabelRequest
+  property_count: 3
+  slug: hummingdeck-create-room-label-request
 - name: CreateRoomLinkRequest
   property_count: 15
   slug: hummingdeck-create-room-link-request
 - name: CreateRoomRequest
   property_count: 13
   slug: hummingdeck-create-room-request
+- name: Decision
+  property_count: 7
+  slug: hummingdeck-decision
+- name: DeleteRoomLabelResult
+  property_count: 1
+  slug: hummingdeck-delete-room-label-result
+- name: Document
+  property_count: 9
+  slug: hummingdeck-document
 - name: DocumentView
   property_count: 9
   slug: hummingdeck-document-view
+- name: EmailCapture
+  property_count: 5
+  slug: hummingdeck-email-capture
 - name: RoomItem
   property_count: 14
   slug: hummingdeck-room-item
+- name: RoomLabelList
+  property_count: 2
+  slug: hummingdeck-room-label-list
+- name: RoomLabel
+  property_count: 6
+  slug: hummingdeck-room-label
 - name: Room
   property_count: 16
   slug: hummingdeck-room
+- name: RoomViewList
+  property_count: 3
+  slug: hummingdeck-room-view-list
 - name: ShareLink
   property_count: 11
   slug: hummingdeck-share-link
+- name: UpdateRoomLabelRequest
+  property_count: 3
+  slug: hummingdeck-update-room-label-request
+- name: UploadedDocument
+  property_count: 5
+  slug: hummingdeck-uploaded-document
+- name: UserProfile
+  property_count: 5
+  slug: hummingdeck-user-profile
+- name: WebhookSubscription
+  property_count: 1
+  slug: hummingdeck-webhook-subscription
 jsonld:
 - class_count: 63
   name: Hummingdeck Context
@@ -258,18 +337,18 @@ modified: '2026-10-24'
 name: HummingDeck
 nav: Providers
 network: true
-overview: 'HummingDeck publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Contacts API, Decisions API, and 9 more. Tagged areas include Document Sharing, Engagement Analytics, Digital Sales Rooms, Data Rooms, and Client Portals.
+overview: 'HummingDeck publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Companies API, Contacts API, Decisions API, and 9 more. Tagged areas include Document Sharing, Engagement Analytics, Digital Sales Rooms, Data Rooms, and Client Portals.
 
 
   The HummingDeck catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HummingDeck''s developer surface includes support, pricing, getting-started guide, engineering blog, API reference, authentication, and 19 more developer resources.'
+  HummingDeck''s developer surface includes support, pricing, getting-started guide, engineering blog, API reference, authentication, and 24 more developer resources.'
 plans:
-- name: Hummingdeck Plans Pricing
+- name: HummingDeck Plans Pricing
   plan_count: 3
   slug: hummingdeck-plans-pricing
-random_paper: 12
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -284,29 +363,46 @@ rules:
     warn: 5
   slug: hummingdeck-rules
 scopes:
-- name: Hummingdeck Scopes
+- name: HummingDeck Scopes
   scope_count: 0
   slug: hummingdeck-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 50.9
+  band: strong
+  composite: 62.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 55.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.51
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 74.8
+    artifact_dirs: 36
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 64.5
-    developer_ergonomics: 26.8
+    contract_quality: 72.6
+    developer_ergonomics: 39.9
     discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 59.3
+    operational_transparency: 9.5
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -326,25 +422,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/hummingdeck/hummingdeck-2026-11-03T133542.png
 security:
 - kind: authentication
-  name: Hummingdeck Authentication
+  name: HummingDeck Authentication
   slug: hummingdeck-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Hummingdeck Domain Security
+  name: HummingDeck Domain Security
   slug: hummingdeck-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Hummingdeck Vulnerability Disclosure
+  name: HummingDeck Vulnerability Disclosure
   slug: hummingdeck-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 1

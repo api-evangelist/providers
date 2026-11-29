@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-06'
+  score: 53.4
+  scored_at: '2026-11-28'
 api_count: 40
 apis:
 - description: The Creative External API uploads creative assets and publishes ads to ad networks programmatically, bypassing the AppsFlyer Creative Dashboard UI. It is asynchronous — a batch is submitted for upload
@@ -132,8 +136,8 @@ apis:
     question: Can I exempt one of my apps from click signature verification?
   phrasing_ops: 1
   slug: appsflyer-add-excluded-app-api
-- baseURL: https://hq1.appsflyer.com/api/
-  baseurl_source: declared
+- baseURL: https://hq.appsflyer.com/export
+  baseurl_source: contract
   description: The Aggregate (user acquisition and retargeting) API from AppsFlyer — 5 operation(s) for aggregate (user acquisition and retargeting).
   name: AppsFlyer Aggregate (user acquisition and retargeting) API
   phrasing_intents:
@@ -167,8 +171,8 @@ apis:
     question: How do I register a phone as a test device for my app?
   phrasing_ops: 2
   slug: appsflyer-allowed-devices-api
-- baseURL: https://hq1.appsflyer.com/api/
-  baseurl_source: declared
+- baseURL: https://dls2s.appsflyer.com/v1.0
+  baseurl_source: contract
   description: The Android deep linking request API from AppsFlyer — 1 operation(s) for android deep linking request.
   name: AppsFlyer Android deep linking request API
   phrasing_intents:
@@ -272,8 +276,8 @@ apis:
     question: Can I switch off click signing enforcement quickly if something breaks?
   phrasing_ops: 1
   slug: appsflyer-circuit-breaker-api
-- baseURL: https://hq1.appsflyer.com/api/
-  baseurl_source: declared
+- baseURL: https://engagements.appsflyer.com/v1.0/s2s
+  baseurl_source: contract
   description: The Click Engagement API from AppsFlyer — 1 operation(s) for click engagement.
   name: AppsFlyer Click Engagement API
   phrasing_intents:
@@ -295,8 +299,8 @@ apis:
     question: How do I measure retention and revenue by install cohort?
   phrasing_ops: 1
   slug: appsflyer-cohort-report-api
-- baseURL: https://hq1.appsflyer.com/api/
-  baseurl_source: declared
+- baseURL: https://gcdsdk.appsflyer.com/install_data/v4.0
+  baseurl_source: contract
   description: The Conversion Data for SDK attribution testing API from AppsFlyer — 1 operation(s) for conversion data for sdk attribution testing.
   name: AppsFlyer Conversion Data for SDK attribution testing API
   slug: appsflyer-conversion-data-for-sdk-attribution-testing-api
@@ -340,8 +344,8 @@ apis:
     question: How do I see the in-app events a test device sent?
   phrasing_ops: 1
   slug: appsflyer-events-api
-- baseURL: https://hq1.appsflyer.com/api/
-  baseurl_source: declared
+- baseURL: https://webs2s.appsflyer.com/v1
+  baseurl_source: contract
   description: The Events management API from AppsFlyer — 2 operation(s) for events management.
   name: AppsFlyer Events management API
   phrasing_intents:
@@ -413,8 +417,8 @@ apis:
     question: How do I upload a list of device IDs into an audience?
   phrasing_ops: 1
   slug: appsflyer-import-audience-api
-- baseURL: https://hq1.appsflyer.com/api/
-  baseurl_source: declared
+- baseURL: https://engagements.appsflyer.com/v1.0/s2s
+  baseurl_source: contract
   description: The Impression Engagement API from AppsFlyer — 1 operation(s) for impression engagement.
   name: AppsFlyer Impression Engagement API
   phrasing_intents:
@@ -426,8 +430,8 @@ apis:
     question: Can I log view-through impressions server to server with a JSON body?
   phrasing_ops: 2
   slug: appsflyer-impression-engagement-api
-- baseURL: https://hq1.appsflyer.com/api/
-  baseurl_source: declared
+- baseURL: https://api2.appsflyer.com
+  baseurl_source: contract
   description: The Inapp Events API from AppsFlyer — 1 operation(s) for inapp events.
   name: AppsFlyer Inapp Events API
   phrasing_intents:
@@ -469,8 +473,8 @@ apis:
     question: Can I copy a partner's integration setup from one app to another on the same platform?
   phrasing_ops: 2
   slug: appsflyer-integration-settings-api
-- baseURL: https://hq1.appsflyer.com/api/
-  baseurl_source: declared
+- baseURL: https://dls2s.appsflyer.com/v1.0
+  baseurl_source: contract
   description: The iOS deep linking request API from AppsFlyer — 1 operation(s) for ios deep linking request.
   name: AppsFlyer iOS deep linking request API
   phrasing_intents:
@@ -518,8 +522,8 @@ apis:
     question: What call lets me add a batch of new users to my account?
   phrasing_ops: 3
   slug: appsflyer-managing-users-in-bulk-api
-- baseURL: https://hq1.appsflyer.com/api/
-  baseurl_source: declared
+- baseURL: https://events.appsflyer.com/v1.0/s2s
+  baseurl_source: contract
   description: The Measure first app opens API from AppsFlyer — 1 operation(s) for measure first app opens.
   name: AppsFlyer Measure first app opens API
   phrasing_intents:
@@ -528,8 +532,8 @@ apis:
     question: Can I report a first open of my connected TV app server to server?
   phrasing_ops: 1
   slug: appsflyer-measure-first-app-opens-api
-- baseURL: https://hq1.appsflyer.com/api/
-  baseurl_source: declared
+- baseURL: https://events.appsflyer.com/v1.0/s2s
+  baseurl_source: contract
   description: The Measure in-app events API from AppsFlyer — 1 operation(s) for measure in-app events.
   name: AppsFlyer Measure in-app events API
   phrasing_intents:
@@ -538,8 +542,8 @@ apis:
     question: Can a post-install event in my TV app be attributed to a campaign?
   phrasing_ops: 1
   slug: appsflyer-measure-in-app-events-api
-- baseURL: https://hq1.appsflyer.com/api/
-  baseurl_source: declared
+- baseURL: https://events.appsflyer.com/v1.0/s2s
+  baseurl_source: contract
   description: The Measure sessions API from AppsFlyer — 1 operation(s) for measure sessions.
   name: AppsFlyer Measure sessions API
   phrasing_intents:
@@ -558,8 +562,8 @@ apis:
     question: Which fields can a Push API message include for iOS or Android?
   phrasing_ops: 1
   slug: appsflyer-message-fields-api
-- baseURL: https://hq1.appsflyer.com/api/
-  baseurl_source: declared
+- baseURL: https://onelink.appsflyer.com/api/v2.0
+  baseurl_source: contract
   description: The OneLink REST API v2.0 API from AppsFlyer — 4 operation(s) for onelink rest api v2.0.
   name: AppsFlyer OneLink REST API v2.0 API
   phrasing_intents:
@@ -612,8 +616,8 @@ apis:
     question: Which retargeting conversion postbacks were sent to networks?
   phrasing_ops: 4
   slug: appsflyer-postbacks-api
-- baseURL: https://hq1.appsflyer.com/api/
-  baseurl_source: declared
+- baseURL: https://hq1.appsflyer.com
+  baseurl_source: contract
   description: The Production API from AppsFlyer — 7 operation(s) for production.
   name: AppsFlyer Production API
   phrasing_intents:
@@ -801,8 +805,8 @@ apis:
     question: Can I set a different store commission rate per app based on its store program?
   phrasing_ops: 3
   slug: appsflyer-store-commission-rates-api
-- baseURL: https://hq1.appsflyer.com/api/
-  baseurl_source: declared
+- baseURL: https://hq1.appsflyer.com
+  baseurl_source: contract
   description: The Stub & Testing API from AppsFlyer — 7 operation(s) for stub & testing.
   name: AppsFlyer Stub & Testing API
   slug: appsflyer-stub-testing-api
@@ -983,6 +987,11 @@ collections:
   name: WEB Server-TO-Server API
   slug: open-appsflyer-web-server-to-server-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/appsflyer/mcp/appsflyer-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/appsflyer-hosted-mcp.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -1373,12 +1382,37 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/appsflyer-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/appsflyer/terms/appsflyer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appsflyer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appsflyer/privacy/appsflyer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appsflyer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appsflyer/compliance/appsflyer-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/appsflyer-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/appsflyer/eligibility/appsflyer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appsflyer-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/appsflyer/data-license/appsflyer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appsflyer-data-license.yml
 created: '2026-07-31'
 description: 'AppsFlyer is a mobile marketing analytics and attribution platform used by app marketers to measure, attribute and optimize user acquisition across mobile, web, CTV, console and PC. Its developer surface spans mobile and platform SDKs (iOS, Android, Unity, React Native, Flutter, Cordova, Unreal, Roku, Tizen, webOS) and a large REST API estate published on the AppsFlyer developer hub: Pull APIs for raw and aggregate report export, the Master and Cohort reporting APIs, server-to-server and client-to-server event ingestion APIs, the OneLink deep-linking API, audience import/activation APIs, SKAdNetwork conversion-value and postback APIs, app and user management APIs, the Protect360 click-signing anti-fraud API, the ROI360 net-revenue API, and an OpenDSR privacy-request API. AppsFlyer also runs a Push API webhook surface for real-time postbacks and a hosted Model Context Protocol (MCP) server for agent access.'
 finops:
 - has_sources: true
   method: derived
-  name: Appsflyer Finops
+  name: AppsFlyer Finops
   primary_unit: ''
   service_category: ''
   slug: appsflyer-finops
@@ -1393,21 +1427,21 @@ modified: '2026-10-06'
 name: AppsFlyer
 nav: Providers
 network: true
-overview: 'AppsFlyer publishes 68 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account connections API, Account Integration API, Account splits API, and 65 more. Tagged areas include Company, Mobile Attribution, Marketing Analytics, Mobile Measurement, and Deep Linking.
+overview: 'AppsFlyer publishes 40 API contracts, indexed on the [APIs.io](https://apis.io/) network as 68 APIs, including Account connections API, Account Integration API, Account splits API, and 65 more. Tagged areas include Company, Mobile Attribution, Marketing Analytics, Mobile Measurement, and Deep Linking.
 
 
   The AppsFlyer catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AppsFlyer''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 75 more developer resources.'
+  AppsFlyer''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 81 more developer resources.'
 plans:
-- name: Appsflyer Plans Pricing
+- name: AppsFlyer Plans Pricing
   plan_count: 3
   slug: appsflyer-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 11
-  name: Appsflyer Rate Limits
+  name: AppsFlyer Rate Limits
   slug: appsflyer-rate-limits
 rules:
 - authorship: generated
@@ -1424,34 +1458,57 @@ rules:
   slug: appsflyer-rules
 score:
   band: exemplar
-  composite: 72.9
+  composite: 71.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 67.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.81
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 18.2
-    contract_quality: 60.5
+    contract_quality: 59.3
     developer_ergonomics: 63.7
-    discoverability: 89.3
-    operational_transparency: 84.2
+    discoverability: 90.0
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 71.8
   provenance:
     conformance: derived
     contracts:
       callable: 99.0
       derived: 0
-      marker_coverage: 31.3
+      marker_coverage: 0.0
       total: 96
     mcp: first-party
     skills: derived
@@ -1469,8 +1526,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1478,19 +1535,19 @@ score:
 screenshot: https://apis.io/screenshots/appsflyer/appsflyer-2026-08-07T161507.png
 security:
 - kind: authentication
-  name: Appsflyer Authentication
+  name: AppsFlyer Authentication
   slug: appsflyer-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Appsflyer Domain Security
+  name: AppsFlyer Domain Security
   slug: appsflyer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Appsflyer Vulnerability Disclosure
+  name: AppsFlyer Vulnerability Disclosure
   slug: appsflyer-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Appsflyer Trust Center
+  name: AppsFlyer Trust Center
   slug: appsflyer-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, ISO 27032, ISO 27701, CSA STAR, TrustArc Enterprise Privacy Certification, PRIVO (GDPR + COPPA), EU-US Data Privacy Framework
 skill_count: 9

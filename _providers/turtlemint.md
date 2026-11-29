@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 4.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST APIs for embedded insurance distribution — lookups/master data, quotes, proposals and payments — built to OpenAPI 3.0 (Swagger), secured with Bearer access tokens, and testable in a sandbox "Deve
@@ -141,6 +145,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/turtlemint-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/turtlemint/terms/turtlemint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/turtlemint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/turtlemint/privacy/turtlemint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/turtlemint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/turtlemint/eligibility/turtlemint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/turtlemint-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/turtlemint/data-license/turtlemint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/turtlemint-data-license.yml
 created: '2026-07-17'
 description: 'Turtlemint is an Indian insurtech that sells and services insurance (health, motor, life) and financial products to consumers and, through its advisor platform TurtlemintPro, to a large network of point-of-sale agents. Its B2B arm, Turtlefin, productizes that stack as embedded-insurance technology: the OneAPI platform exposes REST APIs (OpenAPI 3.0 / Swagger) for lookups/master data, quotes, proposals and payments so that banks, fintechs and e-commerce partners can embed insurance purchase into their own journeys, alongside the white-labeled DigitalCore platform and a sales-certification LMS.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/turtlemint.png
@@ -156,32 +180,43 @@ network: true
 overview: 'Turtlemint is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurtech, Insurance, Embedded Insurance, and Insurance Distribution.
 
 
-  Turtlemint''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 14 more developer resources.'
-random_paper: 8
+  Turtlemint''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 18 more developer resources.'
+random_paper: 20
 score:
   band: thin
-  composite: 31.2
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    base: 31.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.56
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - india
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 29.1
+  previous_composite: 31.6
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -190,9 +225,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

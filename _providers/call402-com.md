@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Call402 Com Agentic Access
+  name: x402 Agent Services Agentic Access
   operation_count: 21
   slug: call402-com-agentic-access
   summary_line: 21 operations · 18 acting
@@ -84,6 +88,7 @@ apis:
   slug: call402-com-hash-tools-api
 - baseURL: https://call402.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from x402 Agent Services — 1 operation(s) for health.
   name: x402 Agent Services Health API
   slug: call402-com-health-api
@@ -104,6 +109,7 @@ apis:
   slug: call402-com-phone-lookup-api
 - baseURL: https://call402.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pricing API from x402 Agent Services — 1 operation(s) for pricing.
   name: x402 Agent Services Pricing API
   slug: call402-com-pricing-api
@@ -124,6 +130,7 @@ apis:
   slug: call402-com-ssl-check-api
 - baseURL: https://call402.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from x402 Agent Services — 1 operation(s) for stats.
   name: x402 Agent Services Stats API
   slug: call402-com-stats-api
@@ -219,7 +226,7 @@ modified: '2026-11-03'
 name: x402 Agent Services
 nav: Providers
 network: true
-overview: 'x402 Agent Services publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Jobs API, Dex Quote API, Domain Lookup API, and 18 more. Tagged areas include Artificial Intelligence, Payments, Cryptocurrency, Data, and Services.
+overview: 'x402 Agent Services publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Agent Jobs API, Dex Quote API, Domain Lookup API, and 18 more. Tagged areas include Artificial Intelligence, Payments, Cryptocurrency, Data, and Services.
 
 
   The x402 Agent Services catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -227,10 +234,10 @@ overview: 'x402 Agent Services publishes 21 API contracts indexed on the [APIs.i
 
   x402 Agent Services'' developer surface includes pricing and 11 more developer resources.'
 plans:
-- name: Call402 Com Plans Pricing
+- name: x402 Agent Services Plans Pricing
   plan_count: 1
   slug: call402-com-plans-pricing
-random_paper: 14
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -246,21 +253,46 @@ rules:
   slug: call402-com-rules
 score:
   band: emerging
-  composite: 24.2
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.3
+      facet: regulatory
+      mean: 19.5
+      score: 4.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.82
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 47.5
     catalog_earned_first_party: 8.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 48.1
+    contract_quality: 54.3
     developer_ergonomics: 0.0
-    discoverability: 62.5
+    discoverability: 69.6
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 24.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -275,16 +307,16 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Call402 Com Domain Security
+  name: x402 Agent Services Domain Security
   slug: call402-com-domain-security
   summary_line: TLSv1.3
 slug: call402-com

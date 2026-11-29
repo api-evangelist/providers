@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.4
-  scored_at: '2026-11-06'
+  score: 16.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public GraphQL API over DSCVR's SocialFi graph. Query users (by id or username), portals (by id or slug), content (posts and comments), on-chain wallets, reactions, and unpack Frame messages. Currentl
@@ -174,10 +178,21 @@ overview: 'DSCVR is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   DSCVR''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, CLI, and 18 more developer resources.'
-random_paper: 18
+random_paper: 0
 score:
   band: thin
-  composite: 33.3
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 34.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.5
   coverage:
     artifact_dirs: 21
     catalog_earned: 37.0
@@ -185,15 +200,15 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 5.3
     contract_governance: 4.5
-    contract_quality: 29.8
+    contract_quality: 34.1
     developer_ergonomics: 80.4
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 32.0
+    operational_transparency: 4.8
+  previous_composite: 33.5
   provenance:
     conformance: derived
     mcp: derived
@@ -203,9 +218,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -214,11 +229,11 @@ score:
 screenshot: https://apis.io/screenshots/dscvr/dscvr-2026-07-25T212432.png
 security:
 - kind: authentication
-  name: Dscvr Authentication
+  name: DSCVR Authentication
   slug: dscvr-authentication
   summary_line: none · 1 scheme
 - kind: domain-security
-  name: Dscvr Domain Security
+  name: DSCVR Domain Security
   slug: dscvr-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3
@@ -238,7 +253,7 @@ tags:
 - Blockchain
 - Solana
 - Internet Computer
-- SocialFi
+- Social FI
 - Social Graph
 - Developer Platform
 website: https://dscvr.one

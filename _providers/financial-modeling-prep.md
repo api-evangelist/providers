@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: partial
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-11-06'
+  score: 49.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,51 +60,101 @@ apis:
   baseurl_source: declared
   description: The Balance Sheet Statement API from Financial Modeling Prep — 1 operation(s) for balance sheet statement.
   name: Financial Modeling Prep Balance Sheet Statement API
+  phrasing_intents:
+  - id: getBalanceSheet
+    intent: Get a company's balance sheet
+    question: What are a company's assets, liabilities and equity over time?
+  phrasing_ops: 1
   slug: financial-modeling-prep-balance-sheet-statement-api
 - baseURL: https://financialmodelingprep.com/stable
   baseurl_source: declared
   description: The Cash Flow Statement API from Financial Modeling Prep — 1 operation(s) for cash flow statement.
   name: Financial Modeling Prep Cash Flow Statement API
+  phrasing_intents:
+  - id: getCashFlowStatement
+    intent: Get a company's cash flow statement
+    question: What were Apple's cash flows from operating, investing and financing activities last year?
+  phrasing_ops: 1
   slug: financial-modeling-prep-cash-flow-statement-api
 - baseURL: https://financialmodelingprep.com/stable
   baseurl_source: declared
   description: The Historical Price Full API from Financial Modeling Prep — 1 operation(s) for historical price full.
   name: Financial Modeling Prep Historical Price Full API
+  phrasing_intents:
+  - id: getHistoricalPrice
+    intent: Get a stock's historical daily prices
+    question: What were the daily open, high, low and close prices for a stock last year?
+  phrasing_ops: 1
   slug: financial-modeling-prep-historical-price-full-api
 - baseURL: https://financialmodelingprep.com/stable
   baseurl_source: declared
   description: The Income Statement API from Financial Modeling Prep — 1 operation(s) for income statement.
   name: Financial Modeling Prep Income Statement API
+  phrasing_intents:
+  - id: getIncomeStatement
+    intent: Get a company's income statement
+    question: What were Apple's revenues and net income over the last few years?
+  phrasing_ops: 1
   slug: financial-modeling-prep-income-statement-api
 - baseURL: https://financialmodelingprep.com/stable
   baseurl_source: declared
   description: The Insider Trading API from Financial Modeling Prep — 1 operation(s) for insider trading.
   name: Financial Modeling Prep Insider Trading API
+  phrasing_intents:
+  - id: getInsiderTrading
+    intent: Get insider transactions
+    question: Who is buying or selling shares in a company?
+  phrasing_ops: 1
   slug: financial-modeling-prep-insider-trading-api
 - baseURL: https://financialmodelingprep.com/stable
   baseurl_source: declared
   description: The Profile API from Financial Modeling Prep — 1 operation(s) for profile.
   name: Financial Modeling Prep Profile API
+  phrasing_intents:
+  - id: getCompanyProfile
+    intent: Get a company's profile
+    question: What is the full company profile for a stock ticker?
+  phrasing_ops: 1
   slug: financial-modeling-prep-profile-api
 - baseURL: https://financialmodelingprep.com/stable
   baseurl_source: declared
   description: The Quote API from Financial Modeling Prep — 1 operation(s) for quote.
   name: Financial Modeling Prep Quote API
+  phrasing_intents:
+  - id: getQuote
+    intent: Get the latest price for a stock
+    question: What is the current price of a stock?
+  phrasing_ops: 1
   slug: financial-modeling-prep-quote-api
 - baseURL: https://financialmodelingprep.com/stable
   baseurl_source: declared
   description: The Ratios API from Financial Modeling Prep — 1 operation(s) for ratios.
   name: Financial Modeling Prep Ratios API
+  phrasing_intents:
+  - id: getFinancialRatios
+    intent: Get a company's financial ratios
+    question: What is the P/E, P/B and ROE of a company?
+  phrasing_ops: 1
   slug: financial-modeling-prep-ratios-api
 - baseURL: https://financialmodelingprep.com/stable
   baseurl_source: declared
   description: The Search API from Financial Modeling Prep — 1 operation(s) for search.
   name: Financial Modeling Prep Search API
+  phrasing_intents:
+  - id: searchSymbols
+    intent: Search ticker symbols
+    question: How do I find the ticker symbol for a company by name?
+  phrasing_ops: 1
   slug: financial-modeling-prep-search-api
 - baseURL: https://financialmodelingprep.com/stable
   baseurl_source: declared
   description: The Stock API from Financial Modeling Prep — 1 operation(s) for stock.
   name: Financial Modeling Prep Stock API
+  phrasing_intents:
+  - id: listStocks
+    intent: List all available stock symbols
+    question: Which stock symbols are available to query?
+  phrasing_ops: 1
   slug: financial-modeling-prep-stock-api
 artifact_total: 60
 asyncapis:
@@ -196,6 +250,11 @@ collections:
   name: Financial Modeling Prep API
   slug: open-financialmodelingprep
 common:
+- group: other
+  href: https://artifacts.apis.io/financial-modeling-prep/capabilities/financial-modeling-prep-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/financial-modeling-prep-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/financial-modeling-prep/rules/financial-modeling-prep-rules.yml
   title: ''
@@ -419,6 +478,31 @@ common:
   title: ''
   type: TrustCenter
   url: https://trust.financialmodelingprep.com/
+- group: agent
+  href: https://artifacts.apis.io/financial-modeling-prep/mcp/financial-modeling-prep-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/financial-modeling-prep-hosted-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/financial-modeling-prep/terms/financial-modeling-prep-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/financial-modeling-prep-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/financial-modeling-prep/privacy/financial-modeling-prep-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/financial-modeling-prep-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/financial-modeling-prep/eligibility/financial-modeling-prep-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/financial-modeling-prep-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/financial-modeling-prep/data-license/financial-modeling-prep-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/financial-modeling-prep-data-license.yml
 coverage:
   checked: '2026-11-04'
   detail: API spec endpoints require authentication, returning 401/403 for OpenAPI files.
@@ -465,13 +549,13 @@ modified: '2026-07-22'
 name: Financial Modeling Prep
 nav: Providers
 network: true
-overview: 'Financial Modeling Prep publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance Sheet Statement API, Cash Flow Statement API, Historical Price Full API, and 7 more. Tagged areas include Financial Data, Market Data, Stocks, Quotes, and Fundamentals.
+overview: 'Financial Modeling Prep publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Balance Sheet Statement API, Cash Flow Statement API, Historical Price Full API, and 7 more. Tagged areas include Financial Data, Market Data, Stocks, Quotes, and Fundamentals.
 
 
   The Financial Modeling Prep catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Financial Modeling Prep''s developer surface includes sandbox, authentication, documentation, support, getting-started guide, signup flow, pricing, and 42 more developer resources.'
+  Financial Modeling Prep''s developer surface includes sandbox, authentication, documentation, support, getting-started guide, signup flow, pricing, and 48 more developer resources.'
 plans:
 - name: Financial Modeling Prep Plans Pricing
   plan_count: 4
@@ -479,7 +563,7 @@ plans:
 - name: Financial Modeling Prep Price Estimates
   plan_count: 0
   slug: financial-modeling-prep-price-estimates
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 4
   name: Financial Modeling Prep Rate Limits
@@ -511,23 +595,34 @@ rules:
   slug: financial-modeling-prep-rules
 score:
   band: exemplar
-  composite: 69.5
+  composite: 69.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.08
+      facet: regulatory
+      mean: 20.6
+      score: 27.8
+      weight: 0.15
+    base: 68.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.42
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 86.2
     catalog_earned_first_party: 24.0
     catalog_gap: 28.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.2
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 93.6
     contract_governance: 22.0
-    contract_quality: 62.7
-    developer_ergonomics: 68.3
-    discoverability: 73.2
-    operational_transparency: 73.7
-  previous_composite: 63.3
+    contract_quality: 64.5
+    developer_ergonomics: 71.9
+    discoverability: 75.0
+    operational_transparency: 69.0
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -536,17 +631,17 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 16
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 27.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

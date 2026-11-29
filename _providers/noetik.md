@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/noetik-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/noetik/terms/noetik-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/noetik-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/noetik/eligibility/noetik-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/noetik-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/noetik/data-license/noetik-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/noetik-data-license.yml
 created: '2026-07-17'
 description: Noetik is an AI-native biotechnology company headquartered in South San Francisco, California, focused on discovering and developing cancer therapies with machine learning. The company has assembled one of the largest multimodal tumor datasets and trained foundation models (including its OCTO world model for cancer biology) to represent tumor microenvironments and simulate spatial biology with virtual cells. Its platform spans human data generation, foundation models, and therapeutic applications aimed at enriching clinical trials, repositioning drugs to the right patient populations, and discovering novel oncology targets. Noetik is backed by DCVC. As of this profile the company publishes no public API, developer portal, SDKs, or API documentation; this record captures its public web and organizational surface for the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/noetik.png
@@ -76,13 +95,24 @@ network: true
 overview: 'Noetik is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Biotechnology, and Healthcare.
 
 
-  Noetik''s developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 2
+  Noetik''s developer surface includes engineering blog and 8 more developer resources.'
+random_paper: 0
 score:
   band: minimal
-  composite: 7.0
+  composite: 7.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 12.1
+      score: 2.9
+      weight: 0.15
+    base: 9.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.94
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,12 +120,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -103,15 +133,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 7.0
+  previous_composite: 7.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

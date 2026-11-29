@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.console.tessell.com
@@ -870,6 +874,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/tessell/privacy/tessell-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tessell-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tessell/compliance/tessell-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tessell-compliance.yml
 created: '2026-07-17'
 description: Tessell is a multi-cloud database-as-a-service (DBaaS) platform that runs Oracle, SQL Server, PostgreSQL, MySQL, MongoDB, Milvus, and Apache Kafka inside a customer's own AWS, Azure, or GCP account, under the customer's encryption keys and network policies. The platform is API-first — everything available in the Tessell console is also available through its REST API and Terraform provider — covering database provisioning, availability machines (backup/recovery), Dataflix data access, governance, security profiles, monitoring, and metering across engines and clouds.
 finops:
@@ -886,18 +900,18 @@ modified: '2026-09-16'
 name: Tessell
 nav: Providers
 network: true
-overview: 'Tessell publishes 82 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity Center API, Ad Domain API, Ad Domain Governance API, and 79 more. Tagged areas include Database, Database-as-a-Service, Multi-Cloud, Oracle, and PostgreSQL.
+overview: 'Tessell publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 82 APIs, including Activity Center API, Ad Domain API, Ad Domain Governance API, and 79 more. Tagged areas include Database, Database-as-a-Service, Multi-Cloud, Oracle, and PostgreSQL.
 
 
   The Tessell catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Tessell''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 30 more developer resources.'
+  Tessell''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 32 more developer resources.'
 plans:
 - name: Tessell Plans Pricing
   plan_count: 1
   slug: tessell-plans-pricing
-random_paper: 20
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -912,24 +926,41 @@ rules:
     warn: 11
   slug: tessell-rules
 score:
-  band: strong
-  composite: 54.8
+  band: developing
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 47.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.77
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 53.3
+    contract_quality: 54.2
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 50.9
+    operational_transparency: 16.7
+  previous_composite: 52.8
   provenance:
     conformance: derived
     contracts:
@@ -944,9 +975,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

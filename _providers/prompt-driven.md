@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.6
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -119,6 +123,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/prompt-driven-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/prompt-driven/terms/prompt-driven-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prompt-driven-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prompt-driven/privacy/prompt-driven-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prompt-driven-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prompt-driven/eligibility/prompt-driven-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prompt-driven-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/prompt-driven/data-license/prompt-driven-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/prompt-driven-data-license.yml
 created: '2026-07-17'
 description: Prompt Driven (PDD) is the company behind Prompt-Driven Development, a prompt-native programming system in which .prompt files are the human-authored source language and traditional code (Python, TypeScript, Go, and others) is generated as an artifact. PDD ships as a single open-source Python CLI, pdd-cli, plus a local web interface, and offers agentic commands that implement GitHub issues automatically through a Define -> Generate -> Verify -> Test -> Update cycle. Positioned as "The Last Programming Language," the project is MIT-licensed, maintained by Greg Tanaka, and backed by 500 Global. It is a developer tool rather than a hosted API — there is no public REST/GraphQL API, OpenAPI spec, or MCP server; the developer surface is the CLI and its GitHub repository.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/prompt-driven.png
@@ -130,13 +154,29 @@ network: true
 overview: 'Prompt Driven is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Artificial Intelligence, Code Generation, and Developer Experience.
 
 
-  Prompt Driven''s developer surface includes documentation, support, CLI, changelog, and 14 more developer resources.'
-random_paper: 23
+  Prompt Driven''s developer surface includes documentation, support, CLI, changelog, and 18 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 20.7
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    - against: base
+      contribution: 3.03
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    base: 19.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.55
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -144,16 +184,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 55.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 20.7
+  previous_composite: 21.6
   provenance:
     skills: first-party
   regulatory:
@@ -161,9 +201,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -173,6 +177,16 @@ common:
   title: ''
   type: LlmsText
   url: https://traefik.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/traefik-mesh/terms/traefik-mesh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/traefik-mesh-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/traefik-mesh/data-license/traefik-mesh-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/traefik-mesh-data-license.yml
 created: '2026-05-03'
 description: 'Traefik Mesh (formerly Maesh) is a lightweight, non-invasive service mesh built on top of Traefik Proxy for Kubernetes. It provides automatic traffic management, observability, and security for microservices without requiring sidecar containers. Traefik Mesh is compliant with the Service Mesh Interface (SMI) specification and supports HTTP, TCP, and UDP traffic modes, traffic splitting, access control via TrafficTarget, rate limiting, circuit breaking, and retries. The project is effectively dormant: the last released version is v1.4.8 (2022-08-19), and commit activity since then has been limited to CI and documentation maintenance. The GitHub repository is not formally archived as of this profile date and there is no official deprecation banner on the project''s README or documentation site, but the lack of feature releases for nearly four years and the absence of an SMI-compatible successor inside Traefik Labs'' product line (Traefik Hub is positioned as Kubernetes-native
   API management, not a service mesh) make this an unmaintained project for practical purposes.'
@@ -226,14 +240,14 @@ modified: '2026-05-23'
 name: Traefik Mesh
 nav: Providers
 network: true
-overview: 'Traefik Mesh publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Configuration API, Status API, and Topology API. Tagged areas include Kubernetes, Service Mesh, Open Source, SMI, and Traffic Management.
+overview: 'Traefik Mesh publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Configuration API, Status API, and Topology API. Tagged areas include Kubernetes, Service Mesh, Open Source, SMI, and Traffic Management.
 
 
   The Traefik Mesh catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Traefik Mesh''s developer surface includes documentation, engineering blog, release notes, changelog, and 18 more developer resources.'
-random_paper: 16
+  Traefik Mesh''s developer surface includes documentation, engineering blog, release notes, changelog, and 20 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -259,9 +273,20 @@ rules:
   slug: traefik-mesh-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 33.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.14
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 61.8
     catalog_earned_first_party: 0.0
     catalog_gap: 38.3
@@ -269,13 +294,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 13.0
     contract_governance: 23.5
-    contract_quality: 53.7
+    contract_quality: 60.5
     developer_ergonomics: 16.7
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 28.7
+    operational_transparency: 19.0
+  previous_composite: 32.1
   provenance:
     agentic_access: derived
     contracts:
@@ -288,9 +313,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

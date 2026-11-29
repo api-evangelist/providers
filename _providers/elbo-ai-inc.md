@@ -20,32 +20,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.6
-  scored_at: '2026-11-06'
+  score: 44.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 6
   human_in_the_loop: 0
-  name: Elbo Ai Inc Agentic Access
-  operation_count: 7
+  name: Puppetry Agentic Access
+  operation_count: 11
   slug: elbo-ai-inc-agentic-access
-  summary_line: 7 operations · 4 acting
-api_count: 2
+  summary_line: 11 operations · 6 acting
+api_count: 1
 apis:
 - baseURL: https://www.puppetry.com/api/v1
   baseurl_source: declared
@@ -72,7 +76,12 @@ apis:
   description: The Voices API from ELBO AI, INC — 1 operation(s) for voices.
   name: ELBO AI, INC Voices API
   slug: elbo-ai-inc-voices-api
-artifact_total: 18
+- baseURL: https://www.puppetry.com
+  baseurl_source: declared
+  description: The Puppets API from Puppetry — 2 operation(s) for puppets.
+  name: Puppetry Puppets API
+  slug: elbo-ai-inc-puppets-api
+artifact_total: 19
 collections:
 - collection_type: open
   name: Puppetry Developer API Beta Audio Uploads API
@@ -237,6 +246,31 @@ common:
   title: ''
   type: Changelog
   url: changelog/elbo-ai-inc-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/elbo-ai-inc/terms/elbo-ai-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elbo-ai-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elbo-ai-inc/privacy/elbo-ai-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elbo-ai-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elbo-ai-inc/eligibility/elbo-ai-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elbo-ai-inc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elbo-ai-inc/ai-preferences/elbo-ai-inc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elbo-ai-inc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/elbo-ai-inc/data-license/elbo-ai-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elbo-ai-inc-data-license.yml
 created: '2026-07-17'
 description: 'ELBO AI, INC operates Puppetry (puppetry.com), an AI video-creation platform that turns any portrait photo into a realistic lip-synced talking-head video. Users upload an image, provide a script or audio, pick from 500+ AI voices across 65+ languages, and Puppetry renders a video in minutes — with voice cloning, AI Stories multi-scene storytelling, caption studio, and cartoon/object animation. Beyond the studio web and iOS apps and a Canva integration, Puppetry ships a Developer API beta (Studio plan) for agents and app integrations: a Puppetry Voice API (list voices + TTS), hosted audio uploads with signed URLs, and credit-backed text-to-video and audio-to-video jobs with idempotent creation and job-and-poll status. It publishes an OpenAPI 3.1 spec, an official TypeScript SDK, an MCP server, llms.txt, and an ai-plugin.json manifest. Founded by ex-Google/Microsoft/Apple/Amazon engineers; backed by 500 Global.'
 image: https://www.puppetry.com/puppetry-logo.png
@@ -249,14 +283,14 @@ modified: '2026-07-19'
 name: Puppetry
 nav: Providers
 network: true
-overview: 'Puppetry publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including ELBO AI, INC Audio Uploads API, ELBO AI, INC Text to Speech API, ELBO AI, INC Usage API, and 2 more. Tagged areas include Company, Artificial Intelligence, Video, Text-to-Speech, and Voice.
+overview: 'Puppetry publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including ELBO AI, INC Audio Uploads API, ELBO AI, INC Text to Speech API, ELBO AI, INC Usage API, and 3 more. Tagged areas include Company, Artificial Intelligence, Video, Text-to-Speech, and Voice.
 
 
   The Puppetry catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Puppetry''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, support, pricing, and 25 more developer resources.'
-random_paper: 16
+  Puppetry''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, support, pricing, and 30 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -272,30 +306,53 @@ rules:
   slug: elbo-ai-inc-rules
 score:
   band: developing
-  composite: 50.5
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.28
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 56.6
+    contract_quality: 61.7
     developer_ergonomics: 66.1
     discoverability: 71.7
-    operational_transparency: 15.8
-  previous_composite: 49.8
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
+      marker_coverage: 0.0
       total: 12
     mcp: first-party
     skills: derived
@@ -304,21 +361,21 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/elbo-ai-inc/elbo-ai-inc-2026-07-25T213052.png
 security:
 - kind: authentication
-  name: Elbo Ai Inc Authentication
+  name: Puppetry Authentication
   slug: elbo-ai-inc-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Elbo Ai Inc Domain Security
+  name: Puppetry Domain Security
   slug: elbo-ai-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.1
-  scored_at: '2026-11-06'
+  score: 42.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: 5Dollarfootballapi Agentic Access
+  name: 5DollarFootballAPI Agentic Access
   operation_count: 15
   slug: 5dollarfootballapi-agentic-access
   summary_line: 15 operations
@@ -86,12 +90,7 @@ apis:
   description: Clubs and national teams, plus their fixture history.
   name: 5DollarFootballAPI Teams API
   slug: 5dollarfootballapi-teams-api
-- baseURL: https://api.5dollarfootballapi.com/v1
-  baseurl_source: declared
-  description: The bookmakers quoted by the odds endpoints.
-  name: 5DollarFootballAPI Bookmakers API
-  slug: 5dollarfootballapi-bookmakers-api
-artifact_total: 18
+artifact_total: 17
 common:
 - group: agent
   href: https://artifacts.apis.io/5dollarfootballapi/agentic-access/5dollarfootballapi-agentic-access.yml
@@ -243,12 +242,37 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://5dollarfootballapi.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/5dollarfootballapi/terms/5dollarfootballapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/5dollarfootballapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/5dollarfootballapi/privacy/5dollarfootballapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/5dollarfootballapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/5dollarfootballapi/eligibility/5dollarfootballapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/5dollarfootballapi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/5dollarfootballapi/ai-preferences/5dollarfootballapi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/5dollarfootballapi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/5dollarfootballapi/data-license/5dollarfootballapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/5dollarfootballapi-data-license.yml
 created: '2026-08-19'
 description: A read‑only REST football (soccer) data API offering comprehensive live scores, detailed fixtures, league standings, team and player statistics, match events, corner and card data, as well as bookmaker odds and a status endpoint. It provides fifteen operations across seven tags, hosted on a versioned API under bearer‑token or API‑key authentication, priced affordably at $5 per month for developers seeking reliable sports data.
 finops:
 - has_sources: true
   method: derived
-  name: 5Dollarfootballapi Finops
+  name: 5DollarFootballAPI Finops
   primary_unit: ''
   service_category: ''
   slug: 5dollarfootballapi-finops
@@ -268,21 +292,21 @@ modified: '2026-10-06'
 name: 5DollarFootballAPI
 nav: Providers
 network: true
-overview: '5DollarFootballAPI publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bookmakers API, Countries API, Fixtures API, and 5 more. Tagged areas include Football, Soccer, Sports, Sports Data, and Live Scores.
+overview: '5DollarFootballAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Bookmakers API, Countries API, Fixtures API, and 4 more. Tagged areas include Football, Soccer, Sports, Sports Data, and Live Scores.
 
 
   The 5DollarFootballAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  5DollarFootballAPI''s developer surface includes changelog, authentication, engineering blog, documentation, API reference, pricing, signup flow, and 26 more developer resources.'
+  5DollarFootballAPI''s developer surface includes changelog, authentication, engineering blog, documentation, API reference, pricing, signup flow, and 31 more developer resources.'
 plans:
-- name: 5Dollarfootballapi Plans Pricing
+- name: 5DollarFootballAPI Plans Pricing
   plan_count: 6
   slug: 5dollarfootballapi-plans-pricing
-- name: 5Dollarfootballapi Price Estimates
+- name: 5DollarFootballAPI Price Estimates
   plan_count: 0
   slug: 5dollarfootballapi-price-estimates
-random_paper: 8
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -298,23 +322,34 @@ rules:
   slug: 5dollarfootballapi-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 63.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 60.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.08
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 65.2
     catalog_earned_first_party: 12.0
     catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
-    access_clarity: 80.3
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 64.2
+    contract_quality: 72.1
     developer_ergonomics: 40.5
-    discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 58.0
+    discoverability: 91.1
+    operational_transparency: 42.9
+  previous_composite: 63.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -329,9 +364,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -340,15 +375,15 @@ score:
 screenshot: https://apis.io/screenshots/5dollarfootballapi/5dollarfootballapi-2026-09-02T144104.png
 security:
 - kind: authentication
-  name: 5Dollarfootballapi Authentication
+  name: 5DollarFootballAPI Authentication
   slug: 5dollarfootballapi-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: 5Dollarfootballapi Domain Security
+  name: 5DollarFootballAPI Domain Security
   slug: 5dollarfootballapi-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: 5Dollarfootballapi Vulnerability Disclosure
+  name: 5DollarFootballAPI Vulnerability Disclosure
   slug: 5dollarfootballapi-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: 5dollarfootballapi

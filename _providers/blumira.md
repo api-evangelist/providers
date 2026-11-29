@@ -21,54 +21,120 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
-  human_in_the_loop: 18
+  human_in_the_loop: 2
   name: Blumira Agentic Access
   operation_count: 59
   slug: blumira-agentic-access
-  summary_line: 59 operations · 18 acting · 18 human-in-the-loop
+  summary_line: 59 operations · 18 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.blumira.com
   baseurl_source: declared
   description: The Health API from Blumira — 1 operation(s) for health.
   name: Blumira Health API
+  phrasing_intents:
+  - id: api.controller.health.search
+    intent: Check the API health endpoint
+    question: Is the Blumira API up and responding?
+  phrasing_ops: 1
   slug: blumira-health-api
 - baseURL: https://api.blumira.com
   baseurl_source: declared
   description: The Msp API from Blumira — 26 operation(s) for msp.
   name: Blumira Msp API
+  phrasing_intents:
+  - id: api.controller.msp.get_accounts
+    intent: List my MSP sub-accounts
+    question: Which sub-accounts belong to my MSP?
+  - id: api.controller.msp.get_accounts_findings
+    intent: List findings across all sub-accounts
+    question: What findings exist across all my managed accounts?
+  - id: api.controller.msp.get
+    intent: Get one MSP sub-account
+    question: What details are stored for a single managed account?
+  - id: api.controller.msp.get_account_agent_action
+    intent: Check a dispatched agent command
+    question: Has the agent responded to a command I dispatched?
+  - id: api.controller.msp.get_account_agents_devices
+    intent: List agents and devices for a sub-account
+    question: Which endpoints are agents reporting for one managed account?
+  - id: api.controller.msp.get_agents_device
+    intent: Get one agent device
+    question: What is the status of a specific agent device?
+  - id: api.controller.msp.dispatch_account_agent_action
+    intent: Send a command to an agent device
+    question: How do I isolate a device that might be compromised?
+  - id: api.controller.msp.get_account_agents_keys
+    intent: List agent keys for a sub-account
+    question: What agent keys are registered for a managed account?
+  phrasing_ops: 30
   slug: blumira-msp-api
 - baseURL: https://api.blumira.com
   baseurl_source: declared
   description: The Org API from Blumira — 23 operation(s) for org.
   name: Blumira Org API
+  phrasing_intents:
+  - id: api.controller.direct_org.get_action_catalog
+    intent: List response actions available to agents
+    question: Which response actions can I dispatch to agents in my organization?
+  - id: api.controller.direct_org.get_action_status
+    intent: Check the status of a dispatched agent action
+    question: Has the action I dispatched to an agent finished yet?
+  - id: api.controller.direct_org.get_agents_devices
+    intent: List or search agent devices
+    question: Which endpoints are my agents running on?
+  - id: api.controller.direct_org.get_agents_device
+    intent: Get an agent device by ID
+    question: What is the status of one specific agent device?
+  - id: api.controller.direct_org.dispatch_action_endpoint
+    intent: Dispatch a response action to an agent
+    question: How do I isolate an endpoint that is compromised?
+  - id: api.controller.direct_org.get_agents_keys
+    intent: List or search agent keys
+    question: What agent keys have been issued to endpoints in my organization?
+  - id: api.controller.direct_org.get_agents_key
+    intent: Get an agent key by ID
+    question: What is the status of one specific agent key?
+  - id: api.controller.direct_org.get_detection_rules_by_org
+    intent: List detection rules for the organization
+    question: Which detection rules are configured for my organization?
+  phrasing_ops: 27
   slug: blumira-org-api
 - baseURL: https://api.blumira.com
   baseurl_source: declared
   description: The Resolutions API from Blumira — 1 operation(s) for resolutions.
   name: Blumira Resolutions API
+  phrasing_intents:
+  - id: api.controller.resolutions.get_resolutions
+    intent: List resolution options for findings
+    question: What resolution options exist for a finding?
+  phrasing_ops: 1
   slug: blumira-resolutions-api
-artifact_total: 18
+artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/blumira/capabilities/blumira-capability-edges.yml
@@ -227,6 +293,26 @@ common:
   title: ''
   type: Pricing
   url: https://www.blumira.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/blumira/terms/blumira-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blumira-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blumira/privacy/blumira-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blumira-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blumira/eligibility/blumira-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blumira-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/blumira/data-license/blumira-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blumira-data-license.yml
 created: '2026-09-29'
 description: Blumira provides a security operations platform that helps IT teams detect, investigate, and respond to threats across cloud, on‑premise, and hybrid environments. It offers features such as automated alerting, evidence‑rich case management, integrations with major cloud providers, and a developer‑friendly API for ingesting logs, managing detections, and automating response actions. The platform aims to simplify security operations while delivering comprehensive visibility and compliance reporting.
 finops:
@@ -251,6 +337,12 @@ json_schemas:
 - name: response_finding_evidence
   property_count: 5
   slug: blumira-response-finding-evidence
+- name: response_health
+  property_count: 2
+  slug: blumira-response-health
+- name: response_resolutions
+  property_count: 0
+  slug: blumira-response-resolutions
 - name: webhook_endpoint_create_record
   property_count: 8
   slug: blumira-webhook-endpoint-create-record
@@ -267,18 +359,18 @@ modified: '2026-09-29'
 name: Blumira
 nav: Providers
 network: true
-overview: 'Blumira publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Msp API, Org API, and 1 more. Tagged areas include Company, Security, Software-as-a-Service, Cloud, and IT.
+overview: 'Blumira publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Health API, Msp API, Org API, and 1 more. Tagged areas include Company, Security, Software-as-a-Service, Cloud, and IT.
 
 
   The Blumira catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Blumira''s developer surface includes changelog, getting-started guide, authentication, documentation, support, engineering blog, pricing, and 27 more developer resources.'
+  Blumira''s developer surface includes changelog, getting-started guide, authentication, documentation, support, engineering blog, pricing, and 31 more developer resources.'
 plans:
 - name: Blumira Plans Pricing
   plan_count: 3
   slug: blumira-plans-pricing
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -293,24 +385,41 @@ rules:
     warn: 2
   slug: blumira-rules
 score:
-  band: developing
-  composite: 51.7
+  band: strong
+  composite: 61.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.49
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 59.6
-    developer_ergonomics: 33.3
-    discoverability: 67.0
-    operational_transparency: 31.6
-  previous_composite: 61.6
+    contract_quality: 71.4
+    developer_ergonomics: 47.6
+    discoverability: 78.6
+    operational_transparency: 42.9
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -325,13 +434,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 security:
 - kind: authentication
   name: Blumira Authentication

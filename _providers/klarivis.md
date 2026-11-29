@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -127,6 +131,16 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/klarivis-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/klarivis/privacy/klarivis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/klarivis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/klarivis/compliance/klarivis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/klarivis-compliance.yml
 coverage:
   checked: '2026-08-23'
   detail: KlariVis sells a login-only banking analytics dashboard to community banks and credit unions and publishes no developer surface at all — api., docs. and developer.klarivis.com are NXDOMAIN, the WordPress site's own page sitemap lists no API or integrations page, and core-system integration is done by the KlariVis implementation team during onboarding rather than through published credentials.
@@ -152,21 +166,32 @@ network: true
 overview: 'KlariVis is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Banking, Financial Services, Data Analytics, and Business Intelligence.
 
 
-  KlariVis'' developer surface includes support, engineering blog, and 18 more developer resources.'
+  KlariVis'' developer surface includes support, engineering blog, and 20 more developer resources.'
 plans:
-- name: Klarivis Plans Pricing
+- name: KlariVis Plans Pricing
   plan_count: 0
   slug: klarivis-plans-pricing
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Klarivis Rate Limits
+  name: KlariVis Rate Limits
   slug: klarivis-rate-limits
 score:
   band: minimal
-  composite: 10.3
+  composite: 10.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.99
+      facet: regulatory
+      mean: 20.4
+      score: 7.1
+      weight: 0.15
+    base: 12.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.39
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -174,21 +199,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 10.3
+  previous_composite: 10.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -197,15 +223,15 @@ score:
 screenshot: https://apis.io/screenshots/klarivis/klarivis-2026-09-02T150107.png
 security:
 - kind: domain-security
-  name: Klarivis Domain Security
+  name: KlariVis Domain Security
   slug: klarivis-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Klarivis Vulnerability Disclosure
+  name: KlariVis Vulnerability Disclosure
   slug: klarivis-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Klarivis Trust Center
+  name: KlariVis Trust Center
   slug: klarivis-trust-center
   summary_line: SOC 2 Type 2
 slug: klarivis

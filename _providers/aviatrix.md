@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 12.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -148,6 +152,16 @@ common:
   title: ''
   type: Security
   url: https://docs.aviatrix.com/docs/enterprise/9.0/reference/release-notices/psirt-advisories/index.md
+- group: other
+  href: https://artifacts.apis.io/aviatrix/privacy/aviatrix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aviatrix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aviatrix/compliance/aviatrix-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aviatrix-compliance.yml
 created: '2026-07-17'
 description: 'Aviatrix is a cloud network security company whose Cloud Native Security Fabric (CNSF) delivers zero-trust, workload-level network security and runtime protection across AWS, Azure, GCP, OCI, and hybrid/edge environments. The platform - built on the Aviatrix Controller, CoPilot, and gateways - provides the Distributed Cloud Firewall (DCF), east-west segmentation, egress control, intrusion prevention with TLS decryption, and AI-enhanced threat detection under a single multicloud policy framework. Aviatrix is automation-first: its official Terraform provider (4.8M+ downloads) and goaviatrix Go client drive the Controller REST API, and integrations exist for Splunk, SIEM, and Kubernetes. This profile was enriched from Aviatrix''s public developer, docs, and Trust Center surfaces.'
 image: https://aviatrix.ai/images/logo/aviatrix.svg
@@ -163,13 +177,24 @@ network: true
 overview: 'Aviatrix is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud Networking, Cloud Security, Multi-Cloud, and Network Security.
 
 
-  Aviatrix''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 18 more developer resources.'
-random_paper: 8
+  Aviatrix''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 20 more developer resources.'
+random_paper: 14
 score:
   band: thin
-  composite: 37.5
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 34.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.76
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -177,13 +202,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 58.3
-    operational_transparency: 36.8
-  previous_composite: 37.5
+    operational_transparency: 35.7
+  previous_composite: 36.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -199,8 +224,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -1,12 +1,13 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -20,24 +21,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -177,7 +182,7 @@ apis:
   description: The ModifyVerifiedAccessTrustProvider API from Amazon Verified Access — 1 operation(s) for modifyverifiedaccesstrustprovider.
   name: Amazon Verified Access ModifyVerifiedAccessTrustProvider API
   slug: amazon-verified-access-modifyverifiedaccesstrustprovider-api
-artifact_total: 66
+artifact_total: 67
 collections:
 - collection_type: open
   name: Amazon Verified Access AttachVerifiedAccessTrustProvider API
@@ -261,6 +266,77 @@ collections:
   name: Amazon Verified Access
   slug: open-amazon-verified-access
 common:
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-access/rules/amazon-verified-access-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-verified-access-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-access/rules/amazon-verified-access-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-verified-access-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-access/json-ld/amazon-verified-access-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-verified-access-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-access/vocabulary/amazon-verified-access-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-verified-access-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-verified-access/changelog/amazon-verified-access-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-verified-access-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-verified-access/conformance/amazon-verified-access-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-verified-access-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-verified-access/llms/amazon-verified-access-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-verified-access-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-verified-access/well-known/amazon-verified-access-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-verified-access-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-verified-access/well-known/amazon-verified-access-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-verified-access-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-verified-access/hosts/amazon-verified-access-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-verified-access-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-verified-access/vendors/amazon-verified-access-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-verified-access-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: commercial
   href: https://artifacts.apis.io/amazon-verified-access/plans/amazon-verified-access-plans-pricing.yml
   title: ''
@@ -313,10 +389,6 @@ common:
   title: ''
   type: Documentation
   url: https://docs.aws.amazon.com/verified-access/latest/ug/
-- group: start
-  title: ''
-  type: Console
-  url: https://console.aws.amazon.com/verified-access/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -345,14 +417,16 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/aws
-- group: design
+- group: commercial
+  href: https://artifacts.apis.io/amazon-verified-access/terms/amazon-verified-access-terms-of-service.yml
   title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-verified-access/refs/heads/main/rules/amazon-verified-access-spectral-rules.yml
-- group: design
+  type: UsageTerms
+  url: terms/amazon-verified-access-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-verified-access/compliance/amazon-verified-access-compliance.yml
   title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-verified-access/refs/heads/main/vocabulary/amazon-verified-access-vocabulary.yaml
+  type: Attestations
+  url: compliance/amazon-verified-access-compliance.yml
 created: '2026-03-16'
 description: AWS Verified Access provides secure access to corporate applications without requiring a VPN. It evaluates each application request in real time using security signals like identity, device posture, and contextual data to grant granular access only to users who meet the specified requirements.
 examples:
@@ -379,27 +453,39 @@ jsonld:
   property_count: 0
   slug: amazon-verified-access-context
 layout: provider
-modified: '2026-05-19'
+modified: '2026-11-11'
 name: Amazon Verified Access
 nav: Providers
 network: true
 overview: 'Amazon Verified Access is listed with 26 APIs on the [APIs.io](https://apis.io/) network, including AttachVerifiedAccessTrustProvider API, CreateVerifiedAccessEndpoint API, CreateVerifiedAccessGroup API, and 23 more. Tagged areas include Identity and Access Management, Amazon Web Services, Security, and Zero Trust.
 
 
-  The Amazon Verified Access catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Amazon Verified Access catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Amazon Verified Access'' developer surface includes developer portal, documentation, developer console, support, signup flow, and 16 more developer resources.'
+  Amazon Verified Access'' developer surface includes sandbox, changelog, developer portal, documentation, support, signup flow, and 29 more developer resources.'
 plans:
 - name: Amazon Verified Access Plans Pricing
   plan_count: 4
   slug: amazon-verified-access-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
-- limit_count: 5
+- limit_count: 9
   name: Amazon Verified Access Rate Limits
   slug: amazon-verified-access-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 74
+  extends:
+  - spectral:oas
+  name: Amazon Verified Access API Rules
+  rule_count: 33
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-verified-access-rules
 - authorship: generated
   effective_rule_count: 53
   extends:
@@ -413,39 +499,58 @@ rules:
     warn: 8
   slug: amazon-verified-access-spectral-rules
 score:
-  band: developing
-  composite: 51.7
+  band: strong
+  composite: 62.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.84
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 66.3
-    catalog_earned_first_party: 12.0
-    catalog_gap: 48.8
+    artifact_dirs: 32
+    catalog_earned: 76.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 25.0
-    contract_quality: 42.0
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 51.0
     developer_ergonomics: 42.9
-    discoverability: 62.5
-    operational_transparency: 36.8
-  previous_composite: 51.7
+    discoverability: 82.1
+    operational_transparency: 71.4
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 27
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

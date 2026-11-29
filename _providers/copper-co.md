@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.2
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - baseURL: https://api.copper.co/platform
@@ -64,6 +68,7 @@ apis:
   slug: copper-co-clearloop-api
 - baseURL: https://api.copper.co/platform
   baseurl_source: declared
+  conformant_ops: 0
   description: The currencies API from Copper.co — 3 operation(s) for currencies.
   name: Copper.co Currencies API
   slug: copper-co-currencies-api
@@ -112,8 +117,8 @@ apis:
   description: The reports API from Copper.co — 6 operation(s) for reports.
   name: Copper.co Reports API
   slug: copper-co-reports-api
-- baseURL: https://api.copper.co/platform
-  baseurl_source: declared
+- baseURL: http://0.0.0.0:3010
+  baseurl_source: contract
   description: The Sign Async API from Copper.co — 2 operation(s) for sign async.
   name: Copper.co Sign Async API
   slug: copper-co-sign-async-api
@@ -350,6 +355,21 @@ common:
   title: ''
   type: Packages
   url: packages/copper-co-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/copper-co/terms/copper-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/copper-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/copper-co/privacy/copper-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/copper-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/copper-co/eligibility/copper-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/copper-co-eligibility.yml
 created: '2026-08-04'
 description: Copper is an institutional digital asset infrastructure provider headquartered in Zug, Switzerland, offering custody, prime services and collateral management to hedge funds, trading firms, exchanges, ETP providers, foundations and miners. Its Copper Platform API is a REST API over portfolios (called "accounts" in the UI), wallets, orders, transfers, withdrawals, staking, agency and bilateral lending, and ClearLoop — Copper's off-exchange settlement and collateral network that lets clients trade on connected exchanges while assets remain in custody. The API authenticates with an API key plus a per-request HMAC-SHA256 signature, publishes OpenAPI 3.1 specifications and a Postman collection, and offers a webhook system for real-time order, deposit, withdrawal, ClearLoop and address-book events.
 image: https://cdn.sanity.io/images/ih0ldmk7/production/7362d67a23ba5de367175e92536225788ede190c-2400x1181.jpg
@@ -362,17 +382,17 @@ modified: '2026-08-04'
 name: Copper.co
 nav: Providers
 network: true
-overview: 'Copper.co publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Address Book API, Blockchain API, and 15 more. Tagged areas include Company, Digital Asset Custody, Cryptocurrency, Financial Services, and Institutional Finance.
+overview: 'Copper.co publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Accounts API, Address Book API, Blockchain API, and 15 more. Tagged areas include Company, Digital Asset Custody, Cryptocurrency, Financial Services, and Institutional Finance.
 
 
   The Copper.co catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Copper.co''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 27 more developer resources.'
-random_paper: 16
+  Copper.co''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 30 more developer resources.'
+random_paper: 20
 rate_limits:
 - limit_count: 4
-  name: Copper Co Rate Limits
+  name: Copper.co Rate Limits
   slug: copper-co-rate-limits
 rules:
 - authorship: generated
@@ -389,9 +409,26 @@ rules:
   slug: copper-co-rules
 score:
   band: strong
-  composite: 56.4
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 20.6
+      score: 22.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 53.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.01
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -399,12 +436,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 53.0
+    contract_quality: 54.9
     developer_ergonomics: 71.4
     discoverability: 80.0
-    operational_transparency: 63.2
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -413,7 +450,13 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 56.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.0
   provenance:
     conformance: derived
     contracts:
@@ -428,9 +471,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 27.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -438,19 +481,19 @@ score:
 screenshot: https://apis.io/screenshots/copper-co/copper-co-2026-08-07T163810.png
 security:
 - kind: authentication
-  name: Copper Co Authentication
+  name: Copper.co Authentication
   slug: copper-co-authentication
   summary_line: apiKey/httpSignature · 2 schemes
 - kind: domain-security
-  name: Copper Co Domain Security
+  name: Copper.co Domain Security
   slug: copper-co-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Copper Co Vulnerability Disclosure
+  name: Copper.co Vulnerability Disclosure
   slug: copper-co-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Copper Co Trust Center
+  name: Copper.co Trust Center
   slug: copper-co-trust-center
   summary_line: SOC 2, ISO 27001, NIST Cybersecurity Framework
 skill_count: 1

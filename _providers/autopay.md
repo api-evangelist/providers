@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 3
@@ -341,6 +345,26 @@ common:
   title: ''
   type: FinOps
   url: finops/autopay-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/autopay/terms/autopay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/autopay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/autopay/privacy/autopay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/autopay-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/autopay/deprecation/autopay-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/autopay-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/autopay/compliance/autopay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/autopay-compliance.yml
 created: '2025-02-08'
 description: Autopay is a Norwegian parking payment and management platform that provides APIs for parking operators, landlords, fleet managers, and third-party integrators. The platform enables automated parking permit management, payment processing, fleet tracking, and parking statistics with 13+ distinct API endpoints. All integrators must accept the Autopay API Usage Agreement before accessing the APIs.
 features:
@@ -375,18 +399,18 @@ modified: '2026-09-06'
 name: Autopay
 nav: Providers
 network: true
-overview: 'Autopay publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting API, Booking API, Customer Club API, and 16 more. Tagged areas include Parking, Parking Payments, Fleet Management, Permits, and Parking Operators.
+overview: 'Autopay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Accounting API, Booking API, Customer Club API, and 16 more. Tagged areas include Parking, Parking Payments, Fleet Management, Permits, and Parking Operators.
 
 
   The Autopay catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Autopay''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, support, engineering blog, and 31 more developer resources.'
+  Autopay''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, support, engineering blog, and 35 more developer resources.'
 plans:
 - name: Autopay Plans Pricing
   plan_count: 0
   slug: autopay-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Autopay Rate Limits
@@ -410,23 +434,40 @@ scopes:
   slug: autopay-scopes
   summary_line: 3 scopes · clientCredentials
 score:
-  band: developing
-  composite: 53.1
+  band: strong
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.03
+      facet: regulatory
+      mean: 19.5
+      score: 46.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.85
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 53.5
+    contract_quality: 55.3
     developer_ergonomics: 58.9
-    discoverability: 73.2
-    operational_transparency: 47.4
+    discoverability: 83.9
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -435,7 +476,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 52.2
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -452,8 +493,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 46.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

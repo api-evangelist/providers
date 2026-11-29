@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.4
-  scored_at: '2026-11-06'
+  score: 4.3
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: Waseda University operates its own IIIF server for the Kotenseki Sogo Database (古典籍総合データベース) of classical Japanese books and the Waseda Cultural Resources Database (文化資源データベース). It serves IIIF Present
@@ -160,13 +164,28 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/waseda/terms/waseda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/waseda-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/waseda/privacy/waseda-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/waseda-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/waseda/eligibility/waseda-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/waseda-eligibility.yml
 created: '2026-06-03'
 description: 'Waseda University is a large private research university in Shinjuku, Tokyo, founded in 1882 and one of Japan''s two best-known private institutions. It operates no developer portal, publishes no OpenAPI, and has no official GitHub organization — but it is not the empty profile that description usually implies, because three genuinely institution-operated machine-readable surfaces sit under its own domains and answer anonymous calls. Waseda runs its own IIIF server at iiif.archive.waseda.jp, serving IIIF Presentation 2.1 manifests and IIIF Image API 2.0 level-1 endpoints for the Kotenseki Sogo Database of classical Japanese books and the Waseda Cultural Resources Database — a real, callable cultural-heritage API on Waseda''s engineering. It runs its own Shibboleth SAML 2.0 identity provider at iaidp.ia.waseda.jp, whose entityID is registered in the GakuNin federation operated by NII and propagated onward to eduGAIN. And Waseda Moodle at wsdmoodle.waseda.jp is a live LTI 1.3
   / LTI Advantage platform publishing a JWKS keyset, an OAuth 2.0 client-credentials token endpoint and an LTI services endpoint, alongside a token-gated Moodle Web Services REST endpoint. Its other apparent APIs are not its own: the Waseda University Repository''s OAI-PMH 2.0 endpoint is real and its content is Waseda''s, but it runs on NII''s JAIRO Cloud, and the WINE library discovery service is an Ex Libris Primo tenancy whose Primo and Alma SRU interfaces are not enabled for public use. Waseda is registered in ROR (00ntfnx83) and holds Crossref Open Funder Registry ID 501100004423, but is not a Crossref depositing member and holds no DataCite account.'
 finops:
 - has_sources: true
   method: generated
-  name: Waseda Finops
+  name: Waseda University Finops
   primary_unit: ''
   service_category: Education
   slug: waseda-finops
@@ -188,21 +207,32 @@ overview: 'Waseda University is listed with 9 APIs on the [APIs.io](https://apis
   The Waseda University catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Waseda University''s developer surface includes support, documentation, authentication, code examples, and 16 more developer resources.'
+  Waseda University''s developer surface includes support, documentation, authentication, code examples, and 19 more developer resources.'
 plans:
-- name: Waseda Plans Pricing
+- name: Waseda University Plans Pricing
   plan_count: 2
   slug: waseda-plans-pricing
 random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Waseda Rate Limits
+  name: Waseda University Rate Limits
   slug: waseda-rate-limits
 score:
   band: emerging
-  composite: 23.5
+  composite: 24.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 24.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.5
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
@@ -210,12 +240,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 0.0
-    contract_quality: 20.4
+    contract_quality: 23.9
     developer_ergonomics: 26.2
     discoverability: 62.5
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -223,7 +253,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 23.5
+  previous_composite: 24.5
   provenance:
     conformance: first-party
   regulatory:
@@ -231,9 +261,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -242,11 +272,11 @@ score:
 screenshot: https://apis.io/screenshots/waseda/waseda-2026-06-20T201241.png
 security:
 - kind: authentication
-  name: Waseda Authentication
+  name: Waseda University Authentication
   slug: waseda-authentication
   summary_line: saml2/oauth2/apiKey/none · 0 schemes
 - kind: domain-security
-  name: Waseda Domain Security
+  name: Waseda University Domain Security
   slug: waseda-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: waseda

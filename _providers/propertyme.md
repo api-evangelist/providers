@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
-  name: Propertyme Agentic Access
+  name: PropertyMe Agentic Access
   operation_count: 86
   slug: propertyme-agentic-access
   summary_line: 86 operations · 38 acting
@@ -285,6 +289,31 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/propertyme-inspection-cycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/propertyme/terms/propertyme-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/propertyme-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/propertyme/privacy/propertyme-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/propertyme-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/propertyme/eligibility/propertyme-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/propertyme-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/propertyme/ai-preferences/propertyme-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/propertyme-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/propertyme/data-license/propertyme-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/propertyme-data-license.yml
 created: '2026-07-26'
 description: PropertyMe is an Australian cloud property management and trust accounting platform for residential real estate agencies, founded in 2013 and operated by MePay Holdings Pty Ltd (AFCA member ID 81095, AFS licence no. 528836), with roughly 1.7 million properties under management across Australia and New Zealand. In the Australian property value chain it sits on the PROPERTY MANAGEMENT rail rather than the listing or settlement rails — it does not operate a portal like REA Group's realestate.com.au or Domain, and it is not a PEXA conveyancing participant; it is the system of record for the rental portfolio, holding lots, tenancies, owners, tenants, suppliers, trust transactions, inspections, maintenance jobs and documents, plus its own MePay payments product and the Grow CRM and AiMe assistant products. Its API posture is unusually honest for this sector — the machine-readable contract is genuinely open while the credentials are not. A Swagger 2.0 document describing 75 paths,
   86 operations and 296 definitions is served anonymously with no login at https://app.propertyme.com/api/openapi.json, rendered by a public Swagger UI at https://app.propertyme.com/api/swagger-ui/, and the OpenID Connect discovery document at https://login.propertyme.com is also served anonymously and advertises the full scope list. But no self-serve developer signup, app registration route or public client-credential issuance path exists anywhere on propertyme.com.au, app.propertyme.com or any developer/developers/docs/api subdomain (none of which resolve); a developer must approach PropertyMe to be issued an OAuth client_id and client_secret, and every call is additionally scoped to one customer's portfolio that the agency itself connects and can disconnect. RESO is absent — PropertyMe does not appear in the RESO certification directory, there is no OData service, no $metadata document and no Universal Property Identifier, which is the expected Australian answer because RESO is a North
@@ -292,7 +321,7 @@ description: PropertyMe is an Australian cloud property management and trust acc
 finops:
 - has_sources: true
   method: derived
-  name: Propertyme Finops
+  name: PropertyMe Finops
   primary_unit: 100 properties
   service_category: ''
   slug: propertyme-finops
@@ -303,21 +332,21 @@ modified: '2026-07-26'
 name: PropertyMe
 nav: Providers
 network: true
-overview: 'PropertyMe publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connection API, Scope: Activities API, Scope: Bills API, and 3 more. Tagged areas include Real Estate, Australia, Property Management, Rentals, and PropTech.
+overview: 'PropertyMe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Connection API, Scope: Activities API, Scope: Bills API, and 3 more. Tagged areas include Real Estate, Australia, Property Management, Rentals, and PropTech.
 
 
   The PropertyMe catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PropertyMe''s developer surface includes authentication, documentation, API reference, signup flow, pricing, support, engineering blog, and 35 more developer resources.'
+  PropertyMe''s developer surface includes authentication, documentation, API reference, signup flow, pricing, support, engineering blog, and 40 more developer resources.'
 plans:
-- name: Propertyme Plans Pricing
+- name: PropertyMe Plans Pricing
   plan_count: 12
   slug: propertyme-plans-pricing
-- name: Propertyme Price Estimates
+- name: PropertyMe Price Estimates
   plan_count: 0
   slug: propertyme-price-estimates
-random_paper: 7
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -332,28 +361,45 @@ rules:
     warn: 5
   slug: propertyme-rules
 scopes:
-- name: Propertyme Scopes
+- name: PropertyMe Scopes
   scope_count: 20
   slug: propertyme-scopes
   summary_line: 20 scopes · authorizationCode/clientCredentials/deviceCode/ciba
 score:
   band: developing
-  composite: 52.2
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 19.5
+      score: 31.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.19
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 54.3
+    contract_quality: 59.2
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -362,7 +408,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 50.9
+  previous_composite: 53.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -379,8 +425,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -388,11 +434,11 @@ score:
 screenshot: https://apis.io/screenshots/propertyme/propertyme-2026-07-27T125353.png
 security:
 - kind: authentication
-  name: Propertyme Authentication
+  name: PropertyMe Authentication
   slug: propertyme-authentication
   summary_line: openIdConnect/oauth2/http · 2 schemes
 - kind: domain-security
-  name: Propertyme Domain Security
+  name: PropertyMe Domain Security
   slug: propertyme-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

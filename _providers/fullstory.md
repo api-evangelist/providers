@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Fullstory Agentic Access
+  name: FullStory Agentic Access
   operation_count: 19
   slug: fullstory-agentic-access
   summary_line: 19 operations · 9 acting
@@ -52,56 +56,135 @@ apis:
   baseurl_source: declared
   description: FullStory Sessions API for retrieving session metadata, replay URLs, and session-level details.
   name: FullStory Sessions API
+  phrasing_intents:
+  - id: listSessions
+    intent: List a user's session replay URLs
+    question: Can I get replay links for a user by their email?
+  phrasing_ops: 1
   slug: fullstory-sessions-api
 - baseURL: https://api.fullstory.com
   baseurl_source: declared
   description: Import large volumes of users and events asynchronously using batch import jobs that support up to 50,000 records per request.
   name: FullStory Batch Import API
+  phrasing_intents:
+  - id: createBatchUserImport
+    intent: Import users in bulk
+    question: How do I import up to 50,000 users at once?
+  - id: createBatchEventsImport
+    intent: Import events in bulk
+    question: How do I send a large number of server-side events in one request?
+  phrasing_ops: 2
   slug: fullstory-batch-import-api
 - baseURL: https://api.fullstory.com
   baseurl_source: declared
   description: Create, retrieve, update, and delete webhook endpoints that receive real-time notifications from FullStory. Each endpoint has a destination URL, configured event types, signing secret, and enabled sta
   name: FullStory Endpoints API
+  phrasing_intents:
+  - id: createEndpoint
+    intent: Create a webhook endpoint
+    question: How do I send FullStory events to my own endpoint?
+  - id: listEndpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints are configured to receive events?
+  - id: getEndpoint
+    intent: Get a webhook endpoint
+    question: What URL and events does a specific webhook endpoint use?
+  - id: updateEndpoint
+    intent: Update a webhook endpoint
+    question: Can I change the URL or events of an existing webhook endpoint?
+  - id: deleteEndpoint
+    intent: Delete a webhook endpoint
+    question: How do I stop events going to an endpoint for good?
+  phrasing_ops: 5
   slug: fullstory-endpoints-api
 - baseURL: https://api.fullstory.com
   baseurl_source: declared
   description: List available webhook event types that can be configured for endpoints. Some event types require subcategories and may be limited by plan.
   name: FullStory Event Types API
+  phrasing_intents:
+  - id: listEventTypes
+    intent: List webhook event types
+    question: Which event types can I configure for a webhook endpoint?
+  phrasing_ops: 1
   slug: fullstory-event-types-api
 - baseURL: https://api.fullstory.com
   baseurl_source: declared
   description: Send custom server-side events to FullStory. Events can be associated with sessions and users, and include custom properties for behavioral analysis.
   name: FullStory Events API
+  phrasing_intents:
+  - id: createEvent
+    intent: Send a custom server-side event
+    question: How do I send a custom event from my server to FullStory?
+  phrasing_ops: 1
   slug: fullstory-events-api
 - baseURL: https://api.fullstory.com
   baseurl_source: declared
   description: Create and manage asynchronous export jobs for segment data, including both individual and event exports.
   name: FullStory Exports API
+  phrasing_intents:
+  - id: createSegmentExport
+    intent: Export a segment's user or event data
+    question: How do I export the users who match a segment?
+  phrasing_ops: 1
   slug: fullstory-exports-api
 - baseURL: https://api.fullstory.com
   baseurl_source: declared
   description: Query the status of long-running asynchronous operations such as segment exports, and retrieve results when complete.
   name: FullStory Operations API
+  phrasing_intents:
+  - id: getOperationStatus
+    intent: Check the status of an export operation
+    question: Has my exported segment data finished processing?
+  phrasing_ops: 1
   slug: fullstory-operations-api
 - baseURL: https://api.fullstory.com
   baseurl_source: declared
   description: Retrieve segment metadata including name, creator, and creation time.
   name: FullStory Segments API
+  phrasing_intents:
+  - id: listSegments
+    intent: List saved segments
+    question: Which saved segments does my organization have?
+  - id: getSegment
+    intent: Get a saved segment
+    question: How do I see the details of one saved segment?
+  phrasing_ops: 2
   slug: fullstory-segments-api
 - baseURL: https://api.fullstory.com
   baseurl_source: declared
   description: Retrieve the full set of captured events for a specific session, including page views, clicks, and custom events.
   name: FullStory Session Events API
+  phrasing_intents:
+  - id: getSessionEvents
+    intent: Get all events recorded in a session
+    question: How do I see every page view, click and custom event recorded in a session?
+  phrasing_ops: 1
   slug: fullstory-session-events-api
 - baseURL: https://api.fullstory.com
   baseurl_source: declared
   description: Generate AI-powered summaries of sessions using configurable prompt profiles. Summaries can be customized with pre and post prompts, response schemas, and session slicing options.
   name: FullStory Session Summaries API
+  phrasing_intents:
+  - id: generateSessionSummary
+    intent: Summarize a session with AI
+    question: Can I get an AI-generated summary of a recorded session?
+  phrasing_ops: 1
   slug: fullstory-session-summaries-api
 - baseURL: https://api.fullstory.com
   baseurl_source: declared
   description: Create, retrieve, update, and delete users in FullStory. Users can be anonymous or identified with a uid. Custom properties can be attached to enrich user profiles.
   name: FullStory Users API
+  phrasing_intents:
+  - id: createUser
+    intent: Create or update a user
+    question: How do I send a server-side user to FullStory?
+  - id: deleteUser
+    intent: Delete a user and their data
+    question: How do I permanently delete a user and all their sessions?
+  - id: getUser
+    intent: Get a user's profile
+    question: What email and custom properties are stored for a user?
+  phrasing_ops: 3
   slug: fullstory-users-api
 artifact_total: 63
 asyncapis:
@@ -222,7 +305,7 @@ description: FullStory is a behavioral data platform delivering session replay, 
 finops:
 - has_sources: true
   method: generated
-  name: Fullstory Finops
+  name: FullStory Finops
   primary_unit: ''
   service_category: Analytics
   slug: fullstory-finops
@@ -305,7 +388,7 @@ json_schemas:
   property_count: 6
   slug: fullstory-webhook-endpoint
 json_structures:
-- name: Fullstory Structure
+- name: FullStory Structure
   property_count: 0
   slug: fullstory-structure
 jsonld:
@@ -318,7 +401,7 @@ modified: '2026-05-19'
 name: FullStory
 nav: Providers
 network: true
-overview: 'FullStory publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Sessions API, Batch Import API, Endpoints API, and 8 more. Tagged areas include Session Replay, Product Analytics, Digital Experience, Behavioral Analytics, and Frontend Monitoring.
+overview: 'FullStory publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Sessions API, Batch Import API, Endpoints API, and 8 more. Tagged areas include Session Replay, Product Analytics, Digital Experience, Behavioral Analytics, and Frontend Monitoring.
 
 
   The FullStory catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -326,13 +409,13 @@ overview: 'FullStory publishes 11 API contracts indexed on the [APIs.io](https:/
 
   FullStory''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
-- name: Fullstory Plans Pricing
+- name: FullStory Plans Pricing
   plan_count: 1
   slug: fullstory-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Fullstory Rate Limits
+  name: FullStory Rate Limits
   slug: fullstory-rate-limits
 rules:
 - authorship: generated
@@ -360,9 +443,26 @@ rules:
   slug: fullstory-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.1
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 34.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.82
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 48.5
     catalog_earned_first_party: 0.0
     catalog_gap: 66.5
@@ -370,13 +470,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 64.2
+    contract_quality: 66.0
     developer_ergonomics: 23.8
-    discoverability: 62.5
-    operational_transparency: 18.4
-  previous_composite: 37.1
+    discoverability: 69.6
+    operational_transparency: 19.0
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
     contracts:
@@ -390,8 +490,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -399,19 +499,19 @@ score:
 screenshot: https://apis.io/screenshots/fullstory/fullstory-2026-06-20T181612.png
 security:
 - kind: authentication
-  name: Fullstory Authentication
+  name: FullStory Authentication
   slug: fullstory-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Fullstory Domain Security
+  name: FullStory Domain Security
   slug: fullstory-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Fullstory Vulnerability Disclosure
+  name: FullStory Vulnerability Disclosure
   slug: fullstory-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Fullstory Trust Center
+  name: FullStory Trust Center
   slug: fullstory-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, GDPR
 slug: fullstory

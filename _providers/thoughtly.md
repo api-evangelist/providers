@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.0
-  scored_at: '2026-11-06'
+  score: 46.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -329,7 +333,7 @@ modified: '2026-05-24'
 name: Thoughtly
 nav: Providers
 network: true
-overview: 'Thoughtly publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Contact API, User API, and 1 more. Tagged areas include Voice AI, Chat AI, Conversational AI, AI Agents, and Outbound Calling.
+overview: 'Thoughtly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Agent API, Contact API, User API, and 1 more. Tagged areas include Voice AI, Chat AI, Conversational AI, AI Agents, and Outbound Calling.
 
 
   The Thoughtly catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -340,7 +344,7 @@ plans:
 - name: Thoughtly Plans Pricing
   plan_count: 4
   slug: thoughtly-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: Thoughtly Rate Limits
@@ -371,9 +375,26 @@ rules:
   slug: thoughtly-rules
 score:
   band: developing
-  composite: 48.9
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 20.4
+      score: 13.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.34
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 74.0
     catalog_earned_first_party: 12.0
     catalog_gap: 41.0
@@ -381,13 +402,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 51.1
     contract_governance: 27.3
     contract_quality: 59.8
     developer_ergonomics: 48.8
-    discoverability: 68.3
-    operational_transparency: 28.9
-  previous_composite: 48.9
+    discoverability: 75.0
+    operational_transparency: 26.2
+  previous_composite: 47.3
   provenance:
     agentic_access: derived
     contracts:
@@ -401,9 +422,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 18.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Inbound REST endpoints into the Nextworld Platform. Every table and logic block created in the platform automatically exposes a set of endpoints for fetching, inserting, updating and deleting records '
@@ -187,6 +191,31 @@ common:
   title: ''
   type: Packages
   url: packages/nextworld-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/nextworld/terms/nextworld-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nextworld-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nextworld/privacy/nextworld-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nextworld-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nextworld/compliance/nextworld-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nextworld-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/nextworld/eligibility/nextworld-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nextworld-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nextworld/data-license/nextworld-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nextworld-data-license.yml
 created: '2026-08-26'
 description: Nextworld is a Denver, Colorado enterprise application platform company founded by members of the original JD Edwards team. Its AI-native, no-code platform lets enterprises build, extend and govern mission-critical applications on top of existing ERP investments — the company markets this as eliminating "Shadow ERP", the layer of spreadsheets and side systems that accumulates when an ERP cannot keep up. The platform surfaces to developers and agents through Developer Studio, Logic Builder, workflow automation, REST-based inbound and outbound endpoints, event emissions to AWS EventBridge, inbound webhooks, and a remote Model Context Protocol (MCP) server at apps.nextworld.net that exposes per-application record and workflow operations to MCP clients such as Claude and ChatGPT. Nextworld reports 600+ enterprise customers across distribution, manufacturing, engineering and construction, telecommunications, utilities, and food and beverage.
 finops:
@@ -213,12 +242,12 @@ overview: 'Nextworld is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Nextworld catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Nextworld''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
+  Nextworld''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Nextworld Plans Pricing
   plan_count: 2
   slug: nextworld-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Nextworld Rate Limits
@@ -230,9 +259,20 @@ scopes:
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 52.8
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 49.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.26
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 27
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -240,13 +280,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 52.8
+    operational_transparency: 14.3
+  previous_composite: 52.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -255,9 +295,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

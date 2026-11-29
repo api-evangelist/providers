@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -75,12 +79,23 @@ name: Aren
 nav: Providers
 network: true
 overview: Aren is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Recruiting, Education, and Sports.
-random_paper: 14
+random_paper: 6
 score:
   band: minimal
-  composite: 2.5
+  composite: 1.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.76
+      facet: regulatory
+      mean: 18.4
+      score: 0.0
+      weight: 0.15
+    base: 4.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 1.7
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
@@ -94,15 +109,16 @@ score:
     developer_ergonomics: 0.0
     discoverability: 44.6
     operational_transparency: 0.0
-  previous_composite: 2.5
+  previous_composite: 1.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

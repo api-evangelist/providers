@@ -15,7 +15,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: QR code generation API documented at QRSalt.
@@ -82,7 +85,7 @@ apis:
   description: The QRSalt API API from QRSalt — 2 operation(s) for qrsalt api.
   name: QRSalt QRSalt API
   slug: qrsalt-qrsalt-api-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: commercial
   href: https://artifacts.apis.io/qrsalt/plans/qrsalt-plans-pricing.yml
@@ -176,6 +179,26 @@ common:
   title: ''
   type: Support
   url: https://qrsalt.com/about
+- group: commercial
+  href: https://artifacts.apis.io/qrsalt/terms/qrsalt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qrsalt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qrsalt/privacy/qrsalt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qrsalt-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qrsalt/eligibility/qrsalt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qrsalt-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/qrsalt/data-license/qrsalt-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/qrsalt-data-license.yml
 coverage:
   checked: '2026-10-03'
   detail: QRSalt provides API documentation but no OpenAPI or other machine‑readable contract is publicly available.
@@ -188,6 +211,9 @@ created: '2026-10-03'
 description: QRSalt provides QR code and barcode generation services, offering both static free codes and dynamic codes with short links, scan analytics, custom domains, and GS1 Digital Link support. The platform includes a free endpoint for rendering QR codes without an API key, as well as paid plans for editable, trackable codes, and additional features like QR menus, forms, and bulk generation. Documentation and pricing are available on their site, and a bearer key is used for authenticated API access via app.qrsalt.com.
 image: https://qrsalt.com/opengraph-image.png?24c24df84fa08fac
 json_schemas:
+- name: GetApiV1FormsIdResponsesResponse
+  property_count: 1
+  slug: qrsalt-get-api-v1-forms-id-responses-response
 - name: PatchApiV1V1IdIdRequest
   property_count: 2
   slug: qrsalt-patch-api-v1-v1-id-id-request
@@ -220,18 +246,18 @@ modified: '2026-10-03'
 name: QRSalt
 nav: Providers
 network: true
-overview: 'QRSalt is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Barcode API, Codes API, Domains API, and 5 more. Tagged areas include QR Codes, Barcodes, Analytics, and Dynamic links.
+overview: 'QRSalt is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Barcode API, Codes API, Domains API, and 5 more. Tagged areas include QR Codes, Barcodes, Analytics, and Dynamic Links.
 
 
   The QRSalt catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  QRSalt''s developer surface includes documentation, pricing, signup flow, support, and 16 more developer resources.'
+  QRSalt''s developer surface includes documentation, pricing, signup flow, support, and 20 more developer resources.'
 plans:
-- name: Qrsalt Plans Pricing
+- name: QRSalt Plans Pricing
   plan_count: 4
   slug: qrsalt-plans-pricing
-random_paper: 15
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -247,23 +273,40 @@ rules:
   slug: qrsalt-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.1
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 25.2
-    developer_ergonomics: 7.1
+    contract_quality: 26.5
+    developer_ergonomics: 14.3
     discoverability: 63.3
-    operational_transparency: 3.9
-  previous_composite: 35.1
+    operational_transparency: 7.1
+  previous_composite: 34.1
   provenance:
     conformance: derived
     contracts:
@@ -277,17 +320,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/qrsalt/qrsalt-2026-11-03T141804.png
 security:
 - kind: domain-security
-  name: Qrsalt Domain Security
+  name: QRSalt Domain Security
   slug: qrsalt-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: qrsalt
@@ -295,6 +338,6 @@ tags:
 - QR Codes
 - Barcodes
 - Analytics
-- Dynamic links
+- Dynamic Links
 website: https://qrsalt.com/qr-code-api
 ---

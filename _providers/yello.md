@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'A remote Model Context Protocol (streamable HTTP) server operated by WayUp, a Yello company, at https://www.wayup.com/mcp. Discovered by probe: the host publishes RFC 9728 protected-resource metadata '
@@ -165,6 +169,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/yello-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/yello/terms/yello-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yello-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yello/privacy/yello-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yello-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/yello/compliance/yello-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/yello-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/yello/eligibility/yello-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yello-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/yello/data-license/yello-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/yello-data-license.yml
 created: '2026-09-04'
 description: Yello is a Chicago-based talent acquisition software company, founded in 2008 (originally Recsolu), whose enterprise platform runs campus and early-career recruiting for roughly 100 Fortune 500 employers across 70+ countries and 15+ languages. The product line covers campus planning, recruitment events, candidate sourcing, interview scheduling, a recruitment CRM, recruitment analytics and an AI campus recruiting agent, plus Yello Government Recruiting Solutions (YGRS) for public-sector hiring and the WayUp candidate marketplace and Symba new-hire readiness products acquired by the company. Yello Enterprise is delivered as per-customer tenant sites on yello.co and recsolu.com in US (us-east-1) and EU (eu-west-1) environments. Its integration surface with ATS and HRIS systems (Workday, Taleo, Oracle Recruiting Cloud, iCIMS, SAP SuccessFactors, Greenhouse, ADP) is real but is sold and provisioned through a partner/sales conversation rather than a public developer portal. The one
   openly reachable machine surface found is a remote Model Context Protocol server on the WayUp property, published with RFC 8414 / RFC 9728 OAuth discovery.
@@ -181,12 +210,12 @@ network: true
 overview: 'Yello is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Talent Acquisition, Recruiting, Human Resources, Campus Recruiting, and Applicant Tracking.
 
 
-  Yello''s developer surface includes engineering blog, support, signup flow, pricing, and 21 more developer resources.'
+  Yello''s developer surface includes engineering blog, support, signup flow, pricing, and 26 more developer resources.'
 plans:
 - name: Yello Plans Pricing
   plan_count: 0
   slug: yello-plans-pricing
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Yello Rate Limits
@@ -198,22 +227,33 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 33.9
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.19
+      facet: regulatory
+      mean: 13.3
+      score: 41.2
+      weight: 0.15
+    base: 29.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.82
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 76.7
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -221,7 +261,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.7
+  previous_composite: 33.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -238,9 +278,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 47.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

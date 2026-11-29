@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The NPP API Framework defines the mandatory technical approach and data attributes for APIs built on the New Payments Platform, aligned to the ISO 20022 messaging standard. NPP Australia does not itse
@@ -210,6 +214,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/npp-australia-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/npp-australia/terms/npp-australia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/npp-australia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/npp-australia/privacy/npp-australia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/npp-australia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/npp-australia/eligibility/npp-australia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/npp-australia-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/npp-australia/data-license/npp-australia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/npp-australia-data-license.yml
 created: '2026-07-24'
 description: 'NPP Australia is the operator of the New Payments Platform (NPP), Australia''s national real-time, data-rich, account-to-account payments infrastructure that settles 24 hours a day, 365 days a year across more than 100 connected banks, credit unions, fintechs and government agencies. Since 2021 NPP Australia has been a wholly owned subsidiary of Australian Payments Plus (AP+), the entity formed by amalgamating NPP Australia, BPAY Group and eftpos. On top of the core clearing-and-settlement rail, NPP operates two overlay services: PayID, an addressing service that maps a mobile number, email, ABN or organisation ID to a bank account, and PayTo, a real-time mandated-debit capability that gives consumers visibility and control over recurring and one-off account debits. Its home market is Australia, and it sits alongside the Consumer Data Right as the country''s payments spine. Its API posture is that of a scheme and rail operator rather than a self-serve PSP: NPP Australia itself
   does not sell a public API, but it publishes the ISO 20022-aligned NPP API Framework that defines the mandatory technical approach and data attributes NPP Participants implement, and AP+ runs a (registration-gated) developer portal plus a SWIFT-hosted API sandbox. The consumable APIs are offered by NPP Participants, not by NPP Australia.'
@@ -225,15 +249,15 @@ overview: 'NPP Australia (AP+) is listed with 4 APIs on the [APIs.io](https://ap
   The NPP Australia (AP+) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NPP Australia (AP+)''s developer surface includes sandbox, documentation, API reference, signup flow, engineering blog, getting-started guide, support, and 27 more developer resources.'
+  NPP Australia (AP+)''s developer surface includes sandbox, documentation, API reference, signup flow, engineering blog, getting-started guide, support, and 31 more developer resources.'
 plans:
-- name: Npp Australia Plans Pricing
+- name: NPP Australia (AP+) Plans Pricing
   plan_count: 8
   slug: npp-australia-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Npp Australia Rate Limits
+  name: NPP Australia (AP+) Rate Limits
   slug: npp-australia-rate-limits
 rules:
 - authorship: generated
@@ -249,23 +273,34 @@ rules:
     warn: 1
   slug: npp-australia-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 42.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 20.4
+      score: 24.4
+      weight: 0.15
+    base: 42.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.63
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 52.8
     catalog_earned_first_party: 12.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 9.4
-    developer_ergonomics: 59.5
+    contract_quality: 10.7
+    developer_ergonomics: 60.7
     discoverability: 69.6
-    operational_transparency: 18.4
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -273,7 +308,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 41.5
+  previous_composite: 42.6
   provenance:
     conformance: first-party
     contracts:
@@ -287,25 +322,26 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 22.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/npp-australia/npp-australia-2026-08-07T185651.png
 security:
 - kind: authentication
-  name: Npp Australia Authentication
+  name: NPP Australia (AP+) Authentication
   slug: npp-australia-authentication
   summary_line: openIdConnect/oauth2 · 1 scheme
 - kind: domain-security
-  name: Npp Australia Domain Security
+  name: NPP Australia (AP+) Domain Security
   slug: npp-australia-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Npp Australia Vulnerability Disclosure
+  name: NPP Australia (AP+) Vulnerability Disclosure
   slug: npp-australia-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: npp-australia

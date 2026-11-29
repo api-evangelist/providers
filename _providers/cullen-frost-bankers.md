@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -117,6 +121,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cullen-frost-bankers-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cullen-frost-bankers/terms/cullen-frost-bankers-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cullen-frost-bankers-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cullen-frost-bankers/privacy/cullen-frost-bankers-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cullen-frost-bankers-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cullen-frost-bankers/eligibility/cullen-frost-bankers-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cullen-frost-bankers-eligibility.yml
 coverage:
   checked: '2026-09-14'
   detail: Frost Bank's own 320-URL sitemap contains no developer, API, docs or spec page and every discovery path returns 404, so there is no developer program to read — consumer account connectivity is delegated to Plaid Exchange and commercial integration happens inside the Frost Treasury Connect portal under a signed customer agreement.
@@ -138,7 +157,7 @@ description: 'Cullen/Frost Bankers, Inc. (NYSE: CFR) is a San Antonio, Texas ban
 finops:
 - has_sources: true
   method: generated
-  name: Cullen Frost Bankers Finops
+  name: Cullen/Frost Bankers Finops
   primary_unit: ''
   service_category: Banking
   slug: cullen-frost-bankers-finops
@@ -152,21 +171,32 @@ network: true
 overview: 'Cullen/Frost Bankers is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Financial Services, Texas, Regional Bank, and Commercial Banking.
 
 
-  Cullen/Frost Bankers'' developer surface includes engineering blog, support, and 15 more developer resources.'
+  Cullen/Frost Bankers'' developer surface includes engineering blog, support, and 18 more developer resources.'
 plans:
-- name: Cullen Frost Bankers Plans Pricing
+- name: Cullen/Frost Bankers Plans Pricing
   plan_count: 1
   slug: cullen-frost-bankers-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Cullen Frost Bankers Rate Limits
+  name: Cullen/Frost Bankers Rate Limits
   slug: cullen-frost-bankers-rate-limits
 score:
   band: emerging
-  composite: 14.1
+  composite: 15.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 20.4
+      score: 15.0
+      weight: 0.15
+    base: 16.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.81
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 31.0
     catalog_earned_first_party: 0.0
     catalog_gap: 84.0
@@ -174,13 +204,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 15.8
-  previous_composite: 14.1
+    operational_transparency: 14.3
+  previous_composite: 15.8
   provenance:
     conformance: first-party
   regulatory:
@@ -189,8 +219,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 15.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -199,7 +229,7 @@ score:
 screenshot: https://apis.io/screenshots/cullen-frost-bankers/cullen-frost-bankers-2026-10-11T103427.png
 security:
 - kind: domain-security
-  name: Cullen Frost Bankers Domain Security
+  name: Cullen/Frost Bankers Domain Security
   slug: cullen-frost-bankers-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cullen-frost-bankers

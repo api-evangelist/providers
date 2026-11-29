@@ -13,37 +13,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-06'
+  score: 52.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Shipmonk Agentic Access
+  name: ShipMonk Agentic Access
   operation_count: 19
   slug: shipmonk-agentic-access
   summary_line: 19 operations · 9 acting
@@ -319,12 +323,37 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/shipmonk-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/shipmonk/terms/shipmonk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shipmonk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shipmonk/privacy/shipmonk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shipmonk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shipmonk/eligibility/shipmonk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shipmonk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/shipmonk/ai-preferences/shipmonk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/shipmonk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/shipmonk/data-license/shipmonk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shipmonk-data-license.yml
 created: '2026-08-02'
 description: ShipMonk is a Florida-headquartered third-party logistics (3PL) and ecommerce fulfillment provider operating a network of fulfillment centres across the United States, Canada, Mexico, the United Kingdom and Czechia. It runs an order management system for direct-to-consumer, retail/B2B and marketplace brands covering inbound receiving, inventory and lot control, pick-and-pack fulfillment, multi-carrier shipping and returns. Its public API is a single REST surface at api.shipmonk.com, described by a self-published OpenAPI 3.1 document covering orders, products and inventory, receivings, returns and warehouses, with four HTTP webhook events for shipment, order, return and receiving status changes and a contract-only sandbox environment with warehouse simulation endpoints.
 finops:
 - has_sources: true
   method: derived
-  name: Shipmonk Finops
+  name: ShipMonk Finops
   primary_unit: ''
   service_category: ''
   slug: shipmonk-finops
@@ -339,21 +368,21 @@ modified: '2026-10-06'
 name: ShipMonk
 nav: Providers
 network: true
-overview: 'ShipMonk publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Orders API, Products API, and 5 more. Tagged areas include Logistics, Fulfillment, 3PL, E-Commerce, and Warehousing.
+overview: 'ShipMonk publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Webhooks, Orders API, Products API, and 5 more. Tagged areas include Logistics, Fulfillment, 3PL, E-Commerce, and Warehousing.
 
 
   The ShipMonk catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ShipMonk''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
+  ShipMonk''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 44 more developer resources.'
 plans:
-- name: Shipmonk Plans Pricing
+- name: ShipMonk Plans Pricing
   plan_count: 0
   slug: shipmonk-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 2
-  name: Shipmonk Rate Limits
+  name: ShipMonk Rate Limits
   slug: shipmonk-rate-limits
 rules:
 - authorship: generated
@@ -370,22 +399,39 @@ rules:
   slug: shipmonk-rules
 score:
   band: strong
-  composite: 57.5
+  composite: 59.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 54.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.97
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 55.9
+    contract_quality: 60.9
     developer_ergonomics: 45.8
     discoverability: 76.7
-    operational_transparency: 60.5
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -393,7 +439,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.1
+  previous_composite: 59.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -410,8 +456,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -419,19 +465,19 @@ score:
 screenshot: https://apis.io/screenshots/shipmonk/shipmonk-2026-08-17T081833.png
 security:
 - kind: authentication
-  name: Shipmonk Authentication
+  name: ShipMonk Authentication
   slug: shipmonk-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Shipmonk Domain Security
+  name: ShipMonk Domain Security
   slug: shipmonk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Shipmonk Vulnerability Disclosure
+  name: ShipMonk Vulnerability Disclosure
   slug: shipmonk-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Shipmonk Trust Center
+  name: ShipMonk Trust Center
   slug: shipmonk-trust-center
   summary_line: SOC 2 Type II
 skill_count: 5

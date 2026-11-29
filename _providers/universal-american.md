@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -88,10 +92,21 @@ press:
 - date: ''
   title: 'Universal American : Stockholders Approve Pending Merger with ...'
   url: https://www.marketscreener.com/quote/stock/UNIVERSAL-AMERICAN-CORPOR-7908721/news/Universal-American-Stockholders-Approve-Pending-Merger-with-WellCare-23892248/
-random_paper: 14
+random_paper: 16
 score:
   band: minimal
-  composite: 5.7
+  composite: 6.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.83
+      facet: regulatory
+      mean: 16.6
+      score: 4.4
+      weight: 0.15
+    base: 8.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.17
   coverage:
     artifact_dirs: 7
     catalog_earned: 35.0
@@ -103,7 +118,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
@@ -118,15 +133,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 5.7
+  previous_composite: 6.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 4.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

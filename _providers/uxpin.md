@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 6
 common:
@@ -156,12 +160,42 @@ common:
   title: ''
   type: Components
   url: components/uxpin-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/uxpin/terms/uxpin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uxpin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uxpin/privacy/uxpin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uxpin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/uxpin/compliance/uxpin-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/uxpin-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/uxpin/eligibility/uxpin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uxpin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/uxpin/ai-preferences/uxpin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/uxpin-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/uxpin/data-license/uxpin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/uxpin-data-license.yml
 created: '2026-07-17'
 description: UXPin is an AI-powered, code-based design and prototyping platform where designers work with real production React components instead of vector approximations. Its Merge technology syncs a team's design system from Git or Storybook onto the design canvas, its Forge AI assistant generates and iterates UI constrained to that design system, and export is production-ready JSX referencing components already in the codebase. The developer surface is the open-source Merge toolchain - the @uxpin/merge-cli npm package that analyzes a component repository and pushes components to UXPin - rather than a public REST API.
 finops:
 - has_sources: true
   method: derived
-  name: Uxpin Finops
+  name: UXPin Finops
   primary_unit: seat
   service_category: ''
   slug: uxpin-finops
@@ -179,20 +213,31 @@ network: true
 overview: 'UXPin is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Design, Prototyping, Design Systems, and React.
 
 
-  UXPin''s developer surface includes documentation, getting-started guide, pricing, engineering blog, changelog, signup flow, support, and 19 more developer resources.'
+  UXPin''s developer surface includes documentation, getting-started guide, pricing, engineering blog, changelog, signup flow, support, and 25 more developer resources.'
 plans:
-- name: Uxpin Plans Pricing
+- name: UXPin Plans Pricing
   plan_count: 6
   slug: uxpin-plans-pricing
-- name: Uxpin Price Estimates
+- name: UXPin Price Estimates
   plan_count: 0
   slug: uxpin-price-estimates
-random_paper: 12
+random_paper: 18
 score:
   band: developing
-  composite: 42.0
+  composite: 41.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 41.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.74
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 26
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
@@ -205,8 +250,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 42.9
     discoverability: 58.3
-    operational_transparency: 34.2
-  previous_composite: 42.0
+    operational_transparency: 38.1
+  previous_composite: 41.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -219,9 +264,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -230,11 +275,11 @@ score:
 screenshot: https://apis.io/screenshots/uxpin/uxpin-2026-09-02T165256.png
 security:
 - kind: domain-security
-  name: Uxpin Domain Security
+  name: UXPin Domain Security
   slug: uxpin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Uxpin Trust Center
+  name: UXPin Trust Center
   slug: uxpin-trust-center
   summary_line: SOC 2, PCI DSS, HIPAA, FedRAMP
 slug: uxpin

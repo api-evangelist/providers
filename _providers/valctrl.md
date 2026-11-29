@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -75,10 +79,21 @@ overview: 'ValCtrl is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   ValCtrl''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 16
+random_paper: 6
 score:
   band: minimal
-  composite: 3.8
+  composite: 2.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -3.09
+      facet: regulatory
+      mean: 20.6
+      score: 0.0
+      weight: 0.15
+    base: 6.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.93
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -94,15 +109,16 @@ score:
     developer_ergonomics: 2.4
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 3.8
+  previous_composite: 2.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 5.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -111,7 +127,7 @@ score:
 screenshot: https://apis.io/screenshots/valctrl/valctrl-2026-10-11T194129.png
 security:
 - kind: domain-security
-  name: Valctrl Domain Security
+  name: ValCtrl Domain Security
   slug: valctrl-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: valctrl

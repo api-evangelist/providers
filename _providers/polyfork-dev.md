@@ -1,0 +1,201 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 21.7
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: REST API providing access to assets, kits and related metadata.
+  name: Polyfork API
+  slug: polyfork-api
+artifact_total: 4
+common:
+- group: commercial
+  href: https://artifacts.apis.io/polyfork-dev/plans/polyfork-dev-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/polyfork-dev-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/polyfork-dev/llms/polyfork-dev-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/polyfork-dev-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/polyfork-dev/mcp/polyfork-dev-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/polyfork-dev-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/polyfork-dev/well-known/polyfork-dev-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/polyfork-dev-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/polyfork-dev/hosts/polyfork-dev-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/polyfork-dev-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/polyfork-dev/vendors/polyfork-dev-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/polyfork-dev-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://polyfork.dev/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://polyfork.dev/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://polyfork.dev/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://polyfork.dev/login
+- group: auth
+  href: https://artifacts.apis.io/polyfork-dev/security/polyfork-dev-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/polyfork-dev-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://polyfork.dev/
+- group: company
+  title: ''
+  type: Blog
+  url: https://polyfork.dev/blog
+coverage:
+  checked: '2026-11-21'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contract was found despite a documented REST API.
+  evidence:
+  - status: 200
+    url: https://polyfork.dev/api
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-21'
+description: Polyfork provides a large collection of free low‑poly 3D models and kits for popular game and rendering engines such as three.js, Unity, Unreal and Godot. Users can remix, recolor, reshape, and export models in formats like GLB, FBX or USDZ. The site offers browsing by categories, a kit system, and a community‑driven marketplace, aiming to make high‑quality low‑poly assets accessible for developers, artists, and hobbyists worldwide.
+image: https://polyfork.dev/img/og.png?v=1794974888
+layout: provider
+mcp_servers:
+- description: Remote MCP server at polyfork.dev.
+  name: Polyfork MCP Server
+  slug: polyfork-dev-mcp-yml
+modified: '2026-11-21'
+name: Polyfork
+nav: Providers
+network: true
+overview: 'Polyfork is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, 3D Models, Free Assets, Game Development, and Open Source.
+
+
+  Polyfork''s developer surface includes support, pricing, engineering blog, and 10 more developer resources.'
+plans:
+- name: Polyfork Plans Pricing
+  plan_count: 8
+  slug: polyfork-dev-plans-pricing
+random_paper: 2
+score:
+  band: emerging
+  composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 19.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.77
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 49.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 66.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 53.2
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 7.1
+    discoverability: 75.0
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Polyfork Domain Security
+  slug: polyfork-dev-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: polyfork-dev
+tags:
+- Company
+- 3D Models
+- Free Assets
+- Game Development
+- Open Source
+website: https://polyfork.dev/
+---

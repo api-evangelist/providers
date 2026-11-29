@@ -25,25 +25,29 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.0
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Automated, programmatic access to the same AI creative-evaluation engine behind the Brainsuite application. Partners and enterprise customers upload assets (or supply asset URLs), declare attributes s
@@ -135,6 +139,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/aimpower-llms.txt
+- group: other
+  href: https://artifacts.apis.io/aimpower/compliance/aimpower-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aimpower-compliance.yml
 created: '2026-09-14'
 description: Brainsuite.ai GmbH - founded in 2020 in Hamburg as aimpower GmbH, now registered at Kuddewoerde, Germany - builds Brainsuite, an AI creative-effectiveness platform that predicts how an advertising asset will perform before any media budget is committed. Built on applied consumer-neuroscience models, it scores video, static, packaging, shelf, out-of-home, digital-banner and social-media creative against an ACE (Advertising Creative Effectiveness) score with pillars for attention, persuasion, strategic fit, processing ease, emotional engagement and branding. Alongside the self-serve app at app.brainsuite.ai, it sells a Creative Effectiveness API that partner platforms - generative-AI tools, creative production suites, ad-tech, DAM systems and creator networks - embed to score every asset in-workflow. The API is marketed publicly but its reference and credentials are issued only through a sales conversation.
 image: https://brainsuite.ai/wp-content/uploads/2025/09/brainsuite_logo-1.webp
@@ -146,26 +155,37 @@ network: true
 overview: 'Brainsuite.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, Marketing, Artificial Intelligence, and Creative Effectiveness.
 
 
-  Brainsuite.ai''s developer surface includes pricing, signup flow, support, engineering blog, changelog, and 14 more developer resources.'
+  Brainsuite.ai''s developer surface includes pricing, signup flow, support, engineering blog, changelog, and 15 more developer resources.'
 plans:
-- name: Aimpower Plans Pricing
+- name: Brainsuite.ai Plans Pricing
   plan_count: 4
   slug: aimpower-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Aimpower Rate Limits
+  name: Brainsuite.ai Rate Limits
   slug: aimpower-rate-limits
 scopes:
-- name: Aimpower Scopes
+- name: Brainsuite.ai Scopes
   scope_count: 4
   slug: aimpower-scopes
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 31.7
+  composite: 29.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 27.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.99
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -173,12 +193,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -187,7 +207,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 31.7
+  previous_composite: 29.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -200,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -211,15 +231,15 @@ score:
 screenshot: https://apis.io/screenshots/aimpower/aimpower-2026-10-11T093322.png
 security:
 - kind: authentication
-  name: Aimpower Authentication
+  name: Brainsuite.ai Authentication
   slug: aimpower-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Aimpower Domain Security
+  name: Brainsuite.ai Domain Security
   slug: aimpower-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Aimpower Trust Center
+  name: Brainsuite.ai Trust Center
   slug: aimpower-trust-center
   summary_line: trust center published
 slug: aimpower

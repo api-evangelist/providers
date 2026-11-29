@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -71,10 +75,21 @@ name: USA TODAY
 nav: Providers
 network: true
 overview: USA TODAY is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Media, News, and Publishing.
-random_paper: 7
+random_paper: 9
 score:
   band: minimal
-  composite: 4.6
+  composite: 4.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 5.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.75
   coverage:
     artifact_dirs: 4
     catalog_earned: 19.0
@@ -89,21 +104,22 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 33.9
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 4.6
+  previous_composite: 4.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -112,11 +128,11 @@ score:
 screenshot: https://apis.io/screenshots/usa-today/usa-today-2026-06-20T200638.png
 security:
 - kind: domain-security
-  name: Usa Today Domain Security
+  name: USA TODAY Domain Security
   slug: usa-today-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Usa Today Vulnerability Disclosure
+  name: USA TODAY Vulnerability Disclosure
   slug: usa-today-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: usa-today

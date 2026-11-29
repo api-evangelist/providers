@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,41 +22,45 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The Unifonic Conversations API sends WhatsApp template and session messages and manages the WhatsApp service: template management and Meta catalog retrieval endpoints, incoming-message and delivery-st'
   name: Unifonic Conversations (WhatsApp) API
   slug: unifonic-conversations-whatsapp-api
-- baseURL: https://el.cloud.unifonic.com
-  baseurl_source: declared
+- baseURL: https://voice.unifonic.com/v1
+  baseurl_source: contract
   description: The Call Management and Status API from Unifonic — 2 operation(s) for call management and status.
   name: Unifonic Call Management and Status API
   slug: unifonic-call-management-and-status-api
-- baseURL: https://el.cloud.unifonic.com
-  baseurl_source: declared
+- baseURL: https://voice.unifonic.com/v1
+  baseurl_source: contract
   description: The Call Queue Management API from Unifonic — 2 operation(s) for call queue management.
   name: Unifonic Call Queue Management API
   slug: unifonic-call-queue-management-api
-- baseURL: https://el.cloud.unifonic.com
-  baseurl_source: declared
+- baseURL: https://voice.unifonic.com/v1
+  baseurl_source: contract
   description: The Number Masking API from Unifonic — 3 operation(s) for number masking.
   name: Unifonic Number Masking API
   slug: unifonic-number-masking-api
@@ -65,13 +69,13 @@ apis:
   description: The Rest API from Unifonic — 3 operation(s) for rest.
   name: Unifonic Rest API
   slug: unifonic-rest-api
-- baseURL: https://el.cloud.unifonic.com
-  baseurl_source: declared
+- baseURL: https://authenticate.cloud.api.unifonic.com
+  baseurl_source: contract
   description: The Verifications API from Unifonic — 2 operation(s) for verifications.
   name: Unifonic Verifications API
   slug: unifonic-verifications-api
-- baseURL: https://el.cloud.unifonic.com
-  baseurl_source: declared
+- baseURL: https://voice.unifonic.com/v1
+  baseurl_source: contract
   description: The Webhooks API from Unifonic — 1 operation(s) for webhooks.
   name: Unifonic Webhooks API
   slug: unifonic-webhooks-api
@@ -298,6 +302,31 @@ common:
   title: ''
   type: Compliance
   url: https://www.unifonic.com/en/legal/trust-centre
+- group: commercial
+  href: https://artifacts.apis.io/unifonic/terms/unifonic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unifonic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unifonic/privacy/unifonic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unifonic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unifonic/compliance/unifonic-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/unifonic-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/unifonic/eligibility/unifonic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unifonic-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/unifonic/data-license/unifonic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unifonic-data-license.yml
 created: '2026-07-17'
 description: Unifonic is a Saudi Arabia-based customer engagement and CPaaS platform, backed by SoftBank Vision Fund, that powers SMS, WhatsApp, voice, push notification, and OTP-verification communication for enterprises across the Middle East and beyond. Its developer surface spans an SMS (NextGen) REST API, an Authenticate API for multi-channel OTP verification, Voice APIs for calls, IVR, and number masking, and a WhatsApp Conversations API with template, session, and management endpoints, alongside webhooks for delivery status and channel events, mobile push SDKs, a web event-tracking SDK, chatbot and Flow Studio automation products, and a WhatsApp sandbox for testing.
 finops:
@@ -318,13 +347,13 @@ modified: '2026-07-21'
 name: Unifonic
 nav: Providers
 network: true
-overview: 'Unifonic publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Call Management and Status API, Call Queue Management API, Number Masking API, and 5 more. Tagged areas include Company, Enterprise, CPaaS, Messaging, and SMS.
+overview: 'Unifonic publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Call Management and Status API, Call Queue Management API, Number Masking API, and 5 more. Tagged areas include Company, Enterprise, CPaaS, Messaging, and SMS.
 
 
   The Unifonic catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Unifonic''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, release notes, and 30 more developer resources.'
+  Unifonic''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, release notes, and 35 more developer resources.'
 plans:
 - name: Unifonic Plans Pricing
   plan_count: 3
@@ -332,7 +361,7 @@ plans:
 - name: Unifonic Price Estimates
   plan_count: 0
   slug: unifonic-price-estimates
-random_paper: 19
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -348,22 +377,39 @@ rules:
   slug: unifonic-rules
 score:
   band: strong
-  composite: 61.1
+  composite: 60.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 20.4
+      score: 20.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.58
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 94.7
+    access_clarity: 97.9
     contract_governance: 13.6
-    contract_quality: 53.6
+    contract_quality: 53.9
     developer_ergonomics: 74.4
     discoverability: 71.4
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -372,7 +418,13 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 62.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.6
   provenance:
     conformance: derived
     contracts:
@@ -387,9 +439,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

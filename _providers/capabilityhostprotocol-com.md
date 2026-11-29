@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public API for querying capabilities, discovering agents and managing governance.
@@ -44,6 +48,7 @@ apis:
   slug: capability-host-protocol-api
 - baseURL: https://capabilityhostprotocol.com
   baseurl_source: declared
+  conformant_ops: 1
   description: CHP is the governed execution layer of the agentic web. This API exposes a natural-language query endpoint (/ask), the well-known discovery manifests, and the MCP server endpoint. For full tool invoca
   name: Capability Host Protocol — Public API API
   slug: capability-host-protocol-public-api-api
@@ -177,14 +182,14 @@ modified: '2026-11-04'
 name: Capability Host Protocol
 nav: Providers
 network: true
-overview: 'Capability Host Protocol publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including — Public API API, and 1 more. Tagged areas include Artificial Intelligence, Governance, Protocol, Capabilities, and Agents.
+overview: 'Capability Host Protocol publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including — Public API API, and 1 more. Tagged areas include Artificial Intelligence, Governance, Protocol, Capabilities, and Agents.
 
 
   The Capability Host Protocol catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Capability Host Protocol''s developer surface includes CLI, sandbox, getting-started guide, documentation, API reference, engineering blog, and 18 more developer resources.'
-random_paper: 14
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -200,21 +205,40 @@ rules:
   slug: capabilityhostprotocol-com-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.99
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 53.2
     catalog_earned_first_party: 0.0
     catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 42.0
-    developer_ergonomics: 38.1
-    discoverability: 66.1
-    operational_transparency: 3.9
+    contract_quality: 43.8
+    developer_ergonomics: 61.9
+    discoverability: 83.9
+    operational_transparency: 7.1
+  previous_composite: 33.0
   provenance:
     conformance: derived
     mcp: unknown
@@ -223,16 +247,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Capabilityhostprotocol Com Domain Security
+  name: Capability Host Protocol Domain Security
   slug: capabilityhostprotocol-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: capabilityhostprotocol-com

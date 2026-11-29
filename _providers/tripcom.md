@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 18.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Tripcom Agentic Access
+  name: Trip.com Agentic Access
   operation_count: 4
   slug: tripcom-agentic-access
   summary_line: 4 operations · 1 acting
@@ -163,14 +167,14 @@ modified: '2026-07-21'
 name: Trip.com
 nav: Providers
 network: true
-overview: 'Trip.com publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including SearchAttractionAndActivity API, SearchCars API, SearchFlightTicket API, and 1 more. Tagged areas include Company, Travel, Hotels, Flights, and Car Rental.
+overview: 'Trip.com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including SearchAttractionAndActivity API, SearchCars API, SearchFlightTicket API, and 1 more. Tagged areas include Company, Travel, Hotels, Flights, and Car Rental.
 
 
   The Trip.com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Trip.com''s developer surface includes engineering blog, support, and 14 more developer resources.'
-random_paper: 22
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -186,9 +190,26 @@ rules:
   slug: tripcom-rules
 score:
   band: emerging
-  composite: 25.4
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.08
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -196,13 +217,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 18.2
-    contract_quality: 43.5
+    contract_quality: 47.3
     developer_ergonomics: 18.5
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 25.4
+  previous_composite: 25.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -218,9 +239,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -228,7 +249,7 @@ score:
 screenshot: https://apis.io/screenshots/tripcom/tripcom-2026-09-02T164241.png
 security:
 - kind: domain-security
-  name: Tripcom Domain Security
+  name: Trip.com Domain Security
   slug: tripcom-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

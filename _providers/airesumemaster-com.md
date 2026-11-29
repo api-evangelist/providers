@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public API not documented; no machine‑readable contract discovered.
@@ -89,6 +93,31 @@ common:
   title: ''
   type: Website
   url: https://airesumemaster.com/
+- group: commercial
+  href: https://artifacts.apis.io/airesumemaster-com/terms/airesumemaster-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/airesumemaster-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/airesumemaster-com/privacy/airesumemaster-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airesumemaster-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/airesumemaster-com/eligibility/airesumemaster-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/airesumemaster-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/airesumemaster-com/ai-preferences/airesumemaster-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/airesumemaster-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/airesumemaster-com/data-license/airesumemaster-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/airesumemaster-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -109,31 +138,48 @@ network: true
 overview: 'AI Resume Master is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Resume, Builder, and AI-Resume.
 
 
-  AI Resume Master''s developer surface includes pricing, engineering blog, and 8 more developer resources.'
+  AI Resume Master''s developer surface includes pricing, engineering blog, and 13 more developer resources.'
 plans:
-- name: Airesumemaster Com Plans Pricing
+- name: AI Resume Master Plans Pricing
   plan_count: 2
   slug: airesumemaster-com-plans-pricing
 random_paper: 3
 score:
   band: emerging
-  composite: 13.3
+  composite: 17.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 17.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.49
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 14
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 58.0
+    developer_ergonomics: 2.4
+    discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 17.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 17.5
   provenance:
     mcp: unknown
   regulatory:
@@ -141,9 +187,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -151,7 +197,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Airesumemaster Com Domain Security
+  name: AI Resume Master Domain Security
   slug: airesumemaster-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: airesumemaster-com

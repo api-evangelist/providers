@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -110,6 +114,31 @@ common:
   title: ''
   type: Compliance
   url: https://cyscale.com/policies/security-policy/
+- group: commercial
+  href: https://artifacts.apis.io/cyscale/terms/cyscale-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cyscale-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cyscale/privacy/cyscale-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cyscale-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cyscale/compliance/cyscale-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cyscale-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cyscale/eligibility/cyscale-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cyscale-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cyscale/data-license/cyscale-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cyscale-data-license.yml
 created: '2026-07-17'
 description: Cyscale is an agentless, cloud-native application protection platform (CNAPP) that continuously monitors multi-cloud environments to surface, contextualize, and prioritize security risk. It unifies Cloud Security Posture Management (CSPM), Cloud Infrastructure Entitlement Management (CIEM), Kubernetes Security Posture Management (KSPM), and Data Security Posture Management (DSPM) into a single control plane, using a graph-based "Security Knowledge Graph" to map relationships between misconfigurations, vulnerabilities, identities, and data so teams know what to fix first. Cyscale connects to AWS, Azure, Google Cloud, and identity providers through secure, provider-native mechanisms and maps findings to compliance frameworks such as ISO 27001, SOC 2, PCI DSS, and NIST. Cyscale is a Seedcamp portfolio company; it exposes API keys for CI/CD and developer-tool integrations but does not publish a versioned public REST API specification.
 image: https://cyscale.com/static/homepage-og-a1c309aed394cac05774c1d975e81f13.png
@@ -121,13 +150,24 @@ network: true
 overview: 'Cyscale is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud Security, CNAPP, CSPM, and CIEM.
 
 
-  Cyscale''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, and 11 more developer resources.'
-random_paper: 20
+  Cyscale''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, and 16 more developer resources.'
+random_paper: 12
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 28.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.81
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -135,21 +175,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 38.1
-    discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 25.9
+    discoverability: 55.4
+    operational_transparency: 23.8
+  previous_composite: 27.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

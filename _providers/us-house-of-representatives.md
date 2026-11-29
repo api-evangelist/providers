@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Us House Of Representatives Agentic Access
+  name: US House of Representatives Agentic Access
   operation_count: 19
   slug: us-house-of-representatives-agentic-access
   summary_line: 19 operations
@@ -153,7 +157,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Us House Of Representatives Finops
+  name: US House of Representatives Finops
   primary_unit: request
   service_category: API
   slug: us-house-of-representatives-finops
@@ -180,7 +184,7 @@ modified: '2026-05-19'
 name: US House of Representatives
 nav: Providers
 network: true
-overview: 'US House of Representatives publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bills API, Committees API, Members API, and 3 more. Tagged areas include Federal Government, Legislation, Congress, Legislative, and Bills.
+overview: 'US House of Representatives publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Bills API, Committees API, Members API, and 3 more. Tagged areas include Federal Government, Legislation, Congress, Legislative, and Bills.
 
 
   The US House of Representatives catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -188,13 +192,13 @@ overview: 'US House of Representatives publishes 6 API contracts indexed on the 
 
   US House of Representatives'' developer surface includes authentication and 8 more developer resources.'
 plans:
-- name: Us House Of Representatives Plans Pricing
+- name: US House of Representatives Plans Pricing
   plan_count: 3
   slug: us-house-of-representatives-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Us House Of Representatives Rate Limits
+  name: US House of Representatives Rate Limits
   slug: us-house-of-representatives-rate-limits
 rules:
 - authorship: unmarked
@@ -222,7 +226,18 @@ rules:
   slug: us-house-of-representatives-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 13.3
+      score: 22.5
+      weight: 0.15
+    base: 29.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.24
   coverage:
     artifact_dirs: 18
     catalog_earned: 50.5
@@ -232,18 +247,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 52.1
+    contract_quality: 56.7
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 30.7
+  previous_composite: 31.2
   provenance:
     agentic_access: derived
     contracts:
@@ -257,8 +272,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -267,15 +282,15 @@ score:
 screenshot: https://apis.io/screenshots/us-house-of-representatives/us-house-of-representatives-2026-06-20T200622.png
 security:
 - kind: authentication
-  name: Us House Of Representatives Authentication
+  name: US House of Representatives Authentication
   slug: us-house-of-representatives-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Us House Of Representatives Domain Security
+  name: US House of Representatives Domain Security
   slug: us-house-of-representatives-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Us House Of Representatives Vulnerability Disclosure
+  name: US House of Representatives Vulnerability Disclosure
   slug: us-house-of-representatives-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: us-house-of-representatives

@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 45.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -332,6 +336,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/kroo/terms/kroo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kroo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kroo/eligibility/kroo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kroo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kroo/data-license/kroo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kroo-data-license.yml
 created: '2026-07-23'
 description: Kroo Bank Ltd is a UK app-based challenger bank, founded in 2016 and granted a full UK banking licence by the PRA/FCA in 2021 (restrictions lifted in 2022), that launched its digital-only personal current account in December 2022. Independent and venture-backed rather than mutual or part of a larger group, Kroo offers a fee-free everyday current account, interest-paying balances and "Kroo Pots", fee-free spending abroad, and FSCS deposit protection up to GBP 85,000. As an FCA-authorised ASPSP under PSD2, Kroo is a regulated Open Banking provider (though not one of the nine CMA9-mandated banks and, as a branchless digital bank, it publishes no Open Data reference APIs for ATMs or branches). It exposes the UK Open Banking Implementation Entity (OBIE) Read/Write API family - Account and Transaction Information, Payment Initiation, and Confirmation of Funds - through a Banfico-hosted developer portal at developer.kroo.banfico.io, secured with FAPI-grade OAuth2/OIDC, PSD2 strong
   customer authentication implemented as a CIBA decoupled (poll-mode) flow, and mutual-TLS client authentication using OBIE/eIDAS certificates, validated with the OpenID Foundation conformance suite.
@@ -341,14 +360,14 @@ modified: '2026-07-23'
 name: Kroo
 nav: Providers
 network: true
-overview: 'Kroo publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, Balances API, and 25 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'Kroo publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Account Access Consents API, Accounts API, Balances API, and 25 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The Kroo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kroo''s developer surface includes authentication, documentation, engineering blog, support, and 26 more developer resources.'
-random_paper: 11
+  Kroo''s developer surface includes authentication, documentation, engineering blog, support, and 29 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -368,10 +387,27 @@ scopes:
   slug: kroo-scopes
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 41.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.32
+      facet: regulatory
+      mean: 20.4
+      score: 42.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.45
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -379,12 +415,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 49.0
+    contract_quality: 56.0
     developer_ergonomics: 37.5
     discoverability: 69.6
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -393,7 +429,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 39.1
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -414,8 +450,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 42.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

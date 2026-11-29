@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 1
@@ -85,6 +89,7 @@ apis:
   slug: ntropy-labels-api
 - baseURL: https://api.ntropy.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Miscellaneous endpoint.
   name: Ntropy Misc API
   slug: ntropy-misc-api
@@ -202,6 +207,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/ntropy-api-v3-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/ntropy/terms/ntropy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ntropy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ntropy/privacy/ntropy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ntropy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ntropy/compliance/ntropy-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ntropy-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ntropy/eligibility/ntropy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ntropy-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ntropy/data-license/ntropy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ntropy-data-license.yml
 - group: company
   title: ''
   type: Website
@@ -391,18 +421,18 @@ modified: '2026-08-14'
 name: Ntropy
 nav: Providers
 network: true
-overview: 'Ntropy publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Holder API, Bank statements API, Batches API, and 12 more. Tagged areas include Company, Fintech, Transaction Enrichment, Financial Data, and Data Enrichment.
+overview: 'Ntropy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Account Holder API, Bank statements API, Batches API, and 12 more. Tagged areas include Company, Fintech, Transaction Enrichment, Financial Data, and Data Enrichment.
 
 
   The Ntropy catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ntropy''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 35 more developer resources.'
+  Ntropy''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 40 more developer resources.'
 plans:
 - name: Ntropy Plans Pricing
   plan_count: 0
   slug: ntropy-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 24
   name: Ntropy Rate Limits
@@ -422,28 +452,45 @@ rules:
   slug: ntropy-rules
 score:
   band: strong
-  composite: 58.6
+  composite: 61.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 16.6
+      score: 21.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.28
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 62.8
+    contract_quality: 65.1
     developer_ergonomics: 70.8
-    discoverability: 71.7
-    operational_transparency: 65.8
+    discoverability: 81.7
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.5
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -459,9 +506,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

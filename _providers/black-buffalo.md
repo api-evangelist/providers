@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-06'
+  score: 42.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -202,6 +207,26 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://equityzen.com/company/blackbuffalo/
+- group: commercial
+  href: https://artifacts.apis.io/black-buffalo/terms/black-buffalo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/black-buffalo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/black-buffalo/privacy/black-buffalo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/black-buffalo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/black-buffalo/eligibility/black-buffalo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/black-buffalo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/black-buffalo/ai-preferences/black-buffalo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/black-buffalo-ai-preferences.yml
 created: '2026-08-07'
 description: 'Black Buffalo Inc. is an American smokeless tobacco alternative company founded in 2015 and headquartered in Chicago, Illinois, selling nicotine pouches, long cut dip and its nicotine-free ZERO line direct to adult consumers at blackbuffalo.com and through convenience and fuel retailers. Imperial Brands'' U.S. subsidiary ITG Brands acquired the company in May 2026. Black Buffalo runs no developer program and publishes no OpenAPI, but its Shopify-hosted storefront exposes a substantial machine-readable surface from its own domain: an anonymously introspectable Storefront GraphQL API, TWO live Model Context Protocol servers whose tools/list both answer anonymously, a Universal Commerce Protocol merchant profile at /.well-known/ucp, OpenID Connect and RFC 8414 discovery for customer accounts, and a provider-authored /agents.md and /llms.txt that tell AI agents which surface to use, what claims they may not make about a regulated nicotine product, and that no agent may finalize
   payment without contemporaneous human approval.'
@@ -218,8 +243,8 @@ network: true
 overview: 'Black Buffalo is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer Packaged Goods, Nicotine Pouches, Smokeless Tobacco Alternative, and E-Commerce.
 
 
-  Black Buffalo''s developer surface includes documentation, authentication, FAQ, engineering blog, support, signup flow, and 26 more developer resources.'
-random_paper: 17
+  Black Buffalo''s developer surface includes documentation, authentication, FAQ, engineering blog, support, signup flow, and 30 more developer resources.'
+random_paper: 15
 scopes:
 - name: Black Buffalo Scopes
   scope_count: 4
@@ -227,9 +252,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 28.3
+  composite: 29.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 27.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.01
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -237,9 +273,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 9.3
+    contract_quality: 10.7
     developer_ergonomics: 30.4
     discoverability: 80.0
     operational_transparency: 0.0
@@ -250,7 +286,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.3
+  previous_composite: 29.0
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -261,9 +297,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

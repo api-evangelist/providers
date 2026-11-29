@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Contacts Management API for the Vodafone Business Messaging Hub, providing CRUD over contacts, lists and custom fields for SMS/MMS campaigns. Documented as an Apiary API Blueprint (project subdomain c
@@ -234,13 +238,33 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/tpg-telecom/terms/tpg-telecom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tpg-telecom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tpg-telecom/privacy/tpg-telecom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tpg-telecom-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tpg-telecom/eligibility/tpg-telecom-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tpg-telecom-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tpg-telecom/data-license/tpg-telecom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tpg-telecom-data-license.yml
 created: '2026-07-25'
 description: 'TPG Telecom Limited is Australia''s second-largest telecommunications company and an ASX-listed mobile network operator and fixed broadband carrier, formed by the 2020 merger of Vodafone Hutchison Australia and TPG Corporation. It runs its own mobile network reaching 98.4% of the Australian population and sells under the Vodafone, TPG, iiNet, Internode, Lebara and felix brands, with business, enterprise, government and wholesale services consolidated under Vodafone Business. In the telecom API value chain TPG Telecom sits squarely on the network side and not the developer side: it publishes no first-party developer portal, no downloadable OpenAPI, and no network APIs. Its only public, callable developer surface is the Vodafone Business Messaging Hub — a white-labelled Sinch MessageMedia (Sinch Engage) CPaaS platform running on TPG-branded hosts at messaging.tpgtelecom.com.au and api.messaging.tpgtelecom.com.au, with documentation served from a Zendesk help centre and an Apiary
   API Blueprint owned by MessageMedia. On the sector''s defining signal, CAMARA and GSMA Open Gateway, TPG Telecom is a stated non-participant: while Telstra went live with Number Verification and SIM Swap through Aduna and Optus signalled it would follow, TPG''s public position is that it is "closely watching developments like GSMA Open Gateway" while prioritising local scam prevention — a watching brief, not an implementation. TPG Telecom is therefore partner-gated and aggregator-mediated: developers reach its network through a CPaaS supplier, not through TPG.'
 finops:
 - has_sources: true
   method: derived
-  name: Tpg Telecom Finops
+  name: TPG Telecom Finops
   primary_unit: subscription
   service_category: ''
   slug: tpg-telecom-finops
@@ -257,24 +281,35 @@ overview: 'TPG Telecom is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The TPG Telecom catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  TPG Telecom''s developer surface includes authentication, documentation, getting-started guide, support, pricing, legal docs, and 33 more developer resources.'
+  TPG Telecom''s developer surface includes authentication, documentation, getting-started guide, support, pricing, legal docs, and 37 more developer resources.'
 plans:
-- name: Tpg Telecom Plans
+- name: TPG Telecom Plans
   plan_count: 5
   slug: tpg-telecom-plans
-- name: Tpg Telecom Price Estimates
+- name: TPG Telecom Price Estimates
   plan_count: 0
   slug: tpg-telecom-price-estimates
-random_paper: 17
+random_paper: 3
 rate_limits:
 - limit_count: 3
-  name: Tpg Telecom Rate Limits
+  name: TPG Telecom Rate Limits
   slug: tpg-telecom-rate-limits
 score:
   band: developing
-  composite: 51.4
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 20.4
+      score: 30.8
+      weight: 0.15
+    base: 49.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.75
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -282,12 +317,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 70.2
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 47.0
-    discoverability: 67.0
-    operational_transparency: 71.1
+    discoverability: 67.9
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -295,7 +330,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 51.4
+  previous_composite: 50.8
   provenance:
     conformance: derived
     mcp: derived
@@ -306,8 +341,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -316,15 +351,15 @@ score:
 screenshot: https://apis.io/screenshots/tpg-telecom/tpg-telecom-2026-08-17T082417.png
 security:
 - kind: authentication
-  name: Tpg Telecom Authentication
+  name: TPG Telecom Authentication
   slug: tpg-telecom-authentication
   summary_line: http/hmac · 3 schemes
 - kind: domain-security
-  name: Tpg Telecom Domain Security
+  name: TPG Telecom Domain Security
   slug: tpg-telecom-domain-security
   summary_line: TLSv1.2 · DMARC
 - kind: vulnerability-disclosure
-  name: Tpg Telecom Vulnerability Disclosure
+  name: TPG Telecom Vulnerability Disclosure
   slug: tpg-telecom-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

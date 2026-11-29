@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -63,6 +67,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.allcitycom.com/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/all-city-communications/terms/all-city-communications-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/all-city-communications-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/all-city-communications/eligibility/all-city-communications-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/all-city-communications-eligibility.yml
 created: '2026-07-17'
 description: All City Communications is a Wisconsin-based telephone answering and call center service provider offering 24/7 live answering for businesses across many industries. Founded in 1979 (originally as a paging service), the company operates from Green Bay and Milwaukee and delivers custom call scripting, message delivery by text, email or live call patching, call recording with secure storage, a customer web portal for real-time call data, and detailed call reporting. It serves property management, home restoration, electrical / plumbing / HVAC trades, municipalities, home health and hospice, healthcare, legal, landscaping, and travel and hospitality clients. All City Communications is a service business and does not currently publish a public developer API, OpenAPI specification, or developer portal.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/all-city-communications.png
@@ -74,13 +88,24 @@ network: true
 overview: 'All City Communications is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Answering Service, Call Center, Telecommunications, and Communications.
 
 
-  All City Communications'' developer surface includes pricing, signup flow, support, and 3 more developer resources.'
-random_paper: 5
+  All City Communications'' developer surface includes pricing, signup flow, support, and 5 more developer resources.'
+random_paper: 17
 score:
   band: minimal
-  composite: 10.1
+  composite: 10.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.56
+      facet: regulatory
+      mean: 20.4
+      score: 3.3
+      weight: 0.15
+    base: 12.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.02
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 5
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -88,7 +113,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -107,15 +132,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 10.1
+  previous_composite: 10.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
     score: 3.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

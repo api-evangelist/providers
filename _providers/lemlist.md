@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.0
-  scored_at: '2026-11-06'
+  score: 63.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 86
   human_in_the_loop: 0
-  name: Lemlist Agentic Access
+  name: lemlist Agentic Access
   operation_count: 153
   slug: lemlist-agentic-access
   summary_line: 153 operations · 86 acting
@@ -751,16 +755,51 @@ common:
   title: ''
   type: LlmsText
   url: https://developer.lemlist.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lemlist/terms/lemlist-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lemlist-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lemlist/privacy/lemlist-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lemlist-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/lemlist/deprecation/lemlist-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/lemlist-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lemlist/compliance/lemlist-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lemlist-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lemlist/eligibility/lemlist-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lemlist-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lemlist/ai-preferences/lemlist-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lemlist-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lemlist/data-license/lemlist-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lemlist-data-license.yml
 created: '2026-05-11'
 description: lemlist is a sales engagement and cold outreach platform from lempire that helps sales teams build prospect lists, personalize multichannel campaigns across email, LinkedIn, phone, SMS and WhatsApp, and automate follow-ups to book more meetings. It includes a 650M+ record B2B lead database, credit-metered email and phone enrichment, Signal Agents that watch for buying triggers, a unified reply inbox, and lemwarm deliverability warm-up. The developer surface is unusually agent-forward for its category - a 143-operation REST API documented with a published OpenAPI, a hosted remote MCP server at app.lemlist.com/mcp with OAuth 2.1 and dynamic client registration, an official OpenAPI-generated CLI on npm, an llms.txt index, a published Agent Skill, and a 76-event webhook catalog.
 examples:
 - key_count: 143
-  name: Lemlist Examples
+  name: lemlist Examples
   slug: lemlist-examples
 finops:
 - has_sources: true
   method: derived
-  name: Lemlist Finops
+  name: lemlist Finops
   primary_unit: unlimited users
   service_category: ''
   slug: lemlist-finops
@@ -775,24 +814,24 @@ modified: '2026-08-13'
 name: lemlist
 nav: Providers
 network: true
-overview: 'lemlist publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Sequences API, Leads API, and 19 more. Tagged areas include Email Outreach, Sales Engagement, Cold Email, Sales Automation, and LinkedIn Outreach.
+overview: 'lemlist publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Campaigns API, Sequences API, Leads API, and 19 more. Tagged areas include Email Outreach, Sales Engagement, Cold Email, Sales Automation, and LinkedIn Outreach.
 
 
   The lemlist catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  lemlist''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
+  lemlist''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 44 more developer resources.'
 plans:
-- name: Lemlist Plans Pricing
+- name: lemlist Plans Pricing
   plan_count: 5
   slug: lemlist-plans-pricing
-- name: Lemlist Price Estimates
+- name: lemlist Price Estimates
   plan_count: 0
   slug: lemlist-price-estimates
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Lemlist Rate Limits
+  name: lemlist Rate Limits
   slug: lemlist-rate-limits
 rules:
 - authorship: generated
@@ -808,15 +847,32 @@ rules:
     warn: 13
   slug: lemlist-rules
 scopes:
-- name: Lemlist Scopes
+- name: lemlist Scopes
   scope_count: 14
   slug: lemlist-scopes
   summary_line: 14 scopes · authorizationCode
 score:
   band: exemplar
   composite: 76.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 67.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.04
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 45
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -824,12 +880,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 31.8
     contract_quality: 55.9
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 57.9
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -856,8 +912,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -865,19 +921,19 @@ score:
 screenshot: https://apis.io/screenshots/lemlist/lemlist-2026-06-20T184417.png
 security:
 - kind: authentication
-  name: Lemlist Authentication
+  name: lemlist Authentication
   slug: lemlist-authentication
   summary_line: http/apiKey/oauth2/openIdConnect · 4 schemes
 - kind: domain-security
-  name: Lemlist Domain Security
+  name: lemlist Domain Security
   slug: lemlist-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Lemlist Vulnerability Disclosure
+  name: lemlist Vulnerability Disclosure
   slug: lemlist-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Lemlist Trust Center
+  name: lemlist Trust Center
   slug: lemlist-trust-center
   summary_line: SOC 2 Type 2
 skill_count: 3

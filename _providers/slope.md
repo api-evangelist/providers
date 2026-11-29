@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 25
+- acting_count: 24
   human_in_the_loop: 0
   name: Slope Agentic Access
   operation_count: 40
   slug: slope-agentic-access
-  summary_line: 40 operations · 25 acting
+  summary_line: 40 operations · 24 acting
 api_count: 1
 apis:
 - baseURL: https://api.slopepay.com
@@ -320,6 +324,31 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/slope-sandbox-approve-order.yml
+- group: commercial
+  href: https://artifacts.apis.io/slope/terms/slope-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/slope-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/slope/privacy/slope-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/slope-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/slope/eligibility/slope-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/slope-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/slope/ai-preferences/slope-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/slope-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/slope/data-license/slope-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/slope-data-license.yml
 created: '2026-07-17'
 description: Slope is a fintech company providing credit infrastructure for business lending - an embedded buy-now-pay-later (BNPL) and working-capital solution that lets merchants offer flexible net-terms financing to their business (B2B) buyers at checkout with no added risk. Its platform combines an embedded line-of-credit product, the SlopeScore business cash-flow score for underwriting, and a developer API (v4) for creating customers and orders, driving checkout via the Slope.js widget or a hosted redirect, finalizing orders for payout, issuing refunds/adjustments, handling repayments, and subscribing to webhook events. Slope is backed by GGV Capital and has announced a relationship with Amazon.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/slope.png
@@ -328,14 +357,14 @@ modified: '2026-07-21'
 name: Slope
 nav: Providers
 network: true
-overview: 'Slope publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Customers API, Files API, and 7 more. Tagged areas include Company, Fintech, Payments, Embedded Finance, and Buy Now Pay Later.
+overview: 'Slope publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Auth API, Customers API, Files API, and 7 more. Tagged areas include Company, Fintech, Payments, Embedded Finance, and Buy Now Pay Later.
 
 
   The Slope catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Slope''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, sandbox, changelog, and 29 more developer resources.'
-random_paper: 19
+  Slope''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, sandbox, changelog, and 34 more developer resources.'
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Slope Rate Limits
@@ -355,23 +384,40 @@ rules:
   slug: slope-rules
 score:
   band: developing
-  composite: 50.0
+  composite: 51.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 49.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.69
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 58.2
+    contract_quality: 58.4
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 43.4
-  previous_composite: 47.1
+    operational_transparency: 39.3
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -387,9 +433,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

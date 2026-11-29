@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 2
-  name: Codesandbox Agentic Access
+  name: CodeSandbox Agentic Access
   operation_count: 27
   slug: codesandbox-agentic-access
   summary_line: 27 operations · 20 acting · 2 human-in-the-loop
@@ -97,7 +101,7 @@ apis:
   description: Workspace and organization management
   name: CodeSandbox Workspace API
   slug: codesandbox-workspace-api
-artifact_total: 32
+artifact_total: 42
 collections:
 - collection_type: open
   name: CodeSandbox meta API
@@ -204,25 +208,30 @@ common:
   title: ''
   type: FinOps
   url: finops/codesandbox-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/codesandbox/data-license/codesandbox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/codesandbox-data-license.yml
 created: '2026-06-12'
 description: CodeSandbox is a browser-based development environment platform that enables developers to create, share, and collaborate on interactive coding sandboxes instantly in the browser. The platform provides a cloud-based IDE with Firecracker microVM infrastructure that supports snapshotting, cloning, and running isolated development environments at scale. CodeSandbox offers the CodeSandbox SDK for programmatically spinning up AI sandboxes and development environments, the Sandpack component toolkit for embedding live-running code editing experiences, and a browser sandbox Define API for generating sandboxes on the fly from code examples. Trusted by over 4.5 million developers monthly, it serves individual developers, professional teams, and AI product builders needing concurrent sandboxed environments.
 examples:
 - key_count: 4
-  name: Codesandbox Sandbox Create Example
+  name: CodeSandbox Sandbox Create Example
   slug: codesandbox-sandbox-create-example
 - key_count: 4
-  name: Codesandbox Sandbox List Example
+  name: CodeSandbox Sandbox List Example
   slug: codesandbox-sandbox-list-example
 - key_count: 4
-  name: Codesandbox Vm Create Session Example
+  name: CodeSandbox Vm Create Session Example
   slug: codesandbox-vm-create-session-example
 - key_count: 4
-  name: Codesandbox Vm Start Example
+  name: CodeSandbox Vm Start Example
   slug: codesandbox-vm-start-example
 finops:
 - has_sources: true
   method: generated
-  name: Codesandbox Finops
+  name: CodeSandbox Finops
   primary_unit: ''
   service_category: Developer Tools
   slug: codesandbox-finops
@@ -232,15 +241,45 @@ json_schemas:
 - name: MetaInformation
   property_count: 3
   slug: codesandbox-meta-information
+- name: PreviewHostListResponse
+  property_count: 3
+  slug: codesandbox-preview-host-list-response
+- name: PreviewHostRequest
+  property_count: 1
+  slug: codesandbox-preview-host-request
 - name: PreviewToken
   property_count: 4
   slug: codesandbox-preview-token
 - name: Sandbox
   property_count: 9
   slug: codesandbox-sandbox
+- name: TemplateCreateRequest
+  property_count: 4
+  slug: codesandbox-template-create-request
+- name: TemplateCreateResponse
+  property_count: 3
+  slug: codesandbox-template-create-response
+- name: TokenCreateRequest
+  property_count: 4
+  slug: codesandbox-token-create-request
+- name: TokenCreateResponse
+  property_count: 3
+  slug: codesandbox-token-create-response
+- name: TokenUpdateRequest
+  property_count: 4
+  slug: codesandbox-token-update-request
+- name: TokenUpdateResponse
+  property_count: 3
+  slug: codesandbox-token-update-response
 - name: VMStartResponse
   property_count: 3
   slug: codesandbox-vm-start-response
+- name: WorkspaceCreateRequest
+  property_count: 1
+  slug: codesandbox-workspace-create-request
+- name: WorkspaceCreateResponse
+  property_count: 3
+  slug: codesandbox-workspace-create-response
 jsonld:
 - class_count: 0
   name: Codesandbox Context
@@ -251,21 +290,21 @@ modified: '2026-06-12'
 name: CodeSandbox
 nav: Providers
 network: true
-overview: 'CodeSandbox publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Meta API, Preview Host API, Preview Token API, and 7 more. Tagged areas include Developer Tools, Cloud IDE, Code Sandboxes, Browser Development, and AI Sandboxes.
+overview: 'CodeSandbox publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Meta API, Preview Host API, Preview Token API, and 7 more. Tagged areas include Developer Tools, Cloud IDE, Code Sandboxes, Browser Development, and AI Sandboxes.
 
 
   The CodeSandbox catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CodeSandbox''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, and 15 more developer resources.'
+  CodeSandbox''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, and 16 more developer resources.'
 plans:
-- name: Codesandbox Plans Pricing
+- name: CodeSandbox Plans Pricing
   plan_count: 4
   slug: codesandbox-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 7
-  name: Codesandbox Rate Limits
+  name: CodeSandbox Rate Limits
   slug: codesandbox-rate-limits
 rules:
 - authorship: generated
@@ -281,9 +320,31 @@ rules:
   slug: codesandbox-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 37.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 0.15
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.33
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -291,16 +352,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 17.0
     contract_governance: 23.5
-    contract_quality: 60.8
+    contract_quality: 66.6
     developer_ergonomics: 25.0
     discoverability: 57.1
-    operational_transparency: 34.2
+    operational_transparency: 38.1
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 36.7
+  previous_composite: 37.3
   provenance:
     agentic_access: derived
     contracts:
@@ -313,9 +374,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -323,11 +384,11 @@ score:
 screenshot: https://apis.io/screenshots/codesandbox/codesandbox-2026-06-20T174706.png
 security:
 - kind: authentication
-  name: Codesandbox Authentication
+  name: CodeSandbox Authentication
   slug: codesandbox-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Codesandbox Domain Security
+  name: CodeSandbox Domain Security
   slug: codesandbox-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: codesandbox

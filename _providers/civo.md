@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Civo Cloud API (v2) covers the Civo cloud platform -- instances, Kubernetes clusters, networks and VPCs, firewalls, volumes, databases, object stores, regions, disk images and webhooks. Requests c
@@ -210,6 +214,21 @@ common:
   title: ''
   type: About
   url: https://www.civo.com/about
+- group: commercial
+  href: https://artifacts.apis.io/civo/terms/civo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/civo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/civo/privacy/civo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/civo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/civo/eligibility/civo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/civo-eligibility.yml
 created: '2026-10-18'
 description: Civo is a sovereign cloud and AI platform ("Civo - Sovereign Cloud and AI Platform") offering public cloud services including managed Kubernetes, compute instances, databases and the Konstruct IDP, private cloud via CivoStack Enterprise and Civo FlexCore, and Civo AI GPU workloads. Developers manage resources through the Civo Cloud API (api.civo.com), documented at civo.com/api, along with webhooks, a dashboard, documentation and a public GitHub organization.
 image: https://www.civo.com/cms/api/media/file/homepage-social-1200x630.png
@@ -224,12 +243,12 @@ overview: 'Civo is listed with 2 APIs on the [APIs.io](https://apis.io/) network
   The Civo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Civo''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
+  Civo''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 31 more developer resources.'
 plans:
 - name: Civo Plans Pricing
   plan_count: 1
   slug: civo-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Civo Rate Limits
@@ -253,30 +272,41 @@ scopes:
   slug: civo-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.0
+  band: developing
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    base: 47.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.26
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 50.8
     catalog_earned_first_party: 8.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.3
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 11.7
-    developer_ergonomics: 48.8
-    discoverability: 75.0
-    operational_transparency: 19.7
+    contract_quality: 12.2
+    developer_ergonomics: 71.4
+    discoverability: 87.5
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.3
+  previous_composite: 50.3
   provenance:
     conformance: first-party
     contracts:
@@ -290,13 +320,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/civo/civo-2026-11-03T124246.png
 security:
 - kind: authentication

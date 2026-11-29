@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Spanish invoicing API with Verifactu compliance (RD 1007/2023): customers, invoices with chained hash and QR, expenses, recurring invoices, Facturae/FACe and Modelo 303/349/390 figures.'
@@ -47,6 +51,11 @@ apis:
   slug: contix-api
 artifact_total: 7
 common:
+- group: agent
+  href: https://artifacts.apis.io/contix-es/mcp/contix-es-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/contix-es-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/contix-es/rules/contix-es-rules.yml
   title: ''
@@ -148,15 +157,15 @@ overview: 'contix-es publishes 1 API contract indexed on the [APIs.io](https://a
   The contix-es catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  contix-es'' developer surface includes authentication, signup flow, and 15 more developer resources.'
+  contix-es'' developer surface includes authentication, signup flow, and 16 more developer resources.'
 plans:
-- name: Contix Es Plans Pricing
+- name: contix-es Plans Pricing
   plan_count: 1
   slug: contix-es-plans-pricing
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Contix Es Rate Limits
+  name: contix-es Rate Limits
   slug: contix-es-rate-limits
 rules:
 - authorship: generated
@@ -174,21 +183,38 @@ rules:
 score:
   band: thin
   composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 28.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.64
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 69.8
     catalog_earned_first_party: 16.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 17.3
-    developer_ergonomics: 23.1
-    discoverability: 73.2
-    operational_transparency: 21.1
+    contract_quality: 17.5
+    developer_ergonomics: 27.9
+    discoverability: 75.0
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -203,31 +229,31 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.4
+  previous_composite: 30.6
   provenance:
     conformance: derived
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/contix-es/contix-es-2026-11-03T125214.png
 security:
 - kind: authentication
-  name: Contix Es Authentication
+  name: contix-es Authentication
   slug: contix-es-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Contix Es Domain Security
+  name: contix-es Domain Security
   slug: contix-es-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: contix-es

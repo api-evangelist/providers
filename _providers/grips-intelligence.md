@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST data API exposing Grips Intelligence e-commerce analytics. Requests are HTTPS POSTs carrying a GraphQL-style query envelope (query + variables), scoped by domain, date range, and country. Endpoin
@@ -137,6 +141,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/grips-intelligence-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/grips-intelligence/terms/grips-intelligence-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/grips-intelligence-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/grips-intelligence/privacy/grips-intelligence-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/grips-intelligence-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/grips-intelligence/eligibility/grips-intelligence-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/grips-intelligence-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/grips-intelligence/ai-preferences/grips-intelligence-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/grips-intelligence-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/grips-intelligence/data-license/grips-intelligence-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/grips-intelligence-data-license.yml
 created: '2026-07-17'
 description: Grips Intelligence (Peekd) is an e-commerce intelligence platform that provides daily online and offline product sales measurement and competitive analysis. It tracks competitor metrics — units sold, pricing, revenue per product, top sellers, and new product launches — across major retailers, alongside domain-level site metrics such as revenue, conversion rate, average order value, and traffic sources. Data is available at SKU and category granularity for brand and category benchmarking and new-product opportunity discovery. Grips exposes a REST Data API (API-key authenticated) and an OAuth-protected remote MCP server ("Peekd Data MCP") that make its intelligence data programmatically and agent-accessible.
 image: https://gripsintelligence.com/favicon/apple-touch-icon.png
@@ -152,8 +181,8 @@ network: true
 overview: 'Grips Intelligence is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-commerce Intelligence, Competitive Intelligence, Market Research, and Analytics.
 
 
-  Grips Intelligence''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, support, authentication, and 14 more developer resources.'
-random_paper: 13
+  Grips Intelligence''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, support, authentication, and 19 more developer resources.'
+random_paper: 15
 scopes:
 - name: Grips Intelligence Scopes
   scope_count: 1
@@ -161,9 +190,20 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 28.0
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 27.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.64
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -171,13 +211,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 28.0
+    operational_transparency: 4.8
+  previous_composite: 28.6
   provenance:
     mcp: first-party
   regulatory:
@@ -185,9 +225,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

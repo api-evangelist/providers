@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: REST API for Banking as a Service (digital and escrow accounts, Pix, TED, boletos, cards, DDA) and Lending as a Service (debt issuance, simulation, formalization), served from the shared BaaS/LaaS hos
@@ -190,6 +194,11 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@qitechoficial/videos
+- group: other
+  href: https://artifacts.apis.io/qi-tech/privacy/qi-tech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qi-tech-privacy-policy.yml
 created: '2026-10-18'
 description: 'QI Tech (legal entity on its docs: QI Sociedade de Crédito Direto S.A.) is a Brazilian financial-infrastructure company offering regulated APIs to build financial products: Lending as a Service (debt issuance, simulation, formalization, payroll-deductible credit), Banking as a Service (digital accounts, Pix, TED, boletos, escrow accounts), Risk Solutions (KYC, onboarding, antifraud, credit analysis, SCR) and investment fund administration and custody (FIDC, DTVM). Its developer documentation at docs.qitech.com.br covers API key exchange, authentication, webhooks and an API playground.'
 image: https://qitech.com.br/covers/qi-tech-infraestrutura-financeira-baas-laas-fidc.png
@@ -228,15 +237,15 @@ overview: 'QI Tech is listed with 5 APIs on the [APIs.io](https://apis.io/) netw
   The QI Tech catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  QI Tech''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, YouTube channel, and 21 more developer resources.'
+  QI Tech''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, YouTube channel, and 22 more developer resources.'
 plans:
-- name: Qi Tech Plans Pricing
+- name: QI Tech Plans Pricing
   plan_count: 1
   slug: qi-tech-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Qi Tech Rate Limits
+  name: QI Tech Rate Limits
   slug: qi-tech-rate-limits
 rules:
 - authorship: generated
@@ -252,28 +261,39 @@ rules:
     warn: 0
   slug: qi-tech-rules
 scopes:
-- name: Qi Tech Scopes
+- name: QI Tech Scopes
   scope_count: 0
   slug: qi-tech-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 31.6
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 19.5
+      score: 22.3
+      weight: 0.15
+    base: 37.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.52
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 31
     catalog_earned: 73.0
     catalog_earned_first_party: 8.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 33.3
-    contract_quality: 26.0
-    developer_ergonomics: 33.3
-    discoverability: 79.5
-    operational_transparency: 7.9
+    contract_quality: 28.9
+    developer_ergonomics: 54.8
+    discoverability: 80.4
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -287,7 +307,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.4
+  previous_composite: 37.5
   provenance:
     conformance: first-party
     contracts:
@@ -301,21 +321,22 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/qi-tech/qi-tech-2026-11-03T141744.png
 security:
 - kind: authentication
-  name: Qi Tech Authentication
+  name: QI Tech Authentication
   slug: qi-tech-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Qi Tech Domain Security
+  name: QI Tech Domain Security
   slug: qi-tech-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: qi-tech

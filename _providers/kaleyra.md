@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 4
   human_in_the_loop: 0
   name: Kaleyra Agentic Access
   operation_count: 7
   slug: kaleyra-agentic-access
-  summary_line: 7 operations · 5 acting
+  summary_line: 7 operations · 4 acting
 api_count: 1
 apis:
 - description: Send single and batch transactional email (Email API v2) with domain management, templates, webhooks, and delivery statistics.
@@ -59,21 +63,50 @@ apis:
   baseurl_source: declared
   description: Send SMS, WhatsApp, and RCS messages and read their status.
   name: Kaleyra Messages API
+  phrasing_intents:
+  - id: sendMessage
+    intent: Send an SMS, WhatsApp or RCS message
+    question: How do I send a text message to a customer's phone number?
+  - id: listMessages
+    intent: List message logs and delivery status
+    question: Which messages did my account send and what was their delivery status?
+  - id: getMessageStatus
+    intent: Check the delivery status of one message
+    question: Did a specific message get delivered to the recipient?
+  phrasing_ops: 3
   slug: kaleyra-messages-api
 - baseURL: https://api.kaleyra.io
   baseurl_source: declared
   description: Generate and validate one-time passwords (OTP).
   name: Kaleyra Verify API
+  phrasing_intents:
+  - id: generateOtp
+    intent: Send an OTP to a phone number
+    question: How do I send a one-time password to a user's phone?
+  - id: validateOtp
+    intent: Validate an OTP
+    question: How do I check that a user's entered code is correct?
+  phrasing_ops: 2
   slug: kaleyra-verify-api
 - baseURL: https://api.kaleyra.io
   baseurl_source: declared
   description: Kaleyra Video (WebRTC) room orchestration via REST.
   name: Kaleyra Video API
+  phrasing_intents:
+  - id: createVideoRoom
+    intent: Create a WebRTC video room
+    question: How do I start a video call with several participants?
+  phrasing_ops: 1
   slug: kaleyra-video-api
 - baseURL: https://api.kaleyra.io
   baseurl_source: declared
   description: Click-to-call and outbound voice.
   name: Kaleyra Voice API
+  phrasing_intents:
+  - id: clickToCall
+    intent: Place a click-to-call bridged voice call
+    question: How do I connect two people with a click-to-call bridge?
+  phrasing_ops: 1
   slug: kaleyra-voice-api
 artifact_total: 28
 asyncapis:
@@ -292,6 +325,11 @@ common:
   title: ''
   type: Blog
   url: https://www.kaleyra.com/blog/
+- group: other
+  href: https://artifacts.apis.io/kaleyra/privacy/kaleyra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kaleyra-privacy-policy.yml
 created: '2026-07-17'
 description: Kaleyra is a global omnichannel CPaaS provider (a Tata Communications company since October 2023) offering SMS, WhatsApp, RCS, Voice, Email, Verify (OTP), and Video communication APIs. Its REST APIs authenticate with an api-key header, address accounts by SID in the path, and are served from region-specific hosts for India, APAC, and EU data residency.
 finops:
@@ -308,18 +346,18 @@ modified: '2026-07-17'
 name: Kaleyra
 nav: Providers
 network: true
-overview: 'Kaleyra publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Messages API, Verify API, Video API, and 3 more. Tagged areas include CPaaS, Messaging, SMS, WhatsApp, and Voice.
+overview: 'Kaleyra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Messages API, Verify API, Video API, and 3 more. Tagged areas include CPaaS, Messaging, SMS, WhatsApp, and Voice.
 
 
   The Kaleyra catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kaleyra''s developer surface includes authentication, changelog, getting-started guide, API reference, support, documentation, engineering blog, and 33 more developer resources.'
+  Kaleyra''s developer surface includes authentication, changelog, getting-started guide, API reference, support, documentation, engineering blog, and 34 more developer resources.'
 plans:
 - name: Kaleyra Plans Pricing
   plan_count: 2
   slug: kaleyra-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 4
   name: Kaleyra Rate Limits
@@ -339,22 +377,39 @@ rules:
   slug: kaleyra-rules
 score:
   band: developing
-  composite: 47.6
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.44
+      facet: regulatory
+      mean: 20.4
+      score: 23.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.37
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 37
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 56.7
+    contract_quality: 56.9
     developer_ergonomics: 67.3
     discoverability: 73.2
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -362,7 +417,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 45.0
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -385,8 +440,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 23.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

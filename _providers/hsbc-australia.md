@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 42.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Hsbc Australia Agentic Access
+  name: HSBC Bank Australia Agentic Access
   operation_count: 19
   slug: hsbc-australia-agentic-access
   summary_line: 19 operations
@@ -235,6 +239,21 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/hsbc-australia-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/hsbc-australia/terms/hsbc-australia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hsbc-australia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hsbc-australia/privacy/hsbc-australia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hsbc-australia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hsbc-australia/eligibility/hsbc-australia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hsbc-australia-eligibility.yml
 created: '2026-07-20'
 description: HSBC Bank Australia Limited is the Australian banking subsidiary of the global HSBC Group (HSBC Holdings plc), operating as an Authorised Deposit-taking Institution (ADI) regulated by APRA and ASIC. It is a wholly owned, shareholder-owned bank (not a customer-owned mutual) offering home loans, everyday and savings accounts, credit cards, term deposits, and business and international banking across Australia. As a designated data holder under Australia's Consumer Data Right (CDR / Open Banking), HSBC Australia exposes a public, unauthenticated Product Reference Data (PRD) API plus the full authenticated CDR Banking surface - accounts, balances, transactions, direct debits, scheduled payments, and payees - conforming to the DSB Consumer Data Standards CDR Banking API (v1.36.0). The public product endpoints are on https://public.ob.hsbc.com.au/cds-au/v1 and the consumer-authorized endpoints on the MTLS host https://mtls.ob.hsbc.com.au/cds-au/v1, accessible only to Accredited Data
   Recipients under the CDR ADR model. HSBC is presently a data holder only and is not accredited to receive third-party banking data. Beyond the Australian CDR surface, HSBC Group operates a global developer portal at develop.hsbc.com covering commercial/corporate banking APIs and non-Australian Open Banking markets.
@@ -244,14 +263,14 @@ modified: '2026-07-21'
 name: HSBC Bank Australia
 nav: Providers
 network: true
-overview: 'HSBC Bank Australia publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 5 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
+overview: 'HSBC Bank Australia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 5 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
 
 
   The HSBC Bank Australia catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HSBC Bank Australia''s developer surface includes documentation, getting-started guide, support, authentication, and 22 more developer resources.'
-random_paper: 11
+  HSBC Bank Australia''s developer surface includes documentation, getting-started guide, support, authentication, and 25 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -266,28 +285,39 @@ rules:
     warn: 5
   slug: hsbc-australia-rules
 scopes:
-- name: Hsbc Australia Scopes
+- name: HSBC Bank Australia Scopes
   scope_count: 10
   slug: hsbc-australia-scopes
   summary_line: 10 scopes · authorizationCode
 score:
   band: developing
-  composite: 40.3
+  composite: 48.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.85
+      facet: regulatory
+      mean: 20.4
+      score: 39.4
+      weight: 0.15
+    base: 45.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.68
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
-    catalog_max: 115.0
+    catalog_gap: 58.5
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 56.5
     contract_governance: 31.8
-    contract_quality: 44.7
+    contract_quality: 48.7
     developer_ergonomics: 53.0
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -295,7 +325,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 40.3
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -311,21 +341,22 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 44.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/hsbc-australia/hsbc-australia-2026-07-21T114727.png
 security:
 - kind: authentication
-  name: Hsbc Australia Authentication
+  name: HSBC Bank Australia Authentication
   slug: hsbc-australia-authentication
   summary_line: none/openIdConnect/oauth2/mutualTLS · 3 schemes
 - kind: domain-security
-  name: Hsbc Australia Domain Security
+  name: HSBC Bank Australia Domain Security
   slug: hsbc-australia-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

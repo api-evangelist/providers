@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-06'
+  score: 53.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 34
-  human_in_the_loop: 1
+- acting_count: 92
+  human_in_the_loop: 2
   name: Blaxel Agentic Access
-  operation_count: 65
+  operation_count: 176
   slug: blaxel-agentic-access
-  summary_line: 65 operations · 34 acting · 1 human-in-the-loop
+  summary_line: 176 operations · 92 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.blaxel.ai/v0
@@ -112,6 +116,7 @@ apis:
   slug: blaxel-applications-api
 - baseURL: https://api.blaxel.ai/v0
   baseurl_source: declared
+  conformant_ops: 1
   description: The changelog API from Blaxel — 1 operation(s) for changelog.
   name: Blaxel Changelog API
   slug: blaxel-changelog-api
@@ -127,6 +132,7 @@ apis:
   slug: blaxel-customdomains-api
 - baseURL: https://api.blaxel.ai/v0
   baseurl_source: declared
+  conformant_ops: 1
   description: The drives API from Blaxel — 6 operation(s) for drives.
   name: Blaxel Drives API
   slug: blaxel-drives-api
@@ -277,10 +283,10 @@ created: '2026-07-01'
 description: Blaxel (formerly Beamlit) is an infrastructure and compute platform built for AI agents. Its control plane API deploys and manages agents, MCP/function servers, serverless code sandboxes, batch jobs, a multi-provider model gateway, deployment policies, integrations, and multi-tenant workspaces. The REST control plane lives at api.blaxel.ai/v0 and authenticates with a Bearer API key or OAuth 2.0.
 finops:
 - has_sources: true
-  method: generated
+  method: derived
   name: Blaxel Finops
-  primary_unit: ''
-  service_category: Compute
+  primary_unit: gb ram · second
+  service_category: ''
   slug: blaxel-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/blaxel.png
@@ -293,7 +299,7 @@ modified: '2026-07-01'
 name: Blaxel
 nav: Providers
 network: true
-overview: 'Blaxel publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Compute API, Functions API, and 22 more. Tagged areas include Artificial Intelligence, Agents, Infrastructure, Sandbox, and MCP.
+overview: 'Blaxel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Agents API, Compute API, Functions API, and 22 more. Tagged areas include Artificial Intelligence, Agents, Infrastructure, Sandbox, and MCP.
 
 
   The Blaxel catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -324,23 +330,40 @@ rules:
   slug: blaxel-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 41.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.91
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 53.5
+    artifact_dirs: 23
+    catalog_earned: 56.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 1.3
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 13.6
-    contract_quality: 55.7
+    contract_quality: 67.2
     developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 2.6
-  previous_composite: 40.3
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 42.6
   provenance:
     agentic_access: derived
     contracts:
@@ -354,9 +377,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

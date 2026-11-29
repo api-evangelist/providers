@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -89,6 +93,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/aiden-auto-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/aiden-auto/terms/aiden-auto-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aiden-auto-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aiden-auto/privacy/aiden-auto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aiden-auto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aiden-auto/eligibility/aiden-auto-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aiden-auto-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aiden-auto/ai-preferences/aiden-auto-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aiden-auto-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aiden-auto/data-license/aiden-auto-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aiden-auto-data-license.yml
 coverage:
   checked: '2026-09-14'
   detail: 'AiDEN Auto markets "AiDEN APIs" and the AiDEN Portal as steps inside its partner onboarding flow on https://aidenauto.com/partners, but publishes no reference for them: docs.aidenauto.com, developer.aidenauto.com and api.aidenauto.com do not resolve, /developers, /docs and /api on the marketing site 404, and every route to the platform is a "Request A Demo" form.'
@@ -115,21 +144,32 @@ network: true
 overview: 'Aiden Auto is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Automotive, Connected Vehicles, Mobility, and Telematics.
 
 
-  Aiden Auto''s developer surface includes engineering blog and 10 more developer resources.'
+  Aiden Auto''s developer surface includes engineering blog and 15 more developer resources.'
 plans:
 - name: Aiden Auto Plans Pricing
   plan_count: 0
   slug: aiden-auto-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Aiden Auto Rate Limits
   slug: aiden-auto-rate-limits
 score:
   band: minimal
-  composite: 8.5
+  composite: 9.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 11.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.82
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -137,21 +177,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 8.5
+  previous_composite: 9.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

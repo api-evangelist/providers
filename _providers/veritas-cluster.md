@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 17.0
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: RESTful API for managing cluster resources, service groups, and cluster configuration.
@@ -140,7 +144,7 @@ description: APIs for managing and monitoring Veritas Cluster Server (VCS) and I
 finops:
 - has_sources: false
   method: generated
-  name: Veritas Cluster Finops
+  name: Veritas Cluster Server Finops
   primary_unit: request
   service_category: API
   slug: veritas-cluster-finops
@@ -156,17 +160,28 @@ overview: 'Veritas Cluster Server is listed with 8 APIs on the [APIs.io](https:/
 
   Veritas Cluster Server''s developer surface includes support, developer portal, documentation, release notes, engineering blog, and 11 more developer resources.'
 plans:
-- name: Veritas Cluster Plans Pricing
+- name: Veritas Cluster Server Plans Pricing
   plan_count: 3
   slug: veritas-cluster-plans-pricing
 random_paper: 21
 rate_limits:
 - limit_count: 5
-  name: Veritas Cluster Rate Limits
+  name: Veritas Cluster Server Rate Limits
   slug: veritas-cluster-rate-limits
 score:
   band: thin
-  composite: 38.6
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 37.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.83
   coverage:
     artifact_dirs: 7
     catalog_earned: 41.0
@@ -176,21 +191,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 0.0
-    contract_quality: 30.5
+    contract_quality: 36.3
     developer_ergonomics: 63.1
     discoverability: 62.5
-    operational_transparency: 36.8
-  previous_composite: 38.6
+    operational_transparency: 35.7
+  previous_composite: 38.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -199,11 +215,11 @@ score:
 screenshot: https://apis.io/screenshots/veritas-cluster/veritas-cluster-2026-06-20T200934.png
 security:
 - kind: domain-security
-  name: Veritas Cluster Domain Security
+  name: Veritas Cluster Server Domain Security
   slug: veritas-cluster-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Veritas Cluster Vulnerability Disclosure
+  name: Veritas Cluster Server Vulnerability Disclosure
   slug: veritas-cluster-vulnerability-disclosure
   summary_line: no policy recorded
 slug: veritas-cluster
@@ -213,7 +229,7 @@ tags:
 - Disaster Recovery
 - Failover
 - High Availability
-- InfoScale
+- Info Scale
 - Infrastructure Management
 - Kubernetes
 - Storage Management

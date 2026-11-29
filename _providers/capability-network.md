@@ -19,33 +19,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 372
-  human_in_the_loop: 16
-  name: Capability Network Agentic Access
-  operation_count: 830
+- acting_count: 371
+  human_in_the_loop: 8
+  name: Physical Capability Cloud Agentic Access
+  operation_count: 833
   slug: capability-network-agentic-access
-  summary_line: 830 operations · 372 acting · 16 human-in-the-loop
+  summary_line: 833 operations · 371 acting · 8 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://capability.network
@@ -85,6 +89,7 @@ apis:
   slug: capability-network-agent-context-pack-api
 - baseURL: https://capability.network
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Context Pack.json API from Physical Capability Cloud — 1 operation(s) for agent context pack.json.
   name: Physical Capability Cloud Agent Context Pack.json API
   slug: capability-network-agent-context-pack-json-api
@@ -95,6 +100,7 @@ apis:
   slug: capability-network-agent-plans-api
 - baseURL: https://capability.network
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agents API from Physical Capability Cloud — 7 operation(s) for agents.
   name: Physical Capability Cloud Agents API
   slug: capability-network-agents-api
@@ -834,7 +840,7 @@ modified: '2026-11-04'
 name: Physical Capability Cloud
 nav: Providers
 network: true
-overview: 'Physical Capability Cloud publishes 138 API contracts indexed on the [APIs.io](https://apis.io/) network, including A API, A2a API, Actuator API, and 135 more. Tagged areas include Capabilities, Networks, Agents, Operator, and Builders.
+overview: 'Physical Capability Cloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 138 APIs, including A API, A2a API, Actuator API, and 135 more. Tagged areas include Capabilities, Networks, Agents, Operator, and Builders.
 
 
   The Physical Capability Cloud catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -842,7 +848,7 @@ overview: 'Physical Capability Cloud publishes 138 API contracts indexed on the 
 
   Physical Capability Cloud''s developer surface includes pricing, documentation, getting-started guide, authentication, and 14 more developer resources.'
 plans:
-- name: Capability Network Plans Pricing
+- name: Physical Capability Cloud Plans Pricing
   plan_count: 5
   slug: capability-network-plans-pricing
 random_paper: 9
@@ -861,21 +867,40 @@ rules:
   slug: capability-network-rules
 score:
   band: thin
-  composite: 31.7
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.42
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 39.9
-    developer_ergonomics: 24.4
-    discoverability: 66.1
+    contract_quality: 43.7
+    developer_ergonomics: 35.1
+    discoverability: 83.9
     operational_transparency: 0.0
+  previous_composite: 34.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -891,20 +916,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Capability Network Authentication
+  name: Physical Capability Cloud Authentication
   slug: capability-network-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Capability Network Domain Security
+  name: Physical Capability Cloud Domain Security
   slug: capability-network-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 2

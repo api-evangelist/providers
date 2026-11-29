@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
+  score: 3.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Privacy‑first events from Luxonis OAK cameras for AI agents, as JSON lines and MCP tools. Self‑hosted; MCP Registry name io.github.cloudlabworks/oak-events.
@@ -122,6 +126,31 @@ common:
   title: ''
   type: Documentation
   url: https://cloudlabworks.dev/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cloudlabworks/terms/cloudlabworks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudlabworks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloudlabworks/privacy/cloudlabworks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudlabworks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloudlabworks/compliance/cloudlabworks-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cloudlabworks-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cloudlabworks/eligibility/cloudlabworks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cloudlabworks-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloudlabworks/data-license/cloudlabworks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cloudlabworks-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: CloudLab Works provides only self‑hosted open‑source tools with no public API or developer program.
@@ -148,25 +177,44 @@ network: true
 overview: 'CloudLab Works is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Open Source, MCP, and Cloud.
 
 
-  CloudLab Works'' developer surface includes engineering blog, documentation, and 14 more developer resources.'
-random_paper: 12
+  CloudLab Works'' developer surface includes engineering blog, documentation, and 19 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 13.8
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 23.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.56
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 14
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.2
-    discoverability: 70.8
-    operational_transparency: 13.2
+    developer_ergonomics: 18.3
+    discoverability: 98.2
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 24.6
   provenance:
     mcp: derived
   regulatory:
@@ -174,20 +222,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Cloudlabworks Domain Security
+  name: CloudLab Works Domain Security
   slug: cloudlabworks-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cloudlabworks Vulnerability Disclosure
+  name: CloudLab Works Vulnerability Disclosure
   slug: cloudlabworks-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: cloudlabworks

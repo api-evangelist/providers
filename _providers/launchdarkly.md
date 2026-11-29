@@ -28,31 +28,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.6
-  scored_at: '2026-11-06'
+  score: 62.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 25
-  human_in_the_loop: 0
-  name: Launchdarkly Agentic Access
-  operation_count: 58
+- acting_count: 234
+  human_in_the_loop: 39
+  name: LaunchDarkly Agentic Access
+  operation_count: 470
   slug: launchdarkly-agentic-access
-  summary_line: 58 operations · 25 acting
+  summary_line: 470 operations · 234 acting · 39 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: https://app.launchdarkly.com/api/v2
@@ -60,8 +64,8 @@ apis:
   description: The LaunchDarkly Webhooks API allows developers to build custom integrations that subscribe to activity events within LaunchDarkly. When actions occur such as flag changes, project creation, or enviro
   name: LaunchDarkly Webhooks API
   slug: webhooks-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Create and manage personal and service access tokens used to authenticate API requests.
   name: launchdarkly Access Tokens API
   phrasing_intents:
@@ -73,8 +77,8 @@ apis:
     question: How do I generate a new API access token?
   phrasing_ops: 2
   slug: launchdarkly-access-tokens-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Manage team members, invitations, and member roles within a LaunchDarkly account.
   name: launchdarkly Account Members API
   phrasing_intents:
@@ -86,8 +90,8 @@ apis:
     question: How do I invite a teammate to join our account?
   phrasing_ops: 2
   slug: launchdarkly-account-members-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Manage approval requests and workflows for flag changes that require review before deployment.
   name: launchdarkly Approvals API
   phrasing_intents:
@@ -99,8 +103,8 @@ apis:
     question: How do I ask for approval before changing a flag in production?
   phrasing_ops: 2
   slug: launchdarkly-approvals-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Access the change history of all modifications made to resources in the LaunchDarkly account.
   name: launchdarkly Audit Log API
   phrasing_intents:
@@ -132,8 +136,8 @@ apis:
     question: How do I open a live stream of flag values for a browser client?
   phrasing_ops: 1
   slug: launchdarkly-client-side-streaming-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: View code references that show where feature flags are used in your codebase.
   name: launchdarkly Code References API
   phrasing_intents:
@@ -142,8 +146,8 @@ apis:
     question: Which repositories are connected for flag code reference scanning?
   phrasing_ops: 1
   slug: launchdarkly-code-references-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Define custom roles with fine-grained permissions using resource specifiers and actions.
   name: launchdarkly Custom Roles API
   phrasing_intents:
@@ -155,8 +159,8 @@ apis:
     question: How do I create a custom role with specific permissions?
   phrasing_ops: 2
   slug: launchdarkly-custom-roles-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Manage environments within projects such as production, staging, and development.
   name: launchdarkly Environments API
   phrasing_intents:
@@ -177,8 +181,8 @@ apis:
     question: How do I permanently remove an environment from a project?
   phrasing_ops: 5
   slug: launchdarkly-environments-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Create and manage experiments to measure the impact of feature flag variations on metrics.
   name: launchdarkly Experiments API
   phrasing_intents:
@@ -190,8 +194,8 @@ apis:
     question: How do I set up a new experiment in LaunchDarkly?
   phrasing_ops: 2
   slug: launchdarkly-experiments-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Create, update, and manage feature flags and their targeting rules across projects and environments.
   name: launchdarkly Feature Flags API
   phrasing_intents:
@@ -212,8 +216,8 @@ apis:
     question: How do I permanently delete a flag we no longer use?
   phrasing_ops: 5
   slug: launchdarkly-feature-flags-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Create triggers that allow external services to toggle feature flags via unique webhook URLs.
   name: launchdarkly Flag Triggers API
   phrasing_intents:
@@ -225,8 +229,8 @@ apis:
     question: How can a monitoring tool turn a flag off automatically?
   phrasing_ops: 2
   slug: launchdarkly-flag-triggers-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Manage integrations that subscribe to audit log events and forward them to external tools.
   name: launchdarkly Integration Audit Log Subscriptions API
   phrasing_intents:
@@ -235,8 +239,8 @@ apis:
     question: Which audit log subscriptions exist for a given integration?
   phrasing_ops: 1
   slug: launchdarkly-integration-audit-log-subscriptions-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Define and manage metrics used to measure experiment outcomes and feature flag impact.
   name: launchdarkly Metrics API
   phrasing_intents:
@@ -289,8 +293,8 @@ apis:
     question: How do I reset every local flag override in a project?
   phrasing_ops: 11
   slug: launchdarkly-projects-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Manage automatic configuration entries for LaunchDarkly Relay Proxy instances.
   name: launchdarkly Relay Proxy Configurations API
   phrasing_intents:
@@ -315,8 +319,8 @@ apis:
     question: How do I set up a pipeline that promotes flags through environments?
   phrasing_ops: 2
   slug: launchdarkly-releases-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Create and manage user segments for targeting groups of contexts with feature flags.
   name: launchdarkly Segments API
   phrasing_intents:
@@ -370,8 +374,8 @@ apis:
     question: Is my Relay Proxy healthy or degraded?
   phrasing_ops: 1
   slug: launchdarkly-status-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: The Tags API from launchdarkly — 1 operation(s) for tags.
   name: launchdarkly Tags API
   phrasing_intents:
@@ -380,8 +384,8 @@ apis:
     question: What tags are in use across our LaunchDarkly resources?
   phrasing_ops: 1
   slug: launchdarkly-tags-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Organize account members into teams for collaborative flag management and permissions.
   name: launchdarkly Teams API
   phrasing_intents:
@@ -393,8 +397,8 @@ apis:
     question: How do I create a team and add members to it?
   phrasing_ops: 2
   slug: launchdarkly-teams-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Configure webhooks to receive HTTP POST notifications when changes occur in LaunchDarkly.
   name: launchdarkly Webhooks API
   phrasing_intents:
@@ -415,8 +419,8 @@ apis:
     question: How do I permanently remove a webhook subscription?
   phrasing_ops: 5
   slug: launchdarkly-webhooks-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Create and manage automated workflows for scheduling and orchestrating flag changes.
   name: launchdarkly Workflows API
   phrasing_intents:
@@ -457,195 +461,823 @@ apis:
     question: How can I see the events captured in a specific debug session?
   phrasing_ops: 3
   slug: launchdarkly-debug-sessions-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Account usage (beta) API
+  phrasing_intents:
+  - id: getAIRunsUsage
+    intent: Get AI runs usage
+    question: How many AI runs has my account made?
+  - id: getContextsClientsideUsage
+    intent: Get client-side context usage
+    question: How many client-side contexts were reported?
+  - id: getMAUClientsideUsage
+    intent: Get client-side monthly active users
+    question: How many client-side monthly active users do I have?
+  - id: getDataExportEventsUsage
+    intent: Get data export events usage
+    question: How many data export events has my account generated?
+  - id: getEvaluationsUsage
+    intent: Get flag evaluation usage
+    question: How often was a flag evaluated in a given environment?
+  - id: getEventsUsage
+    intent: Get flag evaluation usage over time
+    question: How many times were my flags evaluated per hour over the last day?
+  - id: getExperimentationEventsUsage
+    intent: Get experimentation events usage
+    question: How many experimentation events has my account recorded?
+  - id: getExperimentationKeysUsage
+    intent: Get experimentation keys usage
+    question: How many experimentation keys has my account used?
+  phrasing_ops: 28
   slug: launchdarkly-account-usage-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Adaptive triggers automatically update the targeting of a feature flag or AgentControl config when a trigger source, such as an observability alert, fires. Each adaptive trigger pairs a trigger source
   name: LaunchDarkly Adaptive triggers API
+  phrasing_intents:
+  - id: listAdaptiveTriggers
+    intent: List adaptive triggers for a resource
+    question: What adaptive triggers are set up for a particular metric or feature flag?
+  - id: postAdaptiveTrigger
+    intent: Create an adaptive trigger
+    question: How do I create an adaptive trigger that runs a task when a metric crosses a threshold?
+  - id: deleteAdaptiveTrigger
+    intent: Delete an adaptive trigger
+    question: How do I remove an adaptive trigger I no longer need?
+  - id: getAdaptiveTrigger
+    intent: Get an adaptive trigger
+    question: What task and source does a specific adaptive trigger use?
+  - id: patchAdaptiveTrigger
+    intent: Update an adaptive trigger
+    question: How do I rename an adaptive trigger in an environment?
+  - id: postEnableAdaptiveTrigger
+    intent: Enable an adaptive trigger
+    question: How do I turn on an adaptive trigger that is currently disabled?
+  - id: postDisableAdaptiveTrigger
+    intent: Disable an adaptive trigger
+    question: How do I pause an adaptive trigger without deleting it?
+  phrasing_ops: 7
   slug: launchdarkly-adaptive-triggers-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: The AgentControl API allows you to create, retrieve, and edit AgentControl configs, config variations, and AI model configurations. **This product name has changed, but the API has not.** AgentControl
   name: LaunchDarkly Agent Control API
+  phrasing_intents:
+  - id: getAIConfigTargeting
+    intent: Get an AI Config's targeting
+    question: Which users and groups is an AI Config targeting?
+  - id: patchAIConfigTargeting
+    intent: Update an AI Config's targeting
+    question: How do I change who an AI Config targets?
+  - id: getAIConfigs
+    intent: List AI Configs in a project
+    question: Which AI Configs exist in my project?
+  - id: postAIConfig
+    intent: Create an AI Config
+    question: How do I create a new AI Config?
+  - id: deleteAIConfig
+    intent: Delete an AI Config
+    question: How do I delete an AI Config?
+  - id: getAIConfig
+    intent: Get an AI Config
+    question: What are the settings of one AI Config?
+  - id: patchAIConfig
+    intent: Update an AI Config
+    question: How do I rename an AI Config or change its description?
+  - id: postAIConfigVariation
+    intent: Create a variation of an AI Config
+    question: How do I add a new variation to an AI Config?
+  phrasing_ops: 60
   slug: launchdarkly-agentcontrol-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: The announcements API lets you create and update a custom announcement banner that appears in the LaunchDarkly user interface for everyone in your organization. You can use the banner to display organ
   name: LaunchDarkly Announcements API
+  phrasing_intents:
+  - id: getAnnouncementsPublic
+    intent: List product announcements
+    question: What product announcements are currently live?
+  - id: createAnnouncementPublic
+    intent: Post a product announcement
+    question: How do I post a banner announcement to all users?
+  - id: deleteAnnouncementPublic
+    intent: Delete a product announcement
+    question: Can I remove an old announcement from the banner?
+  - id: updateAnnouncementPublic
+    intent: Edit a product announcement
+    question: Can I change the message of an announcement that is already live?
+  phrasing_ops: 4
   slug: launchdarkly-announcements-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Applications (beta) API
+  phrasing_intents:
+  - id: getApplications
+    intent: List applications
+    question: Which applications are configured in my account?
+  - id: getApplication
+    intent: Get an application
+    question: What kind and description does a particular application have?
+  - id: patchApplication
+    intent: Update an application
+    question: Can I change the description or kind of an application?
+  - id: deleteApplication
+    intent: Delete an application
+    question: How do I delete an application I no longer use?
+  - id: getApplicationVersions
+    intent: List an application's versions
+    question: What versions exist for a given application?
+  - id: patchApplicationVersion
+    intent: Set an application version as supported
+    question: How do I mark an application version as supported without changing its properties?
+  - id: deleteApplicationVersion
+    intent: Delete an application version
+    question: How do I delete a version of an application?
+  phrasing_ops: 7
   slug: launchdarkly-applications-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Approvals (beta) API
+  phrasing_intents:
+  - id: patchApprovalRequest
+    intent: Update an approval request
+    question: How do I add reviewers to an approval request?
+  - id: patchFlagConfigApprovalRequest
+    intent: Update a flag's approval request
+    question: How do I change the reviewers on a flag approval request?
+  - id: getApprovalRequestSettings
+    intent: Get approval request settings
+    question: What approval settings are configured for a project?
+  - id: patchApprovalRequestSettings
+    intent: Update approval settings for an environment
+    question: How do I require at least two approvals before a flag change goes live in LaunchDarkly?
+  phrasing_ops: 4
   slug: launchdarkly-approvals-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: You can use the context settings API to assign a context to a specific variation for any feature flag. To learn more, read [View and manage contexts](https://launchdarkly.com/docs/home/observability/c
   name: LaunchDarkly Context settings API
+  phrasing_intents:
+  - id: putContextFlagSetting
+    intent: Set a flag variation for a context
+    question: How do I turn a flag on or off for one user or account?
+  phrasing_ops: 1
   slug: launchdarkly-context-settings-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Contexts are people, services, machines, or other resources that encounter feature flags in your product. Contexts are identified by their `kind`, which describes the type of resources encountering fl
   name: LaunchDarkly Contexts API
+  phrasing_intents:
+  - id: getContextKindsByProjectKey
+    intent: List context kinds in a project
+    question: What context kinds are defined in my LaunchDarkly project?
+  - id: putContextKind
+    intent: Create or update a context kind
+    question: How do I add a new kind of context, like a customer or account?
+  - id: getContextAttributeNames
+    intent: List context attribute names in an environment
+    question: Which context attributes are available in an environment?
+  - id: getContextAttributeValues
+    intent: List values of a context attribute
+    question: What values have been reported for a context attribute?
+  - id: searchContexts
+    intent: Search contexts across an environment
+    question: How do I find contexts that match a filter, like a user email?
+  - id: getContexts
+    intent: Get contexts by kind and key
+    question: Which applications have a context of a given kind and key?
+  - id: evaluateContextInstance
+    intent: Evaluate flags for a context instance
+    question: How do I see which flag variations a context would get without using an SDK?
+  phrasing_ops: 7
   slug: launchdarkly-contexts-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### Data Export is an add-on feature > > Data Export is available as an add-on for customers on a Foundation or Enterprise plan. To learn more, [read about our pricing](https://launchdarkly.com/pric'
   name: LaunchDarkly Data Export destinations API
+  phrasing_intents:
+  - id: getDestinations
+    intent: List all data export destinations
+    question: Which data export destinations are configured across all my projects and environments?
+  - id: postGenerateWarehouseDestinationKeyPair
+    intent: Generate a key pair for a warehouse destination
+    question: How do I generate a new key pair for a warehouse destination?
+  - id: postGenerateTrustPolicy
+    intent: Generate an AWS trust policy for a warehouse
+    question: How do I generate a trust policy so a warehouse can assume an AWS role?
+  - id: postGenerateProjectEnvWarehouseDestinationKeyPair
+    intent: Generate a warehouse destination key pair
+    question: How do I get a key pair to authenticate Data Export into a Snowflake warehouse?
+  - id: postCompleteWarehouseDestinationSetup
+    intent: Complete warehouse destination setup
+    question: How do I finish setting up a warehouse destination with its host and public keys?
+  - id: postGenerateWarehouseDestinationSetupScript
+    intent: Generate a warehouse setup script
+    question: How do I generate the SQL setup script for a warehouse destination?
+  - id: postDestination
+    intent: Create a data export destination
+    question: How do I create a new data export destination for my project?
+  - id: getDestination
+    intent: Get a data export destination
+    question: How do I look up one data export destination by ID?
+  phrasing_ops: 10
   slug: launchdarkly-data-export-destinations-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Feature flags (beta) API
+  phrasing_intents:
+  - id: getDependentFlagsByEnv
+    intent: List flags that depend on a flag in one environment
+    question: Which flags in a single environment use a given flag as a prerequisite?
+  - id: getDependentFlags
+    intent: List flags that depend on a flag across all environments
+    question: What flags across every environment use a given flag as a prerequisite?
+  phrasing_ops: 2
   slug: launchdarkly-feature-flags-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Flag import configurations (beta) API
+  phrasing_intents:
+  - id: getFlagImportConfigurations
+    intent: List flag import configurations
+    question: Which integrations are set up to import flags?
+  - id: createFlagImportConfiguration
+    intent: Create a flag import configuration
+    question: How do I import flags from a feature management system into LaunchDarkly?
+  - id: getFlagImportConfiguration
+    intent: Get a flag import configuration
+    question: How do I view one flag import configuration?
+  - id: patchFlagImportConfiguration
+    intent: Update a flag import configuration
+    question: How do I change the settings of an existing flag import configuration?
+  - id: deleteFlagImportConfiguration
+    intent: Delete a flag import configuration
+    question: How do I stop flag import from a feature management system?
+  - id: triggerFlagImportJob
+    intent: Run a flag import immediately
+    question: How do I kick off a flag import right now instead of waiting for the schedule?
+  phrasing_ops: 6
   slug: launchdarkly-flag-import-configurations-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Flag links (beta) API
+  phrasing_intents:
+  - id: getFlagLinks
+    intent: List flag links for a flag
+    question: What external links are attached to a feature flag?
+  - id: createFlagLink
+    intent: Link an external resource to a flag
+    question: How do I attach a documentation link to a feature flag?
+  - id: updateFlagLink
+    intent: Update an existing flag link
+    question: Can I edit a flag link I already added to a feature flag?
+  - id: deleteFlagLink
+    intent: Delete a flag link
+    question: How do I remove an external link from a flag?
+  phrasing_ops: 4
   slug: launchdarkly-flag-links-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Follow flags to receive email updates about targeting changes to a flag in a project and environment. Several of the endpoints in the follow flags API require a member ID. The member ID is returned as
   name: LaunchDarkly Follow flags API
+  phrasing_intents:
+  - id: getFollowersByProjEnv
+    intent: List all flag followers in a project and environment
+    question: Who is following every flag in a project's environment?
+  - id: getFlagFollowers
+    intent: List followers of one flag
+    question: Who is following a specific flag in an environment?
+  - id: putFlagFollower
+    intent: Follow a flag
+    question: How do I start following a flag so I get notified of changes?
+  - id: deleteFlagFollower
+    intent: Stop following a flag
+    question: How do I stop being notified of a flag's changes?
+  phrasing_ops: 4
   slug: launchdarkly-follow-flags-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### Available for customers using Experimentation > > Holdouts are available to customers using [Experimentation](https://launchdarkly.com/docs/api/experiments). Holdouts let you exclude a percentag'
   name: LaunchDarkly Holdouts API
+  phrasing_intents:
+  - id: getAllHoldouts
+    intent: List holdout experiments
+    question: What holdout experiments are running in my environment?
+  - id: postHoldout
+    intent: Create a holdout experiment
+    question: How do I create a holdout experiment to test a new feature?
+  - id: getHoldoutById
+    intent: Get a holdout by ID
+    question: How do I look up a holdout experiment by its ID?
+  - id: getHoldout
+    intent: Get a holdout experiment by its key
+    question: How do I see the configuration of an existing holdout experiment using its key?
+  - id: patchHoldout
+    intent: End or update a holdout experiment
+    question: How do I end a holdout experiment early?
+  phrasing_ops: 5
   slug: launchdarkly-holdouts-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Insights charts (beta) API
+  phrasing_intents:
+  - id: getDeploymentFrequencyChart
+    intent: Get deployment frequency chart data
+    question: How often are deployments happening in my project?
+  - id: getStaleFlagsChart
+    intent: Get stale flags chart data
+    question: Which feature flags have been unused for a while?
+  - id: getFlagStatusChart
+    intent: Get flag status chart data
+    question: What are the current flag statuses across my project?
+  - id: getLeadTimeChart
+    intent: Get lead time chart data
+    question: How long does it take to get a change from commit to production?
+  - id: getReleaseFrequencyChart
+    intent: Get release frequency chart data
+    question: How frequently are releases going out in my project?
+  phrasing_ops: 5
   slug: launchdarkly-insights-charts-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Insights deployments (beta) API
+  phrasing_intents:
+  - id: createDeploymentEvent
+    intent: Send a deployment event to Engineering Insights
+    question: How do I record a deployment event for my application in Engineering Insights?
+  - id: getDeployments
+    intent: List deployments
+    question: Which deployments happened in a project and environment over a time range?
+  - id: getDeployment
+    intent: Get a deployment
+    question: How do I look up one deployment by its ID?
+  - id: updateDeployment
+    intent: Update a deployment
+    question: How do I change the status of a deployment after it's recorded?
+  phrasing_ops: 4
   slug: launchdarkly-insights-deployments-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Insights flag events (beta) API
+  phrasing_intents:
+  - id: getFlagEvents
+    intent: List flag events
+    question: Which flag events ran in a project's environment?
+  phrasing_ops: 1
   slug: launchdarkly-insights-flag-events-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Insights pull requests (beta) API
+  phrasing_intents:
+  - id: getPullRequests
+    intent: List engineering pull requests
+    question: Which pull requests were opened in a project over a date range?
+  phrasing_ops: 1
   slug: launchdarkly-insights-pull-requests-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Insights repositories (beta) API
+  phrasing_intents:
+  - id: getInsightsRepositories
+    intent: List repositories with engineering insights
+    question: Which repositories have engineering insights enabled?
+  - id: associateRepositoriesAndProjects
+    intent: Associate repositories with projects
+    question: How do I link a repository to a LaunchDarkly project?
+  - id: deleteRepositoryProject
+    intent: Remove a repository from a project
+    question: How do I unlink a repository from a project?
+  phrasing_ops: 3
   slug: launchdarkly-insights-repositories-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Insights scores (beta) API
+  phrasing_intents:
+  - id: createInsightGroup
+    intent: Create an engineering insights group
+    question: How do I group environments together for engineering insights?
+  - id: getInsightGroups
+    intent: List engineering insights groups
+    question: Which insight groups have I set up?
+  - id: getInsightGroup
+    intent: Get an engineering insights group
+    question: What applications and environments does one insight group cover?
+  - id: patchInsightGroup
+    intent: Update an engineering insights group
+    question: Can I change the applications an insight group covers?
+  - id: deleteInsightGroup
+    intent: Delete an engineering insights group
+    question: How do I remove an insight group?
+  - id: getInsightsScores
+    intent: Get engineering insights scores
+    question: What are the engineering insights scores for a project and environment?
+  phrasing_ops: 6
   slug: launchdarkly-insights-scores-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Integration delivery configurations (beta) API
+  phrasing_intents:
+  - id: getIntegrationDeliveryConfigurations
+    intent: List feature store delivery configurations
+    question: Which integrations are configured to deliver feature flags to my feature store?
+  - id: getIntegrationDeliveryConfigurationByEnvironment
+    intent: List feature store configs for one environment
+    question: How do I see which feature store integrations are set up for a single environment?
+  - id: createIntegrationDeliveryConfiguration
+    intent: Create a feature store delivery configuration
+    question: How do I send feature flags to a feature store like Amazon DynamoDB?
+  - id: getIntegrationDeliveryConfigurationById
+    intent: Get a feature store delivery configuration
+    question: What settings does one feature store delivery configuration have?
+  - id: patchIntegrationDeliveryConfiguration
+    intent: Update a feature store delivery configuration
+    question: How do I change the settings of an existing feature store delivery configuration?
+  - id: deleteIntegrationDeliveryConfiguration
+    intent: Delete a feature store delivery configuration
+    question: How do I remove a feature store delivery configuration?
+  - id: validateIntegrationDeliveryConfiguration
+    intent: Validate a feature store delivery configuration
+    question: How do I check that a feature store delivery configuration is valid before saving it?
+  phrasing_ops: 7
   slug: launchdarkly-integration-delivery-configurations-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Integrations (beta) API
+  phrasing_intents:
+  - id: getAllIntegrationConfigurations
+    intent: List configurations for an integration
+    question: What configurations exist for a third-party integration like Mezmo?
+  - id: createIntegrationConfiguration
+    intent: Create an integration configuration
+    question: How do I set up a new Mezmo integration configuration?
+  - id: getIntegrationConfiguration
+    intent: Get an integration configuration
+    question: How do I view one integration configuration's settings?
+  - id: updateIntegrationConfiguration
+    intent: Update an integration configuration
+    question: How do I change the config values of an existing integration configuration?
+  - id: deleteIntegrationConfiguration
+    intent: Delete an integration configuration
+    question: How do I remove an integration configuration?
+  phrasing_ops: 5
   slug: launchdarkly-integrations-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly IP Allowlist (beta) API
+  phrasing_intents:
+  - id: getIpAllowlist
+    intent: Get the IP allowlist
+    question: Which IP addresses are on my account's allowlist?
+  - id: patchIpAllowlistConfig
+    intent: Enable or disable IP allowlist settings
+    question: Can I require API tokens to come from the allowlist?
+  - id: createIpAllowlistEntry
+    intent: Add an IP to the allowlist
+    question: How do I restrict access to my account to certain IP addresses?
+  - id: deleteIpAllowlistEntry
+    intent: Remove an IP allowlist entry
+    question: How do I remove an IP address from the allowlist?
+  - id: patchIpAllowlistEntry
+    intent: Change an allowlist entry's description
+    question: Can I change the description on an IP allowlist entry?
+  phrasing_ops: 5
   slug: launchdarkly-ip-allowlist-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### Available for customers using Experimentation > > Layers are available to customers using [Experimentation](https://launchdarkly.com/docs/api/experiments). There are some cases in which you may '
   name: LaunchDarkly Layers API
+  phrasing_intents:
+  - id: getLayers
+    intent: List experiment layers in a project
+    question: What experiment layers exist in my LaunchDarkly project?
+  - id: createLayer
+    intent: Create an experiment layer
+    question: How do I group experiments so they can't share traffic?
+  - id: updateLayer
+    intent: Update an experiment layer
+    question: How do I change the name of an experiment layer?
+  phrasing_ops: 3
   slug: launchdarkly-layers-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Metrics (beta) API
+  phrasing_intents:
+  - id: getMetricGroups
+    intent: List metric groups in a project
+    question: Which metric groups exist in my LaunchDarkly project?
+  - id: createMetricGroup
+    intent: Create a metric group
+    question: How do I group several metrics together for an experiment?
+  - id: getMetricGroup
+    intent: Get a metric group
+    question: What metrics are in a particular metric group?
+  - id: patchMetricGroup
+    intent: Update a metric group
+    question: Can I change the metrics in an existing metric group?
+  - id: deleteMetricGroup
+    intent: Delete a metric group
+    question: How do I remove a metric group I no longer use?
+  phrasing_ops: 5
   slug: launchdarkly-metrics-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: 'The OAuth2 client API allows you to register a LaunchDarkly OAuth client for use in your own custom integrations. Registering a LaunchDarkly OAuth client allows you to use LaunchDarkly as an identity '
   name: LaunchDarkly OAuth2 Clients API
+  phrasing_intents:
+  - id: getOAuthClients
+    intent: List OAuth 2.0 clients
+    question: Which OAuth 2.0 clients are registered on my account?
+  - id: createOAuth2Client
+    intent: Register an OAuth 2.0 client
+    question: How do I register a custom OAuth 2.0 client for my integration?
+  - id: getOAuthClientById
+    intent: Get an OAuth 2.0 client
+    question: What are the details of one registered OAuth 2.0 client?
+  - id: patchOAuthClient
+    intent: Update an OAuth 2.0 client
+    question: Can I change the redirect URI of an existing OAuth 2.0 client?
+  - id: deleteOAuthClient
+    intent: Delete an OAuth 2.0 client
+    question: How do I remove an OAuth 2.0 client I no longer use?
+  phrasing_ops: 5
   slug: launchdarkly-oauth2-clients-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: Other requests available in the LaunchDarkly API.
   name: LaunchDarkly Other API
+  phrasing_intents:
+  - id: getRoot
+    intent: List the API's resource categories
+    question: What resource categories does the LaunchDarkly API support?
+  - id: getCallerIdentity
+    intent: Identify the API caller
+    question: Which identity is my API token or session cookie mapped to?
+  - id: getOpenapiSpec
+    intent: Get the API's OpenAPI spec
+    question: Where can I download the OpenAPI specification for the LaunchDarkly API?
+  - id: getIps
+    intent: Get the LaunchDarkly IP ranges
+    question: Which IP ranges does LaunchDarkly use for its service?
+  - id: getVersions
+    intent: Get API version information
+    question: What API version is my request using?
+  phrasing_ops: 5
   slug: launchdarkly-other-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Persistent store integrations (beta) API
+  phrasing_intents:
+  - id: getBigSegmentStoreIntegrations
+    intent: List big segment store integrations
+    question: Which Redis or DynamoDB persistent stores are configured for big segments?
+  - id: createBigSegmentStoreIntegration
+    intent: Create a big segment store integration
+    question: How do I sync large segments with Redis or DynamoDB?
+  - id: getBigSegmentStoreIntegration
+    intent: Get a big segment store integration
+    question: How do I look up one big segment store integration by ID?
+  - id: patchBigSegmentStoreIntegration
+    intent: Update a big segment store integration
+    question: How do I change the config of an existing big segment store integration?
+  - id: deleteBigSegmentStoreIntegration
+    intent: Delete a big segment store integration
+    question: How do I remove a big segment store integration?
+  phrasing_ops: 5
   slug: launchdarkly-persistent-store-integrations-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Release pipelines (beta) API
+  phrasing_intents:
+  - id: getAllReleasePipelines
+    intent: List release pipelines in a project
+    question: What release pipelines exist in my project?
+  - id: postReleasePipeline
+    intent: Create a release pipeline
+    question: How do I create a new release pipeline?
+  - id: getReleasePipelineByKey
+    intent: Get a release pipeline
+    question: What phases and tags does a release pipeline have?
+  - id: putReleasePipeline
+    intent: Update a release pipeline
+    question: How do I rename a release pipeline or change its phases?
+  - id: deleteReleasePipeline
+    intent: Delete a release pipeline
+    question: Can I delete a release pipeline?
+  - id: getAllReleaseProgressionsForReleasePipeline
+    intent: Track flag releases across a pipeline
+    question: Which flag releases have moved through each phase of a pipeline?
+  phrasing_ops: 6
   slug: launchdarkly-release-pipelines-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Release policies (beta) API
+  phrasing_intents:
+  - id: GetReleasePolicies
+    intent: List release policies for a project
+    question: Which release policies guard my feature flag changes in a project?
+  - id: PostReleasePolicy
+    intent: Create a release policy
+    question: How do I create a new release policy for a project?
+  - id: PostReleasePoliciesOrder
+    intent: Reorder release policies
+    question: How do I change the order of release policies in a project?
+  - id: DeleteReleasePolicy
+    intent: Delete a release policy
+    question: How do I delete a release policy?
+  - id: GetReleasePolicy
+    intent: Get a release policy
+    question: How do I look up one release policy by its key?
+  - id: PutReleasePolicy
+    intent: Update a release policy
+    question: How do I change the release method of an existing policy?
+  phrasing_ops: 6
   slug: launchdarkly-release-policies-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Releases (beta) API
+  phrasing_intents:
+  - id: getReleaseByFlagKey
+    intent: Get a flag's active release
+    question: Which release is currently active for a flag?
+  - id: patchReleaseByFlagKey
+    intent: Complete or reopen a phase in a legacy release
+    question: How do I mark a phase in a legacy release as complete?
+  - id: deleteReleaseByFlagKey
+    intent: Delete a flag's release
+    question: How do I remove a release from a flag?
+  - id: createReleaseForFlag
+    intent: Add a flag to a release pipeline
+    question: How do I add a flag to a release pipeline?
+  - id: updatePhaseStatus
+    intent: Update a release phase's execution status
+    question: How do I mark a release phase as executed?
+  phrasing_ops: 5
   slug: launchdarkly-releases-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### Scheduled flag changes is an Enterprise feature > > Scheduled flag changes is available to customers on an Enterprise plan. To learn more, [read about our pricing](https://launchdarkly.com/prici'
   name: LaunchDarkly Scheduled changes API
+  phrasing_intents:
+  - id: getFlagConfigScheduledChanges
+    intent: List scheduled changes for a flag
+    question: What changes are scheduled for a feature flag in an environment?
+  - id: postFlagConfigScheduledChanges
+    intent: Schedule changes for a flag
+    question: How do I roll out a flag change at a specific time?
+  - id: getFeatureFlagScheduledChange
+    intent: Get one scheduled change
+    question: What instructions are in a specific scheduled change?
+  - id: patchFlagConfigScheduledChange
+    intent: Update a scheduled change
+    question: Can I change the instructions of a scheduled flag change?
+  - id: deleteFlagConfigScheduledChanges
+    intent: Delete a scheduled change
+    question: How do I cancel a scheduled flag change?
+  phrasing_ops: 5
   slug: launchdarkly-scheduled-changes-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly SDK Keys (beta) API
+  phrasing_intents:
+  - id: getProjectSdkKeys
+    intent: List all SDK keys across environments
+    question: Which SDK keys exist across every environment of a project?
+  - id: getSdkKeys
+    intent: List an environment's SDK keys
+    question: Which SDK keys do I need to seed my app with?
+  - id: postSdkKey
+    intent: Create an SDK key
+    question: How do I create a server-side SDK key for an environment?
+  - id: deleteSdkKeyByKey
+    intent: Delete an SDK key
+    question: How do I delete an SDK key I no longer need?
+  - id: getSdkKeyByKey
+    intent: Get one SDK key
+    question: What are the details of a single SDK key?
+  - id: patchSdkKeyByKey
+    intent: Update an SDK key
+    question: Can I rename an existing SDK key?
+  - id: putSdkKeyViews
+    intent: Replace the views on an SDK key
+    question: How do I attach a set of views to an SDK key?
+  phrasing_ops: 7
   slug: launchdarkly-sdk-keys-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### This feature is in beta > > To use this feature, pass in a header including the `LD-API-Version` key with value set to `beta`. Use this header with each call. To learn more, read [Beta resources'
   name: LaunchDarkly Teams (beta) API
+  phrasing_intents:
+  - id: patchTeams
+    intent: Update teams with a semantic patch
+    question: How do I add members to several teams at once?
+  phrasing_ops: 1
   slug: launchdarkly-teams-beta-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### Contexts are now available > > After you have upgraded your LaunchDarkly SDK to use contexts instead of users, you should use [Contexts](https://launchdarkly.com/docs/api/contexts) instead of th'
   name: LaunchDarkly User settings API
+  phrasing_intents:
+  - id: getUserFlagSettings
+    intent: List a user's flag settings
+    question: Which feature flag variations is a particular user receiving?
+  - id: getUserFlagSetting
+    intent: Get one flag setting for a user
+    question: What variation is a specific user getting for one flag?
+  - id: putFlagSetting
+    intent: Enable or disable a flag for a user
+    question: How do I turn a feature flag on or off for one user?
+  - id: getExpiringFlagsForUser
+    intent: List flags a user is scheduled to leave
+    question: Which flags is a user scheduled to be removed from?
+  - id: patchExpiringFlagsForUser
+    intent: Schedule a user for removal from flags
+    question: How do I schedule a user to stop being targeted on a flag?
+  phrasing_ops: 5
   slug: launchdarkly-user-settings-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### Contexts are now available > > After you have upgraded your LaunchDarkly SDK to use contexts instead of users, you should use [Contexts](https://launchdarkly.com/docs/api/contexts) instead of th'
   name: LaunchDarkly Users API
+  phrasing_intents:
+  - id: getSearchUsers
+    intent: Search users in an environment
+    question: How do I find users by name or email in a project?
+  - id: getUsers
+    intent: List all users in an environment
+    question: How do I export every user in an environment?
+  - id: getUser
+    intent: Get a user by key
+    question: How do I look up one user's attributes?
+  phrasing_ops: 3
   slug: launchdarkly-users-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: The views API allows you to create, retrieve, and edit views, and link other resources to views. A view is a resource in LaunchDarkly that you can use to logically group other resources within a proje
   name: LaunchDarkly Views API
+  phrasing_intents:
+  - id: getViews
+    intent: List views in a project
+    question: Which views are defined in my LaunchDarkly project?
+  - id: createView
+    intent: Create a view
+    question: How do I create a new view to group flags?
+  - id: deleteView
+    intent: Delete a view
+    question: How do I remove a view I no longer use?
+  - id: getView
+    intent: Get a view
+    question: What are the details of one view?
+  - id: updateView
+    intent: Update a view
+    question: Can I rename an existing view?
+  - id: unlinkResource
+    intent: Unlink flags, segments or AI configs from a view
+    question: How do I take flags out of a view?
+  - id: linkResource
+    intent: Link flags, segments or AI configs to a view
+    question: How do I put flags into a view?
+  - id: getLinkedResources
+    intent: List resources linked to a view
+    question: Which flags are linked to a view?
+  phrasing_ops: 9
   slug: launchdarkly-views-api
-- baseURL: https://app.launchdarkly.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.launchdarkly.com
+  baseurl_source: contract
   description: '> ### Workflows are in maintenance mode > > The workflows feature is in maintenance mode, and is planned for future deprecation at a date not yet specified. We will work with existing customers using '
   name: LaunchDarkly Workflow templates API
+  phrasing_intents:
+  - id: getWorkflowTemplates
+    intent: List workflow templates
+    question: Which workflow templates exist in my account?
+  - id: createWorkflowTemplate
+    intent: Create a workflow template
+    question: How do I create a template for a feature flag workflow?
+  - id: deleteWorkflowTemplate
+    intent: Delete a workflow template
+    question: How do I delete a workflow template?
+  phrasing_ops: 3
   slug: launchdarkly-workflow-templates-api
 artifact_total: 200
 asyncapis:
@@ -976,6 +1608,31 @@ common:
   title: ''
   type: Security
   url: security/launchdarkly-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/launchdarkly/terms/launchdarkly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/launchdarkly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/launchdarkly/privacy/launchdarkly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/launchdarkly-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/launchdarkly/deprecation/launchdarkly-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/launchdarkly-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/launchdarkly/compliance/launchdarkly-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/launchdarkly-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/launchdarkly/eligibility/launchdarkly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/launchdarkly-eligibility.yml
 created: 2024/04/14
 description: LaunchDarkly is a feature management and runtime control platform. Development teams use it to wrap releases in feature flags, target variations at specific users, contexts, segments and environments, run experiments and guarded rollouts, and turn a change back off without shipping new code. The platform now extends the same targeting, approval and audit machinery to AI through AgentControl, where prompts, models, tools and agent graphs are versioned and rolled out as configs, and to observability through session replay, errors, logs and traces. LaunchDarkly publishes a 401-operation REST API, more than thirty SDKs across thirteen client-side, thirteen server-side and four edge runtimes, a self-hosted Relay Proxy, a CLI, and a hosted MCP server exposing 125 tools to AI clients. LaunchDarkly is operated by Catamorphic Co.
 features:
@@ -998,7 +1655,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Launchdarkly Finops
+  name: LaunchDarkly Finops
   primary_unit: account
   service_category: ''
   slug: launchdarkly-finops
@@ -1216,7 +1873,7 @@ json_schemas:
   property_count: 1
   slug: launchdarkly-workflows
 json_structures:
-- name: Launchdarkly Structure
+- name: LaunchDarkly Structure
   property_count: 0
   slug: launchdarkly-structure
 jsonld:
@@ -1233,21 +1890,21 @@ modified: '2026-08-27'
 name: LaunchDarkly
 nav: Providers
 network: true
-overview: 'LaunchDarkly publishes 68 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks API, Access Tokens API, Account Members API, and 65 more. Tagged areas include Feature Flags, Feature Management, Experimentation, Observability, and Continuous Delivery.
+overview: 'LaunchDarkly publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 68 APIs, including Webhooks API, Access Tokens API, Account Members API, and 65 more. Tagged areas include Feature Flags, Feature Management, Experimentation, Observability, and Continuous Delivery.
 
 
   The LaunchDarkly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  LaunchDarkly''s developer surface includes authentication, engineering blog, CLI, changelog, sandbox, documentation, API reference, and 44 more developer resources.'
+  LaunchDarkly''s developer surface includes authentication, engineering blog, CLI, changelog, sandbox, documentation, API reference, and 49 more developer resources.'
 plans:
-- name: Launchdarkly Plans Pricing
+- name: LaunchDarkly Plans Pricing
   plan_count: 4
   slug: launchdarkly-plans-pricing
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 4
-  name: Launchdarkly Rate Limits
+  name: LaunchDarkly Rate Limits
   slug: launchdarkly-rate-limits
 rules:
 - authorship: generated
@@ -1274,33 +1931,56 @@ rules:
     warn: 4
   slug: launchdarkly-jsonschema-spectral-rules
 scopes:
-- name: Launchdarkly Scopes
+- name: LaunchDarkly Scopes
   scope_count: 4
   slug: launchdarkly-scopes
   summary_line: 4 scopes
 score:
   band: exemplar
-  composite: 85.5
+  composite: 84.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 77.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 84.82
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 45
     catalog_earned: 79.5
     catalog_earned_first_party: 24.0
     catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 74.2
+    contract_quality: 75.6
     developer_ergonomics: 80.4
     discoverability: 80.0
-    operational_transparency: 92.1
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 84.8
   provenance:
     agentic_access: derived
@@ -1318,8 +1998,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1327,19 +2007,19 @@ score:
 screenshot: https://apis.io/screenshots/launchdarkly/launchdarkly-2026-06-20T184335.png
 security:
 - kind: authentication
-  name: Launchdarkly Authentication
+  name: LaunchDarkly Authentication
   slug: launchdarkly-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Launchdarkly Domain Security
+  name: LaunchDarkly Domain Security
   slug: launchdarkly-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Launchdarkly Vulnerability Disclosure
+  name: LaunchDarkly Vulnerability Disclosure
   slug: launchdarkly-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Launchdarkly Trust Center
+  name: LaunchDarkly Trust Center
   slug: launchdarkly-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, FedRAMP, GDPR
 skill_count: 3

@@ -17,21 +17,25 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 42.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Aveiro API provides endpoints for site management, audience newsletters, social media, and publishing.
@@ -191,6 +196,26 @@ common:
   title: ''
   type: HelpCenter
   url: https://help.aveiro.app
+- group: commercial
+  href: https://artifacts.apis.io/aveiro-app/terms/aveiro-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aveiro-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aveiro-app/privacy/aveiro-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aveiro-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aveiro-app/eligibility/aveiro-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aveiro-app-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aveiro-app/data-license/aveiro-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aveiro-app-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: No OpenAPI, GraphQL, AsyncAPI, or other machine‑readable contract found despite public documentation.
@@ -241,15 +266,15 @@ overview: 'Aveiro is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Aveiro catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aveiro''s developer surface includes authentication, getting-started guide, documentation, API reference, engineering blog, pricing, signup flow, and 23 more developer resources.'
+  Aveiro''s developer surface includes authentication, getting-started guide, documentation, API reference, engineering blog, pricing, signup flow, and 27 more developer resources.'
 plans:
-- name: Aveiro App Plans Pricing
+- name: Aveiro Plans Pricing
   plan_count: 4
   slug: aveiro-app-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Aveiro App Rate Limits
+  name: Aveiro Rate Limits
   slug: aveiro-app-rate-limits
 rules:
 - authorship: generated
@@ -265,29 +290,46 @@ rules:
     warn: 2
   slug: aveiro-app-rules
 scopes:
-- name: Aveiro App Scopes
+- name: Aveiro Scopes
   scope_count: 12
   slug: aveiro-app-scopes
   summary_line: 12 scopes
 score:
-  band: thin
-  composite: 37.0
+  band: developing
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 45.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.6
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 41.0
-    discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 46.9
+    contract_quality: 30.1
+    developer_ergonomics: 63.6
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.6
   provenance:
     conformance: derived
     contracts:
@@ -302,21 +344,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Aveiro App Authentication
+  name: Aveiro Authentication
   slug: aveiro-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aveiro App Domain Security
+  name: Aveiro Domain Security
   slug: aveiro-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: aveiro-app

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 46.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 2
-  name: Linkedin Agentic Access
+  name: LinkedIn Agentic Access
   operation_count: 163
   slug: linkedin-agentic-access
   summary_line: 163 operations · 69 acting · 2 human-in-the-loop
@@ -116,19 +120,6 @@ apis:
     question: Can I delete an ad account that is still in draft?
   phrasing_ops: 6
   slug: linkedin-ad-accounts-api
-- baseURL: https://api.linkedin.com
-  baseurl_source: declared
-  description: APIs to discover and retrieve ad targeting facets and entities
-  name: LinkedIn Ad Targeting Entities API
-  phrasing_intents:
-  - id: getAdTargetingFacets
-    intent: List available ad targeting facets
-    question: Which targeting categories can I use for LinkedIn ad campaigns?
-  - id: searchAdTargetingEntities
-    intent: Typeahead search for targeting entities
-    question: Can I find the targeting value for a job title as I type it?
-  phrasing_ops: 2
-  slug: linkedin-ad-targeting-entities-api
 - baseURL: https://api.linkedin.com
   baseurl_source: declared
   description: Operations for retrieving advertiser transparency data for sponsored accounts
@@ -1027,6 +1018,19 @@ apis:
     question: What content and status does one creative have?
   phrasing_ops: 3
   slug: linkedin-ad-creatives-api
+- baseURL: https://api.linkedin.com/rest
+  baseurl_source: declared
+  description: APIs to discover and retrieve ad targeting facets and entities
+  name: LinkedIn Ad Targeting Entities API
+  phrasing_intents:
+  - id: getAdTargetingFacets
+    intent: List available ad targeting facets
+    question: Which targeting categories can I use for LinkedIn ad campaigns?
+  - id: searchAdTargetingEntities
+    intent: Typeahead search for targeting entities
+    question: Can I find the targeting value for a job title as I type it?
+  phrasing_ops: 2
+  slug: linkedin-ad-targeting-entities-api
 arazzos:
 - description: Confirm an organization exists and then publish a text share authored by it.
   name: LinkedIn Create an Organization Share
@@ -1968,518 +1972,553 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.linkedin.com/legal/l/api-terms-of-use
+- group: commercial
+  href: https://artifacts.apis.io/linkedin/terms/linkedin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/linkedin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/linkedin/privacy/linkedin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/linkedin-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/linkedin/deprecation/linkedin-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/linkedin-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/linkedin/compliance/linkedin-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/linkedin-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/linkedin/eligibility/linkedin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/linkedin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/linkedin/ai-preferences/linkedin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/linkedin-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/linkedin/data-license/linkedin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/linkedin-data-license.yml
 created: '2024-04-14'
 description: LinkedIn is a professional networking platform providing APIs for consumer integrations (Sign In, Share, Verified on LinkedIn), marketing solutions (ad campaigns, audiences, conversions, analytics), talent solutions (job posting, recruiter system connect), learning solutions (activity reports, content), sales navigator (CRM sync, display, analytics), compliance (message archiving), and regulatory data portability.
 examples:
 - key_count: 6
-  name: Linkedin Attachlisttosegment Example
+  name: LinkedIn Attachlisttosegment Example
   slug: linkedin-attachlisttosegment-example
 - key_count: 6
-  name: Linkedin Batchgetprofileassociations Example
+  name: LinkedIn Batchgetprofileassociations Example
   slug: linkedin-batchgetprofileassociations-example
 - key_count: 4
-  name: Linkedin Compliance Events Compliance Authorization Example
+  name: LinkedIn Compliance Events Compliance Authorization Example
   slug: linkedin-compliance-events-compliance-authorization-example
 - key_count: 1
-  name: Linkedin Compliance Events Compliance Authorization Request Example
+  name: LinkedIn Compliance Events Compliance Authorization Request Example
   slug: linkedin-compliance-events-compliance-authorization-request-example
 - key_count: 2
-  name: Linkedin Compliance Events Compliance Authorization Response Example
+  name: LinkedIn Compliance Events Compliance Authorization Response Example
   slug: linkedin-compliance-events-compliance-authorization-response-example
 - key_count: 10
-  name: Linkedin Compliance Events Compliance Event Example
+  name: LinkedIn Compliance Events Compliance Event Example
   slug: linkedin-compliance-events-compliance-event-example
 - key_count: 2
-  name: Linkedin Compliance Events Compliance Events Response Example
+  name: LinkedIn Compliance Events Compliance Events Response Example
   slug: linkedin-compliance-events-compliance-events-response-example
 - key_count: 3
-  name: Linkedin Compliance Events Error Response Example
+  name: LinkedIn Compliance Events Error Response Example
   slug: linkedin-compliance-events-error-response-example
 - key_count: 3
-  name: Linkedin Compliance Events Member Profile Example
+  name: LinkedIn Compliance Events Member Profile Example
   slug: linkedin-compliance-events-member-profile-example
 - key_count: 4
-  name: Linkedin Compliance Events Paging Example
+  name: LinkedIn Compliance Events Paging Example
   slug: linkedin-compliance-events-paging-example
 - key_count: 3
-  name: Linkedin Compliance Events Paging Link Example
+  name: LinkedIn Compliance Events Paging Link Example
   slug: linkedin-compliance-events-paging-link-example
 - key_count: 6
-  name: Linkedin Createadaccount Example
+  name: LinkedIn Createadaccount Example
   slug: linkedin-createadaccount-example
 - key_count: 6
-  name: Linkedin Createadaccountuser Example
+  name: LinkedIn Createadaccountuser Example
   slug: linkedin-createadaccountuser-example
 - key_count: 6
-  name: Linkedin Createcreative Example
+  name: LinkedIn Createcreative Example
   slug: linkedin-createcreative-example
 - key_count: 6
-  name: Linkedin Createcrmdatavalidationexportjob Example
+  name: LinkedIn Createcrmdatavalidationexportjob Example
   slug: linkedin-createcrmdatavalidationexportjob-example
 - key_count: 6
-  name: Linkedin Createdmpsegment Example
+  name: LinkedIn Createdmpsegment Example
   slug: linkedin-createdmpsegment-example
 - key_count: 6
-  name: Linkedin Createsalesanalyticsexportjob Example
+  name: LinkedIn Createsalesanalyticsexportjob Example
   slug: linkedin-createsalesanalyticsexportjob-example
 - key_count: 6
-  name: Linkedin Getadaccountbyid Example
+  name: LinkedIn Getadaccountbyid Example
   slug: linkedin-getadaccountbyid-example
 - key_count: 6
-  name: Linkedin Getadaccountuser Example
+  name: LinkedIn Getadaccountuser Example
   slug: linkedin-getadaccountuser-example
 - key_count: 6
-  name: Linkedin Getaudiencecount Example
+  name: LinkedIn Getaudiencecount Example
   slug: linkedin-getaudiencecount-example
 - key_count: 6
-  name: Linkedin Getauthenticateduseradaccounts Example
+  name: LinkedIn Getauthenticateduseradaccounts Example
   slug: linkedin-getauthenticateduseradaccounts-example
 - key_count: 6
-  name: Linkedin Getcampaignbyid Example
+  name: LinkedIn Getcampaignbyid Example
   slug: linkedin-getcampaignbyid-example
 - key_count: 6
-  name: Linkedin Getcampaigngroupbyid Example
+  name: LinkedIn Getcampaigngroupbyid Example
   slug: linkedin-getcampaigngroupbyid-example
 - key_count: 6
-  name: Linkedin Getdmpsegments Example
+  name: LinkedIn Getdmpsegments Example
   slug: linkedin-getdmpsegments-example
 - key_count: 6
-  name: Linkedin Getlearningactivityreports Example
+  name: LinkedIn Getlearningactivityreports Example
   slug: linkedin-getlearningactivityreports-example
 - key_count: 6
-  name: Linkedin Getorganizationacls Example
+  name: LinkedIn Getorganizationacls Example
   slug: linkedin-getorganizationacls-example
 - key_count: 3
-  name: Linkedin Learning Activity Reports Error Response Example
+  name: LinkedIn Learning Activity Reports Error Response Example
   slug: linkedin-learning-activity-reports-error-response-example
 - key_count: 1
-  name: Linkedin Learning Activity Reports Learner Details Example
+  name: LinkedIn Learning Activity Reports Learner Details Example
   slug: linkedin-learning-activity-reports-learner-details-example
 - key_count: 4
-  name: Linkedin Learning Activity Reports Learner Entity Example
+  name: LinkedIn Learning Activity Reports Learner Entity Example
   slug: linkedin-learning-activity-reports-learner-entity-example
 - key_count: 6
-  name: Linkedin Learning Activity Reports Learning Activity Example
+  name: LinkedIn Learning Activity Reports Learning Activity Example
   slug: linkedin-learning-activity-reports-learning-activity-example
 - key_count: 3
-  name: Linkedin Learning Activity Reports Learning Activity Report Example
+  name: LinkedIn Learning Activity Reports Learning Activity Report Example
   slug: linkedin-learning-activity-reports-learning-activity-report-example
 - key_count: 2
-  name: Linkedin Learning Activity Reports Learning Activity Report Response Example
+  name: LinkedIn Learning Activity Reports Learning Activity Report Response Example
   slug: linkedin-learning-activity-reports-learning-activity-report-response-example
 - key_count: 4
-  name: Linkedin Learning Activity Reports Paging Example
+  name: LinkedIn Learning Activity Reports Paging Example
   slug: linkedin-learning-activity-reports-paging-example
 - key_count: 3
-  name: Linkedin Learning Activity Reports Paging Link Example
+  name: LinkedIn Learning Activity Reports Paging Link Example
   slug: linkedin-learning-activity-reports-paging-link-example
 - key_count: 4
-  name: Linkedin Marketing Audience Ad Account Example
+  name: LinkedIn Marketing Audience Ad Account Example
   slug: linkedin-marketing-audience-ad-account-example
 - key_count: 2
-  name: Linkedin Marketing Audience Ad Accounts Response Example
+  name: LinkedIn Marketing Audience Ad Accounts Response Example
   slug: linkedin-marketing-audience-ad-accounts-response-example
 - key_count: 4
-  name: Linkedin Marketing Audience Company Stream Element Example
+  name: LinkedIn Marketing Audience Company Stream Element Example
   slug: linkedin-marketing-audience-company-stream-element-example
 - key_count: 1
-  name: Linkedin Marketing Audience Company Stream Request Example
+  name: LinkedIn Marketing Audience Company Stream Request Example
   slug: linkedin-marketing-audience-company-stream-request-example
 - key_count: 6
-  name: Linkedin Marketing Audience Dmp Segment Create Request Example
+  name: LinkedIn Marketing Audience Dmp Segment Create Request Example
   slug: linkedin-marketing-audience-dmp-segment-create-request-example
 - key_count: 10
-  name: Linkedin Marketing Audience Dmp Segment Example
+  name: LinkedIn Marketing Audience Dmp Segment Example
   slug: linkedin-marketing-audience-dmp-segment-example
 - key_count: 2
-  name: Linkedin Marketing Audience Dmp Segments Response Example
+  name: LinkedIn Marketing Audience Dmp Segments Response Example
   slug: linkedin-marketing-audience-dmp-segments-response-example
 - key_count: 2
-  name: Linkedin Marketing Audience Insights Ad Targeting Entities Response Example
+  name: LinkedIn Marketing Audience Insights Ad Targeting Entities Response Example
   slug: linkedin-marketing-audience-insights-ad-targeting-entities-response-example
 - key_count: 3
-  name: Linkedin Marketing Audience Insights Ad Targeting Entity Example
+  name: LinkedIn Marketing Audience Insights Ad Targeting Entity Example
   slug: linkedin-marketing-audience-insights-ad-targeting-entity-example
 - key_count: 4
-  name: Linkedin Marketing Audience Insights Ad Targeting Facet Example
+  name: LinkedIn Marketing Audience Insights Ad Targeting Facet Example
   slug: linkedin-marketing-audience-insights-ad-targeting-facet-example
 - key_count: 2
-  name: Linkedin Marketing Audience Insights Ad Targeting Facets Response Example
+  name: LinkedIn Marketing Audience Insights Ad Targeting Facets Response Example
   slug: linkedin-marketing-audience-insights-ad-targeting-facets-response-example
 - key_count: 2
-  name: Linkedin Marketing Audience Insights Audience Insight Example
+  name: LinkedIn Marketing Audience Insights Audience Insight Example
   slug: linkedin-marketing-audience-insights-audience-insight-example
 - key_count: 1
-  name: Linkedin Marketing Audience Insights Audience Insights Request Example
+  name: LinkedIn Marketing Audience Insights Audience Insights Request Example
   slug: linkedin-marketing-audience-insights-audience-insights-request-example
 - key_count: 1
-  name: Linkedin Marketing Audience Insights Audience Insights Response Example
+  name: LinkedIn Marketing Audience Insights Audience Insights Response Example
   slug: linkedin-marketing-audience-insights-audience-insights-response-example
 - key_count: 3
-  name: Linkedin Marketing Audience Insights Error Response Example
+  name: LinkedIn Marketing Audience Insights Error Response Example
   slug: linkedin-marketing-audience-insights-error-response-example
 - key_count: 3
-  name: Linkedin Marketing Audience Insights Insight Segmentation Example
+  name: LinkedIn Marketing Audience Insights Insight Segmentation Example
   slug: linkedin-marketing-audience-insights-insight-segmentation-example
 - key_count: 4
-  name: Linkedin Marketing Audience Insights Paging Example
+  name: LinkedIn Marketing Audience Insights Paging Example
   slug: linkedin-marketing-audience-insights-paging-example
 - key_count: 3
-  name: Linkedin Marketing Audience Insights Paging Link Example
+  name: LinkedIn Marketing Audience Insights Paging Link Example
   slug: linkedin-marketing-audience-insights-paging-link-example
 - key_count: 1
-  name: Linkedin Marketing Audience Insights Request Meta Data Example
+  name: LinkedIn Marketing Audience Insights Request Meta Data Example
   slug: linkedin-marketing-audience-insights-request-meta-data-example
 - key_count: 1
-  name: Linkedin Marketing Audience Insights Targeting Criteria Example
+  name: LinkedIn Marketing Audience Insights Targeting Criteria Example
   slug: linkedin-marketing-audience-insights-targeting-criteria-example
 - key_count: 1
-  name: Linkedin Marketing Audience List Upload Request Example
+  name: LinkedIn Marketing Audience List Upload Request Example
   slug: linkedin-marketing-audience-list-upload-request-example
 - key_count: 4
-  name: Linkedin Marketing Audience Paging Example
+  name: LinkedIn Marketing Audience Paging Example
   slug: linkedin-marketing-audience-paging-example
 - key_count: 1
-  name: Linkedin Marketing Audience Segment Destination Example
+  name: LinkedIn Marketing Audience Segment Destination Example
   slug: linkedin-marketing-audience-segment-destination-example
 - key_count: 1
-  name: Linkedin Marketing Audience Stream Response Example
+  name: LinkedIn Marketing Audience Stream Response Example
   slug: linkedin-marketing-audience-stream-response-example
 - key_count: 1
-  name: Linkedin Marketing Audience Stream Result Element Example
+  name: LinkedIn Marketing Audience Stream Result Element Example
   slug: linkedin-marketing-audience-stream-result-element-example
 - key_count: 2
-  name: Linkedin Marketing Audience User Id Example
+  name: LinkedIn Marketing Audience User Id Example
   slug: linkedin-marketing-audience-user-id-example
 - key_count: 2
-  name: Linkedin Marketing Audience User Stream Element Example
+  name: LinkedIn Marketing Audience User Stream Element Example
   slug: linkedin-marketing-audience-user-stream-element-example
 - key_count: 1
-  name: Linkedin Marketing Audience User Stream Request Example
+  name: LinkedIn Marketing Audience User Stream Request Example
   slug: linkedin-marketing-audience-user-stream-request-example
 - key_count: 9
-  name: Linkedin Marketing Campaigns Ad Account Create Request Example
+  name: LinkedIn Marketing Campaigns Ad Account Create Request Example
   slug: linkedin-marketing-campaigns-ad-account-create-request-example
 - key_count: 10
-  name: Linkedin Marketing Campaigns Ad Account Example
+  name: LinkedIn Marketing Campaigns Ad Account Example
   slug: linkedin-marketing-campaigns-ad-account-example
 - key_count: 3
-  name: Linkedin Marketing Campaigns Ad Account User Create Request Example
+  name: LinkedIn Marketing Campaigns Ad Account User Create Request Example
   slug: linkedin-marketing-campaigns-ad-account-user-create-request-example
 - key_count: 3
-  name: Linkedin Marketing Campaigns Ad Account User Example
+  name: LinkedIn Marketing Campaigns Ad Account User Example
   slug: linkedin-marketing-campaigns-ad-account-user-example
 - key_count: 1
-  name: Linkedin Marketing Campaigns Ad Account User Update Request Example
+  name: LinkedIn Marketing Campaigns Ad Account User Update Request Example
   slug: linkedin-marketing-campaigns-ad-account-user-update-request-example
 - key_count: 2
-  name: Linkedin Marketing Campaigns Audience Count Example
+  name: LinkedIn Marketing Campaigns Audience Count Example
   slug: linkedin-marketing-campaigns-audience-count-example
 - key_count: 2
-  name: Linkedin Marketing Campaigns Budget Example
+  name: LinkedIn Marketing Campaigns Budget Example
   slug: linkedin-marketing-campaigns-budget-example
 - key_count: 10
-  name: Linkedin Marketing Campaigns Campaign Example
+  name: LinkedIn Marketing Campaigns Campaign Example
   slug: linkedin-marketing-campaigns-campaign-example
 - key_count: 6
-  name: Linkedin Marketing Campaigns Campaign Group Example
+  name: LinkedIn Marketing Campaigns Campaign Group Example
   slug: linkedin-marketing-campaigns-campaign-group-example
 - key_count: 1
-  name: Linkedin Marketing Campaigns Campaign Update Request Example
+  name: LinkedIn Marketing Campaigns Campaign Update Request Example
   slug: linkedin-marketing-campaigns-campaign-update-request-example
 - key_count: 5
-  name: Linkedin Marketing Campaigns Creative Create Request Example
+  name: LinkedIn Marketing Campaigns Creative Create Request Example
   slug: linkedin-marketing-campaigns-creative-create-request-example
 - key_count: 5
-  name: Linkedin Marketing Campaigns Creative Example
+  name: LinkedIn Marketing Campaigns Creative Example
   slug: linkedin-marketing-campaigns-creative-example
 - key_count: 3
-  name: Linkedin Marketing Campaigns Organization Acl Example
+  name: LinkedIn Marketing Campaigns Organization Acl Example
   slug: linkedin-marketing-campaigns-organization-acl-example
 - key_count: 4
-  name: Linkedin Marketing Campaigns Paging Example
+  name: LinkedIn Marketing Campaigns Paging Example
   slug: linkedin-marketing-campaigns-paging-example
 - key_count: 2
-  name: Linkedin Marketing Campaigns Run Schedule Example
+  name: LinkedIn Marketing Campaigns Run Schedule Example
   slug: linkedin-marketing-campaigns-run-schedule-example
 - key_count: 3
-  name: Linkedin Marketing Community Batch Get On Administered Response200 Example
+  name: LinkedIn Marketing Community Batch Get On Administered Response200 Example
   slug: linkedin-marketing-community-batch-get-on-administered-response200-example
 - key_count: 3
-  name: Linkedin Marketing Community Batch Get On Nonadministered Response200 Example
+  name: LinkedIn Marketing Community Batch Get On Nonadministered Response200 Example
   slug: linkedin-marketing-community-batch-get-on-nonadministered-response200-example
 - key_count: 2
-  name: Linkedin Marketing Community Find Administered Organization Brands Response200 Example
+  name: LinkedIn Marketing Community Find Administered Organization Brands Response200 Example
   slug: linkedin-marketing-community-find-administered-organization-brands-response200-example
 - key_count: 3
-  name: Linkedin Marketing Community Find Nonadministered Organization Response200 Example
+  name: LinkedIn Marketing Community Find Nonadministered Organization Response200 Example
   slug: linkedin-marketing-community-find-nonadministered-organization-response200-example
 - key_count: 1
-  name: Linkedin Marketing Community Lookup By Organization Primary Response200 Example
+  name: LinkedIn Marketing Community Lookup By Organization Primary Response200 Example
   slug: linkedin-marketing-community-lookup-by-organization-primary-response200-example
 - key_count: 10
-  name: Linkedin Marketing Community Retrieve An Administered Organization Response200 Example
+  name: LinkedIn Marketing Community Retrieve An Administered Organization Response200 Example
   slug: linkedin-marketing-community-retrieve-an-administered-organization-response200-example
 - key_count: 1
-  name: Linkedin Marketing Community Retrieve Organization Follower Count Response200 Example
+  name: LinkedIn Marketing Community Retrieve Organization Follower Count Response200 Example
   slug: linkedin-marketing-community-retrieve-organization-follower-count-response200-example
 - key_count: 10
-  name: Linkedin Marketing Conversions Create A New Conversion Response201 Example
+  name: LinkedIn Marketing Conversions Create A New Conversion Response201 Example
   slug: linkedin-marketing-conversions-create-a-new-conversion-response201-example
 - key_count: 2
-  name: Linkedin Marketing Conversions Fetch Active Campaigns Response200 Example
+  name: LinkedIn Marketing Conversions Fetch Active Campaigns Response200 Example
   slug: linkedin-marketing-conversions-fetch-active-campaigns-response200-example
 - key_count: 2
-  name: Linkedin Marketing Conversions Fetch Existing Conversion Rules Response200 Example
+  name: LinkedIn Marketing Conversions Fetch Existing Conversion Rules Response200 Example
   slug: linkedin-marketing-conversions-fetch-existing-conversion-rules-response200-example
 - key_count: 2
-  name: Linkedin Marketing Conversions Retrieve Authenticated Users Sponsored Response200 Example
+  name: LinkedIn Marketing Conversions Retrieve Authenticated Users Sponsored Response200 Example
   slug: linkedin-marketing-conversions-retrieve-authenticated-users-sponsored-response200-example
 - key_count: 1
-  name: Linkedin Marketing Conversions Stream Multiple Conversion Events Response200 Example
+  name: LinkedIn Marketing Conversions Stream Multiple Conversion Events Response200 Example
   slug: linkedin-marketing-conversions-stream-multiple-conversion-events-response200-example
 - key_count: 10
-  name: Linkedin Marketing Leads Fetch Full Lead Data Response200 Example
+  name: LinkedIn Marketing Leads Fetch Full Lead Data Response200 Example
   slug: linkedin-marketing-leads-fetch-full-lead-data-response200-example
 - key_count: 2
-  name: Linkedin Marketing Leads Get Forms For The Response200 Example
+  name: LinkedIn Marketing Leads Get Forms For The Response200 Example
   slug: linkedin-marketing-leads-get-forms-for-the-response200-example
 - key_count: 2
-  name: Linkedin Marketing Leads Get The Users Sponsored Response200 Example
+  name: LinkedIn Marketing Leads Get The Users Sponsored Response200 Example
   slug: linkedin-marketing-leads-get-the-users-sponsored-response200-example
 - key_count: 2
-  name: Linkedin Marketing Leads Validate The Users Organization Response200 Example
+  name: LinkedIn Marketing Leads Validate The Users Organization Response200 Example
   slug: linkedin-marketing-leads-validate-the-users-organization-response200-example
 - key_count: 2
-  name: Linkedin Marketing Media Planning Get A List Of Response200 Example
+  name: LinkedIn Marketing Media Planning Get A List Of Response200 Example
   slug: linkedin-marketing-media-planning-get-a-list-of-response200-example
 - key_count: 2
-  name: Linkedin Marketing Media Planning Get Bing Geo Locations Response200 Example
+  name: LinkedIn Marketing Media Planning Get Bing Geo Locations Response200 Example
   slug: linkedin-marketing-media-planning-get-bing-geo-locations-response200-example
 - key_count: 2
-  name: Linkedin Marketing Reporting Roi Conversions By Member Company Response200 Example
+  name: LinkedIn Marketing Reporting Roi Conversions By Member Company Response200 Example
   slug: linkedin-marketing-reporting-roi-conversions-by-member-company-response200-example
 - key_count: 6
-  name: Linkedin Optinmemberforcompliance Example
+  name: LinkedIn Optinmemberforcompliance Example
   slug: linkedin-optinmemberforcompliance-example
 - key_count: 5
-  name: Linkedin Regulations Data Portability Address Example
+  name: LinkedIn Regulations Data Portability Address Example
   slug: linkedin-regulations-data-portability-address-example
 - key_count: 3
-  name: Linkedin Regulations Data Portability Batch Organization Response Example
+  name: LinkedIn Regulations Data Portability Batch Organization Response Example
   slug: linkedin-regulations-data-portability-batch-organization-response-example
 - key_count: 3
-  name: Linkedin Regulations Data Portability Date Info Example
+  name: LinkedIn Regulations Data Portability Date Info Example
   slug: linkedin-regulations-data-portability-date-info-example
 - key_count: 3
-  name: Linkedin Regulations Data Portability Image Asset Example
+  name: LinkedIn Regulations Data Portability Image Asset Example
   slug: linkedin-regulations-data-portability-image-asset-example
 - key_count: 3
-  name: Linkedin Regulations Data Portability Image Reference Example
+  name: LinkedIn Regulations Data Portability Image Reference Example
   slug: linkedin-regulations-data-portability-image-reference-example
 - key_count: 2
-  name: Linkedin Regulations Data Portability Locale Example
+  name: LinkedIn Regulations Data Portability Locale Example
   slug: linkedin-regulations-data-portability-locale-example
 - key_count: 2
-  name: Linkedin Regulations Data Portability Localized String Example
+  name: LinkedIn Regulations Data Portability Localized String Example
   slug: linkedin-regulations-data-portability-localized-string-example
 - key_count: 5
-  name: Linkedin Regulations Data Portability Organization Acl Example
+  name: LinkedIn Regulations Data Portability Organization Acl Example
   slug: linkedin-regulations-data-portability-organization-acl-example
 - key_count: 2
-  name: Linkedin Regulations Data Portability Organization Acl Response Example
+  name: LinkedIn Regulations Data Portability Organization Acl Response Example
   slug: linkedin-regulations-data-portability-organization-acl-response-example
 - key_count: 5
-  name: Linkedin Regulations Data Portability Organization Location Example
+  name: LinkedIn Regulations Data Portability Organization Location Example
   slug: linkedin-regulations-data-portability-organization-location-example
 - key_count: 10
-  name: Linkedin Regulations Data Portability Organization Response Example
+  name: LinkedIn Regulations Data Portability Organization Response Example
   slug: linkedin-regulations-data-portability-organization-response-example
 - key_count: 7
-  name: Linkedin Regulations Data Portability Post Example
+  name: LinkedIn Regulations Data Portability Post Example
   slug: linkedin-regulations-data-portability-post-example
 - key_count: 2
-  name: Linkedin Regulations Data Portability Post Response Example
+  name: LinkedIn Regulations Data Portability Post Response Example
   slug: linkedin-regulations-data-portability-post-response-example
 - key_count: 2
-  name: Linkedin Regulations Data Portability Reaction Response Example
+  name: LinkedIn Regulations Data Portability Reaction Response Example
   slug: linkedin-regulations-data-portability-reaction-response-example
 - key_count: 1
-  name: Linkedin Regulations Data Portability Timestamp Example
+  name: LinkedIn Regulations Data Portability Timestamp Example
   slug: linkedin-regulations-data-portability-timestamp-example
 - key_count: 2
-  name: Linkedin Regulatory Ads Transparency Advertiser Transparency Request Example
+  name: LinkedIn Regulatory Ads Transparency Advertiser Transparency Request Example
   slug: linkedin-regulatory-ads-transparency-advertiser-transparency-request-example
 - key_count: 7
-  name: Linkedin Regulatory Ads Transparency Advertiser Transparency Response Example
+  name: LinkedIn Regulatory Ads Transparency Advertiser Transparency Response Example
   slug: linkedin-regulatory-ads-transparency-advertiser-transparency-response-example
 - key_count: 3
-  name: Linkedin Regulatory Ads Transparency Error Response Example
+  name: LinkedIn Regulatory Ads Transparency Error Response Example
   slug: linkedin-regulatory-ads-transparency-error-response-example
 - key_count: 3
-  name: Linkedin Sales Navigator Batch Profile Association Response Example
+  name: LinkedIn Sales Navigator Batch Profile Association Response Example
   slug: linkedin-sales-navigator-batch-profile-association-response-example
 - key_count: 4
-  name: Linkedin Sales Navigator Contract Example
+  name: LinkedIn Sales Navigator Contract Example
   slug: linkedin-sales-navigator-contract-example
 - key_count: 2
-  name: Linkedin Sales Navigator Contracts Response Example
+  name: LinkedIn Sales Navigator Contracts Response Example
   slug: linkedin-sales-navigator-contracts-response-example
 - key_count: 7
-  name: Linkedin Sales Navigator Crm Data Validation Export Job Example
+  name: LinkedIn Sales Navigator Crm Data Validation Export Job Example
   slug: linkedin-sales-navigator-crm-data-validation-export-job-example
 - key_count: 1
-  name: Linkedin Sales Navigator Crm Data Validation Export Job Request Example
+  name: LinkedIn Sales Navigator Crm Data Validation Export Job Request Example
   slug: linkedin-sales-navigator-crm-data-validation-export-job-request-example
 - key_count: 3
-  name: Linkedin Sales Navigator Error Response Example
+  name: LinkedIn Sales Navigator Error Response Example
   slug: linkedin-sales-navigator-error-response-example
 - key_count: 3
-  name: Linkedin Sales Navigator Paging Example
+  name: LinkedIn Sales Navigator Paging Example
   slug: linkedin-sales-navigator-paging-example
 - key_count: 2
-  name: Linkedin Sales Navigator Sales Access Token Example
+  name: LinkedIn Sales Navigator Sales Access Token Example
   slug: linkedin-sales-navigator-sales-access-token-example
 - key_count: 2
-  name: Linkedin Sales Navigator Sales Access Token Response Example
+  name: LinkedIn Sales Navigator Sales Access Token Response Example
   slug: linkedin-sales-navigator-sales-access-token-response-example
 - key_count: 5
-  name: Linkedin Sales Navigator Sales Analytics Export Job Example
+  name: LinkedIn Sales Navigator Sales Analytics Export Job Example
   slug: linkedin-sales-navigator-sales-analytics-export-job-example
 - key_count: 3
-  name: Linkedin Sales Navigator Sales Analytics Export Job Request Example
+  name: LinkedIn Sales Navigator Sales Analytics Export Job Request Example
   slug: linkedin-sales-navigator-sales-analytics-export-job-request-example
 - key_count: 1
-  name: Linkedin Sales Navigator Sales Analytics Export Job Response Example
+  name: LinkedIn Sales Navigator Sales Analytics Export Job Response Example
   slug: linkedin-sales-navigator-sales-analytics-export-job-response-example
 - key_count: 3
-  name: Linkedin Sales Navigator Sales Navigator Profile Association Example
+  name: LinkedIn Sales Navigator Sales Navigator Profile Association Example
   slug: linkedin-sales-navigator-sales-navigator-profile-association-example
 - key_count: 3
-  name: Linkedin Sales Navigator Sales Navigator Profile Association Key Example
+  name: LinkedIn Sales Navigator Sales Navigator Profile Association Key Example
   slug: linkedin-sales-navigator-sales-navigator-profile-association-key-example
 - key_count: 6
-  name: Linkedin Searchadaccounts Example
+  name: LinkedIn Searchadaccounts Example
   slug: linkedin-searchadaccounts-example
 - key_count: 6
-  name: Linkedin Searchcampaigngroups Example
+  name: LinkedIn Searchcampaigngroups Example
   slug: linkedin-searchcampaigngroups-example
 - key_count: 6
-  name: Linkedin Searchcampaigns Example
+  name: LinkedIn Searchcampaigns Example
   slug: linkedin-searchcampaigns-example
 - key_count: 6
-  name: Linkedin Streamcompaniestosegment Example
+  name: LinkedIn Streamcompaniestosegment Example
   slug: linkedin-streamcompaniestosegment-example
 - key_count: 1
-  name: Linkedin Talent Job Posting Additional Questions Example
+  name: LinkedIn Talent Job Posting Additional Questions Example
   slug: linkedin-talent-job-posting-additional-questions-example
 - key_count: 6
-  name: Linkedin Talent Job Posting Application Questions Example
+  name: LinkedIn Talent Job Posting Application Questions Example
   slug: linkedin-talent-job-posting-application-questions-example
 - key_count: 1
-  name: Linkedin Talent Job Posting Cover Letter Questions Example
+  name: LinkedIn Talent Job Posting Cover Letter Questions Example
   slug: linkedin-talent-job-posting-cover-letter-questions-example
 - key_count: 4
-  name: Linkedin Talent Job Posting Custom Question Example
+  name: LinkedIn Talent Job Posting Custom Question Example
   slug: linkedin-talent-job-posting-custom-question-example
 - key_count: 2
-  name: Linkedin Talent Job Posting Custom Question Set Example
+  name: LinkedIn Talent Job Posting Custom Question Set Example
   slug: linkedin-talent-job-posting-custom-question-set-example
 - key_count: 1
-  name: Linkedin Talent Job Posting Education Questions Example
+  name: LinkedIn Talent Job Posting Education Questions Example
   slug: linkedin-talent-job-posting-education-questions-example
 - key_count: 10
-  name: Linkedin Talent Job Posting Job Posting Element Example
+  name: LinkedIn Talent Job Posting Job Posting Element Example
   slug: linkedin-talent-job-posting-job-posting-element-example
 - key_count: 1
-  name: Linkedin Talent Job Posting Job Posting Response Example
+  name: LinkedIn Talent Job Posting Job Posting Response Example
   slug: linkedin-talent-job-posting-job-posting-response-example
 - key_count: 3
-  name: Linkedin Talent Job Posting Multiple Choice Question Details Example
+  name: LinkedIn Talent Job Posting Multiple Choice Question Details Example
   slug: linkedin-talent-job-posting-multiple-choice-question-details-example
 - key_count: 2
-  name: Linkedin Talent Job Posting Onsite Apply Configuration Example
+  name: LinkedIn Talent Job Posting Onsite Apply Configuration Example
   slug: linkedin-talent-job-posting-onsite-apply-configuration-example
 - key_count: 2
-  name: Linkedin Talent Job Posting Question Choice Example
+  name: LinkedIn Talent Job Posting Question Choice Example
   slug: linkedin-talent-job-posting-question-choice-example
 - key_count: 1
-  name: Linkedin Talent Job Posting Question Details Example
+  name: LinkedIn Talent Job Posting Question Details Example
   slug: linkedin-talent-job-posting-question-details-example
 - key_count: 1
-  name: Linkedin Talent Job Posting Resume Questions Example
+  name: LinkedIn Talent Job Posting Resume Questions Example
   slug: linkedin-talent-job-posting-resume-questions-example
 - key_count: 1
-  name: Linkedin Talent Job Posting Simple Job Posting Request Example
+  name: LinkedIn Talent Job Posting Simple Job Posting Request Example
   slug: linkedin-talent-job-posting-simple-job-posting-request-example
 - key_count: 1
-  name: Linkedin Talent Job Posting Work Questions Example
+  name: LinkedIn Talent Job Posting Work Questions Example
   slug: linkedin-talent-job-posting-work-questions-example
 - key_count: 4
-  name: Linkedin Talent Learning Parent Application Application Credentials Example
+  name: LinkedIn Talent Learning Parent Application Application Credentials Example
   slug: linkedin-talent-learning-parent-application-application-credentials-example
 - key_count: 3
-  name: Linkedin Talent Learning Parent Application Error Response Example
+  name: LinkedIn Talent Learning Parent Application Error Response Example
   slug: linkedin-talent-learning-parent-application-error-response-example
 - key_count: 1
-  name: Linkedin Talent Learning Parent Application Get Application Response Example
+  name: LinkedIn Talent Learning Parent Application Get Application Response Example
   slug: linkedin-talent-learning-parent-application-get-application-response-example
 - key_count: 5
-  name: Linkedin Talent Learning Parent Application Provision Application Request Example
+  name: LinkedIn Talent Learning Parent Application Provision Application Request Example
   slug: linkedin-talent-learning-parent-application-provision-application-request-example
 - key_count: 8
-  name: Linkedin Talent Learning Parent Application Provision Application Response Example
+  name: LinkedIn Talent Learning Parent Application Provision Application Response Example
   slug: linkedin-talent-learning-parent-application-provision-application-response-example
 - key_count: 1
-  name: Linkedin Talent Learning Parent Application Update Callback Url Request Example
+  name: LinkedIn Talent Learning Parent Application Update Callback Url Request Example
   slug: linkedin-talent-learning-parent-application-update-callback-url-request-example
 - key_count: 3
-  name: Linkedin Talent Recruiter System Connect Access Token Request Example
+  name: LinkedIn Talent Recruiter System Connect Access Token Request Example
   slug: linkedin-talent-recruiter-system-connect-access-token-request-example
 - key_count: 3
-  name: Linkedin Talent Recruiter System Connect Access Token Response Example
+  name: LinkedIn Talent Recruiter System Connect Access Token Response Example
   slug: linkedin-talent-recruiter-system-connect-access-token-response-example
 - key_count: 6
-  name: Linkedin Talent Recruiter System Connect Address Example
+  name: LinkedIn Talent Recruiter System Connect Address Example
   slug: linkedin-talent-recruiter-system-connect-address-example
 - key_count: 10
-  name: Linkedin Talent Recruiter System Connect Application Data Example
+  name: LinkedIn Talent Recruiter System Connect Application Data Example
   slug: linkedin-talent-recruiter-system-connect-application-data-example
 - key_count: 1
-  name: Linkedin Talent Recruiter System Connect Application Request Example
+  name: LinkedIn Talent Recruiter System Connect Application Request Example
   slug: linkedin-talent-recruiter-system-connect-application-request-example
 - key_count: 1
-  name: Linkedin Talent Recruiter System Connect Ats Integration Update Request Example
+  name: LinkedIn Talent Recruiter System Connect Ats Integration Update Request Example
   slug: linkedin-talent-recruiter-system-connect-ats-integration-update-request-example
 - key_count: 10
-  name: Linkedin Talent Recruiter System Connect Candidate Data Example
+  name: LinkedIn Talent Recruiter System Connect Candidate Data Example
   slug: linkedin-talent-recruiter-system-connect-candidate-data-example
 - key_count: 1
-  name: Linkedin Talent Recruiter System Connect Candidate Request Example
+  name: LinkedIn Talent Recruiter System Connect Candidate Request Example
   slug: linkedin-talent-recruiter-system-connect-candidate-request-example
 - key_count: 1
-  name: Linkedin Talent Recruiter System Connect Configuration Value Example
+  name: LinkedIn Talent Recruiter System Connect Configuration Value Example
   slug: linkedin-talent-recruiter-system-connect-configuration-value-example
 - key_count: 1
-  name: Linkedin Talent Recruiter System Connect Integration Configuration Request Example
+  name: LinkedIn Talent Recruiter System Connect Integration Configuration Request Example
   slug: linkedin-talent-recruiter-system-connect-integration-configuration-request-example
 - key_count: 1
-  name: Linkedin Talent Recruiter System Connect Integration Patch Example
+  name: LinkedIn Talent Recruiter System Connect Integration Patch Example
   slug: linkedin-talent-recruiter-system-connect-integration-patch-example
 - key_count: 3
-  name: Linkedin Talent Recruiter System Connect Note Data Example
+  name: LinkedIn Talent Recruiter System Connect Note Data Example
   slug: linkedin-talent-recruiter-system-connect-note-data-example
 - key_count: 1
-  name: Linkedin Talent Recruiter System Connect Note Request Example
+  name: LinkedIn Talent Recruiter System Connect Note Request Example
   slug: linkedin-talent-recruiter-system-connect-note-request-example
 - key_count: 2
-  name: Linkedin Talent Recruiter System Connect Person Name Example
+  name: LinkedIn Talent Recruiter System Connect Person Name Example
   slug: linkedin-talent-recruiter-system-connect-person-name-example
 - key_count: 2
-  name: Linkedin Talent Recruiter System Connect Phone Number Example
+  name: LinkedIn Talent Recruiter System Connect Phone Number Example
   slug: linkedin-talent-recruiter-system-connect-phone-number-example
 - key_count: 6
-  name: Linkedin Updateadaccount Example
+  name: LinkedIn Updateadaccount Example
   slug: linkedin-updateadaccount-example
 features:
 - description: OpenID Connect-based authentication enabling users to sign in to third-party applications with their LinkedIn credentials.
@@ -2509,7 +2548,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Linkedin Finops
+  name: LinkedIn Finops
   primary_unit: ''
   service_category: Marketing / Recruiting / Professional Networking
   slug: linkedin-finops
@@ -3824,448 +3863,448 @@ json_schemas:
   property_count: 1
   slug: linkedin-workquestions
 json_structures:
-- name: Linkedin Compliance Events Compliance Authorization Request Structure
+- name: LinkedIn Compliance Events Compliance Authorization Request Structure
   property_count: 1
   slug: linkedin-compliance-events-compliance-authorization-request-structure
-- name: Linkedin Compliance Events Compliance Authorization Response Structure
+- name: LinkedIn Compliance Events Compliance Authorization Response Structure
   property_count: 2
   slug: linkedin-compliance-events-compliance-authorization-response-structure
-- name: Linkedin Compliance Events Compliance Authorization Structure
+- name: LinkedIn Compliance Events Compliance Authorization Structure
   property_count: 4
   slug: linkedin-compliance-events-compliance-authorization-structure
-- name: Linkedin Compliance Events Compliance Event Structure
+- name: LinkedIn Compliance Events Compliance Event Structure
   property_count: 15
   slug: linkedin-compliance-events-compliance-event-structure
-- name: Linkedin Compliance Events Compliance Events Response Structure
+- name: LinkedIn Compliance Events Compliance Events Response Structure
   property_count: 2
   slug: linkedin-compliance-events-compliance-events-response-structure
-- name: Linkedin Compliance Events Error Response Structure
+- name: LinkedIn Compliance Events Error Response Structure
   property_count: 3
   slug: linkedin-compliance-events-error-response-structure
-- name: Linkedin Compliance Events Member Profile Structure
+- name: LinkedIn Compliance Events Member Profile Structure
   property_count: 3
   slug: linkedin-compliance-events-member-profile-structure
-- name: Linkedin Compliance Events Paging Link Structure
+- name: LinkedIn Compliance Events Paging Link Structure
   property_count: 3
   slug: linkedin-compliance-events-paging-link-structure
-- name: Linkedin Compliance Events Paging Structure
+- name: LinkedIn Compliance Events Paging Structure
   property_count: 4
   slug: linkedin-compliance-events-paging-structure
-- name: Linkedin Learning Activity Reports Error Response Structure
+- name: LinkedIn Learning Activity Reports Error Response Structure
   property_count: 3
   slug: linkedin-learning-activity-reports-error-response-structure
-- name: Linkedin Learning Activity Reports Learner Details Structure
+- name: LinkedIn Learning Activity Reports Learner Details Structure
   property_count: 1
   slug: linkedin-learning-activity-reports-learner-details-structure
-- name: Linkedin Learning Activity Reports Learner Entity Structure
+- name: LinkedIn Learning Activity Reports Learner Entity Structure
   property_count: 4
   slug: linkedin-learning-activity-reports-learner-entity-structure
-- name: Linkedin Learning Activity Reports Learning Activity Report Response Structure
+- name: LinkedIn Learning Activity Reports Learning Activity Report Response Structure
   property_count: 2
   slug: linkedin-learning-activity-reports-learning-activity-report-response-structure
-- name: Linkedin Learning Activity Reports Learning Activity Report Structure
+- name: LinkedIn Learning Activity Reports Learning Activity Report Structure
   property_count: 3
   slug: linkedin-learning-activity-reports-learning-activity-report-structure
-- name: Linkedin Learning Activity Reports Learning Activity Structure
+- name: LinkedIn Learning Activity Reports Learning Activity Structure
   property_count: 6
   slug: linkedin-learning-activity-reports-learning-activity-structure
-- name: Linkedin Learning Activity Reports Paging Link Structure
+- name: LinkedIn Learning Activity Reports Paging Link Structure
   property_count: 3
   slug: linkedin-learning-activity-reports-paging-link-structure
-- name: Linkedin Learning Activity Reports Paging Structure
+- name: LinkedIn Learning Activity Reports Paging Structure
   property_count: 4
   slug: linkedin-learning-activity-reports-paging-structure
-- name: Linkedin Marketing Audience Ad Account Structure
+- name: LinkedIn Marketing Audience Ad Account Structure
   property_count: 4
   slug: linkedin-marketing-audience-ad-account-structure
-- name: Linkedin Marketing Audience Ad Accounts Response Structure
+- name: LinkedIn Marketing Audience Ad Accounts Response Structure
   property_count: 2
   slug: linkedin-marketing-audience-ad-accounts-response-structure
-- name: Linkedin Marketing Audience Company Stream Element Structure
+- name: LinkedIn Marketing Audience Company Stream Element Structure
   property_count: 4
   slug: linkedin-marketing-audience-company-stream-element-structure
-- name: Linkedin Marketing Audience Company Stream Request Structure
+- name: LinkedIn Marketing Audience Company Stream Request Structure
   property_count: 1
   slug: linkedin-marketing-audience-company-stream-request-structure
-- name: Linkedin Marketing Audience Dmp Segment Create Request Structure
+- name: LinkedIn Marketing Audience Dmp Segment Create Request Structure
   property_count: 6
   slug: linkedin-marketing-audience-dmp-segment-create-request-structure
-- name: Linkedin Marketing Audience Dmp Segment Structure
+- name: LinkedIn Marketing Audience Dmp Segment Structure
   property_count: 11
   slug: linkedin-marketing-audience-dmp-segment-structure
-- name: Linkedin Marketing Audience Dmp Segments Response Structure
+- name: LinkedIn Marketing Audience Dmp Segments Response Structure
   property_count: 2
   slug: linkedin-marketing-audience-dmp-segments-response-structure
-- name: Linkedin Marketing Audience Insights Ad Targeting Entities Response Structure
+- name: LinkedIn Marketing Audience Insights Ad Targeting Entities Response Structure
   property_count: 2
   slug: linkedin-marketing-audience-insights-ad-targeting-entities-response-structure
-- name: Linkedin Marketing Audience Insights Ad Targeting Entity Structure
+- name: LinkedIn Marketing Audience Insights Ad Targeting Entity Structure
   property_count: 3
   slug: linkedin-marketing-audience-insights-ad-targeting-entity-structure
-- name: Linkedin Marketing Audience Insights Ad Targeting Facet Structure
+- name: LinkedIn Marketing Audience Insights Ad Targeting Facet Structure
   property_count: 4
   slug: linkedin-marketing-audience-insights-ad-targeting-facet-structure
-- name: Linkedin Marketing Audience Insights Ad Targeting Facets Response Structure
+- name: LinkedIn Marketing Audience Insights Ad Targeting Facets Response Structure
   property_count: 2
   slug: linkedin-marketing-audience-insights-ad-targeting-facets-response-structure
-- name: Linkedin Marketing Audience Insights Audience Insight Structure
+- name: LinkedIn Marketing Audience Insights Audience Insight Structure
   property_count: 2
   slug: linkedin-marketing-audience-insights-audience-insight-structure
-- name: Linkedin Marketing Audience Insights Audience Insights Request Structure
+- name: LinkedIn Marketing Audience Insights Audience Insights Request Structure
   property_count: 1
   slug: linkedin-marketing-audience-insights-audience-insights-request-structure
-- name: Linkedin Marketing Audience Insights Audience Insights Response Structure
+- name: LinkedIn Marketing Audience Insights Audience Insights Response Structure
   property_count: 1
   slug: linkedin-marketing-audience-insights-audience-insights-response-structure
-- name: Linkedin Marketing Audience Insights Error Response Structure
+- name: LinkedIn Marketing Audience Insights Error Response Structure
   property_count: 3
   slug: linkedin-marketing-audience-insights-error-response-structure
-- name: Linkedin Marketing Audience Insights Insight Segmentation Structure
+- name: LinkedIn Marketing Audience Insights Insight Segmentation Structure
   property_count: 3
   slug: linkedin-marketing-audience-insights-insight-segmentation-structure
-- name: Linkedin Marketing Audience Insights Paging Link Structure
+- name: LinkedIn Marketing Audience Insights Paging Link Structure
   property_count: 3
   slug: linkedin-marketing-audience-insights-paging-link-structure
-- name: Linkedin Marketing Audience Insights Paging Structure
+- name: LinkedIn Marketing Audience Insights Paging Structure
   property_count: 4
   slug: linkedin-marketing-audience-insights-paging-structure
-- name: Linkedin Marketing Audience Insights Request Meta Data Structure
+- name: LinkedIn Marketing Audience Insights Request Meta Data Structure
   property_count: 1
   slug: linkedin-marketing-audience-insights-request-meta-data-structure
-- name: Linkedin Marketing Audience Insights Targeting Criteria Structure
+- name: LinkedIn Marketing Audience Insights Targeting Criteria Structure
   property_count: 1
   slug: linkedin-marketing-audience-insights-targeting-criteria-structure
-- name: Linkedin Marketing Audience List Upload Request Structure
+- name: LinkedIn Marketing Audience List Upload Request Structure
   property_count: 1
   slug: linkedin-marketing-audience-list-upload-request-structure
-- name: Linkedin Marketing Audience Paging Structure
+- name: LinkedIn Marketing Audience Paging Structure
   property_count: 4
   slug: linkedin-marketing-audience-paging-structure
-- name: Linkedin Marketing Audience Segment Destination Structure
+- name: LinkedIn Marketing Audience Segment Destination Structure
   property_count: 1
   slug: linkedin-marketing-audience-segment-destination-structure
-- name: Linkedin Marketing Audience Stream Response Structure
+- name: LinkedIn Marketing Audience Stream Response Structure
   property_count: 1
   slug: linkedin-marketing-audience-stream-response-structure
-- name: Linkedin Marketing Audience Stream Result Element Structure
+- name: LinkedIn Marketing Audience Stream Result Element Structure
   property_count: 1
   slug: linkedin-marketing-audience-stream-result-element-structure
-- name: Linkedin Marketing Audience User Id Structure
+- name: LinkedIn Marketing Audience User Id Structure
   property_count: 2
   slug: linkedin-marketing-audience-user-id-structure
-- name: Linkedin Marketing Audience User Stream Element Structure
+- name: LinkedIn Marketing Audience User Stream Element Structure
   property_count: 2
   slug: linkedin-marketing-audience-user-stream-element-structure
-- name: Linkedin Marketing Audience User Stream Request Structure
+- name: LinkedIn Marketing Audience User Stream Request Structure
   property_count: 1
   slug: linkedin-marketing-audience-user-stream-request-structure
-- name: Linkedin Marketing Campaigns Ad Account Create Request Structure
+- name: LinkedIn Marketing Campaigns Ad Account Create Request Structure
   property_count: 9
   slug: linkedin-marketing-campaigns-ad-account-create-request-structure
-- name: Linkedin Marketing Campaigns Ad Account Structure
+- name: LinkedIn Marketing Campaigns Ad Account Structure
   property_count: 11
   slug: linkedin-marketing-campaigns-ad-account-structure
-- name: Linkedin Marketing Campaigns Ad Account User Create Request Structure
+- name: LinkedIn Marketing Campaigns Ad Account User Create Request Structure
   property_count: 3
   slug: linkedin-marketing-campaigns-ad-account-user-create-request-structure
-- name: Linkedin Marketing Campaigns Ad Account User Structure
+- name: LinkedIn Marketing Campaigns Ad Account User Structure
   property_count: 3
   slug: linkedin-marketing-campaigns-ad-account-user-structure
-- name: Linkedin Marketing Campaigns Ad Account User Update Request Structure
+- name: LinkedIn Marketing Campaigns Ad Account User Update Request Structure
   property_count: 1
   slug: linkedin-marketing-campaigns-ad-account-user-update-request-structure
-- name: Linkedin Marketing Campaigns Audience Count Structure
+- name: LinkedIn Marketing Campaigns Audience Count Structure
   property_count: 2
   slug: linkedin-marketing-campaigns-audience-count-structure
-- name: Linkedin Marketing Campaigns Budget Structure
+- name: LinkedIn Marketing Campaigns Budget Structure
   property_count: 2
   slug: linkedin-marketing-campaigns-budget-structure
-- name: Linkedin Marketing Campaigns Campaign Group Structure
+- name: LinkedIn Marketing Campaigns Campaign Group Structure
   property_count: 6
   slug: linkedin-marketing-campaigns-campaign-group-structure
-- name: Linkedin Marketing Campaigns Campaign Structure
+- name: LinkedIn Marketing Campaigns Campaign Structure
   property_count: 10
   slug: linkedin-marketing-campaigns-campaign-structure
-- name: Linkedin Marketing Campaigns Campaign Update Request Structure
+- name: LinkedIn Marketing Campaigns Campaign Update Request Structure
   property_count: 1
   slug: linkedin-marketing-campaigns-campaign-update-request-structure
-- name: Linkedin Marketing Campaigns Creative Create Request Structure
+- name: LinkedIn Marketing Campaigns Creative Create Request Structure
   property_count: 5
   slug: linkedin-marketing-campaigns-creative-create-request-structure
-- name: Linkedin Marketing Campaigns Creative Structure
+- name: LinkedIn Marketing Campaigns Creative Structure
   property_count: 5
   slug: linkedin-marketing-campaigns-creative-structure
-- name: Linkedin Marketing Campaigns Organization Acl Structure
+- name: LinkedIn Marketing Campaigns Organization Acl Structure
   property_count: 3
   slug: linkedin-marketing-campaigns-organization-acl-structure
-- name: Linkedin Marketing Campaigns Paging Structure
+- name: LinkedIn Marketing Campaigns Paging Structure
   property_count: 4
   slug: linkedin-marketing-campaigns-paging-structure
-- name: Linkedin Marketing Campaigns Run Schedule Structure
+- name: LinkedIn Marketing Campaigns Run Schedule Structure
   property_count: 2
   slug: linkedin-marketing-campaigns-run-schedule-structure
-- name: Linkedin Marketing Community Batch Get On Administered Response200 Structure
+- name: LinkedIn Marketing Community Batch Get On Administered Response200 Structure
   property_count: 3
   slug: linkedin-marketing-community-batch-get-on-administered-response200-structure
-- name: Linkedin Marketing Community Batch Get On Nonadministered Response200 Structure
+- name: LinkedIn Marketing Community Batch Get On Nonadministered Response200 Structure
   property_count: 3
   slug: linkedin-marketing-community-batch-get-on-nonadministered-response200-structure
-- name: Linkedin Marketing Community Find Administered Organization Brands Response200 Structure
+- name: LinkedIn Marketing Community Find Administered Organization Brands Response200 Structure
   property_count: 2
   slug: linkedin-marketing-community-find-administered-organization-brands-response200-structure
-- name: Linkedin Marketing Community Find Nonadministered Organization Response200 Structure
+- name: LinkedIn Marketing Community Find Nonadministered Organization Response200 Structure
   property_count: 3
   slug: linkedin-marketing-community-find-nonadministered-organization-response200-structure
-- name: Linkedin Marketing Community Lookup By Organization Primary Response200 Structure
+- name: LinkedIn Marketing Community Lookup By Organization Primary Response200 Structure
   property_count: 1
   slug: linkedin-marketing-community-lookup-by-organization-primary-response200-structure
-- name: Linkedin Marketing Community Retrieve An Administered Organization Response200 Structure
+- name: LinkedIn Marketing Community Retrieve An Administered Organization Response200 Structure
   property_count: 16
   slug: linkedin-marketing-community-retrieve-an-administered-organization-response200-structure
-- name: Linkedin Marketing Community Retrieve Organization Follower Count Response200 Structure
+- name: LinkedIn Marketing Community Retrieve Organization Follower Count Response200 Structure
   property_count: 1
   slug: linkedin-marketing-community-retrieve-organization-follower-count-response200-structure
-- name: Linkedin Marketing Conversions Create A New Conversion Response201 Structure
+- name: LinkedIn Marketing Conversions Create A New Conversion Response201 Structure
   property_count: 14
   slug: linkedin-marketing-conversions-create-a-new-conversion-response201-structure
-- name: Linkedin Marketing Conversions Fetch Active Campaigns Response200 Structure
+- name: LinkedIn Marketing Conversions Fetch Active Campaigns Response200 Structure
   property_count: 2
   slug: linkedin-marketing-conversions-fetch-active-campaigns-response200-structure
-- name: Linkedin Marketing Conversions Fetch Existing Conversion Rules Response200 Structure
+- name: LinkedIn Marketing Conversions Fetch Existing Conversion Rules Response200 Structure
   property_count: 2
   slug: linkedin-marketing-conversions-fetch-existing-conversion-rules-response200-structure
-- name: Linkedin Marketing Conversions Retrieve Authenticated Users Sponsored Response200 Structure
+- name: LinkedIn Marketing Conversions Retrieve Authenticated Users Sponsored Response200 Structure
   property_count: 2
   slug: linkedin-marketing-conversions-retrieve-authenticated-users-sponsored-response200-structure
-- name: Linkedin Marketing Conversions Stream Multiple Conversion Events Response200 Structure
+- name: LinkedIn Marketing Conversions Stream Multiple Conversion Events Response200 Structure
   property_count: 1
   slug: linkedin-marketing-conversions-stream-multiple-conversion-events-response200-structure
-- name: Linkedin Marketing Leads Fetch Full Lead Data Response200 Structure
+- name: LinkedIn Marketing Leads Fetch Full Lead Data Response200 Structure
   property_count: 10
   slug: linkedin-marketing-leads-fetch-full-lead-data-response200-structure
-- name: Linkedin Marketing Leads Get Forms For The Response200 Structure
+- name: LinkedIn Marketing Leads Get Forms For The Response200 Structure
   property_count: 2
   slug: linkedin-marketing-leads-get-forms-for-the-response200-structure
-- name: Linkedin Marketing Leads Get The Users Sponsored Response200 Structure
+- name: LinkedIn Marketing Leads Get The Users Sponsored Response200 Structure
   property_count: 2
   slug: linkedin-marketing-leads-get-the-users-sponsored-response200-structure
-- name: Linkedin Marketing Leads Validate The Users Organization Response200 Structure
+- name: LinkedIn Marketing Leads Validate The Users Organization Response200 Structure
   property_count: 2
   slug: linkedin-marketing-leads-validate-the-users-organization-response200-structure
-- name: Linkedin Marketing Media Planning Get A List Of Response200 Structure
+- name: LinkedIn Marketing Media Planning Get A List Of Response200 Structure
   property_count: 2
   slug: linkedin-marketing-media-planning-get-a-list-of-response200-structure
-- name: Linkedin Marketing Media Planning Get Bing Geo Locations Response200 Structure
+- name: LinkedIn Marketing Media Planning Get Bing Geo Locations Response200 Structure
   property_count: 2
   slug: linkedin-marketing-media-planning-get-bing-geo-locations-response200-structure
-- name: Linkedin Marketing Reporting Roi Conversions By Member Company Response200 Structure
+- name: LinkedIn Marketing Reporting Roi Conversions By Member Company Response200 Structure
   property_count: 2
   slug: linkedin-marketing-reporting-roi-conversions-by-member-company-response200-structure
-- name: Linkedin Regulations Data Portability Address Structure
+- name: LinkedIn Regulations Data Portability Address Structure
   property_count: 5
   slug: linkedin-regulations-data-portability-address-structure
-- name: Linkedin Regulations Data Portability Batch Organization Response Structure
+- name: LinkedIn Regulations Data Portability Batch Organization Response Structure
   property_count: 3
   slug: linkedin-regulations-data-portability-batch-organization-response-structure
-- name: Linkedin Regulations Data Portability Date Info Structure
+- name: LinkedIn Regulations Data Portability Date Info Structure
   property_count: 3
   slug: linkedin-regulations-data-portability-date-info-structure
-- name: Linkedin Regulations Data Portability Image Asset Structure
+- name: LinkedIn Regulations Data Portability Image Asset Structure
   property_count: 3
   slug: linkedin-regulations-data-portability-image-asset-structure
-- name: Linkedin Regulations Data Portability Image Reference Structure
+- name: LinkedIn Regulations Data Portability Image Reference Structure
   property_count: 3
   slug: linkedin-regulations-data-portability-image-reference-structure
-- name: Linkedin Regulations Data Portability Locale Structure
+- name: LinkedIn Regulations Data Portability Locale Structure
   property_count: 2
   slug: linkedin-regulations-data-portability-locale-structure
-- name: Linkedin Regulations Data Portability Localized String Structure
+- name: LinkedIn Regulations Data Portability Localized String Structure
   property_count: 2
   slug: linkedin-regulations-data-portability-localized-string-structure
-- name: Linkedin Regulations Data Portability Organization Acl Response Structure
+- name: LinkedIn Regulations Data Portability Organization Acl Response Structure
   property_count: 2
   slug: linkedin-regulations-data-portability-organization-acl-response-structure
-- name: Linkedin Regulations Data Portability Organization Acl Structure
+- name: LinkedIn Regulations Data Portability Organization Acl Structure
   property_count: 5
   slug: linkedin-regulations-data-portability-organization-acl-structure
-- name: Linkedin Regulations Data Portability Organization Location Structure
+- name: LinkedIn Regulations Data Portability Organization Location Structure
   property_count: 5
   slug: linkedin-regulations-data-portability-organization-location-structure
-- name: Linkedin Regulations Data Portability Organization Response Structure
+- name: LinkedIn Regulations Data Portability Organization Response Structure
   property_count: 18
   slug: linkedin-regulations-data-portability-organization-response-structure
-- name: Linkedin Regulations Data Portability Post Response Structure
+- name: LinkedIn Regulations Data Portability Post Response Structure
   property_count: 2
   slug: linkedin-regulations-data-portability-post-response-structure
-- name: Linkedin Regulations Data Portability Post Structure
+- name: LinkedIn Regulations Data Portability Post Structure
   property_count: 7
   slug: linkedin-regulations-data-portability-post-structure
-- name: Linkedin Regulations Data Portability Reaction Response Structure
+- name: LinkedIn Regulations Data Portability Reaction Response Structure
   property_count: 2
   slug: linkedin-regulations-data-portability-reaction-response-structure
-- name: Linkedin Regulations Data Portability Timestamp Structure
+- name: LinkedIn Regulations Data Portability Timestamp Structure
   property_count: 1
   slug: linkedin-regulations-data-portability-timestamp-structure
-- name: Linkedin Regulatory Ads Transparency Advertiser Transparency Request Structure
+- name: LinkedIn Regulatory Ads Transparency Advertiser Transparency Request Structure
   property_count: 2
   slug: linkedin-regulatory-ads-transparency-advertiser-transparency-request-structure
-- name: Linkedin Regulatory Ads Transparency Advertiser Transparency Response Structure
+- name: LinkedIn Regulatory Ads Transparency Advertiser Transparency Response Structure
   property_count: 7
   slug: linkedin-regulatory-ads-transparency-advertiser-transparency-response-structure
-- name: Linkedin Regulatory Ads Transparency Error Response Structure
+- name: LinkedIn Regulatory Ads Transparency Error Response Structure
   property_count: 3
   slug: linkedin-regulatory-ads-transparency-error-response-structure
-- name: Linkedin Sales Navigator Batch Profile Association Response Structure
+- name: LinkedIn Sales Navigator Batch Profile Association Response Structure
   property_count: 3
   slug: linkedin-sales-navigator-batch-profile-association-response-structure
-- name: Linkedin Sales Navigator Contract Structure
+- name: LinkedIn Sales Navigator Contract Structure
   property_count: 4
   slug: linkedin-sales-navigator-contract-structure
-- name: Linkedin Sales Navigator Contracts Response Structure
+- name: LinkedIn Sales Navigator Contracts Response Structure
   property_count: 2
   slug: linkedin-sales-navigator-contracts-response-structure
-- name: Linkedin Sales Navigator Crm Data Validation Export Job Request Structure
+- name: LinkedIn Sales Navigator Crm Data Validation Export Job Request Structure
   property_count: 1
   slug: linkedin-sales-navigator-crm-data-validation-export-job-request-structure
-- name: Linkedin Sales Navigator Crm Data Validation Export Job Structure
+- name: LinkedIn Sales Navigator Crm Data Validation Export Job Structure
   property_count: 7
   slug: linkedin-sales-navigator-crm-data-validation-export-job-structure
-- name: Linkedin Sales Navigator Error Response Structure
+- name: LinkedIn Sales Navigator Error Response Structure
   property_count: 3
   slug: linkedin-sales-navigator-error-response-structure
-- name: Linkedin Sales Navigator Paging Structure
+- name: LinkedIn Sales Navigator Paging Structure
   property_count: 3
   slug: linkedin-sales-navigator-paging-structure
-- name: Linkedin Sales Navigator Sales Access Token Response Structure
+- name: LinkedIn Sales Navigator Sales Access Token Response Structure
   property_count: 2
   slug: linkedin-sales-navigator-sales-access-token-response-structure
-- name: Linkedin Sales Navigator Sales Access Token Structure
+- name: LinkedIn Sales Navigator Sales Access Token Structure
   property_count: 2
   slug: linkedin-sales-navigator-sales-access-token-structure
-- name: Linkedin Sales Navigator Sales Analytics Export Job Request Structure
+- name: LinkedIn Sales Navigator Sales Analytics Export Job Request Structure
   property_count: 3
   slug: linkedin-sales-navigator-sales-analytics-export-job-request-structure
-- name: Linkedin Sales Navigator Sales Analytics Export Job Response Structure
+- name: LinkedIn Sales Navigator Sales Analytics Export Job Response Structure
   property_count: 1
   slug: linkedin-sales-navigator-sales-analytics-export-job-response-structure
-- name: Linkedin Sales Navigator Sales Analytics Export Job Structure
+- name: LinkedIn Sales Navigator Sales Analytics Export Job Structure
   property_count: 5
   slug: linkedin-sales-navigator-sales-analytics-export-job-structure
-- name: Linkedin Sales Navigator Sales Navigator Profile Association Key Structure
+- name: LinkedIn Sales Navigator Sales Navigator Profile Association Key Structure
   property_count: 3
   slug: linkedin-sales-navigator-sales-navigator-profile-association-key-structure
-- name: Linkedin Sales Navigator Sales Navigator Profile Association Structure
+- name: LinkedIn Sales Navigator Sales Navigator Profile Association Structure
   property_count: 3
   slug: linkedin-sales-navigator-sales-navigator-profile-association-structure
-- name: Linkedin Structure
+- name: LinkedIn Structure
   property_count: 0
   slug: linkedin-structure
-- name: Linkedin Talent Job Posting Additional Questions Structure
+- name: LinkedIn Talent Job Posting Additional Questions Structure
   property_count: 1
   slug: linkedin-talent-job-posting-additional-questions-structure
-- name: Linkedin Talent Job Posting Application Questions Structure
+- name: LinkedIn Talent Job Posting Application Questions Structure
   property_count: 6
   slug: linkedin-talent-job-posting-application-questions-structure
-- name: Linkedin Talent Job Posting Cover Letter Questions Structure
+- name: LinkedIn Talent Job Posting Cover Letter Questions Structure
   property_count: 1
   slug: linkedin-talent-job-posting-cover-letter-questions-structure
-- name: Linkedin Talent Job Posting Custom Question Set Structure
+- name: LinkedIn Talent Job Posting Custom Question Set Structure
   property_count: 2
   slug: linkedin-talent-job-posting-custom-question-set-structure
-- name: Linkedin Talent Job Posting Custom Question Structure
+- name: LinkedIn Talent Job Posting Custom Question Structure
   property_count: 4
   slug: linkedin-talent-job-posting-custom-question-structure
-- name: Linkedin Talent Job Posting Education Questions Structure
+- name: LinkedIn Talent Job Posting Education Questions Structure
   property_count: 1
   slug: linkedin-talent-job-posting-education-questions-structure
-- name: Linkedin Talent Job Posting Job Posting Element Structure
+- name: LinkedIn Talent Job Posting Job Posting Element Structure
   property_count: 10
   slug: linkedin-talent-job-posting-job-posting-element-structure
-- name: Linkedin Talent Job Posting Job Posting Response Structure
+- name: LinkedIn Talent Job Posting Job Posting Response Structure
   property_count: 1
   slug: linkedin-talent-job-posting-job-posting-response-structure
-- name: Linkedin Talent Job Posting Multiple Choice Question Details Structure
+- name: LinkedIn Talent Job Posting Multiple Choice Question Details Structure
   property_count: 3
   slug: linkedin-talent-job-posting-multiple-choice-question-details-structure
-- name: Linkedin Talent Job Posting Onsite Apply Configuration Structure
+- name: LinkedIn Talent Job Posting Onsite Apply Configuration Structure
   property_count: 2
   slug: linkedin-talent-job-posting-onsite-apply-configuration-structure
-- name: Linkedin Talent Job Posting Question Choice Structure
+- name: LinkedIn Talent Job Posting Question Choice Structure
   property_count: 2
   slug: linkedin-talent-job-posting-question-choice-structure
-- name: Linkedin Talent Job Posting Question Details Structure
+- name: LinkedIn Talent Job Posting Question Details Structure
   property_count: 1
   slug: linkedin-talent-job-posting-question-details-structure
-- name: Linkedin Talent Job Posting Resume Questions Structure
+- name: LinkedIn Talent Job Posting Resume Questions Structure
   property_count: 1
   slug: linkedin-talent-job-posting-resume-questions-structure
-- name: Linkedin Talent Job Posting Simple Job Posting Request Structure
+- name: LinkedIn Talent Job Posting Simple Job Posting Request Structure
   property_count: 1
   slug: linkedin-talent-job-posting-simple-job-posting-request-structure
-- name: Linkedin Talent Job Posting Work Questions Structure
+- name: LinkedIn Talent Job Posting Work Questions Structure
   property_count: 1
   slug: linkedin-talent-job-posting-work-questions-structure
-- name: Linkedin Talent Learning Parent Application Application Credentials Structure
+- name: LinkedIn Talent Learning Parent Application Application Credentials Structure
   property_count: 4
   slug: linkedin-talent-learning-parent-application-application-credentials-structure
-- name: Linkedin Talent Learning Parent Application Error Response Structure
+- name: LinkedIn Talent Learning Parent Application Error Response Structure
   property_count: 3
   slug: linkedin-talent-learning-parent-application-error-response-structure
-- name: Linkedin Talent Learning Parent Application Get Application Response Structure
+- name: LinkedIn Talent Learning Parent Application Get Application Response Structure
   property_count: 1
   slug: linkedin-talent-learning-parent-application-get-application-response-structure
-- name: Linkedin Talent Learning Parent Application Provision Application Request Structure
+- name: LinkedIn Talent Learning Parent Application Provision Application Request Structure
   property_count: 5
   slug: linkedin-talent-learning-parent-application-provision-application-request-structure
-- name: Linkedin Talent Learning Parent Application Provision Application Response Structure
+- name: LinkedIn Talent Learning Parent Application Provision Application Response Structure
   property_count: 8
   slug: linkedin-talent-learning-parent-application-provision-application-response-structure
-- name: Linkedin Talent Learning Parent Application Update Callback Url Request Structure
+- name: LinkedIn Talent Learning Parent Application Update Callback Url Request Structure
   property_count: 1
   slug: linkedin-talent-learning-parent-application-update-callback-url-request-structure
-- name: Linkedin Talent Recruiter System Connect Access Token Request Structure
+- name: LinkedIn Talent Recruiter System Connect Access Token Request Structure
   property_count: 3
   slug: linkedin-talent-recruiter-system-connect-access-token-request-structure
-- name: Linkedin Talent Recruiter System Connect Access Token Response Structure
+- name: LinkedIn Talent Recruiter System Connect Access Token Response Structure
   property_count: 3
   slug: linkedin-talent-recruiter-system-connect-access-token-response-structure
-- name: Linkedin Talent Recruiter System Connect Address Structure
+- name: LinkedIn Talent Recruiter System Connect Address Structure
   property_count: 6
   slug: linkedin-talent-recruiter-system-connect-address-structure
-- name: Linkedin Talent Recruiter System Connect Application Data Structure
+- name: LinkedIn Talent Recruiter System Connect Application Data Structure
   property_count: 10
   slug: linkedin-talent-recruiter-system-connect-application-data-structure
-- name: Linkedin Talent Recruiter System Connect Application Request Structure
+- name: LinkedIn Talent Recruiter System Connect Application Request Structure
   property_count: 1
   slug: linkedin-talent-recruiter-system-connect-application-request-structure
-- name: Linkedin Talent Recruiter System Connect Ats Integration Update Request Structure
+- name: LinkedIn Talent Recruiter System Connect Ats Integration Update Request Structure
   property_count: 1
   slug: linkedin-talent-recruiter-system-connect-ats-integration-update-request-structure
-- name: Linkedin Talent Recruiter System Connect Candidate Data Structure
+- name: LinkedIn Talent Recruiter System Connect Candidate Data Structure
   property_count: 13
   slug: linkedin-talent-recruiter-system-connect-candidate-data-structure
-- name: Linkedin Talent Recruiter System Connect Candidate Request Structure
+- name: LinkedIn Talent Recruiter System Connect Candidate Request Structure
   property_count: 1
   slug: linkedin-talent-recruiter-system-connect-candidate-request-structure
-- name: Linkedin Talent Recruiter System Connect Configuration Value Structure
+- name: LinkedIn Talent Recruiter System Connect Configuration Value Structure
   property_count: 1
   slug: linkedin-talent-recruiter-system-connect-configuration-value-structure
-- name: Linkedin Talent Recruiter System Connect Integration Configuration Request Structure
+- name: LinkedIn Talent Recruiter System Connect Integration Configuration Request Structure
   property_count: 1
   slug: linkedin-talent-recruiter-system-connect-integration-configuration-request-structure
-- name: Linkedin Talent Recruiter System Connect Integration Patch Structure
+- name: LinkedIn Talent Recruiter System Connect Integration Patch Structure
   property_count: 1
   slug: linkedin-talent-recruiter-system-connect-integration-patch-structure
-- name: Linkedin Talent Recruiter System Connect Note Data Structure
+- name: LinkedIn Talent Recruiter System Connect Note Data Structure
   property_count: 3
   slug: linkedin-talent-recruiter-system-connect-note-data-structure
-- name: Linkedin Talent Recruiter System Connect Note Request Structure
+- name: LinkedIn Talent Recruiter System Connect Note Request Structure
   property_count: 1
   slug: linkedin-talent-recruiter-system-connect-note-request-structure
-- name: Linkedin Talent Recruiter System Connect Person Name Structure
+- name: LinkedIn Talent Recruiter System Connect Person Name Structure
   property_count: 2
   slug: linkedin-talent-recruiter-system-connect-person-name-structure
-- name: Linkedin Talent Recruiter System Connect Phone Number Structure
+- name: LinkedIn Talent Recruiter System Connect Phone Number Structure
   property_count: 2
   slug: linkedin-talent-recruiter-system-connect-phone-number-structure
 jsonld:
@@ -4282,15 +4321,15 @@ modified: '2026-08-13'
 name: LinkedIn
 nav: Providers
 network: true
-overview: 'LinkedIn publishes 71 API contracts indexed on the [APIs.io](https://apis.io/) network, including Consumer API, Access Control API, Account Management API, and 68 more. Tagged areas include LinkedIn, Business, Careers, Marketing, and Professional Networking.
+overview: 'LinkedIn publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 71 APIs, including Consumer API, Access Control API, Account Management API, and 68 more. Tagged areas include LinkedIn, Business, Careers, Marketing, and Professional Networking.
 
 
   The LinkedIn catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  LinkedIn''s developer surface includes signup flow, getting-started guide, sandbox, code examples, changelog, authentication, documentation, and 121 more developer resources.'
+  LinkedIn''s developer surface includes signup flow, getting-started guide, sandbox, code examples, changelog, authentication, documentation, and 128 more developer resources.'
 plans:
-- name: Linkedin Plans Pricing
+- name: LinkedIn Plans Pricing
   plan_count: 8
   slug: linkedin-plans-pricing
 press:
@@ -4309,10 +4348,10 @@ press:
 - date: ''
   title: AI's Impact on Local News Production
   url: https://www.linkedin.com/top-content/artificial-intelligence/ai-in-journalism/ai-s-impact-on-local-news-production/
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 3
-  name: Linkedin Rate Limits
+  name: LinkedIn Rate Limits
   slug: linkedin-rate-limits
 rules:
 - authorship: generated
@@ -4351,29 +4390,52 @@ rules:
     warn: 10
   slug: linkedin-spectral-rules
 scopes:
-- name: Linkedin Scopes
+- name: LinkedIn Scopes
   scope_count: 7
   slug: linkedin-scopes
   summary_line: 7 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 76.4
+  composite: 78.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 72.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.3
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 55
     catalog_earned: 75.0
     catalog_earned_first_party: 0.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 66.0
     contract_governance: 45.5
-    contract_quality: 76.3
+    contract_quality: 78.4
     developer_ergonomics: 85.1
     discoverability: 80.4
-    operational_transparency: 71.1
-  previous_composite: 74.8
+    operational_transparency: 69.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 78.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -4394,8 +4456,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -4403,19 +4465,19 @@ score:
 screenshot: https://apis.io/screenshots/linkedin/linkedin-2026-06-20T184544.png
 security:
 - kind: authentication
-  name: Linkedin Authentication
+  name: LinkedIn Authentication
   slug: linkedin-authentication
   summary_line: http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Linkedin Domain Security
+  name: LinkedIn Domain Security
   slug: linkedin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Linkedin Vulnerability Disclosure
+  name: LinkedIn Vulnerability Disclosure
   slug: linkedin-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Linkedin Trust Center
+  name: LinkedIn Trust Center
   slug: linkedin-trust-center
   summary_line: GDPR
 skill_count: 7

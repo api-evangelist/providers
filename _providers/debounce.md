@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.8
-  scored_at: '2026-11-06'
+  score: 60.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Debounce Agentic Access
+  name: DeBounce Agentic Access
   operation_count: 7
   slug: debounce-agentic-access
   summary_line: 7 operations
@@ -63,8 +67,8 @@ apis:
     question: How many DeBounce credits do I have left on my account?
   phrasing_ops: 1
   slug: debounce-account-management-api
-- baseURL: https://api.debounce.io
-  baseurl_source: declared
+- baseURL: https://disposable.debounce.io
+  baseurl_source: contract
   description: The DeBounce Disposable Email Detector API API from DeBounce — 1 operation(s) for debounce disposable email detector api.
   name: DeBounce Disposable Email Detector API
   phrasing_intents:
@@ -93,8 +97,8 @@ apis:
     question: Can I find out who is behind an email address?
   phrasing_ops: 1
   slug: debounce-reverse-api
-- baseURL: https://api.debounce.io
-  baseurl_source: declared
+- baseURL: https://bulk.debounce.io
+  baseurl_source: contract
   description: The Status API from DeBounce — 1 operation(s) for status.
   name: DeBounce Status API
   phrasing_intents:
@@ -103,8 +107,8 @@ apis:
     question: Has my uploaded email list finished validating yet?
   phrasing_ops: 1
   slug: debounce-status-api
-- baseURL: https://api.debounce.io
-  baseurl_source: declared
+- baseURL: https://bulk.debounce.io
+  baseurl_source: contract
   description: The Upload API from DeBounce — 1 operation(s) for upload.
   name: DeBounce Upload API
   phrasing_intents:
@@ -383,16 +387,36 @@ common:
   title: ''
   type: BlogPosts
   url: blogs/blogs.json
+- group: commercial
+  href: https://artifacts.apis.io/debounce/terms/debounce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/debounce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/debounce/privacy/debounce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/debounce-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/debounce/eligibility/debounce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/debounce-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/debounce/ai-preferences/debounce-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/debounce-ai-preferences.yml
 created: '2026-06-12'
 description: DeBounce is an email validation and verification REST API that helps developers ensure the deliverability and quality of email addresses at scale. The API supports real-time single email validation, asynchronous bulk list processing, and data enrichment via reverse email lookup. It detects disposable addresses, role-based emails, catch-all domains, syntax errors, and performs MX record and SMTP-level mailbox verification. DeBounce offers pay-as-you-go credit-based pricing with no monthly subscription required, full API access at every tier, and credits that never expire. The surface is split across four hosts — api.debounce.io for validation, enrichment and account operations, bulk.debounce.io for asynchronous list jobs, disposable.debounce.io for the free disposable detector, and logo.debounce.com for the free company logo lookup — and DeBounce publishes OpenAPI 3.1.0, llms.txt, an A2A agent card, an agent skill and a remote MCP server from its developer portal.
 examples:
 - key_count: 9
-  name: Debounce Single Validation Example
+  name: DeBounce Single Validation Example
   slug: debounce-single-validation-example
 finops:
 - has_sources: true
   method: derived
-  name: Debounce Finops
+  name: DeBounce Finops
   primary_unit: check/credit
   service_category: ''
   slug: debounce-finops
@@ -416,24 +440,24 @@ modified: '2026-09-16'
 name: DeBounce
 nav: Providers
 network: true
-overview: 'DeBounce publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Management API, Disposable Email Detector API, Email Validation API, and 5 more. Tagged areas include Email Verification, Deliverability, Disposable Email Detection, MX Records, and Bulk Email Validation.
+overview: 'DeBounce publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account Management API, Disposable Email Detector API, Email Validation API, and 5 more. Tagged areas include Email Verification, Deliverability, Disposable Email Detection, MX Records, and Bulk Email Validation.
 
 
   The DeBounce catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DeBounce''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 43 more developer resources.'
+  DeBounce''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 47 more developer resources.'
 plans:
-- name: Debounce Plans Pricing
+- name: DeBounce Plans Pricing
   plan_count: 1
   slug: debounce-plans-pricing
-- name: Debounce Price Estimates
+- name: DeBounce Price Estimates
   plan_count: 0
   slug: debounce-price-estimates
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 4
-  name: Debounce Rate Limits
+  name: DeBounce Rate Limits
   slug: debounce-rate-limits
 rules:
 - authorship: generated
@@ -448,15 +472,26 @@ rules:
     warn: 4
   slug: debounce-jsonschema-spectral-rules
 scopes:
-- name: Debounce Scopes
+- name: DeBounce Scopes
   scope_count: 1
   slug: debounce-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 68.3
+  composite: 68.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 65.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.68
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 81.8
     catalog_earned_first_party: 20.0
     catalog_gap: 33.3
@@ -464,13 +499,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 78.7
     contract_governance: 41.7
-    contract_quality: 53.8
+    contract_quality: 60.5
     developer_ergonomics: 68.6
     discoverability: 80.0
-    operational_transparency: 63.2
-  previous_composite: 68.3
+    operational_transparency: 64.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 68.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -486,9 +527,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -497,11 +538,11 @@ score:
 screenshot: https://apis.io/screenshots/debounce/debounce-2026-06-20T175751.png
 security:
 - kind: authentication
-  name: Debounce Authentication
+  name: DeBounce Authentication
   slug: debounce-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Debounce Domain Security
+  name: DeBounce Domain Security
   slug: debounce-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

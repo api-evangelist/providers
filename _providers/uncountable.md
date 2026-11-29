@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Uncountable External API is the authenticated REST surface of the Uncountable R&D platform. Its documented entry point is the list_entities endpoint, which returns rows from a Listing Configuratio
@@ -185,6 +189,26 @@ common:
   title: ''
   type: Packages
   url: packages/uncountable-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/uncountable/terms/uncountable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uncountable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uncountable/privacy/uncountable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uncountable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/uncountable/compliance/uncountable-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/uncountable-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/uncountable/eligibility/uncountable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uncountable-eligibility.yml
 created: '2026-09-01'
 description: Uncountable is a unified laboratory informatics and R&D data platform for enterprise research organizations, replacing disconnected LIMS, ELN, QMS and PLM tools with a single cloud system that centralizes experimental data, accelerates formulation work, and supports AI-driven discovery across chemicals, advanced materials, batteries, plastics, coatings, food and life sciences. The platform is delivered as a multi-region SaaS application (US and EU deployments) and exposes an authenticated External API plus a hosted, OAuth-protected Model Context Protocol (MCP) server so agents and integration tooling can read platform data, alongside SFTP and instrument/ERP connectors.
 image: https://cdn.prod.website-files.com/5dd1e506c5a7edfbd95f37e2/64138d793d519dafccc6295f_opengraph.png
@@ -200,12 +224,12 @@ network: true
 overview: 'Uncountable is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Laboratory Informatics, LIMS, Electronic Lab Notebook, and R&D Data Management.
 
 
-  Uncountable''s developer surface includes documentation, API reference, support, engineering blog, getting-started guide, changelog, authentication, and 22 more developer resources.'
+  Uncountable''s developer surface includes documentation, API reference, support, engineering blog, getting-started guide, changelog, authentication, and 26 more developer resources.'
 plans:
 - name: Uncountable Plans Pricing
   plan_count: 0
   slug: uncountable-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Uncountable Rate Limits
@@ -217,9 +241,20 @@ scopes:
   summary_line: 3 scopes · authorization_code/refresh_token
 score:
   band: thin
-  composite: 36.6
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    base: 34.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.94
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -227,13 +262,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 5.3
+    contract_quality: 6.3
     developer_ergonomics: 47.6
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 36.6
+    operational_transparency: 23.8
+  previous_composite: 38.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -244,8 +279,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

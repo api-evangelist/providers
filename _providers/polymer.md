@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for the Polymer embedded analytics platform. Manage workspaces and users, connect and sync data sources (Snowflake, BigQuery, uploads), create and update datasets, compose boards from visuali
@@ -163,6 +167,26 @@ common:
   title: ''
   type: WellKnown
   url: well-known/polymer-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/polymer/terms/polymer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/polymer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/polymer/privacy/polymer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/polymer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/polymer/eligibility/polymer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/polymer-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/polymer/data-license/polymer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/polymer-data-license.yml
 created: '2026-07-17'
 description: Polymer (Polymer Search) is an AI-driven embedded analytics and business intelligence platform that lets teams and product developers turn raw spreadsheet, database, and SaaS data into interactive dashboards, charts, and visualizations without a data analyst. Its REST API lets developers create workspaces, connect data sources (Snowflake, BigQuery, CSV/JSON uploads), build boards composed of visualization blocks, and embed white-labeled, permission-scoped dashboards directly into their own applications with a few lines of code. Authentication is via API key, with short-lived embed tokens for end-user access. Polymer is backed by Sierra Ventures and 500 Global.
 image: https://www.polymersearch.com/favicon.ico
@@ -174,17 +198,28 @@ network: true
 overview: 'Polymer is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Business Intelligence, Data Visualization, and Embedded Analytics.
 
 
-  Polymer''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, signup flow, and 19 more developer resources.'
+  Polymer''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, signup flow, and 23 more developer resources.'
 plans:
 - name: Polymer Plans Pricing
   plan_count: 5
   slug: polymer-plans-pricing
-random_paper: 8
+random_paper: 22
 score:
   band: thin
-  composite: 36.5
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 36.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.4
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -192,13 +227,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 63.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 36.5
+    operational_transparency: 31.0
+  previous_composite: 36.4
   provenance:
     conformance: derived
     mcp: derived
@@ -207,9 +242,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

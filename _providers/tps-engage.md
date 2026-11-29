@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://rtb.network.tpsengage.com/api/sv
@@ -188,12 +192,32 @@ common:
   title: ''
   type: Compliance
   url: security/tps-engage-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/tps-engage/terms/tps-engage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tps-engage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tps-engage/privacy/tps-engage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tps-engage-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tps-engage/eligibility/tps-engage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tps-engage-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tps-engage/ai-preferences/tps-engage-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tps-engage-ai-preferences.yml
 created: '2026-07-17'
 description: 'TPS Engage, LLC operates Blindspot (seeblindspot.com), a self-serve programmatic digital out-of-home (DOOH) advertising platform: 3,000,000+ digital billboards and screens in 50+ countries bookable by the exact hour, with pay-per-play pricing, no minimums, and an agentic AI media planner (Blinky). The company publishes one public API — the Blindspot Pull API, the device-facing surface screen owners use to pull the creative to play, prefetch media, and log verified proof-of-play — documented with an OpenAPI 3.0 spec on the TPSEngage GitHub org. Originally added to the API Evangelist network as a Techstars portfolio lead, this profile has been enriched from Blindspot''s public surface.'
 finops:
 - has_sources: true
   method: derived
-  name: Tps Engage Finops
+  name: TPS Engage Finops
   primary_unit: play
   service_category: ''
   slug: tps-engage-finops
@@ -204,21 +228,21 @@ modified: '2026-08-13'
 name: TPS Engage
 nav: Providers
 network: true
-overview: 'TPS Engage publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Play API and Prefetch API. Tagged areas include Company, Advertising, Digital Out Of Home, Digital Billboards, and Programmatic Advertising.
+overview: 'TPS Engage publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Play API and Prefetch API. Tagged areas include Company, Advertising, Digital Out Of Home, Digital Billboards, and Programmatic Advertising.
 
 
   The TPS Engage catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TPS Engage''s developer surface includes documentation, API reference, support, pricing, signup flow, getting-started guide, authentication, and 20 more developer resources.'
+  TPS Engage''s developer surface includes documentation, API reference, support, pricing, signup flow, getting-started guide, authentication, and 24 more developer resources.'
 plans:
-- name: Tps Engage Plans Pricing
+- name: TPS Engage Plans Pricing
   plan_count: 5
   slug: tps-engage-plans-pricing
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Tps Engage Rate Limits
+  name: TPS Engage Rate Limits
   slug: tps-engage-rate-limits
 rules:
 - authorship: generated
@@ -235,9 +259,20 @@ rules:
   slug: tps-engage-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 54.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.05
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -245,13 +280,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 47.4
+    contract_quality: 51.6
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 57.1
+    operational_transparency: 14.3
+  previous_composite: 57.0
   provenance:
     conformance: first-party
     contracts:
@@ -271,8 +306,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -281,19 +316,19 @@ score:
 screenshot: https://apis.io/screenshots/tps-engage/tps-engage-2026-08-17T082415.png
 security:
 - kind: authentication
-  name: Tps Engage Authentication
+  name: TPS Engage Authentication
   slug: tps-engage-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Tps Engage Domain Security
+  name: TPS Engage Domain Security
   slug: tps-engage-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tps Engage Vulnerability Disclosure
+  name: TPS Engage Vulnerability Disclosure
   slug: tps-engage-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Tps Engage Trust Center
+  name: TPS Engage Trust Center
   slug: tps-engage-trust-center
   summary_line: trust center published
 skill_count: 1

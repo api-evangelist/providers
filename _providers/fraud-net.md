@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api-sandbox.c008-m008-us.fraud.net
@@ -60,6 +64,11 @@ asyncapis:
   name: Fraud Net Webhooks
   slug: fraud-net-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/fraud-net/capabilities/fraud-net-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fraud-net-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/fraud-net/plans/fraud-net-plans-pricing.yml
   title: ''
@@ -224,12 +233,37 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/fraud-net-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/fraud-net/terms/fraud-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fraud-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fraud-net/privacy/fraud-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fraud-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fraud-net/compliance/fraud-net-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fraud-net-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/fraud-net/ai-preferences/fraud-net-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fraud-net-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fraud-net/data-license/fraud-net-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fraud-net-data-license.yml
 created: '2024-11-13'
 description: 'Fraud.net (FraudNet) is an enterprise fraud, risk and compliance platform used by payment processors, acquirers, PSPs, fintechs, banks and digital commerce platforms. Its Public API is a risk-decisioning surface: Check operations submit a transaction, order, loan application, account application or login for real-time scoring, and Update operations relay the eventual outcome (approved, declined, chargeback, fraud disposition) back so the models keep learning. Every Check returns a 0-100 risk score, a risk group and rule tags, drawn from supervised models, anomaly detection and a global anti-fraud network, alongside device fingerprinting, identity, entity screening and AML/KYC-adjacent compliance workflows.'
 finops:
 - has_sources: true
   method: derived
-  name: Fraud Net Finops
+  name: Fraud.net Finops
   primary_unit: ''
   service_category: ''
   slug: fraud-net-finops
@@ -240,21 +274,21 @@ modified: '2026-09-10'
 name: Fraud.net
 nav: Providers
 network: true
-overview: 'Fraud.net publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Banking / Fintech API, Commerce API, and Identity API. Tagged areas include Fraud Prevention, Risk Management, Commerce, Payments, and Security.
+overview: 'Fraud.net publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Banking / Fintech API, Commerce API, and Identity API. Tagged areas include Fraud Prevention, Risk Management, Commerce, Payments, and Security.
 
 
   The Fraud.net catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fraud.net''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 29 more developer resources.'
+  Fraud.net''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 35 more developer resources.'
 plans:
-- name: Fraud Net Plans Pricing
+- name: Fraud.net Plans Pricing
   plan_count: 0
   slug: fraud-net-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Fraud Net Rate Limits
+  name: Fraud.net Rate Limits
   slug: fraud-net-rate-limits
 rules:
 - authorship: unmarked
@@ -270,9 +304,26 @@ rules:
   slug: fraud-net-rules
 score:
   band: developing
-  composite: 52.6
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.93
+      facet: regulatory
+      mean: 20.4
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.41
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -280,13 +331,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 52.6
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 52.6
+    operational_transparency: 26.2
+  previous_composite: 53.4
   provenance:
     conformance: first-party
     contracts:
@@ -301,9 +352,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 37.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -311,19 +362,19 @@ score:
 screenshot: https://apis.io/screenshots/fraud-net/fraud-net-2026-06-20T181510.png
 security:
 - kind: authentication
-  name: Fraud Net Authentication
+  name: Fraud.net Authentication
   slug: fraud-net-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Fraud Net Domain Security
+  name: Fraud.net Domain Security
   slug: fraud-net-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Fraud Net Vulnerability Disclosure
+  name: Fraud.net Vulnerability Disclosure
   slug: fraud-net-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Fraud Net Trust Center
+  name: Fraud.net Trust Center
   slug: fraud-net-trust-center
   summary_line: SOC 2 Type II, ISO 27001, PCI DSS, HIPAA, GDPR, NIST 800-53, NTIS
 skill_count: 3

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 11
 common:
@@ -117,7 +121,7 @@ description: USAA (United Services Automobile Association) is a Fortune 100 fina
 finops:
 - has_sources: true
   method: generated
-  name: Usaa Finops
+  name: USAA Finops
   primary_unit: ''
   service_category: Financial Services
   slug: usaa-finops
@@ -131,7 +135,7 @@ json_schemas:
   property_count: 11
   slug: usaa-transaction
 json_structures:
-- name: Usaa Bank Account Structure
+- name: USAA Bank Account Structure
   property_count: 0
   slug: usaa-bank-account-structure
 jsonld:
@@ -152,7 +156,7 @@ overview: 'USAA is profiled on the [APIs.io](https://apis.io/) network. Tagged a
 
   USAA''s developer surface includes documentation, authentication, and 13 more developer resources.'
 plans:
-- name: Usaa Plans Pricing
+- name: USAA Plans Pricing
   plan_count: 1
   slug: usaa-plans-pricing
 press:
@@ -171,10 +175,10 @@ press:
 - date: ''
   title: Responsible Use of Artificial Intelligence
   url: https://www.usaa.com/about/artificial-intelligence/
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: Usaa Rate Limits
+  name: USAA Rate Limits
   slug: usaa-rate-limits
 rules:
 - authorship: generated
@@ -190,7 +194,18 @@ rules:
   slug: usaa-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 17.1
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.34
+      facet: regulatory
+      mean: 20.4
+      score: 18.1
+      weight: 0.15
+    base: 17.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.44
   coverage:
     artifact_dirs: 20
     catalog_earned: 42.3
@@ -200,12 +215,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 28.0
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 11.9
     discoverability: 55.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -213,7 +228,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 17.1
+  previous_composite: 17.4
   provenance:
     conformance: first-party
   regulatory:
@@ -222,8 +237,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 18.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -232,15 +247,15 @@ score:
 screenshot: https://apis.io/screenshots/usaa/usaa-2026-06-20T200644.png
 security:
 - kind: authentication
-  name: Usaa Authentication
+  name: USAA Authentication
   slug: usaa-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Usaa Domain Security
+  name: USAA Domain Security
   slug: usaa-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Usaa Vulnerability Disclosure
+  name: USAA Vulnerability Disclosure
   slug: usaa-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 slug: usaa

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Django REST Framework API behind the Flockjay platform. The API root at https://api.flockjay.com/api/ is anonymously readable and enumerates 20 collections across an unversioned v1 tree (events, quest
@@ -165,6 +169,26 @@ common:
   title: ''
   type: TrustCenter
   url: security/flockjay-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/flockjay/terms/flockjay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flockjay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flockjay/privacy/flockjay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flockjay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flockjay/eligibility/flockjay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flockjay-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/flockjay/data-license/flockjay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flockjay-data-license.yml
 created: '2026-07-17'
 description: 'Flockjay is a sales enablement platform that helps revenue teams capture, organize, and scale their best practices. It combines a learning management system, a content and knowledge management system, and AI-powered coaching — including semantic search across sales content, real-time deal and rep coaching, call scoring, and pitch grading — so sales leaders, revenue operations, and enablement professionals can onboard reps faster and reinforce winning behaviors. Flockjay advertises 50+ integrations with tools such as Gong, Chorus, Clari Copilot, Slack, Microsoft Teams, Zoom, Salesforce and Okta, and is backed by Lightspeed Venture Partners, e.ventures and Salesforce Ventures. Flockjay runs a Django REST Framework API at api.flockjay.com whose root anonymously enumerates 20 collections across two version trees, and a hosted, OAuth 2.1-protected Model Context Protocol server at api.flockjay.com/mcp that it announced on its own blog. Neither is documented: there is no developer
   portal, no API reference, no OpenAPI, no SDK and no pricing page anywhere on flockjay.com.'
@@ -185,12 +209,12 @@ network: true
 overview: 'Flockjay is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sales Enablement, Sales Training, LMS, and Revenue Operations.
 
 
-  Flockjay''s developer surface includes engineering blog, support, authentication, and 22 more developer resources.'
+  Flockjay''s developer surface includes engineering blog, support, authentication, and 26 more developer resources.'
 plans:
 - name: Flockjay Plans Pricing
   plan_count: 0
   slug: flockjay-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Flockjay Rate Limits
@@ -202,9 +226,20 @@ scopes:
   summary_line: 2 scopes
 score:
   band: thin
-  composite: 29.4
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.01
+      facet: regulatory
+      mean: 18.4
+      score: 45.1
+      weight: 0.15
+    base: 28.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.11
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 42.4
     catalog_earned_first_party: 0.0
     catalog_gap: 72.6
@@ -212,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 7.2
+    contract_quality: 8.6
     developer_ergonomics: 28.6
     discoverability: 68.3
-    operational_transparency: 13.2
-  previous_composite: 29.4
+    operational_transparency: 14.3
+  previous_composite: 32.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -228,8 +263,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

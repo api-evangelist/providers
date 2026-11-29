@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -39,123 +42,490 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 62
-  human_in_the_loop: 7
+- acting_count: 71
+  human_in_the_loop: 9
   name: Hookdeck Agentic Access
-  operation_count: 116
+  operation_count: 136
   slug: hookdeck-agentic-access
-  summary_line: 116 operations · 62 acting · 7 human-in-the-loop
+  summary_line: 136 operations · 71 acting · 9 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.hookdeck.com/2025-07-01
   baseurl_source: declared
   description: Create, update, list, archive, pause, and unpause connections. A connection routes events from a Source to a Destination and may carry rules (retry, alert, transform, filter, delay) that determine how
   name: Hookdeck Connections API
+  phrasing_intents:
+  - id: getConnections
+    intent: List connections
+    question: Which connections are set up in Hookdeck?
+  - id: createConnection
+    intent: Create a connection with source and destination
+    question: Can I create a connection and its source and destination in one call?
+  - id: upsertConnection
+    intent: Create or update a connection
+    question: How do I create a connection that reuses an existing source or destination?
+  - id: countConnections
+    intent: Count connections
+    question: How many connections are set up in total?
+  - id: getConnection
+    intent: Retrieve a connection
+    question: What are the source, destination and rules of a specific connection?
+  - id: updateConnection
+    intent: Edit a connection
+    question: How do I rename an existing connection?
+  - id: deleteConnection
+    intent: Delete a connection permanently
+    question: How do I permanently delete a connection?
+  - id: disableConnection
+    intent: Disable a connection
+    question: How do I stop a connection from receiving or delivering events?
+  phrasing_ops: 13
   slug: hookdeck-connections-api
 - baseURL: https://api.hookdeck.com/2025-07-01
   baseurl_source: declared
   description: Manage sources — the upstream endpoints (webhook senders or push channels) that ingest events into Hookdeck. Sources support platform-specific verification (Stripe, GitHub, Twilio, Shopify, and many m
   name: Hookdeck Sources API
+  phrasing_intents:
+  - id: getSources
+    intent: List sources
+    question: Which sources are configured in Hookdeck?
+  - id: createSource
+    intent: Create a source
+    question: How do I add a new source?
+  - id: upsertSource
+    intent: Create or update a source
+    question: How do I create a source with a configuration?
+  - id: countSources
+    intent: Count sources
+    question: How many sources do I have?
+  - id: getSource
+    intent: Retrieve a source
+    question: What type and config does a given source have?
+  - id: updateSource
+    intent: Update a source
+    question: How do I change a source's configuration?
+  - id: deleteSource
+    intent: Delete a source
+    question: How do I permanently delete a source?
+  - id: disableSource
+    intent: Disable a source (legacy endpoint)
+    question: Which endpoint disables a source by appending /disable?
+  phrasing_ops: 11
   slug: hookdeck-sources-api
-- baseURL: https://api.hookdeck.com/2025-07-01
-  baseurl_source: declared
+- baseURL: https://api.outpost.hookdeck.com/2025-07-01
+  baseurl_source: contract
   description: Manage destinations — the downstream targets (HTTP endpoints, AWS SQS, Azure Service Bus, GCP Pub/Sub, Kafka, RabbitMQ, MongoDB, and more) where Hookdeck delivers events. Supports configurable auth me
   name: Hookdeck Destinations API
+  phrasing_intents:
+  - id: listTenantDestinations
+    intent: List a tenant's destinations
+    question: Which destinations are configured for my tenant?
+  - id: createTenantDestination
+    intent: Create an event destination
+    question: How do I send webhook events from Hookdeck to a destination like a URL or email?
+  - id: getTenantDestination
+    intent: Get a tenant destination
+    question: What are the settings of one destination in a tenant?
+  - id: updateTenantDestination
+    intent: Update an event destination
+    question: Can I change where an existing destination sends events?
+  - id: deleteTenantDestination
+    intent: Delete a tenant destination
+    question: How do I remove a destination from a tenant?
+  - id: enableTenantDestination
+    intent: Enable a tenant destination
+    question: How do I turn on a disabled destination for a tenant?
+  - id: disableTenantDestination
+    intent: Disable a tenant destination
+    question: How do I stop a tenant destination from receiving events?
+  - id: listTenantDestinationAttempts
+    intent: List a tenant destination's delivery attempts
+    question: Did my tenant's destination deliver an event?
+  phrasing_ops: 20
   slug: hookdeck-destinations-api
-- baseURL: https://api.hookdeck.com/2025-07-01
-  baseurl_source: declared
+- baseURL: https://api.outpost.hookdeck.com/2025-07-01
+  baseurl_source: contract
   description: List, retrieve, retry, mute, and inspect events and their delivery attempts. An event is any request Hookdeck received from a source; an attempt is each delivery try against a destination, including s
   name: Hookdeck Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List delivery events
+    question: Which events were delivered to a destination?
+  - id: getEvent
+    intent: Get an event's details
+    question: What happened in a specific event?
+  - id: getEventsById
+    intent: Get an event's original body and headers
+    question: What was the original body and headers of an event?
+  - id: getEventRawBody
+    intent: Get an event's raw body
+    question: Can I read just the raw body of an event?
+  - id: retryEvent
+    intent: Retry a failed event
+    question: Can I resend an event that failed to deliver?
+  - id: cancelEvent
+    intent: Cancel a queued or scheduled event
+    question: Can I cancel an event that is still queued?
+  - id: cancelEvent_mute
+    intent: Mute a pending event
+    question: Can I mute a pending event without cancelling it?
+  phrasing_ops: 7
   slug: hookdeck-events-api
 - baseURL: https://api.hookdeck.com/2025-07-01
   baseurl_source: declared
   description: List and inspect raw requests received by Hookdeck. A request precedes events and is what gets accepted at the gateway boundary before verification, fan-out, transformation, and routing produce one or
   name: Hookdeck Requests API
+  phrasing_intents:
+  - id: getRequests
+    intent: List incoming webhook requests
+    question: Which incoming webhook requests did my app receive?
+  - id: getRequest
+    intent: Get one incoming request
+    question: What exactly was sent in a particular incoming request?
+  - id: getRequestRawBody
+    intent: Get the raw body of a request
+    question: How do I see the exact raw payload of a webhook request?
+  - id: retryRequest
+    intent: Retry a webhook request
+    question: How do I replay a webhook request against my app again?
+  - id: getRequestEvents
+    intent: List events created by a request
+    question: Which events were created as a result of a webhook request?
+  - id: getRequestIgnoredEvents
+    intent: List events a request was ignored for
+    question: Which events did my app filter out for a webhook request?
+  phrasing_ops: 6
   slug: hookdeck-requests-api
 - baseURL: https://api.hookdeck.com/2025-07-01
   baseurl_source: declared
   description: 'Manage transformations — sandboxed JavaScript executed against events to mutate headers, body, path, or query string before delivery. Also includes a sandboxed run endpoint for testing transformation '
   name: Hookdeck Transformations API
+  phrasing_intents:
+  - id: getTransformations
+    intent: List event transformations
+    question: Which transformations are available for my webhooks?
+  - id: createTransformation
+    intent: Create a transformation
+    question: Can I create a new transformation without overwriting an existing one?
+  - id: upsertTransformation
+    intent: Create or update a transformation
+    question: How do I create a transformation that runs JavaScript on my webhook payloads?
+  - id: getTransformationsCount
+    intent: Count transformations
+    question: How many transformations do I have?
+  - id: getTransformation
+    intent: Get a transformation
+    question: What code does a specific transformation run?
+  - id: deleteTransformation
+    intent: Delete a transformation
+    question: How do I permanently delete a transformation?
+  - id: updateTransformation
+    intent: Update a transformation
+    question: Can I change the JavaScript code of an existing transformation?
+  - id: testTransformation
+    intent: Test a transformation against a sample payload
+    question: Can I run a transformation against a sample request without saving it?
+  phrasing_ops: 10
   slug: hookdeck-transformations-api
 - baseURL: https://api.hookdeck.com/2025-07-01
   baseurl_source: declared
   description: Save bookmarked events for quick replay and one-click testing during development. Bookmarks let your team capture canonical event payloads and trigger them on demand into any destination.
   name: Hookdeck Bookmarks API
+  phrasing_intents:
+  - id: getBookmarks
+    intent: List saved event bookmarks
+    question: Which saved bookmarks do I have for replaying events?
+  - id: createBookmark
+    intent: Bookmark an event for replay
+    question: How do I save an event so I can replay it later?
+  - id: getBookmark
+    intent: Get a bookmark
+    question: What event and label does a particular bookmark have?
+  - id: updateBookmark
+    intent: Update a bookmark
+    question: Can I change the label on an existing bookmark?
+  - id: deleteBookmark
+    intent: Delete a bookmark
+    question: How do I permanently remove a bookmark?
+  - id: getBookmarkRawBody
+    intent: Get a bookmark's raw body
+    question: Can I see the raw payload a bookmark was saved from?
+  - id: triggerBookmark
+    intent: Replay a bookmarked event
+    question: How do I replay a saved event against all matching connections?
+  phrasing_ops: 7
   slug: hookdeck-bookmarks-api
 - baseURL: https://api.hookdeck.com/2025-07-01
   baseurl_source: declared
   description: Track issues that occur on events, requests, and backpressure, and manage the triggers (rules) that open and route issues to Slack, Email, Microsoft Teams, Discord, BetterUptime, and other channels.
   name: Hookdeck Issues API
+  phrasing_intents:
+  - id: getIssues
+    intent: List issues
+    question: Which issues are open in my Hookdeck account?
+  - id: getIssueCount
+    intent: Count issues
+    question: How many issues are currently open?
+  - id: getIssue
+    intent: Get an issue
+    question: What details are recorded for one issue?
+  - id: updateIssue
+    intent: Change an issue's status
+    question: How do I mark an issue as resolved?
+  - id: dismissIssue
+    intent: Dismiss an issue
+    question: How do I dismiss an issue I no longer care about?
+  phrasing_ops: 5
   slug: hookdeck-issues-api
-- baseURL: https://api.hookdeck.com/2025-07-01
-  baseurl_source: declared
+- baseURL: https://api.outpost.hookdeck.com/2025-07-01
+  baseurl_source: contract
   description: Query aggregated metrics for events, requests, and attempts — success counts, failure counts, response time, throughput, and SLA bands grouped by source, destination, or connection. Backs the dashboar
   name: Hookdeck Metrics API
+  phrasing_intents:
+  - id: getEventMetrics
+    intent: Get publish metrics for events
+    question: How many events did my destinations publish over a time range?
+  - id: getAttemptMetrics
+    intent: Get delivery attempt metrics
+    question: What is my delivery success rate and latency for each destination?
+  - id: queryRequestMetrics
+    intent: Query request metrics
+    question: How many requests were made to Hookdeck over a date range?
+  - id: queryEventsByIssueMetrics
+    intent: Get event metrics per issue
+    question: Which issues are affecting the most events over time?
+  - id: queryQueueDepthMetrics
+    intent: Get destination queue depth metrics
+    question: How many events are pending in each destination's queue?
+  - id: queryTransformationMetrics
+    intent: Get transformation execution metrics
+    question: How many transformations ran over a time range?
+  - id: queryEventsPendingTimeseriesMetrics
+    intent: Get events pending over time
+    question: How has the number of events pending in the queue changed over time?
+  phrasing_ops: 7
   slug: hookdeck-metrics-api
 - baseURL: https://api.hookdeck.com/2025-07-01
   baseurl_source: declared
   description: Configure platform integrations that adapt Hookdeck behavior for specific source platforms — including signature verification, header normalization, allowed event types, and platform-aware retries (e.
   name: Hookdeck Integrations API
+  phrasing_intents:
+  - id: getIntegrations
+    intent: List integrations
+    question: Which integrations have I set up?
+  - id: createIntegration
+    intent: Create an integration
+    question: How do I set up a new integration?
+  - id: getIntegration
+    intent: Get an integration
+    question: What are the settings of one integration?
+  - id: updateIntegration
+    intent: Update an integration
+    question: Can I change an existing integration's label or configs?
+  - id: deleteIntegration
+    intent: Delete an integration
+    question: How do I remove an integration?
+  - id: attachIntegrationToSource
+    intent: Attach an integration to a source
+    question: How do I attach an integration to a source?
+  - id: detachIntegrationToSource
+    intent: Detach an integration from a source
+    question: How do I stop an integration from receiving events from a source?
+  phrasing_ops: 7
   slug: hookdeck-integrations-api
 - baseURL: https://api.hookdeck.com/2025-07-01
   baseurl_source: declared
   description: Manage how your team is notified when issues occur — channel routing, mute windows, per-team subscriptions, and the templates rendered to Slack, Email, Microsoft Teams, and Discord.
   name: Hookdeck Notifications API
+  phrasing_intents:
+  - id: toggleWebhookNotifications
+    intent: Enable or disable webhook notifications
+    question: How do I turn on webhook notifications for my project?
+  - id: addCustomDomain
+    intent: Add a custom domain
+    question: How do I attach a custom domain to my project?
+  - id: listCustomDomains
+    intent: List custom domains and verification status
+    question: Which custom domains are attached to my project and are they verified?
+  - id: deleteCustomDomain
+    intent: Remove a custom domain
+    question: How do I detach a custom domain from my project?
+  phrasing_ops: 4
   slug: hookdeck-notifications-api
-- baseURL: https://api.hookdeck.com/2025-07-01
-  baseurl_source: declared
+- baseURL: https://api.outpost.hookdeck.com/2025-07-01
+  baseurl_source: contract
   description: An attempt is any request that Hookdeck makes on behalf of an event.
   name: Hookdeck Attempts API
+  phrasing_intents:
+  - id: listAttempts
+    intent: List delivery attempts
+    question: Which attempts did a webhook destination make to deliver an event?
+  - id: getAttempt
+    intent: Get a delivery attempt
+    question: What happened when a destination tried to deliver an event?
+  - id: getAttemptsById
+    intent: Retrieve a completed attempt
+    question: Can I read the destination's response body for a completed attempt?
+  phrasing_ops: 3
   slug: hookdeck-attempts-api
 - baseURL: https://api.hookdeck.com/2025-07-01
   baseurl_source: declared
   description: Issue Triggers lets you setup rules that trigger issues when certain conditions are met.
   name: Hookdeck Issue Triggers API
+  phrasing_intents:
+  - id: getIssueTriggers
+    intent: List issue triggers
+    question: Which issue triggers are set up in Hookdeck?
+  - id: createIssueTrigger
+    intent: Create an issue trigger
+    question: How do I set up a notification when an API issue happens?
+  - id: upsertIssueTrigger
+    intent: Create or update an issue trigger
+    question: How do I create a new issue trigger?
+  - id: getIssueTrigger
+    intent: Get an issue trigger
+    question: What channels and configs does a specific issue trigger have?
+  - id: updateIssueTrigger
+    intent: Update an issue trigger
+    question: How do I change the channels on an existing issue trigger?
+  - id: deleteIssueTrigger
+    intent: Delete an issue trigger
+    question: How do I permanently delete an issue trigger?
+  - id: disableIssueTrigger
+    intent: Disable an issue trigger
+    question: How do I stop an issue trigger from producing issues?
+  - id: enableIssueTrigger
+    intent: Enable a disabled issue trigger
+    question: How do I turn a disabled issue trigger back on?
+  phrasing_ops: 8
   slug: hookdeck-issue-triggers-api
-- baseURL: https://api.hookdeck.com/2025-07-01
-  baseurl_source: declared
+- baseURL: https://api.outpost.hookdeck.com/2025-07-01
+  baseurl_source: contract
   description: The Configuration API is only available on managed Outpost. It allows you to read and update instance-level settings, the same settings available as environment variables in self-hosted deployments.
   name: Hookdeck Configuration API
+  phrasing_intents:
+  - id: getManagedConfig
+    intent: Get managed Outpost configuration
+    question: What configuration values does managed Outpost use?
+  - id: updateManagedConfig
+    intent: Update managed Outpost configuration
+    question: How do I change the managed Outpost delivery timeout?
+  phrasing_ops: 2
   slug: hookdeck-configuration-api
-- baseURL: https://api.hookdeck.com/2025-07-01
-  baseurl_source: declared
+- baseURL: https://api.outpost.hookdeck.com/2025-07-01
+  baseurl_source: contract
   description: This endpoint is only available for **self-hosted** Outpost deployments. Managed Outpost health is monitored by Hookdeck.
   name: Hookdeck Health API
+  phrasing_intents:
+  - id: healthCheck
+    intent: Check the health of self-hosted Outpost workers
+    question: Are all the workers in my self-hosted Outpost healthy?
+  phrasing_ops: 1
   slug: hookdeck-health-api
-- baseURL: https://api.hookdeck.com/2025-07-01
-  baseurl_source: declared
+- baseURL: https://api.outpost.hookdeck.com/2025-07-01
+  baseurl_source: contract
   description: 'Operator events are Outpost''s own lifecycle and alerting stream: delivery failures, destinations being auto-disabled, retry exhaustion and tenant subscription changes. They are about the deployment, n'
   name: Hookdeck Operator Events API
+  phrasing_intents:
+  - id: listOperatorEventDestinationTypeSchemas
+    intent: List operator event destination types
+    question: Which destination types can operator events be delivered to?
+  - id: listOperatorEventDestinations
+    intent: List operator event destinations
+    question: Which operator event destinations are configured for my deployment?
+  - id: createOperatorEventDestination
+    intent: Create an operator event destination
+    question: How do I send operator events to a webhook or another destination type?
+  - id: getOperatorEventDestination
+    intent: Get an operator event destination
+    question: What config and credentials does a specific operator event destination have?
+  - id: updateOperatorEventDestination
+    intent: Update an operator event destination
+    question: Can I change which topics an operator event destination subscribes to?
+  - id: deleteOperatorEventDestination
+    intent: Delete an operator event destination
+    question: How do I stop operator events being delivered to one destination?
+  - id: enableOperatorEventDestination
+    intent: Enable an operator event destination
+    question: How do I re-enable an operator event destination I disabled?
+  - id: disableOperatorEventDestination
+    intent: Disable an operator event destination
+    question: How do I pause delivery of operator events to one destination?
+  phrasing_ops: 14
   slug: hookdeck-operator-events-api
-- baseURL: https://api.hookdeck.com/2025-07-01
-  baseurl_source: declared
+- baseURL: https://api.outpost.hookdeck.com/2025-07-01
+  baseurl_source: contract
   description: Use the Publish endpoint to send events into Outpost. Events are matched against all destinations whose topic subscriptions and filters match the event. Requires Admin API Key.
   name: Hookdeck Publish API
+  phrasing_intents:
+  - id: publishEvent
+    intent: Publish an event to a topic
+    question: How do I publish a JSON event to a topic in Outpost?
+  phrasing_ops: 1
   slug: hookdeck-publish-api
-- baseURL: https://api.hookdeck.com/2025-07-01
-  baseurl_source: declared
+- baseURL: https://api.outpost.hookdeck.com/2025-07-01
+  baseurl_source: contract
   description: Triggers a retry for delivering an event to a destination. The event must exist, and the destination must be enabled, match the event's topic and filter, and already have a delivery attempt for the ev
   name: Hookdeck Retry API
+  phrasing_intents:
+  - id: retryEvent
+    intent: Retry a failed event delivery
+    question: How do I resend a failed event to a destination?
+  phrasing_ops: 1
   slug: hookdeck-retry-api
-- baseURL: https://api.hookdeck.com/2025-07-01
-  baseurl_source: declared
+- baseURL: https://api.outpost.hookdeck.com/2025-07-01
+  baseurl_source: contract
   description: Destination types describe the available event delivery targets and their configuration schemas. Use these endpoints to render UI forms and list available destination types with their configuration sc
   name: Hookdeck Schemas API
+  phrasing_intents:
+  - id: listDestinationTypeSchemas
+    intent: List input schemas for destination types
+    question: What input schema does each destination type expect?
+  - id: getDestinationTypeSchema
+    intent: Get the input schema for a destination type
+    question: What input schema does a specific destination type expect?
+  phrasing_ops: 2
   slug: hookdeck-schemas-api
-- baseURL: https://api.hookdeck.com/2025-07-01
-  baseurl_source: declared
+- baseURL: https://api.outpost.hookdeck.com/2025-07-01
+  baseurl_source: contract
   description: The API segments resources per `tenant`. A tenant represents a user/team/organization in your product. The provided value determines the tenant's ID, which can be any string representation. If your sy
   name: Hookdeck Tenants API
+  phrasing_intents:
+  - id: listTenants
+    intent: List tenants
+    question: Which tenants exist in my managed Outpost?
+  - id: upsertTenant
+    intent: Create or update a tenant
+    question: How do I create a tenant before adding destinations?
+  - id: getTenant
+    intent: Get a tenant
+    question: What details are stored for one tenant?
+  - id: deleteTenant
+    intent: Delete a tenant and its destinations
+    question: Does deleting a tenant also remove its destinations?
+  - id: getTenantPortalUrl
+    intent: Get a portal redirect URL for a tenant
+    question: How do I send a tenant admin to the portal?
+  - id: getTenantToken
+    intent: Get a JWT scoped to a tenant
+    question: What token can a browser use to call the tenant's API?
+  phrasing_ops: 6
   slug: hookdeck-tenants-api
-- baseURL: https://api.hookdeck.com/2025-07-01
-  baseurl_source: declared
+- baseURL: https://api.outpost.hookdeck.com/2025-07-01
+  baseurl_source: contract
   description: Returns the list of topics configured for this Outpost deployment. Tenants subscribe their destinations to topics from this list. Topics are defined via your configuration file and not a specific Crea
   name: Hookdeck Topics API
+  phrasing_intents:
+  - id: listTopics
+    intent: List event topics available in Outpost
+    question: Which event topics are configured in my Outpost instance?
+  phrasing_ops: 1
   slug: hookdeck-topics-api
 arazzos:
 - description: Create a source, create an authentication integration, then attach the integration to the source.
@@ -164,7 +534,7 @@ arazzos:
 - description: Create a transformation, run it against a sample request, then read it back.
   name: Hookdeck Author and Verify a Transformation
   slug: hookdeck-author-transformation-workflow
-- description: Find a delivered event, bookmark its payload, then trigger the bookmark to replay it.
+- description: Bookmark a known delivered event payload, then trigger the bookmark to replay it.
   name: Hookdeck Bookmark and Replay an Event
   slug: hookdeck-bookmark-and-replay-event-workflow
 - description: Preview the impact of a bulk retry, start it, then poll until it completes.
@@ -348,11 +718,6 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/hookdeck-bookmark-and-replay-event-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/hookdeck/arazzo/hookdeck-bulk-retry-failed-events-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/hookdeck-bulk-retry-failed-events-workflow.yml
 - group: design
   href: https://artifacts.apis.io/hookdeck/arazzo/hookdeck-cancel-pending-event-workflow.yml
   title: ''
@@ -579,6 +944,31 @@ common:
   title: ''
   type: Slack
   url: https://join.slack.com/t/hookdeckdevelopers/shared_invite/zt-yw7hlyzp-EQuO3QvdiBlH9Tz2KZg5MQ
+- group: commercial
+  href: https://artifacts.apis.io/hookdeck/terms/hookdeck-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hookdeck-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hookdeck/privacy/hookdeck-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hookdeck-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hookdeck/compliance/hookdeck-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hookdeck-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hookdeck/eligibility/hookdeck-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hookdeck-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hookdeck/ai-preferences/hookdeck-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hookdeck-ai-preferences.yml
 created: '2025-08-19'
 description: Hookdeck is a Toronto-based webhook and event-infrastructure platform. The Hookdeck Event Gateway sits between webhook senders and your services to receive, verify, queue, retry, transform, filter, route, and observe events reliably at scale. Hookdeck exposes a fully versioned REST Admin API, a CLI for local development, language SDKs (TypeScript, Go, Python, .NET), a Terraform provider, and the open-source Outpost project for self-hostable outbound webhook delivery.
 finops:
@@ -625,13 +1015,13 @@ modified: '2026-05-25'
 name: Hookdeck
 nav: Providers
 network: true
-overview: 'Hookdeck publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connections API, Sources API, Destinations API, and 18 more. Tagged areas include Webhook, Event Gateways, Gateways, Event, and Event Infrastructure.
+overview: 'Hookdeck publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Connections API, Sources API, Destinations API, and 18 more. Tagged areas include Webhook, Event Gateways, Gateways, Event, and Event Infrastructure.
 
 
   The Hookdeck catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hookdeck''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, CLI, and 59 more developer resources.'
+  Hookdeck''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, CLI, and 63 more developer resources.'
 plans:
 - name: Hookdeck Plans Pricing
   plan_count: 6
@@ -639,7 +1029,7 @@ plans:
 - name: Hookdeck Price Estimates
   plan_count: 0
   slug: hookdeck-price-estimates
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: Hookdeck Rate Limits
@@ -657,23 +1047,40 @@ rules:
     warn: 5
   slug: hookdeck-jsonschema-spectral-rules
 score:
-  band: strong
-  composite: 63.7
+  band: exemplar
+  composite: 68.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 65.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.53
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 33
     catalog_earned: 83.3
     catalog_earned_first_party: 20.0
     catalog_gap: 31.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 85.1
     contract_governance: 9.8
-    contract_quality: 70.2
+    contract_quality: 78.6
     developer_ergonomics: 79.0
-    discoverability: 66.1
-    operational_transparency: 31.6
+    discoverability: 73.2
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -681,7 +1088,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 63.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 68.5
   provenance:
     agentic_access: derived
     contracts:
@@ -695,8 +1108,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

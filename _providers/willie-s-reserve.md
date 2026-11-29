@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.8
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A live Model Context Protocol server implementing the Universal Commerce Protocol shopping service for the Willie's Reserve store. Thirteen tools cover catalog search and lookup, cart lifecycle, check
@@ -144,6 +148,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://williesreserve.com/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/willie-s-reserve/terms/willie-s-reserve-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/willie-s-reserve-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/willie-s-reserve/privacy/willie-s-reserve-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/willie-s-reserve-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/willie-s-reserve/eligibility/willie-s-reserve-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/willie-s-reserve-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/willie-s-reserve/data-license/willie-s-reserve-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/willie-s-reserve-data-license.yml
 created: '2026-09-04'
 description: 'Willie''s Reserve is the cannabis brand founded around Willie Nelson''s name and legacy, selling premium cannabis products direct to consumers from williesreserve.com. It is a consumer products company rather than a software vendor, and it publishes no developer program, no OpenAPI and no SDKs. It does, however, operate a real and unusually complete agent commerce surface: a live, anonymously reachable Model Context Protocol endpoint at /api/ucp/mcp implementing the Universal Commerce Protocol shopping service, a machine-readable UCP merchant profile at /.well-known/ucp, an /agents.md instruction document mirrored at /llms.txt, a dedicated agentic-discovery sitemap, and robots.txt policy language requiring human approval before any agent completes a payment.'
 image: https://williesreserve.com/cdn/shop/files/Willies_Reserve_Logo_Registered_3b1bc386-c7d8-4a5e-bba7-06a4c76be9e4.png?v=1773762321
@@ -159,26 +183,37 @@ network: true
 overview: 'Willie''s Reserve is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cannabis, Consumer Products, Retail, and E-Commerce.
 
 
-  Willie''s Reserve''s developer surface includes documentation, authentication, support, engineering blog, and 16 more developer resources.'
+  Willie''s Reserve''s developer surface includes documentation, authentication, support, engineering blog, and 20 more developer resources.'
 plans:
-- name: Willie S Reserve Plans Pricing
+- name: Willie's Reserve Plans Pricing
   plan_count: 0
   slug: willie-s-reserve-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Willie S Reserve Rate Limits
+  name: Willie's Reserve Rate Limits
   slug: willie-s-reserve-rate-limits
 scopes:
-- name: Willie S Reserve Scopes
+- name: Willie's Reserve Scopes
   scope_count: 4
   slug: willie-s-reserve-scopes
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 23.9
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 22.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.78
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -186,13 +221,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 23.9
+  previous_composite: 24.8
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -202,9 +237,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -213,11 +248,11 @@ score:
 screenshot: https://apis.io/screenshots/willie-s-reserve/willie-s-reserve-2026-10-11T193527.png
 security:
 - kind: authentication
-  name: Willie S Reserve Authentication
+  name: Willie's Reserve Authentication
   slug: willie-s-reserve-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Willie S Reserve Domain Security
+  name: Willie's Reserve Domain Security
   slug: willie-s-reserve-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.8
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Datavessel provides an e‑commerce MCP server connecting AI agents to shop platforms. Documentation is available at the docs site, but the reference is a JavaScript‑rendered SPA with no machine‑readabl
@@ -48,7 +52,7 @@ apis:
   description: 'datavessel API as documented publicly: 5 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
   name: datavessel API
   slug: datavessel-io-api
-artifact_total: 8
+artifact_total: 9
 common:
 - group: commercial
   href: https://artifacts.apis.io/datavessel-io/plans/datavessel-io-plans-pricing.yml
@@ -173,6 +177,14 @@ coverage:
   state: unreadable
 created: '2026-11-05'
 description: Datavessel provides an e‑commerce MCP server that connects AI agents such as Claude, ChatGPT, Codex, and n8n to shop platforms, merchant centers, and advertising services. It offers typed, validated tools for feeds, ads, and store data, with free reads and a limited number of free writes per month. The platform supports integrations with Shopify, WooCommerce, Shopware, Amazon, Google Ads, Analytics, and more, aiming to automate and augment e‑commerce operations through AI‑driven agents.
+finops:
+- has_sources: true
+  method: derived
+  name: datavessel Finops
+  primary_unit: seat
+  service_category: ''
+  slug: datavessel-io-finops
+  template: false
 json_schemas:
 - name: PostV1ProvidersExecuteRequest
   property_count: 2
@@ -195,10 +207,10 @@ overview: 'datavessel is listed with 2 APIs on the [APIs.io](https://apis.io/) n
 
   datavessel''s developer surface includes CLI, signup flow, documentation, API reference, getting-started guide, support, engineering blog, and 18 more developer resources.'
 plans:
-- name: Datavessel Io Plans Pricing
+- name: datavessel Plans Pricing
   plan_count: 4
   slug: datavessel-io-plans-pricing
-random_paper: 9
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -214,21 +226,40 @@ rules:
   slug: datavessel-io-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 40.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.12
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 58.2
+    artifact_dirs: 23
+    catalog_earned: 61.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 56.9
+    catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 19.0
+    contract_quality: 21.2
     developer_ergonomics: 52.4
-    discoverability: 53.6
-    operational_transparency: 10.5
+    discoverability: 60.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.8
   provenance:
     conformance: first-party
     contracts:
@@ -247,19 +278,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Datavessel Io Domain Security
+  name: datavessel Domain Security
   slug: datavessel-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Datavessel Io Vulnerability Disclosure
+  name: datavessel Vulnerability Disclosure
   slug: datavessel-io-vulnerability-disclosure
   summary_line: no policy recorded
 slug: datavessel-io

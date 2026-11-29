@@ -26,14 +26,17 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.1
-  scored_at: '2026-11-06'
+  score: 52.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
-  human_in_the_loop: 5
+  human_in_the_loop: 0
   name: Atlassian Compass Agentic Access
   operation_count: 11
   slug: atlassian-compass-agentic-access
-  summary_line: 11 operations · 9 acting · 5 human-in-the-loop
+  summary_line: 11 operations · 9 acting
 api_count: 2
 apis:
 - description: 'The Compass GraphQL API enables programmatic management of software components, scorecards, metrics, relationships, custom fields, and event ingestion within the Compass developer experience platform '
@@ -374,6 +378,31 @@ common:
   title: ''
   type: ReleaseNotes
   url: https://developer.atlassian.com/cloud/compass/changelog/
+- group: commercial
+  href: https://artifacts.apis.io/atlassian-compass/terms/atlassian-compass-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atlassian-compass-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atlassian-compass/privacy/atlassian-compass-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atlassian-compass-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/atlassian-compass/compliance/atlassian-compass-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/atlassian-compass-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/atlassian-compass/eligibility/atlassian-compass-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atlassian-compass-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/atlassian-compass/data-license/atlassian-compass-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/atlassian-compass-data-license.yml
 created: '2026-03-16'
 description: Atlassian Compass is a developer experience platform that helps engineering teams understand, manage, and improve the health of their software components and services. It provides a centralized catalog of software components with scorecards, metrics, dependency tracking, and event ingestion to improve developer productivity and software quality. Compass exposes a GraphQL API for querying and mutating component data and a REST Operations API for integrations.
 features:
@@ -424,13 +453,13 @@ modified: '2026-09-06'
 name: Atlassian Compass
 nav: Providers
 network: true
-overview: 'Atlassian Compass publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, Metrics API, Attachment Rest Controller API, and 4 more. Tagged areas include Atlassian, Component Management, Developer Experience, Software Catalog, and GraphQL.
+overview: 'Atlassian Compass publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Events API, Metrics API, Attachment Rest Controller API, and 4 more. Tagged areas include Atlassian, Component Management, Developer Experience, Software Catalog, and GraphQL.
 
 
   The Atlassian Compass catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Atlassian Compass'' developer surface includes CLI, changelog, API reference, authentication, developer portal, documentation, getting-started guide, and 42 more developer resources.'
+  Atlassian Compass'' developer surface includes CLI, changelog, API reference, authentication, developer portal, documentation, getting-started guide, and 47 more developer resources.'
 plans:
 - name: Atlassian Compass Plans Pricing
   plan_count: 3
@@ -438,7 +467,7 @@ plans:
 - name: Atlassian Compass Price Estimates
   plan_count: 0
   slug: atlassian-compass-price-estimates
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: Atlassian Compass Rate Limits
@@ -463,28 +492,45 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 75.8
+  composite: 75.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.2
+      facet: regulatory
+      mean: 15.1
+      score: 43.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.88
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 94.7
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 60.7
+    contract_quality: 62.8
     developer_ergonomics: 74.4
-    discoverability: 68.3
-    operational_transparency: 97.4
+    discoverability: 75.0
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - australia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.5
+  previous_composite: 75.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -501,8 +547,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 300
-  human_in_the_loop: 14
+- acting_count: 295
+  human_in_the_loop: 11
   name: Yugabyte Agentic Access
   operation_count: 522
   slug: yugabyte-agentic-access
-  summary_line: 522 operations · 300 acting · 14 human-in-the-loop
+  summary_line: 522 operations · 295 acting · 11 human-in-the-loop
 api_count: 73
 apis:
 - description: Programmatic management API for YugabyteDB Aeon, the fully managed cloud DBaaS. Deploy and manage clusters and read replicas, schedule and run on-demand backups and restores, manage IP allow lists, co
@@ -649,6 +653,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/yugabyte/terms/yugabyte-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yugabyte-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yugabyte/privacy/yugabyte-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yugabyte-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/yugabyte/eligibility/yugabyte-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yugabyte-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/yugabyte/ai-preferences/yugabyte-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/yugabyte-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/yugabyte/data-license/yugabyte-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/yugabyte-data-license.yml
 crds:
 - name: yugabytedb backup schedule
   url: https://artifacts.apis.io/yugabyte/crd/yugabytedb-backup-schedule.yaml
@@ -690,18 +719,18 @@ modified: '2026-07-21'
 name: Yugabyte
 nav: Providers
 network: true
-overview: 'Yugabyte publishes 82 API contracts indexed on the [APIs.io](https://apis.io/) network, including Backup Info API, Cluster API, Cluster Info API, and 79 more. Tagged areas include Company, Database, Distributed SQL, PostgreSQL, and Cloud.
+overview: 'Yugabyte publishes 73 API contracts, indexed on the [APIs.io](https://apis.io/) network as 82 APIs, including Backup Info API, Cluster API, Cluster Info API, and 79 more. Tagged areas include Company, Database, Distributed SQL, PostgreSQL, and Cloud.
 
 
   The Yugabyte catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Yugabyte''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Yugabyte''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: Yugabyte Plans Pricing
   plan_count: 12
   slug: yugabyte-plans-pricing
-random_paper: 10
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -717,9 +746,26 @@ rules:
   slug: yugabyte-rules
 score:
   band: exemplar
-  composite: 69.3
+  composite: 69.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 62.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.6
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -727,18 +773,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
-    contract_quality: 46.2
+    contract_quality: 55.4
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.3
+  previous_composite: 69.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -754,9 +800,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

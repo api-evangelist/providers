@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -71,6 +75,7 @@ apis:
   slug: varian-medical-systems-goal-api
 - baseURL: https://varian.dynamicfhir.com/fhir/varian/basepractice/r4
   baseurl_source: declared
+  conformant_ops: 1
   description: FHIR server capability and metadata
   name: Varian Medical Systems Metadata API
   slug: varian-medical-systems-metadata-api
@@ -263,7 +268,7 @@ modified: '2026-05-19'
 name: Varian Medical Systems
 nav: Providers
 network: true
-overview: 'Varian Medical Systems publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Condition API, DiagnosticReport API, Goal API, and 9 more. Tagged areas include Healthcare, Oncology, Medical Devices, FHIR, and Radiation Oncology.
+overview: 'Varian Medical Systems publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Condition API, DiagnosticReport API, Goal API, and 9 more. Tagged areas include Healthcare, Oncology, Medical Devices, FHIR, and Radiation Oncology.
 
 
   The Varian Medical Systems catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -290,7 +295,7 @@ press:
 - date: ''
   title: AI-Enabled Radiation Therapy System & 1,000th Patient
   url: https://siteman.wustl.edu/ai-enabled-radiation-therapy-system-at-siteman/
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Varian Medical Systems Rate Limits
@@ -326,7 +331,18 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: thin
-  composite: 32.1
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 12.1
+      score: 21.9
+      weight: 0.15
+    base: 32.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.69
   coverage:
     artifact_dirs: 22
     catalog_earned: 51.5
@@ -336,13 +352,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 58.7
+    contract_quality: 65.9
     developer_ergonomics: 31.0
-    discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 32.1
+    discoverability: 64.3
+    operational_transparency: 4.8
+  previous_composite: 33.7
   provenance:
     agentic_access: derived
     contracts:
@@ -355,9 +371,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 26.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Hosted GraphQL API behind the Q-CTRL Boulder Opal and Fire Opal Python clients. Not published as a public OpenAPI/REST spec; accessed via the official SDKs with an account-issued API key.
@@ -147,6 +151,31 @@ common:
   title: ''
   type: WellKnown
   url: well-known/q-ctrl-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/q-ctrl/terms/q-ctrl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/q-ctrl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/q-ctrl/privacy/q-ctrl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/q-ctrl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/q-ctrl/compliance/q-ctrl-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/q-ctrl-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/q-ctrl/eligibility/q-ctrl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/q-ctrl-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/q-ctrl/data-license/q-ctrl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/q-ctrl-data-license.yml
 created: '2026-07-17'
 description: Q-CTRL builds infrastructure software to power the quantum future, delivering AI-driven quantum control, error-suppression, and performance-management tools that span quantum computing and quantum sensing. Its products — Boulder Opal (hardware design and control), Fire Opal (quantum error suppression), Black Opal (education), and Ironstone Opal (GPS-free quantum navigation) — are consumed primarily through official Python client libraries that authenticate against the Q-CTRL account service and call a hosted cloud GraphQL API at api.q-ctrl.com. Q-CTRL serves enterprise, defense, aerospace, and research customers and is ISO/IEC 27001:2022 certified.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/q-ctrl.png
@@ -158,13 +187,24 @@ network: true
 overview: 'Q Ctrl is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Quantum Computing, Quantum Control, Quantum Sensing, and Error Suppression.
 
 
-  Q Ctrl''s developer surface includes documentation, getting-started guide, signup flow, engineering blog, support, authentication, changelog, and 16 more developer resources.'
-random_paper: 19
+  Q Ctrl''s developer surface includes documentation, getting-started guide, signup flow, engineering blog, support, authentication, changelog, and 21 more developer resources.'
+random_paper: 23
 score:
   band: thin
-  composite: 32.4
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 31.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.95
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -172,21 +212,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 52.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 41.7
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 32.4
+    operational_transparency: 42.9
+  previous_composite: 34.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

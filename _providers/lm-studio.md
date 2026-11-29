@@ -20,45 +20,93 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: http://localhost:1234
   baseurl_source: declared
   description: Anthropic-compatible messages endpoint.
   name: LM Studio Anthropic Compatibility API
+  phrasing_intents:
+  - id: anthropicMessages
+    intent: Send a message to a local model
+    question: How do I send a prompt to a local model running in LM Studio?
+  phrasing_ops: 1
   slug: lm-studio-anthropic-compatibility-api
 - baseURL: http://localhost:1234
   baseurl_source: declared
   description: Native LM Studio chat inference with generation stats.
   name: LM Studio Chat API
+  phrasing_intents:
+  - id: createChat
+    intent: Run chat inference with a loaded model
+    question: How do I send a chat completion request to a model loaded in LM Studio?
+  phrasing_ops: 1
   slug: lm-studio-chat-api
 - baseURL: http://localhost:1234
   baseurl_source: declared
   description: List, load, unload, and download local models.
   name: LM Studio Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List loaded and downloaded models
+    question: Which models are currently loaded into LM Studio?
+  - id: loadModel
+    intent: Load a model into memory
+    question: How do I load a model into memory for local inference?
+  - id: unloadModel
+    intent: Unload a model from memory
+    question: How do I free memory by unloading a model?
+  - id: downloadModel
+    intent: Download a model from the catalog
+    question: How do I download a model from the Hugging Face catalog?
+  - id: getDownloadStatus
+    intent: Check model download progress
+    question: Is my model download still in progress?
+  phrasing_ops: 5
   slug: lm-studio-models-api
 - baseURL: http://localhost:1234
   baseurl_source: declared
   description: OpenAI-compatible endpoints for reuse of existing OpenAI clients.
   name: LM Studio OpenAI Compatibility API
+  phrasing_intents:
+  - id: openaiListModels
+    intent: List loaded models
+    question: Which models have I loaded into LM Studio?
+  - id: openaiChatCompletions
+    intent: Chat with a loaded model
+    question: How do I send a chat prompt to a model I loaded?
+  - id: openaiCompletions
+    intent: Generate a text completion via OpenAI-compatible endpoint
+    question: How do I ask LM Studio to continue a prompt over the OpenAI /completions endpoint?
+  - id: openaiEmbeddings
+    intent: Create embeddings for text
+    question: How do I turn a piece of text into vector embeddings?
+  - id: openaiResponses
+    intent: Create a chat response with the Responses API
+    question: Can I use the Responses API to generate a chat response?
+  phrasing_ops: 5
   slug: lm-studio-openai-compatibility-api
 artifact_total: 14
 collections:
@@ -75,6 +123,11 @@ collections:
   name: LM Studio Local Server Anthropic Compatibility OpenAI Compatibility API
   slug: open-lm-studio-openai-compatibility-api
 common:
+- group: other
+  href: https://artifacts.apis.io/lm-studio/capabilities/lm-studio-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lm-studio-capability-edges.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -198,6 +251,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/lm-studio-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/lm-studio/terms/lm-studio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lm-studio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lm-studio/privacy/lm-studio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lm-studio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lm-studio/eligibility/lm-studio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lm-studio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lm-studio/data-license/lm-studio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lm-studio-data-license.yml
 created: '2026-07-17'
 description: 'LM Studio is a desktop application for discovering, downloading, and running large language models (Llama, DeepSeek, Phi, Qwen, gpt-oss, and others) locally on macOS, Windows, and Linux. It runs GGUF and MLX models via llama.cpp and Apple''s MLX engine, and ships a local HTTP server that developers can drive from their own apps: a native LM Studio REST API (beta) under /api/v1 with generation stats, model load/unload/download and MCP-via-API, an OpenAI-compatible surface under /v1 (chat/completions, completions, embeddings, models, responses), and an Anthropic-compatible /v1/messages endpoint. It is complemented by Python (lmstudio) and TypeScript (@lmstudio/sdk) SDKs, the MIT-licensed lms command-line tool, headless/daemon operation, LM Link cross-device routing, and MCP host support. Backed by Matrix Partners.'
 image: https://files.lmstudio.ai/bionic/lm-studio-bionic-og.jpg
@@ -206,14 +279,14 @@ modified: '2026-10-06'
 name: LM Studio
 nav: Providers
 network: true
-overview: 'LM Studio publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Anthropic Compatibility API, Chat API, Models API, and 1 more. Tagged areas include Company, Artificial Intelligence, Local LLM, Machine Learning, and Inference.
+overview: 'LM Studio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Anthropic Compatibility API, Chat API, Models API, and 1 more. Tagged areas include Company, Artificial Intelligence, Local LLM, Machine Learning, and Inference.
 
 
   The LM Studio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LM Studio''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, authentication, and 20 more developer resources.'
-random_paper: 14
+  LM Studio''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, authentication, and 25 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -229,9 +302,26 @@ rules:
   slug: lm-studio-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.57
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -239,13 +329,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 11.9
+    contract_quality: 13.5
     developer_ergonomics: 63.7
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 30.1
+    operational_transparency: 4.8
+  previous_composite: 32.6
   provenance:
     conformance: derived
     contracts:
@@ -261,8 +351,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -270,15 +360,15 @@ score:
 screenshot: https://apis.io/screenshots/lm-studio/lm-studio-2026-07-25T225416.png
 security:
 - kind: authentication
-  name: Lm Studio Authentication
+  name: LM Studio Authentication
   slug: lm-studio-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Lm Studio Domain Security
+  name: LM Studio Domain Security
   slug: lm-studio-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Lm Studio Vulnerability Disclosure
+  name: LM Studio Vulnerability Disclosure
   slug: lm-studio-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 2

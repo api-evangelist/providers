@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Gooddata Agentic Access
+  name: GoodData Agentic Access
   operation_count: 30
   slug: gooddata-agentic-access
   summary_line: 30 operations · 16 acting
@@ -194,12 +198,17 @@ common:
   title: ''
   type: Blog
   url: https://www.gooddata.ai/feed.xml
+- group: other
+  href: https://artifacts.apis.io/gooddata/compliance/gooddata-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gooddata-compliance.yml
 created: '2026-06-21'
 description: GoodData is an analytics and business intelligence platform for building and embedding interactive dashboards, metrics, and self-service analytics. GoodData Cloud exposes a full REST API (Entity, Declarative, and Action APIs) for managing workspaces, data sources, the logical data model, metrics, visualizations, dashboards, AFM executions, users, and permissions, authenticated with a Bearer API token.
 finops:
 - has_sources: true
   method: generated
-  name: Gooddata Finops
+  name: GoodData Finops
   primary_unit: ''
   service_category: Analytics
   slug: gooddata-finops
@@ -209,21 +218,21 @@ layout: provider
 name: GoodData
 nav: Providers
 network: true
-overview: 'GoodData publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dashboards API, Data Sources API, Execution API, and 6 more. Tagged areas include Analytics, Business Intelligence, Embedded Analytics, Dashboards, and Data.
+overview: 'GoodData publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Dashboards API, Data Sources API, Execution API, and 6 more. Tagged areas include Analytics, Business Intelligence, Embedded Analytics, Dashboards, and Data.
 
 
   The GoodData catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GoodData''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
+  GoodData''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
 plans:
-- name: Gooddata Plans Pricing
+- name: GoodData Plans Pricing
   plan_count: 3
   slug: gooddata-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Gooddata Rate Limits
+  name: GoodData Rate Limits
   slug: gooddata-rate-limits
 rules:
 - authorship: generated
@@ -240,9 +249,26 @@ rules:
   slug: gooddata-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.44
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -250,13 +276,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 46.7
+    contract_quality: 50.8
     developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 32.4
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 34.4
   provenance:
     agentic_access: derived
     contracts:
@@ -270,8 +296,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -279,19 +305,19 @@ score:
 screenshot: https://apis.io/screenshots/gooddata/gooddata-2026-07-25T220051.png
 security:
 - kind: authentication
-  name: Gooddata Authentication
+  name: GoodData Authentication
   slug: gooddata-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Gooddata Domain Security
+  name: GoodData Domain Security
   slug: gooddata-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Gooddata Vulnerability Disclosure
+  name: GoodData Vulnerability Disclosure
   slug: gooddata-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Gooddata Trust Center
+  name: GoodData Trust Center
   slug: gooddata-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, FedRAMP, GDPR
 slug: gooddata

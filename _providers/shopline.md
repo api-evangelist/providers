@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Versioned REST access to store data (products, orders, customers, inventory, fulfillment, discounts, and more) for SHOPLINE apps.
@@ -189,12 +193,32 @@ common:
   title: ''
   type: DomainSecurity
   url: security/shopline-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/shopline/terms/shopline-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shopline-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shopline/privacy/shopline-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shopline-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/shopline/deprecation/shopline-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/shopline-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shopline/eligibility/shopline-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shopline-eligibility.yml
 created: '2026-07-17'
 description: SHOPLINE is an all-in-one commerce platform that lets merchants sell across online stores, social channels, and offline point-of-sale, serving businesses from budding entrepreneurs to global brands across Australia, China, Hong Kong, Japan, Malaysia, Singapore, Taiwan, the United Kingdom, and the United States. The SHOPLINE Open Platform gives developers a versioned Admin REST API, an Admin GraphQL API, and a Storefront API for building apps, themes, and integrations. Apps authenticate with OAuth 2.0 (Custom and Public apps) or private-app tokens, request granular read_*/write_* access scopes, receive HMAC-signed webhooks, and are built with the SHOPLINE CLI against free development stores.
 finops:
 - has_sources: true
   method: derived
-  name: Shopline Finops
+  name: SHOPLINE Finops
   primary_unit: store
   service_category: ''
   slug: shopline-finops
@@ -211,25 +235,36 @@ overview: 'SHOPLINE is listed with 3 APIs on the [APIs.io](https://apis.io/) net
   The SHOPLINE catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  SHOPLINE''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 22 more developer resources.'
+  SHOPLINE''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 26 more developer resources.'
 plans:
-- name: Shopline Plans Pricing
+- name: SHOPLINE Plans Pricing
   plan_count: 9
   slug: shopline-plans-pricing
-- name: Shopline Price Estimates
+- name: SHOPLINE Price Estimates
   plan_count: 0
   slug: shopline-price-estimates
-random_paper: 2
+random_paper: 8
 scopes:
-- name: Shopline Scopes
+- name: SHOPLINE Scopes
   scope_count: 63
   slug: shopline-scopes
   summary_line: 63 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.5
+  composite: 56.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    base: 55.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.9
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
@@ -237,13 +272,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 76.2
     discoverability: 78.6
-    operational_transparency: 50.0
-  previous_composite: 58.5
+    operational_transparency: 52.4
+  previous_composite: 56.9
   provenance:
     conformance: derived
   regulatory:
@@ -251,9 +286,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -262,11 +297,11 @@ score:
 screenshot: https://apis.io/screenshots/shopline/shopline-2026-08-17T081839.png
 security:
 - kind: authentication
-  name: Shopline Authentication
+  name: SHOPLINE Authentication
   slug: shopline-authentication
   summary_line: oauth2/apiKey · 2 schemes
 - kind: domain-security
-  name: Shopline Domain Security
+  name: SHOPLINE Domain Security
   slug: shopline-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: shopline

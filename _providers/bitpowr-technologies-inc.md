@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
+- acting_count: 17
   human_in_the_loop: 0
-  name: Bitpowr Technologies Inc Agentic Access
+  name: BitPowr Technologies Agentic Access
   operation_count: 55
   slug: bitpowr-technologies-inc-agentic-access
-  summary_line: 55 operations · 19 acting
+  summary_line: 55 operations · 17 acting
 api_count: 1
 apis:
 - baseURL: https://developers.bitpowr.com/api/v1
@@ -248,6 +252,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://bitpowr.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/bitpowr-technologies-inc/terms/bitpowr-technologies-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bitpowr-technologies-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bitpowr-technologies-inc/privacy/bitpowr-technologies-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitpowr-technologies-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bitpowr-technologies-inc/eligibility/bitpowr-technologies-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bitpowr-technologies-inc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bitpowr-technologies-inc/ai-preferences/bitpowr-technologies-inc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bitpowr-technologies-inc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitpowr-technologies-inc/data-license/bitpowr-technologies-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bitpowr-technologies-inc-data-license.yml
 created: '2026-07-17'
 description: BitPowr Technologies is an institutional digital-asset infrastructure provider — often described as "AWS for crypto" — offering wallet-as-a-service, treasury management, tokenization, and compliance (AML / Know-Your-Transaction) tooling for fintechs, exchanges, and payment gateways. The Bitpowr Developer API is a REST API (base https://developers.bitpowr.com/api/v1) that lets businesses create and manage MPC-secured wallets, generate addresses, add assets, move funds, and stream events across 12+ blockchains including Bitcoin, Ethereum, Solana, Tron, Stellar, Litecoin, Bitcoin Cash, and Polygon. It supports test and live environments, page-based pagination, HTTP-429 rate-limit signaling, and a webhook event catalog. Backed by 500 Global.
 image: https://bitpowr.com/static/img/bitpowr_banner.png
@@ -256,14 +285,14 @@ modified: '2026-07-18'
 name: BitPowr Technologies
 nav: Providers
 network: true
-overview: 'BitPowr Technologies publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including BitPowr Technologies, Inc. Account API, BitPowr Technologies, Inc. Address API, BitPowr Technologies, Inc. Assets API, and 7 more. Tagged areas include Company, Cryptocurrency, Blockchain, Digital Assets, and Wallet Infrastructure.
+overview: 'BitPowr Technologies publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including BitPowr Technologies, Inc. Account API, BitPowr Technologies, Inc. Address API, BitPowr Technologies, Inc. Assets API, and 7 more. Tagged areas include Company, Cryptocurrency, Blockchain, Digital Assets, and Wallet Infrastructure.
 
 
   The BitPowr Technologies catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  BitPowr Technologies'' developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, engineering blog, support, and 18 more developer resources.'
-random_paper: 15
+  BitPowr Technologies'' developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, engineering blog, support, and 23 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -279,23 +308,40 @@ rules:
   slug: bitpowr-technologies-inc-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 33.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.0
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 8.1
     developer_ergonomics: 55.4
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 31.4
+    operational_transparency: 16.7
+  previous_composite: 35.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,9 +357,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -321,11 +367,11 @@ score:
 screenshot: https://apis.io/screenshots/bitpowr-technologies-inc/bitpowr-technologies-inc-2026-07-25T203206.png
 security:
 - kind: authentication
-  name: Bitpowr Technologies Inc Authentication
+  name: BitPowr Technologies Authentication
   slug: bitpowr-technologies-inc-authentication
   summary_line: http/apiKey · 2 schemes
 - kind: domain-security
-  name: Bitpowr Technologies Inc Domain Security
+  name: BitPowr Technologies Domain Security
   slug: bitpowr-technologies-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

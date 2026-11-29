@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Biorxiv Agentic Access
+  name: bioRxiv Agentic Access
   operation_count: 9
   slug: biorxiv-agentic-access
   summary_line: 9 operations
@@ -106,6 +110,11 @@ collections:
   name: bioRxiv REST Details Usage API
   slug: open-biorxiv-usage-api
 common:
+- group: other
+  href: https://artifacts.apis.io/biorxiv/capabilities/biorxiv-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/biorxiv-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/biorxiv/plans/plans.yml
   title: ''
@@ -143,6 +152,26 @@ common:
   title: ''
   type: About
   url: https://www.biorxiv.org/about-biorxiv
+- group: commercial
+  href: https://artifacts.apis.io/biorxiv/terms/biorxiv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/biorxiv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/biorxiv/eligibility/biorxiv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/biorxiv-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/biorxiv/ai-preferences/biorxiv-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/biorxiv-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/biorxiv/data-license/biorxiv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/biorxiv-data-license.yml
 created: '2026-06-13'
 description: Cold Spring Harbor Laboratory preprint server for biology providing a REST API for searching and accessing preprint metadata, full text, and category-filtered biological research. The API enables programmatic access to preprint and published article metadata from bioRxiv and medRxiv repositories.
 examples:
@@ -187,7 +216,7 @@ modified: '2026-06-13'
 name: bioRxiv
 nav: Providers
 network: true
-overview: 'bioRxiv publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Details API, Funder API, Pub API, and 4 more. Tagged areas include Biology, Preprints, Research, Open Access, and Life Sciences.
+overview: 'bioRxiv publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Details API, Funder API, Pub API, and 4 more. Tagged areas include Biology, Preprints, Research, Open Access, and Life Sciences.
 
 
   The bioRxiv catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
@@ -195,7 +224,7 @@ plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -214,9 +243,20 @@ rules:
   slug: biorxiv-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 26.3
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 12.1
+      score: 7.0
+      weight: 0.15
+    base: 29.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.33
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 53.3
     catalog_earned_first_party: 0.0
     catalog_gap: 61.8
@@ -224,13 +264,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 23.4
     contract_governance: 9.8
-    contract_quality: 54.1
+    contract_quality: 58.9
     developer_ergonomics: 9.5
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 26.3
+  previous_composite: 28.3
   provenance:
     agentic_access: derived
     contracts:
@@ -243,9 +283,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -254,7 +294,7 @@ score:
 screenshot: https://apis.io/screenshots/biorxiv/biorxiv-2026-06-20T173251.png
 security:
 - kind: domain-security
-  name: Biorxiv Domain Security
+  name: bioRxiv Domain Security
   slug: biorxiv-domain-security
   summary_line: TLSv1.3
 slug: biorxiv

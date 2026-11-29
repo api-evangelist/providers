@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public agent-facing endpoints for built2winweb.com. All read endpoints are anonymous; OAuth optional.
@@ -117,6 +121,26 @@ common:
   title: ''
   type: Website
   url: https://built2winweb.com/
+- group: commercial
+  href: https://artifacts.apis.io/built2winweb-com/terms/built2winweb-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/built2winweb-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/built2winweb-com/privacy/built2winweb-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/built2winweb-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/built2winweb-com/eligibility/built2winweb-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/built2winweb-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/built2winweb-com/data-license/built2winweb-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/built2winweb-com-data-license.yml
 created: '2026-11-03'
 description: BuiltToWinWeb creates custom hand‑coded PHP websites for U.S. small businesses, offering flat‑fee projects with no monthly costs. Their services include SEO‑optimized landing pages in multiple languages, AI‑powered web building tools, and a suite of AI software such as AIWebBuilding and WebAgentScan. Founded by Jacob Campbell, the company emphasizes high performance, achieving Lighthouse scores of 96‑100, and provides full code ownership to clients.
 image: https://built2winweb.com/designer.webp
@@ -128,29 +152,42 @@ network: true
 overview: 'BuiltToWinWeb is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Web Development, AI Tools, Small Business, SEO, and PHP.
 
 
-  BuiltToWinWeb''s developer surface includes signup flow, pricing, engineering blog, and 13 more developer resources.'
+  BuiltToWinWeb''s developer surface includes signup flow, pricing, engineering blog, and 17 more developer resources.'
 plans:
-- name: Built2Winweb Com Plans Pricing
+- name: BuiltToWinWeb Plans Pricing
   plan_count: 9
   slug: built2winweb-com-plans-pricing
-random_paper: 2
+random_paper: 24
 score:
-  band: emerging
-  composite: 20.7
+  band: thin
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 25.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.02
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 67.0
-    operational_transparency: 5.3
+    developer_ergonomics: 2.4
+    discoverability: 85.7
+    operational_transparency: 9.5
+  previous_composite: 28.0
   provenance:
     conformance: derived
   regulatory:
@@ -158,20 +195,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Built2Winweb Com Domain Security
+  name: BuiltToWinWeb Domain Security
   slug: built2winweb-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Built2Winweb Com Vulnerability Disclosure
+  name: BuiltToWinWeb Vulnerability Disclosure
   slug: built2winweb-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: built2winweb-com

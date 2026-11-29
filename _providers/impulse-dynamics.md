@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 214
   human_in_the_loop: 0
@@ -53,6 +57,7 @@ apis:
   slug: impulse-dynamics-com-website-wordpress-rest
 - baseURL: https://impulse-dynamics.com/wp-json/
   baseurl_source: declared
+  conformant_ops: 0
   description: Two Model Context Protocol servers exposed by the WordPress MCP Adapter plugin on the corporate host. Both reject anonymous JSON-RPC with HTTP 401, and the host publishes no RFC 8414 or RFC 9728 metad
   name: Impulse Dynamics MCP API
   slug: impulse-dynamics-mcp-api
@@ -186,6 +191,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/impulse-dynamics-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/impulse-dynamics/terms/impulse-dynamics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/impulse-dynamics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/impulse-dynamics/privacy/impulse-dynamics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/impulse-dynamics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/impulse-dynamics/eligibility/impulse-dynamics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/impulse-dynamics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/impulse-dynamics/ai-preferences/impulse-dynamics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/impulse-dynamics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/impulse-dynamics/data-license/impulse-dynamics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/impulse-dynamics-data-license.yml
 created: '2026-08-23'
 description: 'Impulse Dynamics is a medical-device company that created Cardiac Contractility Modulation (CCM) therapy, delivered by the implantable Optimizer Smart and Optimizer Smart Mini pulse generators for patients with moderate-to-severe chronic heart failure who remain symptomatic despite guideline-directed medical therapy. Incorporated in 1997, with US headquarters in Marlton, New Jersey, the company won the first-ever FDA Breakthrough Device designation and received FDA approval for the Optimizer Smart in March 2019; the device has been CE marked since October 2016 and is now approved in more than 30 countries plus China. Impulse Dynamics operates no developer programme: there is no developer portal, API documentation, API reference, SDK, CLI, sandbox, pricing or sign-up, and nothing clinical or device-related is exposed as an API. It is catalogued here because its corporate website runs a live, anonymous, self-describing WordPress REST API advertising 420 routes across 30 namespaces,
   because that same install exposes two Model Context Protocol servers, and because the company publishes a substantive vulnerability disclosure programme with two PGP-published security contacts covering its medical devices, health software and infrastructure.'
@@ -205,12 +235,12 @@ overview: 'Impulse Dynamics is listed with 2 APIs on the [APIs.io](https://apis.
   The Impulse Dynamics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Impulse Dynamics'' developer surface includes engineering blog, authentication, and 26 more developer resources.'
+  Impulse Dynamics'' developer surface includes engineering blog, authentication, and 31 more developer resources.'
 plans:
 - name: Impulse Dynamics Plans Pricing
   plan_count: 0
   slug: impulse-dynamics-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Impulse Dynamics Rate Limits
@@ -230,23 +260,40 @@ rules:
   slug: impulse-dynamics-rules
 score:
   band: emerging
-  composite: 17.4
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.89
+      facet: regulatory
+      mean: 12.1
+      score: 18.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 22.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.31
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 14.9
     contract_governance: 18.2
-    contract_quality: 17.0
-    developer_ergonomics: 20.8
+    contract_quality: 20.7
+    developer_ergonomics: 25.6
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 18.4
+  previous_composite: 22.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -263,8 +310,8 @@ score:
     regime: Health
     regime_id: health
     score: 18.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.3
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 3
@@ -58,6 +62,14 @@ apis:
   baseurl_source: declared
   description: The balances API from Cash App — 2 operation(s) for balances.
   name: Cash App Balances API
+  phrasing_intents:
+  - id: list-balances
+    intent: List a customer's balances
+    question: What does a customer have in their checking balance right now?
+  - id: retrieve-balance
+    intent: Get a balance by ID
+    question: How do I look up one balance by its ID?
+  phrasing_ops: 2
   slug: cash-app-balances-api
 - baseURL: https://api.cash.app/network/v1
   baseurl_source: declared
@@ -68,9 +80,26 @@ apis:
   baseurl_source: declared
   description: The brands API from Cash App — 2 operation(s) for brands.
   name: Cash App Brands API
+  phrasing_intents:
+  - id: list-brands
+    intent: List network brands
+    question: Which brands are available in the network?
+  - id: create-brand
+    intent: Create a brand with an idempotency key
+    question: How do I create a new brand without worrying about duplicate requests?
+  - id: upsert-brand
+    intent: Create or update a brand
+    question: How do I create a brand I've never listed?
+  - id: retrieve-brand
+    intent: Get a brand by ID
+    question: What details are stored for a specific brand?
+  - id: update-brand
+    intent: Update a brand
+    question: How do I change a brand's details?
+  phrasing_ops: 5
   slug: cash-app-brands-api
-- baseURL: https://api.cash.app/network/v1
-  baseurl_source: declared
+- baseURL: https://api.cash.app/customer-request/v1
+  baseurl_source: contract
   description: The Customer Request API API from Cash App — 0 operation(s) for customer request api.
   name: Cash App Customer Request API
   slug: cash-app-customer-request-api-api
@@ -78,11 +107,54 @@ apis:
   baseurl_source: declared
   description: The customers API from Cash App — 5 operation(s) for customers.
   name: Cash App Customers API
+  phrasing_intents:
+  - id: list-customers
+    intent: List customers who authorized my app
+    question: Which Cash App users have authorized my app to take action on their behalf?
+  - id: retrieve-customer
+    intent: Get a customer's profile
+    question: What profile details are stored for a customer?
+  - id: retrieve-customer-grant
+    intent: Get a customer's grant
+    question: What does a specific customer grant allow my app to do?
+  - id: list-customer-grants
+    intent: List a customer's grants
+    question: Which grants has a customer approved?
+  - id: revoke-customer-grant
+    intent: Revoke a customer's grant
+    question: Can I stop my app from using a grant a customer approved?
+  phrasing_ops: 5
   slug: cash-app-customers-api
 - baseURL: https://api.cash.app/network/v1
   baseurl_source: declared
   description: The disputes API from Cash App — 8 operation(s) for disputes.
   name: Cash App Disputes API
+  phrasing_intents:
+  - id: retrieve-dispute
+    intent: List disputes by date range
+    question: How do I list disputes opened within a date range?
+  - id: receive-dispute
+    intent: Get a dispute by ID
+    question: How do I get the details of one dispute?
+  - id: respond-to-dispute
+    intent: Submit evidence for a dispute
+    question: How do I submit evidence to fight a chargeback?
+  - id: accept-dispute
+    intent: Accept a dispute
+    question: How do I accept a chargeback and lose it?
+  - id: upload-file
+    intent: Upload a file for a dispute
+    question: How do I upload a document as dispute evidence?
+  - id: retrieve-file
+    intent: Get a dispute file by ID
+    question: How do I download a file I uploaded for a dispute?
+  - id: list-disputes
+    intent: List disputes for a merchant
+    question: How do I list all disputes filed against my merchant?
+  - id: getDisputesByDisputeId
+    intent: Get a dispute by ID (legacy)
+    question: How do I fetch a dispute using the older disputes path?
+  phrasing_ops: 15
   slug: cash-app-disputes-api
 - baseURL: https://api.cash.app/network/v1
   baseurl_source: declared
@@ -93,6 +165,23 @@ apis:
   baseurl_source: declared
   description: The merchants API from Cash App — 2 operation(s) for merchants.
   name: Cash App Merchants API
+  phrasing_intents:
+  - id: list-merchants
+    intent: List merchants
+    question: Which merchants have a given reference ID?
+  - id: create-merchant
+    intent: Create a merchant
+    question: How do I create a new merchant with an idempotency key?
+  - id: upsert-merchant
+    intent: Create or update a merchant
+    question: How do I create a merchant if it doesn't exist yet?
+  - id: retrieve-merchant
+    intent: Get a merchant
+    question: How do I look up a merchant by its merchant ID?
+  - id: update-merchant
+    intent: Update a merchant
+    question: How do I change a merchant's details?
+  phrasing_ops: 5
   slug: cash-app-merchants-api
 - baseURL: https://api.cash.app/network/v1
   baseurl_source: declared
@@ -103,76 +192,277 @@ apis:
   baseurl_source: declared
   description: The payments API from Cash App — 6 operation(s) for payments.
   name: Cash App Payments API
+  phrasing_intents:
+  - id: list-payments
+    intent: List payments
+    question: How do I list payments made by a customer?
+  - id: create-payment
+    intent: Create a payment from a customer to a merchant
+    question: How do I charge a customer for a purchase?
+  - id: retrieve-payment
+    intent: Get a payment by ID
+    question: How do I look up one payment by its ID?
+  - id: create-payment-authorization
+    intent: Authorize more funds on a payment
+    question: How do I ask a customer for more money on an existing payment?
+  - id: capture-payment
+    intent: Capture a payment
+    question: How do I collect the money from a customer's payment?
+  - id: void-payment
+    intent: Void an authorized payment
+    question: How do I cancel a payment before it is captured?
+  - id: void-payment-by-idempotency-key
+    intent: Void a payment by its idempotency key
+    question: Can I void a payment using the idempotency key I used to create it?
+  - id: getV2Payments
+    intent: List payments with order details
+    question: How do I list payments along with their order details?
+  phrasing_ops: 18
   slug: cash-app-payments-api
 - baseURL: https://api.cash.app/network/v1
   baseurl_source: declared
   description: The payouts API from Cash App — 2 operation(s) for payouts.
   name: Cash App Payouts API
+  phrasing_intents:
+  - id: list-payouts
+    intent: List payouts to customers
+    question: Which payouts have I sent to a particular customer?
+  - id: create-payout
+    intent: Send a payout to a customer
+    question: How do I send money to a customer's Cash App account?
+  - id: retrieve-payout
+    intent: Get a payout
+    question: What is the status of a payout I sent?
+  phrasing_ops: 3
   slug: cash-app-payouts-api
 - baseURL: https://api.cash.app/network/v1
   baseurl_source: declared
   description: The refunds API from Cash App — 5 operation(s) for refunds.
   name: Cash App Refunds API
+  phrasing_intents:
+  - id: list-refunds
+    intent: List refunds
+    question: Which refunds have been issued to a particular customer?
+  - id: create-refund
+    intent: Issue a refund to a customer
+    question: How do I refund money to a customer who paid me?
+  - id: retrieve-refund
+    intent: Get a refund
+    question: What is the status of a specific refund?
+  - id: capture-refund
+    intent: Finalize a refund
+    question: How do I finalize a refund so it settles?
+  - id: void-refund
+    intent: Void an authorized refund
+    question: How do I cancel a refund that hasn't settled yet?
+  - id: void-refund-by-idempotency-key
+    intent: Void a refund using its idempotency key
+    question: Can I void a refund when I lost its ID but kept the idempotency key?
+  phrasing_ops: 6
   slug: cash-app-refunds-api
-- baseURL: https://api.cash.app/network/v1
-  baseurl_source: declared
+- baseURL: https://api.cash.app/management/v1
+  baseurl_source: contract
   description: The requestChains API from Cash App — 1 operation(s) for requestchains.
   name: Cash App Request Chains API
+  phrasing_intents:
+  - id: create-request-chain
+    intent: Run a sequence of requests as chains
+    question: How do I run several requests in one call, grouped into chains?
+  phrasing_ops: 1
   slug: cash-app-requestchains-api
-- baseURL: https://api.cash.app/network/v1
-  baseurl_source: declared
+- baseURL: https://api.cash.app/customer-request/v1
+  baseurl_source: contract
   description: The requests API from Cash App — 2 operation(s) for requests.
   name: Cash App Requests API
+  phrasing_intents:
+  - id: create-request
+    intent: Request an action on a customer account
+    question: How do I ask Cash App to perform an action on a customer's account?
+  - id: retrieve-request
+    intent: Get a customer account request
+    question: What is the status of a customer account request?
+  - id: update-request
+    intent: Update a pending customer account request
+    question: Can I change a customer account request that is still pending?
+  phrasing_ops: 3
   slug: cash-app-requests-api
-- baseURL: https://api.cash.app/network/v1
-  baseurl_source: declared
+- baseURL: https://api.cash.app/management/v1
+  baseurl_source: contract
   description: The Webhooks API from Cash App — 3 operation(s) for webhooks.
   name: Cash App Webhooks API
+  phrasing_intents:
+  - id: list-webhook-endpoints
+    intent: List webhook endpoints
+    question: Which webhook endpoints are configured for my Cash App account?
+  - id: create-webhook-endpoint
+    intent: Create a webhook endpoint
+    question: How do I start receiving Cash App events at my own endpoint?
+  - id: retrieve-webhook-endpoint
+    intent: Get a webhook endpoint
+    question: What URL and settings does a specific webhook endpoint have?
+  - id: update-webhook-endpoint
+    intent: Update a webhook endpoint
+    question: Can I change the URL of an existing webhook endpoint?
+  - id: delete-webhook-endpoint
+    intent: Delete a webhook endpoint
+    question: How do I stop events being sent to an endpoint I no longer use?
+  - id: list-webhook-events
+    intent: List webhook delivery events
+    question: Which events has a webhook endpoint received, and did they succeed?
+  phrasing_ops: 6
   slug: cash-app-webhooks-api
 - baseURL: https://api.cash.app/network/v1
   baseurl_source: declared
   description: The Billing Agreements API from Cash App — 8 operation(s) for billing agreements.
   name: Cash App Billing Agreements API
+  phrasing_intents:
+  - id: start-billing-agreement-approval
+    intent: Start an approval for a billing agreement
+    question: How do I start the approval process for a new billing agreement?
+  - id: create-billing-agreement
+    intent: Create a billing agreement from an order token
+    question: How do I turn a billing agreement approval token into a billing agreement?
+  - id: alias-billing-agreement
+    intent: Create an alias for a billing agreement
+    question: How do I create a payment schedule widget alias for an old billing agreement?
+  - id: cancel-billing-agreement-alt
+    intent: Cancel a billing agreement by request body
+    question: Is there a request-body version of the billing agreement cancel endpoint?
+  - id: retrieve-billing-agreement-offers
+    intent: Get offers for a billing agreement
+    question: What installment offers are available for a billing agreement?
+  - id: retrieve-billing-agreement
+    intent: Look up a billing agreement by token
+    question: Can I get the details of a billing agreement using its token instead of a path parameter?
+  - id: start-billing-agreement-link
+    intent: Start the headless billing agreement link flow
+    question: How do I start the headless billing agreement link flow for a consumer?
+  - id: get-billing-agreement
+    intent: Get a billing agreement's details
+    question: What are the details of a billing agreement?
+  phrasing_ops: 9
   slug: cash-app-billing-agreements-api
 - baseURL: https://api.cash.app/network/v1
   baseurl_source: declared
   description: The Checkouts API from Cash App — 2 operation(s) for checkouts.
   name: Cash App Checkouts API
+  phrasing_intents:
+  - id: create-checkout-1
+    intent: Create a checkout
+    question: How do I create a checkout for a customer?
+  - id: get-checkout
+    intent: Get an incomplete checkout
+    question: Can I fetch an incomplete checkout by its token?
+  phrasing_ops: 2
   slug: cash-app-checkouts-api
 - baseURL: https://api.cash.app/network/v1
   baseurl_source: declared
   description: The Configuration API from Cash App — 2 operation(s) for configuration.
   name: Cash App Configuration API
+  phrasing_intents:
+  - id: get-configuration
+    intent: Get the merchant's payment limits
+    question: What is the minimum and maximum amount I can charge a customer?
+  - id: get-configuration-mappings
+    intent: Retrieve my Cash App Pay brand ID
+    question: How do I find my Cash App Pay brand ID for setting up Pay on file?
+  phrasing_ops: 2
   slug: cash-app-configuration-api
 - baseURL: https://api.cash.app/network/v1
   baseurl_source: declared
   description: The Grants API from Cash App — 8 operation(s) for grants.
   name: Cash App Grants API
+  phrasing_intents:
+  - id: start-grant-approval
+    intent: Start a new grant approval
+    question: How do I kick off the approval process for a new grant?
+  - id: create-grant
+    intent: Create a grant from an approval token
+    question: How do I turn a grant approval token into an actual grant?
+  - id: get-grant
+    intent: Retrieve a grant by ID
+    question: How do I look up a grant's details from its ID?
+  - id: revoke-grant
+    intent: Revoke a grant
+    question: How do I make a grant unusable so it can't be used anymore?
+  - id: alias-grant
+    intent: Create an alias for a grant
+    question: How do I create an alias for a grant so the payment schedule widget can load it?
+  - id: start-billing-agreement-link
+    intent: Start the headless grant link flow
+    question: How do I start the headless flow for a consumer to approve a grant?
+  - id: retrieve-grant
+    intent: Retrieve a Cash App Pay customer grant
+    question: How do I fetch a Cash App Pay customer grant by the customer's ID?
+  - id: postV2GrantsRevoke
+    intent: Revoke a Cash App Pay customer grant
+    question: How do I revoke a Cash App Pay customer grant by its customer and grant ID?
+  phrasing_ops: 8
   slug: cash-app-grants-api
 - baseURL: https://api.cash.app/network/v1
   baseurl_source: declared
   description: The Orders API from Cash App — 1 operation(s) for orders.
   name: Cash App Orders API
+  phrasing_intents:
+  - id: create-grant
+    intent: Create an order for a grant purchase
+    question: How do I start a purchase of a grant through the on-file process?
+  phrasing_ops: 1
   slug: cash-app-orders-api
 - baseURL: https://api.cash.app/network/v1
   baseurl_source: declared
   description: The Ping API from Cash App — 1 operation(s) for ping.
   name: Cash App Ping API
+  phrasing_intents:
+  - id: ping
+    intent: Check service availability
+    question: Is the Cash App service up and reachable right now?
+  phrasing_ops: 1
   slug: cash-app-ping-api
 - baseURL: https://api.cash.app/network/v1
   baseurl_source: declared
   description: The Recurring Payments API from Cash App — 2 operation(s) for recurring payments.
   name: Cash App Recurring Payments API
+  phrasing_intents:
+  - id: capture-full-recurring-payment
+    intent: Authorize and capture a recurring payment
+    question: Can I charge a recurring payment and capture it in one step?
+  - id: auth
+    intent: Authorize a recurring payment
+    question: Can I authorize a recurring payment without capturing it right away?
+  phrasing_ops: 2
   slug: cash-app-recurring-payments-api
-- baseURL: https://api.cash.app/network/v1
-  baseurl_source: declared
+- baseURL: https://api.cash.app/management/v1
+  baseurl_source: contract
   description: The API Keys API from Cash App — 2 operation(s) for api keys.
   name: Cash App API Keys API
+  phrasing_intents:
+  - id: list-api-keys
+    intent: List my API keys
+    question: Which API keys have I created?
+  - id: create-api-key
+    intent: Create an API key
+    question: How do I get a secret to sign my Pay API requests?
+  - id: retrieve-api-key
+    intent: Get an API key
+    question: What scopes and expiry does a given API key have?
+  - id: delete-api-key
+    intent: Delete an API key
+    question: How do I revoke an API key so it stops working?
+  phrasing_ops: 4
   slug: cash-app-api-keys-api
 - baseURL: https://api.cash.app/network/v1
   baseurl_source: declared
   description: The Fee Plans API from Cash App — 2 operation(s) for fee plans.
   name: Cash App Fee Plans API
+  phrasing_intents:
+  - id: retrieve-fee-plan
+    intent: Get a network fee plan
+    question: What does a specific network fee plan charge?
+  - id: list-fee-plans
+    intent: List network fee plans
+    question: Which network fee plans exist for my client?
+  phrasing_ops: 2
   slug: cash-app-fee-plans-api
 artifact_total: 143
 asyncapis:
@@ -511,6 +801,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/cash-app-payments-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/cash-app/terms/cash-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cash-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cash-app/privacy/cash-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cash-app-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/cash-app/deprecation/cash-app-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/cash-app-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cash-app/eligibility/cash-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cash-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cash-app/ai-preferences/cash-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cash-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cash-app/data-license/cash-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cash-app-data-license.yml
 created: '2026-07-23'
 description: Cash App is a consumer mobile-first financial services platform operated by Block, Inc. (formerly Square, Inc.), a publicly traded company. Cash App is not itself a chartered bank; its banking, card, and lending features are delivered through partner institutions (deposit accounts and the Cash App Card are issued by partner banks, historically Sutton Bank and Lincoln Savings Bank; brokerage and bitcoin services run through Block subsidiaries). Its public developer surface is a merchant/PSP payment-acceptance product, not a consumer-permissioned data-access API - Cash App Pay lets partners and payment service providers charge customers directly from their Cash App balance or linked funding source, and the Afterpay (Cash App Afterpay) buy-now-pay-later product is offered through the same portal. Block runs a real, public first-party developer portal at developers.cash.app (built on Fern) that publishes downloadable OpenAPI 3.1 specifications for the Cash App Pay Partner API (Customer
   Request, Network, and Management APIs on api.cash.app) and the Afterpay Global API (on global-api.afterpay.com). Consumer-side account data is reached by third parties through aggregators (e.g. Plaid) rather than a first-party FDX data-access API; no FDX participation or CFPB Section 1033 data-rights posture is documented in the developer portal.
@@ -770,18 +1090,18 @@ modified: '2026-10-06'
 name: Cash App
 nav: Providers
 network: true
-overview: 'Cash App publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Add Cash App Pay To Your Site API, Balances API, Billing Agreements (Deprecated) API, and 22 more. Tagged areas include Financial Services, Payments, United States, Fintech, and Neobank.
+overview: 'Cash App publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Add Cash App Pay To Your Site API, Balances API, Billing Agreements (Deprecated) API, and 22 more. Tagged areas include Financial Services, Payments, United States, Fintech, and Neobank.
 
 
   The Cash App catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Cash App''s developer surface includes engineering blog, API reference, authentication, documentation, support, getting-started guide, signup flow, and 48 more developer resources.'
+  Cash App''s developer surface includes engineering blog, API reference, authentication, documentation, support, getting-started guide, signup flow, and 54 more developer resources.'
 plans:
 - name: Cash App Plans Pricing
   plan_count: 0
   slug: cash-app-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Cash App Rate Limits
@@ -806,22 +1126,39 @@ scopes:
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 64.8
+  composite: 65.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.11
+      facet: regulatory
+      mean: 19.5
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 61.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.65
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 70.6
+    contract_quality: 72.2
     developer_ergonomics: 78.0
-    discoverability: 80.8
-    operational_transparency: 60.5
+    discoverability: 81.7
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -829,7 +1166,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 65.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -846,12 +1189,12 @@ score:
     regime: Payments
     regime_id: payments
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/cash-app/cash-app-2026-07-25T204719.png
 security:
 - kind: authentication

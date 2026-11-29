@@ -9,8 +9,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +18,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-06'
+  score: 44.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://sendhq.cc/api/v1
@@ -121,6 +124,21 @@ common:
   title: ''
   type: Support
   url: https://sendhq.cc/contact
+- group: commercial
+  href: https://artifacts.apis.io/sendhq/terms/sendhq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sendhq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sendhq/privacy/sendhq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sendhq-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/sendhq/data-license/sendhq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sendhq-data-license.yml
 created: '2026-08-24'
 description: SendHQ is a transactional email API for product teams and AI agents — verified-domain sending, inbound email, hosted templates, drafts and attachments, delivery events, suppressions and workspace-scoped API keys, with a web dashboard at app.sendhq.cc. The public contract is an OpenAPI 3.1 document of 32 paths and 47 operations served from sendhq.cc/api/v1, authenticated with a bearer token or a session cookie. The largest operation groups are hosted templates, drafts and attachments, emails and threads, account and billing, domains, inbound email and deliverability. The company markets the product explicitly at coding agents.
 layout: provider
@@ -132,13 +150,13 @@ modified: '2026-10-06'
 name: SendHQ
 nav: Providers
 network: true
-overview: 'SendHQ publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account and billing API, Deliverability API, Domains API, and 4 more. Tagged areas include Email API, Transactional Email, Inbound Email, and Deliverability.
+overview: 'SendHQ publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account and billing API, Deliverability API, Domains API, and 4 more. Tagged areas include Email API, Transactional Email, Inbound Email, and Deliverability.
 
 
   The SendHQ catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SendHQ''s developer surface includes developer console, tooling, support, and 8 more developer resources.'
+  SendHQ''s developer surface includes developer console, tooling, support, and 11 more developer resources.'
 random_paper: 19
 rules:
 - authorship: generated
@@ -155,9 +173,26 @@ rules:
   slug: sendhq-rules
 score:
   band: thin
-  composite: 31.7
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.71
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 34.5
     catalog_earned_first_party: 0.0
     catalog_gap: 80.5
@@ -165,13 +200,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 51.1
+    contract_quality: 57.7
     developer_ergonomics: 42.9
     discoverability: 63.3
     operational_transparency: 0.0
-  previous_composite: 31.7
+  previous_composite: 34.7
   provenance:
     contracts:
       callable: 100.0
@@ -185,8 +220,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

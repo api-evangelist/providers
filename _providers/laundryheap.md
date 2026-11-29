@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Laundryheap's primary product API. A single GraphQL endpoint serving the consumer web and mobile apps, covering ordering, recurring orders, addresses, timeslots, services, hotels, subscriptions, bundl
@@ -170,6 +174,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/laundryheap/terms/laundryheap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/laundryheap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/laundryheap/privacy/laundryheap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/laundryheap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/laundryheap/eligibility/laundryheap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/laundryheap-eligibility.yml
 created: '2026-08-23'
 description: Laundryheap is a London-founded on-demand laundry and dry-cleaning company that collects, cleans and returns clothing within 24 hours, operating across the United Kingdom, United States, Ireland, the Netherlands, Sweden, Denmark, the UAE, Qatar, Kuwait, Bahrain and Singapore. It serves consumers directly through iOS, Android and web apps, and businesses through hotel-affiliate, commercial laundry and dry-cleaning partner programmes. Laundryheap operates no developer portal and publishes no API documentation, but it does run a real, live, standards-clean OAuth 2.0 and OpenID Connect authorization server on its own root host — complete with PKCE, token introspection, token revocation and open dynamic client registration — advertising an `orders.create` scope, alongside a production GraphQL API of 69 fields and a small unauthenticated JSON endpoint that returns its service catalogue. The API surface is real and substantial; what is missing is any documentation of it.
 image: https://prod-cdn.laundryheap.com/images/static/og_image.jpg
@@ -181,12 +200,12 @@ network: true
 overview: 'Laundryheap is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Laundry, Dry Cleaning, On-Demand Services, and Logistics.
 
 
-  Laundryheap''s developer surface includes pricing, support, engineering blog, signup flow, authentication, code examples, and 19 more developer resources.'
+  Laundryheap''s developer surface includes pricing, support, engineering blog, signup flow, authentication, code examples, and 22 more developer resources.'
 plans:
 - name: Laundryheap Plans Pricing
   plan_count: 0
   slug: laundryheap-plans-pricing
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Laundryheap Rate Limits
@@ -198,9 +217,20 @@ scopes:
   summary_line: 2 scopes
 score:
   band: emerging
-  composite: 24.6
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 23.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.29
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -208,13 +238,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 20.8
     discoverability: 71.4
-    operational_transparency: 2.6
-  previous_composite: 24.6
+    operational_transparency: 4.8
+  previous_composite: 25.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -224,9 +254,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

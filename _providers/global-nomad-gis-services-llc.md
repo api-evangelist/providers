@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -76,10 +80,21 @@ name: Global Nomad GIS Services, LLC
 nav: Providers
 network: true
 overview: Global Nomad GIS Services, LLC is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, GIS, Consulting, Spatial Data, and Walnut Creek.
-random_paper: 6
+random_paper: 4
 score:
   band: minimal
-  composite: 3.4
+  composite: 2.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.56
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -106,7 +121,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 3.4
+  previous_composite: 2.6
   provenance:
     mcp: derived
   regulatory:
@@ -114,9 +129,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -125,7 +140,7 @@ score:
 screenshot: https://apis.io/screenshots/global-nomad-gis-services-llc/global-nomad-gis-services-llc-2026-11-03T132844.png
 security:
 - kind: domain-security
-  name: Global Nomad Gis Services Llc Domain Security
+  name: Global Nomad GIS Services, LLC Domain Security
   slug: global-nomad-gis-services-llc-domain-security
   summary_line: TLSv1.3
 slug: global-nomad-gis-services-llc

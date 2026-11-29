@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Vymo's enterprise platform API, used by banks, insurers and asset managers to push leads into Vymo, sync users and hierarchies, read activity and engagement records, and connect Vymo to CRM and core s
@@ -98,6 +102,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://vymo.com/privacy/
+- group: other
+  href: https://artifacts.apis.io/vymo/privacy/vymo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vymo-privacy-policy.yml
 coverage:
   checked: '2026-08-13'
   detail: Vymo's API reference is hosted on a private Read the Docs Business site at docs.getvymo.com, which serves anonymous requests a "Log in to view this documentation" page and 302s them to app.readthedocs.com/accounts/login/, while the API host app.lms.getvymo.com returns {"authentication_error":"unauthorized"} on every path.
@@ -124,21 +133,32 @@ network: true
 overview: 'Vymo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sales Tech, Sales Engagement, Financial Services, and Insurance.
 
 
-  Vymo''s developer surface includes engineering blog, support, and 10 more developer resources.'
+  Vymo''s developer surface includes engineering blog, support, and 11 more developer resources.'
 plans:
 - name: Vymo Plans Pricing
   plan_count: 0
   slug: vymo-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Vymo Rate Limits
   slug: vymo-rate-limits
 score:
   band: minimal
-  composite: 6.2
+  composite: 6.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.49
+      facet: regulatory
+      mean: 16.6
+      score: 0.0
+      weight: 0.15
+    base: 9.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.56
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -146,12 +166,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -159,15 +179,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 6.2
+  previous_composite: 6.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 5.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

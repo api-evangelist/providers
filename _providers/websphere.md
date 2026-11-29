@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 8
-  name: Websphere Agentic Access
+  name: IBM WebSphere Agentic Access
   operation_count: 154
   slug: websphere-agentic-access
   summary_line: 154 operations · 67 acting · 8 human-in-the-loop
@@ -549,6 +553,31 @@ common:
   title: ''
   type: SDKs
   url: https://github.com/WASdev/sample.batch.bonuspayout
+- group: commercial
+  href: https://artifacts.apis.io/websphere/terms/websphere-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/websphere-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/websphere/privacy/websphere-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/websphere-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/websphere/eligibility/websphere-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/websphere-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/websphere/ai-preferences/websphere-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/websphere-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/websphere/data-license/websphere-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/websphere-data-license.yml
 created: '2024-01-15'
 description: IBM WebSphere is a family of enterprise software products that provide middleware and application server capabilities for building, deploying, and managing enterprise applications.
 examples:
@@ -571,553 +600,553 @@ examples:
   name: Open Libertys Server Config Example
   slug: open-libertys-server-config-example
 - key_count: 6
-  name: Websphere Addclustermember Example
+  name: IBM WebSphere Addclustermember Example
   slug: websphere-addclustermember-example
 - key_count: 6
-  name: Websphere Admin Rest Application Example
+  name: IBM WebSphere Admin Rest Application Example
   slug: websphere-admin-rest-application-example
 - key_count: 3
-  name: Websphere Admin Rest Application Status Example
+  name: IBM WebSphere Admin Rest Application Status Example
   slug: websphere-admin-rest-application-status-example
 - key_count: 4
-  name: Websphere Admin Rest Cluster Example
+  name: IBM WebSphere Admin Rest Cluster Example
   slug: websphere-admin-rest-cluster-example
 - key_count: 5
-  name: Websphere Admin Rest Cluster Status Example
+  name: IBM WebSphere Admin Rest Cluster Status Example
   slug: websphere-admin-rest-cluster-status-example
 - key_count: 5
-  name: Websphere Admin Rest Config Resource Example
+  name: IBM WebSphere Admin Rest Config Resource Example
   slug: websphere-admin-rest-config-resource-example
 - key_count: 6
-  name: Websphere Admin Rest Data Source Example
+  name: IBM WebSphere Admin Rest Data Source Example
   slug: websphere-admin-rest-data-source-example
 - key_count: 3
-  name: Websphere Admin Rest Error Example
+  name: IBM WebSphere Admin Rest Error Example
   slug: websphere-admin-rest-error-example
 - key_count: 4
-  name: Websphere Admin Rest Health Status Example
+  name: IBM WebSphere Admin Rest Health Status Example
   slug: websphere-admin-rest-health-status-example
 - key_count: 5
-  name: Websphere Admin Rest Node Example
+  name: IBM WebSphere Admin Rest Node Example
   slug: websphere-admin-rest-node-example
 - key_count: 3
-  name: Websphere Admin Rest Performance Data Example
+  name: IBM WebSphere Admin Rest Performance Data Example
   slug: websphere-admin-rest-performance-data-example
 - key_count: 3
-  name: Websphere Admin Rest Resource Type Example
+  name: IBM WebSphere Admin Rest Resource Type Example
   slug: websphere-admin-rest-resource-type-example
 - key_count: 4
-  name: Websphere Admin Rest Security Role Example
+  name: IBM WebSphere Admin Rest Security Role Example
   slug: websphere-admin-rest-security-role-example
 - key_count: 7
-  name: Websphere Admin Rest Server Example
+  name: IBM WebSphere Admin Rest Server Example
   slug: websphere-admin-rest-server-example
 - key_count: 3
-  name: Websphere Admin Rest Server Status Example
+  name: IBM WebSphere Admin Rest Server Status Example
   slug: websphere-admin-rest-server-status-example
 - key_count: 4
-  name: Websphere Admin Rest User Example
+  name: IBM WebSphere Admin Rest User Example
   slug: websphere-admin-rest-user-example
 - key_count: 6
-  name: Websphere Applyfix Example
+  name: IBM WebSphere Applyfix Example
   slug: websphere-applyfix-example
 - key_count: 5
-  name: Websphere Automation Rest Compliance Report Example
+  name: IBM WebSphere Automation Rest Compliance Report Example
   slug: websphere-automation-rest-compliance-report-example
 - key_count: 2
-  name: Websphere Automation Rest Error Example
+  name: IBM WebSphere Automation Rest Error Example
   slug: websphere-automation-rest-error-example
 - key_count: 9
-  name: Websphere Automation Rest Fix Example
+  name: IBM WebSphere Automation Rest Fix Example
   slug: websphere-automation-rest-fix-example
 - key_count: 11
-  name: Websphere Automation Rest Managed Server Example
+  name: IBM WebSphere Automation Rest Managed Server Example
   slug: websphere-automation-rest-managed-server-example
 - key_count: 8
-  name: Websphere Automation Rest Notification Example
+  name: IBM WebSphere Automation Rest Notification Example
   slug: websphere-automation-rest-notification-example
 - key_count: 7
-  name: Websphere Automation Rest Overall Health Example
+  name: IBM WebSphere Automation Rest Overall Health Example
   slug: websphere-automation-rest-overall-health-example
 - key_count: 9
-  name: Websphere Automation Rest Server Health Example
+  name: IBM WebSphere Automation Rest Server Health Example
   slug: websphere-automation-rest-server-health-example
 - key_count: 10
-  name: Websphere Automation Rest Vulnerability Example
+  name: IBM WebSphere Automation Rest Vulnerability Example
   slug: websphere-automation-rest-vulnerability-example
 - key_count: 6
-  name: Websphere Browsemessages Example
+  name: IBM WebSphere Browsemessages Example
   slug: websphere-browsemessages-example
 - key_count: 6
-  name: Websphere Createchannel Example
+  name: IBM WebSphere Createchannel Example
   slug: websphere-createchannel-example
 - key_count: 6
-  name: Websphere Createcluster Example
+  name: IBM WebSphere Createcluster Example
   slug: websphere-createcluster-example
 - key_count: 6
-  name: Websphere Createconfigelement Example
+  name: IBM WebSphere Createconfigelement Example
   slug: websphere-createconfigelement-example
 - key_count: 6
-  name: Websphere Createconfigresource Example
+  name: IBM WebSphere Createconfigresource Example
   slug: websphere-createconfigresource-example
 - key_count: 6
-  name: Websphere Createjavadump Example
+  name: IBM WebSphere Createjavadump Example
   slug: websphere-createjavadump-example
 - key_count: 6
-  name: Websphere Createnotificationsubscription Example
+  name: IBM WebSphere Createnotificationsubscription Example
   slug: websphere-createnotificationsubscription-example
 - key_count: 6
-  name: Websphere Createqueue Example
+  name: IBM WebSphere Createqueue Example
   slug: websphere-createqueue-example
 - key_count: 6
-  name: Websphere Createscalingpolicy Example
+  name: IBM WebSphere Createscalingpolicy Example
   slug: websphere-createscalingpolicy-example
 - key_count: 6
-  name: Websphere Createserverdump Example
+  name: IBM WebSphere Createserverdump Example
   slug: websphere-createserverdump-example
 - key_count: 6
-  name: Websphere Createsharedconfig Example
+  name: IBM WebSphere Createsharedconfig Example
   slug: websphere-createsharedconfig-example
 - key_count: 6
-  name: Websphere Createtopic Example
+  name: IBM WebSphere Createtopic Example
   slug: websphere-createtopic-example
 - key_count: 6
-  name: Websphere Deployapplication Example
+  name: IBM WebSphere Deployapplication Example
   slug: websphere-deployapplication-example
 - key_count: 6
-  name: Websphere Downloadfile Example
+  name: IBM WebSphere Downloadfile Example
   slug: websphere-downloadfile-example
 - key_count: 6
-  name: Websphere Getallmetrics Example
+  name: IBM WebSphere Getallmetrics Example
   slug: websphere-getallmetrics-example
 - key_count: 6
-  name: Websphere Getapiexplorer Example
+  name: IBM WebSphere Getapiexplorer Example
   slug: websphere-getapiexplorer-example
 - key_count: 6
-  name: Websphere Getapplication Example
+  name: IBM WebSphere Getapplication Example
   slug: websphere-getapplication-example
 - key_count: 6
-  name: Websphere Getapplicationmetrics Example
+  name: IBM WebSphere Getapplicationmetrics Example
   slug: websphere-getapplicationmetrics-example
 - key_count: 6
-  name: Websphere Getbasemetrics Example
+  name: IBM WebSphere Getbasemetrics Example
   slug: websphere-getbasemetrics-example
 - key_count: 6
-  name: Websphere Getbatchjobexecution Example
+  name: IBM WebSphere Getbatchjobexecution Example
   slug: websphere-getbatchjobexecution-example
 - key_count: 6
-  name: Websphere Getbatchjobinstance Example
+  name: IBM WebSphere Getbatchjobinstance Example
   slug: websphere-getbatchjobinstance-example
 - key_count: 6
-  name: Websphere Getchannel Example
+  name: IBM WebSphere Getchannel Example
   slug: websphere-getchannel-example
 - key_count: 6
-  name: Websphere Getcluster Example
+  name: IBM WebSphere Getcluster Example
   slug: websphere-getcluster-example
 - key_count: 6
-  name: Websphere Getcompliancereport Example
+  name: IBM WebSphere Getcompliancereport Example
   slug: websphere-getcompliancereport-example
 - key_count: 6
-  name: Websphere Getconfigelement Example
+  name: IBM WebSphere Getconfigelement Example
   slug: websphere-getconfigelement-example
 - key_count: 6
-  name: Websphere Getconfigelementbyid Example
+  name: IBM WebSphere Getconfigelementbyid Example
   slug: websphere-getconfigelementbyid-example
 - key_count: 6
-  name: Websphere Getconfigresource Example
+  name: IBM WebSphere Getconfigresource Example
   slug: websphere-getconfigresource-example
 - key_count: 6
-  name: Websphere Getconfigresources Example
+  name: IBM WebSphere Getconfigresources Example
   slug: websphere-getconfigresources-example
 - key_count: 6
-  name: Websphere Getcontrollerinfo Example
+  name: IBM WebSphere Getcontrollerinfo Example
   slug: websphere-getcontrollerinfo-example
 - key_count: 6
-  name: Websphere Getdatasource Example
+  name: IBM WebSphere Getdatasource Example
   slug: websphere-getdatasource-example
 - key_count: 6
-  name: Websphere Getfeature Example
+  name: IBM WebSphere Getfeature Example
   slug: websphere-getfeature-example
 - key_count: 6
-  name: Websphere Getfix Example
+  name: IBM WebSphere Getfix Example
   slug: websphere-getfix-example
 - key_count: 6
-  name: Websphere Gethealth Example
+  name: IBM WebSphere Gethealth Example
   slug: websphere-gethealth-example
 - key_count: 6
-  name: Websphere Gethealthstatus Example
+  name: IBM WebSphere Gethealthstatus Example
   slug: websphere-gethealthstatus-example
 - key_count: 6
-  name: Websphere Gethost Example
+  name: IBM WebSphere Gethost Example
   slug: websphere-gethost-example
 - key_count: 6
-  name: Websphere Getliveness Example
+  name: IBM WebSphere Getliveness Example
   slug: websphere-getliveness-example
 - key_count: 6
-  name: Websphere Getlogconfig Example
+  name: IBM WebSphere Getlogconfig Example
   slug: websphere-getlogconfig-example
 - key_count: 6
-  name: Websphere Getlogmessages Example
+  name: IBM WebSphere Getlogmessages Example
   slug: websphere-getlogmessages-example
 - key_count: 6
-  name: Websphere Getmanagedserver Example
+  name: IBM WebSphere Getmanagedserver Example
   slug: websphere-getmanagedserver-example
 - key_count: 6
-  name: Websphere Getmbeanattribute Example
+  name: IBM WebSphere Getmbeanattribute Example
   slug: websphere-getmbeanattribute-example
 - key_count: 6
-  name: Websphere Getmbeanattributes Example
+  name: IBM WebSphere Getmbeanattributes Example
   slug: websphere-getmbeanattributes-example
 - key_count: 6
-  name: Websphere Getmbeaninfo Example
+  name: IBM WebSphere Getmbeaninfo Example
   slug: websphere-getmbeaninfo-example
 - key_count: 6
-  name: Websphere Getmember Example
+  name: IBM WebSphere Getmember Example
   slug: websphere-getmember-example
 - key_count: 6
-  name: Websphere Getmetrics Example
+  name: IBM WebSphere Getmetrics Example
   slug: websphere-getmetrics-example
 - key_count: 6
-  name: Websphere Getnode Example
+  name: IBM WebSphere Getnode Example
   slug: websphere-getnode-example
 - key_count: 6
-  name: Websphere Getnotifications Example
+  name: IBM WebSphere Getnotifications Example
   slug: websphere-getnotifications-example
 - key_count: 6
-  name: Websphere Getopenapidocument Example
+  name: IBM WebSphere Getopenapidocument Example
   slug: websphere-getopenapidocument-example
 - key_count: 6
-  name: Websphere Getopenapiui Example
+  name: IBM WebSphere Getopenapiui Example
   slug: websphere-getopenapiui-example
 - key_count: 6
-  name: Websphere Getoverallhealth Example
+  name: IBM WebSphere Getoverallhealth Example
   slug: websphere-getoverallhealth-example
 - key_count: 6
-  name: Websphere Getperformancedata Example
+  name: IBM WebSphere Getperformancedata Example
   slug: websphere-getperformancedata-example
 - key_count: 6
-  name: Websphere Getqueue Example
+  name: IBM WebSphere Getqueue Example
   slug: websphere-getqueue-example
 - key_count: 6
-  name: Websphere Getqueuemanager Example
+  name: IBM WebSphere Getqueuemanager Example
   slug: websphere-getqueuemanager-example
 - key_count: 6
-  name: Websphere Getreadiness Example
+  name: IBM WebSphere Getreadiness Example
   slug: websphere-getreadiness-example
 - key_count: 6
-  name: Websphere Getscalingpolicy Example
+  name: IBM WebSphere Getscalingpolicy Example
   slug: websphere-getscalingpolicy-example
 - key_count: 6
-  name: Websphere Getserver Example
+  name: IBM WebSphere Getserver Example
   slug: websphere-getserver-example
 - key_count: 6
-  name: Websphere Getserverconfig Example
+  name: IBM WebSphere Getserverconfig Example
   slug: websphere-getserverconfig-example
 - key_count: 6
-  name: Websphere Getserverhealth Example
+  name: IBM WebSphere Getserverhealth Example
   slug: websphere-getserverhealth-example
 - key_count: 6
-  name: Websphere Getserverinfo Example
+  name: IBM WebSphere Getserverinfo Example
   slug: websphere-getserverinfo-example
 - key_count: 6
-  name: Websphere Getstarted Example
+  name: IBM WebSphere Getstarted Example
   slug: websphere-getstarted-example
 - key_count: 6
-  name: Websphere Getsubscription Example
+  name: IBM WebSphere Getsubscription Example
   slug: websphere-getsubscription-example
 - key_count: 6
-  name: Websphere Gettopic Example
+  name: IBM WebSphere Gettopic Example
   slug: websphere-gettopic-example
 - key_count: 6
-  name: Websphere Getvendormetrics Example
+  name: IBM WebSphere Getvendormetrics Example
   slug: websphere-getvendormetrics-example
 - key_count: 6
-  name: Websphere Getvulnerability Example
+  name: IBM WebSphere Getvulnerability Example
   slug: websphere-getvulnerability-example
 - key_count: 6
-  name: Websphere Invokembeanoperation Example
+  name: IBM WebSphere Invokembeanoperation Example
   slug: websphere-invokembeanoperation-example
 - key_count: 2
-  name: Websphere Liberty Admin Rest Config Element Example
+  name: IBM WebSphere Liberty Admin Rest Config Element Example
   slug: websphere-liberty-admin-rest-config-element-example
 - key_count: 3
-  name: Websphere Liberty Admin Rest Error Example
+  name: IBM WebSphere Liberty Admin Rest Error Example
   slug: websphere-liberty-admin-rest-error-example
 - key_count: 6
-  name: Websphere Liberty Admin Rest Feature Example
+  name: IBM WebSphere Liberty Admin Rest Feature Example
   slug: websphere-liberty-admin-rest-feature-example
 - key_count: 2
-  name: Websphere Liberty Admin Rest Health Check Example
+  name: IBM WebSphere Liberty Admin Rest Health Check Example
   slug: websphere-liberty-admin-rest-health-check-example
 - key_count: 6
-  name: Websphere Liberty Admin Rest Liberty Application Example
+  name: IBM WebSphere Liberty Admin Rest Liberty Application Example
   slug: websphere-liberty-admin-rest-liberty-application-example
 - key_count: 3
-  name: Websphere Liberty Admin Rest Liberty Application Status Example
+  name: IBM WebSphere Liberty Admin Rest Liberty Application Status Example
   slug: websphere-liberty-admin-rest-liberty-application-status-example
 - key_count: 9
-  name: Websphere Liberty Admin Rest Liberty Server Example
+  name: IBM WebSphere Liberty Admin Rest Liberty Server Example
   slug: websphere-liberty-admin-rest-liberty-server-example
 - key_count: 6
-  name: Websphere Liberty Admin Rest Log Message Example
+  name: IBM WebSphere Liberty Admin Rest Log Message Example
   slug: websphere-liberty-admin-rest-log-message-example
 - key_count: 7
-  name: Websphere Liberty Admin Rest Logging Config Example
+  name: IBM WebSphere Liberty Admin Rest Logging Config Example
   slug: websphere-liberty-admin-rest-logging-config-example
 - key_count: 2
-  name: Websphere Liberty Admin Rest Metrics Example
+  name: IBM WebSphere Liberty Admin Rest Metrics Example
   slug: websphere-liberty-admin-rest-metrics-example
 - key_count: 4
-  name: Websphere Liberty Admin Rest Server Config Example
+  name: IBM WebSphere Liberty Admin Rest Server Config Example
   slug: websphere-liberty-admin-rest-server-config-example
 - key_count: 4
-  name: Websphere Liberty Collective Controller Rest Cluster Status Example
+  name: IBM WebSphere Liberty Collective Controller Rest Cluster Status Example
   slug: websphere-liberty-collective-controller-rest-cluster-status-example
 - key_count: 5
-  name: Websphere Liberty Collective Controller Rest Collective Cluster Example
+  name: IBM WebSphere Liberty Collective Controller Rest Collective Cluster Example
   slug: websphere-liberty-collective-controller-rest-collective-cluster-example
 - key_count: 8
-  name: Websphere Liberty Collective Controller Rest Collective Member Example
+  name: IBM WebSphere Liberty Collective Controller Rest Collective Member Example
   slug: websphere-liberty-collective-controller-rest-collective-member-example
 - key_count: 7
-  name: Websphere Liberty Collective Controller Rest Controller Info Example
+  name: IBM WebSphere Liberty Collective Controller Rest Controller Info Example
   slug: websphere-liberty-collective-controller-rest-controller-info-example
 - key_count: 2
-  name: Websphere Liberty Collective Controller Rest Error Example
+  name: IBM WebSphere Liberty Collective Controller Rest Error Example
   slug: websphere-liberty-collective-controller-rest-error-example
 - key_count: 5
-  name: Websphere Liberty Collective Controller Rest Host Example
+  name: IBM WebSphere Liberty Collective Controller Rest Host Example
   slug: websphere-liberty-collective-controller-rest-host-example
 - key_count: 3
-  name: Websphere Liberty Collective Controller Rest Member Status Example
+  name: IBM WebSphere Liberty Collective Controller Rest Member Status Example
   slug: websphere-liberty-collective-controller-rest-member-status-example
 - key_count: 8
-  name: Websphere Liberty Collective Controller Rest Scaling Policy Example
+  name: IBM WebSphere Liberty Collective Controller Rest Scaling Policy Example
   slug: websphere-liberty-collective-controller-rest-scaling-policy-example
 - key_count: 4
-  name: Websphere Liberty Collective Controller Rest Shared Config Example
+  name: IBM WebSphere Liberty Collective Controller Rest Shared Config Example
   slug: websphere-liberty-collective-controller-rest-shared-config-example
 - key_count: 3
-  name: Websphere Liberty Rest Connector Attribute Value Example
+  name: IBM WebSphere Liberty Rest Connector Attribute Value Example
   slug: websphere-liberty-rest-connector-attribute-value-example
 - key_count: 2
-  name: Websphere Liberty Rest Connector Error Example
+  name: IBM WebSphere Liberty Rest Connector Error Example
   slug: websphere-liberty-rest-connector-error-example
 - key_count: 6
-  name: Websphere Liberty Rest Connector M Bean Detail Example
+  name: IBM WebSphere Liberty Rest Connector M Bean Detail Example
   slug: websphere-liberty-rest-connector-m-bean-detail-example
 - key_count: 4
-  name: Websphere Liberty Rest Connector M Bean Info Example
+  name: IBM WebSphere Liberty Rest Connector M Bean Info Example
   slug: websphere-liberty-rest-connector-m-bean-info-example
 - key_count: 6
-  name: Websphere Liberty Rest Connector Notification Example
+  name: IBM WebSphere Liberty Rest Connector Notification Example
   slug: websphere-liberty-rest-connector-notification-example
 - key_count: 4
-  name: Websphere Liberty Rest Connector Notification Subscription Example
+  name: IBM WebSphere Liberty Rest Connector Notification Subscription Example
   slug: websphere-liberty-rest-connector-notification-subscription-example
 - key_count: 6
-  name: Websphere Listapplications Example
+  name: IBM WebSphere Listapplications Example
   slug: websphere-listapplications-example
 - key_count: 6
-  name: Websphere Listbatchjobexecutions Example
+  name: IBM WebSphere Listbatchjobexecutions Example
   slug: websphere-listbatchjobexecutions-example
 - key_count: 6
-  name: Websphere Listbatchjobinstances Example
+  name: IBM WebSphere Listbatchjobinstances Example
   slug: websphere-listbatchjobinstances-example
 - key_count: 6
-  name: Websphere Listchannels Example
+  name: IBM WebSphere Listchannels Example
   slug: websphere-listchannels-example
 - key_count: 6
-  name: Websphere Listclustermembers Example
+  name: IBM WebSphere Listclustermembers Example
   slug: websphere-listclustermembers-example
 - key_count: 6
-  name: Websphere Listclusters Example
+  name: IBM WebSphere Listclusters Example
   slug: websphere-listclusters-example
 - key_count: 6
-  name: Websphere Listcompliancereports Example
+  name: IBM WebSphere Listcompliancereports Example
   slug: websphere-listcompliancereports-example
 - key_count: 6
-  name: Websphere Listconfigresources Example
+  name: IBM WebSphere Listconfigresources Example
   slug: websphere-listconfigresources-example
 - key_count: 6
-  name: Websphere Listdatasources Example
+  name: IBM WebSphere Listdatasources Example
   slug: websphere-listdatasources-example
 - key_count: 6
-  name: Websphere Listfeatures Example
+  name: IBM WebSphere Listfeatures Example
   slug: websphere-listfeatures-example
 - key_count: 6
-  name: Websphere Listfixes Example
+  name: IBM WebSphere Listfixes Example
   slug: websphere-listfixes-example
 - key_count: 6
-  name: Websphere Listhosts Example
+  name: IBM WebSphere Listhosts Example
   slug: websphere-listhosts-example
 - key_count: 6
-  name: Websphere Listmanagedservers Example
+  name: IBM WebSphere Listmanagedservers Example
   slug: websphere-listmanagedservers-example
 - key_count: 6
-  name: Websphere Listmbeans Example
+  name: IBM WebSphere Listmbeans Example
   slug: websphere-listmbeans-example
 - key_count: 6
-  name: Websphere Listmembers Example
+  name: IBM WebSphere Listmembers Example
   slug: websphere-listmembers-example
 - key_count: 6
-  name: Websphere Listnodes Example
+  name: IBM WebSphere Listnodes Example
   slug: websphere-listnodes-example
 - key_count: 6
-  name: Websphere Listnotifications Example
+  name: IBM WebSphere Listnotifications Example
   slug: websphere-listnotifications-example
 - key_count: 6
-  name: Websphere Listnotificationsubscriptions Example
+  name: IBM WebSphere Listnotificationsubscriptions Example
   slug: websphere-listnotificationsubscriptions-example
 - key_count: 6
-  name: Websphere Listqueuemanagers Example
+  name: IBM WebSphere Listqueuemanagers Example
   slug: websphere-listqueuemanagers-example
 - key_count: 6
-  name: Websphere Listqueues Example
+  name: IBM WebSphere Listqueues Example
   slug: websphere-listqueues-example
 - key_count: 6
-  name: Websphere Listroles Example
+  name: IBM WebSphere Listroles Example
   slug: websphere-listroles-example
 - key_count: 6
-  name: Websphere Listscalingpolicies Example
+  name: IBM WebSphere Listscalingpolicies Example
   slug: websphere-listscalingpolicies-example
 - key_count: 6
-  name: Websphere Listservers Example
+  name: IBM WebSphere Listservers Example
   slug: websphere-listservers-example
 - key_count: 6
-  name: Websphere Listsharedconfigs Example
+  name: IBM WebSphere Listsharedconfigs Example
   slug: websphere-listsharedconfigs-example
 - key_count: 6
-  name: Websphere Listsubscriptions Example
+  name: IBM WebSphere Listsubscriptions Example
   slug: websphere-listsubscriptions-example
 - key_count: 6
-  name: Websphere Listtopics Example
+  name: IBM WebSphere Listtopics Example
   slug: websphere-listtopics-example
 - key_count: 6
-  name: Websphere Listusers Example
+  name: IBM WebSphere Listusers Example
   slug: websphere-listusers-example
 - key_count: 6
-  name: Websphere Listvulnerabilities Example
+  name: IBM WebSphere Listvulnerabilities Example
   slug: websphere-listvulnerabilities-example
 - key_count: 6
-  name: Websphere Login Example
+  name: IBM WebSphere Login Example
   slug: websphere-login-example
 - key_count: 5
-  name: Websphere Mq Rest Channel Create Example
+  name: IBM WebSphere Mq Rest Channel Create Example
   slug: websphere-mq-rest-channel-create-example
 - key_count: 6
-  name: Websphere Mq Rest Channel Example
+  name: IBM WebSphere Mq Rest Channel Example
   slug: websphere-mq-rest-channel-example
 - key_count: 1
-  name: Websphere Mq Rest Error Example
+  name: IBM WebSphere Mq Rest Error Example
   slug: websphere-mq-rest-error-example
 - key_count: 9
-  name: Websphere Mq Rest Message Example
+  name: IBM WebSphere Mq Rest Message Example
   slug: websphere-mq-rest-message-example
 - key_count: 6
-  name: Websphere Mq Rest Queue Create Example
+  name: IBM WebSphere Mq Rest Queue Create Example
   slug: websphere-mq-rest-queue-create-example
 - key_count: 11
-  name: Websphere Mq Rest Queue Example
+  name: IBM WebSphere Mq Rest Queue Example
   slug: websphere-mq-rest-queue-example
 - key_count: 8
-  name: Websphere Mq Rest Queue Manager Example
+  name: IBM WebSphere Mq Rest Queue Manager Example
   slug: websphere-mq-rest-queue-manager-example
 - key_count: 5
-  name: Websphere Mq Rest Queue Update Example
+  name: IBM WebSphere Mq Rest Queue Update Example
   slug: websphere-mq-rest-queue-update-example
 - key_count: 6
-  name: Websphere Mq Rest Subscription Example
+  name: IBM WebSphere Mq Rest Subscription Example
   slug: websphere-mq-rest-subscription-example
 - key_count: 4
-  name: Websphere Mq Rest Topic Create Example
+  name: IBM WebSphere Mq Rest Topic Create Example
   slug: websphere-mq-rest-topic-create-example
 - key_count: 7
-  name: Websphere Mq Rest Topic Example
+  name: IBM WebSphere Mq Rest Topic Example
   slug: websphere-mq-rest-topic-example
 - key_count: 6
-  name: Websphere Publishmessage Example
+  name: IBM WebSphere Publishmessage Example
   slug: websphere-publishmessage-example
 - key_count: 6
-  name: Websphere Receivemessage Example
+  name: IBM WebSphere Receivemessage Example
   slug: websphere-receivemessage-example
 - key_count: 6
-  name: Websphere Registerserver Example
+  name: IBM WebSphere Registerserver Example
   slug: websphere-registerserver-example
 - key_count: 6
-  name: Websphere Resolvevulnerability Example
+  name: IBM WebSphere Resolvevulnerability Example
   slug: websphere-resolvevulnerability-example
 - key_count: 6
-  name: Websphere Restartapplication Example
+  name: IBM WebSphere Restartapplication Example
   slug: websphere-restartapplication-example
 - key_count: 6
-  name: Websphere Restartbatchjobexecution Example
+  name: IBM WebSphere Restartbatchjobexecution Example
   slug: websphere-restartbatchjobexecution-example
 - key_count: 6
-  name: Websphere Sendmessage Example
+  name: IBM WebSphere Sendmessage Example
   slug: websphere-sendmessage-example
 - key_count: 6
-  name: Websphere Setmbeanattribute Example
+  name: IBM WebSphere Setmbeanattribute Example
   slug: websphere-setmbeanattribute-example
 - key_count: 6
-  name: Websphere Startapplication Example
+  name: IBM WebSphere Startapplication Example
   slug: websphere-startapplication-example
 - key_count: 6
-  name: Websphere Startcluster Example
+  name: IBM WebSphere Startcluster Example
   slug: websphere-startcluster-example
 - key_count: 6
-  name: Websphere Startmember Example
+  name: IBM WebSphere Startmember Example
   slug: websphere-startmember-example
 - key_count: 6
-  name: Websphere Startserver Example
+  name: IBM WebSphere Startserver Example
   slug: websphere-startserver-example
 - key_count: 6
-  name: Websphere Stopapplication Example
+  name: IBM WebSphere Stopapplication Example
   slug: websphere-stopapplication-example
 - key_count: 6
-  name: Websphere Stopbatchjobexecution Example
+  name: IBM WebSphere Stopbatchjobexecution Example
   slug: websphere-stopbatchjobexecution-example
 - key_count: 6
-  name: Websphere Stopcluster Example
+  name: IBM WebSphere Stopcluster Example
   slug: websphere-stopcluster-example
 - key_count: 6
-  name: Websphere Stopmember Example
+  name: IBM WebSphere Stopmember Example
   slug: websphere-stopmember-example
 - key_count: 6
-  name: Websphere Stopserver Example
+  name: IBM WebSphere Stopserver Example
   slug: websphere-stopserver-example
 - key_count: 6
-  name: Websphere Syncnode Example
+  name: IBM WebSphere Syncnode Example
   slug: websphere-syncnode-example
 - key_count: 6
-  name: Websphere Testdatasourceconnection Example
+  name: IBM WebSphere Testdatasourceconnection Example
   slug: websphere-testdatasourceconnection-example
 - key_count: 6
-  name: Websphere Transferfiles Example
+  name: IBM WebSphere Transferfiles Example
   slug: websphere-transferfiles-example
 - key_count: 6
-  name: Websphere Updateapplication Example
+  name: IBM WebSphere Updateapplication Example
   slug: websphere-updateapplication-example
 - key_count: 6
-  name: Websphere Updateconfigelement Example
+  name: IBM WebSphere Updateconfigelement Example
   slug: websphere-updateconfigelement-example
 - key_count: 6
-  name: Websphere Updateconfigresource Example
+  name: IBM WebSphere Updateconfigresource Example
   slug: websphere-updateconfigresource-example
 - key_count: 6
-  name: Websphere Updatelogconfig Example
+  name: IBM WebSphere Updatelogconfig Example
   slug: websphere-updatelogconfig-example
 - key_count: 6
-  name: Websphere Updatequeue Example
+  name: IBM WebSphere Updatequeue Example
   slug: websphere-updatequeue-example
 - key_count: 6
-  name: Websphere Updatescalingpolicy Example
+  name: IBM WebSphere Updatescalingpolicy Example
   slug: websphere-updatescalingpolicy-example
 - key_count: 6
-  name: Websphere Updateserverconfig Example
+  name: IBM WebSphere Updateserverconfig Example
   slug: websphere-updateserverconfig-example
 - key_count: 6
-  name: Websphere Uploadfile Example
+  name: IBM WebSphere Uploadfile Example
   slug: websphere-uploadfile-example
 features:
 - Enterprise Java Application Hosting
@@ -1131,7 +1160,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Websphere Finops
+  name: IBM WebSphere Finops
   primary_unit: subscription
   service_category: ''
   slug: websphere-finops
@@ -1547,187 +1576,187 @@ json_structures:
 - name: Open Libertys Server Config Structure
   property_count: 3
   slug: open-libertys-server-config-structure
-- name: Websphere Admin Rest Application Status Structure
+- name: IBM WebSphere Admin Rest Application Status Structure
   property_count: 3
   slug: websphere-admin-rest-application-status-structure
-- name: Websphere Admin Rest Application Structure
+- name: IBM WebSphere Admin Rest Application Structure
   property_count: 6
   slug: websphere-admin-rest-application-structure
-- name: Websphere Admin Rest Cluster Status Structure
+- name: IBM WebSphere Admin Rest Cluster Status Structure
   property_count: 5
   slug: websphere-admin-rest-cluster-status-structure
-- name: Websphere Admin Rest Cluster Structure
+- name: IBM WebSphere Admin Rest Cluster Structure
   property_count: 4
   slug: websphere-admin-rest-cluster-structure
-- name: Websphere Admin Rest Config Resource Structure
+- name: IBM WebSphere Admin Rest Config Resource Structure
   property_count: 5
   slug: websphere-admin-rest-config-resource-structure
-- name: Websphere Admin Rest Data Source Structure
+- name: IBM WebSphere Admin Rest Data Source Structure
   property_count: 6
   slug: websphere-admin-rest-data-source-structure
-- name: Websphere Admin Rest Error Structure
+- name: IBM WebSphere Admin Rest Error Structure
   property_count: 3
   slug: websphere-admin-rest-error-structure
-- name: Websphere Admin Rest Health Status Structure
+- name: IBM WebSphere Admin Rest Health Status Structure
   property_count: 4
   slug: websphere-admin-rest-health-status-structure
-- name: Websphere Admin Rest Node Structure
+- name: IBM WebSphere Admin Rest Node Structure
   property_count: 5
   slug: websphere-admin-rest-node-structure
-- name: Websphere Admin Rest Performance Data Structure
+- name: IBM WebSphere Admin Rest Performance Data Structure
   property_count: 3
   slug: websphere-admin-rest-performance-data-structure
-- name: Websphere Admin Rest Resource Type Structure
+- name: IBM WebSphere Admin Rest Resource Type Structure
   property_count: 3
   slug: websphere-admin-rest-resource-type-structure
-- name: Websphere Admin Rest Security Role Structure
+- name: IBM WebSphere Admin Rest Security Role Structure
   property_count: 4
   slug: websphere-admin-rest-security-role-structure
-- name: Websphere Admin Rest Server Status Structure
+- name: IBM WebSphere Admin Rest Server Status Structure
   property_count: 3
   slug: websphere-admin-rest-server-status-structure
-- name: Websphere Admin Rest Server Structure
+- name: IBM WebSphere Admin Rest Server Structure
   property_count: 7
   slug: websphere-admin-rest-server-structure
-- name: Websphere Admin Rest User Structure
+- name: IBM WebSphere Admin Rest User Structure
   property_count: 4
   slug: websphere-admin-rest-user-structure
-- name: Websphere Automation Rest Compliance Report Structure
+- name: IBM WebSphere Automation Rest Compliance Report Structure
   property_count: 5
   slug: websphere-automation-rest-compliance-report-structure
-- name: Websphere Automation Rest Error Structure
+- name: IBM WebSphere Automation Rest Error Structure
   property_count: 2
   slug: websphere-automation-rest-error-structure
-- name: Websphere Automation Rest Fix Structure
+- name: IBM WebSphere Automation Rest Fix Structure
   property_count: 9
   slug: websphere-automation-rest-fix-structure
-- name: Websphere Automation Rest Managed Server Structure
+- name: IBM WebSphere Automation Rest Managed Server Structure
   property_count: 11
   slug: websphere-automation-rest-managed-server-structure
-- name: Websphere Automation Rest Notification Structure
+- name: IBM WebSphere Automation Rest Notification Structure
   property_count: 8
   slug: websphere-automation-rest-notification-structure
-- name: Websphere Automation Rest Overall Health Structure
+- name: IBM WebSphere Automation Rest Overall Health Structure
   property_count: 7
   slug: websphere-automation-rest-overall-health-structure
-- name: Websphere Automation Rest Server Health Structure
+- name: IBM WebSphere Automation Rest Server Health Structure
   property_count: 9
   slug: websphere-automation-rest-server-health-structure
-- name: Websphere Automation Rest Vulnerability Structure
+- name: IBM WebSphere Automation Rest Vulnerability Structure
   property_count: 10
   slug: websphere-automation-rest-vulnerability-structure
-- name: Websphere Liberty Admin Rest Config Element Structure
+- name: IBM WebSphere Liberty Admin Rest Config Element Structure
   property_count: 2
   slug: websphere-liberty-admin-rest-config-element-structure
-- name: Websphere Liberty Admin Rest Error Structure
+- name: IBM WebSphere Liberty Admin Rest Error Structure
   property_count: 3
   slug: websphere-liberty-admin-rest-error-structure
-- name: Websphere Liberty Admin Rest Feature Structure
+- name: IBM WebSphere Liberty Admin Rest Feature Structure
   property_count: 6
   slug: websphere-liberty-admin-rest-feature-structure
-- name: Websphere Liberty Admin Rest Health Check Structure
+- name: IBM WebSphere Liberty Admin Rest Health Check Structure
   property_count: 2
   slug: websphere-liberty-admin-rest-health-check-structure
-- name: Websphere Liberty Admin Rest Liberty Application Status Structure
+- name: IBM WebSphere Liberty Admin Rest Liberty Application Status Structure
   property_count: 3
   slug: websphere-liberty-admin-rest-liberty-application-status-structure
-- name: Websphere Liberty Admin Rest Liberty Application Structure
+- name: IBM WebSphere Liberty Admin Rest Liberty Application Structure
   property_count: 6
   slug: websphere-liberty-admin-rest-liberty-application-structure
-- name: Websphere Liberty Admin Rest Liberty Server Structure
+- name: IBM WebSphere Liberty Admin Rest Liberty Server Structure
   property_count: 9
   slug: websphere-liberty-admin-rest-liberty-server-structure
-- name: Websphere Liberty Admin Rest Log Message Structure
+- name: IBM WebSphere Liberty Admin Rest Log Message Structure
   property_count: 6
   slug: websphere-liberty-admin-rest-log-message-structure
-- name: Websphere Liberty Admin Rest Logging Config Structure
+- name: IBM WebSphere Liberty Admin Rest Logging Config Structure
   property_count: 7
   slug: websphere-liberty-admin-rest-logging-config-structure
-- name: Websphere Liberty Admin Rest Metrics Structure
+- name: IBM WebSphere Liberty Admin Rest Metrics Structure
   property_count: 2
   slug: websphere-liberty-admin-rest-metrics-structure
-- name: Websphere Liberty Admin Rest Server Config Structure
+- name: IBM WebSphere Liberty Admin Rest Server Config Structure
   property_count: 4
   slug: websphere-liberty-admin-rest-server-config-structure
-- name: Websphere Liberty Collective Controller Rest Cluster Status Structure
+- name: IBM WebSphere Liberty Collective Controller Rest Cluster Status Structure
   property_count: 4
   slug: websphere-liberty-collective-controller-rest-cluster-status-structure
-- name: Websphere Liberty Collective Controller Rest Collective Cluster Structure
+- name: IBM WebSphere Liberty Collective Controller Rest Collective Cluster Structure
   property_count: 5
   slug: websphere-liberty-collective-controller-rest-collective-cluster-structure
-- name: Websphere Liberty Collective Controller Rest Collective Member Structure
+- name: IBM WebSphere Liberty Collective Controller Rest Collective Member Structure
   property_count: 8
   slug: websphere-liberty-collective-controller-rest-collective-member-structure
-- name: Websphere Liberty Collective Controller Rest Controller Info Structure
+- name: IBM WebSphere Liberty Collective Controller Rest Controller Info Structure
   property_count: 7
   slug: websphere-liberty-collective-controller-rest-controller-info-structure
-- name: Websphere Liberty Collective Controller Rest Error Structure
+- name: IBM WebSphere Liberty Collective Controller Rest Error Structure
   property_count: 2
   slug: websphere-liberty-collective-controller-rest-error-structure
-- name: Websphere Liberty Collective Controller Rest Host Structure
+- name: IBM WebSphere Liberty Collective Controller Rest Host Structure
   property_count: 5
   slug: websphere-liberty-collective-controller-rest-host-structure
-- name: Websphere Liberty Collective Controller Rest Member Status Structure
+- name: IBM WebSphere Liberty Collective Controller Rest Member Status Structure
   property_count: 3
   slug: websphere-liberty-collective-controller-rest-member-status-structure
-- name: Websphere Liberty Collective Controller Rest Scaling Policy Structure
+- name: IBM WebSphere Liberty Collective Controller Rest Scaling Policy Structure
   property_count: 8
   slug: websphere-liberty-collective-controller-rest-scaling-policy-structure
-- name: Websphere Liberty Collective Controller Rest Shared Config Structure
+- name: IBM WebSphere Liberty Collective Controller Rest Shared Config Structure
   property_count: 4
   slug: websphere-liberty-collective-controller-rest-shared-config-structure
-- name: Websphere Liberty Rest Connector Attribute Value Structure
+- name: IBM WebSphere Liberty Rest Connector Attribute Value Structure
   property_count: 3
   slug: websphere-liberty-rest-connector-attribute-value-structure
-- name: Websphere Liberty Rest Connector Error Structure
+- name: IBM WebSphere Liberty Rest Connector Error Structure
   property_count: 2
   slug: websphere-liberty-rest-connector-error-structure
-- name: Websphere Liberty Rest Connector M Bean Detail Structure
+- name: IBM WebSphere Liberty Rest Connector M Bean Detail Structure
   property_count: 6
   slug: websphere-liberty-rest-connector-m-bean-detail-structure
-- name: Websphere Liberty Rest Connector M Bean Info Structure
+- name: IBM WebSphere Liberty Rest Connector M Bean Info Structure
   property_count: 4
   slug: websphere-liberty-rest-connector-m-bean-info-structure
-- name: Websphere Liberty Rest Connector Notification Structure
+- name: IBM WebSphere Liberty Rest Connector Notification Structure
   property_count: 6
   slug: websphere-liberty-rest-connector-notification-structure
-- name: Websphere Liberty Rest Connector Notification Subscription Structure
+- name: IBM WebSphere Liberty Rest Connector Notification Subscription Structure
   property_count: 4
   slug: websphere-liberty-rest-connector-notification-subscription-structure
-- name: Websphere Mq Rest Channel Create Structure
+- name: IBM WebSphere Mq Rest Channel Create Structure
   property_count: 5
   slug: websphere-mq-rest-channel-create-structure
-- name: Websphere Mq Rest Channel Structure
+- name: IBM WebSphere Mq Rest Channel Structure
   property_count: 6
   slug: websphere-mq-rest-channel-structure
-- name: Websphere Mq Rest Error Structure
+- name: IBM WebSphere Mq Rest Error Structure
   property_count: 1
   slug: websphere-mq-rest-error-structure
-- name: Websphere Mq Rest Message Structure
+- name: IBM WebSphere Mq Rest Message Structure
   property_count: 9
   slug: websphere-mq-rest-message-structure
-- name: Websphere Mq Rest Queue Create Structure
+- name: IBM WebSphere Mq Rest Queue Create Structure
   property_count: 6
   slug: websphere-mq-rest-queue-create-structure
-- name: Websphere Mq Rest Queue Manager Structure
+- name: IBM WebSphere Mq Rest Queue Manager Structure
   property_count: 8
   slug: websphere-mq-rest-queue-manager-structure
-- name: Websphere Mq Rest Queue Structure
+- name: IBM WebSphere Mq Rest Queue Structure
   property_count: 11
   slug: websphere-mq-rest-queue-structure
-- name: Websphere Mq Rest Queue Update Structure
+- name: IBM WebSphere Mq Rest Queue Update Structure
   property_count: 5
   slug: websphere-mq-rest-queue-update-structure
-- name: Websphere Mq Rest Subscription Structure
+- name: IBM WebSphere Mq Rest Subscription Structure
   property_count: 6
   slug: websphere-mq-rest-subscription-structure
-- name: Websphere Mq Rest Topic Create Structure
+- name: IBM WebSphere Mq Rest Topic Create Structure
   property_count: 4
   slug: websphere-mq-rest-topic-create-structure
-- name: Websphere Mq Rest Topic Structure
+- name: IBM WebSphere Mq Rest Topic Structure
   property_count: 7
   slug: websphere-mq-rest-topic-structure
-- name: Websphere Structure
+- name: IBM WebSphere Structure
   property_count: 0
   slug: websphere-structure
 jsonld:
@@ -1768,21 +1797,21 @@ modified: '2026-05-19'
 name: IBM WebSphere
 nav: Providers
 network: true
-overview: 'IBM WebSphere publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Authentication API, Batch API, and 32 more. Tagged areas include Application Server, Cloud-Native, Enterprise Java, J2EE, and Microservices.
+overview: 'IBM WebSphere publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Applications API, Authentication API, Batch API, and 32 more. Tagged areas include Application Server, Cloud-Native, Enterprise Java, J2EE, and Microservices.
 
 
   The IBM WebSphere catalog on APIs.io includes 8 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  IBM WebSphere''s developer surface includes authentication, developer portal, support, documentation, getting-started guide, changelog, pricing, and 27 more developer resources.'
+  IBM WebSphere''s developer surface includes authentication, developer portal, support, documentation, getting-started guide, changelog, pricing, and 32 more developer resources.'
 plans:
-- name: Websphere Plans Pricing
+- name: IBM WebSphere Plans Pricing
   plan_count: 1
   slug: websphere-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 1
-  name: Websphere Rate Limits
+  name: IBM WebSphere Rate Limits
   slug: websphere-rate-limits
 rules:
 - authorship: generated
@@ -1810,9 +1839,26 @@ rules:
   slug: websphere-spectral-rules
 score:
   band: strong
-  composite: 59.9
+  composite: 61.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.69
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 64.5
     catalog_earned_first_party: 8.0
     catalog_gap: 50.5
@@ -1820,13 +1866,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 13.6
-    contract_quality: 62.4
+    contract_quality: 70.0
     developer_ergonomics: 72.6
     discoverability: 53.6
-    operational_transparency: 50.0
-  previous_composite: 59.9
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.7
   provenance:
     agentic_access: derived
     contracts:
@@ -1840,8 +1892,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1849,15 +1901,15 @@ score:
 screenshot: https://apis.io/screenshots/websphere/websphere-2026-06-20T201348.png
 security:
 - kind: authentication
-  name: Websphere Authentication
+  name: IBM WebSphere Authentication
   slug: websphere-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Websphere Domain Security
+  name: IBM WebSphere Domain Security
   slug: websphere-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Websphere Vulnerability Disclosure
+  name: IBM WebSphere Vulnerability Disclosure
   slug: websphere-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: websphere

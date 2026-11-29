@@ -20,33 +20,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-11-06'
+  score: 42.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 134
-  human_in_the_loop: 134
+- acting_count: 133
+  human_in_the_loop: 5
   name: Ditto Audio Agentic Access
   operation_count: 248
   slug: ditto-audio-agentic-access
-  summary_line: 248 operations · 134 acting · 134 human-in-the-loop
+  summary_line: 248 operations · 133 acting · 5 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://ditto.audio/v1
@@ -199,7 +203,7 @@ apis:
   description: Account profile & management
   name: Ditto Audio Users API
   slug: ditto-audio-users-api
-artifact_total: 47
+artifact_total: 103
 common:
 - group: agent
   href: https://artifacts.apis.io/ditto-audio/agentic-access/ditto-audio-agentic-access.yml
@@ -301,26 +305,199 @@ common:
   url: https://ditto.audio/
 created: '2026-11-05'
 description: 'ditto-audio is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
+finops:
+- has_sources: true
+  method: derived
+  name: Ditto Audio Finops
+  primary_unit: seat
+  service_category: ''
+  slug: ditto-audio-finops
+  template: false
 image: https://ditto.audio/share/ditto.png?v=8622417a52
 json_schemas:
+- name: ActivateLicenseDto
+  property_count: 6
+  slug: ditto-audio-activate-license-dto
+- name: CheckInDto
+  property_count: 0
+  slug: ditto-audio-check-in-dto
+- name: CheckoutDto
+  property_count: 0
+  slug: ditto-audio-checkout-dto
+- name: ChunkConfirmDto
+  property_count: 0
+  slug: ditto-audio-chunk-confirm-dto
+- name: ChunkLookupDto
+  property_count: 0
+  slug: ditto-audio-chunk-lookup-dto
+- name: ChunkUploadUrlDto
+  property_count: 0
+  slug: ditto-audio-chunk-upload-url-dto
+- name: ClaimAssignmentDto
+  property_count: 0
+  slug: ditto-audio-claim-assignment-dto
+- name: CloudChunkConfirmDto
+  property_count: 0
+  slug: ditto-audio-cloud-chunk-confirm-dto
+- name: CloudChunkUploadUrlDto
+  property_count: 0
+  slug: ditto-audio-cloud-chunk-upload-url-dto
+- name: CloudConfirmAssignmentDto
+  property_count: 0
+  slug: ditto-audio-cloud-confirm-assignment-dto
+- name: CloudFailAssignmentDto
+  property_count: 0
+  slug: ditto-audio-cloud-fail-assignment-dto
+- name: CompleteCallbackDto
+  property_count: 0
+  slug: ditto-audio-complete-callback-dto
+- name: ConfirmAssignmentDto
+  property_count: 0
+  slug: ditto-audio-confirm-assignment-dto
+- name: ConfirmBlobDto
+  property_count: 2
+  slug: ditto-audio-confirm-blob-dto
+- name: ConfirmSourceDto
+  property_count: 2
+  slug: ditto-audio-confirm-source-dto
+- name: ConfirmStudioRenderDto
+  property_count: 0
+  slug: ditto-audio-confirm-studio-render-dto
+- name: CreateApiKeyDto
+  property_count: 3
+  slug: ditto-audio-create-api-key-dto
 - name: CreateAudioBatchDto
   property_count: 11
   slug: ditto-audio-create-audio-batch-dto
 - name: CreateCustomVoiceDto
   property_count: 13
   slug: ditto-audio-create-custom-voice-dto
+- name: CreateJobDto
+  property_count: 0
+  slug: ditto-audio-create-job-dto
+- name: CreateLicenseDto
+  property_count: 5
+  slug: ditto-audio-create-license-dto
+- name: CreateReleaseAssetDto
+  property_count: 8
+  slug: ditto-audio-create-release-asset-dto
+- name: CreateReleaseDto
+  property_count: 6
+  slug: ditto-audio-create-release-dto
+- name: CreateRenderDto
+  property_count: 3
+  slug: ditto-audio-create-render-dto
+- name: CreateStudioRenderDto
+  property_count: 0
+  slug: ditto-audio-create-studio-render-dto
+- name: CreateTrainingJobDto
+  property_count: 0
+  slug: ditto-audio-create-training-job-dto
 - name: CreateVoiceModelDto
   property_count: 24
   slug: ditto-audio-create-voice-model-dto
+- name: DeactivateLicenseDto
+  property_count: 2
+  slug: ditto-audio-deactivate-license-dto
+- name: EndDto
+  property_count: 0
+  slug: ditto-audio-end-dto
+- name: EntitlementDto
+  property_count: 0
+  slug: ditto-audio-entitlement-dto
+- name: GoogleAuthDto
+  property_count: 1
+  slug: ditto-audio-google-auth-dto
+- name: GoogleCodeAuthDto
+  property_count: 4
+  slug: ditto-audio-google-code-auth-dto
+- name: HeartbeatDto
+  property_count: 3
+  slug: ditto-audio-heartbeat-dto
+- name: HeartbeatNodeDto
+  property_count: 0
+  slug: ditto-audio-heartbeat-node-dto
+- name: InferenceHeartbeatDto
+  property_count: 0
+  slug: ditto-audio-inference-heartbeat-dto
+- name: LoginDto
+  property_count: 2
+  slug: ditto-audio-login-dto
+- name: PresignBlobDto
+  property_count: 3
+  slug: ditto-audio-presign-blob-dto
+- name: PresignSourceDto
+  property_count: 3
+  slug: ditto-audio-presign-source-dto
+- name: ProductCheckoutDto
+  property_count: 0
+  slug: ditto-audio-product-checkout-dto
+- name: ProgressCallbackDto
+  property_count: 0
+  slug: ditto-audio-progress-callback-dto
+- name: RegisterDto
+  property_count: 3
+  slug: ditto-audio-register-dto
+- name: RenameApiKeyDto
+  property_count: 1
+  slug: ditto-audio-rename-api-key-dto
+- name: RenameStudioRenderDto
+  property_count: 0
+  slug: ditto-audio-rename-studio-render-dto
+- name: ResetPasswordDto
+  property_count: 2
+  slug: ditto-audio-reset-password-dto
 - name: SpeechBatchDto
   property_count: 9
   slug: ditto-audio-speech-batch-dto
 - name: SpeechDto
   property_count: 9
   slug: ditto-audio-speech-dto
+- name: StartDto
+  property_count: 0
+  slug: ditto-audio-start-dto
+- name: SyncInventoryDto
+  property_count: 3
+  slug: ditto-audio-sync-inventory-dto
+- name: SyncPushDto
+  property_count: 7
+  slug: ditto-audio-sync-push-dto
+- name: UpdateBookDto
+  property_count: 9
+  slug: ditto-audio-update-book-dto
+- name: UpdateProfileDto
+  property_count: 1
+  slug: ditto-audio-update-profile-dto
+- name: UpdateProgressDto
+  property_count: 6
+  slug: ditto-audio-update-progress-dto
+- name: UpdateSettingsDto
+  property_count: 2
+  slug: ditto-audio-update-settings-dto
 - name: UpdateVoiceModelDto
   property_count: 24
   slug: ditto-audio-update-voice-model-dto
+- name: UpsertAnnotationDto
+  property_count: 12
+  slug: ditto-audio-upsert-annotation-dto
+- name: UpsertAudioChunkDto
+  property_count: 9
+  slug: ditto-audio-upsert-audio-chunk-dto
+- name: UpsertAudiobookDto
+  property_count: 7
+  slug: ditto-audio-upsert-audiobook-dto
+- name: UpsertBookmarkDto
+  property_count: 9
+  slug: ditto-audio-upsert-bookmark-dto
+- name: UpsertModelRefDto
+  property_count: 5
+  slug: ditto-audio-upsert-model-ref-dto
+- name: UpsertProgressDto
+  property_count: 7
+  slug: ditto-audio-upsert-progress-dto
+- name: VerifyEmailDto
+  property_count: 1
+  slug: ditto-audio-verify-email-dto
 jsonld:
 - class_count: 54
   name: Ditto Audio Context
@@ -331,7 +508,7 @@ modified: '2026-11-05'
 name: Ditto Audio
 nav: Providers
 network: true
-overview: 'Ditto Audio publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin/db API, Admin/inference API, Admin/models API, and 27 more. Tagged areas include Text-to-Speech, Voice Plugins, Audiobooks, Neural Voice, and On-Device AI.
+overview: 'Ditto Audio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Admin/db API, Admin/inference API, Admin/models API, and 27 more. Tagged areas include Text-to-Speech, Voice Plugins, Audiobooks, Neural Voice, and On-Device AI.
 
 
   The Ditto Audio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -342,7 +519,7 @@ plans:
 - name: Ditto Audio Plans Pricing
   plan_count: 4
   slug: ditto-audio-plans-pricing
-random_paper: 19
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -358,21 +535,40 @@ rules:
   slug: ditto-audio-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 43.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 41.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.73
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 69.8
+    artifact_dirs: 25
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 50.5
+    contract_quality: 56.6
     developer_ergonomics: 35.1
     discoverability: 57.1
     operational_transparency: 0.0
+  previous_composite: 42.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -388,13 +584,13 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 33.3
 security:
 - kind: authentication
   name: Ditto Audio Authentication

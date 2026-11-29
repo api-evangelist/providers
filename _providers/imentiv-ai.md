@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
-  name: Imentiv Ai Agentic Access
+  name: Imentiv AI Agentic Access
   operation_count: 61
   slug: imentiv-ai-agentic-access
   summary_line: 61 operations · 34 acting
@@ -160,7 +164,7 @@ description: Imentiv AI is an AI-powered platform for analyzing the emotional ma
 finops:
 - has_sources: false
   method: generated
-  name: Imentiv Ai Finops
+  name: Imentiv AI Finops
   primary_unit: request
   service_category: API
   slug: imentiv-ai-finops
@@ -171,7 +175,7 @@ modified: '2026-10-06'
 name: Imentiv AI
 nav: Providers
 network: true
-overview: 'Imentiv AI publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Insights API, Audio Emotion API, Image Emotion API, and 3 more. Tagged areas include Artificial Intelligence, Emotion Detection, Machine Learning, and Video Analysis.
+overview: 'Imentiv AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including AI Insights API, Audio Emotion API, Image Emotion API, and 3 more. Tagged areas include Artificial Intelligence, Emotion Detection, Machine Learning, and Video Analysis.
 
 
   The Imentiv AI catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -179,13 +183,13 @@ overview: 'Imentiv AI publishes 6 API contracts indexed on the [APIs.io](https:/
 
   Imentiv AI''s developer surface includes pricing, engineering blog, authentication, and 8 more developer resources.'
 plans:
-- name: Imentiv Ai Plans Pricing
+- name: Imentiv AI Plans Pricing
   plan_count: 6
   slug: imentiv-ai-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Imentiv Ai Rate Limits
+  name: Imentiv AI Rate Limits
   slug: imentiv-ai-rate-limits
 rules:
 - authorship: generated
@@ -202,7 +206,24 @@ rules:
   slug: imentiv-ai-rules
 score:
   band: thin
-  composite: 31.7
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 33.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.46
   coverage:
     artifact_dirs: 15
     catalog_earned: 51.5
@@ -210,15 +231,15 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 45.7
+    contract_quality: 51.8
     developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 32.7
+    discoverability: 64.3
+    operational_transparency: 7.1
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
     contracts:
@@ -231,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -241,11 +262,11 @@ score:
 screenshot: https://apis.io/screenshots/imentiv-ai/imentiv-ai-2026-06-20T183248.png
 security:
 - kind: authentication
-  name: Imentiv Ai Authentication
+  name: Imentiv AI Authentication
   slug: imentiv-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Imentiv Ai Domain Security
+  name: Imentiv AI Domain Security
   slug: imentiv-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: imentiv-ai

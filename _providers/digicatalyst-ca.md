@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 8.5
-  scored_at: '2026-11-06'
+  score: 11.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Open-source Model Context Protocol server published by DigiCatalyst Systems (GitHub org DigiCatalyst-Systems, whose profile links https://digicatalyst.ca) that reads dependency changelogs and translat
@@ -140,6 +144,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://digicatalyst.ca/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/digicatalyst-ca/terms/digicatalyst-ca-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/digicatalyst-ca-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/digicatalyst-ca/privacy/digicatalyst-ca-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/digicatalyst-ca-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/digicatalyst-ca/eligibility/digicatalyst-ca-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/digicatalyst-ca-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/digicatalyst-ca/ai-preferences/digicatalyst-ca-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/digicatalyst-ca-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/digicatalyst-ca/data-license/digicatalyst-ca-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/digicatalyst-ca-data-license.yml
 created: '2026-11-05'
 description: DigiCatalyst Systems is a Toronto, Ontario (Canada) web design, local SEO and automation studio for small businesses in Toronto and the Greater Toronto Area. It sells a fixed-price five-page mobile-first website delivered in 10 business days, monthly search (SEO) work with a monthly report, website audits, fixed-scope workflow automations, and white-label services for agencies. It also operates digicatalystsystems.com for US clients. The record was harvested from the MCP registry; no public API documentation is published on its site.
 image: https://digicatalyst.ca/logo.webp
@@ -155,33 +184,59 @@ network: true
 overview: 'DigiCatalyst Systems is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Web Design, SEO, Local SEO, and Automation.
 
 
-  DigiCatalyst Systems'' developer surface includes changelog, authentication, getting-started guide, engineering blog, pricing, support, and 14 more developer resources.'
+  DigiCatalyst Systems'' developer surface includes changelog, authentication, getting-started guide, engineering blog, pricing, support, and 19 more developer resources.'
 plans:
-- name: Digicatalyst Ca Plans Pricing
+- name: DigiCatalyst Systems Plans Pricing
   plan_count: 7
   slug: digicatalyst-ca-plans-pricing
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Digicatalyst Ca Rate Limits
+  name: DigiCatalyst Systems Rate Limits
   slug: digicatalyst-ca-rate-limits
 score:
   band: thin
-  composite: 32.1
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 32.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.23
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 52.0
     catalog_earned_first_party: 20.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 38.1
-    discoverability: 56.7
-    operational_transparency: 42.1
+    discoverability: 66.7
+    operational_transparency: 38.1
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - canada
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - north-america
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.2
   provenance:
     mcp: first-party
   regulatory:
@@ -189,20 +244,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Digicatalyst Ca Authentication
+  name: DigiCatalyst Systems Authentication
   slug: digicatalyst-ca-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Digicatalyst Ca Domain Security
+  name: DigiCatalyst Systems Domain Security
   slug: digicatalyst-ca-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: digicatalyst-ca

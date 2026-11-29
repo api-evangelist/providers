@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 16.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public Hasura GraphQL API for the VoyceMe platform — 332 queries, 21 public insert mutations, and 493 subscriptions across the voyce_ (comics platform), storypack_/storytech_ (AI characters), and blog
@@ -127,6 +131,31 @@ common:
   title: ''
   type: Website
   url: https://voyce.me
+- group: commercial
+  href: https://artifacts.apis.io/voyceme/terms/voyceme-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/voyceme-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/voyceme/privacy/voyceme-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/voyceme-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/voyceme/eligibility/voyceme-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/voyceme-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/voyceme/ai-preferences/voyceme-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/voyceme-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/voyceme/data-license/voyceme-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/voyceme-data-license.yml
 created: '2026-07-17'
 description: VoyceMe (voyce.me) is a North American manga, webtoon, and web-novel creator platform where independent creators publish serialized comics and novels and readers discover, follow, comment on, and support them, with a merch shop and an engaged creator community. The company also runs an AI-character product line — Play Engine and its "storypack"/"storytech" surfaces — for world-model-grounded playable characters. VoyceMe operates a public, unauthenticated Hasura GraphQL API (graphql.voyce.me) exposing its catalog of series, chapters, panels, users, engagement, editorial blog content, and AI chatbots. Backed by 500 Global and Redpoint Ventures.
 image: https://www.voyce.me/favicon.ico
@@ -138,13 +167,24 @@ network: true
 overview: 'VoyceMe is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manga, Webtoons, Web Novels, and Comics.
 
 
-  VoyceMe''s developer surface includes authentication, documentation, developer portal, engineering blog, support, and 13 more developer resources.'
-random_paper: 16
+  VoyceMe''s developer surface includes authentication, documentation, developer portal, engineering blog, support, and 18 more developer resources.'
+random_paper: 6
 score:
   band: thin
-  composite: 29.8
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    base: 32.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.38
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -152,13 +192,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
-    contract_quality: 35.1
+    contract_quality: 40.2
     developer_ergonomics: 39.9
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 29.8
+  previous_composite: 32.4
   provenance:
     conformance: derived
     mcp: derived
@@ -168,9 +208,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -179,11 +219,11 @@ score:
 screenshot: https://apis.io/screenshots/voyceme/voyceme-2026-09-02T170317.png
 security:
 - kind: authentication
-  name: Voyceme Authentication
+  name: VoyceMe Authentication
   slug: voyceme-authentication
   summary_line: none/http · 3 schemes
 - kind: domain-security
-  name: Voyceme Domain Security
+  name: VoyceMe Domain Security
   slug: voyceme-domain-security
   summary_line: TLSv1.2 · DMARC
 skill_count: 2

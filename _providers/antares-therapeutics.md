@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Antares Therapeutics website at antaresrx.com: the route index of the site''s content management system, catalogued as one site surface rather than as sep'
@@ -123,6 +127,21 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/antares-therapeutics-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/antares-therapeutics/terms/antares-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/antares-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/antares-therapeutics/privacy/antares-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/antares-therapeutics-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/antares-therapeutics/data-license/antares-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/antares-therapeutics-data-license.yml
 created: '2026-07-17'
 description: Antares Therapeutics is a Boston- and South San Francisco-based precision medicine company developing small-molecule therapies against validated but previously undruggable targets in cancer and other serious diseases. Spun out of Scorpion Therapeutics following Eli Lilly's March 2025 acquisition of Scorpion, Antares launched in June 2025 with a $177 million Series A co-led by Omega Funds, Atlas Venture, Lightspeed Venture Partners, BVF Partners and Cormorant Asset Management. The company combines medicinal chemistry (proprietary compound libraries and next-generation mass spectrometry to find new chemical pockets), target biology (first-in-class preclinically validated targets and allosteric approaches to clinically validated ones), and predictive sciences (physics-based modeling, machine learning and molecular dynamics) to shorten discovery cycles. Its most advanced program is expected to enter the clinic in 2026, with multiple additional preclinical programs and discovery
   collaborations with Novartis, AstraZeneca and Pierre Fabre Laboratories. Antares is a private, preclinical-stage biotechnology company and publishes no public product API, developer portal or SDK surface.
@@ -139,27 +158,38 @@ network: true
 overview: 'Antares Therapeutics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Precision Medicine, and Oncology.
 
 
-  Antares Therapeutics'' developer surface includes engineering blog, product news, authentication, and 14 more developer resources.'
-random_paper: 4
+  Antares Therapeutics'' developer surface includes engineering blog, product news, authentication, and 17 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 16.9
+  composite: 19.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.05
+      facet: regulatory
+      mean: 12.1
+      score: 19.1
+      weight: 0.15
+    base: 18.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.09
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 64.2
-    operational_transparency: 10.5
-  previous_composite: 17.8
+    developer_ergonomics: 23.8
+    discoverability: 65.0
+    operational_transparency: 9.5
+  previous_composite: 19.1
   provenance:
     mcp: first-party
   regulatory:
@@ -168,8 +198,8 @@ score:
     regime: Health
     regime_id: health
     score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

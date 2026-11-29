@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 20.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://builder.ostium.io
@@ -206,6 +210,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/ostium-labs/terms/ostium-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ostium-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ostium-labs/privacy/ostium-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ostium-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ostium-labs/compliance/ostium-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ostium-labs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ostium-labs/eligibility/ostium-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ostium-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ostium-labs/ai-preferences/ostium-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ostium-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ostium-labs/data-license/ostium-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ostium-labs-data-license.yml
 created: '2026-07-17'
 description: Ostium is a decentralized perpetual-futures exchange that lets traders access global real-world-asset markets — stocks, ETFs, commodities, indices, forex and crypto — directly from a self-custodial crypto wallet, with leverage and no broker or intermediary. Built on Arbitrum, the protocol pairs an on-chain OLP vault with an off-chain hedge that settle daily across three core participants. For developers, Ostium ships an official TypeScript Builder SDK (@ostium/builder-sdk) and a Python SDK (ostium-python-sdk) plus a public Builder API for live prices, OHLC candles and WebSocket price/account streaming, backed by a GraphQL subgraph. Client modes span read-only, trader-signed, and backend-controlled delegated / Safe-based gasless execution, with a testnet on Arbitrum Sepolia.
 image: https://www.ostium.com/favicon.ico
@@ -220,13 +254,24 @@ overview: 'Ostium Labs is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Ostium Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Ostium Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 27 more developer resources.'
-random_paper: 8
+  Ostium Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 33 more developer resources.'
+random_paper: 18
 score:
   band: developing
-  composite: 48.6
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.74
+      facet: regulatory
+      mean: 20.6
+      score: 38.9
+      weight: 0.15
+    base: 49.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.5
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -234,13 +279,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 4.5
-    contract_quality: 39.6
+    contract_quality: 44.8
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 48.6
+    operational_transparency: 28.6
+  previous_composite: 52.5
   provenance:
     conformance: derived
     mcp: derived
@@ -250,9 +295,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

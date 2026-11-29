@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -267,6 +271,26 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/ansible-playbooks/refs/heads/main/vocabulary/ansible-playbooks-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/ansible-playbooks/terms/ansible-playbooks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ansible-playbooks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ansible-playbooks/eligibility/ansible-playbooks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ansible-playbooks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ansible-playbooks/ai-preferences/ansible-playbooks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ansible-playbooks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ansible-playbooks/data-license/ansible-playbooks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ansible-playbooks-data-license.yml
 created: '2024-01-15'
 description: A curated collection of APIs, tools, and platforms for managing and executing Ansible playbooks for IT automation, configuration management, and orchestration. Covers the Ansible Automation Platform, AWX, Galaxy, Automation Hub, Runner, and Semaphore APIs that power modern infrastructure automation workflows.
 examples:
@@ -333,18 +357,18 @@ modified: '2026-09-16'
 name: Ansible Playbooks
 nav: Providers
 network: true
-overview: 'Ansible Playbooks publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Credentials API, Hosts API, and 15 more. Tagged areas include Ansible, Automation, Configuration Management, DevOps, and Infrastructure as Code.
+overview: 'Ansible Playbooks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Auth API, Credentials API, Hosts API, and 15 more. Tagged areas include Ansible, Automation, Configuration Management, DevOps, and Infrastructure as Code.
 
 
   The Ansible Playbooks catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ansible Playbooks'' developer surface includes authentication, getting-started guide, engineering blog, and 20 more developer resources.'
+  Ansible Playbooks'' developer surface includes authentication, getting-started guide, engineering blog, and 24 more developer resources.'
 plans:
 - name: Ansible Playbooks Plans Pricing
   plan_count: 2
   slug: ansible-playbooks-plans-pricing
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Ansible Playbooks Rate Limits
@@ -363,9 +387,26 @@ rules:
   slug: ansible-playbooks-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.0
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.92
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 63.8
     catalog_earned_first_party: 8.0
     catalog_gap: 51.3
@@ -373,13 +414,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 23.5
-    contract_quality: 49.0
+    contract_quality: 55.3
     developer_ergonomics: 61.9
     discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 48.0
+    operational_transparency: 35.7
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     contracts:
@@ -393,8 +434,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

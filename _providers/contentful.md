@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.5
-  scored_at: '2026-11-06'
+  score: 55.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -77,6 +81,32 @@ apis:
   baseurl_source: declared
   description: The Spaces API from Contentful — 10 operation(s) for spaces.
   name: Contentful Spaces API
+  phrasing_intents:
+  - id: getSpace
+    intent: Get a Contentful space
+    question: What are the details of a Contentful space?
+  - id: getContentTypes
+    intent: List content types in an environment
+    question: What content types are defined in a Contentful environment?
+  - id: getContentType
+    intent: Get one content type
+    question: How do I fetch a single content type by ID?
+  - id: getEntries
+    intent: List entries in an environment
+    question: How do I fetch all entries in a Contentful environment?
+  - id: getEntry
+    intent: Get one entry
+    question: How do I fetch a single entry by ID?
+  - id: getAssets
+    intent: List assets in an environment
+    question: How do I list all assets in a Contentful environment?
+  - id: getAsset
+    intent: Get one asset
+    question: How do I fetch a single asset by ID?
+  - id: getLocales
+    intent: List locales in an environment
+    question: Which locales are available in a Contentful environment?
+  phrasing_ops: 10
   slug: contentful-spaces-api
 artifact_total: 28
 collections:
@@ -210,6 +240,16 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/contentful/skill-kit
+- group: other
+  href: https://artifacts.apis.io/contentful/privacy/contentful-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/contentful-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/contentful/compliance/contentful-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/contentful-compliance.yml
 created: 2023/11/20
 description: Contentful is a content management platform that allows businesses to create, manage, and deliver digital content across various channels and devices. By using Contentful, companies can streamline their content creation process, collaborate with team members, and ensure a consistent and cohesive brand message.
 finops:
@@ -243,12 +283,12 @@ overview: 'Contentful is listed with 8 APIs on the [APIs.io](https://apis.io/) n
   The Contentful catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Contentful''s developer surface includes authentication, developer portal, documentation, changelog, engineering blog, signup flow, support, and 21 more developer resources.'
+  Contentful''s developer surface includes authentication, developer portal, documentation, changelog, engineering blog, signup flow, support, and 23 more developer resources.'
 plans:
 - name: Contentful Plans Pricing
   plan_count: 3
   slug: contentful-plans-pricing
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Contentful Rate Limits
@@ -268,9 +308,20 @@ rules:
   slug: contentful-rules
 score:
   band: developing
-  composite: 44.3
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 43.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.9
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 40.5
     catalog_earned_first_party: 0.0
     catalog_gap: 74.5
@@ -278,13 +329,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 40.4
     contract_governance: 13.6
-    contract_quality: 52.9
+    contract_quality: 57.1
     developer_ergonomics: 39.8
     discoverability: 56.7
-    operational_transparency: 47.4
-  previous_composite: 44.3
+    operational_transparency: 42.9
+  previous_composite: 44.9
   provenance:
     agentic_access: derived
     contracts:
@@ -299,8 +350,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

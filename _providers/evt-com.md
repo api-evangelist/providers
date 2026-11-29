@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -106,6 +110,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/amalgamated-holdings-limited
+- group: other
+  href: https://artifacts.apis.io/evt-com/privacy/evt-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/evt-com-privacy-policy.yml
 created: '2026-10-21'
 description: EVT Limited is an Australian entertainment, hospitality and leisure group operating across Australia, New Zealand, Singapore and Southeast Asia. Its Entertainment division runs cinemas (including Event Cinemas, IMAX and ScreenX screens, and outdoor Moonlight Cinemas), theatre, bars and restaurants; Travel covers hotels and resorts such as QT, Rydges and LyLo plus Thredbo Resort; Ventures spans property, development, entertainment technology services and media. In October 2026 Event Cinemas announced an app in ChatGPT for session search and ticket booking. Surfaced via the API Evangelist harvest backlog (australia-apidays-2026).
 image: https://cdn.evt.com/wp-content/uploads/2022/09/28192447/EVT_Wordmark_REV-3.png
@@ -117,34 +126,45 @@ network: true
 overview: 'EVT is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Entertainment, Cinemas, Hospitality, and Hotels.
 
 
-  EVT''s developer surface includes support and 14 more developer resources.'
+  EVT''s developer surface includes support and 15 more developer resources.'
 plans:
-- name: Evt Com Plans Pricing
+- name: EVT Plans Pricing
   plan_count: 0
   slug: evt-com-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Evt Com Rate Limits
+  name: EVT Rate Limits
   slug: evt-com-rate-limits
 score:
   band: minimal
-  composite: 6.7
+  composite: 10.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 10.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.03
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 10.5
+    developer_ergonomics: 4.8
+    discoverability: 60.7
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -158,7 +178,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 8.6
+  previous_composite: 10.0
   provenance:
     mcp: derived
   regulatory:
@@ -166,9 +186,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -177,7 +197,7 @@ score:
 screenshot: https://apis.io/screenshots/evt-com/evt-com-2026-11-03T131720.png
 security:
 - kind: domain-security
-  name: Evt Com Domain Security
+  name: EVT Domain Security
   slug: evt-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: evt-com

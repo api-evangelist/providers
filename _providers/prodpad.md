@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for ProdPad's product management platform providing programmatic access to ideas, customer feedback, personas, roadmaps, OKRs, and webhooks. Authenticate with a bearer token and interact with
@@ -98,12 +102,17 @@ common:
   title: ''
   type: FinOps
   url: finops/prodpad-finops.yml
+- group: other
+  href: https://artifacts.apis.io/prodpad/compliance/prodpad-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/prodpad-compliance.yml
 created: '2026-06-13'
 description: ProdPad is an end-to-end product management platform with a REST API for managing the product backlog, user personas, customer feedback, ideas, and linking features to OKRs. The API enables integration with third-party applications such as ticket systems, voice-of-customer tools, and CRMs, allowing teams to push ideas, retrieve feedback, manage roadmaps, and trigger webhooks programmatically.
 finops:
 - has_sources: false
   method: generated
-  name: Prodpad Finops
+  name: ProdPad Finops
   primary_unit: ''
   service_category: ''
   slug: prodpad-finops
@@ -125,21 +134,32 @@ overview: 'ProdPad is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The ProdPad catalog on APIs.io includes 1 JSON-LD context.
 
 
-  ProdPad''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
+  ProdPad''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Prodpad Plans Pricing
+- name: ProdPad Plans Pricing
   plan_count: 7
   slug: prodpad-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Prodpad Rate Limits
+  name: ProdPad Rate Limits
   slug: prodpad-rate-limits
 score:
   band: emerging
-  composite: 22.0
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 22.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.27
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 51.0
     catalog_earned_first_party: 0.0
     catalog_gap: 64.0
@@ -147,21 +167,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 0.0
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 22.0
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 22.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -170,11 +191,11 @@ score:
 screenshot: https://apis.io/screenshots/prodpad/prodpad-2026-06-20T192129.png
 security:
 - kind: domain-security
-  name: Prodpad Domain Security
+  name: ProdPad Domain Security
   slug: prodpad-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Prodpad Trust Center
+  name: ProdPad Trust Center
   slug: prodpad-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, GDPR
 slug: prodpad

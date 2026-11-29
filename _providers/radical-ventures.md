@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-06'
+  generated: '2026-11-28'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -20,7 +20,7 @@ modified: '2026-10-18'
 name: Radical Ventures
 nav: Providers
 network: true
-random_paper: 1
+random_paper: 19
 slug: radical-ventures
 tags:
 - Venture Capital

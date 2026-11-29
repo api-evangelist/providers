@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 21.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The gRPC core framework defines the RPC protocol, service definition format using Protocol Buffers, and the fundamental call lifecycle including unary, server-streaming, client-streaming, and bidirect
@@ -175,12 +179,17 @@ common:
   title: ''
   type: JSONLD
   url: context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/grpc/data-license/grpc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/grpc-data-license.yml
 created: '2025'
 description: gRPC is a high-performance, open-source universal RPC framework that uses HTTP/2 for transport, Protocol Buffers as the interface description language, and provides features such as authentication, bidirectional streaming and flow control, blocking or nonblocking bindings, and cancellation and timeouts. Originally developed at Google, it is now a CNCF project.
 finops:
 - has_sources: false
   method: generated
-  name: Grpc Finops
+  name: gRPC Finops
   primary_unit: request
   service_category: API
   slug: grpc-finops
@@ -191,21 +200,21 @@ modified: '2026-04-28'
 name: gRPC
 nav: Providers
 network: true
-overview: 'gRPC publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health Checking Service, Server Reflection, Channelz API, and 4 more. Tagged areas include CNCF, HTTP/2, Microservices, Protocol Buffers, and RPC.
+overview: 'gRPC publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Health Checking Service, Server Reflection, Channelz API, and 4 more. Tagged areas include CNCF, HTTP/2, Microservices, Protocol Buffers, and RPC.
 
 
   The gRPC catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  gRPC''s developer surface includes documentation, getting-started guide, engineering blog, FAQ, changelog, and 17 more developer resources.'
+  gRPC''s developer surface includes documentation, getting-started guide, engineering blog, FAQ, changelog, and 18 more developer resources.'
 plans:
-- name: Grpc Plans Pricing
+- name: gRPC Plans Pricing
   plan_count: 3
   slug: grpc-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Grpc Rate Limits
+  name: gRPC Rate Limits
   slug: grpc-rate-limits
 rules:
 - authorship: generated
@@ -221,9 +230,31 @@ rules:
   slug: grpc-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 42.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: base
+      contribution: 6.29
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.22
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 50.3
     catalog_earned_first_party: 0.0
     catalog_gap: 64.8
@@ -231,16 +262,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 8.5
     contract_governance: 9.8
-    contract_quality: 55.3
-    developer_ergonomics: 52.4
+    contract_quality: 51.8
+    developer_ergonomics: 54.8
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 42.6
+  previous_composite: 42.2
   provenance:
     contracts:
       callable: 0.0
@@ -253,8 +284,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -262,7 +293,7 @@ score:
 screenshot: https://apis.io/screenshots/grpc/grpc-2026-06-20T182421.png
 security:
 - kind: domain-security
-  name: Grpc Domain Security
+  name: gRPC Domain Security
   slug: grpc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: grpc

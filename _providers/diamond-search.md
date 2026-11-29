@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 20.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -56,8 +60,8 @@ apis:
   description: The Fullfeed API from Diamond Search — 1 operation(s) for fullfeed.
   name: Diamond Search Fullfeed API
   slug: diamond-search-fullfeed-api
-- baseURL: https://api.idexonline.com/onsite/api
-  baseurl_source: declared
+- baseURL: https://api.idexonline.com/idexdataapi/api
+  baseurl_source: contract
   description: The Getreport3 API from Diamond Search — 1 operation(s) for getreport3.
   name: Diamond Search Getreport3 API
   slug: diamond-search-getreport3-api
@@ -145,6 +149,26 @@ common:
   title: ''
   type: TermsOfService
   url: http://www.idexonline.com/Conditions
+- group: commercial
+  href: https://artifacts.apis.io/diamond-search/terms/diamond-search-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/diamond-search-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/diamond-search/eligibility/diamond-search-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/diamond-search-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/diamond-search/ai-preferences/diamond-search-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/diamond-search-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/diamond-search/data-license/diamond-search-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/diamond-search-data-license.yml
 created: '2024-11-13'
 description: IDEX Online is the leading polished diamonds trading platform for professionals, providing unbiased, market-driven diamond pricing tools, news and research. The IDEX Onsite and Data Report APIs deliver natural diamond, lab grown diamond, and market data feeds to subscribers of the IDEX trading platform.
 finops:
@@ -167,12 +191,12 @@ overview: 'Diamond Search publishes 3 API contracts indexed on the [APIs.io](htt
   The Diamond Search catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Diamond Search''s developer surface includes engineering blog, authentication, signup flow, and 10 more developer resources.'
+  Diamond Search''s developer surface includes engineering blog, authentication, signup flow, and 14 more developer resources.'
 plans:
 - name: Diamond Search Plans Pricing
   plan_count: 4
   slug: diamond-search-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Diamond Search Rate Limits
@@ -192,9 +216,26 @@ rules:
   slug: diamond-search-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.32
+      facet: regulatory
+      mean: 20.6
+      score: 18.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.19
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -202,13 +243,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 13.6
-    contract_quality: 46.9
+    contract_quality: 51.3
     developer_ergonomics: 23.8
     discoverability: 64.3
-    operational_transparency: 5.3
-  previous_composite: 33.5
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     contracts:
@@ -221,9 +268,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

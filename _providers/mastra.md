@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 22.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -263,34 +267,39 @@ common:
   title: ''
   type: Crunchbase
   url: https://www.crunchbase.com/organization/mastra-44ba
+- group: commercial
+  href: https://artifacts.apis.io/mastra/data-license/mastra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mastra-data-license.yml
 created: '2026-01-02'
 description: Mastra is an open-source TypeScript AI agent framework from the team that built Gatsby. It enables developers to prototype and productionize AI features using a modern JavaScript stack with tools for agents, workflows, RAG, and integrations.
 finops:
-- has_sources: false
-  method: generated
+- has_sources: true
+  method: derived
   name: Mastra Finops
-  primary_unit: request
-  service_category: API
+  primary_unit: subscription
+  service_category: ''
   slug: mastra-finops
-  template: true
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mastra.png
 layout: provider
 modified: '2026-08-08'
 name: Mastra
 nav: Providers
 network: true
-overview: 'Mastra publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Conversations API, Logs API, and 8 more. Tagged areas include Agents, Artificial Intelligence, JavaScript, RAG, and TypeScript.
+overview: 'Mastra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Agents API, Conversations API, Logs API, and 8 more. Tagged areas include Agents, Artificial Intelligence, JavaScript, RAG, and TypeScript.
 
 
   The Mastra catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mastra''s developer surface includes authentication, documentation, engineering blog, GitHub presence, changelog, pricing, code examples, and 22 more developer resources.'
+  Mastra''s developer surface includes authentication, documentation, engineering blog, GitHub presence, changelog, pricing, code examples, and 23 more developer resources.'
 plans:
 - name: Mastra Plans Pricing
   plan_count: 5
   slug: mastra-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Mastra Rate Limits
@@ -310,22 +319,39 @@ rules:
   slug: mastra-rules
 score:
   band: developing
-  composite: 39.3
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 40.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.56
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 51.5
+    artifact_dirs: 23
+    catalog_earned: 54.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 63.5
+    catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
-    access_clarity: 42.1
+    access_clarity: 42.6
     contract_governance: 13.6
-    contract_quality: 43.7
-    developer_ergonomics: 38.1
+    contract_quality: 49.6
+    developer_ergonomics: 40.5
     discoverability: 64.3
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   previous_composite: 39.3
   provenance:
     agentic_access: derived
@@ -339,9 +365,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

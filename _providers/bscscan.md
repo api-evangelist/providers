@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Bscscan Agentic Access
+  name: BscScan Agentic Access
   operation_count: 71
   slug: bscscan-agentic-access
   summary_line: 71 operations · 1 acting
@@ -217,7 +221,7 @@ modified: '2026-09-16'
 name: BscScan
 nav: Providers
 network: true
-overview: 'BscScan publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, API PRO Endpoints API, Blocks API, and 7 more. Tagged areas include Blockchain, Block Explorer, BNB Smart Chain, BSC, and BEP-20.
+overview: 'BscScan publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, API PRO Endpoints API, Blocks API, and 7 more. Tagged areas include Blockchain, Block Explorer, BNB Smart Chain, BSC, and BEP-20.
 
 
   The BscScan catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -228,7 +232,7 @@ plans:
 - name: Plans
   plan_count: 7
   slug: plans
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -248,6 +252,23 @@ rules:
 score:
   band: thin
   composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.02
   coverage:
     artifact_dirs: 16
     catalog_earned: 51.3
@@ -257,12 +278,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 9.8
-    contract_quality: 54.4
+    contract_quality: 61.3
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   previous_composite: 37.0
   provenance:
     agentic_access: derived
@@ -277,23 +298,23 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 security:
 - kind: authentication
-  name: Bscscan Authentication
+  name: BscScan Authentication
   slug: bscscan-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Bscscan Domain Security
+  name: BscScan Domain Security
   slug: bscscan-domain-security
   summary_line: TLSv1.3 · DNSSEC
 - kind: vulnerability-disclosure
-  name: Bscscan Vulnerability Disclosure
+  name: BscScan Vulnerability Disclosure
   slug: bscscan-vulnerability-disclosure
   summary_line: no policy recorded
 slug: bscscan

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,21 +41,23 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Rest Countries Agentic Access
-  operation_count: 12
+  name: REST Countries Agentic Access
+  operation_count: 16
   slug: rest-countries-agentic-access
-  summary_line: 12 operations
+  summary_line: 16 operations
 api_count: 1
 apis:
 - baseURL: https://restcountries.com/v3.1
   baseurl_source: declared
+  conformant_ops: 0
   description: Bulk retrieval of every country in the dataset.
   name: REST Countries All API
   slug: rest-countries-all-api
@@ -78,6 +83,7 @@ apis:
   slug: rest-countries-demonym-api
 - baseURL: https://restcountries.com/v3.1
   baseurl_source: declared
+  conformant_ops: 0
   description: Lookup countries filtered by ISO 3166-1 independence status.
   name: REST Countries Independent API
   slug: rest-countries-independent-api
@@ -106,8 +112,8 @@ apis:
   description: Lookup countries by translated name.
   name: REST Countries Translation API
   slug: rest-countries-translation-api
-- baseURL: https://restcountries.com/v3.1
-  baseurl_source: declared
+- baseURL: https://api.restcountries.com/countries/v5
+  baseurl_source: contract
   description: Country lookup and search endpoints
   name: REST Countries API
   slug: rest-countries-countries-api
@@ -250,7 +256,7 @@ examples:
   name: Lookup By Alpha2 Code Response
   slug: lookup-by-alpha2-code-response
 - key_count: 35
-  name: Rest Countries Country Example
+  name: REST Countries Country Example
   slug: rest-countries-country-example
 - key_count: 1
   name: Search By Name Response
@@ -258,7 +264,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Rest Countries Finops
+  name: REST Countries Finops
   primary_unit: ''
   service_category: ''
   slug: rest-countries-finops
@@ -278,7 +284,7 @@ json_schemas:
   property_count: 35
   slug: rest-countries-country
 json_structures:
-- name: Rest Countries Country Structure
+- name: REST Countries Country Structure
   property_count: 35
   slug: rest-countries-country-structure
 jsonld:
@@ -295,7 +301,7 @@ modified: '2026-09-16'
 name: REST Countries
 nav: Providers
 network: true
-overview: 'REST Countries publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including All API, Alpha API, Capital API, and 9 more. Tagged areas include Countries, Geocoding, Geography, ISO 3166, and Open Source.
+overview: 'REST Countries publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including All API, Alpha API, Capital API, and 9 more. Tagged areas include Countries, Geocoding, Geography, ISO 3166, and Open Source.
 
 
   The REST Countries catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -303,13 +309,13 @@ overview: 'REST Countries publishes 12 API contracts indexed on the [APIs.io](ht
 
   REST Countries'' developer surface includes documentation, authentication, pricing, and 16 more developer resources.'
 plans:
-- name: Rest Countries Plans Pricing
+- name: REST Countries Plans Pricing
   plan_count: 2
   slug: rest-countries-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 3
-  name: Rest Countries Rate Limits
+  name: REST Countries Rate Limits
   slug: rest-countries-rate-limits
 rules:
 - authorship: generated
@@ -336,10 +342,21 @@ rules:
     warn: 4
   slug: rest-countries-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 41.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.44
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 64.4
     catalog_earned_first_party: 0.0
     catalog_gap: 50.6
@@ -347,13 +364,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 62.9
+    contract_quality: 71.1
     developer_ergonomics: 21.4
-    discoverability: 66.1
-    operational_transparency: 44.7
-  previous_composite: 39.1
+    discoverability: 73.2
+    operational_transparency: 45.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     contracts:
@@ -366,9 +389,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -377,11 +400,11 @@ score:
 screenshot: https://apis.io/screenshots/rest-countries/rest-countries-2026-06-20T193018.png
 security:
 - kind: authentication
-  name: Rest Countries Authentication
+  name: REST Countries Authentication
   slug: rest-countries-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Rest Countries Domain Security
+  name: REST Countries Domain Security
   slug: rest-countries-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: rest-countries

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 20.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ncua Agentic Access
+  name: National Credit Union Administration (NCUA) Agentic Access
   operation_count: 2
   slug: ncua-agentic-access
   summary_line: 2 operations
@@ -146,7 +150,7 @@ description: The National Credit Union Administration (NCUA) is the independent 
 finops:
 - has_sources: false
   method: generated
-  name: Ncua Finops
+  name: National Credit Union Administration (NCUA) Finops
   primary_unit: ''
   service_category: ''
   slug: ncua-finops
@@ -166,7 +170,7 @@ modified: '2026-06-13'
 name: National Credit Union Administration (NCUA)
 nav: Providers
 network: true
-overview: 'National Credit Union Administration (NCUA) publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including FindCUByRadius.aspx API, SingleResult.aspx API, and 4 more. Tagged areas include Federal Government, Credit Union, Financial Data, Call Reports, and Banking.
+overview: 'National Credit Union Administration (NCUA) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including FindCUByRadius.aspx API, SingleResult.aspx API, and 4 more. Tagged areas include Federal Government, Credit Union, Financial Data, Call Reports, and Banking.
 
 
   The National Credit Union Administration (NCUA) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -174,13 +178,13 @@ overview: 'National Credit Union Administration (NCUA) publishes 6 API contracts
 
   National Credit Union Administration (NCUA)''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
 plans:
-- name: Ncua Plans Pricing
+- name: National Credit Union Administration (NCUA) Plans Pricing
   plan_count: 2
   slug: ncua-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Ncua Rate Limits
+  name: National Credit Union Administration (NCUA) Rate Limits
   slug: ncua-rate-limits
 rules:
 - authorship: generated
@@ -196,7 +200,24 @@ rules:
   slug: ncua-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 26.5
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 20.4
+      score: 13.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.8
   coverage:
     artifact_dirs: 18
     catalog_earned: 50.3
@@ -206,18 +227,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 51.4
+    contract_quality: 55.9
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.5
+  previous_composite: 26.8
   provenance:
     agentic_access: derived
     contracts:
@@ -231,8 +252,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -240,11 +261,11 @@ score:
 screenshot: https://apis.io/screenshots/ncua/ncua-2026-06-20T190114.png
 security:
 - kind: domain-security
-  name: Ncua Domain Security
+  name: National Credit Union Administration (NCUA) Domain Security
   slug: ncua-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ncua Vulnerability Disclosure
+  name: National Credit Union Administration (NCUA) Vulnerability Disclosure
   slug: ncua-vulnerability-disclosure
   summary_line: Bugcrowd
 slug: ncua

@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 21.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: MCPaaS documentation — claim a namepoint, voice memory, Slash pre-flight checks, FAFHub, the hosted MCP endpoint, and the .faf format specs.
@@ -129,6 +133,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mcpaas.live/privacy
+- group: commercial
+  href: https://artifacts.apis.io/mcpaas-live/terms/mcpaas-live-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mcpaas-live-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mcpaas-live/privacy/mcpaas-live-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mcpaas-live-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mcpaas-live/eligibility/mcpaas-live-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mcpaas-live-eligibility.yml
 coverage:
   checked: '2026-10-29'
   detail: Public documentation exists but no machine-readable OpenAPI, AsyncAPI, GraphQL, or other spec was found.
@@ -152,37 +171,48 @@ network: true
 overview: 'mcpaas-live is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, MCPaaS, Edge Computing, Artificial Intelligence, and Zig.
 
 
-  mcpaas-live''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, and 14 more developer resources.'
+  mcpaas-live''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, and 17 more developer resources.'
 plans:
-- name: Mcpaas Live Plans Pricing
+- name: mcpaas-live Plans Pricing
   plan_count: 4
   slug: mcpaas-live-plans-pricing
-random_paper: 2
+random_paper: 14
 score:
-  band: emerging
-  composite: 21.2
+  band: thin
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 30.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.14
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 60.0
-    operational_transparency: 15.8
+    developer_ergonomics: 38.1
+    discoverability: 70.0
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.8
+  previous_composite: 31.1
   provenance:
     mcp: first-party
   regulatory:
@@ -190,10 +220,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -201,11 +231,11 @@ score:
 screenshot: https://apis.io/screenshots/mcpaas-live/mcpaas-live-2026-11-03T135407.png
 security:
 - kind: domain-security
-  name: Mcpaas Live Domain Security
+  name: mcpaas-live Domain Security
   slug: mcpaas-live-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Mcpaas Live Vulnerability Disclosure
+  name: mcpaas-live Vulnerability Disclosure
   slug: mcpaas-live-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: mcpaas-live

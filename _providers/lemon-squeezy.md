@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 31
+- acting_count: 30
   human_in_the_loop: 0
   name: Lemon Squeezy Agentic Access
   operation_count: 132
   slug: lemon-squeezy-agentic-access
-  summary_line: 132 operations · 31 acting
+  summary_line: 132 operations · 30 acting
 api_count: 2
 apis:
 - baseURL: https://api.lemonsqueezy.com
@@ -103,6 +107,7 @@ apis:
   slug: lemon-squeezy-files-api
 - baseURL: https://api.lemonsqueezy.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Health API from Lemon Squeezy — 1 operation(s) for health.
   name: Lemon Squeezy Health API
   slug: lemon-squeezy-health-api
@@ -450,6 +455,31 @@ common:
   title: ''
   type: FinOps
   url: finops/lemon-squeezy-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/lemon-squeezy/terms/lemon-squeezy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lemon-squeezy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lemon-squeezy/privacy/lemon-squeezy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lemon-squeezy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lemon-squeezy/eligibility/lemon-squeezy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lemon-squeezy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lemon-squeezy/ai-preferences/lemon-squeezy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lemon-squeezy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lemon-squeezy/data-license/lemon-squeezy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lemon-squeezy-data-license.yml
 created: '2024-01-01'
 description: Lemon Squeezy is on a mission to make selling digital products easy-peasy. We know first-hand the challenges of selling digital goods globally and are here to shake that up for the better.
 features:
@@ -483,18 +513,18 @@ modified: '2026-09-16'
 name: Lemon Squeezy
 nav: Providers
 network: true
-overview: 'Lemon Squeezy publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including License API, 7c41 API, Affiliates API, and 35 more. Tagged areas include Digital Products, E-Commerce, and Product.
+overview: 'Lemon Squeezy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including License API, 7c41 API, Affiliates API, and 35 more. Tagged areas include Digital Products, E-Commerce, and Product.
 
 
   The Lemon Squeezy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lemon Squeezy''s developer surface includes authentication, documentation, changelog, engineering blog, pricing, support, and 13 more developer resources.'
+  Lemon Squeezy''s developer surface includes authentication, documentation, changelog, engineering blog, pricing, support, and 18 more developer resources.'
 plans:
 - name: Lemon Squeezy Plans Pricing
   plan_count: 2
   slug: lemon-squeezy-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Lemon Squeezy Rate Limits
@@ -514,9 +544,26 @@ rules:
   slug: lemon-squeezy-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.71
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 30.5
     catalog_earned_first_party: 0.0
     catalog_gap: 84.5
@@ -524,13 +571,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 13.6
-    contract_quality: 43.2
+    contract_quality: 47.0
     developer_ergonomics: 33.3
     discoverability: 39.3
-    operational_transparency: 28.9
-  previous_composite: 34.1
+    operational_transparency: 28.6
+  previous_composite: 35.7
   provenance:
     agentic_access: derived
     contracts:
@@ -543,9 +590,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

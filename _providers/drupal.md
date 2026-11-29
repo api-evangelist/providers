@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-11-06'
+  score: 47.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -366,7 +370,7 @@ modified: '2026-10-06'
 name: Drupal
 nav: Providers
 network: true
-overview: 'Drupal publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comments API, Files API, Node Articles API, and 7 more. Tagged areas include Content Management, CMS, Open Source, JSON:API, and GraphQL.
+overview: 'Drupal publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Comments API, Files API, Node Articles API, and 7 more. Tagged areas include Content Management, CMS, Open Source, JSON:API, and GraphQL.
 
 
   The Drupal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -377,7 +381,7 @@ plans:
 - name: Drupal Plans Pricing
   plan_count: 0
   slug: drupal-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Drupal Rate Limits
@@ -401,9 +405,26 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 55.9
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.99
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 61.7
     catalog_earned_first_party: 8.0
     catalog_gap: 53.4
@@ -411,13 +432,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 14.4
-    contract_quality: 60.5
+    contract_quality: 68.9
     developer_ergonomics: 66.1
     discoverability: 68.3
-    operational_transparency: 57.9
-  previous_composite: 55.9
+    operational_transparency: 54.8
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -434,8 +455,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

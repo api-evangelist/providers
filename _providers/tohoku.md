@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.4
-  scored_at: '2026-11-06'
+  score: 4.3
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: 'Public, anonymous, read-only GraphQL API for jMorp — the Japanese Multi Omics Reference Panel published by the Tohoku Medical Megabank Organization (ToMMo), an institute of Tohoku University. Runs on '
@@ -147,23 +151,28 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/tohoku/data-license/tohoku-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tohoku-data-license.yml
 created: '2026-06-03'
 description: 'Tohoku University is a Japanese national research university in Sendai, founded in 1907, one of the seven former Imperial Universities and a Designated National University. Its programmable footprint is small, unevenly distributed, and mostly NOT operated by central IT — which is the honest shape for a university, and the profile says so rather than padding it. Exactly one unambiguously institution-operated API was found: jMorp, the Japanese Multi Omics Reference Panel published by the Tohoku Medical Megabank Organization at jmorp.megabank.tohoku.ac.jp, which answers anonymous GraphQL queries and full schema introspection over a 305-field read-only query root. Everything else is a relationship rather than a contract: the TOUR institutional repository is a tenant on NII''s JAIRO Cloud (WEKO3) with a live OAI-PMH 2.0 endpoint; the university operates its own SAML 2.0 Shibboleth Identity Provider registered in the GakuNin national academic federation; and three of its units are
   Crossref DOI-registering members. There is no central developer portal, no API key issuance, no open-data platform, no llms.txt, no MCP server and no published OpenAPI anywhere on tohoku.ac.jp. Public course information is served as HTML by the university''s own QuickSyllabus, not as an API.'
 examples:
 - key_count: 7
-  name: Tohoku Jmorp Datasets Example
+  name: Tohoku University Jmorp Datasets Example
   slug: tohoku-jmorp-datasets-example
 - key_count: 7
-  name: Tohoku Jmorp Gene Lookup Example
+  name: Tohoku University Jmorp Gene Lookup Example
   slug: tohoku-jmorp-gene-lookup-example
 - key_count: 7
-  name: Tohoku Tour Oai Pmh Identify Example
+  name: Tohoku University Tour Oai Pmh Identify Example
   slug: tohoku-tour-oai-pmh-identify-example
 finops:
 - has_sources: true
   method: generated
-  name: Tohoku Finops
+  name: Tohoku University Finops
   primary_unit: ''
   service_category: Education
   slug: tohoku-finops
@@ -189,21 +198,32 @@ overview: 'Tohoku University is listed with 5 APIs on the [APIs.io](https://apis
   The Tohoku University catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Tohoku University''s developer surface includes support, engineering blog, documentation, and 18 more developer resources.'
+  Tohoku University''s developer surface includes support, engineering blog, documentation, and 19 more developer resources.'
 plans:
-- name: Tohoku Plans Pricing
+- name: Tohoku University Plans Pricing
   plan_count: 2
   slug: tohoku-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Tohoku Rate Limits
+  name: Tohoku University Rate Limits
   slug: tohoku-rate-limits
 score:
   band: emerging
   composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 18.4
+      score: 14.7
+      weight: 0.15
+    base: 23.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.04
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -211,12 +231,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 14.9
     contract_governance: 4.5
-    contract_quality: 20.4
+    contract_quality: 23.9
     developer_ergonomics: 28.6
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -232,9 +252,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -243,11 +263,11 @@ score:
 screenshot: https://apis.io/screenshots/tohoku/tohoku-2026-06-20T195441.png
 security:
 - kind: authentication
-  name: Tohoku Authentication
+  name: Tohoku University Authentication
   slug: tohoku-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Tohoku Domain Security
+  name: Tohoku University Domain Security
   slug: tohoku-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tohoku

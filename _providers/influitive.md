@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.influitive.com
@@ -174,6 +178,31 @@ common:
   title: ''
   type: Website
   url: https://influitive.com
+- group: commercial
+  href: https://artifacts.apis.io/influitive/terms/influitive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/influitive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/influitive/privacy/influitive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/influitive-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/influitive/eligibility/influitive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/influitive-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/influitive/ai-preferences/influitive-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/influitive-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/influitive/data-license/influitive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/influitive-data-license.yml
 created: '2026-07-17'
 description: Influitive is a Toronto-based SaaS company that provides a customer advocacy, community, and engagement platform (historically branded AdvocateHub) that helps B2B companies discover, mobilize, and reward their customer advocates. The platform runs gamified challenges, guided customer journeys, referral and reference programs, reviews and social amplification, discussions, ideation, and loyalty rewards. Influitive exposes a small public HTTP API — the Events endpoint — that lets external systems log an event or act of advocacy and award points to an advocate, plus a catalog of outbound webhooks that notify integrations when advocacy, challenge, reward, referral, discussion, and profile events occur inside a hub. Developer documentation is published on a ReadMe-hosted portal at influitive.readme.io.
 finops:
@@ -196,12 +225,12 @@ overview: 'Influitive publishes 1 API contract indexed on the [APIs.io](https://
   The Influitive catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Influitive''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, signup flow, and 18 more developer resources.'
+  Influitive''s developer surface includes authentication, documentation, API reference, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
 plans:
 - name: Influitive Plans Pricing
   plan_count: 2
   slug: influitive-plans-pricing
-random_paper: 7
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -217,22 +246,39 @@ rules:
   slug: influitive-rules
 score:
   band: developing
-  composite: 48.5
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.42
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 58.8
+    contract_quality: 60.6
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -240,7 +286,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.9
+  previous_composite: 48.4
   provenance:
     conformance: derived
     contracts:
@@ -255,9 +301,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Qover''s REST API for embedded insurance: a Claims API (file, retrieve, track status history, and download claim reports), a Policy API (manage policies and dynamically add/remove risk items), and a Do'
@@ -141,6 +145,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/qover-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/qover/terms/qover-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qover-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qover/privacy/qover-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qover-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qover/compliance/qover-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/qover-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/qover/eligibility/qover-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qover-eligibility.yml
 created: '2026-07-17'
 description: Qover is a Brussels-based insurtech providing an API-first embedded insurance orchestration platform used across 32 European countries. Its modular platform lets brands, fintechs and insurers configure and distribute insurance products (travel, mobility, bike, purchase protection, accident, property) and run the full lifecycle from policy configuration and issuance through AI-assisted claims and multilingual customer care. Qover exposes REST APIs - a Claims API, a Policy API and a Document Asset Management API - secured with API keys, with a sandbox environment, configurable webhooks for claim status changes, and per-partner product configuration. Founded in 2016, Qover reports serving 440+ brands and insurers covering millions of people, and is an ISO-certified company with a Vanta-hosted trust center.
 finops:
@@ -163,17 +187,28 @@ overview: 'Qover is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Qover catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Qover''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 14 more developer resources.'
+  Qover''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 18 more developer resources.'
 plans:
 - name: Qover Plans Pricing
   plan_count: 0
   slug: qover-plans-pricing
-random_paper: 5
+random_paper: 11
 score:
   band: developing
-  composite: 49.0
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 16.6
+      score: 21.1
+      weight: 0.15
+    base: 48.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.32
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -181,12 +216,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 15.8
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -195,7 +230,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 49.0
+  previous_composite: 49.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -209,9 +244,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

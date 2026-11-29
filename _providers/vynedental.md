@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.7
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Vynedental Agentic Access
+  name: Vyne Dental Agentic Access
   operation_count: 17
   slug: vynedental-agentic-access
   summary_line: 17 operations · 12 acting
@@ -93,6 +97,11 @@ apis:
   slug: vynedental-well-known-api
 artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/vynedental/capabilities/vynedental-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/vynedental-capability-edges.yml
 - group: start
   href: https://artifacts.apis.io/vynedental/sandbox/vynedental-sandbox.yml
   title: ''
@@ -201,6 +210,11 @@ common:
   title: ''
   type: Pricing
   url: https://vynedental.com/schedule-a-demo/
+- group: other
+  href: https://artifacts.apis.io/vynedental/privacy/vynedental-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vynedental-privacy-policy.yml
 created: '2026-10-13'
 description: 'Vyne Dental is a dental revenue-cycle and connectivity company: clearinghouse claims and attachments (FastAttach), eligibility and benefits verification, patient statements and payments, and the Vyne Trellis practice portal. Its developer surface is the Eligibility and Benefits API family (Onederful API, ClearCoverage API, Standard API) documented at the Vyne API Documentation Portal (developers.onederful.co), returning JSON, HTML or X12 270/271 responses from hundreds of dental payers, with OAuth2 bearer authentication and a sandbox.'
 image: https://developer.onederful.co/img/Vyne_Dental_Logo_Primary_Full_Color__2_.png
@@ -233,14 +247,14 @@ modified: '2026-10-13'
 name: Vyne Dental
 nav: Providers
 network: true
-overview: 'Vyne Dental publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Eligibility and Benefits API (Onederful), Async API, EDI API, and 5 more. Tagged areas include Company, Dental, Healthcare, Insurance, and Eligibility.
+overview: 'Vyne Dental publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Eligibility and Benefits API (Onederful), Async API, EDI API, and 5 more. Tagged areas include Company, Dental, Healthcare, Insurance, and Eligibility.
 
 
   The Vyne Dental catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Vyne Dental''s developer surface includes sandbox, changelog, authentication, documentation, API reference, engineering blog, support, and 17 more developer resources.'
-random_paper: 2
+  Vyne Dental''s developer surface includes sandbox, changelog, authentication, documentation, API reference, engineering blog, support, and 19 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -256,30 +270,47 @@ rules:
   slug: vynedental-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.12
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 57.1
-    developer_ergonomics: 35.7
+    contract_quality: 57.5
+    developer_ergonomics: 52.4
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 46.1
+    operational_transparency: 33.3
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 8
     mcp: derived
   regulatory:
@@ -287,21 +318,21 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/vynedental/vynedental-2026-11-03T145942.png
 security:
 - kind: authentication
-  name: Vynedental Authentication
+  name: Vyne Dental Authentication
   slug: vynedental-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Vynedental Domain Security
+  name: Vyne Dental Domain Security
   slug: vynedental-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: vynedental

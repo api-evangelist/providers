@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Mi Triple-S is the online provider portal for Triple-S Salud, offering healthcare providers access to insured eligibility verification, claims and payments management, re-credentialing, and provider d
@@ -123,7 +127,7 @@ description: Triple-S Management Corporation is the largest managed care company
 finops:
 - has_sources: false
   method: generated
-  name: Triple S Management Finops
+  name: Triple-S Management Finops
   primary_unit: request
   service_category: API
   slug: triple-s-management-finops
@@ -134,7 +138,7 @@ json_schemas:
   property_count: 11
   slug: triple-s-management-member
 json_structures:
-- name: Triple S Management Member Structure
+- name: Triple-S Management Member Structure
   property_count: 0
   slug: triple-s-management-member-structure
 jsonld:
@@ -152,7 +156,7 @@ overview: 'Triple-S Management is listed with 2 APIs on the [APIs.io](https://ap
 
   The Triple-S Management catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
 plans:
-- name: Triple S Management Plans Pricing
+- name: Triple-S Management Plans Pricing
   plan_count: 3
   slug: triple-s-management-plans-pricing
 press:
@@ -171,10 +175,10 @@ press:
 - date: ''
   title: Health Insurance Company Seeks Supreme Court Review ...
   url: https://www.taxnotes.com/research/federal/court-documents/court-petitions-and-briefs/health-insurance-company-seeks-supreme-court-review-of-decision-to/wkvm
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 5
-  name: Triple S Management Rate Limits
+  name: Triple-S Management Rate Limits
   slug: triple-s-management-rate-limits
 rules:
 - authorship: generated
@@ -190,7 +194,18 @@ rules:
   slug: triple-s-management-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 15.6
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.83
+      facet: regulatory
+      mean: 16.6
+      score: 4.4
+      weight: 0.15
+    base: 16.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.88
   coverage:
     artifact_dirs: 15
     catalog_earned: 58.8
@@ -200,21 +215,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 9.5
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 15.6
+    operational_transparency: 7.1
+  previous_composite: 14.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 9.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -223,7 +239,7 @@ score:
 screenshot: https://apis.io/screenshots/triple-s-management/triple-s-management-2026-06-20T195730.png
 security:
 - kind: domain-security
-  name: Triple S Management Domain Security
+  name: Triple-S Management Domain Security
   slug: triple-s-management-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: triple-s-management

@@ -1,0 +1,187 @@
+---
+access_model:
+  confidence: low
+  label: Free
+  onboarding: unknown
+  pricing: free
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.4
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Provides scholarship matching, GPA conversion, visa guidance and AI essay coaching via a documented MCP endpoint.
+  name: StudiePoint AI API
+  slug: studiepoint-ai-api
+artifact_total: 4
+common:
+- group: commercial
+  href: https://artifacts.apis.io/studiepoint-ai/plans/studiepoint-ai-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/studiepoint-ai-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/studiepoint-ai/conformance/studiepoint-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/studiepoint-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/studiepoint-ai/llms/studiepoint-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/studiepoint-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/studiepoint-ai/mcp/studiepoint-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/studiepoint-ai-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/studiepoint-ai/hosts/studiepoint-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/studiepoint-ai-hosts.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://studiepoint.ai/register
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://studiepoint.ai/pricing
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://studiepoint.ai/guides
+- group: auth
+  href: https://artifacts.apis.io/studiepoint-ai/security/studiepoint-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/studiepoint-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://studiepoint.ai/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://studiepoint.ai/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://studiepoint.ai/terms
+created: '2026-11-25'
+description: StudiePoint AI is an Estonian-registered company offering a scholarship matching platform for African postgraduate students. It provides tools such as a scholarship database, GPA converter, visa intelligence engine, and AI essay coach, all aimed at simplifying the application process. The service aggregates fully funded scholarships, offers affordable study destinations, and ensures data privacy under GDPR.
+image: https://studiepoint.ai/og-image-v3.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at studiepoint.ai.
+  name: StudiePoint AI MCP Server
+  slug: studiepoint-ai-mcp-yml
+modified: '2026-11-25'
+name: StudiePoint AI
+nav: Providers
+network: true
+overview: 'StudiePoint AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Scholarships, Artificial Intelligence, Africa, and Postgraduate.
+
+
+  StudiePoint AI''s developer surface includes signup flow, pricing, documentation, and 9 more developer resources.'
+plans:
+- name: StudiePoint AI Plans Pricing
+  plan_count: 2
+  slug: studiepoint-ai-plans-pricing
+random_paper: 25
+score:
+  band: emerging
+  composite: 20.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 18.4
+      score: 11.8
+      weight: 0.15
+    base: 21.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.4
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 53.2
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 9.5
+    discoverability: 66.7
+    operational_transparency: 0.0
+  provenance:
+    conformance: first-party
+    mcp: first-party
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: tags
+    regime: Education & Research
+    regime_id: education
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: StudiePoint AI Domain Security
+  slug: studiepoint-ai-domain-security
+  summary_line: TLSv1.3 · HSTS
+slug: studiepoint-ai
+tags:
+- Education
+- Scholarships
+- Artificial Intelligence
+- Africa
+- Postgraduate
+website: https://studiepoint.ai/
+---

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://lilyapp-api-prd.pub.lilyai.net
@@ -256,13 +260,38 @@ common:
   title: ''
   type: StatusPage
   url: https://status.lily.ai/
+- group: commercial
+  href: https://artifacts.apis.io/lily-ai/terms/lily-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lily-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lily-ai/privacy/lily-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lily-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lily-ai/eligibility/lily-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lily-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lily-ai/ai-preferences/lily-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lily-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lily-ai/data-license/lily-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lily-ai-data-license.yml
 created: '2026-07-17'
 description: 'Lily AI, Inc. is a retail product-intelligence company whose platform, Lily Max, enriches e-commerce product catalogs so that products are legible to advertising platforms, search engines, onsite search, and AI shopping agents. Agents identify gaps in a retailer''s product data, generate consumer-centric attributes and copy, run controlled tests against a holdout, and deploy the winning enrichments across Google Merchant Center feeds, Meta Commerce Manager catalogs, AI discovery and agentic commerce surfaces, and onsite PDP, search, and faceting. Lily AI sells to enterprise retailers, brands, and agencies and positions itself as a layer over the existing commerce stack rather than a replacement for a PIM or feed manager. The company raised a $25M Series B with participation from Canaan Partners, Conductive Ventures, Sorenson Ventures, and NEA. Lily AI operates no developer program: there is no developer portal, no published API reference, no SDK, no GitHub organization, and
   no self-service credential path, and the platform is sold and onboarded through enterprise sales. It does, however, publicly serve the OpenAPI 3.0.0 contract for the LilyApp middleware that backs its customer application at app.lily.ai — 63 paths and 100 operations behind an Azure AD B2C bearer JWT, with a public Swagger UI. That contract is captured here as the company''s only machine-readable API surface.'
 finops:
 - has_sources: true
   method: derived
-  name: Lily Ai Finops
+  name: Lily AI Finops
   primary_unit: ''
   service_category: ''
   slug: lily-ai-finops
@@ -273,21 +302,21 @@ modified: '2026-08-12'
 name: Lily AI
 nav: Providers
 network: true
-overview: 'Lily AI publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Batch API, Config API, and 17 more. Tagged areas include Company, Retail, E-Commerce, Artificial Intelligence, and Product Data.
+overview: 'Lily AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Auth API, Batch API, Config API, and 17 more. Tagged areas include Company, Retail, E-Commerce, Artificial Intelligence, and Product Data.
 
 
   The Lily AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lily AI''s developer surface includes authentication, engineering blog, pricing, signup flow, support, and 19 more developer resources.'
+  Lily AI''s developer surface includes authentication, engineering blog, pricing, signup flow, support, and 24 more developer resources.'
 plans:
-- name: Lily Ai Plans Pricing
+- name: Lily AI Plans Pricing
   plan_count: 0
   slug: lily-ai-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 3
-  name: Lily Ai Rate Limits
+  name: Lily AI Rate Limits
   slug: lily-ai-rate-limits
 rules:
 - authorship: generated
@@ -304,9 +333,26 @@ rules:
   slug: lily-ai-rules
 score:
   band: developing
-  composite: 41.7
+  composite: 42.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 15.1
+      score: 20.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.48
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -314,13 +360,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 40.2
+    contract_quality: 43.8
     developer_ergonomics: 28.0
-    discoverability: 74.1
-    operational_transparency: 47.4
-  previous_composite: 41.7
+    discoverability: 75.0
+    operational_transparency: 42.9
+  previous_composite: 42.5
   provenance:
     conformance: derived
     contracts:
@@ -335,9 +381,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -345,15 +391,15 @@ score:
 screenshot: https://apis.io/screenshots/lily-ai/lily-ai-2026-07-25T225157.png
 security:
 - kind: authentication
-  name: Lily Ai Authentication
+  name: Lily AI Authentication
   slug: lily-ai-authentication
   summary_line: http/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Lily Ai Domain Security
+  name: Lily AI Domain Security
   slug: lily-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Lily Ai Trust Center
+  name: Lily AI Trust Center
   slug: lily-ai-trust-center
   summary_line: trust center published
 skill_count: 2

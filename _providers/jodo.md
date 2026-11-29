@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://ext.jodo.in
@@ -72,7 +76,7 @@ apis:
   description: Register ERP/institute users and mint short-lived tokens for Jodo-hosted flows.
   name: Jodo Users API
   slug: jodo-users-api
-artifact_total: 16
+artifact_total: 17
 asyncapis:
 - description: Jodo delivers state changes for students, manual payments, Flex instalment plans, Pay collections and Cred education loans as HTTP POST webhooks to a URL the institute registers per event_code. PROVEN
   name: Jodo Webhooks
@@ -214,27 +218,65 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.jodo.in/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/jodo/terms/jodo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jodo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jodo/privacy/jodo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jodo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jodo/compliance/jodo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/jodo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/jodo/eligibility/jodo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jodo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jodo/ai-preferences/jodo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jodo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jodo/data-license/jodo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jodo-data-license.yml
 created: '2026-08-23'
 description: 'Jodo is a Bengaluru-based fintech that automates fee collection for Indian educational institutes — schools, colleges, universities, coaching centres and skilling institutes. Founded in 2020 by Atulya Bhat, Raghav Nagarajan and Koustav Dey, the company says it serves 5,000+ institutes across 90+ cities and has processed over INR 30,000 crore in fees for 25 lakh+ students. Jodo ships three products on one platform: Flex (structured fees paid in instalments through an auto-debit mandate), Pay (student-linked collections, hosted checkout orders and shareable payment links) and Cred (education loans originated with NBFC lending partners). Its public ERP Integrations API lets an institute''s ERP, finance or student-information system register users and students, sync fee structures and discounts, reconcile manual payments, configure instalment schedules, create checkout orders and payment links, and manage webhook subscriptions. Jodo publishes a substantial developer reference at
   docs.jodo.in covering 25 REST operations and 36 webhook events, with documented UAT and production environments, Basic Auth, an error code registry, a retry and idempotency policy, HMAC SHA-256 webhook signatures and published source IP ranges — but no machine-readable OpenAPI or AsyncAPI document, and no public pricing.'
+finops:
+- has_sources: true
+  method: derived
+  name: Jodo Finops
+  primary_unit: ''
+  service_category: ''
+  slug: jodo-finops
+  template: true
 image: https://www.jodo.in/assets/images/icons/favicon.png
 layout: provider
 modified: '2026-10-06'
 name: Jodo
 nav: Providers
 network: true
-overview: 'Jodo publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Configuration API, Flex API, and 3 more. Tagged areas include Company, Payments, Education, Fintech, and Fee Collection.
+overview: 'Jodo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Webhooks, Configuration API, Flex API, and 3 more. Tagged areas include Company, Payments, Education, Fintech, and Fee Collection.
 
 
   The Jodo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Jodo''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, engineering blog, support, and 23 more developer resources.'
+  Jodo''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, engineering blog, support, and 29 more developer resources.'
 plans:
 - name: Jodo Plans Pricing
   plan_count: 0
   slug: jodo-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Jodo Rate Limits
@@ -254,9 +296,26 @@ rules:
   slug: jodo-rules
 score:
   band: developing
-  composite: 41.5
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.99
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -264,12 +323,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 24.7
+    contract_quality: 28.7
     developer_ergonomics: 66.1
     discoverability: 66.1
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -277,7 +336,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 41.5
+  previous_composite: 45.0
   provenance:
     conformance: derived
     contracts:
@@ -292,9 +351,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

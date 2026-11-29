@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - description: End-of-day equity analytics for Canadian and US markets - basic, daily, and advanced daily stats plus liquidity analytics and liquidity summaries - via POST endpoints such as /v1/ca/dailystats, /v1/us
@@ -191,6 +195,31 @@ common:
   title: ''
   type: Support
   url: https://docs.tmxanalytics.com/#tmx-api-support
+- group: commercial
+  href: https://artifacts.apis.io/tmx-group/terms/tmx-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tmx-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tmx-group/privacy/tmx-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tmx-group-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/tmx-group/deprecation/tmx-group-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/tmx-group-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tmx-group/eligibility/tmx-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tmx-group-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tmx-group/data-license/tmx-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tmx-group-data-license.yml
 created: '2026-07-21'
 description: TMX Group operates Canadian capital-markets infrastructure - Toronto Stock Exchange, TSX Venture Exchange, TSX Alpha, and the Montreal Exchange - and sells market data through its TMX Datalinx arm. Alongside sales-gated real-time broadcast feeds (TL1/TL2, QuantumFeed, MX Order Book Feed) it offers a self-serve TMX Analytics platform (hub.tmxanalytics.com) whose REST Data Science APIs deliver Canadian and US equity daily stats, intraday trade/quote bars, TAQ NBBO tick data, broker analytics, short interest, buybacks, corporate actions and reference data, and Montreal Exchange options and futures analytics, plus cloud/S3 flat-file and notebook delivery.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tmx-group.png
@@ -202,21 +231,32 @@ network: true
 overview: 'TMX Group is listed with 11 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Market Data, Stocks, Exchange, and Derivatives.
 
 
-  TMX Group''s developer surface includes authentication, API reference, getting-started guide, developer portal, documentation, engineering blog, pricing, and 18 more developer resources.'
+  TMX Group''s developer surface includes authentication, API reference, getting-started guide, developer portal, documentation, engineering blog, pricing, and 23 more developer resources.'
 plans:
-- name: Tmx Group Plans
+- name: TMX Group Plans
   plan_count: 10
   slug: tmx-group-plans
 random_paper: 11
 rate_limits:
 - limit_count: 11
-  name: Tmx Group Rate Limits
+  name: TMX Group Rate Limits
   slug: tmx-group-rate-limits
 score:
   band: thin
-  composite: 37.4
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 20.6
+      score: 30.6
+      weight: 0.15
+    base: 35.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.12
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -224,12 +264,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 63.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 48.8
     discoverability: 71.4
-    operational_transparency: 38.2
+    operational_transparency: 41.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -237,7 +277,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.4
+  previous_composite: 37.1
   provenance:
     conformance: derived
   regulatory:
@@ -245,9 +285,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 36.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -256,11 +296,11 @@ score:
 screenshot: https://apis.io/screenshots/tmx-group/tmx-group-2026-07-22T202645.png
 security:
 - kind: authentication
-  name: Tmx Group Authentication
+  name: TMX Group Authentication
   slug: tmx-group-authentication
   summary_line: apiKey/http-bearer · 2 schemes
 - kind: domain-security
-  name: Tmx Group Domain Security
+  name: TMX Group Domain Security
   slug: tmx-group-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: tmx-group

@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 49.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 188
   human_in_the_loop: 10
-  name: Altr Agentic Access
+  name: ALTR Agentic Access
   operation_count: 375
   slug: altr-agentic-access
   summary_line: 375 operations · 188 acting · 10 human-in-the-loop
@@ -57,8 +61,8 @@ apis:
 - description: Official open-source Model Context Protocol server published by ALTR, exposing 156 tools across 13 domains (databases, tags, policies, classification, access management, access requests, audits, audit
   name: ALTR MCP Server
   slug: altr-mcp-server
-- baseURL: https://altrnet.live.altr.com/api
-  baseurl_source: declared
+- baseURL: https://api.live.altr.com/v1/unified-policy/management
+  baseurl_source: contract
   description: The access_request API from ALTR — 5 operation(s) for access_request.
   name: ALTR Access Request API
   slug: altr-access-request-api
@@ -107,8 +111,8 @@ apis:
   description: The Auth API from ALTR — 3 operation(s) for auth.
   name: ALTR Auth API
   slug: altr-auth-api
-- baseURL: https://altrnet.live.altr.com/api
-  baseurl_source: declared
+- baseURL: https://api.live.altr.com/v1/tag/auto-tagging
+  baseurl_source: contract
   description: The Auto Tagging API API from ALTR — 10 operation(s) for auto tagging api.
   name: ALTR Auto Tagging API
   slug: altr-auto-tagging-api-api
@@ -177,8 +181,8 @@ apis:
   description: Operations about data sources
   name: ALTR Databases API
   slug: altr-databases-api
-- baseURL: https://altrnet.live.altr.com/api
-  baseurl_source: declared
+- baseURL: https://[Hostname provided by ALTR support]/v1/alpha
+  baseurl_source: contract
   description: Operations related to applying tag-based governance policies to Databricks
   name: ALTR Databricks Tag Policy API
   slug: altr-databricks-tag-policy-api
@@ -222,28 +226,28 @@ apis:
   description: Operations related to the features the organization has
   name: ALTR Plan API
   slug: altr-plan-api
-- baseURL: https://altrnet.live.altr.com/api
-  baseurl_source: declared
+- baseURL: https://api.live.altr.com/v1/unified-policy/management
+  baseurl_source: contract
   description: The policy API from ALTR — 13 operation(s) for policy.
   name: ALTR Policy API
   slug: altr-policy-api
-- baseURL: https://altrnet.live.altr.com/api
-  baseurl_source: declared
+- baseURL: https://api.live.altr.com/v1/query-audits
+  baseurl_source: contract
   description: The Query Audits API API from ALTR — 2 operation(s) for query audits api.
   name: ALTR Query Audits API
   slug: altr-query-audits-api-api
-- baseURL: https://altrnet.live.altr.com/api
-  baseurl_source: declared
+- baseURL: https://api.live.altr.com/v1/dam
+  baseurl_source: contract
   description: The Query Dashboard API API from ALTR — 2 operation(s) for query dashboard api.
   name: ALTR Query Dashboard API
   slug: altr-query-dashboard-api-api
-- baseURL: https://altrnet.live.altr.com/api
-  baseurl_source: declared
+- baseURL: https://api.live.altr.com/v1/rbac
+  baseurl_source: contract
   description: The RBAC API API from ALTR — 11 operation(s) for rbac api.
   name: ALTR RBAC API
   slug: altr-rbac-api-api
-- baseURL: https://altrnet.live.altr.com/api
-  baseurl_source: declared
+- baseURL: https://api.live.altr.com/v1/tag/refresh
+  baseurl_source: contract
   description: The Refresh Tag Value Job API from ALTR — 2 operation(s) for refresh tag value job.
   name: ALTR Refresh Tag Value Job API
   slug: altr-refresh-tag-value-job-api
@@ -312,8 +316,8 @@ apis:
   description: The Sign-Off API from ALTR — 2 operation(s) for sign-off.
   name: ALTR Sign Off API
   slug: altr-sign-off-api
-- baseURL: https://altrnet.live.altr.com/api
-  baseurl_source: declared
+- baseURL: https://api.live.altr.com/v1/snowflake/metadata
+  baseurl_source: contract
   description: The Snowflake Metadata API API from ALTR — 13 operation(s) for snowflake metadata api.
   name: ALTR Snowflake Metadata API
   slug: altr-snowflake-metadata-api-api
@@ -332,8 +336,8 @@ apis:
   description: Operations related to asynchronously querying system audits
   name: ALTR Systemaudits/query API
   slug: altr-systemaudits-query-api
-- baseURL: https://altrnet.live.altr.com/api
-  baseurl_source: declared
+- baseURL: https://api.live.altr.com/v1/tag/masking
+  baseurl_source: contract
   description: The Tag Masking API API from ALTR — 3 operation(s) for tag masking api.
   name: ALTR Tag Masking API
   slug: altr-tag-masking-api-api
@@ -787,12 +791,32 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/altrsoftware
+- group: commercial
+  href: https://artifacts.apis.io/altr/terms/altr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/altr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/altr/privacy/altr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/altr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/altr/eligibility/altr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/altr-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/altr/data-license/altr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/altr-data-license.yml
 created: '2026-08-06'
 description: ALTR is a unified data security platform that discovers, classifies, masks, tokenizes and monitors sensitive data across Snowflake, Databricks and OLTP databases (PostgreSQL, MySQL, SQL Server, Oracle, MongoDB). The platform combines automated data classification, tag-based and column-based dynamic data masking, role-based access control, access-approval workflows, database activity monitoring with alerting, format-preserving encryption, and both vaulted and PCI-scoped critical tokenization. Everything the console does is exposed through a large public REST surface — a Management API plus purpose-built classification, policy, RBAC, tagging, audit, telemetry and sidecar-configuration services — alongside an official open-source MCP server, a Terraform provider and a Node.js Shield SDK. Founded in 2018 and headquartered in Austin, Texas.
 finops:
 - has_sources: true
   method: derived
-  name: Altr Finops
+  name: ALTR Finops
   primary_unit: ''
   service_category: ''
   slug: altr-finops
@@ -807,18 +831,18 @@ modified: '2026-10-06'
 name: ALTR
 nav: Providers
 network: true
-overview: 'ALTR publishes 69 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Request API, Administrators API, Agent API, and 66 more. Tagged areas include Data Security, Data Governance, Data Masking, Tokenization, and Data Classification.
+overview: 'ALTR publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 69 APIs, including Access Request API, Administrators API, Agent API, and 66 more. Tagged areas include Data Security, Data Governance, Data Masking, Tokenization, and Data Classification.
 
 
   The ALTR catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ALTR''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 36 more developer resources.'
+  ALTR''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 40 more developer resources.'
 plans:
-- name: Altr Plans Pricing
+- name: ALTR Plans Pricing
   plan_count: 0
   slug: altr-plans-pricing
-random_paper: 3
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -834,22 +858,39 @@ rules:
   slug: altr-rules
 score:
   band: strong
-  composite: 62.1
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 56.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.37
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 59.6
+    contract_quality: 60.2
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -857,7 +898,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 60.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -878,8 +925,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -887,19 +934,19 @@ score:
 screenshot: https://apis.io/screenshots/altr/altr-2026-08-07T161253.png
 security:
 - kind: authentication
-  name: Altr Authentication
+  name: ALTR Authentication
   slug: altr-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Altr Domain Security
+  name: ALTR Domain Security
   slug: altr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Altr Vulnerability Disclosure
+  name: ALTR Vulnerability Disclosure
   slug: altr-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Altr Trust Center
+  name: ALTR Trust Center
   slug: altr-trust-center
   summary_line: SOC 2, PCI DSS, HIPAA
 skill_count: 6
@@ -926,7 +973,7 @@ tags:
 - Access Control
 - Snowflake
 - Databricks
-- format-preserving-encryption
+- Format Preserving Encryption
 - Database Activity Monitoring
 - RBAC
 - PII

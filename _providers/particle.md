@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 23.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 76
   human_in_the_loop: 1
@@ -88,6 +92,7 @@ apis:
   slug: particle-events-api
 - baseURL: https://api.particle.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Firmware API from Particle — 3 operation(s) for firmware.
   name: Particle Firmware API
   slug: particle-firmware-api
@@ -402,6 +407,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.particle.io/legal/
+- group: commercial
+  href: https://artifacts.apis.io/particle/terms/particle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/particle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/particle/privacy/particle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/particle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/particle/eligibility/particle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/particle-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/particle/data-license/particle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/particle-data-license.yml
 created: '2026-06-12'
 description: Particle is an integrated IoT Platform-as-a-Service that provides cellular, Wi-Fi, and Bluetooth hardware modules alongside a comprehensive cloud platform for building and managing connected devices at scale. The Particle Device Cloud exposes a REST API that enables developers to call device functions, read variables, publish and subscribe to events, manage firmware OTA updates, and administer product fleets. Authentication uses OAuth 2.0 bearer tokens, and the platform supports JavaScript, iOS, Android, and Windows SDKs as well as a command-line interface. Particle's pricing model is based on Data Operations consumed per month, with plans ranging from a free prototyping tier through paid block-based plans to enterprise contracts.
 finops:
@@ -423,13 +448,13 @@ modified: '2026-08-08'
 name: Particle
 nav: Providers
 network: true
-overview: 'Particle publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Configuration API, Customers API, and 25 more. Tagged areas include IoT, Cellular, Wi-Fi, Bluetooth, and Device Management.
+overview: 'Particle publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Authentication API, Configuration API, Customers API, and 25 more. Tagged areas include IoT, Cellular, Wi-Fi, Bluetooth, and Device Management.
 
 
   The Particle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Particle''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, CLI, GitHub presence, and 22 more developer resources.'
+  Particle''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, CLI, GitHub presence, and 26 more developer resources.'
 plans:
 - name: Particle Plans Pricing
   plan_count: 5
@@ -437,7 +462,7 @@ plans:
 - name: Particle Price Estimates
   plan_count: 0
   slug: particle-price-estimates
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 6
   name: Particle Rate Limits
@@ -457,9 +482,26 @@ rules:
   slug: particle-rules
 score:
   band: strong
-  composite: 63.2
+  composite: 64.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 61.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.81
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 27
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
@@ -467,13 +509,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 70.2
     contract_governance: 27.3
-    contract_quality: 62.5
+    contract_quality: 68.0
     developer_ergonomics: 64.3
-    discoverability: 66.1
-    operational_transparency: 52.6
-  previous_composite: 63.2
+    discoverability: 73.2
+    operational_transparency: 50.0
+  previous_composite: 64.8
   provenance:
     agentic_access: derived
     contracts:
@@ -487,8 +529,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 8.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -85,6 +89,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/kinect/privacy/kinect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kinect-privacy-policy.yml
 created: '2026-07-17'
 description: 'Kinect (Kinect AI, Inc.) is an AI revenue platform for direct-to-consumer brands, built around two products that share one brand intelligence: an AI sales rep that converses with shoppers on a brand''s own site — grounded in the full catalog, policies, and reviews, selling in the brand''s voice and guiding each visitor to the right product — and an agent-ready storefront that makes the brand legible and buyable to external AI (ChatGPT, Perplexity, Gemini, and emerging buyer agents). Kinect exposes its brand-agent surface through the open Universal Commerce Protocol (UCP) at /.well-known/ucp, advertising an MCP shopping service with catalog search and lookup capabilities, and maintains agent-native discovery documents (llms.txt, agents.md, ai-instructions). The company is white-glove and same-day to onboard, measures every deployment behind an A/B split, and is a Y Combinator company (P26) headquartered in San Francisco. Founded by Kratik Agrawal (CEO) and Varun Kandula (CTO).'
 image: https://trykinect.ai/opengraph-image
@@ -100,13 +109,24 @@ network: true
 overview: 'Kinect is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, E-Commerce, Agentic Commerce, and Conversational Commerce.
 
 
-  Kinect''s developer surface includes engineering blog, support, and 8 more developer resources.'
+  Kinect''s developer surface includes engineering blog, support, and 9 more developer resources.'
 random_paper: 14
 score:
   band: minimal
-  composite: 9.9
+  composite: 9.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 15.1
+      score: 3.6
+      weight: 0.15
+    base: 11.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.53
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -114,7 +134,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
@@ -125,7 +145,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 9.9
+  previous_composite: 9.5
   provenance:
     mcp: first-party
     skills: first-party
@@ -134,9 +154,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

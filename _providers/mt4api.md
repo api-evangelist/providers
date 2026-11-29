@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -123,18 +127,29 @@ modified: '2026-10-21'
 name: Noble Minds Media
 nav: Providers
 network: true
-overview: 'Noble Minds Media is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Trading, MetaTrader, and Data.
+overview: 'Noble Minds Media is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Trading, Meta Trader, and Data.
 
 
   Noble Minds Media''s developer surface includes authentication, pricing, documentation, engineering blog, getting-started guide, and 10 more developer resources.'
 plans:
-- name: Mt4Api Plans Pricing
+- name: Noble Minds Media Plans Pricing
   plan_count: 3
   slug: mt4api-plans-pricing
-random_paper: 15
+random_paper: 19
 score:
   band: emerging
-  composite: 21.3
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.32
+      facet: regulatory
+      mean: 20.6
+      score: 18.5
+      weight: 0.15
+    base: 25.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.98
   coverage:
     artifact_dirs: 13
     catalog_earned: 34.0
@@ -142,21 +157,21 @@ score:
     catalog_gap: 81.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
+    developer_ergonomics: 42.9
     discoverability: 46.4
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.3
+  previous_composite: 25.0
   provenance:
     mcp: unknown
   regulatory:
@@ -164,10 +179,10 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 20.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -175,18 +190,18 @@ score:
 screenshot: https://apis.io/screenshots/mt4api/mt4api-2026-11-03T135911.png
 security:
 - kind: authentication
-  name: Mt4Api Authentication
+  name: Noble Minds Media Authentication
   slug: mt4api-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Mt4Api Domain Security
+  name: Noble Minds Media Domain Security
   slug: mt4api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: mt4api
 tags:
 - Finance
 - Trading
-- MetaTrader
+- Meta Trader
 - Data
 website: https://mt4api.dev/
 ---

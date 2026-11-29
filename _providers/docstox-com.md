@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-06'
+  score: 20.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: DocStoX provides data on Indian stocks via its platform; API details are not publicly documented.
@@ -135,6 +139,26 @@ common:
   title: ''
   type: Support
   url: https://docstox.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/docstox-com/terms/docstox-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/docstox-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/docstox-com/privacy/docstox-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/docstox-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/docstox-com/ai-preferences/docstox-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/docstox-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/docstox-com/data-license/docstox-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/docstox-com-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: Docs are rendered via JavaScript and no machine‑readable API spec could be extracted.
@@ -158,35 +182,52 @@ network: true
 overview: 'docstox-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Stocks, Research, Data, and Platform.
 
 
-  docstox-com''s developer surface includes changelog, documentation, getting-started guide, pricing, signup flow, support, and 13 more developer resources.'
+  docstox-com''s developer surface includes changelog, documentation, getting-started guide, pricing, signup flow, support, and 17 more developer resources.'
 plans:
-- name: Docstox Com Plans Pricing
+- name: docstox-com Plans Pricing
   plan_count: 3
   slug: docstox-com-plans-pricing
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 6
-  name: Docstox Com Rate Limits
+  name: docstox-com Rate Limits
   slug: docstox-com-rate-limits
 score:
-  band: emerging
-  composite: 24.4
+  band: thin
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 32.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.34
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 56.0
     catalog_earned_first_party: 24.0
     catalog_gap: 59.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.8
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 57.5
-    operational_transparency: 39.5
-  previous_composite: 33.2
+    developer_ergonomics: 26.2
+    discoverability: 68.3
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.3
   provenance:
     conformance: unknown
     mcp: first-party
@@ -195,10 +236,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -206,11 +247,11 @@ score:
 screenshot: https://apis.io/screenshots/docstox-com/docstox-com-2026-11-03T130901.png
 security:
 - kind: authentication
-  name: Docstox Com Authentication
+  name: docstox-com Authentication
   slug: docstox-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Docstox Com Domain Security
+  name: docstox-com Domain Security
   slug: docstox-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: docstox-com

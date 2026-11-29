@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Low-latency online feature serving for model inference — read single or batched feature vectors, wildcard queries, and feature-service metadata. Authenticated with an Authorization Tecton-key header b
@@ -143,6 +147,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/tecton-llms.txt
+- group: other
+  href: https://artifacts.apis.io/tecton/compliance/tecton-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tecton-compliance.yml
 created: '2026-07-17'
 description: Tecton is the enterprise feature platform (feature store) for real-time machine learning and AI at scale. It transforms raw batch, streaming, and real-time data into ML-ready features and embeddings, orchestrates the pipelines that materialize them, and serves them to models online with low latency and ~100ms freshness while guaranteeing training/serving consistency. Developers define features as code with the Python SDK and `tecton` CLI, then read them for inference through the FeatureService HTTP API and open-source Python and Java client libraries. Backed by Andreessen Horowitz, Lux Capital, and SV Angel.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tecton.png
@@ -154,13 +163,24 @@ network: true
 overview: 'Tecton is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Machine Learning, Feature Store, Feature Platform, and MLOps.
 
 
-  Tecton''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, and 16 more developer resources.'
-random_paper: 5
+  Tecton''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, and 17 more developer resources.'
+random_paper: 3
 score:
-  band: thin
-  composite: 26.6
+  band: emerging
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 15.1
+      score: 14.5
+      weight: 0.15
+    base: 26.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.0
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -168,13 +188,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 26.6
+    operational_transparency: 26.2
+  previous_composite: 26.0
   provenance:
     conformance: derived
     mcp: derived
@@ -187,9 +207,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

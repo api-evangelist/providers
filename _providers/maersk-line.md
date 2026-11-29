@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Maersk Line Agentic Access
+  name: Maersk Agentic Access
   operation_count: 20
   slug: maersk-line-agentic-access
   summary_line: 20 operations · 6 acting
@@ -58,51 +62,131 @@ apis:
   baseurl_source: spec
   description: Air freight bookings.
   name: Maersk AirBookings API
+  phrasing_intents:
+  - id: createAirBooking
+    intent: Book air freight
+    question: How do I book air freight from one airport to another?
+  - id: getAirBooking
+    intent: Get an air booking
+    question: What are the details of an air freight booking?
+  phrasing_ops: 2
   slug: maersk-line-airbookings-api
 - baseURL: https://api.maersk.com
   baseurl_source: spec
   description: Create and manage ocean shipment bookings.
   name: Maersk Bookings API
+  phrasing_intents:
+  - id: createBooking
+    intent: Book an ocean shipment
+    question: How do I request a booking with a carrier service code?
+  - id: getBooking
+    intent: Retrieve an ocean booking
+    question: What are the details of a booking I already made?
+  - id: amendBooking
+    intent: Amend an ocean booking
+    question: How do I change the equipment on a booking I already made?
+  - id: cancelBooking
+    intent: Cancel an ocean booking
+    question: How do I cancel a container booking I no longer need?
+  phrasing_ops: 4
   slug: maersk-line-bookings-api
 - baseURL: https://api.productmanagement.maersk.com
   baseurl_source: spec
   description: Supported container size and type combinations.
   name: Maersk Containers API
+  phrasing_intents:
+  - id: listContainers
+    intent: List container size-types for offers
+    question: Which container sizes and types can I request offers for?
+  phrasing_ops: 1
   slug: maersk-line-containers-api
 - baseURL: https://api.maersk.com
   baseurl_source: spec
   description: Demurrage and detention charges and clocks.
   name: Maersk DemurrageDetention API
+  phrasing_intents:
+  - id: getDemurrageDetention
+    intent: Get demurrage and detention charges for containers
+    question: How much demurrage and detention is accruing on my import containers?
+  phrasing_ops: 1
   slug: maersk-line-demurragedetention-api
 - baseURL: https://api.productmanagement.maersk.com
   baseurl_source: spec
   description: Origin and destination port lookups.
   name: Maersk Locations API
+  phrasing_intents:
+  - id: getPortPairs
+    intent: List origin-destination port pairs
+    question: Which origin and destination port pairs can I book a shipment between?
+  - id: getOriginPorts
+    intent: List origin ports with offers
+    question: Which ports can I ship from with offers available?
+  - id: getDestinationPorts
+    intent: List destination ports with offers
+    question: Which ports can I ship to with offers available?
+  phrasing_ops: 3
   slug: maersk-line-locations-api
 - baseURL: https://api.productmanagement.maersk.com
   baseurl_source: spec
   description: Product offers, prices, and surcharges.
   name: Maersk Offers API
+  phrasing_intents:
+  - id: listAvailableOffers
+    intent: Get ocean freight offers for a departure date
+    question: What ocean shipping rates and schedules are available for a given route and departure date?
+  phrasing_ops: 1
   slug: maersk-line-offers-api
 - baseURL: https://api.maersk.com
   baseurl_source: spec
   description: Sailing schedules and vessel routings.
   name: Maersk Schedules API
+  phrasing_intents:
+  - id: getPointToPointSchedules
+    intent: Find sailing options between ports
+    question: Which vessels sail from a city in a country to a destination city in another country?
+  - id: getServiceSchedules
+    intent: Get a carrier service's port rotations
+    question: What ports does a carrier service visit in order?
+  phrasing_ops: 2
   slug: maersk-line-schedules-api
 - baseURL: https://api.maersk.com
   baseurl_source: spec
   description: Container and shipment tracking events.
   name: Maersk Tracking API
+  phrasing_intents:
+  - id: listShipmentEvents
+    intent: List neutralized tracking events for a shipment
+    question: Where is a container or shipment right now, with planned and actual times?
+  - id: listContainerEvents
+    intent: List the full event stream for a container
+    question: What transport, equipment and shipment events has a container gone through?
+  phrasing_ops: 2
   slug: maersk-line-tracking-api
 - baseURL: https://api.maersk.com
   baseurl_source: spec
   description: Verified Gross Mass declarations.
   name: Maersk VGM API
+  phrasing_intents:
+  - id: submitVgm
+    intent: Submit VGM entries for a shipment
+    question: How do I submit verified gross mass for a shipment's containers?
+  - id: getVgm
+    intent: Get a shipment's VGM entries
+    question: What verified gross mass has been recorded for each container on a shipment?
+  phrasing_ops: 2
   slug: maersk-line-vgm-api
 - baseURL: https://api.maersk.com
   baseurl_source: spec
   description: Electronic bill of lading lifecycle.
   name: Maersk Bill of Lading API
+  phrasing_intents:
+  - id: getTransportDocument
+    intent: Get a carrier transport document
+    question: What is the current state of a carrier-issued bill of lading?
+  - id: approveTransportDocument
+    intent: Approve a carrier transport document
+    question: How does a shipper approve a draft bill of lading?
+  phrasing_ops: 2
   slug: maersk-line-bill-of-lading-api
 artifact_total: 80
 collections:
@@ -329,6 +413,11 @@ common:
   title: ''
   type: Authentication
   url: https://developer.maersk.com/support/authorisation
+- group: other
+  href: https://artifacts.apis.io/maersk-line/privacy/maersk-line-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/maersk-line-privacy-policy.yml
 created: '2026-05-25'
 description: A.P. Moller - Maersk is the Danish integrated container shipping and logistics company. Maersk operates one of the world's largest ocean fleets and a global network of warehouses, inland transport, customs services, and air-freight capacity through Maersk Air Cargo. The Maersk Developer Portal exposes a catalogue of APIs for Track and Trace, Ocean Booking (DCSA-aligned), Schedules, Product Offers and pricing, electronic Bills of Lading, Verified Gross Mass, Demurrage and Detention, Air Booking, VGM, and container Maintenance and Repair. Many of Maersk's APIs implement Digital Container Shipping Association (DCSA) interface standards so the same client can address multiple carriers.
 examples:
@@ -372,7 +461,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Maersk Line Finops
+  name: Maersk Finops
   primary_unit: ''
   service_category: Logistics and Shipping
   slug: maersk-line-finops
@@ -413,21 +502,21 @@ modified: '2026-05-25'
 name: Maersk
 nav: Providers
 network: true
-overview: 'Maersk publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including AirBookings API, Bookings API, Containers API, and 8 more. Tagged areas include Shipping, Logistics, Container Shipping, Ocean Freight, and Air Freight.
+overview: 'Maersk publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including AirBookings API, Bookings API, Containers API, and 8 more. Tagged areas include Shipping, Logistics, Container Shipping, Ocean Freight, and Air Freight.
 
 
   The Maersk catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Maersk''s developer surface includes authentication, developer portal, documentation, support, getting-started guide, FAQ, engineering blog, and 32 more developer resources.'
+  Maersk''s developer surface includes authentication, developer portal, documentation, support, getting-started guide, FAQ, engineering blog, and 33 more developer resources.'
 plans:
-- name: Maersk Line Plans Pricing
+- name: Maersk Plans Pricing
   plan_count: 5
   slug: maersk-line-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Maersk Line Rate Limits
+  name: Maersk Rate Limits
   slug: maersk-line-rate-limits
 rules:
 - authorship: generated
@@ -454,15 +543,32 @@ rules:
     warn: 2
   slug: maersk-rules
 scopes:
-- name: Maersk Line Scopes
+- name: Maersk Scopes
   scope_count: 4
   slug: maersk-line-scopes
   summary_line: 4 scopes · clientCredentials
 score:
   band: developing
-  composite: 44.7
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.88
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -470,18 +576,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 27.3
-    contract_quality: 65.5
+    contract_quality: 73.3
     developer_ergonomics: 39.3
-    discoverability: 62.5
-    operational_transparency: 15.8
+    discoverability: 69.6
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - denmark
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 44.7
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     contracts:
@@ -495,8 +601,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -504,15 +610,15 @@ score:
 screenshot: https://apis.io/screenshots/maersk-line/maersk-line-2026-06-20T184832.png
 security:
 - kind: authentication
-  name: Maersk Line Authentication
+  name: Maersk Authentication
   slug: maersk-line-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Maersk Line Domain Security
+  name: Maersk Domain Security
   slug: maersk-line-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Maersk Line Vulnerability Disclosure
+  name: Maersk Vulnerability Disclosure
   slug: maersk-line-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: maersk-line

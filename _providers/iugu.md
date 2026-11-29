@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 79
+- acting_count: 71
   human_in_the_loop: 0
   name: Iugu Agentic Access
-  operation_count: 144
+  operation_count: 132
   slug: iugu-agentic-access
-  summary_line: 144 operations · 79 acting
+  summary_line: 132 operations · 71 acting
 api_count: 47
 apis:
 - baseURL: https://api.iugu.com/v1
@@ -264,6 +268,11 @@ apis:
   slug: iugu-webhooks-api
 artifact_total: 50
 common:
+- group: other
+  href: https://artifacts.apis.io/iugu/capabilities/iugu-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/iugu-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/iugu/agentic-access/iugu-agentic-access.yml
   title: ''
@@ -409,18 +418,18 @@ modified: '2026-06-13'
 name: Iugu
 nav: Providers
 network: true
-overview: 'Iugu publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Accounts API, Advancement Request API, and 40 more. Tagged areas include Payments, Brazil, Invoicing, Subscription, and Boleto.
+overview: 'Iugu publishes 47 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Account API, Accounts API, Advancement Request API, and 40 more. Tagged areas include Payments, Brazil, Invoicing, Subscription, and Boleto.
 
 
   The Iugu catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Iugu''s developer surface includes support, authentication, documentation, engineering blog, pricing, and 23 more developer resources.'
+  Iugu''s developer surface includes support, authentication, documentation, engineering blog, pricing, and 24 more developer resources.'
 plans:
 - name: Iugu Plans Pricing
   plan_count: 0
   slug: iugu-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Iugu Rate Limits
@@ -439,23 +448,40 @@ rules:
     warn: 6
   slug: iugu-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.65
+      facet: regulatory
+      mean: 19.5
+      score: 15.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.9
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 56.6
-    developer_ergonomics: 38.1
-    discoverability: 78.6
-    operational_transparency: 36.8
+    contract_quality: 63.8
+    developer_ergonomics: 45.2
+    discoverability: 89.3
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -463,7 +489,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 40.0
+  previous_composite: 42.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -479,8 +505,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-06'
+  score: 42.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Scheduling, availability and bookings for the 42min platform.
@@ -54,7 +58,7 @@ apis:
   description: The 42min public REST API.
   name: 42min API API
   slug: 42min-api-api
-artifact_total: 15
+artifact_total: 16
 asyncapis:
 - description: ''
   name: 42Min Us Webhooks
@@ -199,6 +203,21 @@ common:
   title: ''
   type: Website
   url: https://42min.us/
+- group: commercial
+  href: https://artifacts.apis.io/42min-us/terms/42min-us-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/42min-us-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/42min-us/eligibility/42min-us-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/42min-us-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/42min-us/ai-preferences/42min-us-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/42min-us-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -212,6 +231,14 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: 42min offers a free, highly customizable meeting scheduling platform featuring routing forms, automations, round‑robin scheduling, meeting polls, team management, and a robust API with webhooks in 14 programming languages. It enables businesses to streamline appointment booking, integrate with CRM systems, and automate workflows without cost.
+finops:
+- has_sources: true
+  method: derived
+  name: 42min Finops
+  primary_unit: seat
+  service_category: ''
+  slug: 42min-us-finops
+  template: false
 image: https://42min.us/og/cover.png
 json_schemas:
 - name: Booking
@@ -242,21 +269,21 @@ modified: '2026-10-31'
 name: 42min
 nav: Providers
 network: true
-overview: '42min publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API API, and 1 more. Tagged areas include Scheduling, Free, Webhook, and Automation.
+overview: '42min publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API API, and 1 more. Tagged areas include Scheduling, Free, Webhook, and Automation.
 
 
   The 42min catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  42min''s developer surface includes changelog, authentication, support, signup flow, pricing, engineering blog, getting-started guide, and 23 more developer resources.'
+  42min''s developer surface includes changelog, authentication, support, signup flow, pricing, engineering blog, getting-started guide, and 26 more developer resources.'
 plans:
-- name: 42Min Us Plans Pricing
+- name: 42min Plans Pricing
   plan_count: 2
   slug: 42min-us-plans-pricing
-random_paper: 7
+random_paper: 1
 rate_limits:
 - limit_count: 8
-  name: 42Min Us Rate Limits
+  name: 42min Rate Limits
   slug: 42min-us-rate-limits
 rules:
 - authorship: generated
@@ -273,23 +300,46 @@ rules:
   slug: 42min-us-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 51.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.48
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 77.8
+    artifact_dirs: 34
+    catalog_earned: 80.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 37.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 1.3
   facets:
-    access_clarity: 38.2
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 60.4
-    developer_ergonomics: 31.4
-    discoverability: 58.0
-    operational_transparency: 43.4
-  previous_composite: 52.5
+    contract_quality: 62.7
+    developer_ergonomics: 44.5
+    discoverability: 66.1
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.2
   provenance:
     conformance: derived
     mcp: derived
@@ -299,21 +349,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: 42Min Us Authentication
+  name: 42min Authentication
   slug: 42min-us-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: 42Min Us Domain Security
+  name: 42min Domain Security
   slug: 42min-us-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: 42min-us

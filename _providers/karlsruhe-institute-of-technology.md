@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.1
-  scored_at: '2026-11-06'
+  score: 15.8
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: KITopen is KIT's central open-access institutional repository for the bibliographic data, full texts, images, research data and AV media of KIT scientists. It is built on dbkit, the web application fr
@@ -184,13 +188,28 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/karlsruhe-institute-of-technology/terms/karlsruhe-institute-of-technology-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/karlsruhe-institute-of-technology-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/karlsruhe-institute-of-technology/privacy/karlsruhe-institute-of-technology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/karlsruhe-institute-of-technology-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/karlsruhe-institute-of-technology/data-license/karlsruhe-institute-of-technology-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/karlsruhe-institute-of-technology-data-license.yml
 created: '2026-06-03'
 description: 'Karlsruhe Institute of Technology (KIT) is a public research university and national research center of the Helmholtz Association in Karlsruhe, Germany, and a member of the TU9 alliance of German institutes of technology. KIT publishes no central developer portal and no institution-authored API contract: api.kit.edu, developer.kit.edu, data.kit.edu and opendata.kit.edu do not resolve at all. What it does operate, and what this profile records, is a set of standards-protocol and self-hosted surfaces on its own kit.edu domain, every one of them probed live on 2026-09-01 rather than taken from a link. The KIT Library runs an OAI-PMH 2.0 provider for the KITopen institutional repository (repositoryName "KITopen", built on the Library''s own dbkit framework) and a self-hosted Koha catalogue whose REST API answers keyless on its /public path. The Scientific Computing Center runs a Shibboleth SAML 2.0 Identity Provider registered in the DFN-AAI federation, a Keycloak OpenID Connect
   realm, and the KI-Toolbox, an Open WebUI deployment serving locally hosted large language models. RADAR4KIT, KIT''s research-data repository, is a tenancy on FIZ Karlsruhe''s RADAR service running on KIT infrastructure. KIT is a DataCite direct member and a Crossref member in its own right. Three of these surfaces answer with a product''s generic contract (Koha, RADAR, Open WebUI) rather than KIT''s own engineering; the deployments are recorded here and those contracts are deliberately not saved under KIT''s name.'
 finops:
 - has_sources: true
   method: generated
-  name: Karlsruhe Institute Of Technology Finops
+  name: Karlsruhe Institute of Technology Finops
   primary_unit: ''
   service_category: Education
   slug: karlsruhe-institute-of-technology-finops
@@ -212,21 +231,32 @@ overview: 'Karlsruhe Institute of Technology is listed with 9 APIs on the [APIs.
   The Karlsruhe Institute of Technology catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Karlsruhe Institute of Technology''s developer surface includes GitHub presence, support, engineering blog, and 24 more developer resources.'
+  Karlsruhe Institute of Technology''s developer surface includes GitHub presence, support, engineering blog, and 27 more developer resources.'
 plans:
-- name: Karlsruhe Institute Of Technology Plans Pricing
+- name: Karlsruhe Institute of Technology Plans Pricing
   plan_count: 2
   slug: karlsruhe-institute-of-technology-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Karlsruhe Institute Of Technology Rate Limits
+  name: Karlsruhe Institute of Technology Rate Limits
   slug: karlsruhe-institute-of-technology-rate-limits
 score:
   band: thin
-  composite: 33.9
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 18.4
+      score: 30.4
+      weight: 0.15
+    base: 34.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.72
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -234,12 +264,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 0.0
-    contract_quality: 36.5
+    contract_quality: 42.9
     developer_ergonomics: 35.7
     discoverability: 82.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -248,7 +278,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 33.9
+  previous_composite: 36.7
   provenance:
     conformance: first-party
   regulatory:
@@ -257,8 +287,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -267,11 +297,11 @@ score:
 screenshot: https://apis.io/screenshots/karlsruhe-institute-of-technology/karlsruhe-institute-of-technology-2026-06-20T183922.png
 security:
 - kind: domain-security
-  name: Karlsruhe Institute Of Technology Domain Security
+  name: Karlsruhe Institute of Technology Domain Security
   slug: karlsruhe-institute-of-technology-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Karlsruhe Institute Of Technology Vulnerability Disclosure
+  name: Karlsruhe Institute of Technology Vulnerability Disclosure
   slug: karlsruhe-institute-of-technology-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: karlsruhe-institute-of-technology

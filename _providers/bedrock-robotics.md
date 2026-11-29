@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/bedrock-robotics-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/bedrock-robotics/terms/bedrock-robotics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bedrock-robotics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bedrock-robotics/privacy/bedrock-robotics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bedrock-robotics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bedrock-robotics/eligibility/bedrock-robotics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bedrock-robotics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bedrock-robotics/data-license/bedrock-robotics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bedrock-robotics-data-license.yml
 created: '2026-07-17'
 description: Bedrock Robotics develops advanced autonomy for the built world, retrofitting existing heavy construction machinery with an autonomous kit the company calls the Bedrock Operator. The system adds machine intelligence to equipment such as excavators and dozers so jobsites can run around the clock with reduced human intervention, compressing project timelines, improving safety by removing operators from hazardous work, and enabling remote progress tracking. Backed by 8vc and Emergence Capital, the company raised a $270M Series B. Bedrock is a robotics and physical-autonomy company; it publishes no public developer API, documentation, or SDK surface at this time. This profile tracks the company in the API Evangelist network and captures its public web and security posture.
 image: https://bedrockrobotics.com/static-image.jpg
@@ -76,13 +100,24 @@ network: true
 overview: 'Bedrock Robotics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Robotics, Autonomy, Construction, and Heavy Equipment.
 
 
-  Bedrock Robotics'' developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 12
+  Bedrock Robotics'' developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 6
 score:
-  band: minimal
-  composite: 10.1
+  band: emerging
+  composite: 11.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 12.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.75
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +125,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 10.1
+  previous_composite: 11.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

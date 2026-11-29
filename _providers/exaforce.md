@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -85,6 +89,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/exaforce-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/exaforce/terms/exaforce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/exaforce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/exaforce/privacy/exaforce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/exaforce-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/exaforce/compliance/exaforce-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/exaforce-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/exaforce/eligibility/exaforce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/exaforce-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/exaforce/ai-preferences/exaforce-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/exaforce-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/exaforce/data-license/exaforce-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/exaforce-data-license.yml
 created: '2026-07-17'
 description: Exaforce is a security operations platform that pairs AI agents with a unified data layer to help teams detect, triage, investigate, and respond to threats faster. Its four autonomous "Exabot" agents (Detect, Triage, Investigate, and Respond) automate SOC workflows across 100+ data sources spanning cloud, identity, endpoint, SaaS, and code repositories, and can run as a self-operated platform or as a managed detection and response (MDR) service staffed by expert analysts working alongside the AI 24/7. Exaforce positions itself as an agentic-SOC alternative to traditional SIEM tooling while retaining integration compatibility. The company is backed by Mayfield and profiled in the API Evangelist network. No public developer API or reference documentation is currently published; this profile captures the company's public web, security, and trust surface.
 image: https://cdn.prod.website-files.com/67d895a4a98745273854676e/6903c255b37fa747f21907e0_Exaforce-Logo.png
@@ -96,13 +130,24 @@ network: true
 overview: 'Exaforce is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Security Operations, and SOC.
 
 
-  Exaforce''s developer surface includes engineering blog, support, and 9 more developer resources.'
-random_paper: 5
+  Exaforce''s developer surface includes engineering blog, support, and 15 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 13.7
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 17.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.01
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -110,21 +155,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 0.0
-  previous_composite: 13.7
+    operational_transparency: 4.8
+  previous_composite: 17.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

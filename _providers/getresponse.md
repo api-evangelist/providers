@@ -21,16 +21,19 @@ agent_readiness:
     agent_skills: true
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: documented
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.9
-  scored_at: '2026-11-06'
+  score: 54.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 93
   human_in_the_loop: 1
-  name: Getresponse Agentic Access
+  name: GetResponse Agentic Access
   operation_count: 220
   slug: getresponse-agentic-access
   summary_line: 220 operations · 93 acting · 1 human-in-the-loop
@@ -1347,13 +1351,43 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/getresponse
+- group: commercial
+  href: https://artifacts.apis.io/getresponse/terms/getresponse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getresponse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getresponse/privacy/getresponse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getresponse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/getresponse/compliance/getresponse-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/getresponse-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/getresponse/eligibility/getresponse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getresponse-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/getresponse/ai-preferences/getresponse-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/getresponse-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/getresponse/data-license/getresponse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/getresponse-data-license.yml
 created: '2026-05-11'
 description: GetResponse is an all-in-one marketing platform for email marketing, marketing automation, landing pages, websites, webinars, SMS, web push, ecommerce and content monetization, used by small businesses, marketers and enterprises. The GetResponse API v3 is a JSON REST API authenticated with an X-Auth-Token header carrying an API key prefixed with "api-key ", or with OAuth 2.0. The provider publishes a machine-readable OpenAPI 3.0.0 describing 220 operations across 141 paths and 42 product areas — contacts, campaigns, newsletters, autoresponders, transactional email, SMS, forms and popups, landing pages, websites, webinars, workflows, imports, suppressions and a full ecommerce tree of shops, products, variants, categories, carts, orders and taxes. The spec is discoverable through an RFC 9727 API catalog at /.well-known/api-catalog, and GetResponse also publishes an llms.txt and its own Agent Skill for the public API. Enterprise customers run on the separate GetResponse MAX platform,
   which requires an additional X-Domain header.
 finops:
 - has_sources: true
   method: derived
-  name: Getresponse Finops
+  name: GetResponse Finops
   primary_unit: subscription
   service_category: ''
   slug: getresponse-finops
@@ -1364,24 +1398,24 @@ modified: '2026-08-13'
 name: GetResponse
 nav: Providers
 network: true
-overview: 'GetResponse publishes 49 API contracts indexed on the [APIs.io](https://apis.io/) network, including A/B tests API, A/B tests - subject API, Accounts API, and 46 more. Tagged areas include Email Marketing, Marketing Automation, Landing Pages, Webinars, and Conversion Funnels.
+overview: 'GetResponse publishes 50 API contracts, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including A/B tests API, A/B tests - subject API, Accounts API, and 46 more. Tagged areas include Email Marketing, Marketing Automation, Landing Pages, Webinars, and Conversion Funnels.
 
 
   The GetResponse catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  GetResponse''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
+  GetResponse''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 40 more developer resources.'
 plans:
-- name: Getresponse Plans Pricing
+- name: GetResponse Plans Pricing
   plan_count: 4
   slug: getresponse-plans-pricing
-- name: Getresponse Price Estimates
+- name: GetResponse Price Estimates
   plan_count: 0
   slug: getresponse-price-estimates
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 3
-  name: Getresponse Rate Limits
+  name: GetResponse Rate Limits
   slug: getresponse-rate-limits
 rules:
 - authorship: generated
@@ -1397,34 +1431,51 @@ rules:
     warn: 17
   slug: getresponse-rules
 scopes:
-- name: Getresponse Scopes
+- name: GetResponse Scopes
   scope_count: 1
   slug: getresponse-scopes
   summary_line: 1 scope · implicit/authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 76.6
+  composite: 74.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.68
+      facet: regulatory
+      mean: 20.4
+      score: 38.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 67.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.69
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 65.4
     developer_ergonomics: 76.2
     discoverability: 89.3
-    operational_transparency: 57.9
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - poland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.3
+  previous_composite: 74.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1444,9 +1495,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 43.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1454,15 +1505,15 @@ score:
 screenshot: https://apis.io/screenshots/getresponse/getresponse-2026-06-20T181811.png
 security:
 - kind: authentication
-  name: Getresponse Authentication
+  name: GetResponse Authentication
   slug: getresponse-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Getresponse Domain Security
+  name: GetResponse Domain Security
   slug: getresponse-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Getresponse Trust Center
+  name: GetResponse Trust Center
   slug: getresponse-trust-center
   summary_line: SOC 2, PCI DSS, GDPR
 skill_count: 3

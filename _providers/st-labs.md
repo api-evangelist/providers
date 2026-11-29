@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -88,6 +92,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/st-labs-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/st-labs/terms/st-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/st-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/st-labs/privacy/st-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/st-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/st-labs/compliance/st-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/st-labs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/st-labs/eligibility/st-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/st-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/st-labs/ai-preferences/st-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/st-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/st-labs/data-license/st-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/st-labs-data-license.yml
 created: '2026-07-17'
 description: ST Labs (Standard Template Labs, stlabs.com) is an AI-native IT service management platform that turns historical ticket data, knowledge bases, and enterprise integrations into instant resolutions, automated workflows, and a living graph of the organization. Its capabilities span smart ticket enrichment (auto-classify, prioritize, attach resolution context), AI clustering into self-healing workflows, AI-agent self-service, and a "Digital Twin" / Axiom context graph that maps real-time relationships between people, applications, infrastructure, and processes and is queryable in natural language. The product connects to 100+ systems (ServiceNow, Okta, AWS, Datadog, Slack, Workday, and more) across ITSM, identity, cloud, security, and collaboration. As of mid-2026 the company is in early-access/waitlist stage with no public developer API, and is backed by CRV and ICONIQ Capital.
 image: https://stlabs.com/images/og-default.jpg
@@ -99,13 +133,24 @@ network: true
 overview: 'ST Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, ITSM, IT Operations, AI Agents, and Workflow Automation.
 
 
-  ST Labs'' developer surface includes pricing, signup flow, engineering blog, and 8 more developer resources.'
-random_paper: 22
+  ST Labs'' developer surface includes pricing, signup flow, engineering blog, and 14 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 19.3
+  composite: 21.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 19.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.01
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -113,21 +158,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 19.3
+    operational_transparency: 9.5
+  previous_composite: 21.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -136,15 +182,15 @@ score:
 screenshot: https://apis.io/screenshots/st-labs/st-labs-2026-09-02T160652.png
 security:
 - kind: domain-security
-  name: St Labs Domain Security
+  name: ST Labs Domain Security
   slug: st-labs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: St Labs Vulnerability Disclosure
+  name: ST Labs Vulnerability Disclosure
   slug: st-labs-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: St Labs Trust Center
+  name: ST Labs Trust Center
   slug: st-labs-trust-center
   summary_line: trust center published
 slug: st-labs

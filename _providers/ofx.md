@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - baseURL: https://beta.api.ofx.com
@@ -85,7 +89,7 @@ apis:
   description: The Token API from OFX — 1 operation(s) for token.
   name: OFX Token API
   slug: ofx-token-api
-artifact_total: 34
+artifact_total: 35
 common:
 - group: other
   href: https://artifacts.apis.io/ofx/vendors/ofx-vendors.yml
@@ -192,12 +196,17 @@ common:
   title: ''
   type: Support
   url: https://www.ofx.com/en-us/business/help/
+- group: other
+  href: https://artifacts.apis.io/ofx/privacy/ofx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ofx-privacy-policy.yml
 created: '2026-09-22'
 description: OFX provides a global money transfer platform enabling businesses and individuals to send payments in over 30 currencies to 180+ countries. It offers corporate cards, multi‑currency accounts, FX solutions, and integrated tools for accounting software like QuickBooks and Xero. The service includes spend management, fraud prevention, and a control hub for approvals and budgeting, catering to both personal and business financial needs.
 finops:
 - has_sources: true
   method: derived
-  name: Ofx Finops
+  name: OFX Finops
   primary_unit: seat
   service_category: ''
   slug: ofx-finops
@@ -228,6 +237,9 @@ json_schemas:
 - name: PatchV1BusinessBeneficiariesBeneficiaryidResponse
   property_count: 31
   slug: ofx-patch-v1-business-beneficiaries-beneficiaryid-response
+- name: PostAuthorizationCodeResponse
+  property_count: 1
+  slug: ofx-post-authorization-code-response
 - name: PostOpenBankingV31AispAccountAccessConsentsRequest
   property_count: 6
   slug: ofx-post-open-banking-v31-aisp-account-access-consents-request
@@ -268,18 +280,18 @@ overview: 'OFX is listed with 8 APIs on the [APIs.io](https://apis.io/) network,
   The OFX catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OFX''s developer surface includes authentication, getting-started guide, documentation, engineering blog, pricing, support, and 17 more developer resources.'
+  OFX''s developer surface includes authentication, getting-started guide, documentation, engineering blog, pricing, support, and 18 more developer resources.'
 plans:
-- name: Ofx Plans Pricing
+- name: OFX Plans Pricing
   plan_count: 3
   slug: ofx-plans-pricing
-- name: Ofx Price Estimates
+- name: OFX Price Estimates
   plan_count: 0
   slug: ofx-price-estimates
 random_paper: 21
 rate_limits:
 - limit_count: 2
-  name: Ofx Rate Limits
+  name: OFX Rate Limits
   slug: ofx-rate-limits
 rules:
 - authorship: generated
@@ -295,29 +307,46 @@ rules:
     warn: 2
   slug: ofx-rules
 scopes:
-- name: Ofx Scopes
+- name: OFX Scopes
   scope_count: 1
   slug: ofx-scopes
   summary_line: 1 scope · clientCredentials/authorizationCode
 score:
-  band: thin
-  composite: 38.5
+  band: developing
+  composite: 43.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 20.4
+      score: 29.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.81
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 88.8
     catalog_earned_first_party: 20.0
     catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 25.4
-    developer_ergonomics: 29.2
-    discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 46.1
+    contract_quality: 29.2
+    developer_ergonomics: 42.3
+    discoverability: 82.1
+    operational_transparency: 28.6
+  previous_composite: 43.8
   provenance:
     conformance: derived
     contracts:
@@ -333,20 +362,20 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 29.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/ofx/ofx-2026-10-11T111819.png
 security:
 - kind: authentication
-  name: Ofx Authentication
+  name: OFX Authentication
   slug: ofx-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ofx Domain Security
+  name: OFX Domain Security
   slug: ofx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

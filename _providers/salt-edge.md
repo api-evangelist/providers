@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -67,46 +71,118 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Salt Edge — 1 operation(s) for accounts.
   name: Salt Edge Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List accounts for a connection
+    question: What accounts are linked to a connection?
+  phrasing_ops: 1
   slug: salt-edge-accounts-api
 - baseURL: https://www.saltedge.com/api/v5
   baseurl_source: declared
   description: The Connect Sessions API from Salt Edge — 1 operation(s) for connect sessions.
   name: Salt Edge Connect Sessions API
+  phrasing_intents:
+  - id: createConnectSession
+    intent: Start a hosted connection flow
+    question: How do I start a hosted connection flow for a customer?
+  phrasing_ops: 1
   slug: salt-edge-connect-sessions-api
 - baseURL: https://www.saltedge.com/api/v5
   baseurl_source: declared
   description: The Connections API from Salt Edge — 4 operation(s) for connections.
   name: Salt Edge Connections API
+  phrasing_intents:
+  - id: listConnections
+    intent: List a customer's connections
+    question: Which bank connections does a customer have?
+  - id: createConnection
+    intent: Connect a bank account
+    question: How do I link a customer's bank account?
+  - id: showConnection
+    intent: Show a connection
+    question: What status is a connection in?
+  - id: removeConnection
+    intent: Disconnect a bank connection
+    question: How do I unlink a bank account from a customer?
+  - id: reconnectConnection
+    intent: Reconnect a connection with new credentials
+    question: How do I reconnect a connection with new login details?
+  - id: refreshConnection
+    intent: Refresh a connection's data
+    question: How do I pull fresh data from a connection?
+  phrasing_ops: 6
   slug: salt-edge-connections-api
 - baseURL: https://www.saltedge.com/api/v5
   baseurl_source: declared
   description: The Consents API from Salt Edge — 2 operation(s) for consents.
   name: Salt Edge Consents API
+  phrasing_intents:
+  - id: listConsents
+    intent: List account information consents
+    question: Which bank data consents does a customer have?
+  - id: revokeConsent
+    intent: Revoke an account information consent
+    question: How do I stop a bank from pulling data for a customer?
+  phrasing_ops: 2
   slug: salt-edge-consents-api
 - baseURL: https://www.saltedge.com/api/v5
   baseurl_source: declared
   description: The Countries API from Salt Edge — 1 operation(s) for countries.
   name: Salt Edge Countries API
+  phrasing_intents:
+  - id: listCountries
+    intent: List countries supported for connections
+    question: Which countries can I connect bank accounts from?
+  phrasing_ops: 1
   slug: salt-edge-countries-api
 - baseURL: https://www.saltedge.com/api/v5
   baseurl_source: declared
   description: The Customers API from Salt Edge — 2 operation(s) for customers.
   name: Salt Edge Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List or find customers
+    question: How do I find a customer by id?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer to my app?
+  - id: removeCustomer
+    intent: Remove a customer
+    question: How do I delete a customer?
+  phrasing_ops: 3
   slug: salt-edge-customers-api
 - baseURL: https://www.saltedge.com/api/v5
   baseurl_source: declared
   description: The Holder Info API from Salt Edge — 1 operation(s) for holder info.
   name: Salt Edge Holder Info API
+  phrasing_intents:
+  - id: getHolderInfo
+    intent: Get the account holder's name and address
+    question: What name and address is on file for a connection's account holder?
+  phrasing_ops: 1
   slug: salt-edge-holder-info-api
 - baseURL: https://www.saltedge.com/api/v5
   baseurl_source: declared
   description: The Providers API from Salt Edge — 2 operation(s) for providers.
   name: Salt Edge Providers API
+  phrasing_intents:
+  - id: listProviders
+    intent: List banks available for connections
+    question: Which banks can I connect accounts from?
+  - id: showProvider
+    intent: Get details of one bank provider
+    question: What does a single provider record include?
+  phrasing_ops: 2
   slug: salt-edge-providers-api
 - baseURL: https://www.saltedge.com/api/v5
   baseurl_source: declared
   description: The Transactions API from Salt Edge — 1 operation(s) for transactions.
   name: Salt Edge Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List transactions for a connection
+    question: How do I pull transaction history for a bank connection?
+  phrasing_ops: 1
   slug: salt-edge-transactions-api
 artifact_total: 30
 collections:
@@ -220,7 +296,7 @@ modified: '2026-05-08'
 name: Salt Edge
 nav: Providers
 network: true
-overview: 'Salt Edge publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Connect Sessions API, Connections API, and 10 more. Tagged areas include Fintech, Open Banking, PSD2, Aggregator, and Global.
+overview: 'Salt Edge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Accounts API, Connect Sessions API, Connections API, and 10 more. Tagged areas include Fintech, Open Banking, PSD2, Aggregator, and Global.
 
 
   The Salt Edge catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -231,7 +307,7 @@ plans:
 - name: Salt Edge Plans Pricing
   plan_count: 4
   slug: salt-edge-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: Salt Edge Rate Limits
@@ -251,9 +327,26 @@ rules:
   slug: salt-edge-rules
 score:
   band: thin
-  composite: 26.9
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.36
+      facet: regulatory
+      mean: 20.4
+      score: 4.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.62
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -261,18 +354,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 45.7
+    contract_quality: 51.8
     developer_ergonomics: 33.3
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - global
-  previous_composite: 26.9
+  previous_composite: 27.6
   provenance:
     agentic_access: derived
     contracts:
@@ -285,9 +378,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

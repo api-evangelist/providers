@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://open-api.teambridge.com
@@ -198,6 +202,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://teambridge.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/teambridge/terms/teambridge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/teambridge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/teambridge/privacy/teambridge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/teambridge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/teambridge/compliance/teambridge-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/teambridge-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/teambridge/eligibility/teambridge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/teambridge-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/teambridge/ai-preferences/teambridge-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/teambridge-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/teambridge/data-license/teambridge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/teambridge-data-license.yml
 created: '2026-07-17'
 description: Teambridge is an AI-native workforce-management platform for frontline and hourly teams, unifying scheduling, time tracking, instant pay, team communication, onboarding, compliance, and payroll behind autonomous AI agents. For integrators it publishes the Teambridge External API, a unified Collections API (OpenAPI 3.1.0) that reads and writes shifts, users, placements, locations, and custom collections, authenticated with OAuth 2.0 client credentials and complemented by HMAC-signed outbound webhooks for real-time change notification. Teambridge is backed by General Catalyst and Mayfield and reports SOC 2 Type II, ISO 27001, HIPAA, and GDPR compliance.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/teambridge.png
@@ -206,14 +240,14 @@ modified: '2026-09-16'
 name: Teambridge
 nav: Providers
 network: true
-overview: 'Teambridge publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collections (Unified API) API, Documents API, Mappings API, and 2 more. Tagged areas include Company, Workforce Management, Scheduling, Time Tracking, and Payroll.
+overview: 'Teambridge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Collections (Unified API) API, Documents API, Mappings API, and 2 more. Tagged areas include Company, Workforce Management, Scheduling, Time Tracking, and Payroll.
 
 
   The Teambridge catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Teambridge''s developer surface includes documentation, API reference, authentication, pricing, engineering blog, signup flow, and 19 more developer resources.'
-random_paper: 12
+  Teambridge''s developer surface includes documentation, API reference, authentication, pricing, engineering blog, signup flow, and 25 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -233,10 +267,27 @@ scopes:
   slug: teambridge-scopes
   summary_line: 1 scope · clientCredentials
 score:
-  band: developing
-  composite: 53.2
+  band: strong
+  composite: 54.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.17
+      facet: regulatory
+      mean: 18.8
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 50.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.41
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -244,13 +295,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 61.4
+    contract_quality: 64.1
     developer_ergonomics: 42.3
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 53.2
+    operational_transparency: 7.1
+  previous_composite: 54.4
   provenance:
     conformance: first-party
     contracts:
@@ -265,9 +316,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

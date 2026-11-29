@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.6
-  scored_at: '2026-11-06'
+  score: 54.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 4
@@ -89,16 +93,19 @@ apis:
   slug: bewary-bulk-api
 - baseURL: https://api.bewary.app
   baseurl_source: declared
+  conformant_ops: 1
   description: The Calibration API from Bewary — 1 operation(s) for calibration.
   name: Bewary Calibration API
   slug: bewary-calibration-api
 - baseURL: https://api.bewary.app
   baseurl_source: declared
+  conformant_ops: 0
   description: The Datasets API from Bewary — 1 operation(s) for datasets.
   name: Bewary Datasets API
   slug: bewary-datasets-api
 - baseURL: https://api.bewary.app
   baseurl_source: declared
+  conformant_ops: 2
   description: The Directory API from Bewary — 4 operation(s) for directory.
   name: Bewary Directory API
   slug: bewary-directory-api
@@ -167,7 +174,7 @@ apis:
   description: The Webhooks API from Bewary — 4 operation(s) for webhooks.
   name: Bewary Webhooks API
   slug: bewary-webhooks-api
-artifact_total: 37
+artifact_total: 56
 asyncapis:
 - description: ''
   name: Bewary Webhooks
@@ -314,16 +321,103 @@ common:
   title: ''
   type: Documentation
   url: https://bewary.app/docs
+- group: commercial
+  href: https://artifacts.apis.io/bewary/terms/bewary-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bewary-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bewary/privacy/bewary-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bewary-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bewary/eligibility/bewary-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bewary-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bewary/ai-preferences/bewary-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bewary-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bewary/data-license/bewary-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bewary-data-license.yml
 created: '2026-11-02'
 description: Bewary provides a scam detection API and MCP server for apps and AI agents. It checks links, domains, phone numbers, emails, wallets, IBANs, apps and payment handles for scams. A free key offers 1,000 credits per month, with prepaid credit packs available. The service offers real‑time verdicts (scam, suspicious, safe, unknown) and detailed reason codes, supporting developers, security teams and AI integrations. Operated by Reply200 Inc., Bewary aims to help prevent fraud across digital channels.
+finops:
+- has_sources: true
+  method: derived
+  name: Bewary Finops
+  primary_unit: ''
+  service_category: ''
+  slug: bewary-finops
+  template: true
 image: https://bewary.app/og/default.png?v=9ed86ef4
 json_schemas:
+- name: AccountResponse
+  property_count: 2
+  slug: bewary-account-response
+- name: AssessIn
+  property_count: 2
+  slug: bewary-assess-in
+- name: AssessResponse
+  property_count: 11
+  slug: bewary-assess-response
+- name: BacktestCreated
+  property_count: 8
+  slug: bewary-backtest-created
+- name: BacktestIn
+  property_count: 1
+  slug: bewary-backtest-in
+- name: BacktestReport
+  property_count: 12
+  slug: bewary-backtest-report
+- name: BillingSettingsIn
+  property_count: 2
+  slug: bewary-billing-settings-in
+- name: BillingSettings
+  property_count: 4
+  slug: bewary-billing-settings
+- name: BulkManifest
+  property_count: 9
+  slug: bewary-bulk-manifest
+- name: CheckoutIn
+  property_count: 1
+  slug: bewary-checkout-in
+- name: DatasetList
+  property_count: 2
+  slug: bewary-dataset-list
 - name: Envelope
   property_count: 18
   slug: bewary-envelope
+- name: EventPage
+  property_count: 4
+  slug: bewary-event-page
+- name: KeyCreated
+  property_count: 3
+  slug: bewary-key-created
+- name: KeyIn
+  property_count: 2
+  slug: bewary-key-in
+- name: KeyInfo
+  property_count: 6
+  slug: bewary-key-info
+- name: KeyList
+  property_count: 1
+  slug: bewary-key-list
+- name: KeyPatch
+  property_count: 1
+  slug: bewary-key-patch
 - name: RelatedResponse
   property_count: 15
   slug: bewary-related-response
+- name: SiteCalibration
+  property_count: 9
+  slug: bewary-site-calibration
 - name: WatchCreated
   property_count: 11
   slug: bewary-watch-created
@@ -346,18 +440,18 @@ modified: '2026-11-02'
 name: Bewary
 nav: Providers
 network: true
-overview: 'Bewary publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, App API, Assess API, and 20 more. Tagged areas include Company, Security, Fraud Prevention, and MCP.
+overview: 'Bewary publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Account API, App API, Assess API, and 20 more. Tagged areas include Company, Security, Fraud Prevention, and MCP.
 
 
   The Bewary catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Bewary''s developer surface includes CLI, changelog, authentication, support, pricing, getting-started guide, API reference, and 23 more developer resources.'
+  Bewary''s developer surface includes CLI, changelog, authentication, support, pricing, getting-started guide, API reference, and 28 more developer resources.'
 plans:
 - name: Bewary Plans Pricing
   plan_count: 5
   slug: bewary-plans-pricing
-random_paper: 2
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -372,22 +466,47 @@ rules:
     warn: 7
   slug: bewary-rules
 score:
-  band: developing
-  composite: 49.7
+  band: strong
+  composite: 62.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 59.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.89
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 38
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 70.8
-    developer_ergonomics: 44.6
-    discoverability: 57.1
-    operational_transparency: 23.7
+    contract_quality: 74.7
+    developer_ergonomics: 61.3
+    discoverability: 75.0
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -403,13 +522,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 38.9
 security:
 - kind: authentication
   name: Bewary Authentication

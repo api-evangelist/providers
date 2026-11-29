@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -52,41 +56,150 @@ apis:
   baseurl_source: declared
   description: Manage survey decline records
   name: Wootric Declines API
+  phrasing_intents:
+  - id: listDeclines
+    intent: List survey declines across all users
+    question: Which users declined our survey across the whole account?
+  - id: listEndUserDeclines
+    intent: List declines for one end user
+    question: What declines has a specific end user recorded?
+  - id: createDecline
+    intent: Record a decline for an end user
+    question: How do I log that a customer declined the survey?
+  - id: getEndUserDecline
+    intent: Get one decline for an end user
+    question: What details are stored for a single decline?
+  - id: deleteDecline
+    intent: Delete a decline
+    question: Can I remove a declined survey response?
+  - id: updateDecline
+    intent: Update a decline
+    question: Can I change the end user recorded on a decline?
+  phrasing_ops: 6
   slug: wootric-declines-api
 - baseURL: https://api.wootric.com
   baseurl_source: declared
   description: Send email surveys and retrieve email statistics
   name: Wootric Email Surveys API
+  phrasing_intents:
+  - id: sendEmailSurvey
+    intent: Email a survey to up to 100 recipients
+    question: How do I email a survey to a batch of customers?
+  - id: sendEmailSurveyCsv
+    intent: Email surveys from a CSV
+    question: Can I send surveys to up to 5000 recipients from a CSV?
+  - id: getEmailStats
+    intent: Get email survey statistics
+    question: How many email surveys were sent over a period?
+  - id: getEmailStatsSources
+    intent: List email sources for stats
+    question: Which sources feed my email statistics?
+  - id: generateBounceReport
+    intent: Email a bounce report to the account owner
+    question: Can I get a report of emails that bounced?
+  phrasing_ops: 5
   slug: wootric-email-surveys-api
 - baseURL: https://api.wootric.com
   baseurl_source: declared
   description: Manage end user profiles and metadata
   name: Wootric End Users API
+  phrasing_intents:
+  - id: listEndUsers
+    intent: List end users
+    question: How do I get every end user in my account?
+  - id: createEndUser
+    intent: Create an end user
+    question: How do I add a new end user to Wootric?
+  - id: getEndUser
+    intent: Get an end user
+    question: How do I look up one end user by ID?
+  - id: updateEndUser
+    intent: Update an end user
+    question: How do I change an end user's email or properties?
+  - id: deleteEndUser
+    intent: Delete an end user
+    question: How do I remove an end user from my account?
+  - id: getEndUserByPhone
+    intent: Find an end user by phone number
+    question: How do I find an end user from their phone number?
+  - id: exportEndUserData
+    intent: Export an end user's data
+    question: How do I export all data for one end user?
+  phrasing_ops: 7
   slug: wootric-end-users-api
 - baseURL: https://api.wootric.com
   baseurl_source: declared
   description: Retrieve NPS summary metrics
   name: Wootric Metrics API
+  phrasing_intents:
+  - id: getNpsSummary
+    intent: Get NPS summary metrics
+    question: What is my NPS score for last month?
+  phrasing_ops: 1
   slug: wootric-metrics-api
 - baseURL: https://api.wootric.com
   baseurl_source: declared
   description: Manage NPS/CSAT/CES survey responses
   name: Wootric Responses API
+  phrasing_intents:
+  - id: listResponses
+    intent: List all survey responses
+    question: How do I pull every survey response from Wootric?
+  - id: updateResponse
+    intent: Update a survey response
+    question: How do I mark a survey response as completed?
+  - id: listEndUserResponses
+    intent: List all responses for an end user
+    question: What survey responses has a particular customer given?
+  - id: createResponse
+    intent: Submit a survey response for an end user
+    question: How do I record a customer's NPS score?
+  - id: getEndUserResponse
+    intent: Get one survey response for an end user
+    question: What score did a specific customer give on a survey?
+  - id: deleteResponse
+    intent: Delete a survey response
+    question: How do I remove a customer's survey response?
+  - id: listPromoterResponses
+    intent: List promoter responses for an end user
+    question: What 9-10 responses has a customer given?
+  - id: listPassiveResponses
+    intent: List passive responses for an end user
+    question: What 7-8 responses has a customer given?
+  phrasing_ops: 9
   slug: wootric-responses-api
 - baseURL: https://api.wootric.com
   baseurl_source: declared
   description: Access segment definitions
   name: Wootric Segments API
+  phrasing_intents:
+  - id: listSegments
+    intent: List survey segments
+    question: What segments are set up for my surveys?
+  phrasing_ops: 1
   slug: wootric-segments-api
 - baseURL: https://api.wootric.com
   baseurl_source: declared
   description: Manage end user survey settings
   name: Wootric Settings API
+  phrasing_intents:
+  - id: getEndUserSettings
+    intent: Get an end user's survey settings
+    question: What survey settings are configured for a specific end user?
+  - id: updateEndUserSettings
+    intent: Update an end user's survey settings
+    question: How do I stop a user from getting the web NPS survey?
+  phrasing_ops: 2
   slug: wootric-settings-api
 - baseURL: https://api.wootric.com
   baseurl_source: declared
   description: Access survey template configurations
   name: Wootric Survey Templates API
+  phrasing_intents:
+  - id: listSurveyTemplates
+    intent: List survey templates
+    question: What survey templates are available for my NPS, CSAT or CES programs?
+  phrasing_ops: 1
   slug: wootric-survey-templates-api
 artifact_total: 31
 collections:
@@ -226,7 +339,7 @@ modified: '2026-06-13'
 name: Wootric
 nav: Providers
 network: true
-overview: 'Wootric publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Declines API, Email Surveys API, End Users API, and 5 more. Tagged areas include Customer Experience, NPS, CSAT, CES, and Customer Effort Score.
+overview: 'Wootric publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Declines API, Email Surveys API, End Users API, and 5 more. Tagged areas include Customer Experience, NPS, CSAT, CES, and Customer Effort Score.
 
 
   The Wootric catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -237,7 +350,7 @@ plans:
 - name: Wootric Plans Pricing
   plan_count: 3
   slug: wootric-plans-pricing
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Wootric Rate Limits
@@ -256,9 +369,26 @@ rules:
   slug: wootric-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.2
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 32.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.72
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 56.3
     catalog_earned_first_party: 0.0
     catalog_gap: 58.8
@@ -266,13 +396,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 57.0
+    contract_quality: 62.1
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 34.2
+    operational_transparency: 9.5
+  previous_composite: 33.7
   provenance:
     agentic_access: derived
     contracts:
@@ -285,9 +415,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

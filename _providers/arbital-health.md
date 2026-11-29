@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The JSON API behind the Arbital Health adjudication platform at platform.arbitalhealth.com. Observed live and returning JSON, but every resource path answers 401 {"error":"Unauthorized"} to an anonymo
@@ -126,6 +130,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/arbital-health-llms.txt
+- group: other
+  href: https://artifacts.apis.io/arbital-health/privacy/arbital-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arbital-health-privacy-policy.yml
 coverage:
   checked: '2026-08-06'
   detail: Arbital Health runs a real JSON API at platform.arbitalhealth.com/api — /api/health answers 200 — but every resource path, including /api/openapi.json, returns 401 {"error":"Unauthorized"} to an anonymous caller, and no developer portal, API reference or spec exists anywhere on the marketing site (arbitalhealth.com is a 13-page HubSpot CMS site with no /docs, /developers or /api route).
@@ -153,8 +162,8 @@ network: true
 overview: 'Arbital Health is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Insurance, Value-Based Care, and Actuarial.
 
 
-  Arbital Health''s developer surface includes engineering blog, authentication, and 16 more developer resources.'
-random_paper: 18
+  Arbital Health''s developer surface includes engineering blog, authentication, and 17 more developer resources.'
+random_paper: 6
 scopes:
 - name: Arbital Health Scopes
   scope_count: 3
@@ -162,9 +171,20 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: emerging
-  composite: 23.1
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.54
+      facet: regulatory
+      mean: 16.6
+      score: 40.2
+      weight: 0.15
+    base: 20.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.67
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -172,13 +192,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 23.1
+    operational_transparency: 9.5
+  previous_composite: 23.7
   provenance:
     conformance: first-party
   regulatory:
@@ -187,8 +207,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

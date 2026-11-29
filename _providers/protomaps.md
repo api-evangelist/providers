@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: CDN-backed hosted basemap tile API serving OpenStreetMap-derived vector tiles in MVT format. Provides Style JSON, TileJSON, and ZXY tile endpoints. Free for non-commercial use; commercial use requires
@@ -107,6 +111,16 @@ common:
   title: ''
   type: FinOps
   url: finops/protomaps-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/protomaps/terms/protomaps-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/protomaps-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/protomaps/data-license/protomaps-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/protomaps-data-license.yml
 created: 2026-06-13
 description: Protomaps is an open-source map system that delivers an interactive map of the world as a single PMTiles file hosted on cloud storage. It provides a hosted vector tile API powered by Cloudflare CDN, plus tools for converting, serving, and delivering map tiles without servers using HTTP range requests. The PMTiles format enables self-hosting on S3, Cloudflare R2, Azure Blob, and Google Cloud Storage at a fraction of the cost of commercial map APIs.
 finops:
@@ -124,7 +138,7 @@ jsonld:
   property_count: 0
   slug: protomaps-context
 layout: provider
-modified: 2026-06-13
+modified: '2026-06-13'
 name: Protomaps
 nav: Providers
 network: true
@@ -134,21 +148,37 @@ overview: 'Protomaps is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
   The Protomaps catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Protomaps'' developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
+  Protomaps'' developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
 - name: Protomaps Plans Pricing
   plan_count: 4
   slug: protomaps-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Protomaps Rate Limits
   slug: protomaps-rate-limits
 score:
   band: emerging
-  composite: 24.9
+  composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: -0.25
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 27.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.73
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 54.0
     catalog_earned_first_party: 0.0
     catalog_gap: 61.0
@@ -156,24 +186,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 21.3
     contract_governance: 0.0
-    contract_quality: 34.7
+    contract_quality: 41.3
     developer_ergonomics: 11.9
     discoverability: 71.4
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 24.9
+  previous_composite: 25.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

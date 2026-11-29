@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 10.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Provides up-to-hourly CO2 intensity and emissions data from the power sector for countries worldwide. Data is sourced from transmission system operators, market operators, and statistical agencies, co
@@ -105,7 +109,7 @@ description: The International Energy Agency (IEA) provides a REST API for acces
 finops:
 - has_sources: false
   method: generated
-  name: Iea Finops
+  name: International Energy Agency (IEA) Finops
   primary_unit: ''
   service_category: ''
   slug: iea-finops
@@ -121,17 +125,28 @@ overview: 'International Energy Agency (IEA) is listed with 2 APIs on the [APIs.
 
   International Energy Agency (IEA)''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
 plans:
-- name: Iea Plans Pricing
+- name: International Energy Agency (IEA) Plans Pricing
   plan_count: 5
   slug: iea-plans-pricing
-random_paper: 15
+random_paper: 17
 rate_limits:
 - limit_count: 2
-  name: Iea Rate Limits
+  name: International Energy Agency (IEA) Rate Limits
   slug: iea-rate-limits
 score:
   band: emerging
-  composite: 14.8
+  composite: 13.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.98
+      facet: regulatory
+      mean: 13.2
+      score: 0.0
+      weight: 0.15
+    base: 15.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.08
   coverage:
     artifact_dirs: 9
     catalog_earned: 42.0
@@ -141,21 +156,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 14.8
+    operational_transparency: 23.8
+  previous_composite: 13.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -163,7 +179,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Iea Domain Security
+  name: International Energy Agency (IEA) Domain Security
   slug: iea-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: iea

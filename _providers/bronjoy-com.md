@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 15.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Bronjoy platform
@@ -46,6 +50,7 @@ apis:
   slug: bronjoy-api
 - baseURL: https://api.bronjoy.com/api
   baseurl_source: declared
+  conformant_ops: 2
   description: 'Bronjoy Api-spec API: 313 operations.'
   name: Bronjoy Api-spec API
   slug: bronjoy-api-spec-api
@@ -143,6 +148,31 @@ common:
   title: ''
   type: Website
   url: https://bronjoy.com/
+- group: commercial
+  href: https://artifacts.apis.io/bronjoy-com/terms/bronjoy-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bronjoy-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bronjoy-com/privacy/bronjoy-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bronjoy-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bronjoy-com/eligibility/bronjoy-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bronjoy-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bronjoy-com/ai-preferences/bronjoy-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bronjoy-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bronjoy-com/data-license/bronjoy-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bronjoy-com-data-license.yml
 created: '2026-11-03'
 description: Bronjoy is a platform that enables users in Uzbekistan to find and book appointments at over 24,000 salons, clinics, and service venues. The service provides detailed information such as addresses, opening hours, phone numbers, and online booking options where available, helping customers quickly schedule services across the country.
 image: https://bronjoy.com/logo.png
@@ -175,18 +205,18 @@ modified: '2026-11-03'
 name: Bronjoy
 nav: Providers
 network: true
-overview: 'Bronjoy publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Api-spec API, and 1 more. Tagged areas include Company, Booking, Uzbekistan, Salon, and Healthcare.
+overview: 'Bronjoy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Api-spec API, and 1 more. Tagged areas include Company, Booking, Uzbekistan, Salon, and Healthcare.
 
 
   The Bronjoy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bronjoy''s developer surface includes authentication, pricing, documentation, API reference, and 16 more developer resources.'
+  Bronjoy''s developer surface includes authentication, pricing, documentation, API reference, and 21 more developer resources.'
 plans:
-- name: Bronjoy Com Plans Pricing
+- name: Bronjoy Plans Pricing
   plan_count: 2
   slug: bronjoy-com-plans-pricing
-random_paper: 7
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -201,22 +231,52 @@ rules:
     warn: 9
   slug: bronjoy-com-rules
 score:
-  band: thin
-  composite: 35.4
+  band: developing
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 44.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.58
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 20.2
-    discoverability: 67.0
+    contract_quality: 60.3
+    developer_ergonomics: 28.6
+    discoverability: 75.0
     operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - uzbekistan
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.6
   provenance:
     conformance: derived
     mcp: derived
@@ -225,20 +285,20 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 33.3
 security:
 - kind: authentication
-  name: Bronjoy Com Authentication
+  name: Bronjoy Authentication
   slug: bronjoy-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bronjoy Com Domain Security
+  name: Bronjoy Domain Security
   slug: bronjoy-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bronjoy-com

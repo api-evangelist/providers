@@ -1,0 +1,167 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 2.8
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: PPT Depot provides API access to its template catalog. Documentation is not publicly available.
+  name: PPT Depot API
+  slug: ppt-depot-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/pptdepot-com/well-known/pptdepot-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pptdepot-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pptdepot-com/hosts/pptdepot-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pptdepot-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/pptdepot-com/vendors/pptdepot-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pptdepot-com-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/pptdepot-com/security/pptdepot-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/pptdepot-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://pptdepot.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://pptdepot.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://pptdepot.com/privacy
+- group: operate
+  title: ''
+  type: Contact
+  url: mailto:info@pptdepot.com
+coverage:
+  checked: '2026-11-21'
+  detail: No public OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract is available despite a live website.
+  evidence:
+  - status: 200
+    url: https://pptdepot.com/mcp
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-21'
+description: PPT Depot provides high‑impact management consulting and investment banking PowerPoint templates. Their catalog includes topics such as business cases, market analysis, strategic planning, digital transformation, and consulting proposals, all designed by former MBB consultants. The service offers annual subscriptions, slide production services, and a wide range of industry‑specific slide decks for enterprises worldwide.
+image: https://pptdepot.com/images/homepage_collage.gif
+layout: provider
+modified: '2026-11-21'
+name: PPT Depot
+nav: Providers
+network: true
+overview: PPT Depot is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include PowerPoint Templates, Management Consulting, Investment Banking, Slide Production Services, and Subscription Service.
+random_paper: 22
+score:
+  band: minimal
+  composite: 7.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 9.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.0
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 57.1
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Banking & Open Finance
+    regime_id: banking_open_finance
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: PPT Depot Domain Security
+  slug: pptdepot-com-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: pptdepot-com
+tags:
+- PowerPoint Templates
+- Management Consulting
+- Investment Banking
+- Slide Production Services
+- Subscription Service
+- Business Presentations
+website: https://pptdepot.com/
+---

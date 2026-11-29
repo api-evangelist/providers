@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: partial
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.2
-  scored_at: '2026-11-06'
+  score: 50.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -67,7 +71,7 @@ apis:
   description: The Sources API from Fairing — 1 operation(s) for sources.
   name: Fairing Sources API
   slug: fairing-sources-api
-artifact_total: 14
+artifact_total: 15
 common:
 - group: agent
   href: https://artifacts.apis.io/fairing/agentic-access/fairing-agentic-access.yml
@@ -178,8 +182,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://fairing.co/privacy
+- group: commercial
+  href: https://artifacts.apis.io/fairing/terms/fairing-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fairing-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fairing/privacy/fairing-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fairing-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fairing/eligibility/fairing-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fairing-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fairing/ai-preferences/fairing-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fairing-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fairing/data-license/fairing-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fairing-data-license.yml
 created: '2026-10-29'
 description: Fairing is a post‑purchase attribution platform used by over 3,500 ecommerce brands to understand how customers discovered them, why they bought, and what almost stopped a purchase, by asking brief surveys immediately after checkout. The service provides actionable insights into marketing channels, including AI‑driven attribution, and integrates with Shopify, WooCommerce, Salesforce Commerce Cloud, Recharge and headless stores via a Web SDK. Trusted by thousands of brands, Fairing helps marketers allocate spend more effectively and improve ROI.
+finops:
+- has_sources: true
+  method: derived
+  name: Fairing Finops
+  primary_unit: ''
+  service_category: ''
+  slug: fairing-finops
+  template: true
 image: https://framerusercontent.com/images/YUAqUYpgssxmlILYVvvvc8JaoIA.webp
 layout: provider
 mcp_servers:
@@ -190,18 +227,18 @@ modified: '2026-10-29'
 name: Fairing
 nav: Providers
 network: true
-overview: 'Fairing publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Questions API, Responses API, and Sources API. Tagged areas include Post-Purchase, Surveys, Marketing, Attribution, and E-Commerce.
+overview: 'Fairing publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Questions API, Responses API, and Sources API. Tagged areas include Post-Purchase, Surveys, Marketing, Attribution, and E-Commerce.
 
 
   The Fairing catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fairing''s developer surface includes changelog, support, API reference, getting-started guide, documentation, engineering blog, pricing, and 17 more developer resources.'
+  Fairing''s developer surface includes changelog, support, API reference, getting-started guide, documentation, engineering blog, pricing, and 22 more developer resources.'
 plans:
 - name: Fairing Plans Pricing
   plan_count: 9
   slug: fairing-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Fairing Rate Limits
@@ -226,29 +263,46 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.2
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.57
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 53.1
-    developer_ergonomics: 24.3
-    discoverability: 75.0
-    operational_transparency: 7.9
+    contract_quality: 60.0
+    developer_ergonomics: 42.1
+    discoverability: 85.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.5
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -264,10 +318,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

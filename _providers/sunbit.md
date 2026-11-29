@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Server-to-server REST API for Sunbit partners and SaaS platforms. Covers pre-qualification links, "As Low As" payment estimation, Text to Pay-Over-Time SMS links, checkout transaction initialization a
@@ -190,6 +194,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sunbit-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sunbit/terms/sunbit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sunbit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sunbit/privacy/sunbit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sunbit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sunbit/eligibility/sunbit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sunbit-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sunbit/data-license/sunbit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sunbit-data-license.yml
 created: '2026-07-31'
 description: 'Sunbit is a Los Angeles based financial technology company that builds point-of-sale buy now, pay-over-time financing for everyday needs — auto service and dealerships, dental, eyewear, veterinary, med spa, home services, and general retail. Merchants and SaaS platforms integrate Sunbit through a partner API and a hosted JavaScript SDK covering four products: Pre-Qualification (send a customer a no-hard-credit-check qualification link), Sunbit Estimate (an "As Low As" monthly payment shown on a price, estimate or invoice), Checkout (Sunbit added as a payment method via a tokenized server-to-server flow and a modal), and Text to Pay-Over-Time (an SMS payment link). The platform also exposes merchant onboarding, transaction lookup, void and partial refund, reporting, and HMAC-SHA256 signed webhooks. Loans are originated through regulated bank partners.'
 image: https://sunbit.com/wp-content/uploads/2021/06/sunbit-logo.png
@@ -204,13 +228,24 @@ overview: 'Sunbit is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Sunbit catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Sunbit''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 23 more developer resources.'
-random_paper: 13
+  Sunbit''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 27 more developer resources.'
+random_paper: 11
 score:
   band: developing
-  composite: 44.3
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    base: 43.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.77
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -218,13 +253,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 44.3
+    operational_transparency: 26.2
+  previous_composite: 44.8
   provenance:
     conformance: derived
     skills: derived
@@ -238,8 +273,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -285,7 +320,7 @@ tags:
 - Dental
 - Veterinary
 - Eyewear
-- healthcare-financing
+- Healthcare Financing
 - Embedded Finance
 website: https://sunbit.com/
 ---

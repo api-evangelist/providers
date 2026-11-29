@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,16 +43,17 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: OpenAI- and Anthropic-compatible proxy API of the Manifest LLM gateway. Clients point at the gateway URL, send `auto` as the model and routing picks the real model; documented endpoints are POST /v1/c
   name: Manifest LLM Gateway API
   slug: llm-gateway-api
-artifact_total: 7
+artifact_total: 8
 common:
 - group: operate
   href: https://artifacts.apis.io/manifest/rate-limits/manifest-rate-limits.yml
@@ -216,6 +220,21 @@ common:
   title: ''
   type: DockerImage
   url: https://hub.docker.com/r/manifestdotbuild/manifest
+- group: commercial
+  href: https://artifacts.apis.io/manifest/terms/manifest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/manifest-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/manifest/privacy/manifest-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/manifest-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/manifest/eligibility/manifest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/manifest-eligibility.yml
 coverage:
   checked: '2026-11-05'
   detail: Manifest documents its OpenAI/Anthropic-compatible gateway endpoints (/v1/chat/completions, /v1/responses, /v1/messages, /v1/models) only in markdown docs; app.manifest.build answers /openapi.json with its HTML app shell and /v1/openapi.json with 404.
@@ -230,6 +249,14 @@ coverage:
   state: unreadable
 created: '2026-07-17'
 description: Manifest is an open-source LLM gateway for AI agents and agentic workflows, connecting them to any model provider through one OpenAI-compatible endpoint. It routes requests across subscriptions, pay-per-token, bring-your-own-key, local models and custom providers, falls back when providers are down, autofixes broken requests on the fly, and tracks every request, token and dollar for observability. It can be self-hosted (Docker image manifestdotbuild/manifest, code at github.com/mnfst/manifest) or used as a cloud service at app.manifest.build.
+finops:
+- has_sources: true
+  method: derived
+  name: Manifest Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: manifest-finops
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/manifest.png
 layout: provider
 mcp_servers:
@@ -243,12 +270,12 @@ network: true
 overview: 'Manifest is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, LLM Gateway, AI Agents, Artificial Intelligence, and Open Source.
 
 
-  Manifest''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, engineering blog, and 29 more developer resources.'
+  Manifest''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, engineering blog, and 32 more developer resources.'
 plans:
 - name: Manifest Plans Pricing
   plan_count: 3
   slug: manifest-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: Manifest Rate Limits
@@ -260,23 +287,34 @@ scopes:
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 48.6
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 46.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.52
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 61.0
+    artifact_dirs: 31
+    catalog_earned: 64.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 54.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 46.0
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
-    discoverability: 65.0
-    operational_transparency: 60.5
-  previous_composite: 2.6
+    discoverability: 75.0
+    operational_transparency: 54.8
+  previous_composite: 47.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -285,10 +323,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

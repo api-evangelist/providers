@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -169,27 +173,40 @@ overview: 'DocuGrip is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
   DocuGrip''s developer surface includes changelog, support, pricing, getting-started guide, engineering blog, and 18 more developer resources.'
 plans:
-- name: Docugrip Com Plans Pricing
+- name: DocuGrip Plans Pricing
   plan_count: 8
   slug: docugrip-com-plans-pricing
-random_paper: 1
+random_paper: 3
 score:
   band: thin
-  composite: 33.6
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 30.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.14
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 48.3
-    operational_transparency: 47.4
+    discoverability: 68.3
+    operational_transparency: 42.9
+  previous_composite: 32.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -203,19 +220,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Docugrip Com Domain Security
+  name: DocuGrip Domain Security
   slug: docugrip-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Docugrip Com Vulnerability Disclosure
+  name: DocuGrip Vulnerability Disclosure
   slug: docugrip-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: docugrip-com

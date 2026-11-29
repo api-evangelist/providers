@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -25,13 +26,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 124
-  human_in_the_loop: 5
+  human_in_the_loop: 4
   name: Slack Agentic Access
   operation_count: 218
   slug: slack-agentic-access
-  summary_line: 218 operations · 124 acting · 5 human-in-the-loop
+  summary_line: 218 operations · 124 acting · 4 human-in-the-loop
 api_count: 32
 apis:
 - baseURL: https://slack.com/api
@@ -88,31 +93,6 @@ apis:
     question: What is the call to swap a v2 OAuth code for an access token when installing my app?
   phrasing_ops: 2
   slug: slack-access-api
-- baseURL: https://slack.com/api
-  baseurl_source: declared
-  description: The Add API from Slack — 9 operation(s) for add.
-  name: Slack Add API
-  phrasing_intents:
-  - id: postAdminEmojiAdd
-    intent: Add a custom emoji to the workspace
-    question: How do I upload a custom emoji to our Slack workspace as an admin?
-  - id: calls_add
-    intent: Register a new call
-    question: Can my video app register a call so it shows up in a channel?
-  - id: calls_participants_add
-    intent: Add participants to a registered call
-    question: How do I show that new people have joined a call my app registered?
-  - id: postFilesRemoteAdd
-    intent: Add a file from a remote service
-    question: Can I add a file that lives in my own service to Slack without uploading it?
-  - id: postRemindersAdd
-    intent: Create a reminder
-    question: Can I set a reminder for myself or a teammate?
-  - id: postStarsAdd
-    intent: Star a message, file or channel
-    question: How do I save a message for later by starring it?
-  phrasing_ops: 6
-  slug: slack-add-api
 - baseURL: https://slack.com/api
   baseurl_source: declared
   description: The Administrative API from Slack — 56 operation(s) for administrative.
@@ -422,7 +402,7 @@ apis:
   - id: getConversationsList
     intent: List channels in the workspace
     question: What channels exist in our workspace?
-  phrasing_ops: 18
+  phrasing_ops: 17
   slug: slack-conversations-api
 - baseURL: https://slack.com/api
   baseurl_source: declared
@@ -434,19 +414,6 @@ apis:
     question: Can I set up a user group so people can @mention a whole team?
   phrasing_ops: 1
   slug: slack-create-api
-- baseURL: https://slack.com/api
-  baseurl_source: declared
-  description: The Deletes API from Slack — 5 operation(s) for deletes.
-  name: Slack Deletes API
-  phrasing_intents:
-  - id: postFilesDelete
-    intent: Delete a file
-    question: How do I delete a file I uploaded to Slack?
-  - id: postRemindersDelete
-    intent: Delete a reminder
-    question: Can I cancel a reminder I set by mistake?
-  phrasing_ops: 2
-  slug: slack-deletes-api
 - baseURL: https://slack.com/api
   baseurl_source: declared
   description: The Disables API from Slack — 1 operation(s) for disables.
@@ -555,37 +522,6 @@ apis:
   slug: slack-files-api
 - baseURL: https://slack.com/api
   baseurl_source: declared
-  description: The Get API from Slack — 76 operation(s) for get.
-  name: Slack Get API
-  phrasing_intents:
-  - id: getAuthRevoke
-    intent: Revoke an access token
-    question: How do I revoke a Slack token my app no longer needs?
-  - id: getAuthTest
-    intent: Check a token's authentication and identity
-    question: Is my bot token still valid, and which user and workspace does it belong to?
-  - id: getDialogOpen
-    intent: Open a legacy dialog for a user
-    question: How do I pop up a dialog form after a user clicks a button or runs a slash command?
-  - id: getOauthToken
-    intent: Exchange an OAuth code for a workspace token
-    question: How do I turn a temporary OAuth verifier code into a workspace token for a workspace app?
-  - id: getRemindersInfo
-    intent: Get details of one reminder
-    question: What are the details of a specific reminder, like its text and when it fires?
-  - id: getRemindersList
-    intent: List a user's reminders
-    question: Which reminders have been created by me or for me?
-  - id: getStarsList
-    intent: List a user's starred items
-    question: What messages, files and channels have I starred?
-  - id: getTeamAccesslogs
-    intent: Get the workspace access logs
-    question: Who has logged into our workspace, from which IPs and devices?
-  phrasing_ops: 25
-  slug: slack-get-api
-- baseURL: https://slack.com/api
-  baseurl_source: declared
   description: The Groups API from Slack — 7 operation(s) for groups.
   name: Slack Groups API
   phrasing_intents:
@@ -638,31 +574,6 @@ apis:
     question: What has been pinned in a channel?
   phrasing_ops: 3
   slug: slack-pins-api
-- baseURL: https://slack.com/api
-  baseurl_source: declared
-  description: The Post API from Slack — 94 operation(s) for post.
-  name: Slack Post API
-  phrasing_intents:
-  - id: postStarsRemove
-    intent: Remove a star from an item
-    question: How do I unstar a message I saved earlier?
-  - id: postUsersDeletephoto
-    intent: Delete my profile photo
-    question: Can I remove my profile picture and go back to the default avatar?
-  - id: postUsersProfileSet
-    intent: Update a user's profile fields
-    question: How do I change my status or title on my profile?
-  - id: postUsersSetactive
-    intent: Mark a user as active (deprecated)
-    question: Does the old set-active call still do anything?
-  - id: postUsersSetphoto
-    intent: Set my profile photo
-    question: How do I upload a new profile picture?
-  - id: postUsersSetpresence
-    intent: Set my presence to auto or away
-    question: Can I force my status to away?
-  phrasing_ops: 6
-  slug: slack-post-api
 - baseURL: https://slack.com/api
   baseurl_source: declared
   description: The Reactions API from Slack — 4 operation(s) for reactions.
@@ -771,8 +682,107 @@ apis:
   slug: slack-workflows-api
 - baseURL: https://slack.com/api
   baseurl_source: declared
+  description: The Add API from Slack — 6 operation(s) for add.
+  name: Slack Add API
+  phrasing_intents:
+  - id: postAdminEmojiAdd
+    intent: Add a custom emoji to the workspace
+    question: How do I upload a custom emoji to our Slack workspace as an admin?
+  - id: calls_add
+    intent: Register a new call
+    question: Can my video app register a call so it shows up in a channel?
+  - id: calls_participants_add
+    intent: Add participants to a registered call
+    question: How do I show that new people have joined a call my app registered?
+  - id: postFilesRemoteAdd
+    intent: Add a file from a remote service
+    question: Can I add a file that lives in my own service to Slack without uploading it?
+  - id: postRemindersAdd
+    intent: Create a reminder
+    question: Can I set a reminder for myself or a teammate?
+  - id: postStarsAdd
+    intent: Star a message, file or channel
+    question: How do I save a message for later by starring it?
+  phrasing_ops: 6
+  slug: slack-add-api
+- baseURL: https://slack.com/api
+  baseurl_source: declared
+  description: The Deletes API from Slack — 2 operation(s) for deletes.
+  name: Slack Deletes API
+  phrasing_intents:
+  - id: postFilesDelete
+    intent: Delete a file
+    question: How do I delete a file I uploaded to Slack?
+  - id: postRemindersDelete
+    intent: Delete a reminder
+    question: Can I cancel a reminder I set by mistake?
+  phrasing_ops: 2
+  slug: slack-deletes-api
+- baseURL: https://slack.com/api
+  baseurl_source: declared
+  description: The Get API from Slack — 25 operation(s) for get.
+  name: Slack Get API
+  phrasing_intents:
+  - id: getAuthRevoke
+    intent: Revoke an access token
+    question: How do I revoke a Slack token my app no longer needs?
+  - id: getAuthTest
+    intent: Check a token's authentication and identity
+    question: Is my bot token still valid, and which user and workspace does it belong to?
+  - id: getDialogOpen
+    intent: Open a legacy dialog for a user
+    question: How do I pop up a dialog form after a user clicks a button or runs a slash command?
+  - id: getOauthToken
+    intent: Exchange an OAuth code for a workspace token
+    question: How do I turn a temporary OAuth verifier code into a workspace token for a workspace app?
+  - id: getRemindersInfo
+    intent: Get details of one reminder
+    question: What are the details of a specific reminder, like its text and when it fires?
+  - id: getRemindersList
+    intent: List a user's reminders
+    question: Which reminders have been created by me or for me?
+  - id: getStarsList
+    intent: List a user's starred items
+    question: What messages, files and channels have I starred?
+  - id: getTeamAccesslogs
+    intent: Get the workspace access logs
+    question: Who has logged into our workspace, from which IPs and devices?
+  phrasing_ops: 25
+  slug: slack-get-api
+- baseURL: https://slack.com/api
+  baseurl_source: declared
+  description: The Post API from Slack — 6 operation(s) for post.
+  name: Slack Post API
+  phrasing_intents:
+  - id: postStarsRemove
+    intent: Remove a star from an item
+    question: How do I unstar a message I saved earlier?
+  - id: postUsersDeletephoto
+    intent: Delete my profile photo
+    question: Can I remove my profile picture and go back to the default avatar?
+  - id: postUsersProfileSet
+    intent: Update a user's profile fields
+    question: How do I change my status or title on my profile?
+  - id: postUsersSetactive
+    intent: Mark a user as active (deprecated)
+    question: Does the old set-active call still do anything?
+  - id: postUsersSetphoto
+    intent: Set my profile photo
+    question: How do I upload a new profile picture?
+  - id: postUsersSetpresence
+    intent: Set my presence to auto or away
+    question: Can I force my status to away?
+  phrasing_ops: 6
+  slug: slack-post-api
+- baseURL: https://slack.com/api
+  baseurl_source: declared
   description: Manage user groups
   name: Slack User Groups API
+  phrasing_intents:
+  - id: usergroupsList
+    intent: List user groups in a workspace
+    question: Which user groups exist in my workspace?
+  phrasing_ops: 1
   slug: slack-user-groups-api
 arazzos:
 - description: Add a link bookmark to a channel and post a message about it.
@@ -841,7 +851,7 @@ arazzos:
 - description: Fetch a user's profile, open a DM, and post a personalized greeting.
   name: Slack Look Up a User and Send a Personalized Greeting
   slug: slack-user-info-dm-greeting-workflow
-artifact_total: 309
+artifact_total: 310
 asyncapis:
 - description: The Slack Events API enables apps to respond to activities in Slack by subscribing to specific event types. Rather than polling for changes, apps receive HTTP POST payloads when subscribed events occu
   name: Slack Events API
@@ -1364,6 +1374,133 @@ collections:
   name: Slack Workflows
   slug: open-slack-workflows
 common:
+- group: operate
+  href: https://artifacts.apis.io/slack/rate-limits/slack-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/slack-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/slack/rules/slack-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/slack-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/slack/rules/slack-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/slack-rules.yml
+- group: design
+  href: https://artifacts.apis.io/slack/rules/slack-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/slack-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/slack/rules/slack-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/slack-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/slack/json-ld/slack-web-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/slack-web-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/slack/vocabulary/slack-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/slack-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/slack/data-model/slack-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/slack-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/slack/cli/slack-cli.yml
+  title: ''
+  type: CLI
+  url: cli/slack-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/slack/changelog/slack-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/slack-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/slack/conventions/slack-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/slack-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.slack.com/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.slack.dev/changelog
+- group: design
+  href: https://artifacts.apis.io/slack/lifecycle/slack-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/slack-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/slack/errors/slack-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/slack-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/slack/conformance/slack-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/slack-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/slack/overlays/slack-access-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/slack-access-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/slack/llms/slack-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/slack-llms.txt
+- group: build
+  href: https://artifacts.apis.io/slack/mcp/slack-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/slack-tool-crosswalk.yml
+- group: auth
+  href: https://artifacts.apis.io/slack/well-known/slack-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/slack-security.txt
+- group: agent
+  href: https://artifacts.apis.io/slack/well-known/slack-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/slack-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/slack/hosts/slack-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/slack-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/slack/integrations/slack-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/slack-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/slack/vendors/slack-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/slack-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/slack/packages/slack-packages.yml
+  title: ''
+  type: Packages
+  url: packages/slack-packages.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.slack.dev/
 - group: commercial
   href: https://artifacts.apis.io/slack/plans/slack-plans-pricing.yml
   title: ''
@@ -1759,7 +1896,7 @@ common:
 - group: operate
   title: ''
   type: SlashCommands
-  url: https://docs.slack.dev/interactivity/slash-commands
+  url: https://docs.slack.dev/interactivity/implementing-slash-commands
 - group: docs
   title: ''
   type: BlockKitReference
@@ -1790,6 +1927,31 @@ common:
   title: ''
   type: LlmsText
   url: https://api.slack.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/slack/terms/slack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/slack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/slack/privacy/slack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/slack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/slack/eligibility/slack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/slack-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/slack/ai-preferences/slack-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/slack-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/slack/data-license/slack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/slack-data-license.yml
 created: '2024-04-04'
 description: Slack is a cloud-based team collaboration platform that provides chat, file sharing, and integrations with other tools and services.
 examples:
@@ -1907,13 +2069,13 @@ modified: '2026-09-16'
 name: Slack
 nav: Providers
 network: true
-overview: 'Slack publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, Access API, Add API, and 45 more. Tagged areas include Bots, Chat, Collaboration, Messaging, and Productivity.
+overview: 'Slack publishes 32 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Events API, Access API, Administrative API, and 45 more. Tagged areas include Bots, Chat, Collaboration, Messaging, and Productivity.
 
 
-  The Slack catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Slack catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Slack''s developer surface includes authentication, developer portal, getting-started guide, code examples, sandbox, engineering blog, support, and 91 more developer resources.'
+  Slack''s developer surface includes CLI, changelog, documentation, authentication, developer portal, getting-started guide, code examples, and 122 more developer resources.'
 plans:
 - name: Slack Plans Pricing
   plan_count: 6
@@ -1921,9 +2083,9 @@ plans:
 - name: Slack Price Estimates
   plan_count: 0
   slug: slack-price-estimates
-random_paper: 22
+random_paper: 6
 rate_limits:
-- limit_count: 6
+- limit_count: 5
   name: Slack Rate Limits
   slug: slack-rate-limits
 rules:
@@ -1951,6 +2113,18 @@ rules:
     warn: 4
   slug: slack-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 111
+  extends:
+  - spectral:oas
+  name: Slack API Rules
+  rule_count: 70
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 4
+    warn: 13
+  slug: slack-rules
+- authorship: generated
   effective_rule_count: 56
   extends:
   - spectral:oas
@@ -1964,43 +2138,62 @@ rules:
   slug: slack-spectral-rules
 scopes:
 - name: Slack Scopes
-  scope_count: 13
+  scope_count: 12
   slug: slack-scopes
-  summary_line: 13 scopes · authorizationCode
+  summary_line: 12 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 74.7
+  composite: 82.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 75.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 82.32
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 76.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 39.0
+    artifact_dirs: 52
+    catalog_earned: 85.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 2.2
   facets:
-    access_clarity: 81.6
-    contract_governance: 27.3
-    contract_quality: 62.4
+    access_clarity: 87.2
+    contract_governance: 31.8
+    contract_quality: 66.8
     developer_ergonomics: 89.3
-    discoverability: 68.3
-    operational_transparency: 63.2
-  previous_composite: 73.2
+    discoverability: 81.7
+    operational_transparency: 90.5
+  previous_composite: 80.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 48.8
+      callable: 41.5
       derived: 0
       marker_coverage: 0.0
       total: 41
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2014,7 +2207,7 @@ security:
 - kind: domain-security
   name: Slack Domain Security
   slug: slack-domain-security
-  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+  summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
   name: Slack Vulnerability Disclosure
   slug: slack-vulnerability-disclosure

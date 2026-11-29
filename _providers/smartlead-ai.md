@@ -19,30 +19,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-11-06'
+  score: 47.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 1
-  name: Smartlead Ai Agentic Access
+  name: Smartlead Agentic Access
   operation_count: 98
   slug: smartlead-ai-agentic-access
   summary_line: 98 operations · 42 acting · 1 human-in-the-loop
@@ -337,12 +341,37 @@ common:
   title: ''
   type: LlmsText
   url: https://api.smartlead.ai/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/smartlead-ai/terms/smartlead-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/smartlead-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/smartlead-ai/privacy/smartlead-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/smartlead-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/smartlead-ai/eligibility/smartlead-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/smartlead-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/smartlead-ai/ai-preferences/smartlead-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/smartlead-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/smartlead-ai/data-license/smartlead-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/smartlead-ai-data-license.yml
 created: '2026-05-23'
 description: Smartlead is cold email infrastructure for outbound sales and lead generation, focused on inbox deliverability through unlimited mailbox rotation, automated warmup, and a unified master inbox. Smartlead publishes an OpenAPI 3.1.1 contract with 98 operations at server.smartlead.ai/api/v1 covering campaigns, sequences, leads and lead lists, sender mailboxes and warmup, the master inbox, webhooks, analytics, Smart Delivery placement testing, Smart Senders and agency client management, authenticated with an API key passed as a query parameter. It also ships an unusually forward agent surface for its size — an A2A agent card, a published Agent Skill, a remote documentation MCP server, llms.txt, and a first-party CLI — alongside a 13-event signed webhook catalog.
 finops:
 - has_sources: true
   method: derived
-  name: Smartlead Ai Finops
+  name: Smartlead Finops
   primary_unit: credits
   service_category: ''
   slug: smartlead-ai-finops
@@ -357,24 +386,24 @@ modified: '2026-08-13'
 name: Smartlead
 nav: Providers
 network: true
-overview: 'Smartlead publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaign Statistics API, Campaigns API, Analytics API, and 16 more. Tagged areas include Cold Email, Outbound, Sales, Deliverability, and Email Warm-up.
+overview: 'Smartlead publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Campaign Statistics API, Campaigns API, Analytics API, and 16 more. Tagged areas include Cold Email, Outbound, Sales, Deliverability, and Email Warm-up.
 
 
   The Smartlead catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Smartlead''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, pricing, engineering blog, and 36 more developer resources.'
+  Smartlead''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, pricing, engineering blog, and 41 more developer resources.'
 plans:
-- name: Smartlead Ai Plans Pricing
+- name: Smartlead Plans Pricing
   plan_count: 16
   slug: smartlead-ai-plans-pricing
-- name: Smartlead Ai Price Estimates
+- name: Smartlead Price Estimates
   plan_count: 0
   slug: smartlead-ai-price-estimates
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Smartlead Ai Rate Limits
+  name: Smartlead Rate Limits
   slug: smartlead-ai-rate-limits
 rules:
 - authorship: generated
@@ -391,9 +420,26 @@ rules:
   slug: smartlead-ai-rules
 score:
   band: strong
-  composite: 62.7
+  composite: 61.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.07
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -401,13 +447,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 58.9
+    contract_quality: 62.2
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 42.1
-  previous_composite: 62.7
+    operational_transparency: 40.5
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -427,9 +473,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -437,11 +483,11 @@ score:
 screenshot: https://apis.io/screenshots/smartlead-ai/smartlead-ai-2026-06-20T194043.png
 security:
 - kind: authentication
-  name: Smartlead Ai Authentication
+  name: Smartlead Authentication
   slug: smartlead-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Smartlead Ai Domain Security
+  name: Smartlead Domain Security
   slug: smartlead-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

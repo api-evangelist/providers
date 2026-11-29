@@ -4,6 +4,6 @@ layout: provider
 name: event-driven-architecture
 nav: Providers
 network: true
-random_paper: 23
+random_paper: 19
 slug: event-driven-architecture
 ---

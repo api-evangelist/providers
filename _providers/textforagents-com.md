@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 60
+- acting_count: 59
   human_in_the_loop: 1
-  name: Textforagents Com Agentic Access
+  name: TextForAgents Agentic Access
   operation_count: 98
   slug: textforagents-com-agentic-access
-  summary_line: 98 operations · 60 acting · 1 human-in-the-loop
+  summary_line: 98 operations · 59 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.textforagents.com
@@ -102,8 +106,13 @@ apis:
   description: The X402 API from textforagents-com — 1 operation(s) for x402.
   name: textforagents-com X402 API
   slug: textforagents-com-x402-api
-artifact_total: 22
+artifact_total: 32
 common:
+- group: agent
+  href: https://artifacts.apis.io/textforagents-com/mcp/textforagents-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/textforagents-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/textforagents-com/agentic-access/textforagents-com-agentic-access.yml
   title: ''
@@ -198,9 +207,37 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://textforagents.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/textforagents-com/terms/textforagents-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/textforagents-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/textforagents-com/privacy/textforagents-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/textforagents-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/textforagents-com/eligibility/textforagents-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/textforagents-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/textforagents-com/ai-preferences/textforagents-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/textforagents-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/textforagents-com/data-license/textforagents-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/textforagents-com-data-license.yml
 created: '2026-10-29'
 description: TextForAgents provides AI agents with real US phone numbers via a simple API, enabling two-way SMS communication without traditional carrier onboarding. The service handles carrier registration, compliance, and messaging infrastructure, allowing developers to integrate phone capabilities with a single API call. Features include instant number provisioning, scalable messaging, and support for enterprise use cases, all backed by verified carrier registration and robust compliance handling.
 json_schemas:
+- name: CheckoutRequest
+  property_count: 1
+  slug: textforagents-com-checkout-request
 - name: CompanyCampaignBody
   property_count: 8
   slug: textforagents-com-company-campaign-body
@@ -210,15 +247,42 @@ json_schemas:
 - name: CreateCampaign
   property_count: 5
   slug: textforagents-com-create-campaign
+- name: DeviceApproveBody
+  property_count: 3
+  slug: textforagents-com-device-approve-body
+- name: DeviceCodeBody
+  property_count: 1
+  slug: textforagents-com-device-code-body
+- name: DeviceTokenBody
+  property_count: 1
+  slug: textforagents-com-device-token-body
 - name: InstantConnect
   property_count: 8
   slug: textforagents-com-instant-connect
 - name: InstantSignupAdmin
   property_count: 8
   slug: textforagents-com-instant-signup-admin
+- name: LoginBody
+  property_count: 3
+  slug: textforagents-com-login-body
+- name: PreviewMessage
+  property_count: 1
+  slug: textforagents-com-preview-message
+- name: SendMessage
+  property_count: 5
+  slug: textforagents-com-send-message
+- name: SupportChat
+  property_count: 3
+  slug: textforagents-com-support-chat
 - name: UpdateAccountSettings
   property_count: 6
   slug: textforagents-com-update-account-settings
+- name: WalletCompleteBody
+  property_count: 1
+  slug: textforagents-com-wallet-complete-body
+- name: X402Send
+  property_count: 2
+  slug: textforagents-com-x402-send
 jsonld:
 - class_count: 38
   name: Textforagents Com Context
@@ -229,14 +293,14 @@ modified: '2026-10-29'
 name: TextForAgents
 nav: Providers
 network: true
-overview: 'TextForAgents publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including textforagents-com Accounts API, textforagents-com Admin API, textforagents-com Auth API, and 8 more. Tagged areas include Company, Artificial Intelligence, Telephony, SMS, and Agents.
+overview: 'TextForAgents publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including textforagents-com Accounts API, textforagents-com Admin API, textforagents-com Auth API, and 8 more. Tagged areas include Company, Artificial Intelligence, Telephony, SMS, and Agents.
 
 
   The TextForAgents catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TextForAgents'' developer surface includes authentication, getting-started guide, documentation, API reference, and 16 more developer resources.'
-random_paper: 10
+  TextForAgents'' developer surface includes authentication, getting-started guide, documentation, API reference, and 22 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -252,23 +316,40 @@ rules:
   slug: textforagents-com-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.84
+      facet: regulatory
+      mean: 20.4
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.99
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 54.8
-    developer_ergonomics: 26.2
-    discoverability: 69.6
+    contract_quality: 65.0
+    developer_ergonomics: 40.5
+    discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 37.6
+  previous_composite: 39.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -277,27 +358,27 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 11
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/textforagents-com/textforagents-com-2026-11-03T144523.png
 security:
 - kind: authentication
-  name: Textforagents Com Authentication
+  name: TextForAgents Authentication
   slug: textforagents-com-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Textforagents Com Domain Security
+  name: TextForAgents Domain Security
   slug: textforagents-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: textforagents-com

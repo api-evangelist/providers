@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 17.8
+  scored_at: '2026-11-28'
 api_count: 13
 apis:
 - description: Cloud-based generator that produces customizable, type-safe SDKs in seven target stacks (TypeScript, Python, Java, .NET, Go, PHP, Terraform) from OpenAPI 2.0/3.0/3.1 or Postman Collections. CLI and CI
@@ -83,6 +87,7 @@ apis:
   slug: liblab-github-linguist-api
 - baseURL: https://raw.githubusercontent.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Liblab API API from Liblab — 2 operation(s) for liblab api.
   name: Liblab Liblab API
   slug: liblab-liblab-api-api
@@ -308,6 +313,31 @@ common:
   title: ''
   type: LlmsText
   url: https://liblab.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/liblab/terms/liblab-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/liblab-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/liblab/privacy/liblab-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/liblab-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/liblab/eligibility/liblab-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/liblab-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/liblab/ai-preferences/liblab-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/liblab-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/liblab/data-license/liblab-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/liblab-data-license.yml
 coverage:
   checked: '2026-10-04'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other contract found after probing known hosts.
@@ -351,12 +381,12 @@ overview: 'Liblab is listed with 13 APIs on the [APIs.io](https://apis.io/) netw
   The Liblab catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Liblab''s developer surface includes CLI, changelog, authentication, API reference, documentation, getting-started guide, engineering blog, and 40 more developer resources.'
+  Liblab''s developer surface includes CLI, changelog, authentication, API reference, documentation, getting-started guide, engineering blog, and 45 more developer resources.'
 plans:
 - name: Liblab Plans Pricing
   plan_count: 2
   slug: liblab-plans-pricing
-random_paper: 14
+random_paper: 16
 rate_limits:
 - limit_count: 4
   name: Liblab Rate Limits
@@ -376,23 +406,34 @@ rules:
   slug: liblab-rules
 score:
   band: developing
-  composite: 47.9
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 49.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.05
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 65.2
     catalog_earned_first_party: 8.0
     catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.4
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 35.6
-    contract_quality: 19.1
-    developer_ergonomics: 63.1
+    contract_quality: 22.1
+    developer_ergonomics: 66.7
     discoverability: 69.6
-    operational_transparency: 23.7
-  previous_composite: 50.3
+    operational_transparency: 35.7
+  previous_composite: 51.0
   provenance:
     conformance: first-party
     contracts:
@@ -407,8 +448,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

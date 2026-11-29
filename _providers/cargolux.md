@@ -9,22 +9,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -115,6 +119,21 @@ common:
   title: ''
   type: Contact
   url: https://www.cargolux.com/contact/
+- group: commercial
+  href: https://artifacts.apis.io/cargolux/terms/cargolux-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cargolux-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cargolux/privacy/cargolux-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cargolux-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/cargolux/data-license/cargolux-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cargolux-data-license.yml
 created: '2026-07-30'
 description: 'Cargolux Airlines International S.A. is Europe''s largest all-cargo airline, headquartered at Luxembourg Findel Airport in Luxembourg and operating a global Boeing 747 freighter network under IATA designator CV and air waybill prefix 172 (with Cargolux Italia on prefix 356). In the logistics chain Cargolux is the main-leg air carrier: it sells capacity to freight forwarders and general sales agents rather than to shippers, hands cargo to terminal and ground handling operators such as its Luxcargo Handling subsidiary, and files customs and security data on behalf of the contracted forwarder. Its API posture is honestly a customer-contract one. Cargolux publishes no developer portal and no machine-readable contract of any kind — developer.cargolux.com, developers.cargolux.com and docs.cargolux.com do not resolve, and /developers, /api, /openapi.json, /swagger.json, /api-docs and /.well-known/ all return 404 on www.cargolux.com. The only public self-service surfaces are HTML:
   a track-and-trace widget and a flight scheduler on the marketing site, plus a login-walled Customer Portal at my.cargolux.com. A real quote-and- booking API exists, but it is a bilateral, commercially negotiated forwarder interface — piloted with Kuehne+Nagel in 2021 and extended to DB Schenker — with no published reference, and it is complemented by indirect distribution through the cargo.one, CargoAi and WebCargo by Freightos marketplaces. Underneath, Cargolux runs IBS Software''s iCargo SaaS cargo management system and holds a large minority stake in Luxembourg''s CHAMP Cargosystems, whose developer.champ.aero portal is the developer surface Cargolux''s ecosystem actually reads — CHAMP''s, not Cargolux''s. IATA e-AWB "Single Process" is documented; no IATA ONE Record or Cargo-XML publication was found.'
@@ -126,13 +145,24 @@ network: true
 overview: 'Cargolux is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Logistics, Supply Chain, Luxembourg, Air Cargo, and Airlines.
 
 
-  Cargolux''s developer surface includes documentation, engineering blog, and 17 more developer resources.'
-random_paper: 5
+  Cargolux''s developer surface includes documentation, engineering blog, and 20 more developer resources.'
+random_paper: 11
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 11.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.91
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 7
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
@@ -140,12 +170,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 44.6
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -160,15 +190,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 10.3
+  previous_composite: 11.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

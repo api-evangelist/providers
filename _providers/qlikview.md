@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: Server-side API for managing QlikView Server operations, documents, and sessions.
@@ -219,6 +223,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/qlikview-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/qlikview/terms/qlikview-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qlikview-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qlikview/privacy/qlikview-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qlikview-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qlikview/compliance/qlikview-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/qlikview-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/qlikview/eligibility/qlikview-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qlikview-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/qlikview/ai-preferences/qlikview-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/qlikview-ai-preferences.yml
 created: '2024-01-01'
 description: 'QlikView is Qlik''s guided-analytics platform for business intelligence and data visualization, installed and run on the customer''s own Windows servers rather than consumed as a hosted service. Its patented associative in-memory engine lets users explore relationships across data sets, and its developer surface is a set of on-premises APIs and SDKs: the SOAP-based QlikView Management Service (QMS) API for administration, task and document distribution, the Ticket API for custom single sign-on, the AJAX/Qva JavaScript API and Workbench ASP.NET controls for embedding, and COM/OCX plus the QVX SDK for automation and custom data connectors. Still shipping - 12.100 (September 2025) is supported to 2027-09-30.'
 features:
@@ -241,7 +270,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Qlikview Finops
+  name: QlikView Finops
   primary_unit: 10 users, billed annually
   service_category: ''
   slug: qlikview-finops
@@ -255,24 +284,35 @@ network: true
 overview: 'QlikView is listed with 10 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Analytics, Business Intelligence, Dashboards, Data Discovery, and Data Visualization.
 
 
-  QlikView''s developer surface includes developer portal, API reference, support, training material, pricing, release notes, documentation, and 25 more developer resources.'
+  QlikView''s developer surface includes developer portal, API reference, support, training material, pricing, release notes, documentation, and 30 more developer resources.'
 plans:
-- name: Qlikview Plans Pricing
+- name: QlikView Plans Pricing
   plan_count: 4
   slug: qlikview-plans-pricing
-- name: Qlikview Price Estimates
+- name: QlikView Price Estimates
   plan_count: 0
   slug: qlikview-price-estimates
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Qlikview Rate Limits
+  name: QlikView Rate Limits
   slug: qlikview-rate-limits
 score:
   band: developing
-  composite: 48.1
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 44.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.02
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
@@ -280,13 +320,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 48.1
+    operational_transparency: 35.7
+  previous_composite: 48.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -296,8 +336,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -306,19 +346,19 @@ score:
 screenshot: https://apis.io/screenshots/qlikview/qlikview-2026-06-20T192347.png
 security:
 - kind: authentication
-  name: Qlikview Authentication
+  name: QlikView Authentication
   slug: qlikview-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Qlikview Domain Security
+  name: QlikView Domain Security
   slug: qlikview-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Qlikview Vulnerability Disclosure
+  name: QlikView Vulnerability Disclosure
   slug: qlikview-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Qlikview Trust Center
+  name: QlikView Trust Center
   slug: qlikview-trust-center
   summary_line: ISO/IEC 27001:2022, ISO/IEC 27017:2015, ISO/IEC 27018:2019, ISO/IEC 42001:2023, SOC 1, SOC 2 + HITRUST CSF, SOC 3, HIPAA, TISAX, IRAP, Cyber Essentials, Cyber Essentials Plus, UK G-Cloud v14, CASA Tier 3, C5 (German BSI)
 slug: qlikview

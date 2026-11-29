@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 9.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: AgentCrush is the protocol‑neutral market intelligence layer for the AI agent economy. This OpenAPI spec covers the free flat JSON endpoints designed for LLM/agent retrieval.
@@ -119,6 +123,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://agentcrush.xyz/terms
+- group: commercial
+  href: https://artifacts.apis.io/agentcrush-xyz/terms/agentcrush-xyz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentcrush-xyz-terms-of-service.yml
 created: '2026-10-31'
 description: AgentCrush provides a public, protocol‑neutral index of AI agents, offering rankings, ghost‑index snapshots, and market intelligence. It aggregates signals from GitHub, npm, PyPI, on‑chain x402 payments, and A2A/MCP activity to evaluate agent health, trust, and economic impact. The service is free for basic access and offers a paid Pro API for unlimited calls, with transparent pricing and open methodology.
 image: https://agentcrush.xyz/api/og?title=The%20public%20record%20of%20AI%20agents&kicker=AGENTCRUSH&subtitle=Independent.%20Cross-protocol.%20Open%20methodology.
@@ -134,31 +143,42 @@ network: true
 overview: 'AgentCrush is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Market Intelligence, Index, Rankings, and Open Data.
 
 
-  AgentCrush''s developer surface includes documentation, API reference, pricing, engineering blog, and 12 more developer resources.'
+  AgentCrush''s developer surface includes documentation, API reference, pricing, engineering blog, and 13 more developer resources.'
 plans:
-- name: Agentcrush Xyz Plans Pricing
+- name: AgentCrush Plans Pricing
   plan_count: 1
   slug: agentcrush-xyz-plans-pricing
-random_paper: 20
+random_paper: 2
 score:
   band: emerging
-  composite: 15.4
+  composite: 19.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.77
+      facet: regulatory
+      mean: 13.3
+      score: 8.2
+      weight: 0.15
+    base: 19.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.1
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 11.3
-    discoverability: 65.0
+    developer_ergonomics: 20.8
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 19.7
+  previous_composite: 19.1
   provenance:
     conformance: derived
     mcp: first-party
@@ -168,9 +188,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -178,7 +198,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Agentcrush Xyz Domain Security
+  name: AgentCrush Domain Security
   slug: agentcrush-xyz-domain-security
   summary_line: TLSv1.3
 skill_count: 1

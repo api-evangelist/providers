@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.2
-  scored_at: '2026-11-06'
+  score: 54.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 54
-  human_in_the_loop: 5
-  name: Ainote Dev Agentic Access
+- acting_count: 46
+  human_in_the_loop: 0
+  name: ainote Agentic Access
   operation_count: 56
   slug: ainote-dev-agentic-access
-  summary_line: 56 operations · 54 acting · 5 human-in-the-loop
+  summary_line: 56 operations · 46 acting
 api_count: 1
 apis:
 - baseURL: https://api.ainote.dev
@@ -225,14 +229,14 @@ modified: '2026-11-01'
 name: ainote
 nav: Providers
 network: true
-overview: 'ainote publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dev Docs API, Handoffs API, Misc API, and 4 more. Tagged areas include Artificial Intelligence, Productivity, Note Taking, Task Management, and Mobile.
+overview: 'ainote publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Dev Docs API, Handoffs API, Misc API, and 4 more. Tagged areas include Artificial Intelligence, Productivity, Note Taking, Task Management, and Mobile.
 
 
   The ainote catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   ainote''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, and 21 more developer resources.'
-random_paper: 20
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -247,24 +251,47 @@ rules:
     warn: 1
   slug: ainote-dev-rules
 score:
-  band: thin
-  composite: 36.2
+  band: developing
+  composite: 43.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 43.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.83
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 53.2
     catalog_earned_first_party: 0.0
     catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 22.0
-    contract_quality: 58.5
-    developer_ergonomics: 44.5
-    discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 41.3
+    contract_quality: 65.7
+    developer_ergonomics: 63.6
+    discoverability: 73.2
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -280,21 +307,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 security:
 - kind: authentication
-  name: Ainote Dev Authentication
+  name: ainote Authentication
   slug: ainote-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ainote Dev Domain Security
+  name: ainote Domain Security
   slug: ainote-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ainote-dev

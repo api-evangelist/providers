@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,91 +40,256 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The Compliance API from Zaius — 7 operation(s) for compliance.
   name: Zaius Compliance API
+  phrasing_intents:
+  - id: gdpr-delete
+    intent: Submit a GDPR data deletion request
+    question: How do I honor a GDPR right-to-erasure request for a customer?
+  - id: ccpa-delete
+    intent: Submit a CCPA data deletion request
+    question: How do I honor a CCPA deletion request for a customer?
+  - id: ccpa-optout
+    intent: Submit a CCPA opt-out request
+    question: How do I honor a CCPA opt-out request for a customer?
+  - id: lgpd-delete
+    intent: Submit an LGPD data deletion request
+    question: How do I honor a LGPD deletion request for a customer?
+  - id: gdpr-status
+    intent: Check a GDPR deletion request status
+    question: Has my GDPR deletion request been processed?
+  - id: ccpa-status
+    intent: Check a CCPA deletion or opt-out request status
+    question: Has my CCPA deletion or opt-out request been processed?
+  - id: lgpd-status
+    intent: Check an LGPD deletion request status
+    question: Has my LGPD deletion request been processed?
+  phrasing_ops: 7
   slug: zaius-compliance-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The Consent API from Zaius — 2 operation(s) for consent.
   name: Zaius Consent API
+  phrasing_intents:
+  - id: update-consent
+    intent: Update marketing consent for customers
+    question: How do I update marketing consent for several customers at once?
+  - id: get-consent
+    intent: Get a customer's marketing consent
+    question: Has a specific customer opted in to marketing emails?
+  phrasing_ops: 2
   slug: zaius-consent-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The legacy Consent API is only available for the United States region. Migrate to the latest Update consent API.
   name: Zaius Consent (Legacy) API
+  phrasing_intents:
+  - id: consent-legacy
+    intent: Update a customer's marketing consent
+    question: How do I record that a customer opted in to marketing emails?
+  phrasing_ops: 1
   slug: zaius-consent-legacy-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The Customers API from Zaius — 1 operation(s) for customers.
   name: Zaius Customers API
+  phrasing_intents:
+  - id: get-customer-information
+    intent: Look up a customer profile
+    question: How do I find a customer by email or vuid?
+  - id: createupdate-customers
+    intent: Create or update a customer profile
+    question: How do I create a new customer record?
+  phrasing_ops: 2
   slug: zaius-customers-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The Events API from Zaius — 1 operation(s) for events.
   name: Zaius Events API
+  phrasing_intents:
+  - id: upload-events
+    intent: Upload customer events to ODP
+    question: How do I send customer actions into Optimizely Data Platform?
+  phrasing_ops: 1
   slug: zaius-events-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The Exports API from Zaius — 4 operation(s) for exports.
   name: Zaius Exports API
+  phrasing_intents:
+  - id: export
+    intent: Export objects and events data to S3
+    question: How do I export my Optimizely objects and events data to an S3 bucket?
+  - id: export_1
+    intent: Export segment membership data to S3
+    question: How do I export which users belong to which segments?
+  - id: getExportJobStatus
+    intent: Check an objects export job
+    question: Has my objects export finished?
+  - id: getSegmentExportJobStatus
+    intent: Check a segment membership export job
+    question: Is my segment membership export ready?
+  phrasing_ops: 4
   slug: zaius-exports-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The Fields schema API from Zaius — 2 operation(s) for fields schema.
   name: Zaius Fields schema API
+  phrasing_intents:
+  - id: create-field
+    intent: Create a field on an object
+    question: How do I add a new field to a custom object?
+  - id: list-fields
+    intent: List an object's fields
+    question: What fields are defined on a Zaius object?
+  - id: get-field
+    intent: Get one field on an object
+    question: What type and access are set on a single object field?
+  phrasing_ops: 3
   slug: zaius-fields-schema-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The Identifiers API from Zaius — 3 operation(s) for identifiers.
   name: Zaius Identifiers API
+  phrasing_intents:
+  - id: create-identifier
+    intent: Create a user identifier field
+    question: How do I add a new identifier field to Optimizely Data Platform for user resolution?
+  - id: update-identifier-metadata
+    intent: Update an existing identifier's metadata
+    question: Can I change the metadata of an identifier I already created?
+  - id: get-identifier-metadata
+    intent: Get an identifier's metadata
+    question: What merge confidence and messaging settings does an identifier field have?
+  phrasing_ops: 3
   slug: zaius-identifiers-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The Lists API from Zaius — 2 operation(s) for lists.
   name: Zaius Lists API
+  phrasing_intents:
+  - id: get-subscription-status
+    intent: Check a customer's list subscription status
+    question: Is a given email subscribed to an ODP list?
+  - id: subscribeunsubscribe
+    intent: Subscribe or unsubscribe a customer to an ODP list
+    question: How do I unsubscribe a customer from an Optimizely Data Platform list?
+  - id: get-lists
+    intent: List all ODP lists
+    question: What lists exist in my ODP account?
+  - id: create-list
+    intent: Create an ODP list
+    question: How do I create a new list for segmenting customers?
+  phrasing_ops: 4
   slug: zaius-lists-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The Object schema API from Zaius — 2 operation(s) for object schema.
   name: Zaius Object schema API
+  phrasing_intents:
+  - id: create-object
+    intent: Create a new object
+    question: How do I define a new object type with its own fields and relations?
+  - id: list-objects
+    intent: List all objects in the account
+    question: Which objects have I defined in Optimizely Data Platform?
+  - id: get-object
+    intent: Get an object's definition
+    question: What fields and relations does a specific object have?
+  phrasing_ops: 3
   slug: zaius-object-schema-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The Objects API from Zaius — 1 operation(s) for objects.
   name: Zaius Objects API
+  phrasing_intents:
+  - id: update-object
+    intent: Update an object's top-level fields
+    question: Can I update the top-level summary fields of an object like Reviews without sending events?
+  phrasing_ops: 1
   slug: zaius-objects-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The Products API from Zaius — 1 operation(s) for products.
   name: Zaius Products API
+  phrasing_intents:
+  - id: update-products
+    intent: Update product metadata
+    question: How do I update product metadata when my inventory changes?
+  phrasing_ops: 1
   slug: zaius-products-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The Reachability API from Zaius — 2 operation(s) for reachability.
   name: Zaius Reachability API
+  phrasing_intents:
+  - id: update-reachability
+    intent: Mark a messaging identifier as reachable or not
+    question: How do I tell Zaius an email address is no longer reachable?
+  - id: get-reachability
+    intent: Check reachability of a messaging identifier
+    question: Is a given email address still reachable?
+  phrasing_ops: 2
   slug: zaius-reachability-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The RealtimeSegments API from Zaius — 3 operation(s) for realtimesegments.
   name: Zaius RealtimeSegments API
+  phrasing_intents:
+  - id: RealtimeSegments_ListSegments
+    intent: List real-time segments
+    question: Which real-time segments exist in my account?
+  - id: RealtimeSegments_GetSegment
+    intent: Get a real-time segment's schema
+    question: What does the definition of a real-time segment look like?
+  - id: RealtimeSegments_UninstallSegment
+    intent: Delete a real-time segment
+    question: How do I remove a segment I no longer use?
+  - id: RealtimeSegments_CreateSegment
+    intent: Create a new real-time segment
+    question: How do I create a new segment for real-time targeting?
+  - id: RealtimeSegments_InstallSegment
+    intent: Update an existing real-time segment
+    question: How do I change the definition of a segment that already exists?
+  - id: RealtimeSegments_ValidateSegment
+    intent: Validate a segment definition
+    question: Can I check a segment definition before saving it?
+  phrasing_ops: 6
   slug: zaius-realtimesegments-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The Recommendations API from Zaius — 1 operation(s) for recommendations.
   name: Zaius Recommendations API
+  phrasing_intents:
+  - id: get-recommended-products
+    intent: Get product recommendations for a customer
+    question: What products should I recommend to a particular customer?
+  phrasing_ops: 1
   slug: zaius-recommendations-api
 - baseURL: https://api.us1.odp.optimizely.com/v3
   baseurl_source: declared
   description: The Relationships schema API from Zaius — 2 operation(s) for relationships schema.
   name: Zaius Relationships schema API
+  phrasing_intents:
+  - id: create-relationship
+    intent: Create a relationship between objects
+    question: How do I link two objects together in Optimizely Data Platform?
+  - id: list-relations
+    intent: List an object's relationships
+    question: What relationships are defined on a given object?
+  - id: get-relation
+    intent: Get one object relationship
+    question: What are the details of a single relation on an object?
+  phrasing_ops: 3
   slug: zaius-relationships-schema-api
 artifact_total: 43
 collections:
@@ -375,7 +543,7 @@ modified: '2026-08-13'
 name: Zaius
 nav: Providers
 network: true
-overview: 'Zaius publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Compliance API, Consent API, Consent (Legacy) API, and 13 more. Tagged areas include Company, Customer Data Platform, CDP, Marketing, and Personalization.
+overview: 'Zaius publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Compliance API, Consent API, Consent (Legacy) API, and 13 more. Tagged areas include Company, Customer Data Platform, CDP, Marketing, and Personalization.
 
 
   The Zaius catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -386,7 +554,7 @@ plans:
 - name: Zaius Plans Pricing
   plan_count: 1
   slug: zaius-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 6
   name: Zaius Rate Limits
@@ -406,28 +574,45 @@ rules:
   slug: zaius-rules
 score:
   band: strong
-  composite: 62.6
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.27
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 50.4
+    contract_quality: 55.0
     developer_ergonomics: 48.8
     discoverability: 78.6
-    operational_transparency: 76.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.9
+  previous_composite: 58.3
   provenance:
     conformance: first-party
     contracts:
@@ -453,8 +638,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

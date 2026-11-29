@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -93,15 +97,26 @@ created: 2026-05-23
 description: 'LyondellBasell Industries N.V. (NYSE: LYB) is one of the world''s largest producers of polymers and plastic resins, including polyethylene, polypropylene, and specialty polyolefins such as Catalloy and Polybutene-1. The company also produces chemicals, fuels, polyolefin process technology, and advanced polymer solutions, and operates a Circular & Low Carbon Solutions (CLCS) business marketing CirculenRecover and CirculenRenew recycled and renewable polymers. LyondellBasell has no public developer program, no API documentation, and no source code published in its (empty) GitHub organization. In January 2025 the company began the permanent closure of its Houston Refining facility — the 263,776 bpd, full-conversion plant that was the first refinery on the Houston Ship Channel when it opened in 1918 — eliminating more than 400 jobs and exiting the refining business entirely. Profiled as a Tier 3 industrial / no-APIs provider for portfolio completeness.'
 image: https://avatars.githubusercontent.com/u/lyondellbasell
 layout: provider
-modified: 2026-05-23
+modified: '2026-05-23'
 name: LyondellBasell
 nav: Providers
 network: true
 overview: LyondellBasell is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Petrochemicals, Polymers, Polyolefins, Polyethylene, and Polypropylene.
-random_paper: 6
+random_paper: 12
 score:
   band: minimal
-  composite: 3.8
+  composite: 3.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 5.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.18
   coverage:
     artifact_dirs: 3
     catalog_earned: 27.0
@@ -116,16 +131,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 3.8
+    operational_transparency: 4.8
+  previous_composite: 3.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -134,7 +150,7 @@ score:
 screenshot: https://apis.io/screenshots/lyondellbasell/lyondellbasell-2026-10-11T191553.png
 security:
 - kind: domain-security
-  name: Lyondellbasell Domain Security
+  name: LyondellBasell Domain Security
   slug: lyondellbasell-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: lyondellbasell

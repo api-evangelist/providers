@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -100,6 +104,31 @@ common:
   title: ''
   type: Login
   url: https://higlobe.com/webapp/en/login
+- group: commercial
+  href: https://artifacts.apis.io/higlobe/terms/higlobe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/higlobe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/higlobe/privacy/higlobe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/higlobe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/higlobe/compliance/higlobe-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/higlobe-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/higlobe/eligibility/higlobe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/higlobe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/higlobe/ai-preferences/higlobe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/higlobe-ai-preferences.yml
 created: '2026-07-17'
 description: Higlobe is a regulated cross-border money transfer service that lets freelancers, independent contractors, and businesses receive international payments from clients in the United States and the European Union. Members open a USD or EUR receiving account, share a payment request or account details with their payer, and withdraw funds to a local bank account with near-instant, 24/7 settlement at a flat, low cost. The platform also offers a Visa Signature card, a yield on account balances, and payer-facing payment requests. Higlobe is registered as a Money Service Business (MSB) with FinCEN under the U.S. Department of the Treasury and publishes a SOC 2 Type 2 / SOC 3 security posture. Higlobe is a consumer/business fintech product and does not currently publish a public developer API, OpenAPI, SDK, or developer portal; this profile captures its public identity, security, and commercial surface. Backed by Battery Ventures; added to the API Evangelist network for enrichment.
 image: https://cdn.prod.website-files.com/63e626d88ff2d64582912f42/6477b61f90cb9f9fa91d9586_higlobe-global-transfers-share-image.png
@@ -111,13 +140,24 @@ network: true
 overview: 'Higlobe is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Cross-Border Payments, Money Transfer, and Remittances.
 
 
-  Higlobe''s developer surface includes pricing, engineering blog, support, signup flow, and 10 more developer resources.'
-random_paper: 10
+  Higlobe''s developer surface includes pricing, engineering blog, support, signup flow, and 15 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 20.8
+  composite: 21.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 19.5
+      score: 22.3
+      weight: 0.15
+    base: 21.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.82
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -125,21 +165,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 20.8
+    operational_transparency: 9.5
+  previous_composite: 21.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

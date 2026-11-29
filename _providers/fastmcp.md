@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.6
-  scored_at: '2026-11-06'
+  score: 6.2
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The FastMCP Server is the Python entry point for exposing tools, resources, prompts, and apps to any Model Context Protocol client. Developers instantiate a `FastMCP` server object and register compon
@@ -189,6 +193,16 @@ common:
   title: ''
   type: License
   url: https://github.com/PrefectHQ/fastmcp/blob/main/LICENSE
+- group: commercial
+  href: https://artifacts.apis.io/fastmcp/terms/fastmcp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fastmcp-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/fastmcp/data-license/fastmcp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fastmcp-data-license.yml
 created: '2026-05-25'
 description: FastMCP is the fast, Pythonic framework for building Model Context Protocol (MCP) servers, clients, and apps. Originally created by Jeremiah Lowin and maintained by PrefectHQ, FastMCP 1.0 was adopted into the official Anthropic MCP Python SDK in 2024, and the standalone FastMCP project (now at v3) remains the most widely used way to ship MCP servers in Python — the project reports powering roughly 70% of MCP servers across all languages. FastMCP turns ordinary Python functions into MCP tools, resources, prompts, and apps via decorators, auto-generates JSON Schemas from type hints, handles transport negotiation (stdio, Streamable HTTP, SSE), and ships first-class OAuth/OIDC authentication, server composition and proxying, OpenAPI/FastAPI import, a CLI for running and installing servers into Claude Desktop / Claude Code / Cursor / ChatGPT / Gemini CLI / Goose, middleware, lifespan management, elicitation, sampling, progress reporting, OpenTelemetry, and a client library and apps
   runtime for building interactive UIs rendered inside MCP host conversations.
@@ -269,13 +283,24 @@ network: true
 overview: 'FastMCP is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include MCP, Python, Framework, Open Source, and AI Agents.
 
 
-  FastMCP''s developer surface includes developer portal, getting-started guide, documentation, changelog, release notes, FAQ, and 26 more developer resources.'
-random_paper: 6
+  FastMCP''s developer surface includes developer portal, getting-started guide, documentation, changelog, release notes, FAQ, and 28 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 18.2
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    base: 21.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.14
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -283,13 +308,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 42.9
-    discoverability: 73.3
-    operational_transparency: 28.9
-  previous_composite: 18.2
+    discoverability: 80.0
+    operational_transparency: 28.6
+  previous_composite: 20.1
   provenance:
     mcp: first-party
   regulatory:
@@ -298,8 +323,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -308,7 +333,7 @@ score:
 screenshot: https://apis.io/screenshots/fastmcp/fastmcp-2026-06-20T181055.png
 security:
 - kind: domain-security
-  name: Fastmcp Domain Security
+  name: FastMCP Domain Security
   slug: fastmcp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: fastmcp

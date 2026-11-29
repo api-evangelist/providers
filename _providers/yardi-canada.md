@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.0
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -64,21 +68,25 @@ apis:
   slug: yardi-virtuoso-connector-mcp
 - baseURL: https://mcp.virtuoso.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Per-product and per-region service components
   name: Yardi Canada Components API
   slug: yardi-canada-components-api
 - baseURL: https://mcp.virtuoso.ai
   baseurl_source: declared
+  conformant_ops: 2
   description: Unplanned service incidents and their updates
   name: Yardi Canada Incidents API
   slug: yardi-canada-incidents-api
 - baseURL: https://mcp.virtuoso.ai
   baseurl_source: declared
+  conformant_ops: 3
   description: Scheduled maintenance windows
   name: Yardi Canada Maintenance API
   slug: yardi-canada-maintenance-api
 - baseURL: https://mcp.virtuoso.ai
   baseurl_source: declared
+  conformant_ops: 2
   description: Rolled-up page status
   name: Yardi Canada Status API
   slug: yardi-canada-status-api
@@ -254,6 +262,21 @@ common:
   title: ''
   type: ContactUs
   url: https://www.yardi.com/company/contact-us/
+- group: commercial
+  href: https://artifacts.apis.io/yardi-canada/terms/yardi-canada-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yardi-canada-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yardi-canada/privacy/yardi-canada-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yardi-canada-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/yardi-canada/eligibility/yardi-canada-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yardi-canada-eligibility.yml
 created: '2026-07-26'
 description: 'Yardi Canada Ltd. is the Canadian subsidiary of Yardi Systems, Inc. (Goleta, California), opened in Mississauga in 1998 and now headquartered in Toronto with regional offices in Saskatoon and Vancouver and roughly 500 staff. It sells, implements and supports the Yardi property and investment management stack in Canada — Voyager, Breeze Premier, RentCafe, Home IQ, Matrix and Pulse — across residential, commercial, affordable, senior living and investment portfolios, and its Canadian footprint grew by acquisition: Point2 Technologies in Saskatoon in 2010, an EnerNOC division in Vancouver in 2016, and Planimetron in Toronto in 2022. It sits on the systems-of-record rung of the value chain rather than the listing or land-registration rung — it is the ledger and operating platform a landlord or asset manager runs on, not a portal like REALTOR.ca and not a registry operator like Teranet. Its API posture, stated honestly, is licensed-access-only and partner-gated. There is no public
   developer portal: developer., developers., api. and docs. hosts do not resolve on either yardi.ca or yardi.com, and the primary Canadian domain yardi.ca — registered to Yardi Systems, Inc. since 2003 — resolves to 104.156.161.80 but serves no web content at all (TCP 443 and 80 both time out). Real interfaces exist, but only behind the Interface Partnership Program: an application, a signed Data Exchange Agreement per interface type, a company at least two years old with three or more active Voyager clients, and an annual per-interface fee. RESO is absent entirely — Yardi appears nowhere in the RESO certification directory — which is the expected result for a Canadian property management vendor, because Canadian residential listings move through CREA''s DDF and REALTOR.ca rather than through RESO-certified MLS endpoints. Two public, machine-readable surfaces do exist and neither of them is REST. Yardi ships a first-party MCP server — the Yardi Virtuoso Connector, listed on the Anthropic
@@ -268,14 +291,14 @@ modified: '2026-07-26'
 name: Yardi Canada
 nav: Providers
 network: true
-overview: 'Yardi Canada publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Components API, Incidents API, Maintenance API, and 4 more. Tagged areas include Real Estate, Canada, Property Management, Rentals, and Commercial Real Estate.
+overview: 'Yardi Canada publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Components API, Incidents API, Maintenance API, and 4 more. Tagged areas include Real Estate, Canada, Property Management, Rentals, and Commercial Real Estate.
 
 
   The Yardi Canada catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Yardi Canada''s developer surface includes documentation, authentication, changelog, support, legal docs, engineering blog, product news, and 30 more developer resources.'
-random_paper: 6
+  Yardi Canada''s developer surface includes documentation, authentication, changelog, support, legal docs, engineering blog, product news, and 33 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -296,9 +319,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 57.3
+  composite: 54.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.32
+      facet: regulatory
+      mean: 19.5
+      score: 35.0
+      weight: 0.15
+    base: 52.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.57
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
@@ -306,12 +340,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 82.6
     contract_governance: 31.8
-    contract_quality: 45.8
+    contract_quality: 51.8
     developer_ergonomics: 42.3
-    discoverability: 60.8
-    operational_transparency: 34.2
+    discoverability: 61.7
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -319,7 +353,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 57.3
+  previous_composite: 54.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -339,9 +373,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 40.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

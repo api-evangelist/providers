@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.3
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The OTLP gRPC API defines Protocol Buffers service definitions for exporting traces, metrics, and logs over gRPC. It is the primary transport for OpenTelemetry data between SDK instrumentation, the Op
@@ -53,16 +57,31 @@ apis:
   baseurl_source: spec
   description: The Logs API from OpenTelemetry — 1 operation(s) for logs.
   name: OpenTelemetry Logs API
+  phrasing_intents:
+  - id: exportLogs
+    intent: Export log records over OTLP
+    question: How do I send log records to an OpenTelemetry collector over HTTP?
+  phrasing_ops: 1
   slug: opentelemetry-logs-api
 - baseURL: http://localhost:4318
   baseurl_source: spec
   description: The Metrics API from OpenTelemetry — 1 operation(s) for metrics.
   name: OpenTelemetry Metrics API
+  phrasing_intents:
+  - id: exportMetrics
+    intent: Export metrics over OTLP
+    question: How do I send metrics to an OTLP collector?
+  phrasing_ops: 1
   slug: opentelemetry-metrics-api
 - baseURL: http://localhost:4318
   baseurl_source: spec
   description: The Traces API from OpenTelemetry — 1 operation(s) for traces.
   name: OpenTelemetry Traces API
+  phrasing_intents:
+  - id: exportTraces
+    intent: Export trace data over OTLP
+    question: How do I send a batch of spans to an OTLP collector?
+  phrasing_ops: 1
   slug: opentelemetry-traces-api
 artifact_total: 15
 asyncapis:
@@ -185,12 +204,22 @@ common:
   title: ''
   type: LlmsText
   url: https://opentelemetry.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/opentelemetry/terms/opentelemetry-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/opentelemetry-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/opentelemetry/data-license/opentelemetry-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/opentelemetry-data-license.yml
 created: '2025-01-01'
 description: Vendor-neutral open-source observability framework for cloud-native software, providing a collection of tools, APIs, and SDKs for instrumenting, generating, collecting, and exporting telemetry data including metrics, logs, and traces.
 finops:
 - has_sources: false
   method: generated
-  name: Opentelemetry Finops
+  name: OpenTelemetry Finops
   primary_unit: request
   service_category: API
   slug: opentelemetry-finops
@@ -201,21 +230,21 @@ modified: '2026-04-28'
 name: OpenTelemetry
 nav: Providers
 network: true
-overview: 'OpenTelemetry publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Logs API, Metrics API, Traces API, and 3 more. Tagged areas include Cloud-Native, Logging, Metrics, Monitoring, and Observability.
+overview: 'OpenTelemetry publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Logs API, Metrics API, Traces API, and 3 more. Tagged areas include Cloud-Native, Logging, Metrics, Monitoring, and Observability.
 
 
   The OpenTelemetry catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  OpenTelemetry''s developer surface includes documentation, getting-started guide, engineering blog, Stack Overflow tag, changelog, and 20 more developer resources.'
+  OpenTelemetry''s developer surface includes documentation, getting-started guide, engineering blog, Stack Overflow tag, changelog, and 22 more developer resources.'
 plans:
-- name: Opentelemetry Plans Pricing
+- name: OpenTelemetry Plans Pricing
   plan_count: 3
   slug: opentelemetry-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: Opentelemetry Rate Limits
+  name: OpenTelemetry Rate Limits
   slug: opentelemetry-rate-limits
 rules:
 - authorship: generated
@@ -231,10 +260,32 @@ rules:
     warn: 7
   slug: opentelemetry-asyncapi-spectral-rules
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: base
+      contribution: 2.61
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.44
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 47.9
     catalog_earned_first_party: 0.0
     catalog_gap: 67.1
@@ -242,16 +293,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 57.6
+    contract_quality: 59.4
     developer_ergonomics: 44.0
     discoverability: 64.3
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 38.6
+  previous_composite: 39.4
   provenance:
     contracts:
       callable: 0.0
@@ -264,8 +315,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -273,7 +324,7 @@ score:
 screenshot: https://apis.io/screenshots/opentelemetry/opentelemetry-2026-06-20T191044.png
 security:
 - kind: domain-security
-  name: Opentelemetry Domain Security
+  name: OpenTelemetry Domain Security
   slug: opentelemetry-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: opentelemetry

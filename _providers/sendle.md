@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -53,26 +57,87 @@ apis:
   baseurl_source: declared
   description: Create, view, cancel, and return parcel orders. Supports domestic AU / US / CA orders plus international from AU and US (DAP and DDP Price Guaranteed) and from CA to US. Returns label URLs, tracking U
   name: Sendle Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Ship a parcel to a recipient
+    question: How do I ship a package to a customer's address?
+  - id: viewOrder
+    intent: Check an order's status and tracking link
+    question: Has my parcel been collected yet?
+  - id: cancelOrder
+    intent: Cancel an order before it is collected
+    question: Can I cancel an order that hasn't been picked up yet?
+  - id: returnOrder
+    intent: Create a return label for a parcel
+    question: How do I give a customer a way to return a parcel?
+  - id: viewReturnOrder
+    intent: View a return label for an order
+    question: Where do I get the return label for a customer's parcel?
+  phrasing_ops: 5
   slug: sendle-orders-api
 - baseURL: https://api.sendle.com/api
   baseurl_source: declared
   description: Get one quote per shipping product for a given route. GET /products handles domestic and DAP international; POST /products adds DDP Price Guaranteed (duties + taxes included). Each quote includes plan
   name: Sendle Products & Quoting API
+  phrasing_intents:
+  - id: getProducts
+    intent: Get shipping product quotes for a route
+    question: Which Sendle shipping products are available for my route?
+  - id: postProducts
+    intent: Quote shipping products for a parcel
+    question: How much does it cost to ship a parcel with a given sender, receiver and weight?
+  - id: getQuote
+    intent: Get a legacy parcel quote (deprecated)
+    question: Is the old GET /quote endpoint still supported for a legacy quote?
+  phrasing_ops: 3
   slug: sendle-products-api
 - baseURL: https://api.sendle.com/api
   baseurl_source: declared
   description: 'Retrieve all tracking events for a parcel by Sendle reference, or subscribe a parcel to webhook tracking updates. Webhooks deliver per-event JSON payloads to the account-level callback URL configured '
   name: Sendle Tracking API
+  phrasing_intents:
+  - id: trackParcel
+    intent: Track a parcel's delivery
+    question: Where is a specific parcel on its way?
+  - id: subscribeToTrackingEvents
+    intent: Subscribe to tracking webhooks for a parcel
+    question: How do I get webhook notifications when a parcel is scanned?
+  - id: unsubscribeFromTrackingEvents
+    intent: Stop webhook notifications for a parcel
+    question: How do I stop the tracking webhooks for one parcel?
+  phrasing_ops: 3
   slug: sendle-tracking-api
 - baseURL: https://api.sendle.com/api
   baseurl_source: declared
   description: Create, list, download (PDF), and inspect USPS SCAN Form shipping manifests so a driver can pick up many US Domestic Sendle orders with a single barcode scan. Orders must be created the same day as th
   name: Sendle Shipping Manifests API
+  phrasing_intents:
+  - id: createShippingManifest
+    intent: Create a shipping manifest
+    question: How do I group several orders onto one manifest for my driver?
+  - id: getShippingManifests
+    intent: List shipping manifests
+    question: Which shipping manifests have I created for my drivers?
+  - id: downloadShippingManifest
+    intent: Download a shipping manifest as PDF
+    question: Can I print the barcode manifest for my driver?
+  - id: getShippingManifestOrders
+    intent: List orders on a manifest
+    question: Which orders are on a particular manifest?
+  - id: getShippingManifestStatus
+    intent: Get a manifest's status
+    question: Is my manifest ready to send to the driver?
+  phrasing_ops: 5
   slug: sendle-manifests-api
 - baseURL: https://api.sendle.com/api
   baseurl_source: declared
   description: Connectivity and credential testing
   name: Sendle Utility API
+  phrasing_intents:
+  - id: ping
+    intent: Test API credentials and idempotency keys
+    question: Does my API key work when I call a simple endpoint?
+  phrasing_ops: 1
   slug: sendle-utility-api
 artifact_total: 31
 asyncapis:
@@ -269,7 +334,7 @@ modified: '2026-08-26'
 name: Sendle
 nav: Providers
 network: true
-overview: 'Sendle publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Orders API, Products & Quoting API, Tracking API, and 2 more. Tagged areas include Shipping, Logistics, Last Mile Delivery, Parcel, and E-Commerce.
+overview: 'Sendle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Orders API, Products & Quoting API, Tracking API, and 2 more. Tagged areas include Shipping, Logistics, Last Mile Delivery, Parcel, and E-Commerce.
 
 
   The Sendle catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -311,9 +376,26 @@ rules:
   slug: sendle-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 43.1
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.93
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 37
     catalog_earned: 86.4
     catalog_earned_first_party: 24.0
     catalog_gap: 28.6
@@ -321,12 +403,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 31.8
-    contract_quality: 66.7
+    contract_quality: 68.8
     developer_ergonomics: 17.9
     discoverability: 73.2
-    operational_transparency: 44.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -337,7 +419,7 @@ score:
     regions:
     - anz
     - north-america
-  previous_composite: 43.1
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -352,9 +434,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -55,31 +59,100 @@ apis:
   baseurl_source: declared
   description: Fitness device registration and management
   name: Under Armour Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List a user's fitness devices
+    question: Which fitness devices are registered to my account?
+  phrasing_ops: 1
   slug: under-armour-devices-api
 - baseURL: https://api.ua.com
   baseurl_source: declared
   description: Heart rate zone configuration and calculations
   name: Under Armour Heart Rate Zones API
+  phrasing_intents:
+  - id: listHeartRateZones
+    intent: Get a user's heart rate zone settings
+    question: What heart rate zones are configured for a user?
+  phrasing_ops: 1
   slug: under-armour-heart-rate-zones-api
 - baseURL: https://api.ua.com
   baseurl_source: declared
   description: Manage running, cycling, and other fitness routes
   name: Under Armour Routes API
+  phrasing_intents:
+  - id: listRoutes
+    intent: List a user's routes
+    question: Can I find routes near a location?
+  - id: createRoute
+    intent: Create a route
+    question: How do I save a new running route?
+  - id: getRoute
+    intent: Get a route
+    question: How do I view a route's GPS points?
+  - id: updateRoute
+    intent: Update a route
+    question: Can I change a route's name and distance?
+  - id: deleteRoute
+    intent: Delete a route
+    question: How do I delete a route?
+  phrasing_ops: 5
   slug: under-armour-routes-api
 - baseURL: https://api.ua.com
   baseurl_source: declared
   description: User profile management and social connections
   name: Under Armour Users API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get my own user profile
+    question: What are my own profile details on MapMyFitness?
+  - id: getUser
+    intent: Get another user's profile
+    question: How do I look up a friend's profile by their user ID?
+  - id: updateUser
+    intent: Update the authenticated user's profile
+    question: Can I change my email address on MapMyFitness?
+  - id: listUsers
+    intent: Search or find users
+    question: How do I find a friend by name or email?
+  phrasing_ops: 4
   slug: under-armour-users-api
 - baseURL: https://api.ua.com
   baseurl_source: declared
   description: Event-driven webhook subscriptions
   name: Under Armour Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List my webhook subscriptions
+    question: Which webhook subscriptions does my app have?
+  - id: createWebhook
+    intent: Subscribe to a fitness event by webhook
+    question: How do I get notified when a user creates a workout?
+  - id: deleteWebhook
+    intent: Delete a webhook subscription
+    question: How do I unsubscribe a webhook I no longer need?
+  phrasing_ops: 3
   slug: under-armour-webhooks-api
 - baseURL: https://api.ua.com
   baseurl_source: declared
   description: Create, retrieve, update, and delete fitness workouts
   name: Under Armour Workouts API
+  phrasing_intents:
+  - id: listWorkouts
+    intent: List a user's workouts
+    question: What runs did I do last month?
+  - id: createWorkout
+    intent: Create a workout
+    question: How do I log a new workout for today?
+  - id: getWorkout
+    intent: Get a workout
+    question: Can I see the GPS and heart rate time series for a workout?
+  - id: updateWorkout
+    intent: Update a workout
+    question: Can I correct the start time of a workout I already logged?
+  - id: deleteWorkout
+    intent: Delete a workout
+    question: How do I delete a workout I no longer want?
+  phrasing_ops: 5
   slug: under-armour-workouts-api
 artifact_total: 26
 collections:
@@ -231,7 +304,7 @@ modified: '2026-05-19'
 name: Under Armour
 nav: Providers
 network: true
-overview: 'Under Armour publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Devices API, Heart Rate Zones API, Routes API, and 3 more. Tagged areas include Fitness, Health, Wearables, Connected Fitness, and Sports.
+overview: 'Under Armour publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Devices API, Heart Rate Zones API, Routes API, and 3 more. Tagged areas include Fitness, Health, Wearables, Connected Fitness, and Sports.
 
 
   The Under Armour catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -294,9 +367,26 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: thin
-  composite: 37.0
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.94
+      facet: regulatory
+      mean: 12.1
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.91
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -304,18 +394,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 58.0
+    contract_quality: 63.2
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 37.0
+  previous_composite: 36.9
   provenance:
     agentic_access: derived
     contracts:
@@ -328,9 +418,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

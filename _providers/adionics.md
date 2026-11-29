@@ -18,27 +18,31 @@ agent_readiness:
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Adionics website at www.adionics.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate API'
@@ -172,6 +176,21 @@ common:
   title: ''
   type: Examples
   url: examples/adionics-examples.yml
+- group: commercial
+  href: https://artifacts.apis.io/adionics/terms/adionics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adionics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adionics/privacy/adionics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adionics-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/adionics/data-license/adionics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adionics-data-license.yml
 created: '2026-09-07'
 description: Adionics is a French cleantech company founded in 2012 in Paris by Guillaume de Souza, out of research into liquid-liquid salt extraction started in 2007. It develops and licenses a patented Direct Lithium Extraction (DLE) process built on Flionex, a proprietary, thermally regenerated and highly selective liquid salt absorbent that captures lithium salts from brine at ambient temperature and releases them at higher temperature in a closed loop, with no traditional reagents and more than 90% less water than evaporation ponds. The company sells a staged engagement to mining operators — a proprietary modeling study, a lab-scale bench test, an on-site pilot plant, and basic engineering plus commissioning support for a commercial plant — targeting lithium-rich salars, geothermal brines, oil-and-gas produced water, industrial effluents and battery recycling streams. It has run 1,500 hours of continuous lithium extraction in the Salar de Atacama, opened a pilot test centre in Salta
   Province, Argentina, and raised roughly $40M across four rounds. Adionics is a process-technology and engineering company, not a software vendor, and publishes no developer portal, no product API, no SDKs and no OpenAPI. The only machine-readable interface it exposes is the WordPress REST content API behind www.adionics.com, which is anonymously readable, read-only for the public, and captured here for discovery.
@@ -188,32 +207,43 @@ network: true
 overview: 'Adionics is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cleantech, Lithium, Direct Lithium Extraction, and Mining.
 
 
-  Adionics'' developer surface includes engineering blog, authentication, code examples, and 24 more developer resources.'
+  Adionics'' developer surface includes engineering blog, authentication, code examples, and 27 more developer resources.'
 plans:
 - name: Adionics Plans Pricing
   plan_count: 0
   slug: adionics-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Adionics Rate Limits
   slug: adionics-rate-limits
 score:
   band: emerging
-  composite: 18.0
+  composite: 19.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 19.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.68
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 4.5
-    contract_quality: 6.5
-    developer_ergonomics: 20.8
+    contract_quality: 7.8
+    developer_ergonomics: 25.6
     discoverability: 60.0
     operational_transparency: 0.0
   jurisdiction:
@@ -221,7 +251,7 @@ score:
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 18.9
+  previous_composite: 19.7
   provenance:
     conformance: derived
     mcp: site-plugin
@@ -231,9 +261,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Assay Systems Com Agentic Access
+  name: Assay Systems Agentic Access
   operation_count: 7
   slug: assay-systems-com-agentic-access
   summary_line: 7 operations
@@ -136,6 +140,26 @@ common:
   title: ''
   type: Support
   url: https://assay-systems.com/support/
+- group: commercial
+  href: https://artifacts.apis.io/assay-systems-com/terms/assay-systems-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/assay-systems-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/assay-systems-com/privacy/assay-systems-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/assay-systems-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/assay-systems-com/ai-preferences/assay-systems-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/assay-systems-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/assay-systems-com/data-license/assay-systems-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/assay-systems-com-data-license.yml
 created: '2026-11-01'
 description: Assay Systems provides government contract intelligence by aggregating public register data to identify excluded firms, grants, contract end dates, and contract holders. Based in Ottawa, Canada, the service offers searchable data to help organizations monitor federal contracting activity.
 image: https://assay-systems.com/assets/mark.png
@@ -144,21 +168,21 @@ modified: '2026-11-01'
 name: Assay Systems
 nav: Providers
 network: true
-overview: 'Assay Systems publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Free API and Paid API. Tagged areas include Company, Government, Contracts, Intelligence, and Data.
+overview: 'Assay Systems publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Free API and Paid API. Tagged areas include Company, Government, Contracts, Intelligence, and Data.
 
 
   The Assay Systems catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Assay Systems'' developer surface includes signup flow, terms of service, privacy policy, support, and 12 more developer resources.'
+  Assay Systems'' developer surface includes signup flow, terms of service, privacy policy, support, and 16 more developer resources.'
 plans:
-- name: Assay Systems Com Plans Pricing
+- name: Assay Systems Plans Pricing
   plan_count: 0
   slug: assay-systems-com-plans-pricing
-random_paper: 18
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Assay Systems Com Rate Limits
+  name: Assay Systems Rate Limits
   slug: assay-systems-com-rate-limits
 rules:
 - authorship: generated
@@ -174,28 +198,39 @@ rules:
     warn: 1
   slug: assay-systems-com-rules
 scopes:
-- name: Assay Systems Com Scopes
+- name: Assay Systems Scopes
   scope_count: 0
   slug: assay-systems-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.6
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 31.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.67
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 44.7
-    developer_ergonomics: 8.8
-    discoverability: 66.1
-    operational_transparency: 2.6
+    contract_quality: 50.7
+    developer_ergonomics: 11.2
+    discoverability: 73.2
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -203,7 +238,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -219,21 +260,21 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Assay Systems Com Authentication
+  name: Assay Systems Authentication
   slug: assay-systems-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Assay Systems Com Domain Security
+  name: Assay Systems Domain Security
   slug: assay-systems-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

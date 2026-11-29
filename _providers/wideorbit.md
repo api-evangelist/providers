@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Certified-partner API gateway for WideOrbit.io providing real-time, object-level interaction with WideOrbit Traffic, Network, and Omni systems. Access is restricted to authorized, WideOrbit-certified '
@@ -182,6 +186,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/wideorbit-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/wideorbit/terms/wideorbit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wideorbit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wideorbit/privacy/wideorbit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wideorbit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wideorbit/eligibility/wideorbit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wideorbit-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wideorbit/data-license/wideorbit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wideorbit-data-license.yml
 created: '2026-07-17'
 description: WideOrbit is a premium ad management platform for the media industry, giving broadcast television, cable and broadcast networks, radio, and digital publishers a single system to sell, traffic, bill, and reconcile advertising across linear, digital, and cross-media campaigns. Its products span WO Traffic, WO Network, WO Omni, WO Media Sales, WO Programmatic, and the WO Aurora radio automation suite, all reached through the WO Central workspace. For integration partners, WideOrbit.io exposes a certified developer program and an OIDC-secured API gateway that offers real-time, object-level access to Traffic, Network, and Omni data, complemented by the WO Data Bridge cloud data warehouse. WideOrbit manages roughly $33 billion in annual ad revenue for 6,450+ stations and networks. It was surfaced as a portfolio company of Mayfield and enriched in the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/wideorbit.png
@@ -196,26 +220,37 @@ overview: 'WideOrbit is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The WideOrbit catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  WideOrbit''s developer surface includes engineering blog, documentation, signup flow, support, authentication, API reference, sandbox, and 21 more developer resources.'
+  WideOrbit''s developer surface includes engineering blog, documentation, signup flow, support, authentication, API reference, sandbox, and 25 more developer resources.'
 plans:
-- name: Wideorbit Plans Pricing
+- name: WideOrbit Plans Pricing
   plan_count: 0
   slug: wideorbit-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Wideorbit Rate Limits
+  name: WideOrbit Rate Limits
   slug: wideorbit-rate-limits
 scopes:
-- name: Wideorbit Scopes
+- name: WideOrbit Scopes
   scope_count: 10
   slug: wideorbit-scopes
   summary_line: 10 scopes · authorization_code
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 37.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.75
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -223,13 +258,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 52.4
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 39.2
+    operational_transparency: 11.9
+  previous_composite: 39.7
   provenance:
     conformance: first-party
   regulatory:
@@ -237,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -248,11 +283,11 @@ score:
 screenshot: https://apis.io/screenshots/wideorbit/wideorbit-2026-09-02T170733.png
 security:
 - kind: authentication
-  name: Wideorbit Authentication
+  name: WideOrbit Authentication
   slug: wideorbit-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Wideorbit Domain Security
+  name: WideOrbit Domain Security
   slug: wideorbit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: wideorbit

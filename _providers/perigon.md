@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.8
-  scored_at: '2026-11-06'
+  score: 53.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -432,6 +436,31 @@ common:
   title: ''
   type: Playground
   url: https://perigon.io/sandbox
+- group: commercial
+  href: https://artifacts.apis.io/perigon/terms/perigon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/perigon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/perigon/privacy/perigon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/perigon-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/perigon/deprecation/perigon-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/perigon-deprecation-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/perigon/ai-preferences/perigon-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/perigon-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/perigon/data-license/perigon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/perigon-data-license.yml
 created: '2026-09-20'
 description: Perigon is a real-time global news data and intelligence platform. It provides structured, enriched news data from 200,000+ sources worldwide through REST APIs — articles, clustered stories, AI search summaries, semantic vector search, sources, companies, people, journalists, topics and Wikipedia — plus Signals, an AI-driven monitoring product with monitors, watchlists, contact points and signed webhooks. Perigon publishes an OpenAPI description, a hosted remote MCP server, official TypeScript, Python and Go SDKs, Agent Skills, and an API versioning and deprecation policy.
 finops:
@@ -452,13 +481,13 @@ modified: '2026-09-20'
 name: Perigon
 nav: Providers
 network: true
-overview: 'Perigon publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI & Advanced Search API, Contact Points API, Monitors API, and 7 more. Tagged areas include Company, News, Media Monitoring, Search, and Artificial Intelligence.
+overview: 'Perigon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including AI & Advanced Search API, Contact Points API, Monitors API, and 7 more. Tagged areas include Company, News, Media Monitoring, Search, and Artificial Intelligence.
 
 
   The Perigon catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Perigon''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, FAQ, and 32 more developer resources.'
+  Perigon''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, FAQ, and 37 more developer resources.'
 plans:
 - name: Perigon Plans Pricing
   plan_count: 4
@@ -466,7 +495,7 @@ plans:
 - name: Perigon Price Estimates
   plan_count: 0
   slug: perigon-price-estimates
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 6
   name: Perigon Rate Limits
@@ -485,24 +514,41 @@ rules:
     warn: 8
   slug: perigon-rules
 score:
-  band: strong
-  composite: 59.8
+  band: exemplar
+  composite: 71.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.02
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.6
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 70.9
-    developer_ergonomics: 47.0
-    discoverability: 75.0
-    operational_transparency: 69.7
-  previous_composite: 70.4
+    developer_ergonomics: 73.2
+    discoverability: 85.0
+    operational_transparency: 81.0
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -518,10 +564,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

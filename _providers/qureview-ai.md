@@ -1,0 +1,158 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/qureview-ai/well-known/qureview-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/qureview-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/qureview-ai/hosts/qureview-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/qureview-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/qureview-ai/vendors/qureview-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/qureview-ai-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://qureview.ai/terms-of-service.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://qureview.ai/privacy-policy.html
+- group: auth
+  href: https://artifacts.apis.io/qureview-ai/security/qureview-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/qureview-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://qureview.ai/
+coverage:
+  checked: '2026-11-22'
+  detail: No public API documentation or machine‑readable contract was found for qureview.ai.
+  evidence:
+  - status: 0
+    url: https://api.qureview.ai/openapi.json
+  reason: no-developer-program
+  state: none
+created: '2026-11-22'
+description: Qu Review provides AI‑generated independent reviews of answers from large language models like ChatGPT, Claude, and Gemini. Integrated as a ChatGPT plugin, it flags inaccuracies, missing context, and offers stronger responses, helping users avoid over‑confident but wrong AI output. The service is free to start with three reviews included and aims to improve trust in AI‑driven advice.
+image: https://qureview.ai/hero-second-opinion.webp
+layout: provider
+modified: '2026-11-22'
+name: Qu Review
+nav: Providers
+network: true
+overview: Qu Review is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Review, ChatGPT, Plugins, and Independent.
+random_paper: 17
+score:
+  band: minimal
+  composite: 7.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 8.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.86
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 48.2
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Qu Review Domain Security
+  slug: qureview-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: qureview-ai
+tags:
+- Artificial Intelligence
+- Review
+- ChatGPT
+- Plugins
+- Independent
+website: https://qureview.ai/
+---

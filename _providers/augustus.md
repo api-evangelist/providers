@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 39.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 12
-  human_in_the_loop: 12
+- acting_count: 36
+  human_in_the_loop: 2
   name: Augustus Agentic Access
-  operation_count: 37
+  operation_count: 68
   slug: augustus-agentic-access
-  summary_line: 37 operations · 12 acting · 12 human-in-the-loop
+  summary_line: 68 operations · 36 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - description: The 2023-01-01 Ivy API for Open Banking pay-ins and Manual Bank Transfer. Checkout sessions, orders, customers, refunds, banks, capabilities, and beneficiary payouts. Existing Ivy customers keep using
@@ -69,6 +73,7 @@ apis:
   slug: augustus-api-key-api
 - baseURL: https://api.augustus.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The API Versions API from Augustus — 1 operation(s) for api versions.
   name: Augustus API Versions API
   slug: augustus-api-versions-api
@@ -104,6 +109,7 @@ apis:
   slug: augustus-returns-api
 - baseURL: https://api.augustus.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Scopes API from Augustus — 1 operation(s) for scopes.
   name: Augustus Scopes API
   slug: augustus-scopes-api
@@ -261,11 +267,6 @@ common:
   title: ''
   type: StatusPage
   url: https://status.getivy.io
-- group: docs
-  href: https://artifacts.apis.io/augustus/openapi/_original/augustus-openapi-original.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/augustus-openapi-original.yml
 - group: build
   href: https://artifacts.apis.io/augustus/packages/augustus-packages.yml
   title: ''
@@ -350,6 +351,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/augustus/deprecation/augustus-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/augustus-deprecation-policy.yml
 created: '2026-07-17'
 description: Augustus (formerly Ivy, getivy.io) is a global payments and banking platform that lets developers move money between fiat and stablecoins, accept Open Banking bank payments, send payouts, run FX conversions, and hold balances through a single REST API. Building blocks include accounts and virtual accounts, account programs, checkout sessions and orders, deposits, payouts, refunds and returns, conversions and quotes, plus webhooks for real-time events. Augustus runs the Ivy Open Banking API (version 2023-01-01) alongside the newer Augustus Banking API (version 2026-05-01), authenticates with scoped bearer API keys, supports idempotent POSTs and cursor pagination, and is building an AI-native, stablecoin-based clearing bank. Backed by Creandum and Valar Ventures.
 image: https://a.storyblok.com/f/292219090989234/1920x1080/ea9e21e94c/website-header.png
@@ -358,14 +364,14 @@ modified: '2026-07-18'
 name: Augustus
 nav: Providers
 network: true
-overview: 'Augustus publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Programs API, Accounts API, API Key API, and 17 more. Tagged areas include Company, Fintech, Payments, Banking, and Open Banking.
+overview: 'Augustus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Account Programs API, Accounts API, API Key API, and 17 more. Tagged areas include Company, Fintech, Payments, Banking, and Open Banking.
 
 
   The Augustus catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Augustus'' developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, sandbox, and 27 more developer resources.'
-random_paper: 9
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -386,23 +392,40 @@ scopes:
   summary_line: 16 scopes
 score:
   band: developing
-  composite: 48.1
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.3
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 58.7
+    contract_quality: 62.9
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 47.4
+    operational_transparency: 31.0
+  previous_composite: 47.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -418,9 +441,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 33.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

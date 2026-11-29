@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Point‑of‑sale sales and units for ~380 US consumer companies, by ISIN or ticker, from transactions at eight US retailers.
@@ -112,24 +116,37 @@ overview: 'DecaData is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   DecaData''s developer surface includes engineering blog, documentation, authentication, and 8 more developer resources.'
-random_paper: 12
+random_paper: 2
 score:
   band: emerging
-  composite: 14.7
+  composite: 14.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 14.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.44
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 23.8
-    discoverability: 65.0
+    discoverability: 75.0
     operational_transparency: 0.0
+  previous_composite: 14.4
   provenance:
     conformance: derived
     mcp: first-party
@@ -138,20 +155,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Decadata Io Authentication
+  name: DecaData Authentication
   slug: decadata-io-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Decadata Io Domain Security
+  name: DecaData Domain Security
   slug: decadata-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: decadata-io

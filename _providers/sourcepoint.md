@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
-- baseURL: https://cdn.privacy-mgmt.com/consent/tcfv2
-  baseurl_source: declared
+- baseURL: https://portal.sourcepoint.com/api/external/v1/reports
+  baseurl_source: contract
   description: The GDPR reporting API API from Sourcepoint — 2 operation(s) for gdpr reporting api.
   name: Sourcepoint GDPR reporting API
   slug: sourcepoint-gdpr-reporting-api-api
@@ -57,18 +61,18 @@ apis:
   description: The GDPR TCF vendor list API from Sourcepoint — 3 operation(s) for gdpr tcf vendor list.
   name: Sourcepoint GDPR TCF vendor list API
   slug: sourcepoint-gdpr-tcf-vendor-list-api
-- baseURL: https://cdn.privacy-mgmt.com/consent/tcfv2
-  baseurl_source: declared
+- baseURL: https://cdn.privacy-mgmt.com/preferences
+  baseurl_source: contract
   description: The Preferences end-user history API from Sourcepoint — 2 operation(s) for preferences end-user history.
   name: Sourcepoint Preferences end-user history API
   slug: sourcepoint-preferences-end-user-history-api
-- baseURL: https://cdn.privacy-mgmt.com/consent/tcfv2
-  baseurl_source: declared
+- baseURL: https://cdn.privacy-mgmt.com/usnat
+  baseurl_source: contract
   description: The U.S. Multi-State Privacy end-user consent status API from Sourcepoint — 3 operation(s) for u.s. multi-state privacy end-user consent status.
   name: Sourcepoint U.S. Multi-State Privacy end-user consent status API
   slug: sourcepoint-u-s-multi-state-privacy-end-user-consent-status-api
-- baseURL: https://cdn.privacy-mgmt.com/consent/tcfv2
-  baseurl_source: declared
+- baseURL: https://portal.sourcepoint.com/api/external/v1/reports
+  baseurl_source: contract
   description: The U.S. Multi-State Privacy reporting API API from Sourcepoint — 2 operation(s) for u.s. multi-state privacy reporting api.
   name: Sourcepoint U.S. Multi-State Privacy reporting API
   slug: sourcepoint-u-s-multi-state-privacy-reporting-api-api
@@ -437,6 +441,36 @@ common:
   title: ''
   type: Press
   url: https://www.sourcepoint.com/press/
+- group: commercial
+  href: https://artifacts.apis.io/sourcepoint/terms/sourcepoint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sourcepoint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sourcepoint/privacy/sourcepoint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sourcepoint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sourcepoint/compliance/sourcepoint-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sourcepoint-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sourcepoint/eligibility/sourcepoint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sourcepoint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sourcepoint/ai-preferences/sourcepoint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sourcepoint-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sourcepoint/data-license/sourcepoint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sourcepoint-data-license.yml
 created: '2026-05-25'
 description: Sourcepoint is a New York City-headquartered enterprise privacy and consent management technology company founded in 2015 by Ben Barokas and Brian Kane. The platform began as an ad-block recovery solution for publishers and evolved into a Consent Management Platform (CMP) used by leading global publishers and brands — including Axel Springer, Bauer Media, CNN International, Future, Haymarket, LADBible, Autotrader, and Ancestry — to handle GDPR, CCPA, U.S. Multi-State Privacy (USNAT), LGPD, and other regulations under the IAB TCF v2.2 and IAB Global Privacy Platform (GPP) frameworks. Sourcepoint products include the multi-campaign CMP across web, AMP, mobile (iOS, Android, React Native), Unity, Roku, HTML5 OTT and CTV surfaces, Compliance Monitoring (Diagnose), DSAR Handling, Universal Consent & Preferences, Marketing Preferences, Privacy Lens, and tooling for ad-block recovery. The Sourcepoint Public API exposes REST endpoints for GDPR TCF, GDPR Standard, U.S. Multi-State Privacy,
   Global Enterprise consent, and Preferences history, plus reporting endpoints for dashboards. Sourcepoint technology powers over 30 billion consumer touchpoints per month. In July 2025, Sourcepoint was acquired by Paris-based Didomi (a Marlin Equity Partners portfolio company) to consolidate global consent management; Sourcepoint continues to operate under its existing brand and developer surface during integration.
@@ -470,13 +504,13 @@ modified: '2026-08-12'
 name: Sourcepoint
 nav: Providers
 network: true
-overview: 'Sourcepoint publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including GDPR reporting API, GDPR TCF end-user consent status API, GDPR TCF vendor list API, and 3 more. Tagged areas include Privacy, Consent Management, Consent Management Platform, CMP, and GDPR.
+overview: 'Sourcepoint publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including GDPR reporting API, GDPR TCF end-user consent status API, GDPR TCF vendor list API, and 3 more. Tagged areas include Privacy, Consent Management, Consent Management Platform, CMP, and GDPR.
 
 
   The Sourcepoint catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sourcepoint''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, engineering blog, product news, and 71 more developer resources.'
+  Sourcepoint''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, engineering blog, product news, and 77 more developer resources.'
 plans:
 - name: Sourcepoint Plans Pricing
   plan_count: 3
@@ -484,7 +518,7 @@ plans:
 - name: Sourcepoint Price Estimates
   plan_count: 0
   slug: sourcepoint-price-estimates
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Sourcepoint Rate Limits
@@ -504,22 +538,39 @@ rules:
   slug: sourcepoint-rules
 score:
   band: strong
-  composite: 62.7
+  composite: 65.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.31
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 44.5
+    contract_quality: 49.6
     developer_ergonomics: 74.4
-    discoverability: 80.8
-    operational_transparency: 28.9
+    discoverability: 81.7
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -529,7 +580,13 @@ score:
     - europe
     - france-iberia
     - north-america
-  previous_composite: 60.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.3
   provenance:
     conformance: first-party
     contracts:
@@ -549,8 +606,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

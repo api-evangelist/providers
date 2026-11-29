@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.1
-  scored_at: '2026-11-06'
+  score: 53.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 36
-  human_in_the_loop: 0
+- acting_count: 140
+  human_in_the_loop: 4
   name: Clarifeye Agentic Access
-  operation_count: 62
+  operation_count: 236
   slug: clarifeye-agentic-access
-  summary_line: 62 operations · 36 acting
+  summary_line: 236 operations · 140 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://eu.app.clarifeye.ai/api/v1
@@ -392,6 +396,36 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/clarifeye-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/clarifeye/terms/clarifeye-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clarifeye-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clarifeye/privacy/clarifeye-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clarifeye-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clarifeye/compliance/clarifeye-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clarifeye-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/clarifeye/eligibility/clarifeye-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clarifeye-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clarifeye/ai-preferences/clarifeye-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clarifeye-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clarifeye/data-license/clarifeye-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clarifeye-data-license.yml
 created: '2026-07-17'
 description: Clarifeye is an AI-native knowledge infrastructure platform that captures the undocumented knowledge locked in people's heads. Its AI interviewer, Clara, runs document-aware interviews with subject-matter experts, surfaces contradictions, and structures the results into versioned, reusable knowledge artifacts — briefs, playbooks, mental maps, and ontologies. That captured knowledge is exposed to AI clients such as Claude, ChatGPT, and Microsoft Copilot through a hosted Model Context Protocol (MCP) server and a REST API, so agents answer grounded in an organization's own logic with references back to source. Clarifeye targets regulated industries where undocumented processes create key-person risk, offers EU and US data localization with PII redaction at ingestion, and is SOC 2 Type II certified. Backed by EQT Ventures.
 finops:
@@ -412,13 +446,13 @@ modified: '2026-07-18'
 name: Clarifeye
 nav: Providers
 network: true
-overview: 'Clarifeye publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Settings API, Conversations API, Documents API, and 29 more. Tagged areas include Company, Artificial Intelligence, Knowledge Management, MCP, and Document Intelligence.
+overview: 'Clarifeye publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Agent Settings API, Conversations API, Documents API, and 29 more. Tagged areas include Company, Artificial Intelligence, Knowledge Management, MCP, and Document Intelligence.
 
 
   The Clarifeye catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Clarifeye''s developer surface includes documentation, API reference, getting-started guide, quickstart, engineering blog, support, pricing, and 24 more developer resources.'
+  Clarifeye''s developer surface includes documentation, API reference, getting-started guide, quickstart, engineering blog, support, pricing, and 30 more developer resources.'
 plans:
 - name: Clarifeye Plans Pricing
   plan_count: 5
@@ -447,23 +481,40 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 60.7
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 55.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.36
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 57.3
+    contract_quality: 64.0
     developer_ergonomics: 58.9
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 59.7
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -479,9 +530,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

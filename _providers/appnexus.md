@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 8.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: RESTful JSON API for the AppNexus/Xandr programmatic advertising platform - manage advertisers, campaigns, line items, creatives, placements, inventory, deals, and pull reporting. Token authentication
@@ -192,13 +196,18 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/appnexus-llms.txt
+- group: operate
+  href: https://artifacts.apis.io/appnexus/deprecation/appnexus-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/appnexus-deprecation-policy.yml
 created: '2026-07-17'
 description: AppNexus was a New York-based programmatic advertising technology company that ran one of the largest independent real-time online ad exchanges alongside a cloud-based buy-side and sell-side platform for advertisers, agencies, and publishers. AT&T acquired AppNexus in 2018 and rebranded it Xandr; Microsoft acquired Xandr in 2022 and productized it as Microsoft Monetize (sell-side) and Microsoft Invest (buy-side). Its developer surface lives on as the Digital Platform API (host api.appnexus.com) - a RESTful JSON API of roughly 150 services covering advertisers, insertion orders, line items, campaigns, creatives, publishers, sites, placements, deals and reporting - plus the actively released AppNexus mobile advertising SDKs for Android and iOS. Microsoft is discontinuing the Invest DSP effective 28 February 2026; the Monetize sell-side platform and the API remain live, documented on Microsoft Learn. No OpenAPI, MCP server or agent card is published, and API access is restricted
   to contracted customers. This profile was enriched by the API Evangelist pipeline from the public developer documentation.
 finops:
 - has_sources: true
   method: derived
-  name: Appnexus Finops
+  name: AppNexus Finops
   primary_unit: ''
   service_category: ''
   slug: appnexus-finops
@@ -212,21 +221,32 @@ network: true
 overview: 'AppNexus is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AdTech, Advertising, Programmatic, and Ad Exchange.
 
 
-  AppNexus'' developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, support, and 24 more developer resources.'
+  AppNexus'' developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, support, and 25 more developer resources.'
 plans:
-- name: Appnexus Plans Pricing
+- name: AppNexus Plans Pricing
   plan_count: 0
   slug: appnexus-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 4
-  name: Appnexus Rate Limits
+  name: AppNexus Rate Limits
   slug: appnexus-rate-limits
 score:
-  band: developing
-  composite: 39.4
+  band: thin
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    base: 36.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.45
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -234,12 +254,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 84.2
+    operational_transparency: 83.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -247,7 +267,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 39.4
+  previous_composite: 38.5
   provenance:
     conformance: first-party
   regulatory:
@@ -256,8 +276,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -266,15 +286,15 @@ score:
 screenshot: https://apis.io/screenshots/appnexus/appnexus-2026-07-25T200821.png
 security:
 - kind: authentication
-  name: Appnexus Authentication
+  name: AppNexus Authentication
   slug: appnexus-authentication
   summary_line: token · 2 schemes
 - kind: domain-security
-  name: Appnexus Domain Security
+  name: AppNexus Domain Security
   slug: appnexus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Appnexus Vulnerability Disclosure
+  name: AppNexus Vulnerability Disclosure
   slug: appnexus-vulnerability-disclosure
   summary_line: Hackerone
 slug: appnexus

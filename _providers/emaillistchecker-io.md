@@ -1,0 +1,221 @@
+---
+access_model:
+  confidence: low
+  label: Paid · Open access
+  onboarding: open
+  pricing: paid
+  public: true
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: flavored
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 1.4
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/emaillistchecker-io/plans/emaillistchecker-io-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/emaillistchecker-io-plans-pricing.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.emaillistchecker.io/security
+- group: agent
+  href: https://artifacts.apis.io/emaillistchecker-io/llms/emaillistchecker-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/emaillistchecker-io-llms.txt
+- group: other
+  href: https://artifacts.apis.io/emaillistchecker-io/a2a/emaillistchecker-io-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/emaillistchecker-io-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/emaillistchecker-io/hosts/emaillistchecker-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/emaillistchecker-io-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/emaillistchecker-io/vendors/emaillistchecker-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/emaillistchecker-io-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.emaillistchecker.io/legal/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.emaillistchecker.io/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://www.emaillistchecker.io/status
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.emaillistchecker.io/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.emaillistchecker.io/legal/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.emaillistchecker.io/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://platform.emaillistchecker.io/auth/login
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/emaillistchecker
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.emaillistchecker.io/blog
+- group: auth
+  href: https://artifacts.apis.io/emaillistchecker-io/security/emaillistchecker-io-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/emaillistchecker-io-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/emaillistchecker-io/security/emaillistchecker-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/emaillistchecker-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://emaillistchecker.io/
+coverage:
+  checked: '2026-11-06'
+  detail: Provider's website offers API documentation but no machine‑readable OpenAPI/AsyncAPI/GraphQL spec was found.
+  evidence:
+  - status: no-response
+    url: https://api.emaillistchecker.io/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-06'
+description: EmailListChecker provides an AI-native email verification service that cleans email lists, explains catch‑all and risky addresses in plain English, and helps protect sender reputation. Users get 100 free checks, no credit card required, with real‑time API and bulk verification options. The platform also offers email finding, automated cleaning, and integration capabilities for businesses seeking reliable deliverability.
+image: https://www.emaillistchecker.io/opengraph-image?4b03eecb8009391e
+layout: provider
+modified: '2026-11-06'
+name: EmailListChecker
+nav: Providers
+network: true
+overview: 'EmailListChecker is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Email Verification, Artificial Intelligence, Software-as-a-Service, Data Cleaning, and Bulk Verification.
+
+
+  EmailListChecker''s developer surface includes support, pricing, engineering blog, and 15 more developer resources.'
+plans:
+- name: EmailListChecker Plans Pricing
+  plan_count: 8
+  slug: emaillistchecker-io-plans-pricing
+random_paper: 0
+score:
+  band: emerging
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 25.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.91
+  coverage:
+    artifact_dirs: 12
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 74.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 7.1
+    discoverability: 55.4
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.9
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: EmailListChecker Domain Security
+  slug: emaillistchecker-io-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: EmailListChecker Trust Center
+  slug: emaillistchecker-io-trust-center
+  summary_line: GDPR
+slug: emaillistchecker-io
+tags:
+- Email Verification
+- Artificial Intelligence
+- Software-as-a-Service
+- Data Cleaning
+- Bulk Verification
+- Company
+website: https://emaillistchecker.io/
+---

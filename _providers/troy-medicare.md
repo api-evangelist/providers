@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 14.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The OpenID Connect authorization server behind Troy Medicare's secure provider portal, which contracted providers use for member eligibility verification, claim status and payment history. Its discove
@@ -126,6 +130,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/troy-medicare-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/troy-medicare/terms/troy-medicare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/troy-medicare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/troy-medicare/privacy/troy-medicare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/troy-medicare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/troy-medicare/compliance/troy-medicare-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/troy-medicare-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/troy-medicare/eligibility/troy-medicare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/troy-medicare-eligibility.yml
 created: '2026-08-30'
 description: Troy Medicare, operated by Troy Health, Inc. of Charlotte, North Carolina, is a Medicare Advantage HMO and HMO D-SNP organization serving Medicare-eligible beneficiaries across 35 North Carolina counties under CMS contract H4676. Founded by pharmacists and software engineers, it runs a pharmacy-first chronic disease management model that places community pharmacists at the center of care coordination, supported by its proprietary Troy.AI technology and by local provider partnerships. Troy Medicare publishes no developer program, no API reference and no machine-readable API contract; the only machine-readable surfaces it serves anonymously are two OAuth 2.0 / OpenID Connect authorization servers — one in front of its secure provider portal and one in front of the health plan's FHIR data surface at fhir.troymedicare.com.
 image: https://assets.website-files.com/5d8c963eace5c7685e78fa4c/5d8c9c74c9686734be86f7d2_troymedicare-logo.svg
@@ -137,12 +161,12 @@ network: true
 overview: 'Troy Medicare is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Health Insurance, Medicare, Medicare Advantage, Health Plans, and Healthcare.
 
 
-  Troy Medicare''s developer surface includes support, engineering blog, signup flow, pricing, authentication, and 12 more developer resources.'
+  Troy Medicare''s developer surface includes support, engineering blog, signup flow, pricing, authentication, and 16 more developer resources.'
 plans:
 - name: Troy Medicare Plans Pricing
   plan_count: 0
   slug: troy-medicare-plans-pricing
-random_paper: 13
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Troy Medicare Rate Limits
@@ -154,9 +178,20 @@ scopes:
   summary_line: 35 scopes
 score:
   band: thin
-  composite: 27.5
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.91
+      facet: regulatory
+      mean: 16.6
+      score: 36.0
+      weight: 0.15
+    base: 24.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.69
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -164,13 +199,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 27.5
+  previous_composite: 27.7
   provenance:
     conformance: first-party
   regulatory:
@@ -178,9 +213,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

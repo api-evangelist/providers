@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.2
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 4
@@ -297,6 +301,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/precog-metadata-http-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/precog/terms/precog-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/precog-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/precog/privacy/precog-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/precog-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/precog/compliance/precog-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/precog-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/precog/eligibility/precog-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/precog-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/precog/ai-preferences/precog-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/precog-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/precog/data-license/precog-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/precog-data-license.yml
 created: '2026-07-17'
 description: Precog is an enterprise AI platform that acts as a "context engine" — turning fragmented, context-stripped data from SaaS applications and databases into live semantic layers that business users can query in natural language through AI assistants like Claude and ChatGPT. Its Intelligent Ingest builds no-code ETL pipelines from any business application into a data warehouse, detecting data relationships automatically and injecting business logic, definitions and relationships during ingestion, while its AI Assistants layer adds source tracing and SQL visibility for trustworthy answers. Precog exposes a public HTTP REST API (sources, destinations, pipelines, datasets, semantic-model generation) and an OAuth-secured Model Context Protocol (MCP) server, and was surfaced through the Techstars portfolio into the API Evangelist network.
 finops:
@@ -321,13 +355,13 @@ modified: '2026-07-20'
 name: Precog
 nav: Providers
 network: true
-overview: 'Precog publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Data Model API, Datasets API, and 9 more. Tagged areas include Company, Data Integration, ETL, Artificial Intelligence, and Semantic Layer.
+overview: 'Precog publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Admin API, Data Model API, Datasets API, and 9 more. Tagged areas include Company, Data Integration, ETL, Artificial Intelligence, and Semantic Layer.
 
 
   The Precog catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Precog''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, and 26 more developer resources.'
+  Precog''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, and 32 more developer resources.'
 plans:
 - name: Precog Plans Pricing
   plan_count: 2
@@ -352,24 +386,41 @@ scopes:
   slug: precog-scopes
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 51.4
+  band: strong
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.46
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 59.9
     catalog_earned_first_party: 8.0
     catalog_gap: 55.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 74.5
     contract_governance: 37.9
-    contract_quality: 51.4
+    contract_quality: 58.0
     developer_ergonomics: 39.9
     discoverability: 80.0
-    operational_transparency: 7.9
-  previous_composite: 50.6
+    operational_transparency: 9.5
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -386,8 +437,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

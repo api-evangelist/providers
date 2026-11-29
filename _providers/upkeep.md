@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
-  name: Upkeep Agentic Access
+  name: UpKeep Agentic Access
   operation_count: 44
   slug: upkeep-agentic-access
   summary_line: 44 operations · 27 acting
@@ -209,15 +213,15 @@ created: '2025-02-12'
 description: UpKeep is an asset operations management and CMMS (Computerized Maintenance Management System) platform for maintenance teams and facility managers. The UpKeep API provides programmatic access to work orders, assets, locations, preventive maintenance schedules, parts inventory, purchase orders, meters, requests, and webhooks.
 examples:
 - key_count: 2
-  name: Upkeep Create Work Order Example
+  name: UpKeep Create Work Order Example
   slug: upkeep-create-work-order-example
 - key_count: 2
-  name: Upkeep List Assets Example
+  name: UpKeep List Assets Example
   slug: upkeep-list-assets-example
 finops:
 - has_sources: false
   method: generated
-  name: Upkeep Finops
+  name: UpKeep Finops
   primary_unit: request
   service_category: API
   slug: upkeep-finops
@@ -231,7 +235,7 @@ json_schemas:
   property_count: 15
   slug: upkeep-work-order
 json_structures:
-- name: Upkeep Work Order Structure
+- name: UpKeep Work Order Structure
   property_count: 0
   slug: upkeep-work-order-structure
 jsonld:
@@ -244,7 +248,7 @@ modified: '2026-05-19'
 name: UpKeep
 nav: Providers
 network: true
-overview: 'UpKeep publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Authentication API, Locations API, and 7 more. Tagged areas include CMMS, Maintenance Management, Asset Management, Facility Management, and Work Orders.
+overview: 'UpKeep publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Assets API, Authentication API, Locations API, and 7 more. Tagged areas include CMMS, Maintenance Management, Asset Management, Facility Management, and Work Orders.
 
 
   The UpKeep catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -252,13 +256,13 @@ overview: 'UpKeep publishes 10 API contracts indexed on the [APIs.io](https://ap
 
   UpKeep''s developer surface includes authentication, engineering blog, documentation, and 12 more developer resources.'
 plans:
-- name: Upkeep Plans Pricing
+- name: UpKeep Plans Pricing
   plan_count: 3
   slug: upkeep-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 5
-  name: Upkeep Rate Limits
+  name: UpKeep Rate Limits
   slug: upkeep-rate-limits
 rules:
 - authorship: generated
@@ -286,7 +290,24 @@ rules:
   slug: upkeep-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.6
   coverage:
     artifact_dirs: 21
     catalog_earned: 58.5
@@ -296,13 +317,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 61.5
+    contract_quality: 69.6
     developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 33.9
+    operational_transparency: 11.9
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     contracts:
@@ -315,9 +336,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -325,15 +346,15 @@ score:
 screenshot: https://apis.io/screenshots/upkeep/upkeep-2026-06-20T200501.png
 security:
 - kind: authentication
-  name: Upkeep Authentication
+  name: UpKeep Authentication
   slug: upkeep-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Upkeep Domain Security
+  name: UpKeep Domain Security
   slug: upkeep-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: trust-center
-  name: Upkeep Trust Center
+  name: UpKeep Trust Center
   slug: upkeep-trust-center
   summary_line: SOC 2, GDPR
 slug: upkeep

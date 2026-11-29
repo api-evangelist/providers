@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - baseURL: https://www.sprite-ai.art
@@ -58,8 +62,13 @@ apis:
 - description: The Sprites API from Sprite AI — 1 operation(s) for sprites.
   name: Sprite AI Sprites API
   slug: sprite-ai-sprites-api
-artifact_total: 18
+artifact_total: 19
 common:
+- group: agent
+  href: https://artifacts.apis.io/sprite-ai/mcp/sprite-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/sprite-ai-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/sprite-ai/plans/sprite-ai-plans-pricing.yml
   title: ''
@@ -168,6 +177,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.sprite-ai.art/privacy
+- group: commercial
+  href: https://artifacts.apis.io/sprite-ai/terms/sprite-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sprite-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sprite-ai/privacy/sprite-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sprite-ai-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/sprite-ai/ai-preferences/sprite-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sprite-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sprite-ai/data-license/sprite-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sprite-ai-data-license.yml
 coverage:
   checked: '2026-10-11'
   detail: Documentation lists endpoints but no OpenAPI or other machine‑readable contract is available.
@@ -181,7 +210,7 @@ description: Sprite AI provides a REST API for generating pixel-art sprites usin
 finops:
 - has_sources: true
   method: derived
-  name: Sprite Ai Finops
+  name: Sprite AI Finops
   primary_unit: seat
   service_category: ''
   slug: sprite-ai-finops
@@ -194,6 +223,9 @@ json_schemas:
 - name: GetApiApiidResponse
   property_count: 7
   slug: sprite-ai-get-api-apiid-response
+- name: PostApiApiidIdCancelResponse
+  property_count: 2
+  slug: sprite-ai-post-api-apiid-id-cancel-response
 - name: PostApiApiidRequest
   property_count: 3
   slug: sprite-ai-post-api-apiid-request
@@ -222,15 +254,15 @@ overview: 'Sprite AI is listed with 5 APIs on the [APIs.io](https://apis.io/) ne
   The Sprite AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Sprite AI''s developer surface includes authentication, API reference, documentation, getting-started guide, support, engineering blog, pricing, and 17 more developer resources.'
+  Sprite AI''s developer surface includes authentication, API reference, documentation, getting-started guide, support, engineering blog, pricing, and 22 more developer resources.'
 plans:
-- name: Sprite Ai Plans Pricing
+- name: Sprite AI Plans Pricing
   plan_count: 7
   slug: sprite-ai-plans-pricing
-- name: Sprite Ai Price Estimates
+- name: Sprite AI Price Estimates
   plan_count: 0
   slug: sprite-ai-price-estimates
-random_paper: 22
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -245,24 +277,41 @@ rules:
     warn: 1
   slug: sprite-ai-rules
 score:
-  band: thin
-  composite: 35.0
+  band: developing
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.01
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 24.8
-    developer_ergonomics: 34.5
-    discoverability: 69.6
+    contract_quality: 27.9
+    developer_ergonomics: 57.1
+    discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 44.5
+  previous_composite: 44.0
   provenance:
     conformance: derived
     contracts:
@@ -270,27 +319,27 @@ score:
       derived: 5
       marker_coverage: 100.0
       total: 5
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/sprite-ai/sprite-ai-2026-11-03T143655.png
 security:
 - kind: authentication
-  name: Sprite Ai Authentication
+  name: Sprite AI Authentication
   slug: sprite-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Sprite Ai Domain Security
+  name: Sprite AI Domain Security
   slug: sprite-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sprite-ai

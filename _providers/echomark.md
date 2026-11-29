@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Embed forensic watermarking into applications, internal tools, and custom workflows, and programmatically retrieve forensic results to identify leaked artifacts and attribute which recipient''s marked '
@@ -126,6 +130,36 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/echomark-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/echomark/terms/echomark-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/echomark-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/echomark/privacy/echomark-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/echomark-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/echomark/compliance/echomark-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/echomark-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/echomark/eligibility/echomark-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/echomark-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/echomark/ai-preferences/echomark-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/echomark-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/echomark/data-license/echomark-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/echomark-data-license.yml
 created: '2026-07-17'
 description: EchoMark is an information-security company that embeds unique, invisible forensic watermarks — different for every recipient — into emails, documents, images, screen captures, and file-share links, so that when internal information leaks the exposed copy can be traced back to the individual it was released to. Products include EchoMark Screen (screenshot/photo watermarking), watermarked email communications with AI rephrasing, secure File Share, and Chroma (invisible) and Luma (print-resistant) image watermarking. The EchoMark API lets organizations embed forensic watermarking and automate leak detection across their own applications and workflows, with API clients created self-service in the EchoMark web application.
 image: https://assets-global.website-files.com/64f5db58df7028173fc605ca/6508c74e004a4f9ab6f9de3a_Announcing%20EchoMark.jpg
@@ -137,13 +171,24 @@ network: true
 overview: 'EchoMark is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Information Security, Forensic Watermarking, and Insider Threat.
 
 
-  EchoMark''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 12 more developer resources.'
-random_paper: 2
+  EchoMark''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 18 more developer resources.'
+random_paper: 10
 score:
   band: thin
-  composite: 34.8
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 33.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.3
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -151,13 +196,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 34.8
+    operational_transparency: 23.8
+  previous_composite: 36.3
   provenance:
     conformance: first-party
   regulatory:
@@ -166,8 +211,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -176,15 +221,15 @@ score:
 screenshot: https://apis.io/screenshots/echomark/echomark-2026-07-25T212737.png
 security:
 - kind: authentication
-  name: Echomark Authentication
+  name: EchoMark Authentication
   slug: echomark-authentication
   summary_line: apiClientCredentials · 1 scheme
 - kind: domain-security
-  name: Echomark Domain Security
+  name: EchoMark Domain Security
   slug: echomark-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Echomark Vulnerability Disclosure
+  name: EchoMark Vulnerability Disclosure
   slug: echomark-vulnerability-disclosure
   summary_line: no policy recorded
 slug: echomark

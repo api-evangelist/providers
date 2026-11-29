@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CKAN Action API for dati.emilia-romagna.it, a consistent JSON-over-HTTP interface over a catalog of 2,851 datasets. Standard actions include package_search, package_show, package_list, organization_li
@@ -45,6 +49,10 @@ apis:
   slug: catalog
 artifact_total: 5
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://dati.emilia-romagna.it/user/login
 - group: auth
   href: https://artifacts.apis.io/dati-emilia-romagna-it/security/dati-emilia-romagna-it-domain-security.yml
   title: ''
@@ -83,7 +91,7 @@ description: dati.emilia-romagna.it is a open data portal open-data portal for I
 finops:
 - has_sources: true
   method: generated
-  name: Dati Emilia Romagna It Finops
+  name: dati.emilia-romagna.it Finops
   primary_unit: ''
   service_category: Open Data
   slug: dati-emilia-romagna-it-finops
@@ -97,19 +105,30 @@ network: true
 overview: 'dati.emilia-romagna.it is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data, CKAN, Data Catalog, DCAT, and Government Data.
 
 
-  dati.emilia-romagna.it''s developer surface includes documentation and 6 more developer resources.'
+  dati.emilia-romagna.it''s developer surface includes documentation and 7 more developer resources.'
 plans:
-- name: Dati Emilia Romagna It Plans Pricing
+- name: dati.emilia-romagna.it Plans Pricing
   plan_count: 1
   slug: dati-emilia-romagna-it-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Dati Emilia Romagna It Rate Limits
+  name: dati.emilia-romagna.it Rate Limits
   slug: dati-emilia-romagna-it-rate-limits
 score:
   band: minimal
-  composite: 9.1
+  composite: 8.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 9.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.0
   coverage:
     artifact_dirs: 7
     catalog_earned: 41.0
@@ -119,12 +138,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -133,15 +152,16 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 9.1
+  previous_composite: 8.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -150,7 +170,7 @@ score:
 screenshot: https://apis.io/screenshots/dati-emilia-romagna-it/dati-emilia-romagna-it-2026-06-20T175659.png
 security:
 - kind: domain-security
-  name: Dati Emilia Romagna It Domain Security
+  name: dati.emilia-romagna.it Domain Security
   slug: dati-emilia-romagna-it-domain-security
   summary_line: TLSv1.2
 slug: dati-emilia-romagna-it

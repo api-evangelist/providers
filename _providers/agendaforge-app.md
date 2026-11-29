@@ -20,31 +20,35 @@ agent_readiness:
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: deployed
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.3
-  scored_at: '2026-11-06'
+  score: 79.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Agendaforge App Agentic Access
+  name: agendaforge-app Agentic Access
   operation_count: 14
   slug: agendaforge-app-agentic-access
   summary_line: 14 operations · 8 acting
@@ -70,12 +74,17 @@ apis:
   description: REST Hook subscriptions for trigger events, plus sample records for field mapping.
   name: agendaforge-app Webhooks API
   slug: agendaforge-app-webhooks-api
-artifact_total: 23
+artifact_total: 24
 asyncapis:
 - description: ''
   name: Agendaforge App Webhooks
   slug: agendaforge-app-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/agendaforge-app/mcp/agendaforge-app-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/agendaforge-app-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/agendaforge-app/agentic-access/agendaforge-app-agentic-access.yml
   title: ''
@@ -252,8 +261,36 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/agendaforge
+- group: commercial
+  href: https://artifacts.apis.io/agendaforge-app/terms/agendaforge-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agendaforge-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agendaforge-app/privacy/agendaforge-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agendaforge-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agendaforge-app/eligibility/agendaforge-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agendaforge-app-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/agendaforge-app/data-license/agendaforge-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agendaforge-app-data-license.yml
 created: '2026-10-29'
 description: AgendaForge is an AI-native event management platform that enables conferences to run call-for-papers, abstract review, agenda building, speaker and sponsor management, ticketing, door check-in, and event operations in a single workspace. It offers per-event pricing, white-glove onboarding, and integrates with Stripe and USDC for payments.
+finops:
+- has_sources: true
+  method: derived
+  name: agendaforge-app Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: agendaforge-app-finops
+  template: false
 image: https://agendaforge.app/logo.svg
 json_schemas:
 - name: Contact
@@ -284,21 +321,21 @@ modified: '2026-10-29'
 name: agendaforge-app
 nav: Providers
 network: true
-overview: 'agendaforge-app publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connection API, Jobs API, Records API, and 1 more. Tagged areas include Event Management, Software-as-a-Service, AI-native, Conferences, and Software.
+overview: 'agendaforge-app publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Connection API, Jobs API, Records API, and 1 more. Tagged areas include Event Management, Software-as-a-Service, AI-native, Conferences, and Software.
 
 
   The agendaforge-app catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  agendaforge-app''s developer surface includes authentication, documentation, changelog, API reference, getting-started guide, support, engineering blog, and 31 more developer resources.'
+  agendaforge-app''s developer surface includes authentication, documentation, changelog, API reference, getting-started guide, support, engineering blog, and 36 more developer resources.'
 plans:
-- name: Agendaforge App Plans Pricing
+- name: agendaforge-app Plans Pricing
   plan_count: 2
   slug: agendaforge-app-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Agendaforge App Rate Limits
+  name: agendaforge-app Rate Limits
   slug: agendaforge-app-rate-limits
 rules:
 - authorship: generated
@@ -314,35 +351,52 @@ rules:
     warn: 1
   slug: agendaforge-app-rules
 scopes:
-- name: Agendaforge App Scopes
+- name: agendaforge-app Scopes
   scope_count: 4
   slug: agendaforge-app-scopes
   summary_line: 4 scopes
 score:
-  band: developing
-  composite: 53.4
+  band: exemplar
+  composite: 67.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.47
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 78.8
+    artifact_dirs: 44
+    catalog_earned: 81.8
     catalog_earned_first_party: 16.0
-    catalog_gap: 36.3
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.8
+  delta: 1.3
   facets:
-    access_clarity: 36.8
+    access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 73.8
-    developer_ergonomics: 41.0
-    discoverability: 73.2
-    operational_transparency: 40.8
+    contract_quality: 77.8
+    developer_ergonomics: 63.6
+    discoverability: 85.0
+    operational_transparency: 54.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 64.2
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -351,32 +405,32 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 4
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/agendaforge-app/agendaforge-app-2026-11-03T120345.png
 security:
 - kind: authentication
-  name: Agendaforge App Authentication
+  name: agendaforge-app Authentication
   slug: agendaforge-app-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Agendaforge App Domain Security
+  name: agendaforge-app Domain Security
   slug: agendaforge-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agendaforge App Vulnerability Disclosure
+  name: agendaforge-app Vulnerability Disclosure
   slug: agendaforge-app-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

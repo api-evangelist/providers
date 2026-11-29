@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.3
-  scored_at: '2026-11-06'
+  score: 10.1
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The Clearview AI facial recognition platform provides image-based identity matching backed by an indexed corpus of publicly available imagery. Access is restricted to vetted government, law enforcemen
@@ -129,7 +133,7 @@ overview: 'Clearview AI is listed with 3 APIs on the [APIs.io](https://apis.io/)
 
 
   Clearview AI''s developer surface includes product news, engineering blog, and 11 more developer resources.'
-random_paper: 9
+random_paper: 13
 rules:
 - authorship: unmarked
   effective_rule_count: 49
@@ -145,7 +149,18 @@ rules:
   slug: clearview-ai-rules
 score:
   band: emerging
-  composite: 16.9
+  composite: 15.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.84
+      facet: regulatory
+      mean: 17.9
+      score: 12.3
+      weight: 0.15
+    base: 16.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.61
   coverage:
     artifact_dirs: 11
     catalog_earned: 43.8
@@ -155,18 +170,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 11.4
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 11.9
-    discoverability: 72.5
+    discoverability: 73.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 16.9
+  previous_composite: 15.6
   provenance:
     mcp: first-party
   regulatory:
@@ -174,9 +189,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -185,7 +200,7 @@ score:
 screenshot: https://apis.io/screenshots/clearview-ai/clearview-ai-2026-06-20T174501.png
 security:
 - kind: domain-security
-  name: Clearview Ai Domain Security
+  name: Clearview AI Domain Security
   slug: clearview-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: clearview-ai

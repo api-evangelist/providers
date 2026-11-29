@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 0
@@ -53,13 +57,13 @@ agentic_access:
   summary_line: 84 operations · 63 acting
 api_count: 4
 apis:
-- baseURL: https://api.picsart.io/tools/1.0
-  baseurl_source: declared
+- baseURL: https://video-api.picsart.io/v1
+  baseurl_source: contract
   description: The Ads API from Picsart — 1 operation(s) for ads.
   name: Picsart Ads API
   slug: picsart-ads-api
-- baseURL: https://api.picsart.io/tools/1.0
-  baseurl_source: declared
+- baseURL: https://video-api.picsart.io/v1
+  baseurl_source: contract
   description: The Audio API from Picsart — 2 operation(s) for audio.
   name: Picsart Audio API
   slug: picsart-audio-api
@@ -78,8 +82,8 @@ apis:
   description: The Conversion API from Picsart — 3 operation(s) for conversion.
   name: Picsart Conversion API
   slug: picsart-conversion-api
-- baseURL: https://api.picsart.io/tools/1.0
-  baseurl_source: declared
+- baseURL: https://video-api.picsart.io/v1
+  baseurl_source: contract
   description: The Edit API from Picsart — 6 operation(s) for edit.
   name: Picsart Edit API
   slug: picsart-edit-api
@@ -93,13 +97,13 @@ apis:
   description: The Effects API from Picsart — 10 operation(s) for effects.
   name: Picsart Effects API
   slug: picsart-effects-api
-- baseURL: https://api.picsart.io/tools/1.0
-  baseurl_source: declared
+- baseURL: https://genai-api.picsart.io/v1
+  baseurl_source: contract
   description: The Image2Image / Inpainting API from Picsart — 8 operation(s) for image2image / inpainting.
   name: Picsart Image2Image / Inpainting API
   slug: picsart-image2image-inpainting-api
-- baseURL: https://api.picsart.io/tools/1.0
-  baseurl_source: declared
+- baseURL: https://video-api.picsart.io/v1
+  baseurl_source: contract
   description: The Metadata API from Picsart — 4 operation(s) for metadata.
   name: Picsart Metadata API
   slug: picsart-metadata-api
@@ -113,8 +117,8 @@ apis:
   description: The Remove Background API from Picsart — 2 operation(s) for remove background.
   name: Picsart Remove Background API
   slug: picsart-remove-background-api
-- baseURL: https://api.picsart.io/tools/1.0
-  baseurl_source: declared
+- baseURL: https://vd-api.picsart.io/v1
+  baseurl_source: contract
   description: The Replay API from Picsart — 2 operation(s) for replay.
   name: Picsart Replay API
   slug: picsart-replay-api
@@ -123,43 +127,43 @@ apis:
   description: The Surfacemap API from Picsart — 1 operation(s) for surfacemap.
   name: Picsart Surfacemap API
   slug: picsart-surfacemap-api
-- baseURL: https://api.picsart.io/tools/1.0
-  baseurl_source: declared
+- baseURL: https://genai-api.picsart.io/v1
+  baseurl_source: contract
   description: The Text2Audio API from Picsart — 3 operation(s) for text2audio.
   name: Picsart Text2Audio API
   slug: picsart-text2audio-api
-- baseURL: https://api.picsart.io/tools/1.0
-  baseurl_source: declared
+- baseURL: https://genai-api.picsart.io/v1
+  baseurl_source: contract
   description: The Text2Image API from Picsart — 7 operation(s) for text2image.
   name: Picsart Text2Image API
   slug: picsart-text2image-api
-- baseURL: https://api.picsart.io/tools/1.0
-  baseurl_source: declared
+- baseURL: https://genai-api.picsart.io/v1
+  baseurl_source: contract
   description: The Text2Text API from Picsart — 1 operation(s) for text2text.
   name: Picsart Text2Text API
   slug: picsart-text2text-api
-- baseURL: https://api.picsart.io/tools/1.0
-  baseurl_source: declared
+- baseURL: https://genai-api.picsart.io/v1
+  baseurl_source: contract
   description: The Text2Video & Image2Video API from Picsart — 3 operation(s) for text2video & image2video.
   name: Picsart Text2Video & Image2Video API
   slug: picsart-text2video-image2video-api
-- baseURL: https://api.picsart.io/tools/1.0
-  baseurl_source: declared
+- baseURL: https://video-api.picsart.io/v1
+  baseurl_source: contract
   description: The Transcriptions API from Picsart — 2 operation(s) for transcriptions.
   name: Picsart Transcriptions API
   slug: picsart-transcriptions-api
-- baseURL: https://api.picsart.io/tools/1.0
-  baseurl_source: declared
+- baseURL: https://genai-api.picsart.io/v1
+  baseurl_source: contract
   description: The Utilities API from Picsart — 5 operation(s) for utilities.
   name: Picsart Utilities API
   slug: picsart-utilities-api
-- baseURL: https://api.picsart.io/tools/1.0
-  baseurl_source: declared
+- baseURL: https://vd-api.picsart.io/v1
+  baseurl_source: contract
   description: The Variable Data Content API from Picsart — 3 operation(s) for variable data content.
   name: Picsart Variable Data Content API
   slug: picsart-variable-data-content-api
-- baseURL: https://api.picsart.io/tools/1.0
-  baseurl_source: declared
+- baseURL: https://video-api.picsart.io/v1
+  baseurl_source: contract
   description: The Video enhancement API from Picsart — 2 operation(s) for video enhancement.
   name: Picsart Video enhancement API
   slug: picsart-video-enhancement-api
@@ -406,6 +410,21 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/picsart-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/picsart/terms/picsart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/picsart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/picsart/privacy/picsart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/picsart-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/picsart/eligibility/picsart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/picsart-eligibility.yml
 created: '2026-07-17'
 description: Picsart is a creative-technology company whose Picsart Enterprise / Creative APIs let developers add photo editing, video editing, and generative AI to their own products. The platform spans Programmable Image APIs (remove background, upscale, ultra enhance, face enhance, effects, adjust, blend, vectorize), Programmable Video APIs (FPS upscale, remove background, effects, trim, crop, concat, transcribe), GenAI APIs (text2image, text2sticker, logo, inpaint, outpaint, expand, text2video, image2video, text2speech, text2sound) via an AI Hub of 140+ models across 28 providers, and Variable Data Content APIs. All APIs are REST, authenticated with an X-Picsart-API-Key header, and are also reachable through first-party TypeScript/Python/Java SDKs, a gen-ai CLI, and an official hosted MCP server. Surfaced originally as a portfolio company of DCM Ventures and SoftBank Vision Fund and enriched into the API Evangelist network.
 finops:
@@ -426,18 +445,18 @@ modified: '2026-07-20'
 name: Picsart
 nav: Providers
 network: true
-overview: 'Picsart publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ads API, Audio API, Classification API, and 20 more. Tagged areas include Company, Consumer, Image, Image Processing, and Video.
+overview: 'Picsart publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Ads API, Audio API, Classification API, and 20 more. Tagged areas include Company, Consumer, Image, Image Processing, and Video.
 
 
   The Picsart catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Picsart''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Picsart''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Picsart Plans Pricing
   plan_count: 4
   slug: picsart-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Picsart Rate Limits
@@ -457,9 +476,26 @@ rules:
   slug: picsart-rules
 score:
   band: strong
-  composite: 61.5
+  composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.81
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 67.5
     catalog_earned_first_party: 20.0
     catalog_gap: 47.5
@@ -467,13 +503,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 52.3
+    contract_quality: 58.9
     developer_ergonomics: 66.1
     discoverability: 80.0
-    operational_transparency: 63.2
-  previous_composite: 61.5
+    operational_transparency: 59.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -489,9 +531,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

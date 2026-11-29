@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
-  human_in_the_loop: 0
+- acting_count: 66
+  human_in_the_loop: 3
   name: Umami Agentic Access
-  operation_count: 23
+  operation_count: 185
   slug: umami-agentic-access
-  summary_line: 23 operations · 10 acting
+  summary_line: 185 operations · 66 acting · 3 human-in-the-loop
 api_count: 2
 apis:
 - description: Remote Model Context Protocol server for Umami Cloud at https://cloud.umami.is/mcp (Bearer api_ Cloud API key, Pro plan and above), also available on self-hosted v3.4.0+ at /mcp with MCP_ENABLED=1, an
@@ -55,81 +59,368 @@ apis:
   baseurl_source: declared
   description: Login and token verification
   name: Umami Authentication API
+  phrasing_intents:
+  - id: login
+    intent: Log in to Umami
+    question: How do I authenticate a user with a username and password?
+  - id: logout
+    intent: Log out of Umami
+    question: How do I end my current authentication session?
+  - id: sso
+    intent: Create a single sign-on token
+    question: How do I get a single sign-on token valid for 24 hours?
+  - id: getSubscription
+    intent: Get my subscription and feature access
+    question: What subscription plan is my user on?
+  - id: verify
+    intent: Verify my current sign-in
+    question: How do I check that my current credentials are still valid?
+  phrasing_ops: 5
   slug: umami-authentication-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: Team and access management
   name: Umami Teams API
+  phrasing_intents:
+  - id: getTeams
+    intent: List the teams I belong to
+    question: Which teams do I belong to?
+  - id: createTeam
+    intent: Create a team
+    question: How do I create a team with an access code?
+  - id: deleteTeam
+    intent: Delete a team
+    question: How do I delete a team I no longer need?
+  - id: getTeam
+    intent: Get a team's details
+    question: Who are the members of a particular team?
+  - id: updateTeam
+    intent: Rename or change a team's access code
+    question: Can I change the access code a team uses to invite people?
+  - id: getTeamBoards
+    intent: List a team's boards
+    question: What boards belong to a team?
+  - id: getTeamLinks
+    intent: List a team's tracked links
+    question: Which tracked links are in a team?
+  - id: getTeamPixels
+    intent: List a team's tracking pixels
+    question: What tracking pixels does a team have?
+  phrasing_ops: 15
   slug: umami-teams-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: User account management
   name: Umami Users API
+  phrasing_intents:
+  - id: createUser
+    intent: Create a user account
+    question: How do I create a new user account with a username and role?
+  - id: deleteUser
+    intent: Delete a user account
+    question: How do I delete a user account?
+  - id: getUser
+    intent: Get a user's account details
+    question: What role and username does a given user have?
+  - id: updateUser
+    intent: Update a user's password or role
+    question: How do I change a user's password?
+  - id: getUserTeams
+    intent: List the teams a user belongs to
+    question: Which teams does a user belong to?
+  - id: getUserWebsites
+    intent: List a user's websites
+    question: What websites does a user own or have access to?
+  phrasing_ops: 6
   slug: umami-users-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: Website management and configuration
   name: Umami Websites API
+  phrasing_intents:
+  - id: listWebsites
+    intent: List websites
+    question: Which websites do I have access to in Umami?
+  - id: createWebsite
+    intent: Create a website
+    question: How do I add a new website to Umami?
+  - id: deleteWebsite
+    intent: Delete a website
+    question: How do I delete a website I no longer track?
+  - id: getWebsite
+    intent: Get a website's details
+    question: What are the details and configuration of one website?
+  - id: updateWebsite
+    intent: Update a website
+    question: How do I change a website's domain or name?
+  - id: getWebsiteActive
+    intent: Count active visitors on a website
+    question: How many visitors are on my website right now?
+  - id: getWebsiteAnnotations
+    intent: List a website's annotations
+    question: What notes have I added to a website?
+  - id: createWebsiteAnnotation
+    intent: Add a note to a website
+    question: How do I annotate a website with a note?
+  phrasing_ops: 94
   slug: umami-websites-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: The Account API from Umami — 6 operation(s) for account.
   name: Umami Account API
+  phrasing_intents:
+  - id: getMe
+    intent: Get my authentication context
+    question: Who am I authenticated as in Umami?
+  - id: getMyApiKeys
+    intent: List my API keys
+    question: Which API keys have I created?
+  - id: createMyApiKey
+    intent: Create an API key
+    question: How do I generate a new API key for my account?
+  - id: deleteMyApiKey
+    intent: Delete an API key
+    question: How do I revoke an API key I no longer use?
+  - id: updateMyPassword
+    intent: Change my password
+    question: How do I change my account password?
+  - id: getMyTeams
+    intent: List my team memberships
+    question: Which teams am I a member of?
+  - id: getMyWebsites
+    intent: List my websites
+    question: Which websites do I own?
+  phrasing_ops: 7
   slug: umami-account-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: The Administration API from Umami — 6 operation(s) for administration.
   name: Umami Administration API
+  phrasing_intents:
+  - id: postAdmin2faGlobal
+    intent: Require two-factor for all users
+    question: How do I make two-factor authentication mandatory for every user?
+  - id: getAdminTeams
+    intent: List teams with member counts
+    question: Which teams exist and how many members and websites does each have?
+  - id: postAdminTeamsTeamId2fa
+    intent: Require two-factor for a team
+    question: How do I require two-factor authentication for one team?
+  - id: getAdminUsers
+    intent: List users and their website counts
+    question: Who are all the users and how many websites does each manage?
+  - id: deleteAdminUsersUserId2fa
+    intent: Reset a user's two-factor setup
+    question: How do I clear a user's two-factor authentication so they can set it up again?
+  - id: getAdminUsersUserId2fa
+    intent: Check a user's two-factor status
+    question: Is two-factor authentication enabled for a particular user?
+  - id: postAdminUsersUserId2fa
+    intent: Require two-factor for a user
+    question: How do I require a single user to set up two-factor authentication?
+  - id: getAdminWebsites
+    intent: List all websites
+    question: Which websites exist across all users and teams?
+  phrasing_ops: 8
   slug: umami-administration-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: The Boards API from Umami — 4 operation(s) for boards.
   name: Umami Boards API
+  phrasing_intents:
+  - id: getBoards
+    intent: List my boards
+    question: Which boards have I created?
+  - id: createBoard
+    intent: Create a board
+    question: How do I create a new board?
+  - id: deleteBoard
+    intent: Delete a board
+    question: How do I delete a board I no longer use?
+  - id: getBoard
+    intent: Get a board
+    question: What are the settings of one board?
+  - id: updateBoard
+    intent: Update a board
+    question: Can I rename a board or change its settings?
+  - id: cloneBoard
+    intent: Clone a board
+    question: Can I copy a board with a new name?
+  - id: getBoardShares
+    intent: List shares of a board
+    question: Who has shared my board?
+  - id: createBoardShare
+    intent: Create a share for a board
+    question: How do I create a share link for a board?
+  phrasing_ops: 8
   slug: umami-boards-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: The Collection API from Umami — 3 operation(s) for collection.
   name: Umami Collection API
+  phrasing_intents:
+  - id: batch
+    intent: Send up to 500 tracking payloads at once
+    question: How do I send many tracking payloads in one request?
+  - id: record
+    intent: Record a session replay or heatmap
+    question: How do I store session replay events for a visit?
+  - id: send
+    intent: Send a pageview, event or performance payload
+    question: How do I collect a pageview or custom event?
+  phrasing_ops: 3
   slug: umami-collection-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: The Dashboard API from Umami — 1 operation(s) for dashboard.
   name: Umami Dashboard API
+  phrasing_intents:
+  - id: getDashboard
+    intent: Get my personal dashboard
+    question: What does my personal dashboard currently show?
+  - id: postDashboard
+    intent: Save or update my personal dashboard
+    question: How do I save a new personal dashboard with a name and description?
+  phrasing_ops: 2
   slug: umami-dashboard-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: The Links API from Umami — 4 operation(s) for links.
   name: Umami Links API
+  phrasing_intents:
+  - id: getLinks
+    intent: List my tracked links
+    question: Which tracked links do I have set up?
+  - id: createLink
+    intent: Create a tracked link
+    question: How do I create a tracked link with a destination URL and slug?
+  - id: deleteLink
+    intent: Delete a tracked link
+    question: How do I delete a tracked link I no longer need?
+  - id: getLink
+    intent: Get a tracked link
+    question: What destination URL and slug does a tracked link have?
+  - id: updateLink
+    intent: Update a tracked link
+    question: How do I change the destination URL of an existing tracked link?
+  - id: getLinkShares
+    intent: List visits to a tracked link
+    question: Where are the visits to one of my tracked links coming from?
+  - id: createLinkShare
+    intent: Create a share for a tracked link
+    question: How do I create a shareable link for a tracked link?
+  - id: getLinksCharts
+    intent: Get visitor charts for tracked links
+    question: How many visitors did my tracked links get?
+  phrasing_ops: 8
   slug: umami-links-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: The Pixels API from Umami — 4 operation(s) for pixels.
   name: Umami Pixels API
+  phrasing_intents:
+  - id: getPixels
+    intent: List my tracking pixels
+    question: Which tracking pixels do I have set up?
+  - id: createPixel
+    intent: Create a tracking pixel
+    question: How do I add a new tracking pixel to my site?
+  - id: deletePixel
+    intent: Delete a tracking pixel
+    question: How do I remove a tracking pixel I no longer use?
+  - id: getPixel
+    intent: Get a tracking pixel
+    question: What are the settings of one tracking pixel?
+  - id: updatePixel
+    intent: Rename or relabel a tracking pixel
+    question: Can I change the name or slug of an existing tracking pixel?
+  - id: getPixelShares
+    intent: List shares for a tracking pixel
+    question: Who has been given access to a tracking pixel?
+  - id: createPixelShare
+    intent: Create a share for a tracking pixel
+    question: How do I share a tracking pixel with someone?
+  - id: getPixelsCharts
+    intent: Get visitor charts for tracking pixels
+    question: How many visitors did my tracking pixels get?
+  phrasing_ops: 8
   slug: umami-pixels-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: The Realtime API from Umami — 1 operation(s) for realtime.
   name: Umami Realtime API
+  phrasing_intents:
+  - id: getRealtime
+    intent: Get real-time website activity
+    question: How many visitors are on my site right now?
+  phrasing_ops: 1
   slug: umami-realtime-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: The Scripts API from Umami — 1 operation(s) for scripts.
   name: Umami Scripts API
+  phrasing_intents:
+  - id: getScriptsTelemetry
+    intent: Get the installation telemetry script
+    question: What JavaScript sends the app version to Umami for telemetry?
+  phrasing_ops: 1
   slug: umami-scripts-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: The Shares API from Umami — 3 operation(s) for shares.
   name: Umami Shares API
+  phrasing_intents:
+  - id: createShare
+    intent: Create a share for a website or pixel
+    question: How do I share a website or pixel so others can view it?
+  - id: getShareBySlug
+    intent: Open a share by its slug
+    question: How do I open a share when I only have its slug?
+  - id: deleteShare
+    intent: Delete a share
+    question: How do I delete a share?
+  - id: getShare
+    intent: Get a share's configuration
+    question: What name, slug and parameters does a share have?
+  - id: updateShare
+    intent: Update a share's name, slug and parameters
+    question: How do I rename a share or change its slug?
+  phrasing_ops: 5
   slug: umami-shares-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: The System API from Umami — 1 operation(s) for system.
   name: Umami System API
+  phrasing_intents:
+  - id: getHeartbeat
+    intent: Check that the application is up
+    question: Is the Umami application responding to requests right now?
+  phrasing_ops: 1
   slug: umami-system-api
 - baseURL: https://api.umami.is/v1
   baseurl_source: declared
   description: The Two-factor authentication API from Umami — 6 operation(s) for two-factor authentication.
   name: Umami Two-factor authentication API
+  phrasing_intents:
+  - id: disableTwoFactor
+    intent: Turn off two-factor authentication
+    question: How do I turn off 2FA on my account?
+  - id: cancelTwoFactorSetup
+    intent: Cancel pending two-factor setup
+    question: How do I cancel the 2FA setup I started but never finished?
+  - id: confirmTwoFactorSetup
+    intent: Confirm and finish two-factor setup
+    question: How do I finish setting up two-factor authentication?
+  - id: initiateTwoFactorSetup
+    intent: Start two-factor authentication setup
+    question: How do I set up two-factor authentication with an authenticator app?
+  - id: getTwoFactorStatus
+    intent: Check two-factor authentication status
+    question: Is two-factor authentication enabled on my account?
+  - id: verifyTwoFactor
+    intent: Complete the two-factor sign-in
+    question: How do I finish signing in with my authenticator code?
+  phrasing_ops: 6
   slug: umami-two-factor-authentication-api
 artifact_total: 132
 collections:
@@ -179,6 +470,11 @@ collections:
   name: Umami Analytics API
   slug: open-umami
 common:
+- group: other
+  href: https://artifacts.apis.io/umami/capabilities/umami-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/umami-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/umami/overlays/umami-events-api-overlay.yaml
   title: ''
@@ -461,6 +757,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/umami-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/umami/terms/umami-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/umami-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/umami/privacy/umami-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/umami-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/umami/eligibility/umami-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/umami-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/umami/ai-preferences/umami-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/umami-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/umami/data-license/umami-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/umami-data-license.yml
 created: '2026-03-26'
 description: Umami is an open source, privacy-first web analytics platform that provides website traffic insights without cookies or personal data collection, serving as a simple and fast alternative to Google Analytics. The Umami API provides full programmatic access to analytics data, website management, session tracking, event data, and team collaboration features for both self-hosted and cloud instances.
 examples:
@@ -542,7 +863,7 @@ finops:
 - has_sources: true
   method: derived
   name: Umami Finops
-  primary_unit: subscription
+  primary_unit: events
   service_category: ''
   slug: umami-finops
   template: false
@@ -700,13 +1021,13 @@ modified: '2026-08-13'
 name: Umami
 nav: Providers
 network: true
-overview: 'Umami publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Teams API, Users API, and 14 more. Tagged areas include Cookieless Tracking, Open Source, Privacy, Web Analytics, and Website Analytics.
+overview: 'Umami publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Authentication API, Teams API, Users API, and 14 more. Tagged areas include Cookieless Tracking, Open Source, Privacy, Web Analytics, and Website Analytics.
 
 
   The Umami catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Umami''s developer surface includes authentication, documentation, engineering blog, pricing, GitHub presence, signup flow, support, and 54 more developer resources.'
+  Umami''s developer surface includes authentication, documentation, engineering blog, pricing, GitHub presence, signup flow, support, and 60 more developer resources.'
 plans:
 - name: Umami Plans Pricing
   plan_count: 4
@@ -714,7 +1035,7 @@ plans:
 - name: Umami Price Estimates
   plan_count: 0
   slug: umami-price-estimates
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Umami Rate Limits
@@ -757,23 +1078,40 @@ rules:
   slug: umami-spectral-rules
 score:
   band: exemplar
-  composite: 73.3
+  composite: 75.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.25
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 47
     catalog_earned: 83.0
     catalog_earned_first_party: 20.0
     catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 45.5
-    contract_quality: 58.2
-    developer_ergonomics: 69.6
+    contract_quality: 67.9
+    developer_ergonomics: 74.4
     discoverability: 75.0
-    operational_transparency: 73.7
-  previous_composite: 74.3
+    operational_transparency: 69.0
+  previous_composite: 75.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -790,8 +1128,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

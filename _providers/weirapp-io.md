@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.2
-  scored_at: '2026-11-06'
+  score: 47.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Weirapp Io Agentic Access
+  name: weirapp-io Agentic Access
   operation_count: 58
   slug: weirapp-io-agentic-access
   summary_line: 58 operations · 8 acting
@@ -69,6 +73,7 @@ apis:
   slug: weirapp-io-reddit-api
 - baseURL: https://api.weirapp.io
   baseurl_source: declared
+  conformant_ops: 2
   description: Liveness and readiness. Unauthenticated.
   name: weirapp-io System API
   slug: weirapp-io-system-api
@@ -82,7 +87,7 @@ apis:
   description: 'X-specific operations: posts, threads, quotes, and edit history; profiles, timelines, followers, and account search; Lists and Spaces; and search with composable filters.'
   name: weirapp-io X API
   slug: weirapp-io-x-api
-artifact_total: 13
+artifact_total: 14
 asyncapis:
 - description: ''
   name: Weirapp Io Webhooks
@@ -202,6 +207,21 @@ common:
   title: ''
   type: StatusPage
   url: https://weirapp.io/status
+- group: commercial
+  href: https://artifacts.apis.io/weirapp-io/terms/weirapp-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/weirapp-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/weirapp-io/privacy/weirapp-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/weirapp-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/weirapp-io/eligibility/weirapp-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/weirapp-io-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -219,24 +239,32 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: Weir provides a public API and MCP server delivering Reddit and X (Twitter) data, enabling developers and AI agents to search posts, read threads, profiles, and receive alerts on mentions. The service offers a free tier with 5,000 credits monthly and pay‑as‑you‑go pricing, supporting multiple languages and integrations with AI assistants like Claude and ChatGPT.
+finops:
+- has_sources: true
+  method: derived
+  name: weirapp-io Finops
+  primary_unit: ''
+  service_category: ''
+  slug: weirapp-io-finops
+  template: true
 image: https://weirapp.io/opengraph-image
 layout: provider
 modified: '2026-10-31'
 name: weirapp-io
 nav: Providers
 network: true
-overview: 'weirapp-io publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Monitors API, Reddit API, and 3 more. Tagged areas include Company, Data, Social Media, and MCP.
+overview: 'weirapp-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Monitors API, Reddit API, and 3 more. Tagged areas include Company, Data, Social Media, and MCP.
 
 
   The weirapp-io catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  weirapp-io''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, engineering blog, pricing, and 18 more developer resources.'
+  weirapp-io''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, engineering blog, pricing, and 21 more developer resources.'
 plans:
-- name: Weirapp Io Plans Pricing
+- name: weirapp-io Plans Pricing
   plan_count: 6
   slug: weirapp-io-plans-pricing
-random_paper: 13
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -252,23 +280,46 @@ rules:
   slug: weirapp-io-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.86
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 31
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.8
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 56.5
-    developer_ergonomics: 37.4
-    discoverability: 57.1
-    operational_transparency: 15.8
-  previous_composite: 54.4
+    contract_quality: 61.5
+    developer_ergonomics: 56.4
+    discoverability: 75.0
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -284,21 +335,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Weirapp Io Authentication
+  name: weirapp-io Authentication
   slug: weirapp-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Weirapp Io Domain Security
+  name: weirapp-io Domain Security
   slug: weirapp-io-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

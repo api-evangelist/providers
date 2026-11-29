@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,8 +57,14 @@ api_count: 1
 apis:
 - baseURL: https://api.etherscan.io/v2/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Address balances, transactions, and token holdings
   name: Etherscan Accounts API
+  phrasing_intents:
+  - id: callApi
+    intent: Call the unified Etherscan API endpoint
+    question: How do I get an address's balance on a specific chain?
+  phrasing_ops: 1
   slug: etherscan-accounts-api
 artifact_total: 18
 collections:
@@ -83,6 +93,11 @@ collections:
   name: Etherscan API
   slug: open-etherscan
 common:
+- group: other
+  href: https://artifacts.apis.io/etherscan/capabilities/etherscan-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/etherscan-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/etherscan/plans/etherscan-plans-pricing.yml
   title: ''
@@ -184,7 +199,7 @@ overview: 'Etherscan publishes 1 API contract indexed on the [APIs.io](https://a
   The Etherscan catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Etherscan''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, engineering blog, and 11 more developer resources.'
+  Etherscan''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, engineering blog, and 12 more developer resources.'
 plans:
 - name: Etherscan Plans Pricing
   plan_count: 3
@@ -209,9 +224,20 @@ rules:
   slug: etherscan-rules
 score:
   band: thin
-  composite: 38.1
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 15.1
+      score: 21.6
+      weight: 0.15
+    base: 37.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.27
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -219,13 +245,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 48.4
+    contract_quality: 55.3
     developer_ergonomics: 23.8
     discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 38.1
+    operational_transparency: 21.4
+  previous_composite: 38.3
   provenance:
     agentic_access: derived
     contracts:
@@ -240,8 +266,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

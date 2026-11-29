@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - baseURL: https://services.amobee.com/campaign/v5/api
@@ -202,6 +206,21 @@ common:
   title: ''
   type: OAuthScopes
   url: scopes/tremor-video-scopes.yml
+- group: commercial
+  href: https://artifacts.apis.io/tremor-video/terms/tremor-video-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tremor-video-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tremor-video/eligibility/tremor-video-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tremor-video-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tremor-video/data-license/tremor-video-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tremor-video-data-license.yml
 created: '2026-07-17'
 description: Tremor Video DSP is the demand-side platform originally built by Tremor Video and Tremor International; following the consolidation of Tremor Video DSP and Amobee it is now marketed as the Nexxen DSP, part of the unified Nexxen advertising stack (DSP, SSP, Ad Server and Data Platform). It offers a REST API for programmatic and connected-TV (CTV) advertising operations, letting partners manage advertisers, insertion orders, packages, line items, ads, creatives, audience segments, inventory and publisher deals, plus read-only device and geographic reference services and an asynchronous reporting service. The four services sit behind one gateway at services.amobee.com and share a single OAuth2 client-credentials bearer token. Nexxen publishes no OpenAPI; the machine-readable contract is a public Postman collection of 94 requests with 75 saved response examples, and API credentials are provisioned inside an existing DSP contract.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tremor-video.png
@@ -213,12 +232,12 @@ network: true
 overview: 'Tremor Video is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Nexxen DSP API, Nexxen DSP Token Service, Nexxen DSP Reporting API, and 2 more. Tagged areas include Company, MarTech, Advertising, AdTech, and DSP.
 
 
-  Tremor Video''s developer surface includes documentation, API reference, getting-started guide, authentication, code examples, engineering blog, support, and 21 more developer resources.'
+  Tremor Video''s developer surface includes documentation, API reference, getting-started guide, authentication, code examples, engineering blog, support, and 24 more developer resources.'
 plans:
 - name: Tremor Video Plans Pricing
   plan_count: 0
   slug: tremor-video-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: Tremor Video Rate Limits
@@ -230,9 +249,20 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: thin
-  composite: 30.0
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 28.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.8
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -240,13 +270,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 36.2
     contract_governance: 4.5
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 37.5
     discoverability: 78.6
-    operational_transparency: 31.6
-  previous_composite: 30.0
+    operational_transparency: 28.6
+  previous_composite: 30.8
   provenance:
     conformance: derived
     mcp: derived
@@ -256,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

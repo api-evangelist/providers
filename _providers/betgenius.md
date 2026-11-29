@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Betgenius Agentic Access
+  name: BetGenius Agentic Access
   operation_count: 13
   slug: betgenius-agentic-access
   summary_line: 13 operations · 8 acting
@@ -60,13 +64,13 @@ apis:
   description: The BookingV2 API from BetGenius — 3 operation(s) for bookingv2.
   name: BetGenius Booking V2 API
   slug: betgenius-bookingv2-api
-- baseURL: https://dataservices.betgenius.com/BookingSystem
-  baseurl_source: declared
+- baseURL: https://api.geniussports.com/Video-v3/PRODPRM
+  baseurl_source: contract
   description: The fixtures API
   name: BetGenius Fixtures API
   slug: betgenius-fixtures-api
-- baseURL: https://dataservices.betgenius.com/BookingSystem
-  baseurl_source: declared
+- baseURL: https://api.geniussports.com/Video-v3/PRODPRM
+  baseurl_source: contract
   description: The regions API
   name: BetGenius Regions API
   slug: betgenius-regions-api
@@ -295,13 +299,18 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/betgenius-llms.txt
+- group: other
+  href: https://artifacts.apis.io/betgenius/privacy/betgenius-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/betgenius-privacy-policy.yml
 created: '2026-05-25'
 description: BetGenius is the sportsbook-operator brand of Genius Sports, a London- and New York-listed sports data, technology, and commercial-services group. Founded in 2000 and operating as a Genius Sports business unit since the 2015 corporate consolidation, BetGenius provides licensed sportsbooks with an end-to-end B2B platform spanning official data and odds feeds, fully managed trading and risk management (Genius Trading Services), low-latency live video and interactive in-play streaming (BetVision and Genius Live Player), BetBuilder same-game-parlay pricing, ScoreCentre widgets, acquisition and retention marketing (FANHub, media buying, dynamic creative optimisation), and back-office sportsbook platform services (used by operators such as OPAP, 888, Betway, and Hard Rock Bet). Genius Sports sources official data from 400+ league partners — including the NFL, English Premier League, Serie A, EuroLeague, and PGA Tour — and serves 300+ licensed sportsbooks across regulated markets worldwide.
   BetGenius itself does not expose a self-service developer portal; its APIs (Booking API, Fixtures API v2, Matching API v2, Warehouse REST/Streaming/Publish APIs, LiveStats In-Arena and Licensing APIs, BetVision and Live Player integration SDKs) are documented at developer.geniussports.com and delivered to contracted operators via UAT and production environments using API-key authentication.
 finops:
 - has_sources: true
   method: derived
-  name: Betgenius Finops
+  name: BetGenius Finops
   primary_unit: ''
   service_category: ''
   slug: betgenius-finops
@@ -312,21 +321,21 @@ modified: '2026-08-13'
 name: BetGenius
 nav: Providers
 network: true
-overview: 'BetGenius publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Booking V1 API, Booking V2 API, Fixtures API, and 1 more. Tagged areas include Sportsbook, Sports Betting, Sports Data, Odds Feeds, and Trading Services.
+overview: 'BetGenius publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Booking V1 API, Booking V2 API, Fixtures API, and 1 more. Tagged areas include Sportsbook, Sports Betting, Sports Data, Odds Feeds, and Trading Services.
 
 
   The BetGenius catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  BetGenius'' developer surface includes authentication, product news, documentation, API reference, getting-started guide, support, engineering blog, and 42 more developer resources.'
+  BetGenius'' developer surface includes authentication, product news, documentation, API reference, getting-started guide, support, engineering blog, and 43 more developer resources.'
 plans:
-- name: Betgenius Plans Pricing
+- name: BetGenius Plans Pricing
   plan_count: 0
   slug: betgenius-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Betgenius Rate Limits
+  name: BetGenius Rate Limits
   slug: betgenius-rate-limits
 rules:
 - authorship: generated
@@ -342,15 +351,32 @@ rules:
     warn: 2
   slug: betgenius-rules
 scopes:
-- name: Betgenius Scopes
+- name: BetGenius Scopes
   scope_count: 10
   slug: betgenius-scopes
   summary_line: 10 scopes
 score:
   band: developing
-  composite: 46.7
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.99
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -358,13 +384,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 51.5
     developer_ergonomics: 66.1
-    discoverability: 72.3
-    operational_transparency: 57.9
-  previous_composite: 46.7
+    discoverability: 73.2
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -380,9 +412,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -390,11 +422,11 @@ score:
 screenshot: https://apis.io/screenshots/betgenius/betgenius-2026-06-20T173202.png
 security:
 - kind: authentication
-  name: Betgenius Authentication
+  name: BetGenius Authentication
   slug: betgenius-authentication
   summary_line: http/apiKey/oauth2 · 5 schemes
 - kind: domain-security
-  name: Betgenius Domain Security
+  name: BetGenius Domain Security
   slug: betgenius-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
@@ -415,7 +447,7 @@ tags:
 - Risk Management
 - Live Streaming
 - In-Play Betting
-- BetBuilder
+- Bet Builder
 - Player Engagement
 - Marketing Technology
 - Gambling

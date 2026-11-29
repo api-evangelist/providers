@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Apis Guru Agentic Access
+  name: APIs.guru Agentic Access
   operation_count: 7
   slug: apis-guru-agentic-access
   summary_line: 7 operations
@@ -49,6 +53,7 @@ api_count: 1
 apis:
 - baseURL: https://api.apis.guru/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: Actions relating to APIs in the collection
   name: APIs.guru APIs API
   slug: apis-guru-apis-api
@@ -167,16 +172,16 @@ created: '2026-03-25'
 description: APIs.guru is an open source, community-driven directory of public REST API definitions in OpenAPI 2.0/3.x format, described as the Wikipedia for Web APIs. The project searches for public API definitions, converts various formats to OpenAPI 3.0, corrects errors in approximately 80% of definitions, and enriches entries with logos, categories, and metadata. It catalogs over 2,500 API descriptions with 100,000+ endpoints, updating definitions weekly from original sources. The platform is licensed under CC0-1.0 for contributed definitions and welcomes community contributions through GitHub.
 examples:
 - key_count: 0
-  name: Apis Guru Ap Is Example
+  name: APIs.guru Ap Is Example
   slug: apis-guru-ap-is-example
 - key_count: 3
-  name: Apis Guru Api Example
+  name: APIs.guru Api Example
   slug: apis-guru-api-example
 - key_count: 8
-  name: Apis Guru Api Version Example
+  name: APIs.guru Api Version Example
   slug: apis-guru-api-version-example
 - key_count: 14
-  name: Apis Guru Metrics Example
+  name: APIs.guru Metrics Example
   slug: apis-guru-metrics-example
 features:
 - description: Comprehensive directory of over 2,500 public API definitions in OpenAPI 2.0 and 3.x format, updated weekly from original sources.
@@ -198,7 +203,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apis Guru Finops
+  name: APIs.guru Finops
   primary_unit: request
   service_category: API
   slug: apis-guru-finops
@@ -229,16 +234,16 @@ json_schemas:
   property_count: 14
   slug: apis-guru-metrics
 json_structures:
-- name: Apis Guru Ap Is Structure
+- name: APIs.guru Ap Is Structure
   property_count: 0
   slug: apis-guru-ap-is-structure
-- name: Apis Guru Api Structure
+- name: APIs.guru Api Structure
   property_count: 3
   slug: apis-guru-api-structure
-- name: Apis Guru Api Version Structure
+- name: APIs.guru Api Version Structure
   property_count: 8
   slug: apis-guru-api-version-structure
-- name: Apis Guru Metrics Structure
+- name: APIs.guru Metrics Structure
   property_count: 14
   slug: apis-guru-metrics-structure
 jsonld:
@@ -259,13 +264,13 @@ overview: 'APIs.guru publishes 1 API contract indexed on the [APIs.io](https://a
 
   APIs.guru''s developer surface includes documentation, engineering blog, support, and 22 more developer resources.'
 plans:
-- name: Apis Guru Plans Pricing
+- name: APIs.guru Plans Pricing
   plan_count: 3
   slug: apis-guru-plans-pricing
-random_paper: 13
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Apis Guru Rate Limits
+  name: APIs.guru Rate Limits
   slug: apis-guru-rate-limits
 rules:
 - authorship: generated
@@ -293,7 +298,18 @@ rules:
   slug: apis-guru-spectral-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 34.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.06
   coverage:
     artifact_dirs: 18
     catalog_earned: 72.0
@@ -301,15 +317,15 @@ score:
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 64.6
+    contract_quality: 70.4
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 31.3
+    operational_transparency: 11.9
+  previous_composite: 33.1
   provenance:
     agentic_access: derived
     contracts:
@@ -322,9 +338,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -333,7 +349,7 @@ score:
 screenshot: https://apis.io/screenshots/apis-guru/apis-guru-2026-06-20T172300.png
 security:
 - kind: domain-security
-  name: Apis Guru Domain Security
+  name: APIs.guru Domain Security
   slug: apis-guru-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: apis-guru

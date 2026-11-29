@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-06'
+  score: 49.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -61,13 +65,13 @@ apis:
   description: The Digital Assets API from Salsify — 5 operation(s) for digital assets.
   name: Salsify Digital Assets API
   slug: salsify-digital-assets-api
-- baseURL: https://app.salsify.com/api/v1/orgs
-  baseurl_source: declared
+- baseURL: https://app.salsify.com/api/orgs
+  baseurl_source: contract
   description: The Export Runs API from Salsify — 2 operation(s) for export runs.
   name: Salsify Export Runs API
   slug: salsify-export-runs-api
-- baseURL: https://app.salsify.com/api/v1/orgs
-  baseurl_source: declared
+- baseURL: https://app.salsify.com/api/orgs
+  baseurl_source: contract
   description: The Imports API from Salsify — 5 operation(s) for imports.
   name: Salsify Imports API
   slug: salsify-imports-api
@@ -314,6 +318,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/salsify-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/salsify/terms/salsify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/salsify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/salsify/privacy/salsify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/salsify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/salsify/compliance/salsify-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/salsify-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/salsify/eligibility/salsify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/salsify-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/salsify/ai-preferences/salsify-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/salsify-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/salsify/data-license/salsify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/salsify-data-license.yml
 created: '2026-08-02'
 description: Salsify is a product experience management (PXM) and supplier experience management (SXM) platform used by brands, distributors and retailers to centralize product content, digital assets and syndication to the digital shelf. The Salsify platform exposes a REST API at app.salsify.com/api/v1/orgs covering products, records, properties, digital assets, list membership, imports and export runs, an early-access GraphQL API at api.salsify.com/graphql for accounts, organizations and configuration manifests, a webhook surface for product, digital asset, channel and import events with X.509/SHA-256 signature verification, and an OAuth 2.0 authorization server plus a first-party Model Context Protocol server at app.salsify.com/mcp.
 graphqls:
@@ -330,14 +364,14 @@ modified: '2026-10-06'
 name: Salsify
 nav: Providers
 network: true
-overview: 'Salsify publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Digital Assets API, Export Runs API, Imports API, and 8 more. Tagged areas include Company, Product Experience Management, Product Information Management, Digital Asset Management, and Commerce.
+overview: 'Salsify publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Digital Assets API, Export Runs API, Imports API, and 8 more. Tagged areas include Company, Product Experience Management, Product Information Management, Digital Asset Management, and Commerce.
 
 
   The Salsify catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Salsify''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 32 more developer resources.'
-random_paper: 19
+  Salsify''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 38 more developer resources.'
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Salsify Rate Limits
@@ -362,23 +396,46 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 64.5
+  composite: 66.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 60.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.29
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 55.6
+    contract_quality: 57.4
     developer_ergonomics: 66.1
     discoverability: 80.0
-    operational_transparency: 73.7
-  previous_composite: 60.7
+    operational_transparency: 69.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 66.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -401,8 +458,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

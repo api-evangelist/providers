@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The BRICK ontology v1.4.4 defines a standardized vocabulary of building system concepts, relationships, and data model for smart building analytics. Available as RDF/OWL files, BRICK describes sensors
@@ -80,6 +84,11 @@ apis:
   slug: brick-raw-queries-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/brick/capabilities/brick-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/brick-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/brick/plans/brick-plans-pricing.yml
   title: ''
@@ -222,12 +231,17 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.brickschema.org/lifecycle/creation.html
+- group: commercial
+  href: https://artifacts.apis.io/brick/data-license/brick-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brick-data-license.yml
 created: '2025-02-17'
 description: BRICK is an open-source community-driven ontology standard for standardizing semantic descriptions of physical, logical, and virtual assets in buildings and the relationships between them. Using Semantic Web (RDF/OWL) technology, BRICK v1.4.4 enables interoperability across building management systems, reducing the cost of deploying analytics and energy efficiency initiatives. It supports HVAC, lighting, fire, security, and other building subsystems under a unified extensible vocabulary with SHACL-based validation.
 finops:
 - has_sources: false
   method: generated
-  name: Brick Finops
+  name: BRICK Schema Finops
   primary_unit: request
   service_category: API
   slug: brick-finops
@@ -238,21 +252,21 @@ modified: '2026-09-04'
 name: BRICK Schema
 nav: Providers
 network: true
-overview: 'BRICK Schema publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actuation API, Auth API, Brickapi API, and 4 more. Tagged areas include Building Information Modeling, BIM, Smart Buildings, Ontology, and Semantic Web.
+overview: 'BRICK Schema publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Actuation API, Auth API, Brickapi API, and 4 more. Tagged areas include Building Information Modeling, BIM, Smart Buildings, Ontology, and Semantic Web.
 
 
   The BRICK Schema catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BRICK Schema''s developer surface includes authentication, documentation, CLI, changelog, API reference, getting-started guide, and 25 more developer resources.'
+  BRICK Schema''s developer surface includes authentication, documentation, CLI, changelog, API reference, getting-started guide, and 27 more developer resources.'
 plans:
-- name: Brick Plans Pricing
+- name: BRICK Schema Plans Pricing
   plan_count: 0
   slug: brick-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Brick Rate Limits
+  name: BRICK Schema Rate Limits
   slug: brick-rate-limits
 rules:
 - authorship: generated
@@ -269,9 +283,31 @@ rules:
   slug: brick-rules
 score:
   band: thin
-  composite: 36.6
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 13.2
+      score: 9.0
+      weight: 0.15
+    - against: base
+      contribution: 1.23
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.56
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 30
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
@@ -279,16 +315,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 2.1
     contract_governance: 35.6
-    contract_quality: 40.7
-    developer_ergonomics: 58.9
+    contract_quality: 44.3
+    developer_ergonomics: 61.3
     discoverability: 71.7
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 36.6
+  previous_composite: 37.6
   provenance:
     conformance: first-party
     contracts:
@@ -303,9 +339,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -313,11 +349,11 @@ score:
 screenshot: https://apis.io/screenshots/brick/brick-2026-06-20T173653.png
 security:
 - kind: authentication
-  name: Brick Authentication
+  name: BRICK Schema Authentication
   slug: brick-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Brick Domain Security
+  name: BRICK Schema Domain Security
   slug: brick-domain-security
   summary_line: TLSv1.3
 skill_count: 4

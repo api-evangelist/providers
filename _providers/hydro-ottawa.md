@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://sandbox.greenbuttonalliance.org:8443/DataCustodian
@@ -202,6 +206,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/user/hydroottawalimited/
+- group: commercial
+  href: https://artifacts.apis.io/hydro-ottawa/terms/hydro-ottawa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hydro-ottawa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hydro-ottawa/privacy/hydro-ottawa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hydro-ottawa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hydro-ottawa/eligibility/hydro-ottawa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hydro-ottawa-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hydro-ottawa/data-license/hydro-ottawa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hydro-ottawa-data-license.yml
 created: '2026-07-27'
 description: 'Hydro Ottawa Holding Inc. is a private corporation 100 percent owned by the City of Ottawa, and the parent of Hydro Ottawa Limited — the regulated local distribution company (LDC) that delivers electricity to roughly 372,000 customers in Ottawa and Casselman, Ontario — alongside Portage Power (Ontario''s largest municipally-owned renewable generator, with run-of-river hydroelectric plants at Chaudière Falls and elsewhere in Ontario, Quebec and New York plus solar installations across Ottawa), Envari (energy solutions) and Hiboo Networks (fibre). It sits at the wires-and-meter end of the Canadian value chain: it does not run the market — that is IESO — and it is not a competitive retailer, it is the monopoly distributor that owns the smart meter, the interval data and the billing relationship. Its API posture exists because Ontario legislated it. Ontario Regulation 633/21 (Energy Data) under the Electricity Act, 1998 compels roughly sixty electricity and natural gas utilities
   in the province to implement Green Button Download My Data and Green Button Connect My Data to the NAESB REQ.21 ESPI v3.3 standard and to have those implementations certified by the Green Button Alliance — a province-level, standard-specific consumer data mandate with no Canadian national equivalent. Hydro Ottawa states on its own site that it offers both services free of charge and that third parties must complete its onboarding process and certify with the GBA. Two live surfaces back that up: a customer Green Button authorization portal at https://hydroottawa.savagedata.com/Connect/Authorize (HTTP 200) and an anonymously reachable third-party developer registration application at https://ottawaonboarding.savagedata.com/ (HTTP 200), both operated by the North Bay vendor Savage Data Systems. What could NOT be verified is the thing the mandate actually requires: no ESPI base URI is published anywhere, the vendor host is a catch-all Blazor SPA that returns HTTP 200 with identical HTML for
@@ -213,13 +237,13 @@ modified: '2026-07-27'
 name: Hydro Ottawa
 nav: Providers
 network: true
-overview: 'Hydro Ottawa publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application Information API, Authorization API, Batch API, and 1 more. Tagged areas include Energy, Canada, Ontario, Utilities, and Electricity.
+overview: 'Hydro Ottawa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Application Information API, Authorization API, Batch API, and 1 more. Tagged areas include Energy, Canada, Ontario, Utilities, and Electricity.
 
 
   The Hydro Ottawa catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hydro Ottawa''s developer surface includes authentication, getting-started guide, signup flow, engineering blog, documentation, support, YouTube channel, and 23 more developer resources.'
+  Hydro Ottawa''s developer surface includes authentication, getting-started guide, signup flow, engineering blog, documentation, support, YouTube channel, and 27 more developer resources.'
 random_paper: 3
 rules:
 - authorship: generated
@@ -241,22 +265,33 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 26.5
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    base: 25.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.87
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 11.1
+    contract_quality: 12.1
     developer_ergonomics: 30.4
     discoverability: 57.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -264,7 +299,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 24.5
+  previous_composite: 27.9
   provenance:
     conformance: derived
     contracts:
@@ -278,9 +313,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

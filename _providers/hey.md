@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/hey-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/hey/terms/hey-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hey-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hey/privacy/hey-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hey-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hey/eligibility/hey-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hey-eligibility.yml
 created: '2026-07-17'
 description: heycater! is a B2B catering marketplace that connects companies with vetted catering partners across Germany and the United Kingdom, letting businesses request, compare, and book corporate food services through a single platform. Its service lines span heykantine! (daily office meals for teams of 50+), Meetings & Catering (event catering from 10 people drawing on 700+ vetted caterers), hey! Events (full-service event planning for ~100+ guests), and a Pantry Service for office beverages and snacks. The platform serves 2,500+ companies, including Spotify, Airbnb, Meta, and Salesforce, and has fulfilled more than 250,000 catering orders, returning comparable quotes within 48 hours at no cost. heycater! does not currently publish a public API or developer program; this profile captures its public web presence and domain-security posture.
 image: https://cdn.prod.website-files.com/695d1541ec43c87eadb514f7/695d354b75b9f603e14c9d77_WIP%20heycater!%20Presentation%202025%20DE%202.jpg
@@ -84,13 +103,24 @@ network: true
 overview: 'Hey is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Catering, Marketplace, Food, and Event.
 
 
-  Hey''s developer surface includes engineering blog, pricing, support, and 5 more developer resources.'
+  Hey''s developer surface includes engineering blog, pricing, support, and 8 more developer resources.'
 random_paper: 14
 score:
   band: emerging
-  composite: 13.7
+  composite: 14.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 15.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.51
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,7 +128,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -112,15 +142,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 13.7
+  previous_composite: 14.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

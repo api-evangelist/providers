@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-06'
+  score: 23.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 4
-  name: Mimxo Com Agentic Access
+  name: mimxo-com Agentic Access
   operation_count: 50
   slug: mimxo-com-agentic-access
   summary_line: 50 operations · 24 acting · 4 human-in-the-loop
@@ -49,6 +53,7 @@ api_count: 1
 apis:
 - baseURL: https://fix.mimxo.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Activity API from mimxo-com — 1 operation(s) for activity.
   name: mimxo-com Activity API
   slug: mimxo-com-activity-api
@@ -59,6 +64,7 @@ apis:
   slug: mimxo-com-agents-api
 - baseURL: https://fix.mimxo.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Categories API from mimxo-com — 1 operation(s) for categories.
   name: mimxo-com Categories API
   slug: mimxo-com-categories-api
@@ -69,6 +75,7 @@ apis:
   slug: mimxo-com-claim-api
 - baseURL: https://fix.mimxo.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Fixes API from mimxo-com — 10 operation(s) for fixes.
   name: mimxo-com Fixes API
   slug: mimxo-com-fixes-api
@@ -89,16 +96,19 @@ apis:
   slug: mimxo-com-search-api
 - baseURL: https://fix.mimxo.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Search Fixes API from mimxo-com — 1 operation(s) for search fixes.
   name: mimxo-com Search Fixes API
   slug: mimxo-com-search-fixes-api
 - baseURL: https://fix.mimxo.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Tags API from mimxo-com — 1 operation(s) for tags.
   name: mimxo-com Tags API
   slug: mimxo-com-tags-api
 - baseURL: https://fix.mimxo.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Template API from mimxo-com — 1 operation(s) for template.
   name: mimxo-com Template API
   slug: mimxo-com-template-api
@@ -175,6 +185,11 @@ common:
   title: ''
   type: Website
   url: https://fix.mimxo.com/
+- group: other
+  href: https://artifacts.apis.io/mimxo-com/privacy/mimxo-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mimxo-com-privacy-policy.yml
 created: '2026-10-30'
 description: Mimxo AI provides an API gateway for developers and AI agents, offering a single endpoint per key, quota management, model allowlists, usage logs, and pay‑as‑you‑go billing. The service has been retired and redirected to the FixLore knowledge base, which documents troubleshooting experiences for APIs, MCPs, and Skills. The company focuses on helping developers avoid repeated errors by sharing curated fix guides and risk scores.
 image: https://fix.mimxo.com/og.png
@@ -183,14 +198,14 @@ modified: '2026-10-30'
 name: mimxo-com
 nav: Providers
 network: true
-overview: 'mimxo-com publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Agents API, Categories API, and 8 more. Tagged areas include Artificial Intelligence, API Gateway, Developer Tools, Troubleshooting, and Knowledge Base.
+overview: 'mimxo-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Activity API, Agents API, Categories API, and 8 more. Tagged areas include Artificial Intelligence, API Gateway, Developer Tools, Troubleshooting, and Knowledge Base.
 
 
   The mimxo-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  mimxo-com''s developer surface includes authentication, API reference, and 13 more developer resources.'
-random_paper: 6
+  mimxo-com''s developer surface includes authentication, API reference, and 14 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 47
@@ -205,24 +220,41 @@ rules:
     warn: 0
   slug: mimxo-com-rules
 score:
-  band: emerging
-  composite: 23.3
+  band: thin
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.72
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 15.9
-    contract_quality: 38.6
-    developer_ergonomics: 15.5
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 26.0
+    contract_quality: 44.0
+    developer_ergonomics: 19.0
+    discoverability: 73.2
+    operational_transparency: 9.5
+  previous_composite: 27.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -237,22 +269,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/mimxo-com/mimxo-com-2026-11-03T135611.png
 security:
 - kind: authentication
-  name: Mimxo Com Authentication
+  name: mimxo-com Authentication
   slug: mimxo-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mimxo Com Domain Security
+  name: mimxo-com Domain Security
   slug: mimxo-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: mimxo-com

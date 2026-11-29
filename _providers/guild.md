@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -85,6 +89,31 @@ common:
   title: ''
   type: Blog
   url: https://guild.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/guild/terms/guild-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/guild-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/guild/privacy/guild-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/guild-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/guild/eligibility/guild-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/guild-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/guild/ai-preferences/guild-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/guild-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/guild/data-license/guild-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/guild-data-license.yml
 created: '2026-07-17'
 description: Guild (formerly Guild Education) is an education benefits and career opportunity platform that partners with large employers to fund and administer workforce education, upskilling, and career-mobility programs for their frontline and hourly employees. Employers offer Guild as a benefit; employees access a curated marketplace of degrees, certificates, bootcamps, English-language, and professional-skilling programs from vetted learning providers, plus coaching and career navigation to move into higher-demand roles. Guild is a B2B/B2B2C SaaS platform sold to enterprise HR and talent-development teams to fill critical roles, improve retention, increase internal mobility, and prove measurable ROI. Founded in 2015 and headquartered in Denver, Colorado, Guild is a venture-backed company. This profile was surfaced from investor portfolios and enriched by the API Evangelist pipeline; Guild publishes no public developer API, SDKs, or developer documentation at this time.
 image: https://a-us.storyblok.com/f/1022650/1500x989/38d025187e/guild-supports-your-employees.jpg
@@ -96,13 +125,24 @@ network: true
 overview: 'Guild is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud, Education, Workforce Development, and Employee Benefits.
 
 
-  Guild''s developer surface includes engineering blog, legal docs, and 9 more developer resources.'
-random_paper: 5
+  Guild''s developer surface includes engineering blog, legal docs, and 14 more developer resources.'
+random_paper: 13
 score:
-  band: minimal
-  composite: 10.1
+  band: emerging
+  composite: 12.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 13.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.23
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -110,7 +150,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -123,15 +163,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.1
+  previous_composite: 12.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

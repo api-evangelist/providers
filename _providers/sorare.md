@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Single GraphQL endpoint exposing Sorare cards, users, auctions, offers and real-time subscriptions across football, NBA and MLB, with JWT / OAuth 2.0 / API-key auth.
@@ -166,6 +170,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sorare-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sorare/privacy/sorare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sorare-privacy-policy.yml
 created: '2026-07-17'
 description: Sorare is a global fantasy sports platform for football (soccer), NBA basketball and MLB baseball built on blockchain-based digital collectible player cards stored on Ethereum and a StarkWare rollup. Its public developer surface is a single GraphQL API at https://api.sorare.com/graphql covering cards, users, auctions, offers and real-time subscriptions. The API supports JWT authentication (via the signIn mutation, with TOTP 2FA), OAuth 2.0 (Authorization Code and Client Credentials), and optional API keys for elevated rate limits, plus StarkWare payload signing for on-chain trading actions.
 image: https://sorare.com/favicon.ico
@@ -180,8 +189,8 @@ overview: 'Sorare is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Sorare catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Sorare''s developer surface includes engineering blog, documentation, API reference, support, signup flow, authentication, and 19 more developer resources.'
-random_paper: 4
+  Sorare''s developer surface includes engineering blog, documentation, API reference, support, signup flow, authentication, and 20 more developer resources.'
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: Sorare Rate Limits
@@ -193,9 +202,20 @@ scopes:
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 40.7
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 36.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.43
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -203,13 +223,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 44.6
     discoverability: 73.2
-    operational_transparency: 47.4
-  previous_composite: 40.7
+    operational_transparency: 45.2
+  previous_composite: 40.4
   provenance:
     conformance: derived
     mcp: derived
@@ -220,8 +240,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

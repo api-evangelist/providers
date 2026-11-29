@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -265,6 +269,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://friendbuy.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/friendbuy/terms/friendbuy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/friendbuy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/friendbuy/privacy/friendbuy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/friendbuy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/friendbuy/eligibility/friendbuy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/friendbuy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/friendbuy/ai-preferences/friendbuy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/friendbuy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/friendbuy/data-license/friendbuy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/friendbuy-data-license.yml
 created: '2026-07-10'
 description: Friendbuy is a referral and loyalty marketing platform for ecommerce and direct-to-consumer brands. Merchants launch referral, loyalty, and reward campaigns through on-site widgets and a no-code dashboard, and integrate server-to-server through the Friendbuy Merchant API (base https://mapi.fbot.me/v1). The Merchant API lets merchants sync customer records, generate personal referral links, track purchase / sign-up / custom conversion events, pull campaign and reward analytics, and manage loyalty ledger balances, adjustments, redemptions, and coupons. Authentication is a key/secret exchange at POST /authorization that returns a short-lived Bearer JWT. Access to the API and to production credentials is gated behind a paid, contact-sales plan.
 finops:
@@ -281,18 +310,18 @@ modified: '2026-08-13'
 name: Friendbuy
 nav: Providers
 network: true
-overview: 'Friendbuy publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Authorization API, Customers API, and 4 more. Tagged areas include Referral Marketing, Loyalty, Rewards, E-Commerce, and Marketing.
+overview: 'Friendbuy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Analytics API, Authorization API, Customers API, and 4 more. Tagged areas include Referral Marketing, Loyalty, Rewards, E-Commerce, and Marketing.
 
 
   The Friendbuy catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Friendbuy''s developer surface includes pricing, authentication, documentation, engineering blog, changelog, API reference, getting-started guide, and 26 more developer resources.'
+  Friendbuy''s developer surface includes pricing, authentication, documentation, engineering blog, changelog, API reference, getting-started guide, and 31 more developer resources.'
 plans:
 - name: Friendbuy Plans Pricing
   plan_count: 3
   slug: friendbuy-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 4
   name: Friendbuy Rate Limits
@@ -312,28 +341,45 @@ rules:
   slug: friendbuy-rules
 score:
   band: strong
-  composite: 61.6
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 60.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.64
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 64.5
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 57.8
+    contract_quality: 58.2
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.5
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -353,9 +399,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

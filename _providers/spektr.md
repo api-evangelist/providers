@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
-  human_in_the_loop: 24
+  human_in_the_loop: 0
   name: Spektr Agentic Access
   operation_count: 35
   slug: spektr-agentic-access
-  summary_line: 35 operations · 24 acting · 24 human-in-the-loop
+  summary_line: 35 operations · 24 acting
 api_count: 1
 apis:
 - baseURL: https://ingest.spektr.com
@@ -276,6 +280,36 @@ common:
   title: ''
   type: Website
   url: https://spektr.com
+- group: commercial
+  href: https://artifacts.apis.io/spektr/terms/spektr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spektr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spektr/privacy/spektr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spektr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spektr/compliance/spektr-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spektr-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/spektr/eligibility/spektr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spektr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/spektr/ai-preferences/spektr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spektr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/spektr/data-license/spektr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spektr-data-license.yml
 created: '2026-07-17'
 description: Spektr is an AI-powered compliance automation platform for banks and fintechs, backed by Northzone and Seedcamp. It automates KYB and KYC onboarding, continuous customer monitoring, risk scoring, remediation, and transaction monitoring using configurable processes and a library of AI agents (KYB, document review, network/ownership discovery, address and license verification, source-of-funds, and false-positive reduction). The REST API (documented on ReadMe at spektr.readme.io, served from ingest.spektr.com) covers dataset and customer-record import, process execution and onboarding orchestration, event and transaction ingestion, workspace field definitions, and HMAC-signed webhooks. Authentication is via an x-api-key header, with idempotency-key support and Live/Sandbox/Test environments.
 image: https://cdn.prod.website-files.com/687e48ff717957204d88189a/69de85d328817d3ae0691be5_spektr-com.png
@@ -284,14 +318,14 @@ modified: '2026-09-16'
 name: Spektr
 nav: Providers
 network: true
-overview: 'Spektr publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action API, Events API, Execution API, and 6 more. Tagged areas include Company, Compliance, RegTech, KYB, and KYC.
+overview: 'Spektr publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Action API, Events API, Execution API, and 6 more. Tagged areas include Company, Compliance, RegTech, KYB, and KYC.
 
 
   The Spektr catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Spektr''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 25 more developer resources.'
-random_paper: 17
+  Spektr''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 31 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -307,23 +341,40 @@ rules:
   slug: spektr-rules
 score:
   band: strong
-  composite: 56.2
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 55.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.34
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 58.7
+    contract_quality: 59.2
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 47.4
-  previous_composite: 52.4
+    operational_transparency: 42.9
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -343,9 +394,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

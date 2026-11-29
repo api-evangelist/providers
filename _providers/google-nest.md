@@ -1,68 +1,88 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
+  confidence: high
+  label: Paid
   onboarding: unknown
-  pricing: freemium
+  pricing: paid
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Google Nest Agentic Access
+  name: Google Nest Smart Device Management Agentic Access
   operation_count: 5
   slug: google-nest-agentic-access
   summary_line: 5 operations · 1 acting
 api_count: 1
 apis:
-- baseURL: https://smartdevicemanagement.googleapis.com/v1
+- baseURL: https://smartdevicemanagement.googleapis.com
   baseurl_source: declared
-  description: Manage and control Nest devices
-  name: Google Nest Smart Device Management Devices API
-  slug: google-nest-devices-api
-- baseURL: https://smartdevicemanagement.googleapis.com/v1
-  baseurl_source: declared
-  description: Manage rooms within structures
-  name: Google Nest Smart Device Management Rooms API
-  slug: google-nest-rooms-api
-- baseURL: https://smartdevicemanagement.googleapis.com/v1
-  baseurl_source: declared
-  description: Manage structures (homes)
-  name: Google Nest Smart Device Management Structures API
-  slug: google-nest-structures-api
-artifact_total: 20
+  description: The Nest Enterprises API from Google Nest Smart Device Management — 7 operation(s) for nest enterprises.
+  name: Google Nest Smart Device Management Nest Enterprises API
+  phrasing_intents:
+  - id: smartdevicemanagement.enterprises.structures.get
+    intent: Get a structure
+    question: What are the details of one building managed by my enterprise?
+  - id: smartdevicemanagement.enterprises.structures.list
+    intent: List structures
+    question: Which buildings does my enterprise manage?
+  - id: smartdevicemanagement.enterprises.structures.rooms.get
+    intent: Get a room
+    question: What are the details of one room in a structure?
+  - id: smartdevicemanagement.enterprises.structures.rooms.list
+    intent: List rooms in a structure
+    question: Which rooms are in a particular building?
+  - id: smartdevicemanagement.enterprises.devices.executeCommand
+    intent: Send a command to a device
+    question: How do I send a command to a smart device?
+  - id: smartdevicemanagement.enterprises.devices.list
+    intent: List devices
+    question: Which smart devices does my enterprise manage?
+  - id: smartdevicemanagement.enterprises.devices.get
+    intent: Get a device
+    question: What are the details of one smart device?
+  phrasing_ops: 7
+  slug: google-nest-enterprises-api
+artifact_total: 23
 collections:
 - collection_type: postman
   name: Google Nest Smart Device Management Devices API
@@ -86,6 +106,117 @@ collections:
   name: Google Nest Smart Device Management API
   slug: open-openapi
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1942239337:1794453669685895
+- group: design
+  href: https://artifacts.apis.io/google-nest/rules/google-nest-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-nest-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-nest/rules/google-nest-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-nest-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-nest/rules/google-nest-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-nest-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-nest/json-ld/google-nest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-nest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-nest/vocabulary/google-nest-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-nest-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-nest/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-nest/data-model/google-nest-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-nest-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-nest/changelog/google-nest-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-nest-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-nest/conventions/google-nest-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-nest-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developers.google.com/nest/device-access/release-notes
+- group: design
+  href: https://artifacts.apis.io/google-nest/lifecycle/google-nest-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-nest-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-nest/errors/google-nest-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-nest-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-nest/conformance/google-nest-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-nest-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-nest/llms/google-nest-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-nest-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-nest/well-known/google-nest-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-nest-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-nest/well-known/google-nest-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-nest-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-nest/hosts/google-nest-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-nest-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-nest/integrations/google-nest-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-nest-integration-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/google-nest/scopes/google-nest-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/google-nest-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/google-nest/authentication/google-nest-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/google-nest-authentication.yml
 - group: other
   href: https://artifacts.apis.io/google-nest/capabilities/google-nest-capability-edges.yml
   title: ''
@@ -152,7 +283,7 @@ common:
 - group: auth
   title: ''
   type: Authentication
-  url: https://developers.google.com/nest/device-access/authorization
+  url: https://developers.google.com/nest/device-access/authorize
 - group: commercial
   title: ''
   type: TermsOfService
@@ -169,30 +300,50 @@ common:
   title: ''
   type: Support
   url: https://developers.google.com/nest/device-access/support
-- group: design
-  title: ''
-  type: JSONLD
-  url: https://raw.githubusercontent.com/api-evangelist/google-nest/refs/heads/main/json-ld/google-nest.jsonld
 - group: company
   title: ''
   type: Blog
   url: https://blog.google/products/google-nest/rss/
+- group: commercial
+  href: https://artifacts.apis.io/google-nest/terms/google-nest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-nest-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-nest/eligibility/google-nest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-nest-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-nest/ai-preferences/google-nest-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-nest-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-nest/data-license/google-nest-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-nest-data-license.yml
 created: '2026-03-13'
 description: The Smart Device Management (SDM) API is a REST API that allows developers to manage Google Nest devices including thermostats, cameras, doorbells, and displays. It provides access to device traits and commands using a trait-based model, enabling applications to read device state, execute commands to control devices, and manage structures and rooms within a home.
 finops:
-- has_sources: false
-  method: generated
-  name: Google Nest Finops
-  primary_unit: request
-  service_category: API
+- has_sources: true
+  method: derived
+  name: Google Nest Smart Device Management Finops
+  primary_unit: subscription
+  service_category: ''
   slug: google-nest-finops
-  template: true
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-nest.png
 json_schemas:
 - name: Google Nest Smart Device Management API Schema
   property_count: 0
   slug: google-nest
 jsonld:
+- class_count: 10
+  name: Google Nest Context
+  property_count: 13
+  slug: google-nest-context
 - class_count: 0
   name: Google Nest Context
   property_count: 9
@@ -202,21 +353,21 @@ modified: '2026-05-19'
 name: Google Nest Smart Device Management
 nav: Providers
 network: true
-overview: 'Google Nest Smart Device Management publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Devices API, Rooms API, and Structures API. Tagged areas include Camera, Device Management, Doorbell, Google Nest, and IoT.
+overview: 'Google Nest Smart Device Management is listed with 1 API on the [APIs.io](https://apis.io/) network: Nest Enterprises API. Tagged areas include Camera, Device Management, Doorbell, Google Nest, and IoT.
 
 
-  The Google Nest Smart Device Management catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Google Nest Smart Device Management catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Nest Smart Device Management''s developer surface includes developer portal, getting-started guide, documentation, authentication, support, engineering blog, and 15 more developer resources.'
+  Google Nest Smart Device Management''s developer surface includes sandbox, changelog, authentication, developer portal, getting-started guide, documentation, support, and 40 more developer resources.'
 plans:
-- name: Google Nest Plans Pricing
-  plan_count: 3
+- name: Google Nest Smart Device Management Plans Pricing
+  plan_count: 1
   slug: google-nest-plans-pricing
-random_paper: 20
+random_paper: 6
 rate_limits:
-- limit_count: 5
-  name: Google Nest Rate Limits
+- limit_count: 11
+  name: Google Nest Smart Device Management Rate Limits
   slug: google-nest-rate-limits
 rules:
 - authorship: generated
@@ -231,6 +382,18 @@ rules:
     warn: 4
   slug: google-nest-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Google Nest Smart Device Management API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-nest-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -242,54 +405,87 @@ rules:
     info: 2
     warn: 4
   slug: google-nest-spectral-rules
+scopes:
+- name: Google Nest Smart Device Management Scopes
+  scope_count: 1
+  slug: google-nest-scopes
+  summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 41.4
+  band: strong
+  composite: 65.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.99
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 57.9
-    catalog_earned_first_party: 0.0
-    catalog_gap: 57.1
+    artifact_dirs: 45
+    catalog_earned: 82.2
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
-    access_clarity: 28.9
-    contract_governance: 13.6
-    contract_quality: 52.4
-    developer_ergonomics: 39.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 41.4
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 74.8
+    developer_ergonomics: 48.2
+    discoverability: 83.9
+    operational_transparency: 78.6
+  previous_composite: 63.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 20.0
+      total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/google-nest/google-nest-2026-06-20T182217.png
 security:
+- kind: authentication
+  name: Google Nest Smart Device Management Authentication
+  slug: google-nest-authentication
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Google Nest Domain Security
+  name: Google Nest Smart Device Management Domain Security
   slug: google-nest-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Nest Vulnerability Disclosure
+  name: Google Nest Smart Device Management Vulnerability Disclosure
   slug: google-nest-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: google-nest-control-device
+  slug: google-nest-control-device
 slug: google-nest
 tags:
 - Camera

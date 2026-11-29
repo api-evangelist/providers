@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://manage-api.ensighten.com
@@ -235,6 +239,31 @@ common:
   title: ''
   type: DataModel
   url: data-model/ensighten-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/ensighten/terms/ensighten-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ensighten-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ensighten/compliance/ensighten-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ensighten-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ensighten/eligibility/ensighten-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ensighten-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ensighten/ai-preferences/ensighten-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ensighten-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ensighten/data-license/ensighten-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ensighten-data-license.yml
 created: '2026-07-17'
 description: 'Ensighten is an enterprise tag management, data governance, and client-side website security platform. It gives digital, marketing, and privacy teams centralized control over the third-party tags, scripts, and vendor code that run on their web and mobile properties, enforcing consent and privacy rules (GDPR, CCPA) at the point of data collection. The platform combines server- and client-side tag management, malicious-script and data-leakage detection (client-side security), and consent management. Ensighten was acquired by CHEQ (CHEQ AI Technologies Ltd.) and is now delivered as part of CHEQ''s Control & Compliance / Go-to-Market Security suite; the ensighten.com domain 301-redirects to cheq.ai. This company profile was surfaced as an Insight Partners portfolio lead and enriched by the API Evangelist pipeline. Ensighten does publish a public REST contract: the Ensighten Manage API, documented as an API Blueprint at manageexternalapi.docs.apiary.io and served in production from
   manage-api.ensighten.com. It covers 66 operations across Spaces, Publish Paths, Deployments, Conditions, Data Definitions, Event Definitions, Labels, Users, Roles, SCIM 2.0 user/group provisioning, Git-enabled spaces, and TDN jobs. Authentication is either an X-API-Key API key or an OAuth 2.0 Resource Owner Password Credentials bearer token from /auth/token.'
@@ -252,18 +281,18 @@ modified: '2026-10-06'
 name: Ensighten
 nav: Providers
 network: true
-overview: 'Ensighten publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Conditions API, Data Definitions API, and 10 more. Tagged areas include Company, Cybersecurity, Tag Management, Data Governance, and Client-Side Security.
+overview: 'Ensighten publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Authentication API, Conditions API, Data Definitions API, and 10 more. Tagged areas include Company, Cybersecurity, Tag Management, Data Governance, and Client-Side Security.
 
 
   The Ensighten catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ensighten''s developer surface includes support, engineering blog, documentation, API reference, getting-started guide, changelog, and 22 more developer resources.'
+  Ensighten''s developer surface includes support, engineering blog, documentation, API reference, getting-started guide, changelog, and 27 more developer resources.'
 plans:
 - name: Ensighten Plans Pricing
   plan_count: 0
   slug: ensighten-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Ensighten Rate Limits
@@ -283,9 +312,26 @@ rules:
   slug: ensighten-rules
 score:
   band: developing
-  composite: 43.1
+  composite: 45.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.13
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -293,13 +339,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 18.6
+    contract_quality: 21.7
     developer_ergonomics: 55.4
     discoverability: 73.2
-    operational_transparency: 47.4
-  previous_composite: 43.1
+    operational_transparency: 45.2
+  previous_composite: 45.1
   provenance:
     conformance: first-party
     contracts:
@@ -314,9 +360,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

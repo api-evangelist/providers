@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -48,8 +52,8 @@ agentic_access:
   summary_line: 14 operations · 7 acting
 api_count: 2
 apis:
-- baseURL: https://app.covetool.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.covetool.com/api
+  baseurl_source: contract
   description: Attempting to make API requests without authentication will fail. API requests must be made over HTTPS. Authentication tokens are used to help identify the user attempting to make the HTTP requests. <
   name: Cove.Tool Authentication Token API
   slug: cove.tool-authentication-token-api
@@ -68,13 +72,13 @@ apis:
   description: The Profiles API from Cove.Tool — 1 operation(s) for profiles.
   name: Cove.Tool Profiles API
   slug: cove.tool-profiles-api
-- baseURL: https://app.covetool.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.covetool.com/api
+  baseurl_source: contract
   description: Update project geometry and obtain an Energy Use Intensity (EUI) breakdown of a given model.
   name: Cove.Tool Project Geometry API
   slug: cove.tool-project-geometry-api
-- baseURL: https://app.covetool.com/api/v2
-  baseurl_source: declared
+- baseURL: https://app.covetool.com/api
+  baseurl_source: contract
   description: Lists all the projects of current user and returns a list of objects with project name, runs, and its url.
   name: Cove.Tool Projects API
   slug: cove.tool-projects-api
@@ -222,6 +226,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/cove.tool/terms/cove.tool-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cove.tool-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cove.tool/eligibility/cove.tool-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cove.tool-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cove.tool/ai-preferences/cove.tool-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cove.tool-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cove.tool/data-license/cove.tool-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cove.tool-data-license.yml
 created: '2026-08-11'
 description: 'cove.tool (rebranded to "cove" in 2025) is an Atlanta, Georgia building-performance analysis platform for architects, engineers and contractors, founded in 2017 by Sandeep Ahuja, Patrick Chopson and Daniel Chopson. Its analysis.tool engine runs energy, daylight, glare, embodied carbon, water, radiation, shadow and cost-versus-performance optimization on early-stage building designs. The company publishes a public REST API — marketed as api.tool — that lets software vendors and design firms create projects, upload building geometry, select an energy code, kick off daylight and energy simulation, poll job status and retrieve EUI, sDA and ASE results without using the web application. Two OpenAPI 3.0 definitions are served from the developer portal: a three-operation v1 and a thirteen-operation v2.'
 image: https://developers.covetool.com/covetool_logo.png
@@ -302,18 +326,18 @@ modified: '2026-08-11'
 name: Cove.Tool
 nav: Providers
 network: true
-overview: 'Cove.Tool publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication Token API, Daylight Analysis API, Energy Codes API, and 4 more. Tagged areas include Company, Building Performance, Energy Modeling, Daylight Analysis, and Sustainability.
+overview: 'Cove.Tool publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authentication Token API, Daylight Analysis API, Energy Codes API, and 4 more. Tagged areas include Company, Building Performance, Energy Modeling, Daylight Analysis, and Sustainability.
 
 
   The Cove.Tool catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cove.Tool''s developer surface includes authentication, API reference, documentation, getting-started guide, support, signup flow, and 22 more developer resources.'
+  Cove.Tool''s developer surface includes authentication, API reference, documentation, getting-started guide, support, signup flow, and 26 more developer resources.'
 plans:
 - name: Cove.Tool Plans Pricing
   plan_count: 0
   slug: cove.tool-plans-pricing
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Cove.Tool Rate Limits
@@ -332,24 +356,47 @@ rules:
     warn: 1
   slug: cove.tool-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 13.2
+      score: 9.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.01
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 21.3
     contract_governance: 22.0
-    contract_quality: 60.9
+    contract_quality: 68.8
     developer_ergonomics: 56.5
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 37.5
+    discoverability: 73.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,9 +412,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

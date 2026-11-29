@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.samsara.com
@@ -916,7 +920,7 @@ modified: '2026-10-06'
 name: Samsara
 nav: Providers
 network: true
-overview: 'Samsara publishes 90 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Addresses API, Aemp API, and 87 more. Tagged areas include Asset Tracking, Connected Operations, ELD, Fleet Management, and GPS Tracking.
+overview: 'Samsara publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 90 APIs, including Activity API, Addresses API, Aemp API, and 87 more. Tagged areas include Asset Tracking, Connected Operations, ELD, Fleet Management, and GPS Tracking.
 
 
   The Samsara catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -927,7 +931,7 @@ plans:
 - name: Samsara Plans Pricing
   plan_count: 3
   slug: samsara-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Samsara Rate Limits
@@ -958,7 +962,24 @@ rules:
   slug: samsara-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.45
   coverage:
     artifact_dirs: 20
     catalog_earned: 60.0
@@ -966,15 +987,15 @@ score:
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 61.7
+    contract_quality: 74.3
     developer_ergonomics: 19.0
-    discoverability: 80.4
-    operational_transparency: 10.5
-  previous_composite: 31.8
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 34.4
   provenance:
     contracts:
       callable: 100.0
@@ -986,9 +1007,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: The Great Britain market Account Information Service (AIS) API - retrieve account details, balances, and transactions for consenting Handelsbanken UK customers. Published to the Berlin Group NextGenPS
@@ -164,6 +168,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/handelsbanken-uk-llms.txt
+- group: other
+  href: https://artifacts.apis.io/handelsbanken-uk/privacy/handelsbanken-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/handelsbanken-uk-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/handelsbanken-uk/deprecation/handelsbanken-uk-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/handelsbanken-uk-deprecation-policy.yml
 created: '2026-07-23'
 description: Handelsbanken UK (Handelsbanken plc) is the UK relationship bank of Svenska Handelsbanken AB (publ), the Swedish banking group, and operates a decentralised network of over 200 local branches serving personal and business customers across Britain. Incorporated as a wholly-owned UK subsidiary and authorised by the Prudential Regulation Authority and regulated by the FCA and PRA (Financial Services Register number 806852, authorised since 2018), it is a full-service home-market bank rather than one of the CMA9-mandated institutions. Handelsbanken meets its UK Open Banking / PSD2 obligations through the group developer portal at developer.handelsbanken.com, where its Great Britain market APIs - Account Information (AIS), Card Account Information, Payment Initiation (PIS), and Confirmation of Funds - are published to the Berlin Group NextGenPSD2 standard rather than the OBIE Read/Write standard used by the CMA9. Third-party providers enrol against the production gateway at api.handelsbanken.com
   using a PSD2 eIDAS (QWAC/QSEALC) or UK Open Banking (OBWAC) certificate, with OAuth2 client authentication, mutual-TLS, and PSD2 strong customer authentication, and can test against a sandbox before going live.
@@ -176,13 +190,24 @@ network: true
 overview: 'Handelsbanken UK is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Open Banking, Financial Services, PSD2, and Berlin Group.
 
 
-  Handelsbanken UK''s developer surface includes documentation, getting-started guide, signup flow, support, authentication, changelog, sandbox, and 15 more developer resources.'
-random_paper: 19
+  Handelsbanken UK''s developer surface includes documentation, getting-started guide, signup flow, support, authentication, changelog, sandbox, and 17 more developer resources.'
+random_paper: 15
 score:
   band: thin
-  composite: 36.1
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 20.4
+      score: 29.9
+      weight: 0.15
+    base: 33.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.91
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -190,12 +215,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 61.9
     discoverability: 78.6
-    operational_transparency: 23.7
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -204,7 +229,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 36.1
+  previous_composite: 34.9
   provenance:
     conformance: first-party
   regulatory:
@@ -220,9 +245,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -231,11 +256,11 @@ score:
 screenshot: https://apis.io/screenshots/handelsbanken-uk/handelsbanken-uk-2026-07-25T220612.png
 security:
 - kind: authentication
-  name: Handelsbanken Uk Authentication
+  name: Handelsbanken UK Authentication
   slug: handelsbanken-uk-authentication
   summary_line: oauth2/mutualTLS · 4 schemes
 - kind: domain-security
-  name: Handelsbanken Uk Domain Security
+  name: Handelsbanken UK Domain Security
   slug: handelsbanken-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: handelsbanken-uk

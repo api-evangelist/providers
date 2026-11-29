@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -24,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 41.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Omniyond Com Agentic Access
+  name: omniyond-com Agentic Access
   operation_count: 30
   slug: omniyond-com-agentic-access
   summary_line: 30 operations · 20 acting
@@ -66,7 +71,7 @@ apis:
   description: Standalone paid utility endpoints.
   name: omniyond-com Utility API
   slug: omniyond-com-utility-api
-artifact_total: 17
+artifact_total: 18
 common:
 - group: agent
   href: https://artifacts.apis.io/omniyond-com/agentic-access/omniyond-com-agentic-access.yml
@@ -172,8 +177,41 @@ common:
   title: ''
   type: TermsOfService
   url: https://omniyond.com/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/omniyond-com/terms/omniyond-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/omniyond-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/omniyond-com/privacy/omniyond-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/omniyond-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/omniyond-com/eligibility/omniyond-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/omniyond-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/omniyond-com/ai-preferences/omniyond-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/omniyond-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/omniyond-com/data-license/omniyond-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/omniyond-com-data-license.yml
 created: '2026-10-30'
 description: Omniyond provides a pay‑per‑use API toolbox for AI builders, allowing scheduling of any HTTP call with granular pricing, a single API key, and built‑in retries. Users can create accounts, obtain API keys, and run scheduled jobs via a simple dashboard. The platform offers tools like a cron‑expression generator, MCP integration, and transparent pricing starting at $0.01 per run. It targets developers needing reliable, on‑demand API execution without managing infrastructure.
+finops:
+- has_sources: true
+  method: derived
+  name: omniyond-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: omniyond-com-finops
+  template: false
 image: https://omniyond.com/images/preview-1.png
 json_schemas:
 - name: CancelResult
@@ -208,18 +246,18 @@ modified: '2026-10-30'
 name: omniyond-com
 nav: Providers
 network: true
-overview: 'omniyond-com publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: MCP API, Scheduler API, and Utility API. Tagged areas include Artificial Intelligence, Pay-Per-Use, Scheduling, and Automation.
+overview: 'omniyond-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: MCP API, Scheduler API, and Utility API. Tagged areas include Artificial Intelligence, Pay-per-use, Scheduling, and Automation.
 
 
   The omniyond-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  omniyond-com''s developer surface includes API reference, authentication, engineering blog, and 19 more developer resources.'
+  omniyond-com''s developer surface includes API reference, authentication, engineering blog, and 24 more developer resources.'
 plans:
-- name: Omniyond Com Plans Pricing
+- name: omniyond-com Plans Pricing
   plan_count: 4
   slug: omniyond-com-plans-pricing
-random_paper: 17
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -235,23 +273,46 @@ rules:
   slug: omniyond-com-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.01
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 69.8
+    artifact_dirs: 35
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 1.3
   facets:
-    access_clarity: 48.7
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 64.5
-    developer_ergonomics: 23.1
-    discoverability: 56.7
+    contract_quality: 74.4
+    developer_ergonomics: 27.9
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 45.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -267,22 +328,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/omniyond-com/omniyond-com-2026-11-03T140540.png
 security:
 - kind: authentication
-  name: Omniyond Com Authentication
+  name: omniyond-com Authentication
   slug: omniyond-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Omniyond Com Domain Security
+  name: omniyond-com Domain Security
   slug: omniyond-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1
@@ -292,7 +352,7 @@ skills:
 slug: omniyond-com
 tags:
 - Artificial Intelligence
-- Pay-Per-Use
+- Pay-per-use
 - Scheduling
 - Automation
 website: https://omniyond.com/

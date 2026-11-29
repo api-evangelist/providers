@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 2
@@ -56,31 +60,124 @@ apis:
   baseurl_source: declared
   description: Create and manage meeting rooms.
   name: Dyte Meetings API
+  phrasing_intents:
+  - id: listMeetings
+    intent: List meetings
+    question: Which meetings exist in my organization?
+  - id: createMeeting
+    intent: Create a meeting
+    question: How do I create a new meeting room?
+  - id: getMeeting
+    intent: Get a meeting
+    question: What are the details of a specific meeting?
+  - id: updateMeeting
+    intent: Update a meeting
+    question: Can I rename an existing meeting?
+  phrasing_ops: 4
   slug: dyte-meetings-api
 - baseURL: https://api.dyte.io/v2
   baseurl_source: declared
   description: Add participants and issue/refresh their SDK auth tokens.
   name: Dyte Participants API
+  phrasing_intents:
+  - id: listParticipants
+    intent: List participants in a meeting
+    question: Who is in a particular meeting?
+  - id: addParticipant
+    intent: Add a participant to a meeting
+    question: How do I invite a new person into a meeting?
+  - id: getParticipant
+    intent: Get a meeting participant
+    question: What are the details of one participant in a meeting?
+  - id: updateParticipant
+    intent: Edit a meeting participant
+    question: Can I change a participant's name or picture in a meeting?
+  - id: deleteParticipant
+    intent: Remove a participant from a meeting
+    question: How do I kick someone out of a meeting?
+  - id: regenerateParticipantToken
+    intent: Issue a fresh auth token for a participant
+    question: How do I give an existing participant a new auth token?
+  phrasing_ops: 6
   slug: dyte-participants-api
 - baseURL: https://api.dyte.io/v2
   baseurl_source: declared
   description: Start, stop, and fetch meeting recordings.
   name: Dyte Recordings API
+  phrasing_intents:
+  - id: listRecordings
+    intent: List recordings
+    question: Which recordings have been saved for my meetings?
+  - id: startRecording
+    intent: Start recording a meeting
+    question: How do I start recording a meeting?
+  - id: getRecording
+    intent: Get a recording
+    question: What are the details of a specific recording?
+  - id: updateRecording
+    intent: Stop or update a recording
+    question: How do I stop a recording that is in progress?
+  - id: getActiveRecording
+    intent: Get a meeting's active recording
+    question: Is a meeting currently being recorded?
+  phrasing_ops: 5
   slug: dyte-recordings-api
 - baseURL: https://api.dyte.io/v2
   baseurl_source: declared
   description: Query completed and active sessions.
   name: Dyte Sessions API
+  phrasing_intents:
+  - id: listSessions
+    intent: List completed sessions
+    question: Which meetings have ended in my organization?
+  - id: getSession
+    intent: Get a completed session
+    question: What happened in a specific ended meeting?
+  - id: listSessionParticipants
+    intent: List participants of a session
+    question: Who joined a particular ended meeting?
+  - id: getActiveSession
+    intent: Get the active session of a meeting
+    question: What is the active session for a meeting that is still running?
+  phrasing_ops: 4
   slug: dyte-sessions-api
 - baseURL: https://api.dyte.io/v2
   baseurl_source: declared
   description: Manage webhook event subscriptions.
   name: Dyte Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured for my organization?
+  - id: createWebhook
+    intent: Add a webhook
+    question: How do I get notified when a meeting starts or ends?
+  - id: updateWebhook
+    intent: Edit a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving events?
+  phrasing_ops: 4
   slug: dyte-webhooks-api
 - baseURL: https://api.dyte.io/v2
   baseurl_source: declared
   description: Manage livestreams for a meeting.
   name: Dyte Live Streams API
+  phrasing_intents:
+  - id: listLivestreams
+    intent: List livestreams for a meeting
+    question: Which livestreams have been started for a meeting?
+  - id: startLivestream
+    intent: Start livestreaming a meeting
+    question: How do I start streaming a meeting to a livestream platform?
+  - id: getActiveLivestream
+    intent: Get the active livestream of a meeting
+    question: Is a meeting currently being livestreamed?
+  - id: stopLivestream
+    intent: Stop the active livestream
+    question: How do I stop a livestream that is already running?
+  phrasing_ops: 4
   slug: dyte-live-streams-api
 artifact_total: 20
 collections:
@@ -106,6 +203,11 @@ collections:
   name: Dyte v2 REST API
   slug: open-dyte
 common:
+- group: other
+  href: https://artifacts.apis.io/dyte/capabilities/dyte-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dyte-capability-edges.yml
 - group: other
   title: ''
   type: ParentCompany
@@ -172,18 +274,18 @@ modified: '2026-06-20'
 name: Dyte
 nav: Providers
 network: true
-overview: 'Dyte publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Meetings API, Participants API, Recordings API, and 3 more. Tagged areas include Video, Voice, Real-Time, WebRTC, and SDK.
+overview: 'Dyte publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Meetings API, Participants API, Recordings API, and 3 more. Tagged areas include Video, Voice, Real-Time, WebRTC, and SDK.
 
 
   The Dyte catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dyte''s developer surface includes authentication, documentation, and 9 more developer resources.'
+  Dyte''s developer surface includes authentication, documentation, and 10 more developer resources.'
 plans:
 - name: Dyte Plans Pricing
   plan_count: 3
   slug: dyte-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Dyte Rate Limits
@@ -203,9 +305,26 @@ rules:
   slug: dyte-rules
 score:
   band: thin
-  composite: 28.4
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.67
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -213,13 +332,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 49.7
+    contract_quality: 54.9
     developer_ergonomics: 29.8
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 28.4
+    operational_transparency: 11.9
+  previous_composite: 28.7
   provenance:
     agentic_access: derived
     contracts:
@@ -232,9 +351,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

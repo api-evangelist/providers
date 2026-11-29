@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - baseURL: https://datastore.agribus-connect.net
@@ -118,6 +122,7 @@ apis:
   slug: agriinfodesign-soracomv1-api
 - baseURL: https://datastore.agribus-connect.net
   baseurl_source: declared
+  conformant_ops: 1
   description: V 1 Stripe Controller
   name: Agri Info Design Stripe V1 API
   slug: agriinfodesign-stripev1-api
@@ -293,6 +298,7 @@ apis:
   slug: agriinfodesign-search-v1-api
 - baseURL: https://datastore.agribus-connect.net
   baseurl_source: declared
+  conformant_ops: 1
   description: V 1 System Controller
   name: Agri Info Design System V1 API
   slug: agriinfodesign-system-v1-api
@@ -457,12 +463,17 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/agriinfodesign/privacy/agriinfodesign-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agriinfodesign-privacy-policy.yml
 created: '2026-09-12'
 description: Agri Info Design, Ltd. (株式会社農業情報設計社) is a Japanese agricultural-technology company founded 21 April 2014 in Obihiro, Hokkaido, building precision-farming guidance for tractors and other agricultural machinery. Its AgriBus product line pairs the AgriBus-NAVI Android GPS/GNSS guidance app (100,000+ downloads worldwide) with AgriBus-GMiniR and AgriBus-G2 RTK-GNSS receivers, the AgriBus-AutoSteer automatic steering package, and AgriBus-Web, a browser console for field boundaries, reference lines, work-record history, elevation maps and RTK base-station management. The company also sells ISOBUS / ISO 11783 / AG-PORT consulting. Its cloud platform is a set of Spring Boot microservices on agribus-connect.net, each of which publishes a machine-readable OpenAPI/Swagger contract anonymously, including an implementation of Japan's NARO-led 農機オープンAPI (Agricultural Machinery Open API) device and location surface.
 finops:
 - has_sources: true
   method: derived
-  name: Agriinfodesign Finops
+  name: Agri Info Design Finops
   primary_unit: ''
   service_category: ''
   slug: agriinfodesign-finops
@@ -477,24 +488,24 @@ modified: '2026-10-06'
 name: Agri Info Design
 nav: Providers
 network: true
-overview: 'Agri Info Design publishes 53 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agricultural API O Auth API, Caster V1 API, Caster V2 API, and 50 more. Tagged areas include Agriculture, AgTech, Precision Agriculture, GNSS, and GPS.
+overview: 'Agri Info Design publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 53 APIs, including Agricultural API O Auth API, Caster V1 API, Caster V2 API, and 50 more. Tagged areas include Agriculture, AgTech, Precision Agriculture, GNSS, and GPS.
 
 
   The Agri Info Design catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agri Info Design''s developer surface includes support, engineering blog, pricing, authentication, and 27 more developer resources.'
+  Agri Info Design''s developer surface includes support, engineering blog, pricing, authentication, and 28 more developer resources.'
 plans:
-- name: Agriinfodesign Plans Pricing
+- name: Agri Info Design Plans Pricing
   plan_count: 4
   slug: agriinfodesign-plans-pricing
-- name: Agriinfodesign Price Estimates
+- name: Agri Info Design Price Estimates
   plan_count: 0
   slug: agriinfodesign-price-estimates
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Agriinfodesign Rate Limits
+  name: Agri Info Design Rate Limits
   slug: agriinfodesign-rate-limits
 rules:
 - authorship: generated
@@ -510,28 +521,45 @@ rules:
     warn: 15
   slug: agriinfodesign-rules
 scopes:
-- name: Agriinfodesign Scopes
+- name: Agri Info Design Scopes
   scope_count: 14
   slug: agriinfodesign-scopes
   summary_line: 14 scopes
 score:
   band: developing
-  composite: 43.3
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.08
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 47.1
+    contract_quality: 51.4
     developer_ergonomics: 20.8
     discoverability: 71.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -539,7 +567,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 42.8
+  previous_composite: 43.1
   provenance:
     conformance: first-party
     contracts:
@@ -554,9 +582,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -564,11 +592,11 @@ score:
 screenshot: https://apis.io/screenshots/agriinfodesign/agriinfodesign-2026-10-11T093150.png
 security:
 - kind: authentication
-  name: Agriinfodesign Authentication
+  name: Agri Info Design Authentication
   slug: agriinfodesign-authentication
   summary_line: http/apiKey · 2 schemes
 - kind: domain-security
-  name: Agriinfodesign Domain Security
+  name: Agri Info Design Domain Security
   slug: agriinfodesign-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

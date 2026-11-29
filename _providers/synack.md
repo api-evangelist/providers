@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,46 +38,47 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 75
+- acting_count: 76
   human_in_the_loop: 1
   name: Synack Agentic Access
-  operation_count: 143
+  operation_count: 144
   slug: synack-agentic-access
-  summary_line: 143 operations · 75 acting · 1 human-in-the-loop
+  summary_line: 144 operations · 76 acting · 1 human-in-the-loop
 api_count: 9
 apis:
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/assessment
+  baseurl_source: contract
   description: Users assigned to an Assessment Group, with their roles.
   name: Synack Assessment Groups API
   slug: synack-assessment-groups-api
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/assessment
+  baseurl_source: contract
   description: Lifecycle state transitions for an individual assessment.
   name: Synack Assessment Lifecycle API
   slug: synack-assessment-lifecycle-api
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/asset
+  baseurl_source: contract
   description: Assets are associated with listings.
   name: Synack Assessments API
   slug: synack-assessments-api
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/asset
+  baseurl_source: contract
   description: Relationships between assets.
   name: Synack Asset Relationships API
   slug: synack-asset-relationships-api
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/streaming
+  baseurl_source: contract
   description: The assetproviders API from Synack — 1 operation(s) for assetproviders.
   name: Synack Assetproviders API
   slug: synack-assetproviders-api
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/asset
+  baseurl_source: contract
   description: Assets managed by Synack.
   name: Synack Assets API
   slug: synack-assets-api
@@ -83,28 +87,28 @@ apis:
   description: Operations related to comments
   name: Synack Comments API
   slug: synack-comments-api
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/asset
+  baseurl_source: contract
   description: Credentials are restricted to authorized users.
   name: Synack Credentials API
   slug: synack-credentials-api
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/asset
+  baseurl_source: contract
   description: The external-relationships API from Synack — 2 operation(s) for external-relationships.
   name: Synack External Relationships API
   slug: synack-external-relationships-api
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/streaming
+  baseurl_source: contract
   description: The health API from Synack — 1 operation(s) for health.
   name: Synack Health API
   slug: synack-health-api
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/asset
+  baseurl_source: contract
   description: Host assets.
   name: Synack Hosts API
   slug: synack-hosts-api
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/tasks
+  baseurl_source: contract
   description: Access mission information.
   name: Synack Missions API
   slug: synack-missions-api
@@ -113,8 +117,8 @@ apis:
   description: Operations related to patch verifications
   name: Synack Patch Verifications API
   slug: synack-patch-verifications-api
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/asset-discovery
+  baseurl_source: contract
   description: Collections of seeds associated with a listing.
   name: Synack Seeds API
   slug: synack-seeds-api
@@ -123,8 +127,8 @@ apis:
   description: Operations related to suspected vulnerabilities
   name: Synack Suspected Vulnerabilities API
   slug: synack-suspected-vulnerabilities-api
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/asset-discovery
+  baseurl_source: contract
   description: Tags applied to seeds and seed groups.
   name: Synack Tags API
   slug: synack-tags-api
@@ -148,13 +152,13 @@ apis:
   description: Operations related to vulnerability statuses
   name: Synack Vulnerability Statuses API
   slug: synack-vulnerability-statuses-api
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/asset
+  baseurl_source: contract
   description: Mobile application assets.
   name: Synack Mobile Apps API
   slug: synack-mobile-apps-api
-- baseURL: https://api.synack.com
-  baseurl_source: declared
+- baseURL: https://client.synack.com/api/asset
+  baseurl_source: contract
   description: Web application assets.
   name: Synack Web Apps API
   slug: synack-web-apps-api
@@ -399,6 +403,36 @@ common:
   title: ''
   type: Website
   url: https://www.synack.com/
+- group: commercial
+  href: https://artifacts.apis.io/synack/terms/synack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/synack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/synack/privacy/synack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/synack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/synack/compliance/synack-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/synack-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/synack/eligibility/synack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/synack-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/synack/ai-preferences/synack-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/synack-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/synack/data-license/synack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/synack-data-license.yml
 created: '2026-07-17'
 description: Synack is a crowdsourced security testing platform that pairs the Synack Red Team — a global community of vetted security researchers — with AI-enabled attack-surface discovery to deliver continuous penetration testing, vulnerability management, and compliance-grade assessments. The Synack Enterprise API exposes assessments, assets, asset discovery (seed groups and seeds), vulnerabilities and suspected vulnerabilities, missions and campaigns, tagging, tests, users, and streaming analytics across nine REST services, secured with OAuth2 scopes and JWT bearer tokens.
 finops:
@@ -415,18 +449,18 @@ modified: '2026-10-06'
 name: Synack
 nav: Providers
 network: true
-overview: 'Synack publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assessment Groups API, Assessment Lifecycle API, Assessments API, and 19 more. Tagged areas include Company, Security, Penetration Testing, Vulnerability Management, and Attack Surface Management.
+overview: 'Synack publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Assessment Groups API, Assessment Lifecycle API, Assessments API, and 19 more. Tagged areas include Company, Security, Penetration Testing, Vulnerability Management, and Attack Surface Management.
 
 
   The Synack catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Synack''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Synack''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, pricing, signup flow, and 33 more developer resources.'
 plans:
 - name: Synack Plans Pricing
   plan_count: 4
   slug: synack-plans-pricing
-random_paper: 1
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -447,23 +481,46 @@ scopes:
   summary_line: 21 scopes · implicit
 score:
   band: strong
-  composite: 61.1
+  composite: 62.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 58.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.92
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 59.9
+    contract_quality: 65.4
     developer_ergonomics: 58.9
     discoverability: 78.6
-    operational_transparency: 13.2
-  previous_composite: 60.1
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -480,8 +537,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

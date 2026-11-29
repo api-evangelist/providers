@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Official remote MCP server (streamable HTTP, JSON-RPC 2.0, MCP 2025-06-18, serverInfo renoolab-mcp 1.4.0) exposing four French-language tools over the marketplace: rechercher_artisans (one trade withi'
@@ -243,13 +247,33 @@ common:
   title: ''
   type: NoticeAndAction
   url: https://renoolab.fr/cgu/
+- group: commercial
+  href: https://artifacts.apis.io/renoolab-fr/terms/renoolab-fr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/renoolab-fr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/renoolab-fr/privacy/renoolab-fr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/renoolab-fr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/renoolab-fr/eligibility/renoolab-fr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/renoolab-fr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/renoolab-fr/ai-preferences/renoolab-fr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/renoolab-fr-ai-preferences.yml
 created: '2026-09-19'
 description: 'RenooLab ("le réseau social de la rénovation") is a French marketplace, published by Marseille-based sole trader Mehdi Boukenouche, that connects homeowners with building tradespeople across 19 trades - free for both sides, no commission on jobs, no lead reselling; tradespeople can buy optional in-app Pro/Premium visibility. Its developer surface is agent-native rather than REST: an official remote MCP server at https://mcp.renoolab.fr/mcp (streamable HTTP, protocol 2025-06-18, four tools - two anonymous read-only searches by trade/city or multi-trade project, two OAuth 2.1-gated writes for moderated contact requests and inactive profile creation, with dynamic client registration and PKCE; on the MCP Registry as fr.renoolab/mcp v1.4.0 and in the ChatGPT app directory), a read-only A2A 1.0 agent at https://a2a.renoolab.fr/a2a with its card at /.well-known/agent-card.json, ten provider-published Agent Skills discoverable at /.well-known/agent-skills/index.json, an ARD / ai-catalog
   federation manifest, WebMCP tools registered in-page via document.modelContext, and an llms.txt. No OpenAPI, SDK or REST reference is published; the tools/list contract is the machine-readable core. Deployment is national with the PACA region first.'
 finops:
 - has_sources: true
   method: derived
-  name: Renoolab Fr Finops
+  name: RenooLab Finops
   primary_unit: ''
   service_category: ''
   slug: renoolab-fr-finops
@@ -267,39 +291,50 @@ network: true
 overview: 'RenooLab is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Home Services, Construction, Building Trades, Renovation, and Marketplace.
 
 
-  RenooLab''s developer surface includes pricing, documentation, engineering blog, support, legal docs, signup flow, authentication, and 35 more developer resources.'
+  RenooLab''s developer surface includes pricing, documentation, engineering blog, support, legal docs, signup flow, authentication, and 39 more developer resources.'
 plans:
-- name: Renoolab Fr Plans Pricing
+- name: RenooLab Plans Pricing
   plan_count: 1
   slug: renoolab-fr-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 3
-  name: Renoolab Fr Rate Limits
+  name: RenooLab Rate Limits
   slug: renoolab-fr-rate-limits
 scopes:
-- name: Renoolab Fr Scopes
+- name: RenooLab Scopes
   scope_count: 0
   slug: renoolab-fr-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.9
+  band: developing
+  composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.12
+      facet: regulatory
+      mean: 15.1
+      score: 55.9
+      weight: 0.15
+    base: 37.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.57
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 27.4
+    developer_ergonomics: 35.7
     discoverability: 75.0
-    operational_transparency: 57.9
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -308,7 +343,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 44.3
+  previous_composite: 43.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -318,10 +353,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 52.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 55.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -329,15 +364,15 @@ score:
 screenshot: https://apis.io/screenshots/renoolab-fr/renoolab-fr-2026-10-11T125132.png
 security:
 - kind: authentication
-  name: Renoolab Fr Authentication
+  name: RenooLab Authentication
   slug: renoolab-fr-authentication
   summary_line: none/oauth2 · 2 schemes
 - kind: domain-security
-  name: Renoolab Fr Domain Security
+  name: RenooLab Domain Security
   slug: renoolab-fr-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Renoolab Fr Vulnerability Disclosure
+  name: RenooLab Vulnerability Disclosure
   slug: renoolab-fr-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 10

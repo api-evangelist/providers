@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -107,6 +111,11 @@ common:
   title: ''
   type: FinOps
   url: finops/circor-international-finops.yml
+- group: other
+  href: https://artifacts.apis.io/circor-international/privacy/circor-international-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/circor-international-privacy-policy.yml
 coverage:
   checked: '2026-09-19'
   detail: 'CIRCOR builds pumps and valves, not software: www.circor.com is a Drupal brochure site whose whole navigation is products, brands, careers and newsroom, its only app (CIRCORSmart, for IMO pump maintenance) is a closed mobile/desktop client with no published interface, and the api.circor.com and developer.circor.com hosts this profile carried since 2026-04-19 are NXDOMAIN placeholders that were never real.'
@@ -130,7 +139,7 @@ description: 'CIRCOR International is a flow-control manufacturer headquartered 
 finops:
 - has_sources: true
   method: generated
-  name: Circor International Finops
+  name: CIRCOR International Finops
   primary_unit: ''
   service_category: Industrial / Flow Control
   slug: circor-international-finops
@@ -144,34 +153,45 @@ network: true
 overview: 'CIRCOR International is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Flow Control, Industrial, Energy, Aerospace and Defense, and Manufacturing.
 
 
-  CIRCOR International''s developer surface includes pricing, support, YouTube channel, and 12 more developer resources.'
+  CIRCOR International''s developer surface includes pricing, support, YouTube channel, and 13 more developer resources.'
 plans:
-- name: Circor International Plans Pricing
+- name: CIRCOR International Plans Pricing
   plan_count: 1
   slug: circor-international-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Circor International Rate Limits
+  name: CIRCOR International Rate Limits
   slug: circor-international-rate-limits
 score:
   band: emerging
-  composite: 15.3
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.48
+      facet: regulatory
+      mean: 13.2
+      score: 3.3
+      weight: 0.15
+    base: 16.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.79
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 43.0
     catalog_earned_first_party: 16.0
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 50.0
-    operational_transparency: 21.1
+    discoverability: 51.8
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -179,15 +199,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.4
+  previous_composite: 14.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 8.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -196,7 +217,7 @@ score:
 screenshot: https://apis.io/screenshots/circor-international/circor-international-2026-06-20T174351.png
 security:
 - kind: domain-security
-  name: Circor International Domain Security
+  name: CIRCOR International Domain Security
   slug: circor-international-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: circor-international

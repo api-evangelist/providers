@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -110,6 +114,26 @@ common:
   title: ''
   type: WellKnown
   url: well-known/defense-unicorns-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/defense-unicorns/terms/defense-unicorns-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/defense-unicorns-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/defense-unicorns/privacy/defense-unicorns-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/defense-unicorns-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/defense-unicorns/eligibility/defense-unicorns-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/defense-unicorns-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/defense-unicorns/data-license/defense-unicorns-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/defense-unicorns-data-license.yml
 created: '2026-07-17'
 description: Defense Unicorns is a defense-technology company that makes running modern software on military systems easy — from cloud to edge, satellites to submarines. Its UDS (Unicorn Delivery Service) platform is a secure-by-default, airgap-native software delivery stack built on Kubernetes and Zarf, bundling Istio, Keycloak, Authservice, Prometheus/Grafana, Vector/Loki, Falco and the Pepr policy engine. The company ships its developer surface as open-source CLIs and libraries — the UDS CLI, Pepr, Lula (compliance-as-code / OSCAL), and the Maru task runner — rather than a hosted REST API. Offerings span UDS Core, UDS Fleet, UDS Enterprise, software factories, compliance automation, and forward-deployed engineering. Backed by Sapphire Ventures.
 image: https://avatars.githubusercontent.com/u/87975021?v=4
@@ -121,13 +145,24 @@ network: true
 overview: 'Defense Unicorns is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Infrastructure, DevSecOps, Kubernetes, and Defense.
 
 
-  Defense Unicorns'' developer surface includes documentation, getting-started guide, engineering blog, support, pricing, CLI, and 10 more developer resources.'
-random_paper: 0
+  Defense Unicorns'' developer surface includes documentation, getting-started guide, engineering blog, support, pricing, CLI, and 14 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 20.1
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 21.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.83
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -135,21 +170,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 20.1
+    operational_transparency: 4.8
+  previous_composite: 20.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

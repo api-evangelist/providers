@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The external Operator Rounds (mRounds) REST API on the Innovapptive Connected Business Operations host. It lets a tenant programmatically list published round plans, read a specific round plan with it
@@ -185,6 +189,21 @@ common:
   title: ''
   type: Packages
   url: packages/innovapptive-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/innovapptive/terms/innovapptive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/innovapptive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/innovapptive/privacy/innovapptive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/innovapptive-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/innovapptive/eligibility/innovapptive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/innovapptive-eligibility.yml
 created: '2026-08-04'
 description: 'Innovapptive is a Houston-headquartered industrial software company whose AI-first Connected Worker Platform (CWP) digitizes frontline work across maintenance, operations, warehouse, EHS and continuous-improvement processes for asset-intensive industries — oil and gas, chemicals, mining and metals, power generation and manufacturing. The platform is built around deep, bi-directional integration with systems of record (SAP ECC and S/4HANA, IBM Maximo, Oracle, Infor, PI and SCADA) through its no-code Integration Manager and RACE configuration engine, and ships as product suites including mWorkOrder, mInventory, mRounds / Operator Rounds, iMaintenance, iPermits, mAssetTag and Digital Work Instructions. Its public developer surface is narrow: a documented external Operator Rounds REST API on the CBO (Connected Business Operations) host, secured with tenant-scoped API keys, plus a large Oxygen-published documentation estate at docs.innovapptive.com covering every dated release train.'
 image: https://www.innovapptive.com/hubfs/innovapptive-logo.svg
@@ -196,13 +215,24 @@ network: true
 overview: 'Innovapptive is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Connected Worker, Industrial, Enterprise Asset Management, and Maintenance.
 
 
-  Innovapptive''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, training material, and 25 more developer resources.'
-random_paper: 19
+  Innovapptive''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, training material, and 28 more developer resources.'
+random_paper: 15
 score:
   band: thin
   composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    base: 30.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.17
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -210,12 +240,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 73.2
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -231,9 +261,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

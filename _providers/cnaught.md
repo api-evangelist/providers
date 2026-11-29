@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: verified
+    idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.cnaught.com
@@ -186,12 +190,27 @@ common:
   title: ''
   type: Support
   url: https://www.cnaught.com/contact-sales
+- group: commercial
+  href: https://artifacts.apis.io/cnaught/terms/cnaught-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cnaught-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cnaught/privacy/cnaught-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cnaught-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cnaught/eligibility/cnaught-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cnaught-eligibility.yml
 created: '2026-10-09'
 description: CNaught provides a science‑backed platform that helps businesses purchase, manage and retire high‑integrity carbon credits. Their API enables integration of carbon‑credit portfolios, access to Energy Attribute Certificates, and tools for emissions calculations, aiming to simplify climate impact for companies of any size.
 finops:
 - has_sources: true
   method: derived
-  name: Cnaught Finops
+  name: CNaught Finops
   primary_unit: ''
   service_category: ''
   slug: cnaught-finops
@@ -232,12 +251,12 @@ overview: 'CNaught is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The CNaught catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CNaught''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 21 more developer resources.'
+  CNaught''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 24 more developer resources.'
 plans:
-- name: Cnaught Plans Pricing
+- name: CNaught Plans Pricing
   plan_count: 3
   slug: cnaught-plans-pricing
-random_paper: 2
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -252,24 +271,41 @@ rules:
     warn: 1
   slug: cnaught-rules
 score:
-  band: thin
-  composite: 34.9
+  band: developing
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.42
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 23.8
-    developer_ergonomics: 36.9
+    contract_quality: 27.0
+    developer_ergonomics: 54.8
     discoverability: 69.6
-    operational_transparency: 18.4
-  previous_composite: 44.6
+    operational_transparency: 38.1
+  previous_composite: 44.4
   provenance:
     conformance: derived
     contracts:
@@ -283,21 +319,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/cnaught/cnaught-2026-11-03T124634.png
 security:
 - kind: authentication
-  name: Cnaught Authentication
+  name: CNaught Authentication
   slug: cnaught-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Cnaught Domain Security
+  name: CNaught Domain Security
   slug: cnaught-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cnaught

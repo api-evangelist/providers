@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 15
 apis:
 - description: Charge one-off or recurring purchases directly to a verified end user's BT or EE mobile bill or pre-pay credit, enabling carrier-billed payments without re-collecting card or bank credentials.
@@ -217,10 +221,21 @@ overview: 'BT Group is listed with 15 APIs on the [APIs.io](https://apis.io/) ne
 
 
   BT Group''s developer surface includes documentation, signup flow, GitHub presence, YouTube channel, and 25 more developer resources.'
-random_paper: 2
+random_paper: 6
 score:
   band: minimal
-  composite: 10.1
+  composite: 10.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.4
+      score: 10.0
+      weight: 0.15
+    base: 12.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.75
   coverage:
     artifact_dirs: 5
     catalog_earned: 35.0
@@ -230,12 +245,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
-    discoverability: 63.4
-    operational_transparency: 15.8
+    discoverability: 64.3
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -244,15 +259,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 10.1
+  previous_composite: 10.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
     score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -261,11 +277,11 @@ score:
 screenshot: https://apis.io/screenshots/bt-com/bt-com-2026-06-20T173734.png
 security:
 - kind: domain-security
-  name: Bt Com Domain Security
+  name: BT Group Domain Security
   slug: bt-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Bt Com Vulnerability Disclosure
+  name: BT Group Vulnerability Disclosure
   slug: bt-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: bt-com

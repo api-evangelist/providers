@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Porsche ID API Portal is where Porsche AG publishes and manages the APIs that integrate Porsche ID, its customer identity platform. It is not a public API programme: the portal''s own FAQ states "W'
@@ -172,6 +176,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://developer.porsche.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/porsche/terms/porsche-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/porsche-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/porsche/privacy/porsche-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/porsche-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/porsche/eligibility/porsche-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/porsche-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/porsche/ai-preferences/porsche-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/porsche-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/porsche/data-license/porsche-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/porsche-data-license.yml
 created: '2025-02-25'
 description: Porsche is a luxury car manufacturer known for producing high-performance sports cars, sedans, and SUVs. Founded in 1931 by Ferdinand Porsche, the brand has a long history of engineering excellence and precision craftsmanship. Porsche vehicles are renowned for their sleek design, exceptional handling, and powerful engines, making them a favorite among driving enthusiasts around the world.
 finops:
@@ -195,12 +224,12 @@ network: true
 overview: 'Porsche is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Automobiles, Cars, Vehicles, Automotive, and Connected Vehicles.
 
 
-  Porsche''s developer surface includes developer portal, authentication, changelog, documentation, support, and 22 more developer resources.'
+  Porsche''s developer surface includes developer portal, authentication, changelog, documentation, support, and 27 more developer resources.'
 plans:
 - name: Porsche Plans Pricing
   plan_count: 0
   slug: porsche-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Porsche Rate Limits
@@ -212,9 +241,20 @@ scopes:
   summary_line: 14 scopes
 score:
   band: thin
-  composite: 30.0
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 29.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.05
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -222,12 +262,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 42.9
-    discoverability: 64.3
-    operational_transparency: 36.8
+    discoverability: 75.0
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -236,7 +276,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 30.0
+  previous_composite: 33.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -247,8 +287,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

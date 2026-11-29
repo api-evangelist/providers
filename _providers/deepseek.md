@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Deepseek Agentic Access
+  name: DeepSeek Agentic Access
   operation_count: 4
   slug: deepseek-agentic-access
   summary_line: 4 operations · 2 acting
@@ -52,21 +56,41 @@ apis:
   baseurl_source: declared
   description: The Completions API from DeepSeek — 1 operation(s) for completions.
   name: DeepSeek Completions API
+  phrasing_intents:
+  - id: createFIMCompletion
+    intent: Fill in the middle of a prompt
+    question: How do I get a model to fill in the middle of a prompt?
+  phrasing_ops: 1
   slug: deepseek-completions-api
 - baseURL: https://api.deepseek.com
   baseurl_source: declared
   description: The Models API from DeepSeek — 1 operation(s) for models.
   name: DeepSeek Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List available models
+    question: Which models are currently available to me?
+  phrasing_ops: 1
   slug: deepseek-models-api
 - baseURL: https://api.deepseek.com
   baseurl_source: declared
   description: The User API from DeepSeek — 1 operation(s) for user.
   name: DeepSeek User API
+  phrasing_intents:
+  - id: getUserBalance
+    intent: Get my current balance
+    question: How many API calls are left on my current balance?
+  phrasing_ops: 1
   slug: deepseek-user-api
 - baseURL: https://api.deepseek.com
   baseurl_source: declared
   description: The Chat Completions API from DeepSeek — 1 operation(s) for chat completions.
   name: DeepSeek Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Get a model response to a chat conversation
+    question: How do I get a model reply to a chat I'm sending?
+  phrasing_ops: 1
   slug: deepseek-chat-completions-api
 artifact_total: 25
 asyncapis:
@@ -200,7 +224,7 @@ description: DeepSeek is an artificial intelligence company that provides advanc
 finops:
 - has_sources: true
   method: generated
-  name: Deepseek Finops
+  name: DeepSeek Finops
   primary_unit: token
   service_category: AI Infrastructure
   slug: deepseek-finops
@@ -224,13 +248,13 @@ overview: 'DeepSeek publishes 4 API contracts indexed on the [APIs.io](https://a
 
   DeepSeek''s developer surface includes engineering blog, authentication, documentation, pricing, FAQ, changelog, and 16 more developer resources.'
 plans:
-- name: Deepseek Plans Pricing
+- name: DeepSeek Plans Pricing
   plan_count: 2
   slug: deepseek-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 2
-  name: Deepseek Rate Limits
+  name: DeepSeek Rate Limits
   slug: deepseek-rate-limits
 rules:
 - authorship: generated
@@ -295,23 +319,40 @@ rules:
   slug: deepseek-user-balance-api-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 41.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.67
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 63.3
     catalog_earned_first_party: 0.0
     catalog_gap: 51.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 36.2
     contract_governance: 25.0
-    contract_quality: 57.2
+    contract_quality: 59.0
     developer_ergonomics: 23.8
     discoverability: 71.4
-    operational_transparency: 39.5
-  previous_composite: 41.2
+    operational_transparency: 42.9
+  previous_composite: 41.7
   provenance:
     agentic_access: derived
     contracts:
@@ -324,9 +365,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -334,11 +375,11 @@ score:
 screenshot: https://apis.io/screenshots/deepseek/deepseek-2026-06-20T175812.png
 security:
 - kind: authentication
-  name: Deepseek Authentication
+  name: DeepSeek Authentication
   slug: deepseek-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Deepseek Domain Security
+  name: DeepSeek Domain Security
   slug: deepseek-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: deepseek

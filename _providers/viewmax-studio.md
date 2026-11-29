@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-11-06'
+  score: 47.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Viewmax Studio Agentic Access
+  name: ViewMax Studio Agentic Access
   operation_count: 11
   slug: viewmax-studio-agentic-access
   summary_line: 11 operations · 6 acting
@@ -63,6 +67,7 @@ apis:
   slug: viewmax-studio-advanced-api
 - baseURL: https://viewmax.studio
   baseurl_source: declared
+  conformant_ops: 2
   description: Public model and voice discovery.
   name: ViewMax Studio Catalog API
   slug: viewmax-studio-catalog-api
@@ -76,7 +81,7 @@ apis:
   description: Poll generation tasks.
   name: ViewMax Studio Tasks API
   slug: viewmax-studio-tasks-api
-artifact_total: 20
+artifact_total: 25
 common:
 - group: agent
   href: https://artifacts.apis.io/viewmax-studio/agentic-access/viewmax-studio-agentic-access.yml
@@ -215,8 +220,36 @@ common:
   title: ''
   type: Documentation
   url: https://viewmax.studio/mcp
+- group: commercial
+  href: https://artifacts.apis.io/viewmax-studio/terms/viewmax-studio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/viewmax-studio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/viewmax-studio/privacy/viewmax-studio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/viewmax-studio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/viewmax-studio/eligibility/viewmax-studio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/viewmax-studio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/viewmax-studio/data-license/viewmax-studio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/viewmax-studio-data-license.yml
 created: '2026-11-03'
 description: ViewMax Studio offers a free AI-powered video generation platform that creates scripts, voiceovers, captions, and viral video templates. Users can start without a credit card, receiving free credits on signup. The service aims to simplify video content creation for marketing, social media, and personal projects, leveraging artificial intelligence to streamline production and boost engagement.
+finops:
+- has_sources: true
+  method: derived
+  name: ViewMax Studio Finops
+  primary_unit: seat
+  service_category: ''
+  slug: viewmax-studio-finops
+  template: false
 image: https://viewmax.studio/preview.png
 json_schemas:
 - name: CreateImageRequest
@@ -231,12 +264,24 @@ json_schemas:
 - name: CreateVideoRequest
   property_count: 6
   slug: viewmax-studio-create-video-request
+- name: ImageModel
+  property_count: 6
+  slug: viewmax-studio-image-model
+- name: MusicModel
+  property_count: 6
+  slug: viewmax-studio-music-model
 - name: ShortsStudioRequest
   property_count: 10
   slug: viewmax-studio-shorts-studio-request
 - name: ShortsStudioTask
   property_count: 9
   slug: viewmax-studio-shorts-studio-task
+- name: VideoModel
+  property_count: 8
+  slug: viewmax-studio-video-model
+- name: VoiceCatalog
+  property_count: 4
+  slug: viewmax-studio-voice-catalog
 jsonld:
 - class_count: 18
   name: Viewmax Studio Context
@@ -247,18 +292,18 @@ modified: '2026-11-03'
 name: ViewMax Studio
 nav: Providers
 network: true
-overview: 'ViewMax Studio publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Advanced API, Catalog API, and 2 more. Tagged areas include Company, Artificial Intelligence, Video, Generation, and Marketing.
+overview: 'ViewMax Studio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Advanced API, Catalog API, and 2 more. Tagged areas include Company, Artificial Intelligence, Video, Generation, and Marketing.
 
 
   The ViewMax Studio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ViewMax Studio''s developer surface includes authentication, pricing, getting-started guide, API reference, documentation, and 24 more developer resources.'
+  ViewMax Studio''s developer surface includes authentication, pricing, getting-started guide, API reference, documentation, and 28 more developer resources.'
 plans:
-- name: Viewmax Studio Plans Pricing
+- name: ViewMax Studio Plans Pricing
   plan_count: 5
   slug: viewmax-studio-plans-pricing
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 114
@@ -273,27 +318,52 @@ rules:
     warn: 1
   slug: viewmax-studio-rules
 scopes:
-- name: Viewmax Studio Scopes
+- name: ViewMax Studio Scopes
   scope_count: 4
   slug: viewmax-studio-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: developing
-  composite: 45.7
+  band: strong
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.56
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 74.8
+    artifact_dirs: 33
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 65.3
-    developer_ergonomics: 32.7
-    discoverability: 66.1
-    operational_transparency: 10.5
+    contract_quality: 73.1
+    developer_ergonomics: 51.8
+    discoverability: 83.9
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,24 +379,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Viewmax Studio Authentication
+  name: ViewMax Studio Authentication
   slug: viewmax-studio-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Viewmax Studio Domain Security
+  name: ViewMax Studio Domain Security
   slug: viewmax-studio-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Viewmax Studio Vulnerability Disclosure
+  name: ViewMax Studio Vulnerability Disclosure
   slug: viewmax-studio-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

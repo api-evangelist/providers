@@ -15,37 +15,42 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 41.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Metals Api Agentic Access
+  name: Metals-API Agentic Access
   operation_count: 9
   slug: metals-api-agentic-access
   summary_line: 9 operations
@@ -148,7 +153,7 @@ description: Metals-API provides a free, simple, and lightweight JSON API for cu
 finops:
 - has_sources: false
   method: generated
-  name: Metals Api Finops
+  name: Metals-API Finops
   primary_unit: request
   service_category: API
   slug: metals-api-finops
@@ -159,7 +164,7 @@ modified: '2026-10-06'
 name: Metals-API
 nav: Providers
 network: true
-overview: 'Metals-API publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Conversion API, Rates API, and 1 more. Tagged areas include Currency, Financial Data, Gold, Precious Metals, and Silver.
+overview: 'Metals-API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Analytics API, Conversion API, Rates API, and 1 more. Tagged areas include Currency, Financial Data, Gold, Precious Metals, and Silver.
 
 
   The Metals-API catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -167,13 +172,13 @@ overview: 'Metals-API publishes 4 API contracts indexed on the [APIs.io](https:/
 
   Metals-API''s developer surface includes engineering blog, authentication, developer portal, pricing, signup flow, and 7 more developer resources.'
 plans:
-- name: Metals Api Plans Pricing
+- name: Metals-API Plans Pricing
   plan_count: 3
   slug: metals-api-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: Metals Api Rate Limits
+  name: Metals-API Rate Limits
   slug: metals-api-rate-limits
 rules:
 - authorship: generated
@@ -190,7 +195,18 @@ rules:
   slug: metals-api-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 37.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.96
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -200,13 +216,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 47.1
+    contract_quality: 53.3
     developer_ergonomics: 45.2
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 35.9
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     contracts:
@@ -219,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -230,11 +246,11 @@ score:
 screenshot: https://apis.io/screenshots/metals-api/metals-api-2026-06-20T185245.png
 security:
 - kind: authentication
-  name: Metals Api Authentication
+  name: Metals-API Authentication
   slug: metals-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Metals Api Domain Security
+  name: Metals-API Domain Security
   slug: metals-api-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: metals-api

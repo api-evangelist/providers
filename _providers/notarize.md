@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.6
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 1
@@ -61,88 +65,342 @@ apis:
   baseurl_source: declared
   description: The Cost Centers API from Notarize — 2 operation(s) for cost centers.
   name: Notarize Cost Centers API
+  phrasing_intents:
+  - id: getAllCostCenters
+    intent: List proof cost centers
+    question: Which cost centers are defined for my organization?
+  - id: getAllRealEstateCostCenters
+    intent: List mortgage cost centers
+    question: What cost centers exist for my mortgage business?
+  phrasing_ops: 2
   slug: notarize-cost-centers-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The Documents API from Notarize — 7 operation(s) for documents.
   name: Notarize Documents API
+  phrasing_intents:
+  - id: updateDocuments
+    intent: Update a document's name or tracking ID
+    question: Can I rename a document or change its tracking ID?
+  - id: patchDocuments
+    intent: Patch a document's settings
+    question: Can I change whether a witness is required on a document?
+  - id: deleteDocument
+    intent: Delete a document
+    question: How do I delete a document from a transaction?
+  - id: addDocument
+    intent: Add a document to a transaction
+    question: How do I upload a PDF to a transaction?
+  - id: getDocument
+    intent: Get a document from a transaction
+    question: Where do I download a document from a transaction?
+  - id: updateMortgageDocuments
+    intent: Update a mortgage document
+    question: Can I change the requirement on a mortgage document?
+  - id: patchMortgageDocuments
+    intent: Update a real estate document
+    question: How do I rename a mortgage document?
+  - id: deleteMortgageDocument
+    intent: Delete a real estate document
+    question: Can I delete a mortgage document from a real estate transaction?
+  phrasing_ops: 11
   slug: notarize-documents-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The Eligibilities API from Notarize — 3 operation(s) for eligibilities.
   name: Notarize Eligibilities API
+  phrasing_intents:
+  - id: getRecordingLocations
+    intent: Find recording locations for a mortgage
+    question: Which county recorder can notarize a refinance in California?
+  - id: getValidUnderwriters
+    intent: List underwriters allowed for a transaction
+    question: Which title underwriters are valid for a refinance in California?
+  - id: verifyPropertyAddress
+    intent: Verify a property address for a mortgage
+    question: Is this address eligible for a refinance in a particular state?
+  phrasing_ops: 3
   slug: notarize-eligibilities-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The eNote API from Notarize — 1 operation(s) for enote.
   name: Notarize E Note API
+  phrasing_intents:
+  - id: addEnote
+    intent: Add an eNote to a mortgage transaction
+    question: How do I upload an eNote to a mortgage transaction?
+  - id: deleteEnote
+    intent: Delete the eNote from a mortgage transaction
+    question: Can I remove the eNote from a mortgage transaction?
+  phrasing_ops: 2
   slug: notarize-enote-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The Integrations API from Notarize — 1 operation(s) for integrations.
   name: Notarize Integrations API
+  phrasing_intents:
+  - id: createIntegration
+    intent: Create an integration
+    question: How do I set up an integration for my organization?
+  phrasing_ops: 1
   slug: notarize-integrations-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The Notaries API from Notarize — 4 operation(s) for notaries.
   name: Notarize Notaries API
+  phrasing_intents:
+  - id: createNotary
+    intent: Add a notary to an organization
+    question: How do I add a new notary to my organization?
+  - id: getAllNotaries
+    intent: List notaries in an organization
+    question: Which notaries are on file for my organization?
+  - id: getNotary
+    intent: Get a notary
+    question: What details are on file for a specific notary?
+  - id: deleteNotary
+    intent: Remove a notary from an organization
+    question: How do I remove a notary from my organization?
+  - id: createMortgageNotary
+    intent: Add a mortgage notary
+    question: How do I add a notary to the mortgage notary list?
+  - id: getAllMortgageNotaries
+    intent: List mortgage notaries
+    question: Which notaries are available for mortgage closings?
+  - id: getMortgageNotary
+    intent: Get a mortgage notary
+    question: How do I look up a notary's details for a home loan closing?
+  - id: deleteMortgageNotary
+    intent: Remove a mortgage notary
+    question: How do I remove a notary from the mortgage notary list?
+  phrasing_ops: 8
   slug: notarize-notaries-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The Notarization Records API from Notarize — 3 operation(s) for notarization records.
   name: Notarize Notarization Records API
+  phrasing_intents:
+  - id: getNotarizationRecords
+    intent: List notarization records
+    question: What notarization records have been created for a transaction?
+  - id: getNotarizationRecord
+    intent: Retrieve a notarization record
+    question: How do I look up one notarization record by ID?
+  - id: getMortgageNotarizationRecord
+    intent: Retrieve a mortgage notarization record
+    question: How do I fetch the notarization record for a mortgage transaction?
+  phrasing_ops: 3
   slug: notarize-notarization-records-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The OAuth 2.0 API from Notarize — 7 operation(s) for oauth 2.0.
   name: Notarize OAuth 2.0 API
+  phrasing_intents:
+  - id: getOAuthAuthorizationServerMetadata
+    intent: Get the OAuth authorization server metadata
+    question: Which grant types, scopes and response modes does the OAuth server support?
+  - id: authorizeOAuth
+    intent: Start an OAuth authorization code flow
+    question: How do I send a user to the Notarize authorization endpoint to sign in?
+  - id: introspectOAuthToken
+    intent: Check whether an OAuth token is active
+    question: Is a given access token still valid?
+  - id: registerOAuthClient
+    intent: Register an OAuth client
+    question: How do I register a new OAuth client with Notarize?
+  - id: revokeOAuthToken
+    intent: Revoke an OAuth token
+    question: How do I invalidate an access token issued to my client?
+  - id: createOAuthToken
+    intent: Exchange an authorization code for an access token
+    question: How do I turn an authorization code into an access token?
+  - id: getOAuthTokenInfo
+    intent: Get information about the current access token
+    question: Which scopes does my current access token cover?
+  phrasing_ops: 7
   slug: notarize-oauth-2-0-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The OID4VP API from Notarize — 4 operation(s) for oid4vp.
   name: Notarize OID4VP API
+  phrasing_intents:
+  - id: authorizeVerifiableCredentialPresentation
+    intent: Start a verifiable credential presentation
+    question: How does a verifier ask a user to present verifiable credentials?
+  - id: createPresentationX401Handoff
+    intent: Hand off a credential presentation request
+    question: Can I hand off a credential presentation request to Proof over x401?
+  - id: getX401Result
+    intent: Poll an x401 credential presentation result
+    question: Did the user finish the credential presentation I handed off?
+  - id: getX401Signatures
+    intent: Fetch detached signatures for an x401 presentation
+    question: Why are signatures missing from an invoice-billed x401 presentation?
+  phrasing_ops: 4
   slug: notarize-oid4vp-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The Organizations API from Notarize — 5 operation(s) for organizations.
   name: Notarize Organizations API
+  phrasing_intents:
+  - id: getOrganizationInformation
+    intent: Get my organization's information
+    question: What details are stored about my Notarize organization?
+  - id: createPartnerOrganization
+    intent: Create a partner organization
+    question: How do I add a partner organization with its own branding?
+  - id: updatePartnerOrganization
+    intent: Update a partner organization
+    question: Can I change the branding of a partner organization?
+  - id: createMortgagePartnerOrganization
+    intent: Create a mortgage partner organization
+    question: How do I create a partner organization for the mortgage product?
+  - id: updateMortgagePartnerOrganization
+    intent: Update a mortgage partner organization
+    question: Can I update the branding of a mortgage partner?
+  phrasing_ops: 5
   slug: notarize-organizations-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The Referrals API from Notarize — 2 operation(s) for referrals.
   name: Notarize Referrals API
+  phrasing_intents:
+  - id: createReferral
+    intent: Create a referral campaign
+    question: How do I start a referral program for my customers?
+  - id: generateReferralCode
+    intent: Generate a single use referral link
+    question: How do I create a one-time link for a referral campaign?
+  phrasing_ops: 2
   slug: notarize-referrals-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The SCIM API from Notarize — 6 operation(s) for scim.
   name: Notarize SCIM API
+  phrasing_intents:
+  - id: resourceTypes
+    intent: List the SCIM resource types
+    question: Which resource types does SCIM support for my organization?
+  - id: userSchema
+    intent: Get the SCIM user schema
+    question: What attributes does the SCIM user schema define?
+  - id: serviceProviderConfig
+    intent: Get the SCIM service provider config
+    question: What SCIM capabilities does the service provider advertise?
+  - id: listUser
+    intent: List users in an organization
+    question: How do I list all users provisioned in my organization?
+  - id: createUser
+    intent: Provision a user in an organization
+    question: How do I provision a new user into an organization?
+  - id: retrieveUser
+    intent: Get a user in an organization
+    question: How do I look up one user's details in an organization?
+  - id: replaceUser
+    intent: Replace a user's details
+    question: How do I overwrite a user's roles and emails in one call?
+  - id: updateUser
+    intent: Patch a user's roles or emails
+    question: How do I change just a user's roles without resending everything?
+  phrasing_ops: 9
   slug: notarize-scim-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The Security Events API from Notarize — 1 operation(s) for security events.
   name: Notarize Security Events API
+  phrasing_intents:
+  - id: listSecurityEvents
+    intent: List security events
+    question: What security events has Notarize seen for my organization?
+  phrasing_ops: 1
   slug: notarize-security-events-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The Templates API from Notarize — 2 operation(s) for templates.
   name: Notarize Templates API
+  phrasing_intents:
+  - id: getAllTemplates
+    intent: List business templates
+    question: Which business templates are available for documents?
+  - id: getAllRealEstateTemplates
+    intent: List mortgage templates
+    question: What mortgage templates exist for real estate documents?
+  phrasing_ops: 2
   slug: notarize-templates-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The Title Agencies API from Notarize — 1 operation(s) for title agencies.
   name: Notarize Title Agencies API
+  phrasing_intents:
+  - id: getMortgageV2TitleAgencies
+    intent: Find a title agency by email or address
+    question: Which title agencies can I use for a mortgage?
+  phrasing_ops: 1
   slug: notarize-title-agencies-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The Transactions API from Notarize — 21 operation(s) for transactions.
   name: Notarize Transactions API
+  phrasing_intents:
+  - id: createOpenIdConnectTransaction
+    intent: Start an OpenID Connect identity transaction
+    question: How do I start an identity verification transaction for a user?
+  - id: getAllTransactions
+    intent: List transactions across Proof
+    question: Which transactions exist across my Proof organization?
+  - id: createTransaction
+    intent: Create a notarization transaction
+    question: How do I notarize a document with a signer?
+  - id: getTransaction
+    intent: Retrieve a transaction
+    question: What is the status of a specific transaction?
+  - id: updateDraftTransaction
+    intent: Replace a draft transaction's details
+    question: How do I overwrite all fields of a draft transaction?
+  - id: patchDraftTransaction
+    intent: Change fields of a draft transaction
+    question: How do I change just the signer on a draft transaction?
+  - id: deleteTransaction
+    intent: Delete a transaction
+    question: How do I permanently delete a notarization transaction?
+  - id: getAuditTrail
+    intent: Download a transaction's audit trail
+    question: Where can I get the audit trail of a notarization transaction?
+  phrasing_ops: 28
   slug: notarize-transactions-api
 - baseURL: https://api.proof.com/v1
   baseurl_source: declared
   description: The Webhooks API from Notarize — 12 operation(s) for webhooks.
   name: Notarize Webhooks API
+  phrasing_intents:
+  - id: createTestWebhook
+    intent: Send a test webhook to a URL
+    question: How do I test that my webhook URL receives events?
+  - id: getWebhookURL
+    intent: Get the current webhook URL
+    question: What URL is Proof currently posting events to?
+  - id: createWebhookURL
+    intent: Set the webhook URL for events
+    question: How do I start receiving Proof events at my own endpoint?
+  - id: deleteWebhookURL
+    intent: Remove the webhook URL
+    question: How do I stop Proof from posting events to my endpoint?
+  - id: getAllWebhooksV2
+    intent: List webhooks (v2)
+    question: Which webhooks have I set up with Proof?
+  - id: createWebhookV2
+    intent: Create a webhook (v2)
+    question: How do I start receiving specific events at my own endpoint?
+  - id: getWebhookSubscriptionsV2
+    intent: List v2 webhook event types
+    question: Which events can I subscribe a webhook to?
+  - id: getWebhookV2
+    intent: Get a webhook (v2)
+    question: What URL and subscriptions does a particular webhook use?
+  phrasing_ops: 22
   slug: notarize-webhooks-api
-artifact_total: 51
+artifact_total: 74
 asyncapis:
 - description: ''
   name: Notarize Webhooks
@@ -333,6 +591,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/notarize/privacy/notarize-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/notarize-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/notarize/compliance/notarize-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/notarize-compliance.yml
 created: '2026-07-17'
 description: Notarize (rebranded as Proof) provides Remote Online Notarization (RON), eSignature, identity verification, and reusable digital credentials through the Notarize Network. Its REST API (api.proof.com) lets businesses create notarization, eSign, Identify, and real-estate/mortgage closing transactions, attach and template documents, invite signers, manage notaries, and receive V2 webhooks for every transaction and notary state change. Authentication is by API key or OAuth 2.0 client credentials, with a Fairfax test environment for end-to-end sandbox testing. Widely used across proptech, lending, title, and legal workflows.
 finops:
@@ -348,12 +616,18 @@ json_schemas:
 - name: authorization_server_metadata
   property_count: 20
   slug: notarize-authorization-server-metadata
+- name: branding
+  property_count: 1
+  slug: notarize-branding
 - name: client_registration_request
   property_count: 12
   slug: notarize-client-registration-request
 - name: client_registration_response
   property_count: 19
   slug: notarize-client-registration-response
+- name: cost_center_objects
+  property_count: 2
+  slug: notarize-cost-center-objects
 - name: document_creation_params
   property_count: 19
   slug: notarize-document-creation-params
@@ -366,15 +640,60 @@ json_schemas:
 - name: document_update_params
   property_count: 8
   slug: notarize-document-update-params
+- name: integration_params
+  property_count: 3
+  slug: notarize-integration-params
 - name: introspection_response
   property_count: 10
   slug: notarize-introspection-response
+- name: notary_object_2
+  property_count: 8
+  slug: notarize-notary-object-2
+- name: notary_object
+  property_count: 8
+  slug: notarize-notary-object
+- name: notary_objects
+  property_count: 0
+  slug: notarize-notary-objects
+- name: notary_params
+  property_count: 5
+  slug: notarize-notary-params
+- name: organization_object_2
+  property_count: 5
+  slug: notarize-organization-object-2
+- name: organization_object
+  property_count: 5
+  slug: notarize-organization-object
+- name: organization
+  property_count: 2
+  slug: notarize-organization
+- name: recording_location
+  property_count: 8
+  slug: notarize-recording-location
+- name: referral_code_params
+  property_count: 1
+  slug: notarize-referral-code-params
+- name: referral_link_object
+  property_count: 1
+  slug: notarize-referral-link-object
+- name: referral_object
+  property_count: 2
+  slug: notarize-referral-object
+- name: referral_params
+  property_count: 5
+  slug: notarize-referral-params
 - name: revocation_request
   property_count: 6
   slug: notarize-revocation-request
 - name: security_events_response
   property_count: 2
   slug: notarize-security-events-response
+- name: template_objects
+  property_count: 2
+  slug: notarize-template-objects
+- name: title_agency
+  property_count: 6
+  slug: notarize-title-agency
 - name: token_info_response
   property_count: 11
   slug: notarize-token-info-response
@@ -390,6 +709,24 @@ json_schemas:
 - name: user_creation_params
   property_count: 6
   slug: notarize-user-creation-params
+- name: webhook_test_object
+  property_count: 1
+  slug: notarize-webhook-test-object
+- name: webhook_v2_event_2
+  property_count: 4
+  slug: notarize-webhook-v2-event-2
+- name: webhook_v2_event
+  property_count: 4
+  slug: notarize-webhook-v2-event
+- name: webhook_v2_object
+  property_count: 9
+  slug: notarize-webhook-v2-object
+- name: webhook_v2_params
+  property_count: 7
+  slug: notarize-webhook-v2-params
+- name: webhook_v2_subscriptions
+  property_count: 0
+  slug: notarize-webhook-v2-subscriptions
 - name: x401_handoff_response
   property_count: 2
   slug: notarize-x401-handoff-response
@@ -412,13 +749,13 @@ modified: '2026-10-06'
 name: Notarize
 nav: Providers
 network: true
-overview: 'Notarize publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cost Centers API, Documents API, Eligibilities API, and 15 more. Tagged areas include Company, PropTech, Notarization, Remote Online Notarization, and Identity Verification.
+overview: 'Notarize publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Cost Centers API, Documents API, Eligibilities API, and 15 more. Tagged areas include Company, PropTech, Notarization, Remote Online Notarization, and Identity Verification.
 
 
   The Notarize catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Notarize''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 33 more developer resources.'
+  Notarize''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 35 more developer resources.'
 plans:
 - name: Notarize Plans Pricing
   plan_count: 5
@@ -426,7 +763,7 @@ plans:
 - name: Notarize Price Estimates
   plan_count: 0
   slug: notarize-price-estimates
-random_paper: 12
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -447,23 +784,40 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: strong
-  composite: 64.3
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 58.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.44
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.4
+  delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 63.8
     contract_governance: 35.6
     contract_quality: 75.8
     developer_ergonomics: 53.0
-    discoverability: 79.5
-    operational_transparency: 34.2
-  previous_composite: 61.9
+    discoverability: 80.4
+    operational_transparency: 33.3
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -489,9 +843,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

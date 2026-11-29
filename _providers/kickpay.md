@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -63,6 +67,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.iubenda.com/privacy-policy/821696
+- group: commercial
+  href: https://artifacts.apis.io/kickpay/terms/kickpay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kickpay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kickpay/privacy/kickpay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kickpay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kickpay/eligibility/kickpay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kickpay-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kickpay/ai-preferences/kickpay-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kickpay-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kickpay/data-license/kickpay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kickpay-data-license.yml
 created: '2026-07-17'
 description: 'Kickpay is an intelligent finance platform for e-commerce and hardware brands that unlocks capital tied up in inventory. It plugs into a company''s data sources — fulfillment centers, e-commerce sales channels, and bank accounts — to see historic sales, then finances the manufacturing cost of each SKU it estimates will sell within a reasonable window (typically around 16 weeks). Kickpay can fund the brand directly or pay the manufacturer to purchase more inventory, and the brand only pays Kickpay back as units ship: when a unit ships from the fulfillment center, Kickpay activates an ACH payment for the manufacturing price plus a fixed fee. It provides smart daily servicing and reporting, distinguishes customer shipments from internal stock movements, and uses prediction tooling to forecast future sales and cash flow so it can underwrite startups with as little as three months of sales history. Kickpay was backed by Canaan Partners and DCVC. This profile is maintained in the
   API Evangelist network; Kickpay publishes no public developer API, documentation, or SDKs, and the enrichment pipeline found no machine-readable API surface.'
@@ -75,13 +104,24 @@ network: true
 overview: 'Kickpay is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fintech, Lending, and Inventory Financing.
 
 
-  Kickpay''s developer surface includes FAQ and 5 more developer resources.'
-random_paper: 4
+  Kickpay''s developer surface includes FAQ and 10 more developer resources.'
+random_paper: 20
 score:
-  band: minimal
-  composite: 9.2
+  band: emerging
+  composite: 12.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.25
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -89,7 +129,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
@@ -101,15 +141,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 9.2
+  previous_composite: 12.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -12,39 +12,44 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 137
-  human_in_the_loop: 117
-  name: Adready Cpxi Agentic Access
+- acting_count: 135
+  human_in_the_loop: 3
+  name: AdReady (CPXi) Agentic Access
   operation_count: 378
   slug: adready-cpxi-agentic-access
-  summary_line: 378 operations · 137 acting · 117 human-in-the-loop
+  summary_line: 378 operations · 135 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://platform.digitalremedy.com
@@ -134,6 +139,7 @@ apis:
   slug: adready-cpxi-comment-controller-api
 - baseURL: https://platform.digitalremedy.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The config-controller API from AdReady (CPXi) — 3 operation(s) for config-controller.
   name: AdReady (CPXi) Config Controller API
   slug: adready-cpxi-config-controller-api
@@ -423,6 +429,26 @@ common:
   title: ''
   type: About
   url: https://www.digitalremedy.com/about/
+- group: commercial
+  href: https://artifacts.apis.io/adready-cpxi/terms/adready-cpxi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adready-cpxi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adready-cpxi/eligibility/adready-cpxi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adready-cpxi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adready-cpxi/ai-preferences/adready-cpxi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adready-cpxi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adready-cpxi/data-license/adready-cpxi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adready-cpxi-data-license.yml
 created: '2026-07-17'
 description: AdReady is a digital advertising execution brand operated by Digital Remedy (formerly CPX Interactive / CPXi). Digital Remedy runs an omnichannel advertising management platform - marketed as the Digital Remedy Platform and historically as AdReady+ - for independent agencies, brands and media companies, covering media planning, RFPs, insertion-order and line-item management, programmatic / CTV / DOOH / social execution, pixel-based attribution (Flip), incrementality and brand-lift measurement, white-label reporting and a RemyAI assistant, on top of 100+ martech integrations and 300+ inventory and data sources. AdReady originated as a Seattle self-serve ad-building tool and was acquired by CPXi in 2013; the brand and platform are today part of Digital Remedy, which has since combined with Compulse. The platform is powered by an internally-named Kickstart API - a Spring Boot / springdoc REST service whose OpenAPI 3.1 description is served anonymously at platform.digitalremedy.com/v3/api-docs
   with a browsable Swagger UI - but Digital Remedy publishes no public developer portal, no onboarding, and no partner API documentation, and every business operation on that API is authenticated (HTTP 401 without a session JWT). This company profile is independently maintained in the API Evangelist network.
@@ -432,21 +458,21 @@ modified: '2026-10-06'
 name: AdReady (CPXi)
 nav: Providers
 network: true
-overview: 'AdReady (CPXi) publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Controller API, Advertiser API, Advertiser Controller API, and 45 more. Tagged areas include Company, Commerce, Advertising, AdTech, and Marketing.
+overview: 'AdReady (CPXi) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Account Controller API, Advertiser API, Advertiser Controller API, and 45 more. Tagged areas include Company, Commerce, Advertising, AdTech, and Marketing.
 
 
   The AdReady (CPXi) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AdReady (CPXi)''s developer surface includes engineering blog, support, API reference, authentication, changelog, and 23 more developer resources.'
+  AdReady (CPXi)''s developer surface includes engineering blog, support, API reference, authentication, changelog, and 27 more developer resources.'
 plans:
-- name: Adready Cpxi Plans Pricing
+- name: AdReady (CPXi) Plans Pricing
   plan_count: 0
   slug: adready-cpxi-plans-pricing
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Adready Cpxi Rate Limits
+  name: AdReady (CPXi) Rate Limits
   slug: adready-cpxi-rate-limits
 rules:
 - authorship: generated
@@ -462,24 +488,41 @@ rules:
     warn: 13
   slug: adready-cpxi-rules
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 41.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.35
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 50.4
+    contract_quality: 57.3
     developer_ergonomics: 28.0
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 38.0
+    operational_transparency: 14.3
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -495,9 +538,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -505,17 +548,17 @@ score:
 screenshot: https://apis.io/screenshots/adready-cpxi/adready-cpxi-2026-07-25T181701.png
 security:
 - kind: authentication
-  name: Adready Cpxi Authentication
+  name: AdReady (CPXi) Authentication
   slug: adready-cpxi-authentication
   summary_line: session-jwt · 1 scheme
 - kind: domain-security
-  name: Adready Cpxi Domain Security
+  name: AdReady (CPXi) Domain Security
   slug: adready-cpxi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Adready Cpxi Trust Center
+  name: AdReady (CPXi) Trust Center
   slug: adready-cpxi-trust-center
-  summary_line: SOC 2
+  summary_line: trust center published
 skill_count: 4
 skills:
 - name: Establish and maintain a Digital Remedy Platform session

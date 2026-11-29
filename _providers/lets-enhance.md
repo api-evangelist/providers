@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Lets Enhance Agentic Access
+  name: Let's Enhance Agentic Access
   operation_count: 20
   slug: lets-enhance-agentic-access
   summary_line: 20 operations · 12 acting
@@ -229,6 +233,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/lets-enhance/terms/lets-enhance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lets-enhance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lets-enhance/privacy/lets-enhance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lets-enhance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lets-enhance/eligibility/lets-enhance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lets-enhance-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lets-enhance/ai-preferences/lets-enhance-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lets-enhance-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lets-enhance/data-license/lets-enhance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lets-enhance-data-license.yml
 created: '2026-07-17'
 description: Let's Enhance is an AI image enhancement company whose consumer product at letsenhance.io upscales, sharpens, denoises and restores photographs up to 512MP, and whose developer platform is shipped as Claid.ai — a REST API for AI image editing, generation and image-to-video. The Claid API exposes synchronous and asynchronous image editing pipelines, batch processing, direct upload, natural-language AI edit, AI fashion models, AI background scene generation, image generation, image-to-video, and cloud storage connectors for AWS S3, Google Cloud Storage and web folders. It is used by ecommerce, marketplace, real-estate and print-on-demand teams to automate product and listing imagery at scale. Authentication is a bearer API key with per-key permission scopes; long-running jobs are polled or delivered by HMAC-signed webhooks. Let's Enhance is a Techstars-backed company.
 image: https://letsenhance.io/favicon.ico
@@ -237,17 +266,17 @@ modified: '2026-10-06'
 name: Let's Enhance
 nav: Providers
 network: true
-overview: 'Let''s Enhance publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Image API, Storage API, and Video API. Tagged areas include Company, Artificial Intelligence, Image Processing, Image Enhancement, and Image Generation.
+overview: 'Let''s Enhance publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Image API, Storage API, and Video API. Tagged areas include Company, Artificial Intelligence, Image Processing, Image Enhancement, and Image Generation.
 
 
   The Let''s Enhance catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Let''s Enhance''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 26 more developer resources.'
-random_paper: 7
+  Let''s Enhance''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 31 more developer resources.'
+random_paper: 11
 rate_limits:
 - limit_count: 2
-  name: Lets Enhance Rate Limits
+  name: Let's Enhance Rate Limits
   slug: lets-enhance-rate-limits
 rules:
 - authorship: generated
@@ -263,15 +292,32 @@ rules:
     warn: 3
   slug: lets-enhance-rules
 scopes:
-- name: Lets Enhance Scopes
+- name: Let's Enhance Scopes
   scope_count: 4
   slug: lets-enhance-scopes
   summary_line: 4 scopes · password
 score:
   band: developing
-  composite: 48.0
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 17.9
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.32
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -279,13 +325,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 54.4
+    contract_quality: 56.2
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 48.0
+    operational_transparency: 42.9
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -301,9 +347,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -311,11 +357,11 @@ score:
 screenshot: https://apis.io/screenshots/lets-enhance/lets-enhance-2026-07-25T224934.png
 security:
 - kind: authentication
-  name: Lets Enhance Authentication
+  name: Let's Enhance Authentication
   slug: lets-enhance-authentication
   summary_line: oauth2/http · 1 scheme
 - kind: domain-security
-  name: Lets Enhance Domain Security
+  name: Let's Enhance Domain Security
   slug: lets-enhance-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

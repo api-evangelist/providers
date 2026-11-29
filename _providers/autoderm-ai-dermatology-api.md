@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Autoderm Ai Dermatology Api Agentic Access
+  name: Autoderm – AI Dermatology API Agentic Access
   operation_count: 17
   slug: autoderm-ai-dermatology-api-agentic-access
   summary_line: 17 operations · 5 acting
@@ -51,6 +55,7 @@ api_count: 1
 apis:
 - baseURL: https://api.autoderm.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The device API from Autoderm – AI Dermatology API — 1 operation(s) for device.
   name: Autoderm – AI Dermatology API Device API
   slug: autoderm-ai-dermatology-api-device-api
@@ -61,6 +66,7 @@ apis:
   slug: autoderm-ai-dermatology-api-inference-api
 - baseURL: https://api.autoderm.ai
   baseurl_source: declared
+  conformant_ops: 2
   description: The system API from Autoderm – AI Dermatology API — 6 operation(s) for system.
   name: Autoderm – AI Dermatology API System API
   slug: autoderm-ai-dermatology-api-system-api
@@ -247,26 +253,61 @@ common:
   title: ''
   type: DomainSecurity
   url: security/autoderm-ai-dermatology-api-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/autoderm-ai-dermatology-api/terms/autoderm-ai-dermatology-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/autoderm-ai-dermatology-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/autoderm-ai-dermatology-api/privacy/autoderm-ai-dermatology-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/autoderm-ai-dermatology-api-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/autoderm-ai-dermatology-api/deprecation/autoderm-ai-dermatology-api-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/autoderm-ai-dermatology-api-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/autoderm-ai-dermatology-api/compliance/autoderm-ai-dermatology-api-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/autoderm-ai-dermatology-api-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/autoderm-ai-dermatology-api/eligibility/autoderm-ai-dermatology-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/autoderm-ai-dermatology-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/autoderm-ai-dermatology-api/ai-preferences/autoderm-ai-dermatology-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/autoderm-ai-dermatology-api-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/autoderm-ai-dermatology-api/data-license/autoderm-ai-dermatology-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/autoderm-ai-dermatology-api-data-license.yml
 created: '2026-08-07'
 description: Autoderm is a white-label REST API for AI-assisted analysis of dermatological images, operated as a regulated medical device. A client POSTs a single skin photograph as multipart/form-data and receives the top five most probable conditions, each with a confidence score between 0 and 1, an ICD-10 code and an English name; a companion static catalog maps every ICD-10 code to localized and layman's names plus read-more links in seven languages. Alongside disease detection the API exposes Fitzpatrick skin-type classification, a blur/image-quality screen, a genitalia content-safety classifier, an age estimator, and — unusually — the regulatory device label itself as a live anonymous endpoint. Autoderm is CE-marked under EU MDD 93/42/EEC as a legacy Class I device, is transitioning to MDR Class IIa under EU MDR 2017/745, and holds FDA Breakthrough Device Designation. It is sold into telemedicine, pharmacy, and digital health platforms as a decision-support and triage tool, and is
   explicitly not intended as a means of diagnosis.
 examples:
 - key_count: 1
-  name: Autoderm Ai Dermatology Api Get Disease Catalog 401
+  name: Autoderm – AI Dermatology API Get Disease Catalog 401
   slug: autoderm-ai-dermatology-api-get-disease-catalog-401
 - key_count: 1
-  name: Autoderm Ai Dermatology Api Get Health 200
+  name: Autoderm – AI Dermatology API Get Health 200
   slug: autoderm-ai-dermatology-api-get-health-200
 - key_count: 11
-  name: Autoderm Ai Dermatology Api Get Label 200
+  name: Autoderm – AI Dermatology API Get Label 200
   slug: autoderm-ai-dermatology-api-get-label-200
 - key_count: 2
-  name: Autoderm Ai Dermatology Api Get Version 200
+  name: Autoderm – AI Dermatology API Get Version 200
   slug: autoderm-ai-dermatology-api-get-version-200
 finops:
 - has_sources: true
   method: derived
-  name: Autoderm Ai Dermatology Api Finops
+  name: Autoderm – AI Dermatology API Finops
   primary_unit: detections
   service_category: ''
   slug: autoderm-ai-dermatology-api-finops
@@ -332,24 +373,24 @@ modified: '2026-10-06'
 name: Autoderm – AI Dermatology API
 nav: Providers
 network: true
-overview: 'Autoderm – AI Dermatology API publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Device API, Inference API, System API, and 1 more. Tagged areas include dermatology-api, ai-dermatology, Medical Imaging, Telehealth, and skin-analysis.
+overview: 'Autoderm – AI Dermatology API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Device API, Inference API, System API, and 1 more. Tagged areas include Dermatology API, AI Dermatology, Medical Imaging, Telehealth, and Skin Analysis.
 
 
   The Autoderm – AI Dermatology API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Autoderm – AI Dermatology API''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Autoderm – AI Dermatology API''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
-- name: Autoderm Ai Dermatology Api Plans
+- name: Autoderm – AI Dermatology API Plans
   plan_count: 3
   slug: autoderm-ai-dermatology-api-plans
-- name: Autoderm Ai Dermatology Api Price Estimates
+- name: Autoderm – AI Dermatology API Price Estimates
   plan_count: 0
   slug: autoderm-ai-dermatology-api-price-estimates
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 3
-  name: Autoderm Ai Dermatology Api Rate Limits
+  name: Autoderm – AI Dermatology API Rate Limits
   slug: autoderm-ai-dermatology-api-rate-limits
 rules:
 - authorship: generated
@@ -365,24 +406,41 @@ rules:
     warn: 1
   slug: autoderm-ai-dermatology-api-rules
 score:
-  band: strong
-  composite: 65.1
+  band: exemplar
+  composite: 66.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 12.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.71
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 43
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 56.0
+    contract_quality: 63.1
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 57.9
-  previous_composite: 63.7
+    operational_transparency: 59.5
+  previous_composite: 66.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -398,9 +456,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -408,11 +466,11 @@ score:
 screenshot: https://apis.io/screenshots/autoderm-ai-dermatology-api/autoderm-ai-dermatology-api-2026-08-17T080622.png
 security:
 - kind: authentication
-  name: Autoderm Ai Dermatology Api Authentication
+  name: Autoderm – AI Dermatology API Authentication
   slug: autoderm-ai-dermatology-api-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Autoderm Ai Dermatology Api Domain Security
+  name: Autoderm – AI Dermatology API Domain Security
   slug: autoderm-ai-dermatology-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
@@ -425,22 +483,22 @@ skills:
   slug: autoderm-ai-dermatology-api-verify-device-and-version
 slug: autoderm-ai-dermatology-api
 tags:
-- dermatology-api
-- ai-dermatology
+- Dermatology API
+- AI Dermatology
 - Medical Imaging
 - Telehealth
-- skin-analysis
+- Skin Analysis
 - REST API
 - OpenAPI
-- Llms.txt
-- ce-marked
+- llms.txt
+- CE Marked
 - White Label
 - Healthcare
 - Medical AI
 - Computer Vision
 - Medical Devices
 - ICD-10
-- image-classification
+- Image Classification
 - Clinical Decision Support
 - triage
 website: https://autoderm.ai/

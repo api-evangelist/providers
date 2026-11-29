@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.0
-  scored_at: '2026-11-06'
+  score: 6.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: First-party in-world scripting API for IMVU Live Rooms. Room scripts are single-file Lua programs executed server-side in a Luau sandbox; the engine calls event functions (event_start, event_begin_ite
@@ -152,6 +156,11 @@ common:
   title: ''
   type: Conformance
   url: conformance/imvu-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/imvu/privacy/imvu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/imvu-privacy-policy.yml
 coverage:
   checked: '2026-10-20'
   detail: api.imvu.com is a live but undocumented hypermedia API that answers REST_DISCOVER_003 404s for openapi.json, swagger.json and api-docs, and the only published docs are the Lua room-scripting README on GitHub, with no HTTP contract.
@@ -175,35 +184,46 @@ network: true
 overview: 'Together Labs is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Social Network, Virtual Worlds, Metaverse, and Gaming.
 
 
-  Together Labs'' developer surface includes engineering blog, documentation, support, pricing, signup flow, and 17 more developer resources.'
+  Together Labs'' developer surface includes engineering blog, documentation, support, pricing, signup flow, and 18 more developer resources.'
 plans:
-- name: Imvu Plans Pricing
+- name: Together Labs Plans Pricing
   plan_count: 5
   slug: imvu-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 7
-  name: Imvu Rate Limits
+  name: Together Labs Rate Limits
   slug: imvu-rate-limits
 score:
   band: thin
-  composite: 31.7
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 29.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.94
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 51.0
     catalog_earned_first_party: 24.0
     catalog_gap: 64.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 66.0
     contract_governance: 4.5
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 16.7
-    discoverability: 49.1
-    operational_transparency: 42.1
-  previous_composite: 31.8
+    discoverability: 50.0
+    operational_transparency: 40.5
+  previous_composite: 28.9
   provenance:
     conformance: derived
     mcp: derived
@@ -212,9 +232,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -223,11 +243,11 @@ score:
 screenshot: https://apis.io/screenshots/imvu/imvu-2026-09-02T145854.png
 security:
 - kind: authentication
-  name: Imvu Authentication
+  name: Together Labs Authentication
   slug: imvu-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Imvu Domain Security
+  name: Together Labs Domain Security
   slug: imvu-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: imvu

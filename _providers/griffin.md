@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 1
@@ -54,141 +58,468 @@ apis:
   baseurl_source: declared
   description: The `api-key-secret` field is only shown once when you create an API key. We cannot recover the value, so you should store it securely. Pass an `Authorization` header with `GriffinAPIKey api-key-secre
   name: Griffin API keys API
+  phrasing_intents:
+  - id: getV0ApiKeysByApiKeyId
+    intent: Get an API key
+    question: Can I view an API key's details after creation?
+  - id: deleteV0ApiKeysByApiKeyId
+    intent: Delete an API key
+    question: How do I revoke an API key permanently?
+  - id: getV0OrganizationsByOrganizationIdApiKeys
+    intent: List my organization's API keys
+    question: Which API keys are active across my organization?
+  - id: postV0OrganizationsByOrganizationIdApiKeys
+    intent: Create an API key
+    question: How do I generate a new Griffin API key?
+  - id: getV0UsersByUserIdApiKeys
+    intent: List a user's own API keys
+    question: Which API keys belong to me as a user?
+  phrasing_ops: 5
   slug: griffin-api-keys-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: The Bank account holds API from Griffin — 2 operation(s) for bank account holds.
   name: Griffin Bank account holds API
+  phrasing_intents:
+  - id: getV0BankAccountsByBankAccountIdHolds
+    intent: List holds on a bank account
+    question: What funds are on hold in this bank account?
+  - id: getV0BankHoldsByHoldId
+    intent: Get a hold
+    question: What are the details of a particular hold?
+  phrasing_ops: 2
   slug: griffin-bank-account-holds-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: Restrictions prevent payments on a bank account. A `freeze` blocks outbound payments while still allowing inbound payments. A `block` prevents both inbound and outbound payments. Restrictions can be a
   name: Griffin Bank account restrictions API
+  phrasing_intents:
+  - id: getV0BankAccountRestrictionsByBankAccountRestrictionId
+    intent: Get a bank account restriction
+    question: Is a given account restriction still active or lifted?
+  - id: postV0BankAccountRestrictionsByBankAccountRestrictionIdActionsLift
+    intent: Lift a bank account restriction
+    question: How do I remove a restriction from a bank account?
+  - id: postV0BankAccountRestrictionsByBankAccountRestrictionIdActionsUpdate
+    intent: Change an existing account restriction
+    question: Can I change the type or reason code of a restriction already applied?
+  - id: getV0BankAccountsByBankAccountIdRestrictions
+    intent: List restrictions on a bank account
+    question: What restrictions are on this bank account?
+  - id: postV0BankAccountsByBankAccountIdRestrictions
+    intent: Restrict a bank account
+    question: How do I freeze or restrict a customer's bank account?
+  phrasing_ops: 5
   slug: griffin-bank-account-restrictions-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: Bank accounts are used for managing funds. Every bank account is opened against a [bank product](/docs/guides/bank-products), which determines the account's behaviour (type, pooled vs dedicated, inter
   name: Griffin Bank accounts API
+  phrasing_intents:
+  - id: getV0BankAccountsByBankAccountId
+    intent: Get a bank account
+    question: How do I look up a single bank account?
+  - id: patchV0BankAccountsByBankAccountId
+    intent: Rename a bank account
+    question: Can I change a bank account's display name?
+  - id: postV0BankAccountsByBankAccountIdActionsClose
+    intent: Close a bank account
+    question: How do I close a bank account in Griffin?
+  - id: getV0BankProductsByBankProductId
+    intent: Get a bank account product
+    question: What does a particular bank account product offer?
+  - id: postV0BankProductsByBankProductIdAccounts
+    intent: Open an account from a bank product
+    question: How do I open an account using a specific bank product?
+  - id: getV0OrganizationsByOrganizationIdBankAccounts
+    intent: List my organization's bank accounts
+    question: Which bank accounts does my organization control?
+  - id: postV0OrganizationsByOrganizationIdBankAccounts
+    intent: Open a new bank account
+    question: How do I open a new bank account for my organization?
+  - id: postV0OrganizationsByOrganizationIdBankAccountsSearch
+    intent: Search bank accounts by account number
+    question: Can I find a bank account by its account number?
+  phrasing_ops: 9
   slug: griffin-bank-accounts-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: 'A [claim](/docs/terms/claim) is an unverified data point or series of data points attached to a [legal person](#tag/Legal-persons). Claims are verified by running a [verification](#tag/Verifications) '
   name: Griffin Claims API
+  phrasing_intents:
+  - id: deleteV0ClaimsByClaimId
+    intent: Delete a claim about a legal person
+    question: How do I remove an incorrect claim from a customer?
+  - id: getV0LegalPersonsByLegalPersonIdClaims
+    intent: List claims about a legal person
+    question: What claims are recorded about this customer?
+  - id: postV0LegalPersonsByLegalPersonIdClaims
+    intent: Add a claim about a legal person
+    question: How do I add details like an address or date of birth to a customer?
+  phrasing_ops: 3
   slug: griffin-claims-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: The Companies House API from Griffin — 1 operation(s) for companies house.
   name: Griffin Companies House API
+  phrasing_intents:
+  - id: getV0CompaniesHouseCompaniesByCompanyNumber
+    intent: Look up a UK company on Companies House
+    question: How do I fetch a UK company's details by company number?
+  phrasing_ops: 1
   slug: griffin-companies-house-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: The Confirmation of payee API from Griffin — 2 operation(s) for confirmation of payee.
   name: Griffin Confirmation of payee API
+  phrasing_intents:
+  - id: postV0OrganizationsByOrganizationIdCopRequest
+    intent: Check a payee name with Confirmation of Payee
+    question: How do I confirm a payee's name matches their account before paying?
+  - id: postV0SimulationOrganizationsByOrganizationIdCopRequestSimulateByCopSimulationType
+    intent: Simulate a Confirmation of Payee outcome
+    question: Can I simulate a CoP result in testing?
+  phrasing_ops: 2
   slug: griffin-confirmation-of-payee-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: The Connectivity API from Griffin — 1 operation(s) for connectivity.
   name: Griffin Connectivity API
+  phrasing_intents:
+  - id: getV0Ping
+    intent: Check API connectivity
+    question: How can I test that I can reach the Griffin API?
+  phrasing_ops: 1
   slug: griffin-connectivity-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: The Decisions API from Griffin — 1 operation(s) for decisions.
   name: Griffin Decisions API
+  phrasing_intents:
+  - id: getV0LegalPersonsByLegalPersonIdDecisions
+    intent: List onboarding decisions for a legal person
+    question: Was this customer approved or declined?
+  - id: postV0LegalPersonsByLegalPersonIdDecisions
+    intent: Approve or decline a legal person
+    question: How do I record an accept or decline decision after verification?
+  phrasing_ops: 2
   slug: griffin-decisions-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: The Events API from Griffin — 2 operation(s) for events.
   name: Griffin Events API
+  phrasing_intents:
+  - id: getV0EventsByEventId
+    intent: Get an event
+    question: What does a single Griffin event payload look like?
+  - id: getV0OrganizationsByOrganizationIdEvents
+    intent: List my organization's events
+    question: Which events happened in my organization?
+  phrasing_ops: 2
   slug: griffin-events-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: Invitations enable [users](#tag/Users) to create new [memberships](#tag/Memberships) for their [organization](#tag/Organizations). The new membership is only created once when the invitation is accept
   name: Griffin Invitations API
+  phrasing_intents:
+  - id: postV0OrganizationsByOrganizationIdInvitations
+    intent: Invite someone to my organization
+    question: How do I invite a colleague to join my organization?
+  phrasing_ops: 1
   slug: griffin-invitations-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: The Legal person history API from Griffin — 1 operation(s) for legal person history.
   name: Griffin Legal person history API
+  phrasing_intents:
+  - id: getV0LegalPersonsByLegalPersonIdHistory
+    intent: View a legal person's event history
+    question: What has happened to this customer's record over time?
+  phrasing_ops: 1
   slug: griffin-legal-person-history-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: In the Griffin API, your organization and your customers are all represented by [legal persons](/docs/terms/legal-person). When you sign up with Griffin, your organization will be automatically assign
   name: Griffin Legal persons API
+  phrasing_intents:
+  - id: getV0LegalPersonsByLegalPersonId
+    intent: Get a legal person
+    question: How do I look up one customer's legal person record?
+  - id: putV0LegalPersonsByLegalPersonId
+    intent: Rename a legal person
+    question: Can I change a legal person's display name?
+  - id: getV0OrganizationsByOrganizationIdLegalPersons
+    intent: List legal persons in my organization
+    question: Which customers are on file as legal persons in my organization?
+  - id: postV0OrganizationsByOrganizationIdLegalPersons
+    intent: Create a legal person
+    question: How do I onboard a new individual or company as a legal person?
+  - id: postV0OrganizationsByOrganizationIdLegalPersonsSearch
+    intent: Search legal persons by legal name
+    question: Can I find a customer by their legal name?
+  phrasing_ops: 5
   slug: griffin-legal-persons-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: Memberships represents the relationship between a [user](#tag/Users) and an [organization](#tag/Organizations). A membership must have at least one [role](#tag/Roles) assigned to it.
   name: Griffin Memberships API
+  phrasing_intents:
+  - id: getV0MembershipsByMembershipId
+    intent: Get a membership
+    question: How do I look up one user's organization membership?
+  - id: deleteV0MembershipsByMembershipId
+    intent: Remove a user from an organization
+    question: How do I remove a teammate from my organization?
+  - id: getV0OrganizationsByOrganizationIdMemberships
+    intent: List an organization's members
+    question: Who are the members of my organization?
+  - id: getV0UsersByUserIdMemberships
+    intent: List the organizations a user belongs to
+    question: Which organizations is this user a member of?
+  phrasing_ops: 4
   slug: griffin-memberships-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: 'Message Signatures confirm the identity of the sender and integrity of request messages. Key points: - Uses Ed25519 algorithm - Requires registering a public key with Griffin - Signatures cover specif'
   name: Griffin Message Signatures API
+  phrasing_intents:
+  - id: getV0SecurityMessageSignatureVerify
+    intent: Debug a GET request's HTTP signature
+    question: How can I check that my HTTP message signature is valid on a GET?
+  - id: postV0SecurityMessageSignatureVerify
+    intent: Debug a POST request's HTTP signature
+    question: How do I confirm my signed POST requests will validate?
+  - id: putV0SecurityMessageSignatureVerify
+    intent: Debug a PUT request's HTTP signature
+    question: Can I test message signing on a PUT request?
+  - id: deleteV0SecurityMessageSignatureVerify
+    intent: Debug a DELETE request's HTTP signature
+    question: Can I check signature validation for DELETE requests?
+  - id: patchV0SecurityMessageSignatureVerify
+    intent: Debug a PATCH request's HTTP signature
+    question: Is my PATCH request signature computed correctly?
+  phrasing_ops: 5
   slug: griffin-message-signatures-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: The Navigation API from Griffin — 1 operation(s) for navigation.
   name: Griffin Navigation API
+  phrasing_intents:
+  - id: getV0Index
+    intent: Discover the API's global URLs
+    question: Where do I find my organization URL from my API key?
+  phrasing_ops: 1
   slug: griffin-navigation-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: Open banking allows regulated third-party providers (TPPs) to access your customers' account data or initiate payments on their behalf. Griffin partners with [tell.money](https://tell.money/) to provi
   name: Griffin Open banking API
+  phrasing_intents:
+  - id: getV0OpenBankingTellConsentsByConsentId
+    intent: Get a Tell open banking consent
+    question: What does a registered Tell consent contain?
+  - id: postV0OpenBankingTellConsentsByConsentIdActionsRevoke
+    intent: Revoke a Tell open banking consent
+    question: How do I revoke an open banking consent with Griffin after revoking it with Tell Money?
+  - id: postV0OrganizationsByOrganizationIdOpenBankingTellConsents
+    intent: Register a Tell open banking consent
+    question: How do I register a Tell Money consent on customer accounts?
+  phrasing_ops: 3
   slug: griffin-open-banking-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: The organization resource represents your company and acts as a container for the majority of other resources, including [legal persons](#tag/Legal-Persons) and [bank accounts](#tag/Bank-accounts). Wh
   name: Griffin Organizations API
+  phrasing_intents:
+  - id: getV0OrganizationsByOrganizationId
+    intent: Get my organization's details
+    question: How do I view my organization's details?
+  phrasing_ops: 1
   slug: griffin-organizations-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: A payee is the person or business to whom you are paying money. When you create a payee, you need to provide their name (`"account-holder"`), and their bank account number (`"account-number"`) and sor
   name: Griffin Payees API
+  phrasing_intents:
+  - id: getV0LegalPersonsByLegalPersonIdBankPayees
+    intent: List a legal person's payees
+    question: Which payees has this customer saved?
+  - id: postV0LegalPersonsByLegalPersonIdBankPayees
+    intent: Add a payee for a legal person
+    question: How do I register a new payee to pay?
+  - id: getV0PayeesByPayeeId
+    intent: Get a payee
+    question: What are the details of one saved payee?
+  - id: patchV0PayeesByPayeeId
+    intent: Update a payee's status or CoP result
+    question: Can I deactivate an existing payee?
+  phrasing_ops: 4
   slug: griffin-payees-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: A payment captures the intent to move funds from a bank account to another bank account. Outbound payments can be made from your [bank account](#tag/Bank-accounts) to a [payee](#tag/Payees). Griffin a
   name: Griffin Payments API
+  phrasing_intents:
+  - id: getV0AdmissionsByAdmissionId
+    intent: Get a payment admission
+    question: What does an inbound payment admission record contain?
+  - id: getV0BankAccountsByBankAccountIdAdmissions
+    intent: List admissions into a bank account
+    question: How do I see the incoming payments admitted to one of my bank accounts?
+  - id: getV0BankAccountsByBankAccountIdPayments
+    intent: List payments from a bank account
+    question: Which payments have been made from this bank account?
+  - id: postV0BankAccountsByBankAccountIdPayments
+    intent: Create a payment from a bank account
+    question: How do I set up a new outgoing payment from a Griffin bank account?
+  - id: getV0BankAccountsByBankAccountIdSubmissions
+    intent: List payment submissions from an account
+    question: What payment submissions have gone out from this bank account?
+  - id: getV0OrganizationsByOrganizationIdPayments
+    intent: List all payments in my organization
+    question: How can I see every payment across my whole organization?
+  - id: postV0OrganizationsByOrganizationIdPaymentsSearch
+    intent: Search payments by reference or scheme ID
+    question: Can I find a payment by its reference text?
+  - id: getV0PaymentsByPaymentId
+    intent: Get a payment
+    question: How do I check the details of one payment?
+  phrasing_ops: 13
   slug: griffin-payments-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: The Pooled account membership API from Griffin — 2 operation(s) for pooled account membership.
   name: Griffin Pooled account membership API
+  phrasing_intents:
+  - id: getV0BankAccountsByBankAccountIdMembership
+    intent: List members of a pooled account
+    question: Which legal persons share this pooled account?
+  - id: postV0BankAccountsByBankAccountIdMembershipUpdates
+    intent: Add or remove pooled account members
+    question: How do I add legal persons to a pooled account?
+  phrasing_ops: 2
   slug: griffin-pooled-account-membership-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: Reliance onboarding allows you to create and submit an application on behalf of your customer, using information about them you have already collected. For more information, checkout our [onboarding g
   name: Griffin Reliance onboarding API
+  phrasing_intents:
+  - id: getV0OnboardingApplicationsByOnboardingApplicationId
+    intent: Get an onboarding application
+    question: What is the status of an onboarding application?
+  - id: postV0OrganizationsByOrganizationIdOnboardingApplications
+    intent: Submit a reliance onboarding application
+    question: How do I onboard a customer using reliance onboarding?
+  phrasing_ops: 2
   slug: griffin-reliance-onboarding-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
+  conformant_ops: 1
   description: A role represents a pre-defined set of capabilities that can be assigned to a [user](#tag/Users) via their [membership](#tag/Memberships) in an [organization](#tag/Organization). By default, the first
   name: Griffin Roles API
+  phrasing_intents:
+  - id: getV0MembershipsByMembershipIdRoles
+    intent: List a membership's roles
+    question: What roles does this team member have?
+  - id: putV0MembershipsByMembershipIdRoles
+    intent: Assign roles to a membership
+    question: How do I change a team member's roles?
+  - id: getV0Roles
+    intent: List all available roles
+    question: What roles exist in Griffin?
+  - id: getV0RolesByRoleId
+    intent: Get a role
+    question: What does a specific role allow?
+  phrasing_ops: 4
   slug: griffin-roles-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: A transaction represents funds deposited or withdrawn from a bank account. Read more about transactions [in our guides](/docs/guides/transactions).
   name: Griffin Transactions API
+  phrasing_intents:
+  - id: getV0BankAccountsByBankAccountIdTransactions
+    intent: List a bank account's transactions
+    question: How do I pull the transaction history of a bank account?
+  - id: getV0BankTransactionsByTransactionId
+    intent: Get a transaction
+    question: What are the details of one account transaction?
+  phrasing_ops: 2
   slug: griffin-transactions-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: Users represent individuals who use the Griffin platform. A user must have a [membership](#tag/Memberships) in at least one [organization](#tag/Organizations), and may have memberships in multiple org
   name: Griffin Users API
+  phrasing_intents:
+  - id: getV0UsersByUserId
+    intent: Get a user
+    question: How do I see my own user profile?
+  phrasing_ops: 1
   slug: griffin-users-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: The Verifications API from Griffin — 4 operation(s) for verifications.
   name: Griffin Verifications API
+  phrasing_intents:
+  - id: getV0LegalPersonsByLegalPersonIdVerifications
+    intent: List a legal person's verifications
+    question: What verifications have been run on this customer?
+  - id: postV0LegalPersonsByLegalPersonIdVerifications
+    intent: Start verifying a legal person
+    question: How do I run KYC or KYB checks on a customer?
+  - id: getV0VerificationsByVerificationId
+    intent: Get a verification
+    question: Has a verification finished, and what was its status?
+  - id: getV0VerificationsByVerificationIdProfiles
+    intent: Get the claim profiles used in a verification
+    question: Which claims were used in a particular verification?
+  - id: getV0VerificationsByVerificationIdResources
+    intent: Get a verification's check resources
+    question: What check results back up a verification?
+  phrasing_ops: 5
   slug: griffin-verifications-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: The Webhooks API from Griffin — 5 operation(s) for webhooks.
   name: Griffin Webhooks API
+  phrasing_intents:
+  - id: getV0OrganizationsByOrganizationIdWebhooks
+    intent: List my organization's webhooks
+    question: Which webhooks are set up for my organization?
+  - id: postV0OrganizationsByOrganizationIdWebhooks
+    intent: Create a webhook
+    question: How do I register a webhook to receive Griffin events?
+  - id: getV0WebhooksByWebhookId
+    intent: Get a webhook
+    question: What is configured on a specific webhook?
+  - id: deleteV0WebhooksByWebhookId
+    intent: Delete a webhook
+    question: How do I remove a webhook I no longer use?
+  - id: patchV0WebhooksByWebhookId
+    intent: Update a webhook's description
+    question: Can I change the description of an existing webhook?
+  - id: postV0WebhooksByWebhookIdActionsActivate
+    intent: Activate a webhook
+    question: How do I turn a webhook back on?
+  - id: postV0WebhooksByWebhookIdActionsDeactivate
+    intent: Deactivate a webhook
+    question: Can I pause a webhook without deleting it?
+  - id: getV0WebhooksByWebhookIdActionsTest
+    intent: Check the latest webhook test result
+    question: Did my last webhook test event get delivered?
+  phrasing_ops: 9
   slug: griffin-webhooks-api
 - baseURL: https://api.griffin.com/v0
   baseurl_source: declared
   description: A [workflow](/docs/terms/workflow) determines which checks will be run against a [legal person](#tag/Legal-persons) as part of a [verification](#tag/Verifications)
   name: Griffin Workflows API
+  phrasing_intents:
+  - id: getV0OrganizationsByOrganizationIdWorkflows
+    intent: List verification workflows
+    question: Which verification workflows can I use?
+  - id: getV0WorkflowsByWorkflowId
+    intent: Get a workflow
+    question: What checks does a particular workflow run?
+  phrasing_ops: 2
   slug: griffin-workflows-api
 artifact_total: 69
 asyncapis:
@@ -488,6 +819,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/griffin-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/griffin/terms/griffin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/griffin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/griffin/privacy/griffin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/griffin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/griffin/eligibility/griffin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/griffin-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/griffin/data-license/griffin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/griffin-data-license.yml
 created: '2026-07-17'
 description: Griffin is a UK-regulated bank (Financial Conduct Authority authorised, Prudential Regulation Authority regulated) offering Banking-as-a-Service via a REST API. Fintechs and businesses embed FSCS-eligible bank accounts, payments (Faster Payments, BACS, CHAPS, book transfers, Confirmation of Payee), automated KYC/KYB onboarding (Verify), client-money and safeguarding accounts, savings accounts, and open banking directly into their own products. The v0 API uses API-key authentication with mandatory HTTP message signatures in live, documented webhooks, a full sandbox, and a first-party MCP server.
 finops:
@@ -508,13 +859,13 @@ modified: '2026-07-19'
 name: Griffin
 nav: Providers
 network: true
-overview: 'Griffin publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including API keys API, Bank account holds API, Bank account restrictions API, and 25 more. Tagged areas include Company, Fintech, Banking, Banking as a Service, and Payments.
+overview: 'Griffin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including API keys API, Bank account holds API, Bank account restrictions API, and 25 more. Tagged areas include Company, Fintech, Banking, Banking as a Service, and Payments.
 
 
   The Griffin catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Griffin''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 38 more developer resources.'
+  Griffin''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 42 more developer resources.'
 plans:
 - name: Griffin Plans Pricing
   plan_count: 6
@@ -522,7 +873,7 @@ plans:
 - name: Griffin Price Estimates
   plan_count: 0
   slug: griffin-price-estimates
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Griffin Rate Limits
@@ -542,28 +893,45 @@ rules:
   slug: griffin-rules
 score:
   band: exemplar
-  composite: 68.0
+  composite: 67.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 20.4
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.1
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 65.8
     catalog_earned_first_party: 20.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 67.3
+    contract_quality: 71.7
     developer_ergonomics: 78.0
-    discoverability: 73.3
-    operational_transparency: 71.1
+    discoverability: 75.0
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.7
+  previous_composite: 67.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -579,9 +947,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

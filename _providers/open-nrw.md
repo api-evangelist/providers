@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CKAN Action API for open NRW, a consistent JSON-over-HTTP interface over a catalog of 10,579 datasets. Standard actions include package_search, package_show, package_list, organization_list, group_lis
@@ -45,6 +49,18 @@ apis:
   slug: catalog
 artifact_total: 6
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://open.nrw/Nutzungsbedingungen
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://open.nrw/datenschutzerklaerung
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://open.nrw/system/files/media/document/file/praxisleitfaden_datensouveraenitaet_im_kontext_von_open_data.pdf
 - group: auth
   href: https://artifacts.apis.io/open-nrw/security/open-nrw-vulnerability-disclosure.yml
   title: ''
@@ -88,7 +104,7 @@ description: open NRW is a open data portal open-data portal for Germany running
 finops:
 - has_sources: true
   method: generated
-  name: Open Nrw Finops
+  name: open NRW Finops
   primary_unit: ''
   service_category: Open Data
   slug: open-nrw-finops
@@ -102,19 +118,30 @@ network: true
 overview: 'open NRW is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data, CKAN, Data Catalog, DCAT, and Government Data.
 
 
-  open NRW''s developer surface includes documentation and 7 more developer resources.'
+  open NRW''s developer surface includes documentation and 10 more developer resources.'
 plans:
-- name: Open Nrw Plans Pricing
+- name: open NRW Plans Pricing
   plan_count: 1
   slug: open-nrw-plans-pricing
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Open Nrw Rate Limits
+  name: open NRW Rate Limits
   slug: open-nrw-rate-limits
 score:
   band: emerging
-  composite: 11.4
+  composite: 15.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 13.3
+      score: 19.6
+      weight: 0.15
+    base: 14.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.75
   coverage:
     artifact_dirs: 7
     catalog_earned: 41.0
@@ -124,12 +151,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
-    discoverability: 66.1
-    operational_transparency: 15.8
+    discoverability: 67.9
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -138,15 +165,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 11.4
+  previous_composite: 15.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -155,11 +183,11 @@ score:
 screenshot: https://apis.io/screenshots/open-nrw/open-nrw-2026-06-20T190846.png
 security:
 - kind: domain-security
-  name: Open Nrw Domain Security
+  name: open NRW Domain Security
   slug: open-nrw-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Open Nrw Vulnerability Disclosure
+  name: open NRW Vulnerability Disclosure
   slug: open-nrw-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: open-nrw

@@ -21,35 +21,39 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 2
-  name: Qubrid Ai Agentic Access
+  name: Qubrid AI Agentic Access
   operation_count: 33
   slug: qubrid-ai-agentic-access
   summary_line: 33 operations · 17 acting · 2 human-in-the-loop
 api_count: 4
 apis:
-- baseURL: https://platform.qubrid.com/api/v1
-  baseurl_source: declared
+- baseURL: https://platform.qubrid.com/v1
+  baseurl_source: contract
   description: Generate chat-based completions using open-source large language models hosted on NVIDIA GPU infrastructure. Compatible with the OpenAI chat completions request and response format.
   name: Qubrid AI Chat Completions API
   slug: qubrid-ai-chat-completions-api
@@ -63,8 +67,8 @@ apis:
   description: Upload, list, and manage documents within a knowledge base. Supported formats include PDF, text, CSV, and other common document types. Documents are automatically processed, chunked, and embedded upon
   name: Qubrid AI Documents API
   slug: qubrid-ai-documents-api
-- baseURL: https://platform.qubrid.com/api/v1
-  baseurl_source: declared
+- baseURL: https://platform.qubrid.com/v1
+  baseurl_source: contract
   description: Generate vector embeddings from text input using embedding models hosted on the Qubrid AI platform, suitable for semantic search, clustering, and retrieval-augmented generation workflows.
   name: Qubrid AI Embeddings API
   slug: qubrid-ai-embeddings-api
@@ -88,8 +92,9 @@ apis:
   description: Create and manage knowledge bases that store enterprise and departmental data for retrieval-augmented generation. Each knowledge base contains ingested documents that are chunked, embedded, and stored
   name: Qubrid AI Knowledge Bases API
   slug: qubrid-ai-knowledge-bases-api
-- baseURL: https://platform.qubrid.com/api/v1
-  baseurl_source: declared
+- baseURL: https://platform.qubrid.com/v1
+  baseurl_source: contract
+  conformant_ops: 2
   description: List and retrieve details about the open-source AI models available for inference on the Qubrid AI platform, including text generation, code generation, vision-language, and image generation models.
   name: Qubrid AI Models API
   slug: qubrid-ai-models-api
@@ -247,7 +252,7 @@ description: Qubrid AI is a cloud platform that provides GPU-accelerated infrast
 finops:
 - has_sources: true
   method: derived
-  name: Qubrid Ai Finops
+  name: Qubrid AI Finops
   primary_unit: server
   service_category: ''
   slug: qubrid-ai-finops
@@ -276,7 +281,7 @@ modified: '2026-10-06'
 name: Qubrid AI
 nav: Providers
 network: true
-overview: 'Qubrid AI publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat Completions API, Datasets API, Documents API, and 10 more. Tagged areas include Artificial Intelligence, Cloud Computing, GPU, Inference, and LLM.
+overview: 'Qubrid AI publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Chat Completions API, Datasets API, Documents API, and 10 more. Tagged areas include Artificial Intelligence, Cloud Computing, GPU, Inference, and LLM.
 
 
   The Qubrid AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -284,16 +289,16 @@ overview: 'Qubrid AI publishes 13 API contracts indexed on the [APIs.io](https:/
 
   Qubrid AI''s developer surface includes engineering blog, pricing, authentication, developer portal, documentation, and 12 more developer resources.'
 plans:
-- name: Qubrid Ai Plans Pricing
+- name: Qubrid AI Plans Pricing
   plan_count: 5
   slug: qubrid-ai-plans-pricing
-- name: Qubrid Ai Price Estimates
+- name: Qubrid AI Price Estimates
   plan_count: 0
   slug: qubrid-ai-price-estimates
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 2
-  name: Qubrid Ai Rate Limits
+  name: Qubrid AI Rate Limits
   slug: qubrid-ai-rate-limits
 rules:
 - authorship: generated
@@ -309,23 +314,46 @@ rules:
   slug: qubrid-ai-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.93
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 74.3
     catalog_earned_first_party: 12.0
     catalog_gap: 40.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 51.1
     contract_governance: 9.8
-    contract_quality: 61.2
+    contract_quality: 69.0
     developer_ergonomics: 33.3
     discoverability: 78.6
-    operational_transparency: 7.9
-  previous_composite: 42.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.9
   provenance:
     agentic_access: derived
     contracts:
@@ -338,9 +366,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -348,11 +376,11 @@ score:
 screenshot: https://apis.io/screenshots/qubrid-ai/qubrid-ai-2026-06-20T192419.png
 security:
 - kind: authentication
-  name: Qubrid Ai Authentication
+  name: Qubrid AI Authentication
   slug: qubrid-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Qubrid Ai Domain Security
+  name: Qubrid AI Domain Security
   slug: qubrid-ai-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: qubrid-ai

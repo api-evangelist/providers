@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 1
-  name: Mediaruntime Agentic Access
+  name: MediaRuntime Agentic Access
   operation_count: 61
   slug: mediaruntime-agentic-access
   summary_line: 61 operations · 25 acting · 1 human-in-the-loop
@@ -56,6 +60,7 @@ apis:
   slug: stickers-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
+  conformant_ops: 1
   description: Public capability and contract discovery.
   name: MediaRuntime Discovery API
   slug: mediaruntime-discovery-api
@@ -111,6 +116,7 @@ apis:
   slug: mediaruntime-webhooks-api
 - baseURL: https://mediaruntime.com
   baseurl_source: spec
+  conformant_ops: 2
   description: Browse MediaRuntime character packs and their public previews.
   name: MediaRuntime Marketplace API
   slug: mediaruntime-marketplace-api
@@ -339,12 +345,32 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mediaruntime.com/legal#privacy
+- group: commercial
+  href: https://artifacts.apis.io/mediaruntime/terms/mediaruntime-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mediaruntime-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mediaruntime/privacy/mediaruntime-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mediaruntime-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mediaruntime/eligibility/mediaruntime-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mediaruntime-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mediaruntime/ai-preferences/mediaruntime-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mediaruntime-ai-preferences.yml
 created: '2026-08-26'
 description: MediaRuntime is an asynchronous media-processing API and hosted sticker runtime for server-side applications, served at https://mediaruntime.com/v1. It publishes two products in its apis.json. The Media API takes video, audio and image jobs (POST /v1/jobs) and returns canonical ZIP bundles through polling or signed terminal webhooks, with presets and account-scoped recipes, moderation verdicts, analysis reports, upload targets and watermarks. The Stickers API configures sticker collections, discovers enabled Hosted Packs, searches stable sticker metadata and resolves short-lived approved asset URLs. The OpenAPI 3.1 contract at https://mediaruntime.com/openapi.json describes 33 paths and 41 operations. Server requests authenticate with an X-API-Key workspace key, and a public sandbox session is available. Official tools are the @mediaruntime/node SDK and @mediaruntime/cli on npm, the mediaruntime Python SDK on PyPI, and a GitHub quickstarts repository.
 finops:
 - has_sources: true
   method: derived
-  name: Mediaruntime Finops
+  name: MediaRuntime Finops
   primary_unit: standard processing job/unit
   service_category: ''
   slug: mediaruntime-finops
@@ -418,18 +444,18 @@ modified: '2026-09-16'
 name: MediaRuntime
 nav: Providers
 network: true
-overview: 'MediaRuntime publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Media API, Stickers API, Discovery API, and 13 more. Tagged areas include Media Processing, Video, Audio, Runtime, and Video Encoding.
+overview: 'MediaRuntime publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Media API, Stickers API, Discovery API, and 13 more. Tagged areas include Media Processing, Video, Audio, Runtime, and Video Encoding.
 
 
   The MediaRuntime catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  MediaRuntime''s developer surface includes sandbox, CLI, documentation, API reference, authentication, pricing, signup flow, and 40 more developer resources.'
+  MediaRuntime''s developer surface includes sandbox, CLI, documentation, API reference, authentication, pricing, signup flow, and 44 more developer resources.'
 plans:
-- name: Mediaruntime Plans Pricing
+- name: MediaRuntime Plans Pricing
   plan_count: 3
   slug: mediaruntime-plans-pricing
-random_paper: 12
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -444,24 +470,41 @@ rules:
     warn: 3
   slug: mediaruntime-rules
 score:
-  band: strong
-  composite: 57.1
+  band: exemplar
+  composite: 66.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.71
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 80.2
-    developer_ergonomics: 73.2
-    discoverability: 64.3
-    operational_transparency: 6.6
-  previous_composite: 65.1
+    contract_quality: 85.6
+    developer_ergonomics: 89.9
+    discoverability: 71.4
+    operational_transparency: 11.9
+  previous_composite: 66.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -477,21 +520,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/mediaruntime/mediaruntime-2026-09-02T150453.png
 security:
 - kind: authentication
-  name: Mediaruntime Authentication
+  name: MediaRuntime Authentication
   slug: mediaruntime-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Mediaruntime Domain Security
+  name: MediaRuntime Domain Security
   slug: mediaruntime-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The EnOS platform open APIs cover the core platform services — model, device connection, asset, asset tree, alert engine, TSDB time-series data, and data subscription. Applications register in the EnO
@@ -151,6 +155,31 @@ common:
   title: ''
   type: Authentication
   url: authentication/univers-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/univers/terms/univers-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/univers-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/univers/privacy/univers-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/univers-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/univers/compliance/univers-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/univers-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/univers/eligibility/univers-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/univers-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/univers/data-license/univers-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/univers-data-license.yml
 created: '2026-07-17'
 description: Univers (formerly Envision Digital) is a Singapore-headquartered company building "The Platform for Physical AI" — its EnOS platform runs real-time, autonomous operations across energy grids, buildings, transportation, and industrial manufacturing, managing over 1,000 GW of energy assets and 400M+ connected sensors and devices for 800+ enterprise customers in 45 countries. EnOS exposes open APIs for device connection, models, assets, time-series data, alerts, and data subscription, consumed through the EnOS Application Portal and Developer Console with access-key/secret-key request signing, and ships first-party device and service SDKs for Java, Python, C, Node.js, .NET, and Go.
 image: https://univers.com/wp-content/uploads/2024/10/cropped-Favicon-270x270.png
@@ -162,13 +191,24 @@ network: true
 overview: 'Univers is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Technology, Energy, IoT, and Artificial Intelligence.
 
 
-  Univers'' developer surface includes engineering blog, documentation, API reference, support, authentication, and 19 more developer resources.'
-random_paper: 12
+  Univers'' developer surface includes engineering blog, documentation, API reference, support, authentication, and 24 more developer resources.'
+random_paper: 0
 score:
   band: thin
-  composite: 32.9
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.2
+      score: 18.5
+      weight: 0.15
+    base: 35.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.46
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -176,18 +216,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 38.1
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - singapore
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 32.9
+  previous_composite: 36.5
   provenance:
     conformance: first-party
   regulatory:
@@ -199,9 +239,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-06'
+  score: 55.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -62,21 +66,48 @@ apis:
   baseurl_source: spec
   description: AI-powered app generation via chat sessions
   name: Vercel Chats API
+  phrasing_intents:
+  - id: createChat
+    intent: Start a chat to generate a web app
+    question: How do I generate a full-stack web app from a natural language prompt?
+  - id: continueChat
+    intent: Continue a chat session
+    question: How do I refine an app I already started generating?
+  - id: getChat
+    intent: Get a chat's generated code
+    question: Where can I see the generated code from a chat?
+  phrasing_ops: 3
   slug: vercel-chats-api
 - baseURL: https://ai-gateway.vercel.sh
   baseurl_source: spec
   description: Text embeddings
   name: Vercel Embeddings API
+  phrasing_intents:
+  - id: createEmbedding
+    intent: Create text embeddings
+    question: How do I turn a piece of text into vector embeddings with the AI Gateway?
+  phrasing_ops: 1
   slug: vercel-embeddings-api
 - baseURL: https://ai-gateway.vercel.sh
   baseurl_source: spec
+  conformant_ops: 1
   description: List available AI models
   name: Vercel Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List AI models available through the gateway
+    question: Which AI models can I call through the Vercel AI Gateway?
+  phrasing_ops: 1
   slug: vercel-models-api
 - baseURL: https://ai-gateway.vercel.sh
   baseurl_source: spec
   description: Chat completions (OpenAI-compatible)
   name: Vercel Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate a chat completion over the AI Gateway
+    question: How do I send a chat message to any model through the Vercel AI Gateway?
+  phrasing_ops: 1
   slug: vercel-chat-completions-api
 arazzos:
 - description: Attempt a chat completion with a provider fallback chain, retrying on rate limit.
@@ -369,6 +400,26 @@ common:
   title: ''
   type: MCPServer
   url: https://github.com/vercel/next-devtools-mcp
+- group: commercial
+  href: https://artifacts.apis.io/vercel/terms/vercel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vercel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vercel/privacy/vercel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vercel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vercel/eligibility/vercel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vercel-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vercel/ai-preferences/vercel-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vercel-ai-preferences.yml
 created: '2025-02-08'
 description: Vercel is a cloud platform that helps developers build, deploy, and scale modern web applications quickly and efficiently. It provides an optimized hosting environment for frontend frameworks like Next.js (which it created), as well as other React, Vue, Angular, and static site projects. Vercel automates workflows for continuous deployment, edge caching, and serverless functions, so developers can push code changes and see them live almost instantly.
 examples:
@@ -432,13 +483,13 @@ modified: '2026-05-30'
 name: Vercel
 nav: Providers
 network: true
-overview: 'Vercel publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Chats API, Embeddings API, and 3 more. Tagged areas include AI Gateway, Gateways, Observability, Webhook, and Serverless.
+overview: 'Vercel publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Webhooks, Chats API, Embeddings API, and 3 more. Tagged areas include AI Gateway, Gateways, Observability, Webhook, and Serverless.
 
 
   The Vercel catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Vercel''s developer surface includes authentication, engineering blog, changelog, documentation, support, pricing, signup flow, and 43 more developer resources.'
+  Vercel''s developer surface includes authentication, engineering blog, changelog, documentation, support, pricing, signup flow, and 47 more developer resources.'
 plans:
 - name: Vercel Plans Pricing
   plan_count: 3
@@ -489,9 +540,26 @@ rules:
   slug: vercel-rules
 score:
   band: strong
-  composite: 63.8
+  composite: 63.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.87
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
@@ -499,18 +567,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 13.6
-    contract_quality: 63.1
+    contract_quality: 66.1
     developer_ergonomics: 63.1
-    discoverability: 61.7
-    operational_transparency: 52.6
+    discoverability: 68.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.8
+  previous_composite: 63.9
   provenance:
     agentic_access: derived
     contracts:
@@ -525,8 +593,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

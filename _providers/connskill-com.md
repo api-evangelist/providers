@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 43.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 0
-  name: Connskill Com Agentic Access
+  name: CONNSKILL Agentic Access
   operation_count: 88
   slug: connskill-com-agentic-access
   summary_line: 88 operations · 61 acting
@@ -331,13 +335,28 @@ common:
   title: ''
   type: RegulatoryPosture
   url: regulatory/connskill-com-regulatory-posture.yml
+- group: commercial
+  href: https://artifacts.apis.io/connskill-com/terms/connskill-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/connskill-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/connskill-com/privacy/connskill-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/connskill-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/connskill-com/eligibility/connskill-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/connskill-com-eligibility.yml
 created: '2026-09-19'
 description: CONNSKILL GmbH & Co. KG is a web design, branding and marketing agency in Traunstein, Germany (HRA 14164, Amtsgericht Traunstein) that also builds and operates CONNSKILL Growth Services at agent.connskill.com — a pay-per-call marketplace for AI agents. It sells Google SERP and keyword research data, site audits, backlinks and competitor intelligence, SMS verification numbers and US number rentals, receive-only e-mail inboxes, social marketing orders, OpenAI-compatible LLM chat and embeddings hosted in Germany, x402 seller trust checks, leak exposure and domain security grades, read-only EVM chain data and cookieless website analytics, plus a free marketplace layer (wishlist, job board, curated x402 directory, published conformance reports). Every call is priced individually and paid in USDC on Base via x402 with no account or API key. The surface is published as OpenAPI 3.1, an A2A agent card, a hosted MCP endpoint and an npm MCP server, llms.txt, ai-plugin.json and an x402
   discovery document.
 finops:
 - has_sources: true
   method: derived
-  name: Connskill Com Finops
+  name: CONNSKILL Finops
   primary_unit: call
   service_category: ''
   slug: connskill-com-finops
@@ -352,21 +371,21 @@ modified: '2026-09-19'
 name: CONNSKILL
 nav: Providers
 network: true
-overview: 'CONNSKILL publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Conformance API, Directory API, and 15 more. Tagged areas include Company, SEO, SERP, Keyword Research, and x402.
+overview: 'CONNSKILL publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Analytics API, Conformance API, Directory API, and 15 more. Tagged areas include Company, SEO, SERP, Keyword Research, and x402.
 
 
   The CONNSKILL catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CONNSKILL''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 34 more developer resources.'
+  CONNSKILL''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 37 more developer resources.'
 plans:
-- name: Connskill Com Plans Pricing
+- name: CONNSKILL Plans Pricing
   plan_count: 17
   slug: connskill-com-plans-pricing
-random_paper: 17
+random_paper: 11
 rate_limits:
 - limit_count: 2
-  name: Connskill Com Rate Limits
+  name: CONNSKILL Rate Limits
   slug: connskill-com-rate-limits
 rules:
 - authorship: generated
@@ -382,23 +401,40 @@ rules:
     warn: 6
   slug: connskill-com-rules
 score:
-  band: developing
-  composite: 50.3
+  band: strong
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 19.5
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.46
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 46.0
-    developer_ergonomics: 56.0
-    discoverability: 75.8
-    operational_transparency: 39.5
+    contract_quality: 52.3
+    developer_ergonomics: 78.6
+    discoverability: 76.7
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -407,7 +443,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 59.8
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -423,21 +459,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/connskill-com/connskill-com-2026-10-11T103216.png
 security:
 - kind: authentication
-  name: Connskill Com Authentication
+  name: CONNSKILL Authentication
   slug: connskill-com-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Connskill Com Domain Security
+  name: CONNSKILL Domain Security
   slug: connskill-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

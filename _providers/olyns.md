@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -98,6 +102,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/olyns-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/olyns/terms/olyns-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/olyns-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/olyns/privacy/olyns-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/olyns-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/olyns/eligibility/olyns-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/olyns-eligibility.yml
 coverage:
   checked: '2026-08-26'
   detail: Olyns ships software only as an end-user product — a consumer wallet SPA at app.olyns.com and a sign-in-gated self-service ad portal at ads.olyns.com — and its only API host, api.olyns.com, is a private application backend that answers GET /health with 200 but returns a hard 404 for /openapi.json, /swagger.json, /docs, /redoc, /graphql, /api-docs, ?wsdl and every /.well-known/* path, with no developer portal, API reference, SDK or published contract anywhere on the sitemap.
@@ -129,12 +148,12 @@ network: true
 overview: 'Olyns is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Recycling, Sustainability, Circular Economy, and Retail Media.
 
 
-  Olyns'' developer surface includes engineering blog, support, signup flow, and 10 more developer resources.'
+  Olyns'' developer surface includes engineering blog, support, signup flow, and 13 more developer resources.'
 plans:
 - name: Olyns Plans Pricing
   plan_count: 0
   slug: olyns-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Olyns Rate Limits
@@ -142,8 +161,19 @@ rate_limits:
 score:
   band: emerging
   composite: 16.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 16.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.31
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -151,7 +181,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -165,9 +195,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

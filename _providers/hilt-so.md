@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.5
-  scored_at: '2026-11-06'
+  score: 63.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Hosted MCP server at https://api.hilt.so/mcp (streamable HTTP, protocol 2025-06-18, server Hilt Pay Agent Gateway 1.1.0) exposing nine tools: free offer/catalog/pricing/quote/sandbox-bootstrap tools a'
@@ -86,6 +90,7 @@ apis:
   slug: hilt-so-account-api
 - baseURL: https://api.hilt.so
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Commerce API from Hilt — 4 operation(s) for agent commerce.
   name: Hilt Agent Commerce API
   phrasing_intents:
@@ -121,6 +126,7 @@ apis:
   slug: hilt-so-api-keys-api
 - baseURL: https://api.hilt.so
   baseurl_source: declared
+  conformant_ops: 1
   description: The auth API from Hilt — 8 operation(s) for auth.
   name: Hilt Auth API
   phrasing_intents:
@@ -418,8 +424,8 @@ apis:
     question: How do I download my receipts as a CSV for accounting?
   phrasing_ops: 10
   slug: hilt-so-receipt-api
-- baseURL: https://api.hilt.so
-  baseurl_source: declared
+- baseURL: https://www.hilt.so
+  baseurl_source: contract
   description: The Solana API from Hilt — 1 operation(s) for solana.
   name: Hilt Solana API
   phrasing_intents:
@@ -449,6 +455,7 @@ apis:
   slug: hilt-so-support-api
 - baseURL: https://api.hilt.so
   baseurl_source: declared
+  conformant_ops: 2
   description: The system API from Hilt — 2 operation(s) for system.
   name: Hilt System API
   phrasing_intents:
@@ -743,13 +750,33 @@ common:
   title: ''
   type: DataSubjectRequest
   url: https://www.hilt.so/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/hilt-so/terms/hilt-so-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hilt-so-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hilt-so/privacy/hilt-so-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hilt-so-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hilt-so/eligibility/hilt-so-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hilt-so-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hilt-so/ai-preferences/hilt-so-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hilt-so-ai-preferences.yml
 created: '2026-09-19'
 description: 'Hilt is a zero-custody Solana payments company operated in the United Kingdom by Paul Wild trading as Hilt (London). It ships four connected products: PayMe (a free receiving link and QR for an OAuth-verified X handle, sender pays a flat 2% fee), Direct Checkout (a no-account SOL / USDC / single-token checkout link), Hilt Pay Workspace (the merchant dashboard for hosted checkout, embeds, WooCommerce, receipts, memberships, native Solana USDC subscriptions and signed webhooks) and Hilt Pay API, the developer and agent product under /v1/access that turns an HTTP 402 into an operating record: x402 V2 payment requirement, Solana USDC or native SOL settlement, receipt, entitlement, atomic metered usage consumption, MPP payment channels and webhook trail. Hilt publishes an OpenAPI 3.1 contract (165 operations on api.hilt.so), a hosted MCP gateway and an OAuth-gated PayMe MCP connector, an A2A agent card, llms.txt on three hosts, TypeScript and Python SDKs, a CLI, Postman assets and
   a documented sandbox. Live pricing is $0/month plus 1% per successful settlement.'
 finops:
 - has_sources: true
   method: derived
-  name: Hilt So Finops
+  name: Hilt Finops
   primary_unit: successful settlement
   service_category: ''
   slug: hilt-so-finops
@@ -767,24 +794,24 @@ modified: '2026-09-19'
 name: Hilt
 nav: Providers
 network: true
-overview: 'Hilt publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agent Commerce API, API Keys API, and 18 more. Tagged areas include Payments, Solana, Stablecoins, USDC, and Crypto Payments.
+overview: 'Hilt publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Account API, Agent Commerce API, API Keys API, and 18 more. Tagged areas include Payments, Solana, Stablecoins, USDC, and Crypto Payments.
 
 
   The Hilt catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hilt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 46 more developer resources.'
+  Hilt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 50 more developer resources.'
 plans:
-- name: Hilt So Plans Pricing
+- name: Hilt Plans Pricing
   plan_count: 3
   slug: hilt-so-plans-pricing
-- name: Hilt So Price Estimates
+- name: Hilt Price Estimates
   plan_count: 0
   slug: hilt-so-price-estimates
-random_paper: 8
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Hilt So Rate Limits
+  name: Hilt Rate Limits
   slug: hilt-so-rate-limits
 rules:
 - authorship: generated
@@ -800,29 +827,52 @@ rules:
     warn: 14
   slug: hilt-so-rules
 scopes:
-- name: Hilt So Scopes
+- name: Hilt Scopes
   scope_count: 0
   slug: hilt-so-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 63.9
+  band: exemplar
+  composite: 75.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 19.5
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 68.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.06
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 43
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.8
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 57.3
-    developer_ergonomics: 65.5
+    contract_quality: 59.3
+    developer_ergonomics: 90.5
     discoverability: 75.0
-    operational_transparency: 43.4
-  previous_composite: 75.7
+    operational_transparency: 59.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 75.1
   provenance:
     conformance: first-party
     contracts:
@@ -837,21 +887,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1
 screenshot: https://apis.io/screenshots/hilt-so/hilt-so-2026-10-11T105307.png
 security:
 - kind: authentication
-  name: Hilt So Authentication
+  name: Hilt Authentication
   slug: hilt-so-authentication
   summary_line: 6 schemes
 - kind: domain-security
-  name: Hilt So Domain Security
+  name: Hilt Domain Security
   slug: hilt-so-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 6

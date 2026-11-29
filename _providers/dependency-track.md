@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 46.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 137
   human_in_the_loop: 1
-  name: Dependency Track Agentic Access
+  name: Dependency-Track Agentic Access
   operation_count: 272
   slug: dependency-track-agentic-access
   summary_line: 272 operations · 137 acting · 1 human-in-the-loop
@@ -290,7 +294,7 @@ apis:
   description: Endpoints related to workload identity providers
   name: Dependency-Track Workload Identity Providers API
   slug: dependency-track-workload-identity-providers-api
-artifact_total: 74
+artifact_total: 134
 common:
 - group: commercial
   href: https://artifacts.apis.io/dependency-track/finops/dependency-track-finops.yml
@@ -477,43 +481,223 @@ description: Dependency-Track is an OWASP flagship open source Component Analysi
 finops:
 - has_sources: true
   method: derived
-  name: Dependency Track Finops
+  name: Dependency-Track Finops
   primary_unit: ''
   service_category: ''
   slug: dependency-track-finops
   template: true
 image: https://dependencytrack.org/assets/images/social-card-og.png
 json_schemas:
+- name: AnalysisRequest
+  property_count: 10
+  slug: dependency-track-analysis-request
+- name: AnalysisTrailResponse
+  property_count: 15
+  slug: dependency-track-analysis-trail-response
+- name: BomSubmitRequest
+  property_count: 11
+  slug: dependency-track-bom-submit-request
+- name: BomUploadResponse
+  property_count: 2
+  slug: dependency-track-bom-upload-response
 - name: clone-project-request
   property_count: 3
   slug: dependency-track-clone-project-request
+- name: ComponentPropertyResponse
+  property_count: 6
+  slug: dependency-track-component-property-response
 - name: Component
   property_count: 51
   slug: dependency-track-component
+- name: ConciseLicenseResponse
+  property_count: 7
+  slug: dependency-track-concise-license-response
+- name: ConfigPropertyResponse
+  property_count: 5
+  slug: dependency-track-config-property-response
+- name: CreateComponentPropertyRequest
+  property_count: 5
+  slug: dependency-track-create-component-property-request
 - name: create-component-request
   property_count: 21
   slug: dependency-track-create-component-request
+- name: CreateLicenseGroupRequest
+  property_count: 1
+  slug: dependency-track-create-license-group-request
+- name: CreateLicenseRequest
+  property_count: 10
+  slug: dependency-track-create-license-request
 - name: create-oauth-token-request
   property_count: 6
   slug: dependency-track-create-oauth-token-request
+- name: CreateOidcGroupRequest
+  property_count: 1
+  slug: dependency-track-create-oidc-group-request
+- name: CreatePolicyConditionRequest
+  property_count: 4
+  slug: dependency-track-create-policy-condition-request
+- name: CreateProjectPropertyRequest
+  property_count: 5
+  slug: dependency-track-create-project-property-request
+- name: CreateRepositoryRequest
+  property_count: 8
+  slug: dependency-track-create-repository-request
+- name: create-secret-request
+  property_count: 3
+  slug: dependency-track-create-secret-request
+- name: create-service-account-api-key-request
+  property_count: 2
+  slug: dependency-track-create-service-account-api-key-request
+- name: create-service-account-api-key-response
+  property_count: 3
+  slug: dependency-track-create-service-account-api-key-response
+- name: create-workload-identity-binding-request
+  property_count: 3
+  slug: dependency-track-create-workload-identity-binding-request
 - name: create-workload-identity-provider-request
   property_count: 7
   slug: dependency-track-create-workload-identity-provider-request
+- name: CvssScoreResponse
+  property_count: 6
+  slug: dependency-track-cvss-score-response
+- name: Cwe
+  property_count: 2
+  slug: dependency-track-cwe
+- name: DeleteProjectPropertyRequest
+  property_count: 2
+  slug: dependency-track-delete-project-property-request
+- name: DependencyGraphResponse
+  property_count: 6
+  slug: dependency-track-dependency-graph-response
+- name: extension-config-schema
+  property_count: 1
+  slug: dependency-track-extension-config-schema
+- name: Finding
+  property_count: 5
+  slug: dependency-track-finding
+- name: get-extension-config-response
+  property_count: 1
+  slug: dependency-track-get-extension-config-response
+- name: get-service-account-response
+  property_count: 6
+  slug: dependency-track-get-service-account-response
+- name: IsTokenBeingProcessedResponse
+  property_count: 2
+  slug: dependency-track-is-token-being-processed-response
+- name: kev-data-source-mirror-status
+  property_count: 4
+  slug: dependency-track-kev-data-source-mirror-status
+- name: LicenseGroupResponse
+  property_count: 4
+  slug: dependency-track-license-group-response
+- name: LicenseResponse
+  property_count: 13
+  slug: dependency-track-license-response
+- name: list-extension-points-response
+  property_count: 3
+  slug: dependency-track-list-extension-points-response
+- name: list-extensions-response
+  property_count: 3
+  slug: dependency-track-list-extensions-response
+- name: list-secrets-response
+  property_count: 3
+  slug: dependency-track-list-secrets-response
+- name: list-workload-identity-bindings-response
+  property_count: 3
+  slug: dependency-track-list-workload-identity-bindings-response
+- name: MappedLdapGroupRequest
+  property_count: 2
+  slug: dependency-track-mapped-ldap-group-request
+- name: MappedLdapGroupResponse
+  property_count: 2
+  slug: dependency-track-mapped-ldap-group-response
+- name: MappedOidcGroupRequest
+  property_count: 2
+  slug: dependency-track-mapped-oidc-group-request
+- name: MappedOidcGroupResponse
+  property_count: 2
+  slug: dependency-track-mapped-oidc-group-response
 - name: NotificationRule
   property_count: 20
   slug: dependency-track-notification-rule
+- name: OidcGroupResponse
+  property_count: 2
+  slug: dependency-track-oidc-group-response
+- name: PolicyConditionResponse
+  property_count: 5
+  slug: dependency-track-policy-condition-response
 - name: PortfolioMetrics
   property_count: 33
   slug: dependency-track-portfolio-metrics
 - name: ProjectMetrics
   property_count: 31
   slug: dependency-track-project-metrics
+- name: ProjectPropertyResponse
+  property_count: 5
+  slug: dependency-track-project-property-response
 - name: Project
   property_count: 33
   slug: dependency-track-project
+- name: RepositoryMetaComponent
+  property_count: 6
+  slug: dependency-track-repository-meta-component
+- name: RepositoryResponse
+  property_count: 10
+  slug: dependency-track-repository-response
+- name: Score
+  property_count: 6
+  slug: dependency-track-score
+- name: secret-metadata
+  property_count: 4
+  slug: dependency-track-secret-metadata
+- name: system-capabilities-response
+  property_count: 1
+  slug: dependency-track-system-capabilities-response
+- name: TeamPermissionsSetRequest
+  property_count: 2
+  slug: dependency-track-team-permissions-set-request
+- name: Team
+  property_count: 10
+  slug: dependency-track-team
+- name: test-extension-response
+  property_count: 1
+  slug: dependency-track-test-extension-response
+- name: UpdateConfigPropertyRequest
+  property_count: 3
+  slug: dependency-track-update-config-property-request
+- name: update-extension-config-request
+  property_count: 1
+  slug: dependency-track-update-extension-config-request
+- name: UpdateLicenseGroupRequest
+  property_count: 2
+  slug: dependency-track-update-license-group-request
+- name: UpdateOidcGroupRequest
+  property_count: 2
+  slug: dependency-track-update-oidc-group-request
+- name: UpdatePolicyConditionRequest
+  property_count: 5
+  slug: dependency-track-update-policy-condition-request
+- name: UpdateProjectPropertyRequest
+  property_count: 3
+  slug: dependency-track-update-project-property-request
+- name: UpdateRepositoryRequest
+  property_count: 7
+  slug: dependency-track-update-repository-request
+- name: update-secret-request
+  property_count: 2
+  slug: dependency-track-update-secret-request
+- name: update-service-account-request
+  property_count: 2
+  slug: dependency-track-update-service-account-request
 - name: update-workload-identity-provider-request
   property_count: 5
   slug: dependency-track-update-workload-identity-provider-request
+- name: UserPermissionsSetRequest
+  property_count: 2
+  slug: dependency-track-user-permissions-set-request
+- name: User
+  property_count: 4
+  slug: dependency-track-user
 - name: Vulnerability
   property_count: 45
   slug: dependency-track-vulnerability
@@ -530,7 +714,7 @@ modified: '2026-10-09'
 name: Dependency-Track
 nav: Providers
 network: true
-overview: 'Dependency-Track publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including Acl API, Analysis API, Badge API, and 45 more. Tagged areas include Company, SBOM, Software Supply Chain, Vulnerability Management, and Open Source.
+overview: 'Dependency-Track publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Acl API, Analysis API, Badge API, and 45 more. Tagged areas include Company, SBOM, Software Supply Chain, Vulnerability Management, and Open Source.
 
 
   The Dependency-Track catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -538,13 +722,13 @@ overview: 'Dependency-Track publishes 48 API contracts indexed on the [APIs.io](
 
   Dependency-Track''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, engineering blog, support, and 32 more developer resources.'
 plans:
-- name: Dependency Track Plans Pricing
+- name: Dependency-Track Plans Pricing
   plan_count: 1
   slug: dependency-track-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Dependency Track Rate Limits
+  name: Dependency-Track Rate Limits
   slug: dependency-track-rate-limits
 rules:
 - authorship: unmarked
@@ -574,23 +758,40 @@ rules:
   slug: dependency-track-rules
 score:
   band: developing
-  composite: 42.5
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 48.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.1
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 36
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 35.6
-    contract_quality: 64.8
-    developer_ergonomics: 38.7
-    discoverability: 57.1
-    operational_transparency: 28.9
-  previous_composite: 47.5
+    contract_quality: 72.2
+    developer_ergonomics: 56.5
+    discoverability: 67.9
+    operational_transparency: 35.7
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -607,20 +808,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/dependency-track/dependency-track-2026-10-11T103651.png
 security:
 - kind: authentication
-  name: Dependency Track Authentication
+  name: Dependency-Track Authentication
   slug: dependency-track-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Dependency Track Domain Security
+  name: Dependency-Track Domain Security
   slug: dependency-track-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: quarter
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 47.5
-  scored_at: '2026-11-06'
+  score: 44.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 4
   human_in_the_loop: 0
   name: Envato Agentic Access
-  operation_count: 11
+  operation_count: 49
   slug: envato-agentic-access
-  summary_line: 11 operations
+  summary_line: 49 operations · 4 acting
 api_count: 2
 apis:
 - description: Affiliate-only API for Envato Elements (subscription-based stock media). Provides search and metadata for catalog discovery within affiliate properties; not a general-purpose download API.
@@ -326,14 +330,39 @@ common:
   title: ''
   type: Newsroom
   url: https://elements.envato.com/learn/c/news
+- group: commercial
+  href: https://artifacts.apis.io/envato/terms/envato-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/envato-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/envato/privacy/envato-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/envato-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/envato/eligibility/envato-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/envato-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/envato/ai-preferences/envato-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/envato-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/envato/data-license/envato-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/envato-data-license.yml
 created: '2026-05-08'
 description: Envato runs Envato Market (per-asset marketplaces like ThemeForest, CodeCanyon, AudioJungle, VideoHive, GraphicRiver, 3DOcean, PhotoDune) and Envato Elements (subscription-based unlimited stock media). The Envato API exposes Market endpoints for items, search, downloads, user accounts, and earnings, documented at build.envato.com; Elements runs an affiliate program, but no public affiliate API documentation was found as of 2026-10.
 finops:
 - has_sources: true
-  method: generated
+  method: derived
   name: Envato Finops
-  primary_unit: ''
-  service_category: Stock Media / Digital Marketplace
+  primary_unit: subscription
+  service_category: ''
   slug: envato-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/envato.png
@@ -370,18 +399,18 @@ modified: '2026-10-21'
 name: Envato
 nav: Providers
 network: true
-overview: 'Envato publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Market API, Search API, and 1 more. Tagged areas include Stock Media, Marketplace, Themes, Audio, and Video.
+overview: 'Envato publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Market API, Search API, and 1 more. Tagged areas include Stock Media, Marketplace, Themes, Audio, and Video.
 
 
   The Envato catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Envato''s developer surface includes documentation, authentication, engineering blog, API reference, getting-started guide, support, pricing, and 44 more developer resources.'
+  Envato''s developer surface includes documentation, authentication, engineering blog, API reference, getting-started guide, support, pricing, and 49 more developer resources.'
 plans:
 - name: Envato Plans Pricing
   plan_count: 4
   slug: envato-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Envato Rate Limits
@@ -405,23 +434,40 @@ scopes:
   slug: envato-scopes
   summary_line: 18 scopes · implicit
 score:
-  band: developing
-  composite: 51.7
+  band: strong
+  composite: 65.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.11
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 82.8
+    artifact_dirs: 41
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 48.3
-    developer_ergonomics: 51.8
-    discoverability: 69.2
-    operational_transparency: 36.8
+    contract_quality: 52.6
+    developer_ergonomics: 66.1
+    discoverability: 80.0
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -429,7 +475,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 59.0
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -445,10 +491,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

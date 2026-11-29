@@ -19,30 +19,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: platform
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 41.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Citedindex Com Agentic Access
+  name: CitedIndex Agentic Access
   operation_count: 24
   slug: citedindex-com-agentic-access
   summary_line: 24 operations · 6 acting
@@ -100,6 +104,7 @@ apis:
   slug: citedindex-com-guides-api
 - baseURL: https://citedindex.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Index.json API from CitedIndex — 1 operation(s) for index.json.
   name: CitedIndex Index.json API
   slug: citedindex-com-index-json-api
@@ -110,6 +115,7 @@ apis:
   slug: citedindex-com-lead-api
 - baseURL: https://citedindex.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Listings.json API from CitedIndex — 1 operation(s) for listings.json.
   name: CitedIndex Listings.json API
   slug: citedindex-com-listings-json-api
@@ -287,6 +293,26 @@ common:
   title: ''
   type: Website
   url: https://citedindex.com/
+- group: commercial
+  href: https://artifacts.apis.io/citedindex-com/terms/citedindex-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/citedindex-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/citedindex-com/privacy/citedindex-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/citedindex-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/citedindex-com/eligibility/citedindex-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/citedindex-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/citedindex-com/ai-preferences/citedindex-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/citedindex-com-ai-preferences.yml
 created: '2026-11-03'
 description: 'citedindex-com is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
 image: https://citedindex.com/og/home.png
@@ -323,14 +349,14 @@ modified: '2026-11-03'
 name: CitedIndex
 nav: Providers
 network: true
-overview: 'CitedIndex publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alternatives.md API, Best API, Blog API, and 19 more. Tagged areas include Company.
+overview: 'CitedIndex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Alternatives.md API, Best API, Blog API, and 19 more. Tagged areas include Company.
 
 
   The CitedIndex catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CitedIndex''s developer surface includes documentation, engineering blog, API reference, authentication, and 23 more developer resources.'
-random_paper: 5
+  CitedIndex''s developer surface includes documentation, engineering blog, API reference, authentication, and 27 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -345,22 +371,47 @@ rules:
     warn: 5
   slug: citedindex-com-rules
 score:
-  band: thin
-  composite: 32.3
+  band: developing
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.14
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 57.6
-    developer_ergonomics: 23.2
-    discoverability: 48.3
-    operational_transparency: 5.3
+    contract_quality: 64.9
+    developer_ergonomics: 32.7
+    discoverability: 68.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -376,24 +427,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Citedindex Com Authentication
+  name: CitedIndex Authentication
   slug: citedindex-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Citedindex Com Domain Security
+  name: CitedIndex Domain Security
   slug: citedindex-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Citedindex Com Vulnerability Disclosure
+  name: CitedIndex Vulnerability Disclosure
   slug: citedindex-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

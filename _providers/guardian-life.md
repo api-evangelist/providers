@@ -1,12 +1,13 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  label: Enterprise · Approval required
+  onboarding: approval
+  pricing: enterprise
   public: false
   source:
-  - security
+  - authentication
+  - documentation
   trial: false
   try_now: false
 agent_readiness:
@@ -19,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 15
 apis:
 - description: 'Secure, real-time EOI decisioning on a benefit technology partner''s platform when required by an elected Guardian benefit. Employees required to submit EOI are presented the required health questions '
@@ -144,6 +149,26 @@ common:
   title: ''
   type: PressCenter
   url: https://www.guardianlife.com/news/press-center
+- group: commercial
+  href: https://artifacts.apis.io/guardian-life/terms/guardian-life-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/guardian-life-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/guardian-life/eligibility/guardian-life-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/guardian-life-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/guardian-life/ai-preferences/guardian-life-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/guardian-life-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/guardian-life/data-license/guardian-life-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/guardian-life-data-license.yml
 created: '2026-03-21'
 description: 'The Guardian Life Insurance Company of America is one of the largest mutual life insurance companies in the United States, providing life insurance, disability income insurance, dental insurance, and other employee benefits. Guardian operates a partner developer portal, Guardian Connect, built on Apigee, exposing a catalog of group and retail insurance APIs covering evidence of insurability, member benefits enrollment, policy and plan configuration, group rating and quoting, dental provider directory and verification of benefits, underwriting data, and life illustration. The Member Benefits APIs implement the LIMRA Data Exchange (LDEx) Standards. Access is partner-gated: a partner agreement is established first, after which Guardian issues a registration code and partner key, and API keys are minted per partner app subject to administrator approval. Authentication is JWT with OpenID Connect login. No OpenAPI, Swagger, or other machine-readable contract is published publicly
   — the API reference sits behind partner login — so the APIs below are recorded from Guardian''s own public catalog descriptions.'
@@ -156,17 +181,28 @@ network: true
 overview: 'Guardian Life is listed with 15 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Life Insurance, Disability Insurance, Dental Insurance, and Employee Benefits.
 
 
-  Guardian Life''s developer surface includes API reference, getting-started guide, FAQ, support, and 10 more developer resources.'
+  Guardian Life''s developer surface includes API reference, getting-started guide, FAQ, support, and 14 more developer resources.'
 press:
 - date: ''
   title: AM Best Affirms Credit Ratings of Guardian Life Insurance ...
   url: https://news.ambest.com/newscontent.aspx?refnum=242902&altsrc=23
-random_paper: 8
+random_paper: 4
 score:
   band: emerging
-  composite: 18.6
+  composite: 20.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.39
+      facet: regulatory
+      mean: 16.6
+      score: 14.0
+      weight: 0.15
+    base: 20.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.43
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -174,21 +210,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 33.3
-    discoverability: 62.5
-    operational_transparency: 10.5
-  previous_composite: 18.6
+    discoverability: 69.6
+    operational_transparency: 9.5
+  previous_composite: 20.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 14.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-11-06'
+  score: 50.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Woz Api Nl Agentic Access
+  name: woz-api-nl Agentic Access
   operation_count: 14
   slug: woz-api-nl-agentic-access
   summary_line: 14 operations · 7 acting
@@ -68,8 +72,13 @@ apis:
   description: 'Starten zonder account: een gratis proefsleutel, het e-mailadres van de gebruiker, en een betaallink voor credits. Voor AI-assistenten en scripts.'
   name: woz-api-nl Proef API
   slug: woz-api-nl-proef-api
-artifact_total: 17
+artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/woz-api-nl/capabilities/woz-api-nl-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/woz-api-nl-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/woz-api-nl/agentic-access/woz-api-nl-agentic-access.yml
   title: ''
@@ -188,6 +197,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://woz-api.nl/privacy
+- group: commercial
+  href: https://artifacts.apis.io/woz-api-nl/terms/woz-api-nl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/woz-api-nl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/woz-api-nl/privacy/woz-api-nl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/woz-api-nl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/woz-api-nl/eligibility/woz-api-nl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/woz-api-nl-eligibility.yml
 created: '2026-10-31'
 description: WOZ API provides developers access to official WOZ property valuation data for Dutch addresses. It offers endpoints for WOZ values, BAG building information, cadastral parcels, energy labels, and subsidy eligibility. Users can obtain up to 10 free credits and pay per address thereafter. The service supports multiple programming languages with client libraries and detailed documentation.
 image: https://woz-api.nl/img/og-wozapi.png
@@ -195,6 +219,9 @@ json_schemas:
 - name: BetaalLinkAntwoord
   property_count: 6
   slug: woz-api-nl-betaal-link-antwoord
+- name: CreditsResponse
+  property_count: 2
+  slug: woz-api-nl-credits-response
 - name: LijstAanvraag
   property_count: 5
   slug: woz-api-nl-lijst-aanvraag
@@ -224,14 +251,14 @@ modified: '2026-10-31'
 name: woz-api-nl
 nav: Providers
 network: true
-overview: 'woz-api-nl publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Adressen API, Lijst API, and 1 more. Tagged areas include Real Estate, Netherlands, Property Valuation, and WOZ.
+overview: 'woz-api-nl publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Adressen API, Lijst API, and 1 more. Tagged areas include Real Estate, Netherlands, Property Valuation, and WOZ.
 
 
   The woz-api-nl catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  woz-api-nl''s developer surface includes authentication, documentation, API reference, pricing, and 21 more developer resources.'
-random_paper: 14
+  woz-api-nl''s developer surface includes authentication, documentation, API reference, pricing, and 25 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -246,28 +273,45 @@ rules:
     warn: 0
   slug: woz-api-nl-rules
 scopes:
-- name: Woz Api Nl Scopes
+- name: woz-api-nl Scopes
   scope_count: 2
   slug: woz-api-nl-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.62
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 57.0
     catalog_earned_first_party: 0.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 19.7
-    contract_quality: 65.2
-    developer_ergonomics: 33.8
-    discoverability: 56.7
-    operational_transparency: 10.5
+    contract_quality: 73.6
+    developer_ergonomics: 42.1
+    discoverability: 76.7
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -276,7 +320,13 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 46.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,21 +342,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Woz Api Nl Authentication
+  name: woz-api-nl Authentication
   slug: woz-api-nl-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Woz Api Nl Domain Security
+  name: woz-api-nl Domain Security
   slug: woz-api-nl-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: woz-api-nl

@@ -1,32 +1,39 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 2
   human_in_the_loop: 0
   name: Google Cloud Trace Agentic Access
-  operation_count: 5
+  operation_count: 2
   slug: google-cloud-trace-agentic-access
-  summary_line: 5 operations · 3 acting
+  summary_line: 2 operations · 2 acting
 api_count: 1
 apis:
 - baseURL: https://cloudtrace.googleapis.com
@@ -52,7 +60,7 @@ apis:
   description: The Projects API from Google Cloud Trace — 4 operation(s) for projects.
   name: Google Cloud Trace Projects API
   slug: google-cloud-trace-projects-api
-artifact_total: 11
+artifact_total: 16
 collections:
 - collection_type: postman
   name: Google Cloud Trace Projects API
@@ -64,6 +72,123 @@ collections:
   name: Google Cloud Trace API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-trace/rules/google-cloud-trace-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-trace-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-trace/rules/google-cloud-trace-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-trace-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-trace/json-ld/google-cloud-trace-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-trace-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-trace/vocabulary/google-cloud-trace-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-trace-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-trace/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-trace/data-model/google-cloud-trace-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-trace-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-trace/changelog/google-cloud-trace-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-trace-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-trace/conventions/google-cloud-trace-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-trace-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-trace/lifecycle/google-cloud-trace-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-trace-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-trace/errors/google-cloud-trace-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-trace-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-trace/conformance/google-cloud-trace-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-trace-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-trace/grpc/google-cloud-trace-tracing.proto
+  title: ''
+  type: Protobuf
+  url: grpc/google-cloud-trace-tracing.proto
+- group: other
+  href: https://artifacts.apis.io/google-cloud-trace/grpc/google-cloud-trace-trace.proto
+  title: ''
+  type: Protobuf
+  url: grpc/google-cloud-trace-trace.proto
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-trace/llms/google-cloud-trace-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-trace-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-trace/well-known/google-cloud-trace-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-trace-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-trace/well-known/google-cloud-trace-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-trace-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-trace/hosts/google-cloud-trace-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-trace-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-trace/packages/google-cloud-trace-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-trace-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-trace/packages/google-cloud-trace-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-trace-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1964969195:1794451872130507
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-trace/scopes/google-cloud-trace-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/google-cloud-trace-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-trace/authentication/google-cloud-trace-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/google-cloud-trace-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-trace/plans/google-cloud-trace-plans-pricing.yml
   title: ''
@@ -156,6 +281,26 @@ common:
   title: ''
   type: Blog
   url: https://docs.cloud.google.com/feeds/trace-release-notes.xml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-trace/terms/google-cloud-trace-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-trace-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-trace/eligibility/google-cloud-trace-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-trace-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-cloud-trace/ai-preferences/google-cloud-trace-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-cloud-trace-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-trace/data-license/google-cloud-trace-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-trace-data-license.yml
 created: '2026-03-13'
 description: Google Cloud Trace is a distributed tracing system that collects latency data from applications and displays it in near real-time. It helps developers understand how requests propagate through their application, identify performance bottlenecks, and analyze latency across microservices and distributed architectures running on Google Cloud.
 finops:
@@ -167,23 +312,28 @@ finops:
   slug: google-cloud-trace-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-trace.png
+jsonld:
+- class_count: 17
+  name: Google Cloud Trace Context
+  property_count: 53
+  slug: google-cloud-trace-context
 layout: provider
 modified: '2026-05-19'
 name: Google Cloud Trace
 nav: Providers
 network: true
-overview: 'Google Cloud Trace publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Projects API. Tagged areas include Distributed Tracing, Google Cloud, Latency, Observability, and Performance.
+overview: 'Google Cloud Trace is listed with 1 API on the [APIs.io](https://apis.io/) network: Projects API. Tagged areas include Distributed Tracing, Google Cloud, Latency, Observability, and Performance.
 
 
-  The Google Cloud Trace catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Cloud Trace catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Trace''s developer surface includes developer portal, getting-started guide, documentation, authentication, pricing, support, engineering blog, and 14 more developer resources.'
+  Google Cloud Trace''s developer surface includes changelog, sandbox, authentication, developer portal, getting-started guide, documentation, pricing, and 42 more developer resources.'
 plans:
 - name: Google Cloud Trace Plans Pricing
   plan_count: 3
   slug: google-cloud-trace-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Google Cloud Trace Rate Limits
@@ -200,46 +350,87 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-trace-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Google Cloud Trace API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-cloud-trace-rules
+scopes:
+- name: Google Cloud Trace Scopes
+  scope_count: 2
+  slug: google-cloud-trace-scopes
+  summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 42.0
+  band: strong
+  composite: 62.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.21
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 51.7
+    artifact_dirs: 44
+    catalog_earned: 65.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.4
+    catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 9.8
-    contract_quality: 50.2
-    developer_ergonomics: 51.2
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 42.0
+    access_clarity: 44.7
+    contract_governance: 22.0
+    contract_quality: 76.9
+    developer_ergonomics: 67.3
+    discoverability: 83.9
+    operational_transparency: 50.0
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 50.0
+      total: 2
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/google-cloud-trace/google-cloud-trace-2026-06-20T182143.png
 security:
+- kind: authentication
+  name: Google Cloud Trace Authentication
+  slug: google-cloud-trace-authentication
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Cloud Trace Domain Security
   slug: google-cloud-trace-domain-security
@@ -248,6 +439,10 @@ security:
   name: Google Cloud Trace Vulnerability Disclosure
   slug: google-cloud-trace-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: write-trace-spans
+  slug: google-cloud-trace-write-spans
 slug: google-cloud-trace
 tags:
 - Distributed Tracing

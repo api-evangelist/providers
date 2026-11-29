@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.9
-  scored_at: '2026-11-06'
+  score: 47.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 59
+- acting_count: 52
   human_in_the_loop: 4
-  name: Line Agentic Access
+  name: LINE Agentic Access
   operation_count: 111
   slug: line-agentic-access
-  summary_line: 111 operations · 59 acting · 4 human-in-the-loop
+  summary_line: 111 operations · 52 acting · 4 human-in-the-loop
 api_count: 9
 apis:
 - description: End-user authentication and authorization over OAuth 2.0 authorization code grant and OpenID Connect. Authorization runs at access.line.me; token, userinfo, revocation and JWKS endpoints are on api.li
@@ -157,8 +161,8 @@ apis:
     question: Which LINE Official Accounts have my module channel attached?
   phrasing_ops: 4
   slug: line-line-module-api
-- baseURL: https://api.line.me
-  baseurl_source: declared
+- baseURL: https://manager.line.biz
+  baseurl_source: contract
   description: The line-module-attach API from LINE — 1 operation(s) for line-module-attach.
   name: LINE Module Attach API
   phrasing_intents:
@@ -553,12 +557,17 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/line/line-openapi/blob/fa5577c9ea874d2dbd8fadc85a4cb3a1b29d8cbe/.spectral.yaml
+- group: other
+  href: https://artifacts.apis.io/line/privacy/line-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/line-privacy-policy.yml
 created: '2026-05-11'
 description: LINE is a Japan-based messaging platform operated by LY Corporation, with over 200 million monthly active users across Japan, Taiwan, Thailand and Indonesia, offering messaging, payments, news and a broad ecosystem of services. The LINE Developers platform exposes public APIs for building chatbots and Official Accounts (Messaging API), issuing and rotating credentials (Channel Access Token API), reading delivery and audience analytics (Insight API), building marketing audiences (Manage Audience API), running web apps inside the LINE client (LIFF), and social login via LINE Login v2.1 over OAuth 2.0 and OpenID Connect. LINE publishes nine first-party OpenAPI documents covering 111 operations at github.com/line/line-openapi and generates all six official server SDKs from them. Server API calls authenticate with a channel access token presented as an HTTP Bearer credential and scoped to a single LINE channel.
 finops:
 - has_sources: true
   method: derived
-  name: Line Finops
+  name: LINE Finops
   primary_unit: messages
   service_category: ''
   slug: line-finops
@@ -573,21 +582,21 @@ modified: '2026-09-16'
 name: LINE
 nav: Providers
 network: true
-overview: 'LINE publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channel Access Token API, Dummy API, Insight API, and 9 more. Tagged areas include Messaging, Chatbots, Social Login, Mini Apps, and Marketing.
+overview: 'LINE publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Channel Access Token API, Dummy API, Insight API, and 9 more. Tagged areas include Messaging, Chatbots, Social Login, Mini Apps, and Marketing.
 
 
   The LINE catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  LINE''s developer surface includes authentication, CLI, sandbox, changelog, documentation, API reference, getting-started guide, and 48 more developer resources.'
+  LINE''s developer surface includes authentication, CLI, sandbox, changelog, documentation, API reference, getting-started guide, and 49 more developer resources.'
 plans:
-- name: Line Plans Pricing
+- name: LINE Plans Pricing
   plan_count: 3
   slug: line-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 10
-  name: Line Rate Limits
+  name: LINE Rate Limits
   slug: line-rate-limits
 rules:
 - authorship: generated
@@ -616,28 +625,45 @@ rules:
     warn: 0
   slug: line-line-openapi-spectral-rules
 scopes:
-- name: Line Scopes
+- name: LINE Scopes
   scope_count: 3
   slug: line-scopes
   summary_line: 3 scopes · authorization_code
 score:
   band: exemplar
-  composite: 74.5
+  composite: 71.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.35
+      facet: regulatory
+      mean: 17.9
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.4
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 38
     catalog_earned: 75.0
     catalog_earned_first_party: 32.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 72.3
     contract_governance: 42.4
-    contract_quality: 57.0
+    contract_quality: 57.3
     developer_ergonomics: 80.4
     discoverability: 76.7
-    operational_transparency: 92.1
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -645,7 +671,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 74.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 71.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -662,8 +694,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -671,15 +703,15 @@ score:
 screenshot: https://apis.io/screenshots/line/line-2026-06-20T184539.png
 security:
 - kind: authentication
-  name: Line Authentication
+  name: LINE Authentication
   slug: line-authentication
   summary_line: http/oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Line Domain Security
+  name: LINE Domain Security
   slug: line-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Line Vulnerability Disclosure
+  name: LINE Vulnerability Disclosure
   slug: line-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.paperlessparts.com/v2
@@ -283,6 +287,31 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/part-os/core-python
+- group: commercial
+  href: https://artifacts.apis.io/paperless-parts/terms/paperless-parts-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paperless-parts-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paperless-parts/privacy/paperless-parts-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paperless-parts-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/paperless-parts/eligibility/paperless-parts-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paperless-parts-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/paperless-parts/ai-preferences/paperless-parts-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/paperless-parts-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/paperless-parts/data-license/paperless-parts-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/paperless-parts-data-license.yml
 created: '2026-08-26'
 description: Paperless Parts, Inc. is a Boston-based manufacturing software company founded in 2017 that builds a secure, ITAR-compliant cloud quoting and sales platform for custom part manufacturers — job shops, contract manufacturers and rapid-prototype businesses working in CNC machining, sheet metal fabrication, Swiss screw machining, wire EDM, waterjet and additive manufacturing. A patented geometry engine analyses uploaded CAD to automate costing, and the P3L pricing language lets a shop encode its own pricing logic. The company publishes a public REST API in two live versions (v1 and v2) at api.paperlessparts.com, covering quotes, quote items, orders, jobs, parts, processes, contacts and accounts, custom pricing tables, purchased components, and a managed integrations framework with a poll-based Streaming API for reacting to platform events. A first-party Python SDK is published on GitHub under the part-os organization.
 finops:
@@ -299,13 +328,13 @@ modified: '2026-10-06'
 name: Paperless Parts
 nav: Providers
 network: true
-overview: 'Paperless Parts publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contacts API, Custom Tables API, Customers API, and 9 more. Tagged areas include Company, Manufacturing, Quoting, CNC Machining, and Sheet Metal.
+overview: 'Paperless Parts publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Contacts API, Custom Tables API, Customers API, and 9 more. Tagged areas include Company, Manufacturing, Quoting, CNC Machining, and Sheet Metal.
 
 
   The Paperless Parts catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Paperless Parts'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Paperless Parts'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: Paperless Parts Plans Pricing
   plan_count: 0
@@ -330,22 +359,39 @@ rules:
   slug: paperless-parts-rules
 score:
   band: strong
-  composite: 56.5
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 51.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.49
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 62.3
+    contract_quality: 62.5
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -353,7 +399,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 55.7
+  previous_composite: 57.5
   provenance:
     conformance: first-party
     contracts:
@@ -369,8 +415,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

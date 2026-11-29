@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 39.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: C Hoare And Co Agentic Access
+  name: C. Hoare & Co. Agentic Access
   operation_count: 66
   slug: c-hoare-and-co-agentic-access
   summary_line: 66 operations · 20 acting
@@ -70,8 +74,8 @@ apis:
   description: The Beneficiaries API from C. Hoare & Co. — 2 operation(s) for beneficiaries.
   name: C. Hoare & Co. Beneficiaries API
   slug: c-hoare-and-co-beneficiaries-api
-- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/aisp
-  baseurl_source: declared
+- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1
+  baseurl_source: contract
   description: The Client Registration API from C. Hoare & Co. — 2 operation(s) for client registration.
   name: C. Hoare & Co. Client Registration API
   slug: c-hoare-and-co-client-registration-api
@@ -80,38 +84,38 @@ apis:
   description: The Direct Debits API from C. Hoare & Co. — 2 operation(s) for direct debits.
   name: C. Hoare & Co. Direct Debits API
   slug: c-hoare-and-co-direct-debits-api
-- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/aisp
-  baseurl_source: declared
+- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/pisp
+  baseurl_source: contract
   description: The Domestic Payments API from C. Hoare & Co. — 5 operation(s) for domestic payments.
   name: C. Hoare & Co. Domestic Payments API
   slug: c-hoare-and-co-domestic-payments-api
-- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/aisp
-  baseurl_source: declared
+- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/pisp
+  baseurl_source: contract
   description: The Domestic Scheduled Payments API from C. Hoare & Co. — 4 operation(s) for domestic scheduled payments.
   name: C. Hoare & Co. Domestic Scheduled Payments API
   slug: c-hoare-and-co-domestic-scheduled-payments-api
-- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/aisp
-  baseurl_source: declared
+- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/pisp
+  baseurl_source: contract
   description: The Domestic Standing Orders API from C. Hoare & Co. — 4 operation(s) for domestic standing orders.
   name: C. Hoare & Co. Domestic Standing Orders API
   slug: c-hoare-and-co-domestic-standing-orders-api
-- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/aisp
-  baseurl_source: declared
+- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/pisp
+  baseurl_source: contract
   description: The File Payments API from C. Hoare & Co. — 6 operation(s) for file payments.
   name: C. Hoare & Co. File Payments API
   slug: c-hoare-and-co-file-payments-api
-- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/aisp
-  baseurl_source: declared
+- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/pisp
+  baseurl_source: contract
   description: The International Payments API from C. Hoare & Co. — 5 operation(s) for international payments.
   name: C. Hoare & Co. International Payments API
   slug: c-hoare-and-co-international-payments-api
-- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/aisp
-  baseurl_source: declared
+- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/pisp
+  baseurl_source: contract
   description: The International Scheduled Payments API from C. Hoare & Co. — 5 operation(s) for international scheduled payments.
   name: C. Hoare & Co. International Scheduled Payments API
   slug: c-hoare-and-co-international-scheduled-payments-api
-- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/aisp
-  baseurl_source: declared
+- baseURL: https://api.hoaresbank.co.uk/open-banking/v3.1/pisp
+  baseurl_source: contract
   description: The International Standing Orders API from C. Hoare & Co. — 4 operation(s) for international standing orders.
   name: C. Hoare & Co. International Standing Orders API
   slug: c-hoare-and-co-international-standing-orders-api
@@ -308,6 +312,11 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/c-hoare-and-co-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/c-hoare-and-co/privacy/c-hoare-and-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/c-hoare-and-co-privacy-policy.yml
 created: '2026-07-23'
 description: C. Hoare & Co. (Hoares Bank) is the United Kingdom's oldest privately-owned bank, founded in 1672 by Sir Richard Hoare and owned continuously by the Hoare family for twelve generations, operating a bespoke private banking, lending, and wealth business from Fleet Street in London and an office in Cambridge. It is an FCA-authorised ASPSP (Account Servicing Payment Service Provider) and a regulated participant in UK Open Banking under PSD2. As a private bank it is not one of the CMA9 mandated institutions, so it does not publish the unauthenticated Open Data (ATM / branch / product) reference APIs; instead it exposes the OBIE Read/Write standard through a MuleSoft Anypoint developer portal at developer.hoaresbank.co.uk, publishing Account and Transaction Information (AIS), Payment Initiation (PIS), and Dynamic Client Registration conformant to the Open Banking Implementation Entity (OBIE) v3.1 standard. Production access is FAPI-secured with OAuth2/OIDC, PSD2 strong customer authentication,
   and mutual-TLS client authentication using OBIE/eIDAS certificates after third-party provider onboarding.
@@ -317,14 +326,14 @@ modified: '2026-10-06'
 name: C. Hoare & Co.
 nav: Providers
 network: true
-overview: 'C. Hoare & Co. publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access API, Accounts API, Balances API, and 17 more. Tagged areas include Financial Services, Banking, Private Bank, Open Banking, and PSD2.
+overview: 'C. Hoare & Co. publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Account Access API, Accounts API, Balances API, and 17 more. Tagged areas include Financial Services, Banking, Private Bank, Open Banking, and PSD2.
 
 
   The C. Hoare & Co. catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  C. Hoare & Co.''s developer surface includes engineering blog, authentication, documentation, support, legal docs, and 27 more developer resources.'
-random_paper: 6
+  C. Hoare & Co.''s developer surface includes engineering blog, authentication, documentation, support, legal docs, and 28 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -339,15 +348,32 @@ rules:
     warn: 13
   slug: c-hoare-and-co-rules
 scopes:
-- name: C Hoare And Co Scopes
+- name: C. Hoare & Co. Scopes
   scope_count: 2
   slug: c-hoare-and-co-scopes
   summary_line: 2 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 43.2
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.4
+      score: 43.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.86
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -355,9 +381,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 47.8
+    contract_quality: 52.1
     developer_ergonomics: 47.0
     discoverability: 78.6
     operational_transparency: 0.0
@@ -369,7 +395,13 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 43.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -385,9 +417,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 48.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -395,11 +427,11 @@ score:
 screenshot: https://apis.io/screenshots/c-hoare-and-co/c-hoare-and-co-2026-07-25T204150.png
 security:
 - kind: authentication
-  name: C Hoare And Co Authentication
+  name: C. Hoare & Co. Authentication
   slug: c-hoare-and-co-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: C Hoare And Co Domain Security
+  name: C. Hoare & Co. Domain Security
   slug: c-hoare-and-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

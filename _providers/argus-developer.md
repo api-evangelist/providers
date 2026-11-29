@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 2.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Altus Group publishes no public API, OpenAPI or developer program for ARGUS Developer. Probed 2026-09-06: no spec on any Altus host, no developer or docs subdomain resolves, and cloud.altusplatform.co'
@@ -146,6 +150,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/argus-developer-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/argus-developer/compliance/argus-developer-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/argus-developer-compliance.yml
 created: '2024-01-15'
 description: ARGUS Developer is a cloud-based real estate development software platform by Altus Group that enables property developers, appraisers, consultants, and financiers to manage complex, multi-stage development projects from initial feasibility through delivery. It provides development pro forma modeling, residual land value analysis, scenario comparison, cash flow forecasting, and professional reporting. Part of the ARGUS Intelligence Platform by Altus Group, the industry-standard suite for commercial real estate.
 features:
@@ -168,7 +177,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Argus Developer Finops
+  name: ARGUS Developer Finops
   primary_unit: request
   service_category: API
   slug: argus-developer-finops
@@ -191,21 +200,32 @@ network: true
 overview: 'ARGUS Developer publishes no API. The 1 entry listed on the [APIs.io](https://apis.io/) network are product areas recorded for completeness, each marked as not an API. Tagged areas include Altus Group, Commercial Real Estate, Development, Feasibility Analysis, and Real Estate.
 
 
-  ARGUS Developer''s developer surface includes engineering blog, documentation, getting-started guide, developer portal, support, training material, changelog, and 14 more developer resources.'
+  ARGUS Developer''s developer surface includes engineering blog, documentation, getting-started guide, developer portal, support, training material, changelog, and 15 more developer resources.'
 plans:
-- name: Argus Developer Plans Pricing
+- name: ARGUS Developer Plans Pricing
   plan_count: 0
   slug: argus-developer-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Argus Developer Rate Limits
+  name: ARGUS Developer Rate Limits
   slug: argus-developer-rate-limits
 score:
-  band: thin
-  composite: 26.5
+  band: emerging
+  composite: 25.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 24.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.42
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -213,13 +233,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 64.3
-    operational_transparency: 26.3
-  previous_composite: 26.5
+    operational_transparency: 26.2
+  previous_composite: 25.4
   provenance:
     conformance: first-party
   regulatory:
@@ -227,9 +247,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -238,11 +258,11 @@ score:
 screenshot: https://apis.io/screenshots/argus-developer/argus-developer-2026-06-20T172427.png
 security:
 - kind: domain-security
-  name: Argus Developer Domain Security
+  name: ARGUS Developer Domain Security
   slug: argus-developer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Argus Developer Trust Center
+  name: ARGUS Developer Trust Center
   slug: argus-developer-trust-center
   summary_line: SOC 3 Type 2, SOC 3 Type 2, SOC 3 Type 2, ISO/IEC 27001, SOC 2 Type II
 slug: argus-developer

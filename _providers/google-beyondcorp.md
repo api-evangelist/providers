@@ -15,57 +15,56 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
-    dry_run_mode: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 23
   human_in_the_loop: 0
-  name: Google Beyondcorp Agentic Access
-  operation_count: 11
+  name: Google BeyondCorp Agentic Access
+  operation_count: 46
   slug: google-beyondcorp-agentic-access
-  summary_line: 11 operations · 6 acting
-api_count: 1
+  summary_line: 46 operations · 23 acting
+api_count: 2
 apis:
 - baseURL: https://beyondcorp.googleapis.com
   baseurl_source: declared
-  description: Operations for managing BeyondCorp app connectors
-  name: Google BeyondCorp AppConnectors API
-  slug: google-beyondcorp-appconnectors-api
+  description: The Organizations API from Google BeyondCorp — 3 operation(s) for organizations.
+  name: Google BeyondCorp Organizations API
+  slug: google-beyondcorp-organizations-api
 - baseURL: https://beyondcorp.googleapis.com
   baseurl_source: declared
-  description: Operations for managing BeyondCorp security gateways
-  name: Google BeyondCorp SecurityGateways API
-  slug: google-beyondcorp-securitygateways-api
-- baseURL: https://beyondcorp.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing BeyondCorp app connections
-  name: Google BeyondCorp App Connections API
-  slug: google-beyondcorp-app-connections-api
+  description: The Projects API from Google BeyondCorp — 32 operation(s) for projects.
+  name: Google BeyondCorp Projects API
+  slug: google-beyondcorp-projects-api
 artifact_total: 18
 collections:
 - collection_type: open
@@ -81,6 +80,98 @@ collections:
   name: Google BeyondCorp AppConnections SecurityGateways API
   slug: open-google-beyondcorp-securitygateways-api
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: design
+  href: https://artifacts.apis.io/google-beyondcorp/rules/google-beyondcorp-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-beyondcorp-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-beyondcorp/rules/google-beyondcorp-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-beyondcorp-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-beyondcorp/vocabulary/google-beyondcorp-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-beyondcorp-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-beyondcorp/data-model/google-beyondcorp-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-beyondcorp-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/google-beyondcorp/errors/google-beyondcorp-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-beyondcorp-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-beyondcorp/conformance/google-beyondcorp-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-beyondcorp-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-beyondcorp/llms/google-beyondcorp-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-beyondcorp-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-beyondcorp/well-known/google-beyondcorp-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-beyondcorp-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-beyondcorp/well-known/google-beyondcorp-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-beyondcorp-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-beyondcorp/hosts/google-beyondcorp-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-beyondcorp-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-beyondcorp/packages/google-beyondcorp-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-beyondcorp-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-beyondcorp/packages/google-beyondcorp-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-beyondcorp-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.google.com/accounts/TOS
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.google.com/?utm_source=about&utm_medium=referral&utm_campaign=footer-link
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy?hl=en&fg=1
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1580488676:1794444113504615
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.google.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.cloud.google.cn/chrome-enterprise-premium/docs/overview
 - group: commercial
   href: https://artifacts.apis.io/google-beyondcorp/plans/google-beyondcorp-plans-pricing.yml
   title: ''
@@ -152,7 +243,7 @@ description: Google BeyondCorp Enterprise is a zero-trust security platform that
 finops:
 - has_sources: false
   method: generated
-  name: Google Beyondcorp Finops
+  name: Google BeyondCorp Finops
   primary_unit: request
   service_category: API
   slug: google-beyondcorp-finops
@@ -168,25 +259,25 @@ jsonld:
   property_count: 4
   slug: google-beyondcorp-context
 layout: provider
-modified: '2026-05-19'
+modified: '2026-11-11'
 name: Google BeyondCorp
 nav: Providers
 network: true
-overview: 'Google BeyondCorp publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: AppConnectors API, SecurityGateways API, and App Connections API. Tagged areas include Access Control, Enterprise Security, Identity, Security, and VPN Alternative.
+overview: 'Google BeyondCorp is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Organizations API and Projects API. Tagged areas include Access Control, Enterprise Security, Identity, Security, and VPN Alternative.
 
 
-  The Google BeyondCorp catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google BeyondCorp catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google BeyondCorp''s developer surface includes authentication, getting-started guide, pricing, and 11 more developer resources.'
+  Google BeyondCorp''s developer surface includes support, sandbox, documentation, authentication, getting-started guide, pricing, and 28 more developer resources.'
 plans:
-- name: Google Beyondcorp Plans Pricing
+- name: Google BeyondCorp Plans Pricing
   plan_count: 3
   slug: google-beyondcorp-plans-pricing
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: Google Beyondcorp Rate Limits
+  name: Google BeyondCorp Rate Limits
   slug: google-beyondcorp-rate-limits
 rules:
 - authorship: generated
@@ -200,45 +291,76 @@ rules:
     info: 2
     warn: 3
   slug: google-beyondcorp-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: Google BeyondCorp API Rules
+  rule_count: 68
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 4
+    warn: 9
+  slug: google-beyondcorp-rules
 scopes:
-- name: Google Beyondcorp Scopes
+- name: Google BeyondCorp Scopes
   scope_count: 1
   slug: google-beyondcorp-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 36.8
+  band: developing
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.72
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 56.7
+    artifact_dirs: 30
+    catalog_earned: 53.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.4
+    catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 56.1
-    developer_ergonomics: 33.3
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 36.8
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 63.8
+    developer_ergonomics: 61.9
+    discoverability: 83.9
+    operational_transparency: 21.4
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 33.3
+      total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -246,15 +368,15 @@ score:
 screenshot: https://apis.io/screenshots/google-beyondcorp/google-beyondcorp-2026-06-20T182023.png
 security:
 - kind: authentication
-  name: Google Beyondcorp Authentication
+  name: Google BeyondCorp Authentication
   slug: google-beyondcorp-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Google Beyondcorp Domain Security
+  name: Google BeyondCorp Domain Security
   slug: google-beyondcorp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Beyondcorp Vulnerability Disclosure
+  name: Google BeyondCorp Vulnerability Disclosure
   slug: google-beyondcorp-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: google-beyondcorp

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 28
+- acting_count: 27
   human_in_the_loop: 0
   name: Workday Integration Agentic Access
-  operation_count: 196
+  operation_count: 193
   slug: workday-integration-agentic-access
-  summary_line: 196 operations · 28 acting
+  summary_line: 193 operations · 27 acting
 api_count: 54
 apis:
 - baseURL: https://wd2-impl-services1.workday.com/ccx/service
@@ -1362,6 +1366,36 @@ common:
   title: ''
   type: Example (List Payroll Results)
   url: examples/workday-integration-list-payroll-results-example.json
+- group: commercial
+  href: https://artifacts.apis.io/workday-integration/terms/workday-integration-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/workday-integration-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/workday-integration/privacy/workday-integration-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-integration-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday-integration/compliance/workday-integration-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-integration-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/workday-integration/eligibility/workday-integration-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/workday-integration-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/workday-integration/ai-preferences/workday-integration-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/workday-integration-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/workday-integration/data-license/workday-integration-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/workday-integration-data-license.yml
 created: '2024-01-01'
 description: Collection of Workday Integration APIs for enterprise resource planning, human capital management, and financial management.
 examples:
@@ -1764,18 +1798,18 @@ modified: '2026-09-16'
 name: Workday Integration
 nav: Providers
 network: true
-overview: 'Workday Integration publishes 85 API contracts indexed on the [APIs.io](https://apis.io/) network, including Absence Types API, ACA Compliance API, Academic Advising API, and 82 more. Tagged areas include Enterprise, ERP, Finance, HCM, and Integration.
+overview: 'Workday Integration publishes 54 API contracts, indexed on the [APIs.io](https://apis.io/) network as 85 APIs, including Absence Types API, ACA Compliance API, Academic Advising API, and 82 more. Tagged areas include Enterprise, ERP, Finance, HCM, and Integration.
 
 
   The Workday Integration catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Workday Integration''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, signup flow, and 39 more developer resources.'
+  Workday Integration''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, signup flow, and 45 more developer resources.'
 plans:
 - name: Workday Integration Plans Pricing
   plan_count: 1
   slug: workday-integration-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Workday Integration Rate Limits
@@ -1811,9 +1845,26 @@ scopes:
   summary_line: 67 scopes · authorizationCode
 score:
   band: developing
-  composite: 45.6
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.17
+      facet: regulatory
+      mean: 18.8
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.86
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 56.0
     catalog_earned_first_party: 0.0
     catalog_gap: 59.0
@@ -1821,13 +1872,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 40.8
+    access_clarity: 57.4
     contract_governance: 27.3
-    contract_quality: 56.7
+    contract_quality: 63.8
     developer_ergonomics: 41.7
     discoverability: 62.5
-    operational_transparency: 23.7
-  previous_composite: 45.6
+    operational_transparency: 23.8
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     contracts:
@@ -1840,9 +1891,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

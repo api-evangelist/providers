@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -206,6 +210,11 @@ common:
   title: ''
   type: Blog
   url: https://www.willo.video/blog
+- group: other
+  href: https://artifacts.apis.io/willo/compliance/willo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/willo-compliance.yml
 created: '2026-07-10'
 description: Willo is an asynchronous ("one-way") video interviewing and screening platform that lets teams invite candidates to record answers to pre-defined questions on any browser or device with no downloads, apps, or login required. The Willo Integration API V2 exposes the platform's UI actions as a public REST API so you can embed video interviewing into a job board, ATS, CRM, or staffing platform - managing Departments (Companies), Interviews (jobs and their questions), Participants (candidates) and their video Responses, Message Templates, Users, Webhooks, and Interview Templates. Authentication is by an integration key (API key) from the Willo Integrations page, sent in the Authorization header over HTTPS.
 finops:
@@ -222,18 +231,18 @@ modified: '2026-10-06'
 name: Willo
 nav: Providers
 network: true
-overview: 'Willo publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Child Organisations API, Departments API, Interview Templates API, and 6 more. Tagged areas include Video Interviewing, Recruiting, Human Resources, Applicant Tracking, and Screening.
+overview: 'Willo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Child Organisations API, Departments API, Interview Templates API, and 6 more. Tagged areas include Video Interviewing, Recruiting, Human Resources, Applicant Tracking, and Screening.
 
 
   The Willo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Willo''s developer surface includes authentication, documentation, signup flow, support, changelog, engineering blog, and 12 more developer resources.'
+  Willo''s developer surface includes authentication, documentation, signup flow, support, changelog, engineering blog, and 13 more developer resources.'
 plans:
 - name: Willo Plans Pricing
   plan_count: 4
   slug: willo-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 4
   name: Willo Rate Limits
@@ -253,9 +262,26 @@ rules:
   slug: willo-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.2
+      facet: regulatory
+      mean: 18.8
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.82
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -263,13 +289,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 54.0
+    contract_quality: 58.8
     developer_ergonomics: 41.7
-    discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 36.3
+    discoverability: 73.2
+    operational_transparency: 33.3
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
     contracts:
@@ -282,9 +308,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

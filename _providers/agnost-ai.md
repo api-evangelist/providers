@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-11-06'
+  score: 50.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.agnost.ai
@@ -328,12 +332,32 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/agnost-ai/terms/agnost-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agnost-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agnost-ai/compliance/agnost-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/agnost-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/agnost-ai/eligibility/agnost-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agnost-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/agnost-ai/data-license/agnost-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agnost-ai-data-license.yml
 created: '2026-07-17'
 description: Agnost AI is a production monitoring and product-analytics platform for teams building chat and voice AI agents. It continuously reads production agent conversations, MCP tool calls, and OpenTelemetry traces, clusters recurring intents, feature requests, frustration, and failure patterns, and catches agent failures that offline evals miss. It then turns the highest-impact patterns into reviewed fixes, including pull requests against prompts, tools, and agent harnesses. Agnost is OpenTelemetry-native, works with any LLM and framework, and ships SDKs for Python and TypeScript conversation tracking, MCP-server analytics (Python, TypeScript, Go), plus a hosted OAuth-protected MCP server for querying your dashboard from Claude Desktop, Cursor, and any MCP client. Founded in 2025 and part of Y Combinator's Summer 2026 (S26) batch.
 finops:
 - has_sources: true
   method: derived
-  name: Agnost Ai Finops
+  name: Agnost AI Finops
   primary_unit: events
   service_category: ''
   slug: agnost-ai-finops
@@ -348,21 +372,21 @@ modified: '2026-10-06'
 name: Agnost AI
 nav: Providers
 network: true
-overview: 'Agnost AI publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, API Keys API, Auth API, and 11 more. Tagged areas include Company, AI Agents, Agent Analytics, Observability, and OpenTelemetry.
+overview: 'Agnost AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Alerts API, API Keys API, Auth API, and 11 more. Tagged areas include Company, AI Agents, Agent Analytics, Observability, and OpenTelemetry.
 
 
   The Agnost AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agnost AI''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 30 more developer resources.'
+  Agnost AI''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 34 more developer resources.'
 plans:
-- name: Agnost Ai Plans Pricing
+- name: Agnost AI Plans Pricing
   plan_count: 4
   slug: agnost-ai-plans-pricing
-- name: Agnost Ai Price Estimates
+- name: Agnost AI Price Estimates
   plan_count: 0
   slug: agnost-ai-price-estimates
-random_paper: 11
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -377,29 +401,46 @@ rules:
     warn: 10
   slug: agnost-ai-rules
 scopes:
-- name: Agnost Ai Scopes
+- name: Agnost AI Scopes
   scope_count: 1
   slug: agnost-ai-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 60.4
+  composite: 59.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.73
+      facet: regulatory
+      mean: 17.9
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.42
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 50.5
+    contract_quality: 55.0
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 59.1
+    operational_transparency: 23.8
+  previous_composite: 59.4
   provenance:
     conformance: first-party
     contracts:
@@ -414,9 +455,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -424,15 +465,15 @@ score:
 screenshot: https://apis.io/screenshots/agnost-ai/agnost-ai-2026-07-25T195316.png
 security:
 - kind: authentication
-  name: Agnost Ai Authentication
+  name: Agnost AI Authentication
   slug: agnost-ai-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Agnost Ai Domain Security
+  name: Agnost AI Domain Security
   slug: agnost-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: trust-center
-  name: Agnost Ai Trust Center
+  name: Agnost AI Trust Center
   slug: agnost-ai-trust-center
   summary_line: trust center published
 skill_count: 3

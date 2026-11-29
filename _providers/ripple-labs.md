@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.9
-  scored_at: '2026-11-06'
+  score: 50.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 96
   human_in_the_loop: 0
@@ -521,6 +525,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/ripple-labs-palisade-wallet-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/ripple-labs/terms/ripple-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ripple-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ripple-labs/privacy/ripple-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ripple-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ripple-labs/compliance/ripple-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ripple-labs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ripple-labs/eligibility/ripple-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ripple-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ripple-labs/ai-preferences/ripple-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ripple-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ripple-labs/data-license/ripple-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ripple-labs-data-license.yml
 created: '2026-07-17'
 description: Ripple (legally Ripple Labs Inc.) is a blockchain and crypto-enabled financial infrastructure company whose developer surface spans Ripple Payments (RippleNet Server API, On-Demand Liquidity, Payments Direct, Report Service, and Smart Liquidation), the RLUSD stablecoin "Ripple Mint" API, and Palisade Wallet-as-a-Service for institutional digital-asset custody. Its APIs let banks, fintechs, and enterprises move money cross-border, mint and redeem the RLUSD stablecoin, run treasury and reporting, and custody digital assets. Ripple also stewards the open-source XRP Ledger (documented at xrpl.org) with first-party client libraries xrpl.js and xrpl-py. Product documentation lives at docs.ripple.com; the legacy ripplelabs.com domain redirects to ripple.com.
 image: https://ripple.com/favicon.ico
@@ -533,14 +567,14 @@ modified: '2026-07-21'
 name: Ripple Labs
 nav: Providers
 network: true
-overview: 'Ripple Labs publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, API Credentials API, Auditing API, and 33 more. Tagged areas include Company, Financial Services, Payments, Cross-Border Payments, and Blockchain.
+overview: 'Ripple Labs publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Addresses API, API Credentials API, Auditing API, and 33 more. Tagged areas include Company, Financial Services, Payments, Cross-Border Payments, and Blockchain.
 
 
   The Ripple Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ripple Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, sandbox, and 31 more developer resources.'
-random_paper: 11
+  Ripple Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, sandbox, and 37 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -561,9 +595,26 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: strong
-  composite: 57.2
+  composite: 59.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.63
+      facet: regulatory
+      mean: 19.5
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 55.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.02
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -571,18 +622,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 59.2
+    contract_quality: 60.3
     developer_ergonomics: 73.2
     discoverability: 76.7
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.2
+  previous_composite: 59.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -598,9 +649,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

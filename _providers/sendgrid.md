@@ -26,15 +26,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -42,17 +45,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-06'
+  score: 40.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 203
+- acting_count: 199
   human_in_the_loop: 5
-  name: Sendgrid Agentic Access
+  name: SendGrid Agentic Access
   operation_count: 389
   slug: sendgrid-agentic-access
-  summary_line: 389 operations · 203 acting · 5 human-in-the-loop
+  summary_line: 389 operations · 199 acting · 5 human-in-the-loop
 api_count: 44
 apis:
 - baseURL: https://api.sendgrid.com
@@ -2326,6 +2330,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sendgrid-twilio-docs-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sendgrid/compliance/sendgrid-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sendgrid-compliance.yml
 created: '2025-08-14'
 description: SendGrid is a cloud-based email delivery platform, acquired by Twilio in 2019, that provides transactional and marketing email at scale over an HTTP v3 REST API and an SMTP relay. The platform spans Mail Send, dynamic transactional templates, Marketing Campaigns (contacts, lists, Segments 2.0, Single Sends), email address validation, suppression management, domain authentication (SPF/DKIM/DMARC), dedicated IP management and warm-up, subusers, Engagement Quality scoring, and detailed delivery statistics. Event data is delivered asynchronously through the Event Webhook and inbound mail through Inbound Parse. All APIs authenticate with a scoped bearer API key against api.sendgrid.com, with an EU data-residency host at api.eu.sendgrid.com. Developer documentation and the API reference are published on the Twilio documentation site.
 features:
@@ -2348,7 +2357,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Sendgrid Finops
+  name: SendGrid Finops
   primary_unit: subscription
   service_category: ''
   slug: sendgrid-finops
@@ -2770,24 +2779,24 @@ modified: '2026-09-16'
 name: SendGrid
 nav: Providers
 network: true
-overview: 'SendGrid publishes 63 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account State API, Alerts API, and 60 more. Tagged areas include Email, Email API, Marketing Email, SMTP, and T1.
+overview: 'SendGrid publishes 44 API contracts, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Account API, Account State API, Alerts API, and 60 more. Tagged areas include Email, Email API, Marketing Email, SMTP, and T1.
 
 
   The SendGrid catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  SendGrid''s developer surface includes changelog, sandbox, authentication, developer portal, documentation, API reference, getting-started guide, and 93 more developer resources.'
+  SendGrid''s developer surface includes changelog, sandbox, authentication, developer portal, documentation, API reference, getting-started guide, and 94 more developer resources.'
 plans:
-- name: Sendgrid Plans Pricing
+- name: SendGrid Plans Pricing
   plan_count: 4
   slug: sendgrid-plans-pricing
-- name: Sendgrid Price Estimates
+- name: SendGrid Price Estimates
   plan_count: 0
   slug: sendgrid-price-estimates
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Sendgrid Rate Limits
+  name: SendGrid Rate Limits
   slug: sendgrid-rate-limits
 rules:
 - authorship: generated
@@ -2827,34 +2836,51 @@ rules:
     warn: 9
   slug: sendgrid-spectral-rules
 scopes:
-- name: Sendgrid Scopes
+- name: SendGrid Scopes
   scope_count: 185
   slug: sendgrid-scopes
   summary_line: 185 scopes
 score:
   band: exemplar
-  composite: 87.3
+  composite: 84.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 74.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 84.56
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 43
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 35.6
-    contract_quality: 77.4
+    contract_quality: 79.5
     developer_ergonomics: 89.3
-    discoverability: 80.4
-    operational_transparency: 60.5
+    discoverability: 82.1
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 87.5
+  previous_composite: 84.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2871,8 +2897,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2880,19 +2906,19 @@ score:
 screenshot: https://apis.io/screenshots/sendgrid/sendgrid-2026-06-20T193652.png
 security:
 - kind: authentication
-  name: Sendgrid Authentication
+  name: SendGrid Authentication
   slug: sendgrid-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Sendgrid Domain Security
+  name: SendGrid Domain Security
   slug: sendgrid-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sendgrid Vulnerability Disclosure
+  name: SendGrid Vulnerability Disclosure
   slug: sendgrid-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Sendgrid Trust Center
+  name: SendGrid Trust Center
   slug: sendgrid-trust-center
   summary_line: SOC 2 Type II, SOC 2 Type I, ISO/IEC 27001:2013, ISO/IEC 27017:2015, ISO/IEC 27018:2019, PCI DSS Level 1, PCI DSS Level 4, HIPAA (eligible products & services), Binding Corporate Rules
 skill_count: 8

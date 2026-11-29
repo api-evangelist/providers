@@ -46,7 +46,7 @@ overview: 'Ionic Security is profiled on the [APIs.io](https://apis.io/) network
 
 
   Ionic Security''s developer surface includes CLI and 4 more developer resources.'
-random_paper: 23
+random_paper: 7
 screenshot: https://apis.io/screenshots/ionic-security/ionic-security-2026-07-25T222829.png
 slug: ionic-security
 tags:

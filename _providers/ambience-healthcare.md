@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Partner-facing integration APIs for EHRs, telehealth platforms and healthcare applications, covering medical encounter transcription, clinical note generation, integrated CDI with ICD-10 suggestions, '
@@ -166,6 +170,36 @@ common:
   title: ''
   type: Products
   url: https://www.ambiencehealthcare.com/products
+- group: commercial
+  href: https://artifacts.apis.io/ambience-healthcare/terms/ambience-healthcare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ambience-healthcare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ambience-healthcare/privacy/ambience-healthcare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ambience-healthcare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ambience-healthcare/compliance/ambience-healthcare-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ambience-healthcare-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ambience-healthcare/eligibility/ambience-healthcare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ambience-healthcare-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ambience-healthcare/ai-preferences/ambience-healthcare-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ambience-healthcare-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ambience-healthcare/data-license/ambience-healthcare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ambience-healthcare-data-license.yml
 created: '2026-07-31'
 description: 'Ambience Healthcare is a San Francisco based ambient clinical AI company whose platform listens to the patient encounter and produces documentation, coding and revenue-cycle output for health systems. Its products include AutoScribe (ambient AI medical scribe tuned to 100+ specialties and subspecialties), AutoCDI, AutoAVS, AutoRefer, AutoPrep, a Chart Awareness layer and a nursing suite. Ambience runs inside the EHR rather than beside it: it is distributed through the Epic Toolbox (Hyperspace and Haiku) using SMART on FHIR, through the athenahealth Marketplace, and into Oracle Cerner Millennium over FHIR and REST APIs, reading patient context from the chart and writing structured notes, codes and summaries back. The company also publishes a partner-facing Integration API programme at docs.ambiencehealthcare.com for EHRs, telehealth platforms and healthcare applications covering encounter transcription, note generation, CDI with ICD-10 suggestion and chart context enrichment,
   with access granted on request rather than through public self-service signup.'
@@ -178,8 +212,8 @@ network: true
 overview: 'Ambience Healthcare is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Artificial Intelligence, Clinical Documentation, and Ambient AI.
 
 
-  Ambience Healthcare''s developer surface includes authentication, documentation, engineering blog, signup flow, and 23 more developer resources.'
-random_paper: 10
+  Ambience Healthcare''s developer surface includes authentication, documentation, engineering blog, signup flow, and 29 more developer resources.'
+random_paper: 8
 scopes:
 - name: Ambience Healthcare Scopes
   scope_count: 14
@@ -187,9 +221,20 @@ scopes:
   summary_line: 14 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: thin
-  composite: 30.5
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.24
+      facet: regulatory
+      mean: 12.1
+      score: 40.4
+      weight: 0.15
+    base: 27.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.06
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -197,13 +242,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 33.3
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 30.5
+    operational_transparency: 4.8
+  previous_composite: 32.1
   provenance:
     conformance: first-party
   regulatory:
@@ -217,9 +262,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 44.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

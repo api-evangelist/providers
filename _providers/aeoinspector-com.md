@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for AEO Inspector providing scan and report endpoints
@@ -135,6 +139,16 @@ common:
   title: ''
   type: MCPServerCard
   url: https://aeoinspector.com/.well-known/mcp/server-card.json
+- group: commercial
+  href: https://artifacts.apis.io/aeoinspector-com/terms/aeoinspector-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aeoinspector-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aeoinspector-com/privacy/aeoinspector-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aeoinspector-com-privacy-policy.yml
 created: '2026-10-31'
 description: AEO Inspector, operated by Orion CMD LLC in Omaha, Nebraska, provides a free AI-driven AEO grading service that evaluates how well AI crawlers and agents can read, understand, and cite a website. The platform offers automated checks of robots.txt, metadata, structured data, and content without JavaScript, delivering a score out of 100 and actionable fixes. Paid reports give deeper insights across multiple AI engines. The service is accessible without signup and includes an API and MCP server for integration.
 image: https://aeoinspector.com/og.png
@@ -143,21 +157,21 @@ modified: '2026-10-31'
 name: AEO Inspector
 nav: Providers
 network: true
-overview: 'AEO Inspector publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Api API, and 1 more. Tagged areas include AI crawler optimization, Answer Engine Optimization, SEO, Agent‑Ready Checks, and Structured Data.
+overview: 'AEO Inspector publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Api API, and 1 more. Tagged areas include AI crawler optimization, Answer Engine Optimization, SEO, Agent‑Ready Checks, and Structured Data.
 
 
   The AEO Inspector catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AEO Inspector''s developer surface includes API reference, pricing, and 17 more developer resources.'
+  AEO Inspector''s developer surface includes API reference, pricing, and 19 more developer resources.'
 plans:
-- name: Aeoinspector Com Plans Pricing
+- name: AEO Inspector Plans Pricing
   plan_count: 5
   slug: aeoinspector-com-plans-pricing
-random_paper: 0
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Aeoinspector Com Rate Limits
+  name: AEO Inspector Rate Limits
   slug: aeoinspector-com-rate-limits
 rules:
 - authorship: generated
@@ -174,23 +188,46 @@ rules:
   slug: aeoinspector-com-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.28
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 44.1
-    developer_ergonomics: 3.6
-    discoverability: 66.1
+    contract_quality: 50.0
+    developer_ergonomics: 7.1
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 34.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.3
   provenance:
     conformance: derived
     mcp: derived
@@ -199,17 +236,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Aeoinspector Com Domain Security
+  name: AEO Inspector Domain Security
   slug: aeoinspector-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: aeoinspector-com

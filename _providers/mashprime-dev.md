@@ -1,0 +1,297 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-native
+  dimensions:
+    agent_card: false
+    agent_skills: derived
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: na
+    dynamic_client_registration: false
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: paginated
+    protected_resource_metadata: false
+    rate_limit_signal: verified
+    reversibility_documented: na
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 40.5
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: mashprime-dev Agentic Access
+  operation_count: 5
+  slug: mashprime-dev-agentic-access
+  summary_line: 5 operations
+api_count: 1
+apis:
+- baseURL: https://mashprime.dev
+  baseurl_source: declared
+  description: API index and site orientation.
+  name: mashprime-dev Discovery API
+  slug: mashprime-dev-discovery-api
+- baseURL: https://mashprime.dev
+  baseurl_source: declared
+  description: Published essays and build notes.
+  name: mashprime-dev Posts API
+  slug: mashprime-dev-posts-api
+artifact_total: 13
+common:
+- group: agent
+  href: https://artifacts.apis.io/mashprime-dev/agentic-access/mashprime-dev-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/mashprime-dev-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/mashprime-dev/rules/mashprime-dev-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mashprime-dev-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mashprime-dev/json-ld/mashprime-dev-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/mashprime-dev-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/mashprime-dev/vocabulary/mashprime-dev-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/mashprime-dev-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/mashprime-dev/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/mashprime-dev/data-model/mashprime-dev-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/mashprime-dev-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/mashprime-dev/errors/mashprime-dev-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/mashprime-dev-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/mashprime-dev/conformance/mashprime-dev-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mashprime-dev-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/mashprime-dev/llms/mashprime-dev-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mashprime-dev-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/mashprime-dev/mcp/mashprime-dev-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/mashprime-dev-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/mashprime-dev/well-known/mashprime-dev-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mashprime-dev-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mashprime-dev/hosts/mashprime-dev-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mashprime-dev-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/mashprime-dev/vendors/mashprime-dev-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mashprime-dev-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/mashprime-dev/packages/mashprime-dev-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/mashprime-dev-packages.yml
+- group: build
+  href: https://artifacts.apis.io/mashprime-dev/packages/mashprime-dev-packages.yml
+  title: ''
+  type: Packages
+  url: packages/mashprime-dev-packages.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://mashprime.dev/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://mashprime.dev/media/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/mashjprime
+- group: company
+  title: ''
+  type: Blog
+  url: https://mashprime.dev/blog/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://mashprime.dev/developers/
+- group: auth
+  href: https://artifacts.apis.io/mashprime-dev/security/mashprime-dev-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/mashprime-dev-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://mashprime.dev/
+created: '2026-11-18'
+description: Mash Prime builds AI software and agentic systems, offering AI‑native enablement, teaching, and community building in Western Australia. The company creates tools such as B2B ordering platforms, website kits, and AI‑driven applications for distributors and speakers. It also runs the volunteer‑run PerthAI community and provides workshops on AI agents and safe organizational adoption.
+image: https://mashprime.dev/social-card.png
+json_schemas:
+- name: ApiIndex
+  property_count: 9
+  slug: mashprime-dev-api-index
+- name: PostDetail
+  property_count: 7
+  slug: mashprime-dev-post-detail
+- name: PostList
+  property_count: 4
+  slug: mashprime-dev-post-list
+- name: SearchResults
+  property_count: 4
+  slug: mashprime-dev-search-results
+- name: SiteInfo
+  property_count: 7
+  slug: mashprime-dev-site-info
+jsonld:
+- class_count: 8
+  name: Mashprime Dev Context
+  property_count: 34
+  slug: mashprime-dev-context
+layout: provider
+mcp_servers:
+- description: Remote MCP server at mashprime.dev.
+  name: mashprime-dev MCP Server
+  slug: mashprime-dev-mcp-yml
+modified: '2026-11-18'
+name: mashprime-dev
+nav: Providers
+network: true
+overview: 'mashprime-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Discovery API and Posts API. Tagged areas include Artificial Intelligence, Agentic Systems, and Community.
+
+
+  The mashprime-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  mashprime-dev''s developer surface includes engineering blog, API reference, and 20 more developer resources.'
+random_paper: 4
+rules:
+- authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: mashprime-dev API Rules
+  rule_count: 58
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 1
+  slug: mashprime-dev-rules
+score:
+  band: thin
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.04
+      facet: regulatory
+      mean: 15.1
+      score: 8.2
+      weight: 0.15
+    base: 35.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.51
+  coverage:
+    artifact_dirs: 21
+    catalog_earned: 57.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 42.3
+    catalog_max: 100.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.4
+    contract_governance: 22.0
+    contract_quality: 69.1
+    developer_ergonomics: 18.5
+    discoverability: 78.3
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.5
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 2
+    mcp: unknown
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 8.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+security:
+- kind: domain-security
+  name: mashprime-dev Domain Security
+  slug: mashprime-dev-domain-security
+  summary_line: TLSv1.3 · HSTS
+skill_count: 1
+skills:
+- name: mashprime-dev-api
+  slug: mashprime-dev-api
+slug: mashprime-dev
+tags:
+- Artificial Intelligence
+- Agentic Systems
+- Community
+website: https://mashprime.dev/
+---

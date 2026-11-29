@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.marketaux.com/v1
@@ -194,12 +198,37 @@ common:
   title: ''
   type: PublicAPIsListing
   url: https://github.com/public-apis/public-apis
+- group: commercial
+  href: https://artifacts.apis.io/marketaux/terms/marketaux-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/marketaux-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/marketaux/privacy/marketaux-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/marketaux-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/marketaux/eligibility/marketaux-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/marketaux-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/marketaux/ai-preferences/marketaux-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/marketaux-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/marketaux/data-license/marketaux-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/marketaux-data-license.yml
 created: '2026-05-28'
 description: Marketaux is a global financial and stock market news API that pairs every article with entity recognition and sentiment analysis. It aggregates 5,000+ news sources in 30+ languages, tracking 200,000+ entities — equities, indices, ETFs, mutual funds, currencies, and cryptocurrencies — across 80+ markets. Beyond filtered news feeds, it provides entity statistics time series, aggregations, and trending-entity endpoints for identifying the best and worst performing entities in the news, with a free self-serve tier.
 finops:
 - has_sources: true
   method: derived
-  name: Marketaux Finops
+  name: MarketAux Finops
   primary_unit: subscription
   service_category: ''
   slug: marketaux-finops
@@ -210,24 +239,24 @@ modified: '2026-07-22'
 name: MarketAux
 nav: Providers
 network: true
-overview: 'MarketAux publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Entities API, News API, and Sources API. Tagged areas include News, Financial News, Stock Market, Sentiment Analysis, and Market Data.
+overview: 'MarketAux publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Entities API, News API, and Sources API. Tagged areas include News, Financial News, Stock Market, Sentiment Analysis, and Market Data.
 
 
   The MarketAux catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MarketAux''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, FAQ, and 21 more developer resources.'
+  MarketAux''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, FAQ, and 26 more developer resources.'
 plans:
-- name: Marketaux Plans
+- name: MarketAux Plans
   plan_count: 10
   slug: marketaux-plans
-- name: Marketaux Price Estimates
+- name: MarketAux Price Estimates
   plan_count: 0
   slug: marketaux-price-estimates
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 6
-  name: Marketaux Rate Limits
+  name: MarketAux Rate Limits
   slug: marketaux-rate-limits
 rules:
 - authorship: generated
@@ -244,9 +273,20 @@ rules:
   slug: marketaux-rules
 score:
   band: developing
-  composite: 45.3
+  composite: 43.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 43.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.79
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -254,13 +294,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 17.0
+    contract_quality: 19.6
     developer_ergonomics: 47.0
-    discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 45.3
+    discoverability: 66.1
+    operational_transparency: 28.6
+  previous_composite: 43.8
   provenance:
     conformance: derived
     contracts:
@@ -275,9 +315,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -286,11 +326,11 @@ score:
 screenshot: https://apis.io/screenshots/marketaux/marketaux-2026-06-20T184952.png
 security:
 - kind: authentication
-  name: Marketaux Authentication
+  name: MarketAux Authentication
   slug: marketaux-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Marketaux Domain Security
+  name: MarketAux Domain Security
   slug: marketaux-domain-security
   summary_line: TLSv1.3 · DNSSEC
 skill_count: 3

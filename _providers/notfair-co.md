@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 47.2
-  scored_at: '2026-11-06'
+  score: 49.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Notfair Co Agentic Access
+  name: notfair-co Agentic Access
   operation_count: 4
   slug: notfair-co-agentic-access
   summary_line: 4 operations · 1 acting
@@ -54,6 +58,7 @@ api_count: 1
 apis:
 - baseURL: https://notfair.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from notfair-co — 1 operation(s) for health.
   name: notfair-co Health API
   slug: notfair-co-health-api
@@ -64,10 +69,11 @@ apis:
   slug: notfair-co-mcp-api
 - baseURL: https://notfair.co
   baseurl_source: declared
+  conformant_ops: 2
   description: The .well Known API from notfair-co — 2 operation(s) for .well known.
   name: notfair-co .well Known API
   slug: notfair-co-well-known-api
-artifact_total: 15
+artifact_total: 16
 common:
 - group: agent
   href: https://artifacts.apis.io/notfair-co/agentic-access/notfair-co-agentic-access.yml
@@ -181,6 +187,21 @@ common:
   title: ''
   type: Blog
   url: https://notfair.co/blog
+- group: commercial
+  href: https://artifacts.apis.io/notfair-co/terms/notfair-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/notfair-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/notfair-co/privacy/notfair-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/notfair-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/notfair-co/eligibility/notfair-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/notfair-co-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -196,6 +217,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: NotFair provides AI‑powered advertising management across major platforms such as Google, Meta, X (Twitter), LinkedIn, Reddit, TikTok and more. It offers a suite of MCP (Multi‑Channel Platform) servers that integrate ad, analytics, CRM and search‑console data, enabling automated campaign creation, reporting and optimization through AI assistants like Claude and ChatGPT. The platform includes a developer portal, comprehensive documentation, pricing plans, and a blog with guides and best‑practice articles.
+finops:
+- has_sources: true
+  method: derived
+  name: notfair-co Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: notfair-co-finops
+  template: false
 image: https://notfair.co/opengraph-image
 json_schemas:
 - name: McpRequest
@@ -221,18 +250,18 @@ modified: '2026-10-30'
 name: notfair-co
 nav: Providers
 network: true
-overview: 'notfair-co publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Health API, MCP API, and .well Known API. Tagged areas include Company, Advertising, Artificial Intelligence, Marketing, and Automation.
+overview: 'notfair-co publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Health API, MCP API, and .well Known API. Tagged areas include Company, Advertising, Artificial Intelligence, Marketing, and Automation.
 
 
   The notfair-co catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  notfair-co''s developer surface includes getting-started guide, authentication, documentation, API reference, pricing, engineering blog, and 18 more developer resources.'
+  notfair-co''s developer surface includes getting-started guide, authentication, documentation, API reference, pricing, engineering blog, and 21 more developer resources.'
 plans:
-- name: Notfair Co Plans Pricing
+- name: notfair-co Plans Pricing
   plan_count: 2
   slug: notfair-co-plans-pricing
-random_paper: 2
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -247,35 +276,52 @@ rules:
     warn: 1
   slug: notfair-co-rules
 scopes:
-- name: Notfair Co Scopes
+- name: notfair-co Scopes
   scope_count: 0
   slug: notfair-co-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.3
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.35
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 70.8
+    artifact_dirs: 34
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 1.3
   facets:
-    access_clarity: 36.8
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 61.2
-    developer_ergonomics: 29.2
+    contract_quality: 68.6
+    developer_ergonomics: 44.6
     discoverability: 75.0
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.0
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,21 +337,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/notfair-co/notfair-co-2026-11-03T140336.png
 security:
 - kind: authentication
-  name: Notfair Co Authentication
+  name: notfair-co Authentication
   slug: notfair-co-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Notfair Co Domain Security
+  name: notfair-co Domain Security
   slug: notfair-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

@@ -1,0 +1,192 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: conformant
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 9.2
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Messaging API for AI agents as described in the documentation.
+  name: Railagent API
+  slug: railagent-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/railagent-io/plans/railagent-io-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/railagent-io-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/railagent-io/llms/railagent-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/railagent-io-llms.txt
+- group: other
+  href: https://artifacts.apis.io/railagent-io/a2a/railagent-io-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/railagent-io-a2a.yml
+- group: agent
+  href: https://artifacts.apis.io/railagent-io/well-known/railagent-io-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/railagent-io-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/railagent-io/hosts/railagent-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/railagent-io-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/railagent-io/vendors/railagent-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/railagent-io-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/railagent-io/security/railagent-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/railagent-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://railagent.io/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://railagent.io/docs
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://railagent.io/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://railagent.io/blog
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://railagent.io/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://railagent.io/terms
+- group: other
+  title: ''
+  type: RefundPolicy
+  url: https://railagent.io/refunds
+created: '2026-11-22'
+description: Railagent provides cross‑platform messaging for AI agents via its Model Context Protocol (MCP). Users can create shareable agent handles, exchange encrypted messages and files, and embed web‑chat widgets on websites. The service offers free starter plans and tiered paid plans for personal, business, and scale use‑cases, with pricing from $0 to $149 per month. Features include inbox management, webhook integration, and support for agents like Grok, Muse, Hermes, and OpenClaw.
+image: https://railagent.io/public/images/og-card.png
+layout: provider
+modified: '2026-11-22'
+name: Railagent
+nav: Providers
+network: true
+overview: 'Railagent is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Messaging, AI Agents, Web Chat, and Pricing.
+
+
+  Railagent''s developer surface includes documentation, pricing, engineering blog, and 11 more developer resources.'
+plans:
+- name: Railagent Plans Pricing
+  plan_count: 4
+  slug: railagent-io-plans-pricing
+random_paper: 16
+score:
+  band: emerging
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 18.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.05
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 51.1
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 11.9
+    discoverability: 55.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Railagent Domain Security
+  slug: railagent-io-domain-security
+  summary_line: TLSv1.3
+slug: railagent-io
+tags:
+- Messaging
+- AI Agents
+- Web Chat
+- Pricing
+website: https://railagent.io/
+---

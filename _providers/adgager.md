@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The single first-party API behind the Adgager platform and the dash.adgager.com client dashboard. A Laravel Lighthouse GraphQL endpoint exposing 118 queries and 141 mutations over the platform''s core '
@@ -114,6 +118,31 @@ common:
   title: ''
   type: Packages
   url: packages/adgager-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/adgager/terms/adgager-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adgager-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adgager/privacy/adgager-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adgager-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adgager/eligibility/adgager-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adgager-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adgager/ai-preferences/adgager-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adgager-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adgager/data-license/adgager-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adgager-data-license.yml
 created: '2026-09-07'
 description: Adgager is an Istanbul-based market research platform founded in 2016 with support from Istanbul Technical University (ITU). It runs end-to-end research studies for brands over a verified member community ("Gagers"), combining survey, mobile-community (ADTEAMS), neuroscience and ethnographic methods with an AI-assisted analysis stack. Its AdQ product scores advertising effectiveness across traditional and digital channels and benchmarks a brand against category, competitor and market averages. Clients run projects, target groups, question groups and reports through the dashboard at dash.adgager.com, which is backed by a single first-party GraphQL API at api.adgager.com/graphql (Laravel Lighthouse, Sanctum bearer auth). Adgager reports serving 200+ brands including L'Oreal, Nestle, Bioderma, ING Bank, Reckitt Benckiser and Oriflame.
 image: https://www.adgager.com/wp-content/uploads/2023/09/adgager-logo-1.png
@@ -125,21 +154,32 @@ network: true
 overview: 'Adgager is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Market Research, Consumer Insights, Surveys, and Advertising.
 
 
-  Adgager''s developer surface includes pricing, support, engineering blog, and 12 more developer resources.'
+  Adgager''s developer surface includes pricing, support, engineering blog, and 17 more developer resources.'
 plans:
 - name: Adgager Plans Pricing
   plan_count: 8
   slug: adgager-plans-pricing
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Adgager Rate Limits
   slug: adgager-rate-limits
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 39.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.39
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
@@ -147,12 +187,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 76.6
     contract_governance: 4.5
-    contract_quality: 35.1
+    contract_quality: 40.2
     developer_ergonomics: 20.8
     discoverability: 73.2
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -161,7 +201,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 38.9
+  previous_composite: 40.4
   provenance:
     conformance: derived
     mcp: derived
@@ -171,9 +211,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

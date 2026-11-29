@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -203,6 +207,11 @@ common:
   title: ''
   type: Offices
   url: ''
+- group: other
+  href: https://artifacts.apis.io/nabla/compliance/nabla-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nabla-compliance.yml
 created: '2026-05-23'
 description: Nabla provides ambient AI for clinicians through its Copilot product, which generates clinical notes from patient encounters across more than 85,000 clinicians and 150+ health organizations. Nabla also publishes a public Core API that exposes the same underlying capabilities (medical transcription, structured note generation, FHIR-normalized data extraction, multilingual patient summaries, magic edit, custom dictionary, dot phrases, and dictation) to third-party telehealth platforms, EHRs, and voice-enabled applications. Authentication uses OAuth 2.0 client credentials for the Server API and JWT-based access tokens for the User API.
 features:
@@ -255,18 +264,18 @@ modified: '2026-05-23'
 name: Nabla
 nav: Providers
 network: true
-overview: 'Nabla publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Transcription API, and 3 more. Tagged areas include Healthcare, Ambient AI, Clinical Documentation, Medical Transcription, and Speech Recognition.
+overview: 'Nabla publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authentication API, Transcription API, and 3 more. Tagged areas include Healthcare, Ambient AI, Clinical Documentation, Medical Transcription, and Speech Recognition.
 
 
   The Nabla catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nabla''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 20 more developer resources.'
+  Nabla''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 21 more developer resources.'
 plans:
 - name: Nabla Plans Pricing
   plan_count: 1
   slug: nabla-plans-pricing
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Nabla Rate Limits
@@ -286,9 +295,26 @@ rules:
   slug: nabla-rules
 score:
   band: thin
-  composite: 36.4
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.89
+      facet: regulatory
+      mean: 12.1
+      score: 18.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.79
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -296,13 +322,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 44.7
+    contract_quality: 50.7
     developer_ergonomics: 40.5
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 36.4
+    operational_transparency: 33.3
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
     contracts:
@@ -316,8 +342,8 @@ score:
     regime: Health
     regime_id: health
     score: 18.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

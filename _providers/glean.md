@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -282,6 +286,11 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.glean.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/glean/compliance/glean-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/glean-compliance.yml
 created: '2026-05-23'
 description: Glean is an AI-powered work assistant and enterprise search platform that connects to a company's apps and data sources to provide unified search, generative answers, and autonomous agents grounded in enterprise knowledge. Glean exposes a Client API for end-user features (search, chat, agents, answers), an Indexing API for ingesting custom data sources, and Admin and Activity APIs for governance and observability.
 finops:
@@ -305,18 +314,18 @@ modified: '2026-05-23'
 name: Glean
 nav: Providers
 network: true
-overview: 'Glean publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Agents API, Announcements API, and 13 more. Tagged areas include Agents, Artificial Intelligence, Answers, Chat, and Connectors.
+overview: 'Glean publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Activity API, Agents API, Announcements API, and 13 more. Tagged areas include Agents, Artificial Intelligence, Answers, Chat, and Connectors.
 
 
   The Glean catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Glean''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, support, changelog, and 16 more developer resources.'
+  Glean''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, support, changelog, and 17 more developer resources.'
 plans:
 - name: Glean Plans Pricing
   plan_count: 0
   slug: glean-plans-pricing
-random_paper: 15
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Glean Rate Limits
@@ -336,9 +345,26 @@ rules:
   slug: glean-rules
 score:
   band: emerging
-  composite: 24.6
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 17.9
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.75
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 43.5
     catalog_earned_first_party: 0.0
     catalog_gap: 71.5
@@ -346,13 +372,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 13.6
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 24.6
+    operational_transparency: 52.4
+  previous_composite: 24.7
   provenance:
     agentic_access: derived
     contracts:
@@ -367,8 +393,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

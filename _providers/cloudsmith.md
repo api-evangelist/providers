@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 229
   human_in_the_loop: 4
@@ -73,6 +77,7 @@ apis:
   slug: cloudsmith-bulk-action-api
 - baseURL: https://api.cloudsmith.io
   baseurl_source: declared
+  conformant_ops: 2
   description: The distros API from Cloudsmith — 2 operation(s) for distros.
   name: Cloudsmith Distros API
   slug: cloudsmith-distros-api
@@ -88,6 +93,7 @@ apis:
   slug: cloudsmith-files-api
 - baseURL: https://api.cloudsmith.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The formats API from Cloudsmith — 2 operation(s) for formats.
   name: Cloudsmith Formats API
   slug: cloudsmith-formats-api
@@ -98,11 +104,13 @@ apis:
   slug: cloudsmith-metrics-api
 - baseURL: https://api.cloudsmith.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The namespaces API from Cloudsmith — 2 operation(s) for namespaces.
   name: Cloudsmith Namespaces API
   slug: cloudsmith-namespaces-api
 - baseURL: https://api.cloudsmith.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The orgs API from Cloudsmith — 40 operation(s) for orgs.
   name: Cloudsmith Orgs API
   slug: cloudsmith-orgs-api
@@ -118,6 +126,7 @@ apis:
   slug: cloudsmith-quota-api
 - baseURL: https://api.cloudsmith.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The rates API from Cloudsmith — 1 operation(s) for rates.
   name: Cloudsmith Rates API
   slug: cloudsmith-rates-api
@@ -128,21 +137,25 @@ apis:
   slug: cloudsmith-recycle-bin-api
 - baseURL: https://api.cloudsmith.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The repos API from Cloudsmith — 59 operation(s) for repos.
   name: Cloudsmith Repos API
   slug: cloudsmith-repos-api
 - baseURL: https://api.cloudsmith.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The status API from Cloudsmith — 1 operation(s) for status.
   name: Cloudsmith Status API
   slug: cloudsmith-status-api
 - baseURL: https://api.cloudsmith.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The storage-regions API from Cloudsmith — 2 operation(s) for storage-regions.
   name: Cloudsmith Storage Regions API
   slug: cloudsmith-storage-regions-api
 - baseURL: https://api.cloudsmith.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The user API from Cloudsmith — 4 operation(s) for user.
   name: Cloudsmith User API
   slug: cloudsmith-user-api
@@ -344,7 +357,7 @@ modified: '2026-10-06'
 name: Cloudsmith
 nav: Providers
 network: true
-overview: 'Cloudsmith publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Log API, Badges API, Broadcasts API, and 19 more. Tagged areas include Artifact Management, Developer Tools, DevOps, DevSecOps, and Distribution.
+overview: 'Cloudsmith publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Audit Log API, Badges API, Broadcasts API, and 19 more. Tagged areas include Artifact Management, Developer Tools, DevOps, DevSecOps, and Distribution.
 
 
   The Cloudsmith catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -355,7 +368,7 @@ plans:
 - name: Cloudsmith Plans Pricing
   plan_count: 1
   slug: cloudsmith-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Cloudsmith Rate Limits
@@ -375,9 +388,26 @@ rules:
   slug: cloudsmith-rules
 score:
   band: thin
-  composite: 32.3
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.13
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
@@ -385,13 +415,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 13.6
-    contract_quality: 50.1
+    contract_quality: 54.5
     developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 32.3
+    discoverability: 73.2
+    operational_transparency: 28.6
+  previous_composite: 33.1
   provenance:
     agentic_access: derived
     contracts:
@@ -404,9 +434,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

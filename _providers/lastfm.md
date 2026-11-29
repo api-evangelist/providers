@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Lastfm Agentic Access
+  name: Last.fm Agentic Access
   operation_count: 59
   slug: lastfm-agentic-access
   summary_line: 59 operations · 12 acting
@@ -408,6 +412,31 @@ common:
   title: ''
   type: FinOps
   url: finops/lastfm-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/lastfm/terms/lastfm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lastfm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lastfm/privacy/lastfm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lastfm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lastfm/eligibility/lastfm-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lastfm-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lastfm/ai-preferences/lastfm-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lastfm-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lastfm/data-license/lastfm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lastfm-data-license.yml
 created: '2026-05-28'
 description: Last.fm is the long-running music recommendation, scrobbling, and music-data service operated by CBS Interactive. Its Web Services 2.0 API (the AudioScrobbler API at ws.audioscrobbler.com/2.0/) exposes catalog data (artists, albums, tracks, tags), charts, geo-listening data, user listening history (recent tracks, top tracks/albums/artists, weekly charts), and the Scrobbling 2.0 write surface (track.scrobble, track.updateNowPlaying, track.love). Every operation is dispatched through a single endpoint via the `method` parameter (e.g. `method=user.getRecentTracks`). Authentication uses an API key for reads and a signed (`api_sig`) session-key flow for writes. The API is free for non-commercial use; commercial use requires a separate agreement via partners@last.fm.
 examples:
@@ -415,22 +444,22 @@ examples:
   name: Artist Getinfo Response
   slug: artist-getInfo-response
 - key_count: 1
-  name: Lastfm Album Getinfo Example
+  name: Last.fm Album Getinfo Example
   slug: lastfm-album-getinfo-example
 - key_count: 1
-  name: Lastfm Artist Getinfo Example
+  name: Last.fm Artist Getinfo Example
   slug: lastfm-artist-getinfo-example
 - key_count: 1
-  name: Lastfm Chart Gettopartists Example
+  name: Last.fm Chart Gettopartists Example
   slug: lastfm-chart-gettopartists-example
 - key_count: 1
-  name: Lastfm Track Getinfo Example
+  name: Last.fm Track Getinfo Example
   slug: lastfm-track-getinfo-example
 - key_count: 1
-  name: Lastfm Track Scrobble Example
+  name: Last.fm Track Scrobble Example
   slug: lastfm-track-scrobble-example
 - key_count: 1
-  name: Lastfm User Getrecenttracks Example
+  name: Last.fm User Getrecenttracks Example
   slug: lastfm-user-getrecenttracks-example
 - key_count: 14
   name: Track Scrobble Request
@@ -458,7 +487,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Lastfm Finops
+  name: Last.fm Finops
   primary_unit: ''
   service_category: ''
   slug: lastfm-finops
@@ -490,13 +519,13 @@ json_schemas:
   property_count: 13
   slug: track
 json_structures:
-- name: Lastfm Album Structure
+- name: Last.fm Album Structure
   property_count: 11
   slug: lastfm-album-structure
-- name: Lastfm Artist Structure
+- name: Last.fm Artist Structure
   property_count: 8
   slug: lastfm-artist-structure
-- name: Lastfm Track Structure
+- name: Last.fm Track Structure
   property_count: 12
   slug: lastfm-track-structure
 jsonld:
@@ -509,21 +538,21 @@ modified: '2026-08-08'
 name: Last.fm
 nav: Providers
 network: true
-overview: 'Last.fm publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Album API, Artist API, Auth API, and 6 more. Tagged areas include Music, Audio, Scrobbling, Recommendations, and Charts.
+overview: 'Last.fm publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Album API, Artist API, Auth API, and 6 more. Tagged areas include Music, Audio, Scrobbling, Recommendations, and Charts.
 
 
   The Last.fm catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Last.fm''s developer surface includes authentication, documentation, getting-started guide, API reference, signup flow, support, pricing, and 49 more developer resources.'
+  Last.fm''s developer surface includes authentication, documentation, getting-started guide, API reference, signup flow, support, pricing, and 54 more developer resources.'
 plans:
-- name: Lastfm Plans Pricing
+- name: Last.fm Plans Pricing
   plan_count: 2
   slug: lastfm-plans-pricing
 random_paper: 23
 rate_limits:
 - limit_count: 4
-  name: Lastfm Rate Limits
+  name: Last.fm Rate Limits
   slug: lastfm-rate-limits
 rules:
 - authorship: generated
@@ -550,10 +579,27 @@ rules:
     warn: 4
   slug: lastfm-rules
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.77
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
@@ -561,13 +607,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 27.3
-    contract_quality: 62.7
+    contract_quality: 68.3
     developer_ergonomics: 72.6
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 54.2
+    operational_transparency: 26.2
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     contracts:
@@ -580,9 +626,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -590,11 +636,11 @@ score:
 screenshot: https://apis.io/screenshots/lastfm/lastfm-2026-06-20T184325.png
 security:
 - kind: authentication
-  name: Lastfm Authentication
+  name: Last.fm Authentication
   slug: lastfm-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Lastfm Domain Security
+  name: Last.fm Domain Security
   slug: lastfm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: lastfm
@@ -605,7 +651,7 @@ tags:
 - Recommendations
 - Charts
 - Public APIs
-- AudioScrobbler
+- Audio Scrobbler
 use_cases:
 - description: Record tracks played in music apps to Last.fm user profiles for history and recommendations
   name: Music Player Scrobbling

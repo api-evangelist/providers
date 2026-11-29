@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Balance API powers embedded B2B payments, digital trade credit, net terms, and order-to-cash automation. Developer documentation is gated behind a request form (ReadMe-hosted) and the production A
@@ -130,6 +134,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/getbalance-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/getbalance/terms/getbalance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getbalance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getbalance/privacy/getbalance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getbalance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/getbalance/compliance/getbalance-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/getbalance-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/getbalance/eligibility/getbalance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getbalance-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/getbalance/ai-preferences/getbalance-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/getbalance-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/getbalance/data-license/getbalance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/getbalance-data-license.yml
 created: '2026-07-17'
 description: Balance (Getbalance) provides financial infrastructure for B2B commerce. The platform offers embedded digital trade credit, B2B buy-now-pay-later (BNPL) financing at checkout, multi-rail B2B payments (ACH, wire, credit card, and global processing), marketplace payouts, and order-to-cash automation covering invoicing, collections, and cash application. Balance lets merchants and marketplaces offer net payment terms to business buyers while automating the entire invoice-to-cash workflow, with real-time credit intelligence and autonomous accounts receivable. It integrates with commerce platforms including Salesforce Commerce, Adobe Commerce (Magento), BigCommerce, and Shopify, and marketplace systems such as Mirakl, Logicbroker, and Nautical Commerce. Balance is a Y Combinator-backed fintech recognized on CNBC's World's Top Fintech Companies list.
 image: https://www.getbalance.com/wp-content/uploads/2023/06/logo.svg
@@ -141,13 +175,24 @@ network: true
 overview: 'Balance is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, B2B Payments, Trade Credit, and Buy Now Pay Later.
 
 
-  Balance''s developer surface includes documentation, API reference, developer portal, signup flow, engineering blog, support, changelog, and 13 more developer resources.'
-random_paper: 22
+  Balance''s developer surface includes documentation, API reference, developer portal, signup flow, engineering blog, support, changelog, and 19 more developer resources.'
+random_paper: 16
 score:
   band: thin
-  composite: 32.2
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 19.5
+      score: 33.9
+      weight: 0.15
+    base: 31.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.92
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -155,13 +200,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 33.3
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 32.2
+    operational_transparency: 38.1
+  previous_composite: 33.9
   provenance:
     conformance: first-party
   regulatory:
@@ -174,8 +219,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -184,11 +229,11 @@ score:
 screenshot: https://apis.io/screenshots/getbalance/getbalance-2026-07-25T215722.png
 security:
 - kind: domain-security
-  name: Getbalance Domain Security
+  name: Balance Domain Security
   slug: getbalance-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Getbalance Vulnerability Disclosure
+  name: Balance Vulnerability Disclosure
   slug: getbalance-vulnerability-disclosure
   summary_line: Hackerone · contact published
 slug: getbalance

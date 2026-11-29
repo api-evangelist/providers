@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -155,7 +159,7 @@ modified: '2026-09-13'
 name: Open Liberty
 nav: Providers
 network: true
-overview: 'Open Liberty publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Configuration API, Health API, and Metrics API. Tagged areas include Application Server, Cloud-Native, IBM, Jakarta EE, and Java.
+overview: 'Open Liberty publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Configuration API, Health API, and Metrics API. Tagged areas include Application Server, Cloud-Native, IBM, Jakarta EE, and Java.
 
 
   The Open Liberty catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -166,7 +170,7 @@ plans:
 - name: Open Liberty Plans Pricing
   plan_count: 3
   slug: open-liberty-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Open Liberty Rate Limits
@@ -186,6 +190,17 @@ rules:
 score:
   band: thin
   composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 28.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.13
   coverage:
     artifact_dirs: 16
     catalog_earned: 41.7
@@ -195,12 +210,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 46.1
+    contract_quality: 50.2
     developer_ergonomics: 35.7
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   previous_composite: 27.1
   provenance:
     agentic_access: derived
@@ -214,9 +229,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -239,7 +254,7 @@ tags:
 - IBM
 - Jakarta EE
 - Java
-- MicroProfile
+- Micro Profile
 - Microservices
 website: https://openliberty.io/
 ---

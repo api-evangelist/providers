@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: An OAuth-protected Model Context Protocol endpoint served from LiftLab's own hostname connect.liftlab.com, discovered by certificate-transparency enumeration rather than from documentation. An anonymo
@@ -134,6 +138,26 @@ common:
   title: ''
   type: Plans
   url: plans/liftlab-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/liftlab/terms/liftlab-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/liftlab-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/liftlab/privacy/liftlab-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/liftlab-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/liftlab/compliance/liftlab-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/liftlab-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/liftlab/eligibility/liftlab-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/liftlab-eligibility.yml
 created: '2026-07-17'
 description: 'LiftLab (LiftLab Analytics, Inc.) is a marketing measurement and capital allocation platform for enterprise marketing, analytics, and finance leaders. Its Two-Stage Agile Marketing Mix Model (AMM) separates ad marketplace auction dynamics — CPM/CPC volatility and competitive pressure — from true consumer demand response, producing channel response curves and marginal ROI (mROAS) that are not contaminated by marketplace noise. A geo-based Incrementality Testing Suite feeds causal results back into the model through the Trust Engine as permanent calibration inputs, PlatformSense applies live ad platform data to those stable curves for daily channel intelligence, the Scenario Planner turns model output into constraint-aware, finance-ready budget plans, and Miles AI answers natural-language questions grounded in the model. LiftLab serves D2C/ecommerce, CPG, and omnichannel retail brands including Pandora, Cinemark, Quicken, SKIMS, and Thrive Market. Headquartered in Oakland, CA;
   SOC 2 Type II and ISO 27001:2013 certified, GDPR and CCPA compliant. LiftLab publishes no developer portal, no API documentation and no OpenAPI, but it does operate one undocumented machine surface: an OAuth-protected Model Context Protocol endpoint at https://connect.liftlab.com/server/api/mcp, advertised through RFC 8414 and RFC 9728 discovery documents on its own hostname and scoped for a Claude connector. That host is a white-labeled TapClicks deployment, so the agent surface is served by LiftLab but supplied by a vendor.'
@@ -150,26 +174,37 @@ network: true
 overview: 'LiftLab is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Marketing, Marketing Measurement, and Marketing Mix Modeling.
 
 
-  LiftLab''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, authentication, and 13 more developer resources.'
+  LiftLab''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, authentication, and 17 more developer resources.'
 plans:
-- name: Liftlab Plans Pricing
+- name: LiftLab Plans Pricing
   plan_count: 0
   slug: liftlab-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Liftlab Rate Limits
+  name: LiftLab Rate Limits
   slug: liftlab-rate-limits
 scopes:
-- name: Liftlab Scopes
+- name: LiftLab Scopes
   scope_count: 1
   slug: liftlab-scopes
   summary_line: 1 scope
 score:
   band: thin
-  composite: 31.4
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 28.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.57
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -177,7 +212,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
@@ -188,7 +223,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 31.4
+  previous_composite: 31.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -203,9 +238,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -214,15 +249,15 @@ score:
 screenshot: https://apis.io/screenshots/liftlab/liftlab-2026-07-25T225100.png
 security:
 - kind: authentication
-  name: Liftlab Authentication
+  name: LiftLab Authentication
   slug: liftlab-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Liftlab Domain Security
+  name: LiftLab Domain Security
   slug: liftlab-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Liftlab Trust Center
+  name: LiftLab Trust Center
   slug: liftlab-trust-center
   summary_line: SOC 2, SOC 2 Type II, ISO 27001, ISO 27001:2013, GDPR, CCPA
 slug: liftlab

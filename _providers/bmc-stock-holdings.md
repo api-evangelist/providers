@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -66,12 +70,12 @@ description: 'BMC Stock Holdings, Inc. was one of the largest professional build
   distribution and manufacturing locations across more than 40 U.S. states. BMC Stock Holdings no longer exists as an independent entity. The legacy buildwithbmc.com domain redirects to bldr.com, and BMC product lines and branches have been absorbed into the Builders FirstSource network. This profile is retained as a historical Fortune 1000 record (BMC ranked #677 prior to the merger) and as a redirect to the successor profile at api-evangelist/builders-firstsource. BMC operated as a commodity-and-services distributor and did not publish public developer APIs, OpenAPI specifications, SDKs, or a developer portal. No API surface is documented for this provider.'
 image: https://kinlane-productions2.s3.amazonaws.com/api-evangelist-site/api-evangelist-network/bmc-stock-holdings.png
 layout: provider
-modified: 2021-01-01
+modified: '2021-01-01'
 name: BMC Stock Holdings
 nav: Providers
 network: true
 overview: BMC Stock Holdings is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Building Materials, Distribution, Construction, Lumber, and Homebuilding.
-random_paper: 0
+random_paper: 6
 score:
   band: minimal
   composite: 0.0
@@ -99,14 +103,15 @@ score:
     - north-america
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -115,7 +120,7 @@ score:
 screenshot: https://apis.io/screenshots/bmc-stock-holdings/bmc-stock-holdings-2026-06-20T173540.png
 security:
 - kind: domain-security
-  name: Bmc Stock Holdings Domain Security
+  name: BMC Stock Holdings Domain Security
   slug: bmc-stock-holdings-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bmc-stock-holdings

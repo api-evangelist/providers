@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'A live remote Model Context Protocol endpoint serving WINN.AI conversation data to agents. It is published nowhere on the company''s website — it was found by probing RFC 9728 OAuth protected-resource '
@@ -145,6 +149,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/winnai-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/winnai/terms/winnai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/winnai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/winnai/privacy/winnai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/winnai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/winnai/compliance/winnai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/winnai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/winnai/eligibility/winnai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/winnai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/winnai/ai-preferences/winnai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/winnai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/winnai/data-license/winnai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/winnai-data-license.yml
 created: '2026-07-17'
 description: Winn.ai is an AI-powered revenue execution platform for B2B sales teams that joins live sales calls to provide real-time playbook guidance, coach representatives on messaging and objection handling, and automate administrative work such as meeting note-taking, follow-up drafting, and CRM data entry. The product sits on top of a team's existing sales stack and reports outcomes including higher playbook adoption, dramatically higher CRM fill rates, and a large reduction in post-call admin work. Winn.ai is a privately held company backed by Insight Partners. WINN.AI sells API access as an Enterprise-plan feature ("Get conversation data and AI insights, in any tool") and runs a live, undocumented remote Model Context Protocol server at https://app.winn.ai/mcp, discovered through the RFC 9728 OAuth protected-resource metadata it publishes; the endpoint is gated by OAuth 2.0 authorization code with PKCE and advertises a single read-only scope, sessions:read. There is no developer
   portal, API reference, OpenAPI document, SDK, CLI, webhook catalog, status page or changelog, and both pricing tiers are sales-gated. The company operates a Vanta-hosted trust center covering SOC 2, ISO 27001 and GDPR.
@@ -161,26 +195,37 @@ network: true
 overview: 'Winn.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sales, Artificial Intelligence, Revenue, and CRM.
 
 
-  Winn.ai''s developer surface includes engineering blog, pricing, support, authentication, and 17 more developer resources.'
+  Winn.ai''s developer surface includes engineering blog, pricing, support, authentication, and 23 more developer resources.'
 plans:
-- name: Winnai Plans Pricing
+- name: Winn.ai Plans Pricing
   plan_count: 2
   slug: winnai-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 2
-  name: Winnai Rate Limits
+  name: Winn.ai Rate Limits
   slug: winnai-rate-limits
 scopes:
-- name: Winnai Scopes
+- name: Winn.ai Scopes
   scope_count: 2
   slug: winnai-scopes
   summary_line: 2 scopes
 score:
   band: thin
-  composite: 33.8
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 32.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.67
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 53.0
     catalog_earned_first_party: 16.0
     catalog_gap: 62.0
@@ -188,13 +233,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 68.3
-    operational_transparency: 21.1
-  previous_composite: 33.8
+    operational_transparency: 19.0
+  previous_composite: 34.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -203,9 +248,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -214,15 +259,15 @@ score:
 screenshot: https://apis.io/screenshots/winnai/winnai-2026-09-02T170810.png
 security:
 - kind: authentication
-  name: Winnai Authentication
+  name: Winn.ai Authentication
   slug: winnai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Winnai Domain Security
+  name: Winn.ai Domain Security
   slug: winnai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Winnai Trust Center
+  name: Winn.ai Trust Center
   slug: winnai-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: winnai

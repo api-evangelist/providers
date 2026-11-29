@@ -18,27 +18,31 @@ agent_readiness:
     agent_skills: true
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-11-06'
+  score: 53.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The hosted Crawl4AI API. One key, plain JSON, one fast endpoint per job: POST /scrape turns a URL into clean Markdown or HTML, GET /search runs a browser-free multi-engine web search, GET /answer retu'
@@ -69,6 +73,11 @@ asyncapis:
   name: Crawl4Ai Webhooks
   slug: crawl4ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/crawl4ai/capabilities/crawl4ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/crawl4ai-capability-edges.yml
 - group: commercial
   title: ''
   type: License
@@ -262,12 +271,32 @@ common:
   title: ''
   type: Security
   url: security/crawl4ai-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/crawl4ai/terms/crawl4ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crawl4ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crawl4ai/privacy/crawl4ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crawl4ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crawl4ai/eligibility/crawl4ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crawl4ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/crawl4ai/data-license/crawl4ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crawl4ai-data-license.yml
 created: '2026-03-27'
 description: Crawl4AI is an open-source, Apache-2.0 web crawler and scraper built to turn any URL into clean, LLM-ready data — Markdown, typed JSON, screenshots, PDFs, or a map of every URL on a domain. Operated by CONTEXT4AI PTE LTD of Singapore and created by Hossein Tohidi (@unclecode), the project pairs a 79,000-star Python library and self-hostable Docker API server with a hosted Cloud API at gate.crawl4ai.com that serves scrape, search, answer, extract and bulk-job endpoints from three regions, plus a live remote MCP server that exposes the same capabilities to agents as five native tools. Self-hosting is free and unmetered; the hosted tier is free at 5,000 searches and 1,000 scrapes a month.
 finops:
 - has_sources: true
   method: derived
-  name: Crawl4Ai Finops
+  name: Crawl4AI Finops
   primary_unit: credits
   service_category: ''
   slug: crawl4ai-finops
@@ -282,24 +311,24 @@ modified: '2026-09-16'
 name: Crawl4AI
 nav: Providers
 network: true
-overview: 'Crawl4AI publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Crawl API, and 3 more. Tagged areas include AI Automation, Web Crawling, Web Scraping, Data Extraction, and Search.
+overview: 'Crawl4AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Crawl API, and 3 more. Tagged areas include AI Automation, Web Crawling, Web Scraping, Data Extraction, and Search.
 
 
   The Crawl4AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Crawl4AI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 35 more developer resources.'
+  Crawl4AI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 40 more developer resources.'
 plans:
-- name: Crawl4Ai Plans Pricing
+- name: Crawl4AI Plans Pricing
   plan_count: 5
   slug: crawl4ai-plans-pricing
-- name: Crawl4Ai Price Estimates
+- name: Crawl4AI Price Estimates
   plan_count: 0
   slug: crawl4ai-price-estimates
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 8
-  name: Crawl4Ai Rate Limits
+  name: Crawl4AI Rate Limits
   slug: crawl4ai-rate-limits
 rules:
 - authorship: generated
@@ -316,9 +345,26 @@ rules:
   slug: crawl4ai-rules
 score:
   band: exemplar
-  composite: 70.3
+  composite: 70.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.02
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -326,13 +372,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 47.3
+    contract_quality: 49.1
     developer_ergonomics: 85.7
     discoverability: 75.0
-    operational_transparency: 97.4
-  previous_composite: 70.3
+    operational_transparency: 95.2
+  previous_composite: 70.0
   provenance:
     conformance: first-party
     contracts:
@@ -348,8 +394,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -357,15 +403,15 @@ score:
 screenshot: https://apis.io/screenshots/crawl4ai/crawl4ai-2026-06-20T175215.png
 security:
 - kind: authentication
-  name: Crawl4Ai Authentication
+  name: Crawl4AI Authentication
   slug: crawl4ai-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Crawl4Ai Domain Security
+  name: Crawl4AI Domain Security
   slug: crawl4ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Crawl4Ai Vulnerability Disclosure
+  name: Crawl4AI Vulnerability Disclosure
   slug: crawl4ai-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 2

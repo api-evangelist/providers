@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 40.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 73
+- acting_count: 71
   human_in_the_loop: 0
   name: Cadana Agentic Access
   operation_count: 150
   slug: cadana-agentic-access
-  summary_line: 150 operations · 73 acting
+  summary_line: 150 operations · 71 acting
 api_count: 5
 apis:
 - baseURL: https://api.cadanapay.com
@@ -458,6 +462,11 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/cadana-calculate-tax.yml
+- group: other
+  href: https://artifacts.apis.io/cadana/privacy/cadana-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cadana-privacy-policy.yml
 created: '2026-07-17'
 description: Cadana is a white-label global payment and payroll infrastructure provider for talent platforms, staffing companies, and HR providers. Its APIs let partners onboard and pay employees and contractors in 100+ countries, run multi-currency payroll, provision embedded wallets and virtual accounts, calculate gross-to-net tax across 150+ jurisdictions, and automate statutory filing and government remittance. The platform is delivered as five REST APIs (Workforce Management, Embedded Payments, Embedded Consumer Wallets, Global Tax Engine, and Statutory Compliance) with bearer-token auth, Svix-signed webhooks, a sandbox, and an embeddable white-label UI and salary-calculator widget. Backed by 500 Global.
 image: https://framerusercontent.com/images/ikikrpQNMIduf7aphtBIOOee650.png
@@ -466,14 +475,14 @@ modified: '2026-10-06'
 name: Cadana
 nav: Providers
 network: true
-overview: 'Cadana publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balances API, Beneficiaries API, Businesses API, and 27 more. Tagged areas include Company, Payroll, Payments, Global Payroll, and Contractor Payments.
+overview: 'Cadana publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Balances API, Beneficiaries API, Businesses API, and 27 more. Tagged areas include Company, Payroll, Payments, Global Payroll, and Contractor Payments.
 
 
   The Cadana catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cadana''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 27 more developer resources.'
-random_paper: 0
+  Cadana''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 28 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -489,23 +498,40 @@ rules:
   slug: cadana-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 46.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.32
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 62.8
+    contract_quality: 64.5
     developer_ergonomics: 68.5
     discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 49.8
+    operational_transparency: 11.9
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -521,9 +547,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

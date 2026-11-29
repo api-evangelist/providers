@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -662,7 +666,7 @@ modified: '2026-06-20'
 name: Adobe Photoshop
 nav: Providers
 network: true
-overview: 'Adobe Photoshop publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Background Removal API, Crop and Effects API, and 13 more. Tagged areas include Artificial Intelligence, Creative Cloud, Image Editing, Photoshop, and Plugins.
+overview: 'Adobe Photoshop publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Actions API, Background Removal API, Crop and Effects API, and 13 more. Tagged areas include Artificial Intelligence, Creative Cloud, Image Editing, Photoshop, and Plugins.
 
 
   The Adobe Photoshop catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -673,7 +677,7 @@ plans:
 - name: Adobe Photoshop Plans Pricing
   plan_count: 4
   slug: adobe-photoshop-plans-pricing
-random_paper: 12
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Adobe Photoshop Rate Limits
@@ -717,8 +721,25 @@ rules:
 score:
   band: developing
   composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 48.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.7
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 36
     catalog_earned: 62.9
     catalog_earned_first_party: 0.0
     catalog_gap: 52.1
@@ -726,12 +747,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 70.7
+    contract_quality: 74.7
     developer_ergonomics: 46.4
-    discoverability: 66.1
-    operational_transparency: 52.6
+    discoverability: 73.2
+    operational_transparency: 47.6
   previous_composite: 50.7
   provenance:
     agentic_access: derived
@@ -748,8 +769,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

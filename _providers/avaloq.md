@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -375,7 +379,7 @@ modified: '2026-10-06'
 name: Avaloq
 nav: Providers
 network: true
-overview: 'Avaloq publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Customers API, Payment Status API, and 3 more. Tagged areas include Banking, Digital Banking, Financial Services, Fintech, and Payments.
+overview: 'Avaloq publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Accounts API, Customers API, Payment Status API, and 3 more. Tagged areas include Banking, Digital Banking, Financial Services, Fintech, and Payments.
 
 
   The Avaloq catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -417,7 +421,24 @@ rules:
   slug: avaloq-spectral-rules
 score:
   band: thin
-  composite: 31.9
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.76
+      facet: regulatory
+      mean: 20.4
+      score: 8.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.06
   coverage:
     artifact_dirs: 21
     catalog_earned: 58.0
@@ -427,13 +448,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 55.2
+    contract_quality: 62.7
     developer_ergonomics: 39.3
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 31.9
+    operational_transparency: 9.5
+  previous_composite: 33.1
   provenance:
     agentic_access: derived
     contracts:
@@ -446,9 +467,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

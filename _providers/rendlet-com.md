@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Rendlet Com Agentic Access
+  name: rendlet-com Agentic Access
   operation_count: 5
   slug: rendlet-com-agentic-access
   summary_line: 5 operations · 3 acting
@@ -70,6 +74,7 @@ apis:
   slug: rendlet-com-signup-api
 - baseURL: https://rendlet.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Templates API from rendlet-com — 1 operation(s) for templates.
   name: rendlet-com Templates API
   slug: rendlet-com-templates-api
@@ -78,7 +83,7 @@ apis:
   description: The Usage API from rendlet-com — 1 operation(s) for usage.
   name: rendlet-com Usage API
   slug: rendlet-com-usage-api
-artifact_total: 21
+artifact_total: 22
 common:
 - group: agent
   href: https://artifacts.apis.io/rendlet-com/agentic-access/rendlet-com-agentic-access.yml
@@ -206,8 +211,31 @@ common:
   title: ''
   type: SignUp
   url: https://rendlet.com/#signup
+- group: commercial
+  href: https://artifacts.apis.io/rendlet-com/terms/rendlet-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rendlet-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rendlet-com/privacy/rendlet-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rendlet-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rendlet-com/eligibility/rendlet-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rendlet-com-eligibility.yml
 created: '2026-10-31'
 description: Rendlet provides a developer‑friendly PDF generation API that converts HTML or JSON with built‑in templates (such as invoice or itinerary) into PDF documents in a single HTTP call. It offers a free tier with 100 documents per month, supports base64 responses for AI agents, and includes a full OpenAPI 3.1 specification. Operated by INTELLIFIN LIMITED, the service includes comprehensive documentation, pricing details, terms of service, privacy policy, and support contact information.
+finops:
+- has_sources: true
+  method: derived
+  name: rendlet-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: rendlet-com-finops
+  template: true
 image: https://rendlet.com/samples/invoice-sample-page1.png
 json_schemas:
 - name: Base64Response
@@ -233,21 +261,21 @@ modified: '2026-10-31'
 name: rendlet-com
 nav: Providers
 network: true
-overview: 'rendlet-com publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checkout API, PDF API, Signup API, and 2 more. Tagged areas include Company, PDF, Document Generation, Software-as-a-Service, and Artificial Intelligence.
+overview: 'rendlet-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Checkout API, PDF API, Signup API, and 2 more. Tagged areas include Company, PDF, Document Generation, Software-as-a-Service, and Artificial Intelligence.
 
 
   The rendlet-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  rendlet-com''s developer surface includes sandbox, authentication, documentation, API reference, pricing, support, signup flow, and 20 more developer resources.'
+  rendlet-com''s developer surface includes sandbox, authentication, documentation, API reference, pricing, support, signup flow, and 23 more developer resources.'
 plans:
-- name: Rendlet Com Plans Pricing
+- name: rendlet-com Plans Pricing
   plan_count: 4
   slug: rendlet-com-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Rendlet Com Rate Limits
+  name: rendlet-com Rate Limits
   slug: rendlet-com-rate-limits
 rules:
 - authorship: generated
@@ -263,29 +291,52 @@ rules:
     warn: 1
   slug: rendlet-com-rules
 scopes:
-- name: Rendlet Com Scopes
+- name: rendlet-com Scopes
   scope_count: 0
   slug: rendlet-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 46.7
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.76
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 83.8
     catalog_earned_first_party: 24.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 62.8
     contract_governance: 22.0
-    contract_quality: 56.9
-    developer_ergonomics: 32.6
-    discoverability: 65.0
-    operational_transparency: 31.6
-  previous_composite: 54.6
+    contract_quality: 63.9
+    developer_ergonomics: 46.9
+    discoverability: 75.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -301,22 +352,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/rendlet-com/rendlet-com-2026-11-03T142143.png
 security:
 - kind: authentication
-  name: Rendlet Com Authentication
+  name: rendlet-com Authentication
   slug: rendlet-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Rendlet Com Domain Security
+  name: rendlet-com Domain Security
   slug: rendlet-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

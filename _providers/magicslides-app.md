@@ -1,0 +1,341 @@
+---
+access_model:
+  confidence: high
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - rate-limits
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  band_gated_from: agent-native
+  dimensions:
+    agent_card: false
+    agent_skills: derived
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 48.7
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 8
+  human_in_the_loop: 0
+  name: MagicSlides Agentic Access
+  operation_count: 10
+  slug: magicslides-app-agentic-access
+  summary_line: 10 operations · 8 acting
+api_count: 1
+apis:
+- baseURL: https://api.magicslides.app/public/api
+  baseurl_source: declared
+  description: Generate PPTX decks from any input.
+  name: MagicSlides Presentations API
+  slug: magicslides-app-presentations-api
+- baseURL: https://api.magicslides.app/public/api
+  baseurl_source: declared
+  description: Designed decks built from Studio templates (used by the MagicSlides GPT).
+  name: MagicSlides Studio API
+  slug: magicslides-app-studio-api
+artifact_total: 13
+common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.magicslides.app/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.magicslides.app/privacy-policy
+- group: agent
+  href: https://artifacts.apis.io/magicslides-app/agentic-access/magicslides-app-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/magicslides-app-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/magicslides-app/rate-limits/magicslides-app-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/magicslides-app-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/magicslides-app/plans/magicslides-app-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/magicslides-app-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/magicslides-app/rules/magicslides-app-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/magicslides-app-rules.yml
+- group: design
+  href: https://artifacts.apis.io/magicslides-app/json-ld/magicslides-app-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/magicslides-app-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/magicslides-app/vocabulary/magicslides-app-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/magicslides-app-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/magicslides-app/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/magicslides-app/data-model/magicslides-app-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/magicslides-app-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/magicslides-app/changelog/magicslides-app-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/magicslides-app-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/magicslides-app/authentication/magicslides-app-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/magicslides-app-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/magicslides-app/errors/magicslides-app-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/magicslides-app-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/magicslides-app/conformance/magicslides-app-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/magicslides-app-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/magicslides-app/llms/magicslides-app-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/magicslides-app-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/magicslides-app/mcp/magicslides-app-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/magicslides-app-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/magicslides-app/well-known/magicslides-app-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/magicslides-app-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/magicslides-app/hosts/magicslides-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/magicslides-app-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/magicslides-app/vendors/magicslides-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/magicslides-app-vendors.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.magicslides.app/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.magicslides.app/docs-api/quick-start
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.magicslides.app</code
+- group: auth
+  href: https://artifacts.apis.io/magicslides-app/security/magicslides-app-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/magicslides-app-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://magicslides.app/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.magicslides.app/docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.magicslides.app/api
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.magicslides.app/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.magicslides.app/blog
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.magicslides.app/support
+created: '2026-11-17'
+description: MagicSlides is an AI-powered presentation creation platform that transforms user prompts, documents, or media into professional PowerPoint decks in seconds. Supporting over 136 languages, it offers features like slide cloning, PDF‑to‑PPT conversion, YouTube video integration, audio‑to‑slide, and Excel‑to‑chart automation. Users can choose from premium templates, customize designs, and export to PDF, PPTX, PNG, or HTML, with options for watermark‑free outputs and secure sharing. The service includes tiered subscription plans for individuals and enterprises, providing high‑volume presentation limits and advanced AI models for content generation.
+image: https://imagedelivery.net/TSS9MNbk5OgljsN1vgxt7w/0af80506-9e31-4d6c-d52b-5556fcd0b300/public
+json_schemas:
+- name: PresentationResult
+  property_count: 9
+  slug: magicslides-app-presentation-result
+- name: Watermark
+  property_count: 4
+  slug: magicslides-app-watermark
+jsonld:
+- class_count: 3
+  name: Magicslides App Context
+  property_count: 15
+  slug: magicslides-app-context
+layout: provider
+mcp_servers:
+- description: Remote MCP server at www.magicslides.app requiring OAuth.
+  name: MagicSlides MCP Server
+  slug: magicslides-app-mcp-yml
+modified: '2026-11-17'
+name: MagicSlides
+nav: Providers
+network: true
+overview: 'MagicSlides publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Presentations API and Studio API. Tagged areas include Artificial Intelligence, Presentation, Automation, Software-as-a-Service, and Productivity.
+
+
+  The MagicSlides catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  MagicSlides'' developer surface includes changelog, authentication, getting-started guide, documentation, API reference, pricing, engineering blog, and 22 more developer resources.'
+plans:
+- name: MagicSlides Plans Pricing
+  plan_count: 3
+  slug: magicslides-app-plans-pricing
+random_paper: 15
+rate_limits:
+- limit_count: 4
+  name: MagicSlides Rate Limits
+  slug: magicslides-app-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: MagicSlides API Rules
+  rule_count: 68
+  severity_counts:
+    error: 66
+    hint: 0
+    info: 1
+    warn: 1
+  slug: magicslides-app-rules
+score:
+  band: strong
+  composite: 54.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.29
+  coverage:
+    artifact_dirs: 25
+    catalog_earned: 83.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 31.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 67.8
+    developer_ergonomics: 58.9
+    discoverability: 75.0
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.3
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 2
+    mcp: first-party
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: MagicSlides Authentication
+  slug: magicslides-app-authentication
+  summary_line: 2 schemes
+- kind: domain-security
+  name: MagicSlides Domain Security
+  slug: magicslides-app-domain-security
+  summary_line: TLSv1.3 · HSTS
+skill_count: 1
+skills:
+- name: magicslides-app-create-presentation-from-template
+  slug: magicslides-app-create-presentation-from-template
+slug: magicslides-app
+tags:
+- Artificial Intelligence
+- Presentation
+- Automation
+- Software-as-a-Service
+- Productivity
+website: https://magicslides.app/
+---

@@ -12,37 +12,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 47.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Ibm Translate Agentic Access
+  name: IBM Language Translator Agentic Access
   operation_count: 13
   slug: ibm-translate-agentic-access
   summary_line: 13 operations · 6 acting
@@ -68,7 +73,7 @@ apis:
   description: Operations for translating text
   name: IBM Language Translator Translation API
   slug: ibm-translate-translation-api
-artifact_total: 25
+artifact_total: 37
 collections:
 - collection_type: open
   name: IBM Watson Language Translator V3 Documents API
@@ -83,6 +88,119 @@ collections:
   name: IBM Watson Language Translator V3 Documents Translation API
   slug: open-ibm-translate-translation-api
 common:
+- group: design
+  href: https://artifacts.apis.io/ibm-translate/rules/ibm-translate-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ibm-translate-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ibm-translate/rules/ibm-translate-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ibm-translate-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ibm-translate/json-ld/ibm-translate-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ibm-translate-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ibm-translate/vocabulary/ibm-translate-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ibm-translate-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/ibm-translate/data-model/ibm-translate-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ibm-translate-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/ibm-translate/security/ibm-translate-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/ibm-translate-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/ibm-translate/lifecycle/ibm-translate-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/ibm-translate-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/ibm-translate/errors/ibm-translate-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ibm-translate-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ibm-translate/conformance/ibm-translate-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ibm-translate-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/ibm-translate/llms/ibm-translate-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ibm-translate-llms.txt
+- group: other
+  href: https://artifacts.apis.io/ibm-translate/a2a/ibm-translate-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/ibm-translate-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/ibm-translate/well-known/ibm-translate-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ibm-translate-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ibm-translate/well-known/ibm-translate-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ibm-translate-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ibm-translate/hosts/ibm-translate-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ibm-translate-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ibm-translate/vendors/ibm-translate-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ibm-translate-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/ibm-translate/packages/ibm-translate-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/ibm-translate-packages.yml
+- group: build
+  href: https://artifacts.apis.io/ibm-translate/packages/ibm-translate-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ibm-translate-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.ibm.com/support/?utm_source=developer-site&utm_medium=menu
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.ibm.com/account/reg/signup?formid=urx-54418
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ibm.com/us-en/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.ibm.com/products/watsonx-orchestrate/pricing
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.ibm.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.ibm.com/search?q=getting%20started
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.watson-orchestrate.ibm.com/llms.txt
 - group: other
   href: https://artifacts.apis.io/ibm-translate/capabilities/ibm-translate-capability-edges.yml
   title: ''
@@ -152,10 +270,6 @@ common:
   title: ''
   type: Blog
   url: https://www.ibm.com/blog/category/watson/
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://www.ibm.com/cloud/watson-language-translator/pricing
 - group: operate
   title: ''
   type: StatusPage
@@ -179,6 +293,16 @@ common:
   title: ''
   type: FinOps
   url: finops/ibm-translate-finops.yml
+coverage:
+  checked: '2026-11-25'
+  detail: IBM withdrew Watson Language Translator; its regional API host api.us-south.language-translator.watson.cloud.ibm.com no longer resolves in DNS and the product page now redirects to watsonx Orchestrate.
+  evidence:
+  - status: 0
+    url: https://api.us-south.language-translator.watson.cloud.ibm.com/
+  - status: 200
+    url: https://www.ibm.com/cloud/watson-language-translator
+  reason: defunct
+  state: none
 created: '2026-06-13'
 description: IBM Watson Language Translator was a REST API service for translating text between 35+ languages, detecting input language automatically, and creating custom domain-specific translation models using TMX, XLIFF, or CSV training data. The service supported neural machine translation (NMT) and was available through IBM Cloud. IBM deprecated the service in June 2023 and fully withdrew it in December 2024.
 examples:
@@ -194,7 +318,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Ibm Translate Finops
+  name: IBM Language Translator Finops
   primary_unit: subscription
   service_category: ''
   slug: ibm-translate-finops
@@ -204,6 +328,36 @@ json_schemas:
 - name: DocumentStatus
   property_count: 12
   slug: document-status
+- name: DeleteModelResult
+  property_count: 1
+  slug: ibm-translate-delete-model-result
+- name: DocumentList
+  property_count: 1
+  slug: ibm-translate-document-list
+- name: DocumentStatus
+  property_count: 12
+  slug: ibm-translate-document-status
+- name: IdentifiableLanguages
+  property_count: 1
+  slug: ibm-translate-identifiable-languages
+- name: IdentifiedLanguages
+  property_count: 1
+  slug: ibm-translate-identified-languages
+- name: Languages
+  property_count: 1
+  slug: ibm-translate-languages
+- name: TranslateRequest
+  property_count: 4
+  slug: ibm-translate-translate-request
+- name: TranslationModel
+  property_count: 10
+  slug: ibm-translate-translation-model
+- name: TranslationModels
+  property_count: 1
+  slug: ibm-translate-translation-models
+- name: TranslationResult
+  property_count: 5
+  slug: ibm-translate-translation-result
 - name: TranslationModel
   property_count: 10
   slug: translation-model
@@ -218,29 +372,33 @@ jsonld:
   name: context Context
   property_count: 35
   slug: context
+- class_count: 15
+  name: Ibm Translate Context
+  property_count: 37
+  slug: ibm-translate-context
 layout: provider
 modified: '2026-08-21'
 name: IBM Language Translator
 nav: Providers
 network: true
-overview: 'IBM Language Translator publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Languages API, Models API, and 1 more. Tagged areas include Translation, Natural Language Processing, Machine Translation, IBM Watson, and Artificial Intelligence.
+overview: 'IBM Language Translator publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Documents API, Languages API, Models API, and 1 more. Tagged areas include Translation, Natural Language Processing, Machine Translation, IBM Watson, and Artificial Intelligence.
 
 
-  The IBM Language Translator catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The IBM Language Translator catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  IBM Language Translator''s developer surface includes authentication, documentation, engineering blog, pricing, and 18 more developer resources.'
+  IBM Language Translator''s developer surface includes support, signup flow, pricing, getting-started guide, API reference, authentication, documentation, and 38 more developer resources.'
 plans:
-- name: Ibm Translate Plans Pricing
+- name: IBM Language Translator Plans Pricing
   plan_count: 4
   slug: ibm-translate-plans-pricing
-- name: Ibm Translate Price Estimates
+- name: IBM Language Translator Price Estimates
   plan_count: 0
   slug: ibm-translate-price-estimates
-random_paper: 11
+random_paper: 5
 rate_limits:
 - limit_count: 3
-  name: Ibm Translate Rate Limits
+  name: IBM Language Translator Rate Limits
   slug: ibm-translate-rate-limits
 rules:
 - authorship: generated
@@ -254,59 +412,95 @@ rules:
     info: 1
     warn: 4
   slug: ibm-translate-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: IBM Language Translator API Rules
+  rule_count: 69
+  severity_counts:
+    error: 66
+    hint: 0
+    info: 1
+    warn: 2
+  slug: ibm-translate-rules
 score:
-  band: developing
-  composite: 46.0
+  band: strong
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: base
+      contribution: 0.52
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.99
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 69.3
+    artifact_dirs: 36
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.8
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 13.6
   facets:
-    access_clarity: 50.0
-    contract_governance: 9.8
-    contract_quality: 55.9
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 55.3
+    access_clarity: 59.6
+    contract_governance: 22.0
+    contract_quality: 69.8
+    developer_ergonomics: 64.3
+    discoverability: 83.9
+    operational_transparency: 50.0
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 46.0
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/ibm-translate/ibm-translate-2026-06-20T183233.png
 security:
 - kind: authentication
-  name: Ibm Translate Authentication
+  name: IBM Language Translator Authentication
   slug: ibm-translate-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ibm Translate Domain Security
+  name: IBM Language Translator Domain Security
   slug: ibm-translate-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ibm Translate Vulnerability Disclosure
+  name: IBM Language Translator Vulnerability Disclosure
   slug: ibm-translate-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: ibm-translate

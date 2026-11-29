@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: What3Words Agentic Access
+  name: what3words Agentic Access
   operation_count: 5
   slug: what3words-agentic-access
   summary_line: 5 operations
@@ -201,7 +205,7 @@ description: what3words has divided the world into a grid of three-metre squares
 finops:
 - has_sources: false
   method: generated
-  name: What3Words Finops
+  name: what3words Finops
   primary_unit: ''
   service_category: API
   slug: what3words-finops
@@ -212,7 +216,7 @@ modified: '2026-10-06'
 name: what3words
 nav: Providers
 network: true
-overview: 'what3words publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Autosuggest API, Available Languages API, Convert To 3wa API, and 17 more. Tagged areas include Geocoding, Addressing, Location, Three Word Address, and Maps.
+overview: 'what3words publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Autosuggest API, Available Languages API, Convert To 3wa API, and 17 more. Tagged areas include Geocoding, Addressing, Location, Three Word Address, and Maps.
 
 
   The what3words catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -220,13 +224,13 @@ overview: 'what3words publishes 20 API contracts indexed on the [APIs.io](https:
 
   what3words'' developer surface includes engineering blog, authentication, documentation, GitHub presence, and 8 more developer resources.'
 plans:
-- name: What3Words Plans Pricing
+- name: what3words Plans Pricing
   plan_count: 1
   slug: what3words-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 2
-  name: What3Words Rate Limits
+  name: what3words Rate Limits
   slug: what3words-rate-limits
 rules:
 - authorship: generated
@@ -243,7 +247,18 @@ rules:
   slug: what3words-rules
 score:
   band: emerging
-  composite: 25.8
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 27.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.04
   coverage:
     artifact_dirs: 16
     catalog_earned: 45.5
@@ -253,13 +268,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 43.5
+    contract_quality: 49.3
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 25.8
+    operational_transparency: 9.5
+  previous_composite: 26.0
   provenance:
     agentic_access: derived
     contracts:
@@ -272,9 +287,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -283,11 +298,11 @@ score:
 screenshot: https://apis.io/screenshots/what3words/what3words-2026-06-20T201420.png
 security:
 - kind: authentication
-  name: What3Words Authentication
+  name: what3words Authentication
   slug: what3words-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: What3Words Domain Security
+  name: what3words Domain Security
   slug: what3words-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: what3words

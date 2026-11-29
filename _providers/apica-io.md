@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Apica Io Agentic Access
+  name: Apica Agentic Access
   operation_count: 1
   slug: apica-io-agentic-access
   summary_line: 1 operation · 1 acting
@@ -187,12 +192,27 @@ common:
   title: ''
   type: APIReference
   url: https://apidocs.apica.io
+- group: commercial
+  href: https://artifacts.apis.io/apica-io/terms/apica-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apica-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apica-io/privacy/apica-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apica-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apica-io/eligibility/apica-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apica-io-eligibility.yml
 created: '2026-10-03'
 description: Apica provides a modern observability platform delivering telemetry pipelines, synthetic monitoring, and AI‑ready data management for enterprises. Their solutions include flow control, lake storage, real‑time metrics, synthetic checks, and AI‑driven observability, helping organizations monitor, troubleshoot, and optimize complex cloud‑native environments.
 finops:
 - has_sources: true
   method: derived
-  name: Apica Io Finops
+  name: Apica Finops
   primary_unit: ''
   service_category: ''
   slug: apica-io-finops
@@ -209,12 +229,12 @@ overview: 'Apica is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Apica catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Apica''s developer surface includes pricing, changelog, authentication, engineering blog, getting-started guide, documentation, API reference, and 22 more developer resources.'
+  Apica''s developer surface includes pricing, changelog, authentication, engineering blog, getting-started guide, documentation, API reference, and 25 more developer resources.'
 plans:
-- name: Apica Io Plans Pricing
+- name: Apica Plans Pricing
   plan_count: 0
   slug: apica-io-plans-pricing
-random_paper: 3
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 46
@@ -229,24 +249,35 @@ rules:
     warn: 1
   slug: apica-io-rules
 score:
-  band: thin
-  composite: 34.5
+  band: developing
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 42.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.45
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 27.4
-    discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 44.6
+    developer_ergonomics: 42.9
+    discoverability: 76.8
+    operational_transparency: 35.7
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -256,10 +287,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -267,15 +298,15 @@ score:
 screenshot: https://apis.io/screenshots/apica-io/apica-io-2026-10-11T095921.png
 security:
 - kind: authentication
-  name: Apica Io Authentication
+  name: Apica Authentication
   slug: apica-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Apica Io Domain Security
+  name: Apica Domain Security
   slug: apica-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Apica Io Trust Center
+  name: Apica Trust Center
   slug: apica-io-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS
 slug: apica-io

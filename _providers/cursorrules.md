@@ -48,7 +48,7 @@ name: .cursorrules
 nav: Providers
 network: true
 overview: .cursorrules is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include AI Agents, AI Copilot, Coding Standards, Configuration, and Cursor.
-random_paper: 1
+random_paper: 3
 screenshot: https://apis.io/screenshots/cursorrules/cursorrules-2026-06-20T175345.png
 slug: cursorrules
 tags:

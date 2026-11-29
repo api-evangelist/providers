@@ -1,0 +1,157 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/mgen/hosts/mgen-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mgen-hosts.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.mgen.fr/le-groupe-mgen/la-prevention/dossiers/la-voix/detail-de-larticle/news/pas-isolde/
+- group: auth
+  href: https://artifacts.apis.io/mgen/security/mgen-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/mgen-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://mgen.fr/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.mgen.fr/mentions-legales/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.mgen.fr/page/donnees-personnelles/
+coverage:
+  checked: '2026-11-24'
+  detail: 'MGEN''s site (www.mgen.fr) and member portal expose no developer program or docs: api.mgen.fr/ returns 404, www.mgen.fr/api 404, developer.mgen.fr does not resolve, and /graphql and /mcp on faq and member hosts answer 403 to every path.'
+  evidence:
+  - status: 404
+    url: https://api.mgen.fr/
+  - status: 404
+    url: https://www.mgen.fr/api
+  - status: 403
+    url: https://faq.mgen.fr/graphql
+  - status: 200
+    url: https://www.mgen.fr/
+  reason: no-developer-program
+  state: none
+created: '2026-11-24'
+description: MGEN (Mutuelle Générale de l'Éducation Nationale) is a French mutual insurer (mutuelle) offering health insurance, provident/prévoyance cover, insurance and retirement products, historically for national education and public-sector staff, and part of Groupe VYV. It publishes no public developer program, API documentation or machine-readable contract; its digital surfaces are a member portal (monespaceadherent.mgen.fr) and a public website.
+layout: provider
+modified: '2026-11-24'
+name: MGEN
+nav: Providers
+network: true
+overview: MGEN is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Health Insurance, Mutual Insurance, and France.
+random_paper: 7
+score:
+  band: minimal
+  composite: 6.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 8.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.6
+  coverage:
+    artifact_dirs: 5
+    catalog_earned: 25.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 90.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 46.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Insurance
+    regime_id: insurance
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: MGEN Domain Security
+  slug: mgen-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: mgen
+tags:
+- Company
+- Insurance
+- Health Insurance
+- Mutual Insurance
+- France
+- Retirement
+website: https://mgen.fr/
+---

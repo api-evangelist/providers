@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 2.4
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Deliver rich document interactions directly in the browser including PDF rendering, annotation, form filling, and signature collection.
@@ -139,12 +143,22 @@ common:
   title: ''
   type: LlmsText
   url: https://www.nutrient.io/llms.txt
+- group: other
+  href: https://artifacts.apis.io/nutrient-io/privacy/nutrient-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nutrient-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nutrient-io/compliance/nutrient-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nutrient-io-compliance.yml
 created: '2025-02-08'
 description: Nutrient (formerly PSPDFKit) provides a powerful and secure document processing platform via Document Web Services (DWS). Fast and easy integration enables instant generation, conversion, modification, and digital signing of PDF documents, plus accessibility tagging and AI-powered document workflows.
 finops:
 - has_sources: false
   method: generated
-  name: Nutrient Io Finops
+  name: Nutrient.io Finops
   primary_unit: request
   service_category: API
   slug: nutrient-io-finops
@@ -158,21 +172,32 @@ network: true
 overview: 'Nutrient.io is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Documents, PDF, Document Processing, E-Signature, and Accessibility.
 
 
-  Nutrient.io''s developer surface includes documentation, getting-started guide, pricing, engineering blog, signup flow, support, and 14 more developer resources.'
+  Nutrient.io''s developer surface includes documentation, getting-started guide, pricing, engineering blog, signup flow, support, and 16 more developer resources.'
 plans:
-- name: Nutrient Io Plans Pricing
+- name: Nutrient.io Plans Pricing
   plan_count: 3
   slug: nutrient-io-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 5
-  name: Nutrient Io Rate Limits
+  name: Nutrient.io Rate Limits
   slug: nutrient-io-rate-limits
 score:
   band: emerging
-  composite: 23.0
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 25.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.33
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -180,21 +205,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 69.6
-    operational_transparency: 18.4
-  previous_composite: 23.0
+    operational_transparency: 23.8
+  previous_composite: 24.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -203,11 +229,11 @@ score:
 screenshot: https://apis.io/screenshots/nutrient-io/nutrient-io-2026-06-20T190530.png
 security:
 - kind: domain-security
-  name: Nutrient Io Domain Security
+  name: Nutrient.io Domain Security
   slug: nutrient-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Nutrient Io Trust Center
+  name: Nutrient.io Trust Center
   slug: nutrient-io-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR
 slug: nutrient-io

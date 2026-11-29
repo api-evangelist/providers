@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -128,6 +132,36 @@ common:
   title: ''
   type: Website
   url: https://www.monarchmoney.com/
+- group: commercial
+  href: https://artifacts.apis.io/monarchmoney-com/terms/monarchmoney-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/monarchmoney-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/monarchmoney-com/privacy/monarchmoney-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/monarchmoney-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/monarchmoney-com/compliance/monarchmoney-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/monarchmoney-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/monarchmoney-com/eligibility/monarchmoney-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/monarchmoney-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/monarchmoney-com/ai-preferences/monarchmoney-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/monarchmoney-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/monarchmoney-com/data-license/monarchmoney-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/monarchmoney-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -152,37 +186,48 @@ network: true
 overview: 'Monarch Money is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Personal Finance, Budgeting, and Financial Planning.
 
 
-  Monarch Money''s developer surface includes support, pricing, changelog, engineering blog, getting-started guide, documentation, and 14 more developer resources.'
+  Monarch Money''s developer surface includes support, pricing, changelog, engineering blog, getting-started guide, documentation, and 20 more developer resources.'
 plans:
-- name: Monarchmoney Com Plans Pricing
+- name: Monarch Money Plans Pricing
   plan_count: 2
   slug: monarchmoney-com-plans-pricing
-random_paper: 4
+random_paper: 22
 score:
   band: thin
-  composite: 28.6
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 30.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.18
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 30.0
     catalog_earned_first_party: 8.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 85.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
-    discoverability: 47.3
-    operational_transparency: 26.3
+    developer_ergonomics: 28.6
+    discoverability: 48.2
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.0
+  previous_composite: 31.2
   provenance:
     mcp: unknown
   regulatory:
@@ -191,8 +236,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -201,11 +246,11 @@ score:
 screenshot: https://apis.io/screenshots/monarchmoney-com/monarchmoney-com-2026-11-03T135824.png
 security:
 - kind: domain-security
-  name: Monarchmoney Com Domain Security
+  name: Monarch Money Domain Security
   slug: monarchmoney-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Monarchmoney Com Trust Center
+  name: Monarch Money Trust Center
   slug: monarchmoney-com-trust-center
   summary_line: SOC 2
 slug: monarchmoney-com

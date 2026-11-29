@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API documented at help.insia.ai but no machine‑readable contract discovered.
@@ -119,6 +123,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.insia.ai/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/insia/terms/insia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/insia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/insia/privacy/insia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/insia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/insia/compliance/insia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/insia-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/insia/eligibility/insia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/insia-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/insia/ai-preferences/insia-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/insia-ai-preferences.yml
 created: '2026-10-20'
 description: INSIA provides decision intelligence solutions for manufacturers and business teams, enabling early detection of operational issues through data integration, analytics, and automated insights delivered via WhatsApp, email, and Teams. Their platform offers pre‑built KPIs, benchmarks, and playbooks to help users understand problems, assess impact, and take actionable steps, improving efficiency and profitability across supply chains.
 image: https://www.insia.ai/og/default.png
@@ -130,27 +159,38 @@ network: true
 overview: 'INSIA is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Decision Intelligence, Manufacturing, Data Analytics, and Software-as-a-Service.
 
 
-  INSIA''s developer surface includes support, getting-started guide, documentation, pricing, engineering blog, and 12 more developer resources.'
-random_paper: 4
+  INSIA''s developer surface includes support, getting-started guide, documentation, pricing, engineering blog, and 17 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 15.1
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 25.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.04
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 64.3
-    operational_transparency: 5.3
-  previous_composite: 23.5
+    developer_ergonomics: 28.6
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 26.0
   provenance:
     mcp: unknown
   regulatory:
@@ -158,10 +198,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -169,11 +209,11 @@ score:
 screenshot: https://apis.io/screenshots/insia/insia-2026-11-03T133822.png
 security:
 - kind: domain-security
-  name: Insia Domain Security
+  name: INSIA Domain Security
   slug: insia-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Insia Trust Center
+  name: INSIA Trust Center
   slug: insia-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: insia

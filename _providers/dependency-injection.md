@@ -4,6 +4,6 @@ layout: provider
 name: dependency-injection
 nav: Providers
 network: true
-random_paper: 23
+random_paper: 9
 slug: dependency-injection
 ---

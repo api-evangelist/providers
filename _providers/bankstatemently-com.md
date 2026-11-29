@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.9
-  scored_at: '2026-11-06'
+  score: 50.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Bankstatemently API for converting bank statement PDFs to structured data.
@@ -181,6 +185,26 @@ common:
   title: ''
   type: Postman
   url: https://documenter.getpostman.com/view/52862871/2sBXcKBHki
+- group: commercial
+  href: https://artifacts.apis.io/bankstatemently-com/terms/bankstatemently-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bankstatemently-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bankstatemently-com/privacy/bankstatemently-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bankstatemently-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bankstatemently-com/eligibility/bankstatemently-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bankstatemently-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bankstatemently-com/data-license/bankstatemently-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bankstatemently-com-data-license.yml
 created: '2026-11-02'
 description: Bank statement converter with 99.9% accuracy, backed by an open-source benchmark. Convert PDFs to CSV, Excel, QuickBooks, or Xero. JSON via a REST API. Bankstatemently offers a dual‑engine processing system (deterministic rules + AI validation) delivering near‑perfect extraction for accountants, bookkeepers, and financial professionals.
 image: https://bankstatemently.com/favicons/favicon_256x256.png
@@ -193,38 +217,55 @@ modified: '2026-11-02'
 name: Bankstatemently
 nav: Providers
 network: true
-overview: 'Bankstatemently publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API V1 API, and 1 more. Tagged areas include Finance, Banking, Data Conversion, and Software-as-a-Service.
+overview: 'Bankstatemently publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API V1 API, and 1 more. Tagged areas include Finance, Banking, Data Conversion, and Software-as-a-Service.
 
 
-  Bankstatemently''s developer surface includes authentication, support, API reference, pricing, documentation, engineering blog, and 21 more developer resources.'
+  Bankstatemently''s developer surface includes authentication, support, API reference, pricing, documentation, engineering blog, and 25 more developer resources.'
 plans:
-- name: Bankstatemently Com Plans Pricing
+- name: Bankstatemently Plans Pricing
   plan_count: 4
   slug: bankstatemently-com-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 3
-  name: Bankstatemently Com Rate Limits
+  name: Bankstatemently Rate Limits
   slug: bankstatemently-com-rate-limits
 score:
-  band: thin
-  composite: 33.0
+  band: developing
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.02
+      facet: regulatory
+      mean: 20.4
+      score: 20.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.85
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 56.0
     catalog_earned_first_party: 24.0
     catalog_gap: 59.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 0.0
-    contract_quality: 24.0
-    developer_ergonomics: 32.6
-    discoverability: 56.7
-    operational_transparency: 44.7
-  previous_composite: 40.7
+    contract_quality: 28.6
+    developer_ergonomics: 46.9
+    discoverability: 76.7
+    operational_transparency: 42.9
+  previous_composite: 41.8
   provenance:
     mcp: first-party
     skills: unknown
@@ -233,25 +274,24 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Bankstatemently Com Authentication
+  name: Bankstatemently Authentication
   slug: bankstatemently-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Bankstatemently Com Domain Security
+  name: Bankstatemently Domain Security
   slug: bankstatemently-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bankstatemently Com Vulnerability Disclosure
+  name: Bankstatemently Vulnerability Disclosure
   slug: bankstatemently-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

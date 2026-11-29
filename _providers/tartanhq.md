@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -105,6 +109,36 @@ common:
   title: ''
   type: Conformance
   url: conformance/tartanhq-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/tartanhq/terms/tartanhq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tartanhq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tartanhq/privacy/tartanhq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tartanhq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tartanhq/compliance/tartanhq-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tartanhq-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tartanhq/eligibility/tartanhq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tartanhq-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tartanhq/ai-preferences/tartanhq-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tartanhq-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tartanhq/data-license/tartanhq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tartanhq-data-license.yml
 created: '2026-07-17'
 description: Tartan (TartanHQ) is an India-based enterprise automation and verification-infrastructure company that unifies fragmented business systems (HRIS, ERP, CRM, government/regulatory sources) behind a single set of APIs and AI agents. Its core products are HyperSync (real-time income, identity, and employment data across 80+ systems), HyperVerify (a unified suite for identity, employment, and business verification), and HyperApps (AI agents that run onboarding, underwriting, and verification workflows end to end). Tartan ships a broad verification catalog — Aadhaar, PAN, UPI, GST, ITR, bank-account, DigiLocker, employment/EPFO, address, and document-OCR checks — serving banking, lending, insurance, HR-tech, and travel customers to speed KYC/KYB, reduce fraud, and keep records continuously current. Backed by 500 Global.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tartanhq.png
@@ -116,13 +150,24 @@ network: true
 overview: 'TartanHQ is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Verification, Identity, KYC, and KYB.
 
 
-  TartanHQ''s developer surface includes signup flow, engineering blog, changelog, support, and 11 more developer resources.'
-random_paper: 3
+  TartanHQ''s developer surface includes signup flow, engineering blog, changelog, support, and 17 more developer resources.'
+random_paper: 9
 score:
   band: emerging
-  composite: 19.2
+  composite: 20.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 16.6
+      score: 15.8
+      weight: 0.15
+    base: 20.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.66
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -130,12 +175,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -143,7 +188,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 19.2
+  previous_composite: 20.7
   provenance:
     conformance: first-party
   regulatory:
@@ -151,9 +196,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,11 +207,11 @@ score:
 screenshot: https://apis.io/screenshots/tartanhq/tartanhq-2026-09-02T162547.png
 security:
 - kind: domain-security
-  name: Tartanhq Domain Security
+  name: TartanHQ Domain Security
   slug: tartanhq-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Tartanhq Trust Center
+  name: TartanHQ Trust Center
   slug: tartanhq-trust-center
   summary_line: ISO 27001, ISO 27701, SOC 2 Type II
 slug: tartanhq

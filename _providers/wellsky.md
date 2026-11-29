@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Integration hub API for WellSky's CareTend home infusion and specialty pharmacy platform, providing programmatic access to patient management, billing authorizations, clinical visits, inventory, purch
@@ -90,12 +94,27 @@ common:
   title: ''
   type: FinOps
   url: finops/wellsky-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/wellsky/terms/wellsky-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wellsky-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wellsky/eligibility/wellsky-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wellsky-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wellsky/data-license/wellsky-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wellsky-data-license.yml
 created: '2026-06-13'
 description: WellSky provides care coordination and home health software with REST APIs for managing patient referrals, authorizations, visit scheduling, clinical documentation, and billing workflows across home health, hospice, palliative care, personal care, and specialty pharmacy settings.
 finops:
 - has_sources: false
   method: generated
-  name: Wellsky Finops
+  name: WellSky Finops
   primary_unit: ''
   service_category: ''
   slug: wellsky-finops
@@ -117,43 +136,55 @@ overview: 'WellSky is listed with 4 APIs on the [APIs.io](https://apis.io/) netw
   The WellSky catalog on APIs.io includes 1 JSON-LD context.
 
 
-  WellSky''s developer surface includes engineering blog, support, and 6 more developer resources.'
+  WellSky''s developer surface includes engineering blog, support, and 9 more developer resources.'
 plans:
-- name: Wellsky Plans Pricing
+- name: WellSky Plans Pricing
   plan_count: 4
   slug: wellsky-plans-pricing
-random_paper: 11
+random_paper: 25
 rate_limits:
 - limit_count: 4
-  name: Wellsky Rate Limits
+  name: WellSky Rate Limits
   slug: wellsky-rate-limits
 score:
   band: emerging
-  composite: 20.9
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 12.1
+      score: 11.7
+      weight: 0.15
+    base: 21.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.58
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 54.0
     catalog_earned_first_party: 0.0
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 0.0
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 28.6
     discoverability: 71.4
-    operational_transparency: 7.9
-  previous_composite: 19.7
+    operational_transparency: 7.1
+  previous_composite: 21.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,7 +193,7 @@ score:
 screenshot: https://apis.io/screenshots/wellsky/wellsky-2026-06-20T201350.png
 security:
 - kind: domain-security
-  name: Wellsky Domain Security
+  name: WellSky Domain Security
   slug: wellsky-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: wellsky

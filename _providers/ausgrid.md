@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 11
 common:
@@ -240,6 +244,21 @@ common:
   title: ''
   type: Outages
   url: https://www.ausgrid.com.au/outages
+- group: commercial
+  href: https://artifacts.apis.io/ausgrid/terms/ausgrid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ausgrid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ausgrid/privacy/ausgrid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ausgrid-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/ausgrid/data-license/ausgrid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ausgrid-data-license.yml
 created: '2026-07-27'
 description: 'Ausgrid is the largest electricity distribution network service provider on Australia''s east coast, operating the poles, wires, substations and underground cables that deliver power to more than 1.8 million customers across Sydney, the Central Coast and the Hunter Valley in New South Wales. It sits in the regulated middle of the value chain — between the National Electricity Market and the retailers who bill the customer — and it earns a regulated revenue rather than selling energy. Its API posture is honestly split and worth stating plainly. On the open side, Ausgrid publishes genuinely open network data: twenty years (2005–2025) of 15-minute interval demand readings for more than 180 zone substations as freely downloadable zipped CSV, plus average electricity use and past outage datasets catalogued on the NSW Government CKAN portal under CC-BY, none of which require a login, key or agreement. On the consumer side it is closed: a customer''s own interval meter data is obtained
   through a web form that verifies NMI, account name and postcode and is answered in 10 to 20 business days, with a signed consent form required for any third party — there is no consumer API. Australia''s Consumer Data Right was extended to energy and is live, but the designation lands on electricity retailers as primary data holders with AEMO as the gateway; Ausgrid is a distributor and does not appear among the 84 energy brands in the public CDR Register, so the mandate proven in banking routes around the business that physically holds the meter. Ausgrid publishes no developer portal, no OpenAPI, and no documented API of any kind; the only machine-readable surfaces found are the undocumented internal JSON routes behind its own outage map.'
@@ -265,34 +284,45 @@ network: true
 overview: 'Ausgrid is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Australia, Utilities, Electricity, and Grid.
 
 
-  Ausgrid''s developer surface includes pricing, engineering blog, support, code examples, documentation, developer portal, and 38 more developer resources.'
+  Ausgrid''s developer surface includes pricing, engineering blog, support, code examples, documentation, developer portal, and 41 more developer resources.'
 plans:
 - name: Ausgrid Plans Pricing
   plan_count: 0
   slug: ausgrid-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Ausgrid Rate Limits
   slug: ausgrid-rate-limits
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 13.2
+      score: 20.5
+      weight: 0.15
+    base: 26.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.41
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 28.3
     catalog_earned_first_party: 0.0
     catalog_gap: 86.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 46.8
     contract_governance: 8.3
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 35.1
     discoverability: 48.2
-    operational_transparency: 18.4
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -300,7 +330,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 26.9
+  previous_composite: 27.4
   provenance:
     conformance: derived
     mcp: derived
@@ -311,8 +341,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

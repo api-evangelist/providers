@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 20.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.advance.ai
@@ -176,6 +180,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/advance-intelligence-group/terms/advance-intelligence-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/advance-intelligence-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/advance-intelligence-group/privacy/advance-intelligence-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/advance-intelligence-group-privacy-policy.yml
 created: '2026-07-17'
 description: 'Advance Intelligence Group is an AI-driven technology company headquartered in Singapore, founded in 2016 and backed by SoftBank Vision Fund, Warburg Pincus and others. It operates three core business lines: ADVANCE.AI (Southeast Asia''s leading provider of digital identity verification, KYC/KYB, AML, compliance and risk-management solutions, serving 500+ enterprise clients), Atome Financial (buy-now-pay-later and digital lending) and Ginee (e-commerce enablement). The ADVANCE.AI business unit exposes a public Open API for eKYC — token authentication, global document verification, OCR field extraction, face comparison and liveness detection — used across banking, fintech, payments, retail and e-commerce in emerging markets. This API Evangelist profile was enriched from the public developer documentation at doc.advance.ai.'
 image: https://advance.ai/wp-content/uploads/2025/09/top-header-right-image.webp
@@ -184,14 +198,14 @@ modified: '2026-07-17'
 name: Advance Intelligence Group
 nav: Providers
 network: true
-overview: 'Advance Intelligence Group publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Document Verification API, Face Recognition API, and 1 more. Tagged areas include Company, Fintech, Identity Verification, KYC, and AML.
+overview: 'Advance Intelligence Group publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Document Verification API, Face Recognition API, and 1 more. Tagged areas include Company, Fintech, Identity Verification, KYC, and AML.
 
 
   The Advance Intelligence Group catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Advance Intelligence Group''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 17 more developer resources.'
-random_paper: 20
+  Advance Intelligence Group''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 19 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -207,9 +221,26 @@ rules:
   slug: advance-intelligence-group-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.48
+      facet: regulatory
+      mean: 17.9
+      score: 21.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.26
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -217,9 +248,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 48.2
+    contract_quality: 52.5
     developer_ergonomics: 54.2
     discoverability: 73.2
     operational_transparency: 0.0
@@ -230,7 +261,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 40.4
+  previous_composite: 41.3
   provenance:
     conformance: first-party
     contracts:
@@ -245,9 +276,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

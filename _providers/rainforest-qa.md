@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 1
-  name: Rainforest Qa Agentic Access
+  name: Rainforest QA Agentic Access
   operation_count: 113
   slug: rainforest-qa-agentic-access
   summary_line: 113 operations · 64 acting · 1 human-in-the-loop
@@ -134,6 +138,7 @@ apis:
   slug: rainforest-qa-users-api
 - baseURL: https://app.rainforestqa.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations about vm_stacks
   name: Rainforest QA Vm Stack API
   slug: rainforest-qa-vm-stack-api
@@ -352,12 +357,37 @@ common:
   title: ''
   type: Website
   url: https://www.rainforestqa.com/
+- group: commercial
+  href: https://artifacts.apis.io/rainforest-qa/terms/rainforest-qa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rainforest-qa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rainforest-qa/privacy/rainforest-qa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rainforest-qa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rainforest-qa/compliance/rainforest-qa-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rainforest-qa-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/rainforest-qa/eligibility/rainforest-qa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rainforest-qa-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/rainforest-qa/data-license/rainforest-qa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rainforest-qa-data-license.yml
 created: '2026-07-17'
 description: Rainforest QA is a no-code software testing platform that combines AI-powered test creation, crowdsourced manual QA, and automated browser testing in one place. Its REST API and command-line interface let teams create and manage tests, environments, sites and folders, trigger and rerun test runs, and pull JUnit results directly from CI/CD pipelines. Run-lifecycle webhooks (initializing_run, before_run, after_run) with HMAC-signed callbacks support advanced deploy-gated integrations. Authentication is via a CLIENT_TOKEN API key header.
 finops:
 - has_sources: true
   method: derived
-  name: Rainforest Qa Finops
+  name: Rainforest QA Finops
   primary_unit: ''
   service_category: ''
   slug: rainforest-qa-finops
@@ -368,18 +398,18 @@ modified: '2026-07-20'
 name: Rainforest QA
 nav: Providers
 network: true
-overview: 'Rainforest QA publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Callback API, Clients API, Connections API, and 15 more. Tagged areas include Testing, QA, Test Automation, Software Testing, and CI/CD.
+overview: 'Rainforest QA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Callback API, Clients API, Connections API, and 15 more. Tagged areas include Testing, QA, Test Automation, Software Testing, and CI/CD.
 
 
   The Rainforest QA catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Rainforest QA''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 27 more developer resources.'
+  Rainforest QA''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 32 more developer resources.'
 plans:
-- name: Rainforest Qa Plans Pricing
+- name: Rainforest QA Plans Pricing
   plan_count: 0
   slug: rainforest-qa-plans-pricing
-random_paper: 20
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -394,24 +424,41 @@ rules:
     warn: 6
   slug: rainforest-qa-rules
 score:
-  band: developing
-  composite: 53.8
+  band: strong
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.11
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 55.3
+    contract_quality: 55.4
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 50.4
+    operational_transparency: 40.5
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -431,9 +478,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -441,15 +488,15 @@ score:
 screenshot: https://apis.io/screenshots/rainforest-qa/rainforest-qa-2026-08-17T124920.png
 security:
 - kind: authentication
-  name: Rainforest Qa Authentication
+  name: Rainforest QA Authentication
   slug: rainforest-qa-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Rainforest Qa Domain Security
+  name: Rainforest QA Domain Security
   slug: rainforest-qa-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Rainforest Qa Trust Center
+  name: Rainforest QA Trust Center
   slug: rainforest-qa-trust-center
   summary_line: SOC 2, HIPAA
 skill_count: 2

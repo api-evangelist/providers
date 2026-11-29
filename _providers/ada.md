@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 44.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 26
+- acting_count: 32
   human_in_the_loop: 0
   name: Ada Agentic Access
-  operation_count: 45
+  operation_count: 58
   slug: ada-agentic-access
-  summary_line: 45 operations · 26 acting
+  summary_line: 58 operations · 32 acting
 api_count: 4
 apis:
 - description: Model Context Protocol server exposing Ada's management surface to AI assistants — metrics, conversation transcripts, knowledge and coaching search, entity discovery, test cases and runs, change sets,
@@ -706,6 +710,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/ada-subpackage-knowledge-subpackage-knowledge-articles-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/ada/terms/ada-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ada-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ada/privacy/ada-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ada-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ada/eligibility/ada-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ada-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ada/ai-preferences/ada-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ada-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ada/data-license/ada-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ada-data-license.yml
 created: '2026-06-12'
 description: Ada is an AI-powered customer service automation platform that enables enterprises to deploy AI agents capable of resolving customer inquiries across digital channels without human intervention. The platform exposes a suite of REST APIs for managing knowledge bases, end-user profiles, conversation handling, data export, data compliance, and external integrations. All APIs use rotatable API keys for authentication, return JSON, and support cursor-based pagination. Ada serves global brands including Pinterest, Square, Ancestry, and Zendesk, and has powered more than 6.4 billion customer interactions since its founding in 2016.
 examples:
@@ -919,18 +948,18 @@ modified: '2026-08-14'
 name: Ada
 nav: Providers
 network: true
-overview: 'Ada publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channels API, Conversations API, Custom Instructions API, and 19 more. Tagged areas include Artificial Intelligence, Customer Service, Chatbots, Automation, and Conversational AI.
+overview: 'Ada publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Channels API, Conversations API, Custom Instructions API, and 19 more. Tagged areas include Artificial Intelligence, Customer Service, Chatbots, Automation, and Conversational AI.
 
 
   The Ada catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Ada''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 62 more developer resources.'
+  Ada''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 67 more developer resources.'
 plans:
 - name: Ada Plans Pricing
   plan_count: 1
   slug: ada-plans-pricing
-random_paper: 6
+random_paper: 8
 rate_limits:
 - limit_count: 12
   name: Ada Rate Limits
@@ -966,9 +995,26 @@ scopes:
   summary_line: 8 scopes · authorizationCode/refreshToken
 score:
   band: exemplar
-  composite: 87.6
+  composite: 88.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.58
+      facet: regulatory
+      mean: 17.9
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 75.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 88.42
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 48
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
@@ -976,12 +1022,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 72.2
+    contract_quality: 73.9
     developer_ergonomics: 85.7
     discoverability: 83.3
-    operational_transparency: 92.1
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -989,7 +1035,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 87.6
+  previous_composite: 88.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1018,8 +1064,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

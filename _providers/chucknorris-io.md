@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Chucknorris Io Agentic Access
+  name: chucknorris.io Agentic Access
   operation_count: 4
   slug: chucknorris-io-agentic-access
   summary_line: 4 operations
@@ -49,16 +53,19 @@ api_count: 2
 apis:
 - baseURL: https://api.chucknorris.io
   baseurl_source: spec
+  conformant_ops: 0
   description: Joke category metadata.
   name: chucknorris.io Categories API
   slug: chucknorris-io-categories-api
 - baseURL: https://api.chucknorris.io
   baseurl_source: spec
+  conformant_ops: 2
   description: Chuck Norris jokes (facts) endpoints.
   name: chucknorris.io Jokes API
   slug: chucknorris-io-jokes-api
 - baseURL: https://api.chucknorris.io
   baseurl_source: spec
+  conformant_ops: 1
   description: Full-text search across the joke corpus.
   name: chucknorris.io Search API
   slug: chucknorris-io-search-api
@@ -180,28 +187,28 @@ created: '2026-05-28'
 description: Free JSON REST API for hand-curated Chuck Norris jokes (facts) maintained by @matchilling. Supports random retrieval, category filtering, full-text search, and direct lookup by joke identifier. Hosted at api.chucknorris.io with an open-source Spring Boot service (chuck-api), official Node.js and Java client SDKs, a Chrome extension, a Storybook addon, and Messenger / Alexa companion apps published under the chucknorris-io GitHub organization.
 examples:
 - key_count: 4
-  name: Chucknorris Io Error Example
+  name: chucknorris.io Error Example
   slug: chucknorris-io-error-example
 - key_count: 5
-  name: Chucknorris Io Getjokebyid Example
+  name: chucknorris.io Getjokebyid Example
   slug: chucknorris-io-getJokeById-example
 - key_count: 5
-  name: Chucknorris Io Getrandomjoke By Category Example
+  name: chucknorris.io Getrandomjoke By Category Example
   slug: chucknorris-io-getRandomJoke-by-category-example
 - key_count: 5
-  name: Chucknorris Io Getrandomjoke Example
+  name: chucknorris.io Getrandomjoke Example
   slug: chucknorris-io-getRandomJoke-example
 - key_count: 7
-  name: Chucknorris Io Joke Example
+  name: chucknorris.io Joke Example
   slug: chucknorris-io-joke-example
 - key_count: 5
-  name: Chucknorris Io Listcategories Example
+  name: chucknorris.io Listcategories Example
   slug: chucknorris-io-listCategories-example
 - key_count: 2
-  name: Chucknorris Io Search Result Example
+  name: chucknorris.io Search Result Example
   slug: chucknorris-io-search-result-example
 - key_count: 5
-  name: Chucknorris Io Searchjokes Example
+  name: chucknorris.io Searchjokes Example
   slug: chucknorris-io-searchJokes-example
 - key_count: 7
   name: Random Joke
@@ -225,7 +232,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Chucknorris Io Finops
+  name: chucknorris.io Finops
   primary_unit: ''
   service_category: ''
   slug: chucknorris-io-finops
@@ -262,16 +269,16 @@ json_schemas:
   property_count: 7
   slug: joke
 json_structures:
-- name: Chucknorris Io Category List Structure
+- name: chucknorris.io Category List Structure
   property_count: 0
   slug: chucknorris-io-category-list-structure
-- name: Chucknorris Io Error Structure
+- name: chucknorris.io Error Structure
   property_count: 5
   slug: chucknorris-io-error-structure
-- name: Chucknorris Io Joke Structure
+- name: chucknorris.io Joke Structure
   property_count: 7
   slug: chucknorris-io-joke-structure
-- name: Chucknorris Io Search Result Structure
+- name: chucknorris.io Search Result Structure
   property_count: 2
   slug: chucknorris-io-search-result-structure
 jsonld:
@@ -288,7 +295,7 @@ modified: '2026-08-08'
 name: chucknorris.io
 nav: Providers
 network: true
-overview: 'chucknorris.io publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Categories API, Jokes API, and Search API. Tagged areas include Entertainment, Jokes, Chuck Norris, Open Source, and Public APIs.
+overview: 'chucknorris.io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Categories API, Jokes API, and Search API. Tagged areas include Entertainment, Jokes, Chuck Norris, Open Source, and Public APIs.
 
 
   The chucknorris.io catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -296,13 +303,13 @@ overview: 'chucknorris.io publishes 3 API contracts indexed on the [APIs.io](htt
 
   chucknorris.io''s developer surface includes tooling, documentation, engineering blog, pricing, and 18 more developer resources.'
 plans:
-- name: Chucknorris Io Plans Pricing
+- name: chucknorris.io Plans Pricing
   plan_count: 1
   slug: chucknorris-io-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Chucknorris Io Rate Limits
+  name: chucknorris.io Rate Limits
   slug: chucknorris-io-rate-limits
 rules:
 - authorship: generated
@@ -330,7 +337,18 @@ rules:
   slug: chucknorris-io-rules
 score:
   band: thin
-  composite: 36.9
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 36.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.32
   coverage:
     artifact_dirs: 18
     catalog_earned: 60.0
@@ -340,13 +358,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 64.9
+    contract_quality: 70.7
     developer_ergonomics: 31.0
-    discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 36.9
+    discoverability: 57.1
+    operational_transparency: 11.9
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
     contracts:
@@ -359,9 +377,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -370,7 +388,7 @@ score:
 screenshot: https://apis.io/screenshots/chucknorris-io/chucknorris-io-2026-06-20T174333.png
 security:
 - kind: domain-security
-  name: Chucknorris Io Domain Security
+  name: chucknorris.io Domain Security
   slug: chucknorris-io-domain-security
   summary_line: TLSv1.3
 slug: chucknorris-io

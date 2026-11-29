@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 61
+- acting_count: 60
   human_in_the_loop: 3
   name: Unity Agentic Access
   operation_count: 99
   slug: unity-agentic-access
-  summary_line: 99 operations · 61 acting · 3 human-in-the-loop
+  summary_line: 99 operations · 60 acting · 3 human-in-the-loop
 api_count: 12
 apis:
 - description: Vivox provides voice and text-based communication services for games, with APIs for managing channels, participants, and communication sessions across platforms. Supports 2D and 3D positional audio.
@@ -1115,6 +1119,36 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.unity.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/unity/terms/unity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unity/privacy/unity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unity/compliance/unity-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/unity-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/unity/eligibility/unity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unity-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/unity/ai-preferences/unity-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/unity-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/unity/data-license/unity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unity-data-license.yml
 created: '2025-01-08'
 description: Unity is a cross-platform real-time development platform that provides a comprehensive suite of APIs and services for game development, interactive 3D content creation, and live game operations including multiplayer, analytics, economy, authentication, and DevOps tooling.
 examples:
@@ -1481,13 +1515,13 @@ modified: '2026-05-19'
 name: Unity
 nav: Providers
 network: true
-overview: 'Unity publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Allocations API, Authentication API, Blocks API, and 30 more. Tagged areas include Game Development, Real-Time 3D, Multiplayer, Game Services, and Cloud Gaming.
+overview: 'Unity publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Allocations API, Authentication API, Blocks API, and 30 more. Tagged areas include Game Development, Real-Time 3D, Multiplayer, Game Services, and Cloud Gaming.
 
 
   The Unity catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Unity''s developer surface includes pricing, authentication, developer portal, signup flow, support, engineering blog, API reference, and 52 more developer resources.'
+  Unity''s developer surface includes pricing, authentication, developer portal, signup flow, support, engineering blog, API reference, and 58 more developer resources.'
 plans:
 - name: Unity Plans Pricing
   plan_count: 5
@@ -1495,7 +1529,7 @@ plans:
 - name: Unity Price Estimates
   plan_count: 0
   slug: unity-price-estimates
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: Unity Rate Limits
@@ -1526,22 +1560,39 @@ rules:
   slug: unity-spectral-rules
 score:
   band: exemplar
-  composite: 66.7
+  composite: 67.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 63.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.77
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 78.0
     catalog_earned_first_party: 20.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 93.6
     contract_governance: 27.3
-    contract_quality: 58.4
+    contract_quality: 63.6
     developer_ergonomics: 58.3
     discoverability: 69.6
-    operational_transparency: 57.9
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1560,9 +1611,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

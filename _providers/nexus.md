@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
-  human_in_the_loop: 0
-  name: Nexus Agentic Access
-  operation_count: 16
+- acting_count: 291
+  human_in_the_loop: 10
+  name: Sonatype Nexus Repository Agentic Access
+  operation_count: 475
   slug: nexus-agentic-access
-  summary_line: 16 operations · 3 acting
+  summary_line: 475 operations · 291 acting · 10 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://repo.sonatype.com/service/rest
@@ -347,22 +351,7 @@ apis:
   description: The Datastore API from Sonatype Nexus Repository — 1 operation(s) for datastore.
   name: Sonatype Nexus Repository Datastore API
   slug: nexus-datastore-api
-- baseURL: https://repo.sonatype.com/service/rest
-  baseurl_source: declared
-  description: The BlobStores API from Sonatype Nexus Repository — 1 operation(s) for blobstores.
-  name: Sonatype Nexus Repository Blob Stores API
-  slug: nexus-blobstores-api
-- baseURL: https://repo.sonatype.com/service/rest
-  baseurl_source: declared
-  description: The Repositories API from Sonatype Nexus Repository — 2 operation(s) for repositories.
-  name: Sonatype Nexus Repository Repositories API
-  slug: nexus-repositories-api
-- baseURL: https://repo.sonatype.com/service/rest
-  baseurl_source: declared
-  description: The Security API from Sonatype Nexus Repository — 2 operation(s) for security.
-  name: Sonatype Nexus Repository Security API
-  slug: nexus-security-api
-artifact_total: 202
+artifact_total: 199
 asyncapis:
 - description: ''
   name: Nexus Webhooks
@@ -629,14 +618,29 @@ common:
   title: ''
   type: Newsroom
   url: https://www.sonatype.com/newsroom
+- group: other
+  href: https://artifacts.apis.io/nexus/privacy/nexus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nexus-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/nexus/deprecation/nexus-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/nexus-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nexus/compliance/nexus-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nexus-compliance.yml
 created: '2024-01-01'
 description: Sonatype Nexus Repository (formerly Nexus Repository Manager) is Sonatype's artifact repository manager for packages, containers, build artifacts and AI/ML models across Maven, npm, Docker/OCI, PyPI, NuGet, Helm, Go, Hugging Face and 25+ other formats, available as a free self-hosted Community Edition, Pro, Pro+ and Enterprise editions, and as Nexus Repository Cloud. Every instance serves its REST API under /service/rest and publishes the OpenAPI document at <nexus_url>/service/rest/swagger.json without privileges; this record carries the 470-operation document served by Sonatype's own public instance at repo.sonatype.com (3.97.2-02).
 finops:
-- has_sources: false
-  method: generated
-  name: Nexus Finops
-  primary_unit: request
-  service_category: API
+- has_sources: true
+  method: derived
+  name: Sonatype Nexus Repository Finops
+  primary_unit: ''
+  service_category: ''
   slug: nexus-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nexus.png
@@ -999,21 +1003,21 @@ modified: '2026-11-05'
 name: Sonatype Nexus Repository
 nav: Providers
 network: true
-overview: 'Sonatype Nexus Repository publishes 62 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Components API, Search API, and 59 more. Tagged areas include Artifact Management, DevOps, Docker, Maven, and npm.
+overview: 'Sonatype Nexus Repository publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 59 APIs, including Assets API, Components API, Search API, and 56 more. Tagged areas include Artifact Management, DevOps, Docker, Maven, and npm.
 
 
   The Sonatype Nexus Repository catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Sonatype Nexus Repository''s developer surface includes developer portal, changelog, authentication, GitHub presence, documentation, API reference, getting-started guide, and 44 more developer resources.'
+  Sonatype Nexus Repository''s developer surface includes developer portal, changelog, authentication, GitHub presence, documentation, API reference, getting-started guide, and 47 more developer resources.'
 plans:
-- name: Nexus Plans Pricing
+- name: Sonatype Nexus Repository Plans Pricing
   plan_count: 7
   slug: nexus-plans-pricing
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 2
-  name: Nexus Rate Limits
+  name: Sonatype Nexus Repository Rate Limits
   slug: nexus-rate-limits
 rules:
 - authorship: generated
@@ -1030,23 +1034,40 @@ rules:
   slug: nexus-rules
 score:
   band: exemplar
-  composite: 67.0
+  composite: 70.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 65.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.09
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 43
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 42.9
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 60.5
-    developer_ergonomics: 45.8
-    discoverability: 67.9
-    operational_transparency: 84.2
-  previous_composite: 24.1
+    contract_quality: 61.8
+    developer_ergonomics: 50.6
+    discoverability: 85.7
+    operational_transparency: 81.0
+  previous_composite: 70.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1063,28 +1084,28 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/nexus/nexus-2026-06-20T190305.png
 security:
 - kind: authentication
-  name: Nexus Authentication
+  name: Sonatype Nexus Repository Authentication
   slug: nexus-authentication
   summary_line: http/anonymous/header · 5 schemes
 - kind: domain-security
-  name: Nexus Domain Security
+  name: Sonatype Nexus Repository Domain Security
   slug: nexus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Nexus Vulnerability Disclosure
+  name: Sonatype Nexus Repository Vulnerability Disclosure
   slug: nexus-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Nexus Trust Center
+  name: Sonatype Nexus Repository Trust Center
   slug: nexus-trust-center
   summary_line: SOC 2 Type II, ISO 27001:2022, NIST CSF 2.0
 skill_count: 4

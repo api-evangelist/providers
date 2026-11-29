@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.emuluxe.com
@@ -49,7 +53,7 @@ apis:
   description: 'emuluxe-com API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: emuluxe-com API
   slug: emuluxe-com-api
-artifact_total: 11
+artifact_total: 12
 common:
 - group: commercial
   href: https://artifacts.apis.io/emuluxe-com/plans/emuluxe-com-plans-pricing.yml
@@ -201,6 +205,31 @@ common:
   title: ''
   type: APIReference
   url: https://docs.emuluxe.com
+- group: commercial
+  href: https://artifacts.apis.io/emuluxe-com/terms/emuluxe-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/emuluxe-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/emuluxe-com/privacy/emuluxe-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/emuluxe-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/emuluxe-com/eligibility/emuluxe-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/emuluxe-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/emuluxe-com/ai-preferences/emuluxe-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/emuluxe-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/emuluxe-com/data-license/emuluxe-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/emuluxe-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -216,6 +245,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: Emuluxe Platforms Inc. provides high‑fidelity mobile device simulation for developers, enabling accurate testing of web experiences across a library of 500+ device profiles. The platform offers a VS Code and Cursor extension, a Chrome extension, and a CLI, all powered by an AI‑enhanced simulation engine that replicates hardware characteristics, network conditions, and UI rendering. Emuluxe targets developers, designers, product managers, QA teams, e‑commerce, fintech, and digital agencies seeking reliable, repeatable mobile testing without physical devices.
+finops:
+- has_sources: true
+  method: derived
+  name: emuluxe-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: emuluxe-com-finops
+  template: false
 image: https://emuluxe.com/favicon.ico
 json_schemas:
 - name: PostApiCliSessionRequest
@@ -234,21 +271,21 @@ modified: '2026-10-30'
 name: emuluxe-com
 nav: Providers
 network: true
-overview: 'emuluxe-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, MobileSimulation, Developer Tools, Artificial Intelligence, and DeviceEmulation.
+overview: 'emuluxe-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mobile Simulation, Developer Tools, Artificial Intelligence, and Device Emulation.
 
 
   The emuluxe-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  emuluxe-com''s developer surface includes CLI, authentication, changelog, getting-started guide, documentation, engineering blog, pricing, and 26 more developer resources.'
+  emuluxe-com''s developer surface includes CLI, authentication, changelog, getting-started guide, documentation, engineering blog, pricing, and 31 more developer resources.'
 plans:
-- name: Emuluxe Com Plans Pricing
+- name: emuluxe-com Plans Pricing
   plan_count: 3
   slug: emuluxe-com-plans-pricing
-random_paper: 9
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Emuluxe Com Rate Limits
+  name: emuluxe-com Rate Limits
   slug: emuluxe-com-rate-limits
 rules:
 - authorship: generated
@@ -264,29 +301,46 @@ rules:
     warn: 1
   slug: emuluxe-com-rules
 scopes:
-- name: Emuluxe Com Scopes
+- name: emuluxe-com Scopes
   scope_count: 0
   slug: emuluxe-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 41.6
+  band: strong
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    base: 53.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.2
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 68.8
+    artifact_dirs: 41
+    catalog_earned: 71.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 46.3
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.7
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 22.1
-    developer_ergonomics: 55.2
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 54.3
+    contract_quality: 23.9
+    developer_ergonomics: 77.9
+    discoverability: 73.2
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.9
   provenance:
     conformance: derived
     contracts:
@@ -301,10 +355,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -312,11 +366,11 @@ score:
 screenshot: https://apis.io/screenshots/emuluxe-com/emuluxe-com-2026-11-03T131506.png
 security:
 - kind: authentication
-  name: Emuluxe Com Authentication
+  name: emuluxe-com Authentication
   slug: emuluxe-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Emuluxe Com Domain Security
+  name: emuluxe-com Domain Security
   slug: emuluxe-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
@@ -326,9 +380,9 @@ skills:
 slug: emuluxe-com
 tags:
 - Company
-- MobileSimulation
+- Mobile Simulation
 - Developer Tools
 - Artificial Intelligence
-- DeviceEmulation
+- Device Emulation
 website: https://emuluxe.com/
 ---

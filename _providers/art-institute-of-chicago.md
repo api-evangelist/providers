@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-11-06'
+  score: 24.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Art Institute Of Chicago Agentic Access
+  name: Art Institute of Chicago Agentic Access
   operation_count: 103
   slug: art-institute-of-chicago-agentic-access
   summary_line: 103 operations
@@ -241,7 +245,7 @@ apis:
   description: Video assets and metadata.
   name: Art Institute of Chicago Videos API
   slug: art-institute-of-chicago-videos-api
-artifact_total: 106
+artifact_total: 111
 collections:
 - collection_type: open
   name: Art Institute of Chicago Public Agent Roles API
@@ -384,28 +388,28 @@ created: '2026-05-28'
 description: The Art Institute of Chicago publishes an open, REST + Elasticsearch-style Public API for ~120,000 artworks plus agents (artists/makers), places, galleries, exhibitions, tours, mobile sounds, museum-shop products, publications, sections, sites, educator resources, digital and printed publications, and static archive images. Most data is CC0 1.0; descriptions and place data are CC-BY 4.0. No API key required; anonymous limit is 60 requests/minute per IP. Clients should send an AIC-User-Agent header for courtesy tracking. The canonical aggregator (Laravel) is open source on GitHub, and nightly bulk data dumps are published in a sibling repo.
 examples:
 - key_count: 4
-  name: Art Institute Of Chicago Agents List Example
+  name: Art Institute of Chicago Agents List Example
   slug: art-institute-of-chicago-agents-list-example
 - key_count: 4
-  name: Art Institute Of Chicago Artworks List Example
+  name: Art Institute of Chicago Artworks List Example
   slug: art-institute-of-chicago-artworks-list-example
 - key_count: 4
-  name: Art Institute Of Chicago Exhibitions List Example
+  name: Art Institute of Chicago Exhibitions List Example
   slug: art-institute-of-chicago-exhibitions-list-example
 - key_count: 5
-  name: Art Institute Of Chicago Exhibitions Search Example
+  name: Art Institute of Chicago Exhibitions Search Example
   slug: art-institute-of-chicago-exhibitions-search-example
 - key_count: 4
-  name: Art Institute Of Chicago Galleries List Example
+  name: Art Institute of Chicago Galleries List Example
   slug: art-institute-of-chicago-galleries-list-example
 - key_count: 4
-  name: Art Institute Of Chicago Places List Example
+  name: Art Institute of Chicago Places List Example
   slug: art-institute-of-chicago-places-list-example
 - key_count: 4
-  name: Art Institute Of Chicago Products List Example
+  name: Art Institute of Chicago Products List Example
   slug: art-institute-of-chicago-products-list-example
 - key_count: 4
-  name: Art Institute Of Chicago Tours List Example
+  name: Art Institute of Chicago Tours List Example
   slug: art-institute-of-chicago-tours-list-example
 image: https://www.artic.edu/iiif/2/AIC-LOGO/full/300,/0/default.jpg
 json_schemas:
@@ -415,41 +419,56 @@ json_schemas:
 - name: Artwork
   property_count: 98
   slug: art-institute-of-chicago-artwork
+- name: Config
+  property_count: 2
+  slug: art-institute-of-chicago-config
 - name: Exhibition
   property_count: 25
   slug: art-institute-of-chicago-exhibition
 - name: Gallery
   property_count: 14
   slug: art-institute-of-chicago-gallery
+- name: GenericResource
+  property_count: 7
+  slug: art-institute-of-chicago-generic-resource
+- name: Info
+  property_count: 3
+  slug: art-institute-of-chicago-info
+- name: Pagination
+  property_count: 6
+  slug: art-institute-of-chicago-pagination
 - name: Place
   property_count: 8
   slug: art-institute-of-chicago-place
 - name: Product
   property_count: 19
   slug: art-institute-of-chicago-product
+- name: SearchHit
+  property_count: 6
+  slug: art-institute-of-chicago-search-hit
 - name: Tour
   property_count: 17
   slug: art-institute-of-chicago-tour
 json_structures:
-- name: Art Institute Of Chicago Agent Structure
+- name: Art Institute of Chicago Agent Structure
   property_count: 0
   slug: art-institute-of-chicago-agent-structure
-- name: Art Institute Of Chicago Artwork Structure
+- name: Art Institute of Chicago Artwork Structure
   property_count: 0
   slug: art-institute-of-chicago-artwork-structure
-- name: Art Institute Of Chicago Exhibition Structure
+- name: Art Institute of Chicago Exhibition Structure
   property_count: 0
   slug: art-institute-of-chicago-exhibition-structure
-- name: Art Institute Of Chicago Gallery Structure
+- name: Art Institute of Chicago Gallery Structure
   property_count: 0
   slug: art-institute-of-chicago-gallery-structure
-- name: Art Institute Of Chicago Place Structure
+- name: Art Institute of Chicago Place Structure
   property_count: 0
   slug: art-institute-of-chicago-place-structure
-- name: Art Institute Of Chicago Product Structure
+- name: Art Institute of Chicago Product Structure
   property_count: 0
   slug: art-institute-of-chicago-product-structure
-- name: Art Institute Of Chicago Tour Structure
+- name: Art Institute of Chicago Tour Structure
   property_count: 0
   slug: art-institute-of-chicago-tour-structure
 jsonld:
@@ -462,7 +481,7 @@ modified: '2026-05-29'
 name: Art Institute of Chicago
 nav: Providers
 network: true
-overview: 'Art Institute of Chicago publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Roles API, Agent Types API, Agents API, and 36 more. Tagged areas include Museums, Open Data, Cultural Heritage, IIIF, and Public APIs.
+overview: 'Art Institute of Chicago publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Agent Roles API, Agent Types API, Agents API, and 36 more. Tagged areas include Museums, Open Data, Cultural Heritage, IIIF, and Public APIs.
 
 
   The Art Institute of Chicago catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -470,13 +489,13 @@ overview: 'Art Institute of Chicago publishes 39 API contracts indexed on the [A
 
   Art Institute of Chicago''s developer surface includes engineering blog and 4 more developer resources.'
 plans:
-- name: Art Institute Of Chicago Plans Pricing
+- name: Art Institute of Chicago Plans Pricing
   plan_count: 1
   slug: art-institute-of-chicago-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Art Institute Of Chicago Rate Limits
+  name: Art Institute of Chicago Rate Limits
   slug: art-institute-of-chicago-rate-limits
 rules:
 - authorship: generated
@@ -504,23 +523,34 @@ rules:
   slug: art-institute-of-chicago-rules
 score:
   band: thin
-  composite: 32.3
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    base: 33.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.81
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 60.5
     catalog_earned_first_party: 0.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 66.7
+    contract_quality: 74.8
     developer_ergonomics: 23.8
-    discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 31.0
+    discoverability: 66.1
+    operational_transparency: 4.8
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     contracts:
@@ -533,9 +563,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -544,7 +574,7 @@ score:
 screenshot: https://apis.io/screenshots/art-institute-of-chicago/art-institute-of-chicago-2026-06-20T172440.png
 security:
 - kind: domain-security
-  name: Art Institute Of Chicago Domain Security
+  name: Art Institute of Chicago Domain Security
   slug: art-institute-of-chicago-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: art-institute-of-chicago

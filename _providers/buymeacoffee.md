@@ -1,14 +1,17 @@
 ---
 access_model:
-  confidence: medium
-  label: Paid
+  confidence: low
+  label: Unknown
   onboarding: unknown
-  pricing: paid
+  pricing: unknown
   public: false
   source:
   - plans
   - authentication
+  - scopes
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -19,30 +22,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: documented
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.3
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Buymeacoffee Agentic Access
+  name: Buy Me a Coffee Agentic Access
   operation_count: 6
   slug: buymeacoffee-agentic-access
   summary_line: 6 operations
@@ -66,7 +73,11 @@ apis:
   description: One-time supporters (tips / coffees) and their messages.
   name: Buy Me a Coffee Supporters API
   slug: buymeacoffee-supporters-api
-artifact_total: 14
+artifact_total: 16
+asyncapis:
+- description: ''
+  name: Buymeacoffee Webhooks
+  slug: buymeacoffee-webhooks
 collections:
 - collection_type: open
   name: Buy Me a Coffee Extras API
@@ -81,6 +92,99 @@ collections:
   name: Buy Me a Coffee API
   slug: open-buymeacoffee
 common:
+- group: design
+  href: https://artifacts.apis.io/buymeacoffee/asyncapi/buymeacoffee-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/buymeacoffee-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/buymeacoffee/components/buymeacoffee-components.yml
+  title: ''
+  type: Components
+  url: components/buymeacoffee-components.yml
+- group: operate
+  href: https://artifacts.apis.io/buymeacoffee/changelog/buymeacoffee-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/buymeacoffee-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/buymeacoffee/conventions/buymeacoffee-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/buymeacoffee-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/buymeacoffee/sandbox/buymeacoffee-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/buymeacoffee-sandbox.yml
+- group: auth
+  href: https://artifacts.apis.io/buymeacoffee/scopes/buymeacoffee-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/buymeacoffee-scopes.yml
+- group: design
+  href: https://artifacts.apis.io/buymeacoffee/lifecycle/buymeacoffee-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/buymeacoffee-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/buymeacoffee/errors/buymeacoffee-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/buymeacoffee-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/buymeacoffee/conformance/buymeacoffee-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/buymeacoffee-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/buymeacoffee/llms/buymeacoffee-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/buymeacoffee-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/buymeacoffee/well-known/buymeacoffee-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/buymeacoffee-help-security.txt
+- group: agent
+  href: https://artifacts.apis.io/buymeacoffee/well-known/buymeacoffee-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/buymeacoffee-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/buymeacoffee/hosts/buymeacoffee-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/buymeacoffee-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/buymeacoffee/integrations/buymeacoffee-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/buymeacoffee-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/buymeacoffee/vendors/buymeacoffee-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/buymeacoffee-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/buymeacoffee/packages/buymeacoffee-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/buymeacoffee-packages.yml
+- group: build
+  href: https://artifacts.apis.io/buymeacoffee/packages/buymeacoffee-packages.yml
+  title: ''
+  type: Packages
+  url: packages/buymeacoffee-packages.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://buymeacoffee.com/team
+- group: start
+  title: ''
+  type: GettingStarted
+  url: http://help.buymeacoffee.com/en/articles/15743173-how-to-setup-and-use-buy-me-a-coffee-webhooks
 - group: company
   title: ''
   type: Blog
@@ -106,16 +210,40 @@ common:
   url: authentication/buymeacoffee-authentication.yml
 - group: company
   title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/buymeacoffee
-- group: company
-  title: ''
   type: Website
   url: https://www.buymeacoffee.com
 - group: docs
   title: ''
   type: Documentation
   url: https://developers.buymeacoffee.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.buymeacoffee.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.buymeacoffee.com/#/apireference
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.buymeacoffee.com/en/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://buymeacoffee.com/signup
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://buymeacoffee.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://buymeacoffee.com/privacy-policy
+- group: auth
+  title: ''
+  type: Security
+  url: https://buymeacoffee.com/security
 - group: commercial
   href: https://artifacts.apis.io/buymeacoffee/plans/buymeacoffee-plans-pricing.yml
   title: ''
@@ -136,7 +264,7 @@ description: Buy Me a Coffee is a creator-support platform that lets fans tip cr
 finops:
 - has_sources: true
   method: generated
-  name: Buymeacoffee Finops
+  name: Buy Me a Coffee Finops
   primary_unit: ''
   service_category: Creator Monetization and Payments
   slug: buymeacoffee-finops
@@ -147,53 +275,74 @@ modified: '2026-10-06'
 name: Buy Me a Coffee
 nav: Providers
 network: true
-overview: 'Buy Me a Coffee publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Extras API, Subscriptions API, Supporters API, and 1 more. Tagged areas include Creator Economy, Membership, Subscription, Tips, and Payments.
+overview: 'Buy Me a Coffee publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Webhooks, Extras API, Subscriptions API, and 1 more. Tagged areas include Creator Economy, Membership, Subscription, Tips, and Payments.
 
 
-  Buy Me a Coffee''s developer surface includes engineering blog, authentication, documentation, and 8 more developer resources.'
+  The Buy Me a Coffee catalog on APIs.io includes 1 event-driven AsyncAPI specification.
+
+
+  Buy Me a Coffee''s developer surface includes changelog, sandbox, getting-started guide, engineering blog, authentication, documentation, API reference, and 29 more developer resources.'
 plans:
-- name: Buymeacoffee Plans Pricing
+- name: Buy Me a Coffee Plans Pricing
   plan_count: 2
   slug: buymeacoffee-plans-pricing
 random_paper: 11
 rate_limits:
-- limit_count: 3
-  name: Buymeacoffee Rate Limits
+- limit_count: 0
+  name: Buy Me a Coffee Rate Limits
   slug: buymeacoffee-rate-limits
+scopes:
+- name: Buy Me a Coffee Scopes
+  scope_count: 1
+  slug: buymeacoffee-scopes
+  summary_line: 1 scope
 score:
-  band: emerging
-  composite: 14.5
+  band: developing
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 19.5
+      score: 31.3
+      weight: 0.15
+    base: 50.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.12
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 42.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.0
+    artifact_dirs: 32
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
-    contract_governance: 0.0
-    contract_quality: 6.0
-    developer_ergonomics: 28.1
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 14.5
+    access_clarity: 44.7
+    contract_governance: 18.2
+    contract_quality: 49.5
+    developer_ergonomics: 75.7
+    discoverability: 76.8
+    operational_transparency: 31.0
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 4
+      total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -202,11 +351,11 @@ score:
 screenshot: https://apis.io/screenshots/buymeacoffee/buymeacoffee-2026-07-25T204126.png
 security:
 - kind: authentication
-  name: Buymeacoffee Authentication
+  name: Buy Me a Coffee Authentication
   slug: buymeacoffee-authentication
-  summary_line: http · 1 scheme
+  summary_line: http/hmac · 2 schemes
 - kind: domain-security
-  name: Buymeacoffee Domain Security
+  name: Buy Me a Coffee Domain Security
   slug: buymeacoffee-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: buymeacoffee

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.7
-  scored_at: '2026-11-06'
+  score: 12.4
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: The Access Token API from SuiteCRM — 1 operation(s) for access token.
@@ -66,7 +70,7 @@ apis:
 - description: The User Preferences API from SuiteCRM — 1 operation(s) for user preferences.
   name: SuiteCRM User Preferences API
   slug: suitecrm-user-preferences-api
-artifact_total: 18
+artifact_total: 19
 common:
 - group: design
   href: https://artifacts.apis.io/suitecrm/rules/suitecrm-rules.yml
@@ -154,6 +158,11 @@ common:
   title: ''
   type: Support
   url: https://suitecrm.com/contact-us/
+- group: other
+  href: https://artifacts.apis.io/suitecrm/privacy/suitecrm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/suitecrm-privacy-policy.yml
 coverage:
   checked: 2026-09-21
   detail: Documentation pages are served as HTML shells with no machine‑readable OpenAPI spec.
@@ -166,6 +175,9 @@ created: '2026-09-21'
 description: 'SuiteCRM is the world’s #1 open source CRM, offering self‑hosted deployments for full data sovereignty and a hosted SaaS option with no licence fees. It provides a flexible data model, robust reporting, and extensive customization for sales, marketing, and support teams. The platform supports on‑premise installations as well as SuiteCRM Hosted, delivering enterprise‑grade features without vendor lock‑in.'
 image: https://suitecrm.com/wp-content/uploads/2018/01/favicon-144-1.png
 json_schemas:
+- name: GetApiAuthorizeResponse
+  property_count: 1
+  slug: suitecrm-get-api-authorize-response
 - name: PatchApiV8ModuleRequest
   property_count: 3
   slug: suitecrm-patch-api-v8-module-request
@@ -200,8 +212,8 @@ overview: 'SuiteCRM is listed with 9 APIs on the [APIs.io](https://apis.io/) net
   The SuiteCRM catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SuiteCRM''s developer surface includes changelog, engineering blog, documentation, getting-started guide, pricing, support, and 14 more developer resources.'
-random_paper: 12
+  SuiteCRM''s developer surface includes changelog, engineering blog, documentation, getting-started guide, pricing, support, and 15 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -216,24 +228,41 @@ rules:
     warn: 1
   slug: suitecrm-rules
 score:
-  band: emerging
-  composite: 24.5
+  band: thin
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.57
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 26.4
-    developer_ergonomics: 14.3
-    discoverability: 63.4
-    operational_transparency: 18.4
-  previous_composite: 34.9
+    contract_quality: 30.2
+    developer_ergonomics: 28.6
+    discoverability: 64.3
+    operational_transparency: 33.3
+  previous_composite: 34.6
   provenance:
     conformance: derived
     contracts:
@@ -247,17 +276,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/suitecrm/suitecrm-2026-10-11T130447.png
 security:
 - kind: domain-security
-  name: Suitecrm Domain Security
+  name: SuiteCRM Domain Security
   slug: suitecrm-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: suitecrm

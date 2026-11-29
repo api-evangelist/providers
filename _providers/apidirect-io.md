@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Apidirect Io Agentic Access
+  name: apidirect-io Agentic Access
   operation_count: 146
   slug: apidirect-io-agentic-access
   summary_line: 146 operations · 2 acting
@@ -143,7 +147,7 @@ apis:
   description: Fetch any public Truth Social user's recent posts by username. Post text, engagement metrics, media attachments and hashtags.
   name: apidirect-io Truthsocial API
   slug: apidirect-io-truthsocial-api
-artifact_total: 34
+artifact_total: 89
 common:
 - group: agent
   href: https://artifacts.apis.io/apidirect-io/agentic-access/apidirect-io-agentic-access.yml
@@ -296,28 +300,218 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://apidirect.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/apidirect-io/terms/apidirect-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apidirect-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apidirect-io/privacy/apidirect-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apidirect-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apidirect-io/eligibility/apidirect-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apidirect-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apidirect-io/ai-preferences/apidirect-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apidirect-io-ai-preferences.yml
 created: '2026-10-30'
 description: API Direct provides a real‑time social listening API that aggregates data from major social media platforms into a single, standardized interface. Developers can query posts, comments, videos, and user profiles across platforms such as Twitter, Instagram, YouTube, and TikTok, receiving structured JSON without handling individual platform APIs. The service offers pay‑as‑you‑go pricing, no monthly fees, and includes usage analytics, rate‑limit controls, and support via email. It targets AI agents, analytics tools, and applications needing up‑to‑date social media insights.
+finops:
+- has_sources: true
+  method: derived
+  name: apidirect-io Finops
+  primary_unit: ''
+  service_category: ''
+  slug: apidirect-io-finops
+  template: true
 image: https://apidirect.io/static/A.png
 json_schemas:
 - name: AmazonProductDetailsResponse
   property_count: 1
   slug: apidirect-io-amazon-product-details-response
+- name: BatchRequest
+  property_count: 1
+  slug: apidirect-io-batch-request
+- name: BatchResponse
+  property_count: 2
+  slug: apidirect-io-batch-response
+- name: BlueskyPostCommentsResponse
+  property_count: 4
+  slug: apidirect-io-bluesky-post-comments-response
+- name: BlueskyPostDetailsResponse
+  property_count: 1
+  slug: apidirect-io-bluesky-post-details-response
+- name: BlueskyPostQuotesResponse
+  property_count: 5
+  slug: apidirect-io-bluesky-post-quotes-response
+- name: BlueskyUserLikesResponse
+  property_count: 4
+  slug: apidirect-io-bluesky-user-likes-response
+- name: BlueskyUserPostsResponse
+  property_count: 4
+  slug: apidirect-io-bluesky-user-posts-response
+- name: FacebookGroupPostsResponse
+  property_count: 3
+  slug: apidirect-io-facebook-group-posts-response
+- name: FacebookGroupSearchResponse
+  property_count: 3
+  slug: apidirect-io-facebook-group-search-response
+- name: FacebookPagePostsResponse
+  property_count: 3
+  slug: apidirect-io-facebook-page-posts-response
+- name: FacebookPageReelsResponse
+  property_count: 3
+  slug: apidirect-io-facebook-page-reels-response
+- name: FacebookPostCommentsResponse
+  property_count: 3
+  slug: apidirect-io-facebook-post-comments-response
+- name: GetYoutubeCommentsResponse
+  property_count: 3
+  slug: apidirect-io-get-youtube-comments-response
+- name: GoogleAiModePostResponse
+  property_count: 3
+  slug: apidirect-io-google-ai-mode-post-response
+- name: GoogleAiModeResponse
+  property_count: 3
+  slug: apidirect-io-google-ai-mode-response
+- name: InstagramHashtagPostsResponse
+  property_count: 5
+  slug: apidirect-io-instagram-hashtag-posts-response
+- name: InstagramHighlightStoriesResponse
+  property_count: 3
+  slug: apidirect-io-instagram-highlight-stories-response
+- name: InstagramPostDetailsResponse
+  property_count: 1
+  slug: apidirect-io-instagram-post-details-response
+- name: InstagramUserPostsResponse
+  property_count: 3
+  slug: apidirect-io-instagram-user-posts-response
+- name: InstagramUserStoriesResponse
+  property_count: 3
+  slug: apidirect-io-instagram-user-stories-response
 - name: LinkedinPersonDetailsResponse
   property_count: 28
   slug: apidirect-io-linkedin-person-details-response
 - name: PlaceDetailsResponse
   property_count: 1
   slug: apidirect-io-place-details-response
+- name: RedditPostCrosspostsResponse
+  property_count: 3
+  slug: apidirect-io-reddit-post-crossposts-response
+- name: RedditPostDetailsResponse
+  property_count: 1
+  slug: apidirect-io-reddit-post-details-response
+- name: RedditSubredditPostsResponse
+  property_count: 5
+  slug: apidirect-io-reddit-subreddit-posts-response
+- name: RedditTrendingResponse
+  property_count: 4
+  slug: apidirect-io-reddit-trending-response
+- name: RedditUserPostsResponse
+  property_count: 5
+  slug: apidirect-io-reddit-user-posts-response
+- name: SearchBlueskyResponse
+  property_count: 3
+  slug: apidirect-io-search-bluesky-response
+- name: SearchFacebookPostsResponse
+  property_count: 3
+  slug: apidirect-io-search-facebook-posts-response
+- name: SearchForumsResponse
+  property_count: 3
+  slug: apidirect-io-search-forums-response
+- name: SearchInstagramResponse
+  property_count: 3
+  slug: apidirect-io-search-instagram-response
+- name: SearchNewsResponse
+  property_count: 3
+  slug: apidirect-io-search-news-response
 - name: SearchPlacesResponse
   property_count: 4
   slug: apidirect-io-search-places-response
+- name: SearchRedditResponse
+  property_count: 3
+  slug: apidirect-io-search-reddit-response
 - name: SearchSubstackResponse
   property_count: 6
   slug: apidirect-io-search-substack-response
+- name: SearchThreadsResponse
+  property_count: 3
+  slug: apidirect-io-search-threads-response
+- name: SearchThreadsUsersResponse
+  property_count: 2
+  slug: apidirect-io-search-threads-users-response
+- name: SearchTwitterResponse
+  property_count: 3
+  slug: apidirect-io-search-twitter-response
+- name: SearchWebResponse
+  property_count: 4
+  slug: apidirect-io-search-web-response
+- name: SearchYoutubeChannelsResponse
+  property_count: 3
+  slug: apidirect-io-search-youtube-channels-response
+- name: SearchYoutubeResponse
+  property_count: 3
+  slug: apidirect-io-search-youtube-response
+- name: ThreadsUserPostsResponse
+  property_count: 3
+  slug: apidirect-io-threads-user-posts-response
+- name: ThreadsUserProfileResponse
+  property_count: 1
+  slug: apidirect-io-threads-user-profile-response
+- name: TiktokHashtagVideosResponse
+  property_count: 5
+  slug: apidirect-io-tiktok-hashtag-videos-response
+- name: TiktokMusicVideosResponse
+  property_count: 4
+  slug: apidirect-io-tiktok-music-videos-response
+- name: TiktokUserLikesResponse
+  property_count: 4
+  slug: apidirect-io-tiktok-user-likes-response
+- name: TiktokUserStoriesResponse
+  property_count: 4
+  slug: apidirect-io-tiktok-user-stories-response
+- name: TiktokUserVideosResponse
+  property_count: 4
+  slug: apidirect-io-tiktok-user-videos-response
+- name: TiktokVideoDetailsResponse
+  property_count: 1
+  slug: apidirect-io-tiktok-video-details-response
+- name: TimeResponse
+  property_count: 3
+  slug: apidirect-io-time-response
 - name: TrustpilotCompanyReviewsResponse
   property_count: 5
   slug: apidirect-io-trustpilot-company-reviews-response
+- name: TruthsocialUserPostsResponse
+  property_count: 4
+  slug: apidirect-io-truthsocial-user-posts-response
+- name: TwitterTweetCommentsResponse
+  property_count: 4
+  slug: apidirect-io-twitter-tweet-comments-response
+- name: TwitterTweetDetailsResponse
+  property_count: 1
+  slug: apidirect-io-twitter-tweet-details-response
+- name: TwitterUserProfileResponse
+  property_count: 1
+  slug: apidirect-io-twitter-user-profile-response
+- name: TwitterUserRepliesResponse
+  property_count: 4
+  slug: apidirect-io-twitter-user-replies-response
+- name: TwitterUserTweetsResponse
+  property_count: 4
+  slug: apidirect-io-twitter-user-tweets-response
+- name: YoutubeChannelDetailsResponse
+  property_count: 1
+  slug: apidirect-io-youtube-channel-details-response
+- name: YoutubeVideoDetailsResponse
+  property_count: 1
+  slug: apidirect-io-youtube-video-details-response
 jsonld:
 - class_count: 120
   name: Apidirect Io Context
@@ -332,21 +526,21 @@ modified: '2026-10-30'
 name: apidirect-io
 nav: Providers
 network: true
-overview: 'apidirect-io publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Amazon API, Batch API, and 16 more. Tagged areas include Company, Social, Social Listening, Real-Time, and Media.
+overview: 'apidirect-io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account API, Amazon API, Batch API, and 16 more. Tagged areas include Company, Social, Social Listening, Real-Time, and Media.
 
 
   The apidirect-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  apidirect-io''s developer surface includes changelog, authentication, API reference, documentation, pricing, getting-started guide, support, and 26 more developer resources.'
+  apidirect-io''s developer surface includes changelog, authentication, API reference, documentation, pricing, getting-started guide, support, and 30 more developer resources.'
 plans:
-- name: Apidirect Io Plans Pricing
+- name: apidirect-io Plans Pricing
   plan_count: 0
   slug: apidirect-io-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Apidirect Io Rate Limits
+  name: apidirect-io Rate Limits
   slug: apidirect-io-rate-limits
 rules:
 - authorship: generated
@@ -362,24 +556,47 @@ rules:
     warn: 2
   slug: apidirect-io-rules
 score:
-  band: developing
-  composite: 45.7
+  band: strong
+  composite: 57.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.36
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 67.6
-    developer_ergonomics: 45.7
-    discoverability: 65.8
-    operational_transparency: 39.5
-  previous_composite: 56.3
+    contract_quality: 73.6
+    developer_ergonomics: 61.2
+    discoverability: 76.7
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -395,22 +612,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/apidirect-io/apidirect-io-2026-11-03T120941.png
 security:
 - kind: authentication
-  name: Apidirect Io Authentication
+  name: apidirect-io Authentication
   slug: apidirect-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Apidirect Io Domain Security
+  name: apidirect-io Domain Security
   slug: apidirect-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

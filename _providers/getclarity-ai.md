@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Getclarity Ai Agentic Access
+  name: Clarity Agentic Access
   operation_count: 4
   slug: getclarity-ai-agentic-access
   summary_line: 4 operations · 2 acting
@@ -152,14 +156,14 @@ modified: '2026-10-21'
 name: Clarity
 nav: Providers
 network: true
-overview: 'Clarity publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Media Statement API and Users API. Tagged areas include Hiring fraud, Identity Verification, Deepfake Detection, Talent acquisition security, and AI hiring security.
+overview: 'Clarity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Media Statement API and Users API. Tagged areas include Hiring fraud, Identity Verification, Deepfake Detection, Talent acquisition security, and AI hiring security.
 
 
   The Clarity catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Clarity''s developer surface includes authentication, API reference, getting-started guide, documentation, and 13 more developer resources.'
-random_paper: 7
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -175,20 +179,37 @@ rules:
   slug: getclarity-ai-rules
 score:
   band: thin
-  composite: 27.3
+  composite: 31.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.42
+      facet: regulatory
+      mean: 17.9
+      score: 15.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.33
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 43.8
     catalog_earned_first_party: 0.0
     catalog_gap: 71.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
-    access_clarity: 3.9
+    access_clarity: 6.4
     contract_governance: 22.0
-    contract_quality: 54.8
-    developer_ergonomics: 26.2
+    contract_quality: 59.6
+    developer_ergonomics: 40.5
     discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
@@ -197,7 +218,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.1
+  previous_composite: 31.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -212,9 +233,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -222,11 +243,11 @@ score:
 screenshot: https://apis.io/screenshots/getclarity-ai/getclarity-ai-2026-11-03T132656.png
 security:
 - kind: authentication
-  name: Getclarity Ai Authentication
+  name: Clarity Authentication
   slug: getclarity-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Getclarity Ai Domain Security
+  name: Clarity Domain Security
   slug: getclarity-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: getclarity-ai

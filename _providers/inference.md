@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
+  score: 46.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: OpenAI-compatible inference API for open-source, frontier, and custom language models — chat completions, batch/async inference, function calling, structured outputs, and vision — authenticated with a
@@ -167,6 +171,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/inference-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/inference/terms/inference-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inference-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inference/privacy/inference-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inference-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/inference/compliance/inference-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/inference-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/inference/eligibility/inference-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inference-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/inference/ai-preferences/inference-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/inference-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/inference/data-license/inference-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/inference-data-license.yml
 created: '2026-07-17'
 description: Inference (inference.net) is an AI infrastructure platform for AI-native teams. It offers an OpenAI-compatible inference API for open-source, frontier, and custom fine-tuned language models, alongside Catalyst — its observability, tracing, evaluation, training, and deployment platform. Developers call chat completions, batch/async inference, function calling, structured outputs, and vision endpoints at https://api.inference.net/v1 using a Bearer API key; route and monitor traffic through the Catalyst Gateway; fine-tune and deploy custom models; and optimize agents end to end with HALO. The platform ships a first-party CLI (inf), a hosted MCP server, and webhooks for asynchronous inference. Backed by Multicoin Capital.
 finops:
@@ -193,7 +227,7 @@ overview: 'Inference is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Inference catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Inference''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 18 more developer resources.'
+  Inference''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 24 more developer resources.'
 plans:
 - name: Inference Plans
   plan_count: 3
@@ -208,9 +242,20 @@ rate_limits:
   slug: inference-rate-limits
 score:
   band: strong
-  composite: 55.9
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 15.1
+      score: 19.5
+      weight: 0.15
+    base: 54.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.34
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -218,13 +263,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 88.2
+    access_clarity: 90.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 59.5
     discoverability: 75.0
-    operational_transparency: 42.1
-  previous_composite: 55.9
+    operational_transparency: 40.5
+  previous_composite: 55.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -233,9 +278,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

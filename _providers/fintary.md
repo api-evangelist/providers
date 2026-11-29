@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -225,6 +229,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/fintary-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/fintary/terms/fintary-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fintary-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fintary/privacy/fintary-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fintary-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fintary/compliance/fintary-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fintary-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fintary/eligibility/fintary-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fintary-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fintary/ai-preferences/fintary-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fintary-ai-preferences.yml
 created: '2026-07-17'
 description: Fintary is an AI-powered commission management and revenue operations platform for insurance distribution — serving brokerages, carriers, and wealth firms. It automates compensation calculation and reporting across complex hierarchies, splits, overrides, and bonuses; reconciles carrier statement data; monitors chargebacks; surfaces real-time revenue and profitability analytics; and provides a white-label producer portal for 24/7 commission visibility. Fintary integrates with agency and distribution systems such as Applied Epic, Agency Integrator, SmartOffice, OneHQ, and BenefitPoint. Fintary publishes two OpenAPI 3.0.0 contracts on its own API host at api.fintary.com — a customer-facing Open API (agents, commissions, payouts, policies, analytics datasets/reports/widgets, document upload) and an AMS API (policies, customers, agents, contracts, hierarchy, tasks, document repository, page-config registry) — plus SSO integration guides for external identity providers. This profile
   is maintained in the API Evangelist network.
@@ -234,18 +263,18 @@ modified: '2026-08-14'
 name: Fintary
 nav: Providers
 network: true
-overview: 'Fintary publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, AMS - Agents API, AMS - Configs API, and 7 more. Tagged areas include Company, Fintech, Insurance, Insurtech, and Commissions.
+overview: 'Fintary publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Agents API, AMS - Agents API, AMS - Configs API, and 7 more. Tagged areas include Company, Fintech, Insurance, Insurtech, and Commissions.
 
 
   The Fintary catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fintary''s developer surface includes support, engineering blog, documentation, API reference, authentication, and 22 more developer resources.'
+  Fintary''s developer surface includes support, engineering blog, documentation, API reference, authentication, and 27 more developer resources.'
 plans:
 - name: Fintary Plans Pricing
   plan_count: 0
   slug: fintary-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Fintary Rate Limits
@@ -264,10 +293,27 @@ rules:
     warn: 11
   slug: fintary-rules
 score:
-  band: thin
-  composite: 37.3
+  band: developing
+  composite: 41.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 16.6
+      score: 21.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.37
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -275,13 +321,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 44.1
+    contract_quality: 48.4
     developer_ergonomics: 37.5
     discoverability: 71.4
-    operational_transparency: 0.0
-  previous_composite: 37.3
+    operational_transparency: 4.8
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -297,9 +343,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

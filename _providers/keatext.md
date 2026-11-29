@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -101,6 +105,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/keatext-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/keatext/terms/keatext-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/keatext-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/keatext/privacy/keatext-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/keatext-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/keatext/compliance/keatext-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/keatext-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/keatext/eligibility/keatext-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/keatext-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/keatext/ai-preferences/keatext-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/keatext-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/keatext/data-license/keatext-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/keatext-data-license.yml
 created: '2026-07-17'
 description: Keatext is a Montreal-based AI text analytics platform that unifies customer feedback from surveys, online reviews, and support tickets into a single dashboard and produces AI-generated reports identifying themes, sentiment, satisfaction drivers, and blind spots. It is purpose-built for customer experience (CX) teams, surfacing prioritized, actionable recommendations to improve CSAT and reduce churn. Keatext integrates natively with feedback and service platforms including SurveyMonkey, Zendesk, QuestionPro, Alchemer, ServiceNow, Qualtrics, Intercom, Salesforce, and Yotpo, and connects to 400+ additional systems through the Tray.io integration platform. Customers include Intuit, Lenovo, Hilton, and COOLA. The company does not publish a public developer REST API or OpenAPI; custom integration is handled via Tray.io and direct partner engagement. Added to the API Evangelist network as a 500 Global portfolio company.
 image: https://keatext.ai/wp-content/uploads/2026/05/AI-powered-customer-feedback-insights.png
@@ -112,17 +146,28 @@ network: true
 overview: 'Keatext is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Text Analytics, Customer Experience, Customer Feedback, and Sentiment Analysis.
 
 
-  Keatext''s developer surface includes developer portal, support, engineering blog, pricing, signup flow, and 9 more developer resources.'
+  Keatext''s developer surface includes developer portal, support, engineering blog, pricing, signup flow, and 15 more developer resources.'
 plans:
 - name: Keatext Plans Pricing
   plan_count: 5
   slug: keatext-plans-pricing
-random_paper: 14
+random_paper: 4
 score:
   band: emerging
-  composite: 21.9
+  composite: 22.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 15.1
+      score: 9.1
+      weight: 0.15
+    base: 23.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.58
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -130,7 +175,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
@@ -143,7 +188,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.9
+  previous_composite: 22.6
   provenance:
     conformance: first-party
   regulatory:
@@ -155,9 +200,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

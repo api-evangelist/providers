@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -95,6 +99,36 @@ common:
   title: ''
   type: Compliance
   url: https://site.imsglobal.org/certifications/newsela/newsela
+- group: commercial
+  href: https://artifacts.apis.io/newsela/terms/newsela-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/newsela-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/newsela/privacy/newsela-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/newsela-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/newsela/compliance/newsela-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/newsela-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/newsela/eligibility/newsela-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/newsela-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/newsela/ai-preferences/newsela-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/newsela-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/newsela/data-license/newsela-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/newsela-data-license.yml
 created: '2026-07-17'
 description: Newsela is a K-12 content and assessment platform that provides research-backed, engaging, differentiated reading content and AI-powered tools across ELA, social studies, STEM, and writing to support educators and drive student growth in grades 3-12. Newsela publishes no public developer API; it integrates with school systems as a certified 1EdTech (IMS Global) product supporting OneRoster 1.1 rostering, LTI v1.3 launch, and Data Privacy certification, and handles student data under FERPA, COPPA, and state student-privacy laws. Added to the API Evangelist network as a techstars portfolio company.
 image: https://newsela.com/favicon.ico
@@ -106,13 +140,24 @@ network: true
 overview: 'Newsela is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, K-12, and Content.
 
 
-  Newsela''s developer surface includes getting-started guide, support, engineering blog, signup flow, and 9 more developer resources.'
-random_paper: 7
+  Newsela''s developer surface includes getting-started guide, support, engineering blog, signup flow, and 15 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 20.7
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 18.4
+      score: 17.6
+      weight: 0.15
+    base: 22.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.04
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -120,13 +165,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 20.7
+  previous_composite: 22.0
   provenance:
     conformance: first-party
   regulatory:
@@ -134,9 +179,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

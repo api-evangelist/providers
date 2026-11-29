@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -70,6 +74,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://sghl.com.au/terms
+- group: commercial
+  href: https://artifacts.apis.io/sghl/terms/sghl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sghl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sghl/privacy/sghl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sghl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sghl/eligibility/sghl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sghl-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sghl/data-license/sghl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sghl-data-license.yml
 created: '2026-10-22'
 description: 'SGH Ltd (ASX:SGH) is an Australian diversified operating company with market-leading businesses across industrial services, energy and media. In industrial services it owns WesTrac (the sole authorised Caterpillar dealer in WA and NSW/ACT), Boral (construction materials), Coates (equipment hire) and Allight (mobile lighting and power); in energy it wholly owns SGH Energy and holds 30.0% of Beach Energy; in media it holds 20.1% of Southern Cross Media. Its corporate site sghl.com.au publishes no developer portal, API documentation or public API. Surfaced via the API Evangelist harvest backlog (source: australia-apidays-2026).'
 image: https://sghl.com.au/apple-touch-icon.png
@@ -80,27 +104,38 @@ nav: Providers
 network: true
 overview: SGH Ltd is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Australia, Industrial Services, Energy, and Construction Materials.
 plans:
-- name: Sghl Plans Pricing
+- name: SGH Ltd Plans Pricing
   plan_count: 0
   slug: sghl-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Sghl Rate Limits
+  name: SGH Ltd Rate Limits
   slug: sghl-rate-limits
 score:
   band: minimal
-  composite: 6.2
+  composite: 9.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 10.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.79
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
@@ -119,7 +154,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 8.8
+  previous_composite: 9.8
   provenance:
     mcp: derived
   regulatory:
@@ -127,9 +162,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 8.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -138,7 +173,7 @@ score:
 screenshot: https://apis.io/screenshots/sghl/sghl-2026-11-03T143101.png
 security:
 - kind: domain-security
-  name: Sghl Domain Security
+  name: SGH Ltd Domain Security
   slug: sghl-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: sghl

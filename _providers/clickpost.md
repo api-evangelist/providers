@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Clickpost Agentic Access
+  name: ClickPost Agentic Access
   operation_count: 10
   slug: clickpost-agentic-access
   summary_line: 10 operations · 7 acting
@@ -199,12 +203,32 @@ common:
   title: ''
   type: Blog
   url: https://www.clickpost.ai/blog
+- group: commercial
+  href: https://artifacts.apis.io/clickpost/terms/clickpost-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clickpost-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clickpost/privacy/clickpost-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clickpost-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clickpost/eligibility/clickpost-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clickpost-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/clickpost/data-license/clickpost-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clickpost-data-license.yml
 created: '2025-03-01'
 description: ClickPost is a logistics and supply chain platform that aggregates 500+ carrier integrations, multi-channel customer notifications, and 50+ storefront/OMS/WMS connectors behind a unified REST API. The platform covers carrier recommendation, order creation (single and multi-piece), serviceability, manifesting, pickups, real-time tracking with webhooks, proof of delivery, NDR (non-delivery report) management, returns, and expected delivery date forecasting for both Indian domestic and international shipments.
 finops:
 - has_sources: false
   method: generated
-  name: Clickpost Finops
+  name: ClickPost Finops
   primary_unit: request
   service_category: API
   slug: clickpost-finops
@@ -226,15 +250,15 @@ overview: 'ClickPost is listed with 7 APIs on the [APIs.io](https://apis.io/) ne
   The ClickPost catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ClickPost''s developer surface includes authentication, documentation, engineering blog, and 16 more developer resources.'
+  ClickPost''s developer surface includes authentication, documentation, engineering blog, and 20 more developer resources.'
 plans:
-- name: Clickpost Plans Pricing
+- name: ClickPost Plans Pricing
   plan_count: 3
   slug: clickpost-plans-pricing
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Clickpost Rate Limits
+  name: ClickPost Rate Limits
   slug: clickpost-rate-limits
 rules:
 - authorship: unmarked
@@ -250,24 +274,41 @@ rules:
     warn: 4
   slug: clickpost-rules
 score:
-  band: thin
-  composite: 36.2
+  band: developing
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 20.4
+      score: 25.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.21
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 49.8
     catalog_earned_first_party: 0.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 11.4
-    contract_quality: 50.5
+    contract_quality: 60.4
     developer_ergonomics: 33.3
     discoverability: 69.6
-    operational_transparency: 21.1
-  previous_composite: 35.3
+    operational_transparency: 21.4
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
     contracts:
@@ -281,8 +322,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -290,15 +331,15 @@ score:
 screenshot: https://apis.io/screenshots/clickpost/clickpost-2026-06-20T174515.png
 security:
 - kind: authentication
-  name: Clickpost Authentication
+  name: ClickPost Authentication
   slug: clickpost-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Clickpost Domain Security
+  name: ClickPost Domain Security
   slug: clickpost-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Clickpost Vulnerability Disclosure
+  name: ClickPost Vulnerability Disclosure
   slug: clickpost-vulnerability-disclosure
   summary_line: no policy recorded
 slug: clickpost

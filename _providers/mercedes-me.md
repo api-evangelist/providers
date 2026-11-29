@@ -27,28 +27,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 45.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Mercedes Me Agentic Access
+  name: Mercedes-Benz Mercedes me Agentic Access
   operation_count: 39
   slug: mercedes-me-agentic-access
   summary_line: 39 operations · 1 acting
@@ -377,18 +381,18 @@ description: 'Mercedes-Benz operates one of the few genuinely public OEM API pla
   sandbox base path on the same host.'
 examples:
 - key_count: 2
-  name: Mercedes Me Create Dtc Readout Example
+  name: Mercedes-Benz Mercedes me Create Dtc Readout Example
   slug: mercedes-me-create-dtc-readout-example
 - key_count: 2
-  name: Mercedes Me List Dealers Example
+  name: Mercedes-Benz Mercedes me List Dealers Example
   slug: mercedes-me-list-dealers-example
 - key_count: 2
-  name: Mercedes Me List Markets Example
+  name: Mercedes-Benz Mercedes me List Markets Example
   slug: mercedes-me-list-markets-example
 finops:
 - has_sources: true
   method: derived
-  name: Mercedes Me Finops
+  name: Mercedes-Benz Mercedes me Finops
   primary_unit: ''
   service_category: ''
   slug: mercedes-me-finops
@@ -402,7 +406,7 @@ json_schemas:
   property_count: 10
   slug: mercedes-me-vehicle-configuration
 json_structures:
-- name: Mercedes Me Vehicle Configuration Structure
+- name: Mercedes-Benz Mercedes me Vehicle Configuration Structure
   property_count: 0
   slug: mercedes-me-vehicle-configuration-structure
 jsonld:
@@ -415,7 +419,7 @@ modified: '2026-08-26'
 name: Mercedes-Benz Mercedes me
 nav: Providers
 network: true
-overview: 'Mercedes-Benz Mercedes me publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Components API, Configurations API, Dealer search API, and 14 more. Tagged areas include Automotive, Connected Vehicles, Daimler, Fleet Management, and Mercedes me.
+overview: 'Mercedes-Benz Mercedes me publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Components API, Configurations API, Dealer search API, and 14 more. Tagged areas include Automotive, Connected Vehicles, Daimler, Fleet Management, and Mercedes me.
 
 
   The Mercedes-Benz Mercedes me catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -423,13 +427,13 @@ overview: 'Mercedes-Benz Mercedes me publishes 17 API contracts indexed on the [
 
   Mercedes-Benz Mercedes me''s developer surface includes developer portal, documentation, GitHub presence, authentication, sandbox, and 37 more developer resources.'
 plans:
-- name: Mercedes Me Plans Pricing
+- name: Mercedes-Benz Mercedes me Plans Pricing
   plan_count: 4
   slug: mercedes-me-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Mercedes Me Rate Limits
+  name: Mercedes-Benz Mercedes me Rate Limits
   slug: mercedes-me-rate-limits
 rules:
 - authorship: generated
@@ -456,15 +460,32 @@ rules:
     warn: 6
   slug: mercedes-me-rules
 scopes:
-- name: Mercedes Me Scopes
+- name: Mercedes-Benz Mercedes me Scopes
   scope_count: 38
   slug: mercedes-me-scopes
   summary_line: 38 scopes
 score:
   band: developing
-  composite: 50.4
+  composite: 49.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.96
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 36
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
@@ -472,13 +493,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 45.5
-    contract_quality: 66.4
+    contract_quality: 66.5
     developer_ergonomics: 58.9
     discoverability: 62.5
-    operational_transparency: 15.8
-  previous_composite: 50.4
+    operational_transparency: 14.3
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -495,8 +516,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -504,15 +525,15 @@ score:
 screenshot: https://apis.io/screenshots/mercedes-me/mercedes-me-2026-06-20T185206.png
 security:
 - kind: authentication
-  name: Mercedes Me Authentication
+  name: Mercedes-Benz Mercedes me Authentication
   slug: mercedes-me-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Mercedes Me Domain Security
+  name: Mercedes-Benz Mercedes me Domain Security
   slug: mercedes-me-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Mercedes Me Vulnerability Disclosure
+  name: Mercedes-Benz Mercedes me Vulnerability Disclosure
   slug: mercedes-me-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 4

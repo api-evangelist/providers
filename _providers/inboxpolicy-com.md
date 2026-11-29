@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Inboxpolicy Com Agentic Access
+  name: inboxpolicy-com Agentic Access
   operation_count: 3
   slug: inboxpolicy-com-agentic-access
   summary_line: 3 operations · 3 acting
@@ -139,6 +143,26 @@ common:
   title: ''
   type: Website
   url: https://inboxpolicy.com/
+- group: commercial
+  href: https://artifacts.apis.io/inboxpolicy-com/terms/inboxpolicy-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inboxpolicy-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inboxpolicy-com/privacy/inboxpolicy-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inboxpolicy-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/inboxpolicy-com/eligibility/inboxpolicy-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inboxpolicy-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/inboxpolicy-com/data-license/inboxpolicy-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/inboxpolicy-com-data-license.yml
 created: '2026-10-30'
 description: InboxPolicy provides a Send-Decision Email Verification API that helps applications determine whether to send an email to a given address. By calling a single endpoint, developers receive a decision (send, review, or avoid), confidence score, and reasoning, enabling cost‑effective email outreach and reducing bounce rates. The service is built for AI agents and integrates via REST and MCP, offering pay‑per‑call pricing and no free tier, with support for USDC payments.
 image: https://inboxpolicy.com/og.png
@@ -177,53 +201,70 @@ overview: 'inboxpolicy-com publishes 1 API contract indexed on the [APIs.io](htt
   The inboxpolicy-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  inboxpolicy-com''s developer surface includes pricing, documentation, authentication, and 15 more developer resources.'
+  inboxpolicy-com''s developer surface includes pricing, documentation, authentication, and 19 more developer resources.'
 plans:
-- name: Inboxpolicy Com Plans Pricing
+- name: inboxpolicy-com Plans Pricing
   plan_count: 4
   slug: inboxpolicy-com-plans-pricing
 random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Inboxpolicy Com Rate Limits
+  name: inboxpolicy-com Rate Limits
   slug: inboxpolicy-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 55
+  effective_rule_count: 91
   extends:
   - spectral:oas
   name: inboxpolicy-com API Rules
-  rule_count: 14
+  rule_count: 50
   severity_counts:
-    error: 12
+    error: 48
     hint: 0
     info: 1
     warn: 1
   slug: inboxpolicy-com-rules
 scopes:
-- name: Inboxpolicy Com Scopes
+- name: inboxpolicy-com Scopes
   scope_count: 0
   slug: inboxpolicy-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.7
+      facet: regulatory
+      mean: 19.5
+      score: 24.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.72
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 35
     catalog_earned: 65.8
     catalog_earned_first_party: 12.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 55.2
-    developer_ergonomics: 27.9
-    discoverability: 66.1
+    contract_quality: 62.1
+    developer_ergonomics: 37.4
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 44.6
+  previous_composite: 45.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -239,22 +280,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/inboxpolicy-com/inboxpolicy-com-2026-11-03T133725.png
 security:
 - kind: authentication
-  name: Inboxpolicy Com Authentication
+  name: inboxpolicy-com Authentication
   slug: inboxpolicy-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Inboxpolicy Com Domain Security
+  name: inboxpolicy-com Domain Security
   slug: inboxpolicy-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

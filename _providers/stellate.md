@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Stellate public GraphQL API at graph.stellate.co enables programmatic access to organizational and service-level data. It supports querying organizations and their associated services, with authen
@@ -98,6 +102,11 @@ common:
   title: ''
   type: Blog
   url: https://stellate.co/blog
+- group: other
+  href: https://artifacts.apis.io/stellate/compliance/stellate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/stellate-compliance.yml
 created: 2026-06-14
 description: Stellate is a GraphQL edge caching and API management platform that caches GraphQL query results at 60 data centers worldwide, reducing origin traffic by up to 95% and delivering responses in milliseconds. The platform provides edge caching, real-time metrics and insights, rate limiting, and security features to help teams scale, protect, and optimize their GraphQL APIs.
 graphqls:
@@ -106,20 +115,31 @@ graphqls:
   slug: stellate-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/stellate.png
 layout: provider
-modified: 2026-06-14
+modified: '2026-06-14'
 name: Stellate
 nav: Providers
 network: true
 overview: 'Stellate is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include GraphQL, CDN, Edge Caching, API Management, and Rate Limiting.
 
 
-  Stellate''s developer surface includes documentation, pricing, engineering blog, and 9 more developer resources.'
-random_paper: 22
+  Stellate''s developer surface includes documentation, pricing, engineering blog, and 10 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 24.4
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 24.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.96
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -127,21 +147,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 0.0
-    contract_quality: 35.1
+    contract_quality: 40.2
     developer_ergonomics: 11.9
-    discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 24.4
+    discoverability: 66.1
+    operational_transparency: 14.3
+  previous_composite: 25.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

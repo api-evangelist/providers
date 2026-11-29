@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.6
-  scored_at: '2026-11-06'
+  score: 10.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Xgs Energy Agentic Access
+  name: XGS Energy Agentic Access
   operation_count: 17
   slug: xgs-energy-agentic-access
   summary_line: 17 operations
@@ -172,6 +176,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/xgs-energy-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/xgs-energy/terms/xgs-energy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xgs-energy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xgs-energy/privacy/xgs-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xgs-energy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xgs-energy/eligibility/xgs-energy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xgs-energy-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/xgs-energy/data-license/xgs-energy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xgs-energy-data-license.yml
 created: '2026-09-04'
 description: 'XGS Energy is a next-generation geothermal power developer founded in 2008 and headquartered in Palo Alto, California, formerly Geothermic Solution. Its patented Thermal Reach Enhancement technology packs a thermally conductive material around a closed-loop wellbore so heat is drawn from the surrounding rock without relying on natural permeability or produced water, siting geothermal in geology conventional hydrothermal and EGS cannot use. It is developing a 150 MW round-the-clock project in New Mexico with Meta and utility PNM, and in 2025 acquired drilling firm Capuano Engineering. XGS Energy is an energy infrastructure developer, not a software vendor: it publishes no developer program, product API, SDKs or API documentation. The only machine-readable interface it exposes is the WordPress REST content API behind www.xgsenergy.com, captured here for discovery — anonymously readable, read-only, and undocumented by the company.'
 image: https://www.xgsenergy.com/wp-content/uploads/2024/08/cropped-favicon-192x192.png
@@ -183,32 +207,43 @@ network: true
 overview: 'XGS Energy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Geothermal, Renewable Energy, and Clean Energy.
 
 
-  XGS Energy''s developer surface includes engineering blog, support, authentication, and 23 more developer resources.'
+  XGS Energy''s developer surface includes engineering blog, support, authentication, and 27 more developer resources.'
 plans:
-- name: Xgs Energy Plans Pricing
+- name: XGS Energy Plans Pricing
   plan_count: 0
   slug: xgs-energy-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Xgs Energy Rate Limits
+  name: XGS Energy Rate Limits
   slug: xgs-energy-rate-limits
 score:
   band: emerging
-  composite: 17.4
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    base: 19.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.37
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 25.6
+    developer_ergonomics: 30.4
     discoverability: 64.3
     operational_transparency: 0.0
   jurisdiction:
@@ -218,7 +253,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.4
+  previous_composite: 19.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -229,9 +264,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -240,11 +275,11 @@ score:
 screenshot: https://apis.io/screenshots/xgs-energy/xgs-energy-2026-10-11T195758.png
 security:
 - kind: authentication
-  name: Xgs Energy Authentication
+  name: XGS Energy Authentication
   slug: xgs-energy-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Xgs Energy Domain Security
+  name: XGS Energy Domain Security
   slug: xgs-energy-domain-security
   summary_line: TLSv1.3
 skill_count: 3

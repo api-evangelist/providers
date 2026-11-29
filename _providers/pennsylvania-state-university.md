@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -55,16 +59,19 @@ apis:
   slug: identity-federation
 - baseURL: https://apps.opp.psu.edu/fis-api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: University buildings and their facility attributes. One tag of the Office of Physical Plant's single LionSpaceFIS service; the buildings, campuses, rooms, events and health entries in this file are fi
   name: Pennsylvania State University Buildings API
   slug: pennsylvania-state-university-buildings-api
 - baseURL: https://apps.opp.psu.edu/fis-api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Penn State campus reference data, from the Office of Physical Plant LionSpaceFIS service.
   name: Pennsylvania State University Campuses API
   slug: pennsylvania-state-university-campuses-api
 - baseURL: https://apps.opp.psu.edu/fis-api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Change events for buildings and rooms, from the Office of Physical Plant LionSpaceFIS service.
   name: Pennsylvania State University Events API
   slug: pennsylvania-state-university-events-api
@@ -75,6 +82,7 @@ apis:
   slug: pennsylvania-state-university-health-api
 - baseURL: https://apps.opp.psu.edu/fis-api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Rooms within buildings, from the Office of Physical Plant LionSpaceFIS service.
   name: Pennsylvania State University Rooms API
   slug: pennsylvania-state-university-rooms-api
@@ -123,7 +131,7 @@ apis:
   description: The user API from Pennsylvania State University — 9 operation(s) for user.
   name: Pennsylvania State University User API
   slug: pennsylvania-state-university-user-api
-artifact_total: 42
+artifact_total: 56
 collections:
 - collection_type: open
   name: LionSpaceFIS REST Buildings API
@@ -269,6 +277,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/pennsylvania-state-university/terms/pennsylvania-state-university-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pennsylvania-state-university-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pennsylvania-state-university/privacy/pennsylvania-state-university-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pennsylvania-state-university-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pennsylvania-state-university/eligibility/pennsylvania-state-university-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pennsylvania-state-university-eligibility.yml
 created: '2026-06-03'
 description: 'Pennsylvania State University (Penn State) is a public, land-grant research university with its primary campus at University Park, PA, and is ranked #69 in the QS World University Rankings 2025. Its programmable footprint is real but narrow, and it lives almost entirely in University Libraries rather than in central IT. Penn State publishes two genuine first-party OpenAPI descriptions of services it builds and operates itself: the Researcher Metadata Database (RMD), the authority on faculty and research metadata, and ScholarSphere, its self-built institutional repository — both key-gated, both described in OpenAPI 3.0 by the Libraries team that wrote them. Alongside those it runs an open OAI-PMH 2.0 provider over the Electronic Theses and Dissertations Archive, an unauthenticated facilities API from the Office of Physical Plant (LionSpaceFIS), and its own Shibboleth identity provider registered in InCommon. Penn State also authors open-source identity software, including a
   SCIM 2.0 server implementation. What it no longer has is a central developer portal: docs.developer.psu.edu, which catalogued internal REST services such as PSU ID, Academic Course and Cornerstone behind WebAccess single sign-on, now redirects to sites.psu.edu and has been decommissioned. There is no unified API gateway, no shared credential, and no self-service onboarding — each surface issues its own key out of the unit that operates it.'
@@ -301,12 +324,54 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/pennsylvania-state-university.png
 json_schemas:
+- name: BuildingEvent
+  property_count: 6
+  slug: pennsylvania-state-university-building-event
 - name: Building
   property_count: 21
   slug: pennsylvania-state-university-building
+- name: Campus
+  property_count: 6
+  slug: pennsylvania-state-university-campus
+- name: doi_list
+  property_count: 0
+  slug: pennsylvania-state-university-doi-list
+- name: doi_response
+  property_count: 0
+  slug: pennsylvania-state-university-doi-response
+- name: featuredResource
+  property_count: 1
+  slug: pennsylvania-state-university-featured-resource
+- name: fileMetadata
+  property_count: 2
+  slug: pennsylvania-state-university-file-metadata
+- name: Health
+  property_count: 4
+  slug: pennsylvania-state-university-health
+- name: ingest
+  property_count: 5
+  slug: pennsylvania-state-university-ingest
+- name: PublicationInput
+  property_count: 3
+  slug: pennsylvania-state-university-publication-input
+- name: PublicationPatchResult
+  property_count: 2
+  slug: pennsylvania-state-university-publication-patch-result
+- name: PublicationV1
+  property_count: 3
+  slug: pennsylvania-state-university-publication-v1
+- name: RoomEvent
+  property_count: 6
+  slug: pennsylvania-state-university-room-event
 - name: Room
   property_count: 22
   slug: pennsylvania-state-university-room
+- name: successResponse
+  property_count: 1
+  slug: pennsylvania-state-university-success-response
+- name: uploads
+  property_count: 2
+  slug: pennsylvania-state-university-uploads
 json_structures:
 - name: Pennsylvania State University Building Structure
   property_count: 21
@@ -324,18 +389,18 @@ modified: '2026-10-06'
 name: Pennsylvania State University
 nav: Providers
 network: true
-overview: 'Pennsylvania State University publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buildings API, Campuses API, Events API, and 13 more. Tagged areas include Education, Higher Education, University, Public Research University, and Land Grant.
+overview: 'Pennsylvania State University publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Buildings API, Campuses API, Events API, and 13 more. Tagged areas include Education, Higher Education, University, Public Research University, and Land Grant.
 
 
   The Pennsylvania State University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Pennsylvania State University''s developer surface includes engineering blog, API reference, documentation, authentication, and 25 more developer resources.'
+  Pennsylvania State University''s developer surface includes engineering blog, API reference, documentation, authentication, and 28 more developer resources.'
 plans:
 - name: Pennsylvania State University Plans Pricing
   plan_count: 2
   slug: pennsylvania-state-university-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Pennsylvania State University Rate Limits
@@ -366,9 +431,26 @@ rules:
   slug: pennsylvania-state-university-rules
 score:
   band: developing
-  composite: 46.1
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.71
+      facet: regulatory
+      mean: 18.4
+      score: 43.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.79
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 65.5
     catalog_earned_first_party: 0.0
     catalog_gap: 49.5
@@ -376,12 +458,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 57.3
+    contract_quality: 62.4
     developer_ergonomics: 38.1
     discoverability: 71.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -389,7 +471,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 46.1
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -404,8 +486,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

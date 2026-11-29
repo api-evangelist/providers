@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -92,6 +96,26 @@ common:
   title: ''
   type: TrustCenter
   url: security/helloverify-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/helloverify/terms/helloverify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/helloverify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/helloverify/privacy/helloverify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/helloverify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/helloverify/eligibility/helloverify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/helloverify-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/helloverify/data-license/helloverify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/helloverify-data-license.yml
 created: '2026-07-17'
 description: HelloVerify is India's leading background verification (BGV) and employee screening company, delivering fast, accurate, and compliant primary-source verification for employment, education, healthcare credentialing, immigration, and enterprise workforce programs. The platform has completed 20M+ verifications for 2000+ organizations across 120+ countries, offering AI-powered background checks, customer KYC with identity and liveness, vendor due diligence (Certifier), and instant messaging-based verification (HelloV). HelloVerify operates an audited information-security and compliance program (ISO/IEC 27001, ISO/IEC 27701, ISO 9001, ISO 22301, Cyber Essentials, GDPR) and serves regulators, enterprises, SMBs, and applicants worldwide. Added to the API Evangelist network as a dcvc portfolio company; no public developer API surface is currently published.
 image: https://www.helloverify.com/assets/og/og-default.png
@@ -103,13 +127,24 @@ network: true
 overview: 'HelloVerify is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Background Verification, Employee Screening, Identity Verification, and KYC.
 
 
-  HelloVerify''s developer surface includes engineering blog, support, and 10 more developer resources.'
-random_paper: 17
+  HelloVerify''s developer surface includes engineering blog, support, and 14 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 17.2
+  composite: 17.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 18.8
+      score: 17.6
+      weight: 0.15
+    base: 17.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.48
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -117,13 +152,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 17.2
+  previous_composite: 17.5
   provenance:
     conformance: first-party
   regulatory:
@@ -131,9 +166,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -142,11 +177,11 @@ score:
 screenshot: https://apis.io/screenshots/helloverify/helloverify-2026-07-25T220943.png
 security:
 - kind: domain-security
-  name: Helloverify Domain Security
+  name: HelloVerify Domain Security
   slug: helloverify-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Helloverify Trust Center
+  name: HelloVerify Trust Center
   slug: helloverify-trust-center
   summary_line: ISO/IEC 27001:2022, ISO/IEC 27701:2019, ISO 9001:2015, ISO 22301:2019, Cyber Essentials, Cyber Essentials Plus, GDPR
 slug: helloverify

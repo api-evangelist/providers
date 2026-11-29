@@ -19,34 +19,38 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
-    consent_identity: false
-    delegated_identity: documented
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: quarter
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 0
   human_in_the_loop: 0
-  name: Crewai Cloud Agentic Access
-  operation_count: 4
+  name: CrewAI Cloud Agentic Access
+  operation_count: 5
   slug: crewai-cloud-agentic-access
-  summary_line: 4 operations · 2 acting
+  summary_line: 5 operations
 api_count: 1
 apis:
 - description: Outbound event streaming for AMP crew executions. When you kick off a crew you can supply three callback URLs — taskWebhookUrl (fired after each task completes), stepWebhookUrl (fired after each agent
@@ -57,26 +61,31 @@ apis:
   slug: crewai-enterprise-mcp-server
 - baseURL: https://{crew-name}.crewai.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Blog Posts API from CrewAI Cloud — 1 operation(s) for blog posts.
   name: CrewAI Cloud Blog Posts API
   slug: crewai-cloud-blog-posts-api
 - baseURL: https://{crew-name}.crewai.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Case Studies API from CrewAI Cloud — 1 operation(s) for case studies.
   name: CrewAI Cloud Case Studies API
   slug: crewai-cloud-case-studies-api
 - baseURL: https://{crew-name}.crewai.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Events API from CrewAI Cloud — 1 operation(s) for events.
   name: CrewAI Cloud Events API
   slug: crewai-cloud-events-api
 - baseURL: https://{crew-name}.crewai.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from CrewAI Cloud — 1 operation(s) for health.
   name: CrewAI Cloud Health API
   slug: crewai-cloud-health-api
 - baseURL: https://{crew-name}.crewai.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Webinars API from CrewAI Cloud — 1 operation(s) for webinars.
   name: CrewAI Cloud Webinars API
   slug: crewai-cloud-webinars-api
@@ -145,31 +154,6 @@ common:
   title: ''
   type: PostmanWorkspace
   url: https://www.postman.com/kinlaneapi/crewai-cloud/overview
-- group: design
-  href: https://artifacts.apis.io/crewai-cloud/arazzo/crewai-cloud-discover-inputs-and-kickoff-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/crewai-cloud-discover-inputs-and-kickoff-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/crewai-cloud/arazzo/crewai-cloud-full-run-with-result-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/crewai-cloud-full-run-with-result-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/crewai-cloud/arazzo/crewai-cloud-kickoff-and-poll-until-complete-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/crewai-cloud-kickoff-and-poll-until-complete-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/crewai-cloud/arazzo/crewai-cloud-kickoff-with-hitl-review-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/crewai-cloud-kickoff-with-hitl-review-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/crewai-cloud/arazzo/crewai-cloud-resume-paused-execution-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/crewai-cloud-resume-paused-execution-workflow.yml
 - group: company
   title: ''
   type: Website
@@ -393,13 +377,13 @@ created: '2026-05-24'
 description: CrewAI Cloud (CrewAI AMP) is the managed Agent Management Platform for deploying, monitoring, scaling, and governing CrewAI multi-agent workflows in production. AMP exposes a per-crew REST API for kickoff, status, inputs, and human-in-the-loop resume operations, plus webhook streaming for task, step, and crew events. The platform ships in two deployment modes — AMP Cloud (managed, multi-tenant at app.crewai.com) and AMP Factory (self-hosted on AWS, Azure, or GCP) — and layers RBAC, SSO, secrets manager federation (AWS/Azure/GCP), agent and tool repositories, a marketplace, A2A communication, automations and triggers, traces with PII redaction, and observability exports on top of the open-source CrewAI framework.
 examples:
 - key_count: 2
-  name: Crewai Cloud Kickoff Example
+  name: CrewAI Cloud Kickoff Example
   slug: crewai-cloud-kickoff-example
 - key_count: 2
-  name: Crewai Cloud Resume Example
+  name: CrewAI Cloud Resume Example
   slug: crewai-cloud-resume-example
 - key_count: 2
-  name: Crewai Cloud Status Example
+  name: CrewAI Cloud Status Example
   slug: crewai-cloud-status-example
 features:
 - Two deployment modes — AMP Cloud (managed at app.crewai.com) and AMP Factory (self-hosted on AWS, Azure, or GCP)
@@ -430,7 +414,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Crewai Cloud Finops
+  name: CrewAI Cloud Finops
   primary_unit: ''
   service_category: ''
   slug: crewai-cloud-finops
@@ -447,7 +431,7 @@ json_schemas:
   property_count: 0
   slug: crewai-cloud-status
 json_structures:
-- name: Crewai Cloud Kickoff Structure
+- name: CrewAI Cloud Kickoff Structure
   property_count: 0
   slug: crewai-cloud-kickoff-structure
 jsonld:
@@ -464,21 +448,21 @@ modified: '2026-05-24'
 name: CrewAI Cloud
 nav: Providers
 network: true
-overview: 'CrewAI Cloud publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including CrewAI AMP Webhook Streaming, Blog Posts API, Case Studies API, and 4 more. Tagged areas include AI Agents, AI Agent Platform, Agent Orchestration, Multi-Agent Systems, and Agent Management Platform.
+overview: 'CrewAI Cloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including CrewAI AMP Webhook Streaming, Blog Posts API, Case Studies API, and 4 more. Tagged areas include AI Agents, AI Agent Platform, Agent Orchestration, Multi-Agent Systems, and Agent Management Platform.
 
 
   The CrewAI Cloud catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  CrewAI Cloud''s developer surface includes authentication, developer portal, signup flow, developer console, documentation, getting-started guide, API reference, and 57 more developer resources.'
+  CrewAI Cloud''s developer surface includes authentication, developer portal, signup flow, developer console, documentation, getting-started guide, API reference, and 52 more developer resources.'
 plans:
-- name: Crewai Cloud Plans Pricing
+- name: CrewAI Cloud Plans Pricing
   plan_count: 2
   slug: crewai-cloud-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Crewai Cloud Rate Limits
+  name: CrewAI Cloud Rate Limits
   slug: crewai-cloud-rate-limits
 rules:
 - authorship: unmarked
@@ -519,22 +503,33 @@ rules:
 score:
   band: developing
   composite: 45.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 44.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.14
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 55.5
     catalog_earned_first_party: 8.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 36.2
     contract_governance: 13.6
-    contract_quality: 58.0
+    contract_quality: 62.7
     developer_ergonomics: 42.4
     discoverability: 66.7
-    operational_transparency: 28.9
-  previous_composite: 44.6
+    operational_transparency: 33.3
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
     contracts:
@@ -549,8 +544,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -559,15 +554,15 @@ score:
 screenshot: https://apis.io/screenshots/crewai-cloud/crewai-cloud-2026-06-20T175231.png
 security:
 - kind: authentication
-  name: Crewai Cloud Authentication
+  name: CrewAI Cloud Authentication
   slug: crewai-cloud-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Crewai Cloud Domain Security
+  name: CrewAI Cloud Domain Security
   slug: crewai-cloud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Crewai Cloud Vulnerability Disclosure
+  name: CrewAI Cloud Vulnerability Disclosure
   slug: crewai-cloud-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: crewai-cloud
@@ -580,7 +575,7 @@ tags:
 - Managed Agents
 - Automation
 - Observability
-- Human-in-the-Loop
+- Human-in-the-loop
 - A2A
 website: https://www.crewai.com
 ---

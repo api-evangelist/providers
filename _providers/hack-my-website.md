@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Automated website security scanner. Only an agent-native surface (llms.txt) is publicly declared; no conventional API contract (OpenAPI/GraphQL/AsyncAPI/gRPC/SOAP) is published. The app''s own backend '
@@ -87,6 +91,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/hack-my-website-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/hack-my-website/terms/hack-my-website-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hack-my-website-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hack-my-website/privacy/hack-my-website-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hack-my-website-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hack-my-website/eligibility/hack-my-website-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hack-my-website-eligibility.yml
 coverage:
   checked: '2026-09-18'
   detail: Hack My Website (by Aivi Labs) ships an end-user SaaS security scanner in early-access/waitlist; its only public API path (/api) is a private, robots-disallowed app backend that serves no OpenAPI, and no developer portal, SDK, webhooks or machine-readable contract is published anywhere.
@@ -109,17 +128,28 @@ network: true
 overview: 'Hack My Website is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Application Security, Web Security, Vulnerability Scanning, DAST, and SAST.
 
 
-  Hack My Website''s developer surface includes documentation, signup flow, support, pricing, and 6 more developer resources.'
+  Hack My Website''s developer surface includes documentation, signup flow, support, pricing, and 9 more developer resources.'
 plans:
 - name: Hack My Website Plans Pricing
   plan_count: 4
   slug: hack-my-website-plans-pricing
-random_paper: 18
+random_paper: 0
 score:
   band: emerging
-  composite: 24.0
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 23.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.3
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
@@ -127,21 +157,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 24.0
+  previous_composite: 22.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

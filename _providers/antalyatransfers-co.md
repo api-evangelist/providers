@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,26 +40,29 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 0
   human_in_the_loop: 0
-  name: Antalyatransfers Co Agentic Access
+  name: AntalyaTransfers.co Agentic Access
   operation_count: 5
   slug: antalyatransfers-co-agentic-access
-  summary_line: 5 operations · 1 acting
+  summary_line: 5 operations
 api_count: 1
 apis:
 - baseURL: https://api.antalyatransfers.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The Fx API from AntalyaTransfers.co — 1 operation(s) for fx.
   name: AntalyaTransfers.co Fx API
   slug: antalyatransfers-co-fx-api
 - baseURL: https://api.antalyatransfers.co
   baseurl_source: declared
+  conformant_ops: 2
   description: The Locations API from AntalyaTransfers.co — 2 operation(s) for locations.
   name: AntalyaTransfers.co Locations API
   slug: antalyatransfers-co-locations-api
@@ -67,6 +73,7 @@ apis:
   slug: antalyatransfers-co-pricing-api
 - baseURL: https://api.antalyatransfers.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The Status API from AntalyaTransfers.co — 1 operation(s) for status.
   name: AntalyaTransfers.co Status API
   slug: antalyatransfers-co-status-api
@@ -175,6 +182,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://antalyatransfers.co/en/privacy
+- group: commercial
+  href: https://artifacts.apis.io/antalyatransfers-co/terms/antalyatransfers-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/antalyatransfers-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/antalyatransfers-co/privacy/antalyatransfers-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/antalyatransfers-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/antalyatransfers-co/eligibility/antalyatransfers-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/antalyatransfers-co-eligibility.yml
 created: '2026-11-01'
 description: AntalyaTransfers.co is an online booking platform for private airport, hotel and medical transfers in Antalya, Turkey. Operated by Dmitry Kulish, an individual entrepreneur in Georgia, the service offers fixed-price rides in over 20 languages, flight tracking, 24/7 WhatsApp support, and coverage across Antalya and nearby resort areas such as Belek, Side, Alanya, Kemer, Kaş, Lara Beach and Konyaaltı. Customers can book via voice or text, pay the driver on arrival, and choose from a fleet of vetted drivers. The platform also provides a blog with travel guides and a 2026 price list.
 image: https://antalyatransfers.co/og-image.jpg
@@ -199,21 +221,21 @@ modified: '2026-11-01'
 name: AntalyaTransfers.co
 nav: Providers
 network: true
-overview: 'AntalyaTransfers.co publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Fx API, Locations API, Pricing API, and 1 more. Tagged areas include Transportation, Travel, Booking, Turkey, and Taxi.
+overview: 'AntalyaTransfers.co publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Fx API, Locations API, Pricing API, and 1 more. Tagged areas include Transportation, Travel, Booking, Turkey, and Taxi.
 
 
   The AntalyaTransfers.co catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AntalyaTransfers.co''s developer surface includes getting-started guide, pricing, engineering blog, support, and 18 more developer resources.'
+  AntalyaTransfers.co''s developer surface includes getting-started guide, pricing, engineering blog, support, and 21 more developer resources.'
 plans:
-- name: Antalyatransfers Co Plans Pricing
+- name: AntalyaTransfers.co Plans Pricing
   plan_count: 0
   slug: antalyatransfers-co-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Antalyatransfers Co Rate Limits
+  name: AntalyaTransfers.co Rate Limits
   slug: antalyatransfers-co-rate-limits
 rules:
 - authorship: generated
@@ -229,27 +251,44 @@ rules:
     warn: 1
   slug: antalyatransfers-co-rules
 scopes:
-- name: Antalyatransfers Co Scopes
+- name: AntalyaTransfers.co Scopes
   scope_count: 0
   slug: antalyatransfers-co-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 31.6
+  band: developing
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.46
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 55.1
-    developer_ergonomics: 20.7
-    discoverability: 65.0
+    contract_quality: 62.7
+    developer_ergonomics: 35.0
+    discoverability: 85.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -259,7 +298,13 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 38.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -275,21 +320,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Antalyatransfers Co Authentication
+  name: AntalyaTransfers.co Authentication
   slug: antalyatransfers-co-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Antalyatransfers Co Domain Security
+  name: AntalyaTransfers.co Domain Security
   slug: antalyatransfers-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

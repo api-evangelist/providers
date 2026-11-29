@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: OpenAI-compatible LLM gateway exposing 90+ models from OpenAI, Anthropic, Google, DeepSeek, Mistral, xAI, Moonshot, Alibaba (Qwen), Cohere, and Perplexity behind a single base URL (`https://gateway.gl
@@ -208,6 +212,31 @@ common:
   title: ''
   type: Plans
   url: https://glama.ai/pricing
+- group: commercial
+  href: https://artifacts.apis.io/glama-ai/terms/glama-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/glama-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/glama-ai/privacy/glama-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/glama-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/glama-ai/eligibility/glama-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/glama-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/glama-ai/ai-preferences/glama-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/glama-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/glama-ai/data-license/glama-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/glama-ai-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Glama is an all-in-one AI workspace combining an MCP server marketplace and registry, a managed MCP gateway, one-click MCP server hosting, an OpenAI-compatible LLM gateway routing 90+ models across OpenAI, Anthropic, Google, DeepSeek, Mistral, xAI and other providers, and Glama Chat with built-in projects, memory, web tools, and automations. The Glama MCP Registry indexes 23,000+ MCP servers, 4,000+ managed connectors, and 169,000+ tools across 86 categories, and Glama positions itself as a superset of the official MCP Registry, with maintainer verification, continuous rebuilds, and capability-level quality scoring. The Glama MCP Gateway fronts every hosted, remote, or custom MCP server behind a per-user endpoint with full JSON-RPC logging, per-tool access control, managed OAuth 2.1, and audit log export. The Glama AI Gateway is OpenAI-compatible at `https://gateway.glama.ai/v1` and provides prompt caching, load balancing, fallbacks, reasoning effort levels, web search and fetch
   tools, real-time cost analytics, and consolidated billing with no markup.
@@ -242,13 +271,24 @@ network: true
 overview: 'Glama is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, MCP, LLM Gateway, MCP Gateway, and MCP Marketplace.
 
 
-  Glama''s developer surface includes developer portal, documentation, getting-started guide, pricing, engineering blog, changelog, support, and 29 more developer resources.'
-random_paper: 17
+  Glama''s developer surface includes developer portal, documentation, getting-started guide, pricing, engineering blog, changelog, support, and 34 more developer resources.'
+random_paper: 7
 score:
   band: thin
-  composite: 29.7
+  composite: 31.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 31.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.34
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -256,21 +296,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 62.5
-    operational_transparency: 44.7
-  previous_composite: 29.7
+    operational_transparency: 47.6
+  previous_composite: 31.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -279,7 +320,7 @@ score:
 screenshot: https://apis.io/screenshots/glama-ai/glama-ai-2026-06-20T181858.png
 security:
 - kind: domain-security
-  name: Glama Ai Domain Security
+  name: Glama Domain Security
   slug: glama-ai-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: glama-ai

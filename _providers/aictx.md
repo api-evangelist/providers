@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the aiCTX (now SynSense) website at www.synsense.ai: the route index of the site''s content management system, catalogued as one site surface rather than as s'
@@ -184,6 +188,16 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/aictx-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/aictx/terms/aictx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aictx-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/aictx/data-license/aictx-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aictx-data-license.yml
 created: '2026-09-14'
 description: 'aiCTX AG — renamed SynSense AG in May 2020 — is a neuromorphic computing company founded in Zurich in 2017 out of the Institute of Neuroinformatics at the University of Zurich and ETH Zurich. It designs ultra-low-power mixed-signal neuromorphic processors and smart sensors for always-on, sub-milliwatt edge inference: the Speck and DYNAP-CNN event-driven vision SoCs, the Xylo family for audio and IMU signal processing, and the DVS, Rigi and AEVEON sensor series. Its developer surface is a stack of open-source Python libraries rather than a product web API — Samna (the device interface and runtime), Rockpool (spiking network training and deployment) and Sinabs (PyTorch spiking CNNs) — backed by a developer community, forum, and firmware and datasheet download hub at synsense.ai. The one HTTP API the company serves publicly is the anonymous, read-only WordPress REST content API behind that corporate site, which exposes its products, partners, offices, awards, open roles and news
   as machine-readable JSON.'
@@ -196,21 +210,32 @@ network: true
 overview: 'aiCTX (now SynSense) publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Neuromorphic Computing, Artificial Intelligence, Semiconductors, and Edge Computing.
 
 
-  aiCTX (now SynSense)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 23 more developer resources.'
+  aiCTX (now SynSense)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 25 more developer resources.'
 plans:
-- name: Aictx Plans Pricing
+- name: aiCTX (now SynSense) Plans Pricing
   plan_count: 0
   slug: aictx-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Aictx Rate Limits
+  name: aiCTX (now SynSense) Rate Limits
   slug: aictx-rate-limits
 score:
   band: thin
-  composite: 30.2
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 30.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.71
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -218,13 +243,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 66.1
     discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 30.2
+    operational_transparency: 19.0
+  previous_composite: 30.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -234,9 +259,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -245,11 +270,11 @@ score:
 screenshot: https://apis.io/screenshots/aictx/aictx-2026-10-11T093244.png
 security:
 - kind: authentication
-  name: Aictx Authentication
+  name: aiCTX (now SynSense) Authentication
   slug: aictx-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Aictx Domain Security
+  name: aiCTX (now SynSense) Domain Security
   slug: aictx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

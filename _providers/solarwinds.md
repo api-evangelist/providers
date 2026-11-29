@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Solarwinds Agentic Access
+  name: SolarWinds Agentic Access
   operation_count: 46
   slug: solarwinds-agentic-access
   summary_line: 46 operations · 16 acting
@@ -73,121 +77,307 @@ apis:
   baseurl_source: declared
   description: Account information and management
   name: SolarWinds Account API
+  phrasing_intents:
+  - id: getAccountInfo
+    intent: Get my Loggly account information
+    question: Which customer token and active users does my Loggly account have?
+  phrasing_ops: 1
   slug: solarwinds-account-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Manage hardware and software assets
   name: SolarWinds Assets API
+  phrasing_intents:
+  - id: listAssets
+    intent: List hardware assets in the CMDB
+    question: Which hardware devices are tracked in our CMDB?
+  phrasing_ops: 1
   slug: solarwinds-assets-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Manage categories for incidents and requests
   name: SolarWinds Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List incident and request categories
+    question: What categories are available for incidents and service requests?
+  phrasing_ops: 1
   slug: solarwinds-categories-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Manage change requests
   name: SolarWinds Changes API
+  phrasing_intents:
+  - id: listChanges
+    intent: List change requests
+    question: What change requests have been logged in Service Desk?
+  phrasing_ops: 1
   slug: solarwinds-changes-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Manage uptime and transaction checks
   name: SolarWinds Checks API
+  phrasing_intents:
+  - id: listChecks
+    intent: List uptime and performance checks
+    question: Which uptime and performance checks are configured in my Pingdom account?
+  - id: createCheck
+    intent: Create a new uptime or performance check
+    question: How do I set up a new uptime check for a website?
+  - id: getCheck
+    intent: Get a check's configuration and status
+    question: What host and resolution does a specific check use?
+  - id: updateCheck
+    intent: Update an existing check
+    question: How do I change the host a check monitors?
+  - id: deleteCheck
+    intent: Delete a check and its data
+    question: How do I permanently remove a check I no longer monitor?
+  phrasing_ops: 5
   slug: solarwinds-checks-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Manage alert contacts
   name: SolarWinds Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List alert contacts
+    question: Which alert contacts are configured in my Pingdom account?
+  phrasing_ops: 1
   slug: solarwinds-contacts-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Create, read, update, and delete operations on SWIS entities
   name: SolarWinds CRUD API
+  phrasing_intents:
+  - id: createEntity
+    intent: Create a new entity in SWIS
+    question: How do I add a new device or application to Orion through SWIS?
+  - id: readEntity
+    intent: Read a SWIS entity
+    question: How do I get the properties of a monitored entity by its SWIS URI?
+  - id: updateEntity
+    intent: Update a SWIS entity
+    question: How do I change the properties of an existing Orion entity?
+  - id: deleteEntity
+    intent: Delete a SWIS entity
+    question: How do I remove a device or application from Orion?
+  phrasing_ops: 4
   slug: solarwinds-crud-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Search and retrieve log events
   name: SolarWinds Events API
+  phrasing_intents:
+  - id: searchEvents
+    intent: Search log events
+    question: How do I search Papertrail logs for a keyword?
+  phrasing_ops: 1
   slug: solarwinds-events-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Manage system groups
   name: SolarWinds Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List log groups
+    question: Which log groups are configured in my Papertrail account?
+  - id: getGroup
+    intent: Get a log group
+    question: How do I see which systems are in a particular log group?
+  phrasing_ops: 2
   slug: solarwinds-groups-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Manage IT incidents
   name: SolarWinds Incidents API
+  phrasing_intents:
+  - id: listIncidents
+    intent: List incidents
+    question: What incidents are open in our service desk?
+  - id: createIncident
+    intent: Create an incident
+    question: How do I log a new incident in Service Desk?
+  - id: getIncident
+    intent: Get an incident
+    question: What details are recorded on a specific incident?
+  - id: updateIncident
+    intent: Update an incident
+    question: Can I change the status or assignee of an existing incident?
+  - id: deleteIncident
+    intent: Delete an incident
+    question: How do I permanently remove an incident?
+  phrasing_ops: 5
   slug: solarwinds-incidents-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Invoke verbs (methods) on SWIS entities
   name: SolarWinds Invoke API
+  phrasing_intents:
+  - id: invokeVerb
+    intent: Invoke a verb on an Orion entity type
+    question: How do I unmanage a node with a SWQL verb?
+  phrasing_ops: 1
   slug: solarwinds-invoke-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Manage maintenance windows
   name: SolarWinds Maintenance API
+  phrasing_intents:
+  - id: listMaintenanceWindows
+    intent: List maintenance windows
+    question: Which maintenance windows are configured in my account?
+  phrasing_ops: 1
   slug: solarwinds-maintenance-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: List available probe servers
   name: SolarWinds ProbeServers API
+  phrasing_intents:
+  - id: listProbes
+    intent: List Pingdom probe servers
+    question: Which locations do Pingdom probes cover?
+  phrasing_ops: 1
   slug: solarwinds-probeservers-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Manage problem records
   name: SolarWinds Problems API
+  phrasing_intents:
+  - id: listProblems
+    intent: List problems
+    question: What problems are recorded in Service Desk?
+  phrasing_ops: 1
   slug: solarwinds-problems-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Execute SWQL queries against the SolarWinds Information Service
   name: SolarWinds Query API
+  phrasing_intents:
+  - id: querySwis
+    intent: Run a SWQL query via GET
+    question: How do I run a SWQL query against Orion through a GET request?
+  - id: querySwisPost
+    intent: Run a SWQL query via POST
+    question: How do I run a long SWQL query that exceeds URL length limits?
+  phrasing_ops: 2
   slug: solarwinds-query-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Retrieve check results and performance data
   name: SolarWinds Results API
+  phrasing_intents:
+  - id: getResults
+    intent: Get raw results for a check
+    question: Can I pull the raw test results for a check over a time range?
+  phrasing_ops: 1
   slug: solarwinds-results-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Search and retrieve log events
   name: SolarWinds Search API
+  phrasing_intents:
+  - id: searchEvents
+    intent: Start a log search
+    question: How do I search log events for a keyword?
+  - id: getEvents
+    intent: Retrieve events for a saved search
+    question: How do I fetch the events from a search I saved earlier?
+  - id: iterateEvents
+    intent: Page through a large search result set
+    question: How do I fetch the next page of a big log search?
+  phrasing_ops: 3
   slug: solarwinds-search-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Retrieve performance and outage summaries
   name: SolarWinds Summary API
+  phrasing_intents:
+  - id: getSummaryAverage
+    intent: Get a check's average response time
+    question: What is the average response time for a check over a period?
+  - id: getSummaryOutage
+    intent: List outage periods for a check
+    question: When did a check go down over a period?
+  phrasing_ops: 2
   slug: solarwinds-summary-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Manage log-sending systems
   name: SolarWinds Systems API
+  phrasing_intents:
+  - id: listSystems
+    intent: List log sender systems
+    question: Which systems are sending logs to Papertrail in my account?
+  - id: registerSystem
+    intent: Register a new log sender system
+    question: How do I add a new server as a log sender?
+  - id: getSystem
+    intent: Get a log sender system's details
+    question: What are the details of one log sender system?
+  - id: updateSystem
+    intent: Update a log sender system's configuration
+    question: How do I change the configuration of an existing log sender?
+  - id: deleteSystem
+    intent: Remove a log sender system
+    question: How do I stop a system from sending logs by removing it?
+  phrasing_ops: 5
   slug: solarwinds-systems-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Manage alert teams
   name: SolarWinds Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List alert teams
+    question: Which alert teams are set up in my account?
+  phrasing_ops: 1
   slug: solarwinds-teams-api
 - baseURL: https://{orion-server}:17778/SolarWinds/InformationService/v3
   baseurl_source: declared
   description: Manage user accounts
   name: SolarWinds Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List all users in the account
+    question: Who are all the users in my account?
+  phrasing_ops: 1
   slug: solarwinds-users-api
 - baseURL: https://{dpa-server}:8124/iwc/api
   baseurl_source: declared
   description: Perform bulk create, update, and delete operations
   name: SolarWinds Bulk Operations API
+  phrasing_intents:
+  - id: bulkDelete
+    intent: Delete several monitored entities at once
+    question: Can I remove several Orion entities in one call?
+  - id: bulkUpdate
+    intent: Update properties on many entities at once
+    question: Can I change the same property on many Orion entities in one request?
+  phrasing_ops: 2
   slug: solarwinds-bulk-operations-api
 - baseURL: https://{dpa-server}:8124/iwc/api
   baseurl_source: declared
   description: Manage saved searches
   name: SolarWinds Saved Searches API
+  phrasing_intents:
+  - id: listSavedSearches
+    intent: List saved log searches
+    question: Which saved searches are configured in my Papertrail account?
+  phrasing_ops: 1
   slug: solarwinds-saved-searches-api
 - baseURL: https://{dpa-server}:8124/iwc/api
   baseurl_source: declared
   description: Manage service requests
   name: SolarWinds Service Requests API
+  phrasing_intents:
+  - id: listServiceRequests
+    intent: List service requests
+    question: What service requests have been logged in Service Desk?
+  - id: createServiceRequest
+    intent: Create a service request
+    question: How do I log a new service request?
+  phrasing_ops: 2
   slug: solarwinds-service-requests-api
 artifact_total: 363
 collections:
@@ -569,257 +759,282 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/solarwinds/gns3-skills
+- group: commercial
+  href: https://artifacts.apis.io/solarwinds/terms/solarwinds-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/solarwinds-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/solarwinds/privacy/solarwinds-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/solarwinds-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/solarwinds/compliance/solarwinds-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/solarwinds-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/solarwinds/eligibility/solarwinds-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/solarwinds-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/solarwinds/data-license/solarwinds-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/solarwinds-data-license.yml
 created: '2024-01-15'
 description: SolarWinds provides a comprehensive suite of APIs enabling programmatic access to its IT infrastructure management, monitoring, and observability solutions. These APIs cover database performance analysis, network performance monitoring, web help desk, IP address management, network configuration management, server and application monitoring, and more, allowing customers to integrate SolarWinds capabilities into their own tools and workflows.
 examples:
 - key_count: 6
-  name: Solarwinds Bulkdelete Example
+  name: SolarWinds Bulkdelete Example
   slug: solarwinds-bulkdelete-example
 - key_count: 6
-  name: Solarwinds Bulkupdate Example
+  name: SolarWinds Bulkupdate Example
   slug: solarwinds-bulkupdate-example
 - key_count: 6
-  name: Solarwinds Createcheck Example
+  name: SolarWinds Createcheck Example
   slug: solarwinds-createcheck-example
 - key_count: 6
-  name: Solarwinds Createentity Example
+  name: SolarWinds Createentity Example
   slug: solarwinds-createentity-example
 - key_count: 6
-  name: Solarwinds Createincident Example
+  name: SolarWinds Createincident Example
   slug: solarwinds-createincident-example
 - key_count: 6
-  name: Solarwinds Createservicerequest Example
+  name: SolarWinds Createservicerequest Example
   slug: solarwinds-createservicerequest-example
 - key_count: 6
-  name: Solarwinds Getaccountinfo Example
+  name: SolarWinds Getaccountinfo Example
   slug: solarwinds-getaccountinfo-example
 - key_count: 6
-  name: Solarwinds Getcheck Example
+  name: SolarWinds Getcheck Example
   slug: solarwinds-getcheck-example
 - key_count: 6
-  name: Solarwinds Getevents Example
+  name: SolarWinds Getevents Example
   slug: solarwinds-getevents-example
 - key_count: 6
-  name: Solarwinds Getgroup Example
+  name: SolarWinds Getgroup Example
   slug: solarwinds-getgroup-example
 - key_count: 6
-  name: Solarwinds Getincident Example
+  name: SolarWinds Getincident Example
   slug: solarwinds-getincident-example
 - key_count: 6
-  name: Solarwinds Getresults Example
+  name: SolarWinds Getresults Example
   slug: solarwinds-getresults-example
 - key_count: 6
-  name: Solarwinds Getsummaryaverage Example
+  name: SolarWinds Getsummaryaverage Example
   slug: solarwinds-getsummaryaverage-example
 - key_count: 6
-  name: Solarwinds Getsummaryoutage Example
+  name: SolarWinds Getsummaryoutage Example
   slug: solarwinds-getsummaryoutage-example
 - key_count: 6
-  name: Solarwinds Getsystem Example
+  name: SolarWinds Getsystem Example
   slug: solarwinds-getsystem-example
 - key_count: 6
-  name: Solarwinds Invokeverb Example
+  name: SolarWinds Invokeverb Example
   slug: solarwinds-invokeverb-example
 - key_count: 6
-  name: Solarwinds Iterateevents Example
+  name: SolarWinds Iterateevents Example
   slug: solarwinds-iterateevents-example
 - key_count: 6
-  name: Solarwinds Listassets Example
+  name: SolarWinds Listassets Example
   slug: solarwinds-listassets-example
 - key_count: 6
-  name: Solarwinds Listcategories Example
+  name: SolarWinds Listcategories Example
   slug: solarwinds-listcategories-example
 - key_count: 6
-  name: Solarwinds Listchanges Example
+  name: SolarWinds Listchanges Example
   slug: solarwinds-listchanges-example
 - key_count: 6
-  name: Solarwinds Listchecks Example
+  name: SolarWinds Listchecks Example
   slug: solarwinds-listchecks-example
 - key_count: 6
-  name: Solarwinds Listcontacts Example
+  name: SolarWinds Listcontacts Example
   slug: solarwinds-listcontacts-example
 - key_count: 6
-  name: Solarwinds Listgroups Example
+  name: SolarWinds Listgroups Example
   slug: solarwinds-listgroups-example
 - key_count: 6
-  name: Solarwinds Listincidents Example
+  name: SolarWinds Listincidents Example
   slug: solarwinds-listincidents-example
 - key_count: 6
-  name: Solarwinds Listmaintenancewindows Example
+  name: SolarWinds Listmaintenancewindows Example
   slug: solarwinds-listmaintenancewindows-example
 - key_count: 6
-  name: Solarwinds Listprobes Example
+  name: SolarWinds Listprobes Example
   slug: solarwinds-listprobes-example
 - key_count: 6
-  name: Solarwinds Listproblems Example
+  name: SolarWinds Listproblems Example
   slug: solarwinds-listproblems-example
 - key_count: 6
-  name: Solarwinds Listsavedsearches Example
+  name: SolarWinds Listsavedsearches Example
   slug: solarwinds-listsavedsearches-example
 - key_count: 6
-  name: Solarwinds Listservicerequests Example
+  name: SolarWinds Listservicerequests Example
   slug: solarwinds-listservicerequests-example
 - key_count: 6
-  name: Solarwinds Listsystems Example
+  name: SolarWinds Listsystems Example
   slug: solarwinds-listsystems-example
 - key_count: 6
-  name: Solarwinds Listteams Example
+  name: SolarWinds Listteams Example
   slug: solarwinds-listteams-example
 - key_count: 6
-  name: Solarwinds Listusers Example
+  name: SolarWinds Listusers Example
   slug: solarwinds-listusers-example
 - key_count: 5
-  name: Solarwinds Loggly Account Info Example
+  name: SolarWinds Loggly Account Info Example
   slug: solarwinds-loggly-account-info-example
 - key_count: 3
-  name: Solarwinds Loggly Events Response Example
+  name: SolarWinds Loggly Events Response Example
   slug: solarwinds-loggly-events-response-example
 - key_count: 2
-  name: Solarwinds Loggly Iterate Response Example
+  name: SolarWinds Loggly Iterate Response Example
   slug: solarwinds-loggly-iterate-response-example
 - key_count: 6
-  name: Solarwinds Loggly Log Event Example
+  name: SolarWinds Loggly Log Event Example
   slug: solarwinds-loggly-log-event-example
 - key_count: 1
-  name: Solarwinds Loggly Search Response Example
+  name: SolarWinds Loggly Search Response Example
   slug: solarwinds-loggly-search-response-example
 - key_count: 1
-  name: Solarwinds Orion Bulk Delete Request Example
+  name: SolarWinds Orion Bulk Delete Request Example
   slug: solarwinds-orion-bulk-delete-request-example
 - key_count: 2
-  name: Solarwinds Orion Bulk Update Request Example
+  name: SolarWinds Orion Bulk Update Request Example
   slug: solarwinds-orion-bulk-update-request-example
 - key_count: 2
-  name: Solarwinds Orion Query Request Example
+  name: SolarWinds Orion Query Request Example
   slug: solarwinds-orion-query-request-example
 - key_count: 1
-  name: Solarwinds Orion Query Result Example
+  name: SolarWinds Orion Query Result Example
   slug: solarwinds-orion-query-result-example
 - key_count: 12
-  name: Solarwinds Papertrail Event Example
+  name: SolarWinds Papertrail Event Example
   slug: solarwinds-papertrail-event-example
 - key_count: 5
-  name: Solarwinds Papertrail Event Search Result Example
+  name: SolarWinds Papertrail Event Search Result Example
   slug: solarwinds-papertrail-event-search-result-example
 - key_count: 4
-  name: Solarwinds Papertrail Group Example
+  name: SolarWinds Papertrail Group Example
   slug: solarwinds-papertrail-group-example
 - key_count: 3
-  name: Solarwinds Papertrail Saved Search Example
+  name: SolarWinds Papertrail Saved Search Example
   slug: solarwinds-papertrail-saved-search-example
 - key_count: 1
-  name: Solarwinds Papertrail System Create Example
+  name: SolarWinds Papertrail System Create Example
   slug: solarwinds-papertrail-system-create-example
 - key_count: 7
-  name: Solarwinds Papertrail System Example
+  name: SolarWinds Papertrail System Example
   slug: solarwinds-papertrail-system-example
 - key_count: 1
-  name: Solarwinds Papertrail System Update Example
+  name: SolarWinds Papertrail System Update Example
   slug: solarwinds-papertrail-system-update-example
 - key_count: 3
-  name: Solarwinds Papertrail User Example
+  name: SolarWinds Papertrail User Example
   slug: solarwinds-papertrail-user-example
 - key_count: 6
-  name: Solarwinds Pingdom Check Create Example
+  name: SolarWinds Pingdom Check Create Example
   slug: solarwinds-pingdom-check-create-example
 - key_count: 1
-  name: Solarwinds Pingdom Check Detail Example
+  name: SolarWinds Pingdom Check Detail Example
   slug: solarwinds-pingdom-check-detail-example
 - key_count: 10
-  name: Solarwinds Pingdom Check Example
+  name: SolarWinds Pingdom Check Example
   slug: solarwinds-pingdom-check-example
 - key_count: 2
-  name: Solarwinds Pingdom Check List Example
+  name: SolarWinds Pingdom Check List Example
   slug: solarwinds-pingdom-check-list-example
 - key_count: 4
-  name: Solarwinds Pingdom Check Update Example
+  name: SolarWinds Pingdom Check Update Example
   slug: solarwinds-pingdom-check-update-example
 - key_count: 1
-  name: Solarwinds Pingdom Contact List Example
+  name: SolarWinds Pingdom Contact List Example
   slug: solarwinds-pingdom-contact-list-example
 - key_count: 1
-  name: Solarwinds Pingdom Maintenance List Example
+  name: SolarWinds Pingdom Maintenance List Example
   slug: solarwinds-pingdom-maintenance-list-example
 - key_count: 1
-  name: Solarwinds Pingdom Probe List Example
+  name: SolarWinds Pingdom Probe List Example
   slug: solarwinds-pingdom-probe-list-example
 - key_count: 6
-  name: Solarwinds Pingdom Result Example
+  name: SolarWinds Pingdom Result Example
   slug: solarwinds-pingdom-result-example
 - key_count: 1
-  name: Solarwinds Pingdom Result List Example
+  name: SolarWinds Pingdom Result List Example
   slug: solarwinds-pingdom-result-list-example
 - key_count: 1
-  name: Solarwinds Pingdom Summary Average Example
+  name: SolarWinds Pingdom Summary Average Example
   slug: solarwinds-pingdom-summary-average-example
 - key_count: 1
-  name: Solarwinds Pingdom Summary Outage Example
+  name: SolarWinds Pingdom Summary Outage Example
   slug: solarwinds-pingdom-summary-outage-example
 - key_count: 1
-  name: Solarwinds Pingdom Team List Example
+  name: SolarWinds Pingdom Team List Example
   slug: solarwinds-pingdom-team-list-example
 - key_count: 6
-  name: Solarwinds Queryswis Example
+  name: SolarWinds Queryswis Example
   slug: solarwinds-queryswis-example
 - key_count: 6
-  name: Solarwinds Queryswispost Example
+  name: SolarWinds Queryswispost Example
   slug: solarwinds-queryswispost-example
 - key_count: 6
-  name: Solarwinds Readentity Example
+  name: SolarWinds Readentity Example
   slug: solarwinds-readentity-example
 - key_count: 6
-  name: Solarwinds Registersystem Example
+  name: SolarWinds Registersystem Example
   slug: solarwinds-registersystem-example
 - key_count: 6
-  name: Solarwinds Searchevents Example
+  name: SolarWinds Searchevents Example
   slug: solarwinds-searchevents-example
 - key_count: 6
-  name: Solarwinds Service Desk Asset Example
+  name: SolarWinds Service Desk Asset Example
   slug: solarwinds-service-desk-asset-example
 - key_count: 3
-  name: Solarwinds Service Desk Category Example
+  name: SolarWinds Service Desk Category Example
   slug: solarwinds-service-desk-category-example
 - key_count: 2
-  name: Solarwinds Service Desk Category Ref Example
+  name: SolarWinds Service Desk Category Ref Example
   slug: solarwinds-service-desk-category-ref-example
 - key_count: 8
-  name: Solarwinds Service Desk Change Example
+  name: SolarWinds Service Desk Change Example
   slug: solarwinds-service-desk-change-example
 - key_count: 1
-  name: Solarwinds Service Desk Incident Create Example
+  name: SolarWinds Service Desk Incident Create Example
   slug: solarwinds-service-desk-incident-create-example
 - key_count: 8
-  name: Solarwinds Service Desk Incident Example
+  name: SolarWinds Service Desk Incident Example
   slug: solarwinds-service-desk-incident-example
 - key_count: 1
-  name: Solarwinds Service Desk Incident Update Example
+  name: SolarWinds Service Desk Incident Update Example
   slug: solarwinds-service-desk-incident-update-example
 - key_count: 7
-  name: Solarwinds Service Desk Problem Example
+  name: SolarWinds Service Desk Problem Example
   slug: solarwinds-service-desk-problem-example
 - key_count: 1
-  name: Solarwinds Service Desk Service Request Create Example
+  name: SolarWinds Service Desk Service Request Create Example
   slug: solarwinds-service-desk-service-request-create-example
 - key_count: 7
-  name: Solarwinds Service Desk Service Request Example
+  name: SolarWinds Service Desk Service Request Example
   slug: solarwinds-service-desk-service-request-example
 - key_count: 5
-  name: Solarwinds Service Desk User Example
+  name: SolarWinds Service Desk User Example
   slug: solarwinds-service-desk-user-example
 - key_count: 3
-  name: Solarwinds Service Desk User Ref Example
+  name: SolarWinds Service Desk User Ref Example
   slug: solarwinds-service-desk-user-ref-example
 - key_count: 6
-  name: Solarwinds Updatecheck Example
+  name: SolarWinds Updatecheck Example
   slug: solarwinds-updatecheck-example
 - key_count: 6
-  name: Solarwinds Updateentity Example
+  name: SolarWinds Updateentity Example
   slug: solarwinds-updateentity-example
 - key_count: 6
-  name: Solarwinds Updateincident Example
+  name: SolarWinds Updateincident Example
   slug: solarwinds-updateincident-example
 - key_count: 6
-  name: Solarwinds Updatesystem Example
+  name: SolarWinds Updatesystem Example
   slug: solarwinds-updatesystem-example
 features:
 - Network Device Monitoring via SWIS/SWQL
@@ -833,7 +1048,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Solarwinds Finops
+  name: SolarWinds Finops
   primary_unit: node
   service_category: ''
   slug: solarwinds-finops
@@ -1186,133 +1401,133 @@ json_schemas:
   property_count: 3
   slug: solarwinds-userref
 json_structures:
-- name: Solarwinds Loggly Account Info Structure
+- name: SolarWinds Loggly Account Info Structure
   property_count: 5
   slug: solarwinds-loggly-account-info-structure
-- name: Solarwinds Loggly Events Response Structure
+- name: SolarWinds Loggly Events Response Structure
   property_count: 3
   slug: solarwinds-loggly-events-response-structure
-- name: Solarwinds Loggly Iterate Response Structure
+- name: SolarWinds Loggly Iterate Response Structure
   property_count: 2
   slug: solarwinds-loggly-iterate-response-structure
-- name: Solarwinds Loggly Log Event Structure
+- name: SolarWinds Loggly Log Event Structure
   property_count: 6
   slug: solarwinds-loggly-log-event-structure
-- name: Solarwinds Loggly Search Response Structure
+- name: SolarWinds Loggly Search Response Structure
   property_count: 1
   slug: solarwinds-loggly-search-response-structure
-- name: Solarwinds Orion Bulk Delete Request Structure
+- name: SolarWinds Orion Bulk Delete Request Structure
   property_count: 1
   slug: solarwinds-orion-bulk-delete-request-structure
-- name: Solarwinds Orion Bulk Update Request Structure
+- name: SolarWinds Orion Bulk Update Request Structure
   property_count: 2
   slug: solarwinds-orion-bulk-update-request-structure
-- name: Solarwinds Orion Query Request Structure
+- name: SolarWinds Orion Query Request Structure
   property_count: 2
   slug: solarwinds-orion-query-request-structure
-- name: Solarwinds Orion Query Result Structure
+- name: SolarWinds Orion Query Result Structure
   property_count: 1
   slug: solarwinds-orion-query-result-structure
-- name: Solarwinds Papertrail Event Search Result Structure
+- name: SolarWinds Papertrail Event Search Result Structure
   property_count: 5
   slug: solarwinds-papertrail-event-search-result-structure
-- name: Solarwinds Papertrail Event Structure
+- name: SolarWinds Papertrail Event Structure
   property_count: 12
   slug: solarwinds-papertrail-event-structure
-- name: Solarwinds Papertrail Group Structure
+- name: SolarWinds Papertrail Group Structure
   property_count: 4
   slug: solarwinds-papertrail-group-structure
-- name: Solarwinds Papertrail Saved Search Structure
+- name: SolarWinds Papertrail Saved Search Structure
   property_count: 3
   slug: solarwinds-papertrail-saved-search-structure
-- name: Solarwinds Papertrail System Create Structure
+- name: SolarWinds Papertrail System Create Structure
   property_count: 1
   slug: solarwinds-papertrail-system-create-structure
-- name: Solarwinds Papertrail System Structure
+- name: SolarWinds Papertrail System Structure
   property_count: 7
   slug: solarwinds-papertrail-system-structure
-- name: Solarwinds Papertrail System Update Structure
+- name: SolarWinds Papertrail System Update Structure
   property_count: 1
   slug: solarwinds-papertrail-system-update-structure
-- name: Solarwinds Papertrail User Structure
+- name: SolarWinds Papertrail User Structure
   property_count: 3
   slug: solarwinds-papertrail-user-structure
-- name: Solarwinds Pingdom Check Create Structure
+- name: SolarWinds Pingdom Check Create Structure
   property_count: 6
   slug: solarwinds-pingdom-check-create-structure
-- name: Solarwinds Pingdom Check Detail Structure
+- name: SolarWinds Pingdom Check Detail Structure
   property_count: 1
   slug: solarwinds-pingdom-check-detail-structure
-- name: Solarwinds Pingdom Check List Structure
+- name: SolarWinds Pingdom Check List Structure
   property_count: 2
   slug: solarwinds-pingdom-check-list-structure
-- name: Solarwinds Pingdom Check Structure
+- name: SolarWinds Pingdom Check Structure
   property_count: 10
   slug: solarwinds-pingdom-check-structure
-- name: Solarwinds Pingdom Check Update Structure
+- name: SolarWinds Pingdom Check Update Structure
   property_count: 4
   slug: solarwinds-pingdom-check-update-structure
-- name: Solarwinds Pingdom Contact List Structure
+- name: SolarWinds Pingdom Contact List Structure
   property_count: 1
   slug: solarwinds-pingdom-contact-list-structure
-- name: Solarwinds Pingdom Maintenance List Structure
+- name: SolarWinds Pingdom Maintenance List Structure
   property_count: 1
   slug: solarwinds-pingdom-maintenance-list-structure
-- name: Solarwinds Pingdom Probe List Structure
+- name: SolarWinds Pingdom Probe List Structure
   property_count: 1
   slug: solarwinds-pingdom-probe-list-structure
-- name: Solarwinds Pingdom Result List Structure
+- name: SolarWinds Pingdom Result List Structure
   property_count: 1
   slug: solarwinds-pingdom-result-list-structure
-- name: Solarwinds Pingdom Result Structure
+- name: SolarWinds Pingdom Result Structure
   property_count: 6
   slug: solarwinds-pingdom-result-structure
-- name: Solarwinds Pingdom Summary Average Structure
+- name: SolarWinds Pingdom Summary Average Structure
   property_count: 1
   slug: solarwinds-pingdom-summary-average-structure
-- name: Solarwinds Pingdom Summary Outage Structure
+- name: SolarWinds Pingdom Summary Outage Structure
   property_count: 1
   slug: solarwinds-pingdom-summary-outage-structure
-- name: Solarwinds Pingdom Team List Structure
+- name: SolarWinds Pingdom Team List Structure
   property_count: 1
   slug: solarwinds-pingdom-team-list-structure
-- name: Solarwinds Service Desk Asset Structure
+- name: SolarWinds Service Desk Asset Structure
   property_count: 6
   slug: solarwinds-service-desk-asset-structure
-- name: Solarwinds Service Desk Category Ref Structure
+- name: SolarWinds Service Desk Category Ref Structure
   property_count: 2
   slug: solarwinds-service-desk-category-ref-structure
-- name: Solarwinds Service Desk Category Structure
+- name: SolarWinds Service Desk Category Structure
   property_count: 3
   slug: solarwinds-service-desk-category-structure
-- name: Solarwinds Service Desk Change Structure
+- name: SolarWinds Service Desk Change Structure
   property_count: 8
   slug: solarwinds-service-desk-change-structure
-- name: Solarwinds Service Desk Incident Create Structure
+- name: SolarWinds Service Desk Incident Create Structure
   property_count: 1
   slug: solarwinds-service-desk-incident-create-structure
-- name: Solarwinds Service Desk Incident Structure
+- name: SolarWinds Service Desk Incident Structure
   property_count: 8
   slug: solarwinds-service-desk-incident-structure
-- name: Solarwinds Service Desk Incident Update Structure
+- name: SolarWinds Service Desk Incident Update Structure
   property_count: 1
   slug: solarwinds-service-desk-incident-update-structure
-- name: Solarwinds Service Desk Problem Structure
+- name: SolarWinds Service Desk Problem Structure
   property_count: 7
   slug: solarwinds-service-desk-problem-structure
-- name: Solarwinds Service Desk Service Request Create Structure
+- name: SolarWinds Service Desk Service Request Create Structure
   property_count: 1
   slug: solarwinds-service-desk-service-request-create-structure
-- name: Solarwinds Service Desk Service Request Structure
+- name: SolarWinds Service Desk Service Request Structure
   property_count: 7
   slug: solarwinds-service-desk-service-request-structure
-- name: Solarwinds Service Desk User Ref Structure
+- name: SolarWinds Service Desk User Ref Structure
   property_count: 3
   slug: solarwinds-service-desk-user-ref-structure
-- name: Solarwinds Service Desk User Structure
+- name: SolarWinds Service Desk User Structure
   property_count: 5
   slug: solarwinds-service-desk-user-structure
-- name: Solarwinds Structure
+- name: SolarWinds Structure
   property_count: 0
   slug: solarwinds-structure
 jsonld:
@@ -1345,24 +1560,24 @@ modified: '2026-05-19'
 name: SolarWinds
 nav: Providers
 network: true
-overview: 'SolarWinds publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Assets API, Categories API, and 28 more. Tagged areas include Application Monitoring, Database Monitoring, Infrastructure, IP Address Management, and IT Management.
+overview: 'SolarWinds publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Account API, Assets API, Categories API, and 28 more. Tagged areas include Application Monitoring, Database Monitoring, Infrastructure, IP Address Management, and IT Management.
 
 
   The SolarWinds catalog on APIs.io includes 6 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  SolarWinds'' developer surface includes pricing, changelog, getting-started guide, authentication, developer portal, documentation, support, and 41 more developer resources.'
+  SolarWinds'' developer surface includes pricing, changelog, getting-started guide, authentication, developer portal, documentation, support, and 46 more developer resources.'
 plans:
-- name: Solarwinds Plans Pricing
+- name: SolarWinds Plans Pricing
   plan_count: 18
   slug: solarwinds-plans-pricing
-- name: Solarwinds Price Estimates
+- name: SolarWinds Price Estimates
   plan_count: 0
   slug: solarwinds-price-estimates
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Solarwinds Rate Limits
+  name: SolarWinds Rate Limits
   slug: solarwinds-rate-limits
 rules:
 - authorship: generated
@@ -1401,29 +1616,46 @@ rules:
     warn: 7
   slug: solarwinds-spectral-rules
 score:
-  band: strong
-  composite: 65.5
+  band: exemplar
+  composite: 70.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.44
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 80.0
     catalog_earned_first_party: 12.0
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 66.9
-    developer_ergonomics: 68.5
-    discoverability: 79.5
-    operational_transparency: 36.8
+    contract_quality: 74.8
+    developer_ergonomics: 74.4
+    discoverability: 80.4
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.8
+  previous_composite: 70.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1440,8 +1672,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1449,11 +1681,11 @@ score:
 screenshot: https://apis.io/screenshots/solarwinds/solarwinds-2026-06-20T194153.png
 security:
 - kind: authentication
-  name: Solarwinds Authentication
+  name: SolarWinds Authentication
   slug: solarwinds-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Solarwinds Domain Security
+  name: SolarWinds Domain Security
   slug: solarwinds-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

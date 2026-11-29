@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 17
   human_in_the_loop: 0
-  name: Kpmg Agentic Access
-  operation_count: 6
+  name: KPMG Agentic Access
+  operation_count: 28
   slug: kpmg-agentic-access
-  summary_line: 6 operations
+  summary_line: 28 operations · 17 acting
 api_count: 1
 apis:
 - description: KPMG Origins is the public-facing platform implementing the NSW Integrated Waste Tracking System (IWTS) and is the single discoverable public REST API surface inside the KPMG brand. It exposes two API
@@ -214,7 +218,7 @@ description: 'KPMG is one of the Big Four professional services organizations, o
 finops:
 - has_sources: true
   method: generated
-  name: Kpmg Finops
+  name: KPMG Finops
   primary_unit: ''
   service_category: Professional Services
   slug: kpmg-finops
@@ -230,7 +234,7 @@ modified: '2026-05-23'
 name: KPMG
 nav: Providers
 network: true
-overview: 'KPMG publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Locations API, Organizations API, Product Templates API, and 2 more. Tagged areas include Consulting, Audit, Tax, Legal, and Professional Services.
+overview: 'KPMG publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Locations API, Organizations API, Product Templates API, and 2 more. Tagged areas include Consulting, Audit, Tax, Legal, and Professional Services.
 
 
   The KPMG catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -238,13 +242,13 @@ overview: 'KPMG publishes 5 API contracts indexed on the [APIs.io](https://apis.
 
   KPMG''s developer surface includes authentication, YouTube channel, and 26 more developer resources.'
 plans:
-- name: Kpmg Plans Pricing
+- name: KPMG Plans Pricing
   plan_count: 3
   slug: kpmg-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 2
-  name: Kpmg Rate Limits
+  name: KPMG Rate Limits
   slug: kpmg-rate-limits
 rules:
 - authorship: generated
@@ -261,7 +265,24 @@ rules:
   slug: kpmg-rules
 score:
   band: thin
-  composite: 32.7
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.97
   coverage:
     artifact_dirs: 18
     catalog_earned: 54.5
@@ -269,15 +290,15 @@ score:
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 48.7
+    contract_quality: 53.5
     developer_ergonomics: 26.2
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 32.1
+    operational_transparency: 19.0
+  previous_composite: 32.0
   provenance:
     agentic_access: derived
     contracts:
@@ -290,9 +311,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -300,11 +321,11 @@ score:
 screenshot: https://apis.io/screenshots/kpmg/kpmg-2026-06-20T184147.png
 security:
 - kind: authentication
-  name: Kpmg Authentication
+  name: KPMG Authentication
   slug: kpmg-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Kpmg Domain Security
+  name: KPMG Domain Security
   slug: kpmg-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: kpmg

@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - baseURL: https://api.eu.corti.app/v2
@@ -249,6 +253,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/corti-ambient-documentation.md
+- group: commercial
+  href: https://artifacts.apis.io/corti/terms/corti-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/corti-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/corti/privacy/corti-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/corti-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/corti/deprecation/corti-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/corti-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/corti/eligibility/corti-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/corti-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/corti/ai-preferences/corti-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/corti-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/corti/data-license/corti-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/corti-data-license.yml
 created: '2026-07-17'
 description: 'Corti is a healthcare AI platform for developers, offering a full stack of clinical AI building blocks over a single OAuth 2.0-secured API: real-time speech-to-text (dictation and ambient documentation over WebSocket), clinical text generation and structured/guided documents, AI-assisted medical coding (ICD-10, CPT, OPCS-4, CCAM, OPS and more), fact extraction, an Agentic Framework (A2A protocol with prebuilt medical experts and MCP integration), OpenAI/Anthropic-compatible EU-hosted Corti Models, and an embeddable Corti Assistant clinical scribe. The platform is EU/US data-resident and carries extensive healthcare compliance (SOC 2, ISO 27001/13485/42001, HIPAA, GDPR, EU AI Act, FedRAMP, NHS DTAC/DCB0129). Backed by Atomico and Prosus Ventures.'
 image: https://mintlify.s3.us-west-1.amazonaws.com/corti/logo/embedded-assistant.svg
@@ -264,8 +298,8 @@ network: true
 overview: 'Corti is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Speech to Text API, Ambient Documentation API, and 6 more. Tagged areas include Company, Health, Healthcare, Artificial Intelligence, and Speech-to-Text.
 
 
-  Corti''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
-random_paper: 17
+  Corti''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
+random_paper: 25
 scopes:
 - name: Corti Scopes
   scope_count: 44
@@ -273,9 +307,20 @@ scopes:
   summary_line: 44 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 57.6
+  composite: 59.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 12.1
+      score: 30.1
+      weight: 0.15
+    base: 56.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.39
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -283,13 +328,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 39.6
+    contract_quality: 44.8
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 57.9
-  previous_composite: 57.6
+    operational_transparency: 61.9
+  previous_composite: 59.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -299,9 +344,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

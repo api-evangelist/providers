@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Allianz Trade Online Agentic Access
+  name: Allianz Trade Agentic Access
   operation_count: 17
   slug: allianz-trade-online-agentic-access
   summary_line: 17 operations · 4 acting
@@ -442,7 +446,7 @@ overview: 'Allianz Trade is listed with 4 APIs on the [APIs.io](https://apis.io/
 
 
   Allianz Trade''s developer surface includes authentication, developer portal, getting-started guide, documentation, changelog, support, and 14 more developer resources.'
-random_paper: 18
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -468,29 +472,46 @@ rules:
     warn: 21
   slug: allianz-trade-online-spectral-rules
 scopes:
-- name: Allianz Trade Online Scopes
+- name: Allianz Trade Scopes
   scope_count: 8
   slug: allianz-trade-online-scopes
   summary_line: 8 scopes · clientCredentials
 score:
   band: thin
-  composite: 31.3
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.2
+      facet: regulatory
+      mean: 16.6
+      score: 24.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.63
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 66.0
+    artifact_dirs: 24
+    catalog_earned: 62.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.0
+    catalog_gap: 52.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 29.8
+    contract_quality: 31.2
     developer_ergonomics: 47.6
     discoverability: 71.4
-    operational_transparency: 15.8
-  previous_composite: 31.3
+    operational_transparency: 14.3
+  previous_composite: 30.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -505,9 +526,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 29.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -515,11 +536,11 @@ score:
 screenshot: https://apis.io/screenshots/allianz-trade-online/allianz-trade-online-2026-07-25T195702.png
 security:
 - kind: authentication
-  name: Allianz Trade Online Authentication
+  name: Allianz Trade Authentication
   slug: allianz-trade-online-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Allianz Trade Online Domain Security
+  name: Allianz Trade Domain Security
   slug: allianz-trade-online-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: allianz-trade-online

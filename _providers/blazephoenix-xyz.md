@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Blazephoenix Xyz Agentic Access
+  name: BlazePhoenix Agentic Access
   operation_count: 13
   slug: blazephoenix-xyz-agentic-access
   summary_line: 13 operations · 2 acting
@@ -48,31 +52,37 @@ api_count: 1
 apis:
 - baseURL: https://blazephoenix.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Abi API from BlazePhoenix — 1 operation(s) for abi.
   name: BlazePhoenix Abi API
   slug: blazephoenix-xyz-abi-api
 - baseURL: https://blazephoenix.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Badge API from BlazePhoenix — 1 operation(s) for badge.
   name: BlazePhoenix Badge API
   slug: blazephoenix-xyz-badge-api
 - baseURL: https://blazephoenix.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The BlazePhoenix Integration API (your RPC) API from BlazePhoenix — 1 operation(s) for blazephoenix integration api (your rpc).
   name: BlazePhoenix BlazePhoenix Integration API (your RPC) API
   slug: blazephoenix-xyz-blazephoenix-integration-api-your-rpc-api
 - baseURL: https://blazephoenix.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Deployments API from BlazePhoenix — 1 operation(s) for deployments.
   name: BlazePhoenix Deployments API
   slug: blazephoenix-xyz-deployments-api
 - baseURL: https://blazephoenix.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from BlazePhoenix — 1 operation(s) for health.
   name: BlazePhoenix Health API
   slug: blazephoenix-xyz-health-api
 - baseURL: https://blazephoenix.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Manifest API from BlazePhoenix — 1 operation(s) for manifest.
   name: BlazePhoenix Manifest API
   slug: blazephoenix-xyz-manifest-api
@@ -83,11 +93,13 @@ apis:
   slug: blazephoenix-xyz-quote-api
 - baseURL: https://blazephoenix.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from BlazePhoenix — 1 operation(s) for stats.
   name: BlazePhoenix Stats API
   slug: blazephoenix-xyz-stats-api
 - baseURL: https://blazephoenix.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Verify API from BlazePhoenix — 1 operation(s) for verify.
   name: BlazePhoenix Verify API
   slug: blazephoenix-xyz-verify-api
@@ -195,6 +207,11 @@ common:
   title: ''
   type: TrustCenter
   url: https://blazephoenix.xyz/trust/
+- group: other
+  href: https://artifacts.apis.io/blazephoenix-xyz/privacy/blazephoenix-xyz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blazephoenix-xyz-privacy-policy.yml
 created: '2026-11-02'
 description: BlazePhoenix is an on‑chain DEX aggregator operating across five blockchains. It provides verifiable price quotes with minimal slippage and gas costs, offering a trust‑less swapping experience. The platform emphasizes transparency, security, and community governance, with a focus on decentralised finance (DeFi) innovation and open‑source tooling.
 image: https://blazephoenix.xyz/brand/og.png?v=2
@@ -203,14 +220,14 @@ modified: '2026-11-02'
 name: BlazePhoenix
 nav: Providers
 network: true
-overview: 'BlazePhoenix publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Abi API, Badge API, BlazePhoenix Integration API (your RPC) API, and 6 more. Tagged areas include Company, DeFi, Decentralized Exchange, Aggregator, and Onchain.
+overview: 'BlazePhoenix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Abi API, Badge API, BlazePhoenix Integration API (your RPC) API, and 6 more. Tagged areas include Company, DeFi, Decentralized Exchange, Aggregator, and Onchain.
 
 
   The BlazePhoenix catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BlazePhoenix''s developer surface includes changelog, documentation, and 20 more developer resources.'
-random_paper: 17
+  BlazePhoenix''s developer surface includes changelog, documentation, and 21 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -226,21 +243,40 @@ rules:
   slug: blazephoenix-xyz-rules
 score:
   band: thin
-  composite: 26.3
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 20.6
+      score: 24.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.07
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 9.2
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 41.5
-    developer_ergonomics: 11.3
-    discoverability: 67.0
-    operational_transparency: 23.7
+    contract_quality: 47.2
+    developer_ergonomics: 20.8
+    discoverability: 85.7
+    operational_transparency: 28.6
+  previous_composite: 34.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -255,20 +291,20 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Blazephoenix Xyz Domain Security
+  name: BlazePhoenix Domain Security
   slug: blazephoenix-xyz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Blazephoenix Xyz Vulnerability Disclosure
+  name: BlazePhoenix Vulnerability Disclosure
   slug: blazephoenix-xyz-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

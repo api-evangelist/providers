@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Core Spark functionality including RDDs, SparkContext, and basic operations.
@@ -127,7 +131,7 @@ description: Python API for Apache Spark - A unified analytics engine for large-
 finops:
 - has_sources: false
   method: generated
-  name: Pyspark Finops
+  name: Apache PySpark Finops
   primary_unit: request
   service_category: API
   slug: pyspark-finops
@@ -143,17 +147,28 @@ overview: 'Apache PySpark is listed with 5 APIs on the [APIs.io](https://apis.io
 
   Apache PySpark''s developer surface includes getting-started guide, release notes, and 13 more developer resources.'
 plans:
-- name: Pyspark Plans Pricing
+- name: Apache PySpark Plans Pricing
   plan_count: 3
   slug: pyspark-plans-pricing
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Pyspark Rate Limits
+  name: Apache PySpark Rate Limits
   slug: pyspark-rate-limits
 score:
   band: emerging
-  composite: 17.8
+  composite: 17.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 15.1
+      score: 10.9
+      weight: 0.15
+    base: 17.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.31
   coverage:
     artifact_dirs: 8
     catalog_earned: 36.0
@@ -163,21 +178,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 33.3
     discoverability: 53.6
-    operational_transparency: 36.8
-  previous_composite: 17.8
+    operational_transparency: 35.7
+  previous_composite: 17.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -186,11 +202,11 @@ score:
 screenshot: https://apis.io/screenshots/pyspark/pyspark-2026-06-20T192331.png
 security:
 - kind: domain-security
-  name: Pyspark Domain Security
+  name: Apache PySpark Domain Security
   slug: pyspark-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Pyspark Vulnerability Disclosure
+  name: Apache PySpark Vulnerability Disclosure
   slug: pyspark-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: pyspark

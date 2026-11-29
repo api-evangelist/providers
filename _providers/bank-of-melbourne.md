@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bank Of Melbourne Agentic Access
+  name: Bank of Melbourne Agentic Access
   operation_count: 19
   slug: bank-of-melbourne-agentic-access
   summary_line: 19 operations
@@ -171,6 +175,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/bank-of-melbourne-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/bank-of-melbourne/terms/bank-of-melbourne-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bank-of-melbourne-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bank-of-melbourne/privacy/bank-of-melbourne-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bank-of-melbourne-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bank-of-melbourne/eligibility/bank-of-melbourne-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bank-of-melbourne-eligibility.yml
 created: '2026-07-20'
 description: Bank of Melbourne is a Victorian retail and business banking brand operated by Westpac Banking Corporation (ASX code WBC) as part of the Westpac Group. The original Bank of Melbourne was acquired by Westpac in 1997 and the brand was relaunched in 2011; today it operates under the St.George Bank banking authority within Westpac and is NOT a customer-owned mutual - it is a division of a publicly listed, APRA-regulated authorised deposit-taking institution (ADI). As an accredited Consumer Data Right (CDR) data holder, Bank of Melbourne exposes a public, unauthenticated Product Reference Data (PRD) API that conforms to the Australian Consumer Data Standards, confirmed live on shared Westpac Group infrastructure at digital-api.bankofmelbourne.com.au. Consumer data sharing runs through the regulated CDR / Accredited Data Recipient (ADR) model using OAuth2 / OpenID Connect (FAPI) authorization; the bank does not run a broader third-party developer portal.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bank-of-melbourne.png
@@ -182,26 +201,37 @@ network: true
 overview: 'Bank of Melbourne is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including CDR Product Reference Data API, CDR Accounts & Balances API, CDR Transactions API, and 2 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
 
 
-  Bank of Melbourne''s developer surface includes documentation, authentication, and 17 more developer resources.'
-random_paper: 4
+  Bank of Melbourne''s developer surface includes documentation, authentication, and 20 more developer resources.'
+random_paper: 20
 score:
   band: thin
-  composite: 27.8
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 20.4
+      score: 29.9
+      weight: 0.15
+    base: 35.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.53
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 75.0
-    catalog_max: 115.0
+    catalog_gap: 60.0
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 56.5
     contract_governance: 4.5
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 30.4
     discoverability: 78.6
-    operational_transparency: 18.4
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -209,7 +239,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 27.8
+  previous_composite: 36.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -221,24 +251,25 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 29.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/bank-of-melbourne/bank-of-melbourne-2026-07-21T114702.png
 security:
 - kind: authentication
-  name: Bank Of Melbourne Authentication
+  name: Bank of Melbourne Authentication
   slug: bank-of-melbourne-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Bank Of Melbourne Domain Security
+  name: Bank of Melbourne Domain Security
   slug: bank-of-melbourne-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bank Of Melbourne Vulnerability Disclosure
+  name: Bank of Melbourne Vulnerability Disclosure
   slug: bank-of-melbourne-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 1

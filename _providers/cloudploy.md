@@ -12,21 +12,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 43.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.cloudploy.com
@@ -57,6 +62,11 @@ apis:
   slug: cloudploy-rollback-api
 artifact_total: 12
 common:
+- group: agent
+  href: https://artifacts.apis.io/cloudploy/mcp/cloudploy-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/cloudploy-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/cloudploy/plans/cloudploy-plans-pricing.yml
   title: ''
@@ -164,6 +174,21 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/cloudploy/workspace
+- group: commercial
+  href: https://artifacts.apis.io/cloudploy/terms/cloudploy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudploy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloudploy/privacy/cloudploy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudploy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloudploy/eligibility/cloudploy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cloudploy-eligibility.yml
 coverage:
   checked: '2026-10-15'
   detail: API documentation page https://cloudploy.com/docs/api returns HTML with no OpenAPI or other machine-readable contract.
@@ -177,7 +202,7 @@ description: CloudPloy provides a platform that lets developers deploy applicati
 finops:
 - has_sources: true
   method: derived
-  name: Cloudploy Finops
+  name: CloudPloy Finops
   primary_unit: seat
   service_category: ''
   slug: cloudploy-finops
@@ -209,15 +234,15 @@ overview: 'CloudPloy is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
   The CloudPloy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CloudPloy''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 17 more developer resources.'
+  CloudPloy''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 21 more developer resources.'
 plans:
-- name: Cloudploy Plans Pricing
+- name: CloudPloy Plans Pricing
   plan_count: 4
   slug: cloudploy-plans-pricing
-- name: Cloudploy Price Estimates
+- name: CloudPloy Price Estimates
   plan_count: 0
   slug: cloudploy-price-estimates
-random_paper: 3
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -232,24 +257,41 @@ rules:
     warn: 1
   slug: cloudploy-rules
 score:
-  band: thin
-  composite: 34.2
+  band: developing
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.72
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 23.2
-    developer_ergonomics: 25.0
-    discoverability: 78.6
-    operational_transparency: 5.3
-  previous_composite: 44.9
+    contract_quality: 26.7
+    developer_ergonomics: 50.0
+    discoverability: 80.0
+    operational_transparency: 9.5
+  previous_composite: 44.7
   provenance:
     conformance: derived
     contracts:
@@ -257,23 +299,23 @@ score:
       derived: 4
       marker_coverage: 100.0
       total: 4
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/cloudploy/cloudploy-2026-11-03T124546.png
 security:
 - kind: domain-security
-  name: Cloudploy Domain Security
+  name: CloudPloy Domain Security
   slug: cloudploy-domain-security
   summary_line: TLSv1.3
 slug: cloudploy

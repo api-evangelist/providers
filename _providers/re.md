@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,29 +37,34 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.re.xyz
   baseurl_source: declared
+  conformant_ops: 2
   description: Health, APY, NAV, and price series
   name: Re General API
   slug: re-general-api
 - baseURL: https://api.re.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: Re Points leaderboard and opportunities
   name: Re Points API
   slug: re-points-api
 - baseURL: https://api.re.xyz
   baseurl_source: declared
+  conformant_ops: 1
   description: Token supply metrics
   name: Re Supply API
   slug: re-supply-api
 - baseURL: https://api.re.xyz
   baseurl_source: declared
+  conformant_ops: 1
   description: Total value locked and capital metrics
   name: Re TVL API
   slug: re-tvl-api
@@ -198,6 +206,21 @@ common:
   title: ''
   type: LinkedIn
   url: https://linkedin.com/company/re-protocol
+- group: commercial
+  href: https://artifacts.apis.io/re/terms/re-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/re-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/re/privacy/re-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/re-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/re/eligibility/re-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/re-eligibility.yml
 created: '2026-07-17'
 description: Re (Re Protocol) is an onchain reinsurance platform that channels stablecoin capital into fully collateralized, regulated reinsurance contracts. It issues two yield-bearing tokens — reUSD, the senior tranche, and reUSDe, the mezzanine tranche — backed by real reinsurance premiums from a diversified book (homeowners, commercial and personal auto, small business, and workers compensation). Re describes itself as "the internet capital market for insurance risk," giving onchain participants access to the ~$800B global reinsurance market with onchain attestations, audits, and a transparent loss waterfall. Re operates a public, read-only HTTP API (https://api.re.xyz) serving APY/NAV, price history, token supply, protocol TVL, the Re Points leaderboard, and per-wallet data, plus a hosted MCP server that exposes the same data to AI agents. Backed by Electric Capital.
 image: https://re.xyz/favicon.ico
@@ -210,14 +233,14 @@ modified: '2026-10-06'
 name: Re
 nav: Providers
 network: true
-overview: 'Re publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including General API, Points API, Supply API, and 2 more. Tagged areas include Company, Fintech, Reinsurance, Insurance, and DeFi.
+overview: 'Re publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including General API, Points API, Supply API, and 2 more. Tagged areas include Company, Fintech, Reinsurance, Insurance, and DeFi.
 
 
   The Re catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Re''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, signup flow, and 19 more developer resources.'
-random_paper: 23
+  Re''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, signup flow, and 22 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -233,9 +256,20 @@ rules:
   slug: re-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    base: 41.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.04
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -243,13 +277,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 43.7
+    contract_quality: 47.6
     developer_ergonomics: 58.9
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 40.0
+  previous_composite: 41.0
   provenance:
     conformance: derived
     contracts:
@@ -264,9 +298,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

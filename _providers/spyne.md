@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Spyne Unified API accepts vehicle images and video (by SKU / VIN / stock number) and returns AI-transformed studio images, background replacement, 360-degree spins, and feature videos, plus image '
@@ -172,6 +176,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.spyne.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/spyne/terms/spyne-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spyne-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spyne/privacy/spyne-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spyne-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spyne/compliance/spyne-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spyne-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/spyne/eligibility/spyne-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spyne-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/spyne/ai-preferences/spyne-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spyne-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/spyne/data-license/spyne-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spyne-data-license.yml
 created: '2026-07-17'
 description: Spyne is an AI platform for automotive retail that helps car dealerships and marketplaces produce studio-grade vehicle visuals and merchandising at scale. Its Unified API and mobile SDKs let developers submit raw vehicle images and video and receive AI-transformed studio images, background replacement, 360-degree spins, feature videos, and automated image classification and QC. Processing is asynchronous - jobs are submitted per SKU/VIN and results are delivered via polling endpoints or signed webhook callbacks. Spyne also offers conversational AI agents for dealership sourcing, listing, marketing, and selling vehicles faster.
 finops:
@@ -194,31 +228,42 @@ overview: 'Spyne is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Spyne catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Spyne''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 20 more developer resources.'
+  Spyne''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 26 more developer resources.'
 plans:
 - name: Spyne Plans Pricing
   plan_count: 2
   slug: spyne-plans-pricing
-random_paper: 7
+random_paper: 13
 score:
   band: developing
-  composite: 47.5
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 44.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.84
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 70.2
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 45.3
+    operational_transparency: 7.1
+  previous_composite: 45.8
   provenance:
     conformance: derived
     mcp: derived
@@ -228,9 +273,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

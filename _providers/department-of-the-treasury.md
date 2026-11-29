@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 19.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Department Of The Treasury Agentic Access
-  operation_count: 10
+  name: Department of the Treasury Agentic Access
+  operation_count: 24
   slug: department-of-the-treasury-agentic-access
-  summary_line: 10 operations
+  summary_line: 24 operations
 api_count: 3
 apis:
 - description: Public reference data on marketable Treasury securities (auctions, results, security details) published via TreasuryDirect.
@@ -60,66 +64,168 @@ apis:
   baseurl_source: declared
   description: Treasury securities auctions data
   name: Department of the Treasury Auctions API
+  phrasing_intents:
+  - id: getSecuritiesSales
+    intent: List securities auctions and sales
+    question: What securities were sold at Treasury auctions yesterday?
+  phrasing_ops: 1
   slug: department-of-the-treasury-auctions-api
 - baseURL: https://api.fiscaldata.treasury.gov/services/api/fiscal_service
   baseurl_source: declared
+  conformant_ops: 0
   description: Federal debt-related datasets
   name: Department of the Treasury Debt API
+  phrasing_intents:
+  - id: getDebtToPenny
+    intent: Get the public debt to the penny
+    question: How much is the U.S. public debt today, to the penny?
+  phrasing_ops: 1
   slug: department-of-the-treasury-debt-api
 - baseURL: https://api.fiscaldata.treasury.gov/services/api/fiscal_service
   baseurl_source: declared
+  conformant_ops: 0
   description: Foreign currency exchange rates
   name: Department of the Treasury Exchange Rates API
+  phrasing_intents:
+  - id: getRatesOfExchange
+    intent: Get Treasury reporting rates of exchange
+    question: What is the daily Treasury reporting rate of exchange for a currency?
+  phrasing_ops: 1
   slug: department-of-the-treasury-exchange-rates-api
 - baseURL: https://api.fiscaldata.treasury.gov/services/api/fiscal_service
   baseurl_source: declared
+  conformant_ops: 0
   description: Average interest rates and yield curves
   name: Department of the Treasury Interest Rates API
+  phrasing_intents:
+  - id: getAverageInterestRates
+    intent: Get average interest rates on Treasury securities
+    question: What are the average interest rates on U.S. Treasury securities?
+  phrasing_ops: 1
   slug: department-of-the-treasury-interest-rates-api
-- baseURL: https://api.fiscaldata.treasury.gov/services/api/fiscal_service
-  baseurl_source: declared
+- baseURL: https://sanctionslistservice.ofac.treas.gov/api
+  baseurl_source: contract
   description: SDN and Consolidated Sanctions list downloads
   name: Department of the Treasury Sanctions Lists API
+  phrasing_intents:
+  - id: getSdnList
+    intent: Download the SDN list
+    question: Where can I download the Specially Designated Nationals list?
+  - id: getConsolidatedList
+    intent: Download the consolidated sanctions list
+    question: Where can I download the consolidated sanctions list?
+  phrasing_ops: 2
   slug: department-of-the-treasury-sanctions-lists-api
-- baseURL: https://api.fiscaldata.treasury.gov/services/api/fiscal_service
-  baseurl_source: declared
+- baseURL: https://sanctionslistservice.ofac.treas.gov/api
+  baseurl_source: contract
   description: Structured search across the SDN and Consolidated lists
   name: Department of the Treasury Search API
+  phrasing_intents:
+  - id: searchSanctions
+    intent: Search the sanctions lists
+    question: Is a company or individual on the OFAC sanctions list?
+  phrasing_ops: 1
   slug: department-of-the-treasury-search-api
 - baseURL: https://api.fiscaldata.treasury.gov/services/api/fiscal_service
   baseurl_source: declared
   description: Federal spending datasets
   name: Department of the Treasury Spending API
+  phrasing_intents:
+  - id: getMSPD
+    intent: Get the Monthly Statement of the Public Debt
+    question: What is the U.S. public debt according to the Monthly Statement of the Public Debt?
+  phrasing_ops: 1
   slug: department-of-the-treasury-spending-api
 - baseURL: https://api.fiscaldata.treasury.gov/services/api/fiscal_service
   baseurl_source: declared
+  conformant_ops: 0
   description: Daily and monthly Treasury statements
   name: Department of the Treasury Operations API
+  phrasing_intents:
+  - id: getOperatingCashBalance
+    intent: Get the daily operating cash balance
+    question: What is the U.S. Treasury's daily operating cash balance?
+  - id: getMonthlyTreasuryStatementTable1
+    intent: Get the monthly Treasury statement Table 1
+    question: What were the total receipts, outlays and surplus or deficit for a month?
+  phrasing_ops: 2
   slug: department-of-the-treasury-treasury-operations-api
 - baseURL: https://api.fiscaldata.treasury.gov/services/api/fiscal_service
   baseurl_source: declared
   description: Entity Management Controller
   name: Department of the Treasury Entity Management Controller API
+  phrasing_intents:
+  - id: getEntityManagementDataUsingGET
+    intent: Search entity management records
+    question: How do I find a vendor's entity record by UEI or CAGE code?
+  - id: getEntityManagementDataUsingPOST
+    intent: Search entity management records with a POST body
+    question: Can I send a complex entity search as a POST body instead of query parameters?
+  phrasing_ops: 2
   slug: department-of-the-treasury-entity-management-controller-api
 - baseURL: https://api.fiscaldata.treasury.gov/services/api/fiscal_service
   baseurl_source: declared
   description: Entity Management Controller V 2
   name: Department of the Treasury Entity Management Controller V 2 API
+  phrasing_intents:
+  - id: getEntityManagementDataUsingGET_1
+    intent: Search entity records by name or ID
+    question: Can I find an entity by its legal name or UEI?
+  - id: getEntityManagementDataUsingPOST_1
+    intent: Search entity records with a POST body
+    question: Can I send a search body to find entities by UEI or DUNS?
+  phrasing_ops: 2
   slug: department-of-the-treasury-entity-management-controller-v-2-api
 - baseURL: https://api.fiscaldata.treasury.gov/services/api/fiscal_service
   baseurl_source: declared
   description: Entity Management Controller V 3
   name: Department of the Treasury Entity Management Controller V 3 API
+  phrasing_intents:
+  - id: getFileFromS3UsingGET
+    intent: Download the entity information file
+    question: Can I download the entity information file using a GET request?
+  - id: getFileFromS3UsingPOST
+    intent: Download the entity information file
+    question: Can I POST a request to download the entity information file?
+  - id: getEntityManagementDataUsingGET_2
+    intent: Search entity management records
+    question: How do I find an entity by UEI or DODAAC?
+  - id: getEntityManagementDataUsingPOST_2
+    intent: Search entity management records with a POST body
+    question: Can I send a search body to find entity management records?
+  phrasing_ops: 4
   slug: department-of-the-treasury-entity-management-controller-v-3-api
 - baseURL: https://api.fiscaldata.treasury.gov/services/api/fiscal_service
   baseurl_source: declared
   description: Entity Management Controller V 4
   name: Department of the Treasury Entity Management Controller V 4 API
+  phrasing_intents:
+  - id: getFileFromS3UsingGET
+    intent: Download the entity file from S3
+    question: How do I download the entity information file from S3?
+  - id: getFileFromS3UsingPOST
+    intent: Download the entity file from S3 via POST
+    question: Can I POST a download token to fetch the entity file from S3?
+  - id: getEntityManagementDataUsingGET_4
+    intent: Search entity management records
+    question: How do I find entities by UEI, DUNS or CAGE code?
+  - id: getEntityManagementDataUsingPOST_4
+    intent: Search entity management records with a POST body
+    question: Can I send a search body to find entities by UEI or CAGE code?
+  phrasing_ops: 4
   slug: department-of-the-treasury-entity-management-controller-v-4-api
 - baseURL: https://api.fiscaldata.treasury.gov/services/api/fiscal_service
   baseurl_source: declared
   description: Operations pertaining to Entity Management Data
   name: Department of the Treasury Entity Management Extract Controller API
+  phrasing_intents:
+  - id: getFileFromS3UsingGET_1
+    intent: Download the entity information file
+    question: How do I download the entity information file from S3?
+  - id: getFileFromS3UsingPOST_1
+    intent: Post a request to download the entity file
+    question: Can I POST a request to download the entity information file?
+  phrasing_ops: 2
   slug: department-of-the-treasury-entity-management-extract-controller-api
 artifact_total: 38
 collections:
@@ -224,7 +330,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Department Of The Treasury Finops
+  name: Department of the Treasury Finops
   primary_unit: request
   service_category: Federal Government / Public Open Data
   slug: department-of-the-treasury-finops
@@ -247,7 +353,7 @@ modified: '2026-09-16'
 name: Department of the Treasury
 nav: Providers
 network: true
-overview: 'Department of the Treasury publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auctions API, Debt API, Exchange Rates API, and 13 more. Tagged areas include Federal Government, Finance, Debt, and Sanctions.
+overview: 'Department of the Treasury publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Auctions API, Debt API, Exchange Rates API, and 13 more. Tagged areas include Federal Government, Finance, Debt, and Sanctions.
 
 
   The Department of the Treasury catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -255,13 +361,13 @@ overview: 'Department of the Treasury publishes 16 API contracts indexed on the 
 
   Department of the Treasury''s developer surface includes developer portal, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Department Of The Treasury Plans Pricing
+- name: Department of the Treasury Plans Pricing
   plan_count: 1
   slug: department-of-the-treasury-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 3
-  name: Department Of The Treasury Rate Limits
+  name: Department of the Treasury Rate Limits
   slug: department-of-the-treasury-rate-limits
 rules:
 - authorship: generated
@@ -288,28 +394,45 @@ rules:
   slug: treasury-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 13.3
+      score: 4.9
+      weight: 0.15
+    base: 31.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.41
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 55.3
     catalog_earned_first_party: 0.0
     catalog_gap: 59.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 9.8
-    contract_quality: 57.9
+    contract_quality: 63.0
     developer_ergonomics: 28.6
     discoverability: 53.6
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
     contracts:
@@ -322,17 +445,18 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/department-of-the-treasury/department-of-the-treasury-2026-06-20T175925.png
 security:
 - kind: domain-security
-  name: Department Of The Treasury Domain Security
+  name: Department of the Treasury Domain Security
   slug: department-of-the-treasury-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: department-of-the-treasury

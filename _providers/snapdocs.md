@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -82,6 +86,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://privacy.snapdocs.com/policies
+- group: commercial
+  href: https://artifacts.apis.io/snapdocs/terms/snapdocs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snapdocs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snapdocs/privacy/snapdocs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snapdocs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snapdocs/compliance/snapdocs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/snapdocs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/snapdocs/eligibility/snapdocs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snapdocs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/snapdocs/ai-preferences/snapdocs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/snapdocs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/snapdocs/data-license/snapdocs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/snapdocs-data-license.yml
 created: '2026-07-17'
 description: Snapdocs is a digital mortgage closing platform that connects lenders, title and settlement companies, notaries, and signing services on a single system to automate the loan closing process. The platform provides eClosing and hybrid closing workflows, Notary Connect for scheduling and coordinating signing agents, automated document quality control, and an eVault for secure eNote registration and management. Snapdocs is used across roughly one in four U.S. residential mortgage transactions and connects to the major loan origination, point-of-sale, title production, and RON systems through pre-built partner integrations rather than a public self-serve developer API. This profile was surfaced as a portfolio company of SV Angel and Y Combinator and enriched by the API Evangelist pipeline.
 image: https://www.snapdocs.com/hubfs/Snapdocs-Logo-Main.svg
@@ -93,13 +127,24 @@ network: true
 overview: 'Snapdocs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, PropTech, Mortgage, Real Estate, and Fintech.
 
 
-  Snapdocs'' developer surface includes support, engineering blog, and 8 more developer resources.'
-random_paper: 19
+  Snapdocs'' developer surface includes support, engineering blog, and 14 more developer resources.'
+random_paper: 1
 score:
-  band: minimal
-  composite: 10.4
+  band: emerging
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 15.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.5
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +152,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.4
+  previous_composite: 13.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -144,7 +190,7 @@ tags:
 - Mortgage
 - Real Estate
 - Fintech
-- eClosing
+- E Closing
 - Title and Settlement
 - Notary
 website: https://snapdocs.com

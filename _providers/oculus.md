@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -86,6 +90,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/oculus-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/oculus/terms/oculus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oculus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oculus/privacy/oculus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oculus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oculus/eligibility/oculus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oculus-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/oculus/data-license/oculus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oculus-data-license.yml
 created: '2026-07-17'
 description: Oculus is the virtual-reality company founded in 2012 that Kickstarter-launched the Rift headset and was backed by Spark Capital, Matrix Partners and others before Facebook acquired it in 2014 for roughly two billion dollars. The Oculus consumer brand has since been folded into Meta Quest, and the Oculus developer platform now lives as the Meta Horizon developer program at developers.meta.com/horizon. It offers the Oculus/Meta Platform SDK, the Meta Spatial SDK, OpenXR-native, Unity and Unreal engine integrations, and Immersive Web tooling for building mixed- and virtual-reality apps for Horizon OS and the Horizon Store. The oculus.com domain now redirects to Meta Quest, and developer.oculus.com redirects to the Meta Horizon developer portal.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/oculus.png
@@ -97,13 +121,24 @@ network: true
 overview: 'Oculus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Virtual Reality, Augmented Reality, Mixed Reality, and Gaming.
 
 
-  Oculus'' developer surface includes documentation, getting-started guide, engineering blog, support, and 7 more developer resources.'
-random_paper: 19
+  Oculus'' developer surface includes documentation, getting-started guide, engineering blog, support, and 11 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 18.2
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 20.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.35
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -111,21 +146,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 18.2
+    operational_transparency: 4.8
+  previous_composite: 19.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

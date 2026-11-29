@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.5
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A Model Context Protocol server served from FundGuard's own corporate web host via the WordPress MCP adapter, advertised through RFC 8414 OAuth authorization-server metadata and RFC 9728 protected-res
@@ -170,19 +174,30 @@ modified: '2026-08-01'
 name: FundGuard
 nav: Providers
 network: true
-overview: 'FundGuard is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include investment-accounting, Fund Accounting, ibor, abor, and NAV.
+overview: 'FundGuard is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Investment Accounting, Fund Accounting, ibor, abor, and NAV.
 
 
   FundGuard''s developer surface includes documentation, support, engineering blog, signup flow, YouTube channel, authentication, and 19 more developer resources.'
-random_paper: 0
+random_paper: 24
 scopes:
-- name: Fundguard Scopes
+- name: FundGuard Scopes
   scope_count: 1
   slug: fundguard-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 27.4
+  band: emerging
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 22.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.2
   coverage:
     artifact_dirs: 13
     catalog_earned: 37.0
@@ -192,12 +207,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 75.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -205,7 +220,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.4
+  previous_composite: 25.2
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -214,9 +229,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -225,22 +240,22 @@ score:
 screenshot: https://apis.io/screenshots/fundguard/fundguard-2026-08-07T165522.png
 security:
 - kind: authentication
-  name: Fundguard Authentication
+  name: FundGuard Authentication
   slug: fundguard-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Fundguard Domain Security
+  name: FundGuard Domain Security
   slug: fundguard-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: fundguard
 tags:
-- investment-accounting
+- Investment Accounting
 - Fund Accounting
 - ibor
 - abor
 - NAV
 - Asset Management
-- portfolio-accounting
+- Portfolio Accounting
 - Private Markets
 - Financial Services
 - Fintech

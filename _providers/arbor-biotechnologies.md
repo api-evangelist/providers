@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
+  score: 4.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Arbor Biotechnologies website at arbor.bio: the route index of the site''s content management system, catalogued as one site surface rather than as separa'
@@ -184,6 +188,16 @@ common:
   title: ''
   type: Conformance
   url: conformance/arbor-biotechnologies-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/arbor-biotechnologies/terms/arbor-biotechnologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arbor-biotechnologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arbor-biotechnologies/privacy/arbor-biotechnologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arbor-biotechnologies-privacy-policy.yml
 created: '2026-07-31'
 description: Arbor Biotechnologies is a next-generation gene editing company founded in 2016 by Feng Zhang, David Walt, David Scott and Winston Yan, and headquartered in Cambridge, Massachusetts. Its proprietary AI- and machine-learning-guided discovery engine has produced a toolbox of programmable DNA editors spanning knockdown, nuclease excision and compact reverse-transcriptase editing, aimed at functionally curative genomic medicines. The wholly-owned pipeline is focused on liver disease (ABO-101 for primary hyperoxaluria type 1 and ABO-103, both LNP-delivered and partnered with Chiesi Group) and CNS disease (ABO-202, ABO-203 and ABO-204 for ALS, plus ABO-206, all AAV-delivered), alongside collaborative ex vivo cell therapy programs run with Vertex, Allogene, Edigene and Chiesi. Investors include ARCH Venture Partners, Ally Bridge Group, Temasek, TCG and the Samsung Life Science Fund. Arbor operates no product or developer API and publishes no developer portal, SDKs or API documentation;
   its corporate site does serve the standard WordPress REST API anonymously, which makes its press releases, site pages and taxonomies machine-readable.
@@ -196,32 +210,43 @@ network: true
 overview: 'Arbor Biotechnologies is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Gene Editing, CRISPR, and Genomic Medicine.
 
 
-  Arbor Biotechnologies'' developer surface includes engineering blog, support, authentication, and 28 more developer resources.'
-random_paper: 17
+  Arbor Biotechnologies'' developer surface includes engineering blog, support, authentication, and 30 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 17.2
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 18.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.52
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 25.6
-    discoverability: 58.0
+    contract_quality: 2.0
+    developer_ergonomics: 30.4
+    discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 18.2
+  previous_composite: 18.5
   provenance:
     conformance: derived
     contracts:
@@ -235,9 +260,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

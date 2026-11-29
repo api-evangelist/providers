@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 638
+- acting_count: 637
   human_in_the_loop: 13
-  name: Tui Group Agentic Access
+  name: TUI Group Agentic Access
   operation_count: 1259
   slug: tui-group-agentic-access
-  summary_line: 1259 operations · 638 acting · 13 human-in-the-loop
+  summary_line: 1259 operations · 637 acting · 13 human-in-the-loop
 api_count: 21
 apis:
 - baseURL: https://prod.api.tui/flight/newskies/rest
@@ -95,8 +99,8 @@ apis:
   description: The boarding API from TUI Group — 5 operation(s) for boarding.
   name: TUI Group Boarding API
   slug: tui-group-boarding-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/gonow
+  baseurl_source: contract
   description: The boardingDevices API from TUI Group — 1 operation(s) for boardingdevices.
   name: TUI Group Boarding Devices API
   slug: tui-group-boardingdevices-api
@@ -170,8 +174,8 @@ apis:
   description: The booking/ssrs API from TUI Group — 12 operation(s) for booking/ssrs.
   name: TUI Group Booking/ssrs API
   slug: tui-group-booking-ssrs-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/cruise-ota-book
+  baseurl_source: contract
   description: The Bookings API from TUI Group — 71 operation(s) for bookings.
   name: TUI Group Bookings API
   slug: tui-group-bookings-api
@@ -205,38 +209,38 @@ apis:
   description: The contents API from TUI Group — 1 operation(s) for contents.
   name: TUI Group Contents API
   slug: tui-group-contents-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/cruisepriceresults
+  baseurl_source: contract
   description: The Cruise Add a stay API from TUI Group — 1 operation(s) for cruise add a stay.
   name: TUI Group Cruise Add a stay API
   slug: tui-group-cruise-add-a-stay-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/cruisepriceresults
+  baseurl_source: contract
   description: The Cruise Alternate Cabin and Board Search API from TUI Group — 1 operation(s) for cruise alternate cabin and board search.
   name: TUI Group Cruise Alternate Cabin and Board Search API
   slug: tui-group-cruise-alternate-cabin-and-board-search-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/cruisepriceresults
+  baseurl_source: contract
   description: The Cruise Alternate Flight Variant Search API from TUI Group — 1 operation(s) for cruise alternate flight variant search.
   name: TUI Group Cruise Alternate Flight Variant Search API
   slug: tui-group-cruise-alternate-flight-variant-search-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/cruisepriceresults
+  baseurl_source: contract
   description: The Cruise Alternate Stay Variant Search API from TUI Group — 1 operation(s) for cruise alternate stay variant search.
   name: TUI Group Cruise Alternate Stay Variant Search API
   slug: tui-group-cruise-alternate-stay-variant-search-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/v2/cruises/cabinsavailability
+  baseurl_source: contract
   description: The Cruise Cabin availability API from TUI Group — 1 operation(s) for cruise cabin availability.
   name: TUI Group Cruise Cabin availability API
   slug: tui-group-cruise-cabin-availability-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/cruisepriceresults
+  baseurl_source: contract
   description: The Cruise Search API from TUI Group — 1 operation(s) for cruise search.
   name: TUI Group Cruise Search API
   slug: tui-group-cruise-search-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/cruisepriceresults
+  baseurl_source: contract
   description: The Cruise Unique Search API from TUI Group — 1 operation(s) for cruise unique search.
   name: TUI Group Cruise Unique Search API
   slug: tui-group-cruise-unique-search-api
@@ -245,23 +249,23 @@ apis:
   description: The currency API from TUI Group — 1 operation(s) for currency.
   name: TUI Group Currency API
   slug: tui-group-currency-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/gonow
+  baseurl_source: contract
   description: The deviceManagers API from TUI Group — 1 operation(s) for devicemanagers.
   name: TUI Group Device Managers API
   slug: tui-group-devicemanagers-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/gonow
+  baseurl_source: contract
   description: The disruption API from TUI Group — 5 operation(s) for disruption.
   name: TUI Group Disruption API
   slug: tui-group-disruption-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/gonow
+  baseurl_source: contract
   description: The documents API from TUI Group — 2 operation(s) for documents.
   name: TUI Group Documents API
   slug: tui-group-documents-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://playground.api.tui/flight/newskies/pricefile
+  baseurl_source: contract
   description: The download API from TUI Group — 2 operation(s) for download.
   name: TUI Group Download API
   slug: tui-group-download-api
@@ -270,13 +274,13 @@ apis:
   description: The equipment API from TUI Group — 2 operation(s) for equipment.
   name: TUI Group Equipment API
   slug: tui-group-equipment-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/sales/pip-package/partner
+  baseurl_source: contract
   description: The Flights API from TUI Group — 1 operation(s) for flights.
   name: TUI Group Flights API
   slug: tui-group-flights-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/sales-ota-content
+  baseurl_source: contract
   description: The G7 content API from TUI Group — 1 operation(s) for g7 content.
   name: TUI Group G7 content API
   slug: tui-group-g7-content-api
@@ -290,8 +294,8 @@ apis:
   description: The health API from TUI Group — 3 operation(s) for health.
   name: TUI Group Health API
   slug: tui-group-health-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/search-holiday-offers
+  baseurl_source: contract
   description: The HolidayOffersController USL API API from TUI Group — 1 operation(s) for holidayofferscontroller usl api.
   name: TUI Group HolidayOffersController USL API
   slug: tui-group-holidayofferscontroller-usl-api-api
@@ -310,18 +314,18 @@ apis:
   description: The inventory API from TUI Group — 7 operation(s) for inventory.
   name: TUI Group Inventory API
   slug: tui-group-inventory-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/gonow
+  baseurl_source: contract
   description: The legs API from TUI Group — 4 operation(s) for legs.
   name: TUI Group Legs API
   slug: tui-group-legs-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/sales/pip-package/live-search/v1-beta
+  baseurl_source: contract
   description: The Live Search Packages (Beta) API from TUI Group — 5 operation(s) for live search packages (beta).
   name: TUI Group Live Search Packages (Beta) API
   slug: tui-group-live-search-packages-beta-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/gonow
+  baseurl_source: contract
   description: The logs API from TUI Group — 2 operation(s) for logs.
   name: TUI Group Logs API
   slug: tui-group-logs-api
@@ -335,8 +339,8 @@ apis:
   description: The messages API from TUI Group — 5 operation(s) for messages.
   name: TUI Group Messages API
   slug: tui-group-messages-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/payment
+  baseurl_source: contract
   description: The Ndc API from TUI Group — 1 operation(s) for ndc.
   name: TUI Group Ndc API
   slug: tui-group-ndc-api
@@ -345,8 +349,8 @@ apis:
   description: The OfferPrice API from TUI Group — 2 operation(s) for offerprice.
   name: TUI Group Offer Price API
   slug: tui-group-offerprice-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/search-walldy
+  baseurl_source: contract
   description: Operations for retrieving holiday offers and availability
   name: TUI Group Offers API
   slug: tui-group-offers-api
@@ -390,23 +394,23 @@ apis:
   description: The organizations2 API from TUI Group — 35 operation(s) for organizations2.
   name: TUI Group Organizations2 API
   slug: tui-group-organizations2-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui
+  baseurl_source: contract
   description: The Ota API from TUI Group — 12 operation(s) for ota.
   name: TUI Group Ota API
   slug: tui-group-ota-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/sales/pip-package/partner
+  baseurl_source: contract
   description: The Packages API from TUI Group — 1 operation(s) for packages.
   name: TUI Group Packages API
   slug: tui-group-packages-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/sales/pip-package/content/v1-beta
+  baseurl_source: contract
   description: The Partner Content Api (Beta) API from TUI Group — 2 operation(s) for partner content api (beta).
   name: TUI Group Partner Content Api (Beta) API
   slug: tui-group-partner-content-api-beta-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/gonow
+  baseurl_source: contract
   description: The passengers API from TUI Group — 1 operation(s) for passengers.
   name: TUI Group Passengers API
   slug: tui-group-passengers-api
@@ -420,8 +424,8 @@ apis:
   description: The persons API from TUI Group — 41 operation(s) for persons.
   name: TUI Group Persons API
   slug: tui-group-persons-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/search-holiday-offers
+  baseurl_source: contract
   description: The Price calendar search API from TUI Group — 1 operation(s) for price calendar search.
   name: TUI Group Price calendar search API
   slug: tui-group-price-calendar-search-api
@@ -430,13 +434,13 @@ apis:
   description: The pricing API from TUI Group — 2 operation(s) for pricing.
   name: TUI Group Pricing API
   slug: tui-group-pricing-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/gonow
+  baseurl_source: contract
   description: The printers API from TUI Group — 13 operation(s) for printers.
   name: TUI Group Printers API
   slug: tui-group-printers-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/gonow
+  baseurl_source: contract
   description: The printers/reports API from TUI Group — 41 operation(s) for printers/reports.
   name: TUI Group Printers/reports API
   slug: tui-group-printers-reports-api
@@ -460,18 +464,18 @@ apis:
   description: The resources API from TUI Group — 159 operation(s) for resources.
   name: TUI Group Resources API
   slug: tui-group-resources-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/sales/pip-package/partner
+  baseurl_source: contract
   description: The Route Feed API from TUI Group — 1 operation(s) for route feed.
   name: TUI Group Route Feed API
   slug: tui-group-route-feed-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/gonow
+  baseurl_source: contract
   description: The scanners API from TUI Group — 1 operation(s) for scanners.
   name: TUI Group Scanners API
   slug: tui-group-scanners-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/availability/v2
+  baseurl_source: contract
   description: The Search API from TUI Group — 1 operation(s) for search.
   name: TUI Group Search API
   slug: tui-group-search-api
@@ -485,8 +489,8 @@ apis:
   description: The seats API from TUI Group — 3 operation(s) for seats.
   name: TUI Group Seats API
   slug: tui-group-seats-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/gonow
+  baseurl_source: contract
   description: The segments API from TUI Group — 1 operation(s) for segments.
   name: TUI Group Segments API
   slug: tui-group-segments-api
@@ -500,13 +504,13 @@ apis:
   description: The settings API from TUI Group — 37 operation(s) for settings.
   name: TUI Group Settings API
   slug: tui-group-settings-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/payment
+  baseurl_source: contract
   description: The Soap API from TUI Group — 1 operation(s) for soap.
   name: TUI Group Soap API
   slug: tui-group-soap-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/gonow
+  baseurl_source: contract
   description: The ssrs API from TUI Group — 1 operation(s) for ssrs.
   name: TUI Group Ssrs API
   slug: tui-group-ssrs-api
@@ -515,8 +519,8 @@ apis:
   description: The Supply API from TUI Group — 1 operation(s) for supply.
   name: TUI Group Supply API
   slug: tui-group-supply-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://playground.api.tui/flight/newskies/pricefile
+  baseurl_source: contract
   description: The timestamp API from TUI Group — 2 operation(s) for timestamp.
   name: TUI Group Timestamp API
   slug: tui-group-timestamp-api
@@ -525,8 +529,8 @@ apis:
   description: The token API from TUI Group — 13 operation(s) for token.
   name: TUI Group Token API
   slug: tui-group-token-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui
+  baseurl_source: contract
   description: The TravelMessage API from TUI Group — 10 operation(s) for travelmessage.
   name: TUI Group Travel Message API
   slug: tui-group-travelmessage-api
@@ -535,8 +539,8 @@ apis:
   description: The trip API from TUI Group — 38 operation(s) for trip.
   name: TUI Group Trip API
   slug: tui-group-trip-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/search-holiday-offers
+  baseurl_source: contract
   description: The Unique offer USL API API from TUI Group — 1 operation(s) for unique offer usl api.
   name: TUI Group Unique offer USL API
   slug: tui-group-unique-offer-usl-api-api
@@ -580,8 +584,8 @@ apis:
   description: The Air Shopping API from TUI Group — 2 operation(s) for air shopping.
   name: TUI Group Air Shopping API
   slug: tui-group-air-shopping-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/flight/newskies/gonow
+  baseurl_source: contract
   description: The Check In API from TUI Group — 4 operation(s) for check in.
   name: TUI Group Check In API
   slug: tui-group-check-in-api
@@ -595,8 +599,8 @@ apis:
   description: The Fare Rules API from TUI Group — 2 operation(s) for fare rules.
   name: TUI Group Fare Rules API
   slug: tui-group-fare-rules-api
-- baseURL: https://prod.api.tui/flight/newskies/rest
-  baseurl_source: declared
+- baseURL: https://prod.api.tui/cruises/ship
+  baseurl_source: contract
   description: The Graph QL API from TUI Group — 1 operation(s) for graph ql.
   name: TUI Group Graph QL API
   slug: tui-group-graph-ql-api
@@ -942,6 +946,11 @@ common:
   title: ''
   type: InvestorRelations
   url: https://www.tuigroup.com/en/investors
+- group: other
+  href: https://artifacts.apis.io/tui-group/privacy/tui-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tui-group-privacy-policy.yml
 created: '2026-07-28'
 description: 'TUI Group is the world''s largest integrated leisure tourism business — a vertically integrated tour operator that owns the hotels, the cruise ships, the airlines and the retail brands it sells through, serving 34.7 million customers a year across tour operators in 18 countries. The United Kingdom is its largest single source market: TUI UK & Ireland and the UK-registered carrier TUI Airways sit at the centre of the group, alongside Marella Cruises, TUI Musement and the TUI Blue, Robinson and TUI Magic Life hotel brands. The group is domiciled in Hannover, Germany and listed on the Frankfurt MDAX, having ended its London primary listing in 2023. TUI sits at the supply end of the travel distribution chain rather than the intermediation end — it is the principal that creates package holidays, not a GDS or a channel manager — and it distributes chiefly through its own retail estate and websites, supplemented by B2B feeds to travel agents, OTAs and metasearch partners. On the API
   front TUI runs a real, publicly readable developer portal at developer.tui fronted by Apigee X, with 21 documented API products covering flight shopping and booking, departure control, packages, accommodation content, cruise and metasearch distribution. The documentation is genuinely open — base URLs, endpoints, auth flows, quota tiers, downloadable Postman collections and a public OpenAPI 3.0 document for every one of the 21 products (1,261 operations in total, served from the portal''s Swagger UI) are all published without a login — but the runtime is not: every API product requires a partner-manager approval, most airline APIs additionally require a Navitaire New Skies agent profile and a production IP whitelist, and the TUI fly OTA API states plainly that step one is to conclude a contract. There is no self-serve key, no published developer terms of use (the portal''s terms page is still unfilled lorem-ipsum placeholder text), no idempotency contract on any booking or payment operation,
@@ -951,17 +960,17 @@ modified: '2026-10-06'
 name: TUI Group
 nav: Providers
 network: true
-overview: 'TUI Group publishes 113 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Airline Profile API, APIS Message API, and 110 more. Tagged areas include Travel, United Kingdom, Aviation, Airlines, and Tour Operator.
+overview: 'TUI Group publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 113 APIs, including Account API, Airline Profile API, APIS Message API, and 110 more. Tagged areas include Travel, United Kingdom, Aviation, Airlines, and Tour Operator.
 
 
   The TUI Group catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TUI Group''s developer surface includes engineering blog, authentication, changelog, sandbox, documentation, API reference, signup flow, and 50 more developer resources.'
+  TUI Group''s developer surface includes engineering blog, authentication, changelog, sandbox, documentation, API reference, signup flow, and 51 more developer resources.'
 random_paper: 4
 rate_limits:
 - limit_count: 6
-  name: Tui Group Rate Limits
+  name: TUI Group Rate Limits
   slug: tui-group-rate-limits
 rules:
 - authorship: generated
@@ -977,15 +986,32 @@ rules:
     warn: 22
   slug: tui-group-rules
 scopes:
-- name: Tui Group Scopes
+- name: TUI Group Scopes
   scope_count: 1
   slug: tui-group-scopes
   summary_line: 1 scope · clientCredentials
 score:
   band: strong
-  composite: 55.8
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 52.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.01
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 54.5
     catalog_earned_first_party: 12.0
     catalog_gap: 60.5
@@ -993,12 +1019,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 26.6
     contract_governance: 31.8
-    contract_quality: 49.5
+    contract_quality: 54.2
     developer_ergonomics: 70.8
-    discoverability: 78.6
-    operational_transparency: 60.5
+    discoverability: 85.7
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1007,7 +1033,13 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 55.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1024,8 +1056,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1033,15 +1065,15 @@ score:
 screenshot: https://apis.io/screenshots/tui-group/tui-group-2026-08-17T082459.png
 security:
 - kind: authentication
-  name: Tui Group Authentication
+  name: TUI Group Authentication
   slug: tui-group-authentication
   summary_line: apiKey/http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Tui Group Domain Security
+  name: TUI Group Domain Security
   slug: tui-group-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tui Group Vulnerability Disclosure
+  name: TUI Group Vulnerability Disclosure
   slug: tui-group-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

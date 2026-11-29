@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Web & Social Media Content API for Developers
@@ -187,6 +191,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://supadata.ai/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/supadata-ai/terms/supadata-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/supadata-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/supadata-ai/privacy/supadata-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/supadata-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/supadata-ai/eligibility/supadata-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/supadata-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/supadata-ai/data-license/supadata-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/supadata-ai-data-license.yml
 created: '2026-10-31'
 description: Supadata provides a Video Transcript API that extracts transcripts, metadata, and structured JSON from videos on YouTube, TikTok, Instagram, Facebook, and X (Twitter). It offers free tier Python and JavaScript SDKs, batch processing, search, and web scraping endpoints, supporting transcript translation, metadata retrieval, and content extraction for AI-driven video analysis applications.
 image: https://supadata.ai/opengraph-image.png?c5c0b1e213ff92af
@@ -210,8 +234,8 @@ overview: 'supadata-ai publishes 1 API contract indexed on the [APIs.io](https:/
   The supadata-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  supadata-ai''s developer surface includes authentication, sandbox, changelog, API reference, documentation, pricing, engineering blog, and 24 more developer resources.'
-random_paper: 18
+  supadata-ai''s developer surface includes authentication, sandbox, changelog, API reference, documentation, pricing, engineering blog, and 28 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -226,24 +250,47 @@ rules:
     warn: 2
   slug: supadata-ai-rules
 score:
-  band: thin
-  composite: 29.7
+  band: developing
+  composite: 41.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.58
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 35.6
-    contract_quality: 14.7
-    developer_ergonomics: 45.7
-    discoverability: 65.0
-    operational_transparency: 18.4
-  previous_composite: 39.9
+    contract_quality: 17.5
+    developer_ergonomics: 66.0
+    discoverability: 75.0
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -253,22 +300,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/supadata-ai/supadata-ai-2026-11-03T144031.png
 security:
 - kind: authentication
-  name: Supadata Ai Authentication
+  name: supadata-ai Authentication
   slug: supadata-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Supadata Ai Domain Security
+  name: supadata-ai Domain Security
   slug: supadata-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Standard Ethereum JSON-RPC 2.0 interface to the Bitfinity EVM mainnet (Chain ID 355110). Supports the standard eth_*, net_*, and web3_* method namespaces for reading chain state, submitting transactio
@@ -134,10 +138,21 @@ overview: 'InfinitySwap is listed with 1 API on the [APIs.io](https://apis.io/) 
 
 
   InfinitySwap''s developer surface includes documentation, getting-started guide, engineering blog, support, signup flow, sandbox, authentication, and 10 more developer resources.'
-random_paper: 21
+random_paper: 17
 score:
   band: emerging
-  composite: 18.4
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 18.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.84
   coverage:
     artifact_dirs: 12
     catalog_earned: 37.0
@@ -152,8 +167,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 50.0
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 18.4
+    operational_transparency: 4.8
+  previous_composite: 17.8
   provenance:
     conformance: derived
   regulatory:
@@ -161,9 +176,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -172,11 +187,11 @@ score:
 screenshot: https://apis.io/screenshots/infinityswap/infinityswap-2026-07-25T222407.png
 security:
 - kind: authentication
-  name: Infinityswap Authentication
+  name: InfinitySwap Authentication
   slug: infinityswap-authentication
   summary_line: none · 1 scheme
 - kind: domain-security
-  name: Infinityswap Domain Security
+  name: InfinitySwap Domain Security
   slug: infinityswap-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: infinityswap

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
-  name: Lemonmarkets Agentic Access
+  name: lemon.markets Agentic Access
   operation_count: 96
   slug: lemonmarkets-agentic-access
   summary_line: 96 operations · 33 acting
@@ -346,6 +350,26 @@ common:
   title: ''
   type: Blog
   url: https://lemon.markets/en-de/blog
+- group: commercial
+  href: https://artifacts.apis.io/lemonmarkets/terms/lemonmarkets-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lemonmarkets-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lemonmarkets/privacy/lemonmarkets-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lemonmarkets-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lemonmarkets/eligibility/lemonmarkets-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lemonmarkets-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lemonmarkets/data-license/lemonmarkets-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lemonmarkets-data-license.yml
 created: '2026-07-17'
 description: lemon.markets is a Berlin-based, BaFin-licensed investment firm that sells brokerage infrastructure as an API. Its Brokerage API lets fintechs, banks and platforms embed investing — account opening and KYC/identification, securities accounts, order placement and execution, trades, positions, transactions, withdrawals, settlements, corporate actions, income distributions, tax exemption orders (Freistellungsauftrag) and treasury products — without building or licensing a broker-dealer stack themselves. Coverage spans 10,000+ ETFs, ETPs, stocks, bonds and funds, and the platform supports omnibus, fully disclosed and BPO (business process outsourcing) operating models. The REST API is complemented by a webhook/event surface, an Idempotency-Key contract on order placement, and a sandbox environment with published test ISINs. API access is invite-only.
 image: https://www.lemon.markets/favicon.ico
@@ -354,14 +378,14 @@ modified: '2026-08-08'
 name: lemon.markets
 nav: Providers
 network: true
-overview: 'lemon.markets publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts: General API, Accounts: ID+V API, Batch Orders API, and 14 more. Tagged areas include Company, Fintech, Brokerage, Investing, and Trading.
+overview: 'lemon.markets publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Accounts: General API, Accounts: ID+V API, Batch Orders API, and 14 more. Tagged areas include Company, Fintech, Brokerage, Investing, and Trading.
 
 
   The lemon.markets catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  lemon.markets'' developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, changelog, support, and 27 more developer resources.'
-random_paper: 2
+  lemon.markets'' developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, changelog, support, and 31 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -377,22 +401,39 @@ rules:
   slug: lemonmarkets-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.45
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 55.0
+    contract_quality: 56.9
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -401,7 +442,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 40.5
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -418,20 +459,20 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/lemonmarkets/lemonmarkets-2026-07-25T224849.png
 security:
 - kind: authentication
-  name: Lemonmarkets Authentication
+  name: lemon.markets Authentication
   slug: lemonmarkets-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Lemonmarkets Domain Security
+  name: lemon.markets Domain Security
   slug: lemonmarkets-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 9

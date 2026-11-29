@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for accessing Altmetric data such as metrics, details pages, and badges.
@@ -167,6 +171,31 @@ common:
   title: ''
   type: ImplementationGuide
   url: https://implementation-docs.altmetric.com/
+- group: commercial
+  href: https://artifacts.apis.io/altmetric-com/terms/altmetric-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/altmetric-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/altmetric-com/privacy/altmetric-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/altmetric-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/altmetric-com/eligibility/altmetric-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/altmetric-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/altmetric-com/ai-preferences/altmetric-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/altmetric-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/altmetric-com/data-license/altmetric-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/altmetric-com-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: Documentation is public but no OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL contracts were found.
@@ -213,8 +242,8 @@ overview: 'Altmetric is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Altmetric catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Altmetric''s developer surface includes changelog, support, engineering blog, getting-started guide, documentation, and 21 more developer resources.'
-random_paper: 9
+  Altmetric''s developer surface includes changelog, support, engineering blog, getting-started guide, documentation, and 26 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -229,24 +258,41 @@ rules:
     warn: 1
   slug: altmetric-com-rules
 score:
-  band: thin
-  composite: 29.2
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 18.4
+      score: 30.4
+      weight: 0.15
+    base: 39.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.0
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 24
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 24.8
-    developer_ergonomics: 21.4
-    discoverability: 57.1
-    operational_transparency: 31.6
-  previous_composite: 38.6
+    contract_quality: 27.6
+    developer_ergonomics: 35.7
+    discoverability: 67.9
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.0
   provenance:
     conformance: first-party
     contracts:
@@ -260,21 +306,21 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Altmetric Com Domain Security
+  name: Altmetric Domain Security
   slug: altmetric-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Altmetric Com Vulnerability Disclosure
+  name: Altmetric Vulnerability Disclosure
   slug: altmetric-com-vulnerability-disclosure
   summary_line: no policy recorded
 slug: altmetric-com

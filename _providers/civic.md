@@ -15,33 +15,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -178,6 +183,16 @@ common:
   title: ''
   type: Contact
   url: mailto:bd@civic.com
+- group: commercial
+  href: https://artifacts.apis.io/civic/terms/civic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/civic-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/civic/data-license/civic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/civic-data-license.yml
 created: '2026-06-14'
 description: Civic is a digital identity and security platform offering authentication, identity verification, and AI agent security infrastructure. Core products include Civic Hub (a Model Context Protocol gateway with guardrails, audit logging, secret management, and instant revocation for AI agents connecting to tools), Civic Auth (OAuth 2.0 / PKCE authentication for web and mobile apps with email, Google, and Web3 wallet sign-in plus embedded wallets on Solana and EVM chains), and Civic Labs (open-source agent infrastructure components). Originally known as a Web3 identity and KYC verification platform issuing Civic Passes (non-transferable on-chain tokens representing verified user attributes), Civic has evolved into a broader agent security layer. The Hub MCP gateway exposes a single Streamable HTTP endpoint backed by 80+ pre-built MCP server integrations and is compatible with 23+ AI agent frameworks.
 examples:
@@ -219,13 +234,13 @@ modified: '2026-10-06'
 name: Civic
 nav: Providers
 network: true
-overview: 'Civic publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Pass API, Piirequest API, and 2 more. Tagged areas include AI Agents, Authentication, Digital Identity, Identity Verification, and KYC.
+overview: 'Civic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Pass API, Piirequest API, and 2 more. Tagged areas include AI Agents, Authentication, Digital Identity, Identity Verification, and KYC.
 
 
   The Civic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Civic''s developer surface includes authentication, documentation, getting-started guide, developer portal, signup flow, pricing, engineering blog, and 15 more developer resources.'
+  Civic''s developer surface includes authentication, documentation, getting-started guide, developer portal, signup flow, pricing, engineering blog, and 17 more developer resources.'
 plans:
 - name: Civic Plans Pricing
   plan_count: 7
@@ -233,7 +248,7 @@ plans:
 - name: Civic Price Estimates
   plan_count: 0
   slug: civic-price-estimates
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Civic Rate Limits
@@ -257,23 +272,40 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 53.0
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 19.5
+      score: 24.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.68
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 65.3
     catalog_earned_first_party: 12.0
     catalog_gap: 49.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 9.8
-    contract_quality: 61.9
+    contract_quality: 67.1
     developer_ergonomics: 63.1
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 51.6
+    discoverability: 73.2
+    operational_transparency: 33.3
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     contracts:
@@ -287,8 +319,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

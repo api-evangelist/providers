@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 6.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 4
   human_in_the_loop: 0
-  name: Agentsgetpaidmore Com Agentic Access
-  operation_count: 1
+  name: Agents Get Paid More Agentic Access
+  operation_count: 15
   slug: agentsgetpaidmore-com-agentic-access
-  summary_line: 1 operation
+  summary_line: 15 operations · 4 acting
 api_count: 2
 apis:
 - description: Sales site API for Agents Get Paid Kit providing MCP tools and payment concepts.
@@ -128,7 +132,7 @@ modified: '2026-11-01'
 name: Agents Get Paid More
 nav: Providers
 network: true
-overview: 'Agents Get Paid More publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Payments, Monetization, x402, and MCP.
+overview: 'Agents Get Paid More publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Fintech, Payments, Monetization, x402, and MCP.
 
 
   The Agents Get Paid More catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -136,13 +140,13 @@ overview: 'Agents Get Paid More publishes 1 API contract indexed on the [APIs.io
 
   Agents Get Paid More''s developer surface includes API reference, pricing, FAQ, support, and 10 more developer resources.'
 plans:
-- name: Agentsgetpaidmore Com Plans Pricing
+- name: Agents Get Paid More Plans Pricing
   plan_count: 2
   slug: agentsgetpaidmore-com-plans-pricing
-random_paper: 15
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Agentsgetpaidmore Com Rate Limits
+  name: Agents Get Paid More Rate Limits
   slug: agentsgetpaidmore-com-rate-limits
 rules:
 - authorship: generated
@@ -158,13 +162,30 @@ rules:
     warn: 1
   slug: agentsgetpaidmore-com-rules
 scopes:
-- name: Agentsgetpaidmore Com Scopes
+- name: Agents Get Paid More Scopes
   scope_count: 0
   slug: agentsgetpaidmore-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 17.6
+  composite: 19.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.91
+      facet: regulatory
+      mean: 19.5
+      score: 13.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 20.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.04
   coverage:
     artifact_dirs: 27
     catalog_earned: 49.5
@@ -172,15 +193,15 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 6.0
-    developer_ergonomics: 10.7
-    discoverability: 66.1
+    contract_quality: 7.1
+    developer_ergonomics: 21.4
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 20.8
+  previous_composite: 19.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -195,21 +216,20 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agentsgetpaidmore Com Authentication
+  name: Agents Get Paid More Authentication
   slug: agentsgetpaidmore-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agentsgetpaidmore Com Domain Security
+  name: Agents Get Paid More Domain Security
   slug: agentsgetpaidmore-com-domain-security
   summary_line: TLSv1.3
 slug: agentsgetpaidmore-com

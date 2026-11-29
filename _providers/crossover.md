@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Crossover provides a developer portal with API reference pages, but no machine‑readable OpenAPI/GraphQL/AsyncAPI contract was found.
@@ -135,6 +139,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.crossover.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/crossover/terms/crossover-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crossover-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crossover/privacy/crossover-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crossover-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crossover/eligibility/crossover-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crossover-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/crossover/ai-preferences/crossover-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/crossover-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/crossover/data-license/crossover-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crossover-data-license.yml
 coverage:
   checked: '2026-10-11'
   detail: 'API reference page https://www.crossover.com/api returns HTML with no machine‑readable spec, and attempts to fetch OpenAPI endpoints returned 404. '
@@ -153,27 +182,38 @@ network: true
 overview: 'Crossover is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Recruiting, Remote Work, Artificial Intelligence, and Talent Marketplace.
 
 
-  Crossover''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 14 more developer resources.'
-random_paper: 14
+  Crossover''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
+random_paper: 10
 score:
-  band: emerging
-  composite: 16.2
+  band: thin
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 28.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.43
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 22.6
-    discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 27.2
+    developer_ergonomics: 45.2
+    discoverability: 66.1
+    operational_transparency: 23.8
+  previous_composite: 29.4
   provenance:
     mcp: unknown
   regulatory:
@@ -181,10 +221,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 23.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
-  name: Bigoven Agentic Access
+  name: BigOven Agentic Access
   operation_count: 66
   slug: bigoven-agentic-access
   summary_line: 66 operations · 33 acting
@@ -366,7 +370,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Bigoven Finops
+  name: BigOven Finops
   primary_unit: ''
   service_category: ''
   slug: bigoven-finops
@@ -551,7 +555,7 @@ modified: '2026-06-13'
 name: BigOven
 nav: Providers
 network: true
-overview: 'BigOven publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collection API, GroceryList API, Images API, and 4 more. Tagged areas include Recipes, Meal Planning, Grocery Lists, Nutrition, and Food.
+overview: 'BigOven publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Collection API, GroceryList API, Images API, and 4 more. Tagged areas include Recipes, Meal Planning, Grocery Lists, Nutrition, and Food.
 
 
   The BigOven catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -559,13 +563,13 @@ overview: 'BigOven publishes 7 API contracts indexed on the [APIs.io](https://ap
 
   BigOven''s developer surface includes authentication, documentation, engineering blog, pricing, and 9 more developer resources.'
 plans:
-- name: Bigoven Plans Pricing
+- name: BigOven Plans Pricing
   plan_count: 5
   slug: bigoven-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Bigoven Rate Limits
+  name: BigOven Rate Limits
   slug: bigoven-rate-limits
 rules:
 - authorship: generated
@@ -580,8 +584,25 @@ rules:
     warn: 4
   slug: bigoven-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 26.5
+  band: emerging
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.97
   coverage:
     artifact_dirs: 19
     catalog_earned: 48.3
@@ -589,15 +610,15 @@ score:
     catalog_gap: 66.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 49.7
+    contract_quality: 54.2
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 25.4
+    operational_transparency: 4.8
+  previous_composite: 26.0
   provenance:
     agentic_access: derived
     contracts:
@@ -610,9 +631,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -620,11 +641,11 @@ score:
 screenshot: https://apis.io/screenshots/bigoven/bigoven-2026-06-20T173235.png
 security:
 - kind: authentication
-  name: Bigoven Authentication
+  name: BigOven Authentication
   slug: bigoven-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Bigoven Domain Security
+  name: BigOven Domain Security
   slug: bigoven-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bigoven

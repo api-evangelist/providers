@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -107,7 +111,7 @@ apis:
 - description: The Webhooks API from Aztec Energy — 1 operation(s) for webhooks.
   name: Aztec Energy Webhooks API
   slug: aztec-energy-webhooks-api
-artifact_total: 34
+artifact_total: 38
 common:
 - group: agent
   href: https://artifacts.apis.io/aztec-energy/agentic-access/aztec-energy-agentic-access.yml
@@ -211,6 +215,18 @@ json_schemas:
 - name: Body_estimer_radiateur_admin_estimer_radiateur_post
   property_count: 4
   slug: aztec-energy-body-estimer-radiateur-admin-estimer-radiateur-post
+- name: Body_login_post_login_post
+  property_count: 2
+  slug: aztec-energy-body-login-post-login-post
+- name: Body_mot_de_passe_oublie_post_mot_de_passe_oublie_post
+  property_count: 1
+  slug: aztec-energy-body-mot-de-passe-oublie-post-mot-de-passe-oublie-post
+- name: Body_plateforme_marques_pac_plateforme_comptes__installer_id__marques_post
+  property_count: 1
+  slug: aztec-energy-body-plateforme-marques-pac-plateforme-comptes-installer-id-marques-post
+- name: Body_reinitialiser_mot_de_passe_post_reinitialiser_mot_de_passe__token__post
+  property_count: 2
+  slug: aztec-energy-body-reinitialiser-mot-de-passe-post-reinitialiser-mot-de-passe-token-post
 jsonld:
 - class_count: 22
   name: Aztec Energy Context
@@ -225,7 +241,7 @@ modified: '2026-11-02'
 name: Aztec Energy
 nav: Providers
 network: true
-overview: 'Aztec Energy publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including A Propos API, Admin API, Assistants Ia API, and 16 more. Tagged areas include Energy, Heat Pumps, Installer Tools, Software-as-a-Service, and French.
+overview: 'Aztec Energy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including A Propos API, Admin API, Assistants Ia API, and 16 more. Tagged areas include Energy, Heat Pumps, Installer Tools, Software-as-a-Service, and French.
 
 
   The Aztec Energy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -236,7 +252,7 @@ plans:
 - name: Aztec Energy Plans Pricing
   plan_count: 0
   slug: aztec-energy-plans-pricing
-random_paper: 6
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Aztec Energy Rate Limits
@@ -260,24 +276,47 @@ scopes:
   slug: aztec-energy-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.3
+  band: thin
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 13.2
+      score: 18.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.73
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 22.0
-    contract_quality: 50.0
-    developer_ergonomics: 8.3
-    discoverability: 56.7
+    contract_quality: 51.8
+    developer_ergonomics: 16.7
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 28.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 27.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,14 +331,13 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
   name: Aztec Energy Authentication

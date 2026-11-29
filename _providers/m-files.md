@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: JSON over HTTPS REST API for the M-Files information management platform. Served per M-Files Server / Cloud vault under a /REST/ base path; supports objects, files, vaults, views, value lists, and sea
@@ -164,6 +168,16 @@ common:
   title: ''
   type: WellKnown
   url: well-known/m-files-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/m-files/privacy/m-files-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/m-files-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/m-files/compliance/m-files-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/m-files-compliance.yml
 created: '2026-07-17'
 description: M-Files is a metadata-driven document and information management platform that connects documents to their business context, turning disconnected files into connected, trusted information. It provides AI-powered document management with built-in governance, workflow and document automation, and compliance, and integrates deeply with Microsoft 365. Trusted by 6,000+ organizations, M-Files exposes developer access through the M-Files Web Service (MFWS) REST API, a COM/.NET API, and the UIX and Vault Application Framework (VAF) extensibility frameworks. It was surfaced as a portfolio company of Partech.
 image: https://www.m-files.com/favicon.ico
@@ -175,13 +189,24 @@ network: true
 overview: 'M-Files is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Infrastructure Saas, Document Management, Information Management, and Content Services.
 
 
-  M-Files'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 20 more developer resources.'
-random_paper: 13
+  M-Files'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 22 more developer resources.'
+random_paper: 9
 score:
   band: thin
   composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    base: 33.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.56
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -189,12 +214,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 64.3
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   previous_composite: 35.6
   provenance:
     conformance: first-party
@@ -208,8 +233,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -218,19 +243,19 @@ score:
 screenshot: https://apis.io/screenshots/m-files/m-files-2026-07-25T225802.png
 security:
 - kind: authentication
-  name: M Files Authentication
+  name: M-Files Authentication
   slug: m-files-authentication
   summary_line: oauth2/apiKey/http · 6 schemes
 - kind: domain-security
-  name: M Files Domain Security
+  name: M-Files Domain Security
   slug: m-files-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: M Files Vulnerability Disclosure
+  name: M-Files Vulnerability Disclosure
   slug: m-files-vulnerability-disclosure
   summary_line: disclosure policy published
 - kind: trust-center
-  name: M Files Trust Center
+  name: M-Files Trust Center
   slug: m-files-trust-center
   summary_line: ISO/IEC 27001, SOC 2, GDPR
 slug: m-files

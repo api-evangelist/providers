@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: A SAML 2.0 identity provider serving live machine-readable metadata, with Redirect/SSO, POST/SSO, POST-SimpleSign/SSO, POST/SLO and SOAP/Redirect/SLO bindings and a signing certificate rotated 2026-05
@@ -60,6 +64,7 @@ apis:
   slug: recruit-corehr-tenancy
 - baseURL: https://ora.ox.ac.uk/oai2
   baseurl_source: declared
+  conformant_ops: 0
   description: IIIF Image, Presentation and Change Discovery endpoints.
   name: University of Oxford IIIF API
   slug: university-of-oxford-iiif-api
@@ -264,35 +269,55 @@ common:
   title: ''
   type: Blogs
   url: blogs/blogs.json
+- group: commercial
+  href: https://artifacts.apis.io/university-of-oxford/terms/university-of-oxford-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-oxford-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-oxford/privacy/university-of-oxford-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-oxford-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-oxford/eligibility/university-of-oxford-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-oxford-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-oxford/data-license/university-of-oxford-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-oxford-data-license.yml
 created: '2026-06-03'
 description: 'The University of Oxford is a collegiate public research university in Oxford, United Kingdom, and a Russell Group member. It operates no central developer programme, no API portal, no developer account and no authenticated API of any kind — and the one it used to run, the Open Data Service at data.ox.ac.uk with OxPoints linked data, places, courses and vacancies over REST and SPARQL, was decommissioned without a successor; that domain and the Mobile Oxford API host no longer resolve. What Oxford does operate, entirely inside its library and research-infrastructure estate, is more substantial than that absence suggests: the Bodleian Libraries run a conformant IIIF stack at iiif.bodleian.ox.ac.uk (Image API 2.1 level 2, Presentation API 2.1 and a Change Discovery 1.0 activity stream over 21,843 items), two independent OAI-PMH data providers (ORA and the Oxford Text Archive), an undocumented but live JSON search API over the institutional repository, and a Shibboleth identity
   provider registered in the UK Access Management Federation and eduGAIN alongside 35 federated service providers across central IT, departments and colleges. Four of the twelve education-regime domain standards are evidenced directly in what those endpoints return: OAI-PMH, DataCite, ORCID and SAML/Shibboleth. Set against that, four significant surfaces carrying Oxford''s name are vendor contracts running under a tenancy and are recorded here as such rather than credited to the University: the Sustainable Digital Scholarship research data portal at portal.sds.ox.ac.uk is Figshare, SOLO is Ex Libris Primo VE, the VLE is Instructure Canvas, and recruitment is CoreHR. Nothing Oxford operates is documented with a machine-readable contract; every OpenAPI and schema in this repository was derived by API Evangelist from live responses and is marked as such.'
 examples:
 - key_count: 6
-  name: University Of Oxford Bodleian Iiif Activity Stream
+  name: University of Oxford Bodleian Iiif Activity Stream
   slug: university-of-oxford-bodleian-iiif-activity-stream
 - key_count: 6
-  name: University Of Oxford Bodleian Iiif Collection Top
+  name: University of Oxford Bodleian Iiif Collection Top
   slug: university-of-oxford-bodleian-iiif-collection-top
 - key_count: 9
-  name: University Of Oxford Bodleian Iiif Image Info
+  name: University of Oxford Bodleian Iiif Image Info
   slug: university-of-oxford-bodleian-iiif-image-info
 - key_count: 16
-  name: University Of Oxford Bodleian Iiif Manifest
+  name: University of Oxford Bodleian Iiif Manifest
   slug: university-of-oxford-bodleian-iiif-manifest
 - key_count: 3
-  name: University Of Oxford Bodleian Iiif Service Description
+  name: University of Oxford Bodleian Iiif Service Description
   slug: university-of-oxford-bodleian-iiif-service-description
 - key_count: 2
-  name: University Of Oxford Ora Object Response
+  name: University of Oxford Ora Object Response
   slug: university-of-oxford-ora-object-response
 - key_count: 4
-  name: University Of Oxford Ora Search Response
+  name: University of Oxford Ora Search Response
   slug: university-of-oxford-ora-search-response
 finops:
 - has_sources: true
   method: derived
-  name: University Of Oxford Finops
+  name: University of Oxford Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-oxford-finops
@@ -318,21 +343,21 @@ modified: '2026-10-06'
 name: University of Oxford
 nav: Providers
 network: true
-overview: 'University of Oxford publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including IIIF API, Repository API, and 6 more. Tagged areas include University, Higher Education, Education, Research, and United Kingdom.
+overview: 'University of Oxford publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including IIIF API, Repository API, and 6 more. Tagged areas include University, Higher Education, Education, Research, and United Kingdom.
 
 
   The University of Oxford catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Oxford''s developer surface includes engineering blog, documentation, API reference, GitHub presence, status page, support, code examples, and 36 more developer resources.'
+  University of Oxford''s developer surface includes engineering blog, documentation, API reference, GitHub presence, status page, support, code examples, and 40 more developer resources.'
 plans:
-- name: University Of Oxford Plans Pricing
+- name: University of Oxford Plans Pricing
   plan_count: 2
   slug: university-of-oxford-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: University Of Oxford Rate Limits
+  name: University of Oxford Rate Limits
   slug: university-of-oxford-rate-limits
 rules:
 - authorship: generated
@@ -347,15 +372,26 @@ rules:
     warn: 2
   slug: university-of-oxford-rules
 scopes:
-- name: University Of Oxford Scopes
+- name: University of Oxford Scopes
   scope_count: 0
   slug: university-of-oxford-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 34.3
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 34.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.52
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 67.0
     catalog_earned_first_party: 17.0
     catalog_gap: 48.0
@@ -363,12 +399,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 22.7
-    contract_quality: 24.4
+    contract_quality: 27.1
     developer_ergonomics: 35.7
     discoverability: 62.5
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -377,7 +413,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 34.3
+  previous_composite: 35.5
   provenance:
     conformance: first-party
     contracts:
@@ -390,9 +426,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -401,11 +437,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-oxford/university-of-oxford-2026-06-20T200220.png
 security:
 - kind: authentication
-  name: University Of Oxford Authentication
+  name: University of Oxford Authentication
   slug: university-of-oxford-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Oxford Domain Security
+  name: University of Oxford Domain Security
   slug: university-of-oxford-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-oxford

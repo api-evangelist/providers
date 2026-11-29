@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -97,6 +101,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://nexthop.ai/website-terms-and-conditions-of-use/
+- group: commercial
+  href: https://artifacts.apis.io/nexthop-ai/terms/nexthop-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nexthop-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nexthop-ai/privacy/nexthop-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nexthop-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nexthop-ai/eligibility/nexthop-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nexthop-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nexthop-ai/ai-preferences/nexthop-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nexthop-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nexthop-ai/data-license/nexthop-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nexthop-ai-data-license.yml
 created: '2026-07-17'
 description: Nexthop AI is a networking infrastructure company building next-generation, highly efficient AI and cloud networking for hyperscalers and neo-cloud operators. Founded by former Arista Networks operations leader Anshul Sadana, it designs scale-out and scale-across Ethernet switches, a networking software portfolio, and optics and cables engineered to lower the cost per token of large GPU clusters by improving power efficiency, cost, reliability, and speed of deployment. The company raised a $500M Series B led by Lightspeed Venture Partners and Andreessen Horowitz at a $4.2B valuation and is tracked in the API Evangelist network as a Kleiner Perkins portfolio lead. It publishes no public web/REST API surface; this profile captures company identity and domain security posture.
 image: https://nexthop.ai/wp-content/uploads/2025/02/logo-color.svg
@@ -108,13 +137,24 @@ network: true
 overview: 'Nexthop AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Networking, Infrastructure, and Switches.
 
 
-  Nexthop AI''s developer surface includes engineering blog, product news, support, documentation, and 10 more developer resources.'
-random_paper: 13
+  Nexthop AI''s developer surface includes engineering blog, product news, support, documentation, and 15 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 13.4
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 16.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.69
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -122,21 +162,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 13.4
+  previous_composite: 15.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -145,7 +186,7 @@ score:
 screenshot: https://apis.io/screenshots/nexthop-ai/nexthop-ai-2026-08-07T185224.png
 security:
 - kind: domain-security
-  name: Nexthop Ai Domain Security
+  name: Nexthop AI Domain Security
   slug: nexthop-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: nexthop-ai

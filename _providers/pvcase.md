@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://core-v1.carbon.prod.andersonopt.com
@@ -182,12 +186,22 @@ common:
   title: ''
   type: Overlay
   url: overlays/pvcase-anderson-optimization-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/pvcase/privacy/pvcase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pvcase-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pvcase/compliance/pvcase-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pvcase-compliance.yml
 created: '2026-08-26'
 description: 'PVcase is a Lithuanian solar engineering software company building an end-to-end platform for utility-scale and commercial photovoltaic project development, covering site prospecting, land and grid screening, ground-mount and roof-mount PV layout design, terrain-aware engineering and energy yield simulation. Its product family includes PVcase Prospect (site selection, parcel and landowner data, interconnection capacity and buildable-area analysis, built on the Anderson Optimization platform it acquired in June 2023), PVcase Ground Mount and Roof Mount (AutoCAD-based PV layout design), and PVcase Yield (energy simulation). The developer surface is narrow and early: a beta REST API for PVcase Prospect, documented under "Advanced tools" in the Prospect GitBook documentation as an Anderson Optimization API with an OpenAPI 3.0.3 description covering teams, projects and geospatial assets, offered to enterprise customers alongside a read-only WMS layer and SSO.'
 finops:
 - has_sources: true
   method: derived
-  name: Pvcase Finops
+  name: PVcase Finops
   primary_unit: ''
   service_category: ''
   slug: pvcase-finops
@@ -198,21 +212,21 @@ modified: '2026-08-26'
 name: PVcase
 nav: Providers
 network: true
-overview: 'PVcase publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Asset API, Company API, Project API, and 1 more. Tagged areas include Solar, Energy, Renewable Energy, Photovoltaics, and Geospatial.
+overview: 'PVcase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Asset API, Company API, Project API, and 1 more. Tagged areas include Solar, Energy, Renewable Energy, Photovoltaics, and Geospatial.
 
 
   The PVcase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PVcase''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 19 more developer resources.'
+  PVcase''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 21 more developer resources.'
 plans:
-- name: Pvcase Plans Pricing
+- name: PVcase Plans Pricing
   plan_count: 1
   slug: pvcase-plans-pricing
 random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Pvcase Rate Limits
+  name: PVcase Rate Limits
   slug: pvcase-rate-limits
 rules:
 - authorship: generated
@@ -229,9 +243,26 @@ rules:
   slug: pvcase-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.48
+      facet: regulatory
+      mean: 13.2
+      score: 16.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.3
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -239,18 +270,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 46.8
     contract_governance: 13.6
-    contract_quality: 45.8
+    contract_quality: 49.9
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - lithuania
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 44.4
+  previous_composite: 42.3
   provenance:
     conformance: derived
     contracts:
@@ -265,9 +296,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -275,19 +306,19 @@ score:
 screenshot: https://apis.io/screenshots/pvcase/pvcase-2026-09-02T152352.png
 security:
 - kind: authentication
-  name: Pvcase Authentication
+  name: PVcase Authentication
   slug: pvcase-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Pvcase Domain Security
+  name: PVcase Domain Security
   slug: pvcase-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Pvcase Vulnerability Disclosure
+  name: PVcase Vulnerability Disclosure
   slug: pvcase-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Pvcase Trust Center
+  name: PVcase Trust Center
   slug: pvcase-trust-center
   summary_line: SOC 2 Type I, SOC 2 Type II, SOC 3
 skill_count: 2

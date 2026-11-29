@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Automates download of app inventory performance data for InMobi publishers. A single POST to /v3.0/reporting/publisher takes a reportRequest envelope of metrics (adRequests, adImpressions, clicks, ear
@@ -191,13 +195,18 @@ common:
   title: ''
   type: Plans
   url: plans/inmobi-plans-pricing.yml
+- group: other
+  href: https://artifacts.apis.io/inmobi/compliance/inmobi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/inmobi-compliance.yml
 created: '2026-07-17'
 description: InMobi is a global advertising technology and mobile marketing platform headquartered in Bengaluru, India, and backed by SoftBank Vision Fund. It positions itself as the intelligence layer of the consumer internet, connecting brands and consumers across mobile apps and the open web. InMobi's enterprise platforms include InMobi Advertising for brand building, app growth and ad monetization; the InMobi Exchange, a programmatic OpenRTB 2.5 ad exchange for demand-side platforms; InMobi DSP performance solutions; and InMobi CMP (Choice), an IAB TCF-certified consent management platform. InMobi operates four documented, live REST APIs — the Publisher Reporting API 3.0 for inventory performance data, the Ad Management API for managing apps and placements, the DSP Cost API for asynchronous spend reporting, and a Server-to-Server Ad Request API — alongside native mobile ad SDKs for Android (Maven Central) and iOS (CocoaPods and Swift Package Manager). No OpenAPI, AsyncAPI, OAuth server
   or REST client library is published for any of them. Consumer brands include Glance and the 1Weather app.
 finops:
 - has_sources: true
   method: derived
-  name: Inmobi Finops
+  name: InMobi Finops
   primary_unit: domain
   service_category: ''
   slug: inmobi-finops
@@ -211,21 +220,32 @@ network: true
 overview: 'InMobi is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Advertising, AdTech, and Mobile.
 
 
-  InMobi''s developer surface includes documentation, API reference, getting-started guide, support, changelog, engineering blog, pricing, and 23 more developer resources.'
+  InMobi''s developer surface includes documentation, API reference, getting-started guide, support, changelog, engineering blog, pricing, and 24 more developer resources.'
 plans:
-- name: Inmobi Plans Pricing
+- name: InMobi Plans Pricing
   plan_count: 2
   slug: inmobi-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 4
-  name: Inmobi Rate Limits
+  name: InMobi Rate Limits
   slug: inmobi-rate-limits
 score:
   band: developing
-  composite: 49.9
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 44.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.35
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 58.0
     catalog_earned_first_party: 20.0
     catalog_gap: 57.0
@@ -233,12 +253,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 5.3
+    contract_quality: 6.3
     developer_ergonomics: 64.3
     discoverability: 69.6
-    operational_transparency: 60.5
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -246,7 +266,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 49.9
+  previous_composite: 46.3
   provenance:
     conformance: first-party
   regulatory:
@@ -261,8 +281,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -271,15 +291,15 @@ score:
 screenshot: https://apis.io/screenshots/inmobi/inmobi-2026-07-25T222451.png
 security:
 - kind: authentication
-  name: Inmobi Authentication
+  name: InMobi Authentication
   slug: inmobi-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Inmobi Domain Security
+  name: InMobi Domain Security
   slug: inmobi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Inmobi Trust Center
+  name: InMobi Trust Center
   slug: inmobi-trust-center
   summary_line: TAG Certified Against Fraud, IAB Tech Lab, IAB TCF (certified CMP vendor), MMA, GDPR, CCPA
 slug: inmobi

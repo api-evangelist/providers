@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
-  name: Clearbank Agentic Access
+  name: ClearBank Agentic Access
   operation_count: 31
   slug: clearbank-agentic-access
   summary_line: 31 operations · 29 acting
@@ -378,13 +382,33 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://clear.bank/data-protection-and-privacy
+- group: commercial
+  href: https://artifacts.apis.io/clearbank/terms/clearbank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clearbank-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/clearbank/deprecation/clearbank-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/clearbank-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clearbank/eligibility/clearbank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clearbank-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/clearbank/data-license/clearbank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clearbank-data-license.yml
 created: '2026-07-23'
 description: ClearBank is a UK clearing and Banking-as-a-Service bank, founded in 2015 by Nick Ogden (founder of WorldPay) and Charles McManus and granted a banking licence in December 2016 as the first new UK clearing bank in more than 250 years. ClearBank Limited is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority (FRN 754568), with a European subsidiary, ClearBank Europe N.V., authorised by the European Central Bank. It is privately owned, backed by Apax Partners and PPF Group. Built cloud-native on Microsoft Azure, ClearBank is a direct participant in the UK payment schemes (Faster Payments, CHAPS, Bacs) and offers Agency Banking, Embedded Banking, and Transaction Banking to banks, fintechs, and corporates through a single proprietary JSON REST API. Unlike the CMA9 retail banks, ClearBank is not a mandated Open Banking ASPSP and does not publish the OBIE Open Data (ATMs/Branches/Products) or OBIE
   Read/Write (AISP/PISP/CBPII) APIs; its public developer surface is the token-authenticated, RSA-signed ClearBank Financial Institutions API covering GBP accounts and payments, multi-currency accounts, FX, SEPA, cross-border payments, Confirmation of Payee, customer due diligence (KYC), and embedded/retail banking, with a full simulation environment for onboarding.
 finops:
 - has_sources: true
   method: derived
-  name: Clearbank Finops
+  name: ClearBank Finops
   primary_unit: ''
   service_category: ''
   slug: clearbank-finops
@@ -395,18 +419,18 @@ modified: '2026-07-23'
 name: ClearBank
 nav: Providers
 network: true
-overview: 'ClearBank publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Create Fx Quote Endpoint API, Customer API, and 12 more. Tagged areas include Financial Services, Banking, Banking as a Service, Embedded Banking, and Payments.
+overview: 'ClearBank publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Accounts API, Create Fx Quote Endpoint API, Customer API, and 12 more. Tagged areas include Financial Services, Banking, Banking as a Service, Embedded Banking, and Payments.
 
 
   The ClearBank catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ClearBank''s developer surface includes pricing, authentication, sandbox, documentation, getting-started guide, API reference, engineering blog, and 39 more developer resources.'
+  ClearBank''s developer surface includes pricing, authentication, sandbox, documentation, getting-started guide, API reference, engineering blog, and 43 more developer resources.'
 plans:
-- name: Clearbank Plans Pricing
+- name: ClearBank Plans Pricing
   plan_count: 0
   slug: clearbank-plans-pricing
-random_paper: 19
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -422,22 +446,39 @@ rules:
   slug: clearbank-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.08
+      facet: regulatory
+      mean: 20.4
+      score: 27.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 47.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.35
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 46.5
+    contract_quality: 47.6
     developer_ergonomics: 61.3
     discoverability: 78.6
-    operational_transparency: 44.7
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -446,7 +487,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 49.2
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -463,8 +504,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 27.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -472,15 +513,15 @@ score:
 screenshot: https://apis.io/screenshots/clearbank/clearbank-2026-07-25T205542.png
 security:
 - kind: authentication
-  name: Clearbank Authentication
+  name: ClearBank Authentication
   slug: clearbank-authentication
   summary_line: http/custom-signature · 3 schemes
 - kind: domain-security
-  name: Clearbank Domain Security
+  name: ClearBank Domain Security
   slug: clearbank-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Clearbank Vulnerability Disclosure
+  name: ClearBank Vulnerability Disclosure
   slug: clearbank-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

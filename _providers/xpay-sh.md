@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-06'
+  score: 52.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 9
   human_in_the_loop: 0
-  name: Xpay Sh Agentic Access
-  operation_count: 6
+  name: xpay-sh Agentic Access
+  operation_count: 17
   slug: xpay-sh-agentic-access
-  summary_line: 6 operations · 3 acting
+  summary_line: 17 operations · 9 acting
 api_count: 2
 apis:
 - baseURL: https://api.xpay.sh/hub
@@ -69,8 +73,13 @@ apis:
   description: The Wallet API from xpay-sh — 2 operation(s) for wallet.
   name: xpay-sh Wallet API
   slug: xpay-sh-wallet-api
-artifact_total: 18
+artifact_total: 19
 common:
+- group: agent
+  href: https://artifacts.apis.io/xpay-sh/mcp/xpay-sh-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/xpay-sh-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/xpay-sh/agentic-access/xpay-sh-agentic-access.yml
   title: ''
@@ -192,6 +201,14 @@ common:
   url: https://xpay.sh/
 created: '2026-10-30'
 description: xpay✦ is an agent‑readiness stack for commerce, enabling storefronts, content, and APIs to be discoverable, transactable, and monetizable by AI agents such as ChatGPT, Claude, Gemini, and autonomous shoppers. It offers catalog, content, checkout, and order handling, providing a SaaS platform for merchants, publishers, and AI‑driven commerce.
+finops:
+- has_sources: true
+  method: derived
+  name: xpay-sh Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: xpay-sh-finops
+  template: false
 json_schemas:
 - name: CreateRdaRequest
   property_count: 12
@@ -218,18 +235,18 @@ modified: '2026-10-30'
 name: xpay-sh
 nav: Providers
 network: true
-overview: 'xpay-sh publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Rda API, Rdas API, Run API, and 1 more. Tagged areas include Company, Commerce, Artificial Intelligence, Software-as-a-Service, and Agent Readiness.
+overview: 'xpay-sh publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Rda API, Rdas API, Run API, and 1 more. Tagged areas include Company, Commerce, Artificial Intelligence, Software-as-a-Service, and Agent Readiness.
 
 
   The xpay-sh catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  xpay-sh''s developer surface includes authentication, support, pricing, engineering blog, getting-started guide, documentation, API reference, and 19 more developer resources.'
+  xpay-sh''s developer surface includes authentication, support, pricing, engineering blog, getting-started guide, documentation, API reference, and 20 more developer resources.'
 plans:
-- name: Xpay Sh Plans Pricing
+- name: xpay-sh Plans Pricing
   plan_count: 2
   slug: xpay-sh-plans-pricing
-random_paper: 18
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -245,29 +262,46 @@ rules:
   slug: xpay-sh-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.84
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 68.8
+    artifact_dirs: 30
+    catalog_earned: 71.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 46.3
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 1.2
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 63.7
-    developer_ergonomics: 31.5
-    discoverability: 70.5
-    operational_transparency: 2.6
+    contract_quality: 69.3
+    developer_ergonomics: 49.4
+    discoverability: 83.3
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 49.1
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -276,7 +310,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 5
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -289,21 +323,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/xpay-sh/xpay-sh-2026-11-03T150307.png
 security:
 - kind: authentication
-  name: Xpay Sh Authentication
+  name: xpay-sh Authentication
   slug: xpay-sh-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Xpay Sh Domain Security
+  name: xpay-sh Domain Security
   slug: xpay-sh-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

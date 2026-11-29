@@ -1,32 +1,39 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: false
@@ -34,25 +41,31 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Google Fonts Agentic Access
+  name: Google Fonts Developer Agentic Access
   operation_count: 1
   slug: google-fonts-agentic-access
   summary_line: 1 operation
 api_count: 1
 apis:
-- baseURL: https://www.googleapis.com/webfonts/v1
+- baseURL: https://webfonts.googleapis.com
   baseurl_source: declared
-  description: Retrieve font family metadata
-  name: Google Fonts Developer Fonts API
-  slug: google-fonts-fonts-api
-artifact_total: 13
+  description: The Fonts Webfonts API from Google Fonts Developer — 1 operation(s) for fonts webfonts.
+  name: Google Fonts Developer Fonts Webfonts API
+  phrasing_intents:
+  - id: webfonts.webfonts.list
+    intent: List Google Fonts families
+    question: Which Google Fonts families are available to embed on my site?
+  phrasing_ops: 1
+  slug: google-fonts-webfonts-api
+artifact_total: 16
 collections:
 - collection_type: postman
   name: Google Developer Fonts API
@@ -64,6 +77,98 @@ collections:
   name: Google Fonts Developer API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-fonts/rules/google-fonts-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-fonts-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-fonts/rules/google-fonts-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-fonts-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-fonts/json-ld/google-fonts-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-fonts-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-fonts/vocabulary/google-fonts-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-fonts-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-fonts/data-model/google-fonts-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-fonts-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/google-fonts/conventions/google-fonts-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-fonts-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-fonts/errors/google-fonts-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-fonts-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-fonts/conformance/google-fonts-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-fonts-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-fonts/llms/google-fonts-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-fonts-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-fonts/well-known/google-fonts-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-fonts-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-fonts/well-known/google-fonts-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-fonts-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-fonts/hosts/google-fonts-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-fonts-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-fonts/integrations/google-fonts-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-fonts-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/google-fonts/packages/google-fonts-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-fonts-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-fonts/packages/google-fonts-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-fonts-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-452358027:1794451882614179
+- group: auth
+  href: https://artifacts.apis.io/google-fonts/authentication/google-fonts-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/google-fonts-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/google-fonts/plans/google-fonts-plans-pricing.yml
   title: ''
@@ -138,20 +243,27 @@ common:
   title: ''
   type: StatusPage
   url: https://status.cloud.google.com/
-- group: operate
+- group: commercial
+  href: https://artifacts.apis.io/google-fonts/terms/google-fonts-terms-of-service.yml
   title: ''
-  type: Support
-  url: https://developers.google.com/fonts/docs/support
-- group: design
+  type: UsageTerms
+  url: terms/google-fonts-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-fonts/eligibility/google-fonts-eligibility.yml
   title: ''
-  type: JSONLD
-  url: https://raw.githubusercontent.com/api-evangelist/google-fonts/refs/heads/main/json-ld/google-fonts.jsonld
+  type: Eligibility
+  url: eligibility/google-fonts-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-fonts/data-license/google-fonts-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-fonts-data-license.yml
 created: '2026-03-13'
 description: The Google Fonts Developer API provides programmatic access to the metadata for all font families served by Google Fonts. Developers can query for available font families, retrieve details about variants, subsets, and categories, access font file URLs, and work with variable font axis metadata. The API supports sorting and filtering to help applications discover and integrate web fonts.
 finops:
 - has_sources: false
   method: generated
-  name: Google Fonts Finops
+  name: Google Fonts Developer Finops
   primary_unit: request
   service_category: API
   slug: google-fonts-finops
@@ -162,6 +274,10 @@ json_schemas:
   property_count: 0
   slug: google-fonts
 jsonld:
+- class_count: 5
+  name: Google Fonts Context
+  property_count: 19
+  slug: google-fonts-context
 - class_count: 0
   name: Google Fonts Context
   property_count: 9
@@ -171,21 +287,21 @@ modified: '2026-05-19'
 name: Google Fonts Developer
 nav: Providers
 network: true
-overview: 'Google Fonts Developer publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Fonts API. Tagged areas include CSS, Design, Fonts, Google Fonts, and Typography.
+overview: 'Google Fonts Developer is listed with 1 API on the [APIs.io](https://apis.io/) network: Fonts Webfonts API. Tagged areas include CSS, Design, Fonts, Google Fonts, and Typography.
 
 
-  The Google Fonts Developer catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Fonts Developer catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Fonts Developer''s developer surface includes developer portal, getting-started guide, documentation, authentication, support, and 14 more developer resources.'
+  Google Fonts Developer''s developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, and 34 more developer resources.'
 plans:
-- name: Google Fonts Plans Pricing
+- name: Google Fonts Developer Plans Pricing
   plan_count: 3
   slug: google-fonts-plans-pricing
-random_paper: 12
+random_paper: 14
 rate_limits:
 - limit_count: 5
-  name: Google Fonts Rate Limits
+  name: Google Fonts Developer Rate Limits
   slug: google-fonts-rate-limits
 rules:
 - authorship: generated
@@ -199,40 +315,65 @@ rules:
     info: 1
     warn: 4
   slug: google-fonts-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 96
+  extends:
+  - spectral:oas
+  name: Google Fonts Developer API Rules
+  rule_count: 55
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-fonts-rules
 score:
-  band: developing
-  composite: 42.4
+  band: strong
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 54.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.1
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 56.7
+    artifact_dirs: 38
+    catalog_earned: 65.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.4
+    catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 9.8
-    contract_quality: 51.8
-    developer_ergonomics: 44.0
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 42.4
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 75.8
+    developer_ergonomics: 58.3
+    discoverability: 83.9
+    operational_transparency: 35.7
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 33.3
+      total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -240,12 +381,16 @@ score:
     reason: read_only
 screenshot: https://apis.io/screenshots/google-fonts/google-fonts-2026-06-20T182204.png
 security:
+- kind: authentication
+  name: Google Fonts Developer Authentication
+  slug: google-fonts-authentication
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Google Fonts Domain Security
+  name: Google Fonts Developer Domain Security
   slug: google-fonts-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Fonts Vulnerability Disclosure
+  name: Google Fonts Developer Vulnerability Disclosure
   slug: google-fonts-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: google-fonts

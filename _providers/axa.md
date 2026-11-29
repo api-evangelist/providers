@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 11
 common:
@@ -97,6 +101,11 @@ common:
   title: ''
   type: Compliance
   url: ''
+- group: other
+  href: https://artifacts.apis.io/axa/privacy/axa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/axa-privacy-policy.yml
 created: '2026-05-05'
 description: AXA is a French multinational insurance firm and one of the world's largest providers of life, health, property & casualty, and asset management services. AXA does not publish a single global developer portal; technology integration is delivered through country-specific broker and partner portals, AXA Partners B2B2C distribution channels, AXA XL specialty insurance APIs for commercial brokers, and ACORD / EDI standards used across the insurance industry.
 features:
@@ -119,13 +128,24 @@ network: true
 overview: 'AXA is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Financial Services, and Asset Management.
 
 
-  AXA''s developer surface includes engineering blog and 12 more developer resources.'
+  AXA''s developer surface includes engineering blog and 13 more developer resources.'
 random_paper: 2
 score:
   band: minimal
-  composite: 7.9
+  composite: 7.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.31
+      facet: regulatory
+      mean: 16.6
+      score: 7.9
+      weight: 0.15
+    base: 8.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.55
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
@@ -133,26 +153,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 39.3
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 7.9
+  previous_composite: 7.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 13.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -161,7 +182,7 @@ score:
 screenshot: https://apis.io/screenshots/axa/axa-2026-06-20T172806.png
 security:
 - kind: domain-security
-  name: Axa Domain Security
+  name: AXA Domain Security
   slug: axa-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: axa

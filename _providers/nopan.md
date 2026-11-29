@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -242,6 +246,16 @@ common:
   title: ''
   type: Website
   url: https://nopan.com
+- group: commercial
+  href: https://artifacts.apis.io/nopan/terms/nopan-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nopan-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nopan/privacy/nopan-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nopan-privacy-policy.yml
 created: '2026-07-17'
 description: Nopan is a specialized Payment Service Provider (PSP), built by former merchants and Netflix payments leaders, focused exclusively on European account and wallet payment methods (Wero, BLIK, Bizum, Satispay, IRIS). It exposes a single standardized API for account-to-account (A2A) and wallet payments with conversion-optimized flows, PSP-agnostic tokenization for recurring and merchant-initiated payments, a multi-currency settlement and reconciliation engine, normalized transaction data, and a real-time monitoring Portal. Authentication is OAuth2 client_credentials over mutual TLS with JWS request signing. Nopan is licensed as a Payment Institution by De Nederlandsche Bank (DNB) and is PSD2/SCA compliant. Backed by Newion, Crane, and Seedcamp.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nopan.png
@@ -250,14 +264,14 @@ modified: '2026-07-20'
 name: Nopan
 nav: Providers
 network: true
-overview: 'Nopan publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication APIs API, Payment Processing APIs API, Reporting APIs API, and 2 more. Tagged areas include Payments, Payment Service Provider, Account-to-Account, Wallet Payments, and Open Banking.
+overview: 'Nopan publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authentication APIs API, Payment Processing APIs API, Reporting APIs API, and 2 more. Tagged areas include Payments, Payment Service Provider, Account-to-Account, Wallet Payments, and Open Banking.
 
 
   The Nopan catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Nopan''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, engineering blog, support, and 23 more developer resources.'
-random_paper: 12
+  Nopan''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, engineering blog, support, and 25 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -278,9 +292,26 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 46.5
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 20.4
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.31
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -288,18 +319,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 52.3
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 46.5
+  previous_composite: 46.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,9 +350,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 44.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

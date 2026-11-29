@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Financial data API for US-listed companies, KPIs, reports, and more.
@@ -78,7 +82,7 @@ apis:
   description: Annual financial statements and financial metrics.
   name: Chadwin Normalized financial statements API
   slug: chadwin-normalized-financial-statements-api
-artifact_total: 21
+artifact_total: 28
 common:
 - group: design
   href: https://artifacts.apis.io/chadwin/rules/chadwin-rules.yml
@@ -210,6 +214,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.chadwin.co/privacy
+- group: commercial
+  href: https://artifacts.apis.io/chadwin/terms/chadwin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chadwin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chadwin/privacy/chadwin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chadwin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chadwin/eligibility/chadwin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chadwin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chadwin/ai-preferences/chadwin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chadwin-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chadwin/data-license/chadwin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chadwin-data-license.yml
 created: '2026-10-16'
 description: Chadwin is a technology company specializing in advanced data analytics and integration solutions for enterprises. Founded in 2020, Chadwin provides a suite of APIs that enable seamless data ingestion, transformation, and real-time analytics across multiple platforms. Their platform supports robust security features, scalable architecture, and comprehensive documentation to help developers integrate their services quickly and efficiently. The company focuses on delivering high-performance, reliable APIs that empower businesses to unlock insights from their data and drive informed decision-making.
 finops:
@@ -222,12 +251,33 @@ finops:
   template: true
 image: https://www.chadwin.co/open-graph.png
 json_schemas:
+- name: CompanyFinancialStatementsResponse
+  property_count: 2
+  slug: chadwin-company-financial-statements-response
+- name: CompanyKpisResponse
+  property_count: 2
+  slug: chadwin-company-kpis-response
+- name: CompanyReferenceResponse
+  property_count: 1
+  slug: chadwin-company-reference-response
 - name: CompanyReportPage
   property_count: 3
   slug: chadwin-company-report-page
 - name: CompanyReportResponse
   property_count: 9
   slug: chadwin-company-report-response
+- name: CompanySearchResponse
+  property_count: 1
+  slug: chadwin-company-search-response
+- name: CurrentReportFeedPage
+  property_count: 3
+  slug: chadwin-current-report-feed-page
+- name: CurrentReportPage
+  property_count: 3
+  slug: chadwin-current-report-page
+- name: CurrentReport
+  property_count: 12
+  slug: chadwin-current-report
 - name: InsiderFilingDocument
   property_count: 17
   slug: chadwin-insider-filing-document
@@ -250,13 +300,13 @@ modified: '2026-10-16'
 name: Chadwin
 nav: Providers
 network: true
-overview: 'Chadwin publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Company KPIs API, Company reports API, and 5 more. Tagged areas include Company, Data Analytics, Integration, and Enterprise.
+overview: 'Chadwin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Companies API, Company KPIs API, Company reports API, and 5 more. Tagged areas include Company, Data Analytics, Integration, and Enterprise.
 
 
   The Chadwin catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Chadwin''s developer surface includes documentation, API reference, pricing, signup flow, engineering blog, and 23 more developer resources.'
+  Chadwin''s developer surface includes documentation, API reference, pricing, signup flow, engineering blog, and 28 more developer resources.'
 plans:
 - name: Chadwin Plans Pricing
   plan_count: 2
@@ -264,7 +314,7 @@ plans:
 - name: Chadwin Price Estimates
   plan_count: 0
   slug: chadwin-price-estimates
-random_paper: 14
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -280,23 +330,34 @@ rules:
   slug: chadwin-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 51.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.65
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 66.6
-    developer_ergonomics: 20.7
-    discoverability: 64.3
-    operational_transparency: 13.2
-  previous_composite: 49.3
+    contract_quality: 74.5
+    developer_ergonomics: 35.0
+    discoverability: 75.0
+    operational_transparency: 14.3
+  previous_composite: 52.7
   provenance:
     conformance: derived
     contracts:
@@ -311,10 +372,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

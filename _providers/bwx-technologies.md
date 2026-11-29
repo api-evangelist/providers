@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -97,12 +101,32 @@ common:
   title: ''
   type: Blog
   url: https://www.bwxt.com/feed/
+- group: commercial
+  href: https://artifacts.apis.io/bwx-technologies/terms/bwx-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bwx-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bwx-technologies/privacy/bwx-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bwx-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bwx-technologies/eligibility/bwx-technologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bwx-technologies-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bwx-technologies/data-license/bwx-technologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bwx-technologies-data-license.yml
 created: '2026-03-23'
 description: BWX Technologies is a manufacturer of nuclear components and provider of nuclear services to the U.S. government and commercial customers worldwide. The company delivers innovative nuclear solutions across naval propulsion, small modular reactors, nuclear fuel, medical isotopes, and complex site operations.
 finops:
 - has_sources: false
   method: generated
-  name: Bwx Technologies Finops
+  name: BWX Technologies Finops
   primary_unit: request
   service_category: API
   slug: bwx-technologies-finops
@@ -116,9 +140,9 @@ network: true
 overview: 'BWX Technologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Nuclear, Nuclear Components, Nuclear Services, Defense, and Energy.
 
 
-  BWX Technologies'' developer surface includes engineering blog and 12 more developer resources.'
+  BWX Technologies'' developer surface includes engineering blog and 16 more developer resources.'
 plans:
-- name: Bwx Technologies Plans Pricing
+- name: BWX Technologies Plans Pricing
   plan_count: 3
   slug: bwx-technologies-plans-pricing
 press:
@@ -137,16 +161,27 @@ press:
 - date: ''
   title: BWXT Unveils Innovative Digital Center to Drive ...
   url: https://www.businesswire.com/news/home/20260204002672/en/BWXT-Unveils-Innovative-Digital-Center-to-Drive-Improvements
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 5
-  name: Bwx Technologies Rate Limits
+  name: BWX Technologies Rate Limits
   slug: bwx-technologies-rate-limits
 score:
   band: emerging
-  composite: 11.9
+  composite: 13.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 14.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.36
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 33.0
     catalog_earned_first_party: 0.0
     catalog_gap: 82.0
@@ -154,21 +189,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 7.9
-  previous_composite: 11.9
+    discoverability: 57.1
+    operational_transparency: 7.1
+  previous_composite: 13.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -177,7 +213,7 @@ score:
 screenshot: https://apis.io/screenshots/bwx-technologies/bwx-technologies-2026-06-20T173824.png
 security:
 - kind: domain-security
-  name: Bwx Technologies Domain Security
+  name: BWX Technologies Domain Security
   slug: bwx-technologies-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: bwx-technologies

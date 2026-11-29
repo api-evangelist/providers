@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: Login
   url: https://www.tapstitch.com/login
+- group: commercial
+  href: https://artifacts.apis.io/tapstitch/terms/tapstitch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tapstitch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tapstitch/privacy/tapstitch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tapstitch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tapstitch/eligibility/tapstitch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tapstitch-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tapstitch/ai-preferences/tapstitch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tapstitch-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tapstitch/data-license/tapstitch-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tapstitch-data-license.yml
 created: '2026-07-17'
 description: Tapstitch is a premium, fashion-focused print-on-demand (POD) and dropshipping platform that lets creators and brands design, produce, and sell custom apparel with no inventory, no minimums, and no subscription fees. It provides heavyweight streetwear blanks (250-400+ GSM), DTG and DTF printing, white-label fulfillment, and fashion collection development, with native integrations into Shopify, WooCommerce, Etsy, Wix, Squarespace, and TikTok Shop for automatic product syncing, order routing, and fulfillment tracking. Founded to empower self-expression through clothing, Tapstitch has served 60,000+ creators, shipped over one million garments, and raised a $24.8M Series A led by Forerunner Ventures. Tapstitch does not currently publish a public developer/REST API for headless or custom storefronts; integration is delivered through its e-commerce platform apps and connectors.
 image: https://files.tapstitch.com/tapstitch/site-static/tapstitch/images/seo/2025-01-17.jpg
@@ -84,13 +113,24 @@ network: true
 overview: 'Tapstitch is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Commerce, Print on Demand, Apparel, and Dropshipping.
 
 
-  Tapstitch''s developer surface includes support, engineering blog, signup flow, and 5 more developer resources.'
-random_paper: 20
+  Tapstitch''s developer surface includes support, engineering blog, signup flow, and 10 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 12.9
+  composite: 14.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 15.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.39
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,21 +138,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 12.9
+  previous_composite: 14.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

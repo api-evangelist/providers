@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 110
   human_in_the_loop: 1
@@ -59,8 +63,8 @@ apis:
   description: The Core API from Siro — 23 operation(s) for core.
   name: Siro Core API
   slug: siro-core-api
-- baseURL: https://functions.siro.ai/api-externalApi
-  baseurl_source: declared
+- baseURL: https://api.siro.ai
+  baseurl_source: contract
   description: The Folders API from Siro — 2 operation(s) for folders.
   name: Siro Folders API
   slug: siro-folders-api
@@ -69,63 +73,64 @@ apis:
   description: The Integrations API from Siro — 21 operation(s) for integrations.
   name: Siro Integrations API
   slug: siro-integrations-api
-- baseURL: https://functions.siro.ai/api-externalApi
-  baseurl_source: declared
+- baseURL: https://api.siro.ai
+  baseurl_source: contract
   description: The Agents API from Siro — 3 operation(s) for agents.
   name: Siro Agents API
   slug: siro-agents-api
-- baseURL: https://functions.siro.ai/api-externalApi
-  baseurl_source: declared
+- baseURL: https://api.siro.ai
+  baseurl_source: contract
   description: The Billing Graph API from Siro — 10 operation(s) for billing graph.
   name: Siro Billing Graph API
   slug: siro-billing-graph-api
-- baseURL: https://functions.siro.ai/api-externalApi
-  baseurl_source: declared
+- baseURL: https://api.siro.ai
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Docs API from Siro — 1 operation(s) for docs.
   name: Siro Docs API
   slug: siro-docs-api
-- baseURL: https://functions.siro.ai/api-externalApi
-  baseurl_source: declared
+- baseURL: https://api.siro.ai
+  baseurl_source: contract
   description: The Halftime API from Siro — 1 operation(s) for halftime.
   name: Siro Halftime API
   slug: siro-halftime-api
-- baseURL: https://functions.siro.ai/api-externalApi
-  baseurl_source: declared
+- baseURL: https://api.siro.ai
+  baseurl_source: contract
   description: The Intercom API from Siro — 1 operation(s) for intercom.
   name: Siro Intercom API
   slug: siro-intercom-api
-- baseURL: https://functions.siro.ai/api-externalApi
-  baseurl_source: declared
+- baseURL: https://api.siro.ai
+  baseurl_source: contract
   description: The Invoices API from Siro — 1 operation(s) for invoices.
   name: Siro Invoices API
   slug: siro-invoices-api
-- baseURL: https://functions.siro.ai/api-externalApi
-  baseurl_source: declared
+- baseURL: https://api.siro.ai
+  baseurl_source: contract
   description: The Jobs API from Siro — 3 operation(s) for jobs.
   name: Siro Jobs API
   slug: siro-jobs-api
-- baseURL: https://functions.siro.ai/api-externalApi
-  baseurl_source: declared
+- baseURL: https://api.siro.ai
+  baseurl_source: contract
   description: The Licenses API from Siro — 1 operation(s) for licenses.
   name: Siro Licenses API
   slug: siro-licenses-api
-- baseURL: https://functions.siro.ai/api-externalApi
-  baseurl_source: declared
+- baseURL: https://api.siro.ai
+  baseurl_source: contract
   description: The Portal API from Siro — 1 operation(s) for portal.
   name: Siro Portal API
   slug: siro-portal-api
-- baseURL: https://functions.siro.ai/api-externalApi
-  baseurl_source: declared
+- baseURL: https://api.siro.ai
+  baseurl_source: contract
   description: The Sessions API from Siro — 4 operation(s) for sessions.
   name: Siro Sessions API
   slug: siro-sessions-api
-- baseURL: https://functions.siro.ai/api-externalApi
-  baseurl_source: declared
+- baseURL: https://api.siro.ai
+  baseurl_source: contract
   description: The Subscription API from Siro — 1 operation(s) for subscription.
   name: Siro Subscription API
   slug: siro-subscription-api
-- baseURL: https://functions.siro.ai/api-externalApi
-  baseurl_source: declared
+- baseURL: https://api.siro.ai
+  baseurl_source: contract
   description: The Suggested Questions API from Siro — 1 operation(s) for suggested questions.
   name: Siro Suggested Questions API
   slug: siro-suggested-questions-api
@@ -314,6 +319,36 @@ common:
   title: ''
   type: Contact
   url: mailto:support@siro.ai
+- group: commercial
+  href: https://artifacts.apis.io/siro/terms/siro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/siro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/siro/privacy/siro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/siro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/siro/compliance/siro-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/siro-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/siro/eligibility/siro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/siro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/siro/ai-preferences/siro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/siro-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/siro/data-license/siro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/siro-data-license.yml
 created: '2026-07-17'
 description: 'Siro is an AI sales coaching platform for in-person and field sales teams. Reps record their live sales conversations from the Siro mobile app, and Siro transcribes each conversation, surfaces coaching insights, generates scorecards and summaries, and extracts structured fields (budget, objections, decision makers, timelines) that are pushed back into the team''s CRM. Siro publishes a documented REST API and webhook surface that enables fully bidirectional, custom CRM integrations: syncing appointments/engagements, opportunities and accounts into Siro, matching recordings to CRM entities, and pulling recording details, summaries, entity extractions and coaching scorecards back out. The platform ships prebuilt integrations for Salesforce, HubSpot, Microsoft Dynamics, Pipedrive, Zoho, SalesRabbit, Leap SalesPro, Hatch, CompanyCam and a range of dealership DMS and home-services tools. Siro is backed by CRV and Index Ventures.'
 finops:
@@ -330,18 +365,18 @@ modified: '2026-08-13'
 name: Siro
 nav: Providers
 network: true
-overview: 'Siro publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit API, Core API, Folders API, and 13 more. Tagged areas include Company, Sales, Sales Coaching, Conversation Intelligence, and Field Sales.
+overview: 'Siro publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Audit API, Core API, Folders API, and 13 more. Tagged areas include Company, Sales, Sales Coaching, Conversation Intelligence, and Field Sales.
 
 
   The Siro catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Siro''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, engineering blog, authentication, and 30 more developer resources.'
+  Siro''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, engineering blog, authentication, and 36 more developer resources.'
 plans:
 - name: Siro Plans Pricing
   plan_count: 0
   slug: siro-plans-pricing
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Siro Rate Limits
@@ -361,23 +396,46 @@ rules:
   slug: siro-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 54.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.77
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 49.9
+    contract_quality: 49.8
     developer_ergonomics: 71.4
     discoverability: 78.6
-    operational_transparency: 31.6
-  previous_composite: 58.3
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -393,9 +451,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

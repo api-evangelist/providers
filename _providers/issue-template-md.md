@@ -30,7 +30,7 @@ overview: 'ISSUE_TEMPLATE.md is profiled on the [APIs.io](https://apis.io/) netw
 
 
   ISSUE_TEMPLATE.md''s developer surface includes documentation.'
-random_paper: 8
+random_paper: 22
 rules:
 - authorship: unmarked
   effective_rule_count: 0

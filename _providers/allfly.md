@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Connect API from AllFly — 4 operation(s) for connect.
@@ -127,6 +131,11 @@ common:
   title: ''
   type: Support
   url: https://help.allflyquest.com/en/
+- group: other
+  href: https://artifacts.apis.io/allfly/privacy/allfly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/allfly-privacy-policy.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -177,7 +186,7 @@ overview: 'AllFly is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The AllFly catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AllFly''s developer surface includes authentication, pricing, documentation, engineering blog, support, and 12 more developer resources.'
+  AllFly''s developer surface includes authentication, pricing, documentation, engineering blog, support, and 13 more developer resources.'
 random_paper: 20
 rules:
 - authorship: generated
@@ -193,24 +202,41 @@ rules:
     warn: 1
   slug: allfly-rules
 score:
-  band: emerging
-  composite: 21.8
+  band: thin
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.78
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 22.0
-    contract_quality: 25.8
-    developer_ergonomics: 20.2
-    discoverability: 53.6
-    operational_transparency: 10.5
-  previous_composite: 25.9
+    contract_quality: 29.5
+    developer_ergonomics: 28.6
+    discoverability: 64.3
+    operational_transparency: 9.5
+  previous_composite: 27.8
   provenance:
     conformance: derived
     contracts:
@@ -224,9 +250,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -234,11 +260,11 @@ score:
 screenshot: https://apis.io/screenshots/allfly/allfly-2026-11-03T120635.png
 security:
 - kind: authentication
-  name: Allfly Authentication
+  name: AllFly Authentication
   slug: allfly-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Allfly Domain Security
+  name: AllFly Domain Security
   slug: allfly-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: allfly

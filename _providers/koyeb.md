@@ -27,31 +27,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-11-06'
+  score: 43.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 95
+- acting_count: 98
   human_in_the_loop: 1
   name: Koyeb Agentic Access
-  operation_count: 168
+  operation_count: 177
   slug: koyeb-agentic-access
-  summary_line: 168 operations · 95 acting · 1 human-in-the-loop
+  summary_line: 177 operations · 98 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://app.koyeb.com
@@ -76,21 +80,25 @@ apis:
   slug: koyeb-billing-api
 - baseURL: https://app.koyeb.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The CatalogDatacenters API from Koyeb — 1 operation(s) for catalogdatacenters.
   name: Koyeb CatalogDatacenters API
   slug: koyeb-catalogdatacenters-api
 - baseURL: https://app.koyeb.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The CatalogInstances API from Koyeb — 2 operation(s) for cataloginstances.
   name: Koyeb CatalogInstances API
   slug: koyeb-cataloginstances-api
 - baseURL: https://app.koyeb.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The CatalogInstanceUsage API from Koyeb — 1 operation(s) for cataloginstanceusage.
   name: Koyeb CatalogInstanceUsage API
   slug: koyeb-cataloginstanceusage-api
 - baseURL: https://app.koyeb.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The CatalogRegions API from Koyeb — 2 operation(s) for catalogregions.
   name: Koyeb CatalogRegions API
   slug: koyeb-catalogregions-api
@@ -166,6 +174,7 @@ apis:
   slug: koyeb-persistentvolumes-api
 - baseURL: https://app.koyeb.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Profile API from Koyeb — 17 operation(s) for profile.
   name: Koyeb Profile API
   slug: koyeb-profile-api
@@ -637,6 +646,26 @@ common:
   title: ''
   type: Partners
   url: https://www.koyeb.com/partners
+- group: commercial
+  href: https://artifacts.apis.io/koyeb/terms/koyeb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/koyeb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/koyeb/privacy/koyeb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/koyeb-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/koyeb/eligibility/koyeb-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/koyeb-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/koyeb/ai-preferences/koyeb-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/koyeb-ai-preferences.yml
 created: '2025-01-08'
 description: Koyeb is a developer-friendly serverless platform for deploying applications, Postgres databases, GPU workloads and isolated code-execution sandboxes across a global edge network. The Koyeb REST API is a Swagger 2.0 contract generated from protobuf services by grpc-gateway — 126 paths, 177 operations and 422 schemas, all under /v1 on https://app.koyeb.com — covering apps, services, deployments, regional deployments, instances, secrets, volumes, snapshots, domains, organizations, quotas, budgets and usage. Authentication is a single organization-wide bearer token with no scopes; the platform is also driven by a first-party Go CLI, JavaScript/Python/Go SDKs, Terraform and Pulumi providers, an MCP server, and sixteen published Agent Skills. Koyeb entered into a definitive agreement with Mistral AI in February 2026.
 finops:
@@ -657,13 +686,13 @@ modified: '2026-08-17'
 name: Koyeb
 nav: Providers
 network: true
-overview: 'Koyeb publishes 44 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Apps API, Archives API, and 41 more. Tagged areas include Cloud Platform, Deployment, Platform-as-a-Service, Serverless, and Serverless GPU.
+overview: 'Koyeb publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Activity API, Apps API, Archives API, and 41 more. Tagged areas include Cloud Platform, Deployment, Platform-as-a-Service, Serverless, and Serverless GPU.
 
 
   The Koyeb catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Koyeb''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, CLI, sandbox, and 44 more developer resources.'
+  Koyeb''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, CLI, sandbox, and 48 more developer resources.'
 plans:
 - name: Koyeb Plans Pricing
   plan_count: 19
@@ -671,7 +700,7 @@ plans:
 - name: Koyeb Price Estimates
   plan_count: 0
   slug: koyeb-price-estimates
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Koyeb Rate Limits
@@ -691,9 +720,26 @@ rules:
   slug: koyeb-rules
 score:
   band: strong
-  composite: 65.2
+  composite: 64.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 60.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.32
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -701,13 +747,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 47.0
+    contract_quality: 51.3
     developer_ergonomics: 81.0
     discoverability: 65.0
-    operational_transparency: 52.6
-  previous_composite: 65.2
+    operational_transparency: 54.8
+  previous_composite: 64.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -723,9 +769,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

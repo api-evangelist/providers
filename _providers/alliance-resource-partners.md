@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Alliance Resource Partners website at www.arlp.com: the route index of the site''s content management system, catalogued as one site surface rather than a'
@@ -149,6 +153,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/alliance-resource-partners-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/alliance-resource-partners/terms/alliance-resource-partners-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alliance-resource-partners-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alliance-resource-partners/privacy/alliance-resource-partners-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alliance-resource-partners-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/alliance-resource-partners/data-license/alliance-resource-partners-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alliance-resource-partners-data-license.yml
 created: '2026-04-19'
 description: 'Alliance Resource Partners, L.P. (NASDAQ: ARLP) is a diversified energy and natural-resource partnership headquartered in Tulsa, Oklahoma. It is the largest coal producer in the eastern United States, operating underground and surface mines across the Illinois Basin and Appalachia, and it holds an oil and gas mineral and royalty portfolio alongside a growth-investment arm covering other energy and infrastructure ventures. ARLP runs no developer program: it publishes no API documentation, no OpenAPI, no SDK, no API pricing and no developer portal, and the api.arlp.com and developer.arlp.com hosts once listed here do not resolve in DNS. The only machine-readable interface the company serves is the read-only WordPress REST API behind its corporate site at www.arlp.com, which returns ARLP''s own published corporate content - business segments, sustainability posture, careers, contact and legal pages, media, taxonomy and cross-content search - anonymously as JSON. Any operational
   data exchange with ARLP (customer contracts, rail and barge logistics, mine reporting, royalty statements) is a bilateral commercial agreement, not a published API product.'
@@ -185,12 +204,12 @@ overview: 'Alliance Resource Partners publishes 1 API contract indexed on the [A
   The Alliance Resource Partners catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Alliance Resource Partners'' developer surface includes support, authentication, code examples, and 19 more developer resources.'
+  Alliance Resource Partners'' developer surface includes support, authentication, code examples, and 22 more developer resources.'
 plans:
 - name: Alliance Resource Partners Plans Pricing
   plan_count: 0
   slug: alliance-resource-partners-plans-pricing
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Alliance Resource Partners Rate Limits
@@ -209,21 +228,32 @@ rules:
     warn: 4
   slug: alliance-resource-partners-rules
 score:
-  band: emerging
-  composite: 22.9
+  band: thin
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.13
+      facet: regulatory
+      mean: 13.2
+      score: 12.3
+      weight: 0.15
+    base: 26.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.25
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 30.5
-    developer_ergonomics: 23.2
+    contract_quality: 36.3
+    developer_ergonomics: 28.0
     discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
@@ -231,7 +261,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 23.8
+  previous_composite: 26.3
   provenance:
     conformance: derived
     mcp: derived
@@ -241,9 +271,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

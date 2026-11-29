@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Broker and partner API to generate bindable management and professional liability insurance quotes and bind coverage within a partner's own platform with custom branding. Access is granted on applicat
@@ -81,6 +85,31 @@ common:
   title: ''
   type: Website
   url: https://yourcounterpart.com
+- group: commercial
+  href: https://artifacts.apis.io/yourcounterpart/terms/yourcounterpart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yourcounterpart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yourcounterpart/privacy/yourcounterpart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yourcounterpart-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/yourcounterpart/eligibility/yourcounterpart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yourcounterpart-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/yourcounterpart/ai-preferences/yourcounterpart-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/yourcounterpart-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/yourcounterpart/data-license/yourcounterpart-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/yourcounterpart-data-license.yml
 created: '2026-07-17'
 description: Counterpart (yourcounterpart.com) is an insurtech managing general agent offering management and professional liability insurance for small businesses, positioning itself as the first Agentic Insurance system. It underwrites Directors & Officers, Not-For-Profit D&O, Employment Practices, Fiduciary, Commercial Crime, and Miscellaneous Professional Liability coverage, pairing AI-driven underwriting and data infrastructure with 350+ risk-mitigation policy templates and claims management. Counterpart distributes through 2,800+ brokers and exposes a Quote & Bind API partner program that lets brokers and insurtech platforms embed instant bindable quotes and coverage into their own branded workflows.
 image: https://images.prismic.io/counterpart-v2-next/aJ95-KTt2nPbaXmO_2400_1260.png?auto=format,compress&w=2400&h=1260
@@ -96,13 +125,24 @@ network: true
 overview: 'Yourcounterpart is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Insurtech, Management Liability, Professional Liability, and Underwriting.
 
 
-  Yourcounterpart''s developer surface includes support, engineering blog, and 7 more developer resources.'
-random_paper: 14
+  Yourcounterpart''s developer surface includes support, engineering blog, and 12 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 16.5
+  composite: 16.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 16.6
+      score: 11.4
+      weight: 0.15
+    base: 17.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.22
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -110,13 +150,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 60.0
     operational_transparency: 0.0
-  previous_composite: 16.5
+  previous_composite: 16.2
   provenance:
     mcp: first-party
   regulatory:
@@ -124,9 +164,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

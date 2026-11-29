@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'RESTful API (v3) for managing assets and retrieving attack-surface and scan data — surface-monitoring domains and IPs, IP addresses, technologies, ports, breaches, and cloud connectors. Authenticates '
@@ -187,12 +191,37 @@ common:
   title: ''
   type: TrustCenter
   url: security/detectify-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/detectify/terms/detectify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/detectify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/detectify/privacy/detectify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/detectify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/detectify/compliance/detectify-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/detectify-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/detectify/eligibility/detectify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/detectify-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/detectify/data-license/detectify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/detectify-data-license.yml
 created: '2026-07-17'
 description: Detectify is an External Attack Surface Management (EASM) and Dynamic Application Security Testing (DAST) platform that continuously discovers an organization's internet-facing assets and runs real, payload-based vulnerability tests against them. Its testing engine is fuelled by Crowdsource, a network of ~400 vetted ethical hackers who contribute 1,765+ vulnerability modules at a ~99.7% true-positive rate. Detectify ships four products — Surface Monitoring (attack surface management), Application Scanning (web app DAST), API Scanning (OpenAPI-driven API security testing), and Internal Scanning — plus a REST API (v3), a remotely-hosted MCP server for AI-driven workflows, and integrations for Jira, Slack, Splunk, and CI/CD. Founded in Stockholm and backed by Balderton Capital and Insight Partners.
 finops:
 - has_sources: true
   method: derived
-  name: Detectify Finops
+  name: detectify Finops
   primary_unit: platform fee
   service_category: ''
   slug: detectify-finops
@@ -213,34 +242,45 @@ overview: 'detectify is listed with 1 API on the [APIs.io](https://apis.io/) net
   The detectify catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  detectify''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
+  detectify''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
-- name: Detectify Plans Pricing
+- name: detectify Plans Pricing
   plan_count: 4
   slug: detectify-plans-pricing
-- name: Detectify Price Estimates
+- name: detectify Price Estimates
   plan_count: 0
   slug: detectify-price-estimates
-random_paper: 1
+random_paper: 25
 score:
   band: strong
-  composite: 58.3
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 54.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.78
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 25
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.8
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 71.7
-    operational_transparency: 36.8
-  previous_composite: 49.5
+    operational_transparency: 35.7
+  previous_composite: 57.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -254,9 +294,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -264,19 +304,19 @@ score:
 screenshot: https://apis.io/screenshots/detectify/detectify-2026-07-25T211804.png
 security:
 - kind: authentication
-  name: Detectify Authentication
+  name: detectify Authentication
   slug: detectify-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Detectify Domain Security
+  name: detectify Domain Security
   slug: detectify-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Detectify Vulnerability Disclosure
+  name: detectify Vulnerability Disclosure
   slug: detectify-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Detectify Trust Center
+  name: detectify Trust Center
   slug: detectify-trust-center
   summary_line: ISO 27001, PCI DSS, GDPR
 slug: detectify

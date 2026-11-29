@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 8.3
-  scored_at: '2026-11-06'
+  score: 8.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The collections service of the CIONIC research platform. Path-versioned REST endpoints under /c/v{version}/{org}/ covering studies, protocols and protocol versions, collections and their files, stream
@@ -158,6 +162,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cionic-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cionic/terms/cionic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cionic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cionic/privacy/cionic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cionic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cionic/compliance/cionic-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cionic-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cionic/eligibility/cionic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cionic-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cionic/data-license/cionic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cionic-data-license.yml
 created: '2026-08-09'
 description: CIONIC Inc. is a neurotechnology company in Scotts Valley, California, founded in 2018 by Jeremiah Robison, that builds "bionic clothing" for people with neurological conditions that affect walking. Its flagship product, the FDA-cleared Cionic Neural Sleeve, combines inertial and surface-EMG sensing with functional electrical stimulation to analyze gait and assist dorsiflexion in conditions such as foot drop, multiple sclerosis, stroke and cerebral palsy. Alongside the consumer device CIONIC operates a research platform — the Cionic Research Kit — offering on-body hardware, iOS and Android collection apps, a web research portal for study and protocol management, a hosted JupyterLab analysis environment, and HIPAA-compliant participant data infrastructure. The company publishes an open-source Python client and command-line tooling for that platform's REST APIs, but the API reference and machine-readable contract itself sit behind a researcher account.
 image: https://static.cionic.com/www/images/logo_green.svg
@@ -169,13 +198,24 @@ network: true
 overview: 'CIONIC is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Medical Devices, Wearables, and Neurotechnology.
 
 
-  CIONIC''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, CLI, authentication, and 18 more developer resources.'
+  CIONIC''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, CLI, authentication, and 23 more developer resources.'
 random_paper: 5
 score:
   band: thin
-  composite: 29.5
+  composite: 31.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 12.1
+      score: 15.6
+      weight: 0.15
+    base: 30.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.32
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -183,13 +223,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 29.5
+    operational_transparency: 4.8
+  previous_composite: 31.3
   provenance:
     conformance: first-party
   regulatory:
@@ -205,9 +245,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 20.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -216,11 +256,11 @@ score:
 screenshot: https://apis.io/screenshots/cionic/cionic-2026-09-02T145037.png
 security:
 - kind: authentication
-  name: Cionic Authentication
+  name: CIONIC Authentication
   slug: cionic-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Cionic Domain Security
+  name: CIONIC Domain Security
   slug: cionic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cionic

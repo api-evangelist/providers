@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 67.4
-  scored_at: '2026-11-06'
+  score: 66.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -594,6 +598,36 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/lightfield-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightfield/terms/lightfield-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lightfield-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lightfield/privacy/lightfield-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lightfield-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lightfield/compliance/lightfield-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lightfield-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lightfield/eligibility/lightfield-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lightfield-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lightfield/ai-preferences/lightfield-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lightfield-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightfield/data-license/lightfield-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lightfield-data-license.yml
 created: '2026-07-17'
 description: Lightfield is an agent-native customer relationship management (CRM) platform for high-growth and AI-native go-to-market teams. Rather than depending on manual data entry, Lightfield captures customer interactions — calls, emails, meetings and external signals — as unstructured data, organizes them into a versioned context graph of CRM objects, and lets AI agents reason over that graph to generate pipeline, prepare for meetings, enrich records and drive follow-up. The public Lightfield API (beta) provides read/write access to every CRM entity — accounts, contacts, opportunities, meetings, notes, tasks, lists, emails, files, members, custom objects and workflow runs — across 55 operations, with first-party TypeScript, Python and Go SDKs, a Go CLI, and a hosted Model Context Protocol server at mcp.lightfield.app secured with OAuth 2.1. Workflows and Automations add trigger-driven agent pipelines fed by inbound webhooks, object lifecycle events and schedules. Backed by Greylock
   and Lightspeed Venture Partners.
@@ -615,13 +649,13 @@ modified: '2026-08-13'
 name: Lightfield
 nav: Providers
 network: true
-overview: 'Lightfield publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Auth API, Contacts API, and 10 more. Tagged areas include Company, Application, CRM, Sales, and Artificial Intelligence.
+overview: 'Lightfield publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Accounts API, Auth API, Contacts API, and 10 more. Tagged areas include Company, Application, CRM, Sales, and Artificial Intelligence.
 
 
   The Lightfield catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lightfield''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
+  Lightfield''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 43 more developer resources.'
 plans:
 - name: Lightfield Plans Pricing
   plan_count: 5
@@ -629,7 +663,7 @@ plans:
 - name: Lightfield Price Estimates
   plan_count: 0
   slug: lightfield-price-estimates
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Lightfield Rate Limits
@@ -654,9 +688,26 @@ scopes:
   summary_line: 26 scopes
 score:
   band: exemplar
-  composite: 72.7
+  composite: 73.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.02
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 44
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -666,11 +717,11 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
-    contract_quality: 55.4
+    contract_quality: 57.3
     developer_ergonomics: 74.4
     discoverability: 75.0
-    operational_transparency: 84.2
-  previous_composite: 72.7
+    operational_transparency: 83.3
+  previous_composite: 73.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -687,8 +738,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

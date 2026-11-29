@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-06'
+  score: 42.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 581
   human_in_the_loop: 16
-  name: Juniper Agentic Access
+  name: Juniper Networks Agentic Access
   operation_count: 1200
   slug: juniper-agentic-access
   summary_line: 1200 operations · 581 acting · 16 human-in-the-loop
@@ -298,6 +303,7 @@ apis:
   slug: juniper-junos-telemetry-interface
 - baseURL: netconf://[device-ip]:830
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Admin API calls can be used to create, manage or authenticate Mist administrators. To register administrators into an existing MSP account or Organization, please check: * [Invite Msp Admin]($e/MSPs%2'
   name: Juniper Networks Admins API
   slug: juniper-admins-api
@@ -328,16 +334,19 @@ apis:
   slug: juniper-admins-recover-password-api
 - baseURL: netconf://[device-ip]:830
   baseurl_source: declared
+  conformant_ops: 13
   description: API Calls to retrieve constant values that can be used in different parts of the configuration
   name: Juniper Networks Constants Definitions API
   slug: juniper-constants-definitions-api
 - baseURL: netconf://[device-ip]:830
   baseurl_source: declared
+  conformant_ops: 7
   description: API Calls to retrieve the definitions of the Mist events. These definitions are providing example of the Webhook payloads
   name: Juniper Networks Constants Events API
   slug: juniper-constants-events-api
 - baseURL: netconf://[device-ip]:830
   baseurl_source: declared
+  conformant_ops: 2
   description: API Calls to retrieve the list of Hardware Models and their features
   name: Juniper Networks Constants Models API
   slug: juniper-constants-models-api
@@ -1737,7 +1746,7 @@ description: Juniper Networks (an HPE company since 2025) builds AI-native netwo
 finops:
 - has_sources: true
   method: derived
-  name: Juniper Finops
+  name: Juniper Networks Finops
   primary_unit: ''
   service_category: ''
   slug: juniper-finops
@@ -1964,7 +1973,7 @@ json_schemas:
   property_count: 13
   slug: juniper-wlan
 json_structures:
-- name: Juniper Structure
+- name: Juniper Networks Structure
   property_count: 0
   slug: juniper-structure
 jsonld:
@@ -1984,7 +1993,7 @@ modified: '2026-09-18'
 name: Juniper Networks
 nav: Providers
 network: true
-overview: 'Juniper Networks publishes 263 API contracts indexed on the [APIs.io](https://apis.io/) network, including Allowlists and Blocklists API, Analytics API, Audit Logs API, and 260 more. Tagged areas include Artificial Intelligence, Automation, Cloud, Enterprise, and Networking.
+overview: 'Juniper Networks publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 263 APIs, including Allowlists and Blocklists API, Analytics API, Audit Logs API, and 260 more. Tagged areas include Artificial Intelligence, Automation, Cloud, Enterprise, and Networking.
 
 
   The Juniper Networks catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -1992,13 +2001,13 @@ overview: 'Juniper Networks publishes 263 API contracts indexed on the [APIs.io]
 
   Juniper Networks'' developer surface includes authentication, documentation, support, YouTube channel, Stack Overflow tag, API reference, getting-started guide, and 40 more developer resources.'
 plans:
-- name: Juniper Plans Pricing
+- name: Juniper Networks Plans Pricing
   plan_count: 0
   slug: juniper-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Juniper Rate Limits
+  name: Juniper Networks Rate Limits
   slug: juniper-rate-limits
 rules:
 - authorship: generated
@@ -2014,9 +2023,26 @@ rules:
   slug: juniper-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 58.7
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 52.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.06
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 40
     catalog_earned: 56.3
     catalog_earned_first_party: 8.0
     catalog_gap: 58.8
@@ -2024,13 +2050,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 14.4
-    contract_quality: 66.2
+    contract_quality: 68.0
     developer_ergonomics: 68.5
-    discoverability: 83.3
-    operational_transparency: 73.7
-  previous_composite: 58.7
+    discoverability: 76.7
+    operational_transparency: 69.0
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2047,8 +2073,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2056,19 +2082,19 @@ score:
 screenshot: https://apis.io/screenshots/juniper/juniper-2026-06-20T183833.png
 security:
 - kind: authentication
-  name: Juniper Authentication
+  name: Juniper Networks Authentication
   slug: juniper-authentication
   summary_line: apiKey/http · 6 schemes
 - kind: domain-security
-  name: Juniper Domain Security
+  name: Juniper Networks Domain Security
   slug: juniper-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Juniper Vulnerability Disclosure
+  name: Juniper Networks Vulnerability Disclosure
   slug: juniper-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Juniper Trust Center
+  name: Juniper Networks Trust Center
   slug: juniper-trust-center
   summary_line: trust center published
 skill_count: 3

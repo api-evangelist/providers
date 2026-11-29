@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Pfsense Agentic Access
+  name: pfSense Agentic Access
   operation_count: 12
   slug: pfsense-agentic-access
   summary_line: 12 operations · 8 acting
@@ -54,21 +58,65 @@ apis:
   baseurl_source: declared
   description: Obtain JWT bearer tokens.
   name: pfSense Authentication API
+  phrasing_intents:
+  - id: createJwtToken
+    intent: Get a JWT bearer token
+    question: How do I authenticate as a local user and get a bearer token?
+  phrasing_ops: 1
   slug: pfsense-authentication-api
 - baseURL: https://pfsense.local/api/v2
   baseurl_source: declared
   description: Manage firewall aliases.
   name: pfSense Firewall Aliases API
+  phrasing_intents:
+  - id: listFirewallAliases
+    intent: List firewall aliases
+    question: Which IP addresses and networks are defined as firewall aliases?
+  - id: getFirewallAlias
+    intent: Get a firewall alias
+    question: What addresses does a particular firewall alias contain?
+  - id: createFirewallAlias
+    intent: Create a firewall alias
+    question: How do I add a new IP address alias for firewall rules?
+  - id: patchFirewallAlias
+    intent: Update a firewall alias
+    question: Can I change the addresses in an existing firewall alias?
+  - id: deleteFirewallAlias
+    intent: Delete a firewall alias
+    question: How do I remove an alias I no longer use?
+  phrasing_ops: 5
   slug: pfsense-firewall-aliases-api
 - baseURL: https://pfsense.local/api/v2
   baseurl_source: declared
   description: Apply pending firewall changes.
   name: pfSense Firewall Apply API
+  phrasing_intents:
+  - id: applyFirewall
+    intent: Apply pending firewall changes
+    question: How do I push pending firewall changes to the running configuration?
+  phrasing_ops: 1
   slug: pfsense-firewall-apply-api
 - baseURL: https://pfsense.local/api/v2
   baseurl_source: declared
   description: Manage firewall rules.
   name: pfSense Firewall Rules API
+  phrasing_intents:
+  - id: listFirewallRules
+    intent: List firewall rules
+    question: What firewall rules are configured on my pfSense firewall?
+  - id: getFirewallRule
+    intent: Get a firewall rule
+    question: How do I view one firewall rule by its ID?
+  - id: createFirewallRule
+    intent: Create a firewall rule
+    question: How do I add a new firewall rule to an interface?
+  - id: patchFirewallRule
+    intent: Update a firewall rule
+    question: How do I change the source or destination of an existing rule?
+  - id: deleteFirewallRule
+    intent: Delete a firewall rule
+    question: How do I remove a firewall rule I no longer need?
+  phrasing_ops: 5
   slug: pfsense-firewall-rules-api
 artifact_total: 16
 collections:
@@ -169,14 +217,14 @@ modified: '2026-05-11'
 name: pfSense
 nav: Providers
 network: true
-overview: 'pfSense publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Firewall Aliases API, Firewall Apply API, and 2 more. Tagged areas include Firewall, Network Security, Router, VPN, and Open Source.
+overview: 'pfSense publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authentication API, Firewall Aliases API, Firewall Apply API, and 2 more. Tagged areas include Firewall, Network Security, Router, VPN, and Open Source.
 
 
   The pfSense catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   pfSense''s developer surface includes authentication, documentation, pricing, engineering blog, and 12 more developer resources.'
-random_paper: 12
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -192,9 +240,31 @@ rules:
   slug: pfsense-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: base
+      contribution: 1.68
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.56
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -202,16 +272,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 13.6
-    contract_quality: 47.2
+    contract_quality: 53.4
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 33.6
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     contracts:
@@ -225,8 +295,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -234,15 +304,15 @@ score:
 screenshot: https://apis.io/screenshots/pfsense/pfsense-2026-06-20T191628.png
 security:
 - kind: authentication
-  name: Pfsense Authentication
+  name: pfSense Authentication
   slug: pfsense-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Pfsense Domain Security
+  name: pfSense Domain Security
   slug: pfsense-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Pfsense Vulnerability Disclosure
+  name: pfSense Vulnerability Disclosure
   slug: pfsense-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: pfsense

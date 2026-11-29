@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 43.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 257
   human_in_the_loop: 0
-  name: Vopay Agentic Access
+  name: VoPay Agentic Access
   operation_count: 404
   slug: vopay-agentic-access
   summary_line: 404 operations · 257 acting
@@ -663,12 +667,32 @@ common:
   title: ''
   type: AgentSkill
   url: skills/vopay-interac-request-money.md
+- group: commercial
+  href: https://artifacts.apis.io/vopay/terms/vopay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vopay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vopay/privacy/vopay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vopay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vopay/eligibility/vopay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vopay-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/vopay/data-license/vopay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vopay-data-license.yml
 created: '2026-07-24'
 description: VoPay is a Vancouver, Canada based fintech offering an API-first embedded finance and payments-as-a-service platform that lets software companies, marketplaces, lenders, and enterprises move money across Canadian and North American bank rails from a single set of REST endpoints. Its Fintech-as-a-Service suite spans EFT, Interac e-Transfer, ACH, RTP/FedNow/FedWire, VoPay Instant, card and digital-wallet payments, cross-border and global cash management, virtual accounts, ledgering, scheduled and recurring payments, bank-account verification (IQ11), KYC/AML onboarding, and dispute management. VoPay ships a genuine public developer portal (docs.vopay.com) with a sandbox, an OpenAPI-backed API reference segmented by product, webhooks for transaction and account events, and API-key-plus-shared-secret signature authentication with IP whitelisting. Its home market is Canada, where it operates as an API-native money-movement layer over Interac and Payments Canada rails.
 finops:
 - has_sources: true
   method: derived
-  name: Vopay Finops
+  name: VoPay Finops
   primary_unit: ''
   service_category: ''
   slug: vopay-finops
@@ -698,18 +722,18 @@ modified: '2026-09-16'
 name: VoPay
 nav: Providers
 network: true
-overview: 'VoPay publishes 61 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Endpoints API, Account Onboarding Endpoints API, Account Verification Endpoints API, and 58 more. Tagged areas include Payments, Canada, Embedded Finance, Payments-as-a-Service, and Account-to-Account.
+overview: 'VoPay publishes 23 API contracts, indexed on the [APIs.io](https://apis.io/) network as 61 APIs, including Account Endpoints API, Account Onboarding Endpoints API, Account Verification Endpoints API, and 58 more. Tagged areas include Payments, Canada, Embedded Finance, Payments-as-a-Service, and Account-to-Account.
 
 
   The VoPay catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  VoPay''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 42 more developer resources.'
+  VoPay''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 46 more developer resources.'
 plans:
-- name: Vopay Plans Pricing
+- name: VoPay Plans Pricing
   plan_count: 3
   slug: vopay-plans-pricing
-random_paper: 7
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -725,22 +749,39 @@ rules:
   slug: vopay-rules
 score:
   band: strong
-  composite: 63.4
+  composite: 61.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 20.4
+      score: 24.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 57.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.07
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 71.8
+    artifact_dirs: 43
+    catalog_earned: 62.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.3
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 63.6
+    contract_quality: 57.5
     developer_ergonomics: 62.5
-    discoverability: 80.8
-    operational_transparency: 44.7
+    discoverability: 81.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -748,7 +789,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 62.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -765,8 +812,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 24.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -774,15 +821,15 @@ score:
 screenshot: https://apis.io/screenshots/vopay/vopay-2026-08-17T082823.png
 security:
 - kind: authentication
-  name: Vopay Authentication
+  name: VoPay Authentication
   slug: vopay-authentication
   summary_line: apiKey/signature · 1 scheme
 - kind: domain-security
-  name: Vopay Domain Security
+  name: VoPay Domain Security
   slug: vopay-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Vopay Vulnerability Disclosure
+  name: VoPay Vulnerability Disclosure
   slug: vopay-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

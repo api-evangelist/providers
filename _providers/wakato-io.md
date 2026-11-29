@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 46.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 93
   human_in_the_loop: 3
-  name: Wakato Io Agentic Access
+  name: wakato-io Agentic Access
   operation_count: 163
   slug: wakato-io-agentic-access
   summary_line: 163 operations · 93 acting · 3 human-in-the-loop
@@ -186,8 +191,13 @@ apis:
   description: The Wallet API from wakato-io — 2 operation(s) for wallet.
   name: wakato-io Wallet API
   slug: wakato-io-wallet-api
-artifact_total: 33
+artifact_total: 34
 common:
+- group: agent
+  href: https://artifacts.apis.io/wakato-io/mcp/wakato-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/wakato-io-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/wakato-io/agentic-access/wakato-io-agentic-access.yml
   title: ''
@@ -310,8 +320,41 @@ common:
   title: ''
   type: Support
   url: https://www.wakato.io/help
+- group: commercial
+  href: https://artifacts.apis.io/wakato-io/terms/wakato-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wakato-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wakato-io/privacy/wakato-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wakato-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wakato-io/eligibility/wakato-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wakato-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wakato-io/ai-preferences/wakato-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wakato-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wakato-io/data-license/wakato-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wakato-io-data-license.yml
 created: '2026-10-30'
 description: Wakato provides an all‑in‑one AI‑driven business platform that consolidates website, shop, inbox, phone, ads, social media, email, calendar and bookkeeping into a single account. Users can launch AI‑built websites, apps, and commerce solutions on their own domain, with automated marketing, customer support, and financial management, all managed through intuitive AI agents.
+finops:
+- has_sources: true
+  method: derived
+  name: wakato-io Finops
+  primary_unit: seat
+  service_category: ''
+  slug: wakato-io-finops
+  template: false
 image: https://www.wakato.io/og-image.png
 jsonld:
 - class_count: 1
@@ -323,18 +366,18 @@ modified: '2026-10-30'
 name: wakato-io
 nav: Providers
 network: true
-overview: 'wakato-io publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ads API, Agent Mail API, Agents with a Reach API, and 24 more. Tagged areas include Artificial Intelligence, BusinessPlatform, No-Code, Automation, and Software-as-a-Service.
+overview: 'wakato-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Ads API, Agent Mail API, Agents with a Reach API, and 24 more. Tagged areas include Artificial Intelligence, Business Platform, No-Code, Automation, and Software-as-a-Service.
 
 
   The wakato-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  wakato-io''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, support, and 19 more developer resources.'
+  wakato-io''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, support, and 25 more developer resources.'
 plans:
-- name: Wakato Io Plans Pricing
+- name: wakato-io Plans Pricing
   plan_count: 3
   slug: wakato-io-plans-pricing
-random_paper: 20
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -350,21 +393,38 @@ rules:
   slug: wakato-io-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.87
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 59.8
+    artifact_dirs: 34
+    catalog_earned: 62.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 55.3
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 52.3
-    developer_ergonomics: 42.9
-    discoverability: 73.2
+    contract_quality: 59.0
+    developer_ergonomics: 59.5
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -372,7 +432,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.0
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -381,33 +441,33 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 27
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/wakato-io/wakato-io-2026-11-03T150010.png
 security:
 - kind: authentication
-  name: Wakato Io Authentication
+  name: wakato-io Authentication
   slug: wakato-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Wakato Io Domain Security
+  name: wakato-io Domain Security
   slug: wakato-io-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: wakato-io
 tags:
 - Artificial Intelligence
-- BusinessPlatform
+- Business Platform
 - No-Code
 - Automation
 - Software-as-a-Service

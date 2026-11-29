@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for AIStrategyMiner tools and services as documented in the reference pages.
@@ -129,6 +133,31 @@ common:
   title: ''
   type: Website
   url: https://aistrategyminer.com/
+- group: commercial
+  href: https://artifacts.apis.io/aistrategyminer-com/terms/aistrategyminer-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aistrategyminer-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aistrategyminer-com/privacy/aistrategyminer-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aistrategyminer-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aistrategyminer-com/eligibility/aistrategyminer-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aistrategyminer-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aistrategyminer-com/ai-preferences/aistrategyminer-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aistrategyminer-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aistrategyminer-com/data-license/aistrategyminer-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aistrategyminer-com-data-license.yml
 created: '2026-11-01'
 description: AIStrategyMiner provides AI‑powered tools for building, testing, and deploying automated trading strategies on MetaTrader 5. The platform offers a strategy generator that drafts candidate strategies using an AI assistant, a robust testing lab for stress‑testing and backtesting, and a suite of free tools for risk analysis, position sizing, and portfolio management. Users can explore guides, technical indicators, and detailed documentation to refine and export strategies to MT5 and other platforms. The service targets traders seeking data‑driven, automated solutions to enhance trading performance.
 image: https://aistrategyminer.com/og/home.png
@@ -137,34 +166,51 @@ modified: '2026-11-01'
 name: AIStrategyMiner
 nav: Providers
 network: true
-overview: 'AIStrategyMiner is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Trading, Artificial Intelligence, Automation, MetaTrader, and Strategy.
+overview: 'AIStrategyMiner is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Trading, Artificial Intelligence, Automation, Meta Trader, and Strategy.
 
 
-  AIStrategyMiner''s developer surface includes pricing, documentation, changelog, API reference, getting-started guide, and 14 more developer resources.'
+  AIStrategyMiner''s developer surface includes pricing, documentation, changelog, API reference, getting-started guide, and 19 more developer resources.'
 plans:
-- name: Aistrategyminer Com Plans Pricing
+- name: AIStrategyMiner Plans Pricing
   plan_count: 3
   slug: aistrategyminer-com-plans-pricing
-random_paper: 20
+random_paper: 12
 score:
-  band: emerging
-  composite: 20.9
+  band: thin
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 20.6
+      score: 22.4
+      weight: 0.15
+    base: 31.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.08
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 58.0
-    operational_transparency: 13.2
-  previous_composite: 30.6
+    developer_ergonomics: 28.6
+    discoverability: 76.8
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.1
   provenance:
     mcp: unknown
   regulatory:
@@ -172,21 +218,21 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Aistrategyminer Com Domain Security
+  name: AIStrategyMiner Domain Security
   slug: aistrategyminer-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aistrategyminer Com Vulnerability Disclosure
+  name: AIStrategyMiner Vulnerability Disclosure
   slug: aistrategyminer-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: aistrategyminer-com
@@ -194,7 +240,7 @@ tags:
 - Trading
 - Artificial Intelligence
 - Automation
-- MetaTrader
+- Meta Trader
 - Strategy
 website: https://aistrategyminer.com/
 ---

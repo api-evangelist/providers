@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -109,6 +113,11 @@ common:
   title: ''
   type: Pricing
   url: https://www.axiomcloud.ai/pricing
+- group: other
+  href: https://artifacts.apis.io/axiomcloud-ai/compliance/axiomcloud-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/axiomcloud-ai-compliance.yml
 coverage:
   checked: '2026-10-26'
   detail: Provider documentation pages are static HTML with no machine‑readable OpenAPI, AsyncAPI, GraphQL or other contract discovered.
@@ -128,31 +137,42 @@ network: true
 overview: 'Axiom Cloud is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud, Artificial Intelligence, Infrastructure, and Automation.
 
 
-  Axiom Cloud''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, and 11 more developer resources.'
+  Axiom Cloud''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, and 12 more developer resources.'
 plans:
-- name: Axiomcloud Ai Plans Pricing
+- name: Axiom Cloud Plans Pricing
   plan_count: 0
   slug: axiomcloud-ai-plans-pricing
-random_paper: 4
+random_paper: 24
 score:
   band: emerging
-  composite: 14.1
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 21.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.52
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 56.3
-    operational_transparency: 5.3
-  previous_composite: 22.6
+    developer_ergonomics: 28.6
+    discoverability: 57.1
+    operational_transparency: 9.5
+  previous_composite: 21.5
   provenance:
     conformance: unknown
     mcp: unknown
@@ -161,10 +181,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -172,11 +192,11 @@ score:
 screenshot: https://apis.io/screenshots/axiomcloud-ai/axiomcloud-ai-2026-11-03T121445.png
 security:
 - kind: domain-security
-  name: Axiomcloud Ai Domain Security
+  name: Axiom Cloud Domain Security
   slug: axiomcloud-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Axiomcloud Ai Trust Center
+  name: Axiom Cloud Trust Center
   slug: axiomcloud-ai-trust-center
   summary_line: SOC 2
 slug: axiomcloud-ai

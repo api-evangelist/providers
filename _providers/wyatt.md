@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 18.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A live, remotely-callable Model Context Protocol server for Wyatt's Dr.FORHAIR direct-to-consumer storefront. Six tools cover catalog search, product detail, checkout-URL creation, customer order hist
@@ -117,6 +121,21 @@ common:
   title: ''
   type: Support
   url: https://drforhair.co.kr/shopinfo/guide.html
+- group: commercial
+  href: https://artifacts.apis.io/wyatt/terms/wyatt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wyatt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wyatt/privacy/wyatt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wyatt-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wyatt/eligibility/wyatt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wyatt-eligibility.yml
 created: '2026-09-04'
 description: 'Wyatt Corp. (주식회사 와이어트) is a South Korean beauty and personal-care company headquartered in Gangnam, Seoul. It owns and operates the Dr.FORHAIR scalp and hair-care brand — ranked first in the Korea Consumer Satisfaction Index shampoo category for twelve consecutive years — alongside the UNOVE and Tangle Angel brands, and it built and operated Kakao Hair Shop, the salon-booking service inside KakaoTalk. Wyatt is a consumer-products company rather than a software vendor: it publishes no developer portal, no public API program and no OpenAPI. Its only machine-readable, agent-callable surface is the Model Context Protocol endpoint attached to its Dr.FORHAIR direct-to-consumer storefront, which is operated on its behalf by the Cafe24 commerce platform and advertised from Wyatt''s own domain via RFC 9728 protected-resource metadata.'
 image: https://drforhair.co.kr/web/upload/share-image-1-2b0d3336e497f1cc904d314e5eed16c8.png
@@ -132,12 +151,12 @@ network: true
 overview: 'Wyatt is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Beauty, Personal Care, Hair Care, and Consumer Products.
 
 
-  Wyatt''s developer surface includes signup flow, support, and 13 more developer resources.'
+  Wyatt''s developer surface includes signup flow, support, and 16 more developer resources.'
 plans:
 - name: Wyatt Plans Pricing
   plan_count: 0
   slug: wyatt-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Wyatt Rate Limits
@@ -148,10 +167,21 @@ scopes:
   slug: wyatt-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 22.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.59
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -159,12 +189,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 1.9
+    contract_quality: 2.2
     developer_ergonomics: 18.5
     discoverability: 75.0
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -172,7 +202,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 25.8
+  previous_composite: 26.6
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -183,8 +213,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

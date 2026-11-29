@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,58 +57,152 @@ agentic_access:
   summary_line: 28 operations
 api_count: 12
 apis:
-- baseURL: https://data.hub.api.metoffice.gov.uk/sitespecific/v0
-  baseurl_source: declared
+- baseURL: https://data.hub.api.metoffice.gov.uk/mo-blended-prob-forecast-feature-svc/2.0.0
+  baseurl_source: contract
   description: Essential characteristics of the information available from the API.
   name: Met Office Capabilities API
+  phrasing_intents:
+  - id: getRoot
+    intent: Get the Feature API landing page
+    question: Where are the Feature API definition and conformance statements?
+  - id: getConformance
+    intent: List standards the Feature API conforms to
+    question: Which standards does the Feature Service conform to?
+  phrasing_ops: 2
   slug: met-office-capabilities-api
-- baseURL: https://data.hub.api.metoffice.gov.uk/sitespecific/v0
-  baseurl_source: declared
+- baseURL: https://data.hub.api.metoffice.gov.uk/mo-blended-prob-forecast-feature-svc/2.0.0
+  baseurl_source: contract
   description: Description of the information available from the collections.
   name: Met Office Collection Metadata API
+  phrasing_intents:
+  - id: getCollections
+    intent: List available collections
+    question: Which collections are available from the Feature Service API?
+  - id: getCollectionsByCollectionName
+    intent: Get a collection's query types
+    question: What query types does a particular collection support?
+  phrasing_ops: 2
   slug: met-office-collection-metadata-api
-- baseURL: https://data.hub.api.metoffice.gov.uk/sitespecific/v0
-  baseurl_source: declared
+- baseURL: https://data.hub.api.metoffice.gov.uk/mo-blended-prob-forecast-feature-svc/2.0.0
+  baseurl_source: contract
   description: Available instance data queries.
   name: Met Office Instance Data API
+  phrasing_intents:
+  - id: getCollectionsByCollectionNameInstancesByInstanceIdLocations
+    intent: Get all locations for a forecast instance
+    question: Which weather locations does a forecast instance cover?
+  - id: getCollectionsByCollectionNameInstancesByInstanceIdLocationsByLocationId
+    intent: Get forecast data for one location
+    question: What are the forecast values at a specific location for a given datetime?
+  - id: getCollectionsByCollectionNameInstancesByInstanceIdPosition
+    intent: Find the nearest forecast location to a point
+    question: Which forecast location is nearest to a given coordinate?
+  phrasing_ops: 3
   slug: met-office-instance-data-api
-- baseURL: https://data.hub.api.metoffice.gov.uk/sitespecific/v0
-  baseurl_source: declared
+- baseURL: https://data.hub.api.metoffice.gov.uk/mo-blended-prob-forecast-feature-svc/2.0.0
+  baseurl_source: contract
   description: Description of the information available from instances.
   name: Met Office Instance Metadata API
+  phrasing_intents:
+  - id: getCollectionsByCollectionNameInstances
+    intent: List instances in a collection
+    question: Which instances are available for a feature collection?
+  - id: getCollectionsByCollectionNameInstancesByInstanceId
+    intent: Get an instance's supported query types
+    question: What query types does a feature service instance support?
+  phrasing_ops: 2
   slug: met-office-instance-metadata-api
-- baseURL: https://data.hub.api.metoffice.gov.uk/sitespecific/v0
-  baseurl_source: declared
+- baseURL: https://data.hub.api.metoffice.gov.uk/observation-land/1
+  baseurl_source: contract
   description: The Met Office Land Observations Public API API from Met Office — 1 operation(s) for met office land observations public api.
   name: Met Office Met Office Land Observations Public API
+  phrasing_intents:
+  - id: getByGeohash
+    intent: Get weather observations for a geohash
+    question: What weather observations are recorded for a given geohash?
+  phrasing_ops: 1
   slug: met-office-met-office-land-observations-public-api-api
-- baseURL: https://data.hub.api.metoffice.gov.uk/sitespecific/v0
-  baseurl_source: declared
+- baseURL: https://data.hub.api.metoffice.gov.uk/observation-land/1
+  baseurl_source: contract
   description: The Nearest API from Met Office — 1 operation(s) for nearest.
   name: Met Office Nearest API
+  phrasing_intents:
+  - id: getNearest
+    intent: Find the nearest weather observation site
+    question: Which weather station is closest to a given latitude and longitude?
+  phrasing_ops: 1
   slug: met-office-nearest-api
-- baseURL: https://data.hub.api.metoffice.gov.uk/sitespecific/v0
-  baseurl_source: declared
+- baseURL: https://data.hub.api.metoffice.gov.uk/nswws/v1.1
+  baseurl_source: contract
   description: The Objects API from Met Office — 3 operation(s) for objects.
   name: Met Office Objects API
+  phrasing_intents:
+  - id: objectsFeed
+    intent: Read the issued warnings feed
+    question: Where can I get the latest issued warnings as an Atom feed?
+  - id: objectsIssued
+    intent: Get the latest issued warnings
+    question: What does the latest issued warnings collection contain?
+  - id: objectsUpdated
+    intent: Get a warning's GeoJSON update
+    question: How do I get the GeoJSON update for a warning event?
+  phrasing_ops: 3
   slug: met-office-objects-api
-- baseURL: https://data.hub.api.metoffice.gov.uk/sitespecific/v0
-  baseurl_source: declared
+- baseURL: https://data.hub.api.metoffice.gov.uk/atmospheric-models/1.0.0
+  baseurl_source: contract
   description: The Orders API from Met Office — 4 operation(s) for orders.
   name: Met Office Orders API
+  phrasing_intents:
+  - id: getOrders
+    intent: List my atmospheric weather data orders
+    question: Which atmospheric weather data orders have I configured for my organisation?
+  - id: getOrderLatest
+    intent: List latest data files for an order
+    question: What data files are available for my atmospheric weather order?
+  - id: getOrderLatestFileDetails
+    intent: Get metadata for a latest data file
+    question: What does a specific data file in my order contain?
+  - id: getOrderLatestFileData
+    intent: Download the binary data of a latest file
+    question: How do I download the actual data of a file in my order?
+  phrasing_ops: 4
   slug: met-office-orders-api
 - baseURL: https://data.hub.api.metoffice.gov.uk/sitespecific/v0
   baseurl_source: declared
   description: The Point API from Met Office — 3 operation(s) for point.
   name: Met Office Point API
+  phrasing_intents:
+  - id: getForecastForPointUsingGET_1
+    intent: Get hourly forecast for a point
+    question: What hourly weather forecast is available for a given latitude and longitude?
+  - id: getPointThreeHourly
+    intent: Get a location's 3-hourly forecast
+    question: Can I get a 3-hourly forecast for my city's weather?
+  - id: getPointDaily
+    intent: Get daily forecast for a point
+    question: What daily forecast is available for a point?
+  phrasing_ops: 3
   slug: met-office-point-api
-- baseURL: https://data.hub.api.metoffice.gov.uk/sitespecific/v0
-  baseurl_source: declared
+- baseURL: https://data.hub.api.metoffice.gov.uk/atmospheric-models/1.0.0
+  baseurl_source: contract
   description: The Runs API from Met Office — 2 operation(s) for runs.
   name: Met Office Runs API
+  phrasing_intents:
+  - id: getAllRuns
+    intent: List all model runs
+    question: Which runs are available across all models?
+  - id: getModelRuns
+    intent: List runs for one model
+    question: What runs exist for a single model?
+  phrasing_ops: 2
   slug: met-office-runs-api
-artifact_total: 32
+artifact_total: 33
 common:
+- group: other
+  href: https://artifacts.apis.io/met-office/capabilities/met-office-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/met-office-capability-edges.yml
 - group: auth
   title: ''
   type: Security
@@ -305,8 +403,41 @@ common:
   title: ''
   type: Documentation
   url: https://weather.metoffice.gov.uk/guides/rss
+- group: commercial
+  href: https://artifacts.apis.io/met-office/terms/met-office-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/met-office-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/met-office/privacy/met-office-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/met-office-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/met-office/eligibility/met-office-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/met-office-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/met-office/ai-preferences/met-office-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/met-office-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/met-office/data-license/met-office-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/met-office-data-license.yml
 created: '2026-10-18'
 description: The Met Office is the United Kingdom's national weather and climate service, providing weather forecasts for the UK and "world leading weather services for the public" (metoffice.gov.uk). For developers it publishes Weather DataHub (datahub.metoffice.gov.uk), a subscription data service with API documentation for site-specific forecasts, atmospheric model data, map images, land observations and National Severe Weather Warning Service warnings, along with the older DataPoint service, RSS feeds and open-source code on GitHub.
+finops:
+- has_sources: true
+  method: derived
+  name: Met Office Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: met-office-finops
+  template: false
 image: https://www.metoffice.gov.uk/api/images/file/LoughriggFellLakeDistrictjpg-1280x503.jpg
 json_schemas:
 - name: ApiOrderDetails
@@ -349,18 +480,18 @@ modified: '2026-10-18'
 name: Met Office
 nav: Providers
 network: true
-overview: 'Met Office publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capabilities API, Collection Metadata API, Instance Data API, and 7 more. Tagged areas include Company, Weather, Climate, Forecast, and Meteorology.
+overview: 'Met Office publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Capabilities API, Collection Metadata API, Instance Data API, and 7 more. Tagged areas include Company, Weather, Climate, Forecast, and Meteorology.
 
 
   The Met Office catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Met Office''s developer surface includes signup flow, authentication, documentation, getting-started guide, API reference, pricing, support, and 37 more developer resources.'
+  Met Office''s developer surface includes signup flow, authentication, documentation, getting-started guide, API reference, pricing, support, and 43 more developer resources.'
 plans:
 - name: Met Office Plans Pricing
   plan_count: 11
   slug: met-office-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Met Office Rate Limits
@@ -384,23 +515,34 @@ scopes:
   slug: met-office-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 52.9
+  band: exemplar
+  composite: 67.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.04
+      facet: regulatory
+      mean: 13.3
+      score: 40.2
+      weight: 0.15
+    base: 63.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.11
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 85.8
+    artifact_dirs: 44
+    catalog_earned: 88.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 29.3
+    catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 65.5
-    developer_ergonomics: 43.5
-    discoverability: 72.3
-    operational_transparency: 28.9
+    contract_quality: 71.6
+    developer_ergonomics: 66.1
+    discoverability: 83.9
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -415,7 +557,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.2
+  previous_composite: 65.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -431,10 +573,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

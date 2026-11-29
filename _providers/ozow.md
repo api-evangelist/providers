@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
-  human_in_the_loop: 2
+  human_in_the_loop: 0
   name: Ozow Agentic Access
   operation_count: 5
   slug: ozow-agentic-access
-  summary_line: 5 operations · 2 acting · 2 human-in-the-loop
+  summary_line: 5 operations · 2 acting
 api_count: 1
 apis:
 - baseURL: https://api.ozow.com
@@ -268,6 +272,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/ozow/terms/ozow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ozow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ozow/privacy/ozow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ozow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ozow/eligibility/ozow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ozow-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ozow/ai-preferences/ozow-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ozow-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ozow/data-license/ozow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ozow-data-license.yml
 created: '2026-07-17'
 description: Ozow (formerly i-Pay) is a South African fintech providing an instant EFT / "Pay by Bank" payment gateway. Merchants create a server-side payment request, redirect the customer to the Ozow secure bank-selection flow, and reconcile via a server-to-server notification. The REST API is ZAR-only (CountryCode ZA), authenticated with an ApiKey header and a SHA512 HashCheck built from a merchant PrivateKey.
 finops:
@@ -284,13 +313,13 @@ modified: '2026-07-17'
 name: Ozow
 nav: Providers
 network: true
-overview: 'Ozow publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banks API, Payments API, Refunds API, and 1 more. Tagged areas include Payments, Instant EFT, Pay by Bank, Fintech, and South Africa.
+overview: 'Ozow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Banks API, Payments API, Refunds API, and 1 more. Tagged areas include Payments, Instant EFT, Pay by Bank, Fintech, and South Africa.
 
 
   The Ozow catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ozow''s developer surface includes authentication, documentation, engineering blog, getting-started guide, support, pricing, signup flow, and 29 more developer resources.'
+  Ozow''s developer surface includes authentication, documentation, engineering blog, getting-started guide, support, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: Ozow Plans Pricing
   plan_count: 16
@@ -298,7 +327,7 @@ plans:
 - name: Ozow Price Estimates
   plan_count: 0
   slug: ozow-price-estimates
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Ozow Rate Limits
@@ -318,9 +347,26 @@ rules:
   slug: ozow-rules
 score:
   band: strong
-  composite: 55.2
+  composite: 54.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 19.5
+      score: 39.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.56
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
@@ -328,12 +374,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 85.1
     contract_governance: 31.8
     contract_quality: 56.4
     developer_ergonomics: 36.3
     discoverability: 73.2
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -341,7 +387,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 55.2
+  previous_composite: 54.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -358,8 +404,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

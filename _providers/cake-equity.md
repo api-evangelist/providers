@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -142,6 +146,21 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/cake-equity/workspace
+- group: commercial
+  href: https://artifacts.apis.io/cake-equity/terms/cake-equity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cake-equity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cake-equity/privacy/cake-equity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cake-equity-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/cake-equity/data-license/cake-equity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cake-equity-data-license.yml
 coverage:
   checked: '2026-10-06'
   detail: The provider's documentation sites and API host return no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contracts.
@@ -169,31 +188,42 @@ network: true
 overview: 'Cake Equity is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Equity, Cap Table, Startups, and Software-as-a-Service.
 
 
-  Cake Equity''s developer surface includes getting-started guide, documentation, changelog, support, engineering blog, pricing, signup flow, and 16 more developer resources.'
+  Cake Equity''s developer surface includes getting-started guide, documentation, changelog, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
 plans:
 - name: Cake Equity Plans Pricing
   plan_count: 5
   slug: cake-equity-plans-pricing
-random_paper: 18
+random_paper: 4
 score:
-  band: thin
-  composite: 29.6
+  band: developing
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 37.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.84
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.3
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 42.9
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 41.9
+    operational_transparency: 23.8
+  previous_composite: 39.8
   provenance:
     conformance: first-party
     mcp: unknown
@@ -202,10 +232,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

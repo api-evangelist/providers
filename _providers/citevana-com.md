@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 17.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Citevana API as documented publicly: 9 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
@@ -131,6 +135,26 @@ common:
   title: ''
   type: SignIn
   url: https://citevana.com/login
+- group: commercial
+  href: https://artifacts.apis.io/citevana-com/terms/citevana-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/citevana-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/citevana-com/privacy/citevana-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/citevana-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/citevana-com/eligibility/citevana-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/citevana-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/citevana-com/ai-preferences/citevana-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/citevana-com-ai-preferences.yml
 created: '2026-11-03'
 description: Citevana provides a free AI-powered search visibility and SEO platform that audits websites, identifies AI citation blocks, and offers fixes. It offers tools like AI crawler checker, llms.txt generator, page audit, and AI visibility check, all without agency services. The platform aims to improve AI citation of sites and enhance discoverability.
 json_schemas:
@@ -162,18 +186,18 @@ modified: '2026-11-03'
 name: Citevana
 nav: Providers
 network: true
-overview: 'Citevana is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, SEO, SearchVisibility, and Free Tools.
+overview: 'Citevana is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, SEO, and Search Visibility.
 
 
   The Citevana catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Citevana''s developer surface includes API reference, engineering blog, pricing, documentation, and 15 more developer resources.'
+  Citevana''s developer surface includes API reference, engineering blog, pricing, documentation, and 19 more developer resources.'
 plans:
-- name: Citevana Com Plans Pricing
+- name: Citevana Plans Pricing
   plan_count: 5
   slug: citevana-com-plans-pricing
-random_paper: 7
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -189,21 +213,40 @@ rules:
   slug: citevana-com-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 33.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.34
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 64.8
+    artifact_dirs: 24
+    catalog_earned: 59.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 50.3
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 22.6
-    developer_ergonomics: 16.0
-    discoverability: 53.6
-    operational_transparency: 7.9
+    contract_quality: 25.2
+    developer_ergonomics: 25.5
+    discoverability: 51.8
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.3
   provenance:
     conformance: derived
     contracts:
@@ -218,16 +261,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Citevana Com Domain Security
+  name: Citevana Domain Security
   slug: citevana-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
@@ -239,7 +283,6 @@ tags:
 - Company
 - Artificial Intelligence
 - SEO
-- SearchVisibility
-- Free Tools
+- Search Visibility
 website: https://citevana.com/
 ---

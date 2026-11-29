@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -332,6 +336,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://getvim.com/legal/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/vim/terms/vim-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vim-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vim/privacy/vim-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vim-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vim/compliance/vim-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vim-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/vim/ai-preferences/vim-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vim-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vim/data-license/vim-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vim-data-license.yml
 created: '2026-07-24'
 description: Vim is a United States healthcare technology company (getvim.com) that operates a clinical workflow and point-of-care integration platform connecting health plans, provider organizations, and digital-health applications to physicians inside their existing electronic health records. Through the Vim Canvas developer platform and the VimOS.js JavaScript SDK, applications embed actionable clinical insights - diagnosis gaps, risk, quality, and social determinants of health - directly into supported ambulatory EHR workflows and can read and write EHR resources (Patient, Encounter, Orders, Referral, Claim) at the point of care. Vim also exposes a REST API at api.getvim.com/v1 for provisioning applications, organizations, invitations, appointment lookups, and chart retrieval, authenticated with OAuth 2.0 client credentials via an Auth0-backed authorization server (auth.getvim.com). Vim is HIPAA, SOC 2, and HITRUST certified. The platform is proprietary REST and SDK based; it is not
   an HL7 FHIR API and publishes no FHIR CapabilityStatement. The API is available only to application servers hosted within the United States.
@@ -349,13 +378,13 @@ modified: '2026-10-06'
 name: Vim
 nav: Providers
 network: true
-overview: 'Vim publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Token Retrieval API, Applications API, Appointments API, and 7 more. Tagged areas include Healthcare, United States, Clinical AI, EHR Integration, and Point of Care.
+overview: 'Vim publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Access Token Retrieval API, Applications API, Appointments API, and 7 more. Tagged areas include Healthcare, United States, Clinical AI, EHR Integration, and Point of Care.
 
 
   The Vim catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Vim''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 41 more developer resources.'
+  Vim''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 46 more developer resources.'
 plans:
 - name: Vim Plans Pricing
   plan_count: 0
@@ -385,22 +414,39 @@ scopes:
   summary_line: 4 scopes · implicit/clientCredentials
 score:
   band: strong
-  composite: 62.9
+  composite: 65.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.69
+      facet: regulatory
+      mean: 12.1
+      score: 36.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.95
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 48.5
     catalog_earned_first_party: 12.0
     catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 31.8
     contract_quality: 57.7
     developer_ergonomics: 78.0
     discoverability: 64.3
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -408,7 +454,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 62.2
+  previous_composite: 65.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -429,8 +475,8 @@ score:
     regime: Health
     regime_id: health
     score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

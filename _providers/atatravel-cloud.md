@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: flavored
     agent_skills: unknown
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Atatravel Cloud Agentic Access
+  name: ATA Travel Agentic Access
   operation_count: 9
   slug: atatravel-cloud-agentic-access
   summary_line: 9 operations
@@ -53,25 +57,29 @@ api_count: 1
 apis:
 - baseURL: https://api.atatravel.cloud
   baseurl_source: declared
+  conformant_ops: 1
   description: Read published building and complex profiles.
   name: ATA Travel Buildings API
   slug: atatravel-cloud-buildings-api
 - baseURL: https://api.atatravel.cloud
   baseurl_source: declared
+  conformant_ops: 0
   description: Read ATA public platform pricing.
   name: ATA Travel Commercial API
   slug: atatravel-cloud-commercial-api
 - baseURL: https://api.atatravel.cloud
   baseurl_source: declared
+  conformant_ops: 3
   description: Search ATA public inventory and discovery facets.
   name: ATA Travel Discovery API
   slug: atatravel-cloud-discovery-api
 - baseURL: https://api.atatravel.cloud
   baseurl_source: declared
+  conformant_ops: 1
   description: Read published property details and indicative availability.
   name: ATA Travel Properties API
   slug: atatravel-cloud-properties-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/atatravel-cloud/agentic-access/atatravel-cloud-agentic-access.yml
@@ -169,8 +177,36 @@ common:
   title: ''
   type: Documentation
   url: https://atatravel.cloud/developers
+- group: commercial
+  href: https://artifacts.apis.io/atatravel-cloud/terms/atatravel-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atatravel-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atatravel-cloud/privacy/atatravel-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atatravel-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/atatravel-cloud/eligibility/atatravel-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atatravel-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/atatravel-cloud/ai-preferences/atatravel-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/atatravel-cloud-ai-preferences.yml
 created: '2026-11-01'
 description: ATA Travel is an AI‑native travel platform that offers a no‑commission, AI‑driven travel agent for direct accommodation booking. It provides accommodation discovery, live availability search, direct booking assistance, and integrates the Model Context Protocol. Travelers can search and book stays without intermediary fees, while property owners can list their properties. The service includes pricing information, support contact, terms of service, privacy policy, and an OpenAPI specification for developers.
+finops:
+- has_sources: true
+  method: derived
+  name: ATA Travel Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: atatravel-cloud-finops
+  template: false
 image: https://atatravel.cloud/logo.png
 json_schemas:
 - name: AvailabilityCalendar
@@ -201,18 +237,18 @@ modified: '2026-11-01'
 name: ATA Travel
 nav: Providers
 network: true
-overview: 'ATA Travel publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buildings API, Commercial API, Discovery API, and 1 more. Tagged areas include Travel, Artificial Intelligence, Booking, Accommodation, and Software-as-a-Service.
+overview: 'ATA Travel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Buildings API, Commercial API, Discovery API, and 1 more. Tagged areas include Travel, Artificial Intelligence, Booking, Accommodation, and Software-as-a-Service.
 
 
   The ATA Travel catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ATA Travel''s developer surface includes API reference, pricing, signup flow, support, documentation, and 16 more developer resources.'
+  ATA Travel''s developer surface includes API reference, pricing, signup flow, support, documentation, and 20 more developer resources.'
 plans:
-- name: Atatravel Cloud Plans Pricing
+- name: ATA Travel Plans Pricing
   plan_count: 3
   slug: atatravel-cloud-plans-pricing
-random_paper: 8
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -227,29 +263,46 @@ rules:
     warn: 3
   slug: atatravel-cloud-rules
 scopes:
-- name: Atatravel Cloud Scopes
+- name: ATA Travel Scopes
   scope_count: 0
   slug: atatravel-cloud-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.9
+  composite: 51.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 50.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.74
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 74.8
+    artifact_dirs: 36
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 1.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 61.5
-    developer_ergonomics: 21.9
-    discoverability: 66.1
+    contract_quality: 69.0
+    developer_ergonomics: 37.4
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 49.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -265,21 +318,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Atatravel Cloud Authentication
+  name: ATA Travel Authentication
   slug: atatravel-cloud-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Atatravel Cloud Domain Security
+  name: ATA Travel Domain Security
   slug: atatravel-cloud-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2
@@ -295,6 +348,6 @@ tags:
 - Booking
 - Accommodation
 - Software-as-a-Service
-- NoCommission
+- no commission
 website: https://atatravel.cloud/
 ---

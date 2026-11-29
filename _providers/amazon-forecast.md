@@ -24,117 +24,350 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: false
+    onboarding_descriptor: false
+    openapi_examples: documented
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
-  human_in_the_loop: 0
+- acting_count: 49
+  human_in_the_loop: 1
   name: Amazon Forecast Agentic Access
-  operation_count: 12
+  operation_count: 64
   slug: amazon-forecast-agentic-access
-  summary_line: 12 operations · 6 acting
-api_count: 1
+  summary_line: 64 operations · 49 acting · 1 human-in-the-loop
+api_count: 17
 apis:
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: Logical groupings of related datasets
   name: Amazon Forecast Dataset Groups API
+  phrasing_intents:
+  - id: CreateDatasetGroup
+    intent: Create a dataset group
+    question: How do I group related datasets together for forecasting?
+  - id: DeleteDatasetGroup
+    intent: Delete a dataset group
+    question: Can I delete a dataset group I no longer use?
+  - id: DescribeDatasetGroup
+    intent: Describe a dataset group
+    question: Which datasets are in a dataset group?
+  - id: ListDatasetGroups
+    intent: List dataset groups
+    question: What dataset groups have I created?
+  - id: UpdateDatasetGroup
+    intent: Replace the datasets in a dataset group
+    question: Can I swap out the datasets in a dataset group?
+  phrasing_ops: 5
   slug: amazon-forecast-dataset-groups-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: Dataset management for training data
   name: Amazon Forecast Datasets API
+  phrasing_intents:
+  - id: CreateDataset
+    intent: Create a Forecast dataset
+    question: How do I create a dataset for time-series forecasting?
+  - id: DeleteDataset
+    intent: Delete a Forecast dataset
+    question: How do I delete a dataset I no longer need?
+  - id: DescribeDataset
+    intent: Describe a Forecast dataset
+    question: What are the details of a dataset I created?
+  - id: ListDatasets
+    intent: List Forecast datasets
+    question: Which datasets have I created for forecasting?
+  phrasing_ops: 4
   slug: amazon-forecast-datasets-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: Forecast data export to S3
   name: Amazon Forecast Export Jobs API
+  phrasing_intents:
+  - id: CreateForecastExportJob
+    intent: Export a forecast to S3
+    question: How do I export a forecast to my S3 bucket?
+  phrasing_ops: 1
   slug: amazon-forecast-export-jobs-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: Generated forecast outputs
   name: Amazon Forecast Forecasts API
+  phrasing_intents:
+  - id: CreateForecast
+    intent: Create a forecast from a predictor
+    question: How do I generate a forecast for each item in my dataset?
+  - id: DeleteForecast
+    intent: Delete a forecast
+    question: How do I delete a forecast I no longer need?
+  - id: DescribeForecast
+    intent: Describe a forecast
+    question: What are the properties of a forecast I created?
+  - id: ListForecasts
+    intent: List my forecasts
+    question: Which forecasts have I created with Forecast?
+  phrasing_ops: 4
   slug: amazon-forecast-forecasts-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: ML models trained on dataset groups
   name: Amazon Forecast Predictors API
+  phrasing_intents:
+  - id: CreatePredictor
+    intent: Create a legacy predictor for forecasting
+    question: How do I train a legacy predictor on my dataset group?
+  - id: DeletePredictor
+    intent: Delete a predictor
+    question: How do I delete a predictor I no longer need?
+  - id: DescribePredictor
+    intent: Describe a legacy predictor
+    question: What dataset import jobs and algorithms were used to train a legacy predictor?
+  - id: ListPredictors
+    intent: List predictors
+    question: Which predictors have I created with the legacy CreatePredictor?
+  phrasing_ops: 4
   slug: amazon-forecast-predictors-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: Resource metadata labels
   name: Amazon Forecast Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Forecast resource
+    question: Which tags are attached to my Forecast dataset or predictor?
+  - id: TagResource
+    intent: Tag a Forecast resource
+    question: How do I add tags to a Forecast dataset or predictor?
+  phrasing_ops: 2
   slug: amazon-forecast-tags-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: The Forecast Dataset Import Job API from Amazon Forecast — 4 operation(s) for forecast dataset import job.
   name: Amazon Forecast Forecast Dataset Import Job API
+  phrasing_intents:
+  - id: CreateDatasetImportJob
+    intent: Import training data into a dataset
+    question: How do I load my CSV or Parquet training data into a Forecast dataset?
+  - id: DeleteDatasetImportJob
+    intent: Delete a dataset import job
+    question: Can I delete a dataset import job that failed to create?
+  - id: DescribeDatasetImportJob
+    intent: Describe a dataset import job
+    question: Did my dataset import job succeed or fail?
+  - id: ListDatasetImportJobs
+    intent: List dataset import jobs
+    question: Which dataset import jobs have I created?
+  phrasing_ops: 4
   slug: amazon-forecast-dataset-import-job-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: The Forecast Explainability API from Amazon Forecast — 4 operation(s) for forecast explainability.
   name: Amazon Forecast Forecast Explainability API
+  phrasing_intents:
+  - id: CreateExplainability
+    intent: Create an explainability for a predictor
+    question: How do I explain why a forecast turned out the way it did?
+  - id: DeleteExplainability
+    intent: Delete an explainability
+    question: Can I delete an explainability I no longer need?
+  - id: DescribeExplainability
+    intent: Describe an explainability
+    question: What are the details of an explainability I created?
+  - id: ListExplainabilities
+    intent: List explainabilities
+    question: Which explainabilities have I created?
+  phrasing_ops: 4
   slug: amazon-forecast-explainability-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: The Forecast Explainability Export API from Amazon Forecast — 4 operation(s) for forecast explainability export.
   name: Amazon Forecast Forecast Explainability Export API
+  phrasing_intents:
+  - id: CreateExplainabilityExport
+    intent: Export explainability results to S3
+    question: How do I export the explainability results of a forecast model?
+  - id: DeleteExplainabilityExport
+    intent: Delete an explainability export
+    question: Can I delete an explainability export I no longer need?
+  - id: DescribeExplainabilityExport
+    intent: Describe an explainability export
+    question: What status is my explainability export in?
+  - id: ListExplainabilityExports
+    intent: List explainability exports
+    question: Which explainability exports have I created?
+  phrasing_ops: 4
   slug: amazon-forecast-explainability-export-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: The Forecast Forecast Export Job API from Amazon Forecast — 3 operation(s) for forecast forecast export job.
   name: Amazon Forecast Forecast Forecast Export Job API
+  phrasing_intents:
+  - id: CreateForecastExportJob
+    intent: Export a forecast to Amazon S3
+    question: How do I export a forecast to my S3 bucket?
+  - id: DeleteForecastExportJob
+    intent: Delete a forecast export job
+    question: Can I delete a forecast export job I no longer need?
+  - id: DescribeForecastExportJob
+    intent: Describe a forecast export job
+    question: What status is my forecast export job in?
+  - id: ListForecastExportJobs
+    intent: List forecast export jobs
+    question: Which forecast export jobs have I created?
+  phrasing_ops: 4
   slug: amazon-forecast-forecast-export-job-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: The Forecast Monitor API from Amazon Forecast — 4 operation(s) for forecast monitor.
   name: Amazon Forecast Forecast Monitor API
+  phrasing_intents:
+  - id: CreateMonitor
+    intent: Create a predictor monitor
+    question: How do I monitor an existing auto predictor's performance over time?
+  - id: DeleteMonitor
+    intent: Delete a predictor monitor
+    question: How do I remove a predictor monitor I no longer need?
+  - id: DescribeMonitor
+    intent: Describe a predictor monitor
+    question: What is the status and last evaluation of a predictor monitor?
+  - id: ListMonitors
+    intent: List predictor monitors
+    question: Which monitors have I created for my predictors?
+  phrasing_ops: 4
   slug: amazon-forecast-monitor-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: The Forecast Operations API from Amazon Forecast — 7 operation(s) for forecast operations.
   name: Amazon Forecast Forecast Operations API
+  phrasing_intents:
+  - id: ResumeResource
+    intent: Resume a stopped monitor
+    question: How do I restart a monitor that I stopped?
+  - id: CreateAutoPredictor
+    intent: Create an Amazon Forecast auto predictor
+    question: How do I train a new forecasting predictor without picking algorithms myself?
+  - id: DescribeAutoPredictor
+    intent: Describe an auto-predictor
+    question: What are the settings of a predictor created with auto-predictor?
+  - id: DeleteResourceTree
+    intent: Delete a predictor and its child resources
+    question: How do I delete a predictor along with all its forecasts and export jobs?
+  - id: GetAccuracyMetrics
+    intent: Get accuracy metrics for a predictor
+    question: How accurate was the model trained by my predictor?
+  - id: ListMonitorEvaluations
+    intent: List a monitor's evaluation results
+    question: What did my predictor monitor find during each evaluation window?
+  - id: ListWhatIfAnalyses
+    intent: List what-if analyses
+    question: Which what-if analyses have I run?
+  phrasing_ops: 7
   slug: amazon-forecast-operations-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: The Forecast Predictor Backtest Export Job API from Amazon Forecast — 4 operation(s) for forecast predictor backtest export job.
   name: Amazon Forecast Forecast Predictor Backtest Export Job API
+  phrasing_intents:
+  - id: CreatePredictorBacktestExportJob
+    intent: Export a predictor's backtest results
+    question: How do I export the backtest forecasts and accuracy metrics of a predictor?
+  - id: DeletePredictorBacktestExportJob
+    intent: Delete a predictor backtest export job
+    question: How do I delete a backtest export job I no longer need?
+  - id: DescribePredictorBacktestExportJob
+    intent: Describe a predictor backtest export job
+    question: What status and accuracy metrics does a predictor backtest export job have?
+  - id: ListPredictorBacktestExportJobs
+    intent: List predictor backtest export jobs
+    question: Which backtest export jobs have I created for a predictor?
+  phrasing_ops: 4
   slug: amazon-forecast-predictor-backtest-export-job-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: The Forecast Resource API from Amazon Forecast — 3 operation(s) for forecast resource.
   name: Amazon Forecast Forecast Resource API
+  phrasing_intents:
+  - id: StopResource
+    intent: Stop a Forecast resource
+    question: How do I stop a dataset import job that's still running?
+  - id: TagResource
+    intent: Tag a Forecast resource
+    question: How do I add a cost-center tag to a predictor?
+  - id: UntagResource
+    intent: Remove tags from a Forecast resource
+    question: How do I remove a tag from a predictor?
+  phrasing_ops: 3
   slug: amazon-forecast-resource-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: The Forecast What If Analysis API from Amazon Forecast — 3 operation(s) for forecast what if analysis.
   name: Amazon Forecast Forecast What If Analysis API
+  phrasing_intents:
+  - id: CreateWhatIfAnalysis
+    intent: Run a what-if scenario on a forecast
+    question: How do I model a sale on my baseline forecast?
+  - id: DeleteWhatIfAnalysis
+    intent: Delete a what-if analysis
+    question: How do I delete a what-if analysis?
+  - id: DescribeWhatIfAnalysis
+    intent: Describe a what-if analysis
+    question: What is the status of my what-if analysis?
+  phrasing_ops: 3
   slug: amazon-forecast-what-if-analysis-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: The Forecast What If Forecast API from Amazon Forecast — 4 operation(s) for forecast what if forecast.
   name: Amazon Forecast Forecast What If Forecast API
+  phrasing_intents:
+  - id: CreateWhatIfForecast
+    intent: Create a what-if forecast
+    question: How do I create a forecast that assumes a price change?
+  - id: DeleteWhatIfForecast
+    intent: Delete a what-if forecast
+    question: How do I delete a what-if forecast?
+  - id: DescribeWhatIfForecast
+    intent: Describe a what-if forecast
+    question: What is the status of my what-if forecast?
+  - id: ListWhatIfForecasts
+    intent: List what-if forecasts
+    question: Which what-if forecasts have I created?
+  phrasing_ops: 4
   slug: amazon-forecast-what-if-forecast-api
 - baseURL: https://forecast.amazonaws.com
   baseurl_source: declared
   description: The Forecast What If Forecast Export API from Amazon Forecast — 4 operation(s) for forecast what if forecast export.
   name: Amazon Forecast Forecast What If Forecast Export API
+  phrasing_intents:
+  - id: CreateWhatIfForecastExport
+    intent: Export a what-if forecast to S3
+    question: How do I export a what-if forecast to my S3 bucket?
+  - id: DeleteWhatIfForecastExport
+    intent: Delete a what-if forecast export
+    question: Can I delete a what-if forecast export that failed to create?
+  - id: DescribeWhatIfForecastExport
+    intent: Describe a what-if forecast export
+    question: When was a what-if forecast export created and last modified?
+  - id: ListWhatIfForecastExports
+    intent: List what-if forecast exports
+    question: Which what-if forecast exports have I created?
+  phrasing_ops: 4
   slug: amazon-forecast-what-if-forecast-export-api
 arazzos:
 - description: Create a dataset, dataset group, predictor, and forecast in a single chained pass.
@@ -164,7 +397,7 @@ arazzos:
 - description: Create a predictor, poll the listing until it is ACTIVE, and tag it.
   name: Amazon Forecast Train Predictor
   slug: amazon-forecast-train-predictor-workflow
-artifact_total: 73
+artifact_total: 134
 collections:
 - collection_type: postman
   name: Amazon Forecast API
@@ -191,6 +424,129 @@ collections:
   name: Amazon Forecast API
   slug: open-amazon-forecast
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-forecast/rules/amazon-forecast-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-forecast-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-forecast/rules/amazon-forecast-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-forecast-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-forecast/rules/amazon-forecast-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-forecast-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-forecast/vocabulary/amazon-forecast-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-forecast-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-forecast/data-model/amazon-forecast-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-forecast-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-forecast/cli/amazon-forecast-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-forecast-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-forecast/changelog/amazon-forecast-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-forecast-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-forecast/conventions/amazon-forecast-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-forecast-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/forecast/latest/dg/doc-history.html
+- group: design
+  href: https://artifacts.apis.io/amazon-forecast/lifecycle/amazon-forecast-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-forecast-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-forecast/errors/amazon-forecast-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-forecast-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-forecast/conformance/amazon-forecast-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-forecast-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-forecast/llms/amazon-forecast-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-forecast-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-forecast/well-known/amazon-forecast-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-forecast-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-forecast/well-known/amazon-forecast-amazon-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-forecast-amazon-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-forecast/well-known/amazon-forecast-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-forecast-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-forecast/hosts/amazon-forecast-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-forecast-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-forecast/vendors/amazon-forecast-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-forecast-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-forecast/packages/amazon-forecast-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-forecast-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-forecast/packages/amazon-forecast-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-forecast-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://aws.amazon.com/about-aws/whats-new/2022/08/amazon-forecast-what-if-analyses/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: commercial
   href: https://artifacts.apis.io/amazon-forecast/plans/amazon-forecast-plans-pricing.yml
   title: ''
@@ -352,6 +708,21 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-forecast-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-forecast/terms/amazon-forecast-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-forecast-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-forecast/privacy/amazon-forecast-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-forecast-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-forecast/compliance/amazon-forecast-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-forecast-compliance.yml
 created: '2026-03-16'
 description: Amazon Forecast is a fully managed service that uses machine learning to deliver highly accurate forecasts. It analyzes your historical time-series data and automatically selects the right machine learning algorithms to generate accurate forecasts with no machine learning expertise required.
 examples:
@@ -395,21 +766,201 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-forecast.png
 json_schemas:
+- name: CreateAutoPredictorRequest
+  property_count: 13
+  slug: amazon-forecast-create-auto-predictor-request
+- name: CreateDatasetImportJobRequest
+  property_count: 10
+  slug: amazon-forecast-create-dataset-import-job-request
+- name: CreateExplainabilityExportRequest
+  property_count: 5
+  slug: amazon-forecast-create-explainability-export-request
+- name: CreateExplainabilityRequest
+  property_count: 9
+  slug: amazon-forecast-create-explainability-request
+- name: CreateForecastExportJobRequest
+  property_count: 5
+  slug: amazon-forecast-create-forecast-export-job-request
+- name: CreateMonitorRequest
+  property_count: 3
+  slug: amazon-forecast-create-monitor-request
+- name: CreatePredictorBacktestExportJobRequest
+  property_count: 5
+  slug: amazon-forecast-create-predictor-backtest-export-job-request
+- name: CreateWhatIfAnalysisRequest
+  property_count: 4
+  slug: amazon-forecast-create-what-if-analysis-request
+- name: CreateWhatIfAnalysisResponse
+  property_count: 1
+  slug: amazon-forecast-create-what-if-analysis-response
+- name: CreateWhatIfForecastRequest
+  property_count: 5
+  slug: amazon-forecast-create-what-if-forecast-request
 - name: DatasetGroup
   property_count: 7
   slug: amazon-forecast-dataset-group
 - name: Dataset
   property_count: 8
   slug: amazon-forecast-dataset
+- name: DeleteDatasetImportJobRequest
+  property_count: 1
+  slug: amazon-forecast-delete-dataset-import-job-request
+- name: DeleteExplainabilityExportRequest
+  property_count: 1
+  slug: amazon-forecast-delete-explainability-export-request
+- name: DeleteExplainabilityRequest
+  property_count: 1
+  slug: amazon-forecast-delete-explainability-request
+- name: DeleteForecastExportJobRequest
+  property_count: 1
+  slug: amazon-forecast-delete-forecast-export-job-request
+- name: DeleteMonitorRequest
+  property_count: 1
+  slug: amazon-forecast-delete-monitor-request
+- name: DeletePredictorBacktestExportJobRequest
+  property_count: 1
+  slug: amazon-forecast-delete-predictor-backtest-export-job-request
+- name: DeleteWhatIfAnalysisRequest
+  property_count: 1
+  slug: amazon-forecast-delete-what-if-analysis-request
+- name: DeleteWhatIfForecastRequest
+  property_count: 1
+  slug: amazon-forecast-delete-what-if-forecast-request
+- name: DescribeAutoPredictorResponse
+  property_count: 19
+  slug: amazon-forecast-describe-auto-predictor-response
+- name: DescribeDatasetImportJobRequest
+  property_count: 1
+  slug: amazon-forecast-describe-dataset-import-job-request
+- name: DescribeDatasetImportJobResponse
+  property_count: 17
+  slug: amazon-forecast-describe-dataset-import-job-response
+- name: DescribeExplainabilityExportRequest
+  property_count: 1
+  slug: amazon-forecast-describe-explainability-export-request
+- name: DescribeExplainabilityExportResponse
+  property_count: 9
+  slug: amazon-forecast-describe-explainability-export-response
+- name: DescribeExplainabilityRequest
+  property_count: 1
+  slug: amazon-forecast-describe-explainability-request
+- name: DescribeExplainabilityResponse
+  property_count: 14
+  slug: amazon-forecast-describe-explainability-response
+- name: DescribeForecastExportJobRequest
+  property_count: 1
+  slug: amazon-forecast-describe-forecast-export-job-request
+- name: DescribeForecastExportJobResponse
+  property_count: 9
+  slug: amazon-forecast-describe-forecast-export-job-response
+- name: DescribeMonitorRequest
+  property_count: 1
+  slug: amazon-forecast-describe-monitor-request
+- name: DescribeMonitorResponse
+  property_count: 11
+  slug: amazon-forecast-describe-monitor-response
+- name: DescribePredictorBacktestExportJobRequest
+  property_count: 1
+  slug: amazon-forecast-describe-predictor-backtest-export-job-request
+- name: DescribePredictorBacktestExportJobResponse
+  property_count: 9
+  slug: amazon-forecast-describe-predictor-backtest-export-job-response
+- name: DescribeWhatIfAnalysisRequest
+  property_count: 1
+  slug: amazon-forecast-describe-what-if-analysis-request
+- name: DescribeWhatIfAnalysisResponse
+  property_count: 9
+  slug: amazon-forecast-describe-what-if-analysis-response
+- name: DescribeWhatIfForecastExportResponse
+  property_count: 10
+  slug: amazon-forecast-describe-what-if-forecast-export-response
+- name: DescribeWhatIfForecastRequest
+  property_count: 1
+  slug: amazon-forecast-describe-what-if-forecast-request
+- name: DescribeWhatIfForecastResponse
+  property_count: 11
+  slug: amazon-forecast-describe-what-if-forecast-response
 - name: Forecast
   property_count: 7
   slug: amazon-forecast-forecast
+- name: GetAccuracyMetricsResponse
+  property_count: 4
+  slug: amazon-forecast-get-accuracy-metrics-response
+- name: ListDatasetImportJobsRequest
+  property_count: 3
+  slug: amazon-forecast-list-dataset-import-jobs-request
+- name: ListDatasetImportJobsResponse
+  property_count: 2
+  slug: amazon-forecast-list-dataset-import-jobs-response
+- name: ListExplainabilitiesRequest
+  property_count: 3
+  slug: amazon-forecast-list-explainabilities-request
+- name: ListExplainabilitiesResponse
+  property_count: 2
+  slug: amazon-forecast-list-explainabilities-response
+- name: ListExplainabilityExportsRequest
+  property_count: 3
+  slug: amazon-forecast-list-explainability-exports-request
+- name: ListExplainabilityExportsResponse
+  property_count: 2
+  slug: amazon-forecast-list-explainability-exports-response
+- name: ListForecastExportJobsRequest
+  property_count: 3
+  slug: amazon-forecast-list-forecast-export-jobs-request
+- name: ListForecastExportJobsResponse
+  property_count: 2
+  slug: amazon-forecast-list-forecast-export-jobs-response
+- name: ListMonitorEvaluationsRequest
+  property_count: 4
+  slug: amazon-forecast-list-monitor-evaluations-request
+- name: ListMonitorEvaluationsResponse
+  property_count: 2
+  slug: amazon-forecast-list-monitor-evaluations-response
+- name: ListMonitorsRequest
+  property_count: 3
+  slug: amazon-forecast-list-monitors-request
+- name: ListMonitorsResponse
+  property_count: 2
+  slug: amazon-forecast-list-monitors-response
+- name: ListPredictorBacktestExportJobsRequest
+  property_count: 3
+  slug: amazon-forecast-list-predictor-backtest-export-jobs-request
+- name: ListPredictorBacktestExportJobsResponse
+  property_count: 2
+  slug: amazon-forecast-list-predictor-backtest-export-jobs-response
+- name: ListWhatIfAnalysesRequest
+  property_count: 3
+  slug: amazon-forecast-list-what-if-analyses-request
+- name: ListWhatIfForecastExportsRequest
+  property_count: 3
+  slug: amazon-forecast-list-what-if-forecast-exports-request
+- name: ListWhatIfForecastsRequest
+  property_count: 3
+  slug: amazon-forecast-list-what-if-forecasts-request
+- name: ListWhatIfForecastsResponse
+  property_count: 2
+  slug: amazon-forecast-list-what-if-forecasts-response
 - name: Predictor
   property_count: 10
   slug: amazon-forecast-predictor
+- name: StopResourceRequest
+  property_count: 1
+  slug: amazon-forecast-stop-resource-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-forecast-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-forecast-tag-resource-response
 - name: Tag
   property_count: 2
   slug: amazon-forecast-tag
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-forecast-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-forecast-untag-resource-response
 json_structures:
 - name: Amazon Forecast Dataset Group Structure
   property_count: 0
@@ -436,18 +987,18 @@ modified: '2026-05-19'
 name: Amazon Forecast
 nav: Providers
 network: true
-overview: 'Amazon Forecast publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dataset Groups API, Datasets API, Export Jobs API, and 14 more. Tagged areas include Amazon Web Services, Forecasting, Machine Learning, Predictive Analytics, and Time Series.
+overview: 'Amazon Forecast is listed with 17 APIs on the [APIs.io](https://apis.io/) network, including Dataset Groups API, Datasets API, Export Jobs API, and 14 more. Tagged areas include Amazon Web Services, Forecasting, Machine Learning, Predictive Analytics, and Time Series.
 
 
-  The Amazon Forecast catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Forecast catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Forecast''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 28 more developer resources.'
+  Amazon Forecast''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 57 more developer resources.'
 plans:
 - name: Amazon Forecast Plans Pricing
   plan_count: 12
   slug: amazon-forecast-plans-pricing
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Amazon Forecast Rate Limits
@@ -465,6 +1016,18 @@ rules:
     warn: 4
   slug: amazon-forecast-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Amazon Forecast API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-forecast-rules
+- authorship: generated
   effective_rule_count: 76
   extends:
   - spectral:oas
@@ -477,44 +1040,63 @@ rules:
     warn: 25
   slug: amazon-forecast-spectral-rules
 score:
-  band: strong
-  composite: 64.0
+  band: exemplar
+  composite: 75.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.78
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 84.0
+    artifact_dirs: 46
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 31.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 73.2
-    developer_ergonomics: 53.6
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 84.8
+    developer_ergonomics: 67.9
+    discoverability: 91.1
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.4
+  previous_composite: 75.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 64.7
-      total: 17
+      marker_coverage: 94.4
+      total: 18
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

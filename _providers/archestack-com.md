@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: MCP endpoint providing tool list for Archestack.
@@ -110,6 +114,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://archestack.com/privacy/
+- group: other
+  href: https://artifacts.apis.io/archestack-com/privacy/archestack-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/archestack-com-privacy-policy.yml
 created: '2026-11-01'
 description: Archestack is a platform that ranks open-source AI and vibe coding projects using public GitHub data, providing reviews of strengths and weaknesses for over 1,600 projects. In addition, Archestack builds AI applications for startups and enterprise teams based on the curated stacks.
 image: https://archestack.com/_astro/archestack.BF7QH2vP.png
@@ -125,32 +134,49 @@ network: true
 overview: 'Archestack is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Open Source, Rankings, Tools, and Platform.
 
 
-  Archestack''s developer surface includes changelog, documentation, API reference, getting-started guide, and 10 more developer resources.'
-random_paper: 21
+  Archestack''s developer surface includes changelog, documentation, API reference, getting-started guide, and 11 more developer resources.'
+random_paper: 9
 scopes:
-- name: Archestack Com Scopes
+- name: Archestack Scopes
   scope_count: 0
   slug: archestack-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 13.8
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 18.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.93
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 65.8
-    operational_transparency: 23.7
-  previous_composite: 19.1
+    developer_ergonomics: 22.6
+    discoverability: 76.7
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.9
   provenance:
     conformance: unknown
     mcp: first-party
@@ -159,21 +185,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Archestack Com Authentication
+  name: Archestack Authentication
   slug: archestack-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Archestack Com Domain Security
+  name: Archestack Domain Security
   slug: archestack-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: archestack-com

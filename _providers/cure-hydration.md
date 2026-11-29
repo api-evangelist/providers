@@ -14,32 +14,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 44.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'A live, first-party, anonymously discoverable Model Context Protocol server implementing the Shopify Universal Commerce Protocol shopping service for the CURE storefront. Thirteen tools cover catalog '
@@ -201,6 +206,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cure-hydration-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/cure-hydration/terms/cure-hydration-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cure-hydration-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cure-hydration/privacy/cure-hydration-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cure-hydration-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cure-hydration/eligibility/cure-hydration-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cure-hydration-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cure-hydration/ai-preferences/cure-hydration-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cure-hydration-ai-preferences.yml
 created: '2026-08-11'
 description: 'Cure Hydration (CURE) is a New York based direct-to-consumer beverage brand founded in 2019 by Lauren Picasso, selling plant-based electrolyte drink mixes built on the World Health Organization''s Oral Rehydration Solution formula — organic coconut water, pink Himalayan salt, no added sugar. It is not a software company and it runs no developer programme, but its Shopify storefront serves a substantive first-party machine surface: a live Universal Commerce Protocol (UCP 2026-04-08) MCP server at /api/ucp/mcp with 13 catalog, cart, checkout and order tools, an anonymously introspectable Storefront GraphQL API, agent instructions at /agents.md and /llms.txt, a dedicated agent-discovery sitemap, and OpenID Connect discovery for shopper accounts. This profile records that surface as probed.'
 examples:
@@ -226,12 +251,12 @@ network: true
 overview: 'Cure Hydration is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer Packaged Goods, Beverages, Health and Wellness, and E-Commerce.
 
 
-  Cure Hydration''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  Cure Hydration''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Cure Hydration Plans Pricing
   plan_count: 0
   slug: cure-hydration-plans-pricing
-random_paper: 14
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Cure Hydration Rate Limits
@@ -243,9 +268,20 @@ scopes:
   summary_line: 4 scopes · authorization_code/refresh_token/urn:ietf:params:oauth:grant-type:jwt-bearer
 score:
   band: thin
-  composite: 35.9
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 34.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.63
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -253,13 +289,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 15.6
+    contract_quality: 17.9
     developer_ergonomics: 54.8
     discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 35.9
+  previous_composite: 36.6
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -269,9 +305,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 6
 common:
@@ -104,6 +108,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/veradermics-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/veradermics/terms/veradermics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/veradermics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/veradermics/privacy/veradermics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/veradermics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/veradermics/eligibility/veradermics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/veradermics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/veradermics/data-license/veradermics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/veradermics-data-license.yml
 created: '2026-09-02'
 description: Veradermics is a dermatologist-founded, late clinical-stage biopharmaceutical company headquartered in New Haven, Connecticut, developing first-in-class therapeutics for common dermatologic and aesthetic conditions. Its lead program, VDPHL01, is an oral, non-hormonal candidate for pattern hair loss in men and women, in Phase II/III trials — the first oral pattern-hair-loss trials in nearly thirty years and the first US trials in female pattern hair loss. A broader pipeline targets alopecia, warts, molluscum contagiosum and atopic dermatitis. The company closed an oversubscribed $150M Series C in October 2025 and completed a US IPO in February 2026 under the ticker MANE. Veradermics operates no public developer program, developer portal, SDK or documented API; the only machine-readable surfaces on its corporate host are WordPress platform plumbing — an RFC 8414 / RFC 9728 OAuth discovery chain and an auth-gated MCP server registered by the WordPress MCP Adapter.
 image: https://veradermics.b-cdn.net/wp-content/uploads/2026/04/VERADERMICS-Website-OG-Option-1-2026APR23-V01-D.jpg
@@ -119,12 +143,12 @@ network: true
 overview: 'Veradermics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Life Sciences, and Healthcare.
 
 
-  Veradermics'' developer surface includes support, authentication, and 11 more developer resources.'
+  Veradermics'' developer surface includes support, authentication, and 15 more developer resources.'
 plans:
 - name: Veradermics Plans Pricing
   plan_count: 0
   slug: veradermics-plans-pricing
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Veradermics Rate Limits
@@ -136,9 +160,20 @@ scopes:
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 18.0
+  composite: 19.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 16.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.05
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -146,7 +181,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
@@ -159,7 +194,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.0
+  previous_composite: 19.1
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -168,9 +203,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

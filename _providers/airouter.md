@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: AI Router provides an API for intelligent LLM routing, cost management, and analytics.
@@ -163,12 +167,27 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/airouter/workspace
+- group: commercial
+  href: https://artifacts.apis.io/airouter/terms/airouter-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/airouter-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/airouter/privacy/airouter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airouter-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/airouter/eligibility/airouter-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/airouter-eligibility.yml
 created: '2026-10-15'
 description: AI Router provides intelligent LLM routing to control and reduce large language model costs while preserving quality. The platform dynamically selects optimal models per request, balancing latency, cost, and performance. It offers a playground, API, and detailed analytics for enterprises to manage AI spend at scale, with features like custom optimization, model selection, and cost monitoring.
 finops:
 - has_sources: true
   method: derived
-  name: Airouter Finops
+  name: AI Router Finops
   primary_unit: seat
   service_category: ''
   slug: airouter-finops
@@ -197,15 +216,15 @@ overview: 'AI Router is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
   The AI Router catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AI Router''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, pricing, and 17 more developer resources.'
+  AI Router''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, pricing, and 20 more developer resources.'
 plans:
-- name: Airouter Plans Pricing
+- name: AI Router Plans Pricing
   plan_count: 4
   slug: airouter-plans-pricing
-- name: Airouter Price Estimates
+- name: AI Router Price Estimates
   plan_count: 0
   slug: airouter-price-estimates
-random_paper: 11
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -220,24 +239,41 @@ rules:
     warn: 0
   slug: airouter-rules
 score:
-  band: thin
-  composite: 32.9
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.03
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 64.0
+    artifact_dirs: 22
+    catalog_earned: 60.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 51.0
+    catalog_gap: 54.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 78.7
     contract_governance: 19.7
-    contract_quality: 21.4
-    developer_ergonomics: 34.5
-    discoverability: 54.5
-    operational_transparency: 2.6
-  previous_composite: 42.9
+    contract_quality: 22.1
+    developer_ergonomics: 57.1
+    discoverability: 55.4
+    operational_transparency: 4.8
+  previous_composite: 41.0
   provenance:
     conformance: derived
     contracts:
@@ -251,21 +287,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/airouter/airouter-2026-11-03T120528.png
 security:
 - kind: authentication
-  name: Airouter Authentication
+  name: AI Router Authentication
   slug: airouter-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Airouter Domain Security
+  name: AI Router Domain Security
   slug: airouter-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: airouter

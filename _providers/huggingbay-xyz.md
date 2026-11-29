@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -34,21 +37,23 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 66.0
-  scored_at: '2026-11-06'
+  score: 65.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 149
-  human_in_the_loop: 9
-  name: Huggingbay Xyz Agentic Access
-  operation_count: 666
+- acting_count: 165
+  human_in_the_loop: 10
+  name: huggingbay-xyz Agentic Access
+  operation_count: 863
   slug: huggingbay-xyz-agentic-access
-  summary_line: 666 operations · 149 acting · 9 human-in-the-loop
+  summary_line: 863 operations · 165 acting · 10 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://run.huggingbay.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The A2a API from huggingbay-xyz — 1 operation(s) for a2a.
   name: huggingbay-xyz A2a API
   slug: huggingbay-xyz-a2a-api
@@ -64,11 +69,13 @@ apis:
   slug: huggingbay-xyz-accounts-api
 - baseURL: https://run.huggingbay.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Directory.json API from huggingbay-xyz — 1 operation(s) for agent directory.json.
   name: huggingbay-xyz Agent Directory.json API
   slug: huggingbay-xyz-agent-directory-json-api
 - baseURL: https://huggingbay.xyz
   baseurl_source: declared
+  conformant_ops: 5
   description: The Agent Docs API from huggingbay-xyz — 279 operation(s) for agent docs.
   name: huggingbay-xyz Agent Docs API
   slug: huggingbay-xyz-agent-docs-api
@@ -592,7 +599,7 @@ apis:
   description: The Chat Completions API from huggingbay-xyz — 1 operation(s) for chat completions.
   name: huggingbay-xyz Chat Completions API
   slug: huggingbay-xyz-chat-completions-api
-artifact_total: 130
+artifact_total: 190
 common:
 - group: agent
   href: https://artifacts.apis.io/huggingbay-xyz/agentic-access/huggingbay-xyz-agentic-access.yml
@@ -756,25 +763,196 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://huggingbay.xyz/privacy
+- group: commercial
+  href: https://artifacts.apis.io/huggingbay-xyz/terms/huggingbay-xyz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/huggingbay-xyz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/huggingbay-xyz/privacy/huggingbay-xyz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/huggingbay-xyz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/huggingbay-xyz/eligibility/huggingbay-xyz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/huggingbay-xyz-eligibility.yml
 created: '2026-10-30'
 description: Hugging Bay is a platform that provides open AI models for local use, offering a searchable catalog of models, downloadable files, and detailed metadata. Users can browse models, explore licensing, and integrate them via a public API that supports model search, metadata retrieval, and download endpoints. The service includes developer documentation, quickstart guides, and support resources to help developers build applications that leverage these open models.
 image: https://huggingbay.xyz/brand/harbor-social-card.png
 json_schemas:
+- name: AccountDashboard
+  property_count: 10
+  slug: huggingbay-xyz-account-dashboard
+- name: AgentBriefing
+  property_count: 12
+  slug: huggingbay-xyz-agent-briefing
+- name: AnswerPack
+  property_count: 18
+  slug: huggingbay-xyz-answer-pack
+- name: ArtifactDistribution
+  property_count: 10
+  slug: huggingbay-xyz-artifact-distribution
+- name: ArtifactReview
+  property_count: 14
+  slug: huggingbay-xyz-artifact-review
+- name: BakeoffClaimRequest
+  property_count: 1
+  slug: huggingbay-xyz-bakeoff-claim-request
 - name: BakeoffToolResponse
   property_count: 37
   slug: huggingbay-xyz-bakeoff-tool-response
+- name: BatchJobRequest
+  property_count: 2
+  slug: huggingbay-xyz-batch-job-request
+- name: CalculateRequest
+  property_count: 1
+  slug: huggingbay-xyz-calculate-request
+- name: CallerIdentityResponse
+  property_count: 8
+  slug: huggingbay-xyz-caller-identity-response
+- name: CanonicalEvaluationPublication
+  property_count: 10
+  slug: huggingbay-xyz-canonical-evaluation-publication
+- name: CatalogRequestSubmissionResponse
+  property_count: 17
+  slug: huggingbay-xyz-catalog-request-submission-response
 - name: ChatCompletionsRequest
   property_count: 22
   slug: huggingbay-xyz-chat-completions-request
+- name: CitationPack
+  property_count: 11
+  slug: huggingbay-xyz-citation-pack
+- name: ClassifyRequest
+  property_count: 11
+  slug: huggingbay-xyz-classify-request
+- name: CommunityReviewActions
+  property_count: 8
+  slug: huggingbay-xyz-community-review-actions
+- name: CommunityReviewMissions
+  property_count: 12
+  slug: huggingbay-xyz-community-review-missions
+- name: CommunityReviewQueue
+  property_count: 11
+  slug: huggingbay-xyz-community-review-queue
+- name: CommunitySignals
+  property_count: 7
+  slug: huggingbay-xyz-community-signals
+- name: CoprocessorRequest
+  property_count: 4
+  slug: huggingbay-xyz-coprocessor-request
+- name: CrawlAccessStatus
+  property_count: 11
+  slug: huggingbay-xyz-crawl-access-status
+- name: DemoTaskRequest
+  property_count: 9
+  slug: huggingbay-xyz-demo-task-request
+- name: DeveloperCredentialCreateRequest
+  property_count: 2
+  slug: huggingbay-xyz-developer-credential-create-request
+- name: DeveloperCredentialListResponse
+  property_count: 2
+  slug: huggingbay-xyz-developer-credential-list-response
+- name: DeveloperCredentialReceiptListResponse
+  property_count: 2
+  slug: huggingbay-xyz-developer-credential-receipt-list-response
+- name: DeveloperCredentialRevokeResponse
+  property_count: 3
+  slug: huggingbay-xyz-developer-credential-revoke-response
+- name: DeveloperCredentialSecretResponse
+  property_count: 3
+  slug: huggingbay-xyz-developer-credential-secret-response
+- name: DiscoverRequest
+  property_count: 6
+  slug: huggingbay-xyz-discover-request
+- name: DocumentExtractRequest
+  property_count: 7
+  slug: huggingbay-xyz-document-extract-request
+- name: EmbeddingsRequest
+  property_count: 8
+  slug: huggingbay-xyz-embeddings-request
+- name: EvalRequest
+  property_count: 12
+  slug: huggingbay-xyz-eval-request
+- name: EvidenceRollups
+  property_count: 7
+  slug: huggingbay-xyz-evidence-rollups
+- name: FeatureCatalogRequest
+  property_count: 4
+  slug: huggingbay-xyz-feature-catalog-request
+- name: FindSpecialistRequest
+  property_count: 6
+  slug: huggingbay-xyz-find-specialist-request
+- name: FreeKeyResponse
+  property_count: 12
+  slug: huggingbay-xyz-free-key-response
+- name: GuardRequest
+  property_count: 3
+  slug: huggingbay-xyz-guard-request
+- name: HostedLocalModels
+  property_count: 9
+  slug: huggingbay-xyz-hosted-local-models
+- name: JobCallbackRequest
+  property_count: 2
+  slug: huggingbay-xyz-job-callback-request
+- name: MCPJsonRpcRequest
+  property_count: 4
+  slug: huggingbay-xyz-mcpjson-rpc-request
 - name: MemoryToolResponse
   property_count: 42
   slug: huggingbay-xyz-memory-tool-response
+- name: MirrorCatalogRequest
+  property_count: 6
+  slug: huggingbay-xyz-mirror-catalog-request
+- name: MirrorDemandRow
+  property_count: 28
+  slug: huggingbay-xyz-mirror-demand-row
+- name: MirrorNode
+  property_count: 9
+  slug: huggingbay-xyz-mirror-node
+- name: MirrorPackDetail
+  property_count: 7
+  slug: huggingbay-xyz-mirror-pack-detail
+- name: MirrorRequestStatus
+  property_count: 6
+  slug: huggingbay-xyz-mirror-request-status
+- name: OAuthTokenRequest
+  property_count: 8
+  slug: huggingbay-xyz-oauth-token-request
+- name: OAuthTokenResponse
+  property_count: 6
+  slug: huggingbay-xyz-oauth-token-response
+- name: OpenSourceRadarResponse
+  property_count: 4
+  slug: huggingbay-xyz-open-source-radar-response
+- name: PeerFallbacksResponse
+  property_count: 13
+  slug: huggingbay-xyz-peer-fallbacks-response
+- name: Principal
+  property_count: 3
+  slug: huggingbay-xyz-principal
 - name: PublicDatasetInspection
   property_count: 18
   slug: huggingbay-xyz-public-dataset-inspection
 - name: PublicEvidenceSurface
   property_count: 18
   slug: huggingbay-xyz-public-evidence-surface
+- name: PublicTraffic
+  property_count: 16
+  slug: huggingbay-xyz-public-traffic
+- name: ReaderApiKeyRevocation
+  property_count: 4
+  slug: huggingbay-xyz-reader-api-key-revocation
+- name: ReaderApiKey
+  property_count: 10
+  slug: huggingbay-xyz-reader-api-key
+- name: ReaderApiKeysResponse
+  property_count: 7
+  slug: huggingbay-xyz-reader-api-keys-response
+- name: ReaderRecoveryKit
+  property_count: 9
+  slug: huggingbay-xyz-reader-recovery-kit
 - name: RequestIntentSubmission
   property_count: 11
   slug: huggingbay-xyz-request-intent-submission
@@ -790,12 +968,36 @@ json_schemas:
 - name: RunCard
   property_count: 25
   slug: huggingbay-xyz-run-card
+- name: SavedArtifact
+  property_count: 13
+  slug: huggingbay-xyz-saved-artifact
+- name: SavedSearchAlertsResponse
+  property_count: 5
+  slug: huggingbay-xyz-saved-search-alerts-response
+- name: SavedSearchDigest
+  property_count: 13
+  slug: huggingbay-xyz-saved-search-digest
+- name: SavedSearch
+  property_count: 13
+  slug: huggingbay-xyz-saved-search
+- name: SdkFindRunnable
+  property_count: 18
+  slug: huggingbay-xyz-sdk-find-runnable
+- name: StripeCheckoutRequest
+  property_count: 1
+  slug: huggingbay-xyz-stripe-checkout-request
+- name: StripeCreditUsagePage
+  property_count: 7
+  slug: huggingbay-xyz-stripe-credit-usage-page
 - name: TaskExecutionResponse
   property_count: 24
   slug: huggingbay-xyz-task-execution-response
 - name: TaskVerificationResponse
   property_count: 35
   slug: huggingbay-xyz-task-verification-response
+- name: ToolCommand
+  property_count: 10
+  slug: huggingbay-xyz-tool-command
 jsonld:
 - class_count: 120
   name: Huggingbay Xyz Context
@@ -810,14 +1012,14 @@ modified: '2026-10-30'
 name: huggingbay-xyz
 nav: Providers
 network: true
-overview: 'huggingbay-xyz publishes 109 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Account API, Accounts API, and 106 more. Tagged areas include Artificial Intelligence, Open Source, Models, Platform, and Machine Learning.
+overview: 'huggingbay-xyz publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 109 APIs, including A2a API, Account API, Accounts API, and 106 more. Tagged areas include Artificial Intelligence, Open Source, Models, Platform, and Machine Learning.
 
 
   The huggingbay-xyz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  huggingbay-xyz''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 28 more developer resources.'
-random_paper: 5
+  huggingbay-xyz''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 31 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -832,35 +1034,52 @@ rules:
     warn: 4
   slug: huggingbay-xyz-rules
 scopes:
-- name: Huggingbay Xyz Scopes
+- name: huggingbay-xyz Scopes
   scope_count: 0
   slug: huggingbay-xyz-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 51.0
+  band: strong
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 54.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.3
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 60.4
-    developer_ergonomics: 49.4
-    discoverability: 75.0
-    operational_transparency: 21.1
+    contract_quality: 67.8
+    developer_ergonomics: 70.8
+    discoverability: 85.0
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 61.7
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -876,25 +1095,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 77.8
+    score: 50.0
 screenshot: https://apis.io/screenshots/huggingbay-xyz/huggingbay-xyz-2026-11-03T133523.png
 security:
 - kind: authentication
-  name: Huggingbay Xyz Authentication
+  name: huggingbay-xyz Authentication
   slug: huggingbay-xyz-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Huggingbay Xyz Domain Security
+  name: huggingbay-xyz Domain Security
   slug: huggingbay-xyz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Huggingbay Xyz Vulnerability Disclosure
+  name: huggingbay-xyz Vulnerability Disclosure
   slug: huggingbay-xyz-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

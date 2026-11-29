@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Bytark Agentic Access
+  name: ByteArk Agentic Access
   operation_count: 7
   slug: bytark-agentic-access
   summary_line: 7 operations · 4 acting
@@ -138,7 +142,7 @@ description: ByteArk is a Thailand-based video streaming and content delivery pl
 finops:
 - has_sources: true
   method: generated
-  name: Bytark Finops
+  name: ByteArk Finops
   primary_unit: ''
   service_category: Media and Content Delivery
   slug: bytark-finops
@@ -149,7 +153,7 @@ modified: '2026-10-06'
 name: ByteArk
 nav: Providers
 network: true
-overview: 'ByteArk publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Live API, Uploads API, and Videos API. Tagged areas include Video, Streaming, Video-on-Demand, Live Streaming, and CDN.
+overview: 'ByteArk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Live API, Uploads API, and Videos API. Tagged areas include Video, Streaming, Video-on-Demand, Live Streaming, and CDN.
 
 
   The ByteArk catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -157,13 +161,13 @@ overview: 'ByteArk publishes 3 API contracts indexed on the [APIs.io](https://ap
 
   ByteArk''s developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Bytark Plans Pricing
+- name: ByteArk Plans Pricing
   plan_count: 4
   slug: bytark-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Bytark Rate Limits
+  name: ByteArk Rate Limits
   slug: bytark-rate-limits
 rules:
 - authorship: generated
@@ -180,7 +184,24 @@ rules:
   slug: bytark-rules
 score:
   band: thin
-  composite: 28.4
+  composite: 29.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.11
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -190,18 +211,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.8
+    contract_quality: 52.0
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
+    discoverability: 73.2
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - thailand
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 28.4
+  previous_composite: 29.1
   provenance:
     agentic_access: derived
     contracts:
@@ -214,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -224,11 +245,11 @@ score:
 screenshot: https://apis.io/screenshots/bytark/bytark-2026-07-25T204141.png
 security:
 - kind: authentication
-  name: Bytark Authentication
+  name: ByteArk Authentication
   slug: bytark-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Bytark Domain Security
+  name: ByteArk Domain Security
   slug: bytark-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bytark

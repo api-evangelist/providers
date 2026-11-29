@@ -22,30 +22,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 73.8
-  scored_at: '2026-11-06'
+  score: 78.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Adadiamonds Com Agentic Access
+  name: Ada Diamonds Agentic Access
   operation_count: 41
   slug: adadiamonds-com-agentic-access
   summary_line: 41 operations · 16 acting
@@ -68,6 +72,7 @@ apis:
   slug: adadiamonds-com-agentic-checkout-ucp-api
 - baseURL: https://www.adadiamonds.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Agentic commerce discovery API from Ada Diamonds — 3 operation(s) for agentic commerce discovery.
   name: Ada Diamonds Agentic commerce discovery API
   slug: adadiamonds-com-agentic-commerce-discovery-api
@@ -83,16 +88,19 @@ apis:
   slug: adadiamonds-com-bulk-api
 - baseURL: https://www.adadiamonds.com
   baseurl_source: declared
+  conformant_ops: 4
   description: Diamonds, engagement rings, and jewelry.
   name: Ada Diamonds Catalog API
   slug: adadiamonds-com-catalog-api
 - baseURL: https://www.adadiamonds.com
   baseurl_source: declared
+  conformant_ops: 3
   description: Published guides and company information.
   name: Ada Diamonds Content API
   slug: adadiamonds-com-content-api
 - baseURL: https://www.adadiamonds.com
   baseurl_source: declared
+  conformant_ops: 4
   description: API roots and credential checks.
   name: Ada Diamonds Discovery API
   slug: adadiamonds-com-discovery-api
@@ -103,6 +111,7 @@ apis:
   slug: adadiamonds-com-mcp-api
 - baseURL: https://www.adadiamonds.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Self-serve credentials.
   name: Ada Diamonds Onboarding API
   slug: adadiamonds-com-onboarding-api
@@ -111,7 +120,7 @@ apis:
   description: The Search API from Ada Diamonds — 1 operation(s) for search.
   name: Ada Diamonds Search API
   slug: adadiamonds-com-search-api
-artifact_total: 32
+artifact_total: 48
 asyncapis:
 - description: ''
   name: Adadiamonds Com Webhooks
@@ -265,8 +274,36 @@ common:
   title: ''
   type: Website
   url: https://adadiamonds.com/
+- group: commercial
+  href: https://artifacts.apis.io/adadiamonds-com/terms/adadiamonds-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adadiamonds-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adadiamonds-com/privacy/adadiamonds-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adadiamonds-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adadiamonds-com/eligibility/adadiamonds-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adadiamonds-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/adadiamonds-com/data-license/adadiamonds-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adadiamonds-com-data-license.yml
 created: '2026-10-31'
 description: Ada Diamonds is a New York‑based jeweler specializing in lab‑grown diamond engagement rings and fine jewelry. The company offers custom‑made pieces crafted with premium lab diamonds curated by experts, providing high quality at accessible prices. Their online store showcases a wide selection of settings, styles, and metal options, catering to customers seeking sustainable and ethically sourced gemstones for special occasions.
+finops:
+- has_sources: true
+  method: derived
+  name: Ada Diamonds Finops
+  primary_unit: ''
+  service_category: ''
+  slug: adadiamonds-com-finops
+  template: true
 image: https://www.adadiamonds.com/api/og/?title=Lab%20Diamond%20Engagement%20%26%20Wedding%20Rings
 json_schemas:
 - name: AcpCheckoutSession
@@ -275,12 +312,57 @@ json_schemas:
 - name: AcpFeedProduct
   property_count: 27
   slug: adadiamonds-com-acp-feed-product
+- name: ApiIndex
+  property_count: 11
+  slug: adadiamonds-com-api-index
+- name: ApiKeyRequest
+  property_count: 4
+  slug: adadiamonds-com-api-key-request
+- name: ApiKey
+  property_count: 8
+  slug: adadiamonds-com-api-key
+- name: ArticleList
+  property_count: 3
+  slug: adadiamonds-com-article-list
+- name: Article
+  property_count: 9
+  slug: adadiamonds-com-article
 - name: CheckoutLink
   property_count: 11
   slug: adadiamonds-com-checkout-link
+- name: ConsultationRequest
+  property_count: 7
+  slug: adadiamonds-com-consultation-request
+- name: ConsultationResponse
+  property_count: 7
+  slug: adadiamonds-com-consultation-response
+- name: DiamondList
+  property_count: 4
+  slug: adadiamonds-com-diamond-list
+- name: Diamond
+  property_count: 15
+  slug: adadiamonds-com-diamond
+- name: EngagementRingList
+  property_count: 5
+  slug: adadiamonds-com-engagement-ring-list
+- name: EngagementRing
+  property_count: 13
+  slug: adadiamonds-com-engagement-ring
+- name: JewelryItem
+  property_count: 12
+  slug: adadiamonds-com-jewelry-item
+- name: JewelryList
+  property_count: 4
+  slug: adadiamonds-com-jewelry-list
 - name: Job
   property_count: 12
   slug: adadiamonds-com-job
+- name: RegistrationDescription
+  property_count: 5
+  slug: adadiamonds-com-registration-description
+- name: ShowroomList
+  property_count: 3
+  slug: adadiamonds-com-showroom-list
 - name: UcpCheckoutRequest
   property_count: 4
   slug: adadiamonds-com-ucp-checkout-request
@@ -301,18 +383,18 @@ modified: '2026-10-31'
 name: Ada Diamonds
 nav: Providers
 network: true
-overview: 'Ada Diamonds publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agentic checkout (ACP) API, Agentic checkout (hosted link) API, Agentic checkout (UCP) API, and 9 more. Tagged areas include Jewelry, Lab Diamonds, Engagement Rings, New York, and E-Commerce.
+overview: 'Ada Diamonds publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Agentic checkout (ACP) API, Agentic checkout (hosted link) API, Agentic checkout (UCP) API, and 9 more. Tagged areas include Jewelry, Lab Diamonds, Engagement Rings, New York, and E-Commerce.
 
 
   The Ada Diamonds catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Ada Diamonds'' developer surface includes CLI, authentication, sandbox, pricing, API reference, and 26 more developer resources.'
+  Ada Diamonds'' developer surface includes CLI, authentication, sandbox, pricing, API reference, and 30 more developer resources.'
 plans:
-- name: Adadiamonds Com Plans Pricing
+- name: Ada Diamonds Plans Pricing
   plan_count: 1
   slug: adadiamonds-com-plans-pricing
-random_paper: 17
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -327,28 +409,45 @@ rules:
     warn: 1
   slug: adadiamonds-com-rules
 scopes:
-- name: Adadiamonds Com Scopes
+- name: Ada Diamonds Scopes
   scope_count: 6
   slug: adadiamonds-com-scopes
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 45.3
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.27
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 73.6
-    developer_ergonomics: 35.1
-    discoverability: 65.8
-    operational_transparency: 7.9
+    contract_quality: 76.9
+    developer_ergonomics: 42.3
+    discoverability: 86.7
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -356,7 +455,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 50.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -372,21 +477,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Adadiamonds Com Authentication
+  name: Ada Diamonds Authentication
   slug: adadiamonds-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Adadiamonds Com Domain Security
+  name: Ada Diamonds Domain Security
   slug: adadiamonds-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

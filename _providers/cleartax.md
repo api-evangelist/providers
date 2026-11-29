@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Generate, cancel, and retrieve GST e-invoices (IRN) and e-waybills, including government IRP/NIC-compatible endpoints, DSC PDF signing, and bulk operations.
@@ -161,6 +165,31 @@ common:
   title: ''
   type: ErrorCatalog
   url: errors/cleartax-error-codes.yml
+- group: commercial
+  href: https://artifacts.apis.io/cleartax/terms/cleartax-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cleartax-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cleartax/privacy/cleartax-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cleartax-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cleartax/eligibility/cleartax-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cleartax-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cleartax/ai-preferences/cleartax-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cleartax-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cleartax/data-license/cleartax-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cleartax-data-license.yml
 created: '2026-07-17'
 description: Cleartax (operating as Clear, clear.in) is an Indian fintech and financial-compliance automation platform that provides tax, GST, and e-invoicing software for individuals, tax professionals, and over 4,000 enterprises. Clear exposes a suite of developer APIs through its documentation portal at docs.cleartax.in, including the Clear Finance Cloud (CFC) ingestion APIs, the GST 2.0 / GSP filing API, the Max ITC input-tax-credit reconciliation API, the GLS API, the E-Invoicing and E-Waybill APIs (with government IRP/NIC-compatible endpoints and DSC signing), the Invoicing API, and KSA (Saudi Arabia) e-invoicing APIs. APIs authenticate with a client secret exchanged for an access token and run against production (api.clear.in) and sandbox (api-sandbox.clear.in) hosts.
 image: https://github.com/ClearTax.png
@@ -172,13 +201,24 @@ network: true
 overview: 'Cleartax is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Tax, GST, E-Invoicing, and Compliance.
 
 
-  Cleartax''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 16 more developer resources.'
-random_paper: 12
+  Cleartax''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 21 more developer resources.'
+random_paper: 20
 score:
   band: thin
-  composite: 33.7
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 13.3
+      score: 25.5
+      weight: 0.15
+    base: 33.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.11
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -186,12 +226,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 66.7
     discoverability: 78.6
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -199,15 +239,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 33.7
+  previous_composite: 35.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

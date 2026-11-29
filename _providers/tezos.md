@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -82,56 +86,67 @@ apis:
   slug: tzkt-websocket
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Accounts API from Tezos — 12 operation(s) for accounts.
   name: Tezos Accounts API
   slug: tezos-accounts-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 6
   description: The BigMaps API from Tezos — 12 operation(s) for bigmaps.
   name: Tezos BigMaps API
   slug: tezos-bigmaps-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Blocks API from Tezos — 7 operation(s) for blocks.
   name: Tezos Blocks API
   slug: tezos-blocks-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Commitments API from Tezos — 3 operation(s) for commitments.
   name: Tezos Commitments API
   slug: tezos-commitments-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Constants API from Tezos — 3 operation(s) for constants.
   name: Tezos Constants API
   slug: tezos-constants-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Contracts API from Tezos — 25 operation(s) for contracts.
   name: Tezos Contracts API
   slug: tezos-contracts-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Cycles API from Tezos — 3 operation(s) for cycles.
   name: Tezos Cycles API
   slug: tezos-cycles-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Delegates API from Tezos — 3 operation(s) for delegates.
   name: Tezos Delegates API
   slug: tezos-delegates-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Domains API from Tezos — 3 operation(s) for domains.
   name: Tezos Domains API
   slug: tezos-domains-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Events API from Tezos — 2 operation(s) for events.
   name: Tezos Events API
   slug: tezos-events-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Head API from Tezos — 1 operation(s) for head.
   name: Tezos Head API
   slug: tezos-head-api
@@ -142,16 +157,19 @@ apis:
   slug: tezos-helpers-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 49
   description: The Operations API from Tezos — 142 operation(s) for operations.
   name: Tezos Operations API
   slug: tezos-operations-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Protocols API from Tezos — 6 operation(s) for protocols.
   name: Tezos Protocols API
   slug: tezos-protocols-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Quotes API from Tezos — 3 operation(s) for quotes.
   name: Tezos Quotes API
   slug: tezos-quotes-api
@@ -162,41 +180,49 @@ apis:
   slug: tezos-rewards-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Rights API from Tezos — 2 operation(s) for rights.
   name: Tezos Rights API
   slug: tezos-rights-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 4
   description: The SmartRollups API from Tezos — 12 operation(s) for smartrollups.
   name: Tezos SmartRollups API
   slug: tezos-smartrollups-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Software API from Tezos — 2 operation(s) for software.
   name: Tezos Software API
   slug: tezos-software-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Staking API from Tezos — 4 operation(s) for staking.
   name: Tezos Staking API
   slug: tezos-staking-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 4
   description: The Statistics API from Tezos — 4 operation(s) for statistics.
   name: Tezos Statistics API
   slug: tezos-statistics-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Tickets API from Tezos — 7 operation(s) for tickets.
   name: Tezos Tickets API
   slug: tezos-tickets-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 3
   description: The Tokens API from Tezos — 7 operation(s) for tokens.
   name: Tezos Tokens API
   slug: tezos-tokens-api
 - baseURL: https://api.tzkt.io/v1
   baseurl_source: declared
+  conformant_ops: 7
   description: The Voting API from Tezos — 14 operation(s) for voting.
   name: Tezos Voting API
   slug: tezos-voting-api
@@ -275,6 +301,11 @@ collections:
   name: TzKT Accounts Voting API
   slug: open-tezos-voting-api
 common:
+- group: other
+  href: https://artifacts.apis.io/tezos/capabilities/tezos-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tezos-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -1035,18 +1066,18 @@ modified: '2026-06-13'
 name: Tezos
 nav: Providers
 network: true
-overview: 'Tezos publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, BigMaps API, Blocks API, and 31 more. Tagged areas include Tezos, Blockchain, TzKT, Baking Bad, and Cryptocurrency.
+overview: 'Tezos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Accounts API, BigMaps API, Blocks API, and 31 more. Tagged areas include Tezos, Blockchain, TzKT, Baking Bad, and Cryptocurrency.
 
 
   The Tezos catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  Tezos'' developer surface includes documentation, status page, engineering blog, and 15 more developer resources.'
+  Tezos'' developer surface includes documentation, status page, engineering blog, and 16 more developer resources.'
 plans:
 - name: Tezos Plans Pricing
   plan_count: 3
   slug: tezos-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Tezos Rate Limits
@@ -1066,22 +1097,39 @@ rules:
 score:
   band: thin
   composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.62
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 55.4
+    contract_quality: 60.4
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 28.3
+    operational_transparency: 26.2
+  previous_composite: 29.6
   provenance:
     agentic_access: derived
     contracts:
@@ -1094,9 +1142,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

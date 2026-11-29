@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 40.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Hosted Model Context Protocol server exposing the SkipOdds Index to AI assistants — stateless streamable-http at https://skipodds.com/mcp, protocol version 2025-06-18, five read-only tools (list_fixtu
@@ -206,12 +210,32 @@ common:
   title: ''
   type: DomainSecurity
   url: security/skipodds-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/skipodds/terms/skipodds-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/skipodds-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/skipodds/privacy/skipodds-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/skipodds-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/skipodds/eligibility/skipodds-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/skipodds-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/skipodds/data-license/skipodds-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/skipodds-data-license.yml
 created: '2026-07-17'
 description: 'SkipOdds is a sports-odds data API from SkipSeek Inc. that publishes de-vigged consensus win probabilities — the SkipOdds Index — across 13 sports: soccer, American football, basketball, baseball, hockey, college football, college basketball, tennis, golf, cricket, rugby, MMA and boxing. Every surveyed bookmaker price for a market is averaged and stripped of its margin so the returned probabilities sum to exactly 100%, with fair decimal odds, the number of books surveyed, and the margin removed carried alongside. The surface covers fixtures, tournament outrights, line movement over a configurable window, and threshold-triggered webhook alerts, and is offered three ways: a public OpenAPI 3.0.3 REST contract, an anonymous streamable-http MCP server, and a keyless embeddable widget. Data is informational only — no bets are taken, no funds held, and no bookmaker names exposed.'
 finops:
 - has_sources: true
   method: derived
-  name: Skipodds Finops
+  name: SkipOdds Finops
   primary_unit: ''
   service_category: ''
   slug: skipodds-finops
@@ -226,21 +250,21 @@ modified: '2026-08-11'
 name: SkipOdds
 nav: Providers
 network: true
-overview: 'SkipOdds publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Fixtures API, Golf API, and 2 more. Tagged areas include Sports, Odds, probabilities, Betting Data, and de-vig.
+overview: 'SkipOdds publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Alerts API, Fixtures API, Golf API, and 2 more. Tagged areas include Sports, Odds, Probabilities, Betting Data, and DE Vig.
 
 
   The SkipOdds catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SkipOdds'' developer surface includes documentation, API reference, pricing, signup flow, support, authentication, sandbox, and 20 more developer resources.'
+  SkipOdds'' developer surface includes documentation, API reference, pricing, signup flow, support, authentication, sandbox, and 24 more developer resources.'
 plans:
-- name: Skipodds Plans Pricing
+- name: SkipOdds Plans Pricing
   plan_count: 6
   slug: skipodds-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Skipodds Rate Limits
+  name: SkipOdds Rate Limits
   slug: skipodds-rate-limits
 rules:
 - authorship: generated
@@ -257,9 +281,26 @@ rules:
   slug: skipodds-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.93
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 60.5
     catalog_earned_first_party: 24.0
     catalog_gap: 54.5
@@ -267,13 +308,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 64.5
+    access_clarity: 64.9
     contract_governance: 18.2
     contract_quality: 56.4
     developer_ergonomics: 51.8
     discoverability: 60.0
-    operational_transparency: 39.5
-  previous_composite: 51.2
+    operational_transparency: 35.7
+  previous_composite: 49.9
   provenance:
     conformance: derived
     contracts:
@@ -288,9 +329,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -298,11 +339,11 @@ score:
 screenshot: https://apis.io/screenshots/skipodds/skipodds-2026-08-17T081914.png
 security:
 - kind: authentication
-  name: Skipodds Authentication
+  name: SkipOdds Authentication
   slug: skipodds-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Skipodds Domain Security
+  name: SkipOdds Domain Security
   slug: skipodds-domain-security
   summary_line: TLSv1.3
 skill_count: 3
@@ -317,15 +358,14 @@ slug: skipodds
 tags:
 - Sports
 - Odds
-- probabilities
+- Probabilities
 - Betting Data
-- de-vig
+- DE Vig
 - Sports Data
 - Real-Time
 - Webhook
 - Sports Betting
 - MCP
-- Agent Ready
 - Market Data
 website: https://www.skipodds.com/
 ---

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The authenticated GraphQL API behind the Deepwatch Security Center console (devportal.deepwatch.com). The endpoint is an AWS AppSync GraphQL service at devportalapi.deepwatch.com/graphql/ with a realt
@@ -153,6 +157,36 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/deepwatch-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/deepwatch/terms/deepwatch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deepwatch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deepwatch/privacy/deepwatch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deepwatch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deepwatch/compliance/deepwatch-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/deepwatch-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/deepwatch/eligibility/deepwatch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deepwatch-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deepwatch/ai-preferences/deepwatch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deepwatch-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/deepwatch/data-license/deepwatch-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deepwatch-data-license.yml
 created: '2026-08-01'
 description: 'Deepwatch is a US managed security services provider delivering AI-native managed detection and response (MDR) governed by human security experts. Its Guardian platform and Security Center console aggregate and correlate telemetry from a customer''s existing SIEM, EDR, cloud, identity, network and vulnerability tooling — Splunk, CrowdStrike Falcon Next-Gen SIEM, Microsoft Sentinel, Google SecOps, SentinelOne, Microsoft Defender, Carbon Black, Okta, Entra ID, Tenable, Qualys, Wiz, Palo Alto and Fortinet among them — rather than requiring a rip-and-replace. Services span MDR, managed endpoint detection and response, continuous threat exposure management, vulnerability management, managed firewall, dark web monitoring and active response, with the NEXA agentic-AI ecosystem layered across detection, investigation and response. Deepwatch publishes contractual service-level commitments (99.9% platform uptime, 10-minute critical MTTD), a SafeBase trust center and an llms.txt, but
   exposes no public API documentation: the customer-facing surface is an authenticated GraphQL API behind the Security Center console.'
@@ -165,7 +199,7 @@ network: true
 overview: 'Deepwatch is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Managed Detection and Response, Security Operations, and Threat Intelligence.
 
 
-  Deepwatch''s developer surface includes engineering blog, support, authentication, and 21 more developer resources.'
+  Deepwatch''s developer surface includes engineering blog, support, authentication, and 27 more developer resources.'
 random_paper: 13
 scopes:
 - name: Deepwatch Scopes
@@ -174,9 +208,20 @@ scopes:
   summary_line: 7 scopes · authorizationCode/implicit/deviceCode
 score:
   band: thin
-  composite: 30.2
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 29.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.05
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -184,13 +229,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 30.2
+    operational_transparency: 33.3
+  previous_composite: 34.1
   provenance:
     conformance: first-party
   regulatory:
@@ -205,8 +250,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

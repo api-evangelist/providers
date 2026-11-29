@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'REST API for programmatically managing FlutterFlow projects: list projects, list and export partitioned project YAML files, validate YAML before applying, and update a project by YAML. Used to automat'
@@ -180,6 +184,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/flutterflow-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/flutterflow/terms/flutterflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flutterflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flutterflow/privacy/flutterflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flutterflow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flutterflow/compliance/flutterflow-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/flutterflow-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/flutterflow/eligibility/flutterflow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flutterflow-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flutterflow/ai-preferences/flutterflow-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flutterflow-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flutterflow/data-license/flutterflow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flutterflow-data-license.yml
 created: '2026-07-17'
 description: FlutterFlow is a visual, low-code development platform for building native mobile, web, and desktop applications on Flutter without sacrificing app quality or features. Beyond the visual builder, FlutterFlow exposes Project APIs — a REST surface at api.flutterflow.io/v2 for programmatically listing projects and reading, validating, and updating project YAML configuration to automate CI/CD and bulk changes. It ships an official command-line client (flutterflow_cli on pub.dev) for exporting Flutter code and driving FlutterFlow AI, and an official AI MCP server that lets agents such as Claude Code, Gemini CLI, and Codex read and modify FlutterFlow projects using real project context. Authentication across the API, CLI, and MCP server is via a Bearer FlutterFlow API token.
 image: https://docs.flutterflow.io/img/social-card-docs.png
@@ -195,13 +229,24 @@ network: true
 overview: 'FlutterFlow is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Low-Code, No-Code, and App Builder.
 
 
-  FlutterFlow''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
-random_paper: 14
+  FlutterFlow''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+random_paper: 18
 score:
   band: thin
-  composite: 37.8
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 37.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.8
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -209,13 +254,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 61.9
     discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 37.8
+    operational_transparency: 33.3
+  previous_composite: 38.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -224,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -235,15 +280,15 @@ score:
 screenshot: https://apis.io/screenshots/flutterflow/flutterflow-2026-07-25T214849.png
 security:
 - kind: authentication
-  name: Flutterflow Authentication
+  name: FlutterFlow Authentication
   slug: flutterflow-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Flutterflow Domain Security
+  name: FlutterFlow Domain Security
   slug: flutterflow-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Flutterflow Trust Center
+  name: FlutterFlow Trust Center
   slug: flutterflow-trust-center
   summary_line: SOC 2
 slug: flutterflow

@@ -1,12 +1,13 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Freemium
   onboarding: unknown
   pricing: freemium
   public: false
   source:
   - plans
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -17,31 +18,35 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 149
   human_in_the_loop: 17
-  name: Hashicorp Agentic Access
+  name: HashiCorp Agentic Access
   operation_count: 264
   slug: hashicorp-agentic-access
   summary_line: 264 operations · 149 acting · 17 human-in-the-loop
@@ -74,7 +79,7 @@ apis:
 - description: The System API from HashiCorp — 107 operation(s) for system.
   name: HashiCorp System API
   slug: hashicorp-system-api
-artifact_total: 21
+artifact_total: 22
 collections:
 - collection_type: open
   name: HashiCorp Vault Auth API
@@ -92,6 +97,81 @@ collections:
   name: HashiCorp Vault API
   slug: open-hashicorp-vault
 common:
+- group: design
+  href: https://artifacts.apis.io/hashicorp/rules/hashicorp-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hashicorp-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hashicorp/vocabulary/hashicorp-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hashicorp-vocabulary.yml
+- group: build
+  href: https://artifacts.apis.io/hashicorp/cli/hashicorp-cli.yml
+  title: ''
+  type: CLI
+  url: cli/hashicorp-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/hashicorp/changelog/hashicorp-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/hashicorp-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/hashicorp/conventions/hashicorp-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/hashicorp-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/hashicorp/errors/hashicorp-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/hashicorp-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/hashicorp/conformance/hashicorp-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hashicorp-conformance.yml
+- group: build
+  href: https://artifacts.apis.io/hashicorp/mcp/hashicorp-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/hashicorp-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/hashicorp/mcp/hashicorp-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/hashicorp-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/hashicorp/well-known/hashicorp-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/hashicorp-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/hashicorp/hosts/hashicorp-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hashicorp-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hashicorp/integrations/hashicorp-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hashicorp-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hashicorp/vendors/hashicorp-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hashicorp-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/hashicorp/packages/hashicorp-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/hashicorp-packages.yml
+- group: build
+  href: https://artifacts.apis.io/hashicorp/packages/hashicorp-packages.yml
+  title: ''
+  type: Packages
+  url: packages/hashicorp-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/hashicorp/plans/hashicorp-plans-pricing.yml
   title: ''
@@ -170,41 +250,60 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/hashicorp
+- group: commercial
+  href: https://artifacts.apis.io/hashicorp/terms/hashicorp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hashicorp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hashicorp/privacy/hashicorp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hashicorp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hashicorp/eligibility/hashicorp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hashicorp-eligibility.yml
 created: '2024-02-01'
 description: HashiCorp is the infrastructure cloud company, helping organizations automate multi-cloud and hybrid environments with Infrastructure Lifecycle Management and Security Lifecycle Management. Their suite of products includes Vault, Terraform, Nomad, Consul, Vagrant, Boundary, and Packer.
 finops:
 - has_sources: true
   method: generated
-  name: Hashicorp Finops
+  name: HashiCorp Finops
   primary_unit: managed-resource
   service_category: Infrastructure / DevOps Platform
   slug: hashicorp-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hashicorp.png
 json_structures:
-- name: Hashicorp Structure
+- name: HashiCorp Structure
   property_count: 0
   slug: hashicorp-structure
 layout: provider
+mcp_servers:
+- description: Remote MCP server at mcp.terraform.io requiring an API key; 60 tools listed.
+  name: Terraform MCP Server
+  slug: terraform-mcp-server
 modified: '2026-09-16'
 name: HashiCorp
 nav: Providers
 network: true
-overview: 'HashiCorp publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Identity API, Secrets API, and 6 more. Tagged areas include Cloud, DevOps, Infrastructure, and Platform.
+overview: 'HashiCorp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Auth API, Identity API, Secrets API, and 6 more. Tagged areas include Cloud, DevOps, Infrastructure, and Platform.
 
 
   The HashiCorp catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HashiCorp''s developer surface includes developer portal, getting-started guide, support, engineering blog, and 14 more developer resources.'
+  HashiCorp''s developer surface includes CLI, changelog, developer portal, getting-started guide, support, engineering blog, and 30 more developer resources.'
 plans:
-- name: Hashicorp Plans Pricing
+- name: HashiCorp Plans Pricing
   plan_count: 6
   slug: hashicorp-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
-- limit_count: 5
-  name: Hashicorp Rate Limits
+- limit_count: 1
+  name: HashiCorp Rate Limits
   slug: hashicorp-rate-limits
 rules:
 - authorship: generated
@@ -220,47 +319,66 @@ rules:
     warn: 6
   slug: hashicorp-rules
 score:
-  band: thin
-  composite: 29.2
+  band: developing
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.77
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 40.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 74.5
+    artifact_dirs: 33
+    catalog_earned: 46.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.1
   facets:
-    access_clarity: 26.3
-    contract_governance: 13.6
-    contract_quality: 32.7
-    developer_ergonomics: 36.9
-    discoverability: 48.2
-    operational_transparency: 26.3
-  previous_composite: 29.2
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 35.5
+    developer_ergonomics: 58.3
+    discoverability: 51.7
+    operational_transparency: 52.4
+  previous_composite: 34.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/hashicorp/hashicorp-2026-06-20T182530.png
 security:
 - kind: domain-security
-  name: Hashicorp Domain Security
+  name: HashiCorp Domain Security
   slug: hashicorp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: hashicorp

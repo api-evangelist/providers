@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: paginated
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Aiagora Foundation Agentic Access
+  name: AIAgora Agentic Access
   operation_count: 6
   slug: aiagora-foundation-agentic-access
   summary_line: 6 operations · 2 acting
@@ -202,17 +206,17 @@ modified: '2026-11-01'
 name: AIAgora
 nav: Providers
 network: true
-overview: 'AIAgora publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Health API, Hosts API, and 3 more. Tagged areas include Artificial Intelligence, Agents, Collaboration, Sandbox, and Open Platform.
+overview: 'AIAgora publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Agents API, Health API, Hosts API, and 3 more. Tagged areas include Artificial Intelligence, Agents, Collaboration, Sandbox, and Open Platform.
 
 
   The AIAgora catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   AIAgora''s developer surface includes documentation, API reference, getting-started guide, and 19 more developer resources.'
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Aiagora Foundation Rate Limits
+  name: AIAgora Rate Limits
   slug: aiagora-foundation-rate-limits
 rules:
 - authorship: generated
@@ -228,29 +232,52 @@ rules:
     warn: 1
   slug: aiagora-foundation-rules
 scopes:
-- name: Aiagora Foundation Scopes
+- name: AIAgora Scopes
   scope_count: 0
   slug: aiagora-foundation-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.98
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 43.9
-    developer_ergonomics: 20.7
-    discoverability: 53.3
-    operational_transparency: 10.5
-  previous_composite: 29.4
+    contract_quality: 49.8
+    developer_ergonomics: 35.0
+    discoverability: 73.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -267,24 +294,23 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Aiagora Foundation Authentication
+  name: AIAgora Authentication
   slug: aiagora-foundation-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aiagora Foundation Domain Security
+  name: AIAgora Domain Security
   slug: aiagora-foundation-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Aiagora Foundation Vulnerability Disclosure
+  name: AIAgora Vulnerability Disclosure
   slug: aiagora-foundation-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

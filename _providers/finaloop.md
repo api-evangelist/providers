@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 13.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -86,6 +90,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/finaloop-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/finaloop/terms/finaloop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/finaloop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/finaloop/privacy/finaloop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/finaloop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/finaloop/eligibility/finaloop-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/finaloop-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/finaloop/data-license/finaloop-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/finaloop-data-license.yml
 created: '2026-07-17'
 description: Finaloop is a real-time, ecommerce-native bookkeeping and accounting platform for direct-to-consumer (DTC) and multichannel brands. It replaces QuickBooks/Xero, human bookkeepers, and integration tooling with automation plus a team of ecommerce accounting experts, delivering always-current financials. Finaloop continuously syncs sales, returns, fees, reimbursements, inventory movements, COGS, and banking across 60+ ecommerce, marketplace, payment, banking, lending, and 3PL integrations (Shopify, Amazon, TikTok Shop, Walmart, PayPal, Stripe, Chase, ShipBob, and more) to produce real-time P&L, balance sheet, and cash-flow statements, inventory analytics, and tax services. Finaloop exposes no public developer API; its APIs are internal connectors to source platforms, so this profile is identity- and posture-focused rather than spec-bearing.
 image: https://cdn.prod.website-files.com/633534248ff88b82a9d4bbb1/6374d36ed341423dd86154d2_Frame%2034194.min.jpg
@@ -101,27 +125,38 @@ network: true
 overview: 'Finaloop is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Accounting, Bookkeeping, E-Commerce, and Finance.
 
 
-  Finaloop''s developer surface includes support, pricing, engineering blog, signup flow, and 7 more developer resources.'
-random_paper: 16
+  Finaloop''s developer surface includes support, pricing, engineering blog, signup flow, and 11 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 16.3
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 17.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.56
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 58.3
-    operational_transparency: 2.6
-  previous_composite: 15.0
+    operational_transparency: 4.8
+  previous_composite: 16.6
   provenance:
     mcp: first-party
   regulatory:
@@ -129,9 +164,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

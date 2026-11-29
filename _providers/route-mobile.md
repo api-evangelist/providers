@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 3
@@ -57,48 +61,48 @@ apis:
   description: APIs for account management, credit queries, and authentication tokens.
   name: Route Mobile Account API
   slug: route-mobile-account-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Manage your WhatsApp Business profile settings, account details, and profile photo.
   name: Route Mobile Account Management API
   slug: route-mobile-account-management-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://api.sendclean.net/v1.0
+  baseurl_source: contract
   description: Retrieve account/user details
   name: Route Mobile Accounts API
   slug: route-mobile-accounts-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Authenticate with the Route Mobile WhatsApp Business API to obtain a JWT token for subsequent API calls.
   name: Route Mobile Authentication API
   slug: route-mobile-authentication-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Upload files, create, start, pause, and resume bulk messaging campaigns to reach large audiences.
   name: Route Mobile Bulk Campaigns API
   slug: route-mobile-bulk-campaigns-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Upload campaign files and manage bulk RCS messaging campaigns at scale.
   name: Route Mobile Bulk Upload Campaign API
   slug: route-mobile-bulk-upload-campaign-api-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Webhook receiver endpoints for real-time RCS message delivery and event notifications.
   name: Route Mobile Callback API
   slug: route-mobile-callback-api-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Check and retrieve RCS capability details for phone numbers in bulk.
   name: Route Mobile Capability Check API
   slug: route-mobile-capability-check-api-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Create, update, delete, and fetch product feeds and catalog details for WhatsApp Commerce.
   name: Route Mobile Catalog Management API
   slug: route-mobile-catalog-management-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Upload media files (images, videos, PDFs) to the RCS file server for use in messages.
   name: Route Mobile File Server API
   slug: route-mobile-file-server-api-api
@@ -107,13 +111,13 @@ apis:
   description: APIs for third-party platform integrations.
   name: Route Mobile Integrations API
   slug: route-mobile-integrations-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Authenticate users and obtain JWT tokens for RCS API access.
   name: Route Mobile Login API
   slug: route-mobile-login-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: APIs for managing RCS bot testers, templates, and account configuration.
   name: Route Mobile Management API
   slug: route-mobile-management-api-api
@@ -122,18 +126,18 @@ apis:
   description: APIs for submitting SMS messages.
   name: Route Mobile Message Sending API
   slug: route-mobile-message-sending-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://api.sendclean.net/v1.0
+  baseurl_source: contract
   description: Send transactional emails and retrieve message info
   name: Route Mobile Messages API
   slug: route-mobile-messages-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Send template messages (marketing, utility, authentication) and session messages (text, media, interactive, payments, flows) to individual recipients.
   name: Route Mobile Messaging API
   slug: route-mobile-messaging-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Store and verify user opt-in and opt-out consent for WhatsApp messaging compliance.
   name: Route Mobile Opt-in Management API
   slug: route-mobile-opt-in-management-api
@@ -142,78 +146,78 @@ apis:
   description: APIs for OTP generation and verification.
   name: Route Mobile OTP API
   slug: route-mobile-otp-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Send RCS payment request messages to customers.
   name: Route Mobile Payment API
   slug: route-mobile-payment-api-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Send RCS notification, session, and India template messages including text, media, rich cards, carousels, and interactive suggestions.
   name: Route Mobile RCS Messages API
   slug: route-mobile-rcs-messages-api-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: APIs for managing RCS message requests and retrieving request status.
   name: Route Mobile RCS Messages Request API
   slug: route-mobile-rcs-messages-request-api-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: The RCS Optin API API from Route Mobile — 1 operation(s) for rcs optin api.
   name: Route Mobile RCS Optin API
   slug: route-mobile-rcs-optin-api-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: The RCS Template API API from Route Mobile — 3 operation(s) for rcs template api.
   name: Route Mobile RCS Template API
   slug: route-mobile-rcs-template-api-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Generate, download, and query messaging reports including delivery stats, campaign metrics, opt-in data, and template usage counts.
   name: Route Mobile Reports API
   slug: route-mobile-reports-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://api.sendclean.net/v1.0
+  baseurl_source: contract
   description: Add, verify, list, and delete sending domains
   name: Route Mobile Sending Domains API
   slug: route-mobile-sending-domains-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://api.sendclean.net/v1.0
+  baseurl_source: contract
   description: Manage SMTP sub-users (create, edit, reset password, list)
   name: Route Mobile SMTP Users API
   slug: route-mobile-smtp-users-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://api.sendclean.net/v1.0
+  baseurl_source: contract
   description: Add, check, list, and delete tracking domains
   name: Route Mobile Tracking Domains API
   slug: route-mobile-tracking-domains-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Send bulk campaign messages to multiple Viber recipients at once using a file_code from the Campaign File Upload API. Supports all message types including fallback delivery to SMS or WhatsApp, and sch
   name: Route Mobile Viber Bulk Messaging API
   slug: route-mobile-viber-bulk-messaging-api-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Send single messages to individual Viber users including text, images, videos, files, OTP verification, and interactive buttons. Also manage campaign file uploads and legacy campaign send operations.
   name: Route Mobile Viber Business Messaging API
   slug: route-mobile-viber-business-messaging-api-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Receive real-time webhook notifications for incoming messages and delivery reports from the Viber platform. Configure your callback URL in the webhook settings.
   name: Route Mobile Viber Client Callback API
   slug: route-mobile-viber-client-callback-api-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Authenticate and obtain a JWT token to access the Viber Business Messaging APIs. Tokens are valid for one hour by default.
   name: Route Mobile Viber Login API
   slug: route-mobile-viber-login-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://apis.rmlconnect.net
+  baseurl_source: contract
   description: Access delivery reports, campaign performance metrics, summary dashboards, and message-level tabular data. Create and download detailed CSV reports. Manage approved Viber message templates.
   name: Route Mobile Viber Reports API
   slug: route-mobile-viber-reports-api-api
-- baseURL: https://api.rmlconnect.net
-  baseurl_source: declared
+- baseURL: https://api.sendclean.net/v1.0
+  baseurl_source: contract
   description: Configure event webhooks for email delivery events
   name: Route Mobile Webhooks API
   slug: route-mobile-webhooks-api
@@ -421,6 +425,31 @@ common:
   title: ''
   type: SignUp
   url: https://routemobile.com/contact-us/
+- group: commercial
+  href: https://artifacts.apis.io/route-mobile/terms/route-mobile-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/route-mobile-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/route-mobile/privacy/route-mobile-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/route-mobile-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/route-mobile/compliance/route-mobile-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/route-mobile-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/route-mobile/eligibility/route-mobile-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/route-mobile-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/route-mobile/ai-preferences/route-mobile-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/route-mobile-ai-preferences.yml
 created: '2026-07-25'
 description: 'Route Mobile Limited is a Mumbai-headquartered cloud communications platform (CPaaS) provider and one of India''s largest A2P messaging aggregators, listed on the BSE and NSE and now majority-owned by Belgium''s Proximus Group, where it sits alongside BICS and Telesign inside Proximus Global. It sells enterprise messaging (SMS, WhatsApp Business Platform, RCS, Viber, Google Business Messages, Telegram, Instagram), OTP and identity verification, voice and cloud telephony, transactional email through SendClean, URL shortening through Acculync, and a telecom-operator product line (SMSC-as-a-service, the Route Shield SMS firewall, Route Hub, and Instant Virtual Numbers) that puts it on both sides of the carrier relationship — reselling operator connectivity to enterprises while also selling infrastructure back to operators. Its API posture is genuinely self-serve and public: a ReadMe-hosted developer portal at developer.rmlconnect.net documents roughly 108 REST operations across
   SMS, WhatsApp, RCS, Viber and email, backed by five downloadable OpenAPI 3.0 definitions that are also mirrored in first-party GitHub repositories with Postman collections and Redoc pages. That places Route Mobile firmly in the CPaaS-aggregator half of telecom rather than the partner-gated operator half. On the sector''s defining standards question it is thinner than its marketing suggests: nothing in its public documentation references CAMARA, GSMA Open Gateway, Number Verification, SIM Swap, Device Location or CIBA, and its network-API story lives entirely at the parent level, in Proximus Global''s Konera aggregation platform announced as "aligned with GSMA''s CAMARA standardization initiative" — a press release, not a callable Route Mobile endpoint. Authentication across its live APIs is legacy-CPaaS rather than telco-standard: username and password query parameters for SMS, JWT bearer tokens minted by product-level login endpoints for WhatsApp, RCS and Viber, and owner_id plus token
@@ -431,14 +460,14 @@ modified: '2026-10-06'
 name: Route Mobile
 nav: Providers
 network: true
-overview: 'Route Mobile publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Enterprise Voice 2.0 API, Account API, Account Management API, and 31 more. Tagged areas include Telecommunications, India, CPaaS, Messaging, and SMS.
+overview: 'Route Mobile publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Enterprise Voice 2.0 API, Account API, Account Management API, and 31 more. Tagged areas include Telecommunications, India, CPaaS, Messaging, and SMS.
 
 
   The Route Mobile catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Route Mobile''s developer surface includes engineering blog, authentication, sandbox, getting-started guide, support, documentation, signup flow, and 33 more developer resources.'
-random_paper: 12
+  Route Mobile''s developer surface includes engineering blog, authentication, sandbox, getting-started guide, support, documentation, signup flow, and 38 more developer resources.'
+random_paper: 14
 rate_limits:
 - limit_count: 6
   name: Route Mobile Rate Limits
@@ -458,22 +487,39 @@ rules:
   slug: route-mobile-rules
 score:
   band: developing
-  composite: 52.8
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.32
+      facet: regulatory
+      mean: 20.4
+      score: 29.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.68
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 31.8
     contract_quality: 59.3
     developer_ergonomics: 55.4
     discoverability: 78.6
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -481,7 +527,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 53.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -501,9 +553,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 34.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.2
-  scored_at: '2026-11-06'
+  score: 43.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Cloudhealth Agentic Access
+  name: CloudHealth Agentic Access
   operation_count: 10
   slug: cloudhealth-agentic-access
   summary_line: 10 operations · 4 acting
@@ -287,17 +291,24 @@ common:
   title: ''
   type: Conformance
   url: conformance/cloudhealth-conformance.yml
-- group: agent
-  href: https://artifacts.apis.io/cloudhealth/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
+coverage:
+  checked: '2026-11-25'
+  detail: CloudHealth documents its REST API only as an HTML reference at apidocs.cloudhealthtech.com; chapi.cloudhealthtech.com serves no OpenAPI and no llms.txt exists, so the repo's contracts remain docs-authored.
+  evidence:
+  - status: 404
+    url: https://chapi.cloudhealthtech.com/openapi.json
+  - status: 404
+    url: https://apidocs.cloudhealthtech.com/llms.txt
+  - status: 200
+    url: https://apidocs.cloudhealthtech.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-03-16'
 description: CloudHealth (now VMware Tanzu CloudHealth, owned by Broadcom) is a multi-cloud financial and operational management platform. It provides cost visibility, optimization recommendations, asset inventory, custom perspectives (groupings), policies, governance, and partner/MSP billing workflows across AWS, Azure, GCP, Oracle, and data center environments. The platform exposes both a REST API and a GraphQL API for programmatic access to reports, assets, accounts, perspectives, tags, metrics, and partner customer provisioning.
 finops:
 - has_sources: true
   method: derived
-  name: Cloudhealth Finops
+  name: CloudHealth Finops
   primary_unit: contract
   service_category: ''
   slug: cloudhealth-finops
@@ -334,18 +345,18 @@ overview: 'CloudHealth is listed with 8 APIs on the [APIs.io](https://apis.io/) 
   The CloudHealth catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CloudHealth''s developer surface includes authentication, documentation, engineering blog, API reference, support, pricing, and 35 more developer resources.'
+  CloudHealth''s developer surface includes authentication, documentation, engineering blog, API reference, support, pricing, and 34 more developer resources.'
 plans:
-- name: Cloudhealth Plans Pricing
+- name: CloudHealth Plans Pricing
   plan_count: 3
   slug: cloudhealth-plans-pricing
-- name: Cloudhealth Price Estimates
+- name: CloudHealth Price Estimates
   plan_count: 0
   slug: cloudhealth-price-estimates
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 4
-  name: Cloudhealth Rate Limits
+  name: CloudHealth Rate Limits
   slug: cloudhealth-rate-limits
 rules:
 - authorship: unmarked
@@ -361,29 +372,46 @@ rules:
     warn: 6
   slug: cloudhealth-rules
 scopes:
-- name: Cloudhealth Scopes
+- name: CloudHealth Scopes
   scope_count: 4
   slug: cloudhealth-scopes
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 62.1
+  composite: 61.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.73
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 39
     catalog_earned: 86.0
     catalog_earned_first_party: 24.0
     catalog_gap: 29.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.3
+  delta: -0.4
   facets:
-    access_clarity: 77.6
+    access_clarity: 68.1
     contract_governance: 33.3
-    contract_quality: 63.3
-    developer_ergonomics: 41.1
+    contract_quality: 72.9
+    developer_ergonomics: 39.3
     discoverability: 75.0
-    operational_transparency: 68.4
-  previous_composite: 53.8
+    operational_transparency: 64.3
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -400,22 +428,22 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/cloudhealth/cloudhealth-2026-06-20T174608.png
 security:
 - kind: authentication
-  name: Cloudhealth Authentication
+  name: CloudHealth Authentication
   slug: cloudhealth-authentication
   summary_line: http/apiKey/oauth2 · 4 schemes
 - kind: domain-security
-  name: Cloudhealth Domain Security
+  name: CloudHealth Domain Security
   slug: cloudhealth-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2
 skills:
 - name: cloudhealth-cost-history-report

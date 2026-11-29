@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.6
-  scored_at: '2026-11-06'
+  score: 64.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 13
+- acting_count: 12
   human_in_the_loop: 0
   name: The Hog Agentic Access
   operation_count: 52
   slug: the-hog-agentic-access
-  summary_line: 52 operations · 13 acting
+  summary_line: 52 operations · 12 acting
 api_count: 1
 apis:
 - baseURL: https://developer.thehog.ai
@@ -277,6 +281,21 @@ common:
   title: ''
   type: Support
   url: mailto:support@thehog.ai
+- group: commercial
+  href: https://artifacts.apis.io/the-hog/terms/the-hog-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-hog-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/the-hog/privacy/the-hog-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/the-hog-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/the-hog/eligibility/the-hog-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-hog-eligibility.yml
 created: '2026-07-17'
 description: The Hog is a real-time web intelligence API for AI agents and go-to-market teams, founded in 2025 (Y Combinator F25) by Hudson Liao and Paulo Nascimento in San Francisco. One credit-based REST API unifies company and people search, contact enrichment, LLM-powered deep research, multi-platform web and social scraping (LinkedIn, X, Reddit, Instagram, TikTok, YouTube, Facebook), SEO intelligence, and recurring signal monitors. Fast calls return synchronously; long-running jobs run asynchronously with polling, organization-scoped idempotency keys, cursor pagination, request-id tracing, and a consistent JSON error envelope. A hosted OAuth MCP server and a local stdio MCP package expose the same capabilities to agents.
 finops:
@@ -297,13 +316,13 @@ modified: '2026-08-14'
 name: The Hog
 nav: Providers
 network: true
-overview: 'The Hog publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Company Search API, Deep Research API, Enrichments API, and 5 more. Tagged areas include Company, GTM Intelligence, Sales Intelligence, Data Enrichment, and Web Scraping.
+overview: 'The Hog publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Company Search API, Deep Research API, Enrichments API, and 5 more. Tagged areas include Company, GTM Intelligence, Sales Intelligence, Data Enrichment, and Web Scraping.
 
 
   The The Hog catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  The Hog''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 28 more developer resources.'
+  The Hog''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 31 more developer resources.'
 plans:
 - name: The Hog Plans Pricing
   plan_count: 13
@@ -311,7 +330,7 @@ plans:
 - name: The Hog Price Estimates
   plan_count: 0
   slug: the-hog-price-estimates
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: The Hog Rate Limits
@@ -336,9 +355,26 @@ scopes:
   summary_line: 7 scopes
 score:
   band: strong
-  composite: 56.0
+  composite: 55.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.66
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -346,13 +382,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 52.1
+    contract_quality: 56.7
     developer_ergonomics: 69.0
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 56.0
+    operational_transparency: 23.8
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -368,9 +404,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

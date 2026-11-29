@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
+- acting_count: 16
   human_in_the_loop: 0
-  name: Tomorrow Io Agentic Access
-  operation_count: 32
+  name: Tomorrow.io Agentic Access
+  operation_count: 33
   slug: tomorrow-io-agentic-access
-  summary_line: 32 operations · 15 acting
+  summary_line: 33 operations · 16 acting
 api_count: 2
 apis:
 - baseURL: https://api.tomorrow.io/v4
@@ -451,19 +456,19 @@ created: '2026-05-24'
 description: Tomorrow.io is a Boston-based weather intelligence platform combining a global proprietary numerical weather model, a constellation of microsatellite weather radars, and a developer-facing v4 REST API. The platform exposes 60+ hyperlocal data layers — core weather, air quality, pollen, solar, soil, fire, flood, lightning, maritime, aviation, road — together with map tiles, severe-weather event detection, routable forecast queries, climate normals, historical archive access, customer-defined locations, named insights, and threshold-based webhook alerts. Used by airlines, on-demand logistics platforms, agriculture, energy, and the US Air Force, Tomorrow.io's API is designed for ETA-aware route planning, geofenced alerting, agentic workflows, and large-scale operational decisioning under weather risk.
 examples:
 - key_count: 2
-  name: Tomorrow Io Alert Example
+  name: Tomorrow.io Alert Example
   slug: tomorrow-io-alert-example
 - key_count: 2
-  name: Tomorrow Io Events Example
+  name: Tomorrow.io Events Example
   slug: tomorrow-io-events-example
 - key_count: 2
-  name: Tomorrow Io Realtime Example
+  name: Tomorrow.io Realtime Example
   slug: tomorrow-io-realtime-example
 - key_count: 2
-  name: Tomorrow Io Route Example
+  name: Tomorrow.io Route Example
   slug: tomorrow-io-route-example
 - key_count: 2
-  name: Tomorrow Io Timelines Example
+  name: Tomorrow.io Timelines Example
   slug: tomorrow-io-timelines-example
 features:
 - description: Core weather, air quality, pollen, solar, soil, fire, flood, lightning, maritime, aviation, and road layers retrievable at point, polygon, or polyline geometry.
@@ -493,7 +498,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Tomorrow Io Finops
+  name: Tomorrow.io Finops
   primary_unit: request
   service_category: Weather Intelligence
   slug: tomorrow-io-finops
@@ -534,7 +539,7 @@ json_schemas:
   property_count: 20
   slug: tomorrow-io-weather-values
 json_structures:
-- name: Tomorrow Io Weather Values Structure
+- name: Tomorrow.io Weather Values Structure
   property_count: 0
   slug: tomorrow-io-weather-values-structure
 jsonld:
@@ -551,7 +556,7 @@ modified: '2026-05-24'
 name: Tomorrow.io
 nav: Providers
 network: true
-overview: 'Tomorrow.io publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Historical Weather API, Events API, Weather on Routes API, and 8 more. Tagged areas include Weather, Forecast, Climate, Risk Management, and Air Quality.
+overview: 'Tomorrow.io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Historical Weather API, Events API, Weather on Routes API, and 8 more. Tagged areas include Weather, Forecast, Climate, Risk Management, and Air Quality.
 
 
   The Tomorrow.io catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -559,13 +564,13 @@ overview: 'Tomorrow.io publishes 11 API contracts indexed on the [APIs.io](https
 
   Tomorrow.io''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, developer console, sandbox, and 48 more developer resources.'
 plans:
-- name: Tomorrow Io Plans Pricing
+- name: Tomorrow.io Plans Pricing
   plan_count: 4
   slug: tomorrow-io-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 4
-  name: Tomorrow Io Rate Limits
+  name: Tomorrow.io Rate Limits
   slug: tomorrow-io-rate-limits
 rules:
 - authorship: generated
@@ -593,22 +598,39 @@ rules:
   slug: tomorrow-io-rules
 score:
   band: strong
-  composite: 57.6
+  composite: 56.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.87
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 66.4
     catalog_earned_first_party: 0.0
     catalog_gap: 48.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 48.9
     contract_governance: 27.3
-    contract_quality: 60.7
+    contract_quality: 68.0
     developer_ergonomics: 82.1
-    discoverability: 65.0
-    operational_transparency: 26.3
+    discoverability: 71.7
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -616,7 +638,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.3
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     contracts:
@@ -630,9 +652,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -640,11 +662,11 @@ score:
 screenshot: https://apis.io/screenshots/tomorrow-io/tomorrow-io-2026-06-20T195444.png
 security:
 - kind: authentication
-  name: Tomorrow Io Authentication
+  name: Tomorrow.io Authentication
   slug: tomorrow-io-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Tomorrow Io Domain Security
+  name: Tomorrow.io Domain Security
   slug: tomorrow-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tomorrow-io

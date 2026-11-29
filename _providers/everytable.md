@@ -13,33 +13,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
     agentic_access: true
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 40.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -166,6 +170,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/everytable-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/everytable/terms/everytable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/everytable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/everytable/privacy/everytable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/everytable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/everytable/eligibility/everytable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/everytable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/everytable/ai-preferences/everytable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/everytable-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/everytable/data-license/everytable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/everytable-data-license.yml
 created: '2026-08-04'
 description: Everytable is a Los Angeles-based food company and social enterprise founded in 2015 by Sam Polk that sells scratch-cooked, ready-to-eat meals — bowls, salads, wraps, sandwiches, soups, kids meals and breakfast — through grab-and-go storefronts across Southern California and New York City, a home meal-delivery subscription, and food-service programs for workplaces (Everytable@WORK) and K-12 schools. Its variable-pricing model sets meal prices against the income level of each neighborhood it serves. Everytable runs no traditional developer program; its machine-readable surface is its Shopify storefront, which publishes agent-facing instructions at /agents.md and /llms.txt and implements the Universal Commerce Protocol (UCP) over an MCP endpoint for agent-driven catalog search, cart, and buyer-approved checkout, backed by Shopify Customer Account OAuth 2.0 / OpenID Connect.
 image: https://everytable.com/cdn/shop/files/Favicon.png?v=1750436309
@@ -181,8 +210,8 @@ network: true
 overview: 'Everytable is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food, Restaurant, Meal Delivery, and E-Commerce.
 
 
-  Everytable''s developer surface includes documentation, engineering blog, support, pricing, authentication, and 18 more developer resources.'
-random_paper: 19
+  Everytable''s developer surface includes documentation, engineering blog, support, pricing, authentication, and 23 more developer resources.'
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Everytable Rate Limits
@@ -194,9 +223,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 27.0
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 26.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.71
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -204,7 +244,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
@@ -217,7 +257,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.0
+  previous_composite: 28.7
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -228,9 +268,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

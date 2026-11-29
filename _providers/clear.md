@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Clear Agentic Access
+  name: CLEAR Agentic Access
   operation_count: 6
   slug: clear-agentic-access
   summary_line: 6 operations · 3 acting
@@ -53,6 +57,26 @@ apis:
   baseurl_source: declared
   description: The Verification Sessions API from CLEAR — 4 operation(s) for verification sessions.
   name: CLEAR Verification Sessions API
+  phrasing_intents:
+  - id: create_verification_session
+    intent: Start a verification session
+    question: How do I start a background verification for a user?
+  - id: list_verifications
+    intent: List verification sessions (deprecated)
+    question: Is there still a deprecated endpoint for listing verification sessions?
+  - id: add_custom_fields_verification_vendor_backend
+    intent: Add custom fields to a verification session
+    question: Can I attach custom data to a verification session after it starts?
+  - id: get_verification
+    intent: Get a verification session
+    question: Can I see the details of one verification session?
+  - id: update_verification_session
+    intent: Submit user profile info for a verification session
+    question: How do I submit a user's profile information to a verification session?
+  - id: search_verification_sessions
+    intent: Search verification sessions
+    question: Can I find verification sessions by status, email or phone?
+  phrasing_ops: 6
   slug: clear-verification-sessions-api
 arazzos:
 - description: Create a CLEAR verification session, then retrieve its result and verified traits.
@@ -224,6 +248,26 @@ common:
   title: ''
   type: Website
   url: https://clearme.com
+- group: commercial
+  href: https://artifacts.apis.io/clear/terms/clear-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clear-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clear/privacy/clear-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clear-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clear/eligibility/clear-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clear-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/clear/data-license/clear-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clear-data-license.yml
 created: '2026-07-17'
 description: 'CLEAR (clearme.com) is a secure identity company best known for its biometric identity network. For developers, CLEAR1 exposes an identity verification API: you create a verification session, hand the user off to CLEAR''s hosted UI to capture a government ID and a selfie/liveness check, then retrieve the verified result and traits. The platform supports OAuth 2.0 / OpenID Connect (with PKCE) for end-user identity tokens, bearer-key auth for the REST API, webhooks for session lifecycle events, a sandbox with synthetic test identities, and native integrations (Okta, Microsoft Entra, Ping, Amazon Connect, DocuSign, Greenhouse) across workforce, healthcare, financial services, and consumer use cases, including IAL2 identity proofing and TEFCA/Carequality access.'
 image: https://static-verified.clearme.com/CLEAR1_Logo_Horizontal_2Color_RGB.png
@@ -238,8 +282,8 @@ overview: 'CLEAR publishes 1 API contract indexed on the [APIs.io](https://apis.
   The CLEAR catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  CLEAR''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 27 more developer resources.'
-random_paper: 15
+  CLEAR''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 31 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -254,29 +298,46 @@ rules:
     warn: 2
   slug: clear-rules
 scopes:
-- name: Clear Scopes
+- name: CLEAR Scopes
   scope_count: 3
   slug: clear-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: developing
-  composite: 51.9
+  band: strong
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.64
+      facet: regulatory
+      mean: 12.1
+      score: 36.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.53
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 54.6
+    contract_quality: 56.8
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 48.1
+    operational_transparency: 38.1
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -293,8 +354,8 @@ score:
     regime: Health
     regime_id: health
     score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -302,15 +363,15 @@ score:
 screenshot: https://apis.io/screenshots/clear/clear-2026-07-25T205532.png
 security:
 - kind: authentication
-  name: Clear Authentication
+  name: CLEAR Authentication
   slug: clear-authentication
   summary_line: http/oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Clear Domain Security
+  name: CLEAR Domain Security
   slug: clear-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Clear Vulnerability Disclosure
+  name: CLEAR Vulnerability Disclosure
   slug: clear-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 1

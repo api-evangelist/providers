@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Capture screenshots via POST or GET to the /v1/capture endpoint.
@@ -183,6 +187,26 @@ common:
   title: ''
   type: SignUp
   url: https://screenshotscout.com/auth/signup
+- group: commercial
+  href: https://artifacts.apis.io/screenshotscout-com/terms/screenshotscout-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/screenshotscout-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/screenshotscout-com/privacy/screenshotscout-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/screenshotscout-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/screenshotscout-com/eligibility/screenshotscout-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/screenshotscout-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/screenshotscout-com/data-license/screenshotscout-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/screenshotscout-com-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: Docs provide API details but no OpenAPI/AsyncAPI/GraphQL spec is published.
@@ -224,15 +248,15 @@ overview: 'screenshotscout-com is listed with 2 APIs on the [APIs.io](https://ap
   The screenshotscout-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  screenshotscout-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 21 more developer resources.'
+  screenshotscout-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
 plans:
-- name: Screenshotscout Com Plans Pricing
+- name: screenshotscout-com Plans Pricing
   plan_count: 4
   slug: screenshotscout-com-plans-pricing
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 8
-  name: Screenshotscout Com Rate Limits
+  name: screenshotscout-com Rate Limits
   slug: screenshotscout-com-rate-limits
 rules:
 - authorship: generated
@@ -248,29 +272,46 @@ rules:
     warn: 1
   slug: screenshotscout-com-rules
 scopes:
-- name: Screenshotscout Com Scopes
+- name: screenshotscout-com Scopes
   scope_count: 0
   slug: screenshotscout-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 43.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.94
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 75.8
     catalog_earned_first_party: 24.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 21.7
-    developer_ergonomics: 36.9
-    discoverability: 56.7
-    operational_transparency: 34.2
-  previous_composite: 48.4
+    contract_quality: 23.9
+    developer_ergonomics: 54.8
+    discoverability: 60.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.9
   provenance:
     conformance: derived
     contracts:
@@ -284,10 +325,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -295,11 +336,11 @@ score:
 screenshot: https://apis.io/screenshots/screenshotscout-com/screenshotscout-com-2026-11-03T142847.png
 security:
 - kind: authentication
-  name: Screenshotscout Com Authentication
+  name: screenshotscout-com Authentication
   slug: screenshotscout-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Screenshotscout Com Domain Security
+  name: screenshotscout-com Domain Security
   slug: screenshotscout-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: screenshotscout-com

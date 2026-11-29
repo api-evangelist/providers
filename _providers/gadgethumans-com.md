@@ -23,30 +23,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Gadgethumans Com Agentic Access
+  name: gadgethumans-com Agentic Access
   operation_count: 122
   slug: gadgethumans-com-agentic-access
   summary_line: 122 operations · 2 acting
@@ -367,7 +371,7 @@ apis:
   description: The Weather API from gadgethumans-com — 1 operation(s) for weather.
   name: gadgethumans-com Weather API
   slug: gadgethumans-com-weather-api
-artifact_total: 72
+artifact_total: 73
 common:
 - group: agent
   href: https://artifacts.apis.io/gadgethumans-com/skills/_index.yml
@@ -519,8 +523,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.gadgethumans.com/privacy/
+- group: other
+  href: https://artifacts.apis.io/gadgethumans-com/privacy/gadgethumans-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gadgethumans-com-privacy-policy.yml
 created: '2026-10-30'
 description: GadgetHumans provides a suite of free developer APIs for QR codes, passwords, UUIDs, hashing, Base64 encoding/decoding, lorem ipsum generation, JSON prettify, color conversion, and more. Targeted at remote workers and developers, these APIs are hosted at api.gadgethumans.com with simple pricing and comprehensive documentation.
+finops:
+- has_sources: true
+  method: derived
+  name: gadgethumans-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: gadgethumans-com-finops
+  template: false
 image: https://www.gadgethumans.com/og-image.png
 layout: provider
 mcp_servers:
@@ -531,21 +548,21 @@ modified: '2026-10-30'
 name: gadgethumans-com
 nav: Providers
 network: true
-overview: 'gadgethumans-com publishes 63 API contracts indexed on the [APIs.io](https://apis.io/) network, including Air Quality API, Analyze Url API, Betting Odds API, and 60 more. Tagged areas include AI Tools, Remote Work, Developer APIs, Utilities, and OpenAPI.
+overview: 'gadgethumans-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Air Quality API, Analyze Url API, Betting Odds API, and 60 more. Tagged areas include AI Tools, Remote Work, Developer APIs, Utilities, and OpenAPI.
 
 
   The gadgethumans-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  gadgethumans-com''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  gadgethumans-com''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
-- name: Gadgethumans Com Plans Pricing
+- name: gadgethumans-com Plans Pricing
   plan_count: 3
   slug: gadgethumans-com-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 3
-  name: Gadgethumans Com Rate Limits
+  name: gadgethumans-com Rate Limits
   slug: gadgethumans-com-rate-limits
 rules:
 - authorship: generated
@@ -561,29 +578,46 @@ rules:
     warn: 1
   slug: gadgethumans-com-rules
 scopes:
-- name: Gadgethumans Com Scopes
+- name: gadgethumans-com Scopes
   scope_count: 0
   slug: gadgethumans-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 45.7
+  band: strong
+  composite: 55.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.69
+      facet: regulatory
+      mean: 13.2
+      score: 31.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.94
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 66.8
+    artifact_dirs: 35
+    catalog_earned: 69.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 48.3
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 1.2
   facets:
-    access_clarity: 48.7
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 46.8
-    developer_ergonomics: 36.2
-    discoverability: 65.0
-    operational_transparency: 42.1
-  previous_composite: 53.9
+    contract_quality: 53.4
+    developer_ergonomics: 58.8
+    discoverability: 85.0
+    operational_transparency: 38.1
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -599,26 +633,25 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/gadgethumans-com/gadgethumans-com-2026-11-03T132446.png
 security:
 - kind: authentication
-  name: Gadgethumans Com Authentication
+  name: gadgethumans-com Authentication
   slug: gadgethumans-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Gadgethumans Com Domain Security
+  name: gadgethumans-com Domain Security
   slug: gadgethumans-com-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Gadgethumans Com Vulnerability Disclosure
+  name: gadgethumans-com Vulnerability Disclosure
   slug: gadgethumans-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: gadgethumans-com

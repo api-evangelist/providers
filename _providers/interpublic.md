@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,38 +22,45 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: https://interpublic.com
   baseurl_source: spec
+  conformant_ops: 0
   description: WordPress core content API for the Interpublic Group corporate site - posts, pages, media, taxonomies, users, settings, blocks and templates. Read collections (posts, pages, media, categories, tags, s
   name: Interpublic Group WordPress Wp/v2 API
   slug: wp-v2-api
 - baseURL: https://interpublic.com
   baseurl_source: spec
+  conformant_ops: 0
   description: WordPress Abilities API - the registry of named abilities an agent may discover and run on this install. Present in the route-discovery document with six routes; every route observed HTTP 401 (`rest_f
   name: Interpublic Group WordPress Abilities API
   slug: wp-abilities-v1-api
 - baseURL: https://interpublic.com
   baseurl_source: spec
+  conformant_ops: 0
   description: oEmbed discovery and proxy endpoints exposed by the Interpublic Group WordPress install, returning embeddable representations of newsroom URLs. Observed HTTP 200 anonymously.
   name: Interpublic Group oEmbed API
   slug: oembed-1-0-api
@@ -176,13 +183,13 @@ overview: 'Interpublic Group is listed with 4 APIs on the [APIs.io](https://apis
 
   Interpublic Group''s developer surface includes authentication and 17 more developer resources.'
 plans:
-- name: Interpublic Plans Pricing
+- name: Interpublic Group Plans Pricing
   plan_count: 0
   slug: interpublic-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Interpublic Rate Limits
+  name: Interpublic Group Rate Limits
   slug: interpublic-rate-limits
 rules:
 - authorship: unmarked
@@ -199,8 +206,25 @@ rules:
 score:
   band: emerging
   composite: 15.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 16.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.48
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
@@ -210,7 +234,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 4.5
-    contract_quality: 15.8
+    contract_quality: 19.4
     developer_ergonomics: 30.4
     discoverability: 53.6
     operational_transparency: 0.0
@@ -228,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -238,11 +262,11 @@ score:
 screenshot: https://apis.io/screenshots/interpublic/interpublic-2026-06-20T183507.png
 security:
 - kind: authentication
-  name: Interpublic Authentication
+  name: Interpublic Group Authentication
   slug: interpublic-authentication
   summary_line: none/cookie · 2 schemes
 - kind: domain-security
-  name: Interpublic Domain Security
+  name: Interpublic Group Domain Security
   slug: interpublic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

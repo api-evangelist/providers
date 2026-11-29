@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: King Abdulaziz University's institutional SAML 2.0 identity provider, running Oracle Access Manager Federation at /oamfed/idp/samlv20. The IdP itself is unreachable from outside Saudi Arabia, so it wa
@@ -138,15 +142,15 @@ description: King Abdulaziz University (KAU) is a large public research universi
   from dc-support@elsevier.com. Its learning platform is a Blackboard Learn SaaS tenancy on lms.kau.edu.sa, and its scientific platform at libsp.kau.edu.sa is an Al Manhal tenancy. All three are recorded here as tenant relationships and none of their contracts is claimed as KAU's. KAU is a Crossref member in its own right under DOI prefix 10.4197 and is registered in ROR. It holds no DataCite account, publishes no SAML metadata, and belongs to neither the Maeen national identity federation nor eduGAIN although thirty-eight Saudi entities do. There is no developer portal, no API key or client registration of any kind, no official GitHub organisation, and no OpenAPI — the specification in this repository is derived by API Evangelist from KAU's published endpoints and a real response body, not published by KAU.
 examples:
 - key_count: 1
-  name: Kau Lms System Version Example
+  name: King Abdulaziz University Lms System Version Example
   slug: kau-lms-system-version-example
 - key_count: 2
-  name: Kau Lms Unauthenticated Error Example
+  name: King Abdulaziz University Lms Unauthenticated Error Example
   slug: kau-lms-unauthenticated-error-example
 finops:
 - has_sources: true
   method: generated
-  name: Kau Finops
+  name: King Abdulaziz University Finops
   primary_unit: ''
   service_category: Education
   slug: kau-finops
@@ -174,13 +178,13 @@ overview: 'King Abdulaziz University publishes 1 API contract indexed on the [AP
 
   King Abdulaziz University''s developer surface includes engineering blog, authentication, and 13 more developer resources.'
 plans:
-- name: Kau Plans Pricing
+- name: King Abdulaziz University Plans Pricing
   plan_count: 2
   slug: kau-plans-pricing
 random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Kau Rate Limits
+  name: King Abdulaziz University Rate Limits
   slug: kau-rate-limits
 rules:
 - authorship: generated
@@ -197,7 +201,18 @@ rules:
   slug: kau-rules
 score:
   band: emerging
-  composite: 20.0
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 20.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.48
   coverage:
     artifact_dirs: 19
     catalog_earned: 51.3
@@ -207,12 +222,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 17.4
-    contract_quality: 23.8
+    contract_quality: 26.3
     developer_ergonomics: 23.8
     discoverability: 57.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -221,7 +236,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 20.0
+  previous_composite: 19.5
   provenance:
     conformance: first-party
     contracts:
@@ -234,9 +249,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -245,11 +260,11 @@ score:
 screenshot: https://apis.io/screenshots/kau/kau-2026-06-20T183925.png
 security:
 - kind: authentication
-  name: Kau Authentication
+  name: King Abdulaziz University Authentication
   slug: kau-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Kau Domain Security
+  name: King Abdulaziz University Domain Security
   slug: kau-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: kau

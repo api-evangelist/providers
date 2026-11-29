@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -239,6 +243,26 @@ common:
   title: ''
   type: Careers
   url: https://career.albacross.com/
+- group: commercial
+  href: https://artifacts.apis.io/albacross/terms/albacross-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/albacross-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/albacross/privacy/albacross-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/albacross-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/albacross/eligibility/albacross-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/albacross-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/albacross/data-license/albacross-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/albacross-data-license.yml
 created: '2026-08-12'
 description: Albacross is a Stockholm-founded B2B intent data and lead generation platform that identifies anonymous website visitors by IP, enriches them with firmographic data, segments them by buying intent using AI, and auto-engages high-intent prospects through email and LinkedIn sequences. For developers it exposes a small, key-authenticated HTTP surface on api.albacross.com — a Reveal API that resolves an IPv4 address to a company profile, an Enrich API that resolves a website domain to the same firmographic record (name, country, registration number, address, LinkedIn URL, employee band, revenue band, NACE and LinkedIn industry codes), and an n8n automation API for registering lead webhooks. Outbound webhooks push identified-company leads into workflows in real time. The company publishes an OpenAPI 3.0.3 document for the Reveal API and an llms.txt at its website root.
 finops:
@@ -255,13 +279,13 @@ modified: '2026-08-12'
 name: Albacross
 nav: Providers
 network: true
-overview: 'Albacross publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Company API, and 2 more. Tagged areas include Company, B2B Data, Lead Generation, Intent Data, and Company Enrichment.
+overview: 'Albacross publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Company API, and 2 more. Tagged areas include Company, B2B Data, Lead Generation, Intent Data, and Company Enrichment.
 
 
   The Albacross catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Albacross'' developer surface includes documentation, API reference, getting-started guide, authentication, support, pricing, signup flow, and 31 more developer resources.'
+  Albacross'' developer surface includes documentation, API reference, getting-started guide, authentication, support, pricing, signup flow, and 35 more developer resources.'
 plans:
 - name: Albacross Plans Pricing
   plan_count: 5
@@ -289,23 +313,34 @@ rules:
   slug: albacross-rules
 score:
   band: developing
-  composite: 47.9
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 46.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.66
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 44.9
     developer_ergonomics: 37.5
-    discoverability: 74.1
-    operational_transparency: 10.5
-  previous_composite: 47.6
+    discoverability: 75.0
+    operational_transparency: 11.9
+  previous_composite: 46.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -321,9 +356,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

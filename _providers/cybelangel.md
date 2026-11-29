@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -37,19 +40,20 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
-- baseURL: https://platform.cybelangel.com/api
-  baseurl_source: declared
+- baseURL: https://api.cybelangel.com
+  baseurl_source: contract
   description: Manipulate ADM inventory assets and threats.
   name: CybelAngel ADM Inventory API
   slug: cybelangel-adm-inventory-api
-- baseURL: https://platform.cybelangel.com/api
-  baseurl_source: declared
+- baseURL: https://api.cybelangel.com
+  baseurl_source: contract
   description: Alerts
   name: CybelAngel Alerts API
   slug: cybelangel-alerts-api
@@ -58,8 +62,8 @@ apis:
   description: Accessing the application assets
   name: CybelAngel Asset API
   slug: cybelangel-asset-api
-- baseURL: https://platform.cybelangel.com/api
-  baseurl_source: declared
+- baseURL: https://api.cybelangel.com
+  baseurl_source: contract
   description: Audit Logs Public API
   name: CybelAngel audit logs API
   slug: cybelangel-audit-logs-api
@@ -78,8 +82,8 @@ apis:
   description: Manipulate incident reports.
   name: CybelAngel Incident reports API
   slug: cybelangel-incident-reports-api
-- baseURL: https://platform.cybelangel.com/api
-  baseurl_source: declared
+- baseURL: https://api.cybelangel.com
+  baseurl_source: contract
   description: Manipulate keywords.
   name: CybelAngel Keywords API
   slug: cybelangel-keywords-api
@@ -93,18 +97,18 @@ apis:
   description: Statistics on the reports, keywords, etc.
   name: CybelAngel Stats API
   slug: cybelangel-stats-api
-- baseURL: https://platform.cybelangel.com/api
-  baseurl_source: declared
+- baseURL: https://api.cybelangel.com
+  baseurl_source: contract
   description: Alerts - Stix
   name: CybelAngel Stix API
   slug: cybelangel-stix-api
-- baseURL: https://platform.cybelangel.com/api
-  baseurl_source: declared
+- baseURL: https://api.cybelangel.com
+  baseurl_source: contract
   description: Fetch threat intelligence data from the CybelAngel platform.
   name: CybelAngel Threat Intelligence API
   slug: cybelangel-threat-intelligence-api
-- baseURL: https://platform.cybelangel.com/api
-  baseurl_source: declared
+- baseURL: https://api.cybelangel.com
+  baseurl_source: contract
   description: List workspaces.
   name: CybelAngel Workspaces API
   slug: cybelangel-workspaces-api
@@ -312,13 +316,38 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/cybelangel-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/cybelangel/terms/cybelangel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cybelangel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cybelangel/privacy/cybelangel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cybelangel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cybelangel/compliance/cybelangel-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cybelangel-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cybelangel/eligibility/cybelangel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cybelangel-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cybelangel/data-license/cybelangel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cybelangel-data-license.yml
 created: '2026-08-17'
 description: CybelAngel is a Paris- and Boston-based external risk protection company that scans the public internet, the deep and dark web, connected devices, cloud storage, code-sharing and paste sites for a customer's exposed data and unmanaged assets. Its platform covers external attack surface (ADM) inventory, data-breach prevention, credential intelligence, brand protection and domain/social-media impersonation, cyber threat intelligence, and analyst-led remediation. For developers it publishes seven documented REST APIs on a Stoplight developer portal — Reports (incident reports, credential and domain watchlists, assets, remediation requests), Alerts in Feed (real-time alerts, also served in OASIS STIX format), ADM Inventory, Keywords, Threat Intelligence claimed-attacks, Audit Logs and a Partner API for MSSPs managing client organizations — all authenticated with OAuth 2.0 client-credentials bearer tokens minted by an Auth0 tenant, plus CybelAngel Connect, a no-code automation studio
   for ServiceNow, Jira, Splunk, Slack, Cortex XSOAR, IBM Security SOAR and Azure Sentinel.
 finops:
 - has_sources: true
   method: derived
-  name: Cybelangel Finops
+  name: CybelAngel Finops
   primary_unit: ''
   service_category: ''
   slug: cybelangel-finops
@@ -329,21 +358,21 @@ modified: '2026-08-17'
 name: CybelAngel
 nav: Providers
 network: true
-overview: 'CybelAngel publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including ADM Inventory API, Alerts API, Asset API, and 10 more. Tagged areas include Company, Cybersecurity, Threat Intelligence, external-attack-surface-management, and data-breach-prevention.
+overview: 'CybelAngel publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including ADM Inventory API, Alerts API, Asset API, and 10 more. Tagged areas include Company, Cybersecurity, Threat Intelligence, External Attack Surface Management, and Data Breach Prevention.
 
 
   The CybelAngel catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CybelAngel''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, signup flow, and 37 more developer resources.'
+  CybelAngel''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, signup flow, and 42 more developer resources.'
 plans:
-- name: Cybelangel Plans Pricing
+- name: CybelAngel Plans Pricing
   plan_count: 0
   slug: cybelangel-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 4
-  name: Cybelangel Rate Limits
+  name: CybelAngel Rate Limits
   slug: cybelangel-rate-limits
 rules:
 - authorship: generated
@@ -359,15 +388,32 @@ rules:
     warn: 16
   slug: cybelangel-rules
 scopes:
-- name: Cybelangel Scopes
+- name: CybelAngel Scopes
   scope_count: 10
   slug: cybelangel-scopes
   summary_line: 10 scopes · clientCredentials
 score:
   band: strong
-  composite: 61.2
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 56.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.43
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -375,12 +421,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 54.9
+    contract_quality: 62.6
     developer_ergonomics: 62.5
     discoverability: 71.4
-    operational_transparency: 60.5
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -388,7 +434,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 61.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 64.4
   provenance:
     conformance: first-party
     contracts:
@@ -404,8 +456,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -413,15 +465,15 @@ score:
 screenshot: https://apis.io/screenshots/cybelangel/cybelangel-2026-09-02T145211.png
 security:
 - kind: authentication
-  name: Cybelangel Authentication
+  name: CybelAngel Authentication
   slug: cybelangel-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Cybelangel Domain Security
+  name: CybelAngel Domain Security
   slug: cybelangel-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Cybelangel Vulnerability Disclosure
+  name: CybelAngel Vulnerability Disclosure
   slug: cybelangel-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 7
@@ -445,14 +497,14 @@ tags:
 - Company
 - Cybersecurity
 - Threat Intelligence
-- external-attack-surface-management
-- data-breach-prevention
+- External Attack Surface Management
+- Data Breach Prevention
 - Credential Intelligence
 - Brand Protection
 - Dark Web Monitoring
 - Digital Risk Protection
 - STIX
-- security-alerts
+- Security Alerts
 - Asset Inventory
 - Audit Logs
 website: https://www.cybelangel.com/

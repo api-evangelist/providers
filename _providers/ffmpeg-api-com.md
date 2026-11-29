@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 24
   human_in_the_loop: 0
-  name: Ffmpeg Api Com Agentic Access
-  operation_count: 2
+  name: ffmpeg-api-com Agentic Access
+  operation_count: 27
   slug: ffmpeg-api-com-agentic-access
-  summary_line: 2 operations · 2 acting
+  summary_line: 27 operations · 24 acting
 api_count: 1
 apis:
 - baseURL: https://api.ffmpeg-api.com
@@ -143,6 +147,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://ffmpeg-api.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/ffmpeg-api-com/terms/ffmpeg-api-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ffmpeg-api-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ffmpeg-api-com/privacy/ffmpeg-api-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ffmpeg-api-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ffmpeg-api-com/eligibility/ffmpeg-api-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ffmpeg-api-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ffmpeg-api-com/data-license/ffmpeg-api-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ffmpeg-api-com-data-license.yml
 created: '2026-10-30'
 description: FFmpeg API provides a cloud-based service to process video and audio using FFmpeg via simple HTTP endpoints. Developers can upload media files, configure processing options, and retrieve results without managing FFmpeg installations. The platform offers file management, directory handling, and usage billing measured in GB‑seconds. It supports formats like MP4, WebM, GIF, and advanced filters, targeting rapid integration of media features into applications.
 json_schemas:
@@ -180,11 +204,11 @@ overview: 'ffmpeg-api-com publishes 1 API contract indexed on the [APIs.io](http
   The ffmpeg-api-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ffmpeg-api-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 14 more developer resources.'
-random_paper: 8
+  ffmpeg-api-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 18 more developer resources.'
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Ffmpeg Api Com Rate Limits
+  name: ffmpeg-api-com Rate Limits
   slug: ffmpeg-api-com-rate-limits
 rules:
 - authorship: generated
@@ -200,29 +224,46 @@ rules:
     warn: 1
   slug: ffmpeg-api-com-rules
 scopes:
-- name: Ffmpeg Api Com Scopes
+- name: ffmpeg-api-com Scopes
   scope_count: 0
   slug: ffmpeg-api-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 24.2
+  band: thin
+  composite: 31.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.76
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 18.1
-    developer_ergonomics: 26.2
-    discoverability: 53.6
-    operational_transparency: 7.9
-  previous_composite: 31.7
+    contract_quality: 20.3
+    developer_ergonomics: 40.5
+    discoverability: 60.7
+    operational_transparency: 7.1
+  previous_composite: 31.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -238,22 +279,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/ffmpeg-api-com/ffmpeg-api-com-2026-11-03T131945.png
 security:
 - kind: authentication
-  name: Ffmpeg Api Com Authentication
+  name: ffmpeg-api-com Authentication
   slug: ffmpeg-api-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ffmpeg Api Com Domain Security
+  name: ffmpeg-api-com Domain Security
   slug: ffmpeg-api-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -534,6 +538,10 @@ collections:
   name: Red Hat Ansible Automation Platform Add-Ons Workflow Job Templates API
   slug: open-red-hat-workflow-job-templates-api
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.redhat.com/zh-cn/technologies/cloud-computing/openshift/get-started
 - group: design
   href: https://artifacts.apis.io/red-hat/rules/red-hat-spectral-rules.yml
   title: ''
@@ -659,10 +667,6 @@ common:
   title: ''
   type: IssueTracker
   url: https://github.com/stolostron/rhacm-docs/issues
-- group: auth
-  title: ''
-  type: SecurityPolicy
-  url: https://github.com/stolostron/rhacm-docs/blob/2.17_stage/SECURITY.adoc
 - group: other
   title: ''
   type: ParentCompany
@@ -1027,14 +1031,41 @@ common:
   title: ''
   type: Pricing
   url: https://www.redhat.com/en/store
-coverage:
-  checked: '2026-10-22'
-  detail: Red Hat developer docs are heavily JavaScript-rendered, preventing machine‑readable spec extraction.
-  evidence:
-  - status: 200
-    url: https://developers.redhat.com
-  reason: js-rendered-docs
-  state: unreadable
+- group: commercial
+  href: https://artifacts.apis.io/red-hat/terms/red-hat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/red-hat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/red-hat/privacy/red-hat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/red-hat-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/red-hat/deprecation/red-hat-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/red-hat-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/red-hat/compliance/red-hat-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/red-hat-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/red-hat/eligibility/red-hat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/red-hat-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/red-hat/ai-preferences/red-hat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/red-hat-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/red-hat/data-license/red-hat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/red-hat-data-license.yml
 created: '2024-01-15'
 description: APIs and developer resources from Red Hat, a leading provider of enterprise open source solutions including Linux, cloud, container, and Kubernetes technologies. Red Hat delivers hybrid cloud solutions, open source platforms, and enterprise support, enabling organizations to build, deploy, and manage applications across on‑premises, public cloud, and edge environments with a focus on security, automation, and scalability.
 examples:
@@ -1708,18 +1739,18 @@ modified: '2026-08-21'
 name: Red Hat
 nav: Providers
 network: true
-overview: 'Red Hat publishes 75 API contracts indexed on the [APIs.io](https://apis.io/) network, including Streams for Apache Kafka Bridge API, Notifications API, Add-Ons API, and 72 more. Tagged areas include Red Hat, Cloud, Containers, Enterprise, and Hybrid Cloud.
+overview: 'Red Hat publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 75 APIs, including Streams for Apache Kafka Bridge API, Notifications API, Add-Ons API, and 72 more. Tagged areas include Red Hat, Cloud, Containers, Enterprise, and Hybrid Cloud.
 
 
   The Red Hat catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 7 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Red Hat''s developer surface includes authentication, changelog, CLI, sandbox, developer portal, documentation, engineering blog, and 100 more developer resources.'
+  Red Hat''s developer surface includes getting-started guide, authentication, changelog, CLI, sandbox, developer portal, documentation, and 107 more developer resources.'
 plans:
 - name: Red Hat Plans Pricing
   plan_count: 3
   slug: red-hat-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Red Hat Rate Limits
@@ -1749,16 +1780,16 @@ rules:
     warn: 4
   slug: red-hat-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 57
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: Red Hat API Rules
-  rule_count: 16
+  rule_count: 69
   severity_counts:
-    error: 13
+    error: 51
     hint: 0
-    info: 2
-    warn: 1
+    info: 3
+    warn: 15
   slug: red-hat-rules
 - authorship: generated
   effective_rule_count: 57
@@ -1773,24 +1804,41 @@ rules:
     warn: 8
   slug: red-hat-spectral-rules
 score:
-  band: strong
-  composite: 65.2
+  band: exemplar
+  composite: 67.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 62.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.04
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 53
     catalog_earned: 64.0
     catalog_earned_first_party: 12.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 34.8
+    contract_quality: 35.2
     developer_ergonomics: 74.4
-    discoverability: 65.0
-    operational_transparency: 61.8
-  previous_composite: 62.4
+    discoverability: 63.3
+    operational_transparency: 66.7
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1807,8 +1855,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

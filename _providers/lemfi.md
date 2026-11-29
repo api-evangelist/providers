@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -112,6 +116,36 @@ common:
   title: ''
   type: Security
   url: https://lemfi.com/en-us/legal/vulnerability-disclosure-policy
+- group: commercial
+  href: https://artifacts.apis.io/lemfi/terms/lemfi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lemfi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lemfi/privacy/lemfi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lemfi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lemfi/compliance/lemfi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lemfi-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lemfi/eligibility/lemfi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lemfi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lemfi/ai-preferences/lemfi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lemfi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lemfi/data-license/lemfi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lemfi-data-license.yml
 coverage:
   checked: '2026-08-25'
   detail: LemFi is a consumer remittance app with no developer program at all — api., developer., developers., docs., business., partner. and sandbox..lemfi.com do not resolve in DNS, /en-us/developers and /en-us/api 404 on the Nuxt site, no GitHub organisation exists (github.com/lemfi is an unrelated individual), and no npm, PyPI, RubyGems or Packagist package is published; the only LemFi-controlled API host, api.lemonade.finance, is the private AWS API Gateway behind the mobile apps and answers 403 "Missing Authentication Token" on every path.
@@ -139,21 +173,32 @@ network: true
 overview: 'LemFi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fintech, Payments, and Remittances.
 
 
-  LemFi''s developer surface includes engineering blog, support, and 13 more developer resources.'
+  LemFi''s developer surface includes engineering blog, support, and 19 more developer resources.'
 plans:
-- name: Lemfi Plans Pricing
+- name: LemFi Plans Pricing
   plan_count: 0
   slug: lemfi-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Lemfi Rate Limits
+  name: LemFi Rate Limits
   slug: lemfi-rate-limits
 score:
   band: emerging
-  composite: 19.3
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 19.5
+      score: 33.9
+      weight: 0.15
+    base: 20.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.32
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -161,12 +206,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 10.5
+    discoverability: 55.4
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -175,7 +220,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 19.3
+  previous_composite: 22.3
   provenance:
     conformance: first-party
   regulatory:
@@ -188,8 +233,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -198,15 +243,15 @@ score:
 screenshot: https://apis.io/screenshots/lemfi/lemfi-2026-10-11T191103.png
 security:
 - kind: domain-security
-  name: Lemfi Domain Security
+  name: LemFi Domain Security
   slug: lemfi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Lemfi Vulnerability Disclosure
+  name: LemFi Vulnerability Disclosure
   slug: lemfi-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Lemfi Trust Center
+  name: LemFi Trust Center
   slug: lemfi-trust-center
   summary_line: SOC 2 Type II, PCI DSS, ISO 27001, GDPR
 slug: lemfi

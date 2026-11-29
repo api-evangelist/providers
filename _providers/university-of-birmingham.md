@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: University Of Birmingham Agentic Access
+  name: University of Birmingham Agentic Access
   operation_count: 2
   slug: university-of-birmingham-agentic-access
   summary_line: 2 operations
@@ -63,6 +67,7 @@ apis:
   slug: gitlab
 - baseURL: https://englishconstructicon.bham.ac.uk/database/api
   baseurl_source: declared
+  conformant_ops: 2
   description: An open research API from the English Constructicon project, a construction-grammar database built in the College of Arts and Law with the University's Research Software Group and hosted on the instit
   name: English Constructicon API
   slug: english-constructicon
@@ -206,17 +211,27 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-birmingham/privacy/university-of-birmingham-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-birmingham-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-birmingham/ai-preferences/university-of-birmingham-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-birmingham-ai-preferences.yml
 created: '2026-06-03'
 description: 'The University of Birmingham is a public research university in Birmingham, United Kingdom, a founding member of the Russell Group and of the Universitas 21 network. It operates no central developer portal, publishes no API programme, issues no API keys, and a subdomain sweep of birmingham.ac.uk and bham.ac.uk found nothing at api., data., developer., opendata., open., dev., portal. or git. The programmable footprint it does have is real but decentralised and departmental, and it sits on the institution''s second registrable domain, bham.ac.uk: three EPrints repositories (UBIRA eData, UBIRA eTheses and ePapers) each exposing an OAI-PMH 2.0 provider plus an EPrints REST interface; a Shibboleth SAML 2.0 identity provider registered in the UK Access Management Federation; a self-hosted GitLab on the BEAR research-computing estate whose /api/v4 project listing answers keyless; and one small open research API from the English Constructicon construction-grammar project in the College
   of Arts and Law — the only surface here with an OpenAPI description, and that description is ours, not theirs. Three further surfaces that carry the University''s name are vendor platforms the institution is a tenant on, recorded as tenancies and not as Birmingham engineering: an Elsevier Pure research portal, an Ex Libris Primo library discovery layer, and an Instructure Canvas VLE.'
 examples:
 - key_count: 9
-  name: University Of Birmingham Getconstruction Example
+  name: University of Birmingham Getconstruction Example
   slug: university-of-birmingham-getConstruction-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Birmingham Finops
+  name: University of Birmingham Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-birmingham-finops
@@ -227,7 +242,7 @@ json_schemas:
   property_count: 9
   slug: university-of-birmingham-construction
 json_structures:
-- name: University Of Birmingham Construction Structure
+- name: University of Birmingham Construction Structure
   property_count: 9
   slug: university-of-birmingham-construction-structure
 jsonld:
@@ -240,21 +255,21 @@ modified: '2026-10-06'
 name: University of Birmingham
 nav: Providers
 network: true
-overview: 'University of Birmingham publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including English Constructicon API, and 8 more. Tagged areas include Education, Higher Education, University, United Kingdom, and Russell Group.
+overview: 'University of Birmingham publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including English Constructicon API, and 8 more. Tagged areas include Education, Higher Education, University, United Kingdom, and Russell Group.
 
 
   The University of Birmingham catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of Birmingham''s developer surface includes engineering blog, documentation, API reference, authentication, and 24 more developer resources.'
+  University of Birmingham''s developer surface includes engineering blog, documentation, API reference, authentication, and 26 more developer resources.'
 plans:
-- name: University Of Birmingham Plans Pricing
+- name: University of Birmingham Plans Pricing
   plan_count: 2
   slug: university-of-birmingham-plans-pricing
-random_paper: 7
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: University Of Birmingham Rate Limits
+  name: University of Birmingham Rate Limits
   slug: university-of-birmingham-rate-limits
 rules:
 - authorship: generated
@@ -281,9 +296,20 @@ rules:
   slug: university-of-birmingham-rules
 score:
   band: thin
-  composite: 36.8
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 37.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.76
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 57.2
     catalog_earned_first_party: 0.0
     catalog_gap: 57.9
@@ -291,12 +317,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 23.5
-    contract_quality: 58.4
+    contract_quality: 64.0
     developer_ergonomics: 32.1
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -305,7 +331,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 36.8
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -319,9 +345,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -330,11 +356,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-birmingham/university-of-birmingham-2026-06-20T200137.png
 security:
 - kind: authentication
-  name: University Of Birmingham Authentication
+  name: University of Birmingham Authentication
   slug: university-of-birmingham-authentication
   summary_line: none/saml/bearer · 5 schemes
 - kind: domain-security
-  name: University Of Birmingham Domain Security
+  name: University of Birmingham Domain Security
   slug: university-of-birmingham-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-birmingham

@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.2
-  scored_at: '2026-11-06'
+  score: 44.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Access analytics and insights for coaching and training programs, including learning paths, skill assessments, roleplay AI analysis, and coach analytics data.
@@ -843,6 +847,36 @@ common:
   title: ''
   type: FinOps
   url: finops/showpad-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/showpad/terms/showpad-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/showpad-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/showpad/privacy/showpad-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/showpad-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/showpad/compliance/showpad-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/showpad-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/showpad/eligibility/showpad-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/showpad-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/showpad/ai-preferences/showpad-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/showpad-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/showpad/data-license/showpad-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/showpad-data-license.yml
 created: '2026-06-13'
 description: Showpad is a sales enablement and coaching platform offering a REST API for managing sales content, training programs, meeting analytics, and buyer engagement. The API supports content management with ShowQL query language, buyer engagement through shares and digital sales rooms, seller effectiveness via CRM recommendation rules, user management with SCIM 2.0, and analytics covering content reporting and coaching insights across the sales cycle. Showpad publishes machine-readable OpenAPI 3.0.3 definitions for both API v3 (200 operations) and API v4 (65 operations), a signed webhook surface, and a hosted OAuth-protected MCP server for AI assistants.
 finops:
@@ -863,18 +897,18 @@ modified: '2026-08-14'
 name: Showpad
 nav: Providers
 network: true
-overview: 'Showpad publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Channels API, Comments API, and 22 more. Tagged areas include Sales Enablement, Sales Coaching, Content Management, Buyer Engagement, and Sales Analytics.
+overview: 'Showpad publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Assets API, Channels API, Comments API, and 22 more. Tagged areas include Sales Enablement, Sales Coaching, Content Management, Buyer Engagement, and Sales Analytics.
 
 
   The Showpad catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Showpad''s developer surface includes authentication, CLI, sandbox, developer portal, documentation, API reference, getting-started guide, and 42 more developer resources.'
+  Showpad''s developer surface includes authentication, CLI, sandbox, developer portal, documentation, API reference, getting-started guide, and 48 more developer resources.'
 plans:
 - name: Showpad Plans Pricing
   plan_count: 3
   slug: showpad-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Showpad Rate Limits
@@ -899,9 +933,26 @@ scopes:
   summary_line: 8 scopes · password/authorizationCode
 score:
   band: exemplar
-  composite: 68.9
+  composite: 68.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 61.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.74
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -909,13 +960,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 56.6
+    contract_quality: 56.3
     developer_ergonomics: 70.8
     discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 68.9
+    operational_transparency: 50.0
+  previous_composite: 68.7
   provenance:
     conformance: first-party
     contracts:
@@ -931,8 +982,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

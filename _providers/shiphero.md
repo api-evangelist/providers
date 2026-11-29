@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: ShipHero's primary public API built on GraphQL, providing programmatic access to warehouse management data and operations including inventory, orders, shipments, purchase orders, returns, wholesale or
@@ -102,12 +106,17 @@ common:
   title: ''
   type: FinOps
   url: finops/shiphero-finops.yml
+- group: other
+  href: https://artifacts.apis.io/shiphero/compliance/shiphero-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/shiphero-compliance.yml
 created: '2026-06-12'
 description: ShipHero is a warehouse management system (WMS) and fulfillment platform designed for brands and third-party logistics (3PL) providers operating eCommerce direct-to-consumer fulfillment. The platform exposes a GraphQL public API with 69 queries, 120 mutations, and 599 types covering inventory, orders, shipments, purchase orders, returns, and warehouse operations. Authentication uses JWT bearer tokens obtained via username and password credentials, with access tokens valid for 28 days and refresh-token-based renewal. ShipHero enforces a credit-based rate limit system and supports 18 webhook event types for real-time integration with fulfillment workflows.
 finops:
 - has_sources: false
   method: generated
-  name: Shiphero Finops
+  name: ShipHero Finops
   primary_unit: ''
   service_category: ''
   slug: shiphero-finops
@@ -137,21 +146,32 @@ overview: 'ShipHero is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The ShipHero catalog on APIs.io includes 1 JSON-LD context.
 
 
-  ShipHero''s developer surface includes documentation, getting-started guide, engineering blog, and 10 more developer resources.'
+  ShipHero''s developer surface includes documentation, getting-started guide, engineering blog, and 11 more developer resources.'
 plans:
-- name: Shiphero Plans Pricing
+- name: ShipHero Plans Pricing
   plan_count: 3
   slug: shiphero-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 6
-  name: Shiphero Rate Limits
+  name: ShipHero Rate Limits
   slug: shiphero-rate-limits
 score:
   band: thin
-  composite: 30.7
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 31.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.64
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 54.0
     catalog_earned_first_party: 0.0
     catalog_gap: 61.0
@@ -159,13 +179,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 45.8
     developer_ergonomics: 23.8
-    discoverability: 68.3
-    operational_transparency: 34.2
-  previous_composite: 30.7
+    discoverability: 75.0
+    operational_transparency: 33.3
+  previous_composite: 30.6
   provenance:
     mcp: first-party
   regulatory:
@@ -173,9 +193,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -184,11 +204,11 @@ score:
 screenshot: https://apis.io/screenshots/shiphero/shiphero-2026-06-20T193816.png
 security:
 - kind: domain-security
-  name: Shiphero Domain Security
+  name: ShipHero Domain Security
   slug: shiphero-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Shiphero Trust Center
+  name: ShipHero Trust Center
   slug: shiphero-trust-center
   summary_line: SOC 2, GDPR
 slug: shiphero

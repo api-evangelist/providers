@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The commercial API behind the Rapid Technology Partner Program, which lets technology partners integrate Rapid imaging results into their own products and services. Access is granted through the partn
@@ -143,6 +147,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/rapidai-llms.txt
+- group: other
+  href: https://artifacts.apis.io/rapidai/privacy/rapidai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rapidai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rapidai/compliance/rapidai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rapidai-compliance.yml
 created: '2026-08-02'
 description: RapidAI (legal entity iSchemaView, Inc., San Mateo, California) builds a deep clinical AI platform for medical imaging, best known for the Rapid product family used in stroke and vascular care. Founded in 2012 by Stanford researchers Roland Bammer and Gregory Albers, its FDA-cleared modules — Rapid ASPECTS, Rapid CTA, Rapid CTP, Rapid LVO, Rapid ICH, Rapid MRI, Rapid PE, Rapid Aortic, Rapid Aneurysm and Lumina 3D — analyze non-contrast CT, CT angiography, CT perfusion and MRI studies to triage ischemic stroke, hemorrhagic stroke, aneurysm, pulmonary embolism and aortic disease. The Rapid Enterprise Platform runs on-premise, in the cloud, or on Rapid Edge Cloud, and integrates with hospital PACS, RIS, EHR and radiology worklist systems through standard HL7, FHIR and DICOM interfaces plus custom APIs. RapidAI runs a Rapid Technology Partner Program with an API that lets technology partners integrate Rapid results into their own products; that API is commercial and gated — there
   is no public developer portal, OpenAPI definition, or self-service sign-up.
@@ -155,13 +169,24 @@ network: true
 overview: 'RapidAI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Medical Imaging, Artificial Intelligence, Radiology, and Clinical Decision Support.
 
 
-  RapidAI''s developer surface includes support, engineering blog, authentication, and 20 more developer resources.'
-random_paper: 10
+  RapidAI''s developer surface includes support, engineering blog, authentication, and 22 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 22.2
+  composite: 23.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 12.1
+      score: 20.6
+      weight: 0.15
+    base: 22.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.46
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -169,13 +194,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 74.1
-    operational_transparency: 2.6
-  previous_composite: 22.2
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 23.5
   provenance:
     conformance: first-party
   regulatory:
@@ -189,9 +214,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -200,15 +225,15 @@ score:
 screenshot: https://apis.io/screenshots/rapidai/rapidai-2026-09-02T152850.png
 security:
 - kind: authentication
-  name: Rapidai Authentication
+  name: RapidAI Authentication
   slug: rapidai-authentication
   summary_line: unknown-api-token/saml-sso · 3 schemes
 - kind: domain-security
-  name: Rapidai Domain Security
+  name: RapidAI Domain Security
   slug: rapidai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Rapidai Trust Center
+  name: RapidAI Trust Center
   slug: rapidai-trust-center
   summary_line: HIPAA, GDPR, ISO 13485, ISO 27001, ISO 27701, ISO 42001, SOC 2 Type 2, CSA STAR
 slug: rapidai

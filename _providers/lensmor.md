@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 66.5
-  scored_at: '2026-11-06'
+  score: 62.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -85,7 +89,7 @@ apis:
   description: Apply a buyer profile to rank events and recommend exhibitors.
   name: Lensmor Profile Matching API
   slug: lensmor-profile-matching-api
-artifact_total: 21
+artifact_total: 25
 common:
 - group: agent
   href: https://artifacts.apis.io/lensmor/agentic-access/lensmor-agentic-access.yml
@@ -248,16 +252,58 @@ common:
   title: ''
   type: SignUp
   url: https://www.lensmor.com/request-a-demo
+- group: commercial
+  href: https://artifacts.apis.io/lensmor/terms/lensmor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lensmor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lensmor/privacy/lensmor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lensmor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lensmor/eligibility/lensmor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lensmor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lensmor/ai-preferences/lensmor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lensmor-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lensmor/data-license/lensmor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lensmor-data-license.yml
 created: '2026-11-02'
 description: Lensmor is a pre‑show event intelligence platform that helps B2B revenue teams turn event audience data into high‑intent prospects and pipeline. It provides exhibitor, social‑signal attendee, and visitor intelligence to find the right B2B events and decision‑makers, enabling focused outreach before shows. The platform aggregates event footprints, ICP matching, and contact enrichment to deliver actionable leads for trade‑show marketing.
+finops:
+- has_sources: true
+  method: derived
+  name: Lensmor Finops
+  primary_unit: ''
+  service_category: ''
+  slug: lensmor-finops
+  template: true
 image: https://cdn.prod.website-files.com/691bdb22805dbb6a57758d15/691bde9132ab7532c68b6f51_Logo-white.svg
 json_schemas:
+- name: ActionPrecheckRequest
+  property_count: 7
+  slug: lensmor-action-precheck-request
+- name: ActionPrecheckResponse
+  property_count: 8
+  slug: lensmor-action-precheck-response
 - name: ContactItem
   property_count: 17
   slug: lensmor-contact-item
 - name: ContactUnlockSubmission
   property_count: 5
   slug: lensmor-contact-unlock-submission
+- name: CreditBalance
+  property_count: 10
+  slug: lensmor-credit-balance
 - name: EventDetail
   property_count: 32
   slug: lensmor-event-detail
@@ -284,18 +330,18 @@ modified: '2026-11-02'
 name: Lensmor
 nav: Providers
 network: true
-overview: 'Lensmor publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Contacts API, Credits API, and 4 more. Tagged areas include Event-Intelligence, B2B, Software-as-a-Service, Lead Generation, and Trade Shows.
+overview: 'Lensmor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Actions API, Contacts API, Credits API, and 4 more. Tagged areas include Event Intelligence, B2B, Software-as-a-Service, Lead Generation, and Trade Shows.
 
 
   The Lensmor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lensmor''s developer surface includes authentication, pricing, changelog, getting-started guide, API reference, documentation, support, and 28 more developer resources.'
+  Lensmor''s developer surface includes authentication, pricing, changelog, getting-started guide, API reference, documentation, support, and 33 more developer resources.'
 plans:
 - name: Lensmor Plans Pricing
   plan_count: 4
   slug: lensmor-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Lensmor Rate Limits
@@ -314,22 +360,41 @@ rules:
     warn: 5
   slug: lensmor-rules
 score:
-  band: developing
-  composite: 51.3
+  band: strong
+  composite: 62.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.55
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 65.5
-    developer_ergonomics: 36.2
-    discoverability: 65.0
-    operational_transparency: 40.8
+    contract_quality: 67.3
+    developer_ergonomics: 54.0
+    discoverability: 75.0
+    operational_transparency: 54.8
+  previous_composite: 62.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -345,13 +410,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
   name: Lensmor Authentication
@@ -363,7 +428,7 @@ security:
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: lensmor
 tags:
-- Event-Intelligence
+- Event Intelligence
 - B2B
 - Software-as-a-Service
 - Lead Generation

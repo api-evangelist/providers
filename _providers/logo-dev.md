@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 60.7
-  scored_at: '2026-11-06'
+  score: 61.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Logo Dev Agentic Access
+  name: Logo.dev Agentic Access
   operation_count: 25
   slug: logo-dev-agentic-access
   summary_line: 25 operations · 8 acting
@@ -98,7 +102,7 @@ apis:
   description: Manage the URLs that receive webhook events.
   name: Logo.dev Webhook endpoints API
   slug: logo-dev-webhook-endpoints-api
-artifact_total: 24
+artifact_total: 25
 common:
 - group: agent
   href: https://artifacts.apis.io/logo-dev/agentic-access/logo-dev-agentic-access.yml
@@ -263,8 +267,36 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/logo-dev
+- group: commercial
+  href: https://artifacts.apis.io/logo-dev/terms/logo-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/logo-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/logo-dev/privacy/logo-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/logo-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/logo-dev/eligibility/logo-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/logo-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/logo-dev/ai-preferences/logo-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/logo-dev-ai-preferences.yml
 created: '2026-10-31'
 description: Logo.dev provides a fast, scalable API that delivers instant company logos for developers. With millions of verified brand logos available in PNG, WebP, and JPG formats, the service offers a free tier with generous monthly CDN requests, detailed documentation, and easy integration via REST endpoints. It supports brand search, stock ticker logos, crypto logos, and self‑hosting options, making it a versatile solution for branding and UI design.
+finops:
+- has_sources: true
+  method: derived
+  name: Logo.dev Finops
+  primary_unit: ''
+  service_category: ''
+  slug: logo-dev-finops
+  template: true
 image: https://www.logo.dev/opengraph.png
 json_schemas:
 - name: V2Account
@@ -299,21 +331,21 @@ modified: '2026-10-31'
 name: Logo.dev
 nav: Providers
 network: true
-overview: 'Logo.dev publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Brands API, Flags API, and 6 more. Tagged areas include Logo, Branding, CDN, and Free Tier.
+overview: 'Logo.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, Brands API, Flags API, and 6 more. Tagged areas include Logo, Branding, CDN, and Free Tier.
 
 
   The Logo.dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Logo.dev''s developer surface includes changelog, authentication, API reference, documentation, getting-started guide, pricing, support, and 28 more developer resources.'
+  Logo.dev''s developer surface includes changelog, authentication, API reference, documentation, getting-started guide, pricing, support, and 32 more developer resources.'
 plans:
-- name: Logo Dev Plans Pricing
+- name: Logo.dev Plans Pricing
   plan_count: 4
   slug: logo-dev-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 6
-  name: Logo Dev Rate Limits
+  name: Logo.dev Rate Limits
   slug: logo-dev-rate-limits
 rules:
 - authorship: generated
@@ -329,24 +361,41 @@ rules:
     warn: 0
   slug: logo-dev-rules
 score:
-  band: developing
-  composite: 50.7
+  band: strong
+  composite: 62.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.87
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 81.0
     catalog_earned_first_party: 24.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 33.3
-    contract_quality: 66.8
-    developer_ergonomics: 37.4
-    discoverability: 56.7
-    operational_transparency: 50.0
-  previous_composite: 61.4
+    contract_quality: 78.7
+    developer_ergonomics: 56.4
+    discoverability: 66.7
+    operational_transparency: 66.7
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -362,22 +411,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/logo-dev/logo-dev-2026-11-03T135034.png
 security:
 - kind: authentication
-  name: Logo Dev Authentication
+  name: Logo.dev Authentication
   slug: logo-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Logo Dev Domain Security
+  name: Logo.dev Domain Security
   slug: logo-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

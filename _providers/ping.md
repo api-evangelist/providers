@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Ping++ REST payments API — create and query Charges, Refunds, Transfers (enterprise payouts), Red Envelopes, Orders, Users, Recharges, Withdrawals, Coupons and Royalties across WeChat Pay, Alipay, Uni
@@ -181,6 +185,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/ping/terms/ping-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ping-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ping/privacy/ping-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ping-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ping/eligibility/ping-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ping-eligibility.yml
 created: '2026-07-17'
 description: Ping++ (品牌运营方为上海简米网络科技有限公司 / Shanghai Jianmi Network Technology Co., Ltd.) is a Chinese aggregated-payment ("聚合支付") platform that gives merchants a single REST API and multi-platform SDKs to accept payments across WeChat Pay, Alipay, UnionPay, bank cards and other channels, plus compliant profit-sharing / split-settlement (分账), enterprise payouts (企业付款 / Transfers), red envelopes, member account systems and multi-tier merchant systems. The Stripe-inspired API is REST, JSON, HTTP Basic authenticated with an API Key, and organised around Charge, Refund, Transfer, Order, User, Recharge, Withdrawal, Coupon and Royalty objects, with cursor pagination, metadata, webhooks and a dated changelog. This profile was seeded as a venture-portfolio lead (General Catalyst, Ribbit Capital) and enriched from Ping++'s public developer surface.
 image: https://www.pingxx.com/assets/img/logo-black.svg
@@ -195,26 +214,37 @@ overview: 'Ping++ is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Ping++ catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Ping++''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
-random_paper: 22
+  Ping++''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+random_paper: 14
 score:
   band: developing
-  composite: 44.3
+  composite: 43.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 19.5
+      score: 12.5
+      weight: 0.15
+    base: 44.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.54
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 72.0
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -222,7 +252,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 43.2
+  previous_composite: 43.5
   provenance:
     mcp: derived
     skills: derived
@@ -231,9 +261,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -242,11 +272,11 @@ score:
 screenshot: https://apis.io/screenshots/ping/ping-2026-08-17T081244.png
 security:
 - kind: authentication
-  name: Ping Authentication
+  name: Ping++ Authentication
   slug: ping-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Ping Domain Security
+  name: Ping++ Domain Security
   slug: ping-domain-security
   summary_line: TLSv1.2
 skill_count: 3
@@ -267,7 +297,7 @@ tags:
 - Split Settlement
 - WeChat Pay
 - Alipay
-- UnionPay
+- Union Pay
 - China
 - Payouts
 website: https://www.pingxx.com

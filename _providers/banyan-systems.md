@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -63,8 +67,8 @@ apis:
   description: The Card Linked Offer API from Banyan Systems — 9 operation(s) for card linked offer.
   name: Banyan Systems Card Linked Offer API
   slug: banyan-systems-card-linked-offer-api
-- baseURL: https://api.banyan.com
-  baseurl_source: declared
+- baseURL: https://vault.banyan.com
+  baseurl_source: contract
   description: The Consent API from Banyan Systems — 3 operation(s) for consent.
   name: Banyan Systems Consent API
   slug: banyan-systems-consent-api
@@ -244,6 +248,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/banyan-systems-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/banyan-systems/privacy/banyan-systems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/banyan-systems-privacy-policy.yml
 created: '2026-07-17'
 description: Banyan is a privacy-first, item-level receipt data infrastructure platform that acts as middleware between merchants, banks, fintechs, and merchant service providers so they can securely share and enrich transaction data without bilateral contracts. Merchants send receipt and item detail to Banyan (via REST API or batch), and financial institutions submit card transactions to be matched and enriched with SKU-level line items, powering products like card-linked offers (CLO), expense management, and receipt display inside banking apps. Banyan has processed over 21 billion receipts across a network of 40,000+ merchant stores and 5,000+ financial institutions. Founded in 2013, backed by Battery Ventures, Fin Capital, M13, TTV Capital and others, and acquired by Bilt Rewards in March 2025. The public developer platform at developers.banyan.com exposes an OAuth2 REST API (api.banyan.com/rest/v1) plus a webhook egress surface for enriched transactions and offer redemptions.
 image: https://cdn.prod.website-files.com/64cf554e262e35556d264e52/66423c7fdfa3c29d470e52e2_Banyan%20Logo_OGI.png
@@ -294,14 +303,14 @@ modified: '2026-07-18'
 name: Banyan Systems
 nav: Providers
 network: true
-overview: 'Banyan Systems publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Card Linked Offer API, Consent API, and 8 more. Tagged areas include Company, Receipt Data, Transaction Enrichment, Item-Level Data, and Card-Linked Offers.
+overview: 'Banyan Systems publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Authentication API, Card Linked Offer API, Consent API, and 8 more. Tagged areas include Company, Receipt Data, Transaction Enrichment, Item-Level Data, and Card-Linked Offers.
 
 
   The Banyan Systems catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Banyan Systems'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 22 more developer resources.'
-random_paper: 6
+  Banyan Systems'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 23 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -322,23 +331,46 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.2
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 19.5
+      score: 22.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 45.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.62
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 35.6
-    contract_quality: 73.5
+    contract_quality: 73.6
     developer_ergonomics: 47.6
-    discoverability: 79.5
-    operational_transparency: 23.7
-  previous_composite: 45.0
+    discoverability: 80.4
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -353,9 +385,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

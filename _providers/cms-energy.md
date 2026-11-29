@@ -27,28 +27,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 1
-  name: Cms Energy Agentic Access
+  name: CMS Energy Agentic Access
   operation_count: 19
   slug: cms-energy-agentic-access
   summary_line: 19 operations · 1 acting · 1 human-in-the-loop
@@ -87,13 +91,13 @@ apis:
   description: Consumers Energy publishes its outage map data as an anonymous Esri ArcGIS Server 11.5 REST Services Directory on its own domain — no key, no account, no registration. CEOutageMap carries seven layers
   name: Consumers Energy Outage Map ArcGIS REST API
   slug: cms-energy-outage-map-api
-- baseURL: https://utilityapi.com/api/v2
-  baseurl_source: declared
+- baseURL: https://www.consumersenergy.com/arcgispublic/rest
+  baseurl_source: contract
   description: Service discovery — folders, services and server version information.
   name: CMS Energy Catalog API
   slug: cms-energy-catalog-api
-- baseURL: https://utilityapi.com/api/v2
-  baseurl_source: declared
+- baseURL: https://www.consumersenergy.com/arcgispublic/rest
+  baseurl_source: contract
   description: County- and city-level outage rollups published as map and feature layers.
   name: CMS Energy Service Dashboard API
   slug: cms-energy-service-dashboard-api
@@ -301,12 +305,27 @@ common:
   title: ''
   type: Support
   url: https://www.consumersenergy.com/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/cms-energy/terms/cms-energy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cms-energy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cms-energy/privacy/cms-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cms-energy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cms-energy/eligibility/cms-energy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cms-energy-eligibility.yml
 created: '2026-03-21'
 description: CMS Energy is an energy holding company whose primary subsidiary is Consumers Energy, an electric and natural gas utility serving customers in Michigan. Consumers Energy participates in the Green Button Connect My Data (GBCMD) program, exposing customer-authorized energy usage data to third parties via OAuth 2.0 - typically brokered through UtilityAPI - for use in energy management, demand response, EV charging, solar, and sustainability applications.
 finops:
 - has_sources: true
   method: derived
-  name: Cms Energy Finops
+  name: CMS Energy Finops
   primary_unit: ''
   service_category: ''
   slug: cms-energy-finops
@@ -321,15 +340,15 @@ modified: '2026-09-06'
 name: CMS Energy
 nav: Providers
 network: true
-overview: 'CMS Energy publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorizations API, Bills API, GreenButton API, and 6 more. Tagged areas include Electric, Energy, Green Button, Michigan, and Natural Gas.
+overview: 'CMS Energy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Authorizations API, Bills API, GreenButton API, and 6 more. Tagged areas include Electric, Energy, Green Button, Michigan, and Natural Gas.
 
 
   The CMS Energy catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  CMS Energy''s developer surface includes pricing, authentication, documentation, support, sandbox, API reference, getting-started guide, and 32 more developer resources.'
+  CMS Energy''s developer surface includes pricing, authentication, documentation, support, sandbox, API reference, getting-started guide, and 35 more developer resources.'
 plans:
-- name: Cms Energy Plans Pricing
+- name: CMS Energy Plans Pricing
   plan_count: 2
   slug: cms-energy-plans-pricing
 press:
@@ -348,10 +367,10 @@ press:
 - date: ''
   title: CMS Energy Exceeds Earnings Guidance in 2025, Raises ...
   url: https://www.prnewswire.com/news-releases/cms-energy-exceeds-earnings-guidance-in-2025-raises-2026-adjusted-eps-guidance-302679615.html
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 4
-  name: Cms Energy Rate Limits
+  name: CMS Energy Rate Limits
   slug: cms-energy-rate-limits
 rules:
 - authorship: generated
@@ -367,15 +386,26 @@ rules:
     warn: 1
   slug: cms-energy-rules
 scopes:
-- name: Cms Energy Scopes
+- name: CMS Energy Scopes
   scope_count: 10
   slug: cms-energy-scopes
   summary_line: 10 scopes
 score:
   band: strong
-  composite: 56.9
+  composite: 57.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.14
+      facet: regulatory
+      mean: 13.2
+      score: 54.1
+      weight: 0.15
+    base: 51.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.44
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
@@ -383,18 +413,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 64.9
     contract_governance: 13.6
-    contract_quality: 40.6
+    contract_quality: 42.6
     developer_ergonomics: 58.9
-    discoverability: 73.2
-    operational_transparency: 50.0
+    discoverability: 83.9
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -411,8 +447,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 54.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -421,15 +457,15 @@ score:
 screenshot: https://apis.io/screenshots/cms-energy/cms-energy-2026-06-20T174637.png
 security:
 - kind: authentication
-  name: Cms Energy Authentication
+  name: CMS Energy Authentication
   slug: cms-energy-authentication
   summary_line: none/http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Cms Energy Domain Security
+  name: CMS Energy Domain Security
   slug: cms-energy-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Cms Energy Vulnerability Disclosure
+  name: CMS Energy Vulnerability Disclosure
   slug: cms-energy-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 3

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fema Agentic Access
+  name: OpenFEMA Agentic Access
   operation_count: 9
   slug: fema-agentic-access
   summary_line: 9 operations
@@ -51,11 +55,13 @@ api_count: 1
 apis:
 - baseURL: https://www.fema.gov/api/open/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Self-describing metadata - dataset list and data dictionaries.
   name: OpenFEMA Catalog API
   slug: fema-catalog-api
 - baseURL: https://www.fema.gov/api/open/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Federally declared disasters.
   name: OpenFEMA Disaster Declarations API
   slug: fema-disaster-declarations-api
@@ -81,6 +87,7 @@ apis:
   slug: fema-public-assistance-api
 - baseURL: https://www.fema.gov/api/open/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Per-disaster financial summary totals from NEMIS.
   name: OpenFEMA Web Disaster Summaries API
   slug: fema-web-disaster-summaries-api
@@ -151,17 +158,17 @@ modified: '2026-10-06'
 name: OpenFEMA
 nav: Providers
 network: true
-overview: 'OpenFEMA publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Disaster Declarations API, Hazard Mitigation API, and 4 more. Tagged areas include Government, Open Data, Emergency Management, Disaster, and FEMA.
+overview: 'OpenFEMA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Catalog API, Disaster Declarations API, Hazard Mitigation API, and 4 more. Tagged areas include Government, Open Data, Emergency Management, Disaster, and FEMA.
 
 
   The OpenFEMA catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   OpenFEMA''s developer surface includes engineering blog, documentation, and 5 more developer resources.'
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Fema Rate Limits
+  name: OpenFEMA Rate Limits
   slug: fema-rate-limits
 rules:
 - authorship: generated
@@ -179,8 +186,19 @@ rules:
 score:
   band: emerging
   composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 24.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.8
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -190,10 +208,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 43.5
+    contract_quality: 47.3
     developer_ergonomics: 19.0
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   previous_composite: 22.8
   provenance:
     agentic_access: derived
@@ -207,9 +225,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -218,7 +236,7 @@ score:
 screenshot: https://apis.io/screenshots/fema/fema-2026-10-11T185531.png
 security:
 - kind: domain-security
-  name: Fema Domain Security
+  name: OpenFEMA Domain Security
   slug: fema-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: fema

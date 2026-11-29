@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.9
-  scored_at: '2026-11-06'
+  score: 53.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 5
   human_in_the_loop: 0
-  name: Azurade Com Agentic Access
+  name: Azurade AI Agentic Access
   operation_count: 11
   slug: azurade-com-agentic-access
-  summary_line: 11 operations · 6 acting
+  summary_line: 11 operations · 5 acting
 api_count: 1
 apis:
 - baseURL: https://azurade.com
@@ -63,6 +67,7 @@ apis:
   slug: azurade-com-generations-api
 - baseURL: https://azurade.com
   baseurl_source: declared
+  conformant_ops: 2
   description: What can be generated, with the parameters and price of each model. Public.
   name: Azurade AI Models API
   slug: azurade-com-models-api
@@ -76,7 +81,7 @@ apis:
   description: Put an image, video or audio file on our storage so a generation can take it as input.
   name: Azurade AI Uploads API
   slug: azurade-com-uploads-api
-artifact_total: 20
+artifact_total: 23
 common:
 - group: agent
   href: https://artifacts.apis.io/azurade-com/agentic-access/azurade-com-agentic-access.yml
@@ -198,6 +203,31 @@ common:
   title: ''
   type: SignUp
   url: https://azurade.com/login/
+- group: commercial
+  href: https://artifacts.apis.io/azurade-com/terms/azurade-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/azurade-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/azurade-com/privacy/azurade-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/azurade-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/azurade-com/eligibility/azurade-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/azurade-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/azurade-com/ai-preferences/azurade-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/azurade-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/azurade-com/data-license/azurade-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/azurade-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -211,6 +241,14 @@ coverage:
   state: gated
 created: '2026-11-02'
 description: Azurade AI is an online AI image and video generation platform that unifies 45 AI models into a single studio. Users can create images and videos from text prompts, purchase credits at per‑generation pricing, and manage their balance without subscription lock‑in. The service offers low‑cost models such as Nano Banana at $0.04 per image and premium video models at $0.80 per five‑second clip. Credits never expire, and the platform provides tools for social media content, product photography, virtual staging, and AI influencer creation. Support is available via email at support@azurade.com. Operated by Dubir Group LTD.
+finops:
+- has_sources: true
+  method: derived
+  name: Azurade AI Finops
+  primary_unit: ''
+  service_category: ''
+  slug: azurade-com-finops
+  template: true
 image: https://azurade.com/logo-mark.webp
 json_schemas:
 - name: CheckoutRequest
@@ -231,6 +269,12 @@ json_schemas:
 - name: Model
   property_count: 10
   slug: azurade-com-model
+- name: UploadResult
+  property_count: 5
+  slug: azurade-com-upload-result
+- name: Upload
+  property_count: 1
+  slug: azurade-com-upload
 jsonld:
 - class_count: 19
   name: Azurade Com Context
@@ -245,18 +289,18 @@ modified: '2026-11-02'
 name: Azurade AI
 nav: Providers
 network: true
-overview: 'Azurade AI publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Generations API, Models API, and 2 more. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Platform, and Creative.
+overview: 'Azurade AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Generations API, Models API, and 2 more. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Platform, and Creative.
 
 
   The Azurade AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azurade AI''s developer surface includes changelog, API reference, pricing, engineering blog, signup flow, and 21 more developer resources.'
+  Azurade AI''s developer surface includes changelog, API reference, pricing, engineering blog, signup flow, and 26 more developer resources.'
 plans:
-- name: Azurade Com Plans Pricing
+- name: Azurade AI Plans Pricing
   plan_count: 5
   slug: azurade-com-plans-pricing
-random_paper: 8
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -271,29 +315,52 @@ rules:
     warn: 1
   slug: azurade-com-rules
 scopes:
-- name: Azurade Com Scopes
+- name: Azurade AI Scopes
   scope_count: 0
   slug: azurade-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 43.2
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.09
+      facet: regulatory
+      mean: 17.9
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.84
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 65.4
-    developer_ergonomics: 11.3
-    discoverability: 65.0
-    operational_transparency: 23.7
-  previous_composite: 51.1
+    contract_quality: 76.5
+    developer_ergonomics: 20.8
+    discoverability: 85.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,21 +376,20 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Azurade Com Authentication
+  name: Azurade AI Authentication
   slug: azurade-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Azurade Com Domain Security
+  name: Azurade AI Domain Security
   slug: azurade-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1

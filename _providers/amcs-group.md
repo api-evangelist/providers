@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 208
+- acting_count: 209
   human_in_the_loop: 1
-  name: Amcs Group Agentic Access
-  operation_count: 741
+  name: AMCS Group Agentic Access
+  operation_count: 744
   slug: amcs-group-agentic-access
-  summary_line: 741 operations · 208 acting · 1 human-in-the-loop
+  summary_line: 744 operations · 209 acting · 1 human-in-the-loop
 api_count: 7
 apis:
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
@@ -155,11 +159,6 @@ apis:
   slug: amcs-group-appliedcost-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
-  description: The AreaOfOrigin API from AMCS Group — 3 operation(s) for areaoforigin.
-  name: AMCS Group AreaOfOrigin API
-  slug: amcs-group-areaoforigin-api
-- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
-  baseurl_source: declared
   description: The Asset API from AMCS Group — 1 operation(s) for asset.
   name: AMCS Group Asset API
   slug: amcs-group-asset-api
@@ -168,16 +167,6 @@ apis:
   description: The AssignedUdfs API from AMCS Group — 5 operation(s) for assignedudfs.
   name: AMCS Group AssignedUdfs API
   slug: amcs-group-assignedudfs-api
-- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
-  baseurl_source: declared
-  description: The Auth API from AMCS Group — 2 operation(s) for auth.
-  name: AMCS Group Auth API
-  slug: amcs-group-auth-api
-- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
-  baseurl_source: declared
-  description: The Authentication API from AMCS Group — 3 operation(s) for authentication.
-  name: AMCS Group Authentication API
-  slug: amcs-group-authentication-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
   description: The AuthStatus API from AMCS Group — 1 operation(s) for authstatus.
@@ -605,11 +594,6 @@ apis:
   slug: amcs-group-invoicefrequency-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
-  description: The Job API from AMCS Group — 8 operation(s) for job.
-  name: AMCS Group Job API
-  slug: amcs-group-job-api
-- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
-  baseurl_source: declared
   description: The JobCancel API from AMCS Group — 5 operation(s) for jobcancel.
   name: AMCS Group JobCancel API
   slug: amcs-group-jobcancel-api
@@ -783,11 +767,6 @@ apis:
   description: The OrderCombinationGrouping API from AMCS Group — 3 operation(s) for ordercombinationgrouping.
   name: AMCS Group OrderCombinationGrouping API
   slug: amcs-group-ordercombinationgrouping-api
-- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
-  baseurl_source: declared
-  description: The Outlet API from AMCS Group — 5 operation(s) for outlet.
-  name: AMCS Group Outlet API
-  slug: amcs-group-outlet-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
   description: The OutletType API from AMCS Group — 2 operation(s) for outlettype.
@@ -1130,11 +1109,6 @@ apis:
   slug: amcs-group-udfworkflowactivity-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
-  description: The User API from AMCS Group — 3 operation(s) for user.
-  name: AMCS Group User API
-  slug: amcs-group-user-api
-- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
-  baseurl_source: declared
   description: The UserPreference API from AMCS Group — 1 operation(s) for userpreference.
   name: AMCS Group UserPreference API
   slug: amcs-group-userpreference-api
@@ -1200,11 +1174,6 @@ apis:
   slug: amcs-group-weighing-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
-  description: The WeighingType API from AMCS Group — 4 operation(s) for weighingtype.
-  name: AMCS Group WeighingType API
-  slug: amcs-group-weighingtype-api
-- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
-  baseurl_source: declared
   description: The WeightBlob API from AMCS Group — 1 operation(s) for weightblob.
   name: AMCS Group WeightBlob API
   slug: amcs-group-weightblob-api
@@ -1268,11 +1237,26 @@ apis:
   description: The API Documentation API from AMCS Group — 1 operation(s) for api documentation.
   name: AMCS Group API Documentation API
   slug: amcs-group-api-documentation-api
+- baseURL: https://ete-p5-tst-svc-core.amcsplatform.com/erp/api/integrator/erp
+  baseurl_source: declared
+  description: The AreaOfOrigin API from AMCS Group — 3 operation(s) for areaoforigin.
+  name: AMCS Group Area Of Origin API
+  slug: amcs-group-areaoforigin-api
+- baseURL: https://eu1-pay-dev.amcsplatform.com/
+  baseurl_source: declared
+  description: The Auth API from AMCS Group — 2 operation(s) for auth.
+  name: AMCS Group Auth API
+  slug: amcs-group-auth-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
   description: The Auth - Token API from AMCS Group — 3 operation(s) for auth - token.
   name: AMCS Group Auth - Token API
   slug: amcs-group-auth-token-api
+- baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
+  baseurl_source: declared
+  description: The Authentication API from AMCS Group — 4 operation(s) for authentication.
+  name: AMCS Group Authentication API
+  slug: amcs-group-authentication-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
   description: The Check Balance API from AMCS Group — 1 operation(s) for check balance.
@@ -1293,6 +1277,11 @@ apis:
   description: The Customer Group API from AMCS Group — 2 operation(s) for customer group.
   name: AMCS Group Customer Group API
   slug: amcs-group-customer-group-api
+- baseURL: https://ete-p5-tst-svc-core.amcsplatform.com/erp/api/integrator/erp
+  baseurl_source: declared
+  description: The Job API from AMCS Group — 8 operation(s) for job.
+  name: AMCS Group Job API
+  slug: amcs-group-job-api
 - baseURL: https://rstapi-sbx-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
   description: The Job Log API from AMCS Group — 5 operation(s) for job log.
@@ -1308,6 +1297,11 @@ apis:
   description: The Master Account API from AMCS Group — 3 operation(s) for master account.
   name: AMCS Group Master Account API
   slug: amcs-group-master-account-api
+- baseURL: https://ete-p5-tst-svc-core.amcsplatform.com/erp/api/integrator/erp
+  baseurl_source: declared
+  description: The Outlet API from AMCS Group — 6 operation(s) for outlet.
+  name: AMCS Group Outlet API
+  slug: amcs-group-outlet-api
 - baseURL: https://ete-p5-tst-svc-core.amcsplatform.com/erp/api/integrator/erp
   baseurl_source: declared
   description: The Payment Term API from AMCS Group — 2 operation(s) for payment term.
@@ -1348,6 +1342,16 @@ apis:
   description: The Unit of Measure API from AMCS Group — 2 operation(s) for unit of measure.
   name: AMCS Group Unit of Measure API
   slug: amcs-group-unit-of-measure-api
+- baseURL: https://ete-p5-tst-svc-core.amcsplatform.com/erp/api/integrator/erp
+  baseurl_source: declared
+  description: The User API from AMCS Group — 3 operation(s) for user.
+  name: AMCS Group User API
+  slug: amcs-group-user-api
+- baseURL: https://ete-p5-tst-svc-core.amcsplatform.com/erp/api/integrator/erp
+  baseurl_source: declared
+  description: The WeighingType API from AMCS Group — 4 operation(s) for weighingtype.
+  name: AMCS Group Weighing Type API
+  slug: amcs-group-weighingtype-api
 artifact_total: 526
 collections:
 - collection_type: open
@@ -2260,12 +2264,27 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/amcs-group/terms/amcs-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amcs-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amcs-group/privacy/amcs-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amcs-group-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/amcs-group/data-license/amcs-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amcs-group-data-license.yml
 created: '2026-07-17'
 description: AMCS Group is an enterprise cloud software provider for the waste, recycling, resource and transport industries, headquartered in Ireland and backed by Insight Partners. Its flagship AMCS Platform exposes a REST API spanning Core, ERP Platform, Pay, Scale, TLV and Vision AI services, covering directory, accounting, transport, fleet, municipal and weighbridge operations. The API authenticates with a Personal Access Token exchanged for a session cookie, ships Swagger documentation, a hosted sandbox, a Node.js reference client, a Terraform provider, and an API Accelerator Program with pre-coded, MIT-licensed integration templates covering most of a typical integration project.
 finops:
 - has_sources: true
   method: derived
-  name: Amcs Group Finops
+  name: AMCS Group Finops
   primary_unit: ''
   service_category: ''
   slug: amcs-group-finops
@@ -2276,18 +2295,18 @@ modified: '2026-07-17'
 name: AMCS Group
 nav: Providers
 network: true
-overview: 'AMCS Group publishes 260 API contracts indexed on the [APIs.io](https://apis.io/) network, including AccessPassHistory API, AccountCustomer API, AccountingPeriod API, and 257 more. Tagged areas include Company, Waste Management, Recycling, Transport, and Logistics.
+overview: 'AMCS Group publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 260 APIs, including AccessPassHistory API, AccountCustomer API, AccountingPeriod API, and 257 more. Tagged areas include Company, Waste Management, Recycling, Transport, and Logistics.
 
 
   The AMCS Group catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AMCS Group''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, authentication, and 23 more developer resources.'
+  AMCS Group''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, authentication, and 26 more developer resources.'
 plans:
-- name: Amcs Group Plans Pricing
+- name: AMCS Group Plans Pricing
   plan_count: 0
   slug: amcs-group-plans-pricing
-random_paper: 14
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -2303,33 +2322,56 @@ rules:
   slug: amcs-group-rules
 score:
   band: developing
-  composite: 47.0
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 19.5
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 46.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.45
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 43.7
+    contract_quality: 44.1
     developer_ergonomics: 78.0
     discoverability: 78.6
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - ireland
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 48.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 64.4
+      callable: 64.0
       derived: 0
       marker_coverage: 0.0
       total: 323
@@ -2340,9 +2382,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2350,11 +2392,11 @@ score:
 screenshot: https://apis.io/screenshots/amcs-group/amcs-group-2026-07-25T200033.png
 security:
 - kind: authentication
-  name: Amcs Group Authentication
+  name: AMCS Group Authentication
   slug: amcs-group-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Amcs Group Domain Security
+  name: AMCS Group Domain Security
   slug: amcs-group-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 3

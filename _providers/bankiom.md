@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/bankiom-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/bankiom/terms/bankiom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bankiom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bankiom/privacy/bankiom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bankiom-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bankiom/eligibility/bankiom-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bankiom-eligibility.yml
 created: '2026-07-17'
 description: Bankiom is a Dubai-based consumer fintech founded in 2018 by Danny Abla. It began as a UAE/GCC lifestyle neobank offering free virtual prepaid Mastercard cards, multi-bank account aggregation, spending insights, and instant peer transfers through a mobile app across the UAE, Saudi Arabia, Bahrain, Kuwait, and Oman. Bankiom has since repositioned as an autonomous AI money agent that securely connects to a user's bank, audits roughly 90 days of transactions, and surfaces the fees, interest, unused rewards, forgotten subscriptions, and expiring loyalty points a customer should not be paying, charging only a capped share of verified savings. It is a consumer-facing application and does not publish a public developer API, SDKs, or developer portal at this time.
 image: https://www.bankiom.com/favicon.png
@@ -76,13 +95,24 @@ network: true
 overview: 'Bankiom is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Banking, Neobank, and Personal Finance.
 
 
-  Bankiom''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 17
+  Bankiom''s developer surface includes engineering blog, support, and 7 more developer resources.'
+random_paper: 9
 score:
   band: minimal
-  composite: 3.9
+  composite: 5.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -3.06
+      facet: regulatory
+      mean: 20.4
+      score: 0.0
+      weight: 0.15
+    base: 8.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.3
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,7 +120,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -104,15 +134,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 3.9
+  previous_composite: 5.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

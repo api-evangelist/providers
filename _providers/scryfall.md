@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,29 +40,34 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 23.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.scryfall.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Large daily exports of the entire Scryfall card database.
   name: Scryfall Bulk Data API
   slug: scryfall-bulk-data-api
 - baseURL: https://api.scryfall.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Look up, search, and fetch Magic card objects in many ways.
   name: Scryfall Cards API
   slug: scryfall-cards-api
 - baseURL: https://api.scryfall.com
   baseurl_source: declared
+  conformant_ops: 17
   description: Convenience lists of Magic data points (card names, types, supertypes, etc.).
   name: Scryfall Catalogs API
   slug: scryfall-catalogs-api
 - baseURL: https://api.scryfall.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Records of card-object migrations and merges.
   name: Scryfall Migrations API
   slug: scryfall-migrations-api
@@ -70,11 +78,13 @@ apis:
   slug: scryfall-rulings-api
 - baseURL: https://api.scryfall.com
   baseurl_source: declared
+  conformant_ops: 3
   description: 'List and retrieve Magic: The Gathering set metadata.'
   name: Scryfall Sets API
   slug: scryfall-sets-api
 - baseURL: https://api.scryfall.com
   baseurl_source: declared
+  conformant_ops: 0
   description: All card symbols and their semantics.
   name: Scryfall Symbology API
   slug: scryfall-symbology-api
@@ -273,6 +283,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://scryfall.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/scryfall/terms/scryfall-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scryfall-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scryfall/privacy/scryfall-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scryfall-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scryfall/eligibility/scryfall-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scryfall-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/scryfall/data-license/scryfall-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scryfall-data-license.yml
 created: '2026-05-28'
 description: Scryfall is the most comprehensive free Magic - The Gathering card database. The Scryfall API exposes Cards (search, autocomplete, named, random, collection, by various IDs), Sets, Rulings, Symbology, Catalogs, Bulk Data downloads, and card-object Migrations. The service is community-funded (Patreon / Ko-fi) and offered free of charge under the Wizards of the Coast Fan Content Policy for community software, research, and content. The API is HTTPS-only, requires a descriptive User-Agent and Accept header on every request, and asks that clients keep sustained traffic under 10 requests per second.
 examples:
@@ -419,18 +449,18 @@ modified: '2026-05-29'
 name: Scryfall
 nav: Providers
 network: true
-overview: 'Scryfall publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Data API, Cards API, Catalogs API, and 4 more. Tagged areas include Magic The Gathering, Card Data, Open Data, Free, and Community Funded.
+overview: 'Scryfall publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Bulk Data API, Cards API, Catalogs API, and 4 more. Tagged areas include Magic The Gathering, Card Data, Open Data, Free, and Community Funded.
 
 
   The Scryfall catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Scryfall''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, support, tooling, and 34 more developer resources.'
+  Scryfall''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, support, tooling, and 38 more developer resources.'
 plans:
 - name: Scryfall Plans Pricing
   plan_count: 2
   slug: scryfall-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Scryfall Rate Limits
@@ -460,9 +490,31 @@ rules:
   slug: scryfall-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    - against: base
+      contribution: -2.61
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.34
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
@@ -470,16 +522,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 23.5
-    contract_quality: 56.6
+    contract_quality: 61.6
     developer_ergonomics: 65.5
     discoverability: 66.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 48.3
+  previous_composite: 50.3
   provenance:
     contracts:
       callable: 100.0
@@ -492,8 +544,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

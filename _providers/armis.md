@@ -19,27 +19,31 @@ agent_readiness:
     agent_skills: true
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.6
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -107,7 +111,7 @@ apis:
   description: The Sites API from Armis — 2 operation(s) for sites.
   name: Armis Sites API
   slug: armis-sites-api
-artifact_total: 27
+artifact_total: 38
 common:
 - group: other
   href: https://artifacts.apis.io/armis/capabilities/armis-capability-edges.yml
@@ -282,18 +286,51 @@ created: '2026-07-17'
 description: Armis is a cyber exposure management and asset intelligence company. Its Armis Centrix platform discovers, protects, and manages every physical and virtual asset in an enterprise environment — IT, OT, ICS, IoT, IoMT, medical devices, cloud workloads, and applications — giving security teams real-time visibility, risk prioritization, and threat detection across the full attack surface. Armis exposes this intelligence through a tenant-scoped REST API secured with OAuth2 client-credentials, an official Python SDK (armis-sdk), a Go application-security scanning CLI (armis-cli), and two published Model Context Protocol servers (armis-knowledge-mcp and armis-appsec-mcp) for agent-native AppSec workflows. The company was surfaced as a portfolio company of General Catalyst and Insight Partners and enriched by the API Evangelist pipeline from its public developer surface.
 image: https://avatars.githubusercontent.com/u/32813597?v=4
 json_schemas:
+- name: ArpUploadRequest
+  property_count: 3
+  slug: armis-arp-upload-request
+- name: ArpUploadResponse
+  property_count: 4
+  slug: armis-arp-upload-response
 - name: AuthRequest
   property_count: 6
   slug: armis-auth-request
+- name: Config
+  property_count: 4
+  slug: armis-config
+- name: DataExportCreateRequest
+  property_count: 1
+  slug: armis-data-export-create-request
+- name: DataExportGetResponse
+  property_count: 5
+  slug: armis-data-export-get-response
+- name: DataExportPatchRequest
+  property_count: 2
+  slug: armis-data-export-patch-request
+- name: DataExportPatchResponse
+  property_count: 5
+  slug: armis-data-export-patch-response
+- name: PartialConfigRequest
+  property_count: 2
+  slug: armis-partial-config-request
 - name: PersistentAlert
   property_count: 18
   slug: armis-persistent-alert
 - name: PersistentCollector
   property_count: 23
   slug: armis-persistent-collector
+- name: PersistentConfigItems
+  property_count: 1
+  slug: armis-persistent-config-items
+- name: PersistentConfig
+  property_count: 7
+  slug: armis-persistent-config
 - name: PersistentIntegration
   property_count: 11
   slug: armis-persistent-integration
+- name: PersistentPolicyItems
+  property_count: 2
+  slug: armis-persistent-policy-items
 - name: PersistentSite
   property_count: 11
   slug: armis-persistent-site
@@ -314,14 +351,14 @@ modified: '2026-10-20'
 name: Armis
 nav: Providers
 network: true
-overview: 'Armis publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, ARP API, Assets API, and 9 more. Tagged areas include Company, Defense Government, Security, Cybersecurity, and Asset Intelligence.
+overview: 'Armis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Alerts API, ARP API, Assets API, and 9 more. Tagged areas include Company, Defense Government, Security, Cybersecurity, and Asset Intelligence.
 
 
   The Armis catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Armis'' developer surface includes documentation, engineering blog, support, authentication, CLI, API reference, changelog, and 29 more developer resources.'
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Armis Rate Limits
@@ -340,24 +377,41 @@ rules:
     warn: 2
   slug: armis-rules
 score:
-  band: developing
-  composite: 52.8
+  band: strong
+  composite: 58.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.3
+      facet: regulatory
+      mean: 13.3
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.57
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 31
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 35.6
-    contract_quality: 73.1
-    developer_ergonomics: 57.1
-    discoverability: 75.8
-    operational_transparency: 42.1
-  previous_composite: 54.4
+    contract_quality: 83.8
+    developer_ergonomics: 66.7
+    discoverability: 86.7
+    operational_transparency: 47.6
+  previous_composite: 58.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -378,8 +432,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

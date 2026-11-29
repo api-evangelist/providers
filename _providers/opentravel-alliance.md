@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 44.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Opentravel Alliance Agentic Access
+  name: OpenTravel Alliance Agentic Access
   operation_count: 9
   slug: opentravel-alliance-agentic-access
   summary_line: 9 operations · 2 acting
@@ -459,14 +463,14 @@ modified: '2026-07-28'
 name: OpenTravel Alliance
 nav: Providers
 network: true
-overview: 'OpenTravel Alliance publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Facilities API, Hospitality Find Hospitality Availability API, Hospitality Offers API, and 3 more. Tagged areas include Travel, United States, Standards, Aviation, and Hospitality.
+overview: 'OpenTravel Alliance publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Facilities API, Hospitality Find Hospitality Availability API, Hospitality Offers API, and 3 more. Tagged areas include Travel, United States, Standards, Aviation, and Hospitality.
 
 
   The OpenTravel Alliance catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   OpenTravel Alliance''s developer surface includes getting-started guide, support, authentication, changelog, CLI, code examples, API reference, and 55 more developer resources.'
-random_paper: 14
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -481,15 +485,32 @@ rules:
     warn: 2
   slug: opentravel-alliance-rules
 scopes:
-- name: Opentravel Alliance Scopes
+- name: OpenTravel Alliance Scopes
   scope_count: 1
   slug: opentravel-alliance-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 47.3
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.76
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 53.5
     catalog_earned_first_party: 5.0
     catalog_gap: 61.5
@@ -497,12 +518,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 26.6
     contract_governance: 33.3
     contract_quality: 53.6
     developer_ergonomics: 54.2
-    discoverability: 65.0
-    operational_transparency: 31.6
+    discoverability: 71.7
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -510,7 +531,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 47.3
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -526,9 +547,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -536,11 +557,11 @@ score:
 screenshot: https://apis.io/screenshots/opentravel-alliance/opentravel-alliance-2026-08-07T190651.png
 security:
 - kind: authentication
-  name: Opentravel Alliance Authentication
+  name: OpenTravel Alliance Authentication
   slug: opentravel-alliance-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Opentravel Alliance Domain Security
+  name: OpenTravel Alliance Domain Security
   slug: opentravel-alliance-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 4

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,31 @@ common:
   title: ''
   type: Support
   url: https://overtime.tv/contact
+- group: commercial
+  href: https://artifacts.apis.io/overtime/terms/overtime-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/overtime-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/overtime/privacy/overtime-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/overtime-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/overtime/eligibility/overtime-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/overtime-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/overtime/ai-preferences/overtime-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/overtime-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/overtime/data-license/overtime-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/overtime-data-license.yml
 created: '2026-07-17'
 description: Overtime is a sports media and entertainment company building disruptive, digital-first sports leagues and intellectual property aimed at the next generation of fans and athletes. It operates branded leagues including Overtime Elite (OTE) basketball, OT7 seven-on-seven football, and OT Select women's basketball, and reaches nearly 100 million followers across social platforms. Backed by a16z, Overtime generates revenue through sponsorships, merchandise, media rights, and brand partnerships, reimagining how Gen Z engages with sports through content-first entertainment.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/overtime.png
@@ -72,13 +101,24 @@ network: true
 overview: 'Overtime is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sports, Media, Entertainment, and Sports League.
 
 
-  Overtime''s developer surface includes support and 4 more developer resources.'
-random_paper: 11
+  Overtime''s developer surface includes support and 9 more developer resources.'
+random_paper: 17
 score:
-  band: minimal
-  composite: 9.8
+  band: emerging
+  composite: 11.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.78
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,21 +126,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 9.8
+  previous_composite: 11.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

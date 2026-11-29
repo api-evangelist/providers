@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,26 +42,29 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Kairossignal Com Agentic Access
-  operation_count: 26
+  name: kairossignal-com Agentic Access
+  operation_count: 27
   slug: kairossignal-com-agentic-access
-  summary_line: 26 operations · 3 acting
+  summary_line: 27 operations · 3 acting
 api_count: 2
 apis:
 - baseURL: https://kairossignal.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Brief API from kairossignal-com — 1 operation(s) for brief.
   name: kairossignal-com Brief API
   slug: kairossignal-com-brief-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Credits API from kairossignal-com — 6 operation(s) for credits.
   name: kairossignal-com Credits API
   slug: kairossignal-com-credits-api
@@ -79,31 +85,37 @@ apis:
   slug: kairossignal-com-mcp-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Network API from kairossignal-com — 1 operation(s) for network.
   name: kairossignal-com Network API
   slug: kairossignal-com-network-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Networks API from kairossignal-com — 1 operation(s) for networks.
   name: kairossignal-com Networks API
   slug: kairossignal-com-networks-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Provenance API from kairossignal-com — 1 operation(s) for provenance.
   name: kairossignal-com Provenance API
   slug: kairossignal-com-provenance-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Revenue API from kairossignal-com — 1 operation(s) for revenue.
   name: kairossignal-com Revenue API
   slug: kairossignal-com-revenue-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Supply API from kairossignal-com — 1 operation(s) for supply.
   name: kairossignal-com Supply API
   slug: kairossignal-com-supply-api
 - baseURL: https://kairossignal.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Try API from kairossignal-com — 1 operation(s) for try.
   name: kairossignal-com Try API
   slug: kairossignal-com-try-api
@@ -112,7 +124,7 @@ apis:
   description: The x402 API from kairossignal-com — 11 operation(s) for x402.
   name: kairossignal-com X402 API
   slug: kairossignal-com-x402-api
-artifact_total: 38
+artifact_total: 39
 common:
 - group: agent
   href: https://artifacts.apis.io/kairossignal-com/agentic-access/kairossignal-com-agentic-access.yml
@@ -287,8 +299,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://kairossignal.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/kairossignal-com/terms/kairossignal-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kairossignal-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kairossignal-com/privacy/kairossignal-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kairossignal-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kairossignal-com/eligibility/kairossignal-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kairossignal-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kairossignal-com/data-license/kairossignal-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kairossignal-com-data-license.yml
 created: '2026-10-30'
 description: Live supply, revenue and first-party telemetry across 440+ symbols (310+ networks + 129 Bittensor subnets, 285+ first-party), from a 731-entry catalog. Every value carries a source + verify_url and each daily batch is Bitcoin-anchored.
+finops:
+- has_sources: true
+  method: derived
+  name: kairossignal-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: kairossignal-com-finops
+  template: true
 image: https://kairossignal.com/kairos_logo.png
 json_schemas:
 - name: MarketData
@@ -320,21 +360,21 @@ modified: '2026-10-30'
 name: kairossignal-com
 nav: Providers
 network: true
-overview: 'kairossignal-com publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brief API, Credits API, Export API, and 9 more. Tagged areas include Company, DePIN, Data API, Cryptocurrency, and Telemetry.
+overview: 'kairossignal-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Brief API, Credits API, Export API, and 9 more. Tagged areas include Company, DePIN, Data API, Cryptocurrency, and Telemetry.
 
 
   The kairossignal-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  kairossignal-com''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, engineering blog, pricing, and 30 more developer resources.'
+  kairossignal-com''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, engineering blog, pricing, and 34 more developer resources.'
 plans:
-- name: Kairossignal Com Plans Pricing
+- name: kairossignal-com Plans Pricing
   plan_count: 5
   slug: kairossignal-com-plans-pricing
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Kairossignal Com Rate Limits
+  name: kairossignal-com Rate Limits
   slug: kairossignal-com-rate-limits
 rules:
 - authorship: generated
@@ -350,35 +390,52 @@ rules:
     warn: 1
   slug: kairossignal-com-rules
 scopes:
-- name: Kairossignal Com Scopes
+- name: kairossignal-com Scopes
   scope_count: 0
   slug: kairossignal-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 50.7
+  band: strong
+  composite: 61.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.32
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 86.8
+    artifact_dirs: 45
+    catalog_earned: 83.2
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 31.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 58.7
-    developer_ergonomics: 33.8
-    discoverability: 75.8
-    operational_transparency: 44.7
+    contract_quality: 61.5
+    developer_ergonomics: 49.3
+    discoverability: 86.7
+    operational_transparency: 52.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.7
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -394,25 +451,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/kairossignal-com/kairossignal-com-2026-11-03T134305.png
 security:
 - kind: authentication
-  name: Kairossignal Com Authentication
+  name: kairossignal-com Authentication
   slug: kairossignal-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Kairossignal Com Domain Security
+  name: kairossignal-com Domain Security
   slug: kairossignal-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Kairossignal Com Vulnerability Disclosure
+  name: kairossignal-com Vulnerability Disclosure
   slug: kairossignal-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 11

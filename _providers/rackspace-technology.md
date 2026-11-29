@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 27
+- acting_count: 26
   human_in_the_loop: 2
   name: Rackspace Technology Agentic Access
   operation_count: 77
   slug: rackspace-technology-agentic-access
-  summary_line: 77 operations · 27 acting · 2 human-in-the-loop
+  summary_line: 77 operations · 26 acting · 2 human-in-the-loop
 api_count: 26
 apis:
 - description: The Rackspace Ticketing API (v2.0) lets customers and partners create, read, and manage support tickets programmatically.
@@ -154,6 +158,7 @@ apis:
   slug: rackspace-technology-users-api
 - baseURL: https://identity.api.rackspacecloud.com
   baseurl_source: spec
+  conformant_ops: 2
   description: Service version metadata.
   name: Rackspace Technology Versions API
   slug: rackspace-technology-versions-api
@@ -167,7 +172,7 @@ apis:
   description: Reverse DNS (PTR) record operations.
   name: Rackspace Technology Reverse DNS API
   slug: rackspace-technology-reverse-dns-api
-artifact_total: 69
+artifact_total: 93
 collections:
 - collection_type: open
   name: Rackspace Cloud DNS Contacts API
@@ -452,6 +457,78 @@ json_schemas:
 - name: Offering
   property_count: 8
   slug: rackspace-offer-offering
+- name: CommitGridList
+  property_count: 1
+  slug: rackspace-technology-commit-grid-list
+- name: CommitGrid
+  property_count: 4
+  slug: rackspace-technology-commit-grid
+- name: ContactList
+  property_count: 1
+  slug: rackspace-technology-contact-list
+- name: Contact
+  property_count: 7
+  slug: rackspace-technology-contact
+- name: Currency
+  property_count: 3
+  slug: rackspace-technology-currency
+- name: DiscountCalculationRequest
+  property_count: 5
+  slug: rackspace-technology-discount-calculation-request
+- name: DiscountCalculationResponse
+  property_count: 6
+  slug: rackspace-technology-discount-calculation-response
+- name: Limit
+  property_count: 7
+  slug: rackspace-technology-limit
+- name: LimitTypes
+  property_count: 1
+  slug: rackspace-technology-limit-types
+- name: Limits
+  property_count: 2
+  slug: rackspace-technology-limits
+- name: MetadataDetails
+  property_count: 7
+  slug: rackspace-technology-metadata-details
+- name: MetadataList
+  property_count: 1
+  slug: rackspace-technology-metadata-list
+- name: Metadata
+  property_count: 3
+  slug: rackspace-technology-metadata
+- name: MobilePhone
+  property_count: 3
+  slug: rackspace-technology-mobile-phone
+- name: ProductList
+  property_count: 2
+  slug: rackspace-technology-product-list
+- name: Product
+  property_count: 10
+  slug: rackspace-technology-product
+- name: RoleList
+  property_count: 1
+  slug: rackspace-technology-role-list
+- name: Role
+  property_count: 5
+  slug: rackspace-technology-role
+- name: TenantList
+  property_count: 1
+  slug: rackspace-technology-tenant-list
+- name: Tenant
+  property_count: 4
+  slug: rackspace-technology-tenant
+- name: Version
+  property_count: 4
+  slug: rackspace-technology-version
+- name: Versions
+  property_count: 1
+  slug: rackspace-technology-versions
+- name: VolumeGridList
+  property_count: 1
+  slug: rackspace-technology-volume-grid-list
+- name: VolumeGrid
+  property_count: 4
+  slug: rackspace-technology-volume-grid
 json_structures:
 - name: Rackspace Cloud Dns Domain Structure
   property_count: 0
@@ -480,7 +557,7 @@ plans:
 - name: Rackspace Technology Plans Pricing
   plan_count: 1
   slug: rackspace-technology-plans-pricing
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Rackspace Technology Rate Limits
@@ -511,7 +588,24 @@ rules:
   slug: rackspace-technology-rules
 score:
   band: thin
-  composite: 35.6
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.2
   coverage:
     artifact_dirs: 25
     catalog_earned: 62.0
@@ -519,15 +613,15 @@ score:
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 27.3
-    contract_quality: 31.1
+    contract_quality: 35.4
     developer_ergonomics: 59.5
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 35.1
+    operational_transparency: 19.0
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
     contracts:
@@ -541,8 +635,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

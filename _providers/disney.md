@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Disney Agentic Access
+  name: Disney API Agentic Access
   operation_count: 4
   slug: disney-agentic-access
   summary_line: 4 operations
@@ -51,11 +55,13 @@ apis:
   slug: disney-api-graphql
 - baseURL: https://api.disneyapi.dev
   baseurl_source: declared
+  conformant_ops: 3
   description: Endpoints that list, retrieve, and filter Disney characters.
   name: Disney API Characters API
   slug: disney-characters-api
 - baseURL: https://api.disneyapi.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: Service discovery endpoint that enumerates available REST routes.
   name: Disney API Index API
   slug: disney-index-api
@@ -208,13 +214,13 @@ created: '2026-05-29'
 description: Community-maintained RESTful and GraphQL API exposing a database of 9,820+ Disney characters and the films, short films, TV shows, video games, and park attractions they appear in. The project (BSD-3-Clause) is developed in the open by Manu Castrillon at https://github.com/ManuCastrillonM/disney-api and documented at https://disneyapi.dev. The REST surface is unauthenticated and read-only. Disney and Disney characters are trademarks of The Walt Disney Company; this project is community fan-content and is not affiliated with or endorsed by Disney.
 examples:
 - key_count: 11
-  name: Disney Character Example
+  name: Disney API Character Example
   slug: disney-character-example
 - key_count: 2
-  name: Disney Character Page Example
+  name: Disney API Character Page Example
   slug: disney-character-page-example
 - key_count: 3
-  name: Disney Service Index Example
+  name: Disney API Service Index Example
   slug: disney-service-index-example
 graphqls:
 - description: 'GraphQL Disney character API hosted at /graphql. Single root field `characters(page, pageSize, filter)` returns a `CharacterPage` with `items` and `paginationInfo`. The `CharacterFilterInput` accepts '
@@ -235,16 +241,16 @@ json_schemas:
   property_count: 3
   slug: disney-service-index
 json_structures:
-- name: Disney Character Page Structure
+- name: Disney API Character Page Structure
   property_count: 2
   slug: disney-character-page-structure
-- name: Disney Character Structure
+- name: Disney API Character Structure
   property_count: 13
   slug: disney-character-structure
-- name: Disney Page Info Structure
+- name: Disney API Page Info Structure
   property_count: 4
   slug: disney-page-info-structure
-- name: Disney Service Index Structure
+- name: Disney API Service Index Structure
   property_count: 3
   slug: disney-service-index-structure
 jsonld:
@@ -264,10 +270,10 @@ overview: 'Disney API is listed with 3 APIs on the [APIs.io](https://apis.io/) n
 
 
   Disney API''s developer surface includes documentation, signup flow, code examples, and 26 more developer resources.'
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 3
-  name: Disney Rate Limits
+  name: Disney API Rate Limits
   slug: disney-rate-limits
 rules:
 - authorship: generated
@@ -295,9 +301,25 @@ rules:
   slug: disney-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 1.25
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    base: 27.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.11
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
@@ -305,16 +327,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 27.3
-    contract_quality: 23.6
+    contract_quality: 27.1
     developer_ergonomics: 28.6
-    discoverability: 78.6
-    operational_transparency: 21.1
+    discoverability: 71.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 29.6
+  previous_composite: 28.1
   provenance:
     agentic_access: derived
     contracts:
@@ -327,9 +349,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -338,7 +360,7 @@ score:
 screenshot: https://apis.io/screenshots/disney/disney-2026-06-20T180046.png
 security:
 - kind: domain-security
-  name: Disney Domain Security
+  name: Disney API Domain Security
   slug: disney-domain-security
   summary_line: TLSv1.3 · DNSSEC
 slug: disney

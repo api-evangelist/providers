@@ -1,0 +1,166 @@
+---
+access_model:
+  confidence: low
+  label: Open access
+  onboarding: open
+  pricing: unknown
+  public: true
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/usernameinspector-com/llms/usernameinspector-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/usernameinspector-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/usernameinspector-com/hosts/usernameinspector-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/usernameinspector-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/usernameinspector-com/vendors/usernameinspector-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/usernameinspector-com-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/usernameinspector-com/security/usernameinspector-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/usernameinspector-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://usernameinspector.com/
+- group: company
+  title: ''
+  type: Blog
+  url: https://usernameinspector.com/blog/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://usernameinspector.com/terms/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://usernameinspector.com/privacy/
+- group: operate
+  title: ''
+  type: Support
+  url: https://usernameinspector.com/faq/
+coverage:
+  checked: '2026-11-27'
+  detail: No public API documentation or machine‑readable contract was found; the /api endpoint returns 404.
+  evidence:
+  - status: 404
+    url: https://usernameinspector.com/api
+  reason: no-developer-program
+  state: none
+created: '2026-11-27'
+description: Username Inspector provides a free, privacy‑focused web tool that checks the availability of usernames across more than a dozen online selling platforms such as eBay, Poshmark, Depop, Etsy, Grailed, Vinted, Mercari, Whatnot, Bonanza, Ruby Lane, and Chairish. Users can perform bulk checks, receive live results where platforms allow automated lookups, and get direct profile links for each platform. The service requires no registration, stores no personal data, and runs entirely in the browser or via a stateless server function, making it ideal for resellers and brand owners seeking consistent usernames across marketplaces.
+image: https://usernameinspector.com/og-image.png
+layout: provider
+modified: '2026-11-27'
+name: Username Inspector
+nav: Providers
+network: true
+overview: 'Username Inspector is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include username availability, selling platforms, Reseller Tools, bulk checking, and Marketplace.
+
+
+  Username Inspector''s developer surface includes engineering blog, support, and 7 more developer resources.'
+random_paper: 1
+score:
+  band: minimal
+  composite: 9.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 10.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.26
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 7.1
+    discoverability: 55.4
+    operational_transparency: 0.0
+  previous_composite: 9.3
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Username Inspector Domain Security
+  slug: usernameinspector-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: usernameinspector-com
+tags:
+- username availability
+- selling platforms
+- Reseller Tools
+- bulk checking
+- Marketplace
+website: https://usernameinspector.com/
+---

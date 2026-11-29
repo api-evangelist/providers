@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -113,10 +117,21 @@ press:
 - date: ''
   title: Buy Top AI Data Center Stock EME and Hold
   url: https://finance.yahoo.com/news/buy-top-ai-data-center-120000615.html
-random_paper: 6
+random_paper: 14
 score:
   band: minimal
-  composite: 6.4
+  composite: 5.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.98
+      facet: regulatory
+      mean: 13.2
+      score: 0.0
+      weight: 0.15
+    base: 7.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.63
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -137,15 +152,16 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 6.4
+  previous_composite: 5.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -154,7 +170,7 @@ score:
 screenshot: https://apis.io/screenshots/emcor/emcor-2026-06-20T180633.png
 security:
 - kind: domain-security
-  name: Emcor Domain Security
+  name: EMCOR Group Domain Security
   slug: emcor-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: emcor

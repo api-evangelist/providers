@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -18,38 +19,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 14
+- acting_count: 23
   human_in_the_loop: 0
-  name: Amazon Iam Access Analyzer Agentic Access
-  operation_count: 28
+  name: Amazon IAM Access Analyzer Agentic Access
+  operation_count: 44
   slug: amazon-iam-access-analyzer-agentic-access
-  summary_line: 28 operations · 14 acting
-api_count: 1
+  summary_line: 44 operations · 23 acting
+api_count: 9
 apis:
 - baseURL: https://access-analyzer.amazonaws.com
   baseurl_source: declared
@@ -96,7 +101,7 @@ apis:
   description: The Iam Access Analyzer Operations API from Amazon IAM Access Analyzer — 5 operation(s) for iam access analyzer operations.
   name: Amazon IAM Access Analyzer Iam Access Analyzer Operations API
   slug: amazon-iam-access-analyzer-operations-api
-artifact_total: 489
+artifact_total: 534
 collections:
 - collection_type: postman
   name: Access Analyzer Access Preview#analyzerArn API
@@ -153,6 +158,121 @@ collections:
   name: Access Analyzer Access Preview#analyzerArn Tags API
   slug: open-amazon-iam-access-analyzer-tags-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/rules/amazon-iam-access-analyzer-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iam-access-analyzer-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/rules/amazon-iam-access-analyzer-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iam-access-analyzer-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/rules/amazon-iam-access-analyzer-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iam-access-analyzer-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/vocabulary/amazon-iam-access-analyzer-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-iam-access-analyzer-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/data-model/amazon-iam-access-analyzer-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-iam-access-analyzer-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/cli/amazon-iam-access-analyzer-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-iam-access-analyzer-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/conventions/amazon-iam-access-analyzer-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-iam-access-analyzer-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/conventions/amazon-iam-access-analyzer-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-iam-access-analyzer-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/lifecycle/amazon-iam-access-analyzer-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-iam-access-analyzer-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/errors/amazon-iam-access-analyzer-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-iam-access-analyzer-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/conformance/amazon-iam-access-analyzer-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-iam-access-analyzer-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/llms/amazon-iam-access-analyzer-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-iam-access-analyzer-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/well-known/amazon-iam-access-analyzer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-iam-access-analyzer-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/well-known/amazon-iam-access-analyzer-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-iam-access-analyzer-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/hosts/amazon-iam-access-analyzer-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-iam-access-analyzer-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/vendors/amazon-iam-access-analyzer-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-iam-access-analyzer-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/packages/amazon-iam-access-analyzer-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-iam-access-analyzer-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/packages/amazon-iam-access-analyzer-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-iam-access-analyzer-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: docs
+  title: ''
+  type: APIReference
+  url: http://docs.aws.amazon.com/cli/latest/reference/sts/index.html
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: commercial
   href: https://artifacts.apis.io/amazon-iam-access-analyzer/plans/amazon-iam-access-analyzer-plans-pricing.yml
   title: ''
@@ -269,6 +389,26 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-iam-access-analyzer-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/terms/amazon-iam-access-analyzer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-iam-access-analyzer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/privacy/amazon-iam-access-analyzer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-iam-access-analyzer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/compliance/amazon-iam-access-analyzer-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-iam-access-analyzer-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iam-access-analyzer/eligibility/amazon-iam-access-analyzer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-iam-access-analyzer-eligibility.yml
 created: '2026-03-16'
 description: AWS IAM Access Analyzer helps you set, verify, and refine your IAM policies by providing a suite of capabilities including findings for external, internal, and unused access, basic and custom policy checks for validating policies, and policy generation to generate fine-grained policies. It uses automated reasoning to identify resources shared with external entities and helps implement least privilege access across your AWS environment.
 examples:
@@ -635,13 +775,139 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Amazon Iam Access Analyzer Finops
+  name: Amazon IAM Access Analyzer Finops
   primary_unit: request
   service_category: API
   slug: amazon-iam-access-analyzer-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-iam-access-analyzer.png
 json_schemas:
+- name: ApplyArchiveRuleRequest
+  property_count: 3
+  slug: amazon-iam-access-analyzer-apply-archive-rule-request
+- name: CheckAccessNotGrantedRequest
+  property_count: 3
+  slug: amazon-iam-access-analyzer-check-access-not-granted-request
+- name: CheckNoNewAccessRequest
+  property_count: 3
+  slug: amazon-iam-access-analyzer-check-no-new-access-request
+- name: CheckNoPublicAccessResponse
+  property_count: 3
+  slug: amazon-iam-access-analyzer-check-no-public-access-response
+- name: CreateAccessPreviewRequest
+  property_count: 3
+  slug: amazon-iam-access-analyzer-create-access-preview-request
+- name: CreateAnalyzerRequest
+  property_count: 6
+  slug: amazon-iam-access-analyzer-create-analyzer-request
+- name: CreateArchiveRuleRequest
+  property_count: 4
+  slug: amazon-iam-access-analyzer-create-archive-rule-request
+- name: CreateServiceLinkedAnalyzerRequest
+  property_count: 4
+  slug: amazon-iam-access-analyzer-create-service-linked-analyzer-request
+- name: DeleteArchiveRuleRequest
+  property_count: 3
+  slug: amazon-iam-access-analyzer-delete-archive-rule-request
+- name: GetAccessPreviewRequest
+  property_count: 2
+  slug: amazon-iam-access-analyzer-get-access-preview-request
+- name: GetAnalyzedResourceRequest
+  property_count: 2
+  slug: amazon-iam-access-analyzer-get-analyzed-resource-request
+- name: GetAnalyzedResourceResponse
+  property_count: 1
+  slug: amazon-iam-access-analyzer-get-analyzed-resource-response
+- name: GetFindingRecommendationRequest
+  property_count: 4
+  slug: amazon-iam-access-analyzer-get-finding-recommendation-request
+- name: GetFindingRecommendationResponse
+  property_count: 8
+  slug: amazon-iam-access-analyzer-get-finding-recommendation-response
+- name: GetFindingRequest
+  property_count: 2
+  slug: amazon-iam-access-analyzer-get-finding-request
+- name: GetFindingResponse
+  property_count: 1
+  slug: amazon-iam-access-analyzer-get-finding-response
+- name: GetFindingV2Request
+  property_count: 4
+  slug: amazon-iam-access-analyzer-get-finding-v2-request
+- name: GetFindingV2Response
+  property_count: 12
+  slug: amazon-iam-access-analyzer-get-finding-v2-response
+- name: GetFindingsStatisticsResponse
+  property_count: 2
+  slug: amazon-iam-access-analyzer-get-findings-statistics-response
+- name: GetGeneratedPolicyRequest
+  property_count: 3
+  slug: amazon-iam-access-analyzer-get-generated-policy-request
+- name: ListAccessPreviewFindingsRequest
+  property_count: 5
+  slug: amazon-iam-access-analyzer-list-access-preview-findings-request
+- name: ListAccessPreviewFindingsResponse
+  property_count: 2
+  slug: amazon-iam-access-analyzer-list-access-preview-findings-response
+- name: ListAccessPreviewsRequest
+  property_count: 3
+  slug: amazon-iam-access-analyzer-list-access-previews-request
+- name: ListAccessPreviewsResponse
+  property_count: 2
+  slug: amazon-iam-access-analyzer-list-access-previews-response
+- name: ListAnalyzedResourcesRequest
+  property_count: 4
+  slug: amazon-iam-access-analyzer-list-analyzed-resources-request
+- name: ListAnalyzedResourcesResponse
+  property_count: 2
+  slug: amazon-iam-access-analyzer-list-analyzed-resources-response
+- name: ListArchiveRulesRequest
+  property_count: 3
+  slug: amazon-iam-access-analyzer-list-archive-rules-request
+- name: ListArchiveRulesResponse
+  property_count: 2
+  slug: amazon-iam-access-analyzer-list-archive-rules-response
+- name: ListFindingsRequest
+  property_count: 5
+  slug: amazon-iam-access-analyzer-list-findings-request
+- name: ListFindingsResponse
+  property_count: 2
+  slug: amazon-iam-access-analyzer-list-findings-response
+- name: ListFindingsV2Request
+  property_count: 5
+  slug: amazon-iam-access-analyzer-list-findings-v2-request
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-iam-access-analyzer-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-iam-access-analyzer-list-tags-for-resource-response
+- name: StartPolicyGenerationRequest
+  property_count: 3
+  slug: amazon-iam-access-analyzer-start-policy-generation-request
+- name: StartResourceScanRequest
+  property_count: 3
+  slug: amazon-iam-access-analyzer-start-resource-scan-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-iam-access-analyzer-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-iam-access-analyzer-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-iam-access-analyzer-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-iam-access-analyzer-untag-resource-response
+- name: UpdateArchiveRuleRequest
+  property_count: 4
+  slug: amazon-iam-access-analyzer-update-archive-rule-request
+- name: UpdateFindingsRequest
+  property_count: 5
+  slug: amazon-iam-access-analyzer-update-findings-request
+- name: ValidatePolicyRequest
+  property_count: 6
+  slug: amazon-iam-access-analyzer-validate-policy-request
 - name: AccessPreviewFinding
   property_count: 15
   slug: iam-access-analyzer-access-preview-finding
@@ -1625,21 +1891,21 @@ modified: '2026-09-16'
 name: Amazon IAM Access Analyzer
 nav: Providers
 network: true
-overview: 'Amazon IAM Access Analyzer publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Preview API, Analyzed Resource API, and 7 more. Tagged areas include Access Control, Amazon Web Services, Compliance, Identity and Access Management, and Policy Management.
+overview: 'Amazon IAM Access Analyzer is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Access Preview API, Analyzed Resource API, and 7 more. Tagged areas include Access Control, Amazon Web Services, Compliance, Identity and Access Management, and Policy Management.
 
 
-  The Amazon IAM Access Analyzer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon IAM Access Analyzer catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon IAM Access Analyzer''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 19 more developer resources.'
+  Amazon IAM Access Analyzer''s developer surface includes CLI, API reference, getting-started guide, authentication, developer portal, documentation, support, and 47 more developer resources.'
 plans:
-- name: Amazon Iam Access Analyzer Plans Pricing
+- name: Amazon IAM Access Analyzer Plans Pricing
   plan_count: 3
   slug: amazon-iam-access-analyzer-plans-pricing
-random_paper: 20
+random_paper: 14
 rate_limits:
-- limit_count: 5
-  name: Amazon Iam Access Analyzer Rate Limits
+- limit_count: 3
+  name: Amazon IAM Access Analyzer Rate Limits
   slug: amazon-iam-access-analyzer-rate-limits
 rules:
 - authorship: generated
@@ -1654,6 +1920,18 @@ rules:
     warn: 3
   slug: amazon-iam-access-analyzer-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon IAM Access Analyzer API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-iam-access-analyzer-rules
+- authorship: generated
   effective_rule_count: 70
   extends:
   - spectral:oas
@@ -1666,39 +1944,59 @@ rules:
     warn: 15
   slug: amazon-iam-access-analyzer-spectral-rules
 score:
-  band: developing
-  composite: 54.1
+  band: exemplar
+  composite: 73.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.26
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 63.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.0
+    artifact_dirs: 44
+    catalog_earned: 84.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
-    contract_governance: 27.3
-    contract_quality: 58.7
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 54.4
+    access_clarity: 70.2
+    contract_governance: 31.8
+    contract_quality: 81.0
+    developer_ergonomics: 81.5
+    discoverability: 91.1
+    operational_transparency: 57.1
+  previous_composite: 73.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 11.1
-      total: 9
+      marker_coverage: 90.0
+      total: 10
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1706,21 +2004,27 @@ score:
 screenshot: https://apis.io/screenshots/amazon-iam-access-analyzer/amazon-iam-access-analyzer-2026-06-20T171702.png
 security:
 - kind: authentication
-  name: Amazon Iam Access Analyzer Authentication
+  name: Amazon IAM Access Analyzer Authentication
   slug: amazon-iam-access-analyzer-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Iam Access Analyzer Domain Security
+  name: Amazon IAM Access Analyzer Domain Security
   slug: amazon-iam-access-analyzer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Iam Access Analyzer Vulnerability Disclosure
+  name: Amazon IAM Access Analyzer Vulnerability Disclosure
   slug: amazon-iam-access-analyzer-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Iam Access Analyzer Trust Center
+  name: Amazon IAM Access Analyzer Trust Center
   slug: amazon-iam-access-analyzer-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: triage-access-findings
+  slug: amazon-iam-access-analyzer-triage-findings
+- name: validate-iam-policy
+  slug: amazon-iam-access-analyzer-validate-policy
 slug: amazon-iam-access-analyzer
 tags:
 - Access Control

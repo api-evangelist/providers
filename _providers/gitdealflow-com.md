@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-06'
+  score: 44.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Gitdealflow Com Agentic Access
+  name: GitDealFlow Agentic Access
   operation_count: 37
   slug: gitdealflow-com-agentic-access
   summary_line: 37 operations · 1 acting
@@ -62,6 +66,7 @@ apis:
   slug: gitdealflow-nlweb-endpoint
 - baseURL: https://signals.gitdealflow.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Agent / MCP discovery surfaces
   name: GitDealFlow Agents API
   phrasing_intents:
@@ -81,6 +86,7 @@ apis:
   slug: gitdealflow-com-agents-api
 - baseURL: https://signals.gitdealflow.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Citation-ready Q&A retrieval
   name: GitDealFlow Answer API
   phrasing_intents:
@@ -122,6 +128,7 @@ apis:
   slug: gitdealflow-com-badges-api
 - baseURL: https://signals.gitdealflow.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The brand API from GitDealFlow — 1 operation(s) for brand.
   name: GitDealFlow Brand API
   phrasing_intents:
@@ -132,6 +139,7 @@ apis:
   slug: gitdealflow-com-brand-api
 - baseURL: https://signals.gitdealflow.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The business-model API from GitDealFlow — 1 operation(s) for business-model.
   name: GitDealFlow Business Model API
   phrasing_intents:
@@ -152,6 +160,7 @@ apis:
   slug: gitdealflow-com-citation-api
 - baseURL: https://signals.gitdealflow.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The community API from GitDealFlow — 1 operation(s) for community.
   name: GitDealFlow Community API
   phrasing_intents:
@@ -184,6 +193,7 @@ apis:
   slug: gitdealflow-com-deep-signal-api
 - baseURL: https://signals.gitdealflow.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Controlled-vocabulary term definitions
   name: GitDealFlow Glossary API
   phrasing_intents:
@@ -204,6 +214,7 @@ apis:
   slug: gitdealflow-com-markets-api
 - baseURL: https://signals.gitdealflow.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Pricing, changelog, dataset
   name: GitDealFlow Meta API
   phrasing_intents:
@@ -220,6 +231,7 @@ apis:
   slug: gitdealflow-com-meta-api
 - baseURL: https://signals.gitdealflow.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Reproducible signal-computation methodology
   name: GitDealFlow Methodology API
   phrasing_intents:
@@ -253,6 +265,7 @@ apis:
   slug: gitdealflow-com-search-api
 - baseURL: https://signals.gitdealflow.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Startup engineering acceleration data
   name: GitDealFlow Signals API
   phrasing_intents:
@@ -278,6 +291,11 @@ apis:
   slug: gitdealflow-com-signals-api
 artifact_total: 31
 common:
+- group: other
+  href: https://artifacts.apis.io/gitdealflow-com/capabilities/gitdealflow-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gitdealflow-com-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/gitdealflow-com/overlays/gitdealflow-com-signals-overlay.yaml
   title: ''
@@ -477,12 +495,37 @@ common:
   title: ''
   type: ExitAssistance
   url: well-known/gitdealflow-com-compliance.json
+- group: commercial
+  href: https://artifacts.apis.io/gitdealflow-com/terms/gitdealflow-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gitdealflow-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gitdealflow-com/privacy/gitdealflow-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gitdealflow-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gitdealflow-com/eligibility/gitdealflow-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gitdealflow-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gitdealflow-com/ai-preferences/gitdealflow-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gitdealflow-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gitdealflow-com/data-license/gitdealflow-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gitdealflow-com-data-license.yml
 created: '2026-09-19'
 description: GitDealFlow (also published as VC Deal Flow Signal) is a deal-flow signal tool for angel, scout and seed investors that reads public GitHub engineering activity across 400+ venture-backed startup organizations in 15 sectors and ranks the ones accelerating, historically 3-6 weeks before a fundraise announcement. The data is published free under CC BY 4.0 through a no-auth REST API described by an OpenAPI 3.1 document, a hosted MCP server (Streamable HTTP plus an npm stdio package), an A2A JSON-RPC agent with a published agent card, an NLWeb endpoint, JSON/CSV/ NDJSON bulk exports and an RSS feed, with one paid deep-signal endpoint metered by credit-pack key or x402 USDC micropayments. Operated pseudonymously from Cyprus by "The Data Nerd"; methodology published on SSRN.
 finops:
 - has_sources: true
   method: derived
-  name: Gitdealflow Com Finops
+  name: GitDealFlow Finops
   primary_unit: get_deep_signal call
   service_category: ''
   slug: gitdealflow-com-finops
@@ -497,24 +540,24 @@ modified: '2026-09-19'
 name: GitDealFlow
 nav: Providers
 network: true
-overview: 'GitDealFlow publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Answer API, Badges API, and 15 more. Tagged areas include Venture Capital, Deal Flow, Startups, GitHub, and Alternative Data.
+overview: 'GitDealFlow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Agents API, Answer API, Badges API, and 15 more. Tagged areas include Venture Capital, Deal Flow, Startups, GitHub, and Alternative Data.
 
 
   The GitDealFlow catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GitDealFlow''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 36 more developer resources.'
+  GitDealFlow''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 42 more developer resources.'
 plans:
-- name: Gitdealflow Com Plans Pricing
+- name: GitDealFlow Plans Pricing
   plan_count: 14
   slug: gitdealflow-com-plans-pricing
-- name: Gitdealflow Com Price Estimates
+- name: GitDealFlow Price Estimates
   plan_count: 0
   slug: gitdealflow-com-price-estimates
-random_paper: 22
+random_paper: 0
 rate_limits:
 - limit_count: 4
-  name: Gitdealflow Com Rate Limits
+  name: GitDealFlow Rate Limits
   slug: gitdealflow-com-rate-limits
 rules:
 - authorship: generated
@@ -530,29 +573,46 @@ rules:
     warn: 1
   slug: gitdealflow-com-rules
 scopes:
-- name: Gitdealflow Com Scopes
+- name: GitDealFlow Scopes
   scope_count: 1
   slug: gitdealflow-com-scopes
   summary_line: 1 scope
 score:
-  band: strong
-  composite: 60.2
+  band: exemplar
+  composite: 73.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.7
+      facet: regulatory
+      mean: 15.1
+      score: 59.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.81
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.2
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 52.2
-    developer_ergonomics: 51.2
+    contract_quality: 59.0
+    developer_ergonomics: 76.2
     discoverability: 75.0
-    operational_transparency: 60.5
-  previous_composite: 71.4
+    operational_transparency: 76.2
+  previous_composite: 73.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -568,25 +628,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 55.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 59.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/gitdealflow-com/gitdealflow-com-2026-10-11T104918.png
 security:
 - kind: authentication
-  name: Gitdealflow Com Authentication
+  name: GitDealFlow Authentication
   slug: gitdealflow-com-authentication
   summary_line: none/http-bearer/x402-payment/oauth2-client-credentials · 4 schemes
 - kind: domain-security
-  name: Gitdealflow Com Domain Security
+  name: GitDealFlow Domain Security
   slug: gitdealflow-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Gitdealflow Com Vulnerability Disclosure
+  name: GitDealFlow Vulnerability Disclosure
   slug: gitdealflow-com-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 2

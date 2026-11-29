@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Open Trivia Agentic Access
+  name: Open Trivia Database Agentic Access
   operation_count: 5
   slug: open-trivia-agentic-access
   summary_line: 5 operations
@@ -48,21 +52,25 @@ api_count: 4
 apis:
 - baseURL: https://opentdb.com
   baseurl_source: spec
+  conformant_ops: 2
   description: Operations for discovering trivia category metadata and counts.
   name: Open Trivia Database Categories API
   slug: open-trivia-categories-api
 - baseURL: https://opentdb.com
   baseurl_source: spec
+  conformant_ops: 1
   description: Operations for retrieving trivia questions from the database.
   name: Open Trivia Database Questions API
   slug: open-trivia-questions-api
 - baseURL: https://opentdb.com
   baseurl_source: spec
+  conformant_ops: 1
   description: Operations for inspecting overall database statistics.
   name: Open Trivia Database Statistics API
   slug: open-trivia-statistics-api
 - baseURL: https://opentdb.com
   baseurl_source: spec
+  conformant_ops: 1
   description: Operations for managing session tokens that prevent duplicate questions.
   name: Open Trivia Database Tokens API
   slug: open-trivia-tokens-api
@@ -175,31 +183,31 @@ created: '2026-05-28'
 description: 'The Open Trivia Database (OpenTDB) is a free, user-contributed trivia question database operated by Pixeltail Games LLC. It offers a JSON REST API for retrieving thousands of community-verified trivia questions across 24 categories and three difficulty levels, with optional session tokens to prevent duplicate questions. The service is licensed Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), is free at the point of use, and enforces a single throttling rule: one request per IP every five seconds.'
 examples:
 - key_count: 2
-  name: Open Trivia Category Count Response Example
+  name: Open Trivia Database Category Count Response Example
   slug: open-trivia-category-count-response-example
 - key_count: 2
-  name: Open Trivia Category Example
+  name: Open Trivia Database Category Example
   slug: open-trivia-category-example
 - key_count: 1
-  name: Open Trivia Category List Response Example
+  name: Open Trivia Database Category List Response Example
   slug: open-trivia-category-list-response-example
 - key_count: 4
-  name: Open Trivia Category Question Count Example
+  name: Open Trivia Database Category Question Count Example
   slug: open-trivia-category-question-count-example
 - key_count: 2
-  name: Open Trivia Global Count Response Example
+  name: Open Trivia Database Global Count Response Example
   slug: open-trivia-global-count-response-example
 - key_count: 4
-  name: Open Trivia Global Counts Example
+  name: Open Trivia Database Global Counts Example
   slug: open-trivia-global-counts-example
 - key_count: 6
-  name: Open Trivia Question Example
+  name: Open Trivia Database Question Example
   slug: open-trivia-question-example
 - key_count: 2
-  name: Open Trivia Question Response Example
+  name: Open Trivia Database Question Response Example
   slug: open-trivia-question-response-example
 - key_count: 3
-  name: Open Trivia Token Response Example
+  name: Open Trivia Database Token Response Example
   slug: open-trivia-token-response-example
 image: https://opentdb.com/images/logo-banner.png
 json_schemas:
@@ -231,31 +239,31 @@ json_schemas:
   property_count: 3
   slug: open-trivia-token-response
 json_structures:
-- name: Open Trivia Category Count Response Structure
+- name: Open Trivia Database Category Count Response Structure
   property_count: 2
   slug: open-trivia-category-count-response-structure
-- name: Open Trivia Category List Response Structure
+- name: Open Trivia Database Category List Response Structure
   property_count: 1
   slug: open-trivia-category-list-response-structure
-- name: Open Trivia Category Question Count Structure
+- name: Open Trivia Database Category Question Count Structure
   property_count: 4
   slug: open-trivia-category-question-count-structure
-- name: Open Trivia Category Structure
+- name: Open Trivia Database Category Structure
   property_count: 2
   slug: open-trivia-category-structure
-- name: Open Trivia Global Count Response Structure
+- name: Open Trivia Database Global Count Response Structure
   property_count: 2
   slug: open-trivia-global-count-response-structure
-- name: Open Trivia Global Counts Structure
+- name: Open Trivia Database Global Counts Structure
   property_count: 4
   slug: open-trivia-global-counts-structure
-- name: Open Trivia Question Response Structure
+- name: Open Trivia Database Question Response Structure
   property_count: 3
   slug: open-trivia-question-response-structure
-- name: Open Trivia Question Structure
+- name: Open Trivia Database Question Structure
   property_count: 6
   slug: open-trivia-question-structure
-- name: Open Trivia Token Response Structure
+- name: Open Trivia Database Token Response Structure
   property_count: 3
   slug: open-trivia-token-response-structure
 jsonld:
@@ -275,10 +283,10 @@ overview: 'Open Trivia Database is listed with 4 APIs on the [APIs.io](https://a
 
 
   Open Trivia Database''s developer surface includes documentation, support, tooling, code examples, and 17 more developer resources.'
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Open Trivia Rate Limits
+  name: Open Trivia Database Rate Limits
   slug: open-trivia-rate-limits
 rules:
 - authorship: generated
@@ -306,23 +314,34 @@ rules:
   slug: open-trivia-rules
 score:
   band: emerging
-  composite: 25.8
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 13.3
+      score: 4.9
+      weight: 0.15
+    base: 25.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.0
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 66.0
+    artifact_dirs: 14
+    catalog_earned: 62.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.0
+    catalog_gap: 52.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 27.3
-    contract_quality: 29.6
+    contract_quality: 31.0
     developer_ergonomics: 26.2
-    discoverability: 69.6
-    operational_transparency: 5.3
-  previous_composite: 25.8
+    discoverability: 62.5
+    operational_transparency: 4.8
+  previous_composite: 24.0
   provenance:
     agentic_access: derived
     contracts:
@@ -335,9 +354,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -346,7 +365,7 @@ score:
 screenshot: https://apis.io/screenshots/open-trivia/open-trivia-2026-06-20T190855.png
 security:
 - kind: domain-security
-  name: Open Trivia Domain Security
+  name: Open Trivia Database Domain Security
   slug: open-trivia-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: open-trivia

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -54,36 +58,104 @@ apis:
   baseurl_source: declared
   description: The Boxes API from Streak — 2 operation(s) for boxes.
   name: Streak Boxes API
+  phrasing_intents:
+  - id: listBoxesInPipeline
+    intent: List all boxes in a pipeline
+    question: What records are in a pipeline?
+  - id: createBoxInPipeline
+    intent: Create a box in a pipeline
+    question: How do I add a new record to a pipeline?
+  - id: getBox
+    intent: Get a single box
+    question: How do I look up one record by its key?
+  - id: updateBox
+    intent: Edit a box's properties
+    question: How do I change the properties of a record?
+  - id: deleteBox
+    intent: Delete a box
+    question: How do I remove a record from a pipeline?
+  phrasing_ops: 5
   slug: streak-boxes-api
 - baseURL: https://api.streak.com/api
   baseurl_source: declared
   description: The Fields API from Streak — 1 operation(s) for fields.
   name: Streak Fields API
+  phrasing_intents:
+  - id: listFields
+    intent: List a pipeline's custom fields
+    question: What custom fields are defined on a pipeline?
+  - id: createField
+    intent: Create a custom field on a pipeline
+    question: How do I add a new custom field to a pipeline?
+  phrasing_ops: 2
   slug: streak-fields-api
 - baseURL: https://api.streak.com/api
   baseurl_source: declared
   description: The Pipelines API from Streak — 2 operation(s) for pipelines.
   name: Streak Pipelines API
+  phrasing_intents:
+  - id: listPipelines
+    intent: List pipelines
+    question: Which pipelines do I have access to?
+  - id: createPipeline
+    intent: Create a pipeline
+    question: How do I create a new pipeline?
+  - id: getPipeline
+    intent: Get a pipeline
+    question: What stages and settings does a pipeline have?
+  - id: updatePipeline
+    intent: Edit a pipeline
+    question: Can I rename a pipeline or change its stages?
+  - id: deletePipeline
+    intent: Delete a pipeline
+    question: How do I delete a pipeline?
+  phrasing_ops: 5
   slug: streak-pipelines-api
 - baseURL: https://api.streak.com/api
   baseurl_source: declared
   description: The Stages API from Streak — 1 operation(s) for stages.
   name: Streak Stages API
+  phrasing_intents:
+  - id: listStages
+    intent: List the stages of a pipeline
+    question: What stages are in a pipeline?
+  - id: createStage
+    intent: Add a stage to a pipeline
+    question: How do I add a new stage to a pipeline?
+  phrasing_ops: 2
   slug: streak-stages-api
 - baseURL: https://api.streak.com/api
   baseurl_source: declared
   description: The Users API from Streak — 1 operation(s) for users.
   name: Streak Users API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the current user
+    question: Which user am I authenticated as?
+  phrasing_ops: 1
   slug: streak-users-api
 - baseURL: https://api.streak.com/api
   baseurl_source: declared
   description: The Webhooks API from Streak — 1 operation(s) for webhooks.
   name: Streak Webhooks API
+  phrasing_intents:
+  - id: listPipelineWebhooks
+    intent: List a pipeline's webhooks
+    question: Which webhooks are registered on a pipeline?
+  - id: createPipelineWebhook
+    intent: Create a webhook on a pipeline
+    question: How do I get pipeline events pushed to my own URL?
+  phrasing_ops: 2
   slug: streak-webhooks-api
 - baseURL: https://api.streak.com/api
   baseurl_source: declared
   description: The News Feed API from Streak — 1 operation(s) for news feed.
   name: Streak News Feed API
+  phrasing_intents:
+  - id: getPipelineNewsfeed
+    intent: Get a pipeline's change history
+    question: What has changed on a pipeline and its boxes over time?
+  phrasing_ops: 1
   slug: streak-news-feed-api
 artifact_total: 22
 collections:
@@ -185,14 +257,14 @@ modified: '2026-05-11'
 name: Streak
 nav: Providers
 network: true
-overview: 'Streak publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Boxes API, Fields API, Pipelines API, and 5 more. Tagged areas include CRM, Sales, Gmail, Pipeline Management, and Email Tracking.
+overview: 'Streak publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Boxes API, Fields API, Pipelines API, and 5 more. Tagged areas include CRM, Sales, Gmail, Pipeline Management, and Email Tracking.
 
 
   The Streak catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Streak''s developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 8 more developer resources.'
-random_paper: 2
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -208,23 +280,40 @@ rules:
   slug: streak-rules
 score:
   band: thin
-  composite: 35.2
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.71
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 48.7
+    contract_quality: 55.0
     developer_ergonomics: 40.5
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 33.0
+    operational_transparency: 9.5
+  previous_composite: 35.7
   provenance:
     agentic_access: derived
     contracts:
@@ -239,8 +328,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

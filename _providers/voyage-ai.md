@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.1
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Reranking endpoint that scores a list of candidate documents against a query and returns relevance scores. Powered by the voyage-rerank-2 model family, used downstream of vector search to improve retr
@@ -59,21 +63,41 @@ apis:
   baseurl_source: declared
   description: Embed chunks conditioned on surrounding document context.
   name: Voyage AI Contextualized API
+  phrasing_intents:
+  - id: createContextualizedEmbeddings
+    intent: Embed chunks with contextualized embeddings
+    question: How do I get contextualized embeddings for a list of chunks?
+  phrasing_ops: 1
   slug: voyage-ai-contextualized-api
 - baseURL: https://api.voyageai.com/v1
   baseurl_source: declared
   description: Dense text embeddings.
   name: Voyage AI Embeddings API
+  phrasing_intents:
+  - id: createEmbeddings
+    intent: Create text embeddings
+    question: How do I turn a search query into vector embeddings?
+  phrasing_ops: 1
   slug: voyage-ai-embeddings-api
 - baseURL: https://api.voyageai.com/v1
   baseurl_source: declared
   description: Embed interleaved text and images in a shared vector space.
   name: Voyage AI Multimodal API
+  phrasing_intents:
+  - id: createMultimodalEmbeddings
+    intent: Embed text and images together
+    question: How do I get vector embeddings for text and images in one call?
+  phrasing_ops: 1
   slug: voyage-ai-multimodal-api
 - baseURL: https://api.voyageai.com/v1
   baseurl_source: declared
   description: Cross-encoder reranking of candidate documents.
   name: Voyage AI Rerank API
+  phrasing_intents:
+  - id: rerank
+    intent: Rerank documents for a query
+    question: How do I reorder a list of search results by relevance to a query?
+  phrasing_ops: 1
   slug: voyage-ai-rerank-api
 artifact_total: 18
 collections:
@@ -160,7 +184,7 @@ description: Voyage AI builds state-of-the-art embedding and reranker models for
 finops:
 - has_sources: false
   method: generated
-  name: Voyage Ai Finops
+  name: Voyage AI Finops
   primary_unit: ''
   service_category: API
   slug: voyage-ai-finops
@@ -171,7 +195,7 @@ modified: '2026-05-23'
 name: Voyage AI
 nav: Providers
 network: true
-overview: 'Voyage AI publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contextualized API, Embeddings API, Multimodal API, and 6 more. Tagged areas include Embeddings, Rerankers, RAG, Semantic Search, and AI Models.
+overview: 'Voyage AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Contextualized API, Embeddings API, Multimodal API, and 6 more. Tagged areas include Embeddings, Rerankers, RAG, Semantic Search, and AI Models.
 
 
   The Voyage AI catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -179,13 +203,13 @@ overview: 'Voyage AI publishes 9 API contracts indexed on the [APIs.io](https://
 
   Voyage AI''s developer surface includes documentation, GitHub presence, pricing, engineering blog, and 11 more developer resources.'
 plans:
-- name: Voyage Ai Plans Pricing
+- name: Voyage AI Plans Pricing
   plan_count: 1
   slug: voyage-ai-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 2
-  name: Voyage Ai Rate Limits
+  name: Voyage AI Rate Limits
   slug: voyage-ai-rate-limits
 rules:
 - authorship: generated
@@ -201,27 +225,49 @@ rules:
     warn: 1
   slug: voyage-ai-rules
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.68
+      facet: regulatory
+      mean: 17.9
+      score: 0.0
+      weight: 0.15
+    - against: base
+      contribution: -0.51
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.2
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 46.5
+    contract_quality: 55.3
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 25.0
+  previous_composite: 26.2
   provenance:
     contracts:
       callable: 100.0
@@ -233,9 +279,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -243,7 +289,7 @@ score:
 screenshot: https://apis.io/screenshots/voyage-ai/voyage-ai-2026-06-20T201141.png
 security:
 - kind: domain-security
-  name: Voyage Ai Domain Security
+  name: Voyage AI Domain Security
   slug: voyage-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: voyage-ai

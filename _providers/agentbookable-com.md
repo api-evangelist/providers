@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 43.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Agentbookable Com Agentic Access
+  name: Agentbookable Agentic Access
   operation_count: 11
   slug: agentbookable-com-agentic-access
   summary_line: 11 operations · 6 acting
@@ -59,6 +63,7 @@ apis:
   slug: agentbookable-com-bookings-api
 - baseURL: https://agentbookable.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Find businesses and read their capabilities
   name: Agentbookable Discovery API
   slug: agentbookable-com-discovery-api
@@ -69,10 +74,11 @@ apis:
   slug: agentbookable-com-mandates-api
 - baseURL: https://agentbookable.com
   baseurl_source: declared
+  conformant_ops: 1
   description: List bookable services and their requirements
   name: Agentbookable Services API
   slug: agentbookable-com-services-api
-artifact_total: 18
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/agentbookable-com/agentic-access/agentbookable-com-agentic-access.yml
@@ -187,10 +193,33 @@ common:
   title: ''
   type: GettingStarted
   url: https://agentbookable.com/onboard
+- group: commercial
+  href: https://artifacts.apis.io/agentbookable-com/terms/agentbookable-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentbookable-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentbookable-com/privacy/agentbookable-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentbookable-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentbookable-com/eligibility/agentbookable-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentbookable-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentbookable-com/ai-preferences/agentbookable-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentbookable-com-ai-preferences.yml
 created: '2026-10-31'
 description: Agentbookable provides a booking layer that connects AI assistants with existing business scheduling systems. It enables AI-driven customers to discover businesses, check live availability, and book appointments directly through calendars like Cal.com, Calendly, Google Calendar, and others. The platform acts as a secure intermediary, requiring user consent before finalizing bookings, and supports a range of services without replacing existing software. By integrating with popular booking tools, Agentbookable helps businesses become bookable by AI without complex setup.
 image: https://agentbookable.com/logo.png
 json_schemas:
+- name: AvailabilityResult
+  property_count: 3
+  slug: agentbookable-com-availability-result
 - name: BookingCreate
   property_count: 8
   slug: agentbookable-com-booking-create
@@ -209,6 +238,9 @@ json_schemas:
 - name: MandateCreate
   property_count: 5
   slug: agentbookable-com-mandate-create
+- name: Service
+  property_count: 8
+  slug: agentbookable-com-service
 jsonld:
 - class_count: 16
   name: Agentbookable Com Context
@@ -223,14 +255,14 @@ modified: '2026-10-31'
 name: Agentbookable
 nav: Providers
 network: true
-overview: 'Agentbookable publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availability API, Bookings API, Discovery API, and 2 more. Tagged areas include Booking, Artificial Intelligence, Scheduling, Integration, and Automation.
+overview: 'Agentbookable publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Availability API, Bookings API, Discovery API, and 2 more. Tagged areas include Booking, Artificial Intelligence, Scheduling, Integration, and Automation.
 
 
   The Agentbookable catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agentbookable''s developer surface includes authentication, support, documentation, API reference, getting-started guide, and 19 more developer resources.'
-random_paper: 18
+  Agentbookable''s developer surface includes authentication, support, documentation, API reference, getting-started guide, and 23 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -245,24 +277,41 @@ rules:
     warn: 1
   slug: agentbookable-com-rules
 score:
-  band: thin
-  composite: 34.5
+  band: developing
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.14
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 62.6
-    developer_ergonomics: 35.0
-    discoverability: 65.0
+    contract_quality: 68.3
+    developer_ergonomics: 51.7
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 40.5
+  previous_composite: 43.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -278,21 +327,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agentbookable Com Authentication
+  name: Agentbookable Authentication
   slug: agentbookable-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agentbookable Com Domain Security
+  name: Agentbookable Domain Security
   slug: agentbookable-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

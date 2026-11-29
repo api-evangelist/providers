@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-11-06'
+  score: 45.4
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The bp API Marketplace is a white-labelled RapidAPI Enterprise Hub developer portal for BP's digital APIs. It provides API discovery, a testing playground, documentation, usage monitoring, error and l
@@ -275,12 +279,32 @@ common:
   title: ''
   type: RAML
   url: raml/bp-anypoint-statistics-service.raml
+- group: commercial
+  href: https://artifacts.apis.io/bp/terms/bp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bp/privacy/bp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bp/eligibility/bp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bp-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bp/data-license/bp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bp-data-license.yml
 created: '2025-03-01'
 description: BP (British Petroleum) is one of the world's largest integrated energy companies, operating in over 70 countries across oil and gas exploration, production, refining, distribution, marketing, petrochemicals, power generation and renewable energy. BP runs two distinct public API surfaces. The bp Open Fleet Developer Portal (developer.fleet.bp.com) publishes six machine-readable OpenAPI 3.0.1 contracts covering fleet-card management, invoicing, fuel transactions, retail site information and Aral AppConnect pay-at-pump authorization, secured with OAuth2 client credentials against api.fleet.bp.com and a matching sandbox. The bp API Marketplace (developer.bp.com) is a white-labelled RapidAPI Enterprise Hub whose catalogue sits behind a login. Access to both is aimed at existing B2B fleet and mobility customers rather than public self-serve signup.
 finops:
 - has_sources: true
   method: derived
-  name: Bp Finops
+  name: BP Finops
   primary_unit: ''
   service_category: ''
   slug: bp-finops
@@ -291,21 +315,21 @@ modified: '2026-09-04'
 name: BP
 nav: Providers
 network: true
-overview: 'BP publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cards API, Fueling API, Open API Invoices API, and 6 more. Tagged areas include Energy, Oil, Gas, Renewables, and Developer Platform.
+overview: 'BP publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Cards API, Fueling API, Open API Invoices API, and 6 more. Tagged areas include Energy, Oil, Gas, Renewables, and Developer Platform.
 
 
   The BP catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BP''s developer surface includes developer portal, API reference, getting-started guide, documentation, support, authentication, sandbox, and 34 more developer resources.'
+  BP''s developer surface includes developer portal, API reference, getting-started guide, documentation, support, authentication, sandbox, and 38 more developer resources.'
 plans:
-- name: Bp Plans Pricing
+- name: BP Plans Pricing
   plan_count: 0
   slug: bp-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 6
-  name: Bp Rate Limits
+  name: BP Rate Limits
   slug: bp-rate-limits
 rules:
 - authorship: generated
@@ -321,29 +345,46 @@ rules:
     warn: 7
   slug: bp-rules
 scopes:
-- name: Bp Scopes
+- name: BP Scopes
   scope_count: 6
   slug: bp-scopes
   summary_line: 6 scopes
 score:
   band: developing
-  composite: 47.0
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.91
+      facet: regulatory
+      mean: 13.2
+      score: 39.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.01
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 38.1
+    contract_quality: 41.5
     developer_ergonomics: 58.9
     discoverability: 69.6
-    operational_transparency: 60.5
-  previous_composite: 46.1
+    operational_transparency: 57.1
+  previous_composite: 50.0
   provenance:
     conformance: derived
     contracts:
@@ -359,8 +400,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -368,15 +409,15 @@ score:
 screenshot: https://apis.io/screenshots/bp/bp-2026-07-25T203719.png
 security:
 - kind: authentication
-  name: Bp Authentication
+  name: BP Authentication
   slug: bp-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Bp Domain Security
+  name: BP Domain Security
   slug: bp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bp Vulnerability Disclosure
+  name: BP Vulnerability Disclosure
   slug: bp-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 3

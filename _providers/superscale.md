@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The product Model Context Protocol server. Lets an external agent runtime (Claude and similar MCP clients) drive Superscale's creative engine — generating statics, UGC video and scripts from context t
@@ -199,6 +203,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/superscale-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/superscale/terms/superscale-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/superscale-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/superscale/privacy/superscale-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/superscale-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/superscale/eligibility/superscale-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/superscale-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/superscale/ai-preferences/superscale-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/superscale-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/superscale/data-license/superscale-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/superscale-data-license.yml
 created: '2026-07-17'
 description: 'Superscale is an autonomous AI marketing agent for performance advertising. A user gives it a product URL (App Store, Shopify, website, or Lovable project) and a brief; the agent then researches competitor ads in the niche, writes copy and scripts, produces AI UGC videos and static image ads, adds captions and finishing touches, resizes every asset to the required aspect ratios, and — where ad accounts are connected — builds and publishes campaigns on Meta, Google and TikTok behind a blocking human approval step. It serves mobile-app marketers, e-commerce brands, SaaS companies, agencies and growth teams. Superscale is Europe-based and backed by Interface Capital, S16VC, Creandum, Lovable and ElevenLabs. Its machine-readable surface is agent-native rather than REST: an OAuth-gated Model Context Protocol server at mcp.superscale.ai (included from the Pro plan upward), an anonymous documentation MCP server, a conformant A2A agent card, and a published Agent Skill — with no OpenAPI.'
 finops:
@@ -222,7 +251,7 @@ network: true
 overview: 'Superscale is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Marketing, Advertising, and Generative AI.
 
 
-  Superscale''s developer surface includes documentation, getting-started guide, pricing, signup flow, engineering blog, support, changelog, and 26 more developer resources.'
+  Superscale''s developer surface includes documentation, getting-started guide, pricing, signup flow, engineering blog, support, changelog, and 31 more developer resources.'
 plans:
 - name: Superscale Plans Pricing
   plan_count: 1
@@ -230,7 +259,7 @@ plans:
 - name: Superscale Price Estimates
   plan_count: 0
   slug: superscale-price-estimates
-random_paper: 23
+random_paper: 13
 rate_limits:
 - limit_count: 8
   name: Superscale Rate Limits
@@ -242,9 +271,20 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: developing
-  composite: 39.5
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 17.9
+      score: 30.0
+      weight: 0.15
+    base: 38.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.03
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -252,13 +292,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 75.0
-    operational_transparency: 76.3
-  previous_composite: 39.5
+    operational_transparency: 76.2
+  previous_composite: 40.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -269,8 +309,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

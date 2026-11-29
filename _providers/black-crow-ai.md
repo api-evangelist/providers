@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Live, versioned HTTP event-ingest API behind the Black Crow AI JavaScript tag. POST /v1/events/{event_name} accepts a JSON body identified by siteName, pageId and visitorId and carries the visit, purc
@@ -174,6 +178,31 @@ common:
   title: ''
   type: Website
   url: https://www.blackcrow.ai/
+- group: commercial
+  href: https://artifacts.apis.io/black-crow-ai/terms/black-crow-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/black-crow-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/black-crow-ai/privacy/black-crow-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/black-crow-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/black-crow-ai/eligibility/black-crow-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/black-crow-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/black-crow-ai/ai-preferences/black-crow-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/black-crow-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/black-crow-ai/data-license/black-crow-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/black-crow-ai-data-license.yml
 created: '2026-07-17'
 description: Black Crow AI is an ecommerce AI company that turns paid advertising traffic into predictable revenue using AI-generated post-click Storefronts. Storefronts are shopping experiences built specifically for paid ad traffic, kept aligned with ad creative and audience intent, generated in minutes through a no-code workflow, and optimized through structured split-test experimentation and continuous learning. Black Crow also exposes a script-based "Global API" callback that surfaces its real-time visitor prediction scores (delivered in under 20 milliseconds) so brands can ingest scores into any target platform. Surfaced as a portfolio company of Bloomberg Beta and enriched into the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/black-crow-ai.png
@@ -185,21 +214,32 @@ network: true
 overview: 'Black Crow AI is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Artificial Intelligence, Machine Learning, and Marketing.
 
 
-  Black Crow AI''s developer surface includes authentication, sandbox, documentation, getting-started guide, engineering blog, support, signup flow, and 20 more developer resources.'
+  Black Crow AI''s developer surface includes authentication, sandbox, documentation, getting-started guide, engineering blog, support, signup flow, and 25 more developer resources.'
 plans:
-- name: Black Crow Ai Plans Pricing
+- name: Black Crow AI Plans Pricing
   plan_count: 0
   slug: black-crow-ai-plans-pricing
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Black Crow Ai Rate Limits
+  name: Black Crow AI Rate Limits
   slug: black-crow-ai-rate-limits
 score:
   band: thin
-  composite: 31.0
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 30.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.81
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -207,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 31.0
+    operational_transparency: 14.3
+  previous_composite: 32.8
   provenance:
     conformance: first-party
   regulatory:
@@ -222,8 +262,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -232,15 +272,15 @@ score:
 screenshot: https://apis.io/screenshots/black-crow-ai/black-crow-ai-2026-07-25T203228.png
 security:
 - kind: authentication
-  name: Black Crow Ai Authentication
+  name: Black Crow AI Authentication
   slug: black-crow-ai-authentication
   summary_line: none/session · 3 schemes
 - kind: domain-security
-  name: Black Crow Ai Domain Security
+  name: Black Crow AI Domain Security
   slug: black-crow-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Black Crow Ai Vulnerability Disclosure
+  name: Black Crow AI Vulnerability Disclosure
   slug: black-crow-ai-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: black-crow-ai

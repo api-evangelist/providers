@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.0
-  scored_at: '2026-11-06'
+  score: 49.4
+  scored_at: '2026-11-28'
 api_count: 66
 apis:
 - description: Three hosted, remote Model Context Protocol servers fronting the YouCam AI API, split by solution category — Beauty & Skin Care (47 tools), Fashion & Retail (18 tools) and Creators (34 tools). All thr
@@ -552,6 +556,31 @@ common:
   title: ''
   type: Packages
   url: packages/perfect-corp-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/perfect-corp/terms/perfect-corp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/perfect-corp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/perfect-corp/privacy/perfect-corp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/perfect-corp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/perfect-corp/eligibility/perfect-corp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/perfect-corp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/perfect-corp/ai-preferences/perfect-corp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/perfect-corp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/perfect-corp/data-license/perfect-corp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/perfect-corp-data-license.yml
 created: '2026-09-02'
 description: Perfect Corp. is the beauty-tech company behind the YouCam apps and the YouCam AI API — a RESTful, asynchronous, task-based platform exposing 60+ AI features for beauty, skincare, hair, fashion, jewellery and generative image and video work. It publishes 65 per-feature OpenAPI 3.0.0 contracts covering 178 operations, three hosted MCP servers whose 99 tool registrations are readable anonymously, an A2A agent card, Standard Webhooks task-completion callbacks, an llms.txt, and an RFC 8414 OAuth authorization-server document. Authentication is a single API key sent as an HTTP bearer token across every surface; billing is prepaid units with a published per-feature cost API. Perfect Corp is listed on NYSE as PERF and its technology is deployed by cosmetics, skincare, fashion and jewellery brands for virtual try-on and visual commerce.
 finops:
@@ -578,18 +607,18 @@ modified: '2026-09-02'
 name: Perfect Corp
 nav: Providers
 network: true
-overview: 'Perfect Corp publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including S2s API, and 1 more. Tagged areas include Beauty, Skincare, Cosmetics, Fashion, and Apparel.
+overview: 'Perfect Corp publishes 66 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including S2s API, and 1 more. Tagged areas include Beauty, Skincare, Cosmetics, Fashion, and Apparel.
 
 
   The Perfect Corp catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Perfect Corp''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 95 more developer resources.'
+  Perfect Corp''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 100 more developer resources.'
 plans:
 - name: Perfect Corp Plans Pricing
   plan_count: 0
   slug: perfect-corp-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Perfect Corp Rate Limits
@@ -614,9 +643,26 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 56.9
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 17.9
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.97
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -624,13 +670,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 53.7
+    contract_quality: 55.8
     developer_ergonomics: 66.1
     discoverability: 80.0
-    operational_transparency: 44.7
-  previous_composite: 56.9
+    operational_transparency: 40.5
+  previous_composite: 57.0
   provenance:
     conformance: first-party
     contracts:
@@ -651,9 +697,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -697,13 +743,13 @@ tags:
 - Artificial Intelligence
 - Machine Learning
 - Video Generation
-- skin-analysis
+- Skin Analysis
 - MCP
 - Agents
 - Photo Editing
 - Beauty Tech
 - Retail
-- ar-try-on
+- AR Try on
 - A2A
 website: https://www.perfectcorp.com/
 ---

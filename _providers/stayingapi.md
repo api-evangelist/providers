@@ -18,38 +18,41 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.2
-  scored_at: '2026-11-06'
+  score: 69.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Stayingapi Agentic Access
+  name: StayingAPI Agentic Access
   operation_count: 9
   slug: stayingapi-agentic-access
   summary_line: 9 operations
@@ -65,16 +68,49 @@ apis:
   baseurl_source: declared
   description: Account, plan and credit balance
   name: StayingAPI Account API
+  phrasing_intents:
+  - id: account
+    intent: Check my plan, credits and rate limit
+    question: How many credits do I have left on my key?
+  phrasing_ops: 1
   slug: stayingapi-account-api
 - baseURL: https://api.stayingapi.com/v1
   baseurl_source: declared
   description: Accommodation data endpoints
   name: StayingAPI Data API
+  phrasing_intents:
+  - id: searchGet
+    intent: Search properties across booking platforms
+    question: How do I find hotels in Paris across Booking.com, Airbnb and Vrbo?
+  - id: searchPost
+    intent: Search properties with a JSON body
+    question: Can I send a property search in a JSON body instead of query parameters?
+  - id: availability
+    intent: Check nightly availability for a listing
+    question: Is a listing available for my dates?
+  - id: listing
+    intent: Get a normalized listing
+    question: What does a normalized listing include for a booking.com property?
+  - id: price
+    intent: Get a live price for a listing
+    question: What is the live price of a booking.com listing for my dates?
+  - id: priceCompare
+    intent: Compare prices across booking platforms
+    question: Which platform offers the cheapest price for my dates?
+  - id: reviews
+    intent: Get reviews for a listing
+    question: What do guests say about a listing?
+  phrasing_ops: 7
   slug: stayingapi-data-api
 - baseURL: https://api.stayingapi.com/v1
   baseurl_source: declared
   description: Async job polling
   name: StayingAPI Jobs API
+  phrasing_intents:
+  - id: pollJob
+    intent: Check an async job's status
+    question: Has my async job finished?
+  phrasing_ops: 1
   slug: stayingapi-jobs-api
 arazzos:
 - description: Confirm a listing is bookable for a date window, then get a real quote and its reviews.
@@ -288,12 +324,37 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://stayingapi.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/stayingapi/terms/stayingapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stayingapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stayingapi/privacy/stayingapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stayingapi-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/stayingapi/deprecation/stayingapi-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/stayingapi-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stayingapi/eligibility/stayingapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stayingapi-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/stayingapi/data-license/stayingapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stayingapi-data-license.yml
 created: '2026-08-03'
 description: Unified accommodation-data API returning live search, availability, price, cross-OTA price comparison, and normalized reviews across Airbnb, Booking.com, Vrbo, and Google Hotels via a single normalized JSON schema, so one integration covers four platforms. Delivered over a nine-operation REST API, a hosted MCP server with seven read-only tools, and a typed TypeScript SDK, all drawing on one shared credit balance. Live calls are asynchronous — a scrape returns HTTP 202 with a jobId to poll — while a deterministic stay_test_ sandbox answers synchronously at zero credits. Failed, empty and blocked calls are never billed. Launched July 2026 with a published stability policy, a locked 35-code error catalog, an llms.txt, an RFC 9727 api-catalog and fourteen installable agent skills.
 finops:
 - has_sources: true
   method: derived
-  name: Stayingapi Finops
+  name: StayingAPI Finops
   primary_unit: credits
   service_category: ''
   slug: stayingapi-finops
@@ -308,24 +369,24 @@ modified: '2026-08-09'
 name: StayingAPI
 nav: Providers
 network: true
-overview: 'StayingAPI publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Data API, Jobs API, and 2 more. Tagged areas include Travel, Hospitality, accommodation-data, hotel-api, and Vacation Rentals.
+overview: 'StayingAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Data API, Jobs API, and 2 more. Tagged areas include Travel, Hospitality, Accommodation Data, Hotel API, and Vacation Rentals.
 
 
   The StayingAPI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  StayingAPI''s developer surface includes authentication, changelog, sandbox, developer console, documentation, API reference, getting-started guide, and 35 more developer resources.'
+  StayingAPI''s developer surface includes authentication, changelog, sandbox, developer console, documentation, API reference, getting-started guide, and 40 more developer resources.'
 plans:
-- name: Stayingapi Plans
+- name: StayingAPI Plans
   plan_count: 8
   slug: stayingapi-plans
-- name: Stayingapi Price Estimates
+- name: StayingAPI Price Estimates
   plan_count: 0
   slug: stayingapi-price-estimates
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Stayingapi Rate Limits
+  name: StayingAPI Rate Limits
   slug: stayingapi-rate-limits
 rules:
 - authorship: generated
@@ -341,29 +402,40 @@ rules:
     warn: 2
   slug: stayingapi-rules
 scopes:
-- name: Stayingapi Scopes
+- name: StayingAPI Scopes
   scope_count: 1
   slug: stayingapi-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 69.5
+  composite: 70.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 68.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.42
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 57.1
+    contract_quality: 64.4
     developer_ergonomics: 76.2
     discoverability: 85.0
-    operational_transparency: 73.7
-  previous_composite: 68.1
+    operational_transparency: 78.6
+  previous_composite: 70.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -379,9 +451,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -390,11 +462,11 @@ score:
 screenshot: https://apis.io/screenshots/stayingapi/stayingapi-2026-08-17T080426.png
 security:
 - kind: authentication
-  name: Stayingapi Authentication
+  name: StayingAPI Authentication
   slug: stayingapi-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Stayingapi Domain Security
+  name: StayingAPI Domain Security
   slug: stayingapi-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 14
@@ -431,15 +503,15 @@ slug: stayingapi
 tags:
 - Travel
 - Hospitality
-- accommodation-data
-- hotel-api
+- Accommodation Data
+- Hotel API
 - Vacation Rentals
 - Short-Term Rental
 - Airbnb
 - Booking.com
 - Vrbo
-- google-hotels
-- cross-ota-price-comparison
+- Google Hotels
+- Cross Ota Price Comparison
 - Availability
 - Reviews
 - REST

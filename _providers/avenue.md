@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 asyncapis:
@@ -100,6 +104,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://avenue.app/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/avenue/terms/avenue-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avenue-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avenue/privacy/avenue-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avenue-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avenue/eligibility/avenue-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avenue-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/avenue/ai-preferences/avenue-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/avenue-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/avenue/data-license/avenue-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/avenue-data-license.yml
 coverage:
   checked: '2026-08-14'
   detail: Avenue was acquired by Clay in January 2025 and the product is gone — the application host app.useavenue.com, which the live site's "Log in" button still points at, returns HTTP 404 "Application not found" from Railway on every path, and the Intercom help center at docs.useavenue.com returns HTTP 403 (Cloudflare error 1014), leaving only a frozen Framer marketing site footered "© 2024 Avenue".
@@ -131,7 +160,7 @@ overview: 'Avenue is profiled on the [APIs.io](https://apis.io/) network. Tagged
   The Avenue catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Avenue''s developer surface includes engineering blog, pricing, and 10 more developer resources.'
+  Avenue''s developer surface includes engineering blog, pricing, and 15 more developer resources.'
 plans:
 - name: Avenue Plans Pricing
   plan_count: 2
@@ -145,7 +174,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -161,14 +190,15 @@ score:
     operational_transparency: 0.0
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

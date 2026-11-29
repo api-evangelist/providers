@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 6.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Circle Pharma website at circlepharma.com: the route index of the site''s content management system, catalogued as one site surface rather than as separat'
@@ -164,6 +168,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/circle-pharma/terms/circle-pharma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/circle-pharma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/circle-pharma/privacy/circle-pharma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/circle-pharma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/circle-pharma/eligibility/circle-pharma-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/circle-pharma-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/circle-pharma/ai-preferences/circle-pharma-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/circle-pharma-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/circle-pharma/data-license/circle-pharma-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/circle-pharma-data-license.yml
 created: '2026-08-01'
 description: 'Circle Pharma is a clinical-stage biopharmaceutical company in South San Francisco, California, developing cell-permeable, orally bioavailable macrocycle therapies for cancer. Founded in 2013 by Matthew P. Jacobson and Scott Lokey out of work on predicting synthetic macrocycle cell permeability, the company applies its proprietary MXMO structure-based design platform to protein-protein interactions that conventional small molecules cannot reach. Its pipeline targets cyclins, the regulators of the cell cycle that drive many cancers: lead program CID-078, a first-in-class oral cyclin A/B RxL inhibitor, is in Phase 1 for advanced solid tumors, followed by a preclinical cyclin D1 RxL inhibitor and undisclosed cyclin programs partnered with Boehringer Ingelheim. Circle Pharma closed a $90M Series D led by The Column Group in 2024 and has an agreement with Eli Lilly to use Lilly TuneLab to strengthen the AI/ML side of the MXMO platform. Circle Pharma runs no developer program and
   publishes no product API; the only machine-readable surface it exposes is the anonymously readable WordPress REST content API behind circlepharma.com.'
@@ -176,27 +205,38 @@ network: true
 overview: 'Circle Pharma is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Oncology, and Drug Discovery.
 
 
-  Circle Pharma''s developer surface includes engineering blog, support, authentication, and 23 more developer resources.'
-random_paper: 8
+  Circle Pharma''s developer surface includes engineering blog, support, authentication, and 28 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 17.9
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 20.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.52
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 25.6
-    discoverability: 65.2
+    contract_quality: 2.0
+    developer_ergonomics: 30.4
+    discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 18.9
+  previous_composite: 20.5
   provenance:
     conformance: derived
     contracts:
@@ -210,9 +250,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -246,6 +286,6 @@ tags:
 - Macrocycles
 - Clinical Trials
 - Life Sciences
-- content-api
+- Content API
 website: https://circlepharma.com/
 ---

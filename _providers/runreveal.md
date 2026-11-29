@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'REST API for RunReveal — manage sources, detections, pipelines, investigations, dashboards, notifications, agents, and agent skills across a workspace. OAuth2 (authorization_code + PKCE) or workspace '
@@ -177,12 +181,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/runreveal/terms/runreveal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/runreveal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/runreveal/privacy/runreveal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/runreveal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/runreveal/compliance/runreveal-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/runreveal-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/runreveal/eligibility/runreveal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/runreveal-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/runreveal/data-license/runreveal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/runreveal-data-license.yml
 created: '2026-07-17'
 description: RunReveal is a unified security log management and detection platform that replaces traditional SIEM with a scalable security data lake, AI-powered detection engineering, and natural-language investigations. It ingests and normalizes security logs from 100+ sources (object storage, forwarders, and webhook/API polling), runs detections-as-code (native and Sigma), and lets analysts query with SQL or PQL, build dashboards, and route alerts. RunReveal exposes a REST API, a JSON-in/JSON-out CLI, OAuth-based access with granular workspace scopes, and both hosted-remote and local Model Context Protocol (MCP) servers for AI-agent integration. Backed by Costanoa Ventures.
 finops:
 - has_sources: true
   method: derived
-  name: Runreveal Finops
+  name: RunReveal Finops
   primary_unit: ''
   service_category: ''
   slug: runreveal-finops
@@ -200,22 +229,33 @@ network: true
 overview: 'RunReveal is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, SIEM, Security Log Management, and Detection Engineering.
 
 
-  RunReveal''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 22 more developer resources.'
+  RunReveal''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 27 more developer resources.'
 plans:
-- name: Runreveal Plans Pricing
+- name: RunReveal Plans Pricing
   plan_count: 0
   slug: runreveal-plans-pricing
-random_paper: 20
+random_paper: 18
 scopes:
-- name: Runreveal Scopes
+- name: RunReveal Scopes
   scope_count: 37
   slug: runreveal-scopes
   summary_line: 37 scopes · authorizationCode/refreshToken
 score:
   band: developing
-  composite: 43.0
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 41.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.04
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -223,13 +263,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 5.3
+    contract_quality: 6.3
     developer_ergonomics: 61.3
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 43.0
+    operational_transparency: 38.1
+  previous_composite: 44.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -245,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -256,15 +296,15 @@ score:
 screenshot: https://apis.io/screenshots/runreveal/runreveal-2026-09-02T154209.png
 security:
 - kind: authentication
-  name: Runreveal Authentication
+  name: RunReveal Authentication
   slug: runreveal-authentication
   summary_line: oauth2/apiKey · 2 schemes
 - kind: domain-security
-  name: Runreveal Domain Security
+  name: RunReveal Domain Security
   slug: runreveal-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Runreveal Trust Center
+  name: RunReveal Trust Center
   slug: runreveal-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 2

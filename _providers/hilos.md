@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -247,6 +251,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/hilos/terms/hilos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hilos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hilos/privacy/hilos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hilos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hilos/eligibility/hilos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hilos-eligibility.yml
 created: '2026-07-17'
 description: 'Hilos is a WhatsApp Business Platform automation company (backed by 500 Global and Techstars, now part of ActiveCampaign) that helps businesses capture leads, qualify prospects, and automate follow-ups over WhatsApp''s Cloud API. Its REST API exposes contacts, inbox conversations, WhatsApp message templates, and no-code flow executions, authenticated with an `Authorization: Token` API key against https://api.hilos.io/api/ and paginated with `page` / `page_size` query parameters.'
 finops:
@@ -263,18 +282,18 @@ modified: '2026-08-13'
 name: Hilos
 nav: Providers
 network: true
-overview: 'Hilos publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contact API, Conversation API, Flow Execution API, and 3 more. Tagged areas include Company, WhatsApp, Messaging, Automation, and CRM.
+overview: 'Hilos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Contact API, Conversation API, Flow Execution API, and 3 more. Tagged areas include Company, WhatsApp, Messaging, Automation, and CRM.
 
 
   The Hilos catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hilos'' developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, signup flow, support, and 24 more developer resources.'
+  Hilos'' developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, signup flow, support, and 27 more developer resources.'
 plans:
 - name: Hilos Plans Pricing
   plan_count: 0
   slug: hilos-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Hilos Rate Limits
@@ -294,9 +313,26 @@ rules:
   slug: hilos-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 45.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.85
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -304,13 +340,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 59.4
+    contract_quality: 59.5
     developer_ergonomics: 58.9
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 49.9
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -326,9 +362,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

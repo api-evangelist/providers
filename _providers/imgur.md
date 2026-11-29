@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,61 +37,208 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.imgur.com/3/
   baseurl_source: declared
   description: 'Account-scoped data: profile, images, albums, favorites, settings, notifications.'
   name: Imgur Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get an account profile
+    question: What are the details of a particular Imgur account?
+  - id: getAccountImages
+    intent: List an account's images
+    question: What images has a user uploaded?
+  - id: getAccountAlbums
+    intent: List an account's albums
+    question: Which albums has a user created?
+  - id: getAccountComments
+    intent: List an account's comments
+    question: What has a user commented on?
+  - id: getAccountFavorites
+    intent: List an account's favorites
+    question: Which images has a user favorited?
+  - id: getAccountGalleryFavorites
+    intent: List an account's gallery favorites
+    question: Which gallery submissions has a user favorited?
+  - id: getAccountSubmissions
+    intent: List an account's submissions
+    question: What has a user submitted to Imgur?
+  - id: getAccountSettings
+    intent: Get an account's settings
+    question: What settings are configured on an account?
+  phrasing_ops: 11
   slug: imgur-account-api
 - baseURL: https://api.imgur.com/3/
   baseurl_source: declared
   description: Album creation, retrieval, and image-management operations.
   name: Imgur Album API
+  phrasing_intents:
+  - id: getAlbum
+    intent: Get an album
+    question: How do I fetch the title and description of an album?
+  - id: deleteAlbum
+    intent: Delete an album
+    question: How do I delete an album?
+  - id: updateAlbum
+    intent: Update an album
+    question: How do I change the privacy of an album?
+  - id: createAlbum
+    intent: Create an album
+    question: How do I create a new album?
+  - id: getAlbumImages
+    intent: List the images in an album
+    question: Which images are in an album?
+  - id: favoriteAlbum
+    intent: Favorite an album
+    question: How do I favorite an album?
+  phrasing_ops: 6
   slug: imgur-album-api
 - baseURL: https://api.imgur.com/3/
   baseurl_source: declared
   description: OAuth2 token issuance and refresh.
   name: Imgur Auth API
+  phrasing_intents:
+  - id: authorizeUser
+    intent: Start the OAuth2 authorization flow
+    question: How do I send a user to the Imgur login page to grant my app access?
+  - id: issueAccessToken
+    intent: Exchange a code or refresh token for an access token
+    question: How do I turn an authorization code into an access token?
+  phrasing_ops: 2
   slug: imgur-auth-api
 - baseURL: https://api.imgur.com/3/
   baseurl_source: declared
   description: Comments on gallery items.
   name: Imgur Comment API
+  phrasing_intents:
+  - id: getComment
+    intent: Get a comment
+    question: How do I read a single comment on an Imgur image?
+  - id: deleteComment
+    intent: Delete a comment
+    question: How do I delete a comment from an image?
+  - id: createComment
+    intent: Comment on an image
+    question: How do I post a comment on an image?
+  - id: replyToComment
+    intent: Reply to a comment
+    question: How do I reply to someone's comment on an image?
+  - id: voteOnComment
+    intent: Vote on a comment
+    question: How do I upvote or downvote a comment?
+  phrasing_ops: 5
   slug: imgur-comment-api
 - baseURL: https://api.imgur.com/3/
   baseurl_source: declared
   description: Public gallery listing, voting, sharing, and reporting.
   name: Imgur Gallery API
+  phrasing_intents:
+  - id: getGallery
+    intent: Browse the Imgur Gallery
+    question: What's trending in the Imgur Gallery right now?
+  - id: searchGallery
+    intent: Search the Imgur Gallery
+    question: How do I find a meme in the Gallery by keyword?
+  - id: getGalleryImage
+    intent: Get a Gallery image
+    question: How do I look up one image from the Gallery?
+  - id: getGalleryAlbum
+    intent: Get a Gallery album
+    question: How do I open a Gallery album?
+  - id: voteGalleryItem
+    intent: Vote on a Gallery item
+    question: How do I upvote or downvote an image in the Gallery?
+  - id: reportGalleryItem
+    intent: Report a Gallery item
+    question: How do I report an offensive image in the Gallery?
+  - id: submitImageToGallery
+    intent: Submit an image to the Gallery
+    question: How do I submit a new image to the Gallery?
+  phrasing_ops: 7
   slug: imgur-gallery-api
 - baseURL: https://api.imgur.com/3/
   baseurl_source: declared
   description: Image upload, retrieval, deletion, favorite, and update operations.
   name: Imgur Image API
+  phrasing_intents:
+  - id: uploadImage
+    intent: Upload an image to Imgur
+    question: How do I upload a photo to Imgur?
+  - id: getImage
+    intent: Get an uploaded image
+    question: How do I retrieve an image by its hash?
+  - id: deleteImage
+    intent: Delete an uploaded image
+    question: How do I delete a photo I uploaded?
+  - id: updateImage
+    intent: Edit an uploaded image's title or description
+    question: Can I change the title or description of an image I uploaded?
+  - id: favoriteImage
+    intent: Favorite an image
+    question: How do I favorite an image on Imgur?
+  phrasing_ops: 5
   slug: imgur-image-api
 - baseURL: https://api.imgur.com/3/
   baseurl_source: declared
   description: Meme generation and meme defaults.
   name: Imgur Memegen API
+  phrasing_intents:
+  - id: getMemeDefaults
+    intent: Get the default meme template settings
+    question: What default settings does the meme generator use?
+  phrasing_ops: 1
   slug: imgur-memegen-api
 - baseURL: https://api.imgur.com/3/
   baseurl_source: declared
   description: User notification retrieval and dismissal.
   name: Imgur Notification API
+  phrasing_intents:
+  - id: getAccountNotifications
+    intent: List my account notifications
+    question: What notifications have I received on Imgur?
+  - id: getNotification
+    intent: Get one notification
+    question: How do I read a single notification by its ID?
+  - id: markNotificationViewed
+    intent: Mark a notification as viewed
+    question: How do I mark a notification as read?
+  phrasing_ops: 3
   slug: imgur-notification-api
 - baseURL: https://api.imgur.com/3/
   baseurl_source: declared
   description: Tag-based gallery browsing and tagging of gallery items.
   name: Imgur Tags API
+  phrasing_intents:
+  - id: getDefaultTags
+    intent: List default image tags
+    question: What are the default tags on Imgur?
+  - id: getTagGallery
+    intent: Browse images in a tag's gallery
+    question: How do I browse the images in a tag's gallery?
+  - id: getTagGalleryItem
+    intent: View one tagged image
+    question: How do I view a single image from a tag's gallery?
+  phrasing_ops: 3
   slug: imgur-tags-api
 - baseURL: https://api.imgur.com/3/
   baseurl_source: declared
   description: Topic listings and topic galleries.
   name: Imgur Topic API
+  phrasing_intents:
+  - id: getDefaultTopics
+    intent: List default topics
+    question: What are the default topics on Imgur?
+  - id: getTopicGallery
+    intent: Get a topic's gallery
+    question: How do I see the gallery for a topic?
+  phrasing_ops: 2
   slug: imgur-topic-api
 artifact_total: 68
 collections:
@@ -227,6 +377,31 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/imgur-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/imgur/terms/imgur-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/imgur-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/imgur/privacy/imgur-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/imgur-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/imgur/eligibility/imgur-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/imgur-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/imgur/ai-preferences/imgur-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/imgur-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/imgur/data-license/imgur-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/imgur-data-license.yml
 created: '2026-05-28'
 description: Imgur is a popular image and album hosting platform whose REST API (v3) exposes the full platform — upload, retrieve, vote, comment, gallery, account, tags, topics — over HTTP/JSON. Anonymous reads/writes are supported with a Client-ID; per-user actions use OAuth2 access tokens. Commercial use is routed through RapidAPI's metered tiers.
 examples:
@@ -339,18 +514,18 @@ modified: '2026-05-30'
 name: Imgur
 nav: Providers
 network: true
-overview: 'Imgur publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Album API, Auth API, and 7 more. Tagged areas include Photography, Image, Image Hosting, Albums, and Gallery.
+overview: 'Imgur publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Album API, Auth API, and 7 more. Tagged areas include Photography, Image, Image Hosting, Albums, and Gallery.
 
 
   The Imgur catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Imgur''s developer surface includes developer portal, documentation, support, engineering blog, Stack Overflow tag, and 19 more developer resources.'
+  Imgur''s developer surface includes developer portal, documentation, support, engineering blog, Stack Overflow tag, and 24 more developer resources.'
 plans:
 - name: Imgur Plans Pricing
   plan_count: 4
   slug: imgur-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: Imgur Rate Limits
@@ -381,9 +556,26 @@ rules:
   slug: imgur-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.91
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
@@ -391,13 +583,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 27.3
-    contract_quality: 62.0
+    contract_quality: 67.5
     developer_ergonomics: 50.0
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 46.6
+    discoverability: 66.1
+    operational_transparency: 11.9
+  previous_composite: 47.9
   provenance:
     contracts:
       callable: 100.0
@@ -409,9 +601,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

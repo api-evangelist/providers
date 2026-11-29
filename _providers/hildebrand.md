@@ -1,14 +1,13 @@
 ---
 access_model:
-  confidence: medium
-  label: Paid
+  confidence: high
+  label: Paid · Contract required for organisational access; free self-serve for your own meter data via Bright
   onboarding: unknown
   pricing: paid
   public: false
   source:
-  - plans
-  - authentication
-  - security
+  - https://data.glowforindustry.com/
+  - https://docs.glowmarkt.com/GlowmarktAPIDataRetrievalDocumentationIndividualUserForBright.pdf
   trial: false
   try_now: false
 agent_readiness:
@@ -21,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 4
@@ -332,6 +335,16 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/hildebrand/privacy/hildebrand-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hildebrand-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hildebrand/compliance/hildebrand-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hildebrand-compliance.yml
 created: '2026-07-27'
 description: 'Hildebrand Technology Limited is a London-based energy data company and, since 2019, the United Kingdom''s first independent DCC Other User with a direct connection to the Smart Data Communications Company network. It sits between Britain''s mandated smart-metering infrastructure and the applications built on top of it: it makes Glow hardware (CADs, in-home displays, sub-meters, temperature sensors), ingests and stores smart-meter reads at scale, and republishes them through the Glowmarkt Platform APIs, the consumer Bright app, and the commercial Glow Data Service. Its API posture is an honest reflection of the British market seam — Britain mandated the metering INFRASTRUCTURE, not a consumer data right, so there is no Consumer Data Right or Green Button obligation on Hildebrand and no standards-conformant data-sharing surface to point at. What exists instead is a proprietary but genuinely well-documented platform: five public Swagger 2.0 definitions are served anonymously
   from api.glowmarkt.com/api-docs, and any individual who installs Bright, creates an account and passes meter-point verification can call the same production API for their own household data with a published applicationId. Third-party organisational access to other people''s data is the closed half — it runs through Glow Data Service on a signed contract from GBP 595/month per MPxN, with consumer verification and consent captured per meter point. Hildebrand publishes no open grid or market data of any kind: every documented endpoint returns HTTP 400 without an applicationId header, so this is a closed-market-data, consent-gated-consumer-data provider.'
@@ -349,13 +362,13 @@ modified: '2026-07-27'
 name: Hildebrand
 nav: Providers
 network: true
-overview: 'Hildebrand publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Profile API, Account Session API, and 18 more. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Gas.
+overview: 'Hildebrand publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Account API, Account Profile API, Account Session API, and 18 more. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Gas.
 
 
   The Hildebrand catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hildebrand''s developer surface includes getting-started guide, engineering blog, authentication, documentation, API reference, signup flow, pricing, and 27 more developer resources.'
+  Hildebrand''s developer surface includes getting-started guide, engineering blog, authentication, documentation, API reference, signup flow, pricing, and 29 more developer resources.'
 plans:
 - name: Hildebrand Plans
   plan_count: 3
@@ -363,7 +376,7 @@ plans:
 - name: Hildebrand Price Estimates
   plan_count: 0
   slug: hildebrand-price-estimates
-random_paper: 5
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -379,9 +392,26 @@ rules:
   slug: hildebrand-rules
 score:
   band: developing
-  composite: 53.4
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.07
+      facet: regulatory
+      mean: 13.2
+      score: 27.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.06
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -389,12 +419,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 55.4
+    contract_quality: 57.1
     developer_ergonomics: 49.4
     discoverability: 71.4
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -403,7 +433,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 53.4
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -419,9 +449,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 32.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 11.9
-  scored_at: '2026-11-06'
+  score: 11.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: AmerisourceBergen (now Cencora) is one of the largest global pharmaceutical distributors, serving pharmaceutical manufacturers, healthcare providers, and patients worldwide. The company does not curre
@@ -135,6 +139,21 @@ common:
   title: ''
   type: X
   url: https://x.com/CencoraGlobal
+- group: commercial
+  href: https://artifacts.apis.io/amerisourcebergen/terms/amerisourcebergen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amerisourcebergen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amerisourcebergen/eligibility/amerisourcebergen-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amerisourcebergen-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/amerisourcebergen/data-license/amerisourcebergen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amerisourcebergen-data-license.yml
 coverage:
   checked: '2026-09-02'
   detail: Cencora runs a real SAP API Business Hub Enterprise developer portal at api.cencora.com, but every path on that host — including /openapi.json, /.well-known/* and a control path that cannot exist — returns the same 858-byte HTML shim redirecting to SAP XSUAA OAuth (client_id sb-dev-portal-xsuaa!b33), so no catalogue, reference or contract is readable without portal credentials Cencora publishes no way to request.
@@ -171,7 +190,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Amerisourcebergen Finops
+  name: AmerisourceBergen Finops
   primary_unit: ''
   service_category: Pharmaceutical Distribution
   slug: amerisourcebergen-finops
@@ -192,9 +211,9 @@ network: true
 overview: 'AmerisourceBergen is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Pharmaceutical Distribution, Healthcare, Drug Distribution, Manufacturer Solutions, and Provider Solutions.
 
 
-  AmerisourceBergen''s developer surface includes engineering blog, authentication, developer portal, support, and 14 more developer resources.'
+  AmerisourceBergen''s developer surface includes engineering blog, authentication, developer portal, support, and 17 more developer resources.'
 plans:
-- name: Amerisourcebergen Plans Pricing
+- name: AmerisourceBergen Plans Pricing
   plan_count: 0
   slug: amerisourcebergen-plans-pricing
 press:
@@ -213,21 +232,32 @@ press:
 - date: ''
   title: Artificial Intelligence at Cencora
   url: https://emerj.com/artificial-intelligence-at-cencora/
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Amerisourcebergen Rate Limits
+  name: AmerisourceBergen Rate Limits
   slug: amerisourcebergen-rate-limits
 scopes:
-- name: Amerisourcebergen Scopes
+- name: AmerisourceBergen Scopes
   scope_count: 6
   slug: amerisourcebergen-scopes
   summary_line: 6 scopes · authorizationCode
 score:
   band: emerging
-  composite: 23.7
+  composite: 24.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.81
+      facet: regulatory
+      mean: 12.1
+      score: 37.5
+      weight: 0.15
+    base: 20.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.48
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -235,13 +265,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 23.7
+    operational_transparency: 9.5
+  previous_composite: 24.5
   provenance:
     conformance: first-party
   regulatory:
@@ -250,8 +280,8 @@ score:
     regime: Health
     regime_id: health
     score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -260,15 +290,15 @@ score:
 screenshot: https://apis.io/screenshots/amerisourcebergen/amerisourcebergen-2026-06-20T171929.png
 security:
 - kind: authentication
-  name: Amerisourcebergen Authentication
+  name: AmerisourceBergen Authentication
   slug: amerisourcebergen-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Amerisourcebergen Domain Security
+  name: AmerisourceBergen Domain Security
   slug: amerisourcebergen-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amerisourcebergen Vulnerability Disclosure
+  name: AmerisourceBergen Vulnerability Disclosure
   slug: amerisourcebergen-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: amerisourcebergen

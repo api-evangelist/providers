@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Clara provides financial management services for businesses in Mexico.
@@ -164,6 +168,11 @@ common:
   title: ''
   type: Website
   url: https://www.clara.com.mx/
+- group: other
+  href: https://artifacts.apis.io/clara-com-mx/compliance/clara-com-mx-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clara-com-mx-compliance.yml
 created: '2026-10-24'
 description: 'Clara is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by general-catalyst) and added to the network as a stub for full-pipeline profiling.'
 image: https://cdn.prod.website-files.com/68ffa900bd486e7d9f3183da/6a29c37512926811b4015b7c_Share_ESP%20Clara%20com-1%201200.webp
@@ -206,12 +215,12 @@ overview: 'Clara is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Clara catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Clara''s developer surface includes sandbox, authentication, pricing, engineering blog, API reference, and 19 more developer resources.'
+  Clara''s developer surface includes sandbox, authentication, pricing, engineering blog, API reference, and 20 more developer resources.'
 plans:
-- name: Clara Com Mx Plans Pricing
+- name: Clara Plans Pricing
   plan_count: 2
   slug: clara-com-mx-plans-pricing
-random_paper: 1
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -227,22 +236,33 @@ rules:
   slug: clara-com-mx-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 19.5
+      score: 26.8
+      weight: 0.15
+    base: 35.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.97
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 60.8
     catalog_earned_first_party: 8.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 26.0
-    developer_ergonomics: 28.6
-    discoverability: 59.2
-    operational_transparency: 5.3
+    contract_quality: 28.9
+    developer_ergonomics: 38.1
+    discoverability: 70.0
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -254,7 +274,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.6
+  previous_composite: 37.0
   provenance:
     conformance: first-party
     contracts:
@@ -268,25 +288,26 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 50.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/clara-com-mx/clara-com-mx-2026-11-03T124258.png
 security:
 - kind: authentication
-  name: Clara Com Mx Authentication
+  name: Clara Authentication
   slug: clara-com-mx-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Clara Com Mx Domain Security
+  name: Clara Domain Security
   slug: clara-com-mx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Clara Com Mx Trust Center
+  name: Clara Trust Center
   slug: clara-com-mx-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS
 slug: clara-com-mx

@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.5
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -52,6 +56,7 @@ apis:
   slug: order-api
 - baseURL: https://api.arrow.com/itemservice/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: The En API from Arrow Electronics — 4 operation(s) for en.
   name: Arrow Electronics En API
   slug: arrow-electronics-en-api
@@ -64,6 +69,11 @@ collections:
   name: Arrow Electronics ItemService API
   slug: open-arrow-electronics
 common:
+- group: other
+  href: https://artifacts.apis.io/arrow-electronics/capabilities/arrow-electronics-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/arrow-electronics-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/arrow-electronics/plans/arrow-electronics-plans-pricing.yml
   title: ''
@@ -125,6 +135,26 @@ common:
   title: API Support Email
   type: Support
   url: mailto:api@arrow.com
+- group: commercial
+  href: https://artifacts.apis.io/arrow-electronics/terms/arrow-electronics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arrow-electronics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arrow-electronics/eligibility/arrow-electronics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arrow-electronics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arrow-electronics/ai-preferences/arrow-electronics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arrow-electronics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arrow-electronics/data-license/arrow-electronics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arrow-electronics-data-license.yml
 created: '2024-12-03'
 description: Arrow Electronics is a global provider of products, services, and solutions to industrial and commercial users of electronic components and enterprise computing solutions. With over 2,200 suppliers and more than 200,000 customers worldwide, Arrow serves as a vital link in the technology supply chain, enabling the design, manufacture, and operation of electronic components. Arrow provides REST APIs for pricing and availability lookups, order placement, and supply chain automation, enabling distributors, OEMs, and procurement teams to integrate electronic component sourcing directly into their systems.
 features:
@@ -163,7 +193,7 @@ overview: 'Arrow Electronics is listed with 2 APIs on the [APIs.io](https://apis
   The Arrow Electronics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Arrow Electronics'' developer surface includes developer portal, getting-started guide, support, and 11 more developer resources.'
+  Arrow Electronics'' developer surface includes developer portal, getting-started guide, support, and 16 more developer resources.'
 plans:
 - name: Arrow Electronics Plans Pricing
   plan_count: 1
@@ -184,7 +214,7 @@ press:
 - date: ''
   title: Distribution's first AI cloud companion now widely available
   url: https://www.arrow.com/globalecs/at/arrow-channel-advisor/ai-companion-arrowsphere-assistant-now-widely-available/
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Arrow Electronics Rate Limits
@@ -204,9 +234,20 @@ rules:
   slug: arrow-electronics-rules
 score:
   band: thin
-  composite: 31.0
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 35.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.71
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -214,13 +255,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 38.6
+    contract_quality: 47.3
     developer_ergonomics: 47.6
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 31.0
+    operational_transparency: 9.5
+  previous_composite: 34.7
   provenance:
     agentic_access: derived
     contracts:
@@ -233,13 +274,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/arrow-electronics/arrow-electronics-2026-06-20T172438.png
 security:
 - kind: domain-security

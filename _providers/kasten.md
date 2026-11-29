@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -139,6 +143,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kasten-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/kasten/terms/kasten-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kasten-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kasten/eligibility/kasten-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kasten-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kasten/data-license/kasten-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kasten-data-license.yml
 created: '2026-07-17'
 description: Veeam Kasten (formerly Kasten K10) is an enterprise-grade, Kubernetes-native data protection platform. It delivers backup and recovery, disaster recovery, application mobility, ransomware resilience, and virtual-machine (KubeVirt) protection through policy-driven automation, and runs inside the customer's own Kubernetes cluster. Its programmable surface is a set of Kubernetes Custom Resources (policies, restore points, backup/restore/export actions) plus an in-cluster REST API served through the K10 gateway, authenticated with Kubernetes bearer tokens. Kasten was acquired by Veeam and its brand now sits under Veeam's Kubernetes data-protection line.
 image: https://docs.kasten.io/img/docusaurus-social-card.jpg
@@ -150,13 +169,24 @@ network: true
 overview: 'Kasten is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Kubernetes, Backup, and Disaster Recovery.
 
 
-  Kasten''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, pricing, changelog, and 15 more developer resources.'
+  Kasten''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, pricing, changelog, and 18 more developer resources.'
 random_paper: 22
 score:
   band: thin
-  composite: 27.6
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 26.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.8
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -169,8 +199,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 27.6
+    operational_transparency: 19.0
+  previous_composite: 26.8
   provenance:
     conformance: first-party
   regulatory:
@@ -178,9 +208,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

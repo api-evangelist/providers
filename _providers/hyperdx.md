@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The documented v1 API on HyperDX Cloud, covering alerts, dashboards and chart series queries at api.hyperdx.io under /api/v1, authenticated with a Bearer personal API key. Documented as prose on hyper
@@ -56,46 +60,178 @@ apis:
   baseurl_source: declared
   description: Endpoints for managing monitoring alerts
   name: HyperDX Alerts API
+  phrasing_intents:
+  - id: getAlert
+    intent: Get an alert
+    question: How do I look up one alert by its ID?
+  - id: updateAlert
+    intent: Update an alert
+    question: How do I change the threshold on an existing alert?
+  - id: deleteAlert
+    intent: Delete an alert
+    question: How do I stop an alert from firing by deleting it?
+  - id: listAlerts
+    intent: List alerts
+    question: Which alerts are set up on my team?
+  - id: createAlert
+    intent: Create an alert
+    question: How do I create a new alert that watches a saved search?
+  phrasing_ops: 5
   slug: hyperdx-alerts-api
 - baseURL: https://{hyperdx-instance-host}/api/v2
   baseurl_source: declared
   description: Endpoints for querying chart data
   name: HyperDX Charts API
+  phrasing_intents:
+  - id: queryChartSeries
+    intent: Query time series data for charts
+    question: How do I get chart series data for a time range?
+  phrasing_ops: 1
   slug: hyperdx-charts-api
 - baseURL: https://{hyperdx-instance-host}/api/v2
   baseurl_source: declared
   description: Endpoints for managing ClickHouse connections
   name: HyperDX Connections API
+  phrasing_intents:
+  - id: listConnections
+    intent: List ClickHouse connections
+    question: Which ClickHouse connections does my team have configured?
+  - id: createConnection
+    intent: Create a ClickHouse connection
+    question: How do I connect a ClickHouse instance so HyperDX can query it?
+  - id: getConnection
+    intent: Get a ClickHouse connection
+    question: What host and username does a particular ClickHouse connection use?
+  - id: updateConnection
+    intent: Update a ClickHouse connection
+    question: How do I change the host or username of an existing ClickHouse connection?
+  - id: deleteConnection
+    intent: Delete a ClickHouse connection
+    question: How do I remove a ClickHouse connection?
+  phrasing_ops: 5
   slug: hyperdx-connections-api
 - baseURL: https://{hyperdx-instance-host}/api/v2
   baseurl_source: declared
   description: Endpoints for managing dashboards and their visualizations
   name: HyperDX Dashboards API
+  phrasing_intents:
+  - id: listDashboards
+    intent: List dashboards
+    question: Which dashboards exist in my HyperDX team?
+  - id: createDashboard
+    intent: Create a dashboard
+    question: How do I create a new dashboard with tiles?
+  - id: getDashboard
+    intent: Get a dashboard
+    question: How do I view one dashboard's tiles and filters?
+  - id: updateDashboard
+    intent: Update a dashboard
+    question: How do I change the tiles on an existing dashboard?
+  - id: deleteDashboard
+    intent: Delete a dashboard
+    question: How do I delete a dashboard?
+  - id: validateDashboard
+    intent: Validate a dashboard config before creating
+    question: Can I check a dashboard config for errors before creating it?
+  phrasing_ops: 6
   slug: hyperdx-dashboards-api
 - baseURL: https://{hyperdx-instance-host}/api/v2
   baseurl_source: declared
   description: The Saved Searches API from HyperDX — 2 operation(s) for saved searches.
   name: HyperDX Saved Searches API
+  phrasing_intents:
+  - id: listSavedSearches
+    intent: List saved searches
+    question: Which saved searches does my team have?
+  - id: createSavedSearch
+    intent: Create a saved search
+    question: How do I save a frequently run query as a search?
+  - id: getSavedSearch
+    intent: Get a saved search
+    question: What columns and filters does a saved search use?
+  - id: updateSavedSearch
+    intent: Update a saved search
+    question: How do I change the columns shown in a saved search?
+  - id: deleteSavedSearch
+    intent: Delete a saved search
+    question: Can I delete a saved search along with its alerts?
+  phrasing_ops: 5
   slug: hyperdx-saved-searches-api
 - baseURL: https://{hyperdx-instance-host}/api/v2
   baseurl_source: declared
   description: Endpoints for querying raw data from log and trace sources
   name: HyperDX Search API
+  phrasing_intents:
+  - id: searchEvents
+    intent: Search raw logs or traces
+    question: How do I pull individual log rows from a source?
+  phrasing_ops: 1
   slug: hyperdx-search-api
 - baseURL: https://{hyperdx-instance-host}/api/v2
   baseurl_source: declared
   description: Endpoints for managing data sources
   name: HyperDX Sources API
+  phrasing_intents:
+  - id: listSources
+    intent: List data sources
+    question: Which data sources does my team have?
+  - id: createSource
+    intent: Create a data source
+    question: How do I add a new data source?
+  - id: getSource
+    intent: Get a data source
+    question: What are the settings of one source?
+  - id: updateSource
+    intent: Replace a data source
+    question: How do I replace an existing source?
+  - id: deleteSource
+    intent: Delete a data source
+    question: How do I remove a data source?
+  phrasing_ops: 5
   slug: hyperdx-sources-api
 - baseURL: https://{hyperdx-instance-host}/api/v2
   baseurl_source: declared
   description: The Team API from HyperDX — 6 operation(s) for team.
   name: HyperDX Team API
+  phrasing_intents:
+  - id: getTeam
+    intent: Get my team's settings
+    question: What are the basic settings of the team I'm signed in to?
+  - id: listTeamMembers
+    intent: List my team's members
+    question: Who are the members of my team?
+  - id: inviteTeamMember
+    intent: Invite someone to my team
+    question: How do I add a new person to my team?
+  - id: listTeamInvitations
+    intent: List pending team invitations
+    question: Which invitations to my team are still pending?
+  - id: deleteTeamInvitation
+    intent: Delete a pending team invitation
+    question: How do I cancel an invitation I sent to someone?
+  - id: removeTeamMember
+    intent: Remove a member from my team
+    question: How do I remove someone from my team?
+  phrasing_ops: 6
   slug: hyperdx-team-api
 - baseURL: https://{hyperdx-instance-host}/api/v2
   baseurl_source: declared
   description: Endpoints for managing webhooks
   name: HyperDX Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured for my team?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I send alert notifications to a Slack channel?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: How do I change the URL of an existing webhook?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I remove a webhook?
+  phrasing_ops: 4
   slug: hyperdx-webhooks-api
 artifact_total: 25
 asyncapis:
@@ -277,12 +413,27 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/hyperdxio/hyperdx/blob/398270105758da5a2724906749886a0a0587a177/packages/api/.spectral.yaml
+- group: commercial
+  href: https://artifacts.apis.io/hyperdx/terms/hyperdx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hyperdx-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hyperdx/privacy/hyperdx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hyperdx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hyperdx/eligibility/hyperdx-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hyperdx-eligibility.yml
 created: '2026-08-27'
 description: HyperDX is an open-source observability platform that unifies logs, metrics, traces, session replay and errors on top of ClickHouse and OpenTelemetry, giving engineers one place to search raw events, correlate a log line to its trace and that span to a session replay, build dashboards and run threshold alerts. It ships as an MIT-licensed self-hostable stack (the app, a Node.js API, an opinionated OpenTelemetry collector distribution and ClickHouse), as HyperDX Cloud at hyperdx.io, and as the user interface of ClickStack after ClickHouse acquired the company in March 2025. Its developer surface is a REST management API for dashboards, alerts, sources, saved searches, connections and webhooks, plus a first-party MCP server and an agent-friendly terminal CLI.
 finops:
 - has_sources: true
   method: derived
-  name: Hyperdx Finops
+  name: HyperDX Finops
   primary_unit: subscription
   service_category: ''
   slug: hyperdx-finops
@@ -297,24 +448,24 @@ modified: '2026-09-16'
 name: HyperDX
 nav: Providers
 network: true
-overview: 'HyperDX publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Charts API, Connections API, and 8 more. Tagged areas include Company, Observability, Monitoring, Logging, and Tracing.
+overview: 'HyperDX publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Alerts API, Charts API, Connections API, and 8 more. Tagged areas include Company, Observability, Monitoring, Logging, and Tracing.
 
 
   The HyperDX catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  HyperDX''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 31 more developer resources.'
+  HyperDX''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
-- name: Hyperdx Plans Pricing
+- name: HyperDX Plans Pricing
   plan_count: 3
   slug: hyperdx-plans-pricing
-- name: Hyperdx Price Estimates
+- name: HyperDX Price Estimates
   plan_count: 0
   slug: hyperdx-price-estimates
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Hyperdx Rate Limits
+  name: HyperDX Rate Limits
   slug: hyperdx-rate-limits
 rules:
 - authorship: provider
@@ -331,23 +482,40 @@ rules:
   slug: hyperdx-hyperdx-spectral-rules
 score:
   band: exemplar
-  composite: 71.0
+  composite: 68.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.58
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 75.0
     catalog_earned_first_party: 35.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 50.0
-    contract_quality: 65.3
+    contract_quality: 65.5
     developer_ergonomics: 80.4
     discoverability: 68.3
-    operational_transparency: 63.2
-  previous_composite: 69.6
+    operational_transparency: 59.5
+  previous_composite: 68.6
   provenance:
     conformance: derived
     contracts:
@@ -362,9 +530,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -372,11 +540,11 @@ score:
 screenshot: https://apis.io/screenshots/hyperdx/hyperdx-2026-09-02T145808.png
 security:
 - kind: authentication
-  name: Hyperdx Authentication
+  name: HyperDX Authentication
   slug: hyperdx-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Hyperdx Domain Security
+  name: HyperDX Domain Security
   slug: hyperdx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

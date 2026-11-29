@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -91,6 +95,11 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/PaladinEnergy
+- group: other
+  href: https://artifacts.apis.io/paladin-energy/privacy/paladin-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paladin-energy-privacy-policy.yml
 created: '2026-10-22'
 description: Paladin Energy Limited is a global uranium producer listed on the ASX and TSX (PDN) and headquartered in Perth, Western Australia. It operates the Langer Heinrich Mine in Namibia, is developing the Patterson Lake South Project and Michelin Project in Canada (with early-stage exploration in the Athabasca Basin), and holds advanced exploration assets in Queensland and Western Australia, including Mt Isa and Manyingee. Its public website is investor and corporate information; no public developer API is published.
 image: https://www.paladinenergy.com/wp-content/uploads/2025/07/logo1.svg
@@ -100,24 +109,35 @@ name: Paladin Energy
 nav: Providers
 network: true
 overview: Paladin Energy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Mining, Uranium, and Nuclear Energy.
-random_paper: 8
+random_paper: 20
 score:
   band: minimal
-  composite: 5.1
+  composite: 6.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.48
+      facet: regulatory
+      mean: 13.2
+      score: 3.3
+      weight: 0.15
+    base: 7.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.26
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 50.0
+    discoverability: 51.8
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -132,7 +152,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 6.5
+  previous_composite: 6.3
   provenance:
     mcp: derived
   regulatory:
@@ -140,9 +160,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 6.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

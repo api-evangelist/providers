@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
+  score: 4.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for String's fiat-for-Web3-gaming platform — quotes and transactions (fiat on/off ramp, NFT purchase, cross-chain), plus management of API keys, contracts, platforms (games), members, organiz
@@ -157,10 +161,21 @@ overview: 'String Technology is listed with 1 API on the [APIs.io](https://apis.
 
 
   String Technology''s developer surface includes documentation, API reference, getting-started guide, signup flow, sandbox, authentication, and 15 more developer resources.'
-random_paper: 15
+random_paper: 19
 score:
   band: emerging
-  composite: 19.0
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    base: 19.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.21
   coverage:
     artifact_dirs: 19
     catalog_earned: 37.0
@@ -168,15 +183,15 @@ score:
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 5.3
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 50.6
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 18.3
+    operational_transparency: 4.8
+  previous_composite: 18.2
   provenance:
     conformance: derived
     mcp: derived
@@ -186,9 +201,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -197,11 +212,11 @@ score:
 screenshot: https://apis.io/screenshots/string-technology-inc/string-technology-inc-2026-09-02T161015.png
 security:
 - kind: authentication
-  name: String Technology Inc Authentication
+  name: String Technology Authentication
   slug: string-technology-inc-authentication
   summary_line: apiKey/walletSignature/session · 4 schemes
 - kind: domain-security
-  name: String Technology Inc Domain Security
+  name: String Technology Domain Security
   slug: string-technology-inc-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

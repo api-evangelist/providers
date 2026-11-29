@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 78
   human_in_the_loop: 4
@@ -140,6 +144,26 @@ common:
   title: ''
   type: APIReference
   url: https://loyalty.kangaroorewards.com/api/
+- group: commercial
+  href: https://artifacts.apis.io/kangaroo-rewards/terms/kangaroo-rewards-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kangaroo-rewards-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kangaroo-rewards/privacy/kangaroo-rewards-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kangaroo-rewards-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kangaroo-rewards/eligibility/kangaroo-rewards-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kangaroo-rewards-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kangaroo-rewards/data-license/kangaroo-rewards-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kangaroo-rewards-data-license.yml
 created: '2026-10-13'
 description: Kangaroo Rewards provides a comprehensive loyalty and rewards platform for businesses across various industries, offering tools such as loyalty management, email & SMS marketing, omnichannel campaigns, geofencing, gamification, QR code scanning, and workflow automation. Their solution integrates with major e‑commerce and POS systems like Shopify, WooCommerce, BigCommerce, and Lightspeed, enabling businesses to acquire, retain, and engage customers through personalized rewards and automated marketing. The platform also offers a white‑label app and loyalty tablet for seamless in‑store experiences, backed by robust reporting and seamless integrations.
 image: https://loyalty.kangaroorewards.com/wp-content/uploads/2025/07/9E3673A8-2DA6-4EE2-9738-1654094C88D2.png
@@ -148,18 +172,18 @@ modified: '2026-10-13'
 name: Kangaroo Rewards
 nav: Providers
 network: true
-overview: 'Kangaroo Rewards publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Core API. Tagged areas include Company, Loyalty, Marketing, Software-as-a-Service, and Rewards.
+overview: 'Kangaroo Rewards publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Core API. Tagged areas include Company, Loyalty, Marketing, Software-as-a-Service, and Rewards.
 
 
   The Kangaroo Rewards catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kangaroo Rewards'' developer surface includes pricing, documentation, API reference, and 16 more developer resources.'
+  Kangaroo Rewards'' developer surface includes pricing, documentation, API reference, and 20 more developer resources.'
 plans:
 - name: Kangaroo Rewards Plans Pricing
   plan_count: 4
   slug: kangaroo-rewards-plans-pricing
-random_paper: 23
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 47
@@ -175,23 +199,40 @@ rules:
   slug: kangaroo-rewards-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.62
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 27.6
-    developer_ergonomics: 15.5
-    discoverability: 74.1
-    operational_transparency: 10.5
-  previous_composite: 37.4
+    contract_quality: 30.0
+    developer_ergonomics: 23.8
+    discoverability: 75.0
+    operational_transparency: 23.8
+  previous_composite: 37.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -206,10 +247,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

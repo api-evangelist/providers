@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Heathrow's Flights API provides up to date information on real time flights to and from Heathrow, covering destinations, arrivals, airlines, aircraft types, flight status, gates and terminals, with sc
@@ -160,6 +164,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/heathrow-airport-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/heathrow-airport/terms/heathrow-airport-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/heathrow-airport-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/heathrow-airport/privacy/heathrow-airport-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/heathrow-airport-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/heathrow-airport/eligibility/heathrow-airport-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/heathrow-airport-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/heathrow-airport/data-license/heathrow-airport-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/heathrow-airport-data-license.yml
 created: '2026-07-28'
 description: Heathrow Airport Limited operates London Heathrow (IATA LHR, ICAO EGLL), the United Kingdom's principal international hub and Europe's busiest airport by passenger numbers, under the ultimate ownership of FGP Topco Limited - whose largest shareholder since December 2024 is Ardian, alongside Saudi Arabia's Public Investment Fund and a residual Ferrovial holding. In the travel distribution chain Heathrow is infrastructure, not an intermediary - it sells no seats, holds no bookable inventory, issues no PNRs or e-tickets, and sits entirely outside the GDS and IATA NDC value chain, earning aeronautical charges, retail concessions, car parking and property income instead. Its API posture is unusual for an airport - Heathrow does run a real, branded, publicly reachable developer portal at developer.heathrow.com, built on Microsoft Azure API Management, which publicly describes three products in prose - Flights, Flight Connections and Weather - but publishes no OpenAPI, no endpoint
   reference, no rate limits, no pricing and no SLA to anonymous visitors. The API catalogue and Products list return empty to unauthenticated callers, sign-in is via Azure Active Directory, and the portal's own How It Works page requires a prospective developer to email support@heathrow.com and be enrolled before any access is granted. The gateway at api.heathrow.com goes further and rejects requests with "400 No required SSL certificate was sent", meaning mutual TLS with a Heathrow-issued client certificate. So - public docs, gated contracts, no exit path beyond a UK GDPR data portability request to privacy@heathrow.com.
@@ -172,13 +196,24 @@ network: true
 overview: 'Heathrow Airport is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, United Kingdom, Airports, Aviation, and Airport Infrastructure.
 
 
-  Heathrow Airport''s developer surface includes documentation, signup flow, authentication, changelog, support, getting-started guide, engineering blog, and 18 more developer resources.'
-random_paper: 0
+  Heathrow Airport''s developer surface includes documentation, signup flow, authentication, changelog, support, getting-started guide, engineering blog, and 22 more developer resources.'
+random_paper: 16
 score:
   band: thin
-  composite: 28.0
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 27.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.14
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -186,12 +221,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 50.0
     discoverability: 71.4
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -200,7 +235,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 28.0
+  previous_composite: 28.1
   provenance:
     conformance: derived
   regulatory:
@@ -208,9 +243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

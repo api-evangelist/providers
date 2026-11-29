@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -163,6 +167,26 @@ common:
   title: ''
   type: InvestorRelations
   url: https://www.medibank.com.au/about/investor-centre/
+- group: commercial
+  href: https://artifacts.apis.io/medibank/terms/medibank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/medibank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/medibank/privacy/medibank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/medibank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/medibank/eligibility/medibank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/medibank-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/medibank/data-license/medibank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/medibank-data-license.yml
 created: '2026-07-25'
 description: 'Medibank Private Limited (ASX: MPL) is Australia''s largest private health insurer, headquartered in Melbourne and operating two retail brands, Medibank and ahm, alongside the Amplar Health services arm. Founded in 1976 as a government-owned fund and privatised through an ASX listing in 2014, it underwrites hospital, extras and ambulance cover for Australian residents, Overseas Student Health Cover and Overseas Visitors Health Cover, and distributes travel, pet, life, income protection and accident cover (Recover Boost) alongside its core private health insurance book. Its home market is Australia, where private health insurance is a separately regulated market supervised by APRA and the Private Health Insurance Ombudsman, and where the Consumer Data Right that opened banking and energy was designated for general insurance and then deferred — so there is no open insurance obligation and no CDR seam reaching a health fund like Medibank. Medibank''s API posture is fully partner-gated
   and there is no public API. No developer portal exists on any conventional host: developer, developers, docs and apis subdomains of medibank.com.au do not resolve in DNS, api.medibank.com.au resolves but does not accept public TCP connections on port 443, and /developers, /api, /developer, /partners and /integrations all return HTTP 404 on www.medibank.com.au, whose 1,364-URL sitemap contains no developer or API page at all. The only first-party integration surfaces are login walls and email-gated onboarding: providers.medibank.com.au is a React single-page "Medibank - Provider Self Service" application (Provider Central, ESP) that returns its shell for every path, portal.medibank.com.au is a Palo Alto GlobalProtect corporate VPN, and the HCP Portal for Hospital Casemix Protocol submissions is granted only by emailing Medibank''s HCP team. The real machine-to-machine claiming rails are third-party and government-operated rather than Medibank-published: ECLIPSE, the Services Australia in-patient
@@ -176,34 +200,45 @@ network: true
 overview: 'Medibank is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Australia, Health Insurance, Private Health Insurance, and Life and Health.
 
 
-  Medibank''s developer surface includes getting-started guide, engineering blog, documentation, developer portal, support, signup flow, and 22 more developer resources.'
+  Medibank''s developer surface includes getting-started guide, engineering blog, documentation, developer portal, support, signup flow, and 26 more developer resources.'
 plans:
 - name: Medibank Plans Pricing
   plan_count: 0
   slug: medibank-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Medibank Rate Limits
   slug: medibank-rate-limits
 score:
   band: emerging
-  composite: 22.5
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    base: 25.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.07
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 39.3
+    developer_ergonomics: 45.2
     discoverability: 55.4
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -211,7 +246,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 23.7
+  previous_composite: 25.1
   provenance:
     conformance: derived
     mcp: derived
@@ -221,8 +256,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

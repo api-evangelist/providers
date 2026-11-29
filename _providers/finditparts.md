@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
-  name: Finditparts Agentic Access
+  name: FinditParts Agentic Access
   operation_count: 38
   slug: finditparts-agentic-access
   summary_line: 38 operations · 23 acting
@@ -251,127 +255,152 @@ common:
   title: ''
   type: Examples
   url: examples/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/finditparts/terms/finditparts-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/finditparts-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/finditparts/privacy/finditparts-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/finditparts-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/finditparts/eligibility/finditparts-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/finditparts-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/finditparts/ai-preferences/finditparts-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/finditparts-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/finditparts/data-license/finditparts-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/finditparts-data-license.yml
 created: '2026-08-12'
 description: FinditParts is a Los Angeles-based online marketplace for heavy-duty truck, trailer, fleet and industrial replacement parts, selling OE, aftermarket and remanufactured components to owner-operators, fleet parts managers and mechanics nationwide. Its developer surface is the FinditParts Reseller API — a partner and reseller integration that lets shop-management platforms, e-commerce sites and fleet applications search the parts catalog with account-specific pricing, look parts up by part number and cross-reference, quote real-time shipping, create and link FinditParts customer accounts through hosted embeddable sessions, build carts and place orders on a linked customer's behalf, and read back order status and shipments.
 examples:
 - key_count: 2
-  name: Finditparts Add Cart Line Item 200
+  name: FinditParts Add Cart Line Item 200
   slug: finditparts-add-cart-line-item-200
 - key_count: 2
-  name: Finditparts Cancel Reseller Customer Session 200
+  name: FinditParts Cancel Reseller Customer Session 200
   slug: finditparts-cancel-reseller-customer-session-200
 - key_count: 2
-  name: Finditparts Change Cart Line Items 200
+  name: FinditParts Change Cart Line Items 200
   slug: finditparts-change-cart-line-items-200
 - key_count: 2
-  name: Finditparts Complete Cart With Corporate Billing 200
+  name: FinditParts Complete Cart With Corporate Billing 200
   slug: finditparts-complete-cart-with-corporate-billing-200
 - key_count: 2
-  name: Finditparts Complete Cart With Credit Card 200
+  name: FinditParts Complete Cart With Credit Card 200
   slug: finditparts-complete-cart-with-credit-card-200
 - key_count: 2
-  name: Finditparts Create Address 200
+  name: FinditParts Create Address 200
   slug: finditparts-create-address-200
 - key_count: 2
-  name: Finditparts Create Cart 200
+  name: FinditParts Create Cart 200
   slug: finditparts-create-cart-200
 - key_count: 2
-  name: Finditparts Create Reseller Customer 200
+  name: FinditParts Create Reseller Customer 200
   slug: finditparts-create-reseller-customer-200
 - key_count: 2
-  name: Finditparts Create Reseller Customer Session 200
+  name: FinditParts Create Reseller Customer Session 200
   slug: finditparts-create-reseller-customer-session-200
 - key_count: 3
-  name: Finditparts Create Session 200
+  name: FinditParts Create Session 200
   slug: finditparts-create-session-200
 - key_count: 3
-  name: Finditparts Create User 200
+  name: FinditParts Create User 200
   slug: finditparts-create-user-200
 - key_count: 2
-  name: Finditparts Delete Address 200
+  name: FinditParts Delete Address 200
   slug: finditparts-delete-address-200
 - key_count: 2
-  name: Finditparts Destroy Sessions 200
+  name: FinditParts Destroy Sessions 200
   slug: finditparts-destroy-sessions-200
 - key_count: 2
-  name: Finditparts Get Cart 200
+  name: FinditParts Get Cart 200
   slug: finditparts-get-cart-200
 - key_count: 2
-  name: Finditparts Get Cart Shipping Methods 200
+  name: FinditParts Get Cart Shipping Methods 200
   slug: finditparts-get-cart-shipping-methods-200
 - key_count: 2
-  name: Finditparts Get Current Session 200
+  name: FinditParts Get Current Session 200
   slug: finditparts-get-current-session-200
 - key_count: 2
-  name: Finditparts Get Order 200
+  name: FinditParts Get Order 200
   slug: finditparts-get-order-200
 - key_count: 2
-  name: Finditparts Get Product 200
+  name: FinditParts Get Product 200
   slug: finditparts-get-product-200
 - key_count: 2
-  name: Finditparts Get Products Multi 200
+  name: FinditParts Get Products Multi 200
   slug: finditparts-get-products-multi-200
 - key_count: 2
-  name: Finditparts Get Reseller Customer Session 200
+  name: FinditParts Get Reseller Customer Session 200
   slug: finditparts-get-reseller-customer-session-200
 - key_count: 2
-  name: Finditparts List Addresses 200
+  name: FinditParts List Addresses 200
   slug: finditparts-list-addresses-200
 - key_count: 3
-  name: Finditparts List Orders 200
+  name: FinditParts List Orders 200
   slug: finditparts-list-orders-200
 - key_count: 3
-  name: Finditparts List Reseller Customers 200
+  name: FinditParts List Reseller Customers 200
   slug: finditparts-list-reseller-customers-200
 - key_count: 3
-  name: Finditparts Lookup Product By Part Number 200
+  name: FinditParts Lookup Product By Part Number 200
   slug: finditparts-lookup-product-by-part-number-200
 - key_count: 2
-  name: Finditparts Partners Place Order 200
+  name: FinditParts Partners Place Order 200
   slug: finditparts-partners-place-order-200
 - key_count: 2
-  name: Finditparts Partners Shipping Methods 200
+  name: FinditParts Partners Shipping Methods 200
   slug: finditparts-partners-shipping-methods-200
 - key_count: 4
-  name: Finditparts Product Search 200
+  name: FinditParts Product Search 200
   slug: finditparts-product-search-200
 - key_count: 3
-  name: Finditparts Refresh Session 200
+  name: FinditParts Refresh Session 200
   slug: finditparts-refresh-session-200
 - key_count: 3
-  name: Finditparts Search Orders 200
+  name: FinditParts Search Orders 200
   slug: finditparts-search-orders-200
 - key_count: 2
-  name: Finditparts Select Cart Shipping Method 200
+  name: FinditParts Select Cart Shipping Method 200
   slug: finditparts-select-cart-shipping-method-200
 - key_count: 2
-  name: Finditparts Set Cart Billing Address 200
+  name: FinditParts Set Cart Billing Address 200
   slug: finditparts-set-cart-billing-address-200
 - key_count: 2
-  name: Finditparts Set Cart Coupon 200
+  name: FinditParts Set Cart Coupon 200
   slug: finditparts-set-cart-coupon-200
 - key_count: 2
-  name: Finditparts Set Cart Po Number 200
+  name: FinditParts Set Cart Po Number 200
   slug: finditparts-set-cart-po-number-200
 - key_count: 2
-  name: Finditparts Set Cart Shipping Address 200
+  name: FinditParts Set Cart Shipping Address 200
   slug: finditparts-set-cart-shipping-address-200
 - key_count: 2
-  name: Finditparts Set Default Address 200
+  name: FinditParts Set Default Address 200
   slug: finditparts-set-default-address-200
 - key_count: 2
-  name: Finditparts Shipping Methods 200
+  name: FinditParts Shipping Methods 200
   slug: finditparts-shipping-methods-200
 - key_count: 2
-  name: Finditparts Update Address 200
+  name: FinditParts Update Address 200
   slug: finditparts-update-address-200
 - key_count: 2
-  name: Finditparts Variant Lookup 200
+  name: FinditParts Variant Lookup 200
   slug: finditparts-variant-lookup-200
 finops:
 - has_sources: true
   method: derived
-  name: Finditparts Finops
+  name: FinditParts Finops
   primary_unit: ''
   service_category: ''
   slug: finditparts-finops
@@ -382,21 +411,21 @@ modified: '2026-08-12'
 name: FinditParts
 nav: Providers
 network: true
-overview: 'FinditParts publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Carts API, Orders API, and 8 more. Tagged areas include Company, E-Commerce, Marketplace, Automotive, and Parts.
+overview: 'FinditParts publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Addresses API, Carts API, Orders API, and 8 more. Tagged areas include Company, E-Commerce, Marketplace, Automotive, and Parts.
 
 
   The FinditParts catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FinditParts'' developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, code examples, and 24 more developer resources.'
+  FinditParts'' developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, code examples, and 29 more developer resources.'
 plans:
-- name: Finditparts Plans Pricing
+- name: FinditParts Plans Pricing
   plan_count: 0
   slug: finditparts-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Finditparts Rate Limits
+  name: FinditParts Rate Limits
   slug: finditparts-rate-limits
 rules:
 - authorship: generated
@@ -413,9 +442,26 @@ rules:
   slug: finditparts-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.38
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -423,12 +469,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 55.3
+    contract_quality: 62.2
     developer_ergonomics: 51.8
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -436,7 +482,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 41.6
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -452,9 +498,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -462,11 +508,11 @@ score:
 screenshot: https://apis.io/screenshots/finditparts/finditparts-2026-08-17T080926.png
 security:
 - kind: authentication
-  name: Finditparts Authentication
+  name: FinditParts Authentication
   slug: finditparts-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Finditparts Domain Security
+  name: FinditParts Domain Security
   slug: finditparts-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

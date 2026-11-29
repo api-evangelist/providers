@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: true
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.0
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://aelf-public-node.aelf.io
@@ -325,12 +329,17 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aelf-inc-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/aelf-inc/privacy/aelf-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aelf-inc-privacy-policy.yml
 created: '2026-09-09'
 description: aelf (styled lowercase by the company, listed on the secondary market as "Aelf Inc") is a Singapore-headquartered AI-enhanced, cloud-native layer-1 blockchain network founded in 2017. It is written in C# with a modular multi-side-chain architecture, parallel transaction execution and built-in cross-chain communication. Its public machine-readable surface is the AElf node Web API — an OpenAPI 3.0.1 contract every node serves at /swagger/v1/swagger.json and reachable anonymously on the public mainnet nodes — alongside 89 published protobuf contract definitions (the ACS contract standards, plus the gRPC peer and cross-chain services), six first-party chain SDKs, the aelf-command CLI, and a first-party agent layer of packaged Agent Skills and a local MCP server.
 finops:
 - has_sources: true
   method: derived
-  name: Aelf Inc Finops
+  name: Aelf Finops
   primary_unit: ''
   service_category: ''
   slug: aelf-inc-finops
@@ -349,21 +358,21 @@ modified: '2026-09-09'
 name: Aelf
 nav: Providers
 network: true
-overview: 'Aelf publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Approvals API, Balances API, and 13 more. Tagged areas include Company, Blockchain, Layer 1, Web3, and Smart Contracts.
+overview: 'Aelf publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Admin API, Approvals API, Balances API, and 13 more. Tagged areas include Company, Blockchain, Layer 1, Web3, and Smart Contracts.
 
 
   The Aelf catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aelf''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, authentication, and 35 more developer resources.'
+  Aelf''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, CLI, authentication, and 36 more developer resources.'
 plans:
-- name: Aelf Inc Plans Pricing
+- name: Aelf Plans Pricing
   plan_count: 0
   slug: aelf-inc-plans-pricing
-random_paper: 23
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Aelf Inc Rate Limits
+  name: Aelf Rate Limits
   slug: aelf-inc-rate-limits
 rules:
 - authorship: generated
@@ -380,28 +389,45 @@ rules:
   slug: aelf-inc-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.75
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 41.5
+    contract_quality: 45.2
     developer_ergonomics: 85.7
     discoverability: 65.0
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - singapore
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 45.4
+  previous_composite: 46.8
   provenance:
     conformance: derived
     contracts:
@@ -417,8 +443,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -426,15 +452,15 @@ score:
 screenshot: https://apis.io/screenshots/aelf-inc/aelf-inc-2026-10-11T092913.png
 security:
 - kind: authentication
-  name: Aelf Inc Authentication
+  name: Aelf Authentication
   slug: aelf-inc-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aelf Inc Domain Security
+  name: Aelf Domain Security
   slug: aelf-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aelf Inc Vulnerability Disclosure
+  name: Aelf Vulnerability Disclosure
   slug: aelf-inc-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 2

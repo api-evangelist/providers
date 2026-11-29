@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -229,6 +233,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/luminary/terms/luminary-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/luminary-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/luminary/privacy/luminary-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/luminary-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/luminary/compliance/luminary-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/luminary-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/luminary/eligibility/luminary-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/luminary-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/luminary/data-license/luminary-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/luminary-data-license.yml
 created: '2026-07-17'
 description: Luminary is AI-powered estate planning software for wealth advisors, family offices, attorneys, and professional services firms. It turns static estate planning documents into organized, digital records — with AI document digitization and summarization, dynamic estate flowcharts and waterfalls, scenario modeling, and role-based collaboration. Its public REST API (v1) exposes households, individuals, entities, documents, AI document summaries, and entity valuations so estate data can sync with CRMs, client portals, and planning tools. First-party TypeScript and Go SDKs are published on GitHub. OAuth2-secured (authorizationCode + clientCredentials) and SOC 2 Type II audited. Backed by 8vc.
 finops:
@@ -245,18 +274,18 @@ modified: '2026-07-20'
 name: Luminary
 nav: Providers
 network: true
-overview: 'Luminary publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Entities API, Households API, and 3 more. Tagged areas include Company, Estate Planning, Wealth Management, Financial Services, and Legal Tech.
+overview: 'Luminary publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Documents API, Entities API, Households API, and 3 more. Tagged areas include Company, Estate Planning, Wealth Management, Financial Services, and Legal Tech.
 
 
   The Luminary catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Luminary''s developer surface includes engineering blog, pricing, support, authentication, and 23 more developer resources.'
+  Luminary''s developer surface includes engineering blog, pricing, support, authentication, and 28 more developer resources.'
 plans:
 - name: Luminary Plans Pricing
   plan_count: 1
   slug: luminary-plans-pricing
-random_paper: 17
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -277,9 +306,26 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 48.5
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 46.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.86
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -287,13 +333,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 49.3
+    contract_quality: 61.7
     developer_ergonomics: 28.0
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 48.5
+    operational_transparency: 4.8
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,9 +355,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

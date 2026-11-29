@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.0
-  scored_at: '2026-11-06'
+  score: 54.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://mcp-server.metadata.io
@@ -158,6 +162,36 @@ common:
   title: ''
   type: WellKnown
   url: well-known/metadata-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/metadata/terms/metadata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/metadata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/metadata/privacy/metadata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/metadata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/metadata/compliance/metadata-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/metadata-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/metadata/eligibility/metadata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/metadata-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/metadata/ai-preferences/metadata-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/metadata-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/metadata/data-license/metadata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/metadata-data-license.yml
 created: '2026-07-17'
 description: 'Metadata (metadata.io) is a B2B marketing automation and demand-generation platform that uses AI agents to plan, execute, and optimize paid advertising campaigns across LinkedIn, Meta (Facebook and Instagram), Google Search and Display, Reddit, and Bing. Its core products are Metadata Campaigns (automated full-funnel paid campaign execution), Metadata Audiences with the patented MetaMatch B2B audience engine for precision targeting, and Metadata Insights for real-time, revenue-focused performance analytics. The platform connects to ad channels, CRMs (Salesforce, HubSpot), and marketing automation platforms (Marketo, Pardot) to run multivariate campaign testing at scale and optimize for pipeline and revenue rather than lead volume. Backed by 500 Global and Partech. Metadata publishes no public REST API. Its developer surface is MCP-native: the MetadataONE MCP server at mcp-server.metadata.io/mcp exposes 141 documented tools across audiences, campaigns, creatives, offers, keywords,
   ad extensions, analytics and integrations, so an agent can build an audience, generate on-brand creative, assemble a campaign and launch real paid spend without a REST client or an SDK. Developer docs, a quickstart, an authentication and scopes reference and the full tool catalog are published at metadata.io/developers/.'
@@ -179,18 +213,18 @@ modified: '2026-10-06'
 name: Metadata
 nav: Providers
 network: true
-overview: 'Metadata publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Health API and MCP API. Tagged areas include Company, Marketing, Marketing Automation, Demand Generation, and Advertising.
+overview: 'Metadata publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Health API and MCP API. Tagged areas include Company, Marketing, Marketing Automation, Demand Generation, and Advertising.
 
 
   The Metadata catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Metadata''s developer surface includes support, engineering blog, pricing, documentation, API reference, getting-started guide, and 17 more developer resources.'
+  Metadata''s developer surface includes support, engineering blog, pricing, documentation, API reference, getting-started guide, and 23 more developer resources.'
 plans:
 - name: Metadata Plans Pricing
   plan_count: 0
   slug: metadata-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Metadata Rate Limits
@@ -215,23 +249,34 @@ scopes:
   summary_line: 7 scopes
 score:
   band: developing
-  composite: 47.9
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 48.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.16
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 41.5
+    contract_quality: 47.4
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 46.8
+    operational_transparency: 14.3
+  previous_composite: 51.2
   provenance:
     conformance: derived
     contracts:
@@ -246,9 +291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

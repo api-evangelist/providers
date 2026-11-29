@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 0
-  name: If Agentic Access
+  name: IF Agentic Access
   operation_count: 94
   slug: if-agentic-access
   summary_line: 94 operations · 43 acting
@@ -193,12 +197,17 @@ apis:
   description: The Users API from IF — 2 operation(s) for users.
   name: IF Users API
   slug: if-users-api
-artifact_total: 96
+artifact_total: 128
 asyncapis:
 - description: ''
   name: If Webhooks
   slug: if-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/if/capabilities/if-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/if-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/if/agentic-access/if-agentic-access.yml
   title: ''
@@ -360,6 +369,41 @@ common:
   title: ''
   type: DomainSecurity
   url: security/if-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/if/terms/if-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/if-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/if/privacy/if-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/if-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/if/deprecation/if-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/if-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/if/compliance/if-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/if-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/if/eligibility/if-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/if-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/if/ai-preferences/if-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/if-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/if/data-license/if-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/if-data-license.yml
 created: '2026-07-17'
 description: Integrated Finance (IF) is a modular fintech infrastructure platform — a "financial operating system" — that lets companies build banking, card, and payment experiences for their users without becoming a bank. Its orchestration layers (IF API interface, IF CORE workflow, IF CONNECT integration) sit on top of multiple banking, card-issuing, FX, and compliance providers and expose a single REST API covering clients and users, real / virtual / shared-pool accounts, incoming and outgoing bank transfers, currency exchanges, card issuing and processing (including 3DS and PIN management), beneficiary verification, generic transactions, and open-banking consents. Authentication is OAuth 2.0 on Keycloak (JWT client assertion, client_credentials); the API supports idempotency on all POST endpoints, Ed25519-signed webhooks with automatic retry, and a full sandbox environment for testing.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/if.png
@@ -388,12 +432,30 @@ json_schemas:
 - name: AccountStatementsListResponse
   property_count: 4
   slug: if-account-statements-list-response
+- name: BeneficiaryBankAccountMetadataResponse
+  property_count: 4
+  slug: if-beneficiary-bank-account-metadata-response
 - name: BeneficiaryBankAccountUpdateRequest
   property_count: 4
   slug: if-beneficiary-bank-account-update-request
 - name: BeneficiaryBankAccountUpdateResponse
   property_count: 4
   slug: if-beneficiary-bank-account-update-response
+- name: BeneficiaryCreateRequest
+  property_count: 4
+  slug: if-beneficiary-create-request
+- name: BeneficiaryCreateResponse
+  property_count: 4
+  slug: if-beneficiary-create-response
+- name: BeneficiaryGetResponse
+  property_count: 4
+  slug: if-beneficiary-get-response
+- name: BeneficiaryListResponse
+  property_count: 4
+  slug: if-beneficiary-list-response
+- name: BeneficiaryUpdateRequest
+  property_count: 4
+  slug: if-beneficiary-update-request
 - name: BeneficiaryVerificationRequest
   property_count: 4
   slug: if-beneficiary-verification-request
@@ -436,6 +498,18 @@ json_schemas:
 - name: CardTransactionListResponse
   property_count: 4
   slug: if-card-transaction-list-response
+- name: ClientCreateRequest
+  property_count: 4
+  slug: if-client-create-request
+- name: ClientCreateResponse
+  property_count: 4
+  slug: if-client-create-response
+- name: ClientGetResponse
+  property_count: 4
+  slug: if-client-get-response
+- name: ClientListResponse
+  property_count: 4
+  slug: if-client-list-response
 - name: ClientRelationCreateRequest
   property_count: 4
   slug: if-client-relation-create-request
@@ -454,12 +528,30 @@ json_schemas:
 - name: ClientRelationUpdateResponse
   property_count: 4
   slug: if-client-relation-update-response
+- name: ClientUpdateRequest
+  property_count: 4
+  slug: if-client-update-request
+- name: ClientUpdateResponse
+  property_count: 4
+  slug: if-client-update-response
 - name: ComplianceCheckUpdateResponse
   property_count: 4
   slug: if-compliance-check-update-response
 - name: DirectDebitMandateUpdateRequestBody
   property_count: 4
   slug: if-direct-debit-mandate-update-request-body
+- name: DirectDebitPaymentGetResponse
+  property_count: 4
+  slug: if-direct-debit-payment-get-response
+- name: DirectDebitPaymentListResponse
+  property_count: 4
+  slug: if-direct-debit-payment-list-response
+- name: DirectDebitPaymentUpdateRequestBody
+  property_count: 4
+  slug: if-direct-debit-payment-update-request-body
+- name: DirectDebitPaymentUpdateResponse
+  property_count: 4
+  slug: if-direct-debit-payment-update-response
 - name: ExchangeCreateRequest
   property_count: 4
   slug: if-exchange-create-request
@@ -499,9 +591,27 @@ json_schemas:
 - name: OpenBankingConsentListResponse
   property_count: 4
   slug: if-open-banking-consent-list-response
+- name: OutgoingTransferCreateRequest
+  property_count: 4
+  slug: if-outgoing-transfer-create-request
+- name: OutgoingTransferCreateResponse
+  property_count: 4
+  slug: if-outgoing-transfer-create-response
 - name: OutgoingTransferDateMetadataResponse
   property_count: 4
   slug: if-outgoing-transfer-date-metadata-response
+- name: OutgoingTransferGetResponse
+  property_count: 4
+  slug: if-outgoing-transfer-get-response
+- name: OutgoingTransferListResponse
+  property_count: 4
+  slug: if-outgoing-transfer-list-response
+- name: OutgoingTransferUpdateRequest
+  property_count: 4
+  slug: if-outgoing-transfer-update-request
+- name: OutgoingTransferUpdateResponse
+  property_count: 4
+  slug: if-outgoing-transfer-update-response
 - name: ProvisionedAccountCreditCreateRequest
   property_count: 4
   slug: if-provisioned-account-credit-create-request
@@ -544,6 +654,36 @@ json_schemas:
 - name: UserClientRelationUpdatePlatformRequest
   property_count: 4
   slug: if-user-client-relation-update-platform-request
+- name: UserCreateRequest
+  property_count: 4
+  slug: if-user-create-request
+- name: UserCreateResponse
+  property_count: 4
+  slug: if-user-create-response
+- name: UserGetResponse
+  property_count: 4
+  slug: if-user-get-response
+- name: UserInvitationGetResponse
+  property_count: 4
+  slug: if-user-invitation-get-response
+- name: UserInvitationListResponse
+  property_count: 4
+  slug: if-user-invitation-list-response
+- name: UserInvitationUpdatePlatformRequest
+  property_count: 4
+  slug: if-user-invitation-update-platform-request
+- name: UserInvitationUpdatePlatformResponse
+  property_count: 4
+  slug: if-user-invitation-update-platform-response
+- name: UserListPlatformResponse
+  property_count: 4
+  slug: if-user-list-platform-response
+- name: UserUpdateRequest
+  property_count: 4
+  slug: if-user-update-request
+- name: UserUpdateResponse
+  property_count: 4
+  slug: if-user-update-response
 jsonld:
 - class_count: 120
   name: If Context
@@ -554,14 +694,14 @@ modified: '2026-07-19'
 name: IF
 nav: Providers
 network: true
-overview: 'IF publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Statements API, Accounts API, Balance Adjustments API, and 26 more. Tagged areas include Company, Financial Services, Embedded Finance, Banking as a Service, and Payments.
+overview: 'IF publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Account Statements API, Accounts API, Balance Adjustments API, and 26 more. Tagged areas include Company, Financial Services, Embedded Finance, Banking as a Service, and Payments.
 
 
   The IF catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  IF''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 28 more developer resources.'
-random_paper: 15
+  IF''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 36 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -576,29 +716,46 @@ rules:
     warn: 0
   slug: if-rules
 scopes:
-- name: If Scopes
+- name: IF Scopes
   scope_count: 11
   slug: if-scopes
   summary_line: 11 scopes · clientCredentials
 score:
   band: strong
-  composite: 56.3
+  composite: 58.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 19.5
+      score: 37.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.62
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 38
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.6
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 33.3
     contract_quality: 65.6
     developer_ergonomics: 64.3
-    discoverability: 79.5
-    operational_transparency: 50.0
-  previous_composite: 52.7
+    discoverability: 80.4
+    operational_transparency: 52.4
+  previous_composite: 58.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -617,9 +774,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 42.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -627,11 +784,11 @@ score:
 screenshot: https://apis.io/screenshots/if/if-2026-07-25T222048.png
 security:
 - kind: authentication
-  name: If Authentication
+  name: IF Authentication
   slug: if-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: If Domain Security
+  name: IF Domain Security
   slug: if-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: if

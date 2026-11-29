@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: 'RELATIONSHIP, NOT A CONTRACT. University of Leeds Libraries discovery and resource management run on the Ex Libris Alma library services platform with the Primo discovery layer. The tenancy is a real '
@@ -47,6 +51,7 @@ apis:
   slug: white-rose-research-online
 - baseURL: https://archive.researchdata.leeds.ac.uk/cgi/oai2
   baseurl_source: declared
+  conformant_ops: 1
   description: Filtering vocabulary over the space dataset.
   name: University of Leeds Facets API
   slug: university-of-leeds-facets-api
@@ -62,6 +67,7 @@ apis:
   slug: university-of-leeds-oai-pmh-api
 - baseURL: https://archive.researchdata.leeds.ac.uk/cgi/oai2
   baseurl_source: declared
+  conformant_ops: 0
   description: Campus and library study spaces.
   name: University of Leeds Spaces API
   slug: university-of-leeds-spaces-api
@@ -187,17 +193,32 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-leeds/terms/university-of-leeds-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-leeds-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-leeds/privacy/university-of-leeds-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-leeds-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-leeds/data-license/university-of-leeds-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-leeds-data-license.yml
 created: '2026-06-03'
 description: 'The University of Leeds is a public research university in Leeds, United Kingdom, a member of the Russell Group, with more than 34,000 students and over 7,000 staff. Its programmable footprint is small, real, and almost entirely the work of one department: University of Leeds Libraries. Four surfaces were verified live on 2026-08-30 and every one of them runs on a leeds.ac.uk host under the institution''s own operation — two self-hosted EPrints repositories exposing OAI-PMH 2.0 (Research Data Leeds, and the Digital Library of digitised Special Collections), a IIIF Image API level 0 service behind the library floor plans, and Spacefinder, an unauthenticated JSON dataset of 68 campus study spaces with geolocation, opening hours, facilities and accessibility. All four are anonymous, keyless and read-only. There is no central developer portal, no API gateway, no registration, no status page, no changelog and no published OpenAPI — the four OpenAPI documents in this repository were
   derived by API Evangelist from probed responses, not published by Leeds. Library discovery is an Ex Libris Alma/Primo tenancy and the university''s publications repository is White Rose Research Online, a three-university consortium platform; both are recorded here as tenant relationships, not as Leeds contracts. Advanced Research Computing (ARC) operates the Aire HPC service for researchers, but its allocation and service surfaces are behind institutional login.'
 examples:
 - key_count: 9
-  name: University Of Leeds Floorplans Iiif Info Example
+  name: University of Leeds Floorplans Iiif Info Example
   slug: university-of-leeds-floorplans-iiif-info-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Leeds Finops
+  name: University of Leeds Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-leeds-finops
@@ -217,21 +238,21 @@ modified: '2026-08-30'
 name: University of Leeds
 nav: Providers
 network: true
-overview: 'University of Leeds publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Facets API, IIIF Image API, OAI PMH API, and 4 more. Tagged areas include University, Higher Education, Education, United Kingdom, and Russell Group.
+overview: 'University of Leeds publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Facets API, IIIF Image API, OAI PMH API, and 4 more. Tagged areas include University, Higher Education, Education, United Kingdom, and Russell Group.
 
 
   The University of Leeds catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Leeds'' developer surface includes GitHub presence, support, engineering blog, authentication, and 22 more developer resources.'
+  University of Leeds'' developer surface includes GitHub presence, support, engineering blog, authentication, and 25 more developer resources.'
 plans:
-- name: University Of Leeds Plans Pricing
+- name: University of Leeds Plans Pricing
   plan_count: 2
   slug: university-of-leeds-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: University Of Leeds Rate Limits
+  name: University of Leeds Rate Limits
   slug: university-of-leeds-rate-limits
 rules:
 - authorship: derived
@@ -246,15 +267,26 @@ rules:
     warn: 0
   slug: university-of-leeds-rules
 scopes:
-- name: University Of Leeds Scopes
+- name: University of Leeds Scopes
   scope_count: 0
   slug: university-of-leeds-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.9
+  composite: 29.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 27.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.96
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 49.8
     catalog_earned_first_party: 0.0
     catalog_gap: 65.3
@@ -262,12 +294,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 3.8
-    contract_quality: 21.4
+    contract_quality: 24.0
     developer_ergonomics: 35.7
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -276,7 +308,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 27.9
+  previous_composite: 29.0
   provenance:
     conformance: derived
     contracts:
@@ -289,9 +321,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -300,11 +332,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-leeds/university-of-leeds-2026-10-11T131445.png
 security:
 - kind: authentication
-  name: University Of Leeds Authentication
+  name: University of Leeds Authentication
   slug: university-of-leeds-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Leeds Domain Security
+  name: University of Leeds Domain Security
   slug: university-of-leeds-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-leeds

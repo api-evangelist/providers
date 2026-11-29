@@ -13,22 +13,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 2.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -106,6 +110,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/envisagenow-llms.txt
+- group: other
+  href: https://artifacts.apis.io/envisagenow/privacy/envisagenow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/envisagenow-privacy-policy.yml
 created: '2026-07-17'
 description: Envisage Technologies LLC builds the Acadis Readiness Suite, a unified public-safety training, compliance, and performance management software platform used by more than 10,000 agencies and 2 million-plus first responders across law enforcement, fire and rescue, corrections, emergency communications, federal, military, and local-government organizations. Product lines include the Acadis Readiness Suite (recruit & hire, training & testing, compliance management, academy automation, performance management, internal affairs and case management, inventory, budgeting, and a blended/virtual LMS), Guardian Tracking (an early-intervention system for smaller agencies), and the Acadis Network for individuals. The company operates as envisagenow.com (now redirecting to acadis.com) and is a portfolio company of Norwest Venture Partners. Envisage publishes no public developer API; this profile is API Evangelist enrichment assembled from publicly discoverable surfaces only, including the
   Acadis Readiness Community Salesforce Experience Cloud identity provider.
@@ -118,8 +127,8 @@ network: true
 overview: 'Envisagenow is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Public Safety, Training, Compliance, and Performance Management.
 
 
-  Envisagenow''s developer surface includes engineering blog, support, developer portal, authentication, and 10 more developer resources.'
-random_paper: 14
+  Envisagenow''s developer surface includes engineering blog, support, developer portal, authentication, and 11 more developer resources.'
+random_paper: 20
 scopes:
 - name: Envisagenow Scopes
   scope_count: 36
@@ -127,9 +136,20 @@ scopes:
   summary_line: 36 scopes · authorizationCode
 score:
   band: emerging
-  composite: 21.7
+  composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.45
+      facet: regulatory
+      mean: 13.3
+      score: 36.3
+      weight: 0.15
+    base: 19.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.81
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -137,13 +157,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 21.7
+    operational_transparency: 9.5
+  previous_composite: 22.8
   provenance:
     conformance: first-party
   regulatory:
@@ -152,8 +172,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

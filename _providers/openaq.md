@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Openaq Agentic Access
+  name: OpenAQ Agentic Access
   operation_count: 64
   slug: openaq-agentic-access
   summary_line: 64 operations
@@ -256,6 +260,11 @@ collections:
   name: OpenAQ
   slug: open-openaq
 common:
+- group: other
+  href: https://artifacts.apis.io/openaq/capabilities/openaq-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/openaq-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/openaq/plans/openaq-plans-pricing.yml
   title: ''
@@ -316,7 +325,7 @@ description: OpenAQ is a non-profit organization that focuses on collecting and 
 finops:
 - has_sources: false
   method: generated
-  name: Openaq Finops
+  name: OpenAQ Finops
   primary_unit: request
   service_category: API
   slug: openaq-finops
@@ -327,21 +336,21 @@ modified: '2026-10-06'
 name: OpenAQ
 nav: Providers
 network: true
-overview: 'OpenAQ publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Averages API, Cities API, Countries API, and 20 more. Tagged areas include Data and Data Quality.
+overview: 'OpenAQ publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Averages API, Cities API, Countries API, and 20 more. Tagged areas include Data and Data Quality.
 
 
   The OpenAQ catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OpenAQ''s developer surface includes authentication, developer portal, and 10 more developer resources.'
+  OpenAQ''s developer surface includes authentication, developer portal, and 11 more developer resources.'
 plans:
-- name: Openaq Plans Pricing
+- name: OpenAQ Plans Pricing
   plan_count: 3
   slug: openaq-plans-pricing
 random_paper: 20
 rate_limits:
 - limit_count: 5
-  name: Openaq Rate Limits
+  name: OpenAQ Rate Limits
   slug: openaq-rate-limits
 rules:
 - authorship: generated
@@ -358,9 +367,20 @@ rules:
   slug: openaq-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 30.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.2
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -368,13 +388,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 45.0
+    contract_quality: 52.9
     developer_ergonomics: 31.0
     discoverability: 57.1
-    operational_transparency: 23.7
-  previous_composite: 29.8
+    operational_transparency: 21.4
+  previous_composite: 31.2
   provenance:
     agentic_access: derived
     contracts:
@@ -388,8 +408,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -398,15 +418,15 @@ score:
 screenshot: https://apis.io/screenshots/openaq/openaq-2026-06-20T190913.png
 security:
 - kind: authentication
-  name: Openaq Authentication
+  name: OpenAQ Authentication
   slug: openaq-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Openaq Domain Security
+  name: OpenAQ Domain Security
   slug: openaq-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Openaq Vulnerability Disclosure
+  name: OpenAQ Vulnerability Disclosure
   slug: openaq-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: openaq

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.5
-  scored_at: '2026-11-06'
+  score: 52.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Trendsapi Ai Agentic Access
+  name: trendsapi-ai Agentic Access
   operation_count: 1
   slug: trendsapi-ai-agentic-access
   summary_line: 1 operation
@@ -57,7 +61,7 @@ apis:
   description: Trend data operations
   name: trendsapi-ai Trends API
   slug: trendsapi-ai-trends-api
-artifact_total: 21
+artifact_total: 22
 common:
 - group: agent
   href: https://artifacts.apis.io/trendsapi-ai/agentic-access/trendsapi-ai-agentic-access.yml
@@ -190,6 +194,31 @@ common:
   title: ''
   type: LLMsTxt
   url: https://trendsapi.ai/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/trendsapi-ai/terms/trendsapi-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trendsapi-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trendsapi-ai/privacy/trendsapi-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trendsapi-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trendsapi-ai/eligibility/trendsapi-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trendsapi-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trendsapi-ai/ai-preferences/trendsapi-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trendsapi-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trendsapi-ai/data-license/trendsapi-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trendsapi-ai-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -205,6 +234,14 @@ coverage:
   state: gated
 created: '2026-10-29'
 description: Trends API provides a single REST endpoint delivering trend data aggregated from 49 platforms including Google, TikTok, Amazon, Reddit, YouTube, Steam, npm and more. The service normalizes scores on a 0‑100 scale, offers 100 free requests per month with no credit‑card required, and supports JSON responses for easy integration into applications, dashboards, and analytics pipelines. It aims to simplify access to up‑to‑date popularity metrics across major online services for developers, marketers, and data scientists.
+finops:
+- has_sources: true
+  method: derived
+  name: trendsapi-ai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: trendsapi-ai-finops
+  template: true
 image: https://trendsapi.ai/og-image.png
 json_schemas:
 - name: GetContextRequest
@@ -245,15 +282,15 @@ overview: 'trendsapi-ai publishes 1 API contract indexed on the [APIs.io](https:
   The trendsapi-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  trendsapi-ai''s developer surface includes authentication, getting-started guide, documentation, API reference, pricing, engineering blog, and 22 more developer resources.'
+  trendsapi-ai''s developer surface includes authentication, getting-started guide, documentation, API reference, pricing, engineering blog, and 27 more developer resources.'
 plans:
-- name: Trendsapi Ai Plans Pricing
+- name: trendsapi-ai Plans Pricing
   plan_count: 4
   slug: trendsapi-ai-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Trendsapi Ai Rate Limits
+  name: trendsapi-ai Rate Limits
   slug: trendsapi-ai-rate-limits
 rules:
 - authorship: generated
@@ -269,27 +306,44 @@ rules:
     warn: 1
   slug: trendsapi-ai-rules
 scopes:
-- name: Trendsapi Ai Scopes
+- name: trendsapi-ai Scopes
   scope_count: 0
   slug: trendsapi-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 46.1
+  band: strong
+  composite: 56.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.43
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 66.9
-    developer_ergonomics: 41.0
-    discoverability: 75.0
+    contract_quality: 78.1
+    developer_ergonomics: 56.4
+    discoverability: 85.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -297,7 +351,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.0
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -313,21 +367,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/trendsapi-ai/trendsapi-ai-2026-11-03T145049.png
 security:
 - kind: authentication
-  name: Trendsapi Ai Authentication
+  name: trendsapi-ai Authentication
   slug: trendsapi-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Trendsapi Ai Domain Security
+  name: trendsapi-ai Domain Security
   slug: trendsapi-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

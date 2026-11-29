@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Imdb Api Agentic Access
+  name: IMDb-API Agentic Access
   operation_count: 37
   slug: imdb-api-agentic-access
   summary_line: 37 operations
@@ -201,22 +205,22 @@ created: '2026-05-28'
 description: Community web service (operated under the IMDb-API / TV-API brand) providing movie, TV series and cast information in JSON. Aggregates data from IMDb, TheMovieDb, Wikipedia, Rotten Tomatoes, Metacritic, TheTVDB, FilmAffinity and YouTube. Originally hosted at imdb-api.com and migrated to tv-api.com. Operated by the IMDb-API GitHub user (open source C# client library and Windows client app). NOT an official IMDb / Amazon product — IMDb itself does not expose a public API; community scrapers such as this one (alongside OMDb, TMDB and Apify's IMDb scraper) fill the gap.
 examples:
 - key_count: 3
-  name: Imdb Api Fullcast Example
+  name: IMDb-API Fullcast Example
   slug: imdb-api-fullcast-example
 - key_count: 3
-  name: Imdb Api Ratings Example
+  name: IMDb-API Ratings Example
   slug: imdb-api-ratings-example
 - key_count: 3
-  name: Imdb Api Search Example
+  name: IMDb-API Search Example
   slug: imdb-api-search-example
 - key_count: 3
-  name: Imdb Api Title Example
+  name: IMDb-API Title Example
   slug: imdb-api-title-example
 - key_count: 3
-  name: Imdb Api Top250Movies Example
+  name: IMDb-API Top250Movies Example
   slug: imdb-api-top250movies-example
 - key_count: 3
-  name: Imdb Api Usage Example
+  name: IMDb-API Usage Example
   slug: imdb-api-usage-example
 features:
 - description: Full movie / series / episode metadata by IMDb tt-id.
@@ -242,7 +246,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Imdb Api Finops
+  name: IMDb-API Finops
   primary_unit: requests per day
   service_category: ''
   slug: imdb-api-finops
@@ -286,13 +290,13 @@ json_schemas:
   property_count: 3
   slug: imdb-api-usage
 json_structures:
-- name: Imdb Api Name Structure
+- name: IMDb-API Name Structure
   property_count: 0
   slug: imdb-api-name-structure
-- name: Imdb Api Rating Structure
+- name: IMDb-API Rating Structure
   property_count: 0
   slug: imdb-api-rating-structure
-- name: Imdb Api Title Structure
+- name: IMDb-API Title Structure
   property_count: 0
   slug: imdb-api-title-structure
 jsonld:
@@ -305,7 +309,7 @@ modified: '2026-10-06'
 name: IMDb-API
 nav: Providers
 network: true
-overview: 'IMDb-API publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including External API, Lists API, Name API, and 3 more. Tagged areas include Video, Movies, TV, Entertainment, and Metadata.
+overview: 'IMDb-API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including External API, Lists API, Name API, and 3 more. Tagged areas include Video, Movies, TV, Entertainment, and Metadata.
 
 
   The IMDb-API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -313,16 +317,16 @@ overview: 'IMDb-API publishes 6 API contracts indexed on the [APIs.io](https://a
 
   IMDb-API''s developer surface includes engineering blog, authentication, pricing, signup flow, tooling, and 15 more developer resources.'
 plans:
-- name: Imdb Api Plans Pricing
+- name: IMDb-API Plans Pricing
   plan_count: 4
   slug: imdb-api-plans-pricing
-- name: Imdb Api Price Estimates
+- name: IMDb-API Price Estimates
   plan_count: 0
   slug: imdb-api-price-estimates
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Imdb Api Rate Limits
+  name: IMDb-API Rate Limits
   slug: imdb-api-rate-limits
 rules:
 - authorship: generated
@@ -350,9 +354,20 @@ rules:
   slug: imdb-api-rules
 score:
   band: developing
-  composite: 47.2
+  composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 46.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.36
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
@@ -360,13 +375,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 27.3
-    contract_quality: 63.0
+    contract_quality: 70.6
     developer_ergonomics: 38.1
-    discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 47.2
+    discoverability: 66.1
+    operational_transparency: 4.8
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
     contracts:
@@ -379,9 +394,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -390,11 +405,11 @@ score:
 screenshot: https://apis.io/screenshots/imdb-api/imdb-api-2026-06-20T183246.png
 security:
 - kind: authentication
-  name: Imdb Api Authentication
+  name: IMDb-API Authentication
   slug: imdb-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Imdb Api Domain Security
+  name: IMDb-API Domain Security
   slug: imdb-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: imdb-api

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Certman is a cloud-based certificate authority management platform. This API allows you to manage Certificate Authorities and issue, renew, and revoke certificates programmatically.
@@ -131,6 +135,21 @@ common:
   title: ''
   type: Website
   url: https://certman.app/
+- group: commercial
+  href: https://artifacts.apis.io/certman-app/terms/certman-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/certman-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/certman-app/privacy/certman-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/certman-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/certman-app/eligibility/certman-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/certman-app-eligibility.yml
 created: '2026-11-03'
 description: Certman provides a scalable Certificate Authority platform that automates PKI management for developers and enterprises. It enables creation of root CAs, issuance of unlimited TLS certificates, and integration via API to streamline internal certificate workflows across home labs, DevOps pipelines, and large-scale production environments.
 image: https://certman.app/og-image.png
@@ -142,29 +161,48 @@ network: true
 overview: 'Certman is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Certificate Authority, PKI, TLS, and Automation.
 
 
-  Certman''s developer surface includes pricing, documentation, getting-started guide, and 16 more developer resources.'
+  Certman''s developer surface includes pricing, documentation, getting-started guide, and 19 more developer resources.'
 plans:
-- name: Certman App Plans Pricing
+- name: Certman Plans Pricing
   plan_count: 3
   slug: certman-app-plans-pricing
-random_paper: 8
+random_paper: 20
 score:
-  band: emerging
-  composite: 22.3
+  band: thin
+  composite: 31.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 29.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.29
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 12.5
-    discoverability: 57.1
-    operational_transparency: 7.9
+    developer_ergonomics: 23.2
+    discoverability: 75.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.3
   provenance:
     conformance: derived
     mcp: unknown
@@ -174,20 +212,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Certman App Domain Security
+  name: Certman Domain Security
   slug: certman-app-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Certman App Vulnerability Disclosure
+  name: Certman Vulnerability Disclosure
   slug: certman-app-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

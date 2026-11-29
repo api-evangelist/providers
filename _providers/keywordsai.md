@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-06'
+  score: 51.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Keywordsai Agentic Access
+  name: Keywords AI Agentic Access
   operation_count: 20
   slug: keywordsai-agentic-access
   summary_line: 20 operations · 11 acting
@@ -195,12 +199,17 @@ common:
   title: ''
   type: FinOps
   url: finops/keywordsai-finops.yml
+- group: other
+  href: https://artifacts.apis.io/keywordsai/compliance/keywordsai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/keywordsai-compliance.yml
 created: '2026-06-20'
 description: Keywords AI is an LLM observability and gateway platform. It exposes an OpenAI-compatible proxy (chat completions across 250+ models) plus REST APIs for request logging, prompt management, threads, evaluations, and traces - all under a single Bearer-authenticated API at https://api.keywordsai.co/api. (The company is rebranding to Respan; the keywordsai.co host and API remain active.)
 finops:
 - has_sources: true
   method: generated
-  name: Keywordsai Finops
+  name: Keywords AI Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: keywordsai-finops
@@ -215,21 +224,21 @@ modified: '2026-10-06'
 name: Keywords AI
 nav: Providers
 network: true
-overview: 'Keywords AI publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datasets API, Evaluators API, Experiments API, and 6 more. Tagged areas include Artificial Intelligence, LLM, Observability, Gateways, and Monitoring.
+overview: 'Keywords AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Datasets API, Evaluators API, Experiments API, and 6 more. Tagged areas include Artificial Intelligence, LLM, Observability, Gateways, and Monitoring.
 
 
   The Keywords AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Keywords AI''s developer surface includes engineering blog, authentication, documentation, and 10 more developer resources.'
+  Keywords AI''s developer surface includes engineering blog, authentication, documentation, and 11 more developer resources.'
 plans:
-- name: Keywordsai Plans Pricing
+- name: Keywords AI Plans Pricing
   plan_count: 3
   slug: keywordsai-plans-pricing
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 4
-  name: Keywordsai Rate Limits
+  name: Keywords AI Rate Limits
   slug: keywordsai-rate-limits
 rules:
 - authorship: generated
@@ -246,9 +255,26 @@ rules:
   slug: keywordsai-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 31.0
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.55
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
@@ -256,13 +282,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 11.4
     contract_quality: 55.5
     developer_ergonomics: 25.0
     discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 31.0
+    operational_transparency: 11.9
+  previous_composite: 30.5
   provenance:
     agentic_access: derived
     contracts:
@@ -276,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -286,15 +312,15 @@ score:
 screenshot: https://apis.io/screenshots/keywordsai/keywordsai-2026-06-20T184016.png
 security:
 - kind: authentication
-  name: Keywordsai Authentication
+  name: Keywords AI Authentication
   slug: keywordsai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Keywordsai Domain Security
+  name: Keywords AI Domain Security
   slug: keywordsai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Keywordsai Trust Center
+  name: Keywords AI Trust Center
   slug: keywordsai-trust-center
   summary_line: HIPAA, GDPR
 slug: keywordsai

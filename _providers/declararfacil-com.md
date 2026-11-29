@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
-  name: Declararfacil Com Agentic Access
+  name: Declarar Fácil Agentic Access
   operation_count: 66
   slug: declararfacil-com-agentic-access
   summary_line: 66 operations · 30 acting
@@ -108,7 +112,7 @@ apis:
   description: The User API from Declarar Fácil — 1 operation(s) for user.
   name: Declarar Fácil User API
   slug: declararfacil-com-user-api
-artifact_total: 23
+artifact_total: 25
 common:
 - group: agent
   href: https://artifacts.apis.io/declararfacil-com/agentic-access/declararfacil-com-agentic-access.yml
@@ -220,6 +224,12 @@ json_schemas:
 - name: InvoiceUpdateInput
   property_count: 34
   slug: declararfacil-com-invoice-update-input
+- name: ManualExpenseInput
+  property_count: 10
+  slug: declararfacil-com-manual-expense-input
+- name: ProfileInput
+  property_count: 13
+  slug: declararfacil-com-profile-input
 jsonld:
 - class_count: 9
   name: Declararfacil Com Context
@@ -230,14 +240,14 @@ modified: '2026-11-05'
 name: Declarar Fácil
 nav: Providers
 network: true
-overview: 'Declarar Fácil publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aeat API, Agent API, Bank Expenses API, and 9 more. Tagged areas include Finance, Accounting, Tax, Automation, and Artificial Intelligence.
+overview: 'Declarar Fácil publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Aeat API, Agent API, Bank Expenses API, and 9 more. Tagged areas include Finance, Accounting, Tax, Automation, and Artificial Intelligence.
 
 
   The Declarar Fácil catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Declarar Fácil''s developer surface includes authentication and 15 more developer resources.'
-random_paper: 1
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -253,7 +263,24 @@ rules:
   slug: declararfacil-com-rules
 score:
   band: thin
-  composite: 31.7
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.23
   coverage:
     artifact_dirs: 19
     catalog_earned: 62.8
@@ -261,13 +288,15 @@ score:
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 58.9
+    contract_quality: 67.2
     developer_ergonomics: 11.9
-    discoverability: 66.1
+    discoverability: 83.9
     operational_transparency: 0.0
+  previous_composite: 33.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -282,20 +311,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Declararfacil Com Authentication
+  name: Declarar Fácil Authentication
   slug: declararfacil-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Declararfacil Com Domain Security
+  name: Declarar Fácil Domain Security
   slug: declararfacil-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: declararfacil-com

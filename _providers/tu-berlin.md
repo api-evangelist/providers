@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.3
-  scored_at: '2026-11-06'
+  score: 4.1
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: Open Archives Initiative Protocol for Metadata Harvesting (OAI-PMH 2.0) endpoint for DepositOnce, TU Berlin's institutional repository for publications and research data, operated by the University Li
@@ -202,13 +206,23 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/tu-berlin/privacy/tu-berlin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tu-berlin-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/tu-berlin/data-license/tu-berlin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tu-berlin-data-license.yml
 created: '2026-06-03'
 description: 'Technische Universität Berlin (TU Berlin) is a public technical research university in Berlin, Germany, and a member of the Berlin University Alliance and the TU9 alliance of German institutes of technology. It operates no central developer portal, publishes no OpenAPI, AsyncAPI or apis.json of its own, and sells no API product — its programmable footprint is the set of standards-based endpoints its own IT units expose on its own hosts, running third-party software. Confirmed live and unauthenticated: the DepositOnce institutional repository (DSpace 9, OAI-PMH with 15 metadata formats, a REST/HAL API and an OpenSearch description, minting DataCite DOIs under prefix 10.14279); a Shibboleth SAML 2.0 Identity Provider whose federation metadata is public (entityID https://ephraim.tu-berlin.de/shibboleth, DFN-AAI); a self-hosted GitLab whose REST v4 lists 2,851 public projects without credentials and which is its own OAuth2/OIDC provider; a Matrix homeserver (Synapse) with the Client-Server
   API answering openly; and ISIS, the institutional Moodle, acting as an LTI 1.3 platform with a public keyset. Library discovery is an Ex Libris Primo tenant, not TU Berlin engineering. Nothing here is an institution-authored contract, and none is claimed.'
 finops:
 - has_sources: true
   method: generated
-  name: Tu Berlin Finops
+  name: Technical University of Berlin Finops
   primary_unit: ''
   service_category: Education
   slug: tu-berlin-finops
@@ -230,26 +244,37 @@ overview: 'Technical University of Berlin is listed with 8 APIs on the [APIs.io]
   The Technical University of Berlin catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Technical University of Berlin''s developer surface includes documentation, engineering blog, support, authentication, and 28 more developer resources.'
+  Technical University of Berlin''s developer surface includes documentation, engineering blog, support, authentication, and 30 more developer resources.'
 plans:
-- name: Tu Berlin Plans Pricing
+- name: Technical University of Berlin Plans Pricing
   plan_count: 2
   slug: tu-berlin-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Tu Berlin Rate Limits
+  name: Technical University of Berlin Rate Limits
   slug: tu-berlin-rate-limits
 scopes:
-- name: Tu Berlin Scopes
+- name: Technical University of Berlin Scopes
   scope_count: 26
   slug: tu-berlin-scopes
   summary_line: 26 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: thin
-  composite: 31.9
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 18.4
+      score: 42.2
+      weight: 0.15
+    base: 29.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.68
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -257,12 +282,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 28.6
     discoverability: 71.4
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -271,7 +296,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 31.9
+  previous_composite: 32.7
   provenance:
     conformance: first-party
   regulatory:
@@ -280,8 +305,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 42.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -290,11 +315,11 @@ score:
 screenshot: https://apis.io/screenshots/tu-berlin/tu-berlin-2026-06-20T195818.png
 security:
 - kind: authentication
-  name: Tu Berlin Authentication
+  name: Technical University of Berlin Authentication
   slug: tu-berlin-authentication
   summary_line: 7 schemes
 - kind: domain-security
-  name: Tu Berlin Domain Security
+  name: Technical University of Berlin Domain Security
   slug: tu-berlin-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: tu-berlin

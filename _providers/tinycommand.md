@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - baseURL: https://mcp.tinycommand.com
@@ -70,7 +74,7 @@ apis:
   description: 'TinyCommand TinyWorkflows 96 articles Visual automation builder. Connect apps, add logic, an API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026'
   name: TinyCommand TinyWorkflows 96 articles Visual automation builder. Connect apps, add logic, an API
   slug: workflows-api
-artifact_total: 19
+artifact_total: 20
 asyncapis:
 - description: ''
   name: Tinycommand Webhooks
@@ -221,6 +225,41 @@ common:
   title: ''
   type: APIReference
   url: https://tinycommand.com/docs
+- group: commercial
+  href: https://artifacts.apis.io/tinycommand/terms/tinycommand-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tinycommand-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tinycommand/privacy/tinycommand-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tinycommand-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/tinycommand/deprecation/tinycommand-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/tinycommand-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tinycommand/compliance/tinycommand-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tinycommand-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tinycommand/eligibility/tinycommand-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tinycommand-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tinycommand/ai-preferences/tinycommand-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tinycommand-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tinycommand/data-license/tinycommand-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tinycommand-data-license.yml
 coverage:
   checked: '2026-10-19'
   detail: Documentation at https://tinycommand.com/docs is a JavaScript‑rendered Next.js site with no static OpenAPI spec.
@@ -231,6 +270,14 @@ coverage:
   state: unreadable
 created: '2026-10-19'
 description: TinyCommand provides an all‑in‑one platform that automates every stage of the hiring process, from lead capture and enrichment to AI‑driven candidate outreach, workflow orchestration, and analytics. The SaaS solution combines forms, tables, workflows, agents, email campaigns, SEO tools, and AI writers to help recruiters and hiring teams streamline recruitment, improve visibility, and close hires faster. It offers flexible pricing, a free forever plan, and integrations with popular tools, positioning itself as a comprehensive recruitment automation hub.
+finops:
+- has_sources: true
+  method: derived
+  name: TinyCommand Finops
+  primary_unit: seat
+  service_category: ''
+  slug: tinycommand-finops
+  template: false
 image: https://tinycommand.com/opengraph-image?947cca2a4766e94b
 json_schemas:
 - name: GetTablesTableidResponse
@@ -267,12 +314,12 @@ overview: 'TinyCommand is listed with 5 APIs on the [APIs.io](https://apis.io/) 
   The TinyCommand catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  TinyCommand''s developer surface includes getting-started guide, changelog, authentication, support, documentation, pricing, engineering blog, and 25 more developer resources.'
+  TinyCommand''s developer surface includes getting-started guide, changelog, authentication, support, documentation, pricing, engineering blog, and 32 more developer resources.'
 plans:
-- name: Tinycommand Plans Pricing
+- name: TinyCommand Plans Pricing
   plan_count: 4
   slug: tinycommand-plans-pricing
-random_paper: 11
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -287,24 +334,35 @@ rules:
     warn: 1
   slug: tinycommand-rules
 score:
-  band: developing
-  composite: 41.8
+  band: strong
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 53.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.5
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 77.8
+    artifact_dirs: 33
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.7
+  delta: 1.3
   facets:
-    access_clarity: 59.2
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 32.7
-    developer_ergonomics: 34.5
-    discoverability: 79.5
-    operational_transparency: 25.0
-  previous_composite: 53.5
+    contract_quality: 33.2
+    developer_ergonomics: 57.1
+    discoverability: 80.4
+    operational_transparency: 42.9
+  previous_composite: 55.2
   provenance:
     conformance: derived
     contracts:
@@ -318,29 +376,30 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/tinycommand/tinycommand-2026-11-03T144807.png
 security:
 - kind: authentication
-  name: Tinycommand Authentication
+  name: TinyCommand Authentication
   slug: tinycommand-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Tinycommand Domain Security
+  name: TinyCommand Domain Security
   slug: tinycommand-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tinycommand Vulnerability Disclosure
+  name: TinyCommand Vulnerability Disclosure
   slug: tinycommand-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Tinycommand Trust Center
+  name: TinyCommand Trust Center
   slug: tinycommand-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: tinycommand

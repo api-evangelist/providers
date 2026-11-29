@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -118,6 +122,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/giga-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/giga/terms/giga-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/giga-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/giga/privacy/giga-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/giga-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/giga/compliance/giga-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/giga-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/giga/eligibility/giga-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/giga-eligibility.yml
 created: '2026-07-17'
 description: Giga (legal name Giga AI, Inc.; formerly Giga ML) is a San Francisco-based agentic AI company that builds human-like voice, chat, and multimodal AI agents for high-volume enterprise customer support. Its agents run on a unified real-time orchestration layer that listens, reasons, checks connected systems, and responds in roughly half a second, resolving issues end to end rather than merely deflecting. Agents are built in Agent Canvas, a low-code studio that auto-writes policies from uploaded transcripts, and support 90 languages with real-time hallucination correction. Backed by Redpoint Ventures, Y Combinator, and Nexus Venture Partners (USD 61M Series A); customers include DoorDash, Toast, Postman, and Capital.com.
 image: https://giga.ai/og/og-default.png
@@ -129,13 +153,24 @@ network: true
 overview: 'Giga is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Voice AI, and Customer Service.
 
 
-  Giga''s developer surface includes documentation, signup flow, engineering blog, support, and 14 more developer resources.'
-random_paper: 0
+  Giga''s developer surface includes documentation, signup flow, engineering blog, support, and 18 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 20.0
+  composite: 21.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.86
+      facet: regulatory
+      mean: 17.9
+      score: 23.6
+      weight: 0.15
+    base: 20.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.0
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -143,12 +178,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -156,7 +191,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.0
+  previous_composite: 21.0
   provenance:
     conformance: first-party
   regulatory:
@@ -170,9 +205,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

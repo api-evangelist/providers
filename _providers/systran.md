@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
-  name: Systran Agentic Access
+  name: SYSTRAN Agentic Access
   operation_count: 55
   slug: systran-agentic-access
   summary_line: 55 operations · 28 acting
@@ -173,7 +177,7 @@ description: SYSTRAN is a machine translation and natural language processing co
 finops:
 - has_sources: true
   method: generated
-  name: Systran Finops
+  name: SYSTRAN Finops
   primary_unit: ''
   service_category: Machine Learning and AI
   slug: systran-finops
@@ -184,7 +188,7 @@ modified: '2026-07-03'
 name: SYSTRAN
 nav: Providers
 network: true
-overview: 'SYSTRAN publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Corpus API, Dictionary API, File Translation API, and 5 more. Tagged areas include Machine Translation, Translation, Natural Language Processing, Neural Machine Translation, and Localization.
+overview: 'SYSTRAN publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Corpus API, Dictionary API, File Translation API, and 5 more. Tagged areas include Machine Translation, Translation, Natural Language Processing, Neural Machine Translation, and Localization.
 
 
   The SYSTRAN catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -192,13 +196,13 @@ overview: 'SYSTRAN publishes 8 API contracts indexed on the [APIs.io](https://ap
 
   SYSTRAN''s developer surface includes authentication, documentation, and 8 more developer resources.'
 plans:
-- name: Systran Plans Pricing
+- name: SYSTRAN Plans Pricing
   plan_count: 4
   slug: systran-plans-pricing
-random_paper: 20
+random_paper: 8
 rate_limits:
 - limit_count: 4
-  name: Systran Rate Limits
+  name: SYSTRAN Rate Limits
   slug: systran-rate-limits
 rules:
 - authorship: generated
@@ -215,7 +219,24 @@ rules:
   slug: systran-rules
 score:
   band: thin
-  composite: 26.5
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.44
   coverage:
     artifact_dirs: 15
     catalog_earned: 47.5
@@ -225,13 +246,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 42.2
+    contract_quality: 46.0
     developer_ergonomics: 29.8
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 26.5
+    operational_transparency: 11.9
+  previous_composite: 26.4
   provenance:
     agentic_access: derived
     contracts:
@@ -244,9 +265,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -254,11 +275,11 @@ score:
 screenshot: https://apis.io/screenshots/systran/systran-2026-09-02T161649.png
 security:
 - kind: authentication
-  name: Systran Authentication
+  name: SYSTRAN Authentication
   slug: systran-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Systran Domain Security
+  name: SYSTRAN Domain Security
   slug: systran-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: systran

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: JSON REST API (v4) for the OpenX ad server. Sixteen CRUD objects (account, ad, adunit, adunitgroup, comment, creative, deal, floorrule, lineitem, optimization, order, package, paymenthistory, site, si
@@ -319,6 +323,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@OpenX
+- group: commercial
+  href: https://artifacts.apis.io/openx/terms/openx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openx-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openx/privacy/openx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/openx/eligibility/openx-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openx-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/openx/data-license/openx-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openx-data-license.yml
 created: '2026-05-25'
 description: 'OpenX is an independent supply-side platform (SSP) and programmatic ad exchange headquartered in Pasadena, California, founded in 2008. OpenX connects publishers and app developers to advertiser demand through a real-time marketplace that runs OpenRTB-based auctions across display, video, CTV, native, and mobile inventory. Its product suite is organized around the OpenX Exchange (the core marketplace), OpenXSelect (curation, deal creation, and supply-path targeting), OpenXBuild (real-time bidstream enrichment, auction insights, and identity resolution), and OpenXControl (publisher yield management and demand routing). OpenX runs five developer surfaces on api.openx.com: a REST Platform API (v4) for accounts, inventory, orders, deals, and targeting; a Reporting API for asynchronous CSV report generation across 41 dimensions and 9 metrics; an OpenXSelect GraphQL API for audiences, segments, deals, and bidder objects; an OpenXBuild Real-Time Bidstream API that a partner implements
   as a containerized enrichment service (HTTP POST /openrtb25 plus an IAB Agentic RTB Framework gRPC RTBExtensionPoint); and an undocumented but live remote MCP server. Authentication is OAuth 2.0 authorization-code with PKCE fronted by Google Cloud Identity Platform, published through real OIDC and RFC 9728 discovery documents, with a separate 90-day x-apikey credential for the GraphQL API. OpenX publishes no OpenAPI, no Postman collection, no status page, no pricing, and no security.txt, and its documentation site currently renders as a broken single-page-app shell whose underlying content survives only as a JSON search index. The company is a major contributor to the Prebid.org header-bidding ecosystem and maintains a large GitHub organization, though its first-party API client libraries were last released to a package registry in 2021 and still target a legacy OAuth 1.0 login host that now returns HTTP 502. The business model is transaction-fee based, and API access requires an active
@@ -340,26 +364,37 @@ network: true
 overview: 'OpenX is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Programmatic Advertising, Ad Exchange, Supply Side Platform, and Real-Time Bidding.
 
 
-  OpenX''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, sandbox, and 53 more developer resources.'
+  OpenX''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, sandbox, and 57 more developer resources.'
 plans:
-- name: Openx Plans Pricing
+- name: OpenX Plans Pricing
   plan_count: 0
   slug: openx-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Openx Rate Limits
+  name: OpenX Rate Limits
   slug: openx-rate-limits
 scopes:
-- name: Openx Scopes
+- name: OpenX Scopes
   scope_count: 5
   slug: openx-scopes
   summary_line: 5 scopes · authorizationCode/refreshToken
 score:
   band: thin
-  composite: 36.1
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 37.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.77
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -367,12 +402,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 69.0
-    discoverability: 73.3
-    operational_transparency: 18.4
+    discoverability: 75.0
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -380,7 +415,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 36.1
+  previous_composite: 38.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -395,9 +430,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -406,11 +441,11 @@ score:
 screenshot: https://apis.io/screenshots/openx/openx-2026-06-20T191054.png
 security:
 - kind: authentication
-  name: Openx Authentication
+  name: OpenX Authentication
   slug: openx-authentication
   summary_line: oauth2/openIdConnect/apiKey/http · 4 schemes
 - kind: domain-security
-  name: Openx Domain Security
+  name: OpenX Domain Security
   slug: openx-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: openx

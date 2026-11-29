@@ -17,21 +17,25 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 43.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.hackmd.io/v1
@@ -200,11 +205,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/hackmd-authentication.yml
-- group: docs
-  href: https://artifacts.apis.io/hackmd/openapi/_original/hackmd-openapi-original.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/hackmd-openapi-original.json
 - group: other
   href: https://artifacts.apis.io/hackmd/overlays/hackmd-openapi-overlay.yaml
   title: ''
@@ -285,12 +285,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/hackmd-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/hackmd/terms/hackmd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hackmd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hackmd/privacy/hackmd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hackmd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hackmd/eligibility/hackmd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hackmd-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hackmd/ai-preferences/hackmd-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hackmd-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hackmd/data-license/hackmd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hackmd-data-license.yml
 created: '2026-07-17'
 description: HackMD is a real-time collaborative Markdown editor and knowledge base for individuals and teams. Multiple people can co-edit a Markdown document live, organize notes into folders and team workspaces, and publish them as web pages, slide decks or books. HackMD exposes a v1 REST API at api.hackmd.io that lets developers programmatically create, read, update and delete personal and team notes, manage folders and folder ordering, upload image attachments, restore notes from trash, and read the current user profile and view history. The API authenticates with a personal access token sent as an HTTP bearer credential, is described by a published OpenAPI 3.0 specification and Swagger UI, ships an official Node.js/TypeScript client (@hackmd/api) and command-line interface, and advertises its full developer surface through an RFC 9727 api-catalog. HackMD is a Techstars-backed company.
 finops:
 - has_sources: true
   method: derived
-  name: Hackmd Finops
+  name: HackMD Finops
   primary_unit: team
   service_category: ''
   slug: hackmd-finops
@@ -301,24 +326,24 @@ modified: '2026-07-19'
 name: HackMD
 nav: Providers
 network: true
-overview: 'HackMD publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including History API, Profile API, Team Folders API, and 9 more. Tagged areas include Company, Markdown, Collaboration, Documentation, and Note Taking.
+overview: 'HackMD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including History API, Profile API, Team Folders API, and 9 more. Tagged areas include Company, Markdown, Collaboration, Documentation, and Note Taking.
 
 
   The HackMD catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HackMD''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 26 more developer resources.'
+  HackMD''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 30 more developer resources.'
 plans:
-- name: Hackmd Plans Pricing
+- name: HackMD Plans Pricing
   plan_count: 3
   slug: hackmd-plans-pricing
-- name: Hackmd Price Estimates
+- name: HackMD Price Estimates
   plan_count: 0
   slug: hackmd-price-estimates
-random_paper: 16
+random_paper: 18
 rate_limits:
 - limit_count: 2
-  name: Hackmd Rate Limits
+  name: HackMD Rate Limits
   slug: hackmd-rate-limits
 rules:
 - authorship: generated
@@ -335,23 +360,40 @@ rules:
   slug: hackmd-rules
 score:
   band: strong
-  composite: 61.3
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.47
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 53.5
+    contract_quality: 53.7
     developer_ergonomics: 68.5
     discoverability: 73.2
-    operational_transparency: 55.3
-  previous_composite: 60.6
+    operational_transparency: 57.1
+  previous_composite: 60.5
   provenance:
     conformance: derived
     contracts:
@@ -366,9 +408,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -376,11 +418,11 @@ score:
 screenshot: https://apis.io/screenshots/hackmd/hackmd-2026-07-25T220526.png
 security:
 - kind: authentication
-  name: Hackmd Authentication
+  name: HackMD Authentication
   slug: hackmd-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Hackmd Domain Security
+  name: HackMD Domain Security
   slug: hackmd-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 skill_count: 3

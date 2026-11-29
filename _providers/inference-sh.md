@@ -17,6 +17,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -24,32 +25,36 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 43.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 523
-  human_in_the_loop: 20
-  name: Inference Sh Agentic Access
+  human_in_the_loop: 7
+  name: inference-sh Agentic Access
   operation_count: 863
   slug: inference-sh-agentic-access
-  summary_line: 863 operations · 523 acting · 20 human-in-the-loop
+  summary_line: 863 operations · 523 acting · 7 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.inference.sh
@@ -59,36 +64,43 @@ apis:
   slug: inference-sh-agent-runs-api
 - baseURL: https://api.inference.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: The agents API from inference-sh — 45 operation(s) for agents.
   name: inference-sh Agents API
   slug: inference-sh-agents-api
 - baseURL: https://api.inference.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: The api-keys API from inference-sh — 4 operation(s) for api-keys.
   name: inference-sh API Keys API
   slug: inference-sh-api-keys-api
 - baseURL: https://api.inference.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: The apps API from inference-sh — 21 operation(s) for apps.
   name: inference-sh Apps API
   slug: inference-sh-apps-api
 - baseURL: https://api.inference.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: The artifacts API from inference-sh — 31 operation(s) for artifacts.
   name: inference-sh Artifacts API
   slug: inference-sh-artifacts-api
 - baseURL: https://api.inference.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: The auth API from inference-sh — 47 operation(s) for auth.
   name: inference-sh Auth API
   slug: inference-sh-auth-api
 - baseURL: https://api.inference.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: The auth-providers API from inference-sh — 3 operation(s) for auth-providers.
   name: inference-sh Auth Providers API
   slug: inference-sh-auth-providers-api
 - baseURL: https://api.inference.sh
   baseurl_source: declared
+  conformant_ops: 0
   description: The billing API from inference-sh — 39 operation(s) for billing.
   name: inference-sh Billing API
   slug: inference-sh-billing-api
@@ -377,7 +389,7 @@ apis:
   description: The vaults API from inference-sh — 6 operation(s) for vaults.
   name: inference-sh Vaults API
   slug: inference-sh-vaults-api
-artifact_total: 73
+artifact_total: 74
 common:
 - group: agent
   href: https://artifacts.apis.io/inference-sh/agentic-access/inference-sh-agentic-access.yml
@@ -549,13 +561,21 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: Inference Shell Inc. provides a cloud platform that lets developers run any AI model through a single unified API. The service offers durable execution, human‑in‑the‑loop approval, real‑time observability, and hundreds of integrations. It includes a free tier, pricing plans, comprehensive documentation, and open‑source SDKs, enabling rapid building of production‑grade AI agents.
+finops:
+- has_sources: true
+  method: derived
+  name: inference-sh Finops
+  primary_unit: ''
+  service_category: ''
+  slug: inference-sh-finops
+  template: true
 image: https://cloud.inference.sh/web/assets/logo.svg
 layout: provider
 modified: '2026-10-30'
 name: inference-sh
 nav: Providers
 network: true
-overview: 'inference-sh publishes 65 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Runs API, Agents API, API Keys API, and 62 more. Tagged areas include Artificial Intelligence, Machine Learning, Platform, and Inference.
+overview: 'inference-sh publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including Agent Runs API, Agents API, API Keys API, and 62 more. Tagged areas include Artificial Intelligence, Machine Learning, Platform, and Inference.
 
 
   The inference-sh catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -563,13 +583,13 @@ overview: 'inference-sh publishes 65 API contracts indexed on the [APIs.io](http
 
   inference-sh''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 27 more developer resources.'
 plans:
-- name: Inference Sh Plans Pricing
+- name: inference-sh Plans Pricing
   plan_count: 4
   slug: inference-sh-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 3
-  name: Inference Sh Rate Limits
+  name: inference-sh Rate Limits
   slug: inference-sh-rate-limits
 rules:
 - authorship: generated
@@ -585,24 +605,47 @@ rules:
     warn: 2
   slug: inference-sh-rules
 score:
-  band: developing
-  composite: 48.2
+  band: strong
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.19
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 60.5
     catalog_earned_first_party: 24.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.1
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 38.6
-    developer_ergonomics: 52.9
-    discoverability: 57.1
-    operational_transparency: 39.5
-  previous_composite: 60.3
+    contract_quality: 45.9
+    developer_ergonomics: 73.1
+    discoverability: 75.0
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -618,30 +661,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/inference-sh/inference-sh-2026-11-03T133750.png
 security:
 - kind: authentication
-  name: Inference Sh Authentication
+  name: inference-sh Authentication
   slug: inference-sh-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Inference Sh Domain Security
+  name: inference-sh Domain Security
   slug: inference-sh-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Inference Sh Vulnerability Disclosure
+  name: inference-sh Vulnerability Disclosure
   slug: inference-sh-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Inference Sh Trust Center
+  name: inference-sh Trust Center
   slug: inference-sh-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 slug: inference-sh

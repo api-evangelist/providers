@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.wevat.com/terms-and-conditions
+- group: other
+  href: https://artifacts.apis.io/wevat/privacy/wevat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wevat-privacy-policy.yml
 created: '2026-07-17'
 description: Wevat is a Seedcamp-backed fintech and travel-tech company operating a mobile app that digitizes VAT (Value Added Tax) refunds for international travellers shopping in France. Instead of paper tax-free forms, shoppers photograph their invoices in the Wevat app, which consolidates purchases across stores into a single digital tax-refund form, validates it at the departure point, and pays out the refund (up to around 13% of spend) in the traveller's chosen currency via credit card, bank transfer, Alipay, or WeChat Pay. Wevat is a consumer mobile-app product and does not currently publish a public developer API, SDK, or API documentation surface; this profile captures its public web and business identity.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/wevat.png
@@ -76,13 +85,24 @@ network: true
 overview: 'Wevat is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Payments, VAT Refund, and Tax-Free Shopping.
 
 
-  Wevat''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 23
+  Wevat''s developer surface includes engineering blog, support, and 5 more developer resources.'
+random_paper: 5
 score:
   band: minimal
-  composite: 9.4
+  composite: 8.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 10.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.64
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +110,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.4
+  previous_composite: 8.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

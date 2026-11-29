@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 3
@@ -54,11 +58,13 @@ apis:
   slug: one-codex-account-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Alignments API from One Codex — 9 operation(s) for alignments.
   name: One Codex Alignments API
   slug: one-codex-alignments-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Analyses API from One Codex — 9 operation(s) for analyses.
   name: One Codex Analyses API
   slug: one-codex-analyses-api
@@ -79,11 +85,13 @@ apis:
   slug: one-codex-assets-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Classifications API from One Codex — 11 operation(s) for classifications.
   name: One Codex Classifications API
   slug: one-codex-classifications-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Controls API from One Codex — 9 operation(s) for controls.
   name: One Codex Controls API
   slug: one-codex-controls-api
@@ -99,6 +107,7 @@ apis:
   slug: one-codex-events-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Functional Profiles API from One Codex — 10 operation(s) for functional profiles.
   name: One Codex Functional Profiles API
   slug: one-codex-functional-profiles-api
@@ -109,46 +118,55 @@ apis:
   slug: one-codex-genomes-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Jobs API from One Codex — 4 operation(s) for jobs.
   name: One Codex Jobs API
   slug: one-codex-jobs-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Metadata API from One Codex — 2 operation(s) for metadata.
   name: One Codex Metadata API
   slug: one-codex-metadata-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Mlsts API from One Codex — 9 operation(s) for mlsts.
   name: One Codex Mlsts API
   slug: one-codex-mlsts-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Panels API from One Codex — 9 operation(s) for panels.
   name: One Codex Panels API
   slug: one-codex-panels-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Projects API from One Codex — 7 operation(s) for projects.
   name: One Codex Projects API
   slug: one-codex-projects-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Reports API from One Codex — 9 operation(s) for reports.
   name: One Codex Reports API
   slug: one-codex-reports-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Samples API from One Codex — 11 operation(s) for samples.
   name: One Codex Samples API
   slug: one-codex-samples-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Sequencing API from One Codex — 4 operation(s) for sequencing.
   name: One Codex Sequencing API
   slug: one-codex-sequencing-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Tags API from One Codex — 2 operation(s) for tags.
   name: One Codex Tags API
   slug: one-codex-tags-api
@@ -159,6 +177,7 @@ apis:
   slug: one-codex-taxa-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Users API from One Codex — 2 operation(s) for users.
   name: One Codex Users API
   slug: one-codex-users-api
@@ -169,6 +188,7 @@ apis:
   slug: one-codex-webhooks-api
 - baseURL: https://app.onecodex.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Workflows API from One Codex — 9 operation(s) for workflows.
   name: One Codex Workflows API
   slug: one-codex-workflows-api
@@ -418,6 +438,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/one-codex/terms/one-codex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/one-codex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/one-codex/privacy/one-codex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/one-codex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/one-codex/eligibility/one-codex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/one-codex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/one-codex/ai-preferences/one-codex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/one-codex-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/one-codex/data-license/one-codex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/one-codex-data-license.yml
 created: '2026-07-17'
 description: One Codex is a microbial genomics data platform for fast, reproducible microbiome sequencing and analysis. Its cloud platform pairs the "world's largest microbial reference database" with automated shotgun and amplicon pipelines, sample management, and collaboration for academic institutions, biotech companies, and clinical laboratories. Beyond the web application, One Codex exposes a RESTful JSON API (self-described with JSON Schema) covering samples, analyses, classifications, panels, alignments, MLST, functional profiles, jobs/workflows, projects, metadata, tags, documents, sequencing batches, events, and webhooks — plus an official `onecodex` Python client and CLI. The company also offers a Genome Library and end-to-end microbiome sequencing services. One Codex is a portfolio company of DCVC.
 finops:
@@ -434,18 +479,18 @@ modified: '2026-10-06'
 name: One Codex
 nav: Providers
 network: true
-overview: 'One Codex publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Alignments API, Analyses API, and 22 more. Tagged areas include Company, Genomics, Microbiome, Bioinformatics, and Metagenomics.
+overview: 'One Codex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Account API, Alignments API, Analyses API, and 22 more. Tagged areas include Company, Genomics, Microbiome, Bioinformatics, and Metagenomics.
 
 
   The One Codex catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  One Codex''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, authentication, and 29 more developer resources.'
+  One Codex''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, authentication, and 34 more developer resources.'
 plans:
 - name: One Codex Plans Pricing
   plan_count: 0
   slug: one-codex-plans-pricing
-random_paper: 10
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -461,23 +506,40 @@ rules:
   slug: one-codex-rules
 score:
   band: strong
-  composite: 58.7
+  composite: 60.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 56.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.93
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 56.4
+    contract_quality: 62.0
     developer_ergonomics: 68.5
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 57.5
+    operational_transparency: 35.7
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -498,8 +560,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

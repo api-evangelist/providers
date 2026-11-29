@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Scalablepress Agentic Access
+  name: Scalable Press Agentic Access
   operation_count: 24
   slug: scalablepress-agentic-access
   summary_line: 24 operations · 10 acting
@@ -80,6 +84,7 @@ apis:
   slug: scalablepress-order-api
 - baseURL: https://api.scalablepress.com/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: Product catalog, categories, availability, and item details.
   name: Scalable Press Product API
   slug: scalablepress-product-api
@@ -174,7 +179,7 @@ description: Scalable Press is a technology-driven print-on-demand and fulfillme
 finops:
 - has_sources: true
   method: generated
-  name: Scalablepress Finops
+  name: Scalable Press Finops
   primary_unit: ''
   service_category: Print on Demand and Fulfillment
   slug: scalablepress-finops
@@ -185,7 +190,7 @@ modified: '2026-07-11'
 name: Scalable Press
 nav: Providers
 network: true
-overview: 'Scalable Press publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Customization API, Design API, and 5 more. Tagged areas include Print on Demand, Fulfillment, Apparel, Custom Printing, and E-Commerce.
+overview: 'Scalable Press publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Billing API, Customization API, Design API, and 5 more. Tagged areas include Print on Demand, Fulfillment, Apparel, Custom Printing, and E-Commerce.
 
 
   The Scalable Press catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -193,13 +198,13 @@ overview: 'Scalable Press publishes 8 API contracts indexed on the [APIs.io](htt
 
   Scalable Press'' developer surface includes authentication, documentation, signup flow, and 8 more developer resources.'
 plans:
-- name: Scalablepress Plans Pricing
+- name: Scalable Press Plans Pricing
   plan_count: 2
   slug: scalablepress-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 3
-  name: Scalablepress Rate Limits
+  name: Scalable Press Rate Limits
   slug: scalablepress-rate-limits
 rules:
 - authorship: generated
@@ -216,9 +221,26 @@ rules:
   slug: scalablepress-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.74
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -226,13 +248,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 50.4
+    contract_quality: 54.9
     developer_ergonomics: 29.8
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 30.3
+    operational_transparency: 7.1
+  previous_composite: 29.7
   provenance:
     agentic_access: derived
     contracts:
@@ -245,9 +267,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -255,11 +277,11 @@ score:
 screenshot: https://apis.io/screenshots/scalablepress/scalablepress-2026-09-02T154501.png
 security:
 - kind: authentication
-  name: Scalablepress Authentication
+  name: Scalable Press Authentication
   slug: scalablepress-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Scalablepress Domain Security
+  name: Scalable Press Domain Security
   slug: scalablepress-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: scalablepress

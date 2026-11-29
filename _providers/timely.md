@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,24 +39,30 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 3
-  name: Timely Agentic Access
+  name: Timely (Memory AS) Agentic Access
   operation_count: 92
   slug: timely-agentic-access
   summary_line: 92 operations · 55 acting · 3 human-in-the-loop
 api_count: 1
-artifact_total: 19
+artifact_total: 20
 asyncapis:
 - description: ''
   name: Timely Webhooks
   slug: timely-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/timely/capabilities/timely-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/timely-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/timely/agentic-access/timely-agentic-access.yml
   title: ''
@@ -201,6 +210,36 @@ common:
   title: ''
   type: Website
   url: https://timelyapp.com/
+- group: commercial
+  href: https://artifacts.apis.io/timely/terms/timely-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/timely-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/timely/privacy/timely-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/timely-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/timely/compliance/timely-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/timely-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/timely/eligibility/timely-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/timely-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/timely/ai-preferences/timely-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/timely-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/timely/data-license/timely-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/timely-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: Timely's developer portal renders the API reference via JavaScript and does not expose a machine‑readable OpenAPI or other contract.
@@ -211,6 +250,14 @@ coverage:
   state: unreadable
 created: '2026-10-27'
 description: Timely provides AI‑powered automatic time‑tracking software for consultancies, agencies and SaaS businesses. Its platform captures billable hours, improves utilization, and offers data‑driven insights to help teams work smarter and increase profitability.
+finops:
+- has_sources: true
+  method: derived
+  name: Timely (Memory AS) Finops
+  primary_unit: seat
+  service_category: ''
+  slug: timely-finops
+  template: false
 image: https://www.timely.com/cdn/665734560acfe09755fa0223_opne.png
 json_schemas:
 - name: V1.Forecast
@@ -247,15 +294,15 @@ overview: 'Timely (Memory AS) publishes 1 API contract indexed on the [APIs.io](
   The Timely (Memory AS) catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Timely (Memory AS)''s developer surface includes changelog, authentication, support, pricing, engineering blog, getting-started guide, documentation, and 25 more developer resources.'
+  Timely (Memory AS)''s developer surface includes changelog, authentication, support, pricing, engineering blog, getting-started guide, documentation, and 32 more developer resources.'
 plans:
-- name: Timely Plans Pricing
+- name: Timely (Memory AS) Plans Pricing
   plan_count: 7
   slug: timely-plans-pricing
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Timely Rate Limits
+  name: Timely (Memory AS) Rate Limits
   slug: timely-rate-limits
 rules:
 - authorship: generated
@@ -271,29 +318,46 @@ rules:
     warn: 14
   slug: timely-rules
 scopes:
-- name: Timely Scopes
+- name: Timely (Memory AS) Scopes
   scope_count: 1
   slug: timely-scopes
   summary_line: 1 scope
 score:
-  band: strong
-  composite: 61.9
+  band: exemplar
+  composite: 67.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 58.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.58
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 55.8
+    artifact_dirs: 45
+    catalog_earned: 58.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 59.3
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 1.3
   facets:
-    access_clarity: 85.5
+    access_clarity: 100.0
     contract_governance: 35.6
     contract_quality: 59.1
-    developer_ergonomics: 41.1
+    developer_ergonomics: 51.8
     discoverability: 55.4
-    operational_transparency: 26.3
-  previous_composite: 62.2
+    operational_transparency: 31.0
+  previous_composite: 66.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -310,8 +374,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -319,15 +383,15 @@ score:
 screenshot: https://apis.io/screenshots/timely/timely-2026-11-03T144756.png
 security:
 - kind: authentication
-  name: Timely Authentication
+  name: Timely (Memory AS) Authentication
   slug: timely-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Timely Domain Security
+  name: Timely (Memory AS) Domain Security
   slug: timely-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Timely Trust Center
+  name: Timely (Memory AS) Trust Center
   slug: timely-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 skill_count: 3

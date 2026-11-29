@@ -1,16 +1,20 @@
 ---
 access_model:
-  confidence: medium
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
   - authentication
+  - scopes
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -22,28 +26,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 46.1
-  scored_at: '2026-11-06'
+  score: 56.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
-  name: Apisign Io Agentic Access
+  name: APISign Agentic Access
   operation_count: 35
   slug: apisign-io-agentic-access
   summary_line: 35 operations · 17 acting
@@ -61,6 +69,7 @@ apis:
   slug: apisign-io-contracts-api
 - baseURL: https://apisign.io/api
   baseurl_source: declared
+  conformant_ops: 2
   description: Unauthenticated service checks
   name: APISign Health API
   slug: apisign-io-health-api
@@ -79,7 +88,7 @@ apis:
   description: Configure webhook endpoints for events
   name: APISign Webhooks API
   slug: apisign-io-webhooks-api
-artifact_total: 22
+artifact_total: 37
 common:
 - group: agent
   href: https://artifacts.apis.io/apisign-io/agentic-access/apisign-io-agentic-access.yml
@@ -91,6 +100,40 @@ common:
   title: ''
   type: Plans
   url: plans/apisign-io-plans-pricing.yml
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://apisign.io/mcp
+- group: agent
+  href: https://artifacts.apis.io/apisign-io/mcp/apisign-io-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/apisign-io-mcp.yml
+- group: agent
+  title: ''
+  type: X-MCPServerCard
+  url: https://apisign.io/.well-known/mcp.json
+- group: auth
+  href: https://artifacts.apis.io/apisign-io/scopes/apisign-io-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/apisign-io-scopes.yml
+- group: auth
+  title: ''
+  type: X-OAuthProtectedResource
+  url: https://apisign.io/.well-known/oauth-protected-resource/mcp
+- group: auth
+  title: ''
+  type: X-OAuthAuthorizationServer
+  url: https://apisign.io/.well-known/oauth-authorization-server
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://apisign.io/docs/api/webhooks
+- group: docs
+  title: ''
+  type: X-OpenAPICanonical
+  url: https://apisign.io/api/openapi
 - group: design
   href: https://artifacts.apis.io/apisign-io/rules/apisign-io-rules.yml
   title: ''
@@ -206,6 +249,26 @@ common:
   title: ''
   type: SignUp
   url: https://apisign.io/register
+- group: commercial
+  href: https://artifacts.apis.io/apisign-io/terms/apisign-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apisign-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apisign-io/privacy/apisign-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apisign-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apisign-io/eligibility/apisign-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apisign-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/apisign-io/data-license/apisign-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apisign-io-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -217,8 +280,22 @@ coverage:
   state: gated
 created: '2026-11-01'
 description: APISign provides a pay‑per‑contract e‑signature service tailored for AI agents and developers. It offers an MCP server, a REST API and a CLI that let agents draft contracts, send them for legally binding signatures, and track the signing process. Pricing is $0.25 per contract with 20 free contracts to start and no monthly fees. The platform supports Markdown and Word documents, returns sealed PDFs, and includes audit logs for compliance.
+finops:
+- has_sources: true
+  method: derived
+  name: APISign Finops
+  primary_unit: ''
+  service_category: ''
+  slug: apisign-io-finops
+  template: true
 image: https://apisign.io/android-chrome-512x512.png
 json_schemas:
+- name: ApiKeyPermission
+  property_count: 0
+  slug: apisign-io-api-key-permission
+- name: ApiKey
+  property_count: 7
+  slug: apisign-io-api-key
 - name: ContractAuditLog
   property_count: 14
   slug: apisign-io-contract-audit-log
@@ -228,40 +305,77 @@ json_schemas:
 - name: CreateContractRequest
   property_count: 9
   slug: apisign-io-create-contract-request
+- name: CreateTemplateRequest
+  property_count: 2
+  slug: apisign-io-create-template-request
+- name: CreateWebhookRequest
+  property_count: 4
+  slug: apisign-io-create-webhook-request
+- name: FileUploadRequest
+  property_count: 2
+  slug: apisign-io-file-upload-request
 - name: Organization
   property_count: 13
   slug: apisign-io-organization
+- name: StoredFields
+  property_count: 2
+  slug: apisign-io-stored-fields
+- name: Template
+  property_count: 9
+  slug: apisign-io-template
 - name: UpdateContractRequest
   property_count: 8
   slug: apisign-io-update-contract-request
+- name: UpdateTemplateRequest
+  property_count: 4
+  slug: apisign-io-update-template-request
+- name: UpdateWebhookRequest
+  property_count: 6
+  slug: apisign-io-update-webhook-request
 - name: VerificationResult
   property_count: 6
   slug: apisign-io-verification-result
+- name: WebhookDelivery
+  property_count: 14
+  slug: apisign-io-webhook-delivery
+- name: WebhookDeliveryStatus
+  property_count: 0
+  slug: apisign-io-webhook-delivery-status
+- name: WebhookEventType
+  property_count: 0
+  slug: apisign-io-webhook-event-type
+- name: Webhook
+  property_count: 10
+  slug: apisign-io-webhook
 jsonld:
 - class_count: 30
   name: Apisign Io Context
   property_count: 92
   slug: apisign-io-context
 layout: provider
-modified: '2026-11-01'
+mcp_servers:
+- description: ''
+  name: APISign MCP Server
+  slug: mcp
+modified: '2026-11-10'
 name: APISign
 nav: Providers
 network: true
-overview: 'APISign publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Contracts API, Health API, and 3 more. Tagged areas include E-Signature, Artificial Intelligence, MCP, Contracts, and Developer Platform.
+overview: 'APISign publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including API Keys API, Contracts API, Health API, and 3 more. Tagged areas include E-Signature, Artificial Intelligence, MCP, Contracts, and Developer Platform.
 
 
   The APISign catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  APISign''s developer surface includes CLI, authentication, support, documentation, API reference, getting-started guide, engineering blog, and 20 more developer resources.'
+  APISign''s developer surface includes CLI, authentication, support, documentation, API reference, getting-started guide, engineering blog, and 32 more developer resources.'
 plans:
-- name: Apisign Io Plans Pricing
-  plan_count: 1
+- name: APISign Plans Pricing
+  plan_count: 3
   slug: apisign-io-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Apisign Io Rate Limits
+  name: APISign Rate Limits
   slug: apisign-io-rate-limits
 rules:
 - authorship: generated
@@ -277,29 +391,52 @@ rules:
     warn: 3
   slug: apisign-io-rules
 scopes:
-- name: Apisign Io Scopes
-  scope_count: 0
+- name: APISign Scopes
+  scope_count: 2
   slug: apisign-io-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 2 scopes
 score:
-  band: developing
-  composite: 45.9
+  band: strong
+  composite: 56.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.34
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 70.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    artifact_dirs: 40
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 63.7
-    developer_ergonomics: 50.5
-    discoverability: 66.1
-    operational_transparency: 0.0
-  previous_composite: 54.5
+    contract_quality: 62.9
+    developer_ergonomics: 68.3
+    discoverability: 75.0
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -308,28 +445,27 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 6
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Apisign Io Authentication
+  name: APISign Authentication
   slug: apisign-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Apisign Io Domain Security
+  name: APISign Domain Security
   slug: apisign-io-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

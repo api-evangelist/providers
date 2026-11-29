@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -51,6 +55,17 @@ apis:
   baseurl_source: declared
   description: The APIs API from Acko — 3 operation(s) for apis.
   name: Acko APIs API
+  phrasing_intents:
+  - id: cripc
+    intent: Verify a car insurance policy
+    question: How do I verify a car insurance policy with a transaction ID?
+  - id: hlipc
+    intent: Verify a health insurance policy
+    question: How do I verify a health insurance policy with a transaction ID?
+  - id: twipc
+    intent: Verify a two-wheeler insurance policy
+    question: How do I verify a two-wheeler insurance policy with a transaction ID?
+  phrasing_ops: 3
   slug: acko-apis-api
 artifact_total: 9
 collections:
@@ -58,6 +73,11 @@ collections:
   name: Acko General Insurance Limited APIs API
   slug: open-acko-apis-api
 common:
+- group: other
+  href: https://artifacts.apis.io/acko/capabilities/acko-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/acko-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/acko/overlays/acko-apisetu-overlay.yaml
   title: ''
@@ -160,6 +180,26 @@ common:
   title: ''
   type: About
   url: https://www.acko.com/about-us/
+- group: commercial
+  href: https://artifacts.apis.io/acko/terms/acko-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/acko-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/acko/privacy/acko-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acko-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/acko/eligibility/acko-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/acko-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/acko/data-license/acko-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/acko-data-license.yml
 created: '2026-07-17'
 description: Acko (ACKO Technology & Services Private Limited) is an Indian digital-first general insurance company founded in 2016 and headquartered in Bengaluru, Karnataka. Acko sells car, bike, health, term life and travel insurance entirely online, along with group health and personal-accident cover and embedded insurance for partners. It is a portfolio company of Accel. Acko exposes insurance policy certificates to citizens through India's government API Setu / DigiLocker platform (car, health and two-wheeler certificate fetch), and operates a separate enterprise/partner issuance API covering token generation, Loan-Shield, Trip, GIG, Health, House, Credit Life, Fire, Cyber and Electronics products plus policy and claims management.
 image: https://www.acko.com/favicon.ico
@@ -174,8 +214,8 @@ overview: 'Acko publishes 1 API contract indexed on the [APIs.io](https://apis.i
   The Acko catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Acko''s developer surface includes authentication, documentation, API reference, engineering blog, support, and 17 more developer resources.'
-random_paper: 6
+  Acko''s developer surface includes authentication, documentation, API reference, engineering blog, support, and 22 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -190,10 +230,27 @@ rules:
     warn: 1
   slug: acko-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.93
+      facet: regulatory
+      mean: 16.6
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 36.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.64
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -201,9 +258,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 50.2
+    contract_quality: 54.7
     developer_ergonomics: 37.5
     discoverability: 73.2
     operational_transparency: 0.0
@@ -214,7 +271,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 37.6
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -230,9 +287,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

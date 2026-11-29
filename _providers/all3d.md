@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 2.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -88,6 +92,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/all3d-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/all3d/terms/all3d-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/all3d-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/all3d/privacy/all3d-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/all3d-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/all3d/eligibility/all3d-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/all3d-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/all3d/ai-preferences/all3d-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/all3d-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/all3d/data-license/all3d-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/all3d-data-license.yml
 created: '2026-07-17'
 description: ALL3D, Inc. is a San Francisco AI-powered visual content platform that replaces traditional product photography for ecommerce brands and agencies. Users upload a product photo and its real-world dimensions, build a scene from inspiration images and props, and generate 4K studio and lifestyle images, influencer/UGC-style video, editable 3D models, 360-degree spins, product configurators, and AR "view in room" experiences accurate to real-world scale. Additional tools cover magic erase, item replacement, scale adjustment, bulk generation across hundreds of SKUs, team review/approval workflows, and direct publishing to Shopify and Amazon. Enterprise plans add API access and managed services. Surfaced as a portfolio company of Bullpen Capital and enriched into the API Evangelist network.
 image: https://all3d.ai/favicon.png
@@ -99,40 +128,52 @@ network: true
 overview: 'All3D is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, 3D, E-Commerce, and Product Imagery.
 
 
-  All3D''s developer surface includes pricing, getting-started guide, support, signup flow, and 7 more developer resources.'
+  All3D''s developer surface includes pricing, getting-started guide, support, signup flow, and 12 more developer resources.'
 plans:
 - name: All3D Plans Pricing
   plan_count: 5
   slug: all3d-plans-pricing
-random_paper: 8
+random_paper: 22
 score:
   band: emerging
-  composite: 20.7
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 22.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.49
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.7
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 10.0
+  previous_composite: 20.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

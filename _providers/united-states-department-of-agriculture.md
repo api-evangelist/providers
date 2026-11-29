@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,36 +41,38 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: United States Department Of Agriculture Agentic Access
+  name: United States Department of Agriculture Agentic Access
   operation_count: 15
   slug: united-states-department-of-agriculture-agentic-access
   summary_line: 15 operations
 api_count: 4
 apis:
-- baseURL: https://api.nal.usda.gov/fdc/v1
-  baseurl_source: declared
+- baseURL: https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1
+  baseurl_source: contract
   description: Station data retrieval
   name: United States Department of Agriculture Data API
   slug: united-states-department-of-agriculture-data-api
 - baseURL: https://api.nal.usda.gov/fdc/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Food search and retrieval operations
   name: United States Department of Agriculture Foods API
   slug: united-states-department-of-agriculture-foods-api
-- baseURL: https://api.nal.usda.gov/fdc/v1
-  baseurl_source: declared
+- baseURL: https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1
+  baseurl_source: contract
   description: Water supply forecasts
   name: United States Department of Agriculture Forecasts API
   slug: united-states-department-of-agriculture-forecasts-api
-- baseURL: https://api.nal.usda.gov/fdc/v1
-  baseurl_source: declared
+- baseURL: https://api.ers.usda.gov/data/arms
+  baseurl_source: contract
   description: Available years, states, reports, and variables
   name: United States Department of Agriculture Metadata API
   slug: united-states-department-of-agriculture-metadata-api
@@ -76,18 +81,18 @@ apis:
   description: Nutrient data and lists
   name: United States Department of Agriculture Nutrients API
   slug: united-states-department-of-agriculture-nutrients-api
-- baseURL: https://api.nal.usda.gov/fdc/v1
-  baseurl_source: declared
+- baseURL: https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1
+  baseurl_source: contract
   description: Monitoring station metadata and discovery
   name: United States Department of Agriculture Stations API
   slug: united-states-department-of-agriculture-stations-api
-- baseURL: https://api.nal.usda.gov/fdc/v1
-  baseurl_source: declared
+- baseURL: https://quickstats.nass.usda.gov/api
+  baseurl_source: contract
   description: Agricultural statistics query and retrieval
   name: United States Department of Agriculture Statistics API
   slug: united-states-department-of-agriculture-statistics-api
-- baseURL: https://api.nal.usda.gov/fdc/v1
-  baseurl_source: declared
+- baseURL: https://api.ers.usda.gov/data/arms
+  baseurl_source: contract
   description: Farm survey data retrieval
   name: United States Department of Agriculture Survey Data API
   slug: united-states-department-of-agriculture-survey-data-api
@@ -183,7 +188,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: United States Department Of Agriculture Finops
+  name: United States Department of Agriculture Finops
   primary_unit: request
   service_category: API
   slug: united-states-department-of-agriculture-finops
@@ -210,7 +215,7 @@ modified: '2026-05-19'
 name: United States Department of Agriculture
 nav: Providers
 network: true
-overview: 'United States Department of Agriculture publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data API, Foods API, Forecasts API, and 5 more. Tagged areas include Federal Government, Agriculture, Food Safety, Nutrition, and Rural Development.
+overview: 'United States Department of Agriculture publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Data API, Foods API, Forecasts API, and 5 more. Tagged areas include Federal Government, Agriculture, Food Safety, Nutrition, and Rural Development.
 
 
   The United States Department of Agriculture catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -218,13 +223,13 @@ overview: 'United States Department of Agriculture publishes 8 API contracts ind
 
   United States Department of Agriculture''s developer surface includes authentication and 7 more developer resources.'
 plans:
-- name: United States Department Of Agriculture Plans Pricing
+- name: United States Department of Agriculture Plans Pricing
   plan_count: 3
   slug: united-states-department-of-agriculture-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: United States Department Of Agriculture Rate Limits
+  name: United States Department of Agriculture Rate Limits
   slug: united-states-department-of-agriculture-rate-limits
 rules:
 - authorship: generated
@@ -251,7 +256,18 @@ rules:
   slug: usda-fooddata-central-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    base: 33.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.19
   coverage:
     artifact_dirs: 16
     catalog_earned: 57.3
@@ -261,18 +277,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 9.8
-    contract_quality: 51.8
+    contract_quality: 56.4
     developer_ergonomics: 31.0
     discoverability: 71.4
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.2
   provenance:
     agentic_access: derived
     contracts:
@@ -285,9 +307,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -296,11 +318,11 @@ score:
 screenshot: https://apis.io/screenshots/united-states-department-of-agriculture/united-states-department-of-agriculture-2026-06-20T200058.png
 security:
 - kind: authentication
-  name: United States Department Of Agriculture Authentication
+  name: United States Department of Agriculture Authentication
   slug: united-states-department-of-agriculture-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: United States Department Of Agriculture Domain Security
+  name: United States Department of Agriculture Domain Security
   slug: united-states-department-of-agriculture-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: united-states-department-of-agriculture

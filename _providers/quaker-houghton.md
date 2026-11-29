@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 24.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Quaker Houghton website at home.quakerhoughton.com: the route index of the site''s content management system, catalogued as one site surface rather than a'
@@ -152,6 +156,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/quaker-houghton-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/quaker-houghton/privacy/quaker-houghton-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/quaker-houghton-privacy-policy.yml
 created: '2026-04-19'
 description: 'Quaker Houghton (NYSE: KWR) is a global industrial process fluids company headquartered in Conshohocken, Pennsylvania, formed by the 2019 combination of Quaker Chemical and Houghton International. It makes metalworking, metal rolling, casting, forging and hydraulic fluids for the steel, aluminum, automotive, aerospace and machinery industries, and sells fluid management services under the QH Fluid Intelligence brand. It publishes no public API, developer portal or machine-readable contract.'
 finops:
@@ -175,7 +184,7 @@ network: true
 overview: 'Quaker Houghton publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Industrial Fluids, Chemicals, Manufacturing, Metalworking, and Lubricants.
 
 
-  Quaker Houghton''s developer surface includes support, authentication, and 19 more developer resources.'
+  Quaker Houghton''s developer surface includes support, authentication, and 20 more developer resources.'
 plans:
 - name: Quaker Houghton Plans Pricing
   plan_count: 1
@@ -192,20 +201,37 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: emerging
-  composite: 19.1
+  composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 18.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.8
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 23.2
+    developer_ergonomics: 28.0
     discoverability: 60.0
     operational_transparency: 0.0
   jurisdiction:
@@ -215,7 +241,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.0
+  previous_composite: 18.8
   provenance:
     conformance: derived
     mcp: site-plugin
@@ -225,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

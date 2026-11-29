@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: WebSocket/WebAssembly JavaScript API for the ACTIV OnePlatform (Options Atlas), delivering real-time streaming subscriptions, snapshots, queries, and time-series (tick, intraday bar, history bar) mark
@@ -137,6 +141,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/activ-financial-systems-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/activ-financial-systems/privacy/activ-financial-systems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/activ-financial-systems-privacy-policy.yml
 created: '2026-07-17'
 description: 'ACTIV Financial Systems is a provider of real-time and historical financial market data, best known for the ACTIV Feed consolidated multi-asset market data feed delivering global equities, options, futures, foreign exchange, and fixed income content with associated analytics and low-latency delivery to trading firms, banks, and financial applications. ACTIV Financial was acquired by Options Technology (Options-IT) in 2021 and its market data capabilities are delivered as part of the Options Atlas platform; www.activfinancial.com now redirects to www.options-it.com. A live public developer surface remains: the OnePlatform Web API (One API), a WebSocket/WebAssembly JavaScript API with a developer portal at weboneapi.activfinancial.com and 25 first-party packages on npm under the @activfinancial scope, with gateway hosts and credentials provisioned per customer rather than self-serve.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/activ-financial-systems.png
@@ -148,13 +157,24 @@ network: true
 overview: 'ACTIV Financial Systems is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Market Data, Financial Data, and Real-Time Data.
 
 
-  ACTIV Financial Systems'' developer surface includes documentation, API reference, getting-started guide, sandbox, support, engineering blog, authentication, and 13 more developer resources.'
-random_paper: 22
+  ACTIV Financial Systems'' developer surface includes documentation, API reference, getting-started guide, sandbox, support, engineering blog, authentication, and 14 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 24.2
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.7
+      facet: regulatory
+      mean: 20.6
+      score: 9.3
+      weight: 0.15
+    base: 25.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.01
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -162,21 +182,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 24.2
+    operational_transparency: 11.9
+  previous_composite: 24.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -185,11 +206,11 @@ score:
 screenshot: https://apis.io/screenshots/activ-financial-systems/activ-financial-systems-2026-07-22T202115.png
 security:
 - kind: authentication
-  name: Activ Financial Systems Authentication
+  name: ACTIV Financial Systems Authentication
   slug: activ-financial-systems-authentication
   summary_line: credentials · 1 scheme
 - kind: domain-security
-  name: Activ Financial Systems Domain Security
+  name: ACTIV Financial Systems Domain Security
   slug: activ-financial-systems-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: activ-financial-systems

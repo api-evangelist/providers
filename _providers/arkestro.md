@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -246,6 +250,36 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/arkestro-tool-crosswalk.yml
+- group: commercial
+  href: https://artifacts.apis.io/arkestro/terms/arkestro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arkestro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arkestro/privacy/arkestro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arkestro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arkestro/compliance/arkestro-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/arkestro-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/arkestro/eligibility/arkestro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arkestro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arkestro/ai-preferences/arkestro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arkestro-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arkestro/data-license/arkestro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arkestro-data-license.yml
 created: '2026-08-06'
 description: Arkestro is a predictive procurement orchestration platform for enterprise sourcing teams, applying negotiation science, supplier science and process science to run competitive sourcing events at scale. The platform covers sourcing events and their schedules, supplier organizations and contacts, corporate item and category catalogs, purchase orders, document and quote submissions, awards, and event analytics. It serves automotive, oil and gas, high-tech manufacturing, construction, financial services and food and beverage buyers. Arkestro publishes a public OpenAPI 3.1.1 contract for its API V2 at api.arkestro.com and operates an OAuth 2.1 remote MCP server, though its developer documentation portal sits behind a customer sign-in wall.
 image: https://arkestro.com/wp-content/uploads/arkestro_logo_featured_default.jpg
@@ -258,14 +292,14 @@ modified: '2026-08-06'
 name: Arkestro
 nav: Providers
 network: true
-overview: 'Arkestro publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks API, and 1 more. Tagged areas include Procurement, Sourcing, Supply Chain, Spend Management, and eSourcing.
+overview: 'Arkestro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Webhooks API, and 1 more. Tagged areas include Procurement, Sourcing, Supply Chain, Spend Management, and E-sourcing.
 
 
   The Arkestro catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Arkestro''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 26 more developer resources.'
-random_paper: 11
+  Arkestro''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 32 more developer resources.'
+random_paper: 17
 scopes:
 - name: Arkestro Scopes
   scope_count: 3
@@ -273,9 +307,20 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 45.3
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 45.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.25
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 35
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -283,13 +328,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 4.5
-    contract_quality: 48.7
+    contract_quality: 51.0
     developer_ergonomics: 47.0
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 45.3
+    operational_transparency: 26.2
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,9 +350,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -343,12 +388,12 @@ tags:
 - Sourcing
 - Supply Chain
 - Spend Management
-- eSourcing
+- E-sourcing
 - Supplier Management
 - Purchase Orders
-- procurement-analytics
+- Procurement Analytics
 - Enterprise Software
-- predictive-procurement
+- Predictive Procurement
 - MCP
 - Webhook
 website: https://arkestro.com/

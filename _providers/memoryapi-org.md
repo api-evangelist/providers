@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 13.2
-  scored_at: '2026-11-06'
+  score: 10.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Memoryapi Org Agentic Access
+  name: memoryapi-org Agentic Access
   operation_count: 1
   slug: memoryapi-org-agentic-access
   summary_line: 1 operation
@@ -145,7 +149,7 @@ overview: 'memoryapi-org is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   The memoryapi-org catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 8
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -160,13 +164,24 @@ rules:
     warn: 1
   slug: memoryapi-org-rules
 scopes:
-- name: Memoryapi Org Scopes
+- name: memoryapi-org Scopes
   scope_count: 0
   slug: memoryapi-org-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 11.6
+  band: minimal
+  composite: 10.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    base: 10.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.74
   coverage:
     artifact_dirs: 23
     catalog_earned: 41.5
@@ -188,7 +203,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 11.6
+  previous_composite: 10.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -199,9 +214,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -210,11 +225,11 @@ score:
 screenshot: https://apis.io/screenshots/memoryapi-org/memoryapi-org-2026-11-03T135448.png
 security:
 - kind: authentication
-  name: Memoryapi Org Authentication
+  name: memoryapi-org Authentication
   slug: memoryapi-org-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Memoryapi Org Domain Security
+  name: memoryapi-org Domain Security
   slug: memoryapi-org-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

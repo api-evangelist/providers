@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 36.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
   name: Apple Agentic Access
-  operation_count: 22
+  operation_count: 26
   slug: apple-agentic-access
-  summary_line: 22 operations · 9 acting
+  summary_line: 26 operations · 9 acting
 api_count: 1
 apis:
 - description: Access Apple Music catalog, user library, and playback controls.
@@ -109,16 +113,79 @@ apis:
   baseurl_source: declared
   description: Manage your apps in App Store Connect, including app metadata, pricing, availability, and app information.
   name: Apple Apps API
+  phrasing_intents:
+  - id: listApps
+    intent: List apps in App Store Connect
+    question: Which apps are registered under my Apple Developer account?
+  - id: readApp
+    intent: Get information about one app
+    question: What are the details of a specific app?
+  - id: modifyApp
+    intent: Update an app's information
+    question: How do I change an app's name or other app-level attributes?
+  - id: listAppBuilds
+    intent: List builds of an app
+    question: Which builds have been uploaded for an app?
+  - id: listBetaTesterApps
+    intent: List apps a beta tester can test
+    question: Which apps is a given beta tester allowed to test?
+  phrasing_ops: 5
   slug: apple-apps-api
 - baseURL: https://api.music.apple.com/v1
   baseurl_source: declared
   description: Manage TestFlight beta testers, including inviting testers, managing tester groups, and controlling access to beta builds.
   name: Apple Beta Testers API
+  phrasing_intents:
+  - id: listBuildIndividualTesters
+    intent: List testers on a build
+    question: Who has been assigned to a specific beta build?
+  - id: listBetaTesters
+    intent: List all beta testers
+    question: Who are all the beta testers across my apps and builds?
+  - id: createBetaTester
+    intent: Add a beta tester to an app, build or group
+    question: How do I invite a new tester to my TestFlight beta?
+  - id: readBetaTester
+    intent: Get a beta tester's information
+    question: What app and build access does a particular beta tester have?
+  - id: deleteBetaTester
+    intent: Remove a tester's access to all apps
+    question: How do I revoke a tester's access to every app?
+  - id: listBetaTesterApps
+    intent: List apps a tester can test
+    question: Which apps is a given tester allowed to test?
+  - id: listBetaTesterBuilds
+    intent: List builds assigned to a tester
+    question: Which builds has a specific tester been individually assigned to?
+  - id: listBetaGroups
+    intent: List beta groups
+    question: What beta groups do I have set up for my apps?
+  phrasing_ops: 15
   slug: apple-beta-testers-api
 - baseURL: https://api.music.apple.com/v1
   baseurl_source: declared
   description: Manage builds uploaded to App Store Connect, including build metadata, processing state, and build relationships.
   name: Apple Builds API
+  phrasing_intents:
+  - id: listAppBuilds
+    intent: List builds of one app
+    question: What builds have been uploaded for a specific app?
+  - id: listBuilds
+    intent: List builds across all apps
+    question: Which builds are available across my whole App Store Connect account?
+  - id: readBuild
+    intent: Get information about one build
+    question: What is the processing state and expiry date of a specific build?
+  - id: modifyBuild
+    intent: Expire a build or change its encryption setting
+    question: How do I expire a build that is no longer needed?
+  - id: listBuildIndividualTesters
+    intent: List testers individually assigned to a build
+    question: Which individual testers have been assigned to a specific build?
+  - id: listBetaTesterBuilds
+    intent: List builds assigned to a tester
+    question: Which builds has a particular beta tester been assigned to?
+  phrasing_ops: 6
   slug: apple-builds-api
 artifact_total: 164
 collections:
@@ -637,7 +704,7 @@ modified: '2026-05-19'
 name: Apple
 nav: Providers
 network: true
-overview: 'Apple publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Beta Testers API, Builds API, and 18 more. Tagged areas include Apple, Developers, iOS, macOS, and Mobile.
+overview: 'Apple publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Apps API, Beta Testers API, Builds API, and 18 more. Tagged areas include Apple, Developers, iOS, macOS, and Mobile.
 
 
   The Apple catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -664,7 +731,7 @@ press:
 - date: ''
   title: Joint statement from Google and Apple
   url: https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Apple Rate Limits
@@ -695,9 +762,26 @@ rules:
   slug: apple-spectral-rules
 score:
   band: strong
-  composite: 55.2
+  composite: 54.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.34
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
@@ -705,13 +789,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 42.6
     contract_governance: 13.6
-    contract_quality: 71.3
+    contract_quality: 79.7
     developer_ergonomics: 58.3
-    discoverability: 55.0
-    operational_transparency: 50.0
-  previous_composite: 55.2
+    discoverability: 48.3
+    operational_transparency: 47.6
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
     contracts:
@@ -725,8 +809,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

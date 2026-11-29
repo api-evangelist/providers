@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -373,6 +377,41 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/OfficeDev
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-office/terms/microsoft-office-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-office-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-office/privacy/microsoft-office-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-office-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-office/deprecation/microsoft-office-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-office-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-office/compliance/microsoft-office-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-office-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-office/eligibility/microsoft-office-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-office-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-office/ai-preferences/microsoft-office-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-office-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-office/data-license/microsoft-office-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-office-data-license.yml
 created: '2024-01-01'
 description: A collection of APIs for Microsoft Office applications and services, providing programmatic access to Word, Excel, PowerPoint, Outlook, OneDrive, and Teams through Microsoft Graph and Office JavaScript APIs.
 finops:
@@ -423,7 +462,7 @@ overview: 'Microsoft Office is listed with 10 APIs on the [APIs.io](https://apis
   The Microsoft Office catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Office''s developer surface includes getting-started guide, changelog, CLI, sandbox, authentication, developer portal, documentation, and 45 more developer resources.'
+  Microsoft Office''s developer surface includes getting-started guide, changelog, CLI, sandbox, authentication, developer portal, documentation, and 52 more developer resources.'
 plans:
 - name: Microsoft Office Plans Pricing
   plan_count: 13
@@ -431,7 +470,7 @@ plans:
 - name: Microsoft Office Price Estimates
   plan_count: 0
   slug: microsoft-office-price-estimates
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Microsoft Office Rate Limits
@@ -456,23 +495,40 @@ scopes:
   summary_line: 16 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.3
+  composite: 72.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.78
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 83.8
     catalog_earned_first_party: 12.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.6
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 59.2
+    contract_quality: 69.8
     developer_ergonomics: 78.6
     discoverability: 81.7
-    operational_transparency: 52.6
-  previous_composite: 62.7
+    operational_transparency: 54.8
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -488,9 +544,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

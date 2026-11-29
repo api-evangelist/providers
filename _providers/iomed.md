@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -97,6 +101,26 @@ common:
   title: ''
   type: WellKnown
   url: well-known/iomed-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/iomed/terms/iomed-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/iomed-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/iomed/privacy/iomed-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/iomed-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/iomed/compliance/iomed-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/iomed-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/iomed/data-license/iomed-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/iomed-data-license.yml
 created: '2026-07-17'
 description: IOMED is a Barcelona-based health-tech company operating a Data Space Platform that gives hospitals and life-science companies secure, GDPR-compliant access to real-world clinical data for secondary use and research. Using AI and natural language processing, IOMED transforms free-text electronic health records into structured, coded data standardized on the OMOP Common Data Model, then exposes it through a federated EU network of hospital partners. Platform capabilities include feasibility patient counts, aggregated patient characterization, patient-level data extraction, and a patient finder for clinical-trial recruitment. IOMED is ISO 27001:2022, ISO 27701:2019, and ISO 9001:2015 certified, and is backed by Speedinvest, Adara Ventures, XTX Markets, and Philips Ventures. This profile is maintained in the API Evangelist network; IOMED does not currently publish a public developer API.
 image: https://cdn.prod.website-files.com/67112133d43dd09a761751cb/6735ed7da47fb01b7b603f93_IOMED%20-%20Open%20Graph%20Image%20URL%20A.png
@@ -108,13 +132,24 @@ network: true
 overview: 'Iomed is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Clinical Data, Real-World Data, and OMOP CDM.
 
 
-  Iomed''s developer surface includes engineering blog, support, and 11 more developer resources.'
-random_paper: 22
+  Iomed''s developer surface includes engineering blog, support, and 15 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 18.5
+  composite: 20.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    base: 19.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.23
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -122,12 +157,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -136,7 +171,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 18.5
+  previous_composite: 20.2
   provenance:
     conformance: first-party
   regulatory:
@@ -149,8 +184,8 @@ score:
     regime: Health
     regime_id: health
     score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

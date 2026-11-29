@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 13.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -88,6 +92,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/odeko-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/odeko/terms/odeko-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/odeko-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/odeko/privacy/odeko-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/odeko-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/odeko/eligibility/odeko-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/odeko-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/odeko/ai-preferences/odeko-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/odeko-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/odeko/data-license/odeko-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/odeko-data-license.yml
 created: '2026-07-17'
 description: Odeko is a cafe operations platform that keeps independent coffee shops and cafes stocked by combining predictive ordering, overnight supply delivery, and mobile ordering plus rewards management through a single dashboard. It was surfaced as a portfolio company of GGV Capital and Y Combinator and added to the API Evangelist network. Odeko publishes no first-party developer API; its public odeko.com storefront runs on Shopify, which provisions agentic-commerce surfaces (llms.txt, UCP profile, and a UCP shopping MCP endpoint) on the domain. This profile captures those real domain artifacts.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/odeko.png
@@ -103,13 +132,24 @@ network: true
 overview: 'Odeko is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food, Cafe, Coffee, and Supply Chain.
 
 
-  Odeko''s developer surface includes engineering blog, support, and 9 more developer resources.'
-random_paper: 2
+  Odeko''s developer surface includes engineering blog, support, and 14 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 13.4
+  composite: 15.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 15.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.56
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -117,13 +157,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 13.4
+  previous_composite: 15.6
   provenance:
     mcp: platform-generated
   regulatory:
@@ -131,9 +171,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

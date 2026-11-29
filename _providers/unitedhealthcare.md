@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Unitedhealthcare Agentic Access
+  name: UnitedHealthcare Agentic Access
   operation_count: 12
   slug: unitedhealthcare-agentic-access
   summary_line: 12 operations · 5 acting
@@ -61,13 +65,13 @@ apis:
   description: Real-time eligibility and benefit verification
   name: UnitedHealthcare Eligibility API
   slug: unitedhealthcare-eligibility-api
-- baseURL: https://api.uhcprovider.com
-  baseurl_source: declared
+- baseURL: https://api.uhc.com/fhir/R4
+  baseurl_source: contract
   description: Drug formulary and coverage information
   name: UnitedHealthcare Formulary API
   slug: unitedhealthcare-formulary-api
-- baseURL: https://api.uhcprovider.com
-  baseurl_source: declared
+- baseURL: https://api.uhc.com/fhir/R4
+  baseurl_source: contract
   description: FHIR R4 Patient Access API for member health data
   name: UnitedHealthcare Patient Access API
   slug: unitedhealthcare-patient-access-api
@@ -76,8 +80,8 @@ apis:
   description: Prior authorization and referral actions
   name: UnitedHealthcare Prior Authorization API
   slug: unitedhealthcare-prior-authorization-api
-- baseURL: https://api.uhcprovider.com
-  baseurl_source: declared
+- baseURL: https://api.uhc.com/fhir/R4
+  baseurl_source: contract
   description: FHIR R4 Provider Directory API for network information
   name: UnitedHealthcare Provider Directory API
   slug: unitedhealthcare-provider-directory-api
@@ -189,7 +193,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Unitedhealthcare Finops
+  name: UnitedHealthcare Finops
   primary_unit: request
   service_category: API
   slug: unitedhealthcare-finops
@@ -289,7 +293,7 @@ modified: '2026-05-19'
 name: UnitedHealthcare
 nav: Providers
 network: true
-overview: 'UnitedHealthcare publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Claims API, Eligibility API, Formulary API, and 4 more. Tagged areas include Health Insurance, Healthcare, FHIR, Claims, and Eligibility.
+overview: 'UnitedHealthcare publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Claims API, Eligibility API, Formulary API, and 4 more. Tagged areas include Health Insurance, Healthcare, FHIR, Claims, and Eligibility.
 
 
   The UnitedHealthcare catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -297,13 +301,13 @@ overview: 'UnitedHealthcare publishes 7 API contracts indexed on the [APIs.io](h
 
   UnitedHealthcare''s developer surface includes authentication and 8 more developer resources.'
 plans:
-- name: Unitedhealthcare Plans Pricing
+- name: UnitedHealthcare Plans Pricing
   plan_count: 3
   slug: unitedhealthcare-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 5
-  name: Unitedhealthcare Rate Limits
+  name: UnitedHealthcare Rate Limits
   slug: unitedhealthcare-rate-limits
 rules:
 - authorship: generated
@@ -331,7 +335,24 @@ rules:
   slug: unitedhealthcare-spectral-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 16.6
+      score: 9.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.19
   coverage:
     artifact_dirs: 17
     catalog_earned: 58.5
@@ -341,13 +362,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 59.2
+    contract_quality: 66.4
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 29.3
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.2
   provenance:
     agentic_access: derived
     contracts:
@@ -360,9 +387,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 14.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -370,11 +397,11 @@ score:
 screenshot: https://apis.io/screenshots/unitedhealthcare/unitedhealthcare-2026-06-20T200108.png
 security:
 - kind: authentication
-  name: Unitedhealthcare Authentication
+  name: UnitedHealthcare Authentication
   slug: unitedhealthcare-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Unitedhealthcare Domain Security
+  name: UnitedHealthcare Domain Security
   slug: unitedhealthcare-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: unitedhealthcare

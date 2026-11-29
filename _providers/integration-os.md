@@ -25,26 +25,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.5
-  scored_at: '2026-11-06'
+  score: 64.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.withone.ai
@@ -1012,12 +1016,32 @@ common:
   title: ''
   type: Contact
   url: mailto:hello@withone.ai
+- group: commercial
+  href: https://artifacts.apis.io/integration-os/terms/integration-os-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/integration-os-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/integration-os/privacy/integration-os-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/integration-os-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/integration-os/eligibility/integration-os-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/integration-os-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/integration-os/data-license/integration-os-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/integration-os-data-license.yml
 created: '2026-03-27'
 description: 'IntegrationOS was a unified API platform that let developers add third-party integrations to their products with a single API call. The company rebranded as Pica (picaos.com) and then, on 2026-03-25, as One (withone.ai) — the provider''s own changelog records the step as "Pica is now One". One is an agent infrastructure platform: authenticated access to 789 platforms and 111,176 actions through a unified CLI, managed OAuth (AuthKit), multi-step Flows, inbound webhook Relay, and both a hosted and a local Model Context Protocol server. This record preserves the IntegrationOS history and profiles the active successor''s published surface, including its OpenAPI 3.1.0 contract (248 operations), its four-tool MCP server, its llms.txt and its agent.json.'
 finops:
 - has_sources: true
   method: derived
-  name: Integration Os Finops
+  name: IntegrationOS Finops
   primary_unit: agent
   service_category: ''
   slug: integration-os-finops
@@ -1032,24 +1056,24 @@ modified: '2026-09-16'
 name: IntegrationOS
 nav: Providers
 network: true
-overview: 'IntegrationOS publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Actions API, AI Agent Cron Runs API, and 28 more. Tagged areas include Agent Infrastructure, AI Agents, Connectors, Historical, and Integration.
+overview: 'IntegrationOS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Access API, Actions API, AI Agent Cron Runs API, and 28 more. Tagged areas include Agent Infrastructure, AI Agents, Connectors, Historical, and Integration.
 
 
   The IntegrationOS catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  IntegrationOS''s developer surface includes authentication, developer portal, documentation, engineering blog, signup flow, CLI, sandbox, and 43 more developer resources.'
+  IntegrationOS''s developer surface includes authentication, developer portal, documentation, engineering blog, signup flow, CLI, sandbox, and 47 more developer resources.'
 plans:
-- name: Integration Os Plans Pricing
+- name: IntegrationOS Plans Pricing
   plan_count: 5
   slug: integration-os-plans-pricing
-- name: Integration Os Price Estimates
+- name: IntegrationOS Price Estimates
   plan_count: 0
   slug: integration-os-price-estimates
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Integration Os Rate Limits
+  name: IntegrationOS Rate Limits
   slug: integration-os-rate-limits
 rules:
 - authorship: unmarked
@@ -1064,29 +1088,46 @@ rules:
     warn: 0
   slug: integration-os-rules
 scopes:
-- name: Integration Os Scopes
+- name: IntegrationOS Scopes
   scope_count: 38
   slug: integration-os-scopes
   summary_line: 38 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.4
+  composite: 69.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.8
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 60.6
+    contract_quality: 67.9
     developer_ergonomics: 85.0
     discoverability: 75.0
-    operational_transparency: 65.8
-  previous_composite: 68.2
+    operational_transparency: 66.7
+  previous_composite: 69.8
   provenance:
     conformance: first-party
     contracts:
@@ -1101,9 +1142,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1111,11 +1152,11 @@ score:
 screenshot: https://apis.io/screenshots/integration-os/integration-os-2026-06-20T183438.png
 security:
 - kind: authentication
-  name: Integration Os Authentication
+  name: IntegrationOS Authentication
   slug: integration-os-authentication
   summary_line: apiKey/http/oauth2 · 5 schemes
 - kind: domain-security
-  name: Integration Os Domain Security
+  name: IntegrationOS Domain Security
   slug: integration-os-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

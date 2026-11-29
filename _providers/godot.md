@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: 'GDScript is Godot''s first-class scripting language, a high-level dynamically typed (and gradually statically typed) language with Python-like syntax and tight integration with the engine, the editor, '
@@ -190,12 +194,22 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/godot-foundation
+- group: other
+  href: https://artifacts.apis.io/godot/privacy/godot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/godot-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/godot/data-license/godot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/godot-data-license.yml
 created: '2024-01-01'
 description: 'Godot Engine is a free and open-source community-driven 2D and 3D game engine released under the MIT License and stewarded by the Godot Foundation. Godot ships an integrated editor plus a deep scripting and extension surface across three primary languages: GDScript (Godot''s own typed scripting language), C# (via .NET 8 / Mono in the .NET build), and C++ (via GDExtension, the modern successor to GDNative, which lets native shared libraries register their own classes against the same API the built-in classes use). The engine API is documented per-class at docs.godotengine.org. In addition, the Godot Asset Library at godotengine.org/asset-library/api exposes a public REST API used by the in-editor AssetLib browser to list, search, fetch, and download community plugins, templates, tools, and demos. The Godot project source lives at github.com/godotengine/godot.'
 finops:
 - has_sources: false
   method: generated
-  name: Godot Finops
+  name: Godot Engine Finops
   primary_unit: ''
   service_category: API
   slug: godot-finops
@@ -209,21 +223,32 @@ network: true
 overview: 'Godot Engine is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include 2D, 3D, C#, C++, and Game Development.
 
 
-  Godot Engine''s developer surface includes documentation, API reference, getting-started guide, engineering blog, YouTube channel, and 27 more developer resources.'
+  Godot Engine''s developer surface includes documentation, API reference, getting-started guide, engineering blog, YouTube channel, and 29 more developer resources.'
 plans:
-- name: Godot Plans Pricing
+- name: Godot Engine Plans Pricing
   plan_count: 1
   slug: godot-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 2
-  name: Godot Rate Limits
+  name: Godot Engine Rate Limits
   slug: godot-rate-limits
 score:
   band: emerging
-  composite: 24.9
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 24.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.42
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
@@ -231,21 +256,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 45.2
-    discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 24.9
+    discoverability: 71.4
+    operational_transparency: 33.3
+  previous_composite: 24.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -254,11 +280,11 @@ score:
 screenshot: https://apis.io/screenshots/godot/godot-2026-06-20T181943.png
 security:
 - kind: domain-security
-  name: Godot Domain Security
+  name: Godot Engine Domain Security
   slug: godot-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Godot Vulnerability Disclosure
+  name: Godot Engine Vulnerability Disclosure
   slug: godot-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: godot

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 15.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
-  human_in_the_loop: 1
+- acting_count: 15
+  human_in_the_loop: 0
   name: Immowelt Agentic Access
-  operation_count: 14
+  operation_count: 25
   slug: immowelt-agentic-access
-  summary_line: 14 operations · 9 acting · 1 human-in-the-loop
+  summary_line: 25 operations · 15 acting
 api_count: 4
 apis:
 - description: Immowelt provides RESTful APIs for real‑estate listings, import/export of listings, and seeker leads, as described in the developer portal.
@@ -57,6 +61,11 @@ apis:
   slug: immowelt-api
 artifact_total: 29
 common:
+- group: other
+  href: https://artifacts.apis.io/immowelt/capabilities/immowelt-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/immowelt-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/immowelt/security/immowelt-vulnerability-disclosure.yml
   title: ''
@@ -176,18 +185,18 @@ modified: '2026-10-28'
 name: Immowelt
 nav: Providers
 network: true
-overview: 'Immowelt publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Marketplace, Germany, Austria, and Property Listings.
+overview: 'Immowelt publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Real Estate, Marketplace, Germany, Austria, and Property Listings.
 
 
   The Immowelt catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Immowelt''s developer surface includes authentication, documentation, and 9 more developer resources.'
+  Immowelt''s developer surface includes authentication, documentation, and 10 more developer resources.'
 plans:
 - name: Immowelt Plans Pricing
   plan_count: 0
   slug: immowelt-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Immowelt Rate Limits
@@ -212,22 +221,39 @@ scopes:
   summary_line: 15 scopes
 score:
   band: emerging
-  composite: 23.1
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 23.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.21
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 33
     catalog_earned: 53.5
     catalog_earned_first_party: 0.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 27.3
-    developer_ergonomics: 16.7
+    contract_quality: 32.5
+    developer_ergonomics: 21.4
     discoverability: 75.0
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -243,7 +269,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.0
+  previous_composite: 25.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -260,8 +286,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

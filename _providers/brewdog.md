@@ -18,27 +18,31 @@ agent_readiness:
     agent_skills: derived
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.6
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: BrewDog's Universal Commerce Protocol shopping service, exposed over MCP at https://brewdog.com/api/ucp/mcp and advertised by the store's own /.well-known/ucp merchant profile and /agents.md. Supports
@@ -180,11 +184,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/brewdog/terms/brewdog-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brewdog-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brewdog/privacy/brewdog-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brewdog-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brewdog/eligibility/brewdog-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brewdog-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/brewdog/data-license/brewdog-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brewdog-data-license.yml
 created: '2026-08-02'
 description: 'BrewDog PLC (company no. SC311560) is a Scottish craft brewer, bar and hotel operator headquartered at Balmacassie Commercial Park, Ellon, Aberdeenshire, known for Punk IPA, Hazy Jane and Lost Lager, its Equity for Punks crowdfunding rounds, and its openly published DIY Dog recipe archive. BrewDog does not run a conventional developer program, but its direct-to-consumer store at brewdog.com is a Shopify storefront that ships a real agent-facing API surface: a published /llms.txt and /agents.md, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, a UCP-over-MCP endpoint at /api/ucp/mcp, Shopify Customer Account OpenID Connect discovery at /.well-known/openid-configuration, and unauthenticated read-only storefront product JSON endpoints that BrewDog documents for agents itself.'
 examples:
 - key_count: 1
-  name: Brewdog Products Json
+  name: BrewDog Products Json
   slug: brewdog-products-json
 image: https://cdn.shopify.com/s/files/1/0822/7281/3382/files/BrewDogLogo.png?v=1724795739
 layout: provider
@@ -199,18 +223,29 @@ network: true
 overview: 'BrewDog is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food and Beverage, Beer, Brewing, and Retail.
 
 
-  BrewDog''s developer surface includes documentation, signup flow, support, engineering blog, YouTube channel, authentication, code examples, and 22 more developer resources.'
-random_paper: 2
+  BrewDog''s developer surface includes documentation, signup flow, support, engineering blog, YouTube channel, authentication, code examples, and 26 more developer resources.'
+random_paper: 18
 scopes:
-- name: Brewdog Scopes
+- name: BrewDog Scopes
   scope_count: 4
   slug: brewdog-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 26.3
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 24.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.96
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -218,13 +253,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 30.4
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 26.3
+  previous_composite: 27.0
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -234,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -245,11 +280,11 @@ score:
 screenshot: https://apis.io/screenshots/brewdog/brewdog-2026-08-07T162802.png
 security:
 - kind: authentication
-  name: Brewdog Authentication
+  name: BrewDog Authentication
   slug: brewdog-authentication
   summary_line: openIdConnect/oauth2/none · 3 schemes
 - kind: domain-security
-  name: Brewdog Domain Security
+  name: BrewDog Domain Security
   slug: brewdog-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

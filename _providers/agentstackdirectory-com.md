@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 8.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Remote Model Context Protocol server at https://agentstackdirectory.com/mcp (Streamable HTTP, POST only, protocol version 2025-06-18). The server card indicates no authentication required and lists a '
@@ -89,6 +93,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agentstackdirectory.com/privacy/
+- group: other
+  href: https://artifacts.apis.io/agentstackdirectory-com/privacy/agentstackdirectory-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentstackdirectory-com-privacy-policy.yml
 created: '2026-11-01'
 description: Agent Stack Directory is a curated directory of 84 AI agent tools and infrastructure, including cloud browsers, code sandboxes, memory, search APIs, email, payments, voice, and observability. It helps developers discover and compare services for building AI agents, providing up-to-date listings and pricing information.
 image: https://agentstackdirectory.com/og/home-84-13.jpg
@@ -104,40 +113,57 @@ network: true
 overview: 'Agent Stack Directory is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Agents, Directory, Tools, and Infrastructure.
 
 
-  Agent Stack Directory''s developer surface includes documentation, pricing, and 7 more developer resources.'
+  Agent Stack Directory''s developer surface includes documentation, pricing, and 8 more developer resources.'
 plans:
-- name: Agentstackdirectory Com Plans Pricing
+- name: Agent Stack Directory Plans Pricing
   plan_count: 0
   slug: agentstackdirectory-com-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Agentstackdirectory Com Rate Limits
+  name: Agent Stack Directory Rate Limits
   slug: agentstackdirectory-com-rate-limits
 scopes:
-- name: Agentstackdirectory Com Scopes
+- name: Agent Stack Directory Scopes
   scope_count: 0
   slug: agentstackdirectory-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 9.8
+  band: emerging
+  composite: 13.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 13.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.3
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 65.0
+    developer_ergonomics: 9.5
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 13.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 13.3
   provenance:
     conformance: unknown
     mcp: first-party
@@ -146,9 +172,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -156,11 +182,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Agentstackdirectory Com Authentication
+  name: Agent Stack Directory Authentication
   slug: agentstackdirectory-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agentstackdirectory Com Domain Security
+  name: Agent Stack Directory Domain Security
   slug: agentstackdirectory-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: agentstackdirectory-com

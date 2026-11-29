@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Uplead Agentic Access
+  name: UpLead Agentic Access
   operation_count: 21
   slug: uplead-agentic-access
   summary_line: 21 operations · 8 acting
@@ -259,6 +263,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.uplead.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/uplead/terms/uplead-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uplead-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uplead/privacy/uplead-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uplead-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/uplead/eligibility/uplead-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uplead-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/uplead/ai-preferences/uplead-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/uplead-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/uplead/data-license/uplead-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/uplead-data-license.yml
 created: '2026-06-13'
 description: UpLead is a B2B contact and company data platform providing a REST API for searching leads, verifying emails, accessing company profiles, and enriching contact information. The API enables developers to look up verified contacts by email or name, search companies by domain or name, run prospector queries to find contacts by job title or function, and perform combined person-plus-company lookups in a single call. UpLead operates on a credit-based billing model where charges only apply when verified data is returned.
 examples:
@@ -280,7 +309,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Uplead Finops
+  name: UpLead Finops
   primary_unit: account
   service_category: ''
   slug: uplead-finops
@@ -306,24 +335,24 @@ modified: '2026-08-13'
 name: UpLead
 nav: Providers
 network: true
-overview: 'UpLead publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Combined API, Company API, and 5 more. Tagged areas include B2B, Lead Generation, Contact Data, Company Data, and Email Verification.
+overview: 'UpLead publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Combined API, Company API, and 5 more. Tagged areas include B2B, Lead Generation, Contact Data, Company Data, and Email Verification.
 
 
   The UpLead catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  UpLead''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 24 more developer resources.'
+  UpLead''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 29 more developer resources.'
 plans:
-- name: Uplead Plans Pricing
+- name: UpLead Plans Pricing
   plan_count: 6
   slug: uplead-plans-pricing
-- name: Uplead Price Estimates
+- name: UpLead Price Estimates
   plan_count: 0
   slug: uplead-price-estimates
 random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Uplead Rate Limits
+  name: UpLead Rate Limits
   slug: uplead-rate-limits
 rules:
 - authorship: generated
@@ -340,8 +369,25 @@ rules:
 score:
   band: strong
   composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.99
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 74.3
     catalog_earned_first_party: 20.0
     catalog_gap: 40.8
@@ -349,12 +395,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 14.4
-    contract_quality: 56.6
+    contract_quality: 61.6
     developer_ergonomics: 58.9
     discoverability: 66.1
-    operational_transparency: 52.6
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -376,9 +422,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -386,11 +432,11 @@ score:
 screenshot: https://apis.io/screenshots/uplead/uplead-2026-06-20T200445.png
 security:
 - kind: authentication
-  name: Uplead Authentication
+  name: UpLead Authentication
   slug: uplead-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Uplead Domain Security
+  name: UpLead Domain Security
   slug: uplead-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

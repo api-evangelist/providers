@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.0
-  scored_at: '2026-11-06'
+  score: 57.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Betterstack Agentic Access
+  name: Better Stack Agentic Access
   operation_count: 28
   slug: betterstack-agentic-access
   summary_line: 28 operations · 15 acting
@@ -401,6 +405,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://betterstack.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/betterstack/terms/betterstack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/betterstack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/betterstack/privacy/betterstack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/betterstack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/betterstack/compliance/betterstack-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/betterstack-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/betterstack/eligibility/betterstack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/betterstack-eligibility.yml
 created: '2026-03-25'
 description: Better Stack is an infrastructure monitoring and observability platform that combines uptime monitoring, heartbeat monitoring for scheduled jobs, incident management with on-call paging and escalation policies, public and private status pages, log/trace/metric telemetry queried with ClickHouse SQL, error tracking with session replay, and an AI SRE for automated root cause analysis. It is OpenTelemetry-native on ingestion — OTLP/HTTP endpoints for logs, traces and metrics — and publishes three REST management surfaces (Uptime v2, Telemetry v1, Errors v1) declared in its own RFC 9727 /.well-known/api-catalog, alongside a first-party remote MCP server at mcp.betterstack.com exposing roughly 106 agent tools behind OAuth 2.1.
 features:
@@ -423,7 +447,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Betterstack Finops
+  name: Better Stack Finops
   primary_unit: bundle
   service_category: ''
   slug: betterstack-finops
@@ -449,24 +473,24 @@ modified: '2026-09-04'
 name: Better Stack
 nav: Providers
 network: true
-overview: 'Better Stack publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Heartbeats API, Incidents API, Monitors API, and 3 more. Tagged areas include Observability, Uptime Monitoring, Incidents, Logs, and Monitoring.
+overview: 'Better Stack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Heartbeats API, Incidents API, Monitors API, and 3 more. Tagged areas include Observability, Uptime Monitoring, Incidents, Logs, and Monitoring.
 
 
   The Better Stack catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Better Stack''s developer surface includes authentication, changelog, developer portal, documentation, API reference, getting-started guide, pricing, and 40 more developer resources.'
+  Better Stack''s developer surface includes authentication, changelog, developer portal, documentation, API reference, getting-started guide, pricing, and 44 more developer resources.'
 plans:
-- name: Betterstack Plans Pricing
+- name: Better Stack Plans Pricing
   plan_count: 28
   slug: betterstack-plans-pricing
-- name: Betterstack Price Estimates
+- name: Better Stack Price Estimates
   plan_count: 0
   slug: betterstack-price-estimates
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Betterstack Rate Limits
+  name: Better Stack Rate Limits
   slug: betterstack-rate-limits
 rules:
 - authorship: generated
@@ -482,15 +506,32 @@ rules:
     warn: 1
   slug: betterstack-rules
 scopes:
-- name: Betterstack Scopes
+- name: Better Stack Scopes
   scope_count: 2
   slug: betterstack-scopes
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 70.2
+  composite: 71.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.14
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 61.0
     catalog_earned_first_party: 12.0
     catalog_gap: 54.0
@@ -498,13 +539,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 45.5
-    contract_quality: 56.6
+    contract_quality: 58.4
     developer_ergonomics: 67.3
-    discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 70.2
+    discoverability: 85.0
+    operational_transparency: 47.6
+  previous_composite: 71.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -521,8 +562,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -530,19 +571,19 @@ score:
 screenshot: https://apis.io/screenshots/betterstack/betterstack-2026-06-20T173220.png
 security:
 - kind: authentication
-  name: Betterstack Authentication
+  name: Better Stack Authentication
   slug: betterstack-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Betterstack Domain Security
+  name: Better Stack Domain Security
   slug: betterstack-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Betterstack Vulnerability Disclosure
+  name: Better Stack Vulnerability Disclosure
   slug: betterstack-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Betterstack Trust Center
+  name: Better Stack Trust Center
   slug: betterstack-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 skill_count: 4

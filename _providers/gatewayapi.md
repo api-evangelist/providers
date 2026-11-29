@@ -22,26 +22,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.8
-  scored_at: '2026-11-06'
+  score: 15.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Read the complete documentation for our REST API, Email to/from SMS, Kannel API, SMPP and HLR-lookup.
@@ -199,10 +203,10 @@ overview: 'GatewayAPI is listed with 2 APIs on the [APIs.io](https://apis.io/) n
 
   GatewayAPI''s developer surface includes API reference, authentication, documentation, pricing, engineering blog, support, signup flow, and 14 more developer resources.'
 plans:
-- name: Gatewayapi Plans Pricing
+- name: GatewayAPI Plans Pricing
   plan_count: 2
   slug: gatewayapi-plans-pricing
-random_paper: 12
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -218,23 +222,34 @@ rules:
   slug: gatewayapi-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 20.4
+      score: 9.2
+      weight: 0.15
+    base: 34.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.49
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 60.8
     catalog_earned_first_party: 8.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.4
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 25.5
-    developer_ergonomics: 34.5
+    contract_quality: 28.3
+    developer_ergonomics: 42.9
     discoverability: 55.4
-    operational_transparency: 26.3
-  previous_composite: 33.2
+    operational_transparency: 23.8
+  previous_composite: 32.5
   provenance:
     conformance: derived
     contracts:
@@ -248,21 +263,22 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/gatewayapi/gatewayapi-2026-11-03T132517.png
 security:
 - kind: authentication
-  name: Gatewayapi Authentication
+  name: GatewayAPI Authentication
   slug: gatewayapi-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Gatewayapi Domain Security
+  name: GatewayAPI Domain Security
   slug: gatewayapi-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: gatewayapi

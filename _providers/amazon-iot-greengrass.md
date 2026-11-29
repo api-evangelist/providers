@@ -21,44 +21,68 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 14
-  human_in_the_loop: 0
-  name: Amazon Iot Greengrass Agentic Access
-  operation_count: 29
+- acting_count: 58
+  human_in_the_loop: 2
+  name: Amazon IoT Greengrass Agentic Access
+  operation_count: 117
   slug: amazon-iot-greengrass-agentic-access
-  summary_line: 29 operations · 14 acting
-api_count: 1
+  summary_line: 117 operations · 58 acting · 2 human-in-the-loop
+api_count: 6
 apis:
-- baseURL: https://greengrass.amazonaws.com
+- baseURL: https://greengrass.{region}.amazonaws.com
   baseurl_source: declared
   description: The Greengrass API from Amazon IoT Greengrass — 19 operation(s) for greengrass.
   name: Amazon IoT Greengrass API
   slug: amazon-iot-greengrass-greengrass-api
-- baseURL: https://greengrass.amazonaws.com
+- baseURL: https://greengrass.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon IoT Greengrass — 2 operation(s) for tags.
   name: Amazon IoT Greengrass Tags API
   slug: amazon-iot-greengrass-tags-api
-artifact_total: 444
+- baseURL: https://greengrass.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Greengrass Certificateauthorities API from Amazon IoT Greengrass — 3 operation(s) for iot greengrass certificateauthorities.
+  name: Amazon IoT Greengrass Iot Greengrass Certificateauthorities API
+  slug: amazon-iot-greengrass-certificateauthorities-api
+- baseURL: https://greengrass.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Greengrass Operations API from Amazon IoT Greengrass — 6 operation(s) for iot greengrass operations.
+  name: Amazon IoT Greengrass Iot Greengrass Operations API
+  slug: amazon-iot-greengrass-operations-api
+- baseURL: https://greengrass.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Greengrass Role API from Amazon IoT Greengrass — 1 operation(s) for iot greengrass role.
+  name: Amazon IoT Greengrass Iot Greengrass Role API
+  slug: amazon-iot-greengrass-role-api
+- baseURL: https://greengrass.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Greengrass Versions API from Amazon IoT Greengrass — 16 operation(s) for iot greengrass versions.
+  name: Amazon IoT Greengrass Iot Greengrass Versions API
+  slug: amazon-iot-greengrass-versions-api
+artifact_total: 485
 collections:
 - collection_type: postman
   name: AWS IoT V2 Greengrass API
@@ -73,6 +97,112 @@ collections:
   name: AWS IoT V2 Greengrass Tags API
   slug: open-amazon-iot-greengrass-tags-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-greengrass/rules/amazon-iot-greengrass-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-greengrass-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-greengrass/rules/amazon-iot-greengrass-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-greengrass-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-greengrass/rules/amazon-iot-greengrass-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-greengrass-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-greengrass/vocabulary/amazon-iot-greengrass-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-iot-greengrass-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-greengrass/data-model/amazon-iot-greengrass-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-iot-greengrass-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-greengrass/cli/amazon-iot-greengrass-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-iot-greengrass-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-greengrass/conventions/amazon-iot-greengrass-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-iot-greengrass-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-greengrass/conventions/amazon-iot-greengrass-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-iot-greengrass-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/greengrass/v1/developerguide/maintenance-policy.html
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-greengrass/lifecycle/amazon-iot-greengrass-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-iot-greengrass-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-greengrass/errors/amazon-iot-greengrass-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-iot-greengrass-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-greengrass/conformance/amazon-iot-greengrass-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-iot-greengrass-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-iot-greengrass/llms/amazon-iot-greengrass-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-iot-greengrass-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-iot-greengrass/well-known/amazon-iot-greengrass-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-iot-greengrass-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-iot-greengrass/well-known/amazon-iot-greengrass-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-iot-greengrass-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-greengrass/hosts/amazon-iot-greengrass-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-iot-greengrass-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-greengrass/vendors/amazon-iot-greengrass-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-iot-greengrass-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-greengrass/packages/amazon-iot-greengrass-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-iot-greengrass-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-greengrass/packages/amazon-iot-greengrass-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-iot-greengrass-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: commercial
   title: ''
   type: Pricing
@@ -188,6 +318,31 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-iot-greengrass-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-iot-greengrass/terms/amazon-iot-greengrass-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-iot-greengrass-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-greengrass/privacy/amazon-iot-greengrass-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-iot-greengrass-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-greengrass/compliance/amazon-iot-greengrass-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-iot-greengrass-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-greengrass/eligibility/amazon-iot-greengrass-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-iot-greengrass-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-iot-greengrass/ai-preferences/amazon-iot-greengrass-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-iot-greengrass-ai-preferences.yml
 created: '2026-03-16'
 description: AWS IoT Greengrass extends AWS compute, messaging, data management, sync, and ML inference capabilities to edge devices so they can act locally on the data they generate, while still using the cloud for management, analytics, and durable storage.
 examples:
@@ -586,13 +741,121 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Iot Greengrass Finops
+  name: Amazon IoT Greengrass Finops
   primary_unit: active greengrass core device
   service_category: ''
   slug: amazon-iot-greengrass-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-iot-greengrass.png
 json_schemas:
+- name: AssociateRoleToGroupRequest
+  property_count: 2
+  slug: amazon-iot-greengrass-associate-role-to-group-request
+- name: AssociateRoleToGroupResponse
+  property_count: 1
+  slug: amazon-iot-greengrass-associate-role-to-group-response
+- name: CreateComponentVersionRequest
+  property_count: 4
+  slug: amazon-iot-greengrass-create-component-version-request
+- name: CreateDeploymentRequest
+  property_count: 8
+  slug: amazon-iot-greengrass-create-deployment-request
+- name: CreateGroupCertificateAuthorityRequest
+  property_count: 2
+  slug: amazon-iot-greengrass-create-group-certificate-authority-request
+- name: CreateGroupVersionRequest
+  property_count: 9
+  slug: amazon-iot-greengrass-create-group-version-request
+- name: DisassociateRoleFromGroupRequest
+  property_count: 1
+  slug: amazon-iot-greengrass-disassociate-role-from-group-request
+- name: DisassociateRoleFromGroupResponse
+  property_count: 1
+  slug: amazon-iot-greengrass-disassociate-role-from-group-response
+- name: GetAssociatedRoleRequest
+  property_count: 1
+  slug: amazon-iot-greengrass-get-associated-role-request
+- name: GetAssociatedRoleResponse
+  property_count: 2
+  slug: amazon-iot-greengrass-get-associated-role-response
+- name: GetBulkDeploymentStatusResponse
+  property_count: 6
+  slug: amazon-iot-greengrass-get-bulk-deployment-status-response
+- name: GetComponentVersionArtifactRequest
+  property_count: 4
+  slug: amazon-iot-greengrass-get-component-version-artifact-request
+- name: GetConnectorDefinitionVersionRequest
+  property_count: 3
+  slug: amazon-iot-greengrass-get-connector-definition-version-request
+- name: GetCoreDeviceResponse
+  property_count: 8
+  slug: amazon-iot-greengrass-get-core-device-response
+- name: GetDeploymentResponse
+  property_count: 14
+  slug: amazon-iot-greengrass-get-deployment-response
+- name: GetDeploymentStatusRequest
+  property_count: 2
+  slug: amazon-iot-greengrass-get-deployment-status-request
+- name: GetDeploymentStatusResponse
+  property_count: 5
+  slug: amazon-iot-greengrass-get-deployment-status-response
+- name: GetDeviceDefinitionVersionRequest
+  property_count: 3
+  slug: amazon-iot-greengrass-get-device-definition-version-request
+- name: GetFunctionDefinitionVersionRequest
+  property_count: 3
+  slug: amazon-iot-greengrass-get-function-definition-version-request
+- name: GetGroupCertificateAuthorityRequest
+  property_count: 2
+  slug: amazon-iot-greengrass-get-group-certificate-authority-request
+- name: GetGroupCertificateAuthorityResponse
+  property_count: 3
+  slug: amazon-iot-greengrass-get-group-certificate-authority-response
+- name: GetGroupCertificateConfigurationResponse
+  property_count: 3
+  slug: amazon-iot-greengrass-get-group-certificate-configuration-response
+- name: GetLoggerDefinitionVersionRequest
+  property_count: 3
+  slug: amazon-iot-greengrass-get-logger-definition-version-request
+- name: GetSubscriptionDefinitionVersionRequest
+  property_count: 3
+  slug: amazon-iot-greengrass-get-subscription-definition-version-request
+- name: GreengrassListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-iot-greengrass-greengrass-list-tags-for-resource-request
+- name: GreengrassTagResourceRequest
+  property_count: 2
+  slug: amazon-iot-greengrass-greengrass-tag-resource-request
+- name: GreengrassUntagResourceRequest
+  property_count: 2
+  slug: amazon-iot-greengrass-greengrass-untag-resource-request
+- name: ListBulkDeploymentDetailedReportsRequest
+  property_count: 3
+  slug: amazon-iot-greengrass-list-bulk-deployment-detailed-reports-request
+- name: ListBulkDeploymentDetailedReportsResponse
+  property_count: 2
+  slug: amazon-iot-greengrass-list-bulk-deployment-detailed-reports-response
+- name: ListCoreDevicesRequest
+  property_count: 5
+  slug: amazon-iot-greengrass-list-core-devices-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-iot-greengrass-list-tags-for-resource-response
+- name: ResetDeploymentsRequest
+  property_count: 3
+  slug: amazon-iot-greengrass-reset-deployments-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-iot-greengrass-tag-resource-request
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-iot-greengrass-untag-resource-request
+- name: UpdateGroupCertificateConfigurationRequest
+  property_count: 2
+  slug: amazon-iot-greengrass-update-group-certificate-configuration-request
+- name: UpdateGroupCertificateConfigurationResponse
+  property_count: 3
+  slug: amazon-iot-greengrass-update-group-certificate-configuration-response
 - name: AssociateClientDeviceWithCoreDeviceEntryList
   property_count: 0
   slug: iot-greengrass-associate-client-device-with-core-device-entry-list
@@ -1480,21 +1743,21 @@ modified: '2026-09-16'
 name: Amazon IoT Greengrass
 nav: Providers
 network: true
-overview: 'Amazon IoT Greengrass publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Tags API, and 1 more. Tagged areas include Amazon Web Services, Edge Computing, IoT, Lambda, and Machine Learning.
+overview: 'Amazon IoT Greengrass is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Tags API, Iot Greengrass Certificateauthorities API, and 4 more. Tagged areas include Amazon Web Services, Edge Computing, IoT, Lambda, and Machine Learning.
 
 
-  The Amazon IoT Greengrass catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon IoT Greengrass catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon IoT Greengrass'' developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 19 more developer resources.'
+  Amazon IoT Greengrass'' developer surface includes CLI, pricing, authentication, developer portal, documentation, support, engineering blog, and 46 more developer resources.'
 plans:
-- name: Amazon Iot Greengrass Plans Pricing
+- name: Amazon IoT Greengrass Plans Pricing
   plan_count: 2
   slug: amazon-iot-greengrass-plans-pricing
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Amazon Iot Greengrass Rate Limits
+  name: Amazon IoT Greengrass Rate Limits
   slug: amazon-iot-greengrass-rate-limits
 rules:
 - authorship: generated
@@ -1509,6 +1772,18 @@ rules:
     warn: 3
   slug: amazon-iot-greengrass-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Amazon IoT Greengrass API Rules
+  rule_count: 58
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-iot-greengrass-rules
+- authorship: generated
   effective_rule_count: 61
   extends:
   - spectral:oas
@@ -1521,44 +1796,63 @@ rules:
     warn: 10
   slug: amazon-iot-greengrass-spectral-rules
 score:
-  band: strong
-  composite: 59.3
+  band: exemplar
+  composite: 74.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 71.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.77
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 71.0
+    artifact_dirs: 44
+    catalog_earned: 83.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.0
+    catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
-    contract_governance: 27.3
-    contract_quality: 59.6
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 83.3
+    developer_ergonomics: 72.6
+    discoverability: 91.1
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.3
+  previous_composite: 74.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 2
+      marker_coverage: 85.7
+      total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1566,19 +1860,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-iot-greengrass/amazon-iot-greengrass-2026-06-20T171714.png
 security:
 - kind: authentication
-  name: Amazon Iot Greengrass Authentication
+  name: Amazon IoT Greengrass Authentication
   slug: amazon-iot-greengrass-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Iot Greengrass Domain Security
+  name: Amazon IoT Greengrass Domain Security
   slug: amazon-iot-greengrass-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Iot Greengrass Vulnerability Disclosure
+  name: Amazon IoT Greengrass Vulnerability Disclosure
   slug: amazon-iot-greengrass-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Iot Greengrass Trust Center
+  name: Amazon IoT Greengrass Trust Center
   slug: amazon-iot-greengrass-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-iot-greengrass

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Dodo Agentic Access
+  name: DODO Agentic Access
   operation_count: 1
   slug: dodo-agentic-access
   summary_line: 1 operation
@@ -163,7 +167,7 @@ overview: 'DODO publishes 1 API contract indexed on the [APIs.io](https://apis.i
 
 
   DODO''s developer surface includes documentation, API reference, authentication, and 16 more developer resources.'
-random_paper: 14
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -179,9 +183,20 @@ rules:
   slug: dodo-rules
 score:
   band: emerging
-  composite: 20.2
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    base: 21.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.07
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -191,11 +206,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 14.5
+    contract_quality: 16.3
     developer_ergonomics: 39.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 20.2
+    operational_transparency: 4.8
+  previous_composite: 20.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -211,9 +226,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -222,11 +237,11 @@ score:
 screenshot: https://apis.io/screenshots/dodo/dodo-2026-07-25T212227.png
 security:
 - kind: authentication
-  name: Dodo Authentication
+  name: DODO Authentication
   slug: dodo-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Dodo Domain Security
+  name: DODO Domain Security
   slug: dodo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

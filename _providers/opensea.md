@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 37.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
+- acting_count: 18
   human_in_the_loop: 0
-  name: Opensea Agentic Access
+  name: OpenSea Agentic Access
   operation_count: 84
   slug: opensea-agentic-access
-  summary_line: 84 operations · 19 acting
+  summary_line: 84 operations · 18 acting
 api_count: 1
 apis:
 - description: Real-time WebSocket event streaming for NFT marketplace activity per collection, including item listed, item sold, item transferred, item metadata updates, item cancelled, item received offer, and ite
@@ -58,81 +62,331 @@ apis:
   baseurl_source: declared
   description: Account endpoints to retrieve OpenSea account profiles and resolve identifiers
   name: OpenSea Account Endpoints API
+  phrasing_intents:
+  - id: get_account
+    intent: Get an account profile
+    question: What bio and social media links does a wallet address have?
+  - id: resolve_account
+    intent: Resolve an ENS name or username to an account
+    question: How do I turn an ENS name like vitalik.eth into a wallet address?
+  - id: get_portfolio_stats
+    intent: Get an account's portfolio value and P&L
+    question: What is the total value of a wallet's NFT and token holdings?
+  - id: get_portfolio_history
+    intent: Get an account's net worth over time
+    question: How has a wallet's net worth changed over time?
+  - id: get_profile_offers_received
+    intent: List offers made on items a user owns
+    question: Which offers have been made on NFTs I own?
+  - id: get_profile_offers
+    intent: List offers a user has made
+    question: What offers has a wallet address put out?
+  - id: get_profile_listings
+    intent: List items a user has listed for sale
+    question: Which NFTs has a wallet address listed for sale?
+  - id: get_profile_favorites
+    intent: List items a user has favorited
+    question: What items has a wallet address favorited?
+  phrasing_ops: 9
   slug: opensea-account-endpoints-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
   description: Analytics endpoints to retrieve events, stats, and trading data
   name: OpenSea Analytics Endpoints API
+  phrasing_intents:
+  - id: list_events
+    intent: List all marketplace events
+    question: What trades, bids and offers have happened across the whole marketplace recently?
+  - id: list_events_by_collection
+    intent: List events for a collection
+    question: What has traded in a particular collection?
+  - id: list_events_by_nft
+    intent: List events for one NFT
+    question: What has happened to a specific NFT?
+  - id: list_events_by_account
+    intent: List an account's events
+    question: What's happened on an account's collection recently?
+  - id: get_collection_stats
+    intent: Get a collection's volume and floor price
+    question: What is the total volume and floor price of a collection?
+  phrasing_ops: 5
   slug: opensea-analytics-endpoints-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
   description: The Auth Endpoints API from OpenSea — 1 operation(s) for auth endpoints.
   name: OpenSea Auth Endpoints API
+  phrasing_intents:
+  - id: create_instant_api_key
+    intent: Get a free API key without signing in
+    question: Can I get an OpenSea API key right away without logging in?
+  phrasing_ops: 1
   slug: opensea-auth-endpoints-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Chain endpoints to discover supported blockchains and their capabilities
   name: OpenSea Chain Endpoints API
+  phrasing_intents:
+  - id: get_chains
+    intent: List supported blockchains
+    question: Which blockchains does OpenSea support?
+  phrasing_ops: 1
   slug: opensea-chain-endpoints-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
   description: Collection endpoints to retrieve collection details, traits, and trending data
   name: OpenSea Collection Endpoints API
+  phrasing_intents:
+  - id: get_collections_batch
+    intent: Look up several collections by slug
+    question: How do I fetch several NFT collections in one request?
+  - id: get_collection_traits
+    intent: List a collection's traits and value counts
+    question: What traits and trait values exist for a collection?
+  - id: list_collections
+    intent: List NFT collections
+    question: How do I get a list of NFT collections on a blockchain?
+  - id: get_collection
+    intent: Get one NFT collection
+    question: What are the details of a single NFT collection?
+  - id: get_collection_stats
+    intent: Get a collection's volume and floor price
+    question: What is the total volume and floor price of a collection?
+  - id: get_collection_offer_aggregates
+    intent: Get offer buckets by price level
+    question: What price buckets are offers grouped into for a collection?
+  - id: get_collection_holders
+    intent: List holders of a collection
+    question: Who owns the NFTs in a collection?
+  - id: get_collection_floor_prices
+    intent: Get a collection's floor price history
+    question: How has a collection's floor price changed over time?
+  phrasing_ops: 11
   slug: opensea-collection-endpoints-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
   description: Contract endpoints to retrieve contract metadata and payment token details
   name: OpenSea Contract Endpoints API
+  phrasing_intents:
+  - id: get_payment_token
+    intent: Get a payment token by contract address
+    question: What is the payment token contract address on a given chain?
+  - id: get_contract
+    intent: Get contract metadata and collection details
+    question: What standards and ownership does a contract follow?
+  phrasing_ops: 2
   slug: opensea-contract-endpoints-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpoints for discovering drops, checking mint eligibility, and building mint transactions
   name: OpenSea Drops Endpoints API
+  phrasing_intents:
+  - id: build_drop_mint_transaction
+    intent: Build mint transaction data for a drop
+    question: How do I get the transaction data to mint tokens from a drop?
+  - id: deploy_drop_contract
+    intent: Build transaction data to deploy a drop contract
+    question: How do I deploy a new NFT drop contract?
+  - id: get_drops
+    intent: List NFT drops by type
+    question: Which NFT drops are featured, upcoming or recently minted?
+  - id: get_drop_by_slug
+    intent: Get a drop's stages and supply
+    question: What stages and supply does a drop have?
+  - id: get_deploy_contract_receipt
+    intent: Check a drop contract deployment
+    question: Has my drop contract deployment succeeded?
+  phrasing_ops: 5
   slug: opensea-drops-endpoints-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
   description: Listing endpoints for creating, fulfilling, and querying listings
   name: OpenSea Listing Endpoints API
+  phrasing_intents:
+  - id: post_listing
+    intent: List an NFT for sale on OpenSea
+    question: How do I sell a single ERC721 or ERC1155 NFT on OpenSea?
+  - id: sweep_collection
+    intent: Buy up to N items from a collection
+    question: Can I buy up to 50 items from a collection at once?
+  - id: generate_listing_fulfillment_data_v2
+    intent: Get onchain data to fulfill a listing
+    question: How do I get the signatures needed to buy an NFT onchain?
+  - id: generate_cross_chain_listing_fulfillment_data
+    intent: Fulfill a listing with a different token
+    question: Can I buy an NFT on one chain using a token from another chain?
+  - id: create_listing_actions
+    intent: Get actions to list NFTs
+    question: What approvals and signing payload do I need to list NFTs?
+  - id: get_best_listing_nft
+    intent: Get the best listing for an NFT
+    question: What is the cheapest listing for a specific NFT?
+  - id: get_best_listings_collection
+    intent: Get the best listings for a collection
+    question: Which NFTs in a collection are cheapest?
+  - id: list_listings_collection_all
+    intent: List all listings for a collection
+    question: How do I see every listing for a collection?
+  phrasing_ops: 8
   slug: opensea-listing-endpoints-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
   description: NFT endpoints to retrieve individual NFTs, metadata, ownership, and rarity
   name: OpenSea NFT Endpoints API
+  phrasing_intents:
+  - id: get_nfts_batch
+    intent: Fetch several NFTs by identifier
+    question: How do I load metadata for a batch of NFTs from different contracts?
+  - id: validate_nft_metadata
+    intent: Fetch and validate NFT metadata from the blockchain
+    question: How can I check that an NFT's metadata is valid before showing it?
+  - id: refresh_nft_metadata
+    intent: Queue a metadata refresh for an NFT
+    question: How do I force an NFT's metadata to update from the blockchain?
+  - id: transfer_assets
+    intent: Transfer NFTs or tokens between wallets
+    question: How do I send NFTs from one wallet to another?
+  - id: get_nft_metadata
+    intent: Get an NFT's metadata
+    question: What name, description and image does a specific NFT have?
+  - id: get_nfts_by_collection
+    intent: List NFTs in a collection
+    question: Which NFTs are in a particular collection?
+  - id: get_nfts_by_contract
+    intent: List all NFTs on a contract
+    question: What NFTs does a given contract address mint?
+  - id: get_nft
+    intent: Get one NFT's metadata and ownership
+    question: Who owns a specific NFT and what are its traits?
+  phrasing_ops: 11
   slug: opensea-nft-endpoints-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
   description: Offer endpoints for building, creating, fulfilling, and querying offers
   name: OpenSea Offer Endpoints API
+  phrasing_intents:
+  - id: post_offer
+    intent: Make an offer to buy an NFT
+    question: How do I make an offer to buy a single NFT?
+  - id: post_criteria_offer_v2
+    intent: Make a collection-wide offer
+    question: Can I offer to buy any NFT in a collection that matches a trait?
+  - id: generate_offer_fulfillment_data_v2
+    intent: Get onchain data to fulfill an offer
+    question: How do I get the signatures needed to fulfill an offer onchain?
+  - id: build_offer_v2
+    intent: Build a criteria offer's consideration
+    question: Can I build the consideration item for a collection-wide offer?
+  - id: get_offers_collection
+    intent: List offers on a collection
+    question: What offers have been made on a collection?
+  - id: get_offers_collection_trait
+    intent: List offers for a trait on a collection
+    question: What offers are made for a specific trait value on a collection?
+  - id: get_offers_nft
+    intent: List offers on an NFT
+    question: What offers have been made on a specific NFT?
+  - id: get_best_offer_nft
+    intent: Get the best offer on an NFT
+    question: What is the highest offer on a specific NFT?
+  phrasing_ops: 9
   slug: opensea-offer-endpoints-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
   description: Order endpoints for looking up and canceling individual orders
   name: OpenSea Order Endpoints API
+  phrasing_intents:
+  - id: cancel_order
+    intent: Cancel an order by hash
+    question: How do I cancel an offer or listing by its order hash?
+  - id: get_order
+    intent: Get an order by hash
+    question: How do I look up a single order by its hash?
+  phrasing_ops: 2
   slug: opensea-order-endpoints-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
   description: Search endpoints for discovering collections, tokens, NFTs, and accounts
   name: OpenSea Search Endpoints API
+  phrasing_intents:
+  - id: search
+    intent: Search collections, NFTs and accounts
+    question: How do I find NFT collections or tokens by keyword?
+  phrasing_ops: 1
   slug: opensea-search-endpoints-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
   description: Swap endpoints for getting token swap quotes with executable transaction data
   name: OpenSea Swap Endpoints API
+  phrasing_intents:
+  - id: post_swap_execute
+    intent: Execute a token swap
+    question: How do I swap tokens on OpenSea?
+  - id: get_swap_quote
+    intent: Get a token swap quote
+    question: What will I get for swapping a token?
+  phrasing_ops: 2
   slug: opensea-swap-endpoints-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
   description: Token endpoints for getting token details, balances, and trending data
   name: OpenSea Token Endpoints API
+  phrasing_intents:
+  - id: get_tokens_batch
+    intent: Look up several tokens by contract
+    question: How do I fetch price and metadata for a list of token contracts in one call?
+  - id: get_trending_tokens
+    intent: List trending tokens
+    question: Which memecoins and new assets are trending right now?
+  - id: get_top_tokens
+    intent: List tokens by 24-hour volume
+    question: Which tokens have the highest 24-hour trading volume?
+  - id: get_token_groups
+    intent: List token groups by market cap
+    question: Which token groups are ranked by market cap?
+  - id: get_token_group
+    intent: Get a token group
+    question: What currencies make up a particular token group?
+  - id: get_token
+    intent: Get a token's details
+    question: What is the name, symbol and decimals of a token?
+  - id: get_token_price_history
+    intent: Get a token's price history
+    question: How has a token's price changed over time?
+  - id: get_token_ohlcv
+    intent: Get a token's candlestick data
+    question: Can I get OHLCV candles for a token?
+  phrasing_ops: 12
   slug: opensea-token-endpoints-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
   description: '[Beta] Tool endpoints for discovering and inspecting registered onchain tools. This API is under active development and may change without notice.'
   name: OpenSea Tool Endpoints [Beta] API
+  phrasing_intents:
+  - id: report_tool_usage
+    intent: Report verified tool usage for analytics
+    question: How do I send usage metrics for a tool I verified with EIP-3009?
+  - id: list_tools
+    intent: List verified tool registrations
+    question: Which tools are registered on OpenSea?
+  - id: get_tool
+    intent: Get a registered tool by composite key
+    question: How do I look up a tool's pricing recipients and NFT collection info by registry address?
+  - id: search_tools
+    intent: Search registered tools
+    question: Can I search tools by name or creator?
+  phrasing_ops: 4
   slug: opensea-tool-endpoints-beta-api
 - baseURL: https://api.opensea.io/api/v2
   baseurl_source: declared
   description: Transaction endpoints for checking transaction receipts and status
   name: OpenSea Transaction Endpoints API
+  phrasing_intents:
+  - id: get_transaction_receipt
+    intent: Get a transaction receipt
+    question: Has my cross-chain buy or sweep transaction gone through?
+  phrasing_ops: 1
   slug: opensea-transaction-endpoints-api
 artifact_total: 345
 collections:
@@ -274,6 +528,31 @@ common:
   title: ''
   type: Blog
   url: https://opensea.io/blog
+- group: commercial
+  href: https://artifacts.apis.io/opensea/terms/opensea-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/opensea-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/opensea/privacy/opensea-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opensea-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/opensea/eligibility/opensea-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/opensea-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/opensea/ai-preferences/opensea-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/opensea-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/opensea/data-license/opensea-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/opensea-data-license.yml
 created: '2026-06-13'
 description: OpenSea is the world's largest NFT marketplace, offering a REST API for querying NFT collections, listings, offers, orders, and events, and for managing programmatic NFT trading across 27+ blockchain chains including Ethereum, Polygon, Base, Solana, Arbitrum, and more.
 examples:
@@ -529,7 +808,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Opensea Finops
+  name: OpenSea Finops
   primary_unit: ''
   service_category: NFT Marketplace
   slug: opensea-finops
@@ -1206,21 +1485,21 @@ modified: '2026-06-13'
 name: OpenSea
 nav: Providers
 network: true
-overview: 'OpenSea publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Endpoints API, Analytics Endpoints API, Auth Endpoints API, and 14 more. Tagged areas include NFT, Marketplace, Web3, Blockchain, and Trading.
+overview: 'OpenSea publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account Endpoints API, Analytics Endpoints API, Auth Endpoints API, and 14 more. Tagged areas include NFT, Marketplace, Web3, Blockchain, and Trading.
 
 
   The OpenSea catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenSea''s developer surface includes authentication, CLI, support, engineering blog, and 16 more developer resources.'
+  OpenSea''s developer surface includes authentication, CLI, support, engineering blog, and 21 more developer resources.'
 plans:
-- name: Opensea Plans
+- name: OpenSea Plans
   plan_count: 2
   slug: opensea-plans
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 4
-  name: Opensea Rate Limits
+  name: OpenSea Rate Limits
   slug: opensea-rate-limits
 rules:
 - authorship: generated
@@ -1236,23 +1515,40 @@ rules:
   slug: opensea-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.05
+      facet: regulatory
+      mean: 20.6
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.81
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 50.3
     catalog_earned_first_party: 0.0
     catalog_gap: 64.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 9.8
-    contract_quality: 55.1
+    contract_quality: 62.4
     developer_ergonomics: 44.0
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 40.5
+    operational_transparency: 31.0
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     contracts:
@@ -1266,8 +1562,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1275,15 +1571,15 @@ score:
 screenshot: https://apis.io/screenshots/opensea/opensea-2026-06-20T191039.png
 security:
 - kind: authentication
-  name: Opensea Authentication
+  name: OpenSea Authentication
   slug: opensea-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Opensea Domain Security
+  name: OpenSea Domain Security
   slug: opensea-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Opensea Vulnerability Disclosure
+  name: OpenSea Vulnerability Disclosure
   slug: opensea-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 slug: opensea

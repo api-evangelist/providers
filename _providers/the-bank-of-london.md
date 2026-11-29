@@ -14,8 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-11-06'
+  score: 44.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The dedicated PSD2 Third Party Provider (TPP) interface for The Bank of London, implementing the UK Open Banking Read/Write API v3.1 (AIS, PIS, PIIS, plus dynamic client registration and OpenID Connec
@@ -254,13 +257,33 @@ common:
   title: ''
   type: DomainSecurity
   url: security/the-bank-of-london-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-bank-of-london/terms/the-bank-of-london-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-bank-of-london-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/the-bank-of-london/privacy/the-bank-of-london-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/the-bank-of-london-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/the-bank-of-london/eligibility/the-bank-of-london-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-bank-of-london-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-bank-of-london/data-license/the-bank-of-london-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/the-bank-of-london-data-license.yml
 created: '2026-08-30'
 description: The Bank of London (TBOL) is a UK principal clearing bank and Banking-as-a-Service provider, authorised by the Bank of England's Prudential Regulation Authority and regulated by the FCA and PRA (FRN 930379). Operating a "safer by design" model in which client deposits are never loaned, invested or leveraged, it offers clearing, payments and settlement, agency banking, embedded banking (BaaS) and commercial and corporate banking to banks, non-bank financial institutions, virtual-asset service providers, digital platforms, financial intermediaries and corporates. Its Developer Studio at developer.bankoflondon.com publishes a public OpenAPI 3.0.3 contract for the Bank of London API v2 covering accounts, customer onboarding, virtual account management, Confirmation of Payee, Faster Payments, Bacs, CHAPS, agency and cross-border payments, standing orders, direct-debit mandates, transactions, statements and webhooks, backed by a free open sandbox that requires no NDA. A separate PSD2
   / Open Banking UK v3.1 TPP interface is operated on the bank's behalf by Salt Edge Priora under provider code `tbol`.
 finops:
 - has_sources: true
   method: derived
-  name: The Bank Of London Finops
+  name: The Bank of London Finops
   primary_unit: payment
   service_category: ''
   slug: the-bank-of-london-finops
@@ -271,21 +294,21 @@ modified: '2026-08-30'
 name: The Bank of London
 nav: Providers
 network: true
-overview: 'The Bank of London publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Confirmation of Payee API, Customer Management API, and 8 more. Tagged areas include Company, Banking, Clearing Bank, Payments, and Banking as a Service.
+overview: 'The Bank of London publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Confirmation of Payee API, Customer Management API, and 8 more. Tagged areas include Company, Banking, Clearing Bank, Payments, and Banking as a Service.
 
 
   The The Bank of London catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  The Bank of London''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, pricing, and 26 more developer resources.'
+  The Bank of London''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, pricing, and 30 more developer resources.'
 plans:
-- name: The Bank Of London Plans Pricing
+- name: The Bank of London Plans Pricing
   plan_count: 11
   slug: the-bank-of-london-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: The Bank Of London Rate Limits
+  name: The Bank of London Rate Limits
   slug: the-bank-of-london-rate-limits
 rules:
 - authorship: generated
@@ -302,9 +325,26 @@ rules:
   slug: the-bank-of-london-rules
 score:
   band: strong
-  composite: 61.4
+  composite: 59.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 20.4
+      score: 25.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.6
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -312,12 +352,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 13.6
-    contract_quality: 55.7
+    contract_quality: 55.5
     developer_ergonomics: 66.1
     discoverability: 66.1
-    operational_transparency: 52.6
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -326,7 +366,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 61.4
+  previous_composite: 59.6
   provenance:
     conformance: first-party
     contracts:
@@ -341,9 +381,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 29.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -351,11 +391,11 @@ score:
 screenshot: https://apis.io/screenshots/the-bank-of-london/the-bank-of-london-2026-09-02T163320.png
 security:
 - kind: authentication
-  name: The Bank Of London Authentication
+  name: The Bank of London Authentication
   slug: the-bank-of-london-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: The Bank Of London Domain Security
+  name: The Bank of London Domain Security
   slug: the-bank-of-london-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

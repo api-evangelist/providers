@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.9
-  scored_at: '2026-11-06'
+  score: 49.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.kargo.zone/public_graphql
@@ -238,12 +242,37 @@ common:
   title: ''
   type: Careers
   url: https://www.kargo.ai/careers
+- group: commercial
+  href: https://artifacts.apis.io/kargo-ai/terms/kargo-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kargo-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kargo-ai/privacy/kargo-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kargo-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kargo-ai/eligibility/kargo-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kargo-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kargo-ai/ai-preferences/kargo-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kargo-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kargo-ai/data-license/kargo-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kargo-ai-data-license.yml
 created: '2026-08-23'
 description: 'Kargo (Kargo Technologies, kargo.ai) builds an AI-powered smart loading dock for warehouses and distribution centers. Camera towers (Kargo Tower) and forklift-mounted cameras (Kargo Lift) apply computer vision to every pallet that moves through a dock door, reading LPN, SKU, lot code and expiration-date labels to automate shipping and receiving, verify loads and shipments, detect damage, and feed inventory visibility, shelf-life management, FSMA traceability, claims management, financial reconciliation and automated ASNs back into the customer WMS. Kargo publishes a public integration surface for that data exchange: a REST Document Intake API described by an OpenAPI 3.1 document, a public GraphQL API with open anonymous introspection, a single unified JSON endpoint, a webhook (push) API at shipment and pallet level plus a GraphQL subscription alternative, and flat-file ingest over email, SFTP or AS2. All programmatic access is Auth0 OAuth 2.0 client-credentials bearer tokens.'
 finops:
 - has_sources: true
   method: derived
-  name: Kargo Ai Finops
+  name: Kargo Finops
   primary_unit: ''
   service_category: ''
   slug: kargo-ai-finops
@@ -260,12 +289,12 @@ overview: 'Kargo publishes 3 API contracts indexed on the [APIs.io](https://apis
   The Kargo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kargo''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, signup flow, support, and 30 more developer resources.'
+  Kargo''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, signup flow, support, and 35 more developer resources.'
 plans:
 - name: Kargo Plans Pricing
   plan_count: 0
   slug: kargo-plans-pricing
-random_paper: 11
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Kargo Rate Limits
@@ -290,23 +319,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 55.3
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 53.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.47
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 67.4
+    contract_quality: 69.0
     developer_ergonomics: 70.8
-    discoverability: 71.4
-    operational_transparency: 10.5
-  previous_composite: 55.7
+    discoverability: 78.6
+    operational_transparency: 11.9
+  previous_composite: 57.5
   provenance:
     conformance: first-party
     contracts:
@@ -321,9 +367,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -22,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 6
   human_in_the_loop: 0
-  name: Linkup So Agentic Access
-  operation_count: 5
+  name: Linkup Agentic Access
+  operation_count: 14
   slug: linkup-so-agentic-access
-  summary_line: 5 operations · 1 acting
-api_count: 2
+  summary_line: 14 operations · 6 acting
+api_count: 1
 apis:
 - baseURL: https://api.linkup.so/v1
   baseurl_source: declared
@@ -166,12 +170,17 @@ common:
   title: ''
   type: FinOps
   url: finops/linkup-so-finops.yml
+- group: other
+  href: https://artifacts.apis.io/linkup-so/compliance/linkup-so-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/linkup-so-compliance.yml
 created: '2026-06-20'
 description: Linkup is a production-grade web search and answer API for AI agents and LLMs. Its /search endpoint grounds model responses in real-time web context, returning ranked results, sourced answers with citations, or structured output, plus /fetch for clean LLM-ready markdown, an async /research endpoint, and a credits balance endpoint - all authenticated with a Bearer API key.
 finops:
 - has_sources: true
   method: generated
-  name: Linkup So Finops
+  name: Linkup Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: linkup-so-finops
@@ -182,21 +191,21 @@ modified: '2026-06-20'
 name: Linkup
 nav: Providers
 network: true
-overview: 'Linkup publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Credits API, Fetch API, Research API, and 5 more. Tagged areas include Artificial Intelligence, LLM, Web Search, Grounding, and RAG.
+overview: 'Linkup publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Credits API, Fetch API, Research API, and 5 more. Tagged areas include Artificial Intelligence, LLM, Web Search, Grounding, and RAG.
 
 
   The Linkup catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Linkup''s developer surface includes pricing, authentication, documentation, engineering blog, and 9 more developer resources.'
+  Linkup''s developer surface includes pricing, authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Linkup So Plans Pricing
+- name: Linkup Plans Pricing
   plan_count: 4
   slug: linkup-so-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 1
-  name: Linkup So Rate Limits
+  name: Linkup Rate Limits
   slug: linkup-so-rate-limits
 rules:
 - authorship: generated
@@ -212,24 +221,47 @@ rules:
     warn: 3
   slug: linkup-so-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.42
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 13.6
-    contract_quality: 51.7
+    contract_quality: 58.8
     developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 39.7
+    discoverability: 73.2
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     contracts:
@@ -242,9 +274,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -252,15 +284,15 @@ score:
 screenshot: https://apis.io/screenshots/linkup-so/linkup-so-2026-06-20T184547.png
 security:
 - kind: authentication
-  name: Linkup So Authentication
+  name: Linkup Authentication
   slug: linkup-so-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Linkup So Domain Security
+  name: Linkup Domain Security
   slug: linkup-so-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Linkup So Trust Center
+  name: Linkup Trust Center
   slug: linkup-so-trust-center
   summary_line: SOC 2
 slug: linkup-so

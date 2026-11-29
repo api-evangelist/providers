@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-06'
+  score: 44.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 1
@@ -64,6 +68,7 @@ apis:
   slug: crunchy-data-account-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Changelog API from Crunchy Data — 1 operation(s) for changelog.
   name: Crunchy Data Changelog API
   slug: crunchy-data-changelog-api
@@ -134,6 +139,7 @@ apis:
   slug: crunchy-data-postgres-role-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Postgres Version API from Crunchy Data — 2 operation(s) for postgres version.
   name: Crunchy Data Postgres Version API
   slug: crunchy-data-postgres-version-api
@@ -149,6 +155,7 @@ apis:
   slug: crunchy-data-private-link-connection-api
 - baseURL: https://api.crunchybridge.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Provider API from Crunchy Data — 1 operation(s) for provider.
   name: Crunchy Data Provider API
   slug: crunchy-data-provider-api
@@ -368,6 +375,21 @@ common:
   title: ''
   type: CLI
   url: https://github.com/CrunchyData/bridge-cli
+- group: commercial
+  href: https://artifacts.apis.io/crunchy-data/terms/crunchy-data-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crunchy-data-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crunchy-data/eligibility/crunchy-data-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crunchy-data-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/crunchy-data/data-license/crunchy-data-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crunchy-data-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -397,7 +419,7 @@ overview: 'Crunchy Data is listed with 23 APIs on the [APIs.io](https://apis.io/
   The Crunchy Data catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Crunchy Data''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, engineering blog, and 37 more developer resources.'
+  Crunchy Data''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, engineering blog, and 40 more developer resources.'
 plans:
 - name: Crunchy Data Plans Pricing
   plan_count: 18
@@ -405,7 +427,7 @@ plans:
 - name: Crunchy Data Price Estimates
   plan_count: 0
   slug: crunchy-data-price-estimates
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Crunchy Data Rate Limits
@@ -424,24 +446,41 @@ rules:
     warn: 4
   slug: crunchy-data-rules
 score:
-  band: developing
-  composite: 43.8
+  band: strong
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.76
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 68.8
     catalog_earned_first_party: 20.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 15.5
-    developer_ergonomics: 45.2
-    discoverability: 72.3
-    operational_transparency: 48.7
-  previous_composite: 54.1
+    contract_quality: 18.3
+    developer_ergonomics: 71.4
+    discoverability: 83.9
+    operational_transparency: 69.0
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -456,10 +495,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

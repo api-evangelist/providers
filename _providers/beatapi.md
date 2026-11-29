@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.1
-  scored_at: '2026-11-06'
+  score: 51.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
-  name: Beatapi Agentic Access
+  name: BeatAPI Agentic Access
   operation_count: 50
   slug: beatapi-agentic-access
   summary_line: 50 operations · 30 acting
@@ -70,6 +74,7 @@ apis:
   slug: beatapi-ecommerce-video-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Discover versioned effects and create image or video effect tasks.
   name: BeatAPI Effects API
   slug: beatapi-effects-api
@@ -80,6 +85,7 @@ apis:
   slug: beatapi-files-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Discover BeatAPI generation models and create image or video tasks.
   name: BeatAPI Generation API
   slug: beatapi-generation-api
@@ -130,10 +136,11 @@ apis:
   slug: beatapi-webhooks-api
 - baseURL: https://api.beatapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Discover the workflow IDs available for task creation.
   name: BeatAPI Workflows API
   slug: beatapi-workflows-api
-artifact_total: 37
+artifact_total: 71
 asyncapis:
 - description: ''
   name: Beatapi Webhooks
@@ -282,6 +289,26 @@ common:
   title: ''
   type: Website
   url: https://beatapi.io
+- group: commercial
+  href: https://artifacts.apis.io/beatapi/terms/beatapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beatapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beatapi/privacy/beatapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beatapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beatapi/eligibility/beatapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beatapi-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/beatapi/data-license/beatapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beatapi-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -301,9 +328,24 @@ created: '2026-10-30'
 description: BeatAPI is a unified API platform for AI agents, offering a single API key to access text, image, video models, social data, SEO data, and web search. It provides verified lower pricing for matched models and specifications, aiming to simplify integration for developers and enterprises. The service consolidates multiple AI capabilities into one cohesive endpoint, enhancing efficiency and reducing complexity for AI-driven applications.
 image: https://beatapi.io/og/beatapi-home-social-card-v18.png
 json_schemas:
+- name: ApiKeyCreateRequest
+  property_count: 5
+  slug: beatapi-api-key-create-request
+- name: ApiKeyListResponse
+  property_count: 1
+  slug: beatapi-api-key-list-response
+- name: ApiKeySecretResponse
+  property_count: 1
+  slug: beatapi-api-key-secret-response
+- name: ApiKeyUpdateRequest
+  property_count: 6
+  slug: beatapi-api-key-update-request
 - name: CapabilityContract
   property_count: 24
   slug: beatapi-capability-contract
+- name: CapabilityNext
+  property_count: 3
+  slug: beatapi-capability-next
 - name: CapabilityRunRequest
   property_count: 9
   slug: beatapi-capability-run-request
@@ -313,12 +355,99 @@ json_schemas:
 - name: CapabilitySearchPage
   property_count: 10
   slug: beatapi-capability-search-page
+- name: DecisionRequest
+  property_count: 5
+  slug: beatapi-decision-request
+- name: DecisionResponse
+  property_count: 4
+  slug: beatapi-decision-response
+- name: DeleteResponse
+  property_count: 1
+  slug: beatapi-delete-response
+- name: EditMusicVideoShotRequest
+  property_count: 2
+  slug: beatapi-edit-music-video-shot-request
+- name: EffectListResponse
+  property_count: 1
+  slug: beatapi-effect-list-response
+- name: EffectResponse
+  property_count: 1
+  slug: beatapi-effect-response
+- name: FileResponse
+  property_count: 1
+  slug: beatapi-file-response
 - name: ImageGenerationTaskCreateRequest
   property_count: 0
   slug: beatapi-image-generation-task-create-request
+- name: MusicVideoTaskCreateRequest
+  property_count: 0
+  slug: beatapi-music-video-task-create-request
+- name: NotificationSettingsUpdateRequest
+  property_count: 3
+  slug: beatapi-notification-settings-update-request
+- name: PaymentListResponse
+  property_count: 1
+  slug: beatapi-payment-list-response
+- name: RealtimeSessionCreateResponse
+  property_count: 1
+  slug: beatapi-realtime-session-create-response
+- name: RealtimeSessionResponse
+  property_count: 1
+  slug: beatapi-realtime-session-response
+- name: ShotMedia
+  property_count: 9
+  slug: beatapi-shot-media
+- name: TaskResponse
+  property_count: 1
+  slug: beatapi-task-response
+- name: TextModelList
+  property_count: 2
+  slug: beatapi-text-model-list
+- name: TextPassthroughRequest
+  property_count: 1
+  slug: beatapi-text-passthrough-request
+- name: TextPassthroughResponse
+  property_count: 0
+  slug: beatapi-text-passthrough-response
+- name: UsageRecordListResponse
+  property_count: 1
+  slug: beatapi-usage-record-list-response
+- name: UsageRecordResponse
+  property_count: 1
+  slug: beatapi-usage-record-response
+- name: UsageResponse
+  property_count: 1
+  slug: beatapi-usage-response
+- name: VideoAnalysisTaskCreateRequest
+  property_count: 4
+  slug: beatapi-video-analysis-task-create-request
 - name: VideoGenerationTaskCreateRequest
   property_count: 0
   slug: beatapi-video-generation-task-create-request
+- name: WebMapRequest
+  property_count: 6
+  slug: beatapi-web-map-request
+- name: WebReadRequest
+  property_count: 4
+  slug: beatapi-web-read-request
+- name: WebResearchResponse
+  property_count: 8
+  slug: beatapi-web-research-response
+- name: WebSearchRequest
+  property_count: 8
+  slug: beatapi-web-search-request
+- name: WebSearchResponse
+  property_count: 8
+  slug: beatapi-web-search-response
+- name: WebhookEndpointListResponse
+  property_count: 1
+  slug: beatapi-webhook-endpoint-list-response
+- name: WebhookEndpointResponse
+  property_count: 1
+  slug: beatapi-webhook-endpoint-response
+- name: WorkflowListResponse
+  property_count: 1
+  slug: beatapi-workflow-list-response
 jsonld:
 - class_count: 120
   name: Beatapi Context
@@ -329,21 +458,21 @@ modified: '2026-10-30'
 name: BeatAPI
 nav: Providers
 network: true
-overview: 'BeatAPI publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Capabilities API, Decisions API, and 14 more. Tagged areas include Company, Artificial Intelligence, Platform, Unified API, and Data Integration.
+overview: 'BeatAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account API, Capabilities API, Decisions API, and 14 more. Tagged areas include Company, Artificial Intelligence, Platform, Unified API, and Data Integration.
 
 
   The BeatAPI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BeatAPI''s developer surface includes authentication, pricing, getting-started guide, changelog, engineering blog, documentation, API reference, and 24 more developer resources.'
+  BeatAPI''s developer surface includes authentication, pricing, getting-started guide, changelog, engineering blog, documentation, API reference, and 28 more developer resources.'
 plans:
-- name: Beatapi Plans Pricing
+- name: BeatAPI Plans Pricing
   plan_count: 0
   slug: beatapi-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Beatapi Rate Limits
+  name: BeatAPI Rate Limits
   slug: beatapi-rate-limits
 rules:
 - authorship: generated
@@ -359,35 +488,52 @@ rules:
     warn: 4
   slug: beatapi-rules
 scopes:
-- name: Beatapi Scopes
+- name: BeatAPI Scopes
   scope_count: 0
   slug: beatapi-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.9
+  band: strong
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.36
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 71.6
-    developer_ergonomics: 41.1
-    discoverability: 75.0
-    operational_transparency: 39.5
+    contract_quality: 73.7
+    developer_ergonomics: 61.3
+    discoverability: 83.9
+    operational_transparency: 45.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.3
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -403,21 +549,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/beatapi/beatapi-2026-11-03T121650.png
 security:
 - kind: authentication
-  name: Beatapi Authentication
+  name: BeatAPI Authentication
   slug: beatapi-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Beatapi Domain Security
+  name: BeatAPI Domain Security
   slug: beatapi-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

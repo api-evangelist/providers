@@ -14,32 +14,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 48.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 0
@@ -64,28 +69,28 @@ apis:
   description: An `Association Schema` is an object describing an association between two entities.
   name: Supaglue AssociationSchemas API
   slug: supaglue-associationschemas-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/ticketing/v2
+  baseurl_source: contract
   description: The Attachment object is used to represent an attachment for a ticket.
   name: Supaglue Attachments API
   slug: supaglue-attachments-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/ticketing/v2
+  baseurl_source: contract
   description: The Collection object is used to represent collections of tickets. Collections may include other collections as sub collections.
   name: Supaglue Collections API
   slug: supaglue-collections-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/ticketing/v2
+  baseurl_source: contract
   description: The Comment object is used to represent a comment on a ticket.
   name: Supaglue Comments API
   slug: supaglue-comments-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/mgmt/v2
+  baseurl_source: contract
   description: A `Connection` represents a Customer's connection to a Provider.
   name: Supaglue Connections API
   slug: supaglue-connections-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/mgmt/v2
+  baseurl_source: contract
   description: A `ConnectionSyncConfig` is a configuration for how to sync a specific Customer's data from a Provider to a Destination on a schedule.
   name: Supaglue ConnectionSyncConfigs API
   slug: supaglue-connectionsyncconfigs-api
@@ -94,23 +99,23 @@ apis:
   description: The `Contact` Common Object represents a "contact" in CRMs.
   name: Supaglue Contacts API
   slug: supaglue-contacts-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/mgmt/v2
+  baseurl_source: contract
   description: A `Customer` represents one of your customers.
   name: Supaglue Customers API
   slug: supaglue-customers-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/mgmt/v2
+  baseurl_source: contract
   description: A `Destination` is a data store where we write data in your infrastructure.
   name: Supaglue Destinations API
   slug: supaglue-destinations-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/mgmt/v2
+  baseurl_source: contract
   description: An [`Entity`](https://docs.supaglue.com/platform/entities/overview) allows you to represent your application data models in Supaglue so customers can map their different Provider objects and fields. S
   name: Supaglue Entities API
   slug: supaglue-entities-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/mgmt/v2
+  baseurl_source: contract
   description: An [`Entity Mapping`](https://docs.supaglue.com/platform/entities/overview#entity-mapping) maps an [Entity](https://docs.supaglue.com/platform/entities/overview) to a customer's Provider object and fi
   name: Supaglue EntityMappings API
   slug: supaglue-entitymappings-api
@@ -124,13 +129,13 @@ apis:
   description: The `List` Object represents a collection of CRM records.
   name: Supaglue Lists API
   slug: supaglue-lists-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/mgmt/v2
+  baseurl_source: contract
   description: A `Magic Link` is a secure URL that allows your customers to connect their accounts to Supaglue.
   name: Supaglue Magic Links API
   slug: supaglue-magic-links-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/engagement/v2
+  baseurl_source: contract
   description: The `Mailbox` Common Object is used to represent email mailbox, used within the application for sending and syncing emails.
   name: Supaglue Mailboxes API
   slug: supaglue-mailboxes-api
@@ -144,23 +149,23 @@ apis:
   description: A `Property` is a field in a Provider Object.
   name: Supaglue Properties API
   slug: supaglue-properties-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/mgmt/v2
+  baseurl_source: contract
   description: A `Provider` is a third-party SaaS tool we can connect to (e.g. Salesforce).
   name: Supaglue Providers API
   slug: supaglue-providers-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/mgmt/v2
+  baseurl_source: contract
   description: A [`Schema`](https://docs.supaglue.com/platform/objects/overview#schemas) allows you to normalize fields for customers across a single Provider object. Supaglue uses Schemas for Managed Syncs and Acti
   name: Supaglue Schemas API
   slug: supaglue-schemas-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/engagement/v2
+  baseurl_source: contract
   description: The `Sequence State` Common Object represents the state of a contact in a sequence, commonly known as a "sequence membership".
   name: Supaglue Sequence States API
   slug: supaglue-sequence-states-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/engagement/v2
+  baseurl_source: contract
   description: The `Sequence` Common Object represents a "sequence" in Engagements.
   name: Supaglue Sequences API
   slug: supaglue-sequences-api
@@ -174,33 +179,33 @@ apis:
   description: A `Standard Object Schema` is an object schema of a standard object type supported by the provider.
   name: Supaglue StandardObjectSchemas API
   slug: supaglue-standardobjectschemas-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/mgmt/v2
+  baseurl_source: contract
   description: A `SyncConfig` is a configuration for how to sync your Customers' data from a Provider to a Destination on a schedule.
   name: Supaglue SyncConfigs API
   slug: supaglue-syncconfigs-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/mgmt/v2
+  baseurl_source: contract
   description: A `SyncRun` is a single execution of a Sync at a point in time.
   name: Supaglue SyncRuns API
   slug: supaglue-syncruns-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/mgmt/v2
+  baseurl_source: contract
   description: A `Sync` is a way for a Customer to sync data from a Provider to a Destination on a schedule.
   name: Supaglue Syncs API
   slug: supaglue-syncs-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/ticketing/v2
+  baseurl_source: contract
   description: The Tag object is used to represent a tag or label for a ticket.
   name: Supaglue Tags API
   slug: supaglue-tags-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/ticketing/v2
+  baseurl_source: contract
   description: The Team object is used to represent a team within the company receiving the ticket.
   name: Supaglue Teams API
   slug: supaglue-teams-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/ticketing/v2
+  baseurl_source: contract
   description: The Ticket object is used to represent a ticket or a task within a system.
   name: Supaglue Tickets API
   slug: supaglue-tickets-api
@@ -209,33 +214,33 @@ apis:
   description: The `User` Common Object represents a "user" that can log in to CRMs.
   name: Supaglue Users API
   slug: supaglue-users-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/marketing-automation/v2
+  baseurl_source: contract
   description: Endpoints for managing and submitting forms
   name: Supaglue Forms API
   slug: supaglue-forms-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/data/v2
+  baseurl_source: contract
   description: Hubspot is a CRM Provider.
   name: Supaglue Hubspot API
   slug: supaglue-hubspot-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/actions/v2
+  baseurl_source: contract
   description: Passthrough operations to underlying providers.
   name: Supaglue Passthrough API
   slug: supaglue-passthrough-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/enrichment/v2
+  baseurl_source: contract
   description: Relating to enrichment data that is derived from information about a Person. This may include demographic and firmographic data.
   name: Supaglue Persons API
   slug: supaglue-persons-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/data/v2
+  baseurl_source: contract
   description: Salesforce is a CRM Provider.
   name: Supaglue Salesforce API
   slug: supaglue-salesforce-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/mgmt/v2
+  baseurl_source: contract
   description: The Webhook Events API from Supaglue — 0 operation(s) for webhook events.
   name: Supaglue Webhook Events API
   slug: supaglue-webhook-events-api
@@ -249,8 +254,8 @@ apis:
   description: A `Custom Object` is an instance of a `Custom Object Schema`.
   name: Supaglue Custom Objects API
   slug: supaglue-custom-objects-api
-- baseURL: https://api.supaglue.io/crm/v2
-  baseurl_source: declared
+- baseURL: https://api.supaglue.io/mgmt/v2
+  baseurl_source: contract
   description: A `Schema Mapping` is a mapping between a Schema field and fields in your customer's Provider object.
   name: Supaglue Schema Mappings API
   slug: supaglue-schema-mappings-api
@@ -593,6 +598,31 @@ common:
   title: ''
   type: X (Twitter)
   url: https://twitter.com/supaglue_labs
+- group: commercial
+  href: https://artifacts.apis.io/supaglue/terms/supaglue-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/supaglue-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/supaglue/privacy/supaglue-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/supaglue-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/supaglue/compliance/supaglue-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/supaglue-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/supaglue/eligibility/supaglue-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/supaglue-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/supaglue/data-license/supaglue-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/supaglue-data-license.yml
 created: '2026-03-27'
 description: 'Supaglue was an open-source unified API platform for B2B SaaS product integrations: a single contract for CRM, engagement, ticketing, enrichment and marketing-automation objects projected across 30+ third-party providers (Salesforce, HubSpot, Pipedrive, Outreach, Salesloft, Zendesk, Apollo and more), plus managed OAuth to those providers, managed syncs into the customer''s own warehouse (Postgres, BigQuery, Snowflake, Redshift, S3), a passthrough escape hatch to native provider APIs, and a Management API to configure customers, connections, schemas, entities and sync schedules. Nine first-party OpenAPI documents (v2, x-api-key auth) and nine typed webhook events were published. THE SERVICE IS RETIRED: the GitHub repository (github.com/supaglue-labs) was archived by its owner on 2024-03-10, api.supaglue.io and app.supaglue.io no longer resolve, and supaglue.com now redirects to a HugeDomains sale listing. The MIT-licensed code remains self-hostable, and the contract is preserved
   here as the historical record of a well-shaped unified API.'
@@ -627,18 +657,18 @@ modified: '2026-09-16'
 name: Supaglue
 nav: Providers
 network: true
-overview: 'Supaglue publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Associations API, AssociationSchemas API, and 38 more. Tagged areas include CRM, HRIS, Unified API, Open Source, and Integration.
+overview: 'Supaglue publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Accounts API, Associations API, AssociationSchemas API, and 38 more. Tagged areas include CRM, HRIS, Unified API, Open Source, and Integration.
 
 
   The Supaglue catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Supaglue''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, and 38 more developer resources.'
+  Supaglue''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, and 43 more developer resources.'
 plans:
 - name: Supaglue Plans Pricing
   plan_count: 1
   slug: supaglue-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Supaglue Rate Limits
@@ -669,9 +699,26 @@ rules:
   slug: supaglue-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.65
+      facet: regulatory
+      mean: 18.8
+      score: 43.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 52.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.51
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 60.5
     catalog_earned_first_party: 8.0
     catalog_gap: 54.5
@@ -679,13 +726,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 63.3
+    contract_quality: 64.3
     developer_ergonomics: 42.3
     discoverability: 71.4
-    operational_transparency: 42.1
-  previous_composite: 57.0
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -702,8 +755,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

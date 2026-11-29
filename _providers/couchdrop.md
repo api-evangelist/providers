@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -130,6 +134,16 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/couchdrop/workspace
+- group: other
+  href: https://artifacts.apis.io/couchdrop/privacy/couchdrop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/couchdrop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/couchdrop/compliance/couchdrop-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/couchdrop-compliance.yml
 coverage:
   checked: '2026-10-19'
   detail: Docs are public HTML without a machine‑readable OpenAPI/AsyncAPI/GraphQL spec.
@@ -149,31 +163,42 @@ network: true
 overview: 'Couchdrop is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include File Transfer, SFTP, Automation, Integration, and Cloud.
 
 
-  Couchdrop''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 13 more developer resources.'
+  Couchdrop''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 15 more developer resources.'
 plans:
 - name: Couchdrop Plans Pricing
   plan_count: 1
   slug: couchdrop-plans-pricing
-random_paper: 7
+random_paper: 5
 score:
-  band: emerging
-  composite: 23.1
+  band: thin
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 31.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.06
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 36.9
+    developer_ergonomics: 61.9
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 33.0
+  previous_composite: 31.1
   provenance:
     mcp: unknown
   regulatory:
@@ -181,10 +206,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

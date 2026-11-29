@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 asyncapis:
@@ -105,6 +109,16 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/payzen-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/payzen/privacy/payzen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/payzen-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/payzen/compliance/payzen-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/payzen-compliance.yml
 coverage:
   checked: '2026-08-26'
   detail: PayZen's own status page monitors business services literally named "API" and "Webhooks", but the only place that integration surface is listed is Epic's Showroom marketplace, which is a login-gated React application; payzen.com has no developer section, api.payzen.com and developer.payzen.com do not resolve in DNS, and docs.payzen.com 302s into a staging app host rather than documentation.
@@ -133,21 +147,32 @@ overview: 'PayZen is profiled on the [APIs.io](https://apis.io/) network. Tagged
   The PayZen catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  PayZen''s developer surface includes engineering blog, support, and 11 more developer resources.'
+  PayZen''s developer surface includes engineering blog, support, and 13 more developer resources.'
 plans:
-- name: Payzen Plans Pricing
+- name: PayZen Plans Pricing
   plan_count: 0
   slug: payzen-plans-pricing
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Payzen Rate Limits
+  name: PayZen Rate Limits
   slug: payzen-rate-limits
 score:
   band: emerging
-  composite: 25.7
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 12.1
+      score: 10.9
+      weight: 0.15
+    base: 25.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.6
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -155,12 +180,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -168,7 +193,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.7
+  previous_composite: 25.6
   provenance:
     conformance: first-party
   regulatory:
@@ -176,9 +201,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -187,11 +212,11 @@ score:
 screenshot: https://apis.io/screenshots/payzen/payzen-2026-09-02T150923.png
 security:
 - kind: domain-security
-  name: Payzen Domain Security
+  name: PayZen Domain Security
   slug: payzen-domain-security
   summary_line: TLSv1.2 · DMARC
 - kind: trust-center
-  name: Payzen Trust Center
+  name: PayZen Trust Center
   slug: payzen-trust-center
   summary_line: SOC 2 Type II, HIPAA
 slug: payzen

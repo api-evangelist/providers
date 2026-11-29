@@ -1,11 +1,14 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -13,30 +16,41 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: derived
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 53
+  human_in_the_loop: 2
+  name: Amazon CodeCommit Agentic Access
+  operation_count: 80
+  slug: amazon-codecommit-agentic-access
+  summary_line: 80 operations · 53 acting · 2 human-in-the-loop
 api_count: 11
 apis:
 - description: AWS CodeCommit API provides operations for repositories, commits, branches, and pull requests.
@@ -92,8 +106,87 @@ apis:
   description: The Codecommit Repository Trigger API from Amazon CodeCommit — 3 operation(s) for codecommit repository trigger.
   name: Amazon CodeCommit Codecommit Repository Trigger API
   slug: amazon-codecommit-repository-trigger-api
-artifact_total: 15
+artifact_total: 81
 common:
+- group: agent
+  href: https://artifacts.apis.io/amazon-codecommit/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codecommit/conventions/amazon-codecommit-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-codecommit-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codecommit/conventions/amazon-codecommit-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-codecommit-conventions.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-codecommit/agentic-access/amazon-codecommit-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/amazon-codecommit-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-codecommit/rate-limits/amazon-codecommit-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-codecommit-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-codecommit/plans/amazon-codecommit-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/amazon-codecommit-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codecommit/rules/amazon-codecommit-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codecommit-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codecommit/json-ld/amazon-codecommit-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-codecommit-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-codecommit/vocabulary/amazon-codecommit-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-codecommit-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codecommit/data-model/amazon-codecommit-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-codecommit-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-codecommit/cli/amazon-codecommit-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-codecommit-cli.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://health.aws.amazon.com/health/status
+- group: design
+  href: https://artifacts.apis.io/amazon-codecommit/lifecycle/amazon-codecommit-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-codecommit-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codecommit/errors/amazon-codecommit-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-codecommit-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codecommit/conformance/amazon-codecommit-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-codecommit-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-codecommit/authentication/amazon-codecommit-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/amazon-codecommit-authentication.yml
 - group: other
   href: https://artifacts.apis.io/amazon-codecommit/capabilities/amazon-codecommit-capability-edges.yml
   title: ''
@@ -213,6 +306,16 @@ common:
   title: ''
   type: Blog
   url: https://aws.amazon.com/blogs/aws/category/developer-tools/
+- group: other
+  href: https://artifacts.apis.io/amazon-codecommit/privacy/amazon-codecommit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-codecommit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codecommit/compliance/amazon-codecommit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-codecommit-compliance.yml
 coverage:
   checked: '2026-10-13'
   detail: API reference pages are rendered via JavaScript and no OpenAPI spec is publicly available.
@@ -223,6 +326,197 @@ coverage:
   state: unreadable
 created: '2026-10-12'
 description: Amazon CodeCommit is a fully managed source control service that hosts secure Git repositories. It enables developers to store and version code in the AWS cloud, integrates with other AWS services, provides fine‑grained access control, and supports pull requests, code reviews, and automated CI/CD pipelines. As part of the Amazon Web Services suite, CodeCommit offers high availability, encryption at rest and in transit, and scalable performance for teams of any size.
+finops:
+- has_sources: true
+  method: derived
+  name: Amazon CodeCommit Finops
+  primary_unit: seat
+  service_category: ''
+  slug: amazon-codecommit-finops
+  template: false
+json_schemas:
+- name: BatchAssociateApprovalRuleTemplateWithRepositoriesInput
+  property_count: 2
+  slug: amazon-codecommit-batch-associate-approval-rule-template-with-repositories-input
+- name: BatchAssociateApprovalRuleTemplateWithRepositoriesOutput
+  property_count: 2
+  slug: amazon-codecommit-batch-associate-approval-rule-template-with-repositories-output
+- name: BatchDescribeMergeConflictsInput
+  property_count: 10
+  slug: amazon-codecommit-batch-describe-merge-conflicts-input
+- name: BatchDescribeMergeConflictsOutput
+  property_count: 6
+  slug: amazon-codecommit-batch-describe-merge-conflicts-output
+- name: BatchDisassociateApprovalRuleTemplateFromRepositoriesInput
+  property_count: 2
+  slug: amazon-codecommit-batch-disassociate-approval-rule-template-from-repositories-input
+- name: BatchDisassociateApprovalRuleTemplateFromRepositoriesOutput
+  property_count: 2
+  slug: amazon-codecommit-batch-disassociate-approval-rule-template-from-repositories-output
+- name: BatchGetCommitsInput
+  property_count: 2
+  slug: amazon-codecommit-batch-get-commits-input
+- name: BatchGetCommitsOutput
+  property_count: 2
+  slug: amazon-codecommit-batch-get-commits-output
+- name: BatchGetRepositoriesOutput
+  property_count: 3
+  slug: amazon-codecommit-batch-get-repositories-output
+- name: CreateApprovalRuleTemplateInput
+  property_count: 3
+  slug: amazon-codecommit-create-approval-rule-template-input
+- name: CreateBranchInput
+  property_count: 3
+  slug: amazon-codecommit-create-branch-input
+- name: CreateCommitInput
+  property_count: 10
+  slug: amazon-codecommit-create-commit-input
+- name: CreateCommitOutput
+  property_count: 5
+  slug: amazon-codecommit-create-commit-output
+- name: CreatePullRequestInput
+  property_count: 4
+  slug: amazon-codecommit-create-pull-request-input
+- name: CreatePullRequestOutput
+  property_count: 1
+  slug: amazon-codecommit-create-pull-request-output
+- name: CreateRepositoryInput
+  property_count: 4
+  slug: amazon-codecommit-create-repository-input
+- name: CreateUnreferencedMergeCommitInput
+  property_count: 11
+  slug: amazon-codecommit-create-unreferenced-merge-commit-input
+- name: DeleteBranchInput
+  property_count: 2
+  slug: amazon-codecommit-delete-branch-input
+- name: DeleteBranchOutput
+  property_count: 1
+  slug: amazon-codecommit-delete-branch-output
+- name: DeleteFileInput
+  property_count: 8
+  slug: amazon-codecommit-delete-file-input
+- name: DeleteFileOutput
+  property_count: 4
+  slug: amazon-codecommit-delete-file-output
+- name: DescribeMergeConflictsInput
+  property_count: 9
+  slug: amazon-codecommit-describe-merge-conflicts-input
+- name: DescribeMergeConflictsOutput
+  property_count: 6
+  slug: amazon-codecommit-describe-merge-conflicts-output
+- name: GetBranchInput
+  property_count: 2
+  slug: amazon-codecommit-get-branch-input
+- name: GetBranchOutput
+  property_count: 1
+  slug: amazon-codecommit-get-branch-output
+- name: GetCommentInput
+  property_count: 1
+  slug: amazon-codecommit-get-comment-input
+- name: GetCommentsForComparedCommitInput
+  property_count: 5
+  slug: amazon-codecommit-get-comments-for-compared-commit-input
+- name: GetCommentsForComparedCommitOutput
+  property_count: 2
+  slug: amazon-codecommit-get-comments-for-compared-commit-output
+- name: GetCommentsForPullRequestInput
+  property_count: 6
+  slug: amazon-codecommit-get-comments-for-pull-request-input
+- name: GetCommentsForPullRequestOutput
+  property_count: 2
+  slug: amazon-codecommit-get-comments-for-pull-request-output
+- name: GetCommitInput
+  property_count: 2
+  slug: amazon-codecommit-get-commit-input
+- name: GetCommitOutput
+  property_count: 1
+  slug: amazon-codecommit-get-commit-output
+- name: GetDifferencesInput
+  property_count: 7
+  slug: amazon-codecommit-get-differences-input
+- name: GetFileInput
+  property_count: 3
+  slug: amazon-codecommit-get-file-input
+- name: GetFileOutput
+  property_count: 6
+  slug: amazon-codecommit-get-file-output
+- name: GetMergeConflictsInput
+  property_count: 8
+  slug: amazon-codecommit-get-merge-conflicts-input
+- name: GetMergeConflictsOutput
+  property_count: 6
+  slug: amazon-codecommit-get-merge-conflicts-output
+- name: GetPullRequestInput
+  property_count: 1
+  slug: amazon-codecommit-get-pull-request-input
+- name: GetPullRequestOutput
+  property_count: 1
+  slug: amazon-codecommit-get-pull-request-output
+- name: GetRepositoryTriggersInput
+  property_count: 1
+  slug: amazon-codecommit-get-repository-triggers-input
+- name: GetRepositoryTriggersOutput
+  property_count: 2
+  slug: amazon-codecommit-get-repository-triggers-output
+- name: ListApprovalRuleTemplatesOutput
+  property_count: 2
+  slug: amazon-codecommit-list-approval-rule-templates-output
+- name: ListPullRequestsInput
+  property_count: 5
+  slug: amazon-codecommit-list-pull-requests-input
+- name: ListPullRequestsOutput
+  property_count: 2
+  slug: amazon-codecommit-list-pull-requests-output
+- name: ListRepositoriesForApprovalRuleTemplateInput
+  property_count: 3
+  slug: amazon-codecommit-list-repositories-for-approval-rule-template-input
+- name: ListRepositoriesForApprovalRuleTemplateOutput
+  property_count: 2
+  slug: amazon-codecommit-list-repositories-for-approval-rule-template-output
+- name: ListRepositoriesInput
+  property_count: 3
+  slug: amazon-codecommit-list-repositories-input
+- name: ListRepositoriesOutput
+  property_count: 2
+  slug: amazon-codecommit-list-repositories-output
+- name: MergeBranchesBySquashInput
+  property_count: 11
+  slug: amazon-codecommit-merge-branches-by-squash-input
+- name: MergeBranchesByThreeWayInput
+  property_count: 11
+  slug: amazon-codecommit-merge-branches-by-three-way-input
+- name: MergePullRequestBySquashInput
+  property_count: 10
+  slug: amazon-codecommit-merge-pull-request-by-squash-input
+- name: MergePullRequestByThreeWayInput
+  property_count: 10
+  slug: amazon-codecommit-merge-pull-request-by-three-way-input
+- name: PutFileInput
+  property_count: 9
+  slug: amazon-codecommit-put-file-input
+- name: PutFileOutput
+  property_count: 3
+  slug: amazon-codecommit-put-file-output
+- name: PutRepositoryTriggersInput
+  property_count: 2
+  slug: amazon-codecommit-put-repository-triggers-input
+- name: PutRepositoryTriggersOutput
+  property_count: 1
+  slug: amazon-codecommit-put-repository-triggers-output
+- name: TestRepositoryTriggersInput
+  property_count: 2
+  slug: amazon-codecommit-test-repository-triggers-input
+- name: TestRepositoryTriggersOutput
+  property_count: 2
+  slug: amazon-codecommit-test-repository-triggers-output
+- name: UpdateCommentInput
+  property_count: 2
+  slug: amazon-codecommit-update-comment-input
+jsonld:
+- class_count: 120
+  name: Amazon Codecommit Context
+  property_count: 142
+  slug: amazon-codecommit-context
 layout: provider
 modified: '2026-10-12'
 name: Amazon CodeCommit
@@ -231,11 +525,19 @@ network: true
 overview: 'Amazon CodeCommit is listed with 11 APIs on the [APIs.io](https://apis.io/) network, including Codecommit Approval Rule Template API, Codecommit Branch API, Codecommit Comment API, and 8 more. Tagged areas include Company, Version Control, Amazon Web Services, and Cloud.
 
 
-  The Amazon CodeCommit catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Amazon CodeCommit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Amazon CodeCommit''s developer surface includes signup flow, sandbox, documentation, API reference, getting-started guide, pricing, support, and 20 more developer resources.'
-random_paper: 23
+  Amazon CodeCommit''s developer surface includes CLI, authentication, signup flow, sandbox, documentation, API reference, getting-started guide, and 38 more developer resources.'
+plans:
+- name: Amazon CodeCommit Plans Pricing
+  plan_count: 3
+  slug: amazon-codecommit-plans-pricing
+random_paper: 9
+rate_limits:
+- limit_count: 2
+  name: Amazon CodeCommit Rate Limits
+  slug: amazon-codecommit-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -250,57 +552,85 @@ rules:
     warn: 2
   slug: amazon-codecommit-rules
 score:
-  band: developing
-  composite: 42.2
+  band: exemplar
+  composite: 73.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.35
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 37.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 77.5
+    artifact_dirs: 38
+    catalog_earned: 81.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 1.2
   facets:
-    access_clarity: 43.4
-    contract_governance: 13.6
-    contract_quality: 59.2
-    developer_ergonomics: 40.5
-    discoverability: 67.0
-    operational_transparency: 7.9
-  previous_composite: 49.4
+    access_clarity: 89.4
+    contract_governance: 22.0
+    contract_quality: 81.5
+    developer_ergonomics: 80.4
+    discoverability: 78.6
+    operational_transparency: 47.6
+  previous_composite: 72.1
   provenance:
+    agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 10
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/amazon-codecommit/amazon-codecommit-2026-11-03T120800.png
 security:
+- kind: authentication
+  name: Amazon CodeCommit Authentication
+  slug: amazon-codecommit-authentication
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Codecommit Domain Security
+  name: Amazon CodeCommit Domain Security
   slug: amazon-codecommit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Codecommit Vulnerability Disclosure
+  name: Amazon CodeCommit Vulnerability Disclosure
   slug: amazon-codecommit-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Codecommit Trust Center
+  name: Amazon CodeCommit Trust Center
   slug: amazon-codecommit-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 1
+skills:
+- name: amazon-codecommit-open-pull-request
+  slug: amazon-codecommit-open-pull-request
 slug: amazon-codecommit
 tags:
 - Company

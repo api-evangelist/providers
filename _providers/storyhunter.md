@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/storyhunter-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/storyhunter/privacy/storyhunter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/storyhunter-privacy-policy.yml
 created: '2026-07-17'
 description: Glimmer, formerly known as Storyhunter, is an all-in-one creator management platform and global marketplace connecting brands and media companies with a vetted network of 50,000+ freelance content creators, video producers, and journalists across 170+ countries. Founded in 2012 by Jaron Gilinsky in Brooklyn, New York, and rebranded from Storyhunter to Glimmer in November 2023, the platform organizes creator teams, messaging, project management, online contracts, and global payments in one central dashboard, and offers Glimmer Select as a full-service managed production studio. Clients have included CNN, The New York Times, National Geographic, MSNBC, and Starbucks. The company was backed in part by 500 Global and is surfaced here as an API Evangelist network company profile; it does not publish a public developer API.
 image: https://res.cloudinary.com/ddsqycvoq/image/upload/w_180,h_180/glimmer/favicon_dark_1000px.png
@@ -92,13 +101,24 @@ network: true
 overview: 'Glimmer (formerly Storyhunter) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Creators, Video Production, Freelance Marketplace, and Content Production.
 
 
-  Glimmer (formerly Storyhunter)''s developer surface includes getting-started guide, signup flow, support, engineering blog, pricing, and 5 more developer resources.'
-random_paper: 15
+  Glimmer (formerly Storyhunter)''s developer surface includes getting-started guide, signup flow, support, engineering blog, pricing, and 6 more developer resources.'
+random_paper: 17
 score:
   band: minimal
-  composite: 8.2
+  composite: 7.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.93
+      facet: regulatory
+      mean: 19.5
+      score: 0.0
+      weight: 0.15
+    base: 10.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.74
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,21 +126,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 8.2
+  previous_composite: 7.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -129,7 +150,7 @@ score:
 screenshot: https://apis.io/screenshots/storyhunter/storyhunter-2026-09-02T160939.png
 security:
 - kind: domain-security
-  name: Storyhunter Domain Security
+  name: Glimmer (formerly Storyhunter) Domain Security
   slug: storyhunter-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: storyhunter

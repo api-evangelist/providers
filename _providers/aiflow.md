@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 18.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -115,6 +119,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/aiflow-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/aiflow/terms/aiflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aiflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aiflow/privacy/aiflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aiflow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aiflow/eligibility/aiflow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aiflow-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aiflow/ai-preferences/aiflow-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aiflow-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aiflow/data-license/aiflow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aiflow-data-license.yml
 coverage:
   checked: '2026-09-14'
   detail: aiFlow ships only an end-user web application — the word "API" does not appear anywhere on the aiflow.solutions or veratainsight.com sites, and the company's own security page states the platform is "self-contained by design" with "no integration credentials to manage", so data leaves it by Excel and CSV export rather than through any interface.
@@ -145,26 +174,37 @@ network: true
 overview: 'aiFlow is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Executive Search, Private Equity, Talent Intelligence, and People Data.
 
 
-  aiFlow''s developer surface includes pricing, support, engineering blog, authentication, and 11 more developer resources.'
+  aiFlow''s developer surface includes pricing, support, engineering blog, authentication, and 16 more developer resources.'
 plans:
-- name: Aiflow Plans Pricing
+- name: aiFlow Plans Pricing
   plan_count: 3
   slug: aiflow-plans-pricing
 random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Aiflow Rate Limits
+  name: aiFlow Rate Limits
   slug: aiflow-rate-limits
 scopes:
-- name: Aiflow Scopes
+- name: aiFlow Scopes
   scope_count: 14
   slug: aiflow-scopes
   summary_line: 14 scopes
 score:
   band: emerging
-  composite: 24.5
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 22.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.24
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -172,13 +212,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 24.5
+  previous_composite: 24.2
   provenance:
     conformance: first-party
   regulatory:
@@ -186,9 +226,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -197,11 +237,11 @@ score:
 screenshot: https://apis.io/screenshots/aiflow/aiflow-2026-10-11T093254.png
 security:
 - kind: authentication
-  name: Aiflow Authentication
+  name: aiFlow Authentication
   slug: aiflow-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Aiflow Domain Security
+  name: aiFlow Domain Security
   slug: aiflow-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: aiflow

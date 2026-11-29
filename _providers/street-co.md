@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
-  name: Street Co Agentic Access
+  name: Street.co.uk Agentic Access
   operation_count: 94
   slug: street-co-agentic-access
   summary_line: 94 operations · 19 acting
@@ -89,8 +93,8 @@ apis:
   description: E-Sign Documents endpoints for this API.
   name: Street.co.uk E-Sign Documents API
   slug: street-co-e-sign-documents-api
-- baseURL: https://street.co.uk/open-api/v1
-  baseurl_source: declared
+- baseURL: https://api.spectre.uk.com/v1
+  baseurl_source: contract
   description: The Email API from Street.co.uk — 2 operation(s) for email.
   name: Street.co.uk Email API
   slug: street-co-email-api
@@ -129,8 +133,8 @@ apis:
   description: Landlords endpoints for this API.
   name: Street.co.uk Landlords API
   slug: street-co-landlords-api
-- baseURL: https://street.co.uk/open-api/v1
-  baseurl_source: declared
+- baseURL: https://street.co.uk/api/property-feed/v1
+  baseurl_source: contract
   description: These are the lettings specific API Endpoints.
   name: Street.co.uk Lettings API
   slug: street-co-lettings-api
@@ -159,8 +163,8 @@ apis:
   description: Maintenance Request endpoints for this API.
   name: Street.co.uk Maintenance Requests API
   slug: street-co-maintenance-requests-api
-- baseURL: https://street.co.uk/open-api/v1
-  baseurl_source: declared
+- baseURL: https://street.co.uk/api/property-feed/v1
+  baseurl_source: contract
   description: These are specific API Endpoints for retrieving meta information such as Areas or Features.
   name: Street.co.uk Meta API
   slug: street-co-meta-api
@@ -199,8 +203,8 @@ apis:
   description: Property Key endpoints for this API.
   name: Street.co.uk Property Keys API
   slug: street-co-property-keys-api
-- baseURL: https://street.co.uk/open-api/v1
-  baseurl_source: declared
+- baseURL: https://api.spectre.uk.com/v1
+  baseurl_source: contract
   description: All endpoints for Spectre Property Reports
   name: Street.co.uk Property Reports API
   slug: street-co-property-reports-api
@@ -486,13 +490,33 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/street-co/terms/street-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/street-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/street-co/privacy/street-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/street-co-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/street-co/deprecation/street-co-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/street-co-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/street-co/eligibility/street-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/street-co-eligibility.yml
 created: '2026-07-26'
 description: 'Street.co.uk (Street Systems Limited, Manchester, England) is a UK estate agency CRM and property management platform for residential sales, lettings, property management and client accounting. In the United Kingdom there is no MLS and no RESO — residential listing distribution runs from agency CRM software out to the Rightmove and Zoopla portals — which places Street.co.uk at the agency system-of-record layer of the value chain, upstream of the portal duopoly and alongside Reapit, Alto and Apex27. Its API posture is unusually open for this sector: three OpenAPI 3.1 contracts (Street Open API, Property Feed, Spectre) are published unauthenticated on a public Scalar developer portal at developers.street.co.uk and can be downloaded as JSON or YAML by anyone. Access to the data behind them is not open — production bearer tokens are generated inside a paying agency''s Street account under Settings > Account Administration > Applications, and a non-customer developer must email
   apis@street.co.uk to be issued a sandbox token on the staging environment. Nothing RESO, no OData $metadata, and no open government data is published by Street.co.uk itself; the open UK property data layer sits with HM Land Registry and Ordnance Survey, not with the CRM vendors.'
 finops:
 - has_sources: true
   method: derived
-  name: Street Co Finops
+  name: Street.co.uk Finops
   primary_unit: ''
   service_category: ''
   slug: street-co-finops
@@ -503,21 +527,21 @@ modified: '2026-07-26'
 name: Street.co.uk
 nav: Providers
 network: true
-overview: 'Street.co.uk publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Applicants API, Areas API, and 40 more. Tagged areas include Real Estate, United Kingdom, PropTech, CRM, and Property Listings.
+overview: 'Street.co.uk publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Activity API, Applicants API, Areas API, and 40 more. Tagged areas include Real Estate, United Kingdom, PropTech, CRM, and Property Listings.
 
 
   The Street.co.uk catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Street.co.uk''s developer surface includes authentication, changelog, sandbox, documentation, getting-started guide, engineering blog, pricing, and 37 more developer resources.'
+  Street.co.uk''s developer surface includes authentication, changelog, sandbox, documentation, getting-started guide, engineering blog, pricing, and 41 more developer resources.'
 plans:
-- name: Street Co Plans Pricing
+- name: Street.co.uk Plans Pricing
   plan_count: 0
   slug: street-co-plans-pricing
-random_paper: 6
+random_paper: 8
 rate_limits:
 - limit_count: 3
-  name: Street Co Rate Limits
+  name: Street.co.uk Rate Limits
   slug: street-co-rate-limits
 rules:
 - authorship: generated
@@ -534,9 +558,26 @@ rules:
   slug: street-co-rules
 score:
   band: strong
-  composite: 55.9
+  composite: 57.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.23
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -544,12 +585,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 60.6
+    contract_quality: 63.3
     developer_ergonomics: 62.5
     discoverability: 78.6
-    operational_transparency: 63.2
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -558,7 +599,13 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 55.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -574,9 +621,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -584,11 +631,11 @@ score:
 screenshot: https://apis.io/screenshots/street-co/street-co-2026-08-17T082136.png
 security:
 - kind: authentication
-  name: Street Co Authentication
+  name: Street.co.uk Authentication
   slug: street-co-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Street Co Domain Security
+  name: Street.co.uk Domain Security
   slug: street-co-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 skill_count: 6

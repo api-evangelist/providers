@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 48
+- acting_count: 47
   human_in_the_loop: 1
-  name: Argocd Agentic Access
+  name: Argo CD Agentic Access
   operation_count: 106
   slug: argocd-agentic-access
-  summary_line: 106 operations · 48 acting · 1 human-in-the-loop
+  summary_line: 106 operations · 47 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - description: The Argo CD ApplicationSets API (/api/v1/applicationsets) manages ApplicationSet resources — templated app generators (List, Cluster, Git, Matrix, Merge, Pull Request, SCM Provider) used to programmat
@@ -95,42 +99,275 @@ apis:
   slug: argocd-appproject-crd
 - description: The AccountService API from Argo CD — 6 operation(s) for accountservice.
   name: Argo CD AccountService API
+  phrasing_intents:
+  - id: AccountService_ListAccounts
+    intent: List accounts
+    question: Which accounts exist in Argo CD?
+  - id: AccountService_CanI
+    intent: Check if I can perform an action
+    question: Can my current account create a cluster?
+  - id: AccountService_UpdatePassword
+    intent: Change an account's password
+    question: How do I change my own password?
+  - id: AccountService_GetAccount
+    intent: Get an account
+    question: What are the details of a specific account?
+  - id: AccountService_CreateToken
+    intent: Create a token for an account
+    question: How do I generate a new token for an account?
+  - id: AccountService_DeleteToken
+    intent: Delete a token from an account
+    question: How do I revoke a token from an account?
+  phrasing_ops: 6
   slug: argocd-accountservice-api
 - description: The ApplicationService API from Argo CD — 26 operation(s) for applicationservice.
   name: Argo CD ApplicationService API
+  phrasing_intents:
+  - id: ApplicationService_List
+    intent: List applications
+    question: Which Argo CD applications exist across my projects?
+  - id: ApplicationService_Create
+    intent: Create an application
+    question: How do I create a new application from a Git repository definition?
+  - id: ApplicationService_GetManifestsWithFiles
+    intent: Get manifests using file content
+    question: Can I get the rendered manifests for an application using the files I supply?
+  - id: ApplicationService_ServerSideDiff
+    intent: Diff an application's live state
+    question: How do I see what an application would change if I applied it without touching the cluster?
+  - id: ApplicationService_Update
+    intent: Update an application's spec
+    question: How do I change the spec of an Argo CD application?
+  - id: ApplicationService_ManagedResources
+    intent: List resources managed by an application
+    question: Which Kubernetes resources does an application manage?
+  - id: ApplicationService_ResourceTree
+    intent: Get the resource tree of an application
+    question: What is the hierarchical tree of resources an application manages?
+  - id: ApplicationService_Get
+    intent: Get an application
+    question: What are the spec and status of a particular application?
+  phrasing_ops: 32
   slug: argocd-applicationservice-api
 - description: The ApplicationSetService API from Argo CD — 6 operation(s) for applicationsetservice.
   name: Argo CD ApplicationSetService API
+  phrasing_intents:
+  - id: ApplicationSetService_List
+    intent: List application sets
+    question: Which application sets exist in my Argo CD project?
+  - id: ApplicationSetService_Create
+    intent: Create an application set
+    question: How do I define a template for Argo Rollouts across my clusters?
+  - id: ApplicationSetService_Generate
+    intent: Preview the applications an application set would generate
+    question: What applications would an application set create before I save it?
+  - id: ApplicationSetService_Get
+    intent: Get an application set
+    question: What spec does a particular application set have?
+  - id: ApplicationSetService_Delete
+    intent: Delete an application set
+    question: How do I remove an application set I no longer use?
+  - id: ApplicationSetService_ListResourceEvents
+    intent: List events for an application set
+    question: What events have been recorded for an application set?
+  - id: ApplicationSetService_ResourceTree
+    intent: Get the resource tree of an application set
+    question: What resources would an application set generate?
+  - id: ApplicationSetService_Watch
+    intent: Watch application sets
+    question: Can I watch application sets for changes?
+  phrasing_ops: 8
   slug: argocd-applicationsetservice-api
 - description: The CertificateService API from Argo CD — 1 operation(s) for certificateservice.
   name: Argo CD CertificateService API
+  phrasing_intents:
+  - id: CertificateService_ListCertificates
+    intent: List repository certificates
+    question: Which SSH and HTTPS certificates are stored for my repositories?
+  - id: CertificateService_CreateCertificate
+    intent: Create repository certificates
+    question: How do I add a new SSH or HTTPS certificate for a repository host?
+  - id: CertificateService_DeleteCertificate
+    intent: Delete repository certificates
+    question: How do I remove certificates for a host pattern?
+  phrasing_ops: 3
   slug: argocd-certificateservice-api
 - description: The ClusterService API from Argo CD — 4 operation(s) for clusterservice.
   name: Argo CD ClusterService API
+  phrasing_intents:
+  - id: ClusterService_List
+    intent: List clusters
+    question: Which clusters are registered in Argo CD?
+  - id: ClusterService_Create
+    intent: Register a cluster
+    question: How do I add a new Kubernetes cluster to Argo CD?
+  - id: ClusterService_Get
+    intent: Get a cluster
+    question: What are the details of one registered cluster?
+  - id: ClusterService_Update
+    intent: Update a cluster
+    question: How do I change the labels on an existing cluster?
+  - id: ClusterService_Delete
+    intent: Delete a cluster
+    question: How do I remove a cluster from Argo CD?
+  - id: ClusterService_InvalidateCache
+    intent: Invalidate a cluster's cache
+    question: How do I force Argo CD to refresh its cached view of a cluster?
+  - id: ClusterService_RotateAuth
+    intent: Rotate a cluster's bearer token
+    question: How do I rotate the bearer token a cluster uses to connect?
+  phrasing_ops: 7
   slug: argocd-clusterservice-api
 - description: The GPGKeyService API from Argo CD — 2 operation(s) for gpgkeyservice.
   name: Argo CD GPGKeyService API
+  phrasing_intents:
+  - id: GPGKeyService_List
+    intent: List GPG public keys
+    question: Which GPG public keys are configured on the server?
+  - id: GPGKeyService_Create
+    intent: Add GPG public keys to the server
+    question: How do I add a new GPG public key to the server?
+  - id: GPGKeyService_Delete
+    intent: Remove a GPG public key
+    question: How do I remove a GPG public key from the server?
+  - id: GPGKeyService_Get
+    intent: Get a GPG public key
+    question: What trust level and owner does a GPG key have?
+  phrasing_ops: 4
   slug: argocd-gpgkeyservice-api
 - description: The ProjectService API from Argo CD — 10 operation(s) for projectservice.
   name: Argo CD ProjectService API
+  phrasing_intents:
+  - id: ProjectService_List
+    intent: List Argo CD projects
+    question: Which Argo CD projects exist?
+  - id: ProjectService_Create
+    intent: Create an Argo CD project
+    question: How do I create a new project in Argo CD?
+  - id: ProjectService_Get
+    intent: Get an Argo CD project
+    question: What are the settings of a specific Argo CD project?
+  - id: ProjectService_Delete
+    intent: Delete an Argo CD project
+    question: How do I delete a project from Argo CD?
+  - id: ProjectService_GetDetailedProject
+    intent: Get a detailed view of a project
+    question: How do I see a project's global projects and other details?
+  - id: ProjectService_ListEvents
+    intent: List events for a project
+    question: What events have happened on a project?
+  - id: ProjectService_GetGlobalProjects
+    intent: Get a virtual global project
+    question: How do I fetch a virtual global project by name?
+  - id: ProjectService_ListLinks
+    intent: List deep links for a project
+    question: What deep links are available for a project?
+  phrasing_ops: 12
   slug: argocd-projectservice-api
 - description: The RepoCredsService API from Argo CD — 6 operation(s) for repocredsservice.
   name: Argo CD RepoCredsService API
+  phrasing_intents:
+  - id: RepoCredsService_ListRepositoryCredentials
+    intent: List repository credentials
+    question: Which repositories have credentials configured for them?
+  - id: RepoCredsService_CreateRepositoryCredentials
+    intent: Create a repository credential set
+    question: How do I add credentials for a Git repository?
+  - id: RepoCredsService_UpdateRepositoryCredentials
+    intent: Update a repository credential set
+    question: How do I rotate the password on an existing repository credential?
+  - id: RepoCredsService_DeleteRepositoryCredentials
+    intent: Delete a repository credential set
+    question: How do I remove credentials for a repository?
+  - id: RepoCredsService_ListWriteRepositoryCredentials
+    intent: List write repository credentials
+    question: Which repositories have write credentials configured?
+  - id: RepoCredsService_CreateWriteRepositoryCredentials
+    intent: Create a write repository credential set
+    question: How do I create a credential set for pushing to a repository?
+  - id: RepoCredsService_UpdateWriteRepositoryCredentials
+    intent: Update a write repository credential set
+    question: How do I change the write credentials for a repository?
+  - id: RepoCredsService_DeleteWriteRepositoryCredentials
+    intent: Delete a write credential set
+    question: How do I remove a credential set used for writing to a Git repository?
+  phrasing_ops: 8
   slug: argocd-repocredsservice-api
 - description: The RepositoryService API from Argo CD — 13 operation(s) for repositoryservice.
   name: Argo CD RepositoryService API
+  phrasing_intents:
+  - id: RepositoryService_ListRepositories
+    intent: List configured repositories
+    question: Which repositories are configured in Argo CD?
+  - id: RepositoryService_CreateRepository
+    intent: Add a repository configuration
+    question: How do I add a Git repository so Argo CD can sync from it?
+  - id: RepositoryService_UpdateRepository
+    intent: Update a repository configuration
+    question: How do I change the credentials on a repository I already configured?
+  - id: RepositoryService_Get
+    intent: Get a repository configuration
+    question: What credentials are stored for a particular repository?
+  - id: RepositoryService_DeleteRepository
+    intent: Delete a write repository
+    question: How do I remove a write repository config from Argo CD?
+  - id: RepositoryService_ListApps
+    intent: List applications in a repository
+    question: Which applications are in a given repository?
+  - id: RepositoryService_GetHelmCharts
+    intent: List Helm charts in a repository
+    question: What Helm charts are available in a Helm repository?
+  - id: RepositoryService_ListOCITags
+    intent: List OCI image tags in a repository
+    question: Which OCI image tags are available in an OCI repository?
+  phrasing_ops: 17
   slug: argocd-repositoryservice-api
 - description: The SessionService API from Argo CD — 2 operation(s) for sessionservice.
   name: Argo CD SessionService API
+  phrasing_intents:
+  - id: SessionService_Create
+    intent: Log in and get a session cookie
+    question: How do I log in to Argo CD and get a session cookie?
+  - id: SessionService_Delete
+    intent: Log out and clear the session cookie
+    question: How do I log out and clear my session cookie?
+  - id: SessionService_GetUserInfo
+    intent: Get the current user's info
+    question: Who am I logged in as?
+  phrasing_ops: 3
   slug: argocd-sessionservice-api
 - description: The SettingsService API from Argo CD — 2 operation(s) for settingsservice.
   name: Argo CD SettingsService API
+  phrasing_intents:
+  - id: SettingsService_Get
+    intent: Get Argo CD settings
+    question: What Argo CD settings are configured?
+  - id: SettingsService_GetPlugins
+    intent: List Argo CD plugins
+    question: Which plugins are installed in Argo CD?
+  phrasing_ops: 2
   slug: argocd-settingsservice-api
 - description: The VersionService API from Argo CD — 1 operation(s) for versionservice.
   name: Argo CD VersionService API
+  phrasing_intents:
+  - id: VersionService_Version
+    intent: Get the API server version
+    question: Which version of the API server am I connected to?
+  phrasing_ops: 1
   slug: argocd-versionservice-api
 - description: The Notification Service API from Argo CD — 3 operation(s) for notification service.
   name: Argo CD Notification Service API
+  phrasing_intents:
+  - id: NotificationService_ListServices
+    intent: List notification services
+    question: Which notification services are configured for Argo CD notifications?
+  - id: NotificationService_ListTemplates
+    intent: List notification templates
+    question: What notification templates are available?
+  - id: NotificationService_ListTriggers
+    intent: List notification triggers
+    question: Which notification triggers are set up?
+  phrasing_ops: 3
   slug: argocd-notification-service-api
 artifact_total: 48
 collections:
@@ -331,7 +568,7 @@ description: Argo CD is a declarative GitOps continuous-delivery tool for Kubern
 finops:
 - has_sources: true
   method: generated
-  name: Argocd Finops
+  name: Argo CD Finops
   primary_unit: ''
   service_category: DevOps / GitOps
   slug: argocd-finops
@@ -342,7 +579,7 @@ modified: '2026-05-19'
 name: Argo CD
 nav: Providers
 network: true
-overview: 'Argo CD publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including AccountService API, ApplicationService API, ApplicationSetService API, and 24 more. Tagged areas include ArgoCD, DevOps, GitOps, Kubernetes, and Continuous Delivery.
+overview: 'Argo CD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including AccountService API, ApplicationService API, ApplicationSetService API, and 24 more. Tagged areas include ArgoCD, DevOps, GitOps, Kubernetes, and Continuous Delivery.
 
 
   The Argo CD catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -350,13 +587,13 @@ overview: 'Argo CD publishes 27 API contracts indexed on the [APIs.io](https://a
 
   Argo CD''s developer surface includes authentication, changelog, CLI, support, documentation, API reference, getting-started guide, and 28 more developer resources.'
 plans:
-- name: Argocd Plans Pricing
+- name: Argo CD Plans Pricing
   plan_count: 2
   slug: argocd-plans-pricing
 random_paper: 0
 rate_limits:
 - limit_count: 4
-  name: Argocd Rate Limits
+  name: Argo CD Rate Limits
   slug: argocd-rate-limits
 rules:
 - authorship: generated
@@ -372,24 +609,41 @@ rules:
     warn: 11
   slug: argocd-spectral-rules
 score:
-  band: thin
-  composite: 36.6
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 38.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.51
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 41.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 74.0
+    artifact_dirs: 17
+    catalog_earned: 47.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 35.7
+    contract_quality: 38.9
     developer_ergonomics: 61.9
     discoverability: 48.2
-    operational_transparency: 42.1
-  previous_composite: 36.6
+    operational_transparency: 40.5
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     contracts:
@@ -403,8 +657,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -412,11 +666,11 @@ score:
 screenshot: https://apis.io/screenshots/argocd/argocd-2026-06-20T172419.png
 security:
 - kind: authentication
-  name: Argocd Authentication
+  name: Argo CD Authentication
   slug: argocd-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Argocd Domain Security
+  name: Argo CD Domain Security
   slug: argocd-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: argocd

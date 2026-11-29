@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -87,6 +91,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/beside-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/beside/terms/beside-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beside-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beside/privacy/beside-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beside-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beside/eligibility/beside-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beside-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beside/ai-preferences/beside-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beside-ai-preferences.yml
 created: '2026-07-17'
 description: Beside (operated by Interface, Inc. / Heart Hands, Inc.) is an AI-powered business phone system built for contractors, field teams, and small-to-medium businesses. Its AI receptionist answers inbound calls 24/7, captures caller details, qualifies and routes leads, books appointments, and produces automatic call summaries and searchable transcripts, alongside team phone management, shared inboxes, roles and permissions, unlimited US/Canada calls and texts, spam blocking, and integrations with CRMs such as HubSpot, Attio, and Follow Up Boss (plus 7,000+ apps via Zapier). Beside advertises forthcoming compatibility with MCP clients such as Claude and ChatGPT, but publishes no public API today. Surfaced as a portfolio company of eqt-ventures.
 image: https://beside.com/og/home.png
@@ -98,17 +122,28 @@ network: true
 overview: 'Beside is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software, Communications, Voice, and Artificial Intelligence.
 
 
-  Beside''s developer surface includes pricing, engineering blog, support, signup flow, and 6 more developer resources.'
+  Beside''s developer surface includes pricing, engineering blog, support, signup flow, and 10 more developer resources.'
 plans:
 - name: Beside Plans Pricing
   plan_count: 2
   slug: beside-plans-pricing
-random_paper: 20
+random_paper: 22
 score:
   band: emerging
-  composite: 19.8
+  composite: 19.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 20.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.99
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -116,21 +151,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 19.8
+  previous_composite: 19.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.oneconcern.com
@@ -152,6 +156,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/one-concern-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/one-concern/terms/one-concern-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/one-concern-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/one-concern/privacy/one-concern-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/one-concern-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/one-concern/eligibility/one-concern-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/one-concern-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/one-concern/ai-preferences/one-concern-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/one-concern-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/one-concern/data-license/one-concern-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/one-concern-data-license.yml
 created: '2026-08-26'
 description: One Concern is a Palo Alto, California climate-resilience analytics company that builds a digital twin of the built environment to quantify physical climate and natural-catastrophe risk in units of time rather than broad-brush hazard bands. Its Domino AI platform models the recovery of an individual building together with the lifelines it depends on — power distribution, ports, airports, roads and bridges, the surrounding residential community — and returns business-interruption downtime statistics, property-damage ratios and a 1CRX resilience score for a given latitude and longitude, per peril (flood, tropical-cyclone wind, seismic ground shaking, or all perils integrated), per return period or planning horizon, and under baseline or 2050 climate-change scenarios. The company sells to insurers, reinsurers, financial services and real estate, and exposes the platform to customers through the Domino AI API, a five-operation REST contract documented at developer.oneconcern.com
   and served from api.oneconcern.com behind a Tyk gateway with a customer-issued x-1c-api-token header.
@@ -167,12 +196,12 @@ overview: 'One Concern publishes 1 API contract indexed on the [APIs.io](https:/
   The One Concern catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  One Concern''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, and 18 more developer resources.'
+  One Concern''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, and 23 more developer resources.'
 plans:
 - name: One Concern Plans Pricing
   plan_count: 0
   slug: one-concern-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: One Concern Rate Limits
@@ -191,24 +220,41 @@ rules:
     warn: 1
   slug: one-concern-rules
 score:
-  band: thin
-  composite: 36.6
+  band: developing
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.15
+      facet: regulatory
+      mean: 16.6
+      score: 15.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.62
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 46.3
+    contract_quality: 55.6
     developer_ergonomics: 58.9
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 35.4
+    operational_transparency: 4.8
+  previous_composite: 40.6
   provenance:
     conformance: derived
     contracts:
@@ -223,9 +269,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

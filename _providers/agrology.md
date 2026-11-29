@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.agrology.ag/v2
@@ -119,6 +123,11 @@ apis:
   slug: agrology-weather-api
 artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/agrology/capabilities/agrology-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agrology-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/agrology/plans/agrology-plans-pricing.yml
   title: ''
@@ -198,18 +207,18 @@ modified: '2026-09-13'
 name: Agrology
 nav: Providers
 network: true
-overview: 'Agrology publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Charts API, Dashboards API, and 12 more. Tagged areas include Company, Agriculture, AgTech, Climate, and Sensors.
+overview: 'Agrology publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Alerts API, Charts API, Dashboards API, and 12 more. Tagged areas include Company, Agriculture, AgTech, Climate, and Sensors.
 
 
   The Agrology catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agrology''s developer surface includes documentation, API reference, engineering blog, support, and 12 more developer resources.'
+  Agrology''s developer surface includes documentation, API reference, engineering blog, support, and 13 more developer resources.'
 plans:
 - name: Agrology Plans Pricing
   plan_count: 0
   slug: agrology-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Agrology Rate Limits
@@ -234,23 +243,40 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 29.7
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.06
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 49.8
+    contract_quality: 54.2
     developer_ergonomics: 30.4
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 28.5
+    operational_transparency: 4.8
+  previous_composite: 31.1
   provenance:
     conformance: derived
     contracts:
@@ -265,9 +291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

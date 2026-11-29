@@ -1,73 +1,224 @@
 ---
 access_model:
-  confidence: low
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
-    mcp_server: false
+    idempotency: documented
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: partial
+    pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 44.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
-  human_in_the_loop: 0
+- acting_count: 26
+  human_in_the_loop: 1
   name: Google Calendar Agentic Access
-  operation_count: 18
+  operation_count: 38
   slug: google-calendar-agentic-access
-  summary_line: 18 operations · 10 acting
-api_count: 1
+  summary_line: 38 operations · 26 acting · 1 human-in-the-loop
+api_count: 9
 apis:
 - baseURL: https://www.googleapis.com/calendar/v3
   baseurl_source: declared
   description: The Calendars API from Google Calendar — 6 operation(s) for calendars.
   name: Google Calendar Calendars API
+  phrasing_intents:
+  - id: calendar.calendars.transferOwnership
+    intent: Transfer ownership of a secondary calendar
+    question: How do I hand over a secondary calendar to another user in my Workspace?
+  - id: calendar.calendars.get
+    intent: Get a calendar's metadata
+    question: What title, time zone and description does a calendar have?
+  - id: calendar.calendars.delete
+    intent: Delete a secondary calendar
+    question: How do I delete a secondary calendar?
+  - id: calendar.calendars.update
+    intent: Replace a calendar's metadata
+    question: How do I change a calendar's time zone or description?
+  - id: calendar.calendars.patch
+    intent: Change selected fields of a calendar
+    question: Can I change just a calendar's title without resending the rest of its metadata?
+  - id: calendar.calendars.insert
+    intent: Create a secondary calendar
+    question: How do I create a new secondary calendar?
+  - id: calendar.calendars.clear
+    intent: Clear all events from a primary calendar
+    question: How do I wipe every event off my primary calendar?
+  phrasing_ops: 7
   slug: google-calendar-calendars-api
 - baseURL: https://www.googleapis.com/calendar/v3
   baseurl_source: declared
   description: The Colors API from Google Calendar — 1 operation(s) for colors.
   name: Google Calendar Colors API
+  phrasing_intents:
+  - id: calendar.colors.get
+    intent: Get calendar and event color definitions
+    question: What color palette does Google Calendar use for calendars and events?
+  phrasing_ops: 1
   slug: google-calendar-colors-api
-- baseURL: https://www.googleapis.com/calendar/v3
+- description: Remote Model Context Protocol server for Google Calendar (Google Workspace Developer Preview) exposing nine tools such as list_events, create_event and suggest_time, authorized with OAuth.
+  name: Google Calendar MCP Server
+  slug: google-calendar-mcp-server
+- baseURL: https://www.googleapis.com
   baseurl_source: declared
-  description: The Users API from Google Calendar — 2 operation(s) for users.
-  name: Google Calendar Users API
-  slug: google-calendar-users-api
-- baseURL: https://www.googleapis.com/calendar/v3
+  description: The Acl API from Google Calendar — 3 operation(s) for acl.
+  name: Google Calendar Acl API
+  phrasing_intents:
+  - id: calendar.acl.watch
+    intent: Watch a calendar's ACL for changes
+    question: How do I get notified when someone's access to my calendar changes?
+  - id: calendar.acl.patch
+    intent: Change a calendar ACL rule
+    question: Can I change just the role of an ACL rule without resending the rest?
+  - id: calendar.acl.delete
+    intent: Remove a calendar ACL rule
+    question: How do I revoke someone's access to my calendar?
+  - id: calendar.acl.get
+    intent: Get one calendar ACL rule
+    question: What role does a particular ACL rule give someone on my calendar?
+  - id: calendar.acl.update
+    intent: Replace a calendar ACL rule
+    question: How do I change the role of an existing calendar ACL rule?
+  - id: calendar.acl.insert
+    intent: Add an ACL rule to a calendar
+    question: How do I share my calendar with a colleague by email?
+  - id: calendar.acl.list
+    intent: List a calendar's ACL rules
+    question: Who currently has access to my calendar and with what role?
+  phrasing_ops: 7
+  slug: google-calendar-acl-api
+- baseURL: https://www.googleapis.com
   baseurl_source: declared
-  description: The Free Busy API from Google Calendar — 1 operation(s) for free busy.
-  name: Google Calendar Free Busy API
-  slug: google-calendar-free-busy-api
-artifact_total: 21
+  description: The Channels API from Google Calendar — 1 operation(s) for channels.
+  name: Google Calendar Channels API
+  phrasing_intents:
+  - id: calendar.channels.stop
+    intent: Stop a watch channel
+    question: How do I stop watching a calendar resource through a channel?
+  phrasing_ops: 1
+  slug: google-calendar-channels-api
+- baseURL: https://www.googleapis.com
+  baseurl_source: declared
+  description: The Events API from Google Calendar — 7 operation(s) for events.
+  name: Google Calendar Events API
+  phrasing_intents:
+  - id: calendar.events.patch
+    intent: Partially update an event
+    question: How do I change just the description of an event?
+  - id: calendar.events.update
+    intent: Replace an event's details
+    question: How do I overwrite an event's title, start and end time?
+  - id: calendar.events.delete
+    intent: Delete an event
+    question: How do I delete an event from a calendar?
+  - id: calendar.events.get
+    intent: Get an event by ID
+    question: How do I fetch a single event from a calendar by its ID?
+  - id: calendar.events.import
+    intent: Import an event as a private copy
+    question: How do I add an existing event as a private copy to my calendar?
+  - id: calendar.events.move
+    intent: Move an event to another calendar
+    question: How do I change an event's organizer by moving it to another calendar?
+  - id: calendar.events.list
+    intent: List events on a calendar
+    question: How do I list all the events on a calendar?
+  - id: calendar.events.insert
+    intent: Create an event on a calendar
+    question: How do I add a new event to a calendar?
+  phrasing_ops: 11
+  slug: google-calendar-events-api
+- baseURL: https://www.googleapis.com
+  baseurl_source: declared
+  description: The Settings API from Google Calendar — 3 operation(s) for settings.
+  name: Google Calendar Settings API
+  phrasing_intents:
+  - id: calendar.settings.get
+    intent: Get a single calendar setting
+    question: How do I read one of my calendar settings by its name?
+  - id: calendar.settings.list
+    intent: List all calendar settings
+    question: What settings are configured on my calendar account?
+  - id: calendar.settings.watch
+    intent: Watch calendar settings for changes
+    question: Can I get notified when a calendar setting changes?
+  phrasing_ops: 3
+  slug: google-calendar-settings-api
+- baseURL: https://www.googleapis.com
+  baseurl_source: declared
+  description: The Calendar Calendar List API from Google Calendar — 3 operation(s) for calendar calendar list.
+  name: Google Calendar Calendar Calendar List API
+  phrasing_intents:
+  - id: calendar.calendarList.delete
+    intent: Remove a calendar from my list
+    question: How do I remove a calendar from my calendar list?
+  - id: calendar.calendarList.update
+    intent: Update a calendar in my list
+    question: How do I change the color of a calendar in my list?
+  - id: calendar.calendarList.get
+    intent: Get a calendar from my list
+    question: How do I look up one calendar by its ID in my list?
+  - id: calendar.calendarList.patch
+    intent: Partially update a calendar in my list
+    question: Can I change just the description of a calendar in my list without resending the rest?
+  - id: calendar.calendarList.insert
+    intent: Add an existing calendar to my list
+    question: How do I add a calendar I already have access to into my calendar list?
+  - id: calendar.calendarList.list
+    intent: List calendars on my list
+    question: Which calendars are on my calendar list?
+  - id: calendar.calendarList.watch
+    intent: Watch my calendar list for changes
+    question: How do I get notified when calendars are added or removed from my list?
+  phrasing_ops: 7
+  slug: google-calendar-calendar-list-api
+- baseURL: https://www.googleapis.com
+  baseurl_source: declared
+  description: The Calendar Freebusy API from Google Calendar — 1 operation(s) for calendar freebusy.
+  name: Google Calendar Calendar Freebusy API
+  phrasing_intents:
+  - id: calendar.freebusy.query
+    intent: Check free and busy time across calendars
+    question: Can I find when a group of people are free across their calendars?
+  phrasing_ops: 1
+  slug: google-calendar-freebusy-api
+artifact_total: 35
 collections:
 - collection_type: postman
   name: Google Calendar Calendars API
@@ -97,6 +248,133 @@ collections:
   name: Google Calendar API
   slug: open-openapi
 common:
+- group: other
+  href: https://artifacts.apis.io/google-calendar/capabilities/google-calendar-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/google-calendar-capability-edges.yml
+- group: design
+  href: https://artifacts.apis.io/google-calendar/rules/google-calendar-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-calendar-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-calendar/rules/google-calendar-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-calendar-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-calendar/json-ld/google-calendar-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-calendar-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-calendar/vocabulary/google-calendar-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-calendar-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-calendar/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-calendar/data-model/google-calendar-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-calendar-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/google-calendar/conventions/google-calendar-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/google-calendar-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-calendar/conventions/google-calendar-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-calendar-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-calendar/lifecycle/google-calendar-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-calendar-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-calendar/errors/google-calendar-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-calendar-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-calendar/conformance/google-calendar-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-calendar-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-calendar/llms/google-calendar-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-calendar-llms.txt
+- group: build
+  href: https://artifacts.apis.io/google-calendar/mcp/google-calendar-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/google-calendar-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/google-calendar/mcp/google-calendar-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/google-calendar-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/google-calendar/well-known/google-calendar-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-calendar-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-calendar/well-known/google-calendar-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-calendar-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-calendar/hosts/google-calendar-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-calendar-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-calendar/integrations/google-calendar-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-calendar-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/google-calendar/packages/google-calendar-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-calendar-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-calendar/packages/google-calendar-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-calendar-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1708942444:1794444129086303
+- group: auth
+  href: https://artifacts.apis.io/google-calendar/authentication/google-calendar-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/google-calendar-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/google-calendar/scopes/google-calendar-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/google-calendar-scopes.yml
 - group: commercial
   href: https://artifacts.apis.io/google-calendar/plans/google-calendar-plans-pricing.yml
   title: ''
@@ -150,7 +428,7 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://developers.google.com/workspace/calendar/api/reference/rest
+  url: https://developers.google.com/workspace/calendar/api/v3/reference
 - group: auth
   title: ''
   type: Authentication
@@ -184,6 +462,26 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/json-ld.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-calendar/terms/google-calendar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-calendar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-calendar/eligibility/google-calendar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-calendar-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-calendar/ai-preferences/google-calendar-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-calendar-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-calendar/data-license/google-calendar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-calendar-data-license.yml
 created: '2026-03-13'
 description: The Google Calendar API provides RESTful access to Google Calendar data, enabling applications to create, view, and manage calendar events, access control lists, and user settings. It supports creating and managing multiple calendars, querying free/busy information, setting up push notifications for changes, and integrating calendar functionality into third-party applications.
 finops:
@@ -196,29 +494,37 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-calendar.png
 jsonld:
+- class_count: 36
+  name: Google Calendar Context
+  property_count: 97
+  slug: google-calendar-context
 - class_count: 4
   name: Json Ld Context
   property_count: 4
   slug: json-ld
 layout: provider
+mcp_servers:
+- description: Remote MCP server at calendarmcp.googleapis.com requiring OAuth; 9 tools listed.
+  name: Google Calendar MCP server
+  slug: google-calendar-mcp-server
 modified: '2026-05-19'
 name: Google Calendar
 nav: Providers
 network: true
-overview: 'Google Calendar publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calendars API, Colors API, Users API, and 1 more. Tagged areas include Availability, Calendar, Event, Google, and Google Workspace.
+overview: 'Google Calendar is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Calendars API, Colors API, Acl API, and 6 more. Tagged areas include Availability, Calendar, Event, Google, and Google Workspace.
 
 
-  The Google Calendar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Calendar catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Calendar''s developer surface includes developer portal, getting-started guide, documentation, authentication, pricing, support, engineering blog, and 13 more developer resources.'
+  Google Calendar''s developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, pricing, support, and 43 more developer resources.'
 plans:
 - name: Google Calendar Plans Pricing
   plan_count: 1
   slug: google-calendar-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
-- limit_count: 5
+- limit_count: 3
   name: Google Calendar Rate Limits
   slug: google-calendar-rate-limits
 rules:
@@ -233,46 +539,87 @@ rules:
     info: 2
     warn: 4
   slug: google-calendar-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Google Calendar API Rules
+  rule_count: 61
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 3
+    warn: 4
+  slug: google-calendar-rules
+scopes:
+- name: Google Calendar Scopes
+  scope_count: 18
+  slug: google-calendar-scopes
+  summary_line: 18 scopes · authorizationCode
 score:
-  band: developing
-  composite: 48.8
+  band: exemplar
+  composite: 67.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.69
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 61.7
-    catalog_earned_first_party: 8.0
-    catalog_gap: 53.4
+    artifact_dirs: 45
+    catalog_earned: 82.2
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
-    contract_governance: 9.8
-    contract_quality: 55.6
-    developer_ergonomics: 51.2
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 48.8
+    access_clarity: 63.8
+    contract_governance: 22.0
+    contract_quality: 77.4
+    developer_ergonomics: 67.3
+    discoverability: 90.0
+    operational_transparency: 57.1
+  previous_composite: 67.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
+      marker_coverage: 75.0
+      total: 12
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/google-calendar/google-calendar-2026-06-20T182032.png
 security:
+- kind: authentication
+  name: Google Calendar Authentication
+  slug: google-calendar-authentication
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Calendar Domain Security
   slug: google-calendar-domain-security
@@ -281,6 +628,16 @@ security:
   name: Google Calendar Vulnerability Disclosure
   slug: google-calendar-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 4
+skills:
+- name: list-and-read-events
+  slug: google-calendar-list-and-read-events
+- name: schedule-a-meeting
+  slug: google-calendar-schedule-a-meeting
+- name: share-a-calendar
+  slug: google-calendar-share-a-calendar
+- name: sync-calendar-changes
+  slug: google-calendar-sync-calendar-changes
 slug: google-calendar
 tags:
 - Availability

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -146,6 +150,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.craigslist.org/about/privacy.policy
+- group: commercial
+  href: https://artifacts.apis.io/craigslist/terms/craigslist-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/craigslist-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/craigslist/privacy/craigslist-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/craigslist-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/craigslist/eligibility/craigslist-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/craigslist-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/craigslist/ai-preferences/craigslist-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/craigslist-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/craigslist/data-license/craigslist-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/craigslist-data-license.yml
 coverage:
   checked: '2026-10-11'
   detail: Craigslist provides no public API specification; attempts to fetch OpenAPI at known endpoints returned 404.
@@ -164,27 +193,38 @@ network: true
 overview: 'Craigslist is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Classifieds, Marketplace, Job, and Housing.
 
 
-  Craigslist''s developer surface includes changelog, engineering blog, documentation, and 20 more developer resources.'
-random_paper: 21
+  Craigslist''s developer surface includes changelog, engineering blog, documentation, and 25 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 13.8
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 22.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.21
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 15.5
-    discoverability: 44.6
-    operational_transparency: 21.1
-  previous_composite: 20.8
+    developer_ergonomics: 23.8
+    discoverability: 55.4
+    operational_transparency: 28.6
+  previous_composite: 23.2
   provenance:
     mcp: derived
   regulatory:
@@ -192,10 +232,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

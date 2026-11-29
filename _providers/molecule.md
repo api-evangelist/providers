@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 17.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Single GraphQL endpoint serving the Data API (browse IP-NFTs, IPTs, and market data), the Tokenization API (mint IP-NFTs and fractionalize into IPTs), and the Labs API (manage research datarooms, file
@@ -143,14 +147,25 @@ modified: '2026-07-20'
 name: Molecule
 nav: Providers
 network: true
-overview: 'Molecule is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, DeSci, Decentralized Science, Blockchain, and Web3.
+overview: 'Molecule is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, DE Sci, Decentralized Science, Blockchain, and Web3.
 
 
   Molecule''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 13 more developer resources.'
-random_paper: 14
+random_paper: 22
 score:
   band: emerging
-  composite: 22.7
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.89
+      facet: regulatory
+      mean: 12.1
+      score: 18.0
+      weight: 0.15
+    base: 22.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.97
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -165,8 +180,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 22.7
+    operational_transparency: 4.8
+  previous_composite: 23.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -177,8 +192,8 @@ score:
     regime: Health
     regime_id: health
     score: 18.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -203,7 +218,7 @@ skills:
 slug: molecule
 tags:
 - Company
-- DeSci
+- DE Sci
 - Decentralized Science
 - Blockchain
 - Web3

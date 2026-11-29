@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -76,6 +80,11 @@ common:
   title: ''
   type: WellKnown
   url: well-known/niricson-software-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/niricson-software/privacy/niricson-software-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/niricson-software-privacy-policy.yml
 created: '2026-07-17'
 description: Niricson Software Inc. is an infrastructure technology company making concrete infrastructure safer through AI-powered digital condition assessment. Its patented AUTOSPEX platform uses machine learning and multi-sensor data fusion (visual, thermal, and acoustic) to automatically detect, quantify, and track defects such as cracks, spalling, delamination, and alkali-aggregate reaction in dams, spillways, bridges, and airfields. Data is collected with its DRONIC architecture and NCX acoustic drone payload, which simulates the traditional concrete hammer-sounding test to identify subsurface delamination up to eight inches deep. Asset owners and civil engineers access results through the login-gated, web-based AUTOSPEX platform to interact with defect maps and compare surveys over time. Niricson operates across the USA, Canada, Australia, and India, and is a Techstars portfolio company. It exposes no public API, developer portal, or SDK at this time.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/niricson-software.png
@@ -87,17 +96,28 @@ network: true
 overview: 'Niricson Software is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Infrastructure, Construction, Artificial Intelligence, and Machine Learning.
 
 
-  Niricson Software''s developer surface includes pricing, engineering blog, support, and 5 more developer resources.'
+  Niricson Software''s developer surface includes pricing, engineering blog, support, and 6 more developer resources.'
 plans:
 - name: Niricson Software Plans Pricing
   plan_count: 3
   slug: niricson-software-plans-pricing
-random_paper: 13
+random_paper: 21
 score:
   band: emerging
-  composite: 15.9
+  composite: 12.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 15.1
+      score: 3.6
+      weight: 0.15
+    base: 13.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.18
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -105,21 +125,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 15.9
+  previous_composite: 12.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

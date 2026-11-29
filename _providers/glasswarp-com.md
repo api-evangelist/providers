@@ -14,35 +14,39 @@ access_model:
 agent_readiness:
   band: agent-ready
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 2
-  name: Glasswarp Com Agentic Access
+  name: glasswarp-com Agentic Access
   operation_count: 21
   slug: glasswarp-com-agentic-access
   summary_line: 21 operations · 9 acting · 2 human-in-the-loop
@@ -50,6 +54,7 @@ api_count: 1
 apis:
 - baseURL: https://signal.glasswarp.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Agent API from glasswarp-com — 1 operation(s) for agent.
   name: glasswarp-com Agent API
   slug: glasswarp-com-agent-api
@@ -98,7 +103,7 @@ apis:
   description: The Webhooks API from glasswarp-com — 2 operation(s) for webhooks.
   name: glasswarp-com Webhooks API
   slug: glasswarp-com-webhooks-api
-artifact_total: 26
+artifact_total: 28
 asyncapis:
 - description: ''
   name: Glasswarp Com Webhooks
@@ -243,8 +248,41 @@ common:
   title: ''
   type: Support
   url: https://www.glasswarp.com/faq
+- group: commercial
+  href: https://artifacts.apis.io/glasswarp-com/terms/glasswarp-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/glasswarp-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/glasswarp-com/privacy/glasswarp-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/glasswarp-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/glasswarp-com/eligibility/glasswarp-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/glasswarp-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/glasswarp-com/ai-preferences/glasswarp-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/glasswarp-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/glasswarp-com/data-license/glasswarp-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/glasswarp-com-data-license.yml
 created: '2026-10-30'
 description: Glasswarp provides a Computer Use API that enables developers to programmatically control a real Windows PC. It supports pairing a physical machine, then driving it via Python, MCP, or other tools, allowing AI models or automation workflows to interact with desktop applications that cannot be run in a sandbox. The service offers free, tiered paid plans, targeting RPA freelancers, n8n canvas users, small shops, and vertical AI solutions that need access to licensed Windows software. Users can install the glasswarp Python package, create sessions, observe UI elements, and perform actions like clicks, enabling end‑to‑end automation of Windows‑only workloads.
+finops:
+- has_sources: true
+  method: derived
+  name: glasswarp-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: glasswarp-com-finops
+  template: false
 image: https://www.glasswarp.com/glasswarp-icon-512.png
 json_schemas:
 - name: ApiKey
@@ -262,6 +300,9 @@ json_schemas:
 - name: ObserveResult
   property_count: 13
   slug: glasswarp-com-observe-result
+- name: Rig
+  property_count: 6
+  slug: glasswarp-com-rig
 - name: Session
   property_count: 8
   slug: glasswarp-com-session
@@ -275,18 +316,18 @@ modified: '2026-10-30'
 name: glasswarp-com
 nav: Providers
 network: true
-overview: 'glasswarp-com publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, API Keys API, Apps API, and 7 more. Tagged areas include Company, Automation, Windows, and RPA.
+overview: 'glasswarp-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Agent API, API Keys API, Apps API, and 7 more. Tagged areas include Company, Automation, Windows, and RPA.
 
 
   The glasswarp-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  glasswarp-com''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, signup flow, support, and 23 more developer resources.'
+  glasswarp-com''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, signup flow, support, and 28 more developer resources.'
 plans:
-- name: Glasswarp Com Plans Pricing
+- name: glasswarp-com Plans Pricing
   plan_count: 4
   slug: glasswarp-com-plans-pricing
-random_paper: 0
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -301,24 +342,47 @@ rules:
     warn: 9
   slug: glasswarp-com-rules
 score:
-  band: developing
-  composite: 47.4
+  band: strong
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.5
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 69.8
+    artifact_dirs: 36
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 71.7
-    developer_ergonomics: 37.5
-    discoverability: 57.1
-    operational_transparency: 15.8
-  previous_composite: 57.8
+    contract_quality: 74.0
+    developer_ergonomics: 54.2
+    discoverability: 64.3
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -334,22 +398,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/glasswarp-com/glasswarp-com-2026-11-03T132841.png
 security:
 - kind: authentication
-  name: Glasswarp Com Authentication
+  name: glasswarp-com Authentication
   slug: glasswarp-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Glasswarp Com Domain Security
+  name: glasswarp-com Domain Security
   slug: glasswarp-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

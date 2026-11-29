@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 15
 common:
@@ -83,6 +87,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.belden.com/privacy-policy/terms-of-use
+- group: commercial
+  href: https://artifacts.apis.io/belden/terms/belden-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/belden-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/belden/privacy/belden-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/belden-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/belden/eligibility/belden-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/belden-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/belden/data-license/belden-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/belden-data-license.yml
 coverage:
   checked: '2026-09-18'
   detail: Belden's programmable surfaces are on-device (Hirschmann HiOS CLI/SNMP/OPC UA, Lumberg LioN-X IO-Link masters) and are documented only as 644 PDF manuals on www.doc.hirschmann.com; no OpenAPI, YANG, WSDL or other spec file is served on any Belden host, the Belden Horizon console at belden.io is login-only with no published API, and www.belden.com itself sits behind a Cloudflare managed challenge for crawlers.
@@ -133,7 +157,7 @@ overview: 'Belden is profiled on the [APIs.io](https://apis.io/) network. Tagged
   The Belden catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Belden''s developer surface includes documentation, support, engineering blog, and 7 more developer resources.'
+  Belden''s developer surface includes documentation, support, engineering blog, and 11 more developer resources.'
 press:
 - date: ''
   title: Belden Inc. - Financials - Quarterly Results
@@ -150,12 +174,23 @@ press:
 - date: ''
   title: Belden earnings up next as investors eye Physical AI push
   url: https://www.investing.com/news/earnings/belden-earnings-up-next-as-investors-eye-physical-ai-push-93CH-4500853
-random_paper: 18
+random_paper: 20
 score:
   band: emerging
-  composite: 16.9
+  composite: 19.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 17.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.98
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -163,21 +198,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 11.9
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 16.9
+    operational_transparency: 9.5
+  previous_composite: 19.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

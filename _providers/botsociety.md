@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.botsociety.io
@@ -174,14 +178,14 @@ modified: '2026-07-18'
 name: BotSociety
 nav: Providers
 network: true
-overview: 'BotSociety publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Conversations API, Designs API, Messages API, and 1 more. Tagged areas include Company, Chatbots, Conversational AI, Voice Assistant, and Bot Design.
+overview: 'BotSociety publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Conversations API, Designs API, Messages API, and 1 more. Tagged areas include Company, Chatbots, Conversational AI, Voice Assistant, and Bot Design.
 
 
   The BotSociety catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   BotSociety''s developer surface includes documentation, API reference, authentication, changelog, and 15 more developer resources.'
-random_paper: 13
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -197,9 +201,26 @@ rules:
   slug: botsociety-rules
 score:
   band: emerging
-  composite: 17.2
+  composite: 16.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 17.9
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 18.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.43
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -212,8 +233,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 33.9
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 17.2
+    operational_transparency: 19.0
+  previous_composite: 16.4
   provenance:
     conformance: derived
     contracts:
@@ -228,9 +249,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -238,11 +259,11 @@ score:
 screenshot: https://apis.io/screenshots/botsociety/botsociety-2026-07-25T203642.png
 security:
 - kind: authentication
-  name: Botsociety Authentication
+  name: BotSociety Authentication
   slug: botsociety-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Botsociety Domain Security
+  name: BotSociety Domain Security
   slug: botsociety-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

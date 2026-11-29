@@ -17,7 +17,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 40.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
-  human_in_the_loop: 2
-  name: Lalal Ai Agentic Access
+  human_in_the_loop: 0
+  name: LALAL.AI Agentic Access
   operation_count: 15
   slug: lalal-ai-agentic-access
-  summary_line: 15 operations · 14 acting · 2 human-in-the-loop
+  summary_line: 15 operations · 14 acting
 api_count: 1
 apis:
 - baseURL: https://www.lalal.ai
@@ -274,23 +278,48 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/lalal-ai/terms/lalal-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lalal-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lalal-ai/privacy/lalal-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lalal-ai-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/lalal-ai/deprecation/lalal-ai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/lalal-ai-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lalal-ai/eligibility/lalal-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lalal-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lalal-ai/data-license/lalal-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lalal-ai-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: LALAL.AI is an AI-powered audio separation and voice technology platform operated by OmniSale GmbH. It uses proprietary neural networks (Andromeda, Perseus, Orion, Phoenix, Lyra, Lynx) to isolate vocals, instruments, drums, bass, guitars, piano, synth, strings, and wind from mixed audio, clean voice recordings, and clone or convert voices with consent. The company ships a web app, native desktop, iOS and Android apps, a VST plug-in for DAWs, and a production REST API (v1) for embedding stem separation and voice cloning into third-party SaaS, media, and post-production pipelines.
 examples:
 - key_count: 2
-  name: Lalal Ai Change Voice Example
+  name: LALAL.AI Change Voice Example
   slug: lalal-ai-change-voice-example
 - key_count: 2
-  name: Lalal Ai Check Example
+  name: LALAL.AI Check Example
   slug: lalal-ai-check-example
 - key_count: 2
-  name: Lalal Ai Multistem Example
+  name: LALAL.AI Multistem Example
   slug: lalal-ai-multistem-example
 - key_count: 2
-  name: Lalal Ai Split Stem Separator Example
+  name: LALAL.AI Split Stem Separator Example
   slug: lalal-ai-split-stem-separator-example
 - key_count: 2
-  name: Lalal Ai Upload Example
+  name: LALAL.AI Upload Example
   slug: lalal-ai-upload-example
 features:
 - 'Six proprietary neural networks: Andromeda (6th-gen, 2025), Perseus (transformer), Orion, Phoenix, Lyra (dereverb / demuser), and Lynx'
@@ -316,7 +345,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Lalal Ai Finops
+  name: LALAL.AI Finops
   primary_unit: ''
   service_category: ''
   slug: lalal-ai-finops
@@ -342,21 +371,21 @@ modified: '2026-08-13'
 name: LALAL.AI
 nav: Providers
 network: true
-overview: 'LALAL.AI publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch Stem Separation API, Common API, Stem Separation API, and 1 more. Tagged areas include Artificial Intelligence, Audio, Audio Processing, Stem Separation, and Vocal Removal.
+overview: 'LALAL.AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Batch Stem Separation API, Common API, Stem Separation API, and 1 more. Tagged areas include Artificial Intelligence, Audio, Audio Processing, Stem Separation, and Vocal Removal.
 
 
   The LALAL.AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  LALAL.AI''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, changelog, and 31 more developer resources.'
+  LALAL.AI''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, changelog, and 36 more developer resources.'
 plans:
-- name: Lalal Ai Plans Pricing
+- name: LALAL.AI Plans Pricing
   plan_count: 9
   slug: lalal-ai-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Lalal Ai Rate Limits
+  name: LALAL.AI Rate Limits
   slug: lalal-ai-rate-limits
 rules:
 - authorship: generated
@@ -384,23 +413,40 @@ rules:
   slug: lalal-ai-rules
 score:
   band: strong
-  composite: 61.5
+  composite: 61.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 17.9
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.3
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 70.0
     catalog_earned_first_party: 12.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 70.4
+    contract_quality: 81.1
     developer_ergonomics: 74.4
     discoverability: 64.3
-    operational_transparency: 26.3
-  previous_composite: 60.1
+    operational_transparency: 31.0
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -416,21 +462,21 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/lalal-ai/lalal-ai-2026-06-20T184249.png
 security:
 - kind: authentication
-  name: Lalal Ai Authentication
+  name: LALAL.AI Authentication
   slug: lalal-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Lalal Ai Domain Security
+  name: LALAL.AI Domain Security
   slug: lalal-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

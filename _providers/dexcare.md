@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: RESTful service for accessing business information and performing actions against DexCare-managed healthcare environments. The umbrella reference covering the Patient and Reporting surfaces, which are
@@ -45,6 +49,7 @@ apis:
   slug: dexcare-rest-api
 - baseURL: https://api.care.dexcarehealth.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The assignmentqualifiers API from DexCare — 1 operation(s) for assignmentqualifiers.
   name: DexCare Assignmentqualifiers API
   slug: dexcare-assignmentqualifiers-api
@@ -55,6 +60,7 @@ apis:
   slug: dexcare-external-api
 - baseURL: https://api.care.dexcarehealth.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The modalities API from DexCare — 1 operation(s) for modalities.
   name: DexCare Modalities API
   slug: dexcare-modalities-api
@@ -135,6 +141,7 @@ apis:
   slug: dexcare-visits-api
 - baseURL: https://api.care.dexcarehealth.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The waittimes API from DexCare — 2 operation(s) for waittimes.
   name: DexCare Waittimes API
   slug: dexcare-waittimes-api
@@ -303,13 +310,43 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/dexcare/terms/dexcare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dexcare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dexcare/privacy/dexcare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dexcare-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/dexcare/deprecation/dexcare-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/dexcare-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dexcare/eligibility/dexcare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dexcare-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dexcare/ai-preferences/dexcare-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dexcare-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dexcare/data-license/dexcare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dexcare-data-license.yml
 created: '2026-07-17'
 description: 'DexCare is a healthcare navigation and care-orchestration platform, launched from within Providence Health, that connects patients to available care across fragmented health systems while helping providers fill capacity and reduce wait times. Its products span Search & Schedule, Virtual On Demand, Provider Data Management (PDM+), Optimize AI, and Acquire. DexCare publishes six OpenAPI definitions on its own developer portal covering 27 operations across the Visit Service, Visit Booking, Care Options, Slots Availability, Omni Search and Provider Data Management services, alongside prose references for the Patient and Reporting APIs and native iOS, Android and JavaScript SDKs. There is no shared base URL: every health system is provisioned its own UAT and production hosts, and the published specifications use templated or per-tenant servers. Public directory, availability and search endpoints are open, while PHI/PII endpoints require an OAuth 2.0-issued JWT bearer token and server-to-server
   services require a DexCare-issued x-api-key. DexCare operates as a HIPAA business associate. This profile was enriched from DexCare''s public developer surface as part of the API Evangelist network (originally surfaced as an ICONIQ Capital portfolio lead).'
 finops:
 - has_sources: true
   method: derived
-  name: Dexcare Finops
+  name: DexCare Finops
   primary_unit: ''
   service_category: ''
   slug: dexcare-finops
@@ -320,21 +357,21 @@ modified: '2026-08-15'
 name: DexCare
 nav: Providers
 network: true
-overview: 'DexCare publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assignmentqualifiers API, External API, Modalities API, and 17 more. Tagged areas include Company, Healthcare, Health IT, Patient Access, and Scheduling.
+overview: 'DexCare publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Assignmentqualifiers API, External API, Modalities API, and 17 more. Tagged areas include Company, Healthcare, Health IT, Patient Access, and Scheduling.
 
 
   The DexCare catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DexCare''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 28 more developer resources.'
+  DexCare''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 34 more developer resources.'
 plans:
-- name: Dexcare Plans Pricing
+- name: DexCare Plans Pricing
   plan_count: 0
   slug: dexcare-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Dexcare Rate Limits
+  name: DexCare Rate Limits
   slug: dexcare-rate-limits
 rules:
 - authorship: generated
@@ -351,23 +388,40 @@ rules:
   slug: dexcare-rules
 score:
   band: developing
-  composite: 49.6
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.58
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 52.3
+    contract_quality: 57.1
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 26.3
-  previous_composite: 48.9
+    operational_transparency: 31.0
+  previous_composite: 52.6
   provenance:
     conformance: first-party
     contracts:
@@ -386,9 +440,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -396,11 +450,11 @@ score:
 screenshot: https://apis.io/screenshots/dexcare/dexcare-2026-07-25T211834.png
 security:
 - kind: authentication
-  name: Dexcare Authentication
+  name: DexCare Authentication
   slug: dexcare-authentication
   summary_line: oauth2/http/apiKey/none · 7 schemes
 - kind: domain-security
-  name: Dexcare Domain Security
+  name: DexCare Domain Security
   slug: dexcare-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

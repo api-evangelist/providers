@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -126,6 +130,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/booknook-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/booknook/terms/booknook-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/booknook-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/booknook/privacy/booknook-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/booknook-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/booknook/eligibility/booknook-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/booknook-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/booknook/ai-preferences/booknook-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/booknook-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/booknook/data-license/booknook-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/booknook-data-license.yml
 coverage:
   checked: '2026-08-08'
   detail: 'BookNook runs a production API service — api.booknooklearning.com answers 200 with {"success":true,"message":"BookNook API: ..."} and "API" is a named component on its public Statuspage — but it is the tutoring platform''s own backend, not a product: no developer portal, no reference, no OpenAPI/GraphQL/MCP/agent card at any probed path on that host or on www.booknook.com, no SDK on any registry, and the GitHub org''s single public repo is a fork of node-db-migrate; districts integrate through Clever Secure Sync and ClassLink SSO, where BookNook is the consumer of someone else''s API.'
@@ -156,13 +185,24 @@ network: true
 overview: 'BookNook is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, Tutoring, and K-12.
 
 
-  BookNook''s developer surface includes support, engineering blog, changelog, and 17 more developer resources.'
-random_paper: 2
+  BookNook''s developer surface includes support, engineering blog, changelog, and 22 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 21.5
+  composite: 23.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 18.4
+      score: 17.6
+      weight: 0.15
+    base: 23.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.13
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -170,13 +210,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 34.2
-  previous_composite: 21.5
+    operational_transparency: 33.3
+  previous_composite: 23.1
   provenance:
     conformance: first-party
   regulatory:
@@ -184,9 +224,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -195,7 +235,7 @@ score:
 screenshot: https://apis.io/screenshots/booknook/booknook-2026-09-02T144934.png
 security:
 - kind: domain-security
-  name: Booknook Domain Security
+  name: BookNook Domain Security
   slug: booknook-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: booknook

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 3
-  name: Node Red Agentic Access
+  name: Node-RED Agentic Access
   operation_count: 20
   slug: node-red-agentic-access
   summary_line: 20 operations · 11 acting · 3 human-in-the-loop
@@ -187,12 +191,22 @@ common:
   title: ''
   type: Blog
   url: https://nodered.org/feed.xml
+- group: commercial
+  href: https://artifacts.apis.io/node-red/terms/node-red-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/node-red-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/node-red/data-license/node-red-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/node-red-data-license.yml
 created: '2026-03-27'
 description: Node-RED is an open source flow-based programming tool for wiring together hardware devices, APIs, and online services. The runtime exposes an Admin HTTP API used by the Node-RED Editor and the command-line admin tool to manage flows, nodes, settings, diagnostics, and authentication.
 finops:
 - has_sources: false
   method: generated
-  name: Node Red Finops
+  name: Node-RED Finops
   primary_unit: request
   service_category: API
   slug: node-red-finops
@@ -212,21 +226,21 @@ modified: '2026-05-19'
 name: Node-RED
 nav: Providers
 network: true
-overview: 'Node-RED publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Diagnostics API, Flow API, and 3 more. Tagged areas include Self-Hosted, Workflow Automation, Flow-Based Programming, and IoT.
+overview: 'Node-RED publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Auth API, Diagnostics API, Flow API, and 3 more. Tagged areas include Self-Hosted, Workflow Automation, Flow-Based Programming, and IoT.
 
 
   The Node-RED catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Node-RED''s developer surface includes authentication, documentation, engineering blog, and 16 more developer resources.'
+  Node-RED''s developer surface includes authentication, documentation, engineering blog, and 18 more developer resources.'
 plans:
-- name: Node Red Plans Pricing
+- name: Node-RED Plans Pricing
   plan_count: 3
   slug: node-red-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 5
-  name: Node Red Rate Limits
+  name: Node-RED Rate Limits
   slug: node-red-rate-limits
 rules:
 - authorship: generated
@@ -241,10 +255,32 @@ rules:
     warn: 4
   slug: node-red-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 6.52
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.85
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 49.7
     catalog_earned_first_party: 0.0
     catalog_gap: 65.4
@@ -252,16 +288,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 54.8
+    contract_quality: 61.6
     developer_ergonomics: 31.0
     discoverability: 48.2
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 38.9
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     contracts:
@@ -275,8 +311,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -284,11 +320,11 @@ score:
 screenshot: https://apis.io/screenshots/node-red/node-red-2026-06-20T190350.png
 security:
 - kind: authentication
-  name: Node Red Authentication
+  name: Node-RED Authentication
   slug: node-red-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Node Red Domain Security
+  name: Node-RED Domain Security
   slug: node-red-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: node-red

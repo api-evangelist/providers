@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Affiliate MCP is an open-source, local-first automation platform that connects every affiliate network to large language models.
@@ -89,6 +93,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agenticaffiliate.ai/privacy
+- group: other
+  href: https://artifacts.apis.io/agenticaffiliate-ai/privacy/agenticaffiliate-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agenticaffiliate-ai-privacy-policy.yml
 coverage:
   checked: '2026-11-01'
   detail: Public documentation exists but no machine-readable OpenAPI, GraphQL, AsyncAPI, or other spec is published.
@@ -108,27 +117,44 @@ network: true
 overview: 'Affiliate MCP is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Affiliates, Automation, Artificial Intelligence, Open Source, and Local-First.
 
 
-  Affiliate MCP''s developer surface includes changelog, getting-started guide, and 8 more developer resources.'
-random_paper: 15
+  Affiliate MCP''s developer surface includes changelog, getting-started guide, and 9 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 11.8
+  composite: 15.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.04
+      facet: regulatory
+      mean: 15.1
+      score: 8.2
+      weight: 0.15
+    base: 16.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.29
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 12.4
+    developer_ergonomics: 18.3
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 16.5
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 15.3
   provenance:
     mcp: derived
     skills: unknown
@@ -137,9 +163,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -147,13 +173,13 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Agenticaffiliate Ai Domain Security
+  name: Affiliate MCP Domain Security
   slug: agenticaffiliate-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Agenticaffiliate Ai Trust Center
+  name: Affiliate MCP Trust Center
   slug: agenticaffiliate-ai-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: trust center published
 slug: agenticaffiliate-ai
 tags:
 - Affiliates

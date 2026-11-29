@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 3
-  name: Reqistry Dev Agentic Access
+  name: reqistry-dev Agentic Access
   operation_count: 66
   slug: reqistry-dev-agentic-access
   summary_line: 66 operations · 31 acting · 3 human-in-the-loop
@@ -155,7 +159,7 @@ apis:
   description: The Watchlists API from reqistry-dev — 2 operation(s) for watchlists.
   name: reqistry-dev Watchlists API
   slug: reqistry-dev-watchlists-api
-artifact_total: 30
+artifact_total: 31
 common:
 - group: agent
   href: https://artifacts.apis.io/reqistry-dev/agentic-access/reqistry-dev-agentic-access.yml
@@ -281,6 +285,31 @@ common:
   title: ''
   type: Pricing
   url: https://docs.reqistry.dev/pricing
+- group: commercial
+  href: https://artifacts.apis.io/reqistry-dev/terms/reqistry-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reqistry-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reqistry-dev/privacy/reqistry-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reqistry-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reqistry-dev/eligibility/reqistry-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reqistry-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/reqistry-dev/ai-preferences/reqistry-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/reqistry-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/reqistry-dev/data-license/reqistry-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/reqistry-dev-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: The OpenAPI spec at https://api.reqistry.dev/openapi.json is a placeholder with localhost servers and does not belong to Reqistry.
@@ -291,6 +320,14 @@ coverage:
   state: unreadable
 created: '2026-10-31'
 description: Reqistry is an API intelligence platform for builders and agents, offering a searchable catalog of over 3,000 public APIs across dozens of categories. It provides a free public JSON API for searching, comparing, and retrieving detailed metadata about APIs, including health scores, authentication methods, pricing, and rate limits. The service includes a developer portal with documentation, quickstart guides, and an MCP server for agent integration. Users can monitor API changes, receive alerts, and explore pricing plans. The platform aims to help developers choose reliable APIs and stay informed about updates.
+finops:
+- has_sources: true
+  method: derived
+  name: reqistry-dev Finops
+  primary_unit: ''
+  service_category: ''
+  slug: reqistry-dev-finops
+  template: true
 image: https://reqistry.dev/reqistry.svg
 jsonld:
 - class_count: 76
@@ -302,21 +339,21 @@ modified: '2026-10-31'
 name: reqistry-dev
 nav: Providers
 network: true
-overview: 'reqistry-dev publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Keys API, API Detail API, Auth API, and 18 more. Tagged areas include Company, Catalog, Intelligence, Builder, and Agents.
+overview: 'reqistry-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Agent Keys API, API Detail API, Auth API, and 18 more. Tagged areas include Company, Catalog, Intelligence, Builder, and Agents.
 
 
   The reqistry-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  reqistry-dev''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 20 more developer resources.'
+  reqistry-dev''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, pricing, and 25 more developer resources.'
 plans:
-- name: Reqistry Dev Plans Pricing
+- name: reqistry-dev Plans Pricing
   plan_count: 1
   slug: reqistry-dev-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 3
-  name: Reqistry Dev Rate Limits
+  name: reqistry-dev Rate Limits
   slug: reqistry-dev-rate-limits
 rules:
 - authorship: generated
@@ -332,29 +369,52 @@ rules:
     warn: 3
   slug: reqistry-dev-rules
 scopes:
-- name: Reqistry Dev Scopes
+- name: reqistry-dev Scopes
   scope_count: 0
   slug: reqistry-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 44.9
+  band: strong
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 53.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.11
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 73.8
     catalog_earned_first_party: 20.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 52.5
-    developer_ergonomics: 35.0
-    discoverability: 67.0
-    operational_transparency: 44.7
-  previous_composite: 53.8
+    contract_quality: 60.2
+    developer_ergonomics: 51.7
+    discoverability: 75.0
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -370,22 +430,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 screenshot: https://apis.io/screenshots/reqistry-dev/reqistry-dev-2026-11-03T142202.png
 security:
 - kind: authentication
-  name: Reqistry Dev Authentication
+  name: reqistry-dev Authentication
   slug: reqistry-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Reqistry Dev Domain Security
+  name: reqistry-dev Domain Security
   slug: reqistry-dev-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

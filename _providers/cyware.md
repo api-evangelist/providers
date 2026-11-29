@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 35.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Open-source Model Context Protocol server, written in Go and published under MIT by Cyware Labs, that exposes Cyware Intel Exchange and Cyware Orchestrate to LLM agents as MCP tools. Self-hosted along
@@ -478,6 +482,16 @@ common:
   title: ''
   type: Overlay
   url: overlays/cyware-orchestrate-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/cyware/privacy/cyware-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cyware-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cyware/compliance/cyware-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cyware-compliance.yml
 created: '2026-08-04'
 description: Cyware is a New York-headquartered cybersecurity company, founded in 2016, that builds an AI-powered threat intelligence and security operations platform for enterprise SOC teams, ISACs and ISAOs, government agencies, CERTs and MSSPs. The Cyware Intelligence Suite spans Intel Exchange (its threat intelligence platform, formerly CTIX), Collaborate (bi-directional threat sharing for member communities), Orchestrate (security orchestration and automation), Respond (incident case management) and Cyware AI (agentic security analyst workflows). The platform ingests, deduplicates, enriches, scores and operationalizes structured and unstructured cyber threat intelligence using STIX 2.x, TAXII 2.x and MITRE ATT&CK, and pushes it into SIEM, EDR, firewall and ITSM tooling through 400+ integrations. Programmatic access is delivered through the Intel Exchange v3 Open API and the Orchestrate Open API — both tenant-hosted, both authenticated with HMAC-SHA1 signed Open API credentials — plus
   an open-source Model Context Protocol server that exposes threat-intelligence and playbook actions to LLM agents.
@@ -499,18 +513,18 @@ modified: '2026-09-16'
 name: Cyware
 nav: Providers
 network: true
-overview: 'Cyware publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Administration API, Allowed Indicators API, Analytics API, and 32 more. Tagged areas include Threat Intelligence, Cybersecurity, Security Operations, Threat Intelligence Platform, and STIX.
+overview: 'Cyware publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Administration API, Allowed Indicators API, Analytics API, and 32 more. Tagged areas include Threat Intelligence, Cybersecurity, Security Operations, Threat Intelligence Platform, and STIX.
 
 
   The Cyware catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cyware''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Cyware''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Cyware Plans Pricing
   plan_count: 2
   slug: cyware-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Cyware Rate Limits
@@ -529,10 +543,32 @@ rules:
     warn: 12
   slug: cyware-rules
 score:
-  band: strong
-  composite: 54.9
+  band: developing
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: base
+      contribution: -1.31
+      facet: open_source
+      score: 35.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 48.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.12
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -540,12 +576,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 22.4
+    contract_quality: 22.9
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -556,7 +592,7 @@ score:
   open_source:
     applies: true
     score: 35.0
-  previous_composite: 54.9
+  previous_composite: 52.1
   provenance:
     conformance: first-party
     contracts:
@@ -572,8 +608,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -612,11 +648,11 @@ tags:
 - Threat Intelligence Platform
 - STIX
 - TAXII
-- mitre-attack
+- Mitre Attack
 - SOAR
 - Security Orchestration
 - Incident Response
-- threat-intelligence-sharing
+- Threat Intelligence Sharing
 - isac
 - Indicators of Compromise
 - MCP

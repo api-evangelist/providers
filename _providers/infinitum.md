@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: An HTTP/JSON API over Infinitum's Motor Selection Tool (MST) and Fan Selection Tool (FST), documented by Infinitum for third-party integration with BMS, design software and internal tools. Infinitum's
@@ -88,6 +92,26 @@ common:
   title: ''
   type: Plans
   url: plans/infinitum-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/infinitum/terms/infinitum-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/infinitum-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/infinitum/privacy/infinitum-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/infinitum-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/infinitum/eligibility/infinitum-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/infinitum-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/infinitum/data-license/infinitum-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/infinitum-data-license.yml
 coverage:
   checked: '2026-08-23'
   detail: Infinitum documents a Motor/Fan Selection Tool JSON API and names three endpoints, but the reference at https://mst.goinfinitum.com/docs/api 307-redirects to a sign-in and the company's own support article states that detailed API documentation requires a signed NDA and a case-by-case commercial agreement, so endpoint URLs, schemas and credentials are issued only to contracted customers.
@@ -114,17 +138,28 @@ network: true
 overview: 'Infinitum is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Electric Motors, Manufacturing, Industrial Automation, and Building Automation.
 
 
-  Infinitum''s developer surface includes support, engineering blog, signup flow, and 7 more developer resources.'
+  Infinitum''s developer surface includes support, engineering blog, signup flow, and 11 more developer resources.'
 plans:
 - name: Infinitum Plans Pricing
   plan_count: 0
   slug: infinitum-plans-pricing
-random_paper: 19
+random_paper: 17
 score:
   band: emerging
-  composite: 18.4
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.2
+      score: 10.7
+      weight: 0.15
+    base: 19.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.94
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -132,13 +167,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 18.4
+  previous_composite: 18.9
   provenance:
     conformance: first-party
   regulatory:
@@ -146,9 +181,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

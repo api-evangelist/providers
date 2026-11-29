@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
+- acting_count: 6
   human_in_the_loop: 0
-  name: Konfetti Agentic Access
+  name: konfetti Agentic Access
   operation_count: 21
   slug: konfetti-agentic-access
-  summary_line: 21 operations · 9 acting
+  summary_line: 21 operations · 6 acting
 api_count: 5
 apis:
 - baseURL: https://api.gokonfetti.com/v1
@@ -61,6 +65,7 @@ apis:
   slug: konfetti-auth-api
 - baseURL: https://api.gokonfetti.com/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Public read access to experiences and categories.
   name: konfetti Catalog API
   slug: konfetti-catalog-api
@@ -71,10 +76,11 @@ apis:
   slug: konfetti-checkout-api
 - baseURL: https://api.gokonfetti.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Lead-capture endpoints for date and private-event requests.
   name: konfetti Requests API
   slug: konfetti-requests-api
-artifact_total: 24
+artifact_total: 25
 collections:
 - collection_type: open
   name: konfetti Store account API
@@ -274,9 +280,37 @@ common:
   title: ''
   type: WellKnown
   url: well-known/konfetti-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/konfetti/terms/konfetti-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/konfetti-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/konfetti/privacy/konfetti-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/konfetti-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/konfetti/eligibility/konfetti-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/konfetti-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/konfetti/data-license/konfetti-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/konfetti-data-license.yml
 created: '2026-07-17'
 description: 'konfetti (Konfetti GmbH, Berlin) operates a marketplace for bookable experiences — cooking classes, pottery and ceramics workshops, cocktail courses, tastings, boat tours, creative and craft workshops, DIY kits and team events — across Germany and Austria, with more than 7,600 bookable experience listings and coverage in Berlin, Munich, Cologne, Hamburg, Frankfurt, Stuttgart, Dusseldorf, Leipzig, Dresden, Hannover, Nuremberg, Muenster, Heidelberg and Vienna. Alongside the consumer storefront, konfetti sells an all-in-one booking-management product to its partner hosts: a back-office at backoffice.gokonfetti.com for managing experiences, dates, tickets, gift cards, invoicing and payouts, plus an embeddable booking solution and a set of embeddable widgets that partners place on their own websites and social channels. konfetti is backed by Speedinvest. It publishes no public developer portal or API reference; the JSON API behind the storefront at api.gokonfetti.com is documented
   here observationally by API Evangelist.'
+finops:
+- has_sources: true
+  method: derived
+  name: konfetti Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: konfetti-finops
+  template: false
 image: https://gokonfetti.com/_nuxt3-static/logos/kft-short-logo-white-bg.webp
 json_schemas:
 - name: CategoryPage
@@ -307,15 +341,15 @@ overview: 'konfetti is listed with 5 APIs on the [APIs.io](https://apis.io/) net
   The konfetti catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  konfetti''s developer surface includes documentation, support, FAQ, engineering blog, signup flow, developer portal, pricing, and 34 more developer resources.'
+  konfetti''s developer surface includes documentation, support, FAQ, engineering blog, signup flow, developer portal, pricing, and 38 more developer resources.'
 plans:
-- name: Konfetti Plans Pricing
+- name: konfetti Plans Pricing
   plan_count: 3
   slug: konfetti-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Konfetti Rate Limits
+  name: konfetti Rate Limits
   slug: konfetti-rate-limits
 rules:
 - authorship: generated
@@ -331,28 +365,45 @@ rules:
     warn: 4
   slug: konfetti-rules
 scopes:
-- name: Konfetti Scopes
+- name: konfetti Scopes
   scope_count: 0
   slug: konfetti-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.2
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 19.5
+      score: 31.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.1
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 77.8
+    artifact_dirs: 42
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 26.5
-    developer_ergonomics: 35.1
-    discoverability: 72.3
-    operational_transparency: 18.4
+    contract_quality: 30.7
+    developer_ergonomics: 39.9
+    discoverability: 83.9
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -361,7 +412,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 43.2
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -378,8 +429,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -387,11 +438,11 @@ score:
 screenshot: https://apis.io/screenshots/konfetti/konfetti-2026-07-25T224149.png
 security:
 - kind: authentication
-  name: Konfetti Authentication
+  name: konfetti Authentication
   slug: konfetti-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Konfetti Domain Security
+  name: konfetti Domain Security
   slug: konfetti-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

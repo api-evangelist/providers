@@ -4,6 +4,6 @@ layout: provider
 name: oracle-platforms
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 21
 slug: oracle-platforms
 ---

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.3
-  scored_at: '2026-11-06'
+  score: 43.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 7
@@ -263,6 +267,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/rockbot-inc
+- group: commercial
+  href: https://artifacts.apis.io/rockbot/terms/rockbot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rockbot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rockbot/privacy/rockbot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rockbot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rockbot/eligibility/rockbot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rockbot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rockbot/ai-preferences/rockbot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rockbot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rockbot/data-license/rockbot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rockbot-data-license.yml
 created: '2026-07-17'
 description: 'Rockbot is a unified in-location media platform for businesses, giving multi-location operators one system to control background music, audio messaging, digital signage, Rockbot TV, music videos, and retail-media advertising across their venues. Its v5 REST API lets customers programmatically manage that estate: control music playback and playlist overrides per zone, run audio-messaging and signage campaigns by group or zone, upload and attach assets, check device status / screenshots and reboot players remotely, and pull or export music, messaging, and signage playback history. Authentication is OAuth 2.0 client-credentials issuing 24-hour bearer tokens, with a documented default rate limit of one request per second. Rockbot is a GV (Google Ventures) portfolio company in the consumer sector.'
 finops:
@@ -283,13 +312,13 @@ modified: '2026-10-06'
 name: Rockbot
 nav: Providers
 network: true
-overview: 'Rockbot publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio Messaging API, Auth API, Data API, and 3 more. Tagged areas include Company, Consumer, Music, Digital Signage, and Audio Messaging.
+overview: 'Rockbot publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Audio Messaging API, Auth API, Data API, and 3 more. Tagged areas include Company, Consumer, Music, Digital Signage, and Audio Messaging.
 
 
   The Rockbot catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rockbot''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 29 more developer resources.'
+  Rockbot''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
 plans:
 - name: Rockbot Plans Pricing
   plan_count: 8
@@ -297,7 +326,7 @@ plans:
 - name: Rockbot Price Estimates
   plan_count: 0
   slug: rockbot-price-estimates
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Rockbot Rate Limits
@@ -322,9 +351,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 60.9
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.19
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -332,13 +378,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 45.1
+    contract_quality: 49.1
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 60.9
+    operational_transparency: 38.1
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -354,9 +400,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

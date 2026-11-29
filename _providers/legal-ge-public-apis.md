@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,31 +23,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Legal Ge Public Apis Agentic Access
-  operation_count: 6
+  name: legal.ge Public APIs Agentic Access
+  operation_count: 9
   slug: legal-ge-public-apis-agentic-access
-  summary_line: 6 operations · 1 acting
+  summary_line: 9 operations · 1 acting
 api_count: 1
 apis:
 - baseURL: https://legal.ge
@@ -73,6 +78,11 @@ collections:
   name: legal.ge Public Matching API
   slug: open-legal-ge-public-apis-matching-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/legal-ge-public-apis/mcp/legal-ge-public-apis-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/legal-ge-public-apis-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/legal-ge-public-apis/plans/legal-ge-public-apis-plans-pricing.yml
   title: ''
@@ -132,11 +142,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://legal.ge/privacy
-- group: docs
-  href: https://artifacts.apis.io/legal-ge-public-apis/openapi/_original/legal-ge-public-apis-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/legal-ge-public-apis-openapi.yml
 - group: agent
   href: https://artifacts.apis.io/legal-ge-public-apis/llms/legal-ge-public-apis-llms.txt
   title: ''
@@ -211,16 +216,36 @@ common:
   title: ''
   type: APIsJSON
   url: https://legal.ge/apis.json
+- group: commercial
+  href: https://artifacts.apis.io/legal-ge-public-apis/terms/legal-ge-public-apis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/legal-ge-public-apis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/legal-ge-public-apis/privacy/legal-ge-public-apis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/legal-ge-public-apis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/legal-ge-public-apis/eligibility/legal-ge-public-apis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/legal-ge-public-apis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/legal-ge-public-apis/ai-preferences/legal-ge-public-apis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/legal-ge-public-apis-ai-preferences.yml
 created: '2026-08-09'
 description: 'Georgia''s (the country''s) legal marketplace, exposing a public, keyless, read-only REST API that turns a natural-language description of a legal problem into matched practice areas and a ranked list of verified specialists — lawyers, law firms, accountants, tax consultants, mediators and enforcement agents — each with a canonical, locale-prefixed profile URL. The surface is deliberately agent-first: an OpenAPI 3.1 contract at /api/openapi.json, an APIs.json 0.19 index at /apis.json, an llms.txt trust contract at /llms.txt, a robots.txt that names and allows eleven AI crawlers on the public API paths, and an installable MCP server (@legalge/mcp, MIT) exposing find_legal_specialists and classify_legal_intent to Claude Desktop, Cursor and any MCP-aware client. Trilingual across Georgian, English and Russian; every specialist returned is verification-checked, and contact details are opt-in only.'
 examples:
 - key_count: 4
-  name: Legal Ge Public Apis Classify Response
+  name: legal.ge Public APIs Classify Response
   slug: legal-ge-public-apis-classify-response
 finops:
 - has_sources: true
   method: derived
-  name: Legal Ge Public Apis Finops
+  name: legal.ge Public APIs Finops
   primary_unit: profile
   service_category: ''
   slug: legal-ge-public-apis-finops
@@ -235,21 +260,21 @@ modified: '2026-08-09'
 name: legal.ge Public APIs
 nav: Providers
 network: true
-overview: 'legal.ge Public APIs publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Directory API, Matching API, and Law API. Tagged areas include Legal, Law, Legal Services, Directory, and Georgia.
+overview: 'legal.ge Public APIs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Directory API, Matching API, and Law API. Tagged areas include Legal, Law, Legal Services, Directory, and Georgia.
 
 
   The legal.ge Public APIs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  legal.ge Public APIs'' developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 23 more developer resources.'
+  legal.ge Public APIs'' developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 27 more developer resources.'
 plans:
-- name: Legal Ge Public Apis Plans Pricing
+- name: legal.ge Public APIs Plans Pricing
   plan_count: 10
   slug: legal-ge-public-apis-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 4
-  name: Legal Ge Public Apis Rate Limits
+  name: legal.ge Public APIs Rate Limits
   slug: legal-ge-public-apis-rate-limits
 rules:
 - authorship: generated
@@ -266,23 +291,40 @@ rules:
   slug: legal-ge-public-apis-rules
 score:
   band: developing
-  composite: 50.7
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.07
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 63.5
     catalog_earned_first_party: 24.0
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 50.5
+    contract_quality: 58.9
     developer_ergonomics: 37.5
-    discoverability: 64.3
-    operational_transparency: 34.2
-  previous_composite: 50.1
+    discoverability: 73.3
+    operational_transparency: 33.3
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -298,9 +340,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -308,11 +350,11 @@ score:
 screenshot: https://apis.io/screenshots/legal-ge-public-apis/legal-ge-public-apis-2026-08-17T081028.png
 security:
 - kind: authentication
-  name: Legal Ge Public Apis Authentication
+  name: legal.ge Public APIs Authentication
   slug: legal-ge-public-apis-authentication
   summary_line: none · 0 schemes
 - kind: domain-security
-  name: Legal Ge Public Apis Domain Security
+  name: legal.ge Public APIs Domain Security
   slug: legal-ge-public-apis-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

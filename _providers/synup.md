@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.4
-  scored_at: '2026-11-06'
+  score: 60.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: First-party remote Model Context Protocol server enumerating 126 tools in its published tool table across six surfaces (Locations, Listings, Reviews, Rankings, Posts & Social, Account & Insights). Ten
@@ -69,6 +73,7 @@ apis:
   slug: synup-listings-api
 - baseURL: https://api.synup.com/api/v4
   baseurl_source: declared
+  conformant_ops: 10
   description: The Local Post Ideas API from Synup — 41 operation(s) for local post ideas.
   name: Synup Local Post Ideas API
   slug: synup-local-post-ideas-api
@@ -360,6 +365,21 @@ common:
   title: ''
   type: HelpCenter
   url: https://help.synup.com/
+- group: commercial
+  href: https://artifacts.apis.io/synup/terms/synup-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/synup-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/synup/privacy/synup-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/synup-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/synup/data-license/synup-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/synup-data-license.yml
 created: '2026-06-13'
 description: Synup is a local marketing platform for agencies and multi-location brands, providing a REST API (v4) for managing business locations, syndicating listing data to 80+ directories including Google, Apple, Bing and Facebook, aggregating and responding to reviews across every connected platform, running SMS and email review campaigns, tracking local search rankings with grid-rank heatmaps, publishing local and social posts, and pulling unified profile analytics. The platform serves marketing agencies with white-label tooling covering listings sync, reputation management, social media, local SEO and reporting, and ships a first-party remote MCP server so AI agents can drive the same surface as the dashboard.
 finops:
@@ -389,13 +409,13 @@ modified: '2026-10-06'
 name: Synup
 nav: Providers
 network: true
-overview: 'Synup publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Automations API, Connected Accounts API, Grid Rank API, and 17 more. Tagged areas include Local Marketing, Listings Management, Reputation Management, Local SEO, and Reviews.
+overview: 'Synup publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Automations API, Connected Accounts API, Grid Rank API, and 17 more. Tagged areas include Local Marketing, Listings Management, Reputation Management, Local SEO, and Reviews.
 
 
   The Synup catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Synup''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, code examples, and 39 more developer resources.'
+  Synup''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, code examples, and 42 more developer resources.'
 plans:
 - name: Synup Plans Pricing
   plan_count: 5
@@ -403,7 +423,7 @@ plans:
 - name: Synup Price Estimates
   plan_count: 0
   slug: synup-price-estimates
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Synup Rate Limits
@@ -428,9 +448,26 @@ scopes:
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 65.4
+  composite: 64.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 61.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.69
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 41
     catalog_earned: 74.4
     catalog_earned_first_party: 12.0
     catalog_gap: 40.6
@@ -438,13 +475,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 78.7
     contract_governance: 31.8
     contract_quality: 70.0
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 65.4
+    operational_transparency: 26.2
+  previous_composite: 64.7
   provenance:
     conformance: derived
     contracts:
@@ -459,9 +496,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,45 +20,51 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 9
   human_in_the_loop: 0
-  name: Mixerbox Agentic Access
+  name: MixerBox Agentic Access
   operation_count: 29
   slug: mixerbox-agentic-access
-  summary_line: 29 operations · 8 acting
+  summary_line: 29 operations · 9 acting
 api_count: 12
 apis:
 - baseURL: https://www.mbplayer.com
   baseurl_source: declared
+  conformant_ops: 6
   description: The Gpt API from MixerBox — 9 operation(s) for gpt.
   name: MixerBox Gpt API
   slug: mixerbox-gpt-api
-- baseURL: https://www.mbplayer.com
-  baseurl_source: declared
+- baseURL: https://calendar.mixerbox.com
+  baseurl_source: contract
   description: The Gpt Plugins API from MixerBox — 19 operation(s) for gpt plugins.
   name: MixerBox Gpt Plugins API
   slug: mixerbox-gpt-plugins-api
-- baseURL: https://www.mbplayer.com
-  baseurl_source: declared
+- baseURL: https://weather.mixerbox.com
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Services API from MixerBox — 1 operation(s) for services.
   name: MixerBox Services API
   slug: mixerbox-services-api
@@ -160,6 +166,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/mixerbox-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/mixerbox/terms/mixerbox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mixerbox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mixerbox/privacy/mixerbox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mixerbox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mixerbox/eligibility/mixerbox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mixerbox-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mixerbox/ai-preferences/mixerbox-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mixerbox-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mixerbox/data-license/mixerbox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mixerbox-data-license.yml
 created: '2026-07-17'
 description: MixerBox ("Super-Apps to Live Easier") is a Y Combinator and Initialized Capital-backed consumer software company that ships a broad family of AI assistant tools as ChatGPT plugins / GPT Actions. Its catalog spans music and podcasts (OnePlayer, Podcasts), weather, a Google Calendar assistant, translation and language learning, text-to-image generation, photo enhancement, PDF and academic-paper question answering (ChatPDF, Scholar), QR generation, diagram rendering, and prompt optimization. Each product publishes an OpenAI plugin manifest (/.well-known/ai-plugin.json) and an OpenAPI 3.1 specification; authentication is service-level or open.
 image: https://www.mbplayer.com/favicon-app_store_icon.png
@@ -168,14 +199,14 @@ modified: '2026-07-20'
 name: MixerBox
 nav: Providers
 network: true
-overview: 'MixerBox publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Gpt API, Gpt Plugins API, and Services API. Tagged areas include Company, Consumer, Artificial Intelligence, ChatGPT Plugins, and GPT Actions.
+overview: 'MixerBox publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Gpt API, Gpt Plugins API, and Services API. Tagged areas include Company, Consumer, Artificial Intelligence, ChatGPT Plugins, and GPT Actions.
 
 
   The MixerBox catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MixerBox''s developer surface includes support, authentication, and 16 more developer resources.'
-random_paper: 14
+  MixerBox''s developer surface includes support, authentication, and 21 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -191,9 +222,26 @@ rules:
   slug: mixerbox-rules
 score:
   band: thin
-  composite: 29.4
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.75
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -201,13 +249,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 44.1
+    contract_quality: 48.0
     developer_ergonomics: 18.5
     discoverability: 78.6
     operational_transparency: 0.0
-  previous_composite: 29.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -223,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -233,11 +287,11 @@ score:
 screenshot: https://apis.io/screenshots/mixerbox/mixerbox-2026-08-07T183823.png
 security:
 - kind: authentication
-  name: Mixerbox Authentication
+  name: MixerBox Authentication
   slug: mixerbox-authentication
   summary_line: none/service_http · 0 schemes
 - kind: domain-security
-  name: Mixerbox Domain Security
+  name: MixerBox Domain Security
   slug: mixerbox-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

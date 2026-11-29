@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Parsehub Agentic Access
+  name: ParseHub Agentic Access
   operation_count: 8
   slug: parsehub-agentic-access
   summary_line: 8 operations · 3 acting
@@ -128,7 +132,7 @@ description: ParseHub is a visual web scraping tool that turns any website into 
 finops:
 - has_sources: false
   method: generated
-  name: Parsehub Finops
+  name: ParseHub Finops
   primary_unit: request
   service_category: API
   slug: parsehub-finops
@@ -139,7 +143,7 @@ modified: '2026-05-19'
 name: ParseHub
 nav: Providers
 network: true
-overview: 'ParseHub publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Projects API and Runs API. Tagged areas include Data Extraction, Web Scraping, and Visual Scraping.
+overview: 'ParseHub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Projects API and Runs API. Tagged areas include Data Extraction, Web Scraping, and Visual Scraping.
 
 
   The ParseHub catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -147,13 +151,13 @@ overview: 'ParseHub publishes 2 API contracts indexed on the [APIs.io](https://a
 
   ParseHub''s developer surface includes authentication, engineering blog, documentation, API reference, and 7 more developer resources.'
 plans:
-- name: Parsehub Plans Pricing
+- name: ParseHub Plans Pricing
   plan_count: 3
   slug: parsehub-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 5
-  name: Parsehub Rate Limits
+  name: ParseHub Rate Limits
   slug: parsehub-rate-limits
 rules:
 - authorship: generated
@@ -170,7 +174,24 @@ rules:
   slug: parsehub-rules
 score:
   band: emerging
-  composite: 22.7
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.35
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.5
@@ -180,13 +201,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 42.2
+    contract_quality: 46.0
     developer_ergonomics: 21.4
     discoverability: 48.2
-    operational_transparency: 7.9
-  previous_composite: 22.7
+    operational_transparency: 7.1
+  previous_composite: 22.3
   provenance:
     agentic_access: derived
     contracts:
@@ -199,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -209,11 +230,11 @@ score:
 screenshot: https://apis.io/screenshots/parsehub/parsehub-2026-06-20T191423.png
 security:
 - kind: authentication
-  name: Parsehub Authentication
+  name: ParseHub Authentication
   slug: parsehub-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Parsehub Domain Security
+  name: ParseHub Domain Security
   slug: parsehub-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: parsehub

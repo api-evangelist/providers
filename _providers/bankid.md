@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: BankID Relying Party API for authentication and signing
@@ -80,7 +84,7 @@ apis:
   description: The Sign API from BankID — 1 operation(s) for sign.
   name: BankID Sign API
   slug: bankid-sign-api
-artifact_total: 18
+artifact_total: 25
 common:
 - group: design
   href: https://artifacts.apis.io/bankid/rules/bankid-rules.yml
@@ -208,6 +212,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.bankid.com/juridik/integritetspolicy-finansiell-id-teknik
+- group: commercial
+  href: https://artifacts.apis.io/bankid/terms/bankid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bankid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bankid/privacy/bankid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bankid-privacy-policy.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -224,9 +238,18 @@ json_schemas:
 - name: auth_request
   property_count: 9
   slug: bankid-auth-request
+- name: collect_request
+  property_count: 1
+  slug: bankid-collect-request
 - name: collect_response
   property_count: 4
   slug: bankid-collect-response
+- name: empty_response
+  property_count: 0
+  slug: bankid-empty-response
+- name: limited_response
+  property_count: 1
+  slug: bankid-limited-response
 - name: otherPayment_request
   property_count: 11
   slug: bankid-other-payment-request
@@ -236,6 +259,18 @@ json_schemas:
 - name: payment_request
   property_count: 11
   slug: bankid-payment-request
+- name: phoneAuth_request
+  property_count: 6
+  slug: bankid-phone-auth-request
+- name: phonePaymentBulk_request
+  property_count: 6
+  slug: bankid-phone-payment-bulk-request
+- name: phonePayment_request
+  property_count: 8
+  slug: bankid-phone-payment-request
+- name: phoneSign_request
+  property_count: 6
+  slug: bankid-phone-sign-request
 - name: sign_request
   property_count: 9
   slug: bankid-sign-request
@@ -249,14 +284,14 @@ modified: '2026-10-15'
 name: BankID
 nav: Providers
 network: true
-overview: 'BankID publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Cancel API, Collect API, and 6 more. Tagged areas include Company, Authentication, eIDAS, Digital Identity, and Sweden.
+overview: 'BankID publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Auth API, Cancel API, Collect API, and 6 more. Tagged areas include Company, Authentication, eIDAS, Digital Identity, and Sweden.
 
 
   The BankID catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BankID''s developer surface includes getting-started guide, API reference, documentation, and 24 more developer resources.'
-random_paper: 17
+  BankID''s developer surface includes getting-started guide, API reference, documentation, and 26 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -271,23 +306,40 @@ rules:
     warn: 1
   slug: bankid-rules
 score:
-  band: thin
-  composite: 34.6
+  band: developing
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.33
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 61.1
-    developer_ergonomics: 26.2
-    discoverability: 73.2
-    operational_transparency: 21.1
+    contract_quality: 66.5
+    developer_ergonomics: 45.2
+    discoverability: 83.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -296,7 +348,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 42.4
+  previous_composite: 45.3
   provenance:
     conformance: derived
     contracts:
@@ -310,17 +362,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/bankid/bankid-2026-11-03T121536.png
 security:
 - kind: domain-security
-  name: Bankid Domain Security
+  name: BankID Domain Security
   slug: bankid-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: bankid

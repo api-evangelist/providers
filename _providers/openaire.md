@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.6
-  scored_at: '2026-11-06'
+  score: 14.3
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: https://aai.openaire.eu
@@ -155,6 +159,26 @@ common:
   title: ''
   type: SignUp
   url: https://www.openaire.eu/become-a-member
+- group: commercial
+  href: https://artifacts.apis.io/openaire/terms/openaire-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openaire-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openaire/privacy/openaire-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openaire-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/openaire/eligibility/openaire-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openaire-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/openaire/data-license/openaire-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openaire-data-license.yml
 coverage:
   checked: '2026-10-14'
   detail: Documentation pages exist (e.g., https://graph.openaire.eu/docs/) but no machine‑readable OpenAPI/AsyncAPI/GraphQL contract was found.
@@ -188,8 +212,8 @@ overview: 'OpenAIRE is listed with 4 APIs on the [APIs.io](https://apis.io/) net
   The OpenAIRE catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenAIRE''s developer surface includes changelog, documentation, support, engineering blog, signup flow, and 16 more developer resources.'
-random_paper: 11
+  OpenAIRE''s developer surface includes changelog, documentation, support, engineering blog, signup flow, and 20 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -204,29 +228,40 @@ rules:
     warn: 1
   slug: openaire-rules
 score:
-  band: emerging
-  composite: 23.3
+  band: thin
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 32.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.33
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 20.2
-    developer_ergonomics: 20.2
-    discoverability: 68.8
-    operational_transparency: 10.5
+    contract_quality: 23.5
+    developer_ergonomics: 33.3
+    discoverability: 69.6
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 31.4
+  previous_composite: 32.3
   provenance:
     conformance: derived
     contracts:
@@ -240,10 +275,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -251,7 +286,7 @@ score:
 screenshot: https://apis.io/screenshots/openaire/openaire-2026-11-03T140631.png
 security:
 - kind: domain-security
-  name: Openaire Domain Security
+  name: OpenAIRE Domain Security
   slug: openaire-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: openaire

@@ -18,38 +18,42 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: verified
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 67.7
-  scored_at: '2026-11-06'
+  score: 60.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 15
   human_in_the_loop: 0
   name: Perplexity Agentic Access
-  operation_count: 9
+  operation_count: 34
   slug: perplexity-agentic-access
-  summary_line: 9 operations · 5 acting
+  summary_line: 34 operations · 15 acting
 api_count: 2
 apis:
 - description: What do you want to know?
@@ -71,61 +75,184 @@ apis:
   baseurl_source: declared
   description: The Agent API from Perplexity — 1 operation(s) for agent.
   name: Perplexity Agent API
+  phrasing_intents:
+  - id: createAgent
+    intent: Generate an agent response with web search and reasoning
+    question: How do I get an AI agent to answer a question with web search and reasoning?
+  - id: retrieveAgent
+    intent: Retrieve an agent response
+    question: How do I fetch an agent response I generated earlier?
+  - id: listAgentFiles
+    intent: List files an agent response produced
+    question: Which files did an agent response deliver to the sandbox?
+  - id: downloadAgentFile
+    intent: Download a file an agent response delivered
+    question: How do I download the raw bytes of a file an agent response delivered?
+  - id: cancelAgentResponse
+    intent: Cancel an agent response
+    question: How do I cancel an agent response that is still running?
+  phrasing_ops: 5
   slug: perplexity-agent-api
 - baseURL: https://api.perplexity.ai
   baseurl_source: declared
   description: The Async API from Perplexity — 2 operation(s) for async.
   name: Perplexity Async API
+  phrasing_intents:
+  - id: get_async_chat_completion_response_async_chat_completions__api_request__get
+    intent: Get an async chat completion response
+    question: How do I fetch the answer to a chat completion I submitted earlier?
+  - id: list_async_chat_completions_async_chat_completions_get
+    intent: List my async chat completion requests
+    question: Which asynchronous chat completion requests have I submitted?
+  - id: create_async_chat_completions_async_chat_completions_post
+    intent: Submit an async chat completion request
+    question: How do I send a long-running chat completion request without waiting?
+  phrasing_ops: 3
   slug: perplexity-async-api
 - baseURL: https://api.perplexity.ai
   baseurl_source: declared
   description: The Contextualizedembeddings API from Perplexity — 1 operation(s) for contextualizedembeddings.
   name: Perplexity Contextualizedembeddings API
+  phrasing_intents:
+  - id: contextualized_embeddings_v1_contextualizedembeddings_post
+    intent: Generate contextualized embeddings for chunks
+    question: How do I get contextualized embeddings for chunks of a document?
+  phrasing_ops: 1
   slug: perplexity-contextualizedembeddings-api
 - baseURL: https://api.perplexity.ai
   baseurl_source: declared
   description: The Embeddings API from Perplexity — 1 operation(s) for embeddings.
   name: Perplexity Embeddings API
+  phrasing_intents:
+  - id: embeddings_v1_embeddings_post
+    intent: Generate vector embeddings for text
+    question: How do I turn a batch of search phrases into vectors for semantic similarity?
+  phrasing_ops: 1
   slug: perplexity-embeddings-api
 - baseURL: https://api.perplexity.ai
   baseurl_source: declared
   description: The Models API from Perplexity — 1 operation(s) for models.
   name: Perplexity Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List models available for the Agent API
+    question: Which models can I use with the Agent API?
+  phrasing_ops: 1
   slug: perplexity-models-api
 - baseURL: https://api.perplexity.ai
   baseurl_source: declared
   description: The Search API from Perplexity — 1 operation(s) for search.
   name: Perplexity Search API
+  phrasing_intents:
+  - id: search_search_post
+    intent: Search the web for answers
+    question: How do I search the web for a question and get page content?
+  phrasing_ops: 1
   slug: perplexity-search-api
 - baseURL: https://api.perplexity.ai
   baseurl_source: declared
   description: The Decisions API from Perplexity — 1 operation(s) for decisions. Ask yes/no, multiple-choice, and rating questions about your content and get probabilities back (gateway preview).
   name: Perplexity Decisions API
+  phrasing_intents:
+  - id: decisions_v1_decisions_post
+    intent: Answer named questions over state
+    question: How do I get answers to several named questions over the same content?
+  - id: postV1Decisions
+    intent: Answer a batch of questions against content
+    question: Can I get answers to several questions about my content in one call?
+  phrasing_ops: 2
   slug: perplexity-decisions-api
 - baseURL: https://api.perplexity.ai
   baseurl_source: declared
   description: The Sonar API from Perplexity — 1 operation(s) for sonar.
   name: Perplexity Sonar API
+  phrasing_intents:
+  - id: chat_completions_chat_completions_post
+    intent: Generate a chat completion with web search
+    question: How do I get a chat response that pulls in live web search results?
+  phrasing_ops: 1
   slug: perplexity-sonar-api
 - baseURL: https://api.perplexity.ai
   baseurl_source: declared
   description: The Admin API from Perplexity — 1 operation(s) for admin.
   name: Perplexity Admin API
+  phrasing_intents:
+  - id: list_admin_audit_events_v1_admin_audit_events_get
+    intent: List admin audit events
+    question: Who changed roles in our organization recently?
+  phrasing_ops: 1
   slug: perplexity-admin-api
 - baseURL: https://api.perplexity.ai
   baseurl_source: declared
   description: The Analytics API from Perplexity — 2 operation(s) for analytics.
   name: Perplexity Analytics API
+  phrasing_intents:
+  - id: getComputerUsageAnalytics
+    intent: Get organization usage analytics over time
+    question: How much has my organization used Perplexity in total over a period?
+  - id: getComputerUsageAnalyticsV2
+    intent: Break down organization usage per member
+    question: Which members used the most credits last month?
+  phrasing_ops: 2
   slug: perplexity-analytics-api
 - baseURL: https://api.perplexity.ai
   baseurl_source: declared
   description: The Batches API from Perplexity — 6 operation(s) for batches.
   name: Perplexity Batches API
+  phrasing_intents:
+  - id: createBatch
+    intent: Create a batch job from an uploaded file
+    question: How do I run many requests against an endpoint in one batch?
+  - id: listBatches
+    intent: List my organization's batch jobs
+    question: Which batch jobs has my organization run, newest first?
+  - id: getBatch
+    intent: Retrieve a batch job
+    question: What is the status of a batch I created?
+  - id: cancelBatch
+    intent: Cancel a batch job
+    question: Can I stop a batch that is still running?
+  - id: listFiles
+    intent: List my organization's files
+    question: Which files has my organization uploaded or had batches write?
+  - id: createFile
+    intent: Upload a JSONL file for batch input
+    question: How do I upload a JSONL file to use as batch input?
+  - id: getFile
+    intent: Retrieve a file
+    question: What details are stored for a file I uploaded?
+  - id: deleteFile
+    intent: Delete a file
+    question: Can I delete a batch input file after creating batches from it?
+  phrasing_ops: 9
   slug: perplexity-batches-api
 - baseURL: https://api.perplexity.ai
   baseurl_source: declared
   description: The Skills API from Perplexity — 4 operation(s) for skills.
   name: Perplexity Skills API
+  phrasing_intents:
+  - id: listSkills
+    intent: List my AI skills
+    question: Which AI skills are in my project?
+  - id: createSkill
+    intent: Upload a skill zip bundle
+    question: How do I upload a new skill from a zip file?
+  - id: getSkill
+    intent: Get a skill
+    question: What is the current revision of a skill?
+  - id: updateSkill
+    intent: Add a revision to a skill
+    question: How do I upload a new revision of an existing skill?
+  - id: deleteSkill
+    intent: Delete a skill
+    question: How do I delete a skill?
+  - id: listSkillRevisions
+    intent: List a skill's revisions
+    question: What revisions exist for a skill?
+  - id: downloadSkill
+    intent: Download a skill bundle
+    question: How do I download a skill as a zip file?
+  phrasing_ops: 7
   slug: perplexity-skills-api
 artifact_total: 170
 asyncapis:
@@ -466,6 +593,31 @@ common:
   title: ''
   type: X
   url: https://x.com/perplexity_ai
+- group: commercial
+  href: https://artifacts.apis.io/perplexity/terms/perplexity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/perplexity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/perplexity/privacy/perplexity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/perplexity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/perplexity/eligibility/perplexity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/perplexity-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/perplexity/ai-preferences/perplexity-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/perplexity-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/perplexity/data-license/perplexity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/perplexity-data-license.yml
 created: '2025-02-21'
 description: Perplexity AI is an answer engine that delivers accurate answers to complex questions using large language models with real-time web search capabilities.
 examples:
@@ -839,18 +991,18 @@ modified: '2026-09-16'
 name: Perplexity
 nav: Providers
 network: true
-overview: 'Perplexity publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Async Chat Completions API, Responses API, Agent API, and 14 more. Tagged areas include Artificial Intelligence, LLM, Search, Agents, and Embeddings.
+overview: 'Perplexity publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Async Chat Completions API, Responses API, Agent API, and 14 more. Tagged areas include Artificial Intelligence, LLM, Search, Agents, and Embeddings.
 
 
   The Perplexity catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  Perplexity''s developer surface includes changelog, authentication, getting-started guide, API reference, pricing, engineering blog, signup flow, and 59 more developer resources.'
+  Perplexity''s developer surface includes changelog, authentication, getting-started guide, API reference, pricing, engineering blog, signup flow, and 64 more developer resources.'
 plans:
 - name: Perplexity Plans Pricing
   plan_count: 15
   slug: perplexity-plans-pricing
-random_paper: 6
+random_paper: 18
 rate_limits:
 - limit_count: 26
   name: Perplexity Rate Limits
@@ -881,22 +1033,39 @@ rules:
   slug: perplexity-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 65.7
+  composite: 63.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.86
+      facet: regulatory
+      mean: 17.9
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.22
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 58.5
     catalog_earned_first_party: 24.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 13.6
-    contract_quality: 60.3
+    contract_quality: 61.5
     developer_ergonomics: 65.5
     discoverability: 58.3
-    operational_transparency: 78.9
+    operational_transparency: 81.0
   previous_composite: 63.2
   provenance:
     agentic_access: derived
@@ -912,12 +1081,12 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/perplexity/perplexity-2026-06-20T191624.png
 security:
 - kind: authentication

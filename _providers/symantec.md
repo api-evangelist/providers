@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Enterprise
   onboarding: unknown
   pricing: enterprise
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -21,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -82,7 +87,7 @@ apis:
   description: SEPM group management
   name: Symantec Groups API
   slug: symantec-groups-api
-artifact_total: 27
+artifact_total: 35
 collections:
 - collection_type: open
   name: Symantec Endpoint Protection Manager Administrators API
@@ -103,6 +108,68 @@ collections:
   name: Symantec Endpoint Protection Manager API
   slug: open-symantec-sepm-api
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.broadcom.com/products/mainframe/security
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.broadcom.com/products/cybersecurity/endpoint/management/it-management-suite
+- group: design
+  href: https://artifacts.apis.io/symantec/rules/symantec-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/symantec-rules.yml
+- group: design
+  href: https://artifacts.apis.io/symantec/rules/symantec-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/symantec-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/symantec/json-ld/symantec-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/symantec-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/symantec/vocabulary/symantec-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/symantec-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/symantec/data-model/symantec-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/symantec-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/symantec/errors/symantec-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/symantec-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/symantec/conformance/symantec-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/symantec-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/symantec/llms/symantec-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/symantec-llms.txt
+- group: other
+  href: https://artifacts.apis.io/symantec/hosts/symantec-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/symantec-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/symantec/vendors/symantec-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/symantec-vendors.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.broadcom.com/
 - group: commercial
   href: https://artifacts.apis.io/symantec/plans/symantec-plans-pricing.yml
   title: ''
@@ -185,10 +252,6 @@ common:
   title: ''
   type: StatusPage
   url: https://status.broadcom.com/services/symantec-endpoint-security-enterprise/
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.broadcom.com/blog/category/cybersecurity
 - group: docs
   title: ''
   type: TechDocs
@@ -228,9 +291,33 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/symantec.png
 json_schemas:
+- name: AdminListResponse
+  property_count: 1
+  slug: symantec-admin-list-response
+- name: ApiVersion
+  property_count: 2
+  slug: symantec-api-version
+- name: AuthRequest
+  property_count: 3
+  slug: symantec-auth-request
+- name: AuthResponse
+  property_count: 3
+  slug: symantec-auth-response
+- name: ComputerListResponse
+  property_count: 6
+  slug: symantec-computer-list-response
 - name: Symantec SEPM Computer
   property_count: 13
   slug: symantec-computer
+- name: CreateGroupRequest
+  property_count: 2
+  slug: symantec-create-group-request
+- name: GroupListResponse
+  property_count: 1
+  slug: symantec-group-list-response
+- name: Group
+  property_count: 6
+  slug: symantec-group
 json_structures:
 - name: Symantec Computer Structure
   property_count: 0
@@ -245,13 +332,13 @@ modified: '2026-08-21'
 name: Symantec
 nav: Providers
 network: true
-overview: 'Symantec publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Administrators API, API Version API, Authentication API, and 5 more. Tagged areas include Broadcom, Cybersecurity, DLP, Endpoint Detection and Response, and Endpoint Security.
+overview: 'Symantec publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Administrators API, API Version API, Authentication API, and 5 more. Tagged areas include Broadcom, Cybersecurity, DLP, Endpoint Detection and Response, and Endpoint Security.
 
 
   The Symantec catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Symantec''s developer surface includes authentication, documentation, support, GitHub presence, engineering blog, and 20 more developer resources.'
+  Symantec''s developer surface includes authentication, documentation, support, GitHub presence, and 33 more developer resources.'
 plans:
 - name: Symantec Plans Pricing
   plan_count: 1
@@ -272,9 +359,9 @@ press:
 - date: ''
   title: Cyber Security - Symantec Enterprise Cloud
   url: https://jp.broadcom.com/products/cybersecurity?ver=1.11.4
-random_paper: 4
+random_paper: 10
 rate_limits:
-- limit_count: 2
+- limit_count: 11
   name: Symantec Rate Limits
   slug: symantec-rate-limits
 rules:
@@ -302,40 +389,59 @@ rules:
     warn: 6
   slug: symantec-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.24
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 48.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 66.5
+    artifact_dirs: 32
+    catalog_earned: 68.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.5
   facets:
-    access_clarity: 32.9
-    contract_governance: 13.6
-    contract_quality: 54.1
-    developer_ergonomics: 33.3
-    discoverability: 64.3
-    operational_transparency: 26.3
-  previous_composite: 39.0
+    access_clarity: 31.9
+    contract_governance: 22.0
+    contract_quality: 67.6
+    developer_ergonomics: 42.9
+    discoverability: 66.1
+    operational_transparency: 57.1
+  previous_composite: 41.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -344,7 +450,7 @@ security:
 - kind: authentication
   name: Symantec Authentication
   slug: symantec-authentication
-  summary_line: http · 1 scheme
+  summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
   name: Symantec Domain Security
   slug: symantec-domain-security

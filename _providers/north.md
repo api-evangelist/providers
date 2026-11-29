@@ -24,7 +24,7 @@ name: North
 nav: Providers
 network: true
 overview: North is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Wearables, Hardware, Smart Glasses, and Gesture Control.
-random_paper: 3
+random_paper: 9
 screenshot: https://apis.io/screenshots/north/north-2026-08-07T185524.png
 slug: north
 tags:

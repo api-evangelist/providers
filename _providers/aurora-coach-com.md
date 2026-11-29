@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API documentation is provided but no machine-readable contract was found.
@@ -102,6 +106,31 @@ common:
   title: ''
   type: Blog
   url: https://aurora-coach.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/aurora-coach-com/terms/aurora-coach-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aurora-coach-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aurora-coach-com/privacy/aurora-coach-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aurora-coach-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aurora-coach-com/eligibility/aurora-coach-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aurora-coach-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aurora-coach-com/ai-preferences/aurora-coach-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aurora-coach-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aurora-coach-com/data-license/aurora-coach-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aurora-coach-com-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI/AsyncAPI/GraphQL spec is available.
@@ -121,27 +150,44 @@ network: true
 overview: 'Aurora Coach is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Software, Artificial Intelligence, Continuous Improvement, Team Performance, and Coaching.
 
 
-  Aurora Coach''s developer surface includes documentation, getting-started guide, engineering blog, and 10 more developer resources.'
+  Aurora Coach''s developer surface includes documentation, getting-started guide, engineering blog, and 15 more developer resources.'
 random_paper: 9
 score:
   band: emerging
-  composite: 13.7
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 22.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.2
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 19.4
+    developer_ergonomics: 23.8
+    discoverability: 75.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 23.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -154,17 +200,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Aurora Coach Com Domain Security
+  name: Aurora Coach Domain Security
   slug: aurora-coach-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: aurora-coach-com

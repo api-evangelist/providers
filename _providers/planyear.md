@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: PlanYear developer portal providing API information, but the API reference is gated.
@@ -102,6 +106,31 @@ common:
   title: ''
   type: Support
   url: https://planyear.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/planyear/terms/planyear-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/planyear-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/planyear/privacy/planyear-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/planyear-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/planyear/eligibility/planyear-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/planyear-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/planyear/ai-preferences/planyear-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/planyear-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/planyear/data-license/planyear-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/planyear-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Access to the API reference is blocked by a 403 partner portal login at https://portal.planyear.com/mcp.
@@ -121,42 +150,53 @@ network: true
 overview: 'PlanYear is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Benefits, Insurance, Platform, and Consulting.
 
 
-  PlanYear''s developer surface includes support and 11 more developer resources.'
-random_paper: 20
+  PlanYear''s developer surface includes support and 16 more developer resources.'
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Planyear Rate Limits
+  name: PlanYear Rate Limits
   slug: planyear-rate-limits
 scopes:
-- name: Planyear Scopes
+- name: PlanYear Scopes
   scope_count: 0
   slug: planyear-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 14.8
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.93
+      facet: regulatory
+      mean: 16.6
+      score: 29.5
+      weight: 0.15
+    base: 19.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.58
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 13.6
+    developer_ergonomics: 20.7
     discoverability: 57.1
-    operational_transparency: 5.3
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 19.6
+  previous_composite: 21.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -170,9 +210,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 26.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -181,11 +221,11 @@ score:
 screenshot: https://apis.io/screenshots/planyear/planyear-2026-11-03T141303.png
 security:
 - kind: authentication
-  name: Planyear Authentication
+  name: PlanYear Authentication
   slug: planyear-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Planyear Domain Security
+  name: PlanYear Domain Security
   slug: planyear-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: planyear

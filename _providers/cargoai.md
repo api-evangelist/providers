@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: A hosted Model Context Protocol server that wraps the CargoCONNECT endpoints as tools for AI assistants - track a shipment by AWB, search flight rates, look up airline contacts and ground handling age
@@ -176,14 +180,14 @@ modified: '2026-07-30'
 name: CargoAi
 nav: Providers
 network: true
-overview: 'CargoAi publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, Book API, Bookings API, and 6 more. Tagged areas include Logistics, Supply Chain, Singapore, Air Cargo, and Freight Forwarding.
+overview: 'CargoAi publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including AI API, Book API, Bookings API, and 6 more. Tagged areas include Logistics, Supply Chain, Singapore, Air Cargo, and Freight Forwarding.
 
 
   The CargoAi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   CargoAi''s developer surface includes documentation, API reference, changelog, engineering blog, developer portal, signup flow, and 8 more developer resources.'
-random_paper: 6
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -199,22 +203,39 @@ rules:
   slug: cargoai-rules
 score:
   band: emerging
-  composite: 18.3
+  composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.82
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 15.3
+    contract_quality: 17.2
     developer_ergonomics: 28.6
     discoverability: 76.7
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -222,7 +243,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 16.0
+  previous_composite: 18.8
   provenance:
     contracts:
       callable: 100.0
@@ -236,8 +257,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

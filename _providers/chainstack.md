@@ -16,21 +16,25 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,18 +42,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 459
+- acting_count: 463
   human_in_the_loop: 0
   name: Chainstack Agentic Access
-  operation_count: 757
+  operation_count: 758
   slug: chainstack-agentic-access
-  summary_line: 757 operations · 459 acting
-api_count: 26
+  summary_line: 758 operations · 463 acting
+api_count: 25
 apis:
 - baseURL: https://api.chainstack.com
   baseurl_source: spec
@@ -63,74 +68,19 @@ apis:
   slug: chainstack-account-info-api
 - baseURL_template: https://{node_id}.p2pify.com/{api_key}
   baseurl_source: spec_template
-  description: The Accounts Info API from Chainstack — 6 operation(s) for accounts info.
-  name: Chainstack Accounts Info API
-  slug: chainstack-accounts-info-api
-- baseURL_template: https://{node_id}.p2pify.com/{api_key}
-  baseurl_source: spec_template
-  description: The Blocks Info API from Chainstack — 13 operation(s) for blocks info.
-  name: Chainstack Blocks Info API
-  slug: chainstack-blocks-info-api
-- baseURL_template: https://{node_id}.p2pify.com/{api_key}
-  baseurl_source: spec_template
-  description: The Chain Info API from Chainstack — 5 operation(s) for chain info.
-  name: Chainstack Chain Info API
-  slug: chainstack-chain-info-api
-- baseURL_template: https://{node_id}.p2pify.com/{api_key}
-  baseurl_source: spec_template
-  description: The Client Info API from Chainstack — 5 operation(s) for client info.
-  name: Chainstack Client Info API
-  slug: chainstack-client-info-api
-- baseURL_template: https://{node_id}.p2pify.com/{api_key}
-  baseurl_source: spec_template
   description: The Configuration Info API from Chainstack — 5 operation(s) for configuration info.
   name: Chainstack Configuration Info API
   slug: chainstack-configuration-info-api
 - baseURL_template: https://{node_id}.p2pify.com/{api_key}
   baseurl_source: spec_template
-  description: The Debug And Trace API from Chainstack — 37 operation(s) for debug and trace.
-  name: Chainstack Debug And Trace API
-  slug: chainstack-debug-and-trace-api
-- baseURL_template: https://{node_id}.p2pify.com/{api_key}
-  baseurl_source: spec_template
   description: The Debug API from Chainstack — 3 operation(s) for debug.
   name: Chainstack Debug API
   slug: chainstack-debug-api
-- baseURL: https://api.chainstack.com
-  baseurl_source: spec
-  description: The Deployment Options API from Chainstack — 1 operation(s) for deployment options.
-  name: Chainstack Deployment Options API
-  slug: chainstack-deployment-options-api
 - baseURL_template: https://{node_id}.p2pify.com/{api_key}
   baseurl_source: spec_template
   description: The Events API from Chainstack — 1 operation(s) for events.
   name: Chainstack Events API
   slug: chainstack-events-api
-- baseURL_template: https://{node_id}.p2pify.com/{api_key}
-  baseurl_source: spec_template
-  description: The Execute Transactions API from Chainstack — 6 operation(s) for execute transactions.
-  name: Chainstack Execute Transactions API
-  slug: chainstack-execute-transactions-api
-- baseURL_template: https://{node_id}.p2pify.com/{api_key}
-  baseurl_source: spec_template
-  description: The Filter Handling API from Chainstack — 5 operation(s) for filter handling.
-  name: Chainstack Filter Handling API
-  slug: chainstack-filter-handling-api
-- baseURL_template: https://{node_id}.p2pify.com/{api_key}
-  baseurl_source: spec_template
-  description: The Gas Data API from Chainstack — 5 operation(s) for gas data.
-  name: Chainstack Gas Data API
-  slug: chainstack-gas-data-api
-- baseURL_template: https://{node_id}.p2pify.com/{api_key}
-  baseurl_source: spec_template
-  description: The General API from Chainstack — 520 operation(s) for general.
-  name: Chainstack General API
-  slug: chainstack-general-api
-- baseURL_template: https://{node_id}.p2pify.com/{api_key}
-  baseurl_source: spec_template
-  description: The Logs And Events API from Chainstack — 3 operation(s) for logs and events.
-  name: Chainstack Logs And Events API
-  slug: chainstack-logs-and-events-api
 - baseURL: https://api.chainstack.com
   baseurl_source: spec
   description: The Network API from Chainstack — 2 operation(s) for network.
@@ -143,11 +93,6 @@ apis:
   slug: chainstack-node-api
 - baseURL: https://api.chainstack.com
   baseurl_source: spec
-  description: The Node V2 API from Chainstack — 2 operation(s) for node v2.
-  name: Chainstack Node V2 API
-  slug: chainstack-node-v2-api
-- baseURL: https://api.chainstack.com
-  baseurl_source: spec
   description: The Organization API from Chainstack — 1 operation(s) for organization.
   name: Chainstack Organization API
   slug: chainstack-organization-api
@@ -156,11 +101,6 @@ apis:
   description: The Project API from Chainstack — 3 operation(s) for project.
   name: Chainstack Project API
   slug: chainstack-project-api
-- baseURL: https://api.chainstack.com
-  baseurl_source: spec
-  description: The Project V2 API from Chainstack — 2 operation(s) for project v2.
-  name: Chainstack Project V2 API
-  slug: chainstack-project-v2-api
 - baseURL_template: https://{node_id}.p2pify.com/{api_key}
   baseurl_source: spec_template
   description: The State API from Chainstack — 10 operation(s) for state.
@@ -171,11 +111,6 @@ apis:
   description: The Tempo Specific API from Chainstack — 2 operation(s) for tempo specific.
   name: Chainstack Tempo Specific API
   slug: chainstack-tempo-specific-api
-- baseURL_template: https://{node_id}.p2pify.com/{api_key}
-  baseurl_source: spec_template
-  description: The Transaction Info API from Chainstack — 14 operation(s) for transaction info.
-  name: Chainstack Transaction Info API
-  slug: chainstack-transaction-info-api
 - baseURL_template: https://{node_id}.p2pify.com/{api_key}
   baseurl_source: spec_template
   description: The Txpool API from Chainstack — 2 operation(s) for txpool.
@@ -491,7 +426,62 @@ apis:
   description: The Marketplace API from Chainstack — 1 operation(s) for marketplace.
   name: Chainstack Marketplace API
   slug: chainstack-marketplace-api
-artifact_total: 192
+- baseURL: https://api.chainstack.com
+  baseurl_source: declared
+  description: The Accounts Info API from Chainstack — 6 operation(s) for accounts info.
+  name: Chainstack Accounts Info API
+  slug: chainstack-accounts-info-api
+- baseURL: https://api.chainstack.com
+  baseurl_source: declared
+  description: The Blocks Info API from Chainstack — 13 operation(s) for blocks info.
+  name: Chainstack Blocks Info API
+  slug: chainstack-blocks-info-api
+- baseURL: https://api.chainstack.com
+  baseurl_source: declared
+  description: The Chain Info API from Chainstack — 5 operation(s) for chain info.
+  name: Chainstack Chain Info API
+  slug: chainstack-chain-info-api
+- baseURL: https://api.chainstack.com
+  baseurl_source: declared
+  description: The Client Info API from Chainstack — 5 operation(s) for client info.
+  name: Chainstack Client Info API
+  slug: chainstack-client-info-api
+- baseURL: https://api.chainstack.com
+  baseurl_source: declared
+  description: The Debug And Trace API from Chainstack — 37 operation(s) for debug and trace.
+  name: Chainstack Debug And Trace API
+  slug: chainstack-debug-and-trace-api
+- baseURL: https://api.chainstack.com
+  baseurl_source: declared
+  description: The Execute Transactions API from Chainstack — 6 operation(s) for execute transactions.
+  name: Chainstack Execute Transactions API
+  slug: chainstack-execute-transactions-api
+- baseURL: https://api.chainstack.com
+  baseurl_source: declared
+  description: The Filter Handling API from Chainstack — 5 operation(s) for filter handling.
+  name: Chainstack Filter Handling API
+  slug: chainstack-filter-handling-api
+- baseURL: https://api.chainstack.com
+  baseurl_source: declared
+  description: The Gas Data API from Chainstack — 5 operation(s) for gas data.
+  name: Chainstack Gas Data API
+  slug: chainstack-gas-data-api
+- baseURL: https://api.chainstack.com
+  baseurl_source: declared
+  description: The General API from Chainstack — 520 operation(s) for general.
+  name: Chainstack General API
+  slug: chainstack-general-api
+- baseURL: https://api.chainstack.com
+  baseurl_source: declared
+  description: The Logs And Events API from Chainstack — 3 operation(s) for logs and events.
+  name: Chainstack Logs And Events API
+  slug: chainstack-logs-and-events-api
+- baseURL: https://api.chainstack.com
+  baseurl_source: declared
+  description: The Transaction Info API from Chainstack — 14 operation(s) for transaction info.
+  name: Chainstack Transaction Info API
+  slug: chainstack-transaction-info-api
+artifact_total: 189
 asyncapis:
 - description: AsyncAPI 2.6 specification for Chainstack's JSON-RPC WebSocket (WSS) subscription APIs. Chainstack-managed nodes expose a persistent WebSocket endpoint per node that accepts JSON-RPC 2.0 messages. Cli
   name: Chainstack RPC WebSocket APIs
@@ -989,11 +979,11 @@ jsonld:
   property_count: 8
   slug: chainstack-context
 layout: provider
-modified: 2026-05-29 00:00:00+00:00
+modified: '2026-05-29'
 name: Chainstack
 nav: Providers
 network: true
-overview: 'Chainstack publishes 88 API contracts indexed on the [APIs.io](https://apis.io/) network, including Faucet API, Account Info API, Accounts Info API, and 85 more. Tagged areas include Blockchain, Multi-Chain, RPC, Node Infrastructure, and Web3.
+overview: 'Chainstack publishes 25 API contracts, indexed on the [APIs.io](https://apis.io/) network as 85 APIs, including Faucet API, Account Info API, Configuration Info API, and 82 more. Tagged areas include Blockchain, Multi-Chain, RPC, Node Infrastructure, and Web3.
 
 
   The Chainstack catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -1007,7 +997,7 @@ plans:
 - name: Chainstack Price Estimates
   plan_count: 0
   slug: chainstack-price-estimates
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 10
   name: Chainstack Rate Limits
@@ -1050,9 +1040,26 @@ rules:
   slug: chainstack-rules
 score:
   band: strong
-  composite: 57.6
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.0
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 73.0
     catalog_earned_first_party: 12.0
     catalog_gap: 42.0
@@ -1060,28 +1067,34 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 57.4
     contract_governance: 27.3
     contract_quality: 60.6
     developer_ergonomics: 56.0
-    discoverability: 57.1
-    operational_transparency: 50.0
-  previous_composite: 57.6
+    discoverability: 64.3
+    operational_transparency: 45.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 98
+      total: 95
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

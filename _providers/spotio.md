@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 153
+- acting_count: 150
   human_in_the_loop: 3
-  name: Spotio Agentic Access
+  name: SPOTIO Agentic Access
   operation_count: 295
   slug: spotio-agentic-access
-  summary_line: 295 operations · 153 acting · 3 human-in-the-loop
+  summary_line: 295 operations · 150 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.spotio2.com
@@ -561,13 +565,38 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://spotio.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/spotio/terms/spotio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spotio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spotio/privacy/spotio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spotio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spotio/compliance/spotio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spotio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/spotio/eligibility/spotio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spotio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/spotio/data-license/spotio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spotio-data-license.yml
 created: '2026-07-04'
 description: 'SPOTIO is a field sales engagement and territory management platform for outside sales teams - lead and prospect tracking, activity logging, territory mapping and assignment, route optimization, appointment setting, and pipeline visibility, delivered through a mobile-first field app and a web console. Behind that product is a substantial and genuinely public API: SPOTIO 2.0 is an OpenAPI 3.0.1 contract of 238 paths and 295 operations across 39 capabilities, published from SPOTIO''s own Stoplight project at developer.spotio2.com and exportable without authentication. Authentication is a bearer JWT minted from a clientId/secret pair; collections page on a scrollId cursor; and SPOTIO''s data model is polymorphic - there is no fixed Lead entity, only a tenant-defined DataObject whose types, stages and fields are read from a Workflow before anything can be written. SPOTIO also operates a first-party remote MCP server at app.spotio2.com/mcp, authenticated with a SPOTIO-MCP-KEY that
   the API itself mints, plus a signed outbound webhook system covering ten lead, activity and appointment events. It publishes no SDK in any language, no idempotency contract, no rate limits and no security.txt.'
 finops:
 - has_sources: true
   method: derived
-  name: Spotio Finops
+  name: SPOTIO Finops
   primary_unit: ''
   service_category: ''
   slug: spotio-finops
@@ -582,21 +611,21 @@ modified: '2026-08-13'
 name: SPOTIO
 nav: Providers
 network: true
-overview: 'SPOTIO publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities V2 API, Appointments V2 API, Autoplays API, and 36 more. Tagged areas include Field Sales, Sales Engagement, Territory Management, CRM, and Lead Tracking.
+overview: 'SPOTIO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Activities V2 API, Appointments V2 API, Autoplays API, and 36 more. Tagged areas include Field Sales, Sales Engagement, Territory Management, CRM, and Lead Tracking.
 
 
   The SPOTIO catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SPOTIO''s developer surface includes authentication, documentation, changelog, sandbox, API reference, getting-started guide, support, and 35 more developer resources.'
+  SPOTIO''s developer surface includes authentication, documentation, changelog, sandbox, API reference, getting-started guide, support, and 40 more developer resources.'
 plans:
-- name: Spotio Plans Pricing
+- name: SPOTIO Plans Pricing
   plan_count: 3
   slug: spotio-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Spotio Rate Limits
+  name: SPOTIO Rate Limits
   slug: spotio-rate-limits
 rules:
 - authorship: generated
@@ -613,23 +642,40 @@ rules:
   slug: spotio-rules
 score:
   band: exemplar
-  composite: 71.6
+  composite: 70.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.96
+      facet: upsert
+      mean: 7.06
+      score: 66.7
+      weight: 0.1
+    base: 63.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.41
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 31.8
     contract_quality: 63.0
     developer_ergonomics: 66.1
     discoverability: 68.3
-    operational_transparency: 42.1
-  previous_composite: 70.3
+    operational_transparency: 40.5
+  previous_composite: 70.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -645,9 +691,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -655,19 +701,19 @@ score:
 screenshot: https://apis.io/screenshots/spotio/spotio-2026-08-17T082034.png
 security:
 - kind: authentication
-  name: Spotio Authentication
+  name: SPOTIO Authentication
   slug: spotio-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Spotio Domain Security
+  name: SPOTIO Domain Security
   slug: spotio-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Spotio Vulnerability Disclosure
+  name: SPOTIO Vulnerability Disclosure
   slug: spotio-vulnerability-disclosure
   summary_line: Hackerone · security.txt
 - kind: trust-center
-  name: Spotio Trust Center
+  name: SPOTIO Trust Center
   slug: spotio-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 6

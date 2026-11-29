@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-11-06'
+  score: 56.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
+- acting_count: 16
   human_in_the_loop: 0
   name: Runway Agentic Access
-  operation_count: 17
+  operation_count: 18
   slug: runway-agentic-access
-  summary_line: 17 operations · 15 acting
+  summary_line: 18 operations · 16 acting
 api_count: 9
 apis:
 - description: The Runway Python SDK provides a convenient Python library for interacting with the Runway API. Supports Python 3.8+ with type annotations compatible with MyPy. Includes automatic retries, best-practi
@@ -366,6 +370,31 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.dev.runwayml.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/runway/terms/runway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/runway-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/runway/privacy/runway-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/runway-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/runway/eligibility/runway-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/runway-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/runway/ai-preferences/runway-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/runway-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/runway/data-license/runway-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/runway-data-license.yml
 created: '2025-03-01'
 description: Runway is an applied AI research company that builds generative AI tools for creative professionals. Their developer platform provides APIs for video generation, image generation, real-time conversational avatar experiences, media uploads, and audio synthesis powered by advanced generative models including Gen-4, Gen-4 Turbo, Gen-4.5, Gen-4 Aleph, Veo 3.1, Act Two, and GWM-1 (General World Model). The API uses asynchronous task processing with Bearer token authentication.
 examples:
@@ -429,18 +458,18 @@ modified: '2026-05-19'
 name: Runway
 nav: Providers
 network: true
-overview: 'Runway publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Avatars API, Character Performance API, Documents API, and 15 more. Tagged areas include Video Generation, Image Generation, Artificial Intelligence, Machine Learning, and Generative AI.
+overview: 'Runway publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Avatars API, Character Performance API, Documents API, and 15 more. Tagged areas include Video Generation, Image Generation, Artificial Intelligence, Machine Learning, and Generative AI.
 
 
   The Runway catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Runway''s developer surface includes authentication, developer portal, documentation, engineering blog, changelog, and 24 more developer resources.'
+  Runway''s developer surface includes authentication, developer portal, documentation, engineering blog, changelog, and 29 more developer resources.'
 plans:
 - name: Runway Plans Pricing
   plan_count: 5
   slug: runway-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Runway Rate Limits
@@ -482,27 +511,49 @@ rules:
     warn: 11
   slug: runway-rules
 score:
-  band: developing
-  composite: 51.7
+  band: strong
+  composite: 54.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 17.9
+      score: 22.7
+      weight: 0.15
+    - against: base
+      contribution: 3.4
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.39
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 54.0
     catalog_earned_first_party: 0.0
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 27.3
-    contract_quality: 65.3
+    contract_quality: 67.2
     developer_ergonomics: 48.1
     discoverability: 71.7
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 49.9
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     contracts:
@@ -517,8 +568,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

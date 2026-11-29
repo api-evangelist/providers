@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 api_count: 19
 apis:
 - baseURL: https://api3.mountain.com
@@ -337,13 +341,43 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/mntn/terms/mntn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mntn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mntn/privacy/mntn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mntn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mntn/compliance/mntn-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mntn-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mntn/eligibility/mntn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mntn-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mntn/ai-preferences/mntn-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mntn-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mntn/data-license/mntn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mntn-data-license.yml
 created: '2026-08-12'
 description: 'MNTN (mountain.com) is a Connected TV performance marketing platform that lets brands plan, launch, target, measure, and optimize outcome-based TV advertising across streaming inventory. Its programmable surface is two distinct HTTP APIs: the Performance TV (PTV) platform API at api.mountain.com, an OpenAPI 3.1 contract covering advertisers, organizations, campaigns, flights, creatives, audiences and geo-lists, conversion pixel setup and verification, attribution windows and estimates, private marketplace (PMP) partners/deals/deal-groups/channels, reference vocabularies, and reporting; and the Reporting API 3.0 at api3.mountain.com, a partner reporting surface (/apilist metadata, /apidata query execution) plus an asynchronous /batch CSV export API that returns time-limited signed download URLs. Both are documented with published OpenAPI definitions rendered through Scalar. Authentication is an MNTN-issued advertiser API key (X-API-Key header on the platform API, key query parameter
   on the reporting API) or a bearer JWT. Errors are RFC 9457 problem+json with traceId and errorCode.'
 finops:
 - has_sources: true
   method: derived
-  name: Mntn Finops
+  name: MNTN Finops
   primary_unit: ''
   service_category: ''
   slug: mntn-finops
@@ -354,21 +388,21 @@ modified: '2026-08-12'
 name: MNTN
 nav: Providers
 network: true
-overview: 'MNTN publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Reporting API 3.0, Advertisers API, Attribution API, and 15 more. Tagged areas include Connected TV, ctv-advertising, Advertising, Performance Marketing, and Streaming TV.
+overview: 'MNTN publishes 19 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Reporting API 3.0, Advertisers API, Attribution API, and 15 more. Tagged areas include Connected TV, Ctv Advertising, Advertising, Performance Marketing, and Streaming TV.
 
 
   The MNTN catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MNTN''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 26 more developer resources.'
+  MNTN''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 32 more developer resources.'
 plans:
-- name: Mntn Plans Pricing
+- name: MNTN Plans Pricing
   plan_count: 0
   slug: mntn-plans-pricing
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Mntn Rate Limits
+  name: MNTN Rate Limits
   slug: mntn-rate-limits
 rules:
 - authorship: generated
@@ -385,9 +419,26 @@ rules:
   slug: mntn-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.92
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 39
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -395,13 +446,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 54.0
+    contract_quality: 58.9
     developer_ergonomics: 49.4
     discoverability: 78.6
-    operational_transparency: 34.2
-  previous_composite: 50.2
+    operational_transparency: 31.0
+  previous_composite: 52.9
   provenance:
     conformance: derived
     contracts:
@@ -417,8 +468,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -426,19 +477,19 @@ score:
 screenshot: https://apis.io/screenshots/mntn/mntn-2026-08-17T081059.png
 security:
 - kind: authentication
-  name: Mntn Authentication
+  name: MNTN Authentication
   slug: mntn-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Mntn Domain Security
+  name: MNTN Domain Security
   slug: mntn-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Mntn Vulnerability Disclosure
+  name: MNTN Vulnerability Disclosure
   slug: mntn-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Mntn Trust Center
+  name: MNTN Trust Center
   slug: mntn-trust-center
   summary_line: SOC 2 Type II
 skill_count: 4
@@ -454,7 +505,7 @@ skills:
 slug: mntn
 tags:
 - Connected TV
-- ctv-advertising
+- Ctv Advertising
 - Advertising
 - Performance Marketing
 - Streaming TV
@@ -463,7 +514,7 @@ tags:
 - Audience Targeting
 - Conversion Tracking
 - Programmatic Advertising
-- private-marketplace
+- Private-Marketplace
 - Marketing Reporting
 - AdTech
 website: https://mountain.com/

@@ -22,65 +22,133 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.9
-  scored_at: '2026-11-06'
+  score: 55.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.use2.usertesting.com
   baseurl_source: declared
   description: The Clip API from UserTesting — 1 operation(s) for clip.
   name: UserTesting Clip API
+  phrasing_intents:
+  - id: getV1ClipByClipUuid
+    intent: Get a video clip's embeddable player
+    question: How do I get the embeddable video player link for a clip?
+  phrasing_ops: 1
   slug: usertesting-clip-api
 - baseURL: https://api.use2.usertesting.com
   baseurl_source: declared
   description: Retrieve session summaries and detailed session results from a test.
   name: UserTesting General Session Data API
+  phrasing_intents:
+  - id: SessionResultsController_getSessionSummaryResults
+    intent: List session summaries for a test
+    question: Which sessions completed in a test, newest first?
+  - id: SessionResultsV3Controller_getSessionResults
+    intent: Get a session's details
+    question: What did a participant say in each task of a session?
+  phrasing_ops: 2
   slug: usertesting-general-session-data-api
 - baseURL: https://api.use2.usertesting.com
   baseurl_source: declared
   description: The Highlightreel API from UserTesting — 1 operation(s) for highlightreel.
   name: UserTesting Highlightreel API
+  phrasing_intents:
+  - id: getV1HighlightreelByHighlightReelToken
+    intent: Get a highlight reel with its clips
+    question: Can I embed a highlight reel in my app with its clips?
+  phrasing_ops: 1
   slug: usertesting-highlightreel-api
 - baseURL: https://api.use2.usertesting.com
   baseurl_source: declared
   description: Access Quality of Experience Scores (QXscores) calculated from a test's completed sessions.
   name: UserTesting QXscore Data API
+  phrasing_intents:
+  - id: TestResultsController_getQxScoreResponse
+    intent: Get the Quality of Experience score for an interaction test
+    question: What is the Quality of Experience score for an interaction test?
+  phrasing_ops: 1
   slug: usertesting-qxscore-data-api
 - baseURL: https://api.use2.usertesting.com
   baseurl_source: declared
   description: The Session API from UserTesting — 1 operation(s) for session.
   name: UserTesting Session API
+  phrasing_intents:
+  - id: getV1SessionBySessionUuid
+    intent: Get a session's metadata
+    question: What metadata is stored for one participant session?
+  phrasing_ops: 1
   slug: usertesting-session-api
 - baseURL: https://api.use2.usertesting.com
   baseurl_source: declared
   description: The Studies API from UserTesting — 2 operation(s) for studies.
   name: UserTesting Studies API
+  phrasing_intents:
+  - id: getV1StudiesByStudyUuidCompletedSessions
+    intent: List completed sessions in a study
+    question: What did each participant say in a completed study?
+  - id: getV1StudiesByStudyUuid
+    intent: Get a study's metadata and tasks
+    question: What are the tasks and test plan settings of a study?
+  phrasing_ops: 2
   slug: usertesting-studies-api
 - baseURL: https://api.use2.usertesting.com
   baseurl_source: declared
   description: Access session video data, including transcripts, video download links, clips, and highlight reels.
   name: UserTesting Video Data API
+  phrasing_intents:
+  - id: SessionResultsController_getClipDetails
+    intent: Get a link to download a session clip
+    question: How do I download a clip from a session video?
+  - id: SessionResultsController_getClips
+    intent: List the clips in a session video
+    question: Which clips were created from a session video?
+  - id: SessionResultsController_getTranscriptVtt
+    intent: Get the WebVTT transcript of a session
+    question: Can I get a transcript of a live conversation or think-aloud session?
+  - id: SessionResultsController_getVideoDownloadUrl
+    intent: Get a link to download a session video
+    question: How do I download the full video of a session?
+  - id: TestResultsController_getHighlightReels
+    intent: List the highlight reels of a test
+    question: What highlight reels have been created for a test?
+  - id: TestResultsController_getReelDetails
+    intent: Get a link to download a highlight reel
+    question: How do I download a highlight reel?
+  phrasing_ops: 6
   slug: usertesting-video-data-api
 - baseURL: https://api.use2.usertesting.com
   baseurl_source: declared
   description: The Workspaces API from UserTesting — 2 operation(s) for workspaces.
   name: UserTesting Workspaces API
+  phrasing_intents:
+  - id: getV1WorkspacesByWorkspaceUuid
+    intent: List studies in a workspace
+    question: What tests are in a particular workspace?
+  - id: getV1Workspaces
+    intent: List workspaces I can access
+    question: Which workspaces can I access?
+  phrasing_ops: 2
   slug: usertesting-workspaces-api
 artifact_total: 29
 collections:
@@ -273,12 +341,42 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.usertesting.com/privacy-center/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/usertesting/terms/usertesting-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/usertesting-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/usertesting/privacy/usertesting-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/usertesting-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/usertesting/compliance/usertesting-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/usertesting-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/usertesting/eligibility/usertesting-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/usertesting-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/usertesting/ai-preferences/usertesting-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/usertesting-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/usertesting/data-license/usertesting-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/usertesting-data-license.yml
 created: '2026-07-17'
 description: 'UserTesting is a human insight platform for experience research: teams recruit vetted participants, run usability tests, surveys, live conversations, and interaction tests, and analyze session videos, transcripts, and QXscore experience metrics. Its developer surface at developer.usertesting.com exposes the Results API (v2) for programmatic access to session data, videos, transcripts, clips, highlight reels, and QXscores, plus Legacy (v1) endpoints for embedding content from classic tests. Authentication is OAuth 2.0 client credentials issued against its Okta authorization server, and an official MCP server (early access) connects the platform to Claude, ChatGPT, Figma Make, and other AI clients.'
 finops:
 - has_sources: true
   method: derived
-  name: Usertesting Finops
+  name: UserTesting Finops
   primary_unit: ''
   service_category: ''
   slug: usertesting-finops
@@ -293,21 +391,21 @@ modified: '2026-07-21'
 name: UserTesting
 nav: Providers
 network: true
-overview: 'UserTesting publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clip API, General Session Data API, Highlightreel API, and 5 more. Tagged areas include Company, User Research, Usability Testing, Human Insight, and Customer Experience.
+overview: 'UserTesting publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Clip API, General Session Data API, Highlightreel API, and 5 more. Tagged areas include Company, User Research, Usability Testing, Human Insight, and Customer Experience.
 
 
   The UserTesting catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  UserTesting''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 29 more developer resources.'
+  UserTesting''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 35 more developer resources.'
 plans:
-- name: Usertesting Plans Pricing
+- name: UserTesting Plans Pricing
   plan_count: 3
   slug: usertesting-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Usertesting Rate Limits
+  name: UserTesting Rate Limits
   slug: usertesting-rate-limits
 rules:
 - authorship: generated
@@ -323,29 +421,40 @@ rules:
     warn: 3
   slug: usertesting-rules
 scopes:
-- name: Usertesting Scopes
+- name: UserTesting Scopes
   scope_count: 1
   slug: usertesting-scopes
   summary_line: 1 scope · clientCredentials
 score:
   band: strong
-  composite: 62.6
+  composite: 63.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 59.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.75
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 55.5
     catalog_earned_first_party: 12.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 52.0
+    contract_quality: 58.3
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 59.5
+    operational_transparency: 47.6
+  previous_composite: 63.7
   provenance:
     conformance: derived
     contracts:
@@ -369,8 +478,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -379,19 +488,19 @@ score:
 screenshot: https://apis.io/screenshots/usertesting/usertesting-2026-08-17T082654.png
 security:
 - kind: authentication
-  name: Usertesting Authentication
+  name: UserTesting Authentication
   slug: usertesting-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Usertesting Domain Security
+  name: UserTesting Domain Security
   slug: usertesting-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Usertesting Vulnerability Disclosure
+  name: UserTesting Vulnerability Disclosure
   slug: usertesting-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Usertesting Trust Center
+  name: UserTesting Trust Center
   slug: usertesting-trust-center
   summary_line: SOC 2, ISO 27001:2022 (auditor CoalFire), ISO 27701, CSA STAR, HIPAA, GDPR, CCPA
 skill_count: 3

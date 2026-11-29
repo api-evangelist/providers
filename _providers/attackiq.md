@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'REST/JSON API for the AttackIQ Security Optimization Platform. Manage assessments, tests, scenarios, and assets and retrieve execution results. Authenticated with a per-user API token (Authorization: '
@@ -155,6 +159,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/attackiq-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/attackiq/terms/attackiq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/attackiq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/attackiq/privacy/attackiq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/attackiq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/attackiq/eligibility/attackiq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/attackiq-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/attackiq/ai-preferences/attackiq-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/attackiq-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/attackiq/data-license/attackiq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/attackiq-data-license.yml
 created: '2026-07-17'
 description: AttackIQ is a cybersecurity company that pioneered Breach and Attack Simulation (BAS) and now delivers a Continuous Threat Exposure Management (CTEM) platform. Its Security Optimization Platform continuously and safely emulates real adversary tactics, techniques, and procedures aligned to the MITRE ATT&CK framework, validating that security controls detect and prevent attacks and measuring control effectiveness over time. The platform exposes a REST/JSON Platform API (firedrill.attackiq.com/v1) for managing assessments, assets, scenarios, tests, and results, authenticated with per-user API tokens, plus an official Python SDK and `aiq` command-line interface. AttackIQ is a portfolio company of Index Ventures.
 image: https://www.attackiq.com/wp-content/uploads/2026/05/attackiq-ctem-3.webp
@@ -166,13 +195,24 @@ network: true
 overview: 'AttackIQ is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Breach and Attack Simulation, and Continuous Threat Exposure Management.
 
 
-  AttackIQ''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, CLI, and 18 more developer resources.'
-random_paper: 10
+  AttackIQ''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, CLI, and 23 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 24.0
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 24.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.33
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -180,13 +220,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 24.0
+    operational_transparency: 19.0
+  previous_composite: 25.3
   provenance:
     conformance: derived
     mcp: derived
@@ -195,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -206,15 +246,15 @@ score:
 screenshot: https://apis.io/screenshots/attackiq/attackiq-2026-07-25T201626.png
 security:
 - kind: authentication
-  name: Attackiq Authentication
+  name: AttackIQ Authentication
   slug: attackiq-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Attackiq Domain Security
+  name: AttackIQ Domain Security
   slug: attackiq-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Attackiq Trust Center
+  name: AttackIQ Trust Center
   slug: attackiq-trust-center
   summary_line: trust center published
 slug: attackiq

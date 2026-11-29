@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 53.4
-  scored_at: '2026-11-06'
+  score: 51.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Akta Pro Agentic Access
+  name: akta.pro Agentic Access
   operation_count: 14
   slug: akta-pro-agentic-access
   summary_line: 14 operations · 3 acting
@@ -57,26 +61,78 @@ apis:
   baseurl_source: declared
   description: Company data enrichment, search, and addition
   name: akta.pro Company API
+  phrasing_intents:
+  - id: companySearch
+    intent: Resolve a company name or website to a record
+    question: How do I get a company's UUID from its name or website?
+  - id: companyEnrichment
+    intent: Get firmographics, funding and headcount for a company
+    question: What headcount and funding does a company have?
+  - id: industrySearch
+    intent: Find industry codes for a free-text query
+    question: How do I find the NAICS code for warehouse automation?
+  - id: getHeadcountTrends
+    intent: Get a company's headcount trends
+    question: How has a company's headcount grown over time?
+  - id: getJobPosts
+    intent: List a company's live job listings
+    question: What jobs are currently open at a company?
+  - id: getSocialPosts
+    intent: Get a company's social media posts
+    question: What has a company posted on social media?
+  - id: getWebsiteTraffic
+    intent: Get a company's website traffic signals
+    question: How much traffic does a company's website get?
+  - id: createCompanyAdditionRequest
+    intent: Request to add a company not in the database
+    question: How do I suggest a company that is missing from the database?
+  phrasing_ops: 8
   slug: akta-pro-company-api
 - baseURL: https://api.akta.pro/api
   baseurl_source: declared
   description: Build targeted company lists using structured filters or natural language queries
   name: akta.pro List Generation API
+  phrasing_intents:
+  - id: generateCompanyList
+    intent: Build a targeted company list
+    question: How do I get a list of companies matching a natural language query?
+  - id: translateQuery
+    intent: Convert a natural language company query to filters
+    question: How do I turn a plain-English company description into structured filters?
+  phrasing_ops: 2
   slug: akta-pro-list-generation-api
 - baseURL: https://api.akta.pro/api
   baseurl_source: declared
   description: Enriched news articles with AI summaries, sentiment, and company mentions
   name: akta.pro News API
+  phrasing_intents:
+  - id: getNews
+    intent: Get news articles about a company or industry
+    question: How do I get the latest news articles about a specific company?
+  phrasing_ops: 1
   slug: akta-pro-news-api
 - baseURL: https://api.akta.pro/api
   baseurl_source: declared
   description: Product and employee reviews from external sources
   name: akta.pro Reviews API
+  phrasing_intents:
+  - id: getProductReviews
+    intent: Get product reviews and ratings
+    question: What do customers say about a company's products and pricing?
+  - id: getEmployeeReviews
+    intent: Get employee reviews and ratings for a company
+    question: What do employees say about a company's culture and work-life balance?
+  phrasing_ops: 2
   slug: akta-pro-reviews-api
 - baseURL: https://api.akta.pro/api
   baseurl_source: declared
   description: Utility endpoints for request tracking
   name: akta.pro Supporting APIs API
+  phrasing_intents:
+  - id: getRequestStatus
+    intent: Check the status of an asynchronous request
+    question: Has my company addition request finished processing?
+  phrasing_ops: 1
   slug: akta-pro-supporting-apis-api
 artifact_total: 26
 asyncapis:
@@ -294,12 +350,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/akta-pro-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/akta-pro/terms/akta-pro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/akta-pro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/akta-pro/privacy/akta-pro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/akta-pro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/akta-pro/eligibility/akta-pro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/akta-pro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/akta-pro/ai-preferences/akta-pro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/akta-pro-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/akta-pro/data-license/akta-pro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/akta-pro-data-license.yml
 created: '2026-10-07'
 description: akta.pro (marketed as "akta.pro by Wokelo AI", a product of Wokelo Inc.) is a private-company data, news and signals API built for AI agents, developers and enterprise teams. It covers 20M+ companies with 75+ data points each (firmographics, business model, financial estimates, management, technology, funding and M&A), entity-resolved and de-duplicated news classified against an 80+ event taxonomy plus NAICS, SIC, IPTC and IAB codes, list generation from structured filters or natural language, and alternative signals (headcount trends, website traffic, job posts, social posts, employee and product reviews). Access is credit-based and pay-as-you-go through a REST API (api.akta.pro), a remote MCP server (mcp.akta.pro) and the akta-pro-cli on PyPI.
 finops:
 - has_sources: true
   method: derived
-  name: Akta Pro Finops
+  name: akta.pro Finops
   primary_unit: ''
   service_category: ''
   slug: akta-pro-finops
@@ -338,21 +419,21 @@ modified: '2026-10-07'
 name: akta.pro
 nav: Providers
 network: true
-overview: 'akta.pro publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Company API, List Generation API, News API, and 3 more. Tagged areas include Company, Company Data, Company Intelligence, News, and Alternative Data.
+overview: 'akta.pro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Company API, List Generation API, News API, and 3 more. Tagged areas include Company, Company Data, Company Intelligence, News, and Alternative Data.
 
 
   The akta.pro catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  akta.pro''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 38 more developer resources.'
+  akta.pro''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 43 more developer resources.'
 plans:
-- name: Akta Pro Plans Pricing
+- name: akta.pro Plans Pricing
   plan_count: 3
   slug: akta-pro-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 120
-  name: Akta Pro Rate Limits
+  name: akta.pro Rate Limits
   slug: akta-pro-rate-limits
 rules:
 - authorship: generated
@@ -368,31 +449,48 @@ rules:
     warn: 1
   slug: akta-pro-rules
 score:
-  band: strong
-  composite: 60.0
+  band: exemplar
+  composite: 67.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.82
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 44
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 78.7
-    developer_ergonomics: 50.6
+    contract_quality: 72.9
+    developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 69.5
+    operational_transparency: 61.9
+  previous_composite: 67.8
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 5
     mcp: first-party
     skills: derived
@@ -401,21 +499,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/akta-pro/akta-pro-2026-10-11T093532.png
 security:
 - kind: authentication
-  name: Akta Pro Authentication
+  name: akta.pro Authentication
   slug: akta-pro-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Akta Pro Domain Security
+  name: akta.pro Domain Security
   slug: akta-pro-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

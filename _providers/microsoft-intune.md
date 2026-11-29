@@ -22,35 +22,39 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 16
-  human_in_the_loop: 2
+- acting_count: 685
+  human_in_the_loop: 9
   name: Microsoft Intune Agentic Access
-  operation_count: 22
+  operation_count: 1367
   slug: microsoft-intune-agentic-access
-  summary_line: 22 operations · 16 acting · 2 human-in-the-loop
-api_count: 1
+  summary_line: 1367 operations · 685 acting · 9 human-in-the-loop
+api_count: 2
 apis:
 - description: The Intune Data Warehouse API provides access to your Intune data in a machine-readable format for use in your favorite analytics tool. You can use the API to generate reports that provide insight int
   name: Intune Data Warehouse API
@@ -73,21 +77,6 @@ apis:
 - description: The Intune Reports Export API enables you to export Intune reporting data using Microsoft Graph API export jobs. You can create export jobs to generate reports that provide insight into device complia
   name: Intune Reports Export API
   slug: intune-reports-export-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing device compliance policies. Compliance policies define rules and settings that a device must comply with to be considered compliant.
-  name: Microsoft Intune Device Compliance Policies API
-  slug: microsoft-intune-device-compliance-policies-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing device configuration profiles. Configuration profiles define settings that are applied to enrolled devices.
-  name: Microsoft Intune Device Configurations API
-  slug: microsoft-intune-device-configurations-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing devices enrolled in Intune. Includes listing, retrieving, creating, updating, and deleting managed device records.
-  name: Microsoft Intune Managed Devices API
-  slug: microsoft-intune-managed-devices-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The deviceAppManagement.androidManagedAppProtection API from Microsoft Intune — 10 operation(s) for deviceappmanagement.androidmanagedappprotection.
@@ -465,10 +454,15 @@ apis:
   slug: microsoft-intune-devicemanagement-windowsmalwareinformation-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Remote actions that can be performed on managed devices, including retire, wipe, sync, remote lock, reset passcode, and reboot.
-  name: Microsoft Intune Remote Actions API
-  slug: microsoft-intune-remote-actions-api
-artifact_total: 132
+  description: The me.deviceManagementTroubleshootingEvent API from Microsoft Intune — 3 operation(s) for me.devicemanagementtroubleshootingevent.
+  name: Microsoft Intune Me.device Management Troubleshooting Event API
+  slug: microsoft-intune-me-devicemanagementtroubleshootingevent-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.deviceManagementTroubleshootingEvent API from Microsoft Intune — 3 operation(s) for users.devicemanagementtroubleshootingevent.
+  name: Microsoft Intune Users.device Management Troubleshooting Event API
+  slug: microsoft-intune-users-devicemanagementtroubleshootingevent-api
+artifact_total: 191
 collections:
 - collection_type: open
   name: Microsoft Intune Graph Device Compliance Policies API
@@ -486,6 +480,16 @@ collections:
   name: Microsoft Intune Graph API
   slug: open-microsoft-intune
 common:
+- group: operate
+  href: https://artifacts.apis.io/microsoft-intune/changelog/microsoft-intune-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/microsoft-intune-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-intune/overlays/microsoft-intune-deviceappmanagement-androidmanagedappprotection-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-intune-deviceappmanagement-androidmanagedappprotection-api-certification-overlay.yaml
 - group: auth
   href: https://artifacts.apis.io/microsoft-intune/well-known/microsoft-intune-security.txt
   title: ''
@@ -766,18 +770,41 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/microsoftgraph/workspace/microsoft-graph/overview
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-intune/terms/microsoft-intune-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-intune-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-intune/deprecation/microsoft-intune-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-intune-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-intune/eligibility/microsoft-intune-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-intune-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-intune/data-license/microsoft-intune-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-intune-data-license.yml
 created: '2024'
 description: Microsoft Intune is a cloud-based service that focuses on mobile device management (MDM) and mobile application management (MAM). It helps organizations control how their devices are used, including mobile phones, tablets, and laptops, and enables management of apps on those devices.
 finops:
 - has_sources: true
-  method: generated
+  method: derived
   name: Microsoft Intune Finops
-  primary_unit: ''
-  service_category: Endpoint Management
+  primary_unit: seat
+  service_category: ''
   slug: microsoft-intune-finops
   template: false
 image: https://docs.microsoft.com/en-us/mem/intune/fundamentals/media/what-is-intune/intune-logo.png
 json_schemas:
+- name: Base collection pagination and count responses
+  property_count: 2
+  slug: microsoft-intune-base-collection-pagination-count-response
 - name: configurationManagerClientEnabledFeatures
   property_count: 7
   slug: microsoft-intune-configurationmanagerclientenabledfeatures
@@ -829,24 +856,204 @@ json_schemas:
 - name: managedDevice
   property_count: 55
   slug: microsoft-intune-manageddevice
+- name: microsoft.graph.androidManagedAppProtection
+  property_count: 46
+  slug: microsoft-intune-microsoft-graph-android-managed-app-protection
+- name: microsoft.graph.applePushNotificationCertificate
+  property_count: 10
+  slug: microsoft-intune-microsoft-graph-apple-push-notification-certificate
+- name: microsoft.graph.auditEvent
+  property_count: 13
+  slug: microsoft-intune-microsoft-graph-audit-event
 - name: microsoft.graph.cloudPcOnPremisesConnection
   property_count: 21
   slug: microsoft-intune-microsoft-graph-cloud-pc-on-premises-connection
+- name: microsoft.graph.complianceManagementPartner
+  property_count: 11
+  slug: microsoft-intune-microsoft-graph-compliance-management-partner
+- name: microsoft.graph.defaultManagedAppProtection
+  property_count: 46
+  slug: microsoft-intune-microsoft-graph-default-managed-app-protection
+- name: microsoft.graph.deviceAndAppManagementRoleAssignment
+  property_count: 7
+  slug: microsoft-intune-microsoft-graph-device-and-app-management-role-assignment
+- name: deviceAppManagement
+  property_count: 20
+  slug: microsoft-intune-microsoft-graph-device-app-management
+- name: microsoft.graph.deviceCategory
+  property_count: 4
+  slug: microsoft-intune-microsoft-graph-device-category
+- name: microsoft.graph.deviceComplianceDeviceOverview
+  property_count: 9
+  slug: microsoft-intune-microsoft-graph-device-compliance-device-overview
+- name: microsoft.graph.deviceComplianceDeviceStatus
+  property_count: 9
+  slug: microsoft-intune-microsoft-graph-device-compliance-device-status
+- name: microsoft.graph.deviceCompliancePolicyDeviceStateSummary
+  property_count: 11
+  slug: microsoft-intune-microsoft-graph-device-compliance-policy-device-state-summary
+- name: microsoft.graph.deviceCompliancePolicy
+  property_count: 14
+  slug: microsoft-intune-microsoft-graph-device-compliance-policy
+- name: microsoft.graph.deviceCompliancePolicySettingStateSummary
+  property_count: 13
+  slug: microsoft-intune-microsoft-graph-device-compliance-policy-setting-state-summary
+- name: microsoft.graph.deviceComplianceSettingState
+  property_count: 13
+  slug: microsoft-intune-microsoft-graph-device-compliance-setting-state
+- name: microsoft.graph.deviceComplianceUserOverview
+  property_count: 9
+  slug: microsoft-intune-microsoft-graph-device-compliance-user-overview
+- name: microsoft.graph.deviceComplianceUserStatus
+  property_count: 7
+  slug: microsoft-intune-microsoft-graph-device-compliance-user-status
+- name: microsoft.graph.deviceConfigurationDeviceOverview
+  property_count: 9
+  slug: microsoft-intune-microsoft-graph-device-configuration-device-overview
+- name: microsoft.graph.deviceConfigurationDeviceStateSummary
+  property_count: 9
+  slug: microsoft-intune-microsoft-graph-device-configuration-device-state-summary
+- name: microsoft.graph.deviceConfigurationDeviceStatus
+  property_count: 9
+  slug: microsoft-intune-microsoft-graph-device-configuration-device-status
+- name: microsoft.graph.deviceConfiguration
+  property_count: 13
+  slug: microsoft-intune-microsoft-graph-device-configuration
+- name: microsoft.graph.deviceConfigurationUserOverview
+  property_count: 9
+  slug: microsoft-intune-microsoft-graph-device-configuration-user-overview
+- name: microsoft.graph.deviceConfigurationUserStatus
+  property_count: 7
+  slug: microsoft-intune-microsoft-graph-device-configuration-user-status
+- name: microsoft.graph.deviceEnrollmentConfiguration
+  property_count: 9
+  slug: microsoft-intune-microsoft-graph-device-enrollment-configuration
+- name: microsoft.graph.deviceInstallState
+  property_count: 10
+  slug: microsoft-intune-microsoft-graph-device-install-state
 - name: microsoft.graph.deviceManagement
   property_count: 66
   slug: microsoft-intune-microsoft-graph-device-management
+- name: microsoft.graph.deviceManagementTroubleshootingEvent
+  property_count: 4
+  slug: microsoft-intune-microsoft-graph-device-management-troubleshooting-event
+- name: microsoft.graph.eBookInstallSummary
+  property_count: 8
+  slug: microsoft-intune-microsoft-graph-e-book-install-summary
+- name: microsoft.graph.enrollmentConfigurationAssignment
+  property_count: 3
+  slug: microsoft-intune-microsoft-graph-enrollment-configuration-assignment
+- name: microsoft.graph.iosManagedAppProtection
+  property_count: 43
+  slug: microsoft-intune-microsoft-graph-ios-managed-app-protection
+- name: microsoft.graph.iosVppApp
+  property_count: 27
+  slug: microsoft-intune-microsoft-graph-ios-vpp-app
+- name: microsoft.graph.macOSLobApp
+  property_count: 30
+  slug: microsoft-intune-microsoft-graph-mac-oslob-app
+- name: microsoft.graph.managedAppOperation
+  property_count: 6
+  slug: microsoft-intune-microsoft-graph-managed-app-operation
+- name: microsoft.graph.managedAppPolicyDeploymentSummary
+  property_count: 7
+  slug: microsoft-intune-microsoft-graph-managed-app-policy-deployment-summary
+- name: microsoft.graph.managedAppPolicy
+  property_count: 7
+  slug: microsoft-intune-microsoft-graph-managed-app-policy
+- name: microsoft.graph.managedAppRegistration
+  property_count: 17
+  slug: microsoft-intune-microsoft-graph-managed-app-registration
+- name: microsoft.graph.managedAppStatus
+  property_count: 4
+  slug: microsoft-intune-microsoft-graph-managed-app-status
+- name: microsoft.graph.managedDeviceMobileAppConfigurationAssignment
+  property_count: 3
+  slug: microsoft-intune-microsoft-graph-managed-device-mobile-app-configuration-assignment
+- name: microsoft.graph.managedDeviceMobileAppConfigurationDeviceStatus
+  property_count: 9
+  slug: microsoft-intune-microsoft-graph-managed-device-mobile-app-configuration-device-status
+- name: microsoft.graph.managedDeviceMobileAppConfigurationDeviceSummary
+  property_count: 9
+  slug: microsoft-intune-microsoft-graph-managed-device-mobile-app-configuration-device-summary
+- name: microsoft.graph.managedDeviceMobileAppConfiguration
+  property_count: 13
+  slug: microsoft-intune-microsoft-graph-managed-device-mobile-app-configuration
+- name: microsoft.graph.managedDeviceMobileAppConfigurationUserStatus
+  property_count: 7
+  slug: microsoft-intune-microsoft-graph-managed-device-mobile-app-configuration-user-status
+- name: microsoft.graph.managedDeviceMobileAppConfigurationUserSummary
+  property_count: 9
+  slug: microsoft-intune-microsoft-graph-managed-device-mobile-app-configuration-user-summary
 - name: microsoft.graph.managedDevice
   property_count: 63
   slug: microsoft-intune-microsoft-graph-managed-device
+- name: microsoft.graph.managedEBookAssignment
+  property_count: 4
+  slug: microsoft-intune-microsoft-graph-managed-ebook-assignment
+- name: microsoft.graph.managedEBook
+  property_count: 15
+  slug: microsoft-intune-microsoft-graph-managed-ebook
+- name: microsoft.graph.managedMobileApp
+  property_count: 4
+  slug: microsoft-intune-microsoft-graph-managed-mobile-app
+- name: microsoft.graph.mdmWindowsInformationProtectionPolicy
+  property_count: 32
+  slug: microsoft-intune-microsoft-graph-mdm-windows-information-protection-policy
+- name: microsoft.graph.mobileAppCategory
+  property_count: 4
+  slug: microsoft-intune-microsoft-graph-mobile-app-category
+- name: microsoft.graph.mobileAppContentFile
+  property_count: 12
+  slug: microsoft-intune-microsoft-graph-mobile-app-content-file
+- name: microsoft.graph.mobileAppRelationship
+  property_count: 10
+  slug: microsoft-intune-microsoft-graph-mobile-app-relationship
+- name: microsoft.graph.mobileApp
+  property_count: 17
+  slug: microsoft-intune-microsoft-graph-mobile-app
+- name: microsoft.graph.roleDefinition
+  property_count: 7
+  slug: microsoft-intune-microsoft-graph-role-definition
+- name: microsoft.graph.settingStateDeviceSummary
+  property_count: 11
+  slug: microsoft-intune-microsoft-graph-setting-state-device-summary
+- name: microsoft.graph.targetedManagedAppConfiguration
+  property_count: 13
+  slug: microsoft-intune-microsoft-graph-targeted-managed-app-configuration
+- name: targetedManagedAppGroupType
+  property_count: 0
+  slug: microsoft-intune-microsoft-graph-targeted-managed-app-group-type
+- name: microsoft.graph.targetedManagedAppPolicyAssignment
+  property_count: 3
+  slug: microsoft-intune-microsoft-graph-targeted-managed-app-policy-assignment
 - name: microsoft.graph.userExperienceAnalyticsWorkFromAnywhereDevice
   property_count: 36
   slug: microsoft-intune-microsoft-graph-user-experience-analytics-work-from-anywhere-device
+- name: microsoft.graph.userInstallStateSummary
+  property_count: 7
+  slug: microsoft-intune-microsoft-graph-user-install-state-summary
 - name: microsoft.graph.user
   property_count: 139
   slug: microsoft-intune-microsoft-graph-user
+- name: microsoft.graph.vppToken
+  property_count: 13
+  slug: microsoft-intune-microsoft-graph-vpp-token
+- name: microsoft.graph.win32LobApp
+  property_count: 35
+  slug: microsoft-intune-microsoft-graph-win32-lob-app
+- name: microsoft.graph.windowsInformationProtectionAppLockerFile
+  property_count: 6
+  slug: microsoft-intune-microsoft-graph-windows-information-protection-app-locker-file
+- name: microsoft.graph.windowsInformationProtectionPolicy
+  property_count: 44
+  slug: microsoft-intune-microsoft-graph-windows-information-protection-policy
 - name: microsoft.graph.windowsProtectionState
   property_count: 24
   slug: microsoft-intune-microsoft-graph-windows-protection-state
+- name: microsoft.graph.windowsUniversalAppX
+  property_count: 30
+  slug: microsoft-intune-microsoft-graph-windows-universal-app-x
 - name: odataError
   property_count: 1
   slug: microsoft-intune-odataerror
@@ -868,18 +1075,18 @@ modified: '2026-11-04'
 name: Microsoft Intune
 nav: Providers
 network: true
-overview: 'Microsoft Intune publishes 86 API contracts indexed on the [APIs.io](https://apis.io/) network, including Device Compliance Policies API, Device Configurations API, Managed Devices API, and 83 more. Tagged areas include App Protection, Microsoft Azure, Compliance, Device Configuration, and Endpoint Management.
+overview: 'Microsoft Intune publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 84 APIs, including Device App Management.android Managed App Protection API, Device App Management.default Managed App Protection API, Device App Management.device App Management.Actions API, and 81 more. Tagged areas include App Protection, Microsoft Azure, Compliance, Device Configuration, and Endpoint Management.
 
 
   The Microsoft Intune catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Microsoft Intune''s developer surface includes support, changelog, getting-started guide, authentication, engineering blog, documentation, API reference, and 56 more developer resources.'
+  Microsoft Intune''s developer surface includes changelog, support, getting-started guide, authentication, engineering blog, documentation, API reference, and 62 more developer resources.'
 plans:
 - name: Microsoft Intune Plans Pricing
   plan_count: 10
   slug: microsoft-intune-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Microsoft Intune Rate Limits
@@ -897,16 +1104,16 @@ rules:
     warn: 3
   slug: microsoft-intune-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 85
   extends:
   - spectral:oas
   name: Microsoft Intune API Rules
-  rule_count: 65
+  rule_count: 44
   severity_counts:
-    error: 49
+    error: 35
     hint: 0
-    info: 10
-    warn: 6
+    info: 4
+    warn: 5
   slug: microsoft-intune-rules
 scopes:
 - name: Microsoft Intune Scopes
@@ -915,23 +1122,40 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.5
+  composite: 71.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.12
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 80.8
+    artifact_dirs: 43
+    catalog_earned: 83.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 34.3
+    catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 36.9
+  delta: 1.3
   facets:
-    access_clarity: 78.9
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 57.9
-    developer_ergonomics: 70.8
-    discoverability: 73.3
-    operational_transparency: 86.8
-  previous_composite: 32.6
+    contract_quality: 63.0
+    developer_ergonomics: 68.5
+    discoverability: 86.7
+    operational_transparency: 83.3
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -939,7 +1163,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 79
+      total: 163
     mcp: first-party
     skills: derived
   regulatory:
@@ -948,9 +1172,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

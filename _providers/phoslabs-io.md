@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-11-06'
+  score: 47.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Phoslabs Io Agentic Access
+  name: Phos Labs Agentic Access
   operation_count: 7
   slug: phoslabs-io-agentic-access
   summary_line: 7 operations · 6 acting
@@ -86,6 +90,7 @@ apis:
   slug: phoslabs-io-pricing-api
 - baseURL: https://phoslabs.io/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Tools API from Phos Labs — 1 operation(s) for tools.
   name: Phos Labs Tools API
   slug: phoslabs-io-tools-api
@@ -252,12 +257,37 @@ common:
   title: ''
   type: AITransparency
   url: regulatory/phoslabs-io-regulatory-posture.yml
+- group: commercial
+  href: https://artifacts.apis.io/phoslabs-io/terms/phoslabs-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/phoslabs-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/phoslabs-io/privacy/phoslabs-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/phoslabs-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/phoslabs-io/eligibility/phoslabs-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/phoslabs-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/phoslabs-io/ai-preferences/phoslabs-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/phoslabs-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/phoslabs-io/data-license/phoslabs-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/phoslabs-io-data-license.yml
 created: '2026-09-19'
 description: 'Phos Labs is an independent studio that sells behavioral-science "commerce intelligence" to AI agents: diagnose where a funnel loses customers, redesign a checkout, rewrite offer copy, optimize price framing and detect cognitive biases. The surface is a Bearer-key REST API at phoslabs.io/api/v1 (OpenAPI 3.0.3, 7 operations, an anonymous tool-and-price listing) and a hosted MCP server at mcp.phoslabs.io behind OAuth 2.1 with RFC 8414 / RFC 9728 discovery and dynamic client registration, listed twice in the official MCP registry and described by an A2A-shaped agent card with nine skills. Billing is prepaid credits (1 credit = EUR 0.01) debited per call, with x402 USDC micropayments stated but not verifiable. The same domain also hosts Mind of Granite, a consumer decision-guidance product.'
 finops:
 - has_sources: true
   method: derived
-  name: Phoslabs Io Finops
+  name: Phos Labs Finops
   primary_unit: pack
   service_category: ''
   slug: phoslabs-io-finops
@@ -272,24 +302,24 @@ modified: '2026-09-19'
 name: Phos Labs
 nav: Providers
 network: true
-overview: 'Phos Labs publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit API, Copy API, Detect Biases API, and 5 more. Tagged areas include Company, Behavioral Science, Conversion Optimization, E-Commerce, and Pricing.
+overview: 'Phos Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Audit API, Copy API, Detect Biases API, and 5 more. Tagged areas include Company, Behavioral Science, Conversion Optimization, E-Commerce, and Pricing.
 
 
   The Phos Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Phos Labs'' developer surface includes documentation, API reference, getting-started guide, pricing, support, authentication, and 28 more developer resources.'
+  Phos Labs'' developer surface includes documentation, API reference, getting-started guide, pricing, support, authentication, and 33 more developer resources.'
 plans:
-- name: Phoslabs Io Plans Pricing
+- name: Phos Labs Plans Pricing
   plan_count: 3
   slug: phoslabs-io-plans-pricing
-- name: Phoslabs Io Price Estimates
+- name: Phos Labs Price Estimates
   plan_count: 0
   slug: phoslabs-io-price-estimates
-random_paper: 17
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Phoslabs Io Rate Limits
+  name: Phos Labs Rate Limits
   slug: phoslabs-io-rate-limits
 rules:
 - authorship: generated
@@ -305,29 +335,46 @@ rules:
     warn: 1
   slug: phoslabs-io-rules
 scopes:
-- name: Phoslabs Io Scopes
+- name: Phos Labs Scopes
   scope_count: 1
   slug: phoslabs-io-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 45.2
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.0
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 72.3
     contract_governance: 31.8
-    contract_quality: 55.4
-    developer_ergonomics: 32.7
-    discoverability: 68.3
-    operational_transparency: 2.6
-  previous_composite: 50.8
+    contract_quality: 62.9
+    developer_ergonomics: 47.0
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -343,21 +390,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/phoslabs-io/phoslabs-io-2026-10-11T112547.png
 security:
 - kind: authentication
-  name: Phoslabs Io Authentication
+  name: Phos Labs Authentication
   slug: phoslabs-io-authentication
   summary_line: http/oauth2/apiKey · 3 schemes
 - kind: domain-security
-  name: Phoslabs Io Domain Security
+  name: Phos Labs Domain Security
   slug: phoslabs-io-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

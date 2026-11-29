@@ -14,33 +14,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Production API for the Nodes & Links project-controls platform, served from AWS API Gateway with OAuth bearer-token authentication. The full API reference is served inside the authenticated developer '
@@ -118,6 +122,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/nodes-and-links-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/nodes-and-links/terms/nodes-and-links-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nodes-and-links-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nodes-and-links/privacy/nodes-and-links-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nodes-and-links-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nodes-and-links/compliance/nodes-and-links-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nodes-and-links-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/nodes-and-links/eligibility/nodes-and-links-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nodes-and-links-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nodes-and-links/data-license/nodes-and-links-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nodes-and-links-data-license.yml
 created: '2026-07-17'
 description: Nodes & Links is an AI-powered project management and project controls platform for the construction, engineering, and large capital-projects sector. It ingests and analyzes project schedules to surface schedule-integrity issues, delays, change control, progress, risk (including stress testing), resource, and earned-value-management insights, and lets schedulers, planners, project controllers, project managers, and executives interrogate their programs through natural-language queries grounded in expert project-controls logic. The company runs a production API at api.app.nodeslinks.com (AWS API Gateway, OAuth bearer-token access) with an authenticated developer portal, and is used by firms including Balfour Beatty, VINCI, DPR Construction, Turner & Townsend, and AECOM.
 image: https://nodeslinks.com/wp-content/uploads/2025/02/HOMEPAGE.png
@@ -129,13 +158,24 @@ network: true
 overview: 'Nodes and Links is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Project Management, Project Controls, Construction, and Scheduling.
 
 
-  Nodes and Links'' developer surface includes documentation, signup flow, engineering blog, authentication, and 12 more developer resources.'
-random_paper: 15
+  Nodes and Links'' developer surface includes documentation, signup flow, engineering blog, authentication, and 17 more developer resources.'
+random_paper: 23
 score:
   band: thin
-  composite: 26.6
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 26.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.32
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -143,13 +183,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 26.6
+    operational_transparency: 19.0
+  previous_composite: 27.3
   provenance:
     conformance: first-party
   regulatory:
@@ -157,9 +197,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -168,15 +208,15 @@ score:
 screenshot: https://apis.io/screenshots/nodes-and-links/nodes-and-links-2026-08-07T185424.png
 security:
 - kind: authentication
-  name: Nodes And Links Authentication
+  name: Nodes and Links Authentication
   slug: nodes-and-links-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Nodes And Links Domain Security
+  name: Nodes and Links Domain Security
   slug: nodes-and-links-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Nodes And Links Trust Center
+  name: Nodes and Links Trust Center
   slug: nodes-and-links-trust-center
   summary_line: ISO 27001, UK Cyber Essentials
 slug: nodes-and-links

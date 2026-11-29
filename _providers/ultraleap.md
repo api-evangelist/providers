@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
+  score: 4.0
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: LeapC is the native C API of the Ultraleap Hand Tracking Software. A client opens a connection to the locally running tracking service and polls it for tracking frames (hands, palms, digits, bones), d
@@ -177,6 +181,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ultraleap-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/ultraleap/terms/ultraleap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ultraleap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ultraleap/privacy/ultraleap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ultraleap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ultraleap/eligibility/ultraleap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ultraleap-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ultraleap/data-license/ultraleap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ultraleap-data-license.yml
 created: '2026-09-18'
 description: Ultraleap Limited (Bristol, UK) is the hand-tracking and mid-air haptics company formed in 2019 when Ultrahaptics acquired Leap Motion. It ships the Leap Motion Controller 2 and Stereo IR 170 / 3Di hand-tracking cameras, the Ultraleap Hand Tracking Software (Gemini V5, now Hyperion V6) with its native LeapC C API, first-party Unity and Unreal plugins, an implicit OpenXR API layer implementing XR_EXT_hand_tracking, Python bindings, a LeapJS-compatible tracking WebSocket server, and the TouchFree touchless interaction tooling for web and Unity. Its ultrasonic haptics SDK is supplied on request rather than published. The developer surface is a locally installed SDK and service, not a hosted HTTP API, so there is no OpenAPI or base URL. In 2025 the company announced it is joining ROLI, the music-technology company.
 image: https://avatars.githubusercontent.com/u/51484212?v=4
@@ -188,13 +212,24 @@ network: true
 overview: 'Ultraleap is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Hand Tracking, Computer Vision, Spatial Computing, and Haptics.
 
 
-  Ultraleap''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, and 22 more developer resources.'
-random_paper: 10
+  Ultraleap''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, and 26 more developer resources.'
+random_paper: 8
 score:
   band: thin
-  composite: 30.4
+  composite: 31.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 31.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.48
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -202,13 +237,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 52.4
     discoverability: 69.6
-    operational_transparency: 18.4
-  previous_composite: 30.4
+    operational_transparency: 19.0
+  previous_composite: 31.5
   provenance:
     conformance: first-party
   regulatory:
@@ -216,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

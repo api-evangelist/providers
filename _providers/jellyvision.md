@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The ALEX Partner Integration API lets a Jellyvision partner — typically a benefits administration or enrollment platform — streamline and personalize the ALEX experience for its end users. Partners PO
@@ -140,6 +144,31 @@ common:
   title: ''
   type: Plans
   url: plans/jellyvision-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/jellyvision/terms/jellyvision-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jellyvision-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jellyvision/privacy/jellyvision-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jellyvision-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jellyvision/compliance/jellyvision-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/jellyvision-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/jellyvision/eligibility/jellyvision-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jellyvision-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/jellyvision/data-license/jellyvision-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jellyvision-data-license.yml
 created: '2026-08-23'
 description: Jellyvision (The Jellyvision Lab, Inc.) is a Chicago-based employee benefits engagement company and the maker of ALEX, a benefits decision-support, communication and administration platform used by employers, brokers and carriers to guide employees through medical, dental, vision, retirement, HSA/FSA and voluntary benefit choices. Its developer surface is the ALEX Partner Integration API — a partner-facing REST API documented publicly at partner-api-docs.myalex.com that lets benefits administration and enrollment platforms pre-populate end-user demographic and eligibility data, push per-plan premium and employer healthfund contribution tiers into an ALEX Session, and read back the medical, dental, vision, HSA and FSA selections a user made inside the ALEX experience. Authentication is OAuth 2.0 client credentials against an Auth0 tenant plus SAML 2.0 IdP-initiated single sign-on for the end-user experience.
 image: https://www.jellyvision.com/wp-content/uploads/2023/12/Jellyvision_Generic.jpg
@@ -155,12 +184,12 @@ network: true
 overview: 'Jellyvision is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Employee Benefits, Human Resources, Benefits Administration, and Benefits Enrollment.
 
 
-  Jellyvision''s developer surface includes documentation, API reference, engineering blog, support, signup flow, and 15 more developer resources.'
+  Jellyvision''s developer surface includes documentation, API reference, engineering blog, support, signup flow, and 20 more developer resources.'
 plans:
 - name: Jellyvision Plans Pricing
   plan_count: 0
   slug: jellyvision-plans-pricing
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Jellyvision Rate Limits
@@ -172,9 +201,20 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.3
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.91
+      facet: regulatory
+      mean: 16.6
+      score: 36.0
+      weight: 0.15
+    base: 30.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.28
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -182,12 +222,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 42.9
     discoverability: 75.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -195,7 +235,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.3
+  previous_composite: 33.3
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -204,9 +244,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

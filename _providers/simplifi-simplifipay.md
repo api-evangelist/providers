@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
-  name: Simplifi Simplifipay Agentic Access
+  name: Simplifipay Agentic Access
   operation_count: 52
   slug: simplifi-simplifipay-agentic-access
   summary_line: 52 operations · 38 acting
@@ -252,6 +256,21 @@ common:
   title: ''
   type: Website
   url: https://simplifipay.com
+- group: commercial
+  href: https://artifacts.apis.io/simplifi-simplifipay/terms/simplifi-simplifipay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simplifi-simplifipay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simplifi-simplifipay/privacy/simplifi-simplifipay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simplifi-simplifipay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/simplifi-simplifipay/eligibility/simplifi-simplifipay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/simplifi-simplifipay-eligibility.yml
 created: '2026-07-17'
 description: SimpliFi (simplifipay.com) is a Cards-as-a-Service platform powering virtual and physical card programs for fintechs, startups, and enterprises across the GCC (UAE, Saudi Arabia, Kuwait, Bahrain, Oman, Qatar). Regulated by the Dubai Financial Services Authority (DFSA), SimpliFi offers off-the-shelf and fully customizable card programs with multi-currency support (50+ currencies), digital-wallet enablement (Apple/Google/Samsung Pay), programmable authorization, velocity, and merchant controls, and real-time transaction and fraud monitoring. Its developer platform exposes a JWT-authenticated REST API (card programs, funding sources, cards, users, transactions, fees, rule groups, and webhook management) on an asynchronous, webhook-driven architecture, plus a PCI-DSS-compliant Virtual Card SDK for securely displaying card data. Surfaced as a 500 Global portfolio company and enriched by the API Evangelist pipeline.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/simplifi-simplifipay.png
@@ -260,14 +279,14 @@ modified: '2026-09-15'
 name: Simplifipay
 nav: Providers
 network: true
-overview: 'Simplifipay publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Simplifi/Simplifipay Auth API, Simplifi/Simplifipay Card API, Simplifi/Simplifipay Card Program API, and 5 more. Tagged areas include Company, Cards, Card Issuing, Virtual Cards, and Fintech.
+overview: 'Simplifipay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Simplifi/Simplifipay Auth API, Simplifi/Simplifipay Card API, Simplifi/Simplifipay Card Program API, and 5 more. Tagged areas include Company, Cards, Card Issuing, Virtual Cards, and Fintech.
 
 
   The Simplifipay catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Simplifipay''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, sandbox, and 21 more developer resources.'
-random_paper: 9
+  Simplifipay''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, sandbox, and 24 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 112
@@ -283,9 +302,26 @@ rules:
   slug: simplifi-simplifipay-rules
 score:
   band: developing
-  composite: 50.8
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.37
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -293,19 +329,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 31.8
     contract_quality: 61.8
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - mena
     - middle-east
-  previous_composite: 50.8
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -321,9 +357,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -331,11 +367,11 @@ score:
 screenshot: https://apis.io/screenshots/simplifi-simplifipay/simplifi-simplifipay-2026-08-17T081912.png
 security:
 - kind: authentication
-  name: Simplifi Simplifipay Authentication
+  name: Simplifipay Authentication
   slug: simplifi-simplifipay-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Simplifi Simplifipay Domain Security
+  name: Simplifipay Domain Security
   slug: simplifi-simplifipay-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

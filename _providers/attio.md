@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-11-06'
+  score: 44.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -56,86 +60,276 @@ apis:
   baseurl_source: declared
   description: The Attributes API from Attio — 2 operation(s) for attributes.
   name: Attio Attributes API
+  phrasing_intents:
+  - id: listAttributes
+    intent: List record attributes
+    question: What attributes are defined on my records?
+  - id: createAttribute
+    intent: Create a record attribute
+    question: How do I add a new field to my records?
+  - id: getAttribute
+    intent: Get a record attribute
+    question: What type and settings does one attribute have?
+  - id: updateAttribute
+    intent: Update a record attribute
+    question: How do I change the type of an existing record field?
+  phrasing_ops: 4
   slug: attio-attributes-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The Call Recordings API from Attio — 1 operation(s) for call recordings.
   name: Attio Call Recordings API
+  phrasing_intents:
+  - id: listCallRecordings
+    intent: List recordings of a meeting
+    question: Where are the recordings of a meeting?
+  phrasing_ops: 1
   slug: attio-call-recordings-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The Comments API from Attio — 2 operation(s) for comments.
   name: Attio Comments API
+  phrasing_intents:
+  - id: createComment
+    intent: Add a comment to a record
+    question: How do I add a comment to a record in Attio?
+  - id: getComment
+    intent: Get a comment
+    question: How do I read a single comment?
+  - id: deleteComment
+    intent: Delete a comment
+    question: How do I delete a comment?
+  phrasing_ops: 3
   slug: attio-comments-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The Entries API from Attio — 1 operation(s) for entries.
   name: Attio Entries API
+  phrasing_intents:
+  - id: listEntries
+    intent: List entries in a list
+    question: What records are in a particular list?
+  - id: createEntry
+    intent: Create an entry in a list
+    question: How do I add a new record to a list?
+  phrasing_ops: 2
   slug: attio-entries-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The Files API from Attio — 1 operation(s) for files.
   name: Attio Files API
+  phrasing_intents:
+  - id: listFiles
+    intent: List uploaded files
+    question: Which files have I uploaded to my workspace?
+  - id: uploadFile
+    intent: Upload a file
+    question: How do I upload a file to my workspace?
+  phrasing_ops: 2
   slug: attio-files-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The Lists API from Attio — 2 operation(s) for lists.
   name: Attio Lists API
+  phrasing_intents:
+  - id: listLists
+    intent: List all lists
+    question: Which lists exist in my workspace?
+  - id: createList
+    intent: Create a list
+    question: How do I create a new list?
+  - id: getList
+    intent: Get a list
+    question: How do I view one list's details?
+  - id: updateList
+    intent: Update a list
+    question: How do I rename or edit a list?
+  phrasing_ops: 4
   slug: attio-lists-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The Meetings API from Attio — 2 operation(s) for meetings.
   name: Attio Meetings API
+  phrasing_intents:
+  - id: listMeetings
+    intent: List meetings
+    question: What meetings are scheduled in my workspace?
+  - id: getMeeting
+    intent: Get a meeting
+    question: How do I look up one meeting by its ID?
+  phrasing_ops: 2
   slug: attio-meetings-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The Meta API from Attio — 1 operation(s) for meta.
   name: Attio Meta API
+  phrasing_intents:
+  - id: identify
+    intent: Identify the workspace my token can access
+    question: Which workspace does my current API token belong to?
+  phrasing_ops: 1
   slug: attio-meta-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The Notes API from Attio — 1 operation(s) for notes.
   name: Attio Notes API
+  phrasing_intents:
+  - id: listNotes
+    intent: List notes
+    question: What notes have been added to my records?
+  - id: createNote
+    intent: Add a note to a record
+    question: How do I add a note to a record?
+  phrasing_ops: 2
   slug: attio-notes-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The Objects API from Attio — 2 operation(s) for objects.
   name: Attio Objects API
+  phrasing_intents:
+  - id: listObjects
+    intent: List CRM objects
+    question: Which objects exist in my CRM?
+  - id: createObject
+    intent: Create a custom object
+    question: How do I add a new object type to my CRM?
+  - id: getObject
+    intent: Get an object definition
+    question: What attributes does a given object have?
+  - id: updateObject
+    intent: Update an object definition
+    question: How do I rename an existing object?
+  phrasing_ops: 4
   slug: attio-objects-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The Records API from Attio — 3 operation(s) for records.
   name: Attio Records API
+  phrasing_intents:
+  - id: listRecords
+    intent: List records in an object
+    question: How do I list all the people or deals in an object?
+  - id: createRecord
+    intent: Create a record in an object
+    question: How do I add a new person or deal to an object?
+  - id: upsertRecord
+    intent: Upsert a record in an object
+    question: How do I create a record or replace it if it already exists?
+  - id: getRecord
+    intent: Get a record
+    question: How do I fetch one company record from a custom object?
+  - id: updateRecordAppend
+    intent: Append to multiselect fields on a record
+    question: How do I add a choice to a multiselect field without clearing the others?
+  - id: updateRecordOverwrite
+    intent: Overwrite a record's values, replacing multiselects
+    question: Can I overwrite a record's multiselect values entirely instead of appending to them?
+  - id: deleteRecord
+    intent: Delete a record
+    question: How do I delete a person or deal record?
+  - id: searchRecords
+    intent: Search records in an object
+    question: How do I find records in an object that match a query?
+  phrasing_ops: 8
   slug: attio-records-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The Tasks API from Attio — 1 operation(s) for tasks.
   name: Attio Tasks API
+  phrasing_intents:
+  - id: listTasks
+    intent: List tasks
+    question: What tasks are assigned to me?
+  - id: createTask
+    intent: Create a task
+    question: How do I add a new task to a record?
+  phrasing_ops: 2
   slug: attio-tasks-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The Threads API from Attio — 1 operation(s) for threads.
   name: Attio Threads API
+  phrasing_intents:
+  - id: listThreads
+    intent: List conversation threads
+    question: How do I see the conversation threads in my workspace?
+  phrasing_ops: 1
   slug: attio-threads-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The Webhooks API from Attio — 2 operation(s) for webhooks.
   name: Attio Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are registered on my workspace?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I get notified when a record is created or updated?
+  - id: getWebhook
+    intent: Get a webhook
+    question: What URL and settings does a specific webhook use?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from sending notifications?
+  phrasing_ops: 5
   slug: attio-webhooks-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The Workspace Members API from Attio — 2 operation(s) for workspace members.
   name: Attio Workspace Members API
+  phrasing_intents:
+  - id: listWorkspaceMembers
+    intent: List workspace members
+    question: Who are the members of my workspace?
+  - id: getWorkspaceMember
+    intent: Get a workspace member
+    question: What are the details of one workspace member?
+  phrasing_ops: 2
   slug: attio-workspace-members-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: Entries within a list, referencing a parent record.
   name: Attio List Entries API
+  phrasing_intents:
+  - id: listEntries
+    intent: List entries in a list
+    question: How do I pull the records from a list?
+  - id: createEntry
+    intent: Add a record to a list
+    question: How do I add a new record to a list?
+  - id: assertEntry
+    intent: Create or update a list entry by parent
+    question: How do I create a list entry keyed by its parent record?
+  - id: getEntry
+    intent: Get a list entry
+    question: How do I fetch one list entry by its entry_id?
+  - id: updateEntryAppend
+    intent: Update a list entry, appending multiselect values
+    question: How do I add values to multiselect attributes of a list entry?
+  - id: updateEntryOverwrite
+    intent: Update a list entry, overwriting multiselects
+    question: How do I overwrite the values on multiselect attributes of a list entry?
+  - id: deleteEntry
+    intent: Delete a list entry
+    question: How do I delete a list entry?
+  phrasing_ops: 7
   slug: attio-list-entries-api
 - baseURL: https://api.attio.com
   baseurl_source: declared
   description: The OAuth API from Attio — 2 operation(s) for oauth.
   name: Attio O Auth API
+  phrasing_intents:
+  - id: oauthToken
+    intent: Exchange an authorization code for an access token
+    question: How do I turn an authorization code into an access token?
+  - id: oauthIntrospect
+    intent: Check whether an access token is valid
+    question: Is my current access token still valid?
+  phrasing_ops: 2
   slug: attio-oauth-api
 artifact_total: 45
 collections:
@@ -294,7 +488,7 @@ modified: '2026-10-06'
 name: Attio
 nav: Providers
 network: true
-overview: 'Attio publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attributes API, Call Recordings API, Comments API, and 14 more. Tagged areas include CRM, Sales, Contacts, Companies, and Pipelines.
+overview: 'Attio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Attributes API, Call Recordings API, Comments API, and 14 more. Tagged areas include CRM, Sales, Contacts, Companies, and Pipelines.
 
 
   The Attio catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -305,7 +499,7 @@ plans:
 - name: Attio Plans Pricing
   plan_count: 4
   slug: attio-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 3
   name: Attio Rate Limits
@@ -330,9 +524,26 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: emerging
-  composite: 21.9
+  composite: 20.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 18.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.04
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -340,13 +551,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 1.0
+    contract_quality: 1.1
     developer_ergonomics: 11.9
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 21.9
+    operational_transparency: 11.9
+  previous_composite: 20.0
   provenance:
     agentic_access: derived
     contracts:
@@ -360,9 +571,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

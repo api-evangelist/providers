@@ -19,26 +19,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,11 +59,13 @@ apis:
   slug: orca-protocol-api
 - baseURL: https://api.orca.so/v2/solana
   baseurl_source: declared
+  conformant_ops: 0
   description: Token information endpoints
   name: Orca Tokens API
   slug: orca-tokens-api
 - baseURL: https://api.orca.so/v2/solana
   baseurl_source: declared
+  conformant_ops: 0
   description: Whirlpool information endpoints
   name: Orca Whirlpools API
   slug: orca-whirlpools-api
@@ -213,14 +219,14 @@ modified: '2026-10-06'
 name: Orca
 nav: Providers
 network: true
-overview: 'Orca publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Protocol API, Tokens API, and Whirlpools API. Tagged areas include Company, Defi Dex, DeFi, Decentralized Exchange, and Solana.
+overview: 'Orca publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Protocol API, Tokens API, and Whirlpools API. Tagged areas include Company, Defi Dex, DeFi, Decentralized Exchange, and Solana.
 
 
   The Orca catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Orca''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, changelog, and 19 more developer resources.'
-random_paper: 13
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -236,9 +242,20 @@ rules:
   slug: orca-rules
 score:
   band: thin
-  composite: 37.7
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    base: 40.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.69
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -248,11 +265,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 44.5
+    contract_quality: 51.3
     developer_ergonomics: 78.0
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 37.7
+    operational_transparency: 19.0
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -268,9 +285,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

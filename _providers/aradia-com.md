@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Aradia Com Agentic Access
+  name: Aradia Systems Agentic Access
   operation_count: 1
   slug: aradia-com-agentic-access
   summary_line: 1 operation · 1 acting
@@ -150,6 +154,31 @@ common:
   title: ''
   type: Support
   url: https://aradia.com/contact/
+- group: commercial
+  href: https://artifacts.apis.io/aradia-com/terms/aradia-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aradia-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aradia-com/privacy/aradia-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aradia-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aradia-com/compliance/aradia-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aradia-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aradia-com/eligibility/aradia-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aradia-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aradia-com/ai-preferences/aradia-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aradia-com-ai-preferences.yml
 created: '2026-11-01'
 description: Aradia delivers turnkey on-premise private Agentic AI infrastructure on NVIDIA DGX hardware, offering sovereign compute with zero cloud lock‑in and uncapped token usage. Engineering DNA since 1991, Aradia LLC pioneers on‑premise private AI, deploying turnkey NVIDIA DGX hardware clusters and custom multi‑agent runtimes for sovereign enterprise computing. The platform includes comprehensive pricing, compliance, privacy, and terms documentation, and provides a contact portal for support and procurement.
 image: https://aradia.com/assets/images/ARADIA-OG-card.jpg
@@ -168,12 +197,12 @@ overview: 'Aradia Systems is listed with 1 API on the [APIs.io](https://apis.io/
   The Aradia Systems catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aradia Systems'' developer surface includes documentation, pricing, support, and 18 more developer resources.'
+  Aradia Systems'' developer surface includes documentation, pricing, support, and 23 more developer resources.'
 plans:
-- name: Aradia Com Plans Pricing
+- name: Aradia Systems Plans Pricing
   plan_count: 3
   slug: aradia-com-plans-pricing
-random_paper: 14
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 65
@@ -188,24 +217,41 @@ rules:
     warn: 1
   slug: aradia-com-rules
 score:
-  band: emerging
-  composite: 24.9
+  band: thin
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 31.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.72
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 0.0
-    developer_ergonomics: 8.9
-    discoverability: 65.0
+    developer_ergonomics: 16.1
+    discoverability: 85.0
     operational_transparency: 0.0
-  previous_composite: 31.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -222,21 +268,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Aradia Com Domain Security
+  name: Aradia Systems Domain Security
   slug: aradia-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Aradia Com Trust Center
+  name: Aradia Systems Trust Center
   slug: aradia-com-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 skill_count: 1

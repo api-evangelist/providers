@@ -24,67 +24,148 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.9
-  scored_at: '2026-11-06'
+  score: 58.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
-  human_in_the_loop: 13
+  human_in_the_loop: 0
   name: Justt Agentic Access
   operation_count: 23
   slug: justt-agentic-access
-  summary_line: 23 operations · 13 acting · 13 human-in-the-loop
+  summary_line: 23 operations · 13 acting
 api_count: 2
 apis:
 - baseURL: https://api.justt.ai/v1
   baseurl_source: declared
   description: The Chargebacks API from Justt — 4 operation(s) for chargebacks.
   name: Justt Chargebacks API
+  phrasing_intents:
+  - id: ChargebackController_findAll
+    intent: Search chargebacks
+    question: Which chargebacks has Justt flagged for my account?
+  - id: ChargebackItemController_getChargeback
+    intent: Get a chargeback
+    question: What is the status of a specific chargeback?
+  - id: ChargebackItemController_updateChargeback
+    intent: Update a chargeback
+    question: Can I update a chargeback's details?
+  - id: ChargebackItemController_markShouldFight
+    intent: Override whether Justt fights a chargeback
+    question: Can I tell Justt to fight a chargeback even if it would normally represent it?
+  - id: ChargebackItemController_acceptChargeback
+    intent: Accept a chargeback
+    question: How do I accept a chargeback so the funds go back to the customer?
+  - id: ChargebackItemController_getAcceptChargebackStatus
+    intent: Check a chargeback accept status
+    question: Is the accept chargeback process for a chargeback finished yet?
+  phrasing_ops: 6
   slug: justt-chargebacks-api
 - baseURL: https://api.justt.ai/v1
   baseurl_source: declared
   description: The Data Subjects API from Justt — 1 operation(s) for data subjects.
   name: Justt Data Subjects API
+  phrasing_intents:
+  - id: DataSubjectsController_requestDataSubjectRemoval
+    intent: Request a data subject deletion
+    question: How do I erase a customer's personal data under GDPR?
+  phrasing_ops: 1
   slug: justt-data-subjects-api
 - baseURL: https://api.justt.ai/v1
   baseurl_source: declared
   description: The Evidence API from Justt — 2 operation(s) for evidence.
   name: Justt Evidence API
+  phrasing_intents:
+  - id: EvidenceController_submitEvidence
+    intent: Submit evidence for a chargeback
+    question: How do I attach evidence to a chargeback to fight it?
+  - id: EvidenceController_getEvidenceSubmissionStatus
+    intent: Check a chargeback evidence submission
+    question: Has my evidence submission for a chargeback finished?
+  phrasing_ops: 2
   slug: justt-evidence-api
 - baseURL: https://api.justt.ai/v1
   baseurl_source: declared
   description: The Files API from Justt — 1 operation(s) for files.
   name: Justt Files API
+  phrasing_intents:
+  - id: FilesController_create
+    intent: Upload a file
+    question: How do I upload a document or image to Justt?
+  phrasing_ops: 1
   slug: justt-files-api
 - baseURL: https://api.justt.ai/v1
   baseurl_source: declared
   description: The Integrations API from Justt — 2 operation(s) for integrations.
   name: Justt Integrations API
+  phrasing_intents:
+  - id: IntegrationsController_getIntegrations
+    intent: List payment integrations
+    question: Which payment gateways are connected to my account?
+  - id: IntegrationsController_createIntegration
+    intent: Connect a payment gateway
+    question: How do I connect a new payment gateway to my account?
+  - id: IntegrationsController_getIntegration
+    intent: Get a payment integration
+    question: What are the details of one payment integration?
+  - id: IntegrationsController_deactivateIntegration
+    intent: Deactivate a payment integration
+    question: How do I stop a payment gateway from taking new transactions?
+  phrasing_ops: 4
   slug: justt-integrations-api
 - baseURL: https://api.justt.ai/v1
   baseurl_source: declared
   description: The Merchants API from Justt — 2 operation(s) for merchants.
   name: Justt Merchants API
+  phrasing_intents:
+  - id: MerchantsController_getMerchants
+    intent: List merchants
+    question: Which merchants have I set up in Justt?
+  - id: MerchantsController_deactivateMerchant
+    intent: Deactivate a merchant
+    question: How do I stop a merchant from accepting payments without deleting it?
+  - id: MerchantsController_createMerchant
+    intent: Create a merchant
+    question: How do I add a new merchant with its website and contact?
+  - id: MerchantsController_getMerchant
+    intent: Get a merchant
+    question: What are the details of one merchant?
+  phrasing_ops: 4
   slug: justt-merchants-api
 - baseURL: https://api.justt.ai/v1
   baseurl_source: declared
   description: The Pre-chargeback Alerts API from Justt — 3 operation(s) for pre-chargeback alerts.
   name: Justt Pre-chargeback Alerts API
+  phrasing_intents:
+  - id: AlertController_findAll
+    intent: Search pre-chargeback alerts
+    question: Which pre-chargeback alerts have been raised for a transaction?
+  - id: AlertController_findOne
+    intent: Get a pre-chargeback alert
+    question: What action was taken on a specific pre-chargeback alert?
+  - id: PreChargebackAlertsController_createOutcome
+    intent: Record the outcome of a pre-chargeback alert
+    question: How do I mark a pre-chargeback alert as resolved or refunded?
+  phrasing_ops: 3
   slug: justt-pre-chargeback-alerts-api
 - baseURL: https://api.justt.ai/v1
   baseurl_source: declared
@@ -95,6 +176,11 @@ apis:
   baseurl_source: declared
   description: The Transactions API from Justt — 1 operation(s) for transactions.
   name: Justt Transactions API
+  phrasing_intents:
+  - id: TransactionController_createTransaction
+    intent: Record a transaction for a chargeback
+    question: How do I add a transaction to an existing chargeback case?
+  phrasing_ops: 1
   slug: justt-transactions-api
 arazzos:
 - description: 'Pull pre-chargeback alerts from Ethoca / Verifi, read one, and report its outcome back to Justt using the alert networks'' own outcome vocabulary. Note the read operations and the write operation live '
@@ -285,6 +371,26 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/justt/terms/justt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/justt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/justt/privacy/justt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/justt-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/justt/compliance/justt-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/justt-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/justt/eligibility/justt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/justt-eligibility.yml
 created: '2026-08-23'
 description: Justt is an AI-native chargeback management and dispute-representment platform for high-volume merchants. Its Dynamic Arguments engine assembles evidence-backed representment packages for card disputes across 30+ payment service providers (Stripe, Adyen, PayPal, Braintree, Checkout.com, Worldpay, Chase Paymentech, Nuvei and others), and it also handles pre-chargeback alerts from Ethoca, Verifi CDRN and RDR. Justt publishes a public developer portal at developers.justt.ai with three OpenAPI definitions — a REST API for chargebacks, transactions, evidence, files, merchants and integrations; a Pre-Chargeback Alerts API; and an OpenAPI 3.1 webhook-events specification covering eleven signed event types — plus an RFC 9727 /.well-known/api-catalog, an llms.txt documentation index, a sandbox environment, and a Vanta-hosted trust center.
 finops:
@@ -301,18 +407,18 @@ modified: '2026-10-06'
 name: Justt
 nav: Providers
 network: true
-overview: 'Justt publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chargebacks API, Data Subjects API, Evidence API, and 6 more. Tagged areas include Company, Payments, Chargebacks, Disputes, and Fraud Prevention.
+overview: 'Justt publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Chargebacks API, Data Subjects API, Evidence API, and 6 more. Tagged areas include Company, Payments, Chargebacks, Disputes, and Fraud Prevention.
 
 
   The Justt catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Justt''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, sandbox, and 30 more developer resources.'
+  Justt''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, sandbox, and 34 more developer resources.'
 plans:
 - name: Justt Plans Pricing
   plan_count: 0
   slug: justt-plans-pricing
-random_paper: 18
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Justt Rate Limits
@@ -337,23 +443,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 57.7
+  composite: 59.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.32
+      facet: regulatory
+      mean: 19.5
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 57.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.89
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 56.4
+    contract_quality: 58.6
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 53.9
+    operational_transparency: 52.4
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -369,9 +492,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

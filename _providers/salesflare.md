@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 37
-  human_in_the_loop: 1
+  human_in_the_loop: 0
   name: Salesflare Agentic Access
   operation_count: 72
   slug: salesflare-agentic-access
-  summary_line: 72 operations · 37 acting · 1 human-in-the-loop
+  summary_line: 72 operations · 37 acting
 api_count: 2
 apis:
 - baseURL: https://api.salesflare.com
@@ -374,6 +378,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/salesflare-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/salesflare/terms/salesflare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/salesflare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/salesflare/eligibility/salesflare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/salesflare-eligibility.yml
 created: '2026-06-12'
 description: Salesflare is an intelligent CRM built for B2B startups and small businesses that automates data input by pulling contact and company information from emails, calendars, phone logs, and social profiles. The platform provides a REST API for programmatically managing accounts, contacts, opportunities, tasks, and email messages. Developers can use the API to integrate CRM data into their own applications, automate sales workflows, and synchronize data across systems. Salesflare supports bearer token authentication via API keys generated from the settings dashboard, with endpoints covering the full CRM object model including leads, pipelines, and enriched contact records.
 examples:
@@ -416,13 +430,13 @@ modified: '2026-08-13'
 name: Salesflare
 nav: Providers
 network: true
-overview: 'Salesflare publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, AI Message Feedbacks API, AISetings API, and 17 more. Tagged areas include CRM, Sales, B2B, Contacts, and Account.
+overview: 'Salesflare publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accounts API, AI Message Feedbacks API, AISetings API, and 17 more. Tagged areas include CRM, Sales, B2B, Contacts, and Account.
 
 
   The Salesflare catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Salesflare''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, support, signup flow, and 28 more developer resources.'
+  Salesflare''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, support, signup flow, and 30 more developer resources.'
 plans:
 - name: Salesflare Plans Pricing
   plan_count: 9
@@ -430,7 +444,7 @@ plans:
 - name: Salesflare Price Estimates
   plan_count: 0
   slug: salesflare-price-estimates
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Salesflare Rate Limits
@@ -454,23 +468,40 @@ scopes:
   summary_line: 2 scopes · authorizationCode/implicit/clientCredentials
 score:
   band: strong
-  composite: 61.9
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 55.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.47
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 81.2
     catalog_earned_first_party: 20.0
     catalog_gap: 33.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 74.5
     contract_governance: 28.0
-    contract_quality: 54.0
+    contract_quality: 58.8
     developer_ergonomics: 49.4
-    discoverability: 68.3
-    operational_transparency: 42.1
-  previous_composite: 60.9
+    discoverability: 75.0
+    operational_transparency: 38.1
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -486,9 +517,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

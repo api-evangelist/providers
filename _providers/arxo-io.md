@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Reference documentation for the Arxo Law platform.
@@ -51,6 +55,11 @@ apis:
   slug: arxo-io-api
 artifact_total: 13
 common:
+- group: agent
+  href: https://artifacts.apis.io/arxo-io/mcp/arxo-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/arxo-io-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/arxo-io/rules/arxo-io-rules.yml
   title: ''
@@ -179,14 +188,14 @@ modified: '2026-10-29'
 name: arxo-io
 nav: Providers
 network: true
-overview: 'arxo-io is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, LawTech, Legal Tech, RegTech, and Artificial Intelligence.
+overview: 'arxo-io is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Law Tech, Legal Tech, RegTech, and Artificial Intelligence.
 
 
   The arxo-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  arxo-io''s developer surface includes API reference, getting-started guide, documentation, engineering blog, and 15 more developer resources.'
-random_paper: 7
+  arxo-io''s developer surface includes API reference, getting-started guide, documentation, engineering blog, and 16 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -201,35 +210,46 @@ rules:
     warn: 0
   slug: arxo-io-rules
 scopes:
-- name: Arxo Io Scopes
+- name: arxo-io Scopes
   scope_count: 0
   slug: arxo-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 20.4
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    base: 25.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.48
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 57.0
     catalog_earned_first_party: 0.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 19.7
-    contract_quality: 23.5
-    developer_ergonomics: 27.4
-    discoverability: 64.3
-    operational_transparency: 2.6
+    contract_quality: 26.1
+    developer_ergonomics: 47.6
+    discoverability: 66.7
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.8
+  previous_composite: 25.5
   provenance:
     conformance: derived
     contracts:
@@ -237,33 +257,34 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/arxo-io/arxo-io-2026-11-03T121146.png
 security:
 - kind: authentication
-  name: Arxo Io Authentication
+  name: arxo-io Authentication
   slug: arxo-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Arxo Io Domain Security
+  name: arxo-io Domain Security
   slug: arxo-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: arxo-io
 tags:
 - Company
-- LawTech
+- Law Tech
 - Legal Tech
 - RegTech
 - Artificial Intelligence

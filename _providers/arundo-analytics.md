@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -130,6 +134,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/arundo-analytics-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/arundo-analytics/terms/arundo-analytics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arundo-analytics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arundo-analytics/privacy/arundo-analytics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arundo-analytics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arundo-analytics/eligibility/arundo-analytics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arundo-analytics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arundo-analytics/ai-preferences/arundo-analytics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arundo-analytics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arundo-analytics/data-license/arundo-analytics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arundo-analytics-data-license.yml
 coverage:
   checked: '2026-08-06'
   detail: Arundo markets "Arundo Foundation APIs" on its technology page but publishes no developer portal or reference anywhere — the only routes in are the CarbonPath and Marathon apps, which bounce to an Auth0 tenant login, and a Jira Service Management customer portal, while the old api.arundo.com host is a 2017 static S3 bucket that 404s every path.
@@ -160,8 +189,8 @@ network: true
 overview: 'Arundo Analytics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Industrial AI, Industrial IoT, Analytics, and Machine Learning.
 
 
-  Arundo Analytics'' developer surface includes support, engineering blog, authentication, and 16 more developer resources.'
-random_paper: 6
+  Arundo Analytics'' developer surface includes support, engineering blog, authentication, and 21 more developer resources.'
+random_paper: 24
 scopes:
 - name: Arundo Analytics Scopes
   scope_count: 14
@@ -169,9 +198,20 @@ scopes:
   summary_line: 14 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: emerging
-  composite: 20.6
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.18
+      facet: regulatory
+      mean: 13.2
+      score: 27.7
+      weight: 0.15
+    base: 21.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.75
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -179,13 +219,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
-    discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 20.6
+    discoverability: 55.4
+    operational_transparency: 19.0
+  previous_composite: 23.7
   provenance:
     conformance: first-party
   regulatory:
@@ -193,9 +233,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 32.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

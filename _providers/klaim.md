@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -66,6 +70,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/klaim-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/klaim/terms/klaim-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/klaim-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/klaim/privacy/klaim-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/klaim-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/klaim/eligibility/klaim-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/klaim-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/klaim/ai-preferences/klaim-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/klaim-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/klaim/data-license/klaim-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/klaim-data-license.yml
 created: '2026-07-17'
 description: Klaim (Klaim Kapital Technologies Limited / Klaim Holdings Limited) is an Abu Dhabi-founded, UAE-based healthcare fintech that advances working capital against receivables. Healthcare providers, real estate brokers and SMEs submit unpaid insurance claims or invoices, Klaim's AI evaluates and prices the risk in real time, and Klaim advances up to 90% of face value within 24 hours, collecting only when the payer or client settles. Products span Klaim Health (insurance claim advances plus AI denial prediction), Klaim Flow (SME receivables purchasing with an escrow model), Klaim Estate (real estate commission advances) and Klaim Eligible (insurance eligibility verification). Founded in December 2019 by Karim Dakki and Ahmad Ghafour, backed by Techstars, and operating across the GCC, North Africa and Turkey. Klaim publishes no public developer portal, API documentation or machine-readable API description at this time.
 image: https://klaim.ai/logo-dark.svg
@@ -75,12 +104,23 @@ name: Klaim
 nav: Providers
 network: true
 overview: Klaim is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fintech, Healthcare, and Insurance.
-random_paper: 22
+random_paper: 6
 score:
   band: minimal
-  composite: 9.1
+  composite: 10.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 11.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.48
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -88,7 +128,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
@@ -102,15 +142,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 9.1
+  previous_composite: 10.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

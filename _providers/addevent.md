@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Addevent Agentic Access
+  name: AddEvent Agentic Access
   operation_count: 22
   slug: addevent-agentic-access
   summary_line: 22 operations · 10 acting
@@ -52,33 +56,112 @@ apis:
   baseurl_source: declared
   description: The Calendar subscribers API from AddEvent — 2 operation(s) for calendar subscribers.
   name: AddEvent Calendar subscribers API
+  phrasing_intents:
+  - id: search-calendar-subscribers
+    intent: Search calendar subscribers
+    question: Which calendars are subscribed to my calendar feed?
+  - id: retrieve-calendar-subscriber
+    intent: Get a calendar subscriber
+    question: How do I look up one calendar subscriber by ID?
+  - id: delete-calendar-subscriber
+    intent: Delete a calendar subscriber
+    question: How do I permanently remove a calendar subscriber?
+  phrasing_ops: 3
   slug: addevent-calendar-subscribers-api
 - baseURL: https://api.addevent.com/calevent/v2
   baseurl_source: declared
   description: The Calendars API from AddEvent — 2 operation(s) for calendars.
   name: AddEvent Calendars API
+  phrasing_intents:
+  - id: create-calendar
+    intent: Create a calendar
+    question: How do I create a new calendar?
+  - id: search-calendars
+    intent: Search my calendars
+    question: Which calendars have I created?
+  - id: retrieve-calendar
+    intent: Get a calendar
+    question: What are the details of one calendar?
+  - id: update-calendar
+    intent: Update a calendar
+    question: Can I change the color or timezone of an existing calendar?
+  - id: delete-calendar
+    intent: Delete a calendar
+    question: How do I permanently delete a calendar?
+  phrasing_ops: 5
   slug: addevent-calendars-api
 - baseURL: https://api.addevent.com/calevent/v2
   baseurl_source: declared
   description: The Events API from AddEvent — 2 operation(s) for events.
   name: AddEvent Events API
+  phrasing_intents:
+  - id: create-event
+    intent: Create an event on a calendar
+    question: How do I add an event to a calendar?
+  - id: search-events
+    intent: Search my events
+    question: How do I find events I created on a calendar?
+  - id: retrieve-event
+    intent: Get an event
+    question: What are the details of one event?
+  - id: update-event
+    intent: Update an event
+    question: How do I change an event's time or title?
+  - id: delete-event
+    intent: Delete an event
+    question: Can I permanently delete an event?
+  phrasing_ops: 5
   slug: addevent-events-api
 - baseURL: https://api.addevent.com/calevent/v2
   baseurl_source: declared
   description: The RSVP attendees API from AddEvent — 3 operation(s) for rsvp attendees.
   name: AddEvent RSVP attendees API
+  phrasing_intents:
+  - id: create-rsvp-attendee
+    intent: RSVP a person for an event
+    question: How do I add a guest to an event by email?
+  - id: search-rsvp-attendees
+    intent: Search RSVP attendees
+    question: Who has RSVP'd to a particular event?
+  - id: retrieve-rsvp-attendee
+    intent: Get an RSVP attendee
+    question: What's the RSVP response of one attendee?
+  - id: update-rsvp-attendee
+    intent: Change an RSVP response
+    question: Can I change a guest's RSVP from maybe to going?
+  - id: delete-rsvp-attendee
+    intent: Cancel an RSVP
+    question: Can I remove a guest from an event?
+  phrasing_ops: 5
   slug: addevent-rsvp-attendees-api
 - baseURL: https://api.addevent.com/calevent/v2
   baseurl_source: declared
   description: The Templates API from AddEvent — 3 operation(s) for templates.
   name: AddEvent Templates API
+  phrasing_intents:
+  - id: list-calendar-templates
+    intent: List calendar templates
+    question: Which calendar landing page templates do I have?
+  - id: list-rsvp-forms
+    intent: List RSVP forms
+    question: What RSVP forms have I created for events?
+  - id: list-event-templates
+    intent: List event templates
+    question: Which event landing page templates do I have?
+  phrasing_ops: 3
   slug: addevent-templates-api
 - baseURL: https://api.addevent.com/calevent/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Timezones API from AddEvent — 1 operation(s) for timezones.
   name: AddEvent Timezones API
+  phrasing_intents:
+  - id: list-timezones
+    intent: List timezones supported by AddEvent
+    question: Which timezones can I set on my events?
+  phrasing_ops: 1
   slug: addevent-timezones-api
-artifact_total: 17
+artifact_total: 18
 common:
 - group: auth
   href: https://artifacts.apis.io/addevent/well-known/addevent-addevent-security.txt
@@ -249,8 +332,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.addevent.com/c/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/addevent/terms/addevent-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/addevent-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/addevent/privacy/addevent-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/addevent-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/addevent/compliance/addevent-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/addevent-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/addevent/eligibility/addevent-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/addevent-eligibility.yml
 created: '2026-10-27'
 description: AddEvent provides calendar integration tools that let websites and apps add events to users’ calendars via simple buttons, dynamic links, and subscription calendars. Their platform includes RSVP forms, analytics, and marketing features to reduce no‑shows and improve event attendance. Developers can access a RESTful Calendar Events API, documentation, and SDKs to embed scheduling functionality across multiple platforms.
+finops:
+- has_sources: true
+  method: derived
+  name: AddEvent Finops
+  primary_unit: seat
+  service_category: ''
+  slug: addevent-finops
+  template: false
 image: https://cdn.addevent.com/web/images/opengraph-image.png
 jsonld:
 - class_count: 15
@@ -262,18 +373,18 @@ modified: '2026-10-27'
 name: AddEvent
 nav: Providers
 network: true
-overview: 'AddEvent publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calendar subscribers API, Calendars API, Events API, and 3 more. Tagged areas include Calendar, Integration, Marketing, Software-as-a-Service, and Event.
+overview: 'AddEvent publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Calendar subscribers API, Calendars API, Events API, and 3 more. Tagged areas include Calendar, Integration, Marketing, Software-as-a-Service, and Event.
 
 
   The AddEvent catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AddEvent''s developer surface includes authentication, support, changelog, getting-started guide, documentation, API reference, pricing, and 30 more developer resources.'
+  AddEvent''s developer surface includes authentication, support, changelog, getting-started guide, documentation, API reference, pricing, and 34 more developer resources.'
 plans:
-- name: Addevent Plans Pricing
+- name: AddEvent Plans Pricing
   plan_count: 7
   slug: addevent-plans-pricing
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -288,30 +399,47 @@ rules:
     warn: 5
   slug: addevent-rules
 score:
-  band: developing
-  composite: 52.1
+  band: exemplar
+  composite: 69.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.11
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 65.8
+    artifact_dirs: 35
+    catalog_earned: 68.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 49.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.8
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 65.9
-    developer_ergonomics: 38.7
-    discoverability: 73.2
-    operational_transparency: 26.3
+    contract_quality: 76.5
+    developer_ergonomics: 56.5
+    discoverability: 83.9
+    operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.9
+  previous_composite: 67.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -327,29 +455,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/addevent/addevent-2026-11-03T120246.png
 security:
 - kind: authentication
-  name: Addevent Authentication
+  name: AddEvent Authentication
   slug: addevent-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Addevent Domain Security
+  name: AddEvent Domain Security
   slug: addevent-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Addevent Vulnerability Disclosure
+  name: AddEvent Vulnerability Disclosure
   slug: addevent-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Addevent Trust Center
+  name: AddEvent Trust Center
   slug: addevent-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 skill_count: 3

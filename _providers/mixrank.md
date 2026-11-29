@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 2
   human_in_the_loop: 0
-  name: Mixrank Agentic Access
+  name: MixRank Agentic Access
   operation_count: 77
   slug: mixrank-agentic-access
-  summary_line: 77 operations · 4 acting
+  summary_line: 77 operations · 2 acting
 api_count: 1
 apis:
 - baseURL: https://api.mixrank.com/v2/json/
@@ -321,12 +325,42 @@ common:
   title: ''
   type: Support
   url: mailto:support@mixrank.com
+- group: commercial
+  href: https://artifacts.apis.io/mixrank/terms/mixrank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mixrank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mixrank/privacy/mixrank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mixrank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mixrank/compliance/mixrank-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mixrank-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mixrank/eligibility/mixrank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mixrank-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mixrank/ai-preferences/mixrank-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mixrank-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mixrank/data-license/mixrank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mixrank-data-license.yml
 created: '2026-07-17'
 description: MixRank curates ultra-high-frequency technographic, firmographic, and people data for enterprise data teams, refreshed as often as hourly. Its datasets cover 45M+ company profiles, 800M+ employee/people profiles, 20M+ iOS and Android mobile apps with granular SDK-install intelligence, in-app purchases, app rankings and privacy labels, and web technographics across 80M+ websites. MixRank exposes these datasets through a JSON REST Data API (Enrich, Match, segment queries, email verification, mobile app & SDK intelligence, and web tags) as well as flat-file feeds and native cloud deliveries (PostgreSQL, Snowflake, Amazon Redshift, BigQuery). Customers use it for B2B data enrichment, investment intelligence, fraud prevention and identity resolution, mobile/SDK competitive intelligence, and candidate enrichment.
 finops:
 - has_sources: true
   method: derived
-  name: Mixrank Finops
+  name: MixRank Finops
   primary_unit: ''
   service_category: ''
   slug: mixrank-finops
@@ -337,21 +371,21 @@ modified: '2026-08-14'
 name: MixRank
 nav: Providers
 network: true
-overview: 'MixRank publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Audience Segments API, Companies API, and 13 more. Tagged areas include Company, Data, Technographics, Firmographics, and People Data.
+overview: 'MixRank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Account API, Audience Segments API, Companies API, and 13 more. Tagged areas include Company, Data, Technographics, Firmographics, and People Data.
 
 
   The MixRank catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MixRank''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, authentication, code examples, and 23 more developer resources.'
+  MixRank''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, authentication, code examples, and 29 more developer resources.'
 plans:
-- name: Mixrank Plans
+- name: MixRank Plans
   plan_count: 0
   slug: mixrank-plans
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 4
-  name: Mixrank Rate Limits
+  name: MixRank Rate Limits
   slug: mixrank-rate-limits
 rules:
 - authorship: generated
@@ -368,9 +402,26 @@ rules:
   slug: mixrank-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.97
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -378,13 +429,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 54.2
+    contract_quality: 56.0
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 53.1
+    operational_transparency: 35.7
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -406,9 +457,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -416,11 +467,11 @@ score:
 screenshot: https://apis.io/screenshots/mixrank/mixrank-2026-08-07T183827.png
 security:
 - kind: authentication
-  name: Mixrank Authentication
+  name: MixRank Authentication
   slug: mixrank-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Mixrank Domain Security
+  name: MixRank Domain Security
   slug: mixrank-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

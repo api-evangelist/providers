@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 3
@@ -102,6 +106,7 @@ apis:
   slug: bullish-amm-instructions-api
 - baseURL: https://api.exchange.bullish.com/trading-api
   baseurl_source: declared
+  conformant_ops: 1
   description: Non-authenticated APIs for accessing general asset data information
   name: Bullish Asset Data API
   slug: bullish-asset-data-api
@@ -137,6 +142,7 @@ apis:
   slug: bullish-derivatives-public-api
 - baseURL: https://api.exchange.bullish.com/trading-api
   baseurl_source: declared
+  conformant_ops: 1
   description: The general API from Bullish — 2 operation(s) for general.
   name: Bullish General API
   slug: bullish-general-api
@@ -152,16 +158,19 @@ apis:
   slug: bullish-idb-api
 - baseURL: https://api.exchange.bullish.com/trading-api
   baseurl_source: declared
+  conformant_ops: 1
   description: The index-price-data API from Bullish — 2 operation(s) for index-price-data.
   name: Bullish Index Price Data API
   slug: bullish-index-price-data-api
 - baseURL: https://api.exchange.bullish.com/trading-api
   baseurl_source: declared
+  conformant_ops: 3
   description: Non-authenticated APIs for accessing general market data information
   name: Bullish Market Data API
   slug: bullish-market-data-api
 - baseURL: https://api.exchange.bullish.com/trading-api
   baseurl_source: declared
+  conformant_ops: 2
   description: The market-history-data API from Bullish — 4 operation(s) for market-history-data.
   name: Bullish Market History Data API
   slug: bullish-market-history-data-api
@@ -480,6 +489,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/bullish/terms/bullish-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bullish-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/bullish/deprecation/bullish-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/bullish-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bullish/compliance/bullish-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bullish-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bullish/eligibility/bullish-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bullish-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bullish/data-license/bullish-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bullish-data-license.yml
 created: '2026-08-08'
 description: 'Bullish is an institutional digital-asset exchange and custodian operating a regulated spot, perpetual, dated-futures and options venue with an integrated automated market maker, deterministic central limit order book matching, and qualified custody. It publishes a genuinely machine-readable API estate: a 79-operation OpenAPI 3.0.3 Trading API covering markets, orders, trades, AMM instructions, derivatives positions, portfolio-margin simulation, OTC and inter-dealer-broker booking, custody deposits and withdrawals, and history; six AsyncAPI 3.0.0 WebSocket documents for order book, trades, ticks, auction, index and private account data; and a FIX 4.2/5.0 order-entry and drop-copy surface. Authentication is JWT bearer minted from a client-signed ECDSA R1 or HMAC login rather than OAuth. Bullish is licensed or registered with the Gibraltar Financial Services Commission, BaFin (MiCA CASP and qualified crypto custodian), the Hong Kong SFC, FinCEN and NYDFS, and lists on the NYSE
   as BLSH.'
@@ -489,14 +523,14 @@ modified: '2026-08-08'
 name: Bullish
 nav: Providers
 network: true
-overview: 'Bullish publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Deprecated Features and APIs, WebSocket Multi-Order Book API, WebSocket Anonymous Trades API, and 29 more. Tagged areas include Digital Assets, Cryptocurrency, Exchange, Trading, and Derivatives.
+overview: 'Bullish publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Deprecated Features and APIs, WebSocket Multi-Order Book API, WebSocket Anonymous Trades API, and 29 more. Tagged areas include Digital Assets, Cryptocurrency, Exchange, Trading, and Derivatives.
 
 
   The Bullish catalog on APIs.io includes 6 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Bullish''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, pricing, and 33 more developer resources.'
-random_paper: 11
+  Bullish''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, pricing, and 38 more developer resources.'
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Bullish Rate Limits
@@ -516,9 +550,26 @@ rules:
   slug: bullish-rules
 score:
   band: strong
-  composite: 62.5
+  composite: 63.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.85
+      facet: regulatory
+      mean: 20.6
+      score: 46.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.67
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -526,13 +577,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 57.3
+    contract_quality: 61.3
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 84.2
-  previous_composite: 62.5
+    operational_transparency: 83.3
+  previous_composite: 63.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -548,9 +599,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 40.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 46.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

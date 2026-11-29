@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-06'
+  score: 44.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -56,56 +60,159 @@ apis:
   baseurl_source: spec
   description: Read employee, contractor, and member information from the Justworks Partner API. Provides access to member profiles, employment history, pay history, custom-field values, and U.S. tax identifiers (SS
   name: Justworks Members API
+  phrasing_intents:
+  - id: listMembers
+    intent: List company members
+    question: Who are the active employees in my company?
+  - id: getMember
+    intent: Get a company member
+    question: What are the details of one employee?
+  - id: listMemberCustomFieldValues
+    intent: List a member's custom field values
+    question: What custom field values are set for a member?
+  - id: getMemberTaxId
+    intent: Get a U.S. employee's Social Security number
+    question: Can I retrieve an employee's U.S. Social Security number?
+  phrasing_ops: 4
   slug: justworks-members-api
 - baseURL: https://public-api.justworks.com
   baseurl_source: spec
   description: Read company-level data from the Justworks Partner API including company identity, departments, offices, bank account on file (masked), verified business information, custom-field definitions, and the
   name: Justworks Company API
+  phrasing_intents:
+  - id: getCompany
+    intent: Get company identity and offices
+    question: What is my company's legal name and address?
+  - id: getCompanyBankAccount
+    intent: Get the company bank account
+    question: What bank account is on file for the company?
+  - id: getCompanyBusinessInfo
+    intent: Get verified business identifiers
+    question: What are the company's EIN and tax ID?
+  - id: listCompanyCustomFields
+    intent: List custom field definitions
+    question: What custom fields are defined for the company?
+  - id: listCompanyJurisdictions
+    intent: List operating jurisdictions
+    question: In which states or countries does the company operate?
+  phrasing_ops: 5
   slug: justworks-company-api
 - baseURL: https://public-api.justworks.com
   baseurl_source: spec
   description: Manage employee deductions — list deduction types, create one-time and recurring deductions, update existing deductions, and cancel deductions in bulk. The primary write surface of the Justworks Partn
   name: Justworks Deductions API
+  phrasing_intents:
+  - id: listDeductions
+    intent: List company deductions
+    question: What deductions are set up for a member?
+  - id: createDeductions
+    intent: Create company deductions
+    question: How do I set up a new deduction for a member?
+  - id: updateDeductions
+    intent: Update existing deductions
+    question: How do I change the amount or frequency of an existing deduction?
+  - id: cancelDeductions
+    intent: Cancel deductions
+    question: How do I stop a deduction that hasn't run yet?
+  phrasing_ops: 4
   slug: justworks-deductions-api
 - baseURL: https://public-api.justworks.com
   baseurl_source: spec
   description: 'Manage Justworks Partner API webhooks. Justworks signs every request, delivers events at-least-once with automatic retries, and closes a webhook on sustained failures (resumable via API). Event types '
   name: Justworks Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks registered on the installation
+    question: Which webhooks are registered on my installation?
+  - id: resumeWebhook
+    intent: Resume a webhook closed for failures
+    question: How do I get a webhook that failed repeatedly delivering again?
+  - id: simulateWebhook
+    intent: Simulate a webhook delivery
+    question: How do I test my webhook listener with a simulated payload?
+  phrasing_ops: 3
   slug: justworks-webhooks-api
 - baseURL: https://public-api.justworks.com
   baseurl_source: spec
   description: Read access to Justworks deduction type catalog
   name: Justworks Deduction Types API
+  phrasing_intents:
+  - id: listDeductionTypes
+    intent: List deduction type codes and descriptions
+    question: What deduction type codes does Justworks define?
+  phrasing_ops: 1
   slug: justworks-deduction-types-api
 - baseURL: https://public-api.justworks.com
   baseurl_source: spec
   description: Read access to payroll runs and per-payroll fees
   name: Justworks Payrolls API
+  phrasing_intents:
+  - id: listPayrolls
+    intent: List payroll runs for a date range
+    question: How do I get the gross and net pay for every payroll run between two dates?
+  - id: listPayrollFees
+    intent: List fees applied to a payroll run
+    question: Which fees were charged on a particular payroll run?
+  phrasing_ops: 2
   slug: justworks-payrolls-api
 - baseURL: https://public-api.justworks.com
   baseurl_source: spec
   description: Read access to per-member paystubs
   name: Justworks Paystubs API
+  phrasing_intents:
+  - id: listPaystubsForPayroll
+    intent: List paystubs for a payroll run
+    question: How do I get each employee's paystub summary for a payroll run?
+  - id: getPaystub
+    intent: Get one employee's paystub
+    question: What were the earnings, deductions and employer contributions on a single paystub?
+  phrasing_ops: 2
   slug: justworks-paystubs-api
 - baseURL: https://public-api.justworks.com
   baseurl_source: spec
   description: Asynchronous balance reports for time-off policies
   name: Justworks Time Off Balances API
+  phrasing_intents:
+  - id: createTimeOffBalancesReport
+    intent: Request a time-off balance report
+    question: How do I get a report of an employee's time-off balance as of a certain date?
+  - id: getTimeOffBalancesReport
+    intent: Get a time-off balance report
+    question: Has my time-off balance report finished processing?
+  phrasing_ops: 2
   slug: justworks-time-off-balances-api
 - baseURL: https://public-api.justworks.com
   baseurl_source: spec
   description: Read access to time-off policy catalog
   name: Justworks Time Off Policies API
+  phrasing_intents:
+  - id: listTimeOffPolicies
+    intent: List time-off policies
+    question: Which time-off policies are configured for our company?
+  phrasing_ops: 1
   slug: justworks-time-off-policies-api
 - baseURL: https://public-api.justworks.com
   baseurl_source: spec
   description: Read access to time-off requests submitted by members
   name: Justworks Time Off Requests API
+  phrasing_intents:
+  - id: listTimeOffRequests
+    intent: List time-off requests
+    question: Who has taken time off between two dates?
+  phrasing_ops: 1
   slug: justworks-time-off-requests-api
 - baseURL: https://public-api.justworks.com
   baseurl_source: spec
   description: OAuth 2.0 token endpoints
   name: Justworks O Auth API
+  phrasing_intents:
+  - id: obtainOAuthToken
+    intent: Exchange an authorization code for an access token
+    question: How do I turn an authorization code into an access token?
+  - id: revokeOAuthToken
+    intent: Revoke an access or refresh token
+    question: How do I invalidate an access token?
+  phrasing_ops: 2
   slug: justworks-oauth-api
 artifact_total: 60
 collections:
@@ -325,7 +432,7 @@ modified: '2026-05-25'
 name: Justworks
 nav: Providers
 network: true
-overview: 'Justworks publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Members API, Company API, Deductions API, and 8 more. Tagged areas include PEO, Payroll, Human Resources, Benefits, and Health Insurance.
+overview: 'Justworks publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Members API, Company API, Deductions API, and 8 more. Tagged areas include PEO, Payroll, Human Resources, Benefits, and Health Insurance.
 
 
   The Justworks catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -339,7 +446,7 @@ plans:
 - name: Justworks Price Estimates
   plan_count: 0
   slug: justworks-price-estimates
-random_paper: 12
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Justworks Rate Limits
@@ -363,9 +470,26 @@ scopes:
   summary_line: 15 scopes · authorizationCode
 score:
   band: developing
-  composite: 47.0
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 18.8
+      score: 34.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.5
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 66.3
     catalog_earned_first_party: 12.0
     catalog_gap: 48.8
@@ -373,12 +497,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 43.6
     contract_governance: 9.8
-    contract_quality: 58.9
+    contract_quality: 66.1
     developer_ergonomics: 51.2
-    discoverability: 60.0
-    operational_transparency: 18.4
+    discoverability: 66.7
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -386,7 +510,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 47.0
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     contracts:
@@ -401,8 +525,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 34.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

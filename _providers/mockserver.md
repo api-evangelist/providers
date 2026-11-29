@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 6
-  name: Mockserver Agentic Access
+  name: MockServer Agentic Access
   operation_count: 10
   slug: mockserver-agentic-access
   summary_line: 10 operations · 10 acting · 6 human-in-the-loop
@@ -155,12 +159,22 @@ common:
   title: ''
   type: LlmsText
   url: https://mock-server.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mockserver/terms/mockserver-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mockserver-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/mockserver/data-license/mockserver-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mockserver-data-license.yml
 created: '2025-01-08'
 description: MockServer enables easy mocking of any system you integrate with via HTTP or HTTPS (e.g. services, web sites, etc) with clients in Java, JavaScript, and Ruby and a simple REST API. MockServer can be used to mock APIs that are not yet fully developed, isolate the system under test for reliable testing, simulate slow or faulty endpoints, and record/replay requests.
 finops:
 - has_sources: false
   method: generated
-  name: Mockserver Finops
+  name: MockServer Finops
   primary_unit: request
   service_category: API
   slug: mockserver-finops
@@ -171,21 +185,21 @@ modified: '2026-05-19'
 name: MockServer
 nav: Providers
 network: true
-overview: 'MockServer publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Control API, Expectation API, and Verify API. Tagged areas include Mocking, Mock Servers, Testing, Service Virtualization, and HTTP.
+overview: 'MockServer publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Control API, Expectation API, and Verify API. Tagged areas include Mocking, Mock Servers, Testing, Service Virtualization, and HTTP.
 
 
   The MockServer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MockServer''s developer surface includes documentation, getting-started guide, and 16 more developer resources.'
+  MockServer''s developer surface includes documentation, getting-started guide, and 18 more developer resources.'
 plans:
-- name: Mockserver Plans Pricing
+- name: MockServer Plans Pricing
   plan_count: 3
   slug: mockserver-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Mockserver Rate Limits
+  name: MockServer Rate Limits
   slug: mockserver-rate-limits
 rules:
 - authorship: generated
@@ -202,9 +216,31 @@ rules:
   slug: mockserver-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: base
+      contribution: 7.05
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.39
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -212,16 +248,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 36.7
+    contract_quality: 40.0
     developer_ergonomics: 21.4
     discoverability: 64.3
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 33.9
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     contracts:
@@ -235,8 +271,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -244,11 +280,11 @@ score:
 screenshot: https://apis.io/screenshots/mockserver/mockserver-2026-06-20T185638.png
 security:
 - kind: domain-security
-  name: Mockserver Domain Security
+  name: MockServer Domain Security
   slug: mockserver-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Mockserver Vulnerability Disclosure
+  name: MockServer Vulnerability Disclosure
   slug: mockserver-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: mockserver

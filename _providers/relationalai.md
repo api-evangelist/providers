@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -165,12 +169,42 @@ common:
   title: ''
   type: WellKnown
   url: well-known/relationalai-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/relationalai/terms/relationalai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/relationalai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/relationalai/privacy/relationalai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/relationalai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/relationalai/compliance/relationalai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/relationalai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/relationalai/eligibility/relationalai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/relationalai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/relationalai/ai-preferences/relationalai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/relationalai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/relationalai/data-license/relationalai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/relationalai-data-license.yml
 created: '2026-07-17'
 description: RelationalAI is a decision-intelligence platform delivered as a Native App inside Snowflake. Its core product, Rel, builds a semantic model from data in Snowflake and reasons over it — combining graph analytics, rules, predictive graph neural networks, and prescriptive optimization — to answer high-stakes business questions (supply chain, pricing, inventory, demand forecasting) with transparent, validatable reasoning steps. Developers work through PyRel (the `relationalai` Python SDK), the `rai` CLI, and per-language HTTP SDKs (JavaScript, Julia, Java), with queries compiled to the protobuf Logical Query Protocol (LQP) and executed on RelationalAI engines running in Snowflake. RelationalAI publishes its own coding-agent Skills to drive the workflow.
 finops:
 - has_sources: true
   method: derived
-  name: Relationalai Finops
+  name: RelationalAI Finops
   primary_unit: rel unit
   service_category: ''
   slug: relationalai-finops
@@ -184,17 +218,28 @@ network: true
 overview: 'RelationalAI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Decision Intelligence, Knowledge Graph, Semantic Layer, and Snowflake.
 
 
-  RelationalAI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, CLI, and 20 more developer resources.'
+  RelationalAI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, CLI, and 26 more developer resources.'
 plans:
-- name: Relationalai Plans Pricing
+- name: RelationalAI Plans Pricing
   plan_count: 4
   slug: relationalai-plans-pricing
 random_paper: 21
 score:
   band: developing
-  composite: 52.7
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 52.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.11
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
@@ -204,11 +249,11 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 73.8
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 52.7
+    operational_transparency: 19.0
+  previous_composite: 53.1
   provenance:
     conformance: first-party
     skills: first-party
@@ -223,9 +268,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -234,15 +279,15 @@ score:
 screenshot: https://apis.io/screenshots/relationalai/relationalai-2026-09-02T153306.png
 security:
 - kind: authentication
-  name: Relationalai Authentication
+  name: RelationalAI Authentication
   slug: relationalai-authentication
   summary_line: snowflake-connection · 1 scheme
 - kind: domain-security
-  name: Relationalai Domain Security
+  name: RelationalAI Domain Security
   slug: relationalai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Relationalai Trust Center
+  name: RelationalAI Trust Center
   slug: relationalai-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: relationalai

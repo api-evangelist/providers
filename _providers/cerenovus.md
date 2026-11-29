@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 8
 common:
@@ -151,6 +155,31 @@ common:
   title: ''
   type: Careers
   url: https://www.cerenovus.ai/careers
+- group: commercial
+  href: https://artifacts.apis.io/cerenovus/terms/cerenovus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cerenovus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cerenovus/privacy/cerenovus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cerenovus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cerenovus/eligibility/cerenovus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cerenovus-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cerenovus/ai-preferences/cerenovus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cerenovus-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cerenovus/data-license/cerenovus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cerenovus-data-license.yml
 created: '2026-07-17'
 description: Cerenovus Inc. (cerenovus.ai) is a San Francisco AI software company backed by Y Combinator (S26 batch). Cerenovus is both the company and the product — earlier product names have been retired, and Compendium is its internal workspace rather than a public offering. It reads the records an organization already produces (email, contracts, invoices, ledgers, tickets, calendars, meeting notes and documents), resolves the same customer, vendor or person across systems into one entity, runs deterministic scans for countable problems such as duplicate payments, dormant vendors and missed discount windows, then uses models to investigate what the scans surface and returns ranked findings with every claim cited back to the source record. It is sold as eight standalone engagements — operational due diligence, value creation plan, post-merger integration, exit readiness, operational diagnostic, decision intelligence, operational foresight and early warning, and spend and vendor intelligence
   — to enterprises, middle-market companies, private equity firms, consulting and advisory firms, and corporate development teams. Cerenovus publishes no developer portal, API reference or machine-readable specification; the only machine surface found is an undocumented, OAuth-protected remote MCP server at api.cerenovus.ai/mcp. Not affiliated with the similarly named Johnson & Johnson MedTech neurovascular device business.
@@ -167,12 +196,12 @@ network: true
 overview: 'Cerenovus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Enterprise Software, and Decision Intelligence.
 
 
-  Cerenovus'' developer surface includes authentication and 23 more developer resources.'
+  Cerenovus'' developer surface includes authentication and 28 more developer resources.'
 plans:
 - name: Cerenovus Plans Pricing
   plan_count: 0
   slug: cerenovus-plans-pricing
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Cerenovus Rate Limits
@@ -184,9 +213,20 @@ scopes:
   summary_line: 9 scopes · authorizationCode
 score:
   band: emerging
-  composite: 22.2
+  composite: 24.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    base: 20.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.92
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -194,13 +234,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 58.3
-    operational_transparency: 15.8
-  previous_composite: 22.2
+    discoverability: 68.3
+    operational_transparency: 14.3
+  previous_composite: 24.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -210,8 +250,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

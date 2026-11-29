@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -85,6 +89,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://diffusion.io/privacy
+- group: other
+  href: https://artifacts.apis.io/diffusion-io/privacy/diffusion-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/diffusion-io-privacy-policy.yml
 coverage:
   checked: '2026-10-29'
   detail: Standard OpenAPI discovery URLs on diffusion.io and app.diffusion.io returned 404 or HTML login pages, and api.diffusion.io did not resolve.
@@ -103,45 +112,56 @@ modified: '2026-10-29'
 name: Diffusion
 nav: Providers
 network: true
-overview: 'Diffusion is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Enterprise, SoftwareFactory, Artificial Intelligence, Automation, and Platform.
+overview: 'Diffusion is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Enterprise, Software Factory, Artificial Intelligence, Automation, and Platform.
 
 
-  Diffusion''s developer surface includes engineering blog, getting-started guide, support, and 7 more developer resources.'
+  Diffusion''s developer surface includes engineering blog, getting-started guide, support, and 8 more developer resources.'
 plans:
-- name: Diffusion Io Plans Pricing
+- name: Diffusion Plans Pricing
   plan_count: 0
   slug: diffusion-io-plans-pricing
-random_paper: 4
+random_paper: 6
 scopes:
-- name: Diffusion Io Scopes
+- name: Diffusion Scopes
   scope_count: 0
   slug: diffusion-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 9.0
+  band: emerging
+  composite: 12.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 12.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.16
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 19.0
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 12.6
+  previous_composite: 12.2
   provenance:
     conformance: unknown
     mcp: derived
@@ -150,9 +170,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -161,17 +181,17 @@ score:
 screenshot: https://apis.io/screenshots/diffusion-io/diffusion-io-2026-11-03T130721.png
 security:
 - kind: authentication
-  name: Diffusion Io Authentication
+  name: Diffusion Authentication
   slug: diffusion-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Diffusion Io Domain Security
+  name: Diffusion Domain Security
   slug: diffusion-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: diffusion-io
 tags:
 - Enterprise
-- SoftwareFactory
+- Software Factory
 - Artificial Intelligence
 - Automation
 - Platform

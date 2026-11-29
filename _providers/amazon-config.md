@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -21,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 67
+- acting_count: 74
   human_in_the_loop: 1
   name: Amazon Config Agentic Access
-  operation_count: 92
+  operation_count: 102
   slug: amazon-config-agentic-access
-  summary_line: 92 operations · 67 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 102 operations · 74 acting · 1 human-in-the-loop
+api_count: 3
 apis:
 - baseURL: https://config.amazonaws.com
   baseurl_source: declared
@@ -63,7 +68,7 @@ apis:
   description: The Config Operations API from Amazon Config — 6 operation(s) for config operations.
   name: Amazon Config Config Operations API
   slug: amazon-config-operations-api
-artifact_total: 1347
+artifact_total: 1361
 collections:
 - collection_type: open
   name: 'AWS Config #X Amz Target=StarlingDoveService.BatchGetAggregateResourceConfig #X Amz Target=StarlingDoveService.BatchGetAggregateResourceConfig #X Amz Target=StarlingDoveService.BatchGetAggregateResourceConfig API'
@@ -343,6 +348,90 @@ collections:
   slug: open-amazon-config-x-amz-target-starlingdoveservice-untagresource-api
 common:
 - group: commercial
+  href: https://artifacts.apis.io/amazon-config/finops/amazon-config-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amazon-config-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-config/rate-limits/amazon-config-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-config-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-config/rules/amazon-config-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-config-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-config/rules/amazon-config-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-config-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-config/rules/amazon-config-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-config-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-config/json-ld/amazon-config-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-config-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-config/vocabulary/amazon-config-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-config-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-config/data-model/amazon-config-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-config-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-config/cli/amazon-config-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-config-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/config/latest/developerguide/DocumentHistory.html
+- group: other
+  href: https://artifacts.apis.io/amazon-config/hosts/amazon-config-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-config-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-config/vendors/amazon-config-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-config-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-config/packages/amazon-config-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-config-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: other
+  title: ''
+  type: Leadership
+  url: https://aws.amazon.com/products/management/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
+- group: commercial
   href: https://artifacts.apis.io/amazon-config/plans/amazon-config-plans-pricing.yml
   title: ''
   type: Plans
@@ -487,6 +576,31 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/amazon-config-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-config/terms/amazon-config-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-config-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-config/privacy/amazon-config-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-config-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-config/compliance/amazon-config-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-config-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-config/eligibility/amazon-config-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-config-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-config/ai-preferences/amazon-config-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-config-ai-preferences.yml
 created: '2024-01-15'
 description: AWS Config provides a detailed view of the configuration of AWS resources in your AWS account. This includes how the resources are related to one another and how they were configured in the past, enabling assessment, auditing, and evaluation of configurations for compliance and security governance. It records configuration changes continuously, evaluates compliance against rules, and supports automated remediation of noncompliant resources.
 examples:
@@ -1321,9 +1435,45 @@ integrations:
 - description: Create custom Config rules using Lambda functions for organization-specific compliance requirements.
   name: AWS Lambda
 json_schemas:
+- name: AssociateResourceTypesRequest
+  property_count: 2
+  slug: amazon-config-associate-resource-types-request
+- name: DeleteConnectorRequest
+  property_count: 1
+  slug: amazon-config-delete-connector-request
+- name: DeleteServiceLinkedConfigurationRecorderRequest
+  property_count: 2
+  slug: amazon-config-delete-service-linked-configuration-recorder-request
+- name: DisassociateResourceTypesRequest
+  property_count: 2
+  slug: amazon-config-disassociate-resource-types-request
+- name: GetConnectorRequest
+  property_count: 1
+  slug: amazon-config-get-connector-request
+- name: ListConfigurationRecordersRequest
+  property_count: 3
+  slug: amazon-config-list-configuration-recorders-request
+- name: ListConnectorsRequest
+  property_count: 3
+  slug: amazon-config-list-connectors-request
+- name: ListConnectorsResponse
+  property_count: 2
+  slug: amazon-config-list-connectors-response
+- name: PutConnectorRequest
+  property_count: 2
+  slug: amazon-config-put-connector-request
+- name: PutConnectorResponse
+  property_count: 1
+  slug: amazon-config-put-connector-response
+- name: PutThirdPartyServiceLinkedConfigurationRecorderRequest
+  property_count: 4
+  slug: amazon-config-put-third-party-service-linked-configuration-recorder-request
 - name: AWS Config Rule
   property_count: 9
   slug: amazon-config-rule
+- name: SelectAggregateResourceConfigRequest
+  property_count: 5
+  slug: amazon-config-select-aggregate-resource-config-request
 - name: AccountAggregationSourceAccountList
   property_count: 0
   slug: config-account-aggregation-source-account-list
@@ -4206,18 +4356,22 @@ modified: '2026-06-20'
 name: Amazon Config
 nav: Providers
 network: true
-overview: 'Amazon Config publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: AWS Config API, Config Connector API, and Config Operations API. Tagged areas include Auditing, Amazon Web Services, Compliance, Configuration Management, and Governance.
+overview: 'Amazon Config is listed with 3 APIs on the [APIs.io](https://apis.io/) network: AWS Config API, Config Connector API, and Config Operations API. Tagged areas include Auditing, Amazon Web Services, Compliance, Configuration Management, and Governance.
 
 
-  The Amazon Config catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Config catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Config''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 25 more developer resources.'
+  Amazon Config''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 48 more developer resources.'
 plans:
 - name: Amazon Config Plans Pricing
   plan_count: 4
   slug: amazon-config-plans-pricing
-random_paper: 1
+random_paper: 21
+rate_limits:
+- limit_count: 8
+  name: Amazon Config Rate Limits
+  slug: amazon-config-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -4231,6 +4385,18 @@ rules:
     warn: 3
   slug: amazon-config-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon Config API Rules
+  rule_count: 62
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-config-rules
+- authorship: generated
   effective_rule_count: 66
   extends:
   - spectral:oas
@@ -4243,37 +4409,54 @@ rules:
     warn: 12
   slug: amazon-config-spectral-rules
 score:
-  band: strong
-  composite: 66.3
+  band: exemplar
+  composite: 79.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 75.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.07
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 77.4
-    catalog_earned_first_party: 12.0
-    catalog_gap: 37.6
+    artifact_dirs: 44
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 66.6
-    developer_ergonomics: 64.3
-    discoverability: 73.2
-    operational_transparency: 28.9
+    contract_quality: 79.8
+    developer_ergonomics: 78.6
+    discoverability: 82.1
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.4
+  previous_composite: 79.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 66.7
-      total: 3
+      marker_coverage: 75.0
+      total: 4
     mcp: derived
   regulatory:
     applies: true
@@ -4281,8 +4464,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

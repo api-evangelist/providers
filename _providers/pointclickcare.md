@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Pointclickcare Agentic Access
+  name: PointClickCare Agentic Access
   operation_count: 8
   slug: pointclickcare-agentic-access
   summary_line: 8 operations
@@ -215,12 +219,32 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/PointClickCare
+- group: commercial
+  href: https://artifacts.apis.io/pointclickcare/terms/pointclickcare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pointclickcare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pointclickcare/privacy/pointclickcare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pointclickcare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pointclickcare/compliance/pointclickcare-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pointclickcare-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pointclickcare/eligibility/pointclickcare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pointclickcare-eligibility.yml
 created: '2026-03-18'
 description: PointClickCare is the leading cloud-based software platform for the senior care and post-acute care industry, providing electronic health records (EHR), care coordination, financial management, and clinical decision support to skilled nursing facilities, senior living communities, and home health agencies. PointClickCare publishes both a partner EHR API and a HL7 FHIR API for clinical interoperability across the long-term and post-acute care (LTPAC) ecosystem.
 finops:
 - has_sources: false
   method: generated
-  name: Pointclickcare Finops
+  name: PointClickCare Finops
   primary_unit: request
   service_category: API
   slug: pointclickcare-finops
@@ -240,21 +264,21 @@ modified: '2026-05-19'
 name: PointClickCare
 nav: Providers
 network: true
-overview: 'PointClickCare publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assessments API, Diagnoses API, Facilities API, and 4 more. Tagged areas include Healthcare, Long-Term Care, Post-Acute Care, Electronic Health Records, and FHIR.
+overview: 'PointClickCare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Assessments API, Diagnoses API, Facilities API, and 4 more. Tagged areas include Healthcare, Long-Term Care, Post-Acute Care, Electronic Health Records, and FHIR.
 
 
   The PointClickCare catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PointClickCare''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 15 more developer resources.'
+  PointClickCare''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 19 more developer resources.'
 plans:
-- name: Pointclickcare Plans Pricing
+- name: PointClickCare Plans Pricing
   plan_count: 3
   slug: pointclickcare-plans-pricing
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Pointclickcare Rate Limits
+  name: PointClickCare Rate Limits
   slug: pointclickcare-rate-limits
 rules:
 - authorship: generated
@@ -269,15 +293,26 @@ rules:
     warn: 3
   slug: pointclickcare-jsonschema-spectral-rules
 scopes:
-- name: Pointclickcare Scopes
+- name: PointClickCare Scopes
   scope_count: 3
   slug: pointclickcare-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 43.6
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.99
+      facet: regulatory
+      mean: 12.1
+      score: 32.0
+      weight: 0.15
+    base: 43.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.85
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 54.7
     catalog_earned_first_party: 0.0
     catalog_gap: 60.4
@@ -285,13 +320,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 9.8
-    contract_quality: 57.5
+    contract_quality: 64.6
     developer_ergonomics: 39.3
     discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 43.6
+    operational_transparency: 31.0
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     contracts:
@@ -304,9 +339,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -315,15 +350,15 @@ score:
 screenshot: https://apis.io/screenshots/pointclickcare/pointclickcare-2026-06-20T191845.png
 security:
 - kind: authentication
-  name: Pointclickcare Authentication
+  name: PointClickCare Authentication
   slug: pointclickcare-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Pointclickcare Domain Security
+  name: PointClickCare Domain Security
   slug: pointclickcare-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Pointclickcare Trust Center
+  name: PointClickCare Trust Center
   slug: pointclickcare-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
 slug: pointclickcare

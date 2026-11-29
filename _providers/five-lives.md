@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -85,6 +89,31 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/profile.php?id=100063689703135
+- group: commercial
+  href: https://artifacts.apis.io/five-lives/terms/five-lives-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/five-lives-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/five-lives/privacy/five-lives-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/five-lives-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/five-lives/eligibility/five-lives-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/five-lives-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/five-lives/ai-preferences/five-lives-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/five-lives-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/five-lives/data-license/five-lives-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/five-lives-data-license.yml
 created: '2026-07-17'
 description: 'Five Lives is a health-technology company building evidence-based digital tools for dementia prevention and brain health for adults aged 50 and over. Founded by former Peak brain-training leaders Xavier Louis (CEO) and Sylvain Piquet (COO), the fully remote company operates two consumer mobile apps: Five Lives Brain Health, a prevention app available since 2021 with cognitive tests, brain games, and lifestyle tracking across five pillars (nutrition, sleep, physical activity, mood and social connection, and mental stimulation); and Five Lives Care, an evidence-based memory and autonomy programme for people aged 60+ launched in January 2026 and developed with leading memory centres in the UK and France. Its work draws on the FINGER study and the Lancet Commission''s modifiable dementia risk factors, with research partners including the University of Oxford, Trinity College Dublin, the FINGER Brain Health Institute, Dementias Platform UK, and the Gerontopole d''Ile de France.
   Backed by Speedinvest. Five Lives does not currently publish a public developer API, SDK, or developer portal.'
@@ -97,13 +126,24 @@ network: true
 overview: 'Five Lives is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Brain Health, Dementia Prevention, and Cognitive Health.
 
 
-  Five Lives'' developer surface includes engineering blog, support, signup flow, and 8 more developer resources.'
-random_paper: 10
+  Five Lives'' developer surface includes engineering blog, support, signup flow, and 13 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 13.0
+  composite: 14.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 14.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.07
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -111,21 +151,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 13.0
+  previous_composite: 14.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

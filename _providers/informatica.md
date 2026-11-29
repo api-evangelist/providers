@@ -13,41 +13,44 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 48.0
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 14
-  human_in_the_loop: 1
+- acting_count: 23
+  human_in_the_loop: 2
   name: Informatica Agentic Access
-  operation_count: 28
+  operation_count: 57
   slug: informatica-agentic-access
-  summary_line: 28 operations · 14 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 57 operations · 23 acting · 2 human-in-the-loop
+api_count: 2
 apis:
 - description: The Data Integration REST API provides programmatic access to manage data integration assets and operations, including connections, mappings, mapping tasks, dynamic mapping tasks, taskflows, code task
   name: Informatica Data Integration REST API
@@ -55,9 +58,6 @@ apis:
 - description: 'The Cloud Data Governance and Catalog API enables programmatic creation and management of assets, searching for assets, and viewing asset details within Informatica Data Governance and Catalog. Calls '
   name: Informatica Cloud Data Governance and Catalog API
   slug: cloud-data-governance-and-catalog-api
-- description: The Cloud Data Profiling REST API allows interaction with the Data Profiling Service through API calls to create, delete, update, and run queries and profiles within your organization. Supports platfo
-  name: Informatica Cloud Data Profiling REST API
-  slug: cloud-data-profiling-rest-api
 - description: The Cloud Address Verification API is a REST API-based solution for verifying and validating postal addresses in real time. You can integrate the Address Verification service API endpoints into your a
   name: Informatica Cloud Address Verification API
   slug: cloud-address-verification-api
@@ -68,36 +68,61 @@ apis:
   name: Informatica Reference 360 REST API
   slug: reference-360-rest-api
 - baseURL: https://dm-us.informaticacloud.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Login and session management operations.
   name: Informatica Authentication API
   slug: informatica-authentication-api
 - baseURL: https://dm-us.informaticacloud.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Manage connections to data sources and targets including databases, flat files, cloud applications, and SaaS services.
   name: Informatica Connections API
   slug: informatica-connections-api
 - baseURL: https://dm-us.informaticacloud.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Start, stop, and monitor job execution for tasks, taskflows, and other runnable assets.
   name: Informatica Jobs API
   slug: informatica-jobs-api
 - baseURL: https://dm-us.informaticacloud.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Create, retrieve, update, and delete mapping task configurations that execute mappings with specific runtime parameters.
   name: Informatica Mapping Tasks API
   slug: informatica-mapping-tasks-api
 - baseURL: https://dm-us.informaticacloud.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Retrieve mapping definitions and metadata for data integration mappings within the organization.
   name: Informatica Mappings API
   slug: informatica-mappings-api
 - baseURL: https://dm-us.informaticacloud.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Manage task execution schedules.
   name: Informatica Schedules API
   slug: informatica-schedules-api
-artifact_total: 157
+- baseURL: https://na1-dqprofile.dm-us.informaticacloud.com
+  baseurl_source: declared
+  description: The Job API from Informatica — 5 operation(s) for job.
+  name: Informatica Job API
+  slug: informatica-job-api
+- baseURL: https://na1-dqprofile.dm-us.informaticacloud.com
+  baseurl_source: declared
+  description: The Profile API from Informatica — 3 operation(s) for profile.
+  name: Informatica Profile API
+  slug: informatica-profile-api
+- baseURL: https://na1-dqprofile.dm-us.informaticacloud.com
+  baseurl_source: declared
+  description: Use the Profile Results resource to view the results of the profile run and compare profile runs.
+  name: Informatica Profile Results API
+  slug: informatica-profile-results-api
+- baseURL: https://na1-dqprofile.dm-us.informaticacloud.com
+  baseurl_source: declared
+  description: The Query API from Informatica — 4 operation(s) for query.
+  name: Informatica Query API
+  slug: informatica-query-api
+- baseURL: https://na1-dqprofile.dm-us.informaticacloud.com
+  baseurl_source: declared
+  description: The Run Management API from Informatica — 2 operation(s) for run management.
+  name: Informatica Run Management API
+  slug: informatica-run-management-api
+artifact_total: 168
 collections:
 - collection_type: open
   name: Informatica IICS Platform REST Authentication API
@@ -334,6 +359,44 @@ common:
   title: ''
   type: Blog
   url: https://www.informatica.com/blogs.html
+- group: commercial
+  href: https://artifacts.apis.io/informatica/terms/informatica-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/informatica-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/informatica/privacy/informatica-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/informatica-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/informatica/compliance/informatica-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/informatica-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/informatica/eligibility/informatica-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/informatica-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/informatica/ai-preferences/informatica-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/informatica-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/informatica/data-license/informatica-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/informatica-data-license.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.informatica.com/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://accounts.informatica.com/registration.html?from=prm
 created: '2025-01-08'
 description: Collection of APIs for Informatica Intelligent Cloud Services (IICS) and Intelligent Data Management Cloud (IDMC), providing programmatic access to data integration, data governance, data quality, master data management, B2B gateway, and platform administration capabilities.
 examples:
@@ -519,6 +582,9 @@ json_schemas:
 - name: ActivityLogEntry
   property_count: 20
   slug: informatica-activitylogentry
+- name: CompareColumnsResult
+  property_count: 21
+  slug: informatica-compare-columns-result
 - name: Informatica IICS Connection
   property_count: 22
   slug: informatica-connection
@@ -531,6 +597,9 @@ json_schemas:
 - name: ErrorResponse
   property_count: 5
   slug: informatica-errorresponse
+- name: JobRM
+  property_count: 11
+  slug: informatica-job-rm
 - name: JobStartRequest
   property_count: 6
   slug: informatica-jobstartrequest
@@ -618,6 +687,18 @@ json_schemas:
 - name: Schedule
   property_count: 18
   slug: informatica-platform-rest-schedule
+- name: ProfileRM
+  property_count: 24
+  slug: informatica-profile-rm
+- name: QueryExecutionResultRM
+  property_count: 8
+  slug: informatica-query-execution-result-rm
+- name: QueryOperationRM
+  property_count: 18
+  slug: informatica-query-operation-rm
+- name: RunDetailRM
+  property_count: 24
+  slug: informatica-run-detail-rm
 - name: Schedule
   property_count: 18
   slug: informatica-schedule
@@ -696,18 +777,18 @@ modified: '2026-08-30'
 name: Informatica
 nav: Providers
 network: true
-overview: 'Informatica publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Connections API, Jobs API, and 9 more. Tagged areas include Address Verification, B2B Gateway, Cloud Services, Data Governance, and Data Integration.
+overview: 'Informatica publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Authentication API, Connections API, Jobs API, and 13 more. Tagged areas include Address Verification, B2B Gateway, Cloud Services, Data Governance, and Data Integration.
 
 
   The Informatica catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Informatica''s developer surface includes pricing, getting-started guide, API reference, authentication, developer portal, documentation, support, and 39 more developer resources.'
+  Informatica''s developer surface includes pricing, getting-started guide, API reference, authentication, developer portal, documentation, support, and 47 more developer resources.'
 plans:
 - name: Informatica Plans Pricing
   plan_count: 3
   slug: informatica-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Informatica Rate Limits
@@ -725,16 +806,16 @@ rules:
     warn: 3
   slug: informatica-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 116
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: Informatica API Rules
-  rule_count: 75
+  rule_count: 70
   severity_counts:
-    error: 67
+    error: 50
     hint: 0
-    info: 2
-    warn: 6
+    info: 12
+    warn: 8
   slug: informatica-rules
 - authorship: generated
   effective_rule_count: 57
@@ -750,31 +831,48 @@ rules:
   slug: informatica-spectral-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 63.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.91
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 44
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.3
+  delta: 0.8
   facets:
-    access_clarity: 57.9
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 69.7
+    contract_quality: 76.6
     developer_ergonomics: 63.7
     discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 50.3
+    operational_transparency: 40.5
+  previous_composite: 63.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 6
+      marker_coverage: 45.5
+      total: 11
     mcp: derived
     skills: derived
   regulatory:
@@ -782,10 +880,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -803,7 +901,7 @@ security:
   name: Informatica Vulnerability Disclosure
   slug: informatica-vulnerability-disclosure
   summary_line: security.txt · contact published
-skill_count: 5
+skill_count: 6
 skills:
 - name: authentication
   slug: informatica-authentication
@@ -811,6 +909,8 @@ skills:
   slug: informatica-create-and-retrieve-mapping-task
 - name: informatica-create-and-test-connection
   slug: informatica-create-and-test-connection
+- name: informatica-run-data-profile
+  slug: informatica-run-data-profile
 - name: informatica-schedule-lifecycle
   slug: informatica-schedule-lifecycle
 - name: informatica-start-job-monitor

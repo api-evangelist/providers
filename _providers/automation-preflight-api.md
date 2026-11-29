@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Automation Preflight Api Agentic Access
+  name: Automation Preflight API Agentic Access
   operation_count: 5
   slug: automation-preflight-api-agentic-access
   summary_line: 5 operations · 3 acting
@@ -70,6 +74,7 @@ apis:
   slug: automation-preflight-api-direct-api
 - baseURL: https://preflight.tinyopsstudio.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Automation Preflight API — 1 operation(s) for health.
   name: Automation Preflight API Health API
   slug: automation-preflight-api-health-api
@@ -246,20 +251,30 @@ common:
   title: ''
   type: Examples
   url: examples/automation-preflight-api-health-and-errors-example.json
+- group: commercial
+  href: https://artifacts.apis.io/automation-preflight-api/terms/automation-preflight-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/automation-preflight-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/automation-preflight-api/eligibility/automation-preflight-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/automation-preflight-api-eligibility.yml
 created: '2026-07-29'
 description: 'A self-serve REST API by TinyOps Studio LLC that inspects a public URL and returns deterministic, bounded JSON integration-readiness evidence across reachability, integration surface, and readiness scoring. It rejects private/credential-bearing targets, honors robots exclusions, bounds redirects and response sizes, does not execute JavaScript, and does not return raw HTML. Three operations are published: an open POST /analyze that answers without a key, a metered POST /direct/analyze authenticated with a Gumroad license key, and POST /acceptance-pack which returns launch gates, acceptance tests, and a prioritized remediation backlog. Sold as a $19 pack of 500 analyses, as pay-as-you-go units on API.market, per-run on AgenticTrade, and as a separately licensed source bundle (the Cloudflare Workers implementation, a $2,500 one-time non-exclusive license for one organization).'
 examples:
 - key_count: 4
-  name: Automation Preflight Api Analyze Example
+  name: Automation Preflight API Analyze Example
   slug: automation-preflight-api-analyze-example
 - key_count: 2
-  name: Automation Preflight Api Health And Errors Example
+  name: Automation Preflight API Health And Errors Example
   slug: automation-preflight-api-health-and-errors-example
 finops:
 - has_sources: true
   method: derived
-  name: Automation Preflight Api Finops
-  primary_unit: pack
+  name: Automation Preflight API Finops
+  primary_unit: request
   service_category: ''
   slug: automation-preflight-api-finops
   template: false
@@ -269,21 +284,21 @@ modified: '2026-08-09'
 name: Automation Preflight API
 nav: Providers
 network: true
-overview: 'Automation Preflight API publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Acceptance Pack API, Analyze API, Direct API, and 1 more. Tagged areas include Automation, Integration, Developer Tools, Readiness, and Testing.
+overview: 'Automation Preflight API publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Acceptance Pack API, Analyze API, Direct API, and 1 more. Tagged areas include Automation, Integration, Developer Tools, Readiness, and Testing.
 
 
   The Automation Preflight API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Automation Preflight API''s developer surface includes documentation, authentication, support, pricing, signup flow, sandbox, code examples, and 27 more developer resources.'
+  Automation Preflight API''s developer surface includes documentation, authentication, support, pricing, signup flow, sandbox, code examples, and 29 more developer resources.'
 plans:
-- name: Automation Preflight Api Plans
+- name: Automation Preflight API Plans
   plan_count: 4
   slug: automation-preflight-api-plans
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 2
-  name: Automation Preflight Api Rate Limits
+  name: Automation Preflight API Rate Limits
   slug: automation-preflight-api-rate-limits
 rules:
 - authorship: generated
@@ -300,23 +315,40 @@ rules:
   slug: automation-preflight-api-rules
 score:
   band: developing
-  composite: 52.1
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.18
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 52.2
+    contract_quality: 56.9
     developer_ergonomics: 44.6
-    discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 50.9
+    discoverability: 80.4
+    operational_transparency: 23.8
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -332,9 +364,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -342,11 +374,11 @@ score:
 screenshot: https://apis.io/screenshots/automation-preflight-api/automation-preflight-api-2026-08-17T080618.png
 security:
 - kind: authentication
-  name: Automation Preflight Api Authentication
+  name: Automation Preflight API Authentication
   slug: automation-preflight-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Automation Preflight Api Domain Security
+  name: Automation Preflight API Domain Security
   slug: automation-preflight-api-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
-  name: Bluecart Agentic Access
+  name: BlueCart Agentic Access
   operation_count: 22
   slug: bluecart-agentic-access
   summary_line: 22 operations · 13 acting · 1 human-in-the-loop
@@ -175,66 +179,66 @@ created: '2026-06-02'
 description: BlueCart is an end-to-end eCommerce and procurement platform for the hospitality and food and beverage industries, connecting restaurants and buyers with wholesale distributors and suppliers. It streamlines wholesale ordering, order management, inventory, and payments for both sides of the supply chain. BlueCart exposes a public REST API that lets distributors and partners programmatically manage products, orders, customers, catalogs, and users, returning JSON responses and integrating BlueCart data with external accounting, eCommerce, and logistics systems used across foodservice operations.
 examples:
 - key_count: 3
-  name: Bluecart Catalog Create Example
+  name: BlueCart Catalog Create Example
   slug: bluecart-catalog-create-example
 - key_count: 5
-  name: Bluecart Catalog Example
+  name: BlueCart Catalog Example
   slug: bluecart-catalog-example
 - key_count: 2
-  name: Bluecart Catalog List Example
+  name: BlueCart Catalog List Example
   slug: bluecart-catalog-list-example
 - key_count: 4
-  name: Bluecart Catalog Update Example
+  name: BlueCart Catalog Update Example
   slug: bluecart-catalog-update-example
 - key_count: 9
-  name: Bluecart Client Create Example
+  name: BlueCart Client Create Example
   slug: bluecart-client-create-example
 - key_count: 13
-  name: Bluecart Client Example
+  name: BlueCart Client Example
   slug: bluecart-client-example
 - key_count: 9
-  name: Bluecart Client Update Example
+  name: BlueCart Client Update Example
   slug: bluecart-client-update-example
 - key_count: 9
-  name: Bluecart Order Create Example
+  name: BlueCart Order Create Example
   slug: bluecart-order-create-example
 - key_count: 2
-  name: Bluecart Order Create Result Example
+  name: BlueCart Order Create Result Example
   slug: bluecart-order-create-result-example
 - key_count: 15
-  name: Bluecart Order Example
+  name: BlueCart Order Example
   slug: bluecart-order-example
 - key_count: 2
-  name: Bluecart Order List Example
+  name: BlueCart Order List Example
   slug: bluecart-order-list-example
 - key_count: 5
-  name: Bluecart Order Product Example
+  name: BlueCart Order Product Example
   slug: bluecart-order-product-example
 - key_count: 10
-  name: Bluecart Order Update Example
+  name: BlueCart Order Update Example
   slug: bluecart-order-update-example
 - key_count: 9
-  name: Bluecart Product Create Example
+  name: BlueCart Product Create Example
   slug: bluecart-product-create-example
 - key_count: 12
-  name: Bluecart Product Example
+  name: BlueCart Product Example
   slug: bluecart-product-example
 - key_count: 2
-  name: Bluecart Product List Example
+  name: BlueCart Product List Example
   slug: bluecart-product-list-example
 - key_count: 9
-  name: Bluecart User Create Example
+  name: BlueCart User Create Example
   slug: bluecart-user-create-example
 - key_count: 12
-  name: Bluecart User Example
+  name: BlueCart User Example
   slug: bluecart-user-example
 - key_count: 2
-  name: Bluecart User List Example
+  name: BlueCart User List Example
   slug: bluecart-user-list-example
 finops:
 - has_sources: true
   method: generated
-  name: Bluecart Finops
+  name: BlueCart Finops
   primary_unit: ''
   service_category: Wholesale Commerce + Procurement
   slug: bluecart-finops
@@ -299,61 +303,61 @@ json_schemas:
   property_count: 12
   slug: bluecart-user
 json_structures:
-- name: Bluecart Catalog Create Structure
+- name: BlueCart Catalog Create Structure
   property_count: 3
   slug: bluecart-catalog-create-structure
-- name: Bluecart Catalog List Structure
+- name: BlueCart Catalog List Structure
   property_count: 2
   slug: bluecart-catalog-list-structure
-- name: Bluecart Catalog Structure
+- name: BlueCart Catalog Structure
   property_count: 5
   slug: bluecart-catalog-structure
-- name: Bluecart Catalog Update Structure
+- name: BlueCart Catalog Update Structure
   property_count: 4
   slug: bluecart-catalog-update-structure
-- name: Bluecart Client Create Structure
+- name: BlueCart Client Create Structure
   property_count: 9
   slug: bluecart-client-create-structure
-- name: Bluecart Client Structure
+- name: BlueCart Client Structure
   property_count: 13
   slug: bluecart-client-structure
-- name: Bluecart Client Update Structure
+- name: BlueCart Client Update Structure
   property_count: 9
   slug: bluecart-client-update-structure
-- name: Bluecart Order Create Result Structure
+- name: BlueCart Order Create Result Structure
   property_count: 2
   slug: bluecart-order-create-result-structure
-- name: Bluecart Order Create Structure
+- name: BlueCart Order Create Structure
   property_count: 9
   slug: bluecart-order-create-structure
-- name: Bluecart Order List Structure
+- name: BlueCart Order List Structure
   property_count: 2
   slug: bluecart-order-list-structure
-- name: Bluecart Order Product Structure
+- name: BlueCart Order Product Structure
   property_count: 5
   slug: bluecart-order-product-structure
-- name: Bluecart Order Structure
+- name: BlueCart Order Structure
   property_count: 15
   slug: bluecart-order-structure
-- name: Bluecart Order Update Structure
+- name: BlueCart Order Update Structure
   property_count: 10
   slug: bluecart-order-update-structure
-- name: Bluecart Product Create Structure
+- name: BlueCart Product Create Structure
   property_count: 9
   slug: bluecart-product-create-structure
-- name: Bluecart Product List Structure
+- name: BlueCart Product List Structure
   property_count: 2
   slug: bluecart-product-list-structure
-- name: Bluecart Product Structure
+- name: BlueCart Product Structure
   property_count: 12
   slug: bluecart-product-structure
-- name: Bluecart User Create Structure
+- name: BlueCart User Create Structure
   property_count: 9
   slug: bluecart-user-create-structure
-- name: Bluecart User List Structure
+- name: BlueCart User List Structure
   property_count: 2
   slug: bluecart-user-list-structure
-- name: Bluecart User Structure
+- name: BlueCart User Structure
   property_count: 12
   slug: bluecart-user-structure
 jsonld:
@@ -374,13 +378,13 @@ overview: 'BlueCart is listed with 5 APIs on the [APIs.io](https://apis.io/) net
 
   BlueCart''s developer surface includes authentication, documentation, API reference, support, signup flow, engineering blog, and 11 more developer resources.'
 plans:
-- name: Bluecart Plans Pricing
+- name: BlueCart Plans Pricing
   plan_count: 3
   slug: bluecart-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 3
-  name: Bluecart Rate Limits
+  name: BlueCart Rate Limits
   slug: bluecart-rate-limits
 rules:
 - authorship: generated
@@ -408,7 +412,24 @@ rules:
   slug: bluecart-spectral-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.95
   coverage:
     artifact_dirs: 20
     catalog_earned: 61.0
@@ -418,13 +439,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 25.2
+    contract_quality: 28.9
     developer_ergonomics: 47.6
-    discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 30.1
+    discoverability: 69.6
+    operational_transparency: 7.1
+  previous_composite: 30.0
   provenance:
     agentic_access: derived
     contracts:
@@ -437,9 +458,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -447,11 +468,11 @@ score:
 screenshot: https://apis.io/screenshots/bluecart/bluecart-2026-06-20T173530.png
 security:
 - kind: authentication
-  name: Bluecart Authentication
+  name: BlueCart Authentication
   slug: bluecart-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Bluecart Domain Security
+  name: BlueCart Domain Security
   slug: bluecart-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bluecart

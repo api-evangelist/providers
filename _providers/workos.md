@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.8
-  scored_at: '2026-11-06'
+  score: 58.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 96
-  human_in_the_loop: 96
-  name: Workos Agentic Access
+  human_in_the_loop: 5
+  name: WorkOS Agentic Access
   operation_count: 172
   slug: workos-agentic-access
-  summary_line: 172 operations · 96 acting · 96 human-in-the-loop
+  summary_line: 172 operations · 96 acting · 5 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.workos.com
@@ -829,71 +833,76 @@ common:
   title: ''
   type: Examples
   url: https://github.com/workos/widgets-examples
+- group: other
+  href: https://artifacts.apis.io/workos/compliance/workos-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workos-compliance.yml
 created: '2026-03-25'
 description: WorkOS is the "Enterprise Ready" identity platform for B2B SaaS — providing AuthKit user management, enterprise SSO (SAML/OIDC), Directory Sync (SCIM 2.0), Multi-Factor Authentication, Audit Logs, Admin Portal, Fine-Grained Authorization (FGA, formerly Warrant), Radar bot/fraud protection, and an emerging suite of agent-oriented surfaces (Pipes, MCP Auth, auth.md).
 examples:
 - key_count: 6
-  name: Workos Auditlogeventscontroller Create Example
+  name: WorkOS Auditlogeventscontroller Create Example
   slug: workos-auditlogeventscontroller-create-example
 - key_count: 6
-  name: Workos Auditlogexportscontroller Export Example
+  name: WorkOS Auditlogexportscontroller Export Example
   slug: workos-auditlogexportscontroller-export-example
 - key_count: 6
-  name: Workos Auditlogexportscontroller Exports Example
+  name: WorkOS Auditlogexportscontroller Exports Example
   slug: workos-auditlogexportscontroller-exports-example
 - key_count: 6
-  name: Workos Authenticationfactorscontroller Get Example
+  name: WorkOS Authenticationfactorscontroller Get Example
   slug: workos-authenticationfactorscontroller-get-example
 - key_count: 6
-  name: Workos Authorizationroleassignmentscontroller Assignrole Example
+  name: WorkOS Authorizationroleassignmentscontroller Assignrole Example
   slug: workos-authorizationroleassignmentscontroller-assignrole-example
 - key_count: 6
-  name: Workos Create Organization Example
+  name: WorkOS Create Organization Example
   slug: workos-create-organization-example
 - key_count: 6
-  name: Workos Fga Check Example
+  name: WorkOS Fga Check Example
   slug: workos-fga-check-example
 - key_count: 6
-  name: Workos Get User Example
+  name: WorkOS Get User Example
   slug: workos-get-user-example
 - key_count: 6
-  name: Workos List Connections Example
+  name: WorkOS List Connections Example
   slug: workos-list-connections-example
 - key_count: 6
-  name: Workos List Directories Example
+  name: WorkOS List Directories Example
   slug: workos-list-directories-example
 - key_count: 6
-  name: Workos List Directory Groups Example
+  name: WorkOS List Directory Groups Example
   slug: workos-list-directory-groups-example
 - key_count: 6
-  name: Workos List Directory Users Example
+  name: WorkOS List Directory Users Example
   slug: workos-list-directory-users-example
 - key_count: 6
-  name: Workos List Events Example
+  name: WorkOS List Events Example
   slug: workos-list-events-example
 - key_count: 6
-  name: Workos List Feature Flags Example
+  name: WorkOS List Feature Flags Example
   slug: workos-list-feature-flags-example
 - key_count: 6
-  name: Workos List Organization Memberships Example
+  name: WorkOS List Organization Memberships Example
   slug: workos-list-organization-memberships-example
 - key_count: 6
-  name: Workos List Organizations Example
+  name: WorkOS List Organizations Example
   slug: workos-list-organizations-example
 - key_count: 6
-  name: Workos Organizationscontroller Create Example
+  name: WorkOS Organizationscontroller Create Example
   slug: workos-organizationscontroller-create-example
 - key_count: 6
-  name: Workos Organizationscontroller Updateorganization Example
+  name: WorkOS Organizationscontroller Updateorganization Example
   slug: workos-organizationscontroller-updateorganization-example
 - key_count: 6
-  name: Workos Redirecturiscontroller Create Example
+  name: WorkOS Redirecturiscontroller Create Example
   slug: workos-redirecturiscontroller-create-example
 - key_count: 6
-  name: Workos Send Magic Auth Example
+  name: WorkOS Send Magic Auth Example
   slug: workos-send-magic-auth-example
 - key_count: 6
-  name: Workos Validate Api Key Example
+  name: WorkOS Validate Api Key Example
   slug: workos-validate-api-key-example
 features:
 - 'Tagline: "Your app, Enterprise Ready."'
@@ -920,7 +929,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Workos Finops
+  name: WorkOS Finops
   primary_unit: connection
   service_category: ''
   slug: workos-finops
@@ -1414,16 +1423,16 @@ json_schemas:
   property_count: 1
   slug: workos-widgetsessiontokenresponse
 json_structures:
-- name: Workos Audit Event Structure
+- name: WorkOS Audit Event Structure
   property_count: 0
   slug: workos-audit-event-structure
-- name: Workos Organization Structure
+- name: WorkOS Organization Structure
   property_count: 0
   slug: workos-organization-structure
-- name: Workos Structure
+- name: WorkOS Structure
   property_count: 0
   slug: workos-structure
-- name: Workos User Structure
+- name: WorkOS User Structure
   property_count: 0
   slug: workos-user-structure
 jsonld:
@@ -1443,24 +1452,24 @@ modified: '2026-09-16'
 name: WorkOS
 nav: Providers
 network: true
-overview: 'WorkOS publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin Portal API, API Keys API, Application.client Secrets API, and 38 more. Tagged areas include Authentication, Identity Provider, SSO, SAML, and OpenID Connect.
+overview: 'WorkOS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Admin Portal API, API Keys API, Application.client Secrets API, and 38 more. Tagged areas include Authentication, Identity Provider, SSO, SAML, and OpenID Connect.
 
 
   The WorkOS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  WorkOS''s developer surface includes authentication, documentation, API reference, engineering blog, changelog, pricing, CLI, and 71 more developer resources.'
+  WorkOS''s developer surface includes authentication, documentation, API reference, engineering blog, changelog, pricing, CLI, and 72 more developer resources.'
 plans:
-- name: Workos Plans Pricing
+- name: WorkOS Plans Pricing
   plan_count: 8
   slug: workos-plans-pricing
-- name: Workos Price Estimates
+- name: WorkOS Price Estimates
   plan_count: 0
   slug: workos-price-estimates
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 15
-  name: Workos Rate Limits
+  name: WorkOS Rate Limits
   slug: workos-rate-limits
 rules:
 - authorship: generated
@@ -1488,9 +1497,31 @@ rules:
   slug: workos-rules
 score:
   band: strong
-  composite: 61.4
+  composite: 61.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: base
+      contribution: -3.54
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 60.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.89
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 81.0
     catalog_earned_first_party: 24.0
     catalog_gap: 34.0
@@ -1498,16 +1529,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 27.3
-    contract_quality: 62.8
+    contract_quality: 70.5
     developer_ergonomics: 62.4
-    discoverability: 68.3
-    operational_transparency: 76.3
+    discoverability: 75.0
+    operational_transparency: 71.4
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 61.4
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     contracts:
@@ -1522,8 +1553,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1531,19 +1562,19 @@ score:
 screenshot: https://apis.io/screenshots/workos/workos-2026-06-20T201614.png
 security:
 - kind: authentication
-  name: Workos Authentication
+  name: WorkOS Authentication
   slug: workos-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Workos Domain Security
+  name: WorkOS Domain Security
   slug: workos-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Workos Vulnerability Disclosure
+  name: WorkOS Vulnerability Disclosure
   slug: workos-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Workos Trust Center
+  name: WorkOS Trust Center
   slug: workos-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 skill_count: 2

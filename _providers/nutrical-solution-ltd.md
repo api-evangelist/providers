@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Nutrical Solution Ltd Agentic Access
+  name: Nutrical Solution Agentic Access
   operation_count: 21
   slug: nutrical-solution-ltd-agentic-access
   summary_line: 21 operations · 9 acting
@@ -65,6 +69,7 @@ apis:
   slug: nutrical-solution-ltd-meal-plans-api
 - baseURL: https://api.nutrical.co
   baseurl_source: declared
+  conformant_ops: 2
   description: Public nutrient and allergen reference data.
   name: Nutrical Solution Ltd Metadata API
   slug: nutrical-solution-ltd-metadata-api
@@ -222,6 +227,26 @@ common:
   title: ''
   type: Website
   url: https://www.nutrical.co
+- group: commercial
+  href: https://artifacts.apis.io/nutrical-solution-ltd/terms/nutrical-solution-ltd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nutrical-solution-ltd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nutrical-solution-ltd/privacy/nutrical-solution-ltd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nutrical-solution-ltd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nutrical-solution-ltd/eligibility/nutrical-solution-ltd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nutrical-solution-ltd-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nutrical-solution-ltd/data-license/nutrical-solution-ltd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nutrical-solution-ltd-data-license.yml
 created: '2026-07-17'
 description: NutriCal (Nutrical Solution Ltd) is the GCC's food nutrition and intelligence platform, offering the region's first Saudi FDA / GCC-compliant food-label and calorie-analysis software. Its SaaS lets restaurants, cafes, hotels, food manufacturers, bakeries, catering companies, nutrition centres, and meal-plan businesses register products, generate bilingual (English/Arabic) nutrition and ingredient labels, manage and cost recipes, run nutrition analysis, and build customer meal plans against an ingredient database of 40,000+ foods sourced from USDA data and NutriCal's proprietary local database. NutriCal also exposes a Food & Nutrition API so apps, programs, and websites can search ingredients, create and analyze recipes, manage recipe categories, build meal plans, and read nutrient and allergen metadata. Backed by 500 Global.
 image: https://www.nutrical.co/common/OpenGraph.png
@@ -230,14 +255,14 @@ modified: '2026-07-20'
 name: Nutrical Solution
 nav: Providers
 network: true
-overview: 'Nutrical Solution publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ltd Entity API, Ltd Ingredients API, Ltd Meal Plans API, and 3 more. Tagged areas include Company, Food, Nutrition, Health, and Recipes.
+overview: 'Nutrical Solution publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Ltd Entity API, Ltd Ingredients API, Ltd Meal Plans API, and 3 more. Tagged areas include Company, Food, Nutrition, Health, and Recipes.
 
 
   The Nutrical Solution catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nutrical Solution''s developer surface includes authentication, sandbox, documentation, API reference, engineering blog, pricing, signup flow, and 20 more developer resources.'
-random_paper: 13
+  Nutrical Solution''s developer surface includes authentication, sandbox, documentation, API reference, engineering blog, pricing, signup flow, and 24 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -253,9 +278,26 @@ rules:
   slug: nutrical-solution-ltd-rules
 score:
   band: thin
-  composite: 31.9
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.93
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -263,9 +305,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 17.0
+    contract_quality: 18.5
     developer_ergonomics: 54.2
     discoverability: 73.2
     operational_transparency: 0.0
@@ -275,7 +317,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 31.9
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,9 +333,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -301,11 +343,11 @@ score:
 screenshot: https://apis.io/screenshots/nutrical-solution-ltd/nutrical-solution-ltd-2026-08-07T185800.png
 security:
 - kind: authentication
-  name: Nutrical Solution Ltd Authentication
+  name: Nutrical Solution Authentication
   slug: nutrical-solution-ltd-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Nutrical Solution Ltd Domain Security
+  name: Nutrical Solution Domain Security
   slug: nutrical-solution-ltd-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

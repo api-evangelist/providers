@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -60,6 +64,7 @@ apis:
   slug: upsie-repair-assignments-repairassignments-api
 - baseURL: https://api.upsie.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Repair Categories API from Upsie — 1 operation(s) for repair categories.
   name: Upsie Repair Categories API
   slug: upsie-repair-categories-api
@@ -232,6 +237,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/upsie/terms/upsie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/upsie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/upsie/privacy/upsie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/upsie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/upsie/eligibility/upsie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/upsie-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/upsie/ai-preferences/upsie-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/upsie-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/upsie/data-license/upsie-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/upsie-data-license.yml
 created: '2026-07-17'
 description: Upsie is a direct-to-consumer warranty company offering affordable, transparent extended-warranty and protection plans for smartphones, laptops, TVs, appliances, and other consumer electronics, positioning itself as "the new way to warranty" against overpriced retailer protection plans. Alongside its consumer products, Upsie operates an independent repair network and publishes the Upsie Partner Network API — a JWT-authenticated REST API (api.upsie.com, documented via a public Postman collection) that lets repair-network partners create and manage repairs, repair items, notes, assignments, and categories, and subscribe to webhook events such as repair status updates.
 image: https://res.cloudinary.com/upsie/image/upload/f_auto,fl_lossy,q_auto/v1635433345/Upsie_Badge.png
@@ -246,8 +276,8 @@ overview: 'Upsie is listed with 8 APIs on the [APIs.io](https://apis.io/) networ
   The Upsie catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Upsie''s developer surface includes engineering blog, documentation, API reference, support, signup flow, authentication, sandbox, and 17 more developer resources.'
-random_paper: 22
+  Upsie''s developer surface includes engineering blog, documentation, API reference, support, signup flow, authentication, sandbox, and 22 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -263,9 +293,26 @@ rules:
   slug: upsie-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.28
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -273,13 +320,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 22.0
+    contract_quality: 22.8
     developer_ergonomics: 45.8
     discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 33.0
+    operational_transparency: 11.9
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -295,9 +342,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

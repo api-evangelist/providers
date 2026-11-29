@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Live OAI-PMH 2.0 metadata harvesting endpoint for ResearchSpace, the University's self-hosted DSpace institutional repository. Verified 2026-08-30 - Identify returns protocolVersion 2.0 and granularit
@@ -77,6 +81,11 @@ apis:
   slug: university-of-auckland-reference-data-api-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/university-of-auckland/capabilities/university-of-auckland-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/university-of-auckland-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -234,17 +243,32 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-auckland/ai-preferences/university-of-auckland-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-auckland-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-auckland/data-license/university-of-auckland-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-auckland-data-license.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-auckland/privacy/university-of-auckland-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-auckland-privacy-policy.yml
 created: '2026-06-03'
 description: 'Waipapa Taumata Rau | The University of Auckland is New Zealand''s largest and highest-ranked university. Unlike most of this cohort it genuinely operates an API programme of its own: a Kong gateway at apis.auckland.ac.nz fronted by a public developer portal at developer.auckland.ac.nz, which publishes two OpenAPI 3.1.0 contracts — Course Catalog Api V3 and Classes Api V2 — over its PeopleSoft Campus Solutions (CS9) student records, plus guides for registering an application client and calling with the client-credentials flow. Both routes are live and return HTTP 401 without a key, so the contracts are public while the data is registered-developer only. The University also self-hosts ResearchSpace (DSpace) on its own domain with a live OAI-PMH 2.0 service advertising thirteen metadata formats, and runs its own Shibboleth identity provider at iam.auckland.ac.nz publishing SAML 2.0 metadata scoped to auckland.ac.nz. Its research data repository (auckland.figshare.com) and library
   discovery layer (Ex Libris Primo) are vendor tenancies: the data and the DOIs are the University''s, the contracts are not, and no vendor specification is saved under this slug. The previously catalogued unidirectory.auckland.ac.nz staff directory API no longer resolves in DNS and has been removed. There is no open data portal and no llms.txt, security.txt, status page, changelog or deprecation policy on any institution host.'
 examples:
 - key_count: 7
-  name: University Of Auckland Terms List Example
+  name: University of Auckland Terms List Example
   slug: university-of-auckland-terms-list-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Auckland Finops
+  name: University of Auckland Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-auckland-finops
@@ -265,21 +289,21 @@ modified: '2026-09-16'
 name: University of Auckland
 nav: Providers
 network: true
-overview: 'University of Auckland publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Classes API, Courses API, Reference Data API, and 5 more. Tagged areas include University, Higher Education, Education, New Zealand, and Public Research University.
+overview: 'University of Auckland publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Classes API, Courses API, Reference Data API, and 5 more. Tagged areas include University, Higher Education, Education, New Zealand, and Public Research University.
 
 
   The University of Auckland catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  University of Auckland''s developer surface includes API reference, documentation, GitHub presence, support, code examples, authentication, and 29 more developer resources.'
+  University of Auckland''s developer surface includes API reference, documentation, GitHub presence, support, code examples, authentication, and 33 more developer resources.'
 plans:
-- name: University Of Auckland Plans Pricing
+- name: University of Auckland Plans Pricing
   plan_count: 2
   slug: university-of-auckland-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: University Of Auckland Rate Limits
+  name: University of Auckland Rate Limits
   slug: university-of-auckland-rate-limits
 rules:
 - authorship: derived
@@ -295,9 +319,26 @@ rules:
   slug: university-of-auckland-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 18.4
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.1
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 54.8
     catalog_earned_first_party: 8.0
     catalog_gap: 60.3
@@ -305,12 +346,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 21.3
     contract_governance: 11.4
-    contract_quality: 58.5
+    contract_quality: 65.4
     developer_ergonomics: 42.9
     discoverability: 57.1
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -318,7 +359,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 36.1
+  previous_composite: 38.1
   provenance:
     conformance: first-party
     contracts:
@@ -331,9 +372,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -341,11 +382,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-auckland/university-of-auckland-2026-06-20T200126.png
 security:
 - kind: authentication
-  name: University Of Auckland Authentication
+  name: University of Auckland Authentication
   slug: university-of-auckland-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: University Of Auckland Domain Security
+  name: University of Auckland Domain Security
   slug: university-of-auckland-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-auckland

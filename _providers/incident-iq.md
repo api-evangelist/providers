@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: RESTful API for the Incident IQ K-12 ITSM and asset management platform. Resources include tickets, assets, users, locations, views, and categories. Requests require SiteId, Authorization (bearer toke
@@ -144,6 +148,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/incident-iq-llms.txt
+- group: other
+  href: https://artifacts.apis.io/incident-iq/privacy/incident-iq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/incident-iq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/incident-iq/compliance/incident-iq-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/incident-iq-compliance.yml
 created: '2026-07-17'
 description: Incident IQ is a K-12-purpose-built IT service management (ITSM) and asset management platform used by school districts to run help desk ticketing, device and technology asset tracking, facilities and HR service delivery, and operational analytics. Its RESTful API (v1.0) lets districts and partners build custom integrations across the district ecosystem — connecting billing and ticketing, pushing tickets to third-party service providers, exporting analytics to visualization tools, and syncing systems. Requests are authenticated with SiteId, Authorization, and Client (ApiClient) headers issued from Administration > Developer Tools, and events can be pushed to external systems via rule-triggered webhooks.
 image: https://www.incidentiq.com/
@@ -158,36 +172,48 @@ overview: 'Incident IQ is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Incident IQ catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Incident IQ''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 15 more developer resources.'
-random_paper: 5
+  Incident IQ''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 17 more developer resources.'
+random_paper: 17
 score:
   band: thin
-  composite: 34.6
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.29
+      facet: regulatory
+      mean: 18.4
+      score: 9.8
+      weight: 0.15
+    base: 36.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.57
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 50.0
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 29.4
+    operational_transparency: 26.2
+  previous_composite: 35.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -195,11 +221,11 @@ score:
 screenshot: https://apis.io/screenshots/incident-iq/incident-iq-2026-07-25T222224.png
 security:
 - kind: authentication
-  name: Incident Iq Authentication
+  name: Incident IQ Authentication
   slug: incident-iq-authentication
   summary_line: http/oauth1 · 4 schemes
 - kind: domain-security
-  name: Incident Iq Domain Security
+  name: Incident IQ Domain Security
   slug: incident-iq-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: incident-iq

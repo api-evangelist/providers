@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 20.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -372,6 +376,31 @@ common:
   title: ''
   type: Standards
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/choreo/terms/choreo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/choreo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/choreo/privacy/choreo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/choreo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/choreo/eligibility/choreo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/choreo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/choreo/ai-preferences/choreo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/choreo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/choreo/data-license/choreo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/choreo-data-license.yml
 created: '2025-06-05'
 description: WSO2 Choreo is an enterprise-grade Internal Developer Platform (IDP) and application orchestration platform that helps organizations build, deploy, manage, and observe APIs, microservices, integrations, and AI applications across multi-cloud Kubernetes infrastructure (AWS, Azure, GCP, Vultr, or upstream Kubernetes). Choreo combines API management, CI/CD, GitOps, observability, FinOps, and platform engineering into a single AI-guided experience. Developers connect Git repos and deploy instantly, while platform teams use Choreo to enforce security, governance, and compliance with PCI DSS and SOC 2 Type 2 certifications. The platform orchestrates CNCF tools including Kubernetes, Argo CD, Cilium, Envoy, Helm, Prometheus, OpenSearch, Flux, and KEDA, and exposes APIs for API management, developer portal/marketplace consumption, and observability insights.
 features:
@@ -434,13 +463,13 @@ modified: '2026-05-19'
 name: Choreo
 nav: Providers
 network: true
-overview: 'Choreo publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Application Keys API, Applications API, and 13 more. Tagged areas include Ai Apps, API Management, CI/CD, Cloud-Native, and DevOps.
+overview: 'Choreo publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Alerts API, Application Keys API, Applications API, and 13 more. Tagged areas include Ai Apps, API Management, CI/CD, Cloud-Native, and DevOps.
 
 
   The Choreo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Choreo''s developer surface includes authentication, developer console, documentation, signup flow, pricing, engineering blog, and 24 more developer resources.'
+  Choreo''s developer surface includes authentication, developer console, documentation, signup flow, pricing, engineering blog, and 29 more developer resources.'
 plans:
 - name: Choreo Plans Pricing
   plan_count: 3
@@ -469,9 +498,26 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.5
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.46
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 76.3
     catalog_earned_first_party: 12.0
     catalog_gap: 38.8
@@ -479,13 +525,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 9.8
-    contract_quality: 68.3
+    contract_quality: 76.4
     developer_ergonomics: 36.9
-    discoverability: 62.5
-    operational_transparency: 18.4
-  previous_composite: 56.5
+    discoverability: 69.6
+    operational_transparency: 16.7
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     contracts:
@@ -499,8 +545,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

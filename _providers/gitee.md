@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -55,46 +59,187 @@ apis:
   baseurl_source: declared
   description: Gitee Enterprise Edition - enterprises, members, weekly reports.
   name: Gitee Enterprises API
+  phrasing_intents:
+  - id: listUserEnterprises
+    intent: List enterprises a user belongs to
+    question: Which Gitee enterprises does the authenticated user belong to?
+  - id: getEnterprise
+    intent: Get an enterprise
+    question: How do I look up one enterprise by its path?
+  - id: listEnterpriseMembers
+    intent: List members of an enterprise
+    question: Who are the members of an enterprise?
+  - id: addEnterpriseMember
+    intent: Add or invite a member to an enterprise
+    question: How do I invite a user to join an enterprise?
+  phrasing_ops: 4
   slug: gitee-enterprises-api
 - baseURL: https://gitee.com/api/v5
   baseurl_source: declared
   description: Code snippets (gists) and their comments.
   name: Gitee Gists API
+  phrasing_intents:
+  - id: listGists
+    intent: List my gists
+    question: Which code snippets have I shared on Gitee?
+  - id: createGist
+    intent: Create a gist
+    question: How do I save a code snippet as a gist?
+  - id: getGist
+    intent: Get a gist
+    question: How do I view one gist's code?
+  - id: deleteGist
+    intent: Delete a gist
+    question: How do I delete a gist I no longer need?
+  phrasing_ops: 4
   slug: gitee-gists-api
 - baseURL: https://gitee.com/api/v5
   baseurl_source: declared
   description: Issue tracking - issues, comments, labels, milestones.
   name: Gitee Issues API
+  phrasing_intents:
+  - id: listRepoIssues
+    intent: List a repository's issues
+    question: What issues are open in a repository?
+  - id: createIssue
+    intent: Open an issue in a repository
+    question: How do I open a bug report in a repo?
+  - id: updateIssue
+    intent: Close or edit an issue
+    question: How do I close an issue I opened?
+  - id: listIssueComments
+    intent: List comments on an issue
+    question: What comments have been left on an issue?
+  - id: createIssueComment
+    intent: Comment on an issue
+    question: How do I comment on an issue?
+  - id: listRepoLabels
+    intent: List a repository's labels
+    question: What labels are used in a repository?
+  - id: listMilestones
+    intent: List a repository's milestones
+    question: What milestones are set for a repository?
+  phrasing_ops: 7
   slug: gitee-issues-api
 - baseURL: https://gitee.com/api/v5
   baseurl_source: declared
   description: Organizations and their members.
   name: Gitee Organizations API
+  phrasing_intents:
+  - id: listUserOrgs
+    intent: List organizations a user belongs to
+    question: Which organizations does the signed-in user belong to?
+  - id: getOrg
+    intent: Get an organization
+    question: How do I look up an organization's details by its path?
+  - id: listOrgMembers
+    intent: List members of an organization
+    question: Who are the members of a given organization?
+  phrasing_ops: 3
   slug: gitee-organizations-api
 - baseURL: https://gitee.com/api/v5
   baseurl_source: declared
   description: Pull requests - create, review, merge, and inspect changes.
   name: Gitee Pull Requests API
+  phrasing_intents:
+  - id: listPullRequests
+    intent: List a repository's pull requests
+    question: Which pull requests are open in my repository?
+  - id: createPullRequest
+    intent: Open a pull request
+    question: How do I open a pull request from a feature branch to main?
+  - id: getPullRequest
+    intent: Get a pull request
+    question: What is the status of a specific pull request?
+  - id: isPullRequestMerged
+    intent: Check whether a pull request was merged
+    question: Has a particular pull request been merged into the target branch?
+  - id: mergePullRequest
+    intent: Merge a pull request
+    question: How do I merge a pull request into the target branch?
+  - id: listPullRequestFiles
+    intent: List files changed in a pull request
+    question: Which files were changed in a pull request?
+  phrasing_ops: 6
   slug: gitee-pull-requests-api
 - baseURL: https://gitee.com/api/v5
   baseurl_source: declared
   description: Repositories and their contents - branches, tags, commits, contents, forks.
   name: Gitee Repositories API
+  phrasing_intents:
+  - id: listUserRepos
+    intent: List my repositories
+    question: Which repositories do I own or have access to?
+  - id: createUserRepo
+    intent: Create a repository
+    question: How do I create a new repository for myself?
+  - id: getRepo
+    intent: Get a repository
+    question: What are the settings of a specific repository?
+  - id: updateRepo
+    intent: Update a repository's settings
+    question: How do I rename a repository or change its privacy?
+  - id: listBranches
+    intent: List a repository's branches
+    question: Which branches exist in a repository?
+  - id: createBranch
+    intent: Create a branch
+    question: How do I create a new branch in a repository?
+  - id: listTags
+    intent: List a repository's tags
+    question: What tags exist in a repository?
+  - id: listCommits
+    intent: List a repository's commits
+    question: Who committed what and when in a repository?
+  phrasing_ops: 8
   slug: gitee-repositories-api
 - baseURL: https://gitee.com/api/v5
   baseurl_source: declared
   description: Search across repositories, issues, and users.
   name: Gitee Search API
+  phrasing_intents:
+  - id: searchRepositories
+    intent: Search repositories
+    question: How do I find public repositories on Gitee with a certain keyword?
+  - id: searchIssues
+    intent: Search issues across repositories
+    question: How do I find issues across all my repos with a keyword?
+  - id: searchUsers
+    intent: Search users
+    question: How do I find a developer's profile on Gitee by name?
+  phrasing_ops: 3
   slug: gitee-search-api
 - baseURL: https://gitee.com/api/v5
   baseurl_source: declared
   description: The authenticated user, keys, followers, and following.
   name: Gitee Users API
+  phrasing_intents:
+  - id: getAuthenticatedUser
+    intent: Get my own user profile
+    question: How do I see my own profile on Gitee?
+  - id: listUserKeys
+    intent: List my SSH public keys
+    question: Which SSH public keys are registered on my account?
+  - id: createUserKey
+    intent: Add an SSH public key to my account
+    question: How do I add a new SSH public key so I can clone repositories over SSH?
+  phrasing_ops: 3
   slug: gitee-users-api
 - baseURL: https://gitee.com/api/v5
   baseurl_source: declared
   description: Repository WebHooks (outbound HTTP event callbacks).
   name: Gitee Webhooks API
+  phrasing_intents:
+  - id: listRepoHooks
+    intent: List a repository's webhooks
+    question: Which webhooks are configured on my repository?
+  - id: createRepoHook
+    intent: Create a repository webhook
+    question: How do I get Gitee notifications sent to my own endpoint?
+  - id: testRepoHook
+    intent: Send a test delivery to a webhook
+    question: Can I check that my webhook endpoint is receiving events?
+  phrasing_ops: 3
   slug: gitee-webhooks-api
 artifact_total: 27
 collections:
@@ -208,7 +353,7 @@ modified: '2026-10-06'
 name: Gitee
 nav: Providers
 network: true
-overview: 'Gitee publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Enterprises API, Gists API, Issues API, and 6 more. Tagged areas include Code Hosting, Version Control, Git Hosting, Repositories, and Pull Requests.
+overview: 'Gitee publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Enterprises API, Gists API, Issues API, and 6 more. Tagged areas include Code Hosting, Version Control, Git Hosting, Repositories, and Pull Requests.
 
 
   The Gitee catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -219,7 +364,7 @@ plans:
 - name: Gitee Plans Pricing
   plan_count: 4
   slug: gitee-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Gitee Rate Limits
@@ -239,9 +384,26 @@ rules:
   slug: gitee-rules
 score:
   band: thin
-  composite: 28.4
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.84
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -249,12 +411,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 11.7
     contract_governance: 13.6
-    contract_quality: 44.4
+    contract_quality: 48.3
     developer_ergonomics: 32.1
     discoverability: 68.3
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -262,7 +424,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 28.4
+  previous_composite: 27.8
   provenance:
     agentic_access: derived
     contracts:
@@ -276,9 +438,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

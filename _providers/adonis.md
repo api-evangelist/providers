@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Adonis platform API for revenue cycle management, including real-time patient eligibility and benefits verification, patient and appointment data retrieval from partner EHR/PM systems, claims, and pay
@@ -116,6 +120,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/adonis-llms.txt
+- group: other
+  href: https://artifacts.apis.io/adonis/privacy/adonis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adonis-privacy-policy.yml
 created: '2026-07-17'
 description: Adonis is a healthcare Revenue Cycle Management (RCM) technology company that helps physician groups, hospitals, health systems, digital health organizations, and practice management services maximize revenue and reduce the cost and time of collections. Founded in 2022 and headquartered at 3 World Trade Center in New York, Adonis pairs an AI orchestration platform (Adonis AI Agents, Adonis Intelligence, and Adonis Orchestration) with real-time patient eligibility and benefits verification, denial prevention, claims and payment automation, and revenue analytics. The platform integrates with electronic health record and practice management systems including Epic, athenahealth, eClinicalWorks, AdvancedMD, NextGen, DrChrono, Canvas, Healthie, Office Ally, Change Healthcare, and Availity, and exposes API access (for example Patient Verification) for building patient onboarding and intake experiences. Adonis is a General Catalyst portfolio company and has raised over $95M across Series
   A through Series C from General Catalyst, Quadrille Capital, Bling Capital, Max Ventures, and Homebrew.
@@ -128,7 +137,7 @@ network: true
 overview: 'Adonis is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Revenue Cycle Management, Medical Billing, and Health IT.
 
 
-  Adonis'' developer surface includes engineering blog, signup flow, support, authentication, and 12 more developer resources.'
+  Adonis'' developer surface includes engineering blog, signup flow, support, authentication, and 13 more developer resources.'
 random_paper: 14
 scopes:
 - name: Adonis Scopes
@@ -137,9 +146,20 @@ scopes:
   summary_line: 14 scopes · authorizationCode/clientCredentials
 score:
   band: emerging
-  composite: 21.8
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 12.1
+      score: 27.2
+      weight: 0.15
+    base: 19.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.31
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -147,13 +167,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 21.8
+  previous_composite: 21.3
   provenance:
     conformance: first-party
   regulatory:
@@ -165,9 +185,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 31.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

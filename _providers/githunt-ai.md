@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Githunt Ai Agentic Access
+  name: githunt-ai Agentic Access
   operation_count: 11
   slug: githunt-ai-agentic-access
   summary_line: 11 operations · 6 acting
@@ -72,7 +76,7 @@ apis:
   description: The Users API from githunt-ai — 2 operation(s) for users.
   name: githunt-ai Users API
   slug: githunt-ai-users-api
-artifact_total: 17
+artifact_total: 21
 common:
 - group: agent
   href: https://artifacts.apis.io/githunt-ai/agentic-access/githunt-ai-agentic-access.yml
@@ -176,6 +180,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://githunt.ai/terms
+- group: commercial
+  href: https://artifacts.apis.io/githunt-ai/terms/githunt-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/githunt-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/githunt-ai/privacy/githunt-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/githunt-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/githunt-ai/eligibility/githunt-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/githunt-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/githunt-ai/ai-preferences/githunt-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/githunt-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/githunt-ai/data-license/githunt-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/githunt-ai-data-license.yml
 created: '2026-10-30'
 description: GitHunt AI is a platform that leverages AI to help companies find hidden developer talent on GitHub. By scanning over 100 million profiles in under five minutes, it matches developers to job requirements using stack‑matched criteria and natural‑language queries. Users can search via a web UI or integrate with AI assistants like Claude and ChatGPT to retrieve shortlists of top‑tier engineers across roles such as full‑stack, backend, frontend, DevOps, and mobile development. The service also offers hiring pages, talent reports, and a developer portal for API access.
 image: https://githunt.ai/githunt-og-image.png
@@ -186,6 +215,18 @@ json_schemas:
 - name: BriefStatusResponse
   property_count: 3
   slug: githunt-ai-brief-status-response
+- name: ClaimResponse
+  property_count: 3
+  slug: githunt-ai-claim-response
+- name: ListPageResponse
+  property_count: 3
+  slug: githunt-ai-list-page-response
+- name: ListWriteResponse
+  property_count: 3
+  slug: githunt-ai-list-write-response
+- name: Meta
+  property_count: 2
+  slug: githunt-ai-meta
 - name: ProfileAnalyzeResponse
   property_count: 2
   slug: githunt-ai-profile-analyze-response
@@ -208,14 +249,14 @@ modified: '2026-10-30'
 name: githunt-ai
 nav: Providers
 network: true
-overview: 'githunt-ai publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Briefs API, Lists API, Profile API, and 2 more. Tagged areas include Company, Artificial Intelligence, Talent, Recruiting, and Developers.
+overview: 'githunt-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Briefs API, Lists API, Profile API, and 2 more. Tagged areas include Company, Artificial Intelligence, Talent, Recruiting, and Developers.
 
 
   The githunt-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  githunt-ai''s developer surface includes authentication, getting-started guide, documentation, engineering blog, and 18 more developer resources.'
-random_paper: 10
+  githunt-ai''s developer surface includes authentication, getting-started guide, documentation, engineering blog, and 23 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -230,24 +271,47 @@ rules:
     warn: 1
   slug: githunt-ai-rules
 score:
-  band: thin
-  composite: 37.2
+  band: developing
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.54
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 64.8
-    developer_ergonomics: 30.4
-    discoverability: 66.1
+    contract_quality: 73.6
+    developer_ergonomics: 47.0
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 44.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -267,22 +331,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/githunt-ai/githunt-ai-2026-11-03T132827.png
 security:
 - kind: authentication
-  name: Githunt Ai Authentication
+  name: githunt-ai Authentication
   slug: githunt-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Githunt Ai Domain Security
+  name: githunt-ai Domain Security
   slug: githunt-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

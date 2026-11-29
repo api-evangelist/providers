@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: documented
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 6
-  name: Mindcloud Agentic Access
+  name: MindCloud Agentic Access
   operation_count: 98
   slug: mindcloud-agentic-access
   summary_line: 98 operations · 42 acting · 6 human-in-the-loop
@@ -92,6 +97,7 @@ apis:
   slug: mindcloud-members-api
 - baseURL: https://connect.mindcloud.co/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The meta API from MindCloud — 1 operation(s) for meta.
   name: MindCloud Meta API
   slug: mindcloud-meta-api
@@ -120,7 +126,7 @@ apis:
   description: The workflows API from MindCloud — 6 operation(s) for workflows.
   name: MindCloud Workflows API
   slug: mindcloud-workflows-api
-artifact_total: 30
+artifact_total: 48
 common:
 - group: operate
   href: https://artifacts.apis.io/mindcloud/lifecycle/mindcloud-lifecycle.yml
@@ -249,6 +255,26 @@ common:
   title: ''
   type: Website
   url: https://mindcloud.co/
+- group: commercial
+  href: https://artifacts.apis.io/mindcloud/terms/mindcloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mindcloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mindcloud/privacy/mindcloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mindcloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mindcloud/compliance/mindcloud-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mindcloud-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mindcloud/eligibility/mindcloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mindcloud-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -266,9 +292,57 @@ created: '2026-10-20'
 description: MindCloud offers a low-code workflow and integration platform that connects business tools and automates data movement. It provides full‑service custom integrations, a visual integration builder, and a universal API that links to over 3,400 applications. The service is aimed at fast‑growing companies that need expert‑guided, production‑grade integrations without dedicated engineering resources.
 image: https://mindcloud.co/opengraph-image
 json_schemas:
+- name: ApiKey
+  property_count: 6
+  slug: mindcloud-api-key
+- name: ApiKeySummary
+  property_count: 9
+  slug: mindcloud-api-key-summary
+- name: ChildCompany
+  property_count: 7
+  slug: mindcloud-child-company
+- name: CompanyProfile
+  property_count: 8
+  slug: mindcloud-company-profile
+- name: Company
+  property_count: 12
+  slug: mindcloud-company
+- name: ConnectLink
+  property_count: 4
+  slug: mindcloud-connect-link
+- name: Connection
+  property_count: 13
+  slug: mindcloud-connection
+- name: ConnectionTestResult
+  property_count: 4
+  slug: mindcloud-connection-test-result
+- name: DailyUsage
+  property_count: 2
+  slug: mindcloud-daily-usage
+- name: DeletedResource
+  property_count: 1
+  slug: mindcloud-deleted-resource
+- name: EmbeddedConnection
+  property_count: 6
+  slug: mindcloud-embedded-connection
+- name: Environment
+  property_count: 5
+  slug: mindcloud-environment
+- name: ListMeta
+  property_count: 1
+  slug: mindcloud-list-meta
 - name: Me
   property_count: 4
   slug: mindcloud-me
+- name: Member
+  property_count: 7
+  slug: mindcloud-member
+- name: Role
+  property_count: 7
+  slug: mindcloud-role
+- name: RoleSummary
+  property_count: 6
+  slug: mindcloud-role-summary
 - name: RunDetail
   property_count: 19
   slug: mindcloud-run-detail
@@ -284,6 +358,12 @@ json_schemas:
 - name: UniversalLookup
   property_count: 8
   slug: mindcloud-universal-lookup
+- name: UsageSummary
+  property_count: 5
+  slug: mindcloud-usage-summary
+- name: WorkflowUsage
+  property_count: 4
+  slug: mindcloud-workflow-usage
 jsonld:
 - class_count: 36
   name: Mindcloud Context
@@ -298,13 +378,13 @@ modified: '2026-10-20'
 name: MindCloud
 nav: Providers
 network: true
-overview: 'MindCloud publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Child Companies API, Companies API, and 12 more. Tagged areas include Integration Platform, Low-Code, Enterprise Integration, and Workflows.
+overview: 'MindCloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including API Keys API, Child Companies API, Companies API, and 12 more. Tagged areas include Integration Platform, Low-Code, Enterprise Integration, and Workflows.
 
 
   The MindCloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MindCloud''s developer surface includes changelog, authentication, support, getting-started guide, documentation, API reference, and 21 more developer resources.'
+  MindCloud''s developer surface includes changelog, authentication, support, getting-started guide, documentation, API reference, and 25 more developer resources.'
 random_paper: 23
 rules:
 - authorship: generated
@@ -320,24 +400,41 @@ rules:
     warn: 1
   slug: mindcloud-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.78
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 62.9
-    developer_ergonomics: 30.4
-    discoverability: 66.7
-    operational_transparency: 23.7
-  previous_composite: 44.7
+    contract_quality: 72.3
+    developer_ergonomics: 47.0
+    discoverability: 76.7
+    operational_transparency: 21.4
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -353,21 +450,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/mindcloud/mindcloud-2026-11-03T135613.png
 security:
 - kind: authentication
-  name: Mindcloud Authentication
+  name: MindCloud Authentication
   slug: mindcloud-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mindcloud Domain Security
+  name: MindCloud Domain Security
   slug: mindcloud-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

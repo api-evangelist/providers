@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -244,6 +248,31 @@ common:
   title: Smartly becomes first SaaS partner for Horizon's Blu audience API
   type: Press
   url: https://ppc.land/smartly-becomes-first-saas-partner-for-horizons-blu-audience-api/
+- group: commercial
+  href: https://artifacts.apis.io/horizon-media/terms/horizon-media-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/horizon-media-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/horizon-media/privacy/horizon-media-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/horizon-media-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/horizon-media/eligibility/horizon-media-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/horizon-media-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/horizon-media/ai-preferences/horizon-media-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/horizon-media-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/horizon-media/data-license/horizon-media-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/horizon-media-data-license.yml
 coverage:
   checked: '2026-08-12'
   detail: Horizon markets Blu audience APIs and MCP integration points to partners (2026-06-18 launch), but the only route to them is the corporate "interested" contact form — there is no developer subdomain (developer/api/docs/blu/partners.horizonmedia.com all fail to resolve), no reference, and no spec at any probed path.
@@ -272,21 +301,32 @@ network: true
 overview: 'Horizon Media is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Media Agency, Media Planning, Media Buying, and Programmatic.
 
 
-  Horizon Media''s developer surface includes GitHub presence and 48 more developer resources.'
+  Horizon Media''s developer surface includes GitHub presence and 53 more developer resources.'
 plans:
 - name: Horizon Media Plans Pricing
   plan_count: 0
   slug: horizon-media-plans-pricing
-random_paper: 14
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Horizon Media Rate Limits
   slug: horizon-media-rate-limits
 score:
   band: emerging
-  composite: 16.7
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 17.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.01
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -294,13 +334,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 51.8
-    operational_transparency: 5.3
-  previous_composite: 16.7
+    discoverability: 58.9
+    operational_transparency: 4.8
+  previous_composite: 18.0
   provenance:
     conformance: first-party
   regulatory:
@@ -308,9 +348,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

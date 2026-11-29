@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
+  score: 7.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 6
 common:
@@ -132,6 +136,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/webloyalty-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/webloyalty/terms/webloyalty-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/webloyalty-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/webloyalty/privacy/webloyalty-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/webloyalty-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/webloyalty/eligibility/webloyalty-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/webloyalty-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/webloyalty/data-license/webloyalty-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/webloyalty-data-license.yml
 created: '2026-07-17'
 description: Webloyalty is a customer-engagement and loyalty-marketing company that helps ecommerce and retail businesses build stronger, more profitable customer relationships. Its market-leading rewards platform delivers savings, cashback, and shopping benefits to consumers, typically presented after an online transaction, while generating incremental secondary revenue for the retail partner. Founded in 1999 and historically part of the Affinion Group, the company operates localized programs across the United States, United Kingdom, France, Ireland, Spain, the Netherlands, Switzerland, Turkey, and Mexico. This API Evangelist profile was surfaced as a portfolio company of Canaan Partners. Webloyalty markets a consumer rewards/membership product and a partner engagement platform, and is a brand of Tenerity (formerly Affinion Group). It publishes no developer portal, API reference or OpenAPI — its commercial integration is sold as "bespoke API solutions" through sales. Its only public programmable
   surfaces are an OAuth-protected Model Context Protocol endpoint served from the UK site's WordPress REST API, and a first-party React Native SDK for embedding Webloyalty campaign banners in partner apps.
@@ -148,12 +172,12 @@ network: true
 overview: 'Webloyalty is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Loyalty, Rewards, E-Commerce, and Customer Engagement.
 
 
-  Webloyalty''s developer surface includes support, engineering blog, authentication, changelog, and 15 more developer resources.'
+  Webloyalty''s developer surface includes support, engineering blog, authentication, changelog, and 19 more developer resources.'
 plans:
 - name: Webloyalty Plans Pricing
   plan_count: 0
   slug: webloyalty-plans-pricing
-random_paper: 20
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Webloyalty Rate Limits
@@ -165,9 +189,20 @@ scopes:
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 21.7
+  composite: 22.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 20.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.41
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -175,13 +210,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 51.7
-    operational_transparency: 15.8
-  previous_composite: 21.7
+    operational_transparency: 14.3
+  previous_composite: 22.4
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -190,9 +225,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -119,6 +123,11 @@ common:
   title: ''
   type: Conformance
   url: conformance/level-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/level/terms/level-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/level-terms-of-service.yml
 created: '2026-07-17'
 description: 'Level is a stablecoin protocol that issued lvlUSD, a stablecoin fully backed by USDC and USDT which were deployed into blue-chip lending protocols (Aave and the Morpho Steakhouse USDC vault) to generate yield. Lending yield was passed back to holders through an ERC-4626 staking mechanism: lvlUSD could be staked for slvlUSD, a yield-accruing token that appreciates as the protocol distributes yield into the staking contract. Both tokens were transferable and integrated across DeFi venues including Morpho, Pendle, Spectra and Curve, with LayerZero OFT adapters bridging them to Base. Level exposes no public HTTP API — its programmable surface is a set of audited Ethereum mainnet smart contracts (lvlUSD, slvlUSD, LevelMinting, LevelStakingPool, LevelUsdPointsFarm, LevelReserveLens) documented in GitBook and published on GitHub. In September 2025 the team announced it was joining the Sky (fka MakerDAO) ecosystem as part of Grove and that the Level protocol is being sunset: mints
   paused, redemptions made public and fixed 1:1, cooldowns cut to two seconds, final yield distribution on 2025-10-02, and the front end retired on 2025-12-15 with contract-level redemption remaining available indefinitely.'
@@ -131,13 +140,13 @@ network: true
 overview: 'Level is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Stablecoins, DeFi, Cryptocurrency, and Financial Services.
 
 
-  Level''s developer surface includes documentation, getting-started guide, support, and 15 more developer resources.'
-random_paper: 8
+  Level''s developer surface includes documentation, getting-started guide, support, and 16 more developer resources.'
+random_paper: 16
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -161,8 +170,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

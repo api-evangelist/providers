@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.stdcmpt.com/v1
@@ -210,6 +214,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/standard-compute-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/standard-compute/terms/standard-compute-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/standard-compute-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/standard-compute/privacy/standard-compute-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/standard-compute-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/standard-compute/eligibility/standard-compute-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/standard-compute-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/standard-compute/data-license/standard-compute-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/standard-compute-data-license.yml
 created: '2026-09-02'
 description: 'An independent, flat-rate LLM inference API for AI coding agents. Standard Compute runs a single OpenAI-compatible (and Anthropic Messages-compatible) inference endpoint that smart-routes each request to the best-fit model across closed frontier and efficient open models, sold as a flat monthly subscription with a stated compute budget rather than per-token billing. Integration is a base-URL swap: point any OpenAI-compatible agent at https://api.stdcmpt.com/v1, use a Bearer key, and set the model to "standardcompute". There are no per-minute 429 walls and no 5-hour or weekly windows; requests run at full speed until the monthly budget is reached, then return HTTP 402 until the period renews.'
 finops:
@@ -226,13 +250,13 @@ modified: '2026-09-02'
 name: Standard Compute
 nav: Providers
 network: true
-overview: 'Standard Compute publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Completions API, Healthz API, Install.ps1 API, and 5 more. Tagged areas include LLM API, Flat Rate, Subscription, AI Agents, and Inference.
+overview: 'Standard Compute publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Completions API, Healthz API, Install.ps1 API, and 5 more. Tagged areas include LLM API, Flat-rate, Subscription, AI Agents, and Inference.
 
 
   The Standard Compute catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Standard Compute''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 20 more developer resources.'
+  Standard Compute''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 24 more developer resources.'
 plans:
 - name: Standard Compute Plans Pricing
   plan_count: 10
@@ -240,7 +264,7 @@ plans:
 - name: Standard Compute Price Estimates
   plan_count: 0
   slug: standard-compute-price-estimates
-random_paper: 3
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Standard Compute Rate Limits
@@ -260,23 +284,40 @@ rules:
   slug: standard-compute-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 52.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.01
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 38.4
+    contract_quality: 44.1
     developer_ergonomics: 42.3
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 50.2
+    operational_transparency: 42.9
+  previous_composite: 52.0
   provenance:
     conformance: derived
     contracts:
@@ -292,8 +333,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -321,7 +362,7 @@ skills:
 slug: standard-compute
 tags:
 - LLM API
-- Flat Rate
+- Flat-rate
 - Subscription
 - AI Agents
 - Inference

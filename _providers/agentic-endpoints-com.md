@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-11-06'
+  score: 46.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 24
+- acting_count: 22
   human_in_the_loop: 0
-  name: Agentic Endpoints Com Agentic Access
+  name: Agentic Endpoints Agentic Access
   operation_count: 26
   slug: agentic-endpoints-com-agentic-access
-  summary_line: 26 operations · 24 acting
+  summary_line: 26 operations · 22 acting
 api_count: 1
 apis:
 - baseURL: https://agentic-endpoints.com
@@ -97,7 +101,7 @@ apis:
   description: The X402 API from Agentic Endpoints — 1 operation(s) for x402.
   name: Agentic Endpoints X402 API
   slug: agentic-endpoints-com-x402-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/agentic-endpoints-com/overlays/agentic-endpoints-com-openapi-overlay.yaml
@@ -260,8 +264,31 @@ common:
   title: ''
   type: StatusPage
   url: https://agentic-endpoints.com/status
+- group: commercial
+  href: https://artifacts.apis.io/agentic-endpoints-com/terms/agentic-endpoints-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentic-endpoints-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentic-endpoints-com/privacy/agentic-endpoints-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentic-endpoints-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentic-endpoints-com/eligibility/agentic-endpoints-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentic-endpoints-com-eligibility.yml
 created: '2026-10-31'
 description: Agentic Endpoints provides pay-per-call micro-utilities for autonomous AI agents, enabling actions such as web scraping, PDF text extraction, token compression, and secure vault storage. Payments are made via x402 (USDC on Base) or prepaid credit, with a free trial that requires no signup. The service offers exactly-once execution, rate limiting, and a simple HTTP API without API keys. It also offers a free website reachability check for agents.
+finops:
+- has_sources: true
+  method: derived
+  name: Agentic Endpoints Finops
+  primary_unit: ''
+  service_category: ''
+  slug: agentic-endpoints-com-finops
+  template: true
 image: https://agentic-endpoints.com/icon.svg
 jsonld:
 - class_count: 1
@@ -277,21 +304,21 @@ modified: '2026-10-31'
 name: Agentic Endpoints
 nav: Providers
 network: true
-overview: 'Agentic Endpoints publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Compress API, Credits API, Meetings API, and 6 more. Tagged areas include Artificial Intelligence, Agents, Payments, Micro-utilities, and Base.
+overview: 'Agentic Endpoints publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Compress API, Credits API, Meetings API, and 6 more. Tagged areas include Artificial Intelligence, Agents, Payments, Micro-utilities, and Base.
 
 
   The Agentic Endpoints catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agentic Endpoints'' developer surface includes authentication, documentation, API reference, getting-started guide, support, and 29 more developer resources.'
+  Agentic Endpoints'' developer surface includes authentication, documentation, API reference, getting-started guide, support, and 32 more developer resources.'
 plans:
-- name: Agentic Endpoints Com Plans Pricing
+- name: Agentic Endpoints Plans Pricing
   plan_count: 2
   slug: agentic-endpoints-com-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Agentic Endpoints Com Rate Limits
+  name: Agentic Endpoints Rate Limits
   slug: agentic-endpoints-com-rate-limits
 rules:
 - authorship: generated
@@ -308,23 +335,46 @@ rules:
   slug: agentic-endpoints-com-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 19.5
+      score: 25.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.17
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 55.8
     catalog_earned_first_party: 8.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 54.7
-    developer_ergonomics: 42.1
-    discoverability: 65.0
-    operational_transparency: 13.2
-  previous_composite: 47.4
+    contract_quality: 61.5
+    developer_ergonomics: 58.8
+    discoverability: 85.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,25 +390,24 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agentic Endpoints Com Authentication
+  name: Agentic Endpoints Authentication
   slug: agentic-endpoints-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Agentic Endpoints Com Domain Security
+  name: Agentic Endpoints Domain Security
   slug: agentic-endpoints-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agentic Endpoints Com Vulnerability Disclosure
+  name: Agentic Endpoints Vulnerability Disclosure
   slug: agentic-endpoints-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

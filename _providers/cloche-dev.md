@@ -1,0 +1,298 @@
+---
+access_model:
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - authentication
+  - scopes
+  - security
+  trial: false
+  try_now: true
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: true
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: true
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 20.9
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Remote MCP server (streamable HTTP) that AI clients such as Claude, ChatGPT, Cursor, Codex and Claude Code connect to in order to publish client-side apps to Cloche, check status, set access, save and
+  name: Cloche MCP Server
+  slug: cloche-mcp-server
+artifact_total: 8
+common:
+- group: build
+  href: https://artifacts.apis.io/cloche-dev/integrations/cloche-dev-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cloche-dev-integration-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloche-dev/plans/cloche-dev-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/cloche-dev-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/cloche-dev/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/cloche-dev/conventions/cloche-dev-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/cloche-dev-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/cloche-dev/authentication/cloche-dev-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/cloche-dev-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/cloche-dev/scopes/cloche-dev-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/cloche-dev-scopes.yml
+- group: agent
+  href: https://artifacts.apis.io/cloche-dev/llms/cloche-dev-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cloche-dev-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/cloche-dev/mcp/cloche-dev-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/cloche-dev-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/cloche-dev/well-known/cloche-dev-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cloche-dev-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cloche-dev/hosts/cloche-dev-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cloche-dev-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cloche-dev/vendors/cloche-dev-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cloche-dev-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cloche-dev/packages/cloche-dev-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/cloche-dev-packages.yml
+- group: build
+  href: https://artifacts.apis.io/cloche-dev/packages/cloche-dev-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cloche-dev-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/cloche-dev/security/cloche-dev-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/cloche-dev-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://cloche.dev/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://cloche.dev/docs/
+- group: company
+  title: ''
+  type: Blog
+  url: https://cloche.dev/blog/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://cloche.dev/pricing/
+- group: start
+  title: ''
+  type: Login
+  url: https://auth.cloche.dev/auth/login
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://cloche.dev/terms/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://cloche.dev/privacy/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/cloche-it
+- group: other
+  title: ''
+  type: X
+  url: https://x.com/Clocheyourapps
+- group: other
+  title: ''
+  type: Email
+  url: mailto:hi@cloche.dev
+- group: commercial
+  href: https://artifacts.apis.io/cloche-dev/terms/cloche-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloche-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloche-dev/privacy/cloche-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloche-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloche-dev/eligibility/cloche-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cloche-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cloche-dev/ai-preferences/cloche-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cloche-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloche-dev/data-license/cloche-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cloche-dev-data-license.yml
+created: '2026-11-04'
+description: Cloche (operated by Cloche Technologies Ltd) is a platform for deploying, sharing and governing employee-built AI apps, skills and agents. Employees build dashboards, calculators, checklists and automations with the AI tools they already use (Claude, ChatGPT, Grok, Gemini, Claude Code, Codex, Cursor) and publish them to Cloche through its remote MCP server (https://mcp.cloche.dev/mcp), giving the company one governed place to run, share and manage them, with permission-aware data access, version history and unlimited viewers. Plans range from Free to Team, Business and Enterprise.
+image: https://cloche.dev/og.jpg
+layout: provider
+mcp_servers:
+- description: Publish a client-side app with Cloche and share it with a link.
+  name: Cloche MCP Server
+  slug: dev-cloche-cloche
+modified: '2026-11-04'
+name: Cloche
+nav: Providers
+network: true
+overview: 'Cloche is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, MCP, Ai Apps, and Governance.
+
+
+  Cloche''s developer surface includes authentication, documentation, engineering blog, pricing, and 25 more developer resources.'
+plans:
+- name: Cloche Plans Pricing
+  plan_count: 4
+  slug: cloche-dev-plans-pricing
+random_paper: 24
+rate_limits:
+- limit_count: 0
+  name: Cloche Rate Limits
+  slug: cloche-dev-rate-limits
+scopes:
+- name: Cloche Scopes
+  scope_count: 4
+  slug: cloche-dev-scopes
+  summary_line: 4 scopes
+score:
+  band: thin
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 32.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.07
+  coverage:
+    artifact_dirs: 22
+    catalog_earned: 49.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 66.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 76.6
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 38.1
+    discoverability: 85.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.1
+  provenance:
+    mcp: first-party
+    skills: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: Cloche Authentication
+  slug: cloche-dev-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Cloche Domain Security
+  slug: cloche-dev-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: cloche
+  slug: cloche-dev-cloche
+slug: cloche-dev
+tags:
+- Company
+- Artificial Intelligence
+- MCP
+- Ai Apps
+- Governance
+- Low-Code
+- Internal Tools
+- Agents
+website: https://cloche.dev/
+---

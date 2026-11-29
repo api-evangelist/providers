@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Markable's visual search platform API. Index catalogs of products or styles, then search for visually similar items inside images and video. Covers catalog and catalog-item management, product search,
@@ -136,6 +140,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/markable-llms.txt
+- group: other
+  href: https://artifacts.apis.io/markable/privacy/markable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/markable-privacy-policy.yml
 created: '2026-07-17'
 description: Markable (markable.ai) is an all-in-one monetization platform for affiliate creators and social-commerce influencers. It turns social posts into revenue with smart affiliate deeplinks across Amazon, Target, and Walmart, a shop-in-bio storefront, storefront sync for product collections, Instagram auto-DM replies, AI-generated collages and captions, viral-product discovery, and performance analytics. It is offered as an iOS app and a desktop web app, with a creator performance/boosting program. Markable is backed by Partech. Markable also published an earlier developer product, the Markable Lens API — a visual search platform for finding products and styles inside images and video against indexed catalogs — whose reference is still publicly served at docs-dev.markable.ai. Access to that API is gated on manual developer verification, no machine-readable contract (OpenAPI/AsyncAPI/GraphQL/MCP) is published, and the API hosts it documents were not reachable when last probed.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/markable.png
@@ -147,21 +156,32 @@ network: true
 overview: 'Markable is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Creator Economy, Affiliate Marketing, Social Commerce, and Influencer Marketing.
 
 
-  Markable''s developer surface includes documentation, API reference, getting-started guide, pricing, support, signup flow, authentication, and 13 more developer resources.'
+  Markable''s developer surface includes documentation, API reference, getting-started guide, pricing, support, signup flow, authentication, and 14 more developer resources.'
 plans:
 - name: Markable Plans Pricing
   plan_count: 5
   slug: markable-plans-pricing
-random_paper: 15
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Markable Rate Limits
   slug: markable-rate-limits
 score:
   band: thin
-  composite: 33.5
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    base: 31.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.0
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
@@ -169,13 +189,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 39.3
     discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 33.5
+    operational_transparency: 23.8
+  previous_composite: 31.0
   provenance:
     conformance: first-party
   regulatory:
@@ -183,9 +203,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

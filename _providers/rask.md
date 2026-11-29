@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Rask Agentic Access
+  name: Rask AI Agentic Access
   operation_count: 4
   slug: rask-agentic-access
   summary_line: 4 operations · 3 acting
@@ -140,12 +144,17 @@ common:
   title: ''
   type: Blog
   url: https://www.rask.ai/blog
+- group: other
+  href: https://artifacts.apis.io/rask/compliance/rask-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rask-compliance.yml
 created: '2026-06-21'
 description: Rask AI is an AI video and audio localization platform offering automated dubbing, translation, transcription, voice cloning, and lip-sync across 130+ languages. Its REST API lets developers upload media, transcribe and translate it, create localization projects, and retrieve dubbed video, audio, and voiceover artifacts programmatically using an OAuth2 Bearer token.
 finops:
 - has_sources: true
   method: generated
-  name: Rask Finops
+  name: Rask AI Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: rask-finops
@@ -156,21 +165,21 @@ modified: '2026-06-21'
 name: Rask AI
 nav: Providers
 network: true
-overview: 'Rask AI publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Media API, Projects API, and Transcription API. Tagged areas include Artificial Intelligence, Video Localization, Dubbing, Translation, and Transcription.
+overview: 'Rask AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Media API, Projects API, and Transcription API. Tagged areas include Artificial Intelligence, Video Localization, Dubbing, Translation, and Transcription.
 
 
   The Rask AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rask AI''s developer surface includes pricing, authentication, documentation, engineering blog, and 9 more developer resources.'
+  Rask AI''s developer surface includes pricing, authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Rask Plans Pricing
+- name: Rask AI Plans Pricing
   plan_count: 8
   slug: rask-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 3
-  name: Rask Rate Limits
+  name: Rask AI Rate Limits
   slug: rask-rate-limits
 rules:
 - authorship: generated
@@ -187,23 +196,40 @@ rules:
   slug: rask-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.68
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 13.6
-    contract_quality: 47.8
+    contract_quality: 52.0
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 37.3
+    operational_transparency: 11.9
+  previous_composite: 36.7
   provenance:
     agentic_access: derived
     contracts:
@@ -216,9 +242,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -226,15 +252,15 @@ score:
 screenshot: https://apis.io/screenshots/rask/rask-2026-09-02T152908.png
 security:
 - kind: authentication
-  name: Rask Authentication
+  name: Rask AI Authentication
   slug: rask-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Rask Domain Security
+  name: Rask AI Domain Security
   slug: rask-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Rask Trust Center
+  name: Rask AI Trust Center
   slug: rask-trust-center
   summary_line: SOC 2, GDPR
 slug: rask

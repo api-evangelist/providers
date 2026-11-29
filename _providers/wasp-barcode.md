@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Asset tracking and inventory management API documented on the provider's website.
@@ -116,6 +120,31 @@ common:
   title: ''
   type: Website
   url: https://waspbarcode.com/
+- group: commercial
+  href: https://artifacts.apis.io/wasp-barcode/terms/wasp-barcode-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wasp-barcode-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wasp-barcode/privacy/wasp-barcode-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wasp-barcode-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wasp-barcode/eligibility/wasp-barcode-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wasp-barcode-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wasp-barcode/ai-preferences/wasp-barcode-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wasp-barcode-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wasp-barcode/data-license/wasp-barcode-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wasp-barcode-data-license.yml
 coverage:
   checked: '2026-10-27'
   detail: Provider's documentation pages are HTML/JS without a machine‑readable OpenAPI or other contract.
@@ -135,37 +164,48 @@ network: true
 overview: 'Wasp Barcode is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Asset Tracking, Inventory, Barcode Technology, and Software.
 
 
-  Wasp Barcode''s developer surface includes changelog, support, pricing, getting-started guide, documentation, and 11 more developer resources.'
+  Wasp Barcode''s developer surface includes changelog, support, pricing, getting-started guide, documentation, and 16 more developer resources.'
 plans:
 - name: Wasp Barcode Plans Pricing
   plan_count: 7
   slug: wasp-barcode-plans-pricing
-random_paper: 8
+random_paper: 12
 score:
-  band: emerging
-  composite: 21.8
+  band: thin
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 28.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.56
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 65.2
-    operational_transparency: 23.7
+    developer_ergonomics: 26.2
+    discoverability: 66.1
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.3
+  previous_composite: 28.6
   provenance:
     mcp: unknown
   regulatory:
@@ -173,10 +213,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

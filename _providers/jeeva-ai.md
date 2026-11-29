@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -143,6 +147,26 @@ common:
   title: ''
   type: Conformance
   url: conformance/jeeva-ai-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/jeeva-ai/terms/jeeva-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jeeva-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jeeva-ai/privacy/jeeva-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jeeva-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jeeva-ai/compliance/jeeva-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/jeeva-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/jeeva-ai/eligibility/jeeva-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jeeva-ai-eligibility.yml
 coverage:
   checked: '2026-08-14'
   detail: 'Jeeva AI ships an end-user sales-automation SaaS and no developer program: its 705-URL sitemap contains no developer portal, API reference or docs host, no pricing tier grants API access, and the only API host, api.jeeva.ai, is an AWS API Gateway that returns 403 {"message":"Missing Authentication Token"} to every unauthenticated path including /openapi.json, /graphql, /mcp and /.well-known/*.'
@@ -169,21 +193,32 @@ network: true
 overview: 'Jeeva AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Digital Workers, and Sales Automation.
 
 
-  Jeeva AI''s developer surface includes signup flow, pricing, engineering blog, documentation, getting-started guide, support, and 17 more developer resources.'
+  Jeeva AI''s developer surface includes signup flow, pricing, engineering blog, documentation, getting-started guide, support, and 21 more developer resources.'
 plans:
-- name: Jeeva Ai Plans Pricing
+- name: Jeeva AI Plans Pricing
   plan_count: 4
   slug: jeeva-ai-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Jeeva Ai Rate Limits
+  name: Jeeva AI Rate Limits
   slug: jeeva-ai-rate-limits
 score:
   band: thin
-  composite: 34.6
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 33.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.53
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -191,13 +226,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 84.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 55.4
-    operational_transparency: 23.7
-  previous_composite: 34.6
+    operational_transparency: 23.8
+  previous_composite: 33.5
   provenance:
     conformance: first-party
   regulatory:
@@ -209,9 +244,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -220,11 +255,11 @@ score:
 screenshot: https://apis.io/screenshots/jeeva-ai/jeeva-ai-2026-07-25T223125.png
 security:
 - kind: domain-security
-  name: Jeeva Ai Domain Security
+  name: Jeeva AI Domain Security
   slug: jeeva-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Jeeva Ai Trust Center
+  name: Jeeva AI Trust Center
   slug: jeeva-ai-trust-center
   summary_line: SOC 2, GDPR
 slug: jeeva-ai

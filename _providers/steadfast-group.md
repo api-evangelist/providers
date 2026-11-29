@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,11 +61,13 @@ apis:
   slug: identity
 - baseURL: https://floodrisktracker.steadfast.com.au
   baseurl_source: declared
+  conformant_ops: 1
   description: Australian address resolution against G-NAF identifiers.
   name: Steadfast Group Address API
   slug: steadfast-group-address-api
 - baseURL: https://floodrisktracker.steadfast.com.au
   baseurl_source: declared
+  conformant_ops: 1
   description: Natural-catastrophe flood risk layers for a resolved address.
   name: Steadfast Group Risk API
   slug: steadfast-group-risk-api
@@ -236,6 +242,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/steadfast-group/terms/steadfast-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/steadfast-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/steadfast-group/privacy/steadfast-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/steadfast-group-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/steadfast-group/eligibility/steadfast-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/steadfast-group-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/steadfast-group/ai-preferences/steadfast-group-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/steadfast-group-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/steadfast-group/data-license/steadfast-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/steadfast-group-data-license.yml
 created: '2026-07-25'
 description: 'Steadfast Group Limited (ASX:SDF) is the largest general insurance broker network and the largest group of insurance underwriting agencies in Australasia, headquartered in Sydney, Australia. It is a broker-intermediary rather than a risk carrier: the Steadfast Network comprises 414 independent brokerages placing approximately $12.7 billion in gross written premium, alongside 31 underwriting agencies writing roughly 100 products across business pack, liability, professional indemnity, cyber, construction, marine, aviation, farm, strata, motor and home and contents lines, plus complementary businesses covering premium funding (IQumulate), life insurance, workplace risk, legal and compliance. Its trading technology is the Steadfast Client Trading Platform (SCTP), launched in 2009, which lets network brokers send one question set to a panel of insurers for instant comparative quotes and which transacted over $1.5 billion in GWP in CY25 across 9 insurer lines and 23 connected partners;
   SCTP and the INSIGHT policy management platform are being consolidated into a broader "Steadfast Apps" broking platform. API posture, recorded honestly - Steadfast Group publishes NO developer portal, NO API documentation and NO specification of any kind, and a full crawl of all 311 pages in the public sitemap returned zero references to a developer portal, REST API, OpenAPI or Swagger. Two genuinely machine-readable surfaces nonetheless exist and neither is announced anywhere. The consumer Flood Risk Tracker is backed by a public, anonymous, undocumented JSON API that resolves Australian addresses against the national G-NAF dataset and returns Swiss Re river-flood and storm-surge risk layers, returning RFC 9457 problem details and advertising api-supported-versions 1.0; the OpenAPI in this record was derived from the tool''s own client JavaScript and from live probes. Separately, idp.steadfast.com.au is an Okta-hosted OpenID Connect provider publishing a complete anonymous discovery document
@@ -246,13 +277,13 @@ modified: '2026-07-25'
 name: Steadfast Group
 nav: Providers
 network: true
-overview: 'Steadfast Group publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address API, Risk API, and 1 more. Tagged areas include Insurance, Australia, Brokerage, Insurance Broker Network, and General Insurance.
+overview: 'Steadfast Group publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Address API, Risk API, and 1 more. Tagged areas include Insurance, Australia, Brokerage, Insurance Broker Network, and General Insurance.
 
 
   The Steadfast Group catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Steadfast Group''s developer surface includes engineering blog, legal docs, tooling, support, authentication, and 32 more developer resources.'
+  Steadfast Group''s developer surface includes engineering blog, legal docs, tooling, support, authentication, and 37 more developer resources.'
 random_paper: 1
 rules:
 - authorship: generated
@@ -274,9 +305,20 @@ scopes:
   summary_line: 7 scopes · authorizationCode/implicit/deviceCode/password
 score:
   band: thin
-  composite: 31.5
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    base: 30.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.87
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -284,9 +326,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.1
+    access_clarity: 65.2
     contract_governance: 18.2
-    contract_quality: 16.5
+    contract_quality: 18.5
     developer_ergonomics: 20.8
     discoverability: 66.1
     operational_transparency: 0.0
@@ -298,7 +340,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 31.5
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -314,9 +356,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

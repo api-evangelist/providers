@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.3
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -84,6 +88,31 @@ common:
   title: ''
   type: Website
   url: https://charitymiles.org/
+- group: commercial
+  href: https://artifacts.apis.io/charity-miles/terms/charity-miles-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/charity-miles-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/charity-miles/privacy/charity-miles-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/charity-miles-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/charity-miles/eligibility/charity-miles-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/charity-miles-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/charity-miles/ai-preferences/charity-miles-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/charity-miles-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/charity-miles/data-license/charity-miles-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/charity-miles-data-license.yml
 created: '2026-10-27'
 description: Charity Miles is a mobile fitness app that lets users earn money for charity by walking, running, or biking. Participants track their activity, and the app donates a pledged amount per mile to a selected nonprofit. It partners with corporate sponsors and offers a platform for charities to engage supporters through physical activity, providing impact metrics and fundraising tools.
 image: https://charitymiles.org/wp-content/uploads/2023/07/BeTheChange-High-Res1-min.webp
@@ -95,25 +124,36 @@ network: true
 overview: 'Charity Miles is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fitness, Charity, Mobile App, and Health.
 
 
-  Charity Miles'' developer surface includes engineering blog and 9 more developer resources.'
-random_paper: 19
+  Charity Miles'' developer surface includes engineering blog and 14 more developer resources.'
+random_paper: 13
 score:
-  band: minimal
-  composite: 9.4
+  band: emerging
+  composite: 14.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 12.1
+      score: 10.9
+      weight: 0.15
+    base: 14.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.53
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 56.3
+    developer_ergonomics: 2.4
+    discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -121,7 +161,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 13.6
+  previous_composite: 14.5
   provenance:
     mcp: unknown
   regulatory:
@@ -129,9 +169,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

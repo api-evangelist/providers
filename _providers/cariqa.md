@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -236,6 +240,31 @@ common:
   title: ''
   type: Website
   url: https://cariqa.com/
+- group: commercial
+  href: https://artifacts.apis.io/cariqa/terms/cariqa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cariqa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cariqa/privacy/cariqa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cariqa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cariqa/eligibility/cariqa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cariqa-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cariqa/ai-preferences/cariqa-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cariqa-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cariqa/data-license/cariqa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cariqa-data-license.yml
 created: '2026-07-17'
 description: Cariqa provides backend-to-backend payment and access infrastructure for EV charging across Europe. Its Connect API lets OEMs, mobility services, fleets and platforms offer electric-vehicle charging through a single integration — discovering charging stations and live connector availability, creating and managing users, collecting payment methods via Stripe (PSD2/SCA compliant), starting and stopping charging sessions on 900,000+ charge points, and retrieving session history, debts and invoices. Cariqa removes reseller markups so charge point operators set the price drivers pay, while platforms earn a transaction revenue share. Backed by Anthemis and Techstars.
 image: https://cdn.prod.website-files.com/665b067716979bea8b47153d/698ef2f263134d677dd448fd_cariqa-og-home-1200x630-v1.png
@@ -248,13 +277,13 @@ modified: '2026-07-18'
 name: Cariqa
 nav: Providers
 network: true
-overview: 'Cariqa publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing Details API, Charging Sessions API, Debts API, and 4 more. Tagged areas include Company, EV Charging, Electric Vehicles, Payments, and Mobility.
+overview: 'Cariqa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Billing Details API, Charging Sessions API, Debts API, and 4 more. Tagged areas include Company, EV Charging, Electric Vehicles, Payments, and Mobility.
 
 
   The Cariqa catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cariqa''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, quickstart, and 21 more developer resources.'
+  Cariqa''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, quickstart, and 26 more developer resources.'
 random_paper: 1
 rules:
 - authorship: generated
@@ -271,23 +300,40 @@ rules:
   slug: cariqa-rules
 score:
   band: developing
-  composite: 47.3
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 13.2
+      score: 19.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 47.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.4
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 57.3
+    contract_quality: 63.7
     developer_ergonomics: 66.1
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 45.9
+    operational_transparency: 19.0
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -307,9 +353,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Modeled loan-file exchange surface - create, read, and update mortgage loan files, submit loan data to lenders/investors, and import/export loan data (LendingPad describes MISMO-style 3.2/3.4 loan-dat
@@ -114,13 +118,24 @@ overview: 'LendingPad is listed with 4 APIs on the [APIs.io](https://apis.io/) n
 
   LendingPad''s developer surface includes documentation, engineering blog, and 7 more developer resources.'
 plans:
-- name: Lendingpad Plans Pricing
+- name: LendingPad Plans Pricing
   plan_count: 4
   slug: lendingpad-plans-pricing
-random_paper: 14
+random_paper: 6
 score:
-  band: emerging
-  composite: 11.1
+  band: minimal
+  composite: 9.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 11.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.66
   coverage:
     artifact_dirs: 6
     catalog_earned: 38.0
@@ -130,21 +145,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 11.1
+  previous_composite: 9.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -153,11 +169,11 @@ score:
 screenshot: https://apis.io/screenshots/lendingpad/lendingpad-2026-07-25T224859.png
 security:
 - kind: domain-security
-  name: Lendingpad Domain Security
+  name: LendingPad Domain Security
   slug: lendingpad-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Lendingpad Trust Center
+  name: LendingPad Trust Center
   slug: lendingpad-trust-center
   summary_line: SOC 2
 slug: lendingpad

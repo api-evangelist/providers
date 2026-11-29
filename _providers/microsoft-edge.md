@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -106,10 +110,10 @@ arazzos:
 - description: Create a submission for an already-uploaded draft and poll it until Published or Failed.
   name: Microsoft Edge Submit Draft And Track
   slug: microsoft-edge-submit-draft-and-track-workflow
-- description: Confirm a product exists, upload a draft package, and poll until the package is validated.
+- description: Upload a draft package for a product and poll until the package is validated.
   name: Microsoft Edge Upload Package And Validate
   slug: microsoft-edge-upload-package-and-validate-workflow
-artifact_total: 79
+artifact_total: 82
 collections:
 - collection_type: postman
   name: Microsoft Edge Add-ons API
@@ -136,6 +140,121 @@ collections:
   name: Microsoft Edge Add-ons Browser Targets API
   slug: open-microsoft-edge-targets-api
 common:
+- group: design
+  href: https://artifacts.apis.io/microsoft-edge/rules/microsoft-edge-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-edge-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-edge/rules/microsoft-edge-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-edge-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-edge/rules/microsoft-edge-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-edge-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-edge/json-ld/microsoft-edge-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/microsoft-edge-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/microsoft-edge/vocabulary/microsoft-edge-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/microsoft-edge-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-edge/data-model/microsoft-edge-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/microsoft-edge-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-edge/conventions/microsoft-edge-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/microsoft-edge-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.microsoft.com/en-us/trust-center
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://learn.microsoft.com/en-us/microsoft-edge/extensions/update/api/addons-api-reference
+- group: design
+  href: https://artifacts.apis.io/microsoft-edge/lifecycle/microsoft-edge-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-edge-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-edge/errors/microsoft-edge-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/microsoft-edge-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-edge/errors/microsoft-edge-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/microsoft-edge-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-edge/conformance/microsoft-edge-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/microsoft-edge-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-edge/llms/microsoft-edge-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/microsoft-edge-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/microsoft-edge/well-known/microsoft-edge-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-edge-security.txt
+- group: agent
+  href: https://artifacts.apis.io/microsoft-edge/well-known/microsoft-edge-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/microsoft-edge-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-edge/hosts/microsoft-edge-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/microsoft-edge-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-edge/integrations/microsoft-edge-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/microsoft-edge-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-edge/vendors/microsoft-edge-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/microsoft-edge-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-edge/packages/microsoft-edge-packages.yml
+  title: ''
+  type: Packages
+  url: packages/microsoft-edge-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.microsoft.com/security
+- group: other
+  title: ''
+  type: Leadership
+  url: https://news.microsoft.com/leadership
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://learn.microsoft.com/en-us/adaptive-cards/sdk/rendering-cards/android/getting-started
+- group: auth
+  href: https://artifacts.apis.io/microsoft-edge/security/microsoft-edge-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/microsoft-edge-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/microsoft-edge/plans/microsoft-edge-plans-pricing.yml
   title: ''
@@ -190,16 +309,6 @@ common:
   type: Arazzo
   url: arazzo/microsoft-edge-inspect-browser-environment-workflow.yml
 - group: design
-  href: https://artifacts.apis.io/microsoft-edge/arazzo/microsoft-edge-list-and-inspect-product-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/microsoft-edge-list-and-inspect-product-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/microsoft-edge/arazzo/microsoft-edge-open-and-activate-target-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/microsoft-edge-open-and-activate-target-workflow.yml
-- group: design
   href: https://artifacts.apis.io/microsoft-edge/arazzo/microsoft-edge-publish-extension-update-workflow.yml
   title: ''
   type: Arazzo
@@ -209,11 +318,6 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/microsoft-edge-submit-draft-and-track-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/microsoft-edge/arazzo/microsoft-edge-upload-package-and-validate-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/microsoft-edge-upload-package-and-validate-workflow.yml
 - group: docs
   title: ''
   type: Documentation
@@ -234,10 +338,6 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/MicrosoftEdge/WebView2Samples
-- group: build
-  title: ''
-  type: GitHubRepository
-  url: https://github.com/nicedoc/nicedoc.io
 - group: operate
   title: ''
   type: Support
@@ -250,10 +350,6 @@ common:
   title: ''
   type: ChangeLog
   url: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
-- group: operate
-  title: ''
-  type: StatusPage
-  url: https://developer.microsoft.com/en-us/microsoft-edge/status/
 - group: other
   title: ''
   type: X
@@ -302,6 +398,41 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/microsoft-edge-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-edge/terms/microsoft-edge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-edge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-edge/privacy/microsoft-edge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-edge-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-edge/deprecation/microsoft-edge-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-edge-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-edge/compliance/microsoft-edge-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-edge-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-edge/eligibility/microsoft-edge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-edge-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-edge/ai-preferences/microsoft-edge-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-edge-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-edge/data-license/microsoft-edge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-edge-data-license.yml
 created: '2024-01-01'
 description: APIs and resources for Microsoft Edge browser development and integration, including the Edge Add-ons API for extension management, DevTools Protocol for browser debugging and automation, Extensions API for building browser extensions, and Web Platform APIs for progressive web app development.
 examples:
@@ -418,6 +549,10 @@ jsonld:
   name: Microsoft Edge Addons Api Context
   property_count: 13
   slug: microsoft-edge-addons-api-context
+- class_count: 7
+  name: Microsoft Edge Context
+  property_count: 23
+  slug: microsoft-edge-context
 - class_count: 3
   name: Microsoft Edge Devtools Api Context
   property_count: 16
@@ -430,15 +565,15 @@ network: true
 overview: 'Microsoft Edge is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Browser API, Packages API, Pages API, and 5 more. Tagged areas include Browser, Chromium, Developer Tools, Edge, and Extensions.
 
 
-  The Microsoft Edge catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Microsoft Edge catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Microsoft Edge''s developer surface includes authentication, documentation, engineering blog, support, release notes, changelog, signup flow, and 30 more developer resources.'
+  Microsoft Edge''s developer surface includes getting-started guide, authentication, documentation, engineering blog, support, release notes, changelog, and 56 more developer resources.'
 plans:
 - name: Microsoft Edge Plans Pricing
   plan_count: 2
   slug: microsoft-edge-plans-pricing
-random_paper: 16
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: Microsoft Edge Rate Limits
@@ -456,6 +591,18 @@ rules:
     warn: 3
   slug: microsoft-edge-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: Microsoft Edge API Rules
+  rule_count: 69
+  severity_counts:
+    error: 67
+    hint: 0
+    info: 1
+    warn: 1
+  slug: microsoft-edge-rules
+- authorship: generated
   effective_rule_count: 73
   extends:
   - spectral:oas
@@ -468,39 +615,58 @@ rules:
     warn: 16
   slug: microsoft-edge-spectral-rules
 score:
-  band: developing
-  composite: 44.2
+  band: strong
+  composite: 55.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.87
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 71.0
+    artifact_dirs: 43
+    catalog_earned: 74.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 44.0
+    catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
-    contract_governance: 27.3
-    contract_quality: 28.1
+    access_clarity: 63.8
+    contract_governance: 31.8
+    contract_quality: 34.3
     developer_ergonomics: 65.5
-    discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 44.2
+    discoverability: 91.1
+    operational_transparency: 47.6
+  previous_composite: 55.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 8
       marker_coverage: 100.0
       total: 8
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -510,7 +676,7 @@ security:
 - kind: authentication
   name: Microsoft Edge Authentication
   slug: microsoft-edge-authentication
-  summary_line: http · 1 scheme
+  summary_line: apiKey/http · 3 schemes
 - kind: domain-security
   name: Microsoft Edge Domain Security
   slug: microsoft-edge-domain-security
@@ -519,6 +685,10 @@ security:
   name: Microsoft Edge Vulnerability Disclosure
   slug: microsoft-edge-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Microsoft Edge Trust Center
+  slug: microsoft-edge-trust-center
+  summary_line: GDPR
 slug: microsoft-edge
 tags:
 - Browser

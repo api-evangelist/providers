@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-06'
+  score: 20.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -50,41 +54,117 @@ apis:
   baseurl_source: declared
   description: The Documents API from Vertex — 1 operation(s) for documents.
   name: Vertex Documents API
+  phrasing_intents:
+  - id: get_documents_url
+    intent: Get a document by URL
+    question: How do I fetch a document when I only have its URL?
+  phrasing_ops: 1
   slug: vertex-documents-api
 - baseURL: https://dash.readme.com
   baseurl_source: declared
   description: The Problems API from Vertex — 1 operation(s) for problems.
   name: Vertex Problems API
+  phrasing_intents:
+  - id: get_problems_problemid
+    intent: Get a problem
+    question: How do I look up a single problem by its ID?
+  phrasing_ops: 1
   slug: vertex-problems-api
 - baseURL: https://dash.readme.com
   baseurl_source: declared
   description: The Project API from Vertex — 2 operation(s) for project.
   name: Vertex Project API
+  phrasing_intents:
+  - id: get_project_solutionreporting_v1_0_docs_using_the_solution_reporting_api
+    intent: Read the solution reporting API guide
+    question: Where do I find the solution reporting API documentation?
+  - id: get_project_vat_compliance_v1_0_docs_upload_customer_data_files
+    intent: Read the VAT compliance data upload guide
+    question: Where do I upload customer data files for VAT compliance?
+  phrasing_ops: 2
   slug: vertex-project-api
 - baseURL: https://dash.readme.com
   baseurl_source: declared
   description: The Reports API from Vertex — 8 operation(s) for reports.
   name: Vertex Reports API
+  phrasing_intents:
+  - id: delete_api_v1_reports_results_reportresultid
+    intent: Hard-delete a report result
+    question: How do I permanently delete a report result and its artifact?
+  - id: get_api_v1_reports_results_reportresultid
+    intent: Get a report result by ID
+    question: How do I fetch the full metadata of one report result?
+  - id: post_api_v1_reports_results_reportresultid_cancel
+    intent: Cancel a pending or processing report result
+    question: How do I cancel a report result that is still pending or processing?
+  - id: get_api_v1_reports_definitionid_results_reportresultid
+    intent: Get a report result by definition and ID
+    question: How do I fetch a report result when I know both its definition and result ID?
+  - id: delete_api_v1_reports_reportid
+    intent: Archive a report definition
+    question: How do I archive a report definition instead of deleting it?
+  - id: get_api_v1_reports_reportid
+    intent: Get a report definition
+    question: How do I fetch the full metadata of a saved report definition?
+  - id: put_api_v1_reports_reportid
+    intent: Update a saved report definition
+    question: How do I change the schedule or settings of a saved report?
+  - id: post_api_v1_reports_reportid_results
+    intent: Run a report definition and create a result
+    question: How do I execute a saved report and create a new report result?
+  phrasing_ops: 11
   slug: vertex-reports-api
 - baseURL: https://dash.readme.com
   baseurl_source: declared
   description: The Schedules API from Vertex — 1 operation(s) for schedules.
   name: Vertex Schedules API
+  phrasing_intents:
+  - id: delete_api_v1_schedules_scheduleid
+    intent: Delete or disable a schedule
+    question: How do I permanently disable a schedule?
+  - id: get_api_v1_schedules_scheduleid
+    intent: Get a schedule's full metadata
+    question: What details are stored on a single schedule?
+  - id: put_api_v1_schedules_scheduleid
+    intent: Update an existing schedule
+    question: How do I change an existing schedule?
+  phrasing_ops: 3
   slug: vertex-schedules-api
 - baseURL: https://dash.readme.com
   baseurl_source: declared
   description: The Templates API from Vertex — 1 operation(s) for templates.
   name: Vertex Templates API
+  phrasing_intents:
+  - id: get_api_v1_templates_templateid
+    intent: Get one template definition
+    question: What does a single template definition contain?
+  phrasing_ops: 1
   slug: vertex-templates-api
 - baseURL: https://dash.readme.com
   baseurl_source: declared
   description: The Vertex API API from Vertex — 2 operation(s) for vertex api.
   name: Vertex Vertex API
+  phrasing_intents:
+  - id: get
+    intent: Get the report definitions root
+    question: What report definitions are available?
+  - id: get_api_v1_v1id
+    intent: Retrieve a report definition
+    question: How do I look up one saved report definition by its ID?
+  - id: post_api_v1_v1id
+    intent: Create a saved report definition from a template
+    question: How do I save a new report definition based on an existing template?
+  phrasing_ops: 3
   slug: vertex-vertex-api-api
 - baseURL: https://dash.readme.com
   baseurl_source: declared
   description: The Vertex Ws API from Vertex — 1 operation(s) for vertex ws.
   name: Vertex Vertex Ws API
+  phrasing_intents:
+  - id: get_vertex_ws_v2_supplies
+    intent: List WS supplies
+    question: What WS supplies are available?
+  phrasing_ops: 1
   slug: vertex-vertex-ws-api
 artifact_total: 14
 common:
@@ -193,6 +273,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.vertexinc.com/vertex-privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/vertex/terms/vertex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vertex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vertex/privacy/vertex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vertex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vertex/compliance/vertex-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vertex-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/vertex/eligibility/vertex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vertex-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/vertex/data-license/vertex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vertex-data-license.yml
 coverage:
   checked: '2026-10-13'
   detail: Developer portal pages are rendered via JavaScript and do not expose a machine‑readable OpenAPI spec.
@@ -224,8 +329,8 @@ overview: 'Vertex is listed with 8 APIs on the [APIs.io](https://apis.io/) netwo
   The Vertex catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Vertex''s developer surface includes documentation, API reference, support, and 20 more developer resources.'
-random_paper: 22
+  Vertex''s developer surface includes documentation, API reference, support, and 25 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -240,24 +345,41 @@ rules:
     warn: 1
   slug: vertex-rules
 score:
-  band: emerging
-  composite: 23.1
+  band: thin
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.99
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 51.2
     catalog_earned_first_party: 0.0
     catalog_gap: 63.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 17.8
-    developer_ergonomics: 10.7
-    discoverability: 70.5
-    operational_transparency: 21.1
-  previous_composite: 31.4
+    contract_quality: 20.9
+    developer_ergonomics: 21.4
+    discoverability: 82.1
+    operational_transparency: 28.6
+  previous_composite: 34.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -272,10 +394,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 122
   human_in_the_loop: 13
@@ -121,11 +125,13 @@ apis:
   slug: cubist-mfa-api
 - baseURL: https://prod.signer.cubist.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Misc API from Cubist — 1 operation(s) for misc.
   name: Cubist Misc API
   slug: cubist-misc-api
 - baseURL: https://prod.signer.cubist.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The MMI API from Cubist — 6 operation(s) for mmi.
   name: Cubist MMI API
   slug: cubist-mmi-api
@@ -136,6 +142,7 @@ apis:
   slug: cubist-org-api
 - baseURL: https://prod.signer.cubist.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Orgs API from Cubist — 4 operation(s) for orgs.
   name: Cubist Orgs API
   slug: cubist-orgs-api
@@ -437,6 +444,31 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/cubist-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/cubist/terms/cubist-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cubist-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cubist/privacy/cubist-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cubist-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cubist/compliance/cubist-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cubist-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cubist/eligibility/cubist-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cubist-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cubist/data-license/cubist-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cubist-data-license.yml
 created: '2026-07-17'
 description: Cubist builds hardware-backed key management and embedded wallet infrastructure for Web3. Its flagship product, CubeSigner, generates and seals cryptographic keys inside FIPS 140 HSMs running in AWS Nitro Enclaves and enforces transaction approvals with a programmable Policy-as-Code engine. The CubeSigner REST API spans organizations, users, roles, keys, policies, contacts, sessions, and multi-factor approvals, plus multi-chain signing for EVM (Ethereum, Avalanche), Bitcoin/Taproot, Solana, Sui, Tendermint, Ethereum validators (eth2), and Babylon Bitcoin staking. Authentication is a two-stage OIDC-to-session-token exchange with least-privilege scopes and step-up MFA. Cubist is backed by Amplify Partners and Polychain and is SOC 2 compliant.
 image: https://cdn.prod.website-files.com/638a2693daaf8527290065a3/684c2782072fa5039c3846f0_Opengraph%20-%20Home.png
@@ -445,14 +477,14 @@ modified: '2026-07-18'
 name: Cubist
 nav: Providers
 network: true
-overview: 'Cubist publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Accounts API, Audit API, and 27 more. Tagged areas include Company, Developer Tools, Key Management, Wallets, and Digital Signature.
+overview: 'Cubist publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Account API, Accounts API, Audit API, and 27 more. Tagged areas include Company, Developer Tools, Key Management, Wallets, and Digital Signature.
 
 
   The Cubist catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cubist''s developer surface includes documentation, engineering blog, support, authentication, sandbox, CLI, and 25 more developer resources.'
-random_paper: 2
+  Cubist''s developer surface includes documentation, engineering blog, support, authentication, sandbox, CLI, and 30 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -473,9 +505,26 @@ scopes:
   summary_line: 135 scopes
 score:
   band: developing
-  composite: 44.9
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.15
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -483,13 +532,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 47.3
+    contract_quality: 51.6
     developer_ergonomics: 51.8
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 44.9
+    operational_transparency: 14.3
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -506,8 +555,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 14.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -142,6 +146,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/plakar-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/plakar/terms/plakar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plakar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plakar/privacy/plakar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plakar-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/plakar/data-license/plakar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/plakar-data-license.yml
 created: '2026-07-17'
 description: Plakar is an open-source, end-to-end encrypted, deduplicated backup and restore platform powered by Kloset, an immutable data store engine. It encrypts and deduplicates data at the source before it leaves your system (encryption keys stay in your own secret manager), stores it in a non-proprietary format on S3-compatible, cloud, or local backends, and supports immutable object-lock backups for zero-trust data protection. Plakar ships a CLI and built-in web UI, an official Go SDK (go-kloset-sdk), and a proto3 gRPC connector protocol for building custom importers, exporters, and storage backends. Sources include PostgreSQL, MySQL/MariaDB, Kubernetes, Proxmox, VMware vSphere, S3, SFTP, and many cloud drives. The commercial self-hosted Plakar Control Plane adds organization-wide scheduling, SLA management, and centralized administration. Backed by Seedcamp.
 image: https://plakar.io/branding/
@@ -153,13 +172,24 @@ network: true
 overview: 'Plakar is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Backup, Data Protection, Disaster Recovery, and Open Source.
 
 
-  Plakar''s developer surface includes engineering blog, documentation, getting-started guide, support, CLI, changelog, and 17 more developer resources.'
+  Plakar''s developer surface includes engineering blog, documentation, getting-started guide, support, CLI, changelog, and 20 more developer resources.'
 random_paper: 11
 score:
   band: thin
-  composite: 36.2
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 37.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.84
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -167,13 +197,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 52.4
     discoverability: 55.4
-    operational_transparency: 26.3
-  previous_composite: 36.2
+    operational_transparency: 31.0
+  previous_composite: 37.8
   provenance:
     conformance: first-party
   regulatory:
@@ -181,9 +211,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -198,7 +228,7 @@ security:
 - kind: trust-center
   name: Plakar Trust Center
   slug: plakar-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: ISO 27001
 slug: plakar
 tags:
 - Company

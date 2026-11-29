@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-06'
+  score: 3.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Programmatic access to onepot CORE for make-on-demand molecule discovery and synthesis. Run similarity (Tanimoto) and substructure (SMILES/SMARTS) search, optional retrosynthetic decomposition with bu
@@ -125,10 +129,21 @@ overview: 'Onepot is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Onepot''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, and 10 more developer resources.'
-random_paper: 13
+random_paper: 11
 score:
   band: emerging
-  composite: 18.2
+  composite: 17.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.15
+      facet: regulatory
+      mean: 12.1
+      score: 4.4
+      weight: 0.15
+    base: 18.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.53
   coverage:
     artifact_dirs: 11
     catalog_earned: 32.0
@@ -151,7 +166,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.2
+  previous_composite: 17.5
   provenance:
     mcp: derived
     skills: derived
@@ -160,9 +175,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 8.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

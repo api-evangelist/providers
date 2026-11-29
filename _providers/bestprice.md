@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 13.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read-only shopping tools for product recommendations and shopping decisions, grouped-product search, current Greek merchant offers and delivered totals, and price history.
@@ -221,12 +225,32 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.bestprice.gr/policies/privacy
+- group: commercial
+  href: https://artifacts.apis.io/bestprice/terms/bestprice-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bestprice-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bestprice/privacy/bestprice-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bestprice-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bestprice/eligibility/bestprice-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bestprice-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bestprice/data-license/bestprice-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bestprice-data-license.yml
 created: '2026-08-27'
 description: 'BestPrice.gr is Greece''s largest price-comparison marketplace, run by The Best Company S.A., covering roughly 25.7 million products from about 3,650 merchants and 42,000 manufacturers with hourly merchant-feed refreshes. Its developer surface is not a REST API but a public, keyless, read-only MCP server at https://mcp.bestprice.gr/mcp (server 1.8.1, MCP Registry id gr.bestprice/mcp), exposing four tools - get_shopping_decision (the BestPrice Shopping Brain: recommendations, need-based comparisons and read-only basket plans), search_products, compare_offers and get_price_history - whose JSON Schema 2020-12 input and output contracts are served live and anonymously. Alongside it BestPrice publishes a provider-authored Agent Skill, an APIs.json 0.23 index, an llms.txt, an RFC 9116 security.txt, an Agentic Resource Discovery manifest, an AI catalog, an MCP server card, a stdio bridge for hosts that cannot speak HTTP, and an experimental WebMCP manifest of 16 browser-tab tools.'
 finops:
 - has_sources: true
   method: derived
-  name: Bestprice Finops
+  name: BestPrice Agent Commerce Finops
   primary_unit: ''
   service_category: ''
   slug: bestprice-finops
@@ -269,34 +293,45 @@ network: true
 overview: 'BestPrice Agent Commerce is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Shopping, Price Comparison, E-Commerce, Retail, and MCP.
 
 
-  BestPrice Agent Commerce''s developer surface includes pricing, authentication, changelog, documentation, engineering blog, support, and 31 more developer resources.'
+  BestPrice Agent Commerce''s developer surface includes pricing, authentication, changelog, documentation, engineering blog, support, and 35 more developer resources.'
 plans:
-- name: Bestprice Plans Pricing
+- name: BestPrice Agent Commerce Plans Pricing
   plan_count: 1
   slug: bestprice-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: Bestprice Rate Limits
+  name: BestPrice Agent Commerce Rate Limits
   slug: bestprice-rate-limits
 score:
   band: developing
-  composite: 46.2
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 45.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.69
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 62.0
     catalog_earned_first_party: 16.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 12.0
+    contract_quality: 14.3
     developer_ergonomics: 66.1
     discoverability: 91.7
-    operational_transparency: 52.6
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -305,7 +340,7 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 47.2
+  previous_composite: 47.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -316,8 +351,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -326,15 +361,15 @@ score:
 screenshot: https://apis.io/screenshots/bestprice/bestprice-2026-09-02T144927.png
 security:
 - kind: authentication
-  name: Bestprice Authentication
+  name: BestPrice Agent Commerce Authentication
   slug: bestprice-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bestprice Domain Security
+  name: BestPrice Agent Commerce Domain Security
   slug: bestprice-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Bestprice Vulnerability Disclosure
+  name: BestPrice Agent Commerce Vulnerability Disclosure
   slug: bestprice-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 3

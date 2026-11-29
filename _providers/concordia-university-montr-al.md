@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -79,6 +83,26 @@ common:
   title: ''
   type: Website
   url: https://www.concordia.ca
+- group: commercial
+  href: https://artifacts.apis.io/concordia-university-montr-al/terms/concordia-university-montr-al-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/concordia-university-montr-al-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/concordia-university-montr-al/privacy/concordia-university-montr-al-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/concordia-university-montr-al-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/concordia-university-montr-al/eligibility/concordia-university-montr-al-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/concordia-university-montr-al-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/concordia-university-montr-al/data-license/concordia-university-montr-al-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/concordia-university-montr-al-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -97,25 +121,36 @@ network: true
 overview: 'Concordia University Montréal is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include University, Education, Canada, Montreal, and Higher Education.
 
 
-  Concordia University Montréal''s developer surface includes support, signup flow, and 7 more developer resources.'
-random_paper: 16
+  Concordia University Montréal''s developer surface includes support, signup flow, and 11 more developer resources.'
+random_paper: 4
 score:
-  band: minimal
-  composite: 8.2
+  band: emerging
+  composite: 13.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 14.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.16
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 56.3
+    developer_ergonomics: 4.8
+    discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -130,7 +165,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 12.8
+  previous_composite: 13.2
   provenance:
     mcp: unknown
   regulatory:
@@ -138,9 +173,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +184,7 @@ score:
 screenshot: https://apis.io/screenshots/concordia-university-montr-al/concordia-university-montr-al-2026-11-03T125042.png
 security:
 - kind: domain-security
-  name: Concordia University Montr Al Domain Security
+  name: Concordia University Montréal Domain Security
   slug: concordia-university-montr-al-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: concordia-university-montr-al

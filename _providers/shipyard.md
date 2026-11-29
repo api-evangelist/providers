@@ -18,27 +18,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Shipyard provides managed, ephemeral development environments via its API. Documentation is hosted at the developer portal.
@@ -167,6 +171,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://shipyard.build/privacy
+- group: commercial
+  href: https://artifacts.apis.io/shipyard/terms/shipyard-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shipyard-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shipyard/privacy/shipyard-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shipyard-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shipyard/eligibility/shipyard-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shipyard-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/shipyard/ai-preferences/shipyard-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/shipyard-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/shipyard/data-license/shipyard-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shipyard-data-license.yml
 coverage:
   detail: Documentation pages are served as JavaScript-rendered HTML, preventing machine-readable spec discovery.
   evidence:
@@ -214,12 +243,12 @@ overview: 'Shipyard is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Shipyard catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Shipyard''s developer surface includes authentication, getting-started guide, documentation, engineering blog, pricing, support, and 20 more developer resources.'
+  Shipyard''s developer surface includes authentication, getting-started guide, documentation, engineering blog, pricing, support, and 25 more developer resources.'
 plans:
 - name: Shipyard Plans Pricing
   plan_count: 3
   slug: shipyard-plans-pricing
-random_paper: 4
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -234,24 +263,35 @@ rules:
     warn: 1
   slug: shipyard-rules
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 47.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.46
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 26.3
-    developer_ergonomics: 31.0
-    discoverability: 58.0
-    operational_transparency: 7.9
-  previous_composite: 49.5
+    contract_quality: 30.1
+    developer_ergonomics: 50.0
+    discoverability: 58.9
+    operational_transparency: 14.3
+  previous_composite: 50.5
   provenance:
     conformance: first-party
     contracts:
@@ -270,13 +310,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/shipyard/shipyard-2026-11-03T143131.png
 security:
 - kind: authentication

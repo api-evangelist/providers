@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,6 +58,11 @@ apis:
   slug: hasfiyat-fiyatlar-api
 artifact_total: 7
 common:
+- group: agent
+  href: https://artifacts.apis.io/hasfiyat/mcp/hasfiyat-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/hasfiyat-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/hasfiyat/agentic-access/hasfiyat-agentic-access.yml
   title: ''
@@ -162,8 +171,8 @@ overview: 'Hasfiyat publishes 1 API contract indexed on the [APIs.io](https://ap
   The Hasfiyat catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hasfiyat''s developer surface includes engineering blog, authentication, API reference, getting-started guide, support, pricing, and 13 more developer resources.'
-random_paper: 17
+  Hasfiyat''s developer surface includes engineering blog, authentication, API reference, getting-started guide, support, pricing, and 14 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -179,23 +188,34 @@ rules:
   slug: hasfiyat-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 36.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 36.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.07
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 59.3
-    developer_ergonomics: 31.4
-    discoverability: 55.4
+    contract_quality: 66.6
+    developer_ergonomics: 44.5
+    discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 34.2
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -204,16 +224,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 1
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

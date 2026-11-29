@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -49,11 +53,13 @@ api_count: 1
 apis:
 - baseURL: https://api.nexusmutual.io/v2
   baseurl_source: declared
+  conformant_ops: 4
   description: The Capacity API from Nexus Mutual — 4 operation(s) for capacity.
   name: Nexus Mutual Capacity API
   slug: nexus-mutual-capacity-api
 - baseURL: https://api.nexusmutual.io/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Pricing API from Nexus Mutual — 1 operation(s) for pricing.
   name: Nexus Mutual Pricing API
   slug: nexus-mutual-pricing-api
@@ -160,6 +166,21 @@ common:
   title: ''
   type: Blog
   url: https://nexusmutual.io/blog
+- group: commercial
+  href: https://artifacts.apis.io/nexus-mutual/terms/nexus-mutual-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nexus-mutual-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nexus-mutual/privacy/nexus-mutual-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nexus-mutual-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/nexus-mutual/data-license/nexus-mutual-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nexus-mutual-data-license.yml
 created: '2019-01-01'
 description: Nexus Mutual is a decentralized insurance protocol built on Ethereum that enables members to share risk through a discretionary mutual structure. Since 2019 it has provided over 10,000 covers protecting more than $6 billion in crypto assets against smart contract hacks, custody failure, slashing events, depeg occurrences, and bespoke protocol risks. The public Cover Router REST API exposes endpoints for querying quote pricing, per-product and per-pool capacity, and the full product catalogue, enabling third-party frontends and integrators to build point-of-sale cover purchase flows on top of the Nexus Mutual protocol.
 examples:
@@ -211,18 +232,18 @@ modified: '2026-06-14'
 name: Nexus Mutual
 nav: Providers
 network: true
-overview: 'Nexus Mutual publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Capacity API, Pricing API, and Quote API. Tagged areas include Decentralized Insurance, DeFi, Ethereum, Smart Contract Cover, and Crypto Insurance.
+overview: 'Nexus Mutual publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Capacity API, Pricing API, and Quote API. Tagged areas include Decentralized Insurance, DeFi, Ethereum, Smart Contract Cover, and Crypto Insurance.
 
 
   The Nexus Mutual catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nexus Mutual''s developer surface includes documentation, engineering blog, and 19 more developer resources.'
+  Nexus Mutual''s developer surface includes documentation, engineering blog, and 22 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -240,10 +261,26 @@ rules:
     warn: 3
   slug: nexus-mutual-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 1.17
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    base: 38.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.46
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 47.3
     catalog_earned_first_party: 0.0
     catalog_gap: 67.8
@@ -251,16 +288,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 9.8
-    contract_quality: 54.7
+    contract_quality: 58.2
     developer_ergonomics: 19.0
     discoverability: 67.9
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 37.9
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     contracts:
@@ -274,8 +311,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

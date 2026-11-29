@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.8
-  scored_at: '2026-11-06'
+  score: 53.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 835
-  human_in_the_loop: 835
-  name: Live Direct Marketing Online Agentic Access
-  operation_count: 1500
+- acting_count: 823
+  human_in_the_loop: 73
+  name: Live Direct Marketing Agentic Access
+  operation_count: 1498
   slug: live-direct-marketing-online-agentic-access
-  summary_line: 1500 operations · 835 acting · 835 human-in-the-loop
+  summary_line: 1498 operations · 823 acting · 73 human-in-the-loop
 api_count: 2
 apis:
 - description: Remote Streamable-HTTP MCP server at https://api.live-direct-marketing.online/mcp (protocol 2025-06-18, server ldm-delivery 0.6.1). An anonymous session exposes three bootstrap tools — ldm_health, ldm
@@ -3551,12 +3555,27 @@ common:
   title: ''
   type: DataSubjectRequest
   url: regulatory/live-direct-marketing-online-regulatory-posture.yml
+- group: commercial
+  href: https://artifacts.apis.io/live-direct-marketing-online/terms/live-direct-marketing-online-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/live-direct-marketing-online-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/live-direct-marketing-online/privacy/live-direct-marketing-online-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/live-direct-marketing-online-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/live-direct-marketing-online/eligibility/live-direct-marketing-online-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/live-direct-marketing-online-eligibility.yml
 created: '2026-09-19'
 description: 'Live Direct Marketing (LDM) is a B2B outreach and CRM platform built to be operated by AI agents: the same Bearer-authenticated HTTPS surface serves the web UI, MCP clients and A2A peers. The LDM v3 API publishes an OpenAPI 3.0 contract with 1,304 operations across 119 tags (companies, contacts, leads, pipelines, campaigns, creatives, mailboxes, deliverability probes, suppression and stop-lists, webhooks, billing, DSAR) and a remote Streamable-HTTP MCP server with an anonymous bootstrap (ldm_terms / ldm_register) that mints a scoped ldm_* key without a human. A second product, Inbox Check, is a free inbox-placement test with its own 196-operation OpenAPI, a remote MCP server and an A2A agent card at check.live-direct-marketing.online. Billing is per confirmed inbox delivery ($0.015 managed / $0.005 BYOC), read from a public pricing endpoint. The operator is a Russian entity (OOO LDM, Yaroslavl); legal documents are drafts pending lawyer review.'
 finops:
 - has_sources: true
   method: derived
-  name: Live Direct Marketing Online Finops
+  name: Live Direct Marketing Finops
   primary_unit: prepaid balance
   service_category: ''
   slug: live-direct-marketing-online-finops
@@ -3574,21 +3593,21 @@ modified: '2026-09-19'
 name: Live Direct Marketing
 nav: Providers
 network: true
-overview: 'Live Direct Marketing publishes 150 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2A API, Account API, Activities API, and 147 more. Tagged areas include Company, Email, Email Deliverability, Sales & marketing automation, and CRM.
+overview: 'Live Direct Marketing publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 150 APIs, including A2A API, Account API, Activities API, and 147 more. Tagged areas include Company, Email, Email Deliverability, Sales & marketing automation, and CRM.
 
 
   The Live Direct Marketing catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Live Direct Marketing''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
+  Live Direct Marketing''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
-- name: Live Direct Marketing Online Plans Pricing
+- name: Live Direct Marketing Plans Pricing
   plan_count: 2
   slug: live-direct-marketing-online-plans-pricing
 random_paper: 1
 rate_limits:
 - limit_count: 8
-  name: Live Direct Marketing Online Rate Limits
+  name: Live Direct Marketing Rate Limits
   slug: live-direct-marketing-online-rate-limits
 rules:
 - authorship: generated
@@ -3604,34 +3623,51 @@ rules:
     warn: 10
   slug: live-direct-marketing-online-rules
 scopes:
-- name: Live Direct Marketing Online Scopes
+- name: Live Direct Marketing Scopes
   scope_count: 0
   slug: live-direct-marketing-online-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 56.5
+  band: exemplar
+  composite: 68.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.35
+      facet: regulatory
+      mean: 15.1
+      score: 44.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 62.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.75
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.8
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 70.2
     contract_governance: 31.8
     contract_quality: 49.8
-    developer_ergonomics: 50.0
-    discoverability: 75.0
-    operational_transparency: 55.3
+    developer_ergonomics: 78.6
+    discoverability: 85.0
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - russia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.3
+  previous_composite: 68.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3647,25 +3683,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 44.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/live-direct-marketing-online/live-direct-marketing-online-2026-10-11T110532.png
 security:
 - kind: authentication
-  name: Live Direct Marketing Online Authentication
+  name: Live Direct Marketing Authentication
   slug: live-direct-marketing-online-authentication
   summary_line: http bearer/apiKey (header)/cookie session · 6 schemes
 - kind: domain-security
-  name: Live Direct Marketing Online Domain Security
+  name: Live Direct Marketing Domain Security
   slug: live-direct-marketing-online-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Live Direct Marketing Online Vulnerability Disclosure
+  name: Live Direct Marketing Vulnerability Disclosure
   slug: live-direct-marketing-online-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

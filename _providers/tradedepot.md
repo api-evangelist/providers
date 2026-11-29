@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -86,6 +90,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/tradedepot-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/tradedepot/terms/tradedepot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tradedepot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tradedepot/privacy/tradedepot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tradedepot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tradedepot/eligibility/tradedepot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tradedepot-eligibility.yml
 created: '2026-07-17'
 description: TradeDepot is a Lagos-based B2B commerce and distribution platform that connects consumer-goods brands and distributors with neighborhood retailers across Africa. Its ShopTopUp platform lets small retailers order and pay for inventory, and its first-party developer surface is a set of ShopTopUp "Agent/Shop Checkout" mobile SDKs (Android, React Native, Cordova) published under github.com/tradedepot and npm, initialized with partner API keys. TradeDepot publishes no public REST API, developer portal, or API documentation. Backed by Partech.
 image: https://www.tradedepot.co/logo512.png
@@ -97,13 +116,24 @@ network: true
 overview: 'TradeDepot is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Applicative Saas, B2B Commerce, Retail Distribution, and Consumer Packaged Goods.
 
 
-  TradeDepot''s developer surface includes engineering blog, authentication, and 8 more developer resources.'
-random_paper: 12
+  TradeDepot''s developer surface includes engineering blog, authentication, and 11 more developer resources.'
+random_paper: 2
 score:
   band: minimal
-  composite: 8.5
+  composite: 10.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 11.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.98
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -111,12 +141,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -124,15 +154,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 8.5
+  previous_composite: 10.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -141,11 +172,11 @@ score:
 screenshot: https://apis.io/screenshots/tradedepot/tradedepot-2026-09-02T164052.png
 security:
 - kind: authentication
-  name: Tradedepot Authentication
+  name: TradeDepot Authentication
   slug: tradedepot-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Tradedepot Domain Security
+  name: TradeDepot Domain Security
   slug: tradedepot-domain-security
   summary_line: TLSv1.3
 slug: tradedepot

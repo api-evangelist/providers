@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public, read-only, unauthenticated Model Context Protocol server (streamable HTTP, stateless, JSON responses, open CORS) that lets AI assistants search verified French lawyers by place, specialty, mod
@@ -186,6 +190,31 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/dikoo.fr/
+- group: commercial
+  href: https://artifacts.apis.io/dikoo-fr/terms/dikoo-fr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dikoo-fr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dikoo-fr/privacy/dikoo-fr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dikoo-fr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dikoo-fr/eligibility/dikoo-fr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dikoo-fr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dikoo-fr/ai-preferences/dikoo-fr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dikoo-fr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dikoo-fr/data-license/dikoo-fr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dikoo-fr-data-license.yml
 created: '2026-11-05'
 description: DIKOO (www.dikoo.fr) is a French legal platform that lets the public find a verified lawyer (avocat) by city or specialty, see their availability and book an appointment at the office or by video. For lawyers it offers a software suite (national CNB directory listing, AI tools such as DIKSII, THERESAII, DIXOO and JURIOO, CRM, messaging, invoicing) hosted in Europe. DIKOO also publishes a public, read-only, unauthenticated MCP server at https://www.dikoo.fr/mcp for AI assistants. The site is published by MILINA AI, S.L. (Sociedad Unipersonal), Málaga, Spain; DIKOO is a registered trademark.
 image: https://www.dikoo.fr/og/dikoo-apercu-v2-fr-FR.png
@@ -201,33 +230,60 @@ network: true
 overview: 'DIKOO is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legal, Lawyers, Legal Directory, and Appointment Booking.
 
 
-  DIKOO''s developer surface includes authentication, documentation, support, engineering blog, getting-started guide, YouTube channel, and 25 more developer resources.'
+  DIKOO''s developer surface includes authentication, documentation, support, engineering blog, getting-started guide, YouTube channel, and 30 more developer resources.'
 plans:
-- name: Dikoo Fr Plans Pricing
+- name: DIKOO Plans Pricing
   plan_count: 1
   slug: dikoo-fr-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 4
-  name: Dikoo Fr Rate Limits
+  name: DIKOO Rate Limits
   slug: dikoo-fr-rate-limits
 score:
   band: thin
-  composite: 30.4
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    base: 31.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.61
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 40.5
-    discoverability: 71.7
-    operational_transparency: 42.1
+    discoverability: 85.0
+    operational_transparency: 38.1
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - france
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+    - france-iberia
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.6
   provenance:
     mcp: first-party
   regulatory:
@@ -236,23 +292,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Dikoo Fr Authentication
+  name: DIKOO Authentication
   slug: dikoo-fr-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dikoo Fr Domain Security
+  name: DIKOO Domain Security
   slug: dikoo-fr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dikoo Fr Vulnerability Disclosure
+  name: DIKOO Vulnerability Disclosure
   slug: dikoo-fr-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: dikoo-fr

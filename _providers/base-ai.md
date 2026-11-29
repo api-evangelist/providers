@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -121,6 +125,36 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/base-ai-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/base-ai/terms/base-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/base-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/base-ai/privacy/base-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/base-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/base-ai/compliance/base-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/base-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/base-ai/eligibility/base-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/base-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/base-ai/ai-preferences/base-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/base-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/base-ai/data-license/base-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/base-ai-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: Base runs a real token-authenticated REST API — tokens are self-issued inside the logged-in app at Settings > Users & Team > Generate token — but every description of it lives behind that login; the public site has no developer portal, no API reference and no spec, and the app host go.base.ai answers unauthenticated requests for /openapi.json, /graphql and /.well-known/* with the same HTML SPA shell under HTTP 200.
@@ -146,21 +180,32 @@ network: true
 overview: 'Base Ai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Customer-Led Growth, Customer Success, and Customer Marketing.
 
 
-  Base Ai''s developer surface includes engineering blog, support, changelog, authentication, and 13 more developer resources.'
+  Base Ai''s developer surface includes engineering blog, support, changelog, authentication, and 19 more developer resources.'
 plans:
 - name: Base Ai Plans Pricing
   plan_count: 0
   slug: base-ai-plans-pricing
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Base Ai Rate Limits
   slug: base-ai-rate-limits
 score:
   band: emerging
-  composite: 23.3
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 24.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.31
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -168,21 +213,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 55.4
-    operational_transparency: 31.6
-  previous_composite: 23.3
+    operational_transparency: 28.6
+  previous_composite: 25.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

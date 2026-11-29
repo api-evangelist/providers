@@ -1,0 +1,177 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: SeatSwiper provides a service to automate restaurant reservations via bots. The API is documented on the Guides site but no public machine‑readable contract was found.
+  name: SeatSwiper API
+  slug: seatswiper-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/seatswiper-com/llms/seatswiper-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/seatswiper-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/seatswiper-com/well-known/seatswiper-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/seatswiper-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/seatswiper-com/hosts/seatswiper-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/seatswiper-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/seatswiper-com/vendors/seatswiper-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/seatswiper-com-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://www.seatswiper.com/signin
+- group: auth
+  href: https://artifacts.apis.io/seatswiper-com/security/seatswiper-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/seatswiper-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://seatswiper.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://guides.seatswiper.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.seatswiper.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.seatswiper.com/privacy
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.seatswiper.com/agents
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.seatswiper.com/
+created: '2026-11-23'
+description: SeatSwiper is a service that helps users secure restaurant reservations at top venues by automatically booking when tables become available on platforms like Resy, SevenRooms, and OpenTable. Users connect their accounts, set preferences, and SeatSwiper’s bots race to claim the desired seats, offering a free first booking and a small fee per successful reservation. The platform also supports AI agents and provides a dashboard for managing bookings and credentials.
+image: https://www.seatswiper.com/opengraph-image?580f35213fbfe5a3
+layout: provider
+modified: '2026-11-23'
+name: SeatSwiper
+nav: Providers
+network: true
+overview: 'SeatSwiper is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Restaurant, Booking, Automation, Artificial Intelligence, and Software-as-a-Service.
+
+
+  SeatSwiper''s developer surface includes documentation, support, engineering blog, and 9 more developer resources.'
+random_paper: 3
+score:
+  band: emerging
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 15.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.95
+  coverage:
+    artifact_dirs: 6
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 27.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 16.7
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: SeatSwiper Domain Security
+  slug: seatswiper-com-domain-security
+  summary_line: TLSv1.3 · HSTS
+slug: seatswiper-com
+tags:
+- Restaurant
+- Booking
+- Automation
+- Artificial Intelligence
+- Software-as-a-Service
+website: https://seatswiper.com/
+---

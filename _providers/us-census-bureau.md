@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Us Census Bureau Agentic Access
+  name: US Census Bureau Agentic Access
   operation_count: 47
   slug: us-census-bureau-agentic-access
   summary_line: 47 operations · 2 acting
@@ -57,13 +61,13 @@ apis:
   description: ACS Public Use Microdata Sample (person and household)
   name: US Census Bureau ACS PUMS API
   slug: us-census-bureau-acs-pums-api
-- baseURL: https://api.census.gov/data
-  baseurl_source: declared
+- baseURL: https://geocoding.geo.census.gov/geocoder
+  baseurl_source: contract
   description: Bulk geocoding (up to 10,000 records)
   name: US Census Bureau Batch API
   slug: us-census-bureau-batch-api
-- baseURL: https://api.census.gov/data
-  baseurl_source: declared
+- baseURL: https://tigerweb.geo.census.gov/arcgis/rest/services
+  baseurl_source: contract
   description: Service directory
   name: US Census Bureau Catalog API
   slug: us-census-bureau-catalog-api
@@ -72,8 +76,8 @@ apis:
   description: Current Population Survey basic monthly and supplements
   name: US Census Bureau CPS API
   slug: us-census-bureau-cps-api
-- baseURL: https://api.census.gov/data
-  baseurl_source: declared
+- baseURL: https://tigerweb.geo.census.gov/arcgis/rest/services
+  baseurl_source: contract
   description: Current vintage TIGERweb services
   name: US Census Bureau Current API
   slug: us-census-bureau-current-api
@@ -92,13 +96,13 @@ apis:
   description: Economic Census, ABS, CBP, NES
   name: US Census Bureau Economic API
   slug: us-census-bureau-economic-api
-- baseURL: https://api.census.gov/data
-  baseurl_source: declared
+- baseURL: https://geocoding.geo.census.gov/geocoder
+  baseurl_source: contract
   description: Address to coordinates plus Census geographies
   name: US Census Bureau Geographies API
   slug: us-census-bureau-geographies-api
-- baseURL: https://api.census.gov/data
-  baseurl_source: declared
+- baseURL: https://geocoding.geo.census.gov/geocoder
+  baseurl_source: contract
   description: Address to coordinates
   name: US Census Bureau Locations API
   slug: us-census-bureau-locations-api
@@ -112,8 +116,8 @@ apis:
   description: Population Estimates Program
   name: US Census Bureau PEP API
   slug: us-census-bureau-pep-api
-- baseURL: https://api.census.gov/data
-  baseurl_source: declared
+- baseURL: https://www.census.gov
+  baseurl_source: contract
   description: The Popclock API from US Census Bureau — 2 operation(s) for popclock.
   name: US Census Bureau Popclock API
   slug: us-census-bureau-popclock-api
@@ -127,13 +131,13 @@ apis:
   description: Survey of Income and Program Participation panels
   name: US Census Bureau SIPP API
   slug: us-census-bureau-sipp-api
-- baseURL: https://api.census.gov/data
-  baseurl_source: declared
+- baseURL: https://tigerweb.geo.census.gov/arcgis/rest/services
+  baseurl_source: contract
   description: The Census2010 API from US Census Bureau — 1 operation(s) for census2010.
   name: US Census Bureau Census2010 API
   slug: us-census-bureau-census2010-api
-- baseURL: https://api.census.gov/data
-  baseurl_source: declared
+- baseURL: https://tigerweb.geo.census.gov/arcgis/rest/services
+  baseurl_source: contract
   description: The Census2020 API from US Census Bureau — 1 operation(s) for census2020.
   name: US Census Bureau Census2020 API
   slug: us-census-bureau-census2020-api
@@ -145,6 +149,7 @@ apis:
   slug: geocoding-api
 - baseURL: https://api.census.gov/data
   baseurl_source: declared
+  conformant_ops: 0
   description: The Time Series API from US Census Bureau — 7 operation(s) for time series.
   name: US Census Bureau Time Series API
   slug: us-census-bureau-time-series-api
@@ -366,6 +371,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/us-census-bureau-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/us-census-bureau/terms/us-census-bureau-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/us-census-bureau-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/us-census-bureau/eligibility/us-census-bureau-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/us-census-bureau-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/us-census-bureau/data-license/us-census-bureau-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/us-census-bureau-data-license.yml
 created: '2026-05-25'
 description: The U.S. Census Bureau is the federal statistical agency responsible for producing data about the American people and economy. Established in 1902 and part of the U.S. Department of Commerce, the Bureau conducts the constitutionally mandated Decennial Census every ten years and dozens of ongoing surveys including the American Community Survey, Economic Census, Population Estimates, Current Population Survey, and Survey of Income and Program Participation. The Census Bureau exposes its statistics through the Census Data API (over 1,700 datasets), the Microdata API for PUMS tabulation, the TIGERweb geospatial REST services, and the Geocoding Services API — all free, requiring only a free API key for the data endpoints and released into the public domain under CC0.
 examples:
@@ -428,17 +448,17 @@ modified: '2026-05-25'
 name: US Census Bureau
 nav: Providers
 network: true
-overview: 'US Census Bureau publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including ACS API, ACS PUMS API, Batch API, and 18 more. Tagged areas include Government, Federal, Demographics, Statistics, and Economics.
+overview: 'US Census Bureau publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including ACS API, ACS PUMS API, Batch API, and 18 more. Tagged areas include Government, Federal, Demographics, Statistics, and Economics.
 
 
   The US Census Bureau catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  US Census Bureau''s developer surface includes authentication, developer portal, documentation, signup flow, engineering blog, changelog, tooling, and 26 more developer resources.'
-random_paper: 15
+  US Census Bureau''s developer surface includes authentication, developer portal, documentation, signup flow, engineering blog, changelog, tooling, and 29 more developer resources.'
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Us Census Bureau Rate Limits
+  name: US Census Bureau Rate Limits
   slug: us-census-bureau-rate-limits
 rules:
 - authorship: unmarked
@@ -466,9 +486,26 @@ rules:
   slug: us-census-bureau-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 45.3
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.89
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 25
     catalog_earned: 64.5
     catalog_earned_first_party: 0.0
     catalog_gap: 50.5
@@ -476,18 +513,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 13.6
-    contract_quality: 60.9
+    contract_quality: 69.1
     developer_ergonomics: 45.2
     discoverability: 82.1
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     contracts:
@@ -500,9 +543,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -510,11 +553,11 @@ score:
 screenshot: https://apis.io/screenshots/us-census-bureau/us-census-bureau-2026-06-20T200557.png
 security:
 - kind: authentication
-  name: Us Census Bureau Authentication
+  name: US Census Bureau Authentication
   slug: us-census-bureau-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Us Census Bureau Domain Security
+  name: US Census Bureau Domain Security
   slug: us-census-bureau-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: us-census-bureau

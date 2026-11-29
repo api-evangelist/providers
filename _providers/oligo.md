@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.oligo.security/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/oligo/terms/oligo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oligo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oligo/privacy/oligo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oligo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oligo/eligibility/oligo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oligo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oligo/ai-preferences/oligo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oligo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oligo/data-license/oligo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oligo-data-license.yml
 created: '2026-07-17'
 description: Oligo Security is a runtime security platform built for the AI era, giving security teams real-time visibility and protection across applications, cloud infrastructure, and AI systems. Oligo combines Cloud Application Detection and Response (CADR), runtime software composition analysis (SCA) and SBOM generation, container scanning, and AI security posture management to detect and stop attacks at the application layer before they spread. By observing which vulnerable code actually executes at runtime, Oligo proves exploitability and reduces vulnerability noise by up to 90-99%, letting teams prioritize the small fraction of findings that are truly reachable. The platform covers apps, workloads, hosts, and cloud infrastructure, and adds runtime protection for AI agents and models. Oligo is a portfolio company of Lightspeed Venture Partners and counts organizations such as Databricks, Salesforce, ServiceNow, Instacart, and Cresta among its customers. Its customer platform and API
   documentation are gated behind authentication; no public REST API, OpenAPI specification, SDK, CLI, or MCP server is published on the open web at the time of this enrichment pass.
@@ -77,13 +106,24 @@ network: true
 overview: 'Oligo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Application Security, Runtime Security, and Cloud Security.
 
 
-  Oligo''s developer surface includes documentation, engineering blog, and 4 more developer resources.'
-random_paper: 10
+  Oligo''s developer surface includes documentation, engineering blog, and 9 more developer resources.'
+random_paper: 18
 score:
-  band: minimal
-  composite: 9.3
+  band: emerging
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.3
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -91,21 +131,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 9.3
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

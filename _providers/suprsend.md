@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 4
-  name: Suprsend Agentic Access
+  name: SuprSend Agentic Access
   operation_count: 122
   slug: suprsend-agentic-access
   summary_line: 122 operations · 70 acting · 4 human-in-the-loop
@@ -377,12 +381,17 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/suprsend-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/suprsend/compliance/suprsend-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/suprsend-compliance.yml
 created: '2026-06-12'
 description: SuprSend is a notification infrastructure platform that enables engineering teams to build, manage, and scale multi-channel notifications through a single unified API. It supports delivery across email, SMS, push notifications, in-app inbox, WhatsApp, Slack, and Microsoft Teams without requiring separate integrations for each channel. The platform provides workflow orchestration, template management, user preference management, smart channel routing with vendor fallback, and real-time delivery logs. SuprSend also offers a Management API for programmatic control of workflows and templates, a CLI for asset synchronization, and an MCP server enabling AI agents to interact with notification infrastructure through tool calling.
 finops:
 - has_sources: true
   method: derived
-  name: Suprsend Finops
+  name: SuprSend Finops
   primary_unit: notifications
   service_category: ''
   slug: suprsend-finops
@@ -402,24 +411,24 @@ modified: '2026-06-12'
 name: SuprSend
 nav: Providers
 network: true
-overview: 'SuprSend publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Broadcast API, Broadcast Run API, Bulk API, and 18 more. Tagged areas include Notification, Multi-Channel, Email, SMS, and Push Notifications.
+overview: 'SuprSend publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Broadcast API, Broadcast Run API, Bulk API, and 18 more. Tagged areas include Notification, Multi-Channel, Email, SMS, and Push Notifications.
 
 
   The SuprSend catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SuprSend''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, code examples, and 16 more developer resources.'
+  SuprSend''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, code examples, and 17 more developer resources.'
 plans:
-- name: Suprsend Plans Pricing
+- name: SuprSend Plans Pricing
   plan_count: 4
   slug: suprsend-plans-pricing
-- name: Suprsend Price Estimates
+- name: SuprSend Price Estimates
   plan_count: 0
   slug: suprsend-price-estimates
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 3
-  name: Suprsend Rate Limits
+  name: SuprSend Rate Limits
   slug: suprsend-rate-limits
 rules:
 - authorship: generated
@@ -435,9 +444,26 @@ rules:
   slug: suprsend-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 51.7
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 20.4
+      score: 13.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 48.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.97
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 73.8
     catalog_earned_first_party: 12.0
     catalog_gap: 41.3
@@ -445,13 +471,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 23.5
-    contract_quality: 61.8
+    contract_quality: 69.5
     developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 51.7
+    discoverability: 73.2
+    operational_transparency: 38.1
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     contracts:
@@ -464,25 +490,25 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 18.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/suprsend/suprsend-2026-06-20T194803.png
 security:
 - kind: authentication
-  name: Suprsend Authentication
+  name: SuprSend Authentication
   slug: suprsend-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Suprsend Domain Security
+  name: SuprSend Domain Security
   slug: suprsend-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Suprsend Trust Center
+  name: SuprSend Trust Center
   slug: suprsend-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: suprsend

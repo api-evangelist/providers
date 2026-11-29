@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -112,6 +116,26 @@ common:
   title: ''
   type: Login
   url: https://madethis.com/login
+- group: commercial
+  href: https://artifacts.apis.io/madethis/terms/madethis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/madethis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/madethis/privacy/madethis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/madethis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/madethis/eligibility/madethis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/madethis-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/madethis/data-license/madethis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/madethis-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: 'MadeThis is an end-user product with no developer program at all: every OpenAPI, Swagger, GraphQL, llms.txt and agent-card path 404s on madethis.com, and its own product backend api.madethis.com answers every path with the Convex router''s "No matching routes found", so the only machine-readable documents on any MadeThis host are the OIDC/OAuth discovery files its vendor identity subdomain clerk.madethis.com serves for end-user sign-in.'
@@ -140,26 +164,37 @@ network: true
 overview: 'MadeThis is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Business Automation, and Software-as-a-Service.
 
 
-  MadeThis'' developer surface includes signup flow, pricing, authentication, support, and 11 more developer resources.'
+  MadeThis'' developer surface includes signup flow, pricing, authentication, support, and 15 more developer resources.'
 plans:
-- name: Madethis Plans Pricing
+- name: MadeThis Plans Pricing
   plan_count: 4
   slug: madethis-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Madethis Rate Limits
+  name: MadeThis Rate Limits
   slug: madethis-rate-limits
 scopes:
-- name: Madethis Scopes
+- name: MadeThis Scopes
   scope_count: 7
   slug: madethis-scopes
   summary_line: 7 scopes · authorizationCode
 score:
   band: emerging
-  composite: 26.1
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 23.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.16
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -167,7 +202,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 70.2
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 16.7
@@ -180,7 +215,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.1
+  previous_composite: 25.2
   provenance:
     conformance: derived
     mcp: derived
@@ -189,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -200,11 +235,11 @@ score:
 screenshot: https://apis.io/screenshots/madethis/madethis-2026-07-25T225830.png
 security:
 - kind: authentication
-  name: Madethis Authentication
+  name: MadeThis Authentication
   slug: madethis-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Madethis Domain Security
+  name: MadeThis Domain Security
   slug: madethis-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: madethis

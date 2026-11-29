@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.0
-  scored_at: '2026-11-06'
+  score: 13.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: wss://fills.mngo.cloud
@@ -93,7 +97,7 @@ overview: 'Mango Markets is listed with 2 APIs on the [APIs.io](https://apis.io/
 
 
   Mango Markets'' developer surface includes documentation and 5 more developer resources.'
-random_paper: 14
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 33
@@ -109,7 +113,18 @@ rules:
   slug: mango-markets-asyncapi-spectral-rules
 score:
   band: emerging
-  composite: 17.7
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -3.09
+      facet: regulatory
+      mean: 20.6
+      score: 0.0
+      weight: 0.15
+    base: 21.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.97
   coverage:
     artifact_dirs: 5
     catalog_earned: 41.5
@@ -124,16 +139,17 @@ score:
     contract_quality: 35.4
     developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 17.7
+    operational_transparency: 4.8
+  previous_composite: 18.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -152,6 +168,5 @@ tags:
 - Market Data
 - WebSocket
 - Solana
-- Mango v4
 website: https://mango.markets
 ---

@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: true
+    consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'A remote Model Context Protocol server operated by DeepIP at https://app.deepip.ai/mcp, letting an MCP-capable agent act inside a DeepIP tenant on behalf of a signed-in user. It is protected by OAuth '
@@ -151,6 +155,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/deepip-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/deepip/terms/deepip-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deepip-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deepip/privacy/deepip-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deepip-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deepip/compliance/deepip-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/deepip-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/deepip/eligibility/deepip-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deepip-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deepip/ai-preferences/deepip-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deepip-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/deepip/data-license/deepip-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deepip-data-license.yml
 created: '2026-07-17'
 description: DeepIP is an AI-powered patent intelligence platform that streamlines the full patent lifecycle for intellectual-property professionals, automating repetitive work while keeping a human in the loop. It supports invention capture, patentability assessment, patent drafting and drawings generation, AI review, prosecution support, freedom-to-operate (FTO) and invalidity searches, portfolio and landscape intelligence, and agentic prior-art search. DeepIP embeds directly into Microsoft Word, IP management systems, and the web browser, and works across chemistry, biology, software, mechanical, and electronic domains and multiple patent jurisdictions (USPTO, EPO, PCT, UKIPO, CNIPA, KIPO, and others). The company operates a zero-data-retention policy on Microsoft Azure across separate EU and US stacks, and holds SOC 2 Type II, ISO 27001, ISO 42001, HIPAA, and GDPR compliance. DeepIP runs a remote, OAuth-protected Model Context Protocol server at app.deepip.ai/mcp; its REST API reference
   sits behind a ReadMe login. DeepIP is backed by Balderton Capital.
@@ -167,26 +201,37 @@ network: true
 overview: 'DeepIP is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Intellectual Property, Patents, Legal Tech, and Artificial Intelligence.
 
 
-  DeepIP''s developer surface includes engineering blog, support, signup flow, authentication, and 19 more developer resources.'
+  DeepIP''s developer surface includes engineering blog, support, signup flow, authentication, and 25 more developer resources.'
 plans:
-- name: Deepip Plans Pricing
+- name: DeepIP Plans Pricing
   plan_count: 0
   slug: deepip-plans-pricing
 random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Deepip Rate Limits
+  name: DeepIP Rate Limits
   slug: deepip-rate-limits
 scopes:
-- name: Deepip Scopes
+- name: DeepIP Scopes
   scope_count: 14
   slug: deepip-scopes
   summary_line: 14 scopes · authorizationCode
 score:
   band: thin
-  composite: 28.4
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 27.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.57
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -194,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 68.3
-    operational_transparency: 18.4
-  previous_composite: 28.4
+    operational_transparency: 19.0
+  previous_composite: 29.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -209,9 +254,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -220,15 +265,15 @@ score:
 screenshot: https://apis.io/screenshots/deepip/deepip-2026-07-25T211555.png
 security:
 - kind: authentication
-  name: Deepip Authentication
+  name: DeepIP Authentication
   slug: deepip-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Deepip Domain Security
+  name: DeepIP Domain Security
   slug: deepip-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Deepip Trust Center
+  name: DeepIP Trust Center
   slug: deepip-trust-center
   summary_line: SOC 2 Type II, ISO 27001, ISO 42001, HIPAA, GDPR
 slug: deepip

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -162,14 +166,14 @@ modified: '2026-07-20'
 name: Passbase
 nav: Providers
 network: true
-overview: 'Passbase publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Identity API and Project API. Tagged areas include Company, Security, Identity Verification, KYC, and Biometrics.
+overview: 'Passbase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Identity API and Project API. Tagged areas include Company, Security, Identity Verification, KYC, and Biometrics.
 
 
   The Passbase catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Passbase''s developer surface includes authentication and 16 more developer resources.'
-random_paper: 10
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -185,9 +189,20 @@ rules:
   slug: passbase-rules
 score:
   band: thin
-  composite: 28.6
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.12
+      facet: regulatory
+      mean: 17.9
+      score: 10.4
+      weight: 0.15
+    base: 29.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.96
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -200,8 +215,8 @@ score:
     contract_quality: 55.5
     developer_ergonomics: 20.8
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 28.6
+    operational_transparency: 11.9
+  previous_composite: 28.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -217,9 +232,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

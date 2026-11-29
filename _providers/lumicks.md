@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -120,6 +124,11 @@ common:
   title: ''
   type: WellKnown
   url: well-known/lumicks-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lumicks/privacy/lumicks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lumicks-privacy-policy.yml
 created: '2026-07-17'
 description: 'LUMICKS is a life-science instrumentation company that builds tools to directly measure molecular and cellular interactions. Its Dynamic Single-Molecule platform, the C-Trap, uses optical tweezers to resolve real-time biomolecular interactions at the single-molecule level, while its Cell Avidity platforms (Avidion and the compact z-Movi) quantify the binding strength between immune cells and their targets for immuno-oncology, CAR-T, and antibody-therapeutics research. The developer surface is client-side: the official Apache-2.0 Python library lumicks.pylake analyzes single-molecule optical-tweezer data exported from the Bluelake acquisition software (force calibration, force-distance curve fitting, kymo/scan imaging, kymotracking, population dynamics), and bluelake-scripting automates instrument control. LUMICKS publishes no hosted public web API.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lumicks.png
@@ -131,13 +140,29 @@ network: true
 overview: 'LUMICKS is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health Tech, Life Sciences, Biotechnology, and Scientific Instruments.
 
 
-  LUMICKS''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, changelog, and 13 more developer resources.'
-random_paper: 16
+  LUMICKS''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, changelog, and 14 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 20.4
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    - against: base
+      contribution: 3.09
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    base: 19.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.89
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -145,24 +170,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 42.9
     discoverability: 55.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 20.4
+  previous_composite: 20.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 3.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

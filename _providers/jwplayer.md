@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Read-write REST API for programmatically managing your JWP media library, players, playlists, live streams, advertising configurations, DRM policies, transformations, and webhooks. Authenticated via B
@@ -123,7 +127,7 @@ description: JW Player is a video player and streaming platform offering REST AP
 finops:
 - has_sources: false
   method: generated
-  name: Jwplayer Finops
+  name: JW Player Finops
   primary_unit: ''
   service_category: ''
   slug: jwplayer-finops
@@ -147,17 +151,28 @@ overview: 'JW Player is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
 
   JW Player''s developer surface includes documentation, GitHub presence, engineering blog, pricing, and 11 more developer resources.'
 plans:
-- name: Jwplayer Plans Pricing
+- name: JW Player Plans Pricing
   plan_count: 3
   slug: jwplayer-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 2
-  name: Jwplayer Rate Limits
+  name: JW Player Rate Limits
   slug: jwplayer-rate-limits
 score:
   band: emerging
-  composite: 25.2
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 23.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.72
   coverage:
     artifact_dirs: 11
     catalog_earned: 56.0
@@ -165,23 +180,24 @@ score:
     catalog_gap: 59.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 0.0
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 23.8
     discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 20.9
+    operational_transparency: 23.8
+  previous_composite: 23.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -190,11 +206,11 @@ score:
 screenshot: https://apis.io/screenshots/jwplayer/jwplayer-2026-06-20T183847.png
 security:
 - kind: domain-security
-  name: Jwplayer Domain Security
+  name: JW Player Domain Security
   slug: jwplayer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Jwplayer Trust Center
+  name: JW Player Trust Center
   slug: jwplayer-trust-center
   summary_line: PCI DSS, GDPR
 slug: jwplayer

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -35,43 +38,123 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 13
   human_in_the_loop: 0
-  name: Fathom Agentic Access
-  operation_count: 20
+  name: Fathom Analytics Agentic Access
+  operation_count: 23
   slug: fathom-agentic-access
-  summary_line: 20 operations · 11 acting
+  summary_line: 23 operations · 13 acting
 api_count: 1
 apis:
 - baseURL: https://api.usefathom.com/v1
   baseurl_source: declared
   description: Account information
   name: Fathom Analytics Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get the account behind an API key
+    question: Which account does this API key belong to?
+  - id: getToken
+    intent: Get details of the API token used
+    question: What permissions does my current API token grant?
+  phrasing_ops: 2
   slug: fathom-account-api
 - baseURL: https://api.usefathom.com/v1
   baseurl_source: declared
   description: Event management per site
   name: Fathom Analytics Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List events tracked on a site
+    question: Which events has my site been tracking?
+  - id: deleteEventByName
+    intent: Remove an event's currency
+    question: How do I stop tracking a specific event in a currency?
+  - id: createEvent
+    intent: Create a new event
+    question: How do I add a new event to track on my site?
+  - id: setEventCurrency
+    intent: Set an event's currency
+    question: How do I track a specific event in a currency other than my site's default?
+  - id: getEvent
+    intent: Get an event by its goal code
+    question: Can I look up a single event by its goal code?
+  - id: updateEvent
+    intent: Update an event by its goal code
+    question: Can I rename an event or change its currency using its goal code?
+  - id: deleteEvent
+    intent: Delete an event by its goal code
+    question: Can I delete an event using its goal code?
+  - id: wipeEvent
+    intent: Wipe an event's completion data
+    question: Can I clear all completion data for an event?
+  phrasing_ops: 8
   slug: fathom-events-api
 - baseURL: https://api.usefathom.com/v1
   baseurl_source: declared
   description: Milestone management per site
   name: Fathom Analytics Milestones API
+  phrasing_intents:
+  - id: listMilestones
+    intent: List a site's milestones
+    question: What milestones have I set on a site?
+  - id: createMilestone
+    intent: Create a milestone
+    question: How do I record a launch date as a milestone?
+  - id: getMilestone
+    intent: Get a milestone
+    question: What date is a particular milestone set for?
+  - id: updateMilestone
+    intent: Update a milestone
+    question: Can I change the date of a milestone I already set?
+  - id: deleteMilestone
+    intent: Delete a milestone
+    question: Can I delete a milestone I set by mistake?
+  phrasing_ops: 5
   slug: fathom-milestones-api
 - baseURL: https://api.usefathom.com/v1
   baseurl_source: declared
   description: Aggregation reports and current visitor counts
   name: Fathom Analytics Reports API
+  phrasing_intents:
+  - id: aggregation
+    intent: Build a custom report over pageviews or events
+    question: How do I report on the top pages and referrers on a site?
+  - id: currentVisitors
+    intent: Count current visitors on a site
+    question: How many people are on my site right now?
+  phrasing_ops: 2
   slug: fathom-reports-api
 - baseURL: https://api.usefathom.com/v1
   baseurl_source: declared
   description: Site management
   name: Fathom Analytics Sites API
+  phrasing_intents:
+  - id: listSites
+    intent: List sites
+    question: Which websites am I tracking in Fathom?
+  - id: createSite
+    intent: Create a site
+    question: How do I add a new website to track?
+  - id: getSite
+    intent: Get a site
+    question: What timezone and sharing settings does a site have?
+  - id: updateSite
+    intent: Update a site
+    question: How do I change a site's timezone?
+  - id: deleteSite
+    intent: Delete a site
+    question: Can I permanently delete a website from Fathom?
+  - id: wipeSite
+    intent: Wipe a site's data (deprecated)
+    question: Is there still an endpoint to wipe all pageviews from a site?
+  phrasing_ops: 6
   slug: fathom-sites-api
 artifact_total: 34
 collections:
@@ -206,24 +289,24 @@ created: '2026-06-12'
 description: Fathom Analytics is a privacy-first website analytics platform that provides GDPR-compliant, cookie-free analytics as an alternative to Google Analytics. The platform serves thousands of companies, including Fortune 100 enterprises and government agencies, offering simple and accurate traffic metrics without tracking personally identifiable information. Fathom exposes a REST API with base URL https://api.usefathom.com/v1, enabling developers to manage sites, events, and milestones, generate aggregated custom reports, and retrieve real-time visitor counts. Authentication is via Bearer token API keys, which are generated in the account settings area and support configurable permissions scoped to admin, all sites, or individual sites.
 examples:
 - key_count: 4
-  name: Fathom Get Account Example
+  name: Fathom Analytics Get Account Example
   slug: fathom-get-account-example
 - key_count: 1
-  name: Fathom Get Aggregations Example
+  name: Fathom Analytics Get Aggregations Example
   slug: fathom-get-aggregations-example
 - key_count: 3
-  name: Fathom Get Current Visitors Example
+  name: Fathom Analytics Get Current Visitors Example
   slug: fathom-get-current-visitors-example
 - key_count: 5
-  name: Fathom Get Site Example
+  name: Fathom Analytics Get Site Example
   slug: fathom-get-site-example
 - key_count: 3
-  name: Fathom List Sites Example
+  name: Fathom Analytics List Sites Example
   slug: fathom-list-sites-example
 finops:
 - has_sources: true
   method: derived
-  name: Fathom Finops
+  name: Fathom Analytics Finops
   primary_unit: monthly pageviews
   service_category: ''
   slug: fathom-finops
@@ -252,7 +335,7 @@ modified: '2026-06-12'
 name: Fathom Analytics
 nav: Providers
 network: true
-overview: 'Fathom Analytics publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Events API, Milestones API, and 2 more. Tagged areas include Analytics, Privacy, GDPR, Website Analytics, and Cookieless.
+overview: 'Fathom Analytics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Events API, Milestones API, and 2 more. Tagged areas include Analytics, Privacy, GDPR, Website Analytics, and Cookieless.
 
 
   The Fathom Analytics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -260,16 +343,16 @@ overview: 'Fathom Analytics publishes 5 API contracts indexed on the [APIs.io](h
 
   Fathom Analytics'' developer surface includes authentication, documentation, engineering blog, changelog, pricing, and 18 more developer resources.'
 plans:
-- name: Fathom Plans Pricing
+- name: Fathom Analytics Plans Pricing
   plan_count: 12
   slug: fathom-plans-pricing
-- name: Fathom Price Estimates
+- name: Fathom Analytics Price Estimates
   plan_count: 0
   slug: fathom-price-estimates
 random_paper: 15
 rate_limits:
 - limit_count: 3
-  name: Fathom Rate Limits
+  name: Fathom Analytics Rate Limits
   slug: fathom-rate-limits
 rules:
 - authorship: generated
@@ -286,22 +369,39 @@ rules:
 score:
   band: developing
   composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.73
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 73.8
     catalog_earned_first_party: 12.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 46.8
     contract_governance: 23.5
-    contract_quality: 66.2
+    contract_quality: 74.2
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 42.1
-  previous_composite: 49.0
+    discoverability: 73.2
+    operational_transparency: 45.2
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     contracts:
@@ -314,9 +414,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -324,15 +424,15 @@ score:
 screenshot: https://apis.io/screenshots/fathom/fathom-2026-06-20T181055.png
 security:
 - kind: authentication
-  name: Fathom Authentication
+  name: Fathom Analytics Authentication
   slug: fathom-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Fathom Domain Security
+  name: Fathom Analytics Domain Security
   slug: fathom-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Fathom Trust Center
+  name: Fathom Analytics Trust Center
   slug: fathom-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: fathom

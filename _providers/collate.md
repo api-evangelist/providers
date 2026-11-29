@@ -15,20 +15,23 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.9
-  scored_at: '2026-11-06'
+  score: 60.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 962
-  human_in_the_loop: 16
+- acting_count: 952
+  human_in_the_loop: 14
   name: Collate Agentic Access
   operation_count: 1867
   slug: collate-agentic-access
-  summary_line: 1867 operations · 962 acting · 16 human-in-the-loop
+  summary_line: 1867 operations · 952 acting · 14 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://sandbox.open-metadata.org/api/v1
@@ -782,6 +786,31 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/collate-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/collate/terms/collate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/collate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/collate/privacy/collate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/collate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/collate/eligibility/collate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/collate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/collate/ai-preferences/collate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/collate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/collate/data-license/collate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/collate-data-license.yml
 created: '2026-07-17'
 description: Collate is the commercial company behind OpenMetadata, the open-source unified metadata platform and data catalog for data and AI. OpenMetadata provides a single place to discover, govern, observe, and collaborate on data assets — databases, tables, dashboards, pipelines, ML models, topics, containers, and API collections/endpoints — with a JSON-schema-first metadata standard, 90+ ingestion connectors, data quality and profiling, lineage, glossary, and role-based access control. Everything in the product is driven by a comprehensive JWT-authenticated REST API (plus Python and Java SDKs, a `metadata` CLI, webhook change-events, and a hosted MCP server), making the metadata layer fully programmable for humans, AI assistants, and agents. Collate offers a managed, enterprise SaaS edition of OpenMetadata. Backed by CRV and Redpoint Ventures.
 image: https://avatars.githubusercontent.com/u/74767841
@@ -980,14 +1009,14 @@ modified: '2026-07-18'
 name: Collate
 nav: Providers
 network: true
-overview: 'Collate publishes 107 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity Stream API, Agent Executions API, AI Applications API, and 104 more. Tagged areas include Company, Data, Metadata, Data Catalog, and Data Governance.
+overview: 'Collate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 107 APIs, including Activity Stream API, Agent Executions API, AI Applications API, and 104 more. Tagged areas include Company, Data, Metadata, Data Catalog, and Data Governance.
 
 
   The Collate catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Collate''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 33 more developer resources.'
-random_paper: 20
+  Collate''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 38 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -1002,24 +1031,41 @@ rules:
     warn: 13
   slug: collate-rules
 score:
-  band: strong
-  composite: 64.8
+  band: exemplar
+  composite: 66.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 58.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.51
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.9
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 37.2
     contract_governance: 35.6
-    contract_quality: 69.2
+    contract_quality: 69.5
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 57.9
+    operational_transparency: 50.0
+  previous_composite: 66.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1035,9 +1081,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

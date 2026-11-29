@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -78,6 +82,21 @@ common:
   title: ''
   type: Login
   url: https://plataforma.escale.com.br/signin
+- group: commercial
+  href: https://artifacts.apis.io/escale/terms/escale-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/escale-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/escale/compliance/escale-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/escale-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/escale/eligibility/escale-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/escale-eligibility.yml
 created: '2026-07-17'
 description: Escale is a Sao Paulo-based sales technology company founded in 2013 that builds aisa, an AI sales agent trained on millions of real sales conversations. aisa automates lead qualification, objection handling, deal personalization, and sales closure across text and voice channels for enterprise brands in financial services, banking, telecommunications, automotive finance, and education. Escale manages the full customer-acquisition funnel from demand generation through closing, having processed over 7 million leads and generated more than R$2.1 billion in GMV. The company was surfaced as a portfolio company of QED Investors and added to the API Evangelist network; it publishes no public developer API, so this profile captures its corporate identity, trust/compliance posture, and legal properties rather than API artifacts.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/escale.png
@@ -89,13 +108,24 @@ network: true
 overview: 'Escale is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sales, Artificial Intelligence, Customer Acquisition, and Conversational AI.
 
 
-  Escale''s developer surface includes support and 8 more developer resources.'
-random_paper: 21
+  Escale''s developer surface includes support and 11 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 14.4
+  composite: 15.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.91
+      facet: regulatory
+      mean: 17.9
+      score: 11.8
+      weight: 0.15
+    base: 16.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.09
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,7 +133,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -116,15 +146,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 14.4
+  previous_composite: 15.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

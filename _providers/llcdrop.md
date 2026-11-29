@@ -14,8 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -23,29 +22,33 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 52.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Llcdrop Agentic Access
+  name: LLCDrop Agentic Access
   operation_count: 30
   slug: llcdrop-agentic-access
   summary_line: 30 operations
@@ -86,7 +89,7 @@ apis:
   description: The Reference lists API from LLCDrop — 2 operation(s) for reference lists.
   name: LLCDrop Reference lists API
   slug: llcdrop-reference-lists-api
-artifact_total: 16
+artifact_total: 17
 common:
 - group: agent
   href: https://artifacts.apis.io/llcdrop/agentic-access/llcdrop-agentic-access.yml
@@ -218,6 +221,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://llcdrop.com/marketing/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/llcdrop/terms/llcdrop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/llcdrop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/llcdrop/privacy/llcdrop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/llcdrop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/llcdrop/eligibility/llcdrop-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/llcdrop-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/llcdrop/ai-preferences/llcdrop-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/llcdrop-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/llcdrop/data-license/llcdrop-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/llcdrop-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -235,6 +263,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: LLCDrop provides real-time access to newly filed Florida business records, offering searchable data on owners, contact information, and business details the day they are filed. Users can search by name, trade, city, or ZIP, and obtain leads for outreach via email or postcard. The platform includes tiered credit plans, API and MCP access for developers, and integrates with CRM tools. It serves marketers, insurers, accountants, and other professionals targeting new Florida businesses.
+finops:
+- has_sources: true
+  method: derived
+  name: LLCDrop Finops
+  primary_unit: ''
+  service_category: ''
+  slug: llcdrop-finops
+  template: true
 image: https://llcdrop.com/favicon.ico
 layout: provider
 mcp_servers:
@@ -245,21 +281,21 @@ modified: '2026-10-30'
 name: LLCDrop
 nav: Providers
 network: true
-overview: 'LLCDrop publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Businesses API, Counties and stats API, and 4 more. Tagged areas include Lead Generation, Business Data, Marketing, and Real Estate.
+overview: 'LLCDrop publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Businesses API, Counties and stats API, and 4 more. Tagged areas include Lead Generation, Business Data, Marketing, and Real Estate.
 
 
   The LLCDrop catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LLCDrop''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 22 more developer resources.'
+  LLCDrop''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 27 more developer resources.'
 plans:
-- name: Llcdrop Plans Pricing
+- name: LLCDrop Plans Pricing
   plan_count: 4
   slug: llcdrop-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 12
-  name: Llcdrop Rate Limits
+  name: LLCDrop Rate Limits
   slug: llcdrop-rate-limits
 rules:
 - authorship: generated
@@ -275,29 +311,46 @@ rules:
     warn: 1
   slug: llcdrop-rules
 scopes:
-- name: Llcdrop Scopes
+- name: LLCDrop Scopes
   scope_count: 1
   slug: llcdrop-scopes
   summary_line: 1 scope
 score:
-  band: developing
-  composite: 46.3
+  band: strong
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 54.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.48
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 61.8
     catalog_earned_first_party: 24.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 48.8
-    developer_ergonomics: 39.8
-    discoverability: 56.7
-    operational_transparency: 34.2
-  previous_composite: 55.5
+    contract_quality: 55.1
+    developer_ergonomics: 61.2
+    discoverability: 66.7
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -313,22 +366,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/llcdrop/llcdrop-2026-11-03T134944.png
 security:
 - kind: authentication
-  name: Llcdrop Authentication
+  name: LLCDrop Authentication
   slug: llcdrop-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Llcdrop Domain Security
+  name: LLCDrop Domain Security
   slug: llcdrop-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 2.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -83,10 +87,21 @@ overview: 'RedWing Aerospace Laboratories is profiled on the [APIs.io](https://a
 
 
   RedWing Aerospace Laboratories'' developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 4
+random_paper: 8
 score:
   band: minimal
-  composite: 5.2
+  composite: 4.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    base: 6.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.5
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -109,7 +124,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 5.2
+  previous_composite: 4.5
   provenance:
     mcp: platform-generated
   regulatory:
@@ -117,9 +132,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -128,7 +143,7 @@ score:
 screenshot: https://apis.io/screenshots/redwing-aerospace-laboratories/redwing-aerospace-laboratories-2026-09-02T153202.png
 security:
 - kind: domain-security
-  name: Redwing Aerospace Laboratories Domain Security
+  name: RedWing Aerospace Laboratories Domain Security
   slug: redwing-aerospace-laboratories-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: redwing-aerospace-laboratories

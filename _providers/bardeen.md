@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Bardeen is an AI-powered automation platform for automating repetitive tasks across web applications.
@@ -146,6 +150,36 @@ common:
   title: ''
   type: Blog
   url: https://www.bardeen.ai/blog
+- group: commercial
+  href: https://artifacts.apis.io/bardeen/terms/bardeen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bardeen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bardeen/privacy/bardeen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bardeen-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bardeen/compliance/bardeen-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bardeen-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bardeen/eligibility/bardeen-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bardeen-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bardeen/ai-preferences/bardeen-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bardeen-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bardeen/data-license/bardeen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bardeen-data-license.yml
 coverage:
   checked: '2026-08-29'
   detail: 'Bardeen ships a browser-extension automation product and no API: docs.bardeen.ai is NXDOMAIN, https://www.bardeen.ai/developer-program (which once advertised early SDK access) 301s to the homepage, and none of the 3,155 URLs in the sitemap is an API, SDK, webhook or developer page.'
@@ -181,21 +215,32 @@ network: true
 overview: 'Bardeen is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AI Automation, Workflow Automation, Web Scraping, Data Enrichment, and Browser Extension.
 
 
-  Bardeen''s developer surface includes changelog, pricing, signup flow, support, engineering blog, and 17 more developer resources.'
+  Bardeen''s developer surface includes changelog, pricing, signup flow, support, engineering blog, and 23 more developer resources.'
 plans:
 - name: Bardeen Plans Pricing
   plan_count: 4
   slug: bardeen-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Bardeen Rate Limits
   slug: bardeen-rate-limits
 score:
   band: thin
-  composite: 34.4
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 32.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.62
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
@@ -203,13 +248,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 64.3
-    operational_transparency: 28.9
-  previous_composite: 34.4
+    operational_transparency: 28.6
+  previous_composite: 34.6
   provenance:
     conformance: first-party
   regulatory:
@@ -218,8 +263,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

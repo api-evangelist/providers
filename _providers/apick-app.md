@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API for Apick services as documented in the developer guide.
@@ -148,6 +152,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://apick.app/personal_policy
+- group: commercial
+  href: https://artifacts.apis.io/apick-app/terms/apick-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apick-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apick-app/privacy/apick-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apick-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apick-app/eligibility/apick-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apick-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apick-app/ai-preferences/apick-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apick-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apick-app/data-license/apick-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apick-app-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: The provider's documentation is public HTML but no OpenAPI/GraphQL/AsyncAPI spec is published.
@@ -198,11 +227,11 @@ overview: 'apick-app is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The apick-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  apick-app''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 15 more developer resources.'
-random_paper: 22
+  apick-app''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 20 more developer resources.'
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Apick App Rate Limits
+  name: apick-app Rate Limits
   slug: apick-app-rate-limits
 rules:
 - authorship: generated
@@ -218,26 +247,37 @@ rules:
     warn: 2
   slug: apick-app-rules
 scopes:
-- name: Apick App Scopes
+- name: apick-app Scopes
   scope_count: 0
   slug: apick-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.4
+  composite: 38.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 35.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.99
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 49.8
     catalog_earned_first_party: 0.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 22.6
-    developer_ergonomics: 36.2
+    contract_quality: 26.0
+    developer_ergonomics: 54.0
     discoverability: 58.3
     operational_transparency: 0.0
   jurisdiction:
@@ -251,7 +291,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.9
+  previous_composite: 38.0
   provenance:
     conformance: derived
     contracts:
@@ -266,21 +306,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/apick-app/apick-app-2026-11-03T120942.png
 security:
 - kind: authentication
-  name: Apick App Authentication
+  name: apick-app Authentication
   slug: apick-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Apick App Domain Security
+  name: apick-app Domain Security
   slug: apick-app-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: apick-app

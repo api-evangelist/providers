@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'YouLearn API as documented publicly: 20 operations. Contract generated from the documentation by API Evangelist (2026-10-24); not the provider''s own document.'
@@ -122,6 +126,31 @@ common:
   title: ''
   type: Website
   url: https://youlearn.ai
+- group: commercial
+  href: https://artifacts.apis.io/youlearn/terms/youlearn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/youlearn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/youlearn/privacy/youlearn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/youlearn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/youlearn/eligibility/youlearn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/youlearn-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/youlearn/ai-preferences/youlearn-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/youlearn-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/youlearn/data-license/youlearn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/youlearn-data-license.yml
 created: '2026-10-24'
 description: 'YouLearn is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by true-ventures) and added to the network as a stub for full-pipeline profiling.'
 image: https://framerusercontent.com/assets/XivrxXuIUuSjflrSGDEo0UF5eg.png
@@ -154,8 +183,8 @@ overview: 'YouLearn is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The YouLearn catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  YouLearn''s developer surface includes getting-started guide, documentation, API reference, and 14 more developer resources.'
-random_paper: 15
+  YouLearn''s developer surface includes getting-started guide, documentation, API reference, and 19 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -170,30 +199,41 @@ rules:
     warn: 1
   slug: youlearn-rules
 score:
-  band: emerging
-  composite: 19.5
+  band: thin
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.65
+      facet: regulatory
+      mean: 18.4
+      score: 22.7
+      weight: 0.15
+    base: 29.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.25
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 46.8
     catalog_earned_first_party: 0.0
     catalog_gap: 68.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 20.1
-    developer_ergonomics: 14.3
-    discoverability: 48.2
-    operational_transparency: 10.5
+    contract_quality: 22.4
+    developer_ergonomics: 28.6
+    discoverability: 58.9
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.1
+  previous_composite: 30.3
   provenance:
     conformance: derived
     contracts:
@@ -207,17 +247,18 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/youlearn/youlearn-2026-11-03T150342.png
 security:
 - kind: domain-security
-  name: Youlearn Domain Security
+  name: YouLearn Domain Security
   slug: youlearn-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: youlearn

@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: wss://mds.qfex.com
@@ -53,6 +57,7 @@ apis:
   slug: qfex-trade-websocket
 - baseURL: https://api.qfex.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The market-data API from Qfex — 9 operation(s) for market-data.
   name: Qfex Market Data API
   slug: qfex-market-data-api
@@ -241,6 +246,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://docs.qfex.com/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/qfex/terms/qfex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qfex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qfex/privacy/qfex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qfex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qfex/eligibility/qfex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qfex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/qfex/ai-preferences/qfex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/qfex-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/qfex/data-license/qfex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/qfex-data-license.yml
 created: '2026-07-17'
 description: QFEX is the first 24/7 exchange built exclusively for US equities, commodities, and FX, offering high-leverage perpetual futures on traditional assets without a broker. Founded by former Tower Research and Citadel engineers who met studying mathematics at Cambridge, QFEX gives retail and institutional traders direct, high-frequency access to markets around the clock. Its developer platform exposes a REST API for historic market data and account operations, two multiplexed WebSocket gateways (market data and trading) documented with AsyncAPI 3.0, and a JSON-native CLI purpose-built for agentic trading workflows. Authentication uses HMAC-SHA256 request signing with public/secret API key pairs.
 image: https://qfex.com/qfex-logo-with-text-for-metadata.png
@@ -249,14 +279,14 @@ modified: '2026-10-06'
 name: Qfex
 nav: Providers
 network: true
-overview: 'Qfex publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Market Data WebSocket (MDS), Trade WebSocket, Market Data API, and 2 more. Tagged areas include Company, Trading, Exchange, Perpetual Futures, and Market Data.
+overview: 'Qfex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Market Data WebSocket (MDS), Trade WebSocket, Market Data API, and 2 more. Tagged areas include Company, Trading, Exchange, Perpetual Futures, and Market Data.
 
 
   The Qfex catalog on APIs.io includes 3 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Qfex''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, sandbox, changelog, and 27 more developer resources.'
-random_paper: 4
+  Qfex''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, sandbox, changelog, and 32 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -271,10 +301,27 @@ rules:
     warn: 3
   slug: qfex-rules
 score:
-  band: developing
-  composite: 52.9
+  band: strong
+  composite: 57.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.05
+      facet: regulatory
+      mean: 20.6
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.17
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -282,13 +329,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 54.1
+    contract_quality: 63.5
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 52.9
+    operational_transparency: 42.9
+  previous_composite: 57.2
   provenance:
     conformance: derived
     contracts:
@@ -303,9 +350,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

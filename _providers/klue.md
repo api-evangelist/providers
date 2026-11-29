@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Klue Content API returns an organization's published Klue cards and battlecards to external tools and agents, filterable by competitor, battlecard, tag and date range. Access is authenticated with
@@ -186,6 +190,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/klue-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/klue/terms/klue-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/klue-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/klue/privacy/klue-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/klue-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/klue/compliance/klue-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/klue-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/klue/eligibility/klue-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/klue-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/klue/ai-preferences/klue-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/klue-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/klue/data-license/klue-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/klue-data-license.yml
 created: '2026-07-17'
 description: Klue is a Vancouver, BC based B2B SaaS company founded in 2015 that builds a competitive enablement platform combining competitive intelligence and win-loss analysis for revenue teams. The platform collects, curates and distributes competitor intel as cards and battlecards, and layers AI on top through its Compete Agent, Auto Insights, Deal Tips and Smart Answers products, alongside a win-loss suite spanning human expert interviews, an AI interviewer and blindspot interviews. Klue exposes its curated intelligence to developers and AI agents through a Content API secured with bearer API keys and a production Model Context Protocol server offering two connector surfaces plus read and writeback tooling, with an Agent Skill published openly on GitHub. It integrates with Salesforce, Gong, Slack, Microsoft Teams, HubSpot, Highspot, Seismic, Guru and others, and maintains SOC 2 Type II compliance.
 image: https://avatars.githubusercontent.com/u/5720878?v=4
@@ -201,12 +235,12 @@ network: true
 overview: 'Klue is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software-as-a-Service, Competitive Intelligence, Competitive Enablement, and Sales Enablement.
 
 
-  Klue''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, authentication, and 24 more developer resources.'
+  Klue''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, authentication, and 30 more developer resources.'
 plans:
 - name: Klue Plans Pricing
   plan_count: 0
   slug: klue-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Klue Rate Limits
@@ -218,9 +252,20 @@ scopes:
   summary_line: 23 scopes · authorizationCode
 score:
   band: thin
-  composite: 34.7
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 32.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.64
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -228,13 +273,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 34.7
+    operational_transparency: 23.8
+  previous_composite: 36.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -253,8 +298,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

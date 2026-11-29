@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
   name: Biogen Agentic Access
-  operation_count: 3
+  operation_count: 5
   slug: biogen-agentic-access
-  summary_line: 3 operations · 1 acting
+  summary_line: 5 operations · 1 acting
 api_count: 1
 apis:
 - baseURL: https://developer.biogen.com
@@ -211,6 +215,26 @@ common:
   title: ''
   type: Blog
   url: https://www.biogen.com/stories.html
+- group: commercial
+  href: https://artifacts.apis.io/biogen/terms/biogen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/biogen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/biogen/privacy/biogen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/biogen-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/biogen/eligibility/biogen-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/biogen-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/biogen/data-license/biogen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/biogen-data-license.yml
 created: '2025-01-01'
 description: Biogen is a global biotechnology company that discovers, develops, and delivers therapies for people living with serious neurological diseases including multiple sclerosis, Alzheimer's, and spinal muscular atrophy.
 examples:
@@ -305,13 +329,13 @@ modified: '2026-09-04'
 name: Biogen
 nav: Providers
 network: true
-overview: 'Biogen publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Keys API, Services API, and Export API. Tagged areas include Biotechnology, Healthcare, Life Sciences, Pharmaceuticals, and Neurology.
+overview: 'Biogen publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Keys API, Services API, and Export API. Tagged areas include Biotechnology, Healthcare, Life Sciences, Pharmaceuticals, and Neurology.
 
 
   The Biogen catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Biogen''s developer surface includes authentication, developer portal, documentation, sandbox, support, engineering blog, and 23 more developer resources.'
+  Biogen''s developer surface includes authentication, developer portal, documentation, sandbox, support, engineering blog, and 27 more developer resources.'
 plans:
 - name: Biogen Plans Pricing
   plan_count: 1
@@ -362,10 +386,27 @@ rules:
     warn: 21
   slug: biogen-spectral-rules
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.06
+      facet: regulatory
+      mean: 12.1
+      score: 25.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.24
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 38
     catalog_earned: 70.0
     catalog_earned_first_party: 16.0
     catalog_gap: 45.0
@@ -373,13 +414,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 20.4
+    contract_quality: 23.6
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 39.2
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -395,9 +442,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

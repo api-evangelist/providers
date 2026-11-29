@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bazel Build Agentic Access
+  name: Bazel Agentic Access
   operation_count: 5
   slug: bazel-build-agentic-access
   summary_line: 5 operations
@@ -65,6 +69,7 @@ apis:
   slug: bazel-build-modules-api
 - baseURL: https://bcr.bazel.build
   baseurl_source: declared
+  conformant_ops: 1
   description: Registry-wide metadata
   name: Bazel Registry API
   slug: bazel-build-registry-api
@@ -298,6 +303,16 @@ common:
   title: ''
   type: License
   url: https://github.com/bazelbuild/bazel/blob/master/LICENSE
+- group: commercial
+  href: https://artifacts.apis.io/bazel-build/terms/bazel-build-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bazel-build-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/bazel-build/data-license/bazel-build-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bazel-build-data-license.yml
 created: '2026-05-25'
 description: Bazel is a fast, scalable, multi-language and extensible build tool open-sourced by Google. It supports software projects of any size across Java, C++, Go, Python, Rust, Swift, Kotlin, Scala, Android, iOS, and many other languages and platforms. Bazel uses a hermetic, sandboxed execution model with content-addressable caching, parallel builds, and remote execution. The project ships the `bazel` CLI, the Starlark extension language for build rules, the MODULE.bazel external-dependency system (Bzlmod), and the Bazel Central Registry — a public HTTP index registry that hosts community-maintained Bazel modules.
 examples:
@@ -357,14 +372,14 @@ modified: '2026-05-25'
 name: Bazel
 nav: Providers
 network: true
-overview: 'Bazel publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Modules API, Registry API, and 4 more. Tagged areas include Build Systems, Build Tools, Bzlmod, CI/CD, and Developer Tools.
+overview: 'Bazel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Modules API, Registry API, and 4 more. Tagged areas include Build Systems, Build Tools, Bzlmod, CI/CD, and Developer Tools.
 
 
   The Bazel catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Bazel''s developer surface includes developer portal, documentation, getting-started guide, API reference, engineering blog, changelog, Stack Overflow tag, and 46 more developer resources.'
-random_paper: 19
+  Bazel''s developer surface includes developer portal, documentation, getting-started guide, API reference, engineering blog, changelog, Stack Overflow tag, and 48 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -391,9 +406,20 @@ rules:
   slug: bazel-build-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 48.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.42
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 42.0
@@ -401,13 +427,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.6
+    access_clarity: 30.4
     contract_governance: 27.3
-    contract_quality: 62.3
+    contract_quality: 67.9
     developer_ergonomics: 61.9
-    discoverability: 60.0
-    operational_transparency: 23.7
-  previous_composite: 46.0
+    discoverability: 66.7
+    operational_transparency: 23.8
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
     contracts:
@@ -422,8 +448,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -432,7 +458,7 @@ score:
 screenshot: https://apis.io/screenshots/bazel-build/bazel-build-2026-06-20T173055.png
 security:
 - kind: domain-security
-  name: Bazel Build Domain Security
+  name: Bazel Domain Security
   slug: bazel-build-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bazel-build

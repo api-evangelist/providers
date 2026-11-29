@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 179
   human_in_the_loop: 18
@@ -51,8 +55,8 @@ agentic_access:
   summary_line: 244 operations · 179 acting · 18 human-in-the-loop
 api_count: 3
 apis:
-- baseURL: https://api.stytch.com
-  baseurl_source: declared
+- baseURL: https://management.stytch.com
+  baseurl_source: contract
   description: The Application API from Stytch — 2 operation(s) for application.
   name: Stytch Application API
   slug: stytch-application-api
@@ -121,8 +125,8 @@ apis:
   description: The Consumer RBAC API from Stytch — 1 operation(s) for consumer rbac.
   name: Stytch Consumer RBAC API
   slug: stytch-consumer-rbac-api
-- baseURL: https://api.stytch.com
-  baseurl_source: declared
+- baseURL: https://management.stytch.com
+  baseurl_source: contract
   description: The Country Code Allowlist API from Stytch — 2 operation(s) for country code allowlist.
   name: Stytch Country Code Allowlist API
   slug: stytch-country-code-allowlist-api
@@ -146,18 +150,18 @@ apis:
   description: The Email API from Stytch — 3 operation(s) for email.
   name: Stytch Email API
   slug: stytch-email-api
-- baseURL: https://api.stytch.com
-  baseurl_source: declared
+- baseURL: https://management.stytch.com
+  baseurl_source: contract
   description: The Email Template API from Stytch — 3 operation(s) for email template.
   name: Stytch Email Template API
   slug: stytch-email-template-api
-- baseURL: https://api.stytch.com
-  baseurl_source: declared
+- baseURL: https://management.stytch.com
+  baseurl_source: contract
   description: The Environment API from Stytch — 3 operation(s) for environment.
   name: Stytch Environment API
   slug: stytch-environment-api
-- baseURL: https://api.stytch.com
-  baseurl_source: declared
+- baseURL: https://management.stytch.com
+  baseurl_source: contract
   description: The Event Log Streaming API from Stytch — 4 operation(s) for event log streaming.
   name: Stytch Event Log Streaming API
   slug: stytch-event-log-streaming-api
@@ -176,8 +180,8 @@ apis:
   description: The Impersonation API from Stytch — 1 operation(s) for impersonation.
   name: Stytch Impersonation API
   slug: stytch-impersonation-api
-- baseURL: https://api.stytch.com
-  baseurl_source: declared
+- baseURL: https://management.stytch.com
+  baseurl_source: contract
   description: The Jwt Template API from Stytch — 1 operation(s) for jwt template.
   name: Stytch Jwt Template API
   slug: stytch-jwt-template-api
@@ -226,28 +230,28 @@ apis:
   description: The Project API from Stytch — 1 operation(s) for project.
   name: Stytch Project API
   slug: stytch-project-api
-- baseURL: https://api.stytch.com
-  baseurl_source: declared
+- baseURL: https://management.stytch.com
+  baseurl_source: contract
   description: The Public Token API from Stytch — 2 operation(s) for public token.
   name: Stytch Public Token API
   slug: stytch-public-token-api
-- baseURL: https://api.stytch.com
-  baseurl_source: declared
+- baseURL: https://management.stytch.com
+  baseurl_source: contract
   description: The Rbac API from Stytch — 1 operation(s) for rbac.
   name: Stytch Rbac API
   slug: stytch-rbac-api
-- baseURL: https://api.stytch.com
-  baseurl_source: declared
+- baseURL: https://management.stytch.com
+  baseurl_source: contract
   description: The Redirect Url API from Stytch — 2 operation(s) for redirect url.
   name: Stytch Redirect Url API
   slug: stytch-redirect-url-api
-- baseURL: https://api.stytch.com
-  baseurl_source: declared
+- baseURL: https://management.stytch.com
+  baseurl_source: contract
   description: The Sdk API from Stytch — 2 operation(s) for sdk.
   name: Stytch Sdk API
   slug: stytch-sdk-api
-- baseURL: https://api.stytch.com
-  baseurl_source: declared
+- baseURL: https://management.stytch.com
+  baseurl_source: contract
   description: The Secret API from Stytch — 2 operation(s) for secret.
   name: Stytch Secret API
   slug: stytch-secret-api
@@ -266,8 +270,8 @@ apis:
   description: The TOTP API from Stytch — 4 operation(s) for totp.
   name: Stytch TOTP API
   slug: stytch-totp-api
-- baseURL: https://api.stytch.com
-  baseurl_source: declared
+- baseURL: https://management.stytch.com
+  baseurl_source: contract
   description: The Trusted Token Profile API from Stytch — 4 operation(s) for trusted token profile.
   name: Stytch Trusted Token Profile API
   slug: stytch-trusted-token-profile-api
@@ -3960,7 +3964,7 @@ modified: '2026-09-16'
 name: Stytch
 nav: Providers
 network: true
-overview: 'Stytch publishes 47 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application API, B2B IDP API, B2B Impersonation API, and 44 more. Tagged areas include Authentication, Identity, Passwordless, Security, and B2B.
+overview: 'Stytch publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Application API, B2B IDP API, B2B Impersonation API, and 44 more. Tagged areas include Authentication, Identity, Passwordless, Security, and B2B.
 
 
   The Stytch catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -3971,7 +3975,7 @@ plans:
 - name: Stytch Plans Pricing
   plan_count: 3
   slug: stytch-plans-pricing
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: Stytch Rate Limits
@@ -4002,23 +4006,46 @@ rules:
   slug: stytch-rules
 score:
   band: strong
-  composite: 62.4
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.96
+      facet: upsert
+      mean: 7.06
+      score: 66.7
+      weight: 0.1
+    base: 55.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.34
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 27.3
     contract_quality: 64.1
     developer_ergonomics: 69.0
-    discoverability: 70.0
-    operational_transparency: 26.3
-  previous_composite: 62.0
+    discoverability: 76.7
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     contracts:
@@ -4031,9 +4058,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

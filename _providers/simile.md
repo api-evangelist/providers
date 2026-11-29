@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -74,6 +78,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/simile-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/simile/privacy/simile-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simile-privacy-policy.yml
 created: '2026-07-17'
 description: Simile is a simulation platform for human behavior. Its AI-driven simulations show how and why customers, employees, or populations respond to change, so enterprise teams can find their audience, reach niche populations, de-risk decisions, segment sentiment at scale, and test concepts before a real-world launch. Simile is building a foundation model that predicts human behavior and a product that deploys it at scale. It raised a $100M Series A led by Index Ventures and is backed by Bain Capital Ventures; named customers include CVS Health, Wealthfront, Suntory, Garnett Station Partners, and Banco Itau.
 image: https://simile.ai/icon.png
@@ -85,13 +94,24 @@ network: true
 overview: 'Simile is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Apps, Simulation, Human Behavior, and Consumer Insights.
 
 
-  Simile''s developer surface includes engineering blog and 7 more developer resources.'
+  Simile''s developer surface includes engineering blog and 8 more developer resources.'
 random_paper: 19
 score:
   band: minimal
-  composite: 6.8
+  composite: 6.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.14
+      facet: regulatory
+      mean: 17.9
+      score: 3.6
+      weight: 0.15
+    base: 8.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.44
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,21 +119,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 6.8
+  previous_composite: 6.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -89,6 +93,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/zenjob-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/zenjob/terms/zenjob-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zenjob-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zenjob/privacy/zenjob-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zenjob-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zenjob/eligibility/zenjob-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zenjob-eligibility.yml
 created: '2026-07-17'
 description: Zenjob is a Berlin-based staffing platform that connects businesses with vetted temporary workers (students and side-jobbers) through a mobile app and a self-service booking platform (Buchungsplattform). Companies create shifts, staff them in real time, track working hours, and handle invoicing in one place. Zenjob offers an integration layer (marketed as "Schnittstellen (API)") for personnel management, shift creation and staffing, time tracking, and billing, plus partner integrations with workforce and vendor-management systems including Quinyx, ATOSS, Ubeya, and compleet. The API is partner/consultation-led (arranged via a scheduled onboarding call) rather than a self-serve public developer program; there is no public developer portal, OpenAPI definition, or SDK. Backed by 500 Global, Zenjob was surfaced as a portfolio company and enriched into the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/zenjob.png
@@ -100,13 +119,24 @@ network: true
 overview: 'Zenjob is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Staffing, Workforce, Human Resources, and Temporary Work.
 
 
-  Zenjob''s developer surface includes engineering blog, developer portal, documentation, signup flow, support, and 7 more developer resources.'
-random_paper: 0
+  Zenjob''s developer surface includes engineering blog, developer portal, documentation, signup flow, support, and 10 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 16.5
+  composite: 16.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.65
+      facet: regulatory
+      mean: 18.8
+      score: 7.8
+      weight: 0.15
+    base: 18.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.69
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -114,12 +144,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -128,15 +158,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 16.5
+  previous_composite: 16.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

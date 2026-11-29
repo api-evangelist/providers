@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 37
+- acting_count: 36
   human_in_the_loop: 0
   name: Chaos Mesh Agentic Access
   operation_count: 75
   slug: chaos-mesh-agentic-access
-  summary_line: 75 operations · 37 acting
+  summary_line: 75 operations · 36 acting
 api_count: 2
 apis:
 - baseURL: http://localhost:2333/api
@@ -233,6 +237,16 @@ common:
   title: ''
   type: ChaosKinds
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/chaos-mesh/terms/chaos-mesh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chaos-mesh-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/chaos-mesh/data-license/chaos-mesh-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chaos-mesh-data-license.yml
 created: '2025-01-01'
 description: Chaos Mesh is a CNCF graduated cloud-native chaos engineering platform that orchestrates chaos experiments on Kubernetes to test system resilience and reliability. It exposes Kubernetes Custom Resource Definitions (CRDs) for a wide range of chaos kinds (network, pod, IO, stress, DNS, time, kernel, JVM, HTTP), along with a Chaos Dashboard web UI backed by a REST API for creating, managing, and monitoring chaos experiments and workflows. Chaos Mesh integrates with Kubernetes, Argo Workflows, Prometheus, Grafana, and CI/CD pipelines to run experiments safely in staging and production environments.
 features:
@@ -305,18 +319,18 @@ modified: '2026-05-19'
 name: Chaos Mesh
 nav: Providers
 network: true
-overview: 'Chaos Mesh publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Archives API, Common API, Events API, and 4 more. Tagged areas include Chaos Engineering, Cloud-Native, CNCF, Kubernetes, and Observability.
+overview: 'Chaos Mesh publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Archives API, Common API, Events API, and 4 more. Tagged areas include Chaos Engineering, Cloud-Native, CNCF, Kubernetes, and Observability.
 
 
   The Chaos Mesh catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Chaos Mesh''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, GitHub presence, and 20 more developer resources.'
+  Chaos Mesh''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, GitHub presence, and 22 more developer resources.'
 plans:
 - name: Chaos Mesh Plans Pricing
   plan_count: 3
   slug: chaos-mesh-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Chaos Mesh Rate Limits
@@ -335,9 +349,31 @@ rules:
   slug: chaos-mesh-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 6.07
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.87
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 57.7
     catalog_earned_first_party: 0.0
     catalog_gap: 57.4
@@ -345,16 +381,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 60.2
-    developer_ergonomics: 38.1
+    contract_quality: 68.3
+    developer_ergonomics: 40.5
     discoverability: 57.1
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 42.2
+  previous_composite: 44.9
   provenance:
     agentic_access: derived
     contracts:
@@ -368,8 +404,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

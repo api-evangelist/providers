@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-06'
+  score: 40.8
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: 'Cross-platform video playback (formerly THEOplayer) for web, Android/Fire TV, iOS/tvOS, Roku, React Native and Flutter, with DRM, ad and analytics connectors. A client-side SDK surface: there is no pu'
@@ -59,8 +63,8 @@ apis:
     question: Which adaptive bitrate ladders are available to my organization?
   phrasing_ops: 1
   slug: dolby-abr-ladders-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The Account API from Dolby — 9 operation(s) for account.
   name: Dolby Account API
   phrasing_intents:
@@ -90,8 +94,8 @@ apis:
     question: Can I check that my bucket gives Dolby.io permission to upload media?
   phrasing_ops: 17
   slug: dolby-account-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.galaxy.dolbyrasp.com
+  baseurl_source: contract
   description: The Ad Engine API from Dolby — 7 operation(s) for ad engine.
   name: Dolby Ad Engine API
   phrasing_intents:
@@ -121,8 +125,8 @@ apis:
     question: How can I preview a cloud media asset in the Codemill Accurate Player?
   phrasing_ops: 10
   slug: dolby-ad-engine-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://analyticsapi.millicast.com
+  baseurl_source: contract
   description: Viewer connection analytics records
   name: Dolby Analytics API
   phrasing_intents:
@@ -152,8 +156,8 @@ apis:
     question: Which countries consumed the most bandwidth and duration on a specific stream?
   phrasing_ops: 23
   slug: dolby-analytics-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://analyticsapi.millicast.com
+  baseurl_source: contract
   description: Viewer connection analytics records, including reconnection history
   name: Dolby Analytics V2 API
   phrasing_intents:
@@ -162,8 +166,8 @@ apis:
     question: How can I see each reconnect of a viewer session as its own row?
   phrasing_ops: 1
   slug: dolby-analytics-v2-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The Beta API from Dolby — 10 operation(s) for beta.
   name: Dolby Beta API
   phrasing_intents:
@@ -224,8 +228,8 @@ apis:
     question: What ad breaks are scheduled on my channel?
   phrasing_ops: 71
   slug: dolby-channels-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.galaxy.dolbyrasp.com
+  baseurl_source: contract
   description: The Cloud Preview API from Dolby — 5 operation(s) for cloud preview.
   name: Dolby Cloud Preview API
   phrasing_intents:
@@ -246,8 +250,8 @@ apis:
     question: Can I get an HLS preview of a cloud asset without transcoding it myself?
   phrasing_ops: 5
   slug: dolby-cloud-preview-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The Cluster API from Dolby — 1 operation(s) for cluster.
   name: Dolby Cluster API
   phrasing_intents:
@@ -281,8 +285,8 @@ apis:
     question: How do I remove a custom endpoint I no longer need?
   phrasing_ops: 5
   slug: dolby-custom-endpoints-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://director.millicast.com
+  baseurl_source: contract
   description: The Director API from Dolby — 2 operation(s) for director.
   name: Dolby Director API
   phrasing_intents:
@@ -325,8 +329,8 @@ apis:
     question: Can I wipe every security key off a distribution at once?
   phrasing_ops: 19
   slug: dolby-distributions-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://director.millicast.com
+  baseurl_source: contract
   description: The DrmLicence API from Dolby — 2 operation(s) for drmlicence.
   name: Dolby Drm Licence API
   phrasing_intents:
@@ -338,8 +342,8 @@ apis:
     question: Where do I get the FairPlay certificate for Apple playback?
   phrasing_ops: 2
   slug: dolby-drmlicence-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The EncoderProfile API from Dolby — 1 operation(s) for encoderprofile.
   name: Dolby Encoder Profile API
   phrasing_intents:
@@ -379,8 +383,8 @@ apis:
     question: When did an engine last run, and how did that run go?
   phrasing_ops: 9
   slug: dolby-engines-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.galaxy.dolbyrasp.com
+  baseurl_source: contract
   description: The Image API from Dolby — 1 operation(s) for image.
   name: Dolby Image API
   phrasing_intents:
@@ -417,8 +421,8 @@ apis:
     question: How do I attach a new encoding engine directly to an ingest?
   phrasing_ops: 7
   slug: dolby-ingests-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.galaxy.dolbyrasp.com
+  baseurl_source: contract
   description: The Media Info API from Dolby — 1 operation(s) for media info.
   name: Dolby Media Info API
   phrasing_intents:
@@ -427,8 +431,8 @@ apis:
     question: Can I read the codec and stream details of a media file from its URL?
   phrasing_ops: 1
   slug: dolby-media-info-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The MediaDistributions API from Dolby — 4 operation(s) for mediadistributions.
   name: Dolby Media Distributions API
   phrasing_intents:
@@ -505,8 +509,8 @@ apis:
     question: Can I paginate the overlay ads on a monetized stream?
   phrasing_ops: 3
   slug: dolby-monetized-stream-v2-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The Monitoring API from Dolby — 9 operation(s) for monitoring.
   name: Dolby Monitoring API
   phrasing_intents:
@@ -536,8 +540,8 @@ apis:
     question: How are all the ingests on a channel performing together?
   phrasing_ops: 9
   slug: dolby-monitoring-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://director.millicast.com
+  baseurl_source: contract
   description: The MultiTrackVideo API from Dolby — 1 operation(s) for multitrackvideo.
   name: Dolby Multi Track Video API
   phrasing_intents:
@@ -571,8 +575,8 @@ apis:
     question: How can I check that my stored service account credentials actually work?
   phrasing_ops: 6
   slug: dolby-organizations-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The PublishTokenV1 API from Dolby — 9 operation(s) for publishtokenv1.
   name: Dolby Publish Token V1 API
   phrasing_intents:
@@ -602,8 +606,8 @@ apis:
     question: Which publish token is a live stream currently using?
   phrasing_ops: 11
   slug: dolby-publishtokenv1-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The PublishTokenV2 API from Dolby — 1 operation(s) for publishtokenv2.
   name: Dolby Publish Token V2 API
   phrasing_intents:
@@ -612,8 +616,8 @@ apis:
     question: Can I update a publish token through the v2 endpoint?
   phrasing_ops: 1
   slug: dolby-publishtokenv2-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The RecordFiles API from Dolby — 8 operation(s) for recordfiles.
   name: Dolby Record Files API
   phrasing_intents:
@@ -684,8 +688,8 @@ apis:
     question: How do I cancel a schedule permanently?
   phrasing_ops: 5
   slug: dolby-schedulers-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The Stream API from Dolby — 3 operation(s) for stream.
   name: Dolby Stream API
   phrasing_intents:
@@ -700,8 +704,8 @@ apis:
     question: Can I change the priority of a stream that's already live?
   phrasing_ops: 3
   slug: dolby-stream-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The SubscribeTokenV1 API from Dolby — 4 operation(s) for subscribetokenv1.
   name: Dolby Subscribe Token V1 API
   phrasing_intents:
@@ -725,8 +729,8 @@ apis:
     question: How do I create a token so viewers can watch a secure stream?
   phrasing_ops: 6
   slug: dolby-subscribetokenv1-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The SubscribeTokenV2 API from Dolby — 1 operation(s) for subscribetokenv2.
   name: Dolby Subscribe Token V2 API
   phrasing_intents:
@@ -760,8 +764,8 @@ apis:
     question: How do I remove one break template I no longer need?
   phrasing_ops: 6
   slug: dolby-templates-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The Thumbnails API from Dolby — 1 operation(s) for thumbnails.
   name: Dolby Thumbnails API
   phrasing_intents:
@@ -770,8 +774,8 @@ apis:
     question: Can I grab a thumbnail from a stream that's live right now?
   phrasing_ops: 1
   slug: dolby-thumbnails-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The Transcoder API from Dolby — 7 operation(s) for transcoder.
   name: Dolby Transcoder API
   phrasing_intents:
@@ -801,8 +805,8 @@ apis:
     question: What is the status of a single transcoder host instance?
   phrasing_ops: 10
   slug: dolby-transcoder-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The TranscoderScheduler API from Dolby — 4 operation(s) for transcoderscheduler.
   name: Dolby Transcoder Scheduler API
   phrasing_intents:
@@ -826,8 +830,8 @@ apis:
     question: Which schedules apply to a specific transcoder?
   phrasing_ops: 6
   slug: dolby-transcoderscheduler-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The Webhooks API from Dolby — 8 operation(s) for webhooks.
   name: Dolby Webhooks API
   phrasing_intents:
@@ -857,8 +861,8 @@ apis:
     question: How do I create a named webhook for channel events?
   phrasing_ops: 13
   slug: dolby-webhooks-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://director.millicast.com
+  baseurl_source: contract
   description: The Whep API from Dolby — 1 operation(s) for whep.
   name: Dolby Whep API
   phrasing_intents:
@@ -867,8 +871,8 @@ apis:
     question: How do I play back a stream with WHEP by sending an SDP offer?
   phrasing_ops: 1
   slug: dolby-whep-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://director.millicast.com
+  baseurl_source: contract
   description: The Whip API from Dolby — 1 operation(s) for whip.
   name: Dolby Whip API
   phrasing_intents:
@@ -877,8 +881,8 @@ apis:
     question: Can I publish a WebRTC stream with a WHIP-compatible encoder?
   phrasing_ops: 1
   slug: dolby-whip-api
-- baseURL: https://api.theo.live/v2
-  baseurl_source: declared
+- baseURL: https://api.millicast.com
+  baseurl_source: contract
   description: The Media Assets API from Dolby — 5 operation(s) for media assets.
   name: Dolby Media Assets API
   phrasing_intents:
@@ -1148,6 +1152,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/dolbyio-samples
+- group: commercial
+  href: https://artifacts.apis.io/dolby/terms/dolby-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dolby-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dolby/privacy/dolby-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dolby-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dolby/eligibility/dolby-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dolby-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dolby/ai-preferences/dolby-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dolby-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dolby/data-license/dolby-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dolby-data-license.yml
 created: '2025-03-01'
 description: Dolby Laboratories is an audio and video technology company whose developer platform, Dolby OptiView, is the merged surface of the original dolby.io platform, THEO Technologies (THEOplayer, THEOlive, THEOads) and Millicast. It ships publicly documented REST APIs for real-time WebRTC streaming, live channel orchestration, video playback, server-guided ad insertion and just-in-time ad conformance, alongside player SDKs for web, mobile, smart TV, Roku, React Native and Flutter. Dolby is also responsible for Dolby Atmos, Dolby Vision and Dolby Digital.
 finops:
@@ -1168,18 +1197,18 @@ modified: '2026-09-06'
 name: Dolby
 nav: Providers
 network: true
-overview: 'Dolby publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including ABR Ladders API, Account API, Ad Engine API, and 38 more. Tagged areas include Audio, Video, Streaming, Media, and Real-Time.
+overview: 'Dolby publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including ABR Ladders API, Account API, Ad Engine API, and 38 more. Tagged areas include Audio, Video, Streaming, Media, and Real-Time.
 
 
   The Dolby catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Dolby''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 44 more developer resources.'
+  Dolby''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 49 more developer resources.'
 plans:
 - name: Dolby Plans Pricing
   plan_count: 3
   slug: dolby-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Dolby Rate Limits
@@ -1199,9 +1228,26 @@ rules:
   slug: dolby-rules
 score:
   band: exemplar
-  composite: 67.2
+  composite: 67.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 63.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.92
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 59.5
     catalog_earned_first_party: 20.0
     catalog_gap: 55.5
@@ -1209,18 +1255,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 57.8
     developer_ergonomics: 73.2
-    discoverability: 69.6
-    operational_transparency: 81.6
+    discoverability: 87.5
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 67.9
   provenance:
     conformance: derived
     contracts:
@@ -1236,8 +1288,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

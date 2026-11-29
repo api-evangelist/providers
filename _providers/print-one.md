@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-11-06'
+  score: 39.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
-  name: Print One Agentic Access
+  name: print-one Agentic Access
   operation_count: 49
   slug: print-one-agentic-access
   summary_line: 49 operations · 25 acting
@@ -98,7 +102,7 @@ apis:
   description: 'You can find more information about webhooks in our help center. Below you can find a list of supported webhook events: order_status_update template_preview_rendered coupon_code_used qr_code_scanned m'
   name: print-one Webhook Events API
   slug: print-one-webhook-events-api
-artifact_total: 26
+artifact_total: 42
 asyncapis:
 - description: ''
   name: Print One Webhooks
@@ -159,11 +163,6 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/print-one-printone-security.txt
-- group: auth
-  href: https://artifacts.apis.io/print-one/well-known/print-one-api-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/print-one-api-security.txt
 - group: agent
   href: https://artifacts.apis.io/print-one/well-known/print-one-well-known.yml
   title: ''
@@ -243,6 +242,21 @@ common:
   title: ''
   type: SignUp
   url: https://print.one/register/
+- group: commercial
+  href: https://artifacts.apis.io/print-one/terms/print-one-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/print-one-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/print-one/eligibility/print-one-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/print-one-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/print-one/data-license/print-one-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/print-one-data-license.yml
 created: '2026-10-31'
 description: Print.one provides a Postcards API that enables businesses to send real, personalized postcards worldwide via a simple HTTP API. Users can upload address lists, customize designs, choose finishes, and schedule deliveries. The service offers pay‑as‑you‑go pricing with no minimum spend, supports batch orders, and integrates with popular tools like Zapier. It aims to boost direct‑mail marketing effectiveness with fast turnaround and high engagement.
 image: https://print.one/favicon.ico?84548c17643e802c
@@ -250,21 +264,69 @@ json_schemas:
 - name: AddCampaignItemResponseDto
   property_count: 29
   slug: print-one-add-campaign-item-response-dto
+- name: AutoCompleteAddressRequestDto
+  property_count: 6
+  slug: print-one-auto-complete-address-request-dto
 - name: CampaignImportDetailsResponseDto
   property_count: 18
   slug: print-one-campaign-import-details-response-dto
+- name: CreateCampaignDesignPreviewRequestV3Dto
+  property_count: 2
+  slug: print-one-create-campaign-design-preview-request-v3-dto
+- name: CreateDesignPreviewRequestV3Dto
+  property_count: 2
+  slug: print-one-create-design-preview-request-v3-dto
+- name: CreateV3CouponRequestDto
+  property_count: 1
+  slug: print-one-create-v3-coupon-request-dto
+- name: CreateV3WebhookRequestDto
+  property_count: 7
+  slug: print-one-create-v3-webhook-request-dto
+- name: DesignPreviewPdfResponseV3Dto
+  property_count: 3
+  slug: print-one-design-preview-pdf-response-v3-dto
 - name: GenericDesignV3Dto
   property_count: 13
   slug: print-one-generic-design-v3-dto
 - name: GetCampaignResponseDto
   property_count: 16
   slug: print-one-get-campaign-response-dto
+- name: GetDesignPreviewDetailsPdfDto
+  property_count: 4
+  slug: print-one-get-design-preview-details-pdf-dto
+- name: GetV3CouponCodeResponseDto
+  property_count: 9
+  slug: print-one-get-v3-coupon-code-response-dto
+- name: GetV3CouponResponseDto
+  property_count: 4
+  slug: print-one-get-v3-coupon-response-dto
+- name: GetV3WebhookLogsResponseDto
+  property_count: 6
+  slug: print-one-get-v3-webhook-logs-response-dto
+- name: GetV3WebhookResponseDto
+  property_count: 9
+  slug: print-one-get-v3-webhook-response-dto
 - name: MailingResponseDto
   property_count: 13
   slug: print-one-mailing-response-dto
+- name: PaginatedDocumented
+  property_count: 3
+  slug: print-one-paginated-documented
 - name: SimpleCampaignImportDetailsResponseDto
   property_count: 13
   slug: print-one-simple-campaign-import-details-response-dto
+- name: UpdateV3WebhookRequestDto
+  property_count: 7
+  slug: print-one-update-v3-webhook-request-dto
+- name: V3ResponseDto
+  property_count: 1
+  slug: print-one-v3-response-dto
+- name: ValidateAddressRequestDto
+  property_count: 4
+  slug: print-one-validate-address-request-dto
+- name: ValidateAddressResponseDto
+  property_count: 3
+  slug: print-one-validate-address-response-dto
 jsonld:
 - class_count: 120
   name: Print One Context
@@ -275,21 +337,21 @@ modified: '2026-10-31'
 name: print-one
 nav: Providers
 network: true
-overview: 'print-one publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address API, Campaigns API, Coupons API, and 7 more. Tagged areas include Postcards, Direct Mail, Marketing, and Automation.
+overview: 'print-one publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Address API, Campaigns API, Coupons API, and 7 more. Tagged areas include Postcards, Direct Mail, Marketing, and Automation.
 
 
   The print-one catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  print-one''s developer surface includes support, documentation, authentication, API reference, getting-started guide, engineering blog, pricing, and 23 more developer resources.'
+  print-one''s developer surface includes support, documentation, authentication, API reference, getting-started guide, engineering blog, pricing, and 25 more developer resources.'
 plans:
-- name: Print One Plans Pricing
+- name: print-one Plans Pricing
   plan_count: 0
   slug: print-one-plans-pricing
-random_paper: 12
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Print One Rate Limits
+  name: print-one Rate Limits
   slug: print-one-rate-limits
 rules:
 - authorship: generated
@@ -305,29 +367,52 @@ rules:
     warn: 3
   slug: print-one-rules
 scopes:
-- name: Print One Scopes
+- name: print-one Scopes
   scope_count: 30
   slug: print-one-scopes
   summary_line: 30 scopes · authorizationCode
 score:
-  band: developing
-  composite: 43.1
+  band: strong
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.91
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 71.4
-    developer_ergonomics: 48.1
-    discoverability: 57.1
-    operational_transparency: 14.5
-  previous_composite: 52.8
+    contract_quality: 78.5
+    developer_ergonomics: 70.7
+    discoverability: 75.0
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -343,22 +428,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/print-one/print-one-2026-11-03T141505.png
 security:
 - kind: authentication
-  name: Print One Authentication
+  name: print-one Authentication
   slug: print-one-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Print One Domain Security
+  name: print-one Domain Security
   slug: print-one-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1

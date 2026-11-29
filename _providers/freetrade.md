@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -147,6 +151,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/freetrade_stock/
+- group: commercial
+  href: https://artifacts.apis.io/freetrade/terms/freetrade-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/freetrade-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/freetrade/privacy/freetrade-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/freetrade-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/freetrade/eligibility/freetrade-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/freetrade-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/freetrade/ai-preferences/freetrade-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/freetrade-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/freetrade/data-license/freetrade-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/freetrade-data-license.yml
 created: '2026-08-04'
 description: Freetrade is a UK retail investment platform, founded in 2018 and headquartered in London, that offers commission-free investing in more than 8,600 stocks, ETFs, investment trusts, mutual funds, gilts and UK Treasury bills across four account types — a stocks and shares ISA, a Junior ISA, a self-invested personal pension (SIPP) and a general investment account — on three subscription plans (Basic at £0/month, Standard and Plus). It operates a mobile app and a web platform at web.freetrade.io, serves over 1.6 million users, and is authorised and regulated by the Financial Conduct Authority (firm reference number 783189) as a member firm of the London Stock Exchange. Freetrade Limited (company number 09797821) was acquired by IG Group Holdings plc in April 2025 for £160m and continues to operate as an independently branded business. Freetrade publishes no public developer API, developer portal, OpenAPI/AsyncAPI/MCP contract or client SDK — a private GraphQL gateway backs its own
   web platform but has introspection disabled and no published schema or terms for third-party use — so its machine-readable public surface is a hand-curated llms.txt at freetrade.io/llms.txt plus an Intercom-hosted help-centre llms.txt.
@@ -159,13 +188,24 @@ network: true
 overview: 'Freetrade is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Investing, Stock Trading, Brokerage, and Financial Services.
 
 
-  Freetrade''s developer surface includes engineering blog, product news, changelog, pricing, signup flow, support, and 19 more developer resources.'
+  Freetrade''s developer surface includes engineering blog, product news, changelog, pricing, signup flow, support, and 24 more developer resources.'
 random_paper: 10
 score:
   band: emerging
-  composite: 23.8
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 20.6
+      score: 22.2
+      weight: 0.15
+    base: 24.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.75
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -173,12 +213,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 56.3
-    operational_transparency: 28.9
+    discoverability: 57.1
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -187,7 +227,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 23.8
+  previous_composite: 24.8
   provenance:
     conformance: first-party
   regulatory:
@@ -200,8 +240,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 22.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

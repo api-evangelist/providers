@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.7
-  scored_at: '2026-11-06'
+  score: 63.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 284
-  human_in_the_loop: 24
+- acting_count: 146
+  human_in_the_loop: 12
   name: Acquia Agentic Access
-  operation_count: 638
+  operation_count: 329
   slug: acquia-agentic-access
-  summary_line: 638 operations · 284 acting · 24 human-in-the-loop
+  summary_line: 329 operations · 146 acting · 12 human-in-the-loop
 api_count: 20
 apis:
 - description: Acquia Cloud Site Factory API is a powerful tool that allows developers to manage, customize, and automate various aspects of their websites and digital experiences. With this API, users can programma
@@ -901,6 +905,11 @@ common:
   title: ''
   type: HelpCenter
   url: https://support.acquia.com/
+- group: other
+  href: https://artifacts.apis.io/acquia/privacy/acquia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acquia-privacy-policy.yml
 created: '2025-02-17'
 description: Acquia is a leading provider of digital experience management solutions for organizations looking to enhance their online presence. They offer a range of services, including cloud hosting, digital asset management, and content management, to help businesses create, manage, and optimize their websites and digital experiences.
 examples:
@@ -1059,13 +1068,13 @@ modified: '2026-08-30'
 name: Acquia
 nav: Providers
 network: true
-overview: 'Acquia publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agreements API, Application Performance Monitoring Services API, and 20 more. Tagged areas include Content, Experience, Drupal, DXP, and CMS.
+overview: 'Acquia publishes 20 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Account API, Agreements API, Application Performance Monitoring Services API, and 20 more. Tagged areas include Content, Experience, Drupal, DXP, and CMS.
 
 
   The Acquia catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Acquia''s developer surface includes authentication, engineering blog, developer portal, support, signup flow, CLI, changelog, and 46 more developer resources.'
+  Acquia''s developer surface includes authentication, engineering blog, developer portal, support, signup flow, CLI, changelog, and 47 more developer resources.'
 plans:
 - name: Acquia Plans Pricing
   plan_count: 8
@@ -1106,9 +1115,26 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: exemplar
-  composite: 75.5
+  composite: 72.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 66.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.39
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 42
     catalog_earned: 67.0
     catalog_earned_first_party: 12.0
     catalog_gap: 48.0
@@ -1116,18 +1142,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 78.7
     contract_governance: 45.5
-    contract_quality: 62.4
+    contract_quality: 62.5
     developer_ergonomics: 75.0
     discoverability: 65.0
-    operational_transparency: 65.8
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.5
+  previous_composite: 72.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1144,8 +1170,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

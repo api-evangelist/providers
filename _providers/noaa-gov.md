@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Noaa Gov Agentic Access
-  operation_count: 66
+  name: NOAA — National Oceanic and Atmospheric Administration Agentic Access
+  operation_count: 106
   slug: noaa-gov-agentic-access
-  summary_line: 66 operations
+  summary_line: 106 operations
 api_count: 1
 apis:
 - description: SWPC publishes solar wind, geomagnetic, X-ray flux, aurora forecast, radiation storm, and coronal mass ejection products through a static-file data service organised by format. JSON, text, and image f
@@ -70,78 +74,352 @@ apis:
   slug: inport-metadata-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
+  conformant_ops: 2
   description: The Alerts API from NOAA — National Oceanic and Atmospheric Administration — 8 operation(s) for alerts.
   name: NOAA — National Oceanic and Atmospheric Administration Alerts API
+  phrasing_intents:
+  - id: alerts_query
+    intent: List all weather alerts
+    question: What weather alerts are currently in effect across the country?
+  - id: alerts_active
+    intent: List currently active weather alerts
+    question: Which weather alerts are active right now?
+  - id: alerts_active_count
+    intent: Count active weather alerts
+    question: How many weather alerts are active right now?
+  - id: alerts_active_zone
+    intent: List active alerts for a public zone or county
+    question: What active weather alerts affect a particular NWS public zone?
+  - id: alerts_active_area
+    intent: List active alerts for a state or marine area
+    question: What active weather alerts are in effect for a given state?
+  - id: alerts_active_region
+    intent: List active alerts for a marine region
+    question: What active weather alerts affect a specific marine region?
+  - id: alerts_types
+    intent: List weather alert types
+    question: What types of weather alerts does the National Weather Service issue?
+  - id: alerts_single
+    intent: Get one weather alert
+    question: Can I look up a single weather alert by its ID?
+  phrasing_ops: 8
   slug: noaa-gov-alerts-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
+  conformant_ops: 1
   description: The Aviation API from NOAA — National Oceanic and Atmospheric Administration — 7 operation(s) for aviation.
   name: NOAA — National Oceanic and Atmospheric Administration Aviation API
+  phrasing_intents:
+  - id: cwsu
+    intent: Get a Center Weather Service Unit
+    question: What does a particular CWSU cover?
+  - id: cwas
+    intent: List Center Weather Advisories for a CWSU
+    question: What weather advisories has a CWSU issued?
+  - id: cwa
+    intent: Get one Center Weather Advisory
+    question: What does a specific CWA say?
+  - id: sigmetQuery
+    intent: List SIGMETs and AIRMETs
+    question: What SIGMET and AIRMET messages are out today?
+  - id: sigmetsByATSU
+    intent: List SIGMETs for an ATS unit
+    question: What SIGMETs has a particular ATS unit issued?
+  - id: sigmetsByATSUByDate
+    intent: List SIGMETs for an ATS unit on a date
+    question: What SIGMETs were issued by an ATS unit on a given day?
+  - id: sigmet
+    intent: Get one SIGMET or AIRMET
+    question: What does a specific SIGMET say?
+  phrasing_ops: 7
   slug: noaa-gov-aviation-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
+  conformant_ops: 1
   description: The Glossary API from NOAA — National Oceanic and Atmospheric Administration — 1 operation(s) for glossary.
   name: NOAA — National Oceanic and Atmospheric Administration Glossary API
+  phrasing_intents:
+  - id: glossary
+    intent: Look up weather terms
+    question: What does a meteorological term mean?
+  phrasing_ops: 1
   slug: noaa-gov-glossary-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
   description: The Gridpoints API from NOAA — National Oceanic and Atmospheric Administration — 4 operation(s) for gridpoints.
   name: NOAA — National Oceanic and Atmospheric Administration Gridpoints API
+  phrasing_intents:
+  - id: gridpoint
+    intent: Get numerical forecast data for a grid point
+    question: What numerical forecast values are available for a 2.5km grid area?
+  - id: gridpoint_forecast
+    intent: Get a textual forecast for a grid point
+    question: What will the weather be like in a 2.5km area near a grid point?
+  - id: gridpoint_forecast_hourly
+    intent: Get an hourly forecast for a grid point
+    question: What does the hourly forecast look like for a 2.5km grid area?
+  - id: gridpoint_stations
+    intent: List observation stations for a grid point
+    question: Which weather stations can I use to verify a forecast for a grid point?
+  phrasing_ops: 4
   slug: noaa-gov-gridpoints-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
+  conformant_ops: 0
   description: The Icons API from NOAA — National Oceanic and Atmospheric Administration — 3 operation(s) for icons.
   name: NOAA — National Oceanic and Atmospheric Administration Icons API
+  phrasing_intents:
+  - id: icons
+    intent: Get a weather forecast icon
+    question: How do I get a weather icon for a given time of day?
+  - id: iconsDualCondition
+    intent: Get a dual-condition weather icon
+    question: How do I get a weather icon for a forecast with two conditions?
+  - id: icons_summary
+    intent: List weather icon codes
+    question: What icon codes and descriptions does the weather icon set use?
+  phrasing_ops: 3
   slug: noaa-gov-icons-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
   description: The Offices API from NOAA — National Oceanic and Atmospheric Administration — 8 operation(s) for offices.
   name: NOAA — National Oceanic and Atmospheric Administration Offices API
+  phrasing_intents:
+  - id: office
+    intent: Get a forecast office's metadata
+    question: What does a particular NWS forecast office cover?
+  - id: office_briefing
+    intent: Get an office's active briefing
+    question: What is the current briefing for a forecast office?
+  - id: office_briefing_download_latest
+    intent: Get the latest briefing for an office
+    question: What is the most recent briefing file for an office?
+  - id: office_briefing_download
+    intent: Download a specific briefing for an office
+    question: Can I download a specific briefing file by its ID?
+  - id: office_headline
+    intent: Get a forecast office headline
+    question: What is a specific news headline from a forecast office?
+  - id: office_headlines
+    intent: List a forecast office's headlines
+    question: What news headlines has a forecast office posted?
+  - id: office_weatherstory
+    intent: Get an office's active weather stories
+    question: What weather stories are currently active for a forecast office?
+  - id: office_weatherstory_image
+    intent: Get a weather story image
+    question: Can I download the image that goes with a weather story?
+  phrasing_ops: 8
   slug: noaa-gov-offices-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
   description: The Points API from NOAA — National Oceanic and Atmospheric Administration — 3 operation(s) for points.
   name: NOAA — National Oceanic and Atmospheric Administration Points API
+  phrasing_intents:
+  - id: point
+    intent: Get weather metadata for a point
+    question: What weather data is available for a given latitude and longitude?
+  - id: point_radio
+    intent: Get the NOAA Weather Radio script for a point
+    question: Where can I read the NOAA Weather Radio script for a location?
+  - id: point_stations
+    intent: List observation stations near a point
+    question: Which observation stations are near a given latitude and longitude?
+  phrasing_ops: 3
   slug: noaa-gov-points-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
+  conformant_ops: 2
   description: The Products API from NOAA — National Oceanic and Atmospheric Administration — 9 operation(s) for products.
   name: NOAA — National Oceanic and Atmospheric Administration Products API
+  phrasing_intents:
+  - id: products_query
+    intent: List text weather products for a location
+    question: What text products has a weather office issued for a location?
+  - id: product_locations
+    intent: List valid text product issuance locations
+    question: Which offices issue text weather products?
+  - id: product_types
+    intent: List text product types and codes
+    question: What product codes exist for text weather products?
+  - id: product
+    intent: Get a specific text weather product
+    question: How do I read the full text of one weather product?
+  - id: products_type
+    intent: List text products of a given type
+    question: What products of a given type has an office issued?
+  - id: products_type_locations
+    intent: List issuance locations for a product type
+    question: Which offices issue a particular product type?
+  - id: location_products
+    intent: List product types an office issues
+    question: What product types does a given issuance location issue?
+  - id: products_type_location
+    intent: List text products of a type for a location
+    question: What text products of a given type has a weather office issued?
+  phrasing_ops: 9
   slug: noaa-gov-products-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
+  conformant_ops: 0
   description: The Radar API from NOAA — National Oceanic and Atmospheric Administration — 8 operation(s) for radar.
   name: NOAA — National Oceanic and Atmospheric Administration Radar API
+  phrasing_intents:
+  - id: radar_servers
+    intent: List radar servers
+    question: Which radar servers are available for weather data?
+  - id: radar_server
+    intent: Get a radar server
+    question: What metadata is available for one radar server?
+  - id: radar_spgds
+    intent: List radar SPGD records
+    question: What SPGD records have been published for radar data?
+  - id: radar_stations
+    intent: List radar stations
+    question: Which radar stations cover a given region?
+  - id: radar_station
+    intent: Get a radar station
+    question: What metadata is available for one radar station?
+  - id: radar_station_alarms
+    intent: List alarms for a radar station
+    question: What alarms have been raised for a radar station?
+  - id: radar_queue
+    intent: List records in a radar queue
+    question: What records are waiting in a radar queue?
+  - id: radar_profiler
+    intent: Get a radar wind profiler
+    question: What wind profiler data does a radar station provide?
+  phrasing_ops: 8
   slug: noaa-gov-radar-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
   description: The Radio API from NOAA — National Oceanic and Atmospheric Administration — 1 operation(s) for radio.
   name: NOAA — National Oceanic and Atmospheric Administration Radio API
+  phrasing_intents:
+  - id: area_radio
+    intent: Get a weather radio broadcast script
+    question: What does the weather radio transmitter at a given call sign broadcast?
+  phrasing_ops: 1
   slug: noaa-gov-radio-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stations API from NOAA — National Oceanic and Atmospheric Administration — 7 operation(s) for stations.
   name: NOAA — National Oceanic and Atmospheric Administration Stations API
+  phrasing_intents:
+  - id: station_observation_list
+    intent: List a weather station's observations
+    question: What observations has a weather station recorded over a period?
+  - id: station_observation_latest
+    intent: Get a weather station's latest observation
+    question: What is the most recent weather reading from a station?
+  - id: station_observation_time
+    intent: Get one weather observation at a time
+    question: What was the weather at a station at a specific time?
+  - id: tafs
+    intent: List a station's Terminal Aerodrome Forecasts
+    question: What Terminal Aerodrome Forecasts are issued for an airport?
+  - id: taf
+    intent: Get one Terminal Aerodrome Forecast
+    question: What does the TAF say for an airport at a given date and time?
+  - id: obs_stations
+    intent: List weather observation stations
+    question: Which weather stations are in a state?
+  - id: obs_station
+    intent: Get a weather station's metadata
+    question: What is the name and location of a weather station?
+  phrasing_ops: 7
   slug: noaa-gov-stations-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
   description: The Thumbnails API from NOAA — National Oceanic and Atmospheric Administration — 1 operation(s) for thumbnails.
   name: NOAA — National Oceanic and Atmospheric Administration Thumbnails API
+  phrasing_intents:
+  - id: satellite_thumbnails
+    intent: Get a satellite region thumbnail
+    question: Can I get a thumbnail image for a satellite region?
+  phrasing_ops: 1
   slug: noaa-gov-thumbnails-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
   description: The Zones API from NOAA — National Oceanic and Atmospheric Administration — 6 operation(s) for zones.
   name: NOAA — National Oceanic and Atmospheric Administration Zones API
+  phrasing_intents:
+  - id: zone_list
+    intent: List weather zones
+    question: Which NWS forecast zones cover a given point?
+  - id: zone_list_type
+    intent: List zones of one type
+    question: What marine zones are in effect for a state?
+  - id: zone
+    intent: Get a weather zone's metadata
+    question: What is the name and description of a forecast zone?
+  - id: zone_forecast
+    intent: Get a zone's current forecast
+    question: What is the current forecast for a forecast zone?
+  - id: zone_obs
+    intent: List observations for a zone
+    question: What weather observations have been recorded for a zone?
+  - id: zone_stations
+    intent: List observation stations for a zone
+    question: Which weather stations observe a given zone?
+  phrasing_ops: 6
   slug: noaa-gov-zones-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
   description: Decoded navigational information
   name: NOAA — National Oceanic and Atmospheric Administration Navigational Data API
+  phrasing_intents:
+  - id: getApiDataStationinfo
+    intent: Get weather station location info
+    question: Where is a given weather station located?
+  - id: getApiDataAirport
+    intent: Get airport information
+    question: What are the details of a specific airport?
+  - id: getApiDataNavaid
+    intent: Get navigational aid data
+    question: What navigational aids are near a location?
+  - id: getApiDataFix
+    intent: Get navigational fix or waypoint data
+    question: Where is a particular navigational fix located?
+  - id: getApiDataFeature
+    intent: Get additional geographic features
+    question: What other geographic features are shown on aviation charts?
+  - id: getApiDataObstacle
+    intent: Get aviation obstacle information
+    question: Where are aviation obstacles located?
+  phrasing_ops: 6
   slug: noaa-gov-navigational-data-api
 - baseURL: https://services.swpc.noaa.gov
   baseurl_source: declared
   description: Decoded weather information
   name: NOAA — National Oceanic and Atmospheric Administration Weather Data API
+  phrasing_intents:
+  - id: getApiDataMetar
+    intent: Get decoded METARs for stations
+    question: Can I decode METARs for a set of weather stations?
+  - id: getApiDataTaf
+    intent: Get decoded TAFs for airports
+    question: What will the weather be at KATL over the next 24 hours?
+  - id: getApiDataPirep
+    intent: Get pilot reports for a region
+    question: Can I get pilot reports within a radius of an airport?
+  - id: getApiDataAirsigmet
+    intent: Get domestic SIGMETs for the contiguous US
+    question: What domestic SIGMETs are in effect over the contiguous United States?
+  - id: getApiDataIsigmet
+    intent: Get international SIGMETs
+    question: What international SIGMETs are in effect?
+  - id: getApiDataGairmet
+    intent: Get US graphical AIRMETs
+    question: What graphical AIRMETs cover the contiguous United States?
+  - id: getApiDataAirmet
+    intent: Get domestic AIRMETs for Alaska
+    question: What domestic AIRMETs are in effect over Alaska?
+  - id: getApiDataTcf
+    intent: Get the TFM convective forecast
+    question: What does the Traffic Flow Management convective forecast say?
+  phrasing_ops: 14
   slug: noaa-gov-weather-data-api
 artifact_total: 62
 collections:
@@ -429,17 +707,17 @@ modified: '2026-05-25'
 name: NOAA — National Oceanic and Atmospheric Administration
 nav: Providers
 network: true
-overview: 'NOAA — National Oceanic and Atmospheric Administration publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Aviation API, Glossary API, and 19 more. Tagged areas include Weather, Climate, Ocean, Space Weather, and Government.
+overview: 'NOAA — National Oceanic and Atmospheric Administration publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Alerts API, Aviation API, Glossary API, and 19 more. Tagged areas include Weather, Climate, Ocean, Space Weather, and Government.
 
 
   The NOAA — National Oceanic and Atmospheric Administration catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   NOAA — National Oceanic and Atmospheric Administration''s developer surface includes authentication, developer portal, documentation, engineering blog, support, and 42 more developer resources.'
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Noaa Gov Rate Limits
+  name: NOAA — National Oceanic and Atmospheric Administration Rate Limits
   slug: noaa-gov-rate-limits
 rules:
 - authorship: generated
@@ -455,28 +733,39 @@ rules:
   slug: noaa-gov-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 40.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.12
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 61.8
     catalog_earned_first_party: 0.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 23.5
-    contract_quality: 60.8
+    contract_quality: 69.6
     developer_ergonomics: 38.1
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 40.9
+  previous_composite: 41.1
   provenance:
     agentic_access: derived
     contracts:
@@ -489,9 +778,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -500,11 +789,11 @@ score:
 screenshot: https://apis.io/screenshots/noaa-gov/noaa-gov-2026-08-17T124233.png
 security:
 - kind: authentication
-  name: Noaa Gov Authentication
+  name: NOAA — National Oceanic and Atmospheric Administration Authentication
   slug: noaa-gov-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Noaa Gov Domain Security
+  name: NOAA — National Oceanic and Atmospheric Administration Domain Security
   slug: noaa-gov-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: noaa-gov

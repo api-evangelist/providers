@@ -1,50 +1,110 @@
 ---
 access_model:
-  confidence: low
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: derived
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
-    idempotency: false
+    idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.8
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 9
+  human_in_the_loop: 1
+  name: VelocityCard Agentic Access
+  operation_count: 19
+  slug: velocitycard-agentic-access
+  summary_line: 19 operations · 9 acting · 1 human-in-the-loop
 api_count: 1
 apis:
-- description: The Cards API from VelocityCard Card Issuing — 4 operation(s) for cards.
-  name: VelocityCard Card Issuing Cards API
+- description: The Accounts API from VelocityCard — 1 operation(s) for accounts.
+  name: VelocityCard Accounts API
+  slug: velocitycard-accounts-api
+- baseURL: https://api.velocitycard.io
+  baseurl_source: declared
+  description: The API Endpoints API from VelocityCard — 8 operation(s) for api endpoints.
+  name: VelocityCard API Endpoints API
+  slug: velocitycard-api-endpoints-api
+- description: The Card API from VelocityCard — 5 operation(s) for card.
+  name: VelocityCard Card API
+  slug: velocitycard-card-api
+- description: The Cards API from VelocityCard — 5 operation(s) for cards.
+  name: VelocityCard Cards API
   slug: velocitycard-cards-api
-artifact_total: 7
+artifact_total: 19
 common:
+- group: agent
+  href: https://artifacts.apis.io/velocitycard/agentic-access/velocitycard-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/velocitycard-agentic-access.yml
+- group: agent
+  href: https://artifacts.apis.io/velocitycard/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/velocitycard/conventions/velocitycard-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/velocitycard-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/velocitycard/conventions/velocitycard-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/velocitycard-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/velocitycard/sandbox/velocitycard-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/velocitycard-sandbox.yml
+- group: auth
+  href: https://artifacts.apis.io/velocitycard/authentication/velocitycard-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/velocitycard-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/velocitycard/errors/velocitycard-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/velocitycard-problem-types.yml
 - group: commercial
   href: https://artifacts.apis.io/velocitycard/plans/velocitycard-plans-pricing.yml
   title: ''
@@ -115,6 +175,14 @@ common:
   title: ''
   type: DomainSecurity
   url: security/velocitycard-domain-security.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.velocitycard.io/card-issuing-pricing
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.velocitycard.io/card-issuing-api
 - group: company
   title: ''
   type: Website
@@ -123,19 +191,52 @@ common:
   title: ''
   type: Documentation
   url: https://www.velocitycard.io/card-issuing-api
-coverage:
-  detail: the company publishes developer documentation but serves no machine-readable contract from it
-  evidence:
-  - status: 200
-    url: https://www.velocitycard.io
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: commercial
+  href: https://artifacts.apis.io/velocitycard/terms/velocitycard-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/velocitycard-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/velocitycard/privacy/velocitycard-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/velocitycard-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/velocitycard/eligibility/velocitycard-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/velocitycard-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/velocitycard/ai-preferences/velocitycard-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/velocitycard-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/velocitycard/data-license/velocitycard-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/velocitycard-data-license.yml
 created: '2026-10-11'
 description: VelocityCard provides a card issuing platform and banking-as-a-service (BaaS) solutions for businesses, fintechs, and banks. It enables issuance of virtual and physical cards, spend controls, and real‑time transaction monitoring. The service emphasizes low cost, rapid program launch, and no asset minimums, targeting commercial card programs and digital payment infrastructure.
 image: https://www.velocitycard.io/og/homepage.jpg
 json_schemas:
+- name: PostCardIssueRequest
+  property_count: 3
+  slug: velocitycard-post-card-issue-request
+- name: PostCardTransferRequest
+  property_count: 3
+  slug: velocitycard-post-card-transfer-request
+- name: PostCardTransferResponse
+  property_count: 4
+  slug: velocitycard-post-card-transfer-response
+- name: PostV1AccountsRequest
+  property_count: 6
+  slug: velocitycard-post-v1-accounts-request
+- name: PostV1AccountsResponse
+  property_count: 5
+  slug: velocitycard-post-v1-accounts-response
 - name: PostV1CardsIssueRequest
-  property_count: 8
+  property_count: 6
   slug: velocitycard-post-v1-cards-issue-request
 - name: PostV1CardsIssueResponse
   property_count: 3
@@ -146,80 +247,111 @@ jsonld:
   property_count: 11
   slug: velocitycard-context
 layout: provider
-modified: '2026-10-11'
-name: VelocityCard Card Issuing
+modified: '2026-11-19'
+name: VelocityCard
 nav: Providers
 network: true
-overview: 'VelocityCard Card Issuing is listed with 1 API on the [APIs.io](https://apis.io/) network: Cards API. Tagged areas include Card Issuing, Banking as a Service, Embedded Finance, Commercial Cards, and Payments.
+overview: 'VelocityCard publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Accounts API, API Endpoints API, Card API, and 1 more. Tagged areas include Card Issuing, Banking as a Service, Embedded Finance, Commercial Cards, and Payments.
 
 
-  The VelocityCard Card Issuing catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The VelocityCard catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  VelocityCard Card Issuing''s developer surface includes signup flow, engineering blog, documentation, and 14 more developer resources.'
+  VelocityCard''s developer surface includes sandbox, authentication, signup flow, engineering blog, pricing, API reference, documentation, and 24 more developer resources.'
 plans:
-- name: Velocitycard Plans Pricing
+- name: VelocityCard Plans Pricing
   plan_count: 3
   slug: velocitycard-plans-pricing
-random_paper: 17
+random_paper: 15
+rate_limits:
+- limit_count: 0
+  name: VelocityCard Rate Limits
+  slug: velocitycard-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 50
+  effective_rule_count: 77
   extends:
   - spectral:oas
-  name: VelocityCard Card Issuing API Rules
-  rule_count: 9
+  name: VelocityCard API Rules
+  rule_count: 36
   severity_counts:
-    error: 7
+    error: 34
     hint: 0
     info: 1
     warn: 1
   slug: velocitycard-rules
 score:
-  band: emerging
-  composite: 23.7
+  band: thin
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.59
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 32
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.6
   facets:
-    access_clarity: 48.7
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 20.9
-    developer_ergonomics: 6.0
-    discoverability: 65.2
+    contract_quality: 24.5
+    developer_ergonomics: 39.9
+    discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 28.9
+  previous_composite: 37.0
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
-      callable: 0.0
-      derived: 2
-      marker_coverage: 100.0
-      total: 2
+      callable: 20.0
+      derived: 4
+      marker_coverage: 80.0
+      total: 5
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/velocitycard/velocitycard-2026-11-03T145646.png
 security:
+- kind: authentication
+  name: VelocityCard Authentication
+  slug: velocitycard-authentication
+  summary_line: 1 scheme
 - kind: domain-security
-  name: Velocitycard Domain Security
+  name: VelocityCard Domain Security
   slug: velocitycard-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: velocitycard-load-and-transfer-funds
+  slug: velocitycard-load-and-transfer-funds
 slug: velocitycard
 tags:
 - Card Issuing

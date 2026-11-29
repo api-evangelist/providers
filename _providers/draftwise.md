@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -100,6 +104,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/draftwise-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/draftwise/terms/draftwise-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/draftwise-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/draftwise/privacy/draftwise-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/draftwise-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/draftwise/compliance/draftwise-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/draftwise-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/draftwise/eligibility/draftwise-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/draftwise-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/draftwise/ai-preferences/draftwise-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/draftwise-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/draftwise/data-license/draftwise-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/draftwise-data-license.yml
 created: '2026-07-17'
 description: DraftWise is an AI-powered contract drafting, review, and negotiation platform for legal teams that grounds generative drafting in a firm's own precedent, deal history, clauses, playbooks, and guidance. It works primarily as a Microsoft Word add-in and connects to document management systems including iManage and NetDocuments, plus market intelligence from EDGAR filings. Products include Deal Table contract intelligence, Playbook Studio, a Knowledge Console, and an enterprise Deal Context API that surfaces transactional deal history and precedent to agents and applications. DraftWise serves Big Law, mid-market firms, and in-house teams across ad tech, defense, investment funds, life sciences, real estate, and SaaS. The company is SOC 2 Type II and ISO 27001 certified, GDPR compliant, and holds UK Cyber Essentials Plus. Backed by Index Ventures.
 image: https://cdn.prod.website-files.com/6882856daf9021fbbe98f174/6882beae3bbbd115a0c29b3a_dw_logo-nav.svg
@@ -111,17 +145,28 @@ network: true
 overview: 'DraftWise is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Business Applications, Legal, Legal Tech, and Contract Management.
 
 
-  DraftWise''s developer surface includes documentation, engineering blog, support, pricing, signup flow, and 9 more developer resources.'
+  DraftWise''s developer surface includes documentation, engineering blog, support, pricing, signup flow, and 15 more developer resources.'
 plans:
-- name: Draftwise Plans Pricing
+- name: DraftWise Plans Pricing
   plan_count: 0
   slug: draftwise-plans-pricing
-random_paper: 9
+random_paper: 7
 score:
   band: emerging
-  composite: 23.8
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 25.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.5
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -129,13 +174,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
-    discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 23.8
+    discoverability: 55.4
+    operational_transparency: 4.8
+  previous_composite: 25.5
   provenance:
     conformance: first-party
   regulatory:
@@ -147,9 +192,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -158,11 +203,11 @@ score:
 screenshot: https://apis.io/screenshots/draftwise/draftwise-2026-07-25T212340.png
 security:
 - kind: domain-security
-  name: Draftwise Domain Security
+  name: DraftWise Domain Security
   slug: draftwise-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Draftwise Trust Center
+  name: DraftWise Trust Center
   slug: draftwise-trust-center
   summary_line: SOC 2 Type II, ISO 27001, GDPR, Cyber Essentials Plus
 slug: draftwise

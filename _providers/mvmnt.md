@@ -18,6 +18,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,24 +27,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-06'
+  score: 39.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.mvmnt.io/v1
@@ -419,12 +424,32 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/mvmnt/terms/mvmnt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mvmnt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mvmnt/privacy/mvmnt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mvmnt-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mvmnt/eligibility/mvmnt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mvmnt-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mvmnt/data-license/mvmnt-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mvmnt-data-license.yml
 created: '2026-07-17'
 description: 'MVMNT is a freight-brokerage transportation management system (TMS) for midmarket and small freight brokers and shippers. Its REST API (OpenAPI 3.1) and real-time webhooks let teams automate freight workflows end to end: managing customers, carriers, companies, loads, shipments, and quotes, and running accounts-receivable/accounts-payable finance (invoices, bills, payments, credit memos) so the MVMNT TMS stays in sync with internal systems. The API uses OAuth 2.0 client-credentials auth, cursor pagination, PATCH partial updates, soft deletes, and a webhook event catalog covering entity, shipment, and financial events.'
 finops:
 - has_sources: true
   method: derived
-  name: Mvmnt Finops
+  name: MVMNT Finops
   primary_unit: user/month, billed annually
   service_category: ''
   slug: mvmnt-finops
@@ -435,24 +460,24 @@ modified: '2026-07-20'
 name: MVMNT
 nav: Providers
 network: true
-overview: 'MVMNT publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bill Payments API, Bills API, Carrier Contacts API, and 25 more. Tagged areas include Freight, Logistics, Transportation Management System, Supply Chain, and Shipping.
+overview: 'MVMNT publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Bill Payments API, Bills API, Carrier Contacts API, and 25 more. Tagged areas include Freight, Logistics, Transportation Management System, Supply Chain, and Shipping.
 
 
   The MVMNT catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  MVMNT''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  MVMNT''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
-- name: Mvmnt Plans Pricing
+- name: MVMNT Plans Pricing
   plan_count: 6
   slug: mvmnt-plans-pricing
-- name: Mvmnt Price Estimates
+- name: MVMNT Price Estimates
   plan_count: 0
   slug: mvmnt-price-estimates
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Mvmnt Rate Limits
+  name: MVMNT Rate Limits
   slug: mvmnt-rate-limits
 rules:
 - authorship: generated
@@ -468,29 +493,46 @@ rules:
     warn: 8
   slug: mvmnt-rules
 scopes:
-- name: Mvmnt Scopes
+- name: MVMNT Scopes
   scope_count: 1
   slug: mvmnt-scopes
   summary_line: 1 scope
 score:
   band: strong
-  composite: 64.7
+  composite: 64.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 61.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.31
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 70.5
+    contract_quality: 74.2
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 63.3
+    operational_transparency: 40.5
+  previous_composite: 64.3
   provenance:
     conformance: derived
     contracts:
@@ -505,9 +547,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -515,11 +557,11 @@ score:
 screenshot: https://apis.io/screenshots/mvmnt/mvmnt-2026-08-07T184459.png
 security:
 - kind: authentication
-  name: Mvmnt Authentication
+  name: MVMNT Authentication
   slug: mvmnt-authentication
   summary_line: oauth2/http · 1 scheme
 - kind: domain-security
-  name: Mvmnt Domain Security
+  name: MVMNT Domain Security
   slug: mvmnt-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

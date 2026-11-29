@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST JSON API for the Toshl personal finance platform. Manage accounts, entries (expenses and incomes with repeats per RFC 5545, transactions, images, locations), budgets, categories, tags, currencies
@@ -163,6 +167,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/toshl-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/toshl/terms/toshl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/toshl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/toshl/privacy/toshl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/toshl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/toshl/eligibility/toshl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/toshl-eligibility.yml
 created: '2026-07-17'
 description: Toshl Finance is a personal finance and budgeting platform (a 500 Global portfolio company, founded in Slovenia) that helps people track expenses, organize bills, and budget across mobile and web apps, with bank account connections or manual entry. Its Toshl API at api.toshl.com exposes the user's complete personal-finance graph - accounts, entries (expenses and incomes), budgets, categories, tags, locations, images, currencies, exports, planning, and bank institutions/connections/imports - as a REST JSON API with OAuth 2.0 (per-resource read/read-write scopes) or long-lived personal tokens.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/toshl.png
@@ -174,8 +193,8 @@ network: true
 overview: 'Toshl is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Personal Finance, Budgeting, Expense Tracking, Fintech, and Banking.
 
 
-  Toshl''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 19 more developer resources.'
-random_paper: 2
+  Toshl''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 22 more developer resources.'
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Toshl Rate Limits
@@ -187,9 +206,20 @@ scopes:
   summary_line: 16 scopes · authorizationCode/implicit
 score:
   band: thin
-  composite: 33.9
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    base: 32.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.44
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -197,13 +227,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 33.9
+    operational_transparency: 33.3
+  previous_composite: 33.4
   provenance:
     conformance: derived
   regulatory:
@@ -211,9 +241,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 33.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,32 +24,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: false
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 81
-  human_in_the_loop: 3
+- acting_count: 92
+  human_in_the_loop: 4
   name: Amazon Storage Gateway Agentic Access
-  operation_count: 95
+  operation_count: 109
   slug: amazon-storage-gateway-agentic-access
-  summary_line: 95 operations · 81 acting · 3 human-in-the-loop
-api_count: 2
+  summary_line: 109 operations · 92 acting · 4 human-in-the-loop
+api_count: 4
 apis:
 - baseURL: https://storagegateway.amazonaws.com
   baseurl_source: declared
@@ -71,7 +75,7 @@ apis:
   description: The Storage Gateway Operations API from Amazon Storage Gateway — 1 operation(s) for storage gateway operations.
   name: Amazon Storage Gateway Storage Gateway Operations API
   slug: amazon-storage-gateway-operations-api
-artifact_total: 870
+artifact_total: 882
 collections:
 - collection_type: postman
   name: Amazon Storage Gateway REST Amazon Storage Gateway REST API API
@@ -647,6 +651,122 @@ collections:
   name: 'Amazon Storage Gateway REST Amazon Storage Gateway REST API #X Amz Target=StorageGateway 20130630.UpdateVTLDeviceType API'
   slug: open-amazon-storage-gateway-x-amz-target-storagegateway-20130630-updatevtldevicetype-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-storage-gateway/rules/amazon-storage-gateway-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-storage-gateway-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-storage-gateway/rules/amazon-storage-gateway-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-storage-gateway-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-storage-gateway/rules/amazon-storage-gateway-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-storage-gateway-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-storage-gateway/json-ld/amazon-storage-gateway-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-storage-gateway-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-storage-gateway/vocabulary/amazon-storage-gateway-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-storage-gateway-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-storage-gateway/data-model/amazon-storage-gateway-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-storage-gateway-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-storage-gateway/cli/amazon-storage-gateway-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-storage-gateway-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-storage-gateway/conventions/amazon-storage-gateway-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-storage-gateway-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-storage-gateway/conventions/amazon-storage-gateway-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-storage-gateway-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-storage-gateway/lifecycle/amazon-storage-gateway-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-storage-gateway-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-storage-gateway/errors/amazon-storage-gateway-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-storage-gateway-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-storage-gateway/errors/amazon-storage-gateway-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-storage-gateway-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-storage-gateway/conformance/amazon-storage-gateway-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-storage-gateway-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-storage-gateway/llms/amazon-storage-gateway-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-storage-gateway-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-storage-gateway/well-known/amazon-storage-gateway-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-storage-gateway-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-storage-gateway/well-known/amazon-storage-gateway-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-storage-gateway-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-storage-gateway/hosts/amazon-storage-gateway-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-storage-gateway-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-storage-gateway/vendors/amazon-storage-gateway-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-storage-gateway-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-storage-gateway/packages/amazon-storage-gateway-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-storage-gateway-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-storage-gateway/packages/amazon-storage-gateway-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-storage-gateway-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: operate
   href: https://artifacts.apis.io/amazon-storage-gateway/rate-limits/amazon-storage-gateway-rate-limits.yml
   title: ''
@@ -762,6 +882,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-storage-gateway-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-storage-gateway/terms/amazon-storage-gateway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-storage-gateway-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-storage-gateway/privacy/amazon-storage-gateway-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-storage-gateway-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-storage-gateway/compliance/amazon-storage-gateway-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-storage-gateway-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-storage-gateway/eligibility/amazon-storage-gateway-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-storage-gateway-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-storage-gateway/ai-preferences/amazon-storage-gateway-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-storage-gateway-ai-preferences.yml
 created: '2024-01-15'
 description: AWS Storage Gateway is a hybrid cloud storage service that provides on-premises access to virtually unlimited cloud storage. It seamlessly connects on-premises environments to AWS cloud storage, providing low-latency data access with local caching.
 examples:
@@ -1494,6 +1639,9 @@ json_schemas:
 - name: CancelArchivalOutput
   property_count: 1
   slug: amazon-storage-gateway-cancel-archival-output
+- name: CancelCacheReportInput
+  property_count: 1
+  slug: amazon-storage-gateway-cancel-cache-report-input
 - name: CancelRetrievalInput
   property_count: 2
   slug: amazon-storage-gateway-cancel-retrieval-input
@@ -1518,12 +1666,18 @@ json_schemas:
 - name: CreateNFSFileShareOutput
   property_count: 1
   slug: amazon-storage-gateway-create-nfs-file-share-output
+- name: CreateNFSFileShareInput
+  property_count: 22
+  slug: amazon-storage-gateway-create-nfsfile-share-input
 - name: CreateSMBFileShareInput
   property_count: 26
   slug: amazon-storage-gateway-create-smb-file-share-input
 - name: CreateSMBFileShareOutput
   property_count: 1
   slug: amazon-storage-gateway-create-smb-file-share-output
+- name: CreateSMBFileShareInput
+  property_count: 27
+  slug: amazon-storage-gateway-create-smbfile-share-input
 - name: CreateSnapshotFromVolumeRecoveryPointInput
   property_count: 3
   slug: amazon-storage-gateway-create-snapshot-from-volume-recovery-point-input
@@ -1572,6 +1726,9 @@ json_schemas:
 - name: DeleteBandwidthRateLimitOutput
   property_count: 1
   slug: amazon-storage-gateway-delete-bandwidth-rate-limit-output
+- name: DeleteCacheReportInput
+  property_count: 1
+  slug: amazon-storage-gateway-delete-cache-report-input
 - name: DeleteChapCredentialsInput
   property_count: 2
   slug: amazon-storage-gateway-delete-chap-credentials-input
@@ -1644,6 +1801,9 @@ json_schemas:
 - name: DescribeCacheOutput
   property_count: 7
   slug: amazon-storage-gateway-describe-cache-output
+- name: DescribeCacheReportInput
+  property_count: 1
+  slug: amazon-storage-gateway-describe-cache-report-input
 - name: DescribeCachediSCSIVolumesInput
   property_count: 1
   slug: amazon-storage-gateway-describe-cachedi-scsi-volumes-input
@@ -1767,6 +1927,9 @@ json_schemas:
 - name: EndpointNetworkConfiguration
   property_count: 1
   slug: amazon-storage-gateway-endpoint-network-configuration
+- name: EvictFilesFailingUploadInput
+  property_count: 2
+  slug: amazon-storage-gateway-evict-files-failing-upload-input
 - name: FileShareInfo
   property_count: 5
   slug: amazon-storage-gateway-file-share-info
@@ -1803,6 +1966,12 @@ json_schemas:
 - name: ListAutomaticTapeCreationPoliciesOutput
   property_count: 1
   slug: amazon-storage-gateway-list-automatic-tape-creation-policies-output
+- name: ListCacheReportsInput
+  property_count: 1
+  slug: amazon-storage-gateway-list-cache-reports-input
+- name: ListCacheReportsOutput
+  property_count: 2
+  slug: amazon-storage-gateway-list-cache-reports-output
 - name: ListFileSharesInput
   property_count: 3
   slug: amazon-storage-gateway-list-file-shares-input
@@ -1956,6 +2125,9 @@ json_schemas:
 - name: StartAvailabilityMonitorTestOutput
   property_count: 1
   slug: amazon-storage-gateway-start-availability-monitor-test-output
+- name: StartCacheReportInput
+  property_count: 9
+  slug: amazon-storage-gateway-start-cache-report-input
 - name: StartGatewayInput
   property_count: 1
   slug: amazon-storage-gateway-start-gateway-input
@@ -2037,6 +2209,9 @@ json_schemas:
 - name: UpdateNFSFileShareOutput
   property_count: 1
   slug: amazon-storage-gateway-update-nfs-file-share-output
+- name: UpdateNFSFileShareInput
+  property_count: 16
+  slug: amazon-storage-gateway-update-nfsfile-share-input
 - name: UpdateSMBFileShareInput
   property_count: 19
   slug: amazon-storage-gateway-update-smb-file-share-input
@@ -2061,6 +2236,9 @@ json_schemas:
 - name: UpdateSMBSecurityStrategyOutput
   property_count: 1
   slug: amazon-storage-gateway-update-smb-security-strategy-output
+- name: UpdateSMBFileShareInput
+  property_count: 20
+  slug: amazon-storage-gateway-update-smbfile-share-input
 - name: UpdateSnapshotScheduleInput
   property_count: 5
   slug: amazon-storage-gateway-update-snapshot-schedule-input
@@ -2762,18 +2940,18 @@ modified: '2026-09-16'
 name: Amazon Storage Gateway
 nav: Providers
 network: true
-overview: 'Amazon Storage Gateway publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amazon Storage Gateway REST API, AWS Storage Gateway API, Storage Gateway Cache Report API, and 1 more. Tagged areas include Amazon Web Services, Backup, File Storage, Gateways, and Hybrid Cloud.
+overview: 'Amazon Storage Gateway is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Amazon Storage Gateway REST API, AWS Storage Gateway API, Storage Gateway Cache Report API, and 1 more. Tagged areas include Amazon Web Services, Backup, File Storage, Gateways, and Hybrid Cloud.
 
 
-  The Amazon Storage Gateway catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Storage Gateway catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Storage Gateway''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 19 more developer resources.'
+  Amazon Storage Gateway''s developer surface includes CLI, getting-started guide, pricing, authentication, developer portal, documentation, support, and 48 more developer resources.'
 plans:
 - name: Amazon Storage Gateway Plans Pricing
   plan_count: 2
   slug: amazon-storage-gateway-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Amazon Storage Gateway Rate Limits
@@ -2791,6 +2969,18 @@ rules:
     warn: 4
   slug: amazon-storage-gateway-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon Storage Gateway API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-storage-gateway-rules
+- authorship: generated
   effective_rule_count: 65
   extends:
   - spectral:oas
@@ -2803,44 +2993,63 @@ rules:
     warn: 13
   slug: amazon-storage-gateway-spectral-rules
 score:
-  band: strong
-  composite: 60.4
+  band: exemplar
+  composite: 72.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.44
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 71.0
+    artifact_dirs: 45
+    catalog_earned: 83.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.0
+    catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 75.0
-    contract_governance: 27.3
-    contract_quality: 64.0
-    developer_ergonomics: 58.3
-    discoverability: 73.2
-    operational_transparency: 36.8
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 80.6
+    developer_ergonomics: 72.6
+    discoverability: 91.1
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 60.3
+  previous_composite: 72.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 4
+      marker_coverage: 66.7
+      total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

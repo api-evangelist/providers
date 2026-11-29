@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.7
-  scored_at: '2026-11-06'
+  score: 47.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Defillama Agentic Access
+  name: DefiLlama Agentic Access
   operation_count: 31
   slug: defillama-agentic-access
   summary_line: 31 operations
@@ -62,31 +66,138 @@ apis:
   baseurl_source: declared
   description: The Coins API from DefiLlama — 7 operation(s) for coins.
   name: DefiLlama Coins API
+  phrasing_intents:
+  - id: getCurrentPrices
+    intent: Get current token prices by contract
+    question: What is the current price of a token by its contract address?
+  - id: getHistoricalPrices
+    intent: Get token prices at a past timestamp
+    question: What was the price of a token at a specific past moment?
+  - id: batchHistoricalPrices
+    intent: Batch historical token prices
+    question: Can I fetch historical prices for many coins across timestamps in one call?
+  - id: getCoinChart
+    intent: Get a token price chart over time
+    question: Can I see a price chart for a token over time?
+  - id: getPercentageChange
+    intent: Get price percent change for coins
+    question: What is the percent change in price for a token?
+  - id: getFirstPrices
+    intent: Get the first recorded price for coins
+    question: What was the very first price recorded for a token?
+  - id: getBlock
+    intent: Find the block closest to a timestamp
+    question: Which block on a chain was closest to a given timestamp?
+  phrasing_ops: 7
   slug: defillama-coins-api
 - baseURL: https://api.llama.fi
   baseurl_source: declared
   description: The Fees API from DefiLlama — 3 operation(s) for fees.
   name: DefiLlama Fees API
+  phrasing_intents:
+  - id: feesOverview
+    intent: Get protocol fees and revenue overview
+    question: Which DeFi protocols generate the most fees and revenue?
+  - id: feesOverviewByChain
+    intent: Get fees and revenue by chain
+    question: How much has each chain earned in fees?
+  - id: feesSummaryProtocol
+    intent: Get a protocol's fee history
+    question: How have a protocol's fees changed over time?
+  phrasing_ops: 3
   slug: defillama-fees-api
 - baseURL: https://api.llama.fi
   baseurl_source: declared
   description: The Stablecoins API from DefiLlama — 6 operation(s) for stablecoins.
   name: DefiLlama Stablecoins API
+  phrasing_intents:
+  - id: listStablecoins
+    intent: List stablecoins by circulation
+    question: Which stablecoins have the most circulating supply?
+  - id: getStablecoinChartsAll
+    intent: Show all stablecoin market cap history
+    question: How has the total market cap of stablecoins changed over time?
+  - id: getStablecoinChartsByChain
+    intent: Show a chain's stablecoin market cap history
+    question: What is the stablecoin market cap on a single chain?
+  - id: getStablecoinAsset
+    intent: Get historical data for a stablecoin
+    question: What has been the price and supply history of a specific stablecoin?
+  - id: getStablecoinChains
+    intent: Show stablecoin market cap by chain
+    question: Which chains hold the most stablecoin supply?
+  - id: getStablecoinPrices
+    intent: Get historical stablecoin prices
+    question: What has been the price history of stablecoins?
+  phrasing_ops: 6
   slug: defillama-stablecoins-api
 - baseURL: https://api.llama.fi
   baseurl_source: declared
+  conformant_ops: 0
   description: The TVL API from DefiLlama — 6 operation(s) for tvl.
   name: DefiLlama TVL API
+  phrasing_intents:
+  - id: listProtocols
+    intent: List DeFi protocols by TVL
+    question: Which DeFi protocols have the highest TVL?
+  - id: getProtocol
+    intent: Get a protocol's historical TVL
+    question: How has a protocol's TVL changed over time?
+  - id: getProtocolTvl
+    intent: Get a protocol's current TVL
+    question: What is a protocol's TVL right now?
+  - id: getHistoricalChainTvl
+    intent: Get historical TVL across all chains
+    question: How has total TVL across all chains moved over time?
+  - id: getHistoricalChainTvlByChain
+    intent: Get a chain's historical TVL
+    question: How has the total value locked on a single chain changed over time?
+  - id: listChains
+    intent: List chains by current TVL
+    question: Which chains have the most TVL right now?
+  phrasing_ops: 6
   slug: defillama-tvl-api
 - baseURL: https://api.llama.fi
   baseurl_source: declared
+  conformant_ops: 0
   description: The Volumes API from DefiLlama — 7 operation(s) for volumes.
   name: DefiLlama Volumes API
+  phrasing_intents:
+  - id: overviewDexs
+    intent: Get daily DEX volume summaries
+    question: Which DEXs have the highest daily volume?
+  - id: overviewDexsByChain
+    intent: Get DEX volume summaries for one chain
+    question: What is the daily DEX volume on Ethereum?
+  - id: summaryDexsProtocol
+    intent: Get DEX volume for a protocol
+    question: How much volume has a DEX protocol seen?
+  - id: overviewOptions
+    intent: List options DEX volume overview
+    question: How is options volume distributed across DEXs?
+  - id: overviewOptionsByChain
+    intent: List options DEX volume by chain
+    question: Which options DEXs lead on Ethereum?
+  - id: summaryOptionsProtocol
+    intent: Get options DEX volume for a protocol
+    question: How has one options protocol performed?
+  - id: openInterestOverview
+    intent: Get open interest exchanges overview
+    question: Which exchanges hold the most open interest?
+  phrasing_ops: 7
   slug: defillama-volumes-api
 - baseURL: https://api.llama.fi
   baseurl_source: declared
   description: The Yields API from DefiLlama — 2 operation(s) for yields.
   name: DefiLlama Yields API
+  phrasing_intents:
+  - id: listPools
+    intent: List yield pools with APY and TVL
+    question: Which DeFi yield pools offer the highest APY?
+  - id: getPoolChart
+    intent: Get a pool's APY and TVL history
+    question: How has a pool's APY changed over time?
+  phrasing_ops: 2
   slug: defillama-yields-api
 artifact_total: 23
 collections:
@@ -112,6 +223,11 @@ collections:
   name: DefiLlama Public API
   slug: open-defillama
 common:
+- group: other
+  href: https://artifacts.apis.io/defillama/capabilities/defillama-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/defillama-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -175,7 +291,7 @@ description: DefiLlama is the largest open-source DeFi TVL and yield aggregator.
 finops:
 - has_sources: true
   method: generated
-  name: Defillama Finops
+  name: DefiLlama Finops
   primary_unit: ''
   service_category: Crypto Analytics
   slug: defillama-finops
@@ -190,21 +306,21 @@ modified: '2026-10-06'
 name: DefiLlama
 nav: Providers
 network: true
-overview: 'DefiLlama publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Coins API, Fees API, Stablecoins API, and 5 more. Tagged areas include Web3, DeFi, TVL, Cryptocurrency, and Stablecoins.
+overview: 'DefiLlama publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Coins API, Fees API, Stablecoins API, and 5 more. Tagged areas include Web3, DeFi, TVL, Cryptocurrency, and Stablecoins.
 
 
   The DefiLlama catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DefiLlama''s developer surface includes engineering blog, authentication, developer portal, documentation, pricing, GitHub presence, and 7 more developer resources.'
+  DefiLlama''s developer surface includes engineering blog, authentication, developer portal, documentation, pricing, GitHub presence, and 8 more developer resources.'
 plans:
-- name: Defillama Plans Pricing
+- name: DefiLlama Plans Pricing
   plan_count: 2
   slug: defillama-plans-pricing
-random_paper: 15
+random_paper: 17
 rate_limits:
 - limit_count: 2
-  name: Defillama Rate Limits
+  name: DefiLlama Rate Limits
   slug: defillama-rate-limits
 rules:
 - authorship: generated
@@ -222,22 +338,33 @@ rules:
 score:
   band: thin
   composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 32.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.69
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 46.3
+    contract_quality: 52.6
     developer_ergonomics: 33.3
     discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 29.6
+    operational_transparency: 9.5
+  previous_composite: 30.7
   provenance:
     agentic_access: derived
     contracts:
@@ -251,9 +378,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -262,11 +389,11 @@ score:
 screenshot: https://apis.io/screenshots/defillama/defillama-2026-06-20T175849.png
 security:
 - kind: authentication
-  name: Defillama Authentication
+  name: DefiLlama Authentication
   slug: defillama-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Defillama Domain Security
+  name: DefiLlama Domain Security
   slug: defillama-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: defillama

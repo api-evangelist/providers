@@ -12,38 +12,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-06'
+  score: 52.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 2
-  name: Boardwalkai Com Agentic Access
+  name: Boardwalk Agentic Access
   operation_count: 110
   slug: boardwalkai-com-agentic-access
   summary_line: 110 operations · 32 acting · 2 human-in-the-loop
@@ -104,8 +107,13 @@ apis:
   description: Value catalogues. `statuses` and `decision-bodies` are filter vocabularies used by search; `owner-types` is a labelling vocabulary only; its filter was withdrawn.
   name: Boardwalk Reference API
   slug: boardwalkai-com-reference-api
-artifact_total: 24
+artifact_total: 36
 common:
+- group: other
+  href: https://artifacts.apis.io/boardwalkai-com/capabilities/boardwalkai-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/boardwalkai-com-capability-edges.yml
 - group: docs
   title: ''
   type: APIReference
@@ -259,8 +267,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://boardwalkai.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/boardwalkai-com/terms/boardwalkai-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boardwalkai-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boardwalkai-com/privacy/boardwalkai-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boardwalkai-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/boardwalkai-com/eligibility/boardwalkai-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/boardwalkai-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/boardwalkai-com/ai-preferences/boardwalkai-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/boardwalkai-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/boardwalkai-com/data-license/boardwalkai-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/boardwalkai-com-data-license.yml
 created: '2026-11-02'
 description: Boardwalk helps contractors, developers, and lenders find planned residential, commercial, and industrial projects across thousands of U.S. cities and counties. It provides early‑stage project data to inform financing, construction, and investment decisions, offering a searchable map of upcoming real‑estate developments.
+finops:
+- has_sources: true
+  method: derived
+  name: Boardwalk Finops
+  primary_unit: ''
+  service_category: ''
+  slug: boardwalkai-com-finops
+  template: true
 image: https://boardwalkai.com/og/boardwalk-share-2026-10.jpg
 json_schemas:
 - name: AiSearchJobCancel
@@ -272,15 +313,48 @@ json_schemas:
 - name: AiSearchRequest
   property_count: 25
   slug: boardwalkai-com-ai-search-request
+- name: CityDetailResponse
+  property_count: 1
+  slug: boardwalkai-com-city-detail-response
+- name: CityListResponse
+  property_count: 1
+  slug: boardwalkai-com-city-list-response
+- name: ContactBillingReceipt
+  property_count: 12
+  slug: boardwalkai-com-contact-billing-receipt
+- name: CountyDetailResponse
+  property_count: 1
+  slug: boardwalkai-com-county-detail-response
+- name: CountyListResponse
+  property_count: 1
+  slug: boardwalkai-com-county-list-response
 - name: CreditBalanceResponse
   property_count: 2
   slug: boardwalkai-com-credit-balance-response
 - name: CsvExportJobAccepted
   property_count: 8
   slug: boardwalkai-com-csv-export-job-accepted
+- name: DocumentResponse
+  property_count: 2
+  slug: boardwalkai-com-document-response
+- name: EnrichmentAllowance
+  property_count: 4
+  slug: boardwalkai-com-enrichment-allowance
+- name: LabelListResponse
+  property_count: 1
+  slug: boardwalkai-com-label-list-response
 - name: ProjectCountResponse
   property_count: 3
   slug: boardwalkai-com-project-count-response
+- name: StateListResponse
+  property_count: 2
+  slug: boardwalkai-com-state-list-response
+- name: StateResponse
+  property_count: 2
+  slug: boardwalkai-com-state-response
+- name: TaxonomyTreeResponse
+  property_count: 1
+  slug: boardwalkai-com-taxonomy-tree-response
 jsonld:
 - class_count: 55
   name: Boardwalkai Com Context
@@ -291,18 +365,18 @@ modified: '2026-11-02'
 name: Boardwalk
 nav: Providers
 network: true
-overview: 'Boardwalk publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Alerts API, Analytics API, and 8 more. Tagged areas include Real Estate, Construction, Data Platform, Mapping, and Analytics.
+overview: 'Boardwalk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account API, Alerts API, Analytics API, and 8 more. Tagged areas include Real Estate, Construction, Data Platform, Mapping, and Analytics.
 
 
   The Boardwalk catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Boardwalk''s developer surface includes API reference, changelog, authentication, signup flow, documentation, getting-started guide, support, and 26 more developer resources.'
+  Boardwalk''s developer surface includes API reference, changelog, authentication, signup flow, documentation, getting-started guide, support, and 32 more developer resources.'
 plans:
-- name: Boardwalkai Com Plans Pricing
+- name: Boardwalk Plans Pricing
   plan_count: 3
   slug: boardwalkai-com-plans-pricing
-random_paper: 5
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -317,22 +391,47 @@ rules:
     warn: 11
   slug: boardwalkai-com-rules
 score:
-  band: developing
-  composite: 46.6
+  band: strong
+  composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.75
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 35
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 62.0
-    developer_ergonomics: 33.3
-    discoverability: 66.1
-    operational_transparency: 21.1
+    contract_quality: 71.3
+    developer_ergonomics: 54.8
+    discoverability: 83.9
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -347,24 +446,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Boardwalkai Com Authentication
+  name: Boardwalk Authentication
   slug: boardwalkai-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Boardwalkai Com Domain Security
+  name: Boardwalk Domain Security
   slug: boardwalkai-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Boardwalkai Com Vulnerability Disclosure
+  name: Boardwalk Vulnerability Disclosure
   slug: boardwalkai-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: boardwalkai-com

@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Completedns Agentic Access
+  name: CompleteDNS Agentic Access
   operation_count: 2
   slug: completedns-agentic-access
   summary_line: 2 operations
@@ -56,8 +60,8 @@ apis:
   description: Nameserver and drop history for a domain
   name: CompleteDNS DNS History API
   slug: completedns-dns-history-api
-- baseURL: https://api.completedns.com/v2
-  baseurl_source: declared
+- baseURL: https://api.completedns.com/v1
+  baseurl_source: contract
   description: Nameserver history (legacy) for a domain
   name: CompleteDNS NS History API
   slug: completedns-ns-history-api
@@ -167,7 +171,7 @@ description: CompleteDNS is a DNS research platform that tracks nameserver modif
 finops:
 - has_sources: false
   method: generated
-  name: Completedns Finops
+  name: CompleteDNS Finops
   primary_unit: request
   service_category: API
   slug: completedns-finops
@@ -195,13 +199,13 @@ overview: 'CompleteDNS publishes 2 API contracts indexed on the [APIs.io](https:
 
   CompleteDNS''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, and 13 more developer resources.'
 plans:
-- name: Completedns Plans Pricing
+- name: CompleteDNS Plans Pricing
   plan_count: 3
   slug: completedns-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Completedns Rate Limits
+  name: CompleteDNS Rate Limits
   slug: completedns-rate-limits
 rules:
 - authorship: generated
@@ -229,7 +233,18 @@ rules:
   slug: completedns-rules
 score:
   band: thin
-  composite: 34.2
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 36.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.64
   coverage:
     artifact_dirs: 15
     catalog_earned: 52.5
@@ -239,13 +254,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 53.0
+    contract_quality: 62.4
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 34.2
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.6
   provenance:
     agentic_access: derived
     contracts:
@@ -258,9 +279,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -269,11 +290,11 @@ score:
 screenshot: https://apis.io/screenshots/completedns/completedns-2026-06-20T174832.png
 security:
 - kind: authentication
-  name: Completedns Authentication
+  name: CompleteDNS Authentication
   slug: completedns-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Completedns Domain Security
+  name: CompleteDNS Domain Security
   slug: completedns-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: completedns

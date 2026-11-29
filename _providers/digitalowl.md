@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -100,6 +104,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/digitalowl-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/digitalowl/terms/digitalowl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/digitalowl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/digitalowl/privacy/digitalowl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/digitalowl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/digitalowl/compliance/digitalowl-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/digitalowl-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/digitalowl/eligibility/digitalowl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/digitalowl-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/digitalowl/data-license/digitalowl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/digitalowl-data-license.yml
 created: '2026-07-17'
 description: DigitalOwl is an AI-powered platform that transforms unstructured medical records into structured, actionable data for the life insurance, property & casualty insurance, and legal industries. Its products (View, Triage, Connect, Chat, Workflows, and Case Notes) automate medical record review, summarization, triage, and data extraction to accelerate underwriting, claims processing, and legal demand-package analysis. The Connect Data API maps source documents, classifications, and medical mentions (conditions, procedures, medications) into structured layers for integration into existing carrier and law-firm systems. DigitalOwl operates on AWS and Google Cloud with SOC 2 (Type II), HIPAA, and GDPR compliance. It was surfaced as a portfolio company of Insight Partners and enriched into the API Evangelist network.
 image: https://cdn.prod.website-files.com/65dd6e276b50f5a766bd10d0/662e8db7163f23fdaf09c175_Home_DigitalOwl.png
@@ -111,39 +140,51 @@ network: true
 overview: 'DigitalOwl is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Insurance, Insurtech, and Medical Records.
 
 
-  DigitalOwl''s developer surface includes pricing, engineering blog, support, signup flow, and 10 more developer resources.'
+  DigitalOwl''s developer surface includes pricing, engineering blog, support, signup flow, and 15 more developer resources.'
 plans:
-- name: Digitalowl Plans Pricing
+- name: DigitalOwl Plans Pricing
   plan_count: 0
   slug: digitalowl-plans-pricing
-random_paper: 16
+random_paper: 6
 score:
   band: emerging
-  composite: 17.9
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.89
+      facet: regulatory
+      mean: 16.6
+      score: 10.7
+      weight: 0.15
+    base: 20.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.28
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 18.9
+  previous_composite: 19.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -152,11 +193,11 @@ score:
 screenshot: https://apis.io/screenshots/digitalowl/digitalowl-2026-07-25T212028.png
 security:
 - kind: domain-security
-  name: Digitalowl Domain Security
+  name: DigitalOwl Domain Security
   slug: digitalowl-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Digitalowl Trust Center
+  name: DigitalOwl Trust Center
   slug: digitalowl-trust-center
   summary_line: SOC 2, SOC 2 Type II, HIPAA, GDPR
 slug: digitalowl

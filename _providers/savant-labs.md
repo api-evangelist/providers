@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -108,6 +112,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/savant-labs-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/savant-labs/terms/savant-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/savant-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/savant-labs/privacy/savant-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/savant-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/savant-labs/compliance/savant-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/savant-labs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/savant-labs/eligibility/savant-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/savant-labs-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/savant-labs/data-license/savant-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/savant-labs-data-license.yml
 created: '2026-07-17'
 description: Savant Labs is an agentic AI platform for business analytics, finance, and data automation. It turns AI conversations into governed, audit-ready agents that automate regulated finance workflows such as month-end close, reconciliations, tax automation, and financial consolidation, with human review and audit-ready evidence. The no-code platform combines data preparation, blending, cleansing, automation, and a Vision Agent that extracts data from PDFs and images, connecting to ERPs (SAP, Oracle, NetSuite), data warehouses, BI tools, and spreadsheets through hundreds of pre-built connectors. Savant Labs is SOC 2 Type II certified with GDPR and HIPAA support, and is used by teams at Dell Technologies, ConocoPhillips, and Rover. It was surfaced as a portfolio company of Bloomberg Beta.
 image: https://savantlabs.io/wp-content/uploads/2025/10/home-banner-new.webp
@@ -123,13 +152,24 @@ network: true
 overview: 'Savant Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Automation, AI Agents, and Finance.
 
 
-  Savant Labs'' developer surface includes documentation, support, engineering blog, pricing, signup flow, changelog, and 10 more developer resources.'
-random_paper: 12
+  Savant Labs'' developer surface includes documentation, support, engineering blog, pricing, signup flow, changelog, and 15 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 25.4
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 24.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.65
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -137,13 +177,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 58.3
-    operational_transparency: 15.8
-  previous_composite: 25.4
+    operational_transparency: 14.3
+  previous_composite: 24.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -158,9 +198,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

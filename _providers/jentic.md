@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,18 +39,19 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.9
-  scored_at: '2026-11-06'
+  score: 45.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
-  human_in_the_loop: 0
+- acting_count: 97
+  human_in_the_loop: 7
   name: Jentic Agentic Access
-  operation_count: 4
+  operation_count: 180
   slug: jentic-agentic-access
-  summary_line: 4 operations · 3 acting
-api_count: 2
+  summary_line: 180 operations · 97 acting · 7 human-in-the-loop
+api_count: 1
 apis:
 - description: The Jentic Remote MCP Server is the hosted Model Context Protocol endpoint that exposes the Jentic catalog to MCP-capable clients (Claude Desktop, ChatGPT, Cursor, Windsurf, VS Code). It speaks the sa
   name: Jentic Remote MCP Server
@@ -64,16 +68,6 @@ apis:
 - description: Technical specification for evaluating how interpretable, operable, and trustworthy an API is for AI systems and autonomous agents. Defines the signals, dimensions, scoring model, and normalization ru
   name: Jentic API AI-Readiness Framework (JAIRF)
   slug: jairf
-- baseURL: https://api.jentic.com/api/v1
-  baseurl_source: declared
-  description: Registration and API key management for accessing the Jentic platform.
-  name: Jentic Authentication API
-  slug: jentic-authentication-api
-- baseURL: https://api.jentic.com/api/v1
-  baseurl_source: declared
-  description: Load execution details and execute API operations or Arazzo workflows with managed authentication and credential injection.
-  name: Jentic Execution API
-  slug: jentic-execution-api
 - baseURL: https://api.jentic.com/api/v1
   baseurl_source: declared
   description: Semantic search over the Jentic API and workflow catalog using natural language queries.
@@ -234,7 +228,7 @@ apis:
   description: 'Part of the **Admin / Audit** bounded context — the human roster of the organisation. One organisation, many users; admin surfaces here cover create / list / read / update / delete plus the AIP-style '
   name: Jentic Users API
   slug: jentic-users-api
-artifact_total: 68
+artifact_total: 66
 collections:
 - collection_type: postman
   name: Jentic Authentication API
@@ -410,6 +404,31 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/jentic/jentic-skills
+- group: commercial
+  href: https://artifacts.apis.io/jentic/terms/jentic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jentic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jentic/privacy/jentic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jentic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jentic/eligibility/jentic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jentic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jentic/ai-preferences/jentic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jentic-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jentic/data-license/jentic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jentic-data-license.yml
 created: '2026-01-02'
 description: Jentic is an AI infrastructure company building the agentic knowledge layer for APIs. Founded in late 2024 and backed by $4.5M in pre-seed funding, Jentic enables enterprises to confidently manage, scale, and govern AI agent initiatives in a unified platform built on open standards. The platform provides secure execution, managed authentication, unified permissions, and observability for AI agents accessing 1,500+ public APIs and 2,000+ agent-ready workflows. Jentic's bet is that AI agents need a standards-based control plane built on OpenAPI plus Arazzo workflows plus MCP, rather than ad-hoc tool wiring inside every agent framework. The platform ships the Jentic Public APIs catalog, the Arazzo Engine (workflow runner), the Standard Agent (a composable ReWOO-style reasoning agent), the Jentic Mini self-hosted execution layer, a hosted Remote MCP server at api.jentic.com/mcp, and the Jentic API AI-Readiness Framework (JAIRF) for scoring API readiness for agents.
 examples:
@@ -465,13 +484,13 @@ modified: '2026-05-19'
 name: Jentic
 nav: Providers
 network: true
-overview: 'Jentic publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Execution API, Search API, and 36 more. Tagged areas include AI Agents, Arazzo, OpenAPI, MCP, and Workflows.
+overview: 'Jentic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Search API, Access Requests API, Actors API, and 34 more. Tagged areas include AI Agents, Arazzo, OpenAPI, MCP, and Workflows.
 
 
   The Jentic catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Jentic''s developer surface includes authentication, engineering blog, documentation, pricing, signup flow, developer console, YouTube channel, and 28 more developer resources.'
+  Jentic''s developer surface includes authentication, engineering blog, documentation, pricing, signup flow, developer console, YouTube channel, and 33 more developer resources.'
 plans:
 - name: Jentic Plans Pricing
   plan_count: 3
@@ -507,30 +526,53 @@ rules:
   slug: jentic-rules
 score:
   band: strong
-  composite: 57.9
+  composite: 61.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.24
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 70.0
     catalog_earned_first_party: 12.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 27.3
-    contract_quality: 67.8
+    contract_quality: 79.4
     developer_ergonomics: 62.4
-    discoverability: 61.7
-    operational_transparency: 23.7
-  previous_composite: 57.5
+    discoverability: 68.3
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     contracts:
-      callable: 18.4
+      callable: 11.1
       derived: 0
       marker_coverage: 0.0
-      total: 38
+      total: 36
     mcp: first-party
   regulatory:
     applies: true
@@ -538,8 +580,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

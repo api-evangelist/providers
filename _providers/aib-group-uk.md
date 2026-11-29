@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Aib Group Uk Agentic Access
+  name: AIB Group (UK) Agentic Access
   operation_count: 12
   slug: aib-group-uk-agentic-access
   summary_line: 12 operations
@@ -219,6 +223,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/aib
+- group: commercial
+  href: https://artifacts.apis.io/aib-group-uk/terms/aib-group-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aib-group-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aib-group-uk/privacy/aib-group-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aib-group-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aib-group-uk/eligibility/aib-group-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aib-group-uk-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aib-group-uk/data-license/aib-group-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aib-group-uk-data-license.yml
 created: '2026-07-23'
 description: AIB Group (UK) p.l.c. is a UK bank incorporated in Northern Ireland (registered number NI018800, registered office 92 Ann Street, Belfast BT1 3HH), authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority. It trades as Allied Irish Bank (GB) and Allied Irish Bank (GB) Savings Direct, and is the UK banking subsidiary of the Irish AIB Group plc. As one of the CMA9 banks mandated under the UK Competition and Markets Authority's Open Banking order, it runs a public developer portal publishing UK Open Banking APIs conformant to the Open Banking Implementation Entity (OBIE) standards - a public, unauthenticated Open Data API (v2.2) exposing personal current account, business current account, and unsecured SME loan product reference data, alongside the FAPI-secured Read/Write family (Account and Transaction Information, Payment Initiation, Confirmation of Funds, and Variable Recurring Payments to OBIE
   v4.0) accessed under OAuth2/OIDC consent with PSD2 strong customer authentication, dynamic client registration, and a sandbox for onboarding and testing before production.
@@ -228,14 +252,14 @@ modified: '2026-07-23'
 name: AIB Group (UK)
 nav: Providers
 network: true
-overview: 'AIB Group (UK) publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including ATM API, BCA API, Branch API, and 12 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'AIB Group (UK) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including ATM API, BCA API, Branch API, and 12 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The AIB Group (UK) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AIB Group (UK)''s developer surface includes authentication, getting-started guide, signup flow, engineering blog, documentation, support, and 18 more developer resources.'
-random_paper: 19
+  AIB Group (UK)''s developer surface includes authentication, getting-started guide, signup flow, engineering blog, documentation, support, and 22 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -251,9 +275,20 @@ rules:
   slug: aib-group-uk-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 20.4
+      score: 29.1
+      weight: 0.15
+    base: 41.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.26
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -261,9 +296,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 35.5
+    contract_quality: 38.7
     developer_ergonomics: 58.9
     discoverability: 73.2
     operational_transparency: 0.0
@@ -275,7 +310,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 42.2
+  previous_composite: 43.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -294,9 +329,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -305,11 +340,11 @@ score:
 screenshot: https://apis.io/screenshots/aib-group-uk/aib-group-uk-2026-07-25T195342.png
 security:
 - kind: authentication
-  name: Aib Group Uk Authentication
+  name: AIB Group (UK) Authentication
   slug: aib-group-uk-authentication
   summary_line: oauth2/openIdConnect/mutualTLS · 4 schemes
 - kind: domain-security
-  name: Aib Group Uk Domain Security
+  name: AIB Group (UK) Domain Security
   slug: aib-group-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

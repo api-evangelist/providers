@@ -15,23 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -39,57 +41,66 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.8
-  scored_at: '2026-11-06'
+  score: 65.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
-  human_in_the_loop: 0
+- acting_count: 125
+  human_in_the_loop: 2
   name: Apify Agentic Access
-  operation_count: 13
+  operation_count: 226
   slug: apify-agentic-access
-  summary_line: 13 operations · 3 acting
+  summary_line: 226 operations · 125 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.apify.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Monitor and manage Actor run executions.
   name: Apify Actor Runs API
   slug: apify-actor-runs-api
 - baseURL: https://api.apify.com/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: Manage and run Apify Actors.
   name: Apify Actors API
   slug: apify-actors-api
 - baseURL: https://api.apify.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Manage structured data storage from Actor runs.
   name: Apify Datasets API
   slug: apify-datasets-api
 - baseURL: https://api.apify.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Manage persistent key-value storage.
   name: Apify Key-Value Stores API
   slug: apify-key-value-stores-api
 - baseURL: https://api.apify.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Manage URL queues for web crawling.
   name: Apify Request Queues API
   slug: apify-request-queues-api
 - baseURL: https://api.apify.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: User and account management.
   name: Apify Users API
   slug: apify-users-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The API endpoints described in this section enable you to manage, and delete Apify Actor builds. Note that if any returned build object contains usage in dollars, your effective unit pricing at the ti
   name: Apify Actor builds API
   slug: apify-actor-builds-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
-  description: The API endpoints described in this section enable you to create, manage, delete, and run Apify Actor tasks. For more information, see the [Actor tasks documentation](https://docs.apify.com/platform/a
+  conformant_ops: 4
+  description: 'The API endpoints described in this section enable you to create, manage, delete, and run Apify Actor tasks. For more information, see the Actor tasks documentation. :::note For all the API endpoints '
   name: Apify Actor tasks API
   slug: apify-actor-tasks-api
 - baseURL: https://api.apify.com
@@ -129,7 +140,7 @@ apis:
   slug: apify-default-request-queue-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
-  description: 'The API endpoint described in this section is a convenience endpoint that aborts the Actor''s last run. Same as of functionality described in: [Abort run](/api/v2/actor-run-abort-post)'
+  description: 'The API endpoint described in this section is a convenience endpoint that aborts the Actor''s last run. Same as of functionality described in: Abort run'
   name: Apify Last Actor run's abort API
   slug: apify-last-actor-run-s-abort-api
 - baseURL: https://api.apify.com
@@ -149,22 +160,22 @@ apis:
   slug: apify-last-actor-run-s-default-request-queue-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
-  description: 'The API endpoint described in this section is convenience endpoint that provides access to last Actor run''s log. Same as of functionality described in: [Logs](/api/v2/logs)'
+  description: 'The API endpoint described in this section is convenience endpoint that provides access to last Actor run''s log. Same as of functionality described in: Logs'
   name: Apify Last Actor run's log API
   slug: apify-last-actor-run-s-log-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
-  description: 'The API endpoint described in this section is a convenience endpoint that metamorphs the Actor''s last run into a run of another Actor. Same as of functionality described in: [Metamorph run](/api/v2/ac'
+  description: 'The API endpoint described in this section is a convenience endpoint that metamorphs the Actor''s last run into a run of another Actor. Same as of functionality described in: Metamorph run'
   name: Apify Last Actor run's metamorph API
   slug: apify-last-actor-run-s-metamorph-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
-  description: 'The API endpoint described in this section is a convenience endpoint that reboots the Actor''s last run. Same as of functionality described in: [Reboot run](/api/v2/actor-run-reboot-post)'
+  description: 'The API endpoint described in this section is a convenience endpoint that reboots the Actor''s last run. Same as of functionality described in: Reboot run'
   name: Apify Last Actor run's reboot API
   slug: apify-last-actor-run-s-reboot-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
-  description: 'The API endpoint described in this section is a convenience endpoint that aborts the Actor task''s last run. Same as of functionality described in: [Abort run](/api/v2/actor-run-abort-post)'
+  description: 'The API endpoint described in this section is a convenience endpoint that aborts the Actor task''s last run. Same as of functionality described in: Abort run'
   name: Apify Last Actor task run's abort API
   slug: apify-last-actor-task-run-s-abort-api
 - baseURL: https://api.apify.com
@@ -184,17 +195,17 @@ apis:
   slug: apify-last-actor-task-run-s-default-request-queue-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
-  description: 'The API endpoint described in this section is convenience endpoint that provides access to last Actor task run''s log. Same as of functionality described in: [Logs](/api/v2/logs)'
+  description: 'The API endpoint described in this section is convenience endpoint that provides access to last Actor task run''s log. Same as of functionality described in: Logs'
   name: Apify Last Actor task run's log API
   slug: apify-last-actor-task-run-s-log-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
-  description: 'The API endpoint described in this section is a convenience endpoint that metamorphs the Actor task''s last run into a run of another Actor. Same as of functionality described in: [Metamorph run](/api/'
+  description: 'The API endpoint described in this section is a convenience endpoint that metamorphs the Actor task''s last run into a run of another Actor. Same as of functionality described in: Metamorph run'
   name: Apify Last Actor task run's metamorph API
   slug: apify-last-actor-task-run-s-metamorph-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
-  description: 'The API endpoint described in this section is a convenience endpoint that reboots the Actor task''s last run. Same as of functionality described in: [Reboot run](/api/v2/actor-run-reboot-post)'
+  description: 'The API endpoint described in this section is a convenience endpoint that reboots the Actor task''s last run. Same as of functionality described in: Reboot run'
   name: Apify Last Actor task run's reboot API
   slug: apify-last-actor-task-run-s-reboot-api
 - baseURL: https://api.apify.com
@@ -204,21 +215,25 @@ apis:
   slug: apify-logs-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
+  conformant_ops: 1
   description: This section describes API endpoints for managing schedules. Schedules are used to automatically start your Actors at certain times. Each schedule can be associated with a number of Actors and Actor t
   name: Apify Schedules API
   slug: apify-schedules-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
+  conformant_ops: 1
   description: This section describes API endpoints to manage Datasets. Dataset is a storage for structured data, where each record stored has the same attributes, such as online store products or real estate offers
   name: Apify Storage/Datasets API
   slug: apify-storage-datasets-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
+  conformant_ops: 1
   description: This section describes API endpoints to manage Key-value stores. Key-value store is a simple storage for saving and reading data records or files. Each data record is represented by a unique key and a
   name: Apify Storage/Key-value stores API
   slug: apify-storage-key-value-stores-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
+  conformant_ops: 1
   description: This section describes API endpoints to create, manage, and delete request queues. Request queue is a storage for a queue of HTTP URLs to crawl, which is typically used for deep crawling of websites w
   name: Apify Storage/Request queues API
   slug: apify-storage-request-queues-api
@@ -234,12 +249,13 @@ apis:
   slug: apify-storage-request-queues-requests-locks-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
-  description: '[Apify Store](https://apify.com/store) is home to thousands of public Actors available to the Apify community. The API endpoints described in this section are used to retrieve these Actors. :::note Th'
+  description: Apify Store is home to thousands of public Actors available to the Apify community. The API endpoints described in this section are used to retrieve these Actors. :::note These endpoints do not requir
   name: Apify Store API
   slug: apify-store-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
-  description: The API endpoints described in this section let you test your proxy connection. For details, see the [Apify Proxy](https://docs.apify.com/platform/proxy).
+  conformant_ops: 1
+  description: The API endpoints described in this section let you test your proxy connection. For details, see the Apify Proxy.
   name: Apify Tools API
   slug: apify-tools-api
 - baseURL: https://api.apify.com
@@ -249,20 +265,23 @@ apis:
   slug: apify-tools-encoding-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
-  description: The API endpoints described in this section return your account's usage for the current monthly cycle and let you view and update your account limits. For details, see the [Limits](https://docs.apify.
+  conformant_ops: 2
+  description: The API endpoints described in this section return your account's usage for the current monthly cycle and let you view and update your account limits. For details, see the Limits.
   name: Apify Users/Usage API
   slug: apify-users-usage-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
+  conformant_ops: 1
   description: This section describes API endpoints to get webhook dispatches.
   name: Apify Webhooks/Webhook dispatches API
   slug: apify-webhooks-webhook-dispatches-api
 - baseURL: https://api.apify.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'This section describes API endpoints to manage webhooks. Webhooks provide an easy and reliable way to configure the Apify platform to carry out an action (e.g. a HTTP request to another service) when '
   name: Apify Webhooks/Webhooks API
   slug: apify-webhooks-webhooks-api
-artifact_total: 97
+artifact_total: 99
 collections:
 - collection_type: postman
   name: Apify Actor Runs API
@@ -460,9 +479,15 @@ json_schemas:
 - name: KeyValueStore
   property_count: 2
   slug: apify-key-value-store
+- name: RequestQueueList
+  property_count: 1
+  slug: apify-request-queue-list
 - name: Run
   property_count: 6
   slug: apify-run
+- name: User
+  property_count: 1
+  slug: apify-user
 json_structures:
 - name: Apify Actor Structure
   property_count: 5
@@ -493,7 +518,7 @@ modified: '2026-05-19'
 name: Apify
 nav: Providers
 network: true
-overview: 'Apify publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actor Runs API, Actors API, Datasets API, and 39 more. Tagged areas include Actors, Browser Automation, Crawling, Data Aggregation, and Data Extraction.
+overview: 'Apify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Actor Runs API, Actors API, Datasets API, and 39 more. Tagged areas include Actors, Browser Automation, Crawling, Data Aggregation, and Data Extraction.
 
 
   The Apify catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -504,7 +529,7 @@ plans:
 - name: Apify Plans Pricing
   plan_count: 3
   slug: apify-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Apify Rate Limits
@@ -547,29 +572,52 @@ rules:
   slug: apify-spectral-rules
 score:
   band: developing
-  composite: 48.0
+  composite: 48.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 45.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.7
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 64.5
+    artifact_dirs: 30
+    catalog_earned: 62.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.5
+    catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 25.0
-    contract_governance: 13.6
-    contract_quality: 61.8
+    access_clarity: 25.5
+    contract_governance: 6.1
+    contract_quality: 67.7
     developer_ergonomics: 62.4
     discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 48.2
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
-      derived: 4
-      marker_coverage: 9.3
+      derived: 7
+      marker_coverage: 16.3
       total: 43
     mcp: first-party
   regulatory:
@@ -578,8 +626,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

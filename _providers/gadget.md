@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Auto‑generated API for a Gadget app, allowing GraphQL, JavaScript, or React calls to backend actions.
@@ -167,6 +171,31 @@ common:
   title: ''
   type: Pricing
   url: https://gadget.dev/pricing
+- group: commercial
+  href: https://artifacts.apis.io/gadget/terms/gadget-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gadget-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gadget/privacy/gadget-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gadget-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gadget/eligibility/gadget-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gadget-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gadget/ai-preferences/gadget-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gadget-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gadget/data-license/gadget-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gadget-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Docs describe the API but no OpenAPI, GraphQL, AsyncAPI, or other machine‑readable contract is published.
@@ -216,8 +245,8 @@ overview: 'Gadget is listed with 5 APIs on the [APIs.io](https://apis.io/) netwo
   The Gadget catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Gadget''s developer surface includes getting-started guide, changelog, API reference, documentation, support, engineering blog, pricing, and 18 more developer resources.'
-random_paper: 20
+  Gadget''s developer surface includes getting-started guide, changelog, API reference, documentation, support, engineering blog, pricing, and 23 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -232,30 +261,41 @@ rules:
     warn: 0
   slug: gadget-rules
 score:
-  band: emerging
-  composite: 24.0
+  band: thin
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 35.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.58
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 19.7
-    contract_quality: 21.1
-    developer_ergonomics: 25.0
-    discoverability: 62.5
-    operational_transparency: 10.5
+    contract_quality: 23.5
+    developer_ergonomics: 42.9
+    discoverability: 64.3
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.0
+  previous_composite: 35.6
   provenance:
     conformance: derived
     contracts:
@@ -269,13 +309,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/gadget/gadget-2026-11-03T132446.png
 security:
 - kind: domain-security

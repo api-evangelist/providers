@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -229,6 +233,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/findigs-client-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/findigs/terms/findigs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/findigs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/findigs/privacy/findigs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/findigs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/findigs/eligibility/findigs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/findigs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/findigs/ai-preferences/findigs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/findigs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/findigs/data-license/findigs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/findigs-data-license.yml
 created: '2026-08-12'
 description: Findigs is a New York City based residential real estate decisioning platform that screens rental applicants for identity, income, employment, credit, criminal history, eviction records, documents and pets, then applies automated underwriting against each operator's own written policy criteria to render a full yes/no decision on every rental application rather than handing back raw screening reports. The platform spans screening, underwriting, policy optimization and post-lease performance data, is backed by a contractual fraud guarantee, and reports a median decision time of 3.4 hours across 400K+ rental units. Findigs publishes a machine-readable Client API — an OpenAPI 3.1.0 contract served from api.client.findigs.com covering listings, applications and applicant groups, authenticated with a scoped X-API-KEY header and paired with a sandbox environment and a terse webhook event surface — though the company states the Client API is closed to new clients and existing integrators
   should contact integrations@findigs.com.
@@ -246,18 +275,18 @@ modified: '2026-09-16'
 name: Findigs
 nav: Providers
 network: true
-overview: 'Findigs publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Applications API, Groups API, and Listings API. Tagged areas include rental-screening, Tenant Screening, Resident Screening, rental-application, and Underwriting.
+overview: 'Findigs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Applications API, Groups API, and Listings API. Tagged areas include Rental Screening, Tenant Screening, Resident Screening, Rental Application, and Underwriting.
 
 
   The Findigs catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Findigs'' developer surface includes documentation, API reference, engineering blog, support, pricing, authentication, sandbox, and 26 more developer resources.'
+  Findigs'' developer surface includes documentation, API reference, engineering blog, support, pricing, authentication, sandbox, and 31 more developer resources.'
 plans:
 - name: Findigs Plans Pricing
   plan_count: 0
   slug: findigs-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Findigs Rate Limits
@@ -277,9 +306,26 @@ rules:
   slug: findigs-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.56
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -287,13 +333,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 60.3
+    contract_quality: 62.9
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 48.3
+    operational_transparency: 21.4
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -310,8 +356,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 31.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -338,10 +384,10 @@ skills:
   slug: findigs-publish-and-track-listing
 slug: findigs
 tags:
-- rental-screening
+- Rental Screening
 - Tenant Screening
 - Resident Screening
-- rental-application
+- Rental Application
 - Underwriting
 - Decisioning
 - Identity Verification

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-11-06'
+  score: 39.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -162,6 +166,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://nace.ai/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/nace-ai/terms/nace-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nace-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nace-ai/privacy/nace-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nace-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nace-ai/eligibility/nace-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nace-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nace-ai/ai-preferences/nace-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nace-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nace-ai/data-license/nace-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nace-ai-data-license.yml
 created: '2026-07-17'
 description: 'Nace.AI builds specialized AI models and agents that run enterprise business processes end-to-end on small models customers control. Its NAVI product automates workflows across financial auditing, loan processing, billing, accounts payable, and claims. Nace Document Intelligence (NDI) is its public API: an API-key REST + MCP service that parses documents to high-fidelity markdown, categorizes contents against a taxonomy, grounds values to precise page coordinates, and extracts schema-shaped structured JSON via async jobs.'
 image: https://nace.ai
@@ -174,14 +203,14 @@ modified: '2026-09-16'
 name: Nace Ai
 nav: Providers
 network: true
-overview: 'Nace Ai publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Health API and Public API. Tagged areas include Company, Artificial Intelligence, Document Intelligence, Document Processing, and Data Extraction.
+overview: 'Nace Ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Health API and Public API. Tagged areas include Company, Artificial Intelligence, Document Intelligence, Document Processing, and Data Extraction.
 
 
   The Nace Ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nace Ai''s developer surface includes authentication, engineering blog, signup flow, and 17 more developer resources.'
-random_paper: 6
+  Nace Ai''s developer surface includes authentication, engineering blog, signup flow, and 22 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Nace Ai Rate Limits
@@ -201,9 +230,26 @@ rules:
   slug: nace-ai-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.14
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -211,13 +257,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 45.9
+    contract_quality: 52.0
     developer_ergonomics: 44.6
     discoverability: 71.7
-    operational_transparency: 31.6
-  previous_composite: 43.9
+    operational_transparency: 28.6
+  previous_composite: 43.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -233,13 +279,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/nace-ai/nace-ai-2026-08-07T184600.png
 security:
 - kind: authentication

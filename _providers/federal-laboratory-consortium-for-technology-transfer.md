@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.federallabs.org
@@ -150,6 +154,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/federal-laboratory-consortium-for-technology-transfer-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/federal-laboratory-consortium-for-technology-transfer/terms/federal-laboratory-consortium-for-technology-transfer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/federal-laboratory-consortium-for-technology-transfer-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/federal-laboratory-consortium-for-technology-transfer/data-license/federal-laboratory-consortium-for-technology-transfer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/federal-laboratory-consortium-for-technology-transfer-data-license.yml
 created: '2024-12-03'
 description: The Federal Laboratory Consortium for Technology Transfer (FLC) is the nationwide network of more than 300 federal laboratories, agencies and research centers chartered by the Federal Technology Transfer Act of 1986 to move federally funded research into the wider economy. The FLC runs the FLC Business search over federal lab technologies and facilities, the interactive lab directory, the T2 Toolkit and Learning Center, and publishes the Green Book (Federal Technology Transfer Legislation and Policy). Its one machine-readable API surface is the public Greenbook API on api.federallabs.org, which backs the FLC Green Book mobile app with retrieval-augmented search over federal tech transfer legislation and policy.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/federal-laboratory-consortium-for-technology-transfer.png
@@ -158,21 +172,21 @@ modified: '2026-09-09'
 name: Federal Laboratory Consortium for Technology Transfer
 nav: Providers
 network: true
-overview: 'Federal Laboratory Consortium for Technology Transfer publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Sections API. Tagged areas include Federal Government, Technology-Transfer, Research, Laboratories, and Government.
+overview: 'Federal Laboratory Consortium for Technology Transfer publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Sections API. Tagged areas include Federal Government, Technology-Transfer, Research, Laboratories, and Government.
 
 
   The Federal Laboratory Consortium for Technology Transfer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Federal Laboratory Consortium for Technology Transfer''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 16 more developer resources.'
+  Federal Laboratory Consortium for Technology Transfer''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 18 more developer resources.'
 plans:
-- name: Federal Laboratory Consortium For Technology Transfer Plans Pricing
+- name: Federal Laboratory Consortium for Technology Transfer Plans Pricing
   plan_count: 0
   slug: federal-laboratory-consortium-for-technology-transfer-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Federal Laboratory Consortium For Technology Transfer Rate Limits
+  name: Federal Laboratory Consortium for Technology Transfer Rate Limits
   slug: federal-laboratory-consortium-for-technology-transfer-rate-limits
 rules:
 - authorship: generated
@@ -189,9 +203,20 @@ rules:
   slug: federal-laboratory-consortium-for-technology-transfer-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 13.3
+      score: 14.7
+      weight: 0.15
+    base: 35.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.75
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -199,18 +224,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 40.4
+    contract_quality: 46.7
     developer_ergonomics: 37.5
     discoverability: 66.1
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 35.0
+  previous_composite: 35.7
   provenance:
     conformance: derived
     contracts:
@@ -225,9 +250,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -236,11 +261,11 @@ score:
 screenshot: https://apis.io/screenshots/federal-laboratory-consortium-for-technology-transfer/federal-laboratory-consortium-for-technology-transfer-2026-06-20T181119.png
 security:
 - kind: authentication
-  name: Federal Laboratory Consortium For Technology Transfer Authentication
+  name: Federal Laboratory Consortium for Technology Transfer Authentication
   slug: federal-laboratory-consortium-for-technology-transfer-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Federal Laboratory Consortium For Technology Transfer Domain Security
+  name: Federal Laboratory Consortium for Technology Transfer Domain Security
   slug: federal-laboratory-consortium-for-technology-transfer-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

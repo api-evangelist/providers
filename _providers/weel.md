@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -256,6 +260,16 @@ common:
   title: ''
   type: SignUp
   url: https://app.letsweel.com/app/business-signup
+- group: other
+  href: https://artifacts.apis.io/weel/compliance/weel-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/weel-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/weel/eligibility/weel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/weel-eligibility.yml
 created: '2026-07-24'
 description: Weel (formerly DiviPay, operated by Weel Pty Ltd) is a Melbourne-based all-in-one spend management platform for finance teams in Australia and New Zealand, serving over 4,000 finance teams and 60,000+ card holders. Weel issues virtual and physical Visa debit cards with real-time limits and controls, and layers accounts payable automation, expense management, reimbursements, subscription management, budgets, and approval policies on top. Rather than operating payment rails directly, Weel sits on the spend and AP/AR seam, syncing approved spend into Xero, QuickBooks, MYOB, and NetSuite. On the API posture, Weel ships a genuine public developer portal at developer.letsweel.com (Redocly-based) documenting a single RESTful "Weel Open API" that both reads and writes budgets, users, transactions, custom fields, accounting codes, categories, invites, and top-ups, authenticated with a bearer API key generated in-app. API access is an Enterprise-tier capability. No public webhooks, Postman
   collection, or OAuth flow are documented as of this review.
@@ -273,13 +287,13 @@ modified: '2026-07-24'
 name: Weel
 nav: Providers
 network: true
-overview: 'Weel publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting Codes API, Budget Members API, Budget Owners API, and 12 more. Tagged areas include Payments, Australia, Spend Management, Expense Management, and Corporate Cards.
+overview: 'Weel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Accounting Codes API, Budget Members API, Budget Owners API, and 12 more. Tagged areas include Payments, Australia, Spend Management, Expense Management, and Corporate Cards.
 
 
   The Weel catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Weel''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, changelog, support, and 21 more developer resources.'
+  Weel''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, changelog, support, and 23 more developer resources.'
 plans:
 - name: Weel Plans Pricing
   plan_count: 3
@@ -287,7 +301,7 @@ plans:
 - name: Weel Price Estimates
   plan_count: 0
   slug: weel-price-estimates
-random_paper: 21
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -303,22 +317,39 @@ rules:
   slug: weel-rules
 score:
   band: strong
-  composite: 65.2
+  composite: 64.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 60.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.86
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 57.4
+    contract_quality: 67.6
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -326,7 +357,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 63.7
+  previous_composite: 64.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -343,8 +374,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

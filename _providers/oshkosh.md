@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: Blog
   url: https://www.oshkoshcorp.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/oshkosh/terms/oshkosh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oshkosh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oshkosh/privacy/oshkosh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oshkosh-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oshkosh/eligibility/oshkosh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oshkosh-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oshkosh/ai-preferences/oshkosh-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oshkosh-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oshkosh/data-license/oshkosh-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oshkosh-data-license.yml
 created: '2026-03-21'
 description: Oshkosh Corporation is a Fortune 500 industrial company that designs and builds purpose-built vehicles and vehicle bodies, including access equipment, defense vehicles, fire and emergency apparatus, refuse collection vehicles, and concrete mixers.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/oshkosh.png
@@ -84,7 +113,7 @@ network: true
 overview: 'Oshkosh is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Defense, Fortune 500, Industrial, Manufacturing, and Vehicles.
 
 
-  Oshkosh''s developer surface includes engineering blog and 7 more developer resources.'
+  Oshkosh''s developer surface includes engineering blog and 12 more developer resources.'
 press:
 - date: ''
   title: Oshkosh Brings Autonomy, AI and more to CES 2026
@@ -101,12 +130,23 @@ press:
 - date: ''
   title: Oshkosh Corporation
   url: https://www.facebook.com/oshkoshcorporation/posts/were-excited-to-announce-that-oshkosh-corporation-has-been-named-a-cio-100-award/1367076805458783/
-random_paper: 23
+random_paper: 13
 score:
   band: minimal
-  composite: 6.6
+  composite: 8.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 9.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.3
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -114,21 +154,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 6.6
+  previous_composite: 8.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

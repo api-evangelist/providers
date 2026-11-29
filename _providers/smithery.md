@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.3
-  scored_at: '2026-11-06'
+  score: 51.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 60
-  human_in_the_loop: 12
+- acting_count: 34
+  human_in_the_loop: 1
   name: Smithery Agentic Access
-  operation_count: 107
+  operation_count: 61
   slug: smithery-agentic-access
-  summary_line: 107 operations · 60 acting · 12 human-in-the-loop
+  summary_line: 61 operations · 34 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.smithery.ai
@@ -69,6 +73,7 @@ apis:
   slug: smithery-domains-api
 - baseURL: https://api.smithery.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from Smithery — 1 operation(s) for health.
   name: Smithery Health API
   slug: smithery-health-api
@@ -84,11 +89,13 @@ apis:
   slug: smithery-organizations-api
 - baseURL: https://api.smithery.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: Browse the MCP server registry, manage server configuration, and handle deployments
   name: Smithery Servers API
   slug: smithery-servers-api
 - baseURL: https://api.smithery.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: Discover and search reusable prompt-based skills for MCP servers
   name: Smithery Skills API
   slug: smithery-skills-api
@@ -345,7 +352,7 @@ modified: '2026-05-22'
 name: Smithery
 nav: Providers
 network: true
-overview: 'Smithery publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connect API, connect.mcp API, Domains API, and 6 more. Tagged areas include Artificial Intelligence, LLM, MCP, AI Agents, and Developer Tools.
+overview: 'Smithery publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Connect API, connect.mcp API, Domains API, and 6 more. Tagged areas include Artificial Intelligence, LLM, MCP, AI Agents, and Developer Tools.
 
 
   The Smithery catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -356,7 +363,7 @@ plans:
 - name: Smithery Plans Pricing
   plan_count: 3
   slug: smithery-plans-pricing
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Smithery Rate Limits
@@ -387,23 +394,40 @@ rules:
   slug: smithery-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 44.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.8
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 69.0
+    contract_quality: 78.9
     developer_ergonomics: 53.6
     discoverability: 75.0
-    operational_transparency: 13.2
-  previous_composite: 42.5
+    operational_transparency: 11.9
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     contracts:
@@ -417,9 +441,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

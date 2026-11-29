@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The hosted OAuth authorization broker FuseWP operates at auth.fusewp.com. The self-hosted FuseWP plugin cannot safely hold OAuth client secrets for the partner platforms it connects to, so it delegate
@@ -168,13 +172,23 @@ common:
   title: ''
   type: MCPServer
   url: mcp/fusewp-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/fusewp/terms/fusewp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fusewp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fusewp/privacy/fusewp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fusewp-privacy-policy.yml
 created: '2026-08-12'
 description: 'FuseWP is a WordPress automation plugin from the FuseWP Team (ProperFraction) that synchronizes WordPress users, customers, members and form leads with more than thirty email marketing platforms and CRMs — including Mailchimp, ActiveCampaign, Constant Contact, HubSpot, Klaviyo, Brevo, MailerLite, Salesforce, Zoho CRM, Keap, AWeber, GoHighLevel, SendPulse and Google Sheets. It maps WordPress user roles, WooCommerce/EDD orders, LMS enrollments (LearnDash, LifterLMS, Tutor LMS, Sensei), membership plugins (MemberPress, Paid Memberships Pro, Restrict Content Pro) and form submissions (Contact Form 7, Gravity Forms, WPForms, Fluent Forms) to lists, tags and custom fields in the connected platform. FuseWP is primarily an API CONSUMER rather than an API producer: the plugin runs self-hosted inside the customer''s WordPress installation and registers no REST routes of its own. Its one first-party HTTP surface is a hosted OAuth broker at auth.fusewp.com that holds FuseWP''s OAuth client
   credentials and brokers the authorization-code and refresh-token exchange for the eleven partner platforms that require OAuth.'
 finops:
 - has_sources: true
   method: derived
-  name: Fusewp Finops
+  name: FuseWP Finops
   primary_unit: 1 site
   service_category: ''
   slug: fusewp-finops
@@ -192,29 +206,40 @@ network: true
 overview: 'FuseWP is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, WordPress, Email Marketing, Marketing Automation, and CRM.
 
 
-  FuseWP''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 20 more developer resources.'
+  FuseWP''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, changelog, and 22 more developer resources.'
 plans:
-- name: Fusewp Plans Pricing
+- name: FuseWP Plans Pricing
   plan_count: 6
   slug: fusewp-plans-pricing
-- name: Fusewp Price Estimates
+- name: FuseWP Price Estimates
   plan_count: 0
   slug: fusewp-price-estimates
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Fusewp Rate Limits
+  name: FuseWP Rate Limits
   slug: fusewp-rate-limits
 scopes:
-- name: Fusewp Scopes
+- name: FuseWP Scopes
   scope_count: 0
   slug: fusewp-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.8
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 37.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.47
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -222,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 50.0
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 41.8
+    operational_transparency: 19.0
+  previous_composite: 39.5
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -237,9 +262,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -248,11 +273,11 @@ score:
 screenshot: https://apis.io/screenshots/fusewp/fusewp-2026-10-11T185736.png
 security:
 - kind: authentication
-  name: Fusewp Authentication
+  name: FuseWP Authentication
   slug: fusewp-authentication
   summary_line: oauth2/apiKey · 0 schemes
 - kind: domain-security
-  name: Fusewp Domain Security
+  name: FuseWP Domain Security
   slug: fusewp-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: fusewp

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-11-06'
+  score: 47.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Beancount Io Agentic Access
+  name: Beancount.io Agentic Access
   operation_count: 6
   slug: beancount-io-agentic-access
   summary_line: 6 operations · 2 acting
@@ -67,7 +71,7 @@ apis:
   description: Beancount.io GraphQL API - blog, docs, and ledger queries
   name: Beancount.io Graph QL API
   slug: beancount-io-graph-ql-api
-artifact_total: 15
+artifact_total: 16
 common:
 - group: commercial
   title: ''
@@ -222,8 +226,41 @@ common:
   title: ''
   type: Blog
   url: https://beancount.io/blog
+- group: commercial
+  href: https://artifacts.apis.io/beancount-io/terms/beancount-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beancount-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beancount-io/privacy/beancount-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beancount-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beancount-io/eligibility/beancount-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beancount-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beancount-io/ai-preferences/beancount-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beancount-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/beancount-io/data-license/beancount-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beancount-io-data-license.yml
 created: '2026-11-02'
 description: Beancount.io provides hosted plain‑text accounting powered by Git and AI. It offers bookkeeping, bank sync, smart import of statements, AI‑driven insights, and customizable reporting. Designed for couples, freelancers, professionals, and small businesses, the platform delivers an auditable, version‑controlled ledger with collaborative features and open‑source tooling.
+finops:
+- has_sources: true
+  method: derived
+  name: Beancount.io Finops
+  primary_unit: ''
+  service_category: ''
+  slug: beancount-io-finops
+  template: true
 image: https://opengraph-image.blockeden.xyz/og/beancount-io/v1/card.webp?title=Beancount.io%20%E2%80%94%20Hosted%20Plain-Text%20Accounting%20with%20Git%20%26%20AI
 json_schemas:
 - name: Error
@@ -242,18 +279,18 @@ modified: '2026-11-02'
 name: Beancount.io
 nav: Providers
 network: true
-overview: 'Beancount.io publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Ledger API, MCP API, and Graph QL API. Tagged areas include Accounting, Finance, Software-as-a-Service, Open Source, and Collaboration.
+overview: 'Beancount.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Ledger API, MCP API, and Graph QL API. Tagged areas include Accounting, Finance, Software-as-a-Service, Open Source, and Collaboration.
 
 
   The Beancount.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Beancount.io''s developer surface includes changelog, signup flow, authentication, documentation, API reference, getting-started guide, pricing, and 26 more developer resources.'
+  Beancount.io''s developer surface includes changelog, signup flow, authentication, documentation, API reference, getting-started guide, pricing, and 31 more developer resources.'
 plans:
-- name: Beancount Io Plans Pricing
+- name: Beancount.io Plans Pricing
   plan_count: 5
   slug: beancount-io-plans-pricing
-random_paper: 20
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -268,27 +305,52 @@ rules:
     warn: 1
   slug: beancount-io-rules
 scopes:
-- name: Beancount Io Scopes
+- name: Beancount.io Scopes
   scope_count: 3
   slug: beancount-io-scopes
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 48.9
+  band: strong
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.44
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 37
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 62.9
-    developer_ergonomics: 41.1
-    discoverability: 66.1
-    operational_transparency: 13.2
+    contract_quality: 70.7
+    developer_ergonomics: 61.3
+    discoverability: 83.9
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -304,24 +366,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Beancount Io Authentication
+  name: Beancount.io Authentication
   slug: beancount-io-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Beancount Io Domain Security
+  name: Beancount.io Domain Security
   slug: beancount-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Beancount Io Vulnerability Disclosure
+  name: Beancount.io Vulnerability Disclosure
   slug: beancount-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

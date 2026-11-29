@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -148,32 +152,45 @@ modified: '2026-11-05'
 name: DokuTrak
 nav: Providers
 network: true
-overview: 'DokuTrak is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include DocumentCollection, NoLoginUpload, AI Review, SecureDocs, and Software-as-a-Service.
+overview: 'DokuTrak is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Document Collection, No Login Upload, AI Review, Secure Docs, and Software-as-a-Service.
 
 
   DokuTrak''s developer surface includes pricing, engineering blog, and 17 more developer resources.'
 plans:
-- name: Dokutrak Com Plans Pricing
+- name: DokuTrak Plans Pricing
   plan_count: 3
   slug: dokutrak-com-plans-pricing
-random_paper: 9
+random_paper: 11
 score:
-  band: thin
-  composite: 26.9
+  band: emerging
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 22.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.64
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
-    discoverability: 48.3
-    operational_transparency: 15.8
+    discoverability: 58.3
+    operational_transparency: 14.3
+  previous_composite: 24.6
   provenance:
     mcp: first-party
   regulatory:
@@ -182,31 +199,32 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Dokutrak Com Domain Security
+  name: DokuTrak Domain Security
   slug: dokutrak-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dokutrak Com Vulnerability Disclosure
+  name: DokuTrak Vulnerability Disclosure
   slug: dokutrak-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Dokutrak Com Trust Center
+  name: DokuTrak Trust Center
   slug: dokutrak-com-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA
+  summary_line: trust center published
 slug: dokutrak-com
 tags:
-- DocumentCollection
-- NoLoginUpload
+- Document Collection
+- No Login Upload
 - AI Review
-- SecureDocs
+- Secure Docs
 - Software-as-a-Service
 website: https://dokutrak.com/
 ---

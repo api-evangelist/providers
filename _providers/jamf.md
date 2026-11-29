@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The modern Jamf Pro API, built on the OpenAPI 3.0 standard, for programmatically managing computers, mobile devices, policies, groups, inventory, and configuration on a Jamf Pro instance. Authenticate
@@ -200,12 +204,32 @@ common:
   title: ''
   type: Security
   url: https://www.jamf.com/trust-center/vulnerability-disclosure/
+- group: commercial
+  href: https://artifacts.apis.io/jamf/terms/jamf-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jamf-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jamf/privacy/jamf-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jamf-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jamf/eligibility/jamf-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jamf-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/jamf/data-license/jamf-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jamf-data-license.yml
 created: '2026-07-17'
 description: 'Jamf is the standard in managing and securing Apple devices at scale for business, education, and government. Its cloud platform pairs Apple device management (MDM), identity, and endpoint security with a broad developer surface: the modern Jamf Pro API (OpenAPI 3.0, bearer-token and OAuth client-credential API Roles & Clients), the long-standing Classic API (/JSSResource, XML/JSON), the new unified Platform API Gateway (Blueprints, Compliance Benchmarks, Device Management Actions), plus the Jamf School, Jamf Protect, and Jamf Security APIs. Jamf publishes an llms.txt developer index, a hosted MCP server for documentation and code generation, a webhooks event catalog, and a trust center enumerating SOC 2, ISO 27001/27701, PCI DSS, HIPAA, GDPR, and NIST 800-53 posture.'
 finops:
 - has_sources: true
   method: derived
-  name: Jamf Finops
+  name: JAMF Finops
   primary_unit: macos device
   service_category: ''
   slug: jamf-finops
@@ -226,31 +250,42 @@ overview: 'JAMF is listed with 3 APIs on the [APIs.io](https://apis.io/) network
   The JAMF catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  JAMF''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 25 more developer resources.'
+  JAMF''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Jamf Plans Pricing
+- name: JAMF Plans Pricing
   plan_count: 3
   slug: jamf-plans-pricing
-random_paper: 6
+random_paper: 24
 score:
   band: strong
-  composite: 62.2
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 57.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.53
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 24
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 80.0
-    operational_transparency: 60.5
-  previous_composite: 58.4
+    operational_transparency: 57.1
+  previous_composite: 60.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -260,8 +295,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -270,19 +305,19 @@ score:
 screenshot: https://apis.io/screenshots/jamf/jamf-2026-07-25T223052.png
 security:
 - kind: authentication
-  name: Jamf Authentication
+  name: JAMF Authentication
   slug: jamf-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Jamf Domain Security
+  name: JAMF Domain Security
   slug: jamf-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Jamf Vulnerability Disclosure
+  name: JAMF Vulnerability Disclosure
   slug: jamf-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Jamf Trust Center
+  name: JAMF Trust Center
   slug: jamf-trust-center
   summary_line: SOC 2 Type 1, SOC 2 Type 2, ISO/IEC 27001, ISO/IEC 27001 SoA, ISO/IEC 27701, PCI DSS, HIPAA, GDPR, CSA STAR, NIST 800-53 Rev. 5, Cyber Essentials, EU-US Data Privacy Framework, CCPA, CPRA
 slug: jamf

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Basis Charts providing crypto market data, charting, and analysis tools. Documentation is at the Docs site.
@@ -120,6 +124,31 @@ common:
   title: ''
   type: Contact
   url: https://www.basischarts.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/basischarts-com/terms/basischarts-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/basischarts-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/basischarts-com/privacy/basischarts-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/basischarts-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/basischarts-com/eligibility/basischarts-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/basischarts-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/basischarts-com/ai-preferences/basischarts-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/basischarts-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/basischarts-com/data-license/basischarts-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/basischarts-com-data-license.yml
 created: '2026-11-02'
 description: Basis Charts provides a free, browser‑based crypto trading terminal that aggregates live market data, charting, order‑flow, derivatives, AI‑assisted analysis, and research tools. Users can build no‑code strategies, back‑test, and generate reports without needing an account, while the platform integrates data from exchanges like Binance, Bybit, OKX, and Hyperliquid. The service emphasizes transparency, traceability, and independent research, offering extensive documentation, tutorials, and a community of over 7,000 weekly visitors.
 image: https://www.basischarts.com/opengraph-image
@@ -135,29 +164,48 @@ network: true
 overview: 'Basis Charts is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Cryptocurrency, Trading, Charting, Artificial Intelligence, and Research.
 
 
-  Basis Charts'' developer surface includes authentication, documentation, getting-started guide, engineering blog, and 12 more developer resources.'
+  Basis Charts'' developer surface includes authentication, documentation, getting-started guide, engineering blog, and 17 more developer resources.'
 plans:
-- name: Basischarts Com Plans Pricing
+- name: Basis Charts Plans Pricing
   plan_count: 1
   slug: basischarts-com-plans-pricing
-random_paper: 3
+random_paper: 5
 score:
   band: emerging
-  composite: 17.9
+  composite: 25.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 20.6
+      score: 17.2
+      weight: 0.15
+    base: 25.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.38
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 16
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 57.5
+    developer_ergonomics: 35.7
+    discoverability: 68.3
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.4
   provenance:
     mcp: first-party
   regulatory:
@@ -165,20 +213,21 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Basischarts Com Authentication
+  name: Basis Charts Authentication
   slug: basischarts-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Basischarts Com Domain Security
+  name: Basis Charts Domain Security
   slug: basischarts-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: basischarts-com

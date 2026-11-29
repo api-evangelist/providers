@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 99
-  human_in_the_loop: 4
+- acting_count: 98
+  human_in_the_loop: 0
   name: Lynx Agentic Access
   operation_count: 180
   slug: lynx-agentic-access
-  summary_line: 180 operations · 99 acting · 4 human-in-the-loop
+  summary_line: 180 operations · 98 acting
 api_count: 18
 apis:
 - description: 'Lynx FinHealth API for embedded health accounts, enrollment, contributions, payments and distributions, transactions, and card issuance/management. Reference is gated behind developer login; a hosted '
@@ -151,7 +155,7 @@ apis:
   description: The Uploads API from Lynx — 2 operation(s) for uploads.
   name: Lynx Uploads API
   slug: lynx-uploads-api
-artifact_total: 86
+artifact_total: 122
 common:
 - group: other
   href: https://artifacts.apis.io/lynx/capabilities/lynx-capability-edges.yml
@@ -297,16 +301,50 @@ common:
   title: ''
   type: DomainSecurity
   url: security/lynx-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/lynx/terms/lynx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lynx-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lynx/privacy/lynx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lynx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lynx/eligibility/lynx-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lynx-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lynx/ai-preferences/lynx-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lynx-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lynx/data-license/lynx-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lynx-data-license.yml
 created: '2026-07-17'
 description: Lynx (Lynx FinHealth) is a healthcare fintech platform that provides embedded banking, payments, benefits, and e-commerce infrastructure for health plans, providers, and digital health companies. Its API-first and white-label platform powers consumer-directed health accounts (HSA/FSA), ICHRA administration, directed and filtered spend accounts, instant physical and virtual card issuance with merchant and SKU-level controls, supplemental benefits, pharmacy access, rewards and incentive programs, and a qualified medical expense (QME) e-commerce marketplace with end-to-end fulfillment. Lynx is SOC 2 and HITRUST certified and exposes a developer hub, dated changelog, hosted sandbox, and Atlassian status page. Surfaced as a portfolio company of Obvious Ventures and enriched from the public Lynx surface (the full API reference, authentication model, and test data are gated behind developer login).
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lynx.png
 json_schemas:
+- name: ACHActivityResponseDoc
+  property_count: 4
+  slug: lynx-achactivity-response-doc
 - name: AdHocNotificationRequest
   property_count: 2
   slug: lynx-ad-hoc-notification-request
+- name: AddReceiptResponse
+  property_count: 4
+  slug: lynx-add-receipt-response
 - name: BaseMemberResponse
   property_count: 2
   slug: lynx-base-member-response
+- name: BaseResponse
+  property_count: 2
+  slug: lynx-base-response
 - name: CalculateSalesTaxResponse
   property_count: 5
   slug: lynx-calculate-sales-tax-response
@@ -364,6 +402,9 @@ json_schemas:
 - name: DocCreateClientOrgExternalBankAccountRequest
   property_count: 2
   slug: lynx-doc-create-client-org-external-bank-account-request
+- name: DocExternalBookTransferRequest
+  property_count: 2
+  slug: lynx-doc-external-book-transfer-request
 - name: DocLinkAccountRequest
   property_count: 2
   slug: lynx-doc-link-account-request
@@ -373,12 +414,24 @@ json_schemas:
 - name: DocMemberBankAccountRequestVerified
   property_count: 2
   slug: lynx-doc-member-bank-account-request-verified
+- name: DocMemberIncentiveContributionRequest
+  property_count: 2
+  slug: lynx-doc-member-incentive-contribution-request
+- name: DocMemberIncentiveRedemptionRequest
+  property_count: 2
+  slug: lynx-doc-member-incentive-redemption-request
+- name: DocMemberReimburseRequest
+  property_count: 2
+  slug: lynx-doc-member-reimburse-request
 - name: DocPostDependentCardRequest
   property_count: 2
   slug: lynx-doc-post-dependent-card-request
 - name: DocUpdateBankAccountRequest
   property_count: 2
   slug: lynx-doc-update-bank-account-request
+- name: EmailRelatedPersonRequest
+  property_count: 2
+  slug: lynx-email-related-person-request
 - name: GetAccountPerformanceResponse
   property_count: 6
   slug: lynx-get-account-performance-response
@@ -400,6 +453,9 @@ json_schemas:
 - name: GetCommodityDetailDocModelResponse
   property_count: 2
   slug: lynx-get-commodity-detail-doc-model-response
+- name: GetContributionLimitResponse
+  property_count: 6
+  slug: lynx-get-contribution-limit-response
 - name: GetMemberAccountBalanceResponse
   property_count: 3
   slug: lynx-get-member-account-balance-response
@@ -412,21 +468,63 @@ json_schemas:
 - name: GetMemberEnrollmentsByClientResponse
   property_count: 2
   slug: lynx-get-member-enrollments-by-client-response
+- name: GetMemberExpenseResponse
+  property_count: 3
+  slug: lynx-get-member-expense-response
 - name: GetMemberExternalAccountsResponse
   property_count: 3
   slug: lynx-get-member-external-accounts-response
+- name: GetMemberSubstantiationHistoryResponse
+  property_count: 8
+  slug: lynx-get-member-substantiation-history-response
+- name: GetMemberSubstantiationResponse
+  property_count: 2
+  slug: lynx-get-member-substantiation-response
+- name: GetRelatedPersonDetailsResponseDoc
+  property_count: 2
+  slug: lynx-get-related-person-details-response-doc
+- name: GetTagsResponseDoc
+  property_count: 2
+  slug: lynx-get-tags-response-doc
 - name: MemberAccountStatusRequest
   property_count: 2
   slug: lynx-member-account-status-request
+- name: MemberAuthorizationDetailResponse
+  property_count: 3
+  slug: lynx-member-authorization-detail-response
+- name: MemberAuthorizationSummaryResponse
+  property_count: 3
+  slug: lynx-member-authorization-summary-response
 - name: MemberCardRequest
   property_count: 2
   slug: lynx-member-card-request
+- name: MemberContributionRequestDetailResponse
+  property_count: 3
+  slug: lynx-member-contribution-request-detail-response
+- name: MemberContributionRequestSummaryResponse
+  property_count: 3
+  slug: lynx-member-contribution-request-summary-response
+- name: MemberExpenseReceiptDoc
+  property_count: 2
+  slug: lynx-member-expense-receipt-doc
+- name: MemberExpenseResponse
+  property_count: 2
+  slug: lynx-member-expense-response
 - name: MemberRequest
   property_count: 2
   slug: lynx-member-request
+- name: MemberUploadReceiptDoc
+  property_count: 2
+  slug: lynx-member-upload-receipt-doc
 - name: MemberViewCommerceClassificationDto
   property_count: 9
   slug: lynx-member-view-commerce-classification-dto
+- name: PatchBeneficiariesAllocationPercentageRequest
+  property_count: 2
+  slug: lynx-patch-beneficiaries-allocation-percentage-request
+- name: PatchBeneficiariesAllocationPercentageResponseDoc
+  property_count: 2
+  slug: lynx-patch-beneficiaries-allocation-percentage-response-doc
 - name: PatchClientOrgNotificationConfigurationRequest
   property_count: 2
   slug: lynx-patch-client-org-notification-configuration-request
@@ -442,9 +540,21 @@ json_schemas:
 - name: PatchMemberEnrollmentResponseDoc
   property_count: 2
   slug: lynx-patch-member-enrollment-response-doc
+- name: PatchMemberExpenseDataDoc
+  property_count: 2
+  slug: lynx-patch-member-expense-data-doc
 - name: PatchMemberNotificationStatusRequest
   property_count: 2
   slug: lynx-patch-member-notification-status-request
+- name: PatchMemberTransactionSubstantiationRequest
+  property_count: 2
+  slug: lynx-patch-member-transaction-substantiation-request
+- name: PatchMemberTransactionSubstantiationResponse
+  property_count: 2
+  slug: lynx-patch-member-transaction-substantiation-response
+- name: PatchTagRequestDoc
+  property_count: 2
+  slug: lynx-patch-tag-request-doc
 - name: PersistClaimsResponse
   property_count: 2
   slug: lynx-persist-claims-response
@@ -454,6 +564,9 @@ json_schemas:
 - name: PostEcommerceRefundRequest
   property_count: 2
   slug: lynx-post-ecommerce-refund-request
+- name: PostMemberAccountAdjustmentRequest
+  property_count: 2
+  slug: lynx-post-member-account-adjustment-request
 - name: PostMemberAccountTransferRequest
   property_count: 2
   slug: lynx-post-member-account-transfer-request
@@ -463,9 +576,18 @@ json_schemas:
 - name: PostMemberEcommerceOrderRequestDoc
   property_count: 2
   slug: lynx-post-member-ecommerce-order-request-doc
+- name: PostMemberExpenseDataDoc
+  property_count: 2
+  slug: lynx-post-member-expense-data-doc
+- name: PostMemberTransferRequest
+  property_count: 2
+  slug: lynx-post-member-transfer-request
 - name: PostReplaceEcommerceOrderRequest
   property_count: 2
   slug: lynx-post-replace-ecommerce-order-request
+- name: PostTagResponseDoc
+  property_count: 2
+  slug: lynx-post-tag-response-doc
 - name: PutCommerceSalesTaxRequest
   property_count: 2
   slug: lynx-put-commerce-sales-tax-request
@@ -478,6 +600,21 @@ json_schemas:
 - name: ReplaceCardRequestDoc
   property_count: 2
   slug: lynx-replace-card-request-doc
+- name: TagRequest
+  property_count: 2
+  slug: lynx-tag-request
+- name: UpdateRelatedPersonAddressesRequestDoc
+  property_count: 2
+  slug: lynx-update-related-person-addresses-request-doc
+- name: UpdateRelatedPersonPhonesRequestDoc
+  property_count: 2
+  slug: lynx-update-related-person-phones-request-doc
+- name: UploadBusinessDocumentResponse
+  property_count: 3
+  slug: lynx-upload-business-document-response
+- name: UploadDocumentRequestMultipart
+  property_count: 2
+  slug: lynx-upload-document-request-multipart
 - name: ValidateCouponRequest
   property_count: 2
   slug: lynx-validate-coupon-request
@@ -491,14 +628,14 @@ modified: '2026-10-06'
 name: Lynx
 nav: Providers
 network: true
-overview: 'Lynx publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Investments API, Tags API, Accounts API, and 18 more. Tagged areas include Company, Healthcare, Fintech, Payments, and Benefits.
+overview: 'Lynx publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Investments API, Tags API, Accounts API, and 18 more. Tagged areas include Company, Healthcare, Fintech, Payments, and Benefits.
 
 
   The Lynx catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lynx''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, sandbox, signup flow, and 25 more developer resources.'
-random_paper: 3
+  Lynx''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, sandbox, signup flow, and 30 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -514,23 +651,40 @@ rules:
   slug: lynx-rules
 score:
   band: strong
-  composite: 56.4
+  composite: 58.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 19.5
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 57.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.86
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.7
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 71.7
+    contract_quality: 80.8
     developer_ergonomics: 57.1
-    discoverability: 72.3
-    operational_transparency: 39.5
-  previous_composite: 51.7
+    discoverability: 73.2
+    operational_transparency: 35.7
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -549,9 +703,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

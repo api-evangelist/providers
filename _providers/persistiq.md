@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
-  name: Persistiq Agentic Access
+  name: PersistIQ Agentic Access
   operation_count: 44
   slug: persistiq-agentic-access
   summary_line: 44 operations · 19 acting
@@ -293,12 +297,37 @@ common:
   title: ''
   type: Website
   url: https://persistiq.com
+- group: commercial
+  href: https://artifacts.apis.io/persistiq/terms/persistiq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/persistiq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/persistiq/privacy/persistiq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/persistiq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/persistiq/eligibility/persistiq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/persistiq-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/persistiq/ai-preferences/persistiq-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/persistiq-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/persistiq/data-license/persistiq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/persistiq-data-license.yml
 created: '2026-07-17'
 description: PersistIQ is a sales engagement platform for small teams to find new customers, start conversations, and personalize sales outreach at scale from one place. It combines prospect research (Chrome extension), multi-channel outreach (email, calls, tasks), campaign management with A/B testing, performance analytics, and CRM integrations. PersistIQ exposes a REST API (v1) for users, leads (prospects), lead statuses and fields, tags, campaigns (including duplication and inbox replies), activity events, Do Not Contact domains, and a webhook plugin carrying five events. It is specified by PersistIQ's own OpenAPI 3.0.1 document, served from the API host at /api-docs/v1/swagger.json. Authentication is a single company-wide API key sent in the x-api-key header, with page-number pagination and a documented 100 request/minute per-key rate limit.
 finops:
 - has_sources: true
   method: derived
-  name: Persistiq Finops
+  name: PersistIQ Finops
   primary_unit: ''
   service_category: ''
   slug: persistiq-finops
@@ -309,21 +338,21 @@ modified: '2026-09-16'
 name: PersistIQ
 nav: Providers
 network: true
-overview: 'PersistIQ publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Do Not Contact Domains API, Events API, and 9 more. Tagged areas include Company, Sales Engagement, Sales, Outbound, and Email Outreach.
+overview: 'PersistIQ publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Campaigns API, Do Not Contact Domains API, Events API, and 9 more. Tagged areas include Company, Sales Engagement, Sales, Outbound, and Email Outreach.
 
 
   The PersistIQ catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  PersistIQ''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
+  PersistIQ''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 32 more developer resources.'
 plans:
-- name: Persistiq Plans Pricing
+- name: PersistIQ Plans Pricing
   plan_count: 0
   slug: persistiq-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Persistiq Rate Limits
+  name: PersistIQ Rate Limits
   slug: persistiq-rate-limits
 rules:
 - authorship: generated
@@ -340,23 +369,40 @@ rules:
   slug: persistiq-rules
 score:
   band: developing
-  composite: 52.3
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 51.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.6
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 58.4
+    contract_quality: 59.1
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 47.4
-  previous_composite: 51.3
+    operational_transparency: 45.2
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -372,9 +418,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -382,11 +428,11 @@ score:
 screenshot: https://apis.io/screenshots/persistiq/persistiq-2026-08-17T081210.png
 security:
 - kind: authentication
-  name: Persistiq Authentication
+  name: PersistIQ Authentication
   slug: persistiq-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Persistiq Domain Security
+  name: PersistIQ Domain Security
   slug: persistiq-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 4

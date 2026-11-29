@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Public OAI-PMH 2.0 endpoint for CityUHK Scholars, the university's research information system and institutional repository. The Identify verb returns repositoryName "CityUHK Scholars" with records fr
@@ -129,7 +133,7 @@ description: 'City University of Hong Kong (CityUHK) is a publicly funded (UGC) 
 finops:
 - has_sources: true
   method: generated
-  name: Cityu Finops
+  name: City University of Hong Kong Finops
   primary_unit: ''
   service_category: Education
   slug: cityu-finops
@@ -145,17 +149,28 @@ overview: 'City University of Hong Kong is listed with 5 APIs on the [APIs.io](h
 
   City University of Hong Kong''s developer surface includes documentation, authentication, and 13 more developer resources.'
 plans:
-- name: Cityu Plans Pricing
+- name: City University of Hong Kong Plans Pricing
   plan_count: 2
   slug: cityu-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Cityu Rate Limits
+  name: City University of Hong Kong Rate Limits
   slug: cityu-rate-limits
 score:
   band: emerging
-  composite: 13.6
+  composite: 12.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.87
+      facet: regulatory
+      mean: 18.4
+      score: 5.9
+      weight: 0.15
+    base: 14.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.94
   coverage:
     artifact_dirs: 10
     catalog_earned: 44.0
@@ -165,12 +180,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 21.4
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -178,7 +193,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 13.6
+  previous_composite: 12.9
   provenance:
     conformance: first-party
   regulatory:
@@ -186,9 +201,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -197,11 +212,11 @@ score:
 screenshot: https://apis.io/screenshots/cityu/cityu-2026-06-20T174434.png
 security:
 - kind: authentication
-  name: Cityu Authentication
+  name: City University of Hong Kong Authentication
   slug: cityu-authentication
   summary_line: saml/oidc/oauth2/anonymous · 4 schemes
 - kind: domain-security
-  name: Cityu Domain Security
+  name: City University of Hong Kong Domain Security
   slug: cityu-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cityu

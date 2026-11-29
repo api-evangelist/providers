@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.8
-  scored_at: '2026-11-06'
+  score: 41.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -58,36 +62,110 @@ apis:
   baseurl_source: declared
   description: Read, filter, page and update a shop's SMS subscribers. Filters use suffixed operators (__eq, __gt, __contains, __in) across created_at, updated_at, email, phone_number, shopify_customer_id and ps_id.
   name: Postscript Subscribers API
+  phrasing_intents:
+  - id: get-subscriber
+    intent: Get one SMS subscriber
+    question: How do I look up a single subscriber's details by ID?
+  - id: update-subscriber-by-id
+    intent: Update a subscriber's email, tags or properties
+    question: How do I change a subscriber's email address?
+  - id: get-subscribers
+    intent: List SMS subscribers
+    question: How do I list all SMS subscribers for a shop?
+  phrasing_ops: 3
   slug: postscript-subscribers-api
 - baseURL: https://api.postscript.io
   baseurl_source: declared
   description: Send custom events for use in Postscript Flows and triggers.
   name: Postscript Events API
+  phrasing_intents:
+  - id: create-custom-event
+    intent: Send a custom event into Flows
+    question: How do I fire a custom event from my system into a Postscript Flow?
+  phrasing_ops: 1
   slug: postscript-events-api
 - baseURL: https://api.postscript.io
   baseurl_source: declared
   description: Read the opt-in keywords a shop has configured for subscriber acquisition and attribution.
   name: Postscript Keywords API
+  phrasing_intents:
+  - id: get-keyword
+    intent: Look up one opt-in keyword
+    question: What does a specific opt-in keyword do for my shop?
+  - id: get-keywords
+    intent: List all active opt-in keywords
+    question: Which keywords are currently active for opt-ins?
+  phrasing_ops: 2
   slug: postscript-keywords-api
 - baseURL: https://api.postscript.io
   baseurl_source: declared
   description: Send promotional, transactional or conversational SMS and MMS to an existing subscriber, and read the resulting message request and sent message.
   name: Postscript Messages API
+  phrasing_intents:
+  - id: create-message
+    intent: Send a text message to a subscriber
+    question: How do I text a customer from my Shopify store?
+  - id: get-message-request
+    intent: Look up a message request
+    question: Has my text request been processed yet?
+  - id: get-sent-message
+    intent: Look up a sent text message
+    question: Did a customer actually receive the text I sent?
+  phrasing_ops: 3
   slug: postscript-messages-api
 - baseURL: https://api.postscript.io
   baseurl_source: declared
   description: Create, read, update and delete webhook subscriptions, fetch the Postscript-Signature signing token, retrieve example event payloads and trigger test deliveries.
   name: Postscript Webhooks API
+  phrasing_intents:
+  - id: create-webhook-subscription
+    intent: Subscribe a URL to a webhook event
+    question: How do I send a webhook to my own server when a customer opts in?
+  - id: list-webhook-subscriptions
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions are set up for my shop?
+  - id: delete-webhook-subscription
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from being sent to my server?
+  - id: get-webhook-subscription
+    intent: Get a webhook subscription
+    question: What URL and event does a specific webhook subscription use?
+  - id: update-webhook-subscription
+    intent: Change a webhook subscription's URL
+    question: Can I point an existing webhook subscription at a new URL?
+  - id: example-event
+    intent: See a sample webhook payload
+    question: What does a sample webhook payload look like for a given event type?
+  - id: get-webhook-signing-token
+    intent: Get the webhook signing token
+    question: Where do I get the secret used to verify webhook signatures?
+  - id: test-shop-webhook
+    intent: Send a test webhook to my server
+    question: Can I send a test webhook to my callback URL to check it works?
+  phrasing_ops: 8
   slug: postscript-webhooks-api
 - baseURL: https://api.postscript.io
   baseurl_source: declared
   description: TCPA opt-out and data redaction for a subscriber, addressable by subscriber id, phone, email or Shopify customer id.
   name: Postscript Compliance API
+  phrasing_intents:
+  - id: redact
+    intent: Redact a subscriber's data
+    question: How do I erase a subscriber's phone number, email or customer ID from Postscript?
+  - id: unsubscribe
+    intent: Opt a subscriber out of messaging
+    question: How do I opt a subscriber out of Postscript messages?
+  phrasing_ops: 2
   slug: postscript-compliance-api
 - baseURL: https://api.postscript.io
   baseurl_source: declared
   description: Verify which partner or shop the calling API token resolves to.
   name: Postscript Identity API
+  phrasing_intents:
+  - id: verify-identity
+    intent: Verify my partner identity
+    question: How do I confirm my partner identity token works?
+  phrasing_ops: 1
   slug: postscript-identity-api
 artifact_total: 23
 asyncapis:
@@ -293,6 +371,36 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.postscript.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/postscript/terms/postscript-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/postscript-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/postscript/privacy/postscript-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/postscript-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/postscript/compliance/postscript-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/postscript-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/postscript/eligibility/postscript-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/postscript-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/postscript/ai-preferences/postscript-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/postscript-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/postscript/data-license/postscript-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/postscript-data-license.yml
 created: '2025-01-01'
 description: Postscript is an SMS and RCS marketing platform built for Shopify brands, covering list growth, campaign and automation delivery, conversational messaging, AI shopping assistants and TCPA compliance. Its developer surface is the Partner API v2 at api.postscript.io, a twenty-operation REST API authenticated with private API keys, through which partners and enterprise shops read and update SMS subscribers, read opt-in keywords, push custom events into Flow Builder, send promotional, transactional and conversational messages, manage webhook subscriptions for shop and subscriber lifecycle events, and run compliance unsubscribe and redaction operations. A browser JavaScript SDK carries the onsite opt-in popups, the checkout consent checkbox and browse-behaviour event tracking.
 finops:
@@ -309,13 +417,13 @@ modified: '2026-08-13'
 name: Postscript
 nav: Providers
 network: true
-overview: 'Postscript publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Subscribers API, Events API, Keywords API, and 4 more. Tagged areas include SMS, Marketing, Messaging, E-Commerce, and Shopify.
+overview: 'Postscript publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Subscribers API, Events API, Keywords API, and 4 more. Tagged areas include SMS, Marketing, Messaging, E-Commerce, and Shopify.
 
 
   The Postscript catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Postscript''s developer surface includes authentication, changelog, documentation, getting-started guide, API reference, pricing, engineering blog, and 37 more developer resources.'
+  Postscript''s developer surface includes authentication, changelog, documentation, getting-started guide, API reference, pricing, engineering blog, and 43 more developer resources.'
 plans:
 - name: Postscript Plans Pricing
   plan_count: 6
@@ -323,7 +431,7 @@ plans:
 - name: Postscript Price Estimates
   plan_count: 0
   slug: postscript-price-estimates
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Postscript Rate Limits
@@ -343,23 +451,40 @@ rules:
   slug: postscript-rules
 score:
   band: exemplar
-  composite: 69.0
+  composite: 68.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 65.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.64
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.9
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
-    contract_quality: 62.2
+    contract_quality: 64.0
     developer_ergonomics: 60.1
     discoverability: 75.0
-    operational_transparency: 63.2
-  previous_composite: 64.1
+    operational_transparency: 57.1
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -380,8 +505,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

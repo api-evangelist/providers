@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.2
-  scored_at: '2026-11-06'
+  score: 56.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
-  human_in_the_loop: 3
+  human_in_the_loop: 1
   name: Speakeasy Agentic Access
   operation_count: 77
   slug: speakeasy-agentic-access
-  summary_line: 77 operations · 38 acting · 3 human-in-the-loop
+  summary_line: 77 operations · 38 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - description: Generate idiomatic, type-safe SDKs in 7+ languages from OpenAPI specs. Supports TypeScript, Python, Go, Java, C#, PHP, Ruby, and more with automated CI/CD integration and publishing to popular package
@@ -74,66 +78,284 @@ apis:
   baseurl_source: declared
   description: REST APIs for working with Registry artifacts
   name: Speakeasy Artifacts API
+  phrasing_intents:
+  - id: preflight
+    intent: Get an access token for OCI distribution
+    question: How do I get an access token to talk to OCI distribution endpoints?
+  - id: getNamespaces
+    intent: List artifact namespaces
+    question: Which artifact namespaces exist in my workspace?
+  - id: archiveNamespace
+    intent: Archive or unarchive an artifact namespace
+    question: How do I archive an artifact namespace?
+  - id: getRevisions
+    intent: List revisions in an artifact namespace
+    question: What revisions exist in an artifact namespace?
+  - id: getTags
+    intent: List tags on an artifact namespace
+    question: Which tags are attached to an artifact namespace?
+  - id: postTags
+    intent: Tag a revision in an artifact namespace
+    question: How do I tag a specific revision in an artifact namespace?
+  - id: setVisibility
+    intent: Set visibility of an artifact namespace
+    question: How do I make an artifact namespace public or private?
+  - id: listRemoteSources
+    intent: List remote sources attached to a namespace
+    question: Which remote sources are attached to a particular artifact namespace?
+  phrasing_ops: 11
   slug: speakeasy-artifacts-api
 - baseURL: https://api.prod.speakeasy.com
   baseurl_source: declared
   description: REST APIs for managing Authentication
   name: Speakeasy Auth API
+  phrasing_intents:
+  - id: validateApiKey
+    intent: Check that my API key is valid
+    question: Is my current API key still valid?
+  - id: getUser
+    intent: Get information about the current user
+    question: Who am I authenticated as in the Speakeasy CLI?
+  - id: getAccessToken
+    intent: Get or refresh an access token for a workspace
+    question: How do I get an access token for a specific workspace?
+  - id: getWorkspaceAccess
+    intent: Check generation access for a workspace run
+    question: Is generation allowed for a particular run of the CLI?
+  phrasing_ops: 4
   slug: speakeasy-auth-api
 - baseURL: https://api.prod.speakeasy.com
   baseurl_source: declared
   description: REST APIs for retrieving Code Samples
   name: Speakeasy CodeSamples API
+  phrasing_intents:
+  - id: getCodeSamples
+    intent: Retrieve usage snippets from a registry
+    question: How do I get code usage snippets for a registry?
+  - id: generateCodeSamplePreview
+    intent: Generate code samples from an OpenAPI file
+    question: How do I generate code samples for an SDK class from an OpenAPI file?
+  - id: generateCodeSamplePreviewAsync
+    intent: Start async code sample generation
+    question: Can I kick off code sample generation and get a job ID to poll later?
+  - id: getCodeSamplePreviewAsync
+    intent: Poll an async code sample job
+    question: How do I check the result of an async code sample generation job?
+  phrasing_ops: 4
   slug: speakeasy-codesamples-api
 - baseURL: https://api.prod.speakeasy.com
   baseurl_source: declared
   description: REST APIs for managing events captured by a speakeasy binary (CLI, GitHub Action etc)
   name: Speakeasy Events API
+  phrasing_intents:
+  - id: searchWorkspaceEvents
+    intent: Search events in a workspace
+    question: How do I find CLI events in a workspace that failed?
+  - id: postWorkspaceEvents
+    intent: Send CLI or registry events to a workspace
+    question: How do I store new events for a workspace in Speakeasy?
+  - id: getWorkspaceEventsByTarget
+    intent: Get events for a target
+    question: What events happened for one target in a workspace?
+  - id: getWorkspaceTargets
+    intent: List workspace targets
+    question: Which targets have events in my workspace?
+  - id: getWorkspaceTargetsDeprecated
+    intent: List a workspace's event targets (deprecated)
+    question: Which targets are receiving events for a workspace?
+  phrasing_ops: 5
   slug: speakeasy-events-api
 - baseURL: https://api.prod.speakeasy.com
   baseurl_source: declared
   description: REST APIs for managing the github integration
   name: Speakeasy Github API
+  phrasing_intents:
+  - id: getGithubSetupState
+    intent: Get the setup state of a GitHub repo
+    question: Is my GitHub repo set up for code samples yet?
+  - id: checkGithubAccess
+    intent: Check access to a GitHub repo
+    question: Do I have access to a particular GitHub repository?
+  - id: linkGithubAccess
+    intent: Link GitHub access to a repo
+    question: How do I link my GitHub installation to a repository?
+  - id: githubCheckPublishingPRs
+    intent: Check pending publishing PRs in a repo
+    question: Are there pending publishing PRs in a package repo?
+  - id: githubCheckPublishingSecrets
+    intent: Check publishing secrets for a generation lock
+    question: What publishing secrets are still missing for my SDK generation?
+  - id: githubStorePublishingSecrets
+    intent: Store publishing secrets in a repo
+    question: How do I store the registry publishing secrets for a package?
+  - id: githubConfigureCodeSamples
+    intent: Configure code samples in a repo
+    question: How do I generate code samples for a repository?
+  - id: githubConfigureMintlifyRepo
+    intent: Configure a Mintlify repo
+    question: How do I set up a Mintlify site in a GitHub repository?
+  phrasing_ops: 11
   slug: speakeasy-github-api
 - baseURL: https://api.prod.speakeasy.com
   baseurl_source: declared
   description: REST APIs for managing Organizations (speakeasy L1 Tenancy construct)
   name: Speakeasy Organizations API
+  phrasing_intents:
+  - id: getOrganizations
+    intent: List organizations a user belongs to
+    question: Which organizations does the current user have access to?
+  - id: createOrganization
+    intent: Create an organization
+    question: How do I create a new organization for my account?
+  - id: getOrganization
+    intent: Get an organization
+    question: What are the details of one organization?
+  - id: createFreeTrial
+    intent: Start a free trial for an organization
+    question: How do I start a free trial for an organization?
+  - id: getOrganizationUsage
+    intent: Get an organization's billing usage
+    question: How much has my organization used in billing?
+  - id: createBillingAddOns
+    intent: Add billing add-ons to an organization
+    question: How do I add extra add-ons to my organization's bill?
+  - id: getBillingAddOns
+    intent: List an organization's billing add-ons
+    question: What add-ons are billed on my organization?
+  - id: deleteBillingAddOn
+    intent: Remove a billing add-on
+    question: How do I stop billing for one add-on?
+  phrasing_ops: 8
   slug: speakeasy-organizations-api
 - baseURL: https://api.prod.speakeasy.com
   baseurl_source: declared
   description: The PublishingTokens API from Speakeasy — 4 operation(s) for publishingtokens.
   name: Speakeasy PublishingTokens API
+  phrasing_intents:
+  - id: getPublishingToken
+    intent: Get the publishing token for my workspace
+    question: What publishing token does my workspace currently have?
+  - id: createPublishingToken
+    intent: Create a publishing token for a target
+    question: How do I generate a publishing token for a registry or CLI target?
+  - id: getPublishingTokenByID
+    intent: Get a publishing token
+    question: What are the details of a specific publishing token?
+  - id: updatePublishingTokenExpiration
+    intent: Extend a publishing token's expiry
+    question: How do I make an existing publishing token last longer?
+  - id: deletePublishingToken
+    intent: Delete a publishing token
+    question: How do I revoke a publishing token I no longer need?
+  - id: getPublishingTokenTargetByID
+    intent: Get the target of a publishing token
+    question: Which registry or CLI target does a publishing token point to?
+  - id: getPublishingTokenPublicMetadata
+    intent: Get a publishing token's public metadata
+    question: Can I read the public metadata attached to a publishing token?
+  phrasing_ops: 7
   slug: speakeasy-publishingtokens-api
 - baseURL: https://api.prod.speakeasy.com
   baseurl_source: declared
   description: REST APIs for managing reports (lint reports, change reports, etc)
   name: Speakeasy Reports API
+  phrasing_intents:
+  - id: uploadReport
+    intent: Upload a linting or changes report
+    question: How do I upload a generated linting report for a document?
+  - id: getLintingReportSignedUrl
+    intent: Get a signed URL for a linting report
+    question: How do I download the linting report for a document?
+  - id: getChangesReportSignedUrl
+    intent: Get a signed URL for a changes report
+    question: Where do I download the changes report for a document?
+  phrasing_ops: 3
   slug: speakeasy-reports-api
 - baseURL: https://api.prod.speakeasy.com
   baseurl_source: declared
   description: The SchemaStore API from Speakeasy — 1 operation(s) for schemastore.
   name: Speakeasy SchemaStore API
+  phrasing_intents:
+  - id: getSchemaStoreItem
+    intent: Get an OpenAPI schema from the store
+    question: Where can I fetch an OpenAPI spec from the schema store?
+  - id: createSchemaStoreItem
+    intent: Store an OpenAPI schema in the store
+    question: How do I add an OpenAPI spec to the schema store?
+  phrasing_ops: 2
   slug: speakeasy-schemastore-api
 - baseURL: https://api.prod.speakeasy.com
   baseurl_source: declared
   description: REST APIs for managing subscriptions
   name: Speakeasy Subscriptions API
+  phrasing_intents:
+  - id: ignoreSubscriptionNamespace
+    intent: Ignore a namespace on a subscription
+    question: How do I stop a subscription from receiving events from a namespace?
+  - id: activateSubscriptionNamespace
+    intent: Reactivate an ignored namespace
+    question: How do I start a subscription receiving events from a namespace again?
+  phrasing_ops: 2
   slug: speakeasy-subscriptions-api
 - baseURL: https://api.prod.speakeasy.com
   baseurl_source: declared
   description: REST APIs for managing LLM OAS suggestions
   name: Speakeasy Suggest API
+  phrasing_intents:
+  - id: suggestOpenAPI
+    intent: Get suggestions to improve an OpenAPI document
+    question: How do I get an LLM to suggest improvements to my OpenAPI document?
+  - id: suggest
+    intent: Get suggestions for an OpenAPI summary
+    question: Can I get suggestions for an OpenAPI document from just its summary?
+  - id: suggestItems
+    intent: Get suggestions for a list of items
+    question: Can I get one suggestion back for each item in a list?
+  - id: suggestOpenAPIRegistry
+    intent: Get suggestions for a registry OpenAPI document
+    question: Can I get suggestions for an OpenAPI document stored in the registry?
+  phrasing_ops: 4
   slug: speakeasy-suggest-api
 - baseURL: https://api.prod.speakeasy.com
   baseurl_source: declared
   description: REST APIs for managing Workspaces (speakeasy tenancy)
   name: Speakeasy Workspaces API
+  phrasing_intents:
+  - id: getWorkspaces
+    intent: List workspaces I have access to
+    question: Which workspaces can I see across my organization?
+  - id: getWorkspaceByContext
+    intent: Get the workspace for the current context
+    question: Which workspace does my current context point to?
+  - id: createWorkspace
+    intent: Create a new workspace
+    question: How do I create a new workspace for my team?
+  - id: getWorkspace
+    intent: Get a workspace's details
+    question: What are the details of a specific workspace?
+  - id: updateWorkspaceDetails
+    intent: Update a workspace's details
+    question: How do I rename a workspace or change its slug?
+  - id: getWorkspaceSettings
+    intent: Get a workspace's settings
+    question: What settings are configured for a workspace?
+  - id: updateWorkspaceSettings
+    intent: Update a workspace's settings
+    question: How do I change the webhook URL for a workspace?
+  - id: getWorkspaceTeam
+    intent: List a workspace's team members
+    question: Who are the members of a particular workspace?
+  phrasing_ops: 15
   slug: speakeasy-workspaces-api
 - baseURL: https://api.prod.speakeasy.com
   baseurl_source: declared
   description: REST APIs for managing short URLs
   name: Speakeasy Short URLs API
+  phrasing_intents:
+  - id: create
+    intent: Shorten a long URL
+    question: How do I turn a long link into a short one?
+  phrasing_ops: 1
   slug: speakeasy-short-urls-api
 artifact_total: 200
 asyncapis:
@@ -525,6 +747,21 @@ common:
   title: ''
   type: Contact
   url: mailto:sales@speakeasy.com
+- group: commercial
+  href: https://artifacts.apis.io/speakeasy/terms/speakeasy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/speakeasy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/speakeasy/privacy/speakeasy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/speakeasy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/speakeasy/eligibility/speakeasy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/speakeasy-eligibility.yml
 created: '2025-01-08'
 description: Speakeasy provides an AI control plane platform that lets enterprises govern, secure, and observe AI agents, MCP servers, and Skills. The platform integrates with existing identity providers to assign permissioned identities to each agent and enforces policy in real time. It offers audit logs, compliance reporting, and deployment through existing MDM solutions for security, compliance, and AI enablement teams.
 examples:
@@ -912,18 +1149,18 @@ modified: '2026-05-19'
 name: Speakeasy
 nav: Providers
 network: true
-overview: 'Speakeasy publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifacts API, Auth API, CodeSamples API, and 17 more. Tagged areas include Artificial Intelligence, Documentation, MCP, Platform, and SDK.
+overview: 'Speakeasy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Artifacts API, Auth API, CodeSamples API, and 17 more. Tagged areas include Artificial Intelligence, Documentation, MCP, Platform, and SDK.
 
 
   The Speakeasy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Speakeasy''s developer surface includes getting-started guide, CLI, support, API reference, authentication, documentation, engineering blog, and 61 more developer resources.'
+  Speakeasy''s developer surface includes getting-started guide, CLI, support, API reference, authentication, documentation, engineering blog, and 64 more developer resources.'
 plans:
 - name: Speakeasy Plans Pricing
   plan_count: 5
   slug: speakeasy-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Speakeasy Rate Limits
@@ -954,23 +1191,40 @@ rules:
   slug: speakeasy-rules
 score:
   band: exemplar
-  composite: 70.7
+  composite: 72.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.32
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 46
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.0
   facets:
-    access_clarity: 96.1
+    access_clarity: 91.5
     contract_governance: 45.5
-    contract_quality: 69.7
-    developer_ergonomics: 61.3
-    discoverability: 66.7
-    operational_transparency: 61.8
-  previous_composite: 72.6
+    contract_quality: 69.8
+    developer_ergonomics: 67.3
+    discoverability: 76.7
+    operational_transparency: 61.9
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -992,9 +1246,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -25,32 +25,36 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
-  human_in_the_loop: 0
+- acting_count: 76
+  human_in_the_loop: 1
   name: Google Android Agentic Access
-  operation_count: 15
+  operation_count: 140
   slug: google-android-agentic-access
-  summary_line: 15 operations · 7 acting
-api_count: 1
+  summary_line: 140 operations · 76 acting · 1 human-in-the-loop
+api_count: 23
 apis:
 - description: The Android Device Provisioning Partner API allows device resellers and enterprise mobility management providers to programmatically manage zero-touch enrollment for enterprise Android devices, includ
   name: Android Device Provisioning Partner API
@@ -64,46 +68,116 @@ apis:
 - description: The Cloud Testing API powers Firebase Test Lab, enabling developers to test Android and iOS apps on real and virtual devices hosted in Google data centers, including instrumentation tests and robo tes
   name: Cloud Testing API
   slug: cloud-testing-api
-- baseURL: https://androidmanagement.googleapis.com
-  baseurl_source: declared
-  description: The Android Management API API from Google Android — 2 operation(s) for android management api.
-  name: Google Android Management API
-  slug: google-android-android-management-api-api
-- baseURL: https://androidmanagement.googleapis.com
-  baseurl_source: declared
-  description: The Device API from Google Android — 1 operation(s) for device.
-  name: Google Android Device API
-  slug: google-android-device-api
-- baseURL: https://androidmanagement.googleapis.com
-  baseurl_source: declared
-  description: The Devices API from Google Android — 1 operation(s) for devices.
-  name: Google Android Devices API
-  slug: google-android-devices-api
-- baseURL: https://androidmanagement.googleapis.com
-  baseurl_source: declared
-  description: The EnrollmentTokens API from Google Android — 1 operation(s) for enrollmenttokens.
-  name: Google Android EnrollmentTokens API
-  slug: google-android-enrollmenttokens-api
-- baseURL: https://androidmanagement.googleapis.com
-  baseurl_source: declared
-  description: The Enterprises API from Google Android — 1 operation(s) for enterprises.
-  name: Google Android Enterprises API
-  slug: google-android-enterprises-api
-- baseURL: https://androidmanagement.googleapis.com
-  baseurl_source: declared
-  description: The Policies API from Google Android — 1 operation(s) for policies.
-  name: Google Android Policies API
-  slug: google-android-policies-api
-- baseURL: https://androidmanagement.googleapis.com
-  baseurl_source: declared
-  description: The Policy API from Google Android — 1 operation(s) for policy.
-  name: Google Android Policy API
-  slug: google-android-policy-api
 - baseURL: https://androiddeviceprovisioning.googleapis.com
   baseurl_source: declared
-  description: The Web Apps API from Google Android — 1 operation(s) for web apps.
-  name: Google Android Web Apps API
-  slug: google-android-web-apps-api
+  description: The Customers API from Google Android — 9 operation(s) for customers.
+  name: Google Android Customers API
+  slug: google-android-customers-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Devices API from Google Android — 4 operation(s) for devices.
+  name: Google Android Devices API
+  slug: google-android-devices-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The EnrollmentTokens API from Google Android — 1 operation(s) for enrollmenttokens.
+  name: Google Android Enrollment Tokens API
+  slug: google-android-enrollmenttokens-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Enterprises API from Google Android — 35 operation(s) for enterprises.
+  name: Google Android Enterprises API
+  slug: google-android-enterprises-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Entitlements API from Google Android — 2 operation(s) for entitlements.
+  name: Google Android Entitlements API
+  slug: google-android-entitlements-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Grouplicenses API from Google Android — 2 operation(s) for grouplicenses.
+  name: Google Android Grouplicenses API
+  slug: google-android-grouplicenses-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Grouplicenseusers API from Google Android — 1 operation(s) for grouplicenseusers.
+  name: Google Android Grouplicenseusers API
+  slug: google-android-grouplicenseusers-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Installs API from Google Android — 2 operation(s) for installs.
+  name: Google Android Installs API
+  slug: google-android-installs-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Managedconfigurationsfordevice API from Google Android — 2 operation(s) for managedconfigurationsfordevice.
+  name: Google Android Managedconfigurationsfordevice API
+  slug: google-android-managedconfigurationsfordevice-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Managedconfigurationsforuser API from Google Android — 2 operation(s) for managedconfigurationsforuser.
+  name: Google Android Managedconfigurationsforuser API
+  slug: google-android-managedconfigurationsforuser-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Managedconfigurationssettings API from Google Android — 1 operation(s) for managedconfigurationssettings.
+  name: Google Android Managedconfigurationssettings API
+  slug: google-android-managedconfigurationssettings-api
+- baseURL: https://androiddeviceprovisioning.googleapis.com
+  baseurl_source: declared
+  description: The Operations API from Google Android — 1 operation(s) for operations.
+  name: Google Android Operations API
+  slug: google-android-operations-api
+- baseURL: https://androiddeviceprovisioning.googleapis.com
+  baseurl_source: declared
+  description: The Partners API from Google Android — 13 operation(s) for partners.
+  name: Google Android Partners API
+  slug: google-android-partners-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Permissions API from Google Android — 1 operation(s) for permissions.
+  name: Google Android Permissions API
+  slug: google-android-permissions-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Products API from Google Android — 7 operation(s) for products.
+  name: Google Android Products API
+  slug: google-android-products-api
+- baseURL: https://androidmanagement.googleapis.com
+  baseurl_source: declared
+  description: The ProvisioningInfo API from Google Android — 1 operation(s) for provisioninginfo.
+  name: Google Android Provisioning Info API
+  slug: google-android-provisioninginfo-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Serviceaccountkeys API from Google Android — 2 operation(s) for serviceaccountkeys.
+  name: Google Android Serviceaccountkeys API
+  slug: google-android-serviceaccountkeys-api
+- baseURL: https://androidmanagement.googleapis.com
+  baseurl_source: declared
+  description: The SignupUrls API from Google Android — 1 operation(s) for signupurls.
+  name: Google Android Signup URLs API
+  slug: google-android-signupurls-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Storelayoutclusters API from Google Android — 2 operation(s) for storelayoutclusters.
+  name: Google Android Storelayoutclusters API
+  slug: google-android-storelayoutclusters-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Storelayoutpages API from Google Android — 2 operation(s) for storelayoutpages.
+  name: Google Android Storelayoutpages API
+  slug: google-android-storelayoutpages-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Users API from Google Android — 5 operation(s) for users.
+  name: Google Android Users API
+  slug: google-android-users-api
+- baseURL: https://androidenterprise.googleapis.com
+  baseurl_source: declared
+  description: The Webapps API from Google Android — 2 operation(s) for webapps.
+  name: Google Android Webapps API
+  slug: google-android-webapps-api
 arazzos:
 - description: Confirm the target policy exists, mint an enrollment token, then poll the fleet until the new device appears.
   name: Google Android Enroll a Device and Confirm It Checked In
@@ -129,7 +203,7 @@ arazzos:
 - description: Create a hosted web app, confirm it registered, then add it to a policy so it installs on the fleet.
   name: Google Android Publish a Web App and Push It to a Policy
   slug: google-android-web-app-publishing-workflow
-artifact_total: 57
+artifact_total: 127
 collections:
 - collection_type: open
   name: Android Management Android Management API API
@@ -159,6 +233,50 @@ collections:
   name: Android Management API
   slug: open-google-android
 common:
+- group: design
+  href: https://artifacts.apis.io/google-android/rules/google-android-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-android-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-android/json-ld/google-android-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-android-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-android/vocabulary/google-android-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-android-vocabulary.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://cloud.google.com/security/compliance/offerings
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://cloud.google.com/products#product-launch-stages
+- group: other
+  href: https://artifacts.apis.io/google-android/hosts/google-android-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-android-hosts.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S524009570:1794455785375453
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.google.com/
 - group: commercial
   href: https://artifacts.apis.io/google-android/plans/google-android-plans-pricing.yml
   title: ''
@@ -177,7 +295,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://google.com
+  url: https://developers.google.com/android/management
 - group: other
   href: https://artifacts.apis.io/google-android/capabilities/google-android-capability-edges.yml
   title: ''
@@ -365,6 +483,26 @@ common:
   title: ''
   type: StatusPage
   url: https://status.cloud.google.com/
+- group: commercial
+  href: https://artifacts.apis.io/google-android/terms/google-android-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-android-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-android/privacy/google-android-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-android-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-android/eligibility/google-android-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-android-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-android/ai-preferences/google-android-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-android-ai-preferences.yml
 created: '2024-01-01'
 description: Android is a mobile operating system developed by Google, based on a modified version of the Linux kernel and other open-source software. It powers billions of devices worldwide including smartphones, tablets, TVs, and wearables.
 features:
@@ -403,39 +541,210 @@ integrations:
   name: Android Studio
 - description: Use Android Jetpack libraries for architecture, UI, and behavior best practices.
   name: Jetpack Libraries
+json_schemas:
+- name: AdministratorWebTokenSpec
+  property_count: 8
+  slug: google-android-administrator-web-token-spec
+- name: AppRestrictionsSchema
+  property_count: 2
+  slug: google-android-app-restrictions-schema
+- name: Application
+  property_count: 22
+  slug: google-android-application
+- name: AuthenticationToken
+  property_count: 1
+  slug: google-android-authentication-token
+- name: ClaimDeviceRequest
+  property_count: 8
+  slug: google-android-claim-device-request
+- name: Command
+  property_count: 19
+  slug: google-android-command
+- name: Company
+  property_count: 9
+  slug: google-android-company
+- name: Configuration
+  property_count: 11
+  slug: google-android-configuration
+- name: CustomerApplyConfigurationRequest
+  property_count: 2
+  slug: google-android-customer-apply-configuration-request
+- name: CustomerListCustomersResponse
+  property_count: 2
+  slug: google-android-customer-list-customers-response
+- name: CustomerListDevicesResponse
+  property_count: 2
+  slug: google-android-customer-list-devices-response
+- name: Device
+  property_count: 6
+  slug: google-android-device
+- name: DeviceState
+  property_count: 1
+  slug: google-android-device-state
+- name: DevicesListResponse
+  property_count: 1
+  slug: google-android-devices-list-response
+- name: Empty
+  property_count: 0
+  slug: google-android-empty
+- name: EnrollmentToken
+  property_count: 4
+  slug: google-android-enrollment-token
+- name: Enterprise
+  property_count: 7
+  slug: google-android-enterprise
+- name: Entitlement
+  property_count: 2
+  slug: google-android-entitlement
+- name: EntitlementsListResponse
+  property_count: 1
+  slug: google-android-entitlements-list-response
+- name: FindDevicesByOwnerRequest
+  property_count: 5
+  slug: google-android-find-devices-by-owner-request
+- name: GroupLicense
+  property_count: 6
+  slug: google-android-group-license
+- name: GroupLicenseUsersListResponse
+  property_count: 1
+  slug: google-android-group-license-users-list-response
+- name: GroupLicensesListResponse
+  property_count: 1
+  slug: google-android-group-licenses-list-response
+- name: Install
+  property_count: 3
+  slug: google-android-install
+- name: InstallsListResponse
+  property_count: 1
+  slug: google-android-installs-list-response
+- name: ManagedConfiguration
+  property_count: 4
+  slug: google-android-managed-configuration
+- name: ManagedConfigurationsForDeviceListResponse
+  property_count: 1
+  slug: google-android-managed-configurations-for-device-list-response
+- name: ManagedConfigurationsForUserListResponse
+  property_count: 1
+  slug: google-android-managed-configurations-for-user-list-response
+- name: ManagedConfigurationsSettingsListResponse
+  property_count: 1
+  slug: google-android-managed-configurations-settings-list-response
+- name: NotificationSet
+  property_count: 2
+  slug: google-android-notification-set
+- name: Operation
+  property_count: 5
+  slug: google-android-operation
+- name: Permission
+  property_count: 3
+  slug: google-android-permission
+- name: Policy
+  property_count: 104
+  slug: google-android-policy
+- name: ProductPermissions
+  property_count: 2
+  slug: google-android-product-permissions
+- name: Product
+  property_count: 26
+  slug: google-android-product
+- name: ProductSet
+  property_count: 3
+  slug: google-android-product-set
+- name: ProductsApproveRequest
+  property_count: 2
+  slug: google-android-products-approve-request
+- name: ProductsGenerateApprovalUrlResponse
+  property_count: 1
+  slug: google-android-products-generate-approval-url-response
+- name: ProductsListResponse
+  property_count: 3
+  slug: google-android-products-list-response
+- name: ProvisioningInfo
+  property_count: 11
+  slug: google-android-provisioning-info
+- name: ServiceAccountKey
+  property_count: 4
+  slug: google-android-service-account-key
+- name: ServiceAccountKeysListResponse
+  property_count: 1
+  slug: google-android-service-account-keys-list-response
+- name: ServiceAccount
+  property_count: 2
+  slug: google-android-service-account
+- name: SignupInfo
+  property_count: 3
+  slug: google-android-signup-info
+- name: SignupUrl
+  property_count: 2
+  slug: google-android-signup-url
+- name: StoreCluster
+  property_count: 4
+  slug: google-android-store-cluster
+- name: StoreLayoutClustersListResponse
+  property_count: 1
+  slug: google-android-store-layout-clusters-list-response
+- name: StoreLayoutPagesListResponse
+  property_count: 1
+  slug: google-android-store-layout-pages-list-response
+- name: StoreLayout
+  property_count: 2
+  slug: google-android-store-layout
+- name: StorePage
+  property_count: 3
+  slug: google-android-store-page
+- name: UnclaimDeviceRequest
+  property_count: 5
+  slug: google-android-unclaim-device-request
+- name: User
+  property_count: 6
+  slug: google-android-user
+- name: UsersListResponse
+  property_count: 1
+  slug: google-android-users-list-response
+- name: WebApp
+  property_count: 7
+  slug: google-android-web-app
+- name: WebAppsListResponse
+  property_count: 1
+  slug: google-android-web-apps-list-response
+jsonld:
+- class_count: 120
+  name: Google Android Context
+  property_count: 246
+  slug: google-android-context
 layout: provider
 modified: '2026-09-16'
 name: Google Android
 nav: Providers
 network: true
-overview: 'Google Android publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Management API, Device API, Devices API, and 9 more. Tagged areas include Android, Google, Mobile Development, Mobile Operating System, and Open Source.
+overview: 'Google Android publishes 23 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Customers API, Devices API, Enrollment Tokens API, and 23 more. Tagged areas include Android, Google, Mobile Development, Mobile Operating System, and Open Source.
 
 
-  The Google Android catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Android catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Google Android''s developer surface includes authentication, changelog, developer portal, engineering blog, support, Stack Overflow tag, YouTube channel, and 37 more developer resources.'
+  Google Android''s developer surface includes sandbox, documentation, authentication, changelog, developer portal, engineering blog, support, and 51 more developer resources.'
 plans:
 - name: Google Android Plans Pricing
   plan_count: 3
   slug: google-android-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Google Android Rate Limits
   slug: google-android-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 92
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Google Android API Rules
-  rule_count: 51
+  rule_count: 66
   severity_counts:
-    error: 49
+    error: 56
     hint: 0
     info: 1
-    warn: 1
+    warn: 9
   slug: google-android-rules
 scopes:
 - name: Google Android Scopes
@@ -443,32 +752,49 @@ scopes:
   slug: google-android-scopes
   summary_line: 9 scopes
 score:
-  band: developing
-  composite: 49.3
+  band: strong
+  composite: 64.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 59.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.29
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 45.5
+    artifact_dirs: 43
+    catalog_earned: 69.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.5
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
-    contract_governance: 18.2
-    contract_quality: 43.5
-    developer_ergonomics: 45.2
-    discoverability: 69.6
-    operational_transparency: 52.6
-  previous_composite: 49.3
+    access_clarity: 59.6
+    contract_governance: 22.0
+    contract_quality: 77.7
+    developer_ergonomics: 52.4
+    discoverability: 75.0
+    operational_transparency: 57.1
+  previous_composite: 64.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 8
+      marker_coverage: 71.0
+      total: 31
     mcp: derived
   regulatory:
     applies: true
@@ -476,12 +802,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 22.2
+    score: 11.1
 screenshot: https://apis.io/screenshots/google-android/google-android-2026-06-20T182012.png
 security:
 - kind: authentication
@@ -518,5 +844,5 @@ use_cases:
   name: Device Fleet Management
 - description: Automate testing of Android apps across device configurations using Cloud Testing.
   name: App Quality Assurance
-website: https://google.com
+website: https://developers.google.com/android/management
 ---

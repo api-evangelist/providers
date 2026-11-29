@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 6
   human_in_the_loop: 0
-  name: Ncbi Agentic Access
-  operation_count: 107
+  name: National Center for Biotechnology Information (NCBI) Agentic Access
+  operation_count: 115
   slug: ncbi-agentic-access
-  summary_line: 107 operations · 5 acting
+  summary_line: 115 operations · 6 acting
 api_count: 1
 apis:
 - description: The Entrez Programming Utilities (E-utilities) are the public API to the NCBI Entrez system, providing access to over 38 Entrez databases including PubMed, GenBank (Nuccore), Gene, Taxonomy, and Prote
@@ -66,48 +70,49 @@ apis:
 - description: The PMC OAI-PMH (Open Archives Initiative Protocol for Metadata Harvesting) service allows bulk harvesting of metadata for all items in the PMC archive and full-text content for articles with Creative
   name: PMC OAI-PMH Service
   slug: pmc-oai-pmh-service
-- baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
-  baseurl_source: declared
+- baseURL: https://api.ncbi.nlm.nih.gov/datasets/v2
+  baseurl_source: contract
   description: '#### Options to download BioSample data. This BioSample service allows you to get BioSample data as a data report.'
   name: National Center for Biotechnology Information (NCBI) BioSample API
   slug: ncbi-biosample-api
-- baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
-  baseurl_source: declared
+- baseURL: https://api.ncbi.nlm.nih.gov/datasets/v2
+  baseurl_source: contract
   description: '#### Options to download gene data, including the associated sequence and metadata. These gene services allow you to get gene metadata as a data report or download gene, transcript and protein sequenc'
   name: National Center for Biotechnology Information (NCBI) Gene API
   slug: ncbi-gene-api
-- baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
-  baseurl_source: declared
+- baseURL: https://api.ncbi.nlm.nih.gov/datasets/v2
+  baseurl_source: contract
   description: '#### Options to download assembled genome data, including the associated sequence, annotation and metadata. These genome services allow you to get genome metadata as a data report or download genome, '
   name: National Center for Biotechnology Information (NCBI) Genome API
   slug: ncbi-genome-api
-- baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
-  baseurl_source: declared
+- baseURL: https://api.ncbi.nlm.nih.gov/datasets/v2
+  baseurl_source: contract
   description: '#### Options to download RefSeq organelle genome data, including the associated sequence and metadata. These organelle services allow you to get RefSeq organelle genome metadata as a data report or do'
   name: National Center for Biotechnology Information (NCBI) Organelle API
   slug: ncbi-organelle-api
-- baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
-  baseurl_source: declared
+- baseURL: https://api.ncbi.nlm.nih.gov/datasets/v2
+  baseurl_source: contract
   description: '#### Options to download prokaryote gene data, including the associated sequence and metadata. These gene services allow you to download gene and protein sequence, and metadata as a prokaryote gene da'
   name: National Center for Biotechnology Information (NCBI) Prokaryote API
   slug: ncbi-prokaryote-api
-- baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
-  baseurl_source: declared
+- baseURL: https://api.ncbi.nlm.nih.gov/datasets/v2
+  baseurl_source: contract
   description: '#### Options to download taxonomy data. These taxonomy services allow you to get taxonomy data as a data report or download taxonomy data as a taxonomy data package, for taxonomic nodes in NCBI Taxono'
   name: National Center for Biotechnology Information (NCBI) Taxonomy API
   slug: ncbi-taxonomy-api
-- baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
-  baseurl_source: declared
+- baseURL: https://api.ncbi.nlm.nih.gov/datasets/v2
+  baseurl_source: contract
+  conformant_ops: 1
   description: '#### Retrieve the current version of all NCBI Datasets services. NCBI Datasets services follow the [Semantic Versioning 2.0.0 Schema](https://semver.org/spec/v2.0.0.html).'
   name: National Center for Biotechnology Information (NCBI) Version API
   slug: ncbi-version-api
-- baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
-  baseurl_source: declared
+- baseURL: https://api.ncbi.nlm.nih.gov/datasets/v2
+  baseurl_source: contract
   description: '#### Options to download virus genome data, including the associated sequence and metadata. These virus services allow you to get virus genome metadata as a data report or download genome and protein '
   name: National Center for Biotechnology Information (NCBI) Virus API
   slug: ncbi-virus-api
-- baseURL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
-  baseurl_source: declared
+- baseURL: https://blast.ncbi.nlm.nih.gov/blast
+  baseurl_source: contract
   description: BLAST sequence search submission and retrieval
   name: National Center for Biotechnology Information (NCBI) BLAST API
   slug: ncbi-blast-api
@@ -223,6 +228,26 @@ common:
   title: ''
   type: FinOps
   url: https://kinlane.github.io/ncbi/finops/overview.yml
+- group: commercial
+  href: https://artifacts.apis.io/ncbi/terms/ncbi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ncbi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ncbi/eligibility/ncbi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ncbi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ncbi/ai-preferences/ncbi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ncbi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ncbi/data-license/ncbi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ncbi-data-license.yml
 created: '2026-06-13'
 description: The National Center for Biotechnology Information (NCBI) provides a suite of free, publicly accessible REST APIs for querying and retrieving biological and biomedical data. Offerings include the Entrez Programming Utilities (E-utilities) for searching and fetching records across 38 databases including PubMed, GenBank, Gene, and Taxonomy; the BLAST URL API for homology sequence searching; the NCBI Datasets API for downloading genomic, gene, and taxonomy data; and PubChem APIs for chemical compound data. PMC developer tools provide Open Access article retrieval, metadata harvesting, identifier conversion, and citation export.
 examples:
@@ -289,13 +314,13 @@ modified: '2026-06-13'
 name: National Center for Biotechnology Information (NCBI)
 nav: Providers
 network: true
-overview: 'National Center for Biotechnology Information (NCBI) publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including BioSample API, Gene API, Genome API, and 15 more. Tagged areas include Bioinformatics, Genomics, Life Sciences, PubMed, and Sequences.
+overview: 'National Center for Biotechnology Information (NCBI) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including BioSample API, Gene API, Genome API, and 15 more. Tagged areas include Bioinformatics, Genomics, Life Sciences, PubMed, and Sequences.
 
 
   The National Center for Biotechnology Information (NCBI) catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  National Center for Biotechnology Information (NCBI)''s developer surface includes authentication, support, status page, engineering blog, YouTube channel, and 10 more developer resources.'
+  National Center for Biotechnology Information (NCBI)''s developer surface includes authentication, support, status page, engineering blog, YouTube channel, and 14 more developer resources.'
 plans:
 - name: Blast
   plan_count: 1
@@ -318,7 +343,7 @@ plans:
 - name: Pubchem Pug Rest
   plan_count: 1
   slug: pubchem-pug-rest
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Blast
@@ -355,9 +380,26 @@ rules:
   slug: ncbi-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.4
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 12.1
+      score: 11.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.57
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 50.3
     catalog_earned_first_party: 0.0
     catalog_gap: 64.8
@@ -365,13 +407,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 23.4
     contract_governance: 9.8
-    contract_quality: 52.3
+    contract_quality: 57.0
     developer_ergonomics: 50.0
-    discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 35.4
+    discoverability: 66.1
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     contracts:
@@ -384,9 +432,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -394,11 +442,11 @@ score:
 screenshot: https://apis.io/screenshots/ncbi/ncbi-2026-06-20T190109.png
 security:
 - kind: authentication
-  name: Ncbi Authentication
+  name: National Center for Biotechnology Information (NCBI) Authentication
   slug: ncbi-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Ncbi Domain Security
+  name: National Center for Biotechnology Information (NCBI) Domain Security
   slug: ncbi-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: ncbi

@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -328,6 +332,31 @@ common:
   title: ''
   type: Contact
   url: mailto:support@env0.com
+- group: commercial
+  href: https://artifacts.apis.io/env0/terms/env0-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/env0-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/env0/privacy/env0-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/env0-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/env0/compliance/env0-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/env0-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/env0/eligibility/env0-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/env0-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/env0/ai-preferences/env0-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/env0-ai-preferences.yml
 created: '2026-03-27'
 description: env0 -- now trading as "env zero" -- is an infrastructure-as-code automation and cloud governance platform for Terraform, OpenTofu, Terragrunt, Pulumi, CloudFormation, Kubernetes and Helm. It provisions and manages cloud environments from reusable templates, orchestrates multi-environment workflows with dependencies, enforces custom approval and guardrail policies, detects and remediates infrastructure drift, runs a private module and provider registry, and adds cost estimation, actual-cost visibility and budget thresholds on top. The public REST API at https://api.env0.com publishes 327 operations across 30 areas and authenticates with HTTP Basic using an API Key ID and Secret. env zero also ships a first-party CLI, a Terraform provider, an official MCP server, a published Agent Skill and a conformant A2A agent card.
 finops:
@@ -348,18 +377,18 @@ modified: '2026-09-06'
 name: Env0
 nav: Providers
 network: true
-overview: 'Env0 publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Configuration API, Deployments API, and 9 more. Tagged areas include FinOps, Infrastructure as Code, DevOps, Cloud, and Terraform.
+overview: 'Env0 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Agents API, Configuration API, Deployments API, and 9 more. Tagged areas include FinOps, Infrastructure as Code, DevOps, Cloud, and Terraform.
 
 
   The Env0 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Env0''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 31 more developer resources.'
+  Env0''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Env0 Plans Pricing
   plan_count: 3
   slug: env0-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Env0 Rate Limits
@@ -379,9 +408,26 @@ rules:
   slug: env0-rules
 score:
   band: strong
-  composite: 64.7
+  composite: 65.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 62.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.22
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -389,13 +435,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 55.3
+    contract_quality: 57.1
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 64.7
+    operational_transparency: 38.1
+  previous_composite: 65.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -411,9 +457,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

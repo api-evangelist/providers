@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Developer API for real-time and historical motorsports data across multiple racing series.
@@ -79,19 +83,30 @@ modified: '2026-09-16'
 name: Racing Data
 nav: Providers
 network: true
-overview: Racing Data is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Motorsports, Formula One, IndyCar, Racing, and Statistics.
+overview: Racing Data is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Motorsports, Formula One, Indy Car, Racing, and Statistics.
 plans:
 - name: Racing Data Plans Pricing
   plan_count: 3
   slug: racing-data-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Racing Data Rate Limits
   slug: racing-data-rate-limits
 score:
   band: minimal
-  composite: 7.0
+  composite: 6.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 8.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.61
   coverage:
     artifact_dirs: 6
     catalog_earned: 38.0
@@ -101,21 +116,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 7.0
+    operational_transparency: 7.1
+  previous_composite: 6.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -125,7 +141,7 @@ slug: racing-data
 tags:
 - Motorsports
 - Formula One
-- IndyCar
+- Indy Car
 - Racing
 - Statistics
 - Real-Time Data

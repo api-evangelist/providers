@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 17.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -87,6 +91,7 @@ apis:
   slug: zora-coins-api
 - baseURL: https://api.zora.co/graphql
   baseurl_source: declared
+  conformant_ops: 1
   description: The CoinsList API from Zora — 1 operation(s) for coinslist.
   name: Zora CoinsList API
   slug: zora-coinslist-api
@@ -97,6 +102,7 @@ apis:
   slug: zora-coinswaps-api
 - baseURL: https://api.zora.co/graphql
   baseurl_source: declared
+  conformant_ops: 1
   description: The ContentCoinPoolConfig API from Zora — 1 operation(s) for contentcoinpoolconfig.
   name: Zora ContentCoinPoolConfig API
   slug: zora-contentcoinpoolconfig-api
@@ -112,6 +118,7 @@ apis:
   slug: zora-createuploadjwt-api
 - baseURL: https://api.zora.co/graphql
   baseurl_source: declared
+  conformant_ops: 1
   description: The CreatorCoinPoolConfig API from Zora — 1 operation(s) for creatorcoinpoolconfig.
   name: Zora CreatorCoinPoolConfig API
   slug: zora-creatorcoinpoolconfig-api
@@ -127,11 +134,13 @@ apis:
   slug: zora-explore-api
 - baseURL: https://api.zora.co/graphql
   baseurl_source: declared
+  conformant_ops: 1
   description: The FeaturedCreators API from Zora — 1 operation(s) for featuredcreators.
   name: Zora FeaturedCreators API
   slug: zora-featuredcreators-api
 - baseURL: https://api.zora.co/graphql
   baseurl_source: declared
+  conformant_ops: 1
   description: The LatestLiveStreams API from Zora — 1 operation(s) for latestlivestreams.
   name: Zora LatestLiveStreams API
   slug: zora-latestlivestreams-api
@@ -172,11 +181,13 @@ apis:
   slug: zora-tokeninfo-api
 - baseURL: https://api.zora.co/graphql
   baseurl_source: declared
+  conformant_ops: 1
   description: The TopLiveStreams API from Zora — 1 operation(s) for toplivestreams.
   name: Zora TopLiveStreams API
   slug: zora-toplivestreams-api
 - baseURL: https://api.zora.co/graphql
   baseurl_source: declared
+  conformant_ops: 1
   description: The TraderLeaderboard API from Zora — 1 operation(s) for traderleaderboard.
   name: Zora TraderLeaderboard API
   slug: zora-traderleaderboard-api
@@ -385,7 +396,7 @@ modified: '2026-06-13'
 name: Zora
 nav: Providers
 network: true
-overview: 'Zora publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Coin API, CoinComments API, CoinHolders API, and 28 more. Tagged areas include NFT, Web3, Blockchain, Ethereum, and Layer 2.
+overview: 'Zora publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Coin API, CoinComments API, CoinHolders API, and 28 more. Tagged areas include NFT, Web3, Blockchain, Ethereum, and Layer 2.
 
 
   The Zora catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -396,7 +407,7 @@ plans:
 - name: Zora Plans Pricing
   plan_count: 3
   slug: zora-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Zora Rate Limits
@@ -415,9 +426,26 @@ rules:
   slug: zora-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 25.8
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.04
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 49.3
     catalog_earned_first_party: 0.0
     catalog_gap: 65.8
@@ -425,13 +453,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 54.2
+    contract_quality: 60.1
     developer_ergonomics: 17.9
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 25.8
+    operational_transparency: 4.8
+  previous_composite: 26.0
   provenance:
     agentic_access: derived
     contracts:
@@ -444,9 +472,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

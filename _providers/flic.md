@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 asyncapis:
@@ -120,6 +124,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/flic-llms.txt
+- group: other
+  href: https://artifacts.apis.io/flic/privacy/flic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flic-privacy-policy.yml
 created: '2026-07-17'
 description: 'Flic (Shortcut Labs) makes wireless smart buttons and dials — the Flic Button, Flic Twist, Flic Duo, and the Flic Hub — that let people control smart-home devices, lights, music, and cloud services with a single press. Its developer surface is SDK- and protocol-centric rather than a REST API: first-party flic2lib SDKs for iOS, Android, C, Linux, and Windows implement the open Flic 2 Bluetooth protocol, the Flic Hub SDK runs JavaScript modules (MQTT, OSC) on the hub, and "Cloud Buttons" deliver physical button presses to any HTTP endpoint as a signed-JWT webhook. Flic is backed by 500 Global and lists 1,000+ compatible devices and services across smart home, healthcare, retail, hospitality, and logistics.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/flic.png
@@ -134,13 +143,24 @@ overview: 'Flic is profiled on the [APIs.io](https://apis.io/) network. Tagged a
   The Flic catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Flic''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, authentication, and 11 more developer resources.'
-random_paper: 6
+  Flic''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, authentication, and 12 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 33.7
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 33.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.0
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -148,13 +168,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 33.7
+    operational_transparency: 11.9
+  previous_composite: 33.0
   provenance:
     conformance: derived
   regulatory:
@@ -162,9 +182,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.9
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -169,6 +173,31 @@ common:
   title: ''
   type: ErrorCatalog
   url: errors/boundless-bio-problem-types.yml
+- group: commercial
+  href: https://artifacts.apis.io/boundless-bio/terms/boundless-bio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boundless-bio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boundless-bio/privacy/boundless-bio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boundless-bio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/boundless-bio/eligibility/boundless-bio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/boundless-bio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/boundless-bio/ai-preferences/boundless-bio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/boundless-bio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/boundless-bio/data-license/boundless-bio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/boundless-bio-data-license.yml
 created: '2026-08-08'
 description: 'Boundless Bio (Nasdaq: BOLD) is a San Diego, California based clinical-stage, next-generation precision oncology company founded in 2018 to target extrachromosomal DNA (ecDNA) — circular, centromere-free DNA that carries high copy-number oncogene amplifications and is observed in roughly 17% of cancer patients, driving tumor heterogeneity and resistance to targeted therapy. Its proprietary Spyglass discovery platform, built on a suite of ecDNA+/- tumor models plus molecular analytics and imaging, identifies targets essential to ecDNA function, which the company drugs with small-molecule ecDNA-directed therapies (ecDTx). The clinical pipeline is led by BBI-940, a kinesin inhibitor targeting ecDNA segregation, in the Phase 1 KOMODO-1 trial in ER+/HER2- and TNBC-LAR breast cancer opened in February 2026, with earlier CHK1 (replication stress) and RNR (DNA assembly and repair) programs behind it; ECHO, its ecDNA diagnostic algorithm, reads ecDNA off routine clinical next-generation
   sequencing and is described by the company as the first ecDNA diagnostic used in clinical trials. Boundless Bio raised a $100M Series C co-led by Leaps by Bayer and RA Capital and listed on Nasdaq in 2024. It publishes no developer program, no product API, no SDKs and no API documentation of any kind; the only machine-readable surface on boundlessbio.com is the WordPress REST API (wp/v2), anonymously readable, which serves the corporate pages, the Leadership directory and the media library as JSON.'
@@ -181,27 +210,38 @@ network: true
 overview: 'Boundless Bio is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Oncology, Precision Medicine, and Drug Discovery.
 
 
-  Boundless Bio''s developer surface includes support, authentication, and 24 more developer resources.'
-random_paper: 14
+  Boundless Bio''s developer surface includes support, authentication, and 29 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 16.6
+  composite: 19.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 18.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.14
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 23.2
+    contract_quality: 2.0
+    developer_ergonomics: 28.0
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 17.6
+  previous_composite: 19.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -216,9 +256,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

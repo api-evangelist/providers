@@ -16,22 +16,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://unicornscreener.vc
@@ -67,6 +71,11 @@ apis:
   slug: unicorn-screener-screen-status-api
 artifact_total: 13
 common:
+- group: agent
+  href: https://artifacts.apis.io/unicorn-screener/mcp/unicorn-screener-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/unicorn-screener-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/unicorn-screener/capabilities/unicorn-screener-capability-edges.yml
   title: ''
@@ -134,6 +143,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://unicornscreener.vc/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/unicorn-screener/terms/unicorn-screener-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unicorn-screener-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unicorn-screener/privacy/unicorn-screener-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unicorn-screener-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unicorn-screener/eligibility/unicorn-screener-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unicorn-screener-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/unicorn-screener/ai-preferences/unicorn-screener-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/unicorn-screener-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/unicorn-screener/data-license/unicorn-screener-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unicorn-screener-data-license.yml
 created: '2026-09-10'
 description: 'Startup research and screening over an HTTP JSON API: resolve a company name, look up a startup score and summary, request an asynchronous screening, and follow its status to a permanent web memo. For early-stage company research and comparison.'
 finops:
@@ -154,18 +188,18 @@ modified: '2026-10-06'
 name: Unicorn Screener
 nav: Providers
 network: true
-overview: 'Unicorn Screener publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Autocomplete API, Request Report API, and 1 more. Tagged areas include Venture Capital, Startups, Company Research, Screening, and Investing.
+overview: 'Unicorn Screener publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Agent API, Autocomplete API, Request Report API, and 1 more. Tagged areas include Venture Capital, Startups, Company Research, Screening, and Investing.
 
 
   The Unicorn Screener catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Unicorn Screener''s developer surface includes pricing, engineering blog, support, and 12 more developer resources.'
+  Unicorn Screener''s developer surface includes pricing, engineering blog, support, and 18 more developer resources.'
 plans:
 - name: Unicorn Screener Plans Pricing
   plan_count: 3
   slug: unicorn-screener-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: Unicorn Screener Rate Limits
@@ -185,39 +219,56 @@ rules:
   slug: unicorn-screener-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.07
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 57.5
     catalog_earned_first_party: 24.0
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 13.6
-    contract_quality: 51.7
+    contract_quality: 58.5
     developer_ergonomics: 39.9
-    discoverability: 58.9
-    operational_transparency: 31.6
-  previous_composite: 43.8
+    discoverability: 68.3
+    operational_transparency: 28.6
+  previous_composite: 47.1
   provenance:
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 100.0
       total: 4
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

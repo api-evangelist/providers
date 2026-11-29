@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - baseURL: https://api.ottimate.com/v1
@@ -268,6 +272,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/PlateIQ
+- group: commercial
+  href: https://artifacts.apis.io/ottimate/terms/ottimate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ottimate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ottimate/privacy/ottimate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ottimate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ottimate/eligibility/ottimate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ottimate-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ottimate/data-license/ottimate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ottimate-data-license.yml
 created: '2026-07-17'
 description: Ottimate (formerly Plate IQ) is an AI-powered accounts payable automation platform for restaurants, hospitality, and multi-location businesses. It captures and GL-codes invoices with high accuracy via its InstantCapture engine, automates approval workflows and PO/receipt matching in Core AP, and sends vendor payments via ACH, check, or virtual card through VendorPay. Ottimate exposes a partner-provisioned REST API (OpenAPI 3.1) over JSON with OAuth2 client-credentials plus API-key auth, idempotent writes, bulk and asynchronous operations, and ERP integrations for QuickBooks, NetSuite, Sage Intacct, Acumatica, and Microsoft Dynamics.
 image: https://ottimate.com/wp-content/uploads/2025/09/ottimate-cover-image.png
@@ -280,14 +304,14 @@ modified: '2026-07-20'
 name: Ottimate
 nav: Providers
 network: true
-overview: 'Ottimate publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Batch API, Catalog API, and 6 more. Tagged areas include Company, Enterprise Saas, Accounts Payable, Invoice Automation, and Payments.
+overview: 'Ottimate publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Accounts API, Batch API, Catalog API, and 6 more. Tagged areas include Company, Enterprise Saas, Accounts Payable, Invoice Automation, and Payments.
 
 
   The Ottimate catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ottimate''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 25 more developer resources.'
-random_paper: 7
+  Ottimate''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 29 more developer resources.'
+random_paper: 13
 rate_limits:
 - limit_count: 3
   name: Plateiq Rate Limits
@@ -312,23 +336,40 @@ scopes:
   summary_line: 1 scope · client_credentials
 score:
   band: strong
-  composite: 61.3
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.63
+      facet: regulatory
+      mean: 19.5
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 56.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.65
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 51.6
+    contract_quality: 58.1
     developer_ergonomics: 66.1
     discoverability: 76.7
-    operational_transparency: 73.7
-  previous_composite: 61.6
+    operational_transparency: 69.0
+  previous_composite: 62.7
   provenance:
     conformance: first-party
     contracts:
@@ -343,9 +384,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

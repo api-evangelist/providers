@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.0
-  scored_at: '2026-11-06'
+  score: 54.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The original CB Insights REST API — 11 documented GET operations over organizations, deals (fundings, investments, portfolio exits), people, business relationships, expert collections and the credit l
@@ -324,13 +328,38 @@ common:
   title: ''
   type: OAuthScopes
   url: scopes/cb-insights-scopes.yml
+- group: commercial
+  href: https://artifacts.apis.io/cb-insights/terms/cb-insights-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cb-insights-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cb-insights/privacy/cb-insights-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cb-insights-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cb-insights/compliance/cb-insights-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cb-insights-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cb-insights/eligibility/cb-insights-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cb-insights-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cb-insights/data-license/cb-insights-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cb-insights-data-license.yml
 created: '2026-08-09'
 description: 'CB Insights (CB Information Services, Inc.) is a New York-based private-market intelligence platform covering 12M+ private and public company profiles, funding deals, cap tables, M&A and IPO exits, business relationships, management and board data, and proprietary predictive scores (Mosaic, Commercial Maturity, Exit Probability, Competitor Score). The company exposes that data programmatically through the CB Insights API v2 — a token-authenticated REST API at api.cbinsights.com documented with a published Swagger 2.0 contract of 28 operations across Firmographics, Financial Transactions, Business Relationships, Management & Board, Outlook, Revenue, Strategy Map, Scouting Reports and the ChatCBI research LLM — plus a maintenance-mode v1 REST API, a hosted OAuth-protected MCP server at mcp.cbinsights.com listed in Claude, ChatGPT, Perplexity and Microsoft Copilot connector directories, a Snowflake Marketplace data share with Semantic Views and a Cortex Knowledge Extension, and
   Salesforce and Microsoft 365 Copilot connectors. Access is credit-metered and credential-gated: clientId/clientSecret are issued by CB Insights, exchanged for a 24-hour bearer token, and every data call debits an account credit ledger.'
 finops:
 - has_sources: true
   method: derived
-  name: Cb Insights Finops
+  name: CB Insights Finops
   primary_unit: ''
   service_category: ''
   slug: cb-insights-finops
@@ -345,21 +374,21 @@ modified: '2026-10-06'
 name: CB Insights
 nav: Providers
 network: true
-overview: 'CB Insights publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Business Relationships API, Chat CBI API, and 10 more. Tagged areas include Company, Market Intelligence, private-company-data, Venture Capital, and Funding Data.
+overview: 'CB Insights publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Authorization API, Business Relationships API, Chat CBI API, and 10 more. Tagged areas include Company, Market Intelligence, Private Company Data, Venture Capital, and Funding Data.
 
 
   The CB Insights catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CB Insights'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
+  CB Insights'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
 plans:
-- name: Cb Insights Plans Pricing
+- name: CB Insights Plans Pricing
   plan_count: 2
   slug: cb-insights-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Cb Insights Rate Limits
+  name: CB Insights Rate Limits
   slug: cb-insights-rate-limits
 rules:
 - authorship: generated
@@ -375,28 +404,45 @@ rules:
     warn: 6
   slug: cb-insights-rules
 scopes:
-- name: Cb Insights Scopes
+- name: CB Insights Scopes
   scope_count: 3
   slug: cb-insights-scopes
   summary_line: 3 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: strong
-  composite: 62.5
+  composite: 61.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.78
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 62.5
     catalog_earned_first_party: 21.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 74.5
     contract_governance: 47.0
-    contract_quality: 55.5
+    contract_quality: 62.6
     developer_ergonomics: 58.9
     discoverability: 68.3
-    operational_transparency: 39.5
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -404,7 +450,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 61.2
+  previous_composite: 61.8
   provenance:
     conformance: first-party
     contracts:
@@ -423,9 +469,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -433,15 +479,15 @@ score:
 screenshot: https://apis.io/screenshots/cb-insights/cb-insights-2026-08-17T080811.png
 security:
 - kind: authentication
-  name: Cb Insights Authentication
+  name: CB Insights Authentication
   slug: cb-insights-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Cb Insights Domain Security
+  name: CB Insights Domain Security
   slug: cb-insights-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Cb Insights Trust Center
+  name: CB Insights Trust Center
   slug: cb-insights-trust-center
   summary_line: SOC 2 Type II, GDPR, CCPA, EU AI Act (deployer obligations)
 skill_count: 3
@@ -456,14 +502,14 @@ slug: cb-insights
 tags:
 - Company
 - Market Intelligence
-- private-company-data
+- Private Company Data
 - Venture Capital
 - Funding Data
-- investor-data
+- Investor Data
 - Company Data
 - People Data
-- BusinessRelationships
-- predictive-scoring
+- Business Relationships
+- Predictive Scoring
 - MCP
 - Agent-Native
 - Data Enrichment

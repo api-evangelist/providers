@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GraphQL API exposing occupancy and space-utilization insights across sites, buildings, floors, zones, and groups. Available to customers with an active contract; authenticated with OAuth 2.0 client cr
@@ -161,6 +165,31 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/innerspace-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/innerspace/terms/innerspace-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/innerspace-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/innerspace/privacy/innerspace-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/innerspace-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/innerspace/compliance/innerspace-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/innerspace-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/innerspace/eligibility/innerspace-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/innerspace-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/innerspace/ai-preferences/innerspace-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/innerspace-ai-preferences.yml
 created: '2026-07-17'
 description: InnerSpace (InnerSpace Technologies Inc.) is a workplace analytics company that measures how physical space is used by leveraging a building's existing Wi-Fi infrastructure rather than dedicated occupancy sensors. Its patented Predictive Hyperbolic Location Fingerprinting (PHLF) technology locates and counts people to within roughly four feet to reveal occupancy, movement, and space-utilization patterns across sites, buildings, floors, and zones. The InnerSpace platform serves hybrid-workplace management, real-estate portfolio optimization, higher-education, and employee-experience use cases for enterprises including Microsoft, KPMG, Indeed, and LinkedIn. A GraphQL API (v2) at api.innerspace.io exposes building, zone, site, floor, group, and insights data to customers with active contracts, authenticated via an OAuth 2.0 client-credentials exchange that returns a session token.
 image: https://innerspace.io/hubfs/favicon.ico
@@ -172,13 +201,24 @@ network: true
 overview: 'InnerSpace is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Workplace Analytics, Occupancy, Space Utilization, and Real Estate.
 
 
-  InnerSpace''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, pricing, support, and 19 more developer resources.'
-random_paper: 8
+  InnerSpace''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, pricing, support, and 24 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 35.8
+  composite: 37.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 34.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.19
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -186,13 +226,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 35.8
+    operational_transparency: 16.7
+  previous_composite: 37.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -206,8 +246,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -216,19 +256,19 @@ score:
 screenshot: https://apis.io/screenshots/innerspace/innerspace-2026-07-25T222456.png
 security:
 - kind: authentication
-  name: Innerspace Authentication
+  name: InnerSpace Authentication
   slug: innerspace-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Innerspace Domain Security
+  name: InnerSpace Domain Security
   slug: innerspace-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Innerspace Vulnerability Disclosure
+  name: InnerSpace Vulnerability Disclosure
   slug: innerspace-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Innerspace Trust Center
+  name: InnerSpace Trust Center
   slug: innerspace-trust-center
   summary_line: SOC 2, ISO 27001
 slug: innerspace

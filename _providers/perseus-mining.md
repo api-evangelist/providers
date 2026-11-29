@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -88,6 +92,11 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UCdl1vwjcblC4qhwPBsS4Rig
+- group: other
+  href: https://artifacts.apis.io/perseus-mining/privacy/perseus-mining-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/perseus-mining-privacy-policy.yml
 created: '2026-10-22'
 description: 'Perseus Mining Limited is an Australian, ASX-listed (ASX: PRU) gold producer, developer and explorer focused on Africa. It operates three gold mines - Edikan in Ghana, and Sissingué and Yaouré in Côte d''Ivoire - and is developing the Nyanzaga Gold Project in Tanzania. Its website (perseusmining.com) publishes corporate, operations, sustainability and investor information (ASX announcements, reports, presentations); no public developer API, API documentation or developer portal was found on the site. Surfaced via the API Evangelist harvest backlog (australia-apidays-2026).'
 image: https://perseusmining.com/wp-content/uploads/2021/08/perseus-mining-logo-inverted-rgb-1500px@72ppi.png
@@ -99,24 +108,35 @@ network: true
 overview: 'Perseus Mining is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mining, Gold, Natural Resources, and Australia.
 
 
-  Perseus Mining''s developer surface includes support, YouTube channel, and 9 more developer resources.'
-random_paper: 22
+  Perseus Mining''s developer surface includes support, YouTube channel, and 10 more developer resources.'
+random_paper: 6
 score:
   band: minimal
-  composite: 7.5
+  composite: 9.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 10.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.83
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 4.8
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -133,7 +153,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 10.7
+  previous_composite: 9.8
   provenance:
     mcp: derived
   regulatory:
@@ -141,9 +161,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

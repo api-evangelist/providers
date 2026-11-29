@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
-    idempotency: na
+    event_surface_described: verified
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'xLab API as documented publicly: 5 operations. Contract generated from the documentation by API Evangelist (2026-10-18); not the provider''s own document.'
@@ -183,10 +187,10 @@ overview: 'xLab is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
   xLab''s developer surface includes CLI, documentation, engineering blog, pricing, signup flow, and 17 more developer resources.'
 plans:
-- name: Localxpose Plans Pricing
+- name: xLab Plans Pricing
   plan_count: 3
   slug: localxpose-plans-pricing
-random_paper: 2
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -202,23 +206,34 @@ rules:
   slug: localxpose-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 33.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.44
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 24.9
-    developer_ergonomics: 20.2
+    contract_quality: 25.3
+    developer_ergonomics: 26.2
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 37.3
+    operational_transparency: 11.9
+  previous_composite: 33.4
   provenance:
     conformance: derived
     contracts:
@@ -232,18 +247,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/localxpose/localxpose-2026-11-03T135022.png
 security:
 - kind: domain-security
-  name: Localxpose Domain Security
+  name: xLab Domain Security
   slug: localxpose-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: localxpose

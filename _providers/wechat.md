@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Wechat Agentic Access
+  name: WeChat Agentic Access
   operation_count: 3
   slug: wechat-agentic-access
   summary_line: 3 operations
@@ -95,16 +99,31 @@ apis:
   baseurl_source: declared
   description: Application-level access token management.
   name: WeChat Access Token API
+  phrasing_intents:
+  - id: getAccessToken
+    intent: Get the global access token for a Mini Program
+    question: How do I get a global access token for my WeChat Mini Program?
+  phrasing_ops: 1
   slug: wechat-access-token-api
 - baseURL: https://api.weixin.qq.com
   baseurl_source: declared
   description: Mini Program login and session exchange.
   name: WeChat Login API
+  phrasing_intents:
+  - id: code2Session
+    intent: Exchange a login code for openid and session key
+    question: How do I turn a temporary login code from a WeChat Mini Program into an openid and session key?
+  phrasing_ops: 1
   slug: wechat-login-api
 - baseURL: https://api.weixin.qq.com
   baseurl_source: declared
   description: User identity (UnionID) lookups.
   name: WeChat User Information API
+  phrasing_intents:
+  - id: getPaidUnionId
+    intent: Get a user's UnionID after a WeChat Pay purchase
+    question: How do I get a user's UnionID after they paid in my WeChat Mini Program?
+  phrasing_ops: 1
   slug: wechat-user-information-api
 artifact_total: 41
 asyncapis:
@@ -125,6 +144,11 @@ collections:
   name: WeChat Mini Program Server API (subset)
   slug: open-wechat
 common:
+- group: other
+  href: https://artifacts.apis.io/wechat/capabilities/wechat-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/wechat-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/wechat/agentic-access/wechat-agentic-access.yml
   title: ''
@@ -309,13 +333,13 @@ modified: '2026-05-29'
 name: WeChat
 nav: Providers
 network: true
-overview: 'WeChat publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Pay APIv3 (Direct-Connect Merchant), Official Accounts API, Work (WeCom) API, and 13 more. Tagged areas include Messaging, Social, Payments, Mini Programs, and Mini Games.
+overview: 'WeChat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Pay APIv3 (Direct-Connect Merchant), Official Accounts API, Work (WeCom) API, and 13 more. Tagged areas include Messaging, Social, Payments, Mini Programs, and Mini Games.
 
 
   The WeChat catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  WeChat''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, developer console, code examples, and 31 more developer resources.'
+  WeChat''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, developer console, code examples, and 32 more developer resources.'
 random_paper: 12
 rules:
 - authorship: generated
@@ -332,9 +356,20 @@ rules:
   slug: wechat-asyncapi-spectral-rules
 score:
   band: developing
-  composite: 50.5
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 19.5
+      score: 12.5
+      weight: 0.15
+    base: 46.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.54
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
@@ -342,12 +377,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.1
+    access_clarity: 34.8
     contract_governance: 13.6
-    contract_quality: 56.5
+    contract_quality: 58.1
     developer_ergonomics: 85.7
     discoverability: 57.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -355,7 +390,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 50.5
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     contracts:
@@ -368,9 +403,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -379,7 +414,7 @@ score:
 screenshot: https://apis.io/screenshots/wechat/wechat-2026-06-20T201343.png
 security:
 - kind: domain-security
-  name: Wechat Domain Security
+  name: WeChat Domain Security
   slug: wechat-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: wechat

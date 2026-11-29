@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: Programmatic access to Chemius Safety Data Sheet (SDS) creation, retrieval, and version control. Supports multilingual SDS generation aligned with CLP 1272/2008, REACH 1907/2006, and GHS formats.
@@ -175,6 +179,26 @@ common:
   title: ''
   type: Blog
   url: https://www.chemius.net/blog/
+- group: commercial
+  href: https://artifacts.apis.io/chemius/terms/chemius-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chemius-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chemius/privacy/chemius-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chemius-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chemius/eligibility/chemius-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chemius-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/chemius/data-license/chemius-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chemius-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: Chemius markets and separately prices seven APIs (SDS, TDS, ADR, Web Shop, Label, ERP, PDF at EUR 100-300 per month each) but publishes a reference for none of them - every per-API page ends at the call-to-action "Book a call & ask for the API documentation", so no contract, base URL, authentication scheme, parameter or error format is reachable without a sales conversation.
@@ -232,21 +256,32 @@ overview: 'Chemius is listed with 7 APIs on the [APIs.io](https://apis.io/) netw
   The Chemius catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Chemius'' developer surface includes documentation, pricing, support, getting-started guide, signup flow, engineering blog, and 17 more developer resources.'
+  Chemius'' developer surface includes documentation, pricing, support, getting-started guide, signup flow, engineering blog, and 21 more developer resources.'
 plans:
 - name: Chemius Plans Pricing
   plan_count: 4
   slug: chemius-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Chemius Rate Limits
   slug: chemius-rate-limits
 score:
   band: thin
-  composite: 33.1
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 30.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.07
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -254,13 +289,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 28.6
     discoverability: 69.6
     operational_transparency: 0.0
-  previous_composite: 33.1
+  previous_composite: 31.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -269,9 +304,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -297,7 +332,7 @@ tags:
 - GHS
 - Hazard Communication
 - Labels
-- REACH
+- Reach
 - Regulatory
 - Research
 - Safety Data Sheets

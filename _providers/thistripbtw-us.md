@@ -1,0 +1,202 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 4.5
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Provides travel workspace functionality, but no public developer documentation or machine-readable contract is available.
+  name: This Trip API
+  slug: this-trip-api
+artifact_total: 3
+common:
+- group: auth
+  href: https://artifacts.apis.io/thistripbtw-us/security/thistripbtw-us-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/thistripbtw-us-vulnerability-disclosure.yml
+- group: agent
+  href: https://artifacts.apis.io/thistripbtw-us/llms/thistripbtw-us-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/thistripbtw-us-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/thistripbtw-us/well-known/thistripbtw-us-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/thistripbtw-us-security.txt
+- group: agent
+  href: https://artifacts.apis.io/thistripbtw-us/well-known/thistripbtw-us-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/thistripbtw-us-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/thistripbtw-us/hosts/thistripbtw-us-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/thistripbtw-us-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/thistripbtw-us/vendors/thistripbtw-us-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/thistripbtw-us-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/thistripbtw-us/security/thistripbtw-us-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/thistripbtw-us-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/thistripbtw-us/security/thistripbtw-us-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/thistripbtw-us-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://thistripbtw.us/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://thistripbtw.us/for-agents
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://thistripbtw.us/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://thistripbtw.us/terms
+- group: operate
+  title: ''
+  type: Help
+  url: https://thistripbtw.us/help
+- group: operate
+  title: ''
+  type: FAQ
+  url: https://thistripbtw.us/faq
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://thistripbtw.us/what-you-get
+coverage:
+  checked: '2026-11-26'
+  detail: The provider offers a travel service without public API documentation or a developer program.
+  evidence:
+  - status: 200
+    url: https://thistripbtw.us/
+  reason: no-developer-program
+  state: none
+created: '2026-11-26'
+description: This Trip, BTW provides persistent, shareable travel workspaces for AI agents. Users can create a trip with a simple link that contains the itinerary, without needing an account, email, or payment. Paid tiers offer longer link lifetimes and additional features, while the free tier remains fully functional. The service emphasizes privacy, with no analytics, trackers, or data selling.
+image: https://thistripbtw.us/og.png?v=3
+layout: provider
+modified: '2026-11-26'
+name: This Trip, BTW
+nav: Providers
+network: true
+overview: 'This Trip, BTW is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Shared Itinerary and Payments.
+
+
+  This Trip, BTW''s developer surface includes documentation, FAQ, pricing, and 12 more developer resources.'
+random_paper: 15
+score:
+  band: emerging
+  composite: 14.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 19.5
+      score: 17.9
+      weight: 0.15
+    base: 14.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.6
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 25.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.5
+    discoverability: 66.1
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Payments
+    regime_id: payments
+    score: 17.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: This Trip, BTW Domain Security
+  slug: thistripbtw-us-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: This Trip, BTW Vulnerability Disclosure
+  slug: thistripbtw-us-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: thistripbtw-us
+tags:
+- Shared Itinerary
+- Payments
+website: https://thistripbtw.us/
+---

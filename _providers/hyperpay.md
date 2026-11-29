@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
-  human_in_the_loop: 5
-  name: Hyperpay Agentic Access
+  human_in_the_loop: 0
+  name: HyperPay Agentic Access
   operation_count: 9
   slug: hyperpay-agentic-access
-  summary_line: 9 operations · 6 acting · 5 human-in-the-loop
+  summary_line: 9 operations · 6 acting
 api_count: 1
 apis:
 - description: HyperSplit distributes a single collected payment across multiple sub-merchants or beneficiaries for marketplace and platform payout scenarios. Onboarding and API access are arranged with a HyperPay a
@@ -276,12 +280,22 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/hyperpay/privacy/hyperpay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hyperpay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hyperpay/compliance/hyperpay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hyperpay-compliance.yml
 created: '2026-07-17'
 description: HyperPay is a MENA / Saudi Arabia online payment gateway built on the ACI / OPPWA Open Payment Platform. Its REST API powers the COPYandPAY hosted widget and a Server-to-Server integration, accepting cards (VISA, MASTER, AMEX), the Saudi domestic mada scheme, STC Pay, and Apple Pay, priced and settled in SAR. Additional products include HyperSplit (marketplace payouts) and HyperBill (invoicing).
 finops:
 - has_sources: true
   method: generated
-  name: Hyperpay Finops
+  name: HyperPay Finops
   primary_unit: ''
   service_category: Payment Processing
   slug: hyperpay-finops
@@ -292,21 +306,21 @@ modified: '2026-07-18'
 name: HyperPay
 nav: Providers
 network: true
-overview: 'HyperPay publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including COPYandPAY API, Payments API, Query API, and 3 more. Tagged areas include Payments, Payment Gateway, Fintech, MENA, and Saudi Arabia.
+overview: 'HyperPay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including COPYandPAY API, Payments API, Query API, and 3 more. Tagged areas include Payments, Payment Gateway, Fintech, MENA, and Saudi Arabia.
 
 
   The HyperPay catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  HyperPay''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, sandbox, and 29 more developer resources.'
+  HyperPay''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, sandbox, and 31 more developer resources.'
 plans:
-- name: Hyperpay Plans Pricing
+- name: HyperPay Plans Pricing
   plan_count: 2
   slug: hyperpay-plans-pricing
-random_paper: 18
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Hyperpay Rate Limits
+  name: HyperPay Rate Limits
   slug: hyperpay-rate-limits
 rules:
 - authorship: generated
@@ -323,9 +337,26 @@ rules:
   slug: hyperpay-rules
 score:
   band: developing
-  composite: 52.6
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.94
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 35
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -333,12 +364,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 54.3
+    contract_quality: 55.5
     developer_ergonomics: 74.4
     discoverability: 73.2
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -347,7 +378,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 52.6
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -364,8 +395,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -373,19 +404,19 @@ score:
 screenshot: https://apis.io/screenshots/hyperpay/hyperpay-2026-07-25T221905.png
 security:
 - kind: authentication
-  name: Hyperpay Authentication
+  name: HyperPay Authentication
   slug: hyperpay-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Hyperpay Domain Security
+  name: HyperPay Domain Security
   slug: hyperpay-domain-security
   summary_line: HSTS
 - kind: vulnerability-disclosure
-  name: Hyperpay Vulnerability Disclosure
+  name: HyperPay Vulnerability Disclosure
   slug: hyperpay-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Hyperpay Trust Center
+  name: HyperPay Trust Center
   slug: hyperpay-trust-center
   summary_line: PCI-DSS Level 1, SAMA (Saudi Central Bank) licensed payment service provider
 skill_count: 4

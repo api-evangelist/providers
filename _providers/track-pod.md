@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
-  name: Track Pod Agentic Access
+  name: Track-POD Agentic Access
   operation_count: 73
   slug: track-pod-agentic-access
   summary_line: 73 operations · 44 acting
@@ -261,15 +265,20 @@ common:
   title: ''
   type: PlayStore
   url: https://play.google.com/store/apps/details?id=com.trackpod.android
+- group: other
+  href: https://artifacts.apis.io/track-pod/privacy/track-pod-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/track-pod-privacy-policy.yml
 created: '2026-05-25'
 description: Track-POD is a cloud-based delivery management platform that combines route planning and optimization with electronic proof of delivery (ePOD), driver tracking, and last-mile customer notifications. The platform serves 10,000+ companies globally with a freemium model — the mobile driver app is free on iOS and Android, while the web dispatcher dashboard is sold on per-driver (Advanced, Advanced Plus, Ultimate, Enterprise) and per-order (S, M, L, XL) plans. Track-POD exposes a documented REST API (Track-POD API 2.0) with an OpenAPI 3.0 specification, JSON and XML payloads, X-API-KEY authentication, a public sandbox environment, and webhooks for ten event types covering orders, routes, and statuses. Common use cases include automated order import from e-commerce platforms (WooCommerce, Magento, Shopify, BigCommerce) and accounting/CRM systems (QuickBooks, Xero, Zoho, Microsoft Dynamics, Salesforce), real-time route dispatch and tracking, geotagged and signed proof of delivery,
   and PDF/shipping-label generation. Track-POD also ships no-code integrations via Zapier and Integrately.
 examples:
 - key_count: 5
-  name: Track Pod Complete Order Example
+  name: Track-POD Complete Order Example
   slug: track-pod-complete-order-example
 - key_count: 5
-  name: Track Pod Create Order Example
+  name: Track-POD Create Order Example
   slug: track-pod-create-order-example
 features:
 - Cloud-based delivery management for couriers, distributors, and field-service fleets
@@ -294,7 +303,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Track Pod Finops
+  name: Track-POD Finops
   primary_unit: driver/vehicle
   service_category: ''
   slug: track-pod-finops
@@ -311,7 +320,7 @@ json_schemas:
   property_count: 12
   slug: track-pod-vehicle-check
 json_structures:
-- name: Track Pod Order Structure
+- name: Track-POD Order Structure
   property_count: 0
   slug: track-pod-order-structure
 jsonld:
@@ -324,24 +333,24 @@ modified: '2026-05-25'
 name: Track-POD
 nav: Providers
 network: true
-overview: 'Track-POD publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address API, Driver API, Order API, and 5 more. Tagged areas include Delivery, Last Mile Delivery, Logistics, Proof of Delivery, and Electronic Proof Of Delivery.
+overview: 'Track-POD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Address API, Driver API, Order API, and 5 more. Tagged areas include Delivery, Last Mile Delivery, Logistics, Proof of Delivery, and Electronic Proof Of Delivery.
 
 
   The Track-POD catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Track-POD''s developer surface includes authentication, documentation, sandbox, getting-started guide, pricing, engineering blog, signup flow, and 21 more developer resources.'
+  Track-POD''s developer surface includes authentication, documentation, sandbox, getting-started guide, pricing, engineering blog, signup flow, and 22 more developer resources.'
 plans:
-- name: Track Pod Plans Pricing
+- name: Track-POD Plans Pricing
   plan_count: 8
   slug: track-pod-plans-pricing
-- name: Track Pod Price Estimates
+- name: Track-POD Price Estimates
   plan_count: 0
   slug: track-pod-price-estimates
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 3
-  name: Track Pod Rate Limits
+  name: Track-POD Rate Limits
   slug: track-pod-rate-limits
 rules:
 - authorship: generated
@@ -369,23 +378,40 @@ rules:
   slug: track-pod-rules
 score:
   band: developing
-  composite: 53.3
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 48.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.29
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 63.8
     contract_governance: 27.3
-    contract_quality: 57.9
+    contract_quality: 58.3
     developer_ergonomics: 48.8
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 52.2
+    operational_transparency: 14.3
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     contracts:
@@ -398,9 +424,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -408,11 +434,11 @@ score:
 screenshot: https://apis.io/screenshots/track-pod/track-pod-2026-06-20T195516.png
 security:
 - kind: authentication
-  name: Track Pod Authentication
+  name: Track-POD Authentication
   slug: track-pod-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Track Pod Domain Security
+  name: Track-POD Domain Security
   slug: track-pod-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: track-pod

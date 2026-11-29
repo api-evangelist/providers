@@ -14,7 +14,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Fullcontact Agentic Access
+  name: FullContact Agentic Access
   operation_count: 17
   slug: fullcontact-agentic-access
   summary_line: 17 operations · 14 acting
@@ -57,31 +60,94 @@ apis:
   baseurl_source: declared
   description: The Address API from FullContact — 1 operation(s) for address.
   name: FullContact Address API
+  phrasing_intents:
+  - id: normalizeAddress
+    intent: Normalize an address
+    question: How do I standardize a messy street address?
+  phrasing_ops: 1
   slug: fullcontact-address-api
 - baseURL: https://api.fullcontact.com/v3
   baseurl_source: declared
   description: The Audience API from FullContact — 2 operation(s) for audience.
   name: FullContact Audience API
+  phrasing_intents:
+  - id: createAudience
+    intent: Create an audience
+    question: How do I build a new audience for a campaign?
+  - id: downloadAudience
+    intent: Download an audience
+    question: How do I download an audience I created?
+  phrasing_ops: 2
   slug: fullcontact-audience-api
 - baseURL: https://api.fullcontact.com/v3
   baseurl_source: declared
   description: The Enrich API from FullContact — 3 operation(s) for enrich.
   name: FullContact Enrich API
+  phrasing_intents:
+  - id: enrichPerson
+    intent: Enrich a person record
+    question: Can I get a full profile for a person from their email?
+  - id: enrichCompany
+    intent: Enrich a company record
+    question: Can I enrich a company record from its domain?
+  - id: searchCompany
+    intent: Search companies by domain
+    question: How do I find a company by its domain name?
+  phrasing_ops: 3
   slug: fullcontact-enrich-api
 - baseURL: https://api.fullcontact.com/v3
   baseurl_source: declared
   description: The Identity API from FullContact — 3 operation(s) for identity.
   name: FullContact Identity API
+  phrasing_intents:
+  - id: mapIdentity
+    intent: Map an identity across sources
+    question: How do I link a person's email to their other identities?
+  - id: resolveIdentity
+    intent: Resolve a person's full profile
+    question: How do I get a complete profile for a person from their email?
+  - id: deleteIdentity
+    intent: Delete an identity
+    question: How do I delete a person's identity from FullContact?
+  phrasing_ops: 3
   slug: fullcontact-identity-api
 - baseURL: https://api.fullcontact.com/v3
   baseurl_source: declared
   description: The Permission API from FullContact — 5 operation(s) for permission.
   name: FullContact Permission API
+  phrasing_intents:
+  - id: createPermission
+    intent: Create a data permission
+    question: How do I ask a person for permission to enrich their data?
+  - id: deletePermission
+    intent: Delete a data permission
+    question: How do I revoke a contact's permission to enrich their data?
+  - id: findPermission
+    intent: Find a data permission
+    question: How do I look up a contact's permission record?
+  - id: currentPermission
+    intent: Get the current permission
+    question: What permission does the current user have?
+  - id: verifyPermission
+    intent: Verify a data permission
+    question: How do I confirm a contact's permission is still valid?
+  phrasing_ops: 5
   slug: fullcontact-permission-api
 - baseURL: https://api.fullcontact.com/v3
   baseurl_source: declared
   description: The Tags API from FullContact — 3 operation(s) for tags.
   name: FullContact Tags API
+  phrasing_intents:
+  - id: createTags
+    intent: Create a tag
+    question: How do I create a new tag for a contact?
+  - id: getTags
+    intent: List tags
+    question: What tags exist in my account?
+  - id: deleteTags
+    intent: Delete tags
+    question: How do I remove a tag?
+  phrasing_ops: 3
   slug: fullcontact-tags-api
 - description: Get Social Media profiles and contact Information
   name: Full Contact
@@ -293,12 +359,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/fullcontact/terms/fullcontact-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fullcontact-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fullcontact/compliance/fullcontact-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fullcontact-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fullcontact/eligibility/fullcontact-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fullcontact-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fullcontact/ai-preferences/fullcontact-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fullcontact-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fullcontact/data-license/fullcontact-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fullcontact-data-license.yml
 created: '2026-05-11'
 description: FullContact is a privacy-safe identity resolution platform that helps businesses recognize and understand customers across digital channels by unifying fragmented identifiers (email, phone, name, address, device IDs) into a single person-centric graph. The FullContact V3 REST API exposes Enrich, Resolve, Acumen, and Identity Streme products for enriching person and company records, recognizing identities, and managing customer data. Authentication is via Bearer API key sent in the Authorization header.
 finops:
 - has_sources: true
   method: derived
-  name: Fullcontact Finops
+  name: FullContact Finops
   primary_unit: ''
   service_category: ''
   slug: fullcontact-finops
@@ -313,21 +404,21 @@ modified: '2026-10-06'
 name: FullContact
 nav: Providers
 network: true
-overview: 'FullContact publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address API, Audience API, Enrich API, and 5 more. Tagged areas include Identity Resolution, Customer Data, Data Enrichment, Person API, and Company API.
+overview: 'FullContact publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Address API, Audience API, Enrich API, and 5 more. Tagged areas include Identity Resolution, Customer Data, Data Enrichment, Person API, and Company API.
 
 
   The FullContact catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  FullContact''s developer surface includes authentication, documentation, signup flow, pricing, support, engineering blog, changelog, and 32 more developer resources.'
+  FullContact''s developer surface includes authentication, documentation, signup flow, pricing, support, engineering blog, changelog, and 37 more developer resources.'
 plans:
-- name: Fullcontact Plans Pricing
+- name: FullContact Plans Pricing
   plan_count: 0
   slug: fullcontact-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Fullcontact Rate Limits
+  name: FullContact Rate Limits
   slug: fullcontact-rate-limits
 rules:
 - authorship: generated
@@ -344,28 +435,45 @@ rules:
   slug: fullcontact-rules
 score:
   band: strong
-  composite: 58.8
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.52
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 52.8
+    contract_quality: 54.6
     developer_ergonomics: 69.6
     discoverability: 75.0
-    operational_transparency: 65.8
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.7
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -388,8 +496,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -397,19 +505,19 @@ score:
 screenshot: https://apis.io/screenshots/fullcontact/fullcontact-2026-06-20T181608.png
 security:
 - kind: authentication
-  name: Fullcontact Authentication
+  name: FullContact Authentication
   slug: fullcontact-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Fullcontact Domain Security
+  name: FullContact Domain Security
   slug: fullcontact-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Fullcontact Vulnerability Disclosure
+  name: FullContact Vulnerability Disclosure
   slug: fullcontact-vulnerability-disclosure
   summary_line: Bugcrowd
 - kind: trust-center
-  name: Fullcontact Trust Center
+  name: FullContact Trust Center
   slug: fullcontact-trust-center
   summary_line: SOC 2
 skill_count: 2

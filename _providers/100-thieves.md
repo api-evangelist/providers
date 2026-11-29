@@ -13,32 +13,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: true
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 44.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -156,6 +161,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://100thieves.com/policies/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/100-thieves/privacy/100-thieves-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/100-thieves-privacy-policy.yml
 created: '2026-08-05'
 description: '100 Thieves is an American lifestyle brand and gaming organization founded in 2017 by Call of Duty World Champion Matthew "Nadeshot" Haag, headquartered in Los Angeles, California. The company operates championship esports franchises in League of Legends, VALORANT and Call of Duty, a roster of content creators, and a premium streetwear apparel line sold through its own direct-to-consumer online store. Its public machine-readable surface is that storefront: a Shopify-hosted commerce platform that publishes agent-facing instructions at /agents.md and /llms.txt, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, an anonymous Model Context Protocol endpoint exposing thirteen catalog, cart, checkout and order tools, and a Storefront GraphQL API whose schema is openly introspectable. 100 Thieves publishes no developer portal, API reference, or SDKs of its own.'
 image: https://100thieves.com/cdn/shop/files/100-Thieves-arcade.jpg?v=1710263463
@@ -171,7 +181,7 @@ network: true
 overview: '100 Thieves is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Esports, Gaming, Apparel, and Retail.
 
 
-  100 Thieves'' developer surface includes documentation, authentication, engineering blog, support, signup flow, and 16 more developer resources.'
+  100 Thieves'' developer surface includes documentation, authentication, engineering blog, support, signup flow, and 17 more developer resources.'
 random_paper: 14
 scopes:
 - name: 100 Thieves Scopes
@@ -180,9 +190,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 27.8
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 24.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.78
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -190,9 +211,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 10.4
+    contract_quality: 11.9
     developer_ergonomics: 30.4
     discoverability: 71.7
     operational_transparency: 0.0
@@ -203,7 +224,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.8
+  previous_composite: 26.8
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -214,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

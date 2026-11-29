@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -175,6 +179,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/reflexion-medical-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/reflexion-medical/terms/reflexion-medical-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reflexion-medical-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reflexion-medical/privacy/reflexion-medical-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reflexion-medical-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reflexion-medical/eligibility/reflexion-medical-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reflexion-medical-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/reflexion-medical/ai-preferences/reflexion-medical-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/reflexion-medical-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/reflexion-medical/data-license/reflexion-medical-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/reflexion-medical-data-license.yml
 created: '2026-08-02'
 description: RefleXion Medical is a privately held therapeutic oncology company headquartered in Hayward, California, founded in 2009 by Sam Mazin and Akshay Nanduri around the biology-guided radiotherapy (BgRT) concept conceived at Stanford University in 2007. The company designs, manufactures and commercializes the RefleXion X1 radiotherapy platform and SCINTIX biology-guided radiotherapy, which uses onboard PET detectors to sense emissions from an injected radiopharmaceutical and autonomously direct external-beam radiotherapy delivery with sub-second latency. The RefleXion X1 received FDA clearance for SRS, SBRT and IMRT in 2020, and SCINTIX therapy was FDA cleared in February 2023 for treating tumors in the lung or bone arising from primary and metastatic cancer. RefleXion has raised more than $500 million from investors including TPG's The Rise Fund, KCK Group, PSP Investments, Sofinnova, Pfizer Ventures and Johnson & Johnson Innovation. RefleXion is a medical device manufacturer rather
   than a software vendor and publishes no public developer portal, API documentation, SDKs or machine-readable API contract.
@@ -191,13 +220,24 @@ network: true
 overview: 'RefleXion Medical is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Medical Devices, Oncology, and Radiation Oncology.
 
 
-  RefleXion Medical''s developer surface includes engineering blog, product news, support, legal docs, YouTube channel, and 28 more developer resources.'
-random_paper: 8
+  RefleXion Medical''s developer surface includes engineering blog, product news, support, legal docs, YouTube channel, and 33 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 16.3
+  composite: 17.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.3
+      facet: regulatory
+      mean: 12.1
+      score: 14.1
+      weight: 0.15
+    base: 17.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.56
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -205,11 +245,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 59.2
+    discoverability: 60.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -218,7 +258,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.3
+  previous_composite: 17.6
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -227,9 +267,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -238,7 +278,7 @@ score:
 screenshot: https://apis.io/screenshots/reflexion-medical/reflexion-medical-2026-09-02T153231.png
 security:
 - kind: domain-security
-  name: Reflexion Medical Domain Security
+  name: RefleXion Medical Domain Security
   slug: reflexion-medical-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: reflexion-medical

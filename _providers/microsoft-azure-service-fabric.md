@@ -18,49 +18,43 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-11-06'
+  score: 21.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
-  human_in_the_loop: 0
-  name: Microsoft Azure Service Fabric Agentic Access
-  operation_count: 7
+- acting_count: 138
+  human_in_the_loop: 9
+  name: Azure Service Fabric Agentic Access
+  operation_count: 277
   slug: microsoft-azure-service-fabric-agentic-access
-  summary_line: 7 operations · 3 acting
-api_count: 4
+  summary_line: 277 operations · 138 acting · 9 human-in-the-loop
+api_count: 7
 apis:
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: 'Azure Resource Manager operations for Service Fabric clusters: create, update, delete, list clusters, cluster code versions and upgradable versions (Microsoft.ServiceFabric 2021-06-01).'
-  name: Azure Service Fabric Clusters API
-  slug: microsoft-azure-service-fabric-clusters-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: Operations operations
-  name: Azure Service Fabric Operations API
-  slug: microsoft-azure-service-fabric-operations-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
   description: Azure Resource Manager operations for Service Fabric application types, application type versions, applications and services deployed to a classic cluster (Microsoft.ServiceFabric 2021-06-01).
@@ -91,11 +85,6 @@ apis:
   description: The ApplicationTypeVersions API from Azure Service Fabric — 2 operation(s) for applicationtypeversions.
   name: Azure Service Fabric Application Type Versions API
   slug: microsoft-azure-service-fabric-applicationtypeversions-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Chaos API from Azure Service Fabric — 5 operation(s) for chaos.
-  name: Azure Service Fabric Chaos API
-  slug: microsoft-azure-service-fabric-chaos-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Cluster API from Azure Service Fabric — 26 operation(s) for cluster.
@@ -106,36 +95,6 @@ apis:
   description: The ClusterVersion API from Azure Service Fabric — 4 operation(s) for clusterversion.
   name: Azure Service Fabric Cluster Version API
   slug: microsoft-azure-service-fabric-clusterversion-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Code Package API from Azure Service Fabric — 4 operation(s) for code package.
-  name: Azure Service Fabric Code Package API
-  slug: microsoft-azure-service-fabric-code-package-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Compose Deployment API from Azure Service Fabric — 7 operation(s) for compose deployment.
-  name: Azure Service Fabric Compose Deployment API
-  slug: microsoft-azure-service-fabric-compose-deployment-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The EventsStore API from Azure Service Fabric — 13 operation(s) for eventsstore.
-  name: Azure Service Fabric Events Store API
-  slug: microsoft-azure-service-fabric-eventsstore-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Faults API from Azure Service Fabric — 10 operation(s) for faults.
-  name: Azure Service Fabric Faults API
-  slug: microsoft-azure-service-fabric-faults-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The ImageStore API from Azure Service Fabric — 11 operation(s) for imagestore.
-  name: Azure Service Fabric Image Store API
-  slug: microsoft-azure-service-fabric-imagestore-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Infrastructure API from Azure Service Fabric — 2 operation(s) for infrastructure.
-  name: Azure Service Fabric Infrastructure API
-  slug: microsoft-azure-service-fabric-infrastructure-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The ListUpgradableVersions API from Azure Service Fabric — 1 operation(s) for listupgradableversions.
@@ -171,56 +130,6 @@ apis:
   description: The ManagedVMSizes API from Azure Service Fabric — 2 operation(s) for managedvmsizes.
   name: Azure Service Fabric Managed VM Sizes API
   slug: microsoft-azure-service-fabric-managedvmsizes-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The MeshApplications API from Azure Service Fabric — 3 operation(s) for meshapplications.
-  name: Azure Service Fabric Mesh Applications API
-  slug: microsoft-azure-service-fabric-meshapplications-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The MeshCodePackages API from Azure Service Fabric — 1 operation(s) for meshcodepackages.
-  name: Azure Service Fabric Mesh Code Packages API
-  slug: microsoft-azure-service-fabric-meshcodepackages-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The MeshGateways API from Azure Service Fabric — 2 operation(s) for meshgateways.
-  name: Azure Service Fabric Mesh Gateways API
-  slug: microsoft-azure-service-fabric-meshgateways-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The MeshNetworks API from Azure Service Fabric — 2 operation(s) for meshnetworks.
-  name: Azure Service Fabric Mesh Networks API
-  slug: microsoft-azure-service-fabric-meshnetworks-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The MeshSecrets API from Azure Service Fabric — 2 operation(s) for meshsecrets.
-  name: Azure Service Fabric Mesh Secrets API
-  slug: microsoft-azure-service-fabric-meshsecrets-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The MeshSecretValues API from Azure Service Fabric — 3 operation(s) for meshsecretvalues.
-  name: Azure Service Fabric Mesh Secret Values API
-  slug: microsoft-azure-service-fabric-meshsecretvalues-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The MeshServiceReplicas API from Azure Service Fabric — 2 operation(s) for meshservicereplicas.
-  name: Azure Service Fabric Mesh Service Replicas API
-  slug: microsoft-azure-service-fabric-meshservicereplicas-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The MeshServices API from Azure Service Fabric — 2 operation(s) for meshservices.
-  name: Azure Service Fabric Mesh Services API
-  slug: microsoft-azure-service-fabric-meshservices-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The MeshVolumes API from Azure Service Fabric — 2 operation(s) for meshvolumes.
-  name: Azure Service Fabric Mesh Volumes API
-  slug: microsoft-azure-service-fabric-meshvolumes-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Node API from Azure Service Fabric — 14 operation(s) for node.
-  name: Azure Service Fabric Node API
-  slug: microsoft-azure-service-fabric-node-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The NodeTypes API from Azure Service Fabric — 8 operation(s) for nodetypes.
@@ -231,57 +140,152 @@ apis:
   description: The NodeTypeSkus API from Azure Service Fabric — 1 operation(s) for nodetypeskus.
   name: Azure Service Fabric Node Type Skus API
   slug: microsoft-azure-service-fabric-nodetypeskus-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Partition API from Azure Service Fabric — 17 operation(s) for partition.
-  name: Azure Service Fabric Partition API
-  slug: microsoft-azure-service-fabric-partition-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Property Management API from Azure Service Fabric — 6 operation(s) for property management.
-  name: Azure Service Fabric Property Management API
-  slug: microsoft-azure-service-fabric-property-management-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The RepairManagement API from Azure Service Fabric — 7 operation(s) for repairmanagement.
-  name: Azure Service Fabric Repair Management API
-  slug: microsoft-azure-service-fabric-repairmanagement-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Replica API from Azure Service Fabric — 9 operation(s) for replica.
-  name: Azure Service Fabric Replica API
-  slug: microsoft-azure-service-fabric-replica-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Service API from Azure Service Fabric — 14 operation(s) for service.
   name: Azure Service Fabric Service API
   slug: microsoft-azure-service-fabric-service-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The Service Package API from Azure Service Fabric — 5 operation(s) for service package.
-  name: Azure Service Fabric Service Package API
-  slug: microsoft-azure-service-fabric-service-package-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Services API from Azure Service Fabric — 3 operation(s) for services.
   name: Azure Service Fabric Services API
   slug: microsoft-azure-service-fabric-services-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: The ServiceType API from Azure Service Fabric — 5 operation(s) for servicetype.
-  name: Azure Service Fabric Service Type API
-  slug: microsoft-azure-service-fabric-servicetype-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: The Subscriptions API from Azure Service Fabric — 2 operation(s) for subscriptions.
   name: Azure Service Fabric Subscriptions API
   slug: microsoft-azure-service-fabric-subscriptions-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Operations API from Azure Service Fabric — 1 operation(s) for operations.
+  name: Azure Service Fabric Operations API
+  slug: microsoft-azure-service-fabric-operations-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
-  description: The Backup Restore API from Azure Service Fabric — 29 operation(s) for backup restore.
+  description: The Backup Restore API from Azure Service Fabric, for backup restore.
   name: Azure Service Fabric Backup Restore API
   slug: microsoft-azure-service-fabric-backup-restore-api
-artifact_total: 85
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Chaos API from Azure Service Fabric, for chaos.
+  name: Azure Service Fabric Chaos API
+  slug: microsoft-azure-service-fabric-chaos-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: Clusters operations
+  name: Azure Service Fabric Clusters API
+  slug: microsoft-azure-service-fabric-clusters-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Code Package API from Azure Service Fabric, for code package.
+  name: Azure Service Fabric Code Package API
+  slug: microsoft-azure-service-fabric-code-package-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Compose Deployment API from Azure Service Fabric, for compose deployment.
+  name: Azure Service Fabric Compose Deployment API
+  slug: microsoft-azure-service-fabric-compose-deployment-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The EventsStore API from Azure Service Fabric, for eventsstore.
+  name: Azure Service Fabric Events Store API
+  slug: microsoft-azure-service-fabric-eventsstore-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Faults API from Azure Service Fabric, for faults.
+  name: Azure Service Fabric Faults API
+  slug: microsoft-azure-service-fabric-faults-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The ImageStore API from Azure Service Fabric, for imagestore.
+  name: Azure Service Fabric Image Store API
+  slug: microsoft-azure-service-fabric-imagestore-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Infrastructure API from Azure Service Fabric, for infrastructure.
+  name: Azure Service Fabric Infrastructure API
+  slug: microsoft-azure-service-fabric-infrastructure-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The MeshApplications API from Azure Service Fabric, for meshapplications.
+  name: Azure Service Fabric Mesh Applications API
+  slug: microsoft-azure-service-fabric-meshapplications-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The MeshCodePackages API from Azure Service Fabric, for meshcodepackages.
+  name: Azure Service Fabric Mesh Code Packages API
+  slug: microsoft-azure-service-fabric-meshcodepackages-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The MeshGateways API from Azure Service Fabric, for meshgateways.
+  name: Azure Service Fabric Mesh Gateways API
+  slug: microsoft-azure-service-fabric-meshgateways-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The MeshNetworks API from Azure Service Fabric, for meshnetworks.
+  name: Azure Service Fabric Mesh Networks API
+  slug: microsoft-azure-service-fabric-meshnetworks-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The MeshSecrets API from Azure Service Fabric, for meshsecrets.
+  name: Azure Service Fabric Mesh Secrets API
+  slug: microsoft-azure-service-fabric-meshsecrets-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The MeshSecretValues API from Azure Service Fabric, for meshsecretvalues.
+  name: Azure Service Fabric Mesh Secret Values API
+  slug: microsoft-azure-service-fabric-meshsecretvalues-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The MeshServiceReplicas API from Azure Service Fabric, for meshservicereplicas.
+  name: Azure Service Fabric Mesh Service Replicas API
+  slug: microsoft-azure-service-fabric-meshservicereplicas-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The MeshServices API from Azure Service Fabric, for meshservices.
+  name: Azure Service Fabric Mesh Services API
+  slug: microsoft-azure-service-fabric-meshservices-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The MeshVolumes API from Azure Service Fabric, for meshvolumes.
+  name: Azure Service Fabric Mesh Volumes API
+  slug: microsoft-azure-service-fabric-meshvolumes-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Node API from Azure Service Fabric, for node.
+  name: Azure Service Fabric Node API
+  slug: microsoft-azure-service-fabric-node-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Partition API from Azure Service Fabric, for partition.
+  name: Azure Service Fabric Partition API
+  slug: microsoft-azure-service-fabric-partition-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Property Management API from Azure Service Fabric, for property management.
+  name: Azure Service Fabric Property Management API
+  slug: microsoft-azure-service-fabric-property-management-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The RepairManagement API from Azure Service Fabric, for repairmanagement.
+  name: Azure Service Fabric Repair Management API
+  slug: microsoft-azure-service-fabric-repairmanagement-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Replica API from Azure Service Fabric, for replica.
+  name: Azure Service Fabric Replica API
+  slug: microsoft-azure-service-fabric-replica-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The Service Package API from Azure Service Fabric, for service package.
+  name: Azure Service Fabric Service Package API
+  slug: microsoft-azure-service-fabric-service-package-api
+- baseURL: https://management.azure.com/
+  baseurl_source: declared
+  description: The ServiceType API from Azure Service Fabric, for servicetype.
+  name: Azure Service Fabric Service Type API
+  slug: microsoft-azure-service-fabric-servicetype-api
+artifact_total: 87
 collections:
 - collection_type: open
   name: Azure Service Fabric REST Clusters API
@@ -293,6 +297,11 @@ collections:
   name: Azure Service Fabric REST API
   slug: open-microsoft-azure-service-fabric
 common:
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-service-fabric/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-service-fabric/rules/microsoft-azure-service-fabric-rules.yml
   title: ''
@@ -491,12 +500,32 @@ common:
   title: ''
   type: LlmsText
   url: https://portal.azure.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-service-fabric/terms/microsoft-azure-service-fabric-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-azure-service-fabric-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-service-fabric/eligibility/microsoft-azure-service-fabric-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-azure-service-fabric-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-azure-service-fabric/ai-preferences/microsoft-azure-service-fabric-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-azure-service-fabric-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-service-fabric/data-license/microsoft-azure-service-fabric-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-azure-service-fabric-data-license.yml
 created: '2026-03-13'
 description: Azure Service Fabric REST API provides management of microservices clusters, applications, and services. It supports creating and scaling clusters, deploying applications, managing partitions and replicas, and monitoring cluster health for distributed systems.
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Azure Service Fabric Finops
+  name: Azure Service Fabric Finops
   primary_unit: ''
   service_category: ''
   slug: microsoft-azure-service-fabric-finops
@@ -588,59 +617,76 @@ modified: '2026-11-05'
 name: Azure Service Fabric
 nav: Providers
 network: true
-overview: 'Azure Service Fabric publishes 46 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clusters API, Operations API, Applications API, and 43 more. Tagged areas include Microservices, Distributed Systems, Containers, Container Orchestration, and Service Fabric.
+overview: 'Azure Service Fabric publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Applications API, Application API, Application Type API, and 43 more. Tagged areas include Microservices, Distributed Systems, Containers, Container Orchestration, and Service Fabric.
 
 
   The Azure Service Fabric catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure Service Fabric''s developer surface includes CLI, changelog, engineering blog, authentication, developer portal, pricing, documentation, and 36 more developer resources.'
+  Azure Service Fabric''s developer surface includes CLI, changelog, engineering blog, authentication, developer portal, pricing, documentation, and 41 more developer resources.'
 plans:
-- name: Microsoft Azure Service Fabric Plans Pricing
+- name: Azure Service Fabric Plans Pricing
   plan_count: 6
   slug: microsoft-azure-service-fabric-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 5
-  name: Microsoft Azure Service Fabric Rate Limits
+  name: Azure Service Fabric Rate Limits
   slug: microsoft-azure-service-fabric-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 93
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Azure Service Fabric API Rules
-  rule_count: 52
+  rule_count: 58
   severity_counts:
-    error: 35
+    error: 46
     hint: 0
-    info: 3
-    warn: 14
+    info: 2
+    warn: 10
   slug: microsoft-azure-service-fabric-rules
 scopes:
-- name: Microsoft Azure Service Fabric Scopes
+- name: Azure Service Fabric Scopes
   scope_count: 1
   slug: microsoft-azure-service-fabric-scopes
   summary_line: 1 scope · implicit
 score:
-  band: strong
-  composite: 65.9
+  band: exemplar
+  composite: 68.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 61.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.24
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 16.9
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 53.9
-    developer_ergonomics: 61.9
-    discoverability: 87.5
-    operational_transparency: 52.6
-  previous_composite: 49.0
+    contract_quality: 59.0
+    developer_ergonomics: 66.1
+    discoverability: 91.1
+    operational_transparency: 50.0
+  previous_composite: 68.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -648,38 +694,45 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 47
+      total: 98
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 22.2
+    score: 33.3
 screenshot: https://apis.io/screenshots/microsoft-azure-service-fabric/microsoft-azure-service-fabric-2026-06-20T185437.png
 security:
 - kind: authentication
-  name: Microsoft Azure Service Fabric Authentication
+  name: Azure Service Fabric Authentication
   slug: microsoft-azure-service-fabric-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Microsoft Azure Service Fabric Domain Security
+  name: Azure Service Fabric Domain Security
   slug: microsoft-azure-service-fabric-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Microsoft Azure Service Fabric Vulnerability Disclosure
+  name: Azure Service Fabric Vulnerability Disclosure
   slug: microsoft-azure-service-fabric-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Microsoft Azure Service Fabric Trust Center
+  name: Azure Service Fabric Trust Center
   slug: microsoft-azure-service-fabric-trust-center
   summary_line: GDPR
+skill_count: 2
+skills:
+- name: manage-managed-cluster
+  slug: microsoft-azure-service-fabric-manage-managed-cluster
+- name: upgrade-application
+  slug: microsoft-azure-service-fabric-upgrade-application
 slug: microsoft-azure-service-fabric
 tags:
 - Microservices

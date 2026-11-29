@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Provides fast and accurate geocoding services with forward and reverse geocoding, requiring an API key.
@@ -172,6 +176,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://geocodefarm.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/geocode-farm/terms/geocode-farm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/geocode-farm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/geocode-farm/privacy/geocode-farm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/geocode-farm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/geocode-farm/eligibility/geocode-farm-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/geocode-farm-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/geocode-farm/ai-preferences/geocode-farm-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/geocode-farm-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/geocode-farm/data-license/geocode-farm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/geocode-farm-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: Documentation provides API details but no OpenAPI or other machine‑readable contract is published.
@@ -209,15 +238,15 @@ overview: 'Geocode.Farm is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The Geocode.Farm catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Geocode.Farm''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 19 more developer resources.'
+  Geocode.Farm''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 24 more developer resources.'
 plans:
-- name: Geocode Farm Plans Pricing
+- name: Geocode.Farm Plans Pricing
   plan_count: 6
   slug: geocode-farm-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Geocode Farm Rate Limits
+  name: Geocode.Farm Rate Limits
   slug: geocode-farm-rate-limits
 rules:
 - authorship: generated
@@ -233,35 +262,46 @@ rules:
     warn: 1
   slug: geocode-farm-rules
 scopes:
-- name: Geocode Farm Scopes
+- name: Geocode.Farm Scopes
   scope_count: 0
   slug: geocode-farm-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.2
+  band: developing
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 43.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.84
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 21.7
-    developer_ergonomics: 41.7
+    contract_quality: 23.9
+    developer_ergonomics: 64.3
     discoverability: 64.3
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.1
+  previous_composite: 45.8
   provenance:
     conformance: derived
     contracts:
@@ -275,22 +315,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/geocode-farm/geocode-farm-2026-11-03T132602.png
 security:
 - kind: authentication
-  name: Geocode Farm Authentication
+  name: Geocode.Farm Authentication
   slug: geocode-farm-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Geocode Farm Domain Security
+  name: Geocode.Farm Domain Security
   slug: geocode-farm-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: geocode-farm

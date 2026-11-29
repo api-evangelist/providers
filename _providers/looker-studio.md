@@ -18,19 +18,22 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
@@ -55,58 +59,134 @@ apis:
   baseurl_source: declared
   description: Operations for searching and managing Looker Studio assets (reports and data sources).
   name: Looker Studio Assets API
+  phrasing_intents:
+  - id: searchAssets
+    intent: Search Looker Studio reports and data sources
+    question: How do I find a report by title in Looker Studio?
+  phrasing_ops: 1
   slug: looker-studio-assets-api
-- baseURL: https://datastudio.googleapis.com/v1
-  baseurl_source: declared
+- baseURL: https://datastudio.google.com/datasources/create
+  baseurl_source: contract
   description: Operations for managing third-party authentication including OAuth2, API keys, and username/password credentials.
   name: Looker Studio Authentication API
+  phrasing_intents:
+  - id: getAuthType
+    intent: Get the connector's authentication type
+    question: What authentication type does my community connector need?
+  - id: isAuthValid
+    intent: Check whether stored credentials are still valid
+    question: Are the user's stored credentials still valid?
+  - id: setCredentials
+    intent: Store user credentials for the connector
+    question: How do I store a user's username and password for my connector?
+  phrasing_ops: 3
   slug: looker-studio-authentication-api
-- baseURL: https://datastudio.googleapis.com/v1
-  baseurl_source: declared
+- baseURL: https://datastudio.google.com/datasources/create
+  baseurl_source: contract
   description: Operations related to connector configuration, including user-configurable options and authentication setup.
   name: Looker Studio Configuration API
+  phrasing_intents:
+  - id: getConfig
+    intent: Get the connector configuration form
+    question: What configuration options does my community connector show the user?
+  phrasing_ops: 1
   slug: looker-studio-configuration-api
-- baseURL: https://datastudio.googleapis.com/v1
-  baseurl_source: declared
+- baseURL: https://datastudio.google.com/datasources/create
+  baseurl_source: contract
   description: Operations for fetching data from the external source and returning it to Looker Studio.
   name: Looker Studio Data API
+  phrasing_intents:
+  - id: getData
+    intent: Fetch rows from a community connector
+    question: How do I pull data from my external source into Looker Studio?
+  phrasing_ops: 1
   slug: looker-studio-data-api
-- baseURL: https://datastudio.googleapis.com/v1
-  baseurl_source: declared
+- baseURL: https://lookerstudio.google.com
+  baseurl_source: contract
   description: Operations for embedding Looker Studio reports in external applications and websites.
   name: Looker Studio Embed API
+  phrasing_intents:
+  - id: getEmbeddedReport
+    intent: Embed a Looker Studio report page
+    question: How do I embed a specific page of a Looker Studio report in an iframe?
+  - id: getEmbeddedReportDefault
+    intent: Embed a Looker Studio report on its default page
+    question: Can I embed a Looker Studio report starting on its first page?
+  phrasing_ops: 2
   slug: looker-studio-embed-api
-- baseURL: https://datastudio.googleapis.com/v1
-  baseurl_source: declared
+- baseURL: https://lookerstudio.google.com
+  baseurl_source: contract
   description: Operations related to the visualization manifest configuration that defines how a visualization is discovered and loaded.
   name: Looker Studio Manifest API
+  phrasing_intents:
+  - id: getVisualizationManifest
+    intent: Get the community visualization manifest schema
+    question: What does a Looker Studio community visualization manifest need?
+  phrasing_ops: 1
   slug: looker-studio-manifest-api
 - baseURL: https://datastudio.googleapis.com/v1
   baseurl_source: declared
   description: Operations for managing asset permissions including getting, updating, adding, and revoking member access.
   name: Looker Studio Permissions API
+  phrasing_intents:
+  - id: getAssetPermissions
+    intent: Get who has access to an asset
+    question: Who currently has access to a Looker Studio report or data source?
+  - id: updateAssetPermissions
+    intent: Change who has access to an asset
+    question: How do I change the access roles on a report or data source?
+  - id: addAssetMembers
+    intent: Add members to an asset's permissions
+    question: How do I share a report with a new user or group?
+  - id: revokeAllAssetPermissions
+    intent: Revoke all access to an asset for members
+    question: How do I remove someone's access to a report entirely?
+  phrasing_ops: 4
   slug: looker-studio-permissions-api
-- baseURL: https://datastudio.googleapis.com/v1
-  baseurl_source: declared
+- baseURL: https://lookerstudio.google.com
+  baseurl_source: contract
   description: Operations for creating and configuring linked Looker Studio reports.
   name: Looker Studio Reports API
+  phrasing_intents:
+  - id: createLinkedReport
+    intent: Create a link to a preconfigured report
+    question: How do I build a link to a Looker Studio report with a template and data source?
+  phrasing_ops: 1
   slug: looker-studio-reports-api
-- baseURL: https://datastudio.googleapis.com/v1
-  baseurl_source: declared
+- baseURL: https://datastudio.google.com/datasources/create
+  baseurl_source: contract
   description: Operations for defining the data structure and field definitions returned by the connector.
   name: Looker Studio Schema API
+  phrasing_intents:
+  - id: getSchema
+    intent: Get the data schema for a connector
+    question: What fields does my community connector expose, and are they dimensions or metrics?
+  phrasing_ops: 1
   slug: looker-studio-schema-api
-- baseURL: https://datastudio.googleapis.com/v1
-  baseurl_source: declared
+- baseURL: https://lookerstudio.google.com
+  baseurl_source: contract
   description: Operations for loading and rendering community visualizations in Looker Studio reports.
   name: Looker Studio Visualization API
+  phrasing_intents:
+  - id: listCommunityVisualizations
+    intent: Browse the community visualization gallery
+    question: Where can I find community visualizations to use in my reports?
+  - id: loadVisualization
+    intent: Load a community visualization into a report
+    question: How do I add a community visualization to a report?
+  phrasing_ops: 2
   slug: looker-studio-visualization-api
 - baseURL: https://lookerstudio.google.com
   baseurl_source: declared
   description: oEmbed-compatible endpoint for platforms that support the oEmbed standard.
   name: Looker Studio o Embed API
+  phrasing_intents:
+  - id: getSharedReportByShortLink
+    intent: Open a shared report by short link
+    question: How do I open a Looker Studio report using its shortened sharing link?
+  phrasing_ops: 1
   slug: looker-studio-o-embed-api
-artifact_total: 85
+artifact_total: 87
 collections:
 - collection_type: postman
   name: Looker Studio Assets API
@@ -190,6 +270,21 @@ collections:
   name: Looker Studio Assets Visualization API
   slug: open-looker-studio-visualization-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/looker-studio/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/looker-studio/conventions/looker-studio-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/looker-studio-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/looker-studio/lifecycle/looker-studio-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/looker-studio-lifecycle.yml
 - group: design
   href: https://artifacts.apis.io/looker-studio/rules/looker-studio-rules.yml
   title: ''
@@ -378,6 +473,26 @@ common:
   title: ''
   type: Publishing
   url: https://developers.google.com/looker-studio/integrate
+- group: commercial
+  href: https://artifacts.apis.io/looker-studio/terms/looker-studio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/looker-studio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/looker-studio/privacy/looker-studio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/looker-studio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/looker-studio/eligibility/looker-studio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/looker-studio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/looker-studio/ai-preferences/looker-studio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/looker-studio-ai-preferences.yml
 created: '2024-01-15'
 description: Looker Studio (formerly Google Data Studio) is a free tool that turns your data into informative, easy to read, easy to share, and fully customizable dashboards and reports. The API allows developers to programmatically manage assets, build custom connectors and visualizations, embed reports, and automate workflows.
 finops:
@@ -509,18 +624,18 @@ modified: '2026-05-19'
 name: Looker Studio
 nav: Providers
 network: true
-overview: 'Looker Studio publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Authentication API, Configuration API, and 8 more. Tagged areas include Analytics, Business Intelligence, Dashboards, Data Visualization, and Google.
+overview: 'Looker Studio publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Assets API, Authentication API, Configuration API, and 8 more. Tagged areas include Analytics, Business Intelligence, Dashboards, Data Visualization, and Google.
 
 
   The Looker Studio catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Looker Studio''s developer surface includes sandbox, authentication, developer portal, documentation, getting-started guide, engineering blog, support, and 35 more developer resources.'
+  Looker Studio''s developer surface includes sandbox, authentication, developer portal, documentation, getting-started guide, engineering blog, support, and 42 more developer resources.'
 plans:
 - name: Looker Studio Plans Pricing
   plan_count: 2
   slug: looker-studio-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: Looker Studio Rate Limits
@@ -556,23 +671,46 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.1
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.33
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 67.8
     catalog_earned_first_party: 0.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 58.6
-    developer_ergonomics: 72.6
+    contract_quality: 65.8
+    developer_ergonomics: 74.4
     discoverability: 78.6
-    operational_transparency: 52.6
-  previous_composite: 54.1
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -582,14 +720,15 @@ score:
       marker_coverage: 0.0
       total: 11
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -608,6 +747,12 @@ security:
   name: Looker Studio Vulnerability Disclosure
   slug: looker-studio-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: build-community-connector
+  slug: looker-studio-build-community-connector
+- name: manage-asset-permissions
+  slug: looker-studio-manage-asset-permissions
 slug: looker-studio
 tags:
 - Analytics

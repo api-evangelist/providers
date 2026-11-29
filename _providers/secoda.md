@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 17.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: HTTP REST API to interact with a Secoda workspace — CRUD over catalog resources (databases, schemas, tables, columns, dashboards, charts, collections, documents, glossary/terms, tags, custom propertie
@@ -57,6 +61,36 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/secoda-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/secoda/terms/secoda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/secoda-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/secoda/privacy/secoda-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/secoda-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/secoda/compliance/secoda-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/secoda-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/secoda/eligibility/secoda-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/secoda-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/secoda/ai-preferences/secoda-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/secoda-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/secoda/data-license/secoda-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/secoda-data-license.yml
 - group: company
   title: ''
   type: Website
@@ -214,21 +248,32 @@ network: true
 overview: 'Secoda is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Data Catalog, Data Governance, and Metadata.
 
 
-  Secoda''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 25 more developer resources.'
+  Secoda''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 31 more developer resources.'
 plans:
 - name: Secoda Plans Pricing
   plan_count: 3
   slug: secoda-plans-pricing
-random_paper: 23
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Secoda Rate Limits
   slug: secoda-rate-limits
 score:
   band: developing
-  composite: 46.8
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 44.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.5
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
@@ -236,13 +281,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 63.2
-  previous_composite: 46.8
+    operational_transparency: 61.9
+  previous_composite: 47.5
   provenance:
     conformance: derived
     mcp: first-party
@@ -253,8 +298,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

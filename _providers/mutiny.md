@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Mutiny''s first-party hosted, remote Model Context Protocol server — the company''s only machine-callable surface. It lets an MCP-compatible assistant (Claude web, Claude Desktop, Claude Code, ChatGPT) '
@@ -169,6 +173,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/mutinyhq
+- group: commercial
+  href: https://artifacts.apis.io/mutiny/terms/mutiny-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mutiny-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mutiny/privacy/mutiny-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mutiny-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mutiny/eligibility/mutiny-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mutiny-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mutiny/ai-preferences/mutiny-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mutiny-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mutiny/data-license/mutiny-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mutiny-data-license.yml
 created: '2026-07-17'
 description: Mutiny (mutinyhq.com) is the GTM assistant built for customer-facing work and workflow automation — vertical AI built specifically for sales execution. Founded in 2018 as part of Y Combinator's S18 batch by Jaleh Rezaei (CEO) and Nikhil Mathew (CTO) and headquartered in New York City, Mutiny helps B2B revenue teams generate on-brand, deal-ready assets (self-updating deal rooms, pitch decks, pricing proposals, business cases, competitive comparisons, and AI-generated ABM campaigns) and automate the repetitive work around deals through agents, skills, and routines. The platform advertises Model Context Protocol (MCP) interoperability with Claude and other MCP-compatible tools and integrates with common GTM systems (CRM, email, the wider revenue stack). It is used by revenue teams at Snowflake, Uber, Rippling, GitLab, Figma, and BMC. Mutiny has raised $72M from Sequoia Capital, Insight Partners, Tiger Global, Cowboy Ventures, and Y Combinator. Mutiny's machine-callable surface
   is a first-party hosted, remote Model Context Protocol server at https://mcp.mutinyhq.com/mcp, protected by OAuth 2.1 with PKCE and dynamic client registration and publishing five scopes covering asset creation, publication, and content-library management. There is no public REST API, no OpenAPI, no GraphQL endpoint, and no developer portal — MCP is the whole contract. (Its earlier website-personalization / A/B-testing product has been retired, along with the React SDK that served it.)
@@ -193,7 +222,7 @@ network: true
 overview: 'Mutiny is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Sales, Marketing, and Go-To-Market.
 
 
-  Mutiny''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
+  Mutiny''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
 plans:
 - name: Mutiny Plans Pricing
   plan_count: 3
@@ -201,7 +230,7 @@ plans:
 - name: Mutiny Price Estimates
   plan_count: 0
   slug: mutiny-price-estimates
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 3
   name: Mutiny Rate Limits
@@ -213,9 +242,20 @@ scopes:
   summary_line: 5 scopes · authorization_code
 score:
   band: developing
-  composite: 42.5
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 37.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.22
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -223,18 +263,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 75.0
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 42.5
+  previous_composite: 40.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -243,9 +283,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

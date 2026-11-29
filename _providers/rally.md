@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://rallyrd.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/rally/terms/rally-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rally-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rally/privacy/rally-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rally-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rally/eligibility/rally-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rally-eligibility.yml
 created: '2026-07-17'
 description: Rally (Rally Rd.) is an alternative-asset investing platform that lets everyday investors buy and sell equity shares in individual collectible assets — classic cars, watches, fine art, wine, sports memorabilia, trading cards, and other rare items. Rally sources and authenticates each item, files it with the SEC as a regulated offering, splits it into shares in an Initial Offering, and then opens a Bid/Ask secondary market roughly 90 days later so shareholders can trade. Founded in 2016 and headquartered in New York, Rally runs iOS, Android, and web apps and raised a $30M Series B led by Accel in 2021. Rally publishes no public developer API, SDKs, or documentation surface; this profile captures its identity and probed domain-security posture.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rally.png
@@ -80,13 +99,24 @@ network: true
 overview: 'Rally is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Alternative Assets, Investing, and Collectibles.
 
 
-  Rally''s developer surface includes support, engineering blog, signup flow, and 4 more developer resources.'
-random_paper: 20
+  Rally''s developer surface includes support, engineering blog, signup flow, and 7 more developer resources.'
+random_paper: 2
 score:
   band: minimal
-  composite: 10.3
+  composite: 10.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 11.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.69
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,7 +124,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -105,15 +135,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.3
+  previous_composite: 10.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

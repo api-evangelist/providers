@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Propelplm Agentic Access
+  name: Propel Software (Propel PLM) Agentic Access
   operation_count: 33
   slug: propelplm-agentic-access
   summary_line: 33 operations · 9 acting
@@ -339,12 +343,32 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/propelplm/terms/propelplm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/propelplm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/propelplm/privacy/propelplm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/propelplm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/propelplm/compliance/propelplm-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/propelplm-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/propelplm/eligibility/propelplm-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/propelplm-eligibility.yml
 created: '2026-07-17'
 description: Propel Software is an AI-powered product data platform for manufacturers and product companies, unifying Product Lifecycle Management (PLM), Quality Management (QMS), and Product Information Management (PIM) on a single system of record built natively on the Salesforce Platform. Propel exposes a resource-based REST API (Salesforce Apex REST) for the core PLM objects — Items, Bills of Material, Changes/ECOs, and Attachments — plus a bulk Import API and a read-oriented PIM API for syndicating product, variant, category, channel, and digital-asset data to commerce and marketing channels. All API access is authenticated with Salesforce OAuth 2.0 bearer tokens and executes within the requesting user's permission scope. Propel is backed by Norwest Venture Partners.
 finops:
 - has_sources: true
   method: derived
-  name: Propelplm Finops
+  name: Propel Software (Propel PLM) Finops
   primary_unit: annual license fees
   service_category: ''
   slug: propelplm-finops
@@ -355,21 +379,21 @@ modified: '2026-10-06'
 name: Propel Software (Propel PLM)
 nav: Providers
 network: true
-overview: 'Propel Software (Propel PLM) publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including assets API, Attachment API, Bill of Material API, and 11 more. Tagged areas include Company, PLM, Quality Management, Product Information Management, and Manufacturing.
+overview: 'Propel Software (Propel PLM) publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including assets API, Attachment API, Bill of Material API, and 11 more. Tagged areas include Company, PLM, Quality Management, Product Information Management, and Manufacturing.
 
 
   The Propel Software (Propel PLM) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Propel Software (Propel PLM)''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, pricing, and 29 more developer resources.'
+  Propel Software (Propel PLM)''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, pricing, and 33 more developer resources.'
 plans:
-- name: Propelplm Plans Pricing
+- name: Propel Software (Propel PLM) Plans Pricing
   plan_count: 3
   slug: propelplm-plans-pricing
-- name: Propelplm Price Estimates
+- name: Propel Software (Propel PLM) Price Estimates
   plan_count: 0
   slug: propelplm-price-estimates
-random_paper: 3
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -384,29 +408,46 @@ rules:
     warn: 6
   slug: propelplm-rules
 scopes:
-- name: Propelplm Scopes
+- name: Propel Software (Propel PLM) Scopes
   scope_count: 4
   slug: propelplm-scopes
   summary_line: 4 scopes · implicit/authorizationCode
 score:
   band: exemplar
-  composite: 67.7
+  composite: 66.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 62.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.47
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 55.8
+    contract_quality: 56.4
     developer_ergonomics: 70.8
     discoverability: 78.6
-    operational_transparency: 42.1
-  previous_composite: 67.3
+    operational_transparency: 40.5
+  previous_composite: 66.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -428,9 +469,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -438,15 +479,15 @@ score:
 screenshot: https://apis.io/screenshots/propelplm/propelplm-2026-08-17T081348.png
 security:
 - kind: authentication
-  name: Propelplm Authentication
+  name: Propel Software (Propel PLM) Authentication
   slug: propelplm-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Propelplm Domain Security
+  name: Propel Software (Propel PLM) Domain Security
   slug: propelplm-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Propelplm Trust Center
+  name: Propel Software (Propel PLM) Trust Center
   slug: propelplm-trust-center
   summary_line: SOC 2, ISO 27001, FedRAMP, GDPR
 skill_count: 3

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Corelogic Agentic Access
+  name: CoreLogic (Cotality) Agentic Access
   operation_count: 43
   slug: corelogic-agentic-access
   summary_line: 43 operations · 11 acting
@@ -393,29 +397,34 @@ common:
   title: ''
   type: LlmsText
   url: https://developer.corelogic.asia/llms.txt
+- group: other
+  href: https://artifacts.apis.io/corelogic/privacy/corelogic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/corelogic-privacy-policy.yml
 created: '2026-05-23'
 description: CoreLogic — rebranded as Cotality in 2025 — is a property data and analytics company providing real estate, mortgage, tax, hazard, and climate-risk information across approximately 99% of U.S. residential properties plus operations in Australia, New Zealand, the United Kingdom, Canada, Germany, and India. The company was taken private by Stone Point Capital and Insight Partners in June 2021 in a $6B transaction. The primary public developer surface is Trestle (trestle-documentation.corelogic.com / api.cotality.com), which delivers MLS listing, member, office, media, and team data via a RESO Web API 2.0 / OData 4.0 endpoint, a RETS 1.8 endpoint, and a Direct Web API for Matrix CRM and MLO (member loan officer) integrations. Most other Cotality data products — 360 Property Data, Climate Risk Analytics, Discovery Platform — are delivered through cloud data shares (AWS, Databricks, Google Cloud, Azure, Snowflake) and SFTP rather than self-service REST APIs and are gated behind enterprise
   sales.
 examples:
 - key_count: 9
-  name: Corelogic Climate Risk Score Example
+  name: CoreLogic (Cotality) Climate Risk Score Example
   slug: corelogic-climate-risk-score-example
 - key_count: 2
-  name: Corelogic Direct Webapi Create Contact Example
+  name: CoreLogic (Cotality) Direct Webapi Create Contact Example
   slug: corelogic-direct-webapi-create-contact-example
 - key_count: 2
-  name: Corelogic Trestle Oauth Token Example
+  name: CoreLogic (Cotality) Trestle Oauth Token Example
   slug: corelogic-trestle-oauth-token-example
 - key_count: 2
-  name: Corelogic Trestle Query Media Example
+  name: CoreLogic (Cotality) Trestle Query Media Example
   slug: corelogic-trestle-query-media-example
 - key_count: 2
-  name: Corelogic Trestle Query Property Example
+  name: CoreLogic (Cotality) Trestle Query Property Example
   slug: corelogic-trestle-query-property-example
 finops:
 - has_sources: true
   method: generated
-  name: Corelogic Finops
+  name: CoreLogic (Cotality) Finops
   primary_unit: ''
   service_category: Property & Climate Risk Data
   slug: corelogic-finops
@@ -441,7 +450,7 @@ json_schemas:
   property_count: 27
   slug: corelogic-property
 json_structures:
-- name: Corelogic Property Structure
+- name: CoreLogic (Cotality) Property Structure
   property_count: 0
   slug: corelogic-property-structure
 jsonld:
@@ -454,21 +463,21 @@ modified: '2026-10-06'
 name: CoreLogic (Cotality)
 nav: Providers
 network: true
-overview: 'CoreLogic (Cotality) publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contacts API, DashboardAPI API, DataSystem API, and 24 more. Tagged areas include Climate Risk, CoreLogic, Cotality, Direct Web API, and Hazard Data.
+overview: 'CoreLogic (Cotality) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Contacts API, DashboardAPI API, DataSystem API, and 24 more. Tagged areas include Climate Risk, CoreLogic, Cotality, Direct Web API, and Hazard Data.
 
 
   The CoreLogic (Cotality) catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  CoreLogic (Cotality)''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, FAQ, signup flow, and 26 more developer resources.'
+  CoreLogic (Cotality)''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, FAQ, signup flow, and 27 more developer resources.'
 plans:
-- name: Corelogic Plans Pricing
+- name: CoreLogic (Cotality) Plans Pricing
   plan_count: 4
   slug: corelogic-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 8
-  name: Corelogic Rate Limits
+  name: CoreLogic (Cotality) Rate Limits
   slug: corelogic-rate-limits
 rules:
 - authorship: unmarked
@@ -507,15 +516,32 @@ rules:
     warn: 4
   slug: corelogic-trestle-reso-web-api-rules
 scopes:
-- name: Corelogic Scopes
+- name: CoreLogic (Cotality) Scopes
   scope_count: 1
   slug: corelogic-scopes
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 42.5
+  composite: 44.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.73
+      facet: regulatory
+      mean: 16.6
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.17
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 55.0
     catalog_earned_first_party: 0.0
     catalog_gap: 60.0
@@ -523,13 +549,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 29.8
     contract_governance: 27.3
-    contract_quality: 56.1
+    contract_quality: 61.1
     developer_ergonomics: 52.4
-    discoverability: 65.2
-    operational_transparency: 10.5
-  previous_composite: 42.5
+    discoverability: 66.1
+    operational_transparency: 11.9
+  previous_composite: 44.2
   provenance:
     agentic_access: derived
     contracts:
@@ -542,9 +568,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -552,11 +578,11 @@ score:
 screenshot: https://apis.io/screenshots/corelogic/corelogic-2026-06-20T175025.png
 security:
 - kind: authentication
-  name: Corelogic Authentication
+  name: CoreLogic (Cotality) Authentication
   slug: corelogic-authentication
   summary_line: http/oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Corelogic Domain Security
+  name: CoreLogic (Cotality) Domain Security
   slug: corelogic-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: corelogic
@@ -572,7 +598,7 @@ tags:
 - Mortgage Data
 - MLS
 - OData
-- OneHome
+- One Home
 - Participant Reporting
 - Property Data
 - Real Estate

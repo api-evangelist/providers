@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public GraphQL Admin API for ikas stores — read and write products, variants, orders, transactions, customers, price lists, campaigns, coupons, stock locations, sales channels, storefronts, and webhoo
@@ -185,15 +189,26 @@ overview: 'Ikas is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
 
   Ikas'' developer surface includes documentation, getting-started guide, sandbox, pricing, authentication, CLI, and 19 more developer resources.'
-random_paper: 10
+random_paper: 12
 scopes:
-- name: Ikas Ikas Teknoloji As Scopes
+- name: Ikas Scopes
   scope_count: 10
   slug: ikas-ikas-teknoloji-as-scopes
   summary_line: 10 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 38.3
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 36.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.1
   coverage:
     artifact_dirs: 20
     catalog_earned: 37.0
@@ -203,18 +218,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 73.2
     discoverability: 71.7
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - turkey
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 38.3
+  previous_composite: 37.1
   provenance:
     conformance: derived
     mcp: first-party
@@ -224,9 +239,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -235,11 +250,11 @@ score:
 screenshot: https://apis.io/screenshots/ikas-ikas-teknoloji-as/ikas-ikas-teknoloji-as-2026-07-25T222057.png
 security:
 - kind: authentication
-  name: Ikas Ikas Teknoloji As Authentication
+  name: Ikas Authentication
   slug: ikas-ikas-teknoloji-as-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Ikas Ikas Teknoloji As Domain Security
+  name: Ikas Domain Security
   slug: ikas-ikas-teknoloji-as-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

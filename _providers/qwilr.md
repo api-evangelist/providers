@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 44.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for programmatically creating and managing Qwilr pages (proposals, quotes, contracts, reports) from templates and saved blocks, managing quote taxes, listing payment gateways and users, and s
@@ -191,6 +195,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/qwilr-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/qwilr/terms/qwilr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qwilr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qwilr/privacy/qwilr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qwilr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qwilr/compliance/qwilr-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/qwilr-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/qwilr/eligibility/qwilr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qwilr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/qwilr/ai-preferences/qwilr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/qwilr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/qwilr/data-license/qwilr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/qwilr-data-license.yml
 created: '2026-07-17'
 description: Qwilr is a document-experience platform for creating interactive, web-based sales proposals, quotes, contracts, and reports that replace static PDFs. Beyond the editor, Qwilr exposes a REST API (https://api.qwilr.com/v1) and a hosted, OAuth-protected Model Context Protocol (MCP) server that let teams generate branded pages from templates and reusable saved blocks, manage quote tax definitions and Qwilr Pay payment gateways, subscribe to page-lifecycle webhook events (viewed, accepted, set-live), and automate the sales workflow programmatically. API access is an Enterprise capability authenticated with bearer JWT access tokens. Qwilr is backed by Point Nine and maintains a public trust portal with SOC 2 Type 2, PCI DSS, and GDPR posture.
 finops:
@@ -217,7 +251,7 @@ overview: 'Qwilr is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Qwilr catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Qwilr''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Qwilr''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Qwilr Plans Pricing
   plan_count: 4
@@ -225,7 +259,7 @@ plans:
 - name: Qwilr Price Estimates
   plan_count: 0
   slug: qwilr-price-estimates
-random_paper: 7
+random_paper: 13
 scopes:
 - name: Qwilr Scopes
   scope_count: 1
@@ -233,9 +267,20 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 60.5
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 55.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.17
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -243,13 +288,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 94.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 60.5
+    operational_transparency: 45.2
+  previous_composite: 60.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -265,8 +310,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

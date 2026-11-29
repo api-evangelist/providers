@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: JSON-based "A-REST" API for SUSE Manager (SUMA), used to manage systems, channels, configuration, errata, and users across Linux infrastructure. Calls use GET for retrievals, POST for changes, and POS
@@ -78,10 +82,21 @@ overview: 'SUSE is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
 
   SUSE''s developer surface includes engineering blog and 3 more developer resources.'
-random_paper: 16
+random_paper: 6
 score:
-  band: minimal
-  composite: 10.6
+  band: emerging
+  composite: 11.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 12.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.51
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -95,9 +110,9 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 10.6
+    discoverability: 83.9
+    operational_transparency: 9.5
+  previous_composite: 11.5
   provenance:
     mcp: derived
   regulatory:
@@ -106,8 +121,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -116,15 +131,15 @@ score:
 screenshot: https://apis.io/screenshots/suse/suse-2026-06-20T194741.png
 security:
 - kind: authentication
-  name: Suse Authentication
+  name: SUSE Authentication
   slug: suse-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Suse Domain Security
+  name: SUSE Domain Security
   slug: suse-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Suse Vulnerability Disclosure
+  name: SUSE Vulnerability Disclosure
   slug: suse-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: suse

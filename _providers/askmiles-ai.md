@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.7
-  scored_at: '2026-11-06'
+  score: 17.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for AskMiles AI services
@@ -49,6 +53,7 @@ apis:
   slug: askmiles-ai-api-2
 - baseURL: https://api.askmiles.ai
   baseurl_source: declared
+  conformant_ops: 5
   description: 'AskMiles AI API as documented publicly: 31 operations. Contract generated from the documentation by API Evangelist (2026-11-02); not the provider''s own document.'
   name: AskMiles AI API
   slug: askmiles-ai-api
@@ -181,6 +186,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://askmiles.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/askmiles-ai/terms/askmiles-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/askmiles-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/askmiles-ai/privacy/askmiles-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/askmiles-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/askmiles-ai/eligibility/askmiles-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/askmiles-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/askmiles-ai/ai-preferences/askmiles-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/askmiles-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/askmiles-ai/data-license/askmiles-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/askmiles-ai-data-license.yml
 created: '2026-11-01'
 description: AskMiles AI is an independent credit‑card rewards assistant that helps users decide which credit cards to use, keep, or acquire next. The platform provides personalized recommendations, calculates point values, and offers insights on card benefits without requiring users to create an account. It features tools for card comparison, reward optimization, and transfer strategies, aiming to maximize the value of existing and potential credit‑card rewards.
 image: https://askmiles.ai/og-image-v4.png
@@ -219,12 +249,12 @@ overview: 'AskMiles AI is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The AskMiles AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AskMiles AI''s developer surface includes authentication, changelog, engineering blog, documentation, API reference, getting-started guide, support, and 21 more developer resources.'
+  AskMiles AI''s developer surface includes authentication, changelog, engineering blog, documentation, API reference, getting-started guide, support, and 26 more developer resources.'
 plans:
-- name: Askmiles Ai Plans Pricing
+- name: AskMiles AI Plans Pricing
   plan_count: 2
   slug: askmiles-ai-plans-pricing
-random_paper: 0
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -239,24 +269,41 @@ rules:
     warn: 5
   slug: askmiles-ai-rules
 score:
-  band: thin
-  composite: 32.6
+  band: developing
+  composite: 46.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 19.5
+      score: 25.8
+      weight: 0.15
+    base: 45.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.44
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 26.1
-    developer_ergonomics: 34.5
-    discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 44.8
+    contract_quality: 28.9
+    developer_ergonomics: 57.1
+    discoverability: 75.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.4
   provenance:
     conformance: derived
     contracts:
@@ -270,25 +317,25 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Askmiles Ai Authentication
+  name: AskMiles AI Authentication
   slug: askmiles-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Askmiles Ai Domain Security
+  name: AskMiles AI Domain Security
   slug: askmiles-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Askmiles Ai Vulnerability Disclosure
+  name: AskMiles AI Vulnerability Disclosure
   slug: askmiles-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: askmiles-ai

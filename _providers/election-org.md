@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public API providing free access to civic election data.
@@ -55,11 +59,13 @@ apis:
   slug: election-org-alerts-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Authority Topics API from Election.org Public Data API — 1 operation(s) for authority topics.
   name: Election.org Public Data API Authority Topics API
   slug: election-org-authority-topics-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Ballot Measures API from Election.org Public Data API — 1 operation(s) for ballot measures.
   name: Election.org Public Data API Ballot Measures API
   slug: election-org-ballot-measures-api
@@ -80,6 +86,7 @@ apis:
   slug: election-org-candidate-compare-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Candidate Filings API from Election.org Public Data API — 1 operation(s) for candidate filings.
   name: Election.org Public Data API Candidate Filings API
   slug: election-org-candidate-filings-api
@@ -90,6 +97,7 @@ apis:
   slug: election-org-candidate-profiles-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Candidates API from Election.org Public Data API — 1 operation(s) for candidates.
   name: Election.org Public Data API Candidates API
   slug: election-org-candidates-api
@@ -100,26 +108,31 @@ apis:
   slug: election-org-charts-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Civic Systems API from Election.org Public Data API — 1 operation(s) for civic systems.
   name: Election.org Public Data API Civic Systems API
   slug: election-org-civic-systems-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Committees API from Election.org Public Data API — 1 operation(s) for committees.
   name: Election.org Public Data API Committees API
   slug: election-org-committees-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Contests API from Election.org Public Data API — 1 operation(s) for contests.
   name: Election.org Public Data API Contests API
   slug: election-org-contests-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Countries API from Election.org Public Data API — 1 operation(s) for countries.
   name: Election.org Public Data API Countries API
   slug: election-org-countries-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Datasets API from Election.org Public Data API — 1 operation(s) for datasets.
   name: Election.org Public Data API Datasets API
   slug: election-org-datasets-api
@@ -135,21 +148,25 @@ apis:
   slug: election-org-downloads-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Election Administration API from Election.org Public Data API — 1 operation(s) for election administration.
   name: Election.org Public Data API Election Administration API
   slug: election-org-election-administration-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Election.org Public Data API API from Election.org Public Data API — 1 operation(s) for election.org public data api.
   name: Election.org Public Data API Election.org Public Data API
   slug: election-org-election-org-public-data-api-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Election Rules API from Election.org Public Data API — 1 operation(s) for election rules.
   name: Election.org Public Data API Election Rules API
   slug: election-org-election-rules-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Elections API from Election.org Public Data API — 2 operation(s) for elections.
   name: Election.org Public Data API Elections API
   slug: election-org-elections-api
@@ -160,101 +177,121 @@ apis:
   slug: election-org-finance-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Financial Disclosures API from Election.org Public Data API — 1 operation(s) for financial disclosures.
   name: Election.org Public Data API Financial Disclosures API
   slug: election-org-financial-disclosures-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Governments API from Election.org Public Data API — 1 operation(s) for governments.
   name: Election.org Public Data API Governments API
   slug: election-org-governments-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The International Results API from Election.org Public Data API — 1 operation(s) for international results.
   name: Election.org Public Data API International Results API
   slug: election-org-international-results-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Judges API from Election.org Public Data API — 1 operation(s) for judges.
   name: Election.org Public Data API Judges API
   slug: election-org-judges-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Judicial Officials API from Election.org Public Data API — 1 operation(s) for judicial officials.
   name: Election.org Public Data API Judicial Officials API
   slug: election-org-judicial-officials-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Local Adapters API from Election.org Public Data API — 1 operation(s) for local adapters.
   name: Election.org Public Data API Local Adapters API
   slug: election-org-local-adapters-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Local Candidate Backgrounds API from Election.org Public Data API — 1 operation(s) for local candidate backgrounds.
   name: Election.org Public Data API Local Candidate Backgrounds API
   slug: election-org-local-candidate-backgrounds-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Local Candidate Endorsements API from Election.org Public Data API — 1 operation(s) for local candidate endorsements.
   name: Election.org Public Data API Local Candidate Endorsements API
   slug: election-org-local-candidate-endorsements-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Local Candidate Media API from Election.org Public Data API — 1 operation(s) for local candidate media.
   name: Election.org Public Data API Local Candidate Media API
   slug: election-org-local-candidate-media-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Local Candidate Positions API from Election.org Public Data API — 1 operation(s) for local candidate positions.
   name: Election.org Public Data API Local Candidate Positions API
   slug: election-org-local-candidate-positions-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Local Candidates API from Election.org Public Data API — 1 operation(s) for local candidates.
   name: Election.org Public Data API Local Candidates API
   slug: election-org-local-candidates-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Local Coverage API from Election.org Public Data API — 1 operation(s) for local coverage.
   name: Election.org Public Data API Local Coverage API
   slug: election-org-local-coverage-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Local Position History API from Election.org Public Data API — 1 operation(s) for local position history.
   name: Election.org Public Data API Local Position History API
   slug: election-org-local-position-history-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Local Promises API from Election.org Public Data API — 1 operation(s) for local promises.
   name: Election.org Public Data API Local Promises API
   slug: election-org-local-promises-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Office Guides API from Election.org Public Data API — 1 operation(s) for office guides.
   name: Election.org Public Data API Office Guides API
   slug: election-org-office-guides-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Offices API from Election.org Public Data API — 1 operation(s) for offices.
   name: Election.org Public Data API Offices API
   slug: election-org-offices-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The People API from Election.org Public Data API — 1 operation(s) for people.
   name: Election.org Public Data API People API
   slug: election-org-people-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Political Ads API from Election.org Public Data API — 1 operation(s) for political ads.
   name: Election.org Public Data API Political Ads API
   slug: election-org-political-ads-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Presidential Results API from Election.org Public Data API — 1 operation(s) for presidential results.
   name: Election.org Public Data API Presidential Results API
   slug: election-org-presidential-results-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Questionnaires API from Election.org Public Data API — 1 operation(s) for questionnaires.
   name: Election.org Public Data API Questionnaires API
   slug: election-org-questionnaires-api
@@ -265,31 +302,46 @@ apis:
   slug: election-org-representatives-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Results API from Election.org Public Data API — 1 operation(s) for results.
   name: Election.org Public Data API Results API
   slug: election-org-results-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The School Finance Comparisons API from Election.org Public Data API — 1 operation(s) for school finance comparisons.
   name: Election.org Public Data API School Finance Comparisons API
   slug: election-org-school-finance-comparisons-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The State Finance API from Election.org Public Data API — 1 operation(s) for state finance.
   name: Election.org Public Data API State Finance API
   slug: election-org-state-finance-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Stock Trades API from Election.org Public Data API — 1 operation(s) for stock trades.
   name: Election.org Public Data API Stock Trades API
   slug: election-org-stock-trades-api
 - baseURL: https://election.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Vendors API from Election.org Public Data API — 1 operation(s) for vendors.
   name: Election.org Public Data API Vendors API
   slug: election-org-vendors-api
 artifact_total: 56
 common:
+- group: other
+  href: https://artifacts.apis.io/election-org/capabilities/election-org-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/election-org-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/election-org/mcp/election-org-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/election-org-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/election-org/rules/election-org-rules.yml
   title: ''
@@ -360,6 +412,11 @@ common:
   title: ''
   type: Support
   url: https://election.org/support
+- group: other
+  href: https://artifacts.apis.io/election-org/privacy/election-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/election-org-privacy-policy.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -389,14 +446,14 @@ modified: '2026-10-11'
 name: Election.org Public Data API
 nav: Providers
 network: true
-overview: 'Election.org Public Data API publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address API, Alerts API, Authority Topics API, and 47 more. Tagged areas include Elections, Public Records, Data API, Campaign Finance, and Government.
+overview: 'Election.org Public Data API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Address API, Alerts API, Authority Topics API, and 47 more. Tagged areas include Elections, Public Records, Data API, Campaign Finance, and Government.
 
 
   The Election.org Public Data API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Election.org Public Data API''s developer surface includes authentication, changelog, documentation, support, and 11 more developer resources.'
-random_paper: 0
+  Election.org Public Data API''s developer surface includes authentication, changelog, documentation, support, and 14 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -412,23 +469,34 @@ rules:
   slug: election-org-rules
 score:
   band: thin
-  composite: 31.6
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 13.3
+      score: 14.7
+      weight: 0.15
+    base: 37.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.62
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 40.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 14.3
+    access_clarity: 26.1
     contract_governance: 22.0
-    contract_quality: 55.6
-    developer_ergonomics: 19.0
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 37.3
+    contract_quality: 62.5
+    developer_ergonomics: 26.2
+    discoverability: 68.3
+    operational_transparency: 14.3
+  previous_composite: 37.6
   provenance:
     conformance: derived
     contracts:
@@ -436,16 +504,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 49
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -453,11 +521,11 @@ score:
 screenshot: https://apis.io/screenshots/election-org/election-org-2026-11-03T131354.png
 security:
 - kind: authentication
-  name: Election Org Authentication
+  name: Election.org Public Data API Authentication
   slug: election-org-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Election Org Domain Security
+  name: Election.org Public Data API Domain Security
   slug: election-org-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: election-org

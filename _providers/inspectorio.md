@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 40.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://sight.inspectorio.com
@@ -47,8 +51,8 @@ apis:
   description: The ANALYTICS API from Inspectorio — 2 operation(s) for analytics.
   name: Inspectorio ANALYTICS API
   slug: inspectorio-analytics-api
-- baseURL: https://sight.inspectorio.com
-  baseurl_source: declared
+- baseURL: https://rise-integration.inspectorio.com
+  baseurl_source: contract
   description: The ASSESSMENT-V1 API from Inspectorio — 2 operation(s) for assessment-v1.
   name: Inspectorio ASSESSMENT-V1 API
   slug: inspectorio-assessment-v1-api
@@ -142,8 +146,8 @@ apis:
   description: The REPORT API from Inspectorio — 3 operation(s) for report.
   name: Inspectorio REPORT API
   slug: inspectorio-report-api
-- baseURL: https://sight.inspectorio.com
-  baseurl_source: declared
+- baseURL: https://rise-integration.inspectorio.com
+  baseurl_source: contract
   description: The REPORT-V2 API from Inspectorio — 3 operation(s) for report-v2.
   name: Inspectorio REPORT-V2 API
   slug: inspectorio-report-v2-api
@@ -162,8 +166,8 @@ apis:
   description: The TIME AND ACTIONS API from Inspectorio — 4 operation(s) for time and actions.
   name: Inspectorio TIME AND ACTIONS API
   slug: inspectorio-time-and-actions-api
-- baseURL: https://sight.inspectorio.com
-  baseurl_source: declared
+- baseURL: https://files-integration.inspectorio.com
+  baseurl_source: contract
   description: The Upload File API from Inspectorio — 1 operation(s) for upload file.
   name: Inspectorio Upload File API
   slug: inspectorio-upload-file-api
@@ -415,6 +419,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/inspectorio/terms/inspectorio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inspectorio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inspectorio/privacy/inspectorio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inspectorio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/inspectorio/eligibility/inspectorio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inspectorio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/inspectorio/data-license/inspectorio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/inspectorio-data-license.yml
 created: '2026-07-17'
 description: Inspectorio is a supply-chain management software platform that helps brands, retailers, suppliers, and laboratories digitize and optimize production across quality risk management, responsible sourcing & compliance, production management, traceability, and lab-test management. It serves 15,000+ organizations in apparel/footwear, food & beverage, home & furniture, retail, and outdoor/sports. For integrators it exposes REST integration APIs (organization API-key auth via the `apiKey` header) for its Quality Risk Management (Sight), Responsible Sourcing & Compliance (Rise), and File Management domains, plus HMAC-signed outbound webhooks following the Standard Webhooks specification.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/inspectorio.png
@@ -423,14 +447,14 @@ modified: '2026-10-06'
 name: Inspectorio
 nav: Providers
 network: true
-overview: 'Inspectorio publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including ANALYTICS API, ASSESSMENT-V1 API, ASSIGNMENT API, and 22 more. Tagged areas include Supply Chain, Quality Management, Compliance, Responsible Sourcing, and Traceability.
+overview: 'Inspectorio publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including ANALYTICS API, ASSESSMENT-V1 API, ASSIGNMENT API, and 22 more. Tagged areas include Supply Chain, Quality Management, Compliance, Responsible Sourcing, and Traceability.
 
 
   The Inspectorio catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Inspectorio''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, changelog, and 29 more developer resources.'
-random_paper: 23
+  Inspectorio''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, changelog, and 33 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -446,9 +470,26 @@ rules:
   slug: inspectorio-rules
 score:
   band: strong
-  composite: 57.7
+  composite: 59.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 54.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.42
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -456,13 +497,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 57.5
+    contract_quality: 59.5
     developer_ergonomics: 62.5
     discoverability: 78.6
-    operational_transparency: 57.9
-  previous_composite: 57.7
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.4
   provenance:
     conformance: derived
     contracts:
@@ -482,8 +529,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

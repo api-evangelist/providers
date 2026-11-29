@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,21 +40,23 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.6
-  scored_at: '2026-11-06'
+  score: 57.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 31
+- acting_count: 30
   human_in_the_loop: 1
-  name: Riskmodels App Agentic Access
-  operation_count: 113
+  name: riskmodels-app Agentic Access
+  operation_count: 118
   slug: riskmodels-app-agentic-access
-  summary_line: 113 operations · 31 acting · 1 human-in-the-loop
+  summary_line: 118 operations · 30 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Compute-bearing 13F filer endpoints (D.8 Phase 1). Mirror the funds surface but partition by `filer_type × aum_tier` rather than `equity_style_9box`, and include a portfolio-derived 9-box style attrib
   name: riskmodels-app 13F Filers API
   slug: riskmodels-app-13f-filers-api
@@ -82,6 +87,7 @@ apis:
   slug: riskmodels-app-deprecated-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Service discovery and capability manifests.
   name: riskmodels-app Discovery API
   slug: riskmodels-app-discovery-api
@@ -92,11 +98,13 @@ apis:
   slug: riskmodels-app-fundamentals-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Compute-bearing fund endpoints. Latest metrics (Stage B.1) join `public.funds` with `public.funds_latest` and return a shaped response with bitemporal lineage. Per-fund time series, holdings, and hedg
   name: riskmodels-app Funds API
   slug: riskmodels-app-funds-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
+  conformant_ops: 3
   description: Raw-shape reads against the funds Supabase tables (`funds`, `funds_latest`). Latest knowledge-mode snapshot only — history reads via the per-fund Zarr endpoints in later stages. Public; soft Bearer au
   name: riskmodels-app Funds Data Plane API
   slug: riskmodels-app-funds-data-plane-api
@@ -122,6 +130,7 @@ apis:
   slug: riskmodels-app-risk-metrics-api
 - baseURL: https://riskmodels.app/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Ticker search, health, and service discovery.
   name: riskmodels-app Utility API
   slug: riskmodels-app-utility-api
@@ -130,7 +139,7 @@ apis:
   description: Outbound webhook subscriptions (e.g. batch completion).
   name: riskmodels-app Webhooks API
   slug: riskmodels-app-webhooks-api
-artifact_total: 34
+artifact_total: 52
 common:
 - group: agent
   href: https://artifacts.apis.io/riskmodels-app/agentic-access/riskmodels-app-agentic-access.yml
@@ -264,6 +273,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/BlueWaterCorp
+- group: commercial
+  href: https://artifacts.apis.io/riskmodels-app/terms/riskmodels-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/riskmodels-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/riskmodels-app/eligibility/riskmodels-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/riskmodels-app-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/riskmodels-app/data-license/riskmodels-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/riskmodels-app-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -277,23 +301,82 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: RiskModels provides a precision equity risk intelligence API that decomposes portfolio positions into market, sector, subsector, and residual risk, delivering model‑derived ETF hedge ratios per dollar of stock. The service offers real‑time risk analytics, historical data, and a suite of tools for developers, agents, and financial professionals, enabling data‑driven decision making without requiring extensive infrastructure.
+finops:
+- has_sources: true
+  method: derived
+  name: riskmodels-app Finops
+  primary_unit: ''
+  service_category: ''
+  slug: riskmodels-app-finops
+  template: true
 image: https://riskmodels.app/transparent_logo.svg
 json_schemas:
+- name: AgentMeta
+  property_count: 10
+  slug: riskmodels-app-agent-meta
 - name: ArtifactCapabilityResponse
   property_count: 10
   slug: riskmodels-app-artifact-capability-response
 - name: DecomposeResponse
   property_count: 17
   slug: riskmodels-app-decompose-response
+- name: EstimateResponse
+  property_count: 9
+  slug: riskmodels-app-estimate-response
+- name: EtfCapabilities
+  property_count: 6
+  slug: riskmodels-app-etf-capabilities
+- name: EtfIdentifiers
+  property_count: 5
+  slug: riskmodels-app-etf-identifiers
 - name: FundHoldingsResponse
   property_count: 23
   slug: riskmodels-app-fund-holdings-response
+- name: FundLatest
+  property_count: 21
+  slug: riskmodels-app-fund-latest
 - name: FundMetricsResponse
   property_count: 11
   slug: riskmodels-app-fund-metrics-response
+- name: FundWithLatest
+  property_count: 2
+  slug: riskmodels-app-fund-with-latest
+- name: FundamentalsResponse
+  property_count: 8
+  slug: riskmodels-app-fundamentals-response
+- name: FundsStyleMembersResponse
+  property_count: 4
+  slug: riskmodels-app-funds-style-members-response
 - name: LstarResponse
   property_count: 16
   slug: riskmodels-app-lstar-response
+- name: MCPTool
+  property_count: 4
+  slug: riskmodels-app-mcptool
+- name: OAuthClientRegistrationRequest
+  property_count: 2
+  slug: riskmodels-app-oauth-client-registration-request
+- name: OAuthClientRegistrationResponse
+  property_count: 7
+  slug: riskmodels-app-oauth-client-registration-response
+- name: OAuth2RevokeRequest
+  property_count: 1
+  slug: riskmodels-app-oauth2-revoke-request
+- name: OAuth2TokenRequest
+  property_count: 6
+  slug: riskmodels-app-oauth2-token-request
+- name: OAuth2TokenResponse
+  property_count: 5
+  slug: riskmodels-app-oauth2-token-response
+- name: PeersResponse
+  property_count: 7
+  slug: riskmodels-app-peers-response
+- name: PlaidHolding
+  property_count: 7
+  slug: riskmodels-app-plaid-holding
+- name: SurfacePortfolioSeries
+  property_count: 9
+  slug: riskmodels-app-surface-portfolio-series
 - name: TickerReturnsResponseV3
   property_count: 16
   slug: riskmodels-app-ticker-returns-response-v3
@@ -311,21 +394,21 @@ modified: '2026-10-31'
 name: riskmodels-app
 nav: Providers
 network: true
-overview: 'riskmodels-app publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including 13F Filers API, Account API, Authentication API, and 13 more. Tagged areas include Finance, Risk Management, Analytics, and Equity.
+overview: 'riskmodels-app publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including 13F Filers API, Account API, Authentication API, and 13 more. Tagged areas include Finance, Risk Management, Analytics, and Equity.
 
 
   The riskmodels-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  riskmodels-app''s developer surface includes CLI, changelog, authentication, documentation, API reference, pricing, and 22 more developer resources.'
+  riskmodels-app''s developer surface includes CLI, changelog, authentication, documentation, API reference, pricing, and 25 more developer resources.'
 plans:
-- name: Riskmodels App Plans Pricing
+- name: riskmodels-app Plans Pricing
   plan_count: 2
   slug: riskmodels-app-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 2
-  name: Riskmodels App Rate Limits
+  name: riskmodels-app Rate Limits
   slug: riskmodels-app-rate-limits
 rules:
 - authorship: generated
@@ -341,29 +424,52 @@ rules:
     warn: 3
   slug: riskmodels-app-rules
 scopes:
-- name: Riskmodels App Scopes
+- name: riskmodels-app Scopes
   scope_count: 0
   slug: riskmodels-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.2
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.15
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 73.8
     catalog_earned_first_party: 16.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 64.9
-    developer_ergonomics: 41.0
-    discoverability: 56.7
-    operational_transparency: 31.6
-  previous_composite: 51.4
+    contract_quality: 71.2
+    developer_ergonomics: 49.3
+    discoverability: 66.7
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -379,22 +485,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/riskmodels-app/riskmodels-app-2026-11-03T142320.png
 security:
 - kind: authentication
-  name: Riskmodels App Authentication
+  name: riskmodels-app Authentication
   slug: riskmodels-app-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Riskmodels App Domain Security
+  name: riskmodels-app Domain Security
   slug: riskmodels-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

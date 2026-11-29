@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.5
-  scored_at: '2026-11-06'
+  score: 60.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://partner.xcures.com
@@ -104,6 +108,11 @@ asyncapis:
   name: Xcures Application Webhooks
   slug: xcures-application-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/xcures/capabilities/xcures-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/xcures-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/xcures/overlays/xcures-patient-registry-api-overlay.yaml
   title: ''
@@ -283,17 +292,42 @@ common:
   title: ''
   type: Contact
   url: mailto:help@xcures.com
+- group: other
+  href: https://artifacts.apis.io/xcures/compliance/xcures-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/xcures-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/xcures/terms/xcures-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xcures-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xcures/privacy/xcures-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xcures-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xcures/eligibility/xcures-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xcures-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/xcures/data-license/xcures-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xcures-data-license.yml
 created: '2026-09-04'
 description: xCures operates the Clinical Clarity Engine, an AI platform that retrieves, organizes and structures fragmented patient medical records into decision-ready clinical data. Founded in 2018 and headquartered in Oakland, California, the company connects to national health information networks (Carequality and TEFCA) to pull a patient's longitudinal record across every provider and care location, then applies LLM-based named-entity/relation extraction and retrieval-augmented checklist assertion to normalize it into FHIR R4 resources, OHDSI/OMOP-mapped vocabularies (SNOMED, LOINC, RxNorm) and HL7 mCODE oncology elements, with every field anchored to its source document. The xCures Public API exposes that engine over REST at partner.xcures.com — patient (Subject) registration, network Query dispatch and polling, document retrieval and reciprocity publishing, FHIR resource reads and bulk export, fifteen Clinical Concepts domains, AI Checklist evaluation and subject summaries — authenticated
   with OAuth 2.0 client-credentials bearer tokens scoped by a ProjectId header. Originally an oncology real-world-data platform, it expanded to all therapeutic areas and is sold as SaaS, embedded API connections and de-identified real-world datasets to providers, diagnostics companies, value-based-care organizations and channel partners.
 examples:
 - key_count: 3
-  name: Xcures Workflow Playbook.Postman_Collection
+  name: xCures Workflow Playbook.Postman_Collection
   slug: xcures-workflow-playbook.postman_collection
 finops:
 - has_sources: true
   method: derived
-  name: Xcures Finops
+  name: xCures Finops
   primary_unit: ''
   service_category: ''
   slug: xcures-finops
@@ -308,21 +342,21 @@ modified: '2026-09-04'
 name: xCures
 nav: Providers
 network: true
-overview: 'xCures publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application API, Checklist API, Clinical Concepts API, and 8 more. Tagged areas include Health, Healthcare, Medical Records, Interoperability, and FHIR.
+overview: 'xCures publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Application API, Checklist API, Clinical Concepts API, and 8 more. Tagged areas include Health, Healthcare, Medical Records, Interoperability, and FHIR.
 
 
   The xCures catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  xCures'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 32 more developer resources.'
+  xCures'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 38 more developer resources.'
 plans:
-- name: Xcures Plans Pricing
+- name: xCures Plans Pricing
   plan_count: 0
   slug: xcures-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Xcures Rate Limits
+  name: xCures Rate Limits
   slug: xcures-rate-limits
 rules:
 - authorship: generated
@@ -339,9 +373,26 @@ rules:
   slug: xcures-rules
 score:
   band: strong
-  composite: 62.5
+  composite: 63.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 12.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.11
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -349,12 +400,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 58.2
+    contract_quality: 59.8
     developer_ergonomics: 76.2
     discoverability: 75.0
-    operational_transparency: 71.1
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -362,7 +413,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 62.5
+  previous_composite: 63.1
   provenance:
     conformance: first-party
     contracts:
@@ -377,9 +428,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 30.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -387,15 +438,15 @@ score:
 screenshot: https://apis.io/screenshots/xcures/xcures-2026-10-11T195246.png
 security:
 - kind: authentication
-  name: Xcures Authentication
+  name: xCures Authentication
   slug: xcures-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Xcures Domain Security
+  name: xCures Domain Security
   slug: xcures-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Xcures Trust Center
+  name: xCures Trust Center
   slug: xcures-trust-center
   summary_line: trust center published
 skill_count: 6

@@ -15,6 +15,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,28 +24,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
-  name: Citeladder Com Agentic Access
+  name: CiteLadder Agentic Access
   operation_count: 58
   slug: citeladder-com-agentic-access
   summary_line: 58 operations · 21 acting
@@ -135,7 +140,7 @@ apis:
   description: The visibility API from CiteLadder — 9 operation(s) for visibility.
   name: CiteLadder Visibility API
   slug: citeladder-com-visibility-api
-artifact_total: 28
+artifact_total: 57
 common:
 - group: agent
   href: https://artifacts.apis.io/citeladder-com/agentic-access/citeladder-com-agentic-access.yml
@@ -260,6 +265,31 @@ common:
   title: ''
   type: Contact
   url: https://citeladder.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/citeladder-com/terms/citeladder-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/citeladder-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/citeladder-com/privacy/citeladder-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/citeladder-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/citeladder-com/eligibility/citeladder-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/citeladder-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/citeladder-com/ai-preferences/citeladder-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/citeladder-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/citeladder-com/data-license/citeladder-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/citeladder-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -278,15 +308,102 @@ json_schemas:
 - name: ActionDetail
   property_count: 21
   slug: citeladder-com-action-detail
+- name: AiTrafficOverview
+  property_count: 3
+  slug: citeladder-com-ai-traffic-overview
+- name: AiTrafficPages
+  property_count: 5
+  slug: citeladder-com-ai-traffic-pages
 - name: AuditEstimate
   property_count: 11
   slug: citeladder-com-audit-estimate
+- name: AuditScheduleCadence
+  property_count: 0
+  slug: citeladder-com-audit-schedule-cadence
+- name: AuditSchedule
+  property_count: 20
+  slug: citeladder-com-audit-schedule
+- name: BenchmarkMode
+  property_count: 0
+  slug: citeladder-com-benchmark-mode
+- name: BusinessMap
+  property_count: 2
+  slug: citeladder-com-business-map
+- name: BuyerStage
+  property_count: 0
+  slug: citeladder-com-buyer-stage
+- name: Competitor
+  property_count: 6
+  slug: citeladder-com-competitor
+- name: CrawlCoverageResponse
+  property_count: 3
+  slug: citeladder-com-crawl-coverage-response
+- name: LogicalEngine
+  property_count: 0
+  slug: citeladder-com-logical-engine
+- name: ObservedCompetitor
+  property_count: 13
+  slug: citeladder-com-observed-competitor
+- name: PagesPage
+  property_count: 3
+  slug: citeladder-com-pages-page
 - name: PerceptionResponse
   property_count: 14
   slug: citeladder-com-perception-response
+- name: PerformanceMetrics
+  property_count: 4
+  slug: citeladder-com-performance-metrics
+- name: PerformanceWindow
+  property_count: 6
+  slug: citeladder-com-performance-window
+- name: Project
+  property_count: 19
+  slug: citeladder-com-project
+- name: PromptCandidateReviewResponse
+  property_count: 4
+  slug: citeladder-com-prompt-candidate-review-response
+- name: PromptCandidate
+  property_count: 14
+  slug: citeladder-com-prompt-candidate
+- name: PromptCohort
+  property_count: 0
+  slug: citeladder-com-prompt-cohort
+- name: PromptGenerateResponse
+  property_count: 9
+  slug: citeladder-com-prompt-generate-response
+- name: PromptIntentDetail
+  property_count: 0
+  slug: citeladder-com-prompt-intent-detail
+- name: PromptIntent
+  property_count: 0
+  slug: citeladder-com-prompt-intent
 - name: PromptMetricItem
   property_count: 34
   slug: citeladder-com-prompt-metric-item
+- name: Prompt
+  property_count: 17
+  slug: citeladder-com-prompt
+- name: PromptSet
+  property_count: 8
+  slug: citeladder-com-prompt-set
+- name: PromptStatus
+  property_count: 0
+  slug: citeladder-com-prompt-status
+- name: SearchDatasetPage
+  property_count: 3
+  slug: citeladder-com-search-dataset-page
+- name: SearchRun
+  property_count: 24
+  slug: citeladder-com-search-run
+- name: SiteHealthDashboard
+  property_count: 7
+  slug: citeladder-com-site-health-dashboard
+- name: SiteIssuesPage
+  property_count: 4
+  slug: citeladder-com-site-issues-page
+- name: Topic
+  property_count: 9
+  slug: citeladder-com-topic
 - name: VisibilityAdsResponse
   property_count: 13
   slug: citeladder-com-visibility-ads-response
@@ -303,14 +420,14 @@ modified: '2026-11-03'
 name: CiteLadder
 nav: Providers
 network: true
-overview: 'CiteLadder publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, AI Traffic API, Audit Schedules API, and 14 more. Tagged areas include Artificial Intelligence, Visibility, Search, Citations, and Analytics.
+overview: 'CiteLadder publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Actions API, AI Traffic API, Audit Schedules API, and 14 more. Tagged areas include Artificial Intelligence, Visibility, Search, Citations, and Analytics.
 
 
   The CiteLadder catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CiteLadder''s developer surface includes changelog, authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 20 more developer resources.'
-random_paper: 13
+  CiteLadder''s developer surface includes changelog, authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 25 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -325,22 +442,47 @@ rules:
     warn: 5
   slug: citeladder-com-rules
 score:
-  band: thin
-  composite: 36.2
+  band: developing
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.32
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 57.5
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 7.9
+    contract_quality: 64.7
+    developer_ergonomics: 52.4
+    discoverability: 73.2
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -355,20 +497,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Citeladder Com Authentication
+  name: CiteLadder Authentication
   slug: citeladder-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Citeladder Com Domain Security
+  name: CiteLadder Domain Security
   slug: citeladder-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: citeladder-com

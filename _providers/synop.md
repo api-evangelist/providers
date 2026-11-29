@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -87,6 +91,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/synop-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/synop/terms/synop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/synop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/synop/privacy/synop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/synop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/synop/compliance/synop-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/synop-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/synop/eligibility/synop-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/synop-eligibility.yml
 created: '2026-07-17'
 description: Synop is a software platform for commercial electric vehicle fleet charging and energy management, describing itself as "the operating system for commercial EV fleets." Its hardware- and software-agnostic platform integrates vehicles, chargers, and the grid across the U.S. and Europe, spanning charge management (remote charger control, real-time alerts, EVSE interoperability across 100+ charging station models), energy management (AI-based load and time-of-use optimization, curtailment, demand response, and vehicle-to-grid events), vehicle management (state-of-charge and efficiency via telematics), payment management (billing, driver reimbursement, and transaction reporting), utility management, and SynopLink edge connectivity for site-level operations. Synop cites 500+ MWh under management across 800+ commercial depots. Its API integrations surface live time-of-use rate data and export reimbursement data to accounting and expense systems, though the developer documentation
   is a password-gated ReadMe admin guide rather than a public developer portal.
@@ -99,13 +123,24 @@ network: true
 overview: 'Synop is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Electric Vehicles, EV Charging, Fleet Management, and Energy Management.
 
 
-  Synop''s developer surface includes engineering blog, signup flow, and 9 more developer resources.'
-random_paper: 17
+  Synop''s developer surface includes engineering blog, signup flow, and 13 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 18.1
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.2
+      score: 10.7
+      weight: 0.15
+    base: 18.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.46
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -113,21 +148,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 18.1
+    operational_transparency: 19.0
+  previous_composite: 18.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

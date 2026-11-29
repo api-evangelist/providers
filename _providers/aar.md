@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: AAR's parts supply division distributes new and used aircraft and engine parts to commercial airlines, MROs, and government customers globally. Shipped and received 23 million commercial parts in FY20
@@ -144,6 +148,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/aar-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/aar/terms/aar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aar/privacy/aar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aar-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aar/compliance/aar-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aar-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aar/eligibility/aar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aar-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aar/data-license/aar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aar-data-license.yml
 created: '2026-04-19'
 description: 'AAR CORP. (NYSE: AIR) is a global aerospace and defense aftermarket solutions company and the number one aviation maintenance, repair and overhaul (MRO) provider in North America. It supplies new and used airframe and engine parts, performs airframe and component MRO, runs expeditionary and sustainment programs for government and defense customers on five continents, and operates four aviation software businesses — Trax (eMRO/eMobility aviation ERP), Aerostrat (Aerros maintenance scheduling), Airvoyant (AI-driven parts procurement, launched April 2026) and Airinmar (component repair and warranty management) — whose software covers more than 10,000 aircraft. AAR publishes no developer program, no API reference and no machine-readable contract; its only anonymously reachable API surface is the undocumented Adobe Commerce webapi behind the AAR PAARTS Store at shop.aarcorp.com/rest/V1/.'
 features:
@@ -164,7 +193,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Aar Finops
+  name: AAR Finops
   primary_unit: ''
   service_category: Aerospace / MRO
   slug: aar-finops
@@ -187,9 +216,9 @@ network: true
 overview: 'AAR is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Aviation, MRO, Aerospace, Defense, and Parts Supply.
 
 
-  AAR''s developer surface includes support, engineering blog, authentication, and 13 more developer resources.'
+  AAR''s developer surface includes support, engineering blog, authentication, and 18 more developer resources.'
 plans:
-- name: Aar Plans Pricing
+- name: AAR Plans Pricing
   plan_count: 1
   slug: aar-plans-pricing
 press:
@@ -208,16 +237,27 @@ press:
 - date: ''
   title: After-Action Review for AI (AAR/AI)
   url: https://dl.acm.org/doi/10.1145/3453173
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Aar Rate Limits
+  name: AAR Rate Limits
   slug: aar-rate-limits
 score:
   band: emerging
-  composite: 25.2
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.53
+      facet: regulatory
+      mean: 13.3
+      score: 23.5
+      weight: 0.15
+    base: 24.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.53
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 51.0
     catalog_earned_first_party: 16.0
     catalog_gap: 64.0
@@ -225,13 +265,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 25.2
+    operational_transparency: 19.0
+  previous_composite: 25.5
   provenance:
     conformance: first-party
   regulatory:
@@ -239,9 +279,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -250,11 +290,11 @@ score:
 screenshot: https://apis.io/screenshots/aar/aar-2026-06-20T162956.png
 security:
 - kind: authentication
-  name: Aar Authentication
+  name: AAR Authentication
   slug: aar-authentication
   summary_line: http-bearer · 1 scheme
 - kind: domain-security
-  name: Aar Domain Security
+  name: AAR Domain Security
   slug: aar-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: aar

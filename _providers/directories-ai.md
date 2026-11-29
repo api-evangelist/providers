@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Directories.ai provides a REST API for managing directory listings, categories, and articles.
@@ -48,7 +52,7 @@ apis:
   description: 'Directories.ai API as documented publicly: 4 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
   name: Directories.ai API
   slug: directories-ai-api
-artifact_total: 10
+artifact_total: 11
 common:
 - group: commercial
   href: https://artifacts.apis.io/directories-ai/plans/directories-ai-plans-pricing.yml
@@ -178,6 +182,14 @@ coverage:
   state: gated
 created: '2026-11-05'
 description: Directories.ai is an AI‑powered directory intelligence platform that enables businesses to create, manage, and expose smart business listings through a Multi‑Channel Publishing (MCP) server. It offers AI‑driven automation, SEO optimization, and integration capabilities, allowing developers to call listings, claims, and analytics via Claude, ChatGPT, Gemini, or local models. The platform emphasizes no AI credits usage and provides robust directory building tools for seamless AI‑augmented content delivery.
+finops:
+- has_sources: true
+  method: derived
+  name: Directories.ai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: directories-ai-finops
+  template: true
 image: https://directories.ai/og-image.png
 json_schemas:
 - name: GetDirectoriesResponse
@@ -210,10 +222,10 @@ overview: 'Directories.ai is listed with 2 APIs on the [APIs.io](https://apis.io
 
   Directories.ai''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, and 20 more developer resources.'
 plans:
-- name: Directories Ai Plans Pricing
+- name: Directories.ai Plans Pricing
   plan_count: 3
   slug: directories-ai-plans-pricing
-random_paper: 12
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -229,21 +241,40 @@ rules:
   slug: directories-ai-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 43.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 42.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.17
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 22.3
+    contract_quality: 24.8
     developer_ergonomics: 58.8
-    discoverability: 66.1
-    operational_transparency: 5.3
+    discoverability: 73.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.2
   provenance:
     conformance: derived
     contracts:
@@ -258,16 +289,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Directories Ai Domain Security
+  name: Directories.ai Domain Security
   slug: directories-ai-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: directories-ai

@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.2
-  scored_at: '2026-11-06'
+  score: 53.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
-  name: Breakreach Com Agentic Access
+  name: Breakreach Agentic Access
   operation_count: 38
   slug: breakreach-com-agentic-access
   summary_line: 38 operations · 17 acting · 1 human-in-the-loop
@@ -122,7 +126,7 @@ apis:
   description: The Workspaces API from Breakreach — 1 operation(s) for workspaces.
   name: Breakreach Workspaces API
   slug: breakreach-com-workspaces-api
-artifact_total: 28
+artifact_total: 32
 common:
 - group: agent
   href: https://artifacts.apis.io/breakreach-com/agentic-access/breakreach-com-agentic-access.yml
@@ -246,6 +250,26 @@ common:
   title: ''
   type: Website
   url: https://www.breakreach.com/
+- group: commercial
+  href: https://artifacts.apis.io/breakreach-com/terms/breakreach-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/breakreach-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/breakreach-com/privacy/breakreach-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/breakreach-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/breakreach-com/eligibility/breakreach-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/breakreach-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/breakreach-com/data-license/breakreach-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/breakreach-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -261,8 +285,19 @@ coverage:
   state: gated
 created: '2026-11-03'
 description: Breakreach provides an AI‑powered social media scheduling platform that integrates with ChatGPT, Claude and major networks like Instagram, TikTok, LinkedIn, and more. Users can automate post creation, schedule publishing, and manage engagement through a unified calendar, leveraging AI assistants to draft content and analyze performance. The service offers a REST API, webhooks for post events, and a developer portal for integration.
+finops:
+- has_sources: true
+  method: derived
+  name: Breakreach Finops
+  primary_unit: seat
+  service_category: ''
+  slug: breakreach-com-finops
+  template: false
 image: https://www.breakreach.com/og/default.jpg
 json_schemas:
+- name: Account
+  property_count: 4
+  slug: breakreach-com-account
 - name: ArticleSettings
   property_count: 6
   slug: breakreach-com-article-settings
@@ -278,9 +313,15 @@ json_schemas:
 - name: Comment
   property_count: 18
   slug: breakreach-com-comment
+- name: ConnectLink
+  property_count: 8
+  slug: breakreach-com-connect-link
 - name: DmAutomationRun
   property_count: 13
   slug: breakreach-com-dm-automation-run
+- name: Workspace
+  property_count: 3
+  slug: breakreach-com-workspace
 jsonld:
 - class_count: 17
   name: Breakreach Com Context
@@ -291,21 +332,21 @@ modified: '2026-11-03'
 name: Breakreach
 nav: Providers
 network: true
-overview: 'Breakreach publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Analytics API, Comment Dm Rules API, and 11 more. Tagged areas include Artificial Intelligence, Social Media, Automation, Scheduling, and Marketing.
+overview: 'Breakreach publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accounts API, Analytics API, Comment Dm Rules API, and 11 more. Tagged areas include Artificial Intelligence, Social Media, Automation, Scheduling, and Marketing.
 
 
   The Breakreach catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Breakreach''s developer surface includes authentication, support, pricing, documentation, API reference, and 21 more developer resources.'
+  Breakreach''s developer surface includes authentication, support, pricing, documentation, API reference, and 25 more developer resources.'
 plans:
-- name: Breakreach Com Plans Pricing
+- name: Breakreach Plans Pricing
   plan_count: 3
   slug: breakreach-com-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 8
-  name: Breakreach Com Rate Limits
+  name: Breakreach Rate Limits
   slug: breakreach-com-rate-limits
 rules:
 - authorship: generated
@@ -321,22 +362,47 @@ rules:
     warn: 4
   slug: breakreach-com-rules
 score:
-  band: developing
-  composite: 45.1
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.83
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 86.8
+    artifact_dirs: 34
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 62.1
-    developer_ergonomics: 24.4
-    discoverability: 66.1
-    operational_transparency: 31.6
+    contract_quality: 73.3
+    developer_ergonomics: 35.1
+    discoverability: 73.2
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -352,20 +418,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Breakreach Com Authentication
+  name: Breakreach Authentication
   slug: breakreach-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Breakreach Com Domain Security
+  name: Breakreach Domain Security
   slug: breakreach-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-11-06'
+  score: 51.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The AnnounceKit API provides GraphQL and REST endpoints for programmatically creating and updating posts, syncing user data, managing widgets, and automating product changelog workflows. Supports 11 w
@@ -182,12 +186,37 @@ common:
   title: ''
   type: Documentation
   url: https://announcekit.app/docs/mcp
+- group: commercial
+  href: https://artifacts.apis.io/announcekit/terms/announcekit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/announcekit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/announcekit/privacy/announcekit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/announcekit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/announcekit/compliance/announcekit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/announcekit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/announcekit/eligibility/announcekit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/announcekit-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/announcekit/data-license/announcekit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/announcekit-data-license.yml
 created: '2026-03-29'
 description: AnnounceKit is a product communication platform providing changelog management, in-app notification widgets, feature request boards, roadmaps, and NPS surveys. It enables product teams to communicate updates to users via 10+ widget display modes, email digests, Slack, webhooks, and RSS, with GraphQL and REST APIs for programmatic integration.
 finops:
 - has_sources: true
   method: derived
-  name: Announcekit Finops
+  name: AnnounceKit Finops
   primary_unit: add-on
   service_category: ''
   slug: announcekit-finops
@@ -212,29 +241,40 @@ overview: 'AnnounceKit is listed with 1 API on the [APIs.io](https://apis.io/) n
   The AnnounceKit catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  AnnounceKit''s developer surface includes documentation, pricing, changelog, code examples, engineering blog, support, signup flow, and 22 more developer resources.'
+  AnnounceKit''s developer surface includes documentation, pricing, changelog, code examples, engineering blog, support, signup flow, and 27 more developer resources.'
 plans:
-- name: Announcekit Plans Pricing
+- name: AnnounceKit Plans Pricing
   plan_count: 17
   slug: announcekit-plans-pricing
-- name: Announcekit Price Estimates
+- name: AnnounceKit Price Estimates
   plan_count: 0
   slug: announcekit-price-estimates
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Announcekit Rate Limits
+  name: AnnounceKit Rate Limits
   slug: announcekit-rate-limits
 scopes:
-- name: Announcekit Scopes
+- name: AnnounceKit Scopes
   scope_count: 2
   slug: announcekit-scopes
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 64.5
+  composite: 62.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 60.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.88
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -242,13 +282,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 18.2
     contract_quality: 52.0
     developer_ergonomics: 44.6
     discoverability: 75.0
-    operational_transparency: 71.1
-  previous_composite: 64.5
+    operational_transparency: 69.0
+  previous_composite: 62.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -258,9 +298,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -269,15 +309,15 @@ score:
 screenshot: https://apis.io/screenshots/announcekit/announcekit-2026-06-20T172011.png
 security:
 - kind: authentication
-  name: Announcekit Authentication
+  name: AnnounceKit Authentication
   slug: announcekit-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Announcekit Domain Security
+  name: AnnounceKit Domain Security
   slug: announcekit-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: trust-center
-  name: Announcekit Trust Center
+  name: AnnounceKit Trust Center
   slug: announcekit-trust-center
   summary_line: SOC 2 Type II, GDPR
 skill_count: 3

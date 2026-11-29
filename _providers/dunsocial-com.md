@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.dunsocial.com
@@ -47,7 +52,7 @@ apis:
   description: 'DunSocial API as documented publicly: 85 operations. Contract generated from the documentation by API Evangelist (2026-11-06); not the provider''s own document.'
   name: DunSocial API
   slug: dunsocial-com-api
-artifact_total: 14
+artifact_total: 15
 asyncapis:
 - description: ''
   name: Dunsocial Com Webhooks
@@ -183,6 +188,14 @@ coverage:
   state: unreadable
 created: '2026-11-06'
 description: DunSocial is an AI-first social media management tool. It plans, writes, schedules and publishes posts to X (Twitter), LinkedIn, Instagram, Threads, Bluesky, Reddit, Pinterest, YouTube Shorts, Discord and Slack in your own brand voice. Use the web app, REST API, CLI or hosted MCP server for Claude, ChatGPT, Cursor and other AI assistants. Founded in December 2025, the company is based in Chennai, India, and offers a $20/mo plan.
+finops:
+- has_sources: true
+  method: derived
+  name: DunSocial Finops
+  primary_unit: seat
+  service_category: ''
+  slug: dunsocial-com-finops
+  template: false
 image: https://www.dunsocial.com/og-image.png
 json_schemas:
 - name: GetApiSocialAccountsResponse
@@ -221,13 +234,13 @@ overview: 'DunSocial is listed with 1 API on the [APIs.io](https://apis.io/) net
 
   DunSocial''s developer surface includes CLI, authentication, support, documentation, engineering blog, pricing, getting-started guide, and 19 more developer resources.'
 plans:
-- name: Dunsocial Com Plans Pricing
+- name: DunSocial Plans Pricing
   plan_count: 3
   slug: dunsocial-com-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 4
-  name: Dunsocial Com Rate Limits
+  name: DunSocial Rate Limits
   slug: dunsocial-com-rate-limits
 rules:
 - authorship: generated
@@ -244,21 +257,47 @@ rules:
   slug: dunsocial-com-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 48.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.47
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 86.8
+    artifact_dirs: 27
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 36.1
+    contract_quality: 36.8
     developer_ergonomics: 64.3
-    discoverability: 66.1
-    operational_transparency: 39.5
+    discoverability: 73.2
+    operational_transparency: 35.7
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - india
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - india-south-asia
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.2
   provenance:
     conformance: derived
     contracts:
@@ -272,20 +311,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Dunsocial Com Authentication
+  name: DunSocial Authentication
   slug: dunsocial-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dunsocial Com Domain Security
+  name: DunSocial Domain Security
   slug: dunsocial-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: dunsocial-com

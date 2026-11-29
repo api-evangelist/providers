@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Matterport's public GraphQL API family. The Model API reads and manages 3D models (spaces, meshes, assets, labels/tags, sweeps); the Account API manages account, folders and users; the Import API inge
@@ -174,6 +178,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/matterport-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/matterport/terms/matterport-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/matterport-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/matterport/compliance/matterport-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/matterport-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/matterport/ai-preferences/matterport-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/matterport-ai-preferences.yml
 created: '2026-07-17'
 description: Matterport is a spatial data company (now a CoStar Group company) whose platform captures physical spaces and turns them into immersive, dimensionally-accurate 3D models known as digital twins. Used across residential and commercial real estate, architecture/engineering/construction, facilities management, insurance, retail and travel, the platform pairs a capture pipeline (Pro cameras, 360 cameras, LiDAR and smartphone apps) with a hosted Showcase 3D player and a developer surface. Developers build on Matterport through a GraphQL API family (Model API, Account API, Import API), the Property Intelligence API, the Custom Roles API, and a family of JavaScript SDKs (SDK for Embeds, SDK Bundle, and a WebComponent) that let applications embed and script the 3D Showcase player, read space geometry and metadata, and manage models.
 image: https://matterport.com/favicon.ico
@@ -185,13 +204,24 @@ network: true
 overview: 'MatterPort is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, 3D, Digital Twin, Spatial Data, and Real Estate.
 
 
-  MatterPort''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
-random_paper: 2
+  MatterPort''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+random_paper: 14
 score:
   band: thin
-  composite: 39.0
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 35.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.97
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -199,13 +229,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 39.0
+    operational_transparency: 40.5
+  previous_composite: 37.0
   provenance:
     conformance: first-party
   regulatory:
@@ -219,9 +249,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -230,15 +260,15 @@ score:
 screenshot: https://apis.io/screenshots/matterport/matterport-2026-07-25T230424.png
 security:
 - kind: authentication
-  name: Matterport Authentication
+  name: MatterPort Authentication
   slug: matterport-authentication
   summary_line: http-basic/apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Matterport Domain Security
+  name: MatterPort Domain Security
   slug: matterport-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Matterport Trust Center
+  name: MatterPort Trust Center
   slug: matterport-trust-center
   summary_line: SOC 2, GDPR
 slug: matterport

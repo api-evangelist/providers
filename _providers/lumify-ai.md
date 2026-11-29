@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 60
+- acting_count: 59
   human_in_the_loop: 6
-  name: Lumify Ai Agentic Access
+  name: lumify-ai Agentic Access
   operation_count: 181
   slug: lumify-ai-agentic-access
-  summary_line: 181 operations · 60 acting · 6 human-in-the-loop
+  summary_line: 181 operations · 59 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://lumify.ai
@@ -84,6 +88,7 @@ apis:
   slug: lumify-ai-grade-api
 - baseURL: https://lumify.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: Service health checks.
   name: lumify-ai Health API
   slug: lumify-ai-health-api
@@ -132,7 +137,7 @@ apis:
   description: The webhooks API from lumify-ai — 2 operation(s) for webhooks.
   name: lumify-ai Webhooks API
   slug: lumify-ai-webhooks-api
-artifact_total: 35
+artifact_total: 65
 common:
 - group: agent
   href: https://artifacts.apis.io/lumify-ai/agentic-access/lumify-ai-agentic-access.yml
@@ -287,10 +292,115 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://lumify.ai/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/lumify-ai/terms/lumify-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lumify-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lumify-ai/privacy/lumify-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lumify-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lumify-ai/eligibility/lumify-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lumify-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lumify-ai/ai-preferences/lumify-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lumify-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lumify-ai/data-license/lumify-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lumify-ai-data-license.yml
 created: '2026-10-30'
 description: Lumify AI provides a real-time sports intelligence API designed for autonomous AI agents. It delivers live scores, schedules, multi‑book odds, and explainable betting intelligence across major leagues such as NFL, NBA, MLB, NHL, and more. The platform offers REST and MCP endpoints, free credits for developers, and tools for seamless integration into autonomous decision‑making systems.
+finops:
+- has_sources: true
+  method: derived
+  name: lumify-ai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: lumify-ai-finops
+  template: true
 image: https://lumify.ai/assets/images/og/lumify-og.jpg
 json_schemas:
+- name: AgentApiKeyListResponse
+  property_count: 2
+  slug: lumify-ai-agent-api-key-list-response
+- name: AgentApiKeyRevokeResponse
+  property_count: 2
+  slug: lumify-ai-agent-api-key-revoke-response
+- name: AgentApiKey
+  property_count: 9
+  slug: lumify-ai-agent-api-key
+- name: AgentCreditsResponse
+  property_count: 9
+  slug: lumify-ai-agent-credits-response
+- name: Body_account_organization_update_account_organization_post
+  property_count: 1
+  slug: lumify-ai-body-account-organization-update-account-organization-post
+- name: Body_account_password_change_account_password_post
+  property_count: 3
+  slug: lumify-ai-body-account-password-change-account-password-post
+- name: Body_account_profile_update_account_profile_post
+  property_count: 2
+  slug: lumify-ai-body-account-profile-update-account-profile-post
+- name: Body_admin_bet_intelligence_set_mode_admin_bet_intelligence_mode_post
+  property_count: 5
+  slug: lumify-ai-body-admin-bet-intelligence-set-mode-admin-bet-intelligence-mode-post
+- name: Body_admin_coupon_create_admin_coupons_create_post
+  property_count: 5
+  slug: lumify-ai-body-admin-coupon-create-admin-coupons-create-post
+- name: Body_admin_plans_update_admin_plans__plan_id__update_post
+  property_count: 13
+  slug: lumify-ai-body-admin-plans-update-admin-plans-plan-id-update-post
+- name: Body_admin_pricing_actuals_save_admin_pricing_actuals_save_post
+  property_count: 6
+  slug: lumify-ai-body-admin-pricing-actuals-save-admin-pricing-actuals-save-post
+- name: Body_admin_pricing_create_admin_pricing_create_post
+  property_count: 16
+  slug: lumify-ai-body-admin-pricing-create-admin-pricing-create-post
+- name: Body_admin_pricing_update_admin_pricing__config_id__update_post
+  property_count: 17
+  slug: lumify-ai-body-admin-pricing-update-admin-pricing-config-id-update-post
+- name: Body_api_key_create_api_keys_post
+  property_count: 2
+  slug: lumify-ai-body-api-key-create-api-keys-post
+- name: Body_billing_auto_recharge_billing_auto_recharge_post
+  property_count: 2
+  slug: lumify-ai-body-billing-auto-recharge-billing-auto-recharge-post
+- name: Body_billing_subscribe_billing_subscribe_post
+  property_count: 2
+  slug: lumify-ai-body-billing-subscribe-billing-subscribe-post
+- name: Body_contact_submit_contact_us_post
+  property_count: 5
+  slug: lumify-ai-body-contact-submit-contact-us-post
+- name: Body_forgot_password_submit_forgot_password_post
+  property_count: 1
+  slug: lumify-ai-body-forgot-password-submit-forgot-password-post
+- name: Body_login_submit_login_post
+  property_count: 4
+  slug: lumify-ai-body-login-submit-login-post
+- name: Body_newsletter_signup_newsletter_signup_post
+  property_count: 1
+  slug: lumify-ai-body-newsletter-signup-newsletter-signup-post
+- name: Body_register_submit_register_post
+  property_count: 17
+  slug: lumify-ai-body-register-submit-register-post
+- name: Body_reset_password_submit_reset_password_post
+  property_count: 3
+  slug: lumify-ai-body-reset-password-submit-reset-password-post
+- name: CreditPackListResponse
+  property_count: 2
+  slug: lumify-ai-credit-pack-list-response
+- name: CreditTopupResponse
+  property_count: 4
+  slug: lumify-ai-credit-topup-response
 - name: GradeSlipRequest
   property_count: 4
   slug: lumify-ai-grade-slip-request
@@ -309,6 +419,21 @@ json_schemas:
 - name: ResolveTeamResponse
   property_count: 13
   slug: lumify-ai-resolve-team-response
+- name: SeasonsListResponse
+  property_count: 2
+  slug: lumify-ai-seasons-list-response
+- name: SportsListResponse
+  property_count: 2
+  slug: lumify-ai-sports-list-response
+- name: Team
+  property_count: 15
+  slug: lumify-ai-team
+- name: TeamsListResponse
+  property_count: 3
+  slug: lumify-ai-teams-list-response
+- name: TrialKeyRequest
+  property_count: 1
+  slug: lumify-ai-trial-key-request
 jsonld:
 - class_count: 120
   name: Lumify Ai Context
@@ -323,21 +448,21 @@ modified: '2026-10-30'
 name: lumify-ai
 nav: Providers
 network: true
-overview: 'lumify-ai publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agent API, App API, and 13 more. Tagged areas include Company, Sports, Artificial Intelligence, Real-Time, and Betting.
+overview: 'lumify-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Admin API, Agent API, App API, and 13 more. Tagged areas include Company, Sports, Artificial Intelligence, Real-Time, and Betting.
 
 
   The lumify-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  lumify-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, and 27 more developer resources.'
+  lumify-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, and 32 more developer resources.'
 plans:
-- name: Lumify Ai Plans Pricing
+- name: lumify-ai Plans Pricing
   plan_count: 4
   slug: lumify-ai-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Lumify Ai Rate Limits
+  name: lumify-ai Rate Limits
   slug: lumify-ai-rate-limits
 rules:
 - authorship: generated
@@ -353,24 +478,41 @@ rules:
     warn: 1
   slug: lumify-ai-rules
 score:
-  band: developing
-  composite: 49.9
+  band: strong
+  composite: 63.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 61.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.41
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 37
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 61.7
-    developer_ergonomics: 35.1
-    discoverability: 65.0
-    operational_transparency: 47.4
-  previous_composite: 59.9
+    contract_quality: 69.1
+    developer_ergonomics: 49.4
+    discoverability: 85.0
+    operational_transparency: 57.1
+  previous_composite: 63.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -386,26 +528,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 screenshot: https://apis.io/screenshots/lumify-ai/lumify-ai-2026-11-03T135135.png
 security:
 - kind: authentication
-  name: Lumify Ai Authentication
+  name: lumify-ai Authentication
   slug: lumify-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Lumify Ai Domain Security
+  name: lumify-ai Domain Security
   slug: lumify-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Lumify Ai Vulnerability Disclosure
+  name: lumify-ai Vulnerability Disclosure
   slug: lumify-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

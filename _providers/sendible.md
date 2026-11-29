@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for managing social media clients, scheduling posts, monitoring mentions, and accessing analytics and reports across multiple social networks. The API is live at https://api.sendible.com/api/
@@ -135,6 +139,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sendible-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sendible/terms/sendible-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sendible-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sendible/privacy/sendible-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sendible-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sendible/eligibility/sendible-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sendible-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sendible/ai-preferences/sendible-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sendible-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sendible/data-license/sendible-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sendible-data-license.yml
 created: '2026-06-13'
 description: Sendible is a social media management platform for agencies, franchises, multi-location brands and marketing teams, headquartered in London. It schedules and publishes content across Instagram, Facebook, LinkedIn, X, TikTok, Threads, Bluesky, YouTube, Google Business Profile and WordPress, centralises replies in a Priority Inbox, and produces client-facing analytics reports. Sendible operates a live REST API at api.sendible.com/api/v1 and markets an API-led path for software integrators, but the public developer portal has been retired and no machine-readable contract is published.
 finops:
@@ -154,21 +183,32 @@ network: true
 overview: 'Sendible is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Social Media, Social Media Management, Agencies, Scheduling, and Analytics.
 
 
-  Sendible''s developer surface includes engineering blog, pricing, support, signup flow, changelog, and 15 more developer resources.'
+  Sendible''s developer surface includes engineering blog, pricing, support, signup flow, changelog, and 20 more developer resources.'
 plans:
 - name: Sendible Plans Pricing
   plan_count: 5
   slug: sendible-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 6
   name: Sendible Rate Limits
   slug: sendible-rate-limits
 score:
   band: thin
-  composite: 29.6
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 28.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.33
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 61.0
     catalog_earned_first_party: 24.0
     catalog_gap: 54.0
@@ -176,18 +216,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 66.1
-    operational_transparency: 63.2
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 29.6
+  previous_composite: 29.3
   provenance:
     mcp: derived
   regulatory:
@@ -196,8 +236,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

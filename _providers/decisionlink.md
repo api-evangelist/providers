@@ -10,33 +10,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-06'
+  score: 40.2
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - baseURL: https://api.xfactor.io
@@ -489,7 +494,7 @@ modified: '2026-08-13'
 name: DecisionLink
 nav: Providers
 network: true
-overview: 'DecisionLink publishes 62 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Factors API, Account Mappings API, Accrual Types API, and 59 more. Tagged areas include Company, Cloud Saas, Revenue Operations, Customer Value Management, and Artificial Intelligence.
+overview: 'DecisionLink publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 62 APIs, including Account Factors API, Account Mappings API, Accrual Types API, and 59 more. Tagged areas include Company, Cloud Saas, Revenue Operations, Customer Value Management, and Artificial Intelligence.
 
 
   The DecisionLink catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -497,13 +502,13 @@ overview: 'DecisionLink publishes 62 API contracts indexed on the [APIs.io](http
 
   DecisionLink''s developer surface includes engineering blog, support, authentication, and 22 more developer resources.'
 plans:
-- name: Decisionlink Plans Pricing
+- name: DecisionLink Plans Pricing
   plan_count: 0
   slug: decisionlink-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Decisionlink Rate Limits
+  name: DecisionLink Rate Limits
   slug: decisionlink-rate-limits
 rules:
 - authorship: generated
@@ -520,23 +525,40 @@ rules:
   slug: decisionlink-rules
 score:
   band: thin
-  composite: 37.4
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.28
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 49.5
+    contract_quality: 56.1
     developer_ergonomics: 32.7
     discoverability: 71.4
-    operational_transparency: 2.6
-  previous_composite: 33.3
+    operational_transparency: 4.8
+  previous_composite: 38.3
   provenance:
     conformance: first-party
     contracts:
@@ -555,9 +577,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -565,15 +587,15 @@ score:
 screenshot: https://apis.io/screenshots/decisionlink/decisionlink-2026-07-25T211527.png
 security:
 - kind: authentication
-  name: Decisionlink Authentication
+  name: DecisionLink Authentication
   slug: decisionlink-authentication
   summary_line: http/oauth2/openIdConnect/apiKey · 3 schemes
 - kind: domain-security
-  name: Decisionlink Domain Security
+  name: DecisionLink Domain Security
   slug: decisionlink-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Decisionlink Trust Center
+  name: DecisionLink Trust Center
   slug: decisionlink-trust-center
   summary_line: SOC 2 Type II
 skill_count: 3

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.9
-  scored_at: '2026-11-06'
+  score: 52.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 22
+- acting_count: 36
   human_in_the_loop: 0
   name: Aptly Agentic Access
-  operation_count: 51
+  operation_count: 81
   slug: aptly-agentic-access
-  summary_line: 51 operations · 22 acting
+  summary_line: 81 operations · 36 acting
 api_count: 1
 apis:
 - baseURL: https://core-api.getaptly.com
@@ -236,11 +240,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/getaptly
-- group: docs
-  href: https://artifacts.apis.io/aptly/openapi/_original/aptly-openapi-original.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/aptly-openapi-original.yml
 - group: agent
   href: https://artifacts.apis.io/aptly/mcp/aptly-mcp.yml
   title: ''
@@ -325,6 +324,31 @@ common:
   title: ''
   type: Website
   url: https://www.getaptly.com
+- group: commercial
+  href: https://artifacts.apis.io/aptly/terms/aptly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aptly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aptly/privacy/aptly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aptly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aptly/eligibility/aptly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aptly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aptly/ai-preferences/aptly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aptly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aptly/data-license/aptly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aptly-data-license.yml
 created: '2026-07-17'
 description: Aptly is the AI operations layer for property management, built by Invisible Apps, Inc. It unifies resident and owner communication (calls, texts, emails, and chat) with board-based workflows, automation, and AI agents that handle leasing inquiries, maintenance requests, and around-the-clock resident communication, and it syncs bidirectionally with property management systems including Yardi, RealPage, Entrata, and AppFolio. The Aptly Core API (https://core-api.getaptly.com) gives external systems and AI agents direct read/write access to boards, cards, contacts, tasks, inboxes, calendars, files, and knowledge documents using a per-company API key, and Aptly ships an official hosted MCP server (https://mcp.getaptly.com/mcp) as the recommended way to connect LLMs. A separate Portal API powers the rental-application screening portal.
 finops:
@@ -345,18 +369,18 @@ modified: '2026-07-18'
 name: Aptly
 nav: Providers
 network: true
-overview: 'Aptly publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including App API, Board API, Boards API, and 15 more. Tagged areas include Company, Cloud Saas, Property Management, Real Estate, and PropTech.
+overview: 'Aptly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including App API, Board API, Boards API, and 15 more. Tagged areas include Company, Cloud Saas, Property Management, Real Estate, and PropTech.
 
 
   The Aptly catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aptly''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 23 more developer resources.'
+  Aptly''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 27 more developer resources.'
 plans:
 - name: Aptly Plans Pricing
   plan_count: 0
   slug: aptly-plans-pricing
-random_paper: 2
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -372,23 +396,40 @@ rules:
   slug: aptly-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 48.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.42
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 51.9
+    contract_quality: 56.5
     developer_ergonomics: 54.2
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 49.2
+    operational_transparency: 26.2
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -404,9 +445,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

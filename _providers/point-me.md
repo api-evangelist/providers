@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 20.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The API host point.me operates behind its consumer search product and its Gateway embedded platform. https://api.point.me/ returns HTTP 200 text/plain "Flight Search APIs"; every other path probed (/o
@@ -158,6 +162,31 @@ common:
   title: ''
   type: MCPServer
   url: mcp/point-me-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/point-me/terms/point-me-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/point-me-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/point-me/privacy/point-me-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/point-me-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/point-me/eligibility/point-me-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/point-me-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/point-me/ai-preferences/point-me-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/point-me-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/point-me/data-license/point-me-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/point-me-data-license.yml
 created: '2026-08-26'
 description: 'point.me is an award-travel company that operates a real-time award flight search engine for consumers and, through point.me Gateway, an API-first embedded loyalty-travel platform that banks and loyalty programs run inside their own branded apps. The consumer product searches award availability across 150+ airline and hotel loyalty programs on Basic/Standard/Premium annual subscriptions, and adds paid concierge booking. Gateway sells award search, point transfers and booking as an embedded integration to financial institutions (Amex among its named partners) and to loyalty programs. The API host api.point.me is live and identifies itself as "Flight Search APIs", but every path on it answers 401 with WWW-Authenticate: Bearer, and Gateway is sold through a demo form rather than a public developer portal, so no machine-readable contract is published.'
 image: https://d27oqxoyguxgs9.cloudfront.net/jm-web-images-21082401/site-thumbnail.jpg
@@ -173,26 +202,37 @@ network: true
 overview: 'POINT.ME is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, Award Travel, Loyalty, Points and Miles, and Flights.
 
 
-  POINT.ME''s developer surface includes pricing, signup flow, support, engineering blog, authentication, and 19 more developer resources.'
+  POINT.ME''s developer surface includes pricing, signup flow, support, engineering blog, authentication, and 24 more developer resources.'
 plans:
-- name: Point Me Plans Pricing
+- name: POINT.ME Plans Pricing
   plan_count: 3
   slug: point-me-plans-pricing
-random_paper: 17
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Point Me Rate Limits
+  name: POINT.ME Rate Limits
   slug: point-me-rate-limits
 scopes:
-- name: Point Me Scopes
+- name: POINT.ME Scopes
   scope_count: 14
   slug: point-me-scopes
   summary_line: 14 scopes
 score:
   band: thin
-  composite: 32.7
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.78
+      facet: regulatory
+      mean: 20.4
+      score: 32.3
+      weight: 0.15
+    base: 30.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.87
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -200,13 +240,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 74.1
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 32.7
+  previous_composite: 31.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -215,9 +255,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 37.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -226,11 +266,11 @@ score:
 screenshot: https://apis.io/screenshots/point-me/point-me-2026-09-02T151619.png
 security:
 - kind: authentication
-  name: Point Me Authentication
+  name: POINT.ME Authentication
   slug: point-me-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Point Me Domain Security
+  name: POINT.ME Domain Security
   slug: point-me-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: point-me

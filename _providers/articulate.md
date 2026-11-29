@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 6
 common:
@@ -152,6 +156,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/articulate-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/articulate/terms/articulate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/articulate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/articulate/privacy/articulate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/articulate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/articulate/compliance/articulate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/articulate-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/articulate/eligibility/articulate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/articulate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/articulate/ai-preferences/articulate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/articulate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/articulate/data-license/articulate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/articulate-data-license.yml
 created: '2026-07-17'
 description: Articulate is an AI-powered workplace-training platform for creating, collaborating on, and distributing e-learning at scale. Its Articulate 360 suite pairs Rise (web-based responsive authoring) and Storyline (desktop authoring for custom interactive content) with Review 360 (stakeholder feedback), Reach 360 (an integrated LMS for sharing and tracking training), Content Library 360, an agentic AI Assistant, and localization into 80+ languages. The platform serves 125,000+ organizations across 187 countries and 133 million learners. Articulate does not publish a public developer REST API; its programmatic surface is the id.articulate.com identity provider (OpenID Connect / OAuth 2.0, Okta-hosted) used for single sign-on, plus standards-based content interoperability (SCORM and xAPI) emitted by its authoring tools. Surfaced as a portfolio company of ICONIQ Capital.
 image: https://www.articulate.com/apple-touch-icon.png
@@ -167,8 +201,8 @@ network: true
 overview: 'Articulate is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, EdTech, E-Learning, LMS, and Training.
 
 
-  Articulate''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 19 more developer resources.'
-random_paper: 14
+  Articulate''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 25 more developer resources.'
+random_paper: 4
 scopes:
 - name: Articulate Scopes
   scope_count: 7
@@ -176,9 +210,20 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: thin
-  composite: 35.2
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.01
+      facet: regulatory
+      mean: 18.4
+      score: 45.1
+      weight: 0.15
+    base: 32.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.35
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -186,13 +231,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 58.3
-    operational_transparency: 26.3
-  previous_composite: 35.2
+    operational_transparency: 23.8
+  previous_composite: 36.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -208,8 +253,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -106,6 +110,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.mmob.com/legal-pages/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/mmob/terms/mmob-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mmob-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mmob/privacy/mmob-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mmob-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mmob/eligibility/mmob-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mmob-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mmob/data-license/mmob-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mmob-data-license.yml
 created: '2026-10-21'
 description: MMOB provides an API integration toolkit for embedded finance, enabling businesses to embed financial services quickly and securely across channels. Their platform aggregates, transforms, and orchestrates APIs from multiple partners, offering products such as onboarding, payments, and compliance tools. MMOB focuses on rapid deployment, scalability, and improving adoption rates for embedded services, targeting fintechs, banks, and enterprises seeking to enhance their product offerings with integrated financial capabilities.
 image: https://cdn.prod.website-files.com/6842c05545ec90209c9ad9d4/688367b02eb18e4c29777948_opengraph.jpg
@@ -117,33 +141,44 @@ network: true
 overview: 'MMOB is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Embedded Finance, API Integration, and Platform.
 
 
-  MMOB''s developer surface includes getting-started guide, API reference, documentation, engineering blog, and 11 more developer resources.'
-random_paper: 19
+  MMOB''s developer surface includes getting-started guide, API reference, documentation, engineering blog, and 15 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 16.1
+  composite: 20.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 21.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.58
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 32.1
+    developer_ergonomics: 38.1
     discoverability: 50.0
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.9
+  previous_composite: 20.6
   provenance:
     mcp: unknown
   regulatory:
@@ -151,9 +186,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,7 +197,7 @@ score:
 screenshot: https://apis.io/screenshots/mmob/mmob-2026-11-03T135913.png
 security:
 - kind: domain-security
-  name: Mmob Domain Security
+  name: MMOB Domain Security
   slug: mmob-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: mmob

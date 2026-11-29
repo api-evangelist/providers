@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 47.6
-  scored_at: '2026-11-06'
+  score: 46.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 161
+- acting_count: 157
   human_in_the_loop: 0
   name: Blockdaemon Agentic Access
-  operation_count: 363
+  operation_count: 362
   slug: blockdaemon-agentic-access
-  summary_line: 363 operations · 161 acting
+  summary_line: 362 operations · 157 acting
 api_count: 15
 apis:
 - description: Unified, multi-chain REST data API (formerly Ubiquity) providing fully indexed blockchain data across 50+ networks. Lookup blocks by number or hash, fetch transactions, account balances for one or man
@@ -74,7 +78,7 @@ apis:
   slug: blockdaemon-events-api
 - baseURL: https://svc.blockdaemon.com
   baseurl_source: spec
-  description: 'Programmatic access to current period Compute Unit usage, request usage, and organization audit logs. Powers usage dashboards, FinOps reporting, and quota alerting for organizations subscribed to the '
+  description: Management APIs
   name: Blockdaemon Management API
   slug: blockdaemon-management-api
 - description: A wallet-application toolbox for scaling wallet operations on top of indexed multi-chain infrastructure. Combines balance lookups, transaction construction, broadcasting, and event streaming for custo
@@ -236,11 +240,6 @@ apis:
   description: The liquidstaking API from Blockdaemon — 20 operation(s) for liquidstaking.
   name: Blockdaemon Liquidstaking API
   slug: blockdaemon-liquidstaking-api
-- baseURL: https://svc.blockdaemon.com
-  baseurl_source: spec
-  description: Management APIs
-  name: Blockdaemon Management API
-  slug: blockdaemon-management-api
 - baseURL_template: '{server}'
   baseurl_source: spec_template
   description: System metrics operations
@@ -391,7 +390,7 @@ apis:
   description: The yieldaggregator API from Blockdaemon — 15 operation(s) for yieldaggregator.
   name: Blockdaemon Yieldaggregator API
   slug: blockdaemon-yieldaggregator-api
-artifact_total: 167
+artifact_total: 166
 common:
 - group: other
   href: https://artifacts.apis.io/blockdaemon/capabilities/blockdaemon-capability-edges.yml
@@ -971,7 +970,7 @@ modified: '2026-05-25'
 name: Blockdaemon
 nav: Providers
 network: true
-overview: 'Blockdaemon publishes 72 API contracts indexed on the [APIs.io](https://apis.io/) network, including Management API, Pricing API, Aa API, and 69 more. Tagged areas include Blockchain, Web3, Staking, Validator, and Custody.
+overview: 'Blockdaemon publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 71 APIs, including Management API, Pricing API, Aa API, and 68 more. Tagged areas include Blockchain, Web3, Staking, Validator, and Custody.
 
 
   The Blockdaemon catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -982,7 +981,7 @@ plans:
 - name: Blockdaemon Plans Pricing
   plan_count: 4
   slug: blockdaemon-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 6
   name: Blockdaemon Rate Limits
@@ -1013,23 +1012,40 @@ rules:
   slug: blockdaemon-rules
 score:
   band: strong
-  composite: 56.8
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 19.5
+      score: 26.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.71
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 31
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 74.1
+    contract_quality: 75.1
     developer_ergonomics: 57.1
-    discoverability: 70.5
-    operational_transparency: 47.4
-  previous_composite: 55.0
+    discoverability: 82.1
+    operational_transparency: 42.9
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1044,9 +1060,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

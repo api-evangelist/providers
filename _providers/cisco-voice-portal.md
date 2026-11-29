@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.0
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 1
   name: Cisco Voice Portal Agentic Access
-  operation_count: 68
+  operation_count: 67
   slug: cisco-voice-portal-agentic-access
-  summary_line: 68 operations · 24 acting · 1 human-in-the-loop
+  summary_line: 67 operations · 24 acting · 1 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: tcp://cvp-callserver.example.com:61616
@@ -58,11 +62,6 @@ apis:
   description: Configure VXML application runtime settings
   name: Cisco Voice Portal Application Configuration API
   slug: cisco-voice-portal-application-configuration-api
-- baseURL: https://cvp-callserver.example.com:8000/cvp/rest
-  baseurl_source: declared
-  description: Deploy and manage VXML and Call Studio applications
-  name: Cisco Voice Portal Application Management API
-  slug: cisco-voice-portal-application-management-api
 - baseURL: https://cvp-callserver.example.com:8000/cvp/rest
   baseurl_source: declared
   description: Access and query call detail records
@@ -168,7 +167,12 @@ apis:
   description: Configure and manage CVP VXML Servers
   name: Cisco Voice Portal VXML Server Management API
   slug: cisco-voice-portal-vxml-server-management-api
-artifact_total: 264
+- baseURL: tcp://cvp-callserver.example.com:61616
+  baseurl_source: declared
+  description: Deploy and manage VXML and Call Studio applications
+  name: Cisco Voice Portal Application Management API
+  slug: cisco-voice-portal-application-management-api
+artifact_total: 318
 asyncapis:
 - description: The Cisco Unified Customer Voice Portal (CVP) generates real-time events during call processing that can be consumed for monitoring, analytics, and integration purposes. CVP publishes call lifecycle e
   name: Cisco Voice Portal Call Events API
@@ -325,6 +329,100 @@ collections:
   name: Cisco Voice Portal VXML Services API
   slug: open-cisco-voice-portal-vxml-services
 common:
+- group: design
+  href: https://artifacts.apis.io/cisco-voice-portal/rules/cisco-voice-portal-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cisco-voice-portal-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-voice-portal/rules/cisco-voice-portal-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cisco-voice-portal-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-voice-portal/rules/cisco-voice-portal-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cisco-voice-portal-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-voice-portal/rules/cisco-voice-portal-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cisco-voice-portal-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-voice-portal/json-ld/cisco-voice-portal-vxml-services-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cisco-voice-portal-vxml-services-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cisco-voice-portal/json-ld/cisco-voice-portal-reporting-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cisco-voice-portal-reporting-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cisco-voice-portal/json-ld/cisco-voice-portal-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cisco-voice-portal-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cisco-voice-portal/json-ld/cisco-voice-portal-call-control-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cisco-voice-portal-call-control-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cisco-voice-portal/json-ld/cisco-voice-portal-administration-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cisco-voice-portal-administration-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cisco-voice-portal/vocabulary/cisco-voice-portal-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cisco-voice-portal-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-voice-portal/data-model/cisco-voice-portal-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cisco-voice-portal-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html
+- group: design
+  href: https://artifacts.apis.io/cisco-voice-portal/errors/cisco-voice-portal-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cisco-voice-portal-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-voice-portal/conformance/cisco-voice-portal-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cisco-voice-portal-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/cisco-voice-portal/llms/cisco-voice-portal-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cisco-voice-portal-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/cisco-voice-portal/well-known/cisco-voice-portal-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cisco-voice-portal-security.txt
+- group: agent
+  href: https://artifacts.apis.io/cisco-voice-portal/well-known/cisco-voice-portal-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cisco-voice-portal-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-voice-portal/hosts/cisco-voice-portal-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cisco-voice-portal-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-voice-portal/vendors/cisco-voice-portal-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cisco-voice-portal-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/cisco-voice-portal/plans/cisco-voice-portal-plans-pricing.yml
   title: ''
@@ -348,7 +446,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.cisco.com/
+  url: https://www.cisco.com/c/en/us/support/customer-collaboration/unified-customer-voice-portal/series.html
 - group: other
   title: ''
   type: ParentCompany
@@ -381,10 +479,6 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://developer.cisco.com/
-- group: auth
-  title: ''
-  type: Authentication
-  url: https://developer.cisco.com/docs/voice-portal/#!authentication
 - group: operate
   title: ''
   type: StatusPage
@@ -392,7 +486,7 @@ common:
 - group: operate
   title: ''
   type: Support
-  url: https://www.cisco.com/c/en/us/support/customer-collaboration/voice-portal/tsd-products-support-series-home.html
+  url: https://www.cisco.com/c/en/us/support/customer-collaboration/unified-customer-voice-portal/series.html
 - group: commercial
   title: ''
   type: TermsOfService
@@ -404,11 +498,7 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://www.cisco.com/c/en/us/support/customer-collaboration/voice-portal/tsd-products-support-series-home.html
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://developer.cisco.com/site/devnet/
+  url: https://www.cisco.com/c/en/us/support/customer-collaboration/unified-customer-voice-portal/series.html
 - group: company
   title: ''
   type: Blog
@@ -421,10 +511,6 @@ common:
   title: ''
   type: Signup
   url: https://developer.cisco.com/join/devnet
-- group: operate
-  title: ''
-  type: ReleaseNotes
-  url: https://www.cisco.com/c/en/us/support/customer-collaboration/voice-portal/products-release-notes-list.html
 - group: docs
   href: https://artifacts.apis.io/cisco-voice-portal/json-schema/cisco-voice-portal-call-detail-record.json
   title: ''
@@ -445,6 +531,38 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/cisco-voice-portal-dialed-number-pattern.json
+- group: commercial
+  href: https://artifacts.apis.io/cisco-voice-portal/terms/cisco-voice-portal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cisco-voice-portal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-voice-portal/privacy/cisco-voice-portal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cisco-voice-portal-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/cisco-voice-portal/ai-preferences/cisco-voice-portal-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cisco-voice-portal-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cisco-voice-portal/data-license/cisco-voice-portal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cisco-voice-portal-data-license.yml
+coverage:
+  checked: '2026-11-25'
+  detail: Cisco publishes no public CVP API reference or contract; developer.cisco.com/docs/voice-portal/ and the old voice-portal product and programming-guide pages return 404, leaving only the Unified CVP support series page.
+  evidence:
+  - status: 404
+    url: https://developer.cisco.com/docs/voice-portal/
+  - status: 404
+    url: https://www.cisco.com/c/en/us/support/customer-collaboration/voice-portal/products-programming-reference-guides-list.html
+  - status: 200
+    url: https://www.cisco.com/c/en/us/support/customer-collaboration/unified-customer-voice-portal/series.html
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024'
 description: Cisco Voice Portal (CVP) is an enterprise-class Voice XML (VXML) browser and call control platform that enables self-service applications for voice, video, and multimodal interactions.
 examples:
@@ -629,6 +747,12 @@ finops:
   template: false
 image: https://www.cisco.com/c/en/us/products/customer-collaboration/unified-contact-center-enterprise/index.html
 json_schemas:
+- name: ActiveCallDetail
+  property_count: 14
+  slug: cisco-voice-portal-active-call-detail
+- name: ActiveCall
+  property_count: 7
+  slug: cisco-voice-portal-active-call
 - name: Application
   property_count: 8
   slug: cisco-voice-portal-administration-application
@@ -686,6 +810,18 @@ json_schemas:
 - name: VxmlServer
   property_count: 7
   slug: cisco-voice-portal-administration-vxml-server
+- name: ApplicationConfig
+  property_count: 7
+  slug: cisco-voice-portal-application-config
+- name: ApplicationConfigUpdate
+  property_count: 6
+  slug: cisco-voice-portal-application-config-update
+- name: Application
+  property_count: 8
+  slug: cisco-voice-portal-application
+- name: ApplicationStatistics
+  property_count: 3
+  slug: cisco-voice-portal-application-statistics
 - name: Cisco Voice Portal Application
   property_count: 16
   slug: cisco-voice-portal-application
@@ -725,15 +861,105 @@ json_schemas:
 - name: TransferRequest
   property_count: 4
   slug: cisco-voice-portal-call-control-transfer-request
+- name: CallDetailRecord
+  property_count: 17
+  slug: cisco-voice-portal-call-detail-record
 - name: Cisco Voice Portal Call Detail Record
   property_count: 20
   slug: cisco-voice-portal-call-detail-record
+- name: CallFlowElement
+  property_count: 6
+  slug: cisco-voice-portal-call-flow-element
+- name: CallLeg
+  property_count: 10
+  slug: cisco-voice-portal-call-leg
+- name: CallOperationResult
+  property_count: 5
+  slug: cisco-voice-portal-call-operation-result
+- name: CallServerConfig
+  property_count: 4
+  slug: cisco-voice-portal-call-server-config
+- name: CallServer
+  property_count: 7
+  slug: cisco-voice-portal-call-server
+- name: CallSummaryStatistics
+  property_count: 4
+  slug: cisco-voice-portal-call-summary-statistics
+- name: CallVariables
+  property_count: 4
+  slug: cisco-voice-portal-call-variables
+- name: CallVariablesUpdate
+  property_count: 3
+  slug: cisco-voice-portal-call-variables-update
+- name: CdrQueryResult
+  property_count: 4
+  slug: cisco-voice-portal-cdr-query-result
+- name: ConnectivityStatus
+  property_count: 2
+  slug: cisco-voice-portal-connectivity-status
+- name: DeviceCreateRequest
+  property_count: 5
+  slug: cisco-voice-portal-device-create-request
+- name: Device
+  property_count: 8
+  slug: cisco-voice-portal-device
+- name: DeviceStatus
+  property_count: 7
+  slug: cisco-voice-portal-device-status
+- name: DeviceUpdateRequest
+  property_count: 3
+  slug: cisco-voice-portal-device-update-request
 - name: Cisco Voice Portal Device
   property_count: 10
   slug: cisco-voice-portal-device
+- name: DialedNumberPatternCreate
+  property_count: 5
+  slug: cisco-voice-portal-dialed-number-pattern-create
+- name: DialedNumberPattern
+  property_count: 6
+  slug: cisco-voice-portal-dialed-number-pattern
 - name: Cisco Voice Portal Dialed Number Pattern
   property_count: 11
   slug: cisco-voice-portal-dialed-number-pattern
+- name: GrammarFile
+  property_count: 6
+  slug: cisco-voice-portal-grammar-file
+- name: HealthStatus
+  property_count: 10
+  slug: cisco-voice-portal-health-status
+- name: LicenseInfo
+  property_count: 6
+  slug: cisco-voice-portal-license-info
+- name: LogEntry
+  property_count: 6
+  slug: cisco-voice-portal-log-entry
+- name: MediaFile
+  property_count: 6
+  slug: cisco-voice-portal-media-file
+- name: MicroAppConfig
+  property_count: 3
+  slug: cisco-voice-portal-micro-app-config
+- name: MicroApplication
+  property_count: 4
+  slug: cisco-voice-portal-micro-application
+- name: OperationResult
+  property_count: 3
+  slug: cisco-voice-portal-operation-result
+- name: OperationStatus
+  property_count: 6
+  slug: cisco-voice-portal-operation-status
+- name: RealtimeStatistics
+  property_count: 6
+  slug: cisco-voice-portal-realtime-statistics
+- name: ReportExecutionRequest
+  property_count: 3
+  slug: cisco-voice-portal-report-execution-request
+- name: ReportResult
+  property_count: 9
+  slug: cisco-voice-portal-report-result
+- name: ReportTemplate
+  property_count: 5
+  slug: cisco-voice-portal-report-template
 - name: ApplicationStatistics
   property_count: 3
   slug: cisco-voice-portal-reporting-application-statistics
@@ -767,6 +993,48 @@ json_schemas:
 - name: ServerStatistics
   property_count: 3
   slug: cisco-voice-portal-reporting-server-statistics
+- name: RoutingResult
+  property_count: 6
+  slug: cisco-voice-portal-routing-result
+- name: ServerStatistics
+  property_count: 3
+  slug: cisco-voice-portal-server-statistics
+- name: SipServerGroupCreate
+  property_count: 4
+  slug: cisco-voice-portal-sip-server-group-create
+- name: SipServerGroup
+  property_count: 5
+  slug: cisco-voice-portal-sip-server-group
+- name: SipSessionDetail
+  property_count: 14
+  slug: cisco-voice-portal-sip-session-detail
+- name: SipSession
+  property_count: 8
+  slug: cisco-voice-portal-sip-session
+- name: SystemConfig
+  property_count: 3
+  slug: cisco-voice-portal-system-config
+- name: TransferRequest
+  property_count: 4
+  slug: cisco-voice-portal-transfer-request
+- name: UserCreate
+  property_count: 4
+  slug: cisco-voice-portal-user-create
+- name: User
+  property_count: 6
+  slug: cisco-voice-portal-user
+- name: VxmlApplicationDetail
+  property_count: 12
+  slug: cisco-voice-portal-vxml-application-detail
+- name: VxmlServerConfig
+  property_count: 5
+  slug: cisco-voice-portal-vxml-server-config
+- name: VxmlServer
+  property_count: 7
+  slug: cisco-voice-portal-vxml-server
+- name: VxmlServerStatus
+  property_count: 11
+  slug: cisco-voice-portal-vxml-server-status
 - name: ApplicationConfig
   property_count: 7
   slug: cisco-voice-portal-vxml-services-application-config
@@ -812,6 +1080,12 @@ json_schemas:
 - name: VxmlSession
   property_count: 8
   slug: cisco-voice-portal-vxml-services-vxml-session
+- name: VxmlSessionDetail
+  property_count: 11
+  slug: cisco-voice-portal-vxml-session-detail
+- name: VxmlSession
+  property_count: 8
+  slug: cisco-voice-portal-vxml-session
 json_structures:
 - name: Cisco Voice Portal Administration Application Structure
   property_count: 8
@@ -993,6 +1267,10 @@ jsonld:
   name: Cisco Voice Portal Call Control Context
   property_count: 0
   slug: cisco-voice-portal-call-control-context
+- class_count: 54
+  name: Cisco Voice Portal Context
+  property_count: 170
+  slug: cisco-voice-portal-context
 - class_count: 0
   name: Cisco Voice Portal Reporting Context
   property_count: 0
@@ -1006,18 +1284,18 @@ modified: '2026-08-19'
 name: Cisco Voice Portal
 nav: Providers
 network: true
-overview: 'Cisco Voice Portal publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Call Events API, Application Configuration API, Application Management API, and 21 more. Tagged areas include Contact Center, IVR, Telephony, Voice, and VXML.
+overview: 'Cisco Voice Portal publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Call Events API, Application Configuration API, Call Detail Records API, and 21 more. Tagged areas include Contact Center, IVR, Telephony, Voice, and VXML.
 
 
-  The Cisco Voice Portal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 4 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Cisco Voice Portal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 5 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Cisco Voice Portal''s developer surface includes authentication, support, documentation, getting-started guide, engineering blog, signup flow, release notes, and 20 more developer resources.'
+  Cisco Voice Portal''s developer surface includes authentication, support, documentation, engineering blog, signup flow, and 42 more developer resources.'
 plans:
 - name: Cisco Voice Portal Plans Pricing
   plan_count: 1
   slug: cisco-voice-portal-plans-pricing
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Cisco Voice Portal Rate Limits
@@ -1047,6 +1325,18 @@ rules:
     warn: 4
   slug: cisco-voice-portal-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: Cisco Voice Portal API Rules
+  rule_count: 68
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 12
+  slug: cisco-voice-portal-rules
+- authorship: generated
   effective_rule_count: 58
   extends:
   - spectral:oas
@@ -1060,38 +1350,57 @@ rules:
   slug: cisco-voice-portal-spectral-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 45.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.54
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 48.5
+    artifact_dirs: 38
+    catalog_earned: 68.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.5
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 2.0
   facets:
-    access_clarity: 39.5
-    contract_governance: 13.6
-    contract_quality: 59.7
+    access_clarity: 44.7
+    contract_governance: 31.8
+    contract_quality: 72.4
     developer_ergonomics: 13.1
-    discoverability: 69.6
-    operational_transparency: 50.0
-  previous_composite: 42.2
+    discoverability: 80.4
+    operational_transparency: 33.3
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 23
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1118,5 +1427,5 @@ tags:
 - Voice
 - VXML
 - Real-Time
-website: https://www.cisco.com/
+website: https://www.cisco.com/c/en/us/support/customer-collaboration/unified-customer-voice-portal/series.html
 ---

@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Universal Commerce Protocol shopping service True Botanicals serves at its own domain. A POST to /api/ucp/mcp answers an unauthenticated MCP tools/list with 13 tools — search_catalog, lookup_catal
@@ -148,6 +152,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/true-botanicals-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/true-botanicals/terms/true-botanicals-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/true-botanicals-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/true-botanicals/privacy/true-botanicals-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/true-botanicals-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/true-botanicals/eligibility/true-botanicals-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/true-botanicals-eligibility.yml
 created: '2026-08-30'
 description: True Botanicals is a clean-luxury skincare company selling clinically tested, MADE SAFE certified face and body products direct to consumers from truebotanicals.com. It is not a developer-tools company and publishes no developer portal, API keys or SDKs; its machine-readable surface is the agent-commerce layer its Shopify storefront exposes on its own domain — an llms.txt and agents.md at the site root, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, an unauthenticated MCP endpoint at /api/ucp/mcp serving 13 catalog, cart, checkout and order tools, a keyless Shopify Storefront GraphQL endpoint, and OAuth 2.0 / OpenID Connect discovery documents for Shopify customer accounts. Every artifact in this repo was probed live from truebotanicals.com; the schemas behind them are platform-authored by Shopify and shared with every Shopify merchant, and are recorded here as served, not as contracts True Botanicals authored.
 image: https://truebotanicals.com/cdn/shop/files/TB_True_Botanicals_f873166b-61da-41ce-8c3d-ea2ab3565a12.png?v=1772667499
@@ -163,12 +182,12 @@ network: true
 overview: 'True Botanicals is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, E-Commerce, Beauty, and Skincare.
 
 
-  True Botanicals'' developer surface includes documentation, support, engineering blog, authentication, and 17 more developer resources.'
+  True Botanicals'' developer surface includes documentation, support, engineering blog, authentication, and 20 more developer resources.'
 plans:
 - name: True Botanicals Plans Pricing
   plan_count: 0
   slug: true-botanicals-plans-pricing
-random_paper: 13
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: True Botanicals Rate Limits
@@ -180,9 +199,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 26.9
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 25.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.89
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -190,13 +220,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
     discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 26.9
+    operational_transparency: 19.0
+  previous_composite: 27.9
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -206,9 +236,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

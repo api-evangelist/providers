@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 17.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Hostbill Agentic Access
+  name: HostBill Agentic Access
   operation_count: 8
   slug: hostbill-agentic-access
   summary_line: 8 operations · 2 acting
@@ -190,7 +194,7 @@ description: HostBill is a comprehensive billing and automation software for web
 finops:
 - has_sources: false
   method: generated
-  name: Hostbill Finops
+  name: HostBill Finops
   primary_unit: request
   service_category: API
   slug: hostbill-finops
@@ -209,13 +213,13 @@ overview: 'HostBill is listed with 8 APIs on the [APIs.io](https://apis.io/) net
 
   HostBill''s developer surface includes authentication, documentation, support, engineering blog, and 10 more developer resources.'
 plans:
-- name: Hostbill Plans Pricing
+- name: HostBill Plans Pricing
   plan_count: 3
   slug: hostbill-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Hostbill Rate Limits
+  name: HostBill Rate Limits
   slug: hostbill-rate-limits
 rules:
 - authorship: generated
@@ -232,7 +236,24 @@ rules:
   slug: hostbill-rules
 score:
   band: thin
-  composite: 27.8
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.49
   coverage:
     artifact_dirs: 16
     catalog_earned: 45.5
@@ -242,13 +263,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 40.9
+    contract_quality: 49.8
     developer_ergonomics: 28.6
-    discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 27.8
+    discoverability: 69.6
+    operational_transparency: 21.4
+  previous_composite: 30.5
   provenance:
     agentic_access: derived
     contracts:
@@ -262,8 +283,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -271,15 +292,15 @@ score:
 screenshot: https://apis.io/screenshots/hostbill/hostbill-2026-06-20T182839.png
 security:
 - kind: authentication
-  name: Hostbill Authentication
+  name: HostBill Authentication
   slug: hostbill-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Hostbill Domain Security
+  name: HostBill Domain Security
   slug: hostbill-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Hostbill Vulnerability Disclosure
+  name: HostBill Vulnerability Disclosure
   slug: hostbill-vulnerability-disclosure
   summary_line: no policy recorded
 slug: hostbill

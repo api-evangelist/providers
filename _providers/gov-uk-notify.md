@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 3
   human_in_the_loop: 0
-  name: Gov Uk Notify Agentic Access
+  name: GOV.UK Notify Agentic Access
   operation_count: 11
   slug: gov-uk-notify-agentic-access
-  summary_line: 11 operations · 4 acting
+  summary_line: 11 operations · 3 acting
 api_count: 1
 apis:
 - description: Official Python client library for the GOV.UK Notify API. Wraps the REST API with idiomatic Python methods for sending SMS, email, and letter notifications; retrieving notification status; listing not
@@ -96,6 +100,27 @@ collections:
   name: GOV.UK Notify Notifications Templates API
   slug: open-gov-uk-notify-templates-api
 common:
+- group: other
+  href: https://artifacts.apis.io/gov-uk-notify/capabilities/gov-uk-notify-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gov-uk-notify-capability-edges.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.notifications.service.gov.uk/terms-of-use
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.notifications.service.gov.uk
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.notifications.service.gov.uk/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://www.notifications.service.gov.uk/sign-in
 - group: agent
   href: https://artifacts.apis.io/gov-uk-notify/agentic-access/gov-uk-notify-agentic-access.yml
   title: ''
@@ -195,18 +220,18 @@ modified: '2026-06-13'
 name: GOV.UK Notify
 nav: Providers
 network: true
-overview: 'GOV.UK Notify publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Notifications API, Received Text Messages API, Templates API, and 6 more. Tagged areas include Notification, Email, SMS, Text Messages, and Letters.
+overview: 'GOV.UK Notify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Notifications API, Received Text Messages API, Templates API, and 6 more. Tagged areas include Notification, Email, SMS, Text Messages, and Letters.
 
 
   The GOV.UK Notify catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GOV.UK Notify''s developer surface includes authentication, documentation, pricing, status page, support, engineering blog, and 8 more developer resources.'
+  GOV.UK Notify''s developer surface includes authentication, documentation, pricing, status page, support, engineering blog, and 13 more developer resources.'
 plans:
 - name: Plans
   plan_count: 8
   slug: plans
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 11
   name: Rate Limits
@@ -224,10 +249,27 @@ rules:
     warn: 4
   slug: gov-uk-notify-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 32.8
+  band: developing
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 13.3
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.68
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 46.3
     catalog_earned_first_party: 0.0
     catalog_gap: 68.8
@@ -235,12 +277,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 42.6
     contract_governance: 9.8
-    contract_quality: 53.3
+    contract_quality: 62.0
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -249,7 +291,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 32.8
+  previous_composite: 42.7
   provenance:
     agentic_access: derived
     contracts:
@@ -262,9 +304,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -272,15 +314,15 @@ score:
 screenshot: https://apis.io/screenshots/gov-uk-notify/gov-uk-notify-2026-06-20T182256.png
 security:
 - kind: authentication
-  name: Gov Uk Notify Authentication
+  name: GOV.UK Notify Authentication
   slug: gov-uk-notify-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Gov Uk Notify Domain Security
+  name: GOV.UK Notify Domain Security
   slug: gov-uk-notify-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Gov Uk Notify Vulnerability Disclosure
+  name: GOV.UK Notify Vulnerability Disclosure
   slug: gov-uk-notify-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: gov-uk-notify

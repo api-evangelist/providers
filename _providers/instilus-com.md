@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.2
-  scored_at: '2026-11-06'
+  score: 9.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: MCP tools list providing business valuation and Shopify audit utilities.
@@ -123,11 +127,31 @@ common:
   title: ''
   type: Website
   url: https://instilus.com/
+- group: commercial
+  href: https://artifacts.apis.io/instilus-com/terms/instilus-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/instilus-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/instilus-com/privacy/instilus-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/instilus-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/instilus-com/eligibility/instilus-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/instilus-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/instilus-com/data-license/instilus-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/instilus-com-data-license.yml
 created: '2026-10-30'
 description: Instilus provides free online tools for eCommerce merchants and business owners, including a Shopify store scoring tool, business valuation calculators, break‑even and margin calculators, and downloadable spreadsheets, guides and briefs. The platform helps sellers assess store performance, estimate business value, and improve online operations without requiring email or account registration.
 examples:
 - key_count: 3
-  name: Instilus Com Mcp
+  name: instilus-com Mcp
   slug: instilus-com-mcp
 image: https://www.instilus.com/brand/instilus-logo.png
 jsonld:
@@ -150,15 +174,15 @@ overview: 'instilus-com publishes 1 API contract indexed on the [APIs.io](https:
   The instilus-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  instilus-com''s developer surface includes authentication and 15 more developer resources.'
+  instilus-com''s developer surface includes authentication and 19 more developer resources.'
 plans:
-- name: Instilus Com Plans Pricing
+- name: instilus-com Plans Pricing
   plan_count: 0
   slug: instilus-com-plans-pricing
 random_paper: 7
 rate_limits:
 - limit_count: 2
-  name: Instilus Com Rate Limits
+  name: instilus-com Rate Limits
   slug: instilus-com-rate-limits
 rules:
 - authorship: generated
@@ -174,35 +198,52 @@ rules:
     warn: 2
   slug: instilus-com-rules
 scopes:
-- name: Instilus Com Scopes
+- name: instilus-com Scopes
   scope_count: 0
   slug: instilus-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 22.6
+  band: thin
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.61
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 61.8
     catalog_earned_first_party: 8.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 11.9
     discoverability: 75.0
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.7
+  previous_composite: 26.6
   provenance:
     conformance: derived
     mcp: first-party
@@ -211,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -221,11 +262,11 @@ score:
 screenshot: https://apis.io/screenshots/instilus-com/instilus-com-2026-11-03T133856.png
 security:
 - kind: authentication
-  name: Instilus Com Authentication
+  name: instilus-com Authentication
   slug: instilus-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Instilus Com Domain Security
+  name: instilus-com Domain Security
   slug: instilus-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: instilus-com

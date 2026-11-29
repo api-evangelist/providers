@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/arena-club-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/arena-club/terms/arena-club-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arena-club-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arena-club/privacy/arena-club-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arena-club-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arena-club/eligibility/arena-club-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arena-club-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arena-club/ai-preferences/arena-club-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arena-club-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arena-club/data-license/arena-club-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arena-club-data-license.yml
 coverage:
   checked: '2026-08-06'
   detail: Arena Club ships a Next.js web app and native iOS/Android apps backed by an undocumented Express service at api.arenaclub.com, but publishes no developer portal, no API reference, no SDK and no machine-readable contract - every OpenAPI, GraphQL, MCP, agent-card and /.well-known probe against arenaclub.com, api.arenaclub.com and info.arenaclub.com returned 404.
@@ -103,13 +132,24 @@ network: true
 overview: 'Arena Club is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Collectibles, Trading Cards, Marketplace, and E-Commerce.
 
 
-  Arena Club''s developer surface includes support, signup flow, and 7 more developer resources.'
-random_paper: 2
+  Arena Club''s developer surface includes support, signup flow, and 12 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 12.6
+  composite: 13.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 15.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.78
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -117,21 +157,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 12.6
+    operational_transparency: 4.8
+  previous_composite: 13.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

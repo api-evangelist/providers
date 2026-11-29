@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.4
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Branch's Quote to Bind GraphQL API exposes everything an affinity partner needs to go from initial quote to final purchase of Branch home + auto (and optional umbrella) insurance without leaving their
@@ -133,6 +137,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/OurBranch
+- group: commercial
+  href: https://artifacts.apis.io/branch-insurance/terms/branch-insurance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/branch-insurance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/branch-insurance/privacy/branch-insurance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/branch-insurance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/branch-insurance/eligibility/branch-insurance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/branch-insurance-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/branch-insurance/ai-preferences/branch-insurance-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/branch-insurance-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/branch-insurance/data-license/branch-insurance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/branch-insurance-data-license.yml
 created: '2026-05-25'
 description: Branch is a Columbus, Ohio insurtech that bundles home and auto insurance (with optional umbrella coverage) and issues policies in seconds from just a name and address. The company operates as Branch Insurance Exchange, a reciprocal insurer, plus the managing General Branch Agency / Branch Financial, Inc. holding company, and originally targeted direct-to-consumer customers with a quote-and-bind flow that prefills rating data from public sources. Branch raised a $147M Series C at a $1.05B valuation in 2022 (Weatherford Capital, Acrew Capital, Anthemis, Cherry Creek Holdings, Greycroft, HSCM Bermuda, AmFam Ventures, others), partnered with SimpliSafe (home security bundle) and ADT, and runs an embedded "Quote to Bind" GraphQL API used by affinity partners (mortgage originators, lenders, aggregators) to embed home + auto quotes inside their own apps. The Quote to Bind v2 GraphQL API (https://docs.v2.api.ourbranch.com) exposes requestQuoteV2, recalculateQuoteV2, addCar, addDriver,
   requestBind, getOffer, enhancedGetOffer, getBoundPoliciesByOfferId, getPolicyDocuments, and getOfferPDF, plus optional webhook / SFTP / S3 postbacks for bind and document-signed events. Partners authenticate with an API key in the Authorization header and an x-affinity-code header when responsible for multiple agencies, and may either run the whole flow via the API or hand customers off to ourbranch.com / staff.ourbranch.com for customize / review / checkout / sign-documents steps. A staging endpoint at https://staging.v2.api.ourbranch.com mirrors production with shared test users and payment methods. Branch operates in roughly two dozen US states including Ohio, Texas, Illinois, Arizona, Missouri, and others, and emphasises community-discount pricing, a community pledge / giveback program, and B Corp certification (2023). There is no public OpenAPI specification — the API is GraphQL-only and the schema is browsable on Apollo Studio (studio.apollographql.com/public/Branch-Quote-to-Bind-Staging)
@@ -150,13 +179,24 @@ network: true
 overview: 'Branch is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Home Insurance, Auto Insurance, Umbrella Insurance, and Bundled Insurance.
 
 
-  Branch''s developer surface includes developer portal, signup flow, getting-started guide, sandbox, engineering blog, documentation, support, and 15 more developer resources.'
-random_paper: 3
+  Branch''s developer surface includes developer portal, signup flow, getting-started guide, sandbox, engineering blog, documentation, support, and 20 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 24.1
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.65
+      facet: regulatory
+      mean: 16.6
+      score: 12.3
+      weight: 0.15
+    base: 25.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.26
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -164,21 +204,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 47.6
-    discoverability: 67.0
-    operational_transparency: 6.6
-  previous_composite: 24.1
+    discoverability: 67.9
+    operational_transparency: 8.3
+  previous_composite: 25.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -187,7 +228,7 @@ score:
 screenshot: https://apis.io/screenshots/branch-insurance/branch-insurance-2026-06-20T173630.png
 security:
 - kind: domain-security
-  name: Branch Insurance Domain Security
+  name: Branch Domain Security
   slug: branch-insurance-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: branch-insurance

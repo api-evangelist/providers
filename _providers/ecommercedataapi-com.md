@@ -26,28 +26,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.1
-  scored_at: '2026-11-06'
+  score: 57.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
-  name: Ecommercedataapi Com Agentic Access
+  name: ecommercedataapi-com Agentic Access
   operation_count: 46
   slug: ecommercedataapi-com-agentic-access
   summary_line: 46 operations · 46 acting
@@ -83,7 +87,7 @@ apis:
   description: The Tools API from ecommercedataapi-com — 1 operation(s) for tools.
   name: ecommercedataapi-com Tools API
   slug: ecommercedataapi-com-tools-api
-artifact_total: 22
+artifact_total: 32
 common:
 - group: agent
   href: https://artifacts.apis.io/ecommercedataapi-com/agentic-access/ecommercedataapi-com-agentic-access.yml
@@ -210,6 +214,21 @@ common:
   title: ''
   type: Support
   url: https://ecommercedataapi.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/ecommercedataapi-com/terms/ecommercedataapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ecommercedataapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ecommercedataapi-com/privacy/ecommercedataapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ecommercedataapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ecommercedataapi-com/eligibility/ecommercedataapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ecommercedataapi-com-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -223,6 +242,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: Ecommerce Data API provides Amazon ecommerce data APIs for product, keyword, market, sales, reviews, traffic, and trademark research. It enables developers to build product selection tools, market analysis, and automated workflows across multiple languages. The service offers comprehensive endpoints for retrieving product details, keyword rankings, sales volumes, customer reviews, traffic metrics, and trademark information, supporting both Chinese and international markets.
+finops:
+- has_sources: true
+  method: derived
+  name: ecommercedataapi-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: ecommercedataapi-com-finops
+  template: true
 image: https://ecommercedataapi.com/logo.svg
 json_schemas:
 - name: AmazonKeywordsAbaWeeklyRequest
@@ -243,6 +270,33 @@ json_schemas:
 - name: AmazonProductsResearchRequest
   property_count: 64
   slug: ecommercedataapi-com-amazon-products-research-request
+- name: AmazonTrafficRelatedProductsRequest
+  property_count: 8
+  slug: ecommercedataapi-com-amazon-traffic-related-products-request
+- name: AmazonTrafficRelatedProductsStatsRequest
+  property_count: 4
+  slug: ecommercedataapi-com-amazon-traffic-related-products-stats-request
+- name: AmazonTrafficSourcesRequest
+  property_count: 7
+  slug: ecommercedataapi-com-amazon-traffic-sources-request
+- name: GlobalTrademarksCoverageRequest
+  property_count: 0
+  slug: ecommercedataapi-com-global-trademarks-coverage-request
+- name: GlobalTrademarksDetailsRequest
+  property_count: 3
+  slug: ecommercedataapi-com-global-trademarks-details-request
+- name: GlobalTrademarksSearchRequest
+  property_count: 13
+  slug: ecommercedataapi-com-global-trademarks-search-request
+- name: GlobalTrademarksStatisticsRequest
+  property_count: 3
+  slug: ecommercedataapi-com-global-trademarks-statistics-request
+- name: ToolsImageTextMultipartRequest
+  property_count: 5
+  slug: ecommercedataapi-com-tools-image-text-multipart-request
+- name: ToolsImageTextRequest
+  property_count: 4
+  slug: ecommercedataapi-com-tools-image-text-request
 jsonld:
 - class_count: 48
   name: Ecommercedataapi Com Context
@@ -257,21 +311,21 @@ modified: '2026-10-30'
 name: ecommercedataapi-com
 nav: Providers
 network: true
-overview: 'ecommercedataapi-com publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amazon Keywords API, Amazon Markets API, Amazon Products API, and 3 more. Tagged areas include Company, E-Commerce, Data, Amazon, and Market Research.
+overview: 'ecommercedataapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Amazon Keywords API, Amazon Markets API, Amazon Products API, and 3 more. Tagged areas include Company, E-Commerce, Data, Amazon, and Market Research.
 
 
   The ecommercedataapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ecommercedataapi-com''s developer surface includes signup flow, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 20 more developer resources.'
+  ecommercedataapi-com''s developer surface includes signup flow, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 23 more developer resources.'
 plans:
-- name: Ecommercedataapi Com Plans Pricing
+- name: ecommercedataapi-com Plans Pricing
   plan_count: 1
   slug: ecommercedataapi-com-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Ecommercedataapi Com Rate Limits
+  name: ecommercedataapi-com Rate Limits
   slug: ecommercedataapi-com-rate-limits
 rules:
 - authorship: generated
@@ -287,29 +341,52 @@ rules:
     warn: 1
   slug: ecommercedataapi-com-rules
 scopes:
-- name: Ecommercedataapi Com Scopes
+- name: ecommercedataapi-com Scopes
   scope_count: 0
   slug: ecommercedataapi-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.4
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.7
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 66.6
-    developer_ergonomics: 24.3
-    discoverability: 65.0
-    operational_transparency: 21.1
-  previous_composite: 53.0
+    contract_quality: 74.5
+    developer_ergonomics: 42.1
+    discoverability: 75.0
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -325,22 +402,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/ecommercedataapi-com/ecommercedataapi-com-2026-11-03T131307.png
 security:
 - kind: authentication
-  name: Ecommercedataapi Com Authentication
+  name: ecommercedataapi-com Authentication
   slug: ecommercedataapi-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ecommercedataapi Com Domain Security
+  name: ecommercedataapi-com Domain Security
   slug: ecommercedataapi-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

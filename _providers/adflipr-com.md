@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Programmatic API for Adflipr email marketing automation.
@@ -127,6 +131,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://adflipr.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/adflipr-com/terms/adflipr-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adflipr-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adflipr-com/privacy/adflipr-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adflipr-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adflipr-com/eligibility/adflipr-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adflipr-com-eligibility.yml
 coverage:
   checked: '2026-10-31'
   detail: API base URL https://adflipr.com/api/v1 returns 401 Unauthorized, indicating authentication required.
@@ -146,40 +165,57 @@ network: true
 overview: 'Adflipr is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Email Marketing, Automation, E-Commerce, Software-as-a-Service, and Marketing.
 
 
-  Adflipr''s developer surface includes changelog, getting-started guide, documentation, API reference, support, engineering blog, pricing, and 11 more developer resources.'
+  Adflipr''s developer surface includes changelog, getting-started guide, documentation, API reference, support, engineering blog, pricing, and 14 more developer resources.'
 plans:
-- name: Adflipr Com Plans Pricing
+- name: Adflipr Plans Pricing
   plan_count: 1
   slug: adflipr-com-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Adflipr Com Rate Limits
+  name: Adflipr Rate Limits
   slug: adflipr-com-rate-limits
 scopes:
-- name: Adflipr Com Scopes
+- name: Adflipr Scopes
   scope_count: 0
   slug: adflipr-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 21.8
+  band: thin
+  composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 29.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.95
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 31.8
+    developer_ergonomics: 35.7
+    discoverability: 73.2
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.9
   provenance:
     conformance: unknown
     mcp: derived
@@ -188,21 +224,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Adflipr Com Authentication
+  name: Adflipr Authentication
   slug: adflipr-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Adflipr Com Domain Security
+  name: Adflipr Domain Security
   slug: adflipr-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: adflipr-com

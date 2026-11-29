@@ -1,0 +1,270 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: paginated
+    protected_resource_metadata: documented
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 31.0
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: Founder Ventures Agentic Access
+  operation_count: 4
+  slug: founderventures-io-agentic-access
+  summary_line: 4 operations · 1 acting
+api_count: 1
+apis:
+- baseURL: https://founderventures.io
+  baseurl_source: declared
+  description: The Agents API from Founder Ventures — 3 operation(s) for agents.
+  name: Founder Ventures Agents API
+  slug: founderventures-io-agents-api
+- baseURL: https://founderventures.io
+  baseurl_source: declared
+  description: The Mcp API from Founder Ventures — 1 operation(s) for mcp.
+  name: Founder Ventures MCP API
+  slug: founderventures-io-mcp-api
+artifact_total: 7
+common:
+- group: agent
+  href: https://artifacts.apis.io/founderventures-io/agentic-access/founderventures-io-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/founderventures-io-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/founderventures-io/rules/founderventures-io-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/founderventures-io-rules.yml
+- group: auth
+  href: https://artifacts.apis.io/founderventures-io/authentication/founderventures-io-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/founderventures-io-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/founderventures-io/errors/founderventures-io-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/founderventures-io-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/founderventures-io/conformance/founderventures-io-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/founderventures-io-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/founderventures-io/llms/founderventures-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/founderventures-io-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/founderventures-io/mcp/founderventures-io-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/founderventures-io-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/founderventures-io/well-known/founderventures-io-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/founderventures-io-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/founderventures-io/hosts/founderventures-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/founderventures-io-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/founderventures-io/vendors/founderventures-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/founderventures-io-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://founderventures.io/intel/ai-native-onboarding-replaces-product-tours-2026
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://founderventures.io/developers
+- group: auth
+  href: https://artifacts.apis.io/founderventures-io/security/founderventures-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/founderventures-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://founderventures.io/
+- group: company
+  title: ''
+  type: Blog
+  url: https://founderventures.io/blog
+- group: operate
+  title: ''
+  type: Support
+  url: https://founderventures.io/contact
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://founderventures.io/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://founderventures.io/terms
+created: '2026-11-08'
+description: Founder Ventures designs agentic software that does the work. Our products include Rankwise for AI search, Debriefing for competitive intelligence, MakeClips for video, and Agents Handbook. Based in Lisbon and San Francisco, we build AI‑driven tools to automate knowledge work and empower teams.
+image: https://founderventures.io/opengraph-image?6e151d3a352ef979
+layout: provider
+mcp_servers:
+- description: Remote MCP server at founderventures.io.
+  name: Founder Ventures MCP Server
+  slug: founderventures-io-mcp-yml
+modified: '2026-11-08'
+name: Founder Ventures
+nav: Providers
+network: true
+overview: 'Founder Ventures publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Agents API and MCP API. Tagged areas include Company, Artificial Intelligence, Software, Automation, and Startups.
+
+
+  The Founder Ventures catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Founder Ventures'' developer surface includes authentication, getting-started guide, API reference, engineering blog, support, and 13 more developer resources.'
+random_paper: 10
+rules:
+- authorship: generated
+  effective_rule_count: 77
+  extends:
+  - spectral:oas
+  name: Founder Ventures API Rules
+  rule_count: 36
+  severity_counts:
+    error: 34
+    hint: 0
+    info: 1
+    warn: 1
+  slug: founderventures-io-rules
+score:
+  band: thin
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.83
+  coverage:
+    artifact_dirs: 17
+    catalog_earned: 41.5
+    catalog_earned_first_party: 0.0
+    catalog_gap: 73.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 18.2
+    contract_quality: 50.0
+    developer_ergonomics: 38.1
+    discoverability: 85.0
+    operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - portugal
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+    - france-iberia
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.8
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 2
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: Founder Ventures Authentication
+  slug: founderventures-io-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Founder Ventures Domain Security
+  slug: founderventures-io-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: founderventures-io
+tags:
+- Company
+- Artificial Intelligence
+- Software
+- Automation
+- Startups
+website: https://founderventures.io/
+---

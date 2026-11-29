@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Opensanctions Agentic Access
+  name: OpenSanctions Agentic Access
   operation_count: 12
   slug: opensanctions-agentic-access
   summary_line: 12 operations · 1 acting
@@ -114,6 +118,11 @@ apis:
   slug: opensanctions-system-information-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/opensanctions/capabilities/opensanctions-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/opensanctions-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/opensanctions/overlays/opensanctions-api-overlay.yaml
   title: ''
@@ -299,13 +308,33 @@ common:
   title: ''
   type: DataModel
   url: data-model/opensanctions-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/opensanctions/privacy/opensanctions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opensanctions-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/opensanctions/deprecation/opensanctions-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/opensanctions-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/opensanctions/compliance/opensanctions-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/opensanctions-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/opensanctions/data-license/opensanctions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/opensanctions-data-license.yml
 created: '2026-05-28'
 description: OpenSanctions is an open database of international sanctions, watchlists, criminal designations and politically exposed persons (PEPs), published as a screening API, bulk data downloads and MIT-licensed open-source software from Berlin. It consolidates hundreds of primary government sources — OFAC, the EU consolidated list, UN Security Council, UK FCDO, procurement debarment registers, regulatory enforcements and national PEP registers — into a single de-duplicated entity graph expressed in the FollowTheMoney ontology it stewards. The hosted Screening API at api.opensanctions.org offers query-by-example entity matching with scored, per-feature explanations, free-text search, entity fetch with relationship traversal, statement-level provenance for every asserted value, and an OpenRefine reconciliation manifest. It is used for customer due diligence, transaction monitoring, supply-chain and vessel screening, KYB, and investigative journalism. The dataset is free for non-commercial
   use under CC BY-NC 4.0; commercial use is licensed, and the API is metered at EUR 0.10 per query.
 finops:
 - has_sources: true
   method: derived
-  name: Opensanctions Finops
+  name: OpenSanctions Finops
   primary_unit: credit bundle
   service_category: ''
   slug: opensanctions-finops
@@ -320,24 +349,24 @@ modified: '2026-08-27'
 name: OpenSanctions
 nav: Providers
 network: true
-overview: 'OpenSanctions publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data access API, Matching API, Reconciliation API, and 1 more. Tagged areas include Sanctions Screening, AML, Politically Exposed Persons, Compliance, and Financial Crime.
+overview: 'OpenSanctions publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Data access API, Matching API, Reconciliation API, and 1 more. Tagged areas include Sanctions Screening, AML, Politically Exposed Persons, Compliance, and Financial Crime.
 
 
   The OpenSanctions catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OpenSanctions'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 34 more developer resources.'
+  OpenSanctions'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 39 more developer resources.'
 plans:
-- name: Opensanctions Plans Pricing
+- name: OpenSanctions Plans Pricing
   plan_count: 6
   slug: opensanctions-plans-pricing
-- name: Opensanctions Price Estimates
+- name: OpenSanctions Price Estimates
   plan_count: 0
   slug: opensanctions-price-estimates
-random_paper: 20
+random_paper: 8
 rate_limits:
 - limit_count: 3
-  name: Opensanctions Rate Limits
+  name: OpenSanctions Rate Limits
   slug: opensanctions-rate-limits
 rules:
 - authorship: generated
@@ -354,23 +383,40 @@ rules:
   slug: opensanctions-rules
 score:
   band: exemplar
-  composite: 72.3
+  composite: 72.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.3
+      facet: regulatory
+      mean: 13.3
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.84
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 48.3
+    contract_quality: 57.4
     developer_ergonomics: 80.4
-    discoverability: 78.3
-    operational_transparency: 76.3
-  previous_composite: 71.1
+    discoverability: 71.7
+    operational_transparency: 81.0
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -387,8 +433,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -396,19 +442,19 @@ score:
 screenshot: https://apis.io/screenshots/opensanctions/opensanctions-2026-06-20T191029.png
 security:
 - kind: authentication
-  name: Opensanctions Authentication
+  name: OpenSanctions Authentication
   slug: opensanctions-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Opensanctions Domain Security
+  name: OpenSanctions Domain Security
   slug: opensanctions-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Opensanctions Vulnerability Disclosure
+  name: OpenSanctions Vulnerability Disclosure
   slug: opensanctions-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Opensanctions Trust Center
+  name: OpenSanctions Trust Center
   slug: opensanctions-trust-center
   summary_line: ISO/IEC 27001:2022
 skill_count: 3

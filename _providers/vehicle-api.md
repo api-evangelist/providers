@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Vehicle Api Agentic Access
+  name: Vehicle API Agentic Access
   operation_count: 7
   slug: vehicle-api-agentic-access
   summary_line: 7 operations
@@ -86,7 +90,7 @@ apis:
   description: Vehicle trim and style configurations
   name: Vehicle API Styles API
   slug: vehicle-api-styles-api
-artifact_total: 60
+artifact_total: 62
 collections:
 - collection_type: open
   name: Vehicle API (Edmunds) Inventory API
@@ -185,28 +189,28 @@ created: '2025-01-07'
 description: The Vehicle API by Edmunds provides comprehensive access to automotive datasets covering vehicle makes, models, trims, specs, media, pricing (TMV), incentives, dealer information, and reviews. Enables developers to build automotive shopping tools, vehicle configurators, and consumer research applications.
 examples:
 - key_count: 12
-  name: Vehicle Api Inventory Item Example
+  name: Vehicle API Inventory Item Example
   slug: vehicle-api-inventory-item-example
 - key_count: 4
-  name: Vehicle Api Make Example
+  name: Vehicle API Make Example
   slug: vehicle-api-make-example
 - key_count: 5
-  name: Vehicle Api Model Example
+  name: Vehicle API Model Example
   slug: vehicle-api-model-example
 - key_count: 4
-  name: Vehicle Api Model Year Example
+  name: Vehicle API Model Year Example
   slug: vehicle-api-model-year-example
 - key_count: 5
-  name: Vehicle Api Photo Example
+  name: Vehicle API Photo Example
   slug: vehicle-api-photo-example
 - key_count: 3
-  name: Vehicle Api Price Response Example
+  name: Vehicle API Price Response Example
   slug: vehicle-api-price-response-example
 - key_count: 8
-  name: Vehicle Api Style Example
+  name: Vehicle API Style Example
   slug: vehicle-api-style-example
 - key_count: 4
-  name: Vehicle Api Style Price Example
+  name: Vehicle API Style Price Example
   slug: vehicle-api-style-price-example
 features:
 - description: Comprehensive database of vehicle makes, models, and trim levels with OEM specifications, features, and configuration options.
@@ -224,7 +228,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Vehicle Api Finops
+  name: Vehicle API Finops
   primary_unit: request
   service_category: API
   slug: vehicle-api-finops
@@ -241,6 +245,9 @@ json_schemas:
 - name: InventoryItem
   property_count: 12
   slug: vehicle-api-inventory-item
+- name: InventoryResponse
+  property_count: 4
+  slug: vehicle-api-inventory-response
 - name: Make
   property_count: 4
   slug: vehicle-api-make
@@ -250,6 +257,9 @@ json_schemas:
 - name: ModelYear
   property_count: 4
   slug: vehicle-api-model-year
+- name: PhotoListResponse
+  property_count: 2
+  slug: vehicle-api-photo-list-response
 - name: Photo
   property_count: 5
   slug: vehicle-api-photo
@@ -263,28 +273,28 @@ json_schemas:
   property_count: 8
   slug: vehicle-api-style
 json_structures:
-- name: Vehicle Api Inventory Item Structure
+- name: Vehicle API Inventory Item Structure
   property_count: 12
   slug: vehicle-api-inventory-item-structure
-- name: Vehicle Api Make Structure
+- name: Vehicle API Make Structure
   property_count: 4
   slug: vehicle-api-make-structure
-- name: Vehicle Api Model Structure
+- name: Vehicle API Model Structure
   property_count: 5
   slug: vehicle-api-model-structure
-- name: Vehicle Api Model Year Structure
+- name: Vehicle API Model Year Structure
   property_count: 4
   slug: vehicle-api-model-year-structure
-- name: Vehicle Api Photo Structure
+- name: Vehicle API Photo Structure
   property_count: 5
   slug: vehicle-api-photo-structure
-- name: Vehicle Api Price Response Structure
+- name: Vehicle API Price Response Structure
   property_count: 3
   slug: vehicle-api-price-response-structure
-- name: Vehicle Api Style Price Structure
+- name: Vehicle API Style Price Structure
   property_count: 4
   slug: vehicle-api-style-price-structure
-- name: Vehicle Api Style Structure
+- name: Vehicle API Style Structure
   property_count: 8
   slug: vehicle-api-style-structure
 layout: provider
@@ -300,13 +310,13 @@ overview: 'Vehicle API is listed with 7 APIs on the [APIs.io](https://apis.io/) 
 
   Vehicle API''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, and 10 more developer resources.'
 plans:
-- name: Vehicle Api Plans Pricing
+- name: Vehicle API Plans Pricing
   plan_count: 3
   slug: vehicle-api-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 5
-  name: Vehicle Api Rate Limits
+  name: Vehicle API Rate Limits
   slug: vehicle-api-rate-limits
 rules:
 - authorship: generated
@@ -334,23 +344,34 @@ rules:
   slug: vehicle-api-spectral-rules
 score:
   band: thin
-  composite: 28.5
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 28.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.42
   coverage:
     artifact_dirs: 16
-    catalog_earned: 59.0
+    catalog_earned: 55.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.0
+    catalog_gap: 59.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 23.5
+    contract_quality: 24.4
     developer_ergonomics: 51.2
     discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 28.5
+    operational_transparency: 7.1
+  previous_composite: 27.4
   provenance:
     agentic_access: derived
     contracts:
@@ -363,9 +384,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -374,11 +395,11 @@ score:
 screenshot: https://apis.io/screenshots/vehicle-api/vehicle-api-2026-06-20T200854.png
 security:
 - kind: authentication
-  name: Vehicle Api Authentication
+  name: Vehicle API Authentication
   slug: vehicle-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Vehicle Api Domain Security
+  name: Vehicle API Domain Security
   slug: vehicle-api-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: vehicle-api

@@ -19,35 +19,39 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: false
+    agent_card: flavored
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 59.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
-  name: Pageaudit Agentic Access
+  name: PageAudit Agentic Access
   operation_count: 38
   slug: pageaudit-agentic-access
   summary_line: 38 operations · 16 acting · 1 human-in-the-loop
@@ -55,6 +59,7 @@ api_count: 1
 apis:
 - baseURL: https://pageaudit.online
   baseurl_source: spec
+  conformant_ops: 0
   description: The Apis.json API from PageAudit — 1 operation(s) for apis.json.
   name: PageAudit Apis.json API
   slug: pageaudit-apis-json-api
@@ -80,6 +85,7 @@ apis:
   slug: pageaudit-badge-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
+  conformant_ops: 0
   description: The Billing API from PageAudit — 1 operation(s) for billing.
   name: PageAudit Billing API
   slug: pageaudit-billing-api
@@ -95,6 +101,7 @@ apis:
   slug: pageaudit-credito-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
+  conformant_ops: 0
   description: The Gate API from PageAudit — 1 operation(s) for gate.
   name: PageAudit Gate API
   slug: pageaudit-gate-api
@@ -105,6 +112,7 @@ apis:
   slug: pageaudit-guest-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
+  conformant_ops: 1
   description: The Health API from PageAudit — 1 operation(s) for health.
   name: PageAudit Health API
   slug: pageaudit-health-api
@@ -120,6 +128,7 @@ apis:
   slug: pageaudit-me-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
+  conformant_ops: 1
   description: The Metrics API from PageAudit — 1 operation(s) for metrics.
   name: PageAudit Metrics API
   slug: pageaudit-metrics-api
@@ -130,6 +139,7 @@ apis:
   slug: pageaudit-okf-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
+  conformant_ops: 1
   description: The PageAudit API from PageAudit — 1 operation(s) for pageaudit.
   name: PageAudit Page Audit API
   slug: pageaudit-pageaudit-api
@@ -145,11 +155,13 @@ apis:
   slug: pageaudit-shared-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
+  conformant_ops: 0
   description: The Tabs API from PageAudit — 3 operation(s) for tabs.
   name: PageAudit Tabs API
   slug: pageaudit-tabs-api
 - baseURL: https://pageaudit.online
   baseurl_source: spec
+  conformant_ops: 0
   description: The Tools API from PageAudit — 4 operation(s) for tools.
   name: PageAudit Tools API
   slug: pageaudit-tools-api
@@ -163,8 +175,55 @@ apis:
   description: The .well Known API from PageAudit — 1 operation(s) for .well known.
   name: PageAudit .well Known API
   slug: pageaudit-well-known-api
-artifact_total: 34
+artifact_total: 49
 common:
+- group: commercial
+  href: https://artifacts.apis.io/pageaudit/finops/pageaudit-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/pageaudit-finops.yml
+- group: design
+  href: https://artifacts.apis.io/pageaudit/rules/pageaudit-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pageaudit-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pageaudit/json-ld/pageaudit-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/pageaudit-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/pageaudit/vocabulary/pageaudit-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/pageaudit-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/pageaudit/a2a/pageaudit-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/pageaudit-a2a.yml
+- group: other
+  href: https://artifacts.apis.io/pageaudit/hosts/pageaudit-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pageaudit-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pageaudit/integrations/pageaudit-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/pageaudit-integration-edges.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://pageaudit.online/status
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://pageaudit.online/guides
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://pageaudit.online/changelog
 - group: other
   href: https://artifacts.apis.io/pageaudit/capabilities/pageaudit-capability-edges.yml
   title: ''
@@ -298,17 +357,90 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://pageaudit.online/privacy
+- group: commercial
+  href: https://artifacts.apis.io/pageaudit/terms/pageaudit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pageaudit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pageaudit/privacy/pageaudit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pageaudit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pageaudit/eligibility/pageaudit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pageaudit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pageaudit/ai-preferences/pageaudit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pageaudit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pageaudit/data-license/pageaudit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pageaudit-data-license.yml
 created: '2026-09-05'
-description: An agent-first technical SEO auditor that checks a page's search appearance, sharing previews and technical issues, prioritizes fixes, and delivers ready-to-apply patches for head tags, robots and sitemap. Every UI screen has an equivalent endpoint and every resource carries its own API URL.
+description: PageAudit is an agent‑first technical SEO platform that audits a website’s search appearance, preview sharing, and technical health. It automatically identifies issues, prioritizes fixes, and generates ready‑to‑apply patches for head tags, robots.txt, sitemaps, and other SEO‑critical elements. The service offers a full UI and a matching API for each UI screen, enabling developers to integrate SEO checks into CI/CD pipelines, monitoring tools, or custom dashboards. By providing detailed evidence, suggested changes, and automated correction prompts, PageAudit helps maintain optimal search visibility and site performance over time.
 finops:
 - has_sources: true
   method: derived
-  name: Pageaudit Finops
+  name: PageAudit Finops
   primary_unit: tabs
   service_category: ''
   slug: pageaudit-finops
   template: false
 image: https://pageaudit.online/icon.svg
+json_schemas:
+- name: Aba
+  property_count: 7
+  slug: pageaudit-aba
+- name: AuditGravado
+  property_count: 12
+  slug: pageaudit-audit-gravado
+- name: Audit
+  property_count: 13
+  slug: pageaudit-audit
+- name: Badge
+  property_count: 6
+  slug: pageaudit-badge
+- name: Billing
+  property_count: 18
+  slug: pageaudit-billing
+- name: Compartilhamento
+  property_count: 6
+  slug: pageaudit-compartilhamento
+- name: Conta
+  property_count: 2
+  slug: pageaudit-conta
+- name: Ferramenta
+  property_count: 11
+  slug: pageaudit-ferramenta
+- name: Gate
+  property_count: 8
+  slug: pageaudit-gate
+- name: Metricas
+  property_count: 10
+  slug: pageaudit-metricas
+- name: Ok
+  property_count: 1
+  slug: pageaudit-ok
+- name: Patch
+  property_count: 9
+  slug: pageaudit-patch
+- name: Trial
+  property_count: 5
+  slug: pageaudit-trial
+- name: Workspace
+  property_count: 7
+  slug: pageaudit-workspace
+jsonld:
+- class_count: 26
+  name: Pageaudit Context
+  property_count: 139
+  slug: pageaudit-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -318,21 +450,21 @@ modified: '2026-09-07'
 name: PageAudit
 nav: Providers
 network: true
-overview: 'PageAudit publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apis.json API, Audit API, Audits API, and 19 more. Tagged areas include Technical SEO, SEO auditing, Developer Tools, Agent-Native, and MCP.
+overview: 'PageAudit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Apis.json API, Audit API, Audits API, and 19 more. Tagged areas include Technical SEO, SEO auditing, Developer Tools, Agent-Native, and MCP.
 
 
-  The PageAudit catalog on APIs.io includes 1 Spectral governance ruleset.
+  The PageAudit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PageAudit''s developer surface includes authentication, pricing, and 26 more developer resources.'
+  PageAudit''s developer surface includes documentation, API reference, authentication, pricing, and 39 more developer resources.'
 plans:
-- name: Pageaudit Plans Pricing
+- name: PageAudit Plans Pricing
   plan_count: 3
   slug: pageaudit-plans-pricing
 random_paper: 12
 rate_limits:
 - limit_count: 3
-  name: Pageaudit Rate Limits
+  name: PageAudit Rate Limits
   slug: pageaudit-rate-limits
 rules:
 - authorship: generated
@@ -348,24 +480,41 @@ rules:
     warn: 6
   slug: pageaudit-rules
 score:
-  band: developing
-  composite: 49.3
+  band: strong
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.29
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 63.5
+    artifact_dirs: 42
+    catalog_earned: 84.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 51.5
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 6.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 31.8
-    contract_quality: 48.4
+    access_clarity: 72.3
+    contract_governance: 35.6
+    contract_quality: 69.5
     developer_ergonomics: 30.4
-    discoverability: 66.7
-    operational_transparency: 36.8
-  previous_composite: 49.3
+    discoverability: 73.3
+    operational_transparency: 47.6
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -382,33 +531,33 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/pageaudit/pageaudit-2026-10-11T112303.png
 security:
 - kind: authentication
-  name: Pageaudit Authentication
+  name: PageAudit Authentication
   slug: pageaudit-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Pageaudit Domain Security
+  name: PageAudit Domain Security
   slug: pageaudit-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Pageaudit Vulnerability Disclosure
+  name: PageAudit Vulnerability Disclosure
   slug: pageaudit-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
-- name: Audit a page and apply the ready-made patch
+- name: audit-a-page-and-apply-the-ready-made-patch
   slug: pageaudit-audit-and-patch
-- name: Share a report and embed its score badge
+- name: share-a-report-and-embed-its-score-badge
   slug: pageaudit-share-and-badge
-- name: Track pages over time with the tab workspace
+- name: track-pages-over-time-with-the-tab-workspace
   slug: pageaudit-tab-workspace
 slug: pageaudit
 tags:

@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
-  name: Brouky Tech Agentic Access
+  name: Brouky Agentic Access
   operation_count: 49
   slug: brouky-tech-agentic-access
   summary_line: 49 operations · 30 acting
@@ -401,6 +405,31 @@ common:
   title: ''
   type: Website
   url: https://brouky.tech/
+- group: commercial
+  href: https://artifacts.apis.io/brouky-tech/terms/brouky-tech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brouky-tech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brouky-tech/privacy/brouky-tech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brouky-tech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brouky-tech/eligibility/brouky-tech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brouky-tech-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/brouky-tech/ai-preferences/brouky-tech-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/brouky-tech-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/brouky-tech/data-license/brouky-tech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brouky-tech-data-license.yml
 created: '2026-11-03'
 description: Brouky provides a searchable database of over 37,000 venture capital firms and angel investors, ranking them by likelihood to back startups. The platform offers free search, fit scores, co‑investor maps, portfolio signals, and tracking tools for founders to manage fundraising without login or subscription.
 image: https://brouky.tech/og/site-card.png
@@ -414,18 +443,18 @@ modified: '2026-11-03'
 name: Brouky
 nav: Providers
 network: true
-overview: 'Brouky publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analyze Deck API, Ask API, Brouky Recommends API, and 47 more. Tagged areas include VC, Fundraising, Startups, Investor-Intelligence, and Analytics.
+overview: 'Brouky publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Analyze Deck API, Ask API, Brouky Recommends API, and 47 more. Tagged areas include VC, Fundraising, Startups, Investor-Intelligence, and Analytics.
 
 
   The Brouky catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Brouky''s developer surface includes authentication, signup flow, pricing, documentation, API reference, and 17 more developer resources.'
+  Brouky''s developer surface includes authentication, signup flow, pricing, documentation, API reference, and 22 more developer resources.'
 plans:
-- name: Brouky Tech Plans Pricing
+- name: Brouky Plans Pricing
   plan_count: 3
   slug: brouky-tech-plans-pricing
-random_paper: 5
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -440,22 +469,47 @@ rules:
     warn: 1
   slug: brouky-tech-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.6
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 59.8
     catalog_earned_first_party: 12.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 54.9
-    developer_ergonomics: 22.0
-    discoverability: 66.1
+    contract_quality: 61.7
+    developer_ergonomics: 30.4
+    discoverability: 73.2
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -471,20 +525,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Brouky Tech Authentication
+  name: Brouky Authentication
   slug: brouky-tech-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Brouky Tech Domain Security
+  name: Brouky Domain Security
   slug: brouky-tech-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

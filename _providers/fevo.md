@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: A data-feed API that returns every field in the FEVO Sales Report — orders and order adjustments — so a customer can pull FEVO transaction data directly into their own data warehouse. Queries run by O
@@ -174,6 +178,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/fevo-llms.txt
+- group: other
+  href: https://artifacts.apis.io/fevo/compliance/fevo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fevo-compliance.yml
 created: '2026-08-12'
 description: 'FEVO is a New York social-commerce and group-ticketing platform, launched in 2016, that lets fans buy, split and share orders for live events together. Its Social Checkout drawer and Distributed Commerce Button embed into a client''s own site, sitting in front of existing ticketing and inventory systems, while the FEVO Enterprise console at gofevo.com handles offer creation, gating, discounting, payouts and reporting. The developer surface is deliberately narrow: a client-side JavaScript widget (GMWidget) any partner can embed, and an Order API data feed that pushes FEVO Sales Report fields into a customer data warehouse using a User ID and Access Key issued by a FEVO representative. FEVO reports 800+ brands in sports, music and entertainment and more than 24 million tickets sold.'
 image: https://cdn.prod.website-files.com/63c2beaea55341844ce65d4e/682d14798ca7154c6364947c_FEVO%20Logomark.png
@@ -185,21 +194,32 @@ network: true
 overview: 'Fevo is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ticketing, Event, Group Sales, and Social Commerce.
 
 
-  Fevo''s developer surface includes documentation, support, engineering blog, signup flow, changelog, authentication, and 21 more developer resources.'
+  Fevo''s developer surface includes documentation, support, engineering blog, signup flow, changelog, authentication, and 22 more developer resources.'
 plans:
 - name: Fevo Plans Pricing
   plan_count: 0
   slug: fevo-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Fevo Rate Limits
   slug: fevo-rate-limits
 score:
   band: thin
-  composite: 32.2
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 19.5
+      score: 37.5
+      weight: 0.15
+    base: 28.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.11
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -207,13 +227,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 64.3
-    operational_transparency: 28.9
-  previous_composite: 32.2
+    operational_transparency: 28.6
+  previous_composite: 31.1
   provenance:
     conformance: first-party
   regulatory:
@@ -222,8 +242,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

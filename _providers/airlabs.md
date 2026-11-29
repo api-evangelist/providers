@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -86,41 +90,49 @@ apis:
   slug: airlabs-name-suggestion-api
 - baseURL: https://airlabs.co/api/v9
   baseurl_source: declared
+  conformant_ops: 1
   description: Airline reference data
   name: Airlabs Airlines API
   slug: airlabs-airlines-api
 - baseURL: https://airlabs.co/api/v9
   baseurl_source: declared
+  conformant_ops: 1
   description: Airport reference data
   name: Airlabs Airports API
   slug: airlabs-airports-api
 - baseURL: https://airlabs.co/api/v9
   baseurl_source: declared
+  conformant_ops: 1
   description: Flight monitoring
   name: Airlabs Alert API
   slug: airlabs-alert-api
 - baseURL: https://airlabs.co/api/v9
   baseurl_source: declared
+  conformant_ops: 1
   description: City reference data
   name: Airlabs Cities API
   slug: airlabs-cities-api
 - baseURL: https://airlabs.co/api/v9
   baseurl_source: declared
+  conformant_ops: 1
   description: Currently delayed flights
   name: Airlabs Delays API
   slug: airlabs-delays-api
 - baseURL: https://airlabs.co/api/v9
   baseurl_source: declared
+  conformant_ops: 1
   description: Aircraft fleet records
   name: Airlabs Fleets API
   slug: airlabs-fleets-api
 - baseURL: https://airlabs.co/api/v9
   baseurl_source: declared
+  conformant_ops: 1
   description: Single flight information
   name: Airlabs Flight API
   slug: airlabs-flight-api
 - baseURL: https://airlabs.co/api/v9
   baseurl_source: declared
+  conformant_ops: 1
   description: Real-time flight positions
   name: Airlabs Flights API
   slug: airlabs-flights-api
@@ -131,11 +143,13 @@ apis:
   slug: airlabs-nearby-api
 - baseURL: https://airlabs.co/api/v9
   baseurl_source: declared
+  conformant_ops: 1
   description: Route reference data
   name: Airlabs Routes API
   slug: airlabs-routes-api
 - baseURL: https://airlabs.co/api/v9
   baseurl_source: declared
+  conformant_ops: 1
   description: Airport departures and arrivals
   name: Airlabs Schedules API
   slug: airlabs-schedules-api
@@ -240,6 +254,11 @@ common:
   title: ''
   type: Status
   url: https://airlabs.co/status
+- group: other
+  href: https://artifacts.apis.io/airlabs/privacy/airlabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airlabs-privacy-policy.yml
 created: '2026-06-13'
 description: Aviation data REST API providing real-time flight status, schedules, routes, airports, airlines, aircraft data, and delays from 250+ airlines and 3,500+ airports worldwide. Built by Data Products LTD, the platform covers approximately 7,300 active flights at any given time.
 examples:
@@ -296,18 +315,18 @@ modified: '2026-10-06'
 name: Airlabs
 nav: Providers
 network: true
-overview: 'Airlabs publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Airlines API, Airports API, Alert API, and 20 more. Tagged areas include Aviation, Flights, Airlines, Airports, and Flight Tracking.
+overview: 'Airlabs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Airlines API, Airports API, Alert API, and 20 more. Tagged areas include Aviation, Flights, Airlines, Airports, and Flight Tracking.
 
 
   The Airlabs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Airlabs'' developer surface includes engineering blog, authentication, documentation, status page, and 9 more developer resources.'
+  Airlabs'' developer surface includes engineering blog, authentication, documentation, status page, and 10 more developer resources.'
 plans:
 - name: Plans
   plan_count: 4
   slug: plans
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -326,9 +345,20 @@ rules:
   slug: airlabs-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 31.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.96
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 51.3
     catalog_earned_first_party: 0.0
     catalog_gap: 63.8
@@ -336,13 +366,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 9.8
-    contract_quality: 53.8
+    contract_quality: 58.6
     developer_ergonomics: 23.8
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 30.5
+  previous_composite: 31.0
   provenance:
     agentic_access: derived
     contracts:
@@ -355,9 +385,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

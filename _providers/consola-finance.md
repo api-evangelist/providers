@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for the Request Finance platform — accounts payable / receivable, invoices, payroll, organizations and clients — that Consola Finance's crypto accounting product is now part of. JSON over HTT
@@ -157,7 +161,7 @@ overview: 'Consola Finance is listed with 1 API on the [APIs.io](https://apis.io
 
 
   Consola Finance''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, authentication, and 13 more developer resources.'
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Consola Finance Rate Limits
@@ -169,7 +173,18 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials
 score:
   band: thin
-  composite: 36.9
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.47
+      facet: regulatory
+      mean: 18.8
+      score: 15.7
+      weight: 0.15
+    base: 36.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.63
   coverage:
     artifact_dirs: 14
     catalog_earned: 49.0
@@ -184,16 +199,17 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 59.5
     discoverability: 73.2
-    operational_transparency: 57.9
-  previous_composite: 36.9
+    operational_transparency: 54.8
+  previous_composite: 35.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

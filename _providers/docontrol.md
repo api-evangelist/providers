@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Docontrol Agentic Access
+  name: DoControl Agentic Access
   operation_count: 2
   slug: docontrol-agentic-access
   summary_line: 2 operations · 2 acting
@@ -237,12 +241,42 @@ common:
   title: ''
   type: Login
   url: https://app.docontrol.io
+- group: commercial
+  href: https://artifacts.apis.io/docontrol/terms/docontrol-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/docontrol-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/docontrol/privacy/docontrol-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/docontrol-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/docontrol/compliance/docontrol-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/docontrol-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/docontrol/eligibility/docontrol-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/docontrol-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/docontrol/ai-preferences/docontrol-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/docontrol-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/docontrol/data-license/docontrol-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/docontrol-data-license.yml
 created: '2026-03-27'
 description: DoControl is a SaaS data security platform providing automated data access governance, data loss prevention, insider risk management, shadow-app discovery and misconfiguration management across connected cloud applications including Google Workspace, Microsoft 365, Salesforce, Slack, Box, Dropbox, Zoom, Jira and GitHub. Its public programmable surface is a single Apollo GraphQL gateway at apollo-gateway-v4-api.prod.docontrol.io, reached with a five-minute bearer token exchanged from a console-issued API key at auth.prod.docontrol.io, and DoControl ships a first-party MCP server (dc-mcp-server) that exposes that graph to agents over stdio. Spin.AI announced its acquisition of DoControl on 2026-09-01, stating that the DoControl product, site, contracts and support are unchanged and that the brands operate independently.
 finops:
 - has_sources: true
   method: derived
-  name: Docontrol Finops
+  name: DoControl Finops
   primary_unit: ''
   service_category: ''
   slug: docontrol-finops
@@ -257,21 +291,21 @@ modified: '2026-09-06'
 name: DoControl
 nav: Providers
 network: true
-overview: 'DoControl publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Graph QL API, and 1 more. Tagged areas include Data Security, SaaS Security, Data Access Governance, Data Loss Prevention, and Insider Risk Management.
+overview: 'DoControl publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Authentication API, Graph QL API, and 1 more. Tagged areas include Data Security, SaaS Security, Data Access Governance, Data Loss Prevention, and Insider Risk Management.
 
 
   The DoControl catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DoControl''s developer surface includes authentication, documentation, changelog, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
+  DoControl''s developer surface includes authentication, documentation, changelog, API reference, getting-started guide, support, engineering blog, and 34 more developer resources.'
 plans:
-- name: Docontrol Plans Pricing
+- name: DoControl Plans Pricing
   plan_count: 0
   slug: docontrol-plans-pricing
-random_paper: 20
+random_paper: 18
 rate_limits:
 - limit_count: 5
-  name: Docontrol Rate Limits
+  name: DoControl Rate Limits
   slug: docontrol-rate-limits
 rules:
 - authorship: generated
@@ -287,10 +321,27 @@ rules:
     warn: 1
   slug: docontrol-rules
 score:
-  band: developing
-  composite: 52.7
+  band: strong
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.62
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 39
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -298,13 +349,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 45.9
+    contract_quality: 47.7
     developer_ergonomics: 49.4
     discoverability: 71.7
-    operational_transparency: 84.2
-  previous_composite: 52.7
+    operational_transparency: 78.6
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -321,8 +372,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -330,19 +381,19 @@ score:
 screenshot: https://apis.io/screenshots/docontrol/docontrol-2026-06-20T180108.png
 security:
 - kind: authentication
-  name: Docontrol Authentication
+  name: DoControl Authentication
   slug: docontrol-authentication
   summary_line: http/apiKey · 2 schemes
 - kind: domain-security
-  name: Docontrol Domain Security
+  name: DoControl Domain Security
   slug: docontrol-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Docontrol Vulnerability Disclosure
+  name: DoControl Vulnerability Disclosure
   slug: docontrol-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Docontrol Trust Center
+  name: DoControl Trust Center
   slug: docontrol-trust-center
   summary_line: ISO 27001, SOC 2 Type II, HIPAA, GDPR
 skill_count: 3

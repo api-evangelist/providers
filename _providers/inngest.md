@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,87 +24,209 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 39.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 22
   human_in_the_loop: 0
   name: Inngest Agentic Access
-  operation_count: 22
+  operation_count: 56
   slug: inngest-agentic-access
-  summary_line: 22 operations · 8 acting
+  summary_line: 56 operations · 22 acting
 api_count: 1
 apis:
 - baseURL: https://api.inngest.com
   baseurl_source: declared
   description: Account-level details for the authenticated user.
   name: Inngest Account API
+  phrasing_intents:
+  - id: V2_FetchAccount
+    intent: Get my Inngest account
+    question: Which Inngest account is my API key authenticated against?
+  phrasing_ops: 1
   slug: inngest-account-api
 - baseURL: https://api.inngest.com
   baseurl_source: declared
   description: Sync app endpoints exposing Inngest functions.
   name: Inngest Apps API
+  phrasing_intents:
+  - id: V2_GetApps
+    intent: List active Inngest apps
+    question: Which Inngest apps are active in my environment?
+  - id: V2_GetApp
+    intent: Get an Inngest app
+    question: How do I see the details of one Inngest app?
+  - id: V2_SyncApp
+    intent: Sync an Inngest app
+    question: How do I sync an Inngest app with a new endpoint URL?
+  phrasing_ops: 3
   slug: inngest-apps-api
 - baseURL: https://api.inngest.com
   baseurl_source: declared
   description: Manage production and branch environments for an account.
   name: Inngest Environments API
+  phrasing_intents:
+  - id: V2_FetchAccountEnvs
+    intent: List custom environments
+    question: Which custom environments exist in my Inngest account?
+  - id: V2_CreateEnv
+    intent: Create a custom environment
+    question: How do I create a new custom environment?
+  - id: V2_PatchEnv
+    intent: Archive or unarchive an environment
+    question: How do I archive an environment so it's no longer used?
+  phrasing_ops: 3
   slug: inngest-environments-api
 - baseURL: https://api.inngest.com
   baseurl_source: declared
   description: Send and inspect events that trigger Inngest functions.
   name: Inngest Events API
+  phrasing_intents:
+  - id: V2_SendEvent
+    intent: Send a test event
+    question: How do I send a test event to Inngest for debugging?
+  phrasing_ops: 1
   slug: inngest-events-api
 - baseURL: https://api.inngest.com
   baseurl_source: declared
   description: List and invoke deployed Inngest functions.
   name: Inngest Functions API
+  phrasing_intents:
+  - id: V2_GetFunctions
+    intent: List an app's functions
+    question: Which functions are configured in my Inngest app?
+  - id: V2_GetFunction
+    intent: Get a function's config and status
+    question: What is the configuration and status of one function in my app?
+  - id: V2_InvokeFunction
+    intent: Invoke a function
+    question: How do I trigger a function in my app?
+  phrasing_ops: 3
   slug: inngest-functions-api
 - baseURL: https://api.inngest.com
   baseurl_source: declared
   description: Manage event keys and signing keys per environment.
   name: Inngest Keys API
+  phrasing_intents:
+  - id: V2_FetchAccountEventKeys
+    intent: List an account's event keys
+    question: Which event keys does my Inngest account have?
+  - id: V2_FetchAccountSigningKeys
+    intent: List an account's signing keys
+    question: What signing keys are configured for my account?
+  phrasing_ops: 2
   slug: inngest-keys-api
 - baseURL: https://api.inngest.com
   baseurl_source: declared
   description: Fetch the status, jobs, and trace trees of function runs.
   name: Inngest Runs API
+  phrasing_intents:
+  - id: V2_ListFunctionRuns
+    intent: List runs of one function
+    question: Which runs of a single function succeeded or failed?
+  - id: V2_GetEventRuns
+    intent: List runs triggered by an event
+    question: Which functions ran in response to a specific event?
+  - id: V2_ListRuns
+    intent: List all function runs
+    question: What runs have happened across my whole app?
+  - id: V2_GetFunctionRun
+    intent: Get a function run
+    question: What happened in one specific function run?
+  - id: V2_CancelRun
+    intent: Cancel an in-progress function run
+    question: Can I stop a function run that is still running?
+  - id: V2_Rerun
+    intent: Rerun a function run
+    question: Can I replay a failed function run with the same event data?
+  - id: V2_CreateScore
+    intent: Score a function run
+    question: Can I submit scores for a function run to help experiments?
+  - id: V2_GetFunctionTrace
+    intent: Get the trace of a function run
+    question: What steps did a function run take and in what order?
+  phrasing_ops: 8
   slug: inngest-runs-api
 - baseURL: https://api.inngest.com
   baseurl_source: declared
   description: Manage inbound webhooks that translate third-party payloads into Inngest events.
   name: Inngest Webhooks API
+  phrasing_intents:
+  - id: V2_ListWebhooks
+    intent: List webhooks in an environment
+    question: Which webhooks are configured in my staging environment?
+  - id: V2_CreateWebhook
+    intent: Create a webhook for events
+    question: How do I receive events at a URL I provide?
+  phrasing_ops: 2
   slug: inngest-webhooks-api
 - baseURL: https://api.inngest.com
   baseurl_source: declared
   description: Inspect experiment variants and aggregates
   name: Inngest Experiments API
+  phrasing_intents:
+  - id: V2_ListExperiments2
+    intent: List A/B experiments on a function
+    question: Which A/B experiments have been run on a function in my app?
+  - id: V2_GetExperiment
+    intent: Get an experiment's variant results
+    question: How did each variant of an A/B experiment perform?
+  - id: V2_ListExperiments
+    intent: List observed function experiments
+    question: How do I see the experiment runs of a function in Inngest?
+  phrasing_ops: 3
   slug: inngest-experiments-api
 - baseURL: https://api.inngest.com
   baseurl_source: declared
   description: Query event and function data
   name: Inngest Insights API
+  phrasing_intents:
+  - id: V2_ListInsightsEventSchemas
+    intent: List event type schemas
+    question: What event type schemas are available to query?
+  - id: V2_QueryInsights
+    intent: Run an Insights SQL query
+    question: Can I run a SQL query against Inngest Insights?
+  - id: V2_QueryInsightsPrompt
+    intent: Turn a prompt into an Insights SQL query
+    question: Can I write an Insights query in plain English?
+  - id: V2_ListInsightsTables
+    intent: List tables available to Insights
+    question: Which tables can I query with the Insights query endpoint?
+  phrasing_ops: 4
   slug: inngest-insights-api
 - baseURL: https://api.inngest.com
   baseurl_source: declared
   description: Partner account management
   name: Inngest Partner API
+  phrasing_intents:
+  - id: V2_FetchPartnerAccounts
+    intent: List partner sub-accounts
+    question: Which sub-accounts have I created as a partner?
+  - id: V2_CreatePartnerAccount
+    intent: Create a partner sub-account
+    question: How do I create a sub-account for a customer?
+  phrasing_ops: 2
   slug: inngest-partner-api-api
 - baseURL: https://api.inngest.com
   baseurl_source: declared
@@ -115,6 +237,17 @@ apis:
   baseurl_source: declared
   description: Inspect session-grouped runs
   name: Inngest Sessions API
+  phrasing_intents:
+  - id: V2_ListSessionKeys
+    intent: List session keys
+    question: Which session keys have been observed in my environment?
+  - id: V2_ListSessions
+    intent: List sessions for a session key
+    question: What sessions exist for a given session key?
+  - id: V2_ListSessionRuns
+    intent: List runs of a session
+    question: Which runs belong to a particular session?
+  phrasing_ops: 3
   slug: inngest-sessions-api
 artifact_total: 58
 collections:
@@ -451,6 +584,36 @@ common:
   title: ''
   type: LlmsText
   url: https://api-docs.inngest.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/inngest/terms/inngest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inngest-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inngest/privacy/inngest-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inngest-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/inngest/compliance/inngest-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/inngest-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/inngest/eligibility/inngest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inngest-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/inngest/ai-preferences/inngest-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/inngest-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/inngest/data-license/inngest-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/inngest-data-license.yml
 created: '2026-03-03'
 description: Inngest is an event-driven durable execution platform for background jobs, step functions, scheduled workflows, and AI agent orchestration. It exposes a v1 event ingestion and run inspection API, a v2 management API (accounts, environments, apps, webhooks, keys, function invocation, runs, traces), official SDKs for TypeScript, Python, Go, and Kotlin, AgentKit for multi-agent systems, Connect for persistent worker connections, Realtime streaming, Signals, Durable Endpoints, Insights (SQL over events and runs), and a heavily-marketed local Dev Server CLI.
 examples:
@@ -523,13 +686,13 @@ modified: '2026-05-22'
 name: Inngest
 nav: Providers
 network: true
-overview: 'Inngest publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Apps API, Environments API, and 10 more. Tagged areas include AI Agents, AgentKit, Background Jobs, Connect, and Cron Jobs.
+overview: 'Inngest publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Account API, Apps API, Environments API, and 10 more. Tagged areas include AI Agents, Agent Kit, Background Jobs, Connect, and Cron Jobs.
 
 
   The Inngest catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Inngest''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, engineering blog, changelog, and 61 more developer resources.'
+  Inngest''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, engineering blog, changelog, and 67 more developer resources.'
 plans:
 - name: Inngest Plans Pricing
   plan_count: 7
@@ -537,7 +700,7 @@ plans:
 - name: Inngest Price Estimates
   plan_count: 0
   slug: inngest-price-estimates
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 8
   name: Inngest Rate Limits
@@ -566,24 +729,41 @@ rules:
     warn: 0
   slug: inngest-rules
 score:
-  band: strong
-  composite: 66.3
+  band: exemplar
+  composite: 69.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.67
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 36
     catalog_earned: 82.8
     catalog_earned_first_party: 12.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 87.2
     contract_governance: 23.5
-    contract_quality: 66.8
+    contract_quality: 73.0
     developer_ergonomics: 72.6
     discoverability: 73.2
-    operational_transparency: 60.5
-  previous_composite: 65.6
+    operational_transparency: 59.5
+  previous_composite: 69.7
   provenance:
     agentic_access: derived
     contracts:
@@ -597,8 +777,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -624,7 +804,7 @@ security:
 slug: inngest
 tags:
 - AI Agents
-- AgentKit
+- Agent Kit
 - Background Jobs
 - Connect
 - Cron Jobs

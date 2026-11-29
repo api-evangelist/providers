@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 3
   human_in_the_loop: 0
-  name: Agentql Agentic Access
-  operation_count: 3
+  name: AgentQL Agentic Access
+  operation_count: 11
   slug: agentql-agentic-access
-  summary_line: 3 operations · 1 acting
+  summary_line: 11 operations · 3 acting
 api_count: 1
 apis:
 - description: Create and manage remote Chrome browser sessions with Chrome DevTools Protocol (CDP) access for authenticated web automation, stealth browsing, and complex multi-step interactions.
@@ -193,10 +197,10 @@ created: '2025-08-19'
 description: AgentQL connects LLMs and AI agents to the entire web through a specialized query language, REST API, and Python/JavaScript SDKs. It enables web scraping, data extraction, and browser automation using natural language queries that are self-healing — adapting automatically to page layout changes. AgentQL supports structured data extraction from web pages, PDF documents, and images, and integrates with LangChain, LlamaIndex, MCP, Zapier, and Google ADK.
 examples:
 - key_count: 3
-  name: Agentql Create Session Response Example
+  name: AgentQL Create Session Response Example
   slug: agentql-create-session-response-example
 - key_count: 3
-  name: Agentql Query Data Request Example
+  name: AgentQL Query Data Request Example
   slug: agentql-query-data-request-example
 features:
 - description: A specialized query language that uses natural language to locate and extract web elements without requiring XPath, CSS selectors, or regex.
@@ -214,13 +218,13 @@ features:
 - description: Chrome extension for real-time query testing and optimization during development.
   name: Browser Debugger Extension
 finops:
-- has_sources: false
-  method: generated
-  name: Agentql Finops
-  primary_unit: request
-  service_category: API
+- has_sources: true
+  method: derived
+  name: AgentQL Finops
+  primary_unit: subscription
+  service_category: ''
   slug: agentql-finops
-  template: true
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/agentql.png
 json_schemas:
 - name: CreateSessionRequest
@@ -245,25 +249,25 @@ json_schemas:
   property_count: 2
   slug: agentql-response-metadata
 json_structures:
-- name: Agentql Create Session Request Structure
+- name: AgentQL Create Session Request Structure
   property_count: 4
   slug: agentql-create-session-request-structure
-- name: Agentql Create Session Response Structure
+- name: AgentQL Create Session Response Structure
   property_count: 3
   slug: agentql-create-session-response-structure
-- name: Agentql Query Data Request Structure
+- name: AgentQL Query Data Request Structure
   property_count: 5
   slug: agentql-query-data-request-structure
-- name: Agentql Query Data Response Structure
+- name: AgentQL Query Data Response Structure
   property_count: 2
   slug: agentql-query-data-response-structure
-- name: Agentql Query Document Request Structure
+- name: AgentQL Query Document Request Structure
   property_count: 3
   slug: agentql-query-document-request-structure
-- name: Agentql Query Params Structure
+- name: AgentQL Query Params Structure
   property_count: 5
   slug: agentql-query-params-structure
-- name: Agentql Response Metadata Structure
+- name: AgentQL Response Metadata Structure
   property_count: 2
   slug: agentql-response-metadata-structure
 jsonld:
@@ -280,7 +284,7 @@ modified: '2026-05-19'
 name: AgentQL
 nav: Providers
 network: true
-overview: 'AgentQL publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Query Data API, Query Document API, Remote Browser API, and 4 more. Tagged areas include Agents, Artificial Intelligence, Web Scraping, Data Extraction, and Browser Automation.
+overview: 'AgentQL publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Query Data API, Query Document API, Remote Browser API, and 4 more. Tagged areas include Agents, Artificial Intelligence, Web Scraping, Data Extraction, and Browser Automation.
 
 
   The AgentQL catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -288,13 +292,13 @@ overview: 'AgentQL publishes 7 API contracts indexed on the [APIs.io](https://ap
 
   AgentQL''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, support, and 13 more developer resources.'
 plans:
-- name: Agentql Plans Pricing
+- name: AgentQL Plans Pricing
   plan_count: 4
   slug: agentql-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 5
-  name: Agentql Rate Limits
+  name: AgentQL Rate Limits
   slug: agentql-rate-limits
 rules:
 - authorship: generated
@@ -310,22 +314,39 @@ rules:
   slug: agentql-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.83
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 66.3
+    artifact_dirs: 25
+    catalog_earned: 69.3
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.8
+    catalog_gap: 45.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 1.3
   facets:
-    access_clarity: 42.1
+    access_clarity: 40.4
     contract_governance: 9.8
-    contract_quality: 47.3
+    contract_quality: 53.1
     developer_ergonomics: 53.6
     discoverability: 65.0
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   previous_composite: 38.5
   provenance:
     agentic_access: derived
@@ -339,9 +360,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -349,11 +370,11 @@ score:
 screenshot: https://apis.io/screenshots/agentql/agentql-2026-06-20T170057.png
 security:
 - kind: authentication
-  name: Agentql Authentication
+  name: AgentQL Authentication
   slug: agentql-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Agentql Domain Security
+  name: AgentQL Domain Security
   slug: agentql-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: agentql

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 6.9
-  scored_at: '2026-11-06'
+  score: 9.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -109,10 +113,21 @@ name: savantcat-cn
 nav: Providers
 network: true
 overview: savantcat-cn is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Knowledge Base, Small Business, and Enterprise.
-random_paper: 19
+random_paper: 23
 score:
   band: minimal
-  composite: 5.4
+  composite: 5.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 15.1
+      score: 10.9
+      weight: 0.15
+    base: 5.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.28
   coverage:
     artifact_dirs: 10
     catalog_earned: 20.0
@@ -127,14 +142,14 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 46.7
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 5.4
+  previous_composite: 5.3
   provenance:
     mcp: first-party
   regulatory:
@@ -143,8 +158,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -153,11 +168,11 @@ score:
 screenshot: https://apis.io/screenshots/savantcat-cn/savantcat-cn-2026-11-03T142741.png
 security:
 - kind: domain-security
-  name: Savantcat Cn Domain Security
+  name: savantcat-cn Domain Security
   slug: savantcat-cn-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Savantcat Cn Vulnerability Disclosure
+  name: savantcat-cn Vulnerability Disclosure
   slug: savantcat-cn-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: savantcat-cn

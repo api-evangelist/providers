@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Spiber website at spiber.xsrv.jp/api: the route index of the site''s content management system, catalogued as one site surface rather than as separate API'
@@ -146,6 +150,11 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/spiber-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/spiber/privacy/spiber-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spiber-privacy-policy.yml
 coverage:
   checked: '2026-08-29'
   detail: Spiber manufactures Brewed Protein fiber, resin and film by precision fermentation and sells it to apparel and automotive brands under supply agreements, so it publishes no developer program at all; the only machine-readable HTTP surface on any Spiber host is the unadvertised read-only WordPress REST backend that renders spiber.inc, which serves every response with X-Robots-Tag noindex and has no reference documentation.
@@ -173,7 +182,7 @@ network: true
 overview: 'Spiber is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Materials Science, Synthetic Biology, and Manufacturing.
 
 
-  Spiber''s developer surface includes engineering blog, authentication, and 20 more developer resources.'
+  Spiber''s developer surface includes engineering blog, authentication, and 21 more developer resources.'
 plans:
 - name: Spiber Plans Pricing
   plan_count: 0
@@ -185,22 +194,33 @@ rate_limits:
   slug: spiber-rate-limits
 score:
   band: emerging
-  composite: 15.7
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 16.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.5
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 23.8
     discoverability: 64.3
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -208,7 +228,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 16.6
+  previous_composite: 16.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -217,9 +237,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

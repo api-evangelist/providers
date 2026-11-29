@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
-  human_in_the_loop: 5
+  human_in_the_loop: 0
   name: Go1 Agentic Access
   operation_count: 20
   slug: go1-agentic-access
-  summary_line: 20 operations · 10 acting · 5 human-in-the-loop
+  summary_line: 20 operations · 10 acting
 api_count: 1
 apis:
 - baseURL: https://gateway.go1.com
@@ -270,6 +274,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.go1.com/terms/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/go1/terms/go1-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/go1-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/go1/privacy/go1-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/go1-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/go1/compliance/go1-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/go1-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/go1/eligibility/go1-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/go1-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/go1/ai-preferences/go1-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/go1-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/go1/data-license/go1-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/go1-data-license.yml
 created: '2026-07-17'
 description: Go1 is an AI-powered corporate learning and development (L&D) platform that consolidates employee training into a single subscription. Its content library aggregates courses from 250+ providers across 40+ languages, layered with curation, skill-based learning paths, reporting and the Morgan by Go1 learning agent, and connects to existing HR and business systems through 75+ integrations. The Go1 developer platform exposes a date-versioned REST API (gateway.go1.com, Api-Version header) for discovering learning objects, managing enrollments, provisioning customer portals and subscribing to events via webhooks, secured with OAuth 2.0, plus JavaScript/React embedding SDKs and a webhook-verifier library. Go1 is backed by SoftBank Vision Fund and Y Combinator.
 finops:
@@ -286,18 +320,18 @@ modified: '2026-07-19'
 name: Go1
 nav: Providers
 network: true
-overview: 'Go1 publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Enrollments API, Learning objects API, Portals API, and 1 more. Tagged areas include Company, EdTech, Learning, E-Learning, and Corporate Training.
+overview: 'Go1 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Enrollments API, Learning objects API, Portals API, and 1 more. Tagged areas include Company, EdTech, Learning, E-Learning, and Corporate Training.
 
 
   The Go1 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Go1''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, support, engineering blog, and 30 more developer resources.'
+  Go1''s developer surface includes authentication, CLI, documentation, API reference, getting-started guide, support, engineering blog, and 36 more developer resources.'
 plans:
 - name: Go1 Plans Pricing
   plan_count: 3
   slug: go1-plans-pricing
-random_paper: 23
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -318,9 +352,26 @@ scopes:
   summary_line: 8 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 65.2
+  composite: 64.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 18.4
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 60.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.9
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -328,13 +379,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 62.3
+    contract_quality: 62.4
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 65.2
+    operational_transparency: 26.2
+  previous_composite: 64.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -350,9 +401,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

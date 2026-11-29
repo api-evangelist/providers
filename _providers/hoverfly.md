@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.6
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
@@ -198,6 +202,16 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/SpectoLabs/hoverfly
+- group: commercial
+  href: https://artifacts.apis.io/hoverfly/terms/hoverfly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hoverfly-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/hoverfly/data-license/hoverfly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hoverfly-data-license.yml
 created: '2026-03-25'
 description: Hoverfly is an open source API simulation tool for creating realistic mock services and capturing-replaying HTTP traffic for testing.
 finops:
@@ -214,18 +228,18 @@ modified: '2026-10-06'
 name: Hoverfly
 nav: Providers
 network: true
-overview: 'Hoverfly publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cache API, Diff API, and 8 more. Tagged areas include Mocking and Testing.
+overview: 'Hoverfly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Cache API, Diff API, and 8 more. Tagged areas include Mocking and Testing.
 
 
   The Hoverfly catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hoverfly''s developer surface includes engineering blog, documentation, and 13 more developer resources.'
+  Hoverfly''s developer surface includes engineering blog, documentation, and 15 more developer resources.'
 plans:
 - name: Hoverfly Plans Pricing
   plan_count: 3
   slug: hoverfly-plans-pricing
-random_paper: 15
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Hoverfly Rate Limits
@@ -245,9 +259,31 @@ rules:
   slug: hoverfly-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: base
+      contribution: 2.36
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 26.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.97
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 32.5
     catalog_earned_first_party: 0.0
     catalog_gap: 82.5
@@ -255,16 +291,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 38.7
+    contract_quality: 44.1
     developer_ergonomics: 19.0
     discoverability: 39.3
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 27.1
+  previous_composite: 28.0
   provenance:
     agentic_access: derived
     contracts:
@@ -277,9 +313,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

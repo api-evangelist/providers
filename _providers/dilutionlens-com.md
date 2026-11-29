@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 35.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Dilutionlens Com Agentic Access
+  name: DilutionLens Agentic Access
   operation_count: 10
   slug: dilutionlens-com-agentic-access
   summary_line: 10 operations
@@ -65,7 +69,7 @@ apis:
   description: The Screen API from DilutionLens — 1 operation(s) for screen.
   name: DilutionLens Screen API
   slug: dilutionlens-com-screen-api
-artifact_total: 12
+artifact_total: 13
 common:
 - group: agent
   href: https://artifacts.apis.io/dilutionlens-com/agentic-access/dilutionlens-com-agentic-access.yml
@@ -196,8 +200,41 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@DilutionLens
+- group: commercial
+  href: https://artifacts.apis.io/dilutionlens-com/terms/dilutionlens-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dilutionlens-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dilutionlens-com/privacy/dilutionlens-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dilutionlens-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dilutionlens-com/eligibility/dilutionlens-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dilutionlens-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dilutionlens-com/ai-preferences/dilutionlens-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dilutionlens-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dilutionlens-com/data-license/dilutionlens-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dilutionlens-com-data-license.yml
 created: '2026-11-05'
 description: DilutionLens is an ASX dilution-intelligence service operated by Assemblance Technologies LLC (Delaware, USA). It reads public ASX filings (Appendix 2A/3B/3G/3H, quarterly 4C/5B cash reports, Appendix 3Y dealing notices, raise announcements) and tracks share counts, capital raises, option and rights overhang, cash runway and a methodology-published dilution risk level for every ASX-listed company, rebuilt every trading day. Data is available on free company pages, through a per-ticker REST API (openapi.json) and a remote MCP server at https://dilutionlens.com/mcp, with paid depth on monthly or annual plans.
+finops:
+- has_sources: true
+  method: derived
+  name: DilutionLens Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: dilutionlens-com-finops
+  template: false
 image: https://dilutionlens.com/opengraph-image.png
 layout: provider
 mcp_servers:
@@ -208,21 +245,21 @@ modified: '2026-11-05'
 name: DilutionLens
 nav: Providers
 network: true
-overview: 'DilutionLens publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Company API, Screen API, and 1 more. Tagged areas include Company, Financial Data, Capital Markets, ASX, and Equity Dilution.
+overview: 'DilutionLens publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Company API, Screen API, and 1 more. Tagged areas include Company, Financial Data, Capital Markets, ASX, and Equity Dilution.
 
 
   The DilutionLens catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DilutionLens'' developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, YouTube channel, and 22 more developer resources.'
+  DilutionLens'' developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, YouTube channel, and 27 more developer resources.'
 plans:
-- name: Dilutionlens Com Plans Pricing
+- name: DilutionLens Plans Pricing
   plan_count: 4
   slug: dilutionlens-com-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 3
-  name: Dilutionlens Com Rate Limits
+  name: DilutionLens Rate Limits
   slug: dilutionlens-com-rate-limits
 rules:
 - authorship: generated
@@ -239,21 +276,40 @@ rules:
   slug: dilutionlens-com-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 53.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.6
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 65.5
+    artifact_dirs: 34
+    catalog_earned: 68.5
     catalog_earned_first_party: 24.0
-    catalog_gap: 49.5
+    catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 49.0
+    contract_quality: 55.3
     developer_ergonomics: 47.0
-    discoverability: 65.0
-    operational_transparency: 31.6
+    discoverability: 75.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -269,20 +325,21 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Dilutionlens Com Authentication
+  name: DilutionLens Authentication
   slug: dilutionlens-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Dilutionlens Com Domain Security
+  name: DilutionLens Domain Security
   slug: dilutionlens-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

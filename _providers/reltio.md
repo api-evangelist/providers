@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Tenant-scoped REST API for the Reltio Context Intelligence Platform: entities, relations, interactions, reference data, load/export, data integration, workflow, hierarchy, statistics, and validation. '
@@ -181,6 +185,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/reltio/terms/reltio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reltio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reltio/privacy/reltio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reltio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reltio/compliance/reltio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/reltio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/reltio/eligibility/reltio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reltio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/reltio/ai-preferences/reltio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/reltio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/reltio/data-license/reltio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/reltio-data-license.yml
 created: '2026-07-17'
 description: Reltio is a cloud-native, AI-native master data management (MDM) and Context Intelligence Platform that unifies, cleanses, harmonizes, governs, and activates enterprise data from many sources in real time. It delivers trusted "golden records" via multidomain MDM, LLM-driven entity resolution, data quality, and data integration (1,000+ connectors), and exposes that governed data to AI agents through AgentFlow and a Model Context Protocol (MCP) server. Founded in 2011 and headquartered in Redwood Shores, CA, Reltio became part of SAP SE in May 2026 and is being integrated into SAP Business Data Cloud while remaining available standalone.
 image: https://avatars.githubusercontent.com/u/3045483?v=4
@@ -196,13 +230,24 @@ network: true
 overview: 'Reltio is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Analytics, Master Data Management, MDM, and Entity Resolution.
 
 
-  Reltio''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 23 more developer resources.'
-random_paper: 7
+  Reltio''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 29 more developer resources.'
+random_paper: 5
 score:
-  band: thin
-  composite: 38.5
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 38.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.49
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -210,13 +255,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 38.5
+    operational_transparency: 26.2
+  previous_composite: 39.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -230,9 +275,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: At Bay Agentic Access
+  name: At-Bay Agentic Access
   operation_count: 12
   slug: at-bay-agentic-access
   summary_line: 12 operations · 7 acting
@@ -234,18 +238,18 @@ created: '2026-05-25'
 description: At-Bay is an InsurSec company that combines cyber insurance with proactive security monitoring for businesses. Headquartered in New York with offices in San Francisco and Tel Aviv, At-Bay underwrites Surplus Cyber, Surplus Tech E&O, and Surplus Miscellaneous Professional Liability (MPL) coverage and bundles them with the At-Bay Stance security platform (advisory, fraud defense, incident response) and 24/7 Managed Detection and Response (MDR) across endpoint, email (MXDR), and multi-vector surfaces. At-Bay distributes through a network of independent brokers and partners and exposes a production-grade REST Partner API (v2) that lets brokerage platforms, digital distributors, and agency management systems quote, customize, bind, renew, retrieve documents, and receive webhook callbacks for the full policy lifecycle. Demo environment at api-demo.at-bay.com lets partners integrate without going through Broker of Record clearance.
 examples:
 - key_count: 2
-  name: At Bay Create Quote Example
+  name: At-Bay Create Quote Example
   slug: at-bay-create-quote-example
 - key_count: 2
-  name: At Bay Get Quote Example
+  name: At-Bay Get Quote Example
   slug: at-bay-get-quote-example
 - key_count: 2
-  name: At Bay Register Webhook Example
+  name: At-Bay Register Webhook Example
   slug: at-bay-register-webhook-example
 finops:
 - has_sources: true
   method: generated
-  name: At Bay Finops
+  name: At-Bay Finops
   primary_unit: ''
   service_category: ''
   slug: at-bay-finops
@@ -259,7 +263,7 @@ json_schemas:
   property_count: 10
   slug: at-bay-quote
 json_structures:
-- name: At Bay Quote Structure
+- name: At-Bay Quote Structure
   property_count: 0
   slug: at-bay-quote-structure
 jsonld:
@@ -272,7 +276,7 @@ modified: '2026-10-06'
 name: At-Bay
 nav: Providers
 network: true
-overview: 'At-Bay publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Health API, Policies API, and 2 more. Tagged areas include Insurance, Cyber Insurance, InsurSec, Insurtech, and Tech E&O.
+overview: 'At-Bay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Documents API, Health API, Policies API, and 2 more. Tagged areas include Insurance, Cyber Insurance, Insur Sec, Insurtech, and Tech E&O.
 
 
   The At-Bay catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -280,13 +284,13 @@ overview: 'At-Bay publishes 5 API contracts indexed on the [APIs.io](https://api
 
   At-Bay''s developer surface includes engineering blog, authentication, documentation, GitHub presence, and 28 more developer resources.'
 plans:
-- name: At Bay Plans Pricing
+- name: At-Bay Plans Pricing
   plan_count: 4
   slug: at-bay-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: At Bay Rate Limits
+  name: At-Bay Rate Limits
   slug: at-bay-rate-limits
 rules:
 - authorship: generated
@@ -314,7 +318,24 @@ rules:
   slug: at-bay-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 16.6
+      score: 9.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.98
   coverage:
     artifact_dirs: 21
     catalog_earned: 66.0
@@ -322,14 +343,14 @@ score:
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 60.7
+    contract_quality: 66.2
     developer_ergonomics: 40.5
-    discoverability: 67.0
-    operational_transparency: 5.3
+    discoverability: 67.9
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -337,7 +358,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.0
+  previous_composite: 37.0
   provenance:
     agentic_access: derived
     contracts:
@@ -350,9 +371,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 14.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -360,18 +381,18 @@ score:
 screenshot: https://apis.io/screenshots/at-bay/at-bay-2026-06-20T172516.png
 security:
 - kind: authentication
-  name: At Bay Authentication
+  name: At-Bay Authentication
   slug: at-bay-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: At Bay Domain Security
+  name: At-Bay Domain Security
   slug: at-bay-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: at-bay
 tags:
 - Insurance
 - Cyber Insurance
-- InsurSec
+- Insur Sec
 - Insurtech
 - Tech E&O
 - Professional Liability

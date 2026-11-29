@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.9
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Cakewalk Open API is a REST API for building custom access-governance workflows and integrations. It exposes users, user groups, work apps, accesses, permission levels, requests, tasks, policies, '
@@ -183,6 +187,11 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@getcakewalk
+- group: other
+  href: https://artifacts.apis.io/cakewalk/privacy/cakewalk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cakewalk-privacy-policy.yml
 created: '2026-07-17'
 description: 'Cakewalk is the agentic access management platform for fast-moving companies, combining a granular identity governance and administration (IGA) platform with AI-driven workflows. Cakewalk governs access for both human identities and AI agents: its MCP Gateway routes every AI agent tool call through a runtime policy engine with credential mediation, least-privilege enforcement, and a complete audit trail, while its human access management handles joiner-mover-leaver lifecycle, access requests, access reviews, and auto-provisioning via its Agent Cake provisioning agent. The Cakewalk Open API and hosted MCP server let developers manage users, groups, work apps, accesses, requests, and tasks programmatically. Founded in 2022 and backed by Seedcamp, Fly Ventures, and Possible Ventures.'
 image: https://www.getcakewalk.io/favicon-v2.png
@@ -201,8 +210,8 @@ overview: 'Cakewalk is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Cakewalk catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Cakewalk''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, signup flow, YouTube channel, and 22 more developer resources.'
-random_paper: 19
+  Cakewalk''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, signup flow, YouTube channel, and 23 more developer resources.'
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Cakewalk Rate Limits
@@ -214,9 +223,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.5
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 37.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.87
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -224,13 +244,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 35.1
     discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 41.5
+    operational_transparency: 31.0
+  previous_composite: 39.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -244,9 +264,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 13.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -103,6 +107,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aptiv-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/aptiv/terms/aptiv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aptiv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aptiv/privacy/aptiv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aptiv-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/aptiv/data-license/aptiv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aptiv-data-license.yml
 coverage:
   checked: '2026-09-18'
   detail: 'Aptiv is a Tier-1 automotive/aerospace supplier with no developer program: the api.aptiv.com and developer.aptiv.com hosts the prior record carried have no DNS record at all, the 2,020-URL www.aptiv.com sitemap contains no developer, docs or API page, the GitHub org has zero public repositories, and the LINC, ADAS-software and Connect Qualifier pages only describe "open APIs" inside OEM-contracted platforms behind contact and demo forms.'
@@ -140,21 +159,32 @@ network: true
 overview: 'Aptiv is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Automotive, Electrical Systems, Technology, Aerospace and Defense, and Advanced Driver-Assistance Systems.
 
 
-  Aptiv''s developer surface includes engineering blog, support, and 12 more developer resources.'
+  Aptiv''s developer surface includes engineering blog, support, and 15 more developer resources.'
 plans:
 - name: Aptiv Plans Pricing
   plan_count: 0
   slug: aptiv-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Aptiv Rate Limits
   slug: aptiv-rate-limits
 score:
   band: emerging
-  composite: 11.6
+  composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 12.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.37
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -162,12 +192,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
-    operational_transparency: 2.6
+    discoverability: 50.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -176,15 +206,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 11.6
+  previous_composite: 12.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

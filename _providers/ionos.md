@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 13.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Cloud API for managing IONOS resources
@@ -188,6 +192,21 @@ common:
   title: ''
   type: Website
   url: https://www.ionos.com
+- group: commercial
+  href: https://artifacts.apis.io/ionos/terms/ionos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ionos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ionos/privacy/ionos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ionos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ionos/eligibility/ionos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ionos-eligibility.yml
 coverage:
   checked: '2026-10-13'
   detail: The IONOS Cloud API documentation provides only HTML pages without a downloadable OpenAPI or other machine‑readable contract.
@@ -209,27 +228,38 @@ network: true
 overview: 'IONOS is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud, Hosting, Domains, and Artificial Intelligence.
 
 
-  IONOS''s developer surface includes pricing, changelog, authentication, support, API reference, getting-started guide, documentation, and 24 more developer resources.'
-random_paper: 0
+  IONOS''s developer surface includes pricing, changelog, authentication, support, API reference, getting-started guide, documentation, and 27 more developer resources.'
+random_paper: 6
 score:
-  band: emerging
-  composite: 20.6
+  band: thin
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 29.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.18
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 35.7
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 29.5
+    developer_ergonomics: 52.4
+    discoverability: 78.6
+    operational_transparency: 23.8
+  previous_composite: 31.2
   provenance:
     conformance: derived
   regulatory:
@@ -237,10 +267,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -248,15 +278,15 @@ score:
 screenshot: https://apis.io/screenshots/ionos/ionos-2026-11-03T134023.png
 security:
 - kind: authentication
-  name: Ionos Authentication
+  name: IONOS Authentication
   slug: ionos-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Ionos Domain Security
+  name: IONOS Domain Security
   slug: ionos-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ionos Vulnerability Disclosure
+  name: IONOS Vulnerability Disclosure
   slug: ionos-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ionos

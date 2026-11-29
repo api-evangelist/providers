@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API endpoint discovered but no documentation or machine-readable spec found.
@@ -77,7 +81,18 @@ overview: RavenGate is listed with 1 API on the [APIs.io](https://apis.io/) netw
 random_paper: 22
 score:
   band: minimal
-  composite: 3.1
+  composite: 2.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 4.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.2
   coverage:
     artifact_dirs: 7
     catalog_earned: 25.0
@@ -93,7 +108,7 @@ score:
     developer_ergonomics: 0.0
     discoverability: 44.6
     operational_transparency: 0.0
-  previous_composite: 3.1
+  previous_composite: 2.2
   provenance:
     mcp: derived
   regulatory:
@@ -101,9 +116,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -111,7 +126,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Ravenlabs Domain Security
+  name: RavenGate Domain Security
   slug: ravenlabs-domain-security
   summary_line: TLSv1.3
 slug: ravenlabs

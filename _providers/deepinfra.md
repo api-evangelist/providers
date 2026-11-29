@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
-  human_in_the_loop: 0
-  name: Deepinfra Agentic Access
-  operation_count: 9
+- acting_count: 81
+  human_in_the_loop: 3
+  name: DeepInfra Agentic Access
+  operation_count: 153
   slug: deepinfra-agentic-access
-  summary_line: 9 operations · 7 acting
-api_count: 2
+  summary_line: 153 operations · 81 acting · 3 human-in-the-loop
+api_count: 1
 apis:
 - description: OpenAI- and Anthropic-compatible inference API for 100+ open-source models. Surfaces include chat completions, anthropic messages, embeddings, reranking, audio (speech/transcriptions/translations), im
   name: DeepInfra Platform API
@@ -58,19 +62,9 @@ apis:
   slug: deepinfra-audio-api
 - baseURL: https://api.deepinfra.com/v1/openai
   baseurl_source: declared
-  description: The Completions API from DeepInfra — 1 operation(s) for completions.
-  name: DeepInfra Completions API
-  slug: deepinfra-completions-api
-- baseURL: https://api.deepinfra.com/v1/openai
-  baseurl_source: declared
   description: The Embeddings API from DeepInfra — 1 operation(s) for embeddings.
   name: DeepInfra Embeddings API
   slug: deepinfra-embeddings-api
-- baseURL: https://api.deepinfra.com/v1/openai
-  baseurl_source: declared
-  description: The Images API from DeepInfra — 1 operation(s) for images.
-  name: DeepInfra Images API
-  slug: deepinfra-images-api
 - baseURL: https://api.deepinfra.com/v1/openai
   baseurl_source: declared
   description: The Models API from DeepInfra — 2 operation(s) for models.
@@ -133,6 +127,7 @@ apis:
   slug: deepinfra-inference-api
 - baseURL: https://api.deepinfra.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Query inference logs, deployment logs, and usage metrics.
   name: DeepInfra Logs & Metrics API
   slug: deepinfra-logs-metrics-api
@@ -176,7 +171,7 @@ apis:
   description: The Videos API from DeepInfra — 6 operation(s) for videos.
   name: DeepInfra Videos API
   slug: deepinfra-videos-api
-artifact_total: 41
+artifact_total: 39
 collections:
 - collection_type: open
   name: DeepInfra Inference Audio API
@@ -259,12 +254,17 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.deepinfra.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/deepinfra/compliance/deepinfra-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/deepinfra-compliance.yml
 created: '2026-05-08'
 description: DeepInfra is a serverless inference platform for open-source models. Hosts 100+ LLMs (Llama, Qwen, DeepSeek, Mixtral) plus image (Flux, Stable Diffusion), video, audio (Whisper, TTS, Voxtral), embeddings/reranking, and vision/OCR models. Includes fine-tuning, dedicated GPU rentals, and private deployments. OpenAI- and Anthropic- compatible endpoints.
 finops:
 - has_sources: true
   method: generated
-  name: Deepinfra Finops
+  name: DeepInfra Finops
   primary_unit: ''
   service_category: AI
   slug: deepinfra-finops
@@ -275,21 +275,21 @@ modified: '2026-10-06'
 name: DeepInfra
 nav: Providers
 network: true
-overview: 'DeepInfra publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Completions API, Embeddings API, and 23 more. Tagged areas include Artificial Intelligence, LLM, Inference, Serverless, and Open Source.
+overview: 'DeepInfra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Audio API, Embeddings API, Models API, and 21 more. Tagged areas include Artificial Intelligence, LLM, Inference, Serverless, and Open Source.
 
 
   The DeepInfra catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DeepInfra''s developer surface includes engineering blog, authentication, documentation, and 10 more developer resources.'
+  DeepInfra''s developer surface includes engineering blog, authentication, documentation, and 11 more developer resources.'
 plans:
-- name: Deepinfra Plans Pricing
+- name: DeepInfra Plans Pricing
   plan_count: 1
   slug: deepinfra-plans-pricing
 random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Deepinfra Rate Limits
+  name: DeepInfra Rate Limits
   slug: deepinfra-rate-limits
 rules:
 - authorship: generated
@@ -306,38 +306,61 @@ rules:
   slug: deepinfra-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 17.9
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.29
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 46.9
+    contract_quality: 50.0
     developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 32.7
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 32
+      total: 30
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -345,15 +368,15 @@ score:
 screenshot: https://apis.io/screenshots/deepinfra/deepinfra-2026-06-20T175818.png
 security:
 - kind: authentication
-  name: Deepinfra Authentication
+  name: DeepInfra Authentication
   slug: deepinfra-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Deepinfra Domain Security
+  name: DeepInfra Domain Security
   slug: deepinfra-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Deepinfra Trust Center
+  name: DeepInfra Trust Center
   slug: deepinfra-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: deepinfra

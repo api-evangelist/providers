@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.franklintempleton.com/v1
@@ -157,6 +161,16 @@ common:
   title: ''
   type: Blog
   url: https://www.franklintempleton.com/insights/investment-themes
+- group: other
+  href: https://artifacts.apis.io/franklin-resources/privacy/franklin-resources-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/franklin-resources-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/franklin-resources/eligibility/franklin-resources-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/franklin-resources-eligibility.yml
 created: '2026-03-21'
 description: Franklin Resources, doing business as Franklin Templeton, is a global investment management organization offering investment management and related services to retail, institutional, and high net worth clients. It ran a public developer program — the "Detailed Product APIs", seven read-only fund reference, NAV, distribution and AUM operations at api.franklintempleton.com/v1, fronted by a portal at developer.franklintempleton.com — and retired it without a published deprecation notice. Both hosts now have no DNS record; the Swagger 2.0 contract is still served publicly from Franklin Templeton's own SwaggerHub organization, and the company publishes a first-party llms.txt on its main site.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/franklin-resources.png
@@ -165,13 +179,13 @@ modified: '2026-09-10'
 name: Franklin Resources
 nav: Providers
 network: true
-overview: 'Franklin Resources publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Detailed Product APIs API. Tagged areas include Fortune 500, Investment Management, Asset Management, Financial Services, and Mutual Funds.
+overview: 'Franklin Resources publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Detailed Product APIs API. Tagged areas include Fortune 500, Investment Management, Asset Management, Financial Services, and Mutual Funds.
 
 
   The Franklin Resources catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Franklin Resources'' developer surface includes authentication, support, engineering blog, and 21 more developer resources.'
+  Franklin Resources'' developer surface includes authentication, support, engineering blog, and 23 more developer resources.'
 plans:
 - name: Franklin Resources Plans Pricing
   plan_count: 0
@@ -212,9 +226,20 @@ rules:
   slug: franklin-resources-rules
 score:
   band: thin
-  composite: 29.0
+  composite: 29.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 29.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.53
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -222,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 41.0
+    contract_quality: 44.7
     developer_ergonomics: 19.0
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 29.0
+  previous_composite: 29.5
   provenance:
     conformance: derived
     contracts:
@@ -242,9 +267,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

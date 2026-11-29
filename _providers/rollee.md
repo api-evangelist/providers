@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 36.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -59,18 +63,18 @@ apis:
   description: The Accounts API from Rollee — 5 operation(s) for accounts.
   name: Rollee Accounts API
   slug: rollee-accounts-api
-- baseURL: https://api.getrollee.com/api/v0.5
-  baseurl_source: declared
+- baseURL: https://api.getrollee.com/api/company/v0.5
+  baseurl_source: contract
   description: The Authentication API from Rollee — 1 operation(s) for authentication.
   name: Rollee Authentication API
   slug: rollee-authentication-api
-- baseURL: https://api.getrollee.com/api/v0.5
-  baseurl_source: declared
+- baseURL: https://api.getrollee.com/api/company/v0.5
+  baseurl_source: contract
   description: The Companies API from Rollee — 3 operation(s) for companies.
   name: Rollee Companies API
   slug: rollee-companies-api
-- baseURL: https://api.getrollee.com/api/v0.5
-  baseurl_source: declared
+- baseURL: https://api.getrollee.com/api/company/v0.5
+  baseurl_source: contract
   description: The Company accounts API from Rollee — 3 operation(s) for company accounts.
   name: Rollee Company accounts API
   slug: rollee-company-accounts-api
@@ -84,8 +88,8 @@ apis:
   description: The Data sources API from Rollee — 1 operation(s) for data sources.
   name: Rollee Data sources API
   slug: rollee-data-sources-api
-- baseURL: https://api.getrollee.com/api/v0.5
-  baseurl_source: declared
+- baseURL: https://api.getrollee.com/api/company/v0.5
+  baseurl_source: contract
   description: The Employer endpoints API from Rollee — 2 operation(s) for employer endpoints.
   name: Rollee Employer endpoints API
   slug: rollee-employer-endpoints-api
@@ -94,27 +98,27 @@ apis:
   description: The Endpoints API from Rollee — 16 operation(s) for endpoints.
   name: Rollee Endpoints API
   slug: rollee-endpoints-api
-- baseURL: https://api.getrollee.com/api/v0.5
-  baseurl_source: declared
+- baseURL: https://api.getrollee.com/api/company/v0.5
+  baseurl_source: contract
   description: The Fleet endpoints API from Rollee — 10 operation(s) for fleet endpoints.
   name: Rollee Fleet endpoints API
   slug: rollee-fleet-endpoints-api
-- baseURL: https://api.getrollee.com/api/v0.5
-  baseurl_source: declared
+- baseURL: https://api.getrollee.com/api/company/v0.5
+  baseurl_source: contract
   description: The Sessions API from Rollee — 1 operation(s) for sessions.
   name: Rollee Sessions API
   slug: rollee-sessions-api
-- baseURL: https://api.getrollee.com/api/v0.5
-  baseurl_source: declared
+- baseURL: https://api.getrollee.com/api/company/v0.5
+  baseurl_source: contract
   description: The Users API from Rollee — 4 operation(s) for users.
   name: Rollee Users API
   slug: rollee-users-api
-- baseURL: https://api.getrollee.com/api/v0.5
-  baseurl_source: declared
+- baseURL: https://api.getrollee.com/api/company/v0.5
+  baseurl_source: contract
   description: The Webhooks API from Rollee — 11 operation(s) for webhooks.
   name: Rollee Webhooks API
   slug: rollee-webhooks-api
-artifact_total: 36
+artifact_total: 48
 asyncapis:
 - description: ''
   name: Rollee Webhooks
@@ -300,6 +304,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/rollee/terms/rollee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rollee-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rollee/privacy/rollee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rollee-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rollee/compliance/rollee-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rollee-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/rollee/eligibility/rollee-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rollee-eligibility.yml
 created: '2026-07-17'
 description: Rollee is an Open Finance / employment-data platform that lets fintechs, lenders, and HR platforms verify the income, employment, and work history of both salaried and self-employed workers in real time. Through a single API and the embeddable Rollee Connect flow, Rollee aggregates data from 70+ sources — gig-economy platforms (Uber, Bolt, Deliveroo, Just Eat, Stuart, and more), government tax portals, payroll systems, and digital wallets — and normalizes it into a common "Rollee Standard" schema covering income, transactions, employment, activity, assets, banking info, documents, and vehicles. It powers consumer lending, vehicle financing, tenant and income verification, earned-wage access, and recruitment / work-history checks. The platform is ISO 27001 certified and GDPR-compliant, and is backed by Seedcamp and Speedinvest.
 image: https://www.getrollee.com/favicon.ico
@@ -319,15 +343,51 @@ json_schemas:
 - name: models.Account
   property_count: 9
   slug: rollee-models-account
+- name: models.CompanyAccountsAbsences
+  property_count: 2
+  slug: rollee-models-company-accounts-absences
+- name: models.CompanyAccountsBanking
+  property_count: 2
+  slug: rollee-models-company-accounts-banking
+- name: models.CompanyAccountsDocuments
+  property_count: 2
+  slug: rollee-models-company-accounts-documents
+- name: models.CompanyAccountsEmployees
+  property_count: 2
+  slug: rollee-models-company-accounts-employees
+- name: models.CompanyAccountsEmployment
+  property_count: 2
+  slug: rollee-models-company-accounts-employment
+- name: models.CompanyAccountsPerformance
+  property_count: 2
+  slug: rollee-models-company-accounts-performance
+- name: models.CompanyAccountsProfiles
+  property_count: 2
+  slug: rollee-models-company-accounts-profiles
+- name: models.CompanyAccountsVehicles
+  property_count: 2
+  slug: rollee-models-company-accounts-vehicles
+- name: models.CompanySessionResponse
+  property_count: 3
+  slug: rollee-models-company-session-response
 - name: models.PerformanceIndices
   property_count: 22
   slug: rollee-models-performance-indices
+- name: models.Token
+  property_count: 1
+  slug: rollee-models-token
 - name: std_models.DocumentClientOutput
   property_count: 10
   slug: rollee-std-models-document-client-output
 - name: v5.CompanySessionResponse
   property_count: 4
   slug: rollee-v5-company-session-response
+- name: v5.DataSettings
+  property_count: 3
+  slug: rollee-v5-data-settings
+- name: v5.DataSource
+  property_count: 5
+  slug: rollee-v5-data-source
 - name: v5.UpdateUserResponse
   property_count: 4
   slug: rollee-v5-update-user-response
@@ -351,13 +411,13 @@ modified: '2026-07-21'
 name: Rollee
 nav: Providers
 network: true
-overview: 'Rollee publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Authentication API, Companies API, and 11 more. Tagged areas include Company, Open Finance, Income Verification, Employment Verification, and Payroll Data.
+overview: 'Rollee publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accounts API, Authentication API, Companies API, and 11 more. Tagged areas include Company, Open Finance, Income Verification, Employment Verification, and Payroll Data.
 
 
   The Rollee catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Rollee''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 32 more developer resources.'
+  Rollee''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 36 more developer resources.'
 random_paper: 19
 rules:
 - authorship: generated
@@ -374,23 +434,46 @@ rules:
   slug: rollee-rules
 score:
   band: strong
-  composite: 59.8
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.7
+      facet: regulatory
+      mean: 18.8
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.68
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.2
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 35.6
-    contract_quality: 73.3
+    contract_quality: 73.6
     developer_ergonomics: 73.2
-    discoverability: 75.8
-    operational_transparency: 31.6
-  previous_composite: 55.6
+    discoverability: 76.7
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -410,9 +493,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

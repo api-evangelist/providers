@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/advantive-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/advantive/terms/advantive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/advantive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/advantive/privacy/advantive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/advantive-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/advantive/ai-preferences/advantive-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/advantive-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/advantive/data-license/advantive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/advantive-data-license.yml
 created: '2026-07-17'
 description: Advantive is an AI-enabled software company for specialty manufacturing and distribution operations, unifying ERP, MES, quality (SPC/SQC), PLM, WMS, and B2B commerce workflows into industry-specific systems. Built from a portfolio of brands including Advantzware, DDI System, Distribution One, InfinityQS (Enact and ProFicient), Kiwiplan, WinSPC, and VIA, Advantive serves more than 2,500 customers across eight countries in verticals such as food and beverage, packaging (corrugated, folding carton, plastics), automotive, aerospace and defense, electronics, and distribution of fasteners, bearings, HVAC, and janitorial supplies. The company is a private-equity-backed operations software provider; this API Evangelist profile tracks its public digital surface. No public developer API or OpenAPI has been found — integration is delivered through the products' own connectors and the Advantive support portal.
 image: https://www.advantive.com/wp-content/uploads/2026/06/advant1ve-logo-1.webp
@@ -76,13 +100,24 @@ network: true
 overview: 'Advantive is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Distribution, ERP, and MES.
 
 
-  Advantive''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 2
+  Advantive''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 0
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.11
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +125,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.3
+  previous_composite: 11.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

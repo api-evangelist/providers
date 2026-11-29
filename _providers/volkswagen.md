@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -55,16 +59,58 @@ apis:
   baseurl_source: declared
   description: Browse vehicle catalog — countries, brands, models, types, and options.
   name: Volkswagen Catalog API
+  phrasing_intents:
+  - id: listCountries
+    intent: List countries where vehicle configuration is supported
+    question: In which countries can I configure a Volkswagen car?
+  - id: listBrandsByCountry
+    intent: List brands available in a country
+    question: Which VW Group brands can I configure in the US?
+  - id: listModelsByBrand
+    intent: List a brand's vehicle models in a country
+    question: Which vehicle models does Volkswagen offer in a given country?
+  - id: listTypesByModel
+    intent: List trim levels and engine variants for a model
+    question: What trim levels and engine variants exist for a model?
+  - id: listOptionsByType
+    intent: List configurable options for a vehicle type
+    question: What colors, wheels and packages can I choose for a vehicle type?
+  phrasing_ops: 5
   slug: volkswagen-catalog-api
 - baseURL: https://productdata.volkswagenag.com/v3
   baseurl_source: declared
   description: Configure vehicles — check buildability, recover, and resolve configurations.
   name: Volkswagen Configuration API
+  phrasing_intents:
+  - id: checkBuildability
+    intent: Check whether a car configuration can be built
+    question: Are the options I selected compatible with each other?
+  - id: recoverConfiguration
+    intent: Fix an unbuildable car configuration
+    question: How do I turn an unbuildable configuration into a valid one?
+  - id: getConfigurationOptions
+    intent: List selectable options for a car configuration
+    question: Which options can I choose for this car type?
+  - id: resolveConfiguration
+    intent: Complete a partial car configuration
+    question: How do I get a fully specified car configuration from my partial choices?
+  phrasing_ops: 4
   slug: volkswagen-configuration-api
 - baseURL: https://productdata.volkswagenag.com/v3
   baseurl_source: declared
   description: Retrieve vehicle information — WLTP emissions, images, and order data.
   name: Volkswagen Information API
+  phrasing_intents:
+  - id: getWltpData
+    intent: Get WLTP fuel and CO2 emissions
+    question: What fuel consumption and CO2 emissions does a configured car have under WLTP?
+  - id: getConfigurationImages
+    intent: Get images of a configured car
+    question: Can I get renderings of a car with my chosen color and wheels?
+  - id: getOrderInformation
+    intent: Get price and specs for a configuration
+    question: What does a configured car cost and what's in the standard equipment list?
+  phrasing_ops: 3
   slug: volkswagen-information-api
 artifact_total: 23
 collections:
@@ -191,6 +237,21 @@ common:
   title: ''
   type: Blog
   url: https://www.volkswagen-newsroom.com/en/feeds/press-releases
+- group: commercial
+  href: https://artifacts.apis.io/volkswagen/terms/volkswagen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/volkswagen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/volkswagen/eligibility/volkswagen-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/volkswagen-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/volkswagen/data-license/volkswagen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/volkswagen-data-license.yml
 created: '2025-02-25'
 description: Volkswagen is a German automotive company and the parent of the VW Group, manufacturing vehicles under brands including Volkswagen, Audi, SEAT, Skoda, CUPRA, Porsche, Lamborghini, and Bentley. The OKAPI (Open Konfigurator API) provides programmatic access to VW AG product data for vehicle catalog browsing, interactive configuration, buildability validation, WLTP emissions data, configuration images, and order/pricing information across global markets.
 examples:
@@ -233,18 +294,18 @@ modified: '2026-09-16'
 name: Volkswagen
 nav: Providers
 network: true
-overview: 'Volkswagen publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Catalog API, Configuration API, and Information API. Tagged areas include Automobiles, Cars, Vehicles, Automotive, and Vehicle Configuration.
+overview: 'Volkswagen publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Catalog API, Configuration API, and Information API. Tagged areas include Automobiles, Cars, Vehicles, Automotive, and Vehicle Configuration.
 
 
   The Volkswagen catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Volkswagen''s developer surface includes authentication, support, developer portal, engineering blog, and 20 more developer resources.'
+  Volkswagen''s developer surface includes authentication, support, developer portal, engineering blog, and 23 more developer resources.'
 plans:
 - name: Volkswagen Plans Pricing
   plan_count: 3
   slug: volkswagen-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Volkswagen Rate Limits
@@ -275,9 +336,26 @@ rules:
   slug: volkswagen-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 47.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.23
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 65.4
     catalog_earned_first_party: 0.0
     catalog_gap: 49.6
@@ -285,18 +363,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 61.8
+    contract_quality: 71.7
     developer_ergonomics: 51.2
     discoverability: 73.2
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 43.7
+  previous_composite: 47.2
   provenance:
     agentic_access: derived
     contracts:
@@ -310,8 +388,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,10 +65,21 @@ name: First National of Nebraska
 nav: Providers
 network: true
 overview: First National of Nebraska is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Financial Services, Consumer Banking, Credit Cards, and Commercial Banking.
-random_paper: 1
+random_paper: 19
 score:
   band: minimal
-  composite: 1.6
+  composite: 0.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -3.06
+      facet: regulatory
+      mean: 20.4
+      score: 0.0
+      weight: 0.15
+    base: 3.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 0.87
   coverage:
     artifact_dirs: 4
     catalog_earned: 22.0
@@ -85,15 +100,16 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 1.6
+  previous_composite: 0.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -102,7 +118,7 @@ score:
 screenshot: https://apis.io/screenshots/first-national-of-nebraska/first-national-of-nebraska-2026-06-20T181238.png
 security:
 - kind: domain-security
-  name: First National Of Nebraska Domain Security
+  name: First National of Nebraska Domain Security
   slug: first-national-of-nebraska-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: first-national-of-nebraska

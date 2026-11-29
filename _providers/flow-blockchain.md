@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.4
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Flow Blockchain Agentic Access
+  name: Flow Agentic Access
   operation_count: 22
   slug: flow-blockchain-agentic-access
   summary_line: 22 operations · 2 acting
@@ -79,11 +83,13 @@ apis:
   slug: flow-blockchain-execution-results-api
 - baseURL: https://rest-mainnet.onflow.org/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Network API from Flow — 1 operation(s) for network.
   name: Flow Network API
   slug: flow-blockchain-network-api
 - baseURL: https://rest-mainnet.onflow.org/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The NodeVersionInfo API from Flow — 1 operation(s) for nodeversioninfo.
   name: Flow NodeVersionInfo API
   slug: flow-blockchain-nodeversioninfo-api
@@ -221,7 +227,7 @@ modified: '2026-09-16'
 name: Flow
 nav: Providers
 network: true
-overview: 'Flow publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Blocks API, Collections API, and 8 more. Tagged areas include Blockchain, NFT, Games, DeFi, and Layer 1.
+overview: 'Flow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Blocks API, Collections API, and 8 more. Tagged areas include Blockchain, NFT, Games, DeFi, and Layer 1.
 
 
   The Flow catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -232,7 +238,7 @@ plans:
 - name: Plans
   plan_count: 3
   slug: plans
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -251,7 +257,24 @@ rules:
   slug: flow-blockchain-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 23.5
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.44
   coverage:
     artifact_dirs: 17
     catalog_earned: 54.3
@@ -261,13 +284,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 52.3
+    contract_quality: 56.9
     developer_ergonomics: 11.9
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 23.5
+  previous_composite: 23.4
   provenance:
     agentic_access: derived
     contracts:
@@ -280,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -290,7 +313,7 @@ score:
 screenshot: https://apis.io/screenshots/flow-blockchain/flow-blockchain-2026-06-20T181322.png
 security:
 - kind: domain-security
-  name: Flow Blockchain Domain Security
+  name: Flow Domain Security
   slug: flow-blockchain-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: flow-blockchain

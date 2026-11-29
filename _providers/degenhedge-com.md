@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Degenhedge Com Agentic Access
+  name: DegenHedge Agentic Access
   operation_count: 4
   slug: degenhedge-com-agentic-access
   summary_line: 4 operations
@@ -51,20 +55,23 @@ api_count: 1
 apis:
 - baseURL: https://degenhedge.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The fees API from DegenHedge — 1 operation(s) for fees.
   name: DegenHedge Fees API
   slug: degenhedge-com-fees-api
 - baseURL: https://degenhedge.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The market data API from DegenHedge — 1 operation(s) for market data.
   name: DegenHedge market data API
   slug: degenhedge-com-market-data-api
 - baseURL: https://degenhedge.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The record API from DegenHedge — 2 operation(s) for record.
   name: DegenHedge Record API
   slug: degenhedge-com-record-api
-artifact_total: 16
+artifact_total: 17
 common:
 - group: agent
   href: https://artifacts.apis.io/degenhedge-com/agentic-access/degenhedge-com-agentic-access.yml
@@ -232,8 +239,36 @@ common:
   title: ''
   type: LLMsTxt
   url: https://degenhedge.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/degenhedge-com/terms/degenhedge-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/degenhedge-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/degenhedge-com/privacy/degenhedge-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/degenhedge-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/degenhedge-com/eligibility/degenhedge-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/degenhedge-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/degenhedge-com/data-license/degenhedge-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/degenhedge-com-data-license.yml
 created: '2026-11-05'
 description: 'DegenHedge, a service of EPWH, LLC (a Rhode Island limited liability company), publishes graded Telegram alerts and original data studies for Kalshi prediction markets: the Bitcoin 15-minute up/down markets (series KXBTC15M) and in-game NFL, MLB and NBA markets. Every alert is logged before the outcome is known and graded at settlement, losses included, in a public results log and CSV. It also offers a free read-only public API (/api/btc-window, /api/record, /api/kalshi-fee, /results.csv, described by /openapi.json) and a remote MCP server at https://degenhedge.com/mcp. Feeds cost $4.99 a month after a 30-day trial; for informational and entertainment use only, 18+.'
+finops:
+- has_sources: true
+  method: derived
+  name: DegenHedge Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: degenhedge-com-finops
+  template: false
 image: https://degenhedge.com/og-image.png
 json_schemas:
 - name: BtcWindow
@@ -259,21 +294,21 @@ modified: '2026-11-05'
 name: DegenHedge
 nav: Providers
 network: true
-overview: 'DegenHedge publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Fees API, market data API, and Record API. Tagged areas include Company, Prediction Markets, Kalshi, Bitcoin, and Trading Signals.
+overview: 'DegenHedge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Fees API, market data API, and Record API. Tagged areas include Company, Prediction Markets, Kalshi, Bitcoin, and Trading Signals.
 
 
   The DegenHedge catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DegenHedge''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 29 more developer resources.'
+  DegenHedge''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 33 more developer resources.'
 plans:
-- name: Degenhedge Com Plans Pricing
+- name: DegenHedge Plans Pricing
   plan_count: 2
   slug: degenhedge-com-plans-pricing
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: Degenhedge Com Rate Limits
+  name: DegenHedge Rate Limits
   slug: degenhedge-com-rate-limits
 rules:
 - authorship: generated
@@ -290,21 +325,40 @@ rules:
   slug: degenhedge-com-rules
 score:
   band: developing
-  composite: 52.7
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 53.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.45
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 75.8
+    artifact_dirs: 38
+    catalog_earned: 75.2
     catalog_earned_first_party: 16.0
-    catalog_gap: 39.3
+    catalog_gap: 39.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 59.5
+    contract_quality: 64.1
     developer_ergonomics: 49.4
-    discoverability: 71.7
-    operational_transparency: 28.9
+    discoverability: 75.0
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,20 +374,21 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Degenhedge Com Authentication
+  name: DegenHedge Authentication
   slug: degenhedge-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Degenhedge Com Domain Security
+  name: DegenHedge Domain Security
   slug: degenhedge-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

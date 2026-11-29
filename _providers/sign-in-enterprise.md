@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-06'
+  score: 45.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -328,6 +332,26 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/tractionguest/guest-api/blob/e5aa94914e31c9386cf318f331a64bc50cbedbf7/.spectral.yml
+- group: commercial
+  href: https://artifacts.apis.io/sign-in-enterprise/terms/sign-in-enterprise-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sign-in-enterprise-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sign-in-enterprise/privacy/sign-in-enterprise-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sign-in-enterprise-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sign-in-enterprise/compliance/sign-in-enterprise-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sign-in-enterprise-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sign-in-enterprise/eligibility/sign-in-enterprise-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sign-in-enterprise-eligibility.yml
 created: '2026-07-17'
 description: 'Sign In Enterprise (formerly Traction Guest, now part of Sign In Solutions) is an enterprise visitor management system (VMS) used by security-conscious organizations in aerospace and defense, government, manufacturing, pharmaceuticals, and technology. Its REST API — branded "Guest Connect" and published as the Sign In Solutions VMS API — lets developers retrieve and modify visitor and employee sign-in data to extend workflows: managing hosts, invites, sign-ins, registrations, locations, capacities, parking, group visits, watchlists, email templates, and audit logs. The API is REST over JSON, secured with OAuth 2.0 / OpenID Connect scoped access, and supports idempotent writes via an Idempotency-Key header.'
 finops:
@@ -344,18 +368,18 @@ modified: '2026-10-06'
 name: Sign In Enterprise
 nav: Providers
 network: true
-overview: 'Sign In Enterprise publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batches API, Capacities API, GroupVisits API, and 11 more. Tagged areas include Company, Vertical Software, Visitor Management, Physical Security, and Workplace Experience.
+overview: 'Sign In Enterprise publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Batches API, Capacities API, GroupVisits API, and 11 more. Tagged areas include Company, Vertical Software, Visitor Management, Physical Security, and Workplace Experience.
 
 
   The Sign In Enterprise catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sign In Enterprise''s developer surface includes documentation, API reference, pricing, engineering blog, support, authentication, and 29 more developer resources.'
+  Sign In Enterprise''s developer surface includes documentation, API reference, pricing, engineering blog, support, authentication, and 33 more developer resources.'
 plans:
 - name: Sign In Enterprise Plans Pricing
   plan_count: 0
   slug: sign-in-enterprise-plans-pricing
-random_paper: 3
+random_paper: 7
 rules:
 - authorship: provider
   effective_rule_count: 44
@@ -376,23 +400,40 @@ scopes:
   summary_line: 48 scopes · authorizationCode
 score:
   band: strong
-  composite: 57.2
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.45
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 52.0
     catalog_earned_first_party: 15.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 63.6
     contract_quality: 65.3
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 55.8
+    operational_transparency: 11.9
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -414,9 +455,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

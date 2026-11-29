@@ -15,8 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,31 +24,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.9
-  scored_at: '2026-11-06'
+  score: 64.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
-  human_in_the_loop: 7
+  human_in_the_loop: 0
   name: Qonto Agentic Access
   operation_count: 33
   slug: qonto-agentic-access
-  summary_line: 33 operations · 16 acting · 7 human-in-the-loop
+  summary_line: 33 operations · 16 acting
 api_count: 1
 apis:
 - baseURL: https://thirdparty.qonto.com/v2
@@ -588,6 +591,11 @@ common:
   title: ''
   type: Blog
   url: https://qonto.com/en/blog
+- group: operate
+  href: https://artifacts.apis.io/qonto/deprecation/qonto-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/qonto-deprecation-policy.yml
 created: '2026-07-17'
 description: Qonto is a European business banking / neobank platform for freelancers and SMEs, founded in Paris in 2016 and operating on an EU-passported payment institution licence. Its Business API and Onboarding API give programmatic access to business accounts, EUR transactions, SEPA and international transfers, cards, client and supplier invoices, SEPA Direct Debit, payment links, terminals, webhooks, and partner-led company onboarding, authenticated by a login+secret-key API key or OAuth 2.0.
 finops:
@@ -620,13 +628,13 @@ modified: '2026-10-12'
 name: Qonto
 nav: Providers
 network: true
-overview: 'Qonto publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cards API, Client Invoices API, Internal Transfers API, and 10 more. Tagged areas include Business Banking, Neobank, Fintech, Payments, and SEPA.
+overview: 'Qonto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Cards API, Client Invoices API, Internal Transfers API, and 10 more. Tagged areas include Business Banking, Neobank, Fintech, Payments, and SEPA.
 
 
   The Qonto catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Qonto''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, support, and 49 more developer resources.'
+  Qonto''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, support, and 50 more developer resources.'
 plans:
 - name: Qonto Plans Pricing
   plan_count: 10
@@ -634,7 +642,7 @@ plans:
 - name: Qonto Price Estimates
   plan_count: 0
   slug: qonto-price-estimates
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Qonto Rate Limits
@@ -659,22 +667,39 @@ scopes:
   summary_line: 35 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 73.2
+  composite: 71.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.92
+      facet: regulatory
+      mean: 20.4
+      score: 46.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.45
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 46
     catalog_earned: 83.2
     catalog_earned_first_party: 24.0
     catalog_gap: 31.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 65.7
+    contract_quality: 67.8
     developer_ergonomics: 72.0
-    discoverability: 76.7
-    operational_transparency: 88.2
+    discoverability: 78.3
+    operational_transparency: 95.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -682,7 +707,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 73.8
+  previous_composite: 71.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -705,8 +730,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 46.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

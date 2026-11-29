@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -103,6 +107,26 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/petfolk_stock/
+- group: commercial
+  href: https://artifacts.apis.io/petfolk/terms/petfolk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/petfolk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/petfolk/privacy/petfolk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/petfolk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/petfolk/eligibility/petfolk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/petfolk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/petfolk/ai-preferences/petfolk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/petfolk-ai-preferences.yml
 created: '2026-08-02'
 description: 'Petfolk is a Charlotte, North Carolina based veterinary care company that operates a network of modern, company-owned pet care centers across the US Southeast and Texas, paired with a consumer mobile app. Founded and led by veterinarian Dr. Audrey Wystrach, Petfolk provides primary and wellness care, sick and urgent care, dentistry, surgery, spay and neuter, vaccinations and diagnostics for dogs and cats, delivered under a "gentle handling" clinical model with seven-day-a-week hours and published, transparent pricing. The Petfolk iOS and Android app lets pet parents book in-person or virtual appointments, message their care team around the clock, request medications and access their pet''s medical records; a paid PetfolkCare membership layers on 24/7 veterinary support and per-visit savings. The company raised a $40M Series B in October 2023 led by Movendo Capital, with White Star Capital and Idea Farm Ventures participating. Petfolk is a consumer veterinary services operator,
   not an API provider: as of this profiling pass it publishes no public developer portal, API documentation, OpenAPI/GraphQL contract, SDKs or MCP server. It does publish a hand-authored llms.txt at the site root, which is the company''s only machine-readable, agent-facing surface.'
@@ -112,16 +136,27 @@ modified: '2026-08-02'
 name: Petfolk
 nav: Providers
 network: true
-overview: 'Petfolk is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Veterinary, veterinary-care, Animal Health, Pet Care, and Pet Health.
+overview: 'Petfolk is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Veterinary, Veterinary Care, Animal Health, Pet Care, and Pet Health.
 
 
-  Petfolk''s developer surface includes signup flow, support, FAQ, engineering blog, pricing, and 10 more developer resources.'
-random_paper: 13
+  Petfolk''s developer surface includes signup flow, support, FAQ, engineering blog, pricing, and 14 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 15.7
+  composite: 15.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 16.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.87
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -129,21 +164,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 15.7
+  previous_composite: 15.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -158,7 +194,7 @@ security:
 slug: petfolk
 tags:
 - Veterinary
-- veterinary-care
+- Veterinary Care
 - Animal Health
 - Pet Care
 - Pet Health

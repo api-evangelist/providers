@@ -1,51 +1,60 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 39.3
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 9
   human_in_the_loop: 0
-  name: Amazon Aurora Dsql Agentic Access
-  operation_count: 11
+  name: Amazon Aurora DSQL Agentic Access
+  operation_count: 16
   slug: amazon-aurora-dsql-agentic-access
-  summary_line: 11 operations · 7 acting
-api_count: 1
+  summary_line: 16 operations · 9 acting
+api_count: 4
 apis:
 - baseURL: https://dsql.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -67,17 +76,180 @@ apis:
   description: The Aurora Dsql Stream API from Amazon Aurora DSQL — 2 operation(s) for aurora dsql stream.
   name: Amazon Aurora DSQL Aurora Dsql Stream API
   slug: amazon-aurora-dsql-stream-api
-- baseURL: https://dsql.us-east-1.amazonaws.com
-  baseurl_source: declared
-  description: Operations for managing multi-region cluster configurations
-  name: Amazon Aurora DSQL Multi-Region Clusters API
-  slug: amazon-aurora-dsql-multi-region-clusters-api
-artifact_total: 85
+artifact_total: 108
 collections:
 - collection_type: open
   name: Amazon Aurora DSQL Clusters API
   slug: open-amazon-aurora-dsql-clusters-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/amazon-aurora-dsql/rate-limits/amazon-aurora-dsql-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-aurora-dsql-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-aurora-dsql/plans/amazon-aurora-dsql-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/amazon-aurora-dsql-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora-dsql/rules/amazon-aurora-dsql-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-aurora-dsql-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora-dsql/rules/amazon-aurora-dsql-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-aurora-dsql-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora-dsql/rules/amazon-aurora-dsql-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-aurora-dsql-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora-dsql/json-ld/amazon-aurora-dsql-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-aurora-dsql-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora-dsql/vocabulary/amazon-aurora-dsql-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-aurora-dsql-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-aurora-dsql/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora-dsql/data-model/amazon-aurora-dsql-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-aurora-dsql-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-aurora-dsql/cli/amazon-aurora-dsql-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-aurora-dsql-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-aurora-dsql/changelog/amazon-aurora-dsql-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-aurora-dsql-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora-dsql/conventions/amazon-aurora-dsql-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-aurora-dsql-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora-dsql/conventions/amazon-aurora-dsql-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-aurora-dsql-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/doc-history.html
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://health.aws.amazon.com/health/status
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora-dsql/lifecycle/amazon-aurora-dsql-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-aurora-dsql-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora-dsql/errors/amazon-aurora-dsql-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-aurora-dsql-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora-dsql/conformance/amazon-aurora-dsql-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-aurora-dsql-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-aurora-dsql/llms/amazon-aurora-dsql-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-aurora-dsql-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-aurora-dsql/well-known/amazon-aurora-dsql-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-aurora-dsql-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-aurora-dsql/well-known/amazon-aurora-dsql-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-aurora-dsql-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-aurora-dsql/hosts/amazon-aurora-dsql-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-aurora-dsql-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-aurora-dsql/integrations/amazon-aurora-dsql-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-aurora-dsql-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-aurora-dsql/vendors/amazon-aurora-dsql-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-aurora-dsql-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-aurora-dsql/packages/amazon-aurora-dsql-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-aurora-dsql-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developer.amazon.com/terms-and-agreements
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://aws.amazon.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/aws
+- group: auth
+  href: https://artifacts.apis.io/amazon-aurora-dsql/security/amazon-aurora-dsql-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/amazon-aurora-dsql-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/amazon-aurora-dsql/capabilities/amazon-aurora-dsql-capability-edges.yml
   title: ''
@@ -87,6 +259,26 @@ common:
   title: ''
   type: Website
   url: https://aws.amazon.com/rds/aurora/dsql/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/aurora-dsql/latest/APIReference/Welcome.html
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/getting-started.html
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://aws.amazon.com/rds/aurora/dsql/pricing/
+- group: operate
+  title: ''
+  type: FAQ
+  url: https://aws.amazon.com/rds/aurora/dsql/faqs/
 - group: agent
   href: https://artifacts.apis.io/amazon-aurora-dsql/mcp/amazon-aurora-dsql-mcp.yml
   title: ''
@@ -117,14 +309,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/amazon-aurora-dsql-authentication.yml
-- group: agent
-  title: ''
-  type: WellKnown
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-aurora-dsql/refs/heads/main/well-known/amazon-aurora-dsql-well-known.yml
-- group: auth
-  title: ''
-  type: SecurityTxt
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-aurora-dsql/refs/heads/main/well-known/amazon-aurora-dsql-security.txt
 created: '2026-03-16'
 description: Amazon Aurora DSQL is a distributed SQL database service optimized for transactional workloads. It provides a serverless, fully managed PostgreSQL-compatible database with built-in high availability, scalability, and global distribution capabilities.
 examples:
@@ -197,6 +381,60 @@ integrations:
 - Amazon S3
 - AWS Secrets Manager
 json_schemas:
+- name: CreateMultiRegionClustersInput
+  property_count: 4
+  slug: amazon-aurora-dsql-create-multi-region-clusters-input
+- name: CreateMultiRegionClustersOutput
+  property_count: 1
+  slug: amazon-aurora-dsql-create-multi-region-clusters-output
+- name: CreateStreamInput
+  property_count: 6
+  slug: amazon-aurora-dsql-create-stream-input
+- name: CreateStreamOutput
+  property_count: 7
+  slug: amazon-aurora-dsql-create-stream-output
+- name: DeleteClusterPolicyInput
+  property_count: 3
+  slug: amazon-aurora-dsql-delete-cluster-policy-input
+- name: DeleteClusterPolicyOutput
+  property_count: 1
+  slug: amazon-aurora-dsql-delete-cluster-policy-output
+- name: DeleteMultiRegionClustersInput
+  property_count: 2
+  slug: amazon-aurora-dsql-delete-multi-region-clusters-input
+- name: DeleteMultiRegionClustersOutput
+  property_count: 0
+  slug: amazon-aurora-dsql-delete-multi-region-clusters-output
+- name: DeleteStreamInput
+  property_count: 3
+  slug: amazon-aurora-dsql-delete-stream-input
+- name: DeleteStreamOutput
+  property_count: 5
+  slug: amazon-aurora-dsql-delete-stream-output
+- name: GetClusterPolicyInput
+  property_count: 1
+  slug: amazon-aurora-dsql-get-cluster-policy-input
+- name: GetClusterPolicyOutput
+  property_count: 2
+  slug: amazon-aurora-dsql-get-cluster-policy-output
+- name: GetStreamOutput
+  property_count: 10
+  slug: amazon-aurora-dsql-get-stream-output
+- name: GetVpcEndpointServiceNameInput
+  property_count: 1
+  slug: amazon-aurora-dsql-get-vpc-endpoint-service-name-input
+- name: GetVpcEndpointServiceNameOutput
+  property_count: 2
+  slug: amazon-aurora-dsql-get-vpc-endpoint-service-name-output
+- name: ListStreamsInput
+  property_count: 3
+  slug: amazon-aurora-dsql-list-streams-input
+- name: PutClusterPolicyInput
+  property_count: 5
+  slug: amazon-aurora-dsql-put-cluster-policy-input
+- name: PutClusterPolicyOutput
+  property_count: 1
+  slug: amazon-aurora-dsql-put-cluster-policy-output
 - name: ClusterStatus
   property_count: 0
   slug: aurora-dsql-cluster-status
@@ -302,14 +540,22 @@ modified: '2026-09-16'
 name: Amazon Aurora DSQL
 nav: Providers
 network: true
-overview: 'Amazon Aurora DSQL publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clusters API, Aurora Dsql Operations API, Aurora Dsql Policy API, and 2 more. Tagged areas include Amazon Aurora DSQL, Distributed SQL, PostgreSQL, Serverless, and Amazon Web Services.
+overview: 'Amazon Aurora DSQL is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Clusters API, Aurora Dsql Operations API, Aurora Dsql Policy API, and 1 more. Tagged areas include Amazon Aurora DSQL, Distributed SQL, PostgreSQL, Serverless, and Amazon Web Services.
 
 
-  The Amazon Aurora DSQL catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Aurora DSQL catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Aurora DSQL''s developer surface includes authentication and 9 more developer resources.'
-random_paper: 22
+  Amazon Aurora DSQL''s developer surface includes CLI, changelog, support, signup flow, sandbox, documentation, API reference, and 42 more developer resources.'
+plans:
+- name: Amazon Aurora DSQL Plans Pricing
+  plan_count: 2
+  slug: amazon-aurora-dsql-plans-pricing
+random_paper: 2
+rate_limits:
+- limit_count: 11
+  name: Amazon Aurora DSQL Rate Limits
+  slug: amazon-aurora-dsql-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 4
@@ -323,6 +569,18 @@ rules:
     warn: 3
   slug: amazon-aurora-dsql-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Amazon Aurora DSQL API Rules
+  rule_count: 60
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-aurora-dsql-rules
+- authorship: generated
   effective_rule_count: 58
   extends:
   - spectral:oas
@@ -335,41 +593,59 @@ rules:
     warn: 9
   slug: amazon-aurora-dsql-spectral-rules
 score:
-  band: thin
-  composite: 34.1
+  band: exemplar
+  composite: 73.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.24
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 60.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    artifact_dirs: 39
+    catalog_earned: 83.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 71.8
-    developer_ergonomics: 11.9
-    discoverability: 81.7
-    operational_transparency: 10.5
-  previous_composite: 32.3
+    contract_quality: 81.0
+    developer_ergonomics: 78.0
+    discoverability: 78.3
+    operational_transparency: 78.6
+  previous_composite: 73.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 80.0
+      callable: 66.7
       derived: 0
-      marker_coverage: 60.0
-      total: 5
+      marker_coverage: 66.7
+      total: 6
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -377,17 +653,27 @@ score:
 screenshot: https://apis.io/screenshots/amazon-aurora-dsql/amazon-aurora-dsql-2026-07-25T195931.png
 security:
 - kind: authentication
-  name: Amazon Aurora Dsql Authentication
+  name: Amazon Aurora DSQL Authentication
   slug: amazon-aurora-dsql-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Aurora Dsql Domain Security
+  name: Amazon Aurora DSQL Domain Security
   slug: amazon-aurora-dsql-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Aurora Dsql Vulnerability Disclosure
+  name: Amazon Aurora DSQL Vulnerability Disclosure
   slug: amazon-aurora-dsql-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Amazon Aurora DSQL Trust Center
+  slug: amazon-aurora-dsql-trust-center
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: create-and-connect-cluster
+  slug: amazon-aurora-dsql-create-and-connect-cluster
+- name: manage-cdc-streams
+  slug: amazon-aurora-dsql-manage-cdc-streams
 slug: amazon-aurora-dsql
 tags:
 - Amazon Aurora DSQL

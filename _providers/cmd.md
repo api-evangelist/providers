@@ -28,7 +28,7 @@ name: Cmd *
 nav: Providers
 network: true
 overview: Cmd * is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Security, Cybersecurity, and Linux.
-random_paper: 20
+random_paper: 22
 screenshot: https://apis.io/screenshots/cmd/cmd-2026-07-25T205753.png
 slug: cmd
 tags:

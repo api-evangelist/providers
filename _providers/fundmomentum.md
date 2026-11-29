@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Fundmomentum Agentic Access
+  name: Fund Momentum Agentic Access
   operation_count: 1
   slug: fundmomentum-agentic-access
   summary_line: 1 operation · 1 acting
@@ -147,6 +151,31 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/fundmomentum/workspace
+- group: commercial
+  href: https://artifacts.apis.io/fundmomentum/terms/fundmomentum-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fundmomentum-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fundmomentum/privacy/fundmomentum-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fundmomentum-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fundmomentum/eligibility/fundmomentum-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fundmomentum-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fundmomentum/ai-preferences/fundmomentum-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fundmomentum-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fundmomentum/data-license/fundmomentum-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fundmomentum-data-license.yml
 created: '2026-10-17'
 description: Fund Momentum provides agentic fundraising intelligence, offering verified profiles of over 2,700 VC partners across 950+ funds, real-time fund closing data, and LP radar tools. Their platform enables founders and emerging managers to query fund and LP information via a simple MCP API, integrating with AI assistants for personalized insights.
 image: https://fundmomentum.vc/_api/og-image-png?title=The%20agentic%20pulse%20of%20Venture%20Capital.&kicker=For%20founders%20and%20emerging%20fund%20managers
@@ -165,8 +194,8 @@ overview: 'Fund Momentum publishes 1 API contract indexed on the [APIs.io](https
   The Fund Momentum catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fund Momentum''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, and 16 more developer resources.'
-random_paper: 15
+  Fund Momentum''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, and 21 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -182,23 +211,40 @@ rules:
   slug: fundmomentum-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.63
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 43.5
-    developer_ergonomics: 17.9
-    discoverability: 67.5
+    contract_quality: 49.3
+    developer_ergonomics: 35.7
+    discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 35.8
+  previous_composite: 37.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -213,17 +259,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/fundmomentum/fundmomentum-2026-11-03T132357.png
 security:
 - kind: domain-security
-  name: Fundmomentum Domain Security
+  name: Fund Momentum Domain Security
   slug: fundmomentum-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: fundmomentum

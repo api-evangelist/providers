@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -268,6 +272,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/thatch-health/terms/thatch-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thatch-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thatch-health/privacy/thatch-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thatch-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/thatch-health/compliance/thatch-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/thatch-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/thatch-health/eligibility/thatch-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thatch-health-eligibility.yml
 created: '2026-07-17'
 description: Thatch (Thatch Health, Inc.) is a modern health benefits platform that makes it easy for employers to offer personalized healthcare to employees using an ICHRA (Individual Coverage Health Reimbursement Arrangement). Thatch for Platforms is a set of REST APIs and embeddable components that let partner platforms — payroll, HR, and benefits products — bring ICHRA benefits to their customers, covering employer onboarding, employee management, enrollments, members, pay schedules, and payroll deductions.
 finops:
@@ -284,13 +308,13 @@ modified: '2026-07-21'
 name: Thatch Health
 nav: Providers
 network: true
-overview: 'Thatch Health publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Deductions API, Employees API, Employer onboarding sessions API, and 4 more. Tagged areas include Company, Healthcare, Health Benefits, ICHRA, and Insurance.
+overview: 'Thatch Health publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Deductions API, Employees API, Employer onboarding sessions API, and 4 more. Tagged areas include Company, Healthcare, Health Benefits, ICHRA, and Insurance.
 
 
   The Thatch Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Thatch Health''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
+  Thatch Health''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Thatch Health Plans Pricing
   plan_count: 2
@@ -298,7 +322,7 @@ plans:
 - name: Thatch Health Price Estimates
   plan_count: 0
   slug: thatch-health-price-estimates
-random_paper: 15
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -314,9 +338,26 @@ rules:
   slug: thatch-health-rules
 score:
   band: strong
-  composite: 56.8
+  composite: 57.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.88
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -324,13 +365,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 51.2
+    contract_quality: 57.3
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 56.8
+    operational_transparency: 23.8
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,9 +387,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

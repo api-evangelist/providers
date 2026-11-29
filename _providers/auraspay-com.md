@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Auraspay Com Agentic Access
+  name: AurasPay Agentic Access
   operation_count: 10
   slug: auraspay-com-agentic-access
   summary_line: 10 operations · 4 acting
@@ -69,8 +73,13 @@ apis:
   description: The Supported Tokens API from AurasPay — 1 operation(s) for supported tokens.
   name: AurasPay Supported Tokens API
   slug: auraspay-com-supported-tokens-api
-artifact_total: 15
+artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/auraspay-com/capabilities/auraspay-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/auraspay-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/auraspay-com/agentic-access/auraspay-com-agentic-access.yml
   title: ''
@@ -198,8 +207,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://auraspay.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/auraspay-com/terms/auraspay-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/auraspay-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/auraspay-com/privacy/auraspay-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/auraspay-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/auraspay-com/eligibility/auraspay-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/auraspay-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/auraspay-com/data-license/auraspay-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/auraspay-com-data-license.yml
 created: '2026-11-02'
 description: AurasPay provides a stablecoin and crypto payment gateway allowing individuals and businesses to hold, send, and approve crypto assets via self‑custody wallets. It offers payment links, QR payments, POS, invoicing, payroll payouts, and integrations for online stores, plus AI‑agentic payment capabilities. Developers can access a REST API to integrate crypto payments into applications, supporting multiple networks such as USDC, USDT, SOL, ETH, BTC, TRX, BNB, and EURC.
+finops:
+- has_sources: true
+  method: derived
+  name: AurasPay Finops
+  primary_unit: ''
+  service_category: ''
+  slug: auraspay-com-finops
+  template: true
 image: https://auraspay.com/og.png
 json_schemas:
 - name: AccountResponse
@@ -211,9 +248,24 @@ json_schemas:
 - name: PaymentListResponse
   property_count: 3
   slug: auraspay-com-payment-list-response
+- name: PaymentReceipt
+  property_count: 11
+  slug: auraspay-com-payment-receipt
 - name: PaymentResponse
   property_count: 3
   slug: auraspay-com-payment-response
+- name: PaymentStatus
+  property_count: 9
+  slug: auraspay-com-payment-status
+- name: PendingSettlement
+  property_count: 2
+  slug: auraspay-com-pending-settlement
+- name: PrepareRequest
+  property_count: 4
+  slug: auraspay-com-prepare-request
+- name: PrepareResponse
+  property_count: 3
+  slug: auraspay-com-prepare-response
 - name: SupportedTokensResponse
   property_count: 3
   slug: auraspay-com-supported-tokens-response
@@ -227,18 +279,18 @@ modified: '2026-11-02'
 name: AurasPay
 nav: Providers
 network: true
-overview: 'AurasPay publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agent Checkout API, Payment Links API, and 1 more. Tagged areas include Company, Payments, Cryptocurrency, and Stablecoins.
+overview: 'AurasPay publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Agent Checkout API, Payment Links API, and 1 more. Tagged areas include Company, Payments, Cryptocurrency, and Stablecoins.
 
 
   The AurasPay catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AurasPay''s developer surface includes support, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 21 more developer resources.'
+  AurasPay''s developer surface includes support, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 26 more developer resources.'
 plans:
-- name: Auraspay Com Plans Pricing
+- name: AurasPay Plans Pricing
   plan_count: 1
   slug: auraspay-com-plans-pricing
-random_paper: 10
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -253,24 +305,47 @@ rules:
     warn: 2
   slug: auraspay-com-rules
 score:
-  band: developing
-  composite: 42.9
+  band: strong
+  composite: 56.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 19.5
+      score: 26.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.28
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 32
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.0
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 60.7
-    developer_ergonomics: 39.8
-    discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 55.9
+    contract_quality: 68.1
+    developer_ergonomics: 61.2
+    discoverability: 64.3
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -286,21 +361,20 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 21.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Auraspay Com Authentication
+  name: AurasPay Authentication
   slug: auraspay-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Auraspay Com Domain Security
+  name: AurasPay Domain Security
   slug: auraspay-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: auraspay-com

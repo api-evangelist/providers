@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The only publicly documented, machine-readable surface Resilience operates. portal.cyberresilience.com — the gated client and broker application — redirects through /v2/api/auth/login to an Auth0 tena
@@ -169,6 +173,36 @@ common:
   title: ''
   type: Partners
   url: https://cyberresilience.com/brokers/
+- group: commercial
+  href: https://artifacts.apis.io/resilience-cyber/terms/resilience-cyber-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/resilience-cyber-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/resilience-cyber/privacy/resilience-cyber-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/resilience-cyber-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/resilience-cyber/compliance/resilience-cyber-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/resilience-cyber-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/resilience-cyber/eligibility/resilience-cyber-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/resilience-cyber-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/resilience-cyber/ai-preferences/resilience-cyber-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/resilience-cyber-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/resilience-cyber/data-license/resilience-cyber-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/resilience-cyber-data-license.yml
 created: '2026-07-25'
 description: 'Resilience is a United States cyber-risk company that underwrites cyber insurance and technology errors-and-omissions coverage while running the security analytics and claims service around it. Founded in 2016 by operators out of US military and intelligence backgrounds and headquartered in San Francisco, it distributes through brokers rather than direct-to-consumer, and positions itself as a specialty cyber carrier whose underwriting is fed by its own risk model — the Threatonomics Risk Graph — plus a 24/7 in-house Risk Operations Center and claims/incident-response team. Product lines are cyber insurance, technology E&O, claims and incident response, security investment prioritization, and multi-entity/portfolio risk, sold in the US and in UK, Canadian, German, French, Italian and Spanish locales. Its API posture is partner-gated and honest to record as such: there is no developer portal, no public API reference, no downloadable OpenAPI, and no public Postman collection anywhere
   on cyberresilience.com. The only machine-facing surface is portal.cyberresilience.com, a client and broker application that 302-redirects to an Auth0 tenant at auth.cyberresilience.com requesting an access token for the private audience https://api.prod.resilienceinsurance.app — an internal product API, not a published one. No ACORD, AL3, ACORD XML, NGDS, IVANS, Applied Epic or Vertafore reference appears anywhere on the public site, which is itself a finding for a US specialty carrier: this is a direct-underwriting, broker-relationship distribution model rather than an agency-download one.'
@@ -181,18 +215,29 @@ network: true
 overview: 'Resilience is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United States, Cyber Insurance, Property and Casualty, and Insurtech.
 
 
-  Resilience''s developer surface includes engineering blog, signup flow, authentication, support, YouTube channel, and 24 more developer resources.'
-random_paper: 5
+  Resilience''s developer surface includes engineering blog, signup flow, authentication, support, YouTube channel, and 30 more developer resources.'
+random_paper: 25
 scopes:
-- name: Resilience Cyber Scopes
+- name: Resilience Scopes
   scope_count: 14
   slug: resilience-cyber-scopes
   summary_line: 14 scopes · authorizationCode/clientCredentials
 score:
   band: emerging
-  composite: 19.2
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.84
+      facet: regulatory
+      mean: 16.6
+      score: 28.9
+      weight: 0.15
+    base: 19.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.53
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -200,11 +245,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 37.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 75.0
+    discoverability: 76.8
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -213,7 +258,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.2
+  previous_composite: 21.5
   provenance:
     conformance: first-party
   regulatory:
@@ -221,9 +266,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 34.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -232,15 +277,15 @@ score:
 screenshot: https://apis.io/screenshots/resilience-cyber/resilience-cyber-2026-09-02T153535.png
 security:
 - kind: authentication
-  name: Resilience Cyber Authentication
+  name: Resilience Authentication
   slug: resilience-cyber-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Resilience Cyber Domain Security
+  name: Resilience Domain Security
   slug: resilience-cyber-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Resilience Cyber Trust Center
+  name: Resilience Trust Center
   slug: resilience-cyber-trust-center
   summary_line: trust center published
 slug: resilience-cyber

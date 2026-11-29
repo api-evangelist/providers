@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Mage Ai Agentic Access
+  name: Mage Agentic Access
   operation_count: 15
   slug: mage-ai-agentic-access
   summary_line: 15 operations · 9 acting
@@ -149,7 +153,7 @@ description: Mage is an open-source data pipeline tool for building, running, an
 finops:
 - has_sources: true
   method: generated
-  name: Mage Ai Finops
+  name: Mage Finops
   primary_unit: ''
   service_category: Analytics
   slug: mage-ai-finops
@@ -160,7 +164,7 @@ modified: '2026-06-20'
 name: Mage
 nav: Providers
 network: true
-overview: 'Mage publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blocks API, Pipeline Runs API, Pipeline Schedules API, and 1 more. Tagged areas include Data Pipeline, Orchestration, ETL, Data Engineering, and Open Source.
+overview: 'Mage publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Blocks API, Pipeline Runs API, Pipeline Schedules API, and 1 more. Tagged areas include Data Pipeline, Orchestration, ETL, Data Engineering, and Open Source.
 
 
   The Mage catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -168,13 +172,13 @@ overview: 'Mage publishes 4 API contracts indexed on the [APIs.io](https://apis.
 
   Mage''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
 plans:
-- name: Mage Ai Plans Pricing
+- name: Mage Plans Pricing
   plan_count: 5
   slug: mage-ai-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 4
-  name: Mage Ai Rate Limits
+  name: Mage Rate Limits
   slug: mage-ai-rate-limits
 rules:
 - authorship: generated
@@ -191,7 +195,24 @@ rules:
   slug: mage-ai-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.92
   coverage:
     artifact_dirs: 15
     catalog_earned: 42.5
@@ -201,13 +222,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 42.0
+    contract_quality: 45.7
     developer_ergonomics: 32.1
     discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 28.3
+    operational_transparency: 21.4
+  previous_composite: 28.9
   provenance:
     agentic_access: derived
     contracts:
@@ -221,8 +242,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -230,15 +251,15 @@ score:
 screenshot: https://apis.io/screenshots/mage-ai/mage-ai-2026-06-20T184836.png
 security:
 - kind: authentication
-  name: Mage Ai Authentication
+  name: Mage Authentication
   slug: mage-ai-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Mage Ai Domain Security
+  name: Mage Domain Security
   slug: mage-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mage Ai Vulnerability Disclosure
+  name: Mage Vulnerability Disclosure
   slug: mage-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: mage-ai

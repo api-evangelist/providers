@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
-  human_in_the_loop: 20
-  name: Navistone Agentic Access
+  human_in_the_loop: 1
+  name: NaviStone Agentic Access
   operation_count: 36
   slug: navistone-agentic-access
-  summary_line: 36 operations · 20 acting · 20 human-in-the-loop
+  summary_line: 36 operations · 20 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://docs.navistone.com
@@ -245,6 +249,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/navistone
+- group: other
+  href: https://artifacts.apis.io/navistone/privacy/navistone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/navistone-privacy-policy.yml
 created: '2026-07-17'
 description: NaviStone is a direct-mail marketing technology company that turns first-party and "unknown" website audiences into addressable postcard campaigns for consumer brands. Its platform helps businesses prospect (lookalike audiences), retain (mailing customers who opt out of digital channels), and retarget (postcards that amplify campaign performance), claiming up to a 70% increase in return on marketing spend. NaviStone's platform API (implemented on the Zazmic platform and published at docs.navistone.com) manages clients, website domains, audience segments, campaigns tied to Modern Postcard creative IDs, ZIP-code and state geo-targeting, and output tracking, all secured with an X-API-Key header. NaviStone is backed by Bullpen Capital and works with brands including Sleep Number, Vitamix, and Hey Dude across retail, travel, beauty, apparel, and home services.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/navistone.png
@@ -253,21 +262,21 @@ modified: '2026-10-06'
 name: NaviStone
 nav: Providers
 network: true
-overview: 'NaviStone publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Info API, Campaigns API, Clients API, and 5 more. Tagged areas include Company, Marketing, Direct Mail, Advertising, and Customer Acquisition.
+overview: 'NaviStone publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including API Info API, Campaigns API, Clients API, and 5 more. Tagged areas include Company, Marketing, Direct Mail, Advertising, and Customer Acquisition.
 
 
   The NaviStone catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NaviStone''s developer surface includes documentation, API reference, engineering blog, signup flow, authentication, and 22 more developer resources.'
+  NaviStone''s developer surface includes documentation, API reference, engineering blog, signup flow, authentication, and 23 more developer resources.'
 plans:
-- name: Navistone Plans Pricing
+- name: NaviStone Plans Pricing
   plan_count: 0
   slug: navistone-plans-pricing
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Navistone Rate Limits
+  name: NaviStone Rate Limits
   slug: navistone-rate-limits
 rules:
 - authorship: generated
@@ -284,23 +293,40 @@ rules:
   slug: navistone-rules
 score:
   band: thin
-  composite: 38.4
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.86
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 31.8
-    contract_quality: 46.1
+    contract_quality: 51.5
     developer_ergonomics: 42.3
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 37.3
+    operational_transparency: 19.0
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -316,9 +342,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -326,11 +352,11 @@ score:
 screenshot: https://apis.io/screenshots/navistone/navistone-2026-08-07T184732.png
 security:
 - kind: authentication
-  name: Navistone Authentication
+  name: NaviStone Authentication
   slug: navistone-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Navistone Domain Security
+  name: NaviStone Domain Security
   slug: navistone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
-  human_in_the_loop: 1
+  human_in_the_loop: 0
   name: Obsidian Agentic Access
   operation_count: 31
   slug: obsidian-agentic-access
-  summary_line: 31 operations · 18 acting · 1 human-in-the-loop
+  summary_line: 31 operations · 18 acting
 api_count: 1
 apis:
 - description: In-app TypeScript/JavaScript Plugin API for building Obsidian plugins. Plugins access the Vault, Workspace, MetadataCache, file system, command palette, settings, editor, and Markdown post-processing.
@@ -58,46 +62,151 @@ apis:
   baseurl_source: declared
   description: The Active File API from Obsidian — 1 operation(s) for active file.
   name: Obsidian Active File API
+  phrasing_intents:
+  - id: deleteActive
+    intent: Delete the active file
+    question: How do I delete the note I currently have open?
+  - id: getActive
+    intent: Read the active file
+    question: What is the content of the note I have open in Obsidian?
+  - id: patchActive
+    intent: Insert into the active file
+    question: How do I insert a new bullet point under a heading in my open note?
+  - id: postActive
+    intent: Append to the active file
+    question: How do I add a bullet point to the end of my open note?
+  - id: putActive
+    intent: Replace the active file's content
+    question: How do I overwrite the whole note I have open?
+  phrasing_ops: 5
   slug: obsidian-active-file-api
 - baseURL: local
   baseurl_source: declared
   description: The Commands API from Obsidian — 2 operation(s) for commands.
   name: Obsidian Commands API
+  phrasing_intents:
+  - id: getCommands
+    intent: List available Obsidian commands
+    question: Which commands can I run in Obsidian through the local REST API?
+  - id: postCommandsByCommandId
+    intent: Execute an Obsidian command
+    question: How do I run a specific Obsidian command by its ID?
+  phrasing_ops: 2
   slug: obsidian-commands-api
 - baseURL: local
   baseurl_source: declared
   description: The Open API from Obsidian — 1 operation(s) for open.
   name: Obsidian Open API
+  phrasing_intents:
+  - id: postOpenByFilename
+    intent: Open a document in the editor
+    question: How do I open a file in the Obsidian editor?
+  phrasing_ops: 1
   slug: obsidian-open-api
 - baseURL: local
   baseurl_source: declared
   description: The Periodic Notes API from Obsidian — 2 operation(s) for periodic notes.
   name: Obsidian Periodic Notes API
+  phrasing_intents:
+  - id: deletePeriodicByPeriod
+    intent: Delete the current periodic note for a period
+    question: How do I delete my current periodic note for a period?
+  - id: getPeriodicByPeriod
+    intent: Get the current periodic note for a period
+    question: What is in my current daily or weekly periodic note right now?
+  - id: patchPeriodicByPeriod
+    intent: Insert content into a periodic note section
+    question: How do I insert a bullet point under a heading in my periodic note?
+  - id: postPeriodicByPeriod
+    intent: Append to the current periodic note for a period
+    question: How do I add a daily journal entry to my current periodic note?
+  - id: putPeriodicByPeriod
+    intent: Replace the current periodic note for a period
+    question: How do I overwrite the whole content of my current periodic note?
+  - id: deletePeriodicByPeriodByYearByMonthByDay
+    intent: Delete a periodic note for a specific date
+    question: How do I delete a periodic note for one day?
+  - id: getPeriodicByPeriodByYearByMonthByDay
+    intent: Get a periodic note for a specific date
+    question: What did I write in my periodic note on a particular day?
+  - id: patchPeriodicByPeriodByYearByMonthByDay
+    intent: Patch a section of a dated periodic note
+    question: Can I change just one heading or block inside a periodic note for a specific date?
+  phrasing_ops: 10
   slug: obsidian-periodic-notes-api
 - baseURL: local
   baseurl_source: declared
   description: The Search API from Obsidian — 2 operation(s) for search.
   name: Obsidian Search API
+  phrasing_intents:
+  - id: postSearch
+    intent: Search the vault with a query
+    question: How do I search my vault for files matching a query?
+  - id: postSearchSimple
+    intent: Search the vault for text
+    question: How do I search my vault for a word or phrase?
+  phrasing_ops: 2
   slug: obsidian-search-api
 - baseURL: local
   baseurl_source: declared
   description: The System API from Obsidian — 3 operation(s) for system.
   name: Obsidian System API
+  phrasing_intents:
+  - id: getRoot
+    intent: Check the server and my auth status
+    question: Is the local REST API server up and what is my authentication status?
+  - id: getObsidianLocalRestApiCrt
+    intent: Get the API certificate
+    question: What certificate does the local REST API use?
+  - id: getOpenapiYaml
+    intent: Get the API description
+    question: Where is the OpenAPI document describing the local REST API?
+  phrasing_ops: 3
   slug: obsidian-system-api
 - baseURL: local
   baseurl_source: declared
   description: The Tags API from Obsidian — 1 operation(s) for tags.
   name: Obsidian Tags API
+  phrasing_intents:
+  - id: getTags
+    intent: List all tags in the vault
+    question: What tags exist across all my Obsidian files?
+  phrasing_ops: 1
   slug: obsidian-tags-api
 - baseURL: local
   baseurl_source: declared
   description: The Vault Directories API from Obsidian — 2 operation(s) for vault directories.
   name: Obsidian Vault Directories API
+  phrasing_intents:
+  - id: getVault
+    intent: List root files of the vault
+    question: Which files sit in the root of my Obsidian vault?
+  - id: getVaultByPathToDirectory
+    intent: List files in a vault directory
+    question: How do I list the files inside a subdirectory of my vault?
+  phrasing_ops: 2
   slug: obsidian-vault-directories-api
 - baseURL: local
   baseurl_source: declared
   description: The Vault Files API from Obsidian — 1 operation(s) for vault files.
   name: Obsidian Vault Files API
+  phrasing_intents:
+  - id: deleteVaultByFilename
+    intent: Delete a file from the vault
+    question: How do I delete a note from my Obsidian vault?
+  - id: getVaultByFilename
+    intent: Read a file from the vault
+    question: How do I read the content of a file in my Obsidian vault?
+  - id: patchVaultByFilename
+    intent: Insert content into a note
+    question: How do I insert text into a note relative to a heading or block?
+  - id: postVaultByFilename
+    intent: Append content to a file
+    question: How do I append text to the end of a note that already exists?
+  - id: putVaultByFilename
+    intent: Create or overwrite a file in the vault
+    question: How do I create a new note in my vault or overwrite an existing one?
+  phrasing_ops: 5
   slug: obsidian-vault-files-api
 artifact_total: 27
 collections:
@@ -221,7 +330,7 @@ modified: '2026-07-25'
 name: Obsidian
 nav: Providers
 network: true
-overview: 'Obsidian publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Active File API, Commands API, Open API, and 7 more. Tagged areas include Productivity, Knowledge Management, Markdown, Notes, and Local-First.
+overview: 'Obsidian publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Active File API, Commands API, Open API, and 7 more. Tagged areas include Productivity, Knowledge Management, Markdown, Notes, and Local-First.
 
 
   The Obsidian catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -232,7 +341,7 @@ plans:
 - name: Obsidian Plans Pricing
   plan_count: 5
   slug: obsidian-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 4
   name: Obsidian Rate Limits
@@ -252,9 +361,26 @@ rules:
   slug: obsidian-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 35.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.01
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -262,13 +388,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 47.1
+    contract_quality: 51.6
     developer_ergonomics: 38.1
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 35.9
+    operational_transparency: 21.4
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     contracts:
@@ -282,8 +408,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

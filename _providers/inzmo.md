@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/inzmo-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/inzmo/terms/inzmo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inzmo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inzmo/privacy/inzmo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inzmo-privacy-policy.yml
 created: '2026-07-17'
 description: INZMO is a European insurtech, founded in 2017, delivering 100% digital, embedded insurance for consumer goods and rental deposits. Its products cover mobile phones, laptops and tablets, bicycles, e-scooters, and rental deposit warranties, sold direct-to-consumer and embedded into partner checkout flows. INZMO offers partners an embedded-insurance API that adds insurance to the customer journey with real-time policy issuance, payment, and delivery of policy documents, and applies AI and large language models to streamline fraud prevention and claims handling. INZMO is a portfolio company of 500 Global.
 image: https://inzmo-prod-web-deu.s3.eu-central-1.amazonaws.com/thumbnail_Logo_43d17fa933.jpg
@@ -89,21 +103,32 @@ network: true
 overview: 'INZMO is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Insurtech, Embedded Insurance, and Digital Insurance.
 
 
-  INZMO''s developer surface includes support and 8 more developer resources.'
-random_paper: 5
+  INZMO''s developer surface includes support and 10 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 13.3
+  composite: 14.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 15.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.2
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.3
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
@@ -114,16 +139,17 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 8.0
+  previous_composite: 14.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -131,7 +157,7 @@ score:
 screenshot: https://apis.io/screenshots/inzmo/inzmo-2026-07-25T222817.png
 security:
 - kind: domain-security
-  name: Inzmo Domain Security
+  name: INZMO Domain Security
   slug: inzmo-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: inzmo

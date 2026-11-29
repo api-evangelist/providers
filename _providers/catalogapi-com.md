@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 41.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
-  human_in_the_loop: 11
-  name: Catalogapi Com Agentic Access
+  human_in_the_loop: 0
+  name: catalogapi-com Agentic Access
   operation_count: 29
   slug: catalogapi-com-agentic-access
-  summary_line: 29 operations · 11 acting · 11 human-in-the-loop
+  summary_line: 29 operations · 11 acting
 api_count: 1
 apis:
 - baseURL: https://api.catalogapi.com/api/v2
@@ -61,6 +65,7 @@ apis:
   slug: catalogapi-com-catalog-api
 - baseURL: https://api.catalogapi.com/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Server checks
   name: catalogapi-com Health API
   slug: catalogapi-com-health-api
@@ -69,7 +74,7 @@ apis:
   description: Order management operations
   name: catalogapi-com Order API
   slug: catalogapi-com-order-api
-artifact_total: 21
+artifact_total: 22
 common:
 - group: agent
   href: https://artifacts.apis.io/catalogapi-com/agentic-access/catalogapi-com-agentic-access.yml
@@ -192,6 +197,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://catalogapi.com/privacy
+- group: other
+  href: https://artifacts.apis.io/catalogapi-com/privacy/catalogapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/catalogapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/catalogapi-com/compliance/catalogapi-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/catalogapi-com-compliance.yml
 created: '2026-10-30'
 description: CatalogAPI provides a global rewards and gift card API that enables businesses to integrate a vast catalog of over 2 million reward options across 120+ countries. The platform simplifies vendor management, fulfillment, and multilingual, multi‑currency support, offering an easy, inexpensive solution for employee, customer, and partner incentive programs. With a single integration, users can search, browse, and order physical or digital rewards worldwide, backed by robust API documentation and pricing plans.
 image: https://catalogapi.com/images/catalogapi-og.png
@@ -214,6 +229,9 @@ json_schemas:
 - name: OrderTrackResponse
   property_count: 3
   slug: catalogapi-com-order-track-response
+- name: PingResponse
+  property_count: 5
+  slug: catalogapi-com-ping-response
 jsonld:
 - class_count: 59
   name: Catalogapi Com Context
@@ -228,14 +246,14 @@ modified: '2026-10-30'
 name: catalogapi-com
 nav: Providers
 network: true
-overview: 'catalogapi-com publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cart API, Catalog API, Health API, and 1 more. Tagged areas include Company, Rewards, Gift Cards, and Global.
+overview: 'catalogapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Cart API, Catalog API, Health API, and 1 more. Tagged areas include Company, Rewards, Gift Cards, and Global.
 
 
   The catalogapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  catalogapi-com''s developer surface includes sandbox, authentication, signup flow, documentation, pricing, and 21 more developer resources.'
-random_paper: 17
+  catalogapi-com''s developer surface includes sandbox, authentication, signup flow, documentation, pricing, and 23 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -251,28 +269,51 @@ rules:
   slug: catalogapi-com-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 51.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.41
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 68.9
-    developer_ergonomics: 30.4
-    discoverability: 56.7
-    operational_transparency: 7.9
+    contract_quality: 80.3
+    developer_ergonomics: 39.9
+    discoverability: 76.7
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - global
-  previous_composite: 50.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -296,30 +337,29 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 screenshot: https://apis.io/screenshots/catalogapi-com/catalogapi-com-2026-11-03T123506.png
 security:
 - kind: authentication
-  name: Catalogapi Com Authentication
+  name: catalogapi-com Authentication
   slug: catalogapi-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Catalogapi Com Domain Security
+  name: catalogapi-com Domain Security
   slug: catalogapi-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Catalogapi Com Vulnerability Disclosure
+  name: catalogapi-com Vulnerability Disclosure
   slug: catalogapi-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Catalogapi Com Trust Center
+  name: catalogapi-com Trust Center
   slug: catalogapi-com-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 skill_count: 3

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 52.8
-  scored_at: '2026-11-06'
+  score: 49.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 0
-  name: Invoicexml Com Agentic Access
+  name: invoicexml-com Agentic Access
   operation_count: 61
   slug: invoicexml-com-agentic-access
   summary_line: 61 operations · 58 acting
@@ -74,6 +78,7 @@ apis:
   slug: invoicexml-com-extract-api
 - baseURL: https://api.invoicexml.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Home API from invoicexml-com — 1 operation(s) for home.
   name: invoicexml-com Home API
   slug: invoicexml-com-home-api
@@ -107,7 +112,7 @@ apis:
   description: The Validate API from invoicexml-com — 12 operation(s) for validate.
   name: invoicexml-com Validate API
   slug: invoicexml-com-validate-api
-artifact_total: 26
+artifact_total: 28
 common:
 - group: agent
   href: https://artifacts.apis.io/invoicexml-com/agentic-access/invoicexml-com-agentic-access.yml
@@ -252,8 +257,46 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.invoicexml.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/invoicexml-com/terms/invoicexml-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/invoicexml-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/invoicexml-com/privacy/invoicexml-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/invoicexml-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/invoicexml-com/compliance/invoicexml-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/invoicexml-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/invoicexml-com/eligibility/invoicexml-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/invoicexml-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/invoicexml-com/ai-preferences/invoicexml-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/invoicexml-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/invoicexml-com/data-license/invoicexml-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/invoicexml-com-data-license.yml
 created: '2026-10-30'
 description: InvoiceXML provides a RESTful e‑invoicing service that creates, validates, converts, renders, extracts and validates invoices in multiple European standards (Peppol BIS, XRechnung, Factur‑X, ZUGFeRD, UBL, CII). The platform offers a public OpenAPI 3.1 specification, free online conversion tools, a 30‑day free trial with no credit‑card required, and detailed documentation covering API reference, pricing, and compliance. It targets businesses needing automated invoice processing and compliance with EN 16931. The service is hosted at api.invoicexml.com and documented at www.invoicexml.com.
+finops:
+- has_sources: true
+  method: derived
+  name: invoicexml-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: invoicexml-com-finops
+  template: true
 image: https://www.invoicexml.com/img/logo.svg
 json_schemas:
 - name: CreateInvoiceEmailRequest
@@ -265,6 +308,9 @@ json_schemas:
 - name: CreateOrderRequest
   property_count: 2
   slug: invoicexml-com-create-order-request
+- name: EmailSendResponse
+  property_count: 2
+  slug: invoicexml-com-email-send-response
 - name: InvoiceJsonResponse
   property_count: 3
   slug: invoicexml-com-invoice-json-response
@@ -284,21 +330,21 @@ modified: '2026-10-30'
 name: invoicexml-com
 nav: Providers
 network: true
-overview: 'invoicexml-com publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Convert API, Create API, Embed API, and 8 more. Tagged areas include Company, E-Invoicing, Finance, Compliance, and European Standards.
+overview: 'invoicexml-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Convert API, Create API, Embed API, and 8 more. Tagged areas include Company, E-Invoicing, Finance, Compliance, and European Standards.
 
 
   The invoicexml-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  invoicexml-com''s developer surface includes changelog, documentation, API reference, pricing, engineering blog, and 26 more developer resources.'
+  invoicexml-com''s developer surface includes changelog, documentation, API reference, pricing, engineering blog, and 32 more developer resources.'
 plans:
-- name: Invoicexml Com Plans Pricing
+- name: invoicexml-com Plans Pricing
   plan_count: 4
   slug: invoicexml-com-plans-pricing
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Invoicexml Com Rate Limits
+  name: invoicexml-com Rate Limits
   slug: invoicexml-com-rate-limits
 rules:
 - authorship: generated
@@ -314,29 +360,52 @@ rules:
     warn: 5
   slug: invoicexml-com-rules
 scopes:
-- name: Invoicexml Com Scopes
+- name: invoicexml-com Scopes
   scope_count: 0
   slug: invoicexml-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 47.6
+  band: strong
+  composite: 58.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.93
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 43
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 93.6
     contract_governance: 35.6
-    contract_quality: 55.8
-    developer_ergonomics: 27.9
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 58.0
+    contract_quality: 62.8
+    developer_ergonomics: 42.1
+    discoverability: 73.2
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -352,26 +421,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/invoicexml-com/invoicexml-com-2026-11-03T134008.png
 security:
 - kind: authentication
-  name: Invoicexml Com Authentication
+  name: invoicexml-com Authentication
   slug: invoicexml-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Invoicexml Com Domain Security
+  name: invoicexml-com Domain Security
   slug: invoicexml-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: trust-center
-  name: Invoicexml Com Trust Center
+  name: invoicexml-com Trust Center
   slug: invoicexml-com-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
 slug: invoicexml-com

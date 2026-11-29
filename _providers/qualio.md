@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 10
@@ -271,6 +275,36 @@ common:
   title: ''
   type: Website
   url: https://qualio.com
+- group: commercial
+  href: https://artifacts.apis.io/qualio/terms/qualio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qualio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qualio/privacy/qualio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qualio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qualio/compliance/qualio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/qualio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/qualio/eligibility/qualio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qualio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/qualio/ai-preferences/qualio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/qualio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/qualio/data-license/qualio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/qualio-data-license.yml
 created: '2026-07-17'
 description: Qualio is an AI-powered quality management system (QMS) and compliance platform built for life sciences companies — medical devices, pharmaceuticals, biotech, software as a medical device (SaMD), cosmetics, cannabis and contract research organizations. It unifies document control, quality events (CAPAs, deviations, non-conformances), training records, design controls, risk and change management, supplier management, audits and compliance intelligence in one audit-ready system. Qualio exposes a RESTful Developer API (OpenAPI 3.1.0, base URL https://api.qualio.com) providing secure, API-key-authenticated programmatic access to documents, events, training, users, suppliers, design controls and compliance data, letting teams automate quality processes and integrate the QMS with the rest of their toolchain.
 finops:
@@ -287,18 +321,18 @@ modified: '2026-07-20'
 name: Qualio
 nav: Providers
 network: true
-overview: 'Qualio publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Trail API, Change Management API, Compliance Intelligence API, and 8 more. Tagged areas include Company, Quality Management, Life Sciences, Compliance, and Document Control.
+overview: 'Qualio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Audit Trail API, Change Management API, Compliance Intelligence API, and 8 more. Tagged areas include Company, Quality Management, Life Sciences, Compliance, and Document Control.
 
 
   The Qualio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Qualio''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 22 more developer resources.'
+  Qualio''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 28 more developer resources.'
 plans:
 - name: Qualio Plans Pricing
   plan_count: 3
   slug: qualio-plans-pricing
-random_paper: 3
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -314,9 +348,26 @@ rules:
   slug: qualio-rules
 score:
   band: developing
-  composite: 51.7
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.05
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -324,13 +375,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 53.0
+    contract_quality: 61.6
     developer_ergonomics: 42.3
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 51.7
+    operational_transparency: 14.3
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -346,9 +397,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

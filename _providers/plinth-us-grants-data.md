@@ -22,58 +22,131 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
-    pagination_ratio: false
+    onboarding_descriptor: true
+    openapi_examples: verified
+    operation_distinctiveness: false
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.9
-  scored_at: '2026-11-06'
-api_count: 1
+  score: 58.5
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 12
+  human_in_the_loop: 0
+  name: Plinth US Grants Data Agentic Access
+  operation_count: 40
+  slug: plinth-us-grants-data-agentic-access
+  summary_line: 40 operations · 12 acting
+api_count: 2
 apis:
-- baseURL: https://data.useplinth.com/api
+- baseURL: https://data.useplinth.com
   baseurl_source: declared
-  description: Plain-English questions answered with SQL the service writes itself.
+  description: Plain-English questions answered with SQL the service writes itself. As of 2026-11-08 the developer docs describe plain-English analysis as a site feature (Ask-the-data chat), not a callable endpoint,
   name: Plinth US Grants Data Analyze API
   slug: plinth-us-grants-data-analyze-api
-- baseURL: https://data.useplinth.com/api
+- baseURL: https://data.useplinth.com
   baseurl_source: declared
   description: 'The funder-grantee graph: grants, funders, recipients and aggregates.'
   name: Plinth US Grants Data Grants API
   slug: plinth-us-grants-data-grants-api
-- baseURL: https://data.useplinth.com/api
+- baseURL: https://data.useplinth.com
   baseurl_source: declared
   description: Per-organization profiles, financials and IRS compliance facets.
   name: Plinth US Grants Data Organizations API
   slug: plinth-us-grants-data-organizations-api
-- baseURL: https://data.useplinth.com/api
+- baseURL: https://data.useplinth.com
   baseurl_source: declared
   description: Turn an organization name into an EIN and a canonical URL. No key required.
   name: Plinth US Grants Data Resolve API
   slug: plinth-us-grants-data-resolve-api
-- baseURL: https://data.useplinth.com/api
+- baseURL: https://data.useplinth.com
   baseurl_source: declared
   description: Ad-hoc read-only SQL over the warehouse. Paid keys only.
   name: Plinth US Grants Data SQL API
   slug: plinth-us-grants-data-sql-api
-artifact_total: 19
+- baseURL: https://data.useplinth.com
+  baseurl_source: declared
+  description: Saved grant-monitoring subscriptions (create, update, delete, run on demand) and their run history.
+  name: Plinth US Grants Data Pulse API
+  slug: plinth-us-grants-data-pulse-api
+- baseURL: https://data.useplinth.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Bulk lookup of many organizations in one request, with a discoverable list of selectable fields.
+  name: Plinth US Grants Data Batch API
+  slug: plinth-us-grants-data-batch-api
+- baseURL: https://data.useplinth.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: Getting a key, including the one an agent can mint for itself.
+  name: Plinth US Grants Data Credentials API
+  slug: plinth-us-grants-data-credentials-api
+- baseURL: https://data.useplinth.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: Dataset scope, source freshness, and which Candid parameters this API honors. No key required.
+  name: Plinth US Grants Data Meta API
+  slug: plinth-us-grants-data-meta-api
+artifact_total: 47
 common:
+- group: agent
+  href: https://artifacts.apis.io/plinth-us-grants-data/agentic-access/plinth-us-grants-data-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/plinth-us-grants-data-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/plinth-us-grants-data/finops/plinth-us-grants-data-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/plinth-us-grants-data-finops.yml
+- group: design
+  href: https://artifacts.apis.io/plinth-us-grants-data/rules/plinth-us-grants-data-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/plinth-us-grants-data-rules.yml
+- group: design
+  href: https://artifacts.apis.io/plinth-us-grants-data/json-ld/plinth-us-grants-data-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/plinth-us-grants-data-context.jsonld
+- group: operate
+  href: https://artifacts.apis.io/plinth-us-grants-data/lifecycle/plinth-us-grants-data-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/plinth-us-grants-data-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/plinth-us-grants-data/hosts/plinth-us-grants-data-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/plinth-us-grants-data-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/plinth-us-grants-data/vendors/plinth-us-grants-data-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/plinth-us-grants-data-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.useplinth.com/about/team
 - group: other
   href: https://artifacts.apis.io/plinth-us-grants-data/capabilities/plinth-us-grants-data-capability-edges.yml
   title: ''
@@ -206,56 +279,157 @@ common:
   title: ''
   type: Plans
   url: plans/plinth-us-grants-data-plans-pricing.yml
-- group: build
-  href: https://artifacts.apis.io/plinth-us-grants-data/packages/plinth-us-grants-data-packages.yml
-  title: ''
-  type: Packages
-  url: packages/plinth-us-grants-data-packages.yml
 - group: agent
   href: https://artifacts.apis.io/plinth-us-grants-data/skills/_index.yml
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/plinth-us-grants-data/terms/plinth-us-grants-data-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plinth-us-grants-data-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plinth-us-grants-data/privacy/plinth-us-grants-data-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plinth-us-grants-data-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/plinth-us-grants-data/eligibility/plinth-us-grants-data-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/plinth-us-grants-data-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/plinth-us-grants-data/ai-preferences/plinth-us-grants-data-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/plinth-us-grants-data-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/plinth-us-grants-data/data-license/plinth-us-grants-data-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/plinth-us-grants-data-data-license.yml
 created: '2026-08-13'
 description: 'A JSON API over the entire US grantmaking universe — about 205,000 grantmaking foundations and 17.9 million grants, read from public IRS Form 990, 990-EZ and 990-PF e-file filings and the IRS Business Master File. The funder-grantee graph traverses in both directions: filter by funder_id for everything a foundation funded, or by recip_id for every funder behind a nonprofit. Offers REST endpoints for grants, organization profiles, an IRS compliance and OFAC screen, an ad-hoc read-only SQL endpoint over a 31-table warehouse, and a hosted OAuth 2.1 MCP connector for AI agents. Entity resolution is free and unmetered. Published by Plinth, trading name of Time to Spare Ltd (UK Companies House 11530023), which also operates plinth.org.uk in the UK.'
 finops:
 - has_sources: true
   method: derived
-  name: Plinth Us Grants Data Finops
+  name: Plinth US Grants Data Finops
   primary_unit: subscription
   service_category: ''
   slug: plinth-us-grants-data-finops
   template: false
 image: https://data.useplinth.com/plinth-logo.svg
+json_schemas:
+- name: AgentKeyRequest
+  property_count: 3
+  slug: plinth-us-grants-data-agent-key-request
+- name: AnswerRequest
+  property_count: 1
+  slug: plinth-us-grants-data-answer-request
+- name: BatchRequest
+  property_count: 1
+  slug: plinth-us-grants-data-batch-request
+- name: BatchResponse
+  property_count: 6
+  slug: plinth-us-grants-data-batch-response
+- name: BulkComplianceResponse
+  property_count: 8
+  slug: plinth-us-grants-data-bulk-compliance-response
+- name: ChallengeIssued
+  property_count: 5
+  slug: plinth-us-grants-data-challenge-issued
+- name: ComplianceResponse
+  property_count: 8
+  slug: plinth-us-grants-data-compliance-response
+- name: EssentialsSearchResponse
+  property_count: 9
+  slug: plinth-us-grants-data-essentials-search-response
+- name: EssentialsSearch
+  property_count: 7
+  slug: plinth-us-grants-data-essentials-search
+- name: FundersResponse
+  property_count: 9
+  slug: plinth-us-grants-data-funders-response
+- name: GovFundingResponse
+  property_count: 6
+  slug: plinth-us-grants-data-gov-funding-response
+- name: MetaResponse
+  property_count: 8
+  slug: plinth-us-grants-data-meta-response
+- name: PremierResponse
+  property_count: 11
+  slug: plinth-us-grants-data-premier-response
+- name: PulseCreate
+  property_count: 7
+  slug: plinth-us-grants-data-pulse-create
+- name: PulsePatch
+  property_count: 8
+  slug: plinth-us-grants-data-pulse-patch
+- name: RecipientsResponse
+  property_count: 9
+  slug: plinth-us-grants-data-recipients-response
+- name: SqlResponse
+  property_count: 6
+  slug: plinth-us-grants-data-sql-response
+- name: SummaryResponse
+  property_count: 5
+  slug: plinth-us-grants-data-summary-response
+- name: TransactionsResponse
+  property_count: 9
+  slug: plinth-us-grants-data-transactions-response
+- name: TrialKey
+  property_count: 17
+  slug: plinth-us-grants-data-trial-key
+- name: UnlockResult
+  property_count: 6
+  slug: plinth-us-grants-data-unlock-result
+jsonld:
+- class_count: 42
+  name: Plinth Us Grants Data Context
+  property_count: 135
+  slug: plinth-us-grants-data-context
 layout: provider
 mcp_servers:
 - description: ''
   name: Plinth US Grants Data MCP Server
   slug: mcp
-modified: '2026-08-14'
+modified: '2026-11-08'
 name: Plinth US Grants Data
 nav: Providers
 network: true
-overview: 'Plinth US Grants Data publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analyze API, Grants API, Organizations API, and 2 more. Tagged areas include Philanthropy, Grants, Non-Profit, Foundations, and IRS 990.
+overview: 'Plinth US Grants Data publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Analyze API, Grants API, Organizations API, and 6 more. Tagged areas include Philanthropy, Grants, Non-Profit, Foundations, and IRS 990.
 
 
-  The Plinth US Grants Data catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Plinth US Grants Data catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Plinth US Grants Data''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 24 more developer resources.'
+  Plinth US Grants Data''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 36 more developer resources.'
 plans:
-- name: Plinth Us Grants Data Plans Pricing
+- name: Plinth US Grants Data Plans Pricing
   plan_count: 4
   slug: plinth-us-grants-data-plans-pricing
-- name: Plinth Us Grants Data Price Estimates
+- name: Plinth US Grants Data Price Estimates
   plan_count: 0
   slug: plinth-us-grants-data-price-estimates
-random_paper: 23
+random_paper: 7
 rate_limits:
-- limit_count: 0
-  name: Plinth Us Grants Data Rate Limits
+- limit_count: 5
+  name: Plinth US Grants Data Rate Limits
   slug: plinth-us-grants-data-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 117
+  extends:
+  - spectral:oas
+  name: Plinth US Grants Data API Rules
+  rule_count: 76
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 3
+    warn: 9
+  slug: plinth-us-grants-data-rules
 - authorship: unmarked
   effective_rule_count: 51
   extends:
@@ -269,36 +443,54 @@ rules:
     warn: 1
   slug: plinth-us-grants-data-spectral
 scopes:
-- name: Plinth Us Grants Data Scopes
+- name: Plinth US Grants Data Scopes
   scope_count: 1
   slug: plinth-us-grants-data-scopes
   summary_line: 1 scope
 score:
-  band: strong
-  composite: 58.5
+  band: exemplar
+  composite: 71.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.04
+      facet: regulatory
+      mean: 13.3
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.47
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 60.8
-    catalog_earned_first_party: 17.0
-    catalog_gap: 54.3
+    artifact_dirs: 40
+    catalog_earned: 93.5
+    catalog_earned_first_party: 29.0
+    catalog_gap: 21.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
-    contract_governance: 44.7
-    contract_quality: 51.4
+    access_clarity: 83.0
+    contract_governance: 47.0
+    contract_quality: 77.6
     developer_ergonomics: 56.5
-    discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 58.5
+    discoverability: 93.3
+    operational_transparency: 45.2
+  previous_composite: 71.5
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 5
+      total: 9
     mcp: first-party
     skills: derived
   regulatory:
@@ -307,8 +499,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -316,26 +508,26 @@ score:
 screenshot: https://apis.io/screenshots/plinth-us-grants-data/plinth-us-grants-data-2026-08-17T081307.png
 security:
 - kind: authentication
-  name: Plinth Us Grants Data Authentication
+  name: Plinth US Grants Data Authentication
   slug: plinth-us-grants-data-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Plinth Us Grants Data Domain Security
+  name: Plinth US Grants Data Domain Security
   slug: plinth-us-grants-data-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Plinth Us Grants Data Vulnerability Disclosure
+  name: Plinth US Grants Data Vulnerability Disclosure
   slug: plinth-us-grants-data-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4
 skills:
-- name: Profile a grantmaking foundation
+- name: profile-a-grantmaking-foundation
   slug: plinth-us-grants-data-profile-a-funder
-- name: Query the grants warehouse with SQL
+- name: query-the-grants-warehouse-with-sql
   slug: plinth-us-grants-data-query-the-warehouse
-- name: Resolve an organization name to an EIN
+- name: resolve-an-organization-name-to-an-ein
   slug: plinth-us-grants-data-resolve-an-organization
-- name: Find who funds a nonprofit
+- name: find-who-funds-a-nonprofit
   slug: plinth-us-grants-data-who-funds-this-nonprofit
 slug: plinth-us-grants-data
 tags:

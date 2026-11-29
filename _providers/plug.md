@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
-  name: Plug Agentic Access
+  name: Malga Agentic Access
   operation_count: 84
   slug: plug-agentic-access
   summary_line: 84 operations · 46 acting
@@ -384,14 +388,14 @@ modified: '2026-07-20'
 name: Malga
 nav: Providers
 network: true
-overview: 'Malga publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including 3DS2 Malga API, Cards API, Charges API, and 16 more. Tagged areas include Company, Payments, Payment Orchestration, Payment Gateway, and Fintech.
+overview: 'Malga publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including 3DS2 Malga API, Cards API, Charges API, and 16 more. Tagged areas include Company, Payments, Payment Orchestration, Payment Gateway, and Fintech.
 
 
   The Malga catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Malga''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, changelog, authentication, and 30 more developer resources.'
-random_paper: 8
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -407,9 +411,26 @@ rules:
   slug: plug-rules
 score:
   band: developing
-  composite: 48.8
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.02
+      facet: regulatory
+      mean: 19.5
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.0
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -417,12 +438,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 31.8
-    contract_quality: 59.4
+    contract_quality: 61.8
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -430,7 +451,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 48.8
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -446,9 +467,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -456,11 +477,11 @@ score:
 screenshot: https://apis.io/screenshots/plug/plug-2026-08-17T081311.png
 security:
 - kind: authentication
-  name: Plug Authentication
+  name: Malga Authentication
   slug: plug-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Plug Domain Security
+  name: Malga Domain Security
   slug: plug-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

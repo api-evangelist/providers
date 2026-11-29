@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
-    event_surface_described: true
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -245,6 +249,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/palla-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/palla/terms/palla-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/palla-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/palla/privacy/palla-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/palla-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/palla/eligibility/palla-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/palla-eligibility.yml
 created: '2026-07-17'
 description: 'Palla Financial is a fintech infrastructure company that powers instant cross-border peer-to-peer (P2P) money transfers to 180+ countries. The Palla Platform Partner API lets trusted partners embed transfers into their own apps: exchange partner client credentials for a user-scoped Bearer token, then create and manage a user''s Account, encrypted Payment Methods, relationship Links, Relationships, and Transfers, with server-to-server transfer callbacks. Palla also ships embeddable UI (Embed, Checkout, Redirect) and a JavaScript Web SDK, with PCI-scoped card storage plus KYC, OFAC, card verification, fraud prevention, and transaction monitoring built in. Backed by Cowboy Ventures.'
 image: https://www.palla.com/page-preview.png
@@ -259,8 +278,8 @@ overview: 'Palla is listed with 7 APIs on the [APIs.io](https://apis.io/) networ
   The Palla catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Palla''s developer surface includes documentation, API reference, authentication, and 26 more developer resources.'
-random_paper: 18
+  Palla''s developer surface includes documentation, API reference, authentication, and 29 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -276,9 +295,26 @@ rules:
   slug: palla-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 38.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.73
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -286,13 +322,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 23.9
+    contract_quality: 25.8
     developer_ergonomics: 51.8
     discoverability: 78.6
-    operational_transparency: 26.3
-  previous_composite: 39.7
+    operational_transparency: 31.0
+  previous_composite: 40.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -312,9 +348,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

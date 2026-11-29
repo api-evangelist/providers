@@ -1,0 +1,200 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 6.9
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API documentation for FairWhere meetup planning service
+  name: FairWhere API
+  slug: fairwhere-api
+artifact_total: 3
+common:
+- group: design
+  href: https://artifacts.apis.io/fairwhere-com/conformance/fairwhere-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/fairwhere-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/fairwhere-com/llms/fairwhere-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/fairwhere-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/fairwhere-com/mcp/fairwhere-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/fairwhere-com-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/fairwhere-com/well-known/fairwhere-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/fairwhere-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/fairwhere-com/hosts/fairwhere-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fairwhere-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/fairwhere-com/vendors/fairwhere-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fairwhere-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.fairwhere.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.fairwhere.com/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.fairwhere.com/press
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.fairwhere.com/guides
+- group: auth
+  href: https://artifacts.apis.io/fairwhere-com/security/fairwhere-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/fairwhere-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.fairwhere.com/
+coverage:
+  checked: '2026-11-07'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were discovered despite probing known endpoints.
+  evidence:
+  - status: 0
+    url: https://api.fairwhere.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-07'
+description: FairWhere provides a free London meetup planning service that ranks curated places by journey fairness using public transport. It helps groups find meeting spots that balance travel time, distance, and fairness for all participants, avoiding the crow‑flies midpoint approach. The platform offers curated Placelists, a fairness score, and tools for groups to plan equitable meetups across London.
+image: https://www.fairwhere.com/fairwhere-og.jpg?v=20260919
+layout: provider
+mcp_servers:
+- description: Remote MCP server at www.fairwhere.com.
+  name: FairWhere MCP Server
+  slug: fairwhere-com-mcp-yml
+modified: '2026-11-07'
+name: FairWhere
+nav: Providers
+network: true
+overview: 'FairWhere is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fair Where, Meetup Planner, London, and Transport Fairness.
+
+
+  FairWhere''s developer surface includes documentation and 11 more developer resources.'
+random_paper: 21
+score:
+  band: emerging
+  composite: 14.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 14.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.95
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 9.5
+    discoverability: 68.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 14.0
+  provenance:
+    conformance: first-party
+    mcp: first-party
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: FairWhere Domain Security
+  slug: fairwhere-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: fairwhere-com
+tags:
+- Company
+- Fair Where
+- Meetup Planner
+- London
+- Transport Fairness
+website: https://www.fairwhere.com/
+---

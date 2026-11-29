@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 70
   human_in_the_loop: 0
@@ -92,13 +96,13 @@ apis:
   description: Documents attached to listings or contacts.
   name: Apex27 Documents API
   slug: apex27-documents-api
-- baseURL: https://api.apex27.co.uk
-  baseurl_source: declared
+- baseURL: https://portal-abcd1234.apex27.co.uk/api
+  baseurl_source: contract
   description: Website enquiries and valuation requests.
   name: Apex27 Enquiries API
   slug: apex27-enquiries-api
-- baseURL: https://api.apex27.co.uk
-  baseurl_source: declared
+- baseURL: https://portal-abcd1234.apex27.co.uk/api
+  baseurl_source: contract
   description: Saved listings for a portal contact.
   name: Apex27 Favourites API
   slug: apex27-favourites-api
@@ -177,8 +181,8 @@ apis:
   description: Named geographic search regions.
   name: Apex27 Search Regions API
   slug: apex27-search-regions-api
-- baseURL: https://api.apex27.co.uk
-  baseurl_source: declared
+- baseURL: https://portal-abcd1234.apex27.co.uk/api
+  baseurl_source: contract
   description: Portal inventory statistics.
   name: Apex27 Statistics API
   slug: apex27-statistics-api
@@ -350,6 +354,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/apex27/terms/apex27-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apex27-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apex27/privacy/apex27-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apex27-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apex27/eligibility/apex27-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apex27-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apex27/ai-preferences/apex27-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apex27-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apex27/data-license/apex27-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apex27-data-license.yml
 created: '2026-07-26'
 description: Apex27 Limited is a United Kingdom estate agency CRM vendor, founded in 2019 and headquartered in the UK, selling cloud software to sales, lettings and commercial agents for £35 per user per month. It sits in the middle of the UK residential value chain — between the agent and the portals — capturing leads, applicants, listings, viewings, valuations, offers, sales progression and tenancies, then syndicating listings out to Rightmove, Zoopla, OnTheMarket and others. Because the UK has no MLS and no cooperative listing database, that CRM seat is the only practical route a listing takes to market, and Apex27 is one of the private gatekeepers of it. Apex27 does operate two real HTTP APIs — the Apex27 CRM API at api.apex27.co.uk and a per-tenant Portal API that powers agency websites — but neither has a public developer portal. The documentation URL that Apex27's own published n8n node points at, docs.apex27.co.uk, returns 404, and every CRM endpoint returns 401 Unauthorised without
   a key issued inside a paid tenant. Access is customer-only, not self-serve. RESO does not apply — no RESO Web API or Data Dictionary certification exists for Apex27 or for the UK market at all, since RESO is a NAR/MLS construct with no UK counterpart. Apex27 publishes no open data; the UK's open property layer belongs to HM Land Registry and Ordnance Survey, not to the CRM vendors.
@@ -359,14 +388,14 @@ modified: '2026-07-26'
 name: Apex27
 nav: Providers
 network: true
-overview: 'Apex27 publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availability API, Branches API, Call Logs API, and 30 more. Tagged areas include Real Estate, United Kingdom, PropTech, Property Listings, and CRM.
+overview: 'Apex27 publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Availability API, Branches API, Call Logs API, and 30 more. Tagged areas include Real Estate, United Kingdom, PropTech, Property Listings, and CRM.
 
 
   The Apex27 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Apex27''s developer surface includes authentication, signup flow, pricing, changelog, engineering blog, support, and 21 more developer resources.'
-random_paper: 7
+  Apex27''s developer surface includes authentication, signup flow, pricing, changelog, engineering blog, support, and 26 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 114
@@ -382,9 +411,26 @@ rules:
   slug: apex27-rules
 score:
   band: thin
-  composite: 35.1
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.49
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
@@ -392,12 +438,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 25.4
+    contract_quality: 26.5
     developer_ergonomics: 30.4
     discoverability: 73.2
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -406,7 +452,13 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 35.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -422,9 +474,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

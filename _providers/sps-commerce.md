@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 40.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Sps Commerce Agentic Access
+  name: SPS Commerce Agentic Access
   operation_count: 6
   slug: sps-commerce-agentic-access
   summary_line: 6 operations · 2 acting
@@ -54,11 +58,30 @@ apis:
   baseurl_source: declared
   description: 'The Trading Partner Submission API allows Community Buying Organizations to automate the submission of new vendors to their Community program with SPS Commerce (create trading-partner leads, list and '
   name: SPS Commerce Trading Partner Submission API
+  phrasing_intents:
+  - id: create_lead_v1_trading_partners_post
+    intent: Submit a supplier for onboarding
+    question: How do I submit a new supplier to SPS Commerce for onboarding?
+  - id: get_forms_v1_forms_get
+    intent: List available supplier submission forms
+    question: Which supplier submission forms are available to my organization?
+  - id: get_form_v1_forms__id__get
+    intent: Get one supplier submission form
+    question: What does a specific supplier submission form contain?
+  phrasing_ops: 3
   slug: sps-commerce-trading-partner-submission-api
 - baseURL: https://api.spscommerce.com
   baseurl_source: declared
   description: Inventory API for listing and reading items by SPS item ID and creating inventory imports. Its OpenAPI is published on the SPS Dev Center CDN, but the Dev Center service catalog marks the service inac
   name: SPS Commerce Inventory API
+  phrasing_intents:
+  - id: v1-items-get
+    intent: List inventory items across partners
+    question: What inventory items do my supplier partners share?
+  - id: v1-items-get-by-id
+    intent: Get an inventory item by SPS item ID
+    question: How do I look up one item's inventory by its SPS item ID?
+  phrasing_ops: 2
   slug: sps-commerce-inventory-api
 - description: Transaction API (v5) for creating, filtering, getting and deleting EDI/XML transaction files and viewing interaction history across the SPS retail network. Documented in Dev Center; no machine-readabl
   name: SPS Commerce Transaction API
@@ -66,10 +89,15 @@ apis:
 - description: Shipping Doc API for retrieving shipping label and packing slip schemas and samples, and rendering labels (PDF/ZPL) and packing slips individually or in batches. Documented in Dev Center; no machine-r
   name: SPS Commerce Shipping Doc API
   slug: sps-commerce-shipping-doc-api
-- baseURL: https://api.spscommerce.com/submissions
-  baseurl_source: declared
+- baseURL: https://integration.api.spscommerce.com
+  baseurl_source: contract
   description: The Import API from SPS Commerce — 1 operation(s) for import.
   name: SPS Commerce Import API
+  phrasing_intents:
+  - id: v1-imports-create
+    intent: Import inventory from ItemRegistry
+    question: How do I import inventory items from ItemRegistry documents?
+  phrasing_ops: 1
   slug: sps-commerce-import-api
 artifact_total: 21
 common:
@@ -270,6 +298,31 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/user/SPSCommerce
+- group: commercial
+  href: https://artifacts.apis.io/sps-commerce/terms/sps-commerce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sps-commerce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sps-commerce/privacy/sps-commerce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sps-commerce-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sps-commerce/eligibility/sps-commerce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sps-commerce-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sps-commerce/ai-preferences/sps-commerce-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sps-commerce-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sps-commerce/data-license/sps-commerce-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sps-commerce-data-license.yml
 created: '2026-10-09'
 description: SPS Commerce (Minneapolis, MN) is a retail supply-chain network and cloud services company offering EDI, sales and item data solutions that connect suppliers, retailers, distributors, 3PLs and logistics providers across 300,000+ trading relationships. Its Dev Center (developercenter.spscommerce.com) exposes OAuth-secured API services such as the Transaction API, Shipping Doc API and Trading Partner Submission API, plus MCP documentation, and the company publishes its open SPS API Standards and Spectral ruleset on GitHub.
 image: https://www.spscommerce.com/wp-content/uploads/2019/03/sps_logo_only.png
@@ -302,21 +355,21 @@ modified: '2026-10-09'
 name: SPS Commerce
 nav: Providers
 network: true
-overview: 'SPS Commerce publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Trading Partner Submission API, Inventory API, Import API, and 2 more. Tagged areas include Company, EDI, Retail, Supply Chain, and Commerce.
+overview: 'SPS Commerce publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Trading Partner Submission API, Inventory API, Import API, and 2 more. Tagged areas include Company, EDI, Retail, Supply Chain, and Commerce.
 
 
   The SPS Commerce catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SPS Commerce''s developer surface includes sandbox, authentication, getting-started guide, documentation, signup flow, support, engineering blog, and 36 more developer resources.'
+  SPS Commerce''s developer surface includes sandbox, authentication, getting-started guide, documentation, signup flow, support, engineering blog, and 41 more developer resources.'
 plans:
-- name: Sps Commerce Plans Pricing
+- name: SPS Commerce Plans Pricing
   plan_count: 0
   slug: sps-commerce-plans-pricing
-random_paper: 6
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Sps Commerce Rate Limits
+  name: SPS Commerce Rate Limits
   slug: sps-commerce-rate-limits
 rules:
 - authorship: generated
@@ -332,36 +385,59 @@ rules:
     warn: 1
   slug: sps-commerce-rules
 score:
-  band: developing
-  composite: 49.1
+  band: strong
+  composite: 60.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.56
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 50.0
     contract_governance: 35.6
-    contract_quality: 69.9
-    developer_ergonomics: 39.9
-    discoverability: 74.1
-    operational_transparency: 50.0
+    contract_quality: 74.2
+    developer_ergonomics: 53.0
+    discoverability: 85.7
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 33.3
+      marker_coverage: 0.0
       total: 3
     mcp: derived
     skills: derived
@@ -370,25 +446,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/sps-commerce/sps-commerce-2026-10-11T130252.png
 security:
 - kind: authentication
-  name: Sps Commerce Authentication
+  name: SPS Commerce Authentication
   slug: sps-commerce-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Sps Commerce Domain Security
+  name: SPS Commerce Domain Security
   slug: sps-commerce-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: trust-center
-  name: Sps Commerce Trust Center
+  name: SPS Commerce Trust Center
   slug: sps-commerce-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018
 skill_count: 2

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Cabela's offers an online storefront for hunting, fishing, camping, and outdoor gear, along with store locator, customer service, and loyalty program pages. No public developer API is currently docume
@@ -120,7 +124,7 @@ description: Cabela's is a specialty retailer of hunting, fishing, camping, and 
 finops:
 - has_sources: false
   method: generated
-  name: Cabelas Finops
+  name: Cabela's Finops
   primary_unit: request
   service_category: API
   slug: cabelas-finops
@@ -136,7 +140,7 @@ overview: 'Cabela''s publishes no API. The 1 entry listed on the [APIs.io](https
 
   Cabela''s'' developer surface includes support and 10 more developer resources.'
 plans:
-- name: Cabelas Plans Pricing
+- name: Cabela's Plans Pricing
   plan_count: 0
   slug: cabelas-plans-pricing
 press:
@@ -155,14 +159,25 @@ press:
 - date: ''
   title: B+E Brokers $324 million Cabela's Sale-leaseback ...
   url: https://www.24-7pressrelease.com/press-release/463191/be-brokers-324-million-cabelas-sale-leaseback-through-proprietary-digital-platform
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Cabelas Rate Limits
+  name: Cabela's Rate Limits
   slug: cabelas-rate-limits
 score:
-  band: emerging
-  composite: 11.4
+  band: minimal
+  composite: 9.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 10.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.69
   coverage:
     artifact_dirs: 13
     catalog_earned: 32.0
@@ -172,21 +187,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 11.4
+  previous_composite: 9.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -195,7 +211,7 @@ score:
 screenshot: https://apis.io/screenshots/cabelas/cabelas-2026-06-20T173836.png
 security:
 - kind: domain-security
-  name: Cabelas Domain Security
+  name: Cabela's Domain Security
   slug: cabelas-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: cabelas

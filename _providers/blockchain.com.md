@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Blockchain.Com Agentic Access
-  operation_count: 35
+  name: Blockchain.com Agentic Access
+  operation_count: 66
   slug: blockchain.com-agentic-access
-  summary_line: 35 operations · 5 acting
+  summary_line: 66 operations · 5 acting
 api_count: 11
 apis:
 - description: Real-time WebSocket gateway for the Blockchain.com Exchange. Anonymous channels stream heartbeat, L2/L3 order books, prices, symbols, ticker and trades; authenticated channels cover auth, balances and
@@ -78,23 +82,23 @@ apis:
 - description: Open-source Wallet API service (service-my-wallet-v3) that runs locally and exposes HTTP endpoints for creating wallets, sending payments, and checking balances against Blockchain.com wallets, plus th
   name: Blockchain.com Wallet API
   slug: blockchaincom-wallet-api
-- baseURL: https://api.blockchain.com/v3/exchange
-  baseurl_source: declared
+- baseURL: https://api.blockchain.info/partner-gateway/partner-api
+  baseurl_source: contract
   description: Available currencies, regions, and payment methods for the partner account.
   name: Blockchain.com Eligibility API
   slug: blockchain.com-eligibility-api
-- baseURL: https://api.blockchain.com/v3/exchange
-  baseurl_source: declared
+- baseURL: https://api.blockchain.info/nft-market-api
+  baseurl_source: contract
   description: The nft API from Blockchain.com — 1 operation(s) for nft.
   name: Blockchain.com Nft API
   slug: blockchain.com-nft-api
-- baseURL: https://api.blockchain.com/v3/exchange
-  baseurl_source: declared
+- baseURL: https://api.blockchain.info/nft-market-api
+  baseurl_source: contract
   description: The nft_v2 API from Blockchain.com — 2 operation(s) for nft_v2.
   name: Blockchain.com Nft V2 API
   slug: blockchain.com-nft-v2-api
-- baseURL: https://api.blockchain.com/v3/exchange
-  baseurl_source: declared
+- baseURL: https://api.blockchain.info/partner-gateway/partner-api
+  baseurl_source: contract
   description: Order listing and lookup.
   name: Blockchain.com Orders API
   slug: blockchain.com-orders-api
@@ -103,13 +107,13 @@ apis:
   description: Get account status and initiate deposits and withdrawals
   name: Blockchain.com Payments API
   slug: blockchain.com-payments-api
-- baseURL: https://api.blockchain.com/v3/exchange
-  baseurl_source: declared
+- baseURL: https://api.blockchain.info/nft-market-api
+  baseurl_source: contract
   description: The Public API from Blockchain.com — 3 operation(s) for public.
   name: Blockchain.com Public API
   slug: blockchain.com-public-api
-- baseURL: https://api.blockchain.com/v3/exchange
-  baseurl_source: declared
+- baseURL: https://api.blockchain.info/partner-gateway/partner-api
+  baseurl_source: contract
   description: Real-time buy quotes.
   name: Blockchain.com Quote API
   slug: blockchain.com-quote-api
@@ -120,6 +124,7 @@ apis:
   slug: blockchain.com-trading-api
 - baseURL: https://api.blockchain.com/v3/exchange
   baseurl_source: declared
+  conformant_ops: 1
   description: Retrieve current prices and markets
   name: Blockchain.com Unauthenticated API
   slug: blockchain.com-unauthenticated-api
@@ -146,6 +151,7 @@ apis:
   slug: blockchain.com-charts-api
 - baseURL: https://api.blockchain.info
   baseurl_source: declared
+  conformant_ops: 0
   description: Bitcoin exchange rates and fiat conversion.
   name: Blockchain.com Market Data API
   slug: blockchain.com-market-data-api
@@ -156,11 +162,13 @@ apis:
   slug: blockchain.com-network-api
 - baseURL: https://api.blockchain.info
   baseurl_source: declared
+  conformant_ops: 0
   description: Mining pool distribution.
   name: Blockchain.com Pools API
   slug: blockchain.com-pools-api
 - baseURL: https://api.blockchain.info
   baseurl_source: declared
+  conformant_ops: 1
   description: Real-time blockchain statistics.
   name: Blockchain.com Stats API
   slug: blockchain.com-stats-api
@@ -372,6 +380,21 @@ common:
   title: ''
   type: Website
   url: https://www.blockchain.com/api
+- group: commercial
+  href: https://artifacts.apis.io/blockchain.com/terms/blockchain.com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blockchain.com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blockchain.com/compliance/blockchain.com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/blockchain.com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/blockchain.com/eligibility/blockchain.com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blockchain.com-eligibility.yml
 created: '2026-08-02'
 description: Blockchain.com is a cryptocurrency financial services company that operates the Blockchain.com Explorer (one of the longest-running Bitcoin block explorers), a self-custody and custodial wallet, an institutional spot exchange, and Blockchain.com Pay, an embeddable fiat-to-crypto on-ramp and off-ramp for partners. Its public API surface spans the Exchange REST API (market data, trading, deposits and withdrawals, authenticated with an X-API-Token header), a FIX-named WebSocket trading and market-data gateway, the Pay Partner API (eligibility, quotes and orders, authenticated with public and private API key headers plus order webhooks), the free Blockchain Data, Simple Query, Exchange Rates and Charts & Statistics APIs on blockchain.info, a real-time blockchain WebSocket notification stream, an NFT Market API, and the open-source Wallet API service (service-my-wallet-v3) with first-party client libraries for Python, Node.js, Ruby, PHP and Java.
 image: https://www.blockchain.com/static/apple-touch-icon.png
@@ -384,17 +407,17 @@ modified: '2026-08-02'
 name: Blockchain.com
 nav: Providers
 network: true
-overview: 'Blockchain.com publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including NFT Market API, Eligibility API, Nft API, and 25 more. Tagged areas include Cryptocurrency, Bitcoin, Blockchain, Exchange, and Trading.
+overview: 'Blockchain.com publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including NFT Market API, Eligibility API, Nft API, and 25 more. Tagged areas include Cryptocurrency, Bitcoin, Blockchain, Exchange, and Trading.
 
 
   The Blockchain.com catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Blockchain.com''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 30 more developer resources.'
-random_paper: 11
+  Blockchain.com''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 33 more developer resources.'
+random_paper: 25
 rate_limits:
 - limit_count: 2
-  name: Blockchain.Com Rate Limits
+  name: Blockchain.com Rate Limits
   slug: blockchain.com-rate-limits
 rules:
 - authorship: generated
@@ -410,15 +433,32 @@ rules:
     warn: 11
   slug: blockchain.com-rules
 scopes:
-- name: Blockchain.Com Scopes
+- name: Blockchain.com Scopes
   scope_count: 2
   slug: blockchain.com-scopes
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 51.0
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.57
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 57.9
     catalog_earned_first_party: 8.0
     catalog_gap: 57.1
@@ -426,13 +466,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 41.9
+    contract_quality: 44.5
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 52.6
-  previous_composite: 51.0
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -449,8 +495,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -458,15 +504,15 @@ score:
 screenshot: https://apis.io/screenshots/blockchain.com/blockchain.com-2026-08-07T162627.png
 security:
 - kind: authentication
-  name: Blockchain.Com Authentication
+  name: Blockchain.com Authentication
   slug: blockchain.com-authentication
   summary_line: apiKey/oauth2 · 5 schemes
 - kind: domain-security
-  name: Blockchain.Com Domain Security
+  name: Blockchain.com Domain Security
   slug: blockchain.com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Blockchain.Com Vulnerability Disclosure
+  name: Blockchain.com Vulnerability Disclosure
   slug: blockchain.com-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 3

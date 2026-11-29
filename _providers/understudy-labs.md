@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -274,6 +278,31 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/understudy-labs-download-warm-and-chat.yml
+- group: commercial
+  href: https://artifacts.apis.io/understudy-labs/terms/understudy-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/understudy-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/understudy-labs/privacy/understudy-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/understudy-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/understudy-labs/eligibility/understudy-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/understudy-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/understudy-labs/ai-preferences/understudy-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/understudy-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/understudy-labs/data-license/understudy-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/understudy-labs-data-license.yml
 created: '2026-07-17'
 description: Understudy Labs (YC S26) is an LLM gateway and model-optimization platform that helps teams move repeated production LLM workloads onto open-weight models they own. The Understudy gateway is a drop-in replacement for the Anthropic and OpenAI API endpoints that captures request/response traces by project and workload, routes measured slices of traffic to managed open models, and falls back safely. A REST control plane manages keys, projects, workloads, routing, captures, evaluation cohorts, and reporting, while the MIT-licensed understudy-agent-tools repo ships a CLI, a coding-agent skill library, a local MCP server, and Understudy Desktop with a documented loopback OpenAPI 3.1 contract.
 image: https://bookface-images.s3.amazonaws.com/small_logos/034b1bab6d92bd99439aee47bf2312630046798c.png
@@ -286,13 +315,13 @@ modified: '2026-07-21'
 name: Understudy Labs
 nav: Providers
 network: true
-overview: 'Understudy Labs publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capabilities API, Conversations API, Downloads API, and 9 more. Tagged areas include Artificial Intelligence, LLM Gateway, Machine Learning, Open Source, and Model Routing.
+overview: 'Understudy Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Capabilities API, Conversations API, Downloads API, and 9 more. Tagged areas include Artificial Intelligence, LLM Gateway, Machine Learning, Open Source, and Model Routing.
 
 
   The Understudy Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Understudy Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, CLI, and 22 more developer resources.'
+  Understudy Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, CLI, and 27 more developer resources.'
 random_paper: 14
 rules:
 - authorship: generated
@@ -309,9 +338,26 @@ rules:
   slug: understudy-labs-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.08
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -319,13 +365,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 43.0
+    contract_quality: 48.8
     developer_ergonomics: 71.4
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 44.4
+    operational_transparency: 19.0
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -341,9 +387,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

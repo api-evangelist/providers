@@ -23,30 +23,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 71.5
-  scored_at: '2026-11-06'
+  score: 73.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Cuvo Co Agentic Access
+  name: Cuvo Health Agentic Access
   operation_count: 25
   slug: cuvo-co-agentic-access
   summary_line: 25 operations · 8 acting
@@ -82,7 +86,7 @@ apis:
   description: Deployment health
   name: Cuvo Health Status API
   slug: cuvo-co-status-api
-artifact_total: 24
+artifact_total: 28
 asyncapis:
 - description: ''
   name: Cuvo Co Webhooks
@@ -268,6 +272,14 @@ common:
   url: https://cuvo.co/
 created: '2026-11-04'
 description: Cuvo Health is a white‑label telehealth platform that enables med spas, DTC brands and clinics to launch fully‑compliant telehealth services. It provides licensed providers, pharmacy fulfillment, GLP‑1, HRT, peptide programs, $25 consults, and a turnkey software suite across all 50 US states, with no revenue share for partners.
+finops:
+- has_sources: true
+  method: derived
+  name: Cuvo Health Finops
+  primary_unit: seat
+  service_category: ''
+  slug: cuvo-co-finops
+  template: false
 image: https://cuvo.co/seo/og-image.png
 json_schemas:
 - name: AcpCheckoutSession
@@ -285,6 +297,15 @@ json_schemas:
 - name: AskResponse
   property_count: 4
   slug: cuvo-co-ask-response
+- name: HealthResponse
+  property_count: 2
+  slug: cuvo-co-health-response
+- name: JsonRpcRequest
+  property_count: 4
+  slug: cuvo-co-json-rpc-request
+- name: JsonRpcResponse
+  property_count: 4
+  slug: cuvo-co-json-rpc-response
 - name: McpServerCard
   property_count: 7
   slug: cuvo-co-mcp-server-card
@@ -302,7 +323,7 @@ modified: '2026-11-04'
 name: Cuvo Health
 nav: Providers
 network: true
-overview: 'Cuvo Health publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Acp API, Content API, and 3 more. Tagged areas include Telehealth, White‑Label Platform, Pharmacy Fulfillment, and Brand Licensing.
+overview: 'Cuvo Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including A2a API, Acp API, Content API, and 3 more. Tagged areas include Telehealth, White‑Label Platform, Pharmacy Fulfillment, and Brand Licensing.
 
 
   The Cuvo Health catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -310,13 +331,13 @@ overview: 'Cuvo Health publishes 6 API contracts indexed on the [APIs.io](https:
 
   Cuvo Health''s developer surface includes CLI, changelog, authentication, pricing, engineering blog, getting-started guide, documentation, and 31 more developer resources.'
 plans:
-- name: Cuvo Co Plans Pricing
+- name: Cuvo Health Plans Pricing
   plan_count: 6
   slug: cuvo-co-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 3
-  name: Cuvo Co Rate Limits
+  name: Cuvo Health Rate Limits
   slug: cuvo-co-rate-limits
 rules:
 - authorship: generated
@@ -333,21 +354,40 @@ rules:
   slug: cuvo-co-rules
 score:
   band: strong
-  composite: 63.6
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.68
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 81.8
+    artifact_dirs: 36
+    catalog_earned: 84.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 33.3
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 78.9
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 68.6
+    contract_quality: 70.4
     developer_ergonomics: 51.8
-    discoverability: 56.7
-    operational_transparency: 73.7
+    discoverability: 76.7
+    operational_transparency: 66.7
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -364,27 +404,27 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Cuvo Co Authentication
+  name: Cuvo Health Authentication
   slug: cuvo-co-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Cuvo Co Domain Security
+  name: Cuvo Health Domain Security
   slug: cuvo-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cuvo Co Vulnerability Disclosure
+  name: Cuvo Health Vulnerability Disclosure
   slug: cuvo-co-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Cuvo Co Trust Center
+  name: Cuvo Health Trust Center
   slug: cuvo-co-trust-center
   summary_line: SOC 2, HIPAA
 skill_count: 1

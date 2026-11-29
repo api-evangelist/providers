@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Engagespark Agentic Access
+  name: engageSPARK Agentic Access
   operation_count: 23
   slug: engagespark-agentic-access
   summary_line: 23 operations · 12 acting
@@ -86,7 +90,7 @@ apis:
   description: The Whats App API from engageSPARK — 3 operation(s) for whats app.
   name: engageSPARK Whats App API
   slug: engagespark-whats-app-api
-artifact_total: 25
+artifact_total: 26
 asyncapis:
 - description: ''
   name: Engagespark Webhooks
@@ -206,29 +210,62 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/engagespark/terms/engagespark-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/engagespark-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/engagespark/privacy/engagespark-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/engagespark-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/engagespark/eligibility/engagespark-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/engagespark-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/engagespark/ai-preferences/engagespark-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/engagespark-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/engagespark/data-license/engagespark-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/engagespark-data-license.yml
 created: '2026-07-17'
 description: engageSPARK is a mobile messaging and engagement platform for reaching hard-to-reach populations in low- and middle-income countries at scale. It lets NGOs, researchers, microfinance institutions, and businesses run SMS, automated voice (IVR), WhatsApp, and pre-paid airtime top-up campaigns across 180+ countries without writing code, or programmatically through its HTTP API. The engageSPARK API (api.engagespark.com, v1) exposes token-authenticated endpoints for sending SMS, WhatsApp, and airtime top-ups, managing contacts and organizations, subscribing and unsubscribing contacts to voice and SMS campaigns, reading message and top-up history, checking organization balance, and managing files. Incoming-SMS and campaign-action webhooks let the platform push survey responses and inbound messages into external systems such as Salesforce or Qualtrics.
+finops:
+- has_sources: true
+  method: derived
+  name: engageSPARK Finops
+  primary_unit: message
+  service_category: ''
+  slug: engagespark-finops
+  template: false
 image: https://www.engagespark.com/wp-content/uploads/2017/03/engagespark_logo_small.png
 layout: provider
 modified: '2026-07-19'
 name: engageSPARK
 nav: Providers
 network: true
-overview: 'engageSPARK publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance API, Campaigns API, Contacts API, and 4 more. Tagged areas include Company, Messaging, SMS, Voice, and WhatsApp.
+overview: 'engageSPARK publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Balance API, Campaigns API, Contacts API, and 4 more. Tagged areas include Company, Messaging, SMS, Voice, and WhatsApp.
 
 
   The engageSPARK catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  engageSPARK''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 14 more developer resources.'
+  engageSPARK''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
 plans:
-- name: Engagespark Plans Pricing
+- name: engageSPARK Plans Pricing
   plan_count: 10
   slug: engagespark-plans-pricing
-- name: Engagespark Price Estimates
+- name: engageSPARK Price Estimates
   plan_count: 0
   slug: engagespark-price-estimates
-random_paper: 8
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -244,23 +281,40 @@ rules:
   slug: engagespark-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 20.4
+      score: 12.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.85
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 53.5
+    artifact_dirs: 35
+    catalog_earned: 56.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.8
+  delta: 1.3
   facets:
-    access_clarity: 59.2
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 58.0
+    contract_quality: 60.6
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 40.0
+    operational_transparency: 11.9
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -276,21 +330,21 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 12.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/engagespark/engagespark-2026-07-25T213341.png
 security:
 - kind: authentication
-  name: Engagespark Authentication
+  name: engageSPARK Authentication
   slug: engagespark-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Engagespark Domain Security
+  name: engageSPARK Domain Security
   slug: engagespark-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

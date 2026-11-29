@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 40.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Golemreach game API
@@ -50,6 +54,7 @@ apis:
   slug: golemreach-api
 - baseURL: https://golemreach.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'golemreach-com API as documented publicly: 13 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: golemreach-com API
   slug: golemreach-com-api
@@ -199,10 +204,10 @@ overview: 'golemreach-com is listed with 2 APIs on the [APIs.io](https://apis.io
 
 
   golemreach-com''s developer surface includes changelog, documentation, API reference, getting-started guide, support, and 15 more developer resources.'
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Golemreach Com Rate Limits
+  name: golemreach-com Rate Limits
   slug: golemreach-com-rate-limits
 rules:
 - authorship: generated
@@ -218,35 +223,46 @@ rules:
     warn: 1
   slug: golemreach-com-rules
 scopes:
-- name: Golemreach Com Scopes
+- name: golemreach-com Scopes
   scope_count: 0
   slug: golemreach-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.1
+  band: thin
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    base: 29.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.55
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 24.8
-    developer_ergonomics: 21.4
+    contract_quality: 27.6
+    developer_ergonomics: 42.9
     discoverability: 75.0
-    operational_transparency: 28.9
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.4
+  previous_composite: 30.5
   provenance:
     conformance: derived
     contracts:
@@ -260,21 +276,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/golemreach-com/golemreach-com-2026-11-03T132918.png
 security:
 - kind: authentication
-  name: Golemreach Com Authentication
+  name: golemreach-com Authentication
   slug: golemreach-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Golemreach Com Domain Security
+  name: golemreach-com Domain Security
   slug: golemreach-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: golemreach-com

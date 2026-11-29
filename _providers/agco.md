@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 153
   human_in_the_loop: 3
@@ -63,278 +67,278 @@ apis:
   description: Retrieve machine telemetry and sensor data.
   name: agco Telemetry API
   slug: agco-telemetry-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Activities API from Agco — 2 operation(s) for activities.
   name: Agco Activities API
   slug: agco-activities-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The ActivityRuns API from Agco — 3 operation(s) for activityruns.
   name: Agco Activity Runs API
   slug: agco-activityruns-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The AftermarketServices API from Agco — 6 operation(s) for aftermarketservices.
   name: Agco Aftermarket Services API
   slug: agco-aftermarketservices-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Agents API from Agco — 6 operation(s) for agents.
   name: Agco Agents API
   slug: agco-agents-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Authentication API from Agco — 9 operation(s) for authentication.
   name: Agco Authentication API
   slug: agco-authentication-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The AuthorizationCategories API from Agco — 4 operation(s) for authorizationcategories.
   name: Agco Authorization Categories API
   slug: agco-authorizationcategories-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The AuthorizationCodeDefinitions API from Agco — 3 operation(s) for authorizationcodedefinitions.
   name: Agco Authorization Code Definitions API
   slug: agco-authorizationcodedefinitions-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The AuthorizationCodes API from Agco — 4 operation(s) for authorizationcodes.
   name: Agco Authorization Codes API
   slug: agco-authorizationcodes-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The AuthorizationContactInformation API from Agco — 1 operation(s) for authorizationcontactinformation.
   name: Agco Authorization Contact Information API
   slug: agco-authorizationcontactinformation-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Brands API from Agco — 1 operation(s) for brands.
   name: Agco Brands API
   slug: agco-brands-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Bundles API from Agco — 2 operation(s) for bundles.
   name: Agco Bundles API
   slug: agco-bundles-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Clients API from Agco — 4 operation(s) for clients.
   name: Agco Clients API
   slug: agco-clients-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The ContentDefinitions API from Agco — 6 operation(s) for contentdefinitions.
   name: Agco Content Definitions API
   slug: agco-contentdefinitions-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The ContentRelease API from Agco — 2 operation(s) for contentrelease.
   name: Agco Content Release API
   slug: agco-contentrelease-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The ContentSubmissions API from Agco — 7 operation(s) for contentsubmissions.
   name: Agco Content Submissions API
   slug: agco-contentsubmissions-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The ContentSubmissionTypes API from Agco — 2 operation(s) for contentsubmissiontypes.
   name: Agco Content Submission Types API
   slug: agco-contentsubmissiontypes-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The DealerByCountry API from Agco — 1 operation(s) for dealerbycountry.
   name: Agco Dealer By Country API
   slug: agco-dealerbycountry-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Dealers API from Agco — 2 operation(s) for dealers.
   name: Agco Dealers API
   slug: agco-dealers-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Files API from Agco — 3 operation(s) for files.
   name: Agco Files API
   slug: agco-files-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The FileUploadIndexFields API from Agco — 1 operation(s) for fileuploadindexfields.
   name: Agco File Upload Index Fields API
   slug: agco-fileuploadindexfields-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The FileUploadTypes API from Agco — 1 operation(s) for fileuploadtypes.
   name: Agco File Upload Types API
   slug: agco-fileuploadtypes-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The GlobalImageCategories API from Agco — 2 operation(s) for globalimagecategories.
   name: Agco Global Image Categories API
   slug: agco-globalimagecategories-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The GlobalImages API from Agco — 3 operation(s) for globalimages.
   name: Agco Global Images API
   slug: agco-globalimages-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The JobRuns API from Agco — 2 operation(s) for jobruns.
   name: Agco Job Runs API
   slug: agco-jobruns-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Jobs API from Agco — 2 operation(s) for jobs.
   name: Agco Jobs API
   slug: agco-jobs-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Languages API from Agco — 2 operation(s) for languages.
   name: Agco Languages API
   slug: agco-languages-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The LicenseActivations API from Agco — 4 operation(s) for licenseactivations.
   name: Agco License Activations API
   slug: agco-licenseactivations-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Licenses API from Agco — 2 operation(s) for licenses.
   name: Agco Licenses API
   slug: agco-licenses-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Logs API from Agco — 2 operation(s) for logs.
   name: Agco Logs API
   slug: agco-logs-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Notifications API from Agco — 1 operation(s) for notifications.
   name: Agco Notifications API
   slug: agco-notifications-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The PackageReports API from Agco — 2 operation(s) for packagereports.
   name: Agco Package Reports API
   slug: agco-packagereports-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Packages API from Agco — 2 operation(s) for packages.
   name: Agco Packages API
   slug: agco-packages-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The PackageTypetoBundles API from Agco — 2 operation(s) for packagetypetobundles.
   name: Agco Package Typeto Bundles API
   slug: agco-packagetypetobundles-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Permissions API from Agco — 2 operation(s) for permissions.
   name: Agco Permissions API
   slug: agco-permissions-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The PriorityPackages API from Agco — 2 operation(s) for prioritypackages.
   name: Agco Priority Packages API
   slug: agco-prioritypackages-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Release API from Agco — 4 operation(s) for release.
   name: Agco Release API
   slug: agco-release-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Reporting API from Agco — 10 operation(s) for reporting.
   name: Agco Reporting API
   slug: agco-reporting-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Roles API from Agco — 3 operation(s) for roles.
   name: Agco Roles API
   slug: agco-roles-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Steps API from Agco — 2 operation(s) for steps.
   name: Agco Steps API
   slug: agco-steps-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The StringDefinitions API from Agco — 3 operation(s) for stringdefinitions.
   name: Agco String Definitions API
   slug: agco-stringdefinitions-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The StringTranslations API from Agco — 3 operation(s) for stringtranslations.
   name: Agco String Translations API
   slug: agco-stringtranslations-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The TranslationKeys API from Agco — 2 operation(s) for translationkeys.
   name: Agco Translation Keys API
   slug: agco-translationkeys-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The TranslationRequests API from Agco — 3 operation(s) for translationrequests.
   name: Agco Translation Requests API
   slug: agco-translationrequests-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The TranslationSets API from Agco — 9 operation(s) for translationsets.
   name: Agco Translation Sets API
   slug: agco-translationsets-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The UpdateGroupClientRelationships API from Agco — 2 operation(s) for updategroupclientrelationships.
   name: Agco Update Group Client Relationships API
   slug: agco-updategroupclientrelationships-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The UpdateGroups API from Agco — 3 operation(s) for updategroups.
   name: Agco Update Groups API
   slug: agco-updategroups-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The UpdateGroupSubscriptions API from Agco — 3 operation(s) for updategroupsubscriptions.
   name: Agco Update Group Subscriptions API
   slug: agco-updategroupsubscriptions-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The UpdateSystem API from Agco — 2 operation(s) for updatesystem.
   name: Agco Update System API
   slug: agco-updatesystem-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The UserContentDefinitions API from Agco — 2 operation(s) for usercontentdefinitions.
   name: Agco User Content Definitions API
   slug: agco-usercontentdefinitions-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Users API from Agco — 3 operation(s) for users.
   name: Agco Users API
   slug: agco-users-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The VoucherHistory API from Agco — 1 operation(s) for voucherhistory.
   name: Agco Voucher History API
   slug: agco-voucherhistory-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Vouchers API from Agco — 3 operation(s) for vouchers.
   name: Agco Vouchers API
   slug: agco-vouchers-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The File Uploads API from Agco — 1 operation(s) for file uploads.
   name: Agco File Uploads API
   slug: agco-file-uploads-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The Package Types API from Agco — 3 operation(s) for package types.
   name: Agco Package Types API
   slug: agco-package-types-api
-- baseURL: https://api.agcocorp.com
-  baseurl_source: declared
+- baseURL: https://secure.agco-ats.com
+  baseurl_source: contract
   description: The User Permissions API from Agco — 5 operation(s) for user permissions.
   name: Agco User Permissions API
   slug: agco-user-permissions-api
@@ -546,6 +550,31 @@ common:
   title: ''
   type: Website
   url: https://www.agcocorp.com/
+- group: commercial
+  href: https://artifacts.apis.io/agco/terms/agco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agco-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agco/privacy/agco-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agco-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agco/eligibility/agco-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agco-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agco/ai-preferences/agco-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agco-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agco/data-license/agco-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agco-data-license.yml
 created: '2026-05-04'
 description: 'AGCO is a global manufacturer of agricultural machinery and precision-ag technology — Fendt, Massey Ferguson, Valtra, Challenger, GSI and PTx. Its one publicly reachable machine-readable contract is the AGCO Technical Support (ATS) API at secure.agco-ats.com: a Swagger 2.0 document with 285 operations across 55 tags, served with a public Swagger UI, covering dealer records, authorization codes and vouchers, software package distribution to Electronic Diagnostic Tool (EDT) installations, a content submission and release pipeline, translation workflow, and AGCO Power aftermarket services. AGCO also publishes three first-party JSON:API profiles standardising filtering, search and change events. The AgCommand telematics API announced in 2015 for third-party developers has no reachable public documentation: the developer portal at developer.agcocorp.com no longer publishes and api.agcocorp.com is an API Gateway that authenticates every path.'
 examples:
@@ -613,13 +642,13 @@ modified: '2026-09-04'
 name: Agco
 nav: Providers
 network: true
-overview: 'Agco publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including Locations API, Machines API, Telemetry API, and 55 more. Tagged areas include Fortune 500, Agriculture, Farm Equipment, Manufacturing, and Telematics.
+overview: 'Agco publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 58 APIs, including Locations API, Machines API, Telemetry API, and 55 more. Tagged areas include Fortune 500, Agriculture, Farm Equipment, Manufacturing, and Telematics.
 
 
   The Agco catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Agco''s developer surface includes authentication, developer portal, getting-started guide, engineering blog, code examples, API reference, documentation, and 34 more developer resources.'
+  Agco''s developer surface includes authentication, developer portal, getting-started guide, engineering blog, code examples, API reference, documentation, and 39 more developer resources.'
 plans:
 - name: Agco Plans Pricing
   plan_count: 0
@@ -640,7 +669,7 @@ press:
 - date: ''
   title: AGCO to Showcase Full-Line Innovation and Smart ...
   url: https://www.prnewswire.com/news-releases/agco-to-showcase-full-line-innovation-and-smart-farming-technologies-at-agritechnica-2025-302604586.html
-random_paper: 2
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Agco Rate Limits
@@ -671,23 +700,46 @@ rules:
   slug: agco-spectral-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 48.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.72
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 54.0
     catalog_earned_first_party: 0.0
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 45.5
-    contract_quality: 59.8
+    contract_quality: 67.4
     developer_ergonomics: 54.2
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 43.3
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -703,9 +755,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

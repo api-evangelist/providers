@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,8 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -16,19 +18,22 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: unknown
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,108 +41,347 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.8
-  scored_at: '2026-11-06'
+  score: 59.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 12
   human_in_the_loop: 0
   name: Figma Agentic Access
-  operation_count: 31
+  operation_count: 50
   slug: figma-agentic-access
-  summary_line: 31 operations · 6 acting
+  summary_line: 50 operations · 12 acting
 api_count: 4
 apis:
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Figma Files API provides access to design file data including document trees, nodes, images, version history, and file metadata. Read and export design data from Figma files programmatically.
   name: Figma Files API
+  phrasing_intents:
+  - id: getFile
+    intent: Get a Figma file as JSON
+    question: How do I download a Figma file as JSON?
+  - id: getFileNodes
+    intent: Get specific nodes from a file
+    question: How do I fetch selected nodes from a Figma file?
+  - id: getImages
+    intent: Render images of nodes
+    question: How do I render Figma nodes as images?
+  - id: getImageFills
+    intent: Get download links for image fills
+    question: Where do I get the image URLs for the images inside a file?
+  - id: getFileMeta
+    intent: Get a file's metadata
+    question: What is the metadata of a Figma file?
+  - id: postFileDuplicate
+    intent: Duplicate a file
+    question: How do I copy a Figma file into a folder?
+  - id: getFileVersions
+    intent: List a file's version history
+    question: How do I see the version history of a Figma file?
+  - id: getV1FilesByFileKeyImageFills
+    intent: Get image fill URLs (legacy)
+    question: Is there an older endpoint that returns image fill URLs?
+  phrasing_ops: 8
   slug: figma-files-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Figma Projects API provides endpoints for listing team projects and retrieving project files.
   name: Figma Projects API
+  phrasing_intents:
+  - id: getTeamProjects
+    intent: List a team's projects (folders)
+    question: How do I list the top-level projects in a team?
+  - id: getProjectMeta
+    intent: Get a project's metadata
+    question: How do I read the metadata of a project?
+  - id: getProjectFiles
+    intent: List files in a project
+    question: How do I list the files inside a project?
+  phrasing_ops: 3
   slug: figma-projects-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Figma Component Sets API provides endpoints for retrieving published component set metadata from team libraries.
   name: Figma Component Sets API
+  phrasing_intents:
+  - id: getTeamComponentSets
+    intent: List published component sets in a team library
+    question: Which published component sets exist in my team library?
+  - id: getFileComponentSets
+    intent: List published component sets in a file library
+    question: What component sets are published in a file library?
+  - id: getComponentSet
+    intent: Get a published component set
+    question: How do I look up the metadata of one published component set?
+  phrasing_ops: 3
   slug: figma-component-sets-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Figma Activity Logs API provides endpoints for retrieving activity log events for an organization, enabling audit trail and compliance monitoring.
   name: Figma Activity Logs API
+  phrasing_intents:
+  - id: getActivityLogs
+    intent: List activity log events
+    question: Who changed a file in my team's design files recently?
+  phrasing_ops: 1
   slug: figma-activity-logs-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Figma Payments API provides endpoints for querying user payment information on plugins, widgets, and Community files.
   name: Figma Payments API
+  phrasing_intents:
+  - id: getPayments
+    intent: Get a user's payment info on a resource
+    question: Has a user paid for a plugin, widget or Community file?
+  phrasing_ops: 1
   slug: figma-payments-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Figma Dev Resources API provides endpoints for creating, updating, and deleting dev resources attached to design nodes, enabling design-to-code workflows.
   name: Figma Dev Resources API
+  phrasing_intents:
+  - id: getDevResources
+    intent: Get dev resources from a file
+    question: How do I get the dev resources attached to nodes in a Figma file?
+  - id: postDevResources
+    intent: Bulk create dev resources across files
+    question: How do I create dev resources for nodes across many files in one call?
+  - id: putDevResources
+    intent: Bulk update dev resources across files
+    question: Can I update dev resources in several files at once?
+  - id: deleteDevResource
+    intent: Delete a dev resource from a file
+    question: How do I remove a dev resource from a Figma file?
+  phrasing_ops: 4
   slug: figma-dev-resources-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Endpoints for managing comments and reactions on Figma files, including creating, listing, and deleting comments.
   name: Figma Comments API
+  phrasing_intents:
+  - id: getComments
+    intent: List comments on a file
+    question: What comments have been left on a Figma file?
+  - id: postComment
+    intent: Comment on a file
+    question: How do I leave a comment on a Figma file?
+  - id: deleteComment
+    intent: Delete a comment
+    question: Can I delete a comment I posted on a file?
+  - id: getCommentReactions
+    intent: List reactions to a comment
+    question: What reactions have been left on a comment?
+  - id: postCommentReaction
+    intent: React to a comment
+    question: How do I react to a comment with an emoji?
+  phrasing_ops: 5
   slug: figma-comments-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Endpoints for querying published components, component sets, and styles from team libraries.
   name: Figma Components API
+  phrasing_intents:
+  - id: getTeamComponents
+    intent: List published components in a team library
+    question: Which published components live in my team library?
+  - id: getFileComponents
+    intent: List published components in a file
+    question: What components are published in a file?
+  - id: getComponent
+    intent: Get a component by key
+    question: How do I look up a single component's metadata by its key?
+  - id: getTeamComponentSets
+    intent: List published component sets in a team library
+    question: Which component sets are published in my team library?
+  - id: getTeamStyles
+    intent: List published styles in a team library
+    question: Which styles are published in my team library?
+  phrasing_ops: 5
   slug: figma-components-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Operations for retrieving library usage and action analytics data
   name: Figma Library Analytics API
+  phrasing_intents:
+  - id: getLibraryAnalyticsUsages
+    intent: Get library usage analytics
+    question: How many times have my library components been used?
+  - id: getLibraryAnalyticsComponentActions
+    intent: Get library component action analytics
+    question: Which library components have been most copied or renamed?
+  - id: getLibraryAnalyticsComponentUsages
+    intent: Get usage of library components
+    question: Which components in a Figma library are getting used most?
+  - id: getLibraryAnalyticsStyleActions
+    intent: Get library style action analytics
+    question: Which library styles have been most copied or renamed?
+  - id: getLibraryAnalyticsStyleUsages
+    intent: Get usage of library styles
+    question: How are the styles in a library being reused in designs?
+  - id: getLibraryAnalyticsVariableActions
+    intent: Get library variable action analytics
+    question: Which library variables have been most copied or renamed?
+  - id: getLibraryAnalyticsVariableUsages
+    intent: Get usage of library variables
+    question: Which variables in a library are designers referencing?
+  phrasing_ops: 7
   slug: figma-library-analytics-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Operations related to user information and authentication
   name: Figma Users API
+  phrasing_intents:
+  - id: getMe
+    intent: Get the current user
+    question: Who am I logged in as in Figma?
+  phrasing_ops: 1
   slug: figma-users-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Get per-user, per-day AI credit usage for a plan.
   name: Figma AI Usage API
+  phrasing_intents:
+  - id: getAiUsageDaily
+    intent: Get daily AI credit usage
+    question: How many AI credits did each user spend each day on my plan?
+  phrasing_ops: 1
   slug: figma-ai-usage-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Interact with reactions to file comments.
   name: Figma Comment Reactions API
+  phrasing_intents:
+  - id: getCommentReactions
+    intent: List reactions on a comment
+    question: Who has reacted to a comment and with what emoji?
+  - id: postCommentReaction
+    intent: React to a comment with an emoji
+    question: How do I react to a comment with a heart or thumbs-up emoji?
+  - id: deleteCommentReaction
+    intent: Remove my reaction from a comment
+    question: Can I take back a reaction I left on a comment?
+  phrasing_ops: 3
   slug: figma-comment-reactions-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Get developer logs for REST API and MCP server requests in an organization.
   name: Figma Developer Logs API
+  phrasing_intents:
+  - id: getDeveloperLogs
+    intent: List developer log entries
+    question: Who made REST or MCP server requests in my organization?
+  phrasing_ops: 1
   slug: figma-developer-logs-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Get information about folders, subfolders, and files in teams.
   name: Figma Folders API
+  phrasing_intents:
+  - id: postTeamFolder
+    intent: Create a folder in a team
+    question: How do I create a top-level folder in a team?
+  - id: getTeamFolders
+    intent: List a team's top-level folders
+    question: What top-level folders exist in a team?
+  - id: getFolderFolders
+    intent: List a folder's subfolders
+    question: Which folders sit inside a folder?
+  - id: getFolderFiles
+    intent: List files in a folder
+    question: Which files are directly in a folder?
+  - id: getFolderMeta
+    intent: Get a folder's metadata
+    question: What is the name, thumbnail and file count of a folder?
+  phrasing_ops: 5
   slug: figma-folders-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Get information about published styles.
   name: Figma Styles API
+  phrasing_intents:
+  - id: getTeamStyles
+    intent: List published styles in a team library
+    question: Which published styles are in my team's library?
+  - id: getFileStyles
+    intent: List published styles in a file
+    question: What styles are published in a Figma file?
+  - id: getStyle
+    intent: Get a style by key
+    question: How do I look up a style's metadata by its key?
+  phrasing_ops: 3
   slug: figma-styles-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Interact with variables in an Enterprise organization.
   name: Figma Variables API
+  phrasing_intents:
+  - id: getLocalVariables
+    intent: List local and remote variables in a file
+    question: Which local variables and remote variables are defined in a Figma file?
+  - id: getPublishedVariables
+    intent: List variables published from a file
+    question: Which variables have been published from a file?
+  - id: postVariables
+    intent: Create, update or delete variables in bulk
+    question: How do I create or update variables and variable collections in a file at once?
+  phrasing_ops: 3
   slug: figma-variables-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Interact with team webhooks as a team admin.
   name: Figma Webhooks API
+  phrasing_intents:
+  - id: getWebhooks
+    intent: List webhooks for a context or plan
+    question: Which webhooks are set up for a team, project or file?
+  - id: postWebhook
+    intent: Create a webhook
+    question: How do I get notified at my endpoint when a file changes?
+  - id: getWebhook
+    intent: Get a webhook
+    question: What endpoint and passcode does a specific webhook use?
+  - id: putWebhook
+    intent: Update a webhook
+    question: How do I change the endpoint or passcode of an existing webhook?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I remove a webhook I no longer need?
+  - id: getTeamWebhooks
+    intent: List a team's webhooks (deprecated)
+    question: Which webhooks were registered under a team using the deprecated team endpoint?
+  - id: getWebhookRequests
+    intent: List recent requests sent to a webhook
+    question: Why isn't my webhook receiving events?
+  phrasing_ops: 7
   slug: figma-webhooks-api
+- baseURL: https://api.figma.com
+  baseurl_source: declared
+  description: Create and manage teams.
+  name: Figma Teams API
+  phrasing_intents:
+  - id: postTeam
+    intent: Create a team
+    question: How do I create a team for my organization?
+  - id: getTeam
+    intent: Get a team's metadata
+    question: What metadata is stored for a team I can access?
+  - id: postTeamInvites
+    intent: Invite users to a team
+    question: How do I invite people to a team?
+  phrasing_ops: 3
+  slug: figma-teams-api
 - baseURL: https://api.figma.com
   baseurl_source: declared
   description: Get oEmbed data for Figma files and published Makes.
   name: Figma o Embed API
+  phrasing_intents:
+  - id: getOEmbed
+    intent: Get oEmbed data for a Figma file
+    question: Can I embed a Figma file or published Make site in my page with oEmbed?
+  phrasing_ops: 1
   slug: figma-o-embed-api
 arazzos:
 - description: Confirm a file and node exist, then attach a code or doc link to that node.
@@ -176,7 +420,7 @@ arazzos:
 - description: Walk a team to its first project, list that project's files, and read one file's version history.
   name: Figma Snapshot Team Project Versions
   slug: figma-snapshot-team-project-versions-workflow
-artifact_total: 558
+artifact_total: 581
 asyncapis:
 - description: Figma Webhooks allow applications to receive real-time notifications when events occur in Figma files and projects. Webhooks are configured at the team level and send HTTP POST requests with JSON payl
   name: Figma Webhooks
@@ -279,6 +523,94 @@ collections:
   name: Figma Activity Logs Webhooks API
   slug: open-figma-webhooks-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/figma/rate-limits/figma-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/figma-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/figma/rules/figma-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/figma-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/figma/rules/figma-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/figma-rules.yml
+- group: design
+  href: https://artifacts.apis.io/figma/rules/figma-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/figma-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/figma/rules/figma-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/figma-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/figma/json-ld/figma-styles-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/figma-styles-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/figma/json-ld/figma-me-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/figma-me-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/figma/json-ld/figma-images-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/figma-images-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/figma/vocabulary/figma-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/figma-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/figma/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/figma/asyncapi/figma-webhooks-asyncapi.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/figma-webhooks-asyncapi.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://compliance.figma.com/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developers.figma.com/docs/rest-api/changelog/
+- group: build
+  href: https://artifacts.apis.io/figma/mcp/figma-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/figma-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/figma/hosts/figma-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/figma-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/figma/integrations/figma-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/figma-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/figma/vendors/figma-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/figma-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/figma/packages/figma-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/figma-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/figma/plans/figma-plans-pricing.yml
   title: ''
@@ -411,16 +743,6 @@ common:
   type: Overlay
   url: overlays/figma-activity-logs-api-overlay.yaml
 - group: other
-  href: https://artifacts.apis.io/figma/overlays/figma-analytics-api-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/figma-analytics-api-overlay.yaml
-- group: other
-  href: https://artifacts.apis.io/figma/overlays/figma-api-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/figma-api-overlay.yaml
-- group: other
   href: https://artifacts.apis.io/figma/overlays/figma-component-sets-api-overlay.yaml
   title: ''
   type: Overlay
@@ -436,16 +758,6 @@ common:
   type: Overlay
   url: overlays/figma-files-api-overlay.yaml
 - group: other
-  href: https://artifacts.apis.io/figma/overlays/figma-images-api-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/figma-images-api-overlay.yaml
-- group: other
-  href: https://artifacts.apis.io/figma/overlays/figma-me-api-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/figma-me-api-overlay.yaml
-- group: other
   href: https://artifacts.apis.io/figma/overlays/figma-payments-api-overlay.yaml
   title: ''
   type: Overlay
@@ -455,11 +767,6 @@ common:
   title: ''
   type: Overlay
   url: overlays/figma-projects-api-overlay.yaml
-- group: other
-  href: https://artifacts.apis.io/figma/overlays/figma-rest-api-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/figma-rest-api-overlay.yaml
 - group: other
   href: https://artifacts.apis.io/figma/overlays/figma-styles-api-overlay.yaml
   title: ''
@@ -541,7 +848,27 @@ common:
 - group: start
   title: ''
   type: Portal
-  url: https://www.figma.com/developers
+  url: https://developers.figma.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.figma.com/docs/rest-api/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.figma.com/docs/rest-api/file-endpoints/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.figma.com/newsroom/
+- group: learn
+  title: ''
+  type: YouTube
+  url: https://www.youtube.com/@Figma
+- group: company
+  title: ''
+  type: Twitter
+  url: https://x.com/figma
 - group: auth
   title: ''
   type: Authentication
@@ -601,7 +928,7 @@ common:
 - group: other
   title: ''
   type: Events
-  url: https://www.figma.com/events/
+  url: https://www.figma.com/events-and-webinars/
 - group: operate
   title: ''
   type: Support
@@ -656,8 +983,33 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.figma.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/figma/terms/figma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/figma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/figma/privacy/figma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/figma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/figma/compliance/figma-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/figma-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/figma/eligibility/figma-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/figma-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/figma/data-license/figma-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/figma-data-license.yml
 created: '2023-11-22'
-description: Figma is a collaborative interface design tool with a comprehensive REST API for accessing and manipulating design files, projects, and teams.
+description: Figma is the collaborative canvas where design, code, and AI come together, used by product teams to go from concept to production in one place. For developers, Figma publishes a REST API (api.figma.com) for files, comments, components, styles, variables, projects, dev resources, webhooks, library analytics, activity logs and SCIM, alongside a Plugin API, Widget API, Code Connect, an MCP server, and an OpenAPI specification on GitHub.
 examples:
 - key_count: 2
   name: Figma Activity Logs Activity Log Action Example
@@ -1128,7 +1480,7 @@ finops:
   service_category: ''
   slug: figma-finops
   template: false
-image: https://www.figma.com/favicon.ico
+image: https://cdn.sanity.io/images/599r6htc/regionalized/b08d37520f7d5ad8d6562975b5932dd2d9a862bb-1200x630.gif?w=1200&q=70&fit=max&auto=format
 json_schemas:
 - name: ActivityLogAction
   property_count: 2
@@ -1220,6 +1572,9 @@ json_schemas:
 - name: User
   property_count: 3
   slug: figma-component-sets-user
+- name: CreateFolderRequest
+  property_count: 2
+  slug: figma-create-folder-request
 - name: CreateDevResourceItem
   property_count: 4
   slug: figma-dev-resources-create-dev-resource-item
@@ -1580,6 +1935,18 @@ json_schemas:
 - name: User
   property_count: 3
   slug: figma-user
+- name: VariableChange
+  property_count: 0
+  slug: figma-variable-change
+- name: VariableCollectionChange
+  property_count: 0
+  slug: figma-variable-collection-change
+- name: VariableModeChange
+  property_count: 0
+  slug: figma-variable-mode-change
+- name: VariableModeValue
+  property_count: 3
+  slug: figma-variable-mode-value
 json_structures:
 - name: Figma Activity Logs Activity Log Action Structure
   property_count: 2
@@ -2083,17 +2450,17 @@ mcp_servers:
 - description: Figma's official remote (Dev Mode) MCP server. Provides live Figma design context to AI coding agents. Works on all seats and plans; only clients in the Figma MCP catalog (VS Code, Cursor, Claude Code
   name: Figma MCP Server
   slug: figma
-modified: '2026-06-20'
+modified: '2026-11-12'
 name: Figma
 nav: Providers
 network: true
-overview: 'Figma publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Files API, Projects API, Component Sets API, and 15 more. Tagged areas include Collaboration, Design, Graphics, Interfaces, and Prototypes.
+overview: 'Figma publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Files API, Projects API, Component Sets API, and 16 more. Tagged areas include Collaboration, Design, Graphics, Interfaces, and Prototypes.
 
 
-  The Figma catalog on APIs.io includes 1 event-driven AsyncAPI specification, 13 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Figma catalog on APIs.io includes 1 event-driven AsyncAPI specification, 13 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Figma''s developer surface includes authentication, changelog, CLI, developer portal, getting-started guide, signup flow, pricing, and 75 more developer resources.'
+  Figma''s developer surface includes authentication, changelog, CLI, developer portal, documentation, API reference, YouTube channel, and 98 more developer resources.'
 plans:
 - name: Figma Plans Pricing
   plan_count: 11
@@ -2101,9 +2468,9 @@ plans:
 - name: Figma Price Estimates
   plan_count: 0
   slug: figma-price-estimates
-random_paper: 12
+random_paper: 22
 rate_limits:
-- limit_count: 3
+- limit_count: 13
   name: Figma Rate Limits
   slug: figma-rate-limits
 rules:
@@ -2131,6 +2498,18 @@ rules:
     warn: 4
   slug: figma-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Figma API Rules
+  rule_count: 66
+  severity_counts:
+    error: 49
+    hint: 0
+    info: 2
+    warn: 15
+  slug: figma-rules
+- authorship: generated
   effective_rule_count: 60
   extends:
   - spectral:oas
@@ -2144,36 +2523,64 @@ rules:
   slug: figma-spectral-rules
 scopes:
 - name: Figma Scopes
-  scope_count: 9
+  scope_count: 31
   slug: figma-scopes
-  summary_line: 9 scopes · authorizationCode
+  summary_line: 31 scopes
 score:
-  band: strong
-  composite: 65.6
+  band: exemplar
+  composite: 74.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: base
+      contribution: -5.09
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 75.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.57
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 76.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 39.0
+    artifact_dirs: 52
+    catalog_earned: 90.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 72.1
-    developer_ergonomics: 64.8
-    discoverability: 71.7
-    operational_transparency: 52.6
+    contract_quality: 73.1
+    developer_ergonomics: 74.4
+    discoverability: 81.7
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 66.1
+  previous_composite: 74.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2181,16 +2588,17 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 25
+      total: 29
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2200,7 +2608,7 @@ security:
 - kind: authentication
   name: Figma Authentication
   slug: figma-authentication
-  summary_line: http/oauth2 · 2 schemes
+  summary_line: oauth2/apiKey · 3 schemes
 - kind: domain-security
   name: Figma Domain Security
   slug: figma-domain-security
@@ -2213,6 +2621,40 @@ security:
   name: Figma Trust Center
   slug: figma-trust-center
   summary_line: SOC 2 Type II, SOC 3, ISO 27001, ISO 27017, ISO 27018, ISO 27701, ISO 42001, FedRAMP Moderate, EU Cloud Code of Conduct (Level 2), GDPR
+skill_count: 16
+skills:
+- name: figma-code-connect
+  slug: figma-code-connect
+- name: figma-code-workflows
+  slug: figma-code-workflows
+- name: figma-create-new-file
+  slug: figma-create-new-file
+- name: figma-design-to-code
+  slug: figma-design-to-code
+- name: figma-generate-design
+  slug: figma-generate-design
+- name: figma-generate-diagram
+  slug: figma-generate-diagram
+- name: figma-generate-library
+  slug: figma-generate-library
+- name: figma-generative-plugins
+  slug: figma-generative-plugins
+- name: figma-implement-motion
+  slug: figma-implement-motion
+- name: figma-shaders
+  slug: figma-shaders
+- name: figma-spec
+  slug: figma-spec
+- name: figma-swiftui
+  slug: figma-swiftui
+- name: figma-use-figjam
+  slug: figma-use-figjam
+- name: figma-use-motion
+  slug: figma-use-motion
+- name: figma-use-slides
+  slug: figma-use-slides
+- name: figma-use
+  slug: figma-use
 slug: figma
 tags:
 - Collaboration

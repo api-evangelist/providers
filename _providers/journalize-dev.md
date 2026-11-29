@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 3
   human_in_the_loop: 0
-  name: Journalize Dev Agentic Access
+  name: journalize-dev Agentic Access
   operation_count: 21
   slug: journalize-dev-agentic-access
-  summary_line: 21 operations · 4 acting
+  summary_line: 21 operations · 3 acting
 api_count: 1
 apis:
 - description: The Accounts API from journalize-dev — 2 operation(s) for accounts.
@@ -92,8 +96,13 @@ apis:
 - description: The .well Known API from journalize-dev — 2 operation(s) for .well known.
   name: journalize-dev .well Known API
   slug: journalize-dev-well-known-api
-artifact_total: 28
+artifact_total: 31
 common:
+- group: agent
+  href: https://artifacts.apis.io/journalize-dev/mcp/journalize-dev-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/journalize-dev-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/journalize-dev/agentic-access/journalize-dev-agentic-access.yml
   title: ''
@@ -198,10 +207,36 @@ common:
   title: ''
   type: APIReference
   url: https://journalize.dev/openapi.json
+- group: commercial
+  href: https://artifacts.apis.io/journalize-dev/terms/journalize-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/journalize-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/journalize-dev/privacy/journalize-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/journalize-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/journalize-dev/eligibility/journalize-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/journalize-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/journalize-dev/ai-preferences/journalize-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/journalize-dev-ai-preferences.yml
 created: '2026-10-30'
 description: 'Journalize — bookkeeping your AI agent can run on its own. Give an AI agent a real double-entry ledger: an account it opens once, transactions validated by real Beancount rules, and balance sheets/income statements it can pull on demand. REST and MCP, priced per call via x402. The service offers endpoints to register keys, submit and validate accounting directives, list accounts, and retrieve balances, all secured with Ed25519 signatures. Built by Chris Dunn in Singapore, Journalize enables AI agents to perform accurate financial bookkeeping without manual intervention.'
 image: https://journalize.dev/favicon.ico
 json_schemas:
+- name: AccountBalanceResponse
+  property_count: 3
+  slug: journalize-dev-account-balance-response
+- name: AccountsListResponse
+  property_count: 2
+  slug: journalize-dev-accounts-list-response
 - name: BalanceSheetResponse
   property_count: 4
   slug: journalize-dev-balance-sheet-response
@@ -211,6 +246,9 @@ json_schemas:
 - name: DirectiveWriteResponse
   property_count: 5
   slug: journalize-dev-directive-write-response
+- name: ExportResponse
+  property_count: 4
+  slug: journalize-dev-export-response
 - name: IncomeStatementResponse
   property_count: 4
   slug: journalize-dev-income-statement-response
@@ -230,14 +268,14 @@ modified: '2026-10-30'
 name: journalize-dev
 nav: Providers
 network: true
-overview: 'journalize-dev publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Export API, Health API, and 11 more. Tagged areas include Company, Accounting, Artificial Intelligence, Fintech, and Ledger.
+overview: 'journalize-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accounts API, Export API, Health API, and 11 more. Tagged areas include Company, Accounting, Artificial Intelligence, Fintech, and Ledger.
 
 
   The journalize-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  journalize-dev''s developer surface includes documentation, API reference, and 20 more developer resources.'
-random_paper: 15
+  journalize-dev''s developer surface includes documentation, API reference, and 25 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -252,35 +290,52 @@ rules:
     warn: 1
   slug: journalize-dev-rules
 scopes:
-- name: Journalize Dev Scopes
+- name: journalize-dev Scopes
   scope_count: 0
   slug: journalize-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 30.0
+  band: developing
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.77
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 49.4
-    developer_ergonomics: 19.5
-    discoverability: 64.3
-    operational_transparency: 10.5
+    contract_quality: 55.8
+    developer_ergonomics: 32.6
+    discoverability: 76.7
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.3
+  previous_composite: 39.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -289,32 +344,32 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 14
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/journalize-dev/journalize-dev-2026-11-03T134232.png
 security:
 - kind: authentication
-  name: Journalize Dev Authentication
+  name: journalize-dev Authentication
   slug: journalize-dev-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Journalize Dev Domain Security
+  name: journalize-dev Domain Security
   slug: journalize-dev-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Journalize Dev Vulnerability Disclosure
+  name: journalize-dev Vulnerability Disclosure
   slug: journalize-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

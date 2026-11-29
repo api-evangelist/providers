@@ -28,13 +28,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -42,17 +45,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 40.2
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
-  human_in_the_loop: 1
-  name: Creativefabrica Agentic Access
+- acting_count: 2
+  human_in_the_loop: 0
+  name: Creative Fabrica Agentic Access
   operation_count: 10
   slug: creativefabrica-agentic-access
-  summary_line: 10 operations · 3 acting · 1 human-in-the-loop
+  summary_line: 10 operations · 2 acting
 api_count: 1
 apis:
 - description: Official remote Model Context Protocol server for idea.ai (Creative Fabrica B.V.), advertised at https://www.idea.ai/mcp and at the Cursor plugin manifest github.com/creativefabrica/idea-ai-mcp-plugin
@@ -78,7 +82,7 @@ apis:
   description: Selectable voices for speech models
   name: Creative Fabrica Voices API
   slug: creativefabrica-voices-api
-artifact_total: 25
+artifact_total: 27
 common:
 - group: agent
   href: https://artifacts.apis.io/creativefabrica/agentic-access/creativefabrica-agentic-access.yml
@@ -222,8 +226,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/creativefabrica-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/creativefabrica/terms/creativefabrica-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/creativefabrica-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/creativefabrica/eligibility/creativefabrica-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/creativefabrica-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/creativefabrica/ai-preferences/creativefabrica-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/creativefabrica-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/creativefabrica/data-license/creativefabrica-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/creativefabrica-data-license.yml
 created: '2026-10-11'
 description: Creative Fabrica is an Amsterdam-based digital marketplace and subscription service for crafters, designers and makers, offering more than 12 million commercial-use creative assets — fonts, graphics, illustrations, SVGs, embroidery designs, print-on-demand (POD) templates, 3D-printing files, laser-cutting files, paper-craft downloads and KDP interiors — plus an online design tool (Studio), AI generation tools, classes and bundles. The company operates the Creative Fabrica store, the Open Store marketplace for independent designers, the Studio web app and the The Artistry editorial blog. Chamber of Commerce 70114412 (NL), VAT NL858147877B01, contact hi@creativefabrica.com.
+finops:
+- has_sources: true
+  method: derived
+  name: Creative Fabrica Finops
+  primary_unit: ''
+  service_category: ''
+  slug: creativefabrica-finops
+  template: true
 image: https://raw.githubusercontent.com/creativefabrica/.github/main/assets/logo.svg
 json_schemas:
 - name: CreateGenerationRequest
@@ -244,6 +276,9 @@ json_schemas:
 - name: PresetDetail
   property_count: 8
   slug: creativefabrica-preset-detail
+- name: VoiceList
+  property_count: 3
+  slug: creativefabrica-voice-list
 jsonld:
 - class_count: 58
   name: Creativefabrica Context
@@ -258,21 +293,21 @@ modified: '2026-11-04'
 name: Creative Fabrica
 nav: Providers
 network: true
-overview: 'Creative Fabrica publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Generations API, Models API, Presets API, and 2 more. Tagged areas include Company, Creative Marketplace, Digital Assets, Fonts, and Graphics.
+overview: 'Creative Fabrica publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Generations API, Models API, Presets API, and 2 more. Tagged areas include Company, Creative Marketplace, Digital Assets, Fonts, and Graphics.
 
 
   The Creative Fabrica catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Creative Fabrica''s developer surface includes sandbox, authentication, engineering blog, pricing, and 26 more developer resources.'
+  Creative Fabrica''s developer surface includes sandbox, authentication, engineering blog, pricing, and 30 more developer resources.'
 plans:
-- name: Creativefabrica Plans Pricing
+- name: Creative Fabrica Plans Pricing
   plan_count: 3
   slug: creativefabrica-plans-pricing
 random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Creativefabrica Rate Limits
+  name: Creative Fabrica Rate Limits
   slug: creativefabrica-rate-limits
 rules:
 - authorship: generated
@@ -288,28 +323,45 @@ rules:
     warn: 4
   slug: creativefabrica-rules
 scopes:
-- name: Creativefabrica Scopes
+- name: Creative Fabrica Scopes
   scope_count: 4
   slug: creativefabrica-scopes
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 46.8
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.29
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 45.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 68.1
-    developer_ergonomics: 36.3
-    discoverability: 65.0
-    operational_transparency: 2.6
+    contract_quality: 74.1
+    developer_ergonomics: 44.6
+    discoverability: 68.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -318,13 +370,7 @@ score:
     regions:
     - benelux
     - europe
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: no_resolvable_host
-  previous_composite: 1.3
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -340,21 +386,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Creativefabrica Authentication
+  name: Creative Fabrica Authentication
   slug: creativefabrica-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Creativefabrica Domain Security
+  name: Creative Fabrica Domain Security
   slug: creativefabrica-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

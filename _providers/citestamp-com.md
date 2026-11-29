@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for CiteStamp citation graph platform
@@ -49,7 +53,7 @@ apis:
 - description: 'CiteStamp API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
   name: CiteStamp API
   slug: citestamp-com-api
-artifact_total: 9
+artifact_total: 10
 common:
 - group: auth
   href: https://artifacts.apis.io/citestamp-com/well-known/citestamp-com-security.txt
@@ -197,8 +201,41 @@ common:
   title: ''
   type: Pricing
   url: https://citestamp.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/citestamp-com/terms/citestamp-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/citestamp-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/citestamp-com/privacy/citestamp-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/citestamp-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/citestamp-com/eligibility/citestamp-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/citestamp-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/citestamp-com/ai-preferences/citestamp-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/citestamp-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/citestamp-com/data-license/citestamp-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/citestamp-com-data-license.yml
 created: '2026-11-03'
 description: CiteStamp provides a free, open platform to explore citation graphs of academic papers. Users can open any paper and visualize its citations as an interactive map, with human‑signed claims and machine‑inferred edges kept separate. The service includes indie preprints and Zenodo deposits, and offers an AI‑assistant friendly API that requires no key. It aims to make scholarly citation data accessible without registration, under a CC0 license.
+finops:
+- has_sources: true
+  method: derived
+  name: CiteStamp Finops
+  primary_unit: seat
+  service_category: ''
+  slug: citestamp-com-finops
+  template: false
 image: https://citestamp.com/assets/og-card.png
 json_schemas:
 - name: PostApiV1AskEdgesAboutRequest
@@ -223,12 +260,12 @@ overview: 'CiteStamp is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The CiteStamp catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CiteStamp''s developer surface includes developer portal, documentation, API reference, getting-started guide, authentication, developer console, support, and 26 more developer resources.'
+  CiteStamp''s developer surface includes developer portal, documentation, API reference, getting-started guide, authentication, developer console, support, and 31 more developer resources.'
 plans:
-- name: Citestamp Com Plans Pricing
+- name: CiteStamp Plans Pricing
   plan_count: 2
   slug: citestamp-com-plans-pricing
-random_paper: 14
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -244,21 +281,40 @@ rules:
   slug: citestamp-com-rules
 score:
   band: developing
-  composite: 40.3
+  composite: 47.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 18.4
+      score: 30.4
+      weight: 0.15
+    base: 45.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.24
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 59.8
+    artifact_dirs: 29
+    catalog_earned: 62.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 55.3
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 50.0
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 18.9
+    contract_quality: 21.1
     developer_ergonomics: 61.9
-    discoverability: 75.9
-    operational_transparency: 13.2
+    discoverability: 83.9
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.0
   provenance:
     conformance: derived
     contracts:
@@ -272,20 +328,21 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Citestamp Com Domain Security
+  name: CiteStamp Domain Security
   slug: citestamp-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Citestamp Com Vulnerability Disclosure
+  name: CiteStamp Vulnerability Disclosure
   slug: citestamp-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: citestamp-com

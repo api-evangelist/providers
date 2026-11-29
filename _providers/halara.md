@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -105,6 +109,31 @@ common:
   title: ''
   type: MobileApp
   url: https://apps.apple.com/us/app/halara/id1545920983
+- group: commercial
+  href: https://artifacts.apis.io/halara/terms/halara-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/halara-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/halara/privacy/halara-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/halara-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/halara/eligibility/halara-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/halara-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/halara/ai-preferences/halara-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/halara-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/halara/data-license/halara-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/halara-data-license.yml
 created: '2026-07-17'
 description: Halara is a direct-to-consumer athleisure and activewear fashion brand for women, best known for its versatile Active Dress and its Halara Flex fabric technology. Its Shopify-based online store sells exercise dresses, leggings, tennis skirts, joggers, pants, sports bras, loungewear, sweaters, and denim under the tagline "Athleisure for 365 Versions of You." Halara runs a mobile shopping app and a customer loyalty program (The Halara Circle), and is backed by Hongshan (formerly Sequoia Capital China). Halara publishes no public developer API; this API Evangelist profile captures the company's public web, brand, and policy properties for network discovery.
 image: https://mpir.halarastatic.com/upload/online/59/13/22/06/22/_7756834691-750x.jpg
@@ -116,13 +145,24 @@ network: true
 overview: 'Halara is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Retail, E-Commerce, and Fashion.
 
 
-  Halara''s developer surface includes support, engineering blog, and 14 more developer resources.'
-random_paper: 17
+  Halara''s developer surface includes support, engineering blog, and 19 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 11.2
+  composite: 14.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 15.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.1
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -130,21 +170,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 49.1
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 11.2
+  previous_composite: 14.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

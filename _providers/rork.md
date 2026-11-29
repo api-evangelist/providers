@@ -23,33 +23,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: paginated
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.2
-  scored_at: '2026-11-06'
+  score: 47.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 477
   human_in_the_loop: 0
   name: Rork Agentic Access
-  operation_count: 1303
+  operation_count: 1318
   slug: rork-agentic-access
-  summary_line: 1303 operations · 477 acting
+  summary_line: 1318 operations · 477 acting
 api_count: 1
 apis:
 - description: Model Context Protocol (MCP) provides search and retrieval tools for the Rork site.
@@ -1075,7 +1079,7 @@ apis:
   description: The Webhook Deliveries API from Rork — 1 operation(s) for webhook deliveries.
   name: Rork Webhook Deliveries API
   slug: rork-webhook-deliveries-api
-artifact_total: 273
+artifact_total: 274
 common:
 - group: agent
   href: https://artifacts.apis.io/rork/agentic-access/rork-agentic-access.yml
@@ -1216,8 +1220,36 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/rork
+- group: commercial
+  href: https://artifacts.apis.io/rork/terms/rork-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rork-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rork/privacy/rork-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rork-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rork/eligibility/rork-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rork-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/rork/data-license/rork-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rork-data-license.yml
 created: '2026-10-29'
 description: Rork is a cross‑platform AI‑powered app builder that enables creators to design, develop, and launch mobile (iOS, Android) and web applications without writing code. Leveraging generative AI, Rork automates UI design, backend integration, and publishing, allowing businesses to bring tools, social apps, and games to the App Store and Google Play within hours. The platform offers a visual editor, pre‑built components, and one‑click deployment, positioning Rork as a fast, no‑code solution for modern app development.
+finops:
+- has_sources: true
+  method: derived
+  name: Rork Finops
+  primary_unit: ''
+  service_category: ''
+  slug: rork-finops
+  template: true
 image: https://rork.com/og-image.png?v=2
 json_schemas:
 - name: AccessibilityDeclarationCreateRequest
@@ -1414,18 +1446,18 @@ modified: '2026-10-29'
 name: Rork
 nav: Providers
 network: true
-overview: 'Rork publishes 205 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accessibility Declarations API, Actors API, Age Rating Declarations API, and 202 more. Tagged areas include Company, Artificial Intelligence, App Builder, No-Code, and Mobile.
+overview: 'Rork publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 205 APIs, including Accessibility Declarations API, Actors API, Age Rating Declarations API, and 202 more. Tagged areas include Company, Artificial Intelligence, App Builder, No-Code, and Mobile.
 
 
   The Rork catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Rork''s developer surface includes authentication, documentation, pricing, engineering blog, support, getting-started guide, signup flow, and 23 more developer resources.'
+  Rork''s developer surface includes authentication, documentation, pricing, engineering blog, support, getting-started guide, signup flow, and 27 more developer resources.'
 plans:
 - name: Rork Plans Pricing
   plan_count: 3
   slug: rork-plans-pricing
-random_paper: 14
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -1441,29 +1473,46 @@ rules:
   slug: rork-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.4
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 62.9
-    developer_ergonomics: 32.6
+    contract_quality: 68.5
+    developer_ergonomics: 46.9
     discoverability: 75.0
-    operational_transparency: 5.3
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.8
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1479,10 +1528,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

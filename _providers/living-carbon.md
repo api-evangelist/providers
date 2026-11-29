@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -55,6 +59,11 @@ common:
   title: ''
   type: About
   url: https://www.livingcarbon.com/about
+- group: other
+  href: https://artifacts.apis.io/living-carbon/privacy/living-carbon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/living-carbon-privacy-policy.yml
 created: '2026-07-17'
 description: Living Carbon is a reforestation and carbon removal company that restores abandoned mineland and degraded agricultural land in the United States, generating income for landowners while producing high-quality carbon removal credits with true additionality, limited leakage, and unique co-benefits. It develops fast-growing poplar trees for permanent land restoration and for custom biomass feedstock sited near processing facilities. Backed by Homebrew and surfaced through the API Evangelist network as a climate-sector company profile; the company publishes no public developer, API, or technical surface at this time.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/living-carbon.png
@@ -66,13 +75,24 @@ network: true
 overview: 'Living Carbon is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Climate, Carbon Removal, Reforestation, and Carbon Credits.
 
 
-  Living Carbon''s developer surface includes engineering blog and 3 more developer resources.'
-random_paper: 3
+  Living Carbon''s developer surface includes engineering blog and 4 more developer resources.'
+random_paper: 23
 score:
   band: minimal
-  composite: 5.7
+  composite: 6.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 7.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.18
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -80,7 +100,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -92,15 +112,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 5.7
+  previous_composite: 6.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

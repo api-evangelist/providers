@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 0
-  name: Xiaoman Agentic Access
+  name: Xiaoman (OKKI) Agentic Access
   operation_count: 172
   slug: xiaoman-agentic-access
   summary_line: 172 operations · 71 acting
@@ -302,12 +306,22 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/okki-op/okki-go
+- group: commercial
+  href: https://artifacts.apis.io/xiaoman/terms/xiaoman-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xiaoman-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xiaoman/privacy/xiaoman-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xiaoman-privacy-policy.yml
 created: '2026-07-17'
 description: Xiaoman Technology (小满科技, OKKI) is an AI-powered foreign-trade sales platform under Alibaba International Station, serving Chinese B2B exporters with the OKKI CRM, OKKI AiReach multi-channel customer acquisition, OKKI Shops site building, and OKKI Go, a B2B prospecting engine built for AI agents. The OKKI CRM Open API (open.xiaoman.cn) exposes 119 OAuth2 module-scoped operations across customers, leads, opportunities, products, sales and purchase orders, quotations, payments, suppliers, inventory, users, and Pro-plan webhook message-push subscriptions. The OKKI Go API (go.okki.ai) provides company search, contact unlock, and cold-email outreach, shipped with a provider-published Agent Skill on npm (@okki-global/okki-go) that installs into Claude Code, Cursor, and other agent runtimes. Originally surfaced as a Qiming portfolio company.
 finops:
 - has_sources: true
   method: derived
-  name: Xiaoman Finops
+  name: Xiaoman (OKKI) Finops
   primary_unit: 500 points + 2,500 edm
   service_category: ''
   slug: xiaoman-finops
@@ -318,24 +332,24 @@ modified: '2026-08-13'
 name: Xiaoman (OKKI)
 nav: Providers
 network: true
-overview: 'Xiaoman (OKKI) publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including OKKI Go Companies API, OKKI Go Contacts API, OKKI Go Credits API, and 4 more. Tagged areas include Company, CRM, Foreign Trade, B2B, and Sales.
+overview: 'Xiaoman (OKKI) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including OKKI Go Companies API, OKKI Go Contacts API, OKKI Go Credits API, and 4 more. Tagged areas include Company, CRM, Foreign Trade, B2B, and Sales.
 
 
   The Xiaoman (OKKI) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Xiaoman (OKKI)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 29 more developer resources.'
+  Xiaoman (OKKI)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 31 more developer resources.'
 plans:
-- name: Xiaoman Plans
+- name: Xiaoman (OKKI) Plans
   plan_count: 5
   slug: xiaoman-plans
-- name: Xiaoman Price Estimates
+- name: Xiaoman (OKKI) Price Estimates
   plan_count: 0
   slug: xiaoman-price-estimates
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 3
-  name: Xiaoman Rate Limits
+  name: Xiaoman (OKKI) Rate Limits
   slug: xiaoman-rate-limits
 rules:
 - authorship: generated
@@ -351,15 +365,32 @@ rules:
     warn: 9
   slug: xiaoman-rules
 scopes:
-- name: Xiaoman Scopes
+- name: Xiaoman (OKKI) Scopes
   scope_count: 12
   slug: xiaoman-scopes
   summary_line: 12 scopes · password/clientCredentials
 score:
   band: strong
-  composite: 57.8
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.23
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -367,12 +398,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 32.2
     developer_ergonomics: 79.0
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -380,7 +411,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 57.8
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -396,9 +427,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -406,11 +437,11 @@ score:
 screenshot: https://apis.io/screenshots/xiaoman/xiaoman-2026-08-17T083013.png
 security:
 - kind: authentication
-  name: Xiaoman Authentication
+  name: Xiaoman (OKKI) Authentication
   slug: xiaoman-authentication
   summary_line: oauth2/apiKey · 2 schemes
 - kind: domain-security
-  name: Xiaoman Domain Security
+  name: Xiaoman (OKKI) Domain Security
   slug: xiaoman-domain-security
   summary_line: TLSv1.2
 skill_count: 1

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Askli provides AI‑powered user research APIs accessible via their platform. Documentation is available at the website but no machine‑readable contract was found.
@@ -95,6 +99,26 @@ common:
   title: ''
   type: Website
   url: https://www.askli.chat/
+- group: commercial
+  href: https://artifacts.apis.io/askli-chat/terms/askli-chat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/askli-chat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/askli-chat/privacy/askli-chat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/askli-chat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/askli-chat/eligibility/askli-chat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/askli-chat-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/askli-chat/data-license/askli-chat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/askli-chat-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: No OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL spec could be located on the provider's domain.
@@ -116,31 +140,48 @@ network: true
 overview: 'Askli is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, User Research, Market Validation, Product Development, and Software-as-a-Service.
 
 
-  Askli''s developer surface includes support, pricing, and 9 more developer resources.'
+  Askli''s developer surface includes support, pricing, and 13 more developer resources.'
 plans:
-- name: Askli Chat Plans Pricing
+- name: Askli Plans Pricing
   plan_count: 1
   slug: askli-chat-plans-pricing
-random_paper: 9
+random_paper: 5
 score:
   band: emerging
-  composite: 13.5
+  composite: 18.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 18.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.09
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 57.1
+    developer_ergonomics: 4.8
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 17.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.1
   provenance:
     mcp: derived
   regulatory:
@@ -148,9 +189,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -158,7 +199,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Askli Chat Domain Security
+  name: Askli Domain Security
   slug: askli-chat-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: askli-chat

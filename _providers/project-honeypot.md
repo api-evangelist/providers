@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: DNS‑based blacklist API providing real‑time reputation data for IP addresses, enabling sites to block known spammers, harvesters, and abusive actors.
@@ -97,6 +101,26 @@ common:
   title: ''
   type: SignUp
   url: https://projecthoneypot.org/create_account.php
+- group: commercial
+  href: https://artifacts.apis.io/project-honeypot/terms/project-honeypot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/project-honeypot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/project-honeypot/privacy/project-honeypot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/project-honeypot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/project-honeypot/eligibility/project-honeypot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/project-honeypot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/project-honeypot/ai-preferences/project-honeypot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/project-honeypot-ai-preferences.yml
 coverage:
   checked: '2026-10-28'
   detail: Project Honey Pot provides only a DNS-based HTTP:BL API and no public developer program or machine‑readable API specifications.
@@ -116,40 +140,51 @@ network: true
 overview: 'Project Honey Pot is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Anti-Spam, Security, Community, Fraud Prevention, and Open Data.
 
 
-  Project Honey Pot''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, and 6 more developer resources.'
+  Project Honey Pot''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, and 10 more developer resources.'
 plans:
-- name: Project Honeypot Plans Pricing
+- name: Project Honey Pot Plans Pricing
   plan_count: 0
   slug: project-honeypot-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Project Honeypot Rate Limits
+  name: Project Honey Pot Rate Limits
   slug: project-honeypot-rate-limits
 scopes:
-- name: Project Honeypot Scopes
+- name: Project Honey Pot Scopes
   scope_count: 0
   slug: project-honeypot-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 17.6
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.53
+      facet: regulatory
+      mean: 13.3
+      score: 23.5
+      weight: 0.15
+    base: 23.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.26
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 45.2
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 24.9
+  previous_composite: 25.3
   provenance:
     conformance: unknown
     mcp: derived
@@ -158,10 +193,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -169,11 +204,11 @@ score:
 screenshot: https://apis.io/screenshots/project-honeypot/project-honeypot-2026-11-03T141535.png
 security:
 - kind: authentication
-  name: Project Honeypot Authentication
+  name: Project Honey Pot Authentication
   slug: project-honeypot-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Project Honeypot Domain Security
+  name: Project Honey Pot Domain Security
   slug: project-honeypot-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: project-honeypot

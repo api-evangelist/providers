@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -55,16 +59,73 @@ apis:
   baseurl_source: declared
   description: These are endpoints pertaining to audio files.
   name: Openverse Audio API
+  phrasing_intents:
+  - id: audio_search
+    intent: Search audio files
+    question: How do I find public domain music tracks on Openverse?
+  - id: audio_detail
+    intent: Get details of an audio file
+    question: What are the license, duration and file size of a specific audio track?
+  - id: audio_related
+    intent: Find audio tracks related to one
+    question: What other audio files are similar to a given track?
+  - id: audio_report
+    intent: Report an audio file
+    question: How do I report a music track that contains mature content?
+  - id: audio_thumb
+    intent: Get a thumbnail of an audio track
+    question: Can I get a thumbnail image of an audio file's artwork?
+  - id: audio_waveform
+    intent: Get waveform peaks for an audio track
+    question: Can I get the waveform peaks of a music track?
+  - id: audio_stats
+    intent: List audio sources and counts
+    question: Which content sources have the most audio files in Openverse?
+  - id: images_thumb
+    intent: Get a thumbnail of an image
+    question: Can I get a thumbnail of an image in the Openverse catalog?
+  phrasing_ops: 8
   slug: openverse-audio-api
 - baseURL: https://api.openverse.org/v1
   baseurl_source: declared
   description: Openverse provides free and open access to the Openverse API to anonymous and registered users. [Refer to the API documentation site for information on how to register](https://api.openverse.org/v1/#t
   name: Openverse Auth API
+  phrasing_intents:
+  - id: register
+    intent: Register an application for API access
+    question: How do I get a client ID and secret to call the Openverse API?
+  - id: token
+    intent: Get an access token for API calls
+    question: How do I exchange my client credentials for an access token?
+  - id: key_info
+    intent: Check my API key usage and rate limit
+    question: How many API requests has my key made today?
+  phrasing_ops: 3
   slug: openverse-auth-api
 - baseURL: https://api.openverse.org/v1
   baseurl_source: declared
   description: These are endpoints pertaining to images.
   name: Openverse Images API
+  phrasing_intents:
+  - id: images_search
+    intent: Search openly-licensed images
+    question: How do I find public domain photos of a building?
+  - id: images_detail
+    intent: Get details of one image
+    question: What license and creator does a specific image have?
+  - id: images_related
+    intent: Find images related to one
+    question: What other images are similar to a given image?
+  - id: images_report
+    intent: Report an image
+    question: How do I report a photo that contains mature content?
+  - id: images_oembed
+    intent: Get embed data for an image URL
+    question: How do I get structured embed data for an image URL?
+  - id: images_stats
+    intent: List content sources in the catalog
+    question: Which content sources have the most images in Openverse?
+  phrasing_ops: 6
   slug: openverse-images-api
 artifact_total: 91
 collections:
@@ -396,7 +457,7 @@ modified: '2026-09-16'
 name: Openverse
 nav: Providers
 network: true
-overview: 'Openverse publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Audio API, Auth API, and Images API. Tagged areas include Image, Audio, Creative Commons, Open Media, and Search.
+overview: 'Openverse publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Audio API, Auth API, and Images API. Tagged areas include Image, Audio, Creative Commons, Open Media, and Search.
 
 
   The Openverse catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
@@ -407,7 +468,7 @@ plans:
 - name: Plans
   plan_count: 3
   slug: plans
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -426,9 +487,31 @@ rules:
   slug: openverse-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 3.38
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.52
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 51.3
     catalog_earned_first_party: 0.0
     catalog_gap: 63.8
@@ -436,16 +519,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 54.8
+    contract_quality: 59.7
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 33.8
+  previous_composite: 33.5
   provenance:
     agentic_access: derived
     contracts:
@@ -458,9 +541,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 11.7
-  scored_at: '2026-11-06'
+  score: 11.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: A first-party application backend on api.wowmomo.com behind an AWS Application Load Balancer, running an Express service scaffolded with DhiWise (its root serves a "welcome to node.js" page carrying t
@@ -153,6 +157,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/wow-momo-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/wow-momo/terms/wow-momo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wow-momo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wow-momo/privacy/wow-momo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wow-momo-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/wow-momo/data-license/wow-momo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wow-momo-data-license.yml
 created: '2026-09-04'
 description: 'WOW! Momo Foods Private Limited is the Kolkata, India quick-service restaurant company founded in August 2008 by St. Xavier''s College alumni Sagar J. Daryani and Binod K. Homagai, which built a national chain around the momo and now operates three brands — WOW! Momo, WOW! China and WOW! Chicken (launched December 2021) — across roughly 650 outlets in more than 30 Indian cities, backed by Lighthouse Funds, Tiger Global, Khazanah Nasional and Oaks Capital. WOW! Momo runs no developer programme: it publishes no API documentation, developer portal, SDK, API pricing or support channel, and no company-authored OpenAPI, AsyncAPI or GraphQL contract exists anywhere public. It is catalogued here because www.wowmomo.com serves a live, anonymously readable WordPress REST API — advertised in the head of every page as <link rel="https://api.w.org/"> — exposing the site''s pages, media library, taxonomies, search index, oEmbed 1.0 provider endpoint and Yoast SEO head document, alongside
   a separate first-party application backend on api.wowmomo.com that answers every anonymous request, including a control path that cannot exist, with an identical NO_AUTH body.'
@@ -168,15 +187,15 @@ overview: 'WOW! Momo is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The WOW! Momo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  WOW! Momo''s developer surface includes authentication and 21 more developer resources.'
+  WOW! Momo''s developer surface includes authentication and 24 more developer resources.'
 plans:
-- name: Wow Momo Plans Pricing
+- name: WOW! Momo Plans Pricing
   plan_count: 0
   slug: wow-momo-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Wow Momo Rate Limits
+  name: WOW! Momo Rate Limits
   slug: wow-momo-rate-limits
 rules:
 - authorship: generated
@@ -193,20 +212,31 @@ rules:
   slug: wow-momo-rules
 score:
   band: emerging
-  composite: 19.3
+  composite: 20.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 20.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.73
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 1.7
-    developer_ergonomics: 18.5
+    contract_quality: 2.0
+    developer_ergonomics: 23.2
     discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
@@ -216,7 +246,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 20.2
+  previous_composite: 20.7
   provenance:
     conformance: first-party
     contracts:
@@ -231,9 +261,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -242,11 +272,11 @@ score:
 screenshot: https://apis.io/screenshots/wow-momo/wow-momo-2026-10-11T195212.png
 security:
 - kind: authentication
-  name: Wow Momo Authentication
+  name: WOW! Momo Authentication
   slug: wow-momo-authentication
   summary_line: http/apiKey/opaque-application-credential · 3 schemes
 - kind: domain-security
-  name: Wow Momo Domain Security
+  name: WOW! Momo Domain Security
   slug: wow-momo-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

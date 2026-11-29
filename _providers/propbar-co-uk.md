@@ -1,0 +1,251 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 15.1
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: Propbar provides property data APIs as described in the developer documentation.
+  name: Propbar API
+  slug: propbar-api
+- baseURL: https://api.propbar.co.uk
+  baseurl_source: declared
+  description: 'Propbar API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-11-22); not the provider''s own document.'
+  name: Propbar API
+  slug: propbar-co-uk-api
+artifact_total: 7
+common:
+- group: commercial
+  href: https://artifacts.apis.io/propbar-co-uk/plans/propbar-co-uk-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/propbar-co-uk-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/propbar-co-uk/rules/propbar-co-uk-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/propbar-co-uk-rules.yml
+- group: design
+  href: https://artifacts.apis.io/propbar-co-uk/json-ld/propbar-co-uk-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/propbar-co-uk-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/propbar-co-uk/vocabulary/propbar-co-uk-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/propbar-co-uk-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/propbar-co-uk/data-model/propbar-co-uk-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/propbar-co-uk-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/propbar-co-uk/conformance/propbar-co-uk-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/propbar-co-uk-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/propbar-co-uk/llms/propbar-co-uk-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/propbar-co-uk-llms.txt
+- group: other
+  href: https://artifacts.apis.io/propbar-co-uk/hosts/propbar-co-uk-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/propbar-co-uk-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/propbar-co-uk/vendors/propbar-co-uk-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/propbar-co-uk-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://propbar.co.uk/create-account?redirectTo=/
+- group: auth
+  href: https://artifacts.apis.io/propbar-co-uk/security/propbar-co-uk-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/propbar-co-uk-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://propbar.co.uk/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://propbar.co.uk/developers
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://propbar.co.uk/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://propbar.co.uk/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://propbar.co.uk/privacy-policy
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://propbar.co.uk/developers
+coverage:
+  checked: '2026-11-22'
+  detail: Developer documentation provides HTML pages but no machine‑readable OpenAPI, GraphQL, AsyncAPI or other contract was found.
+  evidence:
+  - status: 200
+    url: https://propbar.co.uk/developers
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-21'
+description: Propbar provides UK property data, offering sold price histories since 1995, independent valuations, automated risk checks, and market insights built on official registries. Users can search any UK address for free, accessing comprehensive property information and analytics.
+json_schemas:
+- name: GetPropertyUprnResponse
+  property_count: 12
+  slug: propbar-co-uk-get-property-uprn-response
+jsonld:
+- class_count: 1
+  name: Propbar Co Uk Context
+  property_count: 10
+  slug: propbar-co-uk-context
+layout: provider
+modified: '2026-11-21'
+name: Propbar
+nav: Providers
+network: true
+overview: 'Propbar is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Property Data, United Kingdom, Valuation, and Risk Checks.
+
+
+  The Propbar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Propbar''s developer surface includes signup flow, documentation, pricing, and 14 more developer resources.'
+plans:
+- name: Propbar Plans Pricing
+  plan_count: 3
+  slug: propbar-co-uk-plans-pricing
+random_paper: 8
+rules:
+- authorship: generated
+  effective_rule_count: 74
+  extends:
+  - spectral:oas
+  name: Propbar API Rules
+  rule_count: 33
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 1
+    warn: 1
+  slug: propbar-co-uk-rules
+score:
+  band: thin
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 30.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.02
+  coverage:
+    artifact_dirs: 16
+    catalog_earned: 61.2
+    catalog_earned_first_party: 12.0
+    catalog_gap: 53.9
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 22.1
+    developer_ergonomics: 19.0
+    discoverability: 60.7
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Propbar Domain Security
+  slug: propbar-co-uk-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: propbar-co-uk
+tags:
+- Real Estate
+- Property Data
+- United Kingdom
+- Valuation
+- Risk Checks
+website: https://propbar.co.uk/
+---

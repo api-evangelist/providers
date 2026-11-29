@@ -1,9 +1,12 @@
 ---
 access_model:
   confidence: high
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
   - plans
@@ -13,7 +16,7 @@ access_model:
   - security
   - sandbox
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
@@ -22,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -38,17 +44,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.4
-  scored_at: '2026-11-06'
+  score: 56.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 516
-  human_in_the_loop: 2
+- acting_count: 579
+  human_in_the_loop: 22
   name: Twilio Agentic Access
-  operation_count: 1053
+  operation_count: 1184
   slug: twilio-agentic-access
-  summary_line: 1053 operations · 516 acting · 2 human-in-the-loop
+  summary_line: 1184 operations · 579 acting · 22 human-in-the-loop
 api_count: 55
 apis:
 - baseURL: https://messaging.twilio.com
@@ -94,6 +101,7 @@ apis:
   slug: twilio-access-tokens-api
 - baseURL: https://api.twilio.com/2010-04-01
   baseurl_source: declared
+  conformant_ops: 0
   description: Manage Twilio accounts and subaccounts
   name: Twilio Accounts API
   phrasing_intents:
@@ -199,6 +207,7 @@ apis:
   slug: twilio-assistants-api
 - baseURL: https://verify.twilio.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Attempts API from Twilio — 3 operation(s) for attempts.
   name: Twilio Attempts API
   phrasing_intents:
@@ -253,6 +262,7 @@ apis:
   slug: twilio-byoctrunks-api
 - baseURL: https://api.twilio.com/2010-04-01
   baseurl_source: declared
+  conformant_ops: 0
   description: Initiate, manage, and monitor voice calls
   name: Twilio Calls API
   phrasing_intents:
@@ -602,6 +612,7 @@ apis:
   slug: twilio-conversations-api
 - baseURL: https://accounts.twilio.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Credentials API from Twilio — 10 operation(s) for credentials.
   name: Twilio Credentials API
   phrasing_intents:
@@ -1165,6 +1176,7 @@ apis:
   slug: twilio-mediarecordings-api
 - baseURL: https://api.twilio.com/2010-04-01
   baseurl_source: declared
+  conformant_ops: 0
   description: Send and manage SMS and MMS messages
   name: Twilio Messages API
   phrasing_intents:
@@ -1355,6 +1367,7 @@ apis:
   slug: twilio-policies-api
 - baseURL: https://api.twilio.com/2010-04-01
   baseurl_source: declared
+  conformant_ops: 1
   description: Manage call queues
   name: Twilio Queues API
   phrasing_intents:
@@ -2253,231 +2266,755 @@ apis:
   baseurl_source: declared
   description: 'Enterprise Knowledge v2: knowledge bases (control plane), knowledge sources, chunks, search and long-running operations that feed grounded answers to Twilio conversational AI.'
   name: Twilio Enterprise Knowledge API
+  phrasing_intents:
+  - id: ListKnowledge
+    intent: List sources in a knowledge base
+    question: Which web pages, files or text sources are loaded into a knowledge base?
+  - id: CreateKnowledge
+    intent: Add a knowledge source to a knowledge base
+    question: How do I index web content, files or raw text as a knowledge source?
+  - id: CreateKnowledgeSearch
+    intent: Search a knowledge base for answers
+    question: What does my knowledge base know about a given question?
+  - id: FetchKnowledge
+    intent: Get a knowledge source's details
+    question: What type and status is a particular knowledge source?
+  - id: UpdateKnowledge
+    intent: Rename or reconfigure a knowledge source
+    question: Can I change the name or description of a knowledge source?
+  - id: DeleteKnowledge
+    intent: Delete a knowledge source
+    question: How do I permanently remove a knowledge source and its chunks?
+  - id: ListKnowledgeChunks
+    intent: List the chunks of a knowledge source
+    question: What chunks were extracted from a knowledge source?
+  - id: getV1Knowledge
+    intent: List all knowledge sources (v1)
+    question: Which knowledge sources exist across all my knowledge bases?
+  phrasing_ops: 14
   slug: twilio-enterprise-knowledge-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://chat.twilio.com
+  baseurl_source: contract
   description: The ChatV3Channel API from Twilio — 1 operation(s) for chatv3channel.
   name: Twilio Chat V3Channel API
+  phrasing_intents:
+  - id: UpdateChannel
+    intent: Update a channel's type or messaging service
+    question: Can I change a channel's visibility from public to private?
+  phrasing_ops: 1
   slug: twilio-chatv3channel-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://intelligence.twilio.com
+  baseurl_source: contract
   description: Define and manage intelligence configuration. The Configurations resource defines how and when language operators execute on conversations via rules that encapsulate triggers, context, and actions. An
   name: Twilio Configurations API
+  phrasing_intents:
+  - id: CreateConfiguration
+    intent: Create an intelligence configuration
+    question: How do I create a configuration that runs language operators on conversations?
+  - id: ListConfigurations
+    intent: List intelligence configurations
+    question: Which intelligence configurations exist to analyze conversations?
+  - id: FetchConfiguration
+    intent: Get an intelligence configuration
+    question: What rules does a particular intelligence configuration use?
+  - id: UpdateConfiguration
+    intent: Update an intelligence configuration
+    question: Can I change the rules on an intelligence configuration I already created?
+  - id: DeleteConfiguration
+    intent: Delete an intelligence configuration
+    question: How do I delete an intelligence configuration?
+  phrasing_ops: 5
   slug: twilio-configurations-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://content.twilio.com
+  baseurl_source: contract
   description: The ContentV2Content API from Twilio — 1 operation(s) for contentv2content.
   name: Twilio Content V2Content API
+  phrasing_intents:
+  - id: ListContent
+    intent: List content templates
+    question: Which content templates are available for my account?
+  phrasing_ops: 1
   slug: twilio-contentv2content-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://content.twilio.com
+  baseurl_source: contract
   description: The ContentV2ContentAndApprovals API from Twilio — 1 operation(s) for contentv2contentandapprovals.
   name: Twilio Content V2Content And Approvals API
+  phrasing_intents:
+  - id: ListContentAndApprovals
+    intent: List content templates and their approval status
+    question: Which content templates are approved for my account?
+  phrasing_ops: 1
   slug: twilio-contentv2contentandapprovals-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://memory.twilio.com
+  baseurl_source: contract
   description: 'Conversation summaries are high-level recaps automatically generated from conversations that run through Conversation Orchestrator. Like observations, they are created when a conversation reaches the '
   name: Twilio Conversation Summaries API
+  phrasing_intents:
+  - id: ListProfileConversationSummaries
+    intent: List a profile's conversation summaries
+    question: How do I see the conversation summaries stored for one profile?
+  - id: CreateProfileConversationSummary
+    intent: Create conversation summaries for a profile
+    question: How do I store conversation summaries for a profile?
+  - id: FetchProfileConversationSummary
+    intent: Retrieve a conversation summary
+    question: How do I read one conversation summary for a profile?
+  - id: PatchProfileConversationSummary
+    intent: Update a conversation summary
+    question: How do I edit the content of a conversation summary?
+  - id: DeleteProfileConversationSummary
+    intent: Delete a conversation summary
+    question: How do I delete a conversation summary for a profile?
+  phrasing_ops: 5
   slug: twilio-conversationsummaries-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://memory.twilio.com
+  baseurl_source: contract
   description: 'A Data Mapping connects an external data source to a Memory Store by mapping fields from the data source to Traits in a Trait Group. This allows for the enrichment of profiles with data from external '
   name: Twilio Data Mapping API
+  phrasing_intents:
+  - id: ListDataMappings
+    intent: List data mappings for a memory store
+    question: Which external data sources are mapped into my memory store?
+  - id: CreateDataMapping
+    intent: Map an external data source into a memory store
+    question: How do I connect a cloud app or warehouse to a memory store?
+  - id: FetchDataMapping
+    intent: Get a data mapping
+    question: What source and destination does a specific data mapping use?
+  - id: PatchDataMapping
+    intent: Update a data mapping
+    question: Can I rename a data mapping or change its destination?
+  - id: DeleteDataMapping
+    intent: Delete a data mapping
+    question: Can I remove a data mapping from a memory store?
+  phrasing_ops: 5
   slug: twilio-datamapping-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://iam.twilio.com
+  baseurl_source: contract
   description: The IamV1ApiKey API from Twilio — 1 operation(s) for iamv1apikey.
   name: Twilio Iam V1Api Key API
+  phrasing_intents:
+  - id: FetchKey
+    intent: Get an API key
+    question: What permissions does a given API key have?
+  - id: UpdateKey
+    intent: Change an API key's name or policy
+    question: Can I rename an API key or change its policy?
+  - id: DeleteKey
+    intent: Delete an API key
+    question: How do I revoke an API key I no longer use?
+  phrasing_ops: 3
   slug: twilio-iamv1apikey-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://iam.twilio.com
+  baseurl_source: contract
   description: The IamV1GetApiKeys API from Twilio — 1 operation(s) for iamv1getapikeys.
   name: Twilio Iam V1Get API Keys API
+  phrasing_intents:
+  - id: ListGetKeys
+    intent: List API keys
+    question: Which API keys exist in my account?
+  phrasing_ops: 1
   slug: twilio-iamv1getapikeys-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://iam.twilio.com
+  baseurl_source: contract
   description: The IamV1NewApiKey API from Twilio — 1 operation(s) for iamv1newapikey.
   name: Twilio Iam V1New API Key API
+  phrasing_intents:
+  - id: CreateNewKey
+    intent: Create a new signing key
+    question: How do I generate a new signing key for my account?
+  phrasing_ops: 1
   slug: twilio-iamv1newapikey-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://iam.twilio.com
+  baseurl_source: contract
   description: The IamV1RolePermission API from Twilio — 1 operation(s) for iamv1rolepermission.
   name: Twilio Iam V1Role Permission API
+  phrasing_intents:
+  - id: ListRolePermission
+    intent: List a role's resolved permissions
+    question: What permissions does a given role have?
+  phrasing_ops: 1
   slug: twilio-iamv1rolepermission-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://memory.twilio.com
+  baseurl_source: contract
   description: Every customer interaction must be attached to the correct profile. Conversation Memory manages this through Identifiers which are normalized, unique values like phone numbers or email addresses. When
   name: Twilio Identifiers API
+  phrasing_intents:
+  - id: ListProfileIdentifiers
+    intent: List a profile's stored identifiers
+    question: Which phone numbers, emails or external IDs are linked to a Memory Store profile?
+  - id: CreateProfileIdentifier
+    intent: Add an identifier to a profile
+    question: How do I attach a phone number to a Memory Store profile?
+  - id: FetchProfileIdentifier
+    intent: Get a profile's values for one identifier type
+    question: What phone number is stored for a profile?
+  - id: PatchProfileIdentifier
+    intent: Replace one identifier value on a profile
+    question: How do I change a stored phone number on a profile?
+  - id: DeleteProfileIdentifier
+    intent: Remove an identifier from a profile
+    question: How do I remove a phone number from a profile?
+  phrasing_ops: 5
   slug: twilio-identifiers-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://memory.twilio.com
+  baseurl_source: contract
   description: The Identity Resolution Settings endpoints allow you to define and manage the logic used to identify, merge, and resolve customer profiles within a specific Memory Store. These settings ensure that in
   name: Twilio Identity Resolution Settings API
+  phrasing_intents:
+  - id: FetchIdentityResolutionSettings
+    intent: Get a memory store's identity resolution settings
+    question: How does Customer Memory decide which identifiers to use when searching profiles?
+  - id: UpdateIdentityResolutionSettings
+    intent: Update a memory store's identity resolution settings
+    question: How do I change which identifiers Customer Memory uses to merge profiles?
+  phrasing_ops: 2
   slug: twilio-identityresolutionsettings-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://knowledge.twilio.com
+  baseurl_source: contract
   description: The KnowledgeBases API from Twilio — 2 operation(s) for knowledgebases.
   name: Twilio Knowledge Bases API
+  phrasing_intents:
+  - id: ListKnowledgeBases
+    intent: List knowledge bases
+    question: Which knowledge bases exist in my account?
+  - id: CreateKnowledgeBase
+    intent: Create a knowledge base
+    question: How do I create a knowledge base for my account?
+  - id: FetchKnowledgeBase
+    intent: Get a knowledge base
+    question: What are the details of one knowledge base?
+  - id: UpdateKnowledgeBase
+    intent: Update a knowledge base
+    question: Can I rename an existing knowledge base?
+  - id: DeleteKnowledgeBase
+    intent: Delete a knowledge base
+    question: How do I delete a knowledge base and its resources?
+  phrasing_ops: 5
   slug: twilio-knowledgebases-api
 - baseURL: https://messaging.twilio.com
   baseurl_source: declared
   description: Send typing indicators to OTT channel recipients (WhatsApp, Apple Messages for Business, RCS).
   name: Twilio Messaging V3Typing Indicator API
+  phrasing_intents:
+  - id: CreateV3TypingIndicator
+    intent: Send a typing indicator
+    question: How do I tell a WhatsApp contact I'm typing a reply?
+  phrasing_ops: 1
   slug: twilio-messagingv3typingindicator-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://numbers.twilio.com
+  baseurl_source: contract
   description: The NumbersV3HostedNumbersHostedNumberOrder API from Twilio — 1 operation(s) for numbersv3hostednumbershostednumberorder.
   name: Twilio Numbers V3Hosted Numbers Hosted Number Order API
+  phrasing_intents:
+  - id: CreateHostedNumbersHostedNumberOrder
+    intent: Host a phone number on Twilio's platform
+    question: How do I host a phone number so I can receive calls and texts on it?
+  phrasing_ops: 1
   slug: twilio-numbersv3hostednumbershostednumberorder-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://iam.twilio.com
+  baseurl_source: contract
   description: The Oauth2 API from Twilio — 2 operation(s) for oauth2.
   name: Twilio Oauth2 API
+  phrasing_intents:
+  - id: UpdateOauthAppAccount
+    intent: Update an OAuth app
+    question: How do I change the redirect URIs on an OAuth app?
+  - id: DeleteOauthAppAccount
+    intent: Delete an OAuth app
+    question: How do I revoke an OAuth app?
+  - id: CreateOauthAppAccount
+    intent: Create an OAuth app
+    question: How do I register an OAuth app for my account?
+  phrasing_ops: 3
   slug: twilio-oauth2-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://preview-iam.twilio.com
+  baseurl_source: contract
   description: The OauthV1Authorize API from Twilio — 1 operation(s) for oauthv1authorize.
   name: Twilio OAUTH V1Authorize API
+  phrasing_intents:
+  - id: FetchAuthorize
+    intent: Get the OAuth authorize URL
+    question: How do I get the OAuth authorize URL for a client?
+  phrasing_ops: 1
   slug: twilio-oauthv1authorize-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://iam.twilio.com
+  baseurl_source: contract
   description: The OauthV1Token API from Twilio — 1 operation(s) for oauthv1token.
   name: Twilio OAUTH V1Token API
+  phrasing_intents:
+  - id: CreateToken
+    intent: Issue an OAuth access token
+    question: How do I get an access token for my OAuth app?
+  phrasing_ops: 1
   slug: twilio-oauthv1token-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://oauth.twilio.com
+  baseurl_source: contract
   description: The OauthV2Authorize API from Twilio — 1 operation(s) for oauthv2authorize.
   name: Twilio OAUTH V2Authorize API
+  phrasing_intents:
+  - id: FetchOauth2Authorize
+    intent: Get the OAuth authorize URL
+    question: How do I get the OAuth authorize URL for a client?
+  phrasing_ops: 1
   slug: twilio-oauthv2authorize-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://oauth.twilio.com
+  baseurl_source: contract
   description: The OauthV2Metadata API from Twilio — 1 operation(s) for oauthv2metadata.
   name: Twilio OAUTH V2Metadata API
+  phrasing_intents:
+  - id: FetchOauth2ServerMetadata
+    intent: Get OAuth 2.0 server metadata
+    question: Where can I read the OAuth 2.0 authorization server metadata for my app?
+  phrasing_ops: 1
   slug: twilio-oauthv2metadata-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://oauth.twilio.com
+  baseurl_source: contract
   description: The OauthV2Token API from Twilio — 1 operation(s) for oauthv2token.
   name: Twilio OAUTH V2Token API
+  phrasing_intents:
+  - id: CreateOauth2Token
+    intent: Get an OAuth2 access token
+    question: How do I exchange an authorization code for an access token?
+  phrasing_ops: 1
   slug: twilio-oauthv2token-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://memory.twilio.com
+  baseurl_source: contract
   description: Observations are small contextual text snippets automatically extracted from conversations that run through Conversation Orchestrator. They capture useful details like customer preferences, stated nee
   name: Twilio Observations API
+  phrasing_intents:
+  - id: ListProfileObservations
+    intent: List a profile's transient observations
+    question: What transient observations have been recorded for a customer profile?
+  - id: CreateProfileObservation
+    intent: Record transient observations for a profile
+    question: How do I add new transient observations to a customer profile?
+  - id: FetchProfileObservation
+    intent: Get a profile observation
+    question: What does one transient observation for a customer profile say?
+  - id: PatchProfileObservation
+    intent: Update a profile observation
+    question: Can I change the content of a transient observation for a profile?
+  - id: DeleteProfileObservation
+    intent: Delete a profile observation
+    question: How do I delete a transient observation from a customer profile?
+  - id: ListObservationRevisions
+    intent: List a profile observation's revisions
+    question: How has a transient observation for a profile changed over time?
+  phrasing_ops: 6
   slug: twilio-observations-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://knowledge.twilio.com
+  baseurl_source: contract
   description: Retrieve the status and result of asynchronous operations. Write endpoints that trigger long-running processes return an operation ID that can be used here to check status.
   name: Twilio Operations API
+  phrasing_intents:
+  - id: FetchOperation
+    intent: Check a v2 control plane operation
+    question: Has my v2 control plane operation finished?
+  - id: getV1ControlPlaneOperationsByOperationId
+    intent: Check a v1 control plane operation
+    question: Has my v1 control plane operation finished?
+  phrasing_ops: 2
   slug: twilio-operations-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://intelligence.twilio.com
+  baseurl_source: contract
   description: Retrieve results produced by language operators after they run on conversations, including associated execution metadata generated at runtime. Use these results to support real-time agent augmentation
   name: Twilio Operator Results API
+  phrasing_intents:
+  - id: ListOperatorResults
+    intent: List operator results for a conversation
+    question: Can I see the operator results generated for one conversation?
+  - id: FetchOperatorResult
+    intent: Get one operator result
+    question: How do I fetch a single operator result by its ID?
+  - id: DeleteOperatorResult
+    intent: Delete an operator result
+    question: Can I delete an operator result I no longer need?
+  phrasing_ops: 3
   slug: twilio-operatorresults-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://intelligence.twilio.com
+  baseurl_source: contract
   description: Define and manage language operators. Conversational Intelligence uses GenAI-powered language operators to transform conversation text into structured insights. Language operators produce structured o
   name: Twilio Operators API
+  phrasing_intents:
+  - id: ListOperators
+    intent: List language operators
+    question: Which language operators are available in my account?
+  - id: CreateOperator
+    intent: Create a custom language operator
+    question: How do I build a reusable conversational analysis task for my business?
+  - id: FetchOperator
+    intent: Get a language operator
+    question: What prompt and parameters does a specific language operator use?
+  - id: UpdateOperator
+    intent: Update a language operator
+    question: How do I change the prompt of an existing language operator?
+  - id: DeleteOperator
+    intent: Delete a language operator
+    question: How do I remove a language operator I no longer use?
+  - id: ListOperatorVersions
+    intent: List versions of a language operator
+    question: What versions exist for a language operator?
+  - id: FetchOperatorVersion
+    intent: Get one version of a language operator
+    question: What did a language operator look like at a specific version?
+  phrasing_ops: 7
   slug: twilio-operators-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://preview-iam.twilio.com
+  baseurl_source: contract
   description: The OrganizationAccounts API from Twilio — 2 operation(s) for organizationaccounts.
   name: Twilio Organization Accounts API
+  phrasing_intents:
+  - id: ListOrganizationAccounts
+    intent: List accounts in an organization
+    question: Which sub-accounts belong to my organization?
+  - id: FetchOrganizationAccount
+    intent: Get one account in an organization
+    question: What are the details of a specific account under my organization?
+  phrasing_ops: 2
   slug: twilio-organizationaccounts-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://memory.twilio.com
+  baseurl_source: contract
   description: Profiles are the canonical customer records in a Memory Store. Each profile holds traits, organized into trait groups, that identify and describe a customer and let Twilio attach future conversation d
   name: Twilio Profile API
+  phrasing_intents:
+  - id: DeleteProfile
+    intent: Permanently delete a profile
+    question: How do I permanently delete a customer profile and its traits?
+  - id: FetchProfile
+    intent: Get a profile's traits
+    question: How do I read the traits stored for a customer profile?
+  - id: PatchProfileTraits
+    intent: Update or add traits to a profile
+    question: How do I add new traits to an existing customer profile?
+  - id: ListProfiles
+    intent: List profile IDs in a store
+    question: Which customer profiles exist in my memory store?
+  - id: CreateProfile
+    intent: Create a customer profile with traits
+    question: How do I create a new customer profile and set its initial traits?
+  - id: UpdateProfilesBulk
+    intent: Create or update many profiles in one batch
+    question: How do I bulk upsert profiles into a store?
+  - id: ListProfileImportsV2
+    intent: List profile import tasks
+    question: Which profile import tasks have I submitted to my store?
+  - id: CreateProfilesImportV2
+    intent: Start a profile import
+    question: How do I import customer profiles from a CSV file?
+  phrasing_ops: 9
   slug: twilio-profile-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://memory.twilio.com
+  baseurl_source: contract
   description: The Retrieval APIs resolve profiles and return relevant memory at the moment an agent needs them. Profile lookup is leveraged by the Conversation Orchestrator. When an inbound message arrives on a con
   name: Twilio Retrieval API
+  phrasing_intents:
+  - id: CreateProfilesLookup
+    intent: Find profiles by identifier
+    question: How do I find the profile ID for a phone number in Memory Store?
+  - id: CreateFetchProfileMemory
+    intent: Retrieve memories for a profile
+    question: How do I recall a profile's memories for a conversation?
+  phrasing_ops: 2
   slug: twilio-retrieval-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://routes.twilio.com
+  baseurl_source: contract
   description: The RoutesV3PhoneNumber API from Twilio — 1 operation(s) for routesv3phonenumber.
   name: Twilio Routes V3Phone Number API
+  phrasing_intents:
+  - id: UpdatePhoneNumber
+    intent: Assign processing regions to a phone number
+    question: How do I route inbound calls to a specific processing region?
+  - id: FetchPhoneNumber
+    intent: Look up the processing region of a phone number
+    question: Which processing region handles inbound calls to a given phone number?
+  phrasing_ops: 2
   slug: twilio-routesv3phonenumber-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://routes.twilio.com
+  baseurl_source: contract
   description: The RoutesV3ShortCode API from Twilio — 1 operation(s) for routesv3shortcode.
   name: Twilio Routes V3Short Code API
+  phrasing_intents:
+  - id: UpdateShortCode
+    intent: Assign a processing region to a short code
+    question: How do I assign a messaging region to a short code?
+  - id: FetchShortCode
+    intent: Look up a short code's processing region
+    question: Which messaging region handles a short code in a given country?
+  phrasing_ops: 2
   slug: twilio-routesv3shortcode-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://intelligence.twilio.com
+  baseurl_source: contract
   description: Manual execution of rules on a conversation.
   name: Twilio Rule Executions API
+  phrasing_intents:
+  - id: CreateRuleExecution
+    intent: Run a rule on a conversation
+    question: How do I run a stored rule on a conversation?
+  phrasing_ops: 1
   slug: twilio-ruleexecutions-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://preview-iam.twilio.com
+  baseurl_source: contract
   description: SCIM 2.0 User endpoints
   name: Twilio SCIM API
+  phrasing_intents:
+  - id: ListOrganizationUsers
+    intent: List SCIM users in an organization
+    question: Which users are provisioned in my organization through SCIM?
+  - id: CreateOrganizationUser
+    intent: Provision a SCIM user
+    question: How do I add a user to my organization through SCIM?
+  - id: FetchOrganizationUser
+    intent: Get a SCIM user
+    question: What are the details of one SCIM user?
+  - id: UpdateOrganizationUser
+    intent: Update an organization SCIM user
+    question: How do I change a user's email or name in our SCIM provisioned organization?
+  - id: DeleteOrganizationUser
+    intent: Delete a SCIM user
+    question: How do I remove a provisioned user from my organization?
+  - id: PatchOrganizationUser
+    intent: Patch a SCIM user
+    question: Can I change just a user's email on a provisioned SCIM user?
+  phrasing_ops: 6
   slug: twilio-scim-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://memory.twilio.com
+  baseurl_source: contract
   description: The Memory Store is the parent container for all Conversation Memory data. Profiles, identifiers, traits, observations, and summaries all live inside a specific store, and that store defines the bound
   name: Twilio Store API
+  phrasing_intents:
+  - id: ListStores
+    intent: List memory stores
+    question: Which memory stores exist for my account?
+  - id: CreateStore
+    intent: Create a memory store
+    question: How do I create a memory store for Conversational Intelligence?
+  - id: FetchStore
+    intent: Get a memory store
+    question: What are the details of one memory store?
+  - id: PatchStore
+    intent: Rename or redescribe a memory store
+    question: Can I rename a memory store after creating it?
+  - id: DeleteStore
+    intent: Delete a memory store
+    question: How do I delete a memory store and everything in it?
+  phrasing_ops: 5
   slug: twilio-store-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://memory.twilio.com
+  baseurl_source: contract
   description: Trait Groups are the organized containers used to group related facts about a profile, such as contact details or account preferences. Trait schemas within each Trait Group must be defined before cust
   name: Twilio Trait Group API
+  phrasing_intents:
+  - id: ListTraitGroups
+    intent: List trait groups in a memory store
+    question: What trait groups exist in my memory store?
+  - id: CreateTraitGroup
+    intent: Create a trait group
+    question: How do I define a new trait group with its own traits?
+  - id: FetchTraitGroup
+    intent: Retrieve a trait group
+    question: What traits does a particular trait group contain?
+  - id: PatchTraitGroup
+    intent: Update a trait group
+    question: How do I rename a trait group or change its description?
+  - id: DeleteTraitGroup
+    intent: Delete a trait group
+    question: How do I remove a trait group and its traits from a memory store?
+  phrasing_ops: 5
   slug: twilio-traitgroup-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://memory.twilio.com
+  baseurl_source: contract
   description: Traits are key value pairs that store facts about a profile such as firstName, lastName, or dietaryRestrictions. Trait values can only be written to a profile if the trait definition already exists an
   name: Twilio Traits API
+  phrasing_intents:
+  - id: ListProfileTraits
+    intent: List a profile's traits
+    question: What traits are stored on a Memory Store profile?
+  phrasing_ops: 1
   slug: twilio-traits-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://insights.twilio.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: Twilio Insights synchronous Query and Metadata resources.
   name: Twilio Twilio Insights API
+  phrasing_intents:
+  - id: CreateQueryResults
+    intent: Run a synchronous query on conversation analytics
+    question: How do I get conversation analytics results back in the same request?
+  - id: FetchQueryResults
+    intent: Get the next page of a Conversations query
+    question: How do I fetch the next page of a Conversations semantic query?
+  - id: FetchMetadata
+    intent: List Conversations metadata
+    question: What cubes, measures and dimensions does Conversations support for semantic queries?
+  phrasing_ops: 3
   slug: twilio-twilioinsights-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://insights.twilio.com
+  baseurl_source: contract
+  conformant_ops: 0
   description: Twilio Insights asynchronous QueryJobs resource (long-running query operations).
   name: Twilio Twilio Insights Async API
+  phrasing_intents:
+  - id: CreateQueryJob
+    intent: Submit a Conversations insights query
+    question: How do I run a long semantic query against my Conversations data?
+  - id: ListQueryJobs
+    intent: List Conversations insights queries
+    question: Which long-running Conversations queries have I submitted?
+  - id: FetchQueryJobStatus
+    intent: Check a Conversations insights query
+    question: Has my Conversations query finished?
+  - id: FetchQueryJobResults
+    intent: Download a Conversations insights query's results
+    question: How do I download the results of a Conversations query?
+  phrasing_ops: 4
   slug: twilio-twilioinsightsasync-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://insights.twilio.com
+  baseurl_source: contract
+  conformant_ops: 0
   description: Twilio Insights Config API for custom measure field mapping registration.
   name: Twilio Twilio Insights Config API
+  phrasing_intents:
+  - id: CreateCustomFieldMapping
+    intent: Register a custom measure field
+    question: How do I add a custom field to Conversation Insights?
+  - id: FetchCustomFieldMappings
+    intent: List custom field mappings
+    question: Which custom fields have I registered for Conversation Insights?
+  - id: FetchCustomFieldMappingCapacity
+    intent: Check custom field slot capacity
+    question: How many custom measure slots do I have left?
+  phrasing_ops: 3
   slug: twilio-twilioinsightsconfig-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://voice.twilio.com
+  baseurl_source: contract
   description: The V3Transcriptions API from Twilio — 2 operation(s) for v3transcriptions.
   name: Twilio V3Transcriptions API
+  phrasing_intents:
+  - id: FetchTranscription
+    intent: Get a transcription's metadata
+    question: How do I see the status and metadata of one transcription?
+  - id: ListV3Transcriptions
+    intent: List transcriptions
+    question: Which of my transcriptions are still in progress?
+  - id: CreateV3Transcriptions
+    intent: Start a transcription from a media URL or source
+    question: Can I transcribe a voice recording I host somewhere without uploading it first?
+  phrasing_ops: 3
   slug: twilio-v3transcriptions-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://trusthub.twilio.com
+  baseurl_source: contract
   description: The Customer Profiles API from Twilio — 8 operation(s) for customer profiles.
   name: Twilio Customer Profiles API
+  phrasing_intents:
+  - id: CreateCustomerProfile
+    intent: Create a customer profile
+    question: How do I create a customer profile with a policy and email?
+  - id: ListCustomerProfile
+    intent: List customer profiles
+    question: Which customer profiles exist in my account?
+  - id: FetchCustomerProfile
+    intent: Fetch a customer profile
+    question: What are the details of one customer profile?
+  - id: UpdateCustomerProfile
+    intent: Update a customer profile
+    question: How do I change the email on an existing customer profile?
+  - id: DeleteCustomerProfile
+    intent: Delete a customer profile
+    question: How do I delete a customer profile?
+  - id: CreateCustomerProfileChannelEndpointAssignment
+    intent: Assign a channel endpoint to a profile
+    question: How do I assign a phone number to a customer profile?
+  - id: ListCustomerProfileChannelEndpointAssignment
+    intent: List channel endpoint assignments for a profile
+    question: Which channel endpoints are assigned to a customer profile?
+  - id: FetchCustomerProfileChannelEndpointAssignment
+    intent: Fetch a channel endpoint assignment
+    question: What does one channel endpoint assignment on a profile look like?
+  phrasing_ops: 16
   slug: twilio-customer-profiles-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://trusthub.twilio.com
+  baseurl_source: contract
   description: The End Users API from Twilio — 2 operation(s) for end users.
   name: Twilio End Users API
+  phrasing_intents:
+  - id: CreateEndUser
+    intent: Create an end user
+    question: How do I register a new end user?
+  - id: ListEndUser
+    intent: List end users
+    question: Which end users have I created for my account?
+  - id: FetchEndUser
+    intent: Fetch an end user
+    question: What details are stored for one end user?
+  - id: UpdateEndUser
+    intent: Update an end user
+    question: Can I rename an existing end user?
+  - id: DeleteEndUser
+    intent: Delete an end user
+    question: How do I remove an end user?
+  phrasing_ops: 5
   slug: twilio-end-users-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://wireless.twilio.com
+  baseurl_source: contract
   description: The Rate Plans API from Twilio — 2 operation(s) for rate plans.
   name: Twilio Rate Plans API
+  phrasing_intents:
+  - id: ListRatePlan
+    intent: List wireless rate plans
+    question: What wireless rate plans are available for IoT SIMs?
+  - id: CreateRatePlan
+    intent: Create a wireless rate plan
+    question: How do I create a rate plan that caps data usage?
+  - id: FetchRatePlan
+    intent: Get a wireless rate plan
+    question: What data limit and metering does a specific rate plan use?
+  - id: UpdateRatePlan
+    intent: Update a wireless rate plan
+    question: Can I rename an existing rate plan?
+  - id: DeleteRatePlan
+    intent: Delete a wireless rate plan
+    question: How do I delete a rate plan I no longer use?
+  phrasing_ops: 5
   slug: twilio-rate-plans-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://video.twilio.com
+  baseurl_source: contract
   description: The Recording Settings API from Twilio — 1 operation(s) for recording settings.
   name: Twilio Recording Settings API
+  phrasing_intents:
+  - id: FetchRecordingSettings
+    intent: Get the default recording settings
+    question: What are the default settings for recording video calls?
+  - id: CreateRecordingSettings
+    intent: Set default recording settings
+    question: How do I store all video recordings in my own S3 bucket?
+  phrasing_ops: 2
   slug: twilio-recording-settings-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://preview-iam.twilio.com
+  baseurl_source: contract
   description: Role assignment operations
   name: Twilio Role Assignments API
+  phrasing_intents:
+  - id: ListRoleAssignments
+    intent: List role assignments in an organization
+    question: Who has which roles assigned in my organization?
+  - id: CreateRoleAssignment
+    intent: Assign a role to an identity
+    question: How do I give a user a role in my organization?
+  - id: DeleteRoleAssignment
+    intent: Revoke a role assignment
+    question: How do I take a role away from someone?
+  phrasing_ops: 3
   slug: twilio-role-assignments-api
-- baseURL: https://messaging.twilio.com
-  baseurl_source: declared
+- baseURL: https://supersim.twilio.com
+  baseurl_source: contract
   description: The Usage Records API from Twilio — 1 operation(s) for usage records.
   name: Twilio Usage Records API
+  phrasing_intents:
+  - id: ListUsageRecord
+    intent: List Super SIM usage records
+    question: How much data did my Super SIMs use last month?
+  phrasing_ops: 1
   slug: twilio-usage-records-api
 arazzos:
 - description: List in-progress conferences, fetch a matching one by SID, then dial a new participant into it.
@@ -3667,6 +4204,31 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/twilio/twilio-oai/blob/141f1201b55abcc16b3aa8089e71c4a927326975/spectral.yaml
+- group: commercial
+  href: https://artifacts.apis.io/twilio/terms/twilio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/twilio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/twilio/privacy/twilio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/twilio-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/twilio/deprecation/twilio-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/twilio-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/twilio/eligibility/twilio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/twilio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/twilio/data-license/twilio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/twilio-data-license.yml
 created: 2024/04/14
 description: Cloud communications platform providing APIs for SMS, voice, video, and authentication services. Twilio offers 30+ APIs covering messaging, voice, video, email, identity verification, IoT connectivity, and contact center solutions. Used by over 10 million developers globally with SDKs for Node.js, Python, Ruby, Java, PHP, C#, and Go.
 examples:
@@ -4268,21 +4830,21 @@ modified: '2026-10-08'
 name: Twilio
 nav: Providers
 network: true
-overview: 'Twilio publishes 153 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2p API, Access Tokens API, Accounts API, and 150 more. Tagged areas include Authentication, Communications, Contact Center, Email, and IoT.
+overview: 'Twilio publishes 55 API contracts, indexed on the [APIs.io](https://apis.io/) network as 153 APIs, including A2p API, Access Tokens API, Accounts API, and 150 more. Tagged areas include Authentication, Communications, Contact Center, Email, and IoT.
 
 
   The Twilio catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 5 Spectral governance rulesets.
 
 
-  Twilio''s developer surface includes sandbox, changelog, CLI, authentication, signup flow, support, engineering blog, and 125 more developer resources.'
+  Twilio''s developer surface includes sandbox, changelog, CLI, authentication, signup flow, support, engineering blog, and 130 more developer resources.'
 plans:
 - name: Twilio Plans Pricing
-  plan_count: 6
+  plan_count: 13
   slug: twilio-plans-pricing
 - name: Twilio Price Estimates
   plan_count: 0
   slug: twilio-price-estimates
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Twilio Rate Limits
@@ -4354,28 +4916,51 @@ scopes:
   summary_line: 11 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 90.3
+  composite: 90.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 7.56
+      facet: regulatory
+      mean: 20.4
+      score: 70.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 77.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 90.8
   coverage:
-    artifact_dirs: 45
-    catalog_earned: 89.8
+    artifact_dirs: 54
+    catalog_earned: 84.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 25.3
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 93.6
     contract_governance: 35.6
     contract_quality: 72.8
-    developer_ergonomics: 78.6
-    discoverability: 81.7
-    operational_transparency: 94.7
+    developer_ergonomics: 86.9
+    discoverability: 75.0
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 93.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 90.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -4392,8 +4977,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 70.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API reference for Amazon Payment Services covering payment processing, hosted checkout, tokenization, and related operations.
@@ -118,11 +122,6 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/amazon-payment-services-aws-security.txt
-- group: agent
-  href: https://artifacts.apis.io/amazon-payment-services/well-known/amazon-payment-services-well-known.yml
-  title: ''
-  type: WellKnown
-  url: well-known/amazon-payment-services-well-known.yml
 - group: other
   href: https://artifacts.apis.io/amazon-payment-services/hosts/amazon-payment-services-hosts.yml
   title: ''
@@ -177,6 +176,11 @@ common:
   title: ''
   type: GetStarted
   url: https://paymentservices.amazon.com/get-started/dashboard
+- group: other
+  href: https://artifacts.apis.io/amazon-payment-services/privacy/amazon-payment-services-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-payment-services-privacy-policy.yml
 coverage:
   checked: '2026-10-27'
   detail: API documentation is rendered via JavaScript and provides no machine‑readable OpenAPI spec.
@@ -217,14 +221,14 @@ modified: '2026-10-27'
 name: Amazon Payment Services
 nav: Providers
 network: true
-overview: 'Amazon Payment Services is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Fintech, E-Commerce, and PaymentsGateway.
+overview: 'Amazon Payment Services is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Fintech, E-Commerce, and Payments Gateway.
 
 
   The Amazon Payment Services catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Amazon Payment Services'' developer surface includes getting-started guide, sandbox, authentication, documentation, API reference, pricing, engineering blog, and 21 more developer resources.'
-random_paper: 18
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -239,30 +243,41 @@ rules:
     warn: 1
   slug: amazon-payment-services-rules
 score:
-  band: thin
-  composite: 35.4
+  band: developing
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.29
+      facet: regulatory
+      mean: 19.5
+      score: 34.8
+      weight: 0.15
+    base: 38.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.68
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 35.6
-    contract_quality: 23.9
-    developer_ergonomics: 52.4
+    contract_quality: 26.1
+    developer_ergonomics: 66.7
     discoverability: 64.3
-    operational_transparency: 10.5
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.6
+  previous_composite: 40.7
   provenance:
     conformance: first-party
     contracts:
@@ -277,12 +292,13 @@ score:
     regime: Payments
     regime_id: payments
     score: 34.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/amazon-payment-services/amazon-payment-services-2026-11-03T120803.png
 security:
 - kind: authentication
@@ -303,6 +319,6 @@ tags:
 - Payments
 - Fintech
 - E-Commerce
-- PaymentsGateway
+- Payments Gateway
 website: https://paymentservices.amazon.com/
 ---

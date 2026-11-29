@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 6
   human_in_the_loop: 0
   name: Scotiabank Agentic Access
   operation_count: 13
   slug: scotiabank-agentic-access
-  summary_line: 13 operations · 7 acting
+  summary_line: 13 operations · 6 acting
 api_count: 1
 apis:
 - description: Enables businesses to initiate secure, one-time wire transfers between accounts in the same currency (CAD or USD), domestically within Canada and the U.S., or internationally. Uses the SWIFT GPI-enabl
@@ -261,7 +265,7 @@ modified: '2026-09-16'
 name: Scotiabank
 nav: Providers
 network: true
-overview: 'Scotiabank publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Validation API, Accounts API, EFT Payments API, and 10 more. Tagged areas include Banking, Finance, Payments, Canada, and Open Banking.
+overview: 'Scotiabank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Account Validation API, Accounts API, EFT Payments API, and 10 more. Tagged areas include Banking, Finance, Payments, Canada, and Open Banking.
 
 
   The Scotiabank catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -272,7 +276,7 @@ plans:
 - name: Scotiabank Plans Pricing
   plan_count: 1
   slug: scotiabank-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Scotiabank Rate Limits
@@ -308,7 +312,24 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: thin
-  composite: 34.7
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 20.4
+      score: 25.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.43
   coverage:
     artifact_dirs: 20
     catalog_earned: 53.9
@@ -318,12 +339,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 63.9
+    contract_quality: 69.6
     developer_ergonomics: 42.9
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -331,7 +352,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.7
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     contracts:
@@ -344,9 +365,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 29.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

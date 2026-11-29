@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -79,6 +83,7 @@ apis:
   slug: respeecher-folders-api
 - baseURL: https://gateway.respeecher.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The healtz API from Respeecher — 1 operation(s) for healtz.
   name: Respeecher Healtz API
   slug: respeecher-healtz-api
@@ -256,7 +261,7 @@ modified: '2026-07-11'
 name: Respeecher
 nav: Providers
 network: true
-overview: 'Respeecher publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Space Real-Time TTS API, Accents API, Auth API, and 14 more. Tagged areas include Voice AI, Voice Cloning, Speech to Speech, Text-to-Speech, and Voice Conversion.
+overview: 'Respeecher publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Space Real-Time TTS API, Accents API, Auth API, and 14 more. Tagged areas include Voice AI, Voice Cloning, Speech to Speech, Text-to-Speech, and Voice Conversion.
 
 
   The Respeecher catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -267,7 +272,7 @@ plans:
 - name: Respeecher Plans Pricing
   plan_count: 6
   slug: respeecher-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Respeecher Rate Limits
@@ -287,19 +292,36 @@ rules:
   slug: respeecher-asyncapi-spectral-rules
 score:
   band: emerging
-  composite: 24.6
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.68
+      facet: regulatory
+      mean: 17.9
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.62
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 43.8
     catalog_earned_first_party: 0.0
     catalog_gap: 71.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 11.4
-    contract_quality: 55.2
+    contract_quality: 55.8
     developer_ergonomics: 19.0
     discoverability: 66.1
     operational_transparency: 0.0
@@ -316,9 +338,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -9,6 +9,7 @@ access_model:
   - authentication
   - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
@@ -21,59 +22,48 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 20
   human_in_the_loop: 0
-  name: Microsoft Azure Queue Storage Agentic Access
-  operation_count: 7
+  name: Azure Queue Storage Agentic Access
+  operation_count: 31
   slug: microsoft-azure-queue-storage-agentic-access
-  summary_line: 7 operations · 4 acting
-api_count: 1
+  summary_line: 31 operations · 20 acting
+api_count: 2
 apis:
 - baseURL: https://{account}.queue.core.windows.net/
   baseurl_source: declared
-  description: Queues operations
-  name: Azure Queue Storage Queues API
-  slug: microsoft-azure-queue-storage-queues-api
+  description: The Azure Queue Storage API from Azure Queue Storage — 1 operation(s) for azure queue storage.
+  name: Azure Queue Storage Azure Queue Storage API
+  slug: microsoft-azure-queue-storage-azure-queue-storage-api
 - baseURL: https://{account}.queue.core.windows.net/
   baseurl_source: declared
-  description: The message API from Azure Queue Storage — 2 operation(s) for message.
-  name: Azure Queue Storage Message API
-  slug: microsoft-azure-queue-storage-message-api
-- baseURL: https://{account}.queue.core.windows.net/
-  baseurl_source: declared
-  description: The messageId API from Azure Queue Storage — 1 operation(s) for messageid.
-  name: Azure Queue Storage Message ID API
-  slug: microsoft-azure-queue-storage-messageid-api
-- baseURL: https://{account}.queue.core.windows.net/
-  baseurl_source: declared
-  description: The queue API from Azure Queue Storage — 3 operation(s) for queue.
-  name: Azure Queue Storage Queue API
-  slug: microsoft-azure-queue-storage-queue-api
-- baseURL: https://{account}.queue.core.windows.net/
-  baseurl_source: declared
-  description: The service API from Azure Queue Storage — 5 operation(s) for service.
-  name: Azure Queue Storage Service API
-  slug: microsoft-azure-queue-storage-service-api
-artifact_total: 25
+  description: The Messages API from Azure Queue Storage — 2 operation(s) for messages.
+  name: Azure Queue Storage Messages API
+  slug: microsoft-azure-queue-storage-messages-api
+artifact_total: 26
 collections:
 - collection_type: open
   name: Azure Queue Storage REST Queues API
@@ -82,6 +72,21 @@ collections:
   name: Azure Queue Storage REST API
   slug: open-microsoft-azure-queue-storage
 common:
+- group: operate
+  href: https://artifacts.apis.io/microsoft-azure-queue-storage/changelog/microsoft-azure-queue-storage-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/microsoft-azure-queue-storage-changelog.yml
+- group: start
+  href: https://artifacts.apis.io/microsoft-azure-queue-storage/sandbox/microsoft-azure-queue-storage-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/microsoft-azure-queue-storage-sandbox.yml
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-queue-storage/scopes/microsoft-azure-queue-storage-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/microsoft-azure-queue-storage-scopes.yml
 - group: company
   title: ''
   type: Blog
@@ -275,12 +280,37 @@ common:
   title: ''
   type: Support
   url: https://support.microsoft.com/
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-queue-storage/terms/microsoft-azure-queue-storage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-azure-queue-storage-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-azure-queue-storage/deprecation/microsoft-azure-queue-storage-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-azure-queue-storage-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-queue-storage/compliance/microsoft-azure-queue-storage-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-azure-queue-storage-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-queue-storage/eligibility/microsoft-azure-queue-storage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-azure-queue-storage-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-azure-queue-storage/ai-preferences/microsoft-azure-queue-storage-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-azure-queue-storage-ai-preferences.yml
 created: '2026-03-13'
 description: Azure Queue Storage is a Microsoft cloud service for storing large numbers of messages, enabling decoupled and asynchronous communication between application components. Messages can be accessed via authenticated HTTP/HTTPS calls and support visibility timeouts, peeking, and metadata for reliable processing.
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Azure Queue Storage Finops
+  name: Azure Queue Storage Finops
   primary_unit: ''
   service_category: ''
   slug: microsoft-azure-queue-storage-finops
@@ -293,12 +323,21 @@ json_schemas:
 - name: KeyInfo
   property_count: 3
   slug: microsoft-azure-queue-storage-key-info
+- name: ListOfSentMessage
+  property_count: 1
+  slug: microsoft-azure-queue-storage-list-of-sent-message
 - name: ListQueuesSegmentResponse
   property_count: 6
   slug: microsoft-azure-queue-storage-list-queues-segment-response
 - name: PeekedMessagesList
   property_count: 0
   slug: microsoft-azure-queue-storage-peeked-messages-list
+- name: QueueMessage
+  property_count: 1
+  slug: microsoft-azure-queue-storage-queue-message
+- name: ReceivedMessages
+  property_count: 1
+  slug: microsoft-azure-queue-storage-received-messages
 - name: StorageServiceProperties
   property_count: 4
   slug: microsoft-azure-queue-storage-storage-service-properties
@@ -315,62 +354,84 @@ modified: '2026-05-19'
 name: Azure Queue Storage
 nav: Providers
 network: true
-overview: 'Azure Queue Storage publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Queues API, Message API, Message ID API, and 2 more. Tagged areas include Asynchronous Processing, Cloud Storage, Messaging, Queues, and Storage.
+overview: 'Azure Queue Storage publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Azure Queue Storage API and Messages API. Tagged areas include Asynchronous Processing, Cloud Storage, Messaging, Queues, and Storage.
 
 
   The Azure Queue Storage catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure Queue Storage''s developer surface includes engineering blog, CLI, changelog, authentication, developer portal, pricing, documentation, and 35 more developer resources.'
+  Azure Queue Storage''s developer surface includes changelog, sandbox, engineering blog, CLI, authentication, developer portal, pricing, and 43 more developer resources.'
 plans:
-- name: Microsoft Azure Queue Storage Plans Pricing
+- name: Azure Queue Storage Plans Pricing
   plan_count: 0
   slug: microsoft-azure-queue-storage-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 2
-  name: Microsoft Azure Queue Storage Rate Limits
+  name: Azure Queue Storage Rate Limits
   slug: microsoft-azure-queue-storage-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 81
+  effective_rule_count: 89
   extends:
   - spectral:oas
   name: Azure Queue Storage API Rules
-  rule_count: 40
+  rule_count: 48
   severity_counts:
-    error: 35
+    error: 45
     hint: 0
-    info: 2
-    warn: 3
+    info: 1
+    warn: 2
   slug: microsoft-azure-queue-storage-rules
+scopes:
+- name: Azure Queue Storage Scopes
+  scope_count: 1
+  slug: microsoft-azure-queue-storage-scopes
+  summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 58.3
+  composite: 64.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.76
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 44
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 15.5
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 56.0
-    developer_ergonomics: 63.7
-    discoverability: 75.0
-    operational_transparency: 73.7
-  previous_composite: 42.8
+    contract_quality: 61.2
+    developer_ergonomics: 73.2
+    discoverability: 85.7
+    operational_transparency: 73.8
+  previous_composite: 64.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 70.6
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 17
     mcp: derived
     skills: derived
   regulatory:
@@ -378,29 +439,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/microsoft-azure-queue-storage/microsoft-azure-queue-storage-2026-06-20T185432.png
 security:
 - kind: authentication
-  name: Microsoft Azure Queue Storage Authentication
+  name: Azure Queue Storage Authentication
   slug: microsoft-azure-queue-storage-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Microsoft Azure Queue Storage Domain Security
+  name: Azure Queue Storage Domain Security
   slug: microsoft-azure-queue-storage-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Microsoft Azure Queue Storage Vulnerability Disclosure
+  name: Azure Queue Storage Vulnerability Disclosure
   slug: microsoft-azure-queue-storage-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Microsoft Azure Queue Storage Trust Center
+  name: Azure Queue Storage Trust Center
   slug: microsoft-azure-queue-storage-trust-center
   summary_line: GDPR
 skill_count: 2

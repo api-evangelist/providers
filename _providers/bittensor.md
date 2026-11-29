@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.1
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 0
@@ -167,10 +171,21 @@ overview: 'Bittensor is listed with 1 API on the [APIs.io](https://apis.io/) net
 
 
   Bittensor''s developer surface includes documentation, getting-started guide, API reference, engineering blog, CLI, authentication, and 16 more developer resources.'
-random_paper: 2
+random_paper: 24
 score:
   band: emerging
-  composite: 22.0
+  composite: 21.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    base: 22.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.42
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -185,8 +200,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 68.5
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 22.0
+    operational_transparency: 4.8
+  previous_composite: 21.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -197,9 +212,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

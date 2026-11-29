@@ -1,0 +1,174 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 2.8
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 2
+common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://humanfn.com/privacy
+- group: agent
+  href: https://artifacts.apis.io/humanfn-com/llms/humanfn-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/humanfn-com-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/humanfn-com/well-known/humanfn-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/humanfn-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/humanfn-com/well-known/humanfn-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/humanfn-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/humanfn-com/hosts/humanfn-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/humanfn-com-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://humanfn.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://humanfn.com/privacy
+- group: auth
+  href: https://artifacts.apis.io/humanfn-com/security/humanfn-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/humanfn-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/humanfn-com/security/humanfn-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/humanfn-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://humanfn.com/
+coverage:
+  checked: '2026-11-13'
+  detail: HumanFn offers human‑task services but provides no public API or developer program.
+  evidence:
+  - status: 200
+    url: https://humanfn.com/
+  reason: no-developer-program
+  state: none
+created: '2026-11-11'
+description: HumanFn provides callable professional services and real‑world tasks for AI agents. It offers fixed‑price attorney reviews of SaaS Terms of Service and Privacy Policies, as well as on‑site physical tasks like inspections and photo documentation in the United States. The platform enables AI assistants to offload tasks that require human expertise or presence, ensuring compliance and quality while maintaining a seamless workflow for developers.
+image: https://humanfn.com/opengraph-image.png?opengraph-image.40dzj40yu8tjl.png
+layout: provider
+modified: '2026-11-11'
+name: HumanFn
+nav: Providers
+network: true
+overview: HumanFn is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Services, Legal, On-site, and Automation.
+random_paper: 21
+score:
+  band: emerging
+  composite: 11.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 11.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.71
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 66.1
+    operational_transparency: 9.5
+  previous_composite: 11.7
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: HumanFn Domain Security
+  slug: humanfn-com-domain-security
+  summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: HumanFn Vulnerability Disclosure
+  slug: humanfn-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: humanfn-com
+tags:
+- Artificial Intelligence
+- Services
+- Legal
+- On-site
+- Automation
+- Platform
+website: https://humanfn.com/
+---

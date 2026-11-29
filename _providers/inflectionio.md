@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.1
-  scored_at: '2026-11-06'
+  score: 56.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 15
   human_in_the_loop: 0
-  name: Inflectionio Agentic Access
-  operation_count: 20
+  name: Inflection.io Agentic Access
+  operation_count: 40
   slug: inflectionio-agentic-access
-  summary_line: 20 operations · 10 acting
+  summary_line: 40 operations · 15 acting
 api_count: 1
 apis:
 - baseURL: https://api.inflection.io/v1
@@ -314,13 +318,38 @@ common:
   title: ''
   type: Contact
   url: mailto:support@inflection.io
+- group: commercial
+  href: https://artifacts.apis.io/inflectionio/terms/inflectionio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inflectionio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inflectionio/privacy/inflectionio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inflectionio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/inflectionio/compliance/inflectionio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/inflectionio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/inflectionio/eligibility/inflectionio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inflectionio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/inflectionio/data-license/inflectionio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/inflectionio-data-license.yml
 created: '2026-07-17'
 description: 'Inflection.io is a B2B marketing automation platform positioned as a modern, AI-native replacement for legacy tools like Marketo. It unifies target accounts, product users, customers, and leads with product-usage, sales, and behavioral signals so marketing teams can build audiences, draft campaigns, map customer journeys, score accounts, and report to the CMO — executing in minutes rather than weeks. The Inflection Developer API is a JSON-over-HTTPS REST API (OpenAPI 3.1, base https://api.inflection.io/v1) for reading and writing the people in a workspace: their profiles, product and marketing activity, static lists, emails, and per-contact personalized email versions, authenticated with scoped Personal Access Tokens or an OAuth 2.1 connected app. Alongside it Inflection runs a first-party remote MCP server at mcp.inflection.io — OAuth 2.1 with PKCE, its own trust and security page — that exposes the authoring surface the REST API does not: journeys, audiences, segments, tokens
   and analytics, driven by specialist agents. Surfaced as a version-one-ventures portfolio company and enriched from the provider''s public developer, agent, and trust surfaces.'
 finops:
 - has_sources: true
   method: derived
-  name: Inflectionio Finops
+  name: Inflection.io Finops
   primary_unit: monthly marketed contacts (mmcs)
   service_category: ''
   slug: inflectionio-finops
@@ -335,24 +364,24 @@ modified: '2026-08-13'
 name: Inflection.io
 nav: Providers
 network: true
-overview: 'Inflection.io publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contact Activity API, Contacts API, Emails API, and 7 more. Tagged areas include Company, Software-as-a-Service, Marketing, Marketing Automation, and Email Marketing.
+overview: 'Inflection.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Contact Activity API, Contacts API, Emails API, and 7 more. Tagged areas include Company, Software-as-a-Service, Marketing, Marketing Automation, and Email Marketing.
 
 
   The Inflection.io catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Inflection.io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
+  Inflection.io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
 plans:
-- name: Inflectionio Plans Pricing
+- name: Inflection.io Plans Pricing
   plan_count: 2
   slug: inflectionio-plans-pricing
-- name: Inflectionio Price Estimates
+- name: Inflection.io Price Estimates
   plan_count: 0
   slug: inflectionio-price-estimates
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Inflectionio Rate Limits
+  name: Inflection.io Rate Limits
   slug: inflectionio-rate-limits
 rules:
 - authorship: generated
@@ -368,29 +397,46 @@ rules:
     warn: 7
   slug: inflectionio-rules
 scopes:
-- name: Inflectionio Scopes
+- name: Inflection.io Scopes
   scope_count: 3
   slug: inflectionio-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 67.8
+  composite: 68.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 62.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.3
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 60.5
     catalog_earned_first_party: 16.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 61.8
+    contract_quality: 63.7
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 57.9
-  previous_composite: 66.9
+    operational_transparency: 54.8
+  previous_composite: 68.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -407,8 +453,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -416,19 +462,19 @@ score:
 screenshot: https://apis.io/screenshots/inflectionio/inflectionio-2026-07-25T222410.png
 security:
 - kind: authentication
-  name: Inflectionio Authentication
+  name: Inflection.io Authentication
   slug: inflectionio-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Inflectionio Domain Security
+  name: Inflection.io Domain Security
   slug: inflectionio-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Inflectionio Vulnerability Disclosure
+  name: Inflection.io Vulnerability Disclosure
   slug: inflectionio-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Inflectionio Trust Center
+  name: Inflection.io Trust Center
   slug: inflectionio-trust-center
   summary_line: SOC 2, GDPR, CCPA, Penetration test
 skill_count: 5

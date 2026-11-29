@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.ibops.net/bex-api
@@ -168,6 +172,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/ibotta-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/ibotta/terms/ibotta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ibotta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ibotta/privacy/ibotta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ibotta-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ibotta/eligibility/ibotta-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ibotta-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ibotta/ai-preferences/ibotta-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ibotta-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ibotta/data-license/ibotta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ibotta-data-license.yml
 created: '2026-07-17'
 description: 'Ibotta is a Denver-based consumer technology company (NYSE: IBTA) that operates a cash-back rewards platform and the Ibotta Performance Network (IPN), a digital promotions and retail-media network. Consumers earn real cash back on everyday purchases in-store and online through the Ibotta mobile app, browser extension, and connected retailer loyalty accounts. For brands, agencies, and retailers, the Ibotta Performance Network distributes digital rebates and promotions to more than 200 million shoppers across Ibotta''s owned properties and a network of partner retailers and publishers (including Walmart, Dollar General, Family Dollar, and others). Ibotta was surfaced in the API Evangelist network as a portfolio company of GGV Capital. Ibotta publishes exactly one machine-readable API contract: the Ibotta Product API (an OpenAPI 3.0.1 document at ibotta.com/bex-api/api-docs.json), declared by the ChatGPT plugin manifest Ibotta still serves at ibotta.com/.well-known/ai-plugin.json
   — a single product-search operation backing the Ibotta browser extension, gated by a service bearer token that is not self-serve. The Ibotta Performance Network APIs that partners actually integrate against are documented only inside the IPN partner portal (portal.ipn.ibotta.com), which is behind Auth0 and reached through a sales conversation; no public IPN API reference, pricing, or rate-limit documentation exists.'
@@ -177,13 +206,13 @@ modified: '2026-08-12'
 name: Ibotta
 nav: Providers
 network: true
-overview: 'Ibotta publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Openai API. Tagged areas include Company, Consumer, Cashback, Rewards, and Retail Media.
+overview: 'Ibotta publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Openai API. Tagged areas include Company, Consumer, Cashback, Rewards, and Retail Media.
 
 
   The Ibotta catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ibotta''s developer surface includes engineering blog, support, documentation, getting-started guide, and 21 more developer resources.'
+  Ibotta''s developer surface includes engineering blog, support, documentation, getting-started guide, and 26 more developer resources.'
 plans:
 - name: Ibotta Plans Pricing
   plan_count: 0
@@ -213,9 +242,20 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.8
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    base: 36.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.63
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -223,12 +263,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 43.5
+    contract_quality: 47.3
     developer_ergonomics: 42.3
     discoverability: 66.1
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -236,7 +276,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.8
+  previous_composite: 38.6
   provenance:
     conformance: derived
     contracts:
@@ -252,8 +292,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

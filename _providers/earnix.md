@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -69,6 +73,16 @@ common:
   title: ''
   type: Compliance
   url: https://earnix.com/why-earnix/how-we-do-it/trust-center/
+- group: other
+  href: https://artifacts.apis.io/earnix/privacy/earnix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/earnix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/earnix/compliance/earnix-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/earnix-compliance.yml
 created: '2026-07-17'
 description: Earnix provides an AI orchestration system (Earnix AIOS) purpose-built for insurance and banking decisioning. The platform unifies pricing, an enterprise rating engine, automated underwriting, and real-time customer engagement so insurers and financial institutions can price smarter, underwrite faster, and engage customers better. Earnix serves 100+ leading insurers worldwide, processing billions of transactions annually and compressing rate creation from months to days. Earnix is a portfolio company of Insight Partners. This profile was enriched by the API Evangelist pipeline; Earnix is an enterprise B2B vendor with no public self-serve developer portal or API documentation.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/earnix.png
@@ -80,13 +94,24 @@ network: true
 overview: 'Earnix is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Insurtech, Pricing, and Ratings.
 
 
-  Earnix''s developer surface includes engineering blog, support, and 5 more developer resources.'
+  Earnix''s developer surface includes engineering blog, support, and 7 more developer resources.'
 random_paper: 23
 score:
-  band: minimal
-  composite: 10.9
+  band: emerging
+  composite: 11.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 16.6
+      score: 7.4
+      weight: 0.15
+    base: 12.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.54
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,21 +119,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 10.9
+  previous_composite: 11.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

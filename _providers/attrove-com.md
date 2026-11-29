@@ -17,36 +17,41 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-06'
+  score: 54.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 0
-  name: Attrove Com Agentic Access
+  name: Attrove Agentic Access
   operation_count: 102
   slug: attrove-com-agentic-access
   summary_line: 102 operations · 59 acting
@@ -132,7 +137,7 @@ apis:
   description: The Webhooks API from Attrove — 8 operation(s) for webhooks.
   name: Attrove Webhooks API
   slug: attrove-com-webhooks-api
-artifact_total: 26
+artifact_total: 27
 common:
 - group: agent
   href: https://artifacts.apis.io/attrove-com/agentic-access/attrove-com-agentic-access.yml
@@ -282,6 +287,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/attrove
+- group: commercial
+  href: https://artifacts.apis.io/attrove-com/terms/attrove-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/attrove-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/attrove-com/privacy/attrove-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/attrove-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/attrove-com/eligibility/attrove-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/attrove-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/attrove-com/data-license/attrove-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/attrove-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -295,6 +320,14 @@ coverage:
   state: gated
 created: '2026-11-02'
 description: Attrove turns commitments buried across email, chat, meetings, and calendars into watched outcomes with status, cited evidence, an owner, and a next action. It monitors commitments that go quiet, offering a free start with no card required, integrating with Gmail, Outlook, Slack, Google Calendar, Google Meet, and pilot Microsoft Teams. The platform provides read‑only OAuth and is SOC 2 Type I compliant.
+finops:
+- has_sources: true
+  method: derived
+  name: Attrove Finops
+  primary_unit: ''
+  service_category: ''
+  slug: attrove-com-finops
+  template: true
 image: https://attrove.com/og/home.png
 jsonld:
 - class_count: 3
@@ -310,21 +343,21 @@ modified: '2026-11-02'
 name: Attrove
 nav: Providers
 network: true
-overview: 'Attrove publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2A API, Calendars API, Conversations API, and 13 more. Tagged areas include Commitments, Workflows, Automation, Integration, and Monitoring.
+overview: 'Attrove publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including A2A API, Calendars API, Conversations API, and 13 more. Tagged areas include Commitments, Workflows, Automation, Integration, and Monitoring.
 
 
   The Attrove catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Attrove''s developer surface includes changelog, engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, and 25 more developer resources.'
+  Attrove''s developer surface includes changelog, engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Attrove Com Plans Pricing
+- name: Attrove Plans Pricing
   plan_count: 3
   slug: attrove-com-plans-pricing
-random_paper: 9
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Attrove Com Rate Limits
+  name: Attrove Rate Limits
   slug: attrove-com-rate-limits
 rules:
 - authorship: generated
@@ -340,29 +373,52 @@ rules:
     warn: 4
   slug: attrove-com-rules
 scopes:
-- name: Attrove Com Scopes
+- name: Attrove Scopes
   scope_count: 0
   slug: attrove-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.9
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.93
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 59.8
     catalog_earned_first_party: 12.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 35.6
-    contract_quality: 44.2
-    developer_ergonomics: 29.0
-    discoverability: 65.0
-    operational_transparency: 15.8
-  previous_composite: 52.1
+    contract_quality: 49.4
+    developer_ergonomics: 44.5
+    discoverability: 85.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -378,21 +434,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Attrove Com Authentication
+  name: Attrove Authentication
   slug: attrove-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Attrove Com Domain Security
+  name: Attrove Domain Security
   slug: attrove-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1

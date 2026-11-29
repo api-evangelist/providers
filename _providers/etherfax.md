@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Etherfax Agentic Access
+  name: etherFAX Agentic Access
   operation_count: 23
   slug: etherfax-agentic-access
   summary_line: 23 operations · 4 acting
@@ -51,34 +55,120 @@ apis:
   baseurl_source: declared
   description: The Accounts API from etherFAX — 2 operation(s) for accounts.
   name: etherFAX Accounts API
+  phrasing_intents:
+  - id: accounts
+    intent: Get information about the current account
+    question: Which features are enabled on my account?
+  - id: accounts-pkino
+    intent: Set the public key for the account
+    question: How do I set a public key for my account?
+  phrasing_ops: 2
   slug: etherfax-accounts-api
 - baseURL: https://na.connect.etherfax.net/rest/3.0/api
   baseurl_source: declared
   description: The Devices API from etherFAX — 8 operation(s) for devices.
   name: etherFAX Devices API
+  phrasing_intents:
+  - id: devices-pkinfo
+    intent: Set a device's public key
+    question: How do I register a public key for my device?
+  - id: devices-actionreset
+    intent: Reset a device's action state
+    question: How do I clear the action state of a device?
+  - id: devices-list
+    intent: List unread faxes for a device
+    question: Which faxes are waiting for my device?
+  - id: devices-register
+    intent: Register a device with the network
+    question: How do I register a device with the etherFAX network?
+  - id: devices-setaddr
+    intent: Set a device's local IP address
+    question: How do I report my device's local IP address?
+  - id: devices-setconfig
+    intent: Set device configuration options
+    question: How do I change a device's configuration settings?
+  - id: devices-status
+    intent: Get a device's status and settings
+    question: What is the current status of my device?
+  - id: devices-unread
+    intent: Count unread faxes on a device
+    question: How many faxes are waiting for my device?
+  phrasing_ops: 8
   slug: etherfax-devices-api
 - baseURL: https://na.connect.etherfax.net/rest/3.0/api
   baseurl_source: declared
   description: The Inbox API from etherFAX — 5 operation(s) for inbox.
   name: etherFAX Inbox API
+  phrasing_intents:
+  - id: inbox-get
+    intent: Download a received fax
+    question: How do I download the image of a fax I already received?
+  - id: inbox-getnext
+    intent: Get the next unread fax
+    question: How do I grab the next unread fax from the inbox?
+  - id: inbox-list
+    intent: List unread faxes
+    question: Which faxes on my account are still unread?
+  - id: inbox-received
+    intent: Mark a fax as received
+    question: How do I mark a received fax as read so its image is removed?
+  - id: inbox-unread
+    intent: Count unread faxes
+    question: How many faxes are waiting for me to read?
+  phrasing_ops: 5
   slug: etherfax-inbox-api
 - baseURL: https://na.connect.etherfax.net/rest/3.0/api
   baseurl_source: declared
   description: The Outbox API from etherFAX — 1 operation(s) for outbox.
   name: etherFAX Outbox API
+  phrasing_intents:
+  - id: outbox
+    intent: Send a fax over the etherFAX network
+    question: How do I send a fax to a destination fax number through etherFAX?
+  - id: outbox-pending
+    intent: Count pending faxes in the outbox
+    question: How many faxes are still waiting in my outbox?
+  phrasing_ops: 2
   slug: etherfax-outbox-api
 - baseURL: https://na.connect.etherfax.net/rest/3.0/api
   baseurl_source: declared
   description: The Routes API from etherFAX — 4 operation(s) for routes.
   name: etherFAX Routes API
+  phrasing_intents:
+  - id: routes-enable
+    intent: Enable or disable a route
+    question: How do I turn a phone number route on or off?
+  - id: routes-info
+    intent: Get info and supported formats for a number
+    question: Which file formats does a number accept?
+  - id: routes-list
+    intent: List inbound numbers
+    question: Which inbound numbers does my account have?
+  - id: routes-parse
+    intent: Parse a number and detect its country
+    question: Which country is a number routed to?
+  phrasing_ops: 4
   slug: etherfax-routes-api
 - baseURL: https://na.connect.etherfax.net/rest/3.0/api
   baseurl_source: declared
   description: The Status API from etherFAX — 1 operation(s) for status.
   name: etherFAX Status API
+  phrasing_intents:
+  - id: status
+    intent: Check the status of a fax job
+    question: Has my fax job finished?
+  - id: status-post
+    intent: Check the status of several fax jobs
+    question: Can I check the status of many fax jobs at once?
+  phrasing_ops: 2
   slug: etherfax-status-api
 artifact_total: 12
 common:
+- group: other
+  href: https://artifacts.apis.io/etherfax/capabilities/etherfax-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/etherfax-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/etherfax/vocabulary/etherfax-vocabulary.yml
   title: ''
@@ -205,6 +295,21 @@ common:
   title: ''
   type: Support
   url: https://www.etherfax.net/support/
+- group: commercial
+  href: https://artifacts.apis.io/etherfax/terms/etherfax-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/etherfax-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/etherfax/compliance/etherfax-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/etherfax-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/etherfax/eligibility/etherfax-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/etherfax-eligibility.yml
 coverage:
   checked: '2026-10-27'
   detail: Documentation site renders OpenAPI spec behind a JavaScript app, preventing machine-readable retrieval.
@@ -221,14 +326,14 @@ modified: '2026-10-26'
 name: etherFAX
 nav: Providers
 network: true
-overview: 'etherFAX publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Devices API, Inbox API, and 3 more. Tagged areas include Fax, Cloud, Artificial Intelligence, Secure, and Document Automation.
+overview: 'etherFAX publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Accounts API, Devices API, Inbox API, and 3 more. Tagged areas include Fax, Cloud, Artificial Intelligence, Secure, and Document Automation.
 
 
   The etherFAX catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  etherFAX''s developer surface includes changelog, API reference, authentication, documentation, engineering blog, support, and 22 more developer resources.'
-random_paper: 15
+  etherFAX''s developer surface includes changelog, API reference, authentication, documentation, engineering blog, support, and 26 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -243,24 +348,41 @@ rules:
     warn: 1
   slug: etherfax-rules
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.04
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 57.1
-    developer_ergonomics: 33.9
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 41.7
+    contract_quality: 64.4
+    developer_ergonomics: 47.0
+    discoverability: 78.6
+    operational_transparency: 38.1
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -276,9 +398,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -286,15 +408,15 @@ score:
 screenshot: https://apis.io/screenshots/etherfax/etherfax-2026-11-03T131631.png
 security:
 - kind: authentication
-  name: Etherfax Authentication
+  name: etherFAX Authentication
   slug: etherfax-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Etherfax Domain Security
+  name: etherFAX Domain Security
   slug: etherfax-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Etherfax Trust Center
+  name: etherFAX Trust Center
   slug: etherfax-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR
 skill_count: 1

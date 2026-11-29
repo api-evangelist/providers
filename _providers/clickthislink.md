@@ -1,50 +1,136 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Freemium
   onboarding: unknown
-  pricing: unknown
+  pricing: freemium
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: unknown
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
-    well_known_catalog: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
-api_count: 0
-artifact_total: 1
+  score: 35.9
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 2
+  human_in_the_loop: 1
+  name: ClickThisLink Agentic Access
+  operation_count: 7
+  slug: clickthislink-agentic-access
+  summary_line: 7 operations · 2 acting · 1 human-in-the-loop
+api_count: 1
+apis:
+- baseURL: https://clickthislink.xyz
+  baseurl_source: declared
+  description: The Badge API from ClickThisLink — 1 operation(s) for badge.
+  name: ClickThisLink Badge API
+  slug: clickthislink-badge-api
+- baseURL: https://clickthislink.xyz
+  baseurl_source: declared
+  description: The Badge.svg API from ClickThisLink — 1 operation(s) for badge.svg.
+  name: ClickThisLink Badge.svg API
+  slug: clickthislink-badge-svg-api
+- baseURL: https://clickthislink.xyz
+  baseurl_source: declared
+  description: The Check API from ClickThisLink — 1 operation(s) for check.
+  name: ClickThisLink Check API
+  slug: clickthislink-check-api
+- baseURL: https://clickthislink.xyz
+  baseurl_source: declared
+  description: The Share.png API from ClickThisLink — 1 operation(s) for share.png.
+  name: ClickThisLink Share.png API
+  slug: clickthislink-share-png-api
+- baseURL: https://clickthislink.xyz
+  baseurl_source: declared
+  description: The Share.svg API from ClickThisLink — 1 operation(s) for share.svg.
+  name: ClickThisLink Share.svg API
+  slug: clickthislink-share-svg-api
+- description: The main ClickThisLink API providing SEO/AEO/GEO checks and badge generation.
+  name: ClickThisLink Main API
+  slug: clickthislink-main-api
+- baseURL: https://clickthislink.xyz
+  baseurl_source: declared
+  description: The opt Out API from ClickThisLink — 2 operation(s) for opt out.
+  name: ClickThisLink opt Out API
+  slug: clickthislink-opt-out-api
+artifact_total: 14
 common:
-- group: other
-  href: https://artifacts.apis.io/clickthislink/overlays/clickthislink-openapi-overlay.yaml
+- group: design
+  href: https://artifacts.apis.io/clickthislink/vocabulary/clickthislink-vocabulary.yml
   title: ''
-  type: Overlay
-  url: overlays/clickthislink-openapi-overlay.yaml
+  type: Vocabulary
+  url: vocabulary/clickthislink-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/clickthislink/agentic-access/clickthislink-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/clickthislink-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/clickthislink/plans/clickthislink-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/clickthislink-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/clickthislink/rules/clickthislink-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/clickthislink-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/clickthislink/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/clickthislink/errors/clickthislink-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/clickthislink-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/clickthislink/conformance/clickthislink-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/clickthislink-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/clickthislink/mcp/clickthislink-hosted-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/clickthislink-hosted-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/clickthislink/mcp/clickthislink-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/clickthislink-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/clickthislink/llms/clickthislink-llms.txt
   title: ''
@@ -98,56 +184,109 @@ created: '2026-10-24'
 description: ClickThisLink provides a free AI visibility audit tool that checks whether your website can be found and recommended by AI assistants such as ChatGPT, Claude, Perplexity, Grok, and Google. The service scans your site’s raw HTML without running JavaScript, evaluates SEO, AEO, and GEO factors, and offers actionable fixes. It operates with no cookies, no user accounts, and does not store or publish results, ensuring privacy while helping businesses improve AI-driven discoverability.
 image: https://clickthislink.xyz/og.png?v=2
 layout: provider
+mcp_servers:
+- description: Remote MCP server at clickthislink.xyz.
+  name: ClickThisLink MCP Server
+  slug: clickthislink-hosted-mcp-yml
 modified: '2026-10-24'
 name: ClickThisLink
 nav: Providers
 network: true
-overview: 'ClickThisLink is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, SEO, Artificial Intelligence, and Visibility.
+overview: 'ClickThisLink publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Badge API, Badge.svg API, Check API, and 4 more. Tagged areas include Company, SEO, Artificial Intelligence, and Visibility.
 
 
-  ClickThisLink''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 7 more developer resources.'
-random_paper: 20
+  The ClickThisLink catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  ClickThisLink''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 15 more developer resources.'
+plans:
+- name: ClickThisLink Plans Pricing
+  plan_count: 2
+  slug: clickthislink-plans-pricing
+random_paper: 10
+rules:
+- authorship: generated
+  effective_rule_count: 83
+  extends:
+  - spectral:oas
+  name: ClickThisLink API Rules
+  rule_count: 42
+  severity_counts:
+    error: 40
+    hint: 0
+    info: 1
+    warn: 1
+  slug: clickthislink-rules
 score:
-  band: minimal
-  composite: 6.8
+  band: thin
+  composite: 31.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.51
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 22.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 93.0
+    artifact_dirs: 21
+    catalog_earned: 45.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 0.0
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 17.9
-    discoverability: 46.4
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 50.7
+    developer_ergonomics: 42.1
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 11.2
+  previous_composite: 31.5
   provenance:
-    conformance: unknown
-    mcp: derived
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 6
+    mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/clickthislink/clickthislink-2026-11-03T124415.png
 security:
 - kind: domain-security
-  name: Clickthislink Domain Security
+  name: ClickThisLink Domain Security
   slug: clickthislink-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: check-website
+  slug: clickthislink-check-skill
+- name: website-check
+  slug: clickthislink-website-check
 slug: clickthislink
 tags:
 - Company

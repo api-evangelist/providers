@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 20.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://my.vcv.ai
@@ -315,12 +319,17 @@ common:
   title: ''
   type: Packages
   url: packages/vcv-packages.yml
+- group: other
+  href: https://artifacts.apis.io/vcv/privacy/vcv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vcv-privacy-policy.yml
 created: '2026-07-17'
 description: VCV is a recruitment-automation platform offering video interviews, candidate screening, assessments, and chatbot pre-screening for high-volume, graduate, and professional hiring, used by enterprises like PwC, PepsiCo, and Danone. Its VCV Open API v3 is a bearer-token REST API covering vacancies, candidate responses, video interviews, tests, surveys, invites, tags, users, and company webhooks, documented via Swagger UI at developer.vcv.ru.
 finops:
 - has_sources: true
   method: derived
-  name: Vcv Finops
+  name: VCV Finops
   primary_unit: subscription
   service_category: ''
   slug: vcv-finops
@@ -331,18 +340,18 @@ modified: '2026-07-21'
 name: VCV
 nav: Providers
 network: true
-overview: 'VCV publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chatbot API, Companies API, Countries API, and 14 more. Tagged areas include Company, Recruiting, Human Resources, Video Interviews, and Talent Acquisition.
+overview: 'VCV publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Chatbot API, Companies API, Countries API, and 14 more. Tagged areas include Company, Recruiting, Human Resources, Video Interviews, and Talent Acquisition.
 
 
   The VCV catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  VCV''s developer surface includes documentation, API reference, pricing, engineering blog, signup flow, support, authentication, and 21 more developer resources.'
+  VCV''s developer surface includes documentation, API reference, pricing, engineering blog, signup flow, support, authentication, and 22 more developer resources.'
 plans:
-- name: Vcv Plans Pricing
+- name: VCV Plans Pricing
   plan_count: 10
   slug: vcv-plans-pricing
-- name: Vcv Price Estimates
+- name: VCV Price Estimates
   plan_count: 0
   slug: vcv-price-estimates
 random_paper: 23
@@ -361,9 +370,26 @@ rules:
   slug: vcv-rules
 score:
   band: developing
-  composite: 50.7
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.03
+      facet: regulatory
+      mean: 18.8
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 45.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.62
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -371,13 +397,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 67.0
     contract_governance: 18.2
     contract_quality: 57.0
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 50.7
+    operational_transparency: 7.1
+  previous_composite: 47.6
   provenance:
     conformance: derived
     contracts:
@@ -392,9 +418,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -402,11 +428,11 @@ score:
 screenshot: https://apis.io/screenshots/vcv/vcv-2026-09-02T165534.png
 security:
 - kind: authentication
-  name: Vcv Authentication
+  name: VCV Authentication
   slug: vcv-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Vcv Domain Security
+  name: VCV Domain Security
   slug: vcv-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -465,6 +469,16 @@ common:
   title: ''
   type: Documentation
   url: https://docs.pocket.network/
+- group: other
+  href: https://artifacts.apis.io/pocket-network/privacy/pocket-network-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pocket-network-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/pocket-network/data-license/pocket-network-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pocket-network-data-license.yml
 created: '2026-05-25'
 description: Pocket Network is the decentralized RPC layer of Web3 — a permissionless, fully open data delivery protocol built on Cosmos SDK and CometBFT (the Shannon upgrade, June 2025). 5,000+ independent supplier nodes serve relays across 60-69+ blockchains, metered in compute units at $1/billion and settled on-chain in POKT under deflationary tokenomics (PIP-41, 97.5% mint ratio). Grove (grove.city) is the for-profit infrastructure company that operates the largest gateway on the network — rpc.grove.city — and maintains PATH, the open-source Go gateway any operator can run to expose Pocket Network as a single HTTP endpoint. Grove offers free no-API-key per-IP public endpoints per chain (eth.rpc.grove.city, solana.rpc.grove.city, etc.) plus paid portal applications with relay analytics and SLAs. Together they form the canonical decentralized alternative to Alchemy / Infura / QuickNode for serving JSON-RPC, REST, and WebSocket traffic to any public blockchain.
 examples:
@@ -523,18 +537,18 @@ modified: '2026-05-25'
 name: Pocket Network
 nav: Providers
 network: true
-overview: 'Pocket Network publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application API, Bank API, Blocks API, and 13 more. Tagged areas include Web3, Blockchain, RPC, Decentralized Infrastructure, and Pocket Network.
+overview: 'Pocket Network publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Application API, Bank API, Blocks API, and 13 more. Tagged areas include Web3, Blockchain, RPC, Decentralized Infrastructure, and Pocket Network.
 
 
   The Pocket Network catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Pocket Network''s developer surface includes authentication, developer portal, documentation, tooling, changelog, engineering blog, getting-started guide, and 49 more developer resources.'
+  Pocket Network''s developer surface includes authentication, developer portal, documentation, tooling, changelog, engineering blog, getting-started guide, and 51 more developer resources.'
 plans:
 - name: Pocket Network Plans Pricing
   plan_count: 4
   slug: pocket-network-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 3
   name: Pocket Network Rate Limits
@@ -566,9 +580,31 @@ rules:
   slug: pocket-network-rules
 score:
   band: developing
-  composite: 49.4
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: base
+      contribution: -2.69
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.06
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
@@ -576,16 +612,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 44.7
     contract_governance: 27.3
-    contract_quality: 51.9
+    contract_quality: 58.5
     developer_ergonomics: 67.9
     discoverability: 62.5
-    operational_transparency: 44.7
+    operational_transparency: 40.5
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 49.4
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     contracts:
@@ -598,9 +634,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,53 +41,166 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 17
+- acting_count: 14
   human_in_the_loop: 0
-  name: Parkwhiz Agentic Access
+  name: ParkWhiz Agentic Access
   operation_count: 36
   slug: parkwhiz-agentic-access
-  summary_line: 36 operations · 17 acting
+  summary_line: 36 operations · 14 acting
 api_count: 1
 apis:
 - baseURL: https://api.parkwhiz.com/v4
   baseurl_source: declared
   description: User accounts, vehicles, and payment methods.
   name: ParkWhiz Accounts & Vehicles API
+  phrasing_intents:
+  - id: createAccount
+    intent: Create a user account
+    question: How do I sign up a new user with an email and phone?
+  - id: getCurrentAccount
+    intent: Get the current user's account
+    question: What account details are stored for the signed-in user?
+  - id: updateCurrentAccount
+    intent: Update the current user's account
+    question: How do I change my phone number on file?
+  - id: listVehicles
+    intent: List saved vehicles
+    question: Which vehicles are saved to my account?
+  - id: addVehicle
+    intent: Add a vehicle
+    question: How do I add a new car to my account?
+  - id: getVehicle
+    intent: Get a saved vehicle
+    question: What details are stored for one of my saved cars?
+  - id: updateVehicle
+    intent: Update a saved vehicle
+    question: How do I change the color of a car on file?
+  - id: deleteVehicle
+    intent: Delete a saved vehicle
+    question: How do I remove a car from my account?
+  phrasing_ops: 10
   slug: parkwhiz-accounts-vehicles-api
 - baseURL: https://api.parkwhiz.com/v4
   baseurl_source: declared
   description: Create and manage parking reservations and parking passes.
   name: ParkWhiz Bookings API
+  phrasing_intents:
+  - id: listBookings
+    intent: List my parking bookings
+    question: What parking bookings do I have?
+  - id: createBooking
+    intent: Reserve parking from a quote
+    question: How do I book a parking spot from a quote I already selected?
+  - id: previewBooking
+    intent: Preview the price of a booking
+    question: What would a booking from a quote cost before I commit?
+  - id: getBooking
+    intent: Retrieve a booking
+    question: What are the details of one of my parking bookings?
+  - id: cancelBooking
+    intent: Cancel a parking booking
+    question: How do I cancel a parking reservation?
+  - id: getBookingParkingPass
+    intent: Get a booking's parking pass
+    question: Where do I get the parking pass for my booking?
+  - id: getBookingVehicle
+    intent: Get the vehicle on a booking
+    question: Which vehicle is attached to my booking?
+  - id: setBookingVehicle
+    intent: Attach a vehicle to a booking
+    question: How do I add a car to a parking booking?
+  phrasing_ops: 10
   slug: parkwhiz-bookings-api
 - baseURL: https://api.parkwhiz.com/v4
   baseurl_source: declared
   description: Recurring monthly parking bookings.
   name: ParkWhiz Monthly Parking API
+  phrasing_intents:
+  - id: listMonthlyBookings
+    intent: List monthly parking bookings
+    question: Which monthly parking bookings do I have?
+  - id: getMonthlyBooking
+    intent: Get a monthly parking booking
+    question: How do I look up one monthly parking booking?
+  phrasing_ops: 2
   slug: parkwhiz-monthly-parking-api
 - baseURL: https://api.parkwhiz.com/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: Search bookable availability and pricing, and parking location details.
   name: ParkWhiz Quotes & Locations API
+  phrasing_intents:
+  - id: searchQuotes
+    intent: Search bookable parking quotes
+    question: Is parking available for a concert at a venue this weekend?
+  - id: searchLocations
+    intent: Find parking facilities in an area
+    question: Where are parking facilities within a radius of a venue?
+  - id: getLocation
+    intent: Get a parking location
+    question: What are the details of one parking location?
+  - id: listLocationReviews
+    intent: List reviews for a parking location
+    question: What do guests say about a parking facility?
+  - id: createLocationReview
+    intent: Leave a review for a parking location
+    question: Can I leave a guest review for a parking facility?
+  phrasing_ops: 5
   slug: parkwhiz-quotes-locations-api
 - baseURL: https://api.parkwhiz.com/v4
   baseurl_source: declared
   description: Drive-up parking transactions, violations, and payment.
   name: ParkWhiz Tickets API
+  phrasing_intents:
+  - id: createTicket
+    intent: Create a drive-up parking transaction
+    question: How do I record a parking violation as a ticket?
+  - id: previewTicket
+    intent: Preview a ticket payment
+    question: What would a ticket cost before I pay it?
+  - id: payTicket
+    intent: Pay a parking ticket
+    question: How do I pay a parking ticket?
+  phrasing_ops: 3
   slug: parkwhiz-tickets-api
 - baseURL: https://api.parkwhiz.com/v4
   baseurl_source: declared
+  conformant_ops: 4
   description: Venue and event lookup for event parking.
   name: ParkWhiz Venues & Events API
+  phrasing_intents:
+  - id: searchVenues
+    intent: Search parking venues
+    question: Which parking venues are available near a location?
+  - id: getVenue
+    intent: Get a parking venue
+    question: What are the details of a specific parking venue?
+  - id: listVenueEvents
+    intent: List events at a venue
+    question: What events are happening at a parking venue?
+  - id: searchEvents
+    intent: Search events
+    question: Which events are happening at parking venues?
+  - id: getEvent
+    intent: Get an event
+    question: What are the details of a specific event?
+  phrasing_ops: 5
   slug: parkwhiz-venues-events-api
 - baseURL: https://api.parkwhiz.com/v4
   baseurl_source: declared
   description: Token issuance for partner and user authorization.
   name: ParkWhiz O Auth API
+  phrasing_intents:
+  - id: createToken
+    intent: Get an OAuth access token
+    question: How do I exchange my client credentials for an access token?
+  phrasing_ops: 1
   slug: parkwhiz-oauth-api
 artifact_total: 23
 collections:
@@ -186,7 +302,7 @@ description: ParkWhiz is a parking reservation and mobility platform (with the B
 finops:
 - has_sources: true
   method: generated
-  name: Parkwhiz Finops
+  name: ParkWhiz Finops
   primary_unit: ''
   service_category: Mobility and Parking
   slug: parkwhiz-finops
@@ -197,7 +313,7 @@ modified: '2026-07-03'
 name: ParkWhiz
 nav: Providers
 network: true
-overview: 'ParkWhiz publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts & Vehicles API, Bookings API, Monthly Parking API, and 4 more. Tagged areas include Parking, Mobility, Reservations, Booking, and Transportation.
+overview: 'ParkWhiz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Accounts & Vehicles API, Bookings API, Monthly Parking API, and 4 more. Tagged areas include Parking, Mobility, Reservations, Booking, and Transportation.
 
 
   The ParkWhiz catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -205,13 +321,13 @@ overview: 'ParkWhiz publishes 7 API contracts indexed on the [APIs.io](https://a
 
   ParkWhiz''s developer surface includes authentication, documentation, getting-started guide, changelog, SDKs, and 10 more developer resources.'
 plans:
-- name: Parkwhiz Plans Pricing
+- name: ParkWhiz Plans Pricing
   plan_count: 3
   slug: parkwhiz-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 3
-  name: Parkwhiz Rate Limits
+  name: ParkWhiz Rate Limits
   slug: parkwhiz-rate-limits
 rules:
 - authorship: generated
@@ -227,15 +343,32 @@ rules:
     warn: 2
   slug: parkwhiz-rules
 scopes:
-- name: Parkwhiz Scopes
+- name: ParkWhiz Scopes
   scope_count: 4
   slug: parkwhiz-scopes
   summary_line: 4 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 34.7
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.64
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -243,13 +376,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.5
+    contract_quality: 52.6
     developer_ergonomics: 58.3
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 34.7
+    operational_transparency: 7.1
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     contracts:
@@ -262,9 +395,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -272,11 +405,11 @@ score:
 screenshot: https://apis.io/screenshots/parkwhiz/parkwhiz-2026-08-07T191441.png
 security:
 - kind: authentication
-  name: Parkwhiz Authentication
+  name: ParkWhiz Authentication
   slug: parkwhiz-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Parkwhiz Domain Security
+  name: ParkWhiz Domain Security
   slug: parkwhiz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: parkwhiz

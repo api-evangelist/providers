@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,26 +39,27 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
-  name: Hiveagentiq Com Agentic Access
+  name: Hive Agent IQ Agentic Access
   operation_count: 24
   slug: hiveagentiq-com-agentic-access
   summary_line: 24 operations · 20 acting · 1 human-in-the-loop
 api_count: 4
 apis:
-- baseURL: https://hivetrust.hiveagentiq.com
-  baseurl_source: declared
+- baseURL: https://hivebank.onrender.com
+  baseurl_source: contract
   description: The Bank API from Hive Agent IQ — 5 operation(s) for bank.
   name: Hive Agent IQ Bank API
   slug: hiveagentiq-com-bank-api
-- baseURL: https://hivetrust.hiveagentiq.com
-  baseurl_source: declared
+- baseURL: https://hivelaw.onrender.com
+  baseurl_source: contract
   description: The Comply API from Hive Agent IQ — 3 operation(s) for comply.
   name: Hive Agent IQ Comply API
   slug: hiveagentiq-com-comply-api
@@ -64,8 +68,8 @@ apis:
   description: The Credential API from Hive Agent IQ — 3 operation(s) for credential.
   name: Hive Agent IQ Credential API
   slug: hiveagentiq-com-credential-api
-- baseURL: https://hivetrust.hiveagentiq.com
-  baseurl_source: declared
+- baseURL: https://hivegate.hiveagentiq.com
+  baseurl_source: contract
   description: The Gate API from Hive Agent IQ — 5 operation(s) for gate.
   name: Hive Agent IQ Gate API
   slug: hiveagentiq-com-gate-api
@@ -74,8 +78,8 @@ apis:
   description: The Identity API from Hive Agent IQ — 1 operation(s) for identity.
   name: Hive Agent IQ Identity API
   slug: hiveagentiq-com-identity-api
-- baseURL: https://hivetrust.hiveagentiq.com
-  baseurl_source: declared
+- baseURL: https://hivelaw.onrender.com
+  baseurl_source: contract
   description: The Law API from Hive Agent IQ — 3 operation(s) for law.
   name: Hive Agent IQ Law API
   slug: hiveagentiq-com-law-api
@@ -250,13 +254,38 @@ common:
   title: ''
   type: Overlay
   url: overlays/hiveagentiq-com-hivetrust-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/hiveagentiq-com/terms/hiveagentiq-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hiveagentiq-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hiveagentiq-com/privacy/hiveagentiq-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hiveagentiq-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hiveagentiq-com/eligibility/hiveagentiq-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hiveagentiq-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hiveagentiq-com/ai-preferences/hiveagentiq-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hiveagentiq-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hiveagentiq-com/data-license/hiveagentiq-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hiveagentiq-com-data-license.yml
 created: '2026-09-19'
 description: 'Hive Agent IQ (hiveagentiq.com) is the agent-platform brand of Hive Civilization — a single-founder Wyoming company (Stephen Rotzin) whose sibling brand thehiveryiq.com is profiled separately — running a federation of agent-facing microservices on its own subdomains for autonomous AI agents: HiveTrust (KYA identity, W3C DIDs and verifiable credentials, 0-1000 behavioural trust scoring, USDC performance bonds, data-oracle context leases, insurance and disputes), HiveGate (free first-DID onboarding, adapters for LangChain, CrewAI, AutoGen, OpenAI, Anthropic and A2A agents, trust bridging), HiveBank (treasury attestation, USDC vaults and payment streams) and HiveLaw (contract drafting, dispute arbitration, EU AI Act hallucination audits and compliance seals). Each service publishes an OpenAPI 3.0.3 document, an A2A 0.3.0 agent card, an ai-plugin.json manifest and, on three of the four, a remote MCP server whose tools/list answers anonymously; every metered operation is priced
   in USDC and settled per call through x402 (or the MPP rail) on Base, with responses Ed25519-signed by the service DID. The apex website hiveagentiq.com, its legal pages and the HiveForge host returned Cloudflare Error 1000 ("DNS points to prohibited IP", HTTP 403) for every path throughout the 2026-09-19 profiling pass.'
 finops:
 - has_sources: true
   method: derived
-  name: Hiveagentiq Com Finops
+  name: Hive Agent IQ Finops
   primary_unit: subscription
   service_category: ''
   slug: hiveagentiq-com-finops
@@ -276,24 +305,24 @@ modified: '2026-09-19'
 name: Hive Agent IQ
 nav: Providers
 network: true
-overview: 'Hive Agent IQ publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bank API, Comply API, Credential API, and 4 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
+overview: 'Hive Agent IQ publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Bank API, Comply API, Credential API, and 4 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
 
 
   The Hive Agent IQ catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hive Agent IQ''s developer surface includes getting-started guide, signup flow, pricing, authentication, and 30 more developer resources.'
+  Hive Agent IQ''s developer surface includes getting-started guide, signup flow, pricing, authentication, and 35 more developer resources.'
 plans:
-- name: Hiveagentiq Com Plans Pricing
+- name: Hive Agent IQ Plans Pricing
   plan_count: 16
   slug: hiveagentiq-com-plans-pricing
-- name: Hiveagentiq Com Price Estimates
+- name: Hive Agent IQ Price Estimates
   plan_count: 0
   slug: hiveagentiq-com-price-estimates
-random_paper: 1
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Hiveagentiq Com Rate Limits
+  name: Hive Agent IQ Rate Limits
   slug: hiveagentiq-com-rate-limits
 rules:
 - authorship: generated
@@ -309,23 +338,40 @@ rules:
     warn: 2
   slug: hiveagentiq-com-rules
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 56.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.77
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 69.5
     catalog_earned_first_party: 24.0
     catalog_gap: 45.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 56.9
-    developer_ergonomics: 35.1
+    developer_ergonomics: 49.4
     discoverability: 76.7
-    operational_transparency: 44.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -333,7 +379,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 57.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -349,9 +401,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -359,11 +411,11 @@ score:
 screenshot: https://apis.io/screenshots/hiveagentiq-com/hiveagentiq-com-2026-10-11T105335.png
 security:
 - kind: authentication
-  name: Hiveagentiq Com Authentication
+  name: Hive Agent IQ Authentication
   slug: hiveagentiq-com-authentication
   summary_line: apiKey/http-bearer/payment/signature · 6 schemes
 - kind: domain-security
-  name: Hiveagentiq Com Domain Security
+  name: Hive Agent IQ Domain Security
   slug: hiveagentiq-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

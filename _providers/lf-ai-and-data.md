@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 2.4
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - description: Open Neural Network Exchange (ONNX) is an open format for representing deep learning models, enabling interoperability between AI frameworks.
@@ -148,7 +152,7 @@ description: The LF AI & Data Foundation is a Linux Foundation umbrella that adv
 finops:
 - has_sources: false
   method: generated
-  name: Lf Ai And Data Finops
+  name: LF AI and Data Finops
   primary_unit: request
   service_category: API
   slug: lf-ai-and-data-finops
@@ -164,17 +168,33 @@ overview: 'LF AI and Data is listed with 11 APIs on the [APIs.io](https://apis.i
 
   LF AI and Data''s developer surface includes documentation, engineering blog, and 14 more developer resources.'
 plans:
-- name: Lf Ai And Data Plans Pricing
+- name: LF AI and Data Plans Pricing
   plan_count: 3
   slug: lf-ai-and-data-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 5
-  name: Lf Ai And Data Rate Limits
+  name: LF AI and Data Rate Limits
   slug: lf-ai-and-data-rate-limits
 score:
   band: emerging
-  composite: 22.4
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: base
+      contribution: 8.47
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 15.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.29
   coverage:
     artifact_dirs: 8
     catalog_earned: 41.0
@@ -184,24 +204,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 62.5
-    operational_transparency: 39.5
+    discoverability: 69.6
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 22.4
+  previous_composite: 22.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -210,7 +231,7 @@ score:
 screenshot: https://apis.io/screenshots/lf-ai-and-data/lf-ai-and-data-2026-06-20T184449.png
 security:
 - kind: domain-security
-  name: Lf Ai And Data Domain Security
+  name: LF AI and Data Domain Security
   slug: lf-ai-and-data-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: lf-ai-and-data

@@ -28,31 +28,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 56.3
-  scored_at: '2026-11-06'
+  score: 60.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 665
-  human_in_the_loop: 7
+  human_in_the_loop: 1
   name: Appwrite Agentic Access
   operation_count: 1022
   slug: appwrite-agentic-access
-  summary_line: 1022 operations · 665 acting · 7 human-in-the-loop
+  summary_line: 1022 operations · 665 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://cloud.appwrite.io/v1
@@ -584,6 +588,7 @@ apis:
   slug: appwrite-apps-api
 - baseURL: https://cloud.appwrite.io/v1
   baseurl_source: declared
+  conformant_ops: 4
   description: The Console service allows you to interact with console relevant information. 19 operations across 19 paths in the Appwrite 2.0.0 OpenAPI.
   name: Appwrite Console API
   phrasing_intents:
@@ -1510,6 +1515,36 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/appwrite/appwrite
+- group: commercial
+  href: https://artifacts.apis.io/appwrite/terms/appwrite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appwrite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appwrite/privacy/appwrite-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appwrite-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/appwrite/deprecation/appwrite-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/appwrite-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appwrite/compliance/appwrite-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/appwrite-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/appwrite/eligibility/appwrite-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appwrite-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/appwrite/data-license/appwrite-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appwrite-data-license.yml
 created: '2025-02-17'
 description: 'Appwrite is an open-source backend platform for web, mobile and AI applications, shipped both as a self-hostable BSD-3-Clause server and as the managed Appwrite Cloud. One REST API — 1,022 operations across 44 services in the published Appwrite 2.0 OpenAPI, mirrored field-for-field in GraphQL — covers authentication and user management, four database engines (TablesDB, DocumentsDB, VectorsDB and managed PostgreSQL, MySQL and MongoDB), file storage with an S3-compatible surface, serverless Functions, static and SSR Sites hosting, messaging, realtime presence over WebSocket, domains and DNS, backups and a WAF. Appwrite is unusually far forward on the agent layer: it serves an SEP-1649 MCP Server Card and a Domain AI Catalog from its own domain, runs a hosted OAuth-protected MCP endpoint at mcp.appwrite.io alongside a stdio server for self-hosted instances, publishes eleven Agent Skills through a machine-readable discovery index, and gives every documentation, blog and changelog
   page a Markdown twin.'
@@ -1552,13 +1587,13 @@ modified: '2026-09-12'
 name: Appwrite
 nav: Providers
 network: true
-overview: 'Appwrite publishes 44 API contracts indexed on the [APIs.io](https://apis.io/) network, including Project API, TablesDB API, Account API, and 41 more. Tagged areas include Application, Backend, Mobile, Open Source, and Database.
+overview: 'Appwrite publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Project API, TablesDB API, Account API, and 41 more. Tagged areas include Application, Backend, Mobile, Open Source, and Database.
 
 
   The Appwrite catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Appwrite''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 49 more developer resources.'
+  Appwrite''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 55 more developer resources.'
 plans:
 - name: Appwrite Plans Pricing
   plan_count: 14
@@ -1566,7 +1601,7 @@ plans:
 - name: Appwrite Price Estimates
   plan_count: 0
   slug: appwrite-price-estimates
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Appwrite Rate Limits
@@ -1614,26 +1649,48 @@ scopes:
   summary_line: 144 scopes · authorization_code/device_code
 score:
   band: exemplar
-  composite: 84.6
+  composite: 84.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: base
+      contribution: 2.47
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 75.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 84.9
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 50
     catalog_earned: 74.4
     catalog_earned_first_party: 12.0
     catalog_gap: 40.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 45.5
-    contract_quality: 70.8
+    contract_quality: 72.0
     developer_ergonomics: 86.9
     discoverability: 75.0
-    operational_transparency: 65.8
+    operational_transparency: 66.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 83.7
+  previous_composite: 84.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1650,8 +1707,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

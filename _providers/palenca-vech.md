@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.palenca.com
@@ -577,6 +581,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://assets.palenca.com/landing/files/privacy-end-users-spanish.pdf
+- group: commercial
+  href: https://artifacts.apis.io/palenca-vech/terms/palenca-vech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/palenca-vech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/palenca-vech/privacy/palenca-vech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/palenca-vech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/palenca-vech/compliance/palenca-vech-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/palenca-vech-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/palenca-vech/eligibility/palenca-vech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/palenca-vech-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/palenca-vech/data-license/palenca-vech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/palenca-vech-data-license.yml
 created: '2026-07-17'
 description: Palenca is a Latin American income and employment verification API (headquartered in Mexico, backed by 500 Global). Through a single REST API and an embeddable Widget, workers securely connect their gig-economy platform (Uber, Rappi, DiDi, inDriver, iFood, PedidosYa) and formal-economy sources (IMSS, ISSSTE, CDT/Carteira de Trabalho) to share verified income, earnings, employment history, and account data with fintechs, banks, and lenders. Palenca serves Mexico and Brazil, exposes users, accounts, logins, earnings, consents, insights, and webhooks resources, and ships a JS/CDN/ES6 widget and mobile SDKs for end-user account linking.
 image: https://www.palenca.com/favicon.ico
@@ -585,17 +614,17 @@ modified: '2026-07-20'
 name: Palenca (Vech)
 nav: Providers
 network: true
-overview: 'Palenca (Vech) publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including admin API, Check Platform Health API, console API, and 45 more. Tagged areas include Company, Income Verification, Employment Verification, Fintech, and Gig Economy.
+overview: 'Palenca (Vech) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including admin API, Check Platform Health API, console API, and 45 more. Tagged areas include Company, Income Verification, Employment Verification, Fintech, and Gig Economy.
 
 
   The Palenca (Vech) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Palenca (Vech)''s developer surface includes sandbox, documentation, API reference, getting-started guide, authentication, engineering blog, support, and 26 more developer resources.'
-random_paper: 15
+  Palenca (Vech)''s developer surface includes sandbox, documentation, API reference, getting-started guide, authentication, engineering blog, support, and 31 more developer resources.'
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Palenca Vech Rate Limits
+  name: Palenca (Vech) Rate Limits
   slug: palenca-vech-rate-limits
 rules:
 - authorship: generated
@@ -612,22 +641,39 @@ rules:
   slug: palenca-vech-rules
 score:
   band: strong
-  composite: 55.0
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.47
+      facet: regulatory
+      mean: 18.8
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 51.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.54
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 50.6
+    contract_quality: 54.1
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 47.4
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -635,7 +681,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 52.2
+  previous_composite: 56.5
   provenance:
     conformance: first-party
     contracts:
@@ -651,8 +697,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -660,19 +706,19 @@ score:
 screenshot: https://apis.io/screenshots/palenca-vech/palenca-vech-2026-08-07T191315.png
 security:
 - kind: authentication
-  name: Palenca Vech Authentication
+  name: Palenca (Vech) Authentication
   slug: palenca-vech-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Palenca Vech Domain Security
+  name: Palenca (Vech) Domain Security
   slug: palenca-vech-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Palenca Vech Vulnerability Disclosure
+  name: Palenca (Vech) Vulnerability Disclosure
   slug: palenca-vech-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Palenca Vech Trust Center
+  name: Palenca (Vech) Trust Center
   slug: palenca-vech-trust-center
   summary_line: ISO/IEC 27001
 skill_count: 2

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: 'REST API of TUdatalib, the institutional research-data repository of TU Darmstadt. Verified live 2026-09-01: the API root returns HAL/JSON with dspaceName "TUdatalib System", dspaceVersion "DSpace 9.3'
@@ -164,13 +168,28 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/technical-university-of-darmstadt-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/technical-university-of-darmstadt/terms/technical-university-of-darmstadt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/technical-university-of-darmstadt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/technical-university-of-darmstadt/privacy/technical-university-of-darmstadt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/technical-university-of-darmstadt-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/technical-university-of-darmstadt/data-license/technical-university-of-darmstadt-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/technical-university-of-darmstadt-data-license.yml
 created: '2026-06-03'
 description: 'The Technical University of Darmstadt (Technische Universitaet Darmstadt, TU Darmstadt) is a public technical research university in Darmstadt, Hesse, Germany, founded in 1877 and registered as ROR 05n911h24. It operates no central developer portal, publishes no OpenAPI description of its own, and its GitHub organization (TU-Darmstadt) is live but holds zero public repositories. What it does operate, and what makes this profile non-empty, is scholarly and identity infrastructure on its own domain: TUdatalib, the institutional research-data repository, runs DSpace 9.3 and exposes both a live HAL/JSON REST API and an OAI-PMH 2.0 interface; a DBRepo deployment at dbrepo.ulb.tu-darmstadt.de serves a live JSON API for research databases; and the Hochschulrechenzentrum (HRZ) runs the university''s own Shibboleth SAML 2.0 identity provider, whose metadata is publicly retrievable and published into the German DFN-AAI federation and eduGAIN. TUbiblio and tuprints run on EPrints with
   OAI-PMH endpoints that are WAF-protected. The ULB is a DataCite consortium member (provider HLQC) registering DOIs for six repositories. TUjournals is real, machine-readable and busy, but it is a tenancy on Janeway shared hosting, not TU Darmstadt engineering. Every surface below is labelled with who actually operates it.'
 finops:
 - has_sources: true
   method: generated
-  name: Technical University Of Darmstadt Finops
+  name: Technical University of Darmstadt Finops
   primary_unit: ''
   service_category: Education
   slug: technical-university-of-darmstadt-finops
@@ -192,21 +211,32 @@ overview: 'Technical University of Darmstadt is listed with 10 APIs on the [APIs
   The Technical University of Darmstadt catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Technical University of Darmstadt''s developer surface includes GitHub presence, authentication, support, engineering blog, and 16 more developer resources.'
+  Technical University of Darmstadt''s developer surface includes GitHub presence, authentication, support, engineering blog, and 19 more developer resources.'
 plans:
-- name: Technical University Of Darmstadt Plans Pricing
+- name: Technical University of Darmstadt Plans Pricing
   plan_count: 2
   slug: technical-university-of-darmstadt-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: Technical University Of Darmstadt Rate Limits
+  name: Technical University of Darmstadt Rate Limits
   slug: technical-university-of-darmstadt-rate-limits
 score:
   band: emerging
-  composite: 24.0
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 24.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.71
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -214,12 +244,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 0.0
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 28.6
     discoverability: 71.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -228,7 +258,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 24.0
+  previous_composite: 24.7
   provenance:
     conformance: first-party
   regulatory:
@@ -236,9 +266,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -247,11 +277,11 @@ score:
 screenshot: https://apis.io/screenshots/technical-university-of-darmstadt/technical-university-of-darmstadt-2026-06-20T195009.png
 security:
 - kind: authentication
-  name: Technical University Of Darmstadt Authentication
+  name: Technical University of Darmstadt Authentication
   slug: technical-university-of-darmstadt-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Technical University Of Darmstadt Domain Security
+  name: Technical University of Darmstadt Domain Security
   slug: technical-university-of-darmstadt-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: technical-university-of-darmstadt

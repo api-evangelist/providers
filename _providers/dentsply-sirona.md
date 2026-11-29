@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -53,26 +57,98 @@ apis:
   baseurl_source: declared
   description: The device management API provides methods to retrieve information, such as names, icons and status for devices.
   name: Dentsply Sirona Devices API
+  phrasing_intents:
+  - id: getAllDevices
+    intent: List intraoral devices
+    question: Which intraoral devices are available to acquire images from?
+  - id: subscribeDevices
+    intent: Subscribe to device list changes
+    question: How do I get notified when an intraoral device is added or removed?
+  - id: getDeviceInfo
+    intent: Get information about an intraoral device
+    question: What model and connection type does a specific intraoral device have?
+  - id: getSensorInfo
+    intent: Get the connected sensor on a device
+    question: Which intraoral sensor is currently connected to a device?
+  phrasing_ops: 4
   slug: dentsply-sirona-devices-api
 - baseURL: https://api.dscore.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Exposure data from generators
   name: Dentsply Sirona Exposures API
+  phrasing_intents:
+  - id: getExposures
+    intent: List exposures from an intraoral generator
+    question: What exposures has an intraoral X-ray tube generator taken?
+  - id: getExposure
+    intent: Get one exposure from a generator
+    question: How do I fetch a single exposure from an intraoral generator?
+  phrasing_ops: 2
   slug: dentsply-sirona-exposures-api
 - baseURL: https://api.dscore.com
   baseurl_source: declared
   description: Filters that can be applied to image resources
   name: Dentsply Sirona Filters API
+  phrasing_intents:
+  - id: unmapImage
+    intent: Remove the gamma map from an image
+    question: How do I undo the gamma map applied to an intraoral image?
+  - id: filterSelect
+    intent: Apply the Select filter to an image
+    question: How do I apply the Select filter to an Xios XG Select image?
+  - id: filterSupreme
+    intent: Apply the Supreme filter to an image
+    question: How do I apply the Supreme filter to an image?
+  - id: filterAE
+    intent: Apply the AE filter to an image
+    question: How do I apply the AE filter to an image?
+  phrasing_ops: 4
   slug: dentsply-sirona-filters-api
 - baseURL: https://api.dscore.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Intraoral X-ray tube generators
   name: Dentsply Sirona Generators API
+  phrasing_intents:
+  - id: getAllGenerators
+    intent: List intraoral X-ray tube generators
+    question: Which intraoral X-ray tube generators are available?
+  - id: getGenerator
+    intent: Get an intraoral X-ray tube generator
+    question: What are the specifications of a particular intraoral tube generator?
+  phrasing_ops: 2
   slug: dentsply-sirona-generators-api
 - baseURL: https://api.dscore.com
   baseurl_source: declared
   description: Manage image resources for processing
   name: Dentsply Sirona Images API
+  phrasing_intents:
+  - id: createImage
+    intent: Upload a 16-bit PNG image for filters
+    question: How do I upload a 16-bit grayscale PNG image so it can be processed by the filters?
+  - id: modalityImage
+    intent: Create an image resource from a live modality session
+    question: Can I create an image resource from an image captured in a current modality session?
+  - id: getImage
+    intent: Get an image resource
+    question: What information is stored on an image resource I uploaded?
+  - id: deleteImage
+    intent: Delete an image resource
+    question: How do I delete an image resource so it stops being available for processing?
+  - id: getImageMedia
+    intent: Download the media of an image resource
+    question: Can I download the actual pixel data of an image resource?
+  - id: createAcquisitionSession
+    intent: Start an acquisition session for a device
+    question: How do I start an acquisition session to capture images from a device?
+  - id: getSessions
+    intent: List active acquisition sessions
+    question: Which acquisition sessions are still active and not deleted?
+  - id: getAcquisitionSession
+    intent: Get an acquisition session
+    question: What device and client name are on a given acquisition session?
+  phrasing_ops: 18
   slug: dentsply-sirona-images-api
 artifact_total: 36
 asyncapis:
@@ -80,6 +156,11 @@ asyncapis:
   name: Dentsply Sirona Event Surface
   slug: dentsply-sirona-event-surface
 common:
+- group: other
+  href: https://artifacts.apis.io/dentsply-sirona/capabilities/dentsply-sirona-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dentsply-sirona-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/dentsply-sirona/rules/dentsply-sirona-rules.yml
   title: ''
@@ -321,6 +402,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/dentsply-sirona-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/dentsply-sirona/terms/dentsply-sirona-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dentsply-sirona-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dentsply-sirona/privacy/dentsply-sirona-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dentsply-sirona-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dentsply-sirona/eligibility/dentsply-sirona-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dentsply-sirona-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dentsply-sirona/ai-preferences/dentsply-sirona-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dentsply-sirona-ai-preferences.yml
 created: '2026-03-24'
 description: Dentsply Sirona is the world's largest manufacturer of professional dental products and technologies, providing solutions for dentists, dental laboratories, and dental specialists worldwide. Its public API surface has two halves that behave nothing alike. DS Core is the company's open cloud platform, whose API lets practice-management vendors, lab-management vendors and DSOs integrate patient data synchronization, scan and imaging exchange, lab order routing, file and comment exchange, and SSO user provisioning — but its reference sits behind a partner login and no machine-readable contract for it is public. The Dentsply Sirona Imaging team, by contrast, publishes three real OpenAPI 3.0 contracts openly on GitHub under MIT and Apache licences — the Intraoral Imaging Modality API, the Intraoral Imaging Filters API, and the Intraoral Exposure API — covering 30 operations for driving intraoral sensors, filtering acquired images, and reading X-ray tube generator dose records. Notably,
   none of the three references DICOM.
@@ -389,13 +490,13 @@ modified: '2026-09-06'
 name: Dentsply Sirona
 nav: Providers
 network: true
-overview: 'Dentsply Sirona publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Devices API, Exposures API, Filters API, and 3 more. Tagged areas include CAD/CAM, CEREC, Dental, DS Core, and Imaging.
+overview: 'Dentsply Sirona publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Devices API, Exposures API, Filters API, and 3 more. Tagged areas include CAD/CAM, CEREC, Dental, DS Core, and Imaging.
 
 
   The Dentsply Sirona catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Dentsply Sirona''s developer surface includes authentication, changelog, sandbox, documentation, signup flow, pricing, support, and 46 more developer resources.'
+  Dentsply Sirona''s developer surface includes authentication, changelog, sandbox, documentation, signup flow, pricing, support, and 51 more developer resources.'
 plans:
 - name: Dentsply Sirona Plans Pricing
   plan_count: 4
@@ -439,23 +540,40 @@ rules:
   slug: dentsply-sirona-rules
 score:
   band: exemplar
-  composite: 68.8
+  composite: 68.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.45
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 78.5
     catalog_earned_first_party: 17.0
     catalog_gap: 36.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 33.3
-    contract_quality: 68.1
-    developer_ergonomics: 73.2
-    discoverability: 72.3
-    operational_transparency: 44.7
-  previous_composite: 69.3
+    contract_quality: 69.2
+    developer_ergonomics: 75.6
+    discoverability: 73.2
+    operational_transparency: 42.9
+  previous_composite: 68.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -472,8 +590,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

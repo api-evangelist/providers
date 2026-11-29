@@ -1,50 +1,60 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: derived
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 37
   human_in_the_loop: 0
   name: Google Cloud Eventarc Agentic Access
-  operation_count: 10
+  operation_count: 66
   slug: google-cloud-eventarc-agentic-access
-  summary_line: 10 operations · 5 acting
+  summary_line: 66 operations · 37 acting
 api_count: 1
 apis:
 - baseURL: https://eventarc.googleapis.com
@@ -52,7 +62,7 @@ apis:
   description: The Projects API from Google Cloud Eventarc — 5 operation(s) for projects.
   name: Google Cloud Eventarc Projects API
   slug: google-cloud-eventarc-projects-api
-artifact_total: 11
+artifact_total: 16
 collections:
 - collection_type: postman
   name: Google Cloud Eventarc Projects API
@@ -64,6 +74,122 @@ collections:
   name: Google Cloud Eventarc API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-eventarc/rules/google-cloud-eventarc-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-eventarc-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-eventarc/rules/google-cloud-eventarc-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-eventarc-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-eventarc/json-ld/google-cloud-eventarc-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-eventarc-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-eventarc/vocabulary/google-cloud-eventarc-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-eventarc-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-eventarc/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-eventarc/data-model/google-cloud-eventarc-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-eventarc-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-eventarc/cli/google-cloud-eventarc-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-eventarc-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-eventarc/changelog/google-cloud-eventarc-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-eventarc-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-eventarc/conventions/google-cloud-eventarc-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/google-cloud-eventarc-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-eventarc/conventions/google-cloud-eventarc-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-eventarc-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://cloud.google.com/terms/deprecation
+- group: design
+  href: https://artifacts.apis.io/google-cloud-eventarc/lifecycle/google-cloud-eventarc-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-eventarc-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-eventarc/errors/google-cloud-eventarc-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-eventarc-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-eventarc/conformance/google-cloud-eventarc-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-eventarc-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-eventarc/llms/google-cloud-eventarc-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-eventarc-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-eventarc/well-known/google-cloud-eventarc-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-eventarc-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-eventarc/hosts/google-cloud-eventarc-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-eventarc-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-eventarc/packages/google-cloud-eventarc-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-eventarc-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-eventarc/packages/google-cloud-eventarc-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-eventarc-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-936399807:1794450182852702
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-eventarc/scopes/google-cloud-eventarc-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/google-cloud-eventarc-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-eventarc/authentication/google-cloud-eventarc-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/google-cloud-eventarc-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-eventarc/plans/google-cloud-eventarc-plans-pricing.yml
   title: ''
@@ -82,7 +208,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://cloud.google.com/eventarc
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -147,6 +273,16 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/json-ld.json
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-eventarc/terms/google-cloud-eventarc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-eventarc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-eventarc/eligibility/google-cloud-eventarc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-eventarc-eligibility.yml
 created: '2026-03-13'
 description: Google Cloud Eventarc is a fully managed eventing service that allows you to build event-driven architectures by routing events from Google Cloud services, SaaS applications, and custom sources to target destinations. Eventarc supports both standard and advanced editions, providing scalable, serverless event routing with built-in security, authorization, observability, and error handling.
 finops:
@@ -158,25 +294,30 @@ finops:
   slug: google-cloud-eventarc-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-eventarc.png
+jsonld:
+- class_count: 59
+  name: Google Cloud Eventarc Context
+  property_count: 110
+  slug: google-cloud-eventarc-context
 layout: provider
-modified: '2026-05-19'
+modified: '2026-11-11'
 name: Google Cloud Eventarc
 nav: Providers
 network: true
-overview: 'Google Cloud Eventarc publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Projects API. Tagged areas include Event-Driven, Event, Google Cloud, Messaging, and Serverless.
+overview: 'Google Cloud Eventarc is listed with 1 API on the [APIs.io](https://apis.io/) network: Projects API. Tagged areas include Event-Driven, Event, Google Cloud, Messaging, and Serverless.
 
 
-  The Google Cloud Eventarc catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Cloud Eventarc catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Eventarc''s developer surface includes developer portal, getting-started guide, documentation, authentication, pricing, support, and 13 more developer resources.'
+  Google Cloud Eventarc''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, getting-started guide, documentation, and 38 more developer resources.'
 plans:
 - name: Google Cloud Eventarc Plans Pricing
   plan_count: 7
   slug: google-cloud-eventarc-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
-- limit_count: 5
+- limit_count: 6
   name: Google Cloud Eventarc Rate Limits
   slug: google-cloud-eventarc-rate-limits
 rules:
@@ -191,46 +332,87 @@ rules:
     info: 2
     warn: 4
   slug: google-cloud-eventarc-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Google Cloud Eventarc API Rules
+  rule_count: 63
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 4
+  slug: google-cloud-eventarc-rules
+scopes:
+- name: Google Cloud Eventarc Scopes
+  scope_count: 1
+  slug: google-cloud-eventarc-scopes
+  summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 50.0
+  band: exemplar
+  composite: 71.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.76
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 63.7
-    catalog_earned_first_party: 12.0
-    catalog_gap: 51.4
+    artifact_dirs: 41
+    catalog_earned: 86.2
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 50.2
-    developer_ergonomics: 48.8
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 50.0
+    access_clarity: 74.5
+    contract_governance: 22.0
+    contract_quality: 76.9
+    developer_ergonomics: 72.0
+    discoverability: 73.2
+    operational_transparency: 78.6
+  previous_composite: 71.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 50.0
+      total: 2
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/google-cloud-eventarc/google-cloud-eventarc-2026-06-20T182110.png
 security:
+- kind: authentication
+  name: Google Cloud Eventarc Authentication
+  slug: google-cloud-eventarc-authentication
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Cloud Eventarc Domain Security
   slug: google-cloud-eventarc-domain-security
@@ -239,6 +421,10 @@ security:
   name: Google Cloud Eventarc Vulnerability Disclosure
   slug: google-cloud-eventarc-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: manage-eventarc-triggers
+  slug: google-cloud-eventarc-manage-triggers
 slug: google-cloud-eventarc
 tags:
 - Event-Driven
@@ -247,5 +433,5 @@ tags:
 - Messaging
 - Serverless
 - Triggers
-website: https://www.google.com/
+website: https://cloud.google.com/eventarc
 ---

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 46
-  human_in_the_loop: 13
-  name: Rendry Io Agentic Access
+- acting_count: 44
+  human_in_the_loop: 3
+  name: rendry-io Agentic Access
   operation_count: 82
   slug: rendry-io-agentic-access
-  summary_line: 82 operations · 46 acting · 13 human-in-the-loop
+  summary_line: 82 operations · 44 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://rendry.io/api/v1
@@ -68,6 +72,7 @@ apis:
   slug: rendry-io-batch-tasks-api
 - baseURL: https://rendry.io/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Capabilities API from rendry-io — 1 operation(s) for capabilities.
   name: rendry-io Capabilities API
   slug: rendry-io-capabilities-api
@@ -133,6 +138,7 @@ apis:
   slug: rendry-io-rendering-api
 - baseURL: https://rendry.io/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Templates API from rendry-io — 3 operation(s) for templates.
   name: rendry-io Templates API
   slug: rendry-io-templates-api
@@ -146,7 +152,7 @@ apis:
   description: The User API from rendry-io — 5 operation(s) for user.
   name: rendry-io User API
   slug: rendry-io-user-api
-artifact_total: 34
+artifact_total: 62
 common:
 - group: agent
   href: https://artifacts.apis.io/rendry-io/agentic-access/rendry-io-agentic-access.yml
@@ -245,28 +251,132 @@ common:
   title: ''
   type: Pricing
   url: https://rendry.io/#pricing
+- group: commercial
+  href: https://artifacts.apis.io/rendry-io/terms/rendry-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rendry-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rendry-io/privacy/rendry-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rendry-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rendry-io/eligibility/rendry-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rendry-io-eligibility.yml
 created: '2026-10-31'
 description: Rendry provides a template‑based image, PDF and HTML rendering service accessible via a REST API and a Machine‑Control‑Protocol (MCP) for external AI agents. Developers can design reusable templates in a visual editor, then generate PNG, JPEG, WebP, PDF or self‑contained HTML documents from structured data. The platform offers free starter credits, pay‑as‑you‑go credit packs, and a rich set of tools for batch rendering, image processing, and integration with AI workflows. Rendry’s API includes endpoints for rendering documents, managing templates, and accessing a catalog of pre‑built designs, all documented with OpenAPI and MCP specifications.
+finops:
+- has_sources: true
+  method: derived
+  name: rendry-io Finops
+  primary_unit: ''
+  service_category: ''
+  slug: rendry-io-finops
+  template: true
 image: https://rendry.io/favicon.svg
 json_schemas:
+- name: AccountMember
+  property_count: 3
+  slug: rendry-io-account-member
+- name: Account
+  property_count: 5
+  slug: rendry-io-account
+- name: APIKey
+  property_count: 8
+  slug: rendry-io-apikey
+- name: BatchTaskAccepted
+  property_count: 5
+  slug: rendry-io-batch-task-accepted
+- name: BatchTaskPreview
+  property_count: 9
+  slug: rendry-io-batch-task-preview
+- name: BatchTaskStatus
+  property_count: 13
+  slug: rendry-io-batch-task-status
+- name: Capabilities
+  property_count: 5
+  slug: rendry-io-capabilities
+- name: ClonedPreset
+  property_count: 6
+  slug: rendry-io-cloned-preset
+- name: Cutout
+  property_count: 7
+  slug: rendry-io-cutout
+- name: DeliverTo
+  property_count: 1
+  slug: rendry-io-deliver-to
+- name: DocumentCreateInput
+  property_count: 0
+  slug: rendry-io-document-create-input
+- name: DocumentOverview
+  property_count: 9
+  slug: rendry-io-document-overview
 - name: DocumentRequest
   property_count: 17
   slug: rendry-io-document-request
+- name: DocumentTemplate
+  property_count: 8
+  slug: rendry-io-document-template
+- name: EmbedBrandRequest
+  property_count: 3
+  slug: rendry-io-embed-brand-request
+- name: EmbedSession
+  property_count: 11
+  slug: rendry-io-embed-session
+- name: GenerateImageReply
+  property_count: 15
+  slug: rendry-io-generate-image-reply
+- name: GenerateImageRequest
+  property_count: 8
+  slug: rendry-io-generate-image-request
+- name: GenerationsResponse
+  property_count: 2
+  slug: rendry-io-generations-response
+- name: IntegrationInputs
+  property_count: 2
+  slug: rendry-io-integration-inputs
+- name: PDFPassword
+  property_count: 0
+  slug: rendry-io-pdfpassword
+- name: PhotoPalette
+  property_count: 5
+  slug: rendry-io-photo-palette
+- name: PrepareArtReply
+  property_count: 0
+  slug: rendry-io-prepare-art-reply
+- name: PrepareArtRequest
+  property_count: 4
+  slug: rendry-io-prepare-art-request
 - name: PresetInput
   property_count: 10
   slug: rendry-io-preset-input
 - name: Preset
   property_count: 16
   slug: rendry-io-preset
+- name: Principal
+  property_count: 9
+  slug: rendry-io-principal
 - name: RenderJobStatus
   property_count: 26
   slug: rendry-io-render-job-status
+- name: RenderWatermark
+  property_count: 1
+  slug: rendry-io-render-watermark
 - name: SyncRenderResponse
   property_count: 16
   slug: rendry-io-sync-render-response
+- name: TemplateIndex
+  property_count: 11
+  slug: rendry-io-template-index
 - name: TextFit
   property_count: 27
   slug: rendry-io-text-fit
+- name: UserLimits
+  property_count: 8
+  slug: rendry-io-user-limits
 jsonld:
 - class_count: 113
   name: Rendry Io Context
@@ -277,21 +387,21 @@ modified: '2026-10-31'
 name: rendry-io
 nav: Providers
 network: true
-overview: 'rendry-io publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Assets API, Batch Tasks API, and 16 more. Tagged areas include Company, Image Rendering, PDF Generation, Template Engine, and AI Integration.
+overview: 'rendry-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Accounts API, Assets API, Batch Tasks API, and 16 more. Tagged areas include Company, Image Rendering, PDF Generation, Template Engine, and AI Integration.
 
 
   The rendry-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  rendry-io''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 15 more developer resources.'
+  rendry-io''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 18 more developer resources.'
 plans:
-- name: Rendry Io Plans Pricing
+- name: rendry-io Plans Pricing
   plan_count: 5
   slug: rendry-io-plans-pricing
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Rendry Io Rate Limits
+  name: rendry-io Rate Limits
   slug: rendry-io-rate-limits
 rules:
 - authorship: generated
@@ -307,29 +417,52 @@ rules:
     warn: 1
   slug: rendry-io-rules
 scopes:
-- name: Rendry Io Scopes
+- name: rendry-io Scopes
   scope_count: 0
   slug: rendry-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.2
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.42
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 64.8
-    developer_ergonomics: 35.0
-    discoverability: 66.1
+    contract_quality: 73.4
+    developer_ergonomics: 51.7
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 51.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,22 +478,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/rendry-io/rendry-io-2026-11-03T142149.png
 security:
 - kind: authentication
-  name: Rendry Io Authentication
+  name: rendry-io Authentication
   slug: rendry-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Rendry Io Domain Security
+  name: rendry-io Domain Security
   slug: rendry-io-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

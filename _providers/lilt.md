@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.1
-  scored_at: '2026-11-06'
+  score: 57.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.lilt.com
@@ -325,6 +329,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/lilt-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/lilt/privacy/lilt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lilt-privacy-policy.yml
 created: '2026-07-17'
 description: 'LILT is an AI translation and localization platform that pairs contextual, adaptive machine translation with human linguist verification. The LILT REST API (https://api.lilt.com) exposes the platform programmatically: adaptive machine translation, large-scale translation memory and the Lexicon termbase, document and file translation, job/project/segment management, Lilt Create multilingual content generation, workflow templates, domains, cloud and multipart uploads, and webhook configuration. LILT also ships connectors for CMS, DAM and repository systems, first-party Python, Node and Java SDKs, and a hosted remote MCP server at mcp.lilt.com for agent-driven translation.'
 finops:
@@ -345,18 +354,18 @@ modified: '2026-07-19'
 name: Lilt
 nav: Providers
 network: true
-overview: 'Lilt publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Create API, Documents API, Domains API, and 10 more. Tagged areas include Company, Artificial Intelligence, Translation, Localization, and Machine Translation.
+overview: 'Lilt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Create API, Documents API, Domains API, and 10 more. Tagged areas include Company, Artificial Intelligence, Translation, Localization, and Machine Translation.
 
 
   The Lilt catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lilt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Lilt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: Lilt Plans Pricing
   plan_count: 3
   slug: lilt-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 3
   name: Lilt Rate Limits
@@ -380,29 +389,46 @@ scopes:
   slug: lilt-scopes
   summary_line: 4 scopes · authorizationCode/deviceCode/refreshToken
 score:
-  band: exemplar
-  composite: 70.3
+  band: strong
+  composite: 64.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 62.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.9
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 36
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 62.3
+    contract_quality: 63.9
     developer_ergonomics: 67.3
     discoverability: 75.0
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.0
+  previous_composite: 64.9
   provenance:
     conformance: derived
     contracts:
@@ -417,9 +443,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

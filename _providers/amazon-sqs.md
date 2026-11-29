@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -18,19 +19,22 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
-    idempotency: false
+    event_surface_described: verified
+    idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,40 +42,112 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Amazon Sqs Agentic Access
+  name: Amazon SQS Agentic Access
   operation_count: 23
   slug: amazon-sqs-agentic-access
   summary_line: 23 operations · 16 acting
-api_count: 1
+api_count: 4
 apis:
 - baseURL: https://sqs.{region}.amazonaws.com/
   baseurl_source: declared
   description: Operations for sending, receiving, and deleting messages in SQS queues
   name: Amazon SQS Messages API
+  phrasing_intents:
+  - id: DeleteMessage
+    intent: Delete a received message from a queue
+    question: How do I remove a message from a queue after I've received it?
+  - id: SendMessage
+    intent: Send a message to a queue
+    question: How do I send a text message into an Amazon SQS queue?
+  - id: CancelMessageMoveTask
+    intent: Cancel a running message move task
+    question: Can I stop a message redrive task that is still running?
+  - id: ListMessageMoveTasks
+    intent: List message move tasks for a queue
+    question: Which message move tasks are currently running on a dead-letter queue?
+  - id: StartMessageMoveTask
+    intent: Move messages from a dead-letter queue to another queue
+    question: How do I redrive messages from a dead-letter queue back to their source queue?
+  - id: ChangeMessageVisibility
+    intent: Extend a message's visibility timeout
+    question: How do I keep a received message locked from other consumers for longer?
+  - id: ChangeMessageVisibilityBatch
+    intent: Change visibility timeout for several messages at once
+    question: Can I change the visibility timeout of many messages in one request?
+  - id: ReceiveMessage
+    intent: Receive messages from a queue
+    question: How do I fetch the next batch of messages from a queue?
+  phrasing_ops: 10
   slug: amazon-sqs-messages-api
 - baseURL: https://sqs.{region}.amazonaws.com/
   baseurl_source: declared
   description: Operations for managing queue access permissions
   name: Amazon SQS Permissions API
+  phrasing_intents:
+  - id: AddPermission
+    intent: Grant a principal access to a queue
+    question: How do I let another AWS account read messages from my queue?
+  - id: RemovePermission
+    intent: Revoke a principal's access to a queue
+    question: How do I stop a principal from accessing my queue?
+  phrasing_ops: 2
   slug: amazon-sqs-permissions-api
 - baseURL: https://sqs.{region}.amazonaws.com/
   baseurl_source: declared
   description: Operations for creating, managing, and deleting SQS queues
   name: Amazon SQS Queues API
+  phrasing_intents:
+  - id: CreateQueue
+    intent: Create an SQS queue
+    question: How do I create a new standard or FIFO queue in SQS?
+  - id: DeleteQueue
+    intent: Delete an SQS queue
+    question: How do I delete an SQS queue and its messages?
+  - id: ListQueues
+    intent: List my SQS queues
+    question: Which SQS queues do I have in this region?
+  - id: TagQueue
+    intent: Tag an SQS queue
+    question: How do I add cost allocation tags to an SQS queue?
+  - id: UntagQueue
+    intent: Remove tags from an SQS queue
+    question: How do I remove cost allocation tags from a queue?
+  - id: PurgeQueue
+    intent: Purge all messages from a queue
+    question: How do I clear every message out of an SQS queue at once?
+  - id: GetQueueAttributes
+    intent: Get attributes of an SQS queue
+    question: What are the attributes of a given SQS queue?
+  - id: SetQueueAttributes
+    intent: Set attributes on an SQS queue
+    question: How do I change a queue's policy or retention period?
+  phrasing_ops: 10
   slug: amazon-sqs-queues-api
 - baseURL: https://sqs.{region}.amazonaws.com/
   baseurl_source: declared
   description: The Tags API from Amazon SQS — 1 operation(s) for tags.
   name: Amazon SQS Tags API
+  phrasing_intents:
+  - id: TagQueue
+    intent: Add cost allocation tags to a queue
+    question: How do I tag an SQS queue for cost allocation?
+  - id: UntagQueue
+    intent: Remove cost allocation tags from a queue
+    question: How do I remove tags from an SQS queue?
+  - id: ListQueueTags
+    intent: List cost allocation tags on a queue
+    question: Which cost allocation tags are on a given SQS queue?
+  phrasing_ops: 3
   slug: amazon-sqs-tags-api
-artifact_total: 99
+artifact_total: 121
 asyncapis:
 - description: AsyncAPI specification for Amazon SQS event-driven messaging patterns. Amazon SQS provides reliable, highly-scalable hosted queues for storing messages as they travel between applications or microserv
   name: Amazon Simple Queue Service (SQS) Event Source Mapping
@@ -105,6 +181,154 @@ collections:
   name: Amazon SQS Amazon Simple Queue Service (SQS) API
   slug: open-amazon-sqs
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-sqs/rules/amazon-sqs-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-sqs-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-sqs/rules/amazon-sqs-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-sqs-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-sqs/rules/amazon-sqs-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-sqs-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-sqs/rules/amazon-sqs-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-sqs-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-sqs/json-ld/amazon-sqs-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-sqs-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-sqs/vocabulary/amazon-sqs-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-sqs-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-sqs/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-sqs/asyncapi/amazon-sqs-asyncapi.yml
+  title: ''
+  type: AsyncAPI
+  url: asyncapi/amazon-sqs-asyncapi.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-sqs/data-model/amazon-sqs-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-sqs-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-sqs/cli/amazon-sqs-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-sqs-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-sqs/conventions/amazon-sqs-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-sqs-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-sqs/conventions/amazon-sqs-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-sqs-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-sqs/lifecycle/amazon-sqs-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-sqs-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-sqs/errors/amazon-sqs-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-sqs-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-sqs/errors/amazon-sqs-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-sqs-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-sqs/conformance/amazon-sqs-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-sqs-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-sqs/llms/amazon-sqs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-sqs-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-sqs/well-known/amazon-sqs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-sqs-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-sqs/well-known/amazon-sqs-repost-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-sqs-repost-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-sqs/well-known/amazon-sqs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-sqs-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-sqs/hosts/amazon-sqs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-sqs-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-sqs/integrations/amazon-sqs-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-sqs-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-sqs/vendors/amazon-sqs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-sqs-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-sqs/packages/amazon-sqs-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-sqs-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: build
+  title: ''
+  type: SDKs
+  url: https://github.com/aws/aws-sdk-net/tree/master/sdk/test/IntegrationTests
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.amazon.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/aws
 - group: commercial
   href: https://artifacts.apis.io/amazon-sqs/plans/amazon-sqs-plans-pricing.yml
   title: ''
@@ -189,65 +413,85 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/awsdocs/aws-doc-sdk-examples
+- group: commercial
+  href: https://artifacts.apis.io/amazon-sqs/terms/amazon-sqs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-sqs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-sqs/privacy/amazon-sqs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-sqs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-sqs/compliance/amazon-sqs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-sqs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-sqs/eligibility/amazon-sqs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-sqs-eligibility.yml
 created: '2024-01-01'
 description: Amazon Simple Queue Service (SQS) is a fully managed message queuing service that enables you to decouple and scale microservices, distributed systems, and serverless applications.
 examples:
 - key_count: 4
-  name: Amazon Sqs Batch Result Error Entry Example
+  name: Amazon SQS Batch Result Error Entry Example
   slug: amazon-sqs-batch-result-error-entry-example
 - key_count: 1
-  name: Amazon Sqs Cancel Message Move Task Response Example
+  name: Amazon SQS Cancel Message Move Task Response Example
   slug: amazon-sqs-cancel-message-move-task-response-example
 - key_count: 1
-  name: Amazon Sqs Change Message Visibility Batch Response Example
+  name: Amazon SQS Change Message Visibility Batch Response Example
   slug: amazon-sqs-change-message-visibility-batch-response-example
 - key_count: 1
-  name: Amazon Sqs Create Queue Response Example
+  name: Amazon SQS Create Queue Response Example
   slug: amazon-sqs-create-queue-response-example
 - key_count: 1
-  name: Amazon Sqs Delete Message Batch Response Example
+  name: Amazon SQS Delete Message Batch Response Example
   slug: amazon-sqs-delete-message-batch-response-example
 - key_count: 2
-  name: Amazon Sqs Error Response Example
+  name: Amazon SQS Error Response Example
   slug: amazon-sqs-error-response-example
 - key_count: 0
-  name: Amazon Sqs Generic Response Example
+  name: Amazon SQS Generic Response Example
   slug: amazon-sqs-generic-response-example
 - key_count: 1
-  name: Amazon Sqs Get Queue Attributes Response Example
+  name: Amazon SQS Get Queue Attributes Response Example
   slug: amazon-sqs-get-queue-attributes-response-example
 - key_count: 1
-  name: Amazon Sqs Get Queue Url Response Example
+  name: Amazon SQS Get Queue Url Response Example
   slug: amazon-sqs-get-queue-url-response-example
 - key_count: 1
-  name: Amazon Sqs List Dead Letter Source Queues Response Example
+  name: Amazon SQS List Dead Letter Source Queues Response Example
   slug: amazon-sqs-list-dead-letter-source-queues-response-example
 - key_count: 1
-  name: Amazon Sqs List Message Move Tasks Response Example
+  name: Amazon SQS List Message Move Tasks Response Example
   slug: amazon-sqs-list-message-move-tasks-response-example
 - key_count: 1
-  name: Amazon Sqs List Queue Tags Response Example
+  name: Amazon SQS List Queue Tags Response Example
   slug: amazon-sqs-list-queue-tags-response-example
 - key_count: 1
-  name: Amazon Sqs List Queues Response Example
+  name: Amazon SQS List Queues Response Example
   slug: amazon-sqs-list-queues-response-example
 - key_count: 6
-  name: Amazon Sqs Message Example
+  name: Amazon SQS Message Example
   slug: amazon-sqs-message-example
 - key_count: 1
-  name: Amazon Sqs Receive Message Response Example
+  name: Amazon SQS Receive Message Response Example
   slug: amazon-sqs-receive-message-response-example
 - key_count: 1
-  name: Amazon Sqs Response Metadata Example
+  name: Amazon SQS Response Metadata Example
   slug: amazon-sqs-response-metadata-example
 - key_count: 1
-  name: Amazon Sqs Send Message Batch Response Example
+  name: Amazon SQS Send Message Batch Response Example
   slug: amazon-sqs-send-message-batch-response-example
 - key_count: 1
-  name: Amazon Sqs Send Message Response Example
+  name: Amazon SQS Send Message Response Example
   slug: amazon-sqs-send-message-response-example
 - key_count: 1
-  name: Amazon Sqs Start Message Move Task Response Example
+  name: Amazon SQS Start Message Move Task Response Example
   slug: amazon-sqs-start-message-move-task-response-example
 features:
 - description: Maximum throughput, best-effort ordering, and at-least-once delivery for high-volume messaging workloads.
@@ -265,7 +509,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Sqs Finops
+  name: Amazon SQS Finops
   primary_unit: ''
   service_category: ''
   slug: amazon-sqs-finops
@@ -283,15 +527,27 @@ integrations:
 - description: Create and manage SQS resources using HashiCorp Terraform infrastructure-as-code provider.
   name: Terraform
 json_schemas:
+- name: AddPermissionRequest
+  property_count: 4
+  slug: amazon-sqs-add-permission-request
 - name: BatchResultErrorEntry
   property_count: 4
   slug: amazon-sqs-batch-result-error-entry
 - name: CancelMessageMoveTaskResponse
   property_count: 1
   slug: amazon-sqs-cancel-message-move-task-response
+- name: ChangeMessageVisibilityBatchRequest
+  property_count: 2
+  slug: amazon-sqs-change-message-visibility-batch-request
 - name: ChangeMessageVisibilityBatchResponse
   property_count: 1
   slug: amazon-sqs-change-message-visibility-batch-response
+- name: ChangeMessageVisibilityRequest
+  property_count: 3
+  slug: amazon-sqs-change-message-visibility-request
+- name: CreateQueueRequest
+  property_count: 3
+  slug: amazon-sqs-create-queue-request
 - name: CreateQueueResponse
   property_count: 1
   slug: amazon-sqs-create-queue-response
@@ -304,98 +560,140 @@ json_schemas:
 - name: GenericResponse
   property_count: 0
   slug: amazon-sqs-generic-response
+- name: GetQueueAttributesRequest
+  property_count: 2
+  slug: amazon-sqs-get-queue-attributes-request
 - name: GetQueueAttributesResponse
   property_count: 1
   slug: amazon-sqs-get-queue-attributes-response
+- name: GetQueueUrlRequest
+  property_count: 2
+  slug: amazon-sqs-get-queue-url-request
 - name: GetQueueUrlResponse
   property_count: 1
   slug: amazon-sqs-get-queue-url-response
+- name: ListDeadLetterSourceQueuesRequest
+  property_count: 3
+  slug: amazon-sqs-list-dead-letter-source-queues-request
 - name: ListDeadLetterSourceQueuesResponse
   property_count: 1
   slug: amazon-sqs-list-dead-letter-source-queues-response
 - name: ListMessageMoveTasksResponse
   property_count: 1
   slug: amazon-sqs-list-message-move-tasks-response
+- name: ListQueueTagsRequest
+  property_count: 1
+  slug: amazon-sqs-list-queue-tags-request
 - name: ListQueueTagsResponse
   property_count: 1
   slug: amazon-sqs-list-queue-tags-response
+- name: ListQueueTagsResult
+  property_count: 1
+  slug: amazon-sqs-list-queue-tags-result
+- name: ListQueuesRequest
+  property_count: 3
+  slug: amazon-sqs-list-queues-request
 - name: ListQueuesResponse
   property_count: 1
   slug: amazon-sqs-list-queues-response
 - name: Message
   property_count: 6
   slug: amazon-sqs-message
+- name: ReceiveMessageRequest
+  property_count: 8
+  slug: amazon-sqs-receive-message-request
 - name: ReceiveMessageResponse
   property_count: 1
   slug: amazon-sqs-receive-message-response
+- name: RemovePermissionRequest
+  property_count: 2
+  slug: amazon-sqs-remove-permission-request
 - name: ResponseMetadata
   property_count: 1
   slug: amazon-sqs-response-metadata
 - name: SendMessageBatchResponse
   property_count: 1
   slug: amazon-sqs-send-message-batch-response
+- name: SendMessageRequest
+  property_count: 7
+  slug: amazon-sqs-send-message-request
 - name: SendMessageResponse
   property_count: 1
   slug: amazon-sqs-send-message-response
+- name: SendMessageResult
+  property_count: 5
+  slug: amazon-sqs-send-message-result
+- name: SetQueueAttributesRequest
+  property_count: 2
+  slug: amazon-sqs-set-queue-attributes-request
+- name: StartMessageMoveTaskRequest
+  property_count: 3
+  slug: amazon-sqs-start-message-move-task-request
 - name: StartMessageMoveTaskResponse
   property_count: 1
   slug: amazon-sqs-start-message-move-task-response
+- name: TagQueueRequest
+  property_count: 2
+  slug: amazon-sqs-tag-queue-request
+- name: UntagQueueRequest
+  property_count: 2
+  slug: amazon-sqs-untag-queue-request
 json_structures:
-- name: Amazon Sqs Batch Result Error Entry Structure
+- name: Amazon SQS Batch Result Error Entry Structure
   property_count: 4
   slug: amazon-sqs-batch-result-error-entry-structure
-- name: Amazon Sqs Cancel Message Move Task Response Structure
+- name: Amazon SQS Cancel Message Move Task Response Structure
   property_count: 1
   slug: amazon-sqs-cancel-message-move-task-response-structure
-- name: Amazon Sqs Change Message Visibility Batch Response Structure
+- name: Amazon SQS Change Message Visibility Batch Response Structure
   property_count: 1
   slug: amazon-sqs-change-message-visibility-batch-response-structure
-- name: Amazon Sqs Create Queue Response Structure
+- name: Amazon SQS Create Queue Response Structure
   property_count: 1
   slug: amazon-sqs-create-queue-response-structure
-- name: Amazon Sqs Delete Message Batch Response Structure
+- name: Amazon SQS Delete Message Batch Response Structure
   property_count: 1
   slug: amazon-sqs-delete-message-batch-response-structure
-- name: Amazon Sqs Error Response Structure
+- name: Amazon SQS Error Response Structure
   property_count: 2
   slug: amazon-sqs-error-response-structure
-- name: Amazon Sqs Generic Response Structure
+- name: Amazon SQS Generic Response Structure
   property_count: 0
   slug: amazon-sqs-generic-response-structure
-- name: Amazon Sqs Get Queue Attributes Response Structure
+- name: Amazon SQS Get Queue Attributes Response Structure
   property_count: 1
   slug: amazon-sqs-get-queue-attributes-response-structure
-- name: Amazon Sqs Get Queue Url Response Structure
+- name: Amazon SQS Get Queue Url Response Structure
   property_count: 1
   slug: amazon-sqs-get-queue-url-response-structure
-- name: Amazon Sqs List Dead Letter Source Queues Response Structure
+- name: Amazon SQS List Dead Letter Source Queues Response Structure
   property_count: 1
   slug: amazon-sqs-list-dead-letter-source-queues-response-structure
-- name: Amazon Sqs List Message Move Tasks Response Structure
+- name: Amazon SQS List Message Move Tasks Response Structure
   property_count: 1
   slug: amazon-sqs-list-message-move-tasks-response-structure
-- name: Amazon Sqs List Queue Tags Response Structure
+- name: Amazon SQS List Queue Tags Response Structure
   property_count: 1
   slug: amazon-sqs-list-queue-tags-response-structure
-- name: Amazon Sqs List Queues Response Structure
+- name: Amazon SQS List Queues Response Structure
   property_count: 1
   slug: amazon-sqs-list-queues-response-structure
-- name: Amazon Sqs Message Structure
+- name: Amazon SQS Message Structure
   property_count: 6
   slug: amazon-sqs-message-structure
-- name: Amazon Sqs Receive Message Response Structure
+- name: Amazon SQS Receive Message Response Structure
   property_count: 1
   slug: amazon-sqs-receive-message-response-structure
-- name: Amazon Sqs Response Metadata Structure
+- name: Amazon SQS Response Metadata Structure
   property_count: 1
   slug: amazon-sqs-response-metadata-structure
-- name: Amazon Sqs Send Message Batch Response Structure
+- name: Amazon SQS Send Message Batch Response Structure
   property_count: 1
   slug: amazon-sqs-send-message-batch-response-structure
-- name: Amazon Sqs Send Message Response Structure
+- name: Amazon SQS Send Message Response Structure
   property_count: 1
   slug: amazon-sqs-send-message-response-structure
-- name: Amazon Sqs Start Message Move Task Response Structure
+- name: Amazon SQS Start Message Move Task Response Structure
   property_count: 1
   slug: amazon-sqs-start-message-move-task-response-structure
 jsonld:
@@ -408,21 +706,21 @@ modified: '2026-09-16'
 name: Amazon SQS
 nav: Providers
 network: true
-overview: 'Amazon SQS publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Messages API, Permissions API, Queues API, and 1 more. Tagged areas include Amazon Web Services, Cloud, Distributed Systems, Messaging, and Microservices.
+overview: 'Amazon SQS is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Messages API, Permissions API, Queues API, and 1 more. Tagged areas include Amazon Web Services, Cloud, Distributed Systems, Messaging, and Microservices.
 
 
-  The Amazon SQS catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Amazon SQS catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Amazon SQS''s developer surface includes authentication, engineering blog, developer console, support, code examples, and 14 more developer resources.'
+  Amazon SQS''s developer surface includes CLI, signup flow, getting-started guide, documentation, authentication, engineering blog, developer console, and 47 more developer resources.'
 plans:
-- name: Amazon Sqs Plans Pricing
+- name: Amazon SQS Plans Pricing
   plan_count: 1
   slug: amazon-sqs-plans-pricing
-random_paper: 2
+random_paper: 20
 rate_limits:
-- limit_count: 5
-  name: Amazon Sqs Rate Limits
+- limit_count: 2
+  name: Amazon SQS Rate Limits
   slug: amazon-sqs-rate-limits
 rules:
 - authorship: generated
@@ -449,6 +747,18 @@ rules:
     warn: 4
   slug: amazon-sqs-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Amazon SQS API Rules
+  rule_count: 63
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-sqs-rules
+- authorship: generated
   effective_rule_count: 58
   extends:
   - spectral:oas
@@ -461,44 +771,64 @@ rules:
     warn: 9
   slug: amazon-sqs-spectral-rules
 score:
-  band: strong
-  composite: 59.8
+  band: exemplar
+  composite: 71.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.74
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 52.5
-    catalog_earned_first_party: 8.0
-    catalog_gap: 62.5
+    artifact_dirs: 48
+    catalog_earned: 74.0
+    catalog_earned_first_party: 16.0
+    catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
-    contract_governance: 13.6
-    contract_quality: 66.3
-    developer_ergonomics: 70.2
-    discoverability: 57.1
-    operational_transparency: 44.7
+    access_clarity: 80.9
+    contract_governance: 31.8
+    contract_quality: 80.0
+    developer_ergonomics: 72.0
+    discoverability: 82.1
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.8
+  previous_composite: 71.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
+      marker_coverage: 80.0
+      total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -506,21 +836,29 @@ score:
 screenshot: https://apis.io/screenshots/amazon-sqs/amazon-sqs-2026-06-20T171828.png
 security:
 - kind: authentication
-  name: Amazon Sqs Authentication
+  name: Amazon SQS Authentication
   slug: amazon-sqs-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Sqs Domain Security
+  name: Amazon SQS Domain Security
   slug: amazon-sqs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Sqs Vulnerability Disclosure
+  name: Amazon SQS Vulnerability Disclosure
   slug: amazon-sqs-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Sqs Trust Center
+  name: Amazon SQS Trust Center
   slug: amazon-sqs-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 3
+skills:
+- name: manage-queues
+  slug: amazon-sqs-manage-queues
+- name: redrive-dead-letter-queue
+  slug: amazon-sqs-redrive-dead-letter-queue
+- name: send-and-process-messages
+  slug: amazon-sqs-send-and-process-messages
 slug: amazon-sqs
 tags:
 - Amazon Web Services

@@ -1,0 +1,292 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 16.9
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: REST API providing articles, keywords and AI‑visibility data. Base URL https://www.bottally.com/api/v1. All endpoints are GET returning JSON.
+  name: Bottally API
+  slug: bottally-api-2
+- description: 'Bottally API as documented publicly: 10 operations. Contract generated from the documentation by API Evangelist (2026-11-08); not the provider''s own document.'
+  name: Bottally API
+  slug: bottally-api
+artifact_total: 13
+common:
+- group: commercial
+  href: https://artifacts.apis.io/bottally/plans/bottally-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/bottally-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/bottally/rules/bottally-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bottally-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bottally/json-ld/bottally-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bottally-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bottally/vocabulary/bottally-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bottally-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/bottally/data-model/bottally-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bottally-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/bottally/security/bottally-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/bottally-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/bottally/conformance/bottally-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bottally-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/bottally/llms/bottally-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/bottally-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/bottally/well-known/bottally-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bottally-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bottally/well-known/bottally-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bottally-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bottally/hosts/bottally-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bottally-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bottally/vendors/bottally-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bottally-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/bottally/security/bottally-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bottally-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/bottally/security/bottally-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/bottally-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.bottally.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.bottally.com/docs/api
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.bottally.com/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.bottally.com/blog
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.bottally.com/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.bottally.com/privacy-policy
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.bottally.com/contact
+coverage:
+  detail: the company serves an API surface but requires credentials before any description of it can be read
+  evidence:
+  - status: 401
+    url: https://www.bottally.com/api/mcp
+  - status: 200
+    url: https://www.bottally.com
+  reason: partner-login
+  state: gated
+created: '2026-11-08'
+description: Bottally is an AI‑powered marketing agent that helps businesses improve SEO and AI visibility. It provides REST endpoints to pull articles, keyword research, and AI‑visibility metrics for any site or agent. The service offers a dashboard to obtain an API key and includes an MCP server for integration. Users can automate content creation, track rankings, and gain AI‑generated citations, all via simple GET requests returning JSON.
+json_schemas:
+- name: GetApiV1ArticlesSlugResponse
+  property_count: 21
+  slug: bottally-get-api-v1-articles-slug-response
+- name: GetApiV1BrandResponse
+  property_count: 11
+  slug: bottally-get-api-v1-brand-response
+- name: GetApiV1KeywordsResponse
+  property_count: 1
+  slug: bottally-get-api-v1-keywords-response
+- name: GetApiV1VisibilityResponse
+  property_count: 2
+  slug: bottally-get-api-v1-visibility-response
+- name: PatchApiV1ArticlesSlugRequest
+  property_count: 12
+  slug: bottally-patch-api-v1-articles-slug-request
+- name: PostApiV1ArticlesRequest
+  property_count: 12
+  slug: bottally-post-api-v1-articles-request
+jsonld:
+- class_count: 10
+  name: Bottally Context
+  property_count: 42
+  slug: bottally-context
+layout: provider
+modified: '2026-11-08'
+name: Bottally
+nav: Providers
+network: true
+overview: 'Bottally is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Marketing, SEO, Content Automation, and Company.
+
+
+  The Bottally catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Bottally''s developer surface includes documentation, pricing, engineering blog, support, and 17 more developer resources.'
+plans:
+- name: Bottally Plans Pricing
+  plan_count: 2
+  slug: bottally-plans-pricing
+random_paper: 17
+rules:
+- authorship: generated
+  effective_rule_count: 83
+  extends:
+  - spectral:oas
+  name: Bottally API Rules
+  rule_count: 42
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 1
+    warn: 2
+  slug: bottally-rules
+score:
+  band: thin
+  composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 29.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.87
+  coverage:
+    artifact_dirs: 18
+    catalog_earned: 63.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 51.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 27.4
+    developer_ergonomics: 16.7
+    discoverability: 71.4
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.9
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Bottally Domain Security
+  slug: bottally-domain-security
+  summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Bottally Vulnerability Disclosure
+  slug: bottally-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: bottally
+tags:
+- Artificial Intelligence
+- Marketing
+- SEO
+- Content Automation
+- Company
+website: https://www.bottally.com
+---

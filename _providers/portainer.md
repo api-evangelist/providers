@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -39,178 +42,669 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 129
-  human_in_the_loop: 7
+- acting_count: 127
+  human_in_the_loop: 5
   name: Portainer Agentic Access
   operation_count: 240
   slug: portainer-agentic-access
-  summary_line: 240 operations · 129 acting · 7 human-in-the-loop
+  summary_line: 240 operations · 127 acting · 5 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Authenticate against Portainer HTTP API
   name: Portainer Auth API
+  phrasing_intents:
+  - id: AuthenticateUser
+    intent: Log in to Portainer with a username and password
+    question: How do I log in to Portainer using my username and password?
+  - id: Logout
+    intent: Log out of Portainer
+    question: How do I log out of Portainer?
+  - id: ValidateOAuth
+    intent: Authenticate with an OAuth code
+    question: How do I authenticate against Portainer using an OAuth code?
+  phrasing_ops: 3
   slug: portainer-auth-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage backups
   name: Portainer Backup API
+  phrasing_intents:
+  - id: Backup
+    intent: Create a Portainer system backup
+    question: How do I back up my Portainer system data?
+  - id: Restore
+    intent: Restore Portainer from a backup
+    question: How do I restore Portainer from a backup file?
+  phrasing_ops: 2
   slug: portainer-backup-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage Custom Templates
   name: Portainer Custom Templates API
+  phrasing_intents:
+  - id: CustomTemplateList
+    intent: List custom templates
+    question: Which custom templates are available to deploy?
+  - id: CustomTemplateDelete
+    intent: Remove a custom template
+    question: How do I delete a custom template?
+  - id: CustomTemplateInspect
+    intent: Inspect a custom template
+    question: What file and variables does a custom template use?
+  - id: CustomTemplateUpdate
+    intent: Update a custom template
+    question: How do I change the file content of an existing template?
+  - id: CustomTemplateFile
+    intent: Get a template's stack file content
+    question: What does the stack file of a custom template contain?
+  - id: CustomTemplateGitFetch
+    intent: Fetch a template's latest Git config
+    question: How do I reload a Git-backed template with the latest config?
+  - id: CustomTemplateCreateFile
+    intent: Create a template from a file
+    question: How do I create a custom template from a stack file on disk?
+  - id: CustomTemplateCreateRepository
+    intent: Create a template from a Git repository
+    question: How do I create a template from a Git repository?
+  phrasing_ops: 9
   slug: portainer-custom-templates-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage Docker resources
   name: Portainer Docker API
+  phrasing_intents:
+  - id: dockerContainerGpusInspect
+    intent: Get GPU usage for a container
+    question: How much GPU memory is a container using?
+  - id: dockerDashboard
+    intent: Get Docker environment dashboard counters
+    question: What are the current Docker container, image and volume counts?
+  - id: dockerImagesList
+    intent: List Docker images
+    question: Which Docker images are available on my environment?
+  phrasing_ops: 3
   slug: portainer-docker-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage Edge related environment(endpoint) settings
   name: Portainer Edge API
+  phrasing_intents:
+  - id: postEndpointsByIdEdgeJobsByJobIDLogs
+    intent: Send logs from an Edge job
+    question: How do I send logs collected by an Edge job back to the Edge agent?
+  - id: getEndpointsByIdEdgeStacksByStackId
+    intent: Inspect an Edge stack
+    question: What is the status of an Edge stack on an environment?
+  phrasing_ops: 2
   slug: portainer-edge-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage Edge Groups
   name: Portainer Edge Groups API
+  phrasing_intents:
+  - id: EdgeGroupList
+    intent: List edge groups
+    question: Which edge groups are defined in my Portainer instance?
+  - id: EdgeGroupCreate
+    intent: Create an edge group
+    question: How do I group several edge endpoints together?
+  - id: EdgeGroupDelete
+    intent: Delete an edge group
+    question: How do I remove an edge group?
+  - id: EdgeGroupInspect
+    intent: Inspect an edge group
+    question: What endpoints belong to a given edge group?
+  - id: EdgeGroupUpdate
+    intent: Update an edge group
+    question: How do I change which endpoints an edge group includes?
+  phrasing_ops: 5
   slug: portainer-edge-groups-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage Edge Jobs
   name: Portainer Edge Jobs API
+  phrasing_intents:
+  - id: EdgeJobList
+    intent: List scheduled Edge jobs
+    question: Which scheduled jobs are running on my Portainer Edge agents?
+  - id: EdgeJobDelete
+    intent: Delete an Edge job
+    question: How do I remove a scheduled job from my edge agents?
+  - id: EdgeJobInspect
+    intent: Inspect an Edge job
+    question: What cron expression and endpoints does a particular Edge job use?
+  - id: EdgeJobUpdate
+    intent: Update an Edge job
+    question: Can I change the cron schedule of an existing Edge job?
+  - id: EdgeJobFile
+    intent: Download an Edge job's file
+    question: Can I download the file that defines a scheduled job?
+  - id: EdgeJobTasksList
+    intent: List tasks of an Edge job
+    question: Which tasks has a scheduled Edge job run so far?
+  - id: EdgeJobTasksClear
+    intent: Clear one task's logs
+    question: How do I clear the logs of a single task?
+  - id: EdgeJobTaskLogsInspect
+    intent: Get one task's logs
+    question: What did a specific task of an Edge job output?
+  phrasing_ops: 11
   slug: portainer-edge-jobs-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage Edge Stacks
   name: Portainer Edge Stacks API
+  phrasing_intents:
+  - id: EdgeStackList
+    intent: List Edge stacks
+    question: Which Edge stacks are deployed across my edge groups?
+  - id: EdgeStackDelete
+    intent: Delete an Edge stack
+    question: How do I remove an Edge stack from my edge groups?
+  - id: EdgeStackInspect
+    intent: Inspect an Edge stack
+    question: What is the current status of one of my Edge stacks?
+  - id: EdgeStackUpdate
+    intent: Update an Edge stack
+    question: How do I change the stack file content of an existing Edge stack?
+  - id: EdgeStackFile
+    intent: Get an Edge stack's file
+    question: Where can I download the stack file of an Edge stack?
+  - id: EdgeStackStatusUpdate
+    intent: Report an Edge stack's status
+    question: How does an edge environment report the status of a stack it deployed?
+  - id: EdgeStackCreateFile
+    intent: Create an Edge stack from a file
+    question: How do I deploy a new Edge stack from a compose or Kubernetes file?
+  - id: EdgeStackCreateRepository
+    intent: Create an Edge stack from a Git repo
+    question: How do I deploy an Edge stack from a Git repository?
+  phrasing_ops: 10
   slug: portainer-edge-stacks-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage environment(endpoint) groups
   name: Portainer Endpoint Groups API
+  phrasing_intents:
+  - id: EndpointGroupList
+    intent: List endpoint groups
+    question: Which endpoint groups can I see?
+  - id: postEndpointGroups
+    intent: Create an endpoint group
+    question: How do I group several endpoints together?
+  - id: EndpointGroupDelete
+    intent: Remove an endpoint group
+    question: How do I delete an endpoint group?
+  - id: getEndpointGroupsById
+    intent: Inspect an endpoint group
+    question: What endpoints are in a given endpoint group?
+  - id: EndpointGroupUpdate
+    intent: Update an endpoint group
+    question: Can I rename an existing endpoint group?
+  - id: EndpointGroupDeleteEndpoint
+    intent: Remove an endpoint from a group
+    question: How do I take an endpoint out of a group?
+  - id: EndpointGroupAddEndpoint
+    intent: Add an endpoint to a group
+    question: How do I add an endpoint to an existing group?
+  phrasing_ops: 7
   slug: portainer-endpoint-groups-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage Docker environments(endpoints)
   name: Portainer Endpoints API
+  phrasing_intents:
+  - id: EndpointDeleteBatchDeprecated
+    intent: Remove several endpoints (deprecated)
+    question: Is there an older deprecated call to remove multiple endpoints at once?
+  - id: EndpointList
+    intent: List environments (endpoints)
+    question: Which Docker and Kubernetes environments can I manage?
+  - id: EndpointCreate
+    intent: Add a new environment (endpoint)
+    question: How do I add a new Docker host as an environment?
+  - id: EndpointDelete
+    intent: Remove an environment
+    question: How do I remove an environment I no longer manage?
+  - id: EndpointInspect
+    intent: Inspect an environment (endpoint)
+    question: What URL and status does a specific endpoint have?
+  - id: EndpointUpdate
+    intent: Update an environment (endpoint)
+    question: How do I change the URL or TLS settings of an existing endpoint?
+  - id: EndpointAssociationDelete
+    intent: De-associate an edge endpoint
+    question: How do I de-associate an edge environment from its group?
+  - id: postEndpointsByIdDockerV2BrowsePut
+    intent: Upload TLS files to an environment
+    question: How do I upload a TLS certificate file to an environment?
+  phrasing_ops: 21
   slug: portainer-endpoints-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage Helm charts
   name: Portainer Helm API
+  phrasing_intents:
+  - id: HelmList
+    intent: List Helm releases in a Kubernetes environment
+    question: Which Helm releases are deployed in my Kubernetes environment?
+  - id: HelmInstall
+    intent: Install a Helm chart into a Kubernetes environment
+    question: How do I install a Helm chart into a Kubernetes environment through Portainer?
+  - id: HelmGet
+    intent: Get a Helm release's details
+    question: What are the details of a Helm release in my Kubernetes environment?
+  - id: HelmDelete
+    intent: Uninstall a Helm release
+    question: How do I uninstall a Helm release from Kubernetes?
+  - id: HelmGetHistory
+    intent: Get the Helm release history
+    question: What has changed in a Helm release over time?
+  - id: HelmRollback
+    intent: Roll back a Helm release to a previous revision
+    question: How do I roll back a Helm release to an earlier revision?
+  - id: HelmRepoSearch
+    intent: Search Helm charts in a Helm repository
+    question: Which Helm charts are available in a Helm repository?
+  - id: HelmShow
+    intent: Show Helm chart information
+    question: What does a Helm chart's values and readme contain?
+  phrasing_ops: 11
   slug: portainer-helm-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage Intel AMT settings
   name: Portainer Intel API
+  phrasing_intents:
+  - id: OpenAMTConfigure
+    intent: Enable OpenAMT management
+    question: How do I enable OpenAMT management for remote device management?
+  - id: openAMTActivate
+    intent: Activate an OpenAMT device
+    question: How do I activate an OpenAMT device and register it with an agent?
+  - id: OpenAMTDevices
+    intent: List OpenAMT managed devices
+    question: Which Intel AMT devices are managed by an endpoint?
+  - id: DeviceAction
+    intent: Run an out-of-band action on an AMT device
+    question: How do I reboot or power off an AMT-managed device remotely?
+  - id: DeviceFeatures
+    intent: Enable features on an AMT device
+    question: How do I enable features on an Intel AMT device?
+  - id: OpenAMTHostInfo
+    intent: Get OpenAMT info from a node
+    question: What OpenAMT information does a node report?
+  phrasing_ops: 6
   slug: portainer-intel-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage Kubernetes cluster
   name: Portainer Kubernetes API
+  phrasing_intents:
+  - id: GetAllKubernetesApplications
+    intent: List Kubernetes apps across namespaces
+    question: Which applications are running across all namespaces in my cluster?
+  - id: GetAllKubernetesApplicationsCount
+    intent: Count Kubernetes apps across namespaces
+    question: How many applications are running across all namespaces?
+  - id: DeleteClusterRoleBindings
+    intent: Delete cluster role bindings
+    question: How do I remove cluster role bindings from a cluster?
+  - id: DeleteClusterRoles
+    intent: Delete cluster roles
+    question: How do I delete cluster roles from a cluster?
+  - id: GetAllKubernetesClusterRoleBindings
+    intent: List cluster role bindings
+    question: What cluster role bindings exist in my cluster?
+  - id: GetAllKubernetesClusterRoles
+    intent: List cluster roles
+    question: Which cluster roles are defined in my cluster?
+  - id: GetAllKubernetesConfigMaps
+    intent: List ConfigMaps across namespaces
+    question: Which ConfigMaps exist across all namespaces?
+  - id: GetAllKubernetesConfigMapsCount
+    intent: Count ConfigMaps across namespaces
+    question: How many ConfigMaps are there across all namespaces?
+  phrasing_ops: 65
   slug: portainer-kubernetes-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage LDAP settings
   name: Portainer Ldap API
+  phrasing_intents:
+  - id: LDAPCheck
+    intent: Test LDAP connectivity
+    question: Can I test that Portainer can reach my LDAP server before saving settings?
+  phrasing_ops: 1
   slug: portainer-ldap-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Fetch the message of the day
   name: Portainer Motd API
+  phrasing_intents:
+  - id: MOTD
+    intent: Read the message of the day
+    question: What is the message of the day on my Portainer instance?
+  phrasing_ops: 1
   slug: portainer-motd-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage Docker registries
   name: Portainer Registries API
+  phrasing_intents:
+  - id: RegistryList
+    intent: List registries
+    question: Which container registries are configured in my Portainer instance?
+  - id: RegistryCreate
+    intent: Add a container registry
+    question: How do I add a private container registry to Portainer?
+  - id: RegistryDelete
+    intent: Remove a registry
+    question: How do I remove a registry I no longer use?
+  - id: RegistryInspect
+    intent: Inspect a registry
+    question: What URL and type does a particular registry have?
+  - id: RegistryUpdate
+    intent: Update a registry
+    question: How do I change the URL or credentials of an existing registry?
+  - id: RegistryConfigure
+    intent: Configure a registry's TLS settings
+    question: How do I test a registry connection with TLS?
+  - id: RegistryPing
+    intent: Test a registry connection
+    question: Can I test that Portainer can reach a registry before adding it?
+  phrasing_ops: 7
   slug: portainer-registries-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage access control on Docker resources
   name: Portainer Resource Controls API
+  phrasing_intents:
+  - id: ResourceControlCreate
+    intent: Restrict access to a Docker resource
+    question: How do I stop non-admin users from touching a container?
+  - id: ResourceControlDelete
+    intent: Remove a resource control
+    question: How do I remove a resource control I no longer need?
+  - id: ResourceControlUpdate
+    intent: Change a resource control
+    question: Can I change who has access to a service I already protected?
+  phrasing_ops: 3
   slug: portainer-resource-controls-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage roles
   name: Portainer Roles API
+  phrasing_intents:
+  - id: RoleList
+    intent: List roles available for use
+    question: Which roles can I assign to users?
+  phrasing_ops: 1
   slug: portainer-roles-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage Portainer settings
   name: Portainer Settings API
+  phrasing_intents:
+  - id: SettingsInspect
+    intent: Get the Portainer instance settings
+    question: What authentication method is Portainer configured to use?
+  - id: SettingsUpdate
+    intent: Update Portainer settings
+    question: How do I change the Portainer session timeout?
+  - id: SettingsPublic
+    intent: Get the public Portainer settings
+    question: Which public settings are available without being an admin?
+  phrasing_ops: 3
   slug: portainer-settings-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage ssl settings
   name: Portainer Ssl API
+  phrasing_intents:
+  - id: SSLInspect
+    intent: Inspect the SSL settings
+    question: Are SSL settings enabled on my Portainer instance?
+  - id: SSLUpdate
+    intent: Update the SSL settings
+    question: How do I enable HTTPS on Portainer?
+  phrasing_ops: 2
   slug: portainer-ssl-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage stacks
   name: Portainer Stacks API
+  phrasing_intents:
+  - id: StackList
+    intent: List stacks
+    question: Which Docker stacks do I have access to?
+  - id: StackDelete
+    intent: Remove a stack
+    question: How do I remove a stack I no longer need?
+  - id: StackInspect
+    intent: Inspect a stack
+    question: What services and endpoints does a stack run?
+  - id: StackUpdate
+    intent: Update a file-based stack
+    question: How do I redeploy a file-based stack with a new Compose file?
+  - id: StackAssociate
+    intent: Associate an orphaned stack
+    question: How do I attach an orphaned stack to a swarm cluster?
+  - id: StackFileInspect
+    intent: Get a stack's Compose file
+    question: What does the Compose file of a stack look like?
+  - id: StackUpdateGit
+    intent: Update a stack's Git settings
+    question: How do I turn on Git auto-update for a stack?
+  - id: StackGitRedeploy
+    intent: Pull and redeploy a Git stack
+    question: How do I pull the latest Git changes and redeploy a stack?
+  phrasing_ops: 22
   slug: portainer-stacks-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Information about the Portainer instance
   name: Portainer Status API
+  phrasing_intents:
+  - id: StatusInspect
+    intent: Check Portainer status
+    question: Is Portainer up and running?
+  phrasing_ops: 1
   slug: portainer-status-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage Portainer system
   name: Portainer System API
+  phrasing_intents:
+  - id: systemInfo
+    intent: Get Portainer system info
+    question: What version and build of Portainer is running?
+  - id: systemNodesCount
+    intent: Count the nodes in the system
+    question: How many nodes are registered in this Portainer instance?
+  - id: systemStatus
+    intent: Check Portainer status
+    question: Is Portainer up and running?
+  - id: systemUpgrade
+    intent: Upgrade Portainer to the BE version
+    question: How do I upgrade Portainer to the BE version?
+  - id: systemVersion
+    intent: Check for Portainer updates
+    question: Is there a newer version of Portainer available?
+  phrasing_ops: 5
   slug: portainer-system-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage tags
   name: Portainer Tags API
+  phrasing_intents:
+  - id: TagList
+    intent: List custom tags
+    question: Which custom tags have I defined?
+  - id: TagCreate
+    intent: Create a custom tag
+    question: How do I create a new label for my resources?
+  - id: TagDelete
+    intent: Remove a custom tag
+    question: Can I delete a tag I no longer use?
+  phrasing_ops: 3
   slug: portainer-tags-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage team memberships
   name: Portainer Team Memberships API
+  phrasing_intents:
+  - id: TeamMembershipList
+    intent: List team memberships
+    question: Who are the members of each team in my Portainer instance?
+  - id: TeamMembershipCreate
+    intent: Add a user to a team
+    question: How do I add a user to a team?
+  - id: TeamMembershipDelete
+    intent: Remove a user from a team
+    question: How do I remove a user from a team?
+  - id: TeamMembershipUpdate
+    intent: Change a team membership's role
+    question: Can I change a user's role in a team?
+  - id: TeamMemberships
+    intent: List a team's memberships
+    question: Who belongs to a particular team?
+  phrasing_ops: 5
   slug: portainer-team-memberships-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage teams
   name: Portainer Teams API
+  phrasing_intents:
+  - id: TeamList
+    intent: List teams
+    question: Which teams do I belong to?
+  - id: TeamCreate
+    intent: Create a team
+    question: How do I create a new team?
+  - id: TeamDelete
+    intent: Remove a team
+    question: How do I delete a team?
+  - id: TeamInspect
+    intent: Inspect a team
+    question: Who are the members of a team?
+  - id: TeamUpdate
+    intent: Update a team
+    question: How do I rename a team?
+  phrasing_ops: 5
   slug: portainer-teams-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage App Templates
   name: Portainer Templates API
+  phrasing_intents:
+  - id: TemplateList
+    intent: List available templates
+    question: Which Portainer templates can I use to deploy stacks?
+  - id: TemplateFile
+    intent: Get a template's file
+    question: How do I download the file behind a template?
+  phrasing_ops: 2
   slug: portainer-templates-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Upload files
   name: Portainer Upload API
+  phrasing_intents:
+  - id: UploadTLS
+    intent: Upload a TLS certificate file
+    question: How do I upload a CA certificate for TLS?
+  phrasing_ops: 1
   slug: portainer-upload-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage users
   name: Portainer Users API
+  phrasing_intents:
+  - id: UserList
+    intent: List Portainer users
+    question: Who are the users in my Portainer instance?
+  - id: UserCreate
+    intent: Create a Portainer user
+    question: How do I add a new user to Portainer?
+  - id: UserDelete
+    intent: Remove a Portainer user
+    question: How do I delete a user from Portainer?
+  - id: UserInspect
+    intent: Inspect a Portainer user
+    question: What role and theme does a given user have?
+  - id: UserUpdate
+    intent: Update a Portainer user's details
+    question: How do I change a user's theme or role?
+  - id: UserMembershipsInspect
+    intent: List a user's memberships
+    question: Which environments and stacks does a user have access to?
+  - id: UserUpdatePassword
+    intent: Change a user's password
+    question: How do I reset a user's password?
+  - id: UserGetAPIKeys
+    intent: List a user's API keys
+    question: What API keys exist for a user?
+  phrasing_ops: 13
   slug: portainer-users-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Manage webhooks
   name: Portainer Webhooks API
+  phrasing_intents:
+  - id: getWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured in Portainer?
+  - id: postWebhooks
+    intent: Create a webhook
+    question: How do I create a webhook that restarts a Docker service?
+  - id: deleteWebhooksById
+    intent: Delete a webhook
+    question: How do I remove a webhook?
+  - id: postWebhooksById
+    intent: Execute a webhook by token
+    question: How do I trigger a webhook using its token UUID?
+  - id: putWebhooksById
+    intent: Update a webhook
+    question: Can I change the registry a webhook points to?
+  phrasing_ops: 5
   slug: portainer-webhooks-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Create exec sessions using websockets
   name: Portainer Websocket API
+  phrasing_intents:
+  - id: getWebsocketAttach
+    intent: Attach a websocket to an environment
+    question: How do I open a websocket session to an environment?
+  - id: getWebsocketExec
+    intent: Execute a command over a websocket
+    question: How do I run a command on an environment over a websocket?
+  - id: getWebsocketKubernetesShell
+    intent: Open a kubectl shell websocket
+    question: How do I open a kubectl shell session over a websocket?
+  - id: getWebsocketPod
+    intent: Exec a command in a container over a websocket
+    question: How do I run a command inside a container over a websocket?
+  phrasing_ops: 4
   slug: portainer-websocket-api
 - baseURL: https://api-docs.portainer.io
   baseurl_source: declared
   description: Operate git repository
   name: Portainer Git Ops API
+  phrasing_intents:
+  - id: GitOperationRepoFilePreview
+    intent: Preview a file in a Git repository
+    question: How do I see the content of a file in a Git repository before applying it?
+  phrasing_ops: 1
   slug: portainer-git-ops-api
 artifact_total: 174
 collections:
@@ -489,6 +983,16 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.portainer.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/portainer/terms/portainer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/portainer-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/portainer/data-license/portainer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/portainer-data-license.yml
 coverage:
   checked: '2026-10-03'
   detail: No OpenAPI/AsyncAPI/GraphQL spec found at known endpoints (e.g., https://api.portainer.io/openapi.json returned empty).
@@ -811,13 +1315,13 @@ modified: '2026-05-19'
 name: Portainer
 nav: Providers
 network: true
-overview: 'Portainer publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Backup API, Custom Templates API, and 29 more. Tagged areas include Container Management, Containers, Docker, Kubernetes, and Kubernetes Management.
+overview: 'Portainer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Auth API, Backup API, Custom Templates API, and 29 more. Tagged areas include Container Management, Containers, Docker, Kubernetes, and Kubernetes Management.
 
 
   The Portainer catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Portainer''s developer surface includes getting-started guide, authentication, documentation, API reference, engineering blog, pricing, and 33 more developer resources.'
+  Portainer''s developer surface includes getting-started guide, authentication, documentation, API reference, engineering blog, pricing, and 35 more developer resources.'
 plans:
 - name: Portainer Plans Pricing
   plan_count: 4
@@ -825,7 +1329,7 @@ plans:
 - name: Portainer Price Estimates
   plan_count: 0
   slug: portainer-price-estimates
-random_paper: 20
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Portainer Rate Limits
@@ -845,26 +1349,48 @@ rules:
   slug: portainer-rules
 score:
   band: strong
-  composite: 56.0
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: base
+      contribution: 4.7
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.43
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 62.4
-    developer_ergonomics: 39.9
+    contract_quality: 68.1
+    developer_ergonomics: 42.3
     discoverability: 75.0
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 58.5
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -880,9 +1406,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

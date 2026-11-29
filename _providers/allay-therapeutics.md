@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
+  score: 4.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Allay Therapeutics website at www.allaytx.com: the route index of the site''s content management system, catalogued as one site surface rather than as sep'
@@ -155,6 +159,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/allay-therapeutics/terms/allay-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/allay-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/allay-therapeutics/privacy/allay-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/allay-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/allay-therapeutics/eligibility/allay-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/allay-therapeutics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/allay-therapeutics/data-license/allay-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/allay-therapeutics-data-license.yml
 created: '2026-08-06'
 description: Allay Therapeutics is a clinical-stage biopharmaceutical company with operations in San Jose, California and Singapore, developing ultra-sustained, non-opioid analgesic products for post-surgical pain management. Its platform is a tunable drug-biopolymer architecture that pairs validated non-opioid analgesics with dissolvable biopolymers to release pain relief at a targeted surgical site over weeks rather than days, and can be tuned for constant release (chronic pain such as osteoarthritis) or pulsed release (cyclic pain such as gout). Lead candidate ATX-101 is a bupivacaine-based implant placed directly at the surgical site during total knee replacement (TKA), targeting the three-day to two-week analgesia gap that drives breakthrough pain and opioid use; it holds FDA Breakthrough Therapy Designation and entered a pivotal Phase 2b registration trial with first patients dosed in 2025. Additional programs (ATX-201, ATX-301, ATX-401, ATX-501) span new formulations, injectables,
   additional clinical indications and on-demand anesthetic delivery. The company raised a $57.5M Series D plus a venture debt line in 2025 and has a development and commercialization agreement with Maruishi Pharmaceutical for Japan. It is a therapeutics developer, not a software company, and publishes no developer program, API, SDK, or machine-readable interface.
@@ -167,27 +191,38 @@ network: true
 overview: 'Allay Therapeutics publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Pain Management, and Drug Delivery.
 
 
-  Allay Therapeutics'' developer surface includes product news, authentication, and 22 more developer resources.'
+  Allay Therapeutics'' developer surface includes product news, authentication, and 26 more developer resources.'
 random_paper: 1
 score:
   band: emerging
-  composite: 15.4
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 17.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.44
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 18.5
-    discoverability: 58.0
+    developer_ergonomics: 23.2
+    discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 16.3
+  previous_composite: 17.4
   provenance:
     conformance: derived
     skills: derived
@@ -196,9 +231,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -233,6 +268,6 @@ tags:
 - Clinical Stage
 - Health
 - Life Sciences
-- content-api
+- Content API
 website: https://www.allaytx.com/
 ---

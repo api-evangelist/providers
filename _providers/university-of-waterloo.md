@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: University Of Waterloo Agentic Access
+  name: University of Waterloo Agentic Access
   operation_count: 48
   slug: university-of-waterloo-agentic-access
   summary_line: 48 operations · 2 acting
@@ -136,7 +140,7 @@ apis:
 - description: Waterloo's public service status page at status.uwaterloo.ca, with the full Statuspage v2 JSON API behind it — status.json, summary.json and an RSS incident history all return 200 unauthenticated. The
   name: University of Waterloo Status API
   slug: university-of-waterloo-status-api
-artifact_total: 58
+artifact_total: 72
 collections:
 - collection_type: open
   name: Waterloo OpenData AcademicOrganizations API
@@ -199,11 +203,6 @@ common:
   title: ''
   type: Overlay
   url: overlays/university-of-waterloo-academicorganizations-api-overlay.yaml
-- group: auth
-  href: https://artifacts.apis.io/university-of-waterloo/well-known/university-of-waterloo-api-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/university-of-waterloo-api-security.txt
 - group: design
   href: https://artifacts.apis.io/university-of-waterloo/rules/university-of-waterloo-rules.yml
   title: ''
@@ -412,26 +411,56 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-waterloo/terms/university-of-waterloo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-waterloo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-waterloo/privacy/university-of-waterloo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-waterloo-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/university-of-waterloo/deprecation/university-of-waterloo-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/university-of-waterloo-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-waterloo/eligibility/university-of-waterloo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-waterloo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-waterloo/ai-preferences/university-of-waterloo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-waterloo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-waterloo/data-license/university-of-waterloo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-waterloo-data-license.yml
 created: '2026-06-03'
 description: 'The University of Waterloo is a public research university in Waterloo, Ontario, Canada, known for cooperative education and for strength in mathematics, engineering and computer science. Unusually for this cohort, Waterloo genuinely operates its own API programme rather than appearing programmable through a vendor''s contract: the Open Data API v3 at openapi.data.uwaterloo.ca is Waterloo-built and Waterloo-hosted, publishes a first-party OpenAPI at /swagger/v1/swagger.json, exposes 48 self-serve key-authenticated operations across courses, class and exam schedules, terms, subjects, academic organizations, locations, food services, important dates and web content, and carries a dated release-note stream, a published 120 requests-per-minute cap and a completed v2 retirement. Alongside it Waterloo runs a second, deliberately gated SourceAPI over authoritative Quest and WatIAM data, its own Shibboleth identity provider at idp.uwaterloo.ca, and the UWSpace institutional repository
   with DSpace REST and OAI-PMH endpoints on a Waterloo Libraries host. What it does not run is the research-data platform: Waterloo''s data collection is a tenancy on the consortial Borealis Dataverse, and its status page is a Statuspage tenancy — both recorded here as relationships, not as Waterloo engineering. There is no unified developer portal spanning the three programmes; documentation is split between a Confluence space, a GitHub wiki and a Swagger UI.'
 examples:
 - key_count: 5
-  name: University Of Waterloo Academicorganization Detail Example
+  name: University of Waterloo Academicorganization Detail Example
   slug: university-of-waterloo-academicorganization-detail-example
 - key_count: 19
-  name: University Of Waterloo Course Detail Example
+  name: University of Waterloo Course Detail Example
   slug: university-of-waterloo-course-detail-example
 - key_count: 7
-  name: University Of Waterloo Location Detail Example
+  name: University of Waterloo Location Detail Example
   slug: university-of-waterloo-location-detail-example
 - key_count: 7
-  name: University Of Waterloo Term Current Example
+  name: University of Waterloo Term Current Example
   slug: university-of-waterloo-term-current-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Waterloo Finops
+  name: University of Waterloo Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-waterloo-finops
@@ -440,13 +469,55 @@ image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/university
 json_schemas:
 - name: AcademicOrganization
   property_count: 5
+  slug: university-of-waterloo-academic-organization
+- name: AcademicOrganization
+  property_count: 5
   slug: university-of-waterloo-academicorganization
+- name: Class
+  property_count: 16
+  slug: university-of-waterloo-class
 - name: Course
   property_count: 19
   slug: university-of-waterloo-course
+- name: Exam
+  property_count: 10
+  slug: university-of-waterloo-exam
+- name: FoodServicesFranchise
+  property_count: 7
+  slug: university-of-waterloo-food-services-franchise
+- name: FoodServicesFranchises
+  property_count: 3
+  slug: university-of-waterloo-food-services-franchises
+- name: FoodServicesOutlet
+  property_count: 21
+  slug: university-of-waterloo-food-services-outlet
+- name: FoodServicesOutlets
+  property_count: 3
+  slug: university-of-waterloo-food-services-outlets
+- name: ImportantDate
+  property_count: 10
+  slug: university-of-waterloo-important-date
+- name: LocationGeo
+  property_count: 2
+  slug: university-of-waterloo-location-geo
 - name: Location
   property_count: 7
   slug: university-of-waterloo-location
+- name: PaidHoliday
+  property_count: 2
+  slug: university-of-waterloo-paid-holiday
+- name: SiteBlogPost
+  property_count: 11
+  slug: university-of-waterloo-site-blog-post
+- name: SiteEvent
+  property_count: 18
+  slug: university-of-waterloo-site-event
+- name: SiteNews
+  property_count: 8
+  slug: university-of-waterloo-site-news
+- name: Site
+  property_count: 9
+  slug: university-of-waterloo-site
 - name: Subject
   property_count: 5
   slug: university-of-waterloo-subject
@@ -454,16 +525,16 @@ json_schemas:
   property_count: 7
   slug: university-of-waterloo-term
 json_structures:
-- name: University Of Waterloo Course Structure
+- name: University of Waterloo Course Structure
   property_count: 11
   slug: university-of-waterloo-course-structure
-- name: University Of Waterloo Location Structure
+- name: University of Waterloo Location Structure
   property_count: 6
   slug: university-of-waterloo-location-structure
-- name: University Of Waterloo Subject Structure
+- name: University of Waterloo Subject Structure
   property_count: 5
   slug: university-of-waterloo-subject-structure
-- name: University Of Waterloo Term Structure
+- name: University of Waterloo Term Structure
   property_count: 7
   slug: university-of-waterloo-term-structure
 jsonld:
@@ -476,21 +547,21 @@ modified: '2026-09-01'
 name: University of Waterloo
 nav: Providers
 network: true
-overview: 'University of Waterloo publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including AcademicOrganizations API, Account API, ClassSchedules API, and 17 more. Tagged areas include Education, Higher Education, University, Open Data, and Canada.
+overview: 'University of Waterloo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including AcademicOrganizations API, Account API, ClassSchedules API, and 17 more. Tagged areas include Education, Higher Education, University, Open Data, and Canada.
 
 
   The University of Waterloo catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of Waterloo''s developer surface includes changelog, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 46 more developer resources.'
+  University of Waterloo''s developer surface includes changelog, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 51 more developer resources.'
 plans:
-- name: University Of Waterloo Plans Pricing
+- name: University of Waterloo Plans Pricing
   plan_count: 2
   slug: university-of-waterloo-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 3
-  name: University Of Waterloo Rate Limits
+  name: University of Waterloo Rate Limits
   slug: university-of-waterloo-rate-limits
 rules:
 - authorship: generated
@@ -516,28 +587,45 @@ rules:
     warn: 2
   slug: university-of-waterloo-rules
 scopes:
-- name: University Of Waterloo Scopes
+- name: University of Waterloo Scopes
   scope_count: 0
   slug: university-of-waterloo-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 61.2
+  composite: 65.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.01
+      facet: regulatory
+      mean: 18.4
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.32
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 68.9
+    artifact_dirs: 46
+    catalog_earned: 72.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 46.1
+    catalog_gap: 42.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 59.0
+    contract_quality: 66.6
     developer_ergonomics: 58.9
     discoverability: 76.8
-    operational_transparency: 80.3
+    operational_transparency: 88.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -545,7 +633,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 61.3
+  previous_composite: 65.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -562,8 +650,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -571,15 +659,15 @@ score:
 screenshot: https://apis.io/screenshots/university-of-waterloo/university-of-waterloo-2026-06-20T200326.png
 security:
 - kind: authentication
-  name: University Of Waterloo Authentication
+  name: University of Waterloo Authentication
   slug: university-of-waterloo-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: University Of Waterloo Domain Security
+  name: University of Waterloo Domain Security
   slug: university-of-waterloo-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: University Of Waterloo Vulnerability Disclosure
+  name: University of Waterloo Vulnerability Disclosure
   slug: university-of-waterloo-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

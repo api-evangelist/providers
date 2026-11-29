@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Indian Research Information Network System (IRINS) research-profile portal for IIT Kharagpur, operated by INFLIBNET — an autonomous inter-university centre of the UGC — at the institution-specific sub
@@ -65,6 +69,11 @@ apis:
   slug: indian-institute-of-technology-kharagpur-open-search-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/indian-institute-of-technology-kharagpur/capabilities/indian-institute-of-technology-kharagpur-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/indian-institute-of-technology-kharagpur-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -164,6 +173,11 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/indian-institute-of-technology-kharagpur/privacy/indian-institute-of-technology-kharagpur-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/indian-institute-of-technology-kharagpur-privacy-policy.yml
 created: '2026-06-03'
 description: 'Indian Institute of Technology Kharagpur (IIT KGP) is an Institute of National Importance in West Bengal, India — the first of the IITs, founded 1951, and ranked #222 in the QS World University Rankings 2025. It runs no developer portal, publishes no OpenAPI and issues no API keys, and this profile does not pretend otherwise. What it does operate, on its own iitkgp.ac.in hosts, are two unauthenticated machine surfaces found by probing rather than by documentation. The Central Library''s Institutional Digital Repository (DSpace 6.0, 8,162 items, the first IR among the IITs) exposes an OpenSearch 1.1 description document and an Atom query endpoint at www.idr.iitkgp.ac.in/xmlui — served over plain HTTP only, with every identifier in the feed emitted as http://127.0.0.1/xmlui because dspace.baseUrl is misconfigured, and with no OAI-PMH provider, no DSpace REST API and no registered Handle prefix. The institute''s own ERP exposes a single public JAX-RS resource, /InfoCellDetails/resources/external/cepdata,
   which returns the brochure PDF for any Continuing Education Programme course by structured course_id; the institute homepage links it two hundred times, and it is the only endpoint on the estate that IIT Kharagpur itself wrote and left open. Everything else is gated or leased: the ERP behind a bespoke session SSO whose JAX-RS WADL 302s to a login page, the PARAM Shakti HPC allocation system behind its own login, the IRINS research-profile portal a tenant deployment on INFLIBNET''s Cloudflare-fronted platform, and the alumni network a tenant on AlmaConnect. No Shibboleth or SAML identity provider for iitkgp.ac.in exists anywhere in eduGAIN, including in India''s own INFED federation where peer IITs are registered; the institute is not a DataCite or Crossref member and mints no DOIs. Its one verifiable registry membership is ROR 03w5sq511. The institute website itself returns HTTP 200 with an Angular shell for /llms.txt, /.well-known/security.txt and /sitemap.xml alike, so none of those
@@ -171,7 +185,7 @@ description: 'Indian Institute of Technology Kharagpur (IIT KGP) is an Institute
 finops:
 - has_sources: true
   method: generated
-  name: Indian Institute Of Technology Kharagpur Finops
+  name: Indian Institute of Technology Kharagpur Finops
   primary_unit: ''
   service_category: Education
   slug: indian-institute-of-technology-kharagpur-finops
@@ -194,21 +208,21 @@ modified: '2026-09-01'
 name: Indian Institute of Technology Kharagpur
 nav: Providers
 network: true
-overview: 'Indian Institute of Technology Kharagpur publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Continuing Education API, Open Search API, and 3 more. Tagged areas include Education, Higher Education, University, Institute of Technology, and India.
+overview: 'Indian Institute of Technology Kharagpur publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Continuing Education API, Open Search API, and 3 more. Tagged areas include Education, Higher Education, University, Institute of Technology, and India.
 
 
   The Indian Institute of Technology Kharagpur catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Indian Institute of Technology Kharagpur''s developer surface includes API reference, GitHub presence, authentication, and 19 more developer resources.'
+  Indian Institute of Technology Kharagpur''s developer surface includes API reference, GitHub presence, authentication, and 21 more developer resources.'
 plans:
-- name: Indian Institute Of Technology Kharagpur Plans Pricing
+- name: Indian Institute of Technology Kharagpur Plans Pricing
   plan_count: 2
   slug: indian-institute-of-technology-kharagpur-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Indian Institute Of Technology Kharagpur Rate Limits
+  name: Indian Institute of Technology Kharagpur Rate Limits
   slug: indian-institute-of-technology-kharagpur-rate-limits
 rules:
 - authorship: derived
@@ -224,9 +238,20 @@ rules:
   slug: indian-institute-of-technology-kharagpur-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 18.4
+      score: 14.7
+      weight: 0.15
+    base: 32.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.27
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
@@ -234,12 +259,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 3.8
-    contract_quality: 58.3
+    contract_quality: 65.2
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -247,7 +272,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 31.3
+  previous_composite: 32.3
   provenance:
     conformance: first-party
     contracts:
@@ -260,9 +285,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -271,11 +296,11 @@ score:
 screenshot: https://apis.io/screenshots/indian-institute-of-technology-kharagpur/indian-institute-of-technology-kharagpur-2026-06-20T183332.png
 security:
 - kind: authentication
-  name: Indian Institute Of Technology Kharagpur Authentication
+  name: Indian Institute of Technology Kharagpur Authentication
   slug: indian-institute-of-technology-kharagpur-authentication
   summary_line: none/session · 4 schemes
 - kind: domain-security
-  name: Indian Institute Of Technology Kharagpur Domain Security
+  name: Indian Institute of Technology Kharagpur Domain Security
   slug: indian-institute-of-technology-kharagpur-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: indian-institute-of-technology-kharagpur

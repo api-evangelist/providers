@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Budbee's public REST API for e-commerce merchants and integration partners to create delivery orders, book home and locker delivery intervals, validate serviceable postal codes, discover parcel locker
@@ -142,6 +146,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/instabee-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/instabee/terms/instabee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/instabee-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/instabee/privacy/instabee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/instabee-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/instabee/eligibility/instabee-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/instabee-eligibility.yml
 created: '2026-07-17'
 description: Instabee is a European last-mile logistics technology company formed by the 2022 merger of Instabox and Budbee, operating consumer delivery brands Instabox (Sweden, Denmark, Norway), Budbee (Sweden, Denmark, Finland, the Netherlands, Belgium) and Porterbuddy (Norway). It moves tens of millions of parcels a year across parcel lockers, home delivery and returns for 1,150+ merchant clients through 45+ parcel terminals, serving 10M+ active users. Instabee exposes a public REST developer API under the Budbee brand for creating and managing delivery orders, booking delivery intervals, discovering lockers/boxes and serviceable postal codes, generating shipping labels, booking returns, and subscribing to parcel-status webhooks across its Nordic and Benelux network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/instabee.png
@@ -156,17 +175,28 @@ overview: 'Instabee is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Instabee catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Instabee''s developer surface includes documentation, API reference, engineering blog, authentication, sandbox, and 15 more developer resources.'
-random_paper: 3
+  Instabee''s developer surface includes documentation, API reference, engineering blog, authentication, sandbox, and 18 more developer resources.'
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Instabee Rate Limits
   slug: instabee-rate-limits
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 39.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.62
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -174,19 +204,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 47.4
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
     - nordics
-  previous_composite: 38.9
+  previous_composite: 39.6
   provenance:
     mcp: derived
   regulatory:
@@ -194,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

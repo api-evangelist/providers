@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Tomcat Agentic Access
+  name: Apache Tomcat Agentic Access
   operation_count: 21
   slug: tomcat-agentic-access
   summary_line: 21 operations · 1 acting
@@ -211,22 +215,22 @@ created: '2025-01-01'
 description: Apache Tomcat is an open-source implementation of the Jakarta Servlet, Jakarta Server Pages, and other Jakarta EE technologies, providing a pure Java HTTP web server environment for running Java code. The Tomcat Manager application exposes an HTTP API for deploying, managing, and monitoring web applications. The JMX Proxy Servlet provides programmatic access to JMX MBeans for server diagnostics and configuration. Governed by the Apache Software Foundation.
 examples:
 - key_count: 2
-  name: Tomcat Deploy Application Example
+  name: Apache Tomcat Deploy Application Example
   slug: tomcat-deploy-application-example
 - key_count: 2
-  name: Tomcat List Applications Example
+  name: Apache Tomcat List Applications Example
   slug: tomcat-list-applications-example
 finops:
 - has_sources: false
   method: generated
-  name: Tomcat Finops
+  name: Apache Tomcat Finops
   primary_unit: request
   service_category: API
   slug: tomcat-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/tomcat.png
 json_structures:
-- name: Tomcat Application Structure
+- name: Apache Tomcat Application Structure
   property_count: 0
   slug: tomcat-application-structure
 jsonld:
@@ -239,7 +243,7 @@ modified: '2026-05-19'
 name: Apache Tomcat
 nav: Providers
 network: true
-overview: 'Apache Tomcat publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Configuration API, Diagnostics API, and 5 more. Tagged areas include Application Server, Java, Servlet Container, Web Server, and Open Source.
+overview: 'Apache Tomcat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Applications API, Configuration API, Diagnostics API, and 5 more. Tagged areas include Application Server, Java, Servlet Container, Web Server, and Open Source.
 
 
   The Apache Tomcat catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -247,13 +251,13 @@ overview: 'Apache Tomcat publishes 8 API contracts indexed on the [APIs.io](http
 
   Apache Tomcat''s developer surface includes authentication, documentation, changelog, and 18 more developer resources.'
 plans:
-- name: Tomcat Plans Pricing
+- name: Apache Tomcat Plans Pricing
   plan_count: 3
   slug: tomcat-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Tomcat Rate Limits
+  name: Apache Tomcat Rate Limits
   slug: tomcat-rate-limits
 rules:
 - authorship: unmarked
@@ -270,7 +274,29 @@ rules:
   slug: tomcat-rules
 score:
   band: thin
-  composite: 37.1
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: base
+      contribution: 4.17
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.86
   coverage:
     artifact_dirs: 16
     catalog_earned: 55.0
@@ -280,16 +306,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 50.0
+    contract_quality: 56.4
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 37.1
+  previous_composite: 37.9
   provenance:
     agentic_access: derived
     contracts:
@@ -303,8 +329,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -312,15 +338,15 @@ score:
 screenshot: https://apis.io/screenshots/tomcat/tomcat-2026-06-20T195439.png
 security:
 - kind: authentication
-  name: Tomcat Authentication
+  name: Apache Tomcat Authentication
   slug: tomcat-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Tomcat Domain Security
+  name: Apache Tomcat Domain Security
   slug: tomcat-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tomcat Vulnerability Disclosure
+  name: Apache Tomcat Vulnerability Disclosure
   slug: tomcat-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: tomcat

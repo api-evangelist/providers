@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Billingengine Agentic Access
+  name: BillingEngine Agentic Access
   operation_count: 12
   slug: billingengine-agentic-access
   summary_line: 12 operations · 5 acting
@@ -66,7 +70,7 @@ apis:
   description: Payments received for sent invoices.
   name: BillingEngine Payments API
   slug: billingengine-payments-api
-artifact_total: 18
+artifact_total: 19
 common:
 - group: agent
   href: https://artifacts.apis.io/billingengine/agentic-access/billingengine-agentic-access.yml
@@ -183,8 +187,31 @@ common:
   title: ''
   type: Documentation
   url: https://www.billingengine.com/en/api
+- group: commercial
+  href: https://artifacts.apis.io/billingengine/terms/billingengine-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/billingengine-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/billingengine/privacy/billingengine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/billingengine-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/billingengine/eligibility/billingengine-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/billingengine-eligibility.yml
 created: '2026-10-19'
 description: BillingEngine provides online invoicing software tailored for freelancers and small businesses in Germany. Its REST API enables listing, creating, and updating customers and draft invoices, recording payments, and downloading invoices as PDF or XML e‑invoices (ZUGFeRD / XRechnung, EN 16931). The platform also offers an MCP server for AI assistants, requiring an API key from a paid plan.
+finops:
+- has_sources: true
+  method: derived
+  name: BillingEngine Finops
+  primary_unit: seat
+  service_category: ''
+  slug: billingengine-finops
+  template: false
 json_schemas:
 - name: Customer
   property_count: 11
@@ -218,18 +245,18 @@ modified: '2026-10-19'
 name: BillingEngine
 nav: Providers
 network: true
-overview: 'BillingEngine publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Customers API, Invoices API, and Payments API. Tagged areas include Invoicing, Fintech, Germany, and Small Business.
+overview: 'BillingEngine publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Customers API, Invoices API, and Payments API. Tagged areas include Invoicing, Fintech, Germany, and Small Business.
 
 
   The BillingEngine catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BillingEngine''s developer surface includes support, pricing, engineering blog, authentication, documentation, and 20 more developer resources.'
+  BillingEngine''s developer surface includes support, pricing, engineering blog, authentication, documentation, and 23 more developer resources.'
 plans:
-- name: Billingengine Plans Pricing
+- name: BillingEngine Plans Pricing
   plan_count: 3
   slug: billingengine-plans-pricing
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -245,22 +272,39 @@ rules:
   slug: billingengine-rules
 score:
   band: developing
-  composite: 41.2
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.79
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 67.8
+    artifact_dirs: 32
+    catalog_earned: 70.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 47.3
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 65.6
-    developer_ergonomics: 22.0
-    discoverability: 61.7
-    operational_transparency: 2.6
+    contract_quality: 73.5
+    developer_ergonomics: 30.4
+    discoverability: 70.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -269,7 +313,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 47.1
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -285,21 +329,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/billingengine/billingengine-2026-11-03T121725.png
 security:
 - kind: authentication
-  name: Billingengine Authentication
+  name: BillingEngine Authentication
   slug: billingengine-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Billingengine Domain Security
+  name: BillingEngine Domain Security
   slug: billingengine-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -100,6 +104,26 @@ common:
   title: ''
   type: Components
   url: components/wynd-network-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/wynd-network/terms/wynd-network-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wynd-network-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wynd-network/privacy/wynd-network-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wynd-network-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wynd-network/eligibility/wynd-network-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wynd-network-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wynd-network/data-license/wynd-network-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wynd-network-data-license.yml
 created: '2026-07-17'
 description: Wynd Network (now operating as Wynd Labs) is the company behind Grass, a decentralized physical infrastructure network (DePIN) on Solana that rewards users for sharing their unused internet bandwidth. The Grass Network routes and verifies web traffic through a network of nodes, routers, and validators to collect and structure public web data for AI training and business intelligence. Grass ships consumer apps and a node network rather than a public developer API; its documentation covers network architecture, the GRASS token, staking, and points.
 image: https://www.grass.io/favicon/android-chrome-512x512.png
@@ -111,13 +135,24 @@ network: true
 overview: 'Wynd Network is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, DePIN, Bandwidth, Web Scraping, and AI Training Data.
 
 
-  Wynd Network''s developer surface includes documentation, getting-started guide, engineering blog, support, signup flow, and 9 more developer resources.'
-random_paper: 1
+  Wynd Network''s developer surface includes documentation, getting-started guide, engineering blog, support, signup flow, and 13 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 18.2
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 19.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.87
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -125,21 +160,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 18.2
+    operational_transparency: 4.8
+  previous_composite: 18.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

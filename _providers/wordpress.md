@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Wordpress Agentic Access
+  name: WordPress Agentic Access
   operation_count: 24
   slug: wordpress-agentic-access
   summary_line: 24 operations · 6 acting
@@ -64,71 +68,171 @@ apis:
   baseurl_source: declared
   description: Query registered block types
   name: WordPress Block Types API
+  phrasing_intents:
+  - id: listBlockTypes
+    intent: List registered block types
+    question: Which block types are registered on my site?
+  phrasing_ops: 1
   slug: wordpress-block-types-api
 - baseURL: https://{site}/wp-json
   baseurl_source: declared
   description: Manage reusable blocks
   name: WordPress Blocks API
+  phrasing_intents:
+  - id: listBlocks
+    intent: List reusable blocks
+    question: Which reusable blocks have I saved for blocks?
+  phrasing_ops: 1
   slug: wordpress-blocks-api
 - baseURL: https://{site}/wp-json
   baseurl_source: declared
   description: Manage post categories
   name: WordPress Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List post categories
+    question: What categories exist on my WordPress site?
+  - id: createCategory
+    intent: Create a post category
+    question: How do I create a new category for my posts?
+  phrasing_ops: 2
   slug: wordpress-categories-api
 - baseURL: https://{site}/wp-json
   baseurl_source: declared
   description: Manage WordPress comments
   name: WordPress Comments API
+  phrasing_intents:
+  - id: listComments
+    intent: List comments on a post
+    question: How do I get the comments on a WordPress post?
+  - id: createComment
+    intent: Post a comment on a post
+    question: How do I post a comment on a WordPress post?
+  phrasing_ops: 2
   slug: wordpress-comments-api
 - baseURL: https://{site}/wp-json
   baseurl_source: declared
   description: Manage WordPress media library
   name: WordPress Media API
+  phrasing_intents:
+  - id: listMedia
+    intent: List media items
+    question: How do I list all images and files in the media library?
+  - id: getMedia
+    intent: Get a media item
+    question: How do I fetch one image or file from the media library by ID?
+  phrasing_ops: 2
   slug: wordpress-media-api
 - baseURL: https://{site}/wp-json
   baseurl_source: declared
   description: Manage WordPress pages
   name: WordPress Pages API
+  phrasing_intents:
+  - id: listPages
+    intent: List pages on the site
+    question: Which pages are published on my WordPress site?
+  - id: createPage
+    intent: Create a new page
+    question: How do I create a new page through the REST API?
+  - id: getPage
+    intent: Get a single page
+    question: What is the content of one specific page?
+  phrasing_ops: 3
   slug: wordpress-pages-api
 - baseURL: https://{site}/wp-json
   baseurl_source: declared
   description: Manage WordPress plugins
   name: WordPress Plugins API
+  phrasing_intents:
+  - id: listPlugins
+    intent: List installed plugins
+    question: Which plugins are installed on my WordPress site?
+  phrasing_ops: 1
   slug: wordpress-plugins-api
 - baseURL: https://{site}/wp-json
   baseurl_source: declared
   description: Query registered post types
   name: WordPress Post Types API
+  phrasing_intents:
+  - id: listPostTypes
+    intent: List registered post types
+    question: Which post types are registered on my WordPress site?
+  phrasing_ops: 1
   slug: wordpress-post-types-api
 - baseURL: https://{site}/wp-json
   baseurl_source: declared
   description: Manage WordPress posts
   name: WordPress Posts API
+  phrasing_intents:
+  - id: listPosts
+    intent: List posts on the site
+    question: How do I list all the posts on my WordPress site?
+  - id: createPost
+    intent: Create a new post
+    question: How do I create a new blog post through the REST API?
+  - id: getPost
+    intent: Get a single post
+    question: How do I fetch one post by its ID?
+  - id: updatePost
+    intent: Update an existing post
+    question: How do I edit an existing post's title or content?
+  - id: deletePost
+    intent: Delete a post
+    question: How do I delete a post from my site?
+  phrasing_ops: 5
   slug: wordpress-posts-api
 - baseURL: https://{site}/wp-json
   baseurl_source: declared
   description: Search across WordPress content
   name: WordPress Search API
+  phrasing_intents:
+  - id: searchContent
+    intent: Search posts, pages and other content
+    question: How do I find posts and pages by keyword?
+  phrasing_ops: 1
   slug: wordpress-search-api
 - baseURL: https://{site}/wp-json
   baseurl_source: declared
   description: Manage site settings
   name: WordPress Settings API
+  phrasing_intents:
+  - id: getSettings
+    intent: Get registered site settings
+    question: What site settings are registered on my WordPress site?
+  phrasing_ops: 1
   slug: wordpress-settings-api
 - baseURL: https://{site}/wp-json
   baseurl_source: declared
   description: Manage post tags
   name: WordPress Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List post tags
+    question: What tags are used on my WordPress site?
+  phrasing_ops: 1
   slug: wordpress-tags-api
 - baseURL: https://{site}/wp-json
   baseurl_source: declared
   description: Manage WordPress themes
   name: WordPress Themes API
+  phrasing_intents:
+  - id: listThemes
+    intent: List installed themes
+    question: Which themes are installed on my site?
+  phrasing_ops: 1
   slug: wordpress-themes-api
 - baseURL: https://{site}/wp-json
   baseurl_source: declared
   description: Manage WordPress users
   name: WordPress Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users on the site
+    question: How do I get the site's user accounts?
+  - id: getUser
+    intent: Get a user by ID
+    question: How do I look up one user's profile by ID?
+  phrasing_ops: 2
   slug: wordpress-users-api
 arazzos:
 - description: Resolve a user by role, confirm them, and publish a post under their byline.
@@ -206,6 +310,11 @@ collections:
   name: WordPress REST Block Types Users API
   slug: open-wordpress-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/wordpress/capabilities/wordpress-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/wordpress-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/wordpress/plans/wordpress-plans-pricing.yml
   title: ''
@@ -392,62 +501,72 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/WordPress/agent-skills
+- group: other
+  href: https://artifacts.apis.io/wordpress/privacy/wordpress-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wordpress-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/wordpress/data-license/wordpress-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wordpress-data-license.yml
 created: '2025'
 description: WordPress is an open-source content management system (CMS) that powers a significant portion of websites on the internet. Its REST API enables applications to interact with WordPress sites by sending and receiving data as JSON, allowing developers to build decoupled frontends, mobile apps, and integrations in any language. The extensive plugin and theme ecosystem, block editor, and AI capabilities make it accessible for building everything from personal blogs to complex enterprise websites.
 examples:
 - key_count: 5
-  name: Wordpress Block Example
+  name: WordPress Block Example
   slug: wordpress-block-example
 - key_count: 6
-  name: Wordpress Block Type Example
+  name: WordPress Block Type Example
   slug: wordpress-block-type-example
 - key_count: 10
-  name: Wordpress Comment Example
+  name: WordPress Comment Example
   slug: wordpress-comment-example
 - key_count: 5
-  name: Wordpress Comment Input Example
+  name: WordPress Comment Input Example
   slug: wordpress-comment-input-example
 - key_count: 10
-  name: Wordpress Media Item Example
+  name: WordPress Media Item Example
   slug: wordpress-media-item-example
 - key_count: 12
-  name: Wordpress Page Example
+  name: WordPress Page Example
   slug: wordpress-page-example
 - key_count: 5
-  name: Wordpress Page Input Example
+  name: WordPress Page Input Example
   slug: wordpress-page-input-example
 - key_count: 8
-  name: Wordpress Plugin Example
+  name: WordPress Plugin Example
   slug: wordpress-plugin-example
 - key_count: 20
-  name: Wordpress Post Example
+  name: WordPress Post Example
   slug: wordpress-post-example
 - key_count: 8
-  name: Wordpress Post Input Example
+  name: WordPress Post Input Example
   slug: wordpress-post-input-example
 - key_count: 7
-  name: Wordpress Post Type Example
+  name: WordPress Post Type Example
   slug: wordpress-post-type-example
 - key_count: 2
-  name: Wordpress Rendered Content Example
+  name: WordPress Rendered Content Example
   slug: wordpress-rendered-content-example
 - key_count: 5
-  name: Wordpress Search Result Example
+  name: WordPress Search Result Example
   slug: wordpress-search-result-example
 - key_count: 12
-  name: Wordpress Settings Example
+  name: WordPress Settings Example
   slug: wordpress-settings-example
 - key_count: 8
-  name: Wordpress Term Example
+  name: WordPress Term Example
   slug: wordpress-term-example
 - key_count: 4
-  name: Wordpress Term Input Example
+  name: WordPress Term Input Example
   slug: wordpress-term-input-example
 - key_count: 9
-  name: Wordpress Theme Example
+  name: WordPress Theme Example
   slug: wordpress-theme-example
 - key_count: 7
-  name: Wordpress User Example
+  name: WordPress User Example
   slug: wordpress-user-example
 features:
 - description: JSON-based REST API for interacting with WordPress content including posts, pages, media, users, and custom post types
@@ -469,7 +588,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Wordpress Finops
+  name: WordPress Finops
   primary_unit: request
   service_category: API
   slug: wordpress-finops
@@ -550,58 +669,58 @@ json_schemas:
   property_count: 7
   slug: wordpress-user
 json_structures:
-- name: Wordpress Block Structure
+- name: WordPress Block Structure
   property_count: 5
   slug: wordpress-block-structure
-- name: Wordpress Block Type Structure
+- name: WordPress Block Type Structure
   property_count: 6
   slug: wordpress-block-type-structure
-- name: Wordpress Comment Input Structure
+- name: WordPress Comment Input Structure
   property_count: 5
   slug: wordpress-comment-input-structure
-- name: Wordpress Comment Structure
+- name: WordPress Comment Structure
   property_count: 10
   slug: wordpress-comment-structure
-- name: Wordpress Media Item Structure
+- name: WordPress Media Item Structure
   property_count: 10
   slug: wordpress-media-item-structure
-- name: Wordpress Page Input Structure
+- name: WordPress Page Input Structure
   property_count: 5
   slug: wordpress-page-input-structure
-- name: Wordpress Page Structure
+- name: WordPress Page Structure
   property_count: 12
   slug: wordpress-page-structure
-- name: Wordpress Plugin Structure
+- name: WordPress Plugin Structure
   property_count: 8
   slug: wordpress-plugin-structure
-- name: Wordpress Post Input Structure
+- name: WordPress Post Input Structure
   property_count: 8
   slug: wordpress-post-input-structure
-- name: Wordpress Post Structure
+- name: WordPress Post Structure
   property_count: 20
   slug: wordpress-post-structure
-- name: Wordpress Post Type Structure
+- name: WordPress Post Type Structure
   property_count: 7
   slug: wordpress-post-type-structure
-- name: Wordpress Rendered Content Structure
+- name: WordPress Rendered Content Structure
   property_count: 2
   slug: wordpress-rendered-content-structure
-- name: Wordpress Search Result Structure
+- name: WordPress Search Result Structure
   property_count: 5
   slug: wordpress-search-result-structure
-- name: Wordpress Settings Structure
+- name: WordPress Settings Structure
   property_count: 12
   slug: wordpress-settings-structure
-- name: Wordpress Term Input Structure
+- name: WordPress Term Input Structure
   property_count: 4
   slug: wordpress-term-input-structure
-- name: Wordpress Term Structure
+- name: WordPress Term Structure
   property_count: 8
   slug: wordpress-term-structure
-- name: Wordpress Theme Structure
+- name: WordPress Theme Structure
   property_count: 9
   slug: wordpress-theme-structure
-- name: Wordpress User Structure
+- name: WordPress User Structure
   property_count: 7
   slug: wordpress-user-structure
 jsonld:
@@ -624,15 +743,15 @@ overview: 'WordPress is listed with 17 APIs on the [APIs.io](https://apis.io/) n
   The WordPress catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  WordPress'' developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, support, and 35 more developer resources.'
+  WordPress'' developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, support, and 38 more developer resources.'
 plans:
-- name: Wordpress Plans Pricing
+- name: WordPress Plans Pricing
   plan_count: 3
   slug: wordpress-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Wordpress Rate Limits
+  name: WordPress Rate Limits
   slug: wordpress-rate-limits
 rules:
 - authorship: generated
@@ -660,9 +779,31 @@ rules:
   slug: wordpress-spectral-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: base
+      contribution: 0.51
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.96
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
@@ -670,16 +811,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 29.8
     contract_governance: 27.3
-    contract_quality: 38.1
+    contract_quality: 42.4
     developer_ergonomics: 71.9
     discoverability: 60.0
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 46.0
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
     contracts:
@@ -693,8 +834,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -702,15 +843,15 @@ score:
 screenshot: https://apis.io/screenshots/wordpress/wordpress-2026-06-20T201546.png
 security:
 - kind: authentication
-  name: Wordpress Authentication
+  name: WordPress Authentication
   slug: wordpress-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Wordpress Domain Security
+  name: WordPress Domain Security
   slug: wordpress-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Wordpress Vulnerability Disclosure
+  name: WordPress Vulnerability Disclosure
   slug: wordpress-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 17

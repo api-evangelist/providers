@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Global View APIs for alerts, external alert ingestion, and on-prem storage dashboards. Function-based JSON POST bodies over a Solr-style query engine, served from the Virtana cloud platform.
@@ -181,6 +185,16 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/virtual-instruments
+- group: other
+  href: https://artifacts.apis.io/virtual-instruments/privacy/virtual-instruments-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/virtual-instruments-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/virtual-instruments/compliance/virtual-instruments-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/virtual-instruments-compliance.yml
 created: '2026-07-17'
 description: Virtana (formerly Virtual Instruments) is an AI-powered hybrid infrastructure observability company whose platform monitors and optimizes performance, cost, and risk across on-premises, colocation, and cloud environments. The platform spans Infrastructure Observability, Container Observability, Application and Service Observability, AI Factory (GPU/AI workload) Observability, Storage Load Testing, and Cloud Cost Management. Virtana exposes public developer surfaces — the Global View APIs (alerts, external alert ingestion, on-prem storage dashboards), the Infrastructure Observability Public REST API (/api/sdk/p/2), and a Cloud Cost Management API — all secured with OAuth2 client-credentials bearer tokens, plus an official Model Context Protocol (MCP) server that gives AI agents live access to metric, alert, inventory, relationship, and schema data over streaming HTTP.
 image: https://www.virtana.com/wp-content/uploads/2023/09/virtana-logo.svg
@@ -199,13 +213,24 @@ overview: 'Virtana (Virtual Instruments) is listed with 3 APIs on the [APIs.io](
   The Virtana (Virtual Instruments) catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Virtana (Virtual Instruments)''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 21 more developer resources.'
-random_paper: 8
+  Virtana (Virtual Instruments)''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 23 more developer resources.'
+random_paper: 20
 score:
   band: developing
   composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 47.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.1
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -213,12 +238,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 80.0
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   previous_composite: 49.1
   provenance:
     conformance: first-party
@@ -234,9 +259,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -245,15 +270,15 @@ score:
 screenshot: https://apis.io/screenshots/virtual-instruments/virtual-instruments-2026-08-17T082756.png
 security:
 - kind: authentication
-  name: Virtual Instruments Authentication
+  name: Virtana (Virtual Instruments) Authentication
   slug: virtual-instruments-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Virtual Instruments Domain Security
+  name: Virtana (Virtual Instruments) Domain Security
   slug: virtual-instruments-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: trust-center
-  name: Virtual Instruments Trust Center
+  name: Virtana (Virtual Instruments) Trust Center
   slug: virtual-instruments-trust-center
   summary_line: SOC 2 Type II, TX-RAMP Level 2, CSA STAR Registry
 slug: virtual-instruments

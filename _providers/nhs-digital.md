@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
-  name: Nhs Digital Agentic Access
+  name: NHS Digital Agentic Access
   operation_count: 52
   slug: nhs-digital-agentic-access
   summary_line: 52 operations · 25 acting
@@ -113,6 +117,7 @@ apis:
   slug: nhs-digital-message-api
 - baseURL: https://api.service.nhs.uk/personal-demographics
   baseurl_source: declared
+  conformant_ops: 0
   description: The Metadata API from NHS Digital — 2 operation(s) for metadata.
   name: NHS Digital Metadata API
   slug: nhs-digital-metadata-api
@@ -163,6 +168,14 @@ collections:
   name: and Referral Booking STU3 API
   slug: open-nhs-digital-stu3-api
 common:
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.nhs.uk/nhs-app/help/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.nhs.uk/nhs-services/vaccine-record/privacy-policy/
 - group: commercial
   href: https://artifacts.apis.io/nhs-digital/finops/finops.yml
   title: ''
@@ -249,6 +262,21 @@ common:
   title: ''
   type: api-platform
   url: https://digital.nhs.uk/services/api-platform
+- group: commercial
+  href: https://artifacts.apis.io/nhs-digital/terms/nhs-digital-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nhs-digital-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nhs-digital/eligibility/nhs-digital-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nhs-digital-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nhs-digital/data-license/nhs-digital-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nhs-digital-data-license.yml
 description: NHS England Digital is the national provider of digital health technology for the NHS in England. It delivers a comprehensive suite of REST and FHIR APIs covering patient demographic services, personal demographics, electronic prescriptions, summary care records, referrals and bookings, GP Connect, vaccination records, and national clinical data services. APIs are hosted on the NHS API platform at api.service.nhs.uk with sandbox and production environments, supporting OAuth 2.0 / private-key JWT, NHS CIS2 Care Identity, NHS login, and API-key authentication patterns.
 finops:
 - has_sources: false
@@ -269,18 +297,18 @@ modified: '2026-06-13'
 name: NHS Digital
 nav: Providers
 network: true
-overview: 'NHS Digital publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Booking API, Communication API, Message API, and 20 more. Tagged areas include NHS, Health, FHIR, United Kingdom, and Patient Demographics.
+overview: 'NHS Digital publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Booking API, Communication API, Message API, and 20 more. Tagged areas include NHS, Health, FHIR, United Kingdom, and Patient Demographics.
 
 
   The NHS Digital catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NHS Digital''s developer surface includes authentication, getting-started guide, sandbox, GitHub presence, and 16 more developer resources.'
+  NHS Digital''s developer surface includes support, authentication, getting-started guide, sandbox, GitHub presence, and 20 more developer resources.'
 plans:
 - name: Plans
   plan_count: 3
   slug: plans
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -299,10 +327,27 @@ rules:
     warn: 1
   slug: nhs-digital-rules
 score:
-  band: thin
-  composite: 37.1
+  band: developing
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 12.1
+      score: 24.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.52
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
@@ -310,12 +355,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 53.3
-    developer_ergonomics: 42.9
-    discoverability: 78.6
-    operational_transparency: 10.5
+    contract_quality: 58.0
+    developer_ergonomics: 47.6
+    discoverability: 71.4
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -324,7 +369,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 37.1
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
     contracts:
@@ -337,9 +382,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -347,15 +392,15 @@ score:
 screenshot: https://apis.io/screenshots/nhs-digital/nhs-digital-2026-08-07T185239.png
 security:
 - kind: authentication
-  name: Nhs Digital Authentication
+  name: NHS Digital Authentication
   slug: nhs-digital-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Nhs Digital Domain Security
+  name: NHS Digital Domain Security
   slug: nhs-digital-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Nhs Digital Vulnerability Disclosure
+  name: NHS Digital Vulnerability Disclosure
   slug: nhs-digital-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: nhs-digital

@@ -39,7 +39,7 @@ overview: 'Instructions.md is profiled on the [APIs.io](https://apis.io/) networ
 
 
   Instructions.md''s developer surface includes documentation and 1 more developer resources.'
-random_paper: 3
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 4

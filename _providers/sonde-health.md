@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Sonde Platform Service API lets partners run Sonde Vocal Biomarker Health Checks from their own mobile, web and embedded applications. Services cover user registration (UserService), signed-URL au
@@ -207,6 +211,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/sonde-health-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/sonde-health/terms/sonde-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sonde-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sonde-health/privacy/sonde-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sonde-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sonde-health/eligibility/sonde-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sonde-health-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sonde-health/data-license/sonde-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sonde-health-data-license.yml
 created: '2026-08-28'
 description: 'Sonde Health is a Boston-based digital health company that turns short voice samples into vocal biomarkers — objective, AI-derived measures of respiratory, mental and cognitive fitness. Founded out of PureTech Health, Sonde has banked over 1,000,000 voice samples from more than 80,000 subjects to train its Health Check models. Partners integrate through the Sonde Platform Service API (a HIPAA-aligned REST API on api.sondeservices.com secured with OAuth 2.0 client-credentials and fine-grained sonde-platform/* scopes), through on-device Passive, Cued and Edge SDKs for Android and iOS, and through OEM integrations such as Qualcomm''s Snapdragon Sound platform. The cloud flow is upload-and-score: register a subject, request a signed storage URL, upload a WAV sample, then create an inference job and poll for Respiratory Symptoms Risk, Mental Fitness voice-feature scores, M3/PHQ-2 questionnaire scores, or an English transcription.'
 finops:
@@ -223,18 +247,18 @@ modified: '2026-09-16'
 name: Sonde Health
 nav: Providers
 network: true
-overview: 'Sonde Health publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Platform API, and 1 more. Tagged areas include Company, Health, Healthcare, Digital Health, and Vocal Biomarkers.
+overview: 'Sonde Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Authentication API, Platform API, and 1 more. Tagged areas include Company, Health, Healthcare, Digital Health, and Vocal Biomarkers.
 
 
   The Sonde Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sonde Health''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, developer portal, authentication, and 25 more developer resources.'
+  Sonde Health''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, developer portal, authentication, and 29 more developer resources.'
 plans:
 - name: Sonde Health Plans Pricing
   plan_count: 0
   slug: sonde-health-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Sonde Health Rate Limits
@@ -259,9 +283,26 @@ scopes:
   summary_line: 17 scopes · clientCredentials
 score:
   band: developing
-  composite: 48.5
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.38
+      facet: regulatory
+      mean: 12.1
+      score: 34.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.64
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -269,12 +310,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 13.6
-    contract_quality: 41.6
+    contract_quality: 45.3
     developer_ergonomics: 73.2
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -282,7 +323,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 48.5
+  previous_composite: 49.6
   provenance:
     conformance: first-party
     contracts:
@@ -297,9 +338,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 39.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

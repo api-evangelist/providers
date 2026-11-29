@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
-  human_in_the_loop: 0
+- acting_count: 509
+  human_in_the_loop: 13
   name: Employment Hero Agentic Access
-  operation_count: 24
+  operation_count: 1054
   slug: employment-hero-agentic-access
-  summary_line: 24 operations · 9 acting
+  summary_line: 1054 operations · 509 acting · 13 human-in-the-loop
 api_count: 6
 apis:
 - description: Versioned REST API (v1) for accessing Employment Hero HR, payroll, and employee data including organisations, employees, teams, leave, pay runs, and onboarding. Apps register through the Developer Por
@@ -445,7 +449,7 @@ apis:
   description: Chart of Accounts
   name: Employment Hero Chart Of Accounts API
   slug: employment-hero-chart-of-accounts-api
-artifact_total: 102
+artifact_total: 103
 collections:
 - collection_type: open
   name: Employment Hero REST Bank Accounts API
@@ -680,21 +684,59 @@ common:
   title: ''
   type: PartnerGuides
   url: https://developer.employmenthero.com/partner-guides
+- group: commercial
+  href: https://artifacts.apis.io/employment-hero/terms/employment-hero-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/employment-hero-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/employment-hero/privacy/employment-hero-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/employment-hero-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/employment-hero/compliance/employment-hero-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/employment-hero-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/employment-hero/eligibility/employment-hero-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/employment-hero-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/employment-hero/ai-preferences/employment-hero-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/employment-hero-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/employment-hero/data-license/employment-hero-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/employment-hero-data-license.yml
 created: '2026-05-11'
 description: Employment Hero is an AI-powered Employment Operating System for Australian and international businesses combining HR, payroll, recruitment, onboarding, learning, and employee benefits into a single platform. The product covers policy management, automated workflows, AI-assisted hiring, an employee mobile app, and the HeroForce managed employment service. The Employment Hero API is a versioned REST API authenticated via OAuth 2.0 with short- lived (15-minute) access tokens and refresh tokens.
+finops:
+- has_sources: true
+  method: derived
+  name: Employment Hero Finops
+  primary_unit: seat
+  service_category: ''
+  slug: employment-hero-finops
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/employment-hero.png
 layout: provider
 modified: '2026-10-20'
 name: Employment Hero
 nav: Providers
 network: true
-overview: 'Employment Hero publishes 79 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bank Accounts API, Certifications API, Cost Centres API, and 76 more. Tagged areas include Human Resources, HRIS, Payroll, Recruiting, and Employee Benefits.
+overview: 'Employment Hero publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 79 APIs, including Bank Accounts API, Certifications API, Cost Centres API, and 76 more. Tagged areas include Human Resources, HRIS, Payroll, Recruiting, and Employee Benefits.
 
 
   The Employment Hero catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Employment Hero''s developer surface includes sandbox, getting-started guide, authentication, documentation, API reference, pricing, engineering blog, and 37 more developer resources.'
+  Employment Hero''s developer surface includes sandbox, getting-started guide, authentication, documentation, API reference, pricing, engineering blog, and 43 more developer resources.'
 plans:
 - name: Employment Hero Plans Pricing
   plan_count: 5
@@ -723,23 +765,40 @@ scopes:
   slug: employment-hero-scopes
   summary_line: 2 scopes
 score:
-  band: strong
-  composite: 59.4
+  band: exemplar
+  composite: 72.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.95
+      facet: regulatory
+      mean: 18.8
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 63.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.39
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 64.5
+    artifact_dirs: 43
+    catalog_earned: 67.5
     catalog_earned_first_party: 20.0
-    catalog_gap: 50.5
+    catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 1.3
   facets:
-    access_clarity: 57.9
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 41.7
-    developer_ergonomics: 56.5
-    discoverability: 80.4
-    operational_transparency: 44.7
+    contract_quality: 43.5
+    developer_ergonomics: 66.1
+    discoverability: 92.9
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -747,7 +806,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 69.4
+  previous_composite: 71.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -763,10 +822,10 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

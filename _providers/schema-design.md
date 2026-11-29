@@ -4,6 +4,6 @@ layout: provider
 name: schema-design
 nav: Providers
 network: true
-random_paper: 8
+random_paper: 4
 slug: schema-design
 ---

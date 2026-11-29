@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 108
   human_in_the_loop: 0
-  name: Freewheel Media Agentic Access
+  name: FreeWheel Media Agentic Access
   operation_count: 171
   slug: freewheel-media-agentic-access
   summary_line: 171 operations · 108 acting
@@ -81,8 +85,8 @@ apis:
   description: The Alert API from FreeWheel Media — 1 operation(s) for alert.
   name: FreeWheel Media Alert API
   slug: freewheel-media-alert-api
-- baseURL: https://buzz-key.api.beeswax.com/rest/
-  baseurl_source: declared
+- baseURL: https://api.freewheel.tv/demand
+  baseurl_source: contract
   description: The Audiences API from FreeWheel Media — 2 operation(s) for audiences.
   name: FreeWheel Media Audiences API
   slug: freewheel-media-audiences-api
@@ -171,8 +175,8 @@ apis:
   description: The Custom List Item API from FreeWheel Media — 1 operation(s) for custom list item.
   name: FreeWheel Media Custom List Item API
   slug: freewheel-media-custom-list-item-api
-- baseURL: https://buzz-key.api.beeswax.com/rest/
-  baseurl_source: declared
+- baseURL: https://api.freewheel.tv/demand/v1
+  baseurl_source: contract
   description: The Deal Sync API API from FreeWheel Media — 2 operation(s) for deal sync api.
   name: FreeWheel Media Deal Sync API
   slug: freewheel-media-deal-sync-api-api
@@ -181,8 +185,8 @@ apis:
   description: The Delivery Modifier API from FreeWheel Media — 1 operation(s) for delivery modifier.
   name: FreeWheel Media Delivery Modifier API
   slug: freewheel-media-delivery-modifier-api
-- baseURL: https://buzz-key.api.beeswax.com/rest/
-  baseurl_source: declared
+- baseURL: https://api.freewheel.tv/demand/v1
+  baseurl_source: contract
   description: The Demand Creative Management API V1 API from FreeWheel Media — 5 operation(s) for demand creative management api v1.
   name: FreeWheel Media Demand Creative Management API V1 API
   slug: freewheel-media-demand-creative-management-api-v1-api
@@ -236,8 +240,8 @@ apis:
   description: The Native Offer API from FreeWheel Media — 1 operation(s) for native offer.
   name: FreeWheel Media Native Offer API
   slug: freewheel-media-native-offer-api
-- baseURL: https://buzz-key.api.beeswax.com/rest/
-  baseurl_source: declared
+- baseURL: https://api.freewheel.tv/demand
+  baseurl_source: contract
   description: The Providers API from FreeWheel Media — 1 operation(s) for providers.
   name: FreeWheel Media Providers API
   slug: freewheel-media-providers-api
@@ -321,13 +325,13 @@ apis:
   description: The Segment Upload API from FreeWheel Media — 1 operation(s) for segment upload.
   name: FreeWheel Media Segment Upload API
   slug: freewheel-media-segment-upload-api
-- baseURL: https://buzz-key.api.beeswax.com/rest/
-  baseurl_source: declared
+- baseURL: https://api.freewheel.tv/demand
+  baseurl_source: contract
   description: The Segments API from FreeWheel Media — 2 operation(s) for segments.
   name: FreeWheel Media Segments API
   slug: freewheel-media-segments-api
-- baseURL: https://buzz-key.api.beeswax.com/rest/
-  baseurl_source: declared
+- baseURL: https://api.freewheel.tv/demand
+  baseurl_source: contract
   description: The Services API from FreeWheel Media — 1 operation(s) for services.
   name: FreeWheel Media Services API
   slug: freewheel-media-services-api
@@ -554,12 +558,32 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/freewheel-media/terms/freewheel-media-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/freewheel-media-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/freewheel-media/privacy/freewheel-media-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/freewheel-media-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/freewheel-media/eligibility/freewheel-media-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/freewheel-media-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/freewheel-media/ai-preferences/freewheel-media-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/freewheel-media-ai-preferences.yml
 created: '2026-07-17'
 description: FreeWheel, a Comcast company, is an advertising technology platform for the streaming and premium video television marketplace. It gives advertisers, agencies, and media buyers direct connections to premium streaming TV inventory while helping publishers and programmers monetize their video content across linear and digital channels. Its product suites include the Advertiser Suite (media buying, planning, and campaign management via Strata), the Publisher Suite (ad decisioning, forecasting, and yield optimization for sellers), and a Marketplace connecting supply and demand. FreeWheel's platform emphasizes AI-driven optimization, real-time insights, identity, and cross-screen measurement for the converged TV ecosystem. Programmatic and operational access is delivered to partners through gated Publisher (MRM) and Marketer (SFX/Strata) platforms rather than a public self-service developer portal.
 finops:
 - has_sources: true
   method: derived
-  name: Freewheel Media Finops
+  name: FreeWheel Media Finops
   primary_unit: ''
   service_category: ''
   slug: freewheel-media-finops
@@ -570,21 +594,21 @@ modified: '2026-08-12'
 name: FreeWheel Media
 nav: Providers
 network: true
-overview: 'FreeWheel Media publishes 66 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Alert API, Account API, Account Setting API, and 63 more. Tagged areas include Company, Advertising, AdTech, Streaming TV, and Video Advertising.
+overview: 'FreeWheel Media publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 66 APIs, including Account Alert API, Account API, Account Setting API, and 63 more. Tagged areas include Company, Advertising, AdTech, Streaming TV, and Video Advertising.
 
 
   The FreeWheel Media catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FreeWheel Media''s developer surface includes authentication, developer portal, support, engineering blog, documentation, API reference, getting-started guide, and 28 more developer resources.'
+  FreeWheel Media''s developer surface includes authentication, developer portal, support, engineering blog, documentation, API reference, getting-started guide, and 32 more developer resources.'
 plans:
-- name: Freewheel Media Plans Pricing
+- name: FreeWheel Media Plans Pricing
   plan_count: 0
   slug: freewheel-media-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: Freewheel Media Rate Limits
+  name: FreeWheel Media Rate Limits
   slug: freewheel-media-rate-limits
 rules:
 - authorship: generated
@@ -601,23 +625,46 @@ rules:
   slug: freewheel-media-rules
 score:
   band: developing
-  composite: 45.7
+  composite: 49.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 48.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.36
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 48.5
+    contract_quality: 52.8
     developer_ergonomics: 55.4
-    discoverability: 78.6
-    operational_transparency: 39.5
-  previous_composite: 43.6
+    discoverability: 89.3
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -633,9 +680,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -643,11 +690,11 @@ score:
 screenshot: https://apis.io/screenshots/freewheel-media/freewheel-media-2026-07-25T215145.png
 security:
 - kind: authentication
-  name: Freewheel Media Authentication
+  name: FreeWheel Media Authentication
   slug: freewheel-media-authentication
   summary_line: oauth2/http/apiKey · 4 schemes
 - kind: domain-security
-  name: Freewheel Media Domain Security
+  name: FreeWheel Media Domain Security
   slug: freewheel-media-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Brightai Agentic Access
+  name: BrightAI Agentic Access
   operation_count: 6
   slug: brightai-agentic-access
   summary_line: 6 operations
@@ -134,6 +138,16 @@ common:
   title: ''
   type: SignUp
   url: https://bright.ai/get-started/
+- group: other
+  href: https://artifacts.apis.io/brightai/privacy/brightai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brightai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brightai/compliance/brightai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/brightai-compliance.yml
 created: '2026-08-08'
 description: BrightAI builds Physical AI for essential services — continuous, AI-driven awareness of the real-time state of physical infrastructure for operators of water, power, energy, transportation and industrial systems. Founded in 2019 by SmartThings founder Alex Hawkinson, the company ships a four-layer Stateful platform (Data Acquisition, AI Hub, Stateful OS, Foundation Models) combining peel-and-stick sensors (Stateful Sticker), autonomous drone and quadruped inspection, a voice-interactive field Stateful Wearable, and infrastructure foundation models trained on operational outcomes across millions of industrial assets. BrightAI publishes no conventional developer portal or OpenAPI, but it does operate a public, no-authentication Model Context Protocol server at public.stateful.world/mcp exposing six read-only tools over its Global Observability Database, alongside an llms.txt index, agent-addressed markdown briefs, and two unauthenticated public JSON endpoints.
 image: https://cdn.prod.website-files.com/6a4ea9e79536d28883c64986/6a4ea9e79536d28883c64b40_bright-ai-favicon-256x256.jpg
@@ -149,13 +163,24 @@ network: true
 overview: 'BrightAI is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Physical AI, Industrial IoT, Infrastructure Monitoring, and Predictive Maintenance.
 
 
-  BrightAI''s developer surface includes documentation, authentication, support, signup flow, and 13 more developer resources.'
-random_paper: 2
+  BrightAI''s developer surface includes documentation, authentication, support, signup flow, and 15 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 24.4
+  composite: 23.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.48
+      facet: regulatory
+      mean: 13.2
+      score: 16.4
+      weight: 0.15
+    base: 23.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.84
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -163,13 +188,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.0
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 24.4
+  previous_composite: 23.8
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -180,9 +205,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -191,15 +216,15 @@ score:
 screenshot: https://apis.io/screenshots/brightai/brightai-2026-09-02T144947.png
 security:
 - kind: authentication
-  name: Brightai Authentication
+  name: BrightAI Authentication
   slug: brightai-authentication
   summary_line: none · 1 scheme
 - kind: domain-security
-  name: Brightai Domain Security
+  name: BrightAI Domain Security
   slug: brightai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Brightai Trust Center
+  name: BrightAI Trust Center
   slug: brightai-trust-center
   summary_line: SOC 2
 skill_count: 3

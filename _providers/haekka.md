@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,21 +41,23 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 196
   human_in_the_loop: 0
   name: Haekka Agentic Access
-  operation_count: 8
+  operation_count: 346
   slug: haekka-agentic-access
-  summary_line: 8 operations · 2 acting
+  summary_line: 346 operations · 196 acting
 api_count: 1
 apis:
 - baseURL: https://app.haekka.com/api/public
   baseurl_source: declared
+  conformant_ops: 1
   description: Company employees enrolled in Haekka.
   name: Haekka Employees API
   slug: haekka-employees-api
@@ -113,6 +118,7 @@ apis:
   slug: haekka-get-trainings-api
 - baseURL: https://app.haekka.com/api/public
   baseurl_source: declared
+  conformant_ops: 0
   description: The google_login API from Haekka — 1 operation(s) for google_login.
   name: Haekka Google Login API
   slug: haekka-google-login-api
@@ -143,6 +149,7 @@ apis:
   slug: haekka-notifications-api
 - baseURL: https://app.haekka.com/api/public
   baseurl_source: declared
+  conformant_ops: 0
   description: The Payment API from Haekka — 13 operation(s) for payment.
   name: Haekka Payment API
   slug: haekka-payment-api
@@ -153,6 +160,7 @@ apis:
   slug: haekka-phishing-api
 - baseURL: https://app.haekka.com/api/public
   baseurl_source: declared
+  conformant_ops: 0
   description: The Public API from Haekka — 12 operation(s) for public.
   name: Haekka Public API
   slug: haekka-public-api
@@ -331,16 +339,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: design
-  href: https://artifacts.apis.io/haekka/arazzo/haekka-assign-training.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/haekka-assign-training.yml
-- group: design
-  href: https://artifacts.apis.io/haekka/arazzo/haekka-sync-completion.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/haekka-sync-completion.yml
 - group: auth
   href: https://artifacts.apis.io/haekka/authentication/haekka-authentication.yml
   title: ''
@@ -366,6 +364,26 @@ common:
   title: ''
   type: TrustCenter
   url: security/haekka-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/haekka/terms/haekka-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/haekka-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/haekka/privacy/haekka-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/haekka-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/haekka/eligibility/haekka-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/haekka-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/haekka/ai-preferences/haekka-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/haekka-ai-preferences.yml
 created: '2026-07-17'
 description: Haekka is a Slack-native microlearning and security-awareness training platform that delivers short, timely training inside Slack to improve knowledge, compliance, and team performance. Core products include Training, Streams (auto-drip microlearning), Workflows (event-triggered training assignment), Pulse Engagements (surveys, quizzes, announcements), and a Phishing simulator with a Gmail Chrome extension. Haekka's catalog maps to SOC 2, HIPAA, GDPR, and PCI training requirements and integrates with Slack, Google Workspace, and HRIS/LMS/IAM systems. Its Public REST API exposes employees, trainings, and employee-training completion records plus training assignment, secured with a bearer API key generated in account settings.
 finops:
@@ -382,18 +400,18 @@ modified: '2026-07-19'
 name: Haekka
 nav: Providers
 network: true
-overview: 'Haekka publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Employees API, Analytics API, Answers API, and 27 more. Tagged areas include Company, Security Awareness Training, Compliance Training, Microlearning, and Slack.
+overview: 'Haekka publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Employees API, Analytics API, Answers API, and 27 more. Tagged areas include Company, Security Awareness Training, Compliance Training, Microlearning, and Slack.
 
 
   The Haekka catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Haekka''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 25 more developer resources.'
+  Haekka''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 27 more developer resources.'
 plans:
 - name: Haekka Plans Pricing
   plan_count: 8
   slug: haekka-plans-pricing
-random_paper: 13
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -409,23 +427,40 @@ rules:
   slug: haekka-rules
 score:
   band: strong
-  composite: 57.4
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.5
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 43.6
+    contract_quality: 47.5
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 56.4
+    operational_transparency: 42.9
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -442,8 +477,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

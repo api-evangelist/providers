@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -111,6 +115,31 @@ common:
   title: ''
   type: WellKnown
   url: well-known/hamsa-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/hamsa/terms/hamsa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hamsa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hamsa/privacy/hamsa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hamsa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hamsa/eligibility/hamsa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hamsa-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hamsa/ai-preferences/hamsa-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hamsa-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hamsa/data-license/hamsa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hamsa-data-license.yml
 created: '2026-07-17'
 description: Hamsa (formerly HamsaPay) is a San Francisco-based financial infrastructure company "powering the Finternet." It builds the Hamsa Unified Confidential Ledger (UCL), a privacy-enabled, EVM-compatible, permissioned Layer-2 blockchain for banks and financial institutions, plus the Hamsa Privacy module that uses zero-knowledge-proof (ZKP) rollups on Hyperledger Besu to run confidential Delivery-versus-Payment (DvP) and Payment-versus-Payment (PvP) settlement, tokenized deposits, stablecoins, and CBDCs. The developer platform exposes an EVM-standard JSON-RPC API (eth_* methods) and DvP escrow smart contracts, authenticated with Ethereum message signatures and role-based access control. Hamsa has tokenized over $3.2B for Tier-1/Tier-2 banks (including Banco Safra's Safra Dolar stablecoin) and participates in the Brazilian Drex CBDC pilot.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hamsa.png
@@ -122,21 +151,32 @@ network: true
 overview: 'Hamsa is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Blockchain, Payments, and Tokenization.
 
 
-  Hamsa''s developer surface includes documentation, API reference, engineering blog, authentication, and 12 more developer resources.'
-random_paper: 18
+  Hamsa''s developer surface includes documentation, API reference, engineering blog, authentication, and 17 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 20.8
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    base: 23.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.01
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
@@ -149,7 +189,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.1
+  previous_composite: 23.0
   provenance:
     conformance: first-party
   regulatory:
@@ -157,9 +197,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

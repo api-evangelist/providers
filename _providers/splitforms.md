@@ -12,39 +12,44 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-06'
+  score: 49.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Splitforms Agentic Access
-  operation_count: 1
+  name: Split Forms Agentic Access
+  operation_count: 2
   slug: splitforms-agentic-access
-  summary_line: 1 operation · 1 acting
+  summary_line: 2 operations · 1 acting
 api_count: 1
 apis:
 - description: One HTTPS endpoint that receives HTML, fetch and server‑side form submissions. Provides /api/submit with access_key, rate limits, plans and webhook support.
@@ -182,6 +187,31 @@ common:
   title: ''
   type: Website
   url: https://splitforms.com
+- group: commercial
+  href: https://artifacts.apis.io/splitforms/terms/splitforms-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/splitforms-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/splitforms/privacy/splitforms-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/splitforms-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/splitforms/compliance/splitforms-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/splitforms-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/splitforms/eligibility/splitforms-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/splitforms-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/splitforms/data-license/splitforms-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/splitforms-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -198,7 +228,7 @@ description: Split Forms provides a hosted form backend service that lets develo
 finops:
 - has_sources: true
   method: derived
-  name: Splitforms Finops
+  name: Split Forms Finops
   primary_unit: ''
   service_category: ''
   slug: splitforms-finops
@@ -219,15 +249,15 @@ overview: 'Split Forms publishes 1 API contract indexed on the [APIs.io](https:/
   The Split Forms catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Split Forms'' developer surface includes changelog, API reference, documentation, pricing, engineering blog, signup flow, and 23 more developer resources.'
+  Split Forms'' developer surface includes changelog, API reference, documentation, pricing, engineering blog, signup flow, and 28 more developer resources.'
 plans:
-- name: Splitforms Plans Pricing
+- name: Split Forms Plans Pricing
   plan_count: 3
   slug: splitforms-plans-pricing
-- name: Splitforms Price Estimates
+- name: Split Forms Price Estimates
   plan_count: 0
   slug: splitforms-price-estimates
-random_paper: 3
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -242,24 +272,41 @@ rules:
     warn: 1
   slug: splitforms-rules
 score:
-  band: developing
-  composite: 42.4
+  band: strong
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.67
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 29
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 91.5
     contract_governance: 35.6
-    contract_quality: 44.7
-    developer_ergonomics: 9.5
+    contract_quality: 46.5
+    developer_ergonomics: 19.0
     discoverability: 75.0
-    operational_transparency: 30.3
-  previous_composite: 44.7
+    operational_transparency: 59.5
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -275,9 +322,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -285,17 +332,17 @@ score:
 screenshot: https://apis.io/screenshots/splitforms/splitforms-2026-11-03T143643.png
 security:
 - kind: domain-security
-  name: Splitforms Domain Security
+  name: Split Forms Domain Security
   slug: splitforms-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Splitforms Vulnerability Disclosure
+  name: Split Forms Vulnerability Disclosure
   slug: splitforms-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Splitforms Trust Center
+  name: Split Forms Trust Center
   slug: splitforms-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
+  summary_line: SOC 2, PCI DSS, HIPAA, GDPR
 slug: splitforms
 tags:
 - Company

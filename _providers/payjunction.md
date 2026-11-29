@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: PayJunction offers a payment processing API suite covering transactions, recurring billing, ACH, and card‑on‑file capabilities. Documentation and a sandbox are provided via the developer portal.
@@ -154,6 +158,11 @@ common:
   title: ''
   type: StatusPage
   url: https://status.payjunction.com/
+- group: other
+  href: https://artifacts.apis.io/payjunction/compliance/payjunction-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/payjunction-compliance.yml
 created: '2026-10-27'
 description: PayJunction provides payment processing solutions for businesses, offering a suite of APIs for transactions, recurring billing, ACH, and card‑on‑file capabilities. Their platform includes a developer portal with API documentation, sandbox environments, and integration guides for various industries such as veterinary, dental, and automotive.
 json_schemas:
@@ -191,12 +200,12 @@ overview: 'PayJunction is listed with 1 API on the [APIs.io](https://apis.io/) n
   The PayJunction catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PayJunction''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 18 more developer resources.'
+  PayJunction''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 19 more developer resources.'
 plans:
-- name: Payjunction Plans Pricing
+- name: PayJunction Plans Pricing
   plan_count: 3
   slug: payjunction-plans-pricing
-random_paper: 4
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -212,23 +221,34 @@ rules:
   slug: payjunction-rules
 score:
   band: thin
-  composite: 28.9
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    base: 37.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.09
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 53.8
     catalog_earned_first_party: 12.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 40.8
+    access_clarity: 44.7
     contract_governance: 35.6
-    contract_quality: 16.3
-    developer_ergonomics: 29.8
-    discoverability: 44.6
-    operational_transparency: 21.1
-  previous_composite: 37.6
+    contract_quality: 19.4
+    developer_ergonomics: 52.4
+    discoverability: 55.4
+    operational_transparency: 28.6
+  previous_composite: 38.1
   provenance:
     conformance: first-party
     contracts:
@@ -242,17 +262,18 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 19.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/payjunction/payjunction-2026-11-03T141017.png
 security:
 - kind: domain-security
-  name: Payjunction Domain Security
+  name: PayJunction Domain Security
   slug: payjunction-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: payjunction

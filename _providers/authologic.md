@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.4
-  scored_at: '2026-11-06'
+  score: 49.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -288,6 +292,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://authologic.com/terms-of-use/
+- group: operate
+  href: https://artifacts.apis.io/authologic/deprecation/authologic-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/authologic-deprecation-policy.yml
 created: '2025-05-02'
 description: Authologic is an identity verification platform providing businesses with a single API to aggregate multiple ID verification methods including government-issued digital IDs, Bank IDs, document OCR, liveness checks, and AML screening. It supports seamless KYC/KYB workflow integration for businesses across multiple countries.
 features:
@@ -321,18 +330,18 @@ modified: '2026-09-14'
 name: Authologic
 nav: Providers
 network: true
-overview: 'Authologic publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advanced API, Affordability assessment API, AML API, and 8 more. Tagged areas include AML, Digital Identity, eID, Identity Verification, and KYB.
+overview: 'Authologic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Advanced API, Affordability assessment API, AML API, and 8 more. Tagged areas include AML, Digital Identity, eID, Identity Verification, and KYB.
 
 
   The Authologic catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Authologic''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, signup flow, authentication, sandbox, and 32 more developer resources.'
+  Authologic''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, signup flow, authentication, sandbox, and 33 more developer resources.'
 plans:
 - name: Authologic Plans Pricing
   plan_count: 0
   slug: authologic-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Authologic Rate Limits
@@ -356,24 +365,41 @@ scopes:
   slug: authologic-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 54.7
+  band: developing
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.13
+      facet: regulatory
+      mean: 17.9
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.36
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 68.9
+    contract_quality: 70.9
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 53.2
+    operational_transparency: 19.0
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -389,9 +415,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 37.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

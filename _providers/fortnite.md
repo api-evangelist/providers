@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fortnite Agentic Access
+  name: Fortnite Tracker Agentic Access
   operation_count: 7
   slug: fortnite-agentic-access
   summary_line: 7 operations
@@ -159,39 +163,39 @@ created: '2026-05-28'
 description: Fortnite Tracker, by Tracker Network, exposes a small REST API surface (api.fortnitetracker.com/v1) covering player profile lifetime stats, regional leaderboards, competitive power rankings, the rotating in-game store, and the weekly challenges feed for Fortnite. Authentication is a single TRN-Api-Key header obtained from the Fortnite Tracker site. The service has reached a silent end-of-life in recent years (some endpoints are intermittently unavailable) but remains the canonical community profile of how Tracker Network packages Epic Games' Fortnite telemetry as a developer API.
 examples:
 - key_count: 8
-  name: Fortnite Tracker Challenge Example
+  name: Fortnite Tracker Tracker Challenge Example
   slug: fortnite-tracker-challenge-example
 - key_count: 6
-  name: Fortnite Tracker Leaderboard Entry Example
+  name: Fortnite Tracker Tracker Leaderboard Entry Example
   slug: fortnite-tracker-leaderboard-entry-example
 - key_count: 14
-  name: Fortnite Tracker Match Summary Example
+  name: Fortnite Tracker Tracker Match Summary Example
   slug: fortnite-tracker-match-summary-example
 - key_count: 8
-  name: Fortnite Tracker Player Profile Example
+  name: Fortnite Tracker Tracker Player Profile Example
   slug: fortnite-tracker-player-profile-example
 - key_count: 9
-  name: Fortnite Tracker Power Ranking Detail Example
+  name: Fortnite Tracker Tracker Power Ranking Detail Example
   slug: fortnite-tracker-power-ranking-detail-example
 - key_count: 8
-  name: Fortnite Tracker Power Ranking Entry Example
+  name: Fortnite Tracker Tracker Power Ranking Entry Example
   slug: fortnite-tracker-power-ranking-entry-example
 - key_count: 11
-  name: Fortnite Tracker Stat Block Example
+  name: Fortnite Tracker Tracker Stat Block Example
   slug: fortnite-tracker-stat-block-example
 - key_count: 2
-  name: Fortnite Tracker Stat Line Example
+  name: Fortnite Tracker Tracker Stat Line Example
   slug: fortnite-tracker-stat-line-example
 - key_count: 8
-  name: Fortnite Tracker Stat Value Example
+  name: Fortnite Tracker Tracker Stat Value Example
   slug: fortnite-tracker-stat-value-example
 - key_count: 6
-  name: Fortnite Tracker Store Item Example
+  name: Fortnite Tracker Tracker Store Item Example
   slug: fortnite-tracker-store-item-example
 finops:
 - has_sources: true
   method: generated
-  name: Fortnite Finops
+  name: Fortnite Tracker Finops
   primary_unit: ''
   service_category: Games And Comics
   slug: fortnite-finops
@@ -229,34 +233,34 @@ json_schemas:
   property_count: 6
   slug: fortnite-tracker-store-item
 json_structures:
-- name: Fortnite Tracker Challenge Structure
+- name: Fortnite Tracker Tracker Challenge Structure
   property_count: 8
   slug: fortnite-tracker-challenge-structure
-- name: Fortnite Tracker Leaderboard Entry Structure
+- name: Fortnite Tracker Tracker Leaderboard Entry Structure
   property_count: 6
   slug: fortnite-tracker-leaderboard-entry-structure
-- name: Fortnite Tracker Match Summary Structure
+- name: Fortnite Tracker Tracker Match Summary Structure
   property_count: 14
   slug: fortnite-tracker-match-summary-structure
-- name: Fortnite Tracker Player Profile Structure
+- name: Fortnite Tracker Tracker Player Profile Structure
   property_count: 8
   slug: fortnite-tracker-player-profile-structure
-- name: Fortnite Tracker Power Ranking Detail Structure
+- name: Fortnite Tracker Tracker Power Ranking Detail Structure
   property_count: 0
   slug: fortnite-tracker-power-ranking-detail-structure
-- name: Fortnite Tracker Power Ranking Entry Structure
+- name: Fortnite Tracker Tracker Power Ranking Entry Structure
   property_count: 8
   slug: fortnite-tracker-power-ranking-entry-structure
-- name: Fortnite Tracker Stat Block Structure
+- name: Fortnite Tracker Tracker Stat Block Structure
   property_count: 11
   slug: fortnite-tracker-stat-block-structure
-- name: Fortnite Tracker Stat Line Structure
+- name: Fortnite Tracker Tracker Stat Line Structure
   property_count: 2
   slug: fortnite-tracker-stat-line-structure
-- name: Fortnite Tracker Stat Value Structure
+- name: Fortnite Tracker Tracker Stat Value Structure
   property_count: 8
   slug: fortnite-tracker-stat-value-structure
-- name: Fortnite Tracker Store Item Structure
+- name: Fortnite Tracker Tracker Store Item Structure
   property_count: 6
   slug: fortnite-tracker-store-item-structure
 jsonld:
@@ -277,13 +281,13 @@ overview: 'Fortnite Tracker is listed with 5 APIs on the [APIs.io](https://apis.
 
   Fortnite Tracker''s developer surface includes authentication and 12 more developer resources.'
 plans:
-- name: Fortnite Plans Pricing
+- name: Fortnite Tracker Plans Pricing
   plan_count: 2
   slug: fortnite-plans-pricing
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 2
-  name: Fortnite Rate Limits
+  name: Fortnite Tracker Rate Limits
   slug: fortnite-rate-limits
 rules:
 - authorship: generated
@@ -311,7 +315,18 @@ rules:
   slug: fortnite-spectral-rules
 score:
   band: thin
-  composite: 27.7
+  composite: 26.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 27.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.46
   coverage:
     artifact_dirs: 18
     catalog_earned: 64.0
@@ -321,13 +336,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 21.7
+    contract_quality: 25.1
     developer_ergonomics: 31.0
-    discoverability: 78.6
-    operational_transparency: 7.9
-  previous_composite: 27.7
+    discoverability: 71.4
+    operational_transparency: 9.5
+  previous_composite: 26.5
   provenance:
     agentic_access: derived
     contracts:
@@ -340,9 +355,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -351,11 +366,11 @@ score:
 screenshot: https://apis.io/screenshots/fortnite/fortnite-2026-10-11T185633.png
 security:
 - kind: authentication
-  name: Fortnite Authentication
+  name: Fortnite Tracker Authentication
   slug: fortnite-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Fortnite Domain Security
+  name: Fortnite Tracker Domain Security
   slug: fortnite-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: fortnite

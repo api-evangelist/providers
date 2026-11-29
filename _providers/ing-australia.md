@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 42.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ing Australia Agentic Access
+  name: ING Australia Agentic Access
   operation_count: 19
   slug: ing-australia-agentic-access
   summary_line: 19 operations
@@ -214,6 +218,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.ing.com.au/legal.html
+- group: commercial
+  href: https://artifacts.apis.io/ing-australia/terms/ing-australia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ing-australia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ing-australia/privacy/ing-australia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ing-australia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ing-australia/eligibility/ing-australia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ing-australia-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ing-australia/data-license/ing-australia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ing-australia-data-license.yml
 created: '2026-07-20'
 description: ING Australia is the retail banking division of ING Bank (Australia) Limited (ABN 24 000 893 292), a wholly owned subsidiary of the Dutch multinational ING Groep N.V. headquartered in Amsterdam. Launched in 1999 as ING Direct and rebranded to ING in 2017, it is a branchless, digital-first direct bank offering everyday transaction and savings accounts, home loans, superannuation, and insurance to Australian consumers. It is not a customer-owned mutual; it is a foreign-owned Authorised Deposit-taking Institution (ADI) regulated by APRA and ASIC. As an active ADI, ING is an accredited data holder under Australia's Consumer Data Right (CDR / Open Banking) and exposes the mandatory public, unauthenticated Product Reference Data (PRD) API conforming to the Consumer Data Standards (CDS). Authenticated consumer-data sharing follows the CDR ecosystem model (OAuth2 / OIDC FAPI profile via accredited data recipients); ING does not operate a broad, self-serve public developer portal.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ing-australia.png
@@ -222,14 +246,14 @@ modified: '2026-07-21'
 name: ING Australia
 nav: Providers
 network: true
-overview: 'ING Australia publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
+overview: 'ING Australia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
 
 
   The ING Australia catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ING Australia''s developer surface includes authentication, getting-started guide, documentation, API reference, support, and 18 more developer resources.'
-random_paper: 9
+  ING Australia''s developer surface includes authentication, getting-started guide, documentation, API reference, support, and 22 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -244,28 +268,39 @@ rules:
     warn: 2
   slug: ing-australia-rules
 scopes:
-- name: Ing Australia Scopes
+- name: ING Australia Scopes
   scope_count: 10
   slug: ing-australia-scopes
   summary_line: 10 scopes · authorizationCode
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.91
+      facet: regulatory
+      mean: 20.4
+      score: 33.1
+      weight: 0.15
+    base: 45.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.72
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
-    catalog_max: 115.0
+    catalog_gap: 58.5
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 60.9
     contract_governance: 31.8
-    contract_quality: 44.7
+    contract_quality: 48.7
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -274,7 +309,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 38.9
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -290,21 +325,22 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 37.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/ing-australia/ing-australia-2026-07-21T114732.png
 security:
 - kind: authentication
-  name: Ing Australia Authentication
+  name: ING Australia Authentication
   slug: ing-australia-authentication
   summary_line: oauth2/openIdConnect/mutualTLS · 3 schemes
 - kind: domain-security
-  name: Ing Australia Domain Security
+  name: ING Australia Domain Security
   slug: ing-australia-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

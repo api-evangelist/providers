@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Resul (Resulticks) Web API is a JSON REST API served from the https://apis.resu.io base domain, documented publicly at gud.resulticks.com. Its call surface is grouped into six documented categorie
@@ -145,6 +149,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/resulticks-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/resulticks/terms/resulticks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/resulticks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/resulticks/privacy/resulticks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/resulticks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/resulticks/eligibility/resulticks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/resulticks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/resulticks/ai-preferences/resulticks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/resulticks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/resulticks/data-license/resulticks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/resulticks-data-license.yml
 created: '2026-07-17'
 description: Resulticks is an enterprise omnichannel marketing automation and audience engagement platform, operating under the RESUL brand. It pairs a cookie-independent customer data platform with real-time campaign orchestration across email, SMS, WhatsApp, RCS, LINE, web and mobile push, in-app messaging, voice, social and paid channels, plus audience scoring, Audience 360 journey analytics, a form generator and AI-assisted audience building. Resulticks publishes a public documentation portal at gud.resulticks.com carrying a REST API reference — account setup, data ingestion, audience and target-list management, communication creation and scheduling, and response analytics — against the base domain https://apis.resu.io, alongside web, Flutter, React Native, Cordova and iOS SDK guides. It ships no machine-readable API definition (no OpenAPI, AsyncAPI, GraphQL schema or MCP server), no public pricing, and no status or changelog page; the API host itself is not reachable from the public
   internet and is customer-scoped. Resulticks is backed by 500 Global.
@@ -157,21 +186,32 @@ network: true
 overview: 'Resulticks is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, Marketing Automation, Omnichannel, and Customer Engagement.
 
 
-  Resulticks'' developer surface includes support, documentation, API reference, getting-started guide, engineering blog, authentication, and 16 more developer resources.'
+  Resulticks'' developer surface includes support, documentation, API reference, getting-started guide, engineering blog, authentication, and 21 more developer resources.'
 plans:
 - name: Resulticks Plans Pricing
   plan_count: 0
   slug: resulticks-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Resulticks Rate Limits
   slug: resulticks-rate-limits
 score:
   band: emerging
-  composite: 24.4
+  composite: 26.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    base: 26.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.07
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -179,13 +219,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 24.4
+    operational_transparency: 4.8
+  previous_composite: 26.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -194,9 +234,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

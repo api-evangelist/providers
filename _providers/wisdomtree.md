@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Wisdomtree Agentic Access
-  operation_count: 35
+  name: WisdomTree Agentic Access
+  operation_count: 40
   slug: wisdomtree-agentic-access
-  summary_line: 35 operations · 9 acting
+  summary_line: 40 operations · 9 acting
 api_count: 2
 apis:
 - baseURL: https://app.wisdomtreeconnect.com
@@ -60,8 +64,9 @@ apis:
   description: The Dividend Payment Preferences API from WisdomTree — 4 operation(s) for dividend payment preferences.
   name: WisdomTree Dividend Payment Preferences API
   slug: wisdomtree-dividend-payment-preferences-api
-- baseURL: https://app.wisdomtreeconnect.com
-  baseurl_source: declared
+- baseURL: https://dataspanapi.wisdomtree.com
+  baseurl_source: contract
+  conformant_ops: 2
   description: WisdomTree DataSpan fund NAV, aggregates and accrual data.
   name: WisdomTree Fund Data API
   slug: wisdomtree-fund-data-api
@@ -90,7 +95,7 @@ apis:
   description: The Wallets API from WisdomTree — 5 operation(s) for wallets.
   name: WisdomTree Wallets API
   slug: wisdomtree-wallets-api
-artifact_total: 20
+artifact_total: 29
 common:
 - group: agent
   href: https://artifacts.apis.io/wisdomtree/agentic-access/wisdomtree-agentic-access.yml
@@ -183,12 +188,39 @@ json_schemas:
 - name: DividendPaymentPreferenceDetail
   property_count: 9
   slug: wisdomtree-dividend-payment-preference-detail
+- name: GetOpenAccruals
+  property_count: 5
+  slug: wisdomtree-get-open-accruals
 - name: OrderReviewResponse
   property_count: 30
   slug: wisdomtree-order-review-response
 - name: Order
   property_count: 19
   slug: wisdomtree-order
+- name: OrganisationExternalWallet
+  property_count: 4
+  slug: wisdomtree-organisation-external-wallet
+- name: Organisation
+  property_count: 6
+  slug: wisdomtree-organisation
+- name: StatementListItem
+  property_count: 6
+  slug: wisdomtree-statement-list-item
+- name: SuccessResponse
+  property_count: 1
+  slug: wisdomtree-success-response
+- name: WalletCreateMetadataResponse
+  property_count: 2
+  slug: wisdomtree-wallet-create-metadata-response
+- name: WalletEditDetailResponse
+  property_count: 6
+  slug: wisdomtree-wallet-edit-detail-response
+- name: WalletListResponse
+  property_count: 1
+  slug: wisdomtree-wallet-list-response
+- name: WalletResponse
+  property_count: 1
+  slug: wisdomtree-wallet-response
 - name: WTC
   property_count: 12
   slug: wisdomtree-wtc
@@ -205,14 +237,14 @@ modified: '2026-10-14'
 name: WisdomTree
 nav: Providers
 network: true
-overview: 'WisdomTree publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accruals API, Dividend Payment Preferences API, Fund Data API, and 5 more. Tagged areas include Company, Asset Management, ETFs, Tokenization, and Tokenized Funds.
+overview: 'WisdomTree publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accruals API, Dividend Payment Preferences API, Fund Data API, and 5 more. Tagged areas include Company, Asset Management, ETFs, Tokenization, and Tokenized Funds.
 
 
   The WisdomTree catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   WisdomTree''s developer surface includes authentication, documentation, and 15 more developer resources.'
-random_paper: 11
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -227,36 +259,59 @@ rules:
     warn: 2
   slug: wisdomtree-rules
 scopes:
-- name: Wisdomtree Scopes
+- name: WisdomTree Scopes
   scope_count: 3
   slug: wisdomtree-scopes
   summary_line: 3 scopes · password
 score:
   band: thin
-  composite: 28.3
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 20.6
+      score: 19.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.71
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 55.8
-    developer_ergonomics: 27.4
+    contract_quality: 56.5
+    developer_ergonomics: 42.9
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 30.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 2
-      marker_coverage: 100.0
+      marker_coverage: 22.2
       total: 9
     mcp: derived
   regulatory:
@@ -264,9 +319,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -274,11 +329,11 @@ score:
 screenshot: https://apis.io/screenshots/wisdomtree/wisdomtree-2026-11-03T150203.png
 security:
 - kind: authentication
-  name: Wisdomtree Authentication
+  name: WisdomTree Authentication
   slug: wisdomtree-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Wisdomtree Domain Security
+  name: WisdomTree Domain Security
   slug: wisdomtree-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: wisdomtree

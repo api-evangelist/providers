@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: 'SOAP web service for serialized operations: commissioning, aggregation, decommissioning, shipment and receipt orders, serial number verification, lot status, market release, sampling, and destruction.'
@@ -240,6 +244,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/tracelink/terms/tracelink-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tracelink-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tracelink/privacy/tracelink-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tracelink-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tracelink/compliance/tracelink-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tracelink-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tracelink/eligibility/tracelink-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tracelink-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tracelink/ai-preferences/tracelink-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tracelink-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tracelink/data-license/tracelink-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tracelink-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -253,7 +287,7 @@ description: 'TraceLink, Inc. is a Massachusetts-based supply chain digitalizati
 finops:
 - has_sources: true
   method: derived
-  name: Tracelink Finops
+  name: TraceLink Finops
   primary_unit: mint link
   service_category: ''
   slug: tracelink-finops
@@ -382,24 +416,35 @@ overview: 'TraceLink is listed with 6 APIs on the [APIs.io](https://apis.io/) ne
   The TraceLink catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  TraceLink''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, code examples, and 31 more developer resources.'
+  TraceLink''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, code examples, and 37 more developer resources.'
 plans:
-- name: Tracelink Plans Pricing
+- name: TraceLink Plans Pricing
   plan_count: 3
   slug: tracelink-plans-pricing
-- name: Tracelink Price Estimates
+- name: TraceLink Price Estimates
   plan_count: 0
   slug: tracelink-price-estimates
 random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Tracelink Rate Limits
+  name: TraceLink Rate Limits
   slug: tracelink-rate-limits
 score:
   band: strong
-  composite: 57.5
+  composite: 58.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 56.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.79
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
@@ -407,12 +452,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 100.0
     contract_governance: 18.2
     contract_quality: 45.3
     developer_ergonomics: 56.5
     discoverability: 78.6
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -420,7 +465,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 57.5
+  previous_composite: 58.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -431,8 +476,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -441,19 +486,19 @@ score:
 screenshot: https://apis.io/screenshots/tracelink/tracelink-2026-08-17T082418.png
 security:
 - kind: authentication
-  name: Tracelink Authentication
+  name: TraceLink Authentication
   slug: tracelink-authentication
   summary_line: http · 4 schemes
 - kind: domain-security
-  name: Tracelink Domain Security
+  name: TraceLink Domain Security
   slug: tracelink-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tracelink Vulnerability Disclosure
+  name: TraceLink Vulnerability Disclosure
   slug: tracelink-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Tracelink Trust Center
+  name: TraceLink Trust Center
   slug: tracelink-trust-center
   summary_line: ISO/IEC 27001:2022, ISO/IEC 27017:2015, ISO 9001:2015, SOC 2 Type II, ISAE 3000 Type II, CyberVadis
 skill_count: 3

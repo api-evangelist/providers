@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bitcoinyield Agentic Access
+  name: BitcoinYield Agentic Access
   operation_count: 3
   slug: bitcoinyield-agentic-access
   summary_line: 3 operations
@@ -48,16 +52,19 @@ api_count: 1
 apis:
 - baseURL: https://bitcoinyield.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The Offers API from BitcoinYield — 1 operation(s) for offers.
   name: BitcoinYield Offers API
   slug: bitcoinyield-offers-api
 - baseURL: https://bitcoinyield.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The Prices API from BitcoinYield — 1 operation(s) for prices.
   name: BitcoinYield Prices API
   slug: bitcoinyield-prices-api
 - baseURL: https://bitcoinyield.co
   baseurl_source: declared
+  conformant_ops: 0
   description: The Yields API from BitcoinYield — 1 operation(s) for yields.
   name: BitcoinYield Yields API
   slug: bitcoinyield-yields-api
@@ -142,6 +149,31 @@ common:
   title: ''
   type: OpenAPI
   url: https://bitcoinyield.co/openapi.json
+- group: commercial
+  href: https://artifacts.apis.io/bitcoinyield/terms/bitcoinyield-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bitcoinyield-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bitcoinyield/privacy/bitcoinyield-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitcoinyield-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bitcoinyield/eligibility/bitcoinyield-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bitcoinyield-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bitcoinyield/ai-preferences/bitcoinyield-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bitcoinyield-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitcoinyield/data-license/bitcoinyield-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bitcoinyield-data-license.yml
 created: '2026-10-06'
 description: BitcoinYield publishes live crypto yields (BTC, ETH, SOL and stablecoins) from about 220 platforms, each with an A-D risk grade, refreshed every three hours. The REST API (GET /api/v1/yields, /api/v1/offers, /api/v1/prices) and a remote Model Context Protocol (MCP) server for AI agents (https://bitcoinyield.co/api/mcp, tools list_yields and list_offers) need no key, account or sign-up.
 image: https://bitcoinyield.co/opengraph-image?v=165863
@@ -154,14 +186,14 @@ modified: '2026-10-12'
 name: BitcoinYield
 nav: Providers
 network: true
-overview: 'BitcoinYield publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Offers API, Prices API, and Yields API. Tagged areas include Company, Cryptocurrency, Yield, and Finance.
+overview: 'BitcoinYield publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Offers API, Prices API, and Yields API. Tagged areas include Company, Cryptocurrency, Yield, and Finance.
 
 
   The BitcoinYield catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BitcoinYield''s developer surface includes documentation, engineering blog, and 15 more developer resources.'
-random_paper: 7
+  BitcoinYield''s developer surface includes documentation, engineering blog, and 20 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -177,30 +209,41 @@ rules:
   slug: bitcoinyield-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 36.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.59
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 28.6
+    access_clarity: 65.2
     contract_governance: 18.2
-    contract_quality: 49.7
-    developer_ergonomics: 6.0
+    contract_quality: 50.7
+    developer_ergonomics: 11.9
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 34.4
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 3
     mcp: first-party
   regulatory:
@@ -208,10 +251,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -219,7 +262,7 @@ score:
 screenshot: https://apis.io/screenshots/bitcoinyield/bitcoinyield-2026-11-03T121752.png
 security:
 - kind: domain-security
-  name: Bitcoinyield Domain Security
+  name: BitcoinYield Domain Security
   slug: bitcoinyield-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bitcoinyield

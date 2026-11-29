@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Real-time datafeeds (OMD-C SS, SP, SF tiers) for all securities traded on the Stock Exchange of Hong Kong, published in a proprietary binary message format over one-to-many IP multicast/UDP for high t
@@ -150,6 +154,26 @@ common:
   title: ''
   type: Support
   url: https://www.hkex.com.hk/Global/Exchange/Contact?sc_lang=en
+- group: commercial
+  href: https://artifacts.apis.io/hkex/terms/hkex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hkex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hkex/eligibility/hkex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hkex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hkex/ai-preferences/hkex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hkex-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hkex/data-license/hkex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hkex-data-license.yml
 created: '2026-07-21'
 description: HKEX (Hong Kong Exchanges and Clearing Limited, SEHK 388) operates the Stock Exchange of Hong Kong, the Hong Kong Futures Exchange, and their clearing houses, and also owns the London Metal Exchange. As an exchange data arm it sells real-time securities and derivatives market data through the sales-gated HKEX Orion Market Data (OMD) platform - binary multicast datafeeds licensed to vendors and subscribers rather than a self-serve HTTP API - plus historical tick, full order book, and CCASS shareholding reference data through the HKEX Data Marketplace, delivered via SFTP, cloud-to-cloud transfer, and direct download. Its one publicly documented RESTful JSON API is the FINI API Gateway for IPO settlement workflows, restricted to registered market participants using OAuth 2.0 JWT credentials.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hkex.png
@@ -161,22 +185,33 @@ network: true
 overview: 'HKEX is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Market Data, Stocks, Derivatives, and Exchange.
 
 
-  HKEX''s developer surface includes authentication, changelog, developer portal, documentation, engineering blog, pricing, support, and 13 more developer resources.'
-random_paper: 0
+  HKEX''s developer surface includes authentication, changelog, developer portal, documentation, engineering blog, pricing, support, and 17 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 2
-  name: Hkex Rate Limits
+  name: HKEX Rate Limits
   slug: hkex-rate-limits
 scopes:
-- name: Hkex Scopes
+- name: HKEX Scopes
   scope_count: 0
   slug: hkex-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.3
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 20.6
+      score: 32.4
+      weight: 0.15
+    base: 29.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.81
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 43.0
     catalog_earned_first_party: 8.0
     catalog_gap: 72.0
@@ -184,13 +219,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 62.5
-    operational_transparency: 36.8
-  previous_composite: 30.3
+    operational_transparency: 33.3
+  previous_composite: 30.8
   provenance:
     conformance: first-party
   regulatory:
@@ -199,8 +234,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -209,11 +244,11 @@ score:
 screenshot: https://apis.io/screenshots/hkex/hkex-2026-07-22T202427.png
 security:
 - kind: authentication
-  name: Hkex Authentication
+  name: HKEX Authentication
   slug: hkex-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Hkex Domain Security
+  name: HKEX Domain Security
   slug: hkex-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: hkex

@@ -17,7 +17,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 59
+- acting_count: 58
   human_in_the_loop: 1
-  name: Soda Data Agentic Access
+  name: Soda Agentic Access
   operation_count: 103
   slug: soda-data-agentic-access
-  summary_line: 103 operations · 59 acting · 1 human-in-the-loop
+  summary_line: 103 operations · 58 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://cloud.soda.io
@@ -581,12 +584,37 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/soda-data-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/soda-data/terms/soda-data-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/soda-data-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/soda-data/privacy/soda-data-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/soda-data-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/soda-data/eligibility/soda-data-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/soda-data-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/soda-data/ai-preferences/soda-data-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/soda-data-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/soda-data/data-license/soda-data-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/soda-data-data-license.yml
 created: '2026-03-27'
 description: Soda is a data quality and data observability platform for the modern data stack. Its core abstraction is the data contract — a declarative YAML source of truth that defines the checks a dataset must pass — extended by organization-wide data standards, ML-based metric monitors for anomaly detection, record-level diagnostics, lineage and impact analysis, and AI-assisted contract generation (Contract Autopilot and Copilot). Soda ships an open-source engine (Soda Core), a Go CLI for the whole platform (sodacli), a 103-operation Soda Cloud v4 REST API, a webhook event surface, and a first-party MCP server that exposes 78 tools so agents can manage data quality directly. Soda Data Inc. is headquartered in Belgium.
 finops:
 - has_sources: true
   method: derived
-  name: Soda Data Finops
+  name: Soda Finops
   primary_unit: subscription
   service_category: ''
   slug: soda-data-finops
@@ -601,24 +629,24 @@ modified: '2026-08-29'
 name: Soda
 nav: Providers
 network: true
-overview: 'Soda publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attributes API, Checks API, Contracts API, and 12 more. Tagged areas include AIOps, Data Quality, Data Observability, Data Contracts, and Data Governance.
+overview: 'Soda publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Attributes API, Checks API, Contracts API, and 12 more. Tagged areas include AIOps, Data Quality, Data Observability, Data Contracts, and Data Governance.
 
 
   The Soda catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Soda''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
+  Soda''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
 plans:
-- name: Soda Data Plans Pricing
+- name: Soda Plans Pricing
   plan_count: 3
   slug: soda-data-plans-pricing
-- name: Soda Data Price Estimates
+- name: Soda Price Estimates
   plan_count: 0
   slug: soda-data-price-estimates
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 6
-  name: Soda Data Rate Limits
+  name: Soda Rate Limits
   slug: soda-data-rate-limits
 rules:
 - authorship: generated
@@ -635,9 +663,26 @@ rules:
   slug: soda-data-rules
 score:
   band: exemplar
-  composite: 73.6
+  composite: 71.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 70.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.7
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -645,18 +690,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 63.4
+    contract_quality: 65.2
     developer_ergonomics: 73.2
     discoverability: 71.7
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - belgium
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.6
+  previous_composite: 71.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -672,9 +717,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -682,15 +727,15 @@ score:
 screenshot: https://apis.io/screenshots/soda-data/soda-data-2026-06-20T194129.png
 security:
 - kind: authentication
-  name: Soda Data Authentication
+  name: Soda Authentication
   slug: soda-data-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Soda Data Domain Security
+  name: Soda Domain Security
   slug: soda-data-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Soda Data Trust Center
+  name: Soda Trust Center
   slug: soda-data-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 3

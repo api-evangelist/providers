@@ -19,7 +19,7 @@ name: 41st Parameter
 nav: Providers
 network: true
 overview: 41st Parameter is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Fraud Prevention, Device Intelligence, and Web Fraud.
-random_paper: 18
+random_paper: 12
 slug: 41st-parameter
 tags:
 - Company

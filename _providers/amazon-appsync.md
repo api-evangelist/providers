@@ -1,51 +1,60 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 27
+- acting_count: 49
   human_in_the_loop: 0
-  name: Amazon Appsync Agentic Access
-  operation_count: 44
+  name: Amazon AppSync Agentic Access
+  operation_count: 79
   slug: amazon-appsync-agentic-access
-  summary_line: 44 operations · 27 acting
-api_count: 1
+  summary_line: 79 operations · 49 acting
+api_count: 14
 apis:
 - baseURL: https://appsync.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -117,7 +126,7 @@ apis:
   description: The Appsync Sourceapiassociations API from Amazon AppSync — 3 operation(s) for appsync sourceapiassociations.
   name: Amazon AppSync Appsync Sourceapiassociations API
   slug: amazon-appsync-sourceapiassociations-api
-artifact_total: 279
+artifact_total: 321
 collections:
 - collection_type: open
   name: Amazon AppSync Api Keys API
@@ -147,6 +156,182 @@ collections:
   name: Amazon AppSync Api Keys Types API
   slug: open-amazon-appsync-types-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/amazon-appsync/rate-limits/amazon-appsync-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-appsync-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-appsync/plans/amazon-appsync-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/amazon-appsync-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-appsync/rules/amazon-appsync-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-appsync-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-appsync/rules/amazon-appsync-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-appsync-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-appsync/rules/amazon-appsync-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-appsync-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-appsync/json-ld/amazon-appsync-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-appsync-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-appsync/vocabulary/amazon-appsync-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-appsync-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-appsync/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-appsync/data-model/amazon-appsync-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-appsync-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-appsync/cli/amazon-appsync-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-appsync-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-appsync/conventions/amazon-appsync-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-appsync-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/general/latest/gr/aws-sdk-deprecation.html
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://health.aws.amazon.com/health/status
+- group: design
+  href: https://artifacts.apis.io/amazon-appsync/lifecycle/amazon-appsync-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-appsync-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-appsync/errors/amazon-appsync-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-appsync-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-appsync/conformance/amazon-appsync-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-appsync-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-appsync/llms/amazon-appsync-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-appsync-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-appsync/mcp/amazon-appsync-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-appsync-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-appsync/well-known/amazon-appsync-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-appsync-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-appsync/well-known/amazon-appsync-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-appsync-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-appsync/hosts/amazon-appsync-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-appsync-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-appsync/integrations/amazon-appsync-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-appsync-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-appsync/vendors/amazon-appsync-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-appsync-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-appsync/packages/amazon-appsync-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-appsync-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-appsync/packages/amazon-appsync-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-appsync-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developer.amazon.com/terms-and-agreements
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://aws.amazon.com/privacy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://aws.amazon.com/appsync/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.amazon.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/aws
+- group: auth
+  href: https://artifacts.apis.io/amazon-appsync/security/amazon-appsync-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/amazon-appsync-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/amazon-appsync/capabilities/amazon-appsync-capability-edges.yml
   title: ''
@@ -181,30 +366,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/amazon-appsync-authentication.yml
-- group: build
-  title: ''
-  type: Packages
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-appsync/refs/heads/main/packages/amazon-appsync-packages.yml
-- group: agent
-  title: ''
-  type: MCPServer
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-appsync/refs/heads/main/mcp/amazon-appsync-mcp.yml
-- group: agent
-  title: ''
-  type: LLMsTxt
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-appsync/refs/heads/main/llms/amazon-appsync-llms.txt
-- group: agent
-  title: ''
-  type: WellKnown
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-appsync/refs/heads/main/well-known/amazon-appsync-well-known.yml
-- group: auth
-  title: ''
-  type: SecurityTxt
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-appsync/refs/heads/main/well-known/amazon-appsync-security.txt
-- group: design
-  title: ''
-  type: Lifecycle
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-appsync/refs/heads/main/lifecycle/amazon-appsync-lifecycle.yml
 created: '2024-01-15'
 description: Amazon AppSync creates serverless GraphQL and Pub/Sub APIs that simplify application development through a single endpoint to securely query, update, or publish data.
 examples:
@@ -453,9 +614,117 @@ integrations:
 - AWS Certificate Manager
 - Amazon Route 53
 json_schemas:
+- name: AssociateApiRequest
+  property_count: 2
+  slug: amazon-appsync-associate-api-request
+- name: AssociateApiResponse
+  property_count: 1
+  slug: amazon-appsync-associate-api-response
+- name: AssociateMergedGraphqlApiRequest
+  property_count: 4
+  slug: amazon-appsync-associate-merged-graphql-api-request
+- name: AssociateSourceGraphqlApiRequest
+  property_count: 4
+  slug: amazon-appsync-associate-source-graphql-api-request
+- name: CreateApiCacheRequest
+  property_count: 7
+  slug: amazon-appsync-create-api-cache-request
+- name: CreateApiCacheResponse
+  property_count: 1
+  slug: amazon-appsync-create-api-cache-response
+- name: CreateApiRequest
+  property_count: 4
+  slug: amazon-appsync-create-api-request
+- name: CreateChannelNamespaceRequest
+  property_count: 7
+  slug: amazon-appsync-create-channel-namespace-request
+- name: CreateGraphqlApiRequest
+  property_count: 17
+  slug: amazon-appsync-create-graphql-api-request
+- name: DeleteApiCacheRequest
+  property_count: 1
+  slug: amazon-appsync-delete-api-cache-request
+- name: DeleteChannelNamespaceRequest
+  property_count: 2
+  slug: amazon-appsync-delete-channel-namespace-request
+- name: DisassociateApiRequest
+  property_count: 1
+  slug: amazon-appsync-disassociate-api-request
+- name: DisassociateApiResponse
+  property_count: 0
+  slug: amazon-appsync-disassociate-api-response
+- name: DisassociateMergedGraphqlApiRequest
+  property_count: 2
+  slug: amazon-appsync-disassociate-merged-graphql-api-request
+- name: DisassociateSourceGraphqlApiRequest
+  property_count: 2
+  slug: amazon-appsync-disassociate-source-graphql-api-request
+- name: EvaluateCodeRequest
+  property_count: 4
+  slug: amazon-appsync-evaluate-code-request
+- name: EvaluateCodeResponse
+  property_count: 5
+  slug: amazon-appsync-evaluate-code-response
+- name: GetApiAssociationRequest
+  property_count: 1
+  slug: amazon-appsync-get-api-association-request
+- name: GetApiAssociationResponse
+  property_count: 1
+  slug: amazon-appsync-get-api-association-response
+- name: GetApiCacheRequest
+  property_count: 1
+  slug: amazon-appsync-get-api-cache-request
+- name: GetApiCacheResponse
+  property_count: 1
+  slug: amazon-appsync-get-api-cache-response
+- name: GetChannelNamespaceRequest
+  property_count: 2
+  slug: amazon-appsync-get-channel-namespace-request
+- name: GetSourceApiAssociationRequest
+  property_count: 2
+  slug: amazon-appsync-get-source-api-association-request
+- name: ListApisRequest
+  property_count: 2
+  slug: amazon-appsync-list-apis-request
+- name: ListChannelNamespacesRequest
+  property_count: 3
+  slug: amazon-appsync-list-channel-namespaces-request
+- name: ListChannelNamespacesResponse
+  property_count: 2
+  slug: amazon-appsync-list-channel-namespaces-response
+- name: ListGraphqlApisRequest
+  property_count: 4
+  slug: amazon-appsync-list-graphql-apis-request
+- name: ListSourceApiAssociationsRequest
+  property_count: 3
+  slug: amazon-appsync-list-source-api-associations-request
+- name: ListSourceApiAssociationsResponse
+  property_count: 2
+  slug: amazon-appsync-list-source-api-associations-response
+- name: PutGraphqlApiEnvironmentVariablesRequest
+  property_count: 2
+  slug: amazon-appsync-put-graphql-api-environment-variables-request
 - name: Amazon AppSync GraphQL API
   property_count: 15
   slug: amazon-appsync
+- name: StartSchemaMergeRequest
+  property_count: 2
+  slug: amazon-appsync-start-schema-merge-request
+- name: UpdateApiCacheRequest
+  property_count: 5
+  slug: amazon-appsync-update-api-cache-request
+- name: UpdateApiRequest
+  property_count: 4
+  slug: amazon-appsync-update-api-request
+- name: UpdateChannelNamespaceRequest
+  property_count: 6
+  slug: amazon-appsync-update-channel-namespace-request
+- name: UpdateGraphqlApiRequest
+  property_count: 15
+  slug: amazon-appsync-update-graphql-api-request
+- name: UpdateSourceApiAssociationRequest
+  property_count: 4
+  slug: amazon-appsync-update-source-api-association-request
 - name: AdditionalAuthenticationProvider
   property_count: 3
   slug: appsync-additional-authentication-provider
@@ -902,21 +1171,29 @@ jsonld:
   slug: amazon-appsync-context
 layout: provider
 mcp_servers:
-- description: ''
+- description: Official AWS Labs Model Context Protocol server for Amazon AppSync. Lets AI assistants create and manage AppSync GraphQL and Event APIs, data sources, resolvers, functions, API keys, caches, channel n
   name: Amazon AppSync MCP Server
-  slug: amazon-appsync-mcp-yml
+  slug: awslabs-aws-appsync-mcp-server
 modified: '2026-09-16'
 name: Amazon AppSync
 nav: Providers
 network: true
-overview: 'Amazon AppSync publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Api Keys API, Data Sources API, Domain Names API, and 11 more. Tagged areas include Amazon AppSync, GraphQL, API Management, Serverless, and Amazon Web Services.
+overview: 'Amazon AppSync is listed with 14 APIs on the [APIs.io](https://apis.io/) network, including Api Keys API, Data Sources API, Domain Names API, and 11 more. Tagged areas include Amazon AppSync, GraphQL, API Management, Serverless, and Amazon Web Services.
 
 
-  The Amazon AppSync catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon AppSync catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon AppSync''s developer surface includes authentication and 12 more developer resources.'
-random_paper: 17
+  Amazon AppSync''s developer surface includes CLI, support, signup flow, sandbox, pricing, getting-started guide, documentation, and 38 more developer resources.'
+plans:
+- name: Amazon AppSync Plans Pricing
+  plan_count: 7
+  slug: amazon-appsync-plans-pricing
+random_paper: 1
+rate_limits:
+- limit_count: 12
+  name: Amazon AppSync Rate Limits
+  slug: amazon-appsync-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -930,6 +1207,18 @@ rules:
     warn: 4
   slug: amazon-appsync-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Amazon AppSync API Rules
+  rule_count: 60
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-appsync-rules
+- authorship: generated
   effective_rule_count: 69
   extends:
   - spectral:oas
@@ -942,41 +1231,59 @@ rules:
     warn: 12
   slug: amazon-appsync-spectral-rules
 score:
-  band: thin
-  composite: 33.1
+  band: exemplar
+  composite: 70.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.21
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 58.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    artifact_dirs: 35
+    catalog_earned: 85.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 71.3
-    developer_ergonomics: 11.9
-    discoverability: 73.3
-    operational_transparency: 10.5
-  previous_composite: 32.0
+    contract_quality: 86.2
+    developer_ergonomics: 61.3
+    discoverability: 70.0
+    operational_transparency: 64.3
+  previous_composite: 70.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 35.7
-      total: 14
+      marker_coverage: 93.3
+      total: 15
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -984,17 +1291,27 @@ score:
 screenshot: https://apis.io/screenshots/amazon-appsync/amazon-appsync-2026-07-25T195928.png
 security:
 - kind: authentication
-  name: Amazon Appsync Authentication
+  name: Amazon AppSync Authentication
   slug: amazon-appsync-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Appsync Domain Security
+  name: Amazon AppSync Domain Security
   slug: amazon-appsync-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Appsync Vulnerability Disclosure
+  name: Amazon AppSync Vulnerability Disclosure
   slug: amazon-appsync-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Amazon AppSync Trust Center
+  slug: amazon-appsync-trust-center
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: amazon-appsync-inspect-schema
+  slug: amazon-appsync-inspect-schema
+- name: amazon-appsync-provision-graphql-api
+  slug: amazon-appsync-provision-graphql-api
 slug: amazon-appsync
 tags:
 - Amazon AppSync

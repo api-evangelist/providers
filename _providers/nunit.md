@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The core NUnit testing framework programming API for writing and executing unit tests in .NET applications. Provides assertions, attributes, and lifecycle hooks consumed via the NUnit NuGet package.
@@ -102,12 +106,22 @@ common:
   title: ''
   type: License
   url: https://docs.nunit.org/articles/nunit/license.html
+- group: commercial
+  href: https://artifacts.apis.io/nunit/terms/nunit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nunit-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/nunit/data-license/nunit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nunit-data-license.yml
 created: '2024-01-01'
 description: NUnit is a unit-testing framework for all .NET languages. Initially ported from JUnit, the current production release has been completely rewritten with many new features and support for a wide range of .NET platforms. NUnit is a software testing framework, not a remote HTTP API service.
 finops:
 - has_sources: false
   method: generated
-  name: Nunit Finops
+  name: NUnit Finops
   primary_unit: request
   service_category: API
   slug: nunit-finops
@@ -121,21 +135,32 @@ network: true
 overview: 'NUnit is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include .NET, C#, Framework, Open Source, and TDD.
 
 
-  NUnit''s developer surface includes documentation, engineering blog, changelog, and 8 more developer resources.'
+  NUnit''s developer surface includes documentation, engineering blog, changelog, and 10 more developer resources.'
 plans:
-- name: Nunit Plans Pricing
+- name: NUnit Plans Pricing
   plan_count: 3
   slug: nunit-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Nunit Rate Limits
+  name: NUnit Rate Limits
   slug: nunit-rate-limits
 score:
   band: emerging
-  composite: 12.1
+  composite: 12.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 15.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.85
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -143,21 +168,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 23.8
     discoverability: 62.5
-    operational_transparency: 10.5
-  previous_composite: 12.1
+    operational_transparency: 11.9
+  previous_composite: 12.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -166,7 +192,7 @@ score:
 screenshot: https://apis.io/screenshots/nunit/nunit-2026-06-20T190523.png
 security:
 - kind: domain-security
-  name: Nunit Domain Security
+  name: NUnit Domain Security
   slug: nunit-domain-security
   summary_line: TLSv1.3
 slug: nunit

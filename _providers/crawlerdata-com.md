@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 49.9
-  scored_at: '2026-11-06'
+  score: 50.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Crawlerdata Com Agentic Access
+  name: crawlerdata-com Agentic Access
   operation_count: 5
   slug: crawlerdata-com-agentic-access
   summary_line: 5 operations · 2 acting
@@ -69,7 +73,7 @@ apis:
   description: 'SerpApi parameters and response format: switch by changing the base URL'
   name: crawlerdata-com Serp API Compatible API
   slug: crawlerdata-com-serpapi-compatible-api
-artifact_total: 20
+artifact_total: 21
 common:
 - group: agent
   href: https://artifacts.apis.io/crawlerdata-com/agentic-access/crawlerdata-com-agentic-access.yml
@@ -182,6 +186,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://crawlerdata.com/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/crawlerdata-com/terms/crawlerdata-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crawlerdata-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crawlerdata-com/privacy/crawlerdata-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crawlerdata-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crawlerdata-com/eligibility/crawlerdata-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crawlerdata-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/crawlerdata-com/ai-preferences/crawlerdata-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/crawlerdata-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/crawlerdata-com/data-license/crawlerdata-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crawlerdata-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -197,6 +226,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: CrawlerData provides a Google Search (SERP) API that returns organic search results, AI-generated overviews with sources, news, images, local business listings, and shopping data. The service offers both desktop and mobile result formats, enabling developers to integrate real-time Google search data into applications such as price monitoring, SEO tools, market research, and e‑commerce platforms. With endpoints for Google Shopping, Images, News, Local, and Autocomplete, CrawlerData delivers structured JSON responses that simplify consumption of Google’s search ecosystem.
+finops:
+- has_sources: true
+  method: derived
+  name: crawlerdata-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: crawlerdata-com-finops
+  template: true
 image: https://crawlerdata.com/logo.png
 json_schemas:
 - name: GoogleImagesRequest
@@ -231,21 +268,21 @@ modified: '2026-10-30'
 name: crawlerdata-com
 nav: Providers
 network: true
-overview: 'crawlerdata-com publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Custom Search-compatible API, Jobs API, Open WebUI API, and 1 more. Tagged areas include Search, Google, SERP, Data, and E-Commerce.
+overview: 'crawlerdata-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Custom Search-compatible API, Jobs API, Open WebUI API, and 1 more. Tagged areas include Search, Google, SERP, Data, and E-Commerce.
 
 
   The crawlerdata-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  crawlerdata-com''s developer surface includes authentication, signup flow, API reference, documentation, engineering blog, pricing, and 18 more developer resources.'
+  crawlerdata-com''s developer surface includes authentication, signup flow, API reference, documentation, engineering blog, pricing, and 23 more developer resources.'
 plans:
-- name: Crawlerdata Com Plans Pricing
+- name: crawlerdata-com Plans Pricing
   plan_count: 4
   slug: crawlerdata-com-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Crawlerdata Com Rate Limits
+  name: crawlerdata-com Rate Limits
   slug: crawlerdata-com-rate-limits
 rules:
 - authorship: generated
@@ -261,29 +298,52 @@ rules:
     warn: 1
   slug: crawlerdata-com-rules
 scopes:
-- name: Crawlerdata Com Scopes
+- name: crawlerdata-com Scopes
   scope_count: 0
   slug: crawlerdata-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.1
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.68
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 63.7
-    developer_ergonomics: 27.9
-    discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 51.4
+    contract_quality: 71.3
+    developer_ergonomics: 37.4
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -299,22 +359,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/crawlerdata-com/crawlerdata-com-2026-11-03T125524.png
 security:
 - kind: authentication
-  name: Crawlerdata Com Authentication
+  name: crawlerdata-com Authentication
   slug: crawlerdata-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Crawlerdata Com Domain Security
+  name: crawlerdata-com Domain Security
   slug: crawlerdata-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

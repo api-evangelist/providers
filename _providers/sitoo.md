@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 2.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -140,6 +144,11 @@ common:
   title: ''
   type: StatusPage
   url: https://status.sitoo.com/
+- group: other
+  href: https://artifacts.apis.io/sitoo/compliance/sitoo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sitoo-compliance.yml
 coverage:
   checked: '2026-10-15'
   detail: Developer documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec was found.
@@ -159,27 +168,38 @@ network: true
 overview: 'Sitoo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Retail, Point-of-Sale, Commerce, Platform, and Company.
 
 
-  Sitoo''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 16 more developer resources.'
-random_paper: 6
+  Sitoo''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 17 more developer resources.'
+random_paper: 12
 score:
-  band: emerging
-  composite: 24.0
+  band: thin
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 34.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.2
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 22.6
-    discoverability: 55.4
-    operational_transparency: 28.9
-  previous_composite: 37.2
+    developer_ergonomics: 45.2
+    discoverability: 66.1
+    operational_transparency: 42.9
+  previous_composite: 36.2
   provenance:
     conformance: first-party
     mcp: unknown
@@ -192,10 +212,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

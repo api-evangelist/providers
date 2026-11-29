@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API documentation is provided via the guides page, but no machine‑readable contract (OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL) was found.
@@ -107,6 +111,26 @@ common:
   title: ''
   type: Website
   url: https://celpass.com/
+- group: commercial
+  href: https://artifacts.apis.io/celpass-com/terms/celpass-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/celpass-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/celpass-com/privacy/celpass-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/celpass-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/celpass-com/eligibility/celpass-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/celpass-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/celpass-com/ai-preferences/celpass-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/celpass-com-ai-preferences.yml
 coverage:
   checked: '2026-11-04'
   detail: Documentation pages are rendered via JavaScript, preventing machine‑readable contract discovery.
@@ -130,28 +154,40 @@ network: true
 overview: 'CELPass is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, Language, Test Prep, and Artificial Intelligence.
 
 
-  CELPass'' developer surface includes signup flow, pricing, documentation, engineering blog, and 10 more developer resources.'
+  CELPass'' developer surface includes signup flow, pricing, documentation, engineering blog, and 14 more developer resources.'
 plans:
-- name: Celpass Com Plans Pricing
+- name: CELPass Plans Pricing
   plan_count: 4
   slug: celpass-com-plans-pricing
-random_paper: 7
+random_paper: 19
 score:
   band: emerging
-  composite: 16.3
+  composite: 22.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.66
+      facet: regulatory
+      mean: 18.4
+      score: 7.3
+      weight: 0.15
+    base: 24.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.45
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
-    discoverability: 57.5
+    developer_ergonomics: 11.9
+    discoverability: 68.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -160,6 +196,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
+  previous_composite: 22.4
   provenance:
     mcp: first-party
   regulatory:
@@ -167,16 +204,17 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Celpass Com Domain Security
+  name: CELPass Domain Security
   slug: celpass-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: celpass-com

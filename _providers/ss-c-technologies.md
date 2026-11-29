@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: SS&C's corporate API management portal, where clients register applications, request access to SS&C API products and manage consumers against a Kong gateway. The API catalog itself is behind authentic
@@ -76,6 +80,11 @@ apis:
   slug: ss-c-technologies-utility-services-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/ss-c-technologies/capabilities/ss-c-technologies-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ss-c-technologies-capability-edges.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -212,13 +221,28 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/ss-c-technologies-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/ss-c-technologies/terms/ss-c-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ss-c-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ss-c-technologies/privacy/ss-c-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ss-c-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ss-c-technologies/compliance/ss-c-technologies-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ss-c-technologies-compliance.yml
 created: '2026-09-13'
 description: 'SS&C Technologies Holdings (NASDAQ: SSNC) is a global provider of financial-services and healthcare software and outsourcing, headquartered in Windsor, Connecticut, operating under brands including SS&C Advent, SS&C Eze, SS&C GlobeOp, SS&C GIDS, SS&C Intralinks, SS&C Black Diamond, SS&C Algorithmics and SS&C Blue Prism. Most of the API surface is client-gated: the corporate SS&C APIM developer portal at developer.ssctech.com and the Black Diamond developer portal both require an account, and access is requested through a client relationship manager. The substantial public exception is SS&C Eze EMS xAPI, whose machine-readable contract SS&C Eze publishes openly on GitHub as three proto3 files — 64 gRPC RPCs across MarketDataService, SubmitOrderService and UtilityServices — alongside a matching REST projection described by a live OpenAPI 3.0.4 document with 73 operations covering order submission and amendment, pair and basket orders, allocations and trade reports, real-time
   and historical market data, and intraday balances, positions and activity.'
 finops:
 - has_sources: true
   method: derived
-  name: Ss C Technologies Finops
+  name: SS&C Technologies Finops
   primary_unit: ''
   service_category: ''
   slug: ss-c-technologies-finops
@@ -229,21 +253,21 @@ modified: '2026-10-06'
 name: SS&C Technologies
 nav: Providers
 network: true
-overview: 'SS&C Technologies publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Market Data Service API, Submit Order Service API, User Services API, and 4 more. Tagged areas include Financial Services, Investment Management, Fund Administration, Wealth Management, and Execution Management.
+overview: 'SS&C Technologies publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Market Data Service API, Submit Order Service API, User Services API, and 4 more. Tagged areas include Financial Services, Investment Management, Fund Administration, Wealth Management, and Execution Management.
 
 
   The SS&C Technologies catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SS&C Technologies'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 23 more developer resources.'
+  SS&C Technologies'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 27 more developer resources.'
 plans:
-- name: Ss C Technologies Plans Pricing
+- name: SS&C Technologies Plans Pricing
   plan_count: 0
   slug: ss-c-technologies-plans-pricing
-random_paper: 23
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Ss C Technologies Rate Limits
+  name: SS&C Technologies Rate Limits
   slug: ss-c-technologies-rate-limits
 rules:
 - authorship: generated
@@ -259,28 +283,45 @@ rules:
     warn: 3
   slug: ss-c-technologies-rules
 scopes:
-- name: Ss C Technologies Scopes
+- name: SS&C Technologies Scopes
   scope_count: 14
   slug: ss-c-technologies-scopes
   summary_line: 14 scopes
 score:
   band: developing
-  composite: 48.2
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.46
+      facet: regulatory
+      mean: 20.6
+      score: 37.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.19
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 42.4
+    contract_quality: 46.2
     developer_ergonomics: 68.5
     discoverability: 66.1
-    operational_transparency: 31.6
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -288,7 +329,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 47.2
+  previous_composite: 49.2
   provenance:
     conformance: derived
     contracts:
@@ -303,9 +344,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 42.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -313,15 +354,15 @@ score:
 screenshot: https://apis.io/screenshots/ss-c-technologies/ss-c-technologies-2026-10-11T130300.png
 security:
 - kind: authentication
-  name: Ss C Technologies Authentication
+  name: SS&C Technologies Authentication
   slug: ss-c-technologies-authentication
   summary_line: http/session-token/srp/openIdConnect · 5 schemes
 - kind: domain-security
-  name: Ss C Technologies Domain Security
+  name: SS&C Technologies Domain Security
   slug: ss-c-technologies-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Ss C Technologies Trust Center
+  name: SS&C Technologies Trust Center
   slug: ss-c-technologies-trust-center
   summary_line: SOC 1 Type 2
 skill_count: 3

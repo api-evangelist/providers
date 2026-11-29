@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 5
   human_in_the_loop: 0
-  name: Ionq Agentic Access
-  operation_count: 25
+  name: IonQ Agentic Access
+  operation_count: 13
   slug: ionq-agentic-access
-  summary_line: 25 operations · 7 acting
+  summary_line: 13 operations · 5 acting
 api_count: 1
 apis:
 - description: The previous-generation IonQ Quantum Cloud REST API (v0.3) for submitting and managing jobs, characterizations, backends, and reports. Superseded by v0.4 which adds Sessions, separated cost/results en
@@ -406,10 +410,10 @@ created: '2026-05-24T00:00:00.000Z'
 description: IonQ (NYSE IONQ) is a College Park, Maryland-based public trapped-ion quantum computing company. IonQ designs, manufactures, and operates trapped-ion quantum computers (Aria, Forte, Forte Enterprise, Tempo, Harmony) and delivers them through the IonQ Quantum Cloud REST API, on-premises Forte Enterprise systems, and partner clouds (AWS Braket, Microsoft Azure Quantum, Google Cloud). The platform supports submission of QIS and native-gate circuits, multi-circuit and Quantum Function jobs, reserved Sessions, error mitigation, and organization-level usage and cost reporting. IonQ's quantum networking, security (QKD), sensing, and space-infrastructure businesses extend the trapped-ion core into a broader quantum systems portfolio.
 examples:
 - key_count: 7
-  name: Ionq Create Job Example
+  name: IonQ Create Job Example
   slug: ionq-create-job-example
 - key_count: 2
-  name: Ionq Create Session Example
+  name: IonQ Create Session Example
   slug: ionq-create-session-example
 features:
 - Trapped-ion QPUs with 99.99% world-record two-qubit gate fidelity
@@ -434,7 +438,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Ionq Finops
+  name: IonQ Finops
   primary_unit: ''
   service_category: ''
   slug: ionq-finops
@@ -451,7 +455,7 @@ json_schemas:
   property_count: 12
   slug: ionq-session
 json_structures:
-- name: Ionq Job Structure
+- name: IonQ Job Structure
   property_count: 0
   slug: ionq-job-structure
 jsonld:
@@ -464,7 +468,7 @@ modified: '2026-05-24'
 name: IonQ
 nav: Providers
 network: true
-overview: 'IonQ publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Backends API, Characterizations API, Jobs API, and 2 more. Tagged areas include Quantum Computing, Trapped Ion, QPU, ARIA, and Forte.
+overview: 'IonQ publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Backends API, Characterizations API, Jobs API, and 2 more. Tagged areas include Quantum Computing, Trapped Ion, QPU, ARIA, and Forte.
 
 
   The IonQ catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -472,13 +476,13 @@ overview: 'IonQ publishes 5 API contracts indexed on the [APIs.io](https://apis.
 
   IonQ''s developer surface includes authentication, developer portal, documentation, signup flow, getting-started guide, support, engineering blog, and 63 more developer resources.'
 plans:
-- name: Ionq Plans Pricing
+- name: IonQ Plans Pricing
   plan_count: 4
   slug: ionq-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Ionq Rate Limits
+  name: IonQ Rate Limits
   slug: ionq-rate-limits
 rules:
 - authorship: generated
@@ -506,22 +510,39 @@ rules:
   slug: ionq-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.7
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 61.5
     catalog_earned_first_party: 0.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 66.5
+    contract_quality: 71.7
     developer_ergonomics: 67.9
     discoverability: 66.1
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -529,7 +550,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.9
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     contracts:
@@ -542,9 +563,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -552,11 +573,11 @@ score:
 screenshot: https://apis.io/screenshots/ionq/ionq-2026-06-20T183533.png
 security:
 - kind: authentication
-  name: Ionq Authentication
+  name: IonQ Authentication
   slug: ionq-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Ionq Domain Security
+  name: IonQ Domain Security
   slug: ionq-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ionq

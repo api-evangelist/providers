@@ -16,7 +16,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
-    event_surface_described: derived
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-06'
+  score: 37.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 5
   human_in_the_loop: 0
   name: Alchemy Agentic Access
-  operation_count: 7
+  operation_count: 23
   slug: alchemy-agentic-access
-  summary_line: 7 operations · 4 acting
+  summary_line: 23 operations · 5 acting
 api_count: 1
 apis:
 - baseURL: https://{network}.g.alchemy.com/v2/{apiKey}
@@ -64,6 +67,11 @@ apis:
   baseurl_source: declared
   description: REST endpoints for paginated address-level transfer history (external, internal, ERC-20, ERC-721, ERC-1155).
   name: Alchemy Transfers API
+  phrasing_intents:
+  - id: getAssetTransfers
+    intent: Get asset transfers
+    question: How do I pull ETH, ERC-20, ERC-721 and ERC-1155 transfers from a wallet?
+  phrasing_ops: 1
   slug: transfers-api
 - description: REST endpoints aggregating multi-chain wallet balances, NFTs, and tokens in a single call.
   name: Alchemy Portfolio API
@@ -84,21 +92,47 @@ apis:
   baseurl_source: declared
   description: Sponsor user operations via ERC-4337 paymaster endpoints.
   name: Alchemy Paymaster API
+  phrasing_intents:
+  - id: sponsorUserOperation
+    intent: Sponsor gas for a user operation
+    question: How do I let users pay for gas with ERC-20 tokens?
+  phrasing_ops: 1
   slug: alchemy-paymaster-api
 - baseURL: https://{network}.g.alchemy.com/v2/{apiKey}
   baseurl_source: declared
   description: Create and manage gas sponsorship policies.
   name: Alchemy Policies API
+  phrasing_intents:
+  - id: listPolicies
+    intent: List gas sponsorship policies
+    question: Which gas sponsorship policies are set up for my app?
+  - id: createPolicy
+    intent: Create a gas sponsorship policy
+    question: How do I sponsor gas fees for users on a specific network?
+  - id: getPolicy
+    intent: Get a gas sponsorship policy
+    question: What are the spend limits and status of one gas policy?
+  phrasing_ops: 3
   slug: alchemy-policies-api
 - baseURL: https://{network}.g.alchemy.com/v2/{apiKey}
   baseurl_source: declared
   description: Retrieve ERC-20 token balances for wallet addresses.
   name: Alchemy Token Balances API
+  phrasing_intents:
+  - id: getTokenBalances
+    intent: Get a wallet's ERC-20 token balances
+    question: What token balances does a wallet hold across all chains?
+  phrasing_ops: 1
   slug: alchemy-token-balances-api
 - baseURL: https://{network}.g.alchemy.com/v2/{apiKey}
   baseurl_source: declared
   description: Retrieve metadata for ERC-20 tokens.
   name: Alchemy Token Metadata API
+  phrasing_intents:
+  - id: getTokenMetadata
+    intent: Get ERC-20 token metadata
+    question: What name, symbol and decimals does a token contract have?
+  phrasing_ops: 1
   slug: alchemy-token-metadata-api
 artifact_total: 80
 asyncapis:
@@ -128,6 +162,11 @@ collections:
   name: Alchemy Gas Manager Paymaster Transfers API
   slug: open-alchemy-transfers-api
 common:
+- group: other
+  href: https://artifacts.apis.io/alchemy/capabilities/alchemy-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/alchemy-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/alchemy/agentic-access/alchemy-agentic-access.yml
   title: ''
@@ -363,18 +402,18 @@ modified: '2026-08-07'
 name: Alchemy
 nav: Providers
 network: true
-overview: 'Alchemy publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Node API (JSON-RPC), Transfers API, Paymaster API, and 9 more. Tagged areas include Web3, Blockchain, RPC, NFT, and Indexing.
+overview: 'Alchemy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Node API (JSON-RPC), Transfers API, Paymaster API, and 9 more. Tagged areas include Web3, Blockchain, RPC, NFT, and Indexing.
 
 
   The Alchemy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Alchemy''s developer surface includes authentication, engineering blog, documentation, and 11 more developer resources.'
+  Alchemy''s developer surface includes authentication, engineering blog, documentation, and 12 more developer resources.'
 plans:
 - name: Alchemy Plans Pricing
   plan_count: 4
   slug: alchemy-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: Alchemy Rate Limits
@@ -417,29 +456,46 @@ rules:
   slug: alchemy-spectral-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.69
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 58.5
     catalog_earned_first_party: 0.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 46.0
+    contract_quality: 45.2
     developer_ergonomics: 23.8
     discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 32.0
+    operational_transparency: 21.4
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 7
-      marker_coverage: 100.0
+      marker_coverage: 70.0
       total: 10
     mcp: first-party
   regulatory:
@@ -448,8 +504,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

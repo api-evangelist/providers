@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://aggregator.walrus-mainnet.walrus.space
@@ -220,6 +224,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/walrus-protocol/terms/walrus-protocol-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/walrus-protocol-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/walrus-protocol/privacy/walrus-protocol-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/walrus-protocol-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/walrus-protocol/eligibility/walrus-protocol-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/walrus-protocol-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/walrus-protocol/ai-preferences/walrus-protocol-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/walrus-protocol-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/walrus-protocol/data-license/walrus-protocol-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/walrus-protocol-data-license.yml
 created: '2026-07-17'
 description: Walrus is a decentralized blob storage protocol built on Sui by Mysten Labs, the team behind the Sui blockchain. It provides robust, cost-effective storage for large binary objects with high-availability guarantees using Red Stuff erasure coding across a permissionless set of storage nodes. Data is content-addressed, immutable, verifiable without trusting any single provider, and portable across apps, providers, and AI agents. Developers interact through the `walrus` client CLI, a TypeScript SDK, and an HTTP API served by publisher (write) and aggregator (read) daemons, with storage paid in WAL and on-chain coordination in SUI. Walrus also powers Walrus Sites (decentralized web hosting) and Walrus Memory (a portable memory layer for AI agents). Backed by Electric Capital.
 finops:
@@ -236,18 +265,18 @@ modified: '2026-10-06'
 name: Walrus Protocol
 nav: Providers
 network: true
-overview: 'Walrus Protocol publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Routes API. Tagged areas include Company, Infrastructure, Storage, Decentralized Storage, and Blockchain.
+overview: 'Walrus Protocol publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Routes API. Tagged areas include Company, Infrastructure, Storage, Decentralized Storage, and Blockchain.
 
 
   The Walrus Protocol catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Walrus Protocol''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, changelog, and 29 more developer resources.'
+  Walrus Protocol''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, changelog, and 34 more developer resources.'
 plans:
 - name: Walrus Protocol Plans Pricing
   plan_count: 0
   slug: walrus-protocol-plans-pricing
-random_paper: 13
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -263,9 +292,26 @@ rules:
   slug: walrus-protocol-rules
 score:
   band: developing
-  composite: 46.5
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.08
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -273,13 +319,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 44.8
+    contract_quality: 51.6
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 46.5
+    operational_transparency: 33.3
+  previous_composite: 49.1
   provenance:
     conformance: derived
     contracts:
@@ -294,9 +340,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

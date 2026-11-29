@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -89,6 +93,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cato-digital-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/cato-digital/privacy/cato-digital-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cato-digital-privacy-policy.yml
 created: '2026-07-17'
 description: Cato Digital is a sustainable bare metal cloud provider that repurposes large-scale, second-life servers from hyperscalers like Meta and NVIDIA to deliver AI & GPU servers (up to 512GB VRAM), ephemeral application servers, and build-your-own storage arrays at 60-75% below major cloud providers. Led by CEO Dean Nelson, the company operates on a "use what we have before we build more" circular-economy principle, tapping underutilized data center capacity and clean energy, and is a founding member of the Infrastructure Masons Climate Accord. Customers provision and manage infrastructure through the Cato console rather than a public developer API.
 image: https://cato.digital/assets/img/cato-logo1-light-alpha.svg
@@ -100,13 +109,24 @@ network: true
 overview: 'Cato Digital is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud, Bare Metal, Infrastructure, and GPU.
 
 
-  Cato Digital''s developer surface includes developer portal, pricing, signup flow, support, engineering blog, and 7 more developer resources.'
-random_paper: 2
+  Cato Digital''s developer surface includes developer portal, pricing, signup flow, support, engineering blog, and 8 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 14.6
+  composite: 13.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.65
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -114,21 +134,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 14.6
+    operational_transparency: 4.8
+  previous_composite: 13.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

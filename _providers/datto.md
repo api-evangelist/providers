@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://concord-api.centrastage.net/api
@@ -87,6 +91,7 @@ apis:
   slug: datto-v2-site-api
 - baseURL: https://concord-api.centrastage.net/api
   baseurl_source: declared
+  conformant_ops: 0
   description: RMM API System operations
   name: Datto /v2/system API
   slug: datto-v2-system-api
@@ -256,6 +261,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/datto-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/datto/privacy/datto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datto/compliance/datto-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/datto-compliance.yml
 created: '2026-07-17'
 description: Datto is a data-protection and IT-management vendor for managed service providers (MSPs) and internal IT teams, now part of Kaseya. Its platform spans business continuity and disaster recovery (SIRIS, ALTO, Endpoint Backup), SaaS Protection for Microsoft 365 and Google Workspace, Remote Monitoring and Management (Datto RMM), Autotask professional services automation (PSA), networking (Wi-Fi, switches, firewalls, Secure Edge), and cybersecurity (Managed SOC, EDR, antivirus). Datto RMM publishes a versioned REST API (v2, OpenAPI 3.1) with platform-specific regional hosts on the CentraStage infrastructure, OAuth 2.0 access tokens, request-rate limiting, and paginated responses, letting partners programmatically manage sites, devices, alerts, jobs, audits, and account variables. Datto runs a formal Developer Program offering sandbox environments, technical enablement, and an integrations marketplace for vendors building on its solutions.
 finops:
@@ -272,18 +287,18 @@ modified: '2026-07-18'
 name: Datto
 nav: Providers
 network: true
-overview: 'Datto publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including /v2/account API, /v2/activity-logs API, /v2/alert API, and 7 more. Tagged areas include Company, Data Protection, Backup, Disaster Recovery, and Managed Service Providers.
+overview: 'Datto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including /v2/account API, /v2/activity-logs API, /v2/alert API, and 7 more. Tagged areas include Company, Data Protection, Backup, Disaster Recovery, and Managed Service Providers.
 
 
   The Datto catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Datto''s developer surface includes documentation, API reference, signup flow, pricing, support, engineering blog, authentication, and 21 more developer resources.'
+  Datto''s developer surface includes documentation, API reference, signup flow, pricing, support, engineering blog, authentication, and 23 more developer resources.'
 plans:
 - name: Datto Plans Pricing
   plan_count: 0
   slug: datto-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: Datto Rate Limits
@@ -304,8 +319,25 @@ rules:
 score:
   band: developing
   composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.03
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -315,10 +347,10 @@ score:
   facets:
     access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 37.1
+    contract_quality: 42.4
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   previous_composite: 44.0
   provenance:
     conformance: derived
@@ -334,9 +366,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

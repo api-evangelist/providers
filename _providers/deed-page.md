@@ -16,38 +16,43 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 47.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Static hosting API for publishing files via PUT/POST, with optional TTL and plan limits.
   name: Deed.page API
   slug: deed-page-api
-artifact_total: 7
+artifact_total: 8
 asyncapis:
 - description: ''
   name: Deed Page Webhooks
@@ -168,6 +173,14 @@ common:
   url: https://deed.page/blog/rss.xml
 created: '2026-11-05'
 description: Deed.page provides permanent static hosting for AI agents, allowing files to be published via a single PUT or POST to obtain a live HTTPS URL. No account, email, or signup is required, and sites remain permanent unless a TTL is set. Plans include Free, Hobby, and Pro tiers with varying site limits and pricing. The service is operated by Avatar 8 LLC.
+finops:
+- has_sources: true
+  method: derived
+  name: Deed.page Finops
+  primary_unit: seat
+  service_category: ''
+  slug: deed-page-finops
+  template: false
 layout: provider
 mcp_servers:
 - description: Remote MCP server at deed.page.
@@ -185,27 +198,40 @@ overview: 'Deed.page is listed with 1 API on the [APIs.io](https://apis.io/) net
 
   Deed.page''s developer surface includes authentication, support, changelog, documentation, API reference, pricing, engineering blog, and 18 more developer resources.'
 plans:
-- name: Deed Page Plans Pricing
+- name: Deed.page Plans Pricing
   plan_count: 3
   slug: deed-page-plans-pricing
-random_paper: 20
+random_paper: 2
 score:
   band: developing
-  composite: 47.0
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 44.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.88
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 47.0
+    artifact_dirs: 19
+    catalog_earned: 50.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 68.0
+    catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 71.1
+    access_clarity: 63.8
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 35.7
-    discoverability: 61.7
-    operational_transparency: 50.0
+    discoverability: 81.7
+    operational_transparency: 45.2
+  previous_composite: 45.6
   provenance:
     conformance: derived
     mcp: first-party
@@ -215,23 +241,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Deed Page Authentication
+  name: Deed.page Authentication
   slug: deed-page-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Deed Page Domain Security
+  name: Deed.page Domain Security
   slug: deed-page-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Deed Page Vulnerability Disclosure
+  name: Deed.page Vulnerability Disclosure
   slug: deed-page-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: deed-page

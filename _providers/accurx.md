@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -101,6 +105,31 @@ common:
   title: ''
   type: Contact
   url: https://www.accurx.com/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/accurx/terms/accurx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accurx-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accurx/privacy/accurx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accurx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accurx/eligibility/accurx-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accurx-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/accurx/ai-preferences/accurx-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/accurx-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/accurx/data-license/accurx-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/accurx-data-license.yml
 created: '2026-07-24'
 description: 'Accurx is a United Kingdom clinical communication and workflow company, founded in 2016 and headquartered in London, whose software is used across NHS primary care, secondary care, and community and mental health services to message patients, run patient triage, batch-message cohorts, book and remind appointments, and (via its Scribe product) draft clinical notes with AI. Accurx integrates around the NHS as an assured IM1 live supplier, using NHS Digital''s interoperability standards for primary care and connecting bi-directionally to the GP clinical-system duopoly (EMIS Health, TPP SystmOne) and Vision, plus NHS national services including the Personal Demographics Service (PDS), NHS Single Sign-On, NHS Login, and the NHS App. Accurx is a consumer and integrator of NHS FHIR and IM1 interfaces rather than a publisher of its own public developer API: as of this review it operates no public developer portal, no self-serve REST/FHIR API, and no downloadable OpenAPI or FHIR CapabilityStatement.
   Third-party and trust integrations are arranged through its partnerships and integration teams under partner agreement.'
@@ -113,13 +142,24 @@ network: true
 overview: 'Accurx is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, United Kingdom, Clinical Communication, NHS, and National Health System.
 
 
-  Accurx''s developer surface includes support, engineering blog, and 12 more developer resources.'
+  Accurx''s developer surface includes support, engineering blog, and 17 more developer resources.'
 random_paper: 22
 score:
   band: emerging
-  composite: 15.5
+  composite: 17.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 12.1
+      score: 15.6
+      weight: 0.15
+    base: 17.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.58
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -127,12 +167,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -141,15 +181,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 15.5
+  previous_composite: 17.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

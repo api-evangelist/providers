@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Ginnie Mae's security- and loan-level disclosure for its mortgage-backed securities — daily, weekly, monthly and factor files covering single-family MBS, HMBS, Multifamily, REMIC and Platinum, plus th
@@ -45,76 +49,91 @@ apis:
   slug: ginnie-mae
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 4
   description: The Block Content API from Ginnie Mae — 4 operation(s) for block content.
   name: Ginnie Mae Block Content API
   slug: ginnie-mae-block-content-api
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Disclosure API from Ginnie Mae — 1 operation(s) for disclosure.
   name: Ginnie Mae Disclosure API
   slug: ginnie-mae-disclosure-api
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Discovery API from Ginnie Mae — 2 operation(s) for discovery.
   name: Ginnie Mae Discovery API
   slug: ginnie-mae-discovery-api
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 12
   description: The Entity Subqueue API from Ginnie Mae — 12 operation(s) for entity subqueue.
   name: Ginnie Mae Entity Subqueue API
   slug: ginnie-mae-entity-subqueue-api
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The FAQ API from Ginnie Mae — 3 operation(s) for faq.
   name: Ginnie Mae FAQ API
   slug: ginnie-mae-faq-api
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The File API from Ginnie Mae — 2 operation(s) for file.
   name: Ginnie Mae File API
   slug: ginnie-mae-file-api
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 18
   description: The Media API from Ginnie Mae — 18 operation(s) for media.
   name: Ginnie Mae Media API
   slug: ginnie-mae-media-api
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The Menu API from Ginnie Mae — 2 operation(s) for menu.
   name: Ginnie Mae Menu API
   slug: ginnie-mae-menu-api
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Menu Link Content API from Ginnie Mae — 2 operation(s) for menu link content.
   name: Ginnie Mae Menu Link Content API
   slug: ginnie-mae-menu-link-content-api
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Newsroom API from Ginnie Mae — 1 operation(s) for newsroom.
   name: Ginnie Mae Newsroom API
   slug: ginnie-mae-newsroom-api
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 36
   description: The Node API from Ginnie Mae — 36 operation(s) for node.
   name: Ginnie Mae Node API
   slug: ginnie-mae-node-api
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 47
   description: The Paragraph API from Ginnie Mae — 48 operation(s) for paragraph.
   name: Ginnie Mae Paragraph API
   slug: ginnie-mae-paragraph-api
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Search API from Ginnie Mae — 1 operation(s) for search.
   name: Ginnie Mae Search API
   slug: ginnie-mae-search-api
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Site Content API from Ginnie Mae — 3 operation(s) for site content.
   name: Ginnie Mae Site Content API
   slug: ginnie-mae-site-content-api
 - baseURL: https://www.ginniemae.gov/disclosure-api/api
   baseurl_source: declared
+  conformant_ops: 12
   description: The Taxonomy Term API from Ginnie Mae — 12 operation(s) for taxonomy term.
   name: Ginnie Mae Taxonomy Term API
   slug: ginnie-mae-taxonomy-term-api
@@ -202,6 +221,16 @@ common:
   title: ''
   type: Packages
   url: packages/ginnie-mae-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/ginnie-mae/terms/ginnie-mae-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ginnie-mae-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ginnie-mae/privacy/ginnie-mae-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ginnie-mae-privacy-policy.yml
 created: '2024-12-03'
 description: The Government National Mortgage Association (Ginnie Mae) is a government corporation within the U.S. Department of Housing and Urban Development (HUD), established in 1968 following the privatization of Fannie Mae. Its mission is to expand mortgage funding insured or guaranteed by federal agencies. By providing a full-faith-and-credit guarantee on securities backed by these mortgages, Ginnie Mae reduces investor risk and broadens the market for mortgage-backed securities. Ginnie Mae runs no developer program and publishes no API documentation, but ginniemae.gov is a decoupled Drupal 10 site whose public, unauthenticated JSON:API 1.0 surface at https://www.ginniemae.gov/api/v1/ is reachable by anyone — the FAQ, glossary, press releases, All Participant Memoranda, bulletins and document library the website is built from. MBS disclosure data is distributed separately as bulk files behind a free account, and issuer systems sit behind MyGinnieMae SSO.
 finops:
@@ -218,18 +247,18 @@ modified: '2026-09-12'
 name: Ginnie Mae
 nav: Providers
 network: true
-overview: 'Ginnie Mae publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Block Content API, Disclosure API, Discovery API, and 13 more. Tagged areas include Federal Government, Housing, Mortgage, Mortgage-Backed Securities, and Open Data.
+overview: 'Ginnie Mae publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Block Content API, Disclosure API, Discovery API, and 13 more. Tagged areas include Federal Government, Housing, Mortgage, Mortgage-Backed Securities, and Open Data.
 
 
   The Ginnie Mae catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ginnie Mae''s developer surface includes engineering blog, support, signup flow, and 15 more developer resources.'
+  Ginnie Mae''s developer surface includes engineering blog, support, signup flow, and 17 more developer resources.'
 plans:
 - name: Ginnie Mae Plans Pricing
   plan_count: 0
   slug: ginnie-mae-plans-pricing
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Ginnie Mae Rate Limits
@@ -249,9 +278,20 @@ rules:
   slug: ginnie-mae-rules
 score:
   band: thin
-  composite: 31.2
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 13.3
+      score: 22.5
+      weight: 0.15
+    base: 33.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.56
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -259,9 +299,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 31.8
-    contract_quality: 48.7
+    contract_quality: 55.2
     developer_ergonomics: 32.7
     discoverability: 73.2
     operational_transparency: 0.0
@@ -270,7 +310,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 31.2
+  previous_composite: 34.6
   provenance:
     conformance: first-party
     contracts:
@@ -286,8 +326,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

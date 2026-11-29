@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.8
-  scored_at: '2026-11-06'
+  score: 57.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -57,13 +61,14 @@ apis:
   description: Clear Street's legacy post-trade API for booking and cancelling trades and for submitting bulk trade-file uploads. Published as a Swagger 2.0 document in the clear-street/docs GitHub repository alongs
   name: Clear Street API (Trades and Uploads)
   slug: legacy-api
-- baseURL: https://api.clearstreet.com
-  baseurl_source: declared
+- baseURL: https://api.clearstreet.io/studio/v2
+  baseurl_source: contract
   description: The Accounts API from Clear Street — 6 operation(s) for accounts.
   name: Clear Street Accounts API
   slug: clear-street-accounts-api
 - baseURL: https://api.clearstreet.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints for API service metadata.
   name: Clear Street API version API
   slug: clear-street-api-version-api
@@ -72,13 +77,13 @@ apis:
   description: Access clocks and financial calendars for market sessions and events.
   name: Clear Street Calendar API
   slug: clear-street-calendar-api
-- baseURL: https://api.clearstreet.com
-  baseurl_source: declared
+- baseURL: https://api.clearstreet.io/studio/v2
+  baseurl_source: contract
   description: The Entities API from Clear Street — 2 operation(s) for entities.
   name: Clear Street Entities API
   slug: clear-street-entities-api
-- baseURL: https://api.clearstreet.com
-  baseurl_source: declared
+- baseURL: https://api.clearstreet.io/studio/v2
+  baseurl_source: contract
   description: The Holdings API from Clear Street — 1 operation(s) for holdings.
   name: Clear Street Holdings API
   slug: clear-street-holdings-api
@@ -87,28 +92,28 @@ apis:
   description: Retrieve instrument analytics, market data, news, and related reference data.
   name: Clear Street Instrument Data API
   slug: clear-street-instrument-data-api
-- baseURL: https://api.clearstreet.com
-  baseurl_source: declared
+- baseURL: https://api.clearstreet.io/studio/v2
+  baseurl_source: contract
   description: The Instruments API from Clear Street — 6 operation(s) for instruments.
   name: Clear Street Instruments API
   slug: clear-street-instruments-api
-- baseURL: https://api.clearstreet.com
-  baseurl_source: declared
+- baseURL: https://api.clearstreet.io/studio/v2
+  baseurl_source: contract
   description: The Inventories API from Clear Street — 1 operation(s) for inventories.
   name: Clear Street Inventories API
   slug: clear-street-inventories-api
-- baseURL: https://api.clearstreet.com
-  baseurl_source: declared
+- baseURL: https://api.clearstreet.io/studio/v2
+  baseurl_source: contract
   description: The Locates API from Clear Street — 2 operation(s) for locates.
   name: Clear Street Locates API
   slug: clear-street-locates-api
-- baseURL: https://api.clearstreet.com
-  baseurl_source: declared
+- baseURL: https://api.clearstreet.io/studio/v2
+  baseurl_source: contract
   description: The Margin API from Clear Street — 2 operation(s) for margin.
   name: Clear Street Margin API
   slug: clear-street-margin-api
-- baseURL: https://api.clearstreet.com
-  baseurl_source: declared
+- baseURL: https://api.clearstreet.io/studio/v2
+  baseurl_source: contract
   description: The Margin Simulations API from Clear Street — 2 operation(s) for margin simulations.
   name: Clear Street Margin Simulations API
   slug: clear-street-margin-simulations-api
@@ -117,28 +122,28 @@ apis:
   description: Thread-centric AI assistant for conversational trading. Create threads to start conversations, poll response objects for in-progress output, and read finalized messages from thread history. Thread/mes
   name: Clear Street Omni AI API
   slug: clear-street-omni-ai-api
-- baseURL: https://api.clearstreet.com
-  baseurl_source: declared
+- baseURL: https://api.clearstreet.io/studio/v2
+  baseurl_source: contract
   description: The Orders API from Clear Street — 6 operation(s) for orders.
   name: Clear Street Orders API
   slug: clear-street-orders-api
-- baseURL: https://api.clearstreet.com
-  baseurl_source: declared
+- baseURL: https://api.clearstreet.io/studio/v2
+  baseurl_source: contract
   description: The Performance API from Clear Street — 1 operation(s) for performance.
   name: Clear Street Performance API
   slug: clear-street-performance-api
-- baseURL: https://api.clearstreet.com
-  baseurl_source: declared
+- baseURL: https://api.clearstreet.io/studio/v2
+  baseurl_source: contract
   description: The PNL API from Clear Street — 3 operation(s) for pnl.
   name: Clear Street PNL API
   slug: clear-street-pnl-api
-- baseURL: https://api.clearstreet.com
-  baseurl_source: declared
+- baseURL: https://api.clearstreet.io/studio/v2
+  baseurl_source: contract
   description: The Positions API from Clear Street — 6 operation(s) for positions.
   name: Clear Street Positions API
   slug: clear-street-positions-api
-- baseURL: https://api.clearstreet.com
-  baseurl_source: declared
+- baseURL: https://api.clearstreet.io/studio/v2
+  baseurl_source: contract
   description: The Rates API from Clear Street — 1 operation(s) for rates.
   name: Clear Street Rates API
   slug: clear-street-rates-api
@@ -412,6 +417,16 @@ common:
   title: ''
   type: DataModel
   url: data-model/clear-street-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/clear-street/deprecation/clear-street-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/clear-street-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clear-street/compliance/clear-street-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clear-street-compliance.yml
 created: '2026-08-02'
 description: 'Clear Street is a New York–based financial technology firm building independent, cloud-native prime brokerage, clearing, and execution infrastructure for institutional and active individual traders. It is a FINRA/SIPC member broker-dealer, a CFTC-registered Futures Commission Merchant, and FCA-authorised in the UK. Clear Street ships three public API surfaces: the Clear Street Trading API (OpenAPI 3.1, api.clearstreet.com) covering accounts, orders, executions, positions, instruments, market data, screeners, watchlists and the Omni AI financial copilot; the Clear Street Studio API (OpenAPI 3.0, prime-brokerage holdings, locates, easy-borrows, P&L, and Reg-T/portfolio margin) with a companion WebSocket activity stream; and an OAuth-protected remote MCP server for AI agents. First-party SDKs ship for Python, TypeScript, Go and Kotlin/Java, alongside a Go CLI (clst) and a published set of open Agent Skills.'
 image: https://clear-street.github.io/docs/assets/logo.png
@@ -424,14 +439,14 @@ modified: '2026-08-02'
 name: Clear Street
 nav: Providers
 network: true
-overview: 'Clear Street publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including API (Trades and Uploads), Accounts API, API version API, and 20 more. Tagged areas include Company, Financial Services, Capital Markets, Prime Brokerage, and Trading.
+overview: 'Clear Street publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including API (Trades and Uploads), Accounts API, API version API, and 20 more. Tagged areas include Company, Financial Services, Capital Markets, Prime Brokerage, and Trading.
 
 
   The Clear Street catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Clear Street''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, CLI, and 32 more developer resources.'
-random_paper: 3
+  Clear Street''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, CLI, and 34 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -452,28 +467,51 @@ scopes:
   summary_line: 5 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 62.3
+  composite: 61.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.3
+      facet: regulatory
+      mean: 20.6
+      score: 42.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 57.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.07
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 60.4
+    contract_quality: 61.7
     developer_ergonomics: 85.7
     discoverability: 80.0
-    operational_transparency: 44.7
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -490,8 +528,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 42.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

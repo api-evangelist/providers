@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Chaletiste Fr Agentic Access
+  name: Chaletiste Agentic Access
   operation_count: 15
   slug: chaletiste-fr-agentic-access
   summary_line: 15 operations · 3 acting
@@ -53,11 +57,13 @@ apis:
   slug: chaletiste-fr-calculs-api
 - baseURL: https://chaletiste.fr
   baseurl_source: declared
+  conformant_ops: 1
   description: Fichiers JSON statiques, régénérés chaque nuit.
   name: Chaletiste Données API
   slug: chaletiste-fr-donn-es-api
 - baseURL: https://chaletiste.fr
   baseurl_source: declared
+  conformant_ops: 1
   description: Recherche, comparaison et serveur MCP (fonctions serverless).
   name: Chaletiste Recherche API
   slug: chaletiste-fr-recherche-api
@@ -195,14 +201,14 @@ modified: '2026-11-03'
 name: Chaletiste
 nav: Providers
 network: true
-overview: 'Chaletiste publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calculs API, Données API, Recherche API, and 1 more. Tagged areas include Company, Data, Real Estate, Construction, and Open Data.
+overview: 'Chaletiste publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Calculs API, Données API, Recherche API, and 1 more. Tagged areas include Company, Data, Real Estate, Construction, and Open Data.
 
 
   The Chaletiste catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Chaletiste''s developer surface includes documentation, API reference, getting-started guide, and 17 more developer resources.'
-random_paper: 3
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -218,21 +224,51 @@ rules:
   slug: chaletiste-fr-rules
 score:
   band: thin
-  composite: 26.9
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 13.3
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.92
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 57.4
-    developer_ergonomics: 19.0
-    discoverability: 65.0
+    contract_quality: 64.5
+    developer_ergonomics: 38.1
+    discoverability: 75.0
     operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - france
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -247,16 +283,16 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Chaletiste Fr Domain Security
+  name: Chaletiste Domain Security
   slug: chaletiste-fr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: chaletiste-fr

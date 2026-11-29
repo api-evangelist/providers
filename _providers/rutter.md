@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
-    idempotency: verified
+    event_surface_described: verified
+    idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: mostly
+    operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
+- acting_count: 116
   human_in_the_loop: 0
   name: Rutter Agentic Access
-  operation_count: 26
+  operation_count: 288
   slug: rutter-agentic-access
-  summary_line: 26 operations · 9 acting
+  summary_line: 288 operations · 116 acting
 api_count: 2
 apis:
 - description: The Rutter Commerce API enables reading and writing data to all major commerce platforms through a unified API, supporting platforms like Shopify, WooCommerce, Amazon, and more.
@@ -199,7 +203,7 @@ apis:
   description: Webhook configuration and management
   name: Rutter Webhooks API
   slug: rutter-webhooks-api
-artifact_total: 115
+artifact_total: 147
 asyncapis:
 - description: ''
   name: Rutter Webhooks
@@ -471,6 +475,21 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/RutterAPI
+- group: other
+  href: https://artifacts.apis.io/rutter/privacy/rutter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rutter-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/rutter/deprecation/rutter-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/rutter-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rutter/compliance/rutter-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rutter-compliance.yml
 created: '2026-03-16'
 description: Rutter is the leading unified RESTful API for B2B financial products that connects to over 60 commerce, payments, accounting, and ads platforms through a single API. Trusted by companies like Airwallex, Mercury, and Ramp, Rutter enables developers to read, update, write, and remove data across major business platforms with a unified data model and idempotency guarantees for financial data. The API supports OAuth2 and Basic authentication, versioning via the X-Rutter-Version header, cursor-based pagination, and asynchronous request processing.
 examples:
@@ -485,26 +504,41 @@ examples:
   slug: rutter-list-orders-example
 finops:
 - has_sources: true
-  method: generated
+  method: derived
   name: Rutter Finops
   primary_unit: ''
-  service_category: Unified API / Commerce + Accounting Integration
+  service_category: ''
   slug: rutter-finops
-  template: false
+  template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rutter.png
 json_schemas:
+- name: ACPCancelCheckoutSessionRequest
+  property_count: 0
+  slug: rutter-acpcancel-checkout-session-request
 - name: ACPCheckoutSession
   property_count: 12
   slug: rutter-acpcheckout-session
+- name: ACPCompleteCheckoutSessionRequest
+  property_count: 2
+  slug: rutter-acpcomplete-checkout-session-request
 - name: ACPCompleteCheckoutSessionResponse
   property_count: 13
   slug: rutter-acpcomplete-checkout-session-response
+- name: ACPCreateCheckoutSessionRequest
+  property_count: 3
+  slug: rutter-acpcreate-checkout-session-request
+- name: ACPUpdateCheckoutSessionRequest
+  property_count: 4
+  slug: rutter-acpupdate-checkout-session-request
 - name: AdsAccountResponseWithConnection
   property_count: 2
   slug: rutter-ads-account-response-with-connection
 - name: AggregateAccountingMetricResponse
   property_count: 35
   slug: rutter-aggregate-accounting-metric-response
+- name: AsynchronousJob
+  property_count: 4
+  slug: rutter-asynchronous-job
 - name: BankAccountBalanceResponseWithConnection
   property_count: 2
   slug: rutter-bank-account-balance-response-with-connection
@@ -517,6 +551,9 @@ json_schemas:
 - name: CampaignResponseWithConnection
   property_count: 2
   slug: rutter-campaign-response-with-connection
+- name: CollectionResponseWithConnection
+  property_count: 2
+  slug: rutter-collection-response-with-connection
 - name: Rutter Connection
   property_count: 5
   slug: rutter-connection
@@ -541,24 +578,63 @@ json_schemas:
 - name: CreateEntityWithCustomFieldsPage
   property_count: 3
   slug: rutter-create-entity-with-custom-fields-page
+- name: CreateOrderBody
+  property_count: 1
+  slug: rutter-create-order-body
+- name: CreateOrderFulfillmentBody
+  property_count: 1
+  slug: rutter-create-order-fulfillment-body
+- name: CreateOrderFulfillmentResponse
+  property_count: 0
+  slug: rutter-create-order-fulfillment-response
+- name: CreateOrderResponse
+  property_count: 1
+  slug: rutter-create-order-response
+- name: CreateProductResponse
+  property_count: 0
+  slug: rutter-create-product-response
 - name: CreateSupplierEnablementMerchantCardActivationRequest
   property_count: 1
   slug: rutter-create-supplier-enablement-merchant-card-activation-request
+- name: CreateVariantBody
+  property_count: 1
+  slug: rutter-create-variant-body
+- name: DeleteProductResponse
+  property_count: 2
+  slug: rutter-delete-product-response
+- name: ExchangeTokenBody
+  property_count: 3
+  slug: rutter-exchange-token-body
+- name: ExchangeTokenResponse
+  property_count: 6
+  slug: rutter-exchange-token-response
 - name: GetBalanceResponse
   property_count: 2
   slug: rutter-get-balance-response
 - name: GetConnectionStatusResponse
   property_count: 2
   slug: rutter-get-connection-status-response
+- name: GetCustomerGroupResponseWithConnection
+  property_count: 2
+  slug: rutter-get-customer-group-response-with-connection
+- name: GetCustomerResponse
+  property_count: 2
+  slug: rutter-get-customer-response
 - name: GetJsonPathConfigResponse
   property_count: 1
   slug: rutter-get-json-path-config-response
+- name: GetOrderResponse
+  property_count: 2
+  slug: rutter-get-order-response
 - name: GetPayoutsResponse
   property_count: 2
   slug: rutter-get-payouts-response
 - name: GetRequestResponse
   property_count: 1
   slug: rutter-get-request-response
+- name: GetStoreResponse
+  property_count: 2
+  slug: rutter-get-store-response
 - name: GetSupplierEnablementEnrichmentsResponse
   property_count: 8
   slug: rutter-get-supplier-enablement-enrichments-response
@@ -574,6 +650,9 @@ json_schemas:
 - name: HrisEmployeePayrollRunResponseWithConnection
   property_count: 2
   slug: rutter-hris-employee-payroll-run-response-with-connection
+- name: InventoryEventResponseWithConnection
+  property_count: 2
+  slug: rutter-inventory-event-response-with-connection
 - name: Rutter Invoice
   property_count: 7
   slug: rutter-invoice
@@ -595,6 +674,18 @@ json_schemas:
 - name: ListCampaignResponseWithConnection
   property_count: 3
   slug: rutter-list-campaign-response-with-connection
+- name: ListCollectionResponseWithConnection
+  property_count: 3
+  slug: rutter-list-collection-response-with-connection
+- name: ListCustomerGroupsResponseWithConnection
+  property_count: 3
+  slug: rutter-list-customer-groups-response-with-connection
+- name: ListCustomersResponse
+  property_count: 3
+  slug: rutter-list-customers-response
+- name: ListEventResponse
+  property_count: 2
+  slug: rutter-list-event-response
 - name: ListHrisDepartmentResponseWithConnection
   property_count: 3
   slug: rutter-list-hris-department-response-with-connection
@@ -610,9 +701,18 @@ json_schemas:
 - name: ListHrisOrganizationResponseWithConnection
   property_count: 3
   slug: rutter-list-hris-organization-response-with-connection
+- name: ListInventoryEventResponseWithConnection
+  property_count: 3
+  slug: rutter-list-inventory-event-response-with-connection
+- name: ListOrdersResponse
+  property_count: 3
+  slug: rutter-list-orders-response
 - name: ListPayoutsResponse
   property_count: 3
   slug: rutter-list-payouts-response
+- name: ListProductsResponse
+  property_count: 3
+  slug: rutter-list-products-response
 - name: ListSubscriptionsResponse
   property_count: 3
   slug: rutter-list-subscriptions-response
@@ -652,12 +752,27 @@ json_schemas:
 - name: UCPCreateCheckoutSessionResponse
   property_count: 10
   slug: rutter-ucpcreate-checkout-session-response
+- name: UCPGetCheckoutSessionResponse
+  property_count: 10
+  slug: rutter-ucpget-checkout-session-response
+- name: UCPUpdateCheckoutSessionRequest
+  property_count: 4
+  slug: rutter-ucpupdate-checkout-session-request
+- name: UCPUpdateCheckoutSessionResponse
+  property_count: 10
+  slug: rutter-ucpupdate-checkout-session-response
 - name: UpdateJsonPathConfigResponse
   property_count: 1
   slug: rutter-update-json-path-config-response
+- name: UpdateVariantBody
+  property_count: 1
+  slug: rutter-update-variant-body
 - name: VariantResponse
   property_count: 1
   slug: rutter-variant-response
+- name: VerifyAuthResponse
+  property_count: 5
+  slug: rutter-verify-auth-response
 - name: WebhookConfigResponse
   property_count: 8
   slug: rutter-webhook-config-response
@@ -681,18 +796,18 @@ modified: '2026-11-05'
 name: Rutter
 nav: Providers
 network: true
-overview: 'Rutter publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting API, Ads API, Banking API, and 27 more. Tagged areas include Accounting, B2B, Commerce, Financial Data, and Payments.
+overview: 'Rutter publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Accounting API, Ads API, Banking API, and 27 more. Tagged areas include Accounting, B2B, Commerce, Financial Data, and Payments.
 
 
   The Rutter catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Rutter''s developer surface includes changelog, sandbox, authentication, documentation, pricing, engineering blog, signup flow, and 46 more developer resources.'
+  Rutter''s developer surface includes changelog, sandbox, authentication, documentation, pricing, engineering blog, signup flow, and 49 more developer resources.'
 plans:
 - name: Rutter Plans Pricing
   plan_count: 2
   slug: rutter-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Rutter Rate Limits
@@ -735,23 +850,40 @@ rules:
   slug: rutter-spectral-rules
 score:
   band: strong
-  composite: 64.8
+  composite: 63.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.55
+      facet: regulatory
+      mean: 19.5
+      score: 23.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.51
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 47
     catalog_earned: 70.8
     catalog_earned_first_party: 16.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 29.2
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 55.3
     contract_governance: 35.6
-    contract_quality: 61.7
+    contract_quality: 66.4
     developer_ergonomics: 68.5
-    discoverability: 64.3
-    operational_transparency: 84.2
-  previous_composite: 35.6
+    discoverability: 75.0
+    operational_transparency: 81.0
+  previous_composite: 63.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -768,9 +900,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 23.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

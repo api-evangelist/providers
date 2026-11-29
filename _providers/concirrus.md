@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -118,6 +122,16 @@ common:
   title: ''
   type: Resources
   url: https://concirrus.ai/whitepaper-podcasts-webinars-downloads/
+- group: other
+  href: https://artifacts.apis.io/concirrus/privacy/concirrus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/concirrus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/concirrus/compliance/concirrus-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/concirrus-compliance.yml
 created: '2026-07-25'
 description: 'Concirrus Ltd is a London-headquartered insurtech founded in 2012 that builds AI-driven underwriting software for the specialty and commercial insurance market — marine (hull, cargo, P&I), aviation, construction, property, and political violence and terrorism. Its platform (Quest, Marine One, the Underwriting Workbench, Exposure Management, Loss Run Intelligence, and an "Enterprise Model" universal submission-ingestion layer) ingests broker submissions, structures the risk data, scores behavioural risk, and returns rating and exposure decisions to carriers, MGAs and brokers — much of it aimed at the Lloyd''s and London subscription market. Concirrus is a vendor to insurers rather than an insurer itself, so it touches quote and rating rather than bind, issue or FNOL. Its API posture is partner-gated: marketing describes "a modular, API first platform" and "seamless integration with London Market platforms", but as of 2026-07-25 there is no public developer portal, no published
   API reference, no downloadable OpenAPI/Swagger, no Postman collection, and no public GraphQL or webhook catalog. Every developer and docs hostname probed (developer./developers./docs./api. on both concirrus.com and concirrus.ai) does not resolve, and every on-site developer path returns 404. Integration is obtained through a commercial engagement or the partner ecosystem programme, not self-serve signup. No ACORD, AL3, NGDS or ACORD XML reference appears anywhere on the public site. Concirrus does publish a real compliance posture: in August 2025 it announced ISO/IEC 42001 (AI management), ISO/IEC 27001 (information security) and SOC 2 certification, claiming to be the first insurtech to hold all three — though no trust center or downloadable report accompanies the announcement.'
@@ -130,13 +144,24 @@ network: true
 overview: 'Concirrus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Insurtech, Specialty Insurance, and Marine Insurance.
 
 
-  Concirrus'' developer surface includes engineering blog, YouTube channel, and 16 more developer resources.'
-random_paper: 0
+  Concirrus'' developer surface includes engineering blog, YouTube channel, and 18 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 11.9
+  composite: 12.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.77
+      facet: regulatory
+      mean: 16.6
+      score: 11.5
+      weight: 0.15
+    base: 12.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.12
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -144,7 +169,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -158,7 +183,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 11.9
+  previous_composite: 12.1
   provenance:
     conformance: first-party
   regulatory:
@@ -166,9 +191,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

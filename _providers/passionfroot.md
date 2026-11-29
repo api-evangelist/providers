@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.6
-  scored_at: '2026-11-06'
+  score: 9.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -140,6 +144,36 @@ common:
   title: ''
   type: Plans
   url: plans/passionfroot-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/passionfroot/terms/passionfroot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/passionfroot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/passionfroot/privacy/passionfroot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/passionfroot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/passionfroot/compliance/passionfroot-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/passionfroot-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/passionfroot/eligibility/passionfroot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/passionfroot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/passionfroot/ai-preferences/passionfroot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/passionfroot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/passionfroot/data-license/passionfroot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/passionfroot-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: Passionfroot is an end-user SaaS marketplace with no platform API — api., docs. and developers.passionfroot.me have no DNS record at all, /developers and /api 404 on the marketing site, and the workspace app talks to its own origin over a Rocicorp Zero sync endpoint (/api/zero/push) rather than a documented public interface.
@@ -170,21 +204,32 @@ network: true
 overview: 'Passionfroot is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software-as-a-Service, Creator Economy, Marketplace, and Sponsorships.
 
 
-  Passionfroot''s developer surface includes support, engineering blog, pricing, signup flow, changelog, and 17 more developer resources.'
+  Passionfroot''s developer surface includes support, engineering blog, pricing, signup flow, changelog, and 23 more developer resources.'
 plans:
 - name: Passionfroot Plans Pricing
   plan_count: 1
   slug: passionfroot-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Passionfroot Rate Limits
   slug: passionfroot-rate-limits
 score:
   band: thin
-  composite: 30.0
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 19.5
+      score: 16.1
+      weight: 0.15
+    base: 31.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.73
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -192,12 +237,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 55.0
-    operational_transparency: 34.2
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -206,7 +251,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 30.0
+  previous_composite: 30.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -220,9 +265,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

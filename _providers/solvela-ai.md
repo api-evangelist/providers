@@ -27,28 +27,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-06'
+  score: 40.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Solvela Ai Agentic Access
+  name: Solvela Agentic Access
   operation_count: 4
   slug: solvela-ai-agentic-access
   summary_line: 4 operations · 1 acting
@@ -56,11 +60,13 @@ api_count: 1
 apis:
 - baseURL: https://api.solvela.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from Solvela — 1 operation(s) for health.
   name: Solvela Health API
   slug: solvela-ai-health-api
 - baseURL: https://api.solvela.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Models API from Solvela — 1 operation(s) for models.
   name: Solvela Models API
   slug: solvela-ai-models-api
@@ -245,12 +251,22 @@ common:
   title: ''
   type: Security
   url: https://github.com/solvela-ai/solvela/blob/main/SECURITY.md
+- group: commercial
+  href: https://artifacts.apis.io/solvela-ai/terms/solvela-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/solvela-ai-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/solvela-ai/data-license/solvela-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/solvela-ai-data-license.yml
 created: '2026-09-19'
 description: 'Solvela is a Solana-native payment gateway for AI agents: an OpenAI-compatible LLM proxy at api.solvela.ai where every paid request is settled per call in USDC-SPL over the x402 protocol (HTTP 402 challenge, signed payment, retry) with no API key and no account, plus a trustless on-chain escrow scheme, a spend-down voucher channel, a 15-dimension smart router across 44 models from six upstream providers (OpenAI, Anthropic, Google, xAI, DeepSeek, NVIDIA NIM), an A2A 0.3.0 agent card, a stdio MCP server and SDKs in TypeScript, Python, Go and Rust. The gateway is open source (BUSL-1.1 gateway, Apache-2.0 libraries) at github.com/solvela-ai/solvela.'
 finops:
 - has_sources: true
   method: derived
-  name: Solvela Ai Finops
+  name: Solvela Finops
   primary_unit: million input tokens
   service_category: ''
   slug: solvela-ai-finops
@@ -268,21 +284,21 @@ modified: '2026-09-19'
 name: Solvela
 nav: Providers
 network: true
-overview: 'Solvela publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Models API, Receipts API, and 1 more. Tagged areas include Company, Payments, Artificial Intelligence, LLM Gateway, and x402.
+overview: 'Solvela publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Health API, Models API, Receipts API, and 1 more. Tagged areas include Company, Payments, Artificial Intelligence, LLM Gateway, and x402.
 
 
   The Solvela catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Solvela''s developer surface includes authentication, documentation, getting-started guide, pricing, changelog, support, sandbox, and 29 more developer resources.'
+  Solvela''s developer surface includes authentication, documentation, getting-started guide, pricing, changelog, support, sandbox, and 31 more developer resources.'
 plans:
-- name: Solvela Ai Plans Pricing
+- name: Solvela Plans Pricing
   plan_count: 8
   slug: solvela-ai-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 8
-  name: Solvela Ai Rate Limits
+  name: Solvela Rate Limits
   slug: solvela-ai-rate-limits
 rules:
 - authorship: generated
@@ -298,24 +314,41 @@ rules:
     warn: 1
   slug: solvela-ai-rules
 score:
-  band: developing
-  composite: 48.9
+  band: strong
+  composite: 56.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.05
+      facet: regulatory
+      mean: 19.5
+      score: 19.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.07
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 55.4
-    developer_ergonomics: 51.8
+    contract_quality: 64.1
+    developer_ergonomics: 68.5
     discoverability: 65.0
-    operational_transparency: 47.4
-  previous_composite: 54.0
+    operational_transparency: 57.1
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -332,24 +365,24 @@ score:
     regime: Payments
     regime_id: payments
     score: 19.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/solvela-ai/solvela-ai-2026-10-11T130108.png
 security:
 - kind: authentication
-  name: Solvela Ai Authentication
+  name: Solvela Authentication
   slug: solvela-ai-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Solvela Ai Domain Security
+  name: Solvela Domain Security
   slug: solvela-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Solvela Ai Vulnerability Disclosure
+  name: Solvela Vulnerability Disclosure
   slug: solvela-ai-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 3

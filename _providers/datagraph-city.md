@@ -12,21 +12,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-06'
+  score: 42.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 2
-  name: Datagraph City Agentic Access
+  name: DataGraph.city Agentic Access
   operation_count: 33
   slug: datagraph-city-agentic-access
   summary_line: 33 operations · 11 acting · 2 human-in-the-loop
@@ -142,7 +147,7 @@ apis:
   description: The .well Known API from DataGraph.city — 3 operation(s) for .well known.
   name: DataGraph.city .well Known API
   slug: datagraph-city-well-known-api
-artifact_total: 32
+artifact_total: 37
 common:
 - group: agent
   href: https://artifacts.apis.io/datagraph-city/agentic-access/datagraph-city-agentic-access.yml
@@ -250,6 +255,9 @@ common:
 created: '2026-11-05'
 description: DataGraph.city provides AI‑assisted querying of urban data across multiple cities via the Model Context Protocol (MCP). Users can obtain free API keys for personal use and paid plans for commercial applications. The platform offers GraphRAG‑powered city intelligence, enabling natural‑language queries about properties, transit, civic programs, and more, without writing code. It is currently in private beta, offering documentation, quick‑start guides, and pricing information on its website.
 json_schemas:
+- name: BillingPortalResponse
+  property_count: 1
+  slug: datagraph-city-billing-portal-response
 - name: Body_token_token_post
   property_count: 8
   slug: datagraph-city-body-token-token-post
@@ -262,6 +270,18 @@ json_schemas:
 - name: QueryResponse
   property_count: 5
   slug: datagraph-city-query-response
+- name: ResetKeyRequest
+  property_count: 1
+  slug: datagraph-city-reset-key-request
+- name: ResetKeyResponse
+  property_count: 1
+  slug: datagraph-city-reset-key-response
+- name: SignupRequest
+  property_count: 2
+  slug: datagraph-city-signup-request
+- name: SignupResponse
+  property_count: 5
+  slug: datagraph-city-signup-response
 - name: UsageStatsResponse
   property_count: 7
   slug: datagraph-city-usage-stats-response
@@ -282,14 +302,14 @@ modified: '2026-11-05'
 name: DataGraph.city
 nav: Providers
 network: true
-overview: 'DataGraph.city publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Analytics API, Api Key API, and 16 more. Tagged areas include Urban Data, Artificial Intelligence, MCP, Graph RAG, and Private Beta.
+overview: 'DataGraph.city publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Admin API, Analytics API, Api Key API, and 16 more. Tagged areas include Urban Data, Artificial Intelligence, MCP, Graph RAG, and Private Beta.
 
 
   The DataGraph.city catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   DataGraph.city''s developer surface includes signup flow, authentication, documentation, getting-started guide, pricing, and 17 more developer resources.'
-random_paper: 10
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -304,22 +324,47 @@ rules:
     warn: 3
   slug: datagraph-city-rules
 score:
-  band: developing
-  composite: 39.7
+  band: thin
+  composite: 37.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.3
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 55.3
+    contract_quality: 57.1
     developer_ergonomics: 35.1
-    discoverability: 61.7
+    discoverability: 65.0
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -335,20 +380,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Datagraph City Authentication
+  name: DataGraph.city Authentication
   slug: datagraph-city-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Datagraph City Domain Security
+  name: DataGraph.city Domain Security
   slug: datagraph-city-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

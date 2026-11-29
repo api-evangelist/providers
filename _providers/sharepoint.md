@@ -25,33 +25,37 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
-  human_in_the_loop: 0
-  name: Sharepoint Agentic Access
-  operation_count: 15
+- acting_count: 843
+  human_in_the_loop: 6
+  name: Microsoft SharePoint Agentic Access
+  operation_count: 2047
   slug: sharepoint-agentic-access
-  summary_line: 15 operations · 5 acting
-api_count: 14
+  summary_line: 2047 operations · 843 acting · 6 human-in-the-loop
+api_count: 1
 apis:
 - description: Client-side object model for SharePoint that provides access to SharePoint objects through .NET managed or JavaScript libraries.
   name: SharePoint CSOM (Client-Side Object Model)
@@ -59,36 +63,6 @@ apis:
 - description: SharePoint webhooks provide a way to get notified about changes to SharePoint lists and document libraries.
   name: SharePoint Webhooks API
   slug: webhooks-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: File upload, download, and management
-  name: Microsoft SharePoint Files API
-  slug: sharepoint-files-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: List item operations
-  name: Microsoft SharePoint Items API
-  slug: sharepoint-items-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: List and library operations
-  name: Microsoft SharePoint Lists API
-  slug: sharepoint-lists-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: Search query operations
-  name: Microsoft SharePoint Search API
-  slug: sharepoint-search-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: Site and web operations
-  name: Microsoft SharePoint Sites API
-  slug: sharepoint-sites-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
-  baseurl_source: declared
-  description: User profile operations
-  name: Microsoft SharePoint User Profiles API
-  slug: sharepoint-user-profiles-api
 - description: 'The Microsoft Graph SharePoint Sites API provides access to SharePoint sites, lists, and document libraries through the unified Microsoft Graph endpoint. It enables developers to manage site content, '
   name: Microsoft Graph SharePoint Sites API
   slug: graph-sites-api
@@ -98,21 +72,96 @@ apis:
 - description: 'The SharePoint Framework (SPFx) is a development model for building client-side web parts, extensions, and adaptive card extensions for SharePoint and Microsoft Teams. It uses modern web technologies '
   name: SharePoint Framework (SPFx)
   slug: framework
-- baseURL: https://{tenant}.sharepoint.com/_api/
+- baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: The $batch API from Microsoft SharePoint — 1 operation(s) for $batch.
-  name: Microsoft SharePoint $batch API
-  slug: microsoft-sharepoint-batch-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
+  description: The admin.edge API from Microsoft SharePoint — 3 operation(s) for admin.edge.
+  name: Microsoft SharePoint Admin.edge API
+  slug: sharepoint-admin-edge-api
+- baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: The ListItems API from Microsoft SharePoint — 2 operation(s) for listitems.
-  name: Microsoft SharePoint ListItems API
-  slug: microsoft-sharepoint-listitems-api
-- baseURL: https://{tenant}.sharepoint.com/_api/
+  description: The groups.group.Functions API from Microsoft SharePoint — 3 operation(s) for groups.group.functions.
+  name: Microsoft SharePoint Groups.group.Functions API
+  slug: sharepoint-groups-group-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: The Site API from Microsoft SharePoint — 1 operation(s) for site.
-  name: Microsoft SharePoint Site API
-  slug: microsoft-sharepoint-site-api
+  description: The groups.site API from Microsoft SharePoint — 638 operation(s) for groups.site.
+  name: Microsoft SharePoint Groups.site API
+  slug: sharepoint-groups-site-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.baseItem API from Microsoft SharePoint — 4 operation(s) for sites.baseitem.
+  name: Microsoft SharePoint Sites.base Item API
+  slug: sharepoint-sites-baseitem-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.baseSitePage API from Microsoft SharePoint — 43 operation(s) for sites.basesitepage.
+  name: Microsoft SharePoint Sites.base Site Page API
+  slug: sharepoint-sites-basesitepage-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.columnDefinition API from Microsoft SharePoint — 9 operation(s) for sites.columndefinition.
+  name: Microsoft SharePoint Sites.column Definition API
+  slug: sharepoint-sites-columndefinition-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.contentType API from Microsoft SharePoint — 26 operation(s) for sites.contenttype.
+  name: Microsoft SharePoint Sites.content Type API
+  slug: sharepoint-sites-contenttype-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.drive API from Microsoft SharePoint — 6 operation(s) for sites.drive.
+  name: Microsoft SharePoint Sites.drive API
+  slug: sharepoint-sites-drive-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.itemAnalytics API from Microsoft SharePoint — 12 operation(s) for sites.itemanalytics.
+  name: Microsoft SharePoint Sites.item Analytics API
+  slug: sharepoint-sites-itemanalytics-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.list API from Microsoft SharePoint — 89 operation(s) for sites.list.
+  name: Microsoft SharePoint Sites.list API
+  slug: sharepoint-sites-list-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.onenote API from Microsoft SharePoint — 104 operation(s) for sites.onenote.
+  name: Microsoft SharePoint Sites.onenote API
+  slug: sharepoint-sites-onenote-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.permission API from Microsoft SharePoint — 6 operation(s) for sites.permission.
+  name: Microsoft SharePoint Sites.permission API
+  slug: sharepoint-sites-permission-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.richLongRunningOperation API from Microsoft SharePoint — 4 operation(s) for sites.richlongrunningoperation.
+  name: Microsoft SharePoint Sites.rich Long Running Operation API
+  slug: sharepoint-sites-richlongrunningoperation-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.site.Actions API from Microsoft SharePoint — 2 operation(s) for sites.site.actions.
+  name: Microsoft SharePoint Sites.site.Actions API
+  slug: sharepoint-sites-site-actions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.site API from Microsoft SharePoint — 7 operation(s) for sites.site.
+  name: Microsoft SharePoint Sites.site API
+  slug: sharepoint-sites-site-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.site.Functions API from Microsoft SharePoint — 9 operation(s) for sites.site.functions.
+  name: Microsoft SharePoint Sites.site.Functions API
+  slug: sharepoint-sites-site-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.store API from Microsoft SharePoint — 310 operation(s) for sites.store.
+  name: Microsoft SharePoint Sites.store API
+  slug: sharepoint-sites-store-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The sites.user API from Microsoft SharePoint — 10 operation(s) for sites.user.
+  name: Microsoft SharePoint Sites.user API
+  slug: sharepoint-sites-user-api
 arazzos:
 - description: Find an item by title and create it only when missing, then read it back.
   name: SharePoint Ensure a List Item Exists
@@ -135,7 +184,7 @@ arazzos:
 - description: Survey a library folder, upload a file with overwrite, then read the bytes back.
   name: SharePoint Upload a Document and Verify It
   slug: sharepoint-upload-document-workflow
-artifact_total: 112
+artifact_total: 156
 collections:
 - collection_type: postman
   name: SharePoint REST Files API
@@ -463,41 +512,61 @@ common:
   title: ''
   type: StatusPage
   url: https://status.cloud.microsoft/
+- group: commercial
+  href: https://artifacts.apis.io/sharepoint/terms/sharepoint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sharepoint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sharepoint/eligibility/sharepoint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sharepoint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sharepoint/ai-preferences/sharepoint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sharepoint-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sharepoint/data-license/sharepoint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sharepoint-data-license.yml
 created: '2024'
 description: Microsoft SharePoint is a web-based collaborative platform that integrates with Microsoft Office. It provides enterprise content management, document management, and collaboration capabilities.
 examples:
 - key_count: 1
-  name: Sharepoint File Collection Example
+  name: Microsoft SharePoint File Collection Example
   slug: sharepoint-file-collection-example
 - key_count: 9
-  name: Sharepoint File Example
+  name: Microsoft SharePoint File Example
   slug: sharepoint-file-example
 - key_count: 1
-  name: Sharepoint List Collection Example
+  name: Microsoft SharePoint List Collection Example
   slug: sharepoint-list-collection-example
 - key_count: 6
-  name: Sharepoint List Create Request Example
+  name: Microsoft SharePoint List Create Request Example
   slug: sharepoint-list-create-request-example
 - key_count: 9
-  name: Sharepoint List Example
+  name: Microsoft SharePoint List Example
   slug: sharepoint-list-example
 - key_count: 1
-  name: Sharepoint List Item Collection Example
+  name: Microsoft SharePoint List Item Collection Example
   slug: sharepoint-list-item-collection-example
 - key_count: 2
-  name: Sharepoint List Item Create Request Example
+  name: Microsoft SharePoint List Item Create Request Example
   slug: sharepoint-list-item-create-request-example
 - key_count: 6
-  name: Sharepoint List Item Example
+  name: Microsoft SharePoint List Item Example
   slug: sharepoint-list-item-example
 - key_count: 1
-  name: Sharepoint Search Result Example
+  name: Microsoft SharePoint Search Result Example
   slug: sharepoint-search-result-example
 - key_count: 7
-  name: Sharepoint User Profile Example
+  name: Microsoft SharePoint User Profile Example
   slug: sharepoint-user-profile-example
 - key_count: 9
-  name: Sharepoint Web Example
+  name: Microsoft SharePoint Web Example
   slug: sharepoint-web-example
 features:
 - description: Create, read, update, and delete SharePoint sites and subsites.
@@ -527,7 +596,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Sharepoint Finops
+  name: Microsoft SharePoint Finops
   primary_unit: ''
   service_category: Collaboration / Document Management SaaS
   slug: sharepoint-finops
@@ -545,6 +614,12 @@ integrations:
 - description: SharePoint powers file storage and document collaboration in Microsoft Teams.
   name: Teams
 json_schemas:
+- name: Base collection pagination and count responses
+  property_count: 2
+  slug: sharepoint-base-collection-pagination-count-response
+- name: Base delta function response
+  property_count: 2
+  slug: sharepoint-base-delta-function-response
 - name: FileCollection
   property_count: 1
   slug: sharepoint-file-collection
@@ -572,6 +647,105 @@ json_schemas:
 - name: List
   property_count: 9
   slug: sharepoint-list
+- name: microsoft.graph.baseItem
+  property_count: 13
+  slug: sharepoint-microsoft-graph-base-item
+- name: microsoft.graph.baseSitePage
+  property_count: 16
+  slug: sharepoint-microsoft-graph-base-site-page
+- name: microsoft.graph.browserSite
+  property_count: 14
+  slug: sharepoint-microsoft-graph-browser-site
+- name: microsoft.graph.columnDefinition
+  property_count: 34
+  slug: sharepoint-microsoft-graph-column-definition
+- name: microsoft.graph.columnLink
+  property_count: 3
+  slug: sharepoint-microsoft-graph-column-link
+- name: microsoft.graph.contentType
+  property_count: 21
+  slug: sharepoint-microsoft-graph-content-type
+- name: CopyNotebookModel
+  property_count: 16
+  slug: sharepoint-microsoft-graph-copy-notebook-model
+- name: microsoft.graph.driveItem
+  property_count: 46
+  slug: sharepoint-microsoft-graph-drive-item
+- name: driveRecipient
+  property_count: 4
+  slug: sharepoint-microsoft-graph-drive-recipient
+- name: microsoft.graph.drive
+  property_count: 24
+  slug: sharepoint-microsoft-graph-drive
+- name: microsoft.graph.horizontalSection
+  property_count: 5
+  slug: sharepoint-microsoft-graph-horizontal-section
+- name: microsoft.graph.itemActivity
+  property_count: 6
+  slug: sharepoint-microsoft-graph-item-activity
+- name: microsoft.graph.itemActivityStat
+  property_count: 12
+  slug: sharepoint-microsoft-graph-item-activity-stat
+- name: microsoft.graph.itemAnalytics
+  property_count: 5
+  slug: sharepoint-microsoft-graph-item-analytics
+- name: itemReference
+  property_count: 9
+  slug: sharepoint-microsoft-graph-item-reference
+- name: mailboxSettings
+  property_count: 10
+  slug: sharepoint-microsoft-graph-mailbox-settings
+- name: microsoft.graph.notebook
+  property_count: 16
+  slug: sharepoint-microsoft-graph-notebook
+- name: microsoft.graph.onenotePage
+  property_count: 15
+  slug: sharepoint-microsoft-graph-onenote-page
+- name: microsoft.graph.onenote
+  property_count: 8
+  slug: sharepoint-microsoft-graph-onenote
+- name: microsoft.graph.onenoteSection
+  property_count: 14
+  slug: sharepoint-microsoft-graph-onenote-section
+- name: microsoft.graph.permission
+  property_count: 13
+  slug: sharepoint-microsoft-graph-permission
+- name: microsoft.graph.richLongRunningOperation
+  property_count: 11
+  slug: sharepoint-microsoft-graph-rich-long-running-operation
+- name: microsoft.graph.sectionGroup
+  property_count: 14
+  slug: sharepoint-microsoft-graph-section-group
+- name: microsoft.graph.sitePage
+  property_count: 24
+  slug: sharepoint-microsoft-graph-site-page
+- name: microsoft.graph.site
+  property_count: 34
+  slug: sharepoint-microsoft-graph-site
+- name: microsoft.graph.subscription
+  property_count: 19
+  slug: sharepoint-microsoft-graph-subscription
+- name: microsoft.graph.termStore.group
+  property_count: 8
+  slug: sharepoint-microsoft-graph-term-store-group
+- name: microsoft.graph.termStore.relation
+  property_count: 6
+  slug: sharepoint-microsoft-graph-term-store-relation
+- name: microsoft.graph.termStore.set
+  property_count: 10
+  slug: sharepoint-microsoft-graph-term-store-set
+- name: microsoft.graph.termStore.store
+  property_count: 6
+  slug: sharepoint-microsoft-graph-term-store-store
+- name: microsoft.graph.termStore.term
+  property_count: 10
+  slug: sharepoint-microsoft-graph-term-store-term
+- name: microsoft.graph.user
+  property_count: 139
+  slug: sharepoint-microsoft-graph-user
+- name: webPartPosition
+  property_count: 5
+  slug: sharepoint-microsoft-graph-web-part-position
 - name: SearchResult
   property_count: 1
   slug: sharepoint-search-result
@@ -582,37 +756,37 @@ json_schemas:
   property_count: 9
   slug: sharepoint-web
 json_structures:
-- name: Sharepoint File Collection Structure
+- name: Microsoft SharePoint File Collection Structure
   property_count: 1
   slug: sharepoint-file-collection-structure
-- name: Sharepoint File Structure
+- name: Microsoft SharePoint File Structure
   property_count: 9
   slug: sharepoint-file-structure
-- name: Sharepoint List Collection Structure
+- name: Microsoft SharePoint List Collection Structure
   property_count: 1
   slug: sharepoint-list-collection-structure
-- name: Sharepoint List Create Request Structure
+- name: Microsoft SharePoint List Create Request Structure
   property_count: 6
   slug: sharepoint-list-create-request-structure
-- name: Sharepoint List Item Collection Structure
+- name: Microsoft SharePoint List Item Collection Structure
   property_count: 1
   slug: sharepoint-list-item-collection-structure
-- name: Sharepoint List Item Create Request Structure
+- name: Microsoft SharePoint List Item Create Request Structure
   property_count: 2
   slug: sharepoint-list-item-create-request-structure
-- name: Sharepoint List Item Structure
+- name: Microsoft SharePoint List Item Structure
   property_count: 6
   slug: sharepoint-list-item-structure
-- name: Sharepoint List Structure
+- name: Microsoft SharePoint List Structure
   property_count: 9
   slug: sharepoint-list-structure
-- name: Sharepoint Search Result Structure
+- name: Microsoft SharePoint Search Result Structure
   property_count: 1
   slug: sharepoint-search-result-structure
-- name: Sharepoint User Profile Structure
+- name: Microsoft SharePoint User Profile Structure
   property_count: 7
   slug: sharepoint-user-profile-structure
-- name: Sharepoint Web Structure
+- name: Microsoft SharePoint Web Structure
   property_count: 9
   slug: sharepoint-web-structure
 jsonld:
@@ -629,21 +803,21 @@ modified: '2026-11-05'
 name: Microsoft SharePoint
 nav: Providers
 network: true
-overview: 'Microsoft SharePoint is listed with 14 APIs on the [APIs.io](https://apis.io/) network, including Files API, Items API, Lists API, and 11 more. Tagged areas include Collaboration, Document Management, Enterprise Content Management, Intranet, and Microsoft.
+overview: 'Microsoft SharePoint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Admin.edge API, Groups.group.Functions API, Groups.site API, and 20 more. Tagged areas include Collaboration, Document Management, Enterprise Content Management, Intranet, and Microsoft.
 
 
   The Microsoft SharePoint catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Microsoft SharePoint''s developer surface includes getting-started guide, developer portal, documentation, engineering blog, authentication, sandbox, changelog, and 55 more developer resources.'
+  Microsoft SharePoint''s developer surface includes getting-started guide, developer portal, documentation, engineering blog, authentication, sandbox, changelog, and 59 more developer resources.'
 plans:
-- name: Sharepoint Plans Pricing
+- name: Microsoft SharePoint Plans Pricing
   plan_count: 5
   slug: sharepoint-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 27
-  name: Sharepoint Rate Limits
+  name: Microsoft SharePoint Rate Limits
   slug: sharepoint-rate-limits
 rules:
 - authorship: generated
@@ -658,16 +832,16 @@ rules:
     warn: 3
   slug: sharepoint-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 99
+  effective_rule_count: 86
   extends:
   - spectral:oas
   name: Microsoft SharePoint API Rules
-  rule_count: 58
+  rule_count: 45
   severity_counts:
-    error: 54
+    error: 35
     hint: 0
-    info: 2
-    warn: 2
+    info: 3
+    warn: 7
   slug: sharepoint-rules
 - authorship: generated
   effective_rule_count: 60
@@ -682,37 +856,54 @@ rules:
     warn: 5
   slug: sharepoint-spectral-rules
 scopes:
-- name: Sharepoint Scopes
+- name: Microsoft SharePoint Scopes
   scope_count: 5
   slug: sharepoint-scopes
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.5
+  composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.76
   coverage:
-    artifact_dirs: 42
-    catalog_earned: 65.0
+    artifact_dirs: 48
+    catalog_earned: 62.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 50.0
+    catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.1
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 42.2
+    contract_quality: 59.2
     developer_ergonomics: 81.5
-    discoverability: 71.7
-    operational_transparency: 52.6
-  previous_composite: 51.4
+    discoverability: 53.3
+    operational_transparency: 50.0
+  previous_composite: 60.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 7
-      marker_coverage: 70.0
-      total: 10
+      derived: 14
+      marker_coverage: 25.0
+      total: 56
     mcp: first-party
     skills: derived
   regulatory:
@@ -721,28 +912,28 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/sharepoint/sharepoint-2026-06-20T193748.png
 security:
 - kind: authentication
-  name: Sharepoint Authentication
+  name: Microsoft SharePoint Authentication
   slug: sharepoint-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Sharepoint Domain Security
+  name: Microsoft SharePoint Domain Security
   slug: sharepoint-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sharepoint Vulnerability Disclosure
+  name: Microsoft SharePoint Vulnerability Disclosure
   slug: sharepoint-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Sharepoint Trust Center
+  name: Microsoft SharePoint Trust Center
   slug: sharepoint-trust-center
   summary_line: SOC 1 Type 2, SOC 2 Type 2, SOC 3, ISO 27001, ISO 27017, ISO 27018, ISO 27701, ISO 22301, ISO 9001, FedRAMP High, HIPAA / HITECH, HITRUST CSF, PCI DSS, GDPR, CSA STAR
 skill_count: 3

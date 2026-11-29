@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -227,6 +231,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://valgo.ai/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/valgo/terms/valgo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/valgo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/valgo/privacy/valgo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/valgo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/valgo/eligibility/valgo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/valgo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/valgo/ai-preferences/valgo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/valgo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/valgo/data-license/valgo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/valgo-data-license.yml
 created: '2026-07-17'
 description: Valgo is a public benefit corporation building the risk quantification layer for physical AI - the insurance risk layer autonomous systems need. Insurers struggle to price autonomous trucks, robotaxis, and robots because the historical claims data does not exist, so Valgo builds probabilistic models of routes, tasks, and environments from the bottom up and outputs the simulated loss estimates insurers need to price coverage across validation, deployment, and insurance. Founded by Stanford safety-validation researchers and an actuary with over a decade of insurance leadership, Valgo is a Y Combinator W26 company backed by Floodgate and Menlo Ventures, and publishes research including human crash baselines for robotaxis and robotrucks.
 image: https://valgo.ai/media/valgo-social-media.png
@@ -235,14 +264,14 @@ modified: '2026-07-21'
 name: Valgo
 nav: Providers
 network: true
-overview: 'Valgo publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Compute API, Compute Batch API, Compute Depot Route API, and 6 more. Tagged areas include Company, Insurance, Risk Management, Autonomous Vehicles, and Robotics.
+overview: 'Valgo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Compute API, Compute Batch API, Compute Depot Route API, and 6 more. Tagged areas include Company, Insurance, Risk Management, Autonomous Vehicles, and Robotics.
 
 
   The Valgo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Valgo''s developer surface includes authentication, changelog, support, signup flow, engineering blog, and 18 more developer resources.'
-random_paper: 9
+  Valgo''s developer surface includes authentication, changelog, support, signup flow, engineering blog, and 23 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -258,23 +287,40 @@ rules:
   slug: valgo-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 44.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.15
+      facet: regulatory
+      mean: 16.6
+      score: 15.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.17
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 42.6
+    contract_quality: 48.6
     developer_ergonomics: 61.9
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 40.6
+    operational_transparency: 19.0
+  previous_composite: 44.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -290,9 +336,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

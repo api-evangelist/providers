@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Decagon AI Agents Studio is the enterprise platform for authoring, deploying, testing, and operating AI agents using Agent Operating Procedures (AOPs) - natural-language workflows that drive agent beh
@@ -230,6 +234,16 @@ common:
   title: ''
   type: Twitter
   url: https://x.com/DecagonAI
+- group: other
+  href: https://artifacts.apis.io/decagon/privacy/decagon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/decagon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/decagon/compliance/decagon-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/decagon-compliance.yml
 created: '2026-05-23'
 description: Decagon is an enterprise AI customer service platform that builds and operates voice, chat, and email AI agents on top of natural-language Agent Operating Procedures (AOPs). The platform includes the AI Agents Studio for authoring agents, Watchtower for continuous quality assurance, Voice of the Customer analytics, A/B testing and simulations, and tool connectors for back-office integrations. Decagon is enterprise sales-led; its developer documentation is gated behind an access code and no self-serve public API is published.
 features:
@@ -264,21 +278,32 @@ network: true
 overview: 'Decagon is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Agents, Artificial Intelligence, Chat, Conversational AI, and Customer Experience.
 
 
-  Decagon''s developer surface includes documentation, engineering blog, support, training material, privacy policy, and 39 more developer resources.'
+  Decagon''s developer surface includes documentation, engineering blog, support, training material, privacy policy, and 41 more developer resources.'
 plans:
 - name: Decagon Plans Pricing
   plan_count: 1
   slug: decagon-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Decagon Rate Limits
   slug: decagon-rate-limits
 score:
   band: emerging
-  composite: 13.6
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 17.9
+      score: 10.9
+      weight: 0.15
+    base: 16.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.72
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
@@ -286,21 +311,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 64.3
-    operational_transparency: 15.8
-  previous_composite: 13.6
+    operational_transparency: 14.3
+  previous_composite: 15.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

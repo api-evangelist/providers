@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: SendFaxFast API allows sending faxes via a POST /send-fax.php endpoint.
@@ -46,6 +50,11 @@ apis:
   slug: sendfaxfast-api
 artifact_total: 5
 common:
+- group: agent
+  href: https://artifacts.apis.io/sendfaxfast-com/mcp/sendfaxfast-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/sendfaxfast-com-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/sendfaxfast-com/plans/sendfaxfast-com-plans-pricing.yml
   title: ''
@@ -105,6 +114,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://sendfaxfast.com/privacy-policy.html
+- group: commercial
+  href: https://artifacts.apis.io/sendfaxfast-com/terms/sendfaxfast-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sendfaxfast-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sendfaxfast-com/privacy/sendfaxfast-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sendfaxfast-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sendfaxfast-com/eligibility/sendfaxfast-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sendfaxfast-com-eligibility.yml
 coverage:
   checked: '2026-10-30'
   detail: API documentation is public HTML but provides no machine‑readable OpenAPI/Swagger/GraphQL spec.
@@ -124,34 +148,45 @@ network: true
 overview: 'sendfaxfast-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fax, Payments, Healthcare, Government, and Germany.
 
 
-  sendfaxfast-com''s developer surface includes authentication, pricing, documentation, engineering blog, and 9 more developer resources.'
+  sendfaxfast-com''s developer surface includes authentication, pricing, documentation, engineering blog, and 13 more developer resources.'
 plans:
-- name: Sendfaxfast Com Plans Pricing
+- name: sendfaxfast-com Plans Pricing
   plan_count: 6
   slug: sendfaxfast-com-plans-pricing
-random_paper: 3
+random_paper: 5
 scopes:
-- name: Sendfaxfast Com Scopes
+- name: sendfaxfast-com Scopes
   scope_count: 0
   slug: sendfaxfast-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 22.4
+  band: thin
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 12.1
+      score: 24.2
+      weight: 0.15
+    base: 24.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.42
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
-    discoverability: 73.2
+    developer_ergonomics: 23.8
+    discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -167,18 +202,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 27.2
+  previous_composite: 26.4
   provenance:
     conformance: unknown
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -187,11 +222,11 @@ score:
 screenshot: https://apis.io/screenshots/sendfaxfast-com/sendfaxfast-com-2026-11-03T143023.png
 security:
 - kind: authentication
-  name: Sendfaxfast Com Authentication
+  name: sendfaxfast-com Authentication
   slug: sendfaxfast-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Sendfaxfast Com Domain Security
+  name: sendfaxfast-com Domain Security
   slug: sendfaxfast-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sendfaxfast-com

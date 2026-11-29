@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -57,16 +61,19 @@ apis:
   slug: shapeways-cart-api
 - baseURL: https://api.shapeways.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Shapeways material catalog (40+ materials).
   name: Shapeways Materials API
   slug: shapeways-materials-api
 - baseURL: https://api.shapeways.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Upload, list, retrieve, and delete 3D models.
   name: Shapeways Models API
   slug: shapeways-models-api
 - baseURL: https://api.shapeways.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Place and track manufacturing orders.
   name: Shapeways Orders API
   slug: shapeways-orders-api
@@ -216,6 +223,31 @@ common:
   title: ''
   type: Website
   url: https://www.shapeways.com
+- group: commercial
+  href: https://artifacts.apis.io/shapeways/terms/shapeways-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shapeways-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shapeways/privacy/shapeways-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shapeways-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shapeways/eligibility/shapeways-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shapeways-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/shapeways/ai-preferences/shapeways-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/shapeways-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/shapeways/data-license/shapeways-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shapeways-data-license.yml
 created: '2026-07-17'
 description: Shapeways is an on-demand 3D printing and additive-manufacturing platform that turns digital 3D models into physical parts across 12 additive technologies and 40+ materials, serving over one million customers in 180+ countries as a turnkey manufacturing partner for prototyping, production, and lifecycle support. Its OAuth 2.0 REST API (base URL https://api.shapeways.com) lets applications browse the material catalog, upload and manage 3D models, retrieve shipping options, and place and track manufacturing orders. Endpoints are versioned with a trailing /v1 path segment; official client libraries are published for PHP, Python, JavaScript, Go, and C++.
 image: http://www.shapeways.com/wp-content/uploads/2021/03/SW-Thumbnail-Horizontal-1.jpg
@@ -224,14 +256,14 @@ modified: '2026-10-06'
 name: Shapeways
 nav: Providers
 network: true
-overview: 'Shapeways publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cart API, Materials API, Models API, and 1 more. Tagged areas include Company, 3D Printing, Manufacturing, Prototyping, and Hardware.
+overview: 'Shapeways publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Cart API, Materials API, Models API, and 1 more. Tagged areas include Company, 3D Printing, Manufacturing, Prototyping, and Hardware.
 
 
   The Shapeways catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Shapeways'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 22 more developer resources.'
-random_paper: 21
+  Shapeways'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 27 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -252,9 +284,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.2
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.61
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -262,13 +311,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 12.6
+    contract_quality: 13.8
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 35.2
+    operational_transparency: 4.8
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -284,9 +333,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

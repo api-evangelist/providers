@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 17.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Free read-only REST API for football statistics, standings, results, fixtures, match probabilities, season projections, goal timing, and prediction track record. Bearer API key auth (or X-API-Key) wit
@@ -171,6 +175,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/football-charts-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/football-charts/terms/football-charts-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/football-charts-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/football-charts/privacy/football-charts-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/football-charts-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/football-charts/eligibility/football-charts-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/football-charts-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/football-charts/data-license/football-charts-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/football-charts-data-license.yml
 created: '2026-09-04'
 description: 'Transparent football (soccer) statistics and model predictions across 90+ leagues: league tables (classic, luck-adjusted, goals-based), results, fixtures with model probabilities, Dixon-Coles match probabilities, Monte Carlo season projections, goal-timing distributions, team match logs, and a public prediction track record. A single Dixon-Coles scoreline model produces one joint distribution per match, so 1X2, over/under and BTTS probabilities are mutually consistent by construction; season outcomes come from 10,000-run Monte Carlo simulations re-run daily. Every model signal is logged before kickoff and settled publicly. Offers a free read-only REST API with a self-describing JSON descriptor and a hosted MCP server whose tools/list is answerable anonymously.'
 image: https://www.football-charts.com/fc_logo4.png
@@ -186,21 +210,32 @@ network: true
 overview: 'Football Charts is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Football, Soccer, Sports, Sports Data, and Statistics.
 
 
-  Football Charts'' developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, support, and 19 more developer resources.'
+  Football Charts'' developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, support, and 23 more developer resources.'
 plans:
 - name: Football Charts Plans Pricing
   plan_count: 2
   slug: football-charts-plans-pricing
-random_paper: 5
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Football Charts Rate Limits
   slug: football-charts-rate-limits
 score:
   band: thin
-  composite: 37.1
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 36.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.64
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 53.0
     catalog_earned_first_party: 16.0
     catalog_gap: 62.0
@@ -208,13 +243,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 66.0
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 58.9
-    discoverability: 68.3
-    operational_transparency: 26.3
-  previous_composite: 37.1
+    discoverability: 75.0
+    operational_transparency: 23.8
+  previous_composite: 36.6
   provenance:
     conformance: derived
     mcp: first-party
@@ -224,9 +259,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -261,10 +296,9 @@ tags:
 - Standings
 - Fixtures
 - Predictions
-- probability-models
-- monte-carlo
+- Probability Models
+- MonteCarlo
 - MCP
 - Agent-Native
-- Free API
 website: https://www.football-charts.com
 ---

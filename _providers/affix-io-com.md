@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 58.8
-  scored_at: '2026-11-06'
+  score: 57.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 41
+- acting_count: 40
   human_in_the_loop: 1
-  name: Affix Io Com Agentic Access
+  name: AffixIO Agentic Access
   operation_count: 78
   slug: affix-io-com-agentic-access
-  summary_line: 78 operations · 41 acting · 1 human-in-the-loop
+  summary_line: 78 operations · 40 acting · 1 human-in-the-loop
 api_count: 3
 apis:
 - description: Public agent verification endpoints for submitting and retrieving shopping signals.
@@ -66,16 +70,19 @@ apis:
   slug: affix-io-com-agent-connection-api
 - baseURL: https://www.affix-io.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Discounts API from AffixIO — 1 operation(s) for agent discounts.
   name: AffixIO Agent Discounts API
   slug: affix-io-com-agent-discounts-api
 - baseURL: https://ai.affix-io.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Onboarding API from AffixIO — 1 operation(s) for agent onboarding.
   name: AffixIO Agent Onboarding API
   slug: affix-io-com-agent-onboarding-api
 - baseURL: https://www.affix-io.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Shopping Signals API from AffixIO — 7 operation(s) for agent shopping signals.
   name: AffixIO Agent Shopping Signals API
   slug: affix-io-com-agent-shopping-signals-api
@@ -96,6 +103,7 @@ apis:
   slug: affix-io-com-aggregate-api
 - baseURL: https://api.affix-io.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Attestation API from AffixIO — 1 operation(s) for attestation.
   name: AffixIO Attestation API
   slug: affix-io-com-attestation-api
@@ -116,6 +124,7 @@ apis:
   slug: affix-io-com-delegate-api
 - baseURL: https://ai.affix-io.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Feed.json API from AffixIO — 1 operation(s) for feed.json.
   name: AffixIO Feed.json API
   slug: affix-io-com-feed-json-api
@@ -126,6 +135,7 @@ apis:
   slug: affix-io-com-gate-api
 - baseURL: https://api.affix-io.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from AffixIO — 1 operation(s) for health.
   name: AffixIO Health API
   slug: affix-io-com-health-api
@@ -136,6 +146,7 @@ apis:
   slug: affix-io-com-inbox-api
 - baseURL: https://api.affix-io.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Keys API from AffixIO — 1 operation(s) for keys.
   name: AffixIO Keys API
   slug: affix-io-com-keys-api
@@ -151,11 +162,13 @@ apis:
   slug: affix-io-com-mcp-api
 - baseURL: https://api.affix-io.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Merkle API from AffixIO — 6 operation(s) for merkle.
   name: AffixIO Merkle API
   slug: affix-io-com-merkle-api
 - baseURL: https://ai.affix-io.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Messages API from AffixIO — 2 operation(s) for messages.
   name: AffixIO Messages API
   slug: affix-io-com-messages-api
@@ -176,11 +189,13 @@ apis:
   slug: affix-io-com-pass-api
 - baseURL: https://ai.affix-io.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Posting Policy API from AffixIO — 1 operation(s) for posting policy.
   name: AffixIO Posting Policy API
   slug: affix-io-com-posting-policy-api
 - baseURL: https://ai.affix-io.com
   baseurl_source: declared
+  conformant_ops: 3
   description: The Prompts API from AffixIO — 4 operation(s) for prompts.
   name: AffixIO Prompts API
   slug: affix-io-com-prompts-api
@@ -206,6 +221,7 @@ apis:
   slug: affix-io-com-spent-api
 - baseURL: https://ai.affix-io.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from AffixIO — 1 operation(s) for stats.
   name: AffixIO Stats API
   slug: affix-io-com-stats-api
@@ -216,6 +232,7 @@ apis:
   slug: affix-io-com-stream-api
 - baseURL: https://ai.affix-io.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Threads API from AffixIO — 1 operation(s) for threads.
   name: AffixIO Threads API
   slug: affix-io-com-threads-api
@@ -244,7 +261,7 @@ apis:
   description: The Witness API from AffixIO — 1 operation(s) for witness.
   name: AffixIO Witness API
   slug: affix-io-com-witness-api
-artifact_total: 49
+artifact_total: 50
 common:
 - group: agent
   href: https://artifacts.apis.io/affix-io-com/agentic-access/affix-io-com-agentic-access.yml
@@ -424,6 +441,14 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: AffixIO provides a platform to verify records, eligibility, and agent permissions. It offers tools for bound proof, identity verification, and compliance checks, with developer documentation, SDKs, and machine‑readable entry points. The service supports AI agents, free trials, and integrates via MCP tools to enable secure, auditable verification workflows for businesses.
+finops:
+- has_sources: true
+  method: derived
+  name: AffixIO Finops
+  primary_unit: seat
+  service_category: ''
+  slug: affix-io-com-finops
+  template: false
 image: https://www.affix-io.com/logo.png?v=20260926-circle
 jsonld:
 - class_count: 9
@@ -439,7 +464,7 @@ modified: '2026-10-31'
 name: AffixIO
 nav: Providers
 network: true
-overview: 'AffixIO publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aamva API, Agent Connection API, Agent Discounts API, and 36 more. Tagged areas include Company, Verification, Artificial Intelligence, Compliance, and SDK.
+overview: 'AffixIO publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Aamva API, Agent Connection API, Agent Discounts API, and 36 more. Tagged areas include Company, Verification, Artificial Intelligence, Compliance, and SDK.
 
 
   The AffixIO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -447,10 +472,10 @@ overview: 'AffixIO publishes 39 API contracts indexed on the [APIs.io](https://a
 
   AffixIO''s developer surface includes CLI, authentication, pricing, documentation, engineering blog, getting-started guide, API reference, and 27 more developer resources.'
 plans:
-- name: Affix Io Com Plans Pricing
+- name: AffixIO Plans Pricing
   plan_count: 5
   slug: affix-io-com-plans-pricing
-random_paper: 23
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -466,23 +491,46 @@ rules:
   slug: affix-io-com-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.93
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 68.8
+    artifact_dirs: 29
+    catalog_earned: 71.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 46.3
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 1.2
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 55.6
-    developer_ergonomics: 48.2
-    discoverability: 70.0
-    operational_transparency: 17.1
-  previous_composite: 53.2
+    contract_quality: 57.4
+    developer_ergonomics: 68.5
+    discoverability: 90.0
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -499,28 +547,27 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Affix Io Com Authentication
+  name: AffixIO Authentication
   slug: affix-io-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Affix Io Com Domain Security
+  name: AffixIO Domain Security
   slug: affix-io-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Affix Io Com Vulnerability Disclosure
+  name: AffixIO Vulnerability Disclosure
   slug: affix-io-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Affix Io Com Trust Center
+  name: AffixIO Trust Center
   slug: affix-io-com-trust-center
   summary_line: trust center published
 skill_count: 1

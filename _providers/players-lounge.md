@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -90,6 +94,31 @@ common:
   title: ''
   type: Careers
   url: https://wellfound.com/company/players_lounge/jobs
+- group: commercial
+  href: https://artifacts.apis.io/players-lounge/terms/players-lounge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/players-lounge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/players-lounge/privacy/players-lounge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/players-lounge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/players-lounge/eligibility/players-lounge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/players-lounge-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/players-lounge/ai-preferences/players-lounge-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/players-lounge-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/players-lounge/data-license/players-lounge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/players-lounge-data-license.yml
 created: '2026-07-17'
 description: Players' Lounge is a skill-based competitive gaming platform where users win money by completing personalized head-to-head gaming challenges (money matches) or by staking and watching other players compete. The platform supports popular console and PC titles including Madden, NBA 2K, Call of Duty Warzone, Marvel Rivals, and others, and states it has paid out over $200M to players to date. Players' Lounge is a consumer product surfaced as a portfolio company of Canaan Partners; it exposes no public developer API, SDK, or API documentation at this time. This profile captures the company's public identity and web properties for the API Evangelist network.
 image: https://www.playerslounge.com/favicon.ico
@@ -101,13 +130,24 @@ network: true
 overview: 'Players Lounge is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gaming, Esports, Skill-Based Gaming, and Money Matches.
 
 
-  Players Lounge''s developer surface includes support, engineering blog, signup flow, and 9 more developer resources.'
-random_paper: 23
+  Players Lounge''s developer surface includes support, engineering blog, signup flow, and 14 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 12.0
+  composite: 12.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.91
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -115,21 +155,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 12.0
+  previous_composite: 12.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

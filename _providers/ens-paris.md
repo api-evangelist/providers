@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: ENS-PSL runs its own Shibboleth identity provider under its own registrable domain. The SAML 2.0 entity descriptor is served at https://federation.ens.psl.eu/idp/shibboleth (HTTP 200, application/xml)
@@ -129,13 +133,23 @@ common:
   title: ''
   type: x-blogs
   url: blogs/blogs.json
+- group: commercial
+  href: https://artifacts.apis.io/ens-paris/terms/ens-paris-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ens-paris-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/ens-paris/data-license/ens-paris-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ens-paris-data-license.yml
 created: '2026-06-03'
 description: 'École normale supérieure - PSL (ENS, rue d''Ulm) is a French grande école and constituent institution of Université PSL, running 15 departments, 35 research laboratories and a ten-library network in the Quartier latin of Paris. ENS publishes no developer portal, no OpenAPI description and no API key programme, and this profile does not pretend otherwise. What it does operate, verified live on 2026-08-30, is two machine-readable surfaces on its own domain: a SAML 2.0 / Shibboleth identity provider at federation.ens.psl.eu, registered in the RENATER Fédération Éducation-Recherche with scopes ens.fr and ens.psl.eu; and the ENS-PSL library catalogue at catalogue.bib.ens.psl.eu, a Koha deployment exposing an unauthenticated REST API and an OAI-PMH 2.0 provider whose Identify names the repository "bibliothèques de l''ENS-PSL". Alongside those, ENS holds one tenant relationship worth recording — the ENS-PARIS collection inside the national HAL open archive, operated by CCSD/CNRS,
   harvestable as the OAI-PMH set collection:ENS-PARIS and queryable through HAL''s ENS-scoped Search API. An earlier version of this profile credited ENS with the French Ministry of Higher Education''s Opendatasoft Explore API; that contract is Opendatasoft''s, deployed by the ministry, and it and everything derived from it were removed on 2026-08-30.'
 finops:
 - has_sources: true
   method: generated
-  name: Ens Paris Finops
+  name: École Normale Supérieure de Paris Finops
   primary_unit: ''
   service_category: Education
   slug: ens-paris-finops
@@ -157,21 +171,32 @@ overview: 'École Normale Supérieure de Paris is listed with 3 APIs on the [API
   The École Normale Supérieure de Paris catalog on APIs.io includes 1 JSON-LD context.
 
 
-  École Normale Supérieure de Paris'' developer surface includes authentication and 16 more developer resources.'
+  École Normale Supérieure de Paris'' developer surface includes authentication and 18 more developer resources.'
 plans:
-- name: Ens Paris Plans Pricing
+- name: École Normale Supérieure de Paris Plans Pricing
   plan_count: 2
   slug: ens-paris-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Ens Paris Rate Limits
+  name: École Normale Supérieure de Paris Rate Limits
   slug: ens-paris-rate-limits
 score:
   band: emerging
-  composite: 20.6
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 18.4
+      score: 14.7
+      weight: 0.15
+    base: 21.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.95
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -179,12 +204,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 0.0
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 28.6
     discoverability: 71.4
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -193,7 +218,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 20.6
+  previous_composite: 20.9
   provenance:
     conformance: first-party
   regulatory:
@@ -201,9 +226,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -212,11 +237,11 @@ score:
 screenshot: https://apis.io/screenshots/ens-paris/ens-paris-2026-06-20T180723.png
 security:
 - kind: authentication
-  name: Ens Paris Authentication
+  name: École Normale Supérieure de Paris Authentication
   slug: ens-paris-authentication
   summary_line: saml/basic/none · 4 schemes
 - kind: domain-security
-  name: Ens Paris Domain Security
+  name: École Normale Supérieure de Paris Domain Security
   slug: ens-paris-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ens-paris

@@ -21,182 +21,543 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 73
+- acting_count: 72
   human_in_the_loop: 1
-  name: Emarsys Agentic Access
+  name: SAP Emarsys Agentic Access
   operation_count: 136
   slug: emarsys-agentic-access
-  summary_line: 136 operations · 73 acting · 1 human-in-the-loop
+  summary_line: 136 operations · 72 acting · 1 human-in-the-loop
 api_count: 25
 apis:
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Ac API from SAP Emarsys — 2 operation(s) for ac.
   name: SAP Emarsys Ac API
+  phrasing_intents:
+  - id: listPrograms
+    intent: List Automation Center programs
+    question: Which Automation Center programs are available to me?
+  - id: deleteProgram
+    intent: Delete an Automation Center program
+    question: How do I delete an Automation Center program?
+  phrasing_ops: 2
   slug: emarsys-ac-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Administrator API from SAP Emarsys — 7 operation(s) for administrator.
   name: SAP Emarsys Administrator API
+  phrasing_intents:
+  - id: createAdministratorAccount
+    intent: Create an administrator account
+    question: How do I add a new administrator to our account?
+  - id: listAdministratorAccounts
+    intent: List administrator users
+    question: Which administrator users exist in my account?
+  - id: GetAdministratorDetails
+    intent: Get an administrator account
+    question: What access level and language does a specific admin have?
+  - id: updateAdministratorAccount
+    intent: Update an administrator account
+    question: How do I change an existing admin's email or password?
+  - id: listAccessLevels
+    intent: List administrator access levels
+    question: What access levels can I assign to administrators?
+  - id: createSessionForAdministratorAccount
+    intent: Create an SSO session for an admin
+    question: Can I log an administrator in from outside the app with SSO?
+  - id: getUserInterfaceLanguages
+    intent: List user interface languages
+    question: Which languages can the admin interface be shown in?
+  - id: listAdministratorStartPages
+    intent: List admin start pages
+    question: Where are administrators redirected after logging in?
+  phrasing_ops: 8
   slug: emarsys-administrator-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Blocklist API from SAP Emarsys — 1 operation(s) for blocklist.
   name: SAP Emarsys Blocklist API
+  phrasing_intents:
+  - id: blocklistEntries
+    intent: Block emails and domains from campaigns
+    question: How do I stop certain emails or domains from receiving my campaigns?
+  phrasing_ops: 1
   slug: emarsys-blocklist-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Campaigns API from SAP Emarsys — 1 operation(s) for campaigns.
   name: SAP Emarsys Campaigns API
+  phrasing_intents:
+  - id: postCampaignsResponseSummaryFilter
+    intent: Summarize responses across campaigns
+    question: How do I get a bulk summary of opens and clicks across several email campaigns?
+  phrasing_ops: 1
   slug: emarsys-campaigns-api
-- baseURL: https://api.emarsys.net/api
-  baseurl_source: declared
+- baseURL: https://api.sms-partner.io/sms/partner/v1
+  baseurl_source: contract
   description: The Client Configuration API from SAP Emarsys — 1 operation(s) for client configuration.
   name: SAP Emarsys Client Configuration API
+  phrasing_intents:
+  - id: createOrUpdateClientConfiguration
+    intent: Create or update a client's SMS configuration
+    question: How do I save the custom field values a partner entered during SMS onboarding?
+  - id: getClientConfiguration
+    intent: Get a client's SMS configuration
+    question: What custom field values are configured for my SMS partner client?
+  - id: deleteClientConfiguration
+    intent: Delete a client's SMS configuration
+    question: Can I remove a client's configuration when they stop using SMS?
+  phrasing_ops: 3
   slug: emarsys-client-configuration-api
-- baseURL: https://api.emarsys.net/api
-  baseurl_source: declared
+- baseURL: https://api.sms-partner.io/sms/partner/v1
+  baseurl_source: contract
   description: The Client Configuration Test API from SAP Emarsys — 1 operation(s) for client configuration test.
   name: SAP Emarsys Client Configuration Test API
+  phrasing_intents:
+  - id: testConnection
+    intent: Test the connection to the SMS partner service
+    question: How do I check that my SMS partner service connection works?
+  phrasing_ops: 1
   slug: emarsys-client-configuration-test-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Condition API from SAP Emarsys — 1 operation(s) for condition.
   name: SAP Emarsys Condition API
+  phrasing_intents:
+  - id: listConditionalTextRules
+    intent: List conditional text rules
+    question: Which conditional text rules are set up for personalizing email content?
+  phrasing_ops: 1
   slug: emarsys-condition-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Contact API from SAP Emarsys — 10 operation(s) for contact.
   name: SAP Emarsys Contact API
+  phrasing_intents:
+  - id: exportChangedContacts
+    intent: Export contacts changed from a source
+    question: How do I export contacts whose opt-in status changed from a form submission?
+  - id: exportContactRegistrations
+    intent: Export form registrations as CSV
+    question: How do I export all contacts who registered through a form in a date range?
+  - id: createContacts
+    intent: Create new contacts
+    question: How do I add new contacts to my account with their data mapped to field identifiers?
+  - id: updateContacts
+    intent: Update or create contacts
+    question: How do I update existing contacts and create new ones if they don't exist?
+  - id: deleteContactsBackup
+    intent: Delete contacts
+    question: How do I permanently delete contacts from my account?
+  - id: listContactData
+    intent: List values of a contact field
+    question: How do I get the values of a specific field across all my contacts?
+  - id: getContactId
+    intent: Find a contact's internal ID
+    question: How do I get the internal contact ID from an email or custom field value?
+  - id: getContactData
+    intent: Get field values for contacts
+    question: How do I fetch the field values of specific contacts by their internal ID?
+  phrasing_ops: 10
   slug: emarsys-contact-api
-- baseURL: https://api.emarsys.net/api
-  baseurl_source: declared
+- baseURL: https://api.emarsys.net/sms/partner/v1
+  baseurl_source: contract
   description: The Delivery Reports API from SAP Emarsys — 1 operation(s) for delivery reports.
   name: SAP Emarsys Delivery Reports API
+  phrasing_intents:
+  - id: sendDeliveryReports
+    intent: Send delivery reports for SMS messages
+    question: How do I report delivery status for SMS messages sent through Emarsys?
+  phrasing_ops: 1
   slug: emarsys-delivery-reports-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Email API from SAP Emarsys — 34 operation(s) for email.
   name: SAP Emarsys Email API
+  phrasing_intents:
+  - id: exportContactList
+    intent: Export a contact list as CSV
+    question: How do I export a contact list to CSV for a file download?
+  - id: exportResponses
+    intent: Export email response data to CSV
+    question: How do I export contacts who replied to a campaign in a date range?
+  - id: previewEmailCampaignContents
+    intent: Preview an email campaign
+    question: Can I see how an email will render in HTML, plain text or mobile?
+  - id: sendTestEmail
+    intent: Send a test email to a recipient list
+    question: How do I send a test email to a segment or contact list?
+  - id: launchEmailCampaign
+    intent: Launch an existing email campaign
+    question: How do I send an email campaign to contacts already in the database?
+  - id: launchEmailCampaignVirtualContacts
+    intent: Launch an email to virtual contacts
+    question: How do I send an email to a recipient who is not in the contact database?
+  - id: stopEmailCampaign
+    intent: Stop an existing email campaign
+    question: How do I stop a triggered email campaign that is still running?
+  - id: queryDeliveryStatus
+    intent: Check the delivery status of an email
+    question: Did my email campaign get delivered to recipients?
+  phrasing_ops: 36
   slug: emarsys-email-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Emailcategory API from SAP Emarsys — 1 operation(s) for emailcategory.
   name: SAP Emarsys Emailcategory API
+  phrasing_intents:
+  - id: getEmailCampaignCategories
+    intent: List email campaign categories
+    question: What categories can I group email campaigns into?
+  phrasing_ops: 1
   slug: emarsys-emailcategory-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Event API from SAP Emarsys — 6 operation(s) for event.
   name: SAP Emarsys Event API
+  phrasing_intents:
+  - id: createExternalEvent
+    intent: Create an external event
+    question: How do I create an external event so my CRM can trigger it?
+  - id: listExternalEvents
+    intent: List external events
+    question: Which external events have I created for triggering emails?
+  - id: QueryExternalEvent
+    intent: Look up an external event
+    question: What name does a given external event have?
+  - id: updateExternalEvent
+    intent: Rename an external event
+    question: Can I rename an external event I already created?
+  - id: listUsesOfExternalEvent
+    intent: List programs and emails an external event triggers
+    question: Which emails and programs use a given external event?
+  - id: deleteExternalEvent
+    intent: Delete an external event
+    question: How do I delete an external event?
+  - id: triggerExternalEvents
+    intent: Trigger an external event for a contact
+    question: How do I fire an external event for a contact?
+  phrasing_ops: 7
   slug: emarsys-event-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Export API from SAP Emarsys — 3 operation(s) for export.
   name: SAP Emarsys Export API
+  phrasing_intents:
+  - id: exportSegment
+    intent: Export a segment as CSV
+    question: How do I export all the contacts in a segment to a CSV file?
+  - id: checkExportStatus
+    intent: Check an export's status
+    question: Has my segment export finished yet?
+  - id: downloadExportData
+    intent: Download an export's CSV data
+    question: How do I download the CSV file of a finished export?
+  phrasing_ops: 3
   slug: emarsys-export-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Field API from SAP Emarsys — 5 operation(s) for field.
   name: SAP Emarsys Field API
+  phrasing_intents:
+  - id: createField
+    intent: Create a custom contact field
+    question: How do I add a new custom field to the contact database?
+  - id: listAvailableFields
+    intent: List the contact fields available for translation
+    question: Which contact fields exist in a given language?
+  - id: listAvailableChoicesOfASingleField
+    intent: List options of a single-choice field
+    question: What options are available for a single-choice field?
+  - id: listAvailableChoicesOfMultipleField
+    intent: List options of a multi-choice field
+    question: What options exist for a multi-choice field?
+  - id: deleteField
+    intent: Delete a custom contact field
+    question: How do I delete a custom field from the contact database?
+  phrasing_ops: 5
   slug: emarsys-field-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The File API from SAP Emarsys — 4 operation(s) for file.
   name: SAP Emarsys File API
+  phrasing_intents:
+  - id: getMediaDatabaseFile
+    intent: Get a media database file
+    question: How do I fetch the details of a file in the media database?
+  - id: listMediaDatabaseFiles
+    intent: List media database files
+    question: Which files are stored in the media database?
+  - id: uploadFileIntoMediaDatabase
+    intent: Upload a file to the media database
+    question: How do I upload an image or document into the media database?
+  - id: deleteMediaDatabaseFile
+    intent: Delete a media database file
+    question: How do I remove a file from the media database?
+  phrasing_ops: 4
   slug: emarsys-file-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Filter API from SAP Emarsys — 10 operation(s) for filter.
   name: SAP Emarsys Filter API
+  phrasing_intents:
+  - id: createSegment
+    intent: Create a contact segment
+    question: How do I create a segment of contacts who opened a certain email?
+  - id: listSegments
+    intent: List contact segments
+    question: Which contact segments have I defined?
+  - id: updateContactCriteriaInSegment
+    intent: Update a segment's contact criteria
+    question: Can I change the contact rules of an existing segment?
+  - id: getSegmentContactCriteria
+    intent: Get a segment's contact criteria
+    question: What contact criteria define a segment?
+  - id: deleteSegment
+    intent: Delete a contact segment
+    question: How do I delete a segment I no longer need?
+  - id: countContactsInSegment
+    intent: Count contacts in a segment
+    question: How many contacts are in a segment?
+  - id: lookUpContactInSegment
+    intent: Check if a contact is in a segment
+    question: Is a particular contact included in a segment?
+  - id: runContactSegmentSingle
+    intent: Run a segment on one contact
+    question: How do I check a single contact against a segment's rules?
+  phrasing_ops: 11
   slug: emarsys-filter-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Folder API from SAP Emarsys — 1 operation(s) for folder.
   name: SAP Emarsys Folder API
+  phrasing_intents:
+  - id: createMediaDatabaseFolder
+    intent: Create a folder in the media database
+    question: How do I create a folder inside an existing media folder?
+  - id: listMediaDatabaseFolders
+    intent: List folders in the media database
+    question: Which folders exist in my media database?
+  phrasing_ops: 2
   slug: emarsys-folder-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Form API from SAP Emarsys — 2 operation(s) for form.
   name: SAP Emarsys Form API
+  phrasing_intents:
+  - id: listCustomerForms
+    intent: List forms for collecting contact data
+    question: What forms are set up to collect data from contacts?
+  - id: triggerContactRegistration
+    intent: Register a contact in a form
+    question: How do I register a new contact in a form and trigger its campaigns?
+  phrasing_ops: 2
   slug: emarsys-form-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: 'The Https: API from SAP Emarsys — 1 operation(s) for https:.'
   name: 'SAP Emarsys Https: API'
+  phrasing_intents:
+  - id: requestExternalContent
+    intent: Request external content for personalization
+    question: How do I get my own API's data to personalize messages?
+  phrasing_ops: 1
   slug: emarsys-https-api
-- baseURL: https://api.emarsys.net/api
-  baseurl_source: declared
+- baseURL: https://api.emarsys.net/sms/partner/v1
+  baseurl_source: contract
   description: The inbound-messages API from SAP Emarsys — 1 operation(s) for inbound-messages.
   name: SAP Emarsys Inbound Messages API
+  phrasing_intents:
+  - id: sendInboundMessages
+    intent: Send inbound SMS messages to Emarsys
+    question: How does a partner send inbound SMS messages back to Emarsys?
+  phrasing_ops: 1
   slug: emarsys-inbound-messages-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Keyring API from SAP Emarsys — 2 operation(s) for keyring.
   name: SAP Emarsys Keyring API
+  phrasing_intents:
+  - id: listKeysInKeyring
+    intent: List keys in the keyring
+    question: Which SFTP keys are stored in my keyring?
+  - id: deleteKeyFromKeyring
+    intent: Delete a key from the keyring
+    question: How do I remove an old SFTP key from the keyring?
+  phrasing_ops: 2
   slug: emarsys-keyring-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Language API from SAP Emarsys — 1 operation(s) for language.
   name: SAP Emarsys Language API
+  phrasing_intents:
+  - id: getEmailCampaignLanguages
+    intent: List languages available for emails
+    question: Which languages can I use when creating an email?
+  phrasing_ops: 1
   slug: emarsys-language-api
-- baseURL: https://api.emarsys.net/api
-  baseurl_source: declared
+- baseURL: https://api.sms-partner.io/sms/partner/v1
+  baseurl_source: contract
   description: The Outbound Message Sending API from SAP Emarsys — 1 operation(s) for outbound message sending.
   name: SAP Emarsys Outbound Message Sending API
+  phrasing_intents:
+  - id: sendMessages
+    intent: Send SMS messages to the partner API
+    question: How does a partner send SMS messages triggered by an Emarsys campaign?
+  phrasing_ops: 1
   slug: emarsys-outbound-message-sending-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Programresource API from SAP Emarsys — 1 operation(s) for programresource.
   name: SAP Emarsys Programresource API
+  phrasing_intents:
+  - id: listProgramResourcesInUse
+    intent: List resources used by program resources
+    question: Which external services and resources are in use in the Automation Center?
+  phrasing_ops: 1
   slug: emarsys-programresource-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Rds API from SAP Emarsys — 3 operation(s) for rds.
   name: SAP Emarsys Rds API
+  phrasing_intents:
+  - id: queryRecordsInRdsTable
+    intent: Query records in an RDS table
+    question: How do I read rows from a custom table in the Relational Data Service?
+  - id: insertRecordsIntoRdsTable
+    intent: Insert records into an RDS table
+    question: How do I add new rows to a custom RDS table?
+  - id: updateRecordsInRdsTable
+    intent: Update records in an RDS table
+    question: How do I change existing rows in a custom RDS table?
+  - id: replaceRdsTable
+    intent: Replace all records in an RDS table
+    question: How do I overwrite every row in a custom RDS table?
+  - id: upsertRecordsInRdsTable
+    intent: Insert or update records in an RDS table
+    question: How do I insert new rows or update existing ones in an RDS table?
+  - id: deleteRecordsFromRdsTable
+    intent: Delete records from an RDS table
+    question: How do I remove rows from a custom RDS table?
+  phrasing_ops: 6
   slug: emarsys-rds-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Settings API from SAP Emarsys — 9 operation(s) for settings.
   name: SAP Emarsys Settings API
+  phrasing_intents:
+  - id: getCustomerSettings
+    intent: Get the account's timezone and name settings
+    question: What timezone and name is my account currently set to?
+  - id: getAccountLanguages
+    intent: List the languages available to the account
+    question: Which languages can my account translate into?
+  - id: POST_v2-settings-autoimports
+    intent: Create an auto-import profile
+    question: How do I set up an auto-import of files from a folder?
+  - id: listAutoimportProfiles
+    intent: List all auto-import profiles
+    question: Which auto-import profiles are set up on my account?
+  - id: getAutoimportProfile
+    intent: Get one auto-import profile
+    question: What are the settings of a specific auto-import profile?
+  - id: deleteAutoimportProfile
+    intent: Delete an auto-import profile
+    question: How do I remove an auto-import profile?
+  - id: createKeyInKeyring
+    intent: Create an SFTP key in the keyring
+    question: How do I add an SFTP key for file transfers?
+  - id: retrieveKeyFromKeyring
+    intent: Retrieve an SFTP key from the keyring
+    question: How do I download an SFTP key from the keyring?
+  phrasing_ops: 9
   slug: emarsys-settings-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Source API from SAP Emarsys — 2 operation(s) for source.
   name: SAP Emarsys Source API
+  phrasing_intents:
+  - id: listContactSources
+    intent: List contact sources
+    question: Which contact sources are defined in my account?
+  - id: deleteContactSource
+    intent: Delete a contact source
+    question: How do I remove a contact source I no longer use?
+  phrasing_ops: 2
   slug: emarsys-source-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Trendreporting API from SAP Emarsys — 1 operation(s) for trendreporting.
   name: SAP Emarsys Trendreporting API
+  phrasing_intents:
+  - id: trendreporting
+    intent: Get email campaign behavior trends (deprecated)
+    question: How did email campaigns perform over a period in Emarsys?
+  phrasing_ops: 1
   slug: emarsys-trendreporting-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Wishlist API from SAP Emarsys — 1 operation(s) for wishlist.
   name: SAP Emarsys Wishlist API
+  phrasing_intents:
+  - id: triggerWishlistUpdate
+    intent: Trigger a wishlist update for contacts
+    question: How do I push a wishlist update event for a list of contacts?
+  phrasing_ops: 1
   slug: emarsys-wishlist-api
 - baseURL: https://api.emarsys.net/api
   baseurl_source: declared
   description: The Contact List API from SAP Emarsys — 10 operation(s) for contact list.
   name: SAP Emarsys Contact List API
+  phrasing_intents:
+  - id: createContactList
+    intent: Create or update a contact list
+    question: How do I create a new contact list from a set of email addresses?
+  - id: listContactLists
+    intent: List contact lists
+    question: Which contact lists do I have in Emarsys?
+  - id: renameContactList
+    intent: Rename a contact list
+    question: How do I rename an existing contact list?
+  - id: replaceContactList
+    intent: Replace all contacts in a list
+    question: How do I overwrite a contact list with a fresh set of email addresses?
+  - id: deleteContactList
+    intent: Delete a contact list
+    question: How do I delete a contact list I no longer use?
+  - id: addContactsToContactList
+    intent: Add contacts to a list
+    question: How do I add new email addresses to an existing contact list?
+  - id: countContactsInContactLict
+    intent: Count contacts in a list
+    question: How many contacts are in a given contact list?
+  - id: listContactsInContactList
+    intent: List contacts in a list (deprecated)
+    question: How do I get the contact IDs of everyone in a list?
+  phrasing_ops: 11
   slug: emarsys-contact-list-api
 artifact_total: 71
 asyncapis:
@@ -615,13 +976,23 @@ common:
   title: ''
   type: X (Twitter)
   url: https://x.com/emarsys
+- group: other
+  href: https://artifacts.apis.io/emarsys/privacy/emarsys-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/emarsys-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/emarsys/deprecation/emarsys-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/emarsys-deprecation-policy.yml
 created: '2026-05-11'
 description: SAP Emarsys (formerly Emarsys, acquired by SAP in 2020 and now marketed as part of SAP Engagement Cloud) is an omnichannel customer engagement and marketing automation platform used by retail and consumer brands to run personalized email, SMS, mobile, web and ads campaigns from a unified customer data layer with AI-driven segmentation. The developer surface is the Emarsys Core API — 23 published endpoint batches covering contacts and custom contact fields, static contact lists and rule-based segments, email campaign creation, preview, test-send, launch and stop, delivery status and response-metric reporting, external event triggers that start Automation Centre programs, media assets, tracked links, account and API-user administration, and the Relational Data Store (RDS) custom-object layer for purchase and product data. A separately published SMS Partner API lets SMS aggregators integrate with the Emarsys SMS channel. Authentication is the legacy X-WSSE UsernameToken header,
   which SAP Emarsys has deprecated with a final sunset at the end of 2026 in favour of OAuth 2.0 client credentials / OpenID Connect on the v3 surface. Rate limiting is 1000 requests per minute per API user with published X-RateLimit-* headers, and errors are returned as a proprietary replyCode/replyText/data envelope that can carry failures inside HTTP 200 responses.
 finops:
 - has_sources: true
   method: derived
-  name: Emarsys Finops
+  name: SAP Emarsys Finops
   primary_unit: ''
   service_category: ''
   slug: emarsys-finops
@@ -632,21 +1003,21 @@ modified: '2026-08-13'
 name: SAP Emarsys
 nav: Providers
 network: true
-overview: 'SAP Emarsys publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ac API, Administrator API, Blocklist API, and 27 more. Tagged areas include Marketing Automation, Customer Engagement, Email Marketing, Omnichannel, and Customer Data Platform.
+overview: 'SAP Emarsys publishes 25 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Ac API, Administrator API, Blocklist API, and 27 more. Tagged areas include Marketing Automation, Customer Engagement, Email Marketing, Omnichannel, and Customer Data Platform.
 
 
   The SAP Emarsys catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SAP Emarsys'' developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, support, and 65 more developer resources.'
+  SAP Emarsys'' developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, support, and 67 more developer resources.'
 plans:
-- name: Emarsys Plans Pricing
+- name: SAP Emarsys Plans Pricing
   plan_count: 0
   slug: emarsys-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Emarsys Rate Limits
+  name: SAP Emarsys Rate Limits
   slug: emarsys-rate-limits
 rules:
 - authorship: generated
@@ -662,29 +1033,52 @@ rules:
     warn: 24
   slug: emarsys-rules
 scopes:
-- name: Emarsys Scopes
+- name: SAP Emarsys Scopes
   scope_count: 156
   slug: emarsys-scopes
   summary_line: 156 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 68.3
+  composite: 67.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.19
+      facet: regulatory
+      mean: 20.4
+      score: 48.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 57.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.2
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 56.7
+    contract_quality: 55.2
     developer_ergonomics: 70.8
-    discoverability: 78.6
-    operational_transparency: 73.7
-  previous_composite: 68.1
+    discoverability: 89.3
+    operational_transparency: 73.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 67.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -705,8 +1099,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 48.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -714,19 +1108,19 @@ score:
 screenshot: https://apis.io/screenshots/emarsys/emarsys-2026-06-20T180628.png
 security:
 - kind: authentication
-  name: Emarsys Authentication
+  name: SAP Emarsys Authentication
   slug: emarsys-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Emarsys Domain Security
+  name: SAP Emarsys Domain Security
   slug: emarsys-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Emarsys Vulnerability Disclosure
+  name: SAP Emarsys Vulnerability Disclosure
   slug: emarsys-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Emarsys Trust Center
+  name: SAP Emarsys Trust Center
   slug: emarsys-trust-center
   summary_line: SOC 1, SOC 2, ISO 27001, ISO 22301, PCI DSS, FedRAMP, BSI C5, TISAX, CSA STAR
 skill_count: 5

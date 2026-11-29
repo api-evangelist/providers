@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.6
-  scored_at: '2026-11-06'
+  score: 42.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.bdai.superb-ai.com
@@ -336,12 +340,17 @@ common:
   title: ''
   type: Compliance
   url: conformance/superb-ai-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/superb-ai/compliance/superb-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/superb-ai-compliance.yml
 created: '2026-08-29'
 description: Superb AI (Superb AI Inc.) is a vision-intelligence company that turns industrial visual data into models enterprises can deploy. Its Superb Platform covers the data-centric computer-vision lifecycle end to end — dataset and image-asset management, human and automated annotation (Superb Label), dataset curation and embedding search (Superb Curate), model training, diagnosis and hosted inference endpoints (Superb Model), plus the ZERO vision foundation model for open-vocabulary detection. The platform is used by manufacturing, logistics, mobility and physical-security teams, and is delivered as cloud, private-cloud and air-gapped on-premise deployments. Developers reach it through a multi-tenant REST API, a first-party Python SDK family and the spb command-line interface.
 finops:
 - has_sources: true
   method: derived
-  name: Superb Ai Finops
+  name: Superb AI Finops
   primary_unit: ''
   service_category: ''
   slug: superb-ai-finops
@@ -356,21 +365,21 @@ modified: '2026-08-29'
 name: Superb AI
 nav: Providers
 network: true
-overview: 'Superb AI publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Annotations API, API Keys API, and 24 more. Tagged areas include Artificial Intelligence, Machine Learning, Computer Vision, Data Labeling, and Annotation.
+overview: 'Superb AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Activity API, Annotations API, API Keys API, and 24 more. Tagged areas include Artificial Intelligence, Machine Learning, Computer Vision, Data Labeling, and Annotation.
 
 
   The Superb AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Superb AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Superb AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
-- name: Superb Ai Plans Pricing
+- name: Superb AI Plans Pricing
   plan_count: 7
   slug: superb-ai-plans-pricing
-random_paper: 16
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Superb Ai Rate Limits
+  name: Superb AI Rate Limits
   slug: superb-ai-rate-limits
 rules:
 - authorship: generated
@@ -386,24 +395,41 @@ rules:
     warn: 12
   slug: superb-ai-rules
 score:
-  band: strong
-  composite: 56.7
+  band: developing
+  composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 51.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.61
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.5
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 43.6
+    contract_quality: 49.5
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 53.2
+    operational_transparency: 19.0
+  previous_composite: 53.6
   provenance:
     conformance: derived
     contracts:
@@ -418,9 +444,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -428,15 +454,15 @@ score:
 screenshot: https://apis.io/screenshots/superb-ai/superb-ai-2026-09-02T161212.png
 security:
 - kind: authentication
-  name: Superb Ai Authentication
+  name: Superb AI Authentication
   slug: superb-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Superb Ai Domain Security
+  name: Superb AI Domain Security
   slug: superb-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Superb Ai Trust Center
+  name: Superb AI Trust Center
   slug: superb-ai-trust-center
   summary_line: SOC 2 Type II, ISO 27001
 skill_count: 4

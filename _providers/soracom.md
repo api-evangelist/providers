@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 311
   human_in_the_loop: 36
@@ -964,7 +968,7 @@ modified: '2026-05-25'
 name: Soracom
 nav: Providers
 network: true
-overview: 'Soracom publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including SIM Management API, Group Configuration API, Billing API, and 42 more. Tagged areas include IoT, Cellular, LPWAN, SIM, and LoRaWAN.
+overview: 'Soracom publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including SIM Management API, Group Configuration API, Billing API, and 42 more. Tagged areas include IoT, Cellular, LPWAN, SIM, and LoRaWAN.
 
 
   The Soracom catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -975,7 +979,7 @@ plans:
 - name: Soracom Plans Pricing
   plan_count: 0
   slug: soracom-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Soracom Rate Limits
@@ -1006,22 +1010,39 @@ rules:
   slug: soracom-rules
 score:
   band: developing
-  composite: 50.4
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 20.4
+      score: 9.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 51.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.16
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 19.1
     contract_governance: 27.3
-    contract_quality: 61.4
+    contract_quality: 67.0
     developer_ergonomics: 75.0
-    discoverability: 72.3
-    operational_transparency: 34.2
+    discoverability: 80.4
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1029,7 +1050,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 48.4
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     contracts:
@@ -1042,9 +1063,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

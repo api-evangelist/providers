@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-11-06'
+  score: 53.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 182
-  human_in_the_loop: 20
-  name: Sealgate Ai Agentic Access
-  operation_count: 342
+- acting_count: 169
+  human_in_the_loop: 19
+  name: sealgate-ai Agentic Access
+  operation_count: 318
   slug: sealgate-ai-agentic-access
-  summary_line: 342 operations · 182 acting · 20 human-in-the-loop
+  summary_line: 318 operations · 169 acting · 19 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://dashboard.sealgate.ai
@@ -338,6 +342,7 @@ apis:
   slug: sealgate-ai-stdio-tunnel-api
 - baseURL: https://dashboard.sealgate.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health.
   name: sealgate-ai System API
   slug: sealgate-ai-system-api
@@ -376,7 +381,7 @@ apis:
   description: The .well Known API from sealgate-ai — 2 operation(s) for .well known.
   name: sealgate-ai .well Known API
   slug: sealgate-ai-well-known-api
-artifact_total: 86
+artifact_total: 147
 common:
 - group: auth
   href: https://artifacts.apis.io/sealgate-ai/well-known/sealgate-ai-www-security.txt
@@ -563,6 +568,26 @@ common:
   title: ''
   type: SignUp
   url: https://sealgate.ai/signup
+- group: commercial
+  href: https://artifacts.apis.io/sealgate-ai/terms/sealgate-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sealgate-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sealgate-ai/privacy/sealgate-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sealgate-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sealgate-ai/eligibility/sealgate-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sealgate-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sealgate-ai/data-license/sealgate-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sealgate-ai-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -582,38 +607,226 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: SealGate provides AI data leak prevention, enabling organizations to adopt and connect AI agents securely to real data while preventing data leaks. The platform offers policy enforcement at tool-call level, agent inventory, runtime security, and governance across AI workflows, delivering visibility, control, and audit trails for AI-driven operations.
+finops:
+- has_sources: true
+  method: derived
+  name: sealgate-ai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: sealgate-ai-finops
+  template: true
 image: https://sealgate.ai/sealgate-logo.png
 json_schemas:
+- name: AcceptAutoLabelsRequest
+  property_count: 2
+  slug: sealgate-ai-accept-auto-labels-request
+- name: AdminChatRequest
+  property_count: 1
+  slug: sealgate-ai-admin-chat-request
+- name: AdminChatStatus
+  property_count: 3
+  slug: sealgate-ai-admin-chat-status
+- name: AgentDetail
+  property_count: 9
+  slug: sealgate-ai-agent-detail-2
+- name: AgentDetail
+  property_count: 9
+  slug: sealgate-ai-agent-detail
+- name: AgentSummaryPage
+  property_count: 5
+  slug: sealgate-ai-agent-summary-page
 - name: ApprovalRequest
   property_count: 13
   slug: sealgate-ai-approval-request
+- name: ApproveAllMcpRequestsBody
+  property_count: 1
+  slug: sealgate-ai-approve-all-mcp-requests-body
+- name: ApproveAllMcpRequestsResponse
+  property_count: 4
+  slug: sealgate-ai-approve-all-mcp-requests-response
+- name: ApproveMcpRequestBody
+  property_count: 2
+  slug: sealgate-ai-approve-mcp-request-body
+- name: ApproveMcpRequestResponse
+  property_count: 5
+  slug: sealgate-ai-approve-mcp-request-response
+- name: AutoLabelReviewResponse
+  property_count: 3
+  slug: sealgate-ai-auto-label-review-response
+- name: AutoconfigCacheResponse
+  property_count: 3
+  slug: sealgate-ai-autoconfig-cache-response
+- name: AutoconfigRefineRequest
+  property_count: 6
+  slug: sealgate-ai-autoconfig-refine-request
+- name: AutoconfigResponse
+  property_count: 5
+  slug: sealgate-ai-autoconfig-response
+- name: AutoconfigRunRequest
+  property_count: 4
+  slug: sealgate-ai-autoconfig-run-request
 - name: BalanceResponse
   property_count: 34
   slug: sealgate-ai-balance-response
+- name: Body_import_config_db_api_config_import_db_post
+  property_count: 1
+  slug: sealgate-ai-body-import-config-db-api-config-import-db-post
+- name: Body_import_sessions_db_api_config_import_sessions_db_post
+  property_count: 1
+  slug: sealgate-ai-body-import-sessions-db-api-config-import-sessions-db-post
+- name: ChatSkill
+  property_count: 4
+  slug: sealgate-ai-chat-skill
+- name: CliTokenResponse
+  property_count: 7
+  slug: sealgate-ai-cli-token-response
+- name: ClientCreateMcpRequestBody
+  property_count: 4
+  slug: sealgate-ai-client-create-mcp-request-body
+- name: ClientInstallationResponse
+  property_count: 9
+  slug: sealgate-ai-client-installation-response
+- name: ClientServerListResponse
+  property_count: 1
+  slug: sealgate-ai-client-server-list-response
+- name: ConversationDetail
+  property_count: 6
+  slug: sealgate-ai-conversation-detail
+- name: ConversationSummary
+  property_count: 5
+  slug: sealgate-ai-conversation-summary
+- name: CreateAgentRequest
+  property_count: 3
+  slug: sealgate-ai-create-agent-request
 - name: CreateMcpRequestBody
   property_count: 16
   slug: sealgate-ai-create-mcp-request-body
+- name: CreateMcpRequestResponse
+  property_count: 4
+  slug: sealgate-ai-create-mcp-request-response
 - name: CreatePolicyRequest
   property_count: 10
   slug: sealgate-ai-create-policy-request
 - name: CreateServerRequest
   property_count: 13
   slug: sealgate-ai-create-server-request
+- name: DemoChatRequest
+  property_count: 2
+  slug: sealgate-ai-demo-chat-request
+- name: DeployInfoResponse
+  property_count: 3
+  slug: sealgate-ai-deploy-info-response
+- name: DevEmitServerLogRequest
+  property_count: 5
+  slug: sealgate-ai-dev-emit-server-log-request
+- name: DeviceAuthorizationStatusResponse
+  property_count: 8
+  slug: sealgate-ai-device-authorization-status-response
+- name: DeviceCodeRequest
+  property_count: 8
+  slug: sealgate-ai-device-code-request
+- name: DeviceCodeResponse
+  property_count: 6
+  slug: sealgate-ai-device-code-response
+- name: DeviceTokenRequest
+  property_count: 3
+  slug: sealgate-ai-device-token-request
+- name: DeviceTokenResponse
+  property_count: 8
+  slug: sealgate-ai-device-token-response
+- name: ElementEnablementSchema
+  property_count: 10
+  slug: sealgate-ai-element-enablement-schema
+- name: FullConfigResponse
+  property_count: 1
+  slug: sealgate-ai-full-config-response
+- name: GetSiemConfigResponse
+  property_count: 2
+  slug: sealgate-ai-get-siem-config-response
+- name: InsightsResponse
+  property_count: 6
+  slug: sealgate-ai-insights-response
+- name: InstanceRoleEntry
+  property_count: 5
+  slug: sealgate-ai-instance-role-entry
+- name: McpRequestListResponse
+  property_count: 1
+  slug: sealgate-ai-mcp-request-list-response
 - name: PolicyRule
   property_count: 14
   slug: sealgate-ai-policy-rule
+- name: RejectMcpRequestResponse
+  property_count: 3
+  slug: sealgate-ai-reject-mcp-request-response
+- name: ReleaseChannelResponse
+  property_count: 1
+  slug: sealgate-ai-release-channel-response
+- name: RoleAssignmentSchema
+  property_count: 6
+  slug: sealgate-ai-role-assignment-schema
+- name: RoleDefinitionSchema
+  property_count: 6
+  slug: sealgate-ai-role-definition-schema
+- name: SaveConversationRequest
+  property_count: 2
+  slug: sealgate-ai-save-conversation-request
 - name: ServerDetail
   property_count: 27
   slug: sealgate-ai-server-detail
+- name: ServerEnablementSchema
+  property_count: 7
+  slug: sealgate-ai-server-enablement-schema
 - name: SessionDetail
   property_count: 21
   slug: sealgate-ai-session-detail
+- name: SessionSecurityResponse
+  property_count: 3
+  slug: sealgate-ai-session-security-response
+- name: SetDeviceScopeRequest
+  property_count: 2
+  slug: sealgate-ai-set-device-scope-request
+- name: SetDeviceScopeResponse
+  property_count: 4
+  slug: sealgate-ai-set-device-scope-response
+- name: SetEnablementRequest
+  property_count: 5
+  slug: sealgate-ai-set-enablement-request
+- name: SetServerEnablementRequest
+  property_count: 4
+  slug: sealgate-ai-set-server-enablement-request
+- name: UpdateAgentRequest
+  property_count: 1
+  slug: sealgate-ai-update-agent-request
+- name: UpdateApiKeyRoleRequest
+  property_count: 1
+  slug: sealgate-ai-update-api-key-role-request
+- name: UpdateApiKeyRoleResponse
+  property_count: 3
+  slug: sealgate-ai-update-api-key-role-response
+- name: UpdateApiKeyStatusRequest
+  property_count: 1
+  slug: sealgate-ai-update-api-key-status-request
+- name: UpdateApiKeyStatusResponse
+  property_count: 3
+  slug: sealgate-ai-update-api-key-status-response
+- name: UpdateAppSettingsRequest
+  property_count: 1
+  slug: sealgate-ai-update-app-settings-request
+- name: UpdateAppSettingsResponse
+  property_count: 2
+  slug: sealgate-ai-update-app-settings-response
 - name: UpdateServerRequest
   property_count: 9
   slug: sealgate-ai-update-server-request
+- name: UpdateSiemConfigRequest
+  property_count: 1
+  slug: sealgate-ai-update-siem-config-request
 - name: UserProfileResponse
   property_count: 13
   slug: sealgate-ai-user-profile-response
+- name: ValidateMcpRequestResponse
+  property_count: 6
+  slug: sealgate-ai-validate-mcp-request-response
 jsonld:
 - class_count: 120
   name: Sealgate Ai Context
@@ -628,21 +841,21 @@ modified: '2026-10-30'
 name: sealgate-ai
 nav: Providers
 network: true
-overview: 'sealgate-ai publishes 65 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Control API, Add Mcp API, Add To Edison API, and 62 more. Tagged areas include Artificial Intelligence, Data Governance, Security, DLP, and Platform.
+overview: 'sealgate-ai publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including Access Control API, Add Mcp API, Add To Edison API, and 62 more. Tagged areas include Artificial Intelligence, Data Governance, Security, DLP, and Platform.
 
 
   The sealgate-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  sealgate-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 33 more developer resources.'
+  sealgate-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 37 more developer resources.'
 plans:
-- name: Sealgate Ai Plans Pricing
+- name: sealgate-ai Plans Pricing
   plan_count: 4
   slug: sealgate-ai-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Sealgate Ai Rate Limits
+  name: sealgate-ai Rate Limits
   slug: sealgate-ai-rate-limits
 rules:
 - authorship: generated
@@ -658,35 +871,52 @@ rules:
     warn: 16
   slug: sealgate-ai-rules
 scopes:
-- name: Sealgate Ai Scopes
+- name: sealgate-ai Scopes
   scope_count: 0
   slug: sealgate-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 53.5
+  band: exemplar
+  composite: 67.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 61.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.25
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.8
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 57.0
-    developer_ergonomics: 48.1
-    discoverability: 75.8
-    operational_transparency: 7.9
+    contract_quality: 64.2
+    developer_ergonomics: 70.7
+    discoverability: 86.7
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.3
+  previous_composite: 67.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -702,25 +932,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/sealgate-ai/sealgate-ai-2026-11-03T142903.png
 security:
 - kind: authentication
-  name: Sealgate Ai Authentication
+  name: sealgate-ai Authentication
   slug: sealgate-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Sealgate Ai Domain Security
+  name: sealgate-ai Domain Security
   slug: sealgate-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Sealgate Ai Vulnerability Disclosure
+  name: sealgate-ai Vulnerability Disclosure
   slug: sealgate-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

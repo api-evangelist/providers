@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - baseURL: https://api.benzinga.com
@@ -95,6 +99,7 @@ apis:
   slug: benzinga-calls-api
 - baseURL: https://api.benzinga.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Channels API from Benzinga — 1 operation(s) for channels.
   name: Benzinga Channels API
   slug: benzinga-channels-api
@@ -562,6 +567,26 @@ common:
   title: ''
   type: Support
   url: https://help.benzinga.com/en/
+- group: commercial
+  href: https://artifacts.apis.io/benzinga/terms/benzinga-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/benzinga-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/benzinga/privacy/benzinga-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/benzinga-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/benzinga/eligibility/benzinga-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/benzinga-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/benzinga/data-license/benzinga-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/benzinga-data-license.yml
 created: '2026-07-21'
 description: Benzinga is a Detroit-based financial media and market data company (founded 2010, acquired by Beringer Capital in 2021) that licenses its newsroom and data products through a developer-first API platform at docs.benzinga.com. Products span real-time financial news (Newsfeed, Press Releases, Why Is It Moving), quantified news sentiment, a deep corporate-events Calendar (earnings, dividends, ratings, IPOs, splits, economics, FDA, M&A, government and insider trades), delayed quotes, historical OHLCV bars, fundamentals, logos, ticker trends, and earnings-call transcripts. Delivery is REST over https://api.benzinga.com with API-key auth, plus WebSocket streams, a TCP streaming service (tcp-v1.benzinga.io:11337), and a data webhook engine. OpenAPI and AsyncAPI specs are published in the public Benzinga/benzinga-docs GitHub repo. Access is licensing-led with a developer console registration flow; no public pricing page.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/benzinga.png
@@ -570,14 +595,14 @@ modified: '2026-10-06'
 name: Benzinga
 nav: Providers
 network: true
-overview: 'Benzinga publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Newsfeed & Why Is It Moving API, Ticker Trends API, Earnings Call Transcripts API, and 40 more. Tagged areas include Finance, Market Data, Stocks, News, and Real-Time.
+overview: 'Benzinga publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Newsfeed & Why Is It Moving API, Ticker Trends API, Earnings Call Transcripts API, and 40 more. Tagged areas include Finance, Market Data, Stocks, News, and Real-Time.
 
 
   The Benzinga catalog on APIs.io includes 7 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Benzinga''s developer surface includes authentication, developer portal, documentation, engineering blog, signup flow, changelog, getting-started guide, and 28 more developer resources.'
-random_paper: 6
+  Benzinga''s developer surface includes authentication, developer portal, documentation, engineering blog, signup flow, changelog, getting-started guide, and 32 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -592,10 +617,27 @@ rules:
     warn: 18
   slug: benzinga-rules
 score:
-  band: developing
-  composite: 52.1
+  band: strong
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.05
+      facet: regulatory
+      mean: 20.6
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 52.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.3
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -603,12 +645,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 54.0
+    contract_quality: 57.5
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 52.6
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -616,7 +658,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.1
+  previous_composite: 55.3
   provenance:
     conformance: derived
     contracts:
@@ -631,9 +673,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

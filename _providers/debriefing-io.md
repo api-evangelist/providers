@@ -23,30 +23,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-11-06'
+  score: 60.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Debriefing Io Agentic Access
+  name: Debriefing Agentic Access
   operation_count: 9
   slug: debriefing-io-agentic-access
   summary_line: 9 operations · 1 acting
@@ -75,7 +79,7 @@ apis:
   description: Evidence-backed competitor moves.
   name: Debriefing Signals API
   slug: debriefing-io-signals-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: agent
   href: https://artifacts.apis.io/debriefing-io/agentic-access/debriefing-io-agentic-access.yml
@@ -190,6 +194,14 @@ common:
   url: https://debriefing.io/contact
 created: '2026-11-05'
 description: Debriefing provides competitive intelligence for small to mid-sized companies (20‑249 employees) across any industry. It monitors competitor pricing, product launches, hiring, positioning, and market pages, turning source‑backed evidence into concise briefs with recommended actions. Users receive briefings via email, Slack, or a dashboard, and can request free or paid briefs through the platform. The service includes paid plans with advanced monitoring, a free trial, and a clear refund policy.
+finops:
+- has_sources: true
+  method: derived
+  name: Debriefing Finops
+  primary_unit: seat
+  service_category: ''
+  slug: debriefing-io-finops
+  template: false
 image: https://debriefing.io/icon-light.png
 jsonld:
 - class_count: 11
@@ -205,7 +217,7 @@ modified: '2026-11-05'
 name: Debriefing
 nav: Providers
 network: true
-overview: 'Debriefing publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Read API, Battlecards API, Competitors API, and 2 more. Tagged areas include Competitive Intelligence, Software-as-a-Service, B2B, Monitoring, and Small Business.
+overview: 'Debriefing publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Read API, Battlecards API, Competitors API, and 2 more. Tagged areas include Competitive Intelligence, Software-as-a-Service, B2B, Monitoring, and Small Business.
 
 
   The Debriefing catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -213,10 +225,10 @@ overview: 'Debriefing publishes 5 API contracts indexed on the [APIs.io](https:/
 
   Debriefing''s developer surface includes authentication, getting-started guide, documentation, API reference, pricing, support, and 18 more developer resources.'
 plans:
-- name: Debriefing Io Plans Pricing
+- name: Debriefing Plans Pricing
   plan_count: 4
   slug: debriefing-io-plans-pricing
-random_paper: 4
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -231,22 +243,41 @@ rules:
     warn: 1
   slug: debriefing-io-rules
 score:
-  band: developing
-  composite: 50.2
+  band: strong
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 51.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.59
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 65.8
+    artifact_dirs: 26
+    catalog_earned: 68.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 49.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 59.0
+    contract_quality: 68.1
     developer_ergonomics: 61.2
-    discoverability: 65.0
+    discoverability: 85.0
     operational_transparency: 0.0
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -262,20 +293,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 38.9
 security:
 - kind: authentication
-  name: Debriefing Io Authentication
+  name: Debriefing Authentication
   slug: debriefing-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Debriefing Io Domain Security
+  name: Debriefing Domain Security
   slug: debriefing-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

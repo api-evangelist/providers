@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A live Model Context Protocol server operated by Noctrix Health on the Nidra product site. Discovered anonymously from RFC 9728 OAuth 2.0 Protected Resource Metadata at https://nidrarls.com/.well-know
@@ -128,6 +132,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/noctrix-health-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/noctrix-health/terms/noctrix-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/noctrix-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/noctrix-health/privacy/noctrix-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/noctrix-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/noctrix-health/eligibility/noctrix-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/noctrix-health-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/noctrix-health/data-license/noctrix-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/noctrix-health-data-license.yml
 created: '2026-08-26'
 description: 'Noctrix Health, Inc. is a Pleasanton, California medical device company that develops drug-free wearable neurostimulation therapies for chronic neurological conditions. Its product is the Nidra Tonic Motor Activation (TOMAC) System, a prescription pair of lower-leg devices that stimulate the peroneal nerves to suppress the symptoms of medication-refractory moderate-to-severe Restless Legs Syndrome and improve sleep quality; the NTX100 received FDA De Novo marketing authorization in April 2023 after a 2020 Breakthrough Device Designation. Noctrix was acquired by Resmed and became a wholly owned subsidiary on 1 June 2026. The company runs no developer program and publishes no OpenAPI, SDK or API reference, but the Nidra product site is deliberately agent-ready: it serves a hand-authored llms.txt with markdown twins of every key page, opts AI crawlers in via robots.txt, and runs a live OAuth-protected Model Context Protocol server discoverable through RFC 8414 and RFC 9728 well-known
   metadata.'
@@ -144,12 +168,12 @@ network: true
 overview: 'Noctrix Health is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Medical Devices, Digital Health, and Sleep.
 
 
-  Noctrix Health''s developer surface includes support, pricing, authentication, and 14 more developer resources.'
+  Noctrix Health''s developer surface includes support, pricing, authentication, and 18 more developer resources.'
 plans:
 - name: Noctrix Health Plans Pricing
   plan_count: 0
   slug: noctrix-health-plans-pricing
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Noctrix Health Rate Limits
@@ -161,9 +185,20 @@ scopes:
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 22.4
+  composite: 23.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 20.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.08
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -171,13 +206,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 22.4
+  previous_composite: 23.1
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -186,9 +221,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

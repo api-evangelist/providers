@@ -1,12 +1,13 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
@@ -17,16 +18,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -142,7 +147,7 @@ apis:
   description: The Untag Resource API from Amazon Parallel Computing Service — 1 operation(s) for untag resource.
   name: Amazon Parallel Computing Service Untag Resource API
   slug: amazon-parallel-computing-service-untag-resource-api
-artifact_total: 47
+artifact_total: 88
 collections:
 - collection_type: open
   name: Amazon Parallel Computing Service CreateCluster API
@@ -205,6 +210,126 @@ collections:
   name: Amazon Parallel Computing Service
   slug: open-amazon-parallel-computing-service
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/rules/amazon-parallel-computing-service-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-parallel-computing-service-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/rules/amazon-parallel-computing-service-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-parallel-computing-service-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/json-ld/amazon-parallel-computing-service-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-parallel-computing-service-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/vocabulary/amazon-parallel-computing-service-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-parallel-computing-service-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/data-model/amazon-parallel-computing-service-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-parallel-computing-service-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/cli/amazon-parallel-computing-service-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-parallel-computing-service-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/changelog/amazon-parallel-computing-service-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-parallel-computing-service-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/conventions/amazon-parallel-computing-service-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-parallel-computing-service-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/conventions/amazon-parallel-computing-service-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-parallel-computing-service-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/pcs/latest/userguide/doc-history.html
+- group: design
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/lifecycle/amazon-parallel-computing-service-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-parallel-computing-service-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/errors/amazon-parallel-computing-service-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-parallel-computing-service-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/conformance/amazon-parallel-computing-service-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-parallel-computing-service-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/llms/amazon-parallel-computing-service-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-parallel-computing-service-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/well-known/amazon-parallel-computing-service-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-parallel-computing-service-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/well-known/amazon-parallel-computing-service-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-parallel-computing-service-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/hosts/amazon-parallel-computing-service-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-parallel-computing-service-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/vendors/amazon-parallel-computing-service-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-parallel-computing-service-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/packages/amazon-parallel-computing-service-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-parallel-computing-service-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/packages/amazon-parallel-computing-service-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-parallel-computing-service-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: auth
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/authentication/amazon-parallel-computing-service-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/amazon-parallel-computing-service-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/amazon-parallel-computing-service/plans/amazon-parallel-computing-service-plans-pricing.yml
   title: ''
@@ -307,6 +432,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-parallel-computing-service-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/terms/amazon-parallel-computing-service-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-parallel-computing-service-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/compliance/amazon-parallel-computing-service-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-parallel-computing-service-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/eligibility/amazon-parallel-computing-service-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-parallel-computing-service-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-parallel-computing-service/ai-preferences/amazon-parallel-computing-service-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-parallel-computing-service-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Parallel Computing Service (PCS) is a managed service that makes it easy to create and manage high performance computing (HPC) clusters on AWS. It provides familiar scheduler interfaces, integrates with existing HPC tools, and scales automatically to handle demanding workloads.
 finops:
@@ -318,28 +463,160 @@ finops:
   slug: amazon-parallel-computing-service-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-parallel-computing-service.png
+json_schemas:
+- name: CreateClusterRequest
+  property_count: 7
+  slug: amazon-parallel-computing-service-create-cluster-request
+- name: CreateClusterResponse
+  property_count: 1
+  slug: amazon-parallel-computing-service-create-cluster-response
+- name: CreateComputeNodeGroupRequest
+  property_count: 17
+  slug: amazon-parallel-computing-service-create-compute-node-group-request
+- name: CreateComputeNodeGroupResponse
+  property_count: 1
+  slug: amazon-parallel-computing-service-create-compute-node-group-response
+- name: CreateQueueRequest
+  property_count: 6
+  slug: amazon-parallel-computing-service-create-queue-request
+- name: CreateQueueResponse
+  property_count: 1
+  slug: amazon-parallel-computing-service-create-queue-response
+- name: DeleteClusterRequest
+  property_count: 2
+  slug: amazon-parallel-computing-service-delete-cluster-request
+- name: DeleteClusterResponse
+  property_count: 0
+  slug: amazon-parallel-computing-service-delete-cluster-response
+- name: DeleteComputeNodeGroupRequest
+  property_count: 3
+  slug: amazon-parallel-computing-service-delete-compute-node-group-request
+- name: DeleteComputeNodeGroupResponse
+  property_count: 0
+  slug: amazon-parallel-computing-service-delete-compute-node-group-response
+- name: DeleteQueueRequest
+  property_count: 3
+  slug: amazon-parallel-computing-service-delete-queue-request
+- name: DeleteQueueResponse
+  property_count: 0
+  slug: amazon-parallel-computing-service-delete-queue-response
+- name: GetClusterRequest
+  property_count: 1
+  slug: amazon-parallel-computing-service-get-cluster-request
+- name: GetClusterResponse
+  property_count: 1
+  slug: amazon-parallel-computing-service-get-cluster-response
+- name: GetComputeNodeGroupRequest
+  property_count: 2
+  slug: amazon-parallel-computing-service-get-compute-node-group-request
+- name: GetComputeNodeGroupResponse
+  property_count: 1
+  slug: amazon-parallel-computing-service-get-compute-node-group-response
+- name: GetQueueRequest
+  property_count: 2
+  slug: amazon-parallel-computing-service-get-queue-request
+- name: GetQueueResponse
+  property_count: 1
+  slug: amazon-parallel-computing-service-get-queue-response
+- name: ListClustersRequest
+  property_count: 2
+  slug: amazon-parallel-computing-service-list-clusters-request
+- name: ListClustersResponse
+  property_count: 2
+  slug: amazon-parallel-computing-service-list-clusters-response
+- name: ListComputeNodeGroupsRequest
+  property_count: 3
+  slug: amazon-parallel-computing-service-list-compute-node-groups-request
+- name: ListComputeNodeGroupsResponse
+  property_count: 2
+  slug: amazon-parallel-computing-service-list-compute-node-groups-response
+- name: ListQueuesRequest
+  property_count: 3
+  slug: amazon-parallel-computing-service-list-queues-request
+- name: ListQueuesResponse
+  property_count: 2
+  slug: amazon-parallel-computing-service-list-queues-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-parallel-computing-service-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-parallel-computing-service-list-tags-for-resource-response
+- name: RegisterComputeNodeGroupInstanceRequest
+  property_count: 2
+  slug: amazon-parallel-computing-service-register-compute-node-group-instance-request
+- name: RegisterComputeNodeGroupInstanceResponse
+  property_count: 8
+  slug: amazon-parallel-computing-service-register-compute-node-group-instance-response
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-parallel-computing-service-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-parallel-computing-service-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-parallel-computing-service-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-parallel-computing-service-untag-resource-response
+- name: UpdateClusterRequest
+  property_count: 4
+  slug: amazon-parallel-computing-service-update-cluster-request
+- name: UpdateClusterResponse
+  property_count: 1
+  slug: amazon-parallel-computing-service-update-cluster-response
+- name: UpdateComputeNodeGroupRequest
+  property_count: 15
+  slug: amazon-parallel-computing-service-update-compute-node-group-request
+- name: UpdateComputeNodeGroupResponse
+  property_count: 1
+  slug: amazon-parallel-computing-service-update-compute-node-group-response
+- name: UpdateQueueRequest
+  property_count: 5
+  slug: amazon-parallel-computing-service-update-queue-request
+- name: UpdateQueueResponse
+  property_count: 1
+  slug: amazon-parallel-computing-service-update-queue-response
+jsonld:
+- class_count: 87
+  name: Amazon Parallel Computing Service Context
+  property_count: 96
+  slug: amazon-parallel-computing-service-context
 layout: provider
-modified: '2026-05-19'
+modified: '2026-11-11'
 name: Amazon Parallel Computing Service
 nav: Providers
 network: true
 overview: 'Amazon Parallel Computing Service is listed with 19 APIs on the [APIs.io](https://apis.io/) network, including CreateCluster API, CreateComputeNodeGroup API, CreateQueue API, and 16 more. Tagged areas include Amazon Web Services, High Performance Computing, HPC, Parallel Computing, and Scientific Computing.
 
 
-  The Amazon Parallel Computing Service catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Amazon Parallel Computing Service catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Amazon Parallel Computing Service''s developer surface includes developer portal, documentation, support, engineering blog, developer console, signup flow, and 17 more developer resources.'
+  Amazon Parallel Computing Service''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 45 more developer resources.'
 plans:
 - name: Amazon Parallel Computing Service Plans Pricing
   plan_count: 5
   slug: amazon-parallel-computing-service-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Amazon Parallel Computing Service Rate Limits
   slug: amazon-parallel-computing-service-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Amazon Parallel Computing Service API Rules
+  rule_count: 66
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-parallel-computing-service-rules
 - authorship: generated
   effective_rule_count: 64
   extends:
@@ -353,45 +630,68 @@ rules:
     warn: 12
   slug: amazon-parallel-computing-service-spectral-rules
 score:
-  band: developing
-  composite: 50.7
+  band: exemplar
+  composite: 74.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.88
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 67.0
+    artifact_dirs: 42
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 35.5
-    developer_ergonomics: 40.5
-    discoverability: 71.4
-    operational_transparency: 36.8
-  previous_composite: 49.8
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 80.6
+    developer_ergonomics: 66.7
+    discoverability: 91.1
+    operational_transparency: 57.1
+  previous_composite: 74.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 95.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 95.0
       total: 20
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/amazon-parallel-computing-service/amazon-parallel-computing-service-2026-06-20T171755.png
 security:
+- kind: authentication
+  name: Amazon Parallel Computing Service Authentication
+  slug: amazon-parallel-computing-service-authentication
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
   name: Amazon Parallel Computing Service Domain Security
   slug: amazon-parallel-computing-service-domain-security

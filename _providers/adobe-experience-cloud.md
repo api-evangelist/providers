@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.1
-  scored_at: '2026-11-06'
+  score: 53.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 1
@@ -536,8 +540,8 @@ apis:
     question: Why can't I delete a schema that a dataset uses?
   phrasing_ops: 5
   slug: adobe-experience-cloud-schemas-api
-- baseURL: https://platform.adobe.io
-  baseurl_source: declared
+- baseURL: https://analytics.adobe.io
+  baseurl_source: contract
   description: Operations for managing analytics segments
   name: Adobe Experience Cloud Segments API
   phrasing_intents:
@@ -2020,7 +2024,7 @@ modified: '2026-08-13'
 name: Adobe Experience Cloud
 nav: Providers
 network: true
-overview: 'Adobe Experience Cloud publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Adobe I/O Events, Activities API, Audiences API, and 33 more. Tagged areas include Analytics, Customer Experience, Digital Marketing, Personalization, and Campaign Management.
+overview: 'Adobe Experience Cloud publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Adobe I/O Events, Activities API, Audiences API, and 33 more. Tagged areas include Analytics, Customer Experience, Digital Marketing, Personalization, and Campaign Management.
 
 
   The Adobe Experience Cloud catalog on APIs.io includes 1 event-driven AsyncAPI specification, 7 JSON-LD contexts, and 3 Spectral governance rulesets.
@@ -2078,10 +2082,27 @@ scopes:
   slug: adobe-experience-cloud-scopes
   summary_line: 16 scopes
 score:
-  band: exemplar
-  composite: 67.2
+  band: strong
+  composite: 65.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 58.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.49
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 42
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
@@ -2089,18 +2110,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 68.9
+    contract_quality: 70.5
     developer_ergonomics: 74.4
     discoverability: 80.0
-    operational_transparency: 60.5
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2117,8 +2144,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

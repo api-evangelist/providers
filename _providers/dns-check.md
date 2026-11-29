@@ -11,40 +11,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Dns Check Agentic Access
-  operation_count: 1
+  name: DNS Check Agentic Access
+  operation_count: 4
   slug: dns-check-agentic-access
-  summary_line: 1 operation
+  summary_line: 4 operations
 api_count: 1
 apis:
 - description: 'RESTful JSON API for managing DNS record monitors and DNS record group monitors at DNSCheck.co. All requests use GET and authenticate via a 32-character API key passed as the api_key query parameter; '
@@ -124,14 +128,14 @@ modified: '2026-10-06'
 name: DNS Check
 nav: Providers
 network: true
-overview: 'DNS Check publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Groups API, and 1 more. Tagged areas include DNS, DNS Monitoring, Domain Monitoring, DNS Records, and Infrastructure Monitoring.
+overview: 'DNS Check publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Groups API, and 1 more. Tagged areas include DNS, DNS Monitoring, Domain Monitoring, DNS Records, and Infrastructure Monitoring.
 
 
   The DNS Check catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   DNS Check''s developer surface includes engineering blog, authentication, documentation, pricing, signup flow, and 7 more developer resources.'
-random_paper: 16
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -147,23 +151,34 @@ rules:
   slug: dns-check-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 33.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.49
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 47.6
+    contract_quality: 56.7
     developer_ergonomics: 31.0
-    discoverability: 66.1
+    discoverability: 80.4
     operational_transparency: 0.0
-  previous_composite: 30.2
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
     contracts:
@@ -176,9 +191,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -187,11 +202,11 @@ score:
 screenshot: https://apis.io/screenshots/dns-check/dns-check-2026-06-20T180058.png
 security:
 - kind: authentication
-  name: Dns Check Authentication
+  name: DNS Check Authentication
   slug: dns-check-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Dns Check Domain Security
+  name: DNS Check Domain Security
   slug: dns-check-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: dns-check

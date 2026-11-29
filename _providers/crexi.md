@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The Crexi Exchange API is Crexi's partner-facing REST API, documented in a Theneo-published portal at api-docs.crexi.com (password protected) and fronted by a Swagger UI gateway at exchange.crexi.com.
@@ -166,6 +170,31 @@ common:
   title: ''
   type: Podcast
   url: https://podcast.crexi.com/
+- group: commercial
+  href: https://artifacts.apis.io/crexi/terms/crexi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crexi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crexi/privacy/crexi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crexi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crexi/eligibility/crexi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crexi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/crexi/ai-preferences/crexi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/crexi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/crexi/data-license/crexi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crexi-data-license.yml
 created: '2026-08-01'
 description: 'CREXi (Commercial Real Estate Exchange, Inc.) is a Los Angeles-based commercial real estate marketplace and data platform founded in 2015, operating a sales marketplace, lease marketplace, auction platform, Broker PRO tools and the Crexi Intelligence property-records product. Its API surface is partner-gated rather than self-serve: the Crexi Listing API is a one-way syndication feed that lets MLSs, Realtor Boards, brokerages and data providers push listings into the marketplace (RESO, RETS, WebAPI and XML feeds, synced daily, with Crexi stating 100% compliance with the RESO Data Dictionary and 100+ partner organizations), while the Crexi Exchange API is documented in a password-protected Theneo portal at api-docs.crexi.com and fronted by an API-key-gated Swagger UI at exchange.crexi.com. The platform API host api.crexi.com publishes anonymous OpenID Connect and OAuth 2.0 authorization-server discovery documents.'
 image: https://learn.crexi.com/hubfs/crexi%20logo%20navy%20text.svg
@@ -181,18 +210,29 @@ network: true
 overview: 'CREXi is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, Commercial Real Estate, Marketplace, Property Data, and Listings.
 
 
-  CREXi''s developer surface includes API reference, documentation, getting-started guide, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
-random_paper: 11
+  CREXi''s developer surface includes API reference, documentation, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+random_paper: 19
 scopes:
-- name: Crexi Scopes
+- name: CREXi Scopes
   scope_count: 2
   slug: crexi-scopes
   summary_line: 2 scopes · password/refresh_token/switch_user/single_use_token_exchange
 score:
   band: thin
-  composite: 34.8
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 33.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.25
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -200,12 +240,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 69.6
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -213,7 +253,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.8
+  previous_composite: 35.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -222,9 +262,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -233,11 +273,11 @@ score:
 screenshot: https://apis.io/screenshots/crexi/crexi-2026-08-07T163841.png
 security:
 - kind: authentication
-  name: Crexi Authentication
+  name: CREXi Authentication
   slug: crexi-authentication
   summary_line: apiKey/http/oauth2/openIdConnect · 5 schemes
 - kind: domain-security
-  name: Crexi Domain Security
+  name: CREXi Domain Security
   slug: crexi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: crexi

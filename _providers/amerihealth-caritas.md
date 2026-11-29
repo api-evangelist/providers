@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 269
   human_in_the_loop: 0
-  name: Amerihealth Caritas Agentic Access
+  name: AmeriHealth Caritas Agentic Access
   operation_count: 622
   slug: amerihealth-caritas-agentic-access
   summary_line: 622 operations · 269 acting
@@ -251,6 +255,11 @@ collections:
   name: AmeriHealth Caritas AllergyIntolerance System Level Operations API
   slug: open-amerihealth-caritas-system-level-operations-api
 common:
+- group: other
+  href: https://artifacts.apis.io/amerihealth-caritas/capabilities/amerihealth-caritas-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/amerihealth-caritas-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/amerihealth-caritas/agentic-access/amerihealth-caritas-agentic-access.yml
   title: ''
@@ -363,22 +372,22 @@ created: '2024-01-01'
 description: AmeriHealth Caritas is one of the largest Medicaid managed care organizations in the United States, serving roughly five million members across Medicaid, Children's Health Insurance Program (CHIP), dual-eligible Medicare-Medicaid (D-SNP), Medicare-Medicaid LTSS, and Marketplace lines of business across thirteen states plus the District of Columbia. The company is owned jointly by Independence Blue Cross (majority) and Blue Cross Blue Shield of Michigan, operates state health plans under brands such as Keystone First, Select Health of South Carolina, Blue Cross Complete of Michigan, AmeriHealth Caritas Next, AmeriHealth Caritas VIP Care, and PerformCare, and exposes a set of HL7 FHIR R4 APIs through its developer portal at developer.amerihealthcaritas.com to satisfy the CMS Interoperability and Patient Access final rule (CMS-9115-F).
 examples:
 - key_count: 5
-  name: Amerihealth Caritas Coverage Search Example
+  name: AmeriHealth Caritas Coverage Search Example
   slug: amerihealth-caritas-coverage-search-example
 - key_count: 5
-  name: Amerihealth Caritas Explanation Of Benefit Search Example
+  name: AmeriHealth Caritas Explanation Of Benefit Search Example
   slug: amerihealth-caritas-explanation-of-benefit-search-example
 - key_count: 5
-  name: Amerihealth Caritas Medication Knowledge Search Example
+  name: AmeriHealth Caritas Medication Knowledge Search Example
   slug: amerihealth-caritas-medication-knowledge-search-example
 - key_count: 5
-  name: Amerihealth Caritas Organization Search Example
+  name: AmeriHealth Caritas Organization Search Example
   slug: amerihealth-caritas-organization-search-example
 - key_count: 11
-  name: Amerihealth Caritas Patient Read Example
+  name: AmeriHealth Caritas Patient Read Example
   slug: amerihealth-caritas-patient-read-example
 - key_count: 5
-  name: Amerihealth Caritas Practitioner Search Example
+  name: AmeriHealth Caritas Practitioner Search Example
   slug: amerihealth-caritas-practitioner-search-example
 features:
 - description: SMART on FHIR / OAuth 2.0 secured member access to AllergyIntolerance, Claim, Condition, Coverage, Encounter, ExplanationOfBenefit, HealthcareService, Immunization, InsurancePlan, List, Location, Medication, MedicationDispense, MedicationKnowledge, MedicationRequest, Observation, Organization, OrganizationAffiliation, Patient, Practitioner, PractitionerRole, and Procedure FHIR R4 resources across the AmeriHealth Caritas family of plans.
@@ -400,7 +409,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Amerihealth Caritas Finops
+  name: AmeriHealth Caritas Finops
   primary_unit: ''
   service_category: Healthcare Interoperability
   slug: amerihealth-caritas-finops
@@ -441,7 +450,7 @@ json_schemas:
   property_count: 12
   slug: amerihealth-caritas-practitioner
 json_structures:
-- name: Amerihealth Caritas Health Plan Structure
+- name: AmeriHealth Caritas Health Plan Structure
   property_count: 10
   slug: amerihealth-caritas-health-plan-structure
 jsonld:
@@ -460,15 +469,15 @@ overview: 'AmeriHealth Caritas publishes 2 API contracts indexed on the [APIs.io
   The AmeriHealth Caritas catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AmeriHealth Caritas'' developer surface includes authentication, developer portal, documentation, getting-started guide, GitHub presence, and 20 more developer resources.'
+  AmeriHealth Caritas'' developer surface includes authentication, developer portal, documentation, getting-started guide, GitHub presence, and 21 more developer resources.'
 plans:
-- name: Amerihealth Caritas Plans Pricing
+- name: AmeriHealth Caritas Plans Pricing
   plan_count: 4
   slug: amerihealth-caritas-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 6
-  name: Amerihealth Caritas Rate Limits
+  name: AmeriHealth Caritas Rate Limits
   slug: amerihealth-caritas-rate-limits
 rules:
 - authorship: generated
@@ -495,23 +504,40 @@ rules:
   slug: amerihealth-caritas-rules
 score:
   band: thin
-  composite: 33.7
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.86
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 60.0
+    contract_quality: 65.4
     developer_ergonomics: 33.3
     discoverability: 64.3
-    operational_transparency: 13.2
-  previous_composite: 33.3
+    operational_transparency: 11.9
+  previous_composite: 33.9
   provenance:
     agentic_access: derived
     contracts:
@@ -524,9 +550,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -534,11 +560,11 @@ score:
 screenshot: https://apis.io/screenshots/amerihealth-caritas/amerihealth-caritas-2026-06-20T171925.png
 security:
 - kind: authentication
-  name: Amerihealth Caritas Authentication
+  name: AmeriHealth Caritas Authentication
   slug: amerihealth-caritas-authentication
   summary_line: openIdConnect · 1 scheme
 - kind: domain-security
-  name: Amerihealth Caritas Domain Security
+  name: AmeriHealth Caritas Domain Security
   slug: amerihealth-caritas-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: amerihealth-caritas

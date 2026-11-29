@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://brightmoney.co/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/brightmoney/terms/brightmoney-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brightmoney-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brightmoney/privacy/brightmoney-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brightmoney-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brightmoney/eligibility/brightmoney-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brightmoney-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/brightmoney/ai-preferences/brightmoney-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/brightmoney-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/brightmoney/data-license/brightmoney-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brightmoney-data-license.yml
 created: '2026-07-17'
 description: Bright Money (Bright) is a San Francisco-based financial technology company that describes itself as the world's first AI Loan Assistant. Its consumer mobile app helps people pay off credit-card debt faster, build credit history, and access affordable credit through products including Bright Builder (a secured 0% APR credit line reported to the major bureaus), Bright Plan debt-payoff and budgeting, Smart Round-Ups automated savings, rent reporting, personal loans up to $10,000 through network partners, and cash advances up to $750 for all credit scores. Bright is a consumer-facing product and does not currently publish a public developer API or documentation.
 image: https://images.brightmoney.co/AMP_LP/new_gradient_logo.png
@@ -88,13 +117,24 @@ network: true
 overview: 'Brightmoney is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fintech, Consumer Finance, and Credit Building.
 
 
-  Brightmoney''s developer surface includes signup flow, pricing, support, engineering blog, and 5 more developer resources.'
-random_paper: 16
+  Brightmoney''s developer surface includes signup flow, pricing, support, engineering blog, and 10 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 12.2
+  composite: 13.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 14.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.15
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,7 +142,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -115,15 +155,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 12.2
+  previous_composite: 13.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

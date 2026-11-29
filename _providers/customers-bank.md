@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 84
   human_in_the_loop: 4
@@ -455,6 +459,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.customersbank.com/terms-of-use/
+- group: commercial
+  href: https://artifacts.apis.io/customers-bank/terms/customers-bank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/customers-bank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/customers-bank/privacy/customers-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/customers-bank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/customers-bank/eligibility/customers-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/customers-bank-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/customers-bank/data-license/customers-bank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/customers-bank-data-license.yml
 created: '2026-07-23'
 description: Customers Bank is a Pennsylvania state-chartered, FDIC-insured full-service commercial bank and the principal subsidiary of Customers Bancorp, Inc. (NYSE CUBI), a super-regional bank holding company with roughly $22 billion in assets headquartered in West Reading, Pennsylvania. Beyond traditional commercial and consumer banking it operates a national embedded-banking / Banking-as-a-Service platform, exposing a first-party, OAuth2-secured REST API surface (accounts, ACH, wires, instant payments, book transfers, consumer lending, plus partner, IT-operations and webhook management) to fintech and corporate partners through a public ReadMe developer portal at cubiapi.readme.io, complete with a hosted Model Context Protocol (MCP) server for AI agents. This is proprietary, partner-gated integration infrastructure rather than an FDX or CFPB Section 1033 consumer-permissioned data-sharing API; no FDX-conformant or Section 1033 data-access endpoint is publicly documented, and the surface
   is a sandbox-first partner API secured by OAuth2 client-credentials with HMAC-signed webhooks.
@@ -468,14 +492,14 @@ modified: '2026-07-23'
 name: Customers Bank
 nav: Providers
 network: true
-overview: 'Customers Bank publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Control Type API, Account Entitlements API, Accounts API, and 35 more. Tagged areas include Financial Services, Banking, United States, Banking as a Service, and Embedded Finance.
+overview: 'Customers Bank publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Account Control Type API, Account Entitlements API, Accounts API, and 35 more. Tagged areas include Financial Services, Banking, United States, Banking as a Service, and Embedded Finance.
 
 
   The Customers Bank catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Customers Bank''s developer surface includes documentation, getting-started guide, API reference, authentication, changelog, sandbox, and 32 more developer resources.'
-random_paper: 14
+  Customers Bank''s developer surface includes documentation, getting-started guide, API reference, authentication, changelog, sandbox, and 36 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -491,22 +515,39 @@ rules:
   slug: customers-bank-rules
 score:
   band: developing
-  composite: 43.1
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.84
+      facet: regulatory
+      mean: 20.4
+      score: 26.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.13
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 55.4
     developer_ergonomics: 53.0
     discoverability: 80.0
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -514,7 +555,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -530,9 +577,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 30.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

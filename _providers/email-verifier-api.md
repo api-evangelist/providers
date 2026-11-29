@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Email Verifier Api Agentic Access
+  name: Email Verifier API Agentic Access
   operation_count: 2
   slug: email-verifier-api-agentic-access
   summary_line: 2 operations · 1 acting
@@ -214,20 +218,35 @@ common:
   title: ''
   type: MCPCandidate
   url: mcp/email-verifier-api-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/email-verifier-api/terms/email-verifier-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/email-verifier-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/email-verifier-api/privacy/email-verifier-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/email-verifier-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/email-verifier-api/eligibility/email-verifier-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/email-verifier-api-eligibility.yml
 created: '2026-05-06'
 description: Email Verifier API is a real-time email verification service offering a 16-point engine that validates deliverability through syntax checking, DNS / MX lookups, real-time SMTP handshakes, mailbox existence probing, catch-all and greylisting detection, disposable address detection, role-account flagging, spam-trap and complainer detection, gibberish and offensive-language scanning, B2B / B2C classification, typo correction, and SMTP provider identification. The service is delivered as a single REST endpoint that accepts GET or POST requests, returns JSON or XML, and meters usage against a credit-pack balance that never expires. The product targets growth teams, ESPs, and lead-generation operators that need to eliminate hard bounces and protect sender reputation before they send.
 examples:
 - key_count: 18
-  name: Email Verifier Api Disposable Example
+  name: Email Verifier API Disposable Example
   slug: email-verifier-api-disposable-example
 - key_count: 18
-  name: Email Verifier Api Mailbox Does Not Exist Example
+  name: Email Verifier API Mailbox Does Not Exist Example
   slug: email-verifier-api-mailbox-does-not-exist-example
 - key_count: 18
-  name: Email Verifier Api Mailbox Exists Example
+  name: Email Verifier API Mailbox Exists Example
   slug: email-verifier-api-mailbox-exists-example
 - key_count: 18
-  name: Email Verifier Api Typo Suggest Example
+  name: Email Verifier API Typo Suggest Example
   slug: email-verifier-api-typo-suggest-example
 features:
 - description: Composite engine combining syntax, DNS, MX, SMTP handshake, mailbox existence, catch-all, greylisting, disposable, role, spam-trap, gibberish, offensive, B2B, typo, complainer, and SMTP-provider checks.
@@ -257,7 +276,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Email Verifier Api Finops
+  name: Email Verifier API Finops
   primary_unit: 1,000 credits
   service_category: ''
   slug: email-verifier-api-finops
@@ -279,7 +298,7 @@ json_schemas:
   property_count: 18
   slug: email-verifier-api-verification-result
 json_structures:
-- name: Email Verifier Api Verification Result Structure
+- name: Email Verifier API Verification Result Structure
   property_count: 18
   slug: email-verifier-api-verification-result-structure
 jsonld:
@@ -298,15 +317,15 @@ overview: 'Email Verifier API publishes 1 API contract indexed on the [APIs.io](
   The Email Verifier API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Email Verifier API''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, API reference, and 24 more developer resources.'
+  Email Verifier API''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, API reference, and 27 more developer resources.'
 plans:
-- name: Email Verifier Api Plans Pricing
+- name: Email Verifier API Plans Pricing
   plan_count: 14
   slug: email-verifier-api-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 3
-  name: Email Verifier Api Rate Limits
+  name: Email Verifier API Rate Limits
   slug: email-verifier-api-rate-limits
 rules:
 - authorship: generated
@@ -333,10 +352,27 @@ rules:
     warn: 3
   slug: email-verifier-api-rules
 score:
-  band: developing
-  composite: 52.8
+  band: strong
+  composite: 54.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.65
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 77.4
     catalog_earned_first_party: 12.0
     catalog_gap: 37.6
@@ -344,13 +380,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 61.2
+    contract_quality: 68.6
     developer_ergonomics: 45.8
-    discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 52.8
+    discoverability: 80.4
+    operational_transparency: 7.1
+  previous_composite: 54.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -366,9 +402,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -376,11 +412,11 @@ score:
 screenshot: https://apis.io/screenshots/email-verifier-api/email-verifier-api-2026-06-20T180621.png
 security:
 - kind: authentication
-  name: Email Verifier Api Authentication
+  name: Email Verifier API Authentication
   slug: email-verifier-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Email Verifier Api Domain Security
+  name: Email Verifier API Domain Security
   slug: email-verifier-api-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

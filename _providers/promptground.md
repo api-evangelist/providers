@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
-  name: Promptground Agentic Access
+  name: PromptGround Agentic Access
   operation_count: 36
   slug: promptground-agentic-access
   summary_line: 36 operations · 21 acting
@@ -187,14 +191,14 @@ modified: '2026-10-18'
 name: PromptGround
 nav: Providers
 network: true
-overview: 'PromptGround publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including API v1 API, API v2 API, Invites API, and 6 more. Tagged areas include Artificial Intelligence, Prompt Engineering, Collaboration, Analytics, and SDK.
+overview: 'PromptGround publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including API v1 API, API v2 API, Invites API, and 6 more. Tagged areas include Artificial Intelligence, Prompt Engineering, Collaboration, Analytics, and SDK.
 
 
   The PromptGround catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   PromptGround''s developer surface includes authentication, documentation, and 17 more developer resources.'
-random_paper: 9
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -209,24 +213,41 @@ rules:
     warn: 1
   slug: promptground-rules
 score:
-  band: emerging
-  composite: 25.5
+  band: thin
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.39
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 43.8
     catalog_earned_first_party: 0.0
     catalog_gap: 71.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 48.9
-    developer_ergonomics: 30.4
+    contract_quality: 55.2
+    developer_ergonomics: 39.9
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 27.7
+    operational_transparency: 4.8
+  previous_composite: 28.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -242,9 +263,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -252,11 +273,11 @@ score:
 screenshot: https://apis.io/screenshots/promptground/promptground-2026-11-03T141603.png
 security:
 - kind: authentication
-  name: Promptground Authentication
+  name: PromptGround Authentication
   slug: promptground-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Promptground Domain Security
+  name: PromptGround Domain Security
   slug: promptground-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

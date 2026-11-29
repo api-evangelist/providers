@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-11-06'
+  score: 44.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: A live remote Model Context Protocol server implementing the Universal Commerce Protocol dev.ucp.shopping service for the Supergoop! store. An anonymous tools/list returns 13 tools with full JSON Sche
@@ -190,20 +194,40 @@ common:
   title: ''
   type: Plans
   url: plans/supergoop-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/supergoop/terms/supergoop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/supergoop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/supergoop/privacy/supergoop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/supergoop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/supergoop/eligibility/supergoop-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/supergoop-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/supergoop/ai-preferences/supergoop-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/supergoop-ai-preferences.yml
 created: '2026-08-29'
 description: 'Supergoop! is a prestige suncare brand founded in 2005 by Holly Thaggard and headquartered in San Antonio, Texas, selling SPF-first skincare, body, makeup and kids products direct-to-consumer at supergoop.com and through retail partners; Blackstone Growth took a majority stake in 2021 at a reported $600-700 million valuation. It is not a software company and runs no developer program, but its Shopify storefront exposes three live, anonymous machine surfaces on its own domain: a Universal Commerce Protocol (UCP) shopping MCP server at /api/ucp/mcp with 13 tools, a fully introspectable Storefront GraphQL API at /api/2026-07/graphql.json with 428 types, and agent-facing instructions at /agents.md and /llms.txt that publish the discovery paths, the six-step agent purchase flow and a hard human-approval rule on payment.'
 examples:
 - key_count: 1
-  name: Supergoop Products Json Response
+  name: Supergoop! Products Json Response
   slug: supergoop-products-json-response
 - key_count: 2
-  name: Supergoop Storefront Graphql Products Response
+  name: Supergoop! Storefront Graphql Products Response
   slug: supergoop-storefront-graphql-products-response
 - key_count: 3
-  name: Supergoop Ucp Mcp Error Authentication Required
+  name: Supergoop! Ucp Mcp Error Authentication Required
   slug: supergoop-ucp-mcp-error-authentication-required
 - key_count: 3
-  name: Supergoop Ucp Mcp Error Profile Unreachable
+  name: Supergoop! Ucp Mcp Error Profile Unreachable
   slug: supergoop-ucp-mcp-error-profile-unreachable
 image: https://supergoop.com/cdn/shop/files/logo_desktop.svg
 layout: provider
@@ -218,26 +242,37 @@ network: true
 overview: 'Supergoop! is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sunscreen, Skincare, Beauty, and Cosmetics.
 
 
-  Supergoop!''s developer surface includes documentation, support, signup flow, authentication, code examples, and 24 more developer resources.'
+  Supergoop!''s developer surface includes documentation, support, signup flow, authentication, code examples, and 28 more developer resources.'
 plans:
-- name: Supergoop Plans Pricing
+- name: Supergoop! Plans Pricing
   plan_count: 0
   slug: supergoop-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Supergoop Rate Limits
+  name: Supergoop! Rate Limits
   slug: supergoop-rate-limits
 scopes:
-- name: Supergoop Scopes
+- name: Supergoop! Scopes
   scope_count: 4
   slug: supergoop-scopes
   summary_line: 4 scopes
 score:
-  band: thin
-  composite: 37.5
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 37.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.68
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -245,12 +280,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 44.6
+    contract_quality: 51.1
     developer_ergonomics: 28.0
     discoverability: 75.0
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -258,7 +293,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.5
+  previous_composite: 39.7
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -268,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -279,11 +314,11 @@ score:
 screenshot: https://apis.io/screenshots/supergoop/supergoop-2026-09-02T161239.png
 security:
 - kind: authentication
-  name: Supergoop Authentication
+  name: Supergoop! Authentication
   slug: supergoop-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Supergoop Domain Security
+  name: Supergoop! Domain Security
   slug: supergoop-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

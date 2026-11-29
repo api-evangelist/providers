@@ -14,34 +14,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
-    idempotency: false
+    error_semantics: verified
+    event_surface_described: verified
+    idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.4
-  scored_at: '2026-11-06'
+  score: 67.5
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 17
+  human_in_the_loop: 0
+  name: Worklittle Agentic Access
+  operation_count: 64
+  slug: worklittle-agentic-access
+  summary_line: 64 operations · 17 acting
 api_count: 4
 apis:
 - baseURL: https://api.worklittle.com
@@ -51,11 +61,13 @@ apis:
   slug: worklittle-job-boards-api
 - baseURL: https://api.worklittle.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The consumer Jobs surface of the Worklittle API — 9 operations for market-wide job search, job detail, map clusters, suggestions, company search, market stats, account and profile resume upload.
   name: Worklittle Jobs API
   slug: worklittle-jobs-api
 - baseURL: https://api.worklittle.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The agent-documents API from Worklittle — 4 operation(s) for agent-documents.
   name: Worklittle Agent Documents API
   slug: worklittle-agent-documents-api
@@ -111,11 +123,6 @@ apis:
   slug: worklittle-organization-api
 - baseURL: https://api.worklittle.com
   baseurl_source: declared
-  description: The people API from Worklittle — 3 operation(s) for people.
-  name: Worklittle People API
-  slug: worklittle-people-api
-- baseURL: https://api.worklittle.com
-  baseurl_source: declared
   description: The surveys API from Worklittle — 2 operation(s) for surveys.
   name: Worklittle Surveys API
   slug: worklittle-surveys-api
@@ -124,12 +131,61 @@ apis:
   description: The webhooks API from Worklittle — 2 operation(s) for webhooks.
   name: Worklittle Webhooks API
   slug: worklittle-webhooks-api
-artifact_total: 39
+- baseURL: https://api.worklittle.com
+  baseurl_source: declared
+  description: The People API from Worklittle, for people.
+  name: Worklittle People API
+  slug: worklittle-people-api
+artifact_total: 43
 asyncapis:
 - description: ''
   name: Worklittle Webhooks
   slug: worklittle-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/worklittle/agentic-access/worklittle-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/worklittle-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/worklittle/finops/worklittle-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/worklittle-finops.yml
+- group: design
+  href: https://artifacts.apis.io/worklittle/rules/worklittle-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/worklittle-rules.yml
+- group: design
+  href: https://artifacts.apis.io/worklittle/json-ld/worklittle-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/worklittle-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/worklittle/vocabulary/worklittle-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/worklittle-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/worklittle/hosts/worklittle-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/worklittle-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/worklittle/integrations/worklittle-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/worklittle-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/worklittle/vendors/worklittle-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/worklittle-vendors.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.worklittle.com/llms.txt
 - group: company
   title: ''
   type: BlogRSS
@@ -298,6 +354,31 @@ common:
   title: ''
   type: Documentation
   url: https://docs.worklittle.com
+- group: commercial
+  href: https://artifacts.apis.io/worklittle/terms/worklittle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/worklittle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/worklittle/privacy/worklittle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/worklittle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/worklittle/eligibility/worklittle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/worklittle-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/worklittle/ai-preferences/worklittle-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/worklittle-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/worklittle/data-license/worklittle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/worklittle-data-license.yml
 created: '2026-08-24'
 description: 'Worklittle is a workforce-intelligence platform covering job discovery, auto-apply, embedded careers boards, ATS sync and sourcing over one API. It splits into two halves: Jobs, the market-wide index plus candidate-facing apply and document tools including commute search on a geocoded job map, and Business, an employer hiring workspace with postings, an ATS pipeline, employees, HR documents and webhooks. The public contract is a $ref-based OpenAPI 3.1 document served from docs.worklittle.com/openapi/openapi.yaml resolving to 47 paths across jobs, platform and job-board surfaces on api.worklittle.com, with bearer sk-wl-api01 authentication plus an OAuth 2.0 authorization server (RFC 8414, PKCE, dynamic registration) backing MCP Connect. Worklittle operates a live remote MCP server at mcp.worklittle.com (101 documented tools, 13 anonymously introspectable), ships first-party TypeScript and Python SDKs and a CLI on npm, PyPI and Homebrew, and publishes a 99KB llms.txt plus a docs
   agent manifest.'
@@ -310,6 +391,18 @@ finops:
   slug: worklittle-finops
   template: false
 image: https://docs.worklittle.com/social-banner.png
+json_schemas:
+- name: ApplyBody
+  property_count: 6
+  slug: worklittle-apply-body
+- name: ResumeFile
+  property_count: 3
+  slug: worklittle-resume-file
+jsonld:
+- class_count: 2
+  name: Worklittle Context
+  property_count: 9
+  slug: worklittle-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at mcp.worklittle.com over HTTP requiring an API key; 13 tools listed.
@@ -319,13 +412,13 @@ modified: '2026-10-06'
 name: Worklittle
 nav: Providers
 network: true
-overview: 'Worklittle publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Job Boards API, Jobs API, Agent Documents API, and 13 more. Tagged areas include Job Search, Applicant Tracking, Recruiting, Workforce Intelligence, and Job Board.
+overview: 'Worklittle publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Job Boards API, Jobs API, Agent Documents API, and 13 more. Tagged areas include Job Search, Applicant Tracking, Recruiting, Workforce Intelligence, and Job Board.
 
 
-  The Worklittle catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Worklittle catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Worklittle''s developer surface includes authentication, CLI, changelog, getting-started guide, support, pricing, signup flow, and 29 more developer resources.'
+  Worklittle''s developer surface includes API reference, authentication, CLI, changelog, getting-started guide, support, pricing, and 43 more developer resources.'
 plans:
 - name: Worklittle Plans Pricing
   plan_count: 5
@@ -333,7 +426,7 @@ plans:
 - name: Worklittle Price Estimates
   plan_count: 0
   slug: worklittle-price-estimates
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 10
   name: Worklittle Rate Limits
@@ -358,24 +451,42 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.4
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.18
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 71.5
+    artifact_dirs: 46
+    catalog_earned: 86.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 43.5
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 84.2
-    contract_governance: 18.2
-    contract_quality: 52.4
+    access_clarity: 83.0
+    contract_governance: 22.0
+    contract_quality: 63.8
     developer_ergonomics: 42.9
     discoverability: 80.0
-    operational_transparency: 57.9
-  previous_composite: 56.3
+    operational_transparency: 54.8
+  previous_composite: 60.2
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
@@ -389,9 +500,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

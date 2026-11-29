@@ -16,20 +16,23 @@ access_model:
 agent_readiness:
   band: agent-aware
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The AskPod API provides search and fetch endpoints for reviews and subjects. Documentation is at https://docs.askpod.ai/http-api.md. No OpenAPI spec was found.
@@ -116,6 +120,31 @@ common:
   title: ''
   type: Status
   url: https://api.askpod.ai/health/live
+- group: commercial
+  href: https://artifacts.apis.io/askpod-ai/terms/askpod-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/askpod-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/askpod-ai/privacy/askpod-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/askpod-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/askpod-ai/eligibility/askpod-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/askpod-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/askpod-ai/ai-preferences/askpod-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/askpod-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/askpod-ai/data-license/askpod-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/askpod-ai-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract could be located despite documented HTTP API endpoints.
@@ -142,27 +171,44 @@ network: true
 overview: 'Pod is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Platform, Reviews, Knowledge Base, and Community.
 
 
-  Pod''s developer surface includes authentication, documentation, getting-started guide, support, status page, and 10 more developer resources.'
-random_paper: 1
+  Pod''s developer surface includes authentication, documentation, getting-started guide, support, status page, and 15 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 13.2
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 21.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.81
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 25.0
-    discoverability: 61.7
+    developer_ergonomics: 38.1
+    discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 18.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 20.8
   provenance:
     mcp: first-party
   regulatory:
@@ -170,21 +216,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Askpod Ai Authentication
+  name: Pod Authentication
   slug: askpod-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Askpod Ai Domain Security
+  name: Pod Domain Security
   slug: askpod-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: askpod-ai

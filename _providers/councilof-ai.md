@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -40,11 +43,12 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-11-06'
-api_count: 3
+  score: 39.3
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
 - description: Remote Model Context Protocol server at https://councilof.ai/mcp (Streamable HTTP, protocol 2025-06-18, serverInfo csoai-gspc-mcp 1.4.2) with a stdio twin on npm (csoai-gspc-mcp 0.2.2, "npx -y csoai-g
   name: Council of AI GSPC MCP Server
@@ -54,11 +58,13 @@ apis:
   slug: council-of-ai-measurement-agent-a2a
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The A2a API from Council of AI — 1 operation(s) for a2a.
   name: Council of AI A2a API
   slug: councilof-ai-a2a-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Action Jobs API from Council of AI — 1 operation(s) for action jobs.
   name: Council of AI Action Jobs API
   slug: councilof-ai-action-jobs-api
@@ -69,6 +75,7 @@ apis:
   slug: councilof-ai-agentic-fix-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Article50 API from Council of AI — 1 operation(s) for article50.
   name: Council of AI Article50 API
   slug: councilof-ai-article50-api
@@ -79,6 +86,7 @@ apis:
   slug: councilof-ai-assembly-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Assess API from Council of AI — 1 operation(s) for assess.
   name: Council of AI Assess API
   slug: councilof-ai-assess-api
@@ -89,6 +97,7 @@ apis:
   slug: councilof-ai-atlas-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Axis Register API from Council of AI — 1 operation(s) for axis register.
   name: Council of AI Axis Register API
   slug: councilof-ai-axis-register-api
@@ -99,11 +108,13 @@ apis:
   slug: councilof-ai-badge-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Bank Complete API from Council of AI — 1 operation(s) for bank complete.
   name: Council of AI Bank Complete API
   slug: councilof-ai-bank-complete-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Benchmark Quality API from Council of AI — 1 operation(s) for benchmark quality.
   name: Council of AI Benchmark Quality API
   slug: councilof-ai-benchmark-quality-api
@@ -114,11 +125,13 @@ apis:
   slug: councilof-ai-board-sign-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Body State API from Council of AI — 1 operation(s) for body state.
   name: Council of AI Body State API
   slug: councilof-ai-body-state-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Cards API from Council of AI — 1 operation(s) for cards.
   name: Council of AI Cards API
   slug: councilof-ai-cards-api
@@ -129,6 +142,7 @@ apis:
   slug: councilof-ai-certificate-schema-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Challenge API from Council of AI — 1 operation(s) for challenge.
   name: Council of AI Challenge API
   slug: councilof-ai-challenge-api
@@ -144,26 +158,31 @@ apis:
   slug: councilof-ai-checkout-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Clarity API from Council of AI — 1 operation(s) for clarity.
   name: Council of AI Clarity API
   slug: councilof-ai-clarity-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Commission Queue API from Council of AI — 1 operation(s) for commission queue.
   name: Council of AI Commission Queue API
   slug: councilof-ai-commission-queue-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Commissions API from Council of AI — 1 operation(s) for commissions.
   name: Council of AI Commissions API
   slug: councilof-ai-commissions-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Comparison API from Council of AI — 1 operation(s) for comparison.
   name: Council of AI Comparison API
   slug: councilof-ai-comparison-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Compute API from Council of AI — 1 operation(s) for compute.
   name: Council of AI Compute API
   slug: councilof-ai-compute-api
@@ -179,26 +198,31 @@ apis:
   slug: councilof-ai-corpus-watch-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Corrections API from Council of AI — 1 operation(s) for corrections.
   name: Council of AI Corrections API
   slug: councilof-ai-corrections-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Counters API from Council of AI — 1 operation(s) for counters.
   name: Council of AI Counters API
   slug: councilof-ai-counters-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Coverage API from Council of AI — 1 operation(s) for coverage.
   name: Council of AI Coverage API
   slug: councilof-ai-coverage-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Coverage Truth API from Council of AI — 1 operation(s) for coverage truth.
   name: Council of AI Coverage Truth API
   slug: councilof-ai-coverage-truth-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Cross API from Council of AI — 1 operation(s) for cross.
   name: Council of AI Cross API
   slug: councilof-ai-cross-api
@@ -214,6 +238,7 @@ apis:
   slug: councilof-ai-decide-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Detect API from Council of AI — 1 operation(s) for detect.
   name: Council of AI Detect API
   slug: councilof-ai-detect-api
@@ -414,11 +439,6 @@ apis:
   slug: councilof-ai-prod-readiness-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
-  description: The Proof API from Council of AI — 1 operation(s) for proof.
-  name: Council of AI Proof API
-  slug: councilof-ai-proof-api
-- baseURL: https://councilof.ai/api
-  baseurl_source: declared
   description: The Provider Canary API from Council of AI — 1 operation(s) for provider canary.
   name: Council of AI Provider Canary API
   slug: councilof-ai-provider-canary-api
@@ -469,11 +489,6 @@ apis:
   slug: councilof-ai-root-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
-  description: The Root.json API from Council of AI — 1 operation(s) for root.json.
-  name: Council of AI Root.json API
-  slug: councilof-ai-root-json-api
-- baseURL: https://councilof.ai/api
-  baseurl_source: declared
   description: The Router API from Council of AI — 1 operation(s) for router.
   name: Council of AI Router API
   slug: councilof-ai-router-api
@@ -487,11 +502,6 @@ apis:
   description: The Security API from Council of AI — 1 operation(s) for security.
   name: Council of AI Security API
   slug: councilof-ai-security-api
-- baseURL: https://councilof.ai/api
-  baseurl_source: declared
-  description: The Signed API from Council of AI — 3 operation(s) for signed.
-  name: Council of AI Signed API
-  slug: councilof-ai-signed-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
   description: The Specialists API from Council of AI — 1 operation(s) for specialists.
@@ -564,11 +574,6 @@ apis:
   slug: councilof-ai-webhooks-api
 - baseURL: https://councilof.ai/api
   baseurl_source: declared
-  description: The .well Known API from Council of AI — 1 operation(s) for .well known.
-  name: Council of AI .well Known API
-  slug: councilof-ai-well-known-api
-- baseURL: https://councilof.ai/api
-  baseurl_source: declared
   description: The Witness API from Council of AI — 1 operation(s) for witness.
   name: Council of AI Witness API
   slug: councilof-ai-witness-api
@@ -599,6 +604,7 @@ apis:
   slug: councilof-ai-yield-api
 - baseURL: https://councilof.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Arena API from Council of AI — 1 operation(s) for arena.
   name: Council of AI Arena API
   slug: councilof-ai-arena-api
@@ -609,6 +615,7 @@ apis:
   slug: councilof-ai-booking-webhook-api
 - baseURL: https://councilof.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Claims API from Council of AI — 5 operation(s) for claims.
   name: Council of AI Claims API
   slug: councilof-ai-claims-api
@@ -697,7 +704,7 @@ apis:
   description: The Xl API from Council of AI — 1 operation(s) for xl.
   name: Council of AI Xl API
   slug: councilof-ai-xl-api
-artifact_total: 143
+artifact_total: 139
 asyncapis:
 - description: ''
   name: Councilof Ai Webhooks
@@ -911,13 +918,33 @@ common:
   title: ''
   type: Subprocessors
   url: https://councilof.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/councilof-ai/terms/councilof-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/councilof-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/councilof-ai/privacy/councilof-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/councilof-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/councilof-ai/eligibility/councilof-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/councilof-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/councilof-ai/data-license/councilof-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/councilof-ai-data-license.yml
 created: '2026-09-19'
 description: 'CSOAI Ltd — public name Council of AI (UK Companies House 16939677, London; second domain csoai.org) — is an independent AI-governance MEASUREMENT body: "measurement, not certification". It publishes the living GSPC board (Governance · Safety · Provenance · Continuity) as a keyless, CORS-open JSON API, Ed25519-signed measurement cards verifiable offline against a did:web:csoai.org key document, a Merkle public root with inclusion proofs, an EU AI Act Article 50 machine-marking detector, and a dated corrections ledger. The estate is exposed to agents three ways: a 141-operation OpenAPI 3.1 contract at https://councilof.ai/openapi.json (plus a 7-operation read-surfaces spec), a remote MCP server at https://councilof.ai/mcp (13 tools with anonymous tools/list; npm stdio twin csoai-gspc-mcp; MCP Registry io.github.CSOAI-ORG/gspc), and an A2A v1.0 agent card at /.well-known/agent-card.json with eight skills. Ten REST doors and four MCP tools are metered per artefact by x402 (USDC
   on Base, amounts only inside the 402 challenge); the board, verification and every preview are free and need no account.'
 finops:
 - has_sources: true
   method: derived
-  name: Councilof Ai Finops
+  name: Council of AI Finops
   primary_unit: ''
   service_category: ''
   slug: councilof-ai-finops
@@ -932,21 +959,21 @@ modified: '2026-09-19'
 name: Council of AI
 nav: Providers
 network: true
-overview: 'Council of AI publishes 131 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Action Jobs API, Agentic Fix API, and 128 more. Tagged areas include AI Governance, AI Measurement, AI Safety, EU AI Act, and Compliance.
+overview: 'Council of AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 127 APIs, including A2a API, Action Jobs API, Agentic Fix API, and 124 more. Tagged areas include AI Governance, AI measurement, AI Safety, EU AI Act, and Compliance.
 
 
   The Council of AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Council of AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 38 more developer resources.'
+  Council of AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 42 more developer resources.'
 plans:
-- name: Councilof Ai Plans Pricing
+- name: Council of AI Plans Pricing
   plan_count: 0
   slug: councilof-ai-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Councilof Ai Rate Limits
+  name: Council of AI Rate Limits
   slug: councilof-ai-rate-limits
 rules:
 - authorship: generated
@@ -962,23 +989,40 @@ rules:
     warn: 12
   slug: councilof-ai-rules
 score:
-  band: developing
-  composite: 47.9
+  band: strong
+  composite: 61.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.47
+      facet: regulatory
+      mean: 15.1
+      score: 38.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.46
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 44.5
+    artifact_dirs: 41
+    catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 53.8
-    developer_ergonomics: 57.7
-    discoverability: 80.0
-    operational_transparency: 34.2
+    contract_quality: 58.6
+    developer_ergonomics: 80.4
+    discoverability: 85.0
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -987,14 +1031,20 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 59.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.5
   provenance:
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 241
+      total: 237
     mcp: first-party
     skills: derived
   regulatory:
@@ -1002,25 +1052,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 38.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/councilof-ai/councilof-ai-2026-10-11T103250.png
 security:
 - kind: authentication
-  name: Councilof Ai Authentication
+  name: Council of AI Authentication
   slug: councilof-ai-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Councilof Ai Domain Security
+  name: Council of AI Domain Security
   slug: councilof-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Councilof Ai Vulnerability Disclosure
+  name: Council of AI Vulnerability Disclosure
   slug: councilof-ai-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 3
@@ -1034,7 +1084,7 @@ skills:
 slug: councilof-ai
 tags:
 - AI Governance
-- AI Measurement
+- AI measurement
 - AI Safety
 - EU AI Act
 - Compliance

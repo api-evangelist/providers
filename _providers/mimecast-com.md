@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
-    idempotency: na
+    event_surface_described: verified
+    idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API documentation for ProjectDiscovery's platform
@@ -52,7 +56,7 @@ apis:
   description: 'ProjectDiscovery API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-10-21); not the provider''s own document.'
   name: ProjectDiscovery API
   slug: mimecast-com-api
-artifact_total: 11
+artifact_total: 12
 asyncapis:
 - description: ''
   name: Mimecast Com Webhooks
@@ -201,6 +205,14 @@ common:
   url: https://protect-eu.mimecast.com/s/z880CpYolS9jQgjHPbKvp?domain=projectdiscovery.io
 created: '2026-10-21'
 description: 'ProjectDiscovery is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by accel) and added to the network as a stub for full-pipeline profiling.'
+finops:
+- has_sources: true
+  method: derived
+  name: ProjectDiscovery Finops
+  primary_unit: ''
+  service_category: ''
+  slug: mimecast-com-finops
+  template: true
 image: https://projectdiscovery.io/images/ProjectDiscovery_share.png
 json_schemas:
 - name: GetApiV1SandboxesResponse
@@ -224,10 +236,10 @@ overview: 'ProjectDiscovery is listed with 2 APIs on the [APIs.io](https://apis.
 
   ProjectDiscovery''s developer surface includes authentication, pricing, documentation, engineering blog, getting-started guide, API reference, and 25 more developer resources.'
 plans:
-- name: Mimecast Com Plans Pricing
+- name: ProjectDiscovery Plans Pricing
   plan_count: 3
   slug: mimecast-com-plans-pricing
-random_paper: 15
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -243,29 +255,40 @@ rules:
   slug: mimecast-com-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 44.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.9
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 50.2
     catalog_earned_first_party: 12.0
     catalog_gap: 64.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 26.8
-    developer_ergonomics: 33.3
-    discoverability: 48.2
-    operational_transparency: 23.7
+    contract_quality: 27.3
+    developer_ergonomics: 52.4
+    discoverability: 58.9
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.0
+  previous_composite: 47.9
   provenance:
     conformance: first-party
     contracts:
@@ -283,30 +306,30 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/mimecast-com/mimecast-com-2026-11-03T135606.png
 security:
 - kind: authentication
-  name: Mimecast Com Authentication
+  name: ProjectDiscovery Authentication
   slug: mimecast-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mimecast Com Domain Security
+  name: ProjectDiscovery Domain Security
   slug: mimecast-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Mimecast Com Vulnerability Disclosure
+  name: ProjectDiscovery Vulnerability Disclosure
   slug: mimecast-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Mimecast Com Trust Center
+  name: ProjectDiscovery Trust Center
   slug: mimecast-com-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: mimecast-com

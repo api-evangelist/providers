@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.w.ai/v1
@@ -47,6 +51,7 @@ apis:
   slug: wombo-images-api
 - baseURL: https://api.w.ai/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Model discovery
   name: Wombo Models API
   slug: wombo-models-api
@@ -192,14 +197,14 @@ modified: '2026-07-21'
 name: Wombo
 nav: Providers
 network: true
-overview: 'Wombo publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Images API, Models API, Predictions API, and 1 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Inference, and LLM.
+overview: 'Wombo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Images API, Models API, Predictions API, and 1 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Inference, and LLM.
 
 
   The Wombo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Wombo''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, CLI, and 17 more developer resources.'
-random_paper: 20
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -215,9 +220,26 @@ rules:
   slug: wombo-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 29.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 17.9
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.51
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -225,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 14.3
+    contract_quality: 16.7
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 30.4
+    operational_transparency: 4.8
+  previous_composite: 29.5
   provenance:
     conformance: derived
     contracts:
@@ -246,9 +268,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

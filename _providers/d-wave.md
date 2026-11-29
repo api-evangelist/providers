@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,21 +41,22 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: D Wave Agentic Access
+  name: D-Wave Agentic Access
   operation_count: 6
   slug: d-wave-agentic-access
   summary_line: 6 operations · 1 acting
 api_count: 4
 apis:
-- baseURL: https://cloud.dwavesys.com/sapi/v2
-  baseurl_source: declared
+- baseURL: https://cloud.dwavesys.com/leap/api
+  baseurl_source: contract
   description: The Account API from D-Wave — 3 operation(s) for account.
   name: D-Wave Account API
   slug: d-wave-account-api
@@ -61,8 +65,8 @@ apis:
   description: The Hybrid API from D-Wave — 1 operation(s) for hybrid.
   name: D-Wave Hybrid API
   slug: d-wave-hybrid-api
-- baseURL: https://cloud.dwavesys.com/sapi/v2
-  baseurl_source: declared
+- baseURL: https://api.dwavesys.com/metadata/v1
+  baseurl_source: contract
   description: The Regions API from D-Wave — 2 operation(s) for regions.
   name: D-Wave Regions API
   slug: d-wave-regions-api
@@ -415,25 +419,25 @@ created: '2026-05-25T00:00:00.000Z'
 description: 'D-Wave Quantum Inc. (NYSE: QBTS) is the leader in commercial quantum annealing computing and developer of the Advantage and Advantage2 quantum systems. D-Wave''s Leap quantum cloud service provides real-time access to D-Wave QPUs and to the Leap hybrid solver family (BQM, CQM, DQM, NL) capable of solving industrial optimization problems with up to ~2 million variables and constraints. The open-source Ocean SDK — dimod, dwave-system, dwave-cloud-client, dwave-hybrid, dwave-samplers, dwave-optimization, minorminer, dwave-inspector, and 40+ companion packages — provides the canonical developer experience, with the underlying Solver API (SAPI) exposed as a versioned REST interface for solver discovery, problem submission, status polling, answer retrieval, and cancellation. Companion APIs include the Metadata API for region discovery and the Leap Account API for OAuth-based project and token management.'
 examples:
 - key_count: 2
-  name: D Wave Cqm Problem Example
+  name: D-Wave Cqm Problem Example
   slug: d-wave-cqm-problem-example
 - key_count: 2
-  name: D Wave Leap Projects Example
+  name: D-Wave Leap Projects Example
   slug: d-wave-leap-projects-example
 - key_count: 2
-  name: D Wave List Regions Example
+  name: D-Wave List Regions Example
   slug: d-wave-list-regions-example
 - key_count: 2
-  name: D Wave List Solvers Example
+  name: D-Wave List Solvers Example
   slug: d-wave-list-solvers-example
 - key_count: 2
-  name: D Wave Problem Status Example
+  name: D-Wave Problem Status Example
   slug: d-wave-problem-status-example
 - key_count: 2
-  name: D Wave Qpu Ising Example
+  name: D-Wave Qpu Ising Example
   slug: d-wave-qpu-ising-example
 - key_count: 2
-  name: D Wave Submit Problem Example
+  name: D-Wave Submit Problem Example
   slug: d-wave-submit-problem-example
 features:
 - Advantage2 — next-generation annealing quantum computer with Zephyr topology and improved coherence
@@ -472,7 +476,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: D Wave Finops
+  name: D-Wave Finops
   primary_unit: ''
   service_category: ''
   slug: d-wave-finops
@@ -504,7 +508,7 @@ modified: '2026-05-25'
 name: D-Wave
 nav: Providers
 network: true
-overview: 'D-Wave publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Account API, Hybrid API, and Regions API. Tagged areas include Quantum Computing, Quantum Annealing, Optimization, Hybrid Quantum-Classical, and Ising.
+overview: 'D-Wave publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Account API, Hybrid API, and Regions API. Tagged areas include Quantum Computing, Quantum Annealing, Optimization, Hybrid Quantum-Classical, and Ising.
 
 
   The D-Wave catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -512,13 +516,13 @@ overview: 'D-Wave publishes 3 API contracts indexed on the [APIs.io](https://api
 
   D-Wave''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, sandbox, tooling, and 65 more developer resources.'
 plans:
-- name: D Wave Plans Pricing
+- name: D-Wave Plans Pricing
   plan_count: 3
   slug: d-wave-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 4
-  name: D Wave Rate Limits
+  name: D-Wave Rate Limits
   slug: d-wave-rate-limits
 rules:
 - authorship: generated
@@ -545,15 +549,32 @@ rules:
     warn: 6
   slug: d-wave-rules
 scopes:
-- name: D Wave Scopes
+- name: D-Wave Scopes
   scope_count: 1
   slug: d-wave-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 52.9
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.32
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
@@ -561,13 +582,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 27.3
-    contract_quality: 60.8
+    contract_quality: 66.2
     developer_ergonomics: 75.0
-    discoverability: 71.4
-    operational_transparency: 13.2
-  previous_composite: 52.9
+    discoverability: 78.6
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     contracts:
@@ -580,9 +607,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -590,11 +617,11 @@ score:
 screenshot: https://apis.io/screenshots/d-wave/d-wave-2026-06-20T175418.png
 security:
 - kind: authentication
-  name: D Wave Authentication
+  name: D-Wave Authentication
   slug: d-wave-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: D Wave Domain Security
+  name: D-Wave Domain Security
   slug: d-wave-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: d-wave

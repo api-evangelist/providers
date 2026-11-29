@@ -12,7 +12,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Branchly API provides endpoints for embedding AI tools and analytics.
@@ -126,27 +129,46 @@ overview: 'branchly is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
   branchly''s developer surface includes engineering blog, documentation, API reference, and 10 more developer resources.'
 plans:
-- name: Branchly Io Plans Pricing
+- name: branchly Plans Pricing
   plan_count: 4
   slug: branchly-io-plans-pricing
-random_paper: 8
+random_paper: 20
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 17.9
+      score: 10.0
+      weight: 0.15
+    base: 27.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.43
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 9.5
-    discoverability: 67.0
-    operational_transparency: 7.9
+    developer_ergonomics: 19.0
+    discoverability: 75.0
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 26.4
   provenance:
     conformance: derived
     mcp: unknown
@@ -155,16 +177,17 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Branchly Io Domain Security
+  name: branchly Domain Security
   slug: branchly-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: branchly-io

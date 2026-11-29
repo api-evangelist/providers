@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 4.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -96,10 +100,21 @@ overview: 'Lightberry is profiled on the [APIs.io](https://apis.io/) network. Ta
 
 
   Lightberry''s developer surface includes documentation, getting-started guide, support, YouTube channel, and 5 more developer resources.'
-random_paper: 4
+random_paper: 18
 score:
   band: minimal
-  composite: 8.9
+  composite: 8.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.68
+      facet: regulatory
+      mean: 17.9
+      score: 0.0
+      weight: 0.15
+    base: 10.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.06
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -115,7 +130,7 @@ score:
     developer_ergonomics: 26.2
     discoverability: 55.0
     operational_transparency: 0.0
-  previous_composite: 8.9
+  previous_composite: 8.1
   provenance:
     mcp: first-party
   regulatory:
@@ -123,9 +138,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

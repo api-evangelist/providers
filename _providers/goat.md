@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -67,10 +71,21 @@ name: GOAT
 nav: Providers
 network: true
 overview: GOAT is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Commerce, Marketplace, Retail, and Fashion.
-random_paper: 19
+random_paper: 11
 score:
   band: minimal
-  composite: 5.7
+  composite: 5.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 6.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.56
   coverage:
     artifact_dirs: 4
     catalog_earned: 27.0
@@ -85,16 +100,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 5.7
+    operational_transparency: 9.5
+  previous_composite: 5.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -103,11 +119,11 @@ score:
 screenshot: https://apis.io/screenshots/goat/goat-2026-10-11T185821.png
 security:
 - kind: domain-security
-  name: Goat Domain Security
+  name: GOAT Domain Security
   slug: goat-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Goat Vulnerability Disclosure
+  name: GOAT Vulnerability Disclosure
   slug: goat-vulnerability-disclosure
   summary_line: no policy recorded
 slug: goat

@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Modal Labs Agentic Access
+  name: Modal Agentic Access
   operation_count: 3
   slug: modal-labs-agentic-access
   summary_line: 3 operations · 1 acting
@@ -76,6 +80,17 @@ apis:
   baseurl_source: declared
   description: The Modal Web Endpoints (Representative) API from Modal — 2 operation(s) for modal web endpoints (representative).
   name: Modal Web Endpoints (Representative) API
+  phrasing_intents:
+  - id: invokeGetEndpoint
+    intent: Call a GET web endpoint
+    question: How do I call a GET endpoint on my Modal web app?
+  - id: invokePostEndpoint
+    intent: Call a POST web endpoint
+    question: How do I POST to a web endpoint on my Modal web app?
+  - id: invokeAsgiRoute
+    intent: Call a route on an ASGI/WSGI app
+    question: How do I call an arbitrary route on an ASGI or WSGI app?
+  phrasing_ops: 3
   slug: modal-labs-modal-web-endpoints-representative-api
 - description: Defines, deploys, and invokes serverless Python Functions on Modal with per-function GPU/CPU/memory configuration, autoscaling, and sub-second cold starts.
   name: Modal Functions API
@@ -323,12 +338,47 @@ common:
   title: ''
   type: Support
   url: https://modal.com/slack
+- group: commercial
+  href: https://artifacts.apis.io/modal-labs/terms/modal-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/modal-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/modal-labs/privacy/modal-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modal-labs-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/modal-labs/deprecation/modal-labs-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/modal-labs-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/modal-labs/compliance/modal-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/modal-labs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/modal-labs/eligibility/modal-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/modal-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/modal-labs/ai-preferences/modal-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/modal-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/modal-labs/data-license/modal-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/modal-labs-data-license.yml
 created: '2026-07-01'
 description: Modal is a serverless cloud for AI, data, and general compute. Developers define infrastructure as code in Python (with JavaScript and Go SDKs) and run functions, GPUs, sandboxes, web endpoints, cron jobs, and volumes on demand. The primary developer interface is the Modal SDK and CLI communicating with a gRPC backend, not a conventional first-party REST API. User-deployed Modal Functions can be exposed as HTTPS web endpoints (@modal.fastapi_endpoint / asgi_app / wsgi_app / web_server) on *.modal.run, and Sandboxes can expose ports via network tunnels.
 finops:
 - has_sources: true
   method: derived
-  name: Modal Labs Finops
+  name: Modal Finops
   primary_unit: workspace
   service_category: ''
   slug: modal-labs-finops
@@ -339,24 +389,24 @@ modified: '2026-09-18'
 name: Modal
 nav: Providers
 network: true
-overview: 'Modal publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Web Endpoints (Representative) API, and 21 more. Tagged areas include Serverless, Compute, GPU, AI Infrastructure, and Sandbox.
+overview: 'Modal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Web Endpoints (Representative) API, and 21 more. Tagged areas include Serverless, Compute, GPU, AI Infrastructure, and Sandbox.
 
 
   The Modal catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Modal''s developer surface includes documentation, engineering blog, CLI, authentication, changelog, API reference, getting-started guide, and 36 more developer resources.'
+  Modal''s developer surface includes documentation, engineering blog, CLI, authentication, changelog, API reference, getting-started guide, and 43 more developer resources.'
 plans:
-- name: Modal Labs Plans Pricing
+- name: Modal Plans Pricing
   plan_count: 9
   slug: modal-labs-plans-pricing
-- name: Modal Labs Price Estimates
+- name: Modal Price Estimates
   plan_count: 0
   slug: modal-labs-price-estimates
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 6
-  name: Modal Labs Rate Limits
+  name: Modal Rate Limits
   slug: modal-labs-rate-limits
 rules:
 - authorship: generated
@@ -372,10 +422,27 @@ rules:
     warn: 1
   slug: modal-labs-rules
 score:
-  band: strong
-  composite: 64.2
+  band: exemplar
+  composite: 67.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.47
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 42
     catalog_earned: 54.5
     catalog_earned_first_party: 12.0
     catalog_gap: 60.5
@@ -383,13 +450,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 43.5
-    developer_ergonomics: 81.0
+    contract_quality: 49.1
+    developer_ergonomics: 84.5
     discoverability: 64.3
-    operational_transparency: 52.6
-  previous_composite: 64.2
+    operational_transparency: 59.5
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -406,8 +473,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -415,19 +482,19 @@ score:
 screenshot: https://apis.io/screenshots/modal-labs/modal-labs-2026-10-11T111210.png
 security:
 - kind: authentication
-  name: Modal Labs Authentication
+  name: Modal Authentication
   slug: modal-labs-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Modal Labs Domain Security
+  name: Modal Domain Security
   slug: modal-labs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Modal Labs Vulnerability Disclosure
+  name: Modal Vulnerability Disclosure
   slug: modal-labs-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Modal Labs Trust Center
+  name: Modal Trust Center
   slug: modal-labs-trust-center
   summary_line: SOC 2 Type 2, HIPAA, PCI DSS
 skill_count: 1

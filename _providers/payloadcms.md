@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 17.5
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Auto-generated RESTful API for managing collections, globals, media uploads, users, and preferences. Mounted at /api/{collection-slug} with full CRUD operations plus authentication endpoints.
@@ -135,7 +139,7 @@ description: Open-source headless CMS and fullstack Next.js framework providing 
 finops:
 - has_sources: false
   method: generated
-  name: Payloadcms Finops
+  name: Payload CMS Finops
   primary_unit: ''
   service_category: ''
   slug: payloadcms-finops
@@ -153,7 +157,7 @@ modified: '2026-06-13'
 name: Payload CMS
 nav: Providers
 network: true
-overview: 'Payload CMS publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Collections API, Globals API, and 5 more. Tagged areas include Headless CMS, Content Management, REST API, GraphQL, and Next.js.
+overview: 'Payload CMS publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Authentication API, Collections API, Globals API, and 5 more. Tagged areas include Headless CMS, Content Management, REST API, GraphQL, and Next.js.
 
 
   The Payload CMS catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -161,13 +165,13 @@ overview: 'Payload CMS publishes 8 API contracts indexed on the [APIs.io](https:
 
   Payload CMS''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Payloadcms Plans Pricing
+- name: Payload CMS Plans Pricing
   plan_count: 4
   slug: payloadcms-plans-pricing
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Payloadcms Rate Limits
+  name: Payload CMS Rate Limits
   slug: payloadcms-rate-limits
 rules:
 - authorship: generated
@@ -184,7 +188,24 @@ rules:
   slug: payloadcms-rules
 score:
   band: thin
-  composite: 31.5
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 32.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.59
   coverage:
     artifact_dirs: 14
     catalog_earned: 50.5
@@ -194,13 +215,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 46.4
+    contract_quality: 54.7
     developer_ergonomics: 23.8
-    discoverability: 71.4
-    operational_transparency: 13.2
-  previous_composite: 31.5
+    discoverability: 78.6
+    operational_transparency: 11.9
+  previous_composite: 32.6
   provenance:
     contracts:
       callable: 0.0
@@ -212,9 +233,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -222,7 +243,7 @@ score:
 screenshot: https://apis.io/screenshots/payloadcms/payloadcms-2026-06-20T191501.png
 security:
 - kind: domain-security
-  name: Payloadcms Domain Security
+  name: Payload CMS Domain Security
   slug: payloadcms-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: payloadcms

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -91,6 +95,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/stoik-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/stoik/terms/stoik-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stoik-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stoik/privacy/stoik-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stoik-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stoik/eligibility/stoik-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stoik-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stoik/ai-preferences/stoik-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stoik-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stoik/data-license/stoik-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stoik-data-license.yml
 created: '2026-07-17'
 description: Stoïk is a European cyber-insurtech, founded in 2021 and headquartered in Paris, that pairs cyber insurance with active security prevention for small and mid-market businesses (up to roughly €1B revenue). Insurance coverage of up to €10M is backed by Tokio Marine HCC, Swiss Re and Axeria IARD and sold 100% online through a broker platform used by 1,500+ partner brokers across France, Germany, Spain, Austria, Belgium and the Netherlands. Beyond insurance, Stoïk ships a free risk-monitoring suite — Stoïk Protect (external scan, phishing simulation, Active Directory and cloud scanning, leaked-credential monitoring), Managed Detection & Response (MDR), and managed email security — plus 24/7 incident response. Stoïk is a portfolio company of Andreessen Horowitz (a16z) and Anthemis. No public developer API is published today; the developer-adjacent surface is a GitBook help center (docs.stoik.io, with an llms.txt index and a dated changelog), the insured/broker platform at app.stoik.io,
   and the GitHub org github.com/stoikio.
@@ -103,13 +132,24 @@ network: true
 overview: 'Stoik is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cyber Insurance, Cybersecurity, Insurtech, and Managed Detection and Response.
 
 
-  Stoik''s developer surface includes documentation, engineering blog, changelog, and 9 more developer resources.'
-random_paper: 2
+  Stoik''s developer surface includes documentation, engineering blog, changelog, and 14 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 16.1
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 19.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.43
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -117,12 +157,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -131,15 +171,16 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 16.1
+  previous_composite: 18.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

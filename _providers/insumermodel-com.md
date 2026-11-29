@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
-  name: Insumermodel Com Agentic Access
+  name: insumermodel-com Agentic Access
   operation_count: 46
   slug: insumermodel-com-agentic-access
   summary_line: 46 operations · 30 acting
@@ -65,6 +69,7 @@ apis:
   slug: insumermodel-com-discounts-codes-api
 - baseURL: https://api.insumermodel.com
   baseurl_source: declared
+  conformant_ops: 4
   description: Browse merchants, tokens, and NFT collections in the public directory.
   name: insumermodel-com Discovery API
   slug: insumermodel-com-discovery-api
@@ -80,6 +85,7 @@ apis:
   slug: insumermodel-com-merchant-setup-api
 - baseURL: https://api.insumermodel.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health and chain-support requests.
   name: insumermodel-com Platform API
   slug: insumermodel-com-platform-api
@@ -95,10 +101,11 @@ apis:
   slug: insumermodel-com-trust-fact-profiles-api
 - baseURL: https://api.insumermodel.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The primitive. Read wallet state, evaluate it against caller-supplied conditions, return a signed boolean. Conditions in, signed attestations out. Balances are never exposed. This group also carries t
   name: insumermodel-com Wallet Auth API
   slug: insumermodel-com-wallet-auth-api
-artifact_total: 24
+artifact_total: 25
 common:
 - group: agent
   href: https://artifacts.apis.io/insumermodel-com/agentic-access/insumermodel-com-agentic-access.yml
@@ -258,6 +265,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/insumerapi
+- group: commercial
+  href: https://artifacts.apis.io/insumermodel-com/terms/insumermodel-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/insumermodel-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/insumermodel-com/privacy/insumermodel-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/insumermodel-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/insumermodel-com/eligibility/insumermodel-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/insumermodel-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/insumermodel-com/ai-preferences/insumermodel-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/insumermodel-com-ai-preferences.yml
 created: '2026-10-30'
 description: InsumerAPI, built by The Insumer Model™, provides condition‑based wallet authentication for developers and AI agents across 37 blockchain networks. By sending a wallet address and a programmable condition, callers receive an ECDSA‑signed boolean attestation that can be verified offline. The service never exposes wallet balances and supports optional Merkle proofs for on‑chain verification. It offers endpoints for token balance checks, NFT ownership, EAS attestations, custom view calls, and compliance templates, all secured without shared secrets or identity‑first credentials. Products are available for stores, clubs, and communities, and the platform is licensed to partners such as Skye Meta.
 image: https://insumermodel.com/images/homepage-og.webp?v=6
@@ -268,6 +295,9 @@ json_schemas:
 - name: Condition
   property_count: 23
   slug: insumermodel-com-condition
+- name: Meta
+  property_count: 2
+  slug: insumermodel-com-meta
 - name: NftConfig
   property_count: 7
   slug: insumermodel-com-nft-config
@@ -294,14 +324,14 @@ modified: '2026-10-30'
 name: insumermodel-com
 nav: Providers
 network: true
-overview: 'insumermodel-com publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Commerce Protocols API, Agent Onboarding API, Discounts & Codes API, and 7 more. Tagged areas include Wallet Auth, Blockchain, AI Agents, Condition-Based Access, and Cryptocurrency.
+overview: 'insumermodel-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Agent Commerce Protocols API, Agent Onboarding API, Discounts & Codes API, and 7 more. Tagged areas include Wallet Auth, Blockchain, AI Agents, Condition-Based Access, and Cryptocurrency.
 
 
   The insumermodel-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  insumermodel-com''s developer surface includes changelog, engineering blog, authentication, documentation, API reference, getting-started guide, support, and 27 more developer resources.'
-random_paper: 8
+  insumermodel-com''s developer surface includes changelog, engineering blog, authentication, documentation, API reference, getting-started guide, support, and 31 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -316,24 +346,47 @@ rules:
     warn: 2
   slug: insumermodel-com-rules
 score:
-  band: developing
-  composite: 42.2
+  band: strong
+  composite: 58.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 55.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.76
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 67.4
-    developer_ergonomics: 48.1
-    discoverability: 65.0
-    operational_transparency: 21.1
-  previous_composite: 51.8
+    contract_quality: 75.2
+    developer_ergonomics: 70.7
+    discoverability: 85.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -349,26 +402,25 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 screenshot: https://apis.io/screenshots/insumermodel-com/insumermodel-com-2026-11-03T133907.png
 security:
 - kind: authentication
-  name: Insumermodel Com Authentication
+  name: insumermodel-com Authentication
   slug: insumermodel-com-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Insumermodel Com Domain Security
+  name: insumermodel-com Domain Security
   slug: insumermodel-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Insumermodel Com Vulnerability Disclosure
+  name: insumermodel-com Vulnerability Disclosure
   slug: insumermodel-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

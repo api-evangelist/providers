@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: AssetPlanner is Ameresco's enterprise asset management and capital planning platform, served to customer tenants at https://assetplanner.com/logon and certified to ISO/IEC 27001:2022. Ameresco's own p
@@ -136,6 +140,31 @@ common:
   title: ''
   type: FinOps
   url: finops/ameresco-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/ameresco/terms/ameresco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ameresco-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ameresco/privacy/ameresco-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ameresco-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ameresco/compliance/ameresco-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ameresco-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ameresco/eligibility/ameresco-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ameresco-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ameresco/data-license/ameresco-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ameresco-data-license.yml
 coverage:
   checked: '2026-09-02'
   detail: 'Ameresco markets AssetPlanner as an enterprise asset-management platform and says on its own product page that it "can build custom APIs" per engagement, but every reference for it sits behind a tenant login: assetplanner.com serves only a logon form, help.ameresco.com 301s to an Ameresco Help Center on Jira Service Management with anonymousEnabled=false, and the developer.ameresco.com and api.ameresco.com hosts a prior round of this profile asserted do not exist in DNS at all — the only machine-readable surface left on the corporate domain is WordPress''s own default /wp-json/ CMS index (284 routes, 18 plugin namespaces), not a product API.'
@@ -185,21 +214,32 @@ network: true
 overview: 'Ameresco is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Energy Efficiency, Clean Energy, Energy Management, Asset Management, and Facilities.
 
 
-  Ameresco''s developer surface includes engineering blog, support, and 18 more developer resources.'
+  Ameresco''s developer surface includes engineering blog, support, and 23 more developer resources.'
 plans:
 - name: Ameresco Plans Pricing
   plan_count: 0
   slug: ameresco-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Ameresco Rate Limits
   slug: ameresco-rate-limits
 score:
   band: emerging
-  composite: 21.5
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 13.2
+      score: 24.6
+      weight: 0.15
+    base: 23.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.53
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -207,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 21.5
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 25.5
   provenance:
     conformance: first-party
   regulatory:
@@ -222,8 +262,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

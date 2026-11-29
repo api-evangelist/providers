@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 9.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 0
@@ -53,6 +57,11 @@ apis:
   slug: mintsoft-api
 artifact_total: 9
 common:
+- group: other
+  href: https://artifacts.apis.io/mintsoft/capabilities/mintsoft-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/mintsoft-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/mintsoft/plans/mintsoft-plans-pricing.yml
   title: ''
@@ -101,6 +110,11 @@ common:
   title: ''
   type: Pricing
   url: https://www.mintsoft.com/pricing/
+- group: other
+  href: https://artifacts.apis.io/mintsoft/privacy/mintsoft-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mintsoft-privacy-policy.yml
 coverage:
   checked: '2026-10-27'
   detail: Swagger UI at https://api.mintsoft.co.uk/swagger/ui/index renders JavaScript and does not expose a raw OpenAPI document.
@@ -123,12 +137,12 @@ overview: 'Mintsoft publishes 1 API contract indexed on the [APIs.io](https://ap
   The Mintsoft catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mintsoft''s developer surface includes API reference, documentation, pricing, and 8 more developer resources.'
+  Mintsoft''s developer surface includes API reference, documentation, pricing, and 10 more developer resources.'
 plans:
 - name: Mintsoft Plans Pricing
   plan_count: 2
   slug: mintsoft-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Mintsoft Rate Limits
@@ -152,24 +166,41 @@ scopes:
   slug: mintsoft-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 23.1
+  band: thin
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 26.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.28
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 31
     catalog_earned: 44.5
     catalog_earned_first_party: 8.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 8.1
-    developer_ergonomics: 13.1
+    contract_quality: 9.7
+    developer_ergonomics: 26.2
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 28.8
+    operational_transparency: 9.5
+  previous_composite: 28.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -185,10 +216,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

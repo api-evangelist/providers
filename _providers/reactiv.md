@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -105,6 +109,26 @@ common:
   title: ''
   type: TrustCenter
   url: security/reactiv-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/reactiv/terms/reactiv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reactiv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reactiv/privacy/reactiv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reactiv-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reactiv/eligibility/reactiv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reactiv-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/reactiv/data-license/reactiv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/reactiv-data-license.yml
 created: '2026-07-17'
 description: Reactiv is an AI-forward mobile app platform that empowers Shopify merchants and commerce brands to build native iOS and Android apps and downloadable-free App Clips for their store in minutes. The platform pairs full native apps with lightweight App Clip experiences (accessible via ads, QR codes, and links) to convert mobile traffic into app users, and offers migration from competing platforms such as Tapcart. Customers include River Island, Browns, Indigo, EverEve, and Missouri Star Quilt Co. Reactiv is a portfolio company of Anthemis. This profile was enriched from the company's public website, help center, and trust center; Reactiv publishes no public developer API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/reactiv.png
@@ -116,17 +140,28 @@ network: true
 overview: 'Reactiv is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mobile, E-Commerce, Shopify, and Mobile App Builder.
 
 
-  Reactiv''s developer surface includes documentation, engineering blog, pricing, signup flow, and 11 more developer resources.'
+  Reactiv''s developer surface includes documentation, engineering blog, pricing, signup flow, and 15 more developer resources.'
 plans:
 - name: Reactiv Plans Pricing
   plan_count: 2
   slug: reactiv-plans-pricing
-random_paper: 6
+random_paper: 22
 score:
   band: emerging
-  composite: 23.0
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 23.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.66
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -134,21 +169,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 48.2
-    operational_transparency: 15.8
-  previous_composite: 23.0
+    operational_transparency: 19.0
+  previous_composite: 22.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

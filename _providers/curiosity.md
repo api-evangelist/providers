@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 21
 apis:
 - description: Workspace API provides programmatic access to Curiosity's enterprise knowledge graph, enabling data ingestion, search, embeddings, and AI agent operations.
@@ -144,7 +148,7 @@ apis:
   description: The Chat Completions API from Curiosity — 1 operation(s) for chat completions.
   name: Curiosity Chat Completions API
   slug: curiosity-chat-completions-api
-artifact_total: 34
+artifact_total: 36
 common:
 - group: commercial
   href: https://artifacts.apis.io/curiosity/plans/curiosity-plans-pricing.yml
@@ -287,6 +291,12 @@ finops:
   template: true
 image: https://curiosity.ai/assets/social/home.png
 json_schemas:
+- name: PostApiAdminAgentSessionsIdUploadsRequest
+  property_count: 1
+  slug: curiosity-post-api-admin-agent-sessions-id-uploads-request
+- name: PostApiAdminAgentSessionsIdUploadsResponse
+  property_count: 3
+  slug: curiosity-post-api-admin-agent-sessions-id-uploads-response
 - name: PostApiEmbeddingsEmbeddingidRequest
   property_count: 3
   slug: curiosity-post-api-embeddings-embeddingid-request
@@ -326,7 +336,7 @@ plans:
 - name: Curiosity Plans Pricing
   plan_count: 2
   slug: curiosity-plans-pricing
-random_paper: 19
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -341,24 +351,41 @@ rules:
     warn: 0
   slug: curiosity-rules
 score:
-  band: thin
-  composite: 36.2
+  band: developing
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 15.1
+      score: 14.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 39.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.15
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 68.0
     catalog_earned_first_party: 8.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 38.3
     contract_governance: 19.7
-    contract_quality: 24.8
-    developer_ergonomics: 45.2
+    contract_quality: 28.4
+    developer_ergonomics: 64.3
     discoverability: 69.6
-    operational_transparency: 15.8
-  previous_composite: 43.2
+    operational_transparency: 21.4
+  previous_composite: 41.2
   provenance:
     conformance: derived
     contracts:
@@ -372,10 +399,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.8
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 2
-  name: Revenuecat Agentic Access
+  name: RevenueCat Agentic Access
   operation_count: 34
   slug: revenuecat-agentic-access
   summary_line: 34 operations · 19 acting · 2 human-in-the-loop
@@ -58,56 +62,180 @@ apis:
   baseurl_source: declared
   description: v2 app (platform integration) management.
   name: RevenueCat Apps API
+  phrasing_intents:
+  - id: listApps
+    intent: List the apps in a project
+    question: Which apps are connected to my project?
+  - id: createApp
+    intent: Add an app to a project
+    question: How do I connect an app store to my project?
+  - id: getApp
+    intent: Get an app in a project
+    question: What type is a particular app in my project?
+  - id: deleteApp
+    intent: Remove an app from a project
+    question: How do I disconnect an app from my project?
+  phrasing_ops: 4
   slug: revenuecat-apps-api
 - baseURL: https://api.revenuecat.com/v1
   baseurl_source: declared
   description: v2 customer management.
   name: RevenueCat Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers in a project
+    question: Which customers have registered in my project?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I register a new customer in my project?
+  - id: getCustomer
+    intent: Get a customer
+    question: What entitlements does a particular customer hold?
+  - id: deleteCustomer
+    intent: Delete a customer
+    question: How do I remove a customer record from my project?
+  phrasing_ops: 4
   slug: revenuecat-customers-api
 - baseURL: https://api.revenuecat.com/v1
   baseurl_source: declared
   description: v1 promotional entitlement grant and revoke.
   name: RevenueCat Entitlements (v1) API
+  phrasing_intents:
+  - id: grantPromotionalEntitlement
+    intent: Grant a promotional entitlement
+    question: How do I give a subscriber a free trial of an entitlement?
+  - id: revokePromotionalEntitlements
+    intent: Revoke a subscriber's promotional entitlements
+    question: How do I take away all promotional grants of an entitlement?
+  phrasing_ops: 2
   slug: revenuecat-entitlements-v1-api
 - baseURL: https://api.revenuecat.com/v1
   baseurl_source: declared
   description: v2 entitlement definitions.
   name: RevenueCat Entitlements (v2) API
+  phrasing_intents:
+  - id: listEntitlements
+    intent: List entitlements in a project
+    question: Which entitlements are defined in my project?
+  - id: createEntitlement
+    intent: Create an entitlement
+    question: How do I add a new entitlement to a project?
+  - id: getEntitlement
+    intent: Get an entitlement
+    question: What are the details of one entitlement?
+  - id: deleteEntitlement
+    intent: Delete an entitlement
+    question: How do I remove an entitlement from a project?
+  phrasing_ops: 4
   slug: revenuecat-entitlements-v2-api
 - baseURL: https://api.revenuecat.com/v1
   baseurl_source: declared
   description: v1 offering fetch and override.
   name: RevenueCat Offerings (v1) API
+  phrasing_intents:
+  - id: getOfferings
+    intent: Get the offerings shown to a subscriber
+    question: Which subscriptions and offers does a particular user see?
+  - id: overrideOffering
+    intent: Override the offering shown to a subscriber
+    question: How do I force a specific offer to show to one user?
+  phrasing_ops: 2
   slug: revenuecat-offerings-v1-api
 - baseURL: https://api.revenuecat.com/v1
   baseurl_source: declared
   description: v2 offering definitions.
   name: RevenueCat Offerings (v2) API
+  phrasing_intents:
+  - id: listOfferingsV2
+    intent: List offerings in a project
+    question: Which offerings are available in my project?
+  - id: createOfferingV2
+    intent: Create an offering
+    question: How do I add a new offering to a project?
+  - id: getOfferingV2
+    intent: Get an offering
+    question: What are the details of one offering?
+  phrasing_ops: 3
   slug: revenuecat-offerings-v2-api
 - baseURL: https://api.revenuecat.com/v1
   baseurl_source: declared
   description: v2 package definitions within an offering.
   name: RevenueCat Packages API
+  phrasing_intents:
+  - id: listPackages
+    intent: List packages in an offering
+    question: Which packages are available in an offering?
+  - id: createPackage
+    intent: Create a package in an offering
+    question: How do I add a new package to an offering?
+  - id: getPackage
+    intent: Get a package in an offering
+    question: What are the details of one package in an offering?
+  - id: deletePackage
+    intent: Delete a package from an offering
+    question: How do I remove a package from an offering?
+  phrasing_ops: 4
   slug: revenuecat-packages-api
 - baseURL: https://api.revenuecat.com/v1
   baseurl_source: declared
   description: v2 product catalog management.
   name: RevenueCat Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List a project's products
+    question: What in-app products are set up in my project?
+  - id: createProduct
+    intent: Create an in-app product
+    question: How do I add a new in-app product to a project?
+  - id: getProduct
+    intent: Get an in-app product
+    question: How do I look up one product by its ID?
+  - id: deleteProduct
+    intent: Delete an in-app product
+    question: How do I remove a product from a project?
+  phrasing_ops: 4
   slug: revenuecat-products-api
 - baseURL: https://api.revenuecat.com/v1
   baseurl_source: declared
   description: v2 project management.
   name: RevenueCat Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List my projects
+    question: Which projects can my API key access?
+  phrasing_ops: 1
   slug: revenuecat-projects-api
 - baseURL: https://api.revenuecat.com/v1
   baseurl_source: declared
   description: v1 receipt validation and transaction lifecycle operations.
   name: RevenueCat Purchases API
+  phrasing_intents:
+  - id: createReceipt
+    intent: Record a purchase by validating a receipt
+    question: How do I record a purchase from an App Store receipt?
+  - id: refundTransaction
+    intent: Refund a Google Play transaction
+    question: How do I refund a Google Play purchase?
+  - id: deferSubscription
+    intent: Defer a Google Play subscription renewal
+    question: How do I delay the next renewal of a Google Play subscription?
+  phrasing_ops: 3
   slug: revenuecat-purchases-api
 - baseURL: https://api.revenuecat.com/v1
   baseurl_source: declared
   description: v1 customer (app user) records, attributes, and state.
   name: RevenueCat Subscribers API
+  phrasing_intents:
+  - id: getOrCreateSubscriber
+    intent: Get or create a subscriber
+    question: How do I get a subscriber's entitlements and subscriptions?
+  - id: deleteSubscriber
+    intent: Delete a subscriber
+    question: Can I permanently delete a subscriber and all their data?
+  - id: updateSubscriberAttributes
+    intent: Set or update subscriber attributes
+    question: How do I set custom attributes on a subscriber?
+  phrasing_ops: 3
   slug: revenuecat-subscribers-api
 artifact_total: 31
 collections:
@@ -208,7 +336,7 @@ description: RevenueCat provides in-app subscription and purchase infrastructure
 finops:
 - has_sources: true
   method: generated
-  name: Revenuecat Finops
+  name: RevenueCat Finops
   primary_unit: ''
   service_category: Developer Tools
   slug: revenuecat-finops
@@ -219,7 +347,7 @@ modified: '2026-07-01'
 name: RevenueCat
 nav: Providers
 network: true
-overview: 'RevenueCat publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Customers API, Entitlements (v1) API, and 9 more. Tagged areas include Subscription, In-App Purchases, Billing, Mobile, and Entitlements.
+overview: 'RevenueCat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Apps API, Customers API, Entitlements (v1) API, and 9 more. Tagged areas include Subscription, In-App Purchases, Billing, Mobile, and Entitlements.
 
 
   The RevenueCat catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -227,13 +355,13 @@ overview: 'RevenueCat publishes 12 API contracts indexed on the [APIs.io](https:
 
   RevenueCat''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
 plans:
-- name: Revenuecat Plans Pricing
+- name: RevenueCat Plans Pricing
   plan_count: 4
   slug: revenuecat-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 7
-  name: Revenuecat Rate Limits
+  name: RevenueCat Rate Limits
   slug: revenuecat-rate-limits
 rules:
 - authorship: generated
@@ -250,9 +378,26 @@ rules:
   slug: revenuecat-rules
 score:
   band: thin
-  composite: 27.7
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.57
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -260,13 +405,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 45.9
+    contract_quality: 50.7
     developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 27.7
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     contracts:
@@ -279,9 +424,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -289,11 +434,11 @@ score:
 screenshot: https://apis.io/screenshots/revenuecat/revenuecat-2026-09-02T153711.png
 security:
 - kind: authentication
-  name: Revenuecat Authentication
+  name: RevenueCat Authentication
   slug: revenuecat-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Revenuecat Domain Security
+  name: RevenueCat Domain Security
   slug: revenuecat-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: revenuecat

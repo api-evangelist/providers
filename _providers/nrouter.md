@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 23.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.nrouter.ai
@@ -213,6 +217,36 @@ common:
   title: ''
   type: Website
   url: https://nrouter.ai/
+- group: commercial
+  href: https://artifacts.apis.io/nrouter/terms/nrouter-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nrouter-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nrouter/privacy/nrouter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nrouter-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nrouter/compliance/nrouter-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nrouter-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/nrouter/eligibility/nrouter-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nrouter-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nrouter/ai-preferences/nrouter-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nrouter-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nrouter/data-license/nrouter-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nrouter-data-license.yml
 created: '2026-10-18'
 description: Managed LLM gateway for teams. One API key for AI models from Alibaba US (Qwen, DeepSeek — our largest catalog), OpenAI (GPT, o-series), Azure Foundry, Google Vertex AI (Gemini), and Anthropic (Claude) live today. Built-in guardrails, cost tracking, team management, and agentic AI infrastructure. Enterprise solution for deterministic smart routing and token budget enforcement across multiple AI providers.
 image: https://nrouter.ai/og/home?cat=Enterprise%20AI%20Infrastructure&title=LLM%20Gateway%20%26%20AI%20Guardrails%20for%20Teams%20%7C%20nRouter&desc=Enterprise%20LLM%20gateway%2C%20AI%20guardrails%2C%20smart%20routing%2C%20and%20agentic%20SDKs
@@ -251,11 +285,11 @@ overview: 'CloudAct is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The CloudAct catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  CloudAct''s developer surface includes authentication, support, sandbox, pricing, documentation, changelog, engineering blog, and 29 more developer resources.'
-random_paper: 15
+  CloudAct''s developer surface includes authentication, support, sandbox, pricing, documentation, changelog, engineering blog, and 35 more developer resources.'
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Nrouter Rate Limits
+  name: CloudAct Rate Limits
   slug: nrouter-rate-limits
 rules:
 - authorship: generated
@@ -271,24 +305,35 @@ rules:
     warn: 1
   slug: nrouter-rules
 score:
-  band: developing
-  composite: 41.2
+  band: strong
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 54.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.61
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.3
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 33.8
-    developer_ergonomics: 45.2
-    discoverability: 74.1
-    operational_transparency: 39.5
-  previous_composite: 54.5
+    contract_quality: 34.2
+    developer_ergonomics: 71.4
+    discoverability: 85.7
+    operational_transparency: 57.1
+  previous_composite: 57.6
   provenance:
     conformance: first-party
     contracts:
@@ -308,29 +353,30 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/nrouter/nrouter-2026-11-03T140327.png
 security:
 - kind: authentication
-  name: Nrouter Authentication
+  name: CloudAct Authentication
   slug: nrouter-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Nrouter Domain Security
+  name: CloudAct Domain Security
   slug: nrouter-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Nrouter Vulnerability Disclosure
+  name: CloudAct Vulnerability Disclosure
   slug: nrouter-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Nrouter Trust Center
+  name: CloudAct Trust Center
   slug: nrouter-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 slug: nrouter

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -285,6 +289,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.elastic.co/legal/privacy-statement
+- group: commercial
+  href: https://artifacts.apis.io/elastic-observability/terms/elastic-observability-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elastic-observability-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elastic-observability/privacy/elastic-observability-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elastic-observability-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/elastic-observability/deprecation/elastic-observability-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/elastic-observability-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elastic-observability/compliance/elastic-observability-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/elastic-observability-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/elastic-observability/eligibility/elastic-observability-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elastic-observability-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elastic-observability/ai-preferences/elastic-observability-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elastic-observability-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/elastic-observability/data-license/elastic-observability-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elastic-observability-data-license.yml
 created: '2026-03-27'
 description: 'Elastic Observability is Elastic''s unified logs, metrics, traces and profiling solution, built on the Elastic Stack. Its published machine-readable contract is the Observability Intake API served by APM Server: a newline-delimited JSON event intake for Elastic APM agents, a central agent-configuration endpoint, and native OpenTelemetry Protocol ingest over both OTLP/HTTP and OTLP/gRPC. Analysis of the telemetry once it has landed happens through Kibana and, for agents, through the Elastic Agent Builder MCP server, which exposes sixteen observability.* tools over a deployment-scoped endpoint.'
 finops:
@@ -305,13 +344,13 @@ modified: '2026-08-29'
 name: Elastic Observability
 nav: Providers
 network: true
-overview: 'Elastic Observability publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Server Info API, agent config API, event intake API, and 2 more. Tagged areas include AIOps, Observability, APM, Logging, and Metrics.
+overview: 'Elastic Observability publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Server Info API, agent config API, event intake API, and 2 more. Tagged areas include AIOps, Observability, APM, Logging, and Metrics.
 
 
   The Elastic Observability catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Elastic Observability''s developer surface includes authentication, documentation, changelog, CLI, sandbox, API reference, getting-started guide, and 35 more developer resources.'
+  Elastic Observability''s developer surface includes authentication, documentation, changelog, CLI, sandbox, API reference, getting-started guide, and 42 more developer resources.'
 plans:
 - name: Elastic Observability Plans Pricing
   plan_count: 17
@@ -338,10 +377,27 @@ rules:
     warn: 2
   slug: elastic-observability-rules
 score:
-  band: strong
-  composite: 63.3
+  band: exemplar
+  composite: 66.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.7
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
@@ -349,18 +405,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 43.4
+    contract_quality: 49.9
     developer_ergonomics: 80.4
-    discoverability: 60.0
-    operational_transparency: 52.6
+    discoverability: 70.0
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.3
+  previous_composite: 66.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -377,8 +433,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

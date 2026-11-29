@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -21,89 +22,108 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 20
+- acting_count: 36
   human_in_the_loop: 1
-  name: Amazon Msk Agentic Access
-  operation_count: 36
+  name: Amazon MSK Agentic Access
+  operation_count: 66
   slug: amazon-msk-agentic-access
-  summary_line: 36 operations · 20 acting · 1 human-in-the-loop
-api_count: 2
+  summary_line: 66 operations · 36 acting · 1 human-in-the-loop
+api_count: 14
 apis:
-- baseURL: http://kafka.{region}.amazonaws.com
+- baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Clusters API from Amazon MSK — 18 operation(s) for clusters.
   name: Amazon MSK Clusters API
   slug: amazon-msk-clusters-api
-- baseURL: http://kafka.{region}.amazonaws.com
+- baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Compatible Kafka Versions API from Amazon MSK — 1 operation(s) for compatible kafka versions.
   name: Amazon MSK Compatible Kafka Versions API
   slug: amazon-msk-compatible-kafka-versions-api
-- baseURL: http://kafka.{region}.amazonaws.com
+- baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Configurations API from Amazon MSK — 4 operation(s) for configurations.
   name: Amazon MSK Configurations API
   slug: amazon-msk-configurations-api
-- baseURL: http://kafka.{region}.amazonaws.com
+- baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Kafka Versions API from Amazon MSK — 1 operation(s) for kafka versions.
   name: Amazon MSK Kafka Versions API
   slug: amazon-msk-kafka-versions-api
-- baseURL: http://kafka.{region}.amazonaws.com
+- baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Operations API from Amazon MSK — 1 operation(s) for operations.
   name: Amazon MSK Operations API
   slug: amazon-msk-operations-api
-- baseURL: http://kafka.{region}.amazonaws.com
+- baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon MSK — 2 operation(s) for tags.
   name: Amazon MSK Tags API
   slug: amazon-msk-tags-api
-- baseURL: http://kafka.{region}.amazonaws.com
+- baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Msk Channels API from Amazon MSK — 2 operation(s) for msk channels.
   name: Amazon MSK Msk Channels API
   slug: amazon-msk-channels-api
-- baseURL: http://kafka.{region}.amazonaws.com
+- baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Msk Policy API from Amazon MSK — 1 operation(s) for msk policy.
   name: Amazon MSK Msk Policy API
   slug: amazon-msk-policy-api
-- baseURL: http://kafka.{region}.amazonaws.com
+- baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Msk Replication API from Amazon MSK — 2 operation(s) for msk replication.
   name: Amazon MSK Msk Replication API
   slug: amazon-msk-replication-api
-- baseURL: http://kafka.{region}.amazonaws.com
+- baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Msk Topics API from Amazon MSK — 2 operation(s) for msk topics.
   name: Amazon MSK Msk Topics API
   slug: amazon-msk-topics-api
-- baseURL: http://kafka.{region}.amazonaws.com
+- baseURL: https://kafka.{region}.amazonaws.com
   baseurl_source: declared
   description: The Msk Vpc Connection API from Amazon MSK — 2 operation(s) for msk vpc connection.
   name: Amazon MSK Msk Vpc Connection API
   slug: amazon-msk-vpc-connection-api
-artifact_total: 450
+- baseURL: https://kafkaconnect.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Msk Connectors API from Amazon MSK — 2 operation(s) for msk connectors.
+  name: Amazon MSK Msk Connectors API
+  slug: amazon-msk-connectors-api
+- baseURL: https://kafkaconnect.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Msk Custom Plugins API from Amazon MSK — 2 operation(s) for msk custom plugins.
+  name: Amazon MSK Msk Custom Plugins API
+  slug: amazon-msk-custom-plugins-api
+- baseURL: https://kafkaconnect.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Msk Worker Configurations API from Amazon MSK — 2 operation(s) for msk worker configurations.
+  name: Amazon MSK Msk Worker Configurations API
+  slug: amazon-msk-worker-configurations-api
+artifact_total: 528
 collections:
 - collection_type: postman
   name: Managed Streaming for Kafka Clusters API
@@ -145,6 +165,145 @@ collections:
   name: Amazon MSK API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-msk/rules/amazon-msk-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-msk-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-msk/rules/amazon-msk-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-msk-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-msk/rules/amazon-msk-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-msk-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-msk/json-ld/amazon-msk-msk-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-msk-msk-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-msk/json-ld/amazon-msk-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-msk-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-msk/vocabulary/amazon-msk-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-msk-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-msk/data-model/amazon-msk-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-msk-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-msk/cli/amazon-msk-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-msk-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-msk/changelog/amazon-msk-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-msk-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-msk/conventions/amazon-msk-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-msk-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html
+- group: design
+  href: https://artifacts.apis.io/amazon-msk/lifecycle/amazon-msk-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-msk-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-msk/errors/amazon-msk-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-msk-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-msk/conformance/amazon-msk-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-msk-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-msk/llms/amazon-msk-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-msk-llms.txt
+- group: build
+  href: https://artifacts.apis.io/amazon-msk/mcp/amazon-msk-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/amazon-msk-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-msk/mcp/amazon-msk-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-msk-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-msk/well-known/amazon-msk-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-msk-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-msk/well-known/amazon-msk-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-msk-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-msk/hosts/amazon-msk-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-msk-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-msk/integrations/amazon-msk-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-msk-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-msk/vendors/amazon-msk-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-msk-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-msk/packages/amazon-msk-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-msk-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-msk/packages/amazon-msk-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-msk-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: other
   href: https://artifacts.apis.io/amazon-msk/capabilities/amazon-msk-capability-edges.yml
   title: ''
@@ -260,6 +419,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-msk-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-msk/terms/amazon-msk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-msk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-msk/compliance/amazon-msk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-msk-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-msk/eligibility/amazon-msk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-msk-eligibility.yml
 created: '2026-03-16'
 description: Amazon Managed Streaming for Apache Kafka (Amazon MSK) is a fully managed service that enables you to build and run applications that use Apache Kafka to process streaming data, with the infrastructure management handled by AWS.
 examples:
@@ -684,13 +858,229 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Msk Finops
+  name: Amazon MSK Finops
   primary_unit: gb
   service_category: ''
   slug: amazon-msk-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-msk.png
 json_schemas:
+- name: CreateChannelRequest
+  property_count: 8
+  slug: amazon-msk-create-channel-request
+- name: CreateClusterRequest
+  property_count: 13
+  slug: amazon-msk-create-cluster-request
+- name: CreateClusterV2Response
+  property_count: 4
+  slug: amazon-msk-create-cluster-v2-response
+- name: CreateConfigurationRequest
+  property_count: 4
+  slug: amazon-msk-create-configuration-request
+- name: CreateConfigurationResponse
+  property_count: 5
+  slug: amazon-msk-create-configuration-response
+- name: CreateConnectorRequest
+  property_count: 14
+  slug: amazon-msk-create-connector-request
+- name: CreateCustomPluginRequest
+  property_count: 5
+  slug: amazon-msk-create-custom-plugin-request
+- name: CreateCustomPluginResponse
+  property_count: 4
+  slug: amazon-msk-create-custom-plugin-response
+- name: CreateReplicatorRequest
+  property_count: 7
+  slug: amazon-msk-create-replicator-request
+- name: CreateReplicatorResponse
+  property_count: 3
+  slug: amazon-msk-create-replicator-response
+- name: CreateTopicRequest
+  property_count: 5
+  slug: amazon-msk-create-topic-request
+- name: CreateVpcConnectionRequest
+  property_count: 6
+  slug: amazon-msk-create-vpc-connection-request
+- name: CreateVpcConnectionResponse
+  property_count: 8
+  slug: amazon-msk-create-vpc-connection-response
+- name: CreateWorkerConfigurationRequest
+  property_count: 4
+  slug: amazon-msk-create-worker-configuration-request
+- name: CreateWorkerConfigurationResponse
+  property_count: 5
+  slug: amazon-msk-create-worker-configuration-response
+- name: DeleteChannelRequest
+  property_count: 2
+  slug: amazon-msk-delete-channel-request
+- name: DeleteClusterPolicyRequest
+  property_count: 1
+  slug: amazon-msk-delete-cluster-policy-request
+- name: DeleteClusterPolicyResponse
+  property_count: 0
+  slug: amazon-msk-delete-cluster-policy-response
+- name: DeleteCustomPluginResponse
+  property_count: 2
+  slug: amazon-msk-delete-custom-plugin-response
+- name: DeleteReplicatorResponse
+  property_count: 2
+  slug: amazon-msk-delete-replicator-response
+- name: DeleteVpcConnectionResponse
+  property_count: 2
+  slug: amazon-msk-delete-vpc-connection-response
+- name: DeleteWorkerConfigurationResponse
+  property_count: 2
+  slug: amazon-msk-delete-worker-configuration-response
+- name: DescribeChannelResponse
+  property_count: 13
+  slug: amazon-msk-describe-channel-response
+- name: DescribeConfigurationResponse
+  property_count: 7
+  slug: amazon-msk-describe-configuration-response
+- name: DescribeConfigurationRevisionResponse
+  property_count: 5
+  slug: amazon-msk-describe-configuration-revision-response
+- name: DescribeConnectorOperationResponse
+  property_count: 12
+  slug: amazon-msk-describe-connector-operation-response
+- name: DescribeCustomPluginResponse
+  property_count: 7
+  slug: amazon-msk-describe-custom-plugin-response
+- name: DescribeReplicatorResponse
+  property_count: 14
+  slug: amazon-msk-describe-replicator-response
+- name: DescribeTopicPartitionsRequest
+  property_count: 4
+  slug: amazon-msk-describe-topic-partitions-request
+- name: DescribeTopicResponse
+  property_count: 6
+  slug: amazon-msk-describe-topic-response
+- name: DescribeVpcConnectionResponse
+  property_count: 9
+  slug: amazon-msk-describe-vpc-connection-response
+- name: DescribeWorkerConfigurationResponse
+  property_count: 6
+  slug: amazon-msk-describe-worker-configuration-response
+- name: GetBootstrapBrokersResponse
+  property_count: 14
+  slug: amazon-msk-get-bootstrap-brokers-response
+- name: GetClusterPolicyRequest
+  property_count: 1
+  slug: amazon-msk-get-cluster-policy-request
+- name: GetClusterPolicyResponse
+  property_count: 2
+  slug: amazon-msk-get-cluster-policy-response
+- name: GetCompatibleKafkaVersionsRequest
+  property_count: 1
+  slug: amazon-msk-get-compatible-kafka-versions-request
+- name: GetCompatibleKafkaVersionsResponse
+  property_count: 1
+  slug: amazon-msk-get-compatible-kafka-versions-response
+- name: KafkaconnectListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-msk-kafkaconnect-list-tags-for-resource-request
+- name: KafkaconnectTagResourceRequest
+  property_count: 2
+  slug: amazon-msk-kafkaconnect-tag-resource-request
+- name: KafkaconnectUntagResourceRequest
+  property_count: 2
+  slug: amazon-msk-kafkaconnect-untag-resource-request
+- name: ListChannelsRequest
+  property_count: 4
+  slug: amazon-msk-list-channels-request
+- name: ListChannelsResponse
+  property_count: 2
+  slug: amazon-msk-list-channels-response
+- name: ListClientVpcConnectionsRequest
+  property_count: 3
+  slug: amazon-msk-list-client-vpc-connections-request
+- name: ListClusterOperationsRequest
+  property_count: 3
+  slug: amazon-msk-list-cluster-operations-request
+- name: ListClustersRequest
+  property_count: 3
+  slug: amazon-msk-list-clusters-request
+- name: ListClustersV2Request
+  property_count: 4
+  slug: amazon-msk-list-clusters-v2-request
+- name: ListConfigurationRevisionsRequest
+  property_count: 3
+  slug: amazon-msk-list-configuration-revisions-request
+- name: ListCustomPluginsRequest
+  property_count: 3
+  slug: amazon-msk-list-custom-plugins-request
+- name: ListCustomPluginsResponse
+  property_count: 2
+  slug: amazon-msk-list-custom-plugins-response
+- name: ListKafkaVersionsRequest
+  property_count: 2
+  slug: amazon-msk-list-kafka-versions-request
+- name: ListKafkaVersionsResponse
+  property_count: 2
+  slug: amazon-msk-list-kafka-versions-response
+- name: ListReplicatorsRequest
+  property_count: 3
+  slug: amazon-msk-list-replicators-request
+- name: ListReplicatorsResponse
+  property_count: 2
+  slug: amazon-msk-list-replicators-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-msk-list-tags-for-resource-request
+- name: ListTopicsRequest
+  property_count: 4
+  slug: amazon-msk-list-topics-request
+- name: ListTopicsResponse
+  property_count: 2
+  slug: amazon-msk-list-topics-response
+- name: ListVpcConnectionsRequest
+  property_count: 2
+  slug: amazon-msk-list-vpc-connections-request
+- name: ListVpcConnectionsResponse
+  property_count: 2
+  slug: amazon-msk-list-vpc-connections-response
+- name: ListWorkerConfigurationsRequest
+  property_count: 3
+  slug: amazon-msk-list-worker-configurations-request
+- name: ListWorkerConfigurationsResponse
+  property_count: 2
+  slug: amazon-msk-list-worker-configurations-response
+- name: PutClusterPolicyRequest
+  property_count: 3
+  slug: amazon-msk-put-cluster-policy-request
+- name: PutClusterPolicyResponse
+  property_count: 1
+  slug: amazon-msk-put-cluster-policy-response
+- name: RestartConnectorRequest
+  property_count: 2
+  slug: amazon-msk-restart-connector-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-msk-tag-resource-request
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-msk-untag-resource-request
+- name: UpdateChannelRequest
+  property_count: 4
+  slug: amazon-msk-update-channel-request
+- name: UpdateConfigurationRequest
+  property_count: 3
+  slug: amazon-msk-update-configuration-request
+- name: UpdateConnectorRequest
+  property_count: 8
+  slug: amazon-msk-update-connector-request
+- name: UpdateMonitoringRequest
+  property_count: 5
+  slug: amazon-msk-update-monitoring-request
+- name: UpdateReplicationInfoRequest
+  property_count: 9
+  slug: amazon-msk-update-replication-info-request
+- name: UpdateTopicRequest
+  property_count: 4
+  slug: amazon-msk-update-topic-request
+- name: UpdateTopicResponse
+  property_count: 3
+  slug: amazon-msk-update-topic-response
 - name: BatchAssociateScramSecretRequest
   property_count: 1
   slug: msk-api-batch-associate-scram-secret-request
@@ -1503,30 +1893,38 @@ json_structures:
   property_count: 5
   slug: msk-api-zookeeper-node-info-structure
 jsonld:
+- class_count: 120
+  name: Amazon Msk Context
+  property_count: 145
+  slug: amazon-msk-context
 - class_count: 139
   name: Amazon Msk Msk Api Context
   property_count: 129
   slug: amazon-msk-msk-api-context
 layout: provider
+mcp_servers:
+- description: MCP server; 27 tools listed.
+  name: AWS Labs aws-msk MCP Server
+  slug: aws-labs-aws-msk-mcp-server
 modified: '2026-09-16'
 name: Amazon MSK
 nav: Providers
 network: true
-overview: 'Amazon MSK publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clusters API, Compatible Kafka Versions API, Configurations API, and 8 more. Tagged areas include Amazon Web Services, Streaming, Kafka, Apache Kafka, and Event Streaming.
+overview: 'Amazon MSK is listed with 14 APIs on the [APIs.io](https://apis.io/) network, including Clusters API, Compatible Kafka Versions API, Configurations API, and 11 more. Tagged areas include Amazon Web Services, Streaming, Kafka, Apache Kafka, and Event Streaming.
 
 
-  The Amazon MSK catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon MSK catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon MSK''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 19 more developer resources.'
+  Amazon MSK''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 51 more developer resources.'
 plans:
-- name: Amazon Msk Plans Pricing
+- name: Amazon MSK Plans Pricing
   plan_count: 20
   slug: amazon-msk-plans-pricing
-random_paper: 14
+random_paper: 8
 rate_limits:
-- limit_count: 5
-  name: Amazon Msk Rate Limits
+- limit_count: 6
+  name: Amazon MSK Rate Limits
   slug: amazon-msk-rate-limits
 rules:
 - authorship: generated
@@ -1541,6 +1939,18 @@ rules:
     warn: 4
   slug: amazon-msk-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon MSK API Rules
+  rule_count: 59
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-msk-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -1553,44 +1963,63 @@ rules:
     warn: 12
   slug: amazon-msk-spectral-rules
 score:
-  band: strong
-  composite: 64.4
+  band: exemplar
+  composite: 80.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 77.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 80.09
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 75.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    artifact_dirs: 45
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 64.2
-    developer_ergonomics: 64.8
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 91.5
+    contract_governance: 31.8
+    contract_quality: 83.2
+    developer_ergonomics: 79.0
+    discoverability: 88.3
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.8
+  previous_composite: 80.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 45.5
-      total: 11
+      marker_coverage: 87.5
+      total: 16
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1598,19 +2027,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-msk/amazon-msk-2026-06-20T171749.png
 security:
 - kind: authentication
-  name: Amazon Msk Authentication
+  name: Amazon MSK Authentication
   slug: amazon-msk-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Msk Domain Security
+  name: Amazon MSK Domain Security
   slug: amazon-msk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Msk Vulnerability Disclosure
+  name: Amazon MSK Vulnerability Disclosure
   slug: amazon-msk-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Msk Trust Center
+  name: Amazon MSK Trust Center
   slug: amazon-msk-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-msk

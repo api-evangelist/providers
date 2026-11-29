@@ -1,55 +1,57 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 70
   human_in_the_loop: 0
   name: Google Cloud Service Mesh Agentic Access
-  operation_count: 22
+  operation_count: 123
   slug: google-cloud-service-mesh-agentic-access
-  summary_line: 22 operations · 11 acting
-api_count: 13
+  summary_line: 123 operations · 70 acting
+api_count: 4
 apis:
 - description: The Network Security API manages security policies for Cloud Service Mesh, including authorization policies, client TLS policies, and server TLS policies. It provides REST endpoints for creating and m
   name: Google Cloud Network Security API
@@ -57,61 +59,16 @@ apis:
 - description: Cloud Service Mesh uses the open-source xDS v3 control plane API to distribute configuration to Envoy sidecar proxies and proxyless gRPC clients. Configurations defined via the Network Services and Ne
   name: Google Cloud Service Mesh xDS Control Plane API
   slug: xds-control-plane-api
-- baseURL: https://networkservices.googleapis.com/
+- baseURL: https://networkservices.googleapis.com
   baseurl_source: declared
-  description: The Gateways API from Google Cloud Service Mesh — 1 operation(s) for gateways.
-  name: Google Cloud Service Mesh Gateways API
-  slug: google-cloud-service-mesh-gateways-api
-- baseURL: https://networkservices.googleapis.com/
+  description: The Cloud Service Mesh Networkservices Projects API from Google Cloud Service Mesh — 60 operation(s) for cloud service mesh networkservices projects.
+  name: Google Cloud Service Mesh Cloud Service Mesh Networkservices Projects API
+  slug: google-cloud-service-mesh-networkservices-projects-api
+- baseURL: https://trafficdirector.googleapis.com
   baseurl_source: declared
-  description: The Google Cloud Network Services API (Service Mesh) API from Google Cloud Service Mesh — 2 operation(s) for google cloud network services api (service mesh).
-  name: Google Cloud Service Mesh Google Cloud Network Services API (Service Mesh) API
-  slug: google-cloud-service-mesh-google-cloud-network-services-api-service-mesh-api
-- baseURL: https://networkservices.googleapis.com/
-  baseurl_source: declared
-  description: The GrpcRoutes API from Google Cloud Service Mesh — 1 operation(s) for grpcroutes.
-  name: Google Cloud Service Mesh GrpcRoutes API
-  slug: google-cloud-service-mesh-grpcroutes-api
-- baseURL: https://networkservices.googleapis.com/
-  baseurl_source: declared
-  description: The HttpRoutes API from Google Cloud Service Mesh — 1 operation(s) for httproutes.
-  name: Google Cloud Service Mesh HttpRoutes API
-  slug: google-cloud-service-mesh-httproutes-api
-- baseURL: https://networkservices.googleapis.com/
-  baseurl_source: declared
-  description: The Locations API from Google Cloud Service Mesh — 1 operation(s) for locations.
-  name: Google Cloud Service Mesh Locations API
-  slug: google-cloud-service-mesh-locations-api
-- baseURL: https://networkservices.googleapis.com/
-  baseurl_source: declared
-  description: The Meshes API from Google Cloud Service Mesh — 1 operation(s) for meshes.
-  name: Google Cloud Service Mesh Meshes API
-  slug: google-cloud-service-mesh-meshes-api
-- baseURL: https://networkservices.googleapis.com/
-  baseurl_source: declared
-  description: The Operations API from Google Cloud Service Mesh — 1 operation(s) for operations.
-  name: Google Cloud Service Mesh Operations API
-  slug: google-cloud-service-mesh-operations-api
-- baseURL: https://networkservices.googleapis.com/
-  baseurl_source: declared
-  description: The ServiceLbPolicies API from Google Cloud Service Mesh — 1 operation(s) for servicelbpolicies.
-  name: Google Cloud Service Mesh ServiceLbPolicies API
-  slug: google-cloud-service-mesh-servicelbpolicies-api
-- baseURL: https://networkservices.googleapis.com/
-  baseurl_source: declared
-  description: The TcpRoutes API from Google Cloud Service Mesh — 1 operation(s) for tcproutes.
-  name: Google Cloud Service Mesh TcpRoutes API
-  slug: google-cloud-service-mesh-tcproutes-api
-- baseURL: https://networkservices.googleapis.com/
-  baseurl_source: declared
-  description: The TlsRoutes API from Google Cloud Service Mesh — 1 operation(s) for tlsroutes.
-  name: Google Cloud Service Mesh TlsRoutes API
-  slug: google-cloud-service-mesh-tlsroutes-api
-- baseURL: https://networksecurity.googleapis.com/
-  baseurl_source: declared
-  description: The Endpoint Policies API from Google Cloud Service Mesh — 1 operation(s) for endpoint policies.
-  name: Google Cloud Service Mesh Endpoint Policies API
-  slug: google-cloud-service-mesh-endpoint-policies-api
+  description: The Cloud Service Mesh Trafficdirector Discovery API from Google Cloud Service Mesh — 1 operation(s) for cloud service mesh trafficdirector discovery.
+  name: Google Cloud Service Mesh Cloud Service Mesh Trafficdirector Discovery API
+  slug: google-cloud-service-mesh-trafficdirector-discovery-api
 artifact_total: 34
 collections:
 - collection_type: open
@@ -151,6 +108,91 @@ collections:
   name: Google Cloud Network Services API (Service Mesh)
   slug: open-google-cloud-service-mesh
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-service-mesh/rules/google-cloud-service-mesh-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-service-mesh-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-service-mesh/json-ld/google-cloud-service-mesh-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-service-mesh-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-service-mesh/vocabulary/google-cloud-service-mesh-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-service-mesh-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-service-mesh/data-model/google-cloud-service-mesh-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-service-mesh-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-service-mesh/changelog/google-cloud-service-mesh-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-service-mesh-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-service-mesh/lifecycle/google-cloud-service-mesh-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-service-mesh-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-service-mesh/errors/google-cloud-service-mesh-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-service-mesh-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-service-mesh/conformance/google-cloud-service-mesh-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-service-mesh-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-service-mesh/llms/google-cloud-service-mesh-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-service-mesh-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-service-mesh/well-known/google-cloud-service-mesh-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-service-mesh-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-service-mesh/hosts/google-cloud-service-mesh-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-service-mesh-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-service-mesh/packages/google-cloud-service-mesh-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-service-mesh-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-service-mesh/packages/google-cloud-service-mesh-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-service-mesh-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cloud.google.com
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S86639944:1794450222500849
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.cloud.google.cn/service-mesh/docs
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-service-mesh/plans/google-cloud-service-mesh-plans-pricing.yml
   title: ''
@@ -247,39 +289,69 @@ finops:
   slug: google-cloud-service-mesh-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-service-mesh.png
+json_schemas:
+- name: AuthzExtension
+  property_count: 14
+  slug: google-cloud-service-mesh-authz-extension
+- name: ClientStatusRequest
+  property_count: 3
+  slug: google-cloud-service-mesh-client-status-request
+- name: ClientStatusResponse
+  property_count: 1
+  slug: google-cloud-service-mesh-client-status-response
+- name: Gateway
+  property_count: 20
+  slug: google-cloud-service-mesh-gateway
+- name: LbTrafficExtension
+  property_count: 9
+  slug: google-cloud-service-mesh-lb-traffic-extension
+- name: Policy
+  property_count: 4
+  slug: google-cloud-service-mesh-policy
+- name: WasmPlugin
+  property_count: 11
+  slug: google-cloud-service-mesh-wasm-plugin
+- name: WasmPluginVersion
+  property_count: 10
+  slug: google-cloud-service-mesh-wasm-plugin-version
+jsonld:
+- class_count: 120
+  name: Google Cloud Service Mesh Context
+  property_count: 246
+  slug: google-cloud-service-mesh-context
 layout: provider
 modified: '2026-05-19'
 name: Google Cloud Service Mesh
 nav: Providers
 network: true
-overview: 'Google Cloud Service Mesh is listed with 13 APIs on the [APIs.io](https://apis.io/) network, including Gateways API, Google Cloud Network Services API (Service Mesh) API, GrpcRoutes API, and 10 more. Tagged areas include Google Cloud, Istio, Kubernetes, Microservices, and Service Mesh.
+overview: 'Google Cloud Service Mesh is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Cloud Service Mesh Networkservices Projects API, Cloud Service Mesh Trafficdirector Discovery API, and 2 more. Tagged areas include Google Cloud, Istio, Kubernetes, Microservices, and Service Mesh.
 
 
-  The Google Cloud Service Mesh catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Cloud Service Mesh catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Google Cloud Service Mesh''s developer surface includes authentication, documentation, getting-started guide, pricing, changelog, support, engineering blog, and 12 more developer resources.'
+  Google Cloud Service Mesh''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, pricing, support, and 30 more developer resources.'
 plans:
 - name: Google Cloud Service Mesh Plans Pricing
-  plan_count: 3
+  plan_count: 1
   slug: google-cloud-service-mesh-plans-pricing
-random_paper: 17
+random_paper: 19
 rate_limits:
-- limit_count: 5
+- limit_count: 1
   name: Google Cloud Service Mesh Rate Limits
   slug: google-cloud-service-mesh-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 88
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Google Cloud Service Mesh API Rules
-  rule_count: 47
+  rule_count: 66
   severity_counts:
-    error: 44
+    error: 53
     hint: 0
-    info: 1
-    warn: 2
+    info: 2
+    warn: 11
   slug: google-cloud-service-mesh-rules
 scopes:
 - name: Google Cloud Service Mesh Scopes
@@ -287,39 +359,58 @@ scopes:
   slug: google-cloud-service-mesh-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 38.6
+  band: strong
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.34
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 50.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 64.5
+    artifact_dirs: 33
+    catalog_earned: 81.8
+    catalog_earned_first_party: 16.0
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 13.6
-    contract_quality: 42.9
-    developer_ergonomics: 47.6
-    discoverability: 71.4
-    operational_transparency: 36.8
-  previous_composite: 38.6
+    access_clarity: 44.7
+    contract_governance: 22.0
+    contract_quality: 72.4
+    developer_ergonomics: 71.4
+    discoverability: 78.6
+    operational_transparency: 61.9
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 12
+      marker_coverage: 25.0
+      total: 16
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -329,7 +420,7 @@ security:
 - kind: authentication
   name: Google Cloud Service Mesh Authentication
   slug: google-cloud-service-mesh-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Cloud Service Mesh Domain Security
   slug: google-cloud-service-mesh-domain-security

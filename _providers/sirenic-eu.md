@@ -17,23 +17,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: true
+    consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 75.6
-  scored_at: '2026-11-06'
+  score: 77.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 0
   human_in_the_loop: 0
-  name: Sirenic Eu Agentic Access
+  name: Sirenic Agentic Access
   operation_count: 125
   slug: sirenic-eu-agentic-access
-  summary_line: 125 operations · 3 acting
+  summary_line: 125 operations
 api_count: 1
 apis:
 - description: 'Remote Model Context Protocol server (streamable HTTP) over the same official French and European company-data routes: 77 tools such as search_french_companies, get_french_company_kyb_file, screen_san'
@@ -87,6 +90,7 @@ apis:
   slug: sirenic-eu-comparer-api
 - baseURL: https://api.sirenic.eu
   baseurl_source: declared
+  conformant_ops: 0
   description: The Demo API from Sirenic — 1 operation(s) for demo.
   name: Sirenic Demo API
   slug: sirenic-eu-demo-api
@@ -122,6 +126,7 @@ apis:
   slug: sirenic-eu-facture-api
 - baseURL: https://api.sirenic.eu
   baseurl_source: declared
+  conformant_ops: 0
   description: The Healthz API from Sirenic — 1 operation(s) for healthz.
   name: Sirenic Healthz API
   slug: sirenic-eu-healthz-api
@@ -142,6 +147,7 @@ apis:
   slug: sirenic-eu-kyb-api
 - baseURL: https://api.sirenic.eu
   baseurl_source: declared
+  conformant_ops: 0
   description: The Lecture API from Sirenic — 1 operation(s) for lecture.
   name: Sirenic Lecture API
   slug: sirenic-eu-lecture-api
@@ -152,6 +158,7 @@ apis:
   slug: sirenic-eu-marches-api
 - baseURL: https://api.sirenic.eu
   baseurl_source: declared
+  conformant_ops: 0
   description: The Preview API from Sirenic — 1 operation(s) for preview.
   name: Sirenic Preview API
   slug: sirenic-eu-preview-api
@@ -162,6 +169,7 @@ apis:
   slug: sirenic-eu-prospection-api
 - baseURL: https://api.sirenic.eu
   baseurl_source: declared
+  conformant_ops: 0
   description: The Provenance API from Sirenic — 1 operation(s) for provenance.
   name: Sirenic Provenance API
   slug: sirenic-eu-provenance-api
@@ -202,6 +210,7 @@ apis:
   slug: sirenic-eu-secteur-api
 - baseURL: https://api.sirenic.eu
   baseurl_source: declared
+  conformant_ops: 0
   description: The Suggestions API from Sirenic — 1 operation(s) for suggestions.
   name: Sirenic Suggestions API
   slug: sirenic-eu-suggestions-api
@@ -427,12 +436,17 @@ common:
   title: ''
   type: Overlay
   url: overlays/sirenic-eu-openapi-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/sirenic-eu/privacy/sirenic-eu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sirenic-eu-privacy-policy.yml
 created: '2026-09-19'
 description: Sirenic is a French pay-per-call API for official company data across France and Europe, built for AI agents. It serves company search and profiles by SIREN/SIRET from INSEE Sirene and INPI RNE, establishments, officers, filed accounts and ratios, BODACC legal alerts, a default-risk score, sanctions screening against six official lists, KYB dossiers, live VIES VAT and IBAN checks with a ready-to-invoice verdict for the 2026 French e-invoicing mandate, public-procurement records, watchlists with Ed25519-signed webhooks, and profiles, accounts and events from thirteen European registers plus LEI/GLEIF groups. Every /v1 route is a GET priced per call ($0.002 to $1.00) and paid either through the x402 protocol in USDC or EURC on Base with no account, or with an srn_live_ API key and prepaid euro credits. It publishes an OpenAPI 3.1, llms.txt, an RFC 9727 api-catalog, an MCP server, an A2A agent card, x402 discovery and OAuth metadata from api.sirenic.eu.
 finops:
 - has_sources: true
   method: derived
-  name: Sirenic Eu Finops
+  name: Sirenic Finops
   primary_unit: appels
   service_category: ''
   slug: sirenic-eu-finops
@@ -446,21 +460,21 @@ modified: '2026-10-06'
 name: Sirenic
 nav: Providers
 network: true
-overview: 'Sirenic publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Acheteur API, Association API, Associations API, and 30 more. Tagged areas include Company Data, Business Registry, KYB, Sanctions Screening, and Financial Data.
+overview: 'Sirenic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Acheteur API, Association API, Associations API, and 30 more. Tagged areas include Company Data, Business Registry, KYB, Sanctions Screening, and Financial Data.
 
 
   The Sirenic catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sirenic''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 37 more developer resources.'
+  Sirenic''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 38 more developer resources.'
 plans:
-- name: Sirenic Eu Plans Pricing
+- name: Sirenic Plans Pricing
   plan_count: 5
   slug: sirenic-eu-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Sirenic Eu Rate Limits
+  name: Sirenic Rate Limits
   slug: sirenic-eu-rate-limits
 rules:
 - authorship: generated
@@ -476,28 +490,39 @@ rules:
     warn: 9
   slug: sirenic-eu-rules
 scopes:
-- name: Sirenic Eu Scopes
+- name: Sirenic Scopes
   scope_count: 1
   slug: sirenic-eu-scopes
   summary_line: 1 scope
 score:
   band: strong
-  composite: 57.7
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.07
+      facet: regulatory
+      mean: 13.3
+      score: 47.1
+      weight: 0.15
+    base: 57.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.66
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 36
     catalog_earned: 62.5
     catalog_earned_first_party: 20.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 63.8
-    developer_ergonomics: 54.2
+    contract_quality: 65.9
+    developer_ergonomics: 73.2
     discoverability: 71.7
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -506,7 +531,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 61.8
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -526,9 +551,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -537,7 +562,7 @@ score:
 screenshot: https://apis.io/screenshots/sirenic-eu/sirenic-eu-2026-10-11T125931.png
 security:
 - kind: authentication
-  name: Sirenic Eu Authentication
+  name: Sirenic Authentication
   slug: sirenic-eu-authentication
   summary_line: x402 payment (no credential)/apiKey/http bearer/oauth2 (MCP connector only) · 4 schemes
 skill_count: 4

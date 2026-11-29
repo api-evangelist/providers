@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -103,6 +107,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/top-hat-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/top-hat/terms/top-hat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/top-hat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/top-hat/privacy/top-hat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/top-hat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/top-hat/compliance/top-hat-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/top-hat-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/top-hat/eligibility/top-hat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/top-hat-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/top-hat/ai-preferences/top-hat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/top-hat-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/top-hat/data-license/top-hat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/top-hat-data-license.yml
 created: '2026-07-17'
 description: Top Hat is an interactive learning platform for higher education, used by instructors and students at colleges and universities to run more engaging courses. It combines in-class polling, quizzes, attendance, and discussions with interactive digital textbooks and courseware, assessments and grading, and AI-powered teaching and study assistance, all running on students' own devices and integrating with campus LMS platforms. Founded in 2009 and headquartered in Toronto, Top Hat is backed by Emergence Capital, Uncork Capital, Union Square Ventures, and Version One Ventures. Top Hat does not currently publish a public developer API or developer portal; this API Evangelist profile captures its public web, security, trust, and status surface.
 image: https://tophat.com/wp-content/uploads/Top_Hat_meta_default.png
@@ -114,13 +148,24 @@ network: true
 overview: 'Top Hat is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, EdTech, Education, Higher Education, and LMS.
 
 
-  Top Hat''s developer surface includes engineering blog, pricing, support, signup flow, and 11 more developer resources.'
-random_paper: 5
+  Top Hat''s developer surface includes engineering blog, pricing, support, signup flow, and 17 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 23.0
+  composite: 24.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 23.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.49
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -128,26 +173,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.0
+  previous_composite: 24.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

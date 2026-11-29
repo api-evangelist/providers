@@ -15,37 +15,42 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 43.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 316
   human_in_the_loop: 0
-  name: Convertapi Agentic Access
+  name: ConvertAPI Agentic Access
   operation_count: 320
   slug: convertapi-agentic-access
   summary_line: 320 operations · 316 acting
@@ -157,11 +162,16 @@ common:
   title: ''
   type: Support
   url: https://help.convertapi.com/
+- group: other
+  href: https://artifacts.apis.io/convertapi/compliance/convertapi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/convertapi-compliance.yml
 created: '2026-06-13'
 description: ConvertAPI is a file conversion REST API supporting over 200 file format conversions including PDF, Microsoft Office documents (Word, Excel, PowerPoint), images, audio, video, and e-book formats. The API provides batch processing via Conversion Workflows, asynchronous conversion, a Virtual File Server for managing files, and SDKs across 12 programming languages. The platform is ISO 27001 certified and HIPAA and GDPR compliant with a 99.95% uptime guarantee.
 examples:
 - key_count: 12
-  name: Convertapi Examples
+  name: ConvertAPI Examples
   slug: convertapi-examples
 - key_count: 4
   name: Docx To Pdf Example
@@ -169,7 +179,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Convertapi Finops
+  name: ConvertAPI Finops
   primary_unit: ''
   service_category: ''
   slug: convertapi-finops
@@ -198,21 +208,21 @@ modified: '2026-06-13'
 name: ConvertAPI
 nav: Providers
 network: true
-overview: 'ConvertAPI publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Conversion API, File Server API, and User API. Tagged areas include File Conversion, PDF, Documents, Image, and Audio.
+overview: 'ConvertAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Conversion API, File Server API, and User API. Tagged areas include File Conversion, PDF, Documents, Image, and Audio.
 
 
   The ConvertAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ConvertAPI''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, support, and 12 more developer resources.'
+  ConvertAPI''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, support, and 13 more developer resources.'
 plans:
-- name: Convertapi Plans Pricing
+- name: ConvertAPI Plans Pricing
   plan_count: 6
   slug: convertapi-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 4
-  name: Convertapi Rate Limits
+  name: ConvertAPI Rate Limits
   slug: convertapi-rate-limits
 rules:
 - authorship: generated
@@ -228,9 +238,26 @@ rules:
   slug: convertapi-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.78
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 60.3
     catalog_earned_first_party: 12.0
     catalog_gap: 54.8
@@ -238,13 +265,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 9.8
-    contract_quality: 52.4
+    contract_quality: 57.7
     developer_ergonomics: 42.9
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 44.5
+    discoverability: 73.2
+    operational_transparency: 38.1
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     contracts:
@@ -257,9 +284,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -267,15 +294,15 @@ score:
 screenshot: https://apis.io/screenshots/convertapi/convertapi-2026-06-20T174957.png
 security:
 - kind: authentication
-  name: Convertapi Authentication
+  name: ConvertAPI Authentication
   slug: convertapi-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Convertapi Domain Security
+  name: ConvertAPI Domain Security
   slug: convertapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Convertapi Trust Center
+  name: ConvertAPI Trust Center
   slug: convertapi-trust-center
   summary_line: ISO 27001
 slug: convertapi

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 377
-  human_in_the_loop: 15
+- acting_count: 374
+  human_in_the_loop: 12
   name: Kibana Agentic Access
   operation_count: 612
   slug: kibana-agentic-access
-  summary_line: 612 operations · 377 acting · 15 human-in-the-loop
+  summary_line: 612 operations · 374 acting · 12 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://localhost:5601/api
@@ -615,6 +619,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.elastic.co/legal/privacy-statement
+- group: other
+  href: https://artifacts.apis.io/kibana/privacy/kibana-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kibana-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kibana/compliance/kibana-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kibana-compliance.yml
 created: '2024-01-15'
 description: Kibana is an open-source data visualization and exploration tool used for log and time-series analytics, application monitoring, and operational intelligence. Kibana provides histograms, line graphs, pie charts, heat maps, geospatial visualizations, dashboards, alerting, and management of saved objects across spaces, exposing a comprehensive REST API for programmatic configuration and automation.
 finops:
@@ -631,18 +645,18 @@ modified: '2026-09-16'
 name: Kibana
 nav: Providers
 network: true
-overview: 'Kibana publishes 60 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, agent builder API, Alerting API, and 57 more. Tagged areas include Alerting, Analytics, Dashboards, Elastic Stack, and Logging.
+overview: 'Kibana publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 60 APIs, including Actions API, agent builder API, Alerting API, and 57 more. Tagged areas include Alerting, Analytics, Dashboards, Elastic Stack, and Logging.
 
 
   The Kibana catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kibana''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, support, and 13 more developer resources.'
+  Kibana''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, support, and 15 more developer resources.'
 plans:
 - name: Kibana Plans Pricing
   plan_count: 0
   slug: kibana-plans-pricing
-random_paper: 14
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Kibana Rate Limits
@@ -662,9 +676,26 @@ rules:
   slug: kibana-rules
 score:
   band: thin
-  composite: 34.7
+  composite: 36.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 33.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.06
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -672,13 +703,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 48.5
+    contract_quality: 52.9
     developer_ergonomics: 21.4
-    discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 34.7
+    discoverability: 64.3
+    operational_transparency: 11.9
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     contracts:
@@ -691,9 +722,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.9
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 149
   human_in_the_loop: 0
-  name: Lanzatech Agentic Access
+  name: LanzaTech Agentic Access
   operation_count: 264
   slug: lanzatech-agentic-access
   summary_line: 264 operations · 149 acting
@@ -169,6 +173,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/lanzatech-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/lanzatech/terms/lanzatech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lanzatech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lanzatech/privacy/lanzatech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lanzatech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lanzatech/eligibility/lanzatech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lanzatech-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lanzatech/data-license/lanzatech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lanzatech-data-license.yml
 created: '2026-07-17'
 description: LanzaTech is a carbon recycling company (Nasdaq LNZA) that uses gas fermentation to convert waste carbon into fuels and chemicals. Its technology retrofits an industrial site such as a steel mill, a ferroalloy plant or a landfill with a bioreactor in which proprietary bacteria consume carbon-rich off-gases and produce ethanol and other intermediates, marketed as CarbonSmart products and used by brands including Unilever, Coty and Zara. The company operates commercial plants in China, India and Belgium, is building the LanzaTech Porsgrunn CCUS project in Norway with Eramet, and works with LanzaJet on sustainable aviation fuel. LanzaTech publishes no developer program, but lanzatech.com runs on WordPress and exposes a fully public, unauthenticated WordPress REST API whose custom content types (news, employee, board-member, download, testimonial) model the company itself.
 image: https://lanzatech.com/wp-content/uploads/2022/02/LT-Logo-Navy.svg
@@ -180,27 +204,38 @@ network: true
 overview: 'LanzaTech is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Carbon Capture, Climate Tech, Sustainability, and Synthetic Biology.
 
 
-  LanzaTech''s developer surface includes engineering blog, support, YouTube channel, authentication, and 22 more developer resources.'
+  LanzaTech''s developer surface includes engineering blog, support, YouTube channel, authentication, and 26 more developer resources.'
 random_paper: 18
 score:
   band: emerging
-  composite: 17.4
+  composite: 19.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    base: 19.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.77
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 25.6
+    contract_quality: 2.0
+    developer_ergonomics: 30.4
     discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 18.4
+    operational_transparency: 4.8
+  previous_composite: 19.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -216,9 +251,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -227,11 +262,11 @@ score:
 screenshot: https://apis.io/screenshots/lanzatech/lanzatech-2026-07-25T224527.png
 security:
 - kind: authentication
-  name: Lanzatech Authentication
+  name: LanzaTech Authentication
   slug: lanzatech-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Lanzatech Domain Security
+  name: LanzaTech Domain Security
   slug: lanzatech-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

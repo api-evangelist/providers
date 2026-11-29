@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: First-party remote Model Context Protocol server that exposes Channel99 marketing intelligence - visits, pixel impressions, vendor and channel scores, audiences, account identity and pipeline influenc
@@ -278,6 +282,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/channel99/privacy/channel99-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/channel99-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/channel99/terms/channel99-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/channel99-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/channel99/eligibility/channel99-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/channel99-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/channel99/ai-preferences/channel99-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/channel99-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/channel99/data-license/channel99-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/channel99-data-license.yml
 created: '2026-07-17'
 description: Channel99 is a B2B marketing performance and attribution platform founded by Demandbase creator Chris Golec. It uses AI and first-party account identification to unify cross-channel marketing results, verify B2B ad delivery, reveal the "dark funnel" and view-through traffic, and benchmark vendor and channel performance against the industry, then recommend budget and campaign changes that grow pipeline while reducing wasted spend. Marketing and RevOps teams export unified performance data into data warehouses (Snowflake), CDPs, and BI tools, and activate intent-based audiences. Developers reach the same data through the Pulsar Reporting API, a documented OAuth-issued M2M REST surface of visit, pageview, impression and intent facts with cursor pagination, and through a first-party read-only MCP server that connects Channel99 marketing intelligence to ChatGPT and Claude. Backed by Norwest Venture Partners, Jackson Square Ventures, Industry Ventures, Ridge Ventures, Geek Ventures,
   and Marin-Sonoma Impact Ventures.
@@ -299,18 +328,18 @@ modified: '2026-09-16'
 name: Channel99
 nav: Providers
 network: true
-overview: 'Channel99 publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad Accounts API, Ad Campaign Groups API, Ad Campaigns API, and 15 more. Tagged areas include Company, Marketing, Analytics, Attribution, and B2B.
+overview: 'Channel99 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Ad Accounts API, Ad Campaign Groups API, Ad Campaigns API, and 15 more. Tagged areas include Company, Marketing, Analytics, Attribution, and B2B.
 
 
   The Channel99 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Channel99''s developer surface includes authentication, documentation, API reference, support, getting-started guide, engineering blog, signup flow, and 24 more developer resources.'
+  Channel99''s developer surface includes authentication, documentation, API reference, support, getting-started guide, engineering blog, signup flow, and 29 more developer resources.'
 plans:
 - name: Channel99 Plans Pricing
   plan_count: 0
   slug: channel99-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: Channel99 Rate Limits
@@ -335,9 +364,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.7
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.93
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -345,13 +391,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 43.7
+    contract_quality: 47.6
     developer_ergonomics: 49.4
     discoverability: 71.7
-    operational_transparency: 63.2
-  previous_composite: 45.7
+    operational_transparency: 57.1
+  previous_composite: 45.9
   provenance:
     conformance: derived
     contracts:
@@ -366,9 +412,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -404,7 +450,6 @@ tags:
 - Account Based Marketing
 - Reporting
 - MCP
-- Agent Ready
 - Intent Data
 - Account Identification
 - Data Export

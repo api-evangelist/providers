@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: Branch API provides deep linking, attribution, and analytics endpoints as documented in the public markdown API reference.
@@ -78,6 +82,11 @@ asyncapis:
   name: Branch Messenger Webhooks
   slug: branch-messenger-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/branch-messenger/mcp/branch-messenger-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/branch-messenger-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/branch-messenger/rules/branch-messenger-rules.yml
   title: ''
@@ -195,6 +204,16 @@ common:
   title: ''
   type: Website
   url: https://branchapp.com/
+- group: other
+  href: https://artifacts.apis.io/branch-messenger/privacy/branch-messenger-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/branch-messenger-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/branch-messenger/compliance/branch-messenger-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/branch-messenger-compliance.yml
 coverage:
   checked: '2026-10-03'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found despite public markdown docs.
@@ -228,8 +247,8 @@ overview: 'Branch is listed with 7 APIs on the [APIs.io](https://apis.io/) netwo
   The Branch catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Branch''s developer surface includes support, pricing, engineering blog, API reference, getting-started guide, documentation, and 20 more developer resources.'
-random_paper: 4
+  Branch''s developer surface includes support, pricing, engineering blog, API reference, getting-started guide, documentation, and 23 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -245,23 +264,40 @@ rules:
   slug: branch-messenger-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.48
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 30.2
-    developer_ergonomics: 17.9
-    discoverability: 67.9
-    operational_transparency: 21.1
-  previous_composite: 36.1
+    contract_quality: 31.5
+    developer_ergonomics: 35.7
+    discoverability: 81.7
+    operational_transparency: 31.0
+  previous_composite: 37.5
   provenance:
     conformance: derived
     contracts:
@@ -269,27 +305,27 @@ score:
       derived: 7
       marker_coverage: 100.0
       total: 7
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/branch-messenger/branch-messenger-2026-11-03T122451.png
 security:
 - kind: domain-security
-  name: Branch Messenger Domain Security
+  name: Branch Domain Security
   slug: branch-messenger-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Branch Messenger Trust Center
+  name: Branch Trust Center
   slug: branch-messenger-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
 slug: branch-messenger

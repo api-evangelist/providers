@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 2
-  name: Oyster Hr Agentic Access
+  name: Oyster HR Agentic Access
   operation_count: 141
   slug: oyster-hr-agentic-access
   summary_line: 141 operations · 65 acting · 2 human-in-the-loop
@@ -168,7 +172,7 @@ apis:
   description: The Webhooks API from Oyster HR — 4 operation(s) for webhooks.
   name: Oyster HR Webhooks API
   slug: oyster-hr-webhooks-api
-artifact_total: 40
+artifact_total: 81
 common:
 - group: agent
   href: https://artifacts.apis.io/oyster-hr/agentic-access/oyster-hr-agentic-access.yml
@@ -306,30 +310,159 @@ common:
   title: ''
   type: FinOps
   url: finops/oyster-hr-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/oyster-hr/terms/oyster-hr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oyster-hr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oyster-hr/privacy/oyster-hr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oyster-hr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oyster-hr/eligibility/oyster-hr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oyster-hr-eligibility.yml
 created: '2026-06-13'
 description: Global employment platform with a REST API for hiring international employees, managing contracts, processing global payroll, and ensuring local compliance in 180+ countries. The API enables integration with HRIS and payroll systems, time-off management, expense management, invoicing, benefits, offboarding, and provides embeddable web components for partners and resellers.
 finops:
 - has_sources: true
   method: derived
-  name: Oyster Hr Finops
+  name: Oyster HR Finops
   primary_unit: employee
   service_category: ''
   slug: oyster-hr-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/oyster-hr.png
 json_schemas:
+- name: agreements
+  property_count: 0
+  slug: oyster-hr-agreements
+- name: asyncResponse
+  property_count: 1
+  slug: oyster-hr-async-response
+- name: bankAccount
+  property_count: 7
+  slug: oyster-hr-bank-account
+- name: bankAccounts
+  property_count: 0
+  slug: oyster-hr-bank-accounts
+- name: benefitsOffering
+  property_count: 2
+  slug: oyster-hr-benefits-offering
+- name: chargeDetails
+  property_count: 7
+  slug: oyster-hr-charge-details
+- name: company
+  property_count: 4
+  slug: oyster-hr-company
 - name: contractChange
   property_count: 12
   slug: oyster-hr-contract-change
+- name: creditNote
+  property_count: 12
+  slug: oyster-hr-credit-note
+- name: creditNotes
+  property_count: 0
+  slug: oyster-hr-credit-notes
+- name: departments
+  property_count: 0
+  slug: oyster-hr-departments
 - name: employmentCostEstimate
   property_count: 10
   slug: oyster-hr-employment-cost-estimate
 - name: employment
   property_count: 11
   slug: oyster-hr-employment
+- name: endClient
+  property_count: 6
+  slug: oyster-hr-end-client
+- name: endClients
+  property_count: 0
+  slug: oyster-hr-end-clients
 - name: engagement
   property_count: 13
   slug: oyster-hr-engagement
+- name: enrollment
+  property_count: 8
+  slug: oyster-hr-enrollment
+- name: expense
+  property_count: 13
+  slug: oyster-hr-expense
+- name: expenses
+  property_count: 0
+  slug: oyster-hr-expenses
+- name: identityVerification
+  property_count: 3
+  slug: oyster-hr-identity-verification
+- name: invoiceBreakdown
+  property_count: 0
+  slug: oyster-hr-invoice-breakdown
+- name: invoice
+  property_count: 17
+  slug: oyster-hr-invoice
+- name: invoices
+  property_count: 0
+  slug: oyster-hr-invoices
+- name: meta
+  property_count: 10
+  slug: oyster-hr-meta
+- name: offboarding
+  property_count: 9
+  slug: oyster-hr-offboarding
+- name: offboardings
+  property_count: 0
+  slug: oyster-hr-offboardings
+- name: operation
+  property_count: 3
+  slug: oyster-hr-operation
+- name: paymentsGroupItems
+  property_count: 0
+  slug: oyster-hr-payments-group-items
+- name: paymentsGroup
+  property_count: 8
+  slug: oyster-hr-payments-group
+- name: paymentsGroups
+  property_count: 0
+  slug: oyster-hr-payments-groups
+- name: payoutDetails
+  property_count: 5
+  slug: oyster-hr-payout-details
+- name: payrollChange
+  property_count: 8
+  slug: oyster-hr-payroll-change
+- name: payrollChanges
+  property_count: 0
+  slug: oyster-hr-payroll-changes
+- name: payrollRecords
+  property_count: 0
+  slug: oyster-hr-payroll-records
+- name: payroll
+  property_count: 5
+  slug: oyster-hr-payroll
+- name: payrolls
+  property_count: 0
+  slug: oyster-hr-payrolls
+- name: publicHolidays
+  property_count: 0
+  slug: oyster-hr-public-holidays
+- name: sourceOptions
+  property_count: 0
+  slug: oyster-hr-source-options
+- name: timeOffEntitlement
+  property_count: 10
+  slug: oyster-hr-time-off-entitlement
+- name: timeOffEntitlements
+  property_count: 0
+  slug: oyster-hr-time-off-entitlements
+- name: timeOffRequest
+  property_count: 18
+  slug: oyster-hr-time-off-request
+- name: timeOffRequests
+  property_count: 0
+  slug: oyster-hr-time-off-requests
 - name: timeTrackingTimeSheet
   property_count: 19
   slug: oyster-hr-time-tracking-time-sheet
@@ -339,6 +472,15 @@ json_schemas:
 - name: Token
   property_count: 6
   slug: oyster-hr-token
+- name: webhookDispatches
+  property_count: 0
+  slug: oyster-hr-webhook-dispatches
+- name: webhook
+  property_count: 4
+  slug: oyster-hr-webhook
+- name: webhooks
+  property_count: 0
+  slug: oyster-hr-webhooks
 jsonld:
 - class_count: 58
   name: Oyster Hr Context
@@ -349,21 +491,21 @@ modified: '2026-06-13'
 name: Oyster HR
 nav: Providers
 network: true
-overview: 'Oyster HR publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Bank Accounts API, Benefits API, and 21 more. Tagged areas include Human Resources, Global Employment, Payroll, Employer of Record, and Contractors.
+overview: 'Oyster HR publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Authentication API, Bank Accounts API, Benefits API, and 21 more. Tagged areas include Human Resources, Global Employment, Payroll, Employer of Record, and Contractors.
 
 
   The Oyster HR catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Oyster HR''s developer surface includes support, signup flow, authentication, documentation, engineering blog, pricing, and 24 more developer resources.'
+  Oyster HR''s developer surface includes support, signup flow, authentication, documentation, engineering blog, pricing, and 27 more developer resources.'
 plans:
-- name: Oyster Hr Plans Pricing
+- name: Oyster HR Plans Pricing
   plan_count: 3
   slug: oyster-hr-plans-pricing
 random_paper: 5
 rate_limits:
 - limit_count: 2
-  name: Oyster Hr Rate Limits
+  name: Oyster HR Rate Limits
   slug: oyster-hr-rate-limits
 rules:
 - authorship: generated
@@ -379,24 +521,41 @@ rules:
     warn: 4
   slug: oyster-hr-rules
 score:
-  band: developing
-  composite: 52.3
+  band: strong
+  composite: 58.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 18.8
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.67
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 82.8
     catalog_earned_first_party: 12.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 91.5
     contract_governance: 22.0
-    contract_quality: 70.8
-    developer_ergonomics: 21.4
+    contract_quality: 77.1
+    developer_ergonomics: 23.8
     discoverability: 78.6
-    operational_transparency: 31.6
-  previous_composite: 57.3
+    operational_transparency: 38.1
+  previous_composite: 58.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -411,25 +570,25 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/oyster-hr/oyster-hr-2026-06-20T191300.png
 security:
 - kind: authentication
-  name: Oyster Hr Authentication
+  name: Oyster HR Authentication
   slug: oyster-hr-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Oyster Hr Domain Security
+  name: Oyster HR Domain Security
   slug: oyster-hr-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Oyster Hr Trust Center
+  name: Oyster HR Trust Center
   slug: oyster-hr-trust-center
   summary_line: SOC 2
 slug: oyster-hr

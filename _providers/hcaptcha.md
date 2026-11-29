@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 17.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Hcaptcha Agentic Access
+  name: hCaptcha Agentic Access
   operation_count: 1
   slug: hcaptcha-agentic-access
   summary_line: 1 operation · 1 acting
@@ -70,6 +74,11 @@ apis:
   baseurl_source: declared
   description: The Siteverify API from hCaptcha — 1 operation(s) for siteverify.
   name: hCaptcha Siteverify API
+  phrasing_intents:
+  - id: siteverify
+    intent: Verify a hCaptcha response token
+    question: How do I check that a user passed the hCaptcha challenge?
+  phrasing_ops: 1
   slug: hcaptcha-siteverify-api
 artifact_total: 15
 collections:
@@ -151,12 +160,17 @@ common:
   title: ''
   type: Status
   url: https://status.hcaptcha.com/
+- group: other
+  href: https://artifacts.apis.io/hcaptcha/privacy/hcaptcha-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hcaptcha-privacy-policy.yml
 created: '2026-05-23'
 description: hCaptcha, operated by Intuition Machines, is a privacy-focused CAPTCHA and bot-defense platform used as a drop-in replacement for Google reCAPTCHA. The free Publisher and Pro tiers offer a JavaScript widget and a server-side /siteverify endpoint that issue and verify single-use tokens. The Enterprise tier (hCaptcha Enterprise) adds advanced bot detection, account defense, MFA, machine-learning fraud signals, and management APIs. hCaptcha is broadly integrated into web frameworks and CMS platforms (React, Vue, Angular, Node/Express, WordPress, Magento) and ships first-party mobile SDKs for iOS and Android.
 finops:
 - has_sources: false
   method: generated
-  name: Hcaptcha Finops
+  name: hCaptcha Finops
   primary_unit: ''
   service_category: API
   slug: hcaptcha-finops
@@ -167,21 +181,21 @@ modified: '2026-05-23'
 name: hCaptcha
 nav: Providers
 network: true
-overview: 'hCaptcha publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Siteverify API, and 5 more. Tagged areas include CAPTCHA, Bot Defense, Privacy, hCaptcha, and Intuition Machines.
+overview: 'hCaptcha publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Siteverify API, and 5 more. Tagged areas include CAPTCHA, Bot Defense, Privacy, hCaptcha, and Intuition Machines.
 
 
   The hCaptcha catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  hCaptcha''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, privacy policy, status page, and 9 more developer resources.'
+  hCaptcha''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, privacy policy, status page, and 10 more developer resources.'
 plans:
-- name: Hcaptcha Plans Pricing
+- name: hCaptcha Plans Pricing
   plan_count: 1
   slug: hcaptcha-plans-pricing
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 2
-  name: Hcaptcha Rate Limits
+  name: hCaptcha Rate Limits
   slug: hcaptcha-rate-limits
 rules:
 - authorship: generated
@@ -198,9 +212,26 @@ rules:
   slug: hcaptcha-rules
 score:
   band: thin
-  composite: 31.5
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.57
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -208,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 44.1
+    contract_quality: 50.0
     developer_ergonomics: 25.0
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 31.5
+    discoverability: 73.2
+    operational_transparency: 9.5
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
     contracts:
@@ -227,9 +258,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -237,11 +268,11 @@ score:
 screenshot: https://apis.io/screenshots/hcaptcha/hcaptcha-2026-06-20T182548.png
 security:
 - kind: authentication
-  name: Hcaptcha Authentication
+  name: hCaptcha Authentication
   slug: hcaptcha-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Hcaptcha Domain Security
+  name: hCaptcha Domain Security
   slug: hcaptcha-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: hcaptcha

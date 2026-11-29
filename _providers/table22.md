@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -91,6 +95,26 @@ common:
   title: ''
   type: WellKnown
   url: well-known/table22-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/table22/terms/table22-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/table22-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/table22/privacy/table22-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/table22-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/table22/eligibility/table22-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/table22-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/table22/ai-preferences/table22-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/table22-ai-preferences.yml
 created: '2026-07-17'
 description: Table22 is a subscription commerce and growth platform built specifically for food & beverage businesses. It enables restaurants, wine shops, wineries, butchers, bakeries, specialty grocers, and retailers to launch and grow subscriptions, clubs, memberships, pre-orders, and product drops that generate predictable recurring revenue beyond their four walls. The full-service platform combines branded storefronts, an order management system, white-glove fulfillment coordination, automated lifecycle marketing and CRM, five-star consumer support, and AI tools for hospitality. Over 1,000 merchants across 40 U.S. states use Table22, representing $100M+ in revenue impact. Pricing is success-based (15% revenue share, no upfront or setup fees). Table22 is a sales-led SaaS with no public developer API; this profile captures its identity, website surface, and machine-readable llms.txt.
 image: https://cdn.prod.website-files.com/698f21fb9ba15c1f554a3064/69a70223cd54c6222e9a4f31_9f53df3fd6cfc060c96e59cca023efb3_og.jpg
@@ -102,13 +126,24 @@ network: true
 overview: 'Table22 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Subscription Commerce, Food and Beverage, Hospitality, and E-Commerce.
 
 
-  Table22''s developer surface includes pricing, support, documentation, signup flow, and 8 more developer resources.'
-random_paper: 20
+  Table22''s developer surface includes pricing, support, documentation, signup flow, and 12 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 17.5
+  composite: 17.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 18.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.71
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -116,21 +151,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 17.5
+    operational_transparency: 4.8
+  previous_composite: 17.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

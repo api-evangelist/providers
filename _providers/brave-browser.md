@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 22.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Brave Browser Agentic Access
+  name: Brave Agentic Access
   operation_count: 9
   slug: brave-browser-agentic-access
   summary_line: 9 operations
@@ -104,36 +108,74 @@ apis:
   baseurl_source: declared
   description: The Images API from Brave — 1 operation(s) for images.
   name: Brave Images API
+  phrasing_intents:
+  - id: imageSearch
+    intent: Search images
+    question: How do I search images with Brave Search?
+  phrasing_ops: 1
   slug: brave-browser-images-api
 - baseURL: https://api.search.brave.com/res/v1
   baseurl_source: declared
   description: The Local API from Brave — 2 operation(s) for local.
   name: Brave Local API
+  phrasing_intents:
+  - id: localPois
+    intent: Look up local points of interest
+    question: How do I get the details of a local business by its ID?
+  - id: localDescriptions
+    intent: Get AI descriptions for local POIs
+    question: Can I get an AI-written description for a local business?
+  phrasing_ops: 2
   slug: brave-browser-local-api
 - baseURL: https://api.search.brave.com/res/v1
   baseurl_source: declared
   description: The News API from Brave — 1 operation(s) for news.
   name: Brave News API
+  phrasing_intents:
+  - id: newsSearch
+    intent: Search news articles
+    question: How do I find the latest news articles about a topic?
+  phrasing_ops: 1
   slug: brave-browser-news-api
 - baseURL: https://api.search.brave.com/res/v1
   baseurl_source: declared
   description: The Suggest API from Brave — 1 operation(s) for suggest.
   name: Brave Suggest API
+  phrasing_intents:
+  - id: suggestSearch
+    intent: Get search suggestions
+    question: What are the top search suggestions for a keyword?
+  phrasing_ops: 1
   slug: brave-browser-suggest-api
 - baseURL: https://api.search.brave.com/res/v1
   baseurl_source: declared
   description: The Summarizer API from Brave — 1 operation(s) for summarizer.
   name: Brave Summarizer API
+  phrasing_intents:
+  - id: summarizer
+    intent: Get a summary for a search result
+    question: Can I get an AI summary of a web search result?
+  phrasing_ops: 1
   slug: brave-browser-summarizer-api
 - baseURL: https://api.search.brave.com/res/v1
   baseurl_source: declared
   description: The Videos API from Brave — 1 operation(s) for videos.
   name: Brave Videos API
+  phrasing_intents:
+  - id: videoSearch
+    intent: Search the video index
+    question: How do I search videos with Brave Search?
+  phrasing_ops: 1
   slug: brave-browser-videos-api
 - baseURL: https://api.search.brave.com/res/v1
   baseurl_source: declared
   description: The Web API from Brave — 1 operation(s) for web.
   name: Brave Web API
+  phrasing_intents:
+  - id: webSearch
+    intent: Search the web index
+    question: How do I search the web with Brave Search?
+  phrasing_ops: 1
   slug: brave-browser-web-api
 - description: Privacy-preserving news feed integrated into the browser's new tab page, sourced from a curated set of publisher feeds.
   name: Brave News
@@ -145,6 +187,11 @@ apis:
   baseurl_source: declared
   description: The Spell Check API from Brave — 1 operation(s) for spell check.
   name: Brave Spell Check API
+  phrasing_intents:
+  - id: spellcheck
+    intent: Spell-check a search query
+    question: How do I catch a misspelled search term before I send it?
+  phrasing_ops: 1
   slug: brave-browser-spell-check-api
 artifact_total: 44
 collections:
@@ -176,6 +223,11 @@ collections:
   name: Brave Search API
   slug: open-brave-browser
 common:
+- group: other
+  href: https://artifacts.apis.io/brave-browser/capabilities/brave-browser-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/brave-browser-capability-edges.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -268,7 +320,7 @@ description: Brave Software builds a privacy-first Chromium-based browser, an in
 finops:
 - has_sources: false
   method: generated
-  name: Brave Browser Finops
+  name: Brave Finops
   primary_unit: ''
   service_category: API
   slug: brave-browser-finops
@@ -285,15 +337,15 @@ overview: 'Brave publishes 1 API contract indexed on the [APIs.io](https://apis.
   The Brave catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Brave''s developer surface includes pricing, authentication, documentation, GitHub presence, engineering blog, and 15 more developer resources.'
+  Brave''s developer surface includes pricing, authentication, documentation, GitHub presence, engineering blog, and 16 more developer resources.'
 plans:
-- name: Brave Browser Plans Pricing
+- name: Brave Plans Pricing
   plan_count: 1
   slug: brave-browser-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 2
-  name: Brave Browser Rate Limits
+  name: Brave Rate Limits
   slug: brave-browser-rate-limits
 rules:
 - authorship: generated
@@ -310,26 +362,42 @@ rules:
   slug: brave-browser-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    - against: base
+      contribution: -1.06
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 35.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.76
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 51.5
     catalog_earned_first_party: 8.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 46.7
+    contract_quality: 52.8
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 33.0
+  previous_composite: 34.8
   provenance:
     agentic_access: derived
     contracts:
@@ -343,8 +411,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -353,15 +421,15 @@ score:
 screenshot: https://apis.io/screenshots/brave-browser/brave-browser-2026-06-20T173637.png
 security:
 - kind: authentication
-  name: Brave Browser Authentication
+  name: Brave Authentication
   slug: brave-browser-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Brave Browser Domain Security
+  name: Brave Domain Security
   slug: brave-browser-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Brave Browser Vulnerability Disclosure
+  name: Brave Vulnerability Disclosure
   slug: brave-browser-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: brave-browser

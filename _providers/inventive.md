@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -106,6 +110,36 @@ common:
   title: ''
   type: Plans
   url: plans/inventive-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/inventive/terms/inventive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inventive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inventive/privacy/inventive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inventive-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/inventive/compliance/inventive-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/inventive-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/inventive/eligibility/inventive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inventive-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/inventive/ai-preferences/inventive-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/inventive-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/inventive/data-license/inventive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/inventive-data-license.yml
 coverage:
   checked: '2026-08-14'
   detail: Inventive AI ships a closed SaaS proposal-response product with no developer program of any kind — www.inventive.ai/api, /developers and /docs all 404, the sitemap lists 60+ marketing and solution pages but not one developer page, the integrations page names twelve SaaS connectors (Salesforce, Slack, Google Drive, SharePoint, Notion, Confluence, Jira, Zendesk, HubSpot, Teams, OneDrive, Okta) without mentioning an API, API key or webhook, and no api./docs./developer. subdomain resolves in DNS.
@@ -133,17 +167,28 @@ network: true
 overview: 'Inventive is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, RFP, Proposal Automation, and Sales Enablement.
 
 
-  Inventive''s developer surface includes pricing, engineering blog, signup flow, support, and 11 more developer resources.'
+  Inventive''s developer surface includes pricing, engineering blog, signup flow, support, and 17 more developer resources.'
 plans:
 - name: Inventive Plans Pricing
   plan_count: 1
   slug: inventive-plans-pricing
-random_paper: 0
+random_paper: 22
 score:
   band: emerging
-  composite: 24.6
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 25.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.03
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -151,21 +196,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 85.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 7.9
-  previous_composite: 24.6
+    operational_transparency: 11.9
+  previous_composite: 25.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

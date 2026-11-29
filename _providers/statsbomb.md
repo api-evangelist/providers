@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 15.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Licensed client REST API delivering StatsBomb event data, 360 freeze frames, player-location data, and derived metrics (xG, OBV, HOPS) for contracted competitions. Access is granted under commercial a
@@ -105,7 +109,7 @@ description: StatsBomb, now part of Hudl, supplies advanced football (soccer) an
 finops:
 - has_sources: false
   method: generated
-  name: Statsbomb Finops
+  name: StatsBomb (Hudl) Finops
   primary_unit: ''
   service_category: API
   slug: statsbomb-finops
@@ -121,17 +125,28 @@ overview: 'StatsBomb (Hudl) is listed with 3 APIs on the [APIs.io](https://apis.
 
   StatsBomb (Hudl)''s developer surface includes GitHub presence and 10 more developer resources.'
 plans:
-- name: Statsbomb Plans Pricing
+- name: StatsBomb (Hudl) Plans Pricing
   plan_count: 1
   slug: statsbomb-plans-pricing
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 2
-  name: Statsbomb Rate Limits
+  name: StatsBomb (Hudl) Rate Limits
   slug: statsbomb-rate-limits
 score:
   band: minimal
-  composite: 9.6
+  composite: 8.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 9.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.08
   coverage:
     artifact_dirs: 7
     catalog_earned: 39.0
@@ -141,21 +156,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 62.5
-    operational_transparency: 10.5
-  previous_composite: 9.6
+    operational_transparency: 9.5
+  previous_composite: 8.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -164,11 +180,11 @@ score:
 screenshot: https://apis.io/screenshots/statsbomb/statsbomb-2026-06-20T194528.png
 security:
 - kind: domain-security
-  name: Statsbomb Domain Security
+  name: StatsBomb (Hudl) Domain Security
   slug: statsbomb-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: trust-center
-  name: Statsbomb Trust Center
+  name: StatsBomb (Hudl) Trust Center
   slug: statsbomb-trust-center
   summary_line: SOC 2, GDPR
 slug: statsbomb

@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 37.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://bitculator.com/api/v1
@@ -97,6 +101,7 @@ apis:
   slug: bitculator-markets-api
 - baseURL: https://bitculator.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: 'API meta and introspection: an authenticated ping to verify a key and the middleware stack, current-key usage/quota, and the machine-readable OpenAPI spec.'
   name: Bitculator Meta API
   slug: bitculator-meta-api
@@ -249,6 +254,31 @@ common:
   title: ''
   type: SignUp
   url: https://bitculator.com/en/register
+- group: commercial
+  href: https://artifacts.apis.io/bitculator/terms/bitculator-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bitculator-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bitculator/privacy/bitculator-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitculator-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bitculator/eligibility/bitculator-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bitculator-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bitculator/ai-preferences/bitculator-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bitculator-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitculator/data-license/bitculator-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bitculator-data-license.yml
 created: '2026-07-05'
 description: Modern cryptocurrency REST API providing programmatic read access to crypto market data including coins, prices, markets, exchanges, wallets, global market data, sentiment, indicators, liquidations, conversions, calculators, editorial content, alarms, and webhooks. Version 1.0.0 with 70+ endpoints across 15 groups.
 finops:
@@ -269,13 +299,13 @@ modified: '2026-09-03'
 name: Bitculator
 nav: Providers
 network: true
-overview: 'Bitculator publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alarms API, Calculators API, Coins API, and 12 more. Tagged areas include Cryptocurrency, crypto-market-data, Blockchain, Finance, and Fintech.
+overview: 'Bitculator publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Alarms API, Calculators API, Coins API, and 12 more. Tagged areas include Cryptocurrency, Crypto Market Data, Blockchain, Finance, and Fintech.
 
 
   The Bitculator catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bitculator''s developer surface includes authentication, pricing, support, signup flow, and 22 more developer resources.'
+  Bitculator''s developer surface includes authentication, pricing, support, signup flow, and 27 more developer resources.'
 plans:
 - name: Bitculator Plans Pricing
   plan_count: 3
@@ -283,7 +313,7 @@ plans:
 - name: Bitculator Price Estimates
   plan_count: 0
   slug: bitculator-price-estimates
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 6
   name: Bitculator Rate Limits
@@ -303,23 +333,40 @@ rules:
   slug: bitculator-rules
 score:
   band: strong
-  composite: 55.7
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.11
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 58.3
     developer_ergonomics: 47.0
-    discoverability: 75.0
-    operational_transparency: 42.1
-  previous_composite: 54.4
+    discoverability: 81.7
+    operational_transparency: 40.5
+  previous_composite: 55.1
   provenance:
     conformance: derived
     contracts:
@@ -334,9 +381,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -364,7 +411,7 @@ skills:
 slug: bitculator
 tags:
 - Cryptocurrency
-- crypto-market-data
+- Crypto Market Data
 - Blockchain
 - Finance
 - Fintech

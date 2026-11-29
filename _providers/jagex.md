@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Read-only JSON endpoints for the RuneScape (RS3) Grand Exchange item database - item detail (price, trend, 30/90/180-day movement), category listings, and daily price-history graphs. Unauthenticated G
@@ -113,6 +117,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/jagex-llms.txt
+- group: other
+  href: https://artifacts.apis.io/jagex/privacy/jagex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jagex-privacy-policy.yml
 created: '2026-07-17'
 description: 'Jagex is a British video game developer and publisher headquartered in Cambridge, England, best known as the studio behind RuneScape and Old School RuneScape - persistent, community-shaped online worlds that have run for over two decades. Beyond the games, Jagex operates a set of public, read-only RuneScape web-data APIs: the Grand Exchange item price and catalogue endpoints (for both RuneScape and Old School RuneScape), the RuneScape and Old School RuneScape Hiscores, and the RuneMetrics player-profile service. These unauthenticated JSON and CSV endpoints power a large third-party ecosystem of price trackers, fan sites, clan tools, and community applications. Jagex was surfaced as a portfolio company of Insight Partners.'
 image: https://framerusercontent.com/images/9PUahve9ur24noPS9vqowNzFwU.jpg
@@ -124,13 +133,24 @@ network: true
 overview: 'Jagex is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gaming, Games, RuneScape, and MMORPG.
 
 
-  Jagex''s developer surface includes documentation, engineering blog, and 11 more developer resources.'
-random_paper: 23
+  Jagex''s developer surface includes documentation, engineering blog, and 12 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 18.4
+  composite: 18.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 17.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.31
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -138,26 +158,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 78.6
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 18.4
+  previous_composite: 18.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

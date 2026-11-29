@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -182,6 +186,36 @@ common:
   title: ''
   type: x-rate-limits-probe
   url: rate-limits/acquco-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/acquco/terms/acquco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/acquco-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/acquco/privacy/acquco-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acquco-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/acquco/compliance/acquco-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/acquco-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/acquco/eligibility/acquco-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/acquco-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/acquco/ai-preferences/acquco-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/acquco-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/acquco/data-license/acquco-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/acquco-data-license.yml
 coverage:
   checked: '2026-09-06'
   detail: 'Acquco buys and operates Amazon FBA brands, and its one software product — Sellerfusion, "powered by Acquco" — is a seller-operations SaaS that CONSUMES Amazon SP-API, Shopify, Walmart, Target Plus and NetSuite while publishing nothing itself: no developer portal, no spec at any discovery path on five probed hosts, and its own api.sellerfusion.io answers every one of them with a JSON 404 from behind a self-signed certificate issued to scraper-proxy.easychamp.com.'
@@ -214,7 +248,7 @@ network: true
 overview: 'Acquco is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Amazon, Marketplace, and Amazon FBA.
 
 
-  Acquco''s developer surface includes pricing, support, engineering blog, YouTube channel, and 28 more developer resources.'
+  Acquco''s developer surface includes pricing, support, engineering blog, YouTube channel, and 34 more developer resources.'
 plans:
 - name: Acquco Plans Pricing
   plan_count: 3
@@ -226,9 +260,20 @@ rate_limits:
   slug: acquco-rate-limits
 score:
   band: thin
-  composite: 31.5
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 29.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.04
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -236,13 +281,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 56.3
-    operational_transparency: 13.2
-  previous_composite: 31.5
+    discoverability: 57.1
+    operational_transparency: 14.3
+  previous_composite: 32.0
   provenance:
     conformance: first-party
   regulatory:
@@ -251,8 +296,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

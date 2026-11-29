@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -88,6 +92,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/siteline-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/siteline/terms/siteline-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/siteline-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/siteline/privacy/siteline-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/siteline-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/siteline/eligibility/siteline-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/siteline-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/siteline/ai-preferences/siteline-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/siteline-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/siteline/data-license/siteline-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/siteline-data-license.yml
 created: '2026-07-17'
 description: Siteline is billing and accounts receivable software built specifically for commercial subcontractors (trade contractors). It centralizes pay applications (including AIA G702/G703 progress billing), lien waivers, lien rights, compliance documents, change orders, collections, and A/R reporting in one workflow, replacing the spreadsheets, PDFs, and GC payment-portal logins that AP/AR teams juggle every month. Siteline integrates with construction accounting systems (Sage, Foundation, Viewpoint/Vista, Spectrum, QuickBooks, Acumatica, Sage Intacct, NetSuite, CMiC, and others) and with GC payment portals (Textura, GCPay, Procore Pay) so billing data flows without double entry. Founded in 2019 by Claire Wilson and Gloria Lin, backed by Menlo Ventures and First Round Capital; subcontractors have billed over $10B across 200,000+ projects on the platform. Siteline publishes no public developer API — integrations are managed connections rather than a self-serve API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/siteline.png
@@ -99,13 +128,24 @@ network: true
 overview: 'Siteline is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Construction, Billing, Payments, and Accounts Receivable.
 
 
-  Siteline''s developer surface includes engineering blog, pricing, signup flow, and 8 more developer resources.'
-random_paper: 21
+  Siteline''s developer surface includes engineering blog, pricing, signup flow, and 13 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 12.3
+  composite: 13.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 15.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.79
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -113,21 +153,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 7.9
-  previous_composite: 12.3
+    operational_transparency: 11.9
+  previous_composite: 13.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Trackingmore Agentic Access
+  name: TrackingMore Agentic Access
   operation_count: 9
   slug: trackingmore-agentic-access
   summary_line: 9 operations · 7 acting
@@ -197,7 +201,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Trackingmore Finops
+  name: TrackingMore Finops
   primary_unit: ''
   service_category: ''
   slug: trackingmore-finops
@@ -223,7 +227,7 @@ modified: '2026-06-13'
 name: TrackingMore
 nav: Providers
 network: true
-overview: 'TrackingMore publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Air Waybills API, Couriers API, and Trackings API. Tagged areas include Logistics, Shipping, Tracking, Parcel, and Webhook.
+overview: 'TrackingMore publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Air Waybills API, Couriers API, and Trackings API. Tagged areas include Logistics, Shipping, Tracking, Parcel, and Webhook.
 
 
   The TrackingMore catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -231,13 +235,13 @@ overview: 'TrackingMore publishes 3 API contracts indexed on the [APIs.io](https
 
   TrackingMore''s developer surface includes authentication, documentation, getting-started guide, pricing, support, engineering blog, and 12 more developer resources.'
 plans:
-- name: Trackingmore Plans
+- name: TrackingMore Plans
   plan_count: 4
   slug: trackingmore-plans
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Trackingmore Rate Limits
+  name: TrackingMore Rate Limits
   slug: trackingmore-rate-limits
 rules:
 - authorship: generated
@@ -253,7 +257,24 @@ rules:
   slug: trackingmore-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 38.1
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.01
   coverage:
     artifact_dirs: 20
     catalog_earned: 46.3
@@ -263,13 +284,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 59.4
+    contract_quality: 62.1
     developer_ergonomics: 57.1
     discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 38.1
+    operational_transparency: 11.9
+  previous_composite: 37.0
   provenance:
     agentic_access: derived
     contracts:
@@ -282,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -292,11 +313,11 @@ score:
 screenshot: https://apis.io/screenshots/trackingmore/trackingmore-2026-06-20T195521.png
 security:
 - kind: authentication
-  name: Trackingmore Authentication
+  name: TrackingMore Authentication
   slug: trackingmore-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Trackingmore Domain Security
+  name: TrackingMore Domain Security
   slug: trackingmore-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: trackingmore

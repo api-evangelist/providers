@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 43.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 45
+- acting_count: 54
   human_in_the_loop: 0
-  name: Junction Com Agentic Access
-  operation_count: 197
+  name: Junction Agentic Access
+  operation_count: 220
   slug: junction-com-agentic-access
-  summary_line: 197 operations · 45 acting
+  summary_line: 220 operations · 54 acting
 api_count: 9
 apis:
 - description: Programmatically manage all Junction regional and global resources for your organization. Authenticated with a separate x-vital-management-api-key, this API governs organizations, teams (create, updat
@@ -377,11 +381,57 @@ apis:
   baseurl_source: declared
   description: The checkout API from Vital — 6 operation(s) for checkout.
   name: Junction Checkout API
+  phrasing_intents:
+  - id: create_session_checkout_v1_session_post
+    intent: Start a checkout session for a quote
+    question: How do I start a checkout session for a patient's lab order?
+  - id: get_session_checkout_v1_session__checkout_session_id__get
+    intent: Get a checkout session
+    question: What is the current state of a checkout session?
+  - id: confirm_session_checkout_v1_session__checkout_session_id__confirm_post
+    intent: Confirm a checkout session
+    question: How do I confirm a patient's payment and complete a checkout session?
+  - id: create_quote_checkout_v1_quote_post
+    intent: Create a lab order quote
+    question: How do I create a quote for a lab test order?
+  - id: refine_quote_checkout_v1_quote__quote_id__refine_post
+    intent: Refine an existing lab order quote
+    question: Can I change the priority of a quote I already created?
+  - id: get_quote_checkout_v1_quote__quote_id__get
+    intent: Get a lab order quote
+    question: What does a lab order quote contain?
+  phrasing_ops: 6
   slug: junction-com-checkout-api
 - baseURL: https://api.us.junction.com
   baseurl_source: declared
   description: The unmatched API from Vital — 8 operation(s) for unmatched.
   name: Junction Unmatched API
+  phrasing_intents:
+  - id: list_unmatched_result_test_case_catalog_v3_unmatched_result_test_case_get
+    intent: List unmatched result test cases
+    question: What test cases are available for unmatched result testing?
+  - id: create_unmatched_result_test_v3_unmatched_result_test_post
+    intent: Create an unmatched result test
+    question: How do I run a test to find unmatched lab results?
+  - id: get_unmatched_result_test_v3_unmatched_result_test__run_id__get
+    intent: Get an unmatched result test
+    question: What were the results of a specific unmatched result test run?
+  - id: list_unmatched_results_v3_unmatched_result_get
+    intent: List unmatched lab results
+    question: Which lab results don't match any orders?
+  - id: get_unmatched_result_v3_unmatched_result__raw_result_id__get
+    intent: Get one unmatched result
+    question: What does a single unmatched result contain?
+  - id: accept_unmatched_result_v3_unmatched_result__raw_result_id__accept_post
+    intent: Accept an unmatched result
+    question: How do I accept an unmatched lab result?
+  - id: resolve_unmatched_result_v3_unmatched_result__raw_result_id__resolve_post
+    intent: Resolve an unmatched result
+    question: How do I resolve an unmatched result?
+  - id: create_unmatched_result_update_v3_unmatched_result__raw_result_id__update_post
+    intent: Add an update to an unmatched result
+    question: How do I add a note to an unmatched result?
+  phrasing_ops: 9
   slug: junction-com-unmatched-api
 - baseURL: https://api.us.junction.com
   baseurl_source: declared
@@ -1027,13 +1077,13 @@ features:
 - description: Submit existing lab-result PDFs (from other labs, historical patient records) and Vital normalizes them into the same biomarker schema as Junction-fulfilled orders.
   name: Lab report parser
 finops:
-- has_sources: false
-  method: generated
-  name: Junction Com Finops
-  primary_unit: ''
+- has_sources: true
+  method: derived
+  name: Junction Finops
+  primary_unit: subscription
   service_category: ''
   slug: junction-com-finops
-  template: true
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/vital-io.png
 integrations:
 - description: First-class iOS Swift SDK plus Flutter / React Native bindings stream HealthKit categories (sleep, activity, HR, HRV, workouts, ECG, glucose, blood pressure, body) into the Vital normalized schema.
@@ -1103,7 +1153,7 @@ modified: '2026-05-25'
 name: Junction
 nav: Providers
 network: true
-overview: 'Junction publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregate API, Compendium API, Insurance API, and 19 more. Tagged areas include Health Data, Wearables, Lab Testing, Digital Health, and Health Tech.
+overview: 'Junction publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Aggregate API, Compendium API, Insurance API, and 19 more. Tagged areas include Health Data, Wearables, Lab Testing, Digital Health, and Health Tech.
 
 
   The Junction catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -1111,13 +1161,13 @@ overview: 'Junction publishes 22 API contracts indexed on the [APIs.io](https://
 
   Junction''s developer surface includes changelog, authentication, developer portal, documentation, API reference, getting-started guide, developer console, and 88 more developer resources.'
 plans:
-- name: Junction Com Plans Pricing
+- name: Junction Plans Pricing
   plan_count: 2
   slug: junction-com-plans-pricing
-random_paper: 14
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Junction Com Rate Limits
+  name: Junction Rate Limits
   slug: junction-com-rate-limits
 rules:
 - authorship: generated
@@ -1157,29 +1207,46 @@ rules:
   slug: vital-rules
 score:
   band: exemplar
-  composite: 75.2
+  composite: 73.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 70.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.78
   coverage:
-    artifact_dirs: 39
-    catalog_earned: 78.8
+    artifact_dirs: 43
+    catalog_earned: 81.8
     catalog_earned_first_party: 16.0
-    catalog_gap: 36.3
+    catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 1.3
   facets:
-    access_clarity: 81.6
+    access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 75.1
-    developer_ergonomics: 78.6
+    contract_quality: 77.5
+    developer_ergonomics: 82.1
     discoverability: 80.0
-    operational_transparency: 68.4
+    operational_transparency: 61.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 75.8
+  previous_composite: 72.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1199,8 +1266,8 @@ score:
     regime: Health
     regime_id: health
     score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1208,15 +1275,15 @@ score:
 screenshot: https://apis.io/screenshots/junction-com/junction-com-2026-06-20T201103.png
 security:
 - kind: authentication
-  name: Junction Com Authentication
+  name: Junction Authentication
   slug: junction-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Junction Com Domain Security
+  name: Junction Domain Security
   slug: junction-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Junction Com Trust Center
+  name: Junction Trust Center
   slug: junction-com-trust-center
   summary_line: SOC 2, HITRUST CSF, HIPAA, NIST CSF
 slug: junction-com
@@ -1237,7 +1304,7 @@ tags:
 - Health Tech
 - Healthcare
 - HIPAA
-- HealthKit
+- Health Kit
 - Health Connect
 - Electronic Health Records
 - Biomarkers

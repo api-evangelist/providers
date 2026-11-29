@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 1.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The ogen code generator. Invoked as a build-time CLI against a local OpenAPI v3 document — `ogen [options] <spec>` — it writes a Go package containing a typed client, server, router, validators and JS
@@ -181,6 +185,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ogen-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/ogen/terms/ogen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ogen-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/ogen/data-license/ogen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ogen-data-license.yml
 created: '2026-03-25'
 description: 'Ogen is an Apache-2.0 OpenAPI v3 code generator for Go, maintained by the ogen-go organization. It reads an OpenAPI v3 document at build time and emits a statically typed Go client and server: code-generated JSON encoding with no reflection or interface{}, code-generated validators, a static radix router, sum types for oneOf with name, type and value discrimination, Opt/Nil/OptNil wrappers instead of pointers, a typed SecuritySource interface, webhook client and server generation, Server-Sent Events client generation, and OpenTelemetry tracing and metrics. Behaviour is steered by a YAML config file with a published JSON Schema and by a twelve-term registry of x-ogen-* specification extensions. Ogen operates no hosted API of its own — it is distributed as a Go module, a pinned go.mod tool dependency, and a distroless container image.'
 finops:
@@ -204,21 +218,37 @@ network: true
 overview: 'Ogen is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Code Generation, Go, OpenAPI, SDK, and Developer Tools.
 
 
-  Ogen''s developer surface includes documentation, API reference, getting-started guide, support, CLI, sandbox, changelog, and 23 more developer resources.'
+  Ogen''s developer surface includes documentation, API reference, getting-started guide, support, CLI, sandbox, changelog, and 25 more developer resources.'
 plans:
 - name: Ogen Plans Pricing
   plan_count: 3
   slug: ogen-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Ogen Rate Limits
   slug: ogen-rate-limits
 score:
   band: thin
-  composite: 36.2
+  composite: 37.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.25
+      facet: regulatory
+      mean: 18.4
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 5.27
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    base: 32.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.29
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 48.4
     catalog_earned_first_party: 5.0
     catalog_gap: 66.6
@@ -226,16 +256,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 33.3
-    contract_quality: 7.2
+    contract_quality: 8.6
     developer_ergonomics: 66.1
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 36.2
+  previous_composite: 37.3
   provenance:
     conformance: first-party
     skills: derived
@@ -245,8 +275,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

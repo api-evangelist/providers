@@ -20,30 +20,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.2
-  scored_at: '2026-11-06'
+  score: 55.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Heymilo Agentic Access
+  name: HeyMilo Agentic Access
   operation_count: 56
   slug: heymilo-agentic-access
   summary_line: 56 operations · 20 acting
@@ -86,6 +90,7 @@ apis:
   slug: heymilo-email-templates-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from HeyMilo — 1 operation(s) for health.
   name: HeyMilo Health API
   slug: heymilo-health-api
@@ -116,6 +121,7 @@ apis:
   slug: heymilo-questions-api
 - baseURL: https://api.heymilo.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Schema Discovery API from HeyMilo — 2 operation(s) for schema discovery.
   name: HeyMilo Schema Discovery API
   slug: heymilo-schema-discovery-api
@@ -354,6 +360,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/heymilo-openapi-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/heymilo/terms/heymilo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/heymilo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/heymilo/privacy/heymilo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/heymilo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/heymilo/compliance/heymilo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/heymilo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/heymilo/eligibility/heymilo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/heymilo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/heymilo/ai-preferences/heymilo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/heymilo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/heymilo/data-license/heymilo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/heymilo-data-license.yml
 created: '2026-07-17'
 description: HeyMilo AI is an agentic recruiting platform for high-volume hiring teams — staffing agencies, corporate recruiters, BPOs, franchises, and data-annotation operations. It combines candidate sourcing from your ATS, conversational SMS and smart-form pre-screening, resume analysis, and live AI voice and video interviews (with built-in cheat detection), then scores and ranks candidates with analytics, reporting, and fully white-labeled workflows. The HeyMilo Public API (v2.0.0, base https://api.heymilo.ai) exposes programmatic control over interviewers (postings), candidate ingestion, interview data and transcripts, questions, webhooks, templates, voices, phone numbers, domains, and ATS push/resolve — authenticated with an X-API-KEY header and rate limited to 300 requests per minute. A read-only hosted MCP server at https://mcp.heymilo.ai/mcp lets any MCP client query candidates, jobs, and interviews in natural language. HeyMilo raised $6M to scale agentic recruiting and is backed
   by Canaan Partners.
@@ -367,17 +403,17 @@ modified: '2026-07-19'
 name: HeyMilo
 nav: Providers
 network: true
-overview: 'HeyMilo publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including ATS API, Candidates API, Design Template Groups API, and 15 more. Tagged areas include Company, Recruiting, Hiring, Human Resources, and Artificial Intelligence.
+overview: 'HeyMilo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including ATS API, Candidates API, Design Template Groups API, and 15 more. Tagged areas include Company, Recruiting, Hiring, Human Resources, and Artificial Intelligence.
 
 
   The HeyMilo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  HeyMilo''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, support, authentication, and 27 more developer resources.'
-random_paper: 15
+  HeyMilo''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, support, authentication, and 33 more developer resources.'
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Heymilo Rate Limits
+  name: HeyMilo Rate Limits
   slug: heymilo-rate-limits
 rules:
 - authorship: generated
@@ -393,24 +429,41 @@ rules:
     warn: 14
   slug: heymilo-rules
 score:
-  band: developing
-  composite: 54.1
+  band: strong
+  composite: 56.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 18.8
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.29
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 56.4
     contract_governance: 31.8
-    contract_quality: 63.2
+    contract_quality: 65.4
     developer_ergonomics: 60.1
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 52.7
+    operational_transparency: 42.9
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -426,9 +479,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -436,15 +489,15 @@ score:
 screenshot: https://apis.io/screenshots/heymilo/heymilo-2026-07-25T221122.png
 security:
 - kind: authentication
-  name: Heymilo Authentication
+  name: HeyMilo Authentication
   slug: heymilo-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Heymilo Domain Security
+  name: HeyMilo Domain Security
   slug: heymilo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Heymilo Trust Center
+  name: HeyMilo Trust Center
   slug: heymilo-trust-center
   summary_line: trust center published
 skill_count: 3

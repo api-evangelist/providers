@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.2
-  scored_at: '2026-11-06'
+  score: 60.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 1
-  name: Workfront Agentic Access
+  name: Adobe Workfront Agentic Access
   operation_count: 59
   slug: workfront-agentic-access
   summary_line: 59 operations · 34 acting · 1 human-in-the-loop
@@ -429,12 +433,17 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/workfront-event-subscriptions-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/workfront/deprecation/workfront-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/workfront-deprecation-policy.yml
 created: '2026-08-12'
 description: 'Adobe Workfront is Adobe''s enterprise work-management platform for marketing and creative operations — project and portfolio planning, request intake, task and resource management, proofing and approvals, timesheets, financial tracking and reporting — sold in Select, Prime and Ultimate packages. Its developer surface is unusually wide for a work-management vendor: a versioned REST core API at /attask/api (v22.0, 174 objects exposed through an anonymous object-metadata endpoint), the separately versioned Workfront Planning API published as first-party OpenAPI 3.0.1 and 3.1.0 documents on developer.adobe.com, an Event Subscription API that pushes object change events to customer webhook endpoints, a Document Webhooks API third-party document providers implement, and — since June 2026 — a hosted Model Context Protocol server at mcp.workfront.adobe.com exposing 87 documented tools behind OAuth 2.1, plus first-party agent Skills published in the adobe/skills repository.'
 finops:
 - has_sources: true
   method: derived
-  name: Workfront Finops
+  name: Adobe Workfront Finops
   primary_unit: ''
   service_category: ''
   slug: workfront-finops
@@ -449,21 +458,21 @@ modified: '2026-08-12'
 name: Adobe Workfront
 nav: Providers
 network: true
-overview: 'Adobe Workfront publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Fields API, Permissions API, Record Types API, and 6 more. Tagged areas include Company, Work Management, Project Management, Marketing Operations, and Creative Operations.
+overview: 'Adobe Workfront publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Fields API, Permissions API, Record Types API, and 6 more. Tagged areas include Company, Work Management, Project Management, Marketing Operations, and Creative Operations.
 
 
   The Adobe Workfront catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Adobe Workfront''s developer surface includes documentation, API reference, getting-started guide, support, pricing, changelog, CLI, and 33 more developer resources.'
+  Adobe Workfront''s developer surface includes documentation, API reference, getting-started guide, support, pricing, changelog, CLI, and 34 more developer resources.'
 plans:
-- name: Workfront Plans Pricing
+- name: Adobe Workfront Plans Pricing
   plan_count: 3
   slug: workfront-plans-pricing
-random_paper: 20
+random_paper: 16
 rate_limits:
 - limit_count: 9
-  name: Workfront Rate Limits
+  name: Adobe Workfront Rate Limits
   slug: workfront-rate-limits
 rules:
 - authorship: generated
@@ -479,15 +488,32 @@ rules:
     warn: 12
   slug: workfront-rules
 scopes:
-- name: Workfront Scopes
+- name: Adobe Workfront Scopes
   scope_count: 18
   slug: workfront-scopes
   summary_line: 18 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 72.0
+  composite: 70.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 64.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.68
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
@@ -495,13 +521,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 56.4
+    contract_quality: 58.5
     developer_ergonomics: 83.3
-    discoverability: 75.0
-    operational_transparency: 78.9
-  previous_composite: 72.0
+    discoverability: 85.0
+    operational_transparency: 78.6
+  previous_composite: 70.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -518,8 +544,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -527,19 +553,19 @@ score:
 screenshot: https://apis.io/screenshots/workfront/workfront-2026-08-17T075411.png
 security:
 - kind: authentication
-  name: Workfront Authentication
+  name: Adobe Workfront Authentication
   slug: workfront-authentication
   summary_line: http/apiKey/oauth2 · 8 schemes
 - kind: domain-security
-  name: Workfront Domain Security
+  name: Adobe Workfront Domain Security
   slug: workfront-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Workfront Vulnerability Disclosure
+  name: Adobe Workfront Vulnerability Disclosure
   slug: workfront-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Workfront Trust Center
+  name: Adobe Workfront Trust Center
   slug: workfront-trust-center
   summary_line: SOC 2 Type 2 (Security, Availability & Confidentiality), SOC 3 (Security, Availability & Confidentiality), ISO 9001:2015, ISO 27001:2022, ISO 27017:2015, ISO 27018:2019, ISO 22301:2019, HIPAA ready, IRAP Assessed (Australia), GLBA ready, FERPA ready
 skill_count: 7

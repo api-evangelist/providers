@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 167
-  human_in_the_loop: 4
+- acting_count: 164
+  human_in_the_loop: 3
   name: Letta Agentic Access
   operation_count: 305
   slug: letta-agentic-access
-  summary_line: 305 operations · 167 acting · 4 human-in-the-loop
+  summary_line: 305 operations · 164 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - description: Letta's memory-first coding agent — a CLI plus a desktop app (and an action for GitHub repos). "The memory-first coding agent that remembers and learns." Builds on the Letta Code SDK and the broader L
@@ -117,6 +121,7 @@ apis:
   slug: letta-groups-api
 - baseURL: https://api.letta.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Service health/readiness endpoint.
   name: Letta Health API
   slug: letta-health-api
@@ -255,7 +260,7 @@ apis:
   description: Chat operations.
   name: Letta Chat Completions API
   slug: letta-chat-completions-api
-artifact_total: 495
+artifact_total: 504
 asyncapis:
 - description: AsyncAPI 2.6 description of Letta's **agent message streaming** surface. Letta does not publish a WebSocket API. The only asynchronous / event-style transport documented in Letta's OpenAPI spec (https
   name: Letta Agent Message Streaming (HTTP + SSE)
@@ -518,6 +523,16 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/letta-ai
+- group: commercial
+  href: https://artifacts.apis.io/letta/terms/letta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/letta-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/letta/data-license/letta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/letta-data-license.yml
 created: '2026-05-08'
 description: Letta (formerly MemGPT) is a stateful AI agents platform built around long-term memory, tool execution, and multi-agent coordination. The Letta REST API exposes 239 endpoints across 36 public resource categories — agents, memory blocks, archival memory, sources (RAG), custom tools (sandboxed/client-side/MCP), MCP servers, multi-agent groups, identities, runs, scheduled messages, and a streaming voice-mode endpoint. Open-source server (Apache-2.0, 22.9k+ stars) is available on GitHub; Letta Cloud is the managed offering; the Agent Development Environment (ADE) provides a web UI for inspecting context windows, memory blocks, and run history. Python and TypeScript SDKs ship alongside the REST API, and the open `.af` agent file format lets agents migrate between deployments.
 examples:
@@ -648,6 +663,9 @@ json_schemas:
 - name: AnthropicThinking
   property_count: 2
   slug: letta-anthropicthinking
+- name: ApprovalResponseMessage
+  property_count: 14
+  slug: letta-approval-response-message
 - name: ApprovalCreate
   property_count: 7
   slug: letta-approvalcreate
@@ -738,6 +756,12 @@ json_schemas:
 - name: CancelAgentRunRequest
   property_count: 1
   slug: letta-cancelagentrunrequest
+- name: ChatCompletionRequest
+  property_count: 11
+  slug: letta-chat-completion-request
+- name: ChatCompletion
+  property_count: 8
+  slug: letta-chat-completion
 - name: ChatCompletion
   property_count: 8
   slug: letta-chatcompletion
@@ -852,6 +876,9 @@ json_schemas:
 - name: ContinueToolRule
   property_count: 3
   slug: letta-continuetoolrule
+- name: ConversationMessageRequest
+  property_count: 21
+  slug: letta-conversation-message-request
 - name: Conversation
   property_count: 12
   slug: letta-conversation
@@ -861,6 +888,9 @@ json_schemas:
 - name: CoreMemoryBlockSchema
   property_count: 9
   slug: letta-corememoryblockschema
+- name: CreateConversation
+  property_count: 4
+  slug: letta-create-conversation
 - name: CreateAgentRequest
   property_count: 48
   slug: letta-createagentrequest
@@ -921,6 +951,9 @@ json_schemas:
 - name: EmbeddingConfig
   property_count: 10
   slug: letta-embedding-config
+- name: EmbeddingModel
+  property_count: 15
+  slug: letta-embedding-model
 - name: EmbeddingConfig
   property_count: 10
   slug: letta-embeddingconfig
@@ -1347,6 +1380,9 @@ json_schemas:
 - name: Provider
   property_count: 13
   slug: letta-provider
+- name: ProviderTrace
+  property_count: 17
+  slug: letta-provider-trace
 - name: ProviderCategory
   property_count: 0
   slug: letta-providercategory
@@ -1533,6 +1569,9 @@ json_schemas:
 - name: TogetherModelSettings
   property_count: 5
   slug: letta-togethermodelsettings
+- name: ToolReturnMessage
+  property_count: 16
+  slug: letta-tool-return-message
 - name: Tool
   property_count: 18
   slug: letta-tool
@@ -1593,6 +1632,9 @@ json_schemas:
 - name: TurnTokenData
   property_count: 5
   slug: letta-turntokendata
+- name: UpdateConversation
+  property_count: 4
+  slug: letta-update-conversation
 - name: UpdateAgent
   property_count: 37
   slug: letta-updateagent
@@ -1721,13 +1763,13 @@ modified: '2026-08-08'
 name: Letta
 nav: Providers
 network: true
-overview: 'Letta publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agents API, Archives API, and 38 more. Tagged areas include Artificial Intelligence, Agents, Stateful Agents, Memory, and MemGPT.
+overview: 'Letta publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Admin API, Agents API, Archives API, and 38 more. Tagged areas include Artificial Intelligence, Agents, Stateful Agents, Memory, and MemGPT.
 
 
   The Letta catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Letta''s developer surface includes authentication, engineering blog, documentation, GitHub presence, pricing, and 19 more developer resources.'
+  Letta''s developer surface includes authentication, engineering blog, documentation, GitHub presence, pricing, and 21 more developer resources.'
 plans:
 - name: Letta Plans Pricing
   plan_count: 5
@@ -1735,7 +1777,7 @@ plans:
 - name: Letta Price Estimates
   plan_count: 0
   slug: letta-price-estimates
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Letta Rate Limits
@@ -1766,9 +1808,26 @@ rules:
   slug: letta-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 53.0
+  composite: 51.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 49.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.73
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
@@ -1776,13 +1835,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 27.3
-    contract_quality: 74.1
+    contract_quality: 76.5
     developer_ergonomics: 31.0
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 53.0
+    operational_transparency: 19.0
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
     contracts:
@@ -1795,9 +1854,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

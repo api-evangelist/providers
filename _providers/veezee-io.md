@@ -24,30 +24,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.0
-  scored_at: '2026-11-06'
+  score: 56.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Veezee Io Agentic Access
+  name: veezee-io Agentic Access
   operation_count: 23
   slug: veezee-io-agentic-access
   summary_line: 23 operations · 6 acting
@@ -103,7 +107,7 @@ apis:
   description: The Linked In API from veezee-io — 5 operation(s) for linked in.
   name: veezee-io Linked In API
   slug: veezee-io-linked-in-api
-artifact_total: 27
+artifact_total: 29
 common:
 - group: agent
   href: https://artifacts.apis.io/veezee-io/agentic-access/veezee-io-agentic-access.yml
@@ -297,6 +301,21 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://veezee.io/docs
+- group: commercial
+  href: https://artifacts.apis.io/veezee-io/terms/veezee-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/veezee-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/veezee-io/privacy/veezee-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/veezee-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/veezee-io/eligibility/veezee-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/veezee-io-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -310,6 +329,14 @@ coverage:
   state: gated
 created: '2026-10-29'
 description: 'LinkedIn, Reddit, and X (formerly Twitter) data for AI agents: people search, profile enrichment, discussion search, and recency sweeps over MCP or REST. No signup: your agent mints its own free key in one call.'
+finops:
+- has_sources: true
+  method: derived
+  name: veezee-io Finops
+  primary_unit: ''
+  service_category: ''
+  slug: veezee-io-finops
+  template: true
 image: https://veezee.io/og.png
 json_schemas:
 - name: person_envelope
@@ -324,6 +351,9 @@ json_schemas:
 - name: reddit_user_envelope
   property_count: 9
   slug: veezee-io-reddit-user-envelope
+- name: usage_envelope
+  property_count: 9
+  slug: veezee-io-usage-envelope
 - name: x_search_envelope
   property_count: 9
   slug: veezee-io-x-search-envelope
@@ -344,21 +374,21 @@ modified: '2026-10-29'
 name: veezee-io
 nav: Providers
 network: true
-overview: 'veezee-io publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checkout API, Claim API, Keys API, and 7 more. Tagged areas include Artificial Intelligence, Data, Data Enrichment, Social Media, and Search.
+overview: 'veezee-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Checkout API, Claim API, Keys API, and 7 more. Tagged areas include Artificial Intelligence, Data, Data Enrichment, Social Media, and Search.
 
 
   The veezee-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  veezee-io''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 34 more developer resources.'
+  veezee-io''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 37 more developer resources.'
 plans:
-- name: Veezee Io Plans Pricing
+- name: veezee-io Plans Pricing
   plan_count: 4
   slug: veezee-io-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Veezee Io Rate Limits
+  name: veezee-io Rate Limits
   slug: veezee-io-rate-limits
 rules:
 - authorship: generated
@@ -374,35 +404,52 @@ rules:
     warn: 1
   slug: veezee-io-rules
 scopes:
-- name: Veezee Io Scopes
+- name: veezee-io Scopes
   scope_count: 0
   slug: veezee-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 54.9
+  composite: 66.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.2
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 64.9
-    developer_ergonomics: 47.0
-    discoverability: 75.0
-    operational_transparency: 50.0
+    contract_quality: 72.3
+    developer_ergonomics: 60.1
+    discoverability: 85.0
+    operational_transparency: 61.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 66.0
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -418,25 +465,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/veezee-io/veezee-io-2026-11-03T145636.png
 security:
 - kind: authentication
-  name: Veezee Io Authentication
+  name: veezee-io Authentication
   slug: veezee-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Veezee Io Domain Security
+  name: veezee-io Domain Security
   slug: veezee-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Veezee Io Vulnerability Disclosure
+  name: veezee-io Vulnerability Disclosure
   slug: veezee-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

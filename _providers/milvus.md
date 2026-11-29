@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -58,31 +62,121 @@ apis:
   baseurl_source: declared
   description: The Collections API from Milvus — 11 operation(s) for collections.
   name: Milvus Collections API
+  phrasing_intents:
+  - id: createCollection
+    intent: Create a vector collection
+    question: How do I create a collection to store my vectors?
+  - id: describeCollection
+    intent: Describe a collection
+    question: What are the properties of a collection?
+  - id: listCollections
+    intent: List collections
+    question: Which collections exist in my database?
+  - id: dropCollection
+    intent: Drop a collection
+    question: How do I delete a collection?
+  - id: loadCollection
+    intent: Load a collection into memory
+    question: How do I load a collection so I can query it?
+  - id: releaseCollection
+    intent: Release a collection from memory
+    question: How do I free memory used by a collection?
+  - id: renameCollection
+    intent: Rename a collection
+    question: How do I rename a collection?
+  - id: flushCollection
+    intent: Flush a collection's data to storage
+    question: How do I force a collection's data to storage?
+  phrasing_ops: 11
   slug: milvus-collections-api
 - baseURL: http://{milvus_host}:19530/v2/vectordb
   baseurl_source: declared
   description: The Entities API from Milvus — 7 operation(s) for entities.
   name: Milvus Entities API
+  phrasing_intents:
+  - id: insertEntities
+    intent: Insert vectors into a collection
+    question: How do I add new vectors to a Milvus collection?
+  - id: upsertEntities
+    intent: Upsert vectors into a collection
+    question: How do I insert vectors that might already exist in a collection?
+  - id: deleteEntities
+    intent: Delete vectors by filter
+    question: How do I remove vectors from a collection that match a filter?
+  - id: getEntities
+    intent: Get vectors by ID
+    question: How do I fetch a single vector by its ID?
+  - id: queryEntities
+    intent: Query vectors with a scalar filter
+    question: How do I find vectors whose scalar fields match a condition?
+  - id: searchEntities
+    intent: Vector similarity search
+    question: How do I find vectors most similar to a query vector?
+  - id: hybridSearchEntities
+    intent: Hybrid search over multiple vectors
+    question: How do I combine keyword and vector search over several vectors?
+  phrasing_ops: 7
   slug: milvus-entities-api
 - baseURL: http://{milvus_host}:19530/v2/vectordb
   baseurl_source: declared
   description: The Indexes API from Milvus — 4 operation(s) for indexes.
   name: Milvus Indexes API
+  phrasing_intents:
+  - id: createIndex
+    intent: Create an index on a field
+    question: How do I create an index on a field to speed up searches?
+  - id: dropIndex
+    intent: Drop an index
+    question: How do I drop an index from a collection?
+  - id: listIndexes
+    intent: List indexes on a collection
+    question: Which indexes exist on a collection?
+  - id: describeIndex
+    intent: Describe an index
+    question: What type and parameters does an index have?
+  phrasing_ops: 4
   slug: milvus-indexes-api
 - baseURL: http://{milvus_host}:19530/v2/vectordb
   baseurl_source: declared
   description: The Partitions API from Milvus — 3 operation(s) for partitions.
   name: Milvus Partitions API
+  phrasing_intents:
+  - id: createPartition
+    intent: Create a partition in a collection
+    question: How do I create a new partition to hold some of a collection's data?
+  - id: dropPartition
+    intent: Drop a partition from a collection
+    question: How do I drop a partition I no longer need?
+  - id: listPartitions
+    intent: List partitions in a collection
+    question: Which partitions exist in a collection?
+  phrasing_ops: 3
   slug: milvus-partitions-api
 - baseURL: http://{milvus_host}:19530/v2/vectordb
   baseurl_source: declared
   description: The Roles API from Milvus — 2 operation(s) for roles.
   name: Milvus Roles API
+  phrasing_intents:
+  - id: createRole
+    intent: Create a database role
+    question: How do I create a new role for a user in Milvus?
+  - id: listRoles
+    intent: List database roles
+    question: Which roles exist in my Milvus database?
+  phrasing_ops: 2
   slug: milvus-roles-api
 - baseURL: http://{milvus_host}:19530/v2/vectordb
   baseurl_source: declared
   description: The Users API from Milvus — 2 operation(s) for users.
   name: Milvus Users API
+  phrasing_intents:
+  - id: createUser
+    intent: Create a database user
+    question: How do I create a new user for my Milvus database?
+  - id: listUsers
+    intent: List database users
+    question: Who are the users defined in my Milvus database?
+  phrasing_ops: 2
   slug: milvus-users-api
 artifact_total: 22
 collections:
@@ -195,6 +289,16 @@ common:
   title: ''
   type: Blog
   url: https://milvus.io/blog
+- group: commercial
+  href: https://artifacts.apis.io/milvus/terms/milvus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/milvus-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/milvus/data-license/milvus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/milvus-data-license.yml
 created: '2026-05-08'
 description: Milvus is an Apache 2.0 open-source vector database. It exposes a versioned REST API alongside gRPC and language SDKs (Python, Go, Java, Node.js). Maintained by Zilliz; LF AI & Data Foundation graduated project.
 finops:
@@ -211,18 +315,18 @@ modified: '2026-05-08'
 name: Milvus
 nav: Providers
 network: true
-overview: 'Milvus publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collections API, Entities API, Indexes API, and 5 more. Tagged areas include Vector Search, Artificial Intelligence, Embeddings, Open Source, and Cloud-Native.
+overview: 'Milvus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Collections API, Entities API, Indexes API, and 5 more. Tagged areas include Vector Search, Artificial Intelligence, Embeddings, Open Source, and Cloud-Native.
 
 
   The Milvus catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Milvus'' developer surface includes authentication, developer portal, engineering blog, and 17 more developer resources.'
+  Milvus'' developer surface includes authentication, developer portal, engineering blog, and 19 more developer resources.'
 plans:
 - name: Milvus Plans Pricing
   plan_count: 1
   slug: milvus-plans-pricing
-random_paper: 0
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Milvus Rate Limits
@@ -242,9 +346,31 @@ rules:
   slug: milvus-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: base
+      contribution: 2.96
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 35.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.24
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 24
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -252,16 +378,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 40.4
+    contract_quality: 46.0
     developer_ergonomics: 48.8
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 40.1
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     contracts:
@@ -274,9 +400,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - baseURL: https://{tenant}.hypr.com
@@ -188,6 +192,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.hypr.com/trust-center/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/hypr/terms/hypr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hypr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hypr/privacy/hypr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hypr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hypr/compliance/hypr-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hypr-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hypr/eligibility/hypr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hypr-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hypr/data-license/hypr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hypr-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -204,7 +233,7 @@ description: HYPR is a passwordless identity assurance company. Its Passwordless
 finops:
 - has_sources: true
   method: derived
-  name: Hypr Finops
+  name: HYPR Finops
   primary_unit: user
   service_category: ''
   slug: hypr-finops
@@ -221,15 +250,15 @@ overview: 'HYPR is listed with 6 APIs on the [APIs.io](https://apis.io/) network
   The HYPR catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HYPR''s developer surface includes API reference, engineering blog, documentation, getting-started guide, pricing, support, and 20 more developer resources.'
+  HYPR''s developer surface includes API reference, engineering blog, documentation, getting-started guide, pricing, support, and 25 more developer resources.'
 plans:
-- name: Hypr Plans Pricing
+- name: HYPR Plans Pricing
   plan_count: 7
   slug: hypr-plans-pricing
-- name: Hypr Price Estimates
+- name: HYPR Price Estimates
   plan_count: 0
   slug: hypr-price-estimates
-random_paper: 19
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -244,24 +273,41 @@ rules:
     warn: 2
   slug: hypr-rules
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 44.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.54
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 12.3
-    developer_ergonomics: 32.1
-    discoverability: 72.3
-    operational_transparency: 18.4
-  previous_composite: 47.7
+    contract_quality: 14.9
+    developer_ergonomics: 57.1
+    discoverability: 83.9
+    operational_transparency: 23.8
+  previous_composite: 49.5
   provenance:
     conformance: derived
     contracts:
@@ -275,25 +321,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/hypr/hypr-2026-11-03T133552.png
 security:
 - kind: domain-security
-  name: Hypr Domain Security
+  name: HYPR Domain Security
   slug: hypr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Hypr Vulnerability Disclosure
+  name: HYPR Vulnerability Disclosure
   slug: hypr-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Hypr Trust Center
+  name: HYPR Trust Center
   slug: hypr-trust-center
   summary_line: trust center published
 slug: hypr

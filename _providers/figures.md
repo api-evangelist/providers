@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -79,6 +83,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/figures-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/figures/terms/figures-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/figures-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/figures/privacy/figures-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/figures-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/figures/compliance/figures-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/figures-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/figures/eligibility/figures-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/figures-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/figures/ai-preferences/figures-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/figures-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/figures/data-license/figures-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/figures-data-license.yml
 created: '2026-07-17'
 description: Figures is a European compensation management and pay transparency platform that helps HR teams and managers make strategic salary decisions using real-time market data. It combines salary benchmarking across 3.5M+ datapoints, dynamic salary bands, collaborative compensation review workflows, and pay equity analysis, with modules built for the EU Pay Transparency Directive. Figures connects to 30+ HRIS and performance-review systems to enrich internal pay data, and is used by organizations including KPMG, EY, Qonto, and TotalEnergies. It is backed by Point Nine and Seedcamp. This profile was added to the API Evangelist network as a portfolio lead and enriched by the pipeline; Figures does not publish a public developer API.
 image: https://cdn.prod.website-files.com/67d3ea89af67f1aadd178eb2/67d3f689b192456f235a756f_figures_logo.svg
@@ -90,13 +124,24 @@ network: true
 overview: 'Figures is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Compensation, Pay Transparency, Salary Benchmarking, and Pay Equity.
 
 
-  Figures'' developer surface includes engineering blog and 8 more developer resources.'
-random_paper: 13
+  Figures'' developer surface includes engineering blog and 14 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 14.7
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.92
+      facet: regulatory
+      mean: 18.8
+      score: 12.7
+      weight: 0.15
+    base: 17.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.03
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -104,21 +149,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 14.7
+  previous_composite: 17.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

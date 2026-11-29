@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Clearvin Agentic Access
+  name: ClearVIN Agentic Access
   operation_count: 2
   slug: clearvin-agentic-access
   summary_line: 2 operations · 1 acting
@@ -120,7 +124,7 @@ description: ClearVIN is a vehicle-history and VIN data provider and an approved
 finops:
 - has_sources: true
   method: generated
-  name: Clearvin Finops
+  name: ClearVIN Finops
   primary_unit: ''
   service_category: Data and Analytics
   slug: clearvin-finops
@@ -131,7 +135,7 @@ modified: '2026-06-21'
 name: ClearVIN
 nav: Providers
 network: true
-overview: 'ClearVIN publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Authentication API and Report API. Tagged areas include VIN, Vehicle History, Automotive, NMVTIS, and Vehicle Data.
+overview: 'ClearVIN publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Authentication API and Report API. Tagged areas include VIN, Vehicle History, Automotive, NMVTIS, and Vehicle Data.
 
 
   The ClearVIN catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -139,13 +143,13 @@ overview: 'ClearVIN publishes 2 API contracts indexed on the [APIs.io](https://a
 
   ClearVIN''s developer surface includes authentication, documentation, and 7 more developer resources.'
 plans:
-- name: Clearvin Plans Pricing
+- name: ClearVIN Plans Pricing
   plan_count: 5
   slug: clearvin-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 4
-  name: Clearvin Rate Limits
+  name: ClearVIN Rate Limits
   slug: clearvin-rate-limits
 rules:
 - authorship: generated
@@ -162,7 +166,24 @@ rules:
   slug: clearvin-rules
 score:
   band: thin
-  composite: 26.2
+  composite: 26.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.66
   coverage:
     artifact_dirs: 13
     catalog_earned: 47.5
@@ -172,13 +193,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 48.1
+    contract_quality: 52.3
     developer_ergonomics: 22.6
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 26.2
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 26.7
   provenance:
     agentic_access: derived
     contracts:
@@ -191,9 +212,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -201,11 +222,11 @@ score:
 screenshot: https://apis.io/screenshots/clearvin/clearvin-2026-07-25T205553.png
 security:
 - kind: authentication
-  name: Clearvin Authentication
+  name: ClearVIN Authentication
   slug: clearvin-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Clearvin Domain Security
+  name: ClearVIN Domain Security
   slug: clearvin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: clearvin

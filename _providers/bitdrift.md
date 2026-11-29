@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The bitdrift Capture public API — schema-first protobuf service definitions exposed over gRPC, Connect, and gRPC-over-JSON at api-public.bitdrift.io. Services under the bitdrift.public.unary.* package
@@ -181,12 +185,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/bitdrift-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitdrift/terms/bitdrift-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bitdrift-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bitdrift/privacy/bitdrift-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitdrift-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bitdrift/compliance/bitdrift-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bitdrift-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bitdrift/eligibility/bitdrift-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bitdrift-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitdrift/data-license/bitdrift-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bitdrift-data-license.yml
 created: '2026-07-17'
 description: bitdrift builds Capture, a cost-effective dynamic mobile observability platform for iOS, Android, and React Native. A lightweight on-device SDK stores high-volume telemetry locally and uploads only what is needed under real-time control from the bitdrift control plane, avoiding lengthy mobile release cycles to change what is collected. The platform surfaces Instant Insights dashboards, Workflows for custom metrics, funnels and session-capture rules, a Session Timeline for debugging, Issues & Crashes tracking, and Alerts. It is operated through a web portal and the `bd` CLI, and exposes a public, schema-first protobuf API over gRPC, Connect, and gRPC-over-JSON at api-public.bitdrift.io. bitdrift is a developer-tools company backed by Amplify Partners.
 finops:
 - has_sources: true
   method: derived
-  name: Bitdrift Finops
+  name: bitdrift Finops
   primary_unit: monthly active applications
   service_category: ''
   slug: bitdrift-finops
@@ -203,17 +232,28 @@ overview: 'bitdrift is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The bitdrift catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  bitdrift''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, engineering blog, pricing, and 22 more developer resources.'
+  bitdrift''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
-- name: Bitdrift Plans Pricing
+- name: bitdrift Plans Pricing
   plan_count: 2
   slug: bitdrift-plans-pricing
-random_paper: 16
+random_paper: 24
 score:
   band: strong
-  composite: 58.6
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 57.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.41
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -221,13 +261,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 78.6
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 58.6
+    operational_transparency: 42.9
+  previous_composite: 58.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -237,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -248,11 +288,11 @@ score:
 screenshot: https://apis.io/screenshots/bitdrift/bitdrift-2026-07-25T203143.png
 security:
 - kind: authentication
-  name: Bitdrift Authentication
+  name: bitdrift Authentication
   slug: bitdrift-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Bitdrift Domain Security
+  name: bitdrift Domain Security
   slug: bitdrift-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

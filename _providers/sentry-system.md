@@ -26,15 +26,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -42,14 +45,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.2
-  scored_at: '2026-11-06'
+  score: 54.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 90
   human_in_the_loop: 0
-  name: Sentry System Agentic Access
+  name: Sentry Agentic Access
   operation_count: 200
   slug: sentry-system-agentic-access
   summary_line: 200 operations · 90 acting
@@ -1538,12 +1542,37 @@ common:
   title: ''
   type: Documentation
   url: https://docs.sentry.io/api/
+- group: commercial
+  href: https://artifacts.apis.io/sentry-system/terms/sentry-system-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sentry-system-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sentry-system/privacy/sentry-system-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sentry-system-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sentry-system/compliance/sentry-system-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sentry-system-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sentry-system/eligibility/sentry-system-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sentry-system-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sentry-system/data-license/sentry-system-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sentry-system-data-license.yml
 created: '2024-01-15'
 description: Sentry is an open-source error tracking and performance monitoring platform that helps developers identify, triage, and resolve issues in their applications in real-time. Its Web API at https://sentry.io/api/0 covers issues and events, releases and deploys, alerting, dashboards and Discover queries, session replays, cron and uptime monitors, mobile build size analysis, SCIM 2.0 provisioning, and the Seer AI agent that root-causes an issue and can open a pull request. Sentry also runs a first-party remote MCP server at https://mcp.sentry.dev/mcp and ships official SDKs for 20+ platforms.
 finops:
 - has_sources: true
   method: derived
-  name: Sentry System Finops
+  name: Sentry Finops
   primary_unit: subscription
   service_category: ''
   slug: sentry-system-finops
@@ -1713,7 +1742,7 @@ json_schemas:
   property_count: 9
   slug: sentry-team
 json_structures:
-- name: Sentry System Structure
+- name: Sentry Structure
   property_count: 0
   slug: sentry-system-structure
 jsonld:
@@ -1730,24 +1759,24 @@ modified: '2026-09-18'
 name: Sentry
 nav: Providers
 network: true
-overview: 'Sentry publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Check-Ins API, Client Keys API, and 42 more. Tagged areas include APM, Application Monitoring, Bug Tracking, Developer Tools, and Error Tracking.
+overview: 'Sentry publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Alerts API, Check-Ins API, Client Keys API, and 42 more. Tagged areas include APM, Application Monitoring, Bug Tracking, Developer Tools, and Error Tracking.
 
 
   The Sentry catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Sentry''s developer surface includes authentication, CLI, changelog, sandbox, developer portal, documentation, getting-started guide, and 68 more developer resources.'
+  Sentry''s developer surface includes authentication, CLI, changelog, sandbox, developer portal, documentation, getting-started guide, and 73 more developer resources.'
 plans:
-- name: Sentry System Plans Pricing
+- name: Sentry Plans Pricing
   plan_count: 4
   slug: sentry-system-plans-pricing
-- name: Sentry System Price Estimates
+- name: Sentry Price Estimates
   plan_count: 0
   slug: sentry-system-price-estimates
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Sentry System Rate Limits
+  name: Sentry Rate Limits
   slug: sentry-system-rate-limits
 rules:
 - authorship: generated
@@ -1762,15 +1791,32 @@ rules:
     warn: 3
   slug: sentry-system-jsonschema-spectral-rules
 scopes:
-- name: Sentry System Scopes
+- name: Sentry Scopes
   scope_count: 26
   slug: sentry-system-scopes
   summary_line: 26 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 80.6
+  composite: 80.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 74.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 80.46
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 49
     catalog_earned: 75.3
     catalog_earned_first_party: 12.0
     catalog_gap: 39.8
@@ -1778,18 +1824,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 97.9
     contract_governance: 28.0
-    contract_quality: 70.2
-    developer_ergonomics: 92.3
-    discoverability: 96.7
-    operational_transparency: 52.6
+    contract_quality: 72.1
+    developer_ergonomics: 89.9
+    discoverability: 90.0
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 80.6
+  previous_composite: 80.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1806,8 +1852,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1815,19 +1861,19 @@ score:
 screenshot: https://apis.io/screenshots/sentry-system/sentry-system-2026-06-20T193714.png
 security:
 - kind: authentication
-  name: Sentry System Authentication
+  name: Sentry Authentication
   slug: sentry-system-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Sentry System Domain Security
+  name: Sentry Domain Security
   slug: sentry-system-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sentry System Vulnerability Disclosure
+  name: Sentry Vulnerability Disclosure
   slug: sentry-system-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Sentry System Trust Center
+  name: Sentry Trust Center
   slug: sentry-system-trust-center
   summary_line: SOC 2 Type I, SOC 2 Type II, ISO 27001, HIPAA
 skill_count: 6

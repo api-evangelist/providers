@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -75,10 +79,21 @@ name: Cambridge Blockchain
 nav: Providers
 network: true
 overview: Cambridge Blockchain is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Society, Blockchain, Education, Research, and Community.
-random_paper: 9
+random_paper: 23
 score:
   band: minimal
-  composite: 2.6
+  composite: 1.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.76
+      facet: regulatory
+      mean: 18.4
+      score: 0.0
+      weight: 0.15
+    base: 4.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 1.7
   coverage:
     artifact_dirs: 7
     catalog_earned: 25.0
@@ -100,7 +115,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 2.6
+  previous_composite: 1.7
   provenance:
     mcp: unknown
   regulatory:
@@ -108,9 +123,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -119,7 +134,7 @@ score:
 screenshot: https://apis.io/screenshots/cambridgeblockchain-org/cambridgeblockchain-org-2026-11-03T123051.png
 security:
 - kind: domain-security
-  name: Cambridgeblockchain Org Domain Security
+  name: Cambridge Blockchain Domain Security
   slug: cambridgeblockchain-org-domain-security
   summary_line: TLSv1.3
 slug: cambridgeblockchain-org

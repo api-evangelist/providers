@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Universal Commerce Protocol shopping service on Andium's merchandise storefront, exposed as a Model Context Protocol endpoint over JSON-RPC 2.0. Thirteen tools cover catalog search and lookup, pro
@@ -156,6 +160,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/andium_stock/
+- group: commercial
+  href: https://artifacts.apis.io/andium/terms/andium-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/andium-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/andium/privacy/andium-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/andium-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/andium/eligibility/andium-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/andium-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/andium/ai-preferences/andium-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/andium-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/andium/data-license/andium-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/andium-data-license.yml
 created: '2026-08-06'
 description: Andium is a New York City based industrial IoT company that combines its own hardware and AI software into an end-to-end remote field monitoring platform for the energy sector. Its InSite smart camera and edge software watch remote oil and gas wellsites for methane leaks, flare and pilot-light outages, tank levels, liquid spills, fire and asset movement, and push real-time alerts to operators instead of sending crews to look. The company reports cutting site greenhouse-gas emissions by up to 65%, field operating costs by up to 45% and windshield time by 80%, and raised a $21.7M Series B led by Aramco Ventures. Andium publishes no public developer program, documentation or specification for that monitoring platform; the only callable, machine-readable API surface on any andium.com host is the Universal Commerce Protocol MCP endpoint on its Shopify-backed merchandise storefront at shop.andium.com.
 image: https://images.prismic.io/andium/a928cac3-dcf8-4940-b631-975802d4ceb0_meta-image-whole-site.jpg?auto=compress,format
@@ -171,7 +200,7 @@ network: true
 overview: 'Andium is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Oil and Gas, Industrial IoT, and Remote Monitoring.
 
 
-  Andium''s developer surface includes engineering blog, support, authentication, and 21 more developer resources.'
+  Andium''s developer surface includes engineering blog, support, authentication, and 26 more developer resources.'
 random_paper: 14
 scopes:
 - name: Andium Scopes
@@ -179,10 +208,21 @@ scopes:
   slug: andium-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: emerging
-  composite: 24.3
+  band: thin
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.18
+      facet: regulatory
+      mean: 13.2
+      score: 27.7
+      weight: 0.15
+    base: 24.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.17
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -190,13 +230,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
-    discoverability: 75.8
-    operational_transparency: 2.6
-  previous_composite: 24.3
+    discoverability: 76.7
+    operational_transparency: 4.8
+  previous_composite: 26.2
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -206,9 +246,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 32.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

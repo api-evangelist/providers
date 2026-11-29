@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: https://api.tiledb.com/v1
@@ -288,12 +292,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/tiledb/terms/tiledb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tiledb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tiledb/privacy/tiledb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tiledb-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tiledb/eligibility/tiledb-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tiledb-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tiledb/ai-preferences/tiledb-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tiledb-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tiledb/data-license/tiledb-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tiledb-data-license.yml
 created: '2026-08-30'
 description: TileDB, Inc. builds a multimodal database around a single universal data model — the multi-dimensional array — that stores tables, genomics (VCF), single-cell (SOMA), biomedical imaging, vector embeddings, point clouds, files and ML models in one cloud-native format on S3, Azure Blob, GCS, Lustre or MinIO. The open-source TileDB Embedded storage engine is paired with TileDB Cloud (and the Carrara product line), a hosted and self-hostable platform for cataloging, sharing, governing and querying those assets, with serverless SQL, user-defined functions, task graphs, Jupyter notebooks and dashboards. The platform is programmable through the TileDB Storage Platform REST API (v1 and v2, whose Swagger 2.0 contracts TileDB publishes openly on GitHub), plus first-party clients for Python, R, Java, Go, C, C++, C#, JavaScript and Rust. The company is focused on life sciences and precision medicine.
 finops:
 - has_sources: true
   method: derived
-  name: Tiledb Finops
+  name: TileDB Finops
   primary_unit: seat
   service_category: ''
   slug: tiledb-finops
@@ -304,24 +333,24 @@ modified: '2026-08-30'
 name: TileDB
 nav: Providers
 network: true
-overview: 'TileDB publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Array API, Array Tasks API, Assets API, and 16 more. Tagged areas include Company, Database, Multimodal Data, Life Sciences, and Genomics.
+overview: 'TileDB publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Array API, Array Tasks API, Assets API, and 16 more. Tagged areas include Company, Database, Multimodal Data, Life Sciences, and Genomics.
 
 
   The TileDB catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TileDB''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
+  TileDB''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 30 more developer resources.'
 plans:
-- name: Tiledb Plans Pricing
+- name: TileDB Plans Pricing
   plan_count: 3
   slug: tiledb-plans-pricing
-- name: Tiledb Price Estimates
+- name: TileDB Price Estimates
   plan_count: 0
   slug: tiledb-price-estimates
 random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Tiledb Rate Limits
+  name: TileDB Rate Limits
   slug: tiledb-rate-limits
 rules:
 - authorship: generated
@@ -337,29 +366,46 @@ rules:
     warn: 16
   slug: tiledb-rules
 scopes:
-- name: Tiledb Scopes
+- name: TileDB Scopes
   scope_count: 3
   slug: tiledb-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 59.2
+  composite: 60.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 12.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 55.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.11
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 31.8
-    contract_quality: 48.2
+    contract_quality: 53.4
     developer_ergonomics: 73.2
     discoverability: 71.4
-    operational_transparency: 18.4
-  previous_composite: 58.3
+    operational_transparency: 19.0
+  previous_composite: 60.1
   provenance:
     conformance: first-party
     contracts:
@@ -374,9 +420,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 30.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -384,11 +430,11 @@ score:
 screenshot: https://apis.io/screenshots/tiledb/tiledb-2026-09-02T163742.png
 security:
 - kind: authentication
-  name: Tiledb Authentication
+  name: TileDB Authentication
   slug: tiledb-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Tiledb Domain Security
+  name: TileDB Domain Security
   slug: tiledb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

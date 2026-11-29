@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 52.1
-  scored_at: '2026-11-06'
+  score: 50.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 1
-  name: Adsturbo Ai Agentic Access
-  operation_count: 34
+  name: AdsTurbo Agentic Access
+  operation_count: 35
   slug: adsturbo-ai-agentic-access
-  summary_line: 34 operations · 29 acting · 1 human-in-the-loop
+  summary_line: 35 operations · 29 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://adsturbo.ai/klian/novartapi
@@ -94,7 +98,7 @@ apis:
   description: Async task status
   name: AdsTurbo Work API
   slug: adsturbo-ai-work-api
-artifact_total: 24
+artifact_total: 40
 common:
 - group: agent
   href: https://artifacts.apis.io/adsturbo-ai/agentic-access/adsturbo-ai-agentic-access.yml
@@ -217,28 +221,101 @@ common:
   title: ''
   type: Support
   url: https://adsturbo.ai/contact
+- group: commercial
+  href: https://artifacts.apis.io/adsturbo-ai/terms/adsturbo-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adsturbo-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adsturbo-ai/privacy/adsturbo-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adsturbo-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adsturbo-ai/eligibility/adsturbo-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adsturbo-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/adsturbo-ai/data-license/adsturbo-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adsturbo-ai-data-license.yml
 created: '2026-10-31'
 description: AdsTurbo is an AI‑powered video ad generation platform that enables businesses to create high‑converting UGC ads, perform face‑swap, lip‑sync, and multilingual video translation in minutes. The service offers image generation, persona creation, ad cloning, and a suite of video editing tools, all accessible via a REST API. It supports batch processing, async job tracking, and webhook callbacks, targeting e‑commerce brands, agencies, and growth teams seeking scalable creative production.
+finops:
+- has_sources: true
+  method: derived
+  name: AdsTurbo Finops
+  primary_unit: ''
+  service_category: ''
+  slug: adsturbo-ai-finops
+  template: true
 image: https://adsturbo.ai/og-image.png
 json_schemas:
+- name: ApiSuccessOpenAdCloneAnalyzeEnt
+  property_count: 3
+  slug: adsturbo-ai-api-success-open-ad-clone-analyze-ent
+- name: ApiSuccessOpenBatchWorkEnt
+  property_count: 3
+  slug: adsturbo-ai-api-success-open-batch-work-ent
+- name: ApiSuccessOpenPersonaDeleteEnt
+  property_count: 3
+  slug: adsturbo-ai-api-success-open-persona-delete-ent
+- name: ApiSuccessOpenPersonaEnt
+  property_count: 3
+  slug: adsturbo-ai-api-success-open-persona-ent
+- name: ApiSuccessOpenPersonalListEnt
+  property_count: 3
+  slug: adsturbo-ai-api-success-open-personal-list-ent
+- name: ApiSuccessOpenWorkEnt
+  property_count: 3
+  slug: adsturbo-ai-api-success-open-work-ent
 - name: ImageCreateBody
   property_count: 9
   slug: adsturbo-ai-image-create-body
+- name: OpenAdCloneAnalyzeBody
+  property_count: 3
+  slug: adsturbo-ai-open-ad-clone-analyze-body
 - name: OpenAdCloneCreateBody
   property_count: 6
   slug: adsturbo-ai-open-ad-clone-create-body
+- name: OpenAdCloneGenerateBody
+  property_count: 5
+  slug: adsturbo-ai-open-ad-clone-generate-body
 - name: OpenAiActorListBody
   property_count: 10
   slug: adsturbo-ai-open-ai-actor-list-body
+- name: OpenAiActorPerformBody
+  property_count: 9
+  slug: adsturbo-ai-open-ai-actor-perform-body
+- name: OpenBatchGetWorkStatusBody
+  property_count: 1
+  slug: adsturbo-ai-open-batch-get-work-status-body
+- name: OpenGetWorkStatusBody
+  property_count: 1
+  slug: adsturbo-ai-open-get-work-status-body
 - name: OpenImageEcommerceBody
   property_count: 10
   slug: adsturbo-ai-open-image-ecommerce-body
+- name: OpenPersonaCreateBody
+  property_count: 4
+  slug: adsturbo-ai-open-persona-create-body
+- name: OpenPersonalListBody
+  property_count: 2
+  slug: adsturbo-ai-open-personal-list-body
+- name: OpenVideoEnhanceV2Body
+  property_count: 7
+  slug: adsturbo-ai-open-video-enhance-v2-body
 - name: OpenVideoExtendBody
   property_count: 9
   slug: adsturbo-ai-open-video-extend-body
 - name: OpenVideoGenerateBody
   property_count: 12
   slug: adsturbo-ai-open-video-generate-body
+- name: OpenVideoMagicEraserBody
+  property_count: 6
+  slug: adsturbo-ai-open-video-magic-eraser-body
 jsonld:
 - class_count: 74
   name: Adsturbo Ai Context
@@ -249,21 +326,21 @@ modified: '2026-10-31'
 name: AdsTurbo
 nav: Providers
 network: true
-overview: 'AdsTurbo publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad Clone API, AdClone (v2beta) API, AI Actor API, and 6 more. Tagged areas include Artificial Intelligence, Video Ads, E-Commerce, Marketing, and Automation.
+overview: 'AdsTurbo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Ad Clone API, AdClone (v2beta) API, AI Actor API, and 6 more. Tagged areas include Artificial Intelligence, Video Ads, E-Commerce, Marketing, and Automation.
 
 
   The AdsTurbo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AdsTurbo''s developer surface includes authentication, API reference, engineering blog, documentation, pricing, support, and 20 more developer resources.'
+  AdsTurbo''s developer surface includes authentication, API reference, engineering blog, documentation, pricing, support, and 24 more developer resources.'
 plans:
-- name: Adsturbo Ai Plans Pricing
+- name: AdsTurbo Plans Pricing
   plan_count: 4
   slug: adsturbo-ai-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Adsturbo Ai Rate Limits
+  name: AdsTurbo Rate Limits
   slug: adsturbo-ai-rate-limits
 rules:
 - authorship: generated
@@ -280,23 +357,46 @@ rules:
   slug: adsturbo-ai-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.65
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 74.0
     catalog_earned_first_party: 12.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 19.7
-    contract_quality: 60.7
-    developer_ergonomics: 37.4
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 48.5
+    contract_quality: 68.4
+    developer_ergonomics: 49.3
+    discoverability: 73.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -312,21 +412,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Adsturbo Ai Authentication
+  name: AdsTurbo Authentication
   slug: adsturbo-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Adsturbo Ai Domain Security
+  name: AdsTurbo Domain Security
   slug: adsturbo-ai-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 2

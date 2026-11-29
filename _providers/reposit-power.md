@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 1
@@ -57,8 +61,8 @@ apis:
   description: The battery API from Reposit Power — 1 operation(s) for battery.
   name: Reposit Power Battery API
   slug: reposit-power-battery-api
-- baseURL: https://api.repositpower.com/
-  baseurl_source: declared
+- baseURL: https://marketapi.repositpower.com
+  baseurl_source: contract
   description: API end-points related to export curtailments.
   name: Reposit Power Curtailment API
   slug: reposit-power-curtailment-api
@@ -67,8 +71,8 @@ apis:
   description: Deployment operations
   name: Reposit Power Deployment API
   slug: reposit-power-deployment-api
-- baseURL: https://api.repositpower.com/
-  baseurl_source: declared
+- baseURL: https://marketapi.repositpower.com
+  baseurl_source: contract
   description: API end-points related to export dispatches.
   name: Reposit Power Dispatch API
   slug: reposit-power-dispatch-api
@@ -77,18 +81,18 @@ apis:
   description: The inverter API from Reposit Power — 1 operation(s) for inverter.
   name: Reposit Power Inverter API
   slug: reposit-power-inverter-api
-- baseURL: https://api.repositpower.com/
-  baseurl_source: declared
+- baseURL: https://marketapi.repositpower.com
+  baseurl_source: contract
   description: Indicates this API end-point is available to network organisations.
   name: Reposit Power Network API
   slug: reposit-power-network-api
-- baseURL: https://api.repositpower.com/
-  baseurl_source: declared
+- baseURL: https://marketapi.repositpower.com
+  baseurl_source: contract
   description: API end-points related to deployments.
   name: Reposit Power Node API
   slug: reposit-power-node-api
-- baseURL: https://api.repositpower.com/
-  baseurl_source: declared
+- baseURL: https://marketapi.repositpower.com
+  baseurl_source: contract
   description: API end-points related to powerstations.
   name: Reposit Power Station API
   slug: reposit-power-power-station-api
@@ -97,8 +101,8 @@ apis:
   description: The solar API from Reposit Power — 2 operation(s) for solar.
   name: Reposit Power Solar API
   slug: reposit-power-solar-api
-- baseURL: https://api.repositpower.com/
-  baseurl_source: declared
+- baseURL: https://marketapi.repositpower.com
+  baseurl_source: contract
   description: End-points relating to the management of your Reposit Fleet and marketapi users.
   name: Reposit Power Users API
   slug: reposit-power-users-api
@@ -255,6 +259,21 @@ common:
   title: ''
   type: ContactEmail
   url: mailto:api@repositpower.com
+- group: commercial
+  href: https://artifacts.apis.io/reposit-power/terms/reposit-power-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reposit-power-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reposit-power/privacy/reposit-power-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reposit-power-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reposit-power/eligibility/reposit-power-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reposit-power-eligibility.yml
 created: '2026-07-27'
 description: 'Reposit Power is an Australian home-energy technology company founded in 2012 and headquartered in Canberra, ACT, that builds the Reposit Controller — a local control device and cloud platform that sits on top of a household''s solar, battery and meter and trades that stored energy into the National Electricity Market on the owner''s behalf, paying the household back as GridCredits and underwriting the result with its No Bill guarantee. It is not a retailer, a distributor or a meter provider; it sits one layer above them in the Australian energy value chain as a distributed-energy-resource aggregator and virtual power plant operator, selling through a national network of solar installers and partnering with retailers and network businesses who dispatch and curtail its fleet. Its API posture is the opposite of the retailer pattern and needs stating plainly. Reposit is NOT a designated Consumer Data Right energy data holder — it does not appear among the 84 energy data-holder
   brands on the ACCC CDR Register, and it is not an accredited data recipient — so the Australian statutory energy mandate simply does not reach it, and the company publishes no CDR page at all. What it does publish, entirely voluntarily and with no obligation compelling it, is two real, downloadable, anonymously readable OpenAPI contracts behind two live Swagger UI pages: a Customer API covering a household''s own solar, inverter, battery state-of-charge, house consumption, grid-meter power and earned GridCredits, and a much larger Market API used by Reposit Fleet that lets network and retailer organisations enumerate nodes, build power stations, pull fleet telemetry and issue export curtailments and dispatches against real homes. Every operational endpoint on both APIs returned 401 anonymously — the contracts are open, the data is not. There is no open market or grid data feed of any kind, no Green Button, no Consumer Data Standards conformance and no reference to IEEE 2030.5, CSIP-AUS,
@@ -265,14 +284,14 @@ modified: '2026-09-16'
 name: Reposit Power
 nav: Providers
 network: true
-overview: 'Reposit Power publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Battery API, Curtailment API, and 8 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Batteries.
+overview: 'Reposit Power publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Auth API, Battery API, Curtailment API, and 8 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Batteries.
 
 
   The Reposit Power catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Reposit Power''s developer surface includes authentication, engineering blog, pricing, FAQ, support, developer portal, API reference, and 25 more developer resources.'
-random_paper: 8
+  Reposit Power''s developer surface includes authentication, engineering blog, pricing, FAQ, support, developer portal, API reference, and 28 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -288,22 +307,39 @@ rules:
   slug: reposit-power-rules
 score:
   band: developing
-  composite: 46.4
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 13.2
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.06
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 52.9
+    contract_quality: 57.6
     developer_ergonomics: 54.2
     discoverability: 66.1
-    operational_transparency: 13.2
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -311,7 +347,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 45.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -327,9 +369,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 36.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

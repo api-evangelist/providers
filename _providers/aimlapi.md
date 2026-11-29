@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.0
-  scored_at: '2026-11-06'
+  score: 52.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 14
+- acting_count: 28
   human_in_the_loop: 1
-  name: Aimlapi Agentic Access
-  operation_count: 21
+  name: AIMLAPI Agentic Access
+  operation_count: 40
   slug: aimlapi-agentic-access
-  summary_line: 21 operations · 14 acting · 1 human-in-the-loop
+  summary_line: 40 operations · 28 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.aimlapi.com
@@ -68,6 +72,7 @@ apis:
   slug: aimlapi-images-api
 - baseURL: https://api.aimlapi.com
   baseurl_source: declared
+  conformant_ops: 0
   description: List and describe the various models available in the API. You can refer to the [Models](https://aimlapi.com/models) documentation to understand what models are available and the differences between t
   name: AIMLAPI Models API
   slug: aimlapi-models-api
@@ -391,29 +396,49 @@ common:
   title: ''
   type: Discord
   url: https://discord.gg/vayNtU9ThM
+- group: commercial
+  href: https://artifacts.apis.io/aimlapi/terms/aimlapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aimlapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aimlapi/privacy/aimlapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aimlapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aimlapi/eligibility/aimlapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aimlapi-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aimlapi/data-license/aimlapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aimlapi-data-license.yml
 created: '2025-01-07'
 description: AIMLAPI is a unified AI model API gateway providing access to 400+ state-of-the-art AI models from OpenAI, Anthropic, Google, Meta, DeepSeek, Mistral, Stability AI, and 40+ other providers through a single OpenAI-compatible API. Supported modalities include text/chat LLMs, image generation, video generation, music generation, speech-to-text, text-to-speech, vision/OCR, embeddings, and 3D generation.
 examples:
 - key_count: 5
-  name: Aimlapi Api Key Example
+  name: AIMLAPI Api Key Example
   slug: aimlapi-api-key-example
 - key_count: 8
-  name: Aimlapi Chat Completion Request Example
+  name: AIMLAPI Chat Completion Request Example
   slug: aimlapi-chat-completion-request-example
 - key_count: 6
-  name: Aimlapi Chat Completion Response Example
+  name: AIMLAPI Chat Completion Response Example
   slug: aimlapi-chat-completion-response-example
 - key_count: 4
-  name: Aimlapi Embedding Request Example
+  name: AIMLAPI Embedding Request Example
   slug: aimlapi-embedding-request-example
 - key_count: 6
-  name: Aimlapi Image Generation Request Example
+  name: AIMLAPI Image Generation Request Example
   slug: aimlapi-image-generation-request-example
 - key_count: 3
-  name: Aimlapi Message Example
+  name: AIMLAPI Message Example
   slug: aimlapi-message-example
 - key_count: 4
-  name: Aimlapi Model Info Example
+  name: AIMLAPI Model Info Example
   slug: aimlapi-model-info-example
 features:
 - description: Access to 400+ models from OpenAI, Anthropic, Google, Meta, DeepSeek, Mistral, Stability AI, and 40+ providers.
@@ -439,7 +464,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Aimlapi Finops
+  name: AIMLAPI Finops
   primary_unit: 1m tokens input
   service_category: ''
   slug: aimlapi-finops
@@ -481,25 +506,25 @@ json_schemas:
   property_count: 4
   slug: aimlapi-model-info
 json_structures:
-- name: Aimlapi Api Key Structure
+- name: AIMLAPI Api Key Structure
   property_count: 5
   slug: aimlapi-api-key-structure
-- name: Aimlapi Chat Completion Request Structure
+- name: AIMLAPI Chat Completion Request Structure
   property_count: 8
   slug: aimlapi-chat-completion-request-structure
-- name: Aimlapi Chat Completion Response Structure
+- name: AIMLAPI Chat Completion Response Structure
   property_count: 6
   slug: aimlapi-chat-completion-response-structure
-- name: Aimlapi Embedding Request Structure
+- name: AIMLAPI Embedding Request Structure
   property_count: 4
   slug: aimlapi-embedding-request-structure
-- name: Aimlapi Image Generation Request Structure
+- name: AIMLAPI Image Generation Request Structure
   property_count: 6
   slug: aimlapi-image-generation-request-structure
-- name: Aimlapi Message Structure
+- name: AIMLAPI Message Structure
   property_count: 3
   slug: aimlapi-message-structure
-- name: Aimlapi Model Info Structure
+- name: AIMLAPI Model Info Structure
   property_count: 4
   slug: aimlapi-model-info-structure
 jsonld:
@@ -516,21 +541,21 @@ modified: '2026-09-16'
 name: AIMLAPI
 nav: Providers
 network: true
-overview: 'AIMLAPI publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Key Management API, Assistants API, Images API, and 17 more. Tagged areas include Artificial Intelligence, Machine Learning, AI Models, LLM, and Image Generation.
+overview: 'AIMLAPI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including API Key Management API, Assistants API, Images API, and 17 more. Tagged areas include Artificial Intelligence, Machine Learning, AI Models, LLM, and Image Generation.
 
 
   The AIMLAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AIMLAPI''s developer surface includes authentication, engineering blog, pricing, documentation, FAQ, changelog, signup flow, and 38 more developer resources.'
+  AIMLAPI''s developer surface includes authentication, engineering blog, pricing, documentation, FAQ, changelog, signup flow, and 42 more developer resources.'
 plans:
-- name: Aimlapi Plans Pricing
+- name: AIMLAPI Plans Pricing
   plan_count: 8
   slug: aimlapi-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Aimlapi Rate Limits
+  name: AIMLAPI Rate Limits
   slug: aimlapi-rate-limits
 rules:
 - authorship: generated
@@ -557,15 +582,32 @@ rules:
     warn: 10
   slug: aimlapi-spectral-rules
 scopes:
-- name: Aimlapi Scopes
+- name: AIMLAPI Scopes
   scope_count: 0
   slug: aimlapi-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 64.9
+  composite: 63.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 17.9
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.53
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 80.0
     catalog_earned_first_party: 20.0
     catalog_gap: 35.0
@@ -573,13 +615,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 45.5
-    contract_quality: 49.7
+    contract_quality: 53.4
     developer_ergonomics: 63.7
     discoverability: 75.0
-    operational_transparency: 65.8
-  previous_composite: 64.9
+    operational_transparency: 59.5
+  previous_composite: 63.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -595,9 +637,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -605,11 +647,11 @@ score:
 screenshot: https://apis.io/screenshots/aimlapi/aimlapi-2026-06-20T171417.png
 security:
 - kind: authentication
-  name: Aimlapi Authentication
+  name: AIMLAPI Authentication
   slug: aimlapi-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Aimlapi Domain Security
+  name: AIMLAPI Domain Security
   slug: aimlapi-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 4

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,11 +39,12 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 25.8
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
 - baseURL: https://api.actionstreamer.com/v1
   baseurl_source: declared
@@ -224,6 +228,11 @@ apis:
   slug: actionstreamer-wificonnection-api
 - baseURL: https://api.actionstreamer.com/v1
   baseurl_source: declared
+  description: The Device Group API from ActionStreamer — 11 operation(s) for device group.
+  name: ActionStreamer Device Group API
+  slug: actionstreamer-device-group-api
+- baseURL: https://api.actionstreamer.com/v1
+  baseurl_source: declared
   description: The DeviceCapability API from ActionStreamer — 1 operation(s) for devicecapability.
   name: ActionStreamer Device Capability API
   slug: actionstreamer-devicecapability-api
@@ -267,11 +276,6 @@ apis:
   description: The API Key API from ActionStreamer — 3 operation(s) for api key.
   name: ActionStreamer API Key API
   slug: actionstreamer-api-key-api
-- baseURL: https://api.actionstreamer.com/v1
-  baseurl_source: declared
-  description: The Device Group API from ActionStreamer — 12 operation(s) for device group.
-  name: ActionStreamer Device Group API
-  slug: actionstreamer-device-group-api
 - baseURL: https://api.actionstreamer.com/v1
   baseurl_source: declared
   description: The Device Health API from ActionStreamer — 7 operation(s) for device health.
@@ -413,6 +417,16 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/actionstreamer-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/actionstreamer/terms/actionstreamer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/actionstreamer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/actionstreamer/privacy/actionstreamer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/actionstreamer-privacy-policy.yml
 created: '2026-09-06'
 description: 'ActionStreamer is a Cincinnati, Ohio IoT video platform company, founded in 2016, that builds wearable and connected-device live streaming technology for industrial, public-safety, defense, aerospace/MRO and sports operations. Its ActionSync platform manages fleets of smart cameras and body-worn devices, moving live and store-and-forward video over Wi-Fi, private 5G, cellular and Starlink links, and its IRIS product layers AI object detection and alerting on top. ActionStreamer publishes a public developer platform at developer.actionstreamer.com: a 247-operation HTTP Web API at api.actionstreamer.com covering devices, device health, events, event presets, streams, video and audio clips, images, files, users and API keys, authenticated with HMAC-SHA256 request signing, plus a first-party Python library distributed on PyPI as "actionstreamer".'
 image: https://framerusercontent.com/assets/nR8rjxhDfFwVzDiGHu10CgzYmZs.png
@@ -421,21 +435,21 @@ modified: '2026-09-06'
 name: ActionStreamer
 nav: Providers
 network: true
-overview: 'ActionStreamer publishes 51 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Agent Type API, Audio Clip API, and 48 more. Tagged areas include Company, Video, Live Streaming, Wearables, and IoT.
+overview: 'ActionStreamer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Agent API, Agent Type API, Audio Clip API, and 48 more. Tagged areas include Company, Video, Live Streaming, Wearables, and IoT.
 
 
   The ActionStreamer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ActionStreamer''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, support, engineering blog, and 18 more developer resources.'
+  ActionStreamer''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, support, engineering blog, and 20 more developer resources.'
 plans:
-- name: Actionstreamer Plans Pricing
+- name: ActionStreamer Plans Pricing
   plan_count: 0
   slug: actionstreamer-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Actionstreamer Rate Limits
+  name: ActionStreamer Rate Limits
   slug: actionstreamer-rate-limits
 rules:
 - authorship: generated
@@ -451,24 +465,47 @@ rules:
     warn: 10
   slug: actionstreamer-rules
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.33
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 29
     catalog_earned: 46.5
     catalog_earned_first_party: 5.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 33.3
-    contract_quality: 43.9
+    contract_quality: 48.3
     developer_ergonomics: 56.5
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 38.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.3
   provenance:
     conformance: derived
     contracts:
@@ -483,9 +520,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -493,11 +530,11 @@ score:
 screenshot: https://apis.io/screenshots/actionstreamer/actionstreamer-2026-10-11T092716.png
 security:
 - kind: authentication
-  name: Actionstreamer Authentication
+  name: ActionStreamer Authentication
   slug: actionstreamer-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Actionstreamer Domain Security
+  name: ActionStreamer Domain Security
   slug: actionstreamer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

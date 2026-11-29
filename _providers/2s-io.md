@@ -27,31 +27,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.5
-  scored_at: '2026-11-06'
+  score: 49.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 102
+- acting_count: 101
   human_in_the_loop: 2
-  name: 2S Io Agentic Access
+  name: 2s Agentic Access
   operation_count: 575
   slug: 2s-io-agentic-access
-  summary_line: 575 operations · 102 acting · 2 human-in-the-loop
+  summary_line: 575 operations · 101 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server at https://2s.io/mcp (Streamable HTTP, POST only, protocol version 2025-06-18, serverInfo 2s.io 1.0.0). initialize and tools/list answer anonymously with 575 tools
@@ -797,7 +801,7 @@ description: '2s ("the (most) everything API", 2s.io) is a pay-per-call REST API
 finops:
 - has_sources: true
   method: derived
-  name: 2S Io Finops
+  name: 2s Finops
   primary_unit: call
   service_category: ''
   slug: 2s-io-finops
@@ -812,7 +816,7 @@ modified: '2026-09-19'
 name: 2s
 nav: Providers
 network: true
-overview: '2s publishes 114 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Agriculture API, AI API, and 111 more. Tagged areas include Agents, Agentic Commerce, x402, MCP, and A2A.
+overview: '2s publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 114 APIs, including Agent API, Agriculture API, AI API, and 111 more. Tagged areas include Agents, Agentic Commerce, x402, MCP, and A2A.
 
 
   The 2s catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -820,13 +824,13 @@ overview: '2s publishes 114 API contracts indexed on the [APIs.io](https://apis.
 
   2s'' developer surface includes documentation, API reference, getting-started guide, pricing, changelog, support, authentication, and 28 more developer resources.'
 plans:
-- name: 2S Io Plans Pricing
+- name: 2s Plans Pricing
   plan_count: 5
   slug: 2s-io-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: 2S Io Rate Limits
+  name: 2s Rate Limits
   slug: 2s-io-rate-limits
 rules:
 - authorship: generated
@@ -843,23 +847,40 @@ rules:
   slug: 2s-io-rules
 score:
   band: strong
-  composite: 59.7
+  composite: 63.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 59.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.9
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 35
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 64.4
-    developer_ergonomics: 50.0
-    discoverability: 75.0
-    operational_transparency: 65.8
-  previous_composite: 64.1
+    contract_quality: 66.4
+    developer_ergonomics: 66.7
+    discoverability: 91.7
+    operational_transparency: 69.0
+  previous_composite: 63.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -875,9 +896,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -885,11 +906,11 @@ score:
 screenshot: https://apis.io/screenshots/2s-io/2s-io-2026-10-11T092036.png
 security:
 - kind: authentication
-  name: 2S Io Authentication
+  name: 2s Authentication
   slug: 2s-io-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: 2S Io Domain Security
+  name: 2s Domain Security
   slug: 2s-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 42.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Thundercompute Agentic Access
+  name: Thunder Compute Agentic Access
   operation_count: 16
   slug: thundercompute-agentic-access
   summary_line: 16 operations · 9 acting
@@ -59,6 +63,7 @@ apis:
   slug: thundercompute-instances-api
 - baseURL: https://api.thundercompute.com:8443/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pricing API from Thunder Compute — 1 operation(s) for pricing.
   name: Thunder Compute Pricing API
   slug: thundercompute-pricing-api
@@ -69,6 +74,7 @@ apis:
   slug: thundercompute-snapshots-api
 - baseURL: https://api.thundercompute.com:8443/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Specs API from Thunder Compute — 1 operation(s) for specs.
   name: Thunder Compute Specs API
   slug: thundercompute-specs-api
@@ -79,6 +85,7 @@ apis:
   slug: thundercompute-ssh-keys-api
 - baseURL: https://api.thundercompute.com:8443/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Templates API from Thunder Compute — 1 operation(s) for templates.
   name: Thunder Compute Templates API
   slug: thundercompute-templates-api
@@ -178,7 +185,7 @@ description: Thunder Compute is a low-cost GPU cloud offering on-demand virtual 
 finops:
 - has_sources: true
   method: generated
-  name: Thundercompute Finops
+  name: Thunder Compute Finops
   primary_unit: ''
   service_category: Compute
   slug: thundercompute-finops
@@ -193,7 +200,7 @@ modified: '2026-06-21'
 name: Thunder Compute
 nav: Providers
 network: true
-overview: 'Thunder Compute publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Instances API, Pricing API, Snapshots API, and 5 more. Tagged areas include GPU, Cloud, Infrastructure, Artificial Intelligence, and Compute.
+overview: 'Thunder Compute publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Instances API, Pricing API, Snapshots API, and 5 more. Tagged areas include GPU, Cloud, Infrastructure, Artificial Intelligence, and Compute.
 
 
   The Thunder Compute catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -201,13 +208,13 @@ overview: 'Thunder Compute publishes 8 API contracts indexed on the [APIs.io](ht
 
   Thunder Compute''s developer surface includes pricing, authentication, documentation, engineering blog, and 9 more developer resources.'
 plans:
-- name: Thundercompute Plans Pricing
+- name: Thunder Compute Plans Pricing
   plan_count: 16
   slug: thundercompute-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 3
-  name: Thundercompute Rate Limits
+  name: Thunder Compute Rate Limits
   slug: thundercompute-rate-limits
 rules:
 - authorship: generated
@@ -224,7 +231,24 @@ rules:
   slug: thundercompute-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.0
   coverage:
     artifact_dirs: 19
     catalog_earned: 56.5
@@ -232,15 +256,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 41.3
+    contract_quality: 45.0
     developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 33.7
+    discoverability: 75.0
+    operational_transparency: 11.9
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
     contracts:
@@ -254,9 +278,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -264,11 +288,11 @@ score:
 screenshot: https://apis.io/screenshots/thundercompute/thundercompute-2026-09-02T163644.png
 security:
 - kind: authentication
-  name: Thundercompute Authentication
+  name: Thunder Compute Authentication
   slug: thundercompute-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Thundercompute Domain Security
+  name: Thunder Compute Domain Security
   slug: thundercompute-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: thundercompute

@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API reference for Bookkeep version 1, covering endpoints for accounting automation.
@@ -138,6 +142,31 @@ common:
   title: ''
   type: Website
   url: https://www.bookkeep.com/
+- group: commercial
+  href: https://artifacts.apis.io/bookkeep-com/terms/bookkeep-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bookkeep-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bookkeep-com/privacy/bookkeep-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bookkeep-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bookkeep-com/eligibility/bookkeep-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bookkeep-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bookkeep-com/ai-preferences/bookkeep-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bookkeep-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bookkeep-com/data-license/bookkeep-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bookkeep-com-data-license.yml
 coverage:
   checked: '2026-10-02'
   detail: Documentation pages are rendered via Docusaurus JavaScript and no OpenAPI spec is available.
@@ -169,12 +198,12 @@ overview: 'Bookkeep.com is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The Bookkeep.com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bookkeep.com''s developer surface includes changelog, pricing, documentation, signup flow, getting-started guide, and 14 more developer resources.'
+  Bookkeep.com''s developer surface includes changelog, pricing, documentation, signup flow, getting-started guide, and 19 more developer resources.'
 plans:
-- name: Bookkeep Com Plans Pricing
+- name: Bookkeep.com Plans Pricing
   plan_count: 6
   slug: bookkeep-com-plans-pricing
-random_paper: 12
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -190,23 +219,40 @@ rules:
   slug: bookkeep-com-rules
 score:
   band: thin
-  composite: 29.2
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.17
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 20.1
-    developer_ergonomics: 10.7
+    contract_quality: 23.3
+    developer_ergonomics: 21.4
     discoverability: 64.3
-    operational_transparency: 15.8
-  previous_composite: 36.4
+    operational_transparency: 14.3
+  previous_composite: 36.2
   provenance:
     conformance: derived
     contracts:
@@ -220,17 +266,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/bookkeep-com/bookkeep-com-2026-11-03T122220.png
 security:
 - kind: domain-security
-  name: Bookkeep Com Domain Security
+  name: Bookkeep.com Domain Security
   slug: bookkeep-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bookkeep-com

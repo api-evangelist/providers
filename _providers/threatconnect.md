@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 17.7
+  scored_at: '2026-11-28'
 api_count: 15
 apis:
 - baseURL: https://companyabc.threatconnect.com
@@ -115,7 +119,7 @@ apis:
   description: The Victims API from ThreatConnect — 2 operation(s) for victims.
   name: ThreatConnect Victims API
   slug: threatconnect-victims-api
-artifact_total: 25
+artifact_total: 35
 common:
 - group: other
   href: https://artifacts.apis.io/threatconnect/vendors/threatconnect-vendors.yml
@@ -201,9 +205,27 @@ coverage:
 created: '2026-10-14'
 description: ThreatConnect is a cybersecurity platform that provides threat intelligence, analytics, and response orchestration for security operations teams. It enables organizations to aggregate, analyze, and act on threat data from multiple sources, automating workflows and facilitating collaboration across the security lifecycle. The company offers a suite of tools for threat detection, investigation, and mitigation, integrating with existing security technologies to enhance overall cyber resilience.
 json_schemas:
+- name: GetApiServicesTaxiiV1TcTaxiiResponse
+  property_count: 5
+  slug: threatconnect-get-api-services-taxii-v1-tc-taxii-response
+- name: GetApiV2BatchBatchidResponse
+  property_count: 1
+  slug: threatconnect-get-api-v2-batch-batchid-response
+- name: GetApiV3AppsExchangeInstallResponse
+  property_count: 6
+  slug: threatconnect-get-api-v3-apps-exchange-install-response
+- name: GetApiV3TokenTokenidResponse
+  property_count: 2
+  slug: threatconnect-get-api-v3-token-tokenid-response
 - name: GetTcTaxiiCollectionsCollectionidOrOwnernameResponse
   property_count: 12
   slug: threatconnect-get-tc-taxii-collections-collectionid-or-ownername-response
+- name: GetV2V2IdResponse
+  property_count: 3
+  slug: threatconnect-get-v2-v2-id-response
+- name: GetV3ObjecttypeResponse
+  property_count: 4
+  slug: threatconnect-get-v3-objecttype-response
 - name: PostV2CustommetricsTaskscompletedDataRequest
   property_count: 3
   slug: threatconnect-post-v2-custommetrics-taskscompleted-data-request
@@ -213,9 +235,21 @@ json_schemas:
 - name: PostV2NotificationsRequest
   property_count: 6
   slug: threatconnect-post-v2-notifications-request
+- name: PostV2TasksTaskidAttributesRequest
+  property_count: 4
+  slug: threatconnect-post-v2-tasks-taskid-attributes-request
+- name: PostV2VictimsVictimidAttributesRequest
+  property_count: 4
+  slug: threatconnect-post-v2-victims-victimid-attributes-request
 - name: PostV3GroupsResponse
   property_count: 15
   slug: threatconnect-post-v3-groups-response
+- name: PutV2TasksTaskidAttributesAttributeidRequest
+  property_count: 3
+  slug: threatconnect-put-v2-tasks-taskid-attributes-attributeid-request
+- name: PutV2VictimsVictimidAttributesAttributeidRequest
+  property_count: 3
+  slug: threatconnect-put-v2-victims-victimid-attributes-attributeid-request
 - name: PutV3IndicatorsUltrabadguyComRequest
   property_count: 3
   slug: threatconnect-put-v3-indicators-ultrabadguy-com-request
@@ -236,7 +270,7 @@ overview: 'ThreatConnect is listed with 15 APIs on the [APIs.io](https://apis.io
 
 
   ThreatConnect''s developer surface includes changelog, authentication, getting-started guide, documentation, and 11 more developer resources.'
-random_paper: 2
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -252,23 +286,40 @@ rules:
   slug: threatconnect-rules
 score:
   band: emerging
-  composite: 23.9
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.86
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 27.6
-    developer_ergonomics: 29.8
+    contract_quality: 31.3
+    developer_ergonomics: 40.5
     discoverability: 67.9
-    operational_transparency: 15.8
-  previous_composite: 26.0
+    operational_transparency: 14.3
+  previous_composite: 25.9
   provenance:
     conformance: derived
     contracts:
@@ -282,9 +333,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -292,11 +343,11 @@ score:
 screenshot: https://apis.io/screenshots/threatconnect/threatconnect-2026-11-03T144706.png
 security:
 - kind: authentication
-  name: Threatconnect Authentication
+  name: ThreatConnect Authentication
   slug: threatconnect-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Threatconnect Domain Security
+  name: ThreatConnect Domain Security
   slug: threatconnect-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: threatconnect

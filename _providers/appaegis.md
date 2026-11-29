@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-06'
+  score: 3.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST (v1 + v2) and GraphQL management API for the Mammoth Cyber (Appaegis) zero-trust access platform. Administers users, teams, access roles, policies, applications, networks, registered devices, blo
@@ -133,6 +137,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/appaegis-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/appaegis/terms/appaegis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appaegis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appaegis/eligibility/appaegis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appaegis-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/appaegis/data-license/appaegis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appaegis-data-license.yml
 created: '2026-07-17'
 description: 'Appaegis (now Mammoth Cyber) is an enterprise zero-trust access and secure enterprise browser company. Originally launched as Appaegis, the company rebranded to Mammoth Cyber and delivers an Enterprise AI Browser that unifies secure web access, data loss prevention, granular access policy, and zero-trust controls for remote workforces, BYOD, and third-party contractors. The platform is API-first: it exposes a REST management API (v1 and v2) and a GraphQL endpoint on api.mammothcyber.net for administering users, teams, access roles, policies, applications, networks, registered devices, blocked-site lists, and URL categories, with API keys issued from the management portal and a token-exchange authentication flow. This profile was seeded as a 500 Global portfolio lead and enriched from the company''s public developer surface.'
 image: https://avatars.githubusercontent.com/u/53629332?v=4
@@ -144,13 +163,24 @@ network: true
 overview: 'Appaegis is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Zero Trust, Enterprise Browser, and Identity and Access Management.
 
 
-  Appaegis'' developer surface includes documentation, getting-started guide, engineering blog, support, signup flow, authentication, and 14 more developer resources.'
-random_paper: 2
+  Appaegis'' developer surface includes documentation, getting-started guide, engineering blog, support, signup flow, authentication, and 17 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 25.5
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 25.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.33
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -158,13 +188,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 51.8
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 25.5
+    operational_transparency: 4.8
+  previous_composite: 25.3
   provenance:
     mcp: derived
     skills: derived
@@ -173,9 +203,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

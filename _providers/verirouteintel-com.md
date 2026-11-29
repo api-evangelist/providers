@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 9
 common:
@@ -97,7 +101,7 @@ overview: 'verirouteintel-com is profiled on the [APIs.io](https://apis.io/) net
 
 
   The verirouteintel-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 5
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -113,9 +117,20 @@ rules:
   slug: verirouteintel-com-rules
 score:
   band: minimal
-  composite: 8.3
+  composite: 8.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 10.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.89
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 30.5
     catalog_earned_first_party: 0.0
     catalog_gap: 84.5
@@ -125,11 +140,17 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 16.3
+    contract_quality: 19.4
     developer_ergonomics: 0.0
-    discoverability: 26.8
+    discoverability: 33.9
     operational_transparency: 0.0
-  previous_composite: 8.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 8.9
   provenance:
     conformance: derived
     contracts:
@@ -143,9 +164,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -153,7 +174,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Verirouteintel Com Domain Security
+  name: verirouteintel-com Domain Security
   slug: verirouteintel-com-domain-security
   summary_line: DMARC
 slug: verirouteintel-com

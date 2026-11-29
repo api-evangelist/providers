@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 2
@@ -140,6 +144,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.apache.org/licenses/
+- group: commercial
+  href: https://artifacts.apis.io/apache-zeppelin/data-license/apache-zeppelin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-zeppelin-data-license.yml
 created: '2026-03-16'
 description: Apache Zeppelin is a web-based notebook that enables data-driven, interactive data analytics and collaborative documents with SQL, Scala, Python, R, and more. It provides built-in data visualization, collaboration features, and interpreter integration with Apache Spark, JDBC, Python, R, Shell, and 20+ other backends. Zeppelin exposes a REST API for notebook management, interpreter configuration, and job execution. It is maintained by the Apache Software Foundation.
 features:
@@ -188,12 +197,12 @@ overview: 'Apache Zeppelin is listed with 1 API on the [APIs.io](https://apis.io
   The Apache Zeppelin catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Apache Zeppelin''s developer surface includes documentation, developer portal, getting-started guide, release notes, support, and 13 more developer resources.'
+  Apache Zeppelin''s developer surface includes documentation, developer portal, getting-started guide, release notes, support, and 14 more developer resources.'
 plans:
 - name: Apache Zeppelin Plans Pricing
   plan_count: 3
   slug: apache-zeppelin-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Apache Zeppelin Rate Limits
@@ -213,9 +222,31 @@ rules:
   slug: apache-zeppelin-rules
 score:
   band: thin
-  composite: 33.7
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: base
+      contribution: 1.61
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.94
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -223,16 +254,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 37.1
+    contract_quality: 45.7
     developer_ergonomics: 35.7
     discoverability: 57.1
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 33.7
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     contracts:
@@ -246,8 +277,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

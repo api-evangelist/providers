@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -89,6 +93,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.hellobrigit.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/brigit-com/terms/brigit-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brigit-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brigit-com/privacy/brigit-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brigit-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brigit-com/eligibility/brigit-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brigit-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/brigit-com/ai-preferences/brigit-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/brigit-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/brigit-com/data-license/brigit-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brigit-com-data-license.yml
 created: '2026-10-24'
 description: Brigit is a fintech company offering cash advances, credit building, and financial management tools to help everyday Americans avoid overdraft fees, build credit, and save money. Their mobile app provides instant cash, credit builder, budgeting assistance, and personalized financial guidance, serving over 15 million users.
 image: https://www.hellobrigit.com/wp-content/uploads/2023/09/BannerBackground-Credit-2.png
@@ -100,37 +129,48 @@ network: true
 overview: 'Brigit is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Personal Finance, Cash Advance, Credit Building, and Budgeting.
 
 
-  Brigit''s developer surface includes documentation, support, and 9 more developer resources.'
+  Brigit''s developer surface includes documentation, support, and 14 more developer resources.'
 plans:
-- name: Brigit Com Plans Pricing
+- name: Brigit Plans Pricing
   plan_count: 3
   slug: brigit-com-plans-pricing
-random_paper: 21
+random_paper: 17
 score:
   band: emerging
-  composite: 18.8
+  composite: 20.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 20.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.37
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
-    discoverability: 49.1
-    operational_transparency: 5.3
+    discoverability: 50.0
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 19.5
+  previous_composite: 20.4
   provenance:
     mcp: unknown
   regulatory:
@@ -139,8 +179,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +189,7 @@ score:
 screenshot: https://apis.io/screenshots/brigit-com/brigit-com-2026-11-03T122636.png
 security:
 - kind: domain-security
-  name: Brigit Com Domain Security
+  name: Brigit Domain Security
   slug: brigit-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: brigit-com

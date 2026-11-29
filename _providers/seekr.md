@@ -13,39 +13,44 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: flavored
     agent_skills: true
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 49.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 124
+- acting_count: 122
   human_in_the_loop: 0
   name: Seekr Agentic Access
   operation_count: 248
   slug: seekr-agentic-access
-  summary_line: 248 operations · 124 acting
+  summary_line: 248 operations · 122 acting
 api_count: 4
 apis:
 - description: A hosted, anonymous, read-only MCP server that gives an AI assistant direct access to the SeekrFlow documentation and the four SeekrFlow OpenAPI specs, so the assistant can generate working authentica
@@ -118,6 +123,7 @@ apis:
   slug: seekr-functions-api
 - baseURL: https://flow.seekr.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from Seekr — 6 operation(s) for health.
   name: Seekr Health API
   slug: seekr-health-api
@@ -128,6 +134,7 @@ apis:
   slug: seekr-images-api
 - baseURL: https://flow.seekr.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Inference API from Seekr — 12 operation(s) for inference.
   name: Seekr Inference API
   slug: seekr-inference-api
@@ -143,6 +150,7 @@ apis:
   slug: seekr-insights-api
 - baseURL: https://flow.seekr.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Internal API from Seekr — 39 operation(s) for internal.
   name: Seekr Internal API
   slug: seekr-internal-api
@@ -526,6 +534,31 @@ common:
   title: ''
   type: Twitter
   url: https://x.com/seekrtechnology
+- group: operate
+  href: https://artifacts.apis.io/seekr/deprecation/seekr-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/seekr-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/seekr/terms/seekr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/seekr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/seekr/privacy/seekr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/seekr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/seekr/compliance/seekr-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/seekr-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/seekr/eligibility/seekr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/seekr-eligibility.yml
 created: '2026-08-05'
 description: Seekr Technologies builds explainable, auditable, sovereign AI for regulated industries and high-stakes government missions. Its platform, SeekrFlow, is an end-to-end AI operating system that covers document ingestion and AI-ready data preparation, vector databases and retrieval, instruction / LoRA / DPO / GRPO / vision-language fine-tuning, model deployment, OpenAI-compatible inference, and agent orchestration with tools — all wrapped in an explainability layer that traces every response back to the retrieved chunks, tool calls, spans and training examples that produced it. Companion products are SeekrGuard (third-party and open-weight model evaluation and certification), SeekrGeo (multimodal geospatial intelligence) and SeekrIntel (investigative entity mapping). SeekrFlow is reachable through a no-code web app, the seekrai Python SDK, and a REST API at flow.seekr.com, and deploys to Seekr's cloud, a customer cloud, on-premises, the edge or fully air-gapped environments.
 finops:
@@ -546,13 +579,13 @@ modified: '2026-10-06'
 name: Seekr
 nav: Providers
 network: true
-overview: 'Seekr publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Agents v1 - legacy API, Alignment API, and 32 more. Tagged areas include Artificial Intelligence, Generative AI, Agents, LLM, and Fine-Tuning.
+overview: 'Seekr publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Agents API, Agents v1 - legacy API, Alignment API, and 32 more. Tagged areas include Artificial Intelligence, Generative AI, Agents, LLM, and Fine-Tuning.
 
 
   The Seekr catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Seekr''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
+  Seekr''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
 plans:
 - name: Seekr Plans Pricing
   plan_count: 19
@@ -560,7 +593,7 @@ plans:
 - name: Seekr Price Estimates
   plan_count: 0
   slug: seekr-price-estimates
-random_paper: 10
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -576,9 +609,26 @@ rules:
   slug: seekr-rules
 score:
   band: exemplar
-  composite: 66.6
+  composite: 66.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 13.3
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 63.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.69
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -586,13 +636,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 48.5
+    contract_quality: 54.9
     developer_ergonomics: 71.4
     discoverability: 76.7
-    operational_transparency: 39.5
-  previous_composite: 66.6
+    operational_transparency: 40.5
+  previous_composite: 66.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -612,9 +662,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

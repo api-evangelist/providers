@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Agentfilings Com Agentic Access
+  name: AgentFilings Agentic Access
   operation_count: 5
   slug: agentfilings-com-agentic-access
   summary_line: 5 operations
@@ -62,6 +66,7 @@ apis:
   slug: agentfilings-com-filings-api
 - baseURL: https://api.agentfilings.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from AgentFilings — 1 operation(s) for health.
   name: AgentFilings Health API
   slug: agentfilings-com-health-api
@@ -72,6 +77,7 @@ apis:
   slug: agentfilings-com-insiders-api
 - baseURL: https://api.agentfilings.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Probe API from AgentFilings — 1 operation(s) for probe.
   name: AgentFilings Probe API
   slug: agentfilings-com-probe-api
@@ -183,17 +189,17 @@ modified: '2026-10-31'
 name: AgentFilings
 nav: Providers
 network: true
-overview: 'AgentFilings publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Earnings API, Filings API, Health API, and 2 more. Tagged areas include SEC, EDGAR, Finance, Artificial Intelligence, and Data.
+overview: 'AgentFilings publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Earnings API, Filings API, Health API, and 2 more. Tagged areas include SEC, EDGAR, Finance, Artificial Intelligence, and Data.
 
 
   The AgentFilings catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   AgentFilings'' developer surface includes documentation, API reference, getting-started guide, and 15 more developer resources.'
-random_paper: 7
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Agentfilings Com Rate Limits
+  name: AgentFilings Rate Limits
   slug: agentfilings-com-rate-limits
 rules:
 - authorship: generated
@@ -209,24 +215,41 @@ rules:
     warn: 1
   slug: agentfilings-com-rules
 score:
-  band: emerging
-  composite: 24.2
+  band: thin
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.45
+      facet: regulatory
+      mean: 20.6
+      score: 4.3
+      weight: 0.15
+    base: 32.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.74
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 53.2
     catalog_earned_first_party: 0.0
     catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.8
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 46.5
-    developer_ergonomics: 25.5
-    discoverability: 65.0
+    contract_quality: 52.6
+    developer_ergonomics: 44.5
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 28.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -242,21 +265,21 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 9.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Agentfilings Com Authentication
+  name: AgentFilings Authentication
   slug: agentfilings-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agentfilings Com Domain Security
+  name: AgentFilings Domain Security
   slug: agentfilings-com-domain-security
   summary_line: TLSv1.3
 skill_count: 4

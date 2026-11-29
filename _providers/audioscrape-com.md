@@ -26,28 +26,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-11-06'
+  score: 53.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Audioscrape Com Agentic Access
+  name: Audioscrape Agentic Access
   operation_count: 42
   slug: audioscrape-com-agentic-access
   summary_line: 42 operations · 7 acting
@@ -60,6 +64,7 @@ apis:
   slug: audioscrape-com-account-api
 - baseURL: https://www.audioscrape.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Pay-as-you-go answers for AI agents over HTTP 402: a pay-as-you-go workspace balance topped up by card or Link through the Machine Payments Protocol (Stripe), and x402 (USDC per call) where the 402 of'
   name: Audioscrape Agent rail API
   slug: audioscrape-com-agent-rail-api
@@ -115,6 +120,7 @@ apis:
   slug: audioscrape-com-search-api
 - baseURL: https://www.audioscrape.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health and version
   name: Audioscrape System API
   slug: audioscrape-com-system-api
@@ -123,7 +129,7 @@ apis:
   description: 'The canonical tenant surface: your workspace and its datasets, private included. Members-only — workspaces you don''t belong to are 404s here; browse other people''s published content via Libraries.'
   name: Audioscrape Workspaces API
   slug: audioscrape-com-workspaces-api
-artifact_total: 32
+artifact_total: 54
 common:
 - group: agent
   href: https://artifacts.apis.io/audioscrape-com/agentic-access/audioscrape-com-agentic-access.yml
@@ -309,28 +315,124 @@ common:
   title: ''
   type: SignUp
   url: https://www.audioscrape.com/account
+- group: commercial
+  href: https://artifacts.apis.io/audioscrape-com/terms/audioscrape-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/audioscrape-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/audioscrape-com/privacy/audioscrape-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/audioscrape-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/audioscrape-com/eligibility/audioscrape-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/audioscrape-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/audioscrape-com/ai-preferences/audioscrape-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/audioscrape-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/audioscrape-com/data-license/audioscrape-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/audioscrape-com-data-license.yml
 created: '2026-11-02'
 description: Audioscrape provides an audio intelligence platform that enables AI agents to ingest, transcribe, attribute, and search audio content. Users can upload calls, meetings, podcasts, and public recordings, which are then processed into searchable, speaker-attributed, timestamped data. The service offers both a public corpus of over 38 million podcast episodes and private uploads, delivering results via REST API and MCP for seamless integration into AI workflows.
+finops:
+- has_sources: true
+  method: derived
+  name: Audioscrape Finops
+  primary_unit: ''
+  service_category: ''
+  slug: audioscrape-com-finops
+  template: true
 image: https://www.audioscrape.com/static/images/logos/logo.png
 json_schemas:
+- name: AgentSearchRequest
+  property_count: 6
+  slug: audioscrape-com-agent-search-request
+- name: AgentTranscribeRequest
+  property_count: 2
+  slug: audioscrape-com-agent-transcribe-request
 - name: ApiKey
   property_count: 9
   slug: audioscrape-com-api-key
+- name: BuyCreditRequest
+  property_count: 1
+  slug: audioscrape-com-buy-credit-request
+- name: ChartPodcastEntry
+  property_count: 8
+  slug: audioscrape-com-chart-podcast-entry
 - name: CreateApiKey
   property_count: 3
   slug: audioscrape-com-create-api-key
+- name: DatasetDetail
+  property_count: 9
+  slug: audioscrape-com-dataset-detail
+- name: DatasetList
+  property_count: 2
+  slug: audioscrape-com-dataset-list
 - name: EntityDetail
   property_count: 8
   slug: audioscrape-com-entity-detail
+- name: EpisodeDetail
+  property_count: 4
+  slug: audioscrape-com-episode-detail
+- name: EpisodeList
+  property_count: 4
+  slug: audioscrape-com-episode-list
 - name: ExportJobStatus
   property_count: 9
   slug: audioscrape-com-export-job-status
+- name: HealthResponse
+  property_count: 2
+  slug: audioscrape-com-health-response
+- name: LibraryDetail
+  property_count: 9
+  slug: audioscrape-com-library-detail
+- name: LibraryList
+  property_count: 2
+  slug: audioscrape-com-library-list
+- name: MeResponse
+  property_count: 5
+  slug: audioscrape-com-me-response
+- name: PersonDetail
+  property_count: 5
+  slug: audioscrape-com-person-detail
+- name: PersonList
+  property_count: 2
+  slug: audioscrape-com-person-list
+- name: PodcastDetail
+  property_count: 2
+  slug: audioscrape-com-podcast-detail
+- name: PodcastList
+  property_count: 4
+  slug: audioscrape-com-podcast-list
+- name: PodcastRankingHistoryEntry
+  property_count: 4
+  slug: audioscrape-com-podcast-ranking-history-entry
 - name: SearchRequest
   property_count: 6
   slug: audioscrape-com-search-request
+- name: Transcript
+  property_count: 4
+  slug: audioscrape-com-transcript
 - name: UploadFromUrl
   property_count: 6
   slug: audioscrape-com-upload-from-url
+- name: UsageResponse
+  property_count: 5
+  slug: audioscrape-com-usage-response
+- name: WorkspaceDetail
+  property_count: 7
+  slug: audioscrape-com-workspace-detail
+- name: WorkspaceList
+  property_count: 2
+  slug: audioscrape-com-workspace-list
 jsonld:
 - class_count: 69
   name: Audioscrape Com Context
@@ -345,21 +447,21 @@ modified: '2026-11-02'
 name: Audioscrape
 nav: Providers
 network: true
-overview: 'Audioscrape publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agent rail API, API Keys API, and 11 more. Tagged areas include Audio, Artificial Intelligence, Transcription, Search, and MCP.
+overview: 'Audioscrape publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Account API, Agent rail API, API Keys API, and 11 more. Tagged areas include Audio, Artificial Intelligence, Transcription, Search, and MCP.
 
 
   The Audioscrape catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Audioscrape''s developer surface includes changelog, authentication, support, documentation, API reference, getting-started guide, engineering blog, and 33 more developer resources.'
+  Audioscrape''s developer surface includes changelog, authentication, support, documentation, API reference, getting-started guide, engineering blog, and 38 more developer resources.'
 plans:
-- name: Audioscrape Com Plans Pricing
+- name: Audioscrape Plans Pricing
   plan_count: 4
   slug: audioscrape-com-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Audioscrape Com Rate Limits
+  name: Audioscrape Rate Limits
   slug: audioscrape-com-rate-limits
 rules:
 - authorship: generated
@@ -375,29 +477,52 @@ rules:
     warn: 10
   slug: audioscrape-com-rules
 scopes:
-- name: Audioscrape Com Scopes
+- name: Audioscrape Scopes
   scope_count: 0
   slug: audioscrape-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 56.7
+  band: exemplar
+  composite: 72.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.9
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 44
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.1
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 65.8
-    developer_ergonomics: 41.0
-    discoverability: 65.8
-    operational_transparency: 50.0
-  previous_composite: 69.8
+    contract_quality: 76.1
+    developer_ergonomics: 63.6
+    discoverability: 86.7
+    operational_transparency: 66.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 72.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -413,29 +538,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Audioscrape Com Authentication
+  name: Audioscrape Authentication
   slug: audioscrape-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Audioscrape Com Domain Security
+  name: Audioscrape Domain Security
   slug: audioscrape-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Audioscrape Com Vulnerability Disclosure
+  name: Audioscrape Vulnerability Disclosure
   slug: audioscrape-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Audioscrape Com Trust Center
+  name: Audioscrape Trust Center
   slug: audioscrape-com-trust-center
   summary_line: SOC 2
 skill_count: 1

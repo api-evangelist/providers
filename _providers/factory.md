@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
-  human_in_the_loop: 1
+  human_in_the_loop: 0
   name: Factory Agentic Access
   operation_count: 8
   slug: factory-agentic-access
-  summary_line: 8 operations · 2 acting · 1 human-in-the-loop
+  summary_line: 8 operations · 2 acting
 api_count: 1
 apis:
 - baseURL: https://docs.factory.com
@@ -57,7 +61,7 @@ apis:
   description: The Computers API from Factory — 1 operation(s) for computers.
   name: Factory Computers API
   slug: factory-computers-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: design
   href: https://artifacts.apis.io/factory/data-model/factory-data-model.yml
@@ -185,8 +189,41 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Factory-AI
+- group: commercial
+  href: https://artifacts.apis.io/factory/terms/factory-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/factory-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/factory/privacy/factory-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/factory-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/factory/compliance/factory-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/factory-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/factory/eligibility/factory-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/factory-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/factory/data-license/factory-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/factory-data-license.yml
 created: '2026-10-22'
 description: Factory provides a cloud‑based manufacturing operations platform that connects factories, suppliers, and customers through real‑time data integration, workflow automation, and analytics. The solution enables manufacturers to digitize production lines, monitor equipment health, manage inventory, and optimize supply‑chain logistics, delivering increased efficiency and transparency across the entire manufacturing ecosystem.
+finops:
+- has_sources: true
+  method: derived
+  name: Factory Finops
+  primary_unit: seat
+  service_category: ''
+  slug: factory-finops
+  template: false
 image: https://factory.com/og-v3.png
 json_schemas:
 - name: CreateComputerRequestBody
@@ -212,18 +249,18 @@ modified: '2026-10-22'
 name: Factory
 nav: Providers
 network: true
-overview: 'Factory publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Automations API and Computers API. Tagged areas include Manufacturing, Software-as-a-Service, Cloud, Automation, and Supply Chain.
+overview: 'Factory publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Automations API and Computers API. Tagged areas include Manufacturing, Software-as-a-Service, Cloud, Automation, and Supply Chain.
 
 
   The Factory catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Factory''s developer surface includes CLI, changelog, getting-started guide, API reference, documentation, pricing, support, and 21 more developer resources.'
+  Factory''s developer surface includes CLI, changelog, getting-started guide, API reference, documentation, pricing, support, and 26 more developer resources.'
 plans:
 - name: Factory Plans Pricing
   plan_count: 6
   slug: factory-plans-pricing
-random_paper: 16
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -239,29 +276,46 @@ rules:
   slug: factory-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.78
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 63.8
+    artifact_dirs: 32
+    catalog_earned: 66.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 51.3
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.3
+  delta: 1.3
   facets:
-    access_clarity: 59.2
+    access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 43.8
-    developer_ergonomics: 28.6
-    discoverability: 74.1
-    operational_transparency: 15.8
+    contract_quality: 47.7
+    developer_ergonomics: 50.0
+    discoverability: 75.0
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.5
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -276,10 +330,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

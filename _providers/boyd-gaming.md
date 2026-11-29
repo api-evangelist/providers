@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -107,6 +111,31 @@ common:
   title: ''
   type: Blog
   url: https://www.boydgaming.com/company/news
+- group: commercial
+  href: https://artifacts.apis.io/boyd-gaming/terms/boyd-gaming-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boyd-gaming-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boyd-gaming/privacy/boyd-gaming-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boyd-gaming-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/boyd-gaming/eligibility/boyd-gaming-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/boyd-gaming-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/boyd-gaming/ai-preferences/boyd-gaming-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/boyd-gaming-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/boyd-gaming/data-license/boyd-gaming-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/boyd-gaming-data-license.yml
 coverage:
   checked: '2026-09-04'
   detail: Boyd Gaming is a casino operator whose software ships only as end-user apps (Boyd Rewards, Boyd Sports, Stardust Social Casino) - no api./developer./developers. subdomain resolves, the 368-URL corporate sitemap contains no API, developer or integration page, and every OpenAPI/GraphQL/MCP/agent-card probe across nine Boyd hosts either 404d or returned an HTML catch-all shell.
@@ -132,7 +161,7 @@ network: true
 overview: 'Boyd Gaming is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Gaming, Casinos, Hospitality, Sports Betting, and Loyalty Programs.
 
 
-  Boyd Gaming''s developer surface includes support, engineering blog, and 14 more developer resources.'
+  Boyd Gaming''s developer surface includes support, engineering blog, and 19 more developer resources.'
 press:
 - date: ''
   title: Hotels, Casinos, & Shows | Boyd
@@ -149,35 +178,47 @@ press:
 - date: ''
   title: Home - Boyd | Trusted Innovation
   url: https://www.boydcorp.com/
-random_paper: 22
+random_paper: 10
 score:
   band: emerging
-  composite: 12.5
+  composite: 14.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 13.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.53
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.2
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 4.3
+    operational_transparency: 9.5
+  previous_composite: 14.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -129,7 +133,18 @@ overview: 'Sender is profiled on the [APIs.io](https://apis.io/) network. Tagged
 random_paper: 17
 score:
   band: emerging
-  composite: 19.8
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 19.5
+      score: 20.5
+      weight: 0.15
+    base: 19.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.56
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -144,8 +159,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 19.8
+    operational_transparency: 16.7
+  previous_composite: 19.6
   provenance:
     conformance: first-party
   regulatory:
@@ -154,8 +169,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

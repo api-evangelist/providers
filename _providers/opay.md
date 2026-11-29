@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Opay Agentic Access
+  name: OPay Agentic Access
   operation_count: 5
   slug: opay-agentic-access
   summary_line: 5 operations · 4 acting
@@ -202,6 +206,16 @@ common:
   title: ''
   type: PlayStore
   url: https://play.google.com/store/apps/details?id=team.opay.pay
+- group: commercial
+  href: https://artifacts.apis.io/opay/terms/opay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/opay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/opay/eligibility/opay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/opay-eligibility.yml
 created: '2026-05-24'
 description: OPay is a Nigerian mobile money and fintech super-app operated by Blue Ridge Microfinance Bank (OPay Digital Services Limited) and majority-owned by Opera Limited with backing from SoftBank Vision Fund 2, Sequoia China, DragonBall Capital, and 9F Group. Launched in 2018 and headquartered in Lagos, OPay serves tens of millions of Nigerian consumers, merchants, and agents with wallet accounts, free interbank transfers, the OPay Debit Card, OWealth (daily-interest savings powered by OPay Microfinance Bank), bill payments, airtime/data top-ups, BNPL (OBuy / OPay Easy Buy), and the OPay POS / agent banking network. For developers and merchants, OPay exposes the OPay Cashier / OPay Checkout API — a REST API for accepting payments via 3DS bank cards, bank transfer, USSD, bank account, POS, OPay wallet QR, and reference codes, with hosted Express Checkout, server-to-server APIs, callback webhooks, refund and query operations, a PHP gateway SDK, and a WooCommerce plugin. Sandbox and
   production environments are available at testapi.opaycheckout.com and liveapi.opaycheckout.com, with HMAC-SHA512 signature authentication and per-merchant public/private key pairs issued from the OPay merchant dashboard.
@@ -263,8 +277,8 @@ overview: 'OPay is listed with 3 APIs on the [APIs.io](https://apis.io/) network
   The OPay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OPay''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, API reference, sandbox, and 24 more developer resources.'
-random_paper: 9
+  OPay''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, API reference, sandbox, and 26 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -280,9 +294,26 @@ rules:
   slug: opay-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 19.5
+      score: 5.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.71
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -290,12 +321,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 50.1
+    contract_quality: 57.4
     developer_ergonomics: 61.9
     discoverability: 71.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -303,7 +334,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 34.6
+  previous_composite: 36.7
   provenance:
     agentic_access: derived
     contracts:
@@ -316,9 +347,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -326,11 +357,11 @@ score:
 screenshot: https://apis.io/screenshots/opay/opay-2026-06-20T190727.png
 security:
 - kind: authentication
-  name: Opay Authentication
+  name: OPay Authentication
   slug: opay-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Opay Domain Security
+  name: OPay Domain Security
   slug: opay-domain-security
   summary_line: TLSv1.3
 slug: opay

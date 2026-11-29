@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: The Spin HTTP Trigger API handles incoming HTTP requests and routes them to the appropriate Spin component. Components receive an HTTP request object and return an HTTP response. Supported via the Spi
@@ -160,6 +164,16 @@ common:
   title: ''
   type: X
   url: https://twitter.com/fermyon
+- group: commercial
+  href: https://artifacts.apis.io/spin/terms/spin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spin-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/spin/data-license/spin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spin-data-license.yml
 created: '2026-03-26'
 description: Spin is an open source framework by Fermyon for building and running fast, secure, and composable cloud microservices with WebAssembly. Spin provides a developer experience for creating event-driven serverless applications that compile to WebAssembly and run on any platform that supports the Spin runtime including local dev environments, Kubernetes (via SpinKube), and Fermyon Cloud.
 examples:
@@ -199,12 +213,12 @@ overview: 'Spin is listed with 5 APIs on the [APIs.io](https://apis.io/) network
   The Spin catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Spin''s developer surface includes documentation, getting-started guide, release notes, engineering blog, and 20 more developer resources.'
+  Spin''s developer surface includes documentation, getting-started guide, release notes, engineering blog, and 22 more developer resources.'
 plans:
 - name: Spin Plans Pricing
   plan_count: 3
   slug: spin-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Spin Rate Limits
@@ -235,9 +249,25 @@ rules:
   slug: spin-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 7.68
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 23.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.25
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
@@ -245,24 +275,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 10.7
-    developer_ergonomics: 15.5
+    contract_quality: 12.7
+    developer_ergonomics: 17.9
     discoverability: 53.6
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 28.7
+  previous_composite: 30.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

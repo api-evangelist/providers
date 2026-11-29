@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Puckapi Com Agentic Access
+  name: puckapi-com Agentic Access
   operation_count: 22
   slug: puckapi-com-agentic-access
   summary_line: 22 operations
@@ -56,33 +60,108 @@ apis:
   baseurl_source: declared
   description: The Basic lookup API from puckapi-com — 3 operation(s) for basic lookup.
   name: puckapi-com Basic lookup API
+  phrasing_intents:
+  - id: get_standings
+    intent: Get team standings
+    question: Where do teams rank in their division or conference?
+  - id: get_schedule
+    intent: Get upcoming games
+    question: What games are coming up for a team?
+  - id: search_players
+    intent: Search NHL players by name
+    question: How do I look up a player by name?
+  phrasing_ops: 3
   slug: puckapi-com-basic-lookup-api
 - baseURL: https://mcp.puckapi.com
   baseurl_source: declared
   description: The Model projections API from puckapi-com — 1 operation(s) for model projections.
   name: puckapi-com Model projections API
+  phrasing_intents:
+  - id: get_prop_projections
+    intent: Get projected stat lines for tonight's NHL players
+    question: What are the projected goals, assists and shots for tonight's NHL skaters?
+  phrasing_ops: 1
   slug: puckapi-com-model-projections-api
 - baseURL: https://mcp.puckapi.com
   baseurl_source: declared
   description: The Multi-table API from puckapi-com — 9 operation(s) for multi-table.
   name: puckapi-com Multi Table API
+  phrasing_intents:
+  - id: get_game_detail
+    intent: Get full game detail with teams, odds and goalies
+    question: Which team played in a given NHL game and who started in goal?
+  - id: get_head_to_head
+    intent: Compare two teams' head-to-head record
+    question: How have two teams done against each other in recent seasons?
+  - id: get_odds
+    intent: Get betting lines for a game or season
+    question: What were the closing puck lines for every bookmaker in a game?
+  - id: get_player_props
+    intent: Get player prop lines for a game
+    question: What were the over/under lines for a player in a game?
+  - id: get_prop_history
+    intent: See a player's history against his prop line
+    question: How has a player performed against his points prop over time?
+  - id: get_plays
+    intent: Get play-by-play events for a game
+    question: Who scored goals and took shots in a game, and from where?
+  - id: get_shot_map
+    intent: Get shot locations for a game or season
+    question: Where did a team shoot from in a game?
+  - id: get_shifts
+    intent: Get who was on the ice and when
+    question: Which players were on the ice in a game and how long?
+  phrasing_ops: 9
   slug: puckapi-com-multi-table-api
 - baseURL: https://mcp.puckapi.com
   baseurl_source: declared
   description: The Static reference API from puckapi-com — 1 operation(s) for static reference.
   name: puckapi-com Static reference API
+  phrasing_intents:
+  - id: list_teams
+    intent: List NHL teams
+    question: What are the abbreviations of the 32 active NHL teams?
+  phrasing_ops: 1
   slug: puckapi-com-static-reference-api
 - baseURL: https://mcp.puckapi.com
   baseurl_source: declared
   description: The Stats + aggregation API from puckapi-com — 7 operation(s) for stats + aggregation.
   name: puckapi-com Stats + aggregation API
+  phrasing_intents:
+  - id: get_team_stats
+    intent: Get a team's full stats
+    question: How do I get a team's record, goals for and against, and 5v5 possession for the current season?
+  - id: get_games
+    intent: Search past and future games
+    question: Which teams played on a particular date?
+  - id: get_player_stats
+    intent: Get a player's bio and stats
+    question: How do I get a player's bio, team and physical attributes?
+  - id: get_goalie_stats
+    intent: Rank or compare goalies
+    question: How do I rank goalies by save percentage or GAA?
+  - id: get_skater_season_stats
+    intent: Rank or compare skaters
+    question: How do I rank skaters by points or goals?
+  - id: get_player_game_log
+    intent: Get a player's game-by-game log
+    question: How do I see a player's goals, assists and shots game by game?
+  - id: get_predictions
+    intent: Get win probabilities for today's games
+    question: What are the model's win probabilities for today's NHL games?
+  phrasing_ops: 7
   slug: puckapi-com-stats-aggregation-api
 - baseURL: https://mcp.puckapi.com
   baseurl_source: declared
   description: The Time-series API from puckapi-com — 1 operation(s) for time-series.
   name: puckapi-com Time Series API
+  phrasing_intents:
+  - id: get_line_movement
+    intent: Get how betting lines moved over time
+    question: How did the betting line on a game move over time?
+  phrasing_ops: 1
   slug: puckapi-com-time-series-api
-artifact_total: 17
+artifact_total: 18
 common:
 - group: agent
   href: https://artifacts.apis.io/puckapi-com/agentic-access/puckapi-com-agentic-access.yml
@@ -245,8 +324,41 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/puckapi
+- group: commercial
+  href: https://artifacts.apis.io/puckapi-com/terms/puckapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/puckapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/puckapi-com/privacy/puckapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/puckapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/puckapi-com/eligibility/puckapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/puckapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/puckapi-com/ai-preferences/puckapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/puckapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/puckapi-com/data-license/puckapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/puckapi-com-data-license.yml
 created: '2026-10-31'
 description: PuckAPI provides comprehensive hockey data through a REST API and Model Context Protocol (MCP) server. It offers NHL and PWHL statistics, play‑by‑play data, expected goals, and betting odds. Users can start for free with 500 credits per month and upgrade to paid plans for higher limits. The service includes detailed documentation, pricing information, and support channels.
+finops:
+- has_sources: true
+  method: derived
+  name: puckapi-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: puckapi-com-finops
+  template: true
 image: https://puckapi.com/opengraph-image?8a6b7f7b7786f567
 layout: provider
 mcp_servers:
@@ -257,21 +369,21 @@ modified: '2026-10-31'
 name: puckapi-com
 nav: Providers
 network: true
-overview: 'puckapi-com publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Basic lookup API, Model projections API, Multi Table API, and 3 more. Tagged areas include Sports, Hockey, Data, and Statistics.
+overview: 'puckapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Basic lookup API, Model projections API, Multi Table API, and 3 more. Tagged areas include Sports, Hockey, Data, and Statistics.
 
 
   The puckapi-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  puckapi-com''s developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 28 more developer resources.'
+  puckapi-com''s developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 33 more developer resources.'
 plans:
-- name: Puckapi Com Plans Pricing
+- name: puckapi-com Plans Pricing
   plan_count: 4
   slug: puckapi-com-plans-pricing
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 2
-  name: Puckapi Com Rate Limits
+  name: puckapi-com Rate Limits
   slug: puckapi-com-rate-limits
 rules:
 - authorship: generated
@@ -287,29 +399,52 @@ rules:
     warn: 1
   slug: puckapi-com-rules
 scopes:
-- name: Puckapi Com Scopes
+- name: puckapi-com Scopes
   scope_count: 0
   slug: puckapi-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 50.2
+  band: strong
+  composite: 63.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.02
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 57.8
     catalog_earned_first_party: 20.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 51.4
-    developer_ergonomics: 45.8
-    discoverability: 56.7
-    operational_transparency: 39.5
-  previous_composite: 63.4
+    contract_quality: 58.0
+    developer_ergonomics: 70.8
+    discoverability: 66.7
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -325,22 +460,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/puckapi-com/puckapi-com-2026-11-03T141710.png
 security:
 - kind: authentication
-  name: Puckapi Com Authentication
+  name: puckapi-com Authentication
   slug: puckapi-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Puckapi Com Domain Security
+  name: puckapi-com Domain Security
   slug: puckapi-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

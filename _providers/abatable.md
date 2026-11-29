@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A hosted Model Context Protocol endpoint operated by Abatable at mcp.abatable.com, fronted by Cloudflare Access. It advertises itself as an OAuth protected resource under RFC 9728 and publishes RFC 84
@@ -147,6 +151,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/abatable-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/abatable/terms/abatable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/abatable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/abatable/privacy/abatable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abatable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/abatable/eligibility/abatable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/abatable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/abatable/ai-preferences/abatable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/abatable-ai-preferences.yml
 created: '2026-09-05'
 description: Abatable (legal entity Zero Imprint Ltd, London) operates a procurement and intelligence platform for environmental assets — principally voluntary carbon credits and CORSIA-eligible units. Buyers run structured RFPs against a network of 5,000+ project developers, commission tiered third-party due diligence, and monitor delivered portfolios from one dashboard; investors and developers buy the same market intelligence layer, built from 85,000+ transaction price points, vintage forward curves, country policy profiles and supply/demand tracking across 18,000+ projects in 23 registries. The company holds no inventory and represents no seller, and is funded by buyers rather than suppliers. The product is delivered as an authenticated SaaS application at app.abatable.com; there is no public developer program, no published API reference and no machine-readable contract, though the company does operate an undocumented, OAuth-gated Model Context Protocol server at mcp.abatable.com.
 image: https://cdn.prod.website-files.com/6a21901ab9e1e5d902f470f8/6a21901ab9e1e5d902f471a6_abatable-open-graph.jpg
@@ -162,12 +186,12 @@ network: true
 overview: 'Abatable is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Carbon Markets, Carbon Credits, Carbon Offsets, Environmental Assets, and Voluntary Carbon Market.
 
 
-  Abatable''s developer surface includes engineering blog, support, YouTube channel, authentication, and 18 more developer resources.'
+  Abatable''s developer surface includes engineering blog, support, YouTube channel, authentication, and 22 more developer resources.'
 plans:
 - name: Abatable Plans Pricing
   plan_count: 0
   slug: abatable-plans-pricing
-random_paper: 20
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Abatable Rate Limits
@@ -179,9 +203,20 @@ scopes:
   summary_line: 14 scopes · authorizationCode
 score:
   band: emerging
-  composite: 23.2
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 23.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.11
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -189,13 +224,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 23.2
+    operational_transparency: 11.9
+  previous_composite: 25.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -204,9 +239,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

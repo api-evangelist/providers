@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -91,6 +95,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lemonaide-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lemonaide/terms/lemonaide-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lemonaide-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lemonaide/privacy/lemonaide-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lemonaide-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lemonaide/eligibility/lemonaide-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lemonaide-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lemonaide/data-license/lemonaide-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lemonaide-data-license.yml
 created: '2026-07-17'
 description: Lemonaide is a Bangkok-headquartered B2B used-car and insurtech platform operating across Southeast Asia, positioning itself as a technology and services layer that reduces asymmetric information in the automotive market. The company sells software to used-car dealerships and insurers, including a Dealer Management System, a Dealer CRM with microtargeting, and a Digital Escrow settlement product, alongside operated services such as after-sales BPO, warranty third-party administration, 24-hour digital roadside assistance, vehicle inspection, and repair-workshop audit assessment. Lemonaide states that more than 2,000 dealers use its platform and names Carro, Carsome, and Toyota Sure among its partners. It is backed by 500 Global. As of this enrichment pass Lemonaide publishes no public developer portal, API documentation, or machine-readable API surface.
 image: https://lemonaide.co.th/wp-content/uploads/2024/04/lemonaide-logo.png
@@ -102,13 +126,24 @@ network: true
 overview: 'Lemonaide is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Automotive, Used Cars, Insurance, and Insurtech.
 
 
-  Lemonaide''s developer surface includes engineering blog, support, signup flow, and 9 more developer resources.'
+  Lemonaide''s developer surface includes engineering blog, support, signup flow, and 13 more developer resources.'
 random_paper: 6
 score:
   band: emerging
-  composite: 13.4
+  composite: 14.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.31
+      facet: regulatory
+      mean: 16.6
+      score: 7.9
+      weight: 0.15
+    base: 15.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.22
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -116,7 +151,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -129,7 +164,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 13.4
+  previous_composite: 14.2
   provenance:
     conformance: first-party
   regulatory:
@@ -137,9 +172,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 13.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

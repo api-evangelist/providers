@@ -13,22 +13,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,31 +39,136 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.moosend.com/v3
   baseurl_source: declared
   description: The Campaigns API from Moosend — 19 operation(s) for campaigns.
   name: Moosend Campaigns API
+  phrasing_intents:
+  - id: getAllCampaigns
+    intent: List all campaigns in the account
+    question: Can I get a list of every campaign in my account with details?
+  - id: getCampaignsByPage
+    intent: List campaigns page by page
+    question: How do I page through campaigns when there are many?
+  - id: getCampaignsByPageAndPagesize
+    intent: Page through campaigns
+    question: How do I fetch a page of campaigns when there are too many to list at once?
+  - id: gettingCampaignDetails
+    intent: Get a campaign's full details
+    question: What does a specific campaign include beyond its subject?
+  - id: gettingAllYourSenders
+    intent: List active senders
+    question: Which sender addresses can I use when sending newsletters?
+  - id: gettingSenderDetails
+    intent: Look up a sender's details
+    question: How do I check whether an email address is one of my senders?
+  - id: cloningAnExistingCampaign
+    intent: Copy an existing campaign
+    question: Can I make a copy of a campaign I already created?
+  - id: creatingADraftCampaign
+    intent: Create a draft campaign
+    question: How do I create an email campaign that I can edit and test before sending?
+  phrasing_ops: 19
   slug: moosend-campaigns-api
 - baseURL: https://api.moosend.com/v3
   baseurl_source: declared
   description: The Mailing Lists API from Moosend — 9 operation(s) for mailing lists.
   name: Moosend Mailing Lists API
+  phrasing_intents:
+  - id: gettingAllActiveMailingLists
+    intent: List all active mailing lists
+    question: Which mailing lists do I have in my account?
+  - id: gettingAllActiveMailingListsWithPaging
+    intent: List active mailing lists, page by page
+    question: How do I page through a large set of mailing lists?
+  - id: gettingMailingListDetails
+    intent: Get a mailing list's details
+    question: What are the details of a specific mailing list?
+  - id: creatingAMailingList
+    intent: Create a mailing list
+    question: How do I create a new empty mailing list?
+  - id: updatingAMailingList
+    intent: Rename or update a mailing list
+    question: How do I rename an existing mailing list?
+  - id: deletingAMailingList
+    intent: Delete a mailing list
+    question: How do I permanently delete a mailing list?
+  - id: creatingACustomField
+    intent: Create a custom field in a mailing list
+    question: How do I add a custom field, like a dropdown, to a mailing list?
+  - id: updatingACustomField
+    intent: Update a custom field in a mailing list
+    question: How do I change the options of an existing dropdown custom field?
+  phrasing_ops: 9
   slug: moosend-mailing-lists-api
 - baseURL: https://api.moosend.com/v3
   baseurl_source: declared
   description: The Segments API from Moosend — 8 operation(s) for segments.
   name: Moosend Segments API
+  phrasing_intents:
+  - id: gettingSegments
+    intent: List segments and their criteria of a list
+    question: What criteria make up each segment on a mailing list?
+  - id: gettingSegmentDetails
+    intent: Get a segment's criteria
+    question: What criteria make up a particular segment?
+  - id: gettingSegmentSubscribers
+    intent: List the subscribers a segment returns
+    question: Who are the subscribers that match a segment's criteria?
+  - id: creatingANewEmptySegment
+    intent: Create an empty segment on a mailing list
+    question: How do I create a new segment with no rules?
+  - id: updatingASegment
+    intent: Update a segment's name, criteria or match type
+    question: Can I rename an existing segment?
+  - id: addingCriteriaToSegments
+    intent: Add a rule to an existing segment
+    question: How do I add another condition to a segment that already has some rules?
+  - id: updatingSegmentCriteria
+    intent: Update an existing segment criterion
+    question: Can I change the value of a criterion already in a segment?
+  - id: deletingASegment
+    intent: Delete a segment from a mailing list
+    question: How do I remove a segment I no longer need?
+  phrasing_ops: 8
   slug: moosend-segments-api
 - baseURL: https://api.moosend.com/v3
   baseurl_source: declared
   description: The Subscribers API from Moosend — 11 operation(s) for subscribers.
   name: Moosend Subscribers API
+  phrasing_intents:
+  - id: gettingSubscribers
+    intent: List subscribers in a mailing list
+    question: How do I get everyone signed up on a mailing list?
+  - id: getSubscriberByEmailAddress
+    intent: Find a subscriber by email
+    question: How do I look up one subscriber's information by email address?
+  - id: getSubscriberById
+    intent: Look up a subscriber by unique id
+    question: How do I fetch a subscriber using their unique internal id?
+  - id: addingSubscribers
+    intent: Add or update one subscriber
+    question: How do I add a new person to a mailing list?
+  - id: addingMultipleSubscribers
+    intent: Add many subscribers at once
+    question: Can I import a batch of new contacts into a mailing list in one call?
+  - id: updatingASubscriber
+    intent: Update an existing subscriber
+    question: How do I change a subscriber's name or custom fields?
+  - id: unsubscribingSubscribersFromAccount
+    intent: Unsubscribe someone from the whole account
+    question: How do I unsubscribe a contact from every mailing list on my account?
+  - id: unsubscribingSubscribersFromMailingList
+    intent: Unsubscribe someone from one mailing list
+    question: How do I take a contact off just one mailing list?
+  phrasing_ops: 11
   slug: moosend-subscribers-api
 artifact_total: 18
 collections:
@@ -245,6 +353,11 @@ common:
   title: ''
   type: Overlay
   url: overlays/moosend-openapi-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/moosend/compliance/moosend-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/moosend-compliance.yml
 created: '2026-06-13'
 description: Moosend is an email marketing and automation platform with a REST API for managing mailing lists, campaigns, subscribers, automations, and tracking email performance metrics. The API uses HTTPS with API key authentication and provides programmatic access to email lists, subscriber management, campaign creation and scheduling, audience segmentation, transactional emails, and real-time reporting.
 finops:
@@ -266,18 +379,18 @@ modified: '2026-08-13'
 name: Moosend
 nav: Providers
 network: true
-overview: 'Moosend publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Mailing Lists API, Segments API, and 1 more. Tagged areas include Email Marketing, Marketing Automation, Campaigns, Mailing Lists, and Subscribers.
+overview: 'Moosend publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Campaigns API, Mailing Lists API, Segments API, and 1 more. Tagged areas include Email Marketing, Marketing Automation, Campaigns, Mailing Lists, and Subscribers.
 
 
   The Moosend catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Moosend''s developer surface includes authentication, documentation, API reference, support, signup flow, engineering blog, pricing, and 32 more developer resources.'
+  Moosend''s developer surface includes authentication, documentation, API reference, support, signup flow, engineering blog, pricing, and 33 more developer resources.'
 plans:
 - name: Moosend Plans Pricing
   plan_count: 7
   slug: moosend-plans-pricing
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 10
   name: Moosend Rate Limits
@@ -297,9 +410,26 @@ rules:
   slug: moosend-rules
 score:
   band: strong
-  composite: 63.7
+  composite: 62.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.07
+      facet: regulatory
+      mean: 20.4
+      score: 34.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 59.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.02
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 76.5
     catalog_earned_first_party: 24.0
     catalog_gap: 38.5
@@ -307,13 +437,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 55.0
+    contract_quality: 61.9
     developer_ergonomics: 50.6
     discoverability: 73.2
-    operational_transparency: 60.5
-  previous_composite: 63.7
+    operational_transparency: 57.1
+  previous_composite: 62.0
   provenance:
     conformance: derived
     contracts:
@@ -329,8 +459,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 34.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

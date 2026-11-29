@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Roblox Engine Api Agentic Access
+  name: Roblox Engine API Agentic Access
   operation_count: 21
   slug: roblox-engine-api-agentic-access
   summary_line: 21 operations · 10 acting
@@ -225,6 +229,31 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/roblox-engine-api/refs/heads/main/vocabulary/roblox-engine-api-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/roblox-engine-api/terms/roblox-engine-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/roblox-engine-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/roblox-engine-api/privacy/roblox-engine-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/roblox-engine-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/roblox-engine-api/eligibility/roblox-engine-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/roblox-engine-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/roblox-engine-api/ai-preferences/roblox-engine-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/roblox-engine-api-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/roblox-engine-api/data-license/roblox-engine-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/roblox-engine-api-data-license.yml
 created: '2024-11-07'
 description: Roblox provides a suite of developer APIs for building experiences on the Roblox platform. The Engine API documents all classes, data types, enumerations, functions, events, callbacks, and properties for in-experience scripting in Luau. The Open Cloud REST API provides external programmatic access to Roblox platform resources including experiences, places, data stores, users, groups, assets, messaging, and more. In March 2026 Roblox launched new unified Open Cloud reference documentation.
 examples:
@@ -237,7 +266,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Roblox Engine Api Finops
+  name: Roblox Engine API Finops
   primary_unit: request
   service_category: API
   slug: roblox-engine-api-finops
@@ -264,21 +293,21 @@ modified: '2026-05-19'
 name: Roblox Engine API
 nav: Providers
 network: true
-overview: 'Roblox Engine API publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Groups API, Messaging API, and 5 more. Tagged areas include Gaming, Game Development, Metaverse, Roblox, and Open Cloud.
+overview: 'Roblox Engine API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Assets API, Groups API, Messaging API, and 5 more. Tagged areas include Gaming, Game Development, Metaverse, Roblox, and Open Cloud.
 
 
   The Roblox Engine API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Roblox Engine API''s developer surface includes authentication, documentation, GitHub presence, engineering blog, and 16 more developer resources.'
+  Roblox Engine API''s developer surface includes authentication, documentation, GitHub presence, engineering blog, and 21 more developer resources.'
 plans:
-- name: Roblox Engine Api Plans Pricing
+- name: Roblox Engine API Plans Pricing
   plan_count: 3
   slug: roblox-engine-api-plans-pricing
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 5
-  name: Roblox Engine Api Rate Limits
+  name: Roblox Engine API Rate Limits
   slug: roblox-engine-api-rate-limits
 rules:
 - authorship: generated
@@ -306,9 +335,26 @@ rules:
   slug: roblox-open-cloud-rules
 score:
   band: developing
-  composite: 41.5
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.46
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
@@ -316,13 +362,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 27.3
-    contract_quality: 62.6
+    contract_quality: 68.1
     developer_ergonomics: 32.1
     discoverability: 57.1
-    operational_transparency: 23.7
-  previous_composite: 41.5
+    operational_transparency: 21.4
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     contracts:
@@ -336,8 +382,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -345,15 +391,15 @@ score:
 screenshot: https://apis.io/screenshots/roblox-engine-api/roblox-engine-api-2026-06-20T193143.png
 security:
 - kind: authentication
-  name: Roblox Engine Api Authentication
+  name: Roblox Engine API Authentication
   slug: roblox-engine-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Roblox Engine Api Domain Security
+  name: Roblox Engine API Domain Security
   slug: roblox-engine-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Roblox Engine Api Vulnerability Disclosure
+  name: Roblox Engine API Vulnerability Disclosure
   slug: roblox-engine-api-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: roblox-engine-api

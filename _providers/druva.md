@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.2
-  scored_at: '2026-11-06'
+  score: 55.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 172
   human_in_the_loop: 6
@@ -53,8 +57,8 @@ apis:
 - description: Druva's first-party hosted Model Context Protocol server. MCP-compatible AI clients connect to a single global endpoint over streamable HTTP, authenticate with 3-legged OAuth 2.1 and PKCE, and reach t
   name: Druva MCP Server
   slug: mcp
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: Accounts in your CloudRanger Organization
   name: Druva Accounts API
   slug: druva-accounts-api
@@ -98,8 +102,8 @@ apis:
   description: Lists the APIs to get information and perform operations on M365 Apps managed in Druva SaaS Apps.
   name: Druva App Management API
   slug: druva-app-management-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: Audit specific API functions
   name: Druva Audit API
   slug: druva-audit-api
@@ -118,13 +122,13 @@ apis:
   description: The Auth API from Druva — 1 operation(s) for auth.
   name: Druva Auth API
   slug: druva-auth-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: AutoScalingGroups specific API functions
   name: Druva Auto Scaling Groups API
   slug: druva-autoscalinggroups-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: AWS Account specific functions
   name: Druva Aws API
   slug: druva-aws-api
@@ -138,13 +142,13 @@ apis:
   description: The Azure SQL API from Druva — 4 operation(s) for azure sql.
   name: Druva Azure SQL API
   slug: druva-azure-sql-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: Backups in your CloudRanger Account
   name: Druva Backups API
   slug: druva-backups-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: The Buckets API from Druva — 1 operation(s) for buckets.
   name: Druva Buckets API
   slug: druva-buckets-api
@@ -158,8 +162,8 @@ apis:
   description: The CloudCache API from Druva — 1 operation(s) for cloudcache.
   name: Druva Cloud Cache API
   slug: druva-cloudcache-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: The Credential API from Druva — 1 operation(s) for credential.
   name: Druva Credential API
   slug: druva-credential-api
@@ -188,8 +192,8 @@ apis:
   description: The Data Protection API from Druva — 8 operation(s) for data protection.
   name: Druva Data Protection API
   slug: druva-data-protection-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: Disaster Recovery Plan specific API functions
   name: Druva Disaster Recovery Plans API
   slug: druva-disasterrecoveryplans-api
@@ -213,8 +217,8 @@ apis:
   description: Lists the APIs to get MSP Enterprise Workload reports data.
   name: Druva Enterprise Workloads Reports API
   slug: druva-enterprise-workloads-reports-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: Environments specific API functions
   name: Druva Environments API
   slug: druva-environments-api
@@ -238,8 +242,8 @@ apis:
   description: The File Server API from Druva — 13 operation(s) for file server.
   name: Druva File Server API
   slug: druva-file-server-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: File Level Search specific API functions
   name: Druva File Level Search API
   slug: druva-filelevelsearch-api
@@ -253,8 +257,8 @@ apis:
   description: The Hyper-V API from Druva — 8 operation(s) for hyper-v.
   name: Druva Hyper V API
   slug: druva-hyper-v-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: Jobs in your CloudRanger Account
   name: Druva Jobs API
   slug: druva-jobs-api
@@ -273,13 +277,13 @@ apis:
   description: The NAS API from Druva — 18 operation(s) for nas.
   name: Druva NAS API
   slug: druva-nas-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://govapis.druva.com
+  baseurl_source: contract
   description: The New Endpoint API from Druva — 1 operation(s) for new endpoint.
   name: Druva New Endpoint API
   slug: druva-new-endpoint-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: The Onboarding API from Druva — 2 operation(s) for onboarding.
   name: Druva Onboarding API
   slug: druva-onboarding-api
@@ -288,8 +292,8 @@ apis:
   description: The OracleDTC API from Druva — 12 operation(s) for oracledtc.
   name: Druva Oracle DTC API
   slug: druva-oracledtc-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: Your CloudRanger Organization and how to authenticate API Calls
   name: Druva Organization API
   slug: druva-organization-api
@@ -318,13 +322,13 @@ apis:
   description: List of APIs to get information of Events of Realize product in Druva Cloud.
   name: Druva Realize Events API
   slug: druva-realize-events-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: The Reports API from Druva — 12 operation(s) for reports.
   name: Druva Reports API
   slug: druva-reports-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: Resource specific API functions
   name: Druva Resources API
   slug: druva-resources-api
@@ -343,8 +347,8 @@ apis:
   description: The Restore SharePoint Online data API from Druva — 3 operation(s) for restore sharepoint online data.
   name: Druva Restore SharePoint Online data API
   slug: druva-restore-sharepoint-online-data-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: Restores in your CloudRanger Account
   name: Druva Restores API
   slug: druva-restores-api
@@ -353,13 +357,13 @@ apis:
   description: Lists the APIs to get MSP Salesforce reports data.
   name: Druva Salesforce Reports API
   slug: druva-salesforce-reports-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: Schedules in your CloudRanger Account
   name: Druva Schedules API
   slug: druva-schedules-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: The Scripts API from Druva — 7 operation(s) for scripts.
   name: Druva Scripts API
   slug: druva-scripts-api
@@ -368,8 +372,8 @@ apis:
   description: Lists of APIs to get information and perform operations on Sensitive Data Governance.
   name: Druva Sensitive Data Governance API
   slug: druva-sensitive-data-governance-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: Servers in your CloudRanger Account
   name: Druva Servers API
   slug: druva-servers-api
@@ -403,8 +407,8 @@ apis:
   description: Lists the APIs to get information about Storage Regions.
   name: Druva Storage Regions API
   slug: druva-storage-regions-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: Task specific API functions
   name: Druva Tasks API
   slug: druva-tasks-api
@@ -428,13 +432,13 @@ apis:
   description: List of APIs that helps to retrieve information and perform operations on Threat Watch. Threat Watch is an automated continuous monitoring feature that scans resources for threats every 8 hours.
   name: Druva Threat Watch API
   slug: druva-threat-watch-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://govapis.druva.com
+  baseurl_source: contract
   description: The Token API from Druva — 1 operation(s) for token.
   name: Druva Token API
   slug: druva-token-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: User specific API functions
   name: Druva User API
   slug: druva-user-api
@@ -448,8 +452,8 @@ apis:
   description: The VMware API from Druva — 11 operation(s) for vmware.
   name: Druva V Mware API
   slug: druva-vmware-api
-- baseURL: https://apis.druva.com
-  baseurl_source: declared
+- baseURL: https://api.cloudranger.com/202004
+  baseurl_source: contract
   description: AWS Volume specific API functions
   name: Druva Volumes API
   slug: druva-volumes-api
@@ -707,6 +711,31 @@ common:
   title: ''
   type: Console
   url: https://login.druva.com/
+- group: commercial
+  href: https://artifacts.apis.io/druva/terms/druva-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/druva-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/druva/privacy/druva-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/druva-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/druva/eligibility/druva-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/druva-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/druva/ai-preferences/druva-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/druva-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/druva/data-license/druva-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/druva-data-license.yml
 created: '2026-03-27'
 description: Druva is a cloud data protection and management company running the Druva Resilience Cloud, a fully managed SaaS platform for backup, disaster recovery, cyber resilience and data governance across endpoints, data centres, AWS and Azure workloads, and SaaS applications including Microsoft 365, Google Workspace, Salesforce, Dynamics 365, Entra ID and Okta. Druva publishes 19 first-party OpenAPI and Swagger definitions covering roughly 970 operations from its developer portal, advertised in an RFC 9727 API catalog document, spanning Endpoints and Data Governance, Enterprise Workloads, Cyber Resilience, AWS Native Workloads and CloudRanger, MSP tenant management, Platform administration and job management - each with a separate GovCloud contract where one exists. Authentication is OAuth 2.0 client credentials against a per-cloud token endpoint, and Druva also runs a first-party hosted MCP server at mcp.druva.com for AI agents.
 finops:
@@ -727,18 +756,18 @@ modified: '2026-09-06'
 name: Druva
 nav: Providers
 network: true
-overview: 'Druva publishes 86 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, AD/LDAP Management API, Admin Roles API, and 83 more. Tagged areas include Backup, Cyber Resilience, Data Protection, Disaster Recovery, and SaaS Backup.
+overview: 'Druva publishes 19 API contracts, indexed on the [APIs.io](https://apis.io/) network as 86 APIs, including Accounts API, AD/LDAP Management API, Admin Roles API, and 83 more. Tagged areas include Backup, Cyber Resilience, Data Protection, Disaster Recovery, and SaaS Backup.
 
 
   The Druva catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Druva''s developer surface includes authentication, documentation, API reference, support, GitHub presence, engineering blog, changelog, and 42 more developer resources.'
+  Druva''s developer surface includes authentication, documentation, API reference, support, GitHub presence, engineering blog, changelog, and 47 more developer resources.'
 plans:
 - name: Druva Plans Pricing
   plan_count: 0
   slug: druva-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Druva Rate Limits
@@ -763,41 +792,64 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: strong
-  composite: 57.4
+  composite: 59.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.0
+      facet: regulatory
+      mean: 13.3
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 54.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.74
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 56.4
+    contract_quality: 60.3
     developer_ergonomics: 62.5
-    discoverability: 80.0
-    operational_transparency: 42.1
-  previous_composite: 55.4
+    discoverability: 90.0
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 74.1
+      marker_coverage: 45.9
       total: 85
     mcp: first-party
     skills: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    matched_via: tags
+    regime: Government & Public Sector
+    regime_id: government
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -840,7 +892,7 @@ tags:
 - Enterprise Workloads
 - MSP
 - Legal Hold
-- GovCloud
+- Gov Cloud
 - MCP
 website: https://www.druva.com
 ---

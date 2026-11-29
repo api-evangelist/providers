@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -169,7 +173,7 @@ modified: '2026-06-21'
 name: Colossyan
 nav: Providers
 network: true
-overview: 'Colossyan publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Avatars API, Experimental API, Generated Videos API, and 2 more. Tagged areas include Artificial Intelligence, Video Generation, Avatars, and Learning and Development.
+overview: 'Colossyan publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Avatars API, Experimental API, Generated Videos API, and 2 more. Tagged areas include Artificial Intelligence, Video Generation, Avatars, and Learning and Development.
 
 
   The Colossyan catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -180,7 +184,7 @@ plans:
 - name: Colossyan Plans Pricing
   plan_count: 5
   slug: colossyan-plans-pricing
-random_paper: 3
+random_paper: 25
 rate_limits:
 - limit_count: 4
   name: Colossyan Rate Limits
@@ -200,7 +204,24 @@ rules:
   slug: colossyan-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 17.9
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.32
   coverage:
     artifact_dirs: 16
     catalog_earned: 51.5
@@ -208,15 +229,15 @@ score:
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 13.6
-    contract_quality: 48.1
+    contract_quality: 52.4
     developer_ergonomics: 32.1
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 36.1
+    discoverability: 64.3
+    operational_transparency: 11.9
+  previous_composite: 35.3
   provenance:
     agentic_access: derived
     contracts:
@@ -229,9 +250,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

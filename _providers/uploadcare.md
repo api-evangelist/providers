@@ -16,21 +16,25 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,63 +42,187 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 24
+- acting_count: 18
   human_in_the_loop: 0
   name: Uploadcare Agentic Access
-  operation_count: 44
+  operation_count: 35
   slug: uploadcare-agentic-access
-  summary_line: 44 operations · 24 acting
+  summary_line: 35 operations · 18 acting
 api_count: 2
 apis:
 - baseURL: https://api.uploadcare.com
   baseurl_source: declared
   description: An `Add-On` is an application implemented by Uploadcare that accepts uploaded files as an input and can produce other files and/or [appdata](#operation/fileInfo) as an output.
   name: Uploadcare Add-Ons API
+  phrasing_intents:
+  - id: awsRekognitionExecute
+    intent: Detect labels in an image with Rekognition
+    question: How do I get AWS Rekognition to label the objects in an uploaded image?
+  - id: awsRekognitionExecutionStatus
+    intent: Check Rekognition label detection status
+    question: Has my Rekognition label detection finished?
+  - id: awsRekognitionDetectModerationLabelsExecute
+    intent: Detect adult content with Rekognition
+    question: Can I check an image for adult content with Rekognition?
+  - id: awsRekognitionDetectModerationLabelsExecutionStatus
+    intent: Check Rekognition moderation status
+    question: Has my Rekognition moderation check finished?
+  - id: ucClamavVirusScanExecute
+    intent: Scan a file for viruses with ClamAV
+    question: How do I scan an uploaded file for viruses?
+  - id: ucClamavVirusScanExecutionStatus
+    intent: Check ClamAV virus scan status
+    question: Has my ClamAV virus scan finished?
+  - id: removeBgExecute
+    intent: Remove the background from an image
+    question: How do I remove the background from a photo with remove.bg?
+  - id: removeBgExecutionStatus
+    intent: Check remove.bg background removal status
+    question: Has my background removal finished?
+  phrasing_ops: 8
   slug: uploadcare-add-ons-api
 - baseURL: https://api.uploadcare.com
   baseurl_source: declared
   description: The Conversion API from Uploadcare — 5 operation(s) for conversion.
   name: Uploadcare Conversion API
+  phrasing_intents:
+  - id: documentConvertInfo
+    intent: Check a document's format and conversion options
+    question: What format is a document and which conversions are possible?
+  - id: documentConvert
+    intent: Convert documents to another format
+    question: How do I convert a PDF into Word or another format?
+  - id: documentConvertStatus
+    intent: Check a document conversion job
+    question: Has my document conversion finished?
+  - id: videoConvert
+    intent: Convert and process videos
+    question: How do I convert a video to MP4 or WebM?
+  - id: videoConvertStatus
+    intent: Check a video processing job
+    question: Has my video processing finished?
+  phrasing_ops: 5
   slug: uploadcare-conversion-api
 - baseURL: https://api.uploadcare.com
   baseurl_source: declared
   description: The File API from Uploadcare — 6 operation(s) for file.
   name: Uploadcare File API
+  phrasing_intents:
+  - id: filesList
+    intent: List files in the project
+    question: Which files have been uploaded to my Uploadcare project?
+  - id: storeFile
+    intent: Store a file permanently
+    question: How do I make an uploaded file available permanently instead of it being deleted after 24 hours?
+  - id: deleteFileStorage
+    intent: Delete a stored file
+    question: How do I remove a file from storage?
+  - id: fileInfo
+    intent: Get information about a file
+    question: What is the size, type and upload date of a file?
+  - id: filesStoring
+    intent: Store several files at once
+    question: Can I store many files in one request?
+  - id: filesDelete
+    intent: Delete several files at once
+    question: Can I delete multiple files in one request?
+  - id: createLocalCopy
+    intent: Copy a file to local storage
+    question: How do I copy an uploaded file into my own storage?
+  - id: createRemoteCopy
+    intent: Copy a file to an S3 bucket
+    question: How do I copy a file into my own S3 bucket?
+  phrasing_ops: 8
   slug: uploadcare-file-api
-- baseURL: https://api.uploadcare.com
-  baseurl_source: declared
+- baseURL: https://ucarecdn.com
+  baseurl_source: contract
   description: 'There are a few ways to get information about uploaded file. One of them is on-the-fly with a request to CDN. Note: Other APIs also let you read file info: [after Upload](/docs/api/upload/upload/file-'
   name: Uploadcare File information API
+  phrasing_intents:
+  - id: fileInfoJson
+    intent: Get file information as JSON
+    question: What are the dimensions and metadata of an uploaded file?
+  phrasing_ops: 1
   slug: uploadcare-file-information-api
 - baseURL: https://api.uploadcare.com
   baseurl_source: declared
   description: File metadata is additional, arbitrary data, associated with uploaded file. As an example, you could store unique file identifier from your system. Metadata is key-value data. You can specify up to 50
   name: Uploadcare File metadata API
+  phrasing_intents:
+  - id: _fileMetadata
+    intent: Get all metadata for a file
+    question: What metadata keys and values are stored on a file?
+  - id: fileMetadataKey
+    intent: Get one metadata key's value
+    question: What value does a specific metadata key hold on a file?
+  - id: updateFileMetadataKey
+    intent: Set or update a metadata key
+    question: How do I set a metadata value on a file?
+  - id: deleteFileMetadataKey
+    intent: Delete a metadata key
+    question: Can I remove a metadata key from a file?
+  phrasing_ops: 4
   slug: uploadcare-file-metadata-api
-- baseURL: https://api.uploadcare.com
-  baseurl_source: declared
+- baseURL: https://ucarecdn.com
+  baseurl_source: contract
   description: 'Your original filenames can be accessed via [REST API](/docs/api/rest/). Make a request to receive a JSON response with file parameters including `original_filename`. You can set an optional filename '
   name: Uploadcare File names API
+  phrasing_intents:
+  - id: fileWithName
+    intent: Download a file with a custom name
+    question: How do I download a file using a custom filename?
+  phrasing_ops: 1
   slug: uploadcare-file-names-api
 - baseURL: https://api.uploadcare.com
   baseurl_source: declared
   description: The Group API from Uploadcare — 2 operation(s) for group.
   name: Uploadcare Group API
+  phrasing_intents:
+  - id: groupsList
+    intent: List file groups
+    question: Which file groups have I uploaded?
+  - id: groupInfo
+    intent: Get a file group
+    question: How many files are in a particular group?
+  - id: deleteGroup
+    intent: Delete a file group
+    question: Does deleting a group remove its files too?
+  phrasing_ops: 3
   slug: uploadcare-group-api
 - baseURL: https://api.uploadcare.com
   baseurl_source: declared
   description: The Project API from Uploadcare — 1 operation(s) for project.
   name: Uploadcare Project API
+  phrasing_intents:
+  - id: projectInfo
+    intent: Get information about my UploadCare project
+    question: What is the name and limits of my UploadCare project?
+  phrasing_ops: 1
   slug: uploadcare-project-api
 - baseURL: https://api.uploadcare.com
   baseurl_source: declared
   description: The Webhook API from Uploadcare — 3 operation(s) for webhook.
   name: Uploadcare Webhook API
+  phrasing_intents:
+  - id: webhooksList
+    intent: List project webhooks
+    question: Which webhooks are subscribed to in my project?
+  - id: webhookCreate
+    intent: Subscribe a URL to a webhook
+    question: How do I get notified when a file is uploaded to my project?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: Can I change the target URL of an existing webhook?
+  - id: webhookUnsubscribe
+    intent: Unsubscribe and delete a webhook
+    question: How do I stop a webhook from firing by deleting it?
+  phrasing_ops: 4
   slug: uploadcare-webhook-api
 artifact_total: 38
 collections:
@@ -132,6 +260,11 @@ collections:
   name: URL API Reference Add-Ons Webhook API
   slug: open-uploadcare-webhook-api
 common:
+- group: other
+  href: https://artifacts.apis.io/uploadcare/capabilities/uploadcare-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/uploadcare-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/uploadcare/agentic-access/uploadcare-agentic-access.yml
   title: ''
@@ -278,22 +411,22 @@ jsonld:
   property_count: 22
   slug: uploadcare-context
 layout: provider
-modified: 2026-06-12
+modified: '2026-06-12'
 name: Uploadcare
 nav: Providers
 network: true
-overview: 'Uploadcare publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Add-Ons API, Conversion API, File API, and 6 more. Tagged areas include File Upload, File Management, CDN, Image Transformation, and Document Conversion.
+overview: 'Uploadcare publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Add-Ons API, Conversion API, File API, and 6 more. Tagged areas include File Upload, File Management, CDN, Image Transformation, and Document Conversion.
 
 
   The Uploadcare catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Uploadcare''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, and 17 more developer resources.'
+  Uploadcare''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, and 18 more developer resources.'
 plans:
 - name: Uploadcare Plans Pricing
   plan_count: 4
   slug: uploadcare-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Uploadcare Rate Limits
@@ -312,9 +445,26 @@ rules:
   slug: uploadcare-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.1
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.38
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 58.8
     catalog_earned_first_party: 0.0
     catalog_gap: 56.3
@@ -322,13 +472,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 58.9
+    contract_quality: 65.5
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 37.1
+    discoverability: 73.2
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
     contracts:
@@ -342,8 +498,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

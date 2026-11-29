@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-11-06'
+  score: 15.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: SOAP interface definitions published by AgID for the exchange of protocolled electronic administrative documents between Areas of Homogeneous Organization (AOO mittente / AOO destinataria), part of Ag
@@ -155,6 +159,21 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/teamdigitale/dati-semantic-schema-editor/blob/80bf9d6cfd2dc9b146401e990972a2a0d1943198/.spectral/rulesets/.openapirc.yml
+- group: commercial
+  href: https://artifacts.apis.io/agid/terms/agid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agid/privacy/agid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agid-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/agid/data-license/agid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agid-data-license.yml
 created: '2026-10-09'
 description: AgID (Agenzia per l'Italia Digitale) is the Italian government agency for digital innovation in the public administration, describing itself as "innovazione al servizio della PA e dei cittadini. Regolamentazione e certificazioni digitali." It publishes national technical guidelines (Linee Guida), oversees accessibility, open data and open-source reuse, and maintains public repositories under the AgID GitHub organization. It surfaced via the API Evangelist harvest backlog through a Spectral ruleset for Italian OpenAPI guidelines (the Italian OpenAPI Checker).
 image: https://www.agid.gov.it/sites/agid/files/2024-04/logo-agid.svg
@@ -169,15 +188,15 @@ overview: 'AgID (Agenzia per l''Italia Digitale) is listed with 1 API on the [AP
   The AgID (Agenzia per l''Italia Digitale) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AgID (Agenzia per l''Italia Digitale)''s developer surface includes engineering blog, YouTube channel, tooling, and 21 more developer resources.'
+  AgID (Agenzia per l''Italia Digitale)''s developer surface includes engineering blog, YouTube channel, tooling, and 24 more developer resources.'
 plans:
-- name: Agid Plans Pricing
+- name: AgID (Agenzia per l'Italia Digitale) Plans Pricing
   plan_count: 0
   slug: agid-plans-pricing
-random_paper: 21
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Agid Rate Limits
+  name: AgID (Agenzia per l'Italia Digitale) Rate Limits
   slug: agid-rate-limits
 rules:
 - authorship: provider
@@ -193,23 +212,34 @@ rules:
     warn: 12
   slug: agid-dati-semantic-schema-editor-spectral-rules
 score:
-  band: emerging
-  composite: 23.4
+  band: thin
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 13.3
+      score: 24.5
+      weight: 0.15
+    base: 29.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.76
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 50.0
     catalog_earned_first_party: 18.0
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 59.1
-    contract_quality: 24.0
-    developer_ergonomics: 1.2
-    discoverability: 58.0
-    operational_transparency: 7.9
+    contract_quality: 28.6
+    developer_ergonomics: 2.4
+    discoverability: 69.6
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -218,7 +248,7 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 27.4
+  previous_composite: 30.8
   provenance:
     conformance: derived
     mcp: derived
@@ -227,9 +257,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -238,15 +268,15 @@ score:
 screenshot: https://apis.io/screenshots/agid/agid-2026-10-11T135820.png
 security:
 - kind: authentication
-  name: Agid Authentication
+  name: AgID (Agenzia per l'Italia Digitale) Authentication
   slug: agid-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agid Domain Security
+  name: AgID (Agenzia per l'Italia Digitale) Domain Security
   slug: agid-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agid Vulnerability Disclosure
+  name: AgID (Agenzia per l'Italia Digitale) Vulnerability Disclosure
   slug: agid-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: agid

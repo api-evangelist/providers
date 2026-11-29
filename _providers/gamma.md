@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Programmatic creation and management of gammas (presentations, documents, websites, and social posts). Asynchronous generate-and-poll workflow plus template, export, management, and analytics endpoint
@@ -126,6 +130,31 @@ common:
   title: ''
   type: MCPServer
   url: https://mcp.gamma.app/mcp
+- group: commercial
+  href: https://artifacts.apis.io/gamma/terms/gamma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gamma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gamma/privacy/gamma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gamma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gamma/eligibility/gamma-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gamma-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gamma/ai-preferences/gamma-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gamma-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gamma/data-license/gamma-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gamma-data-license.yml
 created: '2026-07-17'
 description: 'Gamma (Gamma Tech, Inc.) is an AI-native productivity platform for creating presentations, documents, websites, and social posts from a prompt or from existing content. Its public Generate API lets developers programmatically produce and manage gammas: generate from scratch or from a template, poll the asynchronous generation job, list workspace themes and folders, export to PDF, PPTX, or PNG, read and manage gammas, and pull document- and card-level engagement analytics. Authentication is via an X-API-KEY header (keys begin sk-gamma-) on Pro, Ultra, Teams, and Business plans, with credit-based billing. Gamma also ships an official remote MCP server (OAuth 2.0 with Dynamic Client Registration) and native integrations for Zapier, Make, n8n, Claude, and ChatGPT.'
 finops:
@@ -149,12 +178,12 @@ network: true
 overview: 'Gamma is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Productivity, Presentations, Documents, and Websites.
 
 
-  Gamma''s developer surface includes documentation, API reference, getting-started guide, support, changelog, pricing, signup flow, and 11 more developer resources.'
+  Gamma''s developer surface includes documentation, API reference, getting-started guide, support, changelog, pricing, signup flow, and 16 more developer resources.'
 plans:
 - name: Gamma Plans Pricing
   plan_count: 4
   slug: gamma-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Gamma Rate Limits
@@ -166,9 +195,20 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.8
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 17.9
+      score: 26.4
+      weight: 0.15
+    base: 41.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.69
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 27
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -176,13 +216,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 61.9
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 42.8
+    operational_transparency: 31.0
+  previous_composite: 42.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -191,9 +231,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

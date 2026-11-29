@@ -1,17 +1,14 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Self-serve signup
-  onboarding: self-serve
-  pricing: unknown
+  confidence: high
+  label: Paid · Zoopla membership required · credentials issued by Member Services
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
+  - documentation
   - authentication
-  - scopes
-  - security
+  - terms-of-use
   trial: false
   try_now: false
 agent_readiness:
@@ -24,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -83,6 +84,11 @@ collections:
   name: Weekly Featured Property (WFP) Activations
   slug: open-zoopla-weekly-featured-property-activations
 common:
+- group: other
+  href: https://artifacts.apis.io/zoopla/capabilities/zoopla-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/zoopla-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/zoopla/overlays/zoopla-leads-api-overlay.yaml
   title: ''
@@ -288,6 +294,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/zoopla-activate-weekly-featured-property.md
+- group: commercial
+  href: https://artifacts.apis.io/zoopla/terms/zoopla-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zoopla-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zoopla/eligibility/zoopla-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zoopla-eligibility.yml
 created: '2026-07-26'
 description: 'Zoopla Limited is one of the two dominant residential property portals in the United Kingdom, operating zoopla.co.uk alongside PrimeLocation under the Houseful group (formerly ZPG), which also owns the Alto/Jupix estate-agency CRM software and the Hometrack valuation and mortgage-risk business. In a market with no MLS and no cooperative listing standard, Zoopla sits at the demand end of the value chain — consumers search on the portal, and listings reach it from agency CRM systems rather than from a shared data pool. Its API posture reflects that position honestly: the old public Zoopla listings API on the Mashery-hosted developer.zoopla.co.uk portal has been retired and the site no longer serves a valid certificate, and the current developer documentation at developers.zoopla.co.uk states plainly that "the Zoopla listings API is no longer publicly available." What remains public is a small, real, machine-readable surface aimed at member estate agents and their CRM vendors
   — a Leads API for polling applicant and appraisal enquiries, a real-time lead Push service, and two product-activation APIs for Premium Listings and Weekly Featured Properties. The documentation and three Swagger/OpenAPI contracts are openly readable with no login, but credentials are not self-serve: you must already be a Zoopla member on a listings package, and client_id/client_secret are issued by Member Services after you send them a GPG public key. There is no RESO Web API or Data Dictionary certification, no OData $metadata document, and no Universal Property Identifier anywhere in Zoopla''s stack — RESO is a North American construct and the UK has not adopted it. Zoopla publishes no open data; the open property layer in the UK belongs to the public sector (HM Land Registry Price Paid and Ordnance Survey), not to the portals.'
@@ -348,14 +364,14 @@ modified: '2026-07-26'
 name: Zoopla
 nav: Providers
 network: true
-overview: 'Zoopla publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Products API and REST Endpoints API. Tagged areas include Real Estate, United Kingdom, Property Listings, Property Portal, and PropTech.
+overview: 'Zoopla publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Products API and REST Endpoints API. Tagged areas include Real Estate, United Kingdom, Property Listings, Property Portal, and PropTech.
 
 
   The Zoopla catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Zoopla''s developer surface includes authentication, documentation, signup flow, support, getting-started guide, API reference, code examples, and 37 more developer resources.'
-random_paper: 13
+  Zoopla''s developer surface includes authentication, documentation, signup flow, support, getting-started guide, API reference, code examples, and 40 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -376,9 +392,26 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: thin
-  composite: 38.2
+  composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.11
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -386,12 +419,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 58.1
     developer_ergonomics: 42.3
     discoverability: 67.9
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -400,7 +433,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 38.2
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -417,8 +450,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

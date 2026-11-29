@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: REST API for integrating Flywire's global payment network — one-off, recurring, pre-authorization, refund and 529 payments, checkout sessions, payors, recipients, and documents, with real-time payment
@@ -232,6 +236,36 @@ common:
   title: ''
   type: Login
   url: https://app.flywire.com/
+- group: commercial
+  href: https://artifacts.apis.io/flywire/terms/flywire-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flywire-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flywire/privacy/flywire-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flywire-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flywire/compliance/flywire-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/flywire-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/flywire/eligibility/flywire-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flywire-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flywire/ai-preferences/flywire-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flywire-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flywire/data-license/flywire-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flywire-data-license.yml
 created: '2026-07-17'
 description: Flywire is a global payments enablement and software company that operates a proprietary cross-border payment network spanning more than 140 currencies and 240 countries and territories, serving the education, healthcare, travel, and business-to-business verticals. The Flywire Payments API is an HTTP-based REST API (JSON request/response bodies, API-Key authorization) that lets platforms integrate Flywire's payment network directly — creating and capturing one-off, recurring, pre-authorization, refund, and 529 payments, managing payors, recipients, checkout sessions and documents, and receiving real-time payment status callbacks (webhooks) signed with an HMAC-SHA256 shared secret. Flywire also ships client-side JavaScript and React libraries (Flywire Elements, Checkout, Pay-By-Link) for embedding hosted payment experiences.
 finops:
@@ -254,12 +288,12 @@ overview: 'Flywire is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The Flywire catalog on APIs.io includes 2 event-driven AsyncAPI specifications.
 
 
-  Flywire''s developer surface includes engineering blog, documentation, API reference, getting-started guide, sandbox, authentication, changelog, and 30 more developer resources.'
+  Flywire''s developer surface includes engineering blog, documentation, API reference, getting-started guide, sandbox, authentication, changelog, and 36 more developer resources.'
 plans:
 - name: Flywire Plans Pricing
   plan_count: 0
   slug: flywire-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Flywire Rate Limits
@@ -271,9 +305,20 @@ scopes:
   summary_line: 16 scopes
 score:
   band: strong
-  composite: 55.1
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.12
+      facet: regulatory
+      mean: 19.5
+      score: 53.6
+      weight: 0.15
+    base: 53.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.53
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -281,18 +326,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 71.4
     discoverability: 78.6
-    operational_transparency: 55.3
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 55.1
+  previous_composite: 58.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -306,8 +351,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 53.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Universal Commerce Protocol (UCP) shopping service for the M.Gemi store, exposed over Model Context Protocol at https://mgemi.com/api/ucp/mcp. An anonymous tools/list returns 13 tools with full JS
@@ -148,6 +152,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mgemi.com/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/m-gemi/terms/m-gemi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/m-gemi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/m-gemi/privacy/m-gemi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/m-gemi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/m-gemi/eligibility/m-gemi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/m-gemi-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/m-gemi/data-license/m-gemi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/m-gemi-data-license.yml
 created: '2026-08-25'
 description: 'M.Gemi is a Boston-based direct-to-consumer footwear and leather-goods brand founded in 2015 by Maria Gangemi and Cheryl Kaplan, selling handcrafted Italian shoes and handbags made in small batches by family-owned workshops across Italy and released weekly. Its public API surface is not a developer program but an agent-commerce surface: the mgemi.com storefront publishes an /llms.txt and /agents.md agent instruction document, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, and a live, unauthenticated Model Context Protocol endpoint at /api/ucp/mcp exposing 13 tools for catalog search, cart, checkout and order retrieval, alongside the read-only Shopify storefront product JSON endpoints its own agent instructions document. Customer identity is served by a Shopify Customer Account OpenID Connect discovery document on the store host.'
 image: https://cdn.shopify.com/s/files/1/0136/6648/4283/files/logomark2_d8d577da-e62c-4ca0-85a8-03466eb5c403.png?v=1632354360
@@ -163,26 +187,37 @@ network: true
 overview: 'M.Gemi is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, E-Commerce, Fashion, and Footwear.
 
 
-  M.Gemi''s developer surface includes documentation, authentication, support, engineering blog, signup flow, and 16 more developer resources.'
+  M.Gemi''s developer surface includes documentation, authentication, support, engineering blog, signup flow, and 20 more developer resources.'
 plans:
-- name: M Gemi Plans Pricing
+- name: M.Gemi Plans Pricing
   plan_count: 0
   slug: m-gemi-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: M Gemi Rate Limits
+  name: M.Gemi Rate Limits
   slug: m-gemi-rate-limits
 scopes:
-- name: M Gemi Scopes
+- name: M.Gemi Scopes
   scope_count: 4
   slug: m-gemi-scopes
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 23.5
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    base: 23.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.97
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -190,7 +225,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
@@ -203,7 +238,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.5
+  previous_composite: 24.0
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -213,9 +248,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -224,11 +259,11 @@ score:
 screenshot: https://apis.io/screenshots/m-gemi/m-gemi-2026-09-02T150434.png
 security:
 - kind: authentication
-  name: M Gemi Authentication
+  name: M.Gemi Authentication
   slug: m-gemi-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: M Gemi Domain Security
+  name: M.Gemi Domain Security
   slug: m-gemi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

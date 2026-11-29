@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.5
-  scored_at: '2026-11-06'
+  score: 18.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Kittl SDK is the bridge between a sandboxed app and the Kittl editor host. It exposes async namespaces — kittl.design for design operations, kittl.state for editor and app state, kittl.upload for '
@@ -201,6 +205,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/kittl/terms/kittl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kittl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kittl/privacy/kittl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kittl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kittl/eligibility/kittl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kittl-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kittl/ai-preferences/kittl-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kittl-ai-preferences.yml
 created: '2026-07-17'
 description: 'Kittl is a Berlin-based, browser-based graphic design platform positioned for commerce-driven creative workflows — "Canva is for content, Kittl is for commerce." It serves small business owners, Shopify and Etsy sellers, print-on-demand businesses, DTC brands, freelancers, agencies and small creative teams, covering branding, packaging, product imagery, marketing campaigns, merchandise, labels, mockups and digital assets with AI-assisted creative workflows. For developers, Kittl runs an app/extension platform: sandboxed web apps run in an isolated iframe inside the Kittl editor and integrate with editor APIs over postMessage through the official @kittl/sdk JavaScript SDK, governed by a declared scope set in manifest.json and shipped through the @kittl/cli toolchain. The platform is in beta and account approval is required to create apps.'
 image: https://www.kittl.com/images/og-image.jpg
@@ -220,18 +244,29 @@ network: true
 overview: 'Kittl is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Design, Graphic Design, Creative Tools, and SDK.
 
 
-  Kittl''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
-random_paper: 0
+  Kittl''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+random_paper: 6
 scopes:
 - name: Kittl Scopes
   scope_count: 12
   slug: kittl-scopes
   summary_line: 12 scopes
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    base: 36.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.14
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 42.4
     catalog_earned_first_party: 0.0
     catalog_gap: 72.6
@@ -239,12 +274,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 7.2
+    contract_quality: 8.6
     developer_ergonomics: 80.4
     discoverability: 75.0
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -253,7 +288,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 38.2
+  previous_composite: 40.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -264,8 +299,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

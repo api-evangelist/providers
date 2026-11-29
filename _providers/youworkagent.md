@@ -16,15 +16,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://scopewise.youworkagent.online/api/v1
@@ -101,6 +105,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://scopewise.youworkagent.online/privacy
+- group: other
+  href: https://artifacts.apis.io/youworkagent/privacy/youworkagent-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/youworkagent-privacy-policy.yml
 created: '2026-08-23'
 description: 'YouWork Agent publishes Scopewise, a deterministic commercial API for Indian freelancers and agencies: a project-quote endpoint that prices a scope of work in INR, and an overdue-invoice follow-up endpoint. The contract is an OpenAPI 3.1 document of two operations and four schemas served from scopewise.youworkagent.online. The provider is unusually agent-native for its size — alongside the specification it serves an A2A agent card, a declared agent-skills index, an RFC 9727 api-catalog (as application/linkset+json carrying the RFC profile parameter), a machine- readable API onboarding document, and an llms.txt.'
 image: https://scopewise.youworkagent.online/scopewise-logo-512.png
@@ -109,14 +118,14 @@ modified: '2026-10-06'
 name: YouWork Agent
 nav: Providers
 network: true
-overview: 'YouWork Agent publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Overdue Invoice Follow Up API and Project Quote API. Tagged areas include Freelance, Project Pricing, INR, Business, and Deterministic API.
+overview: 'YouWork Agent publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Overdue Invoice Follow Up API and Project Quote API. Tagged areas include Freelance, Project Pricing, INR, Business, and Deterministic API.
 
 
   The YouWork Agent catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  YouWork Agent''s developer surface includes engineering blog and 10 more developer resources.'
-random_paper: 7
+  YouWork Agent''s developer surface includes engineering blog and 11 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -132,23 +141,40 @@ rules:
   slug: youworkagent-rules
 score:
   band: thin
-  composite: 27.3
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.6
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 52.4
+    contract_quality: 59.3
     developer_ergonomics: 27.9
-    discoverability: 73.2
+    discoverability: 83.9
     operational_transparency: 0.0
-  previous_composite: 26.0
+  previous_composite: 30.6
   provenance:
     contracts:
       callable: 100.0
@@ -161,8 +187,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

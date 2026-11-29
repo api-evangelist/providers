@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://demo.britive-app.com/api/v1
@@ -821,6 +825,11 @@ common:
   title: ''
   type: TerraformProvider
   url: https://registry.terraform.io/providers/britive/britive/latest
+- group: other
+  href: https://artifacts.apis.io/britive/privacy/britive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/britive-privacy-policy.yml
 created: '2026-08-08'
 description: 'Britive is a runtime privileged access management (PAM) platform that issues just-in-time, ephemeral privileges to human users, non-human identities and AI agents across AWS, Azure, GCP, Oracle Cloud, Kubernetes, Snowflake, Okta, Salesforce, ServiceNow and on-premises systems, so organizations can operate with zero standing privileges. The platform is API-first and agentless: a tenant-scoped REST API at https://{tenant}.britive-app.com/api covers applications, environments, profiles (PAPs), policies, identities, tags, secrets, approvals, audit logs and reporting, and is complemented by an open-source Python SDK, the PyBritive CLI, a Terraform provider, SCIM provisioning, Shared Signals Framework (CAEP/RISC/SET) issuers and receivers, audit-log webhooks, and a first-party MCP server for AI agents.'
 image: https://images.prismic.io/britive/ajXRGI1P9HI4UwTa_BritiveRuntimePrivilegedAccessManagementforforAgenticAI%2CNHI%26Humans.png
@@ -833,14 +842,14 @@ modified: '2026-09-16'
 name: Britive
 nav: Providers
 network: true
-overview: 'Britive publishes 79 API contracts indexed on the [APIs.io](https://apis.io/) network, including Secrets Manager API, Access Request Tag Membership API, API Tokens API, and 76 more. Tagged areas include Company, Privileged Access Management, Identity and Access Management, Cloud Security, and Zero Standing Privileges.
+overview: 'Britive publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 79 APIs, including Secrets Manager API, Access Request Tag Membership API, API Tokens API, and 76 more. Tagged areas include Company, Privileged Access Management, Identity and Access Management, Cloud Security, and Zero Standing Privileges.
 
 
   The Britive catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Britive''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, CLI, and 25 more developer resources.'
-random_paper: 13
+  Britive''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, CLI, and 26 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -860,10 +869,27 @@ scopes:
   slug: britive-scopes
   summary_line: 3 scopes
 score:
-  band: strong
-  composite: 55.2
+  band: developing
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 48.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.12
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -871,13 +897,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 55.7
+    contract_quality: 55.9
     developer_ergonomics: 73.2
     discoverability: 76.7
-    operational_transparency: 42.1
-  previous_composite: 55.2
+    operational_transparency: 40.5
+  previous_composite: 54.1
   provenance:
     conformance: derived
     contracts:
@@ -892,9 +918,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

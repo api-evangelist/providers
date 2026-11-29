@@ -27,28 +27,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.1
-  scored_at: '2026-11-06'
+  score: 60.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Rocketreach Agentic Access
+  name: RocketReach Agentic Access
   operation_count: 17
   slug: rocketreach-agentic-access
   summary_line: 17 operations · 6 acting
@@ -58,16 +62,70 @@ apis:
   baseurl_source: declared
   description: Retrieve and manage RocketReach API account details, generate new API keys, and inspect plan, lookup credit balance, export credit balance, and Universal Credits usage. Provides both legacy account en
   name: RocketReach Account API
+  phrasing_intents:
+  - id: get_account
+    intent: Get my RocketReach account details
+    question: How do I check my current RocketReach account details?
+  - id: create_new_api_key
+    intent: Create a new API key
+    question: How do I generate a new API key for my RocketReach account?
+  - id: get_universal_account
+    intent: Get my Universal API account details
+    question: How do I retrieve the account details for my Universal API subscription?
+  phrasing_ops: 3
   slug: rocketreach-account-api
 - baseURL: https://api.rocketreach.co/api/v2
   baseurl_source: declared
   description: The Company Data API API from RocketReach — 5 operation(s) for company data api.
   name: RocketReach Company Data API
+  phrasing_intents:
+  - id: create_company_search
+    intent: Search companies by keyword
+    question: How do I find companies matching a keyword?
+  - id: create_company_lookup
+    intent: Look up a company by domain or ticker
+    question: How do I get company data from a domain name?
+  - id: create_person_and_company_lookup
+    intent: Look up a person and their company
+    question: How do I find a person's profile and their current employer?
+  - id: create_universal_company_search
+    intent: Search companies with the universal search
+    question: How do I search companies with the universal company search?
+  - id: create_universal_company_lookup
+    intent: Look up a company with the universal lookup
+    question: How do I look up a company by domain with the universal lookup?
+  phrasing_ops: 5
   slug: rocketreach-company-data-api-api
 - baseURL: https://api.rocketreach.co/api/v2
   baseurl_source: declared
   description: The People Data API API from RocketReach — 9 operation(s) for people data api.
   name: RocketReach People Data API
+  phrasing_intents:
+  - id: create_person_lookup
+    intent: Look up a person by name and employer
+    question: How do I find a person's profile when I know their name and current employer?
+  - id: check_person_lookup_status
+    intent: Check the status of person lookup requests
+    question: How do I check whether my person lookup requests have finished?
+  - id: create_person_search
+    intent: Search people by keyword
+    question: How do I search for people matching a keyword?
+  - id: create_person_and_company_lookup
+    intent: Look up a person and their company
+    question: How do I look up a person's profile along with their company?
+  - id: create_person_bulk_lookup
+    intent: Bulk lookup people by criteria
+    question: How do I look up many people at once by criteria?
+  - id: create_universal_person_search
+    intent: Universal search for people
+    question: How do I search people across all sources with the universal search?
+  - id: create_universal_person_lookup
+    intent: Look up a person with universal enrichment
+    question: How do I look up a person with detailed enrichment data?
+  - id: create_universal_person_bulk_lookup
+    intent: Bulk lookup people with universal enrichment
+    question: How do I bulk look up people with universal enrichment?
+  phrasing_ops: 9
   slug: rocketreach-people-data-api-api
 artifact_total: 40
 asyncapis:
@@ -351,6 +409,31 @@ common:
   title: ''
   type: SignUp
   url: https://rocketreach.co/signup
+- group: commercial
+  href: https://artifacts.apis.io/rocketreach/terms/rocketreach-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rocketreach-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rocketreach/privacy/rocketreach-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rocketreach-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rocketreach/eligibility/rocketreach-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rocketreach-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rocketreach/ai-preferences/rocketreach-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rocketreach-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rocketreach/data-license/rocketreach-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rocketreach-data-license.yml
 created: '2026-05-25'
 description: RocketReach is a Seattle-based B2B contact data and sales intelligence provider that maintains a database of 700M+ professional profiles and 60M+ companies and exposes it through a REST API for email, phone, and social-handle discovery plus company firmographics. The platform is used for sales prospecting, recruiting, marketing enrichment, and CRM hydration, with results returned as structured profile and company objects and optional webhook delivery for asynchronous lookups.
 features:
@@ -369,7 +452,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Rocketreach Finops
+  name: RocketReach Finops
   primary_unit: seat
   service_category: ''
   slug: rocketreach-finops
@@ -384,24 +467,24 @@ modified: '2026-10-06'
 name: RocketReach
 nav: Providers
 network: true
-overview: 'RocketReach publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Account API, Company Data API, and People Data API. Tagged areas include B2B, Contact Data, Email Lookup, Phone Lookup, and Sales Intelligence.
+overview: 'RocketReach publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Account API, Company Data API, and People Data API. Tagged areas include B2B, Contact Data, Email Lookup, Phone Lookup, and Sales Intelligence.
 
 
   The RocketReach catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  RocketReach''s developer surface includes authentication, developer portal, documentation, getting-started guide, FAQ, pricing, signup flow, and 50 more developer resources.'
+  RocketReach''s developer surface includes authentication, developer portal, documentation, getting-started guide, FAQ, pricing, signup flow, and 55 more developer resources.'
 plans:
-- name: Rocketreach Plans Pricing
+- name: RocketReach Plans Pricing
   plan_count: 5
   slug: rocketreach-plans-pricing
-- name: Rocketreach Price Estimates
+- name: RocketReach Price Estimates
   plan_count: 0
   slug: rocketreach-price-estimates
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Rocketreach Rate Limits
+  name: RocketReach Rate Limits
   slug: rocketreach-rate-limits
 rules:
 - authorship: generated
@@ -417,28 +500,45 @@ rules:
     warn: 3
   slug: rocketreach-rules
 scopes:
-- name: Rocketreach Scopes
+- name: RocketReach Scopes
   scope_count: 1
   slug: rocketreach-scopes
   summary_line: 1 scope · authorization_code/refresh_token
 score:
   band: exemplar
-  composite: 69.3
+  composite: 70.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.35
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.4
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 60.6
+    contract_quality: 64.0
     developer_ergonomics: 71.4
-    discoverability: 80.0
-    operational_transparency: 44.7
+    discoverability: 90.0
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -446,7 +546,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 65.9
+  previous_composite: 70.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -463,8 +563,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -472,19 +572,19 @@ score:
 screenshot: https://apis.io/screenshots/rocketreach/rocketreach-2026-06-20T193159.png
 security:
 - kind: authentication
-  name: Rocketreach Authentication
+  name: RocketReach Authentication
   slug: rocketreach-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Rocketreach Domain Security
+  name: RocketReach Domain Security
   slug: rocketreach-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Rocketreach Vulnerability Disclosure
+  name: RocketReach Vulnerability Disclosure
   slug: rocketreach-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Rocketreach Trust Center
+  name: RocketReach Trust Center
   slug: rocketreach-trust-center
   summary_line: trust center published
 skill_count: 5

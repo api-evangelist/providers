@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 23.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Rephraseai Agentic Access
+  name: Rephrase.ai Agentic Access
   operation_count: 6
   slug: rephraseai-agentic-access
   summary_line: 6 operations · 3 acting
@@ -71,8 +75,13 @@ apis:
   description: The Voice API from Rephrase.ai — 1 operation(s) for voice.
   name: Rephrase.ai Voice API
   slug: rephraseai-voice-api
-artifact_total: 16
+artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/rephraseai/capabilities/rephraseai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/rephraseai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/rephraseai/agentic-access/rephraseai-agentic-access.yml
   title: ''
@@ -174,9 +183,15 @@ json_schemas:
 - name: GetCampaignResponse
   property_count: 8
   slug: rephraseai-get-campaign-response
+- name: SimplifiedActorDict
+  property_count: 0
+  slug: rephraseai-simplified-actor-dict
 - name: SimplifiedCreateCampaignRequest
   property_count: 11
   slug: rephraseai-simplified-create-campaign-request
+- name: SimplifiedVoiceDict
+  property_count: 0
+  slug: rephraseai-simplified-voice-dict
 jsonld:
 - class_count: 56
   name: Rephraseai Context
@@ -187,14 +202,14 @@ modified: '2026-07-20'
 name: Rephrase.ai
 nav: Providers
 network: true
-overview: 'Rephrase.ai publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actor API, Authentication API, Video API, and 1 more. Tagged areas include Company, Artificial Intelligence, Generative AI, Video, and Video Generation.
+overview: 'Rephrase.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Actor API, Authentication API, Video API, and 1 more. Tagged areas include Company, Artificial Intelligence, Generative AI, Video, and Video Generation.
 
 
   The Rephrase.ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Rephrase.ai''s developer surface includes documentation, API reference, authentication, and 14 more developer resources.'
-random_paper: 4
+  Rephrase.ai''s developer surface includes documentation, API reference, authentication, and 15 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -209,25 +224,42 @@ rules:
     warn: 1
   slug: rephraseai-rules
 scopes:
-- name: Rephraseai Scopes
+- name: Rephrase.ai Scopes
   scope_count: 1
   slug: rephraseai-scopes
   summary_line: 1 scope
 score:
   band: thin
-  composite: 29.8
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.18
+      facet: regulatory
+      mean: 17.9
+      score: 19.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.27
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 58.1
+    contract_quality: 63.3
     developer_ergonomics: 28.6
     discoverability: 66.1
     operational_transparency: 0.0
@@ -238,7 +270,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 27.0
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -253,9 +285,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -263,11 +295,11 @@ score:
 screenshot: https://apis.io/screenshots/rephraseai/rephraseai-2026-09-02T153504.png
 security:
 - kind: authentication
-  name: Rephraseai Authentication
+  name: Rephrase.ai Authentication
   slug: rephraseai-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Rephraseai Domain Security
+  name: Rephrase.ai Domain Security
   slug: rephraseai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: rephraseai

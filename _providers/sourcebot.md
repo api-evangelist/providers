@@ -21,26 +21,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -232,6 +236,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sourcebot-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sourcebot/terms/sourcebot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sourcebot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sourcebot/privacy/sourcebot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sourcebot-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/sourcebot/deprecation/sourcebot-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/sourcebot-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sourcebot/eligibility/sourcebot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sourcebot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sourcebot/ai-preferences/sourcebot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sourcebot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sourcebot/data-license/sourcebot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sourcebot-data-license.yml
 created: '2026-07-17'
 description: Sourcebot is a self-hosted code understanding platform built by Taqla Inc. that helps developers and AI agents search, navigate, and understand large enterprise codebases. It indexes every repository across GitHub, GitLab, Bitbucket, Azure DevOps, Gerrit, and Gitea and runs entirely inside your own infrastructure, so source code never leaves your deployment. Alongside a fast regex- and symbol-aware code search UI with file explorer and git history/blame, Sourcebot ships "Ask Sourcebot" natural-language codebase Q&A and an agent code context layer (an MCP server) that gives coding agents like Cursor and Claude Code grounded context across every repo. Its public REST API exposes search, symbol navigation, repository listing, git history/blame/diff, and enterprise user/audit endpoints, secured with API keys (and EE OAuth for agent clients). Free self-hosted Basic tier, paid Pro tier for AI and enterprise security.
 finops:
@@ -252,13 +286,13 @@ modified: '2026-07-21'
 name: Sourcebot
 nav: Providers
 network: true
-overview: 'Sourcebot publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Enterprise (EE) API, Git API, Repositories API, and 2 more. Tagged areas include Company, Code Search, Code Intelligence, Developer Tools, and Source Code.
+overview: 'Sourcebot publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Enterprise (EE) API, Git API, Repositories API, and 2 more. Tagged areas include Company, Code Search, Code Intelligence, Developer Tools, and Source Code.
 
 
   The Sourcebot catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sourcebot''s developer surface includes documentation, API reference, getting-started guide, quickstart, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Sourcebot''s developer surface includes documentation, API reference, getting-started guide, quickstart, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Sourcebot Plans Pricing
   plan_count: 3
@@ -266,7 +300,7 @@ plans:
 - name: Sourcebot Price Estimates
   plan_count: 0
   slug: sourcebot-price-estimates
-random_paper: 22
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -282,9 +316,26 @@ rules:
   slug: sourcebot-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 57.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.95
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -292,13 +343,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 43.2
+    contract_quality: 46.5
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 57.1
+    operational_transparency: 42.9
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -314,9 +365,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

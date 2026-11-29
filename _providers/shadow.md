@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Shadow GPU is Shadow's sovereign GPU cloud, delivered as a curated OpenStack 2024.1 deployment rather than a bespoke REST API. Every programmatic action — launching NVIDIA RTX 2000 Ada or RTX A4500 GP
@@ -132,6 +136,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/shadow-llms.txt
+- group: other
+  href: https://artifacts.apis.io/shadow/privacy/shadow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shadow-privacy-policy.yml
 created: '2026-08-17'
 description: 'Shadow is a French cloud computing company founded in 2015, launched commercially in 2016, and chaired by OVHcloud founder Octave Klaba. It streams complete high-end Windows desktops (Shadow PC, Shadow PC Pro), sells Nextcloud-based storage as Shadow Drive, and sells sovereign GPU compute as Shadow GPU — an OpenStack 2024.1 platform running across seven regions in France, Germany, the United States and Canada. Shadow GPU is programmable only through the standard OpenStack API: a Keystone v3.14 identity endpoint answers anonymously at https://auth.<region>.os.shadow.tech/v3, fronting Nova (compute), Neutron and Octavia (networking / load balancing), Designate (DNS), Cinder and Glance (storage and images), Placement, Barbican (secrets), CloudKitty (rating) and the Skyline / Horizon dashboards, driven with the upstream openstack CLI, Terraform, Ansible, Pulumi or Cluster API. Shadow publishes no OpenAPI, AsyncAPI, first-party SDK, MCP server or A2A agent card of its own.'
 image: https://gpu-instances.shadow.tech/assets/images/vignette.png
@@ -143,7 +152,7 @@ network: true
 overview: 'Shadow is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud Computing, GPU, Cloud Gaming, and Infrastructure.
 
 
-  Shadow''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, authentication, and 13 more developer resources.'
+  Shadow''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, authentication, and 14 more developer resources.'
 plans:
 - name: Shadow Plans Pricing
   plan_count: 3
@@ -155,9 +164,20 @@ rate_limits:
   slug: shadow-rate-limits
 score:
   band: thin
-  composite: 35.7
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 33.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.71
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -165,12 +185,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -178,7 +198,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 35.7
+  previous_composite: 33.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -187,9 +207,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

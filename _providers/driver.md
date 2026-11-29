@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Hosted Model Context Protocol server (15 tools) plus REST API for compiling and querying codebase context: architecture overviews, code maps, file and symbol documentation, source retrieval, changelog'
@@ -150,6 +154,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/driver-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/driver/terms/driver-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/driver-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/driver/privacy/driver-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/driver-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/driver/compliance/driver-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/driver-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/driver/eligibility/driver-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/driver-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/driver/ai-preferences/driver-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/driver-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/driver/data-license/driver-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/driver-data-license.yml
 created: '2026-07-17'
 description: Driver is an AI platform that compiles exhaustive, structured context for codebases so AI coding agents and engineers can understand architecture, dependencies, and history without manually assembling context. It analyzes repositories, generates symbol-complete technical documentation, and keeps it synchronized as code changes, exposing the result through a hosted Model Context Protocol (MCP) server (15 tools) and a REST API. Driver integrates with Claude Code, Cursor, and VS Code + Copilot, supports multi-repository and multi-branch codebases, and offers enterprise SSO (SAML 2.0), SCIM 2.0 provisioning, machine identities, and single-tenant/FedRAMP deployment options. Backed by GV and Techstars.
 image: https://www.driver.ai/og-image.png
@@ -165,12 +199,12 @@ network: true
 overview: 'Driver is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Developer Tools, Code Documentation, and MCP.
 
 
-  Driver''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 16 more developer resources.'
+  Driver''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 22 more developer resources.'
 plans:
 - name: Driver Plans Pricing
   plan_count: 3
   slug: driver-plans-pricing
-random_paper: 4
+random_paper: 2
 scopes:
 - name: Driver Scopes
   scope_count: 3
@@ -178,9 +212,20 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 38.5
+  composite: 37.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 34.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.18
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -188,13 +233,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 38.5
+    operational_transparency: 19.0
+  previous_composite: 37.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -203,9 +248,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

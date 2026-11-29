@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
-  name: Autodesk Bim360 Agentic Access
+  name: Autodesk BIM 360 Agentic Access
   operation_count: 44
   slug: autodesk-bim360-agentic-access
   summary_line: 44 operations · 19 acting
@@ -276,18 +280,18 @@ created: '2026-06-13'
 description: Autodesk BIM 360 is a cloud-based construction project management platform that provides a comprehensive suite of REST APIs enabling developers to integrate construction workflows into custom applications. The platform supports managing projects, documents, issues, RFIs, submittals, quality checklists, assets, cost management, and field reports throughout the construction lifecycle. BIM 360 APIs use OAuth 2.0 authentication through Autodesk Platform Services (APS) and allow teams to automate project setup, synchronize data with external systems, and extend platform capabilities. The APIs cover account administration, document management, model coordination, and field management, making it a central hub for construction data integration and workflow automation.
 examples:
 - key_count: 19
-  name: Autodesk Bim360 Issue Example
+  name: Autodesk BIM 360 Issue Example
   slug: autodesk-bim360-issue-example
 - key_count: 24
-  name: Autodesk Bim360 Project Example
+  name: Autodesk BIM 360 Project Example
   slug: autodesk-bim360-project-example
 - key_count: 12
-  name: Autodesk Bim360 User Example
+  name: Autodesk BIM 360 User Example
   slug: autodesk-bim360-user-example
 finops:
 - has_sources: false
   method: generated
-  name: Autodesk Bim360 Finops
+  name: Autodesk BIM 360 Finops
   primary_unit: ''
   service_category: ''
   slug: autodesk-bim360-finops
@@ -331,7 +335,7 @@ modified: '2026-06-13'
 name: Autodesk BIM 360
 nav: Providers
 network: true
-overview: 'Autodesk BIM 360 publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Users API, Business Units API, Companies API, and 22 more. Tagged areas include Construction, Project Management, BIM, Document Management, and Field Management.
+overview: 'Autodesk BIM 360 publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Account Users API, Business Units API, Companies API, and 22 more. Tagged areas include Construction, Project Management, BIM, Document Management, and Field Management.
 
 
   The Autodesk BIM 360 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -339,13 +343,13 @@ overview: 'Autodesk BIM 360 publishes 25 API contracts indexed on the [APIs.io](
 
   Autodesk BIM 360''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
-- name: Autodesk Bim360 Plans Pricing
+- name: Autodesk BIM 360 Plans Pricing
   plan_count: 4
   slug: autodesk-bim360-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Autodesk Bim360 Rate Limits
+  name: Autodesk BIM 360 Rate Limits
   slug: autodesk-bim360-rate-limits
 rules:
 - authorship: generated
@@ -360,15 +364,32 @@ rules:
     warn: 3
   slug: autodesk-bim360-jsonschema-spectral-rules
 scopes:
-- name: Autodesk Bim360 Scopes
+- name: Autodesk BIM 360 Scopes
   scope_count: 17
   slug: autodesk-bim360-scopes
   summary_line: 17 scopes · clientCredentials/implicit/authorizationCode
 score:
   band: thin
-  composite: 35.6
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 32.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.99
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
@@ -376,13 +397,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 53.8
+    contract_quality: 58.6
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 35.6
+    operational_transparency: 19.0
+  previous_composite: 35.0
   provenance:
     agentic_access: derived
     contracts:
@@ -395,9 +416,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -405,11 +426,11 @@ score:
 screenshot: https://apis.io/screenshots/autodesk-bim360/autodesk-bim360-2026-06-20T172629.png
 security:
 - kind: authentication
-  name: Autodesk Bim360 Authentication
+  name: Autodesk BIM 360 Authentication
   slug: autodesk-bim360-authentication
   summary_line: oauth2 · 3 schemes
 - kind: domain-security
-  name: Autodesk Bim360 Domain Security
+  name: Autodesk BIM 360 Domain Security
   slug: autodesk-bim360-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: autodesk-bim360

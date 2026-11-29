@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Deck of Cards
@@ -66,10 +70,21 @@ name: Deck of Cards
 nav: Providers
 network: true
 overview: Deck of Cards is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Public APIs, Gaming, and Card Games.
-random_paper: 11
+random_paper: 13
 score:
   band: minimal
-  composite: 4.4
+  composite: 2.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.93
+      facet: regulatory
+      mean: 19.5
+      score: 0.0
+      weight: 0.15
+    base: 5.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.91
   coverage:
     artifact_dirs: 3
     catalog_earned: 22.0
@@ -83,17 +98,18 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
-    discoverability: 46.4
+    discoverability: 39.3
     operational_transparency: 0.0
-  previous_composite: 4.4
+  previous_composite: 2.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -102,7 +118,7 @@ score:
 screenshot: https://apis.io/screenshots/deck-of-cards/deck-of-cards-2026-06-20T175751.png
 security:
 - kind: domain-security
-  name: Deck Of Cards Domain Security
+  name: Deck of Cards Domain Security
   slug: deck-of-cards-domain-security
   summary_line: TLSv1.3
 slug: deck-of-cards

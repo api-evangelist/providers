@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-06'
+  score: 43.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -161,7 +165,7 @@ modified: '2026-05-11'
 name: Holded
 nav: Providers
 network: true
-overview: 'Holded publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting API, Crm API, Invoicing API, and 3 more. Tagged areas include ERP, CRM, Accounting, Invoicing, and Business Management.
+overview: 'Holded publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Accounting API, Crm API, Invoicing API, and 3 more. Tagged areas include ERP, CRM, Accounting, Invoicing, and Business Management.
 
 
   The Holded catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -184,9 +188,26 @@ rules:
   slug: holded-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.77
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -194,12 +215,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 47.7
+    contract_quality: 53.9
     developer_ergonomics: 19.0
     discoverability: 75.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -208,7 +229,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 28.7
+  previous_composite: 28.8
   provenance:
     agentic_access: derived
     contracts:
@@ -222,9 +243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

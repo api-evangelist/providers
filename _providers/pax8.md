@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 0
@@ -69,8 +73,8 @@ apis:
   description: The Invoices API from Pax8 — 4 operation(s) for invoices.
   name: Pax8 Invoices API
   slug: pax8-invoices-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com
+  baseurl_source: contract
   description: The Library attachments API from Pax8 — 3 operation(s) for library attachments.
   name: Pax8 Library attachments API
   slug: pax8-library-attachments-api
@@ -79,8 +83,8 @@ apis:
   description: Orders describe your purchases of Pax8 products. Endpoints let you create new product orders and query past purchases
   name: Pax8 Orders API
   slug: pax8-orders-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com
+  baseurl_source: contract
   description: The Preference attachments API from Pax8 — 2 operation(s) for preference attachments.
   name: Pax8 Preference attachments API
   slug: pax8-preference-attachments-api
@@ -89,63 +93,63 @@ apis:
   description: The Products resource lets you fetch all the information required to complete an Order -- product descriptions, pricing, provisioning details, and the dependencies associated with each product
   name: Pax8 Products API
   slug: pax8-products-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com/v2
+  baseurl_source: contract
   description: The Provision Attempts API from Pax8 — 3 operation(s) for provision attempts.
   name: Pax8 Provision Attempts API
   slug: pax8-provision-attempts-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com/v2
+  baseurl_source: contract
   description: The Provision Details API from Pax8 — 3 operation(s) for provision details.
   name: Pax8 Provision Details API
   slug: pax8-provision-details-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com/v2
+  baseurl_source: contract
   description: The Provision Requests API from Pax8 — 3 operation(s) for provision requests.
   name: Pax8 Provision Requests API
   slug: pax8-provision-requests-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com/v2
+  baseurl_source: contract
   description: The Provision Results API from Pax8 — 3 operation(s) for provision results.
   name: Pax8 Provision Results API
   slug: pax8-provision-results-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com/v2
+  baseurl_source: contract
   description: The Provisioners API from Pax8 — 5 operation(s) for provisioners.
   name: Pax8 Provisioners API
   slug: pax8-provisioners-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com/v2
+  baseurl_source: contract
   description: The Provisioning Simulations API from Pax8 — 1 operation(s) for provisioning simulations.
   name: Pax8 Provisioning Simulations API
   slug: pax8-provisioning-simulations-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com
+  baseurl_source: contract
   description: The Quote access list API from Pax8 — 2 operation(s) for quote access list.
   name: Pax8 Quote access list API
   slug: pax8-quote-access-list-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com
+  baseurl_source: contract
   description: The Quote attachments API from Pax8 — 3 operation(s) for quote attachments.
   name: Pax8 Quote attachments API
   slug: pax8-quote-attachments-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com
+  baseurl_source: contract
   description: The Quote line items API from Pax8 — 3 operation(s) for quote line items.
   name: Pax8 Quote line items API
   slug: pax8-quote-line-items-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com
+  baseurl_source: contract
   description: The Quote preferences API from Pax8 — 1 operation(s) for quote preferences.
   name: Pax8 Quote preferences API
   slug: pax8-quote-preferences-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com
+  baseurl_source: contract
   description: The Quote sections API from Pax8 — 1 operation(s) for quote sections.
   name: Pax8 Quote sections API
   slug: pax8-quote-sections-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com
+  baseurl_source: contract
   description: The Quotes API from Pax8 — 3 operation(s) for quotes.
   name: Pax8 Quotes API
   slug: pax8-quotes-api
@@ -154,13 +158,13 @@ apis:
   description: Subscriptions describe terms of service, including price and the billing start/end dates for a specified product/company combination. Resources let you update, cancel, and fetch details of existing su
   name: Pax8 Subscriptions API
   slug: pax8-subscriptions-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com/api/v2
+  baseurl_source: contract
   description: The Topic Definitions API from Pax8 — 1 operation(s) for topic definitions.
   name: Pax8 Topic Definitions API
   slug: pax8-topic-definitions-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com/v2/usage
+  baseurl_source: contract
   description: The Usage Lines API from Pax8 — 2 operation(s) for usage lines.
   name: Pax8 Usage Lines API
   slug: pax8-usage-lines-api
@@ -169,13 +173,13 @@ apis:
   description: The Usage Summaries API from Pax8 — 3 operation(s) for usage summaries.
   name: Pax8 Usage Summaries API
   slug: pax8-usage-summaries-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com/api/v2
+  baseurl_source: contract
   description: The Webhook Logs API from Pax8 — 3 operation(s) for webhook logs.
   name: Pax8 Webhook Logs API
   slug: pax8-webhook-logs-api
-- baseURL: https://api.pax8.com/v1
-  baseurl_source: declared
+- baseURL: https://api.pax8.com/api/v2
+  baseurl_source: contract
   description: The Webhooks API from Pax8 — 8 operation(s) for webhooks.
   name: Pax8 Webhooks API
   slug: pax8-webhooks-api
@@ -418,14 +422,14 @@ modified: '2026-10-06'
 name: Pax8
 nav: Providers
 network: true
-overview: 'Pax8 publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Token API, Companies API, Contacts API, and 23 more. Tagged areas include Company, Enterprise, Cloud Marketplace, MSP, and Distribution.
+overview: 'Pax8 publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Access Token API, Companies API, Contacts API, and 23 more. Tagged areas include Company, Enterprise, Cloud Marketplace, MSP, and Distribution.
 
 
   The Pax8 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Pax8''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, sandbox, and 24 more developer resources.'
-random_paper: 1
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -446,23 +450,46 @@ scopes:
   summary_line: 4 scopes · clientCredentials
 score:
   band: developing
-  composite: 50.7
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 44.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.25
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 63.1
+    contract_quality: 63.4
     developer_ergonomics: 47.0
     discoverability: 78.6
-    operational_transparency: 39.5
-  previous_composite: 49.7
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -478,9 +505,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

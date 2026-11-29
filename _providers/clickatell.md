@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -51,41 +55,144 @@ apis:
   baseurl_source: declared
   description: The Chat 2 Pay API API from Clickatell — 8 operation(s) for chat 2 pay api.
   name: Clickatell Chat 2 Pay API
+  phrasing_intents:
+  - id: updateIntegrationStatus
+    intent: Enable or disable Chat 2 Pay integration
+    question: How do I disable Chat 2 Pay for my application?
+  - id: reverseTransaction
+    intent: Reverse an authorization or void a capture
+    question: Can I reverse a payment authorization made through Chat 2 Pay?
+  - id: capturePayment
+    intent: Capture an authorized payment amount
+    question: How do I capture the amount of a payment authorization?
+  - id: createPayByLinkTransactionLog
+    intent: Send a payment link to a customer
+    question: How do I send a payment link to a customer over WhatsApp or SMS?
+  - id: createPaymentReceipt
+    intent: Send a receipt link to a customer
+    question: How do I send my customer a link to their order receipt?
+  - id: cancelLink
+    intent: Cancel a payment link
+    question: Can I cancel a payment link before it's clicked?
+  - id: getTransactionStatus
+    intent: Get a payment link's status
+    question: Has the customer paid the amount on a payment link?
+  - id: getConfigSettings
+    intent: Get Chat 2 Pay configuration
+    question: What configuration is set up for my Chat 2 Pay product?
+  phrasing_ops: 8
   slug: clickatell-chat-2-pay-api-api
 - baseURL: https://your-server.com
   baseurl_source: declared
   description: The Chat 2 Pay API Client Callbacks API from Clickatell — 3 operation(s) for chat 2 pay api client callbacks.
   name: Clickatell Chat 2 Pay API Client Callbacks API
+  phrasing_intents:
+  - id: testTransactionStatusChangeNotification
+    intent: Receive payment link status change notifications
+    question: What status changes does the payment link status change callback report?
+  - id: testPaymentStatusChangeNotification
+    intent: Receive a payment status change notification
+    question: What does a payment status change notification include when a payment is captured or reversed?
+  - id: testConfigChangeNotification
+    intent: Receive Chat 2 Pay configuration change notifications
+    question: What happens when a currency is removed from Chat 2 Pay?
+  phrasing_ops: 3
   slug: clickatell-chat-2-pay-api-client-callbacks-api
 - baseURL: https://flow-callback.clickatell.com
   baseurl_source: declared
   description: The External Link Callback API from Clickatell — 1 operation(s) for external link callback.
   name: Clickatell External Link Callback API
+  phrasing_intents:
+  - id: postCallback
+    intent: Send a user to an external link
+    question: How do I send a user to an external web page from a Flow conversation?
+  phrasing_ops: 1
   slug: clickatell-external-link-callback-api
 - baseURL: https://platform.clickatell.com
   baseurl_source: declared
   description: The One API API from Clickatell — 6 operation(s) for one api.
   name: Clickatell One API
+  phrasing_intents:
+  - id: messageStatus
+    intent: Check the status of a sent message
+    question: Has the message I sent been delivered to each channel?
+  - id: sendMessages
+    intent: Send a text message
+    question: How do I send a text message to a customer?
+  - id: sendBusinessStatusNotification
+    intent: Send a business read receipt
+    question: How do I confirm a message was read by the business?
+  - id: getMetadata
+    intent: Get metadata for an uploaded media file
+    question: What is the size and type of a media file I uploaded?
+  - id: downloadFile
+    intent: Download an uploaded media file
+    question: How do I download a media file I uploaded?
+  - id: uploadFile
+    intent: Upload a media file
+    question: How do I upload a photo or video for sending?
+  - id: accountMessagingBalance
+    intent: Check my messaging account balance
+    question: How much credit is left on my messaging account?
+  phrasing_ops: 7
   slug: clickatell-one-api-api
-- baseURL: https://your-server.com
-  baseurl_source: declared
+- baseURL: http://customer-server
+  baseurl_source: contract
   description: '<b>Forward Compatibility</b><br>While the basic callback structure will remain constant:<br><pre> { "integrationId": "string", "integrationName": "string", "event": {} }</pre>There are constant additi'
   name: Clickatell One API Client Callbacks API
+  phrasing_intents:
+  - id: sendPostOmniReplyCallback
+    intent: Handle a customer's One API reply callback
+    question: What does a customer's One API reply callback contain?
+  - id: sendPostOmniStatusCallback
+    intent: Handle a customer's One API status callback
+    question: What does a customer's One API status callback contain?
+  phrasing_ops: 2
   slug: clickatell-one-api-client-callbacks-api
 - baseURL: https://platform.clickatell.com
   baseurl_source: declared
   description: The SMS API API from Clickatell — 3 operation(s) for sms api.
   name: Clickatell SMS API
+  phrasing_intents:
+  - id: sendMessageREST_1
+    intent: Send an SMS via the REST integration
+    question: How do I send an SMS using the REST integration?
+  - id: sendBulkMessageREST
+    intent: Send a batch of SMS messages
+    question: Can I send many SMS messages in one request?
+  - id: sendMessageHTTP
+    intent: Send an SMS via the HTTP integration
+    question: How do I send an SMS using the HTTP integration?
+  phrasing_ops: 3
   slug: clickatell-sms-api-api
-- baseURL: https://your-server.com
-  baseurl_source: declared
+- baseURL: http://customer-server
+  baseurl_source: contract
   description: The SMS Client Callbacks API from Clickatell — 2 operation(s) for sms client callbacks.
   name: Clickatell SMS Client Callbacks API
+  phrasing_intents:
+  - id: sendGetSmsStatusCallback
+    intent: Get SMS delivery status via GET
+    question: Can I check whether an SMS was delivered using a GET request?
+  - id: sendPostSmsStatusCallback
+    intent: Post SMS delivery status
+    question: How do I send a delivery receipt back to Clickatell?
+  - id: sendGetSmsReplyCallback
+    intent: Get an SMS reply via GET
+    question: Can I read an inbound SMS reply with a GET request?
+  - id: sendPostSmsReplyCallback
+    intent: Post an SMS reply
+    question: How do I send an inbound SMS reply back to Clickatell?
+  phrasing_ops: 4
   slug: clickatell-sms-client-callbacks-api
 - baseURL: https://flow-callback.clickatell.com
   baseurl_source: declared
   description: The Wait for Callback API from Clickatell — 1 operation(s) for wait for callback.
   name: Clickatell Wait for Callback API
+  phrasing_intents:
+  - id: postChatCallback
+    intent: Wait for a callback from an external system
+    question: How do I pause a chat flow until an external system sends a callback?
+  phrasing_ops: 1
   slug: clickatell-wait-for-callback-api
 artifact_total: 37
 common:
@@ -210,13 +317,6 @@ common:
   title: ''
   type: LLMsTxt
   url: https://help.clickatell.com/llms.txt
-coverage:
-  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
-  evidence:
-  - status: 200
-    url: https://www.clickatell.com
-  reason: no-developer-program
-  state: none
 created: '2026-10-13'
 description: Clickatell is a chat commerce and CPaaS company offering SMS and WhatsApp messaging (One API), the SMS API, Chat 2 Pay payments-in-chat, and Chat Flow workflow APIs for businesses.
 json_schemas:
@@ -302,14 +402,14 @@ modified: '2026-10-13'
 name: Clickatell
 nav: Providers
 network: true
-overview: 'Clickatell publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat 2 Pay API, Chat 2 Pay API Client Callbacks API, External Link Callback API, and 5 more. Tagged areas include Company, SMS, WhatsApp, Messaging, and CPaaS.
+overview: 'Clickatell publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Chat 2 Pay API, Chat 2 Pay API Client Callbacks API, External Link Callback API, and 5 more. Tagged areas include Company, SMS, WhatsApp, Messaging, and CPaaS.
 
 
   The Clickatell catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Clickatell''s developer surface includes getting-started guide, authentication, documentation, changelog, pricing, support, and 20 more developer resources.'
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -325,23 +425,46 @@ rules:
   slug: clickatell-rules
 score:
   band: thin
-  composite: 33.2
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 20.4
+      score: 14.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.82
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 58.8
     catalog_earned_first_party: 0.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 61.9
-    developer_ergonomics: 36.9
+    contract_quality: 61.8
+    developer_ergonomics: 54.8
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 38.4
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,9 +480,9 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

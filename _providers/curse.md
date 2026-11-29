@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 19.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
   name: Curse Agentic Access
-  operation_count: 46
+  operation_count: 44
   slug: curse-agentic-access
-  summary_line: 46 operations · 6 acting
+  summary_line: 44 operations · 6 acting
 api_count: 1
 apis:
 - baseURL: https://api.curseforge.com
@@ -64,6 +68,7 @@ apis:
   slug: curse-games-api
 - baseURL: https://api.curseforge.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Minecraft API from Curse — 4 operation(s) for minecraft.
   name: Curse Minecraft API
   slug: curse-minecraft-api
@@ -238,6 +243,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/curse-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/curse/terms/curse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/curse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/curse/eligibility/curse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/curse-eligibility.yml
 created: '2026-07-17'
 description: Curse (Curse Inc.) built and operated CurseForge, Gamepedia, and the Curse gaming network; its platform assets are now operated under Fandom / Overwolf. The live developer surface is the CurseForge Core API — a REST API over the CurseForge catalog of game mods, modpacks, and add-ons, covering games, categories, mods, files, fingerprint matching, and Minecraft versions and mod loaders. It is authenticated with an x-api-key header issued from the CurseForge for Studios developer console, with third-party access granted via an approved application.
 image: https://www.curseforge.com/images/mods/logos/curseforge.png
@@ -246,14 +261,14 @@ modified: '2026-10-06'
 name: Curse
 nav: Providers
 network: true
-overview: 'Curse publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Categories API, Files API, Games API, and 4 more. Tagged areas include Company, Gaming, MODS, Minecraft, and Game Content.
+overview: 'Curse publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Categories API, Files API, Games API, and 4 more. Tagged areas include Company, Gaming, Mods, Minecraft, and Game Content.
 
 
   The Curse catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Curse''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 22 more developer resources.'
-random_paper: 18
+  Curse''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 24 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -269,23 +284,40 @@ rules:
   slug: curse-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.32
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 49.8
+    contract_quality: 54.2
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 45.0
+    operational_transparency: 23.8
+  previous_composite: 46.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,8 +334,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -332,7 +364,7 @@ slug: curse
 tags:
 - Company
 - Gaming
-- MODS
+- Mods
 - Minecraft
 - Game Content
 - Developer Platform

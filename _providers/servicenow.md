@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-06'
+  score: 42.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
-  name: Servicenow Agentic Access
+  name: ServiceNow Agentic Access
   operation_count: 44
   slug: servicenow-agentic-access
   summary_line: 44 operations · 21 acting · 1 human-in-the-loop
@@ -200,76 +204,238 @@ apis:
   baseurl_source: declared
   description: Operations for computing aggregate statistics on ServiceNow table records including count, sum, average, minimum, and maximum values.
   name: ServiceNow Aggregate Statistics API
+  phrasing_intents:
+  - id: getAggregateStats
+    intent: Compute aggregate statistics for a table
+    question: How do I get the average, sum and count of records in a table?
+  phrasing_ops: 1
   slug: servicenow-aggregate-statistics-api
 - baseURL: https://{instance}.service-now.com/api/now/table
   baseurl_source: declared
   description: Operations for uploading, retrieving, listing, and deleting file attachments on ServiceNow records.
   name: ServiceNow Attachments API
+  phrasing_intents:
+  - id: listAttachments
+    intent: List file attachments
+    question: Which files are attached to a record in ServiceNow?
+  - id: getAttachment
+    intent: Get an attachment's metadata
+    question: What are the details of one attachment?
+  - id: deleteAttachment
+    intent: Delete an attachment
+    question: How do I remove a file attachment from a record?
+  - id: downloadAttachmentFile
+    intent: Download an attachment's file
+    question: Can I download the actual file behind an attachment?
+  - id: uploadAttachmentBinary
+    intent: Upload a file as a binary stream
+    question: How do I attach a file to a record by sending it as raw bytes?
+  - id: uploadAttachmentMultipart
+    intent: Upload a file via multipart form
+    question: Can I upload a file using multipart form-data, like a browser form?
+  phrasing_ops: 6
   slug: servicenow-attachments-api
 - baseURL: https://{instance}.service-now.com/api/now/table
   baseurl_source: declared
   description: Operations for managing the shopping cart and submitting orders.
   name: ServiceNow Cart API
+  phrasing_intents:
+  - id: addItemToCart
+    intent: Add a catalog item to the cart
+    question: How do I add a software license to my cart with a quantity?
+  - id: orderItemNow
+    intent: Order a catalog item immediately
+    question: Can I order a catalog item without adding it to the cart?
+  - id: getCart
+    intent: View the current shopping cart
+    question: What items are in my current cart?
+  - id: emptyCart
+    intent: Empty the shopping cart
+    question: How do I clear everything out of my cart?
+  - id: submitCartOrder
+    intent: Submit the cart as a service request
+    question: How do I turn everything in my cart into a service request?
+  phrasing_ops: 5
   slug: servicenow-cart-api
 - baseURL: https://{instance}.service-now.com/api/now/table
   baseurl_source: declared
   description: Operations for retrieving catalog item details and variables.
   name: ServiceNow Catalog Items API
+  phrasing_intents:
+  - id: listCatalogItems
+    intent: List catalog items
+    question: Which catalog items are available to users?
+  - id: getCatalogItem
+    intent: Get a catalog item
+    question: What variables and pricing does a catalog item have?
+  phrasing_ops: 2
   slug: servicenow-catalog-items-api
 - baseURL: https://{instance}.service-now.com/api/now/table
   baseurl_source: declared
   description: Operations for browsing and retrieving service catalogs.
   name: ServiceNow Catalogs API
+  phrasing_intents:
+  - id: listCatalogs
+    intent: List service catalogs
+    question: Which service catalogs are available on my ServiceNow instance?
+  - id: getCatalog
+    intent: Get a service catalog and its categories
+    question: What categories are in a particular service catalog?
+  phrasing_ops: 2
   slug: servicenow-catalogs-api
 - baseURL: https://{instance}.service-now.com/api/now/table
   baseurl_source: declared
   description: Operations for browsing catalog categories.
   name: ServiceNow Categories API
+  phrasing_intents:
+  - id: getCategory
+    intent: Get a catalog category
+    question: What does a particular service catalog category contain?
+  phrasing_ops: 1
   slug: servicenow-categories-api
 - baseURL: https://{instance}.service-now.com/api/now/table
   baseurl_source: declared
   description: Operations for managing tasks associated with change requests.
   name: ServiceNow Change Tasks API
+  phrasing_intents:
+  - id: listChangeTasks
+    intent: List tasks on a change request
+    question: What tasks are assigned to a change request?
+  - id: createChangeTask
+    intent: Add a task to a change request
+    question: How do I add a task to a change request?
+  phrasing_ops: 2
   slug: servicenow-change-tasks-api
 - baseURL: https://{instance}.service-now.com/api/now/table
   baseurl_source: declared
   description: Operations for retrieving configuration item instances from the CMDB by class name.
   name: ServiceNow CMDB Instances API
+  phrasing_intents:
+  - id: listCmdbInstances
+    intent: List configuration items of a class
+    question: Which servers are in my CMDB?
+  - id: getCmdbInstance
+    intent: Get a configuration item
+    question: What are the full details of one server in the CMDB?
+  phrasing_ops: 2
   slug: servicenow-cmdb-instances-api
 - baseURL: https://{instance}.service-now.com/api/now/table
   baseurl_source: declared
   description: Operations for managing Customer Service Management contacts
   name: ServiceNow Contact API
+  phrasing_intents:
+  - id: getContacts
+    intent: List customer service contacts
+    question: How do I find all the contacts in my customer service database?
+  - id: createContact
+    intent: Create a customer service contact
+    question: How do I add a new contact to customer service management?
+  - id: getContactById
+    intent: Get one customer service contact
+    question: How do I look up a single contact by sys_id?
+  phrasing_ops: 3
   slug: servicenow-contact-api
 - baseURL: https://{instance}.service-now.com/api/now/table
   baseurl_source: declared
   description: Operations for managing emergency change requests that require expedited processing.
   name: ServiceNow Emergency Changes API
+  phrasing_intents:
+  - id: listEmergencyChanges
+    intent: List emergency change requests
+    question: Which emergency changes have been raised for urgent IT changes?
+  - id: createEmergencyChange
+    intent: Raise an emergency change request
+    question: How do I raise an emergency change for a critical system outage?
+  phrasing_ops: 2
   slug: servicenow-emergency-changes-api
 - baseURL: https://{instance}.service-now.com/api/now/table
   baseurl_source: declared
   description: Operations for inserting records into import set staging tables and triggering transform map processing.
   name: ServiceNow Import Sets API
+  phrasing_intents:
+  - id: insertImportSetRecord
+    intent: Insert one record into an import set staging table
+    question: How do I push a single record into an import set staging table?
+  - id: insertMultipleImportSetRecords
+    intent: Insert many records into an import set staging table
+    question: Can I bulk insert several records into an import set staging table at once?
+  phrasing_ops: 2
   slug: servicenow-import-sets-api
 - baseURL: https://{instance}.service-now.com/api/now/table
   baseurl_source: declared
   description: Operations for managing normal change requests that require full review and approval before implementation.
   name: ServiceNow Normal Changes API
+  phrasing_intents:
+  - id: listNormalChanges
+    intent: List normal change requests
+    question: Which normal changes are in progress or scheduled?
+  - id: createNormalChange
+    intent: Create a normal change request
+    question: How do I open a normal change request that needs full assessment and approval?
+  - id: getNormalChange
+    intent: Get a normal change request
+    question: What are the details of one normal change request?
+  - id: updateNormalChange
+    intent: Update a normal change request
+    question: Can I change the implementation plan on a normal change after it's created?
+  phrasing_ops: 4
   slug: servicenow-normal-changes-api
 - baseURL: https://{instance}.service-now.com/api/now/table
   baseurl_source: declared
   description: Operations for managing standard change requests based on pre-approved templates.
   name: ServiceNow Standard Changes API
+  phrasing_intents:
+  - id: listStandardChanges
+    intent: List standard change requests
+    question: Which standard changes have been created from pre-approved templates?
+  - id: createStandardChange
+    intent: Create a standard change from a template
+    question: How do I create a standard change using a pre-approved template?
+  phrasing_ops: 2
   slug: servicenow-standard-changes-api
 - baseURL: https://{instance}.service-now.com/api/now/table
   baseurl_source: declared
   description: Operations for creating, reading, updating, and deleting records in ServiceNow tables.
   name: ServiceNow Table Records API
+  phrasing_intents:
+  - id: listRecords
+    intent: List records in a table
+    question: How do I pull all incidents from a table?
+  - id: createRecord
+    intent: Create a record in a table
+    question: How do I add a new record to a ServiceNow table?
+  - id: getRecord
+    intent: Retrieve a record by sys_id
+    question: How do I fetch one record from a table by its sys_id?
+  - id: updateRecord
+    intent: Replace a record's fields
+    question: How do I overwrite all the fields of an existing record?
+  - id: patchRecord
+    intent: Partially update a record
+    question: How do I change just a few fields of a record without resending the rest?
+  - id: deleteRecord
+    intent: Delete a record
+    question: How do I permanently delete a record from a table?
+  phrasing_ops: 6
   slug: servicenow-table-records-api
 - baseURL: https://{instance}.service-now.com/api/now/table
   baseurl_source: declared
   description: Operations for managing trouble tickets (Cases, Incidents, and Service Problem Cases)
   name: ServiceNow Trouble Ticket API
+  phrasing_intents:
+  - id: getTroubleTickets
+    intent: List trouble tickets
+    question: What trouble tickets are open right now?
+  - id: createTroubleTicket
+    intent: Open a trouble ticket
+    question: How do I open a trouble ticket for a customer issue?
+  - id: getTroubleTicketById
+    intent: Get a trouble ticket
+    question: What is the status of a specific trouble ticket?
+  - id: updateTroubleTicket
+    intent: Update a trouble ticket
+    question: Can I change the status of an existing trouble ticket?
+  phrasing_ops: 4
   slug: servicenow-trouble-ticket-api
 arazzos:
 - description: Find an incident by number, read it, then append a work note and reassign it.
@@ -1015,88 +1181,88 @@ examples:
   name: Contact Error Example
   slug: contact-error-example
 - key_count: 2
-  name: Servicenow Aggregate Aggregate Result Example
+  name: ServiceNow Aggregate Aggregate Result Example
   slug: servicenow-aggregate-aggregate-result-example
 - key_count: 1
-  name: Servicenow Aggregate Error Example
+  name: ServiceNow Aggregate Error Example
   slug: servicenow-aggregate-error-example
 - key_count: 16
-  name: Servicenow Attachment Attachment Example
+  name: ServiceNow Attachment Attachment Example
   slug: servicenow-attachment-attachment-example
 - key_count: 1
-  name: Servicenow Attachment Error Example
+  name: ServiceNow Attachment Error Example
   slug: servicenow-attachment-error-example
 - key_count: 21
-  name: Servicenow Change Management Change Request Example
+  name: ServiceNow Change Management Change Request Example
   slug: servicenow-change-management-change-request-example
 - key_count: 16
-  name: Servicenow Change Management Change Request Input Example
+  name: ServiceNow Change Management Change Request Input Example
   slug: servicenow-change-management-change-request-input-example
 - key_count: 8
-  name: Servicenow Change Management Change Task Example
+  name: ServiceNow Change Management Change Task Example
   slug: servicenow-change-management-change-task-example
 - key_count: 6
-  name: Servicenow Change Management Change Task Input Example
+  name: ServiceNow Change Management Change Task Input Example
   slug: servicenow-change-management-change-task-input-example
 - key_count: 1
-  name: Servicenow Change Management Error Example
+  name: ServiceNow Change Management Error Example
   slug: servicenow-change-management-error-example
 - key_count: 26
-  name: Servicenow Cmdb Instance Cmdb Instance Example
+  name: ServiceNow Cmdb Instance Cmdb Instance Example
   slug: servicenow-cmdb-instance-cmdb-instance-example
 - key_count: 2
-  name: Servicenow Cmdb Instance Cmdb Instance Summary Example
+  name: ServiceNow Cmdb Instance Cmdb Instance Summary Example
   slug: servicenow-cmdb-instance-cmdb-instance-summary-example
 - key_count: 1
-  name: Servicenow Cmdb Instance Error Example
+  name: ServiceNow Cmdb Instance Error Example
   slug: servicenow-cmdb-instance-error-example
 - key_count: 1
-  name: Servicenow Import Set Error Example
+  name: ServiceNow Import Set Error Example
   slug: servicenow-import-set-error-example
 - key_count: 0
-  name: Servicenow Import Set Import Set Input Example
+  name: ServiceNow Import Set Import Set Input Example
   slug: servicenow-import-set-import-set-input-example
 - key_count: 10
-  name: Servicenow Import Set Import Set Result Example
+  name: ServiceNow Import Set Import Set Result Example
   slug: servicenow-import-set-import-set-result-example
 - key_count: 2
-  name: Servicenow Service Catalog Cart Example
+  name: ServiceNow Service Catalog Cart Example
   slug: servicenow-service-catalog-cart-example
 - key_count: 4
-  name: Servicenow Service Catalog Cart Item Example
+  name: ServiceNow Service Catalog Cart Item Example
   slug: servicenow-service-catalog-cart-item-example
 - key_count: 2
-  name: Servicenow Service Catalog Cart Item Input Example
+  name: ServiceNow Service Catalog Cart Item Input Example
   slug: servicenow-service-catalog-cart-item-input-example
 - key_count: 5
-  name: Servicenow Service Catalog Catalog Example
+  name: ServiceNow Service Catalog Catalog Example
   slug: servicenow-service-catalog-catalog-example
 - key_count: 10
-  name: Servicenow Service Catalog Catalog Item Detail Example
+  name: ServiceNow Service Catalog Catalog Item Detail Example
   slug: servicenow-service-catalog-catalog-item-detail-example
 - key_count: 6
-  name: Servicenow Service Catalog Catalog Item Example
+  name: ServiceNow Service Catalog Catalog Item Example
   slug: servicenow-service-catalog-catalog-item-example
 - key_count: 6
-  name: Servicenow Service Catalog Catalog Variable Example
+  name: ServiceNow Service Catalog Catalog Variable Example
   slug: servicenow-service-catalog-catalog-variable-example
 - key_count: 5
-  name: Servicenow Service Catalog Category Example
+  name: ServiceNow Service Catalog Category Example
   slug: servicenow-service-catalog-category-example
 - key_count: 1
-  name: Servicenow Service Catalog Error Example
+  name: ServiceNow Service Catalog Error Example
   slug: servicenow-service-catalog-error-example
 - key_count: 3
-  name: Servicenow Service Catalog Order Result Example
+  name: ServiceNow Service Catalog Order Result Example
   slug: servicenow-service-catalog-order-result-example
 - key_count: 1
-  name: Servicenow Table Error Example
+  name: ServiceNow Table Error Example
   slug: servicenow-table-error-example
 - key_count: 8
-  name: Servicenow Table Record Example
+  name: ServiceNow Table Record Example
   slug: servicenow-table-record-example
 - key_count: 0
-  name: Servicenow Table Record Input Example
+  name: ServiceNow Table Record Input Example
   slug: servicenow-table-record-input-example
 - key_count: 1
   name: Trouble Ticket Channel Example
@@ -1158,7 +1324,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Servicenow Finops
+  name: ServiceNow Finops
   primary_unit: ''
   service_category: Enterprise Workflow / Now Platform
   slug: servicenow-finops
@@ -1412,88 +1578,88 @@ json_structures:
 - name: Contact Error Structure
   property_count: 1
   slug: contact-error-structure
-- name: Servicenow Aggregate Aggregate Result Structure
+- name: ServiceNow Aggregate Aggregate Result Structure
   property_count: 2
   slug: servicenow-aggregate-aggregate-result-structure
-- name: Servicenow Aggregate Error Structure
+- name: ServiceNow Aggregate Error Structure
   property_count: 1
   slug: servicenow-aggregate-error-structure
-- name: Servicenow Attachment Attachment Structure
+- name: ServiceNow Attachment Attachment Structure
   property_count: 16
   slug: servicenow-attachment-attachment-structure
-- name: Servicenow Attachment Error Structure
+- name: ServiceNow Attachment Error Structure
   property_count: 1
   slug: servicenow-attachment-error-structure
-- name: Servicenow Change Management Change Request Input Structure
+- name: ServiceNow Change Management Change Request Input Structure
   property_count: 16
   slug: servicenow-change-management-change-request-input-structure
-- name: Servicenow Change Management Change Request Structure
+- name: ServiceNow Change Management Change Request Structure
   property_count: 21
   slug: servicenow-change-management-change-request-structure
-- name: Servicenow Change Management Change Task Input Structure
+- name: ServiceNow Change Management Change Task Input Structure
   property_count: 6
   slug: servicenow-change-management-change-task-input-structure
-- name: Servicenow Change Management Change Task Structure
+- name: ServiceNow Change Management Change Task Structure
   property_count: 8
   slug: servicenow-change-management-change-task-structure
-- name: Servicenow Change Management Error Structure
+- name: ServiceNow Change Management Error Structure
   property_count: 1
   slug: servicenow-change-management-error-structure
-- name: Servicenow Cmdb Instance Cmdb Instance Structure
+- name: ServiceNow Cmdb Instance Cmdb Instance Structure
   property_count: 26
   slug: servicenow-cmdb-instance-cmdb-instance-structure
-- name: Servicenow Cmdb Instance Cmdb Instance Summary Structure
+- name: ServiceNow Cmdb Instance Cmdb Instance Summary Structure
   property_count: 2
   slug: servicenow-cmdb-instance-cmdb-instance-summary-structure
-- name: Servicenow Cmdb Instance Error Structure
+- name: ServiceNow Cmdb Instance Error Structure
   property_count: 1
   slug: servicenow-cmdb-instance-error-structure
-- name: Servicenow Import Set Error Structure
+- name: ServiceNow Import Set Error Structure
   property_count: 1
   slug: servicenow-import-set-error-structure
-- name: Servicenow Import Set Import Set Input Structure
+- name: ServiceNow Import Set Import Set Input Structure
   property_count: 0
   slug: servicenow-import-set-import-set-input-structure
-- name: Servicenow Import Set Import Set Result Structure
+- name: ServiceNow Import Set Import Set Result Structure
   property_count: 10
   slug: servicenow-import-set-import-set-result-structure
-- name: Servicenow Service Catalog Cart Item Input Structure
+- name: ServiceNow Service Catalog Cart Item Input Structure
   property_count: 2
   slug: servicenow-service-catalog-cart-item-input-structure
-- name: Servicenow Service Catalog Cart Item Structure
+- name: ServiceNow Service Catalog Cart Item Structure
   property_count: 4
   slug: servicenow-service-catalog-cart-item-structure
-- name: Servicenow Service Catalog Cart Structure
+- name: ServiceNow Service Catalog Cart Structure
   property_count: 2
   slug: servicenow-service-catalog-cart-structure
-- name: Servicenow Service Catalog Catalog Item Detail Structure
+- name: ServiceNow Service Catalog Catalog Item Detail Structure
   property_count: 10
   slug: servicenow-service-catalog-catalog-item-detail-structure
-- name: Servicenow Service Catalog Catalog Item Structure
+- name: ServiceNow Service Catalog Catalog Item Structure
   property_count: 6
   slug: servicenow-service-catalog-catalog-item-structure
-- name: Servicenow Service Catalog Catalog Structure
+- name: ServiceNow Service Catalog Catalog Structure
   property_count: 5
   slug: servicenow-service-catalog-catalog-structure
-- name: Servicenow Service Catalog Catalog Variable Structure
+- name: ServiceNow Service Catalog Catalog Variable Structure
   property_count: 6
   slug: servicenow-service-catalog-catalog-variable-structure
-- name: Servicenow Service Catalog Category Structure
+- name: ServiceNow Service Catalog Category Structure
   property_count: 5
   slug: servicenow-service-catalog-category-structure
-- name: Servicenow Service Catalog Error Structure
+- name: ServiceNow Service Catalog Error Structure
   property_count: 1
   slug: servicenow-service-catalog-error-structure
-- name: Servicenow Service Catalog Order Result Structure
+- name: ServiceNow Service Catalog Order Result Structure
   property_count: 3
   slug: servicenow-service-catalog-order-result-structure
-- name: Servicenow Table Error Structure
+- name: ServiceNow Table Error Structure
   property_count: 1
   slug: servicenow-table-error-structure
-- name: Servicenow Table Record Input Structure
+- name: ServiceNow Table Record Input Structure
   property_count: 0
   slug: servicenow-table-record-input-structure
-- name: Servicenow Table Record Structure
+- name: ServiceNow Table Record Structure
   property_count: 8
   slug: servicenow-table-record-structure
 - name: Trouble Ticket Channel Input Structure
@@ -1582,7 +1748,7 @@ modified: '2026-06-20'
 name: ServiceNow
 nav: Providers
 network: true
-overview: 'ServiceNow publishes 63 API contracts indexed on the [APIs.io](https://apis.io/) network, including Event Management Topic Open API, Aggregate Statistics API, Attachments API, and 60 more. Tagged areas include ServiceNow, Automation, Cloud Services, Digital Workflows, and Enterprise Platform.
+overview: 'ServiceNow publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 63 APIs, including Event Management Topic Open API, Aggregate Statistics API, Attachments API, and 60 more. Tagged areas include ServiceNow, Automation, Cloud Services, Digital Workflows, and Enterprise Platform.
 
 
   The ServiceNow catalog on APIs.io includes 1 event-driven AsyncAPI specification, 10 JSON-LD contexts, and 4 Spectral governance rulesets.
@@ -1590,13 +1756,13 @@ overview: 'ServiceNow publishes 63 API contracts indexed on the [APIs.io](https:
 
   ServiceNow''s developer surface includes authentication, CLI, changelog, sandbox, developer portal, engineering blog, documentation, and 113 more developer resources.'
 plans:
-- name: Servicenow Plans Pricing
+- name: ServiceNow Plans Pricing
   plan_count: 1
   slug: servicenow-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: Servicenow Rate Limits
+  name: ServiceNow Rate Limits
   slug: servicenow-rate-limits
 rules:
 - authorship: generated
@@ -1647,34 +1813,51 @@ rules:
     warn: 7
   slug: servicenow-spectral-rules
 scopes:
-- name: Servicenow Scopes
+- name: ServiceNow Scopes
   scope_count: 0
   slug: servicenow-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 64.1
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.33
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 46
     catalog_earned: 59.0
     catalog_earned_first_party: 0.0
     catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 61.5
-    developer_ergonomics: 82.6
+    contract_quality: 63.1
+    developer_ergonomics: 86.2
     discoverability: 69.6
-    operational_transparency: 50.0
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.0
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1689,9 +1872,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1699,15 +1882,15 @@ score:
 screenshot: https://apis.io/screenshots/servicenow/servicenow-2026-06-20T193735.png
 security:
 - kind: authentication
-  name: Servicenow Authentication
+  name: ServiceNow Authentication
   slug: servicenow-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Servicenow Domain Security
+  name: ServiceNow Domain Security
   slug: servicenow-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Servicenow Trust Center
+  name: ServiceNow Trust Center
   slug: servicenow-trust-center
   summary_line: SOC 2 Type II, ISO 27001:2022, ISO 27017, ISO 27018, FedRAMP (High P-ATO, first achieved 2019), IRAP
 slug: servicenow

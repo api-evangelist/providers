@@ -24,7 +24,7 @@ name: 13th Lab
 nav: Providers
 network: true
 overview: 13th Lab is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Computer Vision, SLAM, Augmented Reality, and Mobile.
-random_paper: 20
+random_paper: 18
 screenshot: https://apis.io/screenshots/13th-lab/13th-lab-2026-07-25T181103.png
 slug: 13th-lab
 tags:

@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 45.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 224
+- acting_count: 208
   human_in_the_loop: 8
   name: Avalara Agentic Access
-  operation_count: 505
+  operation_count: 468
   slug: avalara-agentic-access
-  summary_line: 505 operations · 224 acting · 8 human-in-the-loop
+  summary_line: 468 operations · 208 acting · 8 human-in-the-loop
 api_count: 17
 apis:
 - description: Automate compliance with Avalara MCP servers for AI-driven tax workflows and APIs. Have your agent call our agent.
@@ -2201,6 +2205,26 @@ common:
   title: ''
   type: LlmsText
   url: https://developer.avalara.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/avalara/terms/avalara-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avalara-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avalara/privacy/avalara-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avalara-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avalara/compliance/avalara-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/avalara-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/avalara/eligibility/avalara-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avalara-eligibility.yml
 created: '2025-11-19'
 description: Avalara helps businesses of all sizes get tax compliance right. We deliver cloud-based solutions that work with existing business applications to calculate tax accurately and file returns automatically.
 examples:
@@ -3892,13 +3916,13 @@ modified: '2026-06-20'
 name: Avalara
 nav: Providers
 network: true
-overview: 'Avalara publishes 73 API contracts indexed on the [APIs.io](https://apis.io/) network, including 1099 Forms API, Accounts API, Addresses API, and 70 more. Tagged areas include Tax, Avalara, and Accounting.
+overview: 'Avalara publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 73 APIs, including 1099 Forms API, Accounts API, Addresses API, and 70 more. Tagged areas include Tax, Avalara, and Accounting.
 
 
   The Avalara catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Avalara''s developer surface includes pricing, authentication, sandbox, changelog, engineering blog, support, developer portal, and 93 more developer resources.'
+  Avalara''s developer surface includes pricing, authentication, sandbox, changelog, engineering blog, support, developer portal, and 97 more developer resources.'
 plans:
 - name: Avalara Plans Pricing
   plan_count: 4
@@ -3906,7 +3930,7 @@ plans:
 - name: Avalara Price Estimates
   plan_count: 0
   slug: avalara-price-estimates
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Avalara Rate Limits
@@ -3954,23 +3978,40 @@ scopes:
   summary_line: 24 scopes
 score:
   band: exemplar
-  composite: 70.5
+  composite: 69.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 66.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.26
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 45
     catalog_earned: 64.0
     catalog_earned_first_party: 12.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 94.7
+    access_clarity: 95.7
     contract_governance: 45.5
     contract_quality: 66.4
     developer_ergonomics: 69.0
     discoverability: 61.7
-    operational_transparency: 42.1
-  previous_composite: 71.5
+    operational_transparency: 38.1
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3985,9 +4026,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

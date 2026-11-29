@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.6
-  scored_at: '2026-11-06'
+  score: 42.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 123
-  human_in_the_loop: 1
+- acting_count: 286
+  human_in_the_loop: 16
   name: Bluejay Agentic Access
-  operation_count: 174
+  operation_count: 423
   slug: bluejay-agentic-access
-  summary_line: 174 operations · 123 acting · 1 human-in-the-loop
+  summary_line: 423 operations · 286 acting · 16 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.getbluejay.ai
@@ -204,6 +208,7 @@ apis:
   slug: bluejay-phone-numbers-api
 - baseURL: https://api.getbluejay.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Ping API from Bluejay — 1 operation(s) for ping.
   name: Bluejay Ping API
   slug: bluejay-ping-api
@@ -379,6 +384,7 @@ apis:
   slug: bluejay-google-dfcx-api
 - baseURL: https://api.getbluejay.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Bluejay — 2 operation(s) for health.
   name: Bluejay Health API
   slug: bluejay-health-api
@@ -429,6 +435,7 @@ apis:
   slug: bluejay-observability-issues-api
 - baseURL: https://api.getbluejay.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The oidc API from Bluejay — 2 operation(s) for oidc.
   name: Bluejay Oidc API
   slug: bluejay-oidc-api
@@ -479,6 +486,7 @@ apis:
   slug: bluejay-schedules-api
 - baseURL: https://api.getbluejay.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The SCIM API from Bluejay — 6 operation(s) for scim.
   name: Bluejay SCIM API
   slug: bluejay-scim-api
@@ -882,6 +890,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/bluejay-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/bluejay/terms/bluejay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bluejay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bluejay/privacy/bluejay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bluejay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bluejay/compliance/bluejay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bluejay-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bluejay/eligibility/bluejay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bluejay-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bluejay/ai-preferences/bluejay-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bluejay-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bluejay/data-license/bluejay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bluejay-data-license.yml
 created: '2026-07-17'
 description: Bluejay is the testing, monitoring, and improvement layer for conversational AI agents. Enterprises, startups, and developers use Bluejay to evaluate voice and chat agents, run lifelike simulations with synthetic "digital humans" across voice, chat, SMS, and text channels, load-test and replay production calls, and catch regressions before they reach customers. The platform pairs a simulation engine with production observability - automated evaluation of tone, accuracy, task completion, and custom metrics, plus dashboards and alerts. It exposes a REST API (X-API-Key auth, /v1), a hosted MCP server, event webhooks, a first-party Python SDK, and integrations with Vapi, Retell, ElevenLabs, Bland, LiveKit, Google Dialogflow CX / CES, and Kore.ai. Backed by Homebrew.
 finops:
@@ -902,13 +940,13 @@ modified: '2026-09-16'
 name: Bluejay
 nav: Providers
 network: true
-overview: 'Bluejay publishes 100 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Alerts API, Api Keys API, and 97 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Voice AI, and Conversational AI.
+overview: 'Bluejay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 100 APIs, including Agents API, Alerts API, Api Keys API, and 97 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Voice AI, and Conversational AI.
 
 
   The Bluejay catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bluejay''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 24 more developer resources.'
+  Bluejay''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 30 more developer resources.'
 plans:
 - name: Bluejay Plans Pricing
   plan_count: 4
@@ -916,7 +954,7 @@ plans:
 - name: Bluejay Price Estimates
   plan_count: 0
   slug: bluejay-price-estimates
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -932,23 +970,40 @@ rules:
   slug: bluejay-rules
 score:
   band: strong
-  composite: 61.1
+  composite: 59.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 56.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.91
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 59.6
+    contract_quality: 61.5
     developer_ergonomics: 61.3
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 60.3
+    operational_transparency: 21.4
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -964,9 +1019,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Wyndham Hotels & Resorts website at www.wyndhambusiness.com: the route index of the site''s content management system, catalogued as one site surface rath'
@@ -215,6 +219,31 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/wyndham-hotels/terms/wyndham-hotels-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wyndham-hotels-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wyndham-hotels/privacy/wyndham-hotels-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wyndham-hotels-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wyndham-hotels/eligibility/wyndham-hotels-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wyndham-hotels-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wyndham-hotels/ai-preferences/wyndham-hotels-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wyndham-hotels-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wyndham-hotels/data-license/wyndham-hotels-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wyndham-hotels-data-license.yml
 created: '2026-07-28'
 description: 'Wyndham Hotels & Resorts, Inc. (NYSE: WH) is the world''s largest hotel franchising company by number of properties, with over 8,300 affiliated hotels and approximately 869,000 rooms across roughly 25 brands in 95+ countries, licensed to more than 6,200 franchisees. Headquartered in Parsippany, New Jersey, its home market is the United States. Wyndham does not operate most of its hotels — it franchises brands (Days Inn, Super 8, Ramada, La Quinta, Microtel, Baymont, Howard Johnson, Travelodge, Wingate, Wyndham, Wyndham Grand, Trademark Collection, TRYP, Dolce, ECHO Suites and others) and sells the demand that flows through them. It sits in the distribution chain as a franchisor and demand aggregator rather than as a distribution platform: inventory reaches buyers through Wyndham''s own brand.com sites and Wyndham Rewards, through GDS chain codes under master chain code WR, and through third-party online travel agents, with the central reservation layer supplied by Sabre Hospitality''s
   SynXis CRS under a relationship Sabre publicly renewed in July 2024. There is no travel API: no developer portal, no API documentation, no OpenAPI, and no property, rate, availability, reservation, loyalty or folio surface is machine-readable anywhere. developer., developers., docs. and api. subdomains do not resolve; /developers, /api, /docs, /openapi.json, /swagger.json and /api-docs all return 404, and mcp.wyndhamhotels.com resolves with a valid certificate but serves an Akamai 503 on every path. The Terms of Use (effective 2026-03-12) affirmatively prohibit robots, spiders, meta-searching and automated access, and separately prohibit automated access to Wyndham''s AI Search. What a second enrichment round did find on 2026-07-28 is undocumented CMS infrastructure that is nonetheless genuinely live: www.wyndhambusiness.com and development.wyndhamhotels.com both run WordPress on WP Engine and leave the WordPress REST API anonymously readable (309 and 403 registered routes, with JSON Schema
@@ -232,31 +261,42 @@ network: true
 overview: 'Wyndham Hotels & Resorts is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, United States, Hospitality, Hotels, and Booking.
 
 
-  Wyndham Hotels & Resorts'' developer surface includes authentication, support, engineering blog, and 33 more developer resources.'
-random_paper: 20
+  Wyndham Hotels & Resorts'' developer surface includes authentication, support, engineering blog, and 38 more developer resources.'
+random_paper: 4
 scopes:
-- name: Wyndham Hotels Scopes
+- name: Wyndham Hotels & Resorts Scopes
   scope_count: 1
   slug: wyndham-hotels-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: emerging
-  composite: 19.9
+  composite: 22.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 20.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.43
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 23
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 23.8
+    developer_ergonomics: 28.6
     discoverability: 71.7
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -264,7 +304,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.9
+  previous_composite: 22.4
   provenance:
     conformance: derived
     mcp: site-plugin
@@ -273,9 +313,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -284,11 +324,11 @@ score:
 screenshot: https://apis.io/screenshots/wyndham-hotels/wyndham-hotels-2026-09-02T171034.png
 security:
 - kind: authentication
-  name: Wyndham Hotels Authentication
+  name: Wyndham Hotels & Resorts Authentication
   slug: wyndham-hotels-authentication
   summary_line: none/oauth2 · 4 schemes
 - kind: domain-security
-  name: Wyndham Hotels Domain Security
+  name: Wyndham Hotels & Resorts Domain Security
   slug: wyndham-hotels-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: wyndham-hotels

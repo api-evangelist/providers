@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -127,6 +131,26 @@ common:
   title: ''
   type: Conformance
   url: conformance/aceable-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/aceable/terms/aceable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aceable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aceable/privacy/aceable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aceable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aceable/eligibility/aceable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aceable-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aceable/data-license/aceable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aceable-data-license.yml
 created: '2026-08-02'
 description: 'Aceable (Aceable Brands) is an Austin, Texas mobile-first online education company founded in 2013 that builds state-accredited licensing and continuing-education courses across four brands: Aceable (drivers ed, defensive driving and traffic school in 40+ US states), Aceable Agent (real estate pre-license, post-license and CE in 16 states, plus PrepAgent exam prep in all 50), Aceable Insurance (Property & Casualty and Life & Health pre-license in 13 states, CE in CA/IL/TX) and Aceable Mortgage (NMLS-approved MLO pre-license and CE in 7 states plus the required 20-hour national component; NMLS Provider ID 1400102). More than 20 million students have been licensed through Aceable, at roughly 1.5 million per year. The company raised about $106M across five rounds from Silverton Partners, Floodgate, Sageview Capital and HGGC, and operates a B2B partner program (affiliate and bulk-buy) for driving schools, school districts, brokerages, carriers and mortgage employers. Aceable publishes
   no public developer API or developer portal; its platform API at api.aceable.com is a private, application-ID-gated backend serving the Aceable web and mobile apps.'
@@ -139,13 +163,24 @@ network: true
 overview: 'Aceable is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, E-Learning, and Continuing Education.
 
 
-  Aceable''s developer surface includes engineering blog, support, and 18 more developer resources.'
-random_paper: 5
+  Aceable''s developer surface includes engineering blog, support, and 22 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 15.0
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.85
+      facet: regulatory
+      mean: 18.4
+      score: 12.7
+      weight: 0.15
+    base: 17.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.99
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -153,13 +188,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 15.0
+    operational_transparency: 4.8
+  previous_composite: 17.0
   provenance:
     conformance: first-party
   regulatory:
@@ -167,9 +202,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

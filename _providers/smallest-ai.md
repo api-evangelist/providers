@@ -13,37 +13,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Smallest Ai Agentic Access
+  name: Smallest AI Agentic Access
   operation_count: 6
   slug: smallest-ai-agentic-access
   summary_line: 6 operations · 3 acting
@@ -64,6 +68,7 @@ apis:
   slug: smallest-ai-text-to-speech-api
 - baseURL: https://waves-api.smallest.ai/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: List prebuilt voices and manage cloned voices.
   name: Smallest AI Voices API
   slug: smallest-ai-voices-api
@@ -150,12 +155,17 @@ common:
   title: ''
   type: FinOps
   url: finops/smallest-ai-finops.yml
+- group: other
+  href: https://artifacts.apis.io/smallest-ai/compliance/smallest-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/smallest-ai-compliance.yml
 created: '2026-06-21'
 description: Smallest AI builds ultra-low-latency voice infrastructure - the Waves text-to-speech engine (Lightning / Lightning v2 models) for realtime speech synthesis and instant voice cloning, plus the Atoms platform for building and deploying production voice agents. The Waves REST API at https://waves-api.smallest.ai/api/v1 generates speech with sub-100ms latency, supports SSE and WebSocket streaming, and exposes voice listing and cloning via a Bearer-authenticated interface.
 finops:
 - has_sources: true
   method: generated
-  name: Smallest Ai Finops
+  name: Smallest AI Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: smallest-ai-finops
@@ -166,21 +176,21 @@ modified: '2026-10-06'
 name: Smallest AI
 nav: Providers
 network: true
-overview: 'Smallest AI publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Streaming API, Text to Speech API, Voices API, and 1 more. Tagged areas include Artificial Intelligence, Text-to-Speech, Voice, Real-Time, and Voice Agents.
+overview: 'Smallest AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Streaming API, Text to Speech API, Voices API, and 1 more. Tagged areas include Artificial Intelligence, Text-to-Speech, Voice, Real-Time, and Voice Agents.
 
 
   The Smallest AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Smallest AI''s developer surface includes pricing, engineering blog, authentication, documentation, and 10 more developer resources.'
+  Smallest AI''s developer surface includes pricing, engineering blog, authentication, documentation, and 11 more developer resources.'
 plans:
-- name: Smallest Ai Plans Pricing
+- name: Smallest AI Plans Pricing
   plan_count: 2
   slug: smallest-ai-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Smallest Ai Rate Limits
+  name: Smallest AI Rate Limits
   slug: smallest-ai-rate-limits
 rules:
 - authorship: generated
@@ -197,23 +207,40 @@ rules:
   slug: smallest-ai-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 37.0
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 17.9
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.78
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 48.8
     catalog_earned_first_party: 8.0
     catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 11.4
-    contract_quality: 58.2
+    contract_quality: 60.2
     developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 38.1
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     contracts:
@@ -227,8 +254,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -236,19 +263,19 @@ score:
 screenshot: https://apis.io/screenshots/smallest-ai/smallest-ai-2026-08-17T081930.png
 security:
 - kind: authentication
-  name: Smallest Ai Authentication
+  name: Smallest AI Authentication
   slug: smallest-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Smallest Ai Domain Security
+  name: Smallest AI Domain Security
   slug: smallest-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Smallest Ai Vulnerability Disclosure
+  name: Smallest AI Vulnerability Disclosure
   slug: smallest-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Smallest Ai Trust Center
+  name: Smallest AI Trust Center
   slug: smallest-ai-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: smallest-ai

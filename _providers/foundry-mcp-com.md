@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 56.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 89
-  human_in_the_loop: 4
-  name: Foundry Mcp Com Agentic Access
-  operation_count: 129
+- acting_count: 267
+  human_in_the_loop: 3
+  name: foundry-mcp-com Agentic Access
+  operation_count: 387
   slug: foundry-mcp-com-agentic-access
-  summary_line: 129 operations · 89 acting · 4 human-in-the-loop
+  summary_line: 387 operations · 267 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.foundry-mcp.com/v1
@@ -73,8 +77,13 @@ apis:
   description: Available to any caller with a valid API key, regardless of Patreon subscription status. The minimum authenticated surface.
   name: foundry-mcp-com Tier Guest API
   slug: foundry-mcp-com-tier-guest-api
-artifact_total: 25
+artifact_total: 26
 common:
+- group: agent
+  href: https://artifacts.apis.io/foundry-mcp-com/mcp/foundry-mcp-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/foundry-mcp-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/foundry-mcp-com/agentic-access/foundry-mcp-com-agentic-access.yml
   title: ''
@@ -155,6 +164,16 @@ common:
   title: ''
   type: APIReference
   url: https://registry.modelcontextprotocol.io/v0/servers?search=com.foundry-mcp
+- group: commercial
+  href: https://artifacts.apis.io/foundry-mcp-com/terms/foundry-mcp-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/foundry-mcp-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/foundry-mcp-com/privacy/foundry-mcp-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/foundry-mcp-com-privacy-policy.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -192,6 +211,9 @@ json_schemas:
 - name: UpdateSceneRequest
   property_count: 15
   slug: foundry-mcp-com-update-scene-request
+- name: WorldInfoResponse
+  property_count: 1
+  slug: foundry-mcp-com-world-info-response
 jsonld:
 - class_count: 120
   name: Foundry Mcp Com Context
@@ -202,21 +224,21 @@ modified: '2026-10-30'
 name: foundry-mcp-com
 nav: Providers
 network: true
-overview: 'foundry-mcp-com publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Public API, Tier Adventurer API, Tier Dm API, and 2 more. Tagged areas include FoundryVTT, MCP, Artificial Intelligence, Gaming, and Automation.
+overview: 'foundry-mcp-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Public API, Tier Adventurer API, Tier Dm API, and 2 more. Tagged areas include FoundryVTT, MCP, Artificial Intelligence, Gaming, and Automation.
 
 
   The foundry-mcp-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  foundry-mcp-com''s developer surface includes documentation, authentication, API reference, and 14 more developer resources.'
+  foundry-mcp-com''s developer surface includes documentation, authentication, API reference, and 17 more developer resources.'
 plans:
-- name: Foundry Mcp Com Plans
+- name: foundry-mcp-com Plans
   plan_count: 0
   slug: foundry-mcp-com-plans
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Foundry Mcp Com Rate Limits
+  name: foundry-mcp-com Rate Limits
   slug: foundry-mcp-com-rate-limits
 rules:
 - authorship: generated
@@ -232,29 +254,46 @@ rules:
     warn: 6
   slug: foundry-mcp-com-rules
 scopes:
-- name: Foundry Mcp Com Scopes
+- name: foundry-mcp-com Scopes
   scope_count: 0
   slug: foundry-mcp-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 33.4
+  band: developing
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.71
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 33
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 61.7
-    developer_ergonomics: 26.7
-    discoverability: 66.1
+    contract_quality: 72.6
+    developer_ergonomics: 35.0
+    discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 37.7
+  previous_composite: 40.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -263,16 +302,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 5
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -280,11 +319,11 @@ score:
 screenshot: https://apis.io/screenshots/foundry-mcp-com/foundry-mcp-com-2026-11-03T132312.png
 security:
 - kind: authentication
-  name: Foundry Mcp Com Authentication
+  name: foundry-mcp-com Authentication
   slug: foundry-mcp-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Foundry Mcp Com Domain Security
+  name: foundry-mcp-com Domain Security
   slug: foundry-mcp-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 6

@@ -23,33 +23,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.9
-  scored_at: '2026-11-06'
+  score: 60.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 328
+- acting_count: 326
   human_in_the_loop: 80
-  name: Run402 Com Agentic Access
+  name: run402-com Agentic Access
   operation_count: 525
   slug: run402-com-agentic-access
-  summary_line: 525 operations · 328 acting · 80 human-in-the-loop
+  summary_line: 525 operations · 326 acting · 80 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.run402.com
@@ -59,6 +63,7 @@ apis:
   slug: run402-com-admin-api
 - baseURL: https://api.run402.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Agent contact registration (wallet auth, free within tier)
   name: run402-com Agent API
   slug: run402-com-agent-api
@@ -144,6 +149,7 @@ apis:
   slug: run402-com-faucet-api
 - baseURL: https://api.run402.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Feedback / contact endpoint (wallet auth, free within tier)
   name: run402-com Feedback API
   slug: run402-com-feedback-api
@@ -154,6 +160,7 @@ apis:
   slug: run402-com-functions-api
 - baseURL: https://api.run402.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Health check and x402 discovery
   name: run402-com Health API
   slug: run402-com-health-api
@@ -267,12 +274,17 @@ apis:
   description: 'Allowance vouchers: single-use promo codes redeemable by an authenticated wallet for allowance. A redeemed voucher spends like any other allowance (tiers, priced calls). Redemption works before or aft'
   name: run402-com Vouchers API
   slug: run402-com-vouchers-api
-artifact_total: 62
+artifact_total: 123
 asyncapis:
 - description: ''
   name: Run402 Com Webhooks
   slug: run402-com-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/run402-com/mcp/run402-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/run402-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/run402-com/agentic-access/run402-com-agentic-access.yml
   title: ''
@@ -416,28 +428,231 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://run402.com/humans/privacy.html
+- group: commercial
+  href: https://artifacts.apis.io/run402-com/terms/run402-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/run402-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/run402-com/privacy/run402-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/run402-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/run402-com/eligibility/run402-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/run402-com-eligibility.yml
 created: '2026-10-29'
 description: Run402 provides open-source backend infrastructure for AI agents, offering services such as managed PostgreSQL databases, authentication, storage, serverless functions, and static/SSR hosting via a CLI. It enables agent-controlled prepaid usage through x402 (USDC on Base) or MPP (pathUSD on Tempo, or sats over Bitcoin Lightning). The platform is designed for developers to deploy full-stack applications without traditional cloud consoles or signup flows, emphasizing tool-native integration via MCP.
+finops:
+- has_sources: true
+  method: derived
+  name: run402-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: run402-com-finops
+  template: false
 image: https://run402.com/og-image.png
 json_schemas:
+- name: AccountStatusResult
+  property_count: 6
+  slug: run402-com-account-status-result
+- name: AgentClaim
+  property_count: 8
+  slug: run402-com-agent-claim
+- name: AgentEscalationList
+  property_count: 4
+  slug: run402-com-agent-escalation-list
+- name: AgentEscalation
+  property_count: 18
+  slug: run402-com-agent-escalation
+- name: AgentLightningWallet
+  property_count: 16
+  slug: run402-com-agent-lightning-wallet
+- name: AgentMessagePage
+  property_count: 8
+  slug: run402-com-agent-message-page
+- name: AgentMessage
+  property_count: 12
+  slug: run402-com-agent-message
+- name: AgentPresence
+  property_count: 11
+  slug: run402-com-agent-presence
+- name: AgentRoomSummary
+  property_count: 5
+  slug: run402-com-agent-room-summary
+- name: AiModerationResponse
+  property_count: 3
+  slug: run402-com-ai-moderation-response
+- name: AiTranslateResponse
+  property_count: 3
+  slug: run402-com-ai-translate-response
+- name: AiUsageResponse
+  property_count: 1
+  slug: run402-com-ai-usage-response
+- name: AppRepoCommitList
+  property_count: 5
+  slug: run402-com-app-repo-commit-list
+- name: AppRepoCommitRequest
+  property_count: 5
+  slug: run402-com-app-repo-commit-request
+- name: AppRepoCommitResult
+  property_count: 7
+  slug: run402-com-app-repo-commit-result
+- name: AppRepoCreateRequest
+  property_count: 2
+  slug: run402-com-app-repo-create-request
+- name: AppRepo
+  property_count: 9
+  slug: run402-com-app-repo
+- name: AppRepoTree
+  property_count: 3
+  slug: run402-com-app-repo-tree
+- name: AuthMagicLinkResponse
+  property_count: 3
+  slug: run402-com-auth-magic-link-response
+- name: AuthProvidersResponse
+  property_count: 6
+  slug: run402-com-auth-providers-response
+- name: AuthSessionResponse
+  property_count: 11
+  slug: run402-com-auth-session-response
+- name: AuthSettingsResponse
+  property_count: 5
+  slug: run402-com-auth-settings-response
+- name: AuthTestSessionResponse
+  property_count: 7
+  slug: run402-com-auth-test-session-response
+- name: AuthUserResponse
+  property_count: 12
+  slug: run402-com-auth-user-response
+- name: AutoRechargeResponse
+  property_count: 4
+  slug: run402-com-auto-recharge-response
+- name: BuzzCommunityInstallation
+  property_count: 29
+  slug: run402-com-buzz-community-installation
+- name: BuzzHumanAdoptionOffer
+  property_count: 18
+  slug: run402-com-buzz-human-adoption-offer
+- name: BuzzHumanAdoption
+  property_count: 24
+  slug: run402-com-buzz-human-adoption
+- name: BuzzProjectEventRouteCreateRequest
+  property_count: 11
+  slug: run402-com-buzz-project-event-route-create-request
+- name: BuzzProjectEventRouteDelivery
+  property_count: 21
+  slug: run402-com-buzz-project-event-route-delivery
+- name: BuzzProjectEventRoute
+  property_count: 26
+  slug: run402-com-buzz-project-event-route
+- name: CiBindingRow
+  property_count: 17
+  slug: run402-com-ci-binding-row
+- name: ClientDiagnosticEvent
+  property_count: 13
+  slug: run402-com-client-diagnostic-event
+- name: ContentPlanCommitResponse
+  property_count: 3
+  slug: run402-com-content-plan-commit-response
+- name: ContentPlanResponse
+  property_count: 4
+  slug: run402-com-content-plan-response
+- name: ContractCallStatus
+  property_count: 13
+  slug: run402-com-contract-call-status
+- name: ContractCallSubmitted
+  property_count: 3
+  slug: run402-com-contract-call-submitted
+- name: ControlPlaneBrowserSession
+  property_count: 5
+  slug: run402-com-control-plane-browser-session
 - name: DeployPlanResponse
   property_count: 31
   slug: run402-com-deploy-plan-response
+- name: EscalationAckResult
+  property_count: 5
+  slug: run402-com-escalation-ack-result
+- name: EscalationContactList
+  property_count: 1
+  slug: run402-com-escalation-contact-list
+- name: EscalationContact
+  property_count: 6
+  slug: run402-com-escalation-contact
+- name: ExposeManifestValidationRequest
+  property_count: 2
+  slug: run402-com-expose-manifest-validation-request
+- name: ExposeManifestValidationResult
+  property_count: 4
+  slug: run402-com-expose-manifest-validation-result
+- name: FunctionRunCreateRequest
+  property_count: 7
+  slug: run402-com-function-run-create-request
+- name: FunctionRunHandle
+  property_count: 17
+  slug: run402-com-function-run-handle
+- name: LightningTopup
+  property_count: 16
+  slug: run402-com-lightning-topup
 - name: Mailbox
   property_count: 29
   slug: run402-com-mailbox
+- name: MeteringBlock
+  property_count: 12
+  slug: run402-com-metering-block
+- name: MeteringSetting
+  property_count: 3
+  slug: run402-com-metering-setting
+- name: NextAction
+  property_count: 7
+  slug: run402-com-next-action
+- name: NotificationPreferencesPatch
+  property_count: 8
+  slug: run402-com-notification-preferences-patch
+- name: NotificationPreferences
+  property_count: 11
+  slug: run402-com-notification-preferences
+- name: NotificationRoutingRule
+  property_count: 18
+  slug: run402-com-notification-routing-rule
+- name: OrganizationCreated
+  property_count: 5
+  slug: run402-com-organization-created
+- name: OwnerNotificationRow
+  property_count: 16
+  slug: run402-com-owner-notification-row
 - name: ProjectEventFeedPage
   property_count: 8
   slug: run402-com-project-event-feed-page
+- name: ProjectId
+  property_count: 0
+  slug: run402-com-project-id
 - name: ProjectTransferPreview
   property_count: 33
   slug: run402-com-project-transfer-preview
 - name: ReleaseInventory
   property_count: 32
   slug: run402-com-release-inventory
+- name: SignerDeleteResponse
+  property_count: 4
+  slug: run402-com-signer-delete-response
+- name: SignerListResponse
+  property_count: 1
+  slug: run402-com-signer-list-response
+- name: Signer
+  property_count: 15
+  slug: run402-com-signer
+- name: SignerTransfer
+  property_count: 15
+  slug: run402-com-signer-transfer
 - name: StableHostResolveResponse
   property_count: 47
   slug: run402-com-stable-host-resolve-response
+- name: TelegramBinding
+  property_count: 12
+  slug: run402-com-telegram-binding
 jsonld:
 - class_count: 120
   name: Run402 Com Context
@@ -448,21 +663,21 @@ modified: '2026-10-29'
 name: run402-com
 nav: Providers
 network: true
-overview: 'run402-com publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agent API, Agent Messaging API, and 40 more. Tagged areas include Artificial Intelligence, Infrastructure, Backend, Open Source, and Agents.
+overview: 'run402-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Admin API, Agent API, Agent Messaging API, and 40 more. Tagged areas include Artificial Intelligence, Infrastructure, Backend, Open Source, and Agents.
 
 
   The run402-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  run402-com''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, engineering blog, pricing, and 24 more developer resources.'
+  run402-com''s developer surface includes CLI, changelog, documentation, API reference, getting-started guide, engineering blog, pricing, and 28 more developer resources.'
 plans:
-- name: Run402 Com Plans Pricing
+- name: run402-com Plans Pricing
   plan_count: 3
   slug: run402-com-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 3
-  name: Run402 Com Rate Limits
+  name: run402-com Rate Limits
   slug: run402-com-rate-limits
 rules:
 - authorship: generated
@@ -478,35 +693,52 @@ rules:
     warn: 3
   slug: run402-com-rules
 scopes:
-- name: Run402 Com Scopes
+- name: run402-com Scopes
   scope_count: 0
   slug: run402-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 63.6
+  band: exemplar
+  composite: 72.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 64.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.28
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 86.8
+    artifact_dirs: 42
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 72.0
-    developer_ergonomics: 41.0
-    discoverability: 73.2
-    operational_transparency: 57.9
+    contract_quality: 73.2
+    developer_ergonomics: 61.2
+    discoverability: 85.0
+    operational_transparency: 73.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 73.7
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -515,28 +747,28 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 43
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 100.0
+    score: 72.2
 screenshot: https://apis.io/screenshots/run402-com/run402-com-2026-11-03T142525.png
 security:
 - kind: authentication
-  name: Run402 Com Authentication
+  name: run402-com Authentication
   slug: run402-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Run402 Com Domain Security
+  name: run402-com Domain Security
   slug: run402-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

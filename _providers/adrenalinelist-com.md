@@ -14,22 +14,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.6
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Adrenaline List does not provide a public provider API; listings are managed via the website UI.
@@ -112,6 +116,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.adrenalinelist.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/adrenalinelist-com/terms/adrenalinelist-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adrenalinelist-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adrenalinelist-com/privacy/adrenalinelist-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adrenalinelist-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adrenalinelist-com/eligibility/adrenalinelist-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adrenalinelist-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/adrenalinelist-com/data-license/adrenalinelist-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adrenalinelist-com-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: Provider documentation states no public API or machine‑readable spec is offered.
@@ -130,31 +154,48 @@ network: true
 overview: 'Adrenaline List is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Adventure, Bucket-List, Travel, Extreme-Sports, and Community.
 
 
-  Adrenaline List''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 8 more developer resources.'
-random_paper: 3
+  Adrenaline List''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 12 more developer resources.'
+random_paper: 5
 scopes:
-- name: Adrenalinelist Com Scopes
+- name: Adrenaline List Scopes
   scope_count: 0
   slug: adrenalinelist-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 15.0
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 24.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.56
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 22.6
+    developer_ergonomics: 45.2
     discoverability: 53.6
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 24.6
   provenance:
     conformance: unknown
@@ -164,21 +205,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Adrenalinelist Com Authentication
+  name: Adrenaline List Authentication
   slug: adrenalinelist-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Adrenalinelist Com Domain Security
+  name: Adrenaline List Domain Security
   slug: adrenalinelist-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: adrenalinelist-com

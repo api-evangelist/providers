@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Atera's REST API. Twelve data domains — Agents, Alerts, Billing, Contacts, Contracts, Customers, CustomValues, Departments, Devices, KnowledgeBase, Rates and Tickets — reachable over HTTPS only at htt
@@ -172,6 +176,36 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/atera-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/atera/terms/atera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atera/privacy/atera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/atera/compliance/atera-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/atera-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/atera/eligibility/atera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atera-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/atera/ai-preferences/atera-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/atera-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/atera/data-license/atera-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/atera-data-license.yml
 created: '2026-08-06'
 description: Atera Networks Ltd. operates an all-in-one IT management platform that combines remote monitoring and management (RMM), professional services automation (PSA), helpdesk and ticketing, patch management, network discovery, remote access (Splashtop, AnyDesk, TeamViewer, ScreenConnect), reporting, and billing/invoicing in a single per-technician subscription used by managed service providers and internal IT departments. Its AI layer adds Action AI, AI Copilot, and Robin (IT Autopilot), and an AI Center that lets administrators install Model Context Protocol (MCP) integrations from a catalog or register custom MCP servers so Atera's own agents can reach outside systems. Atera is programmable through a versioned REST API at https://app.atera.com/api/v3 covering twelve data domains (agents, alerts, billing, contacts, contracts, customers, custom values, departments, devices, knowledge base, rates, tickets) authenticated with an X-API-KEY token, plus outbound webhooks bound to ticket
   automation rules. Atera states its API is driven by OpenAPI 3.0, but the interactive reference at https://app.atera.com/apidocs requires an account token before it will render and no specification is published at a public URL.
@@ -195,17 +229,28 @@ overview: 'Atera is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Atera catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Atera''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 21 more developer resources.'
+  Atera''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 27 more developer resources.'
 plans:
 - name: Atera Plans Pricing
   plan_count: 0
   slug: atera-plans-pricing
-random_paper: 21
+random_paper: 5
 score:
   band: developing
-  composite: 44.2
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 44.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.05
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -213,13 +258,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 48.8
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 44.2
+    operational_transparency: 35.7
+  previous_composite: 45.0
   provenance:
     conformance: first-party
   regulatory:
@@ -227,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

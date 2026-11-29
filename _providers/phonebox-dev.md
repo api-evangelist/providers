@@ -1,0 +1,319 @@
+---
+access_model:
+  confidence: high
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  - sandbox
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: derived
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: documented
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 7.2
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Cloud Android phones for AI agents.
+  name: Phonebox API
+  slug: phonebox-api
+artifact_total: 11
+common:
+- group: design
+  href: https://artifacts.apis.io/phonebox-dev/rules/phonebox-dev-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/phonebox-dev-rules.yml
+- group: design
+  href: https://artifacts.apis.io/phonebox-dev/json-ld/phonebox-dev-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/phonebox-dev-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/phonebox-dev/vocabulary/phonebox-dev-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/phonebox-dev-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/phonebox-dev/conformance/phonebox-dev-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/phonebox-dev-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/phonebox-dev/plans/phonebox-dev-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/phonebox-dev-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/phonebox-dev/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/phonebox-dev/data-model/phonebox-dev-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/phonebox-dev-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/phonebox-dev/cli/phonebox-dev-cli.yml
+  title: ''
+  type: CLI
+  url: cli/phonebox-dev-cli.yml
+- group: design
+  href: https://artifacts.apis.io/phonebox-dev/conventions/phonebox-dev-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/phonebox-dev-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/phonebox-dev/conventions/phonebox-dev-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/phonebox-dev-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/phonebox-dev/sandbox/phonebox-dev-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/phonebox-dev-sandbox.yml
+- group: auth
+  href: https://artifacts.apis.io/phonebox-dev/authentication/phonebox-dev-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/phonebox-dev-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/phonebox-dev/errors/phonebox-dev-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/phonebox-dev-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/phonebox-dev/llms/phonebox-dev-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/phonebox-dev-llms.txt
+- group: other
+  href: https://artifacts.apis.io/phonebox-dev/hosts/phonebox-dev-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/phonebox-dev-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/phonebox-dev/vendors/phonebox-dev-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/phonebox-dev-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/phonebox-dev/packages/phonebox-dev-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/phonebox-dev-packages.yml
+- group: build
+  href: https://artifacts.apis.io/phonebox-dev/packages/phonebox-dev-packages.yml
+  title: ''
+  type: Packages
+  url: packages/phonebox-dev-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://phonebox.dev/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://phonebox.dev/docs/privacy
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://phonebox.dev/changelog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://phonebox.dev/docs-markdown/getting-started/quickstart
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://phonebox.dev/docs/api-reference
+- group: auth
+  href: https://artifacts.apis.io/phonebox-dev/security/phonebox-dev-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/phonebox-dev-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://phonebox.dev/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://phonebox.dev/docs
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://phonebox.dev/pricing
+- group: company
+  title: ''
+  type: About
+  url: https://phonebox.dev/about
+- group: operate
+  title: ''
+  type: Contact
+  url: https://phonebox.dev/contact
+- group: start
+  title: ''
+  type: SignUp
+  url: https://phonebox.dev/sign-up
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://phonebox.dev/terms
+created: '2026-11-20'
+description: Phonebox provides cloud Android phones that AI agents can control via a hosted MCP server, CLI, TypeScript SDK, and REST API. It enables agents like Claude, Codex, or custom bots to run Android apps, offering a pay‑as‑you‑go model at $0.06 per minute. The platform includes documentation, pricing, and a developer portal for integration.
+image: https://phonebox.dev/site/assets/media/phonebox-og.png
+jsonld:
+- class_count: 4
+  name: Phonebox Dev Context
+  property_count: 22
+  slug: phonebox-dev-context
+layout: provider
+modified: '2026-11-20'
+name: Phonebox
+nav: Providers
+network: true
+overview: 'Phonebox publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Cloud, Artificial Intelligence, Android, Phone, and Developers.
+
+
+  The Phonebox catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Phonebox''s developer surface includes CLI, sandbox, authentication, support, changelog, getting-started guide, API reference, and 24 more developer resources.'
+plans:
+- name: Phonebox Plans Pricing
+  plan_count: 3
+  slug: phonebox-dev-plans-pricing
+random_paper: 9
+rules:
+- authorship: generated
+  effective_rule_count: 95
+  extends:
+  - spectral:oas
+  name: Phonebox API Rules
+  rule_count: 54
+  severity_counts:
+    error: 48
+    hint: 0
+    info: 1
+    warn: 5
+  slug: phonebox-dev-rules
+score:
+  band: developing
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.66
+  coverage:
+    artifact_dirs: 23
+    catalog_earned: 62.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 52.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 12.7
+    developer_ergonomics: 68.5
+    discoverability: 73.2
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: derived
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: Phonebox Authentication
+  slug: phonebox-dev-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Phonebox Domain Security
+  slug: phonebox-dev-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 5
+skills:
+- name: phonebox-dev-create-start-observe
+  slug: phonebox-dev-create-start-observe
+- name: phonebox-dev-install-app
+  slug: phonebox-dev-install-app
+- name: phonebox-dev-manage-clipboard
+  slug: phonebox-dev-manage-clipboard
+- name: phonebox-dev-recordings-download
+  slug: phonebox-dev-recordings-download
+- name: phonebox-dev-upload-file
+  slug: phonebox-dev-upload-file
+slug: phonebox-dev
+tags:
+- Cloud
+- Artificial Intelligence
+- Android
+- Phone
+- Developers
+website: https://phonebox.dev/
+---

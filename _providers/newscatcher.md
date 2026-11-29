@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 32
+- acting_count: 31
   human_in_the_loop: 1
   name: Newscatcher Agentic Access
   operation_count: 76
   slug: newscatcher-agentic-access
-  summary_line: 76 operations · 32 acting · 1 human-in-the-loop
+  summary_line: 76 operations · 31 acting · 1 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://v3-api.newscatcherapi.com/api
@@ -85,6 +89,7 @@ apis:
   slug: newscatcher-latestheadlines-api
 - baseURL: https://v3-api.newscatcherapi.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations to check API health and version.
   name: Newscatcher Meta API
   slug: newscatcher-meta-api
@@ -304,7 +309,7 @@ modified: '2026-06-12'
 name: Newscatcher
 nav: Providers
 network: true
-overview: 'Newscatcher publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including AggregationCount API, Authors API, BreakingNews API, and 13 more. Tagged areas include News, Search, Natural Language Processing, Sentiment Analysis, and Entity Extraction.
+overview: 'Newscatcher publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including AggregationCount API, Authors API, BreakingNews API, and 13 more. Tagged areas include News, Search, Natural Language Processing, Sentiment Analysis, and Entity Extraction.
 
 
   The Newscatcher catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -315,7 +320,7 @@ plans:
 - name: Newscatcher Plans Pricing
   plan_count: 7
   slug: newscatcher-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 11
   name: Newscatcher Rate Limits
@@ -333,24 +338,41 @@ rules:
     warn: 4
   slug: newscatcher-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.7
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 64.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 66.7
+    contract_quality: 74.9
     developer_ergonomics: 23.8
-    discoverability: 71.4
-    operational_transparency: 28.9
-  previous_composite: 37.5
+    discoverability: 78.6
+    operational_transparency: 31.0
+  previous_composite: 39.7
   provenance:
     agentic_access: derived
     contracts:
@@ -363,9 +385,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

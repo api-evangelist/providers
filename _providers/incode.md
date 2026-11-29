@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
-  human_in_the_loop: 0
+- acting_count: 126
+  human_in_the_loop: 1
   name: Incode Agentic Access
-  operation_count: 14
+  operation_count: 210
   slug: incode-agentic-access
-  summary_line: 14 operations · 8 acting
+  summary_line: 210 operations · 126 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://demo-api.incodesmile.com
@@ -335,7 +339,7 @@ modified: '2026-10-06'
 name: Incode
 nav: Providers
 network: true
-overview: 'Incode publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Government Validation API, Onboarding API, API Keys API, and 34 more. Tagged areas include Identity Verification, Biometrics, KYC, Liveness, and Onboarding.
+overview: 'Incode publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Government Validation API, Onboarding API, API Keys API, and 34 more. Tagged areas include Identity Verification, Biometrics, KYC, Liveness, and Onboarding.
 
 
   The Incode catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -366,7 +370,24 @@ rules:
   slug: incode-rules
 score:
   band: thin
-  composite: 34.9
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.12
+      facet: regulatory
+      mean: 17.9
+      score: 10.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 35.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.39
   coverage:
     artifact_dirs: 16
     catalog_earned: 46.5
@@ -374,15 +395,15 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 57.6
+    contract_quality: 65.6
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 33.6
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 36.4
   provenance:
     agentic_access: derived
     contracts:
@@ -395,9 +416,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

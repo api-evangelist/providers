@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.9
-  scored_at: '2026-11-06'
+  score: 60.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 13
+- acting_count: 23
   human_in_the_loop: 0
   name: Govly Agentic Access
-  operation_count: 32
+  operation_count: 57
   slug: govly-agentic-access
-  summary_line: 32 operations · 13 acting
+  summary_line: 57 operations · 23 acting
 api_count: 1
 apis:
 - baseURL: https://app.govly.com
@@ -269,11 +273,6 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/govly-llms.txt
-- group: docs
-  href: https://artifacts.apis.io/govly/openapi/_original/govly-tools-v1-openapi-original.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/govly-tools-v1-openapi-original.yml
 - group: design
   href: https://artifacts.apis.io/govly/asyncapi/govly-webhooks.yml
   title: ''
@@ -314,6 +313,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/govly/terms/govly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/govly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/govly/privacy/govly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/govly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/govly/compliance/govly-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/govly-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/govly/eligibility/govly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/govly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/govly/ai-preferences/govly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/govly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/govly/data-license/govly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/govly-data-license.yml
 created: '2026-07-17'
 description: Govly is an AI-powered market network for government contractors — primes, OEMs, VARs, and distributors — that ingests, parses, and analyzes federal and SLED (state, local, education) procurement data to surface RFQ/RFI opportunities and contract awards across 40+ federal contract vehicles and state/local procurement portals. The platform provides pipeline building, award tracking, competitor intelligence, AI matching agents, shared opportunity workspaces, and quote submission automation. Govly exposes an enterprise Tools API (agent- and automation-oriented, REST/JSON over HTTPS with API-key auth), a hosted MCP server for AI clients, webhooks for real-time opportunity and workspace events, and CRM integrations (Salesforce, HubSpot). Govly is SOC 2 Type I and CMMC compliant, hosted on AWS in the USA, and backed by Insight Partners.
 finops:
@@ -334,18 +363,18 @@ modified: '2026-07-19'
 name: Govly
 nav: Providers
 network: true
-overview: 'Govly publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Awards API, Documents API, Follows API, and 15 more. Tagged areas include Company, Government, Public Sector, Procurement, and Government Contracting.
+overview: 'Govly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Awards API, Documents API, Follows API, and 15 more. Tagged areas include Company, Government, Public Sector, Procurement, and Government Contracting.
 
 
   The Govly catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Govly''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 22 more developer resources.'
+  Govly''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 27 more developer resources.'
 plans:
 - name: Govly Plans Pricing
   plan_count: 2
   slug: govly-plans-pricing
-random_paper: 9
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -361,23 +390,40 @@ rules:
   slug: govly-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.53
+      facet: regulatory
+      mean: 13.3
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.5
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 60.3
+    contract_quality: 62.2
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 54.3
+    operational_transparency: 26.2
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -393,9 +439,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

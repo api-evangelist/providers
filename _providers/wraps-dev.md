@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,16 +42,17 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for the Wraps email marketing platform. Send emails, manage contacts, trigger workflows, and process events.
   name: Wraps Platform API
   slug: wraps-dev-api
-artifact_total: 10
+artifact_total: 11
 common:
 - group: operate
   href: https://artifacts.apis.io/wraps-dev/rate-limits/wraps-dev-rate-limits.yml
@@ -220,8 +224,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://wraps.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/wraps-dev/terms/wraps-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wraps-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wraps-dev/privacy/wraps-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wraps-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wraps-dev/compliance/wraps-dev-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wraps-dev-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wraps-dev/eligibility/wraps-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wraps-dev-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wraps-dev/data-license/wraps-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wraps-dev-data-license.yml
 created: '2026-10-30'
 description: Wraps is an email platform for Amazon SES that deploys all required AWS resources—event tracking, bounce handling, templates, workflows, and a dashboard—directly into your own AWS account. It offers a CLI, TypeScript SDKs, an MCP server, and a web dashboard. You pay AWS directly with no markup. The service also supports SMS and CDN infrastructure, provides real‑time analytics, and includes a free tier with unlimited sends.
+finops:
+- has_sources: true
+  method: derived
+  name: wraps-dev Finops
+  primary_unit: ''
+  service_category: ''
+  slug: wraps-dev-finops
+  template: true
 image: https://wraps.dev/og-image.png
 layout: provider
 mcp_servers:
@@ -235,41 +272,52 @@ network: true
 overview: 'wraps-dev is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Email, Amazon Web Services, SES, Infrastructure, and Platform.
 
 
-  wraps-dev''s developer surface includes CLI, authentication, changelog, documentation, API reference, getting-started guide, support, and 30 more developer resources.'
+  wraps-dev''s developer surface includes CLI, authentication, changelog, documentation, API reference, getting-started guide, support, and 35 more developer resources.'
 plans:
-- name: Wraps Dev Plans Pricing
+- name: wraps-dev Plans Pricing
   plan_count: 3
   slug: wraps-dev-plans-pricing
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Wraps Dev Rate Limits
+  name: wraps-dev Rate Limits
   slug: wraps-dev-rate-limits
 score:
   band: developing
-  composite: 39.6
+  composite: 51.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 48.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.71
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 62.3
     catalog_earned_first_party: 24.0
     catalog_gap: 52.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 80.9
     contract_governance: 8.3
     contract_quality: 0.0
-    developer_ergonomics: 55.2
-    discoverability: 75.0
-    operational_transparency: 47.4
+    developer_ergonomics: 77.9
+    discoverability: 85.0
+    operational_transparency: 57.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.3
+  previous_composite: 51.7
   provenance:
     conformance: derived
     mcp: first-party
@@ -279,10 +327,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -290,21 +338,21 @@ score:
 screenshot: https://apis.io/screenshots/wraps-dev/wraps-dev-2026-11-03T150245.png
 security:
 - kind: authentication
-  name: Wraps Dev Authentication
+  name: wraps-dev Authentication
   slug: wraps-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Wraps Dev Domain Security
+  name: wraps-dev Domain Security
   slug: wraps-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Wraps Dev Vulnerability Disclosure
+  name: wraps-dev Vulnerability Disclosure
   slug: wraps-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Wraps Dev Trust Center
+  name: wraps-dev Trust Center
   slug: wraps-dev-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+  summary_line: SOC 2, GDPR
 skill_count: 2
 skills:
 - name: health-check

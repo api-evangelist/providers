@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 124
-  human_in_the_loop: 10
-  name: Quantcdn Agentic Access
+- acting_count: 123
+  human_in_the_loop: 2
+  name: QuantCDN Agentic Access
   operation_count: 226
   slug: quantcdn-agentic-access
-  summary_line: 226 operations · 124 acting · 10 human-in-the-loop
+  summary_line: 226 operations · 123 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://dashboard.quantcdn.io
@@ -431,7 +435,7 @@ description: QuantCDN is an edge delivery, static site hosting, and cloud applic
 finops:
 - has_sources: true
   method: derived
-  name: Quantcdn Finops
+  name: QuantCDN Finops
   primary_unit: instance
   service_category: ''
   slug: quantcdn-finops
@@ -442,7 +446,7 @@ modified: '2026-05-19'
 name: QuantCDN
 nav: Providers
 network: true
-overview: 'QuantCDN publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Agents API, AI Custom Tools API, AI File Storage API, and 35 more. Tagged areas include CDN, Edge, Static Hosting, JAMstack, and DNS.
+overview: 'QuantCDN publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including AI Agents API, AI Custom Tools API, AI File Storage API, and 35 more. Tagged areas include CDN, Edge, Static Hosting, JAMstack, and DNS.
 
 
   The QuantCDN catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -450,16 +454,16 @@ overview: 'QuantCDN publishes 38 API contracts indexed on the [APIs.io](https://
 
   QuantCDN''s developer surface includes pricing, authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Quantcdn Plans Pricing
+- name: QuantCDN Plans Pricing
   plan_count: 8
   slug: quantcdn-plans-pricing
-- name: Quantcdn Price Estimates
+- name: QuantCDN Price Estimates
   plan_count: 0
   slug: quantcdn-price-estimates
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Quantcdn Rate Limits
+  name: QuantCDN Rate Limits
   slug: quantcdn-rate-limits
 rules:
 - authorship: generated
@@ -476,23 +480,40 @@ rules:
   slug: quantcdn-rules
 score:
   band: developing
-  composite: 45.4
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 43.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.74
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 13.6
-    contract_quality: 47.2
+    contract_quality: 52.5
     developer_ergonomics: 59.5
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 46.5
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 46.7
   provenance:
     agentic_access: derived
     contracts:
@@ -506,8 +527,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -515,15 +536,15 @@ score:
 screenshot: https://apis.io/screenshots/quantcdn/quantcdn-2026-06-20T192409.png
 security:
 - kind: authentication
-  name: Quantcdn Authentication
+  name: QuantCDN Authentication
   slug: quantcdn-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Quantcdn Domain Security
+  name: QuantCDN Domain Security
   slug: quantcdn-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Quantcdn Vulnerability Disclosure
+  name: QuantCDN Vulnerability Disclosure
   slug: quantcdn-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: quantcdn

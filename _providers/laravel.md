@@ -21,26 +21,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 52.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The legacy v1 Laravel Forge REST API, documented at forge.laravel.com/api-documentation. Laravel has marked this version deprecated and states it will be discontinued on July 31, 2026; integrators are
@@ -49,8 +53,8 @@ apis:
 - description: The Envoyer REST API for zero-downtime PHP deployments. Create and manage projects, servers, environments, deployment hooks, deployments, collaborators and notifications. Bearer API key authentication
   name: Envoyer API
   slug: envoyer-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The Applications API from Laravel — 3 operation(s) for applications.
   name: Laravel Applications API
   phrasing_intents:
@@ -139,8 +143,8 @@ apis:
     question: Did a specific backup run succeed?
   phrasing_ops: 10
   slug: laravel-backups-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The Bucket Keys API from Laravel — 2 operation(s) for bucket keys.
   name: Laravel Bucket Keys API
   phrasing_intents:
@@ -161,8 +165,8 @@ apis:
     question: How do I revoke an object storage key?
   phrasing_ops: 5
   slug: laravel-bucket-keys-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The Caches API from Laravel — 4 operation(s) for caches.
   name: Laravel Caches API
   phrasing_intents:
@@ -220,8 +224,8 @@ apis:
     question: Did the cloud command I ran finish successfully?
   phrasing_ops: 8
   slug: laravel-commands-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The Database Clusters API from Laravel — 4 operation(s) for database clusters.
   name: Laravel Database Clusters API
   phrasing_intents:
@@ -248,8 +252,8 @@ apis:
     question: How busy is my database cluster?
   phrasing_ops: 7
   slug: laravel-database-clusters-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The Database Restores API from Laravel — 1 operation(s) for database restores.
   name: Laravel Database Restores API
   phrasing_intents:
@@ -258,8 +262,8 @@ apis:
     question: How do I restore my database to how it was an hour ago?
   phrasing_ops: 1
   slug: laravel-database-restores-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The Database Snapshots API from Laravel — 2 operation(s) for database snapshots.
   name: Laravel Database Snapshots API
   phrasing_intents:
@@ -308,8 +312,8 @@ apis:
     question: Which databases can a given database user access?
   phrasing_ops: 15
   slug: laravel-databases-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The Databases (Legacy) API from Laravel — 2 operation(s) for databases (legacy).
   name: Laravel Databases (Legacy) API
   phrasing_intents:
@@ -330,8 +334,8 @@ apis:
     question: Can I still delete a database through the deprecated endpoint?
   phrasing_ops: 5
   slug: laravel-databases-legacy-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The Dedicated Clusters API from Laravel — 1 operation(s) for dedicated clusters.
   name: Laravel Dedicated Clusters API
   phrasing_intents:
@@ -371,8 +375,8 @@ apis:
     question: My site says it's still deploying but nothing is happening — can I reset that?
   phrasing_ops: 23
   slug: laravel-deployments-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The Domains API from Laravel — 3 operation(s) for domains.
   name: Laravel Domains API
   phrasing_intents:
@@ -396,8 +400,8 @@ apis:
     question: I added the DNS records — how do I check they're set up correctly?
   phrasing_ops: 6
   slug: laravel-domains-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The Environments API from Laravel — 9 operation(s) for environments.
   name: Laravel Environments API
   phrasing_intents:
@@ -446,8 +450,8 @@ apis:
     question: How do I close a port I opened earlier?
   phrasing_ops: 4
   slug: laravel-firewall-rules-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The Instances API from Laravel — 10 operation(s) for instances.
   name: Laravel Instances API
   phrasing_intents:
@@ -521,8 +525,8 @@ apis:
     question: How do I clear out a large log file on my server?
   phrasing_ops: 2
   slug: laravel-logs-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The Meta API from Laravel — 2 operation(s) for meta.
   name: Laravel Meta API
   phrasing_intents:
@@ -575,8 +579,8 @@ apis:
     question: How do I remove an Nginx template I no longer use?
   phrasing_ops: 5
   slug: laravel-nginx-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The Object Storage Buckets API from Laravel — 2 operation(s) for object storage buckets.
   name: Laravel Object Storage Buckets API
   phrasing_intents:
@@ -946,8 +950,8 @@ apis:
     question: Can I take someone off a team when they leave the project?
   phrasing_ops: 13
   slug: laravel-teams-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The Usage API from Laravel — 1 operation(s) for usage.
   name: Laravel Usage API
   phrasing_intents:
@@ -969,8 +973,8 @@ apis:
     question: Who am I logged in as, according to the /me endpoint?
   phrasing_ops: 2
   slug: laravel-user-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The WebSocket Applications API from Laravel — 3 operation(s) for websocket applications.
   name: Laravel WebSocket Applications API
   phrasing_intents:
@@ -994,8 +998,8 @@ apis:
     question: How much traffic is my WebSocket application handling?
   phrasing_ops: 6
   slug: laravel-websocket-applications-api
-- baseURL: https://forge.laravel.com/api
-  baseurl_source: declared
+- baseURL: https://cloud.laravel.com/api
+  baseurl_source: contract
   description: The WebSocket Clusters API from Laravel — 3 operation(s) for websocket clusters.
   name: Laravel WebSocket Clusters API
   phrasing_intents:
@@ -1023,16 +1027,55 @@ apis:
   baseurl_source: declared
   description: The Edge Networks API from Laravel — 1 operation(s) for edge networks.
   name: Laravel Edge Networks API
+  phrasing_intents:
+  - id: public.edge-networks.index
+    intent: List edge networks
+    question: Which edge networks are available to my organization?
+  phrasing_ops: 1
   slug: laravel-edge-networks-api
 - baseURL: https://forge.laravel.com/api/v1
   baseurl_source: declared
   description: The Email API from Laravel — 3 operation(s) for email.
   name: Laravel Email API
+  phrasing_intents:
+  - id: public.environments.resend.store
+    intent: Attach Resend to an environment
+    question: How do I send emails through Resend from my Laravel Cloud environment?
+  - id: public.environments.resend.update
+    intent: Change the sender address for an environment
+    question: How do I change the From address and name used for emails sent from an environment?
+  - id: public.environments.resend.destroy
+    intent: Detach Resend from an environment
+    question: How do I stop sending emails through Resend from an environment?
+  - id: public.environments.resend.keys
+    intent: List Resend keys reusable by an environment
+    question: Which Resend sending keys from other environments can I reuse?
+  - id: public.resend.domains.index
+    intent: List Resend sending domains
+    question: Which email addresses can I send from with Resend?
+  phrasing_ops: 5
   slug: laravel-email-api
 - baseURL: https://forge.laravel.com/api/v1
   baseurl_source: declared
   description: The Secrets API from Laravel — 3 operation(s) for secrets.
   name: Laravel Secrets API
+  phrasing_intents:
+  - id: public.secrets.public-key
+    intent: Get the organization's secret key public key
+    question: Where do I get the public key to seal a secret value before creating it?
+  - id: public.secrets.index
+    intent: List an organization's secrets
+    question: Which secrets does my Laravel organization have stored?
+  - id: public.secrets.store
+    intent: Create a sealed secret
+    question: How do I create a secret when its value must be sealed with a key pair?
+  - id: public.secrets.update
+    intent: Update a sealed secret
+    question: How do I change a secret's value when the new value must be sealed?
+  - id: public.secrets.destroy
+    intent: Delete a secret
+    question: How do I delete a secret and detach it from all environments?
+  phrasing_ops: 5
   slug: laravel-secrets-api
 artifact_total: 140
 asyncapis:
@@ -1487,6 +1530,11 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/laravel-webhooks.yml
+- group: other
+  href: https://artifacts.apis.io/laravel/privacy/laravel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/laravel-privacy-policy.yml
 created: '2026-07-17'
 description: 'Laravel is the company behind the Laravel PHP framework and a suite of commercial developer infrastructure products: Laravel Cloud (a fully managed PaaS for deploying and scaling Laravel and Symfony applications), Laravel Forge (server provisioning and application deployment across DigitalOcean, AWS, Hetzner, Vultr, Akamai/Linode and custom VPS), Envoyer (zero-downtime PHP deployments), Vapor (serverless deployment on AWS Lambda), Nightwatch (application monitoring) and Nova (an administration panel). Both Laravel Cloud and the current Laravel Forge API publish machine-readable OpenAPI 3.1 descriptions and follow JSON:API-style conventions with cursor pagination, sparse filtering, sorting and relationship includes. Laravel also ships Laravel Boost, a first-party MCP server and Agent Skills bundle that gives AI coding agents structured access to Laravel ecosystem context and documentation.'
 finops:
@@ -1507,13 +1555,13 @@ modified: '2026-10-06'
 name: Laravel
 nav: Providers
 network: true
-overview: 'Laravel publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Background Processes API, Backups API, and 42 more. Tagged areas include Company, Cloud Saas, PHP, Developer Tools, and Platform-as-a-Service.
+overview: 'Laravel publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Applications API, Background Processes API, Backups API, and 42 more. Tagged areas include Company, Cloud Saas, PHP, Developer Tools, and Platform-as-a-Service.
 
 
   The Laravel catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Laravel''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 38 more developer resources.'
+  Laravel''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 39 more developer resources.'
 plans:
 - name: Laravel Plans Pricing
   plan_count: 11
@@ -1521,7 +1569,7 @@ plans:
 - name: Laravel Price Estimates
   plan_count: 0
   slug: laravel-price-estimates
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Laravel Rate Limits
@@ -1546,23 +1594,46 @@ scopes:
   summary_line: 62 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 72.8
+  composite: 69.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.48
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 61.3
+    contract_quality: 63.5
     developer_ergonomics: 74.4
     discoverability: 73.2
-    operational_transparency: 81.6
-  previous_composite: 72.4
+    operational_transparency: 81.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 69.5
   provenance:
     conformance: derived
     contracts:
@@ -1578,8 +1649,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

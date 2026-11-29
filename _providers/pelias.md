@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -51,21 +55,44 @@ apis:
   baseurl_source: declared
   description: Real-time type-ahead geocoding for user input
   name: Pelias Autocomplete API
+  phrasing_intents:
+  - id: autocomplete
+    intent: Search places as I type
+    question: How do I show autocomplete suggestions for an address as the user types?
+  phrasing_ops: 1
   slug: pelias-autocomplete-api
 - baseURL: https://api.geocode.earth/v1
   baseurl_source: declared
   description: Convert text or addresses into geographic coordinates
   name: Pelias Forward Geocoding API
+  phrasing_intents:
+  - id: searchGeocode
+    intent: Geocode a free-form address text
+    question: How do I turn a street address written as text into latitude and longitude?
+  - id: structuredGeocode
+    intent: Geocode an address from its components
+    question: Can I geocode an address by supplying the house number, city and postal code separately?
+  phrasing_ops: 2
   slug: pelias-forward-geocoding-api
 - baseURL: https://api.geocode.earth/v1
   baseurl_source: declared
   description: Retrieve details for a known place by ID
   name: Pelias Place Lookup API
+  phrasing_intents:
+  - id: lookupPlace
+    intent: Look up places by Pelias GID
+    question: How do I get the details of a place from its Pelias global ID?
+  phrasing_ops: 1
   slug: pelias-place-lookup-api
 - baseURL: https://api.geocode.earth/v1
   baseurl_source: declared
   description: Convert geographic coordinates into places and addresses
   name: Pelias Reverse Geocoding API
+  phrasing_intents:
+  - id: reverseGeocode
+    intent: Find the address or place at a coordinate
+    question: What is the address at a given latitude and longitude?
+  phrasing_ops: 1
   slug: pelias-reverse-geocoding-api
 artifact_total: 19
 collections:
@@ -82,6 +109,11 @@ collections:
   name: Pelias Geocoding Autocomplete Reverse Geocoding API
   slug: open-pelias-reverse-geocoding-api
 common:
+- group: other
+  href: https://artifacts.apis.io/pelias/capabilities/pelias-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/pelias-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/pelias/plans/plans.yml
   title: ''
@@ -176,13 +208,13 @@ modified: '2026-06-13'
 name: Pelias
 nav: Providers
 network: true
-overview: 'Pelias publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Autocomplete API, Forward Geocoding API, Place Lookup API, and 1 more. Tagged areas include Geocoding, Reverse Geocoding, Geospatial, Open Source, and Elasticsearch.
+overview: 'Pelias publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Autocomplete API, Forward Geocoding API, Place Lookup API, and 1 more. Tagged areas include Geocoding, Reverse Geocoding, Geospatial, Open Source, and Elasticsearch.
 
 
   The Pelias catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pelias'' developer surface includes documentation, status page, support, and 11 more developer resources.'
+  Pelias'' developer surface includes documentation, status page, support, and 12 more developer resources.'
 plans:
 - name: Plans
   plan_count: 5
@@ -206,9 +238,25 @@ rules:
   slug: pelias-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 23.8
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: base
+      contribution: 1.52
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    base: 24.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.02
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 43.3
     catalog_earned_first_party: 0.0
     catalog_gap: 71.8
@@ -216,16 +264,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 47.8
+    contract_quality: 52.7
     developer_ergonomics: 9.5
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 23.8
+  previous_composite: 24.0
   provenance:
     agentic_access: derived
     contracts:
@@ -238,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

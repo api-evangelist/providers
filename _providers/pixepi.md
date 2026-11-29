@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: External developer API for Pixepi tools providing PDF, image and text processing.
@@ -44,6 +48,7 @@ apis:
   slug: pixepi-api
 - baseURL: https://api.pixepi.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Apps API from Pixepi — 11 operation(s) for apps.
   name: Pixepi Apps API
   slug: pixepi-apps-api
@@ -128,6 +133,31 @@ common:
   title: ''
   type: Documentation
   url: https://api.pixepi.com/api/v1
+- group: commercial
+  href: https://artifacts.apis.io/pixepi/terms/pixepi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pixepi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pixepi/privacy/pixepi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pixepi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pixepi/eligibility/pixepi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pixepi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pixepi/ai-preferences/pixepi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pixepi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pixepi/data-license/pixepi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pixepi-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -152,14 +182,14 @@ modified: '2026-10-15'
 name: Pixepi
 nav: Providers
 network: true
-overview: 'Pixepi publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Jobs API, Usage API, and 1 more. Tagged areas include Company, Tools, PDF, and Image.
+overview: 'Pixepi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Apps API, Jobs API, Usage API, and 1 more. Tagged areas include Company, Tools, PDF, and Image.
 
 
   The Pixepi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Pixepi''s developer surface includes API reference, documentation, and 13 more developer resources.'
-random_paper: 7
+  Pixepi''s developer surface includes API reference, documentation, and 18 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -174,24 +204,41 @@ rules:
     warn: 1
   slug: pixepi-rules
 score:
-  band: emerging
-  composite: 25.3
+  band: thin
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.47
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 8.3
+    contract_quality: 57.3
+    developer_ergonomics: 16.7
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 31.0
+  previous_composite: 33.5
   provenance:
     conformance: derived
     contracts:
@@ -205,10 +252,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

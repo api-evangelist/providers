@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: 'Docta Complutense is UCM''s open-access institutional repository, migrated in 2023 to DSpace 7 and self-hosted on UCM''s own domain. Probed 2026-08-30: GET https://docta.ucm.es/rest/api returns HTTP 200'
@@ -150,13 +154,23 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/complutense-university-of-madrid/terms/complutense-university-of-madrid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/complutense-university-of-madrid-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/complutense-university-of-madrid/data-license/complutense-university-of-madrid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/complutense-university-of-madrid-data-license.yml
 created: '2026-06-03'
 description: 'Universidad Complutense de Madrid (UCM) is Spain''s largest public research university, founded 1499 and ranked #164 in the QS World University Rankings 2025. UCM operates no central developer portal and publishes no OpenAPI, AsyncAPI or SDK of its own — a re-profile on 2026-08-30 probed every candidate host and found none. What it does operate, verified live, is two things. First, Docta Complutense (docta.ucm.es), its institutional repository, self-hosted on UCM''s own domain running DSpace 7.6.5: the DSpace REST/HAL API answers at /rest/api and an OAI-PMH 2.0 endpoint answers verb=Identify at /rest/oai/request with twelve metadata formats. The repository is UCM''s; the API contract is DSpace''s open-source one and is not saved here. Second, UCM is registered in eduGAIN through the Spanish RedIRIS SIR federation as a SAML 2.0 Identity Provider (entityID https://www.rediris.es/sir/ucmidp, scope ucm.es, Sirtfi asserted) — machine-readable, institution-scoped, but hosted on RedIRIS
   infrastructure, so recorded as a tenant relationship. UCM''s open data is not self-hosted either: it is published through UniversiDATA, a five-university DKAN consortium portal (UAM, UCM, UHU, UVa, URJC) that exposes DataStore, CKAN and DCAT APIs. Thirteen of the portal''s seventy-one datasets are UCM''s — degree programmes, faculties, departments, budgets, mobility and procurement. UCM''s data, the consortium''s platform, so every UniversiDATA surface below is x-operator tenant, not institution. No course/timetable API, no library discovery API, no research-computing or campus-life API was found on any ucm.es host.'
 finops:
 - has_sources: true
   method: generated
-  name: Complutense University Of Madrid Finops
+  name: Complutense University of Madrid Finops
   primary_unit: ''
   service_category: Education
   slug: complutense-university-of-madrid-finops
@@ -178,21 +192,32 @@ overview: 'Complutense University of Madrid is listed with 6 APIs on the [APIs.i
   The Complutense University of Madrid catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Complutense University of Madrid''s developer surface includes engineering blog, documentation, API reference, GitHub presence, and 17 more developer resources.'
+  Complutense University of Madrid''s developer surface includes engineering blog, documentation, API reference, GitHub presence, and 19 more developer resources.'
 plans:
-- name: Complutense University Of Madrid Plans Pricing
+- name: Complutense University of Madrid Plans Pricing
   plan_count: 2
   slug: complutense-university-of-madrid-plans-pricing
-random_paper: 6
+random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Complutense University Of Madrid Rate Limits
+  name: Complutense University of Madrid Rate Limits
   slug: complutense-university-of-madrid-rate-limits
 score:
   band: emerging
-  composite: 21.4
+  composite: 21.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.25
+      facet: regulatory
+      mean: 18.4
+      score: 16.7
+      weight: 0.15
+    base: 21.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.68
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -200,12 +225,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 4.5
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 25.0
     discoverability: 71.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -214,7 +239,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 21.4
+  previous_composite: 21.7
   provenance:
     conformance: derived
   regulatory:
@@ -222,9 +247,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -233,7 +258,7 @@ score:
 screenshot: https://apis.io/screenshots/complutense-university-of-madrid/complutense-university-of-madrid-2026-06-20T174834.png
 security:
 - kind: domain-security
-  name: Complutense University Of Madrid Domain Security
+  name: Complutense University of Madrid Domain Security
   slug: complutense-university-of-madrid-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: complutense-university-of-madrid

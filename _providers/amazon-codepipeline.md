@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -21,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: derived
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 2
-  name: Amazon Codepipeline Agentic Access
+  name: Amazon CodePipeline Agentic Access
   operation_count: 45
   slug: amazon-codepipeline-agentic-access
   summary_line: 45 operations · 30 acting · 2 human-in-the-loop
-api_count: 2
+api_count: 4
 apis:
 - baseURL: https://codepipeline.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -63,7 +68,12 @@ apis:
   description: The AWS CodePipeline API from Amazon CodePipeline — 39 operation(s) for aws codepipeline.
   name: Amazon CodePipeline AWS CodePipeline API
   slug: amazon-codepipeline-aws-codepipeline-api
-artifact_total: 848
+- baseURL: https://codepipeline.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Codepipeline Operations API from Amazon CodePipeline — 5 operation(s) for codepipeline operations.
+  name: Amazon CodePipeline Codepipeline Operations API
+  slug: amazon-codepipeline-operations-api
+artifact_total: 857
 collections:
 - collection_type: open
   name: AWS CodePipeline Executions API
@@ -189,6 +199,82 @@ collections:
   name: 'AWS CodePipeline Executions #X Amz Target=CodePipeline 20150709.UpdatePipeline API'
   slug: open-amazon-codepipeline-x-amz-target-codepipeline-20150709-updatepipeline-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/amazon-codepipeline/finops/amazon-codepipeline-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amazon-codepipeline-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-codepipeline/rate-limits/amazon-codepipeline-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-codepipeline-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codepipeline/rules/amazon-codepipeline-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codepipeline-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codepipeline/rules/amazon-codepipeline-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codepipeline-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codepipeline/rules/amazon-codepipeline-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codepipeline-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codepipeline/vocabulary/amazon-codepipeline-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-codepipeline-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codepipeline/data-model/amazon-codepipeline-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-codepipeline-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codepipeline/conventions/amazon-codepipeline-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-codepipeline-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codepipeline/conventions/amazon-codepipeline-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-codepipeline-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: other
+  href: https://artifacts.apis.io/amazon-codepipeline/hosts/amazon-codepipeline-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-codepipeline-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codepipeline/vendors/amazon-codepipeline-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-codepipeline-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-codepipeline/packages/amazon-codepipeline-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-codepipeline-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: commercial
   href: https://artifacts.apis.io/amazon-codepipeline/plans/amazon-codepipeline-plans-pricing.yml
   title: ''
@@ -340,440 +426,465 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-codepipeline-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-codepipeline/terms/amazon-codepipeline-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-codepipeline-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codepipeline/privacy/amazon-codepipeline-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-codepipeline-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codepipeline/compliance/amazon-codepipeline-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-codepipeline-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codepipeline/eligibility/amazon-codepipeline-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-codepipeline-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-codepipeline/ai-preferences/amazon-codepipeline-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-codepipeline-ai-preferences.yml
 created: '2026-03-16'
 description: AWS CodePipeline is a fully managed continuous delivery service that helps you automate your release pipelines for fast and reliable application and infrastructure updates. CodePipeline automates the build, test, and deploy phases of your release process every time there is a code change, based on the release model you define.
 examples:
 - key_count: 2
-  name: Amazon Codepipeline Acknowledge Job Input Example
+  name: Amazon CodePipeline Acknowledge Job Input Example
   slug: amazon-codepipeline-acknowledge-job-input-example
 - key_count: 1
-  name: Amazon Codepipeline Acknowledge Job Output Example
+  name: Amazon CodePipeline Acknowledge Job Output Example
   slug: amazon-codepipeline-acknowledge-job-output-example
 - key_count: 3
-  name: Amazon Codepipeline Acknowledge Third Party Job Input Example
+  name: Amazon CodePipeline Acknowledge Third Party Job Input Example
   slug: amazon-codepipeline-acknowledge-third-party-job-input-example
 - key_count: 1
-  name: Amazon Codepipeline Acknowledge Third Party Job Output Example
+  name: Amazon CodePipeline Acknowledge Third Party Job Output Example
   slug: amazon-codepipeline-acknowledge-third-party-job-output-example
 - key_count: 1
-  name: Amazon Codepipeline Action Configuration Example
+  name: Amazon CodePipeline Action Configuration Example
   slug: amazon-codepipeline-action-configuration-example
 - key_count: 0
-  name: Amazon Codepipeline Action Configuration Map Example
+  name: Amazon CodePipeline Action Configuration Map Example
   slug: amazon-codepipeline-action-configuration-map-example
 - key_count: 7
-  name: Amazon Codepipeline Action Configuration Property Example
+  name: Amazon CodePipeline Action Configuration Property Example
   slug: amazon-codepipeline-action-configuration-property-example
 - key_count: 2
-  name: Amazon Codepipeline Action Context Example
+  name: Amazon CodePipeline Action Context Example
   slug: amazon-codepipeline-action-context-example
 - key_count: 5
-  name: Amazon Codepipeline Action Declaration Example
+  name: Amazon CodePipeline Action Declaration Example
   slug: amazon-codepipeline-action-declaration-example
 - key_count: 8
-  name: Amazon Codepipeline Action Execution Detail Example
+  name: Amazon CodePipeline Action Execution Detail Example
   slug: amazon-codepipeline-action-execution-detail-example
 - key_count: 8
-  name: Amazon Codepipeline Action Execution Example
+  name: Amazon CodePipeline Action Execution Example
   slug: amazon-codepipeline-action-execution-example
 - key_count: 1
-  name: Amazon Codepipeline Action Execution Filter Example
+  name: Amazon CodePipeline Action Execution Filter Example
   slug: amazon-codepipeline-action-execution-filter-example
 - key_count: 7
-  name: Amazon Codepipeline Action Execution Input Example
+  name: Amazon CodePipeline Action Execution Input Example
   slug: amazon-codepipeline-action-execution-input-example
 - key_count: 3
-  name: Amazon Codepipeline Action Execution Output Example
+  name: Amazon CodePipeline Action Execution Output Example
   slug: amazon-codepipeline-action-execution-output-example
 - key_count: 3
-  name: Amazon Codepipeline Action Execution Result Example
+  name: Amazon CodePipeline Action Execution Result Example
   slug: amazon-codepipeline-action-execution-result-example
 - key_count: 3
-  name: Amazon Codepipeline Action Revision Example
+  name: Amazon CodePipeline Action Revision Example
   slug: amazon-codepipeline-action-revision-example
 - key_count: 5
-  name: Amazon Codepipeline Action State Example
+  name: Amazon CodePipeline Action State Example
   slug: amazon-codepipeline-action-state-example
 - key_count: 2
-  name: Amazon Codepipeline Action Type Artifact Details Example
+  name: Amazon CodePipeline Action Type Artifact Details Example
   slug: amazon-codepipeline-action-type-artifact-details-example
 - key_count: 8
-  name: Amazon Codepipeline Action Type Declaration Example
+  name: Amazon CodePipeline Action Type Declaration Example
   slug: amazon-codepipeline-action-type-declaration-example
 - key_count: 5
-  name: Amazon Codepipeline Action Type Example
+  name: Amazon CodePipeline Action Type Example
   slug: amazon-codepipeline-action-type-example
 - key_count: 4
-  name: Amazon Codepipeline Action Type Executor Example
+  name: Amazon CodePipeline Action Type Executor Example
   slug: amazon-codepipeline-action-type-executor-example
 - key_count: 4
-  name: Amazon Codepipeline Action Type Id Example
+  name: Amazon CodePipeline Action Type Id Example
   slug: amazon-codepipeline-action-type-id-example
 - key_count: 4
-  name: Amazon Codepipeline Action Type Identifier Example
+  name: Amazon CodePipeline Action Type Identifier Example
   slug: amazon-codepipeline-action-type-identifier-example
 - key_count: 1
-  name: Amazon Codepipeline Action Type Permissions Example
+  name: Amazon CodePipeline Action Type Permissions Example
   slug: amazon-codepipeline-action-type-permissions-example
 - key_count: 6
-  name: Amazon Codepipeline Action Type Property Example
+  name: Amazon CodePipeline Action Type Property Example
   slug: amazon-codepipeline-action-type-property-example
 - key_count: 4
-  name: Amazon Codepipeline Action Type Settings Example
+  name: Amazon CodePipeline Action Type Settings Example
   slug: amazon-codepipeline-action-type-settings-example
 - key_count: 4
-  name: Amazon Codepipeline Action Type Urls Example
+  name: Amazon CodePipeline Action Type Urls Example
   slug: amazon-codepipeline-action-type-urls-example
 - key_count: 2
-  name: Amazon Codepipeline Approval Result Example
+  name: Amazon CodePipeline Approval Result Example
   slug: amazon-codepipeline-approval-result-example
 - key_count: 2
-  name: Amazon Codepipeline Artifact Detail Example
+  name: Amazon CodePipeline Artifact Detail Example
   slug: amazon-codepipeline-artifact-detail-example
 - key_count: 2
-  name: Amazon Codepipeline Artifact Details Example
+  name: Amazon CodePipeline Artifact Details Example
   slug: amazon-codepipeline-artifact-details-example
 - key_count: 3
-  name: Amazon Codepipeline Artifact Example
+  name: Amazon CodePipeline Artifact Example
   slug: amazon-codepipeline-artifact-example
 - key_count: 2
-  name: Amazon Codepipeline Artifact Location Example
+  name: Amazon CodePipeline Artifact Location Example
   slug: amazon-codepipeline-artifact-location-example
 - key_count: 6
-  name: Amazon Codepipeline Artifact Revision Example
+  name: Amazon CodePipeline Artifact Revision Example
   slug: amazon-codepipeline-artifact-revision-example
 - key_count: 3
-  name: Amazon Codepipeline Artifact Store Example
+  name: Amazon CodePipeline Artifact Store Example
   slug: amazon-codepipeline-artifact-store-example
 - key_count: 0
-  name: Amazon Codepipeline Artifact Store Map Example
+  name: Amazon CodePipeline Artifact Store Map Example
   slug: amazon-codepipeline-artifact-store-map-example
 - key_count: 3
-  name: Amazon Codepipeline Aws Session Credentials Example
+  name: Amazon CodePipeline Aws Session Credentials Example
   slug: amazon-codepipeline-aws-session-credentials-example
 - key_count: 2
-  name: Amazon Codepipeline Blocker Declaration Example
+  name: Amazon CodePipeline Blocker Declaration Example
   slug: amazon-codepipeline-blocker-declaration-example
 - key_count: 8
-  name: Amazon Codepipeline Create Custom Action Type Input Example
+  name: Amazon CodePipeline Create Custom Action Type Input Example
   slug: amazon-codepipeline-create-custom-action-type-input-example
 - key_count: 2
-  name: Amazon Codepipeline Create Custom Action Type Output Example
+  name: Amazon CodePipeline Create Custom Action Type Output Example
   slug: amazon-codepipeline-create-custom-action-type-output-example
 - key_count: 2
-  name: Amazon Codepipeline Create Pipeline Input Example
+  name: Amazon CodePipeline Create Pipeline Input Example
   slug: amazon-codepipeline-create-pipeline-input-example
 - key_count: 2
-  name: Amazon Codepipeline Create Pipeline Output Example
+  name: Amazon CodePipeline Create Pipeline Output Example
   slug: amazon-codepipeline-create-pipeline-output-example
 - key_count: 4
-  name: Amazon Codepipeline Current Revision Example
+  name: Amazon CodePipeline Current Revision Example
   slug: amazon-codepipeline-current-revision-example
 - key_count: 3
-  name: Amazon Codepipeline Delete Custom Action Type Input Example
+  name: Amazon CodePipeline Delete Custom Action Type Input Example
   slug: amazon-codepipeline-delete-custom-action-type-input-example
 - key_count: 1
-  name: Amazon Codepipeline Delete Pipeline Input Example
+  name: Amazon CodePipeline Delete Pipeline Input Example
   slug: amazon-codepipeline-delete-pipeline-input-example
 - key_count: 1
-  name: Amazon Codepipeline Delete Webhook Input Example
+  name: Amazon CodePipeline Delete Webhook Input Example
   slug: amazon-codepipeline-delete-webhook-input-example
 - key_count: 0
-  name: Amazon Codepipeline Delete Webhook Output Example
+  name: Amazon CodePipeline Delete Webhook Output Example
   slug: amazon-codepipeline-delete-webhook-output-example
 - key_count: 1
-  name: Amazon Codepipeline Deregister Webhook With Third Party Input Example
+  name: Amazon CodePipeline Deregister Webhook With Third Party Input Example
   slug: amazon-codepipeline-deregister-webhook-with-third-party-input-example
 - key_count: 0
-  name: Amazon Codepipeline Deregister Webhook With Third Party Output Example
+  name: Amazon CodePipeline Deregister Webhook With Third Party Output Example
   slug: amazon-codepipeline-deregister-webhook-with-third-party-output-example
 - key_count: 4
-  name: Amazon Codepipeline Disable Stage Transition Input Example
+  name: Amazon CodePipeline Disable Stage Transition Input Example
   slug: amazon-codepipeline-disable-stage-transition-input-example
 - key_count: 3
-  name: Amazon Codepipeline Enable Stage Transition Input Example
+  name: Amazon CodePipeline Enable Stage Transition Input Example
   slug: amazon-codepipeline-enable-stage-transition-input-example
 - key_count: 2
-  name: Amazon Codepipeline Encryption Key Example
+  name: Amazon CodePipeline Encryption Key Example
   slug: amazon-codepipeline-encryption-key-example
 - key_count: 2
-  name: Amazon Codepipeline Error Details Example
+  name: Amazon CodePipeline Error Details Example
   slug: amazon-codepipeline-error-details-example
 - key_count: 3
-  name: Amazon Codepipeline Execution Details Example
+  name: Amazon CodePipeline Execution Details Example
   slug: amazon-codepipeline-execution-details-example
 - key_count: 2
-  name: Amazon Codepipeline Execution Trigger Example
+  name: Amazon CodePipeline Execution Trigger Example
   slug: amazon-codepipeline-execution-trigger-example
 - key_count: 2
-  name: Amazon Codepipeline Executor Configuration Example
+  name: Amazon CodePipeline Executor Configuration Example
   slug: amazon-codepipeline-executor-configuration-example
 - key_count: 3
-  name: Amazon Codepipeline Failure Details Example
+  name: Amazon CodePipeline Failure Details Example
   slug: amazon-codepipeline-failure-details-example
 - key_count: 4
-  name: Amazon Codepipeline Get Action Type Input Example
+  name: Amazon CodePipeline Get Action Type Input Example
   slug: amazon-codepipeline-get-action-type-input-example
 - key_count: 1
-  name: Amazon Codepipeline Get Action Type Output Example
+  name: Amazon CodePipeline Get Action Type Output Example
   slug: amazon-codepipeline-get-action-type-output-example
 - key_count: 1
-  name: Amazon Codepipeline Get Job Details Input Example
+  name: Amazon CodePipeline Get Job Details Input Example
   slug: amazon-codepipeline-get-job-details-input-example
 - key_count: 1
-  name: Amazon Codepipeline Get Job Details Output Example
+  name: Amazon CodePipeline Get Job Details Output Example
   slug: amazon-codepipeline-get-job-details-output-example
 - key_count: 2
-  name: Amazon Codepipeline Get Pipeline Execution Input Example
+  name: Amazon CodePipeline Get Pipeline Execution Input Example
   slug: amazon-codepipeline-get-pipeline-execution-input-example
 - key_count: 1
-  name: Amazon Codepipeline Get Pipeline Execution Output Example
+  name: Amazon CodePipeline Get Pipeline Execution Output Example
   slug: amazon-codepipeline-get-pipeline-execution-output-example
 - key_count: 2
-  name: Amazon Codepipeline Get Pipeline Input Example
+  name: Amazon CodePipeline Get Pipeline Input Example
   slug: amazon-codepipeline-get-pipeline-input-example
 - key_count: 2
-  name: Amazon Codepipeline Get Pipeline Output Example
+  name: Amazon CodePipeline Get Pipeline Output Example
   slug: amazon-codepipeline-get-pipeline-output-example
 - key_count: 1
-  name: Amazon Codepipeline Get Pipeline State Input Example
+  name: Amazon CodePipeline Get Pipeline State Input Example
   slug: amazon-codepipeline-get-pipeline-state-input-example
 - key_count: 5
-  name: Amazon Codepipeline Get Pipeline State Output Example
+  name: Amazon CodePipeline Get Pipeline State Output Example
   slug: amazon-codepipeline-get-pipeline-state-output-example
 - key_count: 2
-  name: Amazon Codepipeline Get Third Party Job Details Input Example
+  name: Amazon CodePipeline Get Third Party Job Details Input Example
   slug: amazon-codepipeline-get-third-party-job-details-input-example
 - key_count: 1
-  name: Amazon Codepipeline Get Third Party Job Details Output Example
+  name: Amazon CodePipeline Get Third Party Job Details Output Example
   slug: amazon-codepipeline-get-third-party-job-details-output-example
 - key_count: 1
-  name: Amazon Codepipeline Input Artifact Example
+  name: Amazon CodePipeline Input Artifact Example
   slug: amazon-codepipeline-input-artifact-example
 - key_count: 8
-  name: Amazon Codepipeline Job Data Example
+  name: Amazon CodePipeline Job Data Example
   slug: amazon-codepipeline-job-data-example
 - key_count: 3
-  name: Amazon Codepipeline Job Details Example
+  name: Amazon CodePipeline Job Details Example
   slug: amazon-codepipeline-job-details-example
 - key_count: 4
-  name: Amazon Codepipeline Job Example
+  name: Amazon CodePipeline Job Example
   slug: amazon-codepipeline-job-example
 - key_count: 2
-  name: Amazon Codepipeline Job Worker Executor Configuration Example
+  name: Amazon CodePipeline Job Worker Executor Configuration Example
   slug: amazon-codepipeline-job-worker-executor-configuration-example
 - key_count: 1
-  name: Amazon Codepipeline Lambda Executor Configuration Example
+  name: Amazon CodePipeline Lambda Executor Configuration Example
   slug: amazon-codepipeline-lambda-executor-configuration-example
 - key_count: 4
-  name: Amazon Codepipeline List Action Executions Input Example
+  name: Amazon CodePipeline List Action Executions Input Example
   slug: amazon-codepipeline-list-action-executions-input-example
 - key_count: 2
-  name: Amazon Codepipeline List Action Executions Output Example
+  name: Amazon CodePipeline List Action Executions Output Example
   slug: amazon-codepipeline-list-action-executions-output-example
 - key_count: 3
-  name: Amazon Codepipeline List Action Types Input Example
+  name: Amazon CodePipeline List Action Types Input Example
   slug: amazon-codepipeline-list-action-types-input-example
 - key_count: 2
-  name: Amazon Codepipeline List Action Types Output Example
+  name: Amazon CodePipeline List Action Types Output Example
   slug: amazon-codepipeline-list-action-types-output-example
 - key_count: 3
-  name: Amazon Codepipeline List Pipeline Executions Input Example
+  name: Amazon CodePipeline List Pipeline Executions Input Example
   slug: amazon-codepipeline-list-pipeline-executions-input-example
 - key_count: 2
-  name: Amazon Codepipeline List Pipeline Executions Output Example
+  name: Amazon CodePipeline List Pipeline Executions Output Example
   slug: amazon-codepipeline-list-pipeline-executions-output-example
 - key_count: 2
-  name: Amazon Codepipeline List Pipelines Input Example
+  name: Amazon CodePipeline List Pipelines Input Example
   slug: amazon-codepipeline-list-pipelines-input-example
 - key_count: 2
-  name: Amazon Codepipeline List Pipelines Output Example
+  name: Amazon CodePipeline List Pipelines Output Example
   slug: amazon-codepipeline-list-pipelines-output-example
 - key_count: 3
-  name: Amazon Codepipeline List Tags For Resource Input Example
+  name: Amazon CodePipeline List Tags For Resource Input Example
   slug: amazon-codepipeline-list-tags-for-resource-input-example
 - key_count: 2
-  name: Amazon Codepipeline List Tags For Resource Output Example
+  name: Amazon CodePipeline List Tags For Resource Output Example
   slug: amazon-codepipeline-list-tags-for-resource-output-example
 - key_count: 7
-  name: Amazon Codepipeline List Webhook Item Example
+  name: Amazon CodePipeline List Webhook Item Example
   slug: amazon-codepipeline-list-webhook-item-example
 - key_count: 2
-  name: Amazon Codepipeline List Webhooks Input Example
+  name: Amazon CodePipeline List Webhooks Input Example
   slug: amazon-codepipeline-list-webhooks-input-example
 - key_count: 2
-  name: Amazon Codepipeline List Webhooks Output Example
+  name: Amazon CodePipeline List Webhooks Output Example
   slug: amazon-codepipeline-list-webhooks-output-example
 - key_count: 1
-  name: Amazon Codepipeline Output Artifact Example
+  name: Amazon CodePipeline Output Artifact Example
   slug: amazon-codepipeline-output-artifact-example
 - key_count: 0
-  name: Amazon Codepipeline Output Variables Map Example
+  name: Amazon CodePipeline Output Variables Map Example
   slug: amazon-codepipeline-output-variables-map-example
 - key_count: 5
-  name: Amazon Codepipeline Pipeline Context Example
+  name: Amazon CodePipeline Pipeline Context Example
   slug: amazon-codepipeline-pipeline-context-example
 - key_count: 6
-  name: Amazon Codepipeline Pipeline Declaration Example
+  name: Amazon CodePipeline Pipeline Declaration Example
   slug: amazon-codepipeline-pipeline-declaration-example
 - key_count: 4
-  name: Amazon Codepipeline Pipeline Example
+  name: Amazon CodePipeline Pipeline Example
   slug: amazon-codepipeline-pipeline-example
 - key_count: 5
-  name: Amazon Codepipeline Pipeline Execution Example
+  name: Amazon CodePipeline Pipeline Execution Example
   slug: amazon-codepipeline-pipeline-execution-example
 - key_count: 7
-  name: Amazon Codepipeline Pipeline Execution Summary Example
+  name: Amazon CodePipeline Pipeline Execution Summary Example
   slug: amazon-codepipeline-pipeline-execution-summary-example
 - key_count: 2
-  name: Amazon Codepipeline Pipeline List Example
+  name: Amazon CodePipeline Pipeline List Example
   slug: amazon-codepipeline-pipeline-list-example
 - key_count: 4
-  name: Amazon Codepipeline Pipeline Metadata Example
+  name: Amazon CodePipeline Pipeline Metadata Example
   slug: amazon-codepipeline-pipeline-metadata-example
 - key_count: 4
-  name: Amazon Codepipeline Pipeline Summary Example
+  name: Amazon CodePipeline Pipeline Summary Example
   slug: amazon-codepipeline-pipeline-summary-example
 - key_count: 3
-  name: Amazon Codepipeline Poll For Jobs Input Example
+  name: Amazon CodePipeline Poll For Jobs Input Example
   slug: amazon-codepipeline-poll-for-jobs-input-example
 - key_count: 1
-  name: Amazon Codepipeline Poll For Jobs Output Example
+  name: Amazon CodePipeline Poll For Jobs Output Example
   slug: amazon-codepipeline-poll-for-jobs-output-example
 - key_count: 2
-  name: Amazon Codepipeline Poll For Third Party Jobs Input Example
+  name: Amazon CodePipeline Poll For Third Party Jobs Input Example
   slug: amazon-codepipeline-poll-for-third-party-jobs-input-example
 - key_count: 1
-  name: Amazon Codepipeline Poll For Third Party Jobs Output Example
+  name: Amazon CodePipeline Poll For Third Party Jobs Output Example
   slug: amazon-codepipeline-poll-for-third-party-jobs-output-example
 - key_count: 4
-  name: Amazon Codepipeline Put Action Revision Input Example
+  name: Amazon CodePipeline Put Action Revision Input Example
   slug: amazon-codepipeline-put-action-revision-input-example
 - key_count: 2
-  name: Amazon Codepipeline Put Action Revision Output Example
+  name: Amazon CodePipeline Put Action Revision Output Example
   slug: amazon-codepipeline-put-action-revision-output-example
 - key_count: 5
-  name: Amazon Codepipeline Put Approval Result Input Example
+  name: Amazon CodePipeline Put Approval Result Input Example
   slug: amazon-codepipeline-put-approval-result-input-example
 - key_count: 1
-  name: Amazon Codepipeline Put Approval Result Output Example
+  name: Amazon CodePipeline Put Approval Result Output Example
   slug: amazon-codepipeline-put-approval-result-output-example
 - key_count: 2
-  name: Amazon Codepipeline Put Job Failure Result Input Example
+  name: Amazon CodePipeline Put Job Failure Result Input Example
   slug: amazon-codepipeline-put-job-failure-result-input-example
 - key_count: 5
-  name: Amazon Codepipeline Put Job Success Result Input Example
+  name: Amazon CodePipeline Put Job Success Result Input Example
   slug: amazon-codepipeline-put-job-success-result-input-example
 - key_count: 3
-  name: Amazon Codepipeline Put Third Party Job Failure Result Input Example
+  name: Amazon CodePipeline Put Third Party Job Failure Result Input Example
   slug: amazon-codepipeline-put-third-party-job-failure-result-input-example
 - key_count: 5
-  name: Amazon Codepipeline Put Third Party Job Success Result Input Example
+  name: Amazon CodePipeline Put Third Party Job Success Result Input Example
   slug: amazon-codepipeline-put-third-party-job-success-result-input-example
 - key_count: 2
-  name: Amazon Codepipeline Put Webhook Input Example
+  name: Amazon CodePipeline Put Webhook Input Example
   slug: amazon-codepipeline-put-webhook-input-example
 - key_count: 1
-  name: Amazon Codepipeline Put Webhook Output Example
+  name: Amazon CodePipeline Put Webhook Output Example
   slug: amazon-codepipeline-put-webhook-output-example
 - key_count: 0
-  name: Amazon Codepipeline Query Param Map Example
+  name: Amazon CodePipeline Query Param Map Example
   slug: amazon-codepipeline-query-param-map-example
 - key_count: 1
-  name: Amazon Codepipeline Register Webhook With Third Party Input Example
+  name: Amazon CodePipeline Register Webhook With Third Party Input Example
   slug: amazon-codepipeline-register-webhook-with-third-party-input-example
 - key_count: 0
-  name: Amazon Codepipeline Register Webhook With Third Party Output Example
+  name: Amazon CodePipeline Register Webhook With Third Party Output Example
   slug: amazon-codepipeline-register-webhook-with-third-party-output-example
 - key_count: 0
-  name: Amazon Codepipeline Resolved Action Configuration Map Example
+  name: Amazon CodePipeline Resolved Action Configuration Map Example
   slug: amazon-codepipeline-resolved-action-configuration-map-example
 - key_count: 4
-  name: Amazon Codepipeline Retry Stage Execution Input Example
+  name: Amazon CodePipeline Retry Stage Execution Input Example
   slug: amazon-codepipeline-retry-stage-execution-input-example
 - key_count: 1
-  name: Amazon Codepipeline Retry Stage Execution Output Example
+  name: Amazon CodePipeline Retry Stage Execution Output Example
   slug: amazon-codepipeline-retry-stage-execution-output-example
 - key_count: 2
-  name: Amazon Codepipeline S3 Artifact Location Example
+  name: Amazon CodePipeline S3 Artifact Location Example
   slug: amazon-codepipeline-s3-artifact-location-example
 - key_count: 2
-  name: Amazon Codepipeline S3 Location Example
+  name: Amazon CodePipeline S3 Location Example
   slug: amazon-codepipeline-s3-location-example
 - key_count: 4
-  name: Amazon Codepipeline Source Revision Example
+  name: Amazon CodePipeline Source Revision Example
   slug: amazon-codepipeline-source-revision-example
 - key_count: 1
-  name: Amazon Codepipeline Stage Context Example
+  name: Amazon CodePipeline Stage Context Example
   slug: amazon-codepipeline-stage-context-example
 - key_count: 2
-  name: Amazon Codepipeline Stage Declaration Example
+  name: Amazon CodePipeline Stage Declaration Example
   slug: amazon-codepipeline-stage-declaration-example
 - key_count: 2
-  name: Amazon Codepipeline Stage Execution Example
+  name: Amazon CodePipeline Stage Execution Example
   slug: amazon-codepipeline-stage-execution-example
 - key_count: 5
-  name: Amazon Codepipeline Stage State Example
+  name: Amazon CodePipeline Stage State Example
   slug: amazon-codepipeline-stage-state-example
 - key_count: 2
-  name: Amazon Codepipeline Start Pipeline Execution Input Example
+  name: Amazon CodePipeline Start Pipeline Execution Input Example
   slug: amazon-codepipeline-start-pipeline-execution-input-example
 - key_count: 1
-  name: Amazon Codepipeline Start Pipeline Execution Output Example
+  name: Amazon CodePipeline Start Pipeline Execution Output Example
   slug: amazon-codepipeline-start-pipeline-execution-output-example
 - key_count: 1
-  name: Amazon Codepipeline Stop Execution Trigger Example
+  name: Amazon CodePipeline Stop Execution Trigger Example
   slug: amazon-codepipeline-stop-execution-trigger-example
 - key_count: 4
-  name: Amazon Codepipeline Stop Pipeline Execution Input Example
+  name: Amazon CodePipeline Stop Pipeline Execution Input Example
   slug: amazon-codepipeline-stop-pipeline-execution-input-example
 - key_count: 1
-  name: Amazon Codepipeline Stop Pipeline Execution Output Example
+  name: Amazon CodePipeline Stop Pipeline Execution Output Example
   slug: amazon-codepipeline-stop-pipeline-execution-output-example
 - key_count: 2
-  name: Amazon Codepipeline Tag Example
+  name: Amazon CodePipeline Tag Example
   slug: amazon-codepipeline-tag-example
 - key_count: 2
-  name: Amazon Codepipeline Tag Resource Input Example
+  name: Amazon CodePipeline Tag Resource Input Example
   slug: amazon-codepipeline-tag-resource-input-example
 - key_count: 0
-  name: Amazon Codepipeline Tag Resource Output Example
+  name: Amazon CodePipeline Tag Resource Output Example
   slug: amazon-codepipeline-tag-resource-output-example
 - key_count: 8
-  name: Amazon Codepipeline Third Party Job Data Example
+  name: Amazon CodePipeline Third Party Job Data Example
   slug: amazon-codepipeline-third-party-job-data-example
 - key_count: 3
-  name: Amazon Codepipeline Third Party Job Details Example
+  name: Amazon CodePipeline Third Party Job Details Example
   slug: amazon-codepipeline-third-party-job-details-example
 - key_count: 2
-  name: Amazon Codepipeline Third Party Job Example
+  name: Amazon CodePipeline Third Party Job Example
   slug: amazon-codepipeline-third-party-job-example
 - key_count: 4
-  name: Amazon Codepipeline Transition State Example
+  name: Amazon CodePipeline Transition State Example
   slug: amazon-codepipeline-transition-state-example
 - key_count: 2
-  name: Amazon Codepipeline Untag Resource Input Example
+  name: Amazon CodePipeline Untag Resource Input Example
   slug: amazon-codepipeline-untag-resource-input-example
 - key_count: 0
-  name: Amazon Codepipeline Untag Resource Output Example
+  name: Amazon CodePipeline Untag Resource Output Example
   slug: amazon-codepipeline-untag-resource-output-example
 - key_count: 1
-  name: Amazon Codepipeline Update Action Type Input Example
+  name: Amazon CodePipeline Update Action Type Input Example
   slug: amazon-codepipeline-update-action-type-input-example
 - key_count: 1
-  name: Amazon Codepipeline Update Pipeline Input Example
+  name: Amazon CodePipeline Update Pipeline Input Example
   slug: amazon-codepipeline-update-pipeline-input-example
 - key_count: 1
-  name: Amazon Codepipeline Update Pipeline Output Example
+  name: Amazon CodePipeline Update Pipeline Output Example
   slug: amazon-codepipeline-update-pipeline-output-example
 - key_count: 2
-  name: Amazon Codepipeline Webhook Auth Configuration Example
+  name: Amazon CodePipeline Webhook Auth Configuration Example
   slug: amazon-codepipeline-webhook-auth-configuration-example
 - key_count: 6
-  name: Amazon Codepipeline Webhook Definition Example
+  name: Amazon CodePipeline Webhook Definition Example
   slug: amazon-codepipeline-webhook-definition-example
 - key_count: 2
-  name: Amazon Codepipeline Webhook Filter Rule Example
+  name: Amazon CodePipeline Webhook Filter Rule Example
   slug: amazon-codepipeline-webhook-filter-rule-example
 features:
 - description: Automate the entire release process from source code to production with customizable pipeline stages and actions.
@@ -793,7 +904,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Codepipeline Finops
+  name: Amazon CodePipeline Finops
   primary_unit: active pipeline
   service_category: ''
   slug: amazon-codepipeline-finops
@@ -1308,6 +1419,12 @@ json_schemas:
 - name: ListActionTypesOutput
   property_count: 2
   slug: amazon-codepipeline-list-action-types-output
+- name: ListDeployActionExecutionTargetsInput
+  property_count: 5
+  slug: amazon-codepipeline-list-deploy-action-execution-targets-input
+- name: ListDeployActionExecutionTargetsOutput
+  property_count: 2
+  slug: amazon-codepipeline-list-deploy-action-execution-targets-output
 - name: ListPipelineExecutionsInput
   property_count: 3
   slug: amazon-codepipeline-list-pipeline-executions-input
@@ -1320,6 +1437,12 @@ json_schemas:
 - name: ListPipelinesOutput
   property_count: 2
   slug: amazon-codepipeline-list-pipelines-output
+- name: ListRuleExecutionsInput
+  property_count: 4
+  slug: amazon-codepipeline-list-rule-executions-input
+- name: ListRuleExecutionsOutput
+  property_count: 2
+  slug: amazon-codepipeline-list-rule-executions-output
 - name: ListTagsForResourceInput
   property_count: 3
   slug: amazon-codepipeline-list-tags-for-resource-input
@@ -1389,6 +1512,9 @@ json_schemas:
 - name: OutputVariablesValue
   property_count: 0
   slug: amazon-codepipeline-output-variables-value
+- name: OverrideStageConditionInput
+  property_count: 4
+  slug: amazon-codepipeline-override-stage-condition-input
 - name: Percentage
   property_count: 0
   slug: amazon-codepipeline-percentage
@@ -1545,6 +1671,9 @@ json_schemas:
 - name: RoleArn
   property_count: 0
   slug: amazon-codepipeline-role-arn
+- name: RollbackStageInput
+  property_count: 3
+  slug: amazon-codepipeline-rollback-stage-input
 - name: S3ArtifactLocation
   property_count: 2
   slug: amazon-codepipeline-s3-artifact-location
@@ -1762,946 +1891,946 @@ json_schemas:
   property_count: 0
   slug: amazon-codepipeline-webhook-url
 json_structures:
-- name: Amazon Codepipeline Access Key Id Structure
+- name: Amazon CodePipeline Access Key Id Structure
   property_count: 0
   slug: amazon-codepipeline-access-key-id-structure
-- name: Amazon Codepipeline Account Id Structure
+- name: Amazon CodePipeline Account Id Structure
   property_count: 0
   slug: amazon-codepipeline-account-id-structure
-- name: Amazon Codepipeline Acknowledge Job Input Structure
+- name: Amazon CodePipeline Acknowledge Job Input Structure
   property_count: 2
   slug: amazon-codepipeline-acknowledge-job-input-structure
-- name: Amazon Codepipeline Acknowledge Job Output Structure
+- name: Amazon CodePipeline Acknowledge Job Output Structure
   property_count: 1
   slug: amazon-codepipeline-acknowledge-job-output-structure
-- name: Amazon Codepipeline Acknowledge Third Party Job Input Structure
+- name: Amazon CodePipeline Acknowledge Third Party Job Input Structure
   property_count: 3
   slug: amazon-codepipeline-acknowledge-third-party-job-input-structure
-- name: Amazon Codepipeline Acknowledge Third Party Job Output Structure
+- name: Amazon CodePipeline Acknowledge Third Party Job Output Structure
   property_count: 1
   slug: amazon-codepipeline-acknowledge-third-party-job-output-structure
-- name: Amazon Codepipeline Action Category Structure
+- name: Amazon CodePipeline Action Category Structure
   property_count: 0
   slug: amazon-codepipeline-action-category-structure
-- name: Amazon Codepipeline Action Configuration Key Structure
+- name: Amazon CodePipeline Action Configuration Key Structure
   property_count: 0
   slug: amazon-codepipeline-action-configuration-key-structure
-- name: Amazon Codepipeline Action Configuration Map Structure
+- name: Amazon CodePipeline Action Configuration Map Structure
   property_count: 0
   slug: amazon-codepipeline-action-configuration-map-structure
-- name: Amazon Codepipeline Action Configuration Property List Structure
+- name: Amazon CodePipeline Action Configuration Property List Structure
   property_count: 0
   slug: amazon-codepipeline-action-configuration-property-list-structure
-- name: Amazon Codepipeline Action Configuration Property Structure
+- name: Amazon CodePipeline Action Configuration Property Structure
   property_count: 7
   slug: amazon-codepipeline-action-configuration-property-structure
-- name: Amazon Codepipeline Action Configuration Property Type Structure
+- name: Amazon CodePipeline Action Configuration Property Type Structure
   property_count: 0
   slug: amazon-codepipeline-action-configuration-property-type-structure
-- name: Amazon Codepipeline Action Configuration Queryable Value Structure
+- name: Amazon CodePipeline Action Configuration Queryable Value Structure
   property_count: 0
   slug: amazon-codepipeline-action-configuration-queryable-value-structure
-- name: Amazon Codepipeline Action Configuration Structure
+- name: Amazon CodePipeline Action Configuration Structure
   property_count: 1
   slug: amazon-codepipeline-action-configuration-structure
-- name: Amazon Codepipeline Action Configuration Value Structure
+- name: Amazon CodePipeline Action Configuration Value Structure
   property_count: 0
   slug: amazon-codepipeline-action-configuration-value-structure
-- name: Amazon Codepipeline Action Context Structure
+- name: Amazon CodePipeline Action Context Structure
   property_count: 2
   slug: amazon-codepipeline-action-context-structure
-- name: Amazon Codepipeline Action Declaration Structure
+- name: Amazon CodePipeline Action Declaration Structure
   property_count: 5
   slug: amazon-codepipeline-action-declaration-structure
-- name: Amazon Codepipeline Action Execution Detail List Structure
+- name: Amazon CodePipeline Action Execution Detail List Structure
   property_count: 0
   slug: amazon-codepipeline-action-execution-detail-list-structure
-- name: Amazon Codepipeline Action Execution Detail Structure
+- name: Amazon CodePipeline Action Execution Detail Structure
   property_count: 10
   slug: amazon-codepipeline-action-execution-detail-structure
-- name: Amazon Codepipeline Action Execution Filter Structure
+- name: Amazon CodePipeline Action Execution Filter Structure
   property_count: 1
   slug: amazon-codepipeline-action-execution-filter-structure
-- name: Amazon Codepipeline Action Execution Id Structure
+- name: Amazon CodePipeline Action Execution Id Structure
   property_count: 0
   slug: amazon-codepipeline-action-execution-id-structure
-- name: Amazon Codepipeline Action Execution Input Structure
+- name: Amazon CodePipeline Action Execution Input Structure
   property_count: 7
   slug: amazon-codepipeline-action-execution-input-structure
-- name: Amazon Codepipeline Action Execution Output Structure
+- name: Amazon CodePipeline Action Execution Output Structure
   property_count: 3
   slug: amazon-codepipeline-action-execution-output-structure
-- name: Amazon Codepipeline Action Execution Result Structure
+- name: Amazon CodePipeline Action Execution Result Structure
   property_count: 3
   slug: amazon-codepipeline-action-execution-result-structure
-- name: Amazon Codepipeline Action Execution Status Structure
+- name: Amazon CodePipeline Action Execution Status Structure
   property_count: 0
   slug: amazon-codepipeline-action-execution-status-structure
-- name: Amazon Codepipeline Action Execution Structure
+- name: Amazon CodePipeline Action Execution Structure
   property_count: 10
   slug: amazon-codepipeline-action-execution-structure
-- name: Amazon Codepipeline Action Execution Token Structure
+- name: Amazon CodePipeline Action Execution Token Structure
   property_count: 0
   slug: amazon-codepipeline-action-execution-token-structure
-- name: Amazon Codepipeline Action Name Structure
+- name: Amazon CodePipeline Action Name Structure
   property_count: 0
   slug: amazon-codepipeline-action-name-structure
-- name: Amazon Codepipeline Action Namespace Structure
+- name: Amazon CodePipeline Action Namespace Structure
   property_count: 0
   slug: amazon-codepipeline-action-namespace-structure
-- name: Amazon Codepipeline Action Not Found Exception Structure
+- name: Amazon CodePipeline Action Not Found Exception Structure
   property_count: 0
   slug: amazon-codepipeline-action-not-found-exception-structure
-- name: Amazon Codepipeline Action Owner Structure
+- name: Amazon CodePipeline Action Owner Structure
   property_count: 0
   slug: amazon-codepipeline-action-owner-structure
-- name: Amazon Codepipeline Action Provider Structure
+- name: Amazon CodePipeline Action Provider Structure
   property_count: 0
   slug: amazon-codepipeline-action-provider-structure
-- name: Amazon Codepipeline Action Revision Structure
+- name: Amazon CodePipeline Action Revision Structure
   property_count: 3
   slug: amazon-codepipeline-action-revision-structure
-- name: Amazon Codepipeline Action Run Order Structure
+- name: Amazon CodePipeline Action Run Order Structure
   property_count: 0
   slug: amazon-codepipeline-action-run-order-structure
-- name: Amazon Codepipeline Action State List Structure
+- name: Amazon CodePipeline Action State List Structure
   property_count: 0
   slug: amazon-codepipeline-action-state-list-structure
-- name: Amazon Codepipeline Action State Structure
+- name: Amazon CodePipeline Action State Structure
   property_count: 5
   slug: amazon-codepipeline-action-state-structure
-- name: Amazon Codepipeline Action Type Artifact Details Structure
+- name: Amazon CodePipeline Action Type Artifact Details Structure
   property_count: 2
   slug: amazon-codepipeline-action-type-artifact-details-structure
-- name: Amazon Codepipeline Action Type Declaration Structure
+- name: Amazon CodePipeline Action Type Declaration Structure
   property_count: 8
   slug: amazon-codepipeline-action-type-declaration-structure
-- name: Amazon Codepipeline Action Type Description Structure
+- name: Amazon CodePipeline Action Type Description Structure
   property_count: 0
   slug: amazon-codepipeline-action-type-description-structure
-- name: Amazon Codepipeline Action Type Executor Structure
+- name: Amazon CodePipeline Action Type Executor Structure
   property_count: 4
   slug: amazon-codepipeline-action-type-executor-structure
-- name: Amazon Codepipeline Action Type Id Structure
+- name: Amazon CodePipeline Action Type Id Structure
   property_count: 4
   slug: amazon-codepipeline-action-type-id-structure
-- name: Amazon Codepipeline Action Type Identifier Structure
+- name: Amazon CodePipeline Action Type Identifier Structure
   property_count: 4
   slug: amazon-codepipeline-action-type-identifier-structure
-- name: Amazon Codepipeline Action Type List Structure
+- name: Amazon CodePipeline Action Type List Structure
   property_count: 0
   slug: amazon-codepipeline-action-type-list-structure
-- name: Amazon Codepipeline Action Type Not Found Exception Structure
+- name: Amazon CodePipeline Action Type Not Found Exception Structure
   property_count: 0
   slug: amazon-codepipeline-action-type-not-found-exception-structure
-- name: Amazon Codepipeline Action Type Owner Structure
+- name: Amazon CodePipeline Action Type Owner Structure
   property_count: 0
   slug: amazon-codepipeline-action-type-owner-structure
-- name: Amazon Codepipeline Action Type Permissions Structure
+- name: Amazon CodePipeline Action Type Permissions Structure
   property_count: 1
   slug: amazon-codepipeline-action-type-permissions-structure
-- name: Amazon Codepipeline Action Type Properties Structure
+- name: Amazon CodePipeline Action Type Properties Structure
   property_count: 0
   slug: amazon-codepipeline-action-type-properties-structure
-- name: Amazon Codepipeline Action Type Property Structure
+- name: Amazon CodePipeline Action Type Property Structure
   property_count: 6
   slug: amazon-codepipeline-action-type-property-structure
-- name: Amazon Codepipeline Action Type Settings Structure
+- name: Amazon CodePipeline Action Type Settings Structure
   property_count: 4
   slug: amazon-codepipeline-action-type-settings-structure
-- name: Amazon Codepipeline Action Type Structure
+- name: Amazon CodePipeline Action Type Structure
   property_count: 5
   slug: amazon-codepipeline-action-type-structure
-- name: Amazon Codepipeline Action Type Urls Structure
+- name: Amazon CodePipeline Action Type Urls Structure
   property_count: 4
   slug: amazon-codepipeline-action-type-urls-structure
-- name: Amazon Codepipeline Allowed Account Structure
+- name: Amazon CodePipeline Allowed Account Structure
   property_count: 0
   slug: amazon-codepipeline-allowed-account-structure
-- name: Amazon Codepipeline Allowed Accounts Structure
+- name: Amazon CodePipeline Allowed Accounts Structure
   property_count: 0
   slug: amazon-codepipeline-allowed-accounts-structure
-- name: Amazon Codepipeline Approval Already Completed Exception Structure
+- name: Amazon CodePipeline Approval Already Completed Exception Structure
   property_count: 0
   slug: amazon-codepipeline-approval-already-completed-exception-structure
-- name: Amazon Codepipeline Approval Result Structure
+- name: Amazon CodePipeline Approval Result Structure
   property_count: 2
   slug: amazon-codepipeline-approval-result-structure
-- name: Amazon Codepipeline Approval Status Structure
+- name: Amazon CodePipeline Approval Status Structure
   property_count: 0
   slug: amazon-codepipeline-approval-status-structure
-- name: Amazon Codepipeline Approval Summary Structure
+- name: Amazon CodePipeline Approval Summary Structure
   property_count: 0
   slug: amazon-codepipeline-approval-summary-structure
-- name: Amazon Codepipeline Approval Token Structure
+- name: Amazon CodePipeline Approval Token Structure
   property_count: 0
   slug: amazon-codepipeline-approval-token-structure
-- name: Amazon Codepipeline Artifact Detail List Structure
+- name: Amazon CodePipeline Artifact Detail List Structure
   property_count: 0
   slug: amazon-codepipeline-artifact-detail-list-structure
-- name: Amazon Codepipeline Artifact Detail Structure
+- name: Amazon CodePipeline Artifact Detail Structure
   property_count: 2
   slug: amazon-codepipeline-artifact-detail-structure
-- name: Amazon Codepipeline Artifact Details Structure
+- name: Amazon CodePipeline Artifact Details Structure
   property_count: 2
   slug: amazon-codepipeline-artifact-details-structure
-- name: Amazon Codepipeline Artifact List Structure
+- name: Amazon CodePipeline Artifact List Structure
   property_count: 0
   slug: amazon-codepipeline-artifact-list-structure
-- name: Amazon Codepipeline Artifact Location Structure
+- name: Amazon CodePipeline Artifact Location Structure
   property_count: 2
   slug: amazon-codepipeline-artifact-location-structure
-- name: Amazon Codepipeline Artifact Location Type Structure
+- name: Amazon CodePipeline Artifact Location Type Structure
   property_count: 0
   slug: amazon-codepipeline-artifact-location-type-structure
-- name: Amazon Codepipeline Artifact Name Structure
+- name: Amazon CodePipeline Artifact Name Structure
   property_count: 0
   slug: amazon-codepipeline-artifact-name-structure
-- name: Amazon Codepipeline Artifact Revision List Structure
+- name: Amazon CodePipeline Artifact Revision List Structure
   property_count: 0
   slug: amazon-codepipeline-artifact-revision-list-structure
-- name: Amazon Codepipeline Artifact Revision Structure
+- name: Amazon CodePipeline Artifact Revision Structure
   property_count: 6
   slug: amazon-codepipeline-artifact-revision-structure
-- name: Amazon Codepipeline Artifact Store Location Structure
+- name: Amazon CodePipeline Artifact Store Location Structure
   property_count: 0
   slug: amazon-codepipeline-artifact-store-location-structure
-- name: Amazon Codepipeline Artifact Store Map Structure
+- name: Amazon CodePipeline Artifact Store Map Structure
   property_count: 0
   slug: amazon-codepipeline-artifact-store-map-structure
-- name: Amazon Codepipeline Artifact Store Structure
+- name: Amazon CodePipeline Artifact Store Structure
   property_count: 3
   slug: amazon-codepipeline-artifact-store-structure
-- name: Amazon Codepipeline Artifact Store Type Structure
+- name: Amazon CodePipeline Artifact Store Type Structure
   property_count: 0
   slug: amazon-codepipeline-artifact-store-type-structure
-- name: Amazon Codepipeline Artifact Structure
+- name: Amazon CodePipeline Artifact Structure
   property_count: 3
   slug: amazon-codepipeline-artifact-structure
-- name: Amazon Codepipeline Aws Region Name Structure
+- name: Amazon CodePipeline Aws Region Name Structure
   property_count: 0
   slug: amazon-codepipeline-aws-region-name-structure
-- name: Amazon Codepipeline Aws Session Credentials Structure
+- name: Amazon CodePipeline Aws Session Credentials Structure
   property_count: 3
   slug: amazon-codepipeline-aws-session-credentials-structure
-- name: Amazon Codepipeline Blocker Declaration Structure
+- name: Amazon CodePipeline Blocker Declaration Structure
   property_count: 2
   slug: amazon-codepipeline-blocker-declaration-structure
-- name: Amazon Codepipeline Blocker Name Structure
+- name: Amazon CodePipeline Blocker Name Structure
   property_count: 0
   slug: amazon-codepipeline-blocker-name-structure
-- name: Amazon Codepipeline Blocker Type Structure
+- name: Amazon CodePipeline Blocker Type Structure
   property_count: 0
   slug: amazon-codepipeline-blocker-type-structure
-- name: Amazon Codepipeline Boolean Structure
+- name: Amazon CodePipeline Boolean Structure
   property_count: 0
   slug: amazon-codepipeline-boolean-structure
-- name: Amazon Codepipeline Client Id Structure
+- name: Amazon CodePipeline Client Id Structure
   property_count: 0
   slug: amazon-codepipeline-client-id-structure
-- name: Amazon Codepipeline Client Request Token Structure
+- name: Amazon CodePipeline Client Request Token Structure
   property_count: 0
   slug: amazon-codepipeline-client-request-token-structure
-- name: Amazon Codepipeline Client Token Structure
+- name: Amazon CodePipeline Client Token Structure
   property_count: 0
   slug: amazon-codepipeline-client-token-structure
-- name: Amazon Codepipeline Code Structure
+- name: Amazon CodePipeline Code Structure
   property_count: 0
   slug: amazon-codepipeline-code-structure
-- name: Amazon Codepipeline Concurrent Modification Exception Structure
+- name: Amazon CodePipeline Concurrent Modification Exception Structure
   property_count: 0
   slug: amazon-codepipeline-concurrent-modification-exception-structure
-- name: Amazon Codepipeline Continuation Token Structure
+- name: Amazon CodePipeline Continuation Token Structure
   property_count: 0
   slug: amazon-codepipeline-continuation-token-structure
-- name: Amazon Codepipeline Create Custom Action Type Input Structure
+- name: Amazon CodePipeline Create Custom Action Type Input Structure
   property_count: 8
   slug: amazon-codepipeline-create-custom-action-type-input-structure
-- name: Amazon Codepipeline Create Custom Action Type Output Structure
+- name: Amazon CodePipeline Create Custom Action Type Output Structure
   property_count: 2
   slug: amazon-codepipeline-create-custom-action-type-output-structure
-- name: Amazon Codepipeline Create Pipeline Input Structure
+- name: Amazon CodePipeline Create Pipeline Input Structure
   property_count: 2
   slug: amazon-codepipeline-create-pipeline-input-structure
-- name: Amazon Codepipeline Create Pipeline Output Structure
+- name: Amazon CodePipeline Create Pipeline Output Structure
   property_count: 2
   slug: amazon-codepipeline-create-pipeline-output-structure
-- name: Amazon Codepipeline Current Revision Structure
+- name: Amazon CodePipeline Current Revision Structure
   property_count: 4
   slug: amazon-codepipeline-current-revision-structure
-- name: Amazon Codepipeline Delete Custom Action Type Input Structure
+- name: Amazon CodePipeline Delete Custom Action Type Input Structure
   property_count: 3
   slug: amazon-codepipeline-delete-custom-action-type-input-structure
-- name: Amazon Codepipeline Delete Pipeline Input Structure
+- name: Amazon CodePipeline Delete Pipeline Input Structure
   property_count: 1
   slug: amazon-codepipeline-delete-pipeline-input-structure
-- name: Amazon Codepipeline Delete Webhook Input Structure
+- name: Amazon CodePipeline Delete Webhook Input Structure
   property_count: 1
   slug: amazon-codepipeline-delete-webhook-input-structure
-- name: Amazon Codepipeline Delete Webhook Output Structure
+- name: Amazon CodePipeline Delete Webhook Output Structure
   property_count: 0
   slug: amazon-codepipeline-delete-webhook-output-structure
-- name: Amazon Codepipeline Deregister Webhook With Third Party Input Structure
+- name: Amazon CodePipeline Deregister Webhook With Third Party Input Structure
   property_count: 1
   slug: amazon-codepipeline-deregister-webhook-with-third-party-input-structure
-- name: Amazon Codepipeline Deregister Webhook With Third Party Output Structure
+- name: Amazon CodePipeline Deregister Webhook With Third Party Output Structure
   property_count: 0
   slug: amazon-codepipeline-deregister-webhook-with-third-party-output-structure
-- name: Amazon Codepipeline Description Structure
+- name: Amazon CodePipeline Description Structure
   property_count: 0
   slug: amazon-codepipeline-description-structure
-- name: Amazon Codepipeline Disable Stage Transition Input Structure
+- name: Amazon CodePipeline Disable Stage Transition Input Structure
   property_count: 4
   slug: amazon-codepipeline-disable-stage-transition-input-structure
-- name: Amazon Codepipeline Disabled Reason Structure
+- name: Amazon CodePipeline Disabled Reason Structure
   property_count: 0
   slug: amazon-codepipeline-disabled-reason-structure
-- name: Amazon Codepipeline Duplicated Stop Request Exception Structure
+- name: Amazon CodePipeline Duplicated Stop Request Exception Structure
   property_count: 0
   slug: amazon-codepipeline-duplicated-stop-request-exception-structure
-- name: Amazon Codepipeline Enable Stage Transition Input Structure
+- name: Amazon CodePipeline Enable Stage Transition Input Structure
   property_count: 3
   slug: amazon-codepipeline-enable-stage-transition-input-structure
-- name: Amazon Codepipeline Enabled Structure
+- name: Amazon CodePipeline Enabled Structure
   property_count: 0
   slug: amazon-codepipeline-enabled-structure
-- name: Amazon Codepipeline Encryption Key Id Structure
+- name: Amazon CodePipeline Encryption Key Id Structure
   property_count: 0
   slug: amazon-codepipeline-encryption-key-id-structure
-- name: Amazon Codepipeline Encryption Key Structure
+- name: Amazon CodePipeline Encryption Key Structure
   property_count: 2
   slug: amazon-codepipeline-encryption-key-structure
-- name: Amazon Codepipeline Encryption Key Type Structure
+- name: Amazon CodePipeline Encryption Key Type Structure
   property_count: 0
   slug: amazon-codepipeline-encryption-key-type-structure
-- name: Amazon Codepipeline Error Details Structure
+- name: Amazon CodePipeline Error Details Structure
   property_count: 2
   slug: amazon-codepipeline-error-details-structure
-- name: Amazon Codepipeline Execution Details Structure
+- name: Amazon CodePipeline Execution Details Structure
   property_count: 3
   slug: amazon-codepipeline-execution-details-structure
-- name: Amazon Codepipeline Execution Id Structure
+- name: Amazon CodePipeline Execution Id Structure
   property_count: 0
   slug: amazon-codepipeline-execution-id-structure
-- name: Amazon Codepipeline Execution Summary Structure
+- name: Amazon CodePipeline Execution Summary Structure
   property_count: 0
   slug: amazon-codepipeline-execution-summary-structure
-- name: Amazon Codepipeline Execution Trigger Structure
+- name: Amazon CodePipeline Execution Trigger Structure
   property_count: 2
   slug: amazon-codepipeline-execution-trigger-structure
-- name: Amazon Codepipeline Executor Configuration Structure
+- name: Amazon CodePipeline Executor Configuration Structure
   property_count: 2
   slug: amazon-codepipeline-executor-configuration-structure
-- name: Amazon Codepipeline Executor Type Structure
+- name: Amazon CodePipeline Executor Type Structure
   property_count: 0
   slug: amazon-codepipeline-executor-type-structure
-- name: Amazon Codepipeline External Execution Id Structure
+- name: Amazon CodePipeline External Execution Id Structure
   property_count: 0
   slug: amazon-codepipeline-external-execution-id-structure
-- name: Amazon Codepipeline External Execution Summary Structure
+- name: Amazon CodePipeline External Execution Summary Structure
   property_count: 0
   slug: amazon-codepipeline-external-execution-summary-structure
-- name: Amazon Codepipeline Failure Details Structure
+- name: Amazon CodePipeline Failure Details Structure
   property_count: 3
   slug: amazon-codepipeline-failure-details-structure
-- name: Amazon Codepipeline Failure Type Structure
+- name: Amazon CodePipeline Failure Type Structure
   property_count: 0
   slug: amazon-codepipeline-failure-type-structure
-- name: Amazon Codepipeline Get Action Type Input Structure
+- name: Amazon CodePipeline Get Action Type Input Structure
   property_count: 4
   slug: amazon-codepipeline-get-action-type-input-structure
-- name: Amazon Codepipeline Get Action Type Output Structure
+- name: Amazon CodePipeline Get Action Type Output Structure
   property_count: 1
   slug: amazon-codepipeline-get-action-type-output-structure
-- name: Amazon Codepipeline Get Job Details Input Structure
+- name: Amazon CodePipeline Get Job Details Input Structure
   property_count: 1
   slug: amazon-codepipeline-get-job-details-input-structure
-- name: Amazon Codepipeline Get Job Details Output Structure
+- name: Amazon CodePipeline Get Job Details Output Structure
   property_count: 1
   slug: amazon-codepipeline-get-job-details-output-structure
-- name: Amazon Codepipeline Get Pipeline Execution Input Structure
+- name: Amazon CodePipeline Get Pipeline Execution Input Structure
   property_count: 2
   slug: amazon-codepipeline-get-pipeline-execution-input-structure
-- name: Amazon Codepipeline Get Pipeline Execution Output Structure
+- name: Amazon CodePipeline Get Pipeline Execution Output Structure
   property_count: 1
   slug: amazon-codepipeline-get-pipeline-execution-output-structure
-- name: Amazon Codepipeline Get Pipeline Input Structure
+- name: Amazon CodePipeline Get Pipeline Input Structure
   property_count: 2
   slug: amazon-codepipeline-get-pipeline-input-structure
-- name: Amazon Codepipeline Get Pipeline Output Structure
+- name: Amazon CodePipeline Get Pipeline Output Structure
   property_count: 2
   slug: amazon-codepipeline-get-pipeline-output-structure
-- name: Amazon Codepipeline Get Pipeline State Input Structure
+- name: Amazon CodePipeline Get Pipeline State Input Structure
   property_count: 1
   slug: amazon-codepipeline-get-pipeline-state-input-structure
-- name: Amazon Codepipeline Get Pipeline State Output Structure
+- name: Amazon CodePipeline Get Pipeline State Output Structure
   property_count: 5
   slug: amazon-codepipeline-get-pipeline-state-output-structure
-- name: Amazon Codepipeline Get Third Party Job Details Input Structure
+- name: Amazon CodePipeline Get Third Party Job Details Input Structure
   property_count: 2
   slug: amazon-codepipeline-get-third-party-job-details-input-structure
-- name: Amazon Codepipeline Get Third Party Job Details Output Structure
+- name: Amazon CodePipeline Get Third Party Job Details Output Structure
   property_count: 1
   slug: amazon-codepipeline-get-third-party-job-details-output-structure
-- name: Amazon Codepipeline Input Artifact List Structure
+- name: Amazon CodePipeline Input Artifact List Structure
   property_count: 0
   slug: amazon-codepipeline-input-artifact-list-structure
-- name: Amazon Codepipeline Input Artifact Structure
+- name: Amazon CodePipeline Input Artifact Structure
   property_count: 1
   slug: amazon-codepipeline-input-artifact-structure
-- name: Amazon Codepipeline Invalid Action Declaration Exception Structure
+- name: Amazon CodePipeline Invalid Action Declaration Exception Structure
   property_count: 0
   slug: amazon-codepipeline-invalid-action-declaration-exception-structure
-- name: Amazon Codepipeline Invalid Approval Token Exception Structure
+- name: Amazon CodePipeline Invalid Approval Token Exception Structure
   property_count: 0
   slug: amazon-codepipeline-invalid-approval-token-exception-structure
-- name: Amazon Codepipeline Invalid Arn Exception Structure
+- name: Amazon CodePipeline Invalid Arn Exception Structure
   property_count: 0
   slug: amazon-codepipeline-invalid-arn-exception-structure
-- name: Amazon Codepipeline Invalid Blocker Declaration Exception Structure
+- name: Amazon CodePipeline Invalid Blocker Declaration Exception Structure
   property_count: 0
   slug: amazon-codepipeline-invalid-blocker-declaration-exception-structure
-- name: Amazon Codepipeline Invalid Client Token Exception Structure
+- name: Amazon CodePipeline Invalid Client Token Exception Structure
   property_count: 0
   slug: amazon-codepipeline-invalid-client-token-exception-structure
-- name: Amazon Codepipeline Invalid Job Exception Structure
+- name: Amazon CodePipeline Invalid Job Exception Structure
   property_count: 0
   slug: amazon-codepipeline-invalid-job-exception-structure
-- name: Amazon Codepipeline Invalid Job State Exception Structure
+- name: Amazon CodePipeline Invalid Job State Exception Structure
   property_count: 0
   slug: amazon-codepipeline-invalid-job-state-exception-structure
-- name: Amazon Codepipeline Invalid Next Token Exception Structure
+- name: Amazon CodePipeline Invalid Next Token Exception Structure
   property_count: 0
   slug: amazon-codepipeline-invalid-next-token-exception-structure
-- name: Amazon Codepipeline Invalid Nonce Exception Structure
+- name: Amazon CodePipeline Invalid Nonce Exception Structure
   property_count: 0
   slug: amazon-codepipeline-invalid-nonce-exception-structure
-- name: Amazon Codepipeline Invalid Stage Declaration Exception Structure
+- name: Amazon CodePipeline Invalid Stage Declaration Exception Structure
   property_count: 0
   slug: amazon-codepipeline-invalid-stage-declaration-exception-structure
-- name: Amazon Codepipeline Invalid Structure Exception Structure
+- name: Amazon CodePipeline Invalid Structure Exception Structure
   property_count: 0
   slug: amazon-codepipeline-invalid-structure-exception-structure
-- name: Amazon Codepipeline Invalid Tags Exception Structure
+- name: Amazon CodePipeline Invalid Tags Exception Structure
   property_count: 0
   slug: amazon-codepipeline-invalid-tags-exception-structure
-- name: Amazon Codepipeline Invalid Webhook Authentication Parameters Exception Structure
+- name: Amazon CodePipeline Invalid Webhook Authentication Parameters Exception Structure
   property_count: 0
   slug: amazon-codepipeline-invalid-webhook-authentication-parameters-exception-structure
-- name: Amazon Codepipeline Invalid Webhook Filter Pattern Exception Structure
+- name: Amazon CodePipeline Invalid Webhook Filter Pattern Exception Structure
   property_count: 0
   slug: amazon-codepipeline-invalid-webhook-filter-pattern-exception-structure
-- name: Amazon Codepipeline Job Data Structure
+- name: Amazon CodePipeline Job Data Structure
   property_count: 8
   slug: amazon-codepipeline-job-data-structure
-- name: Amazon Codepipeline Job Details Structure
+- name: Amazon CodePipeline Job Details Structure
   property_count: 3
   slug: amazon-codepipeline-job-details-structure
-- name: Amazon Codepipeline Job Id Structure
+- name: Amazon CodePipeline Job Id Structure
   property_count: 0
   slug: amazon-codepipeline-job-id-structure
-- name: Amazon Codepipeline Job List Structure
+- name: Amazon CodePipeline Job List Structure
   property_count: 0
   slug: amazon-codepipeline-job-list-structure
-- name: Amazon Codepipeline Job Not Found Exception Structure
+- name: Amazon CodePipeline Job Not Found Exception Structure
   property_count: 0
   slug: amazon-codepipeline-job-not-found-exception-structure
-- name: Amazon Codepipeline Job Status Structure
+- name: Amazon CodePipeline Job Status Structure
   property_count: 0
   slug: amazon-codepipeline-job-status-structure
-- name: Amazon Codepipeline Job Structure
+- name: Amazon CodePipeline Job Structure
   property_count: 4
   slug: amazon-codepipeline-job-structure
-- name: Amazon Codepipeline Job Timeout Structure
+- name: Amazon CodePipeline Job Timeout Structure
   property_count: 0
   slug: amazon-codepipeline-job-timeout-structure
-- name: Amazon Codepipeline Job Worker Executor Configuration Structure
+- name: Amazon CodePipeline Job Worker Executor Configuration Structure
   property_count: 2
   slug: amazon-codepipeline-job-worker-executor-configuration-structure
-- name: Amazon Codepipeline Json Path Structure
+- name: Amazon CodePipeline Json Path Structure
   property_count: 0
   slug: amazon-codepipeline-json-path-structure
-- name: Amazon Codepipeline Lambda Executor Configuration Structure
+- name: Amazon CodePipeline Lambda Executor Configuration Structure
   property_count: 1
   slug: amazon-codepipeline-lambda-executor-configuration-structure
-- name: Amazon Codepipeline Lambda Function Arn Structure
+- name: Amazon CodePipeline Lambda Function Arn Structure
   property_count: 0
   slug: amazon-codepipeline-lambda-function-arn-structure
-- name: Amazon Codepipeline Last Changed At Structure
+- name: Amazon CodePipeline Last Changed At Structure
   property_count: 0
   slug: amazon-codepipeline-last-changed-at-structure
-- name: Amazon Codepipeline Last Changed By Structure
+- name: Amazon CodePipeline Last Changed By Structure
   property_count: 0
   slug: amazon-codepipeline-last-changed-by-structure
-- name: Amazon Codepipeline Last Updated By Structure
+- name: Amazon CodePipeline Last Updated By Structure
   property_count: 0
   slug: amazon-codepipeline-last-updated-by-structure
-- name: Amazon Codepipeline Limit Exceeded Exception Structure
+- name: Amazon CodePipeline Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-codepipeline-limit-exceeded-exception-structure
-- name: Amazon Codepipeline List Action Executions Input Structure
+- name: Amazon CodePipeline List Action Executions Input Structure
   property_count: 4
   slug: amazon-codepipeline-list-action-executions-input-structure
-- name: Amazon Codepipeline List Action Executions Output Structure
+- name: Amazon CodePipeline List Action Executions Output Structure
   property_count: 2
   slug: amazon-codepipeline-list-action-executions-output-structure
-- name: Amazon Codepipeline List Action Types Input Structure
+- name: Amazon CodePipeline List Action Types Input Structure
   property_count: 3
   slug: amazon-codepipeline-list-action-types-input-structure
-- name: Amazon Codepipeline List Action Types Output Structure
+- name: Amazon CodePipeline List Action Types Output Structure
   property_count: 2
   slug: amazon-codepipeline-list-action-types-output-structure
-- name: Amazon Codepipeline List Pipeline Executions Input Structure
+- name: Amazon CodePipeline List Pipeline Executions Input Structure
   property_count: 3
   slug: amazon-codepipeline-list-pipeline-executions-input-structure
-- name: Amazon Codepipeline List Pipeline Executions Output Structure
+- name: Amazon CodePipeline List Pipeline Executions Output Structure
   property_count: 2
   slug: amazon-codepipeline-list-pipeline-executions-output-structure
-- name: Amazon Codepipeline List Pipelines Input Structure
+- name: Amazon CodePipeline List Pipelines Input Structure
   property_count: 2
   slug: amazon-codepipeline-list-pipelines-input-structure
-- name: Amazon Codepipeline List Pipelines Output Structure
+- name: Amazon CodePipeline List Pipelines Output Structure
   property_count: 2
   slug: amazon-codepipeline-list-pipelines-output-structure
-- name: Amazon Codepipeline List Tags For Resource Input Structure
+- name: Amazon CodePipeline List Tags For Resource Input Structure
   property_count: 3
   slug: amazon-codepipeline-list-tags-for-resource-input-structure
-- name: Amazon Codepipeline List Tags For Resource Output Structure
+- name: Amazon CodePipeline List Tags For Resource Output Structure
   property_count: 2
   slug: amazon-codepipeline-list-tags-for-resource-output-structure
-- name: Amazon Codepipeline List Webhook Item Structure
+- name: Amazon CodePipeline List Webhook Item Structure
   property_count: 7
   slug: amazon-codepipeline-list-webhook-item-structure
-- name: Amazon Codepipeline List Webhooks Input Structure
+- name: Amazon CodePipeline List Webhooks Input Structure
   property_count: 2
   slug: amazon-codepipeline-list-webhooks-input-structure
-- name: Amazon Codepipeline List Webhooks Output Structure
+- name: Amazon CodePipeline List Webhooks Output Structure
   property_count: 2
   slug: amazon-codepipeline-list-webhooks-output-structure
-- name: Amazon Codepipeline Match Equals Structure
+- name: Amazon CodePipeline Match Equals Structure
   property_count: 0
   slug: amazon-codepipeline-match-equals-structure
-- name: Amazon Codepipeline Max Batch Size Structure
+- name: Amazon CodePipeline Max Batch Size Structure
   property_count: 0
   slug: amazon-codepipeline-max-batch-size-structure
-- name: Amazon Codepipeline Max Pipelines Structure
+- name: Amazon CodePipeline Max Pipelines Structure
   property_count: 0
   slug: amazon-codepipeline-max-pipelines-structure
-- name: Amazon Codepipeline Max Results Structure
+- name: Amazon CodePipeline Max Results Structure
   property_count: 0
   slug: amazon-codepipeline-max-results-structure
-- name: Amazon Codepipeline Maximum Action Type Artifact Count Structure
+- name: Amazon CodePipeline Maximum Action Type Artifact Count Structure
   property_count: 0
   slug: amazon-codepipeline-maximum-action-type-artifact-count-structure
-- name: Amazon Codepipeline Maximum Artifact Count Structure
+- name: Amazon CodePipeline Maximum Artifact Count Structure
   property_count: 0
   slug: amazon-codepipeline-maximum-artifact-count-structure
-- name: Amazon Codepipeline Message Structure
+- name: Amazon CodePipeline Message Structure
   property_count: 0
   slug: amazon-codepipeline-message-structure
-- name: Amazon Codepipeline Minimum Action Type Artifact Count Structure
+- name: Amazon CodePipeline Minimum Action Type Artifact Count Structure
   property_count: 0
   slug: amazon-codepipeline-minimum-action-type-artifact-count-structure
-- name: Amazon Codepipeline Minimum Artifact Count Structure
+- name: Amazon CodePipeline Minimum Artifact Count Structure
   property_count: 0
   slug: amazon-codepipeline-minimum-artifact-count-structure
-- name: Amazon Codepipeline Next Token Structure
+- name: Amazon CodePipeline Next Token Structure
   property_count: 0
   slug: amazon-codepipeline-next-token-structure
-- name: Amazon Codepipeline Nonce Structure
+- name: Amazon CodePipeline Nonce Structure
   property_count: 0
   slug: amazon-codepipeline-nonce-structure
-- name: Amazon Codepipeline Not Latest Pipeline Execution Exception Structure
+- name: Amazon CodePipeline Not Latest Pipeline Execution Exception Structure
   property_count: 0
   slug: amazon-codepipeline-not-latest-pipeline-execution-exception-structure
-- name: Amazon Codepipeline Output Artifact List Structure
+- name: Amazon CodePipeline Output Artifact List Structure
   property_count: 0
   slug: amazon-codepipeline-output-artifact-list-structure
-- name: Amazon Codepipeline Output Artifact Structure
+- name: Amazon CodePipeline Output Artifact Structure
   property_count: 1
   slug: amazon-codepipeline-output-artifact-structure
-- name: Amazon Codepipeline Output Variables Key Structure
+- name: Amazon CodePipeline Output Variables Key Structure
   property_count: 0
   slug: amazon-codepipeline-output-variables-key-structure
-- name: Amazon Codepipeline Output Variables Map Structure
+- name: Amazon CodePipeline Output Variables Map Structure
   property_count: 0
   slug: amazon-codepipeline-output-variables-map-structure
-- name: Amazon Codepipeline Output Variables Size Exceeded Exception Structure
+- name: Amazon CodePipeline Output Variables Size Exceeded Exception Structure
   property_count: 0
   slug: amazon-codepipeline-output-variables-size-exceeded-exception-structure
-- name: Amazon Codepipeline Output Variables Value Structure
+- name: Amazon CodePipeline Output Variables Value Structure
   property_count: 0
   slug: amazon-codepipeline-output-variables-value-structure
-- name: Amazon Codepipeline Percentage Structure
+- name: Amazon CodePipeline Percentage Structure
   property_count: 0
   slug: amazon-codepipeline-percentage-structure
-- name: Amazon Codepipeline Pipeline Arn Structure
+- name: Amazon CodePipeline Pipeline Arn Structure
   property_count: 0
   slug: amazon-codepipeline-pipeline-arn-structure
-- name: Amazon Codepipeline Pipeline Context Structure
+- name: Amazon CodePipeline Pipeline Context Structure
   property_count: 5
   slug: amazon-codepipeline-pipeline-context-structure
-- name: Amazon Codepipeline Pipeline Declaration Structure
+- name: Amazon CodePipeline Pipeline Declaration Structure
   property_count: 6
   slug: amazon-codepipeline-pipeline-declaration-structure
-- name: Amazon Codepipeline Pipeline Execution Id Structure
+- name: Amazon CodePipeline Pipeline Execution Id Structure
   property_count: 0
   slug: amazon-codepipeline-pipeline-execution-id-structure
-- name: Amazon Codepipeline Pipeline Execution Not Found Exception Structure
+- name: Amazon CodePipeline Pipeline Execution Not Found Exception Structure
   property_count: 0
   slug: amazon-codepipeline-pipeline-execution-not-found-exception-structure
-- name: Amazon Codepipeline Pipeline Execution Not Stoppable Exception Structure
+- name: Amazon CodePipeline Pipeline Execution Not Stoppable Exception Structure
   property_count: 0
   slug: amazon-codepipeline-pipeline-execution-not-stoppable-exception-structure
-- name: Amazon Codepipeline Pipeline Execution Status Structure
+- name: Amazon CodePipeline Pipeline Execution Status Structure
   property_count: 0
   slug: amazon-codepipeline-pipeline-execution-status-structure
-- name: Amazon Codepipeline Pipeline Execution Status Summary Structure
+- name: Amazon CodePipeline Pipeline Execution Status Summary Structure
   property_count: 0
   slug: amazon-codepipeline-pipeline-execution-status-summary-structure
-- name: Amazon Codepipeline Pipeline Execution Structure
+- name: Amazon CodePipeline Pipeline Execution Structure
   property_count: 5
   slug: amazon-codepipeline-pipeline-execution-structure
-- name: Amazon Codepipeline Pipeline Execution Summary List Structure
+- name: Amazon CodePipeline Pipeline Execution Summary List Structure
   property_count: 0
   slug: amazon-codepipeline-pipeline-execution-summary-list-structure
-- name: Amazon Codepipeline Pipeline Execution Summary Structure
+- name: Amazon CodePipeline Pipeline Execution Summary Structure
   property_count: 7
   slug: amazon-codepipeline-pipeline-execution-summary-structure
-- name: Amazon Codepipeline Pipeline List Structure
+- name: Amazon CodePipeline Pipeline List Structure
   property_count: 2
   slug: amazon-codepipeline-pipeline-list-structure
-- name: Amazon Codepipeline Pipeline Metadata Structure
+- name: Amazon CodePipeline Pipeline Metadata Structure
   property_count: 4
   slug: amazon-codepipeline-pipeline-metadata-structure
-- name: Amazon Codepipeline Pipeline Name In Use Exception Structure
+- name: Amazon CodePipeline Pipeline Name In Use Exception Structure
   property_count: 0
   slug: amazon-codepipeline-pipeline-name-in-use-exception-structure
-- name: Amazon Codepipeline Pipeline Name Structure
+- name: Amazon CodePipeline Pipeline Name Structure
   property_count: 0
   slug: amazon-codepipeline-pipeline-name-structure
-- name: Amazon Codepipeline Pipeline Not Found Exception Structure
+- name: Amazon CodePipeline Pipeline Not Found Exception Structure
   property_count: 0
   slug: amazon-codepipeline-pipeline-not-found-exception-structure
-- name: Amazon Codepipeline Pipeline Stage Declaration List Structure
+- name: Amazon CodePipeline Pipeline Stage Declaration List Structure
   property_count: 0
   slug: amazon-codepipeline-pipeline-stage-declaration-list-structure
-- name: Amazon Codepipeline Pipeline Structure
+- name: Amazon CodePipeline Pipeline Structure
   property_count: 4
   slug: amazon-codepipeline-pipeline-structure
-- name: Amazon Codepipeline Pipeline Summary Structure
+- name: Amazon CodePipeline Pipeline Summary Structure
   property_count: 4
   slug: amazon-codepipeline-pipeline-summary-structure
-- name: Amazon Codepipeline Pipeline Version Not Found Exception Structure
+- name: Amazon CodePipeline Pipeline Version Not Found Exception Structure
   property_count: 0
   slug: amazon-codepipeline-pipeline-version-not-found-exception-structure
-- name: Amazon Codepipeline Pipeline Version Structure
+- name: Amazon CodePipeline Pipeline Version Structure
   property_count: 0
   slug: amazon-codepipeline-pipeline-version-structure
-- name: Amazon Codepipeline Policy Statements Template Structure
+- name: Amazon CodePipeline Policy Statements Template Structure
   property_count: 0
   slug: amazon-codepipeline-policy-statements-template-structure
-- name: Amazon Codepipeline Poll For Jobs Input Structure
+- name: Amazon CodePipeline Poll For Jobs Input Structure
   property_count: 3
   slug: amazon-codepipeline-poll-for-jobs-input-structure
-- name: Amazon Codepipeline Poll For Jobs Output Structure
+- name: Amazon CodePipeline Poll For Jobs Output Structure
   property_count: 1
   slug: amazon-codepipeline-poll-for-jobs-output-structure
-- name: Amazon Codepipeline Poll For Third Party Jobs Input Structure
+- name: Amazon CodePipeline Poll For Third Party Jobs Input Structure
   property_count: 2
   slug: amazon-codepipeline-poll-for-third-party-jobs-input-structure
-- name: Amazon Codepipeline Poll For Third Party Jobs Output Structure
+- name: Amazon CodePipeline Poll For Third Party Jobs Output Structure
   property_count: 1
   slug: amazon-codepipeline-poll-for-third-party-jobs-output-structure
-- name: Amazon Codepipeline Polling Account List Structure
+- name: Amazon CodePipeline Polling Account List Structure
   property_count: 0
   slug: amazon-codepipeline-polling-account-list-structure
-- name: Amazon Codepipeline Polling Service Principal List Structure
+- name: Amazon CodePipeline Polling Service Principal List Structure
   property_count: 0
   slug: amazon-codepipeline-polling-service-principal-list-structure
-- name: Amazon Codepipeline Property Description Structure
+- name: Amazon CodePipeline Property Description Structure
   property_count: 0
   slug: amazon-codepipeline-property-description-structure
-- name: Amazon Codepipeline Put Action Revision Input Structure
+- name: Amazon CodePipeline Put Action Revision Input Structure
   property_count: 4
   slug: amazon-codepipeline-put-action-revision-input-structure
-- name: Amazon Codepipeline Put Action Revision Output Structure
+- name: Amazon CodePipeline Put Action Revision Output Structure
   property_count: 2
   slug: amazon-codepipeline-put-action-revision-output-structure
-- name: Amazon Codepipeline Put Approval Result Input Structure
+- name: Amazon CodePipeline Put Approval Result Input Structure
   property_count: 5
   slug: amazon-codepipeline-put-approval-result-input-structure
-- name: Amazon Codepipeline Put Approval Result Output Structure
+- name: Amazon CodePipeline Put Approval Result Output Structure
   property_count: 1
   slug: amazon-codepipeline-put-approval-result-output-structure
-- name: Amazon Codepipeline Put Job Failure Result Input Structure
+- name: Amazon CodePipeline Put Job Failure Result Input Structure
   property_count: 2
   slug: amazon-codepipeline-put-job-failure-result-input-structure
-- name: Amazon Codepipeline Put Job Success Result Input Structure
+- name: Amazon CodePipeline Put Job Success Result Input Structure
   property_count: 5
   slug: amazon-codepipeline-put-job-success-result-input-structure
-- name: Amazon Codepipeline Put Third Party Job Failure Result Input Structure
+- name: Amazon CodePipeline Put Third Party Job Failure Result Input Structure
   property_count: 3
   slug: amazon-codepipeline-put-third-party-job-failure-result-input-structure
-- name: Amazon Codepipeline Put Third Party Job Success Result Input Structure
+- name: Amazon CodePipeline Put Third Party Job Success Result Input Structure
   property_count: 5
   slug: amazon-codepipeline-put-third-party-job-success-result-input-structure
-- name: Amazon Codepipeline Put Webhook Input Structure
+- name: Amazon CodePipeline Put Webhook Input Structure
   property_count: 2
   slug: amazon-codepipeline-put-webhook-input-structure
-- name: Amazon Codepipeline Put Webhook Output Structure
+- name: Amazon CodePipeline Put Webhook Output Structure
   property_count: 1
   slug: amazon-codepipeline-put-webhook-output-structure
-- name: Amazon Codepipeline Query Param Map Structure
+- name: Amazon CodePipeline Query Param Map Structure
   property_count: 0
   slug: amazon-codepipeline-query-param-map-structure
-- name: Amazon Codepipeline Register Webhook With Third Party Input Structure
+- name: Amazon CodePipeline Register Webhook With Third Party Input Structure
   property_count: 1
   slug: amazon-codepipeline-register-webhook-with-third-party-input-structure
-- name: Amazon Codepipeline Register Webhook With Third Party Output Structure
+- name: Amazon CodePipeline Register Webhook With Third Party Output Structure
   property_count: 0
   slug: amazon-codepipeline-register-webhook-with-third-party-output-structure
-- name: Amazon Codepipeline Request Failed Exception Structure
+- name: Amazon CodePipeline Request Failed Exception Structure
   property_count: 0
   slug: amazon-codepipeline-request-failed-exception-structure
-- name: Amazon Codepipeline Resolved Action Configuration Map Structure
+- name: Amazon CodePipeline Resolved Action Configuration Map Structure
   property_count: 0
   slug: amazon-codepipeline-resolved-action-configuration-map-structure
-- name: Amazon Codepipeline Resource Arn Structure
+- name: Amazon CodePipeline Resource Arn Structure
   property_count: 0
   slug: amazon-codepipeline-resource-arn-structure
-- name: Amazon Codepipeline Retry Stage Execution Input Structure
+- name: Amazon CodePipeline Retry Stage Execution Input Structure
   property_count: 4
   slug: amazon-codepipeline-retry-stage-execution-input-structure
-- name: Amazon Codepipeline Retry Stage Execution Output Structure
+- name: Amazon CodePipeline Retry Stage Execution Output Structure
   property_count: 1
   slug: amazon-codepipeline-retry-stage-execution-output-structure
-- name: Amazon Codepipeline Revision Change Identifier Structure
+- name: Amazon CodePipeline Revision Change Identifier Structure
   property_count: 0
   slug: amazon-codepipeline-revision-change-identifier-structure
-- name: Amazon Codepipeline Revision Structure
+- name: Amazon CodePipeline Revision Structure
   property_count: 0
   slug: amazon-codepipeline-revision-structure
-- name: Amazon Codepipeline Revision Summary Structure
+- name: Amazon CodePipeline Revision Summary Structure
   property_count: 0
   slug: amazon-codepipeline-revision-summary-structure
-- name: Amazon Codepipeline Role Arn Structure
+- name: Amazon CodePipeline Role Arn Structure
   property_count: 0
   slug: amazon-codepipeline-role-arn-structure
-- name: Amazon Codepipeline S3 Artifact Location Structure
+- name: Amazon CodePipeline S3 Artifact Location Structure
   property_count: 2
   slug: amazon-codepipeline-s3-artifact-location-structure
-- name: Amazon Codepipeline S3 Bucket Name Structure
+- name: Amazon CodePipeline S3 Bucket Name Structure
   property_count: 0
   slug: amazon-codepipeline-s3-bucket-name-structure
-- name: Amazon Codepipeline S3 Bucket Structure
+- name: Amazon CodePipeline S3 Bucket Structure
   property_count: 0
   slug: amazon-codepipeline-s3-bucket-structure
-- name: Amazon Codepipeline S3 Key Structure
+- name: Amazon CodePipeline S3 Key Structure
   property_count: 0
   slug: amazon-codepipeline-s3-key-structure
-- name: Amazon Codepipeline S3 Location Structure
+- name: Amazon CodePipeline S3 Location Structure
   property_count: 2
   slug: amazon-codepipeline-s3-location-structure
-- name: Amazon Codepipeline S3 Object Key Structure
+- name: Amazon CodePipeline S3 Object Key Structure
   property_count: 0
   slug: amazon-codepipeline-s3-object-key-structure
-- name: Amazon Codepipeline Secret Access Key Structure
+- name: Amazon CodePipeline Secret Access Key Structure
   property_count: 0
   slug: amazon-codepipeline-secret-access-key-structure
-- name: Amazon Codepipeline Service Principal Structure
+- name: Amazon CodePipeline Service Principal Structure
   property_count: 0
   slug: amazon-codepipeline-service-principal-structure
-- name: Amazon Codepipeline Session Token Structure
+- name: Amazon CodePipeline Session Token Structure
   property_count: 0
   slug: amazon-codepipeline-session-token-structure
-- name: Amazon Codepipeline Source Revision List Structure
+- name: Amazon CodePipeline Source Revision List Structure
   property_count: 0
   slug: amazon-codepipeline-source-revision-list-structure
-- name: Amazon Codepipeline Source Revision Structure
+- name: Amazon CodePipeline Source Revision Structure
   property_count: 4
   slug: amazon-codepipeline-source-revision-structure
-- name: Amazon Codepipeline Stage Action Declaration List Structure
+- name: Amazon CodePipeline Stage Action Declaration List Structure
   property_count: 0
   slug: amazon-codepipeline-stage-action-declaration-list-structure
-- name: Amazon Codepipeline Stage Blocker Declaration List Structure
+- name: Amazon CodePipeline Stage Blocker Declaration List Structure
   property_count: 0
   slug: amazon-codepipeline-stage-blocker-declaration-list-structure
-- name: Amazon Codepipeline Stage Context Structure
+- name: Amazon CodePipeline Stage Context Structure
   property_count: 1
   slug: amazon-codepipeline-stage-context-structure
-- name: Amazon Codepipeline Stage Declaration Structure
+- name: Amazon CodePipeline Stage Declaration Structure
   property_count: 2
   slug: amazon-codepipeline-stage-declaration-structure
-- name: Amazon Codepipeline Stage Execution Status Structure
+- name: Amazon CodePipeline Stage Execution Status Structure
   property_count: 0
   slug: amazon-codepipeline-stage-execution-status-structure
-- name: Amazon Codepipeline Stage Execution Structure
+- name: Amazon CodePipeline Stage Execution Structure
   property_count: 2
   slug: amazon-codepipeline-stage-execution-structure
-- name: Amazon Codepipeline Stage Name Structure
+- name: Amazon CodePipeline Stage Name Structure
   property_count: 0
   slug: amazon-codepipeline-stage-name-structure
-- name: Amazon Codepipeline Stage Not Found Exception Structure
+- name: Amazon CodePipeline Stage Not Found Exception Structure
   property_count: 0
   slug: amazon-codepipeline-stage-not-found-exception-structure
-- name: Amazon Codepipeline Stage Not Retryable Exception Structure
+- name: Amazon CodePipeline Stage Not Retryable Exception Structure
   property_count: 0
   slug: amazon-codepipeline-stage-not-retryable-exception-structure
-- name: Amazon Codepipeline Stage Retry Mode Structure
+- name: Amazon CodePipeline Stage Retry Mode Structure
   property_count: 0
   slug: amazon-codepipeline-stage-retry-mode-structure
-- name: Amazon Codepipeline Stage State List Structure
+- name: Amazon CodePipeline Stage State List Structure
   property_count: 0
   slug: amazon-codepipeline-stage-state-list-structure
-- name: Amazon Codepipeline Stage State Structure
+- name: Amazon CodePipeline Stage State Structure
   property_count: 5
   slug: amazon-codepipeline-stage-state-structure
-- name: Amazon Codepipeline Stage Transition Type Structure
+- name: Amazon CodePipeline Stage Transition Type Structure
   property_count: 0
   slug: amazon-codepipeline-stage-transition-type-structure
-- name: Amazon Codepipeline Start Pipeline Execution Input Structure
+- name: Amazon CodePipeline Start Pipeline Execution Input Structure
   property_count: 2
   slug: amazon-codepipeline-start-pipeline-execution-input-structure
-- name: Amazon Codepipeline Start Pipeline Execution Output Structure
+- name: Amazon CodePipeline Start Pipeline Execution Output Structure
   property_count: 1
   slug: amazon-codepipeline-start-pipeline-execution-output-structure
-- name: Amazon Codepipeline Stop Execution Trigger Structure
+- name: Amazon CodePipeline Stop Execution Trigger Structure
   property_count: 1
   slug: amazon-codepipeline-stop-execution-trigger-structure
-- name: Amazon Codepipeline Stop Pipeline Execution Input Structure
+- name: Amazon CodePipeline Stop Pipeline Execution Input Structure
   property_count: 4
   slug: amazon-codepipeline-stop-pipeline-execution-input-structure
-- name: Amazon Codepipeline Stop Pipeline Execution Output Structure
+- name: Amazon CodePipeline Stop Pipeline Execution Output Structure
   property_count: 1
   slug: amazon-codepipeline-stop-pipeline-execution-output-structure
-- name: Amazon Codepipeline Stop Pipeline Execution Reason Structure
+- name: Amazon CodePipeline Stop Pipeline Execution Reason Structure
   property_count: 0
   slug: amazon-codepipeline-stop-pipeline-execution-reason-structure
-- name: Amazon Codepipeline String Structure
+- name: Amazon CodePipeline String Structure
   property_count: 0
   slug: amazon-codepipeline-string-structure
-- name: Amazon Codepipeline Tag Key List Structure
+- name: Amazon CodePipeline Tag Key List Structure
   property_count: 0
   slug: amazon-codepipeline-tag-key-list-structure
-- name: Amazon Codepipeline Tag Key Structure
+- name: Amazon CodePipeline Tag Key Structure
   property_count: 0
   slug: amazon-codepipeline-tag-key-structure
-- name: Amazon Codepipeline Tag List Structure
+- name: Amazon CodePipeline Tag List Structure
   property_count: 0
   slug: amazon-codepipeline-tag-list-structure
-- name: Amazon Codepipeline Tag Resource Input Structure
+- name: Amazon CodePipeline Tag Resource Input Structure
   property_count: 2
   slug: amazon-codepipeline-tag-resource-input-structure
-- name: Amazon Codepipeline Tag Resource Output Structure
+- name: Amazon CodePipeline Tag Resource Output Structure
   property_count: 0
   slug: amazon-codepipeline-tag-resource-output-structure
-- name: Amazon Codepipeline Tag Structure
+- name: Amazon CodePipeline Tag Structure
   property_count: 2
   slug: amazon-codepipeline-tag-structure
-- name: Amazon Codepipeline Tag Value Structure
+- name: Amazon CodePipeline Tag Value Structure
   property_count: 0
   slug: amazon-codepipeline-tag-value-structure
-- name: Amazon Codepipeline Third Party Job Data Structure
+- name: Amazon CodePipeline Third Party Job Data Structure
   property_count: 8
   slug: amazon-codepipeline-third-party-job-data-structure
-- name: Amazon Codepipeline Third Party Job Details Structure
+- name: Amazon CodePipeline Third Party Job Details Structure
   property_count: 3
   slug: amazon-codepipeline-third-party-job-details-structure
-- name: Amazon Codepipeline Third Party Job Id Structure
+- name: Amazon CodePipeline Third Party Job Id Structure
   property_count: 0
   slug: amazon-codepipeline-third-party-job-id-structure
-- name: Amazon Codepipeline Third Party Job List Structure
+- name: Amazon CodePipeline Third Party Job List Structure
   property_count: 0
   slug: amazon-codepipeline-third-party-job-list-structure
-- name: Amazon Codepipeline Third Party Job Structure
+- name: Amazon CodePipeline Third Party Job Structure
   property_count: 2
   slug: amazon-codepipeline-third-party-job-structure
-- name: Amazon Codepipeline Time Structure
+- name: Amazon CodePipeline Time Structure
   property_count: 0
   slug: amazon-codepipeline-time-structure
-- name: Amazon Codepipeline Timestamp Structure
+- name: Amazon CodePipeline Timestamp Structure
   property_count: 0
   slug: amazon-codepipeline-timestamp-structure
-- name: Amazon Codepipeline Too Many Tags Exception Structure
+- name: Amazon CodePipeline Too Many Tags Exception Structure
   property_count: 0
   slug: amazon-codepipeline-too-many-tags-exception-structure
-- name: Amazon Codepipeline Transition State Structure
+- name: Amazon CodePipeline Transition State Structure
   property_count: 4
   slug: amazon-codepipeline-transition-state-structure
-- name: Amazon Codepipeline Trigger Detail Structure
+- name: Amazon CodePipeline Trigger Detail Structure
   property_count: 0
   slug: amazon-codepipeline-trigger-detail-structure
-- name: Amazon Codepipeline Trigger Type Structure
+- name: Amazon CodePipeline Trigger Type Structure
   property_count: 0
   slug: amazon-codepipeline-trigger-type-structure
-- name: Amazon Codepipeline Untag Resource Input Structure
+- name: Amazon CodePipeline Untag Resource Input Structure
   property_count: 2
   slug: amazon-codepipeline-untag-resource-input-structure
-- name: Amazon Codepipeline Untag Resource Output Structure
+- name: Amazon CodePipeline Untag Resource Output Structure
   property_count: 0
   slug: amazon-codepipeline-untag-resource-output-structure
-- name: Amazon Codepipeline Update Action Type Input Structure
+- name: Amazon CodePipeline Update Action Type Input Structure
   property_count: 1
   slug: amazon-codepipeline-update-action-type-input-structure
-- name: Amazon Codepipeline Update Pipeline Input Structure
+- name: Amazon CodePipeline Update Pipeline Input Structure
   property_count: 1
   slug: amazon-codepipeline-update-pipeline-input-structure
-- name: Amazon Codepipeline Update Pipeline Output Structure
+- name: Amazon CodePipeline Update Pipeline Output Structure
   property_count: 1
   slug: amazon-codepipeline-update-pipeline-output-structure
-- name: Amazon Codepipeline Url Structure
+- name: Amazon CodePipeline Url Structure
   property_count: 0
   slug: amazon-codepipeline-url-structure
-- name: Amazon Codepipeline Url Template Structure
+- name: Amazon CodePipeline Url Template Structure
   property_count: 0
   slug: amazon-codepipeline-url-template-structure
-- name: Amazon Codepipeline Version Structure
+- name: Amazon CodePipeline Version Structure
   property_count: 0
   slug: amazon-codepipeline-version-structure
-- name: Amazon Codepipeline Webhook Arn Structure
+- name: Amazon CodePipeline Webhook Arn Structure
   property_count: 0
   slug: amazon-codepipeline-webhook-arn-structure
-- name: Amazon Codepipeline Webhook Auth Configuration Allowed Ip Range Structure
+- name: Amazon CodePipeline Webhook Auth Configuration Allowed Ip Range Structure
   property_count: 0
   slug: amazon-codepipeline-webhook-auth-configuration-allowed-ip-range-structure
-- name: Amazon Codepipeline Webhook Auth Configuration Secret Token Structure
+- name: Amazon CodePipeline Webhook Auth Configuration Secret Token Structure
   property_count: 0
   slug: amazon-codepipeline-webhook-auth-configuration-secret-token-structure
-- name: Amazon Codepipeline Webhook Auth Configuration Structure
+- name: Amazon CodePipeline Webhook Auth Configuration Structure
   property_count: 2
   slug: amazon-codepipeline-webhook-auth-configuration-structure
-- name: Amazon Codepipeline Webhook Authentication Type Structure
+- name: Amazon CodePipeline Webhook Authentication Type Structure
   property_count: 0
   slug: amazon-codepipeline-webhook-authentication-type-structure
-- name: Amazon Codepipeline Webhook Definition Structure
+- name: Amazon CodePipeline Webhook Definition Structure
   property_count: 6
   slug: amazon-codepipeline-webhook-definition-structure
-- name: Amazon Codepipeline Webhook Error Code Structure
+- name: Amazon CodePipeline Webhook Error Code Structure
   property_count: 0
   slug: amazon-codepipeline-webhook-error-code-structure
-- name: Amazon Codepipeline Webhook Error Message Structure
+- name: Amazon CodePipeline Webhook Error Message Structure
   property_count: 0
   slug: amazon-codepipeline-webhook-error-message-structure
-- name: Amazon Codepipeline Webhook Filter Rule Structure
+- name: Amazon CodePipeline Webhook Filter Rule Structure
   property_count: 2
   slug: amazon-codepipeline-webhook-filter-rule-structure
-- name: Amazon Codepipeline Webhook Filters Structure
+- name: Amazon CodePipeline Webhook Filters Structure
   property_count: 0
   slug: amazon-codepipeline-webhook-filters-structure
-- name: Amazon Codepipeline Webhook Last Triggered Structure
+- name: Amazon CodePipeline Webhook Last Triggered Structure
   property_count: 0
   slug: amazon-codepipeline-webhook-last-triggered-structure
-- name: Amazon Codepipeline Webhook List Structure
+- name: Amazon CodePipeline Webhook List Structure
   property_count: 0
   slug: amazon-codepipeline-webhook-list-structure
-- name: Amazon Codepipeline Webhook Name Structure
+- name: Amazon CodePipeline Webhook Name Structure
   property_count: 0
   slug: amazon-codepipeline-webhook-name-structure
-- name: Amazon Codepipeline Webhook Not Found Exception Structure
+- name: Amazon CodePipeline Webhook Not Found Exception Structure
   property_count: 0
   slug: amazon-codepipeline-webhook-not-found-exception-structure
-- name: Amazon Codepipeline Webhook Url Structure
+- name: Amazon CodePipeline Webhook Url Structure
   property_count: 0
   slug: amazon-codepipeline-webhook-url-structure
 jsonld:
@@ -2714,21 +2843,25 @@ modified: '2026-09-16'
 name: Amazon CodePipeline
 nav: Providers
 network: true
-overview: 'Amazon CodePipeline publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Executions API, Pipelines API, and AWS CodePipeline API. Tagged areas include Amazon, Amazon Web Services, CI/CD, Continuous Delivery, and Developer Tools.
+overview: 'Amazon CodePipeline is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Executions API, Pipelines API, AWS CodePipeline API, and 1 more. Tagged areas include Amazon, Amazon Web Services, CI/CD, Continuous Delivery, and Developer Tools.
 
 
-  The Amazon CodePipeline catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon CodePipeline catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon CodePipeline''s developer surface includes authentication, engineering blog, getting-started guide, pricing, developer console, developer portal, documentation, and 26 more developer resources.'
+  Amazon CodePipeline''s developer surface includes support, authentication, engineering blog, getting-started guide, pricing, developer console, developer portal, and 47 more developer resources.'
 plans:
-- name: Amazon Codepipeline Plans Pricing
+- name: Amazon CodePipeline Plans Pricing
   plan_count: 2
   slug: amazon-codepipeline-plans-pricing
-- name: Amazon Codepipeline Price Estimates
+- name: Amazon CodePipeline Price Estimates
   plan_count: 0
   slug: amazon-codepipeline-price-estimates
-random_paper: 12
+random_paper: 6
+rate_limits:
+- limit_count: 4
+  name: Amazon CodePipeline Rate Limits
+  slug: amazon-codepipeline-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -2742,6 +2875,18 @@ rules:
     warn: 3
   slug: amazon-codepipeline-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Amazon CodePipeline API Rules
+  rule_count: 63
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-codepipeline-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -2754,32 +2899,49 @@ rules:
     warn: 9
   slug: amazon-codepipeline-spectral-rules
 score:
-  band: strong
-  composite: 60.6
+  band: exemplar
+  composite: 73.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.68
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 68.0
-    catalog_earned_first_party: 8.0
-    catalog_gap: 47.0
+    artifact_dirs: 44
+    catalog_earned: 92.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 59.5
-    developer_ergonomics: 60.7
-    discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 60.6
+    contract_quality: 78.7
+    developer_ergonomics: 72.6
+    discoverability: 80.4
+    operational_transparency: 57.1
+  previous_composite: 73.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 33.3
+      callable: 83.3
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 66.7
+      total: 6
     mcp: derived
   regulatory:
     applies: true
@@ -2787,8 +2949,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2796,19 +2958,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-codepipeline/amazon-codepipeline-2026-07-25T195959.png
 security:
 - kind: authentication
-  name: Amazon Codepipeline Authentication
+  name: Amazon CodePipeline Authentication
   slug: amazon-codepipeline-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Codepipeline Domain Security
+  name: Amazon CodePipeline Domain Security
   slug: amazon-codepipeline-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Codepipeline Vulnerability Disclosure
+  name: Amazon CodePipeline Vulnerability Disclosure
   slug: amazon-codepipeline-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Codepipeline Trust Center
+  name: Amazon CodePipeline Trust Center
   slug: amazon-codepipeline-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-codepipeline

@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,28 +23,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Appmanai Com Agentic Access
+  name: AppManAi Agentic Access
   operation_count: 7
   slug: appmanai-com-agentic-access
   summary_line: 7 operations
@@ -69,7 +74,7 @@ apis:
   description: Finding an app by name, and the apps a store considers similar to it.
   name: AppManAi App Search API
   slug: appmanai-com-app-search-api
-artifact_total: 10
+artifact_total: 11
 common:
 - group: agent
   href: https://artifacts.apis.io/appmanai-com/agentic-access/appmanai-com-agentic-access.yml
@@ -163,29 +168,57 @@ common:
   title: ''
   type: SignUp
   url: https://appmanai.com/app/login?mode=signup
+- group: commercial
+  href: https://artifacts.apis.io/appmanai-com/terms/appmanai-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appmanai-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appmanai-com/privacy/appmanai-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appmanai-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appmanai-com/eligibility/appmanai-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appmanai-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/appmanai-com/data-license/appmanai-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appmanai-com-data-license.yml
 created: '2026-11-01'
 description: AppManAi provides AI agents and development teams with real App Store and Google Play data through a Model Context Protocol (MCP) connector. The service offers searchable app metadata, keyword intelligence, performance metrics, reviews, and competitor insights for over 6 million apps and 15 million keywords across 100+ countries. Pricing is per‑request with a free starter tier and monthly credit plans, and the connector works with Claude, ChatGPT, Cursor and other MCP‑compatible clients.
+finops:
+- has_sources: true
+  method: derived
+  name: AppManAi Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: appmanai-com-finops
+  template: false
 image: https://appmanai.com/_og/s/c_Default,title_~R2l2ZSB5b3VyIEFJIHJlYWwgQXBwIFN0b3JlICYgR29vZ2xlIFBsYXkgZGF0YQ,description_~Q29ubmVjdCB0aGUgTUNQIHNlcnZlciB0byBDbGF1ZGUsIEN1cnNvciBvciBhbnkgYWdlbnQgYW5kIGFzayBpbiBwbGFpbiBFbmdsaXNoLg.png
 layout: provider
 modified: '2026-11-01'
 name: AppManAi
 nav: Providers
 network: true
-overview: 'AppManAi publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Metadata API, App Metrics API, App Reviews API, and 1 more. Tagged areas include App Store Data, Google Play Data, ASO, Data API, and App Intelligence.
+overview: 'AppManAi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including App Metadata API, App Metrics API, App Reviews API, and 1 more. Tagged areas include App Store Data, Google Play Data, ASO, Data API, and App Intelligence.
 
 
   The AppManAi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AppManAi''s developer surface includes authentication, API reference, documentation, pricing, signup flow, and 15 more developer resources.'
+  AppManAi''s developer surface includes authentication, API reference, documentation, pricing, signup flow, and 19 more developer resources.'
 plans:
-- name: Appmanai Com Plans Pricing
+- name: AppManAi Plans Pricing
   plan_count: 5
   slug: appmanai-com-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Appmanai Com Rate Limits
+  name: AppManAi Rate Limits
   slug: appmanai-com-rate-limits
 rules:
 - authorship: generated
@@ -202,23 +235,40 @@ rules:
   slug: appmanai-com-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 49.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 48.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.01
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 62.8
+    artifact_dirs: 27
+    catalog_earned: 65.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 52.3
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 43.3
-    developer_ergonomics: 20.2
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 47.2
+    contract_quality: 49.2
+    developer_ergonomics: 28.6
+    discoverability: 73.2
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -233,21 +283,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Appmanai Com Authentication
+  name: AppManAi Authentication
   slug: appmanai-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Appmanai Com Domain Security
+  name: AppManAi Domain Security
   slug: appmanai-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: appmanai-com

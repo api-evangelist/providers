@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: self
     auth_clarity: negotiable
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,16 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 49.4
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://chat.curie.app
   baseurl_source: declared
+  conformant_ops: 1
   description: The Catalog API from Curie — 1 operation(s) for catalog.
   name: Curie Catalog API
   slug: curie-catalog-api
@@ -162,6 +167,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/curie/terms/curie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/curie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/curie/privacy/curie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/curie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/curie/eligibility/curie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/curie-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/curie/ai-preferences/curie-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/curie-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/curie/data-license/curie-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/curie-data-license.yml
 created: '2026-07-17'
 description: Curie (Curie Vision, Inc.) is the commerce layer for AI — it connects AI assistants like ChatGPT, Claude, and Gemini to real product catalogs from 5.6M+ Shopify stores via the Model Context Protocol (MCP). Results carry live prices, real inventory, affiliate purchase links, and interactive 3D digital twins (GLB/USDZ) that shoppers can rotate and view in AR. Curie publishes a public REST catalog API, a hosted MCP server exposing 30 commerce tools, and cross-protocol discovery profiles (MCP, UCP, A2A, OpenAI Apps SDK). Most discovery and tool calls run on a free public tier with no auth; a Pro Bearer is required only for premium tools such as checkout. Backed by 500 Global.
 image: https://cdn.prod.website-files.com/631a7e6c04b8fc3228d60317/631a7e6c04b8fc759ad60333_App%20Icon%20Main%20-%2032x32.png
@@ -174,14 +204,14 @@ modified: '2026-10-06'
 name: Curie
 nav: Providers
 network: true
-overview: 'Curie publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Catalog API and Products API. Tagged areas include Company, Commerce, E-Commerce, Shopify, and Artificial Intelligence.
+overview: 'Curie publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Catalog API and Products API. Tagged areas include Company, Commerce, E-Commerce, Shopify, and Artificial Intelligence.
 
 
   The Curie catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Curie''s developer surface includes engineering blog, documentation, pricing, authentication, and 17 more developer resources.'
-random_paper: 8
+  Curie''s developer surface includes engineering blog, documentation, pricing, authentication, and 22 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -202,23 +232,34 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 43.1
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 44.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.85
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 57.8
+    contract_quality: 65.2
     developer_ergonomics: 42.3
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 41.6
+  previous_composite: 45.9
   provenance:
     conformance: first-party
     contracts:
@@ -233,9 +274,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

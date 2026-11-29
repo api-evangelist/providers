@@ -28,24 +28,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.8
-  scored_at: '2026-11-06'
+  score: 56.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -59,26 +63,129 @@ apis:
   baseurl_source: declared
   description: Read specifications and their versions, export them as OpenAPI, and record which version a deployment put into an environment.
   name: Routebase API Specs API
+  phrasing_intents:
+  - id: getApiSpecs
+    intent: List a project's API specifications
+    question: What specifications does my project have, and which is the latest published version?
+  - id: exportApiSpec
+    intent: Export a spec's working state
+    question: Can I download the current draft of a spec as OpenAPI?
+  - id: getSpecVersions
+    intent: List a spec's versions
+    question: Which versions exist for one of my specs?
+  - id: exportSpecVersion
+    intent: Export a published spec version
+    question: How do I get a frozen, downloadable OpenAPI copy of a published spec version?
+  - id: promoteSpecVersion
+    intent: Pin a spec version to an environment
+    question: How do I tell Routebase which spec version an environment now runs?
+  phrasing_ops: 5
   slug: routebase-api-specs-api
 - baseURL: https://api.routebase.dev
   baseurl_source: declared
   description: Run test suites from a pipeline and collect the result. These endpoints back the `routebase` CLI and the Routebase GitHub Action, and they are the ones a CI job calls directly.
   name: Routebase CI & Test Runs API
+  phrasing_intents:
+  - id: cliListEnvironments
+    intent: List a project's test environments
+    question: Which environments does a pipeline pick variables from when running tests?
+  - id: cliRunTestSuite
+    intent: Run a test suite and wait for the result
+    question: How do I run a test suite and get the result in one call?
+  - id: cliDownloadReport
+    intent: Download a finished test run's report
+    question: How do I download the report of a test run that has already finished?
+  - id: cliGetRunStatus
+    intent: Check the progress of a test run
+    question: How far along is a test run that is still in progress?
+  - id: cliListSuites
+    intent: List a project's test suites
+    question: What test suites are available in a project?
+  - id: getTestSuites
+    intent: List a project's test suites (scoped path)
+    question: Which test suites does the scoped path version of the suites list return?
+  - id: executeTestSuite
+    intent: Run a test suite
+    question: How do I run a whole test suite with its variables carried between cases?
+  phrasing_ops: 7
   slug: routebase-ci-test-runs-api
 - baseURL: https://api.routebase.dev
   baseurl_source: declared
   description: Keep documentation pages in your own repository and push them into Routebase from a pipeline. These endpoints back `routebase docs push` and `routebase docs pull`.
   name: Routebase Docs as Code API
+  phrasing_intents:
+  - id: getDocumentations
+    intent: List a documentation version
+    question: Which documentation versions exist for a project?
+  - id: createDocFolder
+    intent: Create a folder in a documentation version
+    question: How do I add a new folder to a docs version in Routebase?
+  - id: createDocPage
+    intent: Create a page in a documentation version
+    question: How do I add a new page to a docs version?
+  - id: getDocPageDetail
+    intent: Read one page with its Markdown content
+    question: What is the Markdown content of a single docs page?
+  - id: updateDocPage
+    intent: Replace a page's title and Markdown
+    question: How do I push a Markdown file from my repo into an existing docs page?
+  - id: getDocTree
+    intent: Get the full page tree of a version
+    question: What does a whole documentation version look like as a hierarchy?
+  - id: reorderTreeItems
+    intent: Reorder the items under one folder
+    question: How do I change the order of pages and folders under one parent?
+  phrasing_ops: 7
   slug: routebase-docs-as-code-api
 - baseURL: https://api.routebase.dev
   baseurl_source: declared
   description: SCIM 2.0 user and group provisioning, as consumed by Okta, Microsoft Entra ID and other identity providers. Available on plans that include SSO.
   name: Routebase SCIM API
+  phrasing_intents:
+  - id: scimListGroups
+    intent: List provisioned groups
+    question: Which Routebase teams exist as provisioned groups?
+  - id: scimCreateGroup
+    intent: Provision a group
+    question: How do I create a group and add its members in one call?
+  - id: scimGetGroup
+    intent: Get a provisioned group
+    question: What members belong to a provisioned group?
+  - id: scimPatchGroup
+    intent: Add or remove members from a group
+    question: How does an identity provider add a member to a provisioned group?
+  - id: scimDeleteGroup
+    intent: Deprovision a group
+    question: How do I remove a provisioned group?
+  - id: scimResourceTypes
+    intent: List supported SCIM resource types
+    question: Which SCIM resource types does this service support?
+  - id: scimSchemas
+    intent: List supported SCIM schemas
+    question: Which SCIM schemas back the User and Group resources?
+  - id: scimServiceProviderConfig
+    intent: Get the SCIM service provider config
+    question: What operations does the SCIM service support?
+  phrasing_ops: 14
   slug: routebase-scim-api
 - baseURL: https://api.routebase.dev
   baseurl_source: declared
   description: Start an OWASP scan, poll it to completion, and read the findings. The SARIF export feeds GitHub code scanning and comparable tools.
   name: Routebase Security API
+  phrasing_intents:
+  - id: getSecurityFindings
+    intent: List a project's security findings
+    question: What security findings are open on my project?
+  - id: exportSecurityFindingsSarif
+    intent: Export findings as SARIF
+    question: How do I get security findings as SARIF so my CI can upload them?
+  - id: enqueueScanRun
+    intent: Start a security scan
+    question: How do I queue a security scan for a project?
+  - id: getScanRunById
+    intent: Check the status of a security scan run
+    question: How far has a particular scan run progressed?
+  phrasing_ops: 4
   slug: routebase-security-api
 artifact_total: 22
 asyncapis:
@@ -259,6 +366,21 @@ common:
   title: ''
   type: Website
   url: https://routebase.dev
+- group: commercial
+  href: https://artifacts.apis.io/routebase/terms/routebase-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/routebase-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/routebase/privacy/routebase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/routebase-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/routebase/eligibility/routebase-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/routebase-eligibility.yml
 created: '2026-09-11'
 description: API lifecycle platform covering Design (visual OpenAPI editor), Mock (spec-driven mock servers), Test (suites, assertions, OWASP security scanning), Document (published docs portals), and Agents (MCP server), built around a single living OpenAPI spec.
 finops:
@@ -279,13 +401,13 @@ modified: '2026-09-13'
 name: Routebase
 nav: Providers
 network: true
-overview: 'Routebase publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Specs API, CI & Test Runs API, Docs as Code API, and 2 more. Tagged areas include API lifecycle management, API Design, OpenAPI, API Documentation, and API Testing.
+overview: 'Routebase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including API Specs API, CI & Test Runs API, Docs as Code API, and 2 more. Tagged areas include API lifecycle management, API Design, OpenAPI, API Documentation, and API Testing.
 
 
   The Routebase catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Routebase''s developer surface includes getting-started guide, support, engineering blog, pricing, signup flow, CLI, changelog, and 29 more developer resources.'
+  Routebase''s developer surface includes getting-started guide, support, engineering blog, pricing, signup flow, CLI, changelog, and 32 more developer resources.'
 plans:
 - name: Routebase Plans Pricing
   plan_count: 7
@@ -293,7 +415,7 @@ plans:
 - name: Routebase Price Estimates
   plan_count: 0
   slug: routebase-price-estimates
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Routebase Rate Limits
@@ -318,23 +440,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 69.0
+  composite: 69.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 63.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.52
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 63.8
+    contract_quality: 68.5
     developer_ergonomics: 80.4
-    discoverability: 75.0
-    operational_transparency: 55.3
-  previous_composite: 67.6
+    discoverability: 81.7
+    operational_transparency: 50.0
+  previous_composite: 69.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,8 +490,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

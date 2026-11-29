@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Cloudkit Agentic Access
+  name: Apple CloudKit Agentic Access
   operation_count: 23
   slug: cloudkit-agentic-access
   summary_line: 23 operations · 10 acting
@@ -66,36 +70,119 @@ apis:
   baseurl_source: declared
   description: The Assets API from Apple CloudKit — 2 operation(s) for assets.
   name: Apple CloudKit Assets API
+  phrasing_intents:
+  - id: uploadAssets
+    intent: Request URLs for uploading assets
+    question: How do I get upload URLs for new files to store in CloudKit?
+  - id: rereferenceAssets
+    intent: Point existing assets at new records
+    question: How do I attach assets I already uploaded to a new record?
+  phrasing_ops: 2
   slug: cloudkit-assets-api
 - baseURL: https://api.apple-cloudkit.com/database/1
   baseurl_source: declared
   description: The Changes API from Apple CloudKit — 2 operation(s) for changes.
   name: Apple CloudKit Changes API
+  phrasing_intents:
+  - id: databaseChanges
+    intent: Fetch changes across a database
+    question: How do I get the latest changes across all record zones in a CloudKit database?
+  - id: zoneRecordChanges
+    intent: Fetch changes to a record zone
+    question: How do I get changes to a single record zone?
+  phrasing_ops: 2
   slug: cloudkit-changes-api
 - baseURL: https://api.apple-cloudkit.com/database/1
   baseurl_source: declared
   description: The Records API from Apple CloudKit — 6 operation(s) for records.
   name: Apple CloudKit Records API
+  phrasing_intents:
+  - id: modifyRecords
+    intent: Create, update or delete records
+    question: How do I create, update or delete records in a CloudKit database?
+  - id: queryRecords
+    intent: Query records
+    question: How do I query records in a CloudKit database?
+  - id: lookupRecords
+    intent: Look up records by name
+    question: How do I look up a record by its name?
+  - id: recordChanges
+    intent: Fetch record changes
+    question: How do I fetch the changes made to records since my last sync?
+  - id: resolveRecords
+    intent: Resolve share URLs to record information
+    question: How do I turn a share URL into record information?
+  - id: acceptShare
+    intent: Accept a shared record
+    question: How do I accept a record shared with me?
+  phrasing_ops: 6
   slug: cloudkit-records-api
 - baseURL: https://api.apple-cloudkit.com/database/1
   baseurl_source: declared
   description: The Subscriptions API from Apple CloudKit — 3 operation(s) for subscriptions.
   name: Apple CloudKit Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List subscriptions
+    question: Which subscriptions are active on my CloudKit container?
+  - id: lookupSubscriptions
+    intent: Look up subscriptions by identifier
+    question: How do I find a subscription record using its identifier?
+  - id: modifySubscriptions
+    intent: Create or delete subscriptions
+    question: How do I create a new subscription?
+  phrasing_ops: 3
   slug: cloudkit-subscriptions-api
 - baseURL: https://api.apple-cloudkit.com/database/1
   baseurl_source: declared
   description: The Tokens API from Apple CloudKit — 2 operation(s) for tokens.
   name: Apple CloudKit Tokens API
+  phrasing_intents:
+  - id: createToken
+    intent: Create an APNs token for subscriptions
+    question: How do I get an APNs token for CloudKit push notifications?
+  - id: registerToken
+    intent: Register an APNs token
+    question: How do I register a device's APNs token with CloudKit?
+  phrasing_ops: 2
   slug: cloudkit-tokens-api
 - baseURL: https://api.apple-cloudkit.com/database/1
   baseurl_source: declared
   description: The Users API from Apple CloudKit — 4 operation(s) for users.
   name: Apple CloudKit Users API
+  phrasing_intents:
+  - id: callerUser
+    intent: Get the caller's user identity
+    question: How do I find out which CloudKit user identity my app is calling as?
+  - id: discoverUsers
+    intent: Find users by email or phone
+    question: How do I find a CloudKit user by their email address?
+  - id: lookupUsersByEmail
+    intent: Look up users by email
+    question: How do I find a user's record name when I only have their email?
+  - id: lookupUsersById
+    intent: Look up users by record name
+    question: How do I get a user's record name from their CloudKit record ID?
+  phrasing_ops: 4
   slug: cloudkit-users-api
 - baseURL: https://api.apple-cloudkit.com/database/1
   baseurl_source: declared
   description: The Zones API from Apple CloudKit — 4 operation(s) for zones.
   name: Apple CloudKit Zones API
+  phrasing_intents:
+  - id: listZones
+    intent: List the zones in a database
+    question: Which zones exist in my CloudKit database?
+  - id: lookupZones
+    intent: Look up zones by identifier
+    question: How do I fetch a zone by its identifier?
+  - id: modifyZones
+    intent: Create or delete zones
+    question: How do I create a new zone in a database?
+  - id: zoneChanges
+    intent: Fetch changes to zones
+    question: How do I get the changes made to zones in a database?
+  phrasing_ops: 4
   slug: cloudkit-zones-api
 artifact_total: 33
 collections:
@@ -311,12 +398,27 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.apple.com/legal/internet-services/icloud/
+- group: commercial
+  href: https://artifacts.apis.io/cloudkit/terms/cloudkit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudkit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloudkit/eligibility/cloudkit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cloudkit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cloudkit/ai-preferences/cloudkit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cloudkit-ai-preferences.yml
 created: '2024-01-01'
 description: Apple CloudKit is the cloud backend for iOS, iPadOS, macOS, tvOS, watchOS, visionOS, and the web. CloudKit Web Services is the public REST surface that lets non-Apple-platform clients (web apps, servers) read and write data into a CloudKit container's public, private, or shared database. The web service is hosted at api.apple-cloudkit.com and accepts either an API token (for end-user-authenticated access) or a server-to- server ECDSA key for backend access. Operations cover records, zones, subscriptions, assets, users, and database changes.
 finops:
 - has_sources: true
   method: derived
-  name: Cloudkit Finops
+  name: Apple CloudKit Finops
   primary_unit: membership
   service_category: ''
   slug: cloudkit-finops
@@ -332,24 +434,24 @@ modified: '2026-09-05'
 name: Apple CloudKit
 nav: Providers
 network: true
-overview: 'Apple CloudKit publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Changes API, Records API, and 7 more. Tagged areas include Apple, Cloud Storage, CloudKit, Database, and iCloud.
+overview: 'Apple CloudKit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Assets API, Changes API, Records API, and 7 more. Tagged areas include Apple, Cloud Storage, CloudKit, Database, and I Cloud.
 
 
   The Apple CloudKit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Apple CloudKit''s developer surface includes authentication, documentation, developer console, sandbox, changelog, CLI, API reference, and 33 more developer resources.'
+  Apple CloudKit''s developer surface includes authentication, documentation, developer console, sandbox, changelog, CLI, API reference, and 36 more developer resources.'
 plans:
-- name: Cloudkit Plans Pricing
+- name: Apple CloudKit Plans Pricing
   plan_count: 3
   slug: cloudkit-plans-pricing
-- name: Cloudkit Price Estimates
+- name: Apple CloudKit Price Estimates
   plan_count: 0
   slug: cloudkit-price-estimates
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 6
-  name: Cloudkit Rate Limits
+  name: Apple CloudKit Rate Limits
   slug: cloudkit-rate-limits
 rules:
 - authorship: unmarked
@@ -366,9 +468,26 @@ rules:
   slug: cloudkit-rules
 score:
   band: exemplar
-  composite: 69.6
+  composite: 69.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.42
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -376,13 +495,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 46.9
+    contract_quality: 53.0
     developer_ergonomics: 80.4
-    discoverability: 57.1
-    operational_transparency: 76.3
-  previous_composite: 69.6
+    discoverability: 67.9
+    operational_transparency: 71.4
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -399,8 +518,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -408,19 +527,19 @@ score:
 screenshot: https://apis.io/screenshots/cloudkit/cloudkit-2026-06-20T174606.png
 security:
 - kind: authentication
-  name: Cloudkit Authentication
+  name: Apple CloudKit Authentication
   slug: cloudkit-authentication
   summary_line: apiKey/signature · 4 schemes
 - kind: domain-security
-  name: Cloudkit Domain Security
+  name: Apple CloudKit Domain Security
   slug: cloudkit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cloudkit Vulnerability Disclosure
+  name: Apple CloudKit Vulnerability Disclosure
   slug: cloudkit-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Cloudkit Trust Center
+  name: Apple CloudKit Trust Center
   slug: cloudkit-trust-center
   summary_line: ISO/IEC 27001, ISO/IEC 27018, SOC 3
 skill_count: 4
@@ -439,7 +558,7 @@ tags:
 - Cloud Storage
 - CloudKit
 - Database
-- iCloud
+- I Cloud
 - Mobile
 - Sync
 - Web Services

@@ -17,30 +17,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Coinpaprika Agentic Access
+  name: CoinPaprika Agentic Access
   operation_count: 5
   slug: coinpaprika-agentic-access
   summary_line: 5 operations
@@ -53,6 +57,7 @@ apis:
   slug: coinpaprika-coins-api
 - baseURL: https://api.coinpaprika.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The global API from CoinPaprika — 1 operation(s) for global.
   name: CoinPaprika Global API
   slug: coinpaprika-global-api
@@ -161,7 +166,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Coinpaprika Finops
+  name: CoinPaprika Finops
   primary_unit: ''
   service_category: ''
   slug: coinpaprika-finops
@@ -185,7 +190,7 @@ modified: '2026-06-13'
 name: CoinPaprika
 nav: Providers
 network: true
-overview: 'CoinPaprika publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Coins API, Global API, Search API, and 1 more. Tagged areas include Cryptocurrency, Market Data, Finance, OHLCV, and Blockchain.
+overview: 'CoinPaprika publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Coins API, Global API, Search API, and 1 more. Tagged areas include Cryptocurrency, Market Data, Finance, OHLCV, and Blockchain.
 
 
   The CoinPaprika catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -193,13 +198,13 @@ overview: 'CoinPaprika publishes 4 API contracts indexed on the [APIs.io](https:
 
   CoinPaprika''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
 plans:
-- name: Coinpaprika Plans Pricing
+- name: CoinPaprika Plans Pricing
   plan_count: 0
   slug: coinpaprika-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Coinpaprika Rate Limits
+  name: CoinPaprika Rate Limits
   slug: coinpaprika-rate-limits
 rules:
 - authorship: generated
@@ -215,9 +220,20 @@ rules:
   slug: coinpaprika-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 25.3
+  composite: 26.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.59
+      facet: regulatory
+      mean: 20.6
+      score: 16.7
+      weight: 0.15
+    base: 26.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.13
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 40.3
     catalog_earned_first_party: 0.0
     catalog_gap: 74.8
@@ -225,13 +241,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 9.8
-    contract_quality: 38.0
+    contract_quality: 41.7
     developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 25.3
+    discoverability: 73.2
+    operational_transparency: 28.6
+  previous_composite: 26.1
   provenance:
     agentic_access: derived
     contracts:
@@ -245,8 +261,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -255,11 +271,11 @@ score:
 screenshot: https://apis.io/screenshots/coinpaprika/coinpaprika-2026-06-20T174741.png
 security:
 - kind: domain-security
-  name: Coinpaprika Domain Security
+  name: CoinPaprika Domain Security
   slug: coinpaprika-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Coinpaprika Vulnerability Disclosure
+  name: CoinPaprika Vulnerability Disclosure
   slug: coinpaprika-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: coinpaprika

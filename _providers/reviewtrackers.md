@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for the ReviewTrackers online reputation management platform. Provides access to review data from 100+ review sites, enables automated review responses, supports review solicitation campaigns
@@ -181,12 +185,22 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/reviewtrackers-llms.txt
+- group: other
+  href: https://artifacts.apis.io/reviewtrackers/privacy/reviewtrackers-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reviewtrackers-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reviewtrackers/compliance/reviewtrackers-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/reviewtrackers-compliance.yml
 created: '2026-06-13'
 description: ReviewTrackers is an online reputation management platform that enables businesses to monitor reviews across 100+ review sites, respond to customer feedback, generate new reviews, and track sentiment analytics. The REST API allows organizations to download review data, sync with CRM and POS systems, automate review responses, and build custom applications on top of ReviewTrackers data.
 finops:
 - has_sources: true
   method: derived
-  name: Reviewtrackers Finops
+  name: ReviewTrackers Finops
   primary_unit: ''
   service_category: ''
   slug: reviewtrackers-finops
@@ -208,21 +222,32 @@ overview: 'ReviewTrackers is listed with 1 API on the [APIs.io](https://apis.io/
   The ReviewTrackers catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 JSON-LD context.
 
 
-  ReviewTrackers'' developer surface includes documentation, engineering blog, pricing, support, authentication, changelog, and 23 more developer resources.'
+  ReviewTrackers'' developer surface includes documentation, engineering blog, pricing, support, authentication, changelog, and 25 more developer resources.'
 plans:
-- name: Reviewtrackers Plans Pricing
+- name: ReviewTrackers Plans Pricing
   plan_count: 3
   slug: reviewtrackers-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 2
-  name: Reviewtrackers Rate Limits
+  name: ReviewTrackers Rate Limits
   slug: reviewtrackers-rate-limits
 score:
-  band: strong
-  composite: 55.9
+  band: developing
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 50.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.42
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 65.0
     catalog_earned_first_party: 20.0
     catalog_gap: 50.0
@@ -230,13 +255,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 49.4
     developer_ergonomics: 33.3
     discoverability: 66.1
-    operational_transparency: 73.7
-  previous_composite: 55.9
+    operational_transparency: 69.0
+  previous_composite: 53.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -246,8 +271,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -256,15 +281,15 @@ score:
 screenshot: https://apis.io/screenshots/reviewtrackers/reviewtrackers-2026-06-20T193050.png
 security:
 - kind: authentication
-  name: Reviewtrackers Authentication
+  name: ReviewTrackers Authentication
   slug: reviewtrackers-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Reviewtrackers Domain Security
+  name: ReviewTrackers Domain Security
   slug: reviewtrackers-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Reviewtrackers Vulnerability Disclosure
+  name: ReviewTrackers Vulnerability Disclosure
   slug: reviewtrackers-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: reviewtrackers

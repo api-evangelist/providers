@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Customer-facing platform delivering Second Spectrum tracking data, visualizations, and clips to club analysts and coaching staff. Access is gated by Auth0-backed login under the Genius Sports Performa
@@ -100,7 +104,18 @@ overview: 'Second Spectrum (Genius Sports) is listed with 2 APIs on the [APIs.io
 random_paper: 4
 score:
   band: minimal
-  composite: 10.4
+  composite: 9.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    base: 11.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.63
   coverage:
     artifact_dirs: 3
     catalog_earned: 37.0
@@ -114,17 +129,18 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
-    discoverability: 67.0
+    discoverability: 67.9
     operational_transparency: 0.0
-  previous_composite: 10.4
+  previous_composite: 9.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -133,7 +149,7 @@ score:
 screenshot: https://apis.io/screenshots/second-spectrum/second-spectrum-2026-06-20T193622.png
 security:
 - kind: domain-security
-  name: Second Spectrum Domain Security
+  name: Second Spectrum (Genius Sports) Domain Security
   slug: second-spectrum-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: second-spectrum

@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.3
-  scored_at: '2026-11-06'
+  score: 1.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 11
 common:
@@ -211,7 +215,7 @@ overview: 'Customer Database is profiled on the [APIs.io](https://apis.io/) netw
 
 
   Customer Database''s developer surface includes code examples and 23 more developer resources.'
-random_paper: 20
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 15
@@ -225,8 +229,19 @@ rules:
     warn: 6
   slug: customer-database-jsonschema-spectral-rules
 score:
-  band: minimal
-  composite: 10.7
+  band: emerging
+  composite: 11.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 13.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.68
   coverage:
     artifact_dirs: 10
     catalog_earned: 41.8
@@ -238,7 +253,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 11.4
-    contract_quality: 21.2
+    contract_quality: 25.2
     developer_ergonomics: 0.0
     discoverability: 55.4
     operational_transparency: 0.0
@@ -248,15 +263,16 @@ score:
     reasons:
     - owner: catalog
       reason: no_resolvable_host
-  previous_composite: 10.7
+  previous_composite: 11.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

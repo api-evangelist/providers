@@ -22,33 +22,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.6
-  scored_at: '2026-11-06'
+  score: 59.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 127
+- acting_count: 153
   human_in_the_loop: 1
   name: Nylas Agentic Access
-  operation_count: 210
+  operation_count: 253
   slug: nylas-agentic-access
-  summary_line: 210 operations · 127 acting · 1 human-in-the-loop
+  summary_line: 253 operations · 153 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.us.nylas.com
@@ -956,16 +960,67 @@ apis:
   baseurl_source: declared
   description: Create and manage IAM credentials of type `api_key` attached to principals. Credentials inherit the principal's policy, and creation returns the secret only once. Requests require an organization-boun
   name: Nylas IAM credentials API
+  phrasing_intents:
+  - id: list-iam-credentials
+    intent: List API keys for a principal
+    question: Which API keys are issued to a principal?
+  - id: create-iam-credential
+    intent: Create an API key for a principal
+    question: How do I issue a new API key to a principal?
+  - id: get-iam-credential
+    intent: Get one API key for a principal
+    question: What are the details of a single principal credential?
+  - id: update-iam-credential
+    intent: Rename or disable a principal credential
+    question: Can I rename an existing API key?
+  - id: delete-iam-credential
+    intent: Delete an API key for a principal
+    question: How do I revoke a principal's API key?
+  phrasing_ops: 5
   slug: nylas-iam-credentials-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
   description: Manage reusable IAM identities, their resource bindings, roles, and direct permissions. Requests require an organization-bound IAM API key with the corresponding `iam.principals.*` permission. Start w
   name: Nylas IAM principals API
+  phrasing_intents:
+  - id: list-iam-principals
+    intent: List IAM principals
+    question: Which IAM principals exist in my organization?
+  - id: create-iam-principal
+    intent: Create an IAM principal
+    question: How do I create a new IAM principal for a workload?
+  - id: get-iam-principal
+    intent: Get an IAM principal
+    question: What roles and permissions does a given IAM principal have?
+  - id: update-iam-principal
+    intent: Update an IAM principal
+    question: Can I deactivate an IAM principal without deleting it?
+  - id: delete-iam-principal
+    intent: Delete an IAM principal
+    question: How do I permanently delete an IAM principal and its credentials?
+  phrasing_ops: 5
   slug: nylas-iam-principals-api
 - baseURL: https://api.us.nylas.com
   baseurl_source: declared
   description: 'Notetaker Configurations let you manage reusable settings for Notetaker bots. Configurations form a hierarchy — application, workspace, calendar, recurring event, and per-notetaker — where each level '
   name: Nylas Notetaker Configurations API
+  phrasing_intents:
+  - id: get-all-notetaker-configs
+    intent: List Notetaker configurations
+    question: Which Notetaker configurations are available for my application?
+  - id: create-notetaker-config
+    intent: Create a Notetaker configuration
+    question: How do I create a Notetaker configuration for a workspace?
+  - id: get-notetaker-config
+    intent: Get a Notetaker configuration
+    question: What settings does a Notetaker configuration resolve to?
+  - id: update-notetaker-config
+    intent: Update a Notetaker configuration
+    question: How do I change the deduplication policy of a Notetaker configuration?
+  - id: delete-notetaker-config
+    intent: Delete a Notetaker configuration
+    question: What happens to child Notetaker configurations when I delete a parent one?
+  phrasing_ops: 5
   slug: nylas-notetaker-configurations-api
 artifact_total: 163
 asyncapis:
@@ -1187,11 +1242,15 @@ common:
 - group: commercial
   title: ''
   type: PrivacyPolicy
-  url: https://www.nylas.com/legal/privacy-policy/
+  url: https://www.nylas.com/privacy-policy/
 - group: operate
   title: ''
   type: StatusPage
   url: https://status-v3.nylas.com/
+- group: commercial
+  title: ''
+  type: GlobalPrivacyControl
+  url: https://www.nylas.com/privacy-policy/
 - group: agent
   title: ''
   type: LlmsText
@@ -1373,6 +1432,41 @@ common:
   title: ''
   type: WellKnown
   url: well-known/nylas-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/nylas/terms/nylas-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nylas-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nylas/privacy/nylas-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nylas-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/nylas/deprecation/nylas-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/nylas-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nylas/compliance/nylas-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nylas-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/nylas/eligibility/nylas-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nylas-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nylas/ai-preferences/nylas-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nylas-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nylas/data-license/nylas-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nylas-data-license.yml
 created: '2025-02-06'
 description: Nylas provides a unified SaaS platform that enables applications to integrate email, calendar, contacts, scheduling, and meeting notetaking across major providers such as Google, Microsoft, iCloud, Yahoo, and generic IMAP services. The API suite includes REST endpoints for messaging, calendar events, contact management, authentication flows, and administrative controls, supporting both standard OAuth and Nylas‑Connect mechanisms. It also offers SDKs for multiple languages, a CLI, and a hosted MCP server for autonomous agent accounts, facilitating AI‑driven interactions without direct OAuth handling. Official SDKs cover Node.js, Python, Ruby and Kotlin/Java, alongside a CLI, a hosted MCP server, and Agent Accounts that provision a Nylas-hosted mailbox and calendar for autonomous agents without requiring an OAuth flow.
 finops:
@@ -1678,18 +1772,18 @@ modified: '2026-04-28'
 name: Nylas
 nav: Providers
 network: true
-overview: 'Nylas publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contacts API, Drafts API, Events API, and 40 more. Tagged areas include Calendar, Communications, Contacts, Email, and Messaging.
+overview: 'Nylas publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Contacts API, Drafts API, Events API, and 40 more. Tagged areas include Calendar, Communications, Contacts, Email, and Messaging.
 
 
   The Nylas catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Nylas'' developer surface includes CLI, changelog, authentication, documentation, engineering blog, API reference, getting-started guide, and 75 more developer resources.'
+  Nylas'' developer surface includes CLI, changelog, authentication, documentation, engineering blog, API reference, getting-started guide, and 83 more developer resources.'
 plans:
 - name: Nylas Plans Pricing
   plan_count: 5
   slug: nylas-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 10
   name: Nylas Rate Limits
@@ -1709,28 +1803,45 @@ rules:
   slug: nylas-rules
 score:
   band: exemplar
-  composite: 92.6
+  composite: 94.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.86
+      facet: regulatory
+      mean: 15.1
+      score: 60.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 86.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 94.8
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 48
     catalog_earned: 90.6
     catalog_earned_first_party: 0.0
     catalog_gap: 24.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 96.8
+    access_clarity: 97.4
     contract_governance: 45.5
-    contract_quality: 85.9
+    contract_quality: 89.4
     developer_ergonomics: 94.6
-    discoverability: 86.7
-    operational_transparency: 83.7
+    discoverability: 88.3
+    operational_transparency: 87.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 91.2
+  previous_composite: 94.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1750,9 +1861,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 56.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 60.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1791,6 +1902,6 @@ tags:
 - Email
 - Messaging
 - Scheduling
-- A2A
+- Notetaker
 website: https://www.nylas.com/
 ---

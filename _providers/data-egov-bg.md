@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Custom Laravel REST API for data.egov.bg with action-named endpoints under /api, almost all POST with JSON bodies. Public read methods include listDatasets, getDatasetDetails, listResources, getResour
@@ -74,10 +78,21 @@ overview: 'data.egov.bg (Open Data Portal of Bulgaria) is listed with 1 API on t
 
 
   data.egov.bg (Open Data Portal of Bulgaria)''s developer surface includes documentation and 3 more developer resources.'
-random_paper: 6
+random_paper: 16
 score:
   band: minimal
-  composite: 7.4
+  composite: 6.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 8.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.52
   coverage:
     artifact_dirs: 3
     catalog_earned: 37.0
@@ -101,15 +116,16 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 7.4
+  previous_composite: 6.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -118,7 +134,7 @@ score:
 screenshot: https://apis.io/screenshots/data-egov-bg/data-egov-bg-2026-10-11T184701.png
 security:
 - kind: domain-security
-  name: Data Egov Bg Domain Security
+  name: data.egov.bg (Open Data Portal of Bulgaria) Domain Security
   slug: data-egov-bg-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: data-egov-bg

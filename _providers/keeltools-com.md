@@ -1,0 +1,193 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.4
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/keeltools-com/plans/keeltools-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/keeltools-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/keeltools-com/mcp/keeltools-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/keeltools-com-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/keeltools-com/hosts/keeltools-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/keeltools-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/keeltools-com/vendors/keeltools-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/keeltools-com-vendors.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://keeltools.com/blog/
+- group: auth
+  href: https://artifacts.apis.io/keeltools-com/security/keeltools-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/keeltools-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://keeltools.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://keeltools.com/mcp
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://keeltools.com/pricing/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://keeltools.com/terms/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://keeltools.com/privacy/
+coverage:
+  checked: '2026-11-13'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract is published; only a read‑only MCP endpoint is documented.
+  evidence:
+  - status: 200
+    url: https://keeltools.com/mcp
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-13'
+description: KeelTools operates a directory of AI tools, Agent Skills, and prompts, providing plain-language summaries, pricing models, features, use cases, pros and cons, and FAQs for each entry. It offers a read‑only Model Context Protocol (MCP) endpoint at https://keeltools.com/mcp for programmatic search and retrieval without authentication. The service is run by the kittos team and includes free standard listings, optional paid featured or sponsor placements, and detailed terms of use and privacy policies.
+image: https://keeltools.com/og/og-default.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at keeltools.com.
+  name: KeelTools MCP Server
+  slug: keeltools-com-mcp-yml
+modified: '2026-11-13'
+name: KeelTools
+nav: Providers
+network: true
+overview: 'KeelTools is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include AI Tools, Directory, Coding, Productivity, and Creative.
+
+
+  KeelTools'' developer surface includes engineering blog, API reference, pricing, and 8 more developer resources.'
+plans:
+- name: KeelTools Plans Pricing
+  plan_count: 3
+  slug: keeltools-com-plans-pricing
+random_paper: 16
+score:
+  band: emerging
+  composite: 16.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 17.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.2
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 51.1
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.5
+    discoverability: 51.7
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 16.2
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: KeelTools Domain Security
+  slug: keeltools-com-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: keeltools-com
+tags:
+- AI Tools
+- Directory
+- Coding
+- Productivity
+- Creative
+- Business
+- Research
+- Entertainment
+website: https://keeltools.com/
+---

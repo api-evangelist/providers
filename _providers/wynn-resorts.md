@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 34
 common:
@@ -97,6 +101,21 @@ common:
   title: ''
   type: X
   url: https://twitter.com/wynnsocial
+- group: commercial
+  href: https://artifacts.apis.io/wynn-resorts/terms/wynn-resorts-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wynn-resorts-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wynn-resorts/eligibility/wynn-resorts-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wynn-resorts-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wynn-resorts/data-license/wynn-resorts-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wynn-resorts-data-license.yml
 description: Wynn Resorts is a developer, owner, and operator of integrated luxury resorts and casinos, with properties in Las Vegas, Boston Harbor, and Macau. The company does not currently publish a public developer portal or API documentation.
 features:
 - description: Operates five integrated luxury resort destinations spanning Las Vegas, Boston Harbor, Macau, Cotai, and Mayfair, with another property under development on Al Marjan Island.
@@ -143,7 +162,7 @@ network: true
 overview: 'Wynn Resorts is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 500.
 
 
-  Wynn Resorts'' developer surface includes training material, engineering blog, and 12 more developer resources.'
+  Wynn Resorts'' developer surface includes training material, engineering blog, and 15 more developer resources.'
 press:
 - date: ''
   title: Wynn Resorts, Limited Reports First Quarter 2026 Results
@@ -160,12 +179,23 @@ press:
 - date: ''
   title: Former Wynn Resorts Ltd. CEO Steve Wynn has been ...
   url: https://www.facebook.com/reviewjournal/posts/former-wynn-resorts-ltd-ceo-steve-wynn-has-been-approached-to-finance-a-mobile-t/1080950244073986/
-random_paper: 19
+random_paper: 17
 score:
   band: minimal
-  composite: 9.7
+  composite: 9.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 9.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.41
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 19.0
     catalog_earned_first_party: 0.0
     catalog_gap: 96.0
@@ -173,21 +203,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 33.9
     operational_transparency: 0.0
-  previous_composite: 9.7
+  previous_composite: 9.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

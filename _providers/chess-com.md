@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Chess Com Agentic Access
+  name: Chess.com Agentic Access
   operation_count: 29
   slug: chess-com-agentic-access
   summary_line: 29 operations
@@ -64,6 +68,7 @@ apis:
   slug: chess-com-games-api
 - baseURL: https://api.chess.com/pub/
   baseurl_source: declared
+  conformant_ops: 0
   description: Live leaderboards across time controls and variants
   name: Chess.com Leaderboards API
   slug: chess-com-leaderboards-api
@@ -79,11 +84,13 @@ apis:
   slug: chess-com-players-api
 - baseURL: https://api.chess.com/pub/
   baseurl_source: declared
+  conformant_ops: 2
   description: Daily and random puzzles
   name: Chess.com Puzzles API
   slug: chess-com-puzzles-api
 - baseURL: https://api.chess.com/pub/
   baseurl_source: declared
+  conformant_ops: 1
   description: Chess.com streamers
   name: Chess.com Streamers API
   slug: chess-com-streamers-api
@@ -133,6 +140,11 @@ collections:
   name: Chess.com Published Data Clubs Tournaments API
   slug: open-chess-com-tournaments-api
 common:
+- group: other
+  href: https://artifacts.apis.io/chess-com/capabilities/chess-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/chess-com-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -268,22 +280,47 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/chess-com-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/chess-com/terms/chess-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chess-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chess-com/privacy/chess-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chess-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chess-com/eligibility/chess-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chess-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chess-com/ai-preferences/chess-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chess-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chess-com/data-license/chess-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chess-com-data-license.yml
 created: '2026-05-25'
 description: Chess.com is an online chess platform. Its public data API exposes player profiles and game archives, clubs, team matches, tournaments, leaderboards, titled players and country data.
 examples:
 - key_count: 2
-  name: Chess Com Get Daily Puzzle Example
+  name: Chess.com Get Daily Puzzle Example
   slug: chess-com-get-daily-puzzle-example
 - key_count: 2
-  name: Chess Com Get Monthly Archive Example
+  name: Chess.com Get Monthly Archive Example
   slug: chess-com-get-monthly-archive-example
 - key_count: 2
-  name: Chess Com Get Player Profile Example
+  name: Chess.com Get Player Profile Example
   slug: chess-com-get-player-profile-example
 finops:
 - has_sources: true
   method: generated
-  name: Chess Com Finops
+  name: Chess.com Finops
   primary_unit: ''
   service_category: ''
   slug: chess-com-finops
@@ -300,7 +337,7 @@ json_schemas:
   property_count: 17
   slug: chess-com-player
 json_structures:
-- name: Chess Com Player Structure
+- name: Chess.com Player Structure
   property_count: 0
   slug: chess-com-player-structure
 jsonld:
@@ -313,21 +350,21 @@ modified: '2026-09-15'
 name: Chess.com
 nav: Providers
 network: true
-overview: 'Chess.com publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clubs API, Countries API, Games API, and 7 more. Tagged areas include Chess, Gaming, Online Games, Sports, and Community.
+overview: 'Chess.com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Clubs API, Countries API, Games API, and 7 more. Tagged areas include Chess, Gaming, Online Games, Sports, and Community.
 
 
   The Chess.com catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Chess.com''s developer surface includes developer portal, documentation, pricing, engineering blog, YouTube channel, support, and 26 more developer resources.'
+  Chess.com''s developer surface includes developer portal, documentation, pricing, engineering blog, YouTube channel, support, and 32 more developer resources.'
 plans:
-- name: Chess Com Plans Pricing
+- name: Chess.com Plans Pricing
   plan_count: 5
   slug: chess-com-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Chess Com Rate Limits
+  name: Chess.com Rate Limits
   slug: chess-com-rate-limits
 rules:
 - authorship: generated
@@ -355,9 +392,20 @@ rules:
   slug: chess-com-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 43.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.0
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
@@ -365,13 +413,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 46.8
     contract_governance: 27.3
-    contract_quality: 50.7
+    contract_quality: 57.2
     developer_ergonomics: 42.9
     discoverability: 57.1
-    operational_transparency: 15.8
-  previous_composite: 41.1
+    operational_transparency: 14.3
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
     contracts:
@@ -385,8 +433,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -395,11 +443,11 @@ score:
 screenshot: https://apis.io/screenshots/chess-com/chess-com-2026-06-20T174300.png
 security:
 - kind: domain-security
-  name: Chess Com Domain Security
+  name: Chess.com Domain Security
   slug: chess-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Chess Com Vulnerability Disclosure
+  name: Chess.com Vulnerability Disclosure
   slug: chess-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: chess-com

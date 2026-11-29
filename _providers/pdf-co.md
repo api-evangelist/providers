@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 0
-  name: Pdf Co Agentic Access
+  name: PDF.co Agentic Access
   operation_count: 68
   slug: pdf-co-agentic-access
   summary_line: 68 operations · 59 acting
@@ -295,19 +299,24 @@ common:
   title: ''
   type: FinOps
   url: finops/pdf-co-finops.yml
+- group: other
+  href: https://artifacts.apis.io/pdf-co/compliance/pdf-co-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pdf-co-compliance.yml
 created: '2026-05-25'
 description: PDF.co is a document-automation API for PDFs. It covers conversion to and from PDF, extraction and parsing of text, tables, invoices and forms, OCR, barcodes, editing, merging and splitting, searching and file management.
 examples:
 - key_count: 2
-  name: Pdf Co Ai Invoice Parser Example
+  name: PDF.co Ai Invoice Parser Example
   slug: pdf-co-ai-invoice-parser-example
 - key_count: 2
-  name: Pdf Co Pdf To Json Example
+  name: PDF.co Pdf To Json Example
   slug: pdf-co-pdf-to-json-example
 finops:
 - has_sources: true
   method: derived
-  name: Pdf Co Finops
+  name: PDF.co Finops
   primary_unit: credits
   service_category: ''
   slug: pdf-co-finops
@@ -333,24 +342,24 @@ modified: '2026-09-15'
 name: PDF.co
 nav: Providers
 network: true
-overview: 'PDF.co publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Barcodes API, Document, File & System API, Editing API, and 7 more. Tagged areas include PDF, Document Automation, Artificial Intelligence, OCR, and Invoice Parsing.
+overview: 'PDF.co publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Barcodes API, Document, File & System API, Editing API, and 7 more. Tagged areas include PDF, Document Automation, Artificial Intelligence, OCR, and Invoice Parsing.
 
 
   The PDF.co catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PDF.co''s developer surface includes pricing, authentication, developer portal, documentation, signup flow, support, GitHub presence, and 24 more developer resources.'
+  PDF.co''s developer surface includes pricing, authentication, developer portal, documentation, signup flow, support, GitHub presence, and 25 more developer resources.'
 plans:
-- name: Pdf Co Plans Pricing
+- name: PDF.co Plans Pricing
   plan_count: 6
   slug: pdf-co-plans-pricing
-- name: Pdf Co Price Estimates
+- name: PDF.co Price Estimates
   plan_count: 0
   slug: pdf-co-price-estimates
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Pdf Co Rate Limits
+  name: PDF.co Rate Limits
   slug: pdf-co-rate-limits
 rules:
 - authorship: generated
@@ -366,23 +375,40 @@ rules:
   slug: pdf-co-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.25
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 57.7
     catalog_earned_first_party: 12.0
     catalog_gap: 57.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 78.7
     contract_governance: 9.8
-    contract_quality: 64.2
+    contract_quality: 66.7
     developer_ergonomics: 39.3
-    discoverability: 51.8
-    operational_transparency: 23.7
-  previous_composite: 51.5
+    discoverability: 58.9
+    operational_transparency: 21.4
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     contracts:
@@ -396,8 +422,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -405,15 +431,15 @@ score:
 screenshot: https://apis.io/screenshots/pdf-co/pdf-co-2026-06-20T191516.png
 security:
 - kind: authentication
-  name: Pdf Co Authentication
+  name: PDF.co Authentication
   slug: pdf-co-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Pdf Co Domain Security
+  name: PDF.co Domain Security
   slug: pdf-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Pdf Co Trust Center
+  name: PDF.co Trust Center
   slug: pdf-co-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: pdf-co

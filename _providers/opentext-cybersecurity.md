@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 37.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 0
-  name: Opentext Cybersecurity Agentic Access
+  name: OpenText Cybersecurity Agentic Access
   operation_count: 159
   slug: opentext-cybersecurity-agentic-access
   summary_line: 159 operations · 71 acting
@@ -450,13 +454,33 @@ common:
   title: ''
   type: CapabilityMap
   url: capabilities/opentext-cybersecurity-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/opentext-cybersecurity/terms/opentext-cybersecurity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/opentext-cybersecurity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/opentext-cybersecurity/privacy/opentext-cybersecurity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opentext-cybersecurity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/opentext-cybersecurity/eligibility/opentext-cybersecurity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/opentext-cybersecurity-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/opentext-cybersecurity/ai-preferences/opentext-cybersecurity-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/opentext-cybersecurity-ai-preferences.yml
 created: '2026-09-13'
 description: OpenText Cybersecurity is the security business of OpenText, assembled from the Micro Focus security portfolio (Fortify application security, ArcSight threat detection and response, NetIQ identity and access management, Voltage data privacy) and the SMB/MSP brands OpenText acquired through Webroot, Carbonite and Zix — endpoint protection, DNS protection, EDR/MDR, email threat protection and encryption, security awareness training, backup and disaster recovery. Two product lines expose a public developer surface. OpenText Core Application Security (Fortify on Demand) publishes a live Swagger 2.0 contract with 159 operations across applications, releases, static/dynamic/mobile scans, vulnerabilities, reports and tenant administration, served per region from api.ams / api.emea / api.apac.fortify.com. The Webroot Unity API is the multi-tenant REST platform managed service providers use to run Secure Cloud sites, endpoints, policies, licensing and near-real-time event notifications.
   Fortify also ships a first-party CLI (fcli), a first-party MCP server inside that CLI, and a published set of Agent Skills for Claude Code, GitHub Copilot, Codex and Gemini CLI.
 finops:
 - has_sources: true
   method: derived
-  name: Opentext Cybersecurity Finops
+  name: OpenText Cybersecurity Finops
   primary_unit: ''
   service_category: ''
   slug: opentext-cybersecurity-finops
@@ -759,21 +783,21 @@ modified: '2026-09-13'
 name: OpenText Cybersecurity
 nav: Providers
 network: true
-overview: 'OpenText Cybersecurity publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Attributes API, Audit Template API, and 26 more. Tagged areas include Cybersecurity, Application Security, Vulnerability Management, SAST, and DAST.
+overview: 'OpenText Cybersecurity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Applications API, Attributes API, Audit Template API, and 26 more. Tagged areas include Cybersecurity, Application Security, Vulnerability Management, SAST, and DAST.
 
 
   The OpenText Cybersecurity catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  OpenText Cybersecurity''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 46 more developer resources.'
+  OpenText Cybersecurity''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 50 more developer resources.'
 plans:
-- name: Opentext Cybersecurity Plans Pricing
+- name: OpenText Cybersecurity Plans Pricing
   plan_count: 0
   slug: opentext-cybersecurity-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Opentext Cybersecurity Rate Limits
+  name: OpenText Cybersecurity Rate Limits
   slug: opentext-cybersecurity-rate-limits
 rules:
 - authorship: generated
@@ -789,29 +813,46 @@ rules:
     warn: 3
   slug: opentext-cybersecurity-rules
 scopes:
-- name: Opentext Cybersecurity Scopes
+- name: OpenText Cybersecurity Scopes
   scope_count: 0
   slug: opentext-cybersecurity-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 60.3
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.35
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 44
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 35.6
     contract_quality: 66.6
     developer_ergonomics: 59.5
-    discoverability: 72.5
-    operational_transparency: 52.6
-  previous_composite: 60.4
+    discoverability: 73.3
+    operational_transparency: 52.4
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -831,9 +872,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -841,11 +882,11 @@ score:
 screenshot: https://apis.io/screenshots/opentext-cybersecurity/opentext-cybersecurity-2026-10-11T112103.png
 security:
 - kind: authentication
-  name: Opentext Cybersecurity Authentication
+  name: OpenText Cybersecurity Authentication
   slug: opentext-cybersecurity-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Opentext Cybersecurity Domain Security
+  name: OpenText Cybersecurity Domain Security
   slug: opentext-cybersecurity-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 11

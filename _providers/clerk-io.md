@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Clerk.js is the browser-side JavaScript library for embedding Clerk.io recommendation slots, search, and email opens on a storefront, with Liquid templating support and event tracking.
@@ -335,12 +339,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/clerk-io/terms/clerk-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clerk-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clerk-io/privacy/clerk-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clerk-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clerk-io/compliance/clerk-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clerk-io-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/clerk-io/eligibility/clerk-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clerk-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/clerk-io/data-license/clerk-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clerk-io-data-license.yml
 created: '2025-02-08'
 description: Clerk.io is an e-commerce personalization platform that uses artificial intelligence and machine learning to deliver tailored product recommendations, on-site search results, audience-segmented email campaigns, and merchandising controls for online retailers. The platform exposes a REST API for product, category, order, and customer data ingestion, plus client-side JavaScript and Liquid templating for recommendation slots and search experiences.
 finops:
 - has_sources: true
   method: derived
-  name: Clerk Io Finops
+  name: Clerk.io Finops
   primary_unit: hour
   service_category: ''
   slug: clerk-io-finops
@@ -360,21 +389,21 @@ modified: '2026-08-13'
 name: Clerk.io
 nav: Providers
 network: true
-overview: 'Clerk.io publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accessories API, Audiences API, Campaigns API, and 17 more. Tagged areas include Artificial Intelligence, Commerce, E-Commerce, Email Marketing, and Personalization.
+overview: 'Clerk.io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accessories API, Audiences API, Campaigns API, and 17 more. Tagged areas include Artificial Intelligence, Commerce, E-Commerce, Email Marketing, and Personalization.
 
 
   The Clerk.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Clerk.io''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 35 more developer resources.'
+  Clerk.io''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 40 more developer resources.'
 plans:
-- name: Clerk Io Plans Pricing
+- name: Clerk.io Plans Pricing
   plan_count: 6
   slug: clerk-io-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Clerk Io Rate Limits
+  name: Clerk.io Rate Limits
   slug: clerk-io-rate-limits
 rules:
 - authorship: unmarked
@@ -391,9 +420,26 @@ rules:
   slug: clerk-io-rules
 score:
   band: strong
-  composite: 54.8
+  composite: 56.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.11
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 60.8
     catalog_earned_first_party: 12.0
     catalog_gap: 54.3
@@ -401,13 +447,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 15.9
-    contract_quality: 54.2
+    contract_quality: 61.0
     developer_ergonomics: 47.0
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 54.8
+    operational_transparency: 16.7
+  previous_composite: 56.1
   provenance:
     conformance: derived
     contracts:
@@ -426,9 +472,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -436,15 +482,15 @@ score:
 screenshot: https://apis.io/screenshots/clerk-io/clerk-io-2026-06-20T174507.png
 security:
 - kind: authentication
-  name: Clerk Io Authentication
+  name: Clerk.io Authentication
   slug: clerk-io-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Clerk Io Domain Security
+  name: Clerk.io Domain Security
   slug: clerk-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Clerk Io Trust Center
+  name: Clerk.io Trust Center
   slug: clerk-io-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 6

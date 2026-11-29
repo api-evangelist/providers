@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.0
-  scored_at: '2026-11-06'
+  score: 4.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Sumsub's REST API provides programmatic access to a full-stack verification platform spanning identity verification (KYC), business verification (KYB), AML screening, transaction monitoring, Travel Ru
@@ -174,6 +178,26 @@ common:
   title: ''
   type: FinOps
   url: finops/sumsub-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/sumsub/terms/sumsub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sumsub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sumsub/eligibility/sumsub-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sumsub-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sumsub/ai-preferences/sumsub-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sumsub-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sumsub/data-license/sumsub-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sumsub-data-license.yml
 created: '2026-05-25'
 description: Sumsub is a London-headquartered global verification platform offering an integrated full-cycle solution for KYC, KYB, AML screening, transaction monitoring, Travel Rule compliance, and fraud prevention. Founded in 2015 and serving 4,000+ companies worldwide, Sumsub processes millions of verifications daily across 220+ countries and 14,000+ document types, with AI-driven risk analysis, biometric liveness, deepfake detection, and case management delivered through a REST API, web and mobile SDKs (iOS, Android, React Native), no-code Unilink flows, and a Cockpit dashboard.
 features:
@@ -229,7 +253,7 @@ network: true
 overview: 'Sumsub is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AML, Compliance, Fraud Prevention, Identity Verification, and KYB.
 
 
-  Sumsub''s developer surface includes documentation, API reference, getting-started guide, developer console, signup flow, changelog, engineering blog, and 24 more developer resources.'
+  Sumsub''s developer surface includes documentation, API reference, getting-started guide, developer console, signup flow, changelog, engineering blog, and 28 more developer resources.'
 plans:
 - name: Sumsub Plans Pricing
   plan_count: 3
@@ -237,16 +261,27 @@ plans:
 - name: Sumsub Price Estimates
   plan_count: 0
   slug: sumsub-price-estimates
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 4
   name: Sumsub Rate Limits
   slug: sumsub-rate-limits
 score:
   band: developing
-  composite: 48.5
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 45.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.28
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 15
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
@@ -254,12 +289,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 76.2
-    discoverability: 66.1
-    operational_transparency: 63.2
+    discoverability: 73.2
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -268,15 +303,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 48.5
+  previous_composite: 47.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,21 +42,23 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 18
+- acting_count: 17
   human_in_the_loop: 0
   name: Printify Agentic Access
   operation_count: 33
   slug: printify-agentic-access
-  summary_line: 33 operations · 18 acting
+  summary_line: 33 operations · 17 acting
 api_count: 1
 apis:
 - baseURL: https://api.printify.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Blueprints, print providers, variants, and shipping in the Printify catalog.
   name: Printify Catalog API
   slug: printify-catalog-api
@@ -186,7 +191,7 @@ modified: '2026-06-25'
 name: Printify
 nav: Providers
 network: true
-overview: 'Printify publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Orders API, Products API, and 3 more. Tagged areas include Print on Demand, E-Commerce, Marketplace, Fulfillment, and Merchandise.
+overview: 'Printify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Catalog API, Orders API, Products API, and 3 more. Tagged areas include Print on Demand, E-Commerce, Marketplace, Fulfillment, and Merchandise.
 
 
   The Printify catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -200,7 +205,7 @@ plans:
 - name: Printify Price Estimates
   plan_count: 0
   slug: printify-price-estimates
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Printify Rate Limits
@@ -220,23 +225,40 @@ rules:
   slug: printify-rules
 score:
   band: thin
-  composite: 37.5
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 35.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.4
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 44.1
+    contract_quality: 48.0
     developer_ergonomics: 13.1
-    discoverability: 66.1
-    operational_transparency: 44.7
-  previous_composite: 38.6
+    discoverability: 73.2
+    operational_transparency: 42.9
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
     contracts:
@@ -250,8 +272,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

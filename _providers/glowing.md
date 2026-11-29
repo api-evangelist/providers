@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -63,6 +67,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://glowing.com/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/glowing/terms/glowing-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/glowing-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/glowing/privacy/glowing-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/glowing-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/glowing/eligibility/glowing-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/glowing-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/glowing/ai-preferences/glowing-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/glowing-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/glowing/data-license/glowing-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/glowing-data-license.yml
 created: '2026-07-17'
 description: 'Glow (glowing.com) is a women''s health and reproductive-health technology company whose consumer mobile apps track periods, ovulation, fertility, pregnancy, and early baby development for a community of more than 25 million members. Its app suite spans Glow (ovulation and fertility), Eve by Glow (period tracking), Glow Nurture (pregnancy), and Glow Baby (infant development), and it layers AI-powered health insights through GlowGPT along with a Glow Premium subscription and a companion Glow Shop for hardware such as basal thermometers, test strips, and a smart breast pump. Surfaced as a portfolio company of Slow Ventures and added to the API Evangelist network, Glow is a consumer app business with no public developer program: no API portal, developer documentation, SDKs, or OpenAPI surface could be located during enrichment.'
 image: https://glowing.com/wp-content/uploads/2023/05/cropped-glow-favicon-300x300.png
@@ -74,13 +103,24 @@ network: true
 overview: 'Glow is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Women''s Health, Reproductive Health, and Fertility.
 
 
-  Glow''s developer surface includes support, engineering blog, pricing, and 3 more developer resources.'
-random_paper: 15
+  Glow''s developer surface includes support, engineering blog, pricing, and 8 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 11.7
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 14.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.45
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -88,7 +128,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -100,15 +140,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 11.7
+  previous_composite: 13.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 6.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

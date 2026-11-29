@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
@@ -56,31 +60,97 @@ apis:
   baseurl_source: declared
   description: Operations for managing connections
   name: Microsoft Power Automate Connections API
+  phrasing_intents:
+  - id: listConnections
+    intent: List connections in an environment
+    question: Which connections are available in my Power Automate environment?
+  phrasing_ops: 1
   slug: microsoft-power-automate-connections-api
 - baseURL: https://api.flow.microsoft.com
   baseurl_source: declared
   description: Operations for managing connectors
   name: Microsoft Power Automate Connectors API
+  phrasing_intents:
+  - id: listConnectors
+    intent: List connectors in an environment
+    question: Which connectors are available in my Power Automate environment?
+  - id: getConnector
+    intent: Get a connector's details
+    question: What are the details of one specific connector in an environment?
+  phrasing_ops: 2
   slug: microsoft-power-automate-connectors-api
 - baseURL: https://api.flow.microsoft.com
   baseurl_source: declared
   description: Operations for managing Power Automate environments
   name: Microsoft Power Automate Environments API
+  phrasing_intents:
+  - id: listEnvironments
+    intent: List Power Automate environments
+    question: Which Power Automate environments can I access?
+  phrasing_ops: 1
   slug: microsoft-power-automate-environments-api
 - baseURL: https://api.flow.microsoft.com
   baseurl_source: declared
   description: Operations for managing flow sharing and ownership
   name: Microsoft Power Automate Flow Permissions API
+  phrasing_intents:
+  - id: listFlowOwners
+    intent: List owners of a flow
+    question: Who are the owners of a Power Automate flow?
+  - id: modifyFlowOwners
+    intent: Add or remove owners of a flow
+    question: How do I add a new owner to a flow?
+  phrasing_ops: 2
   slug: microsoft-power-automate-flow-permissions-api
 - baseURL: https://api.flow.microsoft.com
   baseurl_source: declared
   description: Operations for managing flow run history
   name: Microsoft Power Automate Flow Runs API
+  phrasing_intents:
+  - id: listFlowRuns
+    intent: List a flow's run history
+    question: What has my Power Automate flow run through so far?
+  - id: getFlowRun
+    intent: Get a flow run's details
+    question: How do I see the details of one flow run?
+  - id: cancelFlowRun
+    intent: Cancel a running flow run
+    question: How do I stop a flow run that is still running?
+  - id: resubmitFlowRun
+    intent: Resubmit a completed flow run
+    question: Can I rerun a flow run that already finished?
+  phrasing_ops: 4
   slug: microsoft-power-automate-flow-runs-api
 - baseURL: https://api.flow.microsoft.com
   baseurl_source: declared
   description: Operations for managing cloud flows
   name: Microsoft Power Automate Flows API
+  phrasing_intents:
+  - id: listFlows
+    intent: List flows in an environment
+    question: Which Power Automate flows have I created in a given environment?
+  - id: createFlow
+    intent: Create a flow in an environment
+    question: How do I create a new Power Automate flow in an environment?
+  - id: getFlow
+    intent: Get a flow's details
+    question: What are the details of one flow in an environment?
+  - id: updateFlow
+    intent: Update a flow's properties
+    question: Can I change the properties of an existing flow?
+  - id: deleteFlow
+    intent: Delete a flow
+    question: How do I delete a flow from an environment?
+  - id: turnOnFlow
+    intent: Start (activate) a flow
+    question: How do I activate a flow so it can run?
+  - id: turnOffFlow
+    intent: Stop (deactivate) a flow
+    question: How do I stop a flow from running?
+  - id: listCallbackUrl
+    intent: Get a flow's callback URL
+    question: What callback URL does a flow use?
+  phrasing_ops: 8
   slug: microsoft-power-automate-flows-api
 - description: Microsoft Power Automate is a cloud-based workflow automation platform that lets organizations build automated workflows, robotic process automation, business process flows, and AI-assisted automation
   name: Microsoft Power Automate
@@ -122,7 +192,7 @@ arazzos:
 - description: Find a failed run in a flow's history, inspect it, and resubmit its trigger.
   name: Microsoft Power Automate Triage and Resubmit a Failed Run
   slug: microsoft-power-automate-triage-failed-run-workflow
-artifact_total: 83
+artifact_total: 86
 collections:
 - collection_type: postman
   name: Microsoft Power Automate Management Connections API
@@ -481,6 +551,34 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/microsoft-power-automate-flow-callback-url-workflow.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-power-automate/terms/microsoft-power-automate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-power-automate-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-power-automate/deprecation/microsoft-power-automate-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-power-automate-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-power-automate/eligibility/microsoft-power-automate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-power-automate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-power-automate/ai-preferences/microsoft-power-automate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-power-automate-ai-preferences.yml
+coverage:
+  checked: '2026-11-12'
+  detail: No new surface this pass; the Power Automate management host api.flow.microsoft.com publishes no anonymous contract and its /mcp endpoint answers 401 to unauthenticated calls, so artifacts remain those from the 2026-11-05 pass.
+  evidence:
+  - status: 401
+    url: https://api.flow.microsoft.com/mcp
+  reason: auth-required
+  state: gated
 created: '2024'
 description: Microsoft Power Automate is a cloud-based service that helps you create automated workflows between your favorite apps and services to synchronize files, get notifications, collect data, and automate business processes. It supports automated, instant, and scheduled cloud flows, as well as desktop flows for robotic process automation.
 examples:
@@ -540,6 +638,15 @@ integrations:
 - description: Integrate with Salesforce for CRM automation workflows.
   name: Salesforce
 json_schemas:
+- name: ConnectionList
+  property_count: 1
+  slug: microsoft-power-automate-connection-list
+- name: FlowOwnerModifyRequest
+  property_count: 2
+  slug: microsoft-power-automate-flow-owner-modify-request
+- name: FlowPermissionList
+  property_count: 1
+  slug: microsoft-power-automate-flow-permission-list
 - name: Connector
   property_count: 2
   slug: power-automate-management-api-connector
@@ -585,7 +692,7 @@ overview: 'Microsoft Power Automate is listed with 10 APIs on the [APIs.io](http
   The Microsoft Power Automate catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Microsoft Power Automate''s developer surface includes documentation, getting-started guide, signup flow, authentication, changelog, CLI, developer portal, and 62 more developer resources.'
+  Microsoft Power Automate''s developer surface includes documentation, getting-started guide, signup flow, authentication, changelog, CLI, developer portal, and 66 more developer resources.'
 plans:
 - name: Microsoft Power Automate Plans Pricing
   plan_count: 6
@@ -593,7 +700,7 @@ plans:
 - name: Microsoft Power Automate Price Estimates
   plan_count: 0
   slug: microsoft-power-automate-price-estimates
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Microsoft Power Automate Rate Limits
@@ -641,23 +748,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 64.2
+  composite: 63.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.53
+      facet: regulatory
+      mean: 13.2
+      score: 43.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.13
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 46
     catalog_earned: 82.0
     catalog_earned_first_party: 12.0
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.2
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 31.0
+    contract_quality: 35.3
     developer_ergonomics: 72.6
     discoverability: 71.4
-    operational_transparency: 55.3
-  previous_composite: 57.0
+    operational_transparency: 54.8
+  previous_composite: 63.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -673,9 +797,9 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 43.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

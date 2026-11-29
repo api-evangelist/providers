@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The Web API plugin of the Forescout eyeExtend Connect Open Integration Module lets external systems query and act on the Forescout platform over HTTP. Clients authenticate at POST /api/login and pass '
@@ -130,6 +134,21 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/forescout-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/forescout/terms/forescout-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/forescout-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/forescout/privacy/forescout-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/forescout-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/forescout/data-license/forescout-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/forescout-data-license.yml
 created: '2026-07-17'
 description: Forescout Technologies is a cybersecurity company specializing in automated cybersecurity for device visibility, control, and compliance across IT, OT/ICS, IoT, and IoMT environments. The Forescout Platform (eyeSight, eyeControl, eyeInspect, eyeExtend, and Risk & Exposure Management) discovers, classifies, assesses, and secures every connected asset on the network without requiring agents. Forescout exposes REST APIs for external integration through the Open Integration Module (OIM) of eyeExtend Connect — the Web API and Data Exchange (DEX) plugins — plus the eyeSight Admin API and the eyeInspect Command Center REST API, giving programmatic access to host inventory, network policies, alerts, and vulnerability data. First-party integration example code (Python, Node, and Postman collections) is published in the Forescout GitHub org.
 image: https://www.forescout.com/wp-content/uploads/2021/09/forescout-logo.png
@@ -141,13 +160,24 @@ network: true
 overview: 'Forescout is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Web API (Open Integration Module), and 2 more. Tagged areas include Company, Cybersecurity, Network Security, Device Visibility, and Asset Inventory.
 
 
-  Forescout''s developer surface includes documentation, API reference, engineering blog, authentication, and 14 more developer resources.'
-random_paper: 2
+  Forescout''s developer surface includes documentation, API reference, engineering blog, authentication, and 17 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 23.6
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 23.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.35
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -155,13 +185,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 23.6
+    operational_transparency: 4.8
+  previous_composite: 24.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -170,9 +200,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

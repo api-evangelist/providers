@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.4
-  scored_at: '2026-11-06'
+  score: 9.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Agent2Agent (A2A 1.0) surface: an agent card at https://www.elderlycarematch.com/.well-known/agent-card.json (version 1.5.3, one JSONRPC interface, also mirrored at the legacy /.well-known/agent.json)'
@@ -155,6 +159,26 @@ common:
   title: ''
   type: Subprocessors
   url: https://www.elderlycarematch.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/elderlycarematch-com/terms/elderlycarematch-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elderlycarematch-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elderlycarematch-com/privacy/elderlycarematch-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elderlycarematch-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elderlycarematch-com/eligibility/elderlycarematch-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elderlycarematch-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/elderlycarematch-com/data-license/elderlycarematch-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elderlycarematch-com-data-license.yml
 created: '2026-09-19'
 description: 'Elderly Care Match is a Washington State senior-care directory and placement service that helps families find and compare licensed adult family homes (AFH), assisted living, memory care, nursing homes / skilled nursing and independent living, with listings that are free to browse, many cross-checked against the WA DSHS/ALTSA licence registry, and coverage strongest across the Seattle-Tacoma-Bellevue / Puget Sound metro. Its only machine interface is an Agent2Agent (A2A 1.0) agent: a card served at /.well-known/agent-card.json and a JSON-RPC 2.0 endpoint at https://www.elderlycarematch.com/a2a/v1 that answers anonymously with four read-only skills — search facilities by location, care type, Medicaid acceptance, vacancy and price; fetch a facility''s public profile; search the Learning Center guides; and hand a family off to a care advisor by returning a public form URL. It publishes no OpenAPI, SDK or MCP server; llms.txt is the documentation and robots.txt explicitly welcomes
   AI crawlers on /.well-known/ and /a2a/.'
@@ -167,32 +191,43 @@ network: true
 overview: 'Elderly Care Match is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Senior Care, Elder Care, Assisted Living, Memory Care, and Adult Family Homes.
 
 
-  Elderly Care Match''s developer surface includes engineering blog, support, authentication, and 20 more developer resources.'
+  Elderly Care Match''s developer surface includes engineering blog, support, authentication, and 24 more developer resources.'
 plans:
-- name: Elderlycarematch Com Plans Pricing
+- name: Elderly Care Match Plans Pricing
   plan_count: 0
   slug: elderlycarematch-com-plans-pricing
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Elderlycarematch Com Rate Limits
+  name: Elderly Care Match Rate Limits
   slug: elderlycarematch-com-rate-limits
 score:
   band: emerging
-  composite: 18.2
+  composite: 23.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.28
+      facet: regulatory
+      mean: 12.1
+      score: 27.3
+      weight: 0.15
+    base: 21.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.46
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 20.2
+    developer_ergonomics: 28.6
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -202,7 +237,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 22.4
+  previous_composite: 23.5
   provenance:
     conformance: first-party
   regulatory:
@@ -210,9 +245,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -221,11 +256,11 @@ score:
 screenshot: https://apis.io/screenshots/elderlycarematch-com/elderlycarematch-com-2026-10-11T104101.png
 security:
 - kind: authentication
-  name: Elderlycarematch Com Authentication
+  name: Elderly Care Match Authentication
   slug: elderlycarematch-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Elderlycarematch Com Domain Security
+  name: Elderly Care Match Domain Security
   slug: elderlycarematch-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: elderlycarematch-com

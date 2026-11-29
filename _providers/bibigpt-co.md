@@ -13,20 +13,23 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Audio/video AI assistant API
@@ -45,6 +49,7 @@ apis:
   slug: bibigpt-api
 - baseURL: https://api.bibigpt.co/api
   baseurl_source: declared
+  conformant_ops: 2
   description: 音视频 AI 学习助理的开放 API，加速音视频内容的信息提取，借助 AI 直接采取行动。
   name: BibiGPT OpenAPI 规范 API
   slug: bibigpt-openapi-api
@@ -187,6 +192,31 @@ common:
   title: ''
   type: Website
   url: https://bibigpt.co/
+- group: commercial
+  href: https://artifacts.apis.io/bibigpt-co/terms/bibigpt-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bibigpt-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bibigpt-co/privacy/bibigpt-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bibigpt-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bibigpt-co/eligibility/bibigpt-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bibigpt-co-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bibigpt-co/ai-preferences/bibigpt-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bibigpt-co-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bibigpt-co/data-license/bibigpt-co-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bibigpt-co-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -217,14 +247,14 @@ modified: '2026-11-02'
 name: BibiGPT
 nav: Providers
 network: true
-overview: 'BibiGPT publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including OpenAPI 规范 API, and 1 more. Tagged areas include Artificial Intelligence, VideoSummarization, Multilingual, Free, and Web App.
+overview: 'BibiGPT publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including OpenAPI 规范 API, and 1 more. Tagged areas include Artificial Intelligence, Video Summarization, Multilingual, Free, and Web App.
 
 
   The BibiGPT catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BibiGPT''s developer surface includes pricing, getting-started guide, changelog, engineering blog, documentation, API reference, and 24 more developer resources.'
-random_paper: 8
+  BibiGPT''s developer surface includes pricing, getting-started guide, changelog, engineering blog, documentation, API reference, and 29 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -239,22 +269,47 @@ rules:
     warn: 1
   slug: bibigpt-co-rules
 score:
-  band: thin
-  composite: 30.9
+  band: developing
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 41.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.73
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 34.7
-    developer_ergonomics: 20.2
-    discoverability: 66.1
-    operational_transparency: 15.8
+    contract_quality: 41.3
+    developer_ergonomics: 40.5
+    discoverability: 83.9
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.7
   provenance:
     conformance: derived
     mcp: derived
@@ -263,26 +318,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 security:
 - kind: domain-security
-  name: Bibigpt Co Domain Security
+  name: BibiGPT Domain Security
   slug: bibigpt-co-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Bibigpt Co Vulnerability Disclosure
+  name: BibiGPT Vulnerability Disclosure
   slug: bibigpt-co-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: bibigpt-co
 tags:
 - Artificial Intelligence
-- VideoSummarization
+- Video Summarization
 - Multilingual
 - Free
 - Web App

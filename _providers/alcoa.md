@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 19
 common:
@@ -115,6 +119,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/alcoa
+- group: commercial
+  href: https://artifacts.apis.io/alcoa/terms/alcoa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alcoa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alcoa/privacy/alcoa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alcoa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alcoa/compliance/alcoa-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/alcoa-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/alcoa/eligibility/alcoa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alcoa-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/alcoa/data-license/alcoa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alcoa-data-license.yml
 coverage:
   checked: '2026-08-30'
   detail: 'Alcoa is a bauxite, alumina and aluminum producer with no developer program: the corporate site 404s /openapi.json, /llms.txt and every /.well-known/ path, developer.alcoa.com and apis.alcoa.com do not resolve, and the one live API host, api.alcoa.com, is an internal Azure APIM gateway that answers 401 "Access denied due to missing subscription key" on its only routed path and 404s every discovery path.'
@@ -170,7 +199,7 @@ network: true
 overview: 'Alcoa is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Aluminum, Mining, Manufacturing, Metals, and Sustainability.
 
 
-  Alcoa''s developer surface includes engineering blog and 17 more developer resources.'
+  Alcoa''s developer surface includes engineering blog and 22 more developer resources.'
 press:
 - date: ''
   title: Aluminium maker Alcoa seeks to sell 10 sites to data centres
@@ -187,12 +216,23 @@ press:
 - date: ''
   title: Alcoa Stock Jumps. How Its CEO Plans to Cash in on the AI ...
   url: https://www.barrons.com/articles/alcoa-stock-price-ai-electricity-ceo-875a9f7a
-random_paper: 8
+random_paper: 18
 score:
   band: emerging
-  composite: 13.2
+  composite: 14.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 14.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.65
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -200,13 +240,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 13.2
+  previous_composite: 14.6
   provenance:
     conformance: first-party
   regulatory:
@@ -214,9 +254,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Platform-agnostic REST API for bi-directional task synchronization between Cynomi and any PSA or ticketing system — push remediation tasks from Cynomi and pull status updates back to keep both systems
@@ -125,6 +129,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cynomi-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cynomi/terms/cynomi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cynomi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cynomi/privacy/cynomi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cynomi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cynomi/compliance/cynomi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cynomi-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/cynomi/data-license/cynomi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cynomi-data-license.yml
 created: '2026-07-17'
 description: Cynomi is an AI-powered, automated virtual CISO (vCISO) platform built for MSPs, MSSPs, and cybersecurity consultancies to deliver scalable security and compliance services to their clients. The platform automates risk assessments, generates tailored security policies and prioritized remediation plans, and maps controls to leading frameworks including NIST CSF, ISO 27001, SOC 2, PCI DSS, GDPR, NIS2, and HIPAA, tracking security posture over time. Cynomi exposes a platform-agnostic Public API for bi-directional task synchronization with any PSA or ticketing system (ConnectWise, ServiceNow, Autotask, HaloPSA, Kaseya, NinjaOne, Atera), pushing remediation tasks out and pulling status updates back, alongside pre-built integrations with vulnerability scanners (Tenable, Qualys, Rapid7, CrowdStrike, SentinelOne) and cloud security tools. Authentication is handled through an Auth0 tenant using OAuth 2.0 / OpenID Connect. Cynomi is backed by Canaan Partners and Insight Partners.
 image: https://cynomi.com/wp-content/uploads/2026/04/Share-image.png
@@ -136,8 +160,8 @@ network: true
 overview: 'Cynomi is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Security, Compliance, and vCISO.
 
 
-  Cynomi''s developer surface includes documentation, engineering blog, pricing, support, authentication, and 13 more developer resources.'
-random_paper: 7
+  Cynomi''s developer surface includes documentation, engineering blog, pricing, support, authentication, and 17 more developer resources.'
+random_paper: 5
 scopes:
 - name: Cynomi Scopes
   scope_count: 11
@@ -145,9 +169,20 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: thin
-  composite: 28.6
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 27.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.7
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -155,21 +190,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 28.6
+  previous_composite: 29.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/booqed-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/booqed/terms/booqed-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/booqed-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/booqed/privacy/booqed-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/booqed-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/booqed/eligibility/booqed-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/booqed-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/booqed/ai-preferences/booqed-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/booqed-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/booqed/data-license/booqed-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/booqed-data-license.yml
 created: '2026-07-17'
 description: BOOQED is a Hong Kong-based proptech company building flexible workplace technology that turns underutilized real estate into bookable, on-demand workspace. Its flagship product QUBIC is a line of sound-isolating, modular smart booths and work pods (for one to six people) with soundproofing, ventilation, power, and a proprietary access-control system managed through a mobile web app. Alongside the hardware, BOOQED offers space-management SaaS that makes existing meeting rooms and desks bookable and trackable with utilization analytics, plus the BOOQED app for individuals to book hot desks and meeting rooms on demand across Hong Kong, Singapore, and Shenzhen. Founded by David Wong, Charles Oh, and Ken Huang, BOOQED went through the Colliers and Techstars proptech accelerator and raised seed funding in 2019. This profile is maintained in the API Evangelist network; BOOQED does not currently publish a public developer API, SDKs, or developer portal.
 image: https://cdn.prod.website-files.com/6071046845729b6781210bb6/608a137059e3465ffc36ed02_BOOQED%20Web%20Graph.png
@@ -80,13 +109,24 @@ network: true
 overview: 'Booqed is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, PropTech, Workspace Booking, Smart Office, and Space Management.
 
 
-  Booqed''s developer surface includes engineering blog, support, and 5 more developer resources.'
+  Booqed''s developer surface includes engineering blog, support, and 10 more developer resources.'
 random_paper: 10
 score:
   band: emerging
-  composite: 11.6
+  composite: 13.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.67
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,7 +134,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -105,15 +145,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 11.6
+  previous_composite: 13.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

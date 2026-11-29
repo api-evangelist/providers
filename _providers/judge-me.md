@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Judge Me Agentic Access
+  name: Judge.me Agentic Access
   operation_count: 6
   slug: judge-me-agentic-access
   summary_line: 6 operations · 2 acting
@@ -55,21 +59,47 @@ apis:
   baseurl_source: declared
   description: Resolve external product handles or ids to internal Judge.me product ids.
   name: Judge.me Products API
+  phrasing_intents:
+  - id: lookupProduct
+    intent: Look up a product's internal ID
+    question: How do I find the internal product ID for a product handle?
+  phrasing_ops: 1
   slug: judge-me-products-api
 - baseURL: https://judge.me/api/v1
   baseurl_source: declared
   description: Trigger review request emails to customers.
   name: Judge.me Review Requests API
+  phrasing_intents:
+  - id: sendManualReviewRequest
+    intent: Send a manual review request email
+    question: How do I ask a customer to leave a review for an order?
+  phrasing_ops: 1
   slug: judge-me-review-requests-api
 - baseURL: https://judge.me/api/v1
   baseurl_source: declared
   description: List and create product and store reviews.
   name: Judge.me Reviews API
+  phrasing_intents:
+  - id: listReviews
+    intent: List published reviews
+    question: What reviews have customers left for my products?
+  - id: createReview
+    intent: Import or create a review
+    question: How do I import a customer's review into Judge.me?
+  phrasing_ops: 2
   slug: judge-me-reviews-api
 - baseURL: https://judge.me/api/v1
   baseurl_source: declared
   description: Ready-to-render review widget HTML.
   name: Judge.me Widgets API
+  phrasing_intents:
+  - id: getProductReviewWidget
+    intent: Get a product review widget
+    question: How do I render the full product review widget on a page?
+  - id: getPreviewBadgeWidget
+    intent: Get a product rating preview badge
+    question: How do I show a product's average rating and review count as a badge?
+  phrasing_ops: 2
   slug: judge-me-widgets-api
 artifact_total: 14
 collections:
@@ -139,7 +169,7 @@ description: Judge.me is a product reviews platform for Shopify and other e-comm
 finops:
 - has_sources: true
   method: generated
-  name: Judge Me Finops
+  name: Judge.me Finops
   primary_unit: ''
   service_category: Marketing and Commerce
   slug: judge-me-finops
@@ -150,7 +180,7 @@ modified: '2026-10-06'
 name: Judge.me
 nav: Providers
 network: true
-overview: 'Judge.me publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Products API, Review Requests API, Reviews API, and 1 more. Tagged areas include Reviews, E-Commerce, Shopify, Ratings, and Social Proof.
+overview: 'Judge.me publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Products API, Review Requests API, Reviews API, and 1 more. Tagged areas include Reviews, E-Commerce, Shopify, Ratings, and Social Proof.
 
 
   The Judge.me catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -158,13 +188,13 @@ overview: 'Judge.me publishes 4 API contracts indexed on the [APIs.io](https://a
 
   Judge.me''s developer surface includes engineering blog, authentication, documentation, and 8 more developer resources.'
 plans:
-- name: Judge Me Plans Pricing
+- name: Judge.me Plans Pricing
   plan_count: 2
   slug: judge-me-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Judge Me Rate Limits
+  name: Judge.me Rate Limits
   slug: judge-me-rate-limits
 rules:
 - authorship: generated
@@ -181,9 +211,26 @@ rules:
   slug: judge-me-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.06
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -191,13 +238,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 47.8
+    contract_quality: 52.0
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 27.2
+    operational_transparency: 4.8
+  previous_composite: 27.1
   provenance:
     agentic_access: derived
     contracts:
@@ -210,9 +257,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -220,11 +267,11 @@ score:
 screenshot: https://apis.io/screenshots/judge-me/judge-me-2026-10-11T190805.png
 security:
 - kind: authentication
-  name: Judge Me Authentication
+  name: Judge.me Authentication
   slug: judge-me-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Judge Me Domain Security
+  name: Judge.me Domain Security
   slug: judge-me-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: judge-me

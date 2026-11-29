@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The agent-facing commerce surface for the Poppy Hand-Crafted Popcorn storefront, implementing the Universal Commerce Protocol (UCP) 2026-04-08 over MCP. Thirteen tools cover catalog search and lookup,
@@ -130,6 +134,31 @@ common:
   title: ''
   type: Plans
   url: plans/poppy-handcrafted-popcorn-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/poppy-handcrafted-popcorn/terms/poppy-handcrafted-popcorn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/poppy-handcrafted-popcorn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/poppy-handcrafted-popcorn/privacy/poppy-handcrafted-popcorn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/poppy-handcrafted-popcorn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/poppy-handcrafted-popcorn/eligibility/poppy-handcrafted-popcorn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/poppy-handcrafted-popcorn-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/poppy-handcrafted-popcorn/ai-preferences/poppy-handcrafted-popcorn-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/poppy-handcrafted-popcorn-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/poppy-handcrafted-popcorn/data-license/poppy-handcrafted-popcorn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/poppy-handcrafted-popcorn-data-license.yml
 created: '2026-08-26'
 description: 'Poppy Hand-Crafted Popcorn is a woman-owned gourmet snack maker founded in 2014 by Ginger Frank in Asheville, North Carolina, producing small-batch sweet and savory popcorn from non-GMO corn and simple natural ingredients. It sells direct-to-consumer, through wholesale and corporate gifting, and via retailers across North America. Its public machine surface is not a developer API program but an agent-commerce one: the Shopify-hosted storefront publishes a first-party /llms.txt and /agents.md, a /.well-known/ucp Universal Commerce Protocol merchant profile, and an unauthenticated UCP MCP endpoint at /api/ucp/mcp exposing thirteen catalog, cart, checkout and order tools with full JSON Schema inputs.'
 image: https://cdn.shopify.com/s/files/1/0424/8387/6008/files/New_Bags_Collections_-_web_banner.jpg?v=1704995950
@@ -145,12 +174,12 @@ network: true
 overview: 'Poppy Handcrafted Popcorn is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food and Beverage, Consumer Packaged Goods, Retail, and E-Commerce.
 
 
-  Poppy Handcrafted Popcorn''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 12 more developer resources.'
+  Poppy Handcrafted Popcorn''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 17 more developer resources.'
 plans:
 - name: Poppy Handcrafted Popcorn Plans Pricing
   plan_count: 0
   slug: poppy-handcrafted-popcorn-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Poppy Handcrafted Popcorn Rate Limits
@@ -162,9 +191,20 @@ scopes:
   summary_line: 4 scopes · authorization_code
 score:
   band: thin
-  composite: 31.4
+  composite: 31.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 29.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.78
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -172,13 +212,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 49.4
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 31.4
+  previous_composite: 31.8
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -188,9 +228,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

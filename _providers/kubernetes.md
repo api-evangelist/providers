@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bound
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -55,36 +59,137 @@ apis:
   baseurl_source: declared
   description: Autoscaling resources including HorizontalPodAutoscalers for automatically scaling workloads based on observed metrics.
   name: Kubernetes Autoscaling API
+  phrasing_intents:
+  - id: listNamespacedHorizontalPodAutoscalers
+    intent: List HorizontalPodAutoscalers in a namespace
+    question: Which HorizontalPodAutoscalers exist in my namespace?
+  - id: createNamespacedHorizontalPodAutoscaler
+    intent: Create a HorizontalPodAutoscaler
+    question: How do I autoscale my deployment's replicas based on CPU?
+  phrasing_ops: 2
   slug: kubernetes-autoscaling-api
 - baseURL: https://kubernetes.default.svc
   baseurl_source: declared
   description: Cluster-level resources including Namespaces, Nodes, ServiceAccounts, and RBAC resources for cluster administration.
   name: Kubernetes Cluster API
+  phrasing_intents:
+  - id: listNamespaces
+    intent: List namespaces in the cluster
+    question: Which namespaces exist in my Kubernetes cluster?
+  - id: createNamespace
+    intent: Create a namespace
+    question: How do I create a new namespace for my teams?
+  - id: getNamespace
+    intent: Get a namespace
+    question: What is the status and resource quota of a namespace?
+  - id: replaceNamespace
+    intent: Replace a namespace
+    question: How do I fully replace a namespace's spec and status?
+  - id: deleteNamespace
+    intent: Delete a namespace
+    question: How do I delete a namespace and everything in it?
+  - id: listNodes
+    intent: List nodes in the cluster
+    question: Which worker nodes are in my cluster?
+  - id: getNode
+    intent: Get a node
+    question: What is the capacity and allocatable resources of a node?
+  phrasing_ops: 7
   slug: kubernetes-cluster-api
 - baseURL: https://kubernetes.default.svc
   baseurl_source: declared
   description: Configuration and storage resources including ConfigMaps, Secrets, PersistentVolumes, and PersistentVolumeClaims.
   name: Kubernetes Config API
+  phrasing_intents:
+  - id: listNamespacedConfigMaps
+    intent: List ConfigMaps in a namespace
+    question: Which configuration maps are stored in a given namespace?
+  - id: createNamespacedConfigMap
+    intent: Create a ConfigMap in a namespace
+    question: How do I create a ConfigMap to hold configuration data for my pods?
+  - id: listNamespacedSecrets
+    intent: List Secrets in a namespace
+    question: What secrets are stored in a namespace?
+  - id: createNamespacedSecret
+    intent: Create a Secret
+    question: How do I store a password or token as a Secret?
+  phrasing_ops: 4
   slug: kubernetes-config-api
 - baseURL: https://kubernetes.default.svc
   baseurl_source: declared
   description: Event resources capturing occurrences within the cluster such as pod scheduling, container restarts, and resource state changes.
   name: Kubernetes Events API
+  phrasing_intents:
+  - id: listNamespacedEvents
+    intent: List events in a namespace
+    question: What events happened in my namespace recently?
+  phrasing_ops: 1
   slug: kubernetes-events-api
 - baseURL: https://kubernetes.default.svc
   baseurl_source: declared
   description: The Namespaces API from Kubernetes — 2 operation(s) for namespaces.
   name: Kubernetes Namespaces API
+  phrasing_intents:
+  - id: listNamespacedServices
+    intent: List services in a namespace
+    question: Which services exist in a given namespace?
+  - id: createNamespacedService
+    intent: Create a service in a namespace
+    question: How do I expose a deployment's pods as a service in a namespace?
+  - id: getNamespacedService
+    intent: Get a service in a namespace
+    question: What cluster IP and ports does a service have?
+  - id: replaceNamespacedService
+    intent: Replace a service in a namespace
+    question: How do I change which pods a service routes to?
+  - id: deleteNamespacedService
+    intent: Delete a service in a namespace
+    question: How do I remove a service from a namespace?
+  phrasing_ops: 5
   slug: kubernetes-namespaces-api
 - baseURL: https://kubernetes.default.svc
   baseurl_source: declared
   description: Role-based access control resources including Roles, RoleBindings, ClusterRoles, and ClusterRoleBindings for managing authorization.
   name: Kubernetes RBAC API
+  phrasing_intents:
+  - id: listClusterRoles
+    intent: List cluster-wide roles
+    question: Which ClusterRoles exist across my whole cluster?
+  - id: createClusterRole
+    intent: Create a cluster role
+    question: How do I define a new role that applies across the whole cluster?
+  phrasing_ops: 2
   slug: kubernetes-rbac-api
 - baseURL: https://kubernetes.default.svc
   baseurl_source: declared
   description: Workload resources including Pods, Deployments, StatefulSets, DaemonSets, ReplicaSets, Jobs, and CronJobs for managing containerized applications.
   name: Kubernetes Workloads API
+  phrasing_intents:
+  - id: listNamespacedPods
+    intent: List pods in a namespace
+    question: Which pods are running in my namespace?
+  - id: createNamespacedPod
+    intent: Create a pod
+    question: How do I deploy a new pod into a namespace?
+  - id: getNamespacedPod
+    intent: Get a pod
+    question: What phase is a particular pod in?
+  - id: replaceNamespacedPod
+    intent: Replace a pod
+    question: Can I replace a pod's definition directly?
+  - id: deleteNamespacedPod
+    intent: Delete a pod
+    question: How do I delete a pod so its controller restarts it?
+  - id: readNamespacedPodLog
+    intent: Read a pod's logs
+    question: How do I stream the logs from a container in a pod?
+  - id: listNamespacedDeployments
+    intent: List deployments in a namespace
+    question: Which deployments are in my namespace?
+  - id: createNamespacedDeployment
+    intent: Create a deployment
+    question: How do I deploy a stateless application with rolling updates?
+  phrasing_ops: 13
   slug: kubernetes-workloads-api
 arazzos:
 - description: Confirm a deployment exists, create an HPA targeting it, and list the namespace's autoscalers.
@@ -501,6 +606,21 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/kubernetes-retire-application-workflow.yml
+- group: commercial
+  href: https://artifacts.apis.io/kubernetes/terms/kubernetes-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kubernetes-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/kubernetes/deprecation/kubernetes-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/kubernetes-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/kubernetes/data-license/kubernetes-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kubernetes-data-license.yml
 created: '2025-06-05'
 description: Kubernetes, also known as K8s, is an open source system for automating deployment, scaling, and management of containerized applications. It groups containers that make up an application into logical units for easy management and discovery. Kubernetes builds upon 15 years of experience of running production workloads at Google, combined with best-of-breed ideas and practices from the community.
 finops:
@@ -526,18 +646,18 @@ modified: '2026-06-20'
 name: Kubernetes
 nav: Providers
 network: true
-overview: 'Kubernetes publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Autoscaling API, Cluster API, Config API, and 4 more. Tagged areas include Automation, Cloud-Native, CNCF, Containers, and Deployment.
+overview: 'Kubernetes publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Autoscaling API, Cluster API, Config API, and 4 more. Tagged areas include Automation, Cloud-Native, CNCF, Containers, and Deployment.
 
 
   The Kubernetes catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Kubernetes'' developer surface includes changelog, CLI, authentication, documentation, API reference, engineering blog, training material, and 62 more developer resources.'
+  Kubernetes'' developer surface includes changelog, CLI, authentication, documentation, API reference, engineering blog, training material, and 65 more developer resources.'
 plans:
 - name: Kubernetes Plans Pricing
   plan_count: 3
   slug: kubernetes-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Kubernetes Rate Limits
@@ -568,23 +688,40 @@ rules:
   slug: kubernetes-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.79
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 39
     catalog_earned: 60.9
     catalog_earned_first_party: 0.0
     catalog_gap: 54.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 69.9
-    developer_ergonomics: 56.0
+    contract_quality: 71.7
+    developer_ergonomics: 59.0
     discoverability: 66.1
-    operational_transparency: 47.4
-  previous_composite: 48.9
+    operational_transparency: 47.6
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -600,8 +737,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

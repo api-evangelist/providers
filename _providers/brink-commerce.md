@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: Backend management APIs for configuring products, pricing, inventory, and business rules.
@@ -182,6 +186,26 @@ common:
   title: ''
   type: StatusPage
   url: https://status.brinkcommerce.com/
+- group: commercial
+  href: https://artifacts.apis.io/brink-commerce/terms/brink-commerce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brink-commerce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brink-commerce/privacy/brink-commerce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brink-commerce-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brink-commerce/eligibility/brink-commerce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brink-commerce-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/brink-commerce/data-license/brink-commerce-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brink-commerce-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -225,8 +249,8 @@ overview: 'Brink Commerce is listed with 6 APIs on the [APIs.io](https://apis.io
   The Brink Commerce catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Brink Commerce''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, and 20 more developer resources.'
-random_paper: 6
+  Brink Commerce''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, and 24 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -246,24 +270,41 @@ scopes:
   slug: brink-commerce-scopes
   summary_line: 4 scopes · clientCredentials
 score:
-  band: thin
-  composite: 29.3
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.74
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 49.8
     catalog_earned_first_party: 0.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 27.9
-    developer_ergonomics: 29.8
-    discoverability: 62.5
-    operational_transparency: 28.9
-  previous_composite: 37.1
+    contract_quality: 29.2
+    developer_ergonomics: 47.6
+    discoverability: 75.0
+    operational_transparency: 35.7
+  previous_composite: 39.7
   provenance:
     conformance: derived
     contracts:
@@ -277,10 +318,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

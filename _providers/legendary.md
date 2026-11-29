@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
+  score: 4.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Legendary Entertainment website at www.legendary.com: the route index of the site''s content management system, catalogued as one site surface rather than'
@@ -124,6 +128,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/legendary-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/legendary/terms/legendary-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/legendary-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/legendary/privacy/legendary-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/legendary-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/legendary/eligibility/legendary-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/legendary-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/legendary/ai-preferences/legendary-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/legendary-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/legendary/data-license/legendary-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/legendary-data-license.yml
 created: '2026-07-17'
 description: 'Legendary Entertainment is a Burbank, California media company that owns, produces and distributes content to worldwide audiences across three divisions: Legendary Pictures (film), Legendary Television and Digital Media, and Legendary Comics. Its productions have grossed more than $20 billion worldwide at the box office, spanning franchises such as Dune, Godzilla and Kong, A Minecraft Movie, Street Fighter, Enola Holmes and Monarch: Legacy of Monsters, with an explicit focus on the fandom demographic. Legendary runs no public developer program and publishes no documented API. It does, however, expose a live, publicly readable WordPress REST API on legendary.com that serves its news posts and its film, television, comics, trailer and digital catalogs as JSON — captured here as a platform-exposed content API rather than a supported product.'
 image: https://www.legendary.com/wp-content/uploads/2015/06/home-social1.jpg
@@ -135,27 +164,44 @@ network: true
 overview: 'Legendary Entertainment publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Media, Entertainment, and Film.
 
 
-  Legendary Entertainment''s developer surface includes engineering blog, authentication, and 15 more developer resources.'
+  Legendary Entertainment''s developer surface includes engineering blog, authentication, and 20 more developer resources.'
 random_paper: 19
 score:
   band: emerging
-  composite: 16.1
+  composite: 18.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 18.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.29
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 20.8
+    developer_ergonomics: 25.6
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 17.0
+  previous_composite: 18.3
   provenance:
     conformance: derived
     mcp: derived
@@ -165,9 +211,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -175,11 +221,11 @@ score:
 screenshot: https://apis.io/screenshots/legendary/legendary-2026-07-25T224830.png
 security:
 - kind: authentication
-  name: Legendary Authentication
+  name: Legendary Entertainment Authentication
   slug: legendary-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Legendary Domain Security
+  name: Legendary Entertainment Domain Security
   slug: legendary-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1

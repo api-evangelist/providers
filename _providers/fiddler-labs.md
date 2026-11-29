@@ -17,7 +17,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Fiddler REST API (v3) is organized around resource-oriented URLs with JSON request/response bodies, Bearer-token authentication, and standard HTTP verbs and status codes. Resource groups include P
@@ -195,6 +199,36 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/fiddler-labs-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/fiddler-labs/terms/fiddler-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fiddler-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fiddler-labs/privacy/fiddler-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fiddler-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fiddler-labs/compliance/fiddler-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fiddler-labs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fiddler-labs/eligibility/fiddler-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fiddler-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fiddler-labs/ai-preferences/fiddler-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fiddler-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fiddler-labs/data-license/fiddler-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fiddler-labs-data-license.yml
 created: '2026-07-17'
 description: Fiddler Labs (Fiddler AI) is an enterprise AI Observability and Security platform that provides unified visibility, context, and control across AI agents, LLM and GenAI applications, and traditional ML models. The Fiddler platform delivers standardized telemetry, evaluation, continuous monitoring, real-time guardrails, and auditable governance from development through production. Developers integrate through a REST API (v3), an official Python client (fiddler-client), framework SDKs (LangChain, LangGraph, OpenTelemetry, Google ADK, Strands, Evals), and a hosted Model Context Protocol (MCP) server that exposes GenAI observability data to AI assistants. Capabilities include model and application onboarding, production event ingestion, drift and integrity detection, custom metrics, segments, alerting, explainability, LLM gateway routing, and trace/span-level agentic observability.
 finops:
@@ -220,21 +254,32 @@ overview: 'Fiddler Labs is listed with 1 API on the [APIs.io](https://apis.io/) 
   The Fiddler Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Fiddler Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 24 more developer resources.'
+  Fiddler Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 30 more developer resources.'
 plans:
 - name: Fiddler Labs Plans Pricing
   plan_count: 3
   slug: fiddler-labs-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: Fiddler Labs Rate Limits
   slug: fiddler-labs-rate-limits
 score:
   band: strong
-  composite: 62.8
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 60.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.3
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 58.0
     catalog_earned_first_party: 20.0
     catalog_gap: 57.0
@@ -247,8 +292,8 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 66.7
     discoverability: 68.3
-    operational_transparency: 65.8
-  previous_composite: 62.8
+    operational_transparency: 61.9
+  previous_composite: 62.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -262,8 +307,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

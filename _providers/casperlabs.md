@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 14.6
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: API for Casper blockchain developers, providing endpoints for deploying contracts, querying state, and managing accounts.
@@ -144,6 +148,31 @@ common:
   title: ''
   type: Website
   url: https://www.casper.network
+- group: commercial
+  href: https://artifacts.apis.io/casperlabs/terms/casperlabs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/casperlabs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/casperlabs/privacy/casperlabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/casperlabs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/casperlabs/eligibility/casperlabs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/casperlabs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/casperlabs/ai-preferences/casperlabs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/casperlabs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/casperlabs/data-license/casperlabs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/casperlabs-data-license.yml
 coverage:
   checked: '2026-10-07'
   detail: The developer portal serves only HTML pages with no OpenAPI or other machine‑readable contract.
@@ -178,8 +207,8 @@ overview: 'Casperlabs is listed with 4 APIs on the [APIs.io](https://apis.io/) n
   The Casperlabs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Casperlabs'' developer surface includes engineering blog, getting-started guide, documentation, and 16 more developer resources.'
-random_paper: 0
+  Casperlabs'' developer surface includes engineering blog, getting-started guide, documentation, and 21 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -194,24 +223,35 @@ rules:
     warn: 1
   slug: casperlabs-rules
 score:
-  band: emerging
-  composite: 24.1
+  band: thin
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 34.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.36
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 57.8
+    artifact_dirs: 23
+    catalog_earned: 54.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 42.3
+    catalog_gap: 45.9
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 28.6
+    access_clarity: 65.2
     contract_governance: 22.0
-    contract_quality: 22.3
-    developer_ergonomics: 11.9
-    discoverability: 71.4
-    operational_transparency: 5.3
-  previous_composite: 33.6
+    contract_quality: 22.9
+    developer_ergonomics: 23.8
+    discoverability: 73.2
+    operational_transparency: 9.5
+  previous_composite: 34.4
   provenance:
     conformance: derived
     contracts:
@@ -225,10 +265,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

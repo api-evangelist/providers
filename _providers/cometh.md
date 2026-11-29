@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: ERC-4337 bundler JSON-RPC endpoint. Accepts User Operations into the mempool, estimates UserOp gas, returns a UserOp and its receipt by hash, and lists supported EntryPoint addresses. One endpoint per
@@ -160,6 +164,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/cometh-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/cometh/compliance/cometh-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cometh-compliance.yml
 created: '2026-08-17'
 description: Cometh is a French DeFi infrastructure provider building regulated, API-first crypto financial services for European fintechs, asset managers and corporates — custody, staking and yield, digital-asset trading, and payment settlement — on a composable ERC-4337 / Safe smart-account stack inside a MiCA-aligned regulatory perimeter (registered DASP; CASP licence AMF No. A2025-008; ISO 27001:2022). The publicly documented and callable surface today is Cometh Connect, a white-label ERC-4337 smart-wallet SDK with passkey (WebAuthn) signers, ERC-7579 session keys, social recovery and gasless transactions, served by an ERC-4337 Bundler JSON-RPC, a Paymaster JSON-RPC with sponsorship REST routes, and the Connect backend API. Every endpoint is gated at a Kong gateway by a project apikey (query string, front end) or apisecret (header, back end) issued from the app.cometh.io dashboard. The broader "DeFi-as-a-Service" API layer is sales-gated and its documentation is marked coming soon. Cometh
   was acquired by crypto market-data provider Kaiko, announced December 2025.
@@ -172,7 +181,7 @@ network: true
 overview: 'Cometh is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Blockchain, Account Abstraction, ERC-4337, and Smart Wallet.
 
 
-  Cometh''s developer surface includes documentation, API reference, getting-started guide, signup flow, YouTube channel, authentication, sandbox, and 17 more developer resources.'
+  Cometh''s developer surface includes documentation, API reference, getting-started guide, signup flow, YouTube channel, authentication, sandbox, and 18 more developer resources.'
 plans:
 - name: Cometh Plans Pricing
   plan_count: 0
@@ -184,9 +193,20 @@ rate_limits:
   slug: cometh-rate-limits
 score:
   band: thin
-  composite: 30.1
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 19.5
+      score: 14.3
+      weight: 0.15
+    base: 30.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.83
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -194,18 +214,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 78.6
-    operational_transparency: 10.5
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 30.1
+  previous_composite: 29.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -214,9 +234,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

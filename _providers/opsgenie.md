@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 6
-  name: Opsgenie Agentic Access
+  name: OpsGenie Agentic Access
   operation_count: 105
   slug: opsgenie-agentic-access
   summary_line: 105 operations · 61 acting · 6 human-in-the-loop
@@ -55,76 +59,367 @@ apis:
   baseurl_source: declared
   description: Operations for retrieving account information and configuration.
   name: OpsGenie Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get account plan and user count
+    question: Which plan is my account on and how many users are on it?
+  phrasing_ops: 1
   slug: opsgenie-account-api
 - baseURL: https://api.opsgenie.com
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, and managing alerts within the OpsGenie platform.
   name: OpsGenie Alerts API
+  phrasing_intents:
+  - id: createAlert
+    intent: Create an alert
+    question: How do I send an alert into OpsGenie from my monitoring system?
+  - id: listAlerts
+    intent: List alerts
+    question: Which alerts are open in OpsGenie right now?
+  - id: getAlert
+    intent: Get an alert
+    question: What are the details of a specific alert?
+  - id: deleteAlert
+    intent: Delete an alert
+    question: How do I delete an alert that was sent by mistake?
+  - id: closeAlert
+    intent: Close an alert
+    question: How do I close an alert once the incident is resolved?
+  - id: acknowledgeAlert
+    intent: Acknowledge an alert
+    question: How do I acknowledge an alert so it stops pinging?
+  - id: unacknowledgeAlert
+    intent: Unacknowledge an alert
+    question: How do I undo an acknowledgment on an alert?
+  - id: snoozeAlert
+    intent: Snooze an alert
+    question: How do I snooze an alert until a later time?
+  phrasing_ops: 22
   slug: opsgenie-alerts-api
 - baseURL: https://api.opsgenie.com
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, and deleting escalation policies.
   name: OpsGenie Escalations API
+  phrasing_intents:
+  - id: createEscalation
+    intent: Create an escalation policy
+    question: How do I define a sequence of notifications that go to users or schedules?
+  - id: listEscalations
+    intent: List escalation policies
+    question: Which escalation policies are configured in my account?
+  - id: getEscalation
+    intent: Get an escalation policy
+    question: What rules does a particular escalation policy use?
+  - id: updateEscalation
+    intent: Update an escalation policy
+    question: Can I change the rules of an existing escalation?
+  - id: deleteEscalation
+    intent: Delete an escalation policy
+    question: How do I remove an escalation policy I no longer need?
+  phrasing_ops: 5
   slug: opsgenie-escalations-api
 - baseURL: https://api.opsgenie.com
   baseurl_source: declared
   description: Operations for creating, managing, and pinging heartbeat monitors.
   name: OpsGenie Heartbeats API
+  phrasing_intents:
+  - id: createHeartbeat
+    intent: Create a heartbeat monitor
+    question: How do I set up a heartbeat that pings every 5 minutes?
+  - id: listHeartbeats
+    intent: List heartbeat monitors
+    question: Which heartbeat monitors are set up in my account?
+  - id: getHeartbeat
+    intent: Get a heartbeat monitor
+    question: What interval and alert settings does a specific heartbeat have?
+  - id: updateHeartbeat
+    intent: Update a heartbeat monitor
+    question: Can I change the interval of an existing heartbeat?
+  - id: deleteHeartbeat
+    intent: Delete a heartbeat monitor
+    question: How do I remove a heartbeat I no longer monitor?
+  - id: pingHeartbeat
+    intent: Send a ping to a heartbeat
+    question: How do I tell OpsGenie my service is still up?
+  - id: enableHeartbeat
+    intent: Enable a heartbeat monitor
+    question: How do I turn an existing heartbeat back on?
+  - id: disableHeartbeat
+    intent: Disable a heartbeat monitor
+    question: How do I pause a heartbeat without deleting it?
+  phrasing_ops: 8
   slug: opsgenie-heartbeats-api
 - baseURL: https://api.opsgenie.com
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, closing, and resolving incidents within the OpsGenie platform.
   name: OpsGenie Incidents API
+  phrasing_intents:
+  - id: createIncident
+    intent: Create an incident
+    question: How do I open a new incident from a monitoring alert?
+  - id: listIncidents
+    intent: List incidents
+    question: Which incidents are still open?
+  - id: getIncident
+    intent: Get an incident
+    question: What are the details of a specific incident?
+  - id: deleteIncident
+    intent: Delete an incident
+    question: How do I delete an incident?
+  - id: closeIncident
+    intent: Close an incident
+    question: How do I close an incident?
+  - id: resolveIncident
+    intent: Resolve an incident
+    question: How do I mark an incident as resolved?
+  - id: getIncidentRequestStatus
+    intent: Check an incident request
+    question: How do I check whether an incident creation request succeeded?
+  phrasing_ops: 7
   slug: opsgenie-incidents-api
 - baseURL: https://api.opsgenie.com
   baseurl_source: declared
   description: Operations for creating, retrieving, enabling, disabling, and managing integrations.
   name: OpsGenie Integrations API
+  phrasing_intents:
+  - id: createIntegration
+    intent: Create an integration
+    question: How do I create a new API integration to receive alerts from a monitoring tool?
+  - id: listIntegrations
+    intent: List integrations
+    question: Which integrations are configured in my OpsGenie account?
+  - id: getIntegration
+    intent: Get an integration
+    question: What are the details of a specific integration?
+  - id: updateIntegration
+    intent: Update an integration
+    question: How do I change the default responders on an existing integration?
+  - id: deleteIntegration
+    intent: Delete an integration
+    question: How do I remove an integration we no longer use?
+  - id: enableIntegration
+    intent: Enable an integration
+    question: How do I turn on an integration so it starts processing events?
+  - id: disableIntegration
+    intent: Disable an integration
+    question: How do I pause an integration without deleting it?
+  - id: authenticateIntegration
+    intent: Authenticate an integration
+    question: How do I verify an integration API key is valid?
+  phrasing_ops: 8
   slug: opsgenie-integrations-api
 - baseURL: https://api.opsgenie.com
   baseurl_source: declared
   description: Operations for creating, listing, retrieving, and deleting maintenance windows.
   name: OpsGenie Maintenance API
+  phrasing_intents:
+  - id: createMaintenance
+    intent: Create a maintenance window
+    question: How do I suppress alert notifications during planned maintenance?
+  - id: listMaintenances
+    intent: List maintenance windows
+    question: Which maintenance windows are active or scheduled?
+  - id: getMaintenance
+    intent: Get a maintenance window
+    question: When does a specific maintenance window start and end?
+  - id: deleteMaintenance
+    intent: Delete a maintenance window
+    question: How do I permanently remove a maintenance window?
+  - id: cancelMaintenance
+    intent: Cancel a maintenance window
+    question: How do I end a maintenance window early?
+  phrasing_ops: 5
   slug: opsgenie-maintenance-api
 - baseURL: https://api.opsgenie.com
   baseurl_source: declared
   description: Operations for managing user notification rules and their steps.
   name: OpsGenie Notification Rules API
+  phrasing_intents:
+  - id: createNotificationRule
+    intent: Create a notification rule
+    question: How do I make a new notification rule for a user?
+  - id: listNotificationRules
+    intent: List a user's notification rules
+    question: Which notification rules are set up for a user?
+  - id: getNotificationRule
+    intent: Get a notification rule
+    question: What criteria and schedules does a specific notification rule have?
+  - id: updateNotificationRule
+    intent: Update a notification rule
+    question: Can I change the schedules or repeat settings of an existing notification rule?
+  - id: deleteNotificationRule
+    intent: Delete a notification rule
+    question: How do I remove a notification rule a user no longer needs?
+  - id: enableNotificationRule
+    intent: Enable a notification rule
+    question: How do I turn on a notification rule that was disabled?
+  - id: disableNotificationRule
+    intent: Disable a notification rule
+    question: Can I pause a notification rule without deleting it?
+  - id: createNotificationRuleStep
+    intent: Add a step to a notification rule
+    question: How do I add a contact to a notification rule?
+  phrasing_ops: 12
   slug: opsgenie-notification-rules-api
 - baseURL: https://api.opsgenie.com
   baseurl_source: declared
   description: Operations for querying on-call participants.
   name: OpsGenie On-Call API
+  phrasing_intents:
+  - id: getOnCalls
+    intent: Get who is on call for a schedule
+    question: Who is on call for a schedule right now?
+  phrasing_ops: 1
   slug: opsgenie-on-call-api
 - baseURL: https://api.opsgenie.com
   baseurl_source: declared
   description: Operations for managing schedule overrides.
   name: OpsGenie Overrides API
+  phrasing_intents:
+  - id: createScheduleOverride
+    intent: Override a schedule for a user
+    question: How do I swap a teammate onto a schedule for a shift?
+  - id: listScheduleOverrides
+    intent: List overrides on a schedule
+    question: Who is on call during an override on my schedule?
+  - id: getScheduleOverride
+    intent: Get a schedule override
+    question: What are the details of a specific override?
+  - id: updateScheduleOverride
+    intent: Change a schedule override
+    question: Can I extend an override that is already in place?
+  - id: deleteScheduleOverride
+    intent: Delete a schedule override
+    question: How do I remove a temporary override from a schedule?
+  phrasing_ops: 5
   slug: opsgenie-overrides-api
 - baseURL: https://api.opsgenie.com
   baseurl_source: declared
   description: Operations for managing schedule rotations.
   name: OpsGenie Rotations API
+  phrasing_intents:
+  - id: createScheduleRotation
+    intent: Add a rotation to a schedule
+    question: How do I add a rotation to an existing schedule?
+  - id: listScheduleRotations
+    intent: List rotations in a schedule
+    question: What rotations are defined in a schedule?
+  - id: getScheduleRotation
+    intent: Get a schedule rotation
+    question: What are the details of one rotation in a schedule?
+  - id: updateScheduleRotation
+    intent: Update a schedule rotation
+    question: Can I change the participants of an existing rotation?
+  - id: deleteScheduleRotation
+    intent: Delete a rotation from a schedule
+    question: How do I remove a rotation from a schedule?
+  phrasing_ops: 5
   slug: opsgenie-rotations-api
 - baseURL: https://api.opsgenie.com
   baseurl_source: declared
   description: Operations for managing on-call schedules.
   name: OpsGenie Schedules API
+  phrasing_intents:
+  - id: createSchedule
+    intent: Create an on-call schedule
+    question: How do I create a new on-call rotation for a team?
+  - id: listSchedules
+    intent: List on-call schedules
+    question: Which on-call schedules exist in my account?
+  - id: getSchedule
+    intent: Get an on-call schedule
+    question: What are the details of a particular on-call schedule?
+  - id: updateSchedule
+    intent: Update an on-call schedule
+    question: Can I rename an existing on-call schedule?
+  - id: deleteSchedule
+    intent: Delete an on-call schedule
+    question: How do I remove an old on-call schedule?
+  - id: getScheduleTimeline
+    intent: Get a schedule's on-call timeline
+    question: When are the on-call periods for a schedule over the next week?
+  phrasing_ops: 6
   slug: opsgenie-schedules-api
 - baseURL: https://api.opsgenie.com
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, and deleting services in the service catalog.
   name: OpsGenie Services API
+  phrasing_intents:
+  - id: createService
+    intent: Add a service to the service catalog
+    question: How do I add a new service to the service catalog?
+  - id: listServices
+    intent: List services in the service catalog
+    question: Which services are in my OpsGenie service catalog?
+  - id: getService
+    intent: Get a service's details
+    question: What are the details of a specific service?
+  - id: updateService
+    intent: Update a service's details
+    question: Can I rename a service or change its tags?
+  - id: deleteService
+    intent: Delete a service from the catalog
+    question: How do I remove a service from the service catalog?
+  phrasing_ops: 5
   slug: opsgenie-services-api
 - baseURL: https://api.opsgenie.com
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, and deleting teams and managing team membership.
   name: OpsGenie Teams API
+  phrasing_intents:
+  - id: createTeam
+    intent: Create a team
+    question: How do I create a new team for my alerting groups?
+  - id: listTeams
+    intent: List teams
+    question: Which teams exist in my OpsGenie account?
+  - id: getTeam
+    intent: Get a team
+    question: What are the details of a specific team?
+  - id: updateTeam
+    intent: Update a team
+    question: How do I rename a team or change its description?
+  - id: deleteTeam
+    intent: Delete a team
+    question: How do I remove a team I no longer use?
+  - id: listTeamMembers
+    intent: List a team's members
+    question: Who are the members of a given team?
+  - id: listTeamLogs
+    intent: List a team's activity logs
+    question: What has happened to a team recently, like changes or deletions?
+  phrasing_ops: 7
   slug: opsgenie-teams-api
 - baseURL: https://api.opsgenie.com
   baseurl_source: declared
   description: Operations for creating, retrieving, updating, and deleting user accounts within the OpsGenie platform.
   name: OpsGenie Users API
+  phrasing_intents:
+  - id: createUser
+    intent: Create a user
+    question: How do I add a new person to OpsGenie?
+  - id: listUsers
+    intent: List users in the account
+    question: Who are the users in my OpsGenie account?
+  - id: getUser
+    intent: Get a user's profile
+    question: What role and timezone does a particular user have?
+  - id: updateUser
+    intent: Update a user's profile
+    question: Can I change a user's role or timezone?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I remove someone from OpsGenie?
+  - id: listUserEscalations
+    intent: List escalation policies a user belongs to
+    question: Which escalation policies include a given user?
+  - id: listUserTeams
+    intent: List teams a user belongs to
+    question: Which teams is a particular user a member of?
+  - id: listUserSchedules
+    intent: List on-call schedules a user belongs to
+    question: Which on-call schedules include a given user?
+  phrasing_ops: 8
   slug: opsgenie-users-api
 artifact_total: 188
 asyncapis:
@@ -343,6 +638,16 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.opsgenie.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/opsgenie/terms/opsgenie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/opsgenie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/opsgenie/eligibility/opsgenie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/opsgenie-eligibility.yml
 created: '2025-03-01'
 description: OpsGenie is an incident management and alerting platform, now part of Atlassian, that helps operations teams manage on-call schedules, route alerts, and coordinate incident response. The OpsGenie developer platform provides a comprehensive set of REST APIs for programmatically managing alerts, incidents, teams, schedules, escalations, integrations, heartbeats, services, notification rules, accounts, and maintenance windows.
 features:
@@ -365,7 +670,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Opsgenie Finops
+  name: OpsGenie Finops
   primary_unit: ''
   service_category: Incident Response
   slug: opsgenie-finops
@@ -682,7 +987,7 @@ json_schemas:
   property_count: 12
   slug: opsgenie-user
 json_structures:
-- name: Opsgenie Structure
+- name: OpsGenie Structure
   property_count: 0
   slug: opsgenie-structure
 jsonld:
@@ -695,21 +1000,21 @@ modified: '2026-05-19'
 name: OpsGenie
 nav: Providers
 network: true
-overview: 'OpsGenie publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Alerts API, Escalations API, and 12 more. Tagged areas include Alerts, Incident Management, Monitoring, On-Call, and Incident Response.
+overview: 'OpsGenie publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Account API, Alerts API, Escalations API, and 12 more. Tagged areas include Alerts, Incident Management, Monitoring, On-Call, and Incident Response.
 
 
   The OpsGenie catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  OpsGenie''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 14 more developer resources.'
+  OpsGenie''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 16 more developer resources.'
 plans:
-- name: Opsgenie Plans Pricing
+- name: OpsGenie Plans Pricing
   plan_count: 5
   slug: opsgenie-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 3
-  name: Opsgenie Rate Limits
+  name: OpsGenie Rate Limits
   slug: opsgenie-rate-limits
 rules:
 - authorship: generated
@@ -737,9 +1042,26 @@ rules:
   slug: opsgenie-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.9
+  composite: 49.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.03
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 67.5
     catalog_earned_first_party: 0.0
     catalog_gap: 47.5
@@ -747,13 +1069,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 40.4
     contract_governance: 13.6
-    contract_quality: 75.1
+    contract_quality: 76.9
     developer_ergonomics: 39.3
     discoverability: 78.6
-    operational_transparency: 21.1
-  previous_composite: 48.9
+    operational_transparency: 21.4
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
     contracts:
@@ -767,8 +1089,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -776,15 +1098,15 @@ score:
 screenshot: https://apis.io/screenshots/opsgenie/opsgenie-2026-06-20T191103.png
 security:
 - kind: authentication
-  name: Opsgenie Authentication
+  name: OpsGenie Authentication
   slug: opsgenie-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Opsgenie Domain Security
+  name: OpsGenie Domain Security
   slug: opsgenie-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Opsgenie Vulnerability Disclosure
+  name: OpsGenie Vulnerability Disclosure
   slug: opsgenie-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: opsgenie

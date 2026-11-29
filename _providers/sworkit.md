@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -114,6 +118,31 @@ common:
   title: ''
   type: Compliance
   url: https://sworkit.com/security
+- group: commercial
+  href: https://artifacts.apis.io/sworkit/terms/sworkit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sworkit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sworkit/privacy/sworkit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sworkit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sworkit/compliance/sworkit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sworkit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sworkit/eligibility/sworkit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sworkit-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sworkit/data-license/sworkit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sworkit-data-license.yml
 created: '2026-07-17'
 description: Sworkit Health is a digital wellbeing platform combining on-demand fitness, mindfulness, mobility and recovery, nutrition, and wellness challenges to help organizations improve employee engagement and workforce health. Rather than a public REST API, Sworkit exposes its workout content to developers through the Sworkit Workout Player Platform — an embeddable web player and a React Native mobile SDK component, both published on npm under the @sworkit org. Its security and compliance posture covers SOC 2 Type 2, HIPAA, and GDPR.
 image: https://sworkit.com/wp-content/uploads/2026/03/holistic_wellness.webp
@@ -125,13 +154,24 @@ network: true
 overview: 'Sworkit is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fitness, Health and Wellness, Employee Wellbeing, and Workouts.
 
 
-  Sworkit''s developer surface includes documentation, support, engineering blog, pricing, and 13 more developer resources.'
-random_paper: 19
+  Sworkit''s developer surface includes documentation, support, engineering blog, pricing, and 18 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 17.8
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 12.1
+      score: 6.6
+      weight: 0.15
+    base: 20.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.54
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -139,21 +179,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 43.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 27.4
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 17.8
+    operational_transparency: 4.8
+  previous_composite: 19.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 11.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

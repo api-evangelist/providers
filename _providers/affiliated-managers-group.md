@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.4
-  scored_at: '2026-11-06'
+  score: 8.2
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Digital platform providing financial advisors and their clients access to independent investment managers with differentiated investment solutions. Offers access to mutual funds, separately managed ac
@@ -162,6 +166,26 @@ common:
   title: ''
   type: Support
   url: https://wealth.amg.com/contactus/
+- group: commercial
+  href: https://artifacts.apis.io/affiliated-managers-group/terms/affiliated-managers-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/affiliated-managers-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/affiliated-managers-group/privacy/affiliated-managers-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/affiliated-managers-group-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/affiliated-managers-group/eligibility/affiliated-managers-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/affiliated-managers-group-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/affiliated-managers-group/data-license/affiliated-managers-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/affiliated-managers-group-data-license.yml
 created: '2026-04-19'
 description: Affiliated Managers Group (AMG) is a global asset management company that partners with outstanding independent investment management firms. With approximately $813 billion in assets under management across roughly 40 affiliate firms and 500+ investment strategies, AMG provides capital, distribution, and operational support while preserving each affiliate's investment autonomy. AMG operates a Wealth Platform for financial advisors and an Institutional Platform for global institutional investors, offering mutual funds, separately managed accounts, and alternative investment strategies.
 features:
@@ -208,7 +232,7 @@ overview: 'Affiliated Managers Group publishes 4 API contracts indexed on the [A
   The Affiliated Managers Group catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Affiliated Managers Group''s developer surface includes authentication, support, developer portal, and 19 more developer resources.'
+  Affiliated Managers Group''s developer surface includes authentication, support, developer portal, and 23 more developer resources.'
 plans:
 - name: Affiliated Managers Group Plans Pricing
   plan_count: 1
@@ -229,7 +253,7 @@ press:
 - date: ''
   title: AFFILIATED MANAGERS GROUP, INC. - Investor Relations
   url: https://ir.amg.com/static-files/8a2c2594-42c3-4f8f-95dd-222c6272344c
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Affiliated Managers Group Rate Limits
@@ -249,9 +273,26 @@ rules:
   slug: affiliated-managers-group-rules
 score:
   band: thin
-  composite: 29.0
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.65
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 47.0
     catalog_earned_first_party: 8.0
     catalog_gap: 68.0
@@ -259,13 +300,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 57.4
     contract_governance: 27.3
-    contract_quality: 1.7
+    contract_quality: 2.0
     developer_ergonomics: 37.5
     discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 29.0
+  previous_composite: 28.6
   provenance:
     conformance: derived
     contracts:
@@ -280,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -135,6 +139,11 @@ common:
   title: ''
   type: SignUp
   url: https://my.shiprush.com/SignUp/SignUp
+- group: other
+  href: https://artifacts.apis.io/shiprush/privacy/shiprush-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shiprush-privacy-policy.yml
 coverage:
   checked: '2026-10-27'
   detail: The ShipRush documentation site provides only HTML pages without a downloadable OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specification.
@@ -157,12 +166,12 @@ overview: 'ShipRush is profiled on the [APIs.io](https://apis.io/) network. Tagg
   The ShipRush catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ShipRush''s developer surface includes changelog, getting-started guide, documentation, engineering blog, pricing, signup flow, and 15 more developer resources.'
+  ShipRush''s developer surface includes changelog, getting-started guide, documentation, engineering blog, pricing, signup flow, and 16 more developer resources.'
 plans:
-- name: Shiprush Plans Pricing
+- name: ShipRush Plans Pricing
   plan_count: 4
   slug: shiprush-plans-pricing
-random_paper: 22
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -177,24 +186,35 @@ rules:
     warn: 1
   slug: shiprush-rules
 score:
-  band: emerging
-  composite: 23.5
+  band: thin
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 20.4
+      score: 12.5
+      weight: 0.15
+    base: 31.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.44
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 44.8
     catalog_earned_first_party: 12.0
     catalog_gap: 70.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 57.4
     contract_governance: 22.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
-    discoverability: 48.2
-    operational_transparency: 34.2
-  previous_composite: 30.5
+    developer_ergonomics: 33.3
+    discoverability: 58.9
+    operational_transparency: 38.1
+  previous_composite: 30.4
   provenance:
     conformance: derived
     contracts:
@@ -208,18 +228,18 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/shiprush/shiprush-2026-11-03T143125.png
 security:
 - kind: domain-security
-  name: Shiprush Domain Security
+  name: ShipRush Domain Security
   slug: shiprush-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: shiprush

@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
-  name: Nextdc Agentic Access
+  name: NEXTDC Agentic Access
   operation_count: 43
   slug: nextdc-agentic-access
   summary_line: 43 operations · 22 acting
@@ -120,6 +124,11 @@ apis:
   slug: nextdc-tasks-api
 artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/nextdc/capabilities/nextdc-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/nextdc-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/nextdc/agentic-access/nextdc-agentic-access.yml
   title: ''
@@ -259,6 +268,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/nextdc/
+- group: commercial
+  href: https://artifacts.apis.io/nextdc/terms/nextdc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nextdc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nextdc/privacy/nextdc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nextdc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nextdc/compliance/nextdc-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nextdc-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/nextdc/eligibility/nextdc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nextdc-eligibility.yml
 created: '2026-10-22'
 description: 'NEXTDC is an Australian data centre operator providing AI-ready colocation, connectivity and hybrid cloud infrastructure across Australia-wide data centres, and expanding into Southeast Asia with its KL1 Kuala Lumpur facility. Customers manage their services through the ONEDC self-service customer portal. No public developer API, API documentation or developer portal was found on nextdc.com during this identity pass (source: australia-apidays-2026 harvest).'
 image: https://www.nextdc.com/hubfs/nextDCLogo.svg
@@ -274,21 +303,21 @@ modified: '2026-10-22'
 name: NEXTDC
 nav: Providers
 network: true
-overview: 'NEXTDC publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comments API, Discount API, Discounts API, and 11 more. Tagged areas include Company, Data Center, Colocation, Cloud Infrastructure, and Connectivity.
+overview: 'NEXTDC publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Comments API, Discount API, Discounts API, and 11 more. Tagged areas include Company, Data Center, Colocation, Cloud Infrastructure, and Connectivity.
 
 
   The NEXTDC catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NEXTDC''s developer surface includes sandbox, authentication, engineering blog, support, and 26 more developer resources.'
+  NEXTDC''s developer surface includes sandbox, authentication, engineering blog, support, and 31 more developer resources.'
 plans:
-- name: Nextdc Plans Pricing
+- name: NEXTDC Plans Pricing
   plan_count: 0
   slug: nextdc-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Nextdc Rate Limits
+  name: NEXTDC Rate Limits
   slug: nextdc-rate-limits
 rules:
 - authorship: generated
@@ -304,23 +333,40 @@ rules:
     warn: 1
   slug: nextdc-rules
 score:
-  band: thin
-  composite: 36.8
+  band: developing
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.21
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 50.5
-    developer_ergonomics: 38.7
-    discoverability: 67.0
-    operational_transparency: 7.9
+    contract_quality: 55.0
+    developer_ergonomics: 47.0
+    discoverability: 67.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -334,7 +380,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.7
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -350,21 +396,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/nextdc/nextdc-2026-11-03T140205.png
 security:
 - kind: authentication
-  name: Nextdc Authentication
+  name: NEXTDC Authentication
   slug: nextdc-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Nextdc Domain Security
+  name: NEXTDC Domain Security
   slug: nextdc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4

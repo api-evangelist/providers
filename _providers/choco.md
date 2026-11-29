@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -82,6 +86,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://choco.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/choco/terms/choco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/choco-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/choco/compliance/choco-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/choco-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/choco/eligibility/choco-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/choco-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/choco/ai-preferences/choco-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/choco-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/choco/data-license/choco-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/choco-data-license.yml
 created: '2026-06-02'
 description: Choco is an AI-powered digital ordering platform that simplifies how restaurants order from their food suppliers and distributors. Serving tens of thousands of distributors and over one hundred thousand buyers across the US, UK, Europe, and the GCC, Choco lets restaurateurs place orders and chat with all their suppliers in one app while converting orders into a supplier's preferred format (email, WhatsApp, text, fax, or direct ERP integration). Choco connects to supplier ERP systems such as Entree, NetSuite, QuickBooks, Microsoft Dynamics, Target Data System, NCR, Sage, and Odoo, and uses AI — including OrderAgent for multimodal order capture and VoiceAgent built on OpenAI's Realtime API — to turn emails, texts, images, and documents into structured, ERP-ready orders. Choco does not publish a public developer API; integration is delivered through managed ERP connections, and its public GitHub organization (chocoapp) hosts only internal data-engineering and infrastructure tooling
   rather than client SDKs or API specifications.
@@ -94,13 +123,24 @@ network: true
 overview: 'Choco is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Restaurant, Ordering, Food Distribution, Suppliers, and ERP Integration.
 
 
-  Choco''s developer surface includes support, engineering blog, and 8 more developer resources.'
-random_paper: 20
+  Choco''s developer surface includes support, engineering blog, and 13 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 14.0
+  composite: 16.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 17.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.87
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,21 +148,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 14.0
+    discoverability: 55.4
+    operational_transparency: 4.8
+  previous_composite: 16.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

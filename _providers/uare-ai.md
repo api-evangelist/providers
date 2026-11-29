@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -79,6 +83,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/uare-ai-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/uare-ai/terms/uare-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uare-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uare-ai/privacy/uare-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uare-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/uare-ai/compliance/uare-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/uare-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/uare-ai/eligibility/uare-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uare-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/uare-ai/ai-preferences/uare-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/uare-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/uare-ai/data-license/uare-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/uare-ai-data-license.yml
 created: '2026-07-17'
 description: Uare.ai is a consumer Individual AI platform founded by LivePerson founder Rob LoCascio that lets people build and own a personal AI trained on their own voice, knowledge, and experiences, organized by its proprietary Human Life Model across seven dimensions (Identity, World, Story, Mindset, Drive, Pattern, Growth). The company raised a $10.3M seed led by Mayfield and Boldstart Ventures in November 2025. Memberships are metered in Credits and include MCP tool integrations that connect an Individual AI to 1000+ applications, with iOS and Android apps alongside the web app at app.uare.ai. Uare.ai publishes no public developer API, API documentation, or SDKs as of July 2026.
 image: https://www.uare.ai/opengraph-image.png?opengraph-image.0w9t.9ytr8xqa.png
@@ -90,13 +124,24 @@ network: true
 overview: 'Uare.ai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Personal AI, Digital Twin, and Consumer.
 
 
-  Uare.ai''s developer surface includes engineering blog, pricing, signup flow, and 6 more developer resources.'
-random_paper: 4
+  Uare.ai''s developer surface includes engineering blog, pricing, signup flow, and 12 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 16.9
+  composite: 17.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 18.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.87
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -104,21 +149,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 16.9
+  previous_composite: 17.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -127,11 +173,11 @@ score:
 screenshot: https://apis.io/screenshots/uare-ai/uare-ai-2026-09-02T164708.png
 security:
 - kind: domain-security
-  name: Uare Ai Domain Security
+  name: Uare.ai Domain Security
   slug: uare-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Uare Ai Trust Center
+  name: Uare.ai Trust Center
   slug: uare-ai-trust-center
   summary_line: trust center published
 slug: uare-ai

@@ -13,32 +13,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 42.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.coinmarketcal.com
@@ -212,10 +217,10 @@ overview: 'CoinMarketCal is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   CoinMarketCal''s developer surface includes changelog, authentication, documentation, getting-started guide, pricing, support, and 19 more developer resources.'
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 15
-  name: Coinmarketcal Com Rate Limits
+  name: CoinMarketCal Rate Limits
   slug: coinmarketcal-com-rate-limits
 rules:
 - authorship: generated
@@ -232,21 +237,34 @@ rules:
   slug: coinmarketcal-com-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 39.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.37
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 33.8
+    contract_quality: 34.2
     developer_ergonomics: 47.6
-    discoverability: 58.9
-    operational_transparency: 63.2
+    discoverability: 66.1
+    operational_transparency: 57.1
+  previous_composite: 40.4
   provenance:
     conformance: derived
     contracts:
@@ -260,20 +278,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Coinmarketcal Com Authentication
+  name: CoinMarketCal Authentication
   slug: coinmarketcal-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Coinmarketcal Com Domain Security
+  name: CoinMarketCal Domain Security
   slug: coinmarketcal-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: coinmarketcal-com

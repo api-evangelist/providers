@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 19.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
-  name: Mcafee Agentic Access
+  name: McAfee (Trellix) Agentic Access
   operation_count: 61
   slug: mcafee-agentic-access
   summary_line: 61 operations · 28 acting
@@ -340,7 +344,7 @@ description: APIs for McAfee Enterprise security products and services. McAfee E
 finops:
 - has_sources: true
   method: generated
-  name: Mcafee Finops
+  name: McAfee (Trellix) Finops
   primary_unit: ''
   service_category: Cybersecurity Software
   slug: mcafee-finops
@@ -474,7 +478,7 @@ json_schemas:
   property_count: 5
   slug: mcafee-watchlist
 json_structures:
-- name: Mcafee Structure
+- name: McAfee (Trellix) Structure
   property_count: 0
   slug: mcafee-structure
 jsonld:
@@ -487,7 +491,7 @@ modified: '2026-05-19'
 name: McAfee (Trellix)
 nav: Providers
 network: true
-overview: 'McAfee (Trellix) publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alarms API, Authentication API, Cases API, and 23 more. Tagged areas include Antivirus, Cybersecurity, Endpoint Security, Security, and Threat Intelligence.
+overview: 'McAfee (Trellix) publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Alarms API, Authentication API, Cases API, and 23 more. Tagged areas include Antivirus, Cybersecurity, Endpoint Security, Security, and Threat Intelligence.
 
 
   The McAfee (Trellix) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -495,13 +499,13 @@ overview: 'McAfee (Trellix) publishes 26 API contracts indexed on the [APIs.io](
 
   McAfee (Trellix)''s developer surface includes authentication, support, and 14 more developer resources.'
 plans:
-- name: Mcafee Plans Pricing
+- name: McAfee (Trellix) Plans Pricing
   plan_count: 1
   slug: mcafee-plans-pricing
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 2
-  name: Mcafee Rate Limits
+  name: McAfee (Trellix) Rate Limits
   slug: mcafee-rate-limits
 rules:
 - authorship: generated
@@ -517,7 +521,24 @@ rules:
   slug: mcafee-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.8
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.45
   coverage:
     artifact_dirs: 18
     catalog_earned: 55.3
@@ -527,13 +548,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 9.8
-    contract_quality: 54.0
+    contract_quality: 60.8
     developer_ergonomics: 38.1
     discoverability: 71.4
-    operational_transparency: 10.5
-  previous_composite: 36.8
+    operational_transparency: 9.5
+  previous_composite: 36.4
   provenance:
     agentic_access: derived
     contracts:
@@ -546,9 +567,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -556,11 +577,11 @@ score:
 screenshot: https://apis.io/screenshots/mcafee/mcafee-2026-06-20T185056.png
 security:
 - kind: authentication
-  name: Mcafee Authentication
+  name: McAfee (Trellix) Authentication
   slug: mcafee-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Mcafee Domain Security
+  name: McAfee (Trellix) Domain Security
   slug: mcafee-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: mcafee

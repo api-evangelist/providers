@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -99,6 +103,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/qt-medical-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/qt-medical/terms/qt-medical-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qt-medical-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qt-medical/privacy/qt-medical-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qt-medical-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qt-medical/eligibility/qt-medical-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qt-medical-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/qt-medical/ai-preferences/qt-medical-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/qt-medical-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/qt-medical/data-license/qt-medical-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/qt-medical-data-license.yml
 coverage:
   checked: '2026-08-26'
   detail: QT Medical advertises "API available for EMR integration*** (Extra fee)" on its own PCA 500 page and an ADK for telehealth partners on its telehealth applications page, but ships no developer portal, no API reference and no machine-readable contract — both are obtained only by contacting sales@qtmedical.com, and the documented default EMR path is a manually uploaded PDF report.
@@ -126,21 +155,32 @@ network: true
 overview: 'QT Medical is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Medical Devices, and ECG.
 
 
-  QT Medical''s developer surface includes support, documentation, engineering blog, and 10 more developer resources.'
+  QT Medical''s developer surface includes support, documentation, engineering blog, and 15 more developer resources.'
 plans:
-- name: Qt Medical Plans Pricing
+- name: QT Medical Plans Pricing
   plan_count: 0
   slug: qt-medical-plans-pricing
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Qt Medical Rate Limits
+  name: QT Medical Rate Limits
   slug: qt-medical-rate-limits
 score:
   band: emerging
-  composite: 19.2
+  composite: 21.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.3
+      facet: regulatory
+      mean: 12.1
+      score: 14.1
+      weight: 0.15
+    base: 20.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.14
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -148,13 +188,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 19.2
+  previous_composite: 21.1
   provenance:
     conformance: first-party
   regulatory:
@@ -162,9 +202,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -173,7 +213,7 @@ score:
 screenshot: https://apis.io/screenshots/qt-medical/qt-medical-2026-09-02T152546.png
 security:
 - kind: domain-security
-  name: Qt Medical Domain Security
+  name: QT Medical Domain Security
   slug: qt-medical-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: qt-medical

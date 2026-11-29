@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -186,6 +190,16 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/zally/refs/heads/main/vocabulary/zally-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/zally/terms/zally-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zally-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/zally/data-license/zally-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zally-data-license.yml
 created: '2026-03-25'
 description: Zally is an open source API linter from Zalando that validates OpenAPI 2 and 3 specifications against configurable rule sets for API design consistency. It exposes a REST API, command-line interface, and web UI for checking API designs against Zalando's RESTful API Guidelines or custom rule sets.
 examples:
@@ -299,18 +313,18 @@ modified: '2026-05-19'
 name: Zally
 nav: Providers
 network: true
-overview: 'Zally publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Api Violations API, Review Statistics API, and Supported Rules API. Tagged areas include API Design, API Linting, API Quality, Open Source, and OpenAPI.
+overview: 'Zally publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Api Violations API, Review Statistics API, and Supported Rules API. Tagged areas include API Design, API Linting, API Quality, Open Source, and OpenAPI.
 
 
   The Zally catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Zally''s developer surface includes authentication, documentation, changelog, CLI, and 19 more developer resources.'
+  Zally''s developer surface includes authentication, documentation, changelog, CLI, and 21 more developer resources.'
 plans:
 - name: Zally Plans Pricing
   plan_count: 3
   slug: zally-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Zally Rate Limits
@@ -340,9 +354,26 @@ rules:
   slug: zally-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 41.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.74
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 67.2
     catalog_earned_first_party: 0.0
     catalog_gap: 47.9
@@ -350,13 +381,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 23.5
-    contract_quality: 61.6
+    contract_quality: 67.1
     developer_ergonomics: 44.0
     discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 39.5
+    operational_transparency: 35.7
+  previous_composite: 41.7
   provenance:
     agentic_access: derived
     contracts:
@@ -370,8 +401,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

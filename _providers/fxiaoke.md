@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Fxiaoke Open API v2 exposes CRM business objects (accounts, contacts, leads, opportunities, products, orders) and common services (approval workflows, directory/contact sync, business-data sync) a
@@ -178,6 +182,31 @@ common:
   title: ''
   type: Compliance
   url: security/fxiaoke-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/fxiaoke/terms/fxiaoke-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fxiaoke-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fxiaoke/privacy/fxiaoke-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fxiaoke-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fxiaoke/compliance/fxiaoke-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fxiaoke-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fxiaoke/eligibility/fxiaoke-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fxiaoke-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/fxiaoke/data-license/fxiaoke-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fxiaoke-data-license.yml
 created: '2026-07-17'
 description: Fxiaoke (纷享销客 / Fenxiang) is a Chinese enterprise SaaS company providing a connected, AI-driven "Agentic CRM" platform that spans marketing, sales, and customer service for 6,000+ enterprise customers across manufacturing, consumer goods, healthcare, and technology. Its Open API v2 platform (developer.fxiaoke.com) exposes CRM business objects (accounts, contacts, leads, opportunities, products, orders) and common services such as approval workflows, contact/directory sync, and business-data sync over a JSON/HTTP RPC interface hosted at open.fxiaoke.com. Authentication uses a self-built enterprise application (appId + appSecret + permanentCode) exchanged for a corp/app access token, alongside a modern OAuth 2.1 authorization server (PKCE, dynamic client registration) discoverable via RFC 8414 metadata. Backed by DCM Ventures and Qiming Venture Partners.
 finops:
@@ -197,12 +226,12 @@ network: true
 overview: 'Fxiaoke is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, CRM, Sales, and Marketing.
 
 
-  Fxiaoke''s developer surface includes documentation, API reference, getting-started guide, support, pricing, engineering blog, authentication, and 22 more developer resources.'
+  Fxiaoke''s developer surface includes documentation, API reference, getting-started guide, support, pricing, engineering blog, authentication, and 27 more developer resources.'
 plans:
 - name: Fxiaoke Plans Pricing
   plan_count: 3
   slug: fxiaoke-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 4
   name: Fxiaoke Rate Limits
@@ -214,9 +243,20 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 50.1
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 45.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.39
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -224,12 +264,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -237,7 +277,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 50.1
+  previous_composite: 48.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -246,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

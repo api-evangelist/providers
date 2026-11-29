@@ -1,15 +1,14 @@
 ---
 access_model:
-  confidence: high
+  confidence: medium
   gated: none
   gated_source:
   - onboarding
-  label: Paid · Open access
+  label: Open access
   onboarding: open
-  pricing: paid
+  pricing: unknown
   public: false
   source:
-  - finops
   - authentication
   - scopes
   - rate-limits
@@ -27,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The CHAOSS Metrics catalog is a community-maintained, structured reference of community-health metrics organized into focus areas (Common, DEI, Risk, Value, Evolution) plus metrics models that compose
@@ -276,6 +279,11 @@ common:
   title: ''
   type: WorkingGroups
   url: ''
+- group: other
+  href: https://artifacts.apis.io/chaoss/privacy/chaoss-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chaoss-privacy-policy.yml
 created: '2026-03-16'
 description: 'CHAOSS (Community Health Analytics in Open Source Software) is a Linux Foundation project that develops metrics, methodologies, software, and practitioner guides for measuring and improving open source community health and sustainability. It maintains a metrics catalog organized into focus areas (Common, DEI, Risk, Value, Evolution) plus metrics models, and ships the open source software that computes them: CollectOSS, a Python data-collection tool that stores forge data in PostgreSQL and exposes a 137-operation REST API of CHAOSS-aligned metrics, and GrimoireLab, a Python toolchain and OpenSearch dashboard that ingests 30+ data sources. Both are self-hosted — CHAOSS operates no hosted API and sells nothing. CHAOSS also runs the DEI Project Badging program and publishes practitioner guides for OSPOs, maintainers and funders. Augur, formerly the CHAOSS reference implementation, left the project in March 2026 and was superseded by CollectOSS.'
 features:
@@ -295,11 +303,11 @@ features:
 - name: Dashboards (8Knot, Bitergia)
 - name: SaaS Adopter Services
 finops:
-- has_sources: false
-  method: generated
-  name: Chaoss Finops
-  primary_unit: request
-  service_category: API
+- has_sources: true
+  method: derived
+  name: CHAOSS Finops
+  primary_unit: ''
+  service_category: ''
   slug: chaoss-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/chaoss.png
@@ -325,21 +333,21 @@ modified: '2026-09-05'
 name: CHAOSS
 nav: Providers
 network: true
-overview: 'CHAOSS publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Complexity API, DEI Badging API, Evolution API, and 9 more. Tagged areas include Analytics, Community Health, DEI, Linux Foundation, and Metrics.
+overview: 'CHAOSS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Complexity API, DEI Badging API, Evolution API, and 9 more. Tagged areas include Analytics, Community Health, DEI, Linux Foundation, and Metrics.
 
 
   The CHAOSS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CHAOSS''s developer surface includes documentation, GitHub presence, engineering blog, getting-started guide, YouTube channel, support, CLI, and 30 more developer resources.'
+  CHAOSS''s developer surface includes documentation, GitHub presence, engineering blog, getting-started guide, YouTube channel, support, CLI, and 31 more developer resources.'
 plans:
-- name: Chaoss Plans Pricing
+- name: CHAOSS Plans Pricing
   plan_count: 0
   slug: chaoss-plans-pricing
 random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Chaoss Rate Limits
+  name: CHAOSS Rate Limits
   slug: chaoss-rate-limits
 rules:
 - authorship: generated
@@ -355,15 +363,32 @@ rules:
     warn: 7
   slug: chaoss-rules
 scopes:
-- name: Chaoss Scopes
+- name: CHAOSS Scopes
   scope_count: 0
   slug: chaoss-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.4
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.34
+      facet: regulatory
+      mean: 12.1
+      score: 34.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.1
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -371,13 +396,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 38.3
+    contract_quality: 43.3
     developer_ergonomics: 63.7
     discoverability: 64.3
-    operational_transparency: 28.9
-  previous_composite: 39.4
+    operational_transparency: 28.6
+  previous_composite: 41.1
   provenance:
     conformance: derived
     contracts:
@@ -393,8 +418,8 @@ score:
     regime: Health
     regime_id: health
     score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -402,15 +427,15 @@ score:
 screenshot: https://apis.io/screenshots/chaoss/chaoss-2026-06-20T174222.png
 security:
 - kind: authentication
-  name: Chaoss Authentication
+  name: CHAOSS Authentication
   slug: chaoss-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Chaoss Domain Security
+  name: CHAOSS Domain Security
   slug: chaoss-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Chaoss Vulnerability Disclosure
+  name: CHAOSS Vulnerability Disclosure
   slug: chaoss-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 3

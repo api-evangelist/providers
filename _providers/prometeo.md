@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 37.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 10
   human_in_the_loop: 0
   name: Prometeo Agentic Access
   operation_count: 28
   slug: prometeo-agentic-access
-  summary_line: 28 operations · 11 acting
+  summary_line: 28 operations · 10 acting
 api_count: 1
 apis:
 - description: Government / fiscal data access - Colombia DIAN, Mexico SAT and CEP (payment receipt), and Uruguay BCU (central bank) filings and statements. Sandbox host fiscal.sandbox.prometeoapi.com.
@@ -62,6 +66,7 @@ apis:
   slug: prometeo-account-validation-api
 - baseURL: https://banking.prometeoapi.net
   baseurl_source: declared
+  conformant_ops: 0
   description: Bank account access, movements, transfers, credit cards, providers.
   name: Prometeo Banking API
   slug: prometeo-banking-api
@@ -303,6 +308,26 @@ common:
   title: ''
   type: Postman
   url: collections/prometeo.postman_collection.json
+- group: commercial
+  href: https://artifacts.apis.io/prometeo/terms/prometeo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prometeo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prometeo/compliance/prometeo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/prometeo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/prometeo/eligibility/prometeo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prometeo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/prometeo/data-license/prometeo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/prometeo-data-license.yml
 created: '2026-07-17'
 description: Prometeo is a LatAm-founded (Uruguay) fintech infrastructure company offering a single financial API over 7,500+ banking connections across the Americas. Products span banking data access, real-time account validation, cross-border pay-in / payout / FX, account-to-account payments, Mexican CURP identity, and fiscal data (DIAN / SAT / CEP / BCU). All products authenticate with an X-API-Key header and offer a mock-data sandbox.
 finops:
@@ -323,18 +348,18 @@ modified: '2026-07-17'
 name: Prometeo
 nav: Providers
 network: true
-overview: 'Prometeo publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Validation API, Banking API, Cross-Border API, and 3 more. Tagged areas include Open Banking, Payments, Fintech, Latin America, and Financial Data.
+overview: 'Prometeo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account Validation API, Banking API, Cross-Border API, and 3 more. Tagged areas include Open Banking, Payments, Fintech, Latin America, and Financial Data.
 
 
   The Prometeo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Prometeo''s developer surface includes authentication, documentation, engineering blog, sandbox, API reference, getting-started guide, support, and 33 more developer resources.'
+  Prometeo''s developer surface includes authentication, documentation, engineering blog, sandbox, API reference, getting-started guide, support, and 37 more developer resources.'
 plans:
 - name: Prometeo Plans Pricing
   plan_count: 2
   slug: prometeo-plans-pricing
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Prometeo Rate Limits
@@ -354,28 +379,45 @@ rules:
   slug: prometeo-rules
 score:
   band: developing
-  composite: 46.2
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 20.4
+      score: 25.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.57
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 51.9
+    contract_quality: 52.0
     developer_ergonomics: 62.5
     discoverability: 71.7
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 46.7
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -396,8 +438,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 25.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -78,6 +82,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/wib-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/wib/privacy/wib-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wib-privacy-policy.yml
 created: '2026-07-17'
 description: Wenspiredata is an enterprise cybersecurity vendor delivering all-in-one, zero-trust Privileged Remote Access Management (RPAM) for high-risk access. Its platform secures and governs remote privileged access for IT, OT, and third-party vendors, including air-gapped and industrial (OT) environments, and pairs with OsecT for OT-native intrusion detection and continuous visibility. Wenspiredata also offers security assessment services (external attack surface and internal vulnerability assessments) and helps organizations across manufacturing, telecom, finance, and healthcare meet regulatory compliance requirements. It was surfaced as a Techstars portfolio company and added to the API Evangelist network as a lead for enrichment; the company markets a demo-led enterprise product and does not publish a public developer API.
 image: https://asm.so/logo4.png
@@ -89,13 +98,24 @@ network: true
 overview: 'Wenspiredata is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Zero Trust, Privileged Access Management, and Remote Access.
 
 
-  Wenspiredata''s developer surface includes engineering blog, support, and 7 more developer resources.'
+  Wenspiredata''s developer surface includes engineering blog, support, and 8 more developer resources.'
 random_paper: 10
 score:
   band: emerging
-  composite: 11.4
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 12.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.12
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,21 +123,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 11.4
+  previous_composite: 11.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -126,11 +147,11 @@ score:
 screenshot: https://apis.io/screenshots/wib/wib-2026-09-02T170723.png
 security:
 - kind: domain-security
-  name: Wib Domain Security
+  name: Wenspiredata Domain Security
   slug: wib-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: trust-center
-  name: Wib Trust Center
+  name: Wenspiredata Trust Center
   slug: wib-trust-center
   summary_line: GDPR
 slug: wib

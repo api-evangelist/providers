@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -55,71 +59,306 @@ apis:
   baseurl_source: declared
   description: Endpoints related to the Account Management product
   name: Censys Account Management API
+  phrasing_intents:
+  - id: v3-accountmanagement-org-details
+    intent: Get an organization's details
+    question: What roles do the members of my organization hold?
+  - id: v3-accountmanagement-org-audit-log-events
+    intent: List an organization's audit log
+    question: Who changed settings in my organization recently?
+  - id: v3-accountmanagement-org-credits
+    intent: Get an organization's credit balance
+    question: How many credits does my organization have left?
+  - id: v3-accountmanagement-org-credits-usage
+    intent: Get an organization's credit usage
+    question: How much has my organization used of its credits this month?
+  - id: v3-accountmanagement-invite-user-to-org
+    intent: Invite a user to an organization
+    question: How do I add a new member to my organization by email?
+  - id: v3-accountmanagement-list-org-members
+    intent: List an organization's members
+    question: Who are the members of my organization?
+  - id: v3-accountmanagement-remove-org-member
+    intent: Remove a member from an organization
+    question: How do I remove someone from my organization?
+  - id: v3-accountmanagement-update-org-member
+    intent: Change a member's roles in an organization
+    question: How do I change someone's role in my organization?
+  phrasing_ops: 11
   slug: censys-account-management-api
 - baseURL: https://api.platform.censys.io
   baseurl_source: declared
   description: Endpoints related to the Adversary Investigation product
   name: Censys Adversary Investigation API
+  phrasing_intents:
+  - id: v3-threathunting-censeye-jobs-create
+    intent: Start a CensEye pivot analysis job
+    question: How do I run a CensEye pivot analysis on a host, web property or certificate?
+  - id: v3-threathunting-censeye-jobs-get
+    intent: Check a CensEye job's status
+    question: Has my CensEye pivot analysis job finished yet?
+  - id: v3-threathunting-censeye-job-results
+    intent: Get CensEye job results
+    question: What pivot field counts did my CensEye job return?
+  - id: v3-threathunting-get-host-observations-with-certificate
+    intent: See which hosts observed a certificate
+    question: Which hosts have been observed with a particular certificate?
+  - id: v3-threathunting-endpoint-observations-on-host
+    intent: Get endpoint hash history for a host
+    question: When did Censys last observe a favicon or banner hash on a host?
+  - id: v3-threathunting-fingerprint-observations-on-host
+    intent: Get fingerprint history for a host
+    question: Which fingerprint types can I query for a host?
+  - id: v3-threathunting-threats-on-host
+    intent: Get threat history for a host
+    question: When were threats detected on a host?
+  - id: v3-threathunting-scans-discovery
+    intent: Start a live discovery scan
+    question: How do I discover a currently unobserved service on an IP and port?
+  phrasing_ops: 11
   slug: censys-adversary-investigation-api
-- baseURL: https://api.platform.censys.io
-  baseurl_source: declared
+- baseURL: https://graph.data.censys.io
+  baseurl_source: contract
   description: The Asset Graphs API from Censys — 2 operation(s) for asset graphs.
   name: Censys Asset Graphs API
+  phrasing_intents:
+  - id: list-asset-graphs
+    intent: List asset graphs
+    question: Which asset graphs exist in my organization?
+  - id: create-asset-graph
+    intent: Create an asset graph
+    question: How do I get comprehensive visibility into my Internet-facing assets?
+  - id: delete-asset-graph
+    intent: Delete an asset graph
+    question: Can I permanently delete an asset graph and all its data?
+  - id: get-asset-graph
+    intent: Get an asset graph
+    question: What seeds and excluded assets does an asset graph have?
+  phrasing_ops: 4
   slug: censys-asset-graphs-api
-- baseURL: https://api.platform.censys.io
-  baseurl_source: declared
+- baseURL: https://graph.data.censys.io
+  baseurl_source: contract
   description: The Assets API from Censys — 2 operation(s) for assets.
   name: Censys Assets API
+  phrasing_intents:
+  - id: list-assets
+    intent: List assets from an attack surface execution
+    question: Which assets were discovered in my latest attack surface execution?
+  - id: get-asset
+    intent: Get full data for one asset
+    question: How was a specific asset discovered in my attack surface?
+  phrasing_ops: 2
   slug: censys-assets-api
 - baseURL: https://api.platform.censys.io
   baseurl_source: declared
   description: Endpoints related to the Collections product
   name: Censys Collections API
+  phrasing_intents:
+  - id: v3-collections-crud-list
+    intent: List saved collections
+    question: Which saved collections exist in my organization?
+  - id: v3-collections-crud-create
+    intent: Create a saved collection
+    question: How do I save a search as a reusable collection?
+  - id: v3-collections-crud-delete
+    intent: Delete a saved collection
+    question: How do I remove a saved collection?
+  - id: v3-collections-crud-get
+    intent: Get a saved collection
+    question: What query and status does a saved collection have?
+  - id: v3-collections-crud-update
+    intent: Update a saved collection
+    question: Can I change the query behind an existing collection?
+  - id: v3-collections-list-events
+    intent: List a collection's event history
+    question: What assets were added or removed from a collection over time?
+  - id: v3-collections-search-aggregate
+    intent: Aggregate a search within a collection
+    question: How do I count how many assets match a field in a collection?
+  - id: v3-collections-search-query
+    intent: Search a collection's assets
+    question: How do I find the hosts in a collection that match a Censys Query Language filter?
+  phrasing_ops: 8
   slug: censys-collections-api
-- baseURL: https://api.platform.censys.io
-  baseurl_source: declared
+- baseURL: https://graph.data.censys.io
+  baseurl_source: contract
   description: The Excluded Assets API from Censys — 2 operation(s) for excluded assets.
   name: Censys Excluded Assets API
+  phrasing_intents:
+  - id: list-excluded-assets
+    intent: List assets excluded from an asset graph
+    question: Which assets are excluded from my asset graph?
+  - id: create-excluded-asset
+    intent: Exclude an asset from an asset graph
+    question: How do I stop an asset from appearing in my asset graph?
+  - id: delete-excluded-asset
+    intent: Remove an asset exclusion from a graph
+    question: Can I undo an asset exclusion so it shows up again?
+  phrasing_ops: 3
   slug: censys-excluded-assets-api
 - baseURL: https://api.platform.censys.io
   baseurl_source: declared
   description: Endpoints related to the Global Data product
   name: Censys Global Data API
+  phrasing_intents:
+  - id: v3-globaldata-asset-certificate-list
+    intent: Look up several certificates by fingerprint
+    question: How do I look up a batch of certificates by their SHA-256 fingerprints?
+  - id: v3-globaldata-asset-certificate-list-post
+    intent: Look up several certificates by fingerprint
+    question: How do I fetch the details of a batch of certificates from Censys?
+  - id: v3-globaldata-asset-certificate-list-raw
+    intent: Download raw PEM certificates by fingerprint
+    question: How do I download the raw PEM-encoded certificate for a list of fingerprints?
+  - id: v3-globaldata-asset-certificate-list-raw-post
+    intent: Get several certificates as PEM
+    question: Can I get the raw PEM-encoded certificate data for a list of fingerprints?
+  - id: v3-globaldata-asset-certificate
+    intent: Look up one certificate by fingerprint
+    question: How do I look up a single certificate by its SHA-256 fingerprint?
+  - id: v3-globaldata-asset-certificate-raw
+    intent: Get one certificate as PEM
+    question: How do I download a single certificate's raw PEM format?
+  - id: v3-globaldata-asset-host-list
+    intent: Look up several hosts by IP
+    question: How do I look up a batch of hosts by IP address with the deprecated GET endpoint?
+  - id: v3-globaldata-asset-host-list-post
+    intent: Look up several IP hosts
+    question: How do I fetch metadata for a batch of hosts by IP address?
+  phrasing_ops: 23
   slug: censys-global-data-api
-- baseURL: https://api.platform.censys.io
-  baseurl_source: declared
+- baseURL: https://graph.data.censys.io
+  baseurl_source: contract
   description: The Graph Executions API from Censys — 2 operation(s) for graph executions.
   name: Censys Graph Executions API
+  phrasing_intents:
+  - id: list-graph-executions
+    intent: List asset graph executions
+    question: Which discovery executions have run on my asset graph?
+  - id: create-graph-execution
+    intent: Start an on-demand asset graph execution
+    question: How do I kick off a fresh discovery run on an asset graph?
+  - id: get-graph-execution
+    intent: Get an asset graph execution
+    question: What is the status and discovery stats of an asset graph execution?
+  phrasing_ops: 3
   slug: censys-graph-executions-api
-- baseURL: https://api.platform.censys.io
-  baseurl_source: declared
+- baseURL: https://graph.data.censys.io
+  baseurl_source: contract
   description: The Risks API from Censys — 1 operation(s) for risks.
   name: Censys Risks API
+  phrasing_intents:
+  - id: get-risk-metadata
+    intent: Get metadata for a risk
+    question: What does a particular risk ID mean?
+  phrasing_ops: 1
   slug: censys-risks-api
-- baseURL: https://api.platform.censys.io
-  baseurl_source: declared
+- baseURL: https://graph.data.censys.io
+  baseurl_source: contract
   description: The Seeds API from Censys — 2 operation(s) for seeds.
   name: Censys Seeds API
+  phrasing_intents:
+  - id: list-seeds
+    intent: List seeds in an asset graph
+    question: What seeds are configured for my asset graph?
+  - id: create-seed
+    intent: Add a seed to an asset graph
+    question: How do I seed an asset graph with a domain or IP?
+  - id: delete-seed
+    intent: Remove a seed from an asset graph
+    question: How do I remove a seed from a graph?
+  phrasing_ops: 3
   slug: censys-seeds-api
-- baseURL: https://api.platform.censys.io
-  baseurl_source: declared
+- baseURL: https://graph.data.censys.io
+  baseurl_source: contract
   description: The Shards API from Censys — 1 operation(s) for shards.
   name: Censys Shards API
+  phrasing_intents:
+  - id: list-shards
+    intent: List shards of a completed graph execution
+    question: How do I get the shards of a completed asset graph execution?
+  phrasing_ops: 1
   slug: censys-shards-api
 - baseURL: https://api.platform.censys.io
   baseurl_source: declared
   description: Endpoints related to the Supply Chain Intelligence product
   name: Censys Supply Chain Intelligence API
+  phrasing_intents:
+  - id: v1-supply-chain-list-supply-chains
+    intent: List supply chains in an organization
+    question: Which supply chains does my organization have?
+  - id: v1-supply-chain-search-suppliers
+    intent: Search suppliers by keyword
+    question: How do I find suppliers whose name contains a keyword?
+  - id: v1-supply-chain-add-suppliers
+    intent: Add suppliers to a supply chain
+    question: How do I add suppliers to a supply chain?
+  - id: v1-supply-chain-remove-supplier
+    intent: Remove a supplier from a supply chain
+    question: How do I remove a supplier from a supply chain?
+  phrasing_ops: 4
   slug: censys-supply-chain-intelligence-api
 - baseURL: https://api.platform.censys.io
   baseurl_source: declared
   description: Endpoints related to asset tagging and commenting
   name: Censys Tags and Comments API
+  phrasing_intents:
+  - id: v3-comments-list-comments
+    intent: List comments on assets
+    question: Which comments have been left on a particular asset?
+  - id: v3-comments-create-comment
+    intent: Comment on an asset
+    question: How do I annotate a host or certificate with a note?
+  - id: v3-comments-delete-comment
+    intent: Delete a comment
+    question: How do I remove a comment from an asset?
+  - id: v3-comments-update-comment
+    intent: Edit a comment
+    question: Can I correct a typo in a comment I wrote?
+  - id: v3-tags-list-tags
+    intent: List organization tags
+    question: What tags exist in my organization?
+  - id: v3-tags-create-tag
+    intent: Create an organization tag
+    question: How do I create a tag to group assets?
+  - id: v3-tags-delete-tag
+    intent: Delete a tag and its assignments
+    question: How do I remove a tag from every asset it is assigned to?
+  - id: v3-tags-get-tag
+    intent: Get a tag by ID or name
+    question: What are the details of a specific tag?
+  phrasing_ops: 12
   slug: censys-tags-and-comments-api
 - baseURL: https://api.platform.censys.io
   baseurl_source: declared
   description: Endpoints related to the Adversary Investigation product
   name: Censys Threat Hunting API
+  phrasing_intents:
+  - id: v3-threathunting-censeye-jobs-list
+    intent: List CensEye pivot analysis jobs
+    question: Which CensEye pivot analysis jobs has my organization run?
+  - id: v3-threathunting-censeye-jobs-create
+    intent: Start a CensEye pivot analysis job
+    question: How do I run a pivot analysis on a host to find related assets?
+  - id: v3-threathunting-censeye-jobs-get
+    intent: Check a CensEye job's status
+    question: Has my CensEye pivot analysis job finished?
+  - id: v3-threathunting-censeye-job-results
+    intent: Get results of a CensEye job
+    question: Where do I get the pivot field counts from a completed CensEye job?
+  - id: v3-threathunting-get-host-observations-with-certificate
+    intent: See which hosts observed a certificate
+    question: Which hosts have been observed with a given certificate?
+  - id: v3-threathunting-endpoint-observations-on-host
+    intent: Get a host's endpoint hash history
+    question: What service endpoint hashes has a host had over time?
+  - id: v3-threathunting-fingerprint-observations-on-host
+    intent: Get a host's fingerprint history
+    question: Which fingerprint hashes has a host had over time?
+  - id: v3-threathunting-threats-on-host
+    intent: Get threat history for a host
+    question: When were threats detected on a host?
+  phrasing_ops: 13
   slug: censys-threat-hunting-api
 artifact_total: 3545
 collections:
@@ -363,6 +602,31 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/censys-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/censys/terms/censys-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/censys-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/censys/privacy/censys-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/censys-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/censys/eligibility/censys-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/censys-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/censys/ai-preferences/censys-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/censys-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/censys/data-license/censys-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/censys-data-license.yml
 created: '2026-05-28'
 description: Censys is an internet intelligence and attack surface management platform that continuously scans the public IPv4 space, IPv6 announced ranges, and the global certificate transparency ecosystem to produce a comprehensive public dataset of internet-connected hosts, services, certificates, and web properties. The Censys Platform exposes this data through a unified REST API supporting host/web/certificate search, collections, threat hunting, adversary investigation, asset graph traversal, and supply-chain intelligence — making it a primary alternative to Shodan for security researchers, SOC teams, threat hunters, and attack-surface management programs.
 examples:
@@ -10798,18 +11062,18 @@ modified: '2026-05-29'
 name: Censys
 nav: Providers
 network: true
-overview: 'Censys publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Management API, Adversary Investigation API, Asset Graphs API, and 11 more. Tagged areas include Security, Internet Intelligence, Attack Surface Management, Threat Hunting, and Threat Intelligence.
+overview: 'Censys publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Account Management API, Adversary Investigation API, Asset Graphs API, and 11 more. Tagged areas include Security, Internet Intelligence, Attack Surface Management, Threat Hunting, and Threat Intelligence.
 
 
   The Censys catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Censys'' developer surface includes authentication, developer portal, signup flow, pricing, engineering blog, support, CLI, and 26 more developer resources.'
+  Censys'' developer surface includes authentication, developer portal, signup flow, pricing, engineering blog, support, CLI, and 31 more developer resources.'
 plans:
 - name: Censys Plans Pricing
   plan_count: 5
   slug: censys-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 8
   name: Censys Rate Limits
@@ -10839,24 +11103,47 @@ rules:
     warn: 30
   slug: censys-spectral-rules
 score:
-  band: strong
-  composite: 66.1
+  band: exemplar
+  composite: 68.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.7
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 32
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 27.3
-    contract_quality: 64.7
+    contract_quality: 77.5
     developer_ergonomics: 70.2
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 63.8
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 68.7
   provenance:
     agentic_access: derived
     contracts:
@@ -10870,8 +11157,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

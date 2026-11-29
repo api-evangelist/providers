@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Posh's customer-facing HTTP API, served from the same gateway that backs the Posh Portal. Posh describes it on its portal page as a "powerful API" that "automates custom reporting" and connects the po
@@ -138,6 +142,31 @@ common:
   title: ''
   type: SecondaryMarketListing
   url: https://forgeglobal.com/posh_stock/
+- group: commercial
+  href: https://artifacts.apis.io/posh/terms/posh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/posh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/posh/privacy/posh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/posh-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/posh/eligibility/posh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/posh-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/posh/ai-preferences/posh-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/posh-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/posh/data-license/posh-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/posh-data-license.yml
 coverage:
   checked: '2026-08-26'
   detail: 'Posh runs a real, live API gateway at api.poshdevelopment.com whose reference surface at /api-docs returns HTTP 403 with the body "RBAC: access denied", so the contract is readable only to an authenticated tenant of the Posh Portal — there is no public developer portal, docs host or spec anywhere on posh.ai or poshdevelopment.com.'
@@ -164,21 +193,32 @@ network: true
 overview: 'Posh is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Conversational AI, AI Agents, Banking, and Credit Union.
 
 
-  Posh''s developer surface includes signup flow, engineering blog, support, and 17 more developer resources.'
+  Posh''s developer surface includes signup flow, engineering blog, support, and 22 more developer resources.'
 plans:
 - name: Posh Plans Pricing
   plan_count: 0
   slug: posh-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Posh Rate Limits
   slug: posh-rate-limits
 score:
   band: thin
-  composite: 27.7
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 20.4
+      score: 26.7
+      weight: 0.15
+    base: 27.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.4
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -186,12 +226,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -199,7 +239,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.7
+  previous_composite: 28.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -217,8 +257,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 26.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Sandboxaq Agentic Access
+  name: SandboxAQ Agentic Access
   operation_count: 55
   slug: sandboxaq-agentic-access
   summary_line: 55 operations · 9 acting
@@ -375,6 +379,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/sandboxaq-flint-ai-platform-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/sandboxaq/terms/sandboxaq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sandboxaq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sandboxaq/privacy/sandboxaq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sandboxaq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sandboxaq/eligibility/sandboxaq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sandboxaq-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sandboxaq/ai-preferences/sandboxaq-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sandboxaq-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sandboxaq/data-license/sandboxaq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sandboxaq-data-license.yml
 created: '2026-08-02'
 description: 'SandboxAQ (SB Technology, Inc.) builds Large Quantitative Models (LQMs) — AI systems that fuse physics, chemistry and proprietary scientific data — and ships them as commercial platforms with public developer surfaces. Three product lines carry callable APIs: AQtive Guard, a cryptography and non-human-identity posture-management platform (built on the Cryptosense analyzer) exposing a GraphQL API at /api/v2 plus a fleet of language and network sensors; Flint AI, an AI-agent security platform whose Platform API is a documented OpenAPI 3.0.3 contract over an inventory graph of agents, models, tools and MCP servers, paired with the flintai CLI and a Python guardrails SDK; and the SandboxAQ MCP Server, a per-tenant OAuth-protected Model Context Protocol endpoint that exposes the AQCat adsorption and AQPotency proteochemometric potency models as tools for LLM clients.'
 image: https://cdn.prod.website-files.com/622a3cfaa89636b753810f04/623911fca65004cb868ec3ec_SandboxAQ-social-share.jpg
@@ -387,14 +416,14 @@ modified: '2026-08-02'
 name: SandboxAQ
 nav: Providers
 network: true
-overview: 'SandboxAQ publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aispm Agents API, Aispm Dashboard API, Aispm Guardrails API, and 18 more. Tagged areas include Company, Artificial Intelligence, Security, Cryptography, and Post-Quantum Cryptography.
+overview: 'SandboxAQ publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Aispm Agents API, Aispm Dashboard API, Aispm Guardrails API, and 18 more. Tagged areas include Company, Artificial Intelligence, Security, Cryptography, and Post-Quantum Cryptography.
 
 
   The SandboxAQ catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SandboxAQ''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, CLI, and 29 more developer resources.'
-random_paper: 1
+  SandboxAQ''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, CLI, and 34 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -409,10 +438,27 @@ rules:
     warn: 10
   slug: sandboxaq-rules
 score:
-  band: developing
-  composite: 51.0
+  band: strong
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 51.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.73
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -420,13 +466,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 54.8
+    contract_quality: 66.1
     developer_ergonomics: 73.8
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 51.0
+    operational_transparency: 19.0
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -442,9 +488,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -452,11 +498,11 @@ score:
 screenshot: https://apis.io/screenshots/sandboxaq/sandboxaq-2026-08-17T081721.png
 security:
 - kind: authentication
-  name: Sandboxaq Authentication
+  name: SandboxAQ Authentication
   slug: sandboxaq-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Sandboxaq Domain Security
+  name: SandboxAQ Domain Security
   slug: sandboxaq-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

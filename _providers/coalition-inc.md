@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,38 +20,43 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Coalition Inc Agentic Access
+  name: Coalition Agentic Access
   operation_count: 7
   slug: coalition-inc-agentic-access
   summary_line: 7 operations
-api_count: 2
+api_count: 1
 apis:
 - description: Partner-gated REST API that brokers and distribution partners use to rate, quote, bind, generate documents (quote PDF, Coalition Risk Assessment, signature bundle, specimen policy), and manage renewal
   name: Coalition Active Insurance API
   slug: active-insurance-api
 - baseURL: https://ess-api.coalitioninc.com
   baseurl_source: declared
+  conformant_ops: 5
   description: The Cve API from Coalition — 7 operation(s) for cve.
   name: Coalition Cve API
   slug: coalition-inc-cve-api
@@ -206,7 +211,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Coalition Inc Finops
+  name: Coalition Finops
   primary_unit: policy
   service_category: Insurance / Developer API
   slug: coalition-inc-finops
@@ -230,7 +235,7 @@ modified: '2026-05-25'
 name: Coalition
 nav: Providers
 network: true
-overview: 'Coalition publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cve API, and 1 more. Tagged areas include Cyber Insurance, Insurance, Insurtech, Risk Management, and Cybersecurity.
+overview: 'Coalition publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Cve API, and 1 more. Tagged areas include Cyber Insurance, Insurance, Insurtech, Risk Management, and Cybersecurity.
 
 
   The Coalition catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -238,13 +243,13 @@ overview: 'Coalition publishes 2 API contracts indexed on the [APIs.io](https://
 
   Coalition''s developer surface includes engineering blog, YouTube channel, and 27 more developer resources.'
 plans:
-- name: Coalition Inc Plans Pricing
+- name: Coalition Plans Pricing
   plan_count: 3
   slug: coalition-inc-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 3
-  name: Coalition Inc Rate Limits
+  name: Coalition Rate Limits
   slug: coalition-inc-rate-limits
 rules:
 - authorship: unmarked
@@ -272,9 +277,20 @@ rules:
   slug: coalition-inc-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.26
+      facet: regulatory
+      mean: 16.6
+      score: 14.9
+      weight: 0.15
+    base: 34.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.65
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 55.9
     catalog_earned_first_party: 0.0
     catalog_gap: 59.1
@@ -282,13 +298,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 59.0
+    contract_quality: 68.2
     developer_ergonomics: 23.8
-    discoverability: 58.0
-    operational_transparency: 18.4
-  previous_composite: 33.3
+    discoverability: 58.9
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     contracts:
@@ -302,8 +324,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 14.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -312,11 +334,11 @@ score:
 screenshot: https://apis.io/screenshots/coalition-inc/coalition-inc-2026-06-20T174644.png
 security:
 - kind: domain-security
-  name: Coalition Inc Domain Security
+  name: Coalition Domain Security
   slug: coalition-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Coalition Inc Vulnerability Disclosure
+  name: Coalition Vulnerability Disclosure
   slug: coalition-inc-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: coalition-inc

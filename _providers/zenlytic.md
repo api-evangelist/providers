@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.2
-  scored_at: '2026-11-06'
+  score: 45.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.zenlytic.com
@@ -145,6 +149,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/zenlytic/terms/zenlytic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zenlytic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zenlytic/privacy/zenlytic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zenlytic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zenlytic/eligibility/zenlytic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zenlytic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zenlytic/ai-preferences/zenlytic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zenlytic-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zenlytic/data-license/zenlytic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zenlytic-data-license.yml
 created: '2026-07-17'
 description: Zenlytic is an AI-powered business intelligence platform built around Zoë, an autonomous AI data analyst that turns natural-language questions into verified, governed insights and business-ready artifacts (dashboards, decks, models, and reports). It connects to cloud warehouses (Snowflake, BigQuery, Redshift, Databricks, Azure Synapse), builds a semantic context layer from schemas and query history, and answers with full lineage so every result is traceable to its source tables, filters, and metrics. Developers integrate Zenlytic through its open-source metrics-layer Python library, an iframe embedding surface with a signed-URL REST endpoint for external users, SSO (Microsoft Entra, Okta), and experimental MCP connectors that let Zoë call tools in the surrounding data stack. Zenlytic is backed by Bain Capital Ventures.
 image: https://zenlytic.com/assets/images/social-card.png
@@ -163,8 +192,8 @@ overview: 'Zenlytic publishes 1 API contract indexed on the [APIs.io](https://ap
   The Zenlytic catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Zenlytic''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 14 more developer resources.'
-random_paper: 18
+  Zenlytic''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 19 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -180,9 +209,26 @@ rules:
   slug: zenlytic-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.31
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -190,13 +236,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 53.9
+    contract_quality: 60.7
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 43.5
+    operational_transparency: 19.0
+  previous_composite: 45.3
   provenance:
     contracts:
       callable: 100.0
@@ -210,9 +256,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

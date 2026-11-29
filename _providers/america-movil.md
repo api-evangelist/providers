@@ -18,6 +18,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,28 +27,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: America Movil Agentic Access
+  name: América Móvil Agentic Access
   operation_count: 4
   slug: america-movil-agentic-access
   summary_line: 4 operations · 2 acting
@@ -333,6 +338,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.claro.com.br/privacidade
+- group: other
+  href: https://artifacts.apis.io/america-movil/privacy/america-movil-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/america-movil-privacy-policy.yml
 created: '2026-07-25'
 description: 'América Móvil, S.A.B. de C.V. is the largest telecommunications group in Latin America, headquartered in Mexico City and controlled by the Slim family. It serves roughly 331 million wireless subscribers and 79 million fixed revenue-generating units across 23 countries (2025 Form 20-F), operating as Telcel and Telmex in its home market of Mexico, as Claro across most of Latin America and the Caribbean, and as the majority owner of A1 Telekom Austria Group in Central and Eastern Europe. In the value chain it is a mobile network operator and fixed-line carrier — it owns the spectrum, the radio access network, the SIM estate and the subscriber identity records that network APIs monetize, and it does not resell anyone else''s connectivity. Its API posture is the classic carrier posture: there is no corporate developer portal at americamovil.com (the domain is an investor-relations site and returns 403 to non-browser clients; developer.*, developers.*, docs.*, api.* and opengateway.*
   subdomains do not resolve), and the only real API surface in the group sits inside one operating company — Claro Brasil''s "Claro Insight" marketplace at claroinsight.com.br, a registration-gated catalog of 14 network and identity APIs including CAMARA-aligned SIM Swap, Number Verification and Device Location. In Mexico, Telcel launched GSMA Open Gateway on 28 May 2025 alongside Altán Redes, AT&T Mexico and Telefónica Mexico with three APIs — SIM Swap, Number Verification and Device Location — but publishes no portal, no specification and no sandbox, only a business sales contact form. América Móvil is a GSMA Open Gateway participant and was named in Ericsson''s September 2024 launch of the Aduna network-API joint venture, but it is absent from the final twelve-CSP equity structure completed in July 2025; in Brazil its CAMARA APIs reach developers through the CPaaS aggregator Infobip. Outside the Brazilian marketplace, América Móvil is partner-gated and sales-led, and is reachable by most
@@ -340,7 +350,7 @@ description: 'América Móvil, S.A.B. de C.V. is the largest telecommunications 
 finops:
 - has_sources: true
   method: derived
-  name: America Movil Finops
+  name: América Móvil Finops
   primary_unit: ''
   service_category: ''
   slug: america-movil-finops
@@ -351,21 +361,21 @@ modified: '2026-07-25'
 name: América Móvil
 nav: Providers
 network: true
-overview: 'América Móvil publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Check SIM swap API, Device Locations API, Location verification API, and 13 more. Tagged areas include Telecommunications, Mexico, Latin America, Mobile Network Operator, and Network APIs.
+overview: 'América Móvil publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Check SIM swap API, Device Locations API, Location verification API, and 13 more. Tagged areas include Telecommunications, Mexico, Latin America, Mobile Network Operator, and Network APIs.
 
 
   The América Móvil catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  América Móvil''s developer surface includes authentication, documentation, signup flow, FAQ, privacy policy, engineering blog, changelog, and 38 more developer resources.'
+  América Móvil''s developer surface includes authentication, documentation, signup flow, FAQ, privacy policy, engineering blog, changelog, and 39 more developer resources.'
 plans:
-- name: America Movil Plans
+- name: América Móvil Plans
   plan_count: 2
   slug: america-movil-plans
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 4
-  name: America Movil Rate Limits
+  name: América Móvil Rate Limits
   slug: america-movil-rate-limits
 rules:
 - authorship: generated
@@ -381,15 +391,32 @@ rules:
     warn: 2
   slug: america-movil-rules
 scopes:
-- name: America Movil Scopes
+- name: América Móvil Scopes
   scope_count: 2
   slug: america-movil-scopes
   summary_line: 2 scopes · clientCredentials
 score:
   band: strong
-  composite: 57.4
+  composite: 55.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.68
+      facet: regulatory
+      mean: 20.4
+      score: 38.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 50.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.53
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 38
     catalog_earned: 59.5
     catalog_earned_first_party: 20.0
     catalog_gap: 55.5
@@ -397,12 +424,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 56.5
+    contract_quality: 58.3
     developer_ergonomics: 54.2
     discoverability: 69.6
-    operational_transparency: 55.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -410,7 +437,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 57.4
+  previous_composite: 55.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -426,9 +453,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 43.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -436,11 +463,11 @@ score:
 screenshot: https://apis.io/screenshots/america-movil/america-movil-2026-08-07T161348.png
 security:
 - kind: authentication
-  name: America Movil Authentication
+  name: América Móvil Authentication
   slug: america-movil-authentication
   summary_line: apiKey/http/oauth2 · 4 schemes
 - kind: domain-security
-  name: America Movil Domain Security
+  name: América Móvil Domain Security
   slug: america-movil-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

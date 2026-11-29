@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -24,44 +25,100 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 66
+- acting_count: 76
   human_in_the_loop: 9
   name: Amazon Comprehend Agentic Access
-  operation_count: 84
+  operation_count: 94
   slug: amazon-comprehend-agentic-access
-  summary_line: 84 operations · 66 acting · 9 human-in-the-loop
-api_count: 1
+  summary_line: 94 operations · 76 acting · 9 human-in-the-loop
+api_count: 2
 apis:
 - baseURL: https://comprehend.amazonaws.com
   baseurl_source: declared
   description: The Amazon Comprehend API from Amazon Comprehend — 84 operation(s) for amazon comprehend.
   name: Amazon Comprehend Amazon Comprehend API
+  phrasing_intents:
+  - id: BatchDetectDominantLanguage
+    intent: Detect the dominant language of a batch of documents
+    question: How do I find the main language of a batch of text documents?
+  - id: BatchDetectEntities
+    intent: Detect named entities in a batch of documents
+    question: How do I find people, places and organizations mentioned in a batch of documents?
+  - id: BatchDetectKeyPhrases
+    intent: Detect key phrases in a batch of documents
+    question: How do I find the most important noun phrases in a batch of documents?
+  - id: BatchDetectSentiment
+    intent: Detect sentiment across a batch of documents
+    question: How do I get the overall sentiment of a batch of documents?
+  - id: BatchDetectSyntax
+    intent: Detect syntax and parts of speech in a batch
+    question: How do I find the grammatical structure and parts of speech in a batch of documents?
+  - id: BatchDetectTargetedSentiment
+    intent: Detect sentiment toward entities in a batch
+    question: How do I find out how people feel about specific entities mentioned in a batch of documents?
+  - id: ClassifyDocument
+    intent: Classify a single document in real time
+    question: How do I classify one document with a custom classifier in real time?
+  - id: ContainsPiiEntities
+    intent: Check text for PII entities
+    question: Does this text contain personally identifiable information?
+  phrasing_ops: 84
   slug: amazon-comprehend-amazon-comprehend-api
 - baseURL: https://comprehend.amazonaws.com
   baseurl_source: declared
   description: The Comprehend Operations API from Amazon Comprehend — 1 operation(s) for comprehend operations.
   name: Amazon Comprehend Comprehend Operations API
+  phrasing_intents:
+  - id: ClassifyDocument
+    intent: Classify a single document in real time
+    question: How do I classify one document with a custom classifier?
+  - id: ContainsPiiEntities
+    intent: Check text for PII entities
+    question: Does this text contain personally identifiable information?
+  - id: DetectDominantLanguage
+    intent: Detect the dominant language of text
+    question: What language is a piece of text written in?
+  - id: DetectEntities
+    intent: Detect named entities in text
+    question: What named entities like people and locations are in a text?
+  - id: DetectKeyPhrases
+    intent: Detect key noun phrases in text
+    question: What are the key phrases in a piece of text?
+  - id: DetectPiiEntities
+    intent: Detect personally identifiable information
+    question: What PII like phone numbers and bank account numbers are in text?
+  - id: DetectSentiment
+    intent: Detect sentiment in text
+    question: Is this text positive, negative or neutral?
+  - id: DetectSyntax
+    intent: Detect syntax and parts of speech
+    question: What parts of speech are in a sentence?
+  phrasing_ops: 10
   slug: amazon-comprehend-operations-api
-artifact_total: 1193
+artifact_total: 1205
 collections:
 - collection_type: open
   name: 'Amazon Comprehend #X Amz Target=Comprehend 20171127.BatchDetectDominantLanguage #X Amz Target=Comprehend 20171127.BatchDetectDominantLanguage #X Amz Target=Comprehend 20171127.BatchDetectDominantLanguage API'
@@ -317,6 +374,101 @@ collections:
   slug: open-amazon-comprehend-x-amz-target-comprehend-20171127-updateflywheel-api
 common:
 - group: commercial
+  href: https://artifacts.apis.io/amazon-comprehend/finops/amazon-comprehend-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amazon-comprehend-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-comprehend/rate-limits/amazon-comprehend-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-comprehend-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-comprehend/rules/amazon-comprehend-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-comprehend-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-comprehend/rules/amazon-comprehend-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-comprehend-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-comprehend/rules/amazon-comprehend-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-comprehend-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-comprehend/json-ld/amazon-comprehend-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-comprehend-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-comprehend/vocabulary/amazon-comprehend-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-comprehend-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-comprehend/data-model/amazon-comprehend-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-comprehend-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-comprehend/cli/amazon-comprehend-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-comprehend-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-comprehend/changelog/amazon-comprehend-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-comprehend-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-comprehend/conventions/amazon-comprehend-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-comprehend-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-comprehend/conventions/amazon-comprehend-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-comprehend-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/comprehend/latest/dg/comprehend-availability-change.html
+- group: other
+  href: https://artifacts.apis.io/amazon-comprehend/hosts/amazon-comprehend-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-comprehend-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-comprehend/vendors/amazon-comprehend-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-comprehend-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-comprehend/packages/amazon-comprehend-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-comprehend-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: commercial
   title: ''
   type: Pricing
   url: https://aws.amazon.com/comprehend/pricing/
@@ -460,6 +612,21 @@ common:
   title: ''
   type: LLMsFull
   url: llms/amazon-comprehend-llms-full.txt
+- group: commercial
+  href: https://artifacts.apis.io/amazon-comprehend/terms/amazon-comprehend-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-comprehend-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-comprehend/privacy/amazon-comprehend-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-comprehend-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-comprehend/ai-preferences/amazon-comprehend-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-comprehend-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon Comprehend is a natural language processing (NLP) service that uses machine learning to uncover information in unstructured data. The service can identify critical elements in data, including references to language, people, and places. It provides entity recognition, sentiment analysis, key phrase extraction, language detection, topic modeling, PII detection, and custom classification capabilities for text documents at scale.
 examples:
@@ -1311,9 +1478,39 @@ integrations:
 - description: Use Comprehend in AWS Glue ETL jobs for large-scale document processing pipelines.
   name: AWS Glue
 json_schemas:
+- name: ClassifyDocumentRequest
+  property_count: 4
+  slug: amazon-comprehend-classify-document-request
+- name: ClassifyDocumentResponse
+  property_count: 6
+  slug: amazon-comprehend-classify-document-response
+- name: CreateDocumentClassifierRequest
+  property_count: 13
+  slug: amazon-comprehend-create-document-classifier-request
+- name: CreateEntityRecognizerRequest
+  property_count: 11
+  slug: amazon-comprehend-create-entity-recognizer-request
+- name: DetectDominantLanguageResponse
+  property_count: 1
+  slug: amazon-comprehend-detect-dominant-language-response
+- name: DetectEntitiesRequest
+  property_count: 5
+  slug: amazon-comprehend-detect-entities-request
+- name: DetectEntitiesResponse
+  property_count: 5
+  slug: amazon-comprehend-detect-entities-response
+- name: DetectToxicContentRequest
+  property_count: 2
+  slug: amazon-comprehend-detect-toxic-content-request
 - name: Amazon Comprehend Entity
   property_count: 5
   slug: amazon-comprehend-entity
+- name: StartEntitiesDetectionJobRequest
+  property_count: 11
+  slug: amazon-comprehend-start-entities-detection-job-request
+- name: StartKeyPhrasesDetectionJobRequest
+  property_count: 9
+  slug: amazon-comprehend-start-key-phrases-detection-job-request
 - name: AnyLengthString
   property_count: 0
   slug: openapi.yml-any-length-string
@@ -3740,13 +3937,13 @@ modified: '2026-06-20'
 name: Amazon Comprehend
 nav: Providers
 network: true
-overview: 'Amazon Comprehend publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Amazon Comprehend API and Comprehend Operations API. Tagged areas include Amazon Web Services, Machine Learning, Natural Language Processing, and Text Analysis.
+overview: 'Amazon Comprehend is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Amazon Comprehend API and Comprehend Operations API. Tagged areas include Amazon Web Services, Machine Learning, Natural Language Processing, and Text Analysis.
 
 
-  The Amazon Comprehend catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Comprehend catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Comprehend''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 25 more developer resources.'
+  Amazon Comprehend''s developer surface includes CLI, changelog, getting-started guide, pricing, authentication, developer portal, documentation, and 48 more developer resources.'
 plans:
 - name: Amazon Comprehend Plans Pricing
   plan_count: 4
@@ -3754,7 +3951,11 @@ plans:
 - name: Amazon Comprehend Price Estimates
   plan_count: 0
   slug: amazon-comprehend-price-estimates
-random_paper: 0
+random_paper: 10
+rate_limits:
+- limit_count: 2
+  name: Amazon Comprehend Rate Limits
+  slug: amazon-comprehend-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -3768,6 +3969,18 @@ rules:
     warn: 4
   slug: amazon-comprehend-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon Comprehend API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-comprehend-rules
+- authorship: generated
   effective_rule_count: 68
   extends:
   - spectral:oas
@@ -3780,37 +3993,54 @@ rules:
     warn: 15
   slug: amazon-comprehend-spectral-rules
 score:
-  band: strong
-  composite: 60.3
+  band: exemplar
+  composite: 72.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.8
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 67.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 48.0
+    artifact_dirs: 44
+    catalog_earned: 84.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 61.8
-    developer_ergonomics: 52.4
-    discoverability: 64.3
-    operational_transparency: 28.9
+    contract_quality: 79.3
+    developer_ergonomics: 66.7
+    discoverability: 66.1
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.7
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 2
+      marker_coverage: 66.7
+      total: 3
     mcp: derived
   regulatory:
     applies: true
@@ -3822,8 +4052,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

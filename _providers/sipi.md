@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: flavored
     agent_skills: unknown
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Sipi Agentic Access
+  name: GitDealFlow Agentic Access
   operation_count: 13
   slug: sipi-agentic-access
   summary_line: 13 operations · 5 acting
@@ -63,6 +67,7 @@ apis:
   slug: sipi-approvals-api
 - baseURL: https://sipi.bot
   baseurl_source: spec
+  conformant_ops: 0
   description: Live spend activity, budget status, and dashboard aggregates
   name: GitDealFlow Budget API
   slug: sipi-budget-api
@@ -78,10 +83,11 @@ apis:
   slug: sipi-rules-api
 - baseURL: https://sipi.bot
   baseurl_source: spec
+  conformant_ops: 1
   description: Service health and metadata
   name: GitDealFlow System API
   slug: sipi-system-api
-artifact_total: 22
+artifact_total: 25
 common:
 - group: agent
   href: https://artifacts.apis.io/sipi/agentic-access/sipi-agentic-access.yml
@@ -248,10 +254,34 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/kindrat86/workspace/sipi-bot
+- group: commercial
+  href: https://artifacts.apis.io/sipi/terms/sipi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sipi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sipi/privacy/sipi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sipi-privacy-policy.yml
 created: '2026-10-18'
 description: GitDealFlow, operating as sipi.bot, provides a pre‑spend firewall for autonomous AI agents. It lets developers set budget caps, velocity limits, and merchant rules so that every proposed payment is evaluated before execution. The service offers a free live sandbox, detailed pricing, and integrations with major AI frameworks, aiming to prevent uncontrolled spending in the agent economy.
+finops:
+- has_sources: true
+  method: derived
+  name: GitDealFlow Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: sipi-finops
+  template: false
 image: https://sipi.bot/og.png
 json_schemas:
+- name: Agent
+  property_count: 4
+  slug: sipi-agent
+- name: Approval
+  property_count: 7
+  slug: sipi-approval
 - name: EvaluationResponse
   property_count: 8
   slug: sipi-evaluation-response
@@ -284,18 +314,18 @@ modified: '2026-10-18'
 name: GitDealFlow
 nav: Providers
 network: true
-overview: 'GitDealFlow publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Approvals API, Budget API, and 3 more. Tagged areas include Artificial Intelligence, Finance, Security, Automation, and Software-as-a-Service.
+overview: 'GitDealFlow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Agents API, Approvals API, Budget API, and 3 more. Tagged areas include Artificial Intelligence, Finance, Security, Automation, and Software-as-a-Service.
 
 
   The GitDealFlow catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GitDealFlow''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 29 more developer resources.'
+  GitDealFlow''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
 plans:
-- name: Sipi Plans Pricing
+- name: GitDealFlow Plans Pricing
   plan_count: 2
   slug: sipi-plans-pricing
-random_paper: 5
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -310,24 +340,41 @@ rules:
     warn: 0
   slug: sipi-rules
 score:
-  band: developing
-  composite: 46.0
+  band: strong
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.24
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 65.0
+    artifact_dirs: 34
+    catalog_earned: 68.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 50.0
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.2
+  delta: 1.2
   facets:
-    access_clarity: 55.3
+    access_clarity: 80.9
     contract_governance: 19.7
-    contract_quality: 60.7
-    developer_ergonomics: 43.3
-    discoverability: 66.7
-    operational_transparency: 7.9
-  previous_composite: 58.2
+    contract_quality: 66.3
+    developer_ergonomics: 68.3
+    discoverability: 76.7
+    operational_transparency: 14.3
+  previous_composite: 59.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -343,31 +390,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/sipi/sipi-2026-11-03T143239.png
 security:
 - kind: authentication
-  name: Sipi Authentication
+  name: GitDealFlow Authentication
   slug: sipi-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Sipi Domain Security
+  name: GitDealFlow Domain Security
   slug: sipi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sipi Vulnerability Disclosure
+  name: GitDealFlow Vulnerability Disclosure
   slug: sipi-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Sipi Trust Center
+  name: GitDealFlow Trust Center
   slug: sipi-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA
+  summary_line: PCI DSS
 skill_count: 1
 skills:
 - name: evaluate-spend

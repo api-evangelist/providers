@@ -18,22 +18,24 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Routerplex Agentic Access
+  name: RouterPlex Agentic Access
   operation_count: 5
   slug: routerplex-agentic-access
   summary_line: 5 operations · 4 acting
@@ -267,12 +270,37 @@ common:
   title: ''
   type: Pricing
   url: https://routerplex.com/pricing.md
+- group: commercial
+  href: https://artifacts.apis.io/routerplex/terms/routerplex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/routerplex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/routerplex/privacy/routerplex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/routerplex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/routerplex/eligibility/routerplex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/routerplex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/routerplex/ai-preferences/routerplex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/routerplex-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/routerplex/data-license/routerplex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/routerplex-data-license.yml
 created: '2026-07-26'
 description: RouterPlex is an OpenAI- and Anthropic-compatible AI gateway that fronts 64 chat and image models from 15 vendors — OpenAI, Anthropic, Google, DeepSeek, Moonshot, Alibaba, MiniMax, Zhipu, xAI and others — behind one API key and one prepaid balance, at vendor list prices with no markup and no top-up fee. It exposes OpenAI Chat Completions, the OpenAI Responses route for Codex, Anthropic Messages, image generation and a model catalog on a single v1 REST surface, so the official OpenAI and Anthropic SDKs work unmodified with only a base URL change. Per-key hard spend budgets, model allowlists and optional RPM/TPM limits are the containment model for autonomous agents. RouterPlex also runs an anonymous read-only MCP server for model discovery and publishes an RFC 9727 API catalog, an OpenAPI 3.1 description, llms.txt and Markdown pricing and benchmark companions.
 finops:
 - has_sources: true
   method: derived
-  name: Routerplex Finops
+  name: RouterPlex Finops
   primary_unit: token
   service_category: ''
   slug: routerplex-finops
@@ -287,24 +315,24 @@ modified: '2026-08-09'
 name: RouterPlex
 nav: Providers
 network: true
-overview: 'RouterPlex publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Images API, Messages API, Models API, and 2 more. Tagged areas include LLM, Artificial Intelligence, AI Gateway, Inference, and Model Router.
+overview: 'RouterPlex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Images API, Messages API, Models API, and 2 more. Tagged areas include LLM, Artificial Intelligence, AI Gateway, Inference, and Model Router.
 
 
   The RouterPlex catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  RouterPlex''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
+  RouterPlex''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 36 more developer resources.'
 plans:
-- name: Routerplex Plans
+- name: RouterPlex Plans
   plan_count: 4
   slug: routerplex-plans
-- name: Routerplex Price Estimates
+- name: RouterPlex Price Estimates
   plan_count: 0
   slug: routerplex-price-estimates
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 3
-  name: Routerplex Rate Limits
+  name: RouterPlex Rate Limits
   slug: routerplex-rate-limits
 rules:
 - authorship: generated
@@ -321,23 +349,40 @@ rules:
   slug: routerplex-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.27
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 64.9
     contract_governance: 18.2
-    contract_quality: 53.9
-    developer_ergonomics: 36.3
+    contract_quality: 60.9
+    developer_ergonomics: 39.9
     discoverability: 85.0
-    operational_transparency: 34.2
-  previous_composite: 46.8
+    operational_transparency: 33.3
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -353,9 +398,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -363,11 +408,11 @@ score:
 screenshot: https://apis.io/screenshots/routerplex/routerplex-2026-08-17T081643.png
 security:
 - kind: authentication
-  name: Routerplex Authentication
+  name: RouterPlex Authentication
   slug: routerplex-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Routerplex Domain Security
+  name: RouterPlex Domain Security
   slug: routerplex-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

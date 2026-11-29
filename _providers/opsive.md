@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: In-engine C# scripting API for Opsive's State Designer Unity asset. The StateMachine component is the main code entry point for a State Designer graph, used by other scripts to control execution, insp
@@ -167,6 +171,26 @@ common:
   title: ''
   type: Marketplace
   url: https://assetstore.unity.com/publishers/2308
+- group: commercial
+  href: https://artifacts.apis.io/opsive/terms/opsive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/opsive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/opsive/eligibility/opsive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/opsive-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/opsive/ai-preferences/opsive-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/opsive-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/opsive/data-license/opsive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/opsive-data-license.yml
 created: '2026-10-18'
 description: Opsive is a Unity game-development tools company that builds and sells editor assets for the Unity engine, including Behavior Designer Pro (behavior trees and AI), the Ultimate Character Controller, Third Person Controller and UFPS character controllers, the Ultimate Inventory System and State Designer, plus add-on packs (movement, senses, tactical, formations, agility, climbing, swimming, multiplayer). Products are sold through opsive.com and the Unity Asset Store, with per-product documentation, a forum and Discord community. Opsive does not publish a public web API.
 image: https://opsive.com/wp-content/uploads/2026/06/logo.svg
@@ -181,12 +205,12 @@ overview: 'Opsive is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Opsive catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Opsive''s developer surface includes CLI, changelog, getting-started guide, documentation, support, engineering blog, and 19 more developer resources.'
+  Opsive''s developer surface includes CLI, changelog, getting-started guide, documentation, support, engineering blog, and 23 more developer resources.'
 plans:
 - name: Opsive Plans Pricing
   plan_count: 2
   slug: opsive-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Opsive Rate Limits
@@ -211,29 +235,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.8
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 31.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.06
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 45.8
     catalog_earned_first_party: 8.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 10.7
-    developer_ergonomics: 28.6
+    contract_quality: 12.2
+    developer_ergonomics: 42.9
     discoverability: 64.3
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.3
+  previous_composite: 33.1
   provenance:
     conformance: derived
     contracts:
@@ -247,14 +282,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/opsive/opsive-2026-11-03T140712.png
 security:
 - kind: authentication

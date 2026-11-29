@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for Crisphive scheduling and dispatch platform
@@ -55,7 +59,7 @@ apis:
   description: 'Crisphive API as documented publicly: 26 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
   name: Crisphive API
   slug: crisphive-com-api
-artifact_total: 15
+artifact_total: 16
 common:
 - group: commercial
   title: ''
@@ -191,6 +195,14 @@ coverage:
   state: unreadable
 created: '2026-11-04'
 description: Crisphive provides AI‑powered scheduling and dispatch software for field service teams. Their platform re‑plans emergency routes in under three seconds, lets managers approve with a single click, and offers a free audit. It aims to streamline field operations with intelligent routing and real‑time updates. The solution integrates with existing ERP and GIS systems, offers a web dashboard, mobile apps for technicians, and supports multi‑language interfaces. Customers benefit from reduced travel time, higher first‑time‑fix rates, and detailed analytics for continuous improvement.
+finops:
+- has_sources: true
+  method: derived
+  name: Crisphive Finops
+  primary_unit: seat
+  service_category: ''
+  slug: crisphive-com-finops
+  template: false
 image: https://cdn.crisphive.com/web/images/marketing/home-dispatch-routes.jpg
 json_schemas:
 - name: GetV1JobTypesIdResponse
@@ -233,13 +245,13 @@ overview: 'Crisphive is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
   Crisphive''s developer surface includes documentation, sandbox, authentication, support, API reference, pricing, engineering blog, and 20 more developer resources.'
 plans:
-- name: Crisphive Com Plans Pricing
+- name: Crisphive Plans Pricing
   plan_count: 4
   slug: crisphive-com-plans-pricing
-random_paper: 17
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Crisphive Com Rate Limits
+  name: Crisphive Rate Limits
   slug: crisphive-com-rate-limits
 rules:
 - authorship: generated
@@ -256,21 +268,40 @@ rules:
   slug: crisphive-com-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 44.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.36
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 77.8
+    artifact_dirs: 27
+    catalog_earned: 80.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 37.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 26.3
+    contract_quality: 30.1
     developer_ergonomics: 52.4
-    discoverability: 56.7
-    operational_transparency: 26.3
+    discoverability: 66.7
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.1
   provenance:
     conformance: derived
     contracts:
@@ -284,20 +315,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Crisphive Com Authentication
+  name: Crisphive Authentication
   slug: crisphive-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Crisphive Com Domain Security
+  name: Crisphive Domain Security
   slug: crisphive-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: crisphive-com

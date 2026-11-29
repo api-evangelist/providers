@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Mailjunky Ai Agentic Access
+  name: mailjunky-ai Agentic Access
   operation_count: 13
   slug: mailjunky-ai-agentic-access
   summary_line: 13 operations · 7 acting
@@ -75,10 +79,11 @@ apis:
   slug: mailjunky-ai-events-api
 - baseURL: https://www.mailjunky.ai/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health checks
   name: mailjunky-ai Health API
   slug: mailjunky-ai-health-api
-artifact_total: 18
+artifact_total: 19
 common:
 - group: agent
   href: https://artifacts.apis.io/mailjunky-ai/agentic-access/mailjunky-ai-agentic-access.yml
@@ -170,6 +175,14 @@ common:
   url: https://mailjunky.ai/
 created: '2026-10-30'
 description: MailJunky AI provides AI‑enhanced email marketing automation, offering advanced segmentation, predictive content generation, and real‑time analytics to help businesses optimize campaign performance. Their platform integrates with major CRMs and supports multi‑channel outreach, aiming to increase engagement and conversion rates through machine‑learning driven insights and personalization.
+finops:
+- has_sources: true
+  method: derived
+  name: mailjunky-ai Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: mailjunky-ai-finops
+  template: false
 json_schemas:
 - name: BatchEmailRequest
   property_count: 1
@@ -199,7 +212,7 @@ modified: '2026-10-30'
 name: mailjunky-ai
 nav: Providers
 network: true
-overview: 'mailjunky-ai publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Auth API, Contacts API, and 3 more. Tagged areas include Company, Email Marketing, Artificial Intelligence, Automation, and Analytics.
+overview: 'mailjunky-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analytics API, Auth API, Contacts API, and 3 more. Tagged areas include Company, Email Marketing, Artificial Intelligence, Automation, and Analytics.
 
 
   The mailjunky-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -207,10 +220,10 @@ overview: 'mailjunky-ai publishes 6 API contracts indexed on the [APIs.io](https
 
   mailjunky-ai''s developer surface includes authentication, pricing, documentation, engineering blog, API reference, and 14 more developer resources.'
 plans:
-- name: Mailjunky Ai Plans Pricing
+- name: mailjunky-ai Plans Pricing
   plan_count: 5
   slug: mailjunky-ai-plans-pricing
-random_paper: 3
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -226,23 +239,40 @@ rules:
   slug: mailjunky-ai-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 46.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.99
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 72.8
+    artifact_dirs: 27
+    catalog_earned: 75.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 42.3
+    catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 1.3
   facets:
-    access_clarity: 43.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 67.2
-    developer_ergonomics: 28.6
+    contract_quality: 77.6
+    developer_ergonomics: 38.1
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 44.4
+  previous_composite: 46.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -257,22 +287,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 33.3
 screenshot: https://apis.io/screenshots/mailjunky-ai/mailjunky-ai-2026-11-03T135244.png
 security:
 - kind: authentication
-  name: Mailjunky Ai Authentication
+  name: mailjunky-ai Authentication
   slug: mailjunky-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mailjunky Ai Domain Security
+  name: mailjunky-ai Domain Security
   slug: mailjunky-ai-domain-security
   summary_line: TLSv1.3
 slug: mailjunky-ai

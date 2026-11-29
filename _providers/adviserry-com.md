@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.8
-  scored_at: '2026-11-06'
+  score: 16.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Adviserry MCP API provides programmatic access to newsletter and YouTube panel data via a JSON-RPC interface.
@@ -124,6 +128,26 @@ common:
   title: ''
   type: Support
   url: mailto:support@adviserry.com
+- group: commercial
+  href: https://artifacts.apis.io/adviserry-com/terms/adviserry-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adviserry-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adviserry-com/eligibility/adviserry-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adviserry-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adviserry-com/ai-preferences/adviserry-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adviserry-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adviserry-com/data-license/adviserry-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adviserry-com-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: Public documentation exists but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable spec is published.
@@ -147,40 +171,57 @@ network: true
 overview: 'Adviserry is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Advisory, Newsletters, Knowledge Base, and Productivity.
 
 
-  Adviserry''s developer surface includes authentication, pricing, documentation, engineering blog, signup flow, support, and 11 more developer resources.'
+  Adviserry''s developer surface includes authentication, pricing, documentation, engineering blog, signup flow, support, and 15 more developer resources.'
 plans:
-- name: Adviserry Com Plans Pricing
+- name: Adviserry Plans Pricing
   plan_count: 3
   slug: adviserry-com-plans-pricing
-random_paper: 5
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Adviserry Com Rate Limits
+  name: Adviserry Rate Limits
   slug: adviserry-com-rate-limits
 scopes:
-- name: Adviserry Com Scopes
+- name: Adviserry Scopes
   scope_count: 0
   slug: adviserry-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 24.5
+  band: thin
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 28.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.92
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 22.6
-    discoverability: 65.0
-    operational_transparency: 21.1
-  previous_composite: 29.4
+    developer_ergonomics: 28.6
+    discoverability: 75.0
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.9
   provenance:
     conformance: unknown
     mcp: first-party
@@ -189,9 +230,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -199,11 +240,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Adviserry Com Authentication
+  name: Adviserry Authentication
   slug: adviserry-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Adviserry Com Domain Security
+  name: Adviserry Domain Security
   slug: adviserry-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: adviserry-com

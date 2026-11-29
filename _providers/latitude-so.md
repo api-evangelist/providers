@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.1
-  scored_at: '2026-11-06'
+  score: 51.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 2
-  name: Latitude So Agentic Access
+  name: Latitude Agentic Access
   operation_count: 139
   slug: latitude-so-agentic-access
   summary_line: 139 operations · 58 acting · 2 human-in-the-loop
@@ -87,6 +91,7 @@ apis:
   slug: latitude-so-experiments-api
 - baseURL: https://api.latitude.so
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from Latitude — 1 operation(s) for health.
   name: Latitude Health API
   slug: latitude-so-health-api
@@ -172,10 +177,11 @@ apis:
   slug: latitude-so-users-api
 - baseURL: https://api.latitude.so
   baseurl_source: declared
+  conformant_ops: 1
   description: The Well-known API from Latitude — 1 operation(s) for well-known.
   name: Latitude Well Known API
   slug: latitude-so-well-known-api
-artifact_total: 42
+artifact_total: 103
 asyncapis:
 - description: ''
   name: Latitude So Webhooks
@@ -321,6 +327,26 @@ common:
   title: ''
   type: Website
   url: https://latitude.so/
+- group: commercial
+  href: https://artifacts.apis.io/latitude-so/terms/latitude-so-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/latitude-so-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/latitude-so/privacy/latitude-so-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/latitude-so-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/latitude-so/eligibility/latitude-so-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/latitude-so-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/latitude-so/ai-preferences/latitude-so-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/latitude-so-ai-preferences.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -332,14 +358,178 @@ coverage:
   state: none
 created: '2026-10-18'
 description: Latitude provides an AI agent observability and monitoring platform that helps developers track, debug, and improve the performance of AI-powered agents. The service offers real‑time telemetry, tracing, cost analysis, and tool‑call insights across multiple environments. It includes a developer portal, comprehensive documentation, pricing plans, and community resources such as Slack and GitHub integrations, enabling teams to build self‑healing, observable AI agents.
+finops:
+- has_sources: true
+  method: derived
+  name: Latitude Finops
+  primary_unit: ''
+  service_category: ''
+  slug: latitude-so-finops
+  template: true
 image: https://latitude.so/images/og-image.png
 json_schemas:
+- name: AccountResponse
+  property_count: 3
+  slug: latitude-so-account-response
+- name: ActiveMember
+  property_count: 9
+  slug: latitude-so-active-member
+- name: AgentScoreCauses
+  property_count: 2
+  slug: latitude-so-agent-score-causes
+- name: AgentScoreHistory
+  property_count: 1
+  slug: latitude-so-agent-score-history
 - name: AnalyticsQuery
   property_count: 0
   slug: latitude-so-analytics-query
+- name: Annotation
+  property_count: 23
+  slug: latitude-so-annotation
+- name: ApiKeyList
+  property_count: 1
+  slug: latitude-so-api-key-list
+- name: ApiKey
+  property_count: 11
+  slug: latitude-so-api-key
+- name: BootstrapAccountBody
+  property_count: 3
+  slug: latitude-so-bootstrap-account-body
+- name: BootstrapAccountResponse
+  property_count: 6
+  slug: latitude-so-bootstrap-account-response
+- name: CreateAnnotationBody
+  property_count: 7
+  slug: latitude-so-create-annotation-body
+- name: CreateApiKeyBody
+  property_count: 3
+  slug: latitude-so-create-api-key-body
+- name: CreateExperimentBody
+  property_count: 3
+  slug: latitude-so-create-experiment-body
+- name: CreateImportBody
+  property_count: 7
+  slug: latitude-so-create-import-body
+- name: CreateMonitorBody
+  property_count: 0
+  slug: latitude-so-create-monitor-body
+- name: CreateProjectBody
+  property_count: 1
+  slug: latitude-so-create-project-body
+- name: CreateSavedSearchBody
+  property_count: 3
+  slug: latitude-so-create-saved-search-body
 - name: CreateSignalBody
   property_count: 5
   slug: latitude-so-create-signal-body
+- name: CurrentAgentScore
+  property_count: 3
+  slug: latitude-so-current-agent-score
+- name: DatasetColumn
+  property_count: 4
+  slug: latitude-so-dataset-column
+- name: Dataset
+  property_count: 10
+  slug: latitude-so-dataset
+- name: ExperimentComparison
+  property_count: 2
+  slug: latitude-so-experiment-comparison
+- name: Experiment
+  property_count: 9
+  slug: latitude-so-experiment
+- name: ExportDatasetRowsBody
+  property_count: 2
+  slug: latitude-so-export-dataset-rows-body
+- name: ExportDatasetRowsReadyResponse
+  property_count: 5
+  slug: latitude-so-export-dataset-rows-ready-response
+- name: HealthResponse
+  property_count: 2
+  slug: latitude-so-health-response
+- name: ImportDetail
+  property_count: 14
+  slug: latitude-so-import-detail
+- name: Import
+  property_count: 13
+  slug: latitude-so-import
+- name: Incident
+  property_count: 10
+  slug: latitude-so-incident
+- name: InsertDatasetRowsBody
+  property_count: 1
+  slug: latitude-so-insert-dataset-rows-body
+- name: InviteMemberBody
+  property_count: 2
+  slug: latitude-so-invite-member-body
+- name: InvitedMember
+  property_count: 11
+  slug: latitude-so-invited-member
+- name: ListImportsResponse
+  property_count: 1
+  slug: latitude-so-list-imports-response
+- name: ListIncidentsResponse
+  property_count: 1
+  slug: latitude-so-list-incidents-response
+- name: ListMonitorsForTargetBody
+  property_count: 2
+  slug: latitude-so-list-monitors-for-target-body
+- name: MemberList
+  property_count: 1
+  slug: latitude-so-member-list
+- name: MemoryRecordChangeDiff
+  property_count: 4
+  slug: latitude-so-memory-record-change-diff
+- name: MemoryRecordDetail
+  property_count: 3
+  slug: latitude-so-memory-record-detail
+- name: MemoryRecordUsers
+  property_count: 1
+  slug: latitude-so-memory-record-users
+- name: MemoryStoreDiff
+  property_count: 5
+  slug: latitude-so-memory-store-diff
+- name: MemoryStoreSnapshot
+  property_count: 1
+  slug: latitude-so-memory-store-snapshot
+- name: Monitor
+  property_count: 13
+  slug: latitude-so-monitor
+- name: OAuthKeyList
+  property_count: 1
+  slug: latitude-so-oauth-key-list
+- name: OAuthKey
+  property_count: 10
+  slug: latitude-so-oauth-key
+- name: PaginatedExperiments
+  property_count: 3
+  slug: latitude-so-paginated-experiments
+- name: PaginatedMemoryStores
+  property_count: 3
+  slug: latitude-so-paginated-memory-stores
+- name: PaginatedMonitorIncidents
+  property_count: 3
+  slug: latitude-so-paginated-monitor-incidents
+- name: PaginatedMonitors
+  property_count: 3
+  slug: latitude-so-paginated-monitors
+- name: PaginatedProjects
+  property_count: 3
+  slug: latitude-so-paginated-projects
+- name: PaginatedSavedSearches
+  property_count: 3
+  slug: latitude-so-paginated-saved-searches
+- name: Project
+  property_count: 10
+  slug: latitude-so-project
+- name: ProjectUsageResponse
+  property_count: 6
+  slug: latitude-so-project-usage-response
+- name: RetryImportBody
+  property_count: 1
+  slug: latitude-so-retry-import-body
+- name: SavedSearch
+  property_count: 10
+  slug: latitude-so-saved-search
 - name: SessionDetail
   property_count: 35
   slug: latitude-so-session-detail
@@ -352,6 +542,30 @@ json_schemas:
 - name: TraceDetail
   property_count: 31
   slug: latitude-so-trace-detail
+- name: UpdateAnnotationBody
+  property_count: 3
+  slug: latitude-so-update-annotation-body
+- name: UpdateApiKeyBody
+  property_count: 1
+  slug: latitude-so-update-api-key-body
+- name: UpdateDatasetRowBody
+  property_count: 5
+  slug: latitude-so-update-dataset-row-body
+- name: UpdateExperimentBody
+  property_count: 3
+  slug: latitude-so-update-experiment-body
+- name: UpdateMemberRoleBody
+  property_count: 1
+  slug: latitude-so-update-member-role-body
+- name: UpdateMonitorBody
+  property_count: 3
+  slug: latitude-so-update-monitor-body
+- name: UpdateProjectBody
+  property_count: 3
+  slug: latitude-so-update-project-body
+- name: UpdateSavedSearchBody
+  property_count: 3
+  slug: latitude-so-update-saved-search-body
 jsonld:
 - class_count: 120
   name: Latitude So Context
@@ -362,18 +576,18 @@ modified: '2026-10-18'
 name: Latitude
 nav: Providers
 network: true
-overview: 'Latitude publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agent Score API, Analytics API, and 22 more. Tagged areas include Company, Artificial Intelligence, Observability, Monitoring, and Platform.
+overview: 'Latitude publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Account API, Agent Score API, Analytics API, and 22 more. Tagged areas include Company, Artificial Intelligence, Observability, Monitoring, and Platform.
 
 
   The Latitude catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Latitude''s developer surface includes sandbox, pricing, changelog, engineering blog, getting-started guide, documentation, API reference, and 23 more developer resources.'
+  Latitude''s developer surface includes sandbox, pricing, changelog, engineering blog, getting-started guide, documentation, API reference, and 27 more developer resources.'
 plans:
-- name: Latitude So Plans Pricing
+- name: Latitude Plans Pricing
   plan_count: 2
   slug: latitude-so-plans-pricing
-random_paper: 3
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -388,24 +602,41 @@ rules:
     warn: 19
   slug: latitude-so-rules
 score:
-  band: developing
-  composite: 49.5
+  band: strong
+  composite: 59.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.05
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 74.2
-    developer_ergonomics: 43.5
-    discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 58.6
+    contract_quality: 76.0
+    developer_ergonomics: 58.9
+    discoverability: 83.9
+    operational_transparency: 21.4
+  previous_composite: 59.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -421,21 +652,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/latitude-so/latitude-so-2026-11-03T134705.png
 security:
 - kind: authentication
-  name: Latitude So Authentication
+  name: Latitude Authentication
   slug: latitude-so-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Latitude So Domain Security
+  name: Latitude Domain Security
   slug: latitude-so-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4

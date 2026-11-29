@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.1
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 0
@@ -169,6 +173,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/labayh-search-content.md
+- group: commercial
+  href: https://artifacts.apis.io/labayh/terms/labayh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/labayh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/labayh/privacy/labayh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/labayh-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/labayh/eligibility/labayh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/labayh-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/labayh/data-license/labayh-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/labayh-data-license.yml
 created: '2026-07-17'
 description: Labayh (لبيه) is a Saudi Arabian digital mental-health platform delivering online psychological, psychiatric and family counselling to the Arabic-speaking Gulf market. Patients book scheduled or instant video and audio sessions with more than 1,000 licensed specialists, and can also enrol in structured therapeutic programs for depression, anxiety, OCD and social phobia, join peer support groups, take psychological assessments, track mood daily, and watch live and recorded webinars. The company reports over 70 million minutes of consultation delivered. Alongside the consumer app it runs Labayh Business, a corporate employee-wellbeing arm, and Labayh Academy, a training platform for practitioners. Labayh is backed by 500 Global. It operates no developer program and publishes no OpenAPI, SDKs or developer portal; the API catalogued here is the anonymously readable WordPress REST surface behind labayh.net, whose OpenAPI description API Evangelist derived from the server's own discovery
   document.
@@ -194,26 +218,37 @@ network: true
 overview: 'Labayh is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mental Health, Healthcare, Telehealth, and Therapy.
 
 
-  Labayh''s developer surface includes support, engineering blog, authentication, and 22 more developer resources.'
+  Labayh''s developer surface includes support, engineering blog, authentication, and 26 more developer resources.'
 random_paper: 1
 score:
   band: emerging
-  composite: 21.2
+  composite: 23.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 23.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.89
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 25.6
+    contract_quality: 2.0
+    developer_ergonomics: 30.4
     discoverability: 64.3
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -222,7 +257,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 22.2
+  previous_composite: 23.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -238,9 +273,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

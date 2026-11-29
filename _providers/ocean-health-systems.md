@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://ckm.openehr.org/ckm/rest/v1
@@ -199,6 +203,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ocean-health-systems-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/ocean-health-systems/terms/ocean-health-systems-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ocean-health-systems-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ocean-health-systems/privacy/ocean-health-systems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ocean-health-systems-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/ocean-health-systems/ai-preferences/ocean-health-systems-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ocean-health-systems-ai-preferences.yml
 created: '2026-09-02'
 description: Ocean Health Systems (legally Ocean Informatics Pty Ltd, founded 1998, with offices in Bundall QLD, Chatswood NSW and London) is the Australian clinical-informatics company whose founders commercialised the first openEHR clinical data repository and built Clinical Knowledge Manager (CKM) — the repository and collaborative governance environment in which openEHR archetypes, templates, terminology subsets and release sets are authored, peer reviewed, semantically versioned, approved and published, with terminology binding to SNOMED CT and LOINC and mappings out to FHIR and OMOP. CKM runs the international openEHR community instance as well as national and vendor deployments, and ships a documented Swagger 2.0 REST API (48 operations) for discovering models and pulling their ADL, XML, OET and Operational Template representations. Ocean also builds Multiprac Immunize and Multiprac Surveillance for immunisation and infection prevention, and publishes the free Archetype Editor and
   Template Designer authoring tools.
@@ -208,18 +227,18 @@ modified: '2026-09-02'
 name: Ocean Health Systems
 nav: Providers
 network: true
-overview: 'Ocean Health Systems publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Archetypes API, Change Requests API, Projects API, and 6 more. Tagged areas include Health, Healthcare, Electronic Health Records, openEHR, and Clinical Data.
+overview: 'Ocean Health Systems publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Archetypes API, Change Requests API, Projects API, and 6 more. Tagged areas include Health, Healthcare, Electronic Health Records, openEHR, and Clinical Data.
 
 
   The Ocean Health Systems catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ocean Health Systems'' developer surface includes documentation, API reference, support, engineering blog, authentication, changelog, and 18 more developer resources.'
+  Ocean Health Systems'' developer surface includes documentation, API reference, support, engineering blog, authentication, changelog, and 21 more developer resources.'
 plans:
 - name: Ocean Health Systems Plans Pricing
   plan_count: 0
   slug: ocean-health-systems-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Ocean Health Systems Rate Limits
@@ -239,23 +258,40 @@ rules:
   slug: ocean-health-systems-rules
 score:
   band: thin
-  composite: 35.1
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.93
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 47.3
+    contract_quality: 51.7
     developer_ergonomics: 37.5
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 34.0
+    operational_transparency: 19.0
+  previous_composite: 36.9
   provenance:
     conformance: derived
     contracts:
@@ -270,9 +306,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

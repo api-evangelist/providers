@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 50
   human_in_the_loop: 0
-  name: Unicef Data Agentic Access
+  name: UNICEF Data Agentic Access
   operation_count: 117
   slug: unicef-data-agentic-access
   summary_line: 117 operations · 50 acting
@@ -56,6 +60,7 @@ apis:
   slug: unicef-sdmx-data-warehouse-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 2
   description: The Basemap API from UNICEF Data — 2 operation(s) for basemap.
   name: UNICEF Data Basemap API
   slug: unicef-data-basemap-api
@@ -66,26 +71,31 @@ apis:
   slug: unicef-data-code-list-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 1
   description: The CollectionProcess API from UNICEF Data — 1 operation(s) for collectionprocess.
   name: UNICEF Data CollectionProcess API
   slug: unicef-data-collectionprocess-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Context layer API from UNICEF Data — 6 operation(s) for context layer.
   name: UNICEF Data Context layer API
   slug: unicef-data-context-layer-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 3
   description: The Country API from UNICEF Data — 3 operation(s) for country.
   name: UNICEF Data Country API
   slug: unicef-data-country-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Custodian API from UNICEF Data — 1 operation(s) for custodian.
   name: UNICEF Data Custodian API
   slug: unicef-data-custodian-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Dashboard API from UNICEF Data — 5 operation(s) for dashboard.
   name: UNICEF Data Dashboard API
   slug: unicef-data-dashboard-api
@@ -106,26 +116,31 @@ apis:
   slug: unicef-data-howmany-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Indicator API from UNICEF Data — 10 operation(s) for indicator.
   name: UNICEF Data Indicator API
   slug: unicef-data-indicator-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 1
   description: The IndicatorClassification API from UNICEF Data — 1 operation(s) for indicatorclassification.
   name: UNICEF Data IndicatorClassification API
   slug: unicef-data-indicatorclassification-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Language API from UNICEF Data — 1 operation(s) for language.
   name: UNICEF Data Language API
   slug: unicef-data-language-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 3
   description: The Region API from UNICEF Data — 4 operation(s) for region.
   name: UNICEF Data Region API
   slug: unicef-data-region-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Related table API from UNICEF Data — 2 operation(s) for related table.
   name: UNICEF Data Related table API
   slug: unicef-data-related-table-api
@@ -136,21 +151,25 @@ apis:
   slug: unicef-data-related-table-data-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 4
   description: The Sector API from UNICEF Data — 4 operation(s) for sector.
   name: UNICEF Data Sector API
   slug: unicef-data-sector-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 2
   description: The StrategicPlan API from UNICEF Data — 6 operation(s) for strategicplan.
   name: UNICEF Data StrategicPlan API
   slug: unicef-data-strategicplan-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Style API from UNICEF Data — 2 operation(s) for style.
   name: UNICEF Data Style API
   slug: unicef-data-style-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Tag API from UNICEF Data — 1 operation(s) for tag.
   name: UNICEF Data Tag API
   slug: unicef-data-tag-api
@@ -161,16 +180,19 @@ apis:
   slug: unicef-data-user-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 1
   description: The YearAssignmentMethod API from UNICEF Data — 1 operation(s) for yearassignmentmethod.
   name: UNICEF Data YearAssignmentMethod API
   slug: unicef-data-yearassignmentmethod-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Data Source API from UNICEF Data — 1 operation(s) for data source.
   name: UNICEF Data Data Source API
   slug: unicef-data-data-source-api
 - baseURL: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Reference Data Sets API from UNICEF Data — 8 operation(s) for reference data sets.
   name: UNICEF Data Reference Data Sets API
   slug: unicef-data-reference-data-sets-api
@@ -356,6 +378,11 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/unicef-rdm-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/unicef-data/data-license/unicef-data-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unicef-data-data-license.yml
 created: '2026-06-13'
 description: UNICEF Data is the official open data platform of the United Nations Children's Fund, providing programmatic access to global child welfare statistics, health and nutrition indicators, education data, child protection metrics, MICS (Multiple Indicator Cluster Survey) results, and SDG indicators for children across countries worldwide. The primary API is an SDMX REST web service exposing UNICEF's Data Warehouse, which contains 748+ indicators organized into thematic dataflows covering demography, maternal and child health, nutrition, HIV/AIDS, WASH, education, and gender. All data is freely accessible without authentication, licensed under Creative Commons Attribution 3.0 IGO.
 examples:
@@ -365,7 +392,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Unicef Data Finops
+  name: UNICEF Data Finops
   primary_unit: ''
   service_category: ''
   slug: unicef-data-finops
@@ -396,21 +423,21 @@ modified: '2026-10-06'
 name: UNICEF Data
 nav: Providers
 network: true
-overview: 'UNICEF Data publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Basemap API, Code List API, CollectionProcess API, and 22 more. Tagged areas include Children, Child Welfare, Global Health, Statistics, and SDG.
+overview: 'UNICEF Data publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Basemap API, Code List API, CollectionProcess API, and 22 more. Tagged areas include Children, Child Welfare, Global Health, Statistics, and SDG.
 
 
   The UNICEF Data catalog on APIs.io includes 3 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  UNICEF Data''s developer surface includes engineering blog, authentication, documentation, support, and 19 more developer resources.'
+  UNICEF Data''s developer surface includes engineering blog, authentication, documentation, support, and 20 more developer resources.'
 plans:
-- name: Unicef Data Plans Pricing
+- name: UNICEF Data Plans Pricing
   plan_count: 3
   slug: unicef-data-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Unicef Data Rate Limits
+  name: UNICEF Data Rate Limits
   slug: unicef-data-rate-limits
 rules:
 - authorship: generated
@@ -426,23 +453,40 @@ rules:
   slug: unicef-data-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.4
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 8.5
     contract_governance: 23.5
-    contract_quality: 50.6
+    contract_quality: 55.1
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 28.6
+    operational_transparency: 4.8
+  previous_composite: 29.4
   provenance:
     agentic_access: derived
     contracts:
@@ -455,9 +499,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -465,11 +509,11 @@ score:
 screenshot: https://apis.io/screenshots/unicef-data/unicef-data-2026-10-11T131414.png
 security:
 - kind: authentication
-  name: Unicef Data Authentication
+  name: UNICEF Data Authentication
   slug: unicef-data-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Unicef Data Domain Security
+  name: UNICEF Data Domain Security
   slug: unicef-data-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: unicef-data

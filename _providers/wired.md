@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Wired provides standard RSS feeds for its main content stream and individual topic categories including Business, Science, Security, Politics, Gear, Ideas, Culture, and AI. These feeds allow developer
@@ -149,6 +153,31 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/wired/refs/heads/main/vocabulary/wired-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/wired/terms/wired-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wired-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wired/privacy/wired-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wired-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wired/eligibility/wired-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wired-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wired/ai-preferences/wired-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wired-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wired/data-license/wired-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wired-data-license.yml
 created: '2026-03-24'
 description: Wired (wired.com) is an American technology and culture magazine published by Condé Nast, covering how emerging technologies affect culture, the economy, and politics. Founded in 1993, Wired provides RSS feeds for programmatic content consumption across categories including Business, Science, Security, Politics, Gear, Ideas, Culture, and AI. The magazine also maintains a YouTube channel, newsletters, and social media presence.
 examples:
@@ -188,12 +217,12 @@ overview: 'Wired is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Wired catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Wired''s developer surface includes YouTube channel and 24 more developer resources.'
+  Wired''s developer surface includes YouTube channel and 29 more developer resources.'
 plans:
 - name: Wired Plans Pricing
   plan_count: 3
   slug: wired-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Wired Rate Limits
@@ -212,9 +241,20 @@ rules:
   slug: wired-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 20.4
+  composite: 21.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 22.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.83
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
@@ -222,26 +262,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 23.5
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 20.4
+  previous_composite: 21.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

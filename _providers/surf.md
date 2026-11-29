@@ -16,33 +16,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: true
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: OpenAI-style Chat/Research API. POST /responses with a surf-2.0 or surf-2.0-instant model and a natural-language crypto question; returns synthesized answers with inline citations drawn from live mark
@@ -302,7 +306,7 @@ modified: '2026-10-06'
 name: Surf
 nav: Providers
 network: true
-overview: 'Surf publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including DEX API, Exchange API, Fund API, and 13 more. Tagged areas include Company, Cryptocurrency, Blockchain, Market Data, and On-Chain Analytics.
+overview: 'Surf publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including DEX API, Exchange API, Fund API, and 13 more. Tagged areas include Company, Cryptocurrency, Blockchain, Market Data, and On-Chain Analytics.
 
 
   The Surf catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -316,7 +320,7 @@ plans:
 - name: Surf Price Estimates
   plan_count: 0
   slug: surf-price-estimates
-random_paper: 16
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -332,9 +336,26 @@ rules:
   slug: surf-rules
 score:
   band: developing
-  composite: 48.2
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.89
+      facet: regulatory
+      mean: 20.6
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.37
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -342,13 +363,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 47.8
+    contract_quality: 60.0
     developer_ergonomics: 73.8
     discoverability: 71.7
-    operational_transparency: 2.6
-  previous_composite: 48.2
+    operational_transparency: 4.8
+  previous_composite: 48.4
   provenance:
     conformance: derived
     contracts:
@@ -363,9 +384,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

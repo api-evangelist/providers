@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Granica REST API (v1) lets you programmatically manage all aspects of the Granica platform, including table onboarding, compaction scheduling, catalog connections, query optimization (Optimus), va
@@ -158,6 +162,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/granica-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/granica/terms/granica-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/granica-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/granica/privacy/granica-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/granica-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/granica/compliance/granica-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/granica-compliance.yml
 created: '2026-08-22'
 description: Granica Computing, Inc. builds an efficiency and data-readiness layer for enterprise AI. Its flagship product, Granica Crunch, is a continuous, policy-driven data lakehouse optimization platform that handles compaction, compression, sorting, clustering, deduplication, vacuuming, partition lifecycle management and query acceleration for Delta Lake, Apache Iceberg and Hive tables sitting in Amazon S3, Google Cloud Storage and Azure. The platform is delivered as a customer-deployed control plane plus data plane (Granica Hosted, On-Premises and Hybrid deployment models on EKS or GKE inside the customer cloud account), so table data never has to leave the customer environment. Granica publishes a public REST API reference — the Granica APIs V1 surface at base path /api/v1 — covering tables, schedules, onboarding, crunch, vacuum, partition expiration, pending deletions, catalog connections, feature flags, Optimus query optimization and object maintenance, authenticated with long-lived
   bearer API keys carrying explicit read/write scopes. The company was formerly known as Project N (the Bolt product line), and still maintains the legacy Bolt SDKs under the project-n-oss GitHub organization.
@@ -170,12 +189,12 @@ network: true
 overview: 'Granica is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Storage, Analytics, and Artificial Intelligence.
 
 
-  Granica''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, and 19 more developer resources.'
+  Granica''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, and 22 more developer resources.'
 plans:
 - name: Granica Plans Pricing
   plan_count: 0
   slug: granica-plans-pricing
-random_paper: 5
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Granica Rate Limits
@@ -187,9 +206,20 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.3
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 30.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.92
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -197,13 +227,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 32.3
+    operational_transparency: 4.8
+  previous_composite: 32.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -212,9 +242,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -255,6 +259,36 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/niural-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/niural/terms/niural-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/niural-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/niural/privacy/niural-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/niural-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/niural/compliance/niural-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/niural-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/niural/eligibility/niural-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/niural-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/niural/ai-preferences/niural-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/niural-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/niural/data-license/niural-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/niural-data-license.yml
 created: '2026-08-04'
 description: 'Niural is a US-headquartered global workforce platform that unifies US payroll, PEO, employer of record (EOR), agent of record (AOR), contractor management and cross-border contractor payments in 150+ countries inside a single system, with an AI layer (EMMA) that orchestrates payroll, compliance and expense approvals. Its public developer surface — the Niural Public API, documented on ReadMe at docs.niural.com — is narrower than the product: an OpenAPI 3.0.3 contract of 15 operations across four resources (authentication, pay-on-demand contractor contracts, invoices and transactions), served from separate sandbox and live hosts, authenticated with a client-credential exchange that returns a bearer JWT, with cursor pagination, a 25 requests/second rate limit, and three HMAC-SHA256-signed webhook events. Payroll, PEO, EOR and benefits are not exposed on the public API.'
 finops:
@@ -271,13 +305,13 @@ modified: '2026-08-04'
 name: Niural
 nav: Providers
 network: true
-overview: 'Niural publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Contracts API, Invoices API, and 1 more. Tagged areas include Company, Payroll, Human Resources, Employer of Record, and Contractor Management.
+overview: 'Niural publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Contracts API, Invoices API, and 1 more. Tagged areas include Company, Payroll, Human Resources, Employer of Record, and Contractor Management.
 
 
   The Niural catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Niural''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Niural''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
 - name: Niural Plans Pricing
   plan_count: 8
@@ -285,7 +319,7 @@ plans:
 - name: Niural Price Estimates
   plan_count: 0
   slug: niural-price-estimates
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Niural Rate Limits
@@ -305,23 +339,40 @@ rules:
   slug: niural-rules
 score:
   band: strong
-  composite: 62.2
+  composite: 62.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 18.8
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.14
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.0
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 88.3
     contract_governance: 18.2
-    contract_quality: 55.1
+    contract_quality: 54.4
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 57.9
-  previous_composite: 57.2
+    operational_transparency: 54.8
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -338,9 +389,9 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

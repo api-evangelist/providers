@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Habiteo website at www.habiteo.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
@@ -157,6 +161,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/habiteo/terms/habiteo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/habiteo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/habiteo/eligibility/habiteo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/habiteo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/habiteo/data-license/habiteo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/habiteo-data-license.yml
 created: '2026-08-17'
 description: 'Habiteo is a French PropTech company founded in 2014 in Paris that builds full-web 3D sales and marketing technology for new-build real estate. Its products let developers, house builders, commercial-property operators and their agencies model a programme in 3D before it is built: 3D floor plans and perspectives, virtual tours, drone-based site insertions and neighbourhood views (Modelisation and myHabiteo Studio), an interior configurator that lets a buyer choose materials and options in place of a physical showroom (Configurateur), a mobile on-site sales unit (Habiteo Truck), and the MegaWidget, a hosted mini-site that gathers every 3D asset for a programme behind a single link. myHabiteo is the operator platform that binds the 3D layer to commercialisation with a CRM, a reservation module, programme management and sales and marketing dashboards. More than 350 developers, including Nexity, Kaufman & Broad and Immobiliere 3F, have used the technology. Habiteo was acquired
   by the French listings portal Bien''ici in May 2022 and continues to operate under its own brand. Habiteo publishes no public developer programme, no API documentation and no machine-readable API contract for any of these products; the only anonymously readable machine surface on its domain is the WordPress REST API behind its marketing site.'
@@ -169,33 +188,44 @@ network: true
 overview: 'Habiteo is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, PropTech, 3D Visualization, and Property Marketing.
 
 
-  Habiteo''s developer surface includes engineering blog, support, YouTube channel, authentication, and 20 more developer resources.'
+  Habiteo''s developer surface includes engineering blog, support, YouTube channel, authentication, and 23 more developer resources.'
 plans:
 - name: Habiteo Plans Pricing
   plan_count: 0
   slug: habiteo-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Habiteo Rate Limits
   slug: habiteo-rate-limits
 score:
   band: emerging
-  composite: 16.1
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 18.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.49
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 27.7
     contract_governance: 4.5
-    contract_quality: 1.7
-    developer_ergonomics: 25.6
-    discoverability: 58.0
+    contract_quality: 2.0
+    developer_ergonomics: 30.4
+    discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -205,7 +235,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 17.1
+  previous_composite: 18.5
   provenance:
     conformance: derived
     contracts:
@@ -220,9 +250,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The MoMo All-in-One (AIO v2) merchant payment gateway. One integration covers MoMo e-wallet, domestic ATM card, credit card, Apple Pay, Google Pay, Buy Now Pay Later, Quick Pay POS scanner, collection
@@ -218,13 +222,28 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/momo-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/momo/terms/momo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/momo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/momo/privacy/momo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/momo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/momo/eligibility/momo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/momo-eligibility.yml
 created: '2026-08-26'
 description: MoMo is Vietnam's largest mobile-money and e-wallet platform, operated by Online Mobile Services Joint Stock Company (Cong ty Co phan Dich vu Di dong Truc tuyen, "M_Service"), founded in 2007 and licensed by the State Bank of Vietnam for e-wallet, money transfer and collection/disbursement services. Alongside the consumer wallet it runs a merchant payments business whose public developer surface at developers.momo.vn documents the All-in-One (AIO v2) Payment Gateway for wallet, domestic ATM card, credit card, Apple Pay, Google Pay, Buy Now Pay Later, POS Quick Pay and static/dynamic QR acceptance, single and batch disbursement, collection links, and tokenised one-click and subscription payments. It also publishes a Business Page OpenAPI, a Voucher Distribution API and a Mini App Open Platform for third-party apps embedded inside the MoMo app. Integration is HMAC-SHA256 signed with RSA and AES payload encryption, uses requestId-based idempotency and server-to-server IPN callbacks,
   and is distributed as fourteen public Postman collections plus first-party PHP, Java and mobile SDKs.
 finops:
 - has_sources: true
   method: derived
-  name: Momo Finops
+  name: MoMo Finops
   primary_unit: ''
   service_category: ''
   slug: momo-finops
@@ -241,39 +260,50 @@ overview: 'MoMo is listed with 4 APIs on the [APIs.io](https://apis.io/) network
   The MoMo catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  MoMo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 27 more developer resources.'
+  MoMo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 30 more developer resources.'
 plans:
-- name: Momo Plans Pricing
+- name: MoMo Plans Pricing
   plan_count: 0
   slug: momo-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Momo Rate Limits
+  name: MoMo Rate Limits
   slug: momo-rate-limits
 scopes:
-- name: Momo Scopes
+- name: MoMo Scopes
   scope_count: 6
   slug: momo-scopes
   summary_line: 6 scopes
 score:
   band: developing
-  composite: 50.0
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.63
+      facet: regulatory
+      mean: 19.5
+      score: 30.4
+      weight: 0.15
+    base: 48.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.43
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 83.3
-    discoverability: 71.4
-    operational_transparency: 26.3
+    discoverability: 78.6
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -281,7 +311,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 47.4
+  previous_composite: 50.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -290,9 +320,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -301,11 +331,11 @@ score:
 screenshot: https://apis.io/screenshots/momo/momo-2026-09-02T150621.png
 security:
 - kind: authentication
-  name: Momo Authentication
+  name: MoMo Authentication
   slug: momo-authentication
   summary_line: 7 schemes
 - kind: domain-security
-  name: Momo Domain Security
+  name: MoMo Domain Security
   slug: momo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: momo

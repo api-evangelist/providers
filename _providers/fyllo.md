@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -102,6 +106,21 @@ common:
   title: ''
   type: SecondaryMarketListing
   url: https://forgeglobal.com/fyllo_stock/
+- group: commercial
+  href: https://artifacts.apis.io/fyllo/terms/fyllo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fyllo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fyllo/eligibility/fyllo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fyllo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/fyllo/data-license/fyllo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fyllo-data-license.yml
 coverage:
   checked: '2026-08-16'
   detail: Semasio's entire 324-page sitemap is marketing, legal, case-study and podcast content with no developer, API or documentation path, and the only non-marketing hosts it operates — the uip.semasio.net platform UI, which serves a disallow-all robots.txt, and an authentik single sign-on at auth.semasio.net — return 404 for every OpenAPI, GraphQL, MCP and agent-card path probed.
@@ -129,21 +148,32 @@ network: true
 overview: 'Semasio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, Marketing, AdTech, and Audience Targeting.
 
 
-  Semasio''s developer surface includes engineering blog, support, and 12 more developer resources.'
+  Semasio''s developer surface includes engineering blog, support, and 15 more developer resources.'
 plans:
-- name: Fyllo Plans Pricing
+- name: Semasio Plans Pricing
   plan_count: 0
   slug: fyllo-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Fyllo Rate Limits
+  name: Semasio Rate Limits
   slug: fyllo-rate-limits
 score:
   band: emerging
-  composite: 11.1
+  composite: 11.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 11.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.16
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -151,13 +181,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 11.1
+  previous_composite: 11.2
   provenance:
     conformance: first-party
   regulatory:
@@ -169,9 +199,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -180,7 +210,7 @@ score:
 screenshot: https://apis.io/screenshots/fyllo/fyllo-2026-09-02T145547.png
 security:
 - kind: domain-security
-  name: Fyllo Domain Security
+  name: Semasio Domain Security
   slug: fyllo-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: fyllo

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 0
@@ -342,6 +346,36 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/dotfile-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/dotfile/terms/dotfile-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dotfile-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dotfile/privacy/dotfile-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dotfile-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/dotfile/deprecation/dotfile-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/dotfile-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dotfile/compliance/dotfile-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dotfile-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/dotfile/ai-preferences/dotfile-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dotfile-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dotfile/data-license/dotfile-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dotfile-data-license.yml
 created: '2026-08-17'
 description: 'Dotfile is a French (Paris-based) end-to-end business verification platform that automates KYB, KYC and AML compliance for regulated and high-growth companies. A single REST API and a case-management console act on the same data: a case holds the companies and individuals under verification, the checks run on them, and the decision that closes it. Nine check types are exposed — document, id_document, id_verification, ekyc, aml, company_monitoring, electronic_signature, fraud_database and online_reputation — alongside company-data search and fetch against official registries, document ordering, risk scoring, periodic review, templates, tables, custom properties, white-label client portals, tags, activities and an autonomous "Autonomy" agent routine trigger. The API is 100 operations over 82 paths, keyed with an X-DOTFILE-API-KEY header, and reports check outcomes asynchronously through 46 subscribable webhook events.'
 finops:
@@ -358,18 +392,18 @@ modified: '2026-08-17'
 name: Dotfile
 nav: Providers
 network: true
-overview: 'Dotfile publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, AML check API, Cases API, and 23 more. Tagged areas include KYB, KYC, AML, Business Verification, and Identity Verification.
+overview: 'Dotfile publishes 27 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Activities API, AML check API, Cases API, and 23 more. Tagged areas include KYB, KYC, AML, Business Verification, and Identity Verification.
 
 
   The Dotfile catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Dotfile''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 27 more developer resources.'
+  Dotfile''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 33 more developer resources.'
 plans:
 - name: Dotfile Plans Pricing
   plan_count: 0
   slug: dotfile-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Dotfile Rate Limits
@@ -389,22 +423,39 @@ rules:
   slug: dotfile-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 60.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 57.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.14
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 65.8
+    contract_quality: 66.1
     developer_ergonomics: 58.9
     discoverability: 78.6
-    operational_transparency: 63.2
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -413,7 +464,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 52.8
+  previous_composite: 60.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -433,9 +484,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

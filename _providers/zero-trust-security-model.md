@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.9
-  scored_at: '2026-11-06'
+  score: 1.8
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: The foundational specification of the Zero Trust security model. Defines the seven tenets, the PDP/PEP/PA logical components, and the deployment variants (enhanced identity governance, microsegmentati
@@ -168,7 +172,7 @@ created: '2025'
 description: The Zero Trust security model is a strategic cybersecurity approach that eliminates implicit trust and requires continuous verification of every user, device, workload, and request attempting to access resources, regardless of network location. It is rooted in NIST SP 800-207, formalized for federal agencies by the CISA Zero Trust Maturity Model and the DoD Zero Trust Reference Architecture, and operationalized by NSA, NCSC, and industry guidance. This topic indexes the canonical specifications, guidance documents, advocacy organizations, and reference data schemas that describe the Zero Trust security model and its pillars (Identity, Devices, Networks, Applications & Workloads, Data, Visibility & Analytics, Automation & Orchestration).
 examples:
 - key_count: 6
-  name: Zero Trust Security Model Maturity Example
+  name: Zero-Trust Security Model Maturity Example
   slug: zero-trust-security-model-maturity-example
 features:
 - description: No user, device, or network is trusted by default; every access is verified.
@@ -190,7 +194,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Zero Trust Security Model Finops
+  name: Zero-Trust Security Model Finops
   primary_unit: request
   service_category: API
   slug: zero-trust-security-model-finops
@@ -204,7 +208,7 @@ json_schemas:
   property_count: 5
   slug: zero-trust-security-model-pillar
 json_structures:
-- name: Zero Trust Security Model Pillar Structure
+- name: Zero-Trust Security Model Pillar Structure
   property_count: 5
   slug: zero-trust-security-model-pillar-structure
 jsonld:
@@ -225,13 +229,13 @@ overview: 'Zero-Trust Security Model is listed with 5 APIs on the [APIs.io](http
 
   Zero-Trust Security Model''s developer surface includes documentation, developer portal, code examples, and 21 more developer resources.'
 plans:
-- name: Zero Trust Security Model Plans Pricing
+- name: Zero-Trust Security Model Plans Pricing
   plan_count: 3
   slug: zero-trust-security-model-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Zero Trust Security Model Rate Limits
+  name: Zero-Trust Security Model Rate Limits
   slug: zero-trust-security-model-rate-limits
 rules:
 - authorship: generated
@@ -247,7 +251,18 @@ rules:
   slug: zero-trust-security-model-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 25.2
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.25
+      facet: regulatory
+      mean: 13.3
+      score: 21.6
+      weight: 0.15
+    base: 23.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.38
   coverage:
     artifact_dirs: 11
     catalog_earned: 52.3
@@ -257,21 +272,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 17.2
+    contract_quality: 20.5
     developer_ergonomics: 26.2
-    discoverability: 69.6
-    operational_transparency: 23.7
-  previous_composite: 25.2
+    discoverability: 62.5
+    operational_transparency: 21.4
+  previous_composite: 24.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -280,11 +296,11 @@ score:
 screenshot: https://apis.io/screenshots/zero-trust-security-model/zero-trust-security-model-2026-06-20T201831.png
 security:
 - kind: domain-security
-  name: Zero Trust Security Model Domain Security
+  name: Zero-Trust Security Model Domain Security
   slug: zero-trust-security-model-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Zero Trust Security Model Vulnerability Disclosure
+  name: Zero-Trust Security Model Vulnerability Disclosure
   slug: zero-trust-security-model-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: zero-trust-security-model

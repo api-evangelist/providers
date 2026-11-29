@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 245
+- acting_count: 246
   human_in_the_loop: 5
   name: Forgejo Agentic Access
-  operation_count: 506
+  operation_count: 507
   slug: forgejo-agentic-access
-  summary_line: 506 operations · 245 acting · 5 human-in-the-loop
+  summary_line: 507 operations · 246 acting · 5 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://code.forgejo.org/api/v1
@@ -1015,7 +1019,7 @@ modified: '2026-06-13'
 name: Forgejo
 nav: Providers
 network: true
-overview: 'Forgejo publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activitypub API, Admin API, Issue API, and 7 more. Tagged areas include Version Control, Self-Hosted, DevOps, CI/CD, and Open Source.
+overview: 'Forgejo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Activitypub API, Admin API, Issue API, and 7 more. Tagged areas include Version Control, Self-Hosted, DevOps, CI/CD, and Open Source.
 
 
   The Forgejo catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -1026,7 +1030,7 @@ plans:
 - name: Forgejo Plans Pricing
   plan_count: 2
   slug: forgejo-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Forgejo Rate Limits
@@ -1045,7 +1049,24 @@ rules:
   slug: forgejo-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.6
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 29.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.65
   coverage:
     artifact_dirs: 19
     catalog_earned: 42.3
@@ -1055,13 +1076,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 43.6
+    contract_quality: 47.5
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 31.6
+    operational_transparency: 21.4
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     contracts:
@@ -1075,8 +1096,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

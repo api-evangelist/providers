@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 1
-  name: Remote Com Agentic Access
-  operation_count: 121
+  name: Remote Agentic Access
+  operation_count: 122
   slug: remote-com-agentic-access
-  summary_line: 121 operations · 51 acting · 1 human-in-the-loop
+  summary_line: 122 operations · 51 acting · 1 human-in-the-loop
 api_count: 8
 apis:
 - baseURL: https://gateway.remote.com
@@ -746,7 +750,7 @@ arazzos:
 - description: Create a COR termination request, confirm it, and submit the termination.
   name: Remote Terminate A Contractor Of Record Engagement
   slug: remote-com-terminate-contractor-workflow
-artifact_total: 137
+artifact_total: 194
 asyncapis:
 - description: Remote emits webhook events for nearly every state change across its Companies, Employments, Contractors, Payroll, Billing, Time Off, Timesheets, Benefits, Identity Verification, and SSO surfaces. All
   name: Remote Webhooks
@@ -1226,6 +1230,11 @@ common:
   title: ''
   type: Documentation
   url: https://developer.remote.com/docs/introduction-to-remote-mcp
+- group: other
+  href: https://artifacts.apis.io/remote-com/compliance/remote-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/remote-com-compliance.yml
 created: '2026-05-25'
 description: Remote.com is a global employment platform that lets companies hire, pay, and manage employees and contractors in 90+ countries without setting up local entities. Remote owns in-country legal entities across its EOR footprint and runs its own global payroll and benefits infrastructure rather than reselling third-party providers. The platform layers a developer API, partner OAuth flows, webhooks, a CLI, language SDKs, an AI agent toolkit, and an official MCP server on top of these services so customers and partners can fully automate hiring, onboarding, payroll, benefits, time off, expenses, and offboarding.
 examples:
@@ -1247,7 +1256,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Remote Com Finops
+  name: Remote Finops
   primary_unit: employee
   service_category: ''
   slug: remote-com-finops
@@ -1257,6 +1266,177 @@ json_schemas:
 - name: BillingDocument
   property_count: 10
   slug: remote-billing-document
+- name: BenefitOfferCountrySummary
+  property_count: 1
+  slug: remote-com-benefit-offer-country-summary
+- name: BenefitOfferList
+  property_count: 1
+  slug: remote-com-benefit-offer-list
+- name: BenefitRenewalEnvelope
+  property_count: 1
+  slug: remote-com-benefit-renewal-envelope
+- name: BenefitRenewalList
+  property_count: 1
+  slug: remote-com-benefit-renewal-list
+- name: ComplianceProfile
+  property_count: 1
+  slug: remote-com-compliance-profile
+- name: ContractAmendmentCreateRequest
+  property_count: 3
+  slug: remote-com-contract-amendment-create-request
+- name: ContractAmendmentEnvelope
+  property_count: 1
+  slug: remote-com-contract-amendment-envelope
+- name: ContractAmendmentList
+  property_count: 1
+  slug: remote-com-contract-amendment-list
+- name: ContractDocumentEnvelope
+  property_count: 1
+  slug: remote-com-contract-document-envelope
+- name: CorTerminationRequestCreate
+  property_count: 4
+  slug: remote-com-cor-termination-request-create
+- name: CorTerminationRequestEnvelope
+  property_count: 1
+  slug: remote-com-cor-termination-request-envelope
+- name: Country
+  property_count: 5
+  slug: remote-com-country
+- name: CurrencyList
+  property_count: 1
+  slug: remote-com-currency-list
+- name: CustomFieldDefinition
+  property_count: 7
+  slug: remote-com-custom-field-definition
+- name: CustomFieldValue
+  property_count: 4
+  slug: remote-com-custom-field-value
+- name: DepartmentCreateRequest
+  property_count: 2
+  slug: remote-com-department-create-request
+- name: DepartmentEnvelope
+  property_count: 1
+  slug: remote-com-department-envelope
+- name: DepartmentList
+  property_count: 1
+  slug: remote-com-department-list
+- name: EligibilityCheckRequest
+  property_count: 2
+  slug: remote-com-eligibility-check-request
+- name: EligibilityCheckResult
+  property_count: 1
+  slug: remote-com-eligibility-check-result
+- name: EmploymentContractList
+  property_count: 1
+  slug: remote-com-employment-contract-list
+- name: ExpenseCreateRequest
+  property_count: 7
+  slug: remote-com-expense-create-request
+- name: ExpenseEnvelope
+  property_count: 1
+  slug: remote-com-expense-envelope
+- name: ExpenseList
+  property_count: 1
+  slug: remote-com-expense-list
+- name: FileEnvelope
+  property_count: 1
+  slug: remote-com-file-envelope
+- name: Identity
+  property_count: 1
+  slug: remote-com-identity
+- name: IncentiveCreateRequest
+  property_count: 7
+  slug: remote-com-incentive-create-request
+- name: IncentiveEnvelope
+  property_count: 1
+  slug: remote-com-incentive-envelope
+- name: IncentiveList
+  property_count: 1
+  slug: remote-com-incentive-list
+- name: InvoiceEnvelope
+  property_count: 1
+  slug: remote-com-invoice-envelope
+- name: InvoiceList
+  property_count: 1
+  slug: remote-com-invoice-list
+- name: LeavePolicyEnvelope
+  property_count: 1
+  slug: remote-com-leave-policy-envelope
+- name: LeavePolicyList
+  property_count: 1
+  slug: remote-com-leave-policy-list
+- name: MagicLinkRequest
+  property_count: 4
+  slug: remote-com-magic-link-request
+- name: MagicLinkResponse
+  property_count: 1
+  slug: remote-com-magic-link-response
+- name: ManagerCreateRequest
+  property_count: 3
+  slug: remote-com-manager-create-request
+- name: ManagerEnvelope
+  property_count: 1
+  slug: remote-com-manager-envelope
+- name: ManagerList
+  property_count: 1
+  slug: remote-com-manager-list
+- name: OffboardingCreateRequest
+  property_count: 5
+  slug: remote-com-offboarding-create-request
+- name: OffboardingEnvelope
+  property_count: 1
+  slug: remote-com-offboarding-envelope
+- name: PayrollCalendarList
+  property_count: 1
+  slug: remote-com-payroll-calendar-list
+- name: PayslipEnvelope
+  property_count: 1
+  slug: remote-com-payslip-envelope
+- name: PayslipList
+  property_count: 1
+  slug: remote-com-payslip-list
+- name: ReservesStatus
+  property_count: 1
+  slug: remote-com-reserves-status
+- name: ScheduledInvoiceCreate
+  property_count: 7
+  slug: remote-com-scheduled-invoice-create
+- name: ScheduledInvoiceEnvelope
+  property_count: 1
+  slug: remote-com-scheduled-invoice-envelope
+- name: ScheduledInvoiceList
+  property_count: 1
+  slug: remote-com-scheduled-invoice-list
+- name: SsoConfiguration
+  property_count: 1
+  slug: remote-com-sso-configuration
+- name: SubscriptionEnvelope
+  property_count: 1
+  slug: remote-com-subscription-envelope
+- name: SubscriptionList
+  property_count: 1
+  slug: remote-com-subscription-list
+- name: SubscriptionManageRequest
+  property_count: 3
+  slug: remote-com-subscription-manage-request
+- name: TimesheetEnvelope
+  property_count: 1
+  slug: remote-com-timesheet-envelope
+- name: TimesheetList
+  property_count: 1
+  slug: remote-com-timesheet-list
+- name: TravelLetterRequestEnvelope
+  property_count: 1
+  slug: remote-com-travel-letter-request-envelope
+- name: TravelLetterRequestList
+  property_count: 1
+  slug: remote-com-travel-letter-request-list
+- name: WorkAuthorizationRequestEnvelope
+  property_count: 1
+  slug: remote-com-work-authorization-request-envelope
+- name: WorkAuthorizationRequestList
+  property_count: 1
+  slug: remote-com-work-authorization-request-list
 - name: Company
   property_count: 12
   slug: remote-company
@@ -1280,24 +1460,24 @@ modified: '2026-06-20'
 name: Remote
 nav: Providers
 network: true
-overview: 'Remote publishes 40 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Benefit Offers API, Benefit Renewals API, and 37 more. Tagged areas include Global Payroll, Employer of Record, Contractor Management, Contractor of Record, and PEO.
+overview: 'Remote publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Webhooks, Benefit Offers API, Benefit Renewals API, and 37 more. Tagged areas include Global Payroll, Employer of Record, Contractor Management, Contractor of Record, and PEO.
 
 
   The Remote catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Remote''s developer surface includes sandbox, changelog, CLI, authentication, pricing, engineering blog, support, and 59 more developer resources.'
+  Remote''s developer surface includes sandbox, changelog, CLI, authentication, pricing, engineering blog, support, and 60 more developer resources.'
 plans:
-- name: Remote Com Plans Pricing
+- name: Remote Plans Pricing
   plan_count: 6
   slug: remote-com-plans-pricing
-- name: Remote Com Price Estimates
+- name: Remote Price Estimates
   plan_count: 0
   slug: remote-com-price-estimates
-random_paper: 8
+random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Remote Com Rate Limits
+  name: Remote Rate Limits
   slug: remote-com-rate-limits
 rules:
 - authorship: generated
@@ -1336,15 +1516,32 @@ rules:
     warn: 6
   slug: remote-com-rules
 scopes:
-- name: Remote Com Scopes
+- name: Remote Scopes
   scope_count: 74
   slug: remote-com-scopes
   summary_line: 74 scopes · authorizationCode/clientCredentials/urn:ietf:params:oauth:grant-type:jwt-bearer
 score:
   band: exemplar
-  composite: 72.6
+  composite: 70.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.95
+      facet: regulatory
+      mean: 18.8
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 62.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.77
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 44
     catalog_earned: 80.0
     catalog_earned_first_party: 12.0
     catalog_gap: 35.0
@@ -1352,13 +1549,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 66.7
+    contract_quality: 68.3
     developer_ergonomics: 70.2
     discoverability: 71.7
-    operational_transparency: 52.6
-  previous_composite: 72.6
+    operational_transparency: 52.4
+  previous_composite: 70.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1378,8 +1575,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1387,19 +1584,19 @@ score:
 screenshot: https://apis.io/screenshots/remote-com/remote-com-2026-06-20T192847.png
 security:
 - kind: authentication
-  name: Remote Com Authentication
+  name: Remote Authentication
   slug: remote-com-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Remote Com Domain Security
+  name: Remote Domain Security
   slug: remote-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Remote Com Vulnerability Disclosure
+  name: Remote Vulnerability Disclosure
   slug: remote-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Remote Com Trust Center
+  name: Remote Trust Center
   slug: remote-com-trust-center
   summary_line: SOC 2, ISO 27001, GDPR, CSA STAR
 slug: remote-com

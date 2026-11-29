@@ -1,15 +1,13 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  label: Enterprise · Approval required (portal signup, then Anywhere approval for sandbox and again for production)
+  onboarding: approval
+  pricing: enterprise
   public: false
   source:
-  - authentication
-  - scopes
-  - security
-  - sandbox
+  - https://developers.anywhere.re/docs/how-it-works
+  - https://developers.anywhere.re/terms-use-api-license-agreement
   trial: false
   try_now: false
 agent_readiness:
@@ -22,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 23
 apis:
 - description: Endpoints for MLS listings data assembled by Anywhere's MLS Data Platform (MDP), which downloads, processes and enriches listings from multiple MLS sources. Returns listings in canonical RESO format e
@@ -286,6 +288,26 @@ common:
   title: ''
   type: Blog
   url: https://www.anywhere.re/feed/
+- group: commercial
+  href: https://artifacts.apis.io/anywhere-real-estate/terms/anywhere-real-estate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anywhere-real-estate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anywhere-real-estate/eligibility/anywhere-real-estate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anywhere-real-estate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anywhere-real-estate/ai-preferences/anywhere-real-estate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anywhere-real-estate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/anywhere-real-estate/data-license/anywhere-real-estate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anywhere-real-estate-data-license.yml
 created: '2026-07-26'
 description: 'Anywhere Real Estate Inc. (formerly Realogy Holdings Corp., NYSE: HOUS) is one of the largest residential real estate services companies in the United States, headquartered at 175 Park Avenue, Madison, New Jersey. It franchises and operates Better Homes and Gardens Real Estate, CENTURY 21, Coldwell Banker, Coldwell Banker Commercial, Corcoran, ERA and Sotheby''s International Realty; runs the Anywhere Advisors brokerage, the Anywhere Integrated Services title and settlement business, the Anywhere Leads referral network and Cartus relocation. Its own home page states that as of January 9, 2026 Anywhere Real Estate and Compass came together as Compass International Holdings. Unusually for a brokerage, Anywhere operates a genuine Apigee-backed developer portal at developers.anywhere.re that publicly lists 23 documented API products spanning MLS and listing data, marketing syndication, transactions, back office, leads, agent recruiting, earnest money, title settlement, relocation
   and user access. Anywhere is a RESO consumer rather than a RESO certificant: its MLS Data Service returns listings in "canonical RESO format" and its Master Data product uses RESO name space convention, but Anywhere appears nowhere in the RESO Certification Status directory. Access is licensed, not open — every specification, Postman collection and SDK page redirects anonymous visitors to login, and both sandbox and production access require an Anywhere review of up to two business days under a binding API Terms of Use and License Agreement.'
@@ -298,8 +320,8 @@ network: true
 overview: 'Anywhere Real Estate is listed with 23 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Real Estate, United States, Property Listings, MLS, and RESO.
 
 
-  Anywhere Real Estate''s developer surface includes authentication, changelog, sandbox, developer portal, documentation, getting-started guide, signup flow, and 32 more developer resources.'
-random_paper: 7
+  Anywhere Real Estate''s developer surface includes authentication, changelog, sandbox, developer portal, documentation, getting-started guide, signup flow, and 36 more developer resources.'
+random_paper: 21
 scopes:
 - name: Anywhere Real Estate Scopes
   scope_count: 0
@@ -307,9 +329,20 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 38.9
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.46
+      facet: regulatory
+      mean: 20.6
+      score: 37.0
+      weight: 0.15
+    base: 36.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.01
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -317,12 +350,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 69.6
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -330,7 +363,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 38.9
+  previous_composite: 39.0
   provenance:
     conformance: first-party
   regulatory:
@@ -339,8 +372,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 37.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

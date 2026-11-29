@@ -14,59 +14,109 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
+- acting_count: 34
   human_in_the_loop: 0
   name: Black Forest Labs Agentic Access
-  operation_count: 13
+  operation_count: 39
   slug: black-forest-labs-agentic-access
-  summary_line: 13 operations · 9 acting
-api_count: 2
+  summary_line: 39 operations · 34 acting
+api_count: 1
 apis:
 - description: REST API for asynchronous image generation across the Flux model family. Submit a generation request, then poll the returned polling_url for the result. Global endpoint at https://api.bfl.ai with regi
   name: Flux Image Generation API
   slug: flux
 - baseURL: https://api.bfl.ai
   baseurl_source: declared
-  description: Image editing tools (fill, expand, erase).
-  name: Black Forest Labs Editing API
-  slug: black-forest-labs-editing-api
-- baseURL: https://api.bfl.ai
-  baseurl_source: declared
-  description: Image generation endpoints.
-  name: Black Forest Labs Generation API
-  slug: black-forest-labs-generation-api
-- baseURL: https://api.bfl.ai
-  baseurl_source: declared
   description: Result polling, credits, fine-tune management.
   name: Black Forest Labs Utility API
+  phrasing_intents:
+  - id: finetune_details_v1_finetune_details_get
+    intent: Get a finetune's training details
+    question: What training parameters were used for a finetune I created?
+  - id: my_finetunes_v1_my_finetunes_get
+    intent: List my finetunes
+    question: Which finetunes have I created?
+  - id: delete_finetune_v1_delete_finetune_post
+    intent: Delete a finetune
+    question: How do I delete a finetune I no longer need?
+  - id: get_result_v1_get_result_get
+    intent: Get a generation task's result
+    question: Where do I fetch the output of a generation task?
+  phrasing_ops: 4
   slug: black-forest-labs-utility-api
+- baseURL: https://api.bfl.ai
+  baseurl_source: declared
+  description: The Credits API from Black Forest Labs — 1 operation(s) for credits.
+  name: Black Forest Labs Credits API
+  phrasing_intents:
+  - id: get_credits_v1_credits_get
+    intent: Check my remaining credits
+    question: How many BFL credits do I have left?
+  phrasing_ops: 1
+  slug: black-forest-labs-credits-api
+- baseURL: https://api.bfl.ai
+  baseurl_source: declared
+  description: Generation task endpoints. These endpoints allow you to submit generation tasks.
+  name: Black Forest Labs Models API
+  phrasing_intents:
+  - id: flux_pro_1_1_v1_flux_pro_1_1_post
+    intent: Generate an image with FLUX1.1 [pro]
+    question: How do I generate an image with FLUX1.1 [pro] using a text prompt?
+  - id: flux_dev_v1_flux_dev_post
+    intent: Generate an image with FLUX.1 [dev]
+    question: How do I generate an image with FLUX.1 [dev]?
+  - id: generate_flux_1_1_ultra_v1_flux_pro_1_1_ultra_post
+    intent: Generate an image with FLUX1.1 [pro] ultra mode
+    question: How do I generate an image with FLUX1.1 [pro] in ultra mode?
+  - id: fill_v1_flux_pro_1_0_fill_post
+    intent: Inpaint an image with FLUX.1 Fill
+    question: How do I inpaint a region of an image with FLUX.1 Fill?
+  - id: expand_v1_flux_pro_1_0_expand_post
+    intent: Expand an image with FLUX.1 Expand
+    question: How do I expand an image by adding pixels to its sides with FLUX.1 Expand?
+  - id: generate_bigblue_finetuned_v1_flux_pro_1_1_ultra_finetuned_post
+    intent: Generate an image with a FLUX1.1 [pro] finetune
+    question: How do I generate an image with a LoRA finetuned on FLUX1.1 [pro]?
+  - id: generate_flux_2_flex_v1_flux_2_flex_post
+    intent: Generate or edit an image with FLUX.2 [flex]
+    question: How do I generate an image with FLUX.2 [flex], specialized for text rendering?
+  - id: generate_flux_2_klein_9b_v1_flux_2_klein_9b_post
+    intent: Generate an image with FLUX.2 [klein] 9B
+    question: How do I generate an image with FLUX.2 [klein] 9B?
+  phrasing_ops: 25
+  slug: black-forest-labs-models-api
 artifact_total: 16
 collections:
 - collection_type: open
@@ -157,7 +207,7 @@ modified: '2026-05-08'
 name: Black Forest Labs
 nav: Providers
 network: true
-overview: 'Black Forest Labs publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Editing API, Generation API, Utility API, and 1 more. Tagged areas include Artificial Intelligence, Image Generation, Flux, Open Weights, and BFL.
+overview: 'Black Forest Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Utility API, Credits API, Models API, and 1 more. Tagged areas include Artificial Intelligence, Image Generation, Flux, Open Weights, and BFL.
 
 
   The Black Forest Labs catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -168,7 +218,7 @@ plans:
 - name: Black Forest Labs Plans Pricing
   plan_count: 2
   slug: black-forest-labs-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Black Forest Labs Rate Limits
@@ -188,39 +238,62 @@ rules:
   slug: black-forest-labs-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 17.9
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.07
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 48.1
+    contract_quality: 55.3
     developer_ergonomics: 23.8
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 30.6
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 55.6
-      total: 9
+      marker_coverage: 0.0
+      total: 7
     mcp: first-party
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

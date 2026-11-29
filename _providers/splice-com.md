@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -173,6 +177,26 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/splice
+- group: commercial
+  href: https://artifacts.apis.io/splice-com/terms/splice-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/splice-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/splice-com/eligibility/splice-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/splice-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/splice-com/ai-preferences/splice-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/splice-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/splice-com/data-license/splice-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/splice-com-data-license.yml
 created: '2026-05-25'
 description: Splice is a New York-based music creation platform serving producers, songwriters, and audio creators. Its core offerings are Splice Sounds, a catalog of millions of 100% royalty-free samples, one-shots, loops, MIDI patterns, and presets sold through a credit-based subscription; Splice INSTRUMENT, a creator-first virtual instrument with monthly free drops and unlimited premium presets via subscription; and a Rent-to-Own Plugins marketplace offering pay-as-you-go full-license access to 130+ professional VST/AU/AAX plugins from third-party vendors such as Xfer (Serum 2), Arturia (V Collection 11 Pro), Spitfire Audio (Abbey Road Two), and XLN Audio (RC-20). Splice ships a desktop app, a mobile app, the Splice Sounds Plugin (beta) for in-DAW browsing, and native integrations for Ableton Live 12.3+, Studio One Pro 7, Studio Pro 8+, and Pro Tools 2025.6+. The revenue model is consumer subscriptions (Sounds+ $12.99/mo, Creator $19.99/mo with 200 credits, Creator+ $39.99/mo with 500
   credits, INSTRUMENT $12.99/mo) plus rent-to-own plugin payments. Splice does not publish a public developer API, OpenAPI specification, SDK, or partner program; its GitHub organization at github.com/splice contains internal tooling, GitHub Actions, audio engineering exercises, and forks rather than externally consumable APIs.
@@ -189,13 +213,24 @@ network: true
 overview: 'Splice is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Music, Music Production, Royalty-Free Samples, Sample Library, and Audio Plugins.
 
 
-  Splice''s developer surface includes pricing, support, engineering blog, YouTube channel, tooling, GitHub presence, and 27 more developer resources.'
-random_paper: 20
+  Splice''s developer surface includes pricing, support, engineering blog, YouTube channel, tooling, GitHub presence, and 31 more developer resources.'
+random_paper: 16
 score:
   band: minimal
-  composite: 9.4
+  composite: 9.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.18
+      facet: regulatory
+      mean: 18.4
+      score: 3.9
+      weight: 0.15
+    base: 11.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.64
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -203,12 +238,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 2.4
     discoverability: 51.7
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -216,7 +251,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 9.4
+  previous_composite: 9.6
   provenance:
     mcp: first-party
   regulatory:
@@ -224,9 +259,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -235,7 +270,7 @@ score:
 screenshot: https://apis.io/screenshots/splice-com/splice-com-2026-06-20T194328.png
 security:
 - kind: domain-security
-  name: Splice Com Domain Security
+  name: Splice Domain Security
   slug: splice-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: splice-com

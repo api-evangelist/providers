@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The first-party HTTP API behind the AdvisorCheck consumer web application, served from an AWS API Gateway custom domain at api.advisorcheck.com. It is an internal application backend, not a published '
@@ -107,6 +111,31 @@ common:
   title: ''
   type: Conformance
   url: conformance/advisorcheck-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/advisorcheck/terms/advisorcheck-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/advisorcheck-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/advisorcheck/privacy/advisorcheck-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/advisorcheck-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/advisorcheck/eligibility/advisorcheck-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/advisorcheck-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/advisorcheck/ai-preferences/advisorcheck-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/advisorcheck-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/advisorcheck/data-license/advisorcheck-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/advisorcheck-data-license.yml
 coverage:
   checked: '2026-09-09'
   detail: 'AdvisorCheck ships a consumer web product only: api.advisorcheck.com is an AWS API Gateway custom domain serving the app''s own backend and answers 403 "Missing Authentication Token" on /openapi.json, /swagger.json, /api-docs, /graphql and /mcp alike, while the company''s complete public help-center index (help.advisorcheck.com/llms.txt, HTTP 200, 95 lines, 9 collections) contains no developer, API, SDK or integration topic at all — and the marketing host is separately unreadable behind a Vercel Security Checkpoint (x-vercel-mitigated: challenge) on every path.'
@@ -133,29 +162,40 @@ network: true
 overview: 'AdvisorCheck is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fintech, Regulatory Data, and Background Checks.
 
 
-  AdvisorCheck''s developer surface includes pricing, support, engineering blog, getting-started guide, and 10 more developer resources.'
+  AdvisorCheck''s developer surface includes pricing, support, engineering blog, getting-started guide, and 15 more developer resources.'
 plans:
-- name: Advisorcheck Plans Pricing
+- name: AdvisorCheck Plans Pricing
   plan_count: 2
   slug: advisorcheck-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Advisorcheck Rate Limits
+  name: AdvisorCheck Rate Limits
   slug: advisorcheck-rate-limits
 score:
   band: emerging
-  composite: 20.4
+  composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 22.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.92
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 17.9
@@ -168,7 +208,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.4
+  previous_composite: 21.9
   provenance:
     conformance: first-party
   regulatory:
@@ -176,9 +216,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -187,7 +227,7 @@ score:
 screenshot: https://apis.io/screenshots/advisorcheck/advisorcheck-2026-10-11T092912.png
 security:
 - kind: domain-security
-  name: Advisorcheck Domain Security
+  name: AdvisorCheck Domain Security
   slug: advisorcheck-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: advisorcheck

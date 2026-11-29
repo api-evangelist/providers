@@ -24,26 +24,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: true
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: partial
+    onboarding_descriptor: true
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 79.5
-  scored_at: '2026-11-06'
+  score: 82.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 47
   human_in_the_loop: 12
@@ -288,11 +292,11 @@ common:
 - group: commercial
   title: ''
   type: License
-  url: https://github.com/api-evangelist/apis-io/blob/main/LICENSE
+  url: https://artifacts.apis.io/apis-io/LICENSE
 - group: commercial
   title: ''
   type: License
-  url: https://github.com/api-evangelist/apis-io/blob/main/sdk/LICENSE
+  url: https://artifacts.apis.io/apis-io/sdk/LICENSE
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -300,31 +304,31 @@ common:
 - group: agent
   title: ''
   type: AgenticAccess
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/agentic-access/apis-io-agentic-access.yml
+  url: https://artifacts.apis.io/apis-io/agentic-access/apis-io-agentic-access.yml
 - group: auth
   title: ''
   type: DomainSecurity
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/security/apis-io-domain-security.yml
+  url: https://artifacts.apis.io/apis-io/security/apis-io-domain-security.yml
 - group: auth
   title: ''
   type: Authentication
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/authentication/apis-io-authentication.yml
+  url: https://artifacts.apis.io/apis-io/authentication/apis-io-authentication.yml
 - group: design
   title: ''
   type: Arazzo
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/arazzo/apis-io-compare-keyword-coverage-workflow.yml
+  url: https://artifacts.apis.io/apis-io/arazzo/apis-io-compare-keyword-coverage-workflow.yml
 - group: design
   title: ''
   type: Arazzo
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/arazzo/apis-io-paginate-search-results-workflow.yml
+  url: https://artifacts.apis.io/apis-io/arazzo/apis-io-paginate-search-results-workflow.yml
 - group: design
   title: ''
   type: Arazzo
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/arazzo/apis-io-search-apis-workflow.yml
+  url: https://artifacts.apis.io/apis-io/arazzo/apis-io-search-apis-workflow.yml
 - group: design
   title: ''
   type: Arazzo
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/arazzo/apis-io-submit-and-verify-api-workflow.yml
+  url: https://artifacts.apis.io/apis-io/arazzo/apis-io-submit-and-verify-api-workflow.yml
 - group: company
   title: ''
   type: Website
@@ -392,11 +396,11 @@ common:
 - group: design
   title: ''
   type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/vocabulary/apis-io-vocabulary.yaml
+  url: https://artifacts.apis.io/apis-io/vocabulary/apis-io-vocabulary.yaml
 - group: agent
   title: ''
   type: WellKnown
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/well-known/apis-io-well-known.yml
+  url: https://artifacts.apis.io/apis-io/well-known/apis-io-well-known.yml
 - group: other
   title: ''
   type: APICatalog
@@ -412,15 +416,15 @@ common:
 - group: build
   title: ''
   type: ToolCrosswalk
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/mcp/apis-io-tool-crosswalk.yml
+  url: https://artifacts.apis.io/apis-io/mcp/apis-io-tool-crosswalk.yml
 - group: agent
   title: ''
   type: LLMsTxt
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/llms/apis-io-llms.txt
+  url: https://artifacts.apis.io/apis-io/llms/apis-io-llms.txt
 - group: agent
   title: ''
   type: AgentSkill
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/skills/_index.yml
+  url: https://artifacts.apis.io/apis-io/skills/_index.yml
 - group: design
   title: ''
   type: Conformance
@@ -428,11 +432,11 @@ common:
 - group: design
   title: ''
   type: ErrorCatalog
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/errors/apis-io-problem-types.yml
+  url: https://artifacts.apis.io/apis-io/errors/apis-io-problem-types.yml
 - group: design
   title: ''
   type: Lifecycle
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/lifecycle/apis-io-lifecycle.yml
+  url: https://artifacts.apis.io/apis-io/lifecycle/apis-io-lifecycle.yml
 - group: operate
   title: ''
   type: StatusPage
@@ -440,19 +444,19 @@ common:
 - group: design
   title: ''
   type: Conventions
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/conventions/apis-io-conventions.yml
+  url: https://artifacts.apis.io/apis-io/conventions/apis-io-conventions.yml
 - group: operate
   title: Changelog artifact
   type: ChangeLog
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/changelog/apis-io-changelog.yml
+  url: https://artifacts.apis.io/apis-io/changelog/apis-io-changelog.yml
 - group: design
   title: ''
   type: DataModel
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/data-model/apis-io-data-model.yml
+  url: https://artifacts.apis.io/apis-io/data-model/apis-io-data-model.yml
 - group: start
   title: ''
   type: Sandbox
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/sandbox/apis-io-sandbox.yml
+  url: https://artifacts.apis.io/apis-io/sandbox/apis-io-sandbox.yml
 - group: start
   title: ''
   type: Console
@@ -497,27 +501,27 @@ common:
 - group: design
   title: ''
   type: Idempotency
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/conventions/apis-io-conventions.yml
+  url: https://artifacts.apis.io/apis-io/conventions/apis-io-conventions.yml
 - group: other
   title: ''
   type: AgentCard
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/a2a/apis-io-a2a.yml
+  url: https://artifacts.apis.io/apis-io/a2a/apis-io-a2a.yml
 - group: build
   title: ''
   type: Examples
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/examples/apis-io-search-api-example.json
+  url: https://artifacts.apis.io/apis-io/examples/apis-io-search-api-example.json
 - group: commercial
   title: ''
   type: Plans
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/plans/apis-io-plans-pricing.yml
+  url: https://artifacts.apis.io/apis-io/plans/apis-io-plans-pricing.yml
 - group: operate
   title: ''
   type: RateLimits
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/rate-limits/apis-io-rate-limits.yml
+  url: https://artifacts.apis.io/apis-io/rate-limits/apis-io-rate-limits.yml
 - group: commercial
   title: ''
   type: FinOps
-  url: https://raw.githubusercontent.com/api-evangelist/apis-io/refs/heads/main/finops/apis-io-finops.yml
+  url: https://artifacts.apis.io/apis-io/finops/apis-io-finops.yml
 - group: other
   title: ''
   type: OpenIDConnect
@@ -706,7 +710,7 @@ plans:
 - name: Apis Io Price Estimates
   plan_count: 0
   slug: apis-io-price-estimates
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 8
   name: Apis Io Rate Limits
@@ -742,9 +746,26 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 95.4
+  composite: 93.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 80.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 93.33
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 49
     catalog_earned: 108.5
     catalog_earned_first_party: 42.0
     catalog_gap: 6.5
@@ -752,13 +773,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 84.8
-    contract_quality: 71.5
+    contract_quality: 77.3
     developer_ergonomics: 95.2
     discoverability: 88.3
-    operational_transparency: 76.3
-  previous_composite: 95.4
+    operational_transparency: 71.4
+  previous_composite: 93.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -774,9 +795,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

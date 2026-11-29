@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Reviews Io Agentic Access
+  name: REVIEWS.io Agentic Access
   operation_count: 16
   slug: reviews-io-agentic-access
   summary_line: 16 operations · 6 acting
@@ -55,31 +59,91 @@ apis:
   baseurl_source: declared
   description: Retrieve company (merchant) reviews.
   name: REVIEWS.io Company Reviews API
+  phrasing_intents:
+  - id: retrieveCompanyReviews
+    intent: List a store's company reviews
+    question: What ratings and reviews have customers left for my store?
+  phrasing_ops: 1
   slug: reviews-io-company-reviews-api
 - baseURL: https://api.reviews.io
   baseurl_source: declared
   description: Queue, list, and edit product and company review invitations.
   name: REVIEWS.io Invitations API
+  phrasing_intents:
+  - id: queueProductInvitation
+    intent: Queue product and company review invitations
+    question: How do I invite a customer to review both the products they bought and my company?
+  - id: queueProductInvitationOnly
+    intent: Queue a product review invitation (legacy)
+    question: Is there an older endpoint that queues only product reviews?
+  - id: listProductInvitations
+    intent: List queued product review invitations
+    question: Which product review invitations have I queued?
+  - id: queueCompanyInvitation
+    intent: Queue a company review invitation (legacy)
+    question: Is there an older endpoint that queues only company reviews?
+  - id: listCompanyInvitations
+    intent: List queued company review invitations
+    question: Which company review invitations have I queued?
+  phrasing_ops: 5
   slug: reviews-io-invitations-api
 - baseURL: https://api.reviews.io
   baseurl_source: declared
   description: Retrieve, create, and vote on product reviews.
   name: REVIEWS.io Product Reviews API
+  phrasing_intents:
+  - id: retrieveProductReviews
+    intent: List product reviews for a SKU
+    question: How do I pull product reviews for a specific SKU?
+  - id: createProductReview
+    intent: Submit a product review
+    question: How do I add a customer's review of a product to REVIEWS.io?
+  - id: voteProductReview
+    intent: Vote a product review up as helpful
+    question: How do I record that a product review was helpful?
+  phrasing_ops: 3
   slug: reviews-io-product-reviews-api
 - baseURL: https://api.reviews.io
   baseurl_source: declared
   description: Create and retrieve customer questions.
   name: REVIEWS.io Questions API
+  phrasing_intents:
+  - id: createQuestion
+    intent: Ask a customer a question
+    question: How do I ask a customer a question about a product?
+  - id: retrieveReviewsAndQuestions
+    intent: List reviews and questions together
+    question: Can I see questions mixed in with reviews?
+  phrasing_ops: 2
   slug: reviews-io-questions-api
 - baseURL: https://api.reviews.io
   baseurl_source: declared
   description: Aggregate product ratings and review statistics.
   name: REVIEWS.io Ratings API
+  phrasing_intents:
+  - id: retrieveProductRatings
+    intent: Get aggregate ratings for products
+    question: What is the average rating and review count for a batch of products?
+  - id: retrieveReviewStatistics
+    intent: Get overall review statistics
+    question: What is my store's overall average rating and total review count?
+  - id: retrieveUserGeneratedContent
+    intent: Get user photos and videos
+    question: Where do I get the photos and videos customers submitted?
+  phrasing_ops: 3
   slug: reviews-io-ratings-api
 - baseURL: https://api.reviews.io
   baseurl_source: declared
   description: Manage review-submitted webhook subscriptions.
   name: REVIEWS.io Webhooks API
+  phrasing_intents:
+  - id: addWebhook
+    intent: Subscribe a URL to review-submitted webhooks
+    question: How do I get notified at my own URL when a customer submits a company review?
+  - id: listWebhooks
+    intent: List all review webhook subscriptions
+    question: Which URLs am I currently receiving review-submitted webhooks at?
+  phrasing_ops: 2
   slug: reviews-io-webhooks-api
 artifact_total: 14
 collections:
@@ -147,7 +211,7 @@ description: REVIEWS.io is a product and company reviews and user-generated cont
 finops:
 - has_sources: true
   method: generated
-  name: Reviews Io Finops
+  name: REVIEWS.io Finops
   primary_unit: ''
   service_category: Marketing and Customer Experience
   slug: reviews-io-finops
@@ -158,7 +222,7 @@ modified: '2026-06-25'
 name: REVIEWS.io
 nav: Providers
 network: true
-overview: 'REVIEWS.io publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Company Reviews API, Invitations API, Product Reviews API, and 3 more. Tagged areas include Reviews, UGC, Ratings, Reputation, and E-Commerce.
+overview: 'REVIEWS.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Company Reviews API, Invitations API, Product Reviews API, and 3 more. Tagged areas include Reviews, UGC, Ratings, Reputation, and E-Commerce.
 
 
   The REVIEWS.io catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -166,13 +230,13 @@ overview: 'REVIEWS.io publishes 6 API contracts indexed on the [APIs.io](https:/
 
   REVIEWS.io''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
 plans:
-- name: Reviews Io Plans Pricing
+- name: REVIEWS.io Plans Pricing
   plan_count: 5
   slug: reviews-io-plans-pricing
-random_paper: 2
+random_paper: 20
 rate_limits:
 - limit_count: 4
-  name: Reviews Io Rate Limits
+  name: REVIEWS.io Rate Limits
   slug: reviews-io-rate-limits
 rules:
 - authorship: generated
@@ -189,23 +253,40 @@ rules:
   slug: reviews-io-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 28.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.18
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.8
+    contract_quality: 52.0
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 27.4
+    operational_transparency: 11.9
+  previous_composite: 28.2
   provenance:
     agentic_access: derived
     contracts:
@@ -218,9 +299,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -228,11 +309,11 @@ score:
 screenshot: https://apis.io/screenshots/reviews-io/reviews-io-2026-09-02T153719.png
 security:
 - kind: authentication
-  name: Reviews Io Authentication
+  name: REVIEWS.io Authentication
   slug: reviews-io-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Reviews Io Domain Security
+  name: REVIEWS.io Domain Security
   slug: reviews-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: reviews-io

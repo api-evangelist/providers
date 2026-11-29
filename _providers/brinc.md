@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -82,6 +86,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/brinc-llms.txt
+- group: other
+  href: https://artifacts.apis.io/brinc/privacy/brinc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brinc-privacy-policy.yml
 created: '2026-07-17'
 description: BRINC builds a connected ecosystem of drones, software, and services purpose-built for public safety in the United States. Its Drone as First Responder (DFR) systems — the Guardian and Responder outdoor drones, the Lemur 2 indoor tactical drone, and the throwable BRINC Ball — pair with LiveOps teleoperations software (livestreaming, two-way comms, evidence management) to put a camera overhead within seconds of a 911 call. BRINC reports deployments across 900+ public safety agencies in all 50 states, sub-70-second average drone arrival times, and a recent $125M funding round. The company also runs its Safeguard upgrade-and-repair program and grant/DFR playbook services. BRINC exposes no public developer API, SDK, or MCP surface as of this profile; this entry is enriched from the company's public web presence.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/brinc.png
@@ -93,13 +102,24 @@ network: true
 overview: 'BRINC is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Drones, Public Safety, Law Enforcement, and Emergency Response.
 
 
-  BRINC''s developer surface includes engineering blog and 8 more developer resources.'
-random_paper: 22
+  BRINC''s developer surface includes engineering blog and 9 more developer resources.'
+random_paper: 6
 score:
   band: minimal
-  composite: 9.6
+  composite: 9.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 9.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.91
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +127,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 9.6
+    operational_transparency: 9.5
+  previous_composite: 9.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -130,11 +151,11 @@ score:
 screenshot: https://apis.io/screenshots/brinc/brinc-2026-08-07T162846.png
 security:
 - kind: domain-security
-  name: Brinc Domain Security
+  name: BRINC Domain Security
   slug: brinc-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Brinc Vulnerability Disclosure
+  name: BRINC Vulnerability Disclosure
   slug: brinc-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: brinc

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -124,6 +128,36 @@ common:
   title: ''
   type: Compliance
   url: https://www.shortwave.com/docs/guides/security/
+- group: commercial
+  href: https://artifacts.apis.io/shortwave/terms/shortwave-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shortwave-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shortwave/privacy/shortwave-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shortwave-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shortwave/compliance/shortwave-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/shortwave-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/shortwave/eligibility/shortwave-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shortwave-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/shortwave/ai-preferences/shortwave-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/shortwave-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/shortwave/data-license/shortwave-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shortwave-data-license.yml
 created: '2026-07-17'
 description: Shortwave is an AI-native email client that upgrades an existing Gmail or Google Workspace account with a reimagined inbox, built by former members of Google's Inbox team and backed by Lightspeed Venture Partners. Its AI assistant drafts and triages email, its AI-powered search answers natural-language questions across your mailbox, and it connects to external tools as a Model Context Protocol (MCP) client — Shortwave consumes MCP tool calls rather than publishing a public developer REST API. Data is hosted on Google Cloud with AES-256 encryption at rest and TLS 1.2+ in transit, and the product undergoes annual CASA Tier 2 security audits, with SOC 2 Type II and GDPR compliance available on request.
 image: https://www.shortwave.com/og-image.png
@@ -135,17 +169,28 @@ network: true
 overview: 'Shortwave is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Email, Email Client, Artificial Intelligence, and AI Assistant.
 
 
-  Shortwave''s developer surface includes documentation, engineering blog, pricing, signup flow, support, and 14 more developer resources.'
+  Shortwave''s developer surface includes documentation, engineering blog, pricing, signup flow, support, and 20 more developer resources.'
 plans:
 - name: Shortwave Plans Pricing
   plan_count: 3
   slug: shortwave-plans-pricing
-random_paper: 11
+random_paper: 7
 score:
   band: thin
-  composite: 30.5
+  composite: 31.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 17.9
+      score: 27.3
+      weight: 0.15
+    base: 30.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.49
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -153,13 +198,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 48.2
-    operational_transparency: 7.9
-  previous_composite: 30.5
+    operational_transparency: 9.5
+  previous_composite: 31.5
   provenance:
     conformance: first-party
   regulatory:
@@ -168,8 +213,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

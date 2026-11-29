@@ -1,9 +1,9 @@
 ---
 access_model:
   confidence: medium
-  label: Paid
+  label: Freemium
   onboarding: unknown
-  pricing: paid
+  pricing: freemium
   public: false
   source:
   - plans
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - baseURL: https://horsestruth.com.au
@@ -162,6 +166,21 @@ common:
   title: ''
   type: Documentation
   url: https://horsetruth.com.au/developers
+- group: commercial
+  href: https://artifacts.apis.io/horsetruth/terms/horsetruth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/horsetruth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/horsetruth/privacy/horsetruth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/horsetruth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/horsetruth/eligibility/horsetruth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/horsetruth-eligibility.yml
 coverage:
   checked: '2026-10-14'
   detail: Developers page returns a JavaScript redirect shell with no readable content.
@@ -171,7 +190,7 @@ coverage:
   reason: js-rendered-docs
   state: unreadable
 created: '2026-10-14'
-description: Horse Truth provides plain-English intelligence on Australian thoroughbred racehorses, offering a public sealed record and machine-readable data. Users can access horse performance, evidence of form, and receive daily feeds or full access plans. The service includes x402 micro-payments for machine access and A$19 monthly subscriptions for people, with detailed reports available for purchase.
+description: Horse Truth provides plain-English intelligence on Australian thoroughbred racehorses, offering a public sealed record and machine-readable data. Users can access horse performance, evidence of form, and receive daily feeds or full access plans. The service includes x402 micro-payments for machine access and monthly machine plans from A$49 (5,000 reads), plus a one-off A$19 Horse Check report on a single horse for people.
 json_schemas:
 - name: PostApiV1MachineMachineidRequest
   property_count: 1
@@ -196,12 +215,12 @@ overview: 'Horse Truth is listed with 6 APIs on the [APIs.io](https://apis.io/) 
   The Horse Truth catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Horse Truth''s developer surface includes authentication, sandbox, getting-started guide, documentation, and 15 more developer resources.'
+  Horse Truth''s developer surface includes authentication, sandbox, getting-started guide, documentation, and 18 more developer resources.'
 plans:
-- name: Horsetruth Plans Pricing
-  plan_count: 1
+- name: Horse Truth Plans Pricing
+  plan_count: 6
   slug: horsetruth-plans-pricing
-random_paper: 8
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -216,24 +235,41 @@ rules:
     warn: 0
   slug: horsetruth-rules
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.53
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 56.4
-    catalog_earned_first_party: 8.0
-    catalog_gap: 58.6
+    artifact_dirs: 23
+    catalog_earned: 59.2
+    catalog_earned_first_party: 0.0
+    catalog_gap: 55.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 50.6
     contract_governance: 19.7
-    contract_quality: 18.1
-    developer_ergonomics: 26.2
-    discoverability: 68.3
+    contract_quality: 21.2
+    developer_ergonomics: 40.5
+    discoverability: 78.3
     operational_transparency: 0.0
-  previous_composite: 30.9
+  previous_composite: 33.5
   provenance:
     conformance: derived
     contracts:
@@ -247,21 +283,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/horsetruth/horsetruth-2026-11-03T133447.png
 security:
 - kind: authentication
-  name: Horsetruth Authentication
+  name: Horse Truth Authentication
   slug: horsetruth-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Horsetruth Domain Security
+  name: Horse Truth Domain Security
   slug: horsetruth-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: horsetruth

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Public Antelope/EOSIO Chain API for the WAX blockchain — query chain state (get_info, get_account, get_table_rows, get_currency_balance) and submit signed transactions (push_transaction/send_transacti
@@ -132,6 +136,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/wax-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/wax/terms/wax-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wax-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wax/privacy/wax-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wax-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wax/eligibility/wax-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wax-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wax/ai-preferences/wax-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wax-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wax/data-license/wax-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wax-data-license.yml
 created: '2026-07-17'
 description: WAX (Worldwide Asset eXchange) is a purpose-built, carbon-neutral layer-1 blockchain and protocol token for NFTs, blockchain gaming, and e-commerce, built as an Antelope (EOSIO fork) chain. Developers build dApps against the public Antelope Chain API (/v1/chain/*) and the Hyperion History API, and integrate the WAX Cloud Wallet through the official @waxio JavaScript SDKs (waxjs, sdk-react-native). Read RPC endpoints are unauthenticated; state changes are authorized by client-side secp256k1 transaction signatures rather than API keys or OAuth. WAX also operates microservices such as WAX Cloud Wallet, the WAX RNG oracle, and vIRL. Backed by Pantera Capital.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/wax.png
@@ -143,13 +172,24 @@ network: true
 overview: 'WAX is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Blockchain, NFT, and Web3.
 
 
-  WAX''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 13 more developer resources.'
-random_paper: 0
+  WAX''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 18 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 26.8
+  composite: 28.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    base: 28.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.24
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -157,13 +197,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 26.8
+    operational_transparency: 19.0
+  previous_composite: 28.2
   provenance:
     conformance: derived
   regulatory:
@@ -171,9 +211,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -182,11 +222,11 @@ score:
 screenshot: https://apis.io/screenshots/wax/wax-2026-09-02T170503.png
 security:
 - kind: authentication
-  name: Wax Authentication
+  name: WAX Authentication
   slug: wax-authentication
   summary_line: none/signature · 3 schemes
 - kind: domain-security
-  name: Wax Domain Security
+  name: WAX Domain Security
   slug: wax-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: wax

@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Warwick's Shibboleth SAML 2.0 identity provider. Publishes unauthenticated, machine-readable federation metadata as a SAML EntityDescriptor with entityID https://idp.warwick.ac.uk/idp/shibboleth, a sh
@@ -75,6 +79,7 @@ apis:
   slug: university-of-warwick-oai-pmh-api
 - baseURL: https://tabula.warwick.ac.uk/api/v1
   baseurl_source: declared
+  conformant_ops: 3
   description: Term dates, term weeks, holiday dates, and module/member timetables.
   name: University of Warwick Timetabling API
   slug: university-of-warwick-timetabling-api
@@ -223,24 +228,29 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-warwick/privacy/university-of-warwick-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-warwick-privacy-policy.yml
 created: '2026-06-03'
 description: 'The University of Warwick is a public research university in Coventry, England, and a member of the Russell Group. Unusually for this cohort, Warwick genuinely operates its own programmable surface rather than pointing at a vendor''s: Tabula, its teaching-and-learning administration system, is built and run by Warwick''s own Information and Digital Group (IDG) software engineering team and exposes a documented, versioned REST API on tabula.warwick.ac.uk — three of whose calendar endpoints (term dates, term weeks, holiday dates) are fully public, return live JSON and iCalendar without credentials, and were verified working on 2026-08-19. Warwick also runs its own central identity infrastructure: a Shibboleth SAML 2.0 identity provider at idp.warwick.ac.uk publishing unauthenticated, machine-readable federation metadata carrying REFEDS SIRTFI and Research-and-Scholarship entity attributes, plus a Web Sign-on OAuth 1.0a service with nine documented Warwick-specific scopes. Its
   institutional repository, WRAP, is a self-hosted EPrints instance on Warwick infrastructure serving a live OAI-PMH 2.0 endpoint with seven metadata formats including RIOXX 2.0 and OpenAIRE. Warwick additionally publishes an llms.txt that documents a real agent affordance rather than merely listing links — appending `?markdown` to any warwick.ac.uk page returns that page as Markdown, which was verified. The honest limits: Warwick publishes no OpenAPI, AsyncAPI, JSON Schema or Postman collection for any of its APIs — every machine-readable contract in this repository was derived by API Evangelist from Warwick''s documentation and live probes, and is marked as such. There is no changelog, no status page, no deprecation policy and no public issue tracker. Most of the surface is gated behind Warwick Web Sign-on and is not consumable without an institutional account, sandbox access is by email request rather than self-service, and the delegated authorization standard is OAuth 1.0a rather than
   OAuth 2.0 or OIDC. Its library discovery and students'' union surfaces are vendor platforms running under Warwick-specific hostnames and are recorded here as tenant relationships, not as Warwick''s engineering.'
 examples:
 - key_count: 7
-  name: University Of Warwick Tabula Holidaydates
+  name: University of Warwick Tabula Holidaydates
   slug: university-of-warwick-tabula-holidaydates
 - key_count: 7
-  name: University Of Warwick Tabula Termdates
+  name: University of Warwick Tabula Termdates
   slug: university-of-warwick-tabula-termdates
 - key_count: 7
-  name: University Of Warwick Tabula Unauthorized
+  name: University of Warwick Tabula Unauthorized
   slug: university-of-warwick-tabula-unauthorized
 finops:
 - has_sources: true
   method: generated
-  name: University Of Warwick Finops
+  name: University of Warwick Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-warwick-finops
@@ -269,21 +279,21 @@ modified: '2026-08-19'
 name: University of Warwick
 nav: Providers
 network: true
-overview: 'University of Warwick publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Administration API, Jobs API, OAI PMH API, and 7 more. Tagged areas include University, Higher Education, Education, Research, and United Kingdom.
+overview: 'University of Warwick publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Administration API, Jobs API, OAI PMH API, and 7 more. Tagged areas include University, Higher Education, Education, Research, and United Kingdom.
 
 
   The University of Warwick catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Warwick''s developer surface includes documentation, API reference, GitHub presence, engineering blog, authentication, and 27 more developer resources.'
+  University of Warwick''s developer surface includes documentation, API reference, GitHub presence, engineering blog, authentication, and 28 more developer resources.'
 plans:
-- name: University Of Warwick Plans Pricing
+- name: University of Warwick Plans Pricing
   plan_count: 2
   slug: university-of-warwick-plans-pricing
 random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: University Of Warwick Rate Limits
+  name: University of Warwick Rate Limits
   slug: university-of-warwick-rate-limits
 rules:
 - authorship: generated
@@ -298,15 +308,26 @@ rules:
     warn: 6
   slug: university-of-warwick-openapi-spectral-rules
 scopes:
-- name: University Of Warwick Oauth Scopes
+- name: University of Warwick Oauth Scopes
   scope_count: 9
   slug: university-of-warwick-oauth-scopes
   summary_line: 9 scopes · threeLegged
 score:
   band: developing
-  composite: 47.9
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.44
+      facet: regulatory
+      mean: 18.4
+      score: 48.0
+      weight: 0.15
+    base: 45.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.88
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
@@ -314,12 +335,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 31.8
-    contract_quality: 63.4
+    contract_quality: 71.7
     developer_ergonomics: 47.6
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -328,7 +349,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 47.9
+  previous_composite: 49.9
   provenance:
     conformance: first-party
     contracts:
@@ -342,8 +363,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 48.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -352,15 +373,15 @@ score:
 screenshot: https://apis.io/screenshots/university-of-warwick/university-of-warwick-2026-06-20T200340.png
 security:
 - kind: authentication
-  name: University Of Warwick Authentication
+  name: University of Warwick Authentication
   slug: university-of-warwick-authentication
   summary_line: http/oauth1/saml · 3 schemes
 - kind: domain-security
-  name: University Of Warwick Domain Security
+  name: University of Warwick Domain Security
   slug: university-of-warwick-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: University Of Warwick Vulnerability Disclosure
+  name: University of Warwick Vulnerability Disclosure
   slug: university-of-warwick-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: university-of-warwick

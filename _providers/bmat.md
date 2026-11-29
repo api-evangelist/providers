@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.6
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: BMAT provides a music operating system API for usage data aggregation and rights management.
@@ -102,6 +106,11 @@ common:
   title: ''
   type: Website
   url: https://www.bmat.com
+- group: other
+  href: https://artifacts.apis.io/bmat/privacy/bmat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bmat-privacy-policy.yml
 coverage:
   checked: '2026-09-29'
   detail: The main site returns a JavaScript shell and no machine‑readable API spec was found.
@@ -121,27 +130,38 @@ network: true
 overview: 'Bmat is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Music, Data, Analytics, Rights Management, and Platform.
 
 
-  Bmat''s developer surface includes engineering blog and 12 more developer resources.'
-random_paper: 12
+  Bmat''s developer surface includes engineering blog and 13 more developer resources.'
+random_paper: 4
 score:
-  band: minimal
-  composite: 10.6
+  band: emerging
+  composite: 12.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 13.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.75
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 58.9
-    operational_transparency: 2.6
-  previous_composite: 13.9
+    developer_ergonomics: 9.5
+    discoverability: 60.7
+    operational_transparency: 4.8
+  previous_composite: 12.7
   provenance:
     mcp: derived
   regulatory:
@@ -149,9 +169,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Rhone's agent-facing commerce surface, implementing the Universal Commerce Protocol over MCP (JSON-RPC 2.0). Thirteen tools cover catalog search and lookup, product detail, cart create / update / canc
@@ -114,6 +118,11 @@ common:
   title: ''
   type: SecondaryMarketListing
   url: https://www.hiive.com/securities/rhone-apparel-stock
+- group: other
+  href: https://artifacts.apis.io/rhone-apparel/privacy/rhone-apparel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rhone-apparel-privacy-policy.yml
 created: '2026-08-26'
 description: 'Rhone Apparel, Inc. is a direct-to-consumer men''s premium performance apparel and activewear brand founded in 2014 by brothers Nate and Ben Checketts and headquartered in Stamford, Connecticut. It sells through its own storefront, wholesale partners including Nordstrom and Bloomingdale''s, and its own retail locations. Rhone runs no developer program and publishes no OpenAPI, SDK or API documentation. It does, however, operate a real and reachable agent-commerce surface: its Shopify storefront serves a store-specific llms.txt and agents.md, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, an anonymous MCP endpoint exposing 13 catalog, cart, checkout and order tools with full JSON Schema inputSchemas, and Shopify Customer Accounts OIDC discovery branded on account.rhone.com. The company is profiled here as an agent-commerce participant rather than an API producer.'
 image: https://rhone.myshopify.com/cdn/shop/files/Discount_auto_applied_1200x.png?v=1733928390
@@ -129,12 +138,12 @@ network: true
 overview: 'Rhone Apparel is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Apparel, Retail, E-Commerce, Direct to Consumer, and Agentic Commerce.
 
 
-  Rhone Apparel''s developer surface includes documentation, engineering blog, support, signup flow, and 11 more developer resources.'
+  Rhone Apparel''s developer surface includes documentation, engineering blog, support, signup flow, and 12 more developer resources.'
 plans:
 - name: Rhone Apparel Plans Pricing
   plan_count: 0
   slug: rhone-apparel-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Rhone Apparel Rate Limits
@@ -146,9 +155,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 20.7
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 19.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.15
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -156,7 +176,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 33.3
@@ -167,7 +187,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 20.7
+  previous_composite: 20.1
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -177,9 +197,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

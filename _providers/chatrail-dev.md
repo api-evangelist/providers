@@ -20,30 +20,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-06'
+  score: 55.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 5
-  name: Chatrail Dev Agentic Access
+  name: chatrail-dev Agentic Access
   operation_count: 104
   slug: chatrail-dev-agentic-access
   summary_line: 104 operations · 63 acting · 5 human-in-the-loop
@@ -56,11 +60,13 @@ apis:
   slug: chatrail-dev-ai-api
 - baseURL: https://www.chatrail.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: Dashboard sign-in. Not used by API clients.
   name: chatrail-dev Auth API
   slug: chatrail-dev-auth-api
 - baseURL: https://www.chatrail.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: Checkout, the customer portal and Creem webhooks.
   name: chatrail-dev Billing API
   slug: chatrail-dev-billing-api
@@ -91,6 +97,7 @@ apis:
   slug: chatrail-dev-messages-api
 - baseURL: https://www.chatrail.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: Health and metrics.
   name: chatrail-dev Operational API
   slug: chatrail-dev-operational-api
@@ -290,6 +297,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.chatrail.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/chatrail-dev/terms/chatrail-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chatrail-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chatrail-dev/privacy/chatrail-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chatrail-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chatrail-dev/eligibility/chatrail-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chatrail-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chatrail-dev/ai-preferences/chatrail-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chatrail-dev-ai-preferences.yml
 created: '2026-10-30'
 description: ChatRail provides a context‑aware WhatsApp API for developers, enabling them to send alerts, receive replies, and enrich messages with AI‑generated answers based on attached data. The service uses WhatsApp Linked Devices (the same connection as WhatsApp Web) and does not require Meta Business Platform approval. ChatRail is published by Cortex Software Services Ltd and offers webhooks, a free sandbox, pricing plans, and extensive documentation.
 image: https://www.chatrail.dev/og.png
@@ -302,17 +329,17 @@ modified: '2026-10-30'
 name: chatrail-dev
 nav: Providers
 network: true
-overview: 'chatrail-dev publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, Auth API, Billing API, and 11 more. Tagged areas include WhatsApp, Messaging, Artificial Intelligence, and Developers.
+overview: 'chatrail-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including AI API, Auth API, Billing API, and 11 more. Tagged areas include WhatsApp, Messaging, Artificial Intelligence, and Developers.
 
 
   The chatrail-dev catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  chatrail-dev''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 30 more developer resources.'
-random_paper: 4
+  chatrail-dev''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 34 more developer resources.'
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Chatrail Dev Rate Limits
+  name: chatrail-dev Rate Limits
   slug: chatrail-dev-rate-limits
 rules:
 - authorship: generated
@@ -328,29 +355,52 @@ rules:
     warn: 1
   slug: chatrail-dev-rules
 scopes:
-- name: Chatrail Dev Scopes
+- name: chatrail-dev Scopes
   scope_count: 0
   slug: chatrail-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 45.3
+  band: strong
+  composite: 59.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.86
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 45.8
     catalog_earned_first_party: 8.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.7
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 49.4
-    developer_ergonomics: 48.1
-    discoverability: 56.7
-    operational_transparency: 48.7
-  previous_composite: 59.0
+    contract_quality: 51.7
+    developer_ergonomics: 70.7
+    discoverability: 76.7
+    operational_transparency: 69.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -366,32 +416,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/chatrail-dev/chatrail-dev-2026-11-03T123916.png
 security:
 - kind: authentication
-  name: Chatrail Dev Authentication
+  name: chatrail-dev Authentication
   slug: chatrail-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Chatrail Dev Domain Security
+  name: chatrail-dev Domain Security
   slug: chatrail-dev-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Chatrail Dev Vulnerability Disclosure
+  name: chatrail-dev Vulnerability Disclosure
   slug: chatrail-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Chatrail Dev Trust Center
+  name: chatrail-dev Trust Center
   slug: chatrail-dev-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
 skill_count: 1
 skills:
 - name: send-message

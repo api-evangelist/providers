@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The University of Toronto's Shibboleth identity provider, entityID https://idpz.utorauth.utoronto.ca/shibboleth, serving signed SAML 2.0 metadata from the University's own utorauth.utoronto.ca host. R
@@ -58,6 +62,7 @@ apis:
   slug: university-of-toronto-courses-api
 - baseURL: https://api.easi.utoronto.ca/ttb
   baseurl_source: declared
+  conformant_ops: 3
   description: Sessions, divisions, campuses and other search facets.
   name: University of Toronto Reference Data API
   slug: university-of-toronto-reference-data-api
@@ -204,6 +209,11 @@ common:
   title: ''
   type: Examples
   url: examples/index.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-toronto/privacy/university-of-toronto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-toronto-privacy-policy.yml
 created: '2026-06-03'
 description: 'The University of Toronto is Canada''s largest public research university, operating three campuses (St. George, Mississauga, Scarborough) and ranked in the QS World University Rankings top 25. Like almost every institution its size it is a federation of buyers rather than a producer of APIs, and this profile is deliberate about which side of that line each surface falls on. Two surfaces are genuinely institution-operated, both on utoronto.ca: the Timetable Builder API at api.easi.utoronto.ca, run by Enterprise Applications and Solutions Integration (EASI) within U of T Information Technology Services, which serves live course, section, meeting-time, enrolment and building data across all divisions with no credential required; and the UTORauth Shibboleth identity provider, which publishes SAML 2.0 metadata registered in the Canadian Access Federation with the REFEDS Research & Scholarship entity category and SIRTFI assurance. Everything else that looks like a University of
   Toronto API is a vendor or consortium contract running under the University''s name — TSpace now lives on Scholaris, the OCUL-operated DSpace service, and its OAI-PMH and REST endpoints are the platform''s engineering, not U of T''s; the U of T Dataverse is a collection inside Borealis. Those relationships are recorded here as tenant surfaces because the data is the University''s even though the contract is not. There is no developer portal, no API documentation, no terms of use for any API, no versioning scheme, no status page and no support channel for developers. The University does publish an llms.txt at its web root, which is more agent-facing provision than most of the cohort makes.'
@@ -232,7 +242,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: University Of Toronto Finops
+  name: University of Toronto Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-toronto-finops
@@ -265,21 +275,21 @@ modified: '2026-10-06'
 name: University of Toronto
 nav: Providers
 network: true
-overview: 'University of Toronto publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Courses API, Reference Data API, and 4 more. Tagged areas include University, Higher Education, Education, Canada, and U15.
+overview: 'University of Toronto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Courses API, Reference Data API, and 4 more. Tagged areas include University, Higher Education, Education, Canada, and U15.
 
 
   The University of Toronto catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  University of Toronto''s developer surface includes documentation, status page, engineering blog, support, code examples, and 27 more developer resources.'
+  University of Toronto''s developer surface includes documentation, status page, engineering blog, support, code examples, and 28 more developer resources.'
 plans:
-- name: University Of Toronto Plans Pricing
+- name: University of Toronto Plans Pricing
   plan_count: 2
   slug: university-of-toronto-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: University Of Toronto Rate Limits
+  name: University of Toronto Rate Limits
   slug: university-of-toronto-rate-limits
 rules:
 - authorship: derived
@@ -294,15 +304,32 @@ rules:
     warn: 1
   slug: university-of-toronto-rules
 scopes:
-- name: University Of Toronto Scopes
+- name: University of Toronto Scopes
   scope_count: 0
   slug: university-of-toronto-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.0
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.41
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 59.8
     catalog_earned_first_party: 16.0
     catalog_gap: 55.3
@@ -310,12 +337,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 11.4
-    contract_quality: 23.8
+    contract_quality: 26.5
     developer_ergonomics: 28.6
     discoverability: 64.3
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -323,7 +350,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 30.0
+  previous_composite: 29.4
   provenance:
     conformance: first-party
     contracts:
@@ -336,9 +363,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -346,11 +373,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-toronto/university-of-toronto-2026-06-20T200245.png
 security:
 - kind: authentication
-  name: University Of Toronto Authentication
+  name: University of Toronto Authentication
   slug: university-of-toronto-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Toronto Domain Security
+  name: University of Toronto Domain Security
   slug: university-of-toronto-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-toronto

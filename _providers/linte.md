@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -126,6 +130,36 @@ common:
   title: ''
   type: Trust
   url: https://trust.linte.com
+- group: commercial
+  href: https://artifacts.apis.io/linte/terms/linte-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/linte-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/linte/privacy/linte-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/linte-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/linte/compliance/linte-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/linte-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/linte/eligibility/linte-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/linte-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/linte/ai-preferences/linte-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/linte-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/linte/data-license/linte-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/linte-data-license.yml
 created: '2026-07-17'
 description: Linte is a Brazilian legal-technology company offering an AI-powered contract lifecycle management (CLM) platform for large enterprises. Its product family spans Linte CLM for document automation and contract lifecycle governance, Linte AI for contract review that summarizes versions and flags risk against a customer playbook, Linte BI for contract analytics dashboards, and Linte Intake for legal demand intake and triage. The platform integrates natively with digital signature providers including ClickSign, DocuSign and D4Sign, and is sold to enterprise legal, procurement and compliance teams primarily in Brazil. Linte publishes no public API program, developer portal or API reference; its only public developer-facing artifacts are npm-published embeddable "Linte Docs" form components.
 image: https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,h=756,fit=crop,f=jpeg/mjE7R8eBg0tqva7X/linte_logo-c--fundo-1-mk3J8ZrJjnFyWjLJ.jpg
@@ -137,13 +171,24 @@ network: true
 overview: 'Linte is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Contract Lifecycle Management, Legal Tech, Document Automation, and Artificial Intelligence.
 
 
-  Linte''s developer surface includes developer portal, engineering blog, support, FAQ, and 15 more developer resources.'
-random_paper: 12
+  Linte''s developer surface includes developer portal, engineering blog, support, FAQ, and 21 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 18.8
+  composite: 22.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 21.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.52
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -151,12 +196,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -164,15 +209,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 18.8
+  previous_composite: 22.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,13 +36,32 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.broadcom.com/products/mainframe/security
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.broadcom.com/products/cybersecurity/endpoint/management/it-management-suite
+- group: other
+  href: https://artifacts.apis.io/avago-technologies/hosts/avago-technologies-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/avago-technologies-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/avago-technologies/vendors/avago-technologies-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/avago-technologies-vendors.yml
 - group: company
   title: ''
   type: Blog
@@ -57,13 +79,8 @@ common:
   title: ''
   type: ParentCompany
   url: https://apis.io/providers/broadcom/
-- group: agent
-  href: https://artifacts.apis.io/avago-technologies/llms/avago-technologies-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/avago-technologies-llms.txt
 coverage:
-  checked: '2026-09-13'
+  checked: '2026-11-25'
   detail: 'Avago Technologies Limited renamed itself Broadcom Limited on 1 February 2016 after acquiring Broadcom Corporation, so the brand has no surface of its own: every path on avagotech.com returns an HTTP 301 to broadcom.com, avago.com is a third-party domain-brokerage landing page, and no Avago GitHub organization, developer portal, package or machine-readable contract exists.'
   evidence:
   - status: 301
@@ -80,48 +97,61 @@ coverage:
   state: none
 created: '2026-09-13'
 description: 'Avago Technologies Limited was the Singapore-headquartered semiconductor company spun out of Agilent Technologies'' semiconductor products group in 2005 that acquired Broadcom Corporation for $37 billion on February 1, 2016 and renamed itself Broadcom Limited, today Broadcom Inc. (NASDAQ: AVGO). Avago is therefore not a subsidiary of Broadcom but its legal predecessor and former corporate name. The brand is retired: every path on avagotech.com returns an HTTP 301 to broadcom.com, avago.com is a third-party domain-brokerage landing page rather than a company site, and no Avago-branded developer portal, documentation, OpenAPI, SDK, package or GitHub organization exists. API surfaces once associated with Avago product lines (LSI and Emulex storage controllers, fiber optics, RF) are published today by Broadcom and are profiled under the broadcom record.'
+image: https://www.broadcom.com/media/blt4ac44e0e6c6d8341/bltc5b68e1455ec0786/6954499867fae30d2f04a43e/brcm_preview_image@72ppi.jpg
 layout: provider
-modified: '2026-10-06'
+modified: '2026-11-25'
 name: Avago Technologies
 nav: Providers
 network: true
 overview: 'Avago Technologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Hardware, Electronic Components, and Acquired.
 
 
-  Avago Technologies'' developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 7
+  Avago Technologies'' developer surface includes engineering blog and 7 more developer resources.'
+random_paper: 9
 score:
   band: minimal
-  composite: 4.3
+  composite: 6.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 7.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.05
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 25.0
+    artifact_dirs: 9
+    catalog_earned: 27.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 90.0
+    catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.6
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 51.8
-    operational_transparency: 0.0
+    discoverability: 57.1
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - singapore
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 4.3
+  previous_composite: 3.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

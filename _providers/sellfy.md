@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-06'
+  score: 56.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
-  human_in_the_loop: 0
+- acting_count: 3
+  human_in_the_loop: 1
   name: Sellfy Agentic Access
-  operation_count: 10
+  operation_count: 14
   slug: sellfy-agentic-access
-  summary_line: 10 operations
+  summary_line: 14 operations · 3 acting · 1 human-in-the-loop
 api_count: 3
 apis:
 - description: Programmatic access to Sellfy stores.
@@ -58,29 +62,87 @@ apis:
   baseurl_source: declared
   description: Page content in Markdown.
   name: Sellfy Content API
+  phrasing_intents:
+  - id: getHomepageMarkdown
+    intent: Read the homepage in Markdown
+    question: What does the Sellfy homepage say about selling digital products?
+  - id: getPricingMarkdown
+    intent: Read the pricing page in Markdown
+    question: What are the monthly and annual prices for Sellfy plans?
+  - id: getChangelogMarkdown
+    intent: Read the changelog in Markdown
+    question: What changes were made in the latest Sellfy release?
+  - id: getMcpMarkdown
+    intent: Read the MCP server guide in Markdown
+    question: What does the MCP server connection guide say?
+  phrasing_ops: 4
   slug: sellfy-content-api
 - baseURL: https://sellfy.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Files that describe the site and what it offers.
   name: Sellfy Discovery API
+  phrasing_intents:
+  - id: getLlmsTxt
+    intent: Read the llms.txt site summary
+    question: What does Sellfy do, in a format an LLM can read?
+  - id: getOpenApi
+    intent: Get the OpenAPI document
+    question: Where is the OpenAPI document that describes this API?
+  phrasing_ops: 2
   slug: sellfy-discovery-api
 - baseURL: https://sellfy.com
   baseurl_source: declared
   description: Sitemaps and syndication feeds.
   name: Sellfy Feeds API
+  phrasing_intents:
+  - id: getSitemap
+    intent: Get the XML sitemap of sellfy.com
+    question: Which pages does sellfy.com index for search engines?
+  - id: getBlogRss
+    intent: Get the blog RSS feed
+    question: What's the latest Sellfy blog post?
+  - id: getChangelogRss
+    intent: Get the product changelog RSS feed
+    question: What product updates has Sellfy released recently?
+  phrasing_ops: 3
   slug: sellfy-feeds-api
 - baseURL: https://api.sellfy.com
   baseurl_source: declared
   description: Validate, activate and revoke license keys sold with Sellfy products. A key is located by its `product_id` and `license_key` pair within your account.
   name: Sellfy Licenses API
+  phrasing_intents:
+  - id: validate-license
+    intent: Check whether a license key is valid
+    question: Is this license key still valid?
+  - id: activate-license
+    intent: Activate a license key on a device
+    question: How do I record a new activation of a license key?
+  - id: deactivate-license
+    intent: Deactivate a license activation
+    question: How do I free up a license activation when moving it to another device?
+  - id: revoke-license
+    intent: Revoke a license key
+    question: How do I block a license key from being activated again?
+  phrasing_ops: 4
   slug: sellfy-licenses-api
 - baseURL: https://api.sellfy.com
   baseurl_source: declared
   description: Verify that your integration can reach the API.
   name: Sellfy Ping API
+  phrasing_intents:
+  - id: ping
+    intent: Ping the API to verify setup
+    question: How do I test that my API token works before going live?
+  phrasing_ops: 1
   slug: sellfy-ping-api
 artifact_total: 23
 common:
+- group: agent
+  href: https://artifacts.apis.io/sellfy/mcp/sellfy-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/sellfy-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/sellfy/capabilities/sellfy-capability-edges.yml
   title: ''
@@ -216,6 +278,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://sellfy.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/sellfy/terms/sellfy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sellfy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sellfy/privacy/sellfy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sellfy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sellfy/eligibility/sellfy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sellfy-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -263,18 +340,18 @@ modified: '2026-10-28'
 name: Sellfy
 nav: Providers
 network: true
-overview: 'Sellfy publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Content API, Discovery API, Feeds API, and 3 more. Tagged areas include E-Commerce, Digital Products, Software-as-a-Service, Payments, and Creators.
+overview: 'Sellfy publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Content API, Discovery API, Feeds API, and 3 more. Tagged areas include E-Commerce, Digital Products, Software-as-a-Service, Payments, and Creators.
 
 
   The Sellfy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Sellfy''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 23 more developer resources.'
+  Sellfy''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
 - name: Sellfy Plans Pricing
   plan_count: 0
   slug: sellfy-plans-pricing
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Sellfy Rate Limits
@@ -298,24 +375,41 @@ scopes:
   slug: sellfy-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 19.5
+      score: 31.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.09
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 62.2
+    artifact_dirs: 39
+    catalog_earned: 65.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.9
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 58.1
-    developer_ergonomics: 29.0
-    discoverability: 78.6
-    operational_transparency: 23.7
-  previous_composite: 51.5
+    contract_quality: 67.9
+    developer_ergonomics: 49.3
+    discoverability: 80.0
+    operational_transparency: 47.6
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,17 +418,17 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 5
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

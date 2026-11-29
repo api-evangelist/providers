@@ -42,11 +42,11 @@ name: HTML5
 nav: Providers
 network: true
 overview: HTML5 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Frontend, HTML5, Living Standard, Markup Language, and Multimedia.
-random_paper: 10
+random_paper: 22
 screenshot: https://apis.io/screenshots/html5/html5-2026-07-25T221624.png
 security:
 - kind: domain-security
-  name: Html5 Domain Security
+  name: HTML5 Domain Security
   slug: html5-domain-security
   summary_line: TLSv1.2 · HSTS
 slug: html5

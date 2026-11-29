@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.jobox.ai/Kili
@@ -193,6 +197,11 @@ apis:
   slug: jobox-ai-job-log-api
 artifact_total: 39
 common:
+- group: other
+  href: https://artifacts.apis.io/jobox-ai/capabilities/jobox-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/jobox-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/jobox-ai/plans/jobox-ai-plans-pricing.yml
   title: ''
@@ -261,6 +270,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/jobox-ai/terms/jobox-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jobox-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jobox-ai/privacy/jobox-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jobox-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jobox-ai/eligibility/jobox-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jobox-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/jobox-ai/data-license/jobox-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jobox-ai-data-license.yml
 created: '2026-08-23'
 description: JOBOX.ai (Jobox) is a home-services fintech and marketplace-infrastructure platform for skilled trades professionals — locksmiths, plumbers, HVAC and appliance technicians. Founded in California in 2016 and operating since 2018, Jobox runs a mobile business app for independent pros (job intake from SMS/WhatsApp, dispatching, invoicing, tap-to-pay card acceptance, receipts, settlement reports, the Jobox Wallet and a Jobox credit card) plus a B2B "managed marketplace" product that lets retailers, distributors, discovery platforms and franchises embed home services into their own customer journeys through programmable APIs, an automated dispatch algorithm, a demand-partner dashboard, Jobox-handled KYC and weekly settlement reconciliation. Jobox.ai was acquired by Talus Pay in January 2024; the pro-facing mobile app and help center have since been rebranded to Talus Pay while the jobox.ai marketing site and the api.jobox.ai "Kili" production API remain live.
 image: https://cdn.prod.website-files.com/621a3e492346748467acfaa9/62399d2f126332471592241d_256.png
@@ -269,21 +298,21 @@ modified: '2026-08-23'
 name: JOBOX.ai
 nav: Providers
 network: true
-overview: 'JOBOX.ai publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applogic Users API, Commodities API, Contacts API, and 27 more. Tagged areas include Company, Home Services, Field Service Management, Marketplace, and Payments.
+overview: 'JOBOX.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Applogic Users API, Commodities API, Contacts API, and 27 more. Tagged areas include Company, Home Services, Field Service Management, Marketplace, and Payments.
 
 
   The JOBOX.ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  JOBOX.ai''s developer surface includes documentation, getting-started guide, support, engineering blog, and 11 more developer resources.'
+  JOBOX.ai''s developer surface includes documentation, getting-started guide, support, engineering blog, and 16 more developer resources.'
 plans:
-- name: Jobox Ai Plans Pricing
+- name: JOBOX.ai Plans Pricing
   plan_count: 0
   slug: jobox-ai-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Jobox Ai Rate Limits
+  name: JOBOX.ai Rate Limits
   slug: jobox-ai-rate-limits
 rules:
 - authorship: generated
@@ -300,9 +329,26 @@ rules:
   slug: jobox-ai-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 32.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.07
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -310,13 +356,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 31.0
+    contract_quality: 33.8
     developer_ergonomics: 42.3
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 32.4
+  previous_composite: 34.1
   provenance:
     conformance: derived
     contracts:
@@ -331,9 +377,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -341,11 +387,11 @@ score:
 screenshot: https://apis.io/screenshots/jobox-ai/jobox-ai-2026-09-02T145948.png
 security:
 - kind: authentication
-  name: Jobox Ai Authentication
+  name: JOBOX.ai Authentication
   slug: jobox-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Jobox Ai Domain Security
+  name: JOBOX.ai Domain Security
   slug: jobox-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

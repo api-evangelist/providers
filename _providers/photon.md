@@ -26,15 +26,18 @@ agent_readiness:
     agentic_access: true
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -42,10 +45,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.6
-  scored_at: '2026-11-06'
+  score: 57.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -63,6 +67,7 @@ apis:
   slug: photon-patient-benefits-api
 - baseURL: https://clinical-api.photon.health/graphql
   baseurl_source: declared
+  conformant_ops: 0
   description: Machine-readable discovery resources for agents and integrations.
   name: Photon Agent discovery API
   slug: photon-agent-discovery-api
@@ -73,6 +78,7 @@ apis:
   slug: photon-newsletter-api
 - baseURL: https://clinical-api.photon.health/graphql
   baseurl_source: declared
+  conformant_ops: 0
   description: First-party onboarding endpoints for prescriber, developer, clinic, enterprise, platform, and other paths.
   name: Photon Onboarding API
   slug: photon-onboarding-api
@@ -280,6 +286,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/photon-docs-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/photon/terms/photon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/photon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/photon/privacy/photon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/photon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/photon/eligibility/photon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/photon-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/photon/ai-preferences/photon-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/photon-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/photon/data-license/photon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/photon-data-license.yml
 created: '2026-07-24'
 description: Photon Health is a United States prescription-infrastructure and e-prescribing (eRx) platform that lets digital-health companies embed prescribing, pharmacy selection, prescription routing, and fulfillment tracking into their clinical applications. Rather than an HL7 FHIR interface, Photon exposes a native GraphQL Clinical API - a single POST /graphql endpoint covering patients, prescriptions, orders, pharmacies, the medication/treatment catalog, drug-drug and drug-allergy screening, webhooks, and organization/user administration - plus a Patient Benefits API for pharmacy benefit checks and coverage. It also ships Photon Elements, prebuilt WebComponent UI for prescribing. The API is secured with OAuth2 client-credentials (Auth0) using machine-to-machine and user access tokens and prescription/order scopes; a sandbox runs on neutron.health. Photon serves prescribers and pharmacy-innovation partners including Amazon Pharmacy, Sesame, WeightWatchers, and Found.
 finops:
@@ -296,13 +327,13 @@ modified: '2026-09-16'
 name: Photon
 nav: Providers
 network: true
-overview: 'Photon publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent discovery API, Newsletter API, Onboarding API, and 2 more. Tagged areas include Healthcare, United States, e-Prescribing, Pharmacy, and Prescription Routing.
+overview: 'Photon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agent discovery API, Newsletter API, Onboarding API, and 2 more. Tagged areas include Healthcare, United States, e-Prescribing, Pharmacy, and Prescription Routing.
 
 
   The Photon catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Photon''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, engineering blog, sandbox, and 36 more developer resources.'
+  Photon''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, engineering blog, sandbox, and 41 more developer resources.'
 plans:
 - name: Photon Plans Pricing
   plan_count: 5
@@ -310,7 +341,7 @@ plans:
 - name: Photon Price Estimates
   plan_count: 0
   slug: photon-price-estimates
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Photon Rate Limits
@@ -334,23 +365,40 @@ scopes:
   slug: photon-scopes
   summary_line: 6 scopes
 score:
-  band: exemplar
-  composite: 66.8
+  band: strong
+  composite: 66.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.64
+      facet: regulatory
+      mean: 12.1
+      score: 43.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.11
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.5
+  delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 64.0
+    contract_quality: 66.0
     developer_ergonomics: 68.5
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -358,7 +406,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 62.3
+  previous_composite: 66.1
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -378,9 +426,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 47.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

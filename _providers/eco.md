@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://quotes.eco.com
@@ -193,6 +197,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/eco/terms/eco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eco-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eco/privacy/eco-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eco-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eco/eligibility/eco-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eco-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/eco/ai-preferences/eco-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/eco-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/eco/data-license/eco-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eco-data-license.yml
 created: '2026-07-17'
 description: 'Eco is a developer platform for programmable stablecoin infrastructure — "The Stablecoin Network That Makes Money Programmable." It provides real-time, non-custodial cross-chain stablecoin routing, liquidity, and orchestration across onchain markets through four products: Routes (intent-based cross-chain transfers and swaps fulfilled by competing solvers in 20-40 seconds), Programmable Addresses (deterministic CREATE2 deposit/withdrawal addresses with pre-programmed routing, via Solana Deposit Addresses and Circle Gateway), Programmable Transactions (single-transaction multi-contract "Sauce" execution, beta), and Orchestration (a composition layer over Routes, transactions, and compliance, beta). The Routes REST API exposes quote, intent, and solver operations across V1/V2/V3, requiring no authentication (a dAppID is passed in the request body for attribution). Eco supports 16+ chains and 240+ directional pairs and is used by stablecoin issuers, wallets, exchanges, payment
   platforms, DeFi protocols, treasury managers, and AI agents.'
@@ -202,14 +231,14 @@ modified: '2026-10-06'
 name: Eco
 nav: Providers
 network: true
-overview: 'Eco publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Quotes V1 API, Quotes V2 API, and Quotes V3 API. Tagged areas include Company, Stablecoins, Cryptocurrency, Payments, and Blockchain.
+overview: 'Eco publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Quotes V1 API, Quotes V2 API, and Quotes V3 API. Tagged areas include Company, Stablecoins, Cryptocurrency, Payments, and Blockchain.
 
 
   The Eco catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Eco''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, CLI, authentication, and 20 more developer resources.'
-random_paper: 23
+  Eco''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, CLI, authentication, and 25 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -225,23 +254,40 @@ rules:
   slug: eco-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.93
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 43.1
+    contract_quality: 49.7
     developer_ergonomics: 80.4
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 39.6
+    operational_transparency: 4.8
+  previous_composite: 43.9
   provenance:
     conformance: derived
     contracts:
@@ -256,9 +302,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

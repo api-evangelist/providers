@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
-  human_in_the_loop: 0
+- acting_count: 237
+  human_in_the_loop: 12
   name: Freepik Agentic Access
-  operation_count: 22
+  operation_count: 613
   slug: freepik-agentic-access
-  summary_line: 22 operations · 19 acting
+  summary_line: 613 operations · 237 acting · 12 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.magnific.com
@@ -500,7 +504,7 @@ modified: '2026-05-19'
 name: Freepik
 nav: Providers
 network: true
-overview: 'Freepik publishes 70 API contracts indexed on the [APIs.io](https://apis.io/) network, including Resources API, Advanced Custom Elements API, Analytics API, and 67 more. Tagged areas include Artificial Intelligence, Graphics, Illustrations, Image Generation, and Photos.
+overview: 'Freepik publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 70 APIs, including Resources API, Advanced Custom Elements API, Analytics API, and 67 more. Tagged areas include Artificial Intelligence, Graphics, Illustrations, Image Generation, and Photos.
 
 
   The Freepik catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -511,7 +515,7 @@ plans:
 - name: Freepik Plans Pricing
   plan_count: 3
   slug: freepik-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Freepik Rate Limits
@@ -531,7 +535,24 @@ rules:
   slug: freepik-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 17.9
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.47
   coverage:
     artifact_dirs: 17
     catalog_earned: 47.5
@@ -539,15 +560,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 54.8
+    contract_quality: 61.4
     developer_ergonomics: 21.4
     discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 29.0
+    operational_transparency: 11.9
+  previous_composite: 30.5
   provenance:
     agentic_access: derived
     contracts:
@@ -561,9 +582,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -248,6 +252,21 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://www.hiive.com/securities/barogo-stock
+- group: commercial
+  href: https://artifacts.apis.io/barogo/terms/barogo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/barogo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/barogo/privacy/barogo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/barogo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/barogo/eligibility/barogo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/barogo-eligibility.yml
 created: '2026-08-06'
 description: Barogo (바로고) is a South Korean last-mile delivery platform founded in 2014 and headquartered in Gangnam-gu, Seoul. It operates a nationwide two-wheeler dispatch network for food and goods, with rider, merchant and hub-manager apps and a store POS program, and counts McDonald's, Burger King, KFC, Krispy Kreme, Baskin Robbins and Dunkin among its clients. Its developer-facing product is Gorela (고릴라), a delivery-brokerage platform that sits between an "order agency" — a POS, marketplace or commerce platform that takes the customer's order — and the delivery agencies that assign riders. The Gorela API covers fare quoting and serviceability, order intake in fixed-fare and flexible-fare modes, order read/amend/cancel, store mapping, prepaid store balances, delivery-agency status and delivery zones, plus twenty callbacks pushed back to the partner as an order fans out into its child deliveries.
 image: https://www.barogo.com/images/common/logo.png
@@ -260,13 +279,13 @@ modified: '2026-08-06'
 name: Barogo
 nav: Providers
 network: true
-overview: 'Barogo publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Areas API, Delivery API, Deposits API, and 2 more. Tagged areas include Company, Delivery, Logistics, Last Mile Delivery, and Food Delivery.
+overview: 'Barogo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Areas API, Delivery API, Deposits API, and 2 more. Tagged areas include Company, Delivery, Logistics, Last Mile Delivery, and Food Delivery.
 
 
   The Barogo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Barogo''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, product news, and 26 more developer resources.'
+  Barogo''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, product news, and 29 more developer resources.'
 random_paper: 10
 rules:
 - authorship: generated
@@ -283,9 +302,26 @@ rules:
   slug: barogo-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.59
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -293,12 +329,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 65.1
+    contract_quality: 66.9
     developer_ergonomics: 39.9
-    discoverability: 67.0
-    operational_transparency: 10.5
+    discoverability: 67.9
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -306,7 +342,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 39.4
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -322,9 +358,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

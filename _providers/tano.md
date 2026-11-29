@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -64,6 +68,7 @@ apis:
   slug: tano-creator-signups-api
 - baseURL: https://tano.ai
   baseurl_source: spec
+  conformant_ops: 0
   description: Static discovery files for AI agents (llms.txt, manifests, sitemap).
   name: Tano Discovery API
   slug: tano-discovery-api
@@ -138,14 +143,14 @@ modified: '2026-10-06'
 name: Tano
 nav: Providers
 network: true
-overview: 'Tano publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brand Signups API, Contact API, Creator Signups API, and 2 more. Tagged areas include Company and A2A.
+overview: 'Tano publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Brand Signups API, Contact API, Creator Signups API, and 2 more. Tagged areas include Company and A2A.
 
 
   The Tano catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Tano''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 2
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -161,9 +166,26 @@ rules:
   slug: tano-rules
 score:
   band: emerging
-  composite: 16.6
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 20.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.17
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 19.5
     catalog_earned_first_party: 0.0
     catalog_gap: 95.5
@@ -173,11 +195,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 46.6
+    contract_quality: 52.7
     developer_ergonomics: 4.2
     discoverability: 38.3
     operational_transparency: 0.0
-  previous_composite: 16.6
+  previous_composite: 18.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -194,8 +216,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

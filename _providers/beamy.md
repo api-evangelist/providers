@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Beamy''s platform surface: browser-extension usage discovery, SSO-correlated identity, application and people sheets, segments, roles and permissions, and spend and renewal intelligence across a large '
@@ -106,6 +110,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/beamy-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/beamy/privacy/beamy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beamy-privacy-policy.yml
 coverage:
   checked: '2026-09-18'
   detail: api.beamy.io is a Kong 3.9.3 gateway answering 401 'No API key found in request' on every path, and docs.beamy.io releases implementation documentation only after a lead form (email, name, company) and the full library only to logged-in Beamy customers; beamy.xyz itself is a four-page demo-request site.
@@ -165,21 +174,32 @@ network: true
 overview: 'Beamy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include SaaS Management, Shadow IT, IT Asset Management, Cloud Governance, and Security.
 
 
-  Beamy''s developer surface includes documentation, authentication, and 11 more developer resources.'
+  Beamy''s developer surface includes documentation, authentication, and 12 more developer resources.'
 plans:
 - name: Beamy Plans Pricing
   plan_count: 0
   slug: beamy-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Beamy Rate Limits
   slug: beamy-rate-limits
 score:
   band: emerging
-  composite: 18.5
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 21.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.3
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -187,21 +207,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
-    discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 18.5
+    discoverability: 83.9
+    operational_transparency: 21.4
+  previous_composite: 20.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

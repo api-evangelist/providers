@@ -13,22 +13,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-06'
+  score: 5.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -164,6 +168,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/flow-ai-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/flow-ai/privacy/flow-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flow-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flow-ai/compliance/flow-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/flow-ai-compliance.yml
 created: '2026-07-17'
 description: Flow AI builds infrastructure for embedding schema-aware, deterministic AI agents directly inside analytical SaaS products. Its flagship flowai-harness is a Rust-native runtime with a Python SDK for building production-grade data agents on top of your own data product, organized around five primitives - a data catalog agents use to resolve intent, typed plans and actions executed as auditable state machines with human approval gates, an embedded runtime, Studio (a local UI to run, debug, and evaluate agents), and self-improvement. It runs inside your infrastructure with your own model keys (OpenAI, Anthropic, Gemini, Llama, Mistral, Qwen) and warehouse (Postgres, Snowflake, BigQuery, Databricks, DuckDB). The team also publishes the open Flow Judge LLM-as-a-judge evaluation model and the flow-eval evaluation engine.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/flow-ai.png
@@ -179,17 +193,28 @@ network: true
 overview: 'Flow AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Agent Infrastructure, and LLM Evaluation.
 
 
-  Flow AI''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, YouTube channel, and 20 more developer resources.'
+  Flow AI''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, YouTube channel, and 22 more developer resources.'
 plans:
-- name: Flow Ai Plans Pricing
+- name: Flow AI Plans Pricing
   plan_count: 2
   slug: flow-ai-plans-pricing
-random_paper: 15
+random_paper: 11
 score:
   band: thin
-  composite: 37.5
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 36.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.52
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -197,13 +222,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 80.4
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 37.5
+    operational_transparency: 19.0
+  previous_composite: 36.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -217,9 +242,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -228,11 +253,11 @@ score:
 screenshot: https://apis.io/screenshots/flow-ai/flow-ai-2026-07-25T214827.png
 security:
 - kind: authentication
-  name: Flow Ai Authentication
+  name: Flow AI Authentication
   slug: flow-ai-authentication
   summary_line: provider-api-key/sso · 2 schemes
 - kind: domain-security
-  name: Flow Ai Domain Security
+  name: Flow AI Domain Security
   slug: flow-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

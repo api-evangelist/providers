@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: quarter
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The SoftwareOne Marketplace Platform API provides programmatic access to the marketplace catalog, enabling clients and partners to browse products, manage subscriptions, track orders, and access billi
@@ -157,15 +161,15 @@ created: '2025-02-17'
 description: SoftwareOne is a global software and cloud solutions provider that helps organizations acquire, manage, and optimize their technology investments. The SoftwareOne Marketplace Platform is a comprehensive digital marketplace connecting vendors and clients, enabling software procurement, license management, cloud spend optimization, and partner ecosystem integration. The platform exposes REST APIs for clients and partners to automate software purchasing, subscription management, reporting, and catalog operations.
 examples:
 - key_count: 10
-  name: Softwareone Order Example
+  name: SoftwareOne Order Example
   slug: softwareone-order-example
 - key_count: 13
-  name: Softwareone Subscription Example
+  name: SoftwareOne Subscription Example
   slug: softwareone-subscription-example
 finops:
 - has_sources: false
   method: generated
-  name: Softwareone Finops
+  name: SoftwareOne Finops
   primary_unit: request
   service_category: API
   slug: softwareone-finops
@@ -179,7 +183,7 @@ json_schemas:
   property_count: 13
   slug: softwareone-subscription
 json_structures:
-- name: Softwareone Order Structure
+- name: SoftwareOne Order Structure
   property_count: 0
   slug: softwareone-order-structure
 jsonld:
@@ -196,7 +200,7 @@ modified: '2026-05-02'
 name: SoftwareOne
 nav: Providers
 network: true
-overview: 'SoftwareOne publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Items API, Listings API, Media API, and 5 more. Tagged areas include Marketplace, Software Procurement, Cloud Management, License Management, and Software-as-a-Service.
+overview: 'SoftwareOne publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Items API, Listings API, Media API, and 5 more. Tagged areas include Marketplace, Software Procurement, Cloud Management, License Management, and Software-as-a-Service.
 
 
   The SoftwareOne catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -204,13 +208,13 @@ overview: 'SoftwareOne publishes 8 API contracts indexed on the [APIs.io](https:
 
   SoftwareOne''s developer surface includes documentation, engineering blog, and 12 more developer resources.'
 plans:
-- name: Softwareone Plans Pricing
+- name: SoftwareOne Plans Pricing
   plan_count: 3
   slug: softwareone-plans-pricing
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Softwareone Rate Limits
+  name: SoftwareOne Rate Limits
   slug: softwareone-rate-limits
 rules:
 - authorship: generated
@@ -226,7 +230,24 @@ rules:
   slug: softwareone-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 26.2
+  composite: 26.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.9
   coverage:
     artifact_dirs: 21
     catalog_earned: 54.3
@@ -236,13 +257,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 54.1
+    contract_quality: 61.0
     developer_ergonomics: 11.9
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 26.2
+    operational_transparency: 11.9
+  previous_composite: 26.9
   provenance:
     contracts:
       callable: 100.0
@@ -255,9 +276,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -265,7 +286,7 @@ score:
 screenshot: https://apis.io/screenshots/softwareone/softwareone-2026-06-20T194144.png
 security:
 - kind: domain-security
-  name: Softwareone Domain Security
+  name: SoftwareOne Domain Security
   slug: softwareone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: softwareone

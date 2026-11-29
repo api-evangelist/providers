@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
-  name: Smartthings Agentic Access
+  name: Samsung SmartThings Agentic Access
   operation_count: 65
   slug: smartthings-agentic-access
   summary_line: 65 operations · 35 acting
@@ -56,71 +60,288 @@ apis:
   baseurl_source: declared
   description: SmartApp registrations (Lambda or webhook endpoints).
   name: Samsung SmartThings Apps API
+  phrasing_intents:
+  - id: listApps
+    intent: List my SmartApps
+    question: Which SmartApps have I registered?
+  - id: createApp
+    intent: Create a SmartApp
+    question: How do I register a new SmartApp?
+  - id: getApp
+    intent: Get a SmartApp
+    question: What type and details does a particular SmartApp have?
+  - id: updateApp
+    intent: Update a SmartApp
+    question: How do I change the type or webhook of an existing SmartApp?
+  - id: deleteApp
+    intent: Delete a SmartApp
+    question: How do I remove a SmartApp I no longer use?
+  phrasing_ops: 5
   slug: smartthings-apps-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Standard and custom capability definitions.
   name: Samsung SmartThings Capabilities API
+  phrasing_intents:
+  - id: listCapabilities
+    intent: List device capabilities
+    question: Which device capabilities can I use in SmartThings?
+  - id: getCapability
+    intent: Get a device capability
+    question: What does a specific capability do?
+  phrasing_ops: 2
   slug: smartthings-capabilities-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Execute commands, create events, and read device/component/capability status.
   name: Samsung SmartThings Device Commands & Status API
+  phrasing_intents:
+  - id: executeDeviceCommands
+    intent: Send commands to a device
+    question: How do I turn on a light or lock a door with a command?
+  - id: createDeviceEvents
+    intent: Send state events to a device
+    question: How do I report a device's state from the cloud?
+  - id: getDeviceStatus
+    intent: Get a device's full status
+    question: What is the current status of a device?
+  - id: getDeviceComponentStatus
+    intent: Get a device component's status
+    question: What is the current state of one component of a device?
+  - id: getDeviceCapabilityStatus
+    intent: Get a device capability's current value
+    question: What is the current value of one specific capability, like switch or temperature, on a device?
+  phrasing_ops: 5
   slug: smartthings-device-commands-status-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Access, control, install, update, and delete devices.
   name: Samsung SmartThings Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List my SmartThings devices
+    question: Which smart home devices do I have set up?
+  - id: installDevice
+    intent: Install a new device
+    question: How do I add a new virtual or cloud-connected device?
+  - id: getDevice
+    intent: Get a device's description
+    question: What type and details does a specific device have?
+  - id: updateDevice
+    intent: Update a device
+    question: Can I rename or edit an existing device?
+  - id: deleteDevice
+    intent: Remove a device
+    question: How do I remove a device from my account?
+  - id: getDeviceHealth
+    intent: Check a device's health state
+    question: Is a particular device reporting any health issues?
+  phrasing_ops: 6
   slug: smartthings-devices-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Event history for devices and locations.
   name: Samsung SmartThings History API
+  phrasing_intents:
+  - id: getDeviceHistory
+    intent: Get device event history
+    question: How do I see the event history of a device in a location?
+  phrasing_ops: 1
   slug: smartthings-history-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Per-user installations of a SmartApp.
   name: Samsung SmartThings Installed Apps API
+  phrasing_intents:
+  - id: listInstalledApps
+    intent: List installed apps
+    question: Which apps are installed on my SmartThings account?
+  - id: getInstalledApp
+    intent: Get an installed app
+    question: What are the details of one installed app?
+  - id: deleteInstalledApp
+    intent: Uninstall an installed app
+    question: How do I uninstall an app I installed?
+  - id: listInstalledAppConfigs
+    intent: List an installed app's configurations
+    question: What configurations does an installed app have?
+  - id: createInstalledAppEvents
+    intent: Send an event to an installed app
+    question: How do I send an event to an installed app?
+  phrasing_ops: 5
   slug: smartthings-installed-apps-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Locations (homes) and their Modes.
   name: Samsung SmartThings Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: List my home locations
+    question: Which home locations have I set up in SmartThings?
+  - id: createLocation
+    intent: Add a new home location
+    question: How do I add a new location like a vacation home?
+  - id: getLocation
+    intent: Get a home location
+    question: What are the details of one location?
+  - id: updateLocation
+    intent: Replace a home location's details
+    question: How do I change the name or country of an existing location?
+  - id: patchLocation
+    intent: Change a home location's details
+    question: Can I change just the name of a location without resending everything?
+  - id: deleteLocation
+    intent: Delete a home location
+    question: How do I remove a location I no longer use?
+  - id: listModes
+    intent: List the modes of a location
+    question: What modes are defined for a location?
+  - id: createMode
+    intent: Add a mode to a location
+    question: How do I add a new mode like 'Away' to a location?
+  phrasing_ops: 10
   slug: smartthings-locations-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Device presentation and configuration metadata.
   name: Samsung SmartThings Presentations API
+  phrasing_intents:
+  - id: getPresentation
+    intent: Get a device presentation
+    question: How do I get the presentation for a device?
+  - id: getDeviceConfig
+    intent: Get a device configuration
+    question: How do I fetch the configuration for a device presentation?
+  - id: createDeviceConfig
+    intent: Create a device configuration
+    question: How do I create a device configuration for a presentation?
+  phrasing_ops: 3
   slug: smartthings-presentations-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Groupings of devices within a Location.
   name: Samsung SmartThings Rooms API
+  phrasing_intents:
+  - id: listRooms
+    intent: List the rooms in a location
+    question: What rooms are set up in a SmartThings location?
+  - id: createRoom
+    intent: Create a room in a location
+    question: How do I add a new room to a location?
+  - id: getRoom
+    intent: Get a room
+    question: What is the name of a specific room?
+  - id: updateRoom
+    intent: Rename a room
+    question: How do I rename an existing room?
+  - id: deleteRoom
+    intent: Delete a room
+    question: How do I remove a room from a location?
+  phrasing_ops: 5
   slug: smartthings-rooms-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Condition/action Automations over connected devices.
   name: Samsung SmartThings Rules API
+  phrasing_intents:
+  - id: listRules
+    intent: List automation rules
+    question: What automations are set up in my location?
+  - id: createRule
+    intent: Create an automation rule
+    question: How do I create a new automation rule?
+  - id: getRule
+    intent: Get an automation rule
+    question: What actions does a specific rule contain?
+  - id: updateRule
+    intent: Update an automation rule
+    question: Can I change the actions of an existing rule?
+  - id: deleteRule
+    intent: Delete an automation rule
+    question: How do I remove an automation rule?
+  - id: executeRule
+    intent: Run an automation rule now
+    question: Can I trigger a rule immediately instead of waiting for its condition?
+  phrasing_ops: 6
   slug: smartthings-rules-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Saved sets of device states that can be executed on demand.
   name: Samsung SmartThings Scenes API
+  phrasing_intents:
+  - id: listScenes
+    intent: List scenes
+    question: What scenes are defined in my SmartThings account?
+  - id: createScene
+    intent: Create a scene
+    question: How do I create a new scene?
+  - id: getScene
+    intent: Get a scene
+    question: What devices and actions does a particular scene contain?
+  - id: updateScene
+    intent: Update a scene
+    question: How do I change the devices or actions in an existing scene?
+  - id: deleteScene
+    intent: Delete a scene
+    question: How do I delete a scene I no longer use?
+  - id: executeScene
+    intent: Run a scene
+    question: How do I trigger a scene right now?
+  phrasing_ops: 6
   slug: smartthings-scenes-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Future/cron executions for Installed Apps.
   name: Samsung SmartThings Schedules API
+  phrasing_intents:
+  - id: listSchedules
+    intent: List schedules for an installed app
+    question: Which schedules are set up for my installed app?
+  - id: createSchedule
+    intent: Create a schedule for an installed app
+    question: How do I schedule a routine to run at a specific time on my installed app?
+  - id: deleteSchedule
+    intent: Delete a schedule from an installed app
+    question: Can I remove a schedule from an installed app?
+  phrasing_ops: 3
   slug: smartthings-schedules-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Event subscriptions for Installed Apps.
   name: Samsung SmartThings Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List an installed app's subscriptions
+    question: Which subscriptions does my installed app have?
+  - id: createSubscription
+    intent: Subscribe an installed app to events
+    question: How do I get an installed app notified when a device's capability changes?
+  - id: deleteAllSubscriptions
+    intent: Delete all subscriptions of an installed app
+    question: Can I remove every subscription an installed app has?
+  - id: getSubscription
+    intent: Get one subscription of an installed app
+    question: How do I look up a single subscription by its ID?
+  - id: deleteSubscription
+    intent: Delete one subscription of an installed app
+    question: How do I stop an installed app from receiving events for one device?
+  phrasing_ops: 5
   slug: smartthings-subscriptions-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Software devices for testing automations and integrations.
   name: Samsung SmartThings Virtual Devices API
+  phrasing_intents:
+  - id: listVirtualDevices
+    intent: List virtual devices
+    question: What virtual devices have I created for testing?
+  - id: createVirtualDevice
+    intent: Create a virtual device
+    question: How do I create a virtual device to test a device type?
+  - id: createVirtualDeviceEvents
+    intent: Send state events to a virtual device
+    question: How do I simulate a light turning on on a virtual device?
+  phrasing_ops: 3
   slug: smartthings-virtual-devices-api
 artifact_total: 38
 collections:
@@ -170,6 +391,11 @@ collections:
   name: Samsung SmartThings API
   slug: open-smartthings
 common:
+- group: other
+  href: https://artifacts.apis.io/smartthings/capabilities/smartthings-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/smartthings-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/smartthings/agentic-access/smartthings-agentic-access.yml
   title: ''
@@ -231,7 +457,7 @@ description: Samsung SmartThings is a smart-home IoT platform for connecting, co
 finops:
 - has_sources: true
   method: generated
-  name: Smartthings Finops
+  name: Samsung SmartThings Finops
   primary_unit: ''
   service_category: IoT and Smart Home Platform
   slug: smartthings-finops
@@ -242,21 +468,21 @@ modified: '2026-07-03'
 name: Samsung SmartThings
 nav: Providers
 network: true
-overview: 'Samsung SmartThings publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Capabilities API, Device Commands & Status API, and 11 more. Tagged areas include Smart Home, IoT, Home Automation, Devices, and Samsung.
+overview: 'Samsung SmartThings publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Apps API, Capabilities API, Device Commands & Status API, and 11 more. Tagged areas include Smart Home, IoT, Home Automation, Devices, and Samsung.
 
 
   The Samsung SmartThings catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Samsung SmartThings'' developer surface includes authentication, documentation, and 10 more developer resources.'
+  Samsung SmartThings'' developer surface includes authentication, documentation, and 11 more developer resources.'
 plans:
-- name: Smartthings Plans Pricing
+- name: Samsung SmartThings Plans Pricing
   plan_count: 2
   slug: smartthings-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 17
-  name: Smartthings Rate Limits
+  name: Samsung SmartThings Rate Limits
   slug: smartthings-rate-limits
 rules:
 - authorship: generated
@@ -272,15 +498,32 @@ rules:
     warn: 3
   slug: smartthings-rules
 scopes:
-- name: Smartthings Scopes
+- name: Samsung SmartThings Scopes
   scope_count: 8
   slug: smartthings-scopes
   summary_line: 8 scopes · authorizationCode
 score:
   band: thin
-  composite: 29.2
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.92
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -288,18 +531,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 40.2
+    contract_quality: 43.7
     developer_ergonomics: 29.8
     discoverability: 66.1
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 29.2
+  previous_composite: 29.9
   provenance:
     agentic_access: derived
     contracts:
@@ -313,8 +556,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -322,15 +565,15 @@ score:
 screenshot: https://apis.io/screenshots/smartthings/smartthings-2026-09-02T155939.png
 security:
 - kind: authentication
-  name: Smartthings Authentication
+  name: Samsung SmartThings Authentication
   slug: smartthings-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Smartthings Domain Security
+  name: Samsung SmartThings Domain Security
   slug: smartthings-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Smartthings Vulnerability Disclosure
+  name: Samsung SmartThings Vulnerability Disclosure
   slug: smartthings-vulnerability-disclosure
   summary_line: Bugcrowd
 slug: smartthings

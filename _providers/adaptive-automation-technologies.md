@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The Adaptive Client API is a sixteen-operation REST API under /api/v3/client that exposes an Adaptive workspace to external systems: list users, resources, endpoints, authorizations, scripts and teams'
@@ -167,6 +171,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/adaptive-automation-technologies-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/adaptive-automation-technologies/terms/adaptive-automation-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adaptive-automation-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adaptive-automation-technologies/privacy/adaptive-automation-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adaptive-automation-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adaptive-automation-technologies/compliance/adaptive-automation-technologies-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/adaptive-automation-technologies-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/adaptive-automation-technologies/eligibility/adaptive-automation-technologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adaptive-automation-technologies-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/adaptive-automation-technologies/data-license/adaptive-automation-technologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adaptive-automation-technologies-data-license.yml
 created: '2026-09-07'
 description: 'Adaptive Automation Technologies, Inc. — trading as Adaptive (adaptive.live) — builds a privileged access management and data security platform that brokers credential-less, fully audited access to databases, Kubernetes clusters, virtual machines, cloud accounts, network appliances and internal web services for both human operators and autonomous AI agents. The platform is sold as three surfaces: Bastion/Stratos (just-in-time infrastructure and browser access with SSO and MFA), Exo (a secure agent harness with a tools/MCP registry, scoped networking and guardrails), and a shared trust layer covering authorization, audit, data masking, database activity monitoring, discovery and classification, and compliance reporting. Adaptive exposes a documented sixteen-operation REST Client API at /api/v3/client, a built-in remote MCP server secured by OAuth with RFC 7591 dynamic client registration, a cross-platform CLI, and first-party Terraform and Pulumi providers. It runs as managed
   cloud on app.adaptive.live or self-hosted on Kubernetes, Docker or an air-gapped VM.'
@@ -194,12 +223,12 @@ overview: 'Adaptive Automation Technologies is listed with 2 APIs on the [APIs.i
   The Adaptive Automation Technologies catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Adaptive Automation Technologies'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 18 more developer resources.'
+  Adaptive Automation Technologies'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 23 more developer resources.'
 plans:
 - name: Adaptive Automation Technologies Plans Pricing
   plan_count: 0
   slug: adaptive-automation-technologies-plans-pricing
-random_paper: 21
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Adaptive Automation Technologies Rate Limits
@@ -211,9 +240,20 @@ scopes:
   summary_line: 10 scopes
 score:
   band: developing
-  composite: 52.8
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 50.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.05
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -221,13 +261,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 52.8
+    operational_transparency: 26.2
+  previous_composite: 53.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -236,9 +276,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

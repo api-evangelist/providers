@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Marketplace of micro‑services for AI agents offering pay‑per‑call APIs without API keys.
@@ -139,6 +143,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://x402-micro-pay.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/x402-micro-pay-com/terms/x402-micro-pay-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/x402-micro-pay-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/x402-micro-pay-com/eligibility/x402-micro-pay-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/x402-micro-pay-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/x402-micro-pay-com/ai-preferences/x402-micro-pay-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/x402-micro-pay-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/x402-micro-pay-com/data-license/x402-micro-pay-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/x402-micro-pay-com-data-license.yml
 created: '2026-10-31'
 description: x402 micro pay provides a marketplace of micro‑services for AI agents, offering pay‑per‑call APIs without requiring API keys. Hosted on Base, the platform enables agents to pay with USDC while humans can pay via Stripe. It features tools such as OSINT graph generation, SEO optimization, AI content detection, and blockchain token risk analysis, all priced per call from $0.001 upwards. The service includes tutorials, quickstarts, and a developer portal for easy integration.
 json_schemas:
@@ -171,12 +195,12 @@ overview: 'x402-micro-pay-com is listed with 2 APIs on the [APIs.io](https://api
   The x402-micro-pay-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  x402-micro-pay-com''s developer surface includes authentication, getting-started guide, documentation, pricing, and 15 more developer resources.'
+  x402-micro-pay-com''s developer surface includes authentication, getting-started guide, documentation, pricing, and 19 more developer resources.'
 plans:
-- name: X402 Micro Pay Com Plans Pricing
+- name: x402-micro-pay-com Plans Pricing
   plan_count: 41
   slug: x402-micro-pay-com-plans-pricing
-random_paper: 8
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -191,24 +215,41 @@ rules:
     warn: 1
   slug: x402-micro-pay-com-rules
 score:
-  band: emerging
-  composite: 25.1
+  band: thin
+  composite: 31.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 19.5
+      score: 12.5
+      weight: 0.15
+    base: 32.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.5
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 61.8
     catalog_earned_first_party: 12.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.5
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 18.9
-    developer_ergonomics: 22.6
-    discoverability: 53.3
+    contract_quality: 21.1
+    developer_ergonomics: 33.3
+    discoverability: 73.3
     operational_transparency: 0.0
-  previous_composite: 29.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.5
   provenance:
     conformance: derived
     contracts:
@@ -222,9 +263,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -232,11 +273,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: X402 Micro Pay Com Authentication
+  name: x402-micro-pay-com Authentication
   slug: x402-micro-pay-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: X402 Micro Pay Com Domain Security
+  name: x402-micro-pay-com Domain Security
   slug: x402-micro-pay-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: x402-micro-pay-com

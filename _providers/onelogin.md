@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
-  name: Onelogin Agentic Access
+  name: OneLogin Agentic Access
   operation_count: 31
   slug: onelogin-agentic-access
   summary_line: 31 operations · 21 acting · 1 human-in-the-loop
@@ -55,31 +59,118 @@ apis:
   baseurl_source: declared
   description: Application management
   name: OneLogin Apps API
+  phrasing_intents:
+  - id: listApps
+    intent: List SaaS apps in the catalog
+    question: Which SaaS apps are in my OneLogin catalog?
+  - id: createApp
+    intent: Add a new SaaS app to the catalog
+    question: How do I add a new SaaS app to the catalog?
+  - id: getApp
+    intent: Get a catalog app by ID
+    question: What are the settings of one app in the catalog?
+  - id: updateApp
+    intent: Update a catalog app
+    question: How do I change an app's settings in the catalog?
+  - id: deleteApp
+    intent: Delete an app from the catalog
+    question: How do I remove an app from the catalog?
+  phrasing_ops: 5
   slug: onelogin-apps-api
 - baseURL: https://<subdomain>.onelogin.com
   baseurl_source: declared
   description: Multi-Factor Authentication
   name: OneLogin MFA API
+  phrasing_intents:
+  - id: getOtpDevices
+    intent: List a user's authenticator factors
+    question: Which authenticator factors are enrolled on a user's account?
+  - id: enrollFactor
+    intent: Enroll an authenticator factor
+    question: How do I enroll a new authenticator factor for a user?
+  phrasing_ops: 2
   slug: onelogin-mfa-api
 - baseURL: https://<subdomain>.onelogin.com
   baseurl_source: declared
   description: Role management
   name: OneLogin Roles API
+  phrasing_intents:
+  - id: getRoles
+    intent: List roles (v1)
+    question: Which roles exist in my v1 roles list?
+  - id: listRolesV2
+    intent: List roles (v2)
+    question: What roles are defined in the v2 roles list?
+  - id: createRole
+    intent: Create a role
+    question: How do I create a new role?
+  - id: getRole
+    intent: Get a role by ID
+    question: How do I look up one role by its ID?
+  - id: updateRole
+    intent: Update a role
+    question: How do I rename or change a role?
+  - id: deleteRole
+    intent: Delete a role
+    question: How do I delete a role?
+  phrasing_ops: 6
   slug: onelogin-roles-api
 - baseURL: https://<subdomain>.onelogin.com
   baseurl_source: declared
   description: SAML assertion generation
   name: OneLogin SAML API
+  phrasing_intents:
+  - id: generateSamlAssertion
+    intent: Generate a SAML assertion for a user
+    question: How do I generate a SAML assertion for a user to log in to an app?
+  - id: verifySamlFactor
+    intent: Verify a SAML factor
+    question: How do I verify a SAML factor after a user submits it?
+  phrasing_ops: 2
   slug: onelogin-saml-api
 - baseURL: https://<subdomain>.onelogin.com
   baseurl_source: declared
   description: User management
   name: OneLogin Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users
+    question: Who are all the users in my OneLogin account?
+  - id: createUser
+    intent: Create a user
+    question: How do I add a new employee as a user in OneLogin?
+  - id: getUser
+    intent: Get a user
+    question: What are the details of one user?
+  - id: updateUser
+    intent: Update a user
+    question: How do I change an existing user's email or phone number?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I remove a former employee from OneLogin?
+  - id: getUserApps
+    intent: List apps a user has access to
+    question: Which applications is a given user provisioned into?
+  - id: getUserRoles
+    intent: List roles assigned to a user
+    question: What roles has a user been given?
+  - id: assignUserRole
+    intent: Assign a role to a user
+    question: How do I give a user a new role?
+  phrasing_ops: 14
   slug: onelogin-users-api
 - baseURL: https://<subdomain>.onelogin.com
   baseurl_source: declared
   description: OAuth 2.0 token generation and revocation
   name: OneLogin O Auth API
+  phrasing_intents:
+  - id: generateToken
+    intent: Get an OAuth 2.0 bearer token
+    question: How do I get an access token for the OneLogin API?
+  - id: revokeToken
+    intent: Revoke an OAuth 2.0 access token
+    question: How do I invalidate an access token I no longer need?
+  phrasing_ops: 2
   slug: onelogin-oauth-api
 artifact_total: 20
 collections:
@@ -169,7 +260,7 @@ description: OneLogin is an identity and access management platform providing si
 finops:
 - has_sources: false
   method: generated
-  name: Onelogin Finops
+  name: OneLogin Finops
   primary_unit: request
   service_category: API
   slug: onelogin-finops
@@ -180,7 +271,7 @@ modified: '2026-09-16'
 name: OneLogin
 nav: Providers
 network: true
-overview: 'OneLogin publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, MFA API, Roles API, and 3 more. Tagged areas include Identity, Identity and Access Management, SSO, Multi-Factor Authentication, and SAML.
+overview: 'OneLogin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Apps API, MFA API, Roles API, and 3 more. Tagged areas include Identity, Identity and Access Management, SSO, Multi-Factor Authentication, and SAML.
 
 
   The OneLogin catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -188,13 +279,13 @@ overview: 'OneLogin publishes 6 API contracts indexed on the [APIs.io](https://a
 
   OneLogin''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Onelogin Plans Pricing
+- name: OneLogin Plans Pricing
   plan_count: 3
   slug: onelogin-plans-pricing
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Onelogin Rate Limits
+  name: OneLogin Rate Limits
   slug: onelogin-rate-limits
 rules:
 - authorship: generated
@@ -212,8 +303,25 @@ rules:
 score:
   band: thin
   composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.54
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -221,12 +329,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.7
+    contract_quality: 51.9
     developer_ergonomics: 42.9
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   previous_composite: 30.5
   provenance:
     agentic_access: derived
@@ -240,9 +348,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -250,11 +358,11 @@ score:
 screenshot: https://apis.io/screenshots/onelogin/onelogin-2026-06-20T190716.png
 security:
 - kind: authentication
-  name: Onelogin Authentication
+  name: OneLogin Authentication
   slug: onelogin-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Onelogin Domain Security
+  name: OneLogin Domain Security
   slug: onelogin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: onelogin

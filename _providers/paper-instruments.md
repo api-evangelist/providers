@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 17.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: GraphQL API for the compliance portal, providing access to audits, documents, subprocessor data, and related compliance information.
@@ -44,6 +48,7 @@ apis:
   slug: compliance-graphql
 - baseURL: https://api.paperinstruments.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Paper Instruments API as documented publicly: 8 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: Paper Instruments API
   slug: paper-instruments-api
@@ -126,6 +131,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/paper-instruments
+- group: commercial
+  href: https://artifacts.apis.io/paper-instruments/terms/paper-instruments-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paper-instruments-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paper-instruments/privacy/paper-instruments-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paper-instruments-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/paper-instruments/eligibility/paper-instruments-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paper-instruments-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/paper-instruments/ai-preferences/paper-instruments-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/paper-instruments-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/paper-instruments/data-license/paper-instruments-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/paper-instruments-data-license.yml
 created: '2026-10-29'
 description: Paper Instruments provides frontier open‑source AI models for knowledge work, spanning finance, consulting, law, and operations. Their platform offers model libraries, Python SDKs, and tools that enable professionals to automate analysis, generate reports, and streamline decision‑making across multiple domains.
 image: https://www.paperinstruments.com/favicon.svg
@@ -164,8 +194,8 @@ overview: 'Paper Instruments is listed with 2 APIs on the [APIs.io](https://apis
   The Paper Instruments catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Paper Instruments'' developer surface includes getting-started guide, documentation, API reference, engineering blog, and 13 more developer resources.'
-random_paper: 9
+  Paper Instruments'' developer surface includes getting-started guide, documentation, API reference, engineering blog, and 18 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -180,30 +210,41 @@ rules:
     warn: 1
   slug: paper-instruments-rules
 score:
-  band: emerging
-  composite: 21.1
+  band: thin
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 30.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.89
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 26.0
-    developer_ergonomics: 15.5
+    contract_quality: 28.9
+    developer_ergonomics: 31.0
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 27.2
+  previous_composite: 29.9
   provenance:
     conformance: derived
     contracts:
@@ -217,13 +258,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/paper-instruments/paper-instruments-2026-11-03T140922.png
 security:
 - kind: domain-security

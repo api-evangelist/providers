@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.bymason.com
@@ -155,6 +159,21 @@ common:
   title: ''
   type: Website
   url: https://www.bymason.com
+- group: commercial
+  href: https://artifacts.apis.io/by-mason/terms/by-mason-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/by-mason-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/by-mason/privacy/by-mason-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/by-mason-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/by-mason/eligibility/by-mason-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/by-mason-eligibility.yml
 created: '2026-10-22'
 description: Mason offers an enterprise platform that combines purpose‑built IoT hardware with a device management console. The company provides devices such as Mini 400, Scan 600, Radio 600T, Body 600, Smartphone 300 and SmartTab 300, and supports fleet management, automated updates, and remote monitoring for customers in healthcare, logistics, retail and other industries.
 json_schemas:
@@ -177,8 +196,8 @@ overview: 'By Mason is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The By Mason catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  By Mason''s developer surface includes CLI, support, changelog, engineering blog, getting-started guide, documentation, and 18 more developer resources.'
-random_paper: 14
+  By Mason''s developer surface includes CLI, support, changelog, engineering blog, getting-started guide, documentation, and 21 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -193,30 +212,41 @@ rules:
     warn: 1
   slug: by-mason-rules
 score:
-  band: emerging
-  composite: 25.2
+  band: thin
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 35.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.95
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 51.2
     catalog_earned_first_party: 0.0
     catalog_gap: 63.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 18.3
-    developer_ergonomics: 21.4
-    discoverability: 62.5
-    operational_transparency: 21.1
+    contract_quality: 20.5
+    developer_ergonomics: 35.7
+    discoverability: 73.2
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.4
+  previous_composite: 37.0
   provenance:
     conformance: derived
     contracts:
@@ -230,13 +260,14 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/by-mason/by-mason-2026-11-03T122842.png
 security:
 - kind: domain-security

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 22.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Two live Model Context Protocol servers registered under the `mcp` REST namespace on engrail.com, fronted by RFC 8414 and RFC 9728 OAuth discovery documents at the apex. Both are OAuth-protected — ano
@@ -165,6 +169,26 @@ common:
   title: ''
   type: DataModel
   url: data-model/engrail-therapeutics-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/engrail-therapeutics/terms/engrail-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/engrail-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/engrail-therapeutics/privacy/engrail-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/engrail-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/engrail-therapeutics/eligibility/engrail-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/engrail-therapeutics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/engrail-therapeutics/data-license/engrail-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/engrail-therapeutics-data-license.yml
 created: '2026-08-01'
 description: Engrail Therapeutics is a clinical-stage precision-neuroscience pharmaceutical company founded in 2019 and headquartered in San Diego, California. It applies precision chemistry and pharmacology to scientifically validated mechanisms of action, developing targeted small-molecule therapies for neuropsychiatric and neurodevelopmental diseases with significant unmet need — including generalized anxiety disorder, major depressive disorder characterized by anhedonia, post-traumatic stress disorder and rare neurodegenerative conditions. Its lead program, ENX-102, is a highly selective GABA-A alpha-2,3,5 positive allosteric modulator in Phase 2 (the ENCALM trial) for generalized anxiety disorder; ENX-104 is in clinical development for anhedonic depression. The company closed an oversubscribed $157M Series B in March 2024 co-led by F-Prime Capital, Forbion and Norwest Venture Partners, bringing total capital raised since inception past $220M. Engrail publishes no product or developer
   API; the machine-readable surfaces catalogued here are the public read-only content API and the OAuth-protected Model Context Protocol servers exposed by its corporate website.
@@ -181,8 +205,8 @@ network: true
 overview: 'Engrail Therapeutics is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Life Sciences, and Neuroscience.
 
 
-  Engrail Therapeutics'' developer surface includes engineering blog, support, authentication, and 22 more developer resources.'
-random_paper: 16
+  Engrail Therapeutics'' developer surface includes engineering blog, support, authentication, and 26 more developer resources.'
+random_paper: 0
 scopes:
 - name: Engrail Therapeutics Scopes
   scope_count: 1
@@ -190,20 +214,31 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: emerging
-  composite: 21.1
+  composite: 23.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 20.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.12
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 1.7
-    developer_ergonomics: 25.6
+    contract_quality: 2.0
+    developer_ergonomics: 30.4
     discoverability: 60.0
     operational_transparency: 0.0
   jurisdiction:
@@ -213,7 +248,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 22.0
+  previous_composite: 23.1
   provenance:
     conformance: first-party
     contracts:
@@ -228,9 +263,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

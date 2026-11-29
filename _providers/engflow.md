@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.4
-  scored_at: '2026-11-06'
+  score: 16.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The EngFlow cluster gRPC / Protocol Buffers API surface — cluster info, IAM (roles/policies/users/groups), authentication, event store and result store build-event streaming, secret management, and no
@@ -191,12 +195,42 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/engflow/terms/engflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/engflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/engflow/privacy/engflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/engflow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/engflow/compliance/engflow-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/engflow-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/engflow/eligibility/engflow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/engflow-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/engflow/ai-preferences/engflow-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/engflow-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/engflow/data-license/engflow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/engflow-data-license.yml
 created: '2026-07-17'
 description: EngFlow provides remote build execution, remote caching, CI runners, and a Build & Test UI that accelerate large-scale software builds for Bazel, BuildStream, Goma, Pants, Soong, CMake, and Buck2. EngFlow clusters expose a gRPC / Protocol Buffers API surface — the open Remote Execution API (REAPI v2) and Remote Asset API, plus EngFlow's own cluster, IAM, authentication, event store, result store, secret, notification, and resource-usage services, all published as Protocol Buffer interface definitions in the EngFlow/engflowapis repository. Clusters authenticate via mTLS, cluster-issued JWT bearer tokens, OIDC federation, SAML, GitHub tokens, and basic auth, and provision users over SCIM 2.0. EngFlow was founded by former Google/Bazel engineers and is backed by a16z.
 finops:
 - has_sources: true
   method: derived
-  name: Engflow Finops
+  name: EngFlow Finops
   primary_unit: ''
   service_category: ''
   slug: engflow-finops
@@ -210,17 +244,33 @@ network: true
 overview: 'EngFlow is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Remote Execution, Remote Caching, Build Systems, and Bazel.
 
 
-  EngFlow''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 25 more developer resources.'
+  EngFlow''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 31 more developer resources.'
 plans:
-- name: Engflow Plans Pricing
+- name: EngFlow Plans Pricing
   plan_count: 2
   slug: engflow-plans-pricing
-random_paper: 10
+random_paper: 0
 score:
   band: developing
-  composite: 47.2
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: base
+      contribution: -2.45
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 49.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.31
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -228,16 +278,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 47.2
+  previous_composite: 48.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -247,9 +297,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -258,11 +308,11 @@ score:
 screenshot: https://apis.io/screenshots/engflow/engflow-2026-07-25T213344.png
 security:
 - kind: authentication
-  name: Engflow Authentication
+  name: EngFlow Authentication
   slug: engflow-authentication
   summary_line: mutualTLS/http-bearer/oauth2/openIdConnect/saml/http-basic/scim · 7 schemes
 - kind: domain-security
-  name: Engflow Domain Security
+  name: EngFlow Domain Security
   slug: engflow-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

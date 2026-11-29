@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A local transcription server for macOS that is API-compatible with the Deepgram Speech-to-Text (Live) API, exposing a WebSocket streaming interface (default ws://localhost:50060) driven by the officia
@@ -149,6 +153,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/argmax-llms.txt
+- group: other
+  href: https://artifacts.apis.io/argmax/privacy/argmax-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/argmax-privacy-policy.yml
 created: '2026-07-17'
 description: 'Argmax, Inc. builds on-device inference infrastructure that lets developers run foundation models locally on user devices for privacy, real-time performance, and predictable per-device costs. Its products are commercial Pro SDKs on top of open-source cores: WhisperKit (speech-to-text with file transcription, real-time streaming, word timestamps, and subtitle export), SpeakerKit (speaker recognition, diarization, and voice-activity detection), DiffusionKit (image generation for Flux.1 and Stable Diffusion on Apple Silicon), and TTSKit. Argmax also ships the Argmax Local Server for macOS, a local transcription server that is API-compatible with the Deepgram Speech-to-Text (Live) API and driven by an official Node client (@argmaxinc/local-server). Devices are licensed through the ArgmaxSDK (ax_-prefixed API keys) with device-based billing measured by unique licenseId. Backed by General Catalyst.'
 finops:
@@ -168,17 +177,28 @@ network: true
 overview: 'Argmax is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Artificial Intelligence, Machine Learning, and On-Device Inference.
 
 
-  Argmax''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, changelog, sandbox, and 17 more developer resources.'
+  Argmax''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, changelog, sandbox, and 18 more developer resources.'
 plans:
 - name: Argmax Plans Pricing
   plan_count: 4
   slug: argmax-plans-pricing
 random_paper: 16
 score:
-  band: developing
-  composite: 42.0
+  band: thin
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 17.9
+      score: 12.7
+      weight: 0.15
+    base: 39.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.72
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 47.0
     catalog_earned_first_party: 12.0
     catalog_gap: 68.0
@@ -186,21 +206,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 64.3
-    operational_transparency: 34.2
-  previous_composite: 42.0
+    operational_transparency: 33.3
+  previous_composite: 38.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

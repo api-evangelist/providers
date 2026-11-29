@@ -1,17 +1,13 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Open access
-  onboarding: open
+  confidence: high
+  label: No published developer surface · lender-panel and commercial integration only · an undocumented anonymous read-only JSON surface exists at www.connells.co.uk/api but is not offered, documented or supported
+  onboarding: unknown
   pricing: unknown
-  public: true
+  public: false
   source:
-  - authentication
-  - rate-limits
-  - security
+  - probes
+  - website
   trial: false
   try_now: false
 agent_readiness:
@@ -24,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Connells Agentic Access
+  name: Connells Group Agentic Access
   operation_count: 7
   slug: connells-agentic-access
   summary_line: 7 operations
@@ -224,6 +224,26 @@ common:
   title: ''
   type: ParentCompany
   url: https://www.skipton.co.uk/
+- group: commercial
+  href: https://artifacts.apis.io/connells/terms/connells-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/connells-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/connells/eligibility/connells-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/connells-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/connells/ai-preferences/connells-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/connells-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/connells/data-license/connells-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/connells-data-license.yml
 created: '2026-07-26'
 description: 'Connells Limited, trading as Connells Group, is the United Kingdom''s largest estate agency and property services group, headquartered at Cumbria House in Leighton Buzzard, Bedfordshire, and a wholly owned subsidiary of Skipton Building Society. It states 1,200+ branches, 16,000+ colleagues, more than 80 local brands including Connells, Countrywide, Hamptons, Sequence, Bairstow Eves, Fox & Sons, John D Wood & Co, Gascoigne Halman and Blundells, roughly 115,000 property sales a year and about 10% market share, 165,000+ managed tenancies and £33bn+ of arranged mortgage lending. It occupies almost the entire residential value chain at once: estate agency, residential and corporate lettings, new homes, land and planning, auctions, surveys and valuations, conveyancing, mortgage services, asset management, affordable housing, EPCs and inventories, commercial agency and a research and consultancy practice. Its home market is the United Kingdom, where there is no MLS and no cooperative
   listing standard — residential stock reaches consumers through the Rightmove and Zoopla portal duopoly by way of agency CRM and website software rather than a shared pool, and Connells'' own consumer property sites are built on the Homeflow platform. Its API posture is closed and undocumented. No developer portal exists: developer., developers., api. and docs.connellsgroup.co.uk do not resolve, and /developers, /api, /docs, /openapi.json, /swagger.json, /api-docs and /.well-known/openid-configuration return 404 on both connellsgroup.co.uk and connells.co.uk. It publishes no OpenAPI, no GraphQL, no AsyncAPI, no MCP server and no client SDK — the only first-party package on any public registry is a dormant npm colour-token file for its website. Probing on 2026-07-26 did, however, find a small live JSON surface underneath the consumer site at https://www.connells.co.uk/api: six anonymous read-only Next.js route handlers serving the branch finder, people directory, testimonials wall and place
@@ -231,19 +251,19 @@ description: 'Connells Limited, trading as Connells Group, is the United Kingdom
   publishes. There is no RESO Web API or Data Dictionary certification, no OData $metadata document and no Universal Property Identifier anywhere in the estate — RESO is a North American NAR/MLS mechanism and the UK has no MLS to certify against. Connells publishes no open data either; its research product, covering 88% of UK postcode areas from branch-level proprietary data, is sold through a brochure request and a contact form, and the genuinely open UK property layer belongs to the public sector (HM Land Registry Price Paid Data and Ordnance Survey), not to the brokerage.'
 examples:
 - key_count: 2
-  name: Connells Branch By Id Response
+  name: Connells Group Branch By Id Response
   slug: connells-branch-by-id-response
 - key_count: 3
-  name: Connells Branches Response
+  name: Connells Group Branches Response
   slug: connells-branches-response
 - key_count: 2
-  name: Connells Places Search Response
+  name: Connells Group Places Search Response
   slug: connells-places-search-response
 - key_count: 3
-  name: Connells Staff Response
+  name: Connells Group Staff Response
   slug: connells-staff-response
 - key_count: 3
-  name: Connells Testimonials Response
+  name: Connells Group Testimonials Response
   slug: connells-testimonials-response
 image: https://www.connellsgroup.co.uk/Assets/images/favicons/apple-icon-180x180.png
 layout: provider
@@ -251,17 +271,17 @@ modified: '2026-09-16'
 name: Connells Group
 nav: Providers
 network: true
-overview: 'Connells Group publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Branches API, Locations API, People API, and 1 more. Tagged areas include Real Estate, United Kingdom, Property Listings, Brokerage, and Estate Agency.
+overview: 'Connells Group publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Branches API, Locations API, People API, and 1 more. Tagged areas include Real Estate, United Kingdom, Property Listings, Brokerage, and Estate Agency.
 
 
   The Connells Group catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Connells Group''s developer surface includes code examples, authentication, engineering blog, and 30 more developer resources.'
-random_paper: 22
+  Connells Group''s developer surface includes code examples, authentication, engineering blog, and 34 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Connells Rate Limits
+  name: Connells Group Rate Limits
   slug: connells-rate-limits
 rules:
 - authorship: generated
@@ -278,9 +298,20 @@ rules:
   slug: connells-rules
 score:
   band: emerging
-  composite: 24.3
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.08
+      facet: regulatory
+      mean: 20.6
+      score: 27.8
+      weight: 0.15
+    base: 24.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.95
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -288,9 +319,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 15.2
+    contract_quality: 17.7
     developer_ergonomics: 16.1
     discoverability: 66.1
     operational_transparency: 0.0
@@ -302,7 +333,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 24.3
+  previous_composite: 26.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -319,8 +350,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 27.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -329,11 +360,11 @@ score:
 screenshot: https://apis.io/screenshots/connells/connells-2026-08-07T163756.png
 security:
 - kind: authentication
-  name: Connells Authentication
+  name: Connells Group Authentication
   slug: connells-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Connells Domain Security
+  name: Connells Group Domain Security
   slug: connells-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

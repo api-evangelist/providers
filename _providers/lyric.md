@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -88,6 +92,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lyric-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lyric/terms/lyric-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lyric-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lyric/privacy/lyric-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lyric-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lyric/eligibility/lyric-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lyric-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lyric/ai-preferences/lyric-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lyric-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lyric/data-license/lyric-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lyric-data-license.yml
 created: '2026-07-17'
 description: Lyric is an AI-powered supply chain software company, founded in 2022 and backed by Insight Partners. Its Lyric Studio platform lets enterprises model, plan, and optimize their supply chains across four composable layers — Data (enterprise-grade data management and integrations), Algorithms (advanced supply chain science), Workflows (flexible, composable processes), and Models & Apps (ready-to-use applications). The platform spans network modeling, transportation optimization, inventory management, forecasting, routing, and scheduling. Lyric does not publish a public developer API surface; its product documentation at docs.lyric.tech is gated behind a Lyric Studio login. It does operate a public SafeBase security and trust portal documenting SOC 2, SOC 3, ISO/IEC 27001, GDPR, CCPA, CPRA, and CSA STAR Level 1 posture plus a responsible disclosure program.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/lyric.png
@@ -99,13 +128,24 @@ network: true
 overview: 'Lyric is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Supply Chain, Logistics, Artificial Intelligence, and Optimization.
 
 
-  Lyric''s developer surface includes engineering blog and 10 more developer resources.'
-random_paper: 19
+  Lyric''s developer surface includes engineering blog and 15 more developer resources.'
+random_paper: 1
 score:
-  band: minimal
-  composite: 10.6
+  band: emerging
+  composite: 12.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 15.1
+      score: 15.5
+      weight: 0.15
+    base: 12.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.86
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -113,21 +153,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 10.6
+    operational_transparency: 9.5
+  previous_composite: 12.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

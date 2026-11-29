@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.2
-  scored_at: '2026-11-06'
+  score: 47.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Remote, OAuth-protected MCP Gateway (Streamable HTTP) that aggregates the MCP servers, SpecLink-converted OpenAPI tools, Agent Skills repositories and Airia-deployed agents an administrator has approv
@@ -1163,6 +1167,16 @@ common:
   title: ''
   type: SignUp
   url: https://airia.com/creator-signup/
+- group: other
+  href: https://artifacts.apis.io/airia/privacy/airia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/airia/compliance/airia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/airia-compliance.yml
 created: '2026-09-19'
 description: 'Airia (Airia LLC, Atlanta) is an enterprise AI orchestration, security and governance platform: a no-code/low-code/pro-code agent builder, a model routing and cost gateway, an MCP Gateway that fronts 1,000+ app connectors and turns hosted OpenAPI specs and Agent Skills repositories into governed MCP tools, plus AI discovery (shadow-AI inventory), red teaming, guardrails, risk registry and use-case governance. The platform is driven by the Airia Web APIs at api.airia.ai (OpenAPI 3.0, 1,299 operations, X-API-Key auth), a Python SDK on PyPI, and a remote OAuth-protected MCP Gateway at mcp-gateway.airia.ai.'
 finops:
@@ -1183,18 +1197,18 @@ modified: '2026-09-19'
 name: Airia
 nav: Providers
 network: true
-overview: 'Airia publishes 188 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Agent Attribute Auto Fill API, Agent Card API, and 185 more. Tagged areas include Company, Enterprise AI, AI Agents, AI Governance, and AI Security.
+overview: 'Airia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 188 APIs, including Agent API, Agent Attribute Auto Fill API, Agent Card API, and 185 more. Tagged areas include Company, Enterprise AI, AI Agents, AI Governance, and AI Security.
 
 
   The Airia catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Airia''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, YouTube channel, and 32 more developer resources.'
+  Airia''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, YouTube channel, and 34 more developer resources.'
 plans:
 - name: Airia Plans Pricing
   plan_count: 3
   slug: airia-plans-pricing
-random_paper: 14
+random_paper: 24
 rate_limits:
 - limit_count: 3
   name: Airia Rate Limits
@@ -1219,9 +1233,26 @@ scopes:
   summary_line: 15 scopes
 score:
   band: strong
-  composite: 65.7
+  composite: 63.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 56.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.64
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
@@ -1229,13 +1260,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 53.1
     developer_ergonomics: 66.1
-    discoverability: 70.0
-    operational_transparency: 65.8
-  previous_composite: 65.7
+    discoverability: 71.7
+    operational_transparency: 61.9
+  previous_composite: 63.6
   provenance:
     conformance: derived
     contracts:
@@ -1254,9 +1285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

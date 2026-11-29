@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: SLayer is Motley's open-core, agent-first semantic layer and query engine. Agents and applications describe measures, dimensions, and filters and SLayer compiles and runs the correct SQL across many d
@@ -197,6 +201,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/motley-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/motley/terms/motley-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/motley-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/motley/privacy/motley-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/motley-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/motley/eligibility/motley-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/motley-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/motley/data-license/motley-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/motley-data-license.yml
 created: '2026-07-17'
 description: 'Motley is a Zurich-based company building a governed semantic layer for AI agents and business intelligence. Its open-core product, SLayer (motley-slayer), is a lightweight, agent-first semantic layer and query engine: teams model measures, dimensions, and filters once, and SLayer generates and executes correct SQL across Postgres, MySQL, Snowflake, BigQuery, ClickHouse, DuckDB and more — exposed over MCP, a REST API, a CLI, a Python client, Apache Arrow Flight SQL, and a Postgres facade for BI tools. Motley Cloud adds the managed production layer on top: hosting, OAuth-based access control, row-level security, versioning, and a governed reporting engine that turns agent queries into reports, charts, documents, and presentations. Founded by Egor Kraev (ex-Head of AI at Wise), Artemy Belousov, and Yann Ranchere; backed by Seedcamp.'
 image: https://raw.githubusercontent.com/MotleyAI/slayer/main/docs/images/slayer-hero.png
@@ -212,8 +236,8 @@ network: true
 overview: 'Motley is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semantic Layer, Business Intelligence, Analytics, and AI Agents.
 
 
-  Motley''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 27 more developer resources.'
-random_paper: 18
+  Motley''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 31 more developer resources.'
+random_paper: 16
 scopes:
 - name: Motley Scopes
   scope_count: 7
@@ -221,9 +245,25 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: thin
-  composite: 38.4
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: base
+      contribution: 1.47
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    base: 35.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.77
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -231,12 +271,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 85.7
     discoverability: 75.0
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -248,7 +288,7 @@ score:
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 38.4
+  previous_composite: 38.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -258,9 +298,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

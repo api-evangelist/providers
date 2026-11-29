@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.3
-  scored_at: '2026-11-06'
+  score: 61.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 576
-  human_in_the_loop: 15
+- acting_count: 586
+  human_in_the_loop: 16
   name: Infobip Agentic Access
-  operation_count: 943
+  operation_count: 969
   slug: infobip-agentic-access
-  summary_line: 943 operations · 576 acting · 15 human-in-the-loop
+  summary_line: 969 operations · 586 acting · 16 human-in-the-loop
 api_count: 50
 apis:
 - baseURL: https://api.infobip.com
@@ -1112,6 +1116,31 @@ common:
   title: ''
   type: ExitAssistance
   url: https://www.infobip.com/policies/data-retention-notice
+- group: commercial
+  href: https://artifacts.apis.io/infobip/terms/infobip-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/infobip-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/infobip/privacy/infobip-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/infobip-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/infobip/compliance/infobip-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/infobip-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/infobip/eligibility/infobip-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/infobip-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/infobip/data-license/infobip-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/infobip-data-license.yml
 created: '2026-07-25'
 description: 'Infobip is a global communications platform as a service (CPaaS) provider headquartered in Vodnjan, Croatia, and is Croatia''s largest technology company. It sells programmable messaging, voice, video, email and customer engagement APIs on top of direct connections into mobile network operators worldwide, sitting in the aggregator layer of the telecom value chain: it buys and resells carrier connectivity, and it is the developer-facing surface that most businesses actually integrate with rather than the carriers themselves. Its API posture is openly self-serve — a free-trial account, a documentation hub at infobip.com/docs/api, first-party SDKs in six languages, a public Postman workspace, remote MCP servers, and an unauthenticated OpenAPI 3.1 endpoint at https://api.infobip.com/platform/1/openapi that returns the complete specification for all public endpoints and webhooks, plus per-product specifications for 46 products. On the network-API side Infobip is a GSMA Open Gateway
   participant certified for SIM Swap and Number Verification (September 2025) and an Aduna channel partner, and it publishes callable CAMARA endpoints — Number Verification, SIM Swap, Device Location Verification and KYC Match — though CAMARA access itself is sales-gated behind a contact form even while the specification is public.'
@@ -1233,18 +1262,18 @@ modified: '2026-10-08'
 name: Infobip
 nav: Providers
 network: true
-overview: 'Infobip publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Hub API, Channels API, Connectivity API, and 3 more. Tagged areas include Telecommunications, Croatia, CPaaS, Messaging, and SMS.
+overview: 'Infobip publishes 50 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including AI Hub API, Channels API, Connectivity API, and 3 more. Tagged areas include Telecommunications, Croatia, CPaaS, Messaging, and SMS.
 
 
   The Infobip catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Infobip''s developer surface includes authentication, documentation, API reference, SDKs, signup flow, pricing, changelog, and 124 more developer resources.'
+  Infobip''s developer surface includes authentication, documentation, API reference, SDKs, signup flow, pricing, changelog, and 129 more developer resources.'
 plans:
 - name: Infobip Plans Pricing
   plan_count: 4
   slug: infobip-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 37
   name: Infobip Rate Limits
@@ -1269,22 +1298,39 @@ scopes:
   summary_line: 159 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 86.3
+  composite: 87.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 7.82
+      facet: regulatory
+      mean: 20.4
+      score: 72.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 74.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 87.39
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 48
     catalog_earned: 83.8
     catalog_earned_first_party: 12.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 94.7
+    access_clarity: 97.9
     contract_governance: 35.6
-    contract_quality: 77.6
+    contract_quality: 79.7
     developer_ergonomics: 68.5
-    discoverability: 81.7
-    operational_transparency: 68.4
+    discoverability: 83.3
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1293,7 +1339,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 86.4
+  previous_composite: 87.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1313,9 +1359,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 70.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 72.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

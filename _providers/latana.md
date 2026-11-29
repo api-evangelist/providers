@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -120,6 +124,26 @@ common:
   title: ''
   type: Conformance
   url: conformance/latana-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/latana/terms/latana-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/latana-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/latana/privacy/latana-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/latana-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/latana/eligibility/latana-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/latana-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/latana/data-license/latana-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/latana-data-license.yml
 coverage:
   checked: '2026-08-12'
   detail: 'Latana ships brand tracking only as an end-user product — a dashboard, a CSV export and a Slack bot the Customer Success team provisions by email — with no developer program of any kind: /developers, /api and /integrations all 404, and the sitemap has no developer page. A private Rails backend does exist at back.latana.com and mounts an API reference at /api-docs, but it is protected by HTTP Basic authentication and is never offered, priced or documented as a customer-facing API, so it is an internal application backend rather than a withheld API product.'
@@ -146,7 +170,7 @@ network: true
 overview: 'Latana is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Brand Tracking, Market Research, Consumer Insights, and Brand Awareness.
 
 
-  Latana''s developer surface includes pricing, engineering blog, and 16 more developer resources.'
+  Latana''s developer surface includes pricing, engineering blog, and 20 more developer resources.'
 plans:
 - name: Latana Plans Pricing
   plan_count: 3
@@ -158,9 +182,20 @@ rate_limits:
   slug: latana-rate-limits
 score:
   band: emerging
-  composite: 22.2
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 22.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.26
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -168,7 +203,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 0.0
@@ -182,7 +217,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 22.2
+  previous_composite: 22.3
   provenance:
     conformance: first-party
   regulatory:
@@ -194,9 +229,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

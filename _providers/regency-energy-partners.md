@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -94,10 +98,21 @@ press:
 - date: ''
   title: Regency Energy to buy field services co for $185 million
   url: https://www.reuters.com/article/business/regency-energy-to-buy-field-services-co-for-185-million-idUSTRE67822L/
-random_paper: 16
+random_paper: 2
 score:
   band: minimal
-  composite: 8.0
+  composite: 7.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.37
+      facet: regulatory
+      mean: 13.2
+      score: 4.1
+      weight: 0.15
+    base: 9.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.73
   coverage:
     artifact_dirs: 8
     catalog_earned: 36.5
@@ -109,19 +124,20 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 0.0
     discoverability: 42.9
     operational_transparency: 0.0
-  previous_composite: 8.0
+  previous_composite: 7.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

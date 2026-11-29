@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.boltz.bio
@@ -57,6 +61,7 @@ apis:
   slug: boltz-auth-api
 - baseURL: https://api.boltz.bio
   baseurl_source: declared
+  conformant_ops: 0
   description: The CLI API from Boltz — 1 operation(s) for cli.
   name: Boltz CLI API
   slug: boltz-cli-api
@@ -246,6 +251,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://docs.boltz.bio/privacy-policy/privacy-policy.md
+- group: commercial
+  href: https://artifacts.apis.io/boltz/terms/boltz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boltz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boltz/privacy/boltz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boltz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/boltz/eligibility/boltz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/boltz-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/boltz/ai-preferences/boltz-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/boltz-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/boltz/data-license/boltz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/boltz-data-license.yml
 created: '2026-07-17'
 description: Boltz (Boltz PBC) is a public-benefit AI research company building open-source and proprietary foundation models for biomolecular structure prediction, binding-affinity estimation, and generative protein and small-molecule design. Its open-source models (Boltz-1, Boltz-2, BoltzGen, all MIT-licensed) are used by 100,000+ scientists across pharma and biotech, and its commercial platform, Boltz Lab, pairs those models with managed compute and collaborative interfaces. The Boltz Compute API exposes these capabilities as asynchronous jobs - structure & binding prediction, ADME prediction, and small-molecule / protein design and library screening - with official Python, TypeScript, and Go SDKs, a CLI, and an MCP server for agentic drug-discovery workflows. Backed by a $28M seed round led by Amplify Partners, a16z, and Zetta Venture Partners.
 finops:
@@ -266,18 +296,18 @@ modified: '2026-07-18'
 name: Boltz
 nav: Providers
 network: true
-overview: 'Boltz publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Auth API, CLI API, and 4 more. Tagged areas include Company, Digital Biology, Drug Discovery, Artificial Intelligence, and Machine Learning.
+overview: 'Boltz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Admin API, Auth API, CLI API, and 4 more. Tagged areas include Company, Digital Biology, Drug Discovery, Artificial Intelligence, and Machine Learning.
 
 
   The Boltz catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Boltz''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, changelog, sandbox, and 24 more developer resources.'
+  Boltz''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, changelog, sandbox, and 29 more developer resources.'
 plans:
 - name: Boltz Plans Pricing
   plan_count: 13
   slug: boltz-plans-pricing
-random_paper: 3
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -293,9 +323,26 @@ rules:
   slug: boltz-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 58.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 12.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.98
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -303,13 +350,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 47.8
+    contract_quality: 54.0
     developer_ergonomics: 85.7
     discoverability: 71.7
-    operational_transparency: 26.3
-  previous_composite: 56.9
+    operational_transparency: 26.2
+  previous_composite: 58.0
   provenance:
     conformance: derived
     contracts:
@@ -324,9 +371,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

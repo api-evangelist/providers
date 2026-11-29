@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 19
 common:
@@ -161,6 +165,26 @@ common:
   title: ''
   type: Address
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/axsome-therapeutics/terms/axsome-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/axsome-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/axsome-therapeutics/privacy/axsome-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/axsome-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/axsome-therapeutics/eligibility/axsome-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/axsome-therapeutics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/axsome-therapeutics/data-license/axsome-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/axsome-therapeutics-data-license.yml
 created: '2026-05-23'
 description: 'Axsome Therapeutics (NASDAQ: AXSM) is a biopharmaceutical company developing and delivering novel therapies for the management of central nervous system (CNS) disorders. Headquartered at One World Trade Center, New York, Axsome markets three FDA-approved products — Auvelity (dextromethorphan-bupropion) for major depressive disorder, Sunosi (solriamfetol) for excessive daytime sleepiness in narcolepsy and obstructive sleep apnea, and Symbravo (meloxicam-rizatriptan) for the acute treatment of migraine — and is advancing a pipeline including AXS-05 for Alzheimer''s disease agitation and smoking cessation, AXS-12 (reboxetine) for narcolepsy, and AXS-14 (esreboxetine) for fibromyalgia. Axsome operates a corporate website and product / HCP microsites but does not expose a public developer API surface; this profile catalogs corporate, product, regulatory, and investor touchpoints rather than programmatic interfaces.'
 features:
@@ -204,12 +228,23 @@ overview: 'Axsome Therapeutics is profiled on the [APIs.io](https://apis.io/) ne
 
 
   The Axsome Therapeutics catalog on APIs.io includes 1 JSON-LD context.'
-random_paper: 3
+random_paper: 19
 score:
   band: emerging
-  composite: 14.8
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.29
+      facet: regulatory
+      mean: 12.1
+      score: 10.2
+      weight: 0.15
+    base: 16.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.5
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -217,21 +252,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 14.8
+  previous_composite: 16.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

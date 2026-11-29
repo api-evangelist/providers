@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 13.5
-  scored_at: '2026-11-06'
+  score: 17.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Catalog, dataset, health, discovery, and MCP endpoints for aicoolies.com. Public reads require no credential; MCP community writes accept a scoped GitHub-bound personal access token.
@@ -165,6 +169,11 @@ common:
   title: ''
   type: Website
   url: https://aicoolies.com
+- group: other
+  href: https://artifacts.apis.io/aicoolies-com/privacy/aicoolies-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aicoolies-com-privacy-policy.yml
 created: '2026-10-28'
 description: aicoolies is an open directory of AI developer tools that aggregates reviews, pricing information, side‑by‑side comparisons, and recommendations to help developers discover, evaluate, and choose the best AI‑powered solutions for their projects. The platform curates tool listings, provides detailed insights, and aims to simplify the decision‑making process for engineers, product teams, and technology enthusiasts.
 image: https://aicoolies.com/og.png
@@ -180,42 +189,53 @@ network: true
 overview: 'aicoolies is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Developer Tools, Directory, and Reviews.
 
 
-  aicoolies'' developer surface includes CLI, authentication, pricing, API reference, and 20 more developer resources.'
-random_paper: 20
+  aicoolies'' developer surface includes CLI, authentication, pricing, API reference, and 21 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Aicoolies Com Rate Limits
+  name: aicoolies Rate Limits
   slug: aicoolies-com-rate-limits
 scopes:
-- name: Aicoolies Com Scopes
+- name: aicoolies Scopes
   scope_count: 7
   slug: aicoolies-com-scopes
   summary_line: 7 scopes
 score:
   band: thin
-  composite: 27.6
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.78
+      facet: regulatory
+      mean: 15.1
+      score: 33.6
+      weight: 0.15
+    base: 29.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.22
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 41.0
-    discoverability: 75.0
-    operational_transparency: 39.5
+    developer_ergonomics: 49.3
+    discoverability: 85.0
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.7
+  previous_composite: 32.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -225,9 +245,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -236,15 +256,15 @@ score:
 screenshot: https://apis.io/screenshots/aicoolies-com/aicoolies-com-2026-11-03T120446.png
 security:
 - kind: authentication
-  name: Aicoolies Com Authentication
+  name: aicoolies Authentication
   slug: aicoolies-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Aicoolies Com Domain Security
+  name: aicoolies Domain Security
   slug: aicoolies-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aicoolies Com Vulnerability Disclosure
+  name: aicoolies Vulnerability Disclosure
   slug: aicoolies-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: aicoolies-com

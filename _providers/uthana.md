@@ -13,22 +13,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Single GraphQL endpoint for the whole Uthana platform - text-to-motion, video-to-motion, locomotion, stitch/loop, character upload with auto-rigging, asset management, account, subscription, and pay-a
@@ -209,6 +213,36 @@ common:
   title: ''
   type: Plans
   url: plans/uthana-plans.yml
+- group: operate
+  href: https://artifacts.apis.io/uthana/deprecation/uthana-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/uthana-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/uthana/terms/uthana-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uthana-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uthana/privacy/uthana-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uthana-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/uthana/eligibility/uthana-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uthana-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/uthana/ai-preferences/uthana-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/uthana-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/uthana/data-license/uthana-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/uthana-data-license.yml
 created: '2026-07-17'
 description: Uthana builds foundation models for human motion — generative AI that creates lifelike 3D character animation from text prompts, 2D reference video, or real-time input, instantly retargeted to any rig (with auto-rigging for unrigged characters). Founded in 2023, Uthana exposes its platform through a GraphQL API at uthana.com/graphql with official Python and JavaScript/TypeScript clients, React hooks, Blender and Maya plugins, ComfyUI nodes, and REST endpoints for downloading motions in FBX, GLB, BVH, and Unitree G1 CSV formats for games, film, AI-native platforms, and robotics.
 finops:
@@ -232,7 +266,7 @@ network: true
 overview: 'Uthana is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Animation, 3D Characters, Generative AI, Motion Capture, and Gaming.
 
 
-  Uthana''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, FAQ, pricing, and 29 more developer resources.'
+  Uthana''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, FAQ, pricing, and 35 more developer resources.'
 plans:
 - name: Uthana Plans
   plan_count: 9
@@ -240,9 +274,20 @@ plans:
 random_paper: 17
 score:
   band: developing
-  composite: 52.3
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    base: 53.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.09
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -250,13 +295,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 4.5
-    contract_quality: 35.1
+    contract_quality: 40.2
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 52.3
+    operational_transparency: 31.0
+  previous_composite: 53.1
   provenance:
     conformance: derived
     mcp: derived
@@ -266,9 +311,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

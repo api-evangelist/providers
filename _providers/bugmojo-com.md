@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: BugMojo provides an AI-native bug tracking platform with an MCP server for AI agents.
@@ -185,6 +189,31 @@ common:
   title: ''
   type: Website
   url: https://www.bugmojo.com/
+- group: commercial
+  href: https://artifacts.apis.io/bugmojo-com/terms/bugmojo-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bugmojo-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bugmojo-com/privacy/bugmojo-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bugmojo-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bugmojo-com/eligibility/bugmojo-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bugmojo-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bugmojo-com/ai-preferences/bugmojo-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bugmojo-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bugmojo-com/data-license/bugmojo-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bugmojo-com-data-license.yml
 coverage:
   checked: '2026-11-03'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found on the provider's documented hosts.
@@ -207,12 +236,12 @@ overview: 'BugMojo is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The BugMojo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BugMojo''s developer surface includes CLI, changelog, authentication, support, pricing, documentation, engineering blog, and 22 more developer resources.'
+  BugMojo''s developer surface includes CLI, changelog, authentication, support, pricing, documentation, engineering blog, and 27 more developer resources.'
 plans:
-- name: Bugmojo Com Plans Pricing
+- name: BugMojo Plans Pricing
   plan_count: 3
   slug: bugmojo-com-plans-pricing
-random_paper: 15
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 68
@@ -227,22 +256,35 @@ rules:
     warn: 1
   slug: bugmojo-com-rules
 score:
-  band: thin
-  composite: 35.2
+  band: developing
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 44.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.33
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 49.8
     catalog_earned_first_party: 12.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 10.5
-    developer_ergonomics: 44.5
-    discoverability: 57.1
-    operational_transparency: 13.2
+    contract_quality: 12.0
+    developer_ergonomics: 63.6
+    discoverability: 75.0
+    operational_transparency: 23.8
+  previous_composite: 47.3
   provenance:
     conformance: derived
     contracts:
@@ -257,28 +299,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Bugmojo Com Authentication
+  name: BugMojo Authentication
   slug: bugmojo-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bugmojo Com Domain Security
+  name: BugMojo Domain Security
   slug: bugmojo-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Bugmojo Com Vulnerability Disclosure
+  name: BugMojo Vulnerability Disclosure
   slug: bugmojo-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Bugmojo Com Trust Center
+  name: BugMojo Trust Center
   slug: bugmojo-com-trust-center
   summary_line: SOC 2
 slug: bugmojo-com

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Domaincanary Com Agentic Access
+  name: DomainCanary Agentic Access
   operation_count: 2
   slug: domaincanary-com-agentic-access
   summary_line: 2 operations · 1 acting
@@ -60,7 +64,7 @@ apis:
   description: The Spf Preflight API from DomainCanary — 1 operation(s) for spf preflight.
   name: DomainCanary Spf Preflight API
   slug: domaincanary-com-spf-preflight-api
-artifact_total: 8
+artifact_total: 9
 common:
 - group: agent
   href: https://artifacts.apis.io/domaincanary-com/agentic-access/domaincanary-com-agentic-access.yml
@@ -170,6 +174,14 @@ common:
   url: https://domaincanary.com/
 created: '2026-11-05'
 description: 'domaincanary-com is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
+finops:
+- has_sources: true
+  method: derived
+  name: DomainCanary Finops
+  primary_unit: seat
+  service_category: ''
+  slug: domaincanary-com-finops
+  template: false
 image: https://domaincanary.com/card.png?v=3fd87df1
 jsonld:
 - class_count: 6
@@ -181,7 +193,7 @@ modified: '2026-11-05'
 name: DomainCanary
 nav: Providers
 network: true
-overview: 'DomainCanary publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including C API, Spf Preflight API, and 1 more. Tagged areas include DMARC, Hosted SPF, Hosted MTA-STS, and MSP Tools.
+overview: 'DomainCanary publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including C API, Spf Preflight API, and 1 more. Tagged areas include DMARC, Hosted SPF, Hosted MTA-STS, and MSP Tools.
 
 
   The DomainCanary catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -189,10 +201,10 @@ overview: 'DomainCanary publishes 3 API contracts indexed on the [APIs.io](https
 
   DomainCanary''s developer surface includes pricing, documentation, getting-started guide, API reference, and 19 more developer resources.'
 plans:
-- name: Domaincanary Com Plans Pricing
+- name: DomainCanary Plans Pricing
   plan_count: 5
   slug: domaincanary-com-plans-pricing
-random_paper: 2
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -208,21 +220,46 @@ rules:
   slug: domaincanary-com-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.38
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 55.8
+    artifact_dirs: 25
+    catalog_earned: 58.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 59.3
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 57.1
+    contract_quality: 64.1
     developer_ergonomics: 35.0
-    discoverability: 48.2
-    operational_transparency: 5.3
+    discoverability: 55.4
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -238,16 +275,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Domaincanary Com Domain Security
+  name: DomainCanary Domain Security
   slug: domaincanary-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: domaincanary-com

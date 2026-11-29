@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Current does not expose a first-party public API or developer portal. The only documented, programmatic path to a member's Current account data (balances, transaction history, account and identity det
@@ -73,6 +77,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/current-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/current/terms/current-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/current-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/current/eligibility/current-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/current-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/current/ai-preferences/current-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/current-ai-preferences.yml
 created: '2026-07-17'
 description: Current (Finco Services, Inc.) is a New York City-based U.S. financial technology company operating a mobile-first consumer banking platform serving over six million members. Through partner banks Choice Financial Group and Cross River Bank it offers fee-free spending accounts with early direct deposit (up to two days early), fee-free overdraft, and paycheck advances; Savings Pods earning competitive APY with automated Round-Ups; the Build Card for responsible credit building without a traditional credit check; fee-free cryptocurrency trading; and teen banking accounts with parental controls and automatic allowances. Current is a technology company, not a bank. It does NOT publish a first-party public developer API or developer portal — no developer.current.com (does not resolve), current.com/developers and current.com/api return 404, and api.current.com is an undocumented mobile-app backend. Programmatic access to member account data is available only through third-party open-finance
   aggregators (Plaid), on a consumer-permissioned basis. This profile captures the company's public web, legal, and security surface and its aggregator-only data-access posture.
@@ -85,13 +104,24 @@ network: true
 overview: 'Current is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Neobank, Consumer Banking, and Personal Finance.
 
 
-  Current''s developer surface includes support, engineering blog, and 5 more developer resources.'
-random_paper: 3
+  Current''s developer surface includes support, engineering blog, and 8 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 11.9
+  composite: 12.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 14.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.04
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -99,7 +129,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
@@ -112,15 +142,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.9
+  previous_composite: 12.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

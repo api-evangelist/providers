@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Swisstopo Agentic Access
+  name: swisstopo Agentic Access
   operation_count: 34
   slug: swisstopo-agentic-access
   summary_line: 34 operations · 2 acting
@@ -67,7 +71,7 @@ apis:
   description: Endpoints to obtain WMTS layer source data
   name: swisstopo WMTS API
   slug: swisstopo-wmts-api
-artifact_total: 16
+artifact_total: 19
 common:
 - group: agent
   href: https://artifacts.apis.io/swisstopo/agentic-access/swisstopo-agentic-access.yml
@@ -190,6 +194,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.swisstopo.admin.ch/en/legal-framework
+- group: commercial
+  href: https://artifacts.apis.io/swisstopo/terms/swisstopo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/swisstopo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/swisstopo/privacy/swisstopo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/swisstopo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/swisstopo/eligibility/swisstopo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/swisstopo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/swisstopo/data-license/swisstopo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/swisstopo-data-license.yml
 created: '2026-10-28'
 description: Swisstopo, the Federal Office of Topography, is Switzerland’s national geoinformation centre. It provides comprehensive geospatial data, maps, and services to the public, businesses, and authorities. The agency promotes open, transparent, and reusable geodata, supporting applications ranging from environmental monitoring to urban planning and navigation.
 json_schemas:
@@ -202,6 +226,15 @@ json_schemas:
 - name: inline_response_200
   property_count: 2
   slug: swisstopo-inline-response-200
+- name: VocabulariesList
+  property_count: 1
+  slug: swisstopo-vocabularies-list
+- name: VocabularyLayersResponse
+  property_count: 1
+  slug: swisstopo-vocabulary-layers-response
+- name: VocabularyTerms
+  property_count: 1
+  slug: swisstopo-vocabulary-terms
 - name: WmsRequest
   property_count: 3
   slug: swisstopo-wms-request
@@ -221,14 +254,14 @@ modified: '2026-10-28'
 name: swisstopo
 nav: Providers
 network: true
-overview: 'swisstopo publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Layers API, Vocabularies API, WMS API, and 1 more. Tagged areas include Geodata, Government, Switzerland, Mapping, and Open Data.
+overview: 'swisstopo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Layers API, Vocabularies API, WMS API, and 1 more. Tagged areas include Geodata, Government, Switzerland, Mapping, and Open Data.
 
 
   The swisstopo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  swisstopo''s developer surface includes authentication, documentation, support, engineering blog, and 22 more developer resources.'
-random_paper: 11
+  swisstopo''s developer surface includes authentication, documentation, support, engineering blog, and 26 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -243,23 +276,40 @@ rules:
     warn: 1
   slug: swisstopo-rules
 score:
-  band: thin
-  composite: 34.2
+  band: developing
+  composite: 43.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.78
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 61.4
-    developer_ergonomics: 27.4
-    discoverability: 63.4
-    operational_transparency: 7.9
+    contract_quality: 67.3
+    developer_ergonomics: 35.7
+    discoverability: 75.0
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -274,7 +324,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.7
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -289,25 +339,25 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/swisstopo/swisstopo-2026-11-03T144214.png
 security:
 - kind: authentication
-  name: Swisstopo Authentication
+  name: swisstopo Authentication
   slug: swisstopo-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Swisstopo Domain Security
+  name: swisstopo Domain Security
   slug: swisstopo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Swisstopo Vulnerability Disclosure
+  name: swisstopo Vulnerability Disclosure
   slug: swisstopo-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: swisstopo

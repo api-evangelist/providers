@@ -25,72 +25,197 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.3
-  scored_at: '2026-11-06'
+  score: 54.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 36
-  human_in_the_loop: 1
+- acting_count: 23
+  human_in_the_loop: 0
   name: Airtable Agentic Access
-  operation_count: 56
+  operation_count: 35
   slug: airtable-agentic-access
-  summary_line: 56 operations · 36 acting · 1 human-in-the-loop
+  summary_line: 35 operations · 23 acting
 api_count: 3
 apis:
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: List and create bases, retrieve base schemas
   name: Airtable Bases API
+  phrasing_intents:
+  - id: listBases
+    intent: List the bases I can access
+    question: Which Airtable bases can I access with my API key?
+  - id: createBase
+    intent: Create a base with tables and fields
+    question: How do I create a new base with its first table and fields?
+  - id: getBaseSchema
+    intent: Get a base's table and field schema
+    question: What tables and fields does a base have?
+  - id: whoami
+    intent: Check my authenticated user and scopes
+    question: Which user and scopes does my API key have?
+  phrasing_ops: 4
   slug: airtable-bases-api
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: Manage comments on individual records
   name: Airtable Comments API
+  phrasing_intents:
+  - id: listComments
+    intent: List comments on a record
+    question: What comments have been left on a record in Airtable?
+  - id: createComment
+    intent: Comment on a record
+    question: How do I add a comment to a record?
+  - id: updateComment
+    intent: Edit a comment on a record
+    question: How do I edit a comment I already posted on a record?
+  - id: deleteComment
+    intent: Delete a comment from a record
+    question: Can I delete a comment I wrote on a record?
+  phrasing_ops: 4
   slug: airtable-comments-api
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: Create and update field definitions within a table
   name: Airtable Fields API
+  phrasing_intents:
+  - id: createField
+    intent: Create a field in a table
+    question: How do I add a new column to a table in Airtable?
+  - id: updateField
+    intent: Update a field's name or options
+    question: How do I rename an existing field?
+  phrasing_ops: 2
   slug: airtable-fields-api
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: Manage user groups within the enterprise
   name: Airtable Groups API
+  phrasing_intents:
+  - id: listScimGroups
+    intent: List SCIM groups
+    question: Which groups exist in my Airtable enterprise account?
+  - id: createScimGroup
+    intent: Create a SCIM group
+    question: How do I create a new group for provisioning users?
+  - id: getScimGroup
+    intent: Get a SCIM group
+    question: What members belong to a particular SCIM group?
+  - id: replaceScimGroup
+    intent: Replace a SCIM group
+    question: How do I overwrite a group's members entirely?
+  - id: updateScimGroup
+    intent: Add or remove members from a SCIM group
+    question: How do I add a user to a group without replacing it?
+  - id: deleteScimGroup
+    intent: Delete a SCIM group
+    question: How do I remove a group from my enterprise account?
+  phrasing_ops: 6
   slug: airtable-groups-api
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: Create, read, update, and delete records in a table
   name: Airtable Records API
+  phrasing_intents:
+  - id: listRecords
+    intent: List records in a table
+    question: How do I pull all the records from an Airtable table?
+  - id: createRecords
+    intent: Create records in a table
+    question: How do I add new records to an Airtable table?
+  - id: getRecord
+    intent: Retrieve a record
+    question: How do I fetch one record by its ID?
+  - id: updateRecord
+    intent: Update selected fields of a record
+    question: How do I change just some fields of an existing record?
+  - id: replaceRecord
+    intent: Replace a record's fields
+    question: How do I overwrite every field of a record at once?
+  - id: deleteRecord
+    intent: Delete a record
+    question: How do I permanently delete a record from a table?
+  phrasing_ops: 6
   slug: airtable-records-api
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: Create and update table definitions within a base
   name: Airtable Tables API
+  phrasing_intents:
+  - id: createTable
+    intent: Create a table in a base
+    question: How do I add a new table to an existing Airtable base?
+  - id: updateTable
+    intent: Rename or redescribe a table
+    question: Can I rename an existing table without touching its fields?
+  phrasing_ops: 2
   slug: airtable-tables-api
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: Manage enterprise users, permissions, and access
   name: Airtable Users API
+  phrasing_intents:
+  - id: listScimUsers
+    intent: List SCIM users
+    question: Which users are provisioned in Airtable through SCIM?
+  - id: createScimUser
+    intent: Provision a SCIM user
+    question: How do I add a new user to Airtable through SCIM?
+  - id: getScimUser
+    intent: Get a SCIM user
+    question: What is the status of a provisioned SCIM user?
+  - id: replaceScimUser
+    intent: Replace a SCIM user
+    question: How do I overwrite a SCIM user's profile entirely?
+  - id: updateScimUser
+    intent: Patch a SCIM user
+    question: How do I deactivate a provisioned user without deleting them?
+  - id: deleteScimUser
+    intent: Delete a SCIM user
+    question: How do I remove a user from my Airtable enterprise?
+  phrasing_ops: 6
   slug: airtable-users-api
 - baseURL: https://api.airtable.com
   baseurl_source: declared
   description: Subscribe to real-time change notifications on bases
   name: Airtable Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks on a base
+    question: Which webhooks are registered on my Airtable base?
+  - id: createWebhook
+    intent: Subscribe a URL to base changes
+    question: How do I get notified when records change in my base?
+  - id: deleteWebhook
+    intent: Delete a webhook subscription
+    question: Can I stop a webhook from sending notifications?
+  - id: refreshWebhook
+    intent: Extend a webhook's expiration
+    question: How do I keep an existing webhook active?
+  - id: listWebhookPayloads
+    intent: List payloads a webhook has generated
+    question: What payloads has a webhook already generated?
+  phrasing_ops: 5
   slug: airtable-webhooks-api
 arazzos:
 - description: Add a new table to an existing base and then add a field to that table.
@@ -570,6 +695,31 @@ common:
   title: ''
   type: AICatalog
   url: ai-catalog/airtable-ai-catalog.yml
+- group: commercial
+  href: https://artifacts.apis.io/airtable/terms/airtable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/airtable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/airtable/privacy/airtable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airtable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/airtable/eligibility/airtable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/airtable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/airtable/ai-preferences/airtable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/airtable-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/airtable/data-license/airtable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/airtable-data-license.yml
 created: '2023-11-21T00:00:00.000Z'
 description: Airtable is a cloud-based collaboration service that combines the simplicity of a spreadsheet with the complexity of a database. It provides APIs for managing bases, tables, records, and more.
 examples:
@@ -834,13 +984,13 @@ modified: '2026-05-19'
 name: Airtable
 nav: Providers
 network: true
-overview: 'Airtable publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bases API, Comments API, Fields API, and 5 more. Tagged areas include Application, Collaboration, Data, Database, and Low-Code.
+overview: 'Airtable publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Bases API, Comments API, Fields API, and 5 more. Tagged areas include Application, Collaboration, Data, Database, and Low-Code.
 
 
   The Airtable catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Airtable''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, support, and 71 more developer resources.'
+  Airtable''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, support, and 76 more developer resources.'
 plans:
 - name: Airtable Plans Pricing
   plan_count: 4
@@ -848,7 +998,7 @@ plans:
 - name: Airtable Price Estimates
   plan_count: 0
   slug: airtable-price-estimates
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Airtable Rate Limits
@@ -891,9 +1041,26 @@ rules:
   slug: airtable-spectral-rules
 score:
   band: exemplar
-  composite: 69.2
+  composite: 68.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.9
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 79.0
     catalog_earned_first_party: 12.0
     catalog_gap: 36.0
@@ -901,18 +1068,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 27.3
-    contract_quality: 77.6
+    contract_quality: 80.2
     developer_ergonomics: 71.9
     discoverability: 65.0
-    operational_transparency: 55.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.2
+  previous_composite: 68.9
   provenance:
     agentic_access: derived
     contracts:
@@ -927,8 +1094,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

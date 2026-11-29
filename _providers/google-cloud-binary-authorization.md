@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,35 +41,31 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 12
   human_in_the_loop: 0
   name: Google Cloud Binary Authorization Agentic Access
-  operation_count: 8
+  operation_count: 21
   slug: google-cloud-binary-authorization-agentic-access
-  summary_line: 8 operations · 5 acting
-api_count: 1
+  summary_line: 21 operations · 12 acting
+api_count: 2
 apis:
 - baseURL: https://binaryauthorization.googleapis.com
   baseurl_source: declared
-  description: Operations for validating attestations
-  name: Google Cloud Binary Authorization Attestations API
-  slug: google-cloud-binary-authorization-attestations-api
+  description: The Cloud Binary Authorization Projects API from Google Cloud Binary Authorization — 13 operation(s) for cloud binary authorization projects.
+  name: Google Cloud Binary Authorization Cloud Binary Authorization Projects API
+  slug: google-cloud-binary-authorization-projects-api
 - baseURL: https://binaryauthorization.googleapis.com
   baseurl_source: declared
-  description: Operations for managing attestors
-  name: Google Cloud Binary Authorization Attestors API
-  slug: google-cloud-binary-authorization-attestors-api
-- baseURL: https://binaryauthorization.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing the Binary Authorization policy
-  name: Google Cloud Binary Authorization Policy API
-  slug: google-cloud-binary-authorization-policy-api
-artifact_total: 21
+  description: The Cloud Binary Authorization Systempolicy API from Google Cloud Binary Authorization — 1 operation(s) for cloud binary authorization systempolicy.
+  name: Google Cloud Binary Authorization Cloud Binary Authorization Systempolicy API
+  slug: google-cloud-binary-authorization-systempolicy-api
+artifact_total: 26
 collections:
 - collection_type: postman
   name: Google Cloud Binary Authorization Attestations API
@@ -90,6 +89,88 @@ collections:
   name: Google Cloud Binary Authorization Attestations Policy API
   slug: open-google-cloud-binary-authorization-policy-api
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/rules/google-cloud-binary-authorization-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-binary-authorization-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/rules/google-cloud-binary-authorization-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-binary-authorization-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/vocabulary/google-cloud-binary-authorization-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-binary-authorization-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/data-model/google-cloud-binary-authorization-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-binary-authorization-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/cli/google-cloud-binary-authorization-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-binary-authorization-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/changelog/google-cloud-binary-authorization-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-binary-authorization-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/errors/google-cloud-binary-authorization-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-binary-authorization-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/conformance/google-cloud-binary-authorization-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-binary-authorization-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/llms/google-cloud-binary-authorization-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-binary-authorization-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/well-known/google-cloud-binary-authorization-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-binary-authorization-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/well-known/google-cloud-binary-authorization-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-binary-authorization-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/hosts/google-cloud-binary-authorization-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-binary-authorization-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/packages/google-cloud-binary-authorization-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-binary-authorization-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/packages/google-cloud-binary-authorization-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-binary-authorization-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S639346758:1794446612096360
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-binary-authorization/plans/google-cloud-binary-authorization-plans-pricing.yml
   title: ''
@@ -187,6 +268,21 @@ common:
   title: ''
   type: Blog
   url: https://docs.cloud.google.com/feeds/binary-authorization-release-notes.xml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/terms/google-cloud-binary-authorization-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-binary-authorization-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/eligibility/google-cloud-binary-authorization-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-binary-authorization-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-binary-authorization/data-license/google-cloud-binary-authorization-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-binary-authorization-data-license.yml
 created: '2026-03-13'
 description: Google Cloud Binary Authorization is a deploy-time security control that ensures only trusted container images are deployed on Google Kubernetes Engine (GKE), Cloud Run, and Anthos clusters. It uses attestation-based policies to validate that container images have been signed by trusted authorities before allowing deployment, helping enforce software supply chain security.
 finops:
@@ -199,9 +295,24 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-binary-authorization.png
 json_schemas:
+- name: Attestor
+  property_count: 5
+  slug: google-cloud-binary-authorization-attestor
+- name: IamPolicy
+  property_count: 3
+  slug: google-cloud-binary-authorization-iam-policy
+- name: ListPlatformPoliciesResponse
+  property_count: 2
+  slug: google-cloud-binary-authorization-list-platform-policies-response
+- name: PlatformPolicy
+  property_count: 5
+  slug: google-cloud-binary-authorization-platform-policy
 - name: Google Cloud Binary Authorization Policy
   property_count: 8
   slug: google-cloud-binary-authorization-policy
+- name: ValidateAttestationOccurrenceRequest
+  property_count: 3
+  slug: google-cloud-binary-authorization-validate-attestation-occurrence-request
 jsonld:
 - class_count: 0
   name: Google Cloud Binary Authorization Context
@@ -212,18 +323,18 @@ modified: '2026-05-19'
 name: Google Cloud Binary Authorization
 nav: Providers
 network: true
-overview: 'Google Cloud Binary Authorization publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Attestations API, Attestors API, and Policy API. Tagged areas include Attestation, Container Security, DevSecOps, Kubernetes, and Policy Enforcement.
+overview: 'Google Cloud Binary Authorization is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Cloud Binary Authorization Projects API and Cloud Binary Authorization Systempolicy API. Tagged areas include Attestation, Container Security, DevSecOps, Kubernetes, and Policy Enforcement.
 
 
-  The Google Cloud Binary Authorization catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Binary Authorization catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Binary Authorization''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, engineering blog, and 15 more developer resources.'
+  Google Cloud Binary Authorization''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, getting-started guide, documentation, and 35 more developer resources.'
 plans:
 - name: Google Cloud Binary Authorization Plans Pricing
   plan_count: 2
   slug: google-cloud-binary-authorization-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Google Cloud Binary Authorization Rate Limits
@@ -240,45 +351,76 @@ rules:
     info: 1
     warn: 4
   slug: google-cloud-binary-authorization-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Google Cloud Binary Authorization API Rules
+  rule_count: 63
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 5
+  slug: google-cloud-binary-authorization-rules
 scopes:
 - name: Google Cloud Binary Authorization Scopes
   scope_count: 1
   slug: google-cloud-binary-authorization-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 52.0
+  band: exemplar
+  composite: 67.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.95
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 64.7
+    artifact_dirs: 40
+    catalog_earned: 70.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 50.4
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
-    contract_governance: 9.8
-    contract_quality: 56.1
-    developer_ergonomics: 51.2
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 52.0
+    access_clarity: 68.1
+    contract_governance: 22.0
+    contract_quality: 72.9
+    developer_ergonomics: 72.6
+    discoverability: 83.9
+    operational_transparency: 50.0
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 33.3
+      total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

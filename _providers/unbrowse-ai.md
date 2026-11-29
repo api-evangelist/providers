@@ -14,8 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-11-06'
+  score: 62.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 86
   human_in_the_loop: 6
-  name: Unbrowse Ai Agentic Access
+  name: unbrowse-ai Agentic Access
   operation_count: 176
   slug: unbrowse-ai-agentic-access
   summary_line: 176 operations · 86 acting · 6 human-in-the-loop
@@ -68,6 +71,7 @@ apis:
   slug: unbrowse-ai-capabilities-api
 - baseURL: https://api.unbrowse.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: Apps' own MCP servers (Linear, Notion, GitHub…) and Composio toolkits (Gmail, Calendar…) connected with the person's own account; their tools are called through Unbrowse.
   name: unbrowse-ai Connected apps API
   slug: unbrowse-ai-connected-apps-api
@@ -88,6 +92,7 @@ apis:
   slug: unbrowse-ai-logins-vault-api
 - baseURL: https://api.unbrowse.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Every app with its tools, public: search, categories, official MCP servers, agent-readiness.'
   name: unbrowse-ai Marketplace API
   slug: unbrowse-ai-marketplace-api
@@ -118,11 +123,17 @@ apis:
   slug: unbrowse-ai-saved-queries-api
 - baseURL: https://api.unbrowse.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: 'The public index: 8,000+ sites, each with its own tools and OpenAPI spec.'
   name: unbrowse-ai Sites API
   slug: unbrowse-ai-sites-api
-artifact_total: 32
+artifact_total: 33
 common:
+- group: agent
+  href: https://artifacts.apis.io/unbrowse-ai/mcp/unbrowse-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/unbrowse-ai-hosted-mcp.yml
 - group: auth
   href: https://artifacts.apis.io/unbrowse-ai/well-known/unbrowse-ai-blog-security.txt
   title: ''
@@ -262,6 +273,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://unbrowse.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/unbrowse-ai/terms/unbrowse-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unbrowse-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unbrowse-ai/privacy/unbrowse-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unbrowse-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unbrowse-ai/eligibility/unbrowse-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unbrowse-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/unbrowse-ai/ai-preferences/unbrowse-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/unbrowse-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/unbrowse-ai/data-license/unbrowse-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unbrowse-ai-data-license.yml
 created: '2026-10-30'
 description: Unbrowse AI is a platform that enables developers to connect AI agents to a wide range of external services and data sources through a unified API. By providing a simple interface for browsing, searching, and interacting with web content, databases, and third‑party APIs, Unbrowse AI helps accelerate the creation of intelligent applications. The service offers tools for developers to integrate browsing capabilities, manage connections, and leverage AI‑driven automation across domains such as e‑commerce, travel, and knowledge retrieval. It aims to simplify the complexity of web interaction for AI models, delivering a robust, scalable solution for modern AI‑powered workflows.
 image: https://unbrowse.ai/og.jpg
@@ -269,6 +305,9 @@ json_schemas:
 - name: EgressResponse
   property_count: 5
   slug: unbrowse-ai-egress-response
+- name: Object
+  property_count: 0
+  slug: unbrowse-ai-object
 - name: RunRequest
   property_count: 10
   slug: unbrowse-ai-run-request
@@ -294,14 +333,14 @@ modified: '2026-10-30'
 name: unbrowse-ai
 nav: Providers
 network: true
-overview: 'unbrowse-ai publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Apps & tools API, Capabilities API, and 11 more. Tagged areas include AI Agents and Developer Tools.
+overview: 'unbrowse-ai publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Account API, Apps & tools API, Capabilities API, and 11 more. Tagged areas include AI Agents and Developer Tools.
 
 
   The unbrowse-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  unbrowse-ai''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, and 25 more developer resources.'
-random_paper: 4
+  unbrowse-ai''s developer surface includes authentication, documentation, getting-started guide, pricing, engineering blog, and 31 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -316,35 +355,52 @@ rules:
     warn: 2
   slug: unbrowse-ai-rules
 scopes:
-- name: Unbrowse Ai Scopes
+- name: unbrowse-ai Scopes
   scope_count: 1
   slug: unbrowse-ai-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 43.8
+  band: strong
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 49.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.54
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 62.5
-    developer_ergonomics: 30.4
-    discoverability: 64.3
-    operational_transparency: 7.9
+    contract_quality: 69.9
+    developer_ergonomics: 47.0
+    discoverability: 76.7
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 53.1
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -353,32 +409,32 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 14
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/unbrowse-ai/unbrowse-ai-2026-11-03T145410.png
 security:
 - kind: authentication
-  name: Unbrowse Ai Authentication
+  name: unbrowse-ai Authentication
   slug: unbrowse-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Unbrowse Ai Domain Security
+  name: unbrowse-ai Domain Security
   slug: unbrowse-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Unbrowse Ai Vulnerability Disclosure
+  name: unbrowse-ai Vulnerability Disclosure
   slug: unbrowse-ai-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 5

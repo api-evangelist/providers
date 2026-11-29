@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -24,49 +25,122 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
-    operation_distinctiveness: false
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 62
+- acting_count: 78
   human_in_the_loop: 1
   name: Amazon Direct Connect Agentic Access
-  operation_count: 63
+  operation_count: 83
   slug: amazon-direct-connect-agentic-access
-  summary_line: 63 operations · 62 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 83 operations · 78 acting · 1 human-in-the-loop
+api_count: 3
 apis:
 - baseURL: https://directconnect.amazonaws.com
   baseurl_source: declared
   description: The AWS Direct Connect API from Amazon Direct Connect — 63 operation(s) for aws direct connect.
   name: Amazon Direct Connect AWS Direct Connect API
+  phrasing_intents:
+  - id: AcceptDirectConnectGatewayAssociationProposal
+    intent: Accept a gateway association proposal
+    question: How do I accept a proposal to attach my transit gateway to a Direct Connect gateway?
+  - id: CreateDirectConnectGatewayAssociationProposal
+    intent: Propose a gateway association
+    question: How do I propose to attach a transit gateway to a Direct Connect gateway?
+  - id: DeleteDirectConnectGatewayAssociationProposal
+    intent: Delete a gateway association proposal
+    question: How do I cancel a proposal to attach a transit gateway to a Direct Connect gateway?
+  - id: DescribeDirectConnectGatewayAssociationProposals
+    intent: Describe gateway association proposals
+    question: Which proposals exist to attach a transit gateway to a Direct Connect gateway?
+  - id: AllocateConnectionOnInterconnect
+    intent: 'Deprecated: Create a hosted connection on an interconnect'
+    question: How do I create a hosted connection on an interconnect for a partner customer?
+  - id: AllocateHostedConnection
+    intent: Create a hosted connection on an interconnect or LAG
+    question: How do I create a hosted connection on an interconnect or link aggregation group?
+  - id: AllocatePrivateVirtualInterface
+    intent: Provision a private virtual interface
+    question: How do I provision a private virtual interface for another account?
+  - id: AllocatePublicVirtualInterface
+    intent: Provision a public virtual interface
+    question: How do I provision a public virtual interface for another account?
+  phrasing_ops: 63
   slug: amazon-direct-connect-aws-direct-connect-api
 - baseURL: https://directconnect.amazonaws.com
   baseurl_source: declared
   description: The Direct Connect Operations API from Amazon Direct Connect — 5 operation(s) for direct connect operations.
   name: Amazon Direct Connect Direct Connect Operations API
+  phrasing_intents:
+  - id: AllocateConnectionOnInterconnect
+    intent: Create a hosted connection on an interconnect (deprecated)
+    question: Can a Direct Connect partner still create a hosted connection on an interconnect with the older deprecated call?
+  - id: AllocateHostedConnection
+    intent: Create a hosted connection on an interconnect or LAG
+    question: How does a Direct Connect partner provision a hosted connection on an interconnect or link aggregation group?
+  - id: AllocatePrivateVirtualInterface
+    intent: Provision a private virtual interface
+    question: How do I provision a private virtual interface to be owned by another account?
+  - id: AllocatePublicVirtualInterface
+    intent: Provision a public virtual interface
+    question: How does the owner of a connection provision a public virtual interface for another account?
+  - id: AllocateTransitVirtualInterface
+    intent: Provision a transit virtual interface
+    question: How do I connect a transit gateway to my Direct Connect gateway?
+  - id: ConfirmConnection
+    intent: Confirm a hosted connection on an interconnect
+    question: How does the owner confirm a hosted connection on an interconnect?
+  - id: ConfirmCustomerAgreement
+    intent: Confirm the customer agreement for a connection
+    question: How do I confirm the terms of agreement when creating a connection?
+  - id: ConfirmPrivateVirtualInterface
+    intent: Accept ownership of a private virtual interface
+    question: How does the owner of a private virtual interface accept it?
+  phrasing_ops: 15
   slug: amazon-direct-connect-operations-api
 - baseURL: https://directconnect.amazonaws.com
   baseurl_source: declared
   description: The Direct Connect Resiliency Group API from Amazon Direct Connect — 5 operation(s) for direct connect resiliency group.
   name: Amazon Direct Connect Direct Connect Resiliency Group API
+  phrasing_intents:
+  - id: CreateResiliencyGroup
+    intent: Create a resiliency group
+    question: How do I group Direct Connect connections together for a target resiliency model?
+  - id: DeleteResiliencyGroup
+    intent: Delete a resiliency group
+    question: How do I remove a resiliency group I no longer need?
+  - id: GetResiliencyGroup
+    intent: Get a resiliency group
+    question: What state is my resiliency group in right now?
+  - id: ListResiliencyGroups
+    intent: List resiliency groups
+    question: Which resiliency groups do I own in this Region?
+  - id: UpdateResiliencyGroup
+    intent: Rename a resiliency group
+    question: How do I rename an existing resiliency group?
+  phrasing_ops: 5
   slug: amazon-direct-connect-resiliency-group-api
-artifact_total: 210
+artifact_total: 221
 collections:
 - collection_type: postman
   name: 'AWS Direct Connect #X Amz Target=OvertureService.AcceptDirectConnectGatewayAssociationProposal #X Amz Target=OvertureService.AcceptDirectConnectGatewayAssociationProposal #X Amz Target=OvertureService.AcceptDirectConnectGatewayAssociationProposal API'
@@ -447,6 +521,126 @@ collections:
   name: 'AWS Direct Connect #X Amz Target=OvertureService.AcceptDirectConnectGatewayAssociationProposal #X Amz Target=OvertureService.AcceptDirectConnectGatewayAssociationProposal #X Amz Target=OvertureService.UpdateVirtualInterfaceAttributes API'
   slug: open-amazon-direct-connect-x-amz-target-overtureservice-updatevirtualinterfaceattributes-api
 common:
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: design
+  href: https://artifacts.apis.io/amazon-direct-connect/rules/amazon-direct-connect-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-direct-connect-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-direct-connect/rules/amazon-direct-connect-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-direct-connect-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-direct-connect/rules/amazon-direct-connect-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-direct-connect-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-direct-connect/vocabulary/amazon-direct-connect-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-direct-connect-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-direct-connect/data-model/amazon-direct-connect-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-direct-connect-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-direct-connect/cli/amazon-direct-connect-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-direct-connect-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-direct-connect/conventions/amazon-direct-connect-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-direct-connect-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-direct-connect/conventions/amazon-direct-connect-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-direct-connect-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  href: https://artifacts.apis.io/amazon-direct-connect/lifecycle/amazon-direct-connect-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/amazon-direct-connect-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-direct-connect/lifecycle/amazon-direct-connect-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-direct-connect-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-direct-connect/errors/amazon-direct-connect-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-direct-connect-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-direct-connect/errors/amazon-direct-connect-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-direct-connect-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-direct-connect/conformance/amazon-direct-connect-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-direct-connect-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-direct-connect/llms/amazon-direct-connect-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-direct-connect-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-direct-connect/well-known/amazon-direct-connect-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-direct-connect-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-direct-connect/well-known/amazon-direct-connect-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-direct-connect-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-direct-connect/hosts/amazon-direct-connect-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-direct-connect-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-direct-connect/vendors/amazon-direct-connect-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-direct-connect-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-direct-connect/packages/amazon-direct-connect-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-direct-connect-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-direct-connect/packages/amazon-direct-connect-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-direct-connect-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: operate
   href: https://artifacts.apis.io/amazon-direct-connect/rate-limits/amazon-direct-connect-rate-limits.yml
   title: ''
@@ -534,10 +728,6 @@ common:
   url: https://github.com/aws
 - group: start
   title: ''
-  type: Console
-  url: https://console.aws.amazon.com/directconnect/
-- group: start
-  title: ''
   type: Signup
   url: https://portal.aws.amazon.com/billing/signup
 - group: start
@@ -566,6 +756,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-direct-connect-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-direct-connect/terms/amazon-direct-connect-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-direct-connect-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-direct-connect/privacy/amazon-direct-connect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-direct-connect-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-direct-connect/compliance/amazon-direct-connect-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-direct-connect-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-direct-connect/eligibility/amazon-direct-connect-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-direct-connect-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-direct-connect/ai-preferences/amazon-direct-connect-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-direct-connect-ai-preferences.yml
 created: '2024-01-15'
 description: AWS Direct Connect links your internal network to an AWS Direct Connect location over a standard Ethernet fiber-optic cable. With this connection, you can create virtual interfaces directly to public AWS services or to Amazon VPC, bypassing internet service providers in your network path. An AWS Direct Connect location provides access to AWS in the region with which it is associated, providing reduced network costs, increased bandwidth throughput, and a more consistent network experience.
 examples:
@@ -653,18 +868,36 @@ finops:
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: AllocateConnectionOnInterconnectRequest
+  property_count: 5
+  slug: amazon-direct-connect-allocate-connection-on-interconnect-request
+- name: AllocateHostedConnectionRequest
+  property_count: 6
+  slug: amazon-direct-connect-allocate-hosted-connection-request
 - name: AssociatedGateway
   property_count: 4
   slug: amazon-direct-connect-associated-gateway
 - name: BGPPeer
   property_count: 10
   slug: amazon-direct-connect-bgp-peer
+- name: ConfirmPrivateVirtualInterfaceResponse
+  property_count: 1
+  slug: amazon-direct-connect-confirm-private-virtual-interface-response
+- name: ConfirmPublicVirtualInterfaceResponse
+  property_count: 1
+  slug: amazon-direct-connect-confirm-public-virtual-interface-response
 - name: Connection
   property_count: 22
   slug: amazon-direct-connect-connection
+- name: CreateResiliencyGroupRequest
+  property_count: 4
+  slug: amazon-direct-connect-create-resiliency-group-request
 - name: CustomerAgreement
   property_count: 2
   slug: amazon-direct-connect-customer-agreement
+- name: DeleteResiliencyGroupRequest
+  property_count: 1
+  slug: amazon-direct-connect-delete-resiliency-group-request
 - name: DirectConnectGatewayAssociation
   property_count: 10
   slug: amazon-direct-connect-direct-connect-gateway-association
@@ -674,12 +907,21 @@ json_schemas:
 - name: DirectConnectGateway
   property_count: 6
   slug: amazon-direct-connect-direct-connect-gateway
+- name: GetResiliencyGroupRequest
+  property_count: 1
+  slug: amazon-direct-connect-get-resiliency-group-request
 - name: Interconnect
   property_count: 15
   slug: amazon-direct-connect-interconnect
 - name: Lag
   property_count: 21
   slug: amazon-direct-connect-lag
+- name: ListResiliencyGroupsRequest
+  property_count: 2
+  slug: amazon-direct-connect-list-resiliency-groups-request
+- name: ListResiliencyGroupsResult
+  property_count: 2
+  slug: amazon-direct-connect-list-resiliency-groups-result
 - name: Location
   property_count: 6
   slug: amazon-direct-connect-location
@@ -701,6 +943,9 @@ json_schemas:
 - name: Tag
   property_count: 2
   slug: amazon-direct-connect-tag
+- name: UpdateResiliencyGroupRequest
+  property_count: 3
+  slug: amazon-direct-connect-update-resiliency-group-request
 - name: VirtualGateway
   property_count: 2
   slug: amazon-direct-connect-virtual-gateway
@@ -778,20 +1023,20 @@ modified: '2026-05-19'
 name: Amazon Direct Connect
 nav: Providers
 network: true
-overview: 'Amazon Direct Connect publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: AWS Direct Connect API, Direct Connect Operations API, and Direct Connect Resiliency Group API. Tagged areas include Amazon Web Services, Dedicated Connection, Direct Connect, Hybrid Cloud, and Networking.
+overview: 'Amazon Direct Connect is listed with 3 APIs on the [APIs.io](https://apis.io/) network: AWS Direct Connect API, Direct Connect Operations API, and Direct Connect Resiliency Group API. Tagged areas include Amazon Web Services, Dedicated Connection, Direct Connect, Hybrid Cloud, and Networking.
 
 
-  The Amazon Direct Connect catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Direct Connect catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Direct Connect''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 20 more developer resources.'
+  Amazon Direct Connect''s developer surface includes sandbox, CLI, getting-started guide, pricing, authentication, developer portal, documentation, and 49 more developer resources.'
 plans:
 - name: Amazon Direct Connect Plans Pricing
   plan_count: 19
   slug: amazon-direct-connect-plans-pricing
-random_paper: 5
+random_paper: 11
 rate_limits:
-- limit_count: 5
+- limit_count: 7
   name: Amazon Direct Connect Rate Limits
   slug: amazon-direct-connect-rate-limits
 rules:
@@ -807,6 +1052,18 @@ rules:
     warn: 3
   slug: amazon-direct-connect-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Amazon Direct Connect API Rules
+  rule_count: 63
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-direct-connect-rules
+- authorship: generated
   effective_rule_count: 63
   extends:
   - spectral:oas
@@ -819,44 +1076,63 @@ rules:
     warn: 7
   slug: amazon-direct-connect-spectral-rules
 score:
-  band: strong
-  composite: 63.7
+  band: exemplar
+  composite: 77.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 75.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.78
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 84.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 31.0
+    artifact_dirs: 46
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 72.0
-    developer_ergonomics: 54.3
-    discoverability: 73.2
-    operational_transparency: 36.8
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 83.5
+    developer_ergonomics: 68.6
+    discoverability: 91.1
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.0
+  previous_composite: 77.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 66.7
-      total: 3
+      marker_coverage: 75.0
+      total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

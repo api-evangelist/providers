@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -99,10 +103,21 @@ overview: 'BrightSource Energy is profiled on the [APIs.io](https://apis.io/) ne
 
 
   BrightSource Energy''s developer surface includes engineering blog, support, and 9 more developer resources.'
-random_paper: 0
+random_paper: 16
 score:
   band: minimal
-  composite: 5.7
+  composite: 5.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.98
+      facet: regulatory
+      mean: 13.2
+      score: 0.0
+      weight: 0.15
+    base: 6.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.98
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -126,15 +141,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 5.7
+  previous_composite: 5.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 4.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -143,7 +159,7 @@ score:
 screenshot: https://apis.io/screenshots/brightsource-energy/brightsource-energy-2026-08-07T162816.png
 security:
 - kind: domain-security
-  name: Brightsource Energy Domain Security
+  name: BrightSource Energy Domain Security
   slug: brightsource-energy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: brightsource-energy

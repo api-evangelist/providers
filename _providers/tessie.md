@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 11
@@ -51,24 +55,118 @@ apis:
   baseurl_source: declared
   description: Driver management endpoints
   name: Tessie Driver Management API
+  phrasing_intents:
+  - id: get-drivers
+    intent: List additional drivers on a vehicle
+    question: Which additional drivers are registered on a Tesla?
+  - id: delete-driver
+    intent: Remove a driver from a vehicle
+    question: How do I remove a driver from a car?
+  - id: enable-guest
+    intent: Enable guest mode on a vehicle
+    question: How do I turn on guest mode for a car?
+  - id: disable-guest
+    intent: Disable guest mode on a vehicle
+    question: How do I turn off guest mode on a car?
+  - id: get-roles
+    intent: Get owner, drivers and payer roles
+    question: Who owns a vehicle and who are its drivers?
+  - id: set-roles
+    intent: Assign a payer role on a vehicle
+    question: How do I make a driver the charging payer?
+  - id: get-invitations
+    intent: List driver invitations
+    question: Which driver invitations are still open?
+  - id: create-invitation
+    intent: Send a driver invitation
+    question: How do I invite a new driver to a car?
+  phrasing_ops: 9
   slug: tessie-driver-management-api
 - baseURL: https://api.tessie.com
   baseurl_source: declared
   description: Vehicle telemetry configuration endpoints
   name: Tessie Telemetry Configuration API
+  phrasing_intents:
+  - id: get-fleet-telemetry-config
+    intent: Get a vehicle's fleet telemetry config
+    question: What telemetry signals are currently enabled for a vehicle?
+  - id: set-fleet-telemetry-config
+    intent: Set a vehicle's fleet telemetry config
+    question: How do I change which signals a vehicle sends to Tessie?
+  - id: delete-fleet-telemetry-config
+    intent: Delete a vehicle's fleet telemetry config
+    question: What happens to Tessie functionality if I delete a vehicle's telemetry config?
+  phrasing_ops: 3
   slug: tessie-telemetry-configuration-api
 - baseURL: https://api.tessie.com
   baseurl_source: declared
   description: Vehicle command endpoints
   name: Tessie Vehicle Commands API
+  phrasing_intents:
+  - id: wake
+    intent: Wake a sleeping vehicle
+    question: How do I wake up a Tesla that is asleep?
+  - id: lock
+    intent: Lock the vehicle doors
+    question: How do I lock the doors of my Tesla remotely?
+  - id: unlock
+    intent: Unlock the vehicle doors
+    question: How do I unlock my Tesla doors from the app?
+  - id: activate-front-trunk
+    intent: Open the front trunk
+    question: How do I open the front trunk of my Model S?
+  - id: activate-rear-trunk
+    intent: Open or close the rear trunk
+    question: How do I open the rear trunk of my Tesla?
+  - id: open-tonneau
+    intent: Open the tonneau cover
+    question: How do I open the tonneau cover on a Cybertruck?
+  - id: close-tonneau
+    intent: Close the tonneau cover
+    question: How do I close the tonneau cover on a Cybertruck?
+  - id: vent-windows
+    intent: Vent all windows
+    question: How do I vent the windows of my Tesla?
+  phrasing_ops: 56
   slug: tessie-vehicle-commands-api
 - baseURL: https://api.tessie.com
   baseurl_source: declared
   description: Vehicle data endpoints
   name: Tessie Vehicle Data API
+  phrasing_intents:
+  - id: get-state
+    intent: Get a vehicle's latest state
+    question: What is the current state of my Tesla, like charge level and location?
+  - id: get-vehicles
+    intent: List all vehicles
+    question: Which vehicles are linked to my account?
+  - id: get-historical-states
+    intent: Get a vehicle's historical states
+    question: How has a vehicle's state changed over a time period?
+  - id: get-battery
+    intent: Get a vehicle's battery state
+    question: What is the current battery charge and range of my vehicle?
+  - id: get-battery-health
+    intent: Get battery health across vehicles
+    question: How healthy are the batteries of all my vehicles?
+  - id: get-battery-health-measurements
+    intent: Get battery health measurements for a car
+    question: What is a Model 3's battery health over time?
+  - id: get-location
+    intent: Get a vehicle's location
+    question: Where is my vehicle parked right now?
+  - id: get-firmware-alerts
+    intent: Get a vehicle's firmware alerts
+    question: What firmware alerts has my vehicle generated?
+  phrasing_ops: 24
   slug: tessie-vehicle-data-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/tessie/capabilities/tessie-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tessie-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/tessie/agentic-access/tessie-agentic-access.yml
   title: ''
@@ -192,6 +290,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.tessie.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/tessie/terms/tessie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tessie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tessie/privacy/tessie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tessie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tessie/eligibility/tessie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tessie-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tessie/data-license/tessie-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tessie-data-license.yml
 created: '2026-10-28'
 description: Tessie provides a Tesla management platform offering apps, analytics, automations and APIs for the world's most sophisticated vehicles. Trusted by over 500,000 Tesla drivers and fleet managers, it enables comprehensive vehicle data access, remote control, and fleet optimization through robust RESTful APIs and webhooks.
 json_schemas:
@@ -227,14 +345,14 @@ modified: '2026-10-28'
 name: Tessie
 nav: Providers
 network: true
-overview: 'Tessie publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Driver Management API, Telemetry Configuration API, Vehicle Commands API, and 1 more. Tagged areas include Company, Tesla, Fleet Management, and Automotive.
+overview: 'Tessie publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Driver Management API, Telemetry Configuration API, Vehicle Commands API, and 1 more. Tagged areas include Company, Tesla, Fleet Management, and Automotive.
 
 
   The Tessie catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Tessie''s developer surface includes getting-started guide, API reference, authentication, documentation, pricing, and 22 more developer resources.'
-random_paper: 5
+  Tessie''s developer surface includes getting-started guide, API reference, authentication, documentation, pricing, and 27 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -249,30 +367,47 @@ rules:
     warn: 7
   slug: tessie-rules
 score:
-  band: thin
-  composite: 36.2
+  band: developing
+  composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.84
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 61.1
-    developer_ergonomics: 33.3
+    contract_quality: 67.3
+    developer_ergonomics: 54.8
     discoverability: 63.3
-    operational_transparency: 15.8
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.9
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -287,10 +422,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

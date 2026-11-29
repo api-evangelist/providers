@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -105,6 +109,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/farmers-insurance-exchange-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/farmers-insurance-exchange/terms/farmers-insurance-exchange-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/farmers-insurance-exchange-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/farmers-insurance-exchange/eligibility/farmers-insurance-exchange-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/farmers-insurance-exchange-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/farmers-insurance-exchange/ai-preferences/farmers-insurance-exchange-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/farmers-insurance-exchange-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/farmers-insurance-exchange/data-license/farmers-insurance-exchange-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/farmers-insurance-exchange-data-license.yml
 coverage:
   checked: '2026-09-07'
   detail: Farmers runs a developer portal at developer.farmers.com whose page title is "Farmers Insurance APIs", but the whole portal is an Angular shell that loads an Okta sign-in widget and returns that same 785-byte login page for every path — /openapi.json, /swagger.json, /api-docs, /llms.txt and a control path that cannot exist all answer 200 with it — while the ePartner portal 303-redirects to SAML SSO at farmersinsurance.okta.com and www.farmers.com/robots.txt disallows /api/, so no contract, reference or discovery document is reachable without partner credentials.
@@ -134,7 +158,7 @@ network: true
 overview: 'Farmers Insurance Exchange is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 500, Insurance, Property and Casualty, Auto Insurance, and Home Insurance.
 
 
-  Farmers Insurance Exchange''s developer surface includes support, FAQ, and 12 more developer resources.'
+  Farmers Insurance Exchange''s developer surface includes support, FAQ, and 16 more developer resources.'
 plans:
 - name: Farmers Insurance Exchange Plans Pricing
   plan_count: 0
@@ -155,16 +179,27 @@ press:
 - date: ''
   title: Farmers Insurance Exchange Outlook Revised To Pos
   url: https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3396101
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Farmers Insurance Exchange Rate Limits
   slug: farmers-insurance-exchange-rate-limits
 score:
   band: emerging
-  composite: 11.5
+  composite: 12.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 14.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.89
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -172,11 +207,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -185,15 +220,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.5
+  previous_composite: 12.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

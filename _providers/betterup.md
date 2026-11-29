@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -91,6 +95,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/betterup-llms.txt
+- group: other
+  href: https://artifacts.apis.io/betterup/compliance/betterup-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/betterup-compliance.yml
 created: '2026-07-17'
 description: 'BetterUp is an enterprise Human Transformation Platform that combines human and AI-powered coaching, grounded in behavioral science and enterprise data, to help organizations develop leaders, managers, and their broader workforce. Founded by Alexi Robichaux, BetterUp serves 750+ enterprise customers including Google, Salesforce, Moderna, and Workday, with a network of 4,000+ coaches across 70+ countries. The platform delivers leadership development, manager effectiveness, AI coaching, and workforce resilience programs. BetterUp is HR-tech / organizational-development software and exposes no public developer API; platform integration is delivered through packaged enterprise connectors (Workday, Salesforce, Slack, Microsoft Viva, SAP SuccessFactors, Degreed) plus HRIS and SSO provisioning. Sector: hr-tech.'
 image: https://logo.clearbit.com/betterup.com
@@ -102,13 +111,24 @@ network: true
 overview: 'BetterUp is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Human Resources, Coaching, Leadership Development, and Professional Development.
 
 
-  BetterUp''s developer surface includes engineering blog, support, signup flow, and 9 more developer resources.'
-random_paper: 11
+  BetterUp''s developer surface includes engineering blog, support, signup flow, and 10 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 16.7
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 18.8
+      score: 11.8
+      weight: 0.15
+    base: 15.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.85
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -116,21 +136,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 16.7
+  previous_composite: 14.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -139,11 +160,11 @@ score:
 screenshot: https://apis.io/screenshots/betterup/betterup-2026-07-25T202815.png
 security:
 - kind: domain-security
-  name: Betterup Domain Security
+  name: BetterUp Domain Security
   slug: betterup-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Betterup Trust Center
+  name: BetterUp Trust Center
   slug: betterup-trust-center
   summary_line: SOC 2 Type 2, SOC 3, ISO/IEC 27001:2022, ISO/IEC 42001:2023, FedRAMP, GovRAMP, GDPR, CCPA, PIPEDA, EU-US Data Privacy Framework
 slug: betterup

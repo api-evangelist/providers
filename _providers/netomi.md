@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 39
-  human_in_the_loop: 39
+  human_in_the_loop: 0
   name: Netomi Agentic Access
   operation_count: 67
   slug: netomi-agentic-access
-  summary_line: 67 operations · 39 acting · 39 human-in-the-loop
+  summary_line: 67 operations · 39 acting
 api_count: 1
 apis:
 - description: Public machine-readable status feed for the Netomi platform, served by Atlassian Statuspage at status.netomi.com. Exposes the standard Statuspage v2 JSON surface (summary, status, components, incident
@@ -98,6 +102,7 @@ apis:
   slug: netomi-generic-webhook-controller-v-2-api
 - baseURL: https://api.netomi.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The gladly-webhook-controller API from Netomi — 1 operation(s) for gladly-webhook-controller.
   name: Netomi Gladly Webhook Controller API
   slug: netomi-gladly-webhook-controller-api
@@ -392,6 +397,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/netomi/terms/netomi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/netomi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/netomi/privacy/netomi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/netomi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/netomi/eligibility/netomi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/netomi-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/netomi/data-license/netomi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/netomi-data-license.yml
 created: '2026-08-01'
 description: Netomi (founded 2016 as msg.ai) is an enterprise agentic AI platform for customer experience. Its "Agentic OS for CX" orchestrates a network of AI agents across chat, email, telephony, social, search, MCP and API channels, layering a governance tier (topic and policy guardrails, prompt security, response validation) over a task-planning orchestration agent and specialised knowledge-retrieval, action, personalisation and sentiment agents, with RAG/Graph-RAG retrieval, reinforcement-learning feedback and AI observability. Netomi ships first-party mobile Chat SDKs for iOS (Swift Package Manager, plus the deprecated NetomiChatSDK CocoaPod), Android (com.netomi.chat:chat-widget-android on Maven Central) and React Native (@netomi.com/netomi-chat-react-native on npm), all backed by the api.netomi.com service with optional JWT-authenticated sessions, guest sessions, custom API headers and a bidirectional SDK event bus. The platform runs in US, EU and Singapore production regions and
   publishes SOC 2 Type II, ISO 27001, PCI DSS, HIPAA, GDPR, CCPA and PDPA compliance posture. The Agentic Studio console and the developer documentation portal are gated behind an enterprise account, but a live, unlinked OpenAPI 3.1.0 contract for the AgentDesk REST API — 56 paths, 67 operations, 103 schemas, covering the conversation engine, NLU prediction, query analysis, conversation history, per-bot rate-limit configuration, visitor authorization and sixteen inbound channel webhooks (Zendesk, Zoho, Salesforce, Freshdesk, Gladly, Helpshift, Sprinklr, Sunshine Conversations, Facebook, Twitter, Google Assistant, Firebase) — is served publicly at https://api.netomi.com/v3/api-docs with Swagger UI at https://api.netomi.com/swagger-ui.html.
@@ -401,14 +426,14 @@ modified: '2026-09-16'
 name: Netomi
 nav: Providers
 network: true
-overview: 'Netomi publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Desk Rest API Controller API, Agent Desk Webhook Controller API, Asset Tracker Controller API, and 31 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Customer Experience, and Customer Service.
+overview: 'Netomi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Agent Desk Rest API Controller API, Agent Desk Webhook Controller API, Asset Tracker Controller API, and 31 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Customer Experience, and Customer Service.
 
 
   The Netomi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Netomi''s developer surface includes documentation, getting-started guide, support, signup flow, authentication, changelog, sandbox, and 29 more developer resources.'
-random_paper: 4
+  Netomi''s developer surface includes documentation, getting-started guide, support, signup flow, authentication, changelog, sandbox, and 33 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -424,23 +449,40 @@ rules:
   slug: netomi-rules
 score:
   band: developing
-  composite: 52.9
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 50.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.43
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 52.5
+    contract_quality: 54.5
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 51.8
+    operational_transparency: 47.6
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -456,9 +498,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

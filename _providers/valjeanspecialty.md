@@ -11,8 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,28 +20,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.9
-  scored_at: '2026-11-06'
+  score: 71.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Valjeanspecialty Agentic Access
+  name: Valjean Specialty Agentic Access
   operation_count: 32
   slug: valjeanspecialty-agentic-access
   summary_line: 32 operations · 15 acting
@@ -118,7 +121,7 @@ apis:
   description: Signed pushes of the same events.
   name: Valjean Specialty Webhooks API
   slug: valjeanspecialty-webhooks-api
-artifact_total: 33
+artifact_total: 49
 asyncapis:
 - description: Events about your agency's files, POSTed to each webhook you register (POST /webhooks in the agent API). Reply 2xx within 8 seconds. Failures retry after 1, 5, 30, 120, 360, 720 and 1440 minutes; a we
   name: Valjean Specialty webhooks
@@ -127,6 +130,11 @@ asyncapis:
   name: Valjeanspecialty Webhooks
   slug: valjeanspecialty-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/valjeanspecialty/capabilities/valjeanspecialty-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/valjeanspecialty-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/valjeanspecialty/agentic-access/valjeanspecialty-agentic-access.yml
   title: ''
@@ -256,6 +264,16 @@ common:
   title: ''
   type: Documentation
   url: https://docs.valjeanspecialty.com
+- group: commercial
+  href: https://artifacts.apis.io/valjeanspecialty/terms/valjeanspecialty-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/valjeanspecialty-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/valjeanspecialty/privacy/valjeanspecialty-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/valjeanspecialty-privacy-policy.yml
 created: '2026-11-03'
 description: Valjean Specialty is a wholesale insurance broker serving licensed retail agents with excess and surplus (E&S) property and casualty coverage. They specialize in hard‑to‑place risks, offering a range of lines such as general liability, commercial property, excess‑umbrella, and commercial auto. Their platform provides agents with tools to quote, bind, and manage policies, backed by a dedicated team focused on tailored risk solutions for the insurance market.
 json_schemas:
@@ -265,18 +283,66 @@ json_schemas:
 - name: AppetiteAnswer
   property_count: 12
   slug: valjeanspecialty-appetite-answer
+- name: DocumentCreated
+  property_count: 5
+  slug: valjeanspecialty-document-created
+- name: DocumentLink
+  property_count: 4
+  slug: valjeanspecialty-document-link
+- name: DocumentList
+  property_count: 1
+  slug: valjeanspecialty-document-list
 - name: DryRun
   property_count: 4
   slug: valjeanspecialty-dry-run
+- name: EventList
+  property_count: 3
+  slug: valjeanspecialty-event-list
 - name: Guide
   property_count: 11
   slug: valjeanspecialty-guide
+- name: InstantQuotesResult
+  property_count: 0
+  slug: valjeanspecialty-instant-quotes-result
+- name: InvoiceList
+  property_count: 1
+  slug: valjeanspecialty-invoice-list
+- name: Me
+  property_count: 5
+  slug: valjeanspecialty-me
+- name: PolicyDetail
+  property_count: 17
+  slug: valjeanspecialty-policy-detail
+- name: PolicyList
+  property_count: 2
+  slug: valjeanspecialty-policy-list
+- name: QuoteList
+  property_count: 3
+  slug: valjeanspecialty-quote-list
+- name: Requirements
+  property_count: 4
+  slug: valjeanspecialty-requirements
 - name: Submission
   property_count: 14
   slug: valjeanspecialty-submission
 - name: UnderwriterFlags
   property_count: 3
   slug: valjeanspecialty-underwriter-flags
+- name: UploadUrl
+  property_count: 7
+  slug: valjeanspecialty-upload-url
+- name: WebhookCreated
+  property_count: 5
+  slug: valjeanspecialty-webhook-created
+- name: WebhookDeleted
+  property_count: 1
+  slug: valjeanspecialty-webhook-deleted
+- name: WebhookList
+  property_count: 3
+  slug: valjeanspecialty-webhook-list
+- name: WebhookTest
+  property_count: 3
+  slug: valjeanspecialty-webhook-test
 jsonld:
 - class_count: 42
   name: Valjeanspecialty Context
@@ -291,14 +357,14 @@ modified: '2026-11-03'
 name: Valjean Specialty
 nav: Providers
 network: true
-overview: 'Valjean Specialty publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Answers API, Appetite API, and 11 more. Tagged areas include Insurance, Wholesale, Brokerage, E&S, and Insurance Tech.
+overview: 'Valjean Specialty publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Account API, Answers API, Appetite API, and 11 more. Tagged areas include Insurance, Wholesale, Brokerage, E&S, and Insurance Tech.
 
 
   The Valjean Specialty catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Valjean Specialty''s developer surface includes CLI, authentication, getting-started guide, API reference, documentation, and 22 more developer resources.'
-random_paper: 7
+  Valjean Specialty''s developer surface includes CLI, authentication, getting-started guide, API reference, documentation, and 25 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 122
@@ -313,27 +379,52 @@ rules:
     warn: 6
   slug: valjeanspecialty-rules
 scopes:
-- name: Valjeanspecialty Scopes
+- name: Valjean Specialty Scopes
   scope_count: 2
   slug: valjeanspecialty-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 40.2
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.61
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 75.0
-    developer_ergonomics: 35.1
-    discoverability: 61.7
-    operational_transparency: 7.9
+    contract_quality: 77.4
+    developer_ergonomics: 49.4
+    discoverability: 81.7
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -349,20 +440,20 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Valjeanspecialty Authentication
+  name: Valjean Specialty Authentication
   slug: valjeanspecialty-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Valjeanspecialty Domain Security
+  name: Valjean Specialty Domain Security
   slug: valjeanspecialty-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

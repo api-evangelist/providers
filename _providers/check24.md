@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.check24.de/popup/datenschutz-check24-gmbh/
+- group: other
+  href: https://artifacts.apis.io/check24/privacy/check24-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/check24-privacy-policy.yml
 created: '2026-07-17'
 description: CHECK24 is Germany's largest online comparison portal (Vergleichsportal), founded in 1999 and headquartered in Munich. It lets more than 20 million customers compare prices and switch providers across over 50 categories, including car, life and health insurance, loans and bank accounts, electricity and gas, DSL and mobile tariffs, travel, rental cars, and online shopping. CHECK24 runs its own comparison calculators and a licensed bank (CHECK24 Bank), and integrates partner providers such as Allianz Direct through API-based connections. Backed by Accel, it is profiled in the API Evangelist network as a consumer company. CHECK24 maintains a verified GitHub organization and a GenDev developer scholarship program but publishes no public developer API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/check24.png
@@ -72,13 +81,24 @@ network: true
 overview: 'Check24 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Comparison, Insurance, and Fintech.
 
 
-  Check24''s developer surface includes support and 4 more developer resources.'
-random_paper: 12
+  Check24''s developer surface includes support and 5 more developer resources.'
+random_paper: 14
 score:
   band: minimal
   composite: 7.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.97
+      facet: regulatory
+      mean: 16.6
+      score: 3.5
+      weight: 0.15
+    base: 8.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.0
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,12 +106,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -101,14 +121,15 @@ score:
     - dach
     - europe
   previous_composite: 7.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 8.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

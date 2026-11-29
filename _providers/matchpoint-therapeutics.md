@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.7
-  scored_at: '2026-11-06'
+  score: 6.5
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Matchpoint Therapeutics website at matchpointtx.com: the route index of the site''s content management system, catalogued as one site surface rather than '
@@ -145,6 +149,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/matchpoint-therapeutics/terms/matchpoint-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/matchpoint-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/matchpoint-therapeutics/privacy/matchpoint-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/matchpoint-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/matchpoint-therapeutics/eligibility/matchpoint-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/matchpoint-therapeutics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/matchpoint-therapeutics/ai-preferences/matchpoint-therapeutics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/matchpoint-therapeutics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/matchpoint-therapeutics/data-license/matchpoint-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/matchpoint-therapeutics-data-license.yml
 created: '2026-08-25'
 description: Matchpoint Therapeutics is a privately held biotechnology company headquartered in Watertown, Massachusetts — Cambridge at launch — that discovers precision small-molecule covalent medicines intended to transform the treatment of immune diseases and other serious illness. It was founded by covalent-chemistry, proteomics and computational-science researchers from Stanford University and Harvard Medical School, closed a $30 million seed round co-led by Atlas Venture and Access Biotechnology in November 2021, and launched publicly in October 2022 with $100 million in total financing after a $70 million Series A led by Sanofi Ventures with Vertex Ventures HC, Digitalis Ventures and Alexandria Venture Investments. Its proprietary Advanced Covalent Exploration (ACE) platform combines industry-leading chemoproteomics that detects allosteric, transient and cryptic binding pockets in native cells, machine-learning algorithms that prioritise targets and guide medicinal chemistry, and
   a continuously evolving proprietary library of covalent compounds spanning fragments through drug-like leads. In July 2025 Matchpoint entered an exclusive option and licence agreement with Novartis to develop oral covalent inhibitors against a transcription factor linked to multiple inflammatory diseases, worth up to $60 million upfront and in research funding and up to $1 billion in total potential payments. Matchpoint runs no developer program and publishes no product API, developer portal, API reference or SDK. The only machine-readable surface reachable without credentials is the WordPress REST content API behind matchpointtx.com, catalogued here.
@@ -154,35 +183,46 @@ modified: '2026-08-25'
 name: Matchpoint Therapeutics
 nav: Providers
 network: true
-overview: 'Matchpoint Therapeutics publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Drug Discovery, and Immunology.
+overview: 'Matchpoint Therapeutics publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Company, Biotechnology, Pharmaceuticals, Drug Discovery, and Immunology.
 
 
-  Matchpoint Therapeutics'' developer surface includes authentication and 20 more developer resources.'
+  Matchpoint Therapeutics'' developer surface includes authentication and 25 more developer resources.'
 plans:
 - name: Matchpoint Therapeutics Plans Pricing
   plan_count: 0
   slug: matchpoint-therapeutics-plans-pricing
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Matchpoint Therapeutics Rate Limits
   slug: matchpoint-therapeutics-rate-limits
 score:
   band: emerging
-  composite: 13.8
+  composite: 16.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.16
+      facet: regulatory
+      mean: 12.1
+      score: 11.0
+      weight: 0.15
+    base: 16.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.66
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 23.4
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 18.5
+    developer_ergonomics: 23.2
     discoverability: 69.6
     operational_transparency: 0.0
   jurisdiction:
@@ -192,7 +232,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 14.7
+  previous_composite: 16.7
   provenance:
     conformance: derived
     mcp: derived
@@ -202,9 +242,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -239,6 +279,6 @@ tags:
 - chemoproteomics
 - Machine Learning
 - Life Sciences
-- content-api
+- Content API
 website: https://matchpointtx.com/
 ---

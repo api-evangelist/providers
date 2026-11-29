@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -283,6 +287,41 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/xbow/terms/xbow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xbow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xbow/privacy/xbow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xbow-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/xbow/deprecation/xbow-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/xbow-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xbow/compliance/xbow-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/xbow-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/xbow/eligibility/xbow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xbow-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/xbow/ai-preferences/xbow-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/xbow-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/xbow/data-license/xbow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xbow-data-license.yml
 created: '2026-07-17'
 description: 'XBOW is an autonomous offensive security platform that uses AI to perform penetration testing with real exploit validation — it identifies vulnerabilities, chains them into attack paths, and proves exploitability before findings reach security teams. The XBOW API (public preview) exposes the full platform workflow: register assets, launch and manage assessments, fetch validated findings and reports, upload source-code resources for gray-box testing, and subscribe webhooks with Ed25519-signed deliveries. XBOW has ranked #1 on the HackerOne and Microsoft MSRC leaderboards and is used by 150+ security teams.'
 finops:
@@ -299,18 +338,18 @@ modified: '2026-07-21'
 name: Xbow
 nav: Providers
 network: true
-overview: 'Xbow publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assessments API, Assets API, Findings API, and 6 more. Tagged areas include Security, Penetration Testing, Offensive Security, Artificial Intelligence, and Vulnerability Management.
+overview: 'Xbow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Assessments API, Assets API, Findings API, and 6 more. Tagged areas include Security, Penetration Testing, Offensive Security, Artificial Intelligence, and Vulnerability Management.
 
 
   The Xbow catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Xbow''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 28 more developer resources.'
+  Xbow''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 35 more developer resources.'
 plans:
 - name: Xbow Plans Pricing
   plan_count: 0
   slug: xbow-plans-pricing
-random_paper: 16
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -326,9 +365,26 @@ rules:
   slug: xbow-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 59.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.4
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 41
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -336,13 +392,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 58.3
+    contract_quality: 63.5
     developer_ergonomics: 60.1
     discoverability: 73.2
-    operational_transparency: 60.5
-  previous_composite: 59.5
+    operational_transparency: 66.7
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -359,8 +415,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

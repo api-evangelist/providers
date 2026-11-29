@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 3
   human_in_the_loop: 0
-  name: Weverlabs Com Agentic Access
+  name: weverlabs-com Agentic Access
   operation_count: 6
   slug: weverlabs-com-agentic-access
-  summary_line: 6 operations · 4 acting
+  summary_line: 6 operations · 3 acting
 api_count: 1
 apis:
 - baseURL: https://weverlabs.com
@@ -142,6 +146,26 @@ common:
   title: ''
   type: Support
   url: https://weverlabs.com/support/
+- group: commercial
+  href: https://artifacts.apis.io/weverlabs-com/terms/weverlabs-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/weverlabs-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/weverlabs-com/privacy/weverlabs-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/weverlabs-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/weverlabs-com/eligibility/weverlabs-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/weverlabs-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/weverlabs-com/data-license/weverlabs-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/weverlabs-com-data-license.yml
 created: '2026-10-30'
 description: Wever Labs is a founder‑led product company building the infrastructure for agentic work. It offers Wever Pay, an autonomous commerce exchange, and a suite of tools including Market Thesis AI, Tokenization Atlas, Agent Store, and Integration Kit, enabling humans and AI agents to discover, transact, and verify services across a unified platform.
 image: https://weverlabs.com/og.png
@@ -160,8 +184,8 @@ overview: 'weverlabs-com publishes 1 API contract indexed on the [APIs.io](https
   The weverlabs-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  weverlabs-com''s developer surface includes documentation, API reference, getting-started guide, support, and 15 more developer resources.'
-random_paper: 15
+  weverlabs-com''s developer surface includes documentation, API reference, getting-started guide, support, and 19 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -176,35 +200,52 @@ rules:
     warn: 1
   slug: weverlabs-com-rules
 scopes:
-- name: Weverlabs Com Scopes
+- name: weverlabs-com Scopes
   scope_count: 0
   slug: weverlabs-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 26.2
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.45
+      facet: regulatory
+      mean: 19.5
+      score: 29.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.7
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 34.4
-    developer_ergonomics: 16.7
-    discoverability: 75.0
-    operational_transparency: 13.2
+    contract_quality: 41.1
+    developer_ergonomics: 33.3
+    discoverability: 85.0
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.9
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -219,25 +260,25 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 23.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/weverlabs-com/weverlabs-com-2026-11-03T150129.png
 security:
 - kind: authentication
-  name: Weverlabs Com Authentication
+  name: weverlabs-com Authentication
   slug: weverlabs-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Weverlabs Com Domain Security
+  name: weverlabs-com Domain Security
   slug: weverlabs-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Weverlabs Com Vulnerability Disclosure
+  name: weverlabs-com Vulnerability Disclosure
   slug: weverlabs-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: weverlabs-com

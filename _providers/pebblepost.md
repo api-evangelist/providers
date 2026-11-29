@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The PebblePost JavaScript tag is the provider's public client-side integration surface. Brands drop a script on their site that populates a window._pp array with a Brand ID (brid) and Brand Customer I
@@ -159,6 +163,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/pebblepost-metrics-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/pebblepost/terms/pebblepost-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pebblepost-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pebblepost/privacy/pebblepost-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pebblepost-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pebblepost/compliance/pebblepost-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pebblepost-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pebblepost/eligibility/pebblepost-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pebblepost-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/pebblepost/data-license/pebblepost-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pebblepost-data-license.yml
 coverage:
   checked: '2026-08-12'
   detail: PebblePost runs live API hosts but publishes no developer program at all — api.pbbl.co is an AWS API Gateway that answers every path, including /openapi.json, with HTTP 403 "Missing Authentication Token", and the only public docs site (docs.pebblepost.com, a Help Scout help center) covers dashboard reporting and creative specs, still telling integrators in 2026 to email a Shopify API key and password to "your PebblePost Account Manager" — three years after PebblePost announced a Shopify public app that was supposed to end exactly that practice.
@@ -192,21 +221,32 @@ network: true
 overview: 'PebblePost is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, Advertising, Direct Mail, and Connected TV.
 
 
-  PebblePost''s developer surface includes documentation, getting-started guide, support, engineering blog, authentication, and 19 more developer resources.'
+  PebblePost''s developer surface includes documentation, getting-started guide, support, engineering blog, authentication, and 24 more developer resources.'
 plans:
-- name: Pebblepost Plans Pricing
+- name: PebblePost Plans Pricing
   plan_count: 0
   slug: pebblepost-plans-pricing
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Pebblepost Rate Limits
+  name: PebblePost Rate Limits
   slug: pebblepost-rate-limits
 score:
   band: thin
-  composite: 30.6
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 30.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.72
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 42.0
     catalog_earned_first_party: 5.0
     catalog_gap: 73.0
@@ -214,12 +254,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 52.1
     contract_governance: 33.3
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -227,7 +267,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 30.6
+  previous_composite: 31.7
   provenance:
     conformance: first-party
   regulatory:
@@ -239,9 +279,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -250,15 +290,15 @@ score:
 screenshot: https://apis.io/screenshots/pebblepost/pebblepost-2026-09-02T150929.png
 security:
 - kind: authentication
-  name: Pebblepost Authentication
+  name: PebblePost Authentication
   slug: pebblepost-authentication
   summary_line: account-issued-identifier/out-of-band-credential-exchange/interactive-login · 5 schemes
 - kind: domain-security
-  name: Pebblepost Domain Security
+  name: PebblePost Domain Security
   slug: pebblepost-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Pebblepost Trust Center
+  name: PebblePost Trust Center
   slug: pebblepost-trust-center
   summary_line: SOC 2
 slug: pebblepost

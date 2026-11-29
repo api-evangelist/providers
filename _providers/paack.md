@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -54,18 +58,18 @@ apis:
 - description: 'REST API for creating and managing parcel delivery orders, generating shipping labels, checking delivery coverage, retrieving proof of delivery, and consuming real-time tracking events. Authenticated '
   name: Paack API
   slug: paack-api
-- baseURL: https://api.paack.app
-  baseurl_source: declared
+- baseURL: https://paack.io/api/v3
+  baseurl_source: contract
   description: The Check coverage API from Paack — 1 operation(s) for check coverage.
   name: Paack Check coverage API
   slug: paack-check-coverage-api
-- baseURL: https://api.paack.app
-  baseurl_source: declared
+- baseURL: https://api.paack.io/v3
+  baseurl_source: contract
   description: The Generate labels API from Paack — 1 operation(s) for generate labels.
   name: Paack Generate labels API
   slug: paack-generate-labels-api
-- baseURL: https://api.paack.app
-  baseurl_source: declared
+- baseURL: https://paack-hq-production.eu.auth0.com/oauth
+  baseurl_source: contract
   description: The Get access token API from Paack — 1 operation(s) for get access token.
   name: Paack Get access token API
   slug: paack-get-access-token-api
@@ -79,13 +83,13 @@ apis:
   description: The Retrieve delivery proof API from Paack — 1 operation(s) for retrieve delivery proof.
   name: Paack Retrieve delivery proof API
   slug: paack-retrieve-delivery-proof-api
-- baseURL: https://api.paack.app
-  baseurl_source: declared
+- baseURL: https://tracking.paack.io
+  baseurl_source: contract
   description: The Retrieve events history API from Paack — 1 operation(s) for retrieve events history.
   name: Paack Retrieve events history API
   slug: paack-retrieve-events-history-api
-- baseURL: https://api.paack.app
-  baseurl_source: declared
+- baseURL: https://tracking.paack.io
+  baseurl_source: contract
   description: The Retrieve last event API from Paack — 1 operation(s) for retrieve last event.
   name: Paack Retrieve last event API
   slug: paack-retrieve-last-event-api
@@ -95,6 +99,11 @@ asyncapis:
   name: Paack Webhooks
   slug: paack-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/paack/capabilities/paack-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/paack-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/paack/agentic-access/paack-agentic-access.yml
   title: ''
@@ -248,6 +257,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://paack.co/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/paack/terms/paack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paack/privacy/paack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/paack/eligibility/paack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paack-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/paack/data-license/paack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/paack-data-license.yml
 created: '2026-07-17'
 description: Paack is a technology-driven last-mile parcel delivery company serving e-commerce retailers across Spain, Portugal, the United Kingdom, France and Italy. Founded in 2015 and headquartered in Barcelona, Paack provides scheduled, precise home delivery, returns and reverse logistics, real-time parcel tracking, and proof of delivery. Its developer platform exposes REST APIs for order creation and management, label generation, delivery coverage and postcode-zone lookup, and real-time tracking events, complemented by webhooks for event notifications and an sFTP batch integration. APIs are authenticated with Auth0 OAuth2 client-credentials JSON Web Tokens and documented on a ReadMe developer hub with staging and production environments.
 image: https://files.readme.io/005f576-small-Logo_paack_negativo.png
@@ -280,14 +309,14 @@ modified: '2026-10-06'
 name: Paack
 nav: Providers
 network: true
-overview: 'Paack publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Check coverage API, Generate labels API, and 6 more. Tagged areas include Company, Logistics, Last Mile Delivery, Parcel Delivery, and E-Commerce.
+overview: 'Paack publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Check coverage API, Generate labels API, and 6 more. Tagged areas include Company, Logistics, Last Mile Delivery, Parcel Delivery, and E-Commerce.
 
 
   The Paack catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Paack''s developer surface includes authentication, changelog, sandbox, developer portal, documentation, API reference, getting-started guide, and 26 more developer resources.'
-random_paper: 8
+  Paack''s developer surface includes authentication, changelog, sandbox, developer portal, documentation, API reference, getting-started guide, and 31 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -303,29 +332,52 @@ rules:
   slug: paack-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 47.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.09
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 35.6
-    contract_quality: 81.4
+    contract_quality: 84.4
     developer_ergonomics: 40.5
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
     - france-iberia
-  previous_composite: 50.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -340,9 +392,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

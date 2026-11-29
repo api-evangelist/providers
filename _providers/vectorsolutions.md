@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 2
-  name: Vectorsolutions Agentic Access
+  name: Vector Solutions Agentic Access
   operation_count: 70
   slug: vectorsolutions-agentic-access
   summary_line: 70 operations · 19 acting · 2 human-in-the-loop
@@ -284,6 +288,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/vectorsolutions/terms/vectorsolutions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vectorsolutions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vectorsolutions/privacy/vectorsolutions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vectorsolutions-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vectorsolutions/compliance/vectorsolutions-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vectorsolutions-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/vectorsolutions/eligibility/vectorsolutions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vectorsolutions-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/vectorsolutions/data-license/vectorsolutions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vectorsolutions-data-license.yml
 created: '2026-07-17'
 description: Vector Solutions is a training and workforce management software company serving education, public safety, government, manufacturing, construction, and gaming industries with products including Vector LMS, Vector EHS, Vector Scheduling, Vector Check It, Acadis, Guardian Tracking, and TargetSolutions. Its TargetSolutions platform for online training and records management exposes a REST API (v1) for managing sites, users, profile groups, supervisor and feature access, credentials, courses, and training assignments, documented at developers.targetsolutions.com.
 image: https://www.vectorsolutions.com/wp-content/uploads/2021/03/VectorSolutions_Logo_Icon_Color-copy-e1610391064416-1024x907.png
@@ -292,14 +321,14 @@ modified: '2026-10-06'
 name: Vector Solutions
 nav: Providers
 network: true
-overview: 'Vector Solutions publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Courses API, Credential Assignment API, Credential Categories API, and 11 more. Tagged areas include Training, LMS, Compliance, Public Safety, and Workforce Management.
+overview: 'Vector Solutions publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Courses API, Credential Assignment API, Credential Categories API, and 11 more. Tagged areas include Training, LMS, Compliance, Public Safety, and Workforce Management.
 
 
   The Vector Solutions catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Vector Solutions'' developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, signup flow, and 20 more developer resources.'
-random_paper: 11
+  Vector Solutions'' developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, signup flow, and 25 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -315,9 +344,26 @@ rules:
   slug: vectorsolutions-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.77
+      facet: regulatory
+      mean: 18.4
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.72
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -325,13 +371,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 13.9
+    contract_quality: 15.2
     developer_ergonomics: 66.1
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 36.5
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -347,9 +393,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -357,11 +403,11 @@ score:
 screenshot: https://apis.io/screenshots/vectorsolutions/vectorsolutions-2026-09-02T165542.png
 security:
 - kind: authentication
-  name: Vectorsolutions Authentication
+  name: Vector Solutions Authentication
   slug: vectorsolutions-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Vectorsolutions Domain Security
+  name: Vector Solutions Domain Security
   slug: vectorsolutions-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

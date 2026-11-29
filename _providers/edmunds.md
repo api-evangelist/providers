@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
   name: Edmunds Agentic Access
-  operation_count: 5
+  operation_count: 7
   slug: edmunds-agentic-access
-  summary_line: 5 operations
+  summary_line: 7 operations
 api_count: 2
 apis:
 - description: The Edmunds Dealership API is a tool that provides real-time access to data on cars for sale at dealerships across the country. By connecting to the API, users can search for specific makes and models
@@ -68,7 +72,7 @@ apis:
   description: The Aiplugin API from Edmunds — 2 operation(s) for aiplugin.
   name: Edmunds Aiplugin API
   slug: edmunds-aiplugin-api
-artifact_total: 16
+artifact_total: 20
 collections:
 - collection_type: open
   name: Edmunds Vehicle API
@@ -77,6 +81,31 @@ collections:
   name: Edmunds Vehicle API
   slug: open-edmunds
 common:
+- group: design
+  href: https://artifacts.apis.io/edmunds/rules/edmunds-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/edmunds-rules.yml
+- group: design
+  href: https://artifacts.apis.io/edmunds/json-ld/edmunds-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/edmunds-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/edmunds/vocabulary/edmunds-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/edmunds-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/edmunds/hosts/edmunds-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/edmunds-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/edmunds/vendors/edmunds-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/edmunds-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/edmunds/plans/edmunds-plans-pricing.yml
   title: ''
@@ -173,11 +202,6 @@ common:
   title: ''
   type: OpenAIPluginManifest
   url: well-known/edmunds-ai-plugin.json
-- group: agent
-  href: https://artifacts.apis.io/edmunds/llms/edmunds-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/edmunds-llms.txt
 - group: design
   href: https://artifacts.apis.io/edmunds/conventions/edmunds-conventions.yml
   title: ''
@@ -219,8 +243,23 @@ common:
   title: ''
   type: Documentation
   url: https://developer.edmunds.com/special_requirements.html
+- group: commercial
+  href: https://artifacts.apis.io/edmunds/terms/edmunds-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/edmunds-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/edmunds/eligibility/edmunds-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/edmunds-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/edmunds/data-license/edmunds-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/edmunds-data-license.yml
 created: '2024-07-11T00:00:00.000Z'
-description: Edmunds is a popular automotive resource website that provides consumers with valuable information and tools to help them make informed decisions about buying and selling cars. They offer expert reviews, comparison tools, price guides, and a variety of resources to help users research and find the perfect vehicle for their needs.
+description: Edmunds is a leading automotive data and technology platform that offers comprehensive vehicle information, expert reviews, pricing guides, and tools for consumers and partners. Through its developer portal, Edmunds provides APIs that deliver detailed specifications, editorial content, true market value (TMV), and total cost of ownership (TCO) data for millions of vehicles. The platform supports dealership integrations, market analysis, and consumer applications, emphasizing accurate, up-to-date automotive data and a partner‑focused API program.
 finops:
 - has_sources: false
   method: generated
@@ -230,6 +269,18 @@ finops:
   slug: edmunds-finops
   template: true
 image: https://kinlane-productions2.s3.amazonaws.com/apis-json-icons/edmunds-developer-network-welcome-to-the-edmunds-api-edmunds-developer-portal.png
+json_schemas:
+- name: findInventoryResponse
+  property_count: 1
+  slug: edmunds-find-inventory-response
+- name: getExpertReviewResponse
+  property_count: 7
+  slug: edmunds-get-expert-review-response
+jsonld:
+- class_count: 2
+  name: Edmunds Context
+  property_count: 8
+  slug: edmunds-context
 layout: provider
 mcp_servers:
 - description: MCP server; 2 tools listed. A candidate, not confirmed as published by the provider.
@@ -239,61 +290,72 @@ modified: '2026-09-06'
 name: Edmunds
 nav: Providers
 network: true
-overview: 'Edmunds publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Vehicle API, Aiplugin API, and 2 more. Tagged areas include Automobiles, Cars, Vehicles, Vehicle Data, and Dealership.
+overview: 'Edmunds publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Vehicle API, Aiplugin API, and 2 more. Tagged areas include Automobiles, Cars, Vehicles, Vehicle Data, and Dealership.
 
 
-  The Edmunds catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Edmunds catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Edmunds'' developer surface includes authentication, developer portal, documentation, FAQ, engineering blog, API reference, support, and 24 more developer resources.'
+  Edmunds'' developer surface includes authentication, developer portal, documentation, FAQ, engineering blog, API reference, support, and 31 more developer resources.'
 plans:
 - name: Edmunds Plans Pricing
   plan_count: 0
   slug: edmunds-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Edmunds Rate Limits
   slug: edmunds-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 92
+  effective_rule_count: 90
   extends:
   - spectral:oas
   name: Edmunds API Rules
-  rule_count: 51
+  rule_count: 49
   severity_counts:
-    error: 47
+    error: 45
     hint: 0
-    info: 3
-    warn: 1
+    info: 1
+    warn: 3
   slug: edmunds-rules
 score:
   band: thin
-  composite: 30.2
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 34.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.94
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 41.5
+    artifact_dirs: 36
+    catalog_earned: 56.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
-    contract_governance: 18.2
-    contract_quality: 22.1
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 33.0
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 29.8
+    operational_transparency: 11.9
+  previous_composite: 33.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 2
-      marker_coverage: 100.0
+      marker_coverage: 66.7
       total: 3
     mcp: derived
     skills: derived
@@ -302,9 +364,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -320,10 +382,12 @@ security:
   name: Edmunds Domain Security
   slug: edmunds-domain-security
   summary_line: TLSv1.3 · DMARC
-skill_count: 2
+skill_count: 3
 skills:
 - name: edmunds-find-local-inventory
   slug: edmunds-find-local-inventory
+- name: get-expert-review
+  slug: edmunds-get_expert_review
 - name: edmunds-vehicle-expert-review
   slug: edmunds-vehicle-expert-review
 slug: edmunds

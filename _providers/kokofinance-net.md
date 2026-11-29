@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-11-06'
+  score: 48.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 20
+- acting_count: 19
   human_in_the_loop: 0
-  name: Kokofinance Net Agentic Access
+  name: kokofinance-net Agentic Access
   operation_count: 39
   slug: kokofinance-net-agentic-access
-  summary_line: 39 operations · 20 acting
+  summary_line: 39 operations · 19 acting
 api_count: 1
 apis:
 - description: Stripe billing — checkout sessions and customer portal.
@@ -74,7 +78,7 @@ apis:
 - description: Static reference data — points programs, benefit categories, program valuations.
   name: kokofinance-net Reference API
   slug: kokofinance-net-reference-api
-artifact_total: 23
+artifact_total: 27
 common:
 - group: agent
   href: https://artifacts.apis.io/kokofinance-net/agentic-access/kokofinance-net-agentic-access.yml
@@ -210,10 +214,52 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/KokoFinance
+- group: commercial
+  href: https://artifacts.apis.io/kokofinance-net/terms/kokofinance-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kokofinance-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kokofinance-net/privacy/kokofinance-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kokofinance-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kokofinance-net/eligibility/kokofinance-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kokofinance-net-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kokofinance-net/ai-preferences/kokofinance-net-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kokofinance-net-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kokofinance-net/data-license/kokofinance-net-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kokofinance-net-data-license.yml
 created: '2026-10-30'
 description: Koko Finance provides a credit card intelligence platform offering portfolio analysis, recommendations, renewal value assessment, merchant-level advice, and detailed card term extraction (APR, penalties) with change tracking over time. The service is available via a REST API and an MCP server, with tiered evaluation options and the ability to ship card intelligence in a day.
+finops:
+- has_sources: true
+  method: derived
+  name: kokofinance-net Finops
+  primary_unit: ''
+  service_category: ''
+  slug: kokofinance-net-finops
+  template: true
 image: https://kokofinance.net/images/koko-og-image.png
 json_schemas:
+- name: CreateKeyRequest
+  property_count: 2
+  slug: kokofinance-net-create-key-request
+- name: SetupRequest
+  property_count: 3
+  slug: kokofinance-net-setup-request
+- name: UpdateOrgRequest
+  property_count: 1
+  slug: kokofinance-net-update-org-request
 - name: V1CardSearchRequest
   property_count: 6
   slug: kokofinance-net-v1-card-search-request
@@ -242,21 +288,21 @@ modified: '2026-10-30'
 name: kokofinance-net
 nav: Providers
 network: true
-overview: 'kokofinance-net publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Cards API, Developers API, and 5 more. Tagged areas include Company, Fintech, Credit Cards, and MCP.
+overview: 'kokofinance-net publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Billing API, Cards API, Developers API, and 5 more. Tagged areas include Company, Fintech, Credit Cards, and MCP.
 
 
   The kokofinance-net catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  kokofinance-net''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 22 more developer resources.'
+  kokofinance-net''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 27 more developer resources.'
 plans:
-- name: Kokofinance Net Plans Pricing
+- name: kokofinance-net Plans Pricing
   plan_count: 3
   slug: kokofinance-net-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Kokofinance Net Rate Limits
+  name: kokofinance-net Rate Limits
   slug: kokofinance-net-rate-limits
 rules:
 - authorship: generated
@@ -272,29 +318,52 @@ rules:
     warn: 2
   slug: kokofinance-net-rules
 scopes:
-- name: Kokofinance Net Scopes
+- name: kokofinance-net Scopes
   scope_count: 0
   slug: kokofinance-net-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 45.7
+  band: strong
+  composite: 56.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 55.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.58
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 72.8
     catalog_earned_first_party: 20.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 58.6
-    developer_ergonomics: 42.3
+    contract_quality: 66.4
+    developer_ergonomics: 63.7
     discoverability: 48.2
-    operational_transparency: 23.7
-  previous_composite: 56.2
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -310,22 +379,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 screenshot: https://apis.io/screenshots/kokofinance-net/kokofinance-net-2026-11-03T134504.png
 security:
 - kind: authentication
-  name: Kokofinance Net Authentication
+  name: kokofinance-net Authentication
   slug: kokofinance-net-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Kokofinance Net Domain Security
+  name: kokofinance-net Domain Security
   slug: kokofinance-net-domain-security
   summary_line: TLSv1.3
 skill_count: 1

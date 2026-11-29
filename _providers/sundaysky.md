@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Storage-less HTTP API for real-time personalized video rendering. The caller POSTs a flat JSON object of viewer personalization fields (mapped in the SundaySky Studio data library) to the player-sessi
@@ -166,6 +170,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sundaysky-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sundaysky/terms/sundaysky-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sundaysky-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sundaysky/privacy/sundaysky-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sundaysky-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sundaysky/compliance/sundaysky-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sundaysky-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sundaysky/eligibility/sundaysky-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sundaysky-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sundaysky/data-license/sundaysky-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sundaysky-data-license.yml
 created: '2026-07-17'
 description: SundaySky is an enterprise video personalization platform that uses AI to create, edit, and deliver dynamically personalized videos at scale. The platform lets organizations tailor video content to individual viewers using customer data and real-time rendering, serving customer experience, marketing, sales, and learning-and-development teams — with particular traction in regulated industries such as financial services, insurance, telecom, and healthcare. Its products include SundaySky Studio for content creation, the SundaySky Player, a Landing Page Builder, and analytics and reporting. SundaySky publishes one documented HTTP API — the SundaySky Video API, a storage-less POST endpoint at apis.sundaysky.com that accepts a flat JSON payload of viewer personalization fields and returns a base64 player session used to render a video in real time — alongside a data-connector marketplace (Salesforce, HubSpot, Snowflake, Databricks, Google Sheets, Marketo, file upload, URL parameters)
   and a client-side player web component with a documented browser event surface. There is no self-serve developer portal, no published OpenAPI, and no public pricing; platform access is sold and provisioned to enterprise customers. This profile was surfaced as a portfolio company of Norwest Venture Partners and enriched by the API Evangelist pipeline.
@@ -178,21 +207,32 @@ network: true
 overview: 'SundaySky is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Video, Personalization, Video Personalization, and Marketing.
 
 
-  SundaySky''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 20 more developer resources.'
+  SundaySky''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 25 more developer resources.'
 plans:
-- name: Sundaysky Plans Pricing
+- name: SundaySky Plans Pricing
   plan_count: 0
   slug: sundaysky-plans-pricing
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Sundaysky Rate Limits
+  name: SundaySky Rate Limits
   slug: sundaysky-rate-limits
 score:
   band: thin
-  composite: 32.7
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    base: 34.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.78
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -200,13 +240,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 32.7
+    operational_transparency: 38.1
+  previous_composite: 34.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -215,9 +255,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -226,15 +266,15 @@ score:
 screenshot: https://apis.io/screenshots/sundaysky/sundaysky-2026-09-02T161136.png
 security:
 - kind: authentication
-  name: Sundaysky Authentication
+  name: SundaySky Authentication
   slug: sundaysky-authentication
   summary_line: none/saml · 3 schemes
 - kind: domain-security
-  name: Sundaysky Domain Security
+  name: SundaySky Domain Security
   slug: sundaysky-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Sundaysky Trust Center
+  name: SundaySky Trust Center
   slug: sundaysky-trust-center
   summary_line: trust center published
 slug: sundaysky

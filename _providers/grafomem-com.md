@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 102
+- acting_count: 100
   human_in_the_loop: 2
-  name: Grafomem Com Agentic Access
+  name: grafomem-com Agentic Access
   operation_count: 231
   slug: grafomem-com-agentic-access
-  summary_line: 231 operations · 102 acting · 2 human-in-the-loop
+  summary_line: 231 operations · 100 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.grafomem.com
@@ -223,7 +227,7 @@ apis:
   description: The World Model API from grafomem-com — 12 operation(s) for world model.
   name: grafomem-com World Model API
   slug: grafomem-com-world-model-api
-artifact_total: 48
+artifact_total: 108
 common:
 - group: agent
   href: https://artifacts.apis.io/grafomem-com/agentic-access/grafomem-com-agentic-access.yml
@@ -333,28 +337,213 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.grafomem.com/quick-start/install/
+- group: other
+  href: https://artifacts.apis.io/grafomem-com/privacy/grafomem-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/grafomem-com-privacy-policy.yml
 created: '2026-10-30'
 description: GRAFOMEM provides a governed memory runtime for autonomous agents, enabling them to store, move, merge, and prove erasure of data. The platform offers a two‑tier architecture with fast working state and durable facts, governed at the substrate level. It includes a cloud service with an OpenAPI specification, developer documentation, and a conformance suite. The company focuses on secure, auditable agent memory for AI and automation workloads.
 image: https://grafomem.com/og-image.png
 json_schemas:
+- name: AttestRequest
+  property_count: 3
+  slug: grafomem-com-attest-request
+- name: AuditRecordResponse
+  property_count: 7
+  slug: grafomem-com-audit-record-response
+- name: CalibrationBody
+  property_count: 3
+  slug: grafomem-com-calibration-body
 - name: CertificateResponse
   property_count: 14
   slug: grafomem-com-certificate-response
+- name: CertifyRequest
+  property_count: 1
+  slug: grafomem-com-certify-request
+- name: ChangePasswordRequest
+  property_count: 2
+  slug: grafomem-com-change-password-request
+- name: CheckoutRequest
+  property_count: 4
+  slug: grafomem-com-checkout-request
+- name: ComposeBody
+  property_count: 5
+  slug: grafomem-com-compose-body
+- name: ConfigureProviderRequest
+  property_count: 4
+  slug: grafomem-com-configure-provider-request
+- name: ConformanceRequest
+  property_count: 3
+  slug: grafomem-com-conformance-request
 - name: CreateAgentRequest
   property_count: 14
   slug: grafomem-com-create-agent-request
+- name: CreateApiKeyRequest
+  property_count: 5
+  slug: grafomem-com-create-api-key-request
+- name: CreatePolicyRequest
+  property_count: 7
+  slug: grafomem-com-create-policy-request
+- name: CreateScheduleRequest
+  property_count: 3
+  slug: grafomem-com-create-schedule-request
+- name: DashboardResponse
+  property_count: 9
+  slug: grafomem-com-dashboard-response
 - name: DecisionResponse
   property_count: 20
   slug: grafomem-com-decision-response
+- name: DeleteRequest
+  property_count: 1
+  slug: grafomem-com-delete-request
+- name: DestroyKeyRequest
+  property_count: 1
+  slug: grafomem-com-destroy-key-request
 - name: DispositionIn
   property_count: 8
   slug: grafomem-com-disposition-in
+- name: EvaluateRequest
+  property_count: 2
+  slug: grafomem-com-evaluate-request
+- name: GenerateReportRequest
+  property_count: 2
+  slug: grafomem-com-generate-report-request
+- name: GovernanceStatsResponse
+  property_count: 6
+  slug: grafomem-com-governance-stats-response
+- name: GovernedDecisionRequest
+  property_count: 10
+  slug: grafomem-com-governed-decision-request
+- name: InstallTemplateRequest
+  property_count: 1
+  slug: grafomem-com-install-template-request
+- name: IntegrityRequest
+  property_count: 1
+  slug: grafomem-com-integrity-request
+- name: InviteMemberRequest
+  property_count: 2
+  slug: grafomem-com-invite-member-request
+- name: IssueRequest
+  property_count: 8
+  slug: grafomem-com-issue-request
+- name: LLMProviderListResponse
+  property_count: 2
+  slug: grafomem-com-llmprovider-list-response
+- name: LLMProviderResponse
+  property_count: 8
+  slug: grafomem-com-llmprovider-response
 - name: LogDecisionRequest
   property_count: 16
   slug: grafomem-com-log-decision-request
+- name: OutcomeEvent
+  property_count: 5
+  slug: grafomem-com-outcome-event
+- name: PolicyListResponse
+  property_count: 2
+  slug: grafomem-com-policy-list-response
+- name: PolicyResponse
+  property_count: 9
+  slug: grafomem-com-policy-response
+- name: PushRegisterRequest
+  property_count: 3
+  slug: grafomem-com-push-register-request
+- name: RegisterCorpusRequest
+  property_count: 5
+  slug: grafomem-com-register-corpus-request
+- name: RegisterProviderRequest
+  property_count: 7
+  slug: grafomem-com-register-provider-request
+- name: RegisterRequest
+  property_count: 5
+  slug: grafomem-com-register-request
+- name: RegisterToolRequest
+  property_count: 7
+  slug: grafomem-com-register-tool-request
+- name: ReportListResponse
+  property_count: 2
+  slug: grafomem-com-report-list-response
+- name: ReportResponse
+  property_count: 8
+  slug: grafomem-com-report-response
+- name: ReportStatsResponse
+  property_count: 2
+  slug: grafomem-com-report-stats-response
+- name: ResumeBody
+  property_count: 1
+  slug: grafomem-com-resume-body
+- name: ResumeRequest
+  property_count: 1
+  slug: grafomem-com-resume-request
+- name: RetrieveRequest
+  property_count: 2
+  slug: grafomem-com-retrieve-request
+- name: ReviewRecord
+  property_count: 7
+  slug: grafomem-com-review-record
+- name: RotationProofRequest
+  property_count: 6
+  slug: grafomem-com-rotation-proof-request
+- name: SignupRequest
+  property_count: 4
+  slug: grafomem-com-signup-request
+- name: SSOConfiguredResponse
+  property_count: 4
+  slug: grafomem-com-ssoconfigured-response
+- name: SSOProviderListResponse
+  property_count: 1
+  slug: grafomem-com-ssoprovider-list-response
+- name: SubscriptionResponse
+  property_count: 5
+  slug: grafomem-com-subscription-response
+- name: SupersedeRequest
+  property_count: 3
+  slug: grafomem-com-supersede-request
+- name: SyncPayload
+  property_count: 2
+  slug: grafomem-com-sync-payload
+- name: TenantCreatedResponse
+  property_count: 6
+  slug: grafomem-com-tenant-created-response
+- name: TenantResponse
+  property_count: 5
+  slug: grafomem-com-tenant-response
+- name: TokenResponse
+  property_count: 6
+  slug: grafomem-com-token-response
+- name: ToolListResponse
+  property_count: 2
+  slug: grafomem-com-tool-list-response
 - name: UpdateAgentRequest
   property_count: 11
   slug: grafomem-com-update-agent-request
+- name: UpdatePolicyRequest
+  property_count: 6
+  slug: grafomem-com-update-policy-request
+- name: UpdateProfileRequest
+  property_count: 2
+  slug: grafomem-com-update-profile-request
+- name: UpdateScheduleRequest
+  property_count: 4
+  slug: grafomem-com-update-schedule-request
+- name: UpdateTenantRequest
+  property_count: 2
+  slug: grafomem-com-update-tenant-request
+- name: UsageSummaryResponse
+  property_count: 8
+  slug: grafomem-com-usage-summary-response
+- name: VerifyBatchRequest
+  property_count: 6
+  slug: grafomem-com-verify-batch-request
+- name: VerifyRequest
+  property_count: 2
+  slug: grafomem-com-verify-request
+- name: WriteBatchRequest
+  property_count: 1
+  slug: grafomem-com-write-batch-request
+- name: WriteRequest
+  property_count: 2
+  slug: grafomem-com-write-request
 jsonld:
 - class_count: 108
   name: Grafomem Com Context
@@ -365,14 +554,14 @@ modified: '2026-10-30'
 name: grafomem-com
 nav: Providers
 network: true
-overview: 'grafomem-com publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Orchestrator API, Artifact Registry API, Assurance API, and 32 more. Tagged areas include Company, Memory, Agents, Governance, and Artificial Intelligence.
+overview: 'grafomem-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Agent Orchestrator API, Artifact Registry API, Assurance API, and 32 more. Tagged areas include Company, Memory, Agents, Governance, and Artificial Intelligence.
 
 
   The grafomem-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  grafomem-com''s developer surface includes authentication, documentation, engineering blog, getting-started guide, and 19 more developer resources.'
-random_paper: 10
+  grafomem-com''s developer surface includes authentication, documentation, engineering blog, getting-started guide, and 20 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -387,28 +576,45 @@ rules:
     warn: 7
   slug: grafomem-com-rules
 scopes:
-- name: Grafomem Com Scopes
+- name: grafomem-com Scopes
   scope_count: 0
   slug: grafomem-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.7
+  band: developing
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.72
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 35.6
-    contract_quality: 53.1
-    developer_ergonomics: 42.1
+    contract_quality: 55.0
+    developer_ergonomics: 58.8
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -431,21 +637,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/grafomem-com/grafomem-com-2026-11-03T133012.png
 security:
 - kind: authentication
-  name: Grafomem Com Authentication
+  name: grafomem-com Authentication
   slug: grafomem-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Grafomem Com Domain Security
+  name: grafomem-com Domain Security
   slug: grafomem-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

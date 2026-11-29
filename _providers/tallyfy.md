@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-06'
+  score: 48.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for Tallyfy workflow automation. Organization-scoped resources (/organizations/{org_id}/checklists, /runs, /tasks, ...) with Bearer-token auth (personal, application, or OAuth 2.0 access toke
@@ -193,6 +197,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://tallyfy.com/legal/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/tallyfy/terms/tallyfy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tallyfy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tallyfy/privacy/tallyfy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tallyfy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tallyfy/eligibility/tallyfy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tallyfy-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tallyfy/data-license/tallyfy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tallyfy-data-license.yml
 created: '2026-07-17'
 description: Tallyfy is workflow and business process management software that lets teams document, launch, track, and automate repeatable processes, SOPs, approvals, and forms without code. Its REST API models templates as "checklists" and processes as "runs" and exposes tasks, form fields (captures), kick-off forms, guests, members, groups, tags, and folders. Developers and AI agents can embed Tallyfy through the REST API, outbound JSON webhooks, a public hosted MCP server (mcp.tallyfy.com), an official Go CLI, and an n8n community node.
 finops:
@@ -219,7 +243,7 @@ overview: 'Tallyfy is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Tallyfy catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Tallyfy''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, engineering blog, pricing, and 24 more developer resources.'
+  Tallyfy''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, engineering blog, pricing, and 28 more developer resources.'
 plans:
 - name: Tallyfy Plans Pricing
   plan_count: 5
@@ -227,16 +251,27 @@ plans:
 - name: Tallyfy Price Estimates
   plan_count: 0
   slug: tallyfy-price-estimates
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Tallyfy Rate Limits
   slug: tallyfy-rate-limits
 score:
   band: strong
-  composite: 54.7
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 52.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.19
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -244,13 +279,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 80.9
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 54.7
+    operational_transparency: 35.7
+  previous_composite: 55.2
   provenance:
     conformance: derived
     mcp: first-party
@@ -260,8 +295,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 26
   human_in_the_loop: 0
   name: Deepgram Agentic Access
-  operation_count: 24
+  operation_count: 53
   slug: deepgram-agentic-access
-  summary_line: 24 operations · 11 acting
+  summary_line: 53 operations · 26 acting
 api_count: 4
 apis:
 - baseURL: https://api.deepgram.com
@@ -57,96 +61,285 @@ apis:
   baseurl_source: declared
   description: Retrieve billing balance information for projects.
   name: Deepgram Balances API
+  phrasing_intents:
+  - id: balances_list
+    intent: List outstanding balances for a project
+    question: Which balances are still outstanding for my project?
+  - id: balances_get
+    intent: Get one project balance
+    question: What are the details of a specific balance?
+  phrasing_ops: 2
   slug: deepgram-balances-api
 - baseURL: https://api.deepgram.com
   baseurl_source: declared
   description: Create, list, and manage API keys for projects.
   name: Deepgram Keys API
+  phrasing_intents:
+  - id: keys_list
+    intent: List a project's API keys
+    question: Which API keys exist for my project?
+  - id: keys_create
+    intent: Create an API key for a project
+    question: How do I generate a new API key for a project?
+  - id: keys_get
+    intent: Get an API key
+    question: What are the details of a specific API key?
+  - id: keys_delete
+    intent: Delete an API key
+    question: How do I revoke an API key from a project?
+  phrasing_ops: 4
   slug: deepgram-keys-api
 - baseURL: https://api.deepgram.com
   baseurl_source: declared
   description: Manage project team members.
   name: Deepgram Members API
+  phrasing_intents:
+  - id: members_list
+    intent: List members of a project
+    question: Who are the members of a Deepgram project?
+  - id: members_delete
+    intent: Remove a member from a project
+    question: How do I remove someone from a Deepgram project?
+  phrasing_ops: 2
   slug: deepgram-members-api
 - baseURL: https://api.deepgram.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Retrieve available model metadata.
   name: Deepgram Models API
+  phrasing_intents:
+  - id: models_list
+    intent: List models available for agent thinking
+    question: Which think models can my AI agent use for processing?
+  - id: models_list_2
+    intent: List models a project has access to
+    question: Which models does my project have access to, including private ones?
+  - id: models_get
+    intent: Get metadata for a project model
+    question: What metadata is available for a specific model in my project?
+  - id: models_list_3
+    intent: List public models
+    question: What public models are available to all users?
+  - id: models_get_2
+    intent: Get metadata for a public model
+    question: What metadata is available for a specific public model?
+  phrasing_ops: 5
   slug: deepgram-models-api
 - baseURL: https://api.deepgram.com
   baseurl_source: declared
   description: Manage Deepgram projects and project settings.
   name: Deepgram Projects API
+  phrasing_intents:
+  - id: projects_list
+    intent: List my projects
+    question: Which projects am I a member of?
+  - id: projects_get
+    intent: Get a project
+    question: What is the name and status of one project?
+  - id: projects_update
+    intent: Rename or update a project
+    question: Can I rename a project?
+  - id: projects_delete
+    intent: Delete a project
+    question: How do I delete a project I no longer use?
+  - id: projects_leave
+    intent: Leave a project
+    question: How do I leave a project I was added to?
+  phrasing_ops: 5
   slug: deepgram-projects-api
 - baseURL: https://api.deepgram.com
   baseurl_source: declared
   description: Manage member scopes and permissions within projects.
   name: Deepgram Scopes API
+  phrasing_intents:
+  - id: scopes_list
+    intent: List a member's project scopes
+    question: Which scopes are assigned to a member in my project?
+  - id: scopes_update
+    intent: Update a member's project scopes
+    question: How do I change what a member can do in a project?
+  phrasing_ops: 2
   slug: deepgram-scopes-api
 - baseURL: https://api.deepgram.com
   baseurl_source: declared
   description: Retrieve usage data and request logs for projects.
   name: Deepgram Usage API
+  phrasing_intents:
+  - id: usage_get
+    intent: Get usage for a project
+    question: How many requests did my project make last month?
+  phrasing_ops: 1
   slug: deepgram-usage-api
 - baseURL: https://agent.deepgram.com
   baseurl_source: declared
   description: The audio API from Deepgram — 2 operation(s) for audio.
   name: Deepgram Audio API
+  phrasing_intents:
+  - id: audio_generate
+    intent: Convert text to speech (v1)
+    question: How do I turn a script into a natural-sounding audio file with the v1 TTS endpoint?
+  - id: audio_generate_2
+    intent: Batch-synthesize text to speech (v2)
+    question: Can I pre-render a long narration as one audio file with the v2 batch TTS?
+  phrasing_ops: 2
   slug: deepgram-audio-api
 - baseURL: https://agent.deepgram.com
   baseurl_source: declared
   description: The breakdown API from Deepgram — 2 operation(s) for breakdown.
   name: Deepgram Breakdown API
+  phrasing_intents:
+  - id: breakdown_get
+    intent: Get a project's usage breakdown
+    question: How much did one of my projects use of each feature last month?
+  - id: breakdown_list
+    intent: Get a project's billing breakdown
+    question: What did a project cost me, broken down by deployment or tag?
+  phrasing_ops: 2
   slug: deepgram-breakdown-api
 - baseURL: https://agent.deepgram.com
   baseurl_source: declared
   description: The configurations API from Deepgram — 2 operation(s) for configurations.
   name: Deepgram Configurations API
+  phrasing_intents:
+  - id: configurations_create
+    intent: Create a reusable agent configuration
+    question: How do I save a reusable agent configuration for my project?
+  - id: configurations_list
+    intent: List agent configurations in a project
+    question: Which reusable agent configurations exist in my project?
+  - id: configurations_get
+    intent: Get an agent configuration
+    question: What does a specific agent configuration contain?
+  - id: configurations_update
+    intent: Update an agent configuration's metadata
+    question: Can I change the metadata on an agent configuration?
+  - id: configurations_delete
+    intent: Delete an agent configuration
+    question: What happens to active sessions when I delete an agent configuration?
+  phrasing_ops: 5
   slug: deepgram-configurations-api
 - baseURL: https://agent.deepgram.com
   baseurl_source: declared
   description: The distributionCredentials API from Deepgram — 2 operation(s) for distributioncredentials.
   name: Deepgram Distribution Credentials API
+  phrasing_intents:
+  - id: distributionCredentials_list
+    intent: List self-hosted distribution credentials
+    question: Which self-hosted distribution credentials exist for my project?
+  - id: distributionCredentials_create
+    intent: Create self-hosted distribution credentials
+    question: How do I generate a download key for a self-hosted deployment?
+  - id: distributionCredentials_get
+    intent: Get self-hosted distribution credentials
+    question: What are the details of one distribution credential?
+  - id: distributionCredentials_delete
+    intent: Delete self-hosted distribution credentials
+    question: How do I revoke a self-hosted download key?
+  phrasing_ops: 4
   slug: deepgram-distributioncredentials-api
 - baseURL: https://agent.deepgram.com
   baseurl_source: declared
   description: The fields API from Deepgram — 2 operation(s) for fields.
   name: Deepgram Fields API
+  phrasing_intents:
+  - id: fields_list
+    intent: List usage fields for a project
+    question: Which features, models and languages were used in my project last month?
+  - id: fields_list_2
+    intent: List billing fields for a project
+    question: What accessors and deployment types make up my project's billing?
+  phrasing_ops: 2
   slug: deepgram-fields-api
 - baseURL: https://agent.deepgram.com
   baseurl_source: declared
   description: The invites API from Deepgram — 2 operation(s) for invites.
   name: Deepgram Invites API
+  phrasing_intents:
+  - id: invites_list
+    intent: List invites sent to a project
+    question: Who has been invited to a Deepgram project?
+  - id: invites_create
+    intent: Invite someone to a project
+    question: How do I invite a teammate to a project?
+  - id: invites_delete
+    intent: Revoke an invite to a project
+    question: Can I withdraw an invitation sent to a teammate?
+  phrasing_ops: 3
   slug: deepgram-invites-api
 - baseURL: https://agent.deepgram.com
   baseurl_source: declared
   description: The media API from Deepgram — 1 operation(s) for media.
   name: Deepgram Media API
+  phrasing_intents:
+  - id: media_transcribe
+    intent: Transcribe audio or video over REST
+    question: How do I transcribe a long audio file with speaker diarization?
+  phrasing_ops: 1
   slug: deepgram-media-api
 - baseURL: https://agent.deepgram.com
   baseurl_source: declared
   description: The purchases API from Deepgram — 1 operation(s) for purchases.
   name: Deepgram Purchases API
+  phrasing_intents:
+  - id: purchases_list
+    intent: List a project's purchase history
+    question: What did a project originally purchase?
+  phrasing_ops: 1
   slug: deepgram-purchases-api
 - baseURL: https://agent.deepgram.com
   baseurl_source: declared
   description: The requests API from Deepgram — 2 operation(s) for requests.
   name: Deepgram Requests API
+  phrasing_intents:
+  - id: requests_list
+    intent: List requests made to a project
+    question: Which requests did my project make to Deepgram?
+  - id: requests_get
+    intent: Get one request from a project
+    question: What happened in a single request from my project?
+  phrasing_ops: 2
   slug: deepgram-requests-api
 - baseURL: https://agent.deepgram.com
   baseurl_source: declared
   description: The text API from Deepgram — 1 operation(s) for text.
   name: Deepgram Text API
+  phrasing_intents:
+  - id: text_analyze
+    intent: Analyze text for sentiment, topics and intents
+    question: Can I get sentiment and topic detection on a transcript?
+  phrasing_ops: 1
   slug: deepgram-text-api
 - baseURL: https://agent.deepgram.com
   baseurl_source: declared
   description: The tokens API from Deepgram — 1 operation(s) for tokens.
   name: Deepgram Tokens API
+  phrasing_intents:
+  - id: tokens_grant
+    intent: Get a temporary JWT for voice APIs
+    question: How do I get a short-lived token to call the core voice APIs?
+  phrasing_ops: 1
   slug: deepgram-tokens-api
 - baseURL: https://agent.deepgram.com
   baseurl_source: declared
   description: The variables API from Deepgram — 2 operation(s) for variables.
   name: Deepgram Variables API
+  phrasing_intents:
+  - id: variables_create
+    intent: Create an agent template variable
+    question: How do I add a new template variable to an agent project?
+  - id: variables_list
+    intent: List agent template variables
+    question: Which template variables are defined in my agent project?
+  - id: variables_get
+    intent: Get an agent template variable
+    question: What value is a particular agent variable set to?
+  - id: variables_update
+    intent: Update an agent template variable
+    question: Can I change the value of an existing agent variable?
+  - id: variables_delete
+    intent: Delete an agent template variable
+    question: How do I remove a template variable from an agent project?
+  phrasing_ops: 5
   slug: deepgram-variables-api
 arazzos:
 - description: Pull a project's details, usage summary, request log, and billing balances into a single audit snapshot.
@@ -179,7 +372,7 @@ arazzos:
 - description: Locate a project member, read their current scopes, update them, and confirm the new scopes took effect.
   name: Deepgram Update a Member's Scopes
   slug: deepgram-update-member-scopes-workflow
-artifact_total: 128
+artifact_total: 127
 asyncapis:
 - description: The Deepgram Speech-to-Text streaming API provides real-time transcription of audio using a WebSocket connection. Audio data is sent as binary WebSocket messages and transcription results are returned
   name: Deepgram Speech-to-Text Streaming Events
@@ -395,6 +588,11 @@ common:
   title: ''
   type: LlmsText
   url: https://deepgram.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/deepgram/privacy/deepgram-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deepgram-privacy-policy.yml
 created: '2026-03-20'
 description: Deepgram is an enterprise voice AI platform that provides speech-to-text, text-to-speech, and voice agent APIs powered by advanced AI models. The platform offers real-time and batch transcription through its Nova model family, natural-sounding speech synthesis through its Aura model family, and an end-to-end Voice Agent API that combines STT, LLM orchestration, and TTS into a single real-time interface.
 features:
@@ -575,21 +773,17 @@ jsonld:
   property_count: 11
   slug: deepgram-context
 layout: provider
-mcp_servers:
-- description: Remote MCP server at developers.deepgram.com over HTTP.
-  name: Deepgram MCP Server
-  slug: deepgram
 modified: '2026-05-19'
 name: Deepgram
 nav: Providers
 network: true
-overview: 'Deepgram publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Voice Agent API, Balances API, Keys API, and 17 more. Tagged areas include Artificial Intelligence, Speech-to-Text, Text-to-Speech, Transcription, and Voice AI.
+overview: 'Deepgram publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Voice Agent API, Balances API, Keys API, and 17 more. Tagged areas include Artificial Intelligence, Speech-to-Text, Text-to-Speech, Transcription, and Voice AI.
 
 
   The Deepgram catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 5 Spectral governance rulesets.
 
 
-  Deepgram''s developer surface includes authentication, documentation, pricing, changelog, and 29 more developer resources.'
+  Deepgram''s developer surface includes authentication, documentation, pricing, changelog, and 30 more developer resources.'
 plans:
 - name: Deepgram Plans Pricing
   plan_count: 15
@@ -597,7 +791,7 @@ plans:
 - name: Deepgram Price Estimates
   plan_count: 0
   slug: deepgram-price-estimates
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 4
   name: Deepgram Rate Limits
@@ -664,39 +858,62 @@ rules:
   slug: deepgram-text-to-speech-api-rules
 score:
   band: developing
-  composite: 50.4
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.84
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 61.7
     contract_governance: 27.3
-    contract_quality: 63.5
+    contract_quality: 65.1
     developer_ergonomics: 29.8
     discoverability: 80.0
-    operational_transparency: 23.7
-  previous_composite: 50.6
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 33
+      total: 37
     mcp: first-party
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

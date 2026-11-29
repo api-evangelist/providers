@@ -19,7 +19,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
@@ -28,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -42,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-11-06'
+  score: 37.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 146
   human_in_the_loop: 3
@@ -484,6 +487,31 @@ common:
   title: ''
   type: Postman
   url: https://developer.benchmarkemail.com/
+- group: commercial
+  href: https://artifacts.apis.io/benchmark-email/terms/benchmark-email-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/benchmark-email-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/benchmark-email/privacy/benchmark-email-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/benchmark-email-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/benchmark-email/eligibility/benchmark-email-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/benchmark-email-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/benchmark-email/ai-preferences/benchmark-email-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/benchmark-email-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/benchmark-email/data-license/benchmark-email-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/benchmark-email-data-license.yml
 created: '2026-06-13'
 description: Benchmark Email is an email marketing platform for small businesses, run by Benchmark Internet Group, with two live REST API generations. The current Benchmark Email API on the benchmarkemail.io platform covers contacts, contact structures and custom fields, lists, campaigns, templates, sending domains and reports across 40 operations, authenticated with a scoped X-API-Key against a per-account regional base URL. The classic RESTful API v3.0 on clientapi.benchmarkemail.com remains live and documented with 296 operations covering automations, surveys, polls, sub-accounts, galleries and push webhooks. Benchmark publishes an OpenAPI, two llms.txt files, an A2A Agent Card, an Agent Skill and a live documentation MCP endpoint, but ships no maintained SDK, no sandbox, no changelog and no deprecation policy.
 examples:
@@ -541,13 +569,13 @@ modified: '2026-09-16'
 name: Benchmark Email
 nav: Providers
 network: true
-overview: 'Benchmark Email publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including ABTest Creation API, Account Settings API, Add Contacts API, and 32 more. Tagged areas include Email Marketing, Campaigns, Contacts, Automation, and Transactional Email.
+overview: 'Benchmark Email publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including ABTest Creation API, Account Settings API, Add Contacts API, and 32 more. Tagged areas include Email Marketing, Campaigns, Contacts, Automation, and Transactional Email.
 
 
   The Benchmark Email catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Benchmark Email''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, signup flow, and 28 more developer resources.'
+  Benchmark Email''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, signup flow, and 33 more developer resources.'
 plans:
 - name: Benchmark Email Plans Pricing
   plan_count: 4
@@ -555,7 +583,7 @@ plans:
 - name: Benchmark Email Price Estimates
   plan_count: 0
   slug: benchmark-email-price-estimates
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Benchmark Email Rate Limits
@@ -579,23 +607,40 @@ scopes:
   summary_line: 6 scopes
 score:
   band: strong
-  composite: 65.3
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.69
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 66.3
     catalog_earned_first_party: 12.0
     catalog_gap: 48.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 14.4
     contract_quality: 68.2
     developer_ergonomics: 76.2
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 65.1
+    operational_transparency: 26.2
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -611,9 +656,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -655,7 +700,6 @@ tags:
 - Sending Domains
 - Email Templates
 - Webhook
-- Agent Ready
 - A2A
 website: https://www.benchmarkemail.com/
 ---

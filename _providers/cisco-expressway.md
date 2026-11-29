@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
-  human_in_the_loop: 3
+  human_in_the_loop: 0
   name: Cisco Expressway Agentic Access
   operation_count: 47
   slug: cisco-expressway-agentic-access
-  summary_line: 47 operations · 26 acting · 3 human-in-the-loop
+  summary_line: 47 operations · 26 acting
 api_count: 2
 apis:
 - description: 'SNMP-based monitoring and management interface for Cisco Expressway providing access to system metrics, alarms, and configuration data. Supports SNMP versions v2c and v3 for secure network management '
@@ -124,12 +128,12 @@ apis:
   description: Pre-search transform configuration for alias modification
   name: Cisco Expressway Transforms API
   slug: cisco-expressway-transforms-api
-- baseURL: https://expressway.example.com/api/provisioning
+- baseURL: snmp://expressway.example.com:161
   baseurl_source: declared
   description: System upgrade operations
   name: Cisco Expressway Upgrade API
   slug: cisco-expressway-upgrade-api
-- baseURL: https://expressway.example.com/api/provisioning
+- baseURL: snmp://expressway.example.com:161
   baseurl_source: declared
   description: Zone configuration for call routing and firewall traversal
   name: Cisco Expressway Zones API
@@ -243,6 +247,65 @@ collections:
   name: Cisco Expressway Configuration Admin Account Zones API
   slug: open-cisco-expressway-zones-api
 common:
+- group: design
+  href: https://artifacts.apis.io/cisco-expressway/rules/cisco-expressway-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cisco-expressway-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-expressway/vocabulary/cisco-expressway-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cisco-expressway-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-expressway/data-model/cisco-expressway-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cisco-expressway-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-expressway/conventions/cisco-expressway-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/cisco-expressway-conventions.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://sec.cloudapps.cisco.com/security/center/resources/security_vulnerability_policy.html
+- group: design
+  href: https://artifacts.apis.io/cisco-expressway/errors/cisco-expressway-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cisco-expressway-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-expressway/conformance/cisco-expressway-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cisco-expressway-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/cisco-expressway/llms/cisco-expressway-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cisco-expressway-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/cisco-expressway/well-known/cisco-expressway-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cisco-expressway-security.txt
+- group: agent
+  href: https://artifacts.apis.io/cisco-expressway/well-known/cisco-expressway-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cisco-expressway-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-expressway/hosts/cisco-expressway-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cisco-expressway-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-expressway/vendors/cisco-expressway-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cisco-expressway-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/cisco-expressway/plans/cisco-expressway-plans-pricing.yml
   title: ''
@@ -439,6 +502,31 @@ common:
   title: ''
   type: Spectral
   url: rules/cisco-expressway-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/cisco-expressway/terms/cisco-expressway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cisco-expressway-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-expressway/privacy/cisco-expressway-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cisco-expressway-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-expressway/eligibility/cisco-expressway-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cisco-expressway-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cisco-expressway/ai-preferences/cisco-expressway-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cisco-expressway-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cisco-expressway/data-license/cisco-expressway-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cisco-expressway-data-license.yml
 created: '2024-01-01'
 description: API definitions for Cisco Expressway, a session border controller and firewall traversal solution for Unified Communications that provides secure remote and mobile access for collaboration workloads including video, voice, content, and presence. Programmatic access spans a REST API for configuration (/api/provisioning), a REST API for status and observability (/api/status), an SNMP MIB for metrics, and a legacy XML API for systems still in transition.
 finops:
@@ -482,18 +570,18 @@ modified: '2026-08-19'
 name: Cisco Expressway
 nav: Providers
 network: true
-overview: 'Cisco Expressway publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin Account API, Alarms API, Calls API, and 15 more. Tagged areas include Collaboration, Firewall Traversal, H.323, Session Border Controller, and SIP.
+overview: 'Cisco Expressway publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Admin Account API, Alarms API, Calls API, and 15 more. Tagged areas include Collaboration, Firewall Traversal, H.323, Session Border Controller, and SIP.
 
 
   The Cisco Expressway catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Cisco Expressway''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, signup flow, and 36 more developer resources.'
+  Cisco Expressway''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, signup flow, and 53 more developer resources.'
 plans:
 - name: Cisco Expressway Plans Pricing
   plan_count: 1
   slug: cisco-expressway-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Cisco Expressway Rate Limits
@@ -523,39 +611,58 @@ rules:
     warn: 3
   slug: cisco-expressway-rules
 score:
-  band: developing
-  composite: 52.9
+  band: strong
+  composite: 59.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 56.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.06
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 62.5
+    artifact_dirs: 38
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.5
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 39.5
-    contract_governance: 13.6
-    contract_quality: 63.4
+    access_clarity: 46.8
+    contract_governance: 22.0
+    contract_quality: 72.5
     developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 50.0
-  previous_composite: 52.9
+    discoverability: 83.9
+    operational_transparency: 47.6
+  previous_composite: 58.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 16
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

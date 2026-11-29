@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'Amwell''s Converge platform REST APIs, which Amwell states leverage HL7 FHIR and single sign-on, let partners embed and orchestrate virtual care — urgent, scheduled, behavioral, and specialty visits — '
@@ -129,6 +133,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/amwell-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/amwell/terms/amwell-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amwell-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amwell/privacy/amwell-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amwell-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amwell/compliance/amwell-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amwell-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amwell/eligibility/amwell-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amwell-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amwell/ai-preferences/amwell-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amwell-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amwell/data-license/amwell-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amwell-data-license.yml
 coverage:
   checked: '2026-08-15'
   detail: Amwell publishes no developer surface at all — developers.amwell.com is a wildcard vhost that answers 200 with the consumer Amwell "Online Care" sign-up app for any subdomain, including ones that do not exist — and the only stated route to the Converge API and telehealth SDK is emailing SDK@americanwell.com or the partner contact form.
@@ -155,7 +189,7 @@ network: true
 overview: 'Amwell is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, United States, Telehealth, Virtual Care, and FHIR.
 
 
-  Amwell''s developer surface includes documentation, engineering blog, support, authentication, and 13 more developer resources.'
+  Amwell''s developer surface includes documentation, engineering blog, support, authentication, and 19 more developer resources.'
 plans:
 - name: Amwell Plans Pricing
   plan_count: 0
@@ -166,10 +200,21 @@ rate_limits:
   name: Amwell Rate Limits
   slug: amwell-rate-limits
 score:
-  band: emerging
-  composite: 25.0
+  band: thin
+  composite: 26.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 12.1
+      score: 29.7
+      weight: 0.15
+    base: 24.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.95
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -177,12 +222,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 69.6
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -190,7 +235,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.0
+  previous_composite: 26.9
   provenance:
     conformance: first-party
   regulatory:
@@ -202,9 +247,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://public-api.cloverhealth.com
@@ -173,6 +177,31 @@ common:
   title: ''
   type: Website
   url: https://www.cloverhealth.com
+- group: commercial
+  href: https://artifacts.apis.io/clover-health/terms/clover-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clover-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clover-health/privacy/clover-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clover-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clover-health/eligibility/clover-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clover-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clover-health/ai-preferences/clover-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clover-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clover-health/data-license/clover-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clover-health-data-license.yml
 created: '2026-07-17'
 description: Clover Health is a Medicare Advantage health insurer that runs a public developer program built on healthcare interoperability standards. Its public FHIR R4 API exposes a Formulary service (covered drugs, tiers, and utilization management) and a Provider Directory service (practitioners, organizations, locations, healthcare services, and insurance plans), and a separate consent-based Patient Access API delivers a member's clinical and claims data in FHIR-native format via CareEvolution. The APIs implement the CMS Interoperability and Patient Access final rule (CMS-9115-F); Clover was the first payer to go live on a CMS-aligned/TEFCA network. Developers register for approved credentials and authenticate with HTTP Basic or a session cookie.
 image: https://cdn.cloverhealth.com/filer_cloudrun_public/img/live-tile-large-310x310.png
@@ -181,14 +210,14 @@ modified: '2026-10-06'
 name: Clover Health
 nav: Providers
 network: true
-overview: 'Clover Health publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Fhir R4 Formulary API and FHIR R4 ProviderDirectory API. Tagged areas include Company, Healthcare, Health Insurance, Medicare Advantage, and FHIR.
+overview: 'Clover Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Fhir R4 Formulary API and FHIR R4 ProviderDirectory API. Tagged areas include Company, Healthcare, Health Insurance, Medicare Advantage, and FHIR.
 
 
   The Clover Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Clover Health''s developer surface includes engineering blog, documentation, API reference, signup flow, support, authentication, and 19 more developer resources.'
-random_paper: 6
+  Clover Health''s developer surface includes engineering blog, documentation, API reference, signup flow, support, authentication, and 24 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -204,23 +233,34 @@ rules:
   slug: clover-health-rules
 score:
   band: developing
-  composite: 42.5
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.34
+      facet: regulatory
+      mean: 12.1
+      score: 34.4
+      weight: 0.15
+    base: 42.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.53
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 49.7
+    contract_quality: 54.1
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 41.3
+    operational_transparency: 9.5
+  previous_composite: 45.5
   provenance:
     conformance: derived
     contracts:
@@ -236,8 +276,8 @@ score:
     regime: Health
     regime_id: health
     score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

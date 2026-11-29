@@ -1,14 +1,13 @@
 ---
 access_model:
-  confidence: low
-  gated_conflict: 'x-api-posture: private but 3 published API entries'
-  label: Unknown
+  confidence: high
+  label: Paid · Contact sales
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
-  - authentication
-  - security
+  - https://www.zapmap.com/for-business/products/zapmap-spark
+  - https://www.zapmap.com/data-licensing
   trial: false
   try_now: false
 agent_readiness:
@@ -21,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Commercial charge point search API returning Zapmap's aggregated charging location data for over 50,000 public charging locations across the UK and Ireland — location, availability status (in use / ou
@@ -131,6 +134,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/zap-map
+- group: commercial
+  href: https://artifacts.apis.io/zapmap/terms/zapmap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zapmap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zapmap/privacy/zapmap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zapmap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zapmap/eligibility/zapmap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zapmap-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zapmap/ai-preferences/zapmap-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zapmap-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zapmap/data-license/zapmap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zapmap-data-license.yml
 created: '2026-07-27'
 description: 'Zapmap (Zapmap Limited, company number 05960749, Bristol, United Kingdom) operates the UK''s most comprehensive public electric-vehicle charging map and cross-network payment platform, covering 120,000+ charge points across 100+ charge point operators for 1.3 million registered drivers, and holds the Department for Transport contract to act as its electric vehicle chargepoint open data provider. It sits in the e-mobility data layer of the energy value chain, between the charge point operators legally obliged to publish open charge point data under the UK Public Charge Point Regulations 2023 and the drivers, automotive OEMs, fleets, e-mobility providers and government bodies that consume it. Its API posture is honestly commercial and closed: the Zapmap Spark suite (Search, Plan and Pay APIs) is described only on marketing product pages, with no developer portal, no public API reference, no machine-readable specification, no published authentication scheme and no self-serve signup
   — every route to access runs through a sales contact form and a data licence. The open data mandate in this market binds charge point operators, not Zapmap; the mandated open data that Zapmap aggregates is redistributed to DfT under contract and sold to the rest of the industry through the paid Insights product rather than published as an anonymous open feed. No consumer energy usage or billing API is offered — this is open-data-fed, closed-surface market data, with no consumer data right in play.'
@@ -143,13 +171,24 @@ network: true
 overview: 'Zapmap is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, United Kingdom, EV Charging, Electric Vehicles, and Charge Point Data.
 
 
-  Zapmap''s developer surface includes authentication, documentation, support, engineering blog, and 14 more developer resources.'
-random_paper: 1
+  Zapmap''s developer surface includes authentication, documentation, support, engineering blog, and 19 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 20.4
+  composite: 21.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    base: 21.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.39
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -157,7 +196,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 28.6
@@ -171,7 +210,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 20.4
+  previous_composite: 21.4
   provenance:
     conformance: derived
   regulatory:
@@ -179,9 +218,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -41,86 +44,362 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.3
-  scored_at: '2026-11-06'
+  score: 56.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 214
-  human_in_the_loop: 0
+- acting_count: 219
+  human_in_the_loop: 1
   name: Xero Agentic Access
-  operation_count: 466
+  operation_count: 478
   slug: xero-agentic-access
-  summary_line: 466 operations · 214 acting
+  summary_line: 478 operations · 219 acting · 1 human-in-the-loop
 api_count: 15
 apis:
 - baseURL: https://api.xero.com/api.xro/2.0
   baseurl_source: declared
   description: The Accounting API from Xero — 140 operation(s) for accounting.
   name: Xero Accounting API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List the chart of accounts
+    question: What bank and expense accounts exist in my Xero chart of accounts?
+  - id: createAccount
+    intent: Create an account in the chart of accounts
+    question: How do I add a new bank or expense account to the chart of accounts?
+  - id: getAccount
+    intent: Get one account from the chart of accounts
+    question: What type and status is a specific account in the chart of accounts?
+  - id: updateAccount
+    intent: Update an account in the chart of accounts
+    question: How do I rename an existing account in the chart of accounts?
+  - id: deleteAccount
+    intent: Delete an account from the chart of accounts
+    question: How do I remove an account from the chart of accounts?
+  - id: getAccountAttachments
+    intent: List attachments on an account
+    question: What files are attached to a chart of accounts entry?
+  - id: getAccountAttachmentById
+    intent: Download an account attachment by ID
+    question: How do I download a specific attachment from an account?
+  - id: getAccountAttachmentByFileName
+    intent: Download an account attachment by filename
+    question: Can I fetch an attached file on an accounts tab by its filename?
+  phrasing_ops: 237
   slug: xero-accounting-api
 - baseURL: https://api.xero.com/assets.xro/1.0
   baseurl_source: declared
   description: The Asset API from Xero — 4 operation(s) for asset.
   name: Xero Asset API
+  phrasing_intents:
+  - id: getAssets
+    intent: Search fixed assets
+    question: How do I find all fixed assets in a Xero tenant?
+  - id: createAsset
+    intent: Add a fixed asset
+    question: How do I record a new piece of equipment as a fixed asset?
+  - id: getAssetById
+    intent: Get a fixed asset
+    question: How do I look up one fixed asset by its ID?
+  - id: getAssetTypes
+    intent: List fixed asset types
+    question: What asset types are defined in my fixed asset setup?
+  - id: createAssetType
+    intent: Add a fixed asset type
+    question: How do I create a new asset type for equipment?
+  - id: getAssetSettings
+    intent: Get fixed asset settings
+    question: What fixed asset settings are configured in my tenant?
+  phrasing_ops: 6
   slug: xero-asset-api
 - baseURL: https://api.xero.com/files.xro/1.0
   baseurl_source: declared
   description: Operations available to regular developers
   name: Xero Files API
+  phrasing_intents:
+  - id: getFiles
+    intent: List files in the Files app
+    question: Which files are in my Xero Files account?
+  - id: uploadFile
+    intent: Upload a file to the Files inbox
+    question: How do I upload a scanned invoice into the Files inbox?
+  - id: getFile
+    intent: Get a file by ID
+    question: What are the details of one file in Files?
+  - id: updateFile
+    intent: Update a file's properties
+    question: Can I change the name or folder of an existing file?
+  - id: deleteFile
+    intent: Delete a file
+    question: How do I delete a file from Files?
+  - id: uploadFileToFolder
+    intent: Upload a file to a folder
+    question: Can I save an uploaded file directly into a folder?
+  - id: getFileContent
+    intent: Download a file's content
+    question: How do I download the actual content of a file?
+  - id: getFileAssociations
+    intent: List what a file is attached to
+    question: Which invoices or contacts is a file attached to?
+  phrasing_ops: 18
   slug: xero-files-api
 - baseURL: https://api.xero.com/finance.xro/1.0
   baseurl_source: declared
   description: The Finance API from Xero — 8 operation(s) for finance.
   name: Xero Finance API
+  phrasing_intents:
+  - id: getCashValidation
+    intent: Summarize a customer's cash position
+    question: What is the total cash balance across all accounts for a customer?
+  - id: getFinancialStatementBalanceSheet
+    intent: Get a customer's balance sheet
+    question: What is a customer's financial position at a point in time?
+  - id: getFinancialStatementCashflow
+    intent: Get a customer's cash flow statement
+    question: How much cash has a customer generated from operations, investing and financing?
+  - id: getFinancialStatementProfitAndLoss
+    intent: Get a customer's profit and loss statement
+    question: What are a customer's year-to-date income and expenses?
+  - id: getFinancialStatementTrialBalance
+    intent: Get a customer's trial balance
+    question: Which accounts make up a customer's trial balance at a point in time?
+  - id: getFinancialStatementContactsRevenue
+    intent: Get revenue by customer and supplier
+    question: Which customers and suppliers have generated the most revenue for a customer?
+  - id: getFinancialStatementContactsExpense
+    intent: Get expenses by customer and supplier
+    question: Which customers and suppliers have incurred the most expenses for a customer?
+  - id: getBankStatementAccounting
+    intent: Get bank statement data with matching accounting
+    question: Can I see a customer's bank statement transactions along with the invoices and bills they reconcile to?
+  phrasing_ops: 8
   slug: xero-finance-api
 - baseURL: https://api.xero.com
   baseurl_source: declared
   description: The Identity API from Xero — 2 operation(s) for identity.
   name: Xero Identity API
+  phrasing_intents:
+  - id: getConnections
+    intent: List my connections to tenants
+    question: Which Xero tenants have I connected to?
+  - id: deleteConnection
+    intent: Disconnect a tenant connection
+    question: How do I disconnect from a Xero tenant?
+  phrasing_ops: 2
   slug: xero-identity-api
 - baseURL: https://api.xero.com/payroll.xro/1.0
   baseurl_source: declared
   description: Operations available to regular developers
   name: Xero PayrollAu API
+  phrasing_intents:
+  - id: getEmployees
+    intent: List payroll employees
+    question: Which employees are set up in my Australian payroll?
+  - id: createEmployee
+    intent: Add a payroll employee
+    question: How do I add a new employee to the Australian payroll?
+  - id: getEmployee
+    intent: Get an employee's payroll record
+    question: What are the details of one Australian payroll employee?
+  - id: updateEmployee
+    intent: Update an employee's payroll record
+    question: How do I change an existing employee's payroll details?
+  - id: getLeaveApplications
+    intent: List leave applications
+    question: Which leave applications have been submitted in my Australian payroll?
+  - id: createLeaveApplication
+    intent: Submit a leave application
+    question: How do I submit a leave request for an Australian employee?
+  - id: getLeaveApplicationsV2
+    intent: List leave applications with requests
+    question: Can I see leave applications along with the leave requests they cover?
+  - id: getLeaveApplication
+    intent: Get a leave application
+    question: What are the details of one Australian leave application?
+  phrasing_ops: 32
   slug: xero-payrollau-api
 - baseURL: https://api.xero.com/payroll.xro/2.0
   baseurl_source: declared
   description: The PayrollNz API from Xero — 46 operation(s) for payrollnz.
   name: Xero PayrollNz API
+  phrasing_intents:
+  - id: getEmployees
+    intent: List employees
+    question: How do I pull all the employees on my New Zealand payroll?
+  - id: createEmployee
+    intent: Add an employee
+    question: How do I add a new employee to the payroll?
+  - id: getEmployee
+    intent: Get an employee
+    question: How do I look up one employee's record by ID?
+  - id: updateEmployee
+    intent: Update an employee
+    question: How do I change an existing employee's address or phone number?
+  - id: createEmployment
+    intent: Record an employee's employment
+    question: How do I record when an employee started working?
+  - id: getEmployeeTax
+    intent: Get an employee's tax records
+    question: How do I see an employee's tax code and KiwiSaver setup?
+  - id: updateEmployeeTax
+    intent: Update an employee's tax records
+    question: How do I change an employee's tax code?
+  - id: getEmployeeOpeningBalances
+    intent: Get an employee's opening balances
+    question: How do I see an employee's opening balances for leave and pay?
+  phrasing_ops: 71
   slug: xero-payrollnz-api
 - baseURL: https://api.xero.com/payroll.xro/2.0
   baseurl_source: declared
   description: The PayrollUk API from Xero — 47 operation(s) for payrolluk.
   name: Xero PayrollUk API
+  phrasing_intents:
+  - id: getEmployees
+    intent: List employees
+    question: How do I get a list of all employees in a UK payroll tenant?
+  - id: createEmployee
+    intent: Add an employee
+    question: How do I add a new employee to a UK payroll?
+  - id: getEmployee
+    intent: Get an employee
+    question: How do I look up one employee by ID?
+  - id: updateEmployee
+    intent: Update an employee
+    question: How do I change an employee's address or phone number?
+  - id: createEmployment
+    intent: Add an employment record
+    question: How do I record an employee's start date and payroll calendar?
+  - id: getEmployeeTax
+    intent: Get an employee's tax records
+    question: How do I pull an employee's tax records?
+  - id: getEmployeeOpeningBalances
+    intent: Get an employee's opening balances
+    question: How do I see an employee's opening balances for statutory pay?
+  - id: createEmployeeOpeningBalances
+    intent: Create an employee's UK opening balances
+    question: How do I record the statutory pay an employee already received before their first pay run?
+  phrasing_ops: 69
   slug: xero-payrolluk-api
 - baseURL: https://api.xero.com/projects.xro/2.0
   baseurl_source: declared
   description: The Project API from Xero — 7 operation(s) for project.
   name: Xero Project API
+  phrasing_intents:
+  - id: getProjects
+    intent: List projects
+    question: How do I list all projects in a Xero tenant?
+  - id: createProject
+    intent: Create a project
+    question: How do I create a new project for a client?
+  - id: getProject
+    intent: Get a project
+    question: How do I look up one project by its ID?
+  - id: updateProject
+    intent: Update a project
+    question: How do I change the name or deadline of an existing project?
+  - id: patchProject
+    intent: Change a project's status
+    question: How do I close a project by setting its status?
+  - id: getProjectUsers
+    intent: List users on projects
+    question: Who are the users assigned to projects?
+  - id: getTasks
+    intent: List tasks on a project
+    question: How do I list every task on a project?
+  - id: createTask
+    intent: Add a task to a project
+    question: How do I add a new task to a project?
+  phrasing_ops: 16
   slug: xero-project-api
 - description: OAuth 2.0 connections endpoint for listing the Xero tenants authorized under an access token.
   name: Xero Connections API
   slug: connections
-- baseURL: https://api.xero.com/api.xro/2.0
-  baseurl_source: declared
+- baseURL: https://api.xero.com/accountdata.xro/1.0
+  baseurl_source: contract
   description: The AccountData API from Xero — 3 operation(s) for accountdata.
   name: Xero Account Data API
+  phrasing_intents:
+  - id: getAccountBalances
+    intent: Get general ledger account balances as at a date
+    question: What was the balance of each general ledger account on a given date?
+  - id: getAccountMovements
+    intent: Get general ledger account movements over a date range
+    question: How much did each general ledger account move between two dates?
+  - id: getAccountTransactions
+    intent: Get general ledger transactions between two dates
+    question: What transactions posted to general ledger accounts between two dates?
+  phrasing_ops: 3
   slug: xero-accountdata-api
-- baseURL: https://api.xero.com/api.xro/2.0
-  baseurl_source: declared
+- baseURL: https://api.xero.com/bankfeeds.xro/2.0
+  baseurl_source: contract
   description: The FeedConnections API from Xero — 5 operation(s) for feedconnections.
   name: Xero Feed Connections API
+  phrasing_intents:
+  - id: getFeedConnections
+    intent: List bank feed connections
+    question: Which bank feeds are connected to my organisation?
+  - id: getFeedConnection
+    intent: Get a bank feed connection
+    question: What account does a specific feed connection point to?
+  - id: createFeedConnectionsForExistingAccounts
+    intent: Connect feeds to existing bank accounts
+    question: How do I connect a bank feed to an account I already hold?
+  - id: createFeedConnectionsForNewAccounts
+    intent: Create bank accounts and connect feeds
+    question: Can I create a new bank account and connect a feed to it in one step?
+  - id: deleteFeedConnections
+    intent: Disconnect bank feeds
+    question: How do I stop a bank feed without deleting the account?
+  phrasing_ops: 5
   slug: xero-feedconnections-api
-- baseURL: https://api.xero.com/api.xro/2.0
-  baseurl_source: declared
+- baseURL: https://api.xero.com/appstore/2.0
+  baseurl_source: contract
   description: The App Store API from Xero — 4 operation(s) for app store.
   name: Xero App Store API
+  phrasing_intents:
+  - id: getSubscription
+    intent: Get a subscription
+    question: What are the details of a subscription I'm billing?
+  - id: postUsageRecords
+    intent: Record metered usage
+    question: How do I bill customers for usage of a metered plan?
+  - id: putUsageRecords
+    intent: Update a usage record
+    question: Can I correct a usage record I already sent?
+  - id: getUsageRecords
+    intent: List a subscription's usage records
+    question: How much has a customer used so far?
+  phrasing_ops: 4
   slug: xero-app-store-api
-- baseURL: https://api.xero.com/api.xro/2.0
-  baseurl_source: declared
+- baseURL: https://api.xero.com/bankfeeds.xro/1.0
+  baseurl_source: contract
   description: The Bank Feeds API from Xero — 5 operation(s) for bank feeds.
   name: Xero Bank Feeds API
+  phrasing_intents:
+  - id: getFeedConnections
+    intent: Search bank feed connections
+    question: Which bank feed connections are available for my bank feeds partner?
+  - id: createFeedConnections
+    intent: Create bank feed connections
+    question: How do I register a new bank feed connection for a partner?
+  - id: getFeedConnection
+    intent: Get a bank feed connection
+    question: What are the details of one feed connection?
+  - id: deleteFeedConnections
+    intent: Delete bank feed connections
+    question: How do I remove a bank feed connection?
+  - id: getStatements
+    intent: List bank feed statements
+    question: What bank statements have been received for my feed connections?
+  - id: createStatements
+    intent: Create bank feed statements
+    question: How do I post a new bank statement through the feed connections API?
+  - id: getStatement
+    intent: Get a bank statement
+    question: What does one bank statement contain?
+  phrasing_ops: 7
   slug: xero-bank-feeds-api
 artifact_total: 839
 asyncapis:
@@ -509,6 +788,36 @@ common:
   title: ''
   type: Leadership
   url: https://www.xero.com/about/team/
+- group: operate
+  href: https://artifacts.apis.io/xero/deprecation/xero-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/xero-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/xero/terms/xero-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xero-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xero/privacy/xero-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xero-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xero/eligibility/xero-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xero-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/xero/ai-preferences/xero-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/xero-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/xero/data-license/xero-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xero-data-license.yml
 created: '2024-11-07'
 description: Xero is a cloud-based accounting software platform that helps small and medium-sized businesses manage their finances. Xero provides a comprehensive developer platform with OAuth 2.0 APIs for accounting, payroll, assets, projects, files, bank feeds, and identity management. The Xero API enables third-party integrations to build custom accounting apps, automations, and business tools. Xero supports SDKs for .NET, Java, Node.js, PHP, Ruby, Python, and provides an MCP server for AI-assisted accounting workflows.
 examples:
@@ -2865,13 +3174,13 @@ modified: '2026-10-20'
 name: Xero
 nav: Providers
 network: true
-overview: 'Xero publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting API, Asset API, Files API, and 11 more. Tagged areas include Accounting, Bank Feeds, Finance, Financial Services, and Invoicing.
+overview: 'Xero publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accounting API, Asset API, Files API, and 11 more. Tagged areas include Accounting, Bank Feeds, Finance, Financial Services, and Invoicing.
 
 
   The Xero catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Xero''s developer surface includes CLI, changelog, sandbox, signup flow, authentication, developer portal, documentation, and 57 more developer resources.'
+  Xero''s developer surface includes CLI, changelog, sandbox, signup flow, authentication, developer portal, documentation, and 63 more developer resources.'
 plans:
 - name: Xero Plans Pricing
   plan_count: 5
@@ -2879,7 +3188,7 @@ plans:
 - name: Xero Price Estimates
   plan_count: 0
   slug: xero-price-estimates
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 7
   name: Xero Rate Limits
@@ -2941,28 +3250,51 @@ scopes:
   summary_line: 68 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 82.4
+  composite: 87.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.32
+      facet: regulatory
+      mean: 18.8
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 83.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 87.18
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 51
     catalog_earned: 109.5
     catalog_earned_first_party: 42.0
     catalog_gap: 5.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 0.0
   facets:
-    access_clarity: 72.4
+    access_clarity: 83.0
     contract_governance: 86.4
-    contract_quality: 75.7
-    developer_ergonomics: 79.2
-    discoverability: 81.7
-    operational_transparency: 82.9
+    contract_quality: 75.9
+    developer_ergonomics: 81.5
+    discoverability: 93.3
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - new-zealand
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 85.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 87.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2979,8 +3311,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

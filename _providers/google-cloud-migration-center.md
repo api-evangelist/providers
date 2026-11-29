@@ -1,77 +1,67 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Paid · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: paid
   public: false
   source:
-  - plans
+  - finops
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: derived
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 68
   human_in_the_loop: 0
   name: Google Cloud Migration Center Agentic Access
-  operation_count: 10
+  operation_count: 119
   slug: google-cloud-migration-center-agentic-access
-  summary_line: 10 operations · 5 acting
-api_count: 1
+  summary_line: 119 operations · 68 acting
+api_count: 2
 apis:
 - baseURL: https://migrationcenter.googleapis.com
   baseurl_source: declared
-  description: Operations for managing discovered infrastructure assets
-  name: Google Cloud Migration Center Assets API
-  slug: google-cloud-migration-center-assets-api
-- baseURL: https://migrationcenter.googleapis.com
-  baseurl_source: declared
-  description: Operations for organizing assets into groups
-  name: Google Cloud Migration Center Groups API
-  slug: google-cloud-migration-center-groups-api
-- baseURL: https://migrationcenter.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing migration preference configurations
-  name: Google Cloud Migration Center PreferenceSets API
-  slug: google-cloud-migration-center-preferencesets-api
-- baseURL: https://migrationcenter.googleapis.com
-  baseurl_source: declared
-  description: Operations for importing asset data from external sources
-  name: Google Cloud Migration Center Import Jobs API
-  slug: google-cloud-migration-center-import-jobs-api
-artifact_total: 24
+  description: The Projects API from Google Cloud Migration Center — 75 operation(s) for projects.
+  name: Google Cloud Migration Center Projects API
+  slug: google-cloud-migration-center-projects-api
+artifact_total: 33
 collections:
 - collection_type: postman
   name: Google Cloud Migration Center Google Migration Center Assets API
@@ -101,11 +91,102 @@ collections:
   name: Google Cloud Migration Center Google Migration Center API
   slug: open-migration-center-api
 common:
-- group: commercial
-  href: https://artifacts.apis.io/google-cloud-migration-center/plans/google-cloud-migration-center-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-migration-center/rules/google-cloud-migration-center-rules.yml
   title: ''
-  type: Plans
-  url: plans/google-cloud-migration-center-plans-pricing.yml
+  type: Spectral
+  url: rules/google-cloud-migration-center-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-migration-center/rules/google-cloud-migration-center-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-migration-center-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-migration-center/vocabulary/google-cloud-migration-center-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-migration-center-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-migration-center/data-model/google-cloud-migration-center-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-migration-center-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-migration-center/changelog/google-cloud-migration-center-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-migration-center-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-migration-center/conventions/google-cloud-migration-center-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/google-cloud-migration-center-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-migration-center/conventions/google-cloud-migration-center-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-migration-center-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://cloud.google.com/migration-center/docs/deprecations
+- group: design
+  href: https://artifacts.apis.io/google-cloud-migration-center/lifecycle/google-cloud-migration-center-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-migration-center-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-migration-center/errors/google-cloud-migration-center-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-migration-center-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-migration-center/conformance/google-cloud-migration-center-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-migration-center-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-migration-center/llms/google-cloud-migration-center-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-migration-center-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-migration-center/well-known/google-cloud-migration-center-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-migration-center-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-migration-center/well-known/google-cloud-migration-center-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-migration-center-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-migration-center/hosts/google-cloud-migration-center-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-migration-center-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-migration-center/packages/google-cloud-migration-center-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-migration-center-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-migration-center/packages/google-cloud-migration-center-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-migration-center-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-936399807:1794450187984946
 - group: operate
   href: https://artifacts.apis.io/google-cloud-migration-center/rate-limits/google-cloud-migration-center-rate-limits.yml
   title: ''
@@ -165,14 +246,14 @@ common:
   title: ''
   type: Documentation
   url: https://cloud.google.com/migration-center/docs
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://cloud.google.com/migration-center/docs/release-notes
 - group: auth
   title: ''
   type: Authentication
   url: https://cloud.google.com/docs/authentication
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://cloud.google.com/migration-center/pricing
 - group: commercial
   title: ''
   type: TermsOfService
@@ -185,15 +266,31 @@ common:
   title: ''
   type: StatusPage
   url: https://status.cloud.google.com/
-- group: operate
-  title: ''
-  type: Support
-  url: https://cloud.google.com/migration-center/docs/support
 - group: design
   href: https://artifacts.apis.io/google-cloud-migration-center/json-ld/google-cloud-migration-center-context.jsonld
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-migration-center-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-migration-center/terms/google-cloud-migration-center-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-migration-center-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-migration-center/eligibility/google-cloud-migration-center-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-migration-center-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-cloud-migration-center/ai-preferences/google-cloud-migration-center-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-cloud-migration-center-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-migration-center/data-license/google-cloud-migration-center-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-migration-center-data-license.yml
 created: '2026-03-13'
 description: Google Cloud Migration Center is a unified platform that helps accelerate end-to-end cloud migration journeys from on-premises or other cloud environments to Google Cloud. It provides discovery, assessment, and planning tools to help organizations understand their existing infrastructure and plan optimal migration strategies.
 finops:
@@ -209,6 +306,39 @@ json_schemas:
 - name: Google Cloud Migration Center Asset
   property_count: 8
   slug: google-cloud-migration-center-asset
+- name: AssetsExportJob
+  property_count: 11
+  slug: google-cloud-migration-center-assets-export-job
+- name: CloneJob
+  property_count: 9
+  slug: google-cloud-migration-center-clone-job
+- name: CutoverJob
+  property_count: 11
+  slug: google-cloud-migration-center-cutover-job
+- name: DatacenterConnector
+  property_count: 14
+  slug: google-cloud-migration-center-datacenter-connector
+- name: DiscoveryClient
+  property_count: 15
+  slug: google-cloud-migration-center-discovery-client
+- name: ImageImportJob
+  property_count: 11
+  slug: google-cloud-migration-center-image-import-job
+- name: ImportJob
+  property_count: 10
+  slug: google-cloud-migration-center-import-job
+- name: MigratingVm
+  property_count: 24
+  slug: google-cloud-migration-center-migrating-vm
+- name: Operation
+  property_count: 5
+  slug: google-cloud-migration-center-operation
+- name: Source
+  property_count: 11
+  slug: google-cloud-migration-center-source
+- name: UtilizationReport
+  property_count: 10
+  slug: google-cloud-migration-center-utilization-report
 jsonld:
 - class_count: 0
   name: Google Cloud Migration Center Context
@@ -219,20 +349,20 @@ modified: '2026-05-19'
 name: Google Cloud Migration Center
 nav: Providers
 network: true
-overview: 'Google Cloud Migration Center publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Groups API, PreferenceSets API, and 1 more. Tagged areas include Cloud Migration, Discovery, Infrastructure, Migration, and Planning.
+overview: 'Google Cloud Migration Center publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Projects API. Tagged areas include Cloud Migration, Discovery, Infrastructure, Migration, and Planning.
 
 
-  The Google Cloud Migration Center catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Migration Center catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Migration Center''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 15 more developer resources.'
+  Google Cloud Migration Center''s developer surface includes changelog, sandbox, authentication, developer portal, getting-started guide, documentation, and 37 more developer resources.'
 plans:
 - name: Google Cloud Migration Center Plans Pricing
-  plan_count: 3
+  plan_count: 0
   slug: google-cloud-migration-center-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
-- limit_count: 5
+- limit_count: 2
   name: Google Cloud Migration Center Rate Limits
   slug: google-cloud-migration-center-rate-limits
 rules:
@@ -247,45 +377,76 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-migration-center-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Google Cloud Migration Center API Rules
+  rule_count: 65
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 7
+  slug: google-cloud-migration-center-rules
 scopes:
 - name: Google Cloud Migration Center Scopes
   scope_count: 1
   slug: google-cloud-migration-center-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 44.2
+  band: strong
+  composite: 59.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.73
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 56.7
-    catalog_earned_first_party: 0.0
-    catalog_gap: 58.4
+    artifact_dirs: 40
+    catalog_earned: 64.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 9.8
-    contract_quality: 56.1
-    developer_ergonomics: 44.0
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 44.2
+    access_clarity: 38.3
+    contract_governance: 22.0
+    contract_quality: 69.4
+    developer_ergonomics: 58.3
+    discoverability: 83.9
+    operational_transparency: 69.0
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
+      marker_coverage: 16.7
+      total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

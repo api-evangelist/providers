@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -213,6 +217,31 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/nowsta/
+- group: commercial
+  href: https://artifacts.apis.io/nowsta/terms/nowsta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nowsta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nowsta/privacy/nowsta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nowsta-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nowsta/eligibility/nowsta-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nowsta-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nowsta/ai-preferences/nowsta-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nowsta-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nowsta/data-license/nowsta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nowsta-data-license.yml
 created: '2026-08-01'
 description: Nowsta is a Brooklyn, New York workforce management platform for hourly, gig and contingent labor, used by more than 25,000 teams across hospitality and food service, events and venues, healthcare, logistics and distribution, education and retail. The platform covers the full shift lifecycle - talent sourcing and onboarding with a built-in ATS, AI-assisted shift scheduling with demand forecasting and templates, GPS/geofenced time and attendance with automated alerts and timesheet approval, labor-cost and compliance reporting, and payroll/accounting handoff - alongside a vendor management module for coordinating staffing agencies. Workers use a dedicated iOS/Android app and the my.nowsta.com portal to claim shifts, set availability and clock in; coordinators work in app.nowsta.com. For partners, Nowsta publishes an allow-listed Integration API that lets an upstream system (event management, CRM, catering or venue software) publish events, shifts, positions, venues, clients, uniforms
   and workers into Nowsta in bulk.
@@ -222,14 +251,14 @@ modified: '2026-10-06'
 name: Nowsta
 nav: Providers
 network: true
-overview: 'Nowsta publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clients API, Events API, Positions API, and 3 more. Tagged areas include Workforce Management, staff-scheduling, shift-scheduling, Time and Attendance, and Hourly Workforce.
+overview: 'Nowsta publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Clients API, Events API, Positions API, and 3 more. Tagged areas include Workforce Management, Staff Scheduling, Shift Scheduling, Time and Attendance, and Hourly Workforce.
 
 
   The Nowsta catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nowsta''s developer surface includes engineering blog, API reference, support, and 27 more developer resources.'
-random_paper: 20
+  Nowsta''s developer surface includes engineering blog, API reference, support, and 32 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -245,9 +274,26 @@ rules:
   slug: nowsta-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.2
+      facet: regulatory
+      mean: 18.8
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.82
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -255,13 +301,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 54.5
+    contract_quality: 59.3
     developer_ergonomics: 32.7
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 33.0
+    operational_transparency: 19.0
+  previous_composite: 35.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -277,9 +323,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -303,14 +349,14 @@ skills:
 slug: nowsta
 tags:
 - Workforce Management
-- staff-scheduling
-- shift-scheduling
+- Staff Scheduling
+- Shift Scheduling
 - Time and Attendance
 - Hourly Workforce
-- GigWork
-- event-staffing
+- Gig Work
+- Event Staffing
 - Hospitality
-- staffing-agency
+- Staffing Agency
 - Vendor Management
 - Payroll
 - Human Resources

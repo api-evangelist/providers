@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 16
 common:
@@ -168,17 +172,28 @@ overview: 'BetaPage is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
   BetaPage''s developer surface includes developer portal, engineering blog, support, pricing, FAQ, and 13 more developer resources.'
 plans:
-- name: Betapage Plans Pricing
+- name: BetaPage Plans Pricing
   plan_count: 4
   slug: betapage-plans-pricing
-random_paper: 9
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Betapage Rate Limits
+  name: BetaPage Rate Limits
   slug: betapage-rate-limits
 score:
   band: emerging
-  composite: 20.3
+  composite: 17.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 17.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.31
   coverage:
     artifact_dirs: 9
     catalog_earned: 39.0
@@ -188,21 +203,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 10.7
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 20.3
+    operational_transparency: 4.8
+  previous_composite: 17.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -211,7 +227,7 @@ score:
 screenshot: https://apis.io/screenshots/betapage/betapage-2026-06-20T173155.png
 security:
 - kind: domain-security
-  name: Betapage Domain Security
+  name: BetaPage Domain Security
   slug: betapage-domain-security
   summary_line: TLSv1.3
 slug: betapage

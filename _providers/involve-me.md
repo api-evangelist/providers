@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
+  score: 46.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'A live, OAuth-protected Model Context Protocol server that involve.me serves from its own infrastructure and advertises through RFC 9728 protected-resource metadata on www.involve.me. SCOPE: it expose'
@@ -199,12 +203,22 @@ common:
   title: ''
   type: DataModel
   url: data-model/involve-me-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/involve-me/privacy/involve-me-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/involve-me-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/involve-me/compliance/involve-me-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/involve-me-compliance.yml
 created: '2026-08-12'
 description: 'involve.me is an AI quiz, form and funnel builder with built-in email automation and a lightweight CRM, operated by stereosense GmbH and used by marketing teams to capture, qualify and follow up on leads. Customers build quizzes, assessments, calculators, product finders, landing pages, surveys and payment pages in a no-code editor, publish them as a hosted page or an embedded widget, and route submissions into 55+ native CRM and email destinations. Its programmable surface is deliberately narrow: there is no public REST API and no OpenAPI, and the only machine-addressable paths are an outbound webhook that fires when a participant completes a funnel (Scale plan and above), a copy-paste JavaScript embed loader, Zapier and Make connectors, and an OAuth-protected Model Context Protocol server that exposes the marketing website''s Statamic CMS rather than the product itself.'
 finops:
 - has_sources: true
   method: derived
-  name: Involve Me Finops
+  name: involve.me Finops
   primary_unit: user
   service_category: ''
   slug: involve-me-finops
@@ -225,29 +239,40 @@ overview: 'involve.me is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The involve.me catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  involve.me''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 25 more developer resources.'
+  involve.me''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 27 more developer resources.'
 plans:
-- name: Involve Me Plans Pricing
+- name: involve.me Plans Pricing
   plan_count: 10
   slug: involve-me-plans-pricing
-- name: Involve Me Price Estimates
+- name: involve.me Price Estimates
   plan_count: 0
   slug: involve-me-price-estimates
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Involve Me Rate Limits
+  name: involve.me Rate Limits
   slug: involve-me-rate-limits
 scopes:
-- name: Involve Me Scopes
+- name: involve.me Scopes
   scope_count: 21
   slug: involve-me-scopes
   summary_line: 21 scopes
 score:
-  band: strong
-  composite: 54.4
+  band: developing
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 48.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.8
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -255,12 +280,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 28.6
     discoverability: 75.0
-    operational_transparency: 36.8
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -269,7 +294,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 54.4
+  previous_composite: 52.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -279,8 +304,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -289,19 +314,19 @@ score:
 screenshot: https://apis.io/screenshots/involve-me/involve-me-2026-08-17T081000.png
 security:
 - kind: authentication
-  name: Involve Me Authentication
+  name: involve.me Authentication
   slug: involve-me-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Involve Me Domain Security
+  name: involve.me Domain Security
   slug: involve-me-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Involve Me Vulnerability Disclosure
+  name: involve.me Vulnerability Disclosure
   slug: involve-me-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Involve Me Trust Center
+  name: involve.me Trust Center
   slug: involve-me-trust-center
   summary_line: SOC 2 Type II, GDPR
 slug: involve-me

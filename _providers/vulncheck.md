@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.8
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.vulncheck.com/v3
@@ -201,12 +205,37 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/vulncheck-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/vulncheck/terms/vulncheck-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vulncheck-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vulncheck/privacy/vulncheck-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vulncheck-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vulncheck/eligibility/vulncheck-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vulncheck-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vulncheck/ai-preferences/vulncheck-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vulncheck-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vulncheck/data-license/vulncheck-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vulncheck-data-license.yml
 created: '2026-09-04'
 description: VulnCheck is an exploit and vulnerability intelligence company that supplies machine-readable data on known exploited vulnerabilities, exploit maturity, threat-actor activity, initial-access exploitation, IP and target intelligence, CPE/PURL identity and vendor advisories. Its Exploit & Vulnerability Intelligence platform enriches CVE records ahead of NIST NVD, publishes the VulnCheck KEV catalog, and exposes everything through a 521-operation REST API at api.vulncheck.com/v3 covering 490+ named indices, alongside a Go SDK, Python SDK, a scripting/agent-oriented CLI, an MCP server and a published Claude Code agent skill. A free Community tier provides VulnCheck KEV and NVD++ data.
 finops:
 - has_sources: true
   method: derived
-  name: Vulncheck Finops
+  name: VulnCheck Finops
   primary_unit: ''
   service_category: ''
   slug: vulncheck-finops
@@ -221,21 +250,21 @@ modified: '2026-10-06'
 name: VulnCheck
 nav: Providers
 network: true
-overview: 'VulnCheck publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Endpoints API and Indices API. Tagged areas include Company, Security, Vulnerability Intelligence, Exploit Intelligence, and Threat Intelligence.
+overview: 'VulnCheck publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Endpoints API and Indices API. Tagged areas include Company, Security, Vulnerability Intelligence, Exploit Intelligence, and Threat Intelligence.
 
 
   The VulnCheck catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  VulnCheck''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, changelog, and 25 more developer resources.'
+  VulnCheck''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, changelog, and 30 more developer resources.'
 plans:
-- name: Vulncheck Plans Pricing
+- name: VulnCheck Plans Pricing
   plan_count: 1
   slug: vulncheck-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: Vulncheck Rate Limits
+  name: VulnCheck Rate Limits
   slug: vulncheck-rate-limits
 rules:
 - authorship: generated
@@ -252,9 +281,26 @@ rules:
   slug: vulncheck-rules
 score:
   band: strong
-  composite: 57.2
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.67
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 57.5
     catalog_earned_first_party: 16.0
     catalog_gap: 57.5
@@ -262,18 +308,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 47.8
+    contract_quality: 57.4
     developer_ergonomics: 78.6
     discoverability: 71.7
-    operational_transparency: 57.9
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.2
+  previous_composite: 60.7
   provenance:
     conformance: derived
     contracts:
@@ -289,8 +335,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -298,15 +344,15 @@ score:
 screenshot: https://apis.io/screenshots/vulncheck/vulncheck-2026-10-11T133225.png
 security:
 - kind: authentication
-  name: Vulncheck Authentication
+  name: VulnCheck Authentication
   slug: vulncheck-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Vulncheck Domain Security
+  name: VulnCheck Domain Security
   slug: vulncheck-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Vulncheck Vulnerability Disclosure
+  name: VulnCheck Vulnerability Disclosure
   slug: vulncheck-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

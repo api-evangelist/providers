@@ -18,24 +18,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.0
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The publishing half of the standard — the JSON manifest a domain serves at /.well-known/ai-catalog.json declaring who the host is and what agentic resources it offers, each entry typed by media type, '
@@ -176,6 +180,16 @@ common:
   title: ''
   type: GettingStarted
   url: https://agenticresourcediscovery.org/get_started/
+- group: commercial
+  href: https://artifacts.apis.io/agentic-resource-discovery/terms/agentic-resource-discovery-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentic-resource-discovery-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentic-resource-discovery/data-license/agentic-resource-discovery-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentic-resource-discovery-data-license.yml
 created: 2026-05-19 00:00:00+00:00
 description: 'Agentic Resource Discovery (ARD) is a proposed open standard for the discovery layer that sits in front of every agentic protocol — the step before invocation, where a client asks "what is available for this task?" and gets back a ranked set of MCP servers, agent cards, skills, workflows and APIs it could use. Publishers describe their resources once in an AI Catalog manifest at /.well-known/ai-catalog.json on their own domain, anchored by a urn:air: URN derived from that domain; independent discovery services crawl those manifests and expose them through a small REST interface whose only mandatory endpoint is POST /search. It deliberately does not execute anything — MCP, A2A and OpenAPI keep that job — and it deliberately does not try to be the one registry, inverting the submit-to-a-registry model in favour of publish-to-your-own-domain. Published as a v0.9 draft proposal on 28 May 2026 under Apache 2.0 by three authors at Microsoft, Google and Hugging Face, with a contributors
   wall of eleven organizations. It has no foundation, no charter, no participant roster and no working groups; it does have nine public architecture decision records and an official conformance CLI. This repo profiles it as a coalition with artifacts, and measures the distance between the specification and the endpoint.'
@@ -185,18 +199,18 @@ json_schemas:
   property_count: 3
   slug: ai-catalog.schema
 layout: provider
-modified: 2026-07-31
+modified: '2026-07-31'
 name: Agentic Resource Discovery (ARD)
 nav: Providers
 network: true
-overview: 'Agentic Resource Discovery (ARD) publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Explore API, Search API, and 1 more. Tagged areas include Agentic Resource Discovery, ARD, AI Catalog, Agent Discovery, and Discovery.
+overview: 'Agentic Resource Discovery (ARD) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Agents API, Explore API, Search API, and 1 more. Tagged areas include Agentic Resource Discovery, ARD, AI Catalog, Agent Discovery, and Discovery.
 
 
   The Agentic Resource Discovery (ARD) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agentic Resource Discovery (ARD)''s developer surface includes FAQ, getting-started guide, and 26 more developer resources.'
-random_paper: 13
+  Agentic Resource Discovery (ARD)''s developer surface includes FAQ, getting-started guide, and 28 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -212,23 +226,40 @@ rules:
   slug: agentic-resource-discovery-rules
 score:
   band: thin
-  composite: 26.4
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.97
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 41.9
     catalog_earned_first_party: 0.0
     catalog_gap: 73.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 49.3
+    contract_quality: 58.8
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 28.9
-  previous_composite: 25.2
+    operational_transparency: 28.6
+  previous_composite: 30.0
   provenance:
     conformance: first-party
     contracts:
@@ -242,8 +273,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

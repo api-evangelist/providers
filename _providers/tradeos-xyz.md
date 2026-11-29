@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: TradeOS provides AI‑powered trading APIs as described on the public website. No machine‑readable contract was found.
@@ -45,6 +49,11 @@ apis:
   slug: tradeos-api
 artifact_total: 3
 common:
+- group: agent
+  href: https://artifacts.apis.io/tradeos-xyz/mcp/tradeos-xyz-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/tradeos-xyz-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/tradeos-xyz/plans/tradeos-xyz-plans-pricing.yml
   title: ''
@@ -99,6 +108,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://ai.tradeos.xyz/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/tradeos-xyz/terms/tradeos-xyz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tradeos-xyz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tradeos-xyz/privacy/tradeos-xyz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tradeos-xyz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tradeos-xyz/eligibility/tradeos-xyz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tradeos-xyz-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tradeos-xyz/data-license/tradeos-xyz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tradeos-xyz-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract was discovered on any host.
@@ -118,29 +147,40 @@ network: true
 overview: 'tradeos-xyz is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Trading, Fintech, and Automation.
 
 
-  tradeos-xyz''s developer surface includes engineering blog, pricing, and 10 more developer resources.'
+  tradeos-xyz''s developer surface includes engineering blog, pricing, and 15 more developer resources.'
 plans:
-- name: Tradeos Xyz Plans Pricing
+- name: tradeos-xyz Plans Pricing
   plan_count: 4
   slug: tradeos-xyz-plans-pricing
-random_paper: 10
+random_paper: 18
 score:
   band: emerging
-  composite: 17.2
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 20.6
+      score: 17.2
+      weight: 0.15
+    base: 22.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.54
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 64.3
+    developer_ergonomics: 2.4
+    discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -148,18 +188,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 22.4
+  previous_composite: 21.5
   provenance:
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -167,7 +207,7 @@ score:
 screenshot: https://apis.io/screenshots/tradeos-xyz/tradeos-xyz-2026-11-03T144959.png
 security:
 - kind: domain-security
-  name: Tradeos Xyz Domain Security
+  name: tradeos-xyz Domain Security
   slug: tradeos-xyz-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: tradeos-xyz

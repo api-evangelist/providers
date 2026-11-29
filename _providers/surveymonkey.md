@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 46.9
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Surveymonkey Agentic Access
+  name: SurveyMonkey Agentic Access
   operation_count: 30
   slug: surveymonkey-agentic-access
   summary_line: 30 operations · 6 acting
@@ -56,41 +60,147 @@ apis:
   baseurl_source: declared
   description: The Collectors API from SurveyMonkey — 3 operation(s) for collectors.
   name: SurveyMonkey Collectors API
+  phrasing_intents:
+  - id: listSurveyCollectors
+    intent: List a survey's email collectors
+    question: Which email collectors are attached to a survey?
+  - id: sendCollectorMessage
+    intent: Send an invitation to a collector
+    question: How do I resend an invitation to a survey collector?
+  - id: listCollectorRecipients
+    intent: List recipients of a collector
+    question: Who has been invited on a survey collector?
+  phrasing_ops: 3
   slug: surveymonkey-collectors-api
 - baseURL: https://api.surveymonkey.com/v3
   baseurl_source: declared
   description: The Contacts API from SurveyMonkey — 3 operation(s) for contacts.
   name: SurveyMonkey Contacts API
+  phrasing_intents:
+  - id: listContactLists
+    intent: List contact lists
+    question: Which contact lists do I have in SurveyMonkey?
+  - id: listContactsInList
+    intent: List contacts in a contact list
+    question: Who is on a particular contact list?
+  - id: bulkAddContacts
+    intent: Add contacts to a contact list
+    question: How do I add several contacts to a list at once?
+  phrasing_ops: 3
   slug: surveymonkey-contacts-api
 - baseURL: https://api.surveymonkey.com/v3
   baseurl_source: declared
   description: The Groups API from SurveyMonkey — 4 operation(s) for groups.
   name: SurveyMonkey Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List groups and teams
+    question: Which groups and teams exist in my SurveyMonkey account?
+  - id: getGroup
+    intent: Get a group's details
+    question: What are the details of one group?
+  - id: listGroupMembers
+    intent: List members of a group
+    question: Who are the members of a particular group?
+  - id: getGroupMember
+    intent: Get a member of a group
+    question: What role and status does one member of a group have?
+  - id: updateGroupMember
+    intent: Change a group member's role or status
+    question: How do I change a member's role in a group?
+  phrasing_ops: 5
   slug: surveymonkey-groups-api
 - baseURL: https://api.surveymonkey.com/v3
   baseurl_source: declared
   description: The Responses API from SurveyMonkey — 4 operation(s) for responses.
   name: SurveyMonkey Responses API
+  phrasing_intents:
+  - id: listSurveyResponses
+    intent: List responses to a survey
+    question: What responses have been submitted to my survey?
+  - id: listSurveyResponsesBulk
+    intent: Retrieve bulk responses for a survey
+    question: Can I export all responses from a survey at once?
+  - id: getSurveyRollups
+    intent: Get response counts for a survey
+    question: How many responses has my survey received?
+  - id: getSurveyTrends
+    intent: Get response trends for a survey
+    question: How are responses to my survey trending over time?
+  phrasing_ops: 4
   slug: surveymonkey-responses-api
 - baseURL: https://api.surveymonkey.com/v3
   baseurl_source: declared
   description: The Survey Structure API from SurveyMonkey — 4 operation(s) for survey structure.
   name: SurveyMonkey Survey Structure API
+  phrasing_intents:
+  - id: listSurveyPages
+    intent: List the pages of a survey
+    question: What pages make up a survey?
+  - id: getSurveyPage
+    intent: Get one page of a survey
+    question: How do I read the details of a single survey page?
+  - id: listSurveyQuestions
+    intent: List the questions on a survey page
+    question: Which questions are on a given page of a survey?
+  - id: getSurveyQuestion
+    intent: Get one question on a survey page
+    question: How do I read the details of a single question on a survey page?
+  phrasing_ops: 4
   slug: surveymonkey-survey-structure-api
 - baseURL: https://api.surveymonkey.com/v3
   baseurl_source: declared
   description: The Surveys API from SurveyMonkey — 3 operation(s) for surveys.
   name: SurveyMonkey Surveys API
+  phrasing_intents:
+  - id: listSurveys
+    intent: List my surveys
+    question: Which surveys do I have in SurveyMonkey?
+  - id: createSurvey
+    intent: Create a survey
+    question: How do I create a new survey?
+  - id: getSurvey
+    intent: Get a survey's details
+    question: What are the details of one survey?
+  - id: searchSurveys
+    intent: Search surveys by title
+    question: Can I find surveys by title?
+  phrasing_ops: 4
   slug: surveymonkey-surveys-api
 - baseURL: https://api.surveymonkey.com/v3
   baseurl_source: declared
   description: The Users API from SurveyMonkey — 3 operation(s) for users.
   name: SurveyMonkey Users API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the current user
+    question: Who am I signed in as on SurveyMonkey?
+  - id: listUserWorkgroups
+    intent: List a user's workgroups
+    question: Which workgroups does a user belong to?
+  - id: listUserShared
+    intent: List resources shared with a user
+    question: What surveys and folders have been shared with a user?
+  phrasing_ops: 3
   slug: surveymonkey-users-api
 - baseURL: https://api.surveymonkey.com/v3
   baseurl_source: declared
   description: The Work Groups API from SurveyMonkey — 2 operation(s) for work groups.
   name: SurveyMonkey Work Groups API
+  phrasing_intents:
+  - id: listWorkgroups
+    intent: List workgroups
+    question: Which workgroups exist in my account?
+  - id: createWorkgroup
+    intent: Create a workgroup
+    question: How do I create a new workgroup for a team?
+  - id: getWorkgroup
+    intent: Get a workgroup
+    question: What are the details of one workgroup?
+  - id: updateWorkgroup
+    intent: Update a workgroup
+    question: How do I rename an existing workgroup?
+  phrasing_ops: 4
   slug: surveymonkey-work-groups-api
 artifact_total: 28
 asyncapis:
@@ -179,12 +289,17 @@ common:
   title: ''
   type: Blog
   url: https://www.surveymonkey.com/feed/
+- group: other
+  href: https://artifacts.apis.io/surveymonkey/compliance/surveymonkey-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/surveymonkey-compliance.yml
 created: '2026-05-08'
 description: SurveyMonkey is a leading surveys and feedback platform. The SurveyMonkey API v3 is a REST API exposing surveys, pages, questions, collectors, contacts, responses, webhooks, users, teams, groups and benchmarks. Authenticated via OAuth 2.0 with scoped permissions.
 finops:
 - has_sources: true
   method: generated
-  name: Surveymonkey Finops
+  name: SurveyMonkey Finops
   primary_unit: user-month / response
   service_category: Surveys / Feedback
   slug: surveymonkey-finops
@@ -199,21 +314,21 @@ modified: '2026-09-16'
 name: SurveyMonkey
 nav: Providers
 network: true
-overview: 'SurveyMonkey publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collectors API, Contacts API, Groups API, and 5 more. Tagged areas include Surveys, Market Research, Feedback, NPS, and Forms.
+overview: 'SurveyMonkey publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Collectors API, Contacts API, Groups API, and 5 more. Tagged areas include Surveys, Market Research, Feedback, NPS, and Forms.
 
 
   The SurveyMonkey catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SurveyMonkey''s developer surface includes authentication, engineering blog, and 9 more developer resources.'
+  SurveyMonkey''s developer surface includes authentication, engineering blog, and 10 more developer resources.'
 plans:
-- name: Surveymonkey Plans Pricing
+- name: SurveyMonkey Plans Pricing
   plan_count: 5
   slug: surveymonkey-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 3
-  name: Surveymonkey Rate Limits
+  name: SurveyMonkey Rate Limits
   slug: surveymonkey-rate-limits
 rules:
 - authorship: generated
@@ -229,15 +344,32 @@ rules:
     warn: 7
   slug: surveymonkey-asyncapi-spectral-rules
 scopes:
-- name: Surveymonkey Scopes
+- name: SurveyMonkey Scopes
   scope_count: 7
   slug: surveymonkey-scopes
   summary_line: 7 scopes · authorizationCode
 score:
   band: thin
   composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.38
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 49.8
     catalog_earned_first_party: 0.0
     catalog_gap: 65.3
@@ -245,12 +377,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 11.4
-    contract_quality: 52.8
+    contract_quality: 54.6
     developer_ergonomics: 31.0
-    discoverability: 68.3
-    operational_transparency: 15.8
+    discoverability: 75.0
+    operational_transparency: 14.3
   previous_composite: 35.4
   provenance:
     agentic_access: derived
@@ -265,9 +397,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -275,15 +407,15 @@ score:
 screenshot: https://apis.io/screenshots/surveymonkey/surveymonkey-2026-06-20T194739.png
 security:
 - kind: authentication
-  name: Surveymonkey Authentication
+  name: SurveyMonkey Authentication
   slug: surveymonkey-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Surveymonkey Domain Security
+  name: SurveyMonkey Domain Security
   slug: surveymonkey-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Surveymonkey Trust Center
+  name: SurveyMonkey Trust Center
   slug: surveymonkey-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, GDPR
 slug: surveymonkey

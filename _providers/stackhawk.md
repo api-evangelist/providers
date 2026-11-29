@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
-  name: Stackhawk Agentic Access
+  name: StackHawk Agentic Access
   operation_count: 54
   slug: stackhawk-agentic-access
   summary_line: 54 operations · 25 acting
@@ -305,12 +309,12 @@ created: '2025-01-08'
 description: StackHawk is an application and API security testing platform that helps engineering teams find, triage, and fix security vulnerabilities in their APIs and web applications. It provides Dynamic Application Security Testing (DAST) with deep OpenAPI spec integration, CI/CD pipeline automation, AI-powered spec generation, and an AppSec Intelligence platform for program-level visibility across the software development lifecycle.
 examples:
 - key_count: 4
-  name: Stackhawk List Findings Example
+  name: StackHawk List Findings Example
   slug: stackhawk-list-findings-example
 finops:
 - has_sources: true
   method: derived
-  name: Stackhawk Finops
+  name: StackHawk Finops
   primary_unit: user
   service_category: ''
   slug: stackhawk-finops
@@ -324,7 +328,7 @@ json_schemas:
   property_count: 7
   slug: stackhawk-scan
 json_structures:
-- name: Stackhawk Scan Structure
+- name: StackHawk Scan Structure
   property_count: 0
   slug: stackhawk-scan-structure
 jsonld:
@@ -341,7 +345,7 @@ modified: '2026-05-19'
 name: StackHawk
 nav: Providers
 network: true
-overview: 'StackHawk publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Api Authentication API, Applications API, Global Configuration API, and 11 more. Tagged areas include API Security, Application Security, DAST, Security Testing, and Vulnerability Management.
+overview: 'StackHawk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Api Authentication API, Applications API, Global Configuration API, and 11 more. Tagged areas include API Security, Application Security, DAST, Security Testing, and Vulnerability Management.
 
 
   The StackHawk catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -349,16 +353,16 @@ overview: 'StackHawk publishes 14 API contracts indexed on the [APIs.io](https:/
 
   StackHawk''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, changelog, pricing, and 14 more developer resources.'
 plans:
-- name: Stackhawk Plans Pricing
+- name: StackHawk Plans Pricing
   plan_count: 2
   slug: stackhawk-plans-pricing
-- name: Stackhawk Price Estimates
+- name: StackHawk Price Estimates
   plan_count: 0
   slug: stackhawk-price-estimates
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Stackhawk Rate Limits
+  name: StackHawk Rate Limits
   slug: stackhawk-rate-limits
 rules:
 - authorship: generated
@@ -385,9 +389,26 @@ rules:
   slug: stackhawk-rules
 score:
   band: developing
-  composite: 46.8
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.88
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 62.3
     catalog_earned_first_party: 8.0
     catalog_gap: 52.8
@@ -395,13 +416,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 48.9
     contract_governance: 9.8
-    contract_quality: 53.3
+    contract_quality: 58.1
     developer_ergonomics: 40.5
     discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 46.8
+    operational_transparency: 35.7
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     contracts:
@@ -416,8 +437,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -425,19 +446,19 @@ score:
 screenshot: https://apis.io/screenshots/stackhawk/stackhawk-2026-06-20T194446.png
 security:
 - kind: authentication
-  name: Stackhawk Authentication
+  name: StackHawk Authentication
   slug: stackhawk-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Stackhawk Domain Security
+  name: StackHawk Domain Security
   slug: stackhawk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Stackhawk Vulnerability Disclosure
+  name: StackHawk Vulnerability Disclosure
   slug: stackhawk-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Stackhawk Trust Center
+  name: StackHawk Trust Center
   slug: stackhawk-trust-center
   summary_line: SOC 2
 slug: stackhawk

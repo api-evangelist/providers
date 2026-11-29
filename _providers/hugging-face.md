@@ -14,32 +14,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 52.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 0
@@ -65,8 +70,8 @@ apis:
     question: Can I convert a paragraph of text into a spoken audio file with Hugging Face?
   phrasing_ops: 3
   slug: hugging-face-audio-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://router.huggingface.co
+  baseurl_source: contract
   description: OpenAI-compatible chat completion endpoints
   name: Hugging Face Chat Completions API
   phrasing_intents:
@@ -88,8 +93,8 @@ apis:
     question: Can a Hugging Face model find every object in a photo and tell me where each one is?
   phrasing_ops: 2
   slug: hugging-face-computer-vision-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://datasets-server.huggingface.co
+  baseurl_source: contract
   description: Row-level data access and preview endpoints
   name: Hugging Face Data Access API
   phrasing_intents:
@@ -101,8 +106,9 @@ apis:
     question: Can I fetch rows from the middle of a dataset split by offset instead of only the beginning?
   phrasing_ops: 2
   slug: hugging-face-data-access-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://datasets-server.huggingface.co
+  baseurl_source: contract
+  conformant_ops: 1
   description: Dataset validity and structure endpoints
   name: Hugging Face Dataset Info API
   phrasing_intents:
@@ -114,8 +120,9 @@ apis:
     question: What subsets and train/test/validation splits does a dataset have?
   phrasing_ops: 2
   slug: hugging-face-dataset-info-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://huggingface.co/api
+  baseurl_source: contract
+  conformant_ops: 0
   description: Operations for managing and querying datasets on the Hub
   name: Hugging Face Datasets API
   phrasing_intents:
@@ -133,8 +140,8 @@ apis:
     question: What task categories, languages and size categories can datasets be tagged with?
   phrasing_ops: 4
   slug: hugging-face-datasets-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://router.huggingface.co
+  baseurl_source: contract
   description: Text embedding endpoints
   name: Hugging Face Embeddings API
   phrasing_intents:
@@ -143,8 +150,8 @@ apis:
     question: Can I turn sentences into dense vectors for semantic search with a Hugging Face embedding model?
   phrasing_ops: 1
   slug: hugging-face-embeddings-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://api.endpoints.huggingface.cloud/v2
+  baseurl_source: contract
   description: Manage dedicated inference endpoints
   name: Hugging Face Endpoints API
   phrasing_intents:
@@ -174,8 +181,8 @@ apis:
     question: Can I scale an endpoint to zero replicas so it wakes up again when traffic arrives?
   phrasing_ops: 10
   slug: hugging-face-endpoints-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://datasets-server.huggingface.co
+  baseurl_source: contract
   description: Parquet files, size, statistics, and metadata
   name: Hugging Face Files & Metadata API
   phrasing_intents:
@@ -193,8 +200,8 @@ apis:
     question: Can I get schema.org-compatible Croissant metadata describing an ML dataset?
   phrasing_ops: 4
   slug: hugging-face-files-metadata-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://router.huggingface.co
+  baseurl_source: contract
   description: Text-to-image generation
   name: Hugging Face Image Generation API
   phrasing_intents:
@@ -225,8 +232,9 @@ apis:
     question: How many tokens does a piece of text become with the model loaded on TGI?
   phrasing_ops: 5
   slug: hugging-face-info-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://huggingface.co/api
+  baseurl_source: contract
+  conformant_ops: 2
   description: Operations for managing and querying models on the Hub
   name: Hugging Face Models API
   phrasing_intents:
@@ -294,8 +302,9 @@ apis:
     question: Can a model guess the missing word where I put a [MASK] token?
   phrasing_ops: 11
   slug: hugging-face-natural-language-processing-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://api.endpoints.huggingface.cloud/v2
+  baseurl_source: contract
+  conformant_ops: 1
   description: Available cloud providers and hardware
   name: Hugging Face Providers API
   phrasing_intents:
@@ -304,8 +313,8 @@ apis:
     question: Which cloud providers and regions can I deploy Inference Endpoints to?
   phrasing_ops: 1
   slug: hugging-face-providers-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://huggingface.co/api
+  baseurl_source: contract
   description: General repository management operations
   name: Hugging Face Repos API
   phrasing_intents:
@@ -320,8 +329,8 @@ apis:
     question: Can I switch an existing repository from public to private?
   phrasing_ops: 3
   slug: hugging-face-repos-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://datasets-server.huggingface.co
+  baseurl_source: contract
   description: Search and filter dataset contents
   name: Hugging Face Search & Filter API
   phrasing_intents:
@@ -333,8 +342,9 @@ apis:
     question: Can I filter a dataset split with SQL-like conditions such as label = 1?
   phrasing_ops: 2
   slug: hugging-face-search-filter-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://huggingface.co/api
+  baseurl_source: contract
+  conformant_ops: 1
   description: Operations for managing and querying Spaces on the Hub
   name: Hugging Face Spaces API
   phrasing_intents:
@@ -346,8 +356,8 @@ apis:
     question: What SDK, hardware and files does a specific Space use?
   phrasing_ops: 2
   slug: hugging-face-spaces-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://router.huggingface.co
+  baseurl_source: contract
   description: Text generation endpoints
   name: Hugging Face Text Generation API
   phrasing_intents:
@@ -362,8 +372,8 @@ apis:
     question: Can I receive tokens incrementally over server-sent events while TGI generates?
   phrasing_ops: 3
   slug: hugging-face-text-generation-api
-- baseURL: https://api-inference.huggingface.co
-  baseurl_source: declared
+- baseURL: https://huggingface.co/api
+  baseurl_source: contract
   description: User account and organization management
   name: Hugging Face Users API
   phrasing_intents:
@@ -786,6 +796,31 @@ common:
   title: ''
   type: AICatalog
   url: ai-catalog/hugging-face-ai-catalog.yml
+- group: commercial
+  href: https://artifacts.apis.io/hugging-face/terms/hugging-face-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hugging-face-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hugging-face/privacy/hugging-face-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hugging-face-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hugging-face/eligibility/hugging-face-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hugging-face-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hugging-face/ai-preferences/hugging-face-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hugging-face-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hugging-face/data-license/hugging-face-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hugging-face-data-license.yml
 created: '2024'
 description: The AI community building the future with open-source machine learning models, datasets, and applications.
 examples:
@@ -1882,13 +1917,13 @@ modified: '2026-09-16'
 name: Hugging Face
 nav: Providers
 network: true
-overview: 'Hugging Face publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Chat Completions API, Computer Vision API, and 17 more. Tagged areas include Computer Vision, Embeddings, Image Generation, LLM, and Hugging Face.
+overview: 'Hugging Face publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Audio API, Chat Completions API, Computer Vision API, and 17 more. Tagged areas include Computer Vision, Embeddings, Image Generation, LLM, and Hugging Face.
 
 
   The Hugging Face catalog on APIs.io includes 7 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Hugging Face''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, changelog, and 53 more developer resources.'
+  Hugging Face''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, changelog, and 58 more developer resources.'
 plans:
 - name: Hugging Face Plans Pricing
   plan_count: 19
@@ -1896,7 +1931,7 @@ plans:
 - name: Hugging Face Price Estimates
   plan_count: 0
   slug: hugging-face-price-estimates
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 19
   name: Hugging Face Rate Limits
@@ -1927,9 +1962,31 @@ rules:
   slug: hugging-face-spectral-rules
 score:
   band: exemplar
-  composite: 68.0
+  composite: 70.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.55
+      facet: regulatory
+      mean: 17.9
+      score: 28.2
+      weight: 0.15
+    - against: base
+      contribution: 3.42
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.08
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 74.5
     catalog_earned_first_party: 24.0
     catalog_gap: 40.5
@@ -1937,21 +1994,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 13.6
-    contract_quality: 57.6
+    contract_quality: 64.7
     developer_ergonomics: 81.4
-    discoverability: 68.3
-    operational_transparency: 68.4
+    discoverability: 61.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 68.0
+  previous_composite: 70.1
   provenance:
     agentic_access: derived
     contracts:
@@ -1965,8 +2028,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

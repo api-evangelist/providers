@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 39.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 110
   human_in_the_loop: 1
@@ -400,6 +404,26 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/aghanim-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/aghanim/terms/aghanim-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aghanim-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aghanim/privacy/aghanim-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aghanim-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aghanim/eligibility/aghanim-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aghanim-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aghanim/data-license/aghanim-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aghanim-data-license.yml
 created: '2026-07-17'
 description: Aghanim is a direct-to-consumer (DTC) enablement platform for mobile games, founded in 2023 by former Xsolla executives. It lets studios launch web-based game hubs and web shops that sell virtual goods, currency packs, battle passes, and subscriptions outside the app stores, and acts as a Merchant of Record — handling worldwide payments, tax compliance, fraud, and chargebacks across 200+ territories. Its Server-to-Server API (170 operations) and webhook surface cover catalog/stores, items, orders, players, coupons, promotions, achievements, leaderboards, daily rewards, LiveOps campaigns, segmentation, creators, news, pages, and loyalty programs, with Unity and Android checkout SDKs for the prebuilt checkout page. Added to the API Evangelist network from the a16z portfolio and enriched from Aghanim's public developer surface.
 image: https://static-corp.aghanim.com/og_193da66018.png
@@ -408,14 +432,14 @@ modified: '2026-07-17'
 name: Aghanim
 nav: Providers
 network: true
-overview: 'Aghanim publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Achievements API, Coupons API, Creators API, and 24 more. Tagged areas include Company, Mobile Games, Game Publishing, Direct to Consumer, and Payments.
+overview: 'Aghanim publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Achievements API, Coupons API, Creators API, and 24 more. Tagged areas include Company, Mobile Games, Game Publishing, Direct to Consumer, and Payments.
 
 
   The Aghanim catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Aghanim''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 21 more developer resources.'
-random_paper: 5
+  Aghanim''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 25 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -431,23 +455,40 @@ rules:
   slug: aghanim-rules
 score:
   band: developing
-  composite: 49.4
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 50.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.24
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 68.0
+    contract_quality: 70.1
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 47.9
+    operational_transparency: 19.0
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -467,9 +508,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

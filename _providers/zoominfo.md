@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.3
-  scored_at: '2026-11-06'
+  score: 63.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 83
-  human_in_the_loop: 5
-  name: Zoominfo Agentic Access
+- acting_count: 82
+  human_in_the_loop: 0
+  name: ZoomInfo Agentic Access
   operation_count: 199
   slug: zoominfo-agentic-access
-  summary_line: 199 operations · 83 acting · 5 human-in-the-loop
+  summary_line: 199 operations · 82 acting
 api_count: 7
 apis:
 - baseURL: https://api.zoominfo.com
@@ -1267,812 +1271,842 @@ common:
   title: ''
   type: MCPServer
   url: https://github.com/Zoominfo/zoominfo-mcp-plugin
+- group: commercial
+  href: https://artifacts.apis.io/zoominfo/terms/zoominfo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zoominfo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zoominfo/privacy/zoominfo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zoominfo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zoominfo/compliance/zoominfo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zoominfo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zoominfo/eligibility/zoominfo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zoominfo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zoominfo/ai-preferences/zoominfo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zoominfo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zoominfo/data-license/zoominfo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zoominfo-data-license.yml
 created: '2025-02-09'
 description: 'ZoomInfo is a B2B go-to-market intelligence platform whose contact and company database, buyer-intent signals, scoops and news feeds are sold to sales, marketing, operations and recruiting teams. Its API estate is mid-migration: the legacy Enterprise API on api.zoominfo.com is documented as deprecating, while the current GTM API on api.zoominfo.com/gtm ships six published OpenAPI specifications covering data, Copilot, GTM Studio, marketing, agents and platform. ZoomInfo also operates a hosted, OAuth-gated Model Context Protocol server at mcp.zoominfo.com and publishes 35 agent skills and a first-party CLI that talks to that MCP server rather than to REST.'
 examples:
 - key_count: 6
-  name: Zoominfo Addanobject Typetoasubscription Example
+  name: ZoomInfo Addanobject Typetoasubscription Example
   slug: zoominfo-addanobject-typetoasubscription-example
 - key_count: 5
-  name: Zoominfo Address Example
+  name: ZoomInfo Address Example
   slug: zoominfo-address-example
 - key_count: 4
-  name: Zoominfo Address1 Example
+  name: ZoomInfo Address1 Example
   slug: zoominfo-address1-example
 - key_count: 2
-  name: Zoominfo Address2 Example
+  name: ZoomInfo Address2 Example
   slug: zoominfo-address2-example
 - key_count: 2
-  name: Zoominfo Authenticate Request Example
+  name: ZoomInfo Authenticate Request Example
   slug: zoominfo-authenticate-request-example
 - key_count: 1
-  name: Zoominfo Bulk Company Enrich Example
+  name: ZoomInfo Bulk Company Enrich Example
   slug: zoominfo-bulk-company-enrich-example
 - key_count: 2
-  name: Zoominfo Bulk Company Enrich Request Example
+  name: ZoomInfo Bulk Company Enrich Request Example
   slug: zoominfo-bulk-company-enrich-request-example
 - key_count: 1
-  name: Zoominfo Bulk Company Enrichwith Required Fields Example
+  name: ZoomInfo Bulk Company Enrichwith Required Fields Example
   slug: zoominfo-bulk-company-enrichwith-required-fields-example
 - key_count: 1
-  name: Zoominfo Bulk Company Search Preview Example
+  name: ZoomInfo Bulk Company Search Preview Example
   slug: zoominfo-bulk-company-search-preview-example
 - key_count: 1
-  name: Zoominfo Bulk Company Search Redeem Example
+  name: ZoomInfo Bulk Company Search Redeem Example
   slug: zoominfo-bulk-company-search-redeem-example
 - key_count: 3
-  name: Zoominfo Bulk Company Search Request Example
+  name: ZoomInfo Bulk Company Search Request Example
   slug: zoominfo-bulk-company-search-request-example
 - key_count: 1
-  name: Zoominfo Bulk Contact Enrich Example
+  name: ZoomInfo Bulk Contact Enrich Example
   slug: zoominfo-bulk-contact-enrich-example
 - key_count: 2
-  name: Zoominfo Bulk Contact Enrich Request Example
+  name: ZoomInfo Bulk Contact Enrich Request Example
   slug: zoominfo-bulk-contact-enrich-request-example
 - key_count: 1
-  name: Zoominfo Bulk Contact Enrichwith Required Fields Example
+  name: ZoomInfo Bulk Contact Enrichwith Required Fields Example
   slug: zoominfo-bulk-contact-enrichwith-required-fields-example
 - key_count: 1
-  name: Zoominfo Bulk Contact Search Preview Example
+  name: ZoomInfo Bulk Contact Search Preview Example
   slug: zoominfo-bulk-contact-search-preview-example
 - key_count: 1
-  name: Zoominfo Bulk Contact Search Redeem Example
+  name: ZoomInfo Bulk Contact Search Redeem Example
   slug: zoominfo-bulk-contact-search-redeem-example
 - key_count: 2
-  name: Zoominfo Bulk Contact Search Request Example
+  name: ZoomInfo Bulk Contact Search Request Example
   slug: zoominfo-bulk-contact-search-request-example
 - key_count: 2
-  name: Zoominfo Bulk Job Results Request Example
+  name: ZoomInfo Bulk Job Results Request Example
   slug: zoominfo-bulk-job-results-request-example
 - key_count: 7
-  name: Zoominfo Bulk Job Status Example
+  name: ZoomInfo Bulk Job Status Example
   slug: zoominfo-bulk-job-status-example
 - key_count: 1
-  name: Zoominfo Bulk Job Status Request Example
+  name: ZoomInfo Bulk Job Status Request Example
   slug: zoominfo-bulk-job-status-request-example
 - key_count: 6
-  name: Zoominfo Changetheobject Typeforasubscription Example
+  name: ZoomInfo Changetheobject Typeforasubscription Example
   slug: zoominfo-changetheobject-typeforasubscription-example
 - key_count: 3
-  name: Zoominfo Company Enrich Input Example
+  name: ZoomInfo Company Enrich Input Example
   slug: zoominfo-company-enrich-input-example
 - key_count: 3
-  name: Zoominfo Company Enrich Output Example
+  name: ZoomInfo Company Enrich Output Example
   slug: zoominfo-company-enrich-output-example
 - key_count: 2
-  name: Zoominfo Company Enrich Request Example
+  name: ZoomInfo Company Enrich Request Example
   slug: zoominfo-company-enrich-request-example
 - key_count: 2
-  name: Zoominfo Company Example
+  name: ZoomInfo Company Example
   slug: zoominfo-company-example
 - key_count: 3
-  name: Zoominfo Company Funding Example
+  name: ZoomInfo Company Funding Example
   slug: zoominfo-company-funding-example
 - key_count: 3
-  name: Zoominfo Company Master Data Enrich Input Example
+  name: ZoomInfo Company Master Data Enrich Input Example
   slug: zoominfo-company-master-data-enrich-input-example
 - key_count: 3
-  name: Zoominfo Company Master Data Enrich Output Example
+  name: ZoomInfo Company Master Data Enrich Output Example
   slug: zoominfo-company-master-data-enrich-output-example
 - key_count: 2
-  name: Zoominfo Company Master Data Enrich Request Example
+  name: ZoomInfo Company Master Data Enrich Request Example
   slug: zoominfo-company-master-data-enrich-request-example
 - key_count: 4
-  name: Zoominfo Company Search Input Example
+  name: ZoomInfo Company Search Input Example
   slug: zoominfo-company-search-input-example
 - key_count: 3
-  name: Zoominfo Company Search Request Example
+  name: ZoomInfo Company Search Request Example
   slug: zoominfo-company-search-request-example
 - key_count: 26
-  name: Zoominfo Company10 Example
+  name: ZoomInfo Company10 Example
   slug: zoominfo-company10-example
 - key_count: 26
-  name: Zoominfo Company12 Example
+  name: ZoomInfo Company12 Example
   slug: zoominfo-company12-example
 - key_count: 11
-  name: Zoominfo Company13 Example
+  name: ZoomInfo Company13 Example
   slug: zoominfo-company13-example
 - key_count: 27
-  name: Zoominfo Company15 Example
+  name: ZoomInfo Company15 Example
   slug: zoominfo-company15-example
 - key_count: 1
-  name: Zoominfo Company18 Example
+  name: ZoomInfo Company18 Example
   slug: zoominfo-company18-example
 - key_count: 5
-  name: Zoominfo Company20 Example
+  name: ZoomInfo Company20 Example
   slug: zoominfo-company20-example
 - key_count: 12
-  name: Zoominfo Company24 Example
+  name: ZoomInfo Company24 Example
   slug: zoominfo-company24-example
 - key_count: 1
-  name: Zoominfo Company25 Example
+  name: ZoomInfo Company25 Example
   slug: zoominfo-company25-example
 - key_count: 4
-  name: Zoominfo Company8 Example
+  name: ZoomInfo Company8 Example
   slug: zoominfo-company8-example
 - key_count: 4
-  name: Zoominfo Company9 Example
+  name: ZoomInfo Company9 Example
   slug: zoominfo-company9-example
 - key_count: 5
-  name: Zoominfo Competitor Example
+  name: ZoomInfo Competitor Example
   slug: zoominfo-competitor-example
 - key_count: 2
-  name: Zoominfo Compliance Example
+  name: ZoomInfo Compliance Example
   slug: zoominfo-compliance-example
 - key_count: 3
-  name: Zoominfo Compliance Input Example
+  name: ZoomInfo Compliance Input Example
   slug: zoominfo-compliance-input-example
 - key_count: 2
-  name: Zoominfo Compliance Output Example
+  name: ZoomInfo Compliance Output Example
   slug: zoominfo-compliance-output-example
 - key_count: 1
-  name: Zoominfo Compliance Request Example
+  name: ZoomInfo Compliance Request Example
   slug: zoominfo-compliance-request-example
 - key_count: 3
-  name: Zoominfo Contact Enrich Input Example
+  name: ZoomInfo Contact Enrich Input Example
   slug: zoominfo-contact-enrich-input-example
 - key_count: 3
-  name: Zoominfo Contact Enrich Output Example
+  name: ZoomInfo Contact Enrich Output Example
   slug: zoominfo-contact-enrich-output-example
 - key_count: 2
-  name: Zoominfo Contact Enrich Request Example
+  name: ZoomInfo Contact Enrich Request Example
   slug: zoominfo-contact-enrich-request-example
 - key_count: 4
-  name: Zoominfo Contact Search Input Example
+  name: ZoomInfo Contact Search Input Example
   slug: zoominfo-contact-search-input-example
 - key_count: 3
-  name: Zoominfo Contact Search Output Example
+  name: ZoomInfo Contact Search Output Example
   slug: zoominfo-contact-search-output-example
 - key_count: 7
-  name: Zoominfo Contact Search Request Example
+  name: ZoomInfo Contact Search Request Example
   slug: zoominfo-contact-search-request-example
 - key_count: 2
-  name: Zoominfo Corporate Hierarchy Enrich Request Example
+  name: ZoomInfo Corporate Hierarchy Enrich Request Example
   slug: zoominfo-corporate-hierarchy-enrich-request-example
 - key_count: 4
-  name: Zoominfo Create Webhook Request Example
+  name: ZoomInfo Create Webhook Request Example
   slug: zoominfo-create-webhook-request-example
 - key_count: 7
-  name: Zoominfo Createasimplewebhook Example
+  name: ZoomInfo Createasimplewebhook Example
   slug: zoominfo-createasimplewebhook-example
 - key_count: 7
-  name: Zoominfo Createawebhook Multipleobjecttypes Example
+  name: ZoomInfo Createawebhook Multipleobjecttypes Example
   slug: zoominfo-createawebhook-multipleobjecttypes-example
 - key_count: 2
-  name: Zoominfo Data Example
+  name: ZoomInfo Data Example
   slug: zoominfo-data-example
 - key_count: 36
-  name: Zoominfo Data1 Example
+  name: ZoomInfo Data1 Example
   slug: zoominfo-data1-example
 - key_count: 3
-  name: Zoominfo Data10 Example
+  name: ZoomInfo Data10 Example
   slug: zoominfo-data10-example
 - key_count: 11
-  name: Zoominfo Data11 Example
+  name: ZoomInfo Data11 Example
   slug: zoominfo-data11-example
 - key_count: 2
-  name: Zoominfo Data12 Example
+  name: ZoomInfo Data12 Example
   slug: zoominfo-data12-example
 - key_count: 52
-  name: Zoominfo Data13 Example
+  name: ZoomInfo Data13 Example
   slug: zoominfo-data13-example
 - key_count: 2
-  name: Zoominfo Data14 Example
+  name: ZoomInfo Data14 Example
   slug: zoominfo-data14-example
 - key_count: 6
-  name: Zoominfo Data15 Example
+  name: ZoomInfo Data15 Example
   slug: zoominfo-data15-example
 - key_count: 2
-  name: Zoominfo Data16 Example
+  name: ZoomInfo Data16 Example
   slug: zoominfo-data16-example
 - key_count: 22
-  name: Zoominfo Data17 Example
+  name: ZoomInfo Data17 Example
   slug: zoominfo-data17-example
 - key_count: 2
-  name: Zoominfo Data18 Example
+  name: ZoomInfo Data18 Example
   slug: zoominfo-data18-example
 - key_count: 14
-  name: Zoominfo Data19 Example
+  name: ZoomInfo Data19 Example
   slug: zoominfo-data19-example
 - key_count: 2
-  name: Zoominfo Data2 Example
+  name: ZoomInfo Data2 Example
   slug: zoominfo-data2-example
 - key_count: 2
-  name: Zoominfo Data20 Example
+  name: ZoomInfo Data20 Example
   slug: zoominfo-data20-example
 - key_count: 16
-  name: Zoominfo Data21 Example
+  name: ZoomInfo Data21 Example
   slug: zoominfo-data21-example
 - key_count: 2
-  name: Zoominfo Data22 Example
+  name: ZoomInfo Data22 Example
   slug: zoominfo-data22-example
 - key_count: 15
-  name: Zoominfo Data23 Example
+  name: ZoomInfo Data23 Example
   slug: zoominfo-data23-example
 - key_count: 2
-  name: Zoominfo Data24 Example
+  name: ZoomInfo Data24 Example
   slug: zoominfo-data24-example
 - key_count: 1
-  name: Zoominfo Data25 Example
+  name: ZoomInfo Data25 Example
   slug: zoominfo-data25-example
 - key_count: 2
-  name: Zoominfo Data28 Example
+  name: ZoomInfo Data28 Example
   slug: zoominfo-data28-example
 - key_count: 16
-  name: Zoominfo Data29 Example
+  name: ZoomInfo Data29 Example
   slug: zoominfo-data29-example
 - key_count: 36
-  name: Zoominfo Data3 Example
+  name: ZoomInfo Data3 Example
   slug: zoominfo-data3-example
 - key_count: 14
-  name: Zoominfo Data30 Example
+  name: ZoomInfo Data30 Example
   slug: zoominfo-data30-example
 - key_count: 2
-  name: Zoominfo Data31 Example
+  name: ZoomInfo Data31 Example
   slug: zoominfo-data31-example
 - key_count: 3
-  name: Zoominfo Data32 Example
+  name: ZoomInfo Data32 Example
   slug: zoominfo-data32-example
 - key_count: 2
-  name: Zoominfo Data33 Example
+  name: ZoomInfo Data33 Example
   slug: zoominfo-data33-example
 - key_count: 3
-  name: Zoominfo Data34 Example
+  name: ZoomInfo Data34 Example
   slug: zoominfo-data34-example
 - key_count: 8
-  name: Zoominfo Data35 Example
+  name: ZoomInfo Data35 Example
   slug: zoominfo-data35-example
 - key_count: 12
-  name: Zoominfo Data36 Example
+  name: ZoomInfo Data36 Example
   slug: zoominfo-data36-example
 - key_count: 10
-  name: Zoominfo Data37 Example
+  name: ZoomInfo Data37 Example
   slug: zoominfo-data37-example
 - key_count: 10
-  name: Zoominfo Data38 Example
+  name: ZoomInfo Data38 Example
   slug: zoominfo-data38-example
 - key_count: 8
-  name: Zoominfo Data39 Example
+  name: ZoomInfo Data39 Example
   slug: zoominfo-data39-example
 - key_count: 2
-  name: Zoominfo Data4 Example
+  name: ZoomInfo Data4 Example
   slug: zoominfo-data4-example
 - key_count: 11
-  name: Zoominfo Data40 Example
+  name: ZoomInfo Data40 Example
   slug: zoominfo-data40-example
 - key_count: 2
-  name: Zoominfo Data41 Example
+  name: ZoomInfo Data41 Example
   slug: zoominfo-data41-example
 - key_count: 2
-  name: Zoominfo Data42 Example
+  name: ZoomInfo Data42 Example
   slug: zoominfo-data42-example
 - key_count: 2
-  name: Zoominfo Data43 Example
+  name: ZoomInfo Data43 Example
   slug: zoominfo-data43-example
 - key_count: 2
-  name: Zoominfo Data44 Example
+  name: ZoomInfo Data44 Example
   slug: zoominfo-data44-example
 - key_count: 1
-  name: Zoominfo Data45 Example
+  name: ZoomInfo Data45 Example
   slug: zoominfo-data45-example
 - key_count: 17
-  name: Zoominfo Data46 Example
+  name: ZoomInfo Data46 Example
   slug: zoominfo-data46-example
 - key_count: 31
-  name: Zoominfo Data5 Example
+  name: ZoomInfo Data5 Example
   slug: zoominfo-data5-example
 - key_count: 2
-  name: Zoominfo Data6 Example
+  name: ZoomInfo Data6 Example
   slug: zoominfo-data6-example
 - key_count: 38
-  name: Zoominfo Data7 Example
+  name: ZoomInfo Data7 Example
   slug: zoominfo-data7-example
 - key_count: 2
-  name: Zoominfo Data8 Example
+  name: ZoomInfo Data8 Example
   slug: zoominfo-data8-example
 - key_count: 35
-  name: Zoominfo Data9 Example
+  name: ZoomInfo Data9 Example
   slug: zoominfo-data9-example
 - key_count: 21
-  name: Zoominfo Datum Example
+  name: ZoomInfo Datum Example
   slug: zoominfo-datum-example
 - key_count: 7
-  name: Zoominfo Datum10 Example
+  name: ZoomInfo Datum10 Example
   slug: zoominfo-datum10-example
 - key_count: 10
-  name: Zoominfo Datum11 Example
+  name: ZoomInfo Datum11 Example
   slug: zoominfo-datum11-example
 - key_count: 21
-  name: Zoominfo Datum2 Example
+  name: ZoomInfo Datum2 Example
   slug: zoominfo-datum2-example
 - key_count: 2
-  name: Zoominfo Datum5 Example
+  name: ZoomInfo Datum5 Example
   slug: zoominfo-datum5-example
 - key_count: 11
-  name: Zoominfo Datum8 Example
+  name: ZoomInfo Datum8 Example
   slug: zoominfo-datum8-example
 - key_count: 7
-  name: Zoominfo Datum9 Example
+  name: ZoomInfo Datum9 Example
   slug: zoominfo-datum9-example
 - key_count: 5
-  name: Zoominfo Delete Webhook Example
+  name: ZoomInfo Delete Webhook Example
   slug: zoominfo-delete-webhook-example
 - key_count: 1
-  name: Zoominfo Description List Example
+  name: ZoomInfo Description List Example
   slug: zoominfo-description-list-example
 - key_count: 2
-  name: Zoominfo Education Degree Example
+  name: ZoomInfo Education Degree Example
   slug: zoominfo-education-degree-example
 - key_count: 2
-  name: Zoominfo Education Example
+  name: ZoomInfo Education Example
   slug: zoominfo-education-example
 - key_count: 2
-  name: Zoominfo Education2 Example
+  name: ZoomInfo Education2 Example
   slug: zoominfo-education2-example
 - key_count: 3
-  name: Zoominfo Education21 Example
+  name: ZoomInfo Education21 Example
   slug: zoominfo-education21-example
 - key_count: 2
-  name: Zoominfo Employee Growth Data Point Example
+  name: ZoomInfo Employee Growth Data Point Example
   slug: zoominfo-employee-growth-data-point-example
 - key_count: 2
-  name: Zoominfo Employee Growth Data Point1 Example
+  name: ZoomInfo Employee Growth Data Point1 Example
   slug: zoominfo-employee-growth-data-point1-example
 - key_count: 3
-  name: Zoominfo Employee Growth Example
+  name: ZoomInfo Employee Growth Example
   slug: zoominfo-employee-growth-example
 - key_count: 3
-  name: Zoominfo Employee Growth1 Example
+  name: ZoomInfo Employee Growth1 Example
   slug: zoominfo-employee-growth1-example
 - key_count: 5
-  name: Zoominfo Employment History Example
+  name: ZoomInfo Employment History Example
   slug: zoominfo-employment-history-example
 - key_count: 2
-  name: Zoominfo Employment History4 Example
+  name: ZoomInfo Employment History4 Example
   slug: zoominfo-employment-history4-example
 - key_count: 2
-  name: Zoominfo Enrichcompaniesbyname Example
+  name: ZoomInfo Enrichcompaniesbyname Example
   slug: zoominfo-enrichcompaniesbyname-example
 - key_count: 2
-  name: Zoominfo Enrichcompanybylocation Example
+  name: ZoomInfo Enrichcompanybylocation Example
   slug: zoominfo-enrichcompanybylocation-example
 - key_count: 4
-  name: Zoominfo Enrichcompanylocation Example
+  name: ZoomInfo Enrichcompanylocation Example
   slug: zoominfo-enrichcompanylocation-example
 - key_count: 2
-  name: Zoominfo Enrichcontactsusingrequiredfields Example
+  name: ZoomInfo Enrichcontactsusingrequiredfields Example
   slug: zoominfo-enrichcontactsusingrequiredfields-example
 - key_count: 2
-  name: Zoominfo Enrichcorporatehierarchy Multiplecompanies Example
+  name: ZoomInfo Enrichcorporatehierarchy Multiplecompanies Example
   slug: zoominfo-enrichcorporatehierarchy-multiplecompanies-example
 - key_count: 2
-  name: Zoominfo Enrichcorporatehierarchy Singlecompany Example
+  name: ZoomInfo Enrichcorporatehierarchy Singlecompany Example
   slug: zoominfo-enrichcorporatehierarchy-singlecompany-example
 - key_count: 4
-  name: Zoominfo Enrichhashtagsforacompany Example
+  name: ZoomInfo Enrichhashtagsforacompany Example
   slug: zoominfo-enrichhashtagsforacompany-example
 - key_count: 2
-  name: Zoominfo Enrichmultiplecompanies Example
+  name: ZoomInfo Enrichmultiplecompanies Example
   slug: zoominfo-enrichmultiplecompanies-example
 - key_count: 4
-  name: Zoominfo Enrichtechnologyforacompany Example
+  name: ZoomInfo Enrichtechnologyforacompany Example
   slug: zoominfo-enrichtechnologyforacompany-example
 - key_count: 6
-  name: Zoominfo Family Node Example
+  name: ZoomInfo Family Node Example
   slug: zoominfo-family-node-example
 - key_count: 6
-  name: Zoominfo Family Node1 Example
+  name: ZoomInfo Family Node1 Example
   slug: zoominfo-family-node1-example
 - key_count: 5
-  name: Zoominfo Family Node2 Example
+  name: ZoomInfo Family Node2 Example
   slug: zoominfo-family-node2-example
 - key_count: 5
-  name: Zoominfo Family Tree Example
+  name: ZoomInfo Family Tree Example
   slug: zoominfo-family-tree-example
 - key_count: 1
-  name: Zoominfo Generate Verification Token Example
+  name: ZoomInfo Generate Verification Token Example
   slug: zoominfo-generate-verification-token-example
 - key_count: 4
-  name: Zoominfo Geo Location Example
+  name: ZoomInfo Geo Location Example
   slug: zoominfo-geo-location-example
 - key_count: 2
-  name: Zoominfo Get Company Ranking Example
+  name: ZoomInfo Get Company Ranking Example
   slug: zoominfo-get-company-ranking-example
 - key_count: 2
-  name: Zoominfo Get Company Search Output Field Example
+  name: ZoomInfo Get Company Search Output Field Example
   slug: zoominfo-get-company-search-output-field-example
 - key_count: 3
-  name: Zoominfo Get Corporate Hierarchy Enrich Input Example
+  name: ZoomInfo Get Corporate Hierarchy Enrich Input Example
   slug: zoominfo-get-corporate-hierarchy-enrich-input-example
 - key_count: 2
-  name: Zoominfo Get Corporate Hierarchy Enrich Output Example
+  name: ZoomInfo Get Corporate Hierarchy Enrich Output Example
   slug: zoominfo-get-corporate-hierarchy-enrich-output-example
 - key_count: 3
-  name: Zoominfo Get Hashtag Enrich Input Example
+  name: ZoomInfo Get Hashtag Enrich Input Example
   slug: zoominfo-get-hashtag-enrich-input-example
 - key_count: 3
-  name: Zoominfo Get Ip Enrich Input Example
+  name: ZoomInfo Get Ip Enrich Input Example
   slug: zoominfo-get-ip-enrich-input-example
 - key_count: 3
-  name: Zoominfo Get Location Enrich Input Example
+  name: ZoomInfo Get Location Enrich Input Example
   slug: zoominfo-get-location-enrich-input-example
 - key_count: 2
-  name: Zoominfo Get Subscription Types Example
+  name: ZoomInfo Get Subscription Types Example
   slug: zoominfo-get-subscription-types-example
 - key_count: 3
-  name: Zoominfo Get Technology Enrich Input Example
+  name: ZoomInfo Get Technology Enrich Input Example
   slug: zoominfo-get-technology-enrich-input-example
 - key_count: 1
-  name: Zoominfo Getallwebhooks Example
+  name: ZoomInfo Getallwebhooks Example
   slug: zoominfo-getallwebhooks-example
 - key_count: 6
-  name: Zoominfo Getaspecificwebhook Example
+  name: ZoomInfo Getaspecificwebhook Example
   slug: zoominfo-getaspecificwebhook-example
 - key_count: 16
-  name: Zoominfo Hashtag Example
+  name: ZoomInfo Hashtag Example
   slug: zoominfo-hashtag-example
 - key_count: 1
-  name: Zoominfo Hashtags Enrich Request Example
+  name: ZoomInfo Hashtags Enrich Request Example
   slug: zoominfo-hashtags-enrich-request-example
 - key_count: 1
-  name: Zoominfo I P Enrich Request Example
+  name: ZoomInfo I P Enrich Request Example
   slug: zoominfo-i-p-enrich-request-example
 - key_count: 2
-  name: Zoominfo I Pbelongsto Isp Example
+  name: ZoomInfo I Pbelongsto Isp Example
   slug: zoominfo-i-pbelongsto-isp-example
 - key_count: 2
-  name: Zoominfo I Pbelongstoacompany Example
+  name: ZoomInfo I Pbelongstoacompany Example
   slug: zoominfo-i-pbelongstoacompany-example
 - key_count: 3
-  name: Zoominfo Input Example
+  name: ZoomInfo Input Example
   slug: zoominfo-input-example
 - key_count: 2
-  name: Zoominfo Input1 Example
+  name: ZoomInfo Input1 Example
   slug: zoominfo-input1-example
 - key_count: 1
-  name: Zoominfo Input10 Example
+  name: ZoomInfo Input10 Example
   slug: zoominfo-input10-example
 - key_count: 1
-  name: Zoominfo Input11 Example
+  name: ZoomInfo Input11 Example
   slug: zoominfo-input11-example
 - key_count: 1
-  name: Zoominfo Input12 Example
+  name: ZoomInfo Input12 Example
   slug: zoominfo-input12-example
 - key_count: 4
-  name: Zoominfo Input14 Example
+  name: ZoomInfo Input14 Example
   slug: zoominfo-input14-example
 - key_count: 2
-  name: Zoominfo Input15 Example
+  name: ZoomInfo Input15 Example
   slug: zoominfo-input15-example
 - key_count: 4
-  name: Zoominfo Input17 Example
+  name: ZoomInfo Input17 Example
   slug: zoominfo-input17-example
 - key_count: 4
-  name: Zoominfo Input2 Example
+  name: ZoomInfo Input2 Example
   slug: zoominfo-input2-example
 - key_count: 1
-  name: Zoominfo Input3 Example
+  name: ZoomInfo Input3 Example
   slug: zoominfo-input3-example
 - key_count: 1
-  name: Zoominfo Input4 Example
+  name: ZoomInfo Input4 Example
   slug: zoominfo-input4-example
 - key_count: 1
-  name: Zoominfo Input6 Example
+  name: ZoomInfo Input6 Example
   slug: zoominfo-input6-example
 - key_count: 5
-  name: Zoominfo Input7 Example
+  name: ZoomInfo Input7 Example
   slug: zoominfo-input7-example
 - key_count: 1
-  name: Zoominfo Input8 Example
+  name: ZoomInfo Input8 Example
   slug: zoominfo-input8-example
 - key_count: 3
-  name: Zoominfo Input9 Example
+  name: ZoomInfo Input9 Example
   slug: zoominfo-input9-example
 - key_count: 4
-  name: Zoominfo Intent Enrich Example
+  name: ZoomInfo Intent Enrich Example
   slug: zoominfo-intent-enrich-example
 - key_count: 3
-  name: Zoominfo Intent Enrich Input Example
+  name: ZoomInfo Intent Enrich Input Example
   slug: zoominfo-intent-enrich-input-example
 - key_count: 2
-  name: Zoominfo Intent Enrich Output Example
+  name: ZoomInfo Intent Enrich Output Example
   slug: zoominfo-intent-enrich-output-example
 - key_count: 12
-  name: Zoominfo Intent Enrich Request Example
+  name: ZoomInfo Intent Enrich Request Example
   slug: zoominfo-intent-enrich-request-example
 - key_count: 4
-  name: Zoominfo Intent Search Example
+  name: ZoomInfo Intent Search Example
   slug: zoominfo-intent-search-example
 - key_count: 3
-  name: Zoominfo Intent Search Input Example
+  name: ZoomInfo Intent Search Input Example
   slug: zoominfo-intent-search-input-example
 - key_count: 2
-  name: Zoominfo Intent Search Output Example
+  name: ZoomInfo Intent Search Output Example
   slug: zoominfo-intent-search-output-example
 - key_count: 9
-  name: Zoominfo Intent Search Request Example
+  name: ZoomInfo Intent Search Request Example
   slug: zoominfo-intent-search-request-example
 - key_count: 5
-  name: Zoominfo Intent Topic Example
+  name: ZoomInfo Intent Topic Example
   slug: zoominfo-intent-topic-example
 - key_count: 2
-  name: Zoominfo Ip Enrich Output Example
+  name: ZoomInfo Ip Enrich Output Example
   slug: zoominfo-ip-enrich-output-example
 - key_count: 1
-  name: Zoominfo Ip Enrich Request Example
+  name: ZoomInfo Ip Enrich Request Example
   slug: zoominfo-ip-enrich-request-example
 - key_count: 5
-  name: Zoominfo Isp Info Example
+  name: ZoomInfo Isp Info Example
   slug: zoominfo-isp-info-example
 - key_count: 2
-  name: Zoominfo Job Function Example
+  name: ZoomInfo Job Function Example
   slug: zoominfo-job-function-example
 - key_count: 2
-  name: Zoominfo Job Function3 Example
+  name: ZoomInfo Job Function3 Example
   slug: zoominfo-job-function3-example
 - key_count: 2
-  name: Zoominfo Location Enrich Output Example
+  name: ZoomInfo Location Enrich Output Example
   slug: zoominfo-location-enrich-output-example
 - key_count: 1
-  name: Zoominfo Location Enrich Request Example
+  name: ZoomInfo Location Enrich Request Example
   slug: zoominfo-location-enrich-request-example
 - key_count: 3
-  name: Zoominfo Location Match Example
+  name: ZoomInfo Location Match Example
   slug: zoominfo-location-match-example
 - key_count: 1
-  name: Zoominfo Match Company Input Example
+  name: ZoomInfo Match Company Input Example
   slug: zoominfo-match-company-input-example
 - key_count: 1
-  name: Zoominfo Match Company Input1 Example
+  name: ZoomInfo Match Company Input1 Example
   slug: zoominfo-match-company-input1-example
 - key_count: 1
-  name: Zoominfo Match Company Input2 Example
+  name: ZoomInfo Match Company Input2 Example
   slug: zoominfo-match-company-input2-example
 - key_count: 1
-  name: Zoominfo Match Company Input3 Example
+  name: ZoomInfo Match Company Input3 Example
   slug: zoominfo-match-company-input3-example
 - key_count: 1
-  name: Zoominfo Match Person Input Example
+  name: ZoomInfo Match Person Input Example
   slug: zoominfo-match-person-input-example
 - key_count: 1
-  name: Zoominfo Match Person Input1 Example
+  name: ZoomInfo Match Person Input1 Example
   slug: zoominfo-match-person-input1-example
 - key_count: 4
-  name: Zoominfo Match Person Input2 Example
+  name: ZoomInfo Match Person Input2 Example
   slug: zoominfo-match-person-input2-example
 - key_count: 1
-  name: Zoominfo Match Reason Example
+  name: ZoomInfo Match Reason Example
   slug: zoominfo-match-reason-example
 - key_count: 3
-  name: Zoominfo Matchbycompanyaddress1 Example
+  name: ZoomInfo Matchbycompanyaddress1 Example
   slug: zoominfo-matchbycompanyaddress1-example
 - key_count: 2
-  name: Zoominfo Matchbyphonenumber Example
+  name: ZoomInfo Matchbyphonenumber Example
   slug: zoominfo-matchbyphonenumber-example
 - key_count: 2
-  name: Zoominfo Naics Code Example
+  name: ZoomInfo Naics Code Example
   slug: zoominfo-naics-code-example
 - key_count: 2
-  name: Zoominfo Nameaddressandmatchreason Example
+  name: ZoomInfo Nameaddressandmatchreason Example
   slug: zoominfo-nameaddressandmatchreason-example
 - key_count: 4
-  name: Zoominfo News Enrich Example
+  name: ZoomInfo News Enrich Example
   slug: zoominfo-news-enrich-example
 - key_count: 3
-  name: Zoominfo News Enrich Input Example
+  name: ZoomInfo News Enrich Input Example
   slug: zoominfo-news-enrich-input-example
 - key_count: 2
-  name: Zoominfo News Enrich Output Example
+  name: ZoomInfo News Enrich Output Example
   slug: zoominfo-news-enrich-output-example
 - key_count: 6
-  name: Zoominfo News Enrich Request Example
+  name: ZoomInfo News Enrich Request Example
   slug: zoominfo-news-enrich-request-example
 - key_count: 3
-  name: Zoominfo News Search Input Example
+  name: ZoomInfo News Search Input Example
   slug: zoominfo-news-search-input-example
 - key_count: 2
-  name: Zoominfo News Search Output Example
+  name: ZoomInfo News Search Output Example
   slug: zoominfo-news-search-output-example
 - key_count: 6
-  name: Zoominfo News Search Request Example
+  name: ZoomInfo News Search Request Example
   slug: zoominfo-news-search-request-example
 - key_count: 4
-  name: Zoominfo News Searchusingallinputs Example
+  name: ZoomInfo News Searchusingallinputs Example
   slug: zoominfo-news-searchusingallinputs-example
 - key_count: 3
-  name: Zoominfo News Searchusingpartialinputs Example
+  name: ZoomInfo News Searchusingpartialinputs Example
   slug: zoominfo-news-searchusingpartialinputs-example
 - key_count: 4
-  name: Zoominfo Org Chart Enrich Example
+  name: ZoomInfo Org Chart Enrich Example
   slug: zoominfo-org-chart-enrich-example
 - key_count: 3
-  name: Zoominfo Org Chart Enrich Input Example
+  name: ZoomInfo Org Chart Enrich Input Example
   slug: zoominfo-org-chart-enrich-input-example
 - key_count: 2
-  name: Zoominfo Org Chart Enrich Output Example
+  name: ZoomInfo Org Chart Enrich Output Example
   slug: zoominfo-org-chart-enrich-output-example
 - key_count: 2
-  name: Zoominfo Org Chart Enrich Request Example
+  name: ZoomInfo Org Chart Enrich Request Example
   slug: zoominfo-org-chart-enrich-request-example
 - key_count: 7
-  name: Zoominfo Parentage Example
+  name: ZoomInfo Parentage Example
   slug: zoominfo-parentage-example
 - key_count: 7
-  name: Zoominfo Parentage1 Example
+  name: ZoomInfo Parentage1 Example
   slug: zoominfo-parentage1-example
 - key_count: 2
-  name: Zoominfo Phone Example
+  name: ZoomInfo Phone Example
   slug: zoominfo-phone-example
 - key_count: 2
-  name: Zoominfo Query Example
+  name: ZoomInfo Query Example
   slug: zoominfo-query-example
 - key_count: 1
-  name: Zoominfo Query1 Example
+  name: ZoomInfo Query1 Example
   slug: zoominfo-query1-example
 - key_count: 5
-  name: Zoominfo Recommended Contact Example
+  name: ZoomInfo Recommended Contact Example
   slug: zoominfo-recommended-contact-example
 - key_count: 5
-  name: Zoominfo Recommended Contact1 Example
+  name: ZoomInfo Recommended Contact1 Example
   slug: zoominfo-recommended-contact1-example
 - key_count: 2
-  name: Zoominfo Result Example
+  name: ZoomInfo Result Example
   slug: zoominfo-result-example
 - key_count: 2
-  name: Zoominfo Result1 Example
+  name: ZoomInfo Result1 Example
   slug: zoominfo-result1-example
 - key_count: 3
-  name: Zoominfo Result10 Example
+  name: ZoomInfo Result10 Example
   slug: zoominfo-result10-example
 - key_count: 3
-  name: Zoominfo Result11 Example
+  name: ZoomInfo Result11 Example
   slug: zoominfo-result11-example
 - key_count: 3
-  name: Zoominfo Result12 Example
+  name: ZoomInfo Result12 Example
   slug: zoominfo-result12-example
 - key_count: 3
-  name: Zoominfo Result14 Example
+  name: ZoomInfo Result14 Example
   slug: zoominfo-result14-example
 - key_count: 2
-  name: Zoominfo Result15 Example
+  name: ZoomInfo Result15 Example
   slug: zoominfo-result15-example
 - key_count: 2
-  name: Zoominfo Result16 Example
+  name: ZoomInfo Result16 Example
   slug: zoominfo-result16-example
 - key_count: 2
-  name: Zoominfo Result17 Example
+  name: ZoomInfo Result17 Example
   slug: zoominfo-result17-example
 - key_count: 2
-  name: Zoominfo Result18 Example
+  name: ZoomInfo Result18 Example
   slug: zoominfo-result18-example
 - key_count: 2
-  name: Zoominfo Result19 Example
+  name: ZoomInfo Result19 Example
   slug: zoominfo-result19-example
 - key_count: 2
-  name: Zoominfo Result2 Example
+  name: ZoomInfo Result2 Example
   slug: zoominfo-result2-example
 - key_count: 2
-  name: Zoominfo Result3 Example
+  name: ZoomInfo Result3 Example
   slug: zoominfo-result3-example
 - key_count: 2
-  name: Zoominfo Result4 Example
+  name: ZoomInfo Result4 Example
   slug: zoominfo-result4-example
 - key_count: 2
-  name: Zoominfo Result5 Example
+  name: ZoomInfo Result5 Example
   slug: zoominfo-result5-example
 - key_count: 2
-  name: Zoominfo Result6 Example
+  name: ZoomInfo Result6 Example
   slug: zoominfo-result6-example
 - key_count: 2
-  name: Zoominfo Result7 Example
+  name: ZoomInfo Result7 Example
   slug: zoominfo-result7-example
 - key_count: 2
-  name: Zoominfo Result8 Example
+  name: ZoomInfo Result8 Example
   slug: zoominfo-result8-example
 - key_count: 3
-  name: Zoominfo Result9 Example
+  name: ZoomInfo Result9 Example
   slug: zoominfo-result9-example
 - key_count: 4
-  name: Zoominfo Scoop Enrich Example
+  name: ZoomInfo Scoop Enrich Example
   slug: zoominfo-scoop-enrich-example
 - key_count: 3
-  name: Zoominfo Scoop Enrich Input Example
+  name: ZoomInfo Scoop Enrich Input Example
   slug: zoominfo-scoop-enrich-input-example
 - key_count: 2
-  name: Zoominfo Scoop Enrich Output Example
+  name: ZoomInfo Scoop Enrich Output Example
   slug: zoominfo-scoop-enrich-output-example
 - key_count: 7
-  name: Zoominfo Scoop Enrich Request Example
+  name: ZoomInfo Scoop Enrich Request Example
   slug: zoominfo-scoop-enrich-request-example
 - key_count: 4
-  name: Zoominfo Scoop Search Example
+  name: ZoomInfo Scoop Search Example
   slug: zoominfo-scoop-search-example
 - key_count: 3
-  name: Zoominfo Scoop Search Input Example
+  name: ZoomInfo Scoop Search Input Example
   slug: zoominfo-scoop-search-input-example
 - key_count: 2
-  name: Zoominfo Scoop Search Output Example
+  name: ZoomInfo Scoop Search Output Example
   slug: zoominfo-scoop-search-output-example
 - key_count: 6
-  name: Zoominfo Scoop Search Request Example
+  name: ZoomInfo Scoop Search Request Example
   slug: zoominfo-scoop-search-request-example
 - key_count: 4
-  name: Zoominfo Searchcompaniesbyemployeegrowthrate Example
+  name: ZoomInfo Searchcompaniesbyemployeegrowthrate Example
   slug: zoominfo-searchcompaniesbyemployeegrowthrate-example
 - key_count: 4
-  name: Zoominfo Searchcompaniesbymetroindustryandtechattributes Example
+  name: ZoomInfo Searchcompaniesbymetroindustryandtechattributes Example
   slug: zoominfo-searchcompaniesbymetroindustryandtechattributes-example
 - key_count: 4
-  name: Zoominfo Searchcompanieswithsortingandpaging Example
+  name: ZoomInfo Searchcompanieswithsortingandpaging Example
   slug: zoominfo-searchcompanieswithsortingandpaging-example
 - key_count: 4
-  name: Zoominfo Searchcontactsby Zip Coderadius Example
+  name: ZoomInfo Searchcontactsby Zip Coderadius Example
   slug: zoominfo-searchcontactsby-zip-coderadius-example
 - key_count: 4
-  name: Zoominfo Searchcontactsbydepartmentandcompanylocation Example
+  name: ZoomInfo Searchcontactsbydepartmentandcompanylocation Example
   slug: zoominfo-searchcontactsbydepartmentandcompanylocation-example
 - key_count: 4
-  name: Zoominfo Searchcontactsbyemployeegrowthrate Example
+  name: ZoomInfo Searchcontactsbyemployeegrowthrate Example
   slug: zoominfo-searchcontactsbyemployeegrowthrate-example
 - key_count: 4
-  name: Zoominfo Searchcontactsbymanagementlevelregionindustry Example
+  name: ZoomInfo Searchcontactsbymanagementlevelregionindustry Example
   slug: zoominfo-searchcontactsbymanagementlevelregionindustry-example
 - key_count: 4
-  name: Zoominfo Searchcontactsbystockticker Example
+  name: ZoomInfo Searchcontactsbystockticker Example
   slug: zoominfo-searchcontactsbystockticker-example
 - key_count: 2
-  name: Zoominfo Sic Code Example
+  name: ZoomInfo Sic Code Example
   slug: zoominfo-sic-code-example
 - key_count: 2
-  name: Zoominfo Sub Unit Type Info Example
+  name: ZoomInfo Sub Unit Type Info Example
   slug: zoominfo-sub-unit-type-info-example
 - key_count: 3
-  name: Zoominfo Subscription Example
+  name: ZoomInfo Subscription Example
   slug: zoominfo-subscription-example
 - key_count: 6
-  name: Zoominfo Subscription1 Example
+  name: ZoomInfo Subscription1 Example
   slug: zoominfo-subscription1-example
 - key_count: 3
-  name: Zoominfo Subscription3 Example
+  name: ZoomInfo Subscription3 Example
   slug: zoominfo-subscription3-example
 - key_count: 6
-  name: Zoominfo Subscription8 Example
+  name: ZoomInfo Subscription8 Example
   slug: zoominfo-subscription8-example
 - key_count: 12
-  name: Zoominfo Tech Attribute Example
+  name: ZoomInfo Tech Attribute Example
   slug: zoominfo-tech-attribute-example
 - key_count: 1
-  name: Zoominfo Technology Enrich Request Example
+  name: ZoomInfo Technology Enrich Request Example
   slug: zoominfo-technology-enrich-request-example
 - key_count: 2
-  name: Zoominfo Type Example
+  name: ZoomInfo Type Example
   slug: zoominfo-type-example
 - key_count: 3
-  name: Zoominfo Update Webhook Request Example
+  name: ZoomInfo Update Webhook Request Example
   slug: zoominfo-update-webhook-request-example
 - key_count: 6
-  name: Zoominfo Updateawebhooktodeletesubscriptions Example
+  name: ZoomInfo Updateawebhooktodeletesubscriptions Example
   slug: zoominfo-updateawebhooktodeletesubscriptions-example
 - key_count: 6
-  name: Zoominfo Updateawebhooktoenableit Example
+  name: ZoomInfo Updateawebhooktoenableit Example
   slug: zoominfo-updateawebhooktoenableit-example
 - key_count: 1
-  name: Zoominfo Usage Example
+  name: ZoomInfo Usage Example
   slug: zoominfo-usage-example
 - key_count: 5
-  name: Zoominfo Usage1 Example
+  name: ZoomInfo Usage1 Example
   slug: zoominfo-usage1-example
 - key_count: 3
-  name: Zoominfo Validate Target U R L Request Example
+  name: ZoomInfo Validate Target U R L Request Example
   slug: zoominfo-validate-target-u-r-l-request-example
 - key_count: 6
-  name: Zoominfo Webhook Example
+  name: ZoomInfo Webhook Example
   slug: zoominfo-webhook-example
 - key_count: 16
-  name: Zoominfo Zi Match Reason Example
+  name: ZoomInfo Zi Match Reason Example
   slug: zoominfo-zi-match-reason-example
 - key_count: 15
-  name: Zoominfo Zi Match Reason2 Example
+  name: ZoomInfo Zi Match Reason2 Example
   slug: zoominfo-zi-match-reason2-example
 features:
 - description: Search for contacts by job title, company, location, industry, and other criteria
@@ -2106,7 +2140,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Zoominfo Finops
+  name: ZoomInfo Finops
   primary_unit: ''
   service_category: ''
   slug: zoominfo-finops
@@ -3152,844 +3186,844 @@ json_schemas:
   property_count: 15
   slug: zoominfo-zi-match-reason2
 json_structures:
-- name: Zoominfo Addanobject Typetoasubscription Structure
+- name: ZoomInfo Addanobject Typetoasubscription Structure
   property_count: 6
   slug: zoominfo-addanobject-typetoasubscription-structure
-- name: Zoominfo Address Structure
+- name: ZoomInfo Address Structure
   property_count: 5
   slug: zoominfo-address-structure
-- name: Zoominfo Address1 Structure
+- name: ZoomInfo Address1 Structure
   property_count: 4
   slug: zoominfo-address1-structure
-- name: Zoominfo Address2 Structure
+- name: ZoomInfo Address2 Structure
   property_count: 2
   slug: zoominfo-address2-structure
-- name: Zoominfo Authenticate Request Structure
+- name: ZoomInfo Authenticate Request Structure
   property_count: 2
   slug: zoominfo-authenticate-request-structure
-- name: Zoominfo Bulk Company Enrich Request Structure
+- name: ZoomInfo Bulk Company Enrich Request Structure
   property_count: 2
   slug: zoominfo-bulk-company-enrich-request-structure
-- name: Zoominfo Bulk Company Enrich Structure
+- name: ZoomInfo Bulk Company Enrich Structure
   property_count: 1
   slug: zoominfo-bulk-company-enrich-structure
-- name: Zoominfo Bulk Company Enrichwith Required Fields Structure
+- name: ZoomInfo Bulk Company Enrichwith Required Fields Structure
   property_count: 1
   slug: zoominfo-bulk-company-enrichwith-required-fields-structure
-- name: Zoominfo Bulk Company Search Preview Structure
+- name: ZoomInfo Bulk Company Search Preview Structure
   property_count: 1
   slug: zoominfo-bulk-company-search-preview-structure
-- name: Zoominfo Bulk Company Search Redeem Structure
+- name: ZoomInfo Bulk Company Search Redeem Structure
   property_count: 1
   slug: zoominfo-bulk-company-search-redeem-structure
-- name: Zoominfo Bulk Company Search Request Structure
+- name: ZoomInfo Bulk Company Search Request Structure
   property_count: 3
   slug: zoominfo-bulk-company-search-request-structure
-- name: Zoominfo Bulk Contact Enrich Request Structure
+- name: ZoomInfo Bulk Contact Enrich Request Structure
   property_count: 2
   slug: zoominfo-bulk-contact-enrich-request-structure
-- name: Zoominfo Bulk Contact Enrich Structure
+- name: ZoomInfo Bulk Contact Enrich Structure
   property_count: 1
   slug: zoominfo-bulk-contact-enrich-structure
-- name: Zoominfo Bulk Contact Enrichwith Required Fields Structure
+- name: ZoomInfo Bulk Contact Enrichwith Required Fields Structure
   property_count: 1
   slug: zoominfo-bulk-contact-enrichwith-required-fields-structure
-- name: Zoominfo Bulk Contact Search Preview Structure
+- name: ZoomInfo Bulk Contact Search Preview Structure
   property_count: 1
   slug: zoominfo-bulk-contact-search-preview-structure
-- name: Zoominfo Bulk Contact Search Redeem Structure
+- name: ZoomInfo Bulk Contact Search Redeem Structure
   property_count: 1
   slug: zoominfo-bulk-contact-search-redeem-structure
-- name: Zoominfo Bulk Contact Search Request Structure
+- name: ZoomInfo Bulk Contact Search Request Structure
   property_count: 2
   slug: zoominfo-bulk-contact-search-request-structure
-- name: Zoominfo Bulk Job Results Request Structure
+- name: ZoomInfo Bulk Job Results Request Structure
   property_count: 2
   slug: zoominfo-bulk-job-results-request-structure
-- name: Zoominfo Bulk Job Status Request Structure
+- name: ZoomInfo Bulk Job Status Request Structure
   property_count: 1
   slug: zoominfo-bulk-job-status-request-structure
-- name: Zoominfo Bulk Job Status Structure
+- name: ZoomInfo Bulk Job Status Structure
   property_count: 7
   slug: zoominfo-bulk-job-status-structure
-- name: Zoominfo Changetheobject Typeforasubscription Structure
+- name: ZoomInfo Changetheobject Typeforasubscription Structure
   property_count: 6
   slug: zoominfo-changetheobject-typeforasubscription-structure
-- name: Zoominfo Company Enrich Input Structure
+- name: ZoomInfo Company Enrich Input Structure
   property_count: 3
   slug: zoominfo-company-enrich-input-structure
-- name: Zoominfo Company Enrich Output Structure
+- name: ZoomInfo Company Enrich Output Structure
   property_count: 3
   slug: zoominfo-company-enrich-output-structure
-- name: Zoominfo Company Enrich Request Structure
+- name: ZoomInfo Company Enrich Request Structure
   property_count: 2
   slug: zoominfo-company-enrich-request-structure
-- name: Zoominfo Company Funding Structure
+- name: ZoomInfo Company Funding Structure
   property_count: 3
   slug: zoominfo-company-funding-structure
-- name: Zoominfo Company Master Data Enrich Input Structure
+- name: ZoomInfo Company Master Data Enrich Input Structure
   property_count: 3
   slug: zoominfo-company-master-data-enrich-input-structure
-- name: Zoominfo Company Master Data Enrich Output Structure
+- name: ZoomInfo Company Master Data Enrich Output Structure
   property_count: 3
   slug: zoominfo-company-master-data-enrich-output-structure
-- name: Zoominfo Company Master Data Enrich Request Structure
+- name: ZoomInfo Company Master Data Enrich Request Structure
   property_count: 2
   slug: zoominfo-company-master-data-enrich-request-structure
-- name: Zoominfo Company Search Input Structure
+- name: ZoomInfo Company Search Input Structure
   property_count: 4
   slug: zoominfo-company-search-input-structure
-- name: Zoominfo Company Search Request Structure
+- name: ZoomInfo Company Search Request Structure
   property_count: 3
   slug: zoominfo-company-search-request-structure
-- name: Zoominfo Company Structure
+- name: ZoomInfo Company Structure
   property_count: 2
   slug: zoominfo-company-structure
-- name: Zoominfo Company10 Structure
+- name: ZoomInfo Company10 Structure
   property_count: 26
   slug: zoominfo-company10-structure
-- name: Zoominfo Company12 Structure
+- name: ZoomInfo Company12 Structure
   property_count: 26
   slug: zoominfo-company12-structure
-- name: Zoominfo Company13 Structure
+- name: ZoomInfo Company13 Structure
   property_count: 11
   slug: zoominfo-company13-structure
-- name: Zoominfo Company15 Structure
+- name: ZoomInfo Company15 Structure
   property_count: 27
   slug: zoominfo-company15-structure
-- name: Zoominfo Company18 Structure
+- name: ZoomInfo Company18 Structure
   property_count: 1
   slug: zoominfo-company18-structure
-- name: Zoominfo Company20 Structure
+- name: ZoomInfo Company20 Structure
   property_count: 5
   slug: zoominfo-company20-structure
-- name: Zoominfo Company24 Structure
+- name: ZoomInfo Company24 Structure
   property_count: 12
   slug: zoominfo-company24-structure
-- name: Zoominfo Company25 Structure
+- name: ZoomInfo Company25 Structure
   property_count: 1
   slug: zoominfo-company25-structure
-- name: Zoominfo Company8 Structure
+- name: ZoomInfo Company8 Structure
   property_count: 4
   slug: zoominfo-company8-structure
-- name: Zoominfo Company9 Structure
+- name: ZoomInfo Company9 Structure
   property_count: 4
   slug: zoominfo-company9-structure
-- name: Zoominfo Competitor Structure
+- name: ZoomInfo Competitor Structure
   property_count: 5
   slug: zoominfo-competitor-structure
-- name: Zoominfo Compliance Input Structure
+- name: ZoomInfo Compliance Input Structure
   property_count: 3
   slug: zoominfo-compliance-input-structure
-- name: Zoominfo Compliance Output Structure
+- name: ZoomInfo Compliance Output Structure
   property_count: 2
   slug: zoominfo-compliance-output-structure
-- name: Zoominfo Compliance Request Structure
+- name: ZoomInfo Compliance Request Structure
   property_count: 1
   slug: zoominfo-compliance-request-structure
-- name: Zoominfo Compliance Structure
+- name: ZoomInfo Compliance Structure
   property_count: 2
   slug: zoominfo-compliance-structure
-- name: Zoominfo Contact Enrich Input Structure
+- name: ZoomInfo Contact Enrich Input Structure
   property_count: 3
   slug: zoominfo-contact-enrich-input-structure
-- name: Zoominfo Contact Enrich Output Structure
+- name: ZoomInfo Contact Enrich Output Structure
   property_count: 3
   slug: zoominfo-contact-enrich-output-structure
-- name: Zoominfo Contact Enrich Request Structure
+- name: ZoomInfo Contact Enrich Request Structure
   property_count: 2
   slug: zoominfo-contact-enrich-request-structure
-- name: Zoominfo Contact Search Input Structure
+- name: ZoomInfo Contact Search Input Structure
   property_count: 4
   slug: zoominfo-contact-search-input-structure
-- name: Zoominfo Contact Search Output Structure
+- name: ZoomInfo Contact Search Output Structure
   property_count: 3
   slug: zoominfo-contact-search-output-structure
-- name: Zoominfo Contact Search Request Structure
+- name: ZoomInfo Contact Search Request Structure
   property_count: 7
   slug: zoominfo-contact-search-request-structure
-- name: Zoominfo Corporate Hierarchy Enrich Request Structure
+- name: ZoomInfo Corporate Hierarchy Enrich Request Structure
   property_count: 2
   slug: zoominfo-corporate-hierarchy-enrich-request-structure
-- name: Zoominfo Create Webhook Request Structure
+- name: ZoomInfo Create Webhook Request Structure
   property_count: 4
   slug: zoominfo-create-webhook-request-structure
-- name: Zoominfo Createasimplewebhook Structure
+- name: ZoomInfo Createasimplewebhook Structure
   property_count: 7
   slug: zoominfo-createasimplewebhook-structure
-- name: Zoominfo Createawebhook Multipleobjecttypes Structure
+- name: ZoomInfo Createawebhook Multipleobjecttypes Structure
   property_count: 7
   slug: zoominfo-createawebhook-multipleobjecttypes-structure
-- name: Zoominfo Data Structure
+- name: ZoomInfo Data Structure
   property_count: 2
   slug: zoominfo-data-structure
-- name: Zoominfo Data1 Structure
+- name: ZoomInfo Data1 Structure
   property_count: 36
   slug: zoominfo-data1-structure
-- name: Zoominfo Data10 Structure
+- name: ZoomInfo Data10 Structure
   property_count: 3
   slug: zoominfo-data10-structure
-- name: Zoominfo Data11 Structure
+- name: ZoomInfo Data11 Structure
   property_count: 11
   slug: zoominfo-data11-structure
-- name: Zoominfo Data12 Structure
+- name: ZoomInfo Data12 Structure
   property_count: 2
   slug: zoominfo-data12-structure
-- name: Zoominfo Data13 Structure
+- name: ZoomInfo Data13 Structure
   property_count: 52
   slug: zoominfo-data13-structure
-- name: Zoominfo Data14 Structure
+- name: ZoomInfo Data14 Structure
   property_count: 2
   slug: zoominfo-data14-structure
-- name: Zoominfo Data15 Structure
+- name: ZoomInfo Data15 Structure
   property_count: 6
   slug: zoominfo-data15-structure
-- name: Zoominfo Data16 Structure
+- name: ZoomInfo Data16 Structure
   property_count: 2
   slug: zoominfo-data16-structure
-- name: Zoominfo Data17 Structure
+- name: ZoomInfo Data17 Structure
   property_count: 22
   slug: zoominfo-data17-structure
-- name: Zoominfo Data18 Structure
+- name: ZoomInfo Data18 Structure
   property_count: 2
   slug: zoominfo-data18-structure
-- name: Zoominfo Data19 Structure
+- name: ZoomInfo Data19 Structure
   property_count: 14
   slug: zoominfo-data19-structure
-- name: Zoominfo Data2 Structure
+- name: ZoomInfo Data2 Structure
   property_count: 2
   slug: zoominfo-data2-structure
-- name: Zoominfo Data20 Structure
+- name: ZoomInfo Data20 Structure
   property_count: 2
   slug: zoominfo-data20-structure
-- name: Zoominfo Data21 Structure
+- name: ZoomInfo Data21 Structure
   property_count: 16
   slug: zoominfo-data21-structure
-- name: Zoominfo Data22 Structure
+- name: ZoomInfo Data22 Structure
   property_count: 2
   slug: zoominfo-data22-structure
-- name: Zoominfo Data23 Structure
+- name: ZoomInfo Data23 Structure
   property_count: 15
   slug: zoominfo-data23-structure
-- name: Zoominfo Data24 Structure
+- name: ZoomInfo Data24 Structure
   property_count: 2
   slug: zoominfo-data24-structure
-- name: Zoominfo Data25 Structure
+- name: ZoomInfo Data25 Structure
   property_count: 1
   slug: zoominfo-data25-structure
-- name: Zoominfo Data28 Structure
+- name: ZoomInfo Data28 Structure
   property_count: 2
   slug: zoominfo-data28-structure
-- name: Zoominfo Data29 Structure
+- name: ZoomInfo Data29 Structure
   property_count: 16
   slug: zoominfo-data29-structure
-- name: Zoominfo Data3 Structure
+- name: ZoomInfo Data3 Structure
   property_count: 36
   slug: zoominfo-data3-structure
-- name: Zoominfo Data30 Structure
+- name: ZoomInfo Data30 Structure
   property_count: 14
   slug: zoominfo-data30-structure
-- name: Zoominfo Data31 Structure
+- name: ZoomInfo Data31 Structure
   property_count: 2
   slug: zoominfo-data31-structure
-- name: Zoominfo Data32 Structure
+- name: ZoomInfo Data32 Structure
   property_count: 3
   slug: zoominfo-data32-structure
-- name: Zoominfo Data33 Structure
+- name: ZoomInfo Data33 Structure
   property_count: 2
   slug: zoominfo-data33-structure
-- name: Zoominfo Data34 Structure
+- name: ZoomInfo Data34 Structure
   property_count: 3
   slug: zoominfo-data34-structure
-- name: Zoominfo Data35 Structure
+- name: ZoomInfo Data35 Structure
   property_count: 8
   slug: zoominfo-data35-structure
-- name: Zoominfo Data36 Structure
+- name: ZoomInfo Data36 Structure
   property_count: 12
   slug: zoominfo-data36-structure
-- name: Zoominfo Data37 Structure
+- name: ZoomInfo Data37 Structure
   property_count: 10
   slug: zoominfo-data37-structure
-- name: Zoominfo Data38 Structure
+- name: ZoomInfo Data38 Structure
   property_count: 10
   slug: zoominfo-data38-structure
-- name: Zoominfo Data39 Structure
+- name: ZoomInfo Data39 Structure
   property_count: 8
   slug: zoominfo-data39-structure
-- name: Zoominfo Data4 Structure
+- name: ZoomInfo Data4 Structure
   property_count: 2
   slug: zoominfo-data4-structure
-- name: Zoominfo Data40 Structure
+- name: ZoomInfo Data40 Structure
   property_count: 11
   slug: zoominfo-data40-structure
-- name: Zoominfo Data41 Structure
+- name: ZoomInfo Data41 Structure
   property_count: 2
   slug: zoominfo-data41-structure
-- name: Zoominfo Data42 Structure
+- name: ZoomInfo Data42 Structure
   property_count: 2
   slug: zoominfo-data42-structure
-- name: Zoominfo Data43 Structure
+- name: ZoomInfo Data43 Structure
   property_count: 2
   slug: zoominfo-data43-structure
-- name: Zoominfo Data44 Structure
+- name: ZoomInfo Data44 Structure
   property_count: 2
   slug: zoominfo-data44-structure
-- name: Zoominfo Data45 Structure
+- name: ZoomInfo Data45 Structure
   property_count: 1
   slug: zoominfo-data45-structure
-- name: Zoominfo Data46 Structure
+- name: ZoomInfo Data46 Structure
   property_count: 17
   slug: zoominfo-data46-structure
-- name: Zoominfo Data5 Structure
+- name: ZoomInfo Data5 Structure
   property_count: 31
   slug: zoominfo-data5-structure
-- name: Zoominfo Data6 Structure
+- name: ZoomInfo Data6 Structure
   property_count: 2
   slug: zoominfo-data6-structure
-- name: Zoominfo Data7 Structure
+- name: ZoomInfo Data7 Structure
   property_count: 38
   slug: zoominfo-data7-structure
-- name: Zoominfo Data8 Structure
+- name: ZoomInfo Data8 Structure
   property_count: 2
   slug: zoominfo-data8-structure
-- name: Zoominfo Data9 Structure
+- name: ZoomInfo Data9 Structure
   property_count: 35
   slug: zoominfo-data9-structure
-- name: Zoominfo Datum Structure
+- name: ZoomInfo Datum Structure
   property_count: 21
   slug: zoominfo-datum-structure
-- name: Zoominfo Datum10 Structure
+- name: ZoomInfo Datum10 Structure
   property_count: 7
   slug: zoominfo-datum10-structure
-- name: Zoominfo Datum11 Structure
+- name: ZoomInfo Datum11 Structure
   property_count: 10
   slug: zoominfo-datum11-structure
-- name: Zoominfo Datum2 Structure
+- name: ZoomInfo Datum2 Structure
   property_count: 21
   slug: zoominfo-datum2-structure
-- name: Zoominfo Datum5 Structure
+- name: ZoomInfo Datum5 Structure
   property_count: 2
   slug: zoominfo-datum5-structure
-- name: Zoominfo Datum8 Structure
+- name: ZoomInfo Datum8 Structure
   property_count: 11
   slug: zoominfo-datum8-structure
-- name: Zoominfo Datum9 Structure
+- name: ZoomInfo Datum9 Structure
   property_count: 7
   slug: zoominfo-datum9-structure
-- name: Zoominfo Delete Webhook Structure
+- name: ZoomInfo Delete Webhook Structure
   property_count: 5
   slug: zoominfo-delete-webhook-structure
-- name: Zoominfo Description List Structure
+- name: ZoomInfo Description List Structure
   property_count: 1
   slug: zoominfo-description-list-structure
-- name: Zoominfo Education Degree Structure
+- name: ZoomInfo Education Degree Structure
   property_count: 2
   slug: zoominfo-education-degree-structure
-- name: Zoominfo Education Structure
+- name: ZoomInfo Education Structure
   property_count: 2
   slug: zoominfo-education-structure
-- name: Zoominfo Education2 Structure
+- name: ZoomInfo Education2 Structure
   property_count: 2
   slug: zoominfo-education2-structure
-- name: Zoominfo Education21 Structure
+- name: ZoomInfo Education21 Structure
   property_count: 3
   slug: zoominfo-education21-structure
-- name: Zoominfo Employee Growth Data Point Structure
+- name: ZoomInfo Employee Growth Data Point Structure
   property_count: 2
   slug: zoominfo-employee-growth-data-point-structure
-- name: Zoominfo Employee Growth Data Point1 Structure
+- name: ZoomInfo Employee Growth Data Point1 Structure
   property_count: 2
   slug: zoominfo-employee-growth-data-point1-structure
-- name: Zoominfo Employee Growth Structure
+- name: ZoomInfo Employee Growth Structure
   property_count: 3
   slug: zoominfo-employee-growth-structure
-- name: Zoominfo Employee Growth1 Structure
+- name: ZoomInfo Employee Growth1 Structure
   property_count: 3
   slug: zoominfo-employee-growth1-structure
-- name: Zoominfo Employment History Structure
+- name: ZoomInfo Employment History Structure
   property_count: 5
   slug: zoominfo-employment-history-structure
-- name: Zoominfo Employment History4 Structure
+- name: ZoomInfo Employment History4 Structure
   property_count: 2
   slug: zoominfo-employment-history4-structure
-- name: Zoominfo Enrichcompaniesbyname Structure
+- name: ZoomInfo Enrichcompaniesbyname Structure
   property_count: 2
   slug: zoominfo-enrichcompaniesbyname-structure
-- name: Zoominfo Enrichcompanyby Id Structure
+- name: ZoomInfo Enrichcompanyby Id Structure
   property_count: 2
   slug: zoominfo-enrichcompanyby-id-structure
-- name: Zoominfo Enrichcompanybylocation Structure
+- name: ZoomInfo Enrichcompanybylocation Structure
   property_count: 2
   slug: zoominfo-enrichcompanybylocation-structure
-- name: Zoominfo Enrichcompanylocation Structure
+- name: ZoomInfo Enrichcompanylocation Structure
   property_count: 4
   slug: zoominfo-enrichcompanylocation-structure
-- name: Zoominfo Enrichcontactbyfirstnamelastnamecompany Id Structure
+- name: ZoomInfo Enrichcontactbyfirstnamelastnamecompany Id Structure
   property_count: 2
   slug: zoominfo-enrichcontactbyfirstnamelastnamecompany-id-structure
-- name: Zoominfo Enrichcontactsbynameand Id Structure
+- name: ZoomInfo Enrichcontactsbynameand Id Structure
   property_count: 2
   slug: zoominfo-enrichcontactsbynameand-id-structure
-- name: Zoominfo Enrichcontactsusingmultipleemailaddresses Structure
+- name: ZoomInfo Enrichcontactsusingmultipleemailaddresses Structure
   property_count: 2
   slug: zoominfo-enrichcontactsusingmultipleemailaddresses-structure
-- name: Zoominfo Enrichcontactsusingrequiredfields Structure
+- name: ZoomInfo Enrichcontactsusingrequiredfields Structure
   property_count: 2
   slug: zoominfo-enrichcontactsusingrequiredfields-structure
-- name: Zoominfo Enrichcontactusingfullnameandcompany Id Structure
+- name: ZoomInfo Enrichcontactusingfullnameandcompany Id Structure
   property_count: 2
   slug: zoominfo-enrichcontactusingfullnameandcompany-id-structure
-- name: Zoominfo Enrichcontactusingperson Id Structure
+- name: ZoomInfo Enrichcontactusingperson Id Structure
   property_count: 2
   slug: zoominfo-enrichcontactusingperson-id-structure
-- name: Zoominfo Enrichcorporatehierarchy Multiplecompanies Structure
+- name: ZoomInfo Enrichcorporatehierarchy Multiplecompanies Structure
   property_count: 2
   slug: zoominfo-enrichcorporatehierarchy-multiplecompanies-structure
-- name: Zoominfo Enrichcorporatehierarchy Singlecompany Structure
+- name: ZoomInfo Enrichcorporatehierarchy Singlecompany Structure
   property_count: 2
   slug: zoominfo-enrichcorporatehierarchy-singlecompany-structure
-- name: Zoominfo Enrichhashtagsforacompany Structure
+- name: ZoomInfo Enrichhashtagsforacompany Structure
   property_count: 4
   slug: zoominfo-enrichhashtagsforacompany-structure
-- name: Zoominfo Enrichmultiplecompanies Structure
+- name: ZoomInfo Enrichmultiplecompanies Structure
   property_count: 2
   slug: zoominfo-enrichmultiplecompanies-structure
-- name: Zoominfo Enrichtechnologyforacompany Structure
+- name: ZoomInfo Enrichtechnologyforacompany Structure
   property_count: 4
   slug: zoominfo-enrichtechnologyforacompany-structure
-- name: Zoominfo External Url Structure
+- name: ZoomInfo External Url Structure
   property_count: 2
   slug: zoominfo-external-url-structure
-- name: Zoominfo Family Node Structure
+- name: ZoomInfo Family Node Structure
   property_count: 6
   slug: zoominfo-family-node-structure
-- name: Zoominfo Family Node1 Structure
+- name: ZoomInfo Family Node1 Structure
   property_count: 6
   slug: zoominfo-family-node1-structure
-- name: Zoominfo Family Node2 Structure
+- name: ZoomInfo Family Node2 Structure
   property_count: 5
   slug: zoominfo-family-node2-structure
-- name: Zoominfo Family Tree Structure
+- name: ZoomInfo Family Tree Structure
   property_count: 5
   slug: zoominfo-family-tree-structure
-- name: Zoominfo Generate Verification Token Structure
+- name: ZoomInfo Generate Verification Token Structure
   property_count: 1
   slug: zoominfo-generate-verification-token-structure
-- name: Zoominfo Geo Location Structure
+- name: ZoomInfo Geo Location Structure
   property_count: 4
   slug: zoominfo-geo-location-structure
-- name: Zoominfo Get Company Ranking Structure
+- name: ZoomInfo Get Company Ranking Structure
   property_count: 2
   slug: zoominfo-get-company-ranking-structure
-- name: Zoominfo Get Company Search Output Field Structure
+- name: ZoomInfo Get Company Search Output Field Structure
   property_count: 2
   slug: zoominfo-get-company-search-output-field-structure
-- name: Zoominfo Get Corporate Hierarchy Enrich Input Structure
+- name: ZoomInfo Get Corporate Hierarchy Enrich Input Structure
   property_count: 3
   slug: zoominfo-get-corporate-hierarchy-enrich-input-structure
-- name: Zoominfo Get Corporate Hierarchy Enrich Output Structure
+- name: ZoomInfo Get Corporate Hierarchy Enrich Output Structure
   property_count: 2
   slug: zoominfo-get-corporate-hierarchy-enrich-output-structure
-- name: Zoominfo Get Hashtag Enrich Input Structure
+- name: ZoomInfo Get Hashtag Enrich Input Structure
   property_count: 3
   slug: zoominfo-get-hashtag-enrich-input-structure
-- name: Zoominfo Get Ip Enrich Input Structure
+- name: ZoomInfo Get Ip Enrich Input Structure
   property_count: 3
   slug: zoominfo-get-ip-enrich-input-structure
-- name: Zoominfo Get Location Enrich Input Structure
+- name: ZoomInfo Get Location Enrich Input Structure
   property_count: 3
   slug: zoominfo-get-location-enrich-input-structure
-- name: Zoominfo Get Subscription Types Structure
+- name: ZoomInfo Get Subscription Types Structure
   property_count: 2
   slug: zoominfo-get-subscription-types-structure
-- name: Zoominfo Get Technology Enrich Input Structure
+- name: ZoomInfo Get Technology Enrich Input Structure
   property_count: 3
   slug: zoominfo-get-technology-enrich-input-structure
-- name: Zoominfo Getallwebhooks Structure
+- name: ZoomInfo Getallwebhooks Structure
   property_count: 1
   slug: zoominfo-getallwebhooks-structure
-- name: Zoominfo Getaspecificwebhook Structure
+- name: ZoomInfo Getaspecificwebhook Structure
   property_count: 6
   slug: zoominfo-getaspecificwebhook-structure
-- name: Zoominfo Hashtag Structure
+- name: ZoomInfo Hashtag Structure
   property_count: 16
   slug: zoominfo-hashtag-structure
-- name: Zoominfo Hashtags Enrich Request Structure
+- name: ZoomInfo Hashtags Enrich Request Structure
   property_count: 1
   slug: zoominfo-hashtags-enrich-request-structure
-- name: Zoominfo I P Enrich Request Structure
+- name: ZoomInfo I P Enrich Request Structure
   property_count: 1
   slug: zoominfo-i-p-enrich-request-structure
-- name: Zoominfo I Pbelongsto Isp Structure
+- name: ZoomInfo I Pbelongsto Isp Structure
   property_count: 2
   slug: zoominfo-i-pbelongsto-isp-structure
-- name: Zoominfo I Pbelongstoacompany Structure
+- name: ZoomInfo I Pbelongstoacompany Structure
   property_count: 2
   slug: zoominfo-i-pbelongstoacompany-structure
-- name: Zoominfo Input Structure
+- name: ZoomInfo Input Structure
   property_count: 3
   slug: zoominfo-input-structure
-- name: Zoominfo Input1 Structure
+- name: ZoomInfo Input1 Structure
   property_count: 2
   slug: zoominfo-input1-structure
-- name: Zoominfo Input10 Structure
+- name: ZoomInfo Input10 Structure
   property_count: 1
   slug: zoominfo-input10-structure
-- name: Zoominfo Input11 Structure
+- name: ZoomInfo Input11 Structure
   property_count: 1
   slug: zoominfo-input11-structure
-- name: Zoominfo Input12 Structure
+- name: ZoomInfo Input12 Structure
   property_count: 1
   slug: zoominfo-input12-structure
-- name: Zoominfo Input14 Structure
+- name: ZoomInfo Input14 Structure
   property_count: 4
   slug: zoominfo-input14-structure
-- name: Zoominfo Input15 Structure
+- name: ZoomInfo Input15 Structure
   property_count: 2
   slug: zoominfo-input15-structure
-- name: Zoominfo Input17 Structure
+- name: ZoomInfo Input17 Structure
   property_count: 4
   slug: zoominfo-input17-structure
-- name: Zoominfo Input2 Structure
+- name: ZoomInfo Input2 Structure
   property_count: 4
   slug: zoominfo-input2-structure
-- name: Zoominfo Input3 Structure
+- name: ZoomInfo Input3 Structure
   property_count: 1
   slug: zoominfo-input3-structure
-- name: Zoominfo Input4 Structure
+- name: ZoomInfo Input4 Structure
   property_count: 1
   slug: zoominfo-input4-structure
-- name: Zoominfo Input6 Structure
+- name: ZoomInfo Input6 Structure
   property_count: 1
   slug: zoominfo-input6-structure
-- name: Zoominfo Input7 Structure
+- name: ZoomInfo Input7 Structure
   property_count: 5
   slug: zoominfo-input7-structure
-- name: Zoominfo Input8 Structure
+- name: ZoomInfo Input8 Structure
   property_count: 1
   slug: zoominfo-input8-structure
-- name: Zoominfo Input9 Structure
+- name: ZoomInfo Input9 Structure
   property_count: 3
   slug: zoominfo-input9-structure
-- name: Zoominfo Intent Enrich Input Structure
+- name: ZoomInfo Intent Enrich Input Structure
   property_count: 3
   slug: zoominfo-intent-enrich-input-structure
-- name: Zoominfo Intent Enrich Output Structure
+- name: ZoomInfo Intent Enrich Output Structure
   property_count: 2
   slug: zoominfo-intent-enrich-output-structure
-- name: Zoominfo Intent Enrich Request Structure
+- name: ZoomInfo Intent Enrich Request Structure
   property_count: 12
   slug: zoominfo-intent-enrich-request-structure
-- name: Zoominfo Intent Enrich Structure
+- name: ZoomInfo Intent Enrich Structure
   property_count: 4
   slug: zoominfo-intent-enrich-structure
-- name: Zoominfo Intent Search Input Structure
+- name: ZoomInfo Intent Search Input Structure
   property_count: 3
   slug: zoominfo-intent-search-input-structure
-- name: Zoominfo Intent Search Output Structure
+- name: ZoomInfo Intent Search Output Structure
   property_count: 2
   slug: zoominfo-intent-search-output-structure
-- name: Zoominfo Intent Search Request Structure
+- name: ZoomInfo Intent Search Request Structure
   property_count: 9
   slug: zoominfo-intent-search-request-structure
-- name: Zoominfo Intent Search Structure
+- name: ZoomInfo Intent Search Structure
   property_count: 4
   slug: zoominfo-intent-search-structure
-- name: Zoominfo Intent Topic Structure
+- name: ZoomInfo Intent Topic Structure
   property_count: 5
   slug: zoominfo-intent-topic-structure
-- name: Zoominfo Ip Enrich Output Structure
+- name: ZoomInfo Ip Enrich Output Structure
   property_count: 2
   slug: zoominfo-ip-enrich-output-structure
-- name: Zoominfo Ip Enrich Request Structure
+- name: ZoomInfo Ip Enrich Request Structure
   property_count: 1
   slug: zoominfo-ip-enrich-request-structure
-- name: Zoominfo Isp Info Structure
+- name: ZoomInfo Isp Info Structure
   property_count: 5
   slug: zoominfo-isp-info-structure
-- name: Zoominfo Job Function Structure
+- name: ZoomInfo Job Function Structure
   property_count: 2
   slug: zoominfo-job-function-structure
-- name: Zoominfo Job Function3 Structure
+- name: ZoomInfo Job Function3 Structure
   property_count: 2
   slug: zoominfo-job-function3-structure
-- name: Zoominfo Location Enrich Output Structure
+- name: ZoomInfo Location Enrich Output Structure
   property_count: 2
   slug: zoominfo-location-enrich-output-structure
-- name: Zoominfo Location Enrich Request Structure
+- name: ZoomInfo Location Enrich Request Structure
   property_count: 1
   slug: zoominfo-location-enrich-request-structure
-- name: Zoominfo Location Match Structure
+- name: ZoomInfo Location Match Structure
   property_count: 3
   slug: zoominfo-location-match-structure
-- name: Zoominfo Match Company Input Structure
+- name: ZoomInfo Match Company Input Structure
   property_count: 1
   slug: zoominfo-match-company-input-structure
-- name: Zoominfo Match Company Input1 Structure
+- name: ZoomInfo Match Company Input1 Structure
   property_count: 1
   slug: zoominfo-match-company-input1-structure
-- name: Zoominfo Match Company Input2 Structure
+- name: ZoomInfo Match Company Input2 Structure
   property_count: 1
   slug: zoominfo-match-company-input2-structure
-- name: Zoominfo Match Company Input3 Structure
+- name: ZoomInfo Match Company Input3 Structure
   property_count: 1
   slug: zoominfo-match-company-input3-structure
-- name: Zoominfo Match Person Input Structure
+- name: ZoomInfo Match Person Input Structure
   property_count: 1
   slug: zoominfo-match-person-input-structure
-- name: Zoominfo Match Person Input1 Structure
+- name: ZoomInfo Match Person Input1 Structure
   property_count: 1
   slug: zoominfo-match-person-input1-structure
-- name: Zoominfo Match Person Input2 Structure
+- name: ZoomInfo Match Person Input2 Structure
   property_count: 4
   slug: zoominfo-match-person-input2-structure
-- name: Zoominfo Match Reason Structure
+- name: ZoomInfo Match Reason Structure
   property_count: 1
   slug: zoominfo-match-reason-structure
-- name: Zoominfo Matchby Zoom Infocompany Id1 Structure
+- name: ZoomInfo Matchby Zoom Infocompany Id1 Structure
   property_count: 2
   slug: zoominfo-matchby-zoom-infocompany-id1-structure
-- name: Zoominfo Matchbycompany Url Structure
+- name: ZoomInfo Matchbycompany Url Structure
   property_count: 2
   slug: zoominfo-matchbycompany-url-structure
-- name: Zoominfo Matchbycompanyaddress1 Structure
+- name: ZoomInfo Matchbycompanyaddress1 Structure
   property_count: 3
   slug: zoominfo-matchbycompanyaddress1-structure
-- name: Zoominfo Matchbyphonenumber Structure
+- name: ZoomInfo Matchbyphonenumber Structure
   property_count: 2
   slug: zoominfo-matchbyphonenumber-structure
-- name: Zoominfo Naics Code Structure
+- name: ZoomInfo Naics Code Structure
   property_count: 2
   slug: zoominfo-naics-code-structure
-- name: Zoominfo Nameaddressandmatchreason Structure
+- name: ZoomInfo Nameaddressandmatchreason Structure
   property_count: 2
   slug: zoominfo-nameaddressandmatchreason-structure
-- name: Zoominfo News Enrich Input Structure
+- name: ZoomInfo News Enrich Input Structure
   property_count: 3
   slug: zoominfo-news-enrich-input-structure
-- name: Zoominfo News Enrich Output Structure
+- name: ZoomInfo News Enrich Output Structure
   property_count: 2
   slug: zoominfo-news-enrich-output-structure
-- name: Zoominfo News Enrich Request Structure
+- name: ZoomInfo News Enrich Request Structure
   property_count: 6
   slug: zoominfo-news-enrich-request-structure
-- name: Zoominfo News Enrich Structure
+- name: ZoomInfo News Enrich Structure
   property_count: 4
   slug: zoominfo-news-enrich-structure
-- name: Zoominfo News Search Input Structure
+- name: ZoomInfo News Search Input Structure
   property_count: 3
   slug: zoominfo-news-search-input-structure
-- name: Zoominfo News Search Output Structure
+- name: ZoomInfo News Search Output Structure
   property_count: 2
   slug: zoominfo-news-search-output-structure
-- name: Zoominfo News Search Request Structure
+- name: ZoomInfo News Search Request Structure
   property_count: 6
   slug: zoominfo-news-search-request-structure
-- name: Zoominfo News Searchusingallinputs Structure
+- name: ZoomInfo News Searchusingallinputs Structure
   property_count: 4
   slug: zoominfo-news-searchusingallinputs-structure
-- name: Zoominfo News Searchusingpartialinputs Structure
+- name: ZoomInfo News Searchusingpartialinputs Structure
   property_count: 3
   slug: zoominfo-news-searchusingpartialinputs-structure
-- name: Zoominfo Org Chart Enrich Input Structure
+- name: ZoomInfo Org Chart Enrich Input Structure
   property_count: 3
   slug: zoominfo-org-chart-enrich-input-structure
-- name: Zoominfo Org Chart Enrich Output Structure
+- name: ZoomInfo Org Chart Enrich Output Structure
   property_count: 2
   slug: zoominfo-org-chart-enrich-output-structure
-- name: Zoominfo Org Chart Enrich Request Structure
+- name: ZoomInfo Org Chart Enrich Request Structure
   property_count: 2
   slug: zoominfo-org-chart-enrich-request-structure
-- name: Zoominfo Org Chart Enrich Structure
+- name: ZoomInfo Org Chart Enrich Structure
   property_count: 4
   slug: zoominfo-org-chart-enrich-structure
-- name: Zoominfo Parentage Structure
+- name: ZoomInfo Parentage Structure
   property_count: 7
   slug: zoominfo-parentage-structure
-- name: Zoominfo Parentage1 Structure
+- name: ZoomInfo Parentage1 Structure
   property_count: 7
   slug: zoominfo-parentage1-structure
-- name: Zoominfo Phone Structure
+- name: ZoomInfo Phone Structure
   property_count: 2
   slug: zoominfo-phone-structure
-- name: Zoominfo Query Structure
+- name: ZoomInfo Query Structure
   property_count: 2
   slug: zoominfo-query-structure
-- name: Zoominfo Query1 Structure
+- name: ZoomInfo Query1 Structure
   property_count: 1
   slug: zoominfo-query1-structure
-- name: Zoominfo Recommended Contact Structure
+- name: ZoomInfo Recommended Contact Structure
   property_count: 5
   slug: zoominfo-recommended-contact-structure
-- name: Zoominfo Recommended Contact1 Structure
+- name: ZoomInfo Recommended Contact1 Structure
   property_count: 5
   slug: zoominfo-recommended-contact1-structure
-- name: Zoominfo Result Structure
+- name: ZoomInfo Result Structure
   property_count: 2
   slug: zoominfo-result-structure
-- name: Zoominfo Result1 Structure
+- name: ZoomInfo Result1 Structure
   property_count: 2
   slug: zoominfo-result1-structure
-- name: Zoominfo Result10 Structure
+- name: ZoomInfo Result10 Structure
   property_count: 3
   slug: zoominfo-result10-structure
-- name: Zoominfo Result11 Structure
+- name: ZoomInfo Result11 Structure
   property_count: 3
   slug: zoominfo-result11-structure
-- name: Zoominfo Result12 Structure
+- name: ZoomInfo Result12 Structure
   property_count: 3
   slug: zoominfo-result12-structure
-- name: Zoominfo Result14 Structure
+- name: ZoomInfo Result14 Structure
   property_count: 3
   slug: zoominfo-result14-structure
-- name: Zoominfo Result15 Structure
+- name: ZoomInfo Result15 Structure
   property_count: 2
   slug: zoominfo-result15-structure
-- name: Zoominfo Result16 Structure
+- name: ZoomInfo Result16 Structure
   property_count: 2
   slug: zoominfo-result16-structure
-- name: Zoominfo Result17 Structure
+- name: ZoomInfo Result17 Structure
   property_count: 2
   slug: zoominfo-result17-structure
-- name: Zoominfo Result18 Structure
+- name: ZoomInfo Result18 Structure
   property_count: 2
   slug: zoominfo-result18-structure
-- name: Zoominfo Result19 Structure
+- name: ZoomInfo Result19 Structure
   property_count: 2
   slug: zoominfo-result19-structure
-- name: Zoominfo Result2 Structure
+- name: ZoomInfo Result2 Structure
   property_count: 2
   slug: zoominfo-result2-structure
-- name: Zoominfo Result3 Structure
+- name: ZoomInfo Result3 Structure
   property_count: 2
   slug: zoominfo-result3-structure
-- name: Zoominfo Result4 Structure
+- name: ZoomInfo Result4 Structure
   property_count: 2
   slug: zoominfo-result4-structure
-- name: Zoominfo Result5 Structure
+- name: ZoomInfo Result5 Structure
   property_count: 2
   slug: zoominfo-result5-structure
-- name: Zoominfo Result6 Structure
+- name: ZoomInfo Result6 Structure
   property_count: 2
   slug: zoominfo-result6-structure
-- name: Zoominfo Result7 Structure
+- name: ZoomInfo Result7 Structure
   property_count: 2
   slug: zoominfo-result7-structure
-- name: Zoominfo Result8 Structure
+- name: ZoomInfo Result8 Structure
   property_count: 2
   slug: zoominfo-result8-structure
-- name: Zoominfo Result9 Structure
+- name: ZoomInfo Result9 Structure
   property_count: 3
   slug: zoominfo-result9-structure
-- name: Zoominfo Scoop Enrich Input Structure
+- name: ZoomInfo Scoop Enrich Input Structure
   property_count: 3
   slug: zoominfo-scoop-enrich-input-structure
-- name: Zoominfo Scoop Enrich Output Structure
+- name: ZoomInfo Scoop Enrich Output Structure
   property_count: 2
   slug: zoominfo-scoop-enrich-output-structure
-- name: Zoominfo Scoop Enrich Request Structure
+- name: ZoomInfo Scoop Enrich Request Structure
   property_count: 7
   slug: zoominfo-scoop-enrich-request-structure
-- name: Zoominfo Scoop Enrich Structure
+- name: ZoomInfo Scoop Enrich Structure
   property_count: 4
   slug: zoominfo-scoop-enrich-structure
-- name: Zoominfo Scoop Search Input Structure
+- name: ZoomInfo Scoop Search Input Structure
   property_count: 3
   slug: zoominfo-scoop-search-input-structure
-- name: Zoominfo Scoop Search Output Structure
+- name: ZoomInfo Scoop Search Output Structure
   property_count: 2
   slug: zoominfo-scoop-search-output-structure
-- name: Zoominfo Scoop Search Request Structure
+- name: ZoomInfo Scoop Search Request Structure
   property_count: 6
   slug: zoominfo-scoop-search-request-structure
-- name: Zoominfo Scoop Search Structure
+- name: ZoomInfo Scoop Search Structure
   property_count: 4
   slug: zoominfo-scoop-search-structure
-- name: Zoominfo Searchcompaniesbyemployeegrowthrate Structure
+- name: ZoomInfo Searchcompaniesbyemployeegrowthrate Structure
   property_count: 4
   slug: zoominfo-searchcompaniesbyemployeegrowthrate-structure
-- name: Zoominfo Searchcompaniesbymetroindustryandtechattributes Structure
+- name: ZoomInfo Searchcompaniesbymetroindustryandtechattributes Structure
   property_count: 4
   slug: zoominfo-searchcompaniesbymetroindustryandtechattributes-structure
-- name: Zoominfo Searchcompanieswithsortingandpaging Structure
+- name: ZoomInfo Searchcompanieswithsortingandpaging Structure
   property_count: 4
   slug: zoominfo-searchcompanieswithsortingandpaging-structure
-- name: Zoominfo Searchcontactsby Zip Coderadius Structure
+- name: ZoomInfo Searchcontactsby Zip Coderadius Structure
   property_count: 4
   slug: zoominfo-searchcontactsby-zip-coderadius-structure
-- name: Zoominfo Searchcontactsbydepartmentandcompanylocation Structure
+- name: ZoomInfo Searchcontactsbydepartmentandcompanylocation Structure
   property_count: 4
   slug: zoominfo-searchcontactsbydepartmentandcompanylocation-structure
-- name: Zoominfo Searchcontactsbyemployeegrowthrate Structure
+- name: ZoomInfo Searchcontactsbyemployeegrowthrate Structure
   property_count: 4
   slug: zoominfo-searchcontactsbyemployeegrowthrate-structure
-- name: Zoominfo Searchcontactsbymanagementlevelregionindustry Structure
+- name: ZoomInfo Searchcontactsbymanagementlevelregionindustry Structure
   property_count: 4
   slug: zoominfo-searchcontactsbymanagementlevelregionindustry-structure
-- name: Zoominfo Searchcontactsbystockticker Structure
+- name: ZoomInfo Searchcontactsbystockticker Structure
   property_count: 4
   slug: zoominfo-searchcontactsbystockticker-structure
-- name: Zoominfo Sic Code Structure
+- name: ZoomInfo Sic Code Structure
   property_count: 2
   slug: zoominfo-sic-code-structure
-- name: Zoominfo Social Media Url Structure
+- name: ZoomInfo Social Media Url Structure
   property_count: 3
   slug: zoominfo-social-media-url-structure
-- name: Zoominfo Sub Unit Type Info Structure
+- name: ZoomInfo Sub Unit Type Info Structure
   property_count: 2
   slug: zoominfo-sub-unit-type-info-structure
-- name: Zoominfo Subscription Structure
+- name: ZoomInfo Subscription Structure
   property_count: 3
   slug: zoominfo-subscription-structure
-- name: Zoominfo Subscription1 Structure
+- name: ZoomInfo Subscription1 Structure
   property_count: 6
   slug: zoominfo-subscription1-structure
-- name: Zoominfo Subscription3 Structure
+- name: ZoomInfo Subscription3 Structure
   property_count: 3
   slug: zoominfo-subscription3-structure
-- name: Zoominfo Subscription8 Structure
+- name: ZoomInfo Subscription8 Structure
   property_count: 6
   slug: zoominfo-subscription8-structure
-- name: Zoominfo Tech Attribute Structure
+- name: ZoomInfo Tech Attribute Structure
   property_count: 12
   slug: zoominfo-tech-attribute-structure
-- name: Zoominfo Technology Enrich Request Structure
+- name: ZoomInfo Technology Enrich Request Structure
   property_count: 1
   slug: zoominfo-technology-enrich-request-structure
-- name: Zoominfo Type Structure
+- name: ZoomInfo Type Structure
   property_count: 2
   slug: zoominfo-type-structure
-- name: Zoominfo Update Webhook Request Structure
+- name: ZoomInfo Update Webhook Request Structure
   property_count: 3
   slug: zoominfo-update-webhook-request-structure
-- name: Zoominfo Updateawebhooktodeletesubscriptions Structure
+- name: ZoomInfo Updateawebhooktodeletesubscriptions Structure
   property_count: 6
   slug: zoominfo-updateawebhooktodeletesubscriptions-structure
-- name: Zoominfo Updateawebhooktoenableit Structure
+- name: ZoomInfo Updateawebhooktoenableit Structure
   property_count: 6
   slug: zoominfo-updateawebhooktoenableit-structure
-- name: Zoominfo Usage Structure
+- name: ZoomInfo Usage Structure
   property_count: 1
   slug: zoominfo-usage-structure
-- name: Zoominfo Usage1 Structure
+- name: ZoomInfo Usage1 Structure
   property_count: 5
   slug: zoominfo-usage1-structure
-- name: Zoominfo Validate Target U R L Request Structure
+- name: ZoomInfo Validate Target U R L Request Structure
   property_count: 3
   slug: zoominfo-validate-target-u-r-l-request-structure
-- name: Zoominfo Validate Target Ur Lisaccessible Structure
+- name: ZoomInfo Validate Target Ur Lisaccessible Structure
   property_count: 3
   slug: zoominfo-validate-target-ur-lisaccessible-structure
-- name: Zoominfo Validate Target Url Request Structure
+- name: ZoomInfo Validate Target Url Request Structure
   property_count: 3
   slug: zoominfo-validate-target-url-request-structure
-- name: Zoominfo Webhook Structure
+- name: ZoomInfo Webhook Structure
   property_count: 6
   slug: zoominfo-webhook-structure
-- name: Zoominfo Zi Match Reason Structure
+- name: ZoomInfo Zi Match Reason Structure
   property_count: 16
   slug: zoominfo-zi-match-reason-structure
-- name: Zoominfo Zi Match Reason2 Structure
+- name: ZoomInfo Zi Match Reason2 Structure
   property_count: 15
   slug: zoominfo-zi-match-reason2-structure
 jsonld:
@@ -4009,21 +4043,21 @@ modified: '2026-09-16'
 name: ZoomInfo
 nav: Providers
 network: true
-overview: 'ZoomInfo publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Bulk API, Company Enrich API, and 39 more. Tagged areas include B2B, B2B Data, Company Data, Contact Database, and Contacts.
+overview: 'ZoomInfo publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Authentication API, Bulk API, Company Enrich API, and 39 more. Tagged areas include B2B, B2B Data, Company Data, Contact Database, and Contacts.
 
 
   The ZoomInfo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  ZoomInfo''s developer surface includes documentation, CLI, changelog, signup flow, authentication, pricing, engineering blog, and 72 more developer resources.'
+  ZoomInfo''s developer surface includes documentation, CLI, changelog, signup flow, authentication, pricing, engineering blog, and 78 more developer resources.'
 plans:
-- name: Zoominfo Plans Pricing
+- name: ZoomInfo Plans Pricing
   plan_count: 3
   slug: zoominfo-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 6
-  name: Zoominfo Rate Limits
+  name: ZoomInfo Rate Limits
   slug: zoominfo-rate-limits
 rules:
 - authorship: generated
@@ -4062,34 +4096,51 @@ rules:
     warn: 6
   slug: zoominfo-spectral-rules
 scopes:
-- name: Zoominfo Scopes
+- name: ZoomInfo Scopes
   scope_count: 24
   slug: zoominfo-scopes
   summary_line: 24 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 87.2
+  composite: 85.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 77.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 85.11
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 51
     catalog_earned: 90.0
     catalog_earned_first_party: 24.0
     catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 85.1
     contract_governance: 31.8
     contract_quality: 76.4
     developer_ergonomics: 92.9
-    discoverability: 81.7
-    operational_transparency: 92.1
+    discoverability: 83.3
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 86.6
+  previous_composite: 85.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -4106,8 +4157,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -4115,19 +4166,19 @@ score:
 screenshot: https://apis.io/screenshots/zoominfo/zoominfo-2026-06-20T201953.png
 security:
 - kind: authentication
-  name: Zoominfo Authentication
+  name: ZoomInfo Authentication
   slug: zoominfo-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Zoominfo Domain Security
+  name: ZoomInfo Domain Security
   slug: zoominfo-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Zoominfo Vulnerability Disclosure
+  name: ZoomInfo Vulnerability Disclosure
   slug: zoominfo-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Zoominfo Trust Center
+  name: ZoomInfo Trust Center
   slug: zoominfo-trust-center
   summary_line: ISO/IEC 27001, ISO/IEC 27701, SOC 2 Type II, TRUSTe
 skill_count: 35

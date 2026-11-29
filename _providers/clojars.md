@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -200,7 +204,7 @@ modified: '2026-09-16'
 name: Clojars
 nav: Providers
 network: true
-overview: 'Clojars publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifacts API, Feeds API, Groups API, and 2 more. Tagged areas include Clojure, Package Registry, Artifact Repository, and Open Source.
+overview: 'Clojars publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Artifacts API, Feeds API, Groups API, and 2 more. Tagged areas include Clojure, Package Registry, Artifact Repository, and Open Source.
 
 
   The Clojars catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -211,7 +215,7 @@ plans:
 - name: Free
   plan_count: 0
   slug: free
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Default
@@ -230,9 +234,20 @@ rules:
   slug: clojars-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 29.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.42
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 43.3
     catalog_earned_first_party: 0.0
     catalog_gap: 71.8
@@ -242,11 +257,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 9.8
-    contract_quality: 53.6
+    contract_quality: 60.1
     developer_ergonomics: 21.4
-    discoverability: 58.9
-    operational_transparency: 28.9
-  previous_composite: 28.7
+    discoverability: 51.8
+    operational_transparency: 26.2
+  previous_composite: 28.4
   provenance:
     agentic_access: derived
     contracts:
@@ -259,9 +274,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

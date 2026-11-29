@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -114,10 +118,21 @@ overview: 'LeapYear Technologies is profiled on the [APIs.io](https://apis.io/) 
 
 
   LeapYear Technologies'' developer surface includes documentation, API reference, getting-started guide, authentication, and 9 more developer resources.'
-random_paper: 20
+random_paper: 22
 score:
   band: emerging
-  composite: 14.4
+  composite: 13.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    base: 15.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.62
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -133,15 +148,16 @@ score:
     developer_ergonomics: 47.6
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 14.4
+  previous_composite: 13.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -150,11 +166,11 @@ score:
 screenshot: https://apis.io/screenshots/leapyear-technologies/leapyear-technologies-2026-07-25T224956.png
 security:
 - kind: authentication
-  name: Leapyear Technologies Authentication
+  name: LeapYear Technologies Authentication
   slug: leapyear-technologies-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Leapyear Technologies Domain Security
+  name: LeapYear Technologies Domain Security
   slug: leapyear-technologies-domain-security
   summary_line: no transport/DNS hardening detected
 slug: leapyear-technologies

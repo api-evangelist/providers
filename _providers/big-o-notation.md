@@ -4,6 +4,6 @@ layout: provider
 name: big-o-notation
 nav: Providers
 network: true
-random_paper: 15
+random_paper: 5
 slug: big-o-notation
 ---

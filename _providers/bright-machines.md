@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -106,6 +110,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/bright-machines-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/bright-machines/terms/bright-machines-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bright-machines-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bright-machines/privacy/bright-machines-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bright-machines-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bright-machines/eligibility/bright-machines-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bright-machines-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bright-machines/ai-preferences/bright-machines-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bright-machines-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bright-machines/data-license/bright-machines-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bright-machines-data-license.yml
 created: '2026-08-01'
 description: Bright Machines is a San Francisco-based software-defined manufacturing company founded in 2018 by Amar Hanspal and Lior Susan that builds a full-stack intelligent automation platform for electronics and AI-infrastructure assembly. Its Microfactory pairs modular Bright Robotic Cells with Brightware, a platform operating system that orchestrates hardware, runs a machine-vision "Smart Skills" perception stack, and provides manufacturing-execution services for work orders, material management and real-time production KPIs. Bright Data, the company's data layer, unifies component, process and enterprise-system data through secure APIs and auditable data flows, and Bright Designer turns product CAD into assembly-ready digital twins using NVIDIA Omniverse on Microsoft Azure. The company has raised roughly $279M from Eclipse, BlackRock, NVIDIA, Microsoft, Jabil and others. All platform and data interfaces are delivered to customers under commercial engagement; Bright Machines publishes
   no public developer portal, API documentation, SDKs or machine-readable API contracts.
@@ -118,13 +147,24 @@ network: true
 overview: 'Bright Machines is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Industrial Automation, Robotics, and Artificial Intelligence.
 
 
-  Bright Machines'' developer surface includes engineering blog, product news, support, and 13 more developer resources.'
-random_paper: 13
+  Bright Machines'' developer surface includes engineering blog, product news, support, and 18 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 11.2
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 14.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.96
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -132,12 +172,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 56.3
-    operational_transparency: 2.6
+    discoverability: 57.1
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -145,15 +185,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.2
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

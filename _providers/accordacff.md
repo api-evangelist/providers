@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: A single GraphQL endpoint exposing the Accord data model — accords, stages, steps, stakeholders, playbooks, resources, summaries, engagement and CRM sync objects. The public reference documents 461 qu
@@ -188,12 +192,17 @@ common:
   title: ''
   type: GraphQL
   url: graphql/accordacff-graphql-operations.yml
+- group: other
+  href: https://artifacts.apis.io/accordacff/compliance/accordacff-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/accordacff-compliance.yml
 created: '2026-09-06'
 description: Accord is a San Francisco-based revenue excellence platform for B2B sales, onboarding and customer success teams, founded in 2020 by Ross Rich and Ryan Rich. It turns a company's winning sales process into enforceable playbooks, mutual action plans and shared buyer workspaces, with stakeholder mapping, deal reviews, execution scoring and bi-directional CRM sync. Its developer surface is a single GraphQL endpoint at api2.inaccord.com/graphql covering 20+ objects (Accords, Stages, Steps, Contacts, Members, Resources, Summaries, Engagements) behind a workspace-scoped bearer API key, plus a hosted, OAuth 2.1 + PKCE Model Context Protocol server at api.inaccord.com that exposes the same read surface to MCP clients such as Claude, Cursor and ChatGPT.
 finops:
 - has_sources: true
   method: derived
-  name: Accordacff Finops
+  name: Accord Finops
   primary_unit: user
   service_category: ''
   slug: accordacff-finops
@@ -211,29 +220,40 @@ network: true
 overview: 'Accord is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Sales Enablement, Revenue Operations, Customer Collaboration, Sales Engagement, and Customer Onboarding.
 
 
-  Accord''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
+  Accord''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
 plans:
-- name: Accordacff Plans Pricing
+- name: Accord Plans Pricing
   plan_count: 3
   slug: accordacff-plans-pricing
-- name: Accordacff Price Estimates
+- name: Accord Price Estimates
   plan_count: 0
   slug: accordacff-price-estimates
-random_paper: 12
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Accordacff Rate Limits
+  name: Accord Rate Limits
   slug: accordacff-rate-limits
 scopes:
-- name: Accordacff Scopes
+- name: Accord Scopes
   scope_count: 2
   slug: accordacff-scopes
   summary_line: 2 scopes · authorization_code/refresh_token
 score:
   band: developing
-  composite: 44.7
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 39.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.84
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -241,12 +261,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 58.9
-    discoverability: 68.3
-    operational_transparency: 2.6
+    discoverability: 75.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -254,7 +274,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 44.7
+  previous_composite: 41.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -264,9 +284,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -275,19 +295,19 @@ score:
 screenshot: https://apis.io/screenshots/accordacff/accordacff-2026-10-11T092521.png
 security:
 - kind: authentication
-  name: Accordacff Authentication
+  name: Accord Authentication
   slug: accordacff-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Accordacff Domain Security
+  name: Accord Domain Security
   slug: accordacff-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Accordacff Vulnerability Disclosure
+  name: Accord Vulnerability Disclosure
   slug: accordacff-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Accordacff Trust Center
+  name: Accord Trust Center
   slug: accordacff-trust-center
   summary_line: SOC 2 Type II, SSO Authentication, GCP Secure
 skill_count: 2

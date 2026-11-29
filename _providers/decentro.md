@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 16
+- acting_count: 38
   human_in_the_loop: 0
   name: Decentro Agentic Access
-  operation_count: 22
+  operation_count: 62
   slug: decentro-agentic-access
-  summary_line: 22 operations · 16 acting
+  summary_line: 62 operations · 38 acting
 api_count: 2
 apis:
 - baseURL: https://in.decentro.tech
@@ -258,7 +262,7 @@ modified: '2026-05-19'
 name: Decentro
 nav: Providers
 network: true
-overview: 'Decentro publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including KYC & Onboarding API, Virtual Accounts API, Accounts API, and 9 more. Tagged areas include Banking, Banking as a Service, Fintech, India, and KYC.
+overview: 'Decentro publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including KYC & Onboarding API, Virtual Accounts API, Accounts API, and 9 more. Tagged areas include Banking, Banking as a Service, Fintech, India, and KYC.
 
 
   The Decentro catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -269,7 +273,7 @@ plans:
 - name: Decentro Plans Pricing
   plan_count: 2
   slug: decentro-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: Decentro Rate Limits
@@ -300,7 +304,24 @@ rules:
   slug: decentro-payments-api-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.76
+      facet: regulatory
+      mean: 20.4
+      score: 8.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.79
   coverage:
     artifact_dirs: 20
     catalog_earned: 63.4
@@ -308,14 +329,14 @@ score:
     catalog_gap: 51.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 27.3
-    contract_quality: 54.0
+    contract_quality: 60.8
     developer_ergonomics: 40.5
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -323,7 +344,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 32.8
+  previous_composite: 34.8
   provenance:
     agentic_access: derived
     contracts:
@@ -336,9 +357,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

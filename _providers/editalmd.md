@@ -23,27 +23,31 @@ agent_readiness:
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
+    pagination_ratio: partial
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-06'
+  score: 58.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://editalmd.com/api/
@@ -53,6 +57,7 @@ apis:
   slug: editalmd-alertas-api
 - baseURL: https://editalmd.com/api/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Apis.json API from EditalMD — 1 operation(s) for apis.json.
   name: EditalMD Apis.json API
   slug: editalmd-apis-json-api
@@ -63,6 +68,7 @@ apis:
   slug: editalmd-busca-api
 - baseURL: https://editalmd.com/api/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Cnaes API from EditalMD — 1 operation(s) for cnaes.
   name: EditalMD Cnaes API
   slug: editalmd-cnaes-api
@@ -88,11 +94,13 @@ apis:
   slug: editalmd-dono-api
 - baseURL: https://editalmd.com/api/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Editalmd API from EditalMD — 1 operation(s) for editalmd.
   name: EditalMD Editalmd API
   slug: editalmd-editalmd-api
 - baseURL: https://editalmd.com/api/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Feed.json API from EditalMD — 1 operation(s) for feed.json.
   name: EditalMD Feed.json API
   slug: editalmd-feed-json-api
@@ -103,6 +111,7 @@ apis:
   slug: editalmd-feed-xml-api
 - baseURL: https://editalmd.com/api/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from EditalMD — 1 operation(s) for health.
   name: EditalMD Health API
   slug: editalmd-health-api
@@ -113,6 +122,7 @@ apis:
   slug: editalmd-mcp-api
 - baseURL: https://editalmd.com/api/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Metrics API from EditalMD — 1 operation(s) for metrics.
   name: EditalMD Metrics API
   slug: editalmd-metrics-api
@@ -141,7 +151,149 @@ apis:
   description: The .well Known API from EditalMD — 1 operation(s) for .well known.
   name: EditalMD .well Known API
   slug: editalmd-well-known-api
-artifact_total: 32
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  description: The Account API from EditalMD — 7 operation(s) for account.
+  name: EditalMD Account API
+  slug: editalmd-account-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Acesso API from EditalMD — 1 operation(s) for acesso.
+  name: EditalMD Acesso API
+  slug: editalmd-acesso-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Agent.json API from EditalMD — 1 operation(s) for agent.json.
+  name: EditalMD Agent.json API
+  slug: editalmd-agent-json-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  description: The Atas API from EditalMD — 1 operation(s) for atas.
+  name: EditalMD Atas API
+  slug: editalmd-atas-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Auth API from EditalMD — 6 operation(s) for auth.
+  name: EditalMD Auth API
+  slug: editalmd-auth-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  description: The Avaliacao API from EditalMD — 1 operation(s) for avaliacao.
+  name: EditalMD Avaliacao API
+  slug: editalmd-avaliacao-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Billing API from EditalMD — 1 operation(s) for billing.
+  name: EditalMD Billing API
+  slug: editalmd-billing-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  description: The Cobranca API from EditalMD — 1 operation(s) for cobranca.
+  name: EditalMD Cobranca API
+  slug: editalmd-cobranca-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Consulta API from EditalMD — 7 operation(s) for consulta.
+  name: EditalMD Consulta API
+  slug: editalmd-consulta-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  description: The Contact API from EditalMD — 1 operation(s) for contact.
+  name: EditalMD Contact API
+  slug: editalmd-contact-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  description: The Entregas API from EditalMD — 1 operation(s) for entregas.
+  name: EditalMD Entregas API
+  slug: editalmd-entregas-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  description: The Erro Cliente API from EditalMD — 1 operation(s) for erro cliente.
+  name: EditalMD Erro Cliente API
+  slug: editalmd-erro-cliente-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Exemplos API from EditalMD — 2 operation(s) for exemplos.
+  name: EditalMD Exemplos API
+  slug: editalmd-exemplos-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  description: The Funil API from EditalMD — 3 operation(s) for funil.
+  name: EditalMD Funil API
+  slug: editalmd-funil-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Licitacoes API from EditalMD — 2 operation(s) for licitacoes.
+  name: EditalMD Licitacoes API
+  slug: editalmd-licitacoes-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  description: The Me API from EditalMD — 11 operation(s) for me.
+  name: EditalMD Me API
+  slug: editalmd-me-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  description: The Pagamento API from EditalMD — 1 operation(s) for pagamento.
+  name: EditalMD Pagamento API
+  slug: editalmd-pagamento-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Partners API from EditalMD — 1 operation(s) for partners.
+  name: EditalMD Partners API
+  slug: editalmd-partners-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  description: The Planos API from EditalMD — 1 operation(s) for planos.
+  name: EditalMD Planos API
+  slug: editalmd-planos-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Plans API from EditalMD — 4 operation(s) for plans.
+  name: EditalMD Plans API
+  slug: editalmd-plans-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  description: The Precos API from EditalMD — 2 operation(s) for precos.
+  name: EditalMD Precos API
+  slug: editalmd-precos-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Pricing API from EditalMD — 1 operation(s) for pricing.
+  name: EditalMD Pricing API
+  slug: editalmd-pricing-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  description: The Ref API from EditalMD — 1 operation(s) for ref.
+  name: EditalMD Ref API
+  slug: editalmd-ref-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  description: The Salvas API from EditalMD — 2 operation(s) for salvas.
+  name: EditalMD Salvas API
+  slug: editalmd-salvas-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Servicos API from EditalMD — 2 operation(s) for servicos.
+  name: EditalMD Servicos API
+  slug: editalmd-servicos-api
+- baseURL: https://editalmd.com
+  baseurl_source: declared
+  conformant_ops: 1
+  description: The Vitrine API from EditalMD — 4 operation(s) for vitrine.
+  name: EditalMD Vitrine API
+  slug: editalmd-vitrine-api
+artifact_total: 58
 asyncapis:
 - description: ''
   name: Editalmd Webhooks
@@ -226,12 +378,37 @@ common:
   title: ''
   type: Pricing
   url: https://editalmd.com/#precos
+- group: commercial
+  href: https://artifacts.apis.io/editalmd/terms/editalmd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/editalmd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/editalmd/privacy/editalmd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/editalmd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/editalmd/eligibility/editalmd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/editalmd-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/editalmd/ai-preferences/editalmd-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/editalmd-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/editalmd/data-license/editalmd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/editalmd-data-license.yml
 created: '2026-09-05'
 description: Agent-native data API over Brazil's public-procurement portal PNCP (Portal Nacional de Contratações Públicas). Provides full-text tender search, proposal and challenge deadlines, editais rendered as markdown with provenance and SHA-256 hashes, new-tender alerts by keyword or CNPJ, tender change-watchers, and extracted eligibility (habilitação) checklists. Search is free; other routes are paid per request (x402) or via prepaid credit with no signup.
 finops:
 - has_sources: true
   method: derived
-  name: Editalmd Finops
+  name: EditalMD Finops
   primary_unit: mês
   service_category: ''
   slug: editalmd-finops
@@ -246,24 +423,24 @@ modified: '2026-10-06'
 name: EditalMD
 nav: Providers
 network: true
-overview: 'EditalMD publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alertas API, Apis.json API, Busca API, and 16 more. Tagged areas include GovTech, Public Procurement, Brazil, PNCP, and Legal & Compliance.
+overview: 'EditalMD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Alertas API, Apis.json API, Busca API, and 42 more. Tagged areas include GovTech, Public Procurement, Brazil, PNCP, and Legal & Compliance.
 
 
   The EditalMD catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  EditalMD''s developer surface includes pricing and 16 more developer resources.'
+  EditalMD''s developer surface includes pricing and 21 more developer resources.'
 plans:
-- name: Editalmd Plans Pricing
+- name: EditalMD Plans Pricing
   plan_count: 5
   slug: editalmd-plans-pricing
-- name: Editalmd Price Estimates
+- name: EditalMD Price Estimates
   plan_count: 0
   slug: editalmd-price-estimates
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 2
-  name: Editalmd Rate Limits
+  name: EditalMD Rate Limits
   slug: editalmd-rate-limits
 rules:
 - authorship: generated
@@ -280,22 +457,39 @@ rules:
   slug: editalmd-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.19
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 53.5
+    contract_quality: 56.0
     developer_ergonomics: 30.4
-    discoverability: 75.0
-    operational_transparency: 39.5
+    discoverability: 81.7
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -303,13 +497,19 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 50.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.2
   provenance:
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 29.2
+      marker_coverage: 0.0
       total: 65
     mcp: first-party
     skills: derived
@@ -319,8 +519,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -328,15 +528,15 @@ score:
 screenshot: https://apis.io/screenshots/editalmd/editalmd-2026-10-11T104028.png
 security:
 - kind: authentication
-  name: Editalmd Authentication
+  name: EditalMD Authentication
   slug: editalmd-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Editalmd Domain Security
+  name: EditalMD Domain Security
   slug: editalmd-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Editalmd Vulnerability Disclosure
+  name: EditalMD Vulnerability Disclosure
   slug: editalmd-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

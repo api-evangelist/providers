@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: SOCi's customer-facing REST API, reachable at https://app.meetsoci.com/api. Authentication uses a per-user SOCi API key issued from User Settings inside the platform, together with the customer's orga
@@ -144,6 +148,36 @@ common:
   title: ''
   type: Trust
   url: https://trust.meetsoci.com/
+- group: commercial
+  href: https://artifacts.apis.io/soci/terms/soci-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/soci-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/soci/privacy/soci-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/soci-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/soci/compliance/soci-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/soci-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/soci/eligibility/soci-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/soci-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/soci/ai-preferences/soci-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/soci-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/soci/data-license/soci-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/soci-data-license.yml
 coverage:
   checked: '2026-08-05'
   detail: SOCi's endpoint reference at uni-select.meetsoci.com/docs/index.html returns the SOCi application sign-in page to anonymous visitors, and developers.meetsoci.com 302s to app.meetsoci.com/admin/login, so the live API at app.meetsoci.com/api is reachable but its operation contract is published only to signed-in customers.
@@ -167,13 +201,24 @@ network: true
 overview: 'SOCi is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, Local Marketing, Multi-Location, and Reputation Management.
 
 
-  SOCi''s developer surface includes engineering blog, changelog, support, and 20 more developer resources.'
-random_paper: 22
+  SOCi''s developer surface includes engineering blog, changelog, support, and 26 more developer resources.'
+random_paper: 14
 score:
   band: thin
-  composite: 28.4
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.62
+      facet: regulatory
+      mean: 15.1
+      score: 39.2
+      weight: 0.15
+    base: 28.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.23
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -181,12 +226,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -194,7 +239,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.4
+  previous_composite: 32.2
   provenance:
     conformance: first-party
   regulatory:
@@ -207,8 +252,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -217,19 +262,19 @@ score:
 screenshot: https://apis.io/screenshots/soci/soci-2026-09-02T160039.png
 security:
 - kind: authentication
-  name: Soci Authentication
+  name: SOCi Authentication
   slug: soci-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Soci Domain Security
+  name: SOCi Domain Security
   slug: soci-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Soci Vulnerability Disclosure
+  name: SOCi Vulnerability Disclosure
   slug: soci-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Soci Trust Center
+  name: SOCi Trust Center
   slug: soci-trust-center
   summary_line: SOC 2 Type II, SOC 3, ISO/IEC 27001, ISO/IEC 27701, ISO/IEC 42001:2023
 slug: soci

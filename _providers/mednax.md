@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -102,6 +106,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/mednax-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/mednax/terms/mednax-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mednax-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mednax/privacy/mednax-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mednax-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mednax/eligibility/mednax-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mednax-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mednax/data-license/mednax-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mednax-data-license.yml
 coverage:
   checked: '2026-09-04'
   detail: Pediatrix Medical Group (the former MEDNAX) is a physician services organization running clinical practices, and mednax.com now 302s to www.pediatrix.com, whose 5,758-URL sitemap contains no developer, API or integration page — its only software product, BabySteps Cloud, is a NICU documentation tool sold to hospital partners with no published contract, and every /.well-known/, /openapi.json and /llms.txt path 404s on the live host.
@@ -133,7 +157,7 @@ network: true
 overview: 'Pediatrix Medical Group (formerly MEDNAX) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 1000, Healthcare, Healthcare Services, Physician Services, and Pediatrics.
 
 
-  Pediatrix Medical Group (formerly MEDNAX)''s developer surface includes support, YouTube channel, and 13 more developer resources.'
+  Pediatrix Medical Group (formerly MEDNAX)''s developer surface includes support, YouTube channel, and 17 more developer resources.'
 press:
 - date: ''
   title: Sorna Corporation - Latest News - SornaCorp
@@ -152,10 +176,21 @@ press:
   url: https://mednax.gcs-web.com/news-releases
 random_paper: 13
 score:
-  band: minimal
-  composite: 10.6
+  band: emerging
+  composite: 11.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 12.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.76
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -163,21 +198,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 10.6
+  previous_composite: 11.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -186,7 +222,7 @@ score:
 screenshot: https://apis.io/screenshots/mednax/mednax-2026-06-20T185120.png
 security:
 - kind: domain-security
-  name: Mednax Domain Security
+  name: Pediatrix Medical Group (formerly MEDNAX) Domain Security
   slug: mednax-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: mednax

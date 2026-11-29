@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.7
-  scored_at: '2026-11-06'
+  score: 57.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 24
+- acting_count: 19
   human_in_the_loop: 1
-  name: Postalform Com Agentic Access
+  name: PostalForm Agentic Access
   operation_count: 44
   slug: postalform-com-agentic-access
-  summary_line: 44 operations · 24 acting · 1 human-in-the-loop
+  summary_line: 44 operations · 19 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - description: Remote Model Context Protocol server at https://postalform.com/mcp (Streamable HTTP, wire protocol 2025-06-18, serverInfo postalform 0.1.0). initialize, tools/list and resources/list answer anonymousl
@@ -78,6 +82,7 @@ apis:
   slug: postalform-com-letters-api
 - baseURL: https://postalform.com/api/machine
   baseurl_source: declared
+  conformant_ops: 0
   description: The Machine API from PostalForm — 17 operation(s) for machine.
   name: PostalForm Machine API
   slug: postalform-com-machine-api
@@ -317,12 +322,37 @@ common:
   title: ''
   type: DataSubjectRequest
   url: https://postalform.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/postalform-com/terms/postalform-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/postalform-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/postalform-com/privacy/postalform-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/postalform-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/postalform-com/eligibility/postalform-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/postalform-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/postalform-com/ai-preferences/postalform-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/postalform-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/postalform-com/data-license/postalform-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/postalform-com-data-license.yml
 created: '2026-09-19'
 description: 'PostalForm is an online print-and-mail service operated by MindBike Technologies LLC that turns PDFs, letters, filled government and consumer forms, dispute packets, postcards and CSV bulk campaigns into real postal mail for twelve countries, with address validation, Certified Mail and electronic return receipts. It is built agent-first: a remote MCP server at https://postalform.com/mcp (12 tools, no credential to connect) creates reviewable hosted-checkout drafts; a 17-operation Machine Payments API lets autonomous runtimes validate, pay for and track orders through x402 (USDC on Base) or Stripe''s Machine Payments Protocol under an HTTP 402 challenge; an A2A 1.0 agent card, UCP and ACP checkout endpoints, an RFC 9727 api-catalog, an APIs.json index and an x402 manifest are served from /.well-known/. PostalForm Projects (25 operations) adds API-key workspaces with a free test mode, final-price quotes, Idempotency-Key orders, prepaid credits and signed webhooks.'
 finops:
 - has_sources: true
   method: derived
-  name: Postalform Com Finops
+  name: PostalForm Finops
   primary_unit: ''
   service_category: ''
   slug: postalform-com-finops
@@ -337,21 +367,21 @@ modified: '2026-09-19'
 name: PostalForm
 nav: Providers
 network: true
-overview: 'PostalForm publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Api Keys API, Credits API, Documents API, and 8 more. Tagged areas include Physical Mail, Print & Mail, Postal Mail, Certified Mail, and Documents.
+overview: 'PostalForm publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Api Keys API, Credits API, Documents API, and 8 more. Tagged areas include Physical Mail, Print & Mail, Postal Mail, Certified Mail, and Documents.
 
 
   The PostalForm catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  PostalForm''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
+  PostalForm''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 44 more developer resources.'
 plans:
-- name: Postalform Com Plans Pricing
+- name: PostalForm Plans Pricing
   plan_count: 3
   slug: postalform-com-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Postalform Com Rate Limits
+  name: PostalForm Rate Limits
   slug: postalform-com-rate-limits
 rules:
 - authorship: generated
@@ -367,23 +397,40 @@ rules:
     warn: 6
   slug: postalform-com-rules
 score:
-  band: developing
-  composite: 50.5
+  band: strong
+  composite: 60.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 19.5
+      score: 20.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.87
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 52.5
-    developer_ergonomics: 48.8
-    discoverability: 75.0
-    operational_transparency: 34.2
+    contract_quality: 54.3
+    developer_ergonomics: 71.4
+    discoverability: 91.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -391,7 +438,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 59.9
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -407,21 +454,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/postalform-com/postalform-com-2026-10-11T112716.png
 security:
 - kind: authentication
-  name: Postalform Com Authentication
+  name: PostalForm Authentication
   slug: postalform-com-authentication
   summary_line: http/none/payment-gated · 3 schemes
 - kind: domain-security
-  name: Postalform Com Domain Security
+  name: PostalForm Domain Security
   slug: postalform-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

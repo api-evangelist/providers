@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Independent property intelligence API providing Dubai property price, rent and return data.
@@ -131,11 +135,11 @@ modified: '2026-11-06'
 name: Dubai Wealth Index
 nav: Providers
 network: true
-overview: 'Dubai Wealth Index publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including HTTP API API, and 1 more. Tagged areas include Real Estate, Data Analytics, Dubai, Property Market, and Investment.
+overview: 'Dubai Wealth Index publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including HTTP API API, and 1 more. Tagged areas include Real Estate, Data Analytics, Dubai, Property Market, and Investment.
 
 
   The Dubai Wealth Index catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 22
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -151,7 +155,18 @@ rules:
   slug: dubaiwealthindex-com-rules
 score:
   band: emerging
-  composite: 17.8
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 19.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.28
   coverage:
     artifact_dirs: 17
     catalog_earned: 48.8
@@ -159,13 +174,21 @@ score:
     catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 34.7
+    contract_quality: 41.3
     developer_ergonomics: 0.0
-    discoverability: 62.5
+    discoverability: 69.6
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.3
   provenance:
     conformance: derived
     mcp: derived
@@ -174,16 +197,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Dubaiwealthindex Com Domain Security
+  name: Dubai Wealth Index Domain Security
   slug: dubaiwealthindex-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: dubaiwealthindex-com

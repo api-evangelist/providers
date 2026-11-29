@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 3
-  name: Shotkiln Com Agentic Access
+  name: shotkiln-com Agentic Access
   operation_count: 16
   slug: shotkiln-com-agentic-access
   summary_line: 16 operations · 11 acting · 3 human-in-the-loop
@@ -88,6 +92,7 @@ apis:
   slug: shotkiln-com-screenshot-api
 - baseURL: https://shotkiln.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Usage API from shotkiln-com — 1 operation(s) for usage.
   name: shotkiln-com Usage API
   slug: shotkiln-com-usage-api
@@ -195,6 +200,26 @@ common:
   title: ''
   type: Support
   url: https://shotkiln.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/shotkiln-com/terms/shotkiln-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shotkiln-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shotkiln-com/privacy/shotkiln-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shotkiln-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shotkiln-com/eligibility/shotkiln-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shotkiln-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/shotkiln-com/data-license/shotkiln-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shotkiln-com-data-license.yml
 created: '2026-10-31'
 description: Shotkiln provides a Screenshot API that renders any web page into PNG, PDF, or Open Graph images. It offers a simple HTTP endpoint where you send a URL and receive a rendered image, PDF, or OG image in seconds, using real browser rendering. The service includes pricing tiers, a free key, and documentation for developers, and is positioned as a tool for automating visual capture of web content.
 image: https://shotkiln.com/examples/og-card.png
@@ -208,18 +233,18 @@ modified: '2026-10-31'
 name: shotkiln-com
 nav: Providers
 network: true
-overview: 'shotkiln-com publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Checkout API, Keys API, and 5 more. Tagged areas include Company, Screenshots, Web, and Automation.
+overview: 'shotkiln-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Billing API, Checkout API, Keys API, and 5 more. Tagged areas include Company, Screenshots, Web, and Automation.
 
 
   The shotkiln-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  shotkiln-com''s developer surface includes authentication, getting-started guide, documentation, API reference, pricing, support, and 16 more developer resources.'
+  shotkiln-com''s developer surface includes authentication, getting-started guide, documentation, API reference, pricing, support, and 20 more developer resources.'
 plans:
-- name: Shotkiln Com Plans Pricing
+- name: shotkiln-com Plans Pricing
   plan_count: 4
   slug: shotkiln-com-plans-pricing
-random_paper: 16
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -234,24 +259,47 @@ rules:
     warn: 2
   slug: shotkiln-com-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.93
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 50.5
-    developer_ergonomics: 30.4
-    discoverability: 57.1
+    contract_quality: 57.0
+    developer_ergonomics: 47.0
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 47.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -271,22 +319,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/shotkiln-com/shotkiln-com-2026-11-03T143143.png
 security:
 - kind: authentication
-  name: Shotkiln Com Authentication
+  name: shotkiln-com Authentication
   slug: shotkiln-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Shotkiln Com Domain Security
+  name: shotkiln-com Domain Security
   slug: shotkiln-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

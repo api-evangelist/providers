@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: 'The Yarn command-line interface — `yarn` — provides install, add, remove, up, run, exec, dlx, info, why, pack, rebuild, dedupe, node, bin, search, upgrade-interactive, and stage commands for managing '
@@ -220,6 +224,16 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/yarnpkg/berry/tree/master/packages
+- group: commercial
+  href: https://artifacts.apis.io/yarn-pkg/terms/yarn-pkg-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yarn-pkg-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/yarn-pkg/data-license/yarn-pkg-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/yarn-pkg-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Yarn is an open-source JavaScript package manager and project manager originally created at Facebook in 2016 and now developed as a fully independent community project (Yarn Berry, currently v4) on github.com/yarnpkg/berry. Yarn was the first package manager designed around workspaces and introduced Plug'n'Play (a node_modules-free module resolution strategy), Zero-Installs (committable caches for instant clones), Constraints (a cross-workspace policy DSL), and a rich protocol system covering npm, git, github, file, link, portal, patch, exec, and workspace dependencies. It is distributed via Corepack and licensed under BSD-2-Clause.
 features:
@@ -265,8 +279,8 @@ overview: 'Yarn is listed with 10 APIs on the [APIs.io](https://apis.io/) networ
   The Yarn catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Yarn''s developer surface includes developer portal, getting-started guide, documentation, changelog, and 33 more developer resources.'
-random_paper: 17
+  Yarn''s developer surface includes developer portal, getting-started guide, documentation, changelog, and 35 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -280,10 +294,21 @@ rules:
     warn: 3
   slug: yarn-pkg-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 25.2
+  band: thin
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 27.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.37
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
@@ -291,21 +316,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 21.9
+    contract_quality: 26.0
     developer_ergonomics: 42.9
     discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 25.2
+    operational_transparency: 19.0
+  previous_composite: 26.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -314,7 +340,7 @@ score:
 screenshot: https://apis.io/screenshots/yarn-pkg/yarn-pkg-2026-06-20T201737.png
 security:
 - kind: domain-security
-  name: Yarn Pkg Domain Security
+  name: Yarn Domain Security
   slug: yarn-pkg-domain-security
   summary_line: TLSv1.2
 slug: yarn-pkg

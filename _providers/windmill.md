@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 351
+- acting_count: 350
   human_in_the_loop: 6
   name: Windmill Agentic Access
   operation_count: 721
   slug: windmill-agentic-access
-  summary_line: 721 operations · 351 acting · 6 human-in-the-loop
+  summary_line: 721 operations · 350 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://app.windmill.dev/api
@@ -951,6 +955,31 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/windmill/refs/heads/main/vocabulary/windmill-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/windmill/terms/windmill-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/windmill-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/windmill/privacy/windmill-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/windmill-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/windmill/compliance/windmill-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/windmill-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/windmill/eligibility/windmill-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/windmill-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/windmill/ai-preferences/windmill-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/windmill-ai-preferences.yml
 created: '2026-03-03'
 description: Windmill is an open-source developer platform and workflow engine for turning scripts into webhooks, workflows, and internal apps. It supports TypeScript, Python, Go, PHP, Bash, C#, SQL, and Rust, and serves as an open-source alternative to Retool, Airflow, and Temporal for building comprehensive internal tools including endpoints, workflows, and UIs.
 examples:
@@ -1038,13 +1067,13 @@ modified: '2026-05-19'
 name: Windmill
 nav: Providers
 network: true
-overview: 'Windmill publishes 59 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agent Workers API, App API, and 56 more. Tagged areas include Automation, Internal Tools, Open Source, Pro-Code-API-Composition, and Scripts.
+overview: 'Windmill publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 59 APIs, including Admin API, Agent Workers API, App API, and 56 more. Tagged areas include Automation, Internal Tools, Open Source, Pro-Code-API-Composition, and Scripts.
 
 
   The Windmill catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Windmill''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, changelog, and 42 more developer resources.'
+  Windmill''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, changelog, and 47 more developer resources.'
 plans:
 - name: Windmill Plans Pricing
   plan_count: 8
@@ -1052,7 +1081,7 @@ plans:
 - name: Windmill Price Estimates
   plan_count: 0
   slug: windmill-price-estimates
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Windmill Rate Limits
@@ -1083,23 +1112,40 @@ rules:
   slug: windmill-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 53.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.18
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 33
     catalog_earned: 67.5
     catalog_earned_first_party: 12.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 74.5
     contract_governance: 13.6
-    contract_quality: 51.5
+    contract_quality: 56.1
     developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 57.4
+    discoverability: 73.2
+    operational_transparency: 28.6
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     contracts:
@@ -1112,9 +1158,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

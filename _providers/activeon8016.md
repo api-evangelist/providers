@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 4.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -100,17 +104,28 @@ overview: 'ACTIVON Co., Ltd. is profiled on the [APIs.io](https://apis.io/) netw
 
   ACTIVON Co., Ltd.''s developer surface includes engineering blog and 8 more developer resources.'
 plans:
-- name: Activeon8016 Plans Pricing
+- name: ACTIVON Co., Ltd. Plans Pricing
   plan_count: 0
   slug: activeon8016-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Activeon8016 Rate Limits
+  name: ACTIVON Co., Ltd. Rate Limits
   slug: activeon8016-rate-limits
 score:
   band: minimal
-  composite: 7.8
+  composite: 7.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 8.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.96
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -133,7 +148,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 7.8
+  previous_composite: 7.0
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -142,9 +157,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -153,7 +168,7 @@ score:
 screenshot: https://apis.io/screenshots/activeon8016/activeon8016-2026-10-11T092720.png
 security:
 - kind: domain-security
-  name: Activeon8016 Domain Security
+  name: ACTIVON Co., Ltd. Domain Security
   slug: activeon8016-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: activeon8016

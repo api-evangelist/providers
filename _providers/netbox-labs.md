@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://demo.netbox.dev/api/
@@ -281,12 +285,37 @@ common:
   title: ''
   type: Compliance
   url: https://netboxlabs.com/security/
+- group: commercial
+  href: https://artifacts.apis.io/netbox-labs/terms/netbox-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/netbox-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/netbox-labs/privacy/netbox-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/netbox-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/netbox-labs/compliance/netbox-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/netbox-labs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/netbox-labs/eligibility/netbox-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/netbox-labs-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/netbox-labs/data-license/netbox-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/netbox-labs-data-license.yml
 created: '2026-07-17'
 description: NetBox Labs is the commercial company behind NetBox, the open-source network source-of-truth (DCIM and IPAM) used by network and infrastructure teams to model sites, racks, devices, interfaces, IP addresses, prefixes, VLANs, circuits, VPNs, and tenancy. It offers NetBox Cloud and NetBox Enterprise alongside the OSS project. NetBox exposes a comprehensive token-authenticated REST API (OpenAPI 3.0, 1,000+ operations across dcim/ipam/circuits/tenancy/virtualization/vpn/wireless), a read-only GraphQL API, official Python (pynetbox) and Go (go-netbox) client libraries, and an official read-only Model Context Protocol (MCP) server for AI agents. The platform is SOC 2 Type II compliant.
 finops:
 - has_sources: true
   method: derived
-  name: Netbox Labs Finops
+  name: NetBox Labs Finops
   primary_unit: ''
   service_category: ''
   slug: netbox-labs-finops
@@ -301,18 +330,18 @@ modified: '2026-10-06'
 name: NetBox Labs
 nav: Providers
 network: true
-overview: 'NetBox Labs publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication Check API, Circuits API, Core API, and 10 more. Tagged areas include Company, Networking, DCIM, IPAM, and Infrastructure.
+overview: 'NetBox Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Authentication Check API, Circuits API, Core API, and 10 more. Tagged areas include Company, Networking, DCIM, IPAM, and Infrastructure.
 
 
   The NetBox Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NetBox Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 23 more developer resources.'
+  NetBox Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 28 more developer resources.'
 plans:
-- name: Netbox Labs Plans Pricing
+- name: NetBox Labs Plans Pricing
   plan_count: 3
   slug: netbox-labs-plans-pricing
-random_paper: 15
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -328,9 +357,26 @@ rules:
   slug: netbox-labs-rules
 score:
   band: strong
-  composite: 62.3
+  composite: 61.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.2
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -338,13 +384,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 47.1
+    contract_quality: 51.5
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 62.3
+    operational_transparency: 50.0
+  previous_composite: 61.2
   provenance:
     conformance: derived
     contracts:
@@ -360,8 +406,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -369,19 +415,19 @@ score:
 screenshot: https://apis.io/screenshots/netbox-labs/netbox-labs-2026-08-07T184929.png
 security:
 - kind: authentication
-  name: Netbox Labs Authentication
+  name: NetBox Labs Authentication
   slug: netbox-labs-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Netbox Labs Domain Security
+  name: NetBox Labs Domain Security
   slug: netbox-labs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Netbox Labs Vulnerability Disclosure
+  name: NetBox Labs Vulnerability Disclosure
   slug: netbox-labs-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Netbox Labs Trust Center
+  name: NetBox Labs Trust Center
   slug: netbox-labs-trust-center
   summary_line: SOC 2
 skill_count: 2

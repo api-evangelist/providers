@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Hyperbolic Ai Agentic Access
+  name: Hyperbolic Agentic Access
   operation_count: 5
   slug: hyperbolic-ai-agentic-access
   summary_line: 5 operations · 4 acting
@@ -469,6 +473,11 @@ common:
   title: ''
   type: SpectralRules
   url: rules/hyperbolic-ai-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/hyperbolic-ai/data-license/hyperbolic-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hyperbolic-ai-data-license.yml
 created: '2026-05-25'
 description: Hyperbolic is an open-access AI cloud and decentralized GPU marketplace serving 200,000+ builders with affordable inference and bare-metal compute. The platform combines a serverless OpenAI-compatible inference API spanning 25+ open-source LLMs (including the only public Llama-3.1-405B-Base in BF16), image and audio models, with an on-demand GPU rental marketplace aggregating idle H100 / H200 / A100 / RTX 4090 capacity from third-party suppliers at 3-10x lower cost than hyperscalers. Reserved clusters, dedicated endpoints, an OpenAI-drop-in Python and TypeScript SDK, a Go CLI, an MCP server, the Hyperbolic AgentKit, the open-source Hyper-dOS distributed operating system, and Coinbase x402 crypto payments round out the stack.
 examples:
@@ -509,7 +518,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Hyperbolic Ai Finops
+  name: Hyperbolic Finops
   primary_unit: token
   service_category: AI and Machine Learning
   slug: hyperbolic-ai-finops
@@ -529,21 +538,21 @@ modified: '2026-05-25'
 name: Hyperbolic
 nav: Providers
 network: true
-overview: 'Hyperbolic publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio Generation API, Chat Completions API, Completions API, and 5 more. Tagged areas include Artificial Intelligence, Compute, Decentralized, DePIN, and GPU.
+overview: 'Hyperbolic publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Audio Generation API, Chat Completions API, Completions API, and 5 more. Tagged areas include Artificial Intelligence, Compute, Decentralized, DePIN, and GPU.
 
 
   The Hyperbolic catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Hyperbolic''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, sandbox, engineering blog, and 64 more developer resources.'
+  Hyperbolic''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, sandbox, engineering blog, and 65 more developer resources.'
 plans:
-- name: Hyperbolic Ai Plans Pricing
+- name: Hyperbolic Plans Pricing
   plan_count: 16
   slug: hyperbolic-ai-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 3
-  name: Hyperbolic Ai Rate Limits
+  name: Hyperbolic Rate Limits
   slug: hyperbolic-ai-rate-limits
 rules:
 - authorship: generated
@@ -571,26 +580,48 @@ rules:
   slug: hyperbolic-ai-rules
 score:
   band: developing
-  composite: 49.6
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: base
+      contribution: -2.81
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.51
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 63.4
     catalog_earned_first_party: 0.0
     catalog_gap: 51.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 63.6
+    contract_quality: 71.2
     developer_ergonomics: 63.1
-    discoverability: 62.5
-    operational_transparency: 28.9
+    discoverability: 69.6
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 53.7
+  previous_composite: 49.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -605,9 +636,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -615,11 +646,11 @@ score:
 screenshot: https://apis.io/screenshots/hyperbolic-ai/hyperbolic-ai-2026-06-20T183118.png
 security:
 - kind: authentication
-  name: Hyperbolic Ai Authentication
+  name: Hyperbolic Authentication
   slug: hyperbolic-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Hyperbolic Ai Domain Security
+  name: Hyperbolic Domain Security
   slug: hyperbolic-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: hyperbolic-ai

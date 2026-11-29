@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: WhatsApp Business API platform
@@ -48,7 +52,7 @@ apis:
 - description: '360dialog API as documented publicly: 44 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: 360dialog API
   slug: 360dialog-api
-artifact_total: 14
+artifact_total: 15
 asyncapis:
 - description: ''
   name: 360Dialog Webhooks
@@ -185,8 +189,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://360dialog.com/legal/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/360dialog/privacy/360dialog-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/360dialog-privacy-policy.yml
 created: '2026-11-01'
 description: 360dialog provides a WhatsApp Business Solutions Platform that enables enterprises to integrate WhatsApp messaging into their customer communication channels. Through a robust API, businesses can send notifications, support messages, and marketing content at scale, leveraging official Meta partnership and compliance. The platform offers features such as message templates, webhooks, sandbox testing, and detailed analytics, helping over 100,000 businesses handle billions of messages monthly.
+finops:
+- has_sources: true
+  method: derived
+  name: 360dialog Finops
+  primary_unit: seat
+  service_category: ''
+  slug: 360dialog-finops
+  template: false
 image: https://framerusercontent.com/assets/t3ELN7eRqVUEWAur35U4YNOszNs.png
 json_schemas:
 - name: GetFlowsFlowidResponse
@@ -223,12 +240,12 @@ overview: '360dialog is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The 360dialog catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  360dialog''s developer surface includes sandbox, authentication, signup flow, getting-started guide, API reference, documentation, pricing, and 22 more developer resources.'
+  360dialog''s developer surface includes sandbox, authentication, signup flow, getting-started guide, API reference, documentation, pricing, and 23 more developer resources.'
 plans:
-- name: 360Dialog Plans Pricing
+- name: 360dialog Plans Pricing
   plan_count: 7
   slug: 360dialog-plans-pricing
-random_paper: 9
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -244,23 +261,40 @@ rules:
   slug: 360dialog-rules
 score:
   band: developing
-  composite: 39.8
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 49.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.11
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 64.8
+    artifact_dirs: 28
+    catalog_earned: 67.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 50.3
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 1.3
   facets:
-    access_clarity: 48.7
+    access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 35.0
-    developer_ergonomics: 39.3
-    discoverability: 49.1
-    operational_transparency: 28.9
-  previous_composite: 49.9
+    contract_quality: 35.7
+    developer_ergonomics: 59.5
+    discoverability: 67.9
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.8
   provenance:
     conformance: first-party
     contracts:
@@ -278,21 +312,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: 360Dialog Authentication
+  name: 360dialog Authentication
   slug: 360dialog-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: 360Dialog Domain Security
+  name: 360dialog Domain Security
   slug: 360dialog-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: 360dialog

@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 107
   human_in_the_loop: 1
-  name: Gerencianet Agentic Access
+  name: Efí Pay (Gerencianet) Agentic Access
   operation_count: 169
   slug: gerencianet-agentic-access
   summary_line: 169 operations · 107 acting · 1 human-in-the-loop
@@ -1315,7 +1319,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Gerencianet Finops
+  name: Efí Pay (Gerencianet) Finops
   primary_unit: ''
   service_category: ''
   slug: gerencianet-finops
@@ -1369,7 +1373,7 @@ modified: '2026-05-24'
 name: Efí Pay (Gerencianet)
 nav: Providers
 network: true
-overview: 'Efí Pay (Gerencianet) publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Accounts API, Authorization API, and 33 more. Tagged areas include Payments, Pix, Boleto, Subscription, and Recurring Billing.
+overview: 'Efí Pay (Gerencianet) publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Account API, Accounts API, Authorization API, and 33 more. Tagged areas include Payments, Pix, Boleto, Subscription, and Recurring Billing.
 
 
   The Efí Pay (Gerencianet) catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -1377,19 +1381,19 @@ overview: 'Efí Pay (Gerencianet) publishes 36 API contracts indexed on the [API
 
   Efí Pay (Gerencianet)''s developer surface includes sandbox, authentication, getting-started guide, signup flow, pricing, engineering blog, support, and 71 more developer resources.'
 plans:
-- name: Gerencianet Plans Pricing
+- name: Efí Pay (Gerencianet) Plans Pricing
   plan_count: 12
   slug: gerencianet-plans-pricing
-- name: Gerencianet Price Estimates
+- name: Efí Pay (Gerencianet) Price Estimates
   plan_count: 0
   slug: gerencianet-price-estimates
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 39
-  name: Gerencianet Cobrancas Rate Limits
+  name: Efí Pay (Gerencianet) Cobrancas Rate Limits
   slug: gerencianet-cobrancas-rate-limits
 - limit_count: 24
-  name: Gerencianet Rate Limits
+  name: Efí Pay (Gerencianet) Rate Limits
   slug: gerencianet-rate-limits
 rules:
 - authorship: unmarked
@@ -1428,15 +1432,32 @@ rules:
     warn: 1
   slug: gerencianet-rules
 scopes:
-- name: Gerencianet Scopes
+- name: Efí Pay (Gerencianet) Scopes
   scope_count: 40
   slug: gerencianet-scopes
   summary_line: 40 scopes · clientCredentials
 score:
   band: strong
-  composite: 63.4
+  composite: 62.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 20.4
+      score: 36.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.06
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 38
     catalog_earned: 79.8
     catalog_earned_first_party: 24.0
     catalog_gap: 35.3
@@ -1444,12 +1465,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 59.9
+    contract_quality: 65.2
     developer_ergonomics: 76.8
-    discoverability: 53.3
-    operational_transparency: 63.2
+    discoverability: 63.3
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1457,7 +1478,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 63.4
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1474,8 +1495,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 36.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1483,11 +1504,11 @@ score:
 screenshot: https://apis.io/screenshots/gerencianet/gerencianet-2026-06-20T181803.png
 security:
 - kind: authentication
-  name: Gerencianet Authentication
+  name: Efí Pay (Gerencianet) Authentication
   slug: gerencianet-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Gerencianet Domain Security
+  name: Efí Pay (Gerencianet) Domain Security
   slug: gerencianet-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 3

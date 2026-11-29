@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The API surface behind Synergy, AccessFintech's post-trade collaboration network. The shipped web client calls a GraphQL endpoint at https://api.accessfintech.com/gql (operation name mirrored into the
@@ -110,6 +114,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/accessfintech-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/accessfintech/privacy/accessfintech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accessfintech-privacy-policy.yml
 coverage:
   checked: '2026-08-06'
   detail: 'The Synergy API is real and reachable — the shipped web client calls GraphQL at https://api.accessfintech.com/gql — but AccessFintech publishes no developer site at all: api.accessfintech.com answers every unknown path with the same 4700-byte React shell, /api/docs returns a bare 401, and anonymous GraphQL introspection is refused with a 403 at the CloudFront edge, so the contract is readable only with an onboarded member''s session.'
@@ -137,18 +146,29 @@ network: true
 overview: 'AccessFintech is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Capital Markets, Post-Trade, and Settlement.
 
 
-  AccessFintech''s developer surface includes engineering blog, support, authentication, and 11 more developer resources.'
-random_paper: 19
+  AccessFintech''s developer surface includes engineering blog, support, authentication, and 12 more developer resources.'
+random_paper: 11
 scopes:
-- name: Accessfintech Scopes
+- name: AccessFintech Scopes
   scope_count: 7
   slug: accessfintech-scopes
   summary_line: 7 scopes · authorizationCode/implicit/deviceCode
 score:
   band: emerging
-  composite: 18.6
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 17.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.31
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -156,13 +176,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 18.6
+    operational_transparency: 4.8
+  previous_composite: 19.3
   provenance:
     conformance: first-party
   regulatory:
@@ -170,9 +190,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -181,11 +201,11 @@ score:
 screenshot: https://apis.io/screenshots/accessfintech/accessfintech-2026-08-07T160758.png
 security:
 - kind: authentication
-  name: Accessfintech Authentication
+  name: AccessFintech Authentication
   slug: accessfintech-authentication
   summary_line: openIdConnect/oauth2 · 2 schemes
 - kind: domain-security
-  name: Accessfintech Domain Security
+  name: AccessFintech Domain Security
   slug: accessfintech-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: accessfintech

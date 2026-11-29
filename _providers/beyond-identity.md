@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 81
   human_in_the_loop: 4
@@ -131,7 +135,7 @@ apis:
   description: The Tokens API from Beyond Identity — 2 operation(s) for tokens.
   name: Beyond Identity Tokens API
   slug: beyond-identity-tokens-api
-artifact_total: 62
+artifact_total: 86
 collections:
 - collection_type: postman
   name: Beyond Identity Secure Access Applications API
@@ -343,12 +347,84 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/beyond-identity.png
 json_schemas:
+- name: Application
+  property_count: 8
+  slug: beyond-identity-application
+- name: Authenticator Configuration
+  property_count: 5
+  slug: beyond-identity-authenticator-config
+- name: CredentialBindingJob
+  property_count: 14
+  slug: beyond-identity-credential-binding-job
 - name: Credential
   property_count: 9
   slug: beyond-identity-credential
+- name: FlowTypeConfig
+  property_count: 6
+  slug: beyond-identity-flow-type-config
+- name: IdentityProviderListResponse
+  property_count: 3
+  slug: beyond-identity-identity-provider-list-response
+- name: IdentityProviderProtocolConfigResponse
+  property_count: 0
+  slug: beyond-identity-identity-provider-protocol-config-response
+- name: IdentityProviderProtocolConfig
+  property_count: 0
+  slug: beyond-identity-identity-provider-protocol-config
+- name: IdentityProviderResponse
+  property_count: 5
+  slug: beyond-identity-identity-provider-response
+- name: IdentityProviderUpdate
+  property_count: 1
+  slug: beyond-identity-identity-provider-update
 - name: Identity
   property_count: 9
   slug: beyond-identity-identity
+- name: List Applications Response
+  property_count: 3
+  slug: beyond-identity-list-applications-response
+- name: List Authenticator Configurations Response
+  property_count: 3
+  slug: beyond-identity-list-authenticator-configs-response
+- name: List Credential Binding Jobs Response
+  property_count: 3
+  slug: beyond-identity-list-credential-binding-jobs-response
+- name: List Realms Response
+  property_count: 3
+  slug: beyond-identity-list-realms-response
+- name: List Resource Servers Response
+  property_count: 3
+  slug: beyond-identity-list-resource-servers-response
+- name: Realm
+  property_count: 6
+  slug: beyond-identity-realm
+- name: Resource Server
+  property_count: 7
+  slug: beyond-identity-resource-server
+- name: Group
+  property_count: 4
+  slug: beyond-identity-scimgroup
+- name: ResourceType
+  property_count: 7
+  slug: beyond-identity-scimresource-type
+- name: Schema
+  property_count: 4
+  slug: beyond-identity-scimschema
+- name: ServiceProviderConfig
+  property_count: 9
+  slug: beyond-identity-scimservice-provider-config
+- name: User
+  property_count: 10
+  slug: beyond-identity-scimuser
+- name: Tenant
+  property_count: 4
+  slug: beyond-identity-tenant
+- name: Theme
+  property_count: 11
+  slug: beyond-identity-theme
+- name: UpdatePlatformFlowTypeConfig
+  property_count: 8
+  slug: beyond-identity-update-platform-flow-type-config
 jsonld:
 - class_count: 13
   name: Beyond Identity Context
@@ -359,7 +435,7 @@ modified: '2026-09-16'
 name: Beyond Identity
 nav: Providers
 network: true
-overview: 'Beyond Identity publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Authenticator Configurations API, Credential Binding Jobs API, and 14 more. Tagged areas include Authentication, Passwordless, Zero Trust, Identity, and Passkeys.
+overview: 'Beyond Identity publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Applications API, Authenticator Configurations API, Credential Binding Jobs API, and 14 more. Tagged areas include Authentication, Passwordless, Zero Trust, Identity, and Passkeys.
 
 
   The Beyond Identity catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -388,24 +464,41 @@ rules:
     warn: 4
   slug: beyond-identity-jsonschema-spectral-rules
 score:
-  band: strong
-  composite: 54.6
+  band: developing
+  composite: 53.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 49.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.03
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 79.8
     catalog_earned_first_party: 12.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 31.9
     contract_governance: 23.5
-    contract_quality: 78.3
+    contract_quality: 85.6
     developer_ergonomics: 29.8
-    discoverability: 66.1
-    operational_transparency: 42.1
-  previous_composite: 53.1
+    discoverability: 73.2
+    operational_transparency: 45.2
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     contracts:
@@ -418,9 +511,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

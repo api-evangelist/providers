@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: 'A live Model Context Protocol server served from www.aerofarms.com at /wp-json/mcp/mcp-oauth-server. It answers JSON-RPC over HTTP and is protected by OAuth 2.1: an anonymous tools/list returns HTTP 4'
@@ -152,6 +156,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/aerofarms/terms/aerofarms-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aerofarms-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aerofarms/privacy/aerofarms-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aerofarms-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aerofarms/eligibility/aerofarms-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aerofarms-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aerofarms/data-license/aerofarms-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aerofarms-data-license.yml
 created: '2026-09-10'
 description: 'AeroFarms is an indoor vertical farming company founded in 2004 and headquartered in Newark, New Jersey, where it grows leafy greens and nutrient-dense microgreens — micro broccoli, micro arugula, micro wasabi mustard and the FlavorSpectrum blends — aeroponically, without sun or soil, under LED light recipes driven by its proprietary agSTACK PLC/SCADA control stack. It sells through US grocery retail rather than through software, is a Certified B Corporation, and was acquired by an affiliate of Palm Ventures in June 2026. AeroFarms is a produce grower, not a software vendor: no developer portal, no API documentation, no SDKs, no API product. The machine-readable surface profiled here is the anonymous, read-only WordPress and WooCommerce REST API behind www.aerofarms.com, a live OAuth-protected MCP server at /wp-json/mcp/mcp-oauth-server, and a published llms.txt.'
 image: https://www.aerofarms.com/wp-content/uploads/2021/04/cropped-AF-Favicon-copy.png
@@ -164,42 +188,53 @@ modified: '2026-09-10'
 name: AeroFarms
 nav: Providers
 network: true
-overview: 'AeroFarms publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Agriculture, Vertical Farming, Indoor Farming, and AgTech.
+overview: 'AeroFarms publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Company, Agriculture, Vertical Farming, Indoor Farming, and AgTech.
 
 
-  AeroFarms'' developer surface includes engineering blog, support, authentication, and 18 more developer resources.'
+  AeroFarms'' developer surface includes engineering blog, support, authentication, and 22 more developer resources.'
 plans:
-- name: Aerofarms Plans Pricing
+- name: AeroFarms Plans Pricing
   plan_count: 0
   slug: aerofarms-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Aerofarms Rate Limits
+  name: AeroFarms Rate Limits
   slug: aerofarms-rate-limits
 scopes:
-- name: Aerofarms Scopes
+- name: AeroFarms Scopes
   scope_count: 1
   slug: aerofarms-scopes
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 21.9
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 22.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.01
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 25.6
+    developer_ergonomics: 30.4
     discoverability: 71.7
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -207,7 +242,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 22.9
+  previous_composite: 24.0
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -217,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -228,11 +263,11 @@ score:
 screenshot: https://apis.io/screenshots/aerofarms/aerofarms-2026-10-11T092929.png
 security:
 - kind: authentication
-  name: Aerofarms Authentication
+  name: AeroFarms Authentication
   slug: aerofarms-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aerofarms Domain Security
+  name: AeroFarms Domain Security
   slug: aerofarms-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

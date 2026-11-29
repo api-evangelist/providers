@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 15
   human_in_the_loop: 0
   name: Infor Agentic Access
-  operation_count: 4
+  operation_count: 66
   slug: infor-agentic-access
-  summary_line: 4 operations · 1 acting
+  summary_line: 66 operations · 15 acting
 api_count: 1
 apis:
 - description: The Infor M3 (CloudSuite Industrial) APIs provide access to production orders, inventory management, supply chain planning, and financial data for discrete and process manufacturing enterprises. The M
@@ -64,56 +68,234 @@ apis:
   baseurl_source: declared
   description: The Contents API from Infor — 7 operation(s) for contents.
   name: Infor Contents API
+  phrasing_intents:
+  - id: getContents
+    intent: List documentation content items
+    question: What documentation content items are available?
+  - id: getContentsSearchFindByContentIdByContentId
+    intent: Get a content item by its content id
+    question: How do I fetch a single content item when I know its content id?
+  - id: getContentScreens
+    intent: List content screens
+    question: Which content screens are available for a product?
+  - id: getContentsLatestDocVersion
+    intent: Get the latest version of a document
+    question: What is the latest version of a product document in a given language?
+  - id: getContentsLatestDocVersionDetail
+    intent: Get detail of the latest document version
+    question: Can I get detailed information about the latest version of a document?
+  - id: getContentsContentAudience
+    intent: Get the audience of a content item
+    question: Who is the target audience of a specific content item?
+  - id: getContentsSupportedLanguages
+    intent: List languages with content for a document version
+    question: Which languages have active content for a document version?
+  phrasing_ops: 7
   slug: infor-contents-api
 - baseURL: https://mingle-ionapi.inforcloudsuite.com/{tenant}/M3
   baseurl_source: declared
   description: The ICUA API from Infor — 5 operation(s) for icua.
   name: Infor ICUA API
+  phrasing_intents:
+  - id: getIcuaLanguageMappings
+    intent: List ICUA language mappings
+    question: Which ICUA languages are supported in the documentation?
+  - id: getIcuaLanguageMappingsSearchFindByIcuaLanguageByIcuaLanguage
+    intent: Find ICUA language mappings for a language
+    question: What ICUA language mappings exist for a given language?
+  - id: getIcuaProductVersionMappings
+    intent: List ICUA product version mappings
+    question: Which product version mappings exist for ICUA?
+  - id: getIcuaProductVersionMappingsSearchFindByIcuaProductByIcuaProduct
+    intent: Find ICUA product version mappings for a product
+    question: What product version mappings exist for a given product?
+  - id: getIcuaContent
+    intent: Get ICUA documentation content
+    question: Where can I read the documentation for a screen in a product version and language?
+  phrasing_ops: 5
   slug: infor-icua-api
 - baseURL: https://mingle-ionapi.inforcloudsuite.com/{tenant}/M3
   baseurl_source: declared
   description: The Languages API from Infor — 1 operation(s) for languages.
   name: Infor Languages API
+  phrasing_intents:
+  - id: getLanguages
+    intent: List supported languages
+    question: Which languages does the API support?
+  phrasing_ops: 1
   slug: infor-languages-api
 - baseURL: https://mingle-ionapi.inforcloudsuite.com/{tenant}/M3
   baseurl_source: declared
   description: The Products API from Infor — 18 operation(s) for products.
   name: Infor Products API
+  phrasing_intents:
+  - id: getProducts
+    intent: List all products
+    question: Which products are available in the product catalog?
+  - id: getRedirectUrl
+    intent: Get a redirect URL for a document
+    question: How do I get a link to a specific product document?
+  - id: getRedirectUrlmapping
+    intent: List redirect URL mappings
+    question: What redirect URL mappings exist?
+  - id: getProductDeploymentTypes
+    intent: List product deployment types
+    question: What deployment types are available for products?
+  - id: getProductLanguages
+    intent: List product languages
+    question: Which languages are supported for product documentation?
+  - id: getProductLanguagesSearchFindByLanguageByLanguage
+    intent: Find product languages for a language
+    question: Which product languages match a given language ID?
+  - id: getProductSolutions
+    intent: List product solutions
+    question: What product solutions are available?
+  - id: getProductSolutionsSearchFindBySolutionIdBySolutionId
+    intent: Find a product solution by ID
+    question: Can I look up one product solution by its solution ID?
+  phrasing_ops: 18
   slug: infor-products-api
 - baseURL: https://mingle-ionapi.inforcloudsuite.com/{tenant}/M3
   baseurl_source: declared
   description: The RecentTopics API from Infor — 2 operation(s) for recenttopics.
   name: Infor Recent Topics API
+  phrasing_intents:
+  - id: postRecentTopicsRecord
+    intent: Record a recent topic visit
+    question: How do I record a user's visit to a documentation topic?
+  - id: getRecentTopicsGetAll
+    intent: List my recently visited documentation topics
+    question: Which documentation topics has the logged-in user visited recently?
+  phrasing_ops: 2
   slug: infor-recenttopics-api
 - baseURL: https://mingle-ionapi.inforcloudsuite.com/{tenant}/M3
   baseurl_source: declared
   description: The S3 Docs API from Infor — 1 operation(s) for s3 docs.
   name: Infor S3 Docs API
+  phrasing_intents:
+  - id: getContentsSearchGetDocsHeadings
+    intent: Get documentation headings for a doc
+    question: What high-level tabs are in a product's documentation?
+  phrasing_ops: 1
   slug: infor-s3-docs-api
 - baseURL: https://mingle-ionapi.inforcloudsuite.com/{tenant}/M3
   baseurl_source: declared
   description: The Search API from Infor — 6 operation(s) for search.
   name: Infor Search API
+  phrasing_intents:
+  - id: postSearchSave
+    intent: Save a search for later
+    question: How do I save a search so I can run it again later?
+  - id: getSearch
+    intent: List my saved searches
+    question: Which saved searches do I have in Infor Docs?
+  - id: deleteSearchDeleteByIdById
+    intent: Delete a saved search
+    question: How do I delete a saved search?
+  - id: postSearchDocs
+    intent: Search documentation
+    question: How do I search the product documentation?
+  - id: putSearchUpdateOrder
+    intent: Reorder saved searches
+    question: How can I change the order my saved searches appear in?
+  - id: getGetCacheStatus
+    intent: Check the search cache status
+    question: Is the search cache up to date?
+  phrasing_ops: 6
   slug: infor-search-api
 - baseURL: https://mingle-ionapi.inforcloudsuite.com/{tenant}/M3
   baseurl_source: declared
   description: The Security API from Infor — 4 operation(s) for security.
   name: Infor Security API
+  phrasing_intents:
+  - id: postGetToken
+    intent: Get a bearer token for the API
+    question: How do I get a bearer token to call the Infor Security API?
+  - id: postGetConciergeToken
+    intent: Get a concierge token
+    question: How do I get a concierge token for the service?
+  - id: postGetSearchToken
+    intent: Get a token for the Search API
+    question: How do I get a token to call the Search API?
+  - id: postGetConciergeV2Token
+    intent: Get a GenAI bearer token for v2 calls
+    question: How do I get a GenAI bearer token for service-to-service v2 calls?
+  phrasing_ops: 4
   slug: infor-security-api
 - baseURL: https://mingle-ionapi.inforcloudsuite.com/{tenant}/M3
   baseurl_source: declared
   description: The Solutions API from Infor — 3 operation(s) for solutions.
   name: Infor Solutions API
+  phrasing_intents:
+  - id: getSolutions
+    intent: List all solutions
+    question: What solutions are available?
+  - id: getSolutionsSearchFindByActiveTrueOrderByPositionAsc
+    intent: List active solutions in position order
+    question: Which solutions are active and sorted by position?
+  - id: getSolutionLanguages
+    intent: List solution languages
+    question: What languages are supported for solutions?
+  phrasing_ops: 3
   slug: infor-solutions-api
 - baseURL: https://mingle-ionapi.inforcloudsuite.com/{tenant}/M3
   baseurl_source: declared
   description: The UserFavorites API from Infor — 7 operation(s) for userfavorites.
   name: Infor User Favorites API
+  phrasing_intents:
+  - id: postUserFavoritesSaveFav
+    intent: Save a favorite
+    question: How do I save a favorite document for my user?
+  - id: putUserFavoritesUpdateOrder
+    intent: Reorder a favorite
+    question: How do I move a favorite to a new position?
+  - id: getUserFavoritesGetAllFavs
+    intent: List all my favorites
+    question: What favorites have I saved?
+  - id: getUserFavoritesGetFavsByProductCodeByVersionByLanguage
+    intent: List favorites for a product version and language
+    question: Which favorites exist for a product in a given language?
+  - id: patchUserFavoritesRenameFavByIdByPubtitle
+    intent: Rename a favorite
+    question: How do I rename a saved favorite?
+  - id: deleteUserFavoritesDeleteFavById
+    intent: Delete a favorite
+    question: How do I remove one favorite?
+  - id: deleteUserFavoritesDeleteAllFavs
+    intent: Delete all my favorites
+    question: How do I clear every favorite I've saved?
+  phrasing_ops: 7
   slug: infor-userfavorites-api
 - baseURL: https://mingle-ionapi.inforcloudsuite.com/{tenant}/M3
   baseurl_source: declared
   description: The Web API from Infor — 12 operation(s) for web.
   name: Infor Web API
+  phrasing_intents:
+  - id: getWebOptions
+    intent: Get web feature settings
+    question: What web features are enabled for the documentation site?
+  - id: getWebActiveProducts
+    intent: List active web products
+    question: Which product codes are active on the web?
+  - id: postWebFilterSearchData
+    intent: Search documentation filters
+    question: How do I get the filter search data for documentation?
+  - id: getWebActiveProductsAndSolutions
+    intent: List active products and solutions
+    question: What active products and solutions are available?
+  - id: getWebArchiveProducts
+    intent: List archived web products
+    question: What is the active product code for a product long name?
+  - id: getWebArchiveProductsAndSolutions
+    intent: List archived products and solutions
+    question: What archived products and solutions exist?
+  - id: getWebProductCodeFromProductShortnameByProductShortname
+    intent: Get product code from short name
+    question: What product code matches a given short name?
+  - id: getWebProductCodesByProductShortnames
+    intent: Map short names to product codes
+    question: Can I get product codes for several short names at once?
+  phrasing_ops: 12
   slug: infor-web-api
 artifact_total: 33
 asyncapis:
@@ -371,6 +553,36 @@ common:
   title: ''
   type: TrustCenter
   url: https://trust.infor.com/
+- group: commercial
+  href: https://artifacts.apis.io/infor/terms/infor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/infor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/infor/privacy/infor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/infor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/infor/compliance/infor-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/infor-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/infor/eligibility/infor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/infor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/infor/ai-preferences/infor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/infor-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/infor/data-license/infor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/infor-data-license.yml
 created: '2026-04-28'
 description: Infor provides industry-specific cloud ERP platforms including CloudSuite Industrial (M3), CloudSuite Financials, and Infor LN. The Infor ION API Gateway enables OAuth 2.0-based integration across Infor applications and third-party systems. SDKs are available via the infor-cloud GitHub organization for Java, .NET, Go, and HTML5 development.
 finops:
@@ -396,18 +608,18 @@ modified: '2026-09-16'
 name: Infor
 nav: Providers
 network: true
-overview: 'Infor publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contents API, ICUA API, Languages API, and 12 more. Tagged areas include ERP, Manufacturing, Supply Chain, Cloud, and Integration.
+overview: 'Infor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Contents API, ICUA API, Languages API, and 12 more. Tagged areas include ERP, Manufacturing, Supply Chain, Cloud, and Integration.
 
 
   The Infor catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Infor''s developer surface includes pricing, authentication, developer portal, documentation, engineering blog, CLI, changelog, and 45 more developer resources.'
+  Infor''s developer surface includes pricing, authentication, developer portal, documentation, engineering blog, CLI, changelog, and 51 more developer resources.'
 plans:
 - name: Infor Plans Pricing
   plan_count: 1
   slug: infor-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Infor Rate Limits
@@ -443,23 +655,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 69.3
+  composite: 71.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 67.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.04
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 65.5
     catalog_earned_first_party: 16.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 85.1
     contract_governance: 31.8
     contract_quality: 61.9
     developer_ergonomics: 82.7
     discoverability: 73.2
-    operational_transparency: 63.2
-  previous_composite: 69.4
+    operational_transparency: 59.5
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -475,9 +704,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

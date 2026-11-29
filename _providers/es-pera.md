@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
@@ -24,38 +24,45 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://es-pera.org/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Salud y releases fijadas por el despliegue.
   name: ES·pera API Estado API
   slug: es-pera-estado-api
 - baseURL: https://es-pera.org/api/v1
   baseurl_source: declared
+  conformant_ops: 3
   description: Métricas, directorio y detalle hospitalario nacional.
   name: ES·pera API Hospitales API
   slug: es-pera-hospitales-api
 - baseURL: https://es-pera.org/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Catálogo acotado de listas de espera publicadas por las comunidades autónomas.
   name: ES·pera API Listas autonómicas API
   slug: es-pera-listas-auton-micas-api
@@ -160,7 +167,7 @@ modified: '2026-10-06'
 name: ES·pera API
 nav: Providers
 network: true
-overview: 'ES·pera API publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Estado API, Hospitales API, and Listas autonómicas API. Tagged areas include Healthcare, Open Data, Waiting Lists, hospital activity, and Spain.
+overview: 'ES·pera API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Estado API, Hospitales API, and Listas autonómicas API. Tagged areas include Healthcare, Open Data, Waiting Lists, hospital activity, and Spain.
 
 
   The ES·pera API catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -168,13 +175,13 @@ overview: 'ES·pera API publishes 3 API contracts indexed on the [APIs.io](https
 
   ES·pera API''s developer surface includes documentation, authentication, changelog, and 16 more developer resources.'
 plans:
-- name: Es Pera Plans Pricing
+- name: ES·pera API Plans Pricing
   plan_count: 0
   slug: es-pera-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Es Pera Rate Limits
+  name: ES·pera API Rate Limits
   slug: es-pera-rate-limits
 rules:
 - authorship: generated
@@ -191,22 +198,33 @@ rules:
   slug: es-pera-rules
 score:
   band: thin
-  composite: 34.5
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    base: 35.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.87
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 46.5
     catalog_earned_first_party: 8.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 46.9
+    contract_quality: 53.8
     developer_ergonomics: 45.2
     discoverability: 67.9
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -215,7 +233,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 33.3
+  previous_composite: 34.9
   provenance:
     conformance: derived
     contracts:
@@ -230,9 +248,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -241,11 +259,11 @@ score:
 screenshot: https://apis.io/screenshots/es-pera/es-pera-2026-10-11T104252.png
 security:
 - kind: authentication
-  name: Es Pera Authentication
+  name: ES·pera API Authentication
   slug: es-pera-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Es Pera Domain Security
+  name: ES·pera API Domain Security
   slug: es-pera-domain-security
   summary_line: TLSv1.3
 skill_count: 1

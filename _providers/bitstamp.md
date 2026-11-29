@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,8 +57,32 @@ apis:
   slug: bitstamp-websocket-api
 - baseURL: https://www.bitstamp.net
   baseurl_source: spec
+  conformant_ops: 2
   description: Public market data endpoints (no authentication required)
   name: Bitstamp Market Data API
+  phrasing_intents:
+  - id: getticker
+    intent: Get the ticker for a currency pair
+    question: What is the last price, bid and ask for BTC/USD?
+  - id: gethourlyticker
+    intent: Get hourly ticker data for a currency pair
+    question: What were the hourly price changes for ETH/USD?
+  - id: getorderbook
+    intent: Get the order book for a currency pair
+    question: What are the best bid and ask prices for BTC/USD?
+  - id: gettransactions
+    intent: Get recent trades for a currency pair
+    question: What are the most recent trades for ETH/USD?
+  - id: gettradingpairsinfo
+    intent: List all trading pairs with details
+    question: Which trading pairs are available and what are their minimum order sizes?
+  - id: getohlcdata
+    intent: Get OHLC candlestick data for a currency pair
+    question: What were the daily open, high, low and close prices for BTC/USD?
+  - id: getcurrencies
+    intent: List available currencies
+    question: Which currencies can I trade on Bitstamp?
+  phrasing_ops: 7
   slug: bitstamp-market-data-api
 artifact_total: 25
 collections:
@@ -62,6 +90,11 @@ collections:
   name: Bitstamp Market Data API
   slug: open-bitstamp-market-data-api
 common:
+- group: other
+  href: https://artifacts.apis.io/bitstamp/capabilities/bitstamp-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bitstamp-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/bitstamp/plans/plans.yml
   title: ''
@@ -149,6 +182,31 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/Bitstamp/
+- group: commercial
+  href: https://artifacts.apis.io/bitstamp/terms/bitstamp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bitstamp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bitstamp/privacy/bitstamp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitstamp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bitstamp/eligibility/bitstamp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bitstamp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bitstamp/ai-preferences/bitstamp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bitstamp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitstamp/data-license/bitstamp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bitstamp-data-license.yml
 created: '2026-06-13'
 description: European cryptocurrency exchange offering REST and WebSocket APIs for spot trading, order management, market data, account balances, and transaction history across major crypto pairs. Founded in 2011, Bitstamp provides institutional-grade infrastructure with HMAC-SHA256 authenticated private endpoints, real-time WebSocket streaming, margin trading, derivatives, staking, and travel-rule compliance tooling.
 examples:
@@ -209,18 +267,18 @@ modified: '2026-06-13'
 name: Bitstamp
 nav: Providers
 network: true
-overview: 'Bitstamp publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Market Data API, and 1 more. Tagged areas include Cryptocurrency, Exchange, Trading, Bitcoin, and Ethereum.
+overview: 'Bitstamp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Market Data API, and 1 more. Tagged areas include Cryptocurrency, Exchange, Trading, Bitcoin, and Ethereum.
 
 
   The Bitstamp catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bitstamp''s developer surface includes authentication, support, signup flow, engineering blog, and 16 more developer resources.'
+  Bitstamp''s developer surface includes authentication, support, signup flow, engineering blog, and 22 more developer resources.'
 plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Rate Limits
@@ -239,9 +297,20 @@ rules:
   slug: bitstamp-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 20.6
+      score: 22.2
+      weight: 0.15
+    base: 34.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.58
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 39.3
     catalog_earned_first_party: 0.0
     catalog_gap: 75.8
@@ -249,13 +318,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 29.8
     contract_governance: 9.8
-    contract_quality: 49.6
+    contract_quality: 54.0
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 31.6
-  previous_composite: 30.3
+    operational_transparency: 28.6
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     contracts:
@@ -269,8 +338,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 22.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -1,0 +1,170 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 21.7
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for programmatic PDF form filling and signing.
+  name: RemplirPDF API
+  slug: remplirpdf-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/remplirpdf-fr/llms/remplirpdf-fr-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/remplirpdf-fr-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/remplirpdf-fr/well-known/remplirpdf-fr-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/remplirpdf-fr-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/remplirpdf-fr/hosts/remplirpdf-fr-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/remplirpdf-fr-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/remplirpdf-fr/vendors/remplirpdf-fr-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/remplirpdf-fr-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://remplirpdf.fr/mentions-legales
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://remplirpdf.fr/confidentialite
+- group: start
+  title: ''
+  type: Login
+  url: https://remplirpdf.fr/login
+- group: auth
+  href: https://artifacts.apis.io/remplirpdf-fr/security/remplirpdf-fr-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/remplirpdf-fr-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://remplirpdf.fr/
+coverage:
+  checked: '2026-11-23'
+  detail: Documentation page exists but provides no machine‑readable OpenAPI, GraphQL, AsyncAPI or other contract.
+  evidence:
+  - status: 200
+    url: https://remplirpdf.fr/api
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-23'
+description: RemplirPDF provides an online platform for filling, editing, and signing PDF documents, focusing on French rental and housing paperwork. Users can complete lease agreements, inventory reports, rent receipts, and other tenancy forms directly in the browser, add logos or stamps, and obtain electronic signatures. The service offers free basic usage and paid plans for landlords, agencies, and guarantors, with integrations for AI assistants and an API for automated document generation.
+image: https://remplirpdf.fr/opengraph-image
+layout: provider
+modified: '2026-11-23'
+name: RemplirPDF
+nav: Providers
+network: true
+overview: RemplirPDF is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, PDF, Rentals, Documents, and France.
+random_paper: 12
+score:
+  band: emerging
+  composite: 11.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 11.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.76
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 27.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: RemplirPDF Domain Security
+  slug: remplirpdf-fr-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: remplirpdf-fr
+tags:
+- Company
+- PDF
+- Rentals
+- Documents
+- France
+website: https://remplirpdf.fr/
+---

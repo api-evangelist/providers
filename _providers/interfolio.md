@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-06'
+  score: 40.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -288,7 +292,7 @@ modified: '2026-10-20'
 name: Interfolio
 nav: Providers
 network: true
-overview: 'Interfolio publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Activity Classifications API, Activity Input API, and 15 more. Tagged areas include Company, Education, Higher Education, Faculty Information System, and Faculty Activity Reporting.
+overview: 'Interfolio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Activities API, Activity Classifications API, Activity Input API, and 15 more. Tagged areas include Company, Education, Higher Education, Faculty Information System, and Faculty Activity Reporting.
 
 
   The Interfolio catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -299,7 +303,7 @@ plans:
 - name: Interfolio Plans Pricing
   plan_count: 0
   slug: interfolio-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Interfolio Rate Limits
@@ -319,23 +323,40 @@ rules:
   slug: interfolio-rules
 score:
   band: developing
-  composite: 40.9
+  composite: 41.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 39.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.41
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 43.0
-    developer_ergonomics: 53.0
+    contract_quality: 46.8
+    developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 42.4
+    operational_transparency: 19.0
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,9 +372,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

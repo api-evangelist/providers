@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,72 +24,125 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 7
   human_in_the_loop: 0
-  name: Ups Agentic Access
+  name: UPS Agentic Access
   operation_count: 11
   slug: ups-agentic-access
-  summary_line: 11 operations · 8 acting
+  summary_line: 11 operations · 7 acting
 api_count: 1
 apis:
 - baseURL: https://onlinetools.ups.com/api
   baseurl_source: declared
   description: Address validation and standardization
   name: UPS Address Validation API
+  phrasing_intents:
+  - id: validateAddressStreetLevel
+    intent: Validate and standardize a street-level address
+    question: Is this street address valid and standardized?
+  phrasing_ops: 1
   slug: ups-address-validation-api
 - baseURL: https://onlinetools.ups.com/api
   baseurl_source: declared
   description: International paperless document management
   name: UPS Paperless Documents API
+  phrasing_intents:
+  - id: uploadPaperlessDocument
+    intent: Upload a paperless trade document
+    question: How do I upload a commercial invoice for paperless trade?
+  phrasing_ops: 1
   slug: ups-paperless-documents-api
 - baseURL: https://onlinetools.ups.com/api
   baseurl_source: declared
   description: Pickup scheduling and management
   name: UPS Pickup API
+  phrasing_intents:
+  - id: schedulePickup
+    intent: Schedule a pickup for shipments
+    question: How do I schedule a pickup for several shipments at one address?
+  - id: cancelPickup
+    intent: Cancel a scheduled pickup
+    question: How do I cancel a pickup I scheduled earlier?
+  phrasing_ops: 2
   slug: ups-pickup-api
 - baseURL: https://onlinetools.ups.com/api
   baseurl_source: declared
   description: Shipping rates and service comparison
   name: UPS Rating API
+  phrasing_intents:
+  - id: shopRates
+    intent: Compare UPS rates across all services
+    question: How do I compare prices and transit times across every UPS service for a shipment?
+  - id: getRate
+    intent: Get one UPS service rate for a shipment
+    question: What does a specific UPS service cost for my shipment?
+  phrasing_ops: 2
   slug: ups-rating-api
 - baseURL: https://onlinetools.ups.com/api
   baseurl_source: declared
   description: Shipment creation and label generation
   name: UPS Shipping API
+  phrasing_intents:
+  - id: createShipment
+    intent: Create a shipment and get a label
+    question: How do I create a shipment and get a shipping label back?
+  - id: voidShipment
+    intent: Void a shipment before it ships
+    question: How do I cancel a shipment before UPS picks it up?
+  phrasing_ops: 2
   slug: ups-shipping-api
 - baseURL: https://onlinetools.ups.com/api
   baseurl_source: declared
   description: Transit time and service schedules
   name: UPS Time In Transit API
+  phrasing_intents:
+  - id: getTimeInTransit
+    intent: Estimate how long a shipment takes
+    question: How many days will it take to ship a package from my warehouse to a customer?
+  phrasing_ops: 1
   slug: ups-time-in-transit-api
 - baseURL: https://onlinetools.ups.com/api
   baseurl_source: declared
   description: Package tracking and status
   name: UPS Tracking API
+  phrasing_intents:
+  - id: trackShipment
+    intent: Track a package by tracking number
+    question: Where is my package right now?
+  phrasing_ops: 1
   slug: ups-tracking-api
 - baseURL: https://onlinetools.ups.com/api
   baseurl_source: declared
   description: OAuth 2.0 token management
   name: UPS O Auth API
+  phrasing_intents:
+  - id: getOAuthToken
+    intent: Get an access token for the UPS shipping API
+    question: How do I get an access token to call the UPS shipping API?
+  phrasing_ops: 1
   slug: ups-oauth-api
 artifact_total: 56
 collections:
@@ -185,10 +238,10 @@ created: '2025-03-01'
 description: UPS, or United Parcel Service, is a Fortune 500 global logistics company that specializes in package delivery and supply chain management services. UPS provides a comprehensive REST API platform with OAuth 2.0 authentication covering shipping, tracking, rating, address validation, pickup scheduling, paperless international documents, and time-in-transit estimation.
 examples:
 - key_count: 2
-  name: Ups Shop Rates Example
+  name: UPS Shop Rates Example
   slug: ups-shop-rates-example
 - key_count: 2
-  name: Ups Track Shipment Example
+  name: UPS Track Shipment Example
   slug: ups-track-shipment-example
 features:
 - 'UPS: API access via partner / B2B contracts only'
@@ -197,7 +250,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Ups Finops
+  name: UPS Finops
   primary_unit: ''
   service_category: Logistics / Shipping
   slug: ups-finops
@@ -271,10 +324,10 @@ json_schemas:
   property_count: 1
   slug: ups-voidresponse
 json_structures:
-- name: Ups Shipment Structure
+- name: UPS Shipment Structure
   property_count: 0
   slug: ups-shipment-structure
-- name: Ups Structure
+- name: UPS Structure
   property_count: 0
   slug: ups-structure
 jsonld:
@@ -287,7 +340,7 @@ modified: '2026-05-19'
 name: UPS
 nav: Providers
 network: true
-overview: 'UPS publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address Validation API, Paperless Documents API, Pickup API, and 5 more. Tagged areas include Logistics, Shipping, Fortune 500, and Supply Chain.
+overview: 'UPS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Address Validation API, Paperless Documents API, Pickup API, and 5 more. Tagged areas include Logistics, Shipping, Fortune 500, and Supply Chain.
 
 
   The UPS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -295,7 +348,7 @@ overview: 'UPS publishes 8 API contracts indexed on the [APIs.io](https://apis.i
 
   UPS''s developer surface includes authentication, getting-started guide, and 11 more developer resources.'
 plans:
-- name: Ups Plans Pricing
+- name: UPS Plans Pricing
   plan_count: 1
   slug: ups-plans-pricing
 press:
@@ -314,10 +367,10 @@ press:
 - date: ''
   title: How UPS is using AI, from shipper pricing to customs ...
   url: https://www.supplychaindive.com/news/ups-ai-employee-upskilling-network-changes/816412/
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Ups Rate Limits
+  name: UPS Rate Limits
   slug: ups-rate-limits
 rules:
 - authorship: generated
@@ -344,15 +397,32 @@ rules:
     warn: 3
   slug: ups-rules
 scopes:
-- name: Ups Scopes
+- name: UPS Scopes
   scope_count: 0
   slug: ups-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.0
+  composite: 29.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.13
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 48.5
     catalog_earned_first_party: 0.0
     catalog_gap: 66.5
@@ -360,13 +430,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 53.7
+    contract_quality: 58.8
     developer_ergonomics: 27.4
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 29.0
+    operational_transparency: 4.8
+  previous_composite: 29.1
   provenance:
     agentic_access: derived
     contracts:
@@ -379,9 +449,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -389,11 +459,11 @@ score:
 screenshot: https://apis.io/screenshots/ups/ups-2026-06-20T200507.png
 security:
 - kind: authentication
-  name: Ups Authentication
+  name: UPS Authentication
   slug: ups-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Ups Domain Security
+  name: UPS Domain Security
   slug: ups-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: ups

@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: N0T1Fy Dev Agentic Access
+  name: n0t1fy-dev Agentic Access
   operation_count: 14
   slug: n0t1fy-dev-agentic-access
   summary_line: 14 operations · 6 acting
@@ -71,7 +75,7 @@ apis:
   description: The verifications API from n0t1fy-dev — 2 operation(s) for verifications.
   name: n0t1fy-dev Verifications API
   slug: n0t1fy-dev-verifications-api
-artifact_total: 16
+artifact_total: 18
 common:
 - group: agent
   href: https://artifacts.apis.io/n0t1fy-dev/agentic-access/n0t1fy-dev-agentic-access.yml
@@ -179,6 +183,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://n0t1fy.dev/terms
+- group: commercial
+  href: https://artifacts.apis.io/n0t1fy-dev/terms/n0t1fy-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/n0t1fy-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/n0t1fy-dev/privacy/n0t1fy-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/n0t1fy-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/n0t1fy-dev/eligibility/n0t1fy-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/n0t1fy-dev-eligibility.yml
 created: '2026-10-30'
 description: Notify (n0t1fy.dev) provides a developer-first transactional SMS API tailored for the Georgian market. It enables sending verification, sign-in, password-reset, and custom messages in both Georgian and English, with honest delivery status reporting and Unicode support. The platform focuses on simplicity, reliability, and compliance, offering clear documentation and transparent pricing for developers building authentication flows and user communications in Georgia.
 json_schemas:
@@ -188,9 +207,15 @@ json_schemas:
 - name: CreateMessageRequest
   property_count: 4
   slug: n0t1fy-dev-create-message-request
+- name: HealthResponse
+  property_count: 1
+  slug: n0t1fy-dev-health-response
 - name: MessageResponse
   property_count: 8
   slug: n0t1fy-dev-message-response
+- name: ReadinessResponse
+  property_count: 2
+  slug: n0t1fy-dev-readiness-response
 - name: StartVerificationRequest
   property_count: 3
   slug: n0t1fy-dev-start-verification-request
@@ -210,18 +235,18 @@ modified: '2026-10-30'
 name: n0t1fy-dev
 nav: Providers
 network: true
-overview: 'n0t1fy-dev publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Keys API, Messages API, and 1 more. Tagged areas include Company, SMS, Georgia, Transactional, and Developer-First.
+overview: 'n0t1fy-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Health API, Keys API, Messages API, and 1 more. Tagged areas include Company, SMS, Georgia, and Transactional.
 
 
   The n0t1fy-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  n0t1fy-dev''s developer surface includes authentication, documentation, API reference, pricing, and 19 more developer resources.'
+  n0t1fy-dev''s developer surface includes authentication, documentation, API reference, pricing, and 22 more developer resources.'
 plans:
-- name: N0T1Fy Dev Plans Pricing
+- name: n0t1fy-dev Plans Pricing
   plan_count: 3
   slug: n0t1fy-dev-plans-pricing
-random_paper: 22
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -236,24 +261,47 @@ rules:
     warn: 0
   slug: n0t1fy-dev-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.02
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 72.0
+    artifact_dirs: 26
+    catalog_earned: 67.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 19.7
-    contract_quality: 56.2
-    developer_ergonomics: 25.0
-    discoverability: 62.5
-    operational_transparency: 2.6
-  previous_composite: 46.3
+    contract_quality: 65.1
+    developer_ergonomics: 38.1
+    discoverability: 60.7
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -268,22 +316,21 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/n0t1fy-dev/n0t1fy-dev-2026-11-03T135949.png
 security:
 - kind: authentication
-  name: N0T1Fy Dev Authentication
+  name: n0t1fy-dev Authentication
   slug: n0t1fy-dev-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: N0T1Fy Dev Domain Security
+  name: n0t1fy-dev Domain Security
   slug: n0t1fy-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: n0t1fy-dev
@@ -292,6 +339,5 @@ tags:
 - SMS
 - Georgia
 - Transactional
-- Developer-First
 website: https://n0t1fy.dev/
 ---

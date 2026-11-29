@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -302,6 +306,36 @@ common:
   title: ''
   type: Examples
   url: examples/wunderkind-signals-webhook-delivery-example.json
+- group: commercial
+  href: https://artifacts.apis.io/wunderkind/terms/wunderkind-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wunderkind-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wunderkind/privacy/wunderkind-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wunderkind-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wunderkind/compliance/wunderkind-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wunderkind-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wunderkind/eligibility/wunderkind-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wunderkind-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wunderkind/ai-preferences/wunderkind-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wunderkind-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wunderkind/data-license/wunderkind-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wunderkind-data-license.yml
 created: '2026-07-17'
 description: 'Wunderkind (formerly BounceX) is a performance marketing and identity resolution platform that turns anonymous website and mobile-app traffic into triggered, one-to-one email and text messages. Its Autonomous Marketing Platform pairs an identity graph with AI decisioning, and its Build with Wunderkind developer surface exposes that machinery as APIs: an Identity API for device-ID-to-email resolution, an Event Ingestion API for server-side behavioral events, Email and Text Message send APIs, a UCRM subscribe and unsubscribe API, Signals webhooks that deliver behavioral triggers into ESPs like Klaviyo, Salesforce Marketing Cloud, Braze, and Bloomreach, plus Web and Mobile SDKs for Android, iOS, Flutter, and React Native.'
 examples:
@@ -338,18 +372,18 @@ modified: '2026-08-13'
 name: Wunderkind
 nav: Providers
 network: true
-overview: 'Wunderkind publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Email API, Id Resolution API, Identity API, and 4 more. Tagged areas include Company, Marketing, Personalization, Identity Resolution, and Email.
+overview: 'Wunderkind publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Email API, Id Resolution API, Identity API, and 4 more. Tagged areas include Company, Marketing, Personalization, Identity Resolution, and Email.
 
 
   The Wunderkind catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Wunderkind''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 35 more developer resources.'
+  Wunderkind''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 41 more developer resources.'
 plans:
 - name: Wunderkind Plans Pricing
   plan_count: 0
   slug: wunderkind-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Wunderkind Rate Limits
@@ -369,23 +403,40 @@ rules:
   slug: wunderkind-rules
 score:
   band: strong
-  composite: 59.4
+  composite: 59.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 20.4
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 58.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.89
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 53.7
+    contract_quality: 54.0
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 65.8
-  previous_composite: 58.7
+    operational_transparency: 59.5
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -401,9 +452,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

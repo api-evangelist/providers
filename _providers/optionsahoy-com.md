@@ -16,23 +16,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: true
     agentic_access: true
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.2
-  scored_at: '2026-11-06'
+  score: 53.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Optionsahoy Com Agentic Access
+  name: OptionsAhoy Agentic Access
   operation_count: 11
   slug: optionsahoy-com-agentic-access
   summary_line: 11 operations
@@ -66,6 +69,7 @@ apis:
   slug: optionsahoy-com-concentration-api
 - baseURL: https://optionsahoy.com/api/v1
   baseurl_source: declared
+  conformant_ops: 3
   description: API inventory
   name: OptionsAhoy Discovery API
   slug: optionsahoy-com-discovery-api
@@ -305,13 +309,38 @@ common:
   title: ''
   type: Security
   url: security/optionsahoy-com-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/optionsahoy-com/terms/optionsahoy-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/optionsahoy-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/optionsahoy-com/privacy/optionsahoy-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/optionsahoy-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/optionsahoy-com/eligibility/optionsahoy-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/optionsahoy-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/optionsahoy-com/ai-preferences/optionsahoy-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/optionsahoy-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/optionsahoy-com/data-license/optionsahoy-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/optionsahoy-com-data-license.yml
 created: '2026-09-19'
 description: 'AlphaLatitude Inc. is a Sunnyvale, California C-corporation (founded March 2026) that builds OptionsAhoy, an equity-compensation optimization product for individual investors: multi-year, multi-state tax planning for incentive stock options and the alternative minimum tax, non-qualified stock options, restricted stock units, qualified small business stock, single-stock concentration, protective-put and collar hedging, and selling equity to fund a cash goal. The paid platform is an invite-only beta; the eight calculators behind it are published free and keyless as in-browser tools and as three agent surfaces on one host — an 11-operation OpenAPI 3.1.0 REST API at https://optionsahoy.com/api/v1, a remote MCP server at https://optionsahoy.com/mcp (eight annotated tools, also shipped as the optionsahoy-mcp npm stdio package and a Claude Desktop bundle), and an A2A 0.3.0 agent card at /.well-known/agent-card.json with eight skills. The engine is deterministic (no model inference)
   and the provider publishes a verification page reproducing its federal and state tax math against IRS Rev. Proc. 2025-32, PSL Tax-Calculator and OpenTaxSolver.'
 finops:
 - has_sources: true
   method: derived
-  name: Optionsahoy Com Finops
+  name: OptionsAhoy Finops
   primary_unit: ''
   service_category: ''
   slug: optionsahoy-com-finops
@@ -326,21 +355,21 @@ modified: '2026-09-19'
 name: OptionsAhoy
 nav: Providers
 network: true
-overview: 'OptionsAhoy publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Concentration API, Discovery API, Equity Funding API, and 8 more. Tagged areas include Equity Compensation, Tax, Stock Options, Financial Planning, and Personal Finance.
+overview: 'OptionsAhoy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Concentration API, Discovery API, Equity Funding API, and 8 more. Tagged areas include Equity Compensation, Tax, Stock Options, Financial Planning, and Personal Finance.
 
 
   The OptionsAhoy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OptionsAhoy''s developer surface includes pricing, documentation, API reference, getting-started guide, support, changelog, sandbox, and 36 more developer resources.'
+  OptionsAhoy''s developer surface includes pricing, documentation, API reference, getting-started guide, support, changelog, sandbox, and 41 more developer resources.'
 plans:
-- name: Optionsahoy Com Plans Pricing
+- name: OptionsAhoy Plans Pricing
   plan_count: 0
   slug: optionsahoy-com-plans-pricing
 random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Optionsahoy Com Rate Limits
+  name: OptionsAhoy Rate Limits
   slug: optionsahoy-com-rate-limits
 rules:
 - authorship: generated
@@ -356,23 +385,40 @@ rules:
     warn: 1
   slug: optionsahoy-com-rules
 score:
-  band: developing
-  composite: 52.8
+  band: strong
+  composite: 58.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.47
+      facet: regulatory
+      mean: 15.1
+      score: 38.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.01
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 56.4
-    developer_ergonomics: 72.6
-    discoverability: 75.0
-    operational_transparency: 28.9
+    contract_quality: 63.6
+    developer_ergonomics: 76.2
+    discoverability: 85.0
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -380,7 +426,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.3
+  previous_composite: 58.0
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -397,8 +443,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -406,15 +452,15 @@ score:
 screenshot: https://apis.io/screenshots/optionsahoy-com/optionsahoy-com-2026-10-11T112143.png
 security:
 - kind: authentication
-  name: Optionsahoy Com Authentication
+  name: OptionsAhoy Authentication
   slug: optionsahoy-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Optionsahoy Com Domain Security
+  name: OptionsAhoy Domain Security
   slug: optionsahoy-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Optionsahoy Com Vulnerability Disclosure
+  name: OptionsAhoy Vulnerability Disclosure
   slug: optionsahoy-com-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 4

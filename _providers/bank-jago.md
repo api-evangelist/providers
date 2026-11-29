@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -76,6 +80,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/bank-jago-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/bank-jago/terms/bank-jago-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bank-jago-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bank-jago/privacy/bank-jago-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bank-jago-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bank-jago/eligibility/bank-jago-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bank-jago-eligibility.yml
 created: '2026-07-17'
 description: 'PT Bank Jago Tbk is a technology-based digital bank in Indonesia, listed on the Indonesia Stock Exchange (IDX: ARTO) and backed by investors including Ribbit Capital and GoTo. Rather than a branch network, Bank Jago is delivered through the life-centric Jago mobile application and is deeply embedded into partner ecosystems — Gojek/GoPay for payments, and Bibit/Stockbit for investing — via API-based integrations. Its Open API payment surface is exposed through Indonesia''s national SNAP (Standar Nasional Open API Pembayaran) programme, administered through the ASPI developer directory, rather than a self-hosted public developer portal. Bank Jago is regulated by the Indonesian Financial Services Authority (OJK) and Bank Indonesia. This API Evangelist profile is compiled from public sources as a fintech company lead; the bank publishes no self-hosted OpenAPI, SDK, or developer documentation at this time.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bank-jago.png
@@ -87,13 +106,24 @@ network: true
 overview: 'Bank Jago is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Banking, Digital Bank, and Indonesia.
 
 
-  Bank Jago''s developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 10
+  Bank Jago''s developer surface includes engineering blog and 10 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 11.6
+  composite: 12.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 20.4
+      score: 10.2
+      weight: 0.15
+    base: 13.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.21
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -101,7 +131,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -114,7 +144,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 11.6
+  previous_composite: 12.2
   provenance:
     conformance: first-party
   regulatory:
@@ -122,9 +152,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -53,11 +57,13 @@ api_count: 1
 apis:
 - baseURL: https://datadryad.org/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Dataset operations
   name: Dryad Datasets API
   slug: dryad-datasets-api
 - baseURL: https://datadryad.org/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations on individual files of a dataset
   name: Dryad Files API
   slug: dryad-files-api
@@ -68,21 +74,25 @@ apis:
   slug: dryad-internal-api
 - baseURL: https://datadryad.org/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Reports on content in Dryad
   name: Dryad Reports API
   slug: dryad-reports-api
 - baseURL: https://datadryad.org/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Root-level API calls
   name: Dryad Root API
   slug: dryad-root-api
 - baseURL: https://datadryad.org/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Searching datasets
   name: Dryad Search API
   slug: dryad-search-api
 - baseURL: https://datadryad.org/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations on individual versions of a dataset
   name: Dryad Versions API
   slug: dryad-versions-api
@@ -197,6 +207,26 @@ common:
   title: ''
   type: PublisherPartners
   url: https://datadryad.org/publishers
+- group: commercial
+  href: https://artifacts.apis.io/dryad/terms/dryad-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dryad-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dryad/privacy/dryad-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dryad-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dryad/eligibility/dryad-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dryad-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dryad/data-license/dryad-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dryad-data-license.yml
 description: Dryad is a nonprofit open data publishing platform and repository that enables researchers to publish, preserve, and access research datasets. It provides a REST API for submitting, updating, and retrieving datasets associated with peer-reviewed publications in biology, ecology, and related disciplines.
 examples:
 - key_count: 1
@@ -373,18 +403,18 @@ modified: '2026-06-13'
 name: Dryad
 nav: Providers
 network: true
-overview: 'Dryad publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datasets API, Files API, Internal API, and 4 more. Tagged areas include Research Data, Open Science, Research Repository, Datasets, and Biology.
+overview: 'Dryad publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Datasets API, Files API, Internal API, and 4 more. Tagged areas include Research Data, Open Science, Research Repository, Datasets, and Biology.
 
 
   The Dryad catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  Dryad''s developer surface includes authentication, pricing, engineering blog, GitHub presence, signup flow, and 15 more developer resources.'
+  Dryad''s developer surface includes authentication, pricing, engineering blog, GitHub presence, signup flow, and 19 more developer resources.'
 plans:
 - name: Plans
   plan_count: 4
   slug: plans
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -403,23 +433,40 @@ rules:
   slug: dryad-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 44.8
+  composite: 46.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 45.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.36
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 61.2
     catalog_earned_first_party: 0.0
     catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 55.3
     contract_governance: 23.5
-    contract_quality: 65.8
+    contract_quality: 74.7
     developer_ergonomics: 19.0
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 43.4
+    operational_transparency: 19.0
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     contracts:
@@ -432,9 +479,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

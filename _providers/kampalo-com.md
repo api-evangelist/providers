@@ -1,0 +1,202 @@
+---
+access_model:
+  confidence: low
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Open access
+  onboarding: open
+  pricing: freemium
+  public: true
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: true
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for Kampalo platform providing advertising and SEO data.
+  name: Kampalo API
+  slug: api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/kampalo-com/plans/kampalo-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/kampalo-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/kampalo-com/llms/kampalo-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/kampalo-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/kampalo-com/hosts/kampalo-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kampalo-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/kampalo-com/vendors/kampalo-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kampalo-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://kampalo.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://kampalo.com/help
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.kampalo.com/signup
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://kampalo.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://kampalo.com/pricing
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://kampalo.com/documentation
+- group: company
+  title: ''
+  type: Blog
+  url: https://kampalo.com/blog
+- group: auth
+  href: https://artifacts.apis.io/kampalo-com/security/kampalo-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/kampalo-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://kampalo.com/
+coverage:
+  checked: '2026-11-13'
+  detail: Documentation pages are JavaScript-rendered single-page apps with no machine‑readable spec.
+  evidence:
+  - status: 200
+    url: https://kampalo.com/documentation
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-13'
+description: Kampalo is a Google Ads, Meta Ads and Shopify reporting dashboard with the Kai AI assistant, plus an SEO suite built on your own Search Console data, for PPC marketers, ecommerce brands and lean agencies. It offers a free plan and paid plans starting at $19 per month with a 30‑day trial, no credit card required. The platform provides unified ad performance analytics, AI‑driven insights, and SEO tools to help businesses optimize their online advertising and search visibility.
+image: https://kampalo.com/og-image.png
+layout: provider
+modified: '2026-11-13'
+name: Kampalo
+nav: Providers
+network: true
+overview: 'Kampalo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Marketing, Analytics, Artificial Intelligence, and SEO.
+
+
+  Kampalo''s developer surface includes support, signup flow, pricing, documentation, engineering blog, and 8 more developer resources.'
+plans:
+- name: Kampalo Plans Pricing
+  plan_count: 4
+  slug: kampalo-com-plans-pricing
+random_paper: 13
+score:
+  band: emerging
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 22.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.94
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 61.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 16.7
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 20.9
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Kampalo Domain Security
+  slug: kampalo-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: kampalo-com
+tags:
+- Advertising
+- Marketing
+- Analytics
+- Artificial Intelligence
+- SEO
+- Software-as-a-Service
+website: https://kampalo.com/
+---

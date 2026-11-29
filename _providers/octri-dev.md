@@ -16,33 +16,44 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 42
+  human_in_the_loop: 0
+  name: Octri Agentic Access
+  operation_count: 71
+  slug: octri-dev-agentic-access
+  summary_line: 71 operations · 42 acting
 api_count: 2
 apis:
 - description: Octri's platform API powers the hosted products described at octri.dev — API Studio, SDK Studio, Monitoring and MCP Server — and is driven by the @octri/cli Node package and the web app at app.octri.d
@@ -53,7 +64,7 @@ apis:
   description: 'Octri API as documented publicly: 67 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
   name: Octri API
   slug: octri-dev-api
-artifact_total: 18
+artifact_total: 23
 common:
 - group: design
   href: https://artifacts.apis.io/octri-dev/rules/octri-dev-rules.yml
@@ -289,6 +300,31 @@ common:
   title: ''
   type: LLMsTxt
   url: https://octri.dev/developers/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/octri-dev/terms/octri-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/octri-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/octri-dev/privacy/octri-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/octri-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/octri-dev/eligibility/octri-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/octri-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/octri-dev/ai-preferences/octri-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/octri-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/octri-dev/data-license/octri-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/octri-dev-data-license.yml
 coverage:
   checked: '2026-11-04'
   detail: Octri publishes a public developer portal, llms.txt (19KB, 88 indexed pages) and the @octri/cli package that targets https://api.octri.dev, but does not publish an OpenAPI, GraphQL or AsyncAPI contract for that API; the only provider-hosted machine-readable artifact is the octri.json project-config JSON Schema at https://app.octri.dev/schemas/octri.json.
@@ -309,6 +345,14 @@ coverage:
   state: unreadable
 created: '2026-10-28'
 description: 'Octri provides a platform that converts a single OpenAPI specification into four hosted products: API Studio for polished documentation on a custom domain, SDK Studio delivering client libraries in ten languages (TypeScript, Python, Go, Java, Kotlin, Ruby, PHP, Rust, Swift, Dart) published to their native registries, an MCP Server exposing endpoints as tools for AI agents such as Claude and Cursor, and Monitoring that captures errors and traces from both the API and generated SDKs. The service includes a developer portal, extensive guides, and a JSON Schema for project configuration, enabling teams to quickly generate docs, SDKs, AI‑ready endpoints, and production‑grade monitoring without managing infrastructure.'
+finops:
+- has_sources: true
+  method: derived
+  name: Octri Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: octri-dev-finops
+  template: false
 image: https://octri.dev/opengraph-image
 json_schemas:
 - name: GetV1BatchesIdResponse
@@ -326,9 +370,18 @@ json_schemas:
 - name: PostCustomersRequest
   property_count: 3
   slug: octri-dev-post-customers-request
+- name: PostCustomersResponse
+  property_count: 3
+  slug: octri-dev-post-customers-response
 - name: PostInvoicesRequest
   property_count: 2
   slug: octri-dev-post-invoices-request
+- name: PostRefundsResponse
+  property_count: 1
+  slug: octri-dev-post-refunds-response
+- name: PostV1BatchesRequest
+  property_count: 1
+  slug: octri-dev-post-v1-batches-request
 - name: PostV1BatchesResponse
   property_count: 3
   slug: octri-dev-post-v1-batches-response
@@ -355,15 +408,15 @@ overview: 'Octri is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Octri catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Octri''s developer surface includes CLI, authentication, signup flow, changelog, documentation, API reference, getting-started guide, and 46 more developer resources.'
+  Octri''s developer surface includes CLI, authentication, signup flow, changelog, documentation, API reference, getting-started guide, and 51 more developer resources.'
 plans:
-- name: Octri Dev Plans Pricing
+- name: Octri Plans Pricing
   plan_count: 5
   slug: octri-dev-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Octri Dev Rate Limits
+  name: Octri Rate Limits
   slug: octri-dev-rate-limits
 rules:
 - authorship: generated
@@ -379,31 +432,37 @@ rules:
     warn: 4
   slug: octri-dev-rules
 score:
-  band: developing
-  composite: 47.5
+  band: strong
+  composite: 62.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 61.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.51
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 86.8
+    artifact_dirs: 39
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 33.3
-    developer_ergonomics: 55.2
-    discoverability: 74.1
-    operational_transparency: 55.3
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 49.1
+    contract_quality: 39.7
+    developer_ergonomics: 77.9
+    discoverability: 80.0
+    operational_transparency: 64.3
+  previous_composite: 61.2
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
@@ -417,21 +476,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/octri-dev/octri-dev-2026-11-03T140437.png
 security:
 - kind: authentication
-  name: Octri Dev Authentication
+  name: Octri Authentication
   slug: octri-dev-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Octri Dev Domain Security
+  name: Octri Domain Security
   slug: octri-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

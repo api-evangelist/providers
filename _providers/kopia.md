@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.0
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Kopia API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
@@ -98,6 +102,11 @@ common:
   title: ''
   type: Website
   url: https://kopia.io/
+- group: other
+  href: https://artifacts.apis.io/kopia/privacy/kopia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kopia-privacy-policy.yml
 coverage:
   checked: '2026-10-28'
   detail: The provider's documentation site lists reference pages but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts are publicly available.
@@ -120,8 +129,8 @@ overview: 'Kopia is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Kopia catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kopia''s developer surface includes documentation, changelog, API reference, getting-started guide, and 8 more developer resources.'
-random_paper: 4
+  Kopia''s developer surface includes documentation, changelog, API reference, getting-started guide, and 9 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -137,23 +146,34 @@ rules:
   slug: kopia-rules
 score:
   band: emerging
-  composite: 17.3
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 21.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.52
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.3
-    catalog_max: 100.0
+    catalog_gap: 77.3
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 14.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 10.4
-    developer_ergonomics: 14.3
+    contract_quality: 11.9
+    developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 24.4
+    operational_transparency: 14.3
+  previous_composite: 20.5
   provenance:
     conformance: derived
     contracts:
@@ -167,14 +187,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/kopia/kopia-2026-11-03T134529.png
 security:
 - kind: domain-security

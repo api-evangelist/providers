@@ -20,27 +20,31 @@ agent_readiness:
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.6
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Model Context Protocol server that Code Biotherapeutics' corporate website exposes at https://www.codebiotx.com/_api/mcp. It is the Wix platform site MCP server, served from the company's own host
@@ -110,6 +114,26 @@ common:
   title: ''
   type: Twitter
   url: https://x.com/codebiotx
+- group: commercial
+  href: https://artifacts.apis.io/code-biotherapeutics/terms/code-biotherapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/code-biotherapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/code-biotherapeutics/privacy/code-biotherapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/code-biotherapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/code-biotherapeutics/eligibility/code-biotherapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/code-biotherapeutics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/code-biotherapeutics/data-license/code-biotherapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/code-biotherapeutics-data-license.yml
 created: '2026-08-09'
 description: Code Biotherapeutics (Code Bio) is a privately held genetic medicine company headquartered in Hatfield, Pennsylvania, developing targeted non-viral gene therapies for serious and life-threatening genetic diseases. Its proprietary 3DNA multivalent synthetic DNA delivery platform is engineered to address the dose-related toxicity, off-target effects, immunogenicity, cargo-size limits, bioavailability, re-dosing and manufacturing complexity that constrain viral vectors. The company advances an internal pipeline led by Duchenne Muscular Dystrophy and Type 1 Diabetes programs, with additional targeting research in lung, pancreas and liver, alongside partnership programs including a collaboration with Takeda. Code Bio is not a software vendor and publishes no developer program or REST/GraphQL API; its only machine-readable agent surface is the Wix-platform Model Context Protocol server and llms.txt served from its own corporate website host.
 image: https://static.wixstatic.com/media/9d709e_2d584e2635c94c1ca0de7d62d7cda343~mv2.jpg/v1/fill/w_960,h_504,al_c/9d709e_2d584e2635c94c1ca0de7d62d7cda343~mv2.jpg
@@ -125,13 +149,24 @@ network: true
 overview: 'Code Biotherapeutics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Genetic Medicine, Gene Therapy, and Life Sciences.
 
 
-  Code Biotherapeutics'' developer surface includes documentation, engineering blog, support, authentication, and 10 more developer resources.'
-random_paper: 3
+  Code Biotherapeutics'' developer surface includes documentation, engineering blog, support, authentication, and 14 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 20.8
+  composite: 21.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 21.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.8
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -139,7 +174,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
@@ -152,7 +187,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.8
+  previous_composite: 21.8
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -162,9 +197,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,18 +38,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 125
+- acting_count: 135
   human_in_the_loop: 4
-  name: Arcee Ai Agentic Access
-  operation_count: 237
+  name: Arcee AI Agentic Access
+  operation_count: 253
   slug: arcee-ai-agentic-access
-  summary_line: 237 operations · 125 acting · 4 human-in-the-loop
-api_count: 2
+  summary_line: 253 operations · 135 acting · 4 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://api.arcee.ai
   baseurl_source: declared
@@ -410,12 +414,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/arcee-ai/terms/arcee-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arcee-ai-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/arcee-ai/deprecation/arcee-ai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/arcee-ai-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arcee-ai/eligibility/arcee-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arcee-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arcee-ai/ai-preferences/arcee-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arcee-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arcee-ai/data-license/arcee-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arcee-ai-data-license.yml
 created: '2026-07-17'
 description: Arcee AI is an American open-intelligence research lab that builds and releases small, efficient open-weight language models (the Trinity family, AFM-4.5B, and Virtuoso/Maestro derivatives) along with a developer platform for running them. The Arcee Platform exposes an OpenAI-compatible inference API at api.arcee.ai (chat completions, model listing, and usage/credits endpoints) secured with bearer API keys, plus Arcee Conductor (model routing), Arcee Orchestra (agentic workflows with their own invocation API), and AnyMCP for hosting Model Context Protocol servers. Arcee also maintains widely used open-source model tooling including mergekit, DistillKit, and DALM. Models can be consumed through the hosted API or self-deployed on vLLM, SGLang, llama.cpp, and Ollama.
 finops:
 - has_sources: true
   method: derived
-  name: Arcee Ai Finops
+  name: Arcee AI Finops
   primary_unit: 1m input tokens
   service_category: ''
   slug: arcee-ai-finops
@@ -426,18 +455,18 @@ modified: '2026-09-16'
 name: Arcee AI
 nav: Providers
 network: true
-overview: 'Arcee AI publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Profiles API, AFM API, Analytics API, and 30 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, LLM, and Small Language Models.
+overview: 'Arcee AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Access Profiles API, AFM API, Analytics API, and 30 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, LLM, and Small Language Models.
 
 
   The Arcee AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Arcee AI''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 17 more developer resources.'
+  Arcee AI''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 22 more developer resources.'
 plans:
-- name: Arcee Ai Plans Pricing
+- name: Arcee AI Plans Pricing
   plan_count: 8
   slug: arcee-ai-plans-pricing
-random_paper: 15
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -453,28 +482,51 @@ rules:
   slug: arcee-ai-rules
 score:
   band: developing
-  composite: 51.9
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 17.9
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.15
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 45.5
+    contract_quality: 47.3
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 52.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -490,21 +542,21 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/arcee-ai/arcee-ai-2026-07-25T201012.png
 security:
 - kind: authentication
-  name: Arcee Ai Authentication
+  name: Arcee AI Authentication
   slug: arcee-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Arcee Ai Domain Security
+  name: Arcee AI Domain Security
   slug: arcee-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

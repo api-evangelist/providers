@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for interacting with Finicom. Non-public API for external integrations.
@@ -107,6 +111,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://finicom.com/docs
+- group: commercial
+  href: https://artifacts.apis.io/finicom/terms/finicom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/finicom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/finicom/privacy/finicom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/finicom-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/finicom/eligibility/finicom-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/finicom-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/finicom/ai-preferences/finicom-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/finicom-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/finicom/data-license/finicom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/finicom-data-license.yml
 created: '2026-10-20'
 description: Finicom offers a platform that synchronizes bank transaction data with applications such as Google Sheets, Notion, Airtable, Zapier, and Slack. It supports connections to over 12,000 financial institutions in the US and Canada and provides features like AI‑powered receipt and statement imports, real‑time notifications, and team collaboration tools. The service is available for personal use at no cost and includes paid tiers for additional connected banks and destinations.
 image: https://finicom.com/api/og
@@ -115,34 +144,45 @@ modified: '2026-10-20'
 name: Finicom
 nav: Providers
 network: true
-overview: 'Finicom is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Automation, Data Sync, BusinessTools, and Integration.
+overview: 'Finicom is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Automation, Data Sync, Business Tools, and Integration.
 
 
-  Finicom''s developer surface includes changelog, documentation, pricing, engineering blog, getting-started guide, and 9 more developer resources.'
+  Finicom''s developer surface includes changelog, documentation, pricing, engineering blog, getting-started guide, and 14 more developer resources.'
 plans:
 - name: Finicom Plans Pricing
   plan_count: 4
   slug: finicom-plans-pricing
-random_paper: 21
+random_paper: 13
 score:
-  band: emerging
-  composite: 20.0
+  band: thin
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 26.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.61
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 11.9
+    developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 27.1
+    operational_transparency: 14.3
+  previous_composite: 26.6
   provenance:
     conformance: derived
     mcp: derived
@@ -151,10 +191,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -170,7 +210,7 @@ tags:
 - Fintech
 - Automation
 - Data Sync
-- BusinessTools
+- Business Tools
 - Integration
 website: https://finicom.com/
 ---

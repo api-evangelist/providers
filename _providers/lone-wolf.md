@@ -24,45 +24,49 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-11-06'
+  score: 49.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 172
+- acting_count: 170
   human_in_the_loop: 1
-  name: Lone Wolf Agentic Access
+  name: Lone Wolf Technologies Agentic Access
   operation_count: 348
   slug: lone-wolf-agentic-access
-  summary_line: 348 operations · 172 acting · 1 human-in-the-loop
+  summary_line: 348 operations · 170 acting · 1 human-in-the-loop
 api_count: 6
 apis:
-- baseURL: https://api.lwolf.com/authentisign
-  baseurl_source: declared
+- baseURL: https://ws.zipformplus.com/api
+  baseurl_source: contract
   description: E-signature API for Authentisign, Lone Wolf's signing product. Creates and manages signings, signer roles, documents and signing status. Supports an optional CallbackUrl on a signing, and a PATCH endp
   name: Lone Wolf Authentisign API
   slug: lone-wolf-authentisign-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/authentisign
+  baseurl_source: contract
   description: The Accounts API from Lone Wolf Technologies — 1 operation(s) for accounts.
   name: Lone Wolf Technologies Accounts API
   slug: lone-wolf-accounts-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The Authentication API from Lone Wolf Technologies — 6 operation(s) for authentication.
   name: Lone Wolf Technologies Authentication API
   slug: lone-wolf-authentication-api
@@ -71,78 +75,78 @@ apis:
   description: OAuth 2.0 client credentials token endpoint.
   name: Lone Wolf Technologies Authorization API
   slug: lone-wolf-authorization-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The Business Contact API from Lone Wolf Technologies — 8 operation(s) for business contact.
   name: Lone Wolf Technologies Business Contact API
   slug: lone-wolf-business-contact-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: 'Business contacts represent a business or third party that is part of a transaction such as a home inspector or a lawyer. They do not represent the buyer or seller. For buyer and seller contacts, use '
   name: Lone Wolf Technologies Business Contacts API
   slug: lone-wolf-business-contacts-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The Classification API from Lone Wolf Technologies — 2 operation(s) for classification.
   name: Lone Wolf Technologies Classification API
   slug: lone-wolf-classification-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Classifications relate to the commission structure of a transaction.
   name: Lone Wolf Technologies Classifications API
   slug: lone-wolf-classifications-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The Client Contact API from Lone Wolf Technologies — 8 operation(s) for client contact.
   name: Lone Wolf Technologies Client Contact API
   slug: lone-wolf-client-contact-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Client contacts represent a buyer or seller that is part of a transaction. For all other types of contacts, use business contacts.
   name: Lone Wolf Technologies Client Contacts API
   slug: lone-wolf-client-contacts-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The Commission API from Lone Wolf Technologies — 2 operation(s) for commission.
   name: Lone Wolf Technologies Commission API
   slug: lone-wolf-commission-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents fees that are associated with commissions.
   name: Lone Wolf Technologies Commission Fees API
   slug: lone-wolf-commission-fees-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents the commissions and the related agent's within the brokerage that receive those commissions. For commissions related to agent's that are not part of the brokerage, use external commissions.
   name: Lone Wolf Technologies Commissions API
   slug: lone-wolf-commissions-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The Condition API from Lone Wolf Technologies — 2 operation(s) for condition.
   name: Lone Wolf Technologies Condition API
   slug: lone-wolf-condition-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The Condition Type API from Lone Wolf Technologies — 2 operation(s) for condition type.
   name: Lone Wolf Technologies Condition Type API
   slug: lone-wolf-condition-type-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents some common conditions that can be added to transactions.
   name: Lone Wolf Technologies Condition Types API
   slug: lone-wolf-condition-types-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents the conditions that exist on the transaction before it can be closed.
   name: Lone Wolf Technologies Conditions API
   slug: lone-wolf-conditions-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The Contact Type API from Lone Wolf Technologies — 2 operation(s) for contact type.
   name: Lone Wolf Technologies Contact Type API
   slug: lone-wolf-contact-type-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents the types of contacts for both business and client.
   name: Lone Wolf Technologies Contact Types API
   slug: lone-wolf-contact-types-api
@@ -151,18 +155,18 @@ apis:
   description: Manage transaction contacts.
   name: Lone Wolf Technologies Contacts API
   slug: lone-wolf-contacts-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The Deal API from Lone Wolf Technologies — 7 operation(s) for deal.
   name: Lone Wolf Technologies Deal API
   slug: lone-wolf-deal-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The Deposit API from Lone Wolf Technologies — 2 operation(s) for deposit.
   name: Lone Wolf Technologies Deposit API
   slug: lone-wolf-deposit-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents the deposits that have are required for the transaction.
   name: Lone Wolf Technologies Deposits API
   slug: lone-wolf-deposits-api
@@ -171,33 +175,33 @@ apis:
   description: The Documents API from Lone Wolf Technologies — 17 operation(s) for documents.
   name: Lone Wolf Technologies Documents API
   slug: lone-wolf-documents-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents a person that works at the brokerage. This includes the broker themselves, office admins, agent's, everyone.
   name: Lone Wolf Technologies Employees API
   slug: lone-wolf-employees-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The External Agent API from Lone Wolf Technologies — 8 operation(s) for external agent.
   name: Lone Wolf Technologies External Agent API
   slug: lone-wolf-external-agent-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents agents that are on the transaction but are not part of the brokerage.
   name: Lone Wolf Technologies External Agents API
   slug: lone-wolf-external-agents-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The External Commission API from Lone Wolf Technologies — 2 operation(s) for external commission.
   name: Lone Wolf Technologies External Commission API
   slug: lone-wolf-external-commission-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents the external commissions and the related external agent's that are not part of the brokerage that receive those commissions. For commissions related to agent's that are part of the brokerag
   name: Lone Wolf Technologies External Commissions API
   slug: lone-wolf-external-commissions-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents the different features that are enabled or disabled for a client.
   name: Lone Wolf Technologies Features API
   slug: lone-wolf-features-api
@@ -211,28 +215,28 @@ apis:
   description: Browse form libraries and library forms (Forms Design service).
   name: Lone Wolf Technologies Form Libraries API
   slug: lone-wolf-form-libraries-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://ws.zipformplus.com/api
+  baseurl_source: contract
   description: Manage forms and file documents within transactions.
   name: Lone Wolf Technologies Forms and Documents API
   slug: lone-wolf-forms-and-documents-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/authentisign
+  baseurl_source: contract
   description: The History API from Lone Wolf Technologies — 1 operation(s) for history.
   name: Lone Wolf Technologies History API
   slug: lone-wolf-history-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/authentisign
+  baseurl_source: contract
   description: The Layouts API from Lone Wolf Technologies — 3 operation(s) for layouts.
   name: Lone Wolf Technologies Layouts API
   slug: lone-wolf-layouts-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.globalwolfweb.com
+  baseurl_source: contract
   description: 'The Members resource is a RESTful web resource running on Microsoft''s Web API allowing third parties to access member data. The following actions are currently supported: - Retrieve a member or a coll'
   name: Lone Wolf Technologies Members API
   slug: lone-wolf-members-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.pre.transactiondesk.com
+  baseurl_source: contract
   description: Retrieve metadata and property specifications for API resources
   name: Lone Wolf Technologies Metadata API
   slug: lone-wolf-metadata-api
@@ -241,28 +245,28 @@ apis:
   description: Manage offers on transactions.
   name: Lone Wolf Technologies Offers API
   slug: lone-wolf-offers-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents the different physical offices that make up the brokerage.
   name: Lone Wolf Technologies Offices API
   slug: lone-wolf-offices-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.pre.transactiondesk.com
+  baseurl_source: contract
   description: Additional endpoints including users, form libraries, and transaction forms
   name: Lone Wolf Technologies Other Endpoints API
   slug: lone-wolf-other-endpoints-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/authentisign
+  baseurl_source: contract
   description: The Participants API from Lone Wolf Technologies — 3 operation(s) for participants.
   name: Lone Wolf Technologies Participants API
   slug: lone-wolf-participants-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The Property Type API from Lone Wolf Technologies — 2 operation(s) for property type.
   name: Lone Wolf Technologies Property Type API
   slug: lone-wolf-property-type-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents the different property types that can be associated to a transaction.
   name: Lone Wolf Technologies Property Types API
   slug: lone-wolf-property-types-api
@@ -276,63 +280,63 @@ apis:
   description: The Signings API from Lone Wolf Technologies — 23 operation(s) for signings.
   name: Lone Wolf Technologies Signings API
   slug: lone-wolf-signings-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.pre.transactiondesk.com
+  baseurl_source: contract
   description: Generate one-time-use SSO links for the agent dashboard, transaction list, or a specific transaction
   name: Lone Wolf Technologies Single Sign On API
   slug: lone-wolf-single-sign-on-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The Source of Business API from Lone Wolf Technologies — 1 operation(s) for source of business.
   name: Lone Wolf Technologies Source of Business API
   slug: lone-wolf-source-of-business-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents the different sources of business that were used to find the buyers and sellers.
   name: Lone Wolf Technologies Sources of Business API
   slug: lone-wolf-sources-of-business-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/authentisign
+  baseurl_source: contract
   description: The Sso API from Lone Wolf Technologies — 2 operation(s) for sso.
   name: Lone Wolf Technologies SSO API
   slug: lone-wolf-sso-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://ws.zipformplus.com/api
+  baseurl_source: contract
   description: Manage team-based transaction access for agents in brokerage or team scenarios.
   name: Lone Wolf Technologies Teams API
   slug: lone-wolf-teams-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://ws.zipformplus.com/api
+  baseurl_source: contract
   description: List and apply transaction templates.
   name: Lone Wolf Technologies Templates API
   slug: lone-wolf-templates-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://deals.api.lwolf.com
+  baseurl_source: contract
   description: The Tier API from Lone Wolf Technologies — 3 operation(s) for tier.
   name: Lone Wolf Technologies Tier API
   slug: lone-wolf-tier-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents a tier or sub-transaction for a given transaction. All transactions must have at least one tier.
   name: Lone Wolf Technologies Tiers API
   slug: lone-wolf-tiers-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://ws.zipformplus.com/api
+  baseurl_source: contract
   description: Allow title partners to update title order status and manage notes on transactions.
   name: Lone Wolf Technologies Title Integration API
   slug: lone-wolf-title-integration-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.pre.transactiondesk.com
+  baseurl_source: contract
   description: Manage contact type definitions
   name: Lone Wolf Technologies Transaction Contact Types API
   slug: lone-wolf-transaction-contact-types-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.pre.transactiondesk.com
+  baseurl_source: contract
   description: Manage contacts associated with transaction files
   name: Lone Wolf Technologies Transaction Contacts API
   slug: lone-wolf-transaction-contacts-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.pre.transactiondesk.com
+  baseurl_source: contract
   description: Manage documents within transaction files
   name: Lone Wolf Technologies Transaction Documents API
   slug: lone-wolf-transaction-documents-api
@@ -341,13 +345,13 @@ apis:
   description: Manage forms attached to a transaction's form package (Forms Editor service).
   name: Lone Wolf Technologies Transaction Forms API
   slug: lone-wolf-transaction-forms-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.pre.transactiondesk.com
+  baseurl_source: contract
   description: Manage transaction status definitions
   name: Lone Wolf Technologies Transaction Statuses API
   slug: lone-wolf-transaction-statuses-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.pre.transactiondesk.com
+  baseurl_source: contract
   description: Create, read, update, and delete transaction files and their property details
   name: Lone Wolf Technologies Transaction Summary API
   slug: lone-wolf-transaction-summary-api
@@ -356,13 +360,13 @@ apis:
   description: Read transaction templates available to a user.
   name: Lone Wolf Technologies Transaction Templates API
   slug: lone-wolf-transaction-templates-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.pre.transactiondesk.com
+  baseurl_source: contract
   description: Manage transaction type definitions
   name: Lone Wolf Technologies Transaction Types API
   slug: lone-wolf-transaction-types-api
-- baseURL: https://gateway.lwolf.com
-  baseurl_source: declared
+- baseURL: https://api.lwolf.com/backoffice
+  baseurl_source: contract
   description: Represents a transaction.
   name: Lone Wolf Technologies Transactions API
   slug: lone-wolf-transactions-api
@@ -697,13 +701,28 @@ common:
   title: ''
   type: Product
   url: https://signinkless.com/
+- group: commercial
+  href: https://artifacts.apis.io/lone-wolf/terms/lone-wolf-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lone-wolf-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lone-wolf/privacy/lone-wolf-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lone-wolf-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/lone-wolf/data-license/lone-wolf-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lone-wolf-data-license.yml
 created: '2026-07-26'
 description: 'Lone Wolf Technologies is the dominant back-office, transaction-management and forms vendor in North American residential real estate, headquartered in Dallas, Texas and backed by Stone Point Capital. Its software runs the paperwork and money side of the deal rather than the listing feed: brokerage accounting and commission processing (Back Office, the brokerWOLF lineage), transaction management in two editions (zipForm Edition and TransactionDesk Edition), Authentisign and Inkless e-signature, Cloud CMA comparative market analysis, Boost digital advertising (HomeSpotter), Spacio open-house lead capture, and Propertybase/Relationships CRM. Its forms suites are distributed to agents as association member benefits through state REALTOR associations and MLSs, which places it between the MLS layer and the brokerage. On API posture it is one of the strongest surfaces in this sector and an instructive counter-example to the MLS data providers: on 2026-02-02 it launched a public API
   Portal for the Lone Wolf Foundation platform, and its documentation hub at apidocs.lwolf.com publishes seven complete, anonymously downloadable OpenAPI 3.0 definitions (Transact, Deals, Back Office, Authentisign, TransactionDesk, zipForm and WolfConnect) plus an MCP server endpoint. Documentation is genuinely open; credentials are not. Keys are issued only after an access-request form is reviewed by the integrations team, and the zipForm API is explicitly licensed to third-party application partners. Lone Wolf is not a RESO-certified data distributor and publishes no RESO Web API, Data Dictionary endpoint, OData $metadata document or Universal Property Identifier — RESO certification governs MLS listing feeds, which is not the layer Lone Wolf occupies; it consumes MLS data under MLS agreements (Cloud CMA documents RETS live queries) rather than redistributing it.'
 finops:
 - has_sources: true
   method: derived
-  name: Lone Wolf Finops
+  name: Lone Wolf Technologies Finops
   primary_unit: ''
   service_category: ''
   slug: lone-wolf-finops
@@ -718,21 +737,21 @@ modified: '2026-08-13'
 name: Lone Wolf Technologies
 nav: Providers
 network: true
-overview: 'Lone Wolf Technologies publishes 65 API contracts indexed on the [APIs.io](https://apis.io/) network, including Lone Wolf Authentisign API, Accounts API, Authentication API, and 62 more. Tagged areas include Real Estate, United States, PropTech, Transaction, and Transaction Management.
+overview: 'Lone Wolf Technologies publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including Lone Wolf Authentisign API, Accounts API, Authentication API, and 62 more. Tagged areas include Real Estate, United States, PropTech, Transaction, and Transaction Management.
 
 
   The Lone Wolf Technologies catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lone Wolf Technologies'' developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, engineering blog, changelog, and 58 more developer resources.'
+  Lone Wolf Technologies'' developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, engineering blog, changelog, and 61 more developer resources.'
 plans:
-- name: Lone Wolf Plans Pricing
+- name: Lone Wolf Technologies Plans Pricing
   plan_count: 0
   slug: lone-wolf-plans-pricing
-random_paper: 3
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Lone Wolf Rate Limits
+  name: Lone Wolf Technologies Rate Limits
   slug: lone-wolf-rate-limits
 rules:
 - authorship: generated
@@ -748,28 +767,45 @@ rules:
     warn: 14
   slug: lone-wolf-rules
 scopes:
-- name: Lone Wolf Scopes
+- name: Lone Wolf Technologies Scopes
   scope_count: 14
   slug: lone-wolf-scopes
   summary_line: 14 scopes
 score:
   band: developing
   composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 20.6
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 46.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.67
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 59.3
+    contract_quality: 59.6
     developer_ergonomics: 56.5
-    discoverability: 78.3
-    operational_transparency: 23.7
+    discoverability: 80.0
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -777,7 +813,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -793,9 +835,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -803,11 +845,11 @@ score:
 screenshot: https://apis.io/screenshots/lone-wolf/lone-wolf-2026-08-07T171753.png
 security:
 - kind: authentication
-  name: Lone Wolf Authentication
+  name: Lone Wolf Technologies Authentication
   slug: lone-wolf-authentication
   summary_line: apiKey/http/oauth2 · 6 schemes
 - kind: domain-security
-  name: Lone Wolf Domain Security
+  name: Lone Wolf Technologies Domain Security
   slug: lone-wolf-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5
@@ -834,7 +876,7 @@ tags:
 - Commissions
 - Forms
 - zipForm
-- TransactionDesk
+- Transaction Desk
 - E-Signature
 - CMA
 - Valuation

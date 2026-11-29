@@ -15,19 +15,22 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,24 +38,80 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 2
-  name: Amazon Ec2 Auto Scaling Agentic Access
+  name: Amazon EC2 Auto Scaling Agentic Access
   operation_count: 130
   slug: amazon-ec2-auto-scaling-agentic-access
   summary_line: 130 operations · 65 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 12
 apis:
 - baseURL: https://autoscaling.amazonaws.com
   baseurl_source: declared
-  description: The Autoscaling API from Amazon EC2 Auto Scaling — 65 operation(s) for autoscaling.
-  name: Amazon EC2 Auto Scaling Autoscaling API
-  slug: amazon-ec2-auto-scaling-autoscaling-api
+  description: The Ec2 Auto Scaling Auto Scaling Group API from Amazon EC2 Auto Scaling — 4 operation(s) for ec2 auto scaling auto scaling group.
+  name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Auto Scaling Group API
+  slug: amazon-ec2-auto-scaling-auto-scaling-group-api
+- baseURL: https://autoscaling.amazonaws.com
+  baseurl_source: declared
+  description: The Ec2 Auto Scaling Launch Configuration API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling launch configuration.
+  name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Launch Configuration API
+  slug: amazon-ec2-auto-scaling-launch-configuration-api
+- baseURL: https://autoscaling.amazonaws.com
+  baseurl_source: declared
+  description: The Ec2 Auto Scaling Lifecycle Hook API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling lifecycle hook.
+  name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Lifecycle Hook API
+  slug: amazon-ec2-auto-scaling-lifecycle-hook-api
+- baseURL: https://autoscaling.amazonaws.com
+  baseurl_source: declared
+  description: The Ec2 Auto Scaling Load Balancer API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling load balancer.
+  name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Load Balancer API
+  slug: amazon-ec2-auto-scaling-load-balancer-api
+- baseURL: https://autoscaling.amazonaws.com
+  baseurl_source: declared
+  description: The Ec2 Auto Scaling Load Balancer Target Group API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling load balancer target group.
+  name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Load Balancer Target Group API
+  slug: amazon-ec2-auto-scaling-load-balancer-target-group-api
+- baseURL: https://autoscaling.amazonaws.com
+  baseurl_source: declared
+  description: The Ec2 Auto Scaling Notification Configuration API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling notification configuration.
+  name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Notification Configuration API
+  slug: amazon-ec2-auto-scaling-notification-configuration-api
+- baseURL: https://autoscaling.amazonaws.com
+  baseurl_source: declared
+  description: The Ec2 Auto Scaling Operations API from Amazon EC2 Auto Scaling — 39 operation(s) for ec2 auto scaling operations.
+  name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Operations API
+  slug: amazon-ec2-auto-scaling-operations-api
+- baseURL: https://autoscaling.amazonaws.com
+  baseurl_source: declared
+  description: The Ec2 Auto Scaling Policy API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling policy.
+  name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Policy API
+  slug: amazon-ec2-auto-scaling-policy-api
+- baseURL: https://autoscaling.amazonaws.com
+  baseurl_source: declared
+  description: The Ec2 Auto Scaling Scaling Plan API from Amazon EC2 Auto Scaling — 4 operation(s) for ec2 auto scaling scaling plan.
+  name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Scaling Plan API
+  slug: amazon-ec2-auto-scaling-scaling-plan-api
+- baseURL: https://autoscaling.amazonaws.com
+  baseurl_source: declared
+  description: The Ec2 Auto Scaling Scheduled Action API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling scheduled action.
+  name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Scheduled Action API
+  slug: amazon-ec2-auto-scaling-scheduled-action-api
+- baseURL: https://autoscaling.amazonaws.com
+  baseurl_source: declared
+  description: The Ec2 Auto Scaling Traffic Source API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling traffic source.
+  name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Traffic Source API
+  slug: amazon-ec2-auto-scaling-traffic-source-api
+- baseURL: https://autoscaling.amazonaws.com
+  baseurl_source: declared
+  description: The Ec2 Auto Scaling Warm Pool API from Amazon EC2 Auto Scaling — 3 operation(s) for ec2 auto scaling warm pool.
+  name: Amazon EC2 Auto Scaling Ec2 Auto Scaling Warm Pool API
+  slug: amazon-ec2-auto-scaling-warm-pool-api
 arazzos:
 - description: Resolve a launch configuration, then describe the group using it to audit its policies.
   name: Amazon EC2 Auto Scaling Audit Launch Configuration Usage
@@ -81,7 +140,7 @@ arazzos:
 - description: Manually set a group's desired capacity, verify it took effect, and review the scaling activity.
   name: Amazon EC2 Auto Scaling Set Desired Capacity and Verify
   slug: amazon-ec2-auto-scaling-set-desired-capacity-and-verify-workflow
-artifact_total: 1283
+artifact_total: 1358
 collections:
 - collection_type: postman
   name: 'Auto Scaling #Action=AttachInstances #Action=AttachInstances #Action=AttachInstances API'
@@ -474,6 +533,124 @@ collections:
   name: 'Auto Scaling #Action=AttachInstances #Action=AttachInstances #Action=UpdateAutoScalingGroup API'
   slug: open-amazon-ec2-auto-scaling-action-updateautoscalinggroup-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/rules/amazon-ec2-auto-scaling-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ec2-auto-scaling-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/vocabulary/amazon-ec2-auto-scaling-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-ec2-auto-scaling-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/conformance/amazon-ec2-auto-scaling-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-ec2-auto-scaling-conformance.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/rules/amazon-ec2-auto-scaling-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ec2-auto-scaling-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/rules/amazon-ec2-auto-scaling-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ec2-auto-scaling-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/json-ld/amazon-ec2-auto-scaling-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-ec2-auto-scaling-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/data-model/amazon-ec2-auto-scaling-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-ec2-auto-scaling-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/cli/amazon-ec2-auto-scaling-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-ec2-auto-scaling-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/conventions/amazon-ec2-auto-scaling-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-ec2-auto-scaling-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/conventions/amazon-ec2-auto-scaling-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-ec2-auto-scaling-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/lifecycle/amazon-ec2-auto-scaling-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-ec2-auto-scaling-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/errors/amazon-ec2-auto-scaling-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-ec2-auto-scaling-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/llms/amazon-ec2-auto-scaling-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-ec2-auto-scaling-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/well-known/amazon-ec2-auto-scaling-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-ec2-auto-scaling-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/well-known/amazon-ec2-auto-scaling-repost-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-ec2-auto-scaling-repost-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/well-known/amazon-ec2-auto-scaling-builder-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-ec2-auto-scaling-builder-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/well-known/amazon-ec2-auto-scaling-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-ec2-auto-scaling-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/hosts/amazon-ec2-auto-scaling-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-ec2-auto-scaling-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/vendors/amazon-ec2-auto-scaling-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-ec2-auto-scaling-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/packages/amazon-ec2-auto-scaling-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-ec2-auto-scaling-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/packages/amazon-ec2-auto-scaling-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-ec2-auto-scaling-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/getting-started/?ref=docs_homepage
 - group: commercial
   href: https://artifacts.apis.io/amazon-ec2-auto-scaling/plans/amazon-ec2-auto-scaling-plans-pricing.yml
   title: ''
@@ -654,6 +831,36 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-ec2-auto-scaling-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/terms/amazon-ec2-auto-scaling-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-ec2-auto-scaling-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/privacy/amazon-ec2-auto-scaling-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-ec2-auto-scaling-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/compliance/amazon-ec2-auto-scaling-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-ec2-auto-scaling-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/eligibility/amazon-ec2-auto-scaling-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-ec2-auto-scaling-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/ai-preferences/amazon-ec2-auto-scaling-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-ec2-auto-scaling-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-ec2-auto-scaling/data-license/amazon-ec2-auto-scaling-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-ec2-auto-scaling-data-license.yml
 created: '2026-03-16'
 description: Amazon EC2 Auto Scaling helps you maintain application availability and lets you automatically add or remove EC2 instances according to conditions you define. You can use fleet management features to maintain the health and availability of your fleet, and use dynamic and predictive scaling to add or remove EC2 instances to meet demand.
 examples:
@@ -1796,13 +2003,193 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Ec2 Auto Scaling Finops
+  name: Amazon EC2 Auto Scaling Finops
   primary_unit: ''
   service_category: ''
   slug: amazon-ec2-auto-scaling-finops
   template: true
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: AttachLoadBalancerTargetGroupsResultType
+  property_count: 0
+  slug: amazon-ec2-auto-scaling-attach-load-balancer-target-groups-result-type
+- name: AttachLoadBalancerTargetGroupsType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-attach-load-balancer-target-groups-type
+- name: AttachLoadBalancersResultType
+  property_count: 0
+  slug: amazon-ec2-auto-scaling-attach-load-balancers-result-type
+- name: AttachLoadBalancersType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-attach-load-balancers-type
+- name: AttachTrafficSourcesResultType
+  property_count: 0
+  slug: amazon-ec2-auto-scaling-attach-traffic-sources-result-type
+- name: AttachTrafficSourcesType
+  property_count: 3
+  slug: amazon-ec2-auto-scaling-attach-traffic-sources-type
+- name: AutoScalingGroupNamesType
+  property_count: 6
+  slug: amazon-ec2-auto-scaling-auto-scaling-group-names-type
+- name: AutoScalingGroupsType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-auto-scaling-groups-type
+- name: BatchDeleteScheduledActionAnswer
+  property_count: 1
+  slug: amazon-ec2-auto-scaling-batch-delete-scheduled-action-answer
+- name: BatchDeleteScheduledActionType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-batch-delete-scheduled-action-type
+- name: CreateAutoScalingGroupType
+  property_count: 36
+  slug: amazon-ec2-auto-scaling-create-auto-scaling-group-type
+- name: CreateLaunchConfigurationType
+  property_count: 19
+  slug: amazon-ec2-auto-scaling-create-launch-configuration-type
+- name: CreateScalingPlanRequest
+  property_count: 3
+  slug: amazon-ec2-auto-scaling-create-scaling-plan-request
+- name: CreateScalingPlanResponse
+  property_count: 1
+  slug: amazon-ec2-auto-scaling-create-scaling-plan-response
+- name: DeleteAutoScalingGroupType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-delete-auto-scaling-group-type
+- name: DeleteLifecycleHookAnswer
+  property_count: 0
+  slug: amazon-ec2-auto-scaling-delete-lifecycle-hook-answer
+- name: DeleteLifecycleHookType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-delete-lifecycle-hook-type
+- name: DeleteNotificationConfigurationType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-delete-notification-configuration-type
+- name: DeletePolicyType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-delete-policy-type
+- name: DeleteScalingPlanRequest
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-delete-scaling-plan-request
+- name: DeleteScheduledActionType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-delete-scheduled-action-type
+- name: DescribeAutoScalingInstancesType
+  property_count: 4
+  slug: amazon-ec2-auto-scaling-describe-auto-scaling-instances-type
+- name: DescribeLifecycleHooksAnswer
+  property_count: 1
+  slug: amazon-ec2-auto-scaling-describe-lifecycle-hooks-answer
+- name: DescribeLifecycleHooksType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-describe-lifecycle-hooks-type
+- name: DescribeLoadBalancerTargetGroupsRequest
+  property_count: 3
+  slug: amazon-ec2-auto-scaling-describe-load-balancer-target-groups-request
+- name: DescribeLoadBalancerTargetGroupsResponse
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-describe-load-balancer-target-groups-response
+- name: DescribeLoadBalancersRequest
+  property_count: 3
+  slug: amazon-ec2-auto-scaling-describe-load-balancers-request
+- name: DescribeLoadBalancersResponse
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-describe-load-balancers-response
+- name: DescribeNotificationConfigurationsAnswer
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-describe-notification-configurations-answer
+- name: DescribeNotificationConfigurationsType
+  property_count: 4
+  slug: amazon-ec2-auto-scaling-describe-notification-configurations-type
+- name: DescribePoliciesType
+  property_count: 6
+  slug: amazon-ec2-auto-scaling-describe-policies-type
+- name: DescribeScalingActivitiesType
+  property_count: 7
+  slug: amazon-ec2-auto-scaling-describe-scaling-activities-type
+- name: DescribeScalingPlansRequest
+  property_count: 5
+  slug: amazon-ec2-auto-scaling-describe-scaling-plans-request
+- name: DescribeScalingPlansResponse
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-describe-scaling-plans-response
+- name: DescribeScheduledActionsType
+  property_count: 7
+  slug: amazon-ec2-auto-scaling-describe-scheduled-actions-type
+- name: DescribeTrafficSourcesRequest
+  property_count: 4
+  slug: amazon-ec2-auto-scaling-describe-traffic-sources-request
+- name: DescribeTrafficSourcesResponse
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-describe-traffic-sources-response
+- name: DescribeWarmPoolAnswer
+  property_count: 3
+  slug: amazon-ec2-auto-scaling-describe-warm-pool-answer
+- name: DetachLoadBalancerTargetGroupsResultType
+  property_count: 0
+  slug: amazon-ec2-auto-scaling-detach-load-balancer-target-groups-result-type
+- name: DetachLoadBalancerTargetGroupsType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-detach-load-balancer-target-groups-type
+- name: DetachLoadBalancersResultType
+  property_count: 0
+  slug: amazon-ec2-auto-scaling-detach-load-balancers-result-type
+- name: DetachLoadBalancersType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-detach-load-balancers-type
+- name: DetachTrafficSourcesResultType
+  property_count: 0
+  slug: amazon-ec2-auto-scaling-detach-traffic-sources-result-type
+- name: DetachTrafficSourcesType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-detach-traffic-sources-type
+- name: ExecutePolicyType
+  property_count: 5
+  slug: amazon-ec2-auto-scaling-execute-policy-type
+- name: GetScalingPlanResourceForecastDataRequest
+  property_count: 8
+  slug: amazon-ec2-auto-scaling-get-scaling-plan-resource-forecast-data-request
+- name: LaunchConfigurationNameType
+  property_count: 1
+  slug: amazon-ec2-auto-scaling-launch-configuration-name-type
+- name: LaunchConfigurationNamesType
+  property_count: 3
+  slug: amazon-ec2-auto-scaling-launch-configuration-names-type
+- name: LaunchConfigurationsType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-launch-configurations-type
+- name: LaunchInstancesRequest
+  property_count: 7
+  slug: amazon-ec2-auto-scaling-launch-instances-request
+- name: PoliciesType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-policies-type
+- name: PutLifecycleHookAnswer
+  property_count: 0
+  slug: amazon-ec2-auto-scaling-put-lifecycle-hook-answer
+- name: PutLifecycleHookType
+  property_count: 8
+  slug: amazon-ec2-auto-scaling-put-lifecycle-hook-type
+- name: PutNotificationConfigurationType
+  property_count: 3
+  slug: amazon-ec2-auto-scaling-put-notification-configuration-type
+- name: PutScalingPolicyType
+  property_count: 14
+  slug: amazon-ec2-auto-scaling-put-scaling-policy-type
+- name: PutScheduledUpdateGroupActionType
+  property_count: 10
+  slug: amazon-ec2-auto-scaling-put-scheduled-update-group-action-type
+- name: PutWarmPoolType
+  property_count: 5
+  slug: amazon-ec2-auto-scaling-put-warm-pool-type
+- name: ScheduledActionsType
+  property_count: 2
+  slug: amazon-ec2-auto-scaling-scheduled-actions-type
+- name: UpdateAutoScalingGroupType
+  property_count: 29
+  slug: amazon-ec2-auto-scaling-update-auto-scaling-group-type
+- name: UpdateScalingPlanRequest
+  property_count: 4
+  slug: amazon-ec2-auto-scaling-update-scaling-plan-request
 - name: AcceleratorCountRequest
   property_count: 2
   slug: ec2-auto-scaling-accelerator-count-request
@@ -4052,21 +4439,21 @@ modified: '2026-09-15'
 name: Amazon EC2 Auto Scaling
 nav: Providers
 network: true
-overview: 'Amazon EC2 Auto Scaling publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Autoscaling API. Tagged areas include Amazon Web Services, Auto-Scaling, Compute, EC2, and High Availability.
+overview: 'Amazon EC2 Auto Scaling is listed with 12 APIs on the [APIs.io](https://apis.io/) network, including Ec2 Auto Scaling Auto Scaling Group API, Ec2 Auto Scaling Launch Configuration API, Ec2 Auto Scaling Lifecycle Hook API, and 9 more. Tagged areas include Amazon Web Services, Auto-Scaling, Compute, EC2, and High Availability.
 
 
-  The Amazon EC2 Auto Scaling catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon EC2 Auto Scaling catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon EC2 Auto Scaling''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 33 more developer resources.'
+  Amazon EC2 Auto Scaling''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 63 more developer resources.'
 plans:
-- name: Amazon Ec2 Auto Scaling Plans Pricing
+- name: Amazon EC2 Auto Scaling Plans Pricing
   plan_count: 1
   slug: amazon-ec2-auto-scaling-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Amazon Ec2 Auto Scaling Rate Limits
+  name: Amazon EC2 Auto Scaling Rate Limits
   slug: amazon-ec2-auto-scaling-rate-limits
 rules:
 - authorship: generated
@@ -4081,6 +4468,18 @@ rules:
     warn: 4
   slug: amazon-ec2-auto-scaling-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon EC2 Auto Scaling API Rules
+  rule_count: 62
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-ec2-auto-scaling-rules
+- authorship: generated
   effective_rule_count: 63
   extends:
   - spectral:oas
@@ -4093,44 +4492,64 @@ rules:
     warn: 12
   slug: amazon-ec2-auto-scaling-spectral-rules
 score:
-  band: strong
-  composite: 65.3
+  band: exemplar
+  composite: 77.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 72.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.76
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 68.0
+    artifact_dirs: 48
+    catalog_earned: 80.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 47.0
+    catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
-    contract_governance: 27.3
-    contract_quality: 62.0
-    developer_ergonomics: 68.6
-    discoverability: 73.2
-    operational_transparency: 36.8
+    access_clarity: 85.1
+    contract_governance: 31.8
+    contract_quality: 82.4
+    developer_ergonomics: 84.6
+    discoverability: 91.1
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.3
+  previous_composite: 77.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 85.7
+      total: 14
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -4138,21 +4557,29 @@ score:
 screenshot: https://apis.io/screenshots/amazon-ec2-auto-scaling/amazon-ec2-auto-scaling-2026-07-25T200006.png
 security:
 - kind: authentication
-  name: Amazon Ec2 Auto Scaling Authentication
+  name: Amazon EC2 Auto Scaling Authentication
   slug: amazon-ec2-auto-scaling-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Ec2 Auto Scaling Domain Security
+  name: Amazon EC2 Auto Scaling Domain Security
   slug: amazon-ec2-auto-scaling-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Ec2 Auto Scaling Vulnerability Disclosure
+  name: Amazon EC2 Auto Scaling Vulnerability Disclosure
   slug: amazon-ec2-auto-scaling-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Ec2 Auto Scaling Trust Center
+  name: Amazon EC2 Auto Scaling Trust Center
   slug: amazon-ec2-auto-scaling-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 3
+skills:
+- name: configure-scaling-policy
+  slug: amazon-ec2-auto-scaling-configure-scaling-policy
+- name: roll-out-instance-refresh
+  slug: amazon-ec2-auto-scaling-roll-out-instance-refresh
+- name: scale-auto-scaling-group
+  slug: amazon-ec2-auto-scaling-scale-auto-scaling-group
 slug: amazon-ec2-auto-scaling
 tags:
 - Amazon Web Services

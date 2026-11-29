@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'On-demand last-mile delivery: generate binding shipment promises (price + ETA), create deliveries, calculate venueless delivery fees, cancel before courier acceptance, retrieve handshake PINs, and rec'
@@ -195,7 +199,7 @@ overview: 'Wolt is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
 
   Wolt''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, sandbox, and 20 more developer resources.'
-random_paper: 22
+random_paper: 12
 scopes:
 - name: Wolt Scopes
   scope_count: 1
@@ -204,6 +208,17 @@ scopes:
 score:
   band: thin
   composite: 38.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    base: 35.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.0
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -218,7 +233,7 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   previous_composite: 38.0
   provenance:
     conformance: first-party
@@ -230,8 +245,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

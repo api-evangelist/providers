@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Tvdb Agentic Access
+  name: TheTVDB Agentic Access
   operation_count: 67
   slug: tvdb-agentic-access
   summary_line: 67 operations · 2 acting
@@ -380,175 +384,175 @@ created: '2026-05-28'
 description: TheTVDB is a community-driven television and movie metadata database founded in 2006. It supplies structured metadata about hundreds of thousands of TV series, movies, people, artwork, awards, and related entities to media center applications, streaming guides, and entertainment apps worldwide. TheTVDB v4 API uses JWT bearer authentication and exposes REST endpoints for series, movies, people, artwork, awards, episodes, genres, languages, countries, companies, content ratings, search, seasons, and updates. Commercial usage requires either a subscriber-supported API key (each end user must maintain a $12/year TheTVDB subscription) or a negotiated commercial license based on company revenue tier.
 examples:
 - key_count: 2
-  name: Tvdb Alias Example
+  name: TheTVDB Alias Example
   slug: tvdb-alias-example
 - key_count: 9
-  name: Tvdb Artwork Base Record Example
+  name: TheTVDB Artwork Base Record Example
   slug: tvdb-artwork-base-record-example
 - key_count: 21
-  name: Tvdb Artwork Extended Record Example
+  name: TheTVDB Artwork Extended Record Example
   slug: tvdb-artwork-extended-record-example
 - key_count: 2
-  name: Tvdb Artwork Status Example
+  name: TheTVDB Artwork Status Example
   slug: tvdb-artwork-status-example
 - key_count: 9
-  name: Tvdb Artwork Type Example
+  name: TheTVDB Artwork Type Example
   slug: tvdb-artwork-type-example
 - key_count: 2
-  name: Tvdb Award Base Record Example
+  name: TheTVDB Award Base Record Example
   slug: tvdb-award-base-record-example
 - key_count: 6
-  name: Tvdb Award Category Base Record Example
+  name: TheTVDB Award Category Base Record Example
   slug: tvdb-award-category-base-record-example
 - key_count: 7
-  name: Tvdb Award Category Extended Record Example
+  name: TheTVDB Award Category Extended Record Example
   slug: tvdb-award-category-extended-record-example
 - key_count: 4
-  name: Tvdb Award Extended Record Example
+  name: TheTVDB Award Extended Record Example
   slug: tvdb-award-extended-record-example
 - key_count: 10
-  name: Tvdb Award Nominee Base Record Example
+  name: TheTVDB Award Nominee Base Record Example
   slug: tvdb-award-nominee-base-record-example
 - key_count: 2
-  name: Tvdb Biography Example
+  name: TheTVDB Biography Example
   slug: tvdb-biography-example
 - key_count: 21
-  name: Tvdb Character Example
+  name: TheTVDB Character Example
   slug: tvdb-character-example
 - key_count: 5
-  name: Tvdb Companies Example
+  name: TheTVDB Companies Example
   slug: tvdb-companies-example
 - key_count: 12
-  name: Tvdb Company Example
+  name: TheTVDB Company Example
   slug: tvdb-company-example
 - key_count: 2
-  name: Tvdb Company Relation Ship Example
+  name: TheTVDB Company Relation Ship Example
   slug: tvdb-company-relation-ship-example
 - key_count: 2
-  name: Tvdb Company Type Example
+  name: TheTVDB Company Type Example
   slug: tvdb-company-type-example
 - key_count: 7
-  name: Tvdb Content Rating Example
+  name: TheTVDB Content Rating Example
   slug: tvdb-content-rating-example
 - key_count: 3
-  name: Tvdb Entity Example
+  name: TheTVDB Entity Example
   slug: tvdb-entity-example
 - key_count: 3
-  name: Tvdb Entity Type Example
+  name: TheTVDB Entity Type Example
   slug: tvdb-entity-type-example
 - key_count: 23
-  name: Tvdb Episode Base Record Example
+  name: TheTVDB Episode Base Record Example
   slug: tvdb-episode-base-record-example
 - key_count: 33
-  name: Tvdb Episode Extended Record Example
+  name: TheTVDB Episode Extended Record Example
   slug: tvdb-episode-extended-record-example
 - key_count: 6
-  name: Tvdb Favorite Record Example
+  name: TheTVDB Favorite Record Example
   slug: tvdb-favorite-record-example
 - key_count: 6
-  name: Tvdb Favorites Example
+  name: TheTVDB Favorites Example
   slug: tvdb-favorites-example
 - key_count: 2
-  name: Tvdb Gender Example
+  name: TheTVDB Gender Example
   slug: tvdb-gender-example
 - key_count: 3
-  name: Tvdb Genre Base Record Example
+  name: TheTVDB Genre Base Record Example
   slug: tvdb-genre-base-record-example
 - key_count: 4
-  name: Tvdb Inspiration Example
+  name: TheTVDB Inspiration Example
   slug: tvdb-inspiration-example
 - key_count: 5
-  name: Tvdb Inspiration Type Example
+  name: TheTVDB Inspiration Type Example
   slug: tvdb-inspiration-type-example
 - key_count: 5
-  name: Tvdb Links Example
+  name: TheTVDB Links Example
   slug: tvdb-links-example
 - key_count: 13
-  name: Tvdb List Base Record Example
+  name: TheTVDB List Base Record Example
   slug: tvdb-list-base-record-example
 - key_count: 12
-  name: Tvdb List Extended Record Example
+  name: TheTVDB List Extended Record Example
   slug: tvdb-list-extended-record-example
 - key_count: 12
-  name: Tvdb Movie Base Record Example
+  name: TheTVDB Movie Base Record Example
   slug: tvdb-movie-base-record-example
 - key_count: 36
-  name: Tvdb Movie Extended Record Example
+  name: TheTVDB Movie Extended Record Example
   slug: tvdb-movie-extended-record-example
 - key_count: 3
-  name: Tvdb Parent Company Example
+  name: TheTVDB Parent Company Example
   slug: tvdb-parent-company-example
 - key_count: 8
-  name: Tvdb People Base Record Example
+  name: TheTVDB People Base Record Example
   slug: tvdb-people-base-record-example
 - key_count: 20
-  name: Tvdb People Extended Record Example
+  name: TheTVDB People Extended Record Example
   slug: tvdb-people-extended-record-example
 - key_count: 2
-  name: Tvdb People Type Example
+  name: TheTVDB People Type Example
   slug: tvdb-people-type-example
 - key_count: 3
-  name: Tvdb Production Country Example
+  name: TheTVDB Production Country Example
   slug: tvdb-production-country-example
 - key_count: 0
-  name: Tvdb Race Example
+  name: TheTVDB Race Example
   slug: tvdb-race-example
 - key_count: 3
-  name: Tvdb Record Info Example
+  name: TheTVDB Record Info Example
   slug: tvdb-record-info-example
 - key_count: 3
-  name: Tvdb Release Example
+  name: TheTVDB Release Example
   slug: tvdb-release-example
 - key_count: 5
-  name: Tvdb Search By Remote Id Result Example
+  name: TheTVDB Search By Remote Id Result Example
   slug: tvdb-search-by-remote-id-result-example
 - key_count: 32
-  name: Tvdb Search Result Example
+  name: TheTVDB Search Result Example
   slug: tvdb-search-result-example
 - key_count: 12
-  name: Tvdb Season Base Record Example
+  name: TheTVDB Season Base Record Example
   slug: tvdb-season-base-record-example
 - key_count: 17
-  name: Tvdb Season Extended Record Example
+  name: TheTVDB Season Extended Record Example
   slug: tvdb-season-extended-record-example
 - key_count: 4
-  name: Tvdb Season Type Example
+  name: TheTVDB Season Type Example
   slug: tvdb-season-type-example
 - key_count: 7
-  name: Tvdb Series Airs Days Example
+  name: TheTVDB Series Airs Days Example
   slug: tvdb-series-airs-days-example
 - key_count: 21
-  name: Tvdb Series Base Record Example
+  name: TheTVDB Series Base Record Example
   slug: tvdb-series-base-record-example
 - key_count: 39
-  name: Tvdb Series Extended Record Example
+  name: TheTVDB Series Extended Record Example
   slug: tvdb-series-extended-record-example
 - key_count: 6
-  name: Tvdb Source Type Example
+  name: TheTVDB Source Type Example
   slug: tvdb-source-type-example
 - key_count: 3
-  name: Tvdb Studio Base Record Example
+  name: TheTVDB Studio Base Record Example
   slug: tvdb-studio-base-record-example
 - key_count: 5
-  name: Tvdb Tag Example
+  name: TheTVDB Tag Example
   slug: tvdb-tag-example
 - key_count: 3
-  name: Tvdb Tag Option Entity Example
+  name: TheTVDB Tag Option Entity Example
   slug: tvdb-tag-option-entity-example
 - key_count: 5
-  name: Tvdb Trailer Example
+  name: TheTVDB Trailer Example
   slug: tvdb-trailer-example
 - key_count: 7
-  name: Tvdb Translation Example
+  name: TheTVDB Translation Example
   slug: tvdb-translation-example
 - key_count: 3
-  name: Tvdb Translation Extended Example
+  name: TheTVDB Translation Extended Example
   slug: tvdb-translation-extended-example
 - key_count: 3
-  name: Tvdb Translation Simple Example
+  name: TheTVDB Translation Simple Example
   slug: tvdb-translation-simple-example
 - key_count: 4
-  name: Tvdb User Info Example
+  name: TheTVDB User Info Example
   slug: tvdb-user-info-example
 features:
 - 'Subscriber-supported API: free; each end user must hold a $12/year TheTVDB subscription'
@@ -572,7 +576,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Tvdb Finops
+  name: TheTVDB Finops
   primary_unit: ''
   service_category: ''
   slug: tvdb-finops
@@ -769,193 +773,193 @@ json_schemas:
   property_count: 4
   slug: tvdb-user-info
 json_structures:
-- name: Tvdb Alias Structure
+- name: TheTVDB Alias Structure
   property_count: 2
   slug: tvdb-alias-structure
-- name: Tvdb Artwork Base Record Structure
+- name: TheTVDB Artwork Base Record Structure
   property_count: 9
   slug: tvdb-artwork-base-record-structure
-- name: Tvdb Artwork Extended Record Structure
+- name: TheTVDB Artwork Extended Record Structure
   property_count: 21
   slug: tvdb-artwork-extended-record-structure
-- name: Tvdb Artwork Status Structure
+- name: TheTVDB Artwork Status Structure
   property_count: 2
   slug: tvdb-artwork-status-structure
-- name: Tvdb Artwork Type Structure
+- name: TheTVDB Artwork Type Structure
   property_count: 9
   slug: tvdb-artwork-type-structure
-- name: Tvdb Award Base Record Structure
+- name: TheTVDB Award Base Record Structure
   property_count: 2
   slug: tvdb-award-base-record-structure
-- name: Tvdb Award Category Base Record Structure
+- name: TheTVDB Award Category Base Record Structure
   property_count: 6
   slug: tvdb-award-category-base-record-structure
-- name: Tvdb Award Category Extended Record Structure
+- name: TheTVDB Award Category Extended Record Structure
   property_count: 7
   slug: tvdb-award-category-extended-record-structure
-- name: Tvdb Award Extended Record Structure
+- name: TheTVDB Award Extended Record Structure
   property_count: 4
   slug: tvdb-award-extended-record-structure
-- name: Tvdb Award Nominee Base Record Structure
+- name: TheTVDB Award Nominee Base Record Structure
   property_count: 10
   slug: tvdb-award-nominee-base-record-structure
-- name: Tvdb Biography Structure
+- name: TheTVDB Biography Structure
   property_count: 2
   slug: tvdb-biography-structure
-- name: Tvdb Character Structure
+- name: TheTVDB Character Structure
   property_count: 21
   slug: tvdb-character-structure
-- name: Tvdb Companies Structure
+- name: TheTVDB Companies Structure
   property_count: 5
   slug: tvdb-companies-structure
-- name: Tvdb Company Relation Ship Structure
+- name: TheTVDB Company Relation Ship Structure
   property_count: 2
   slug: tvdb-company-relation-ship-structure
-- name: Tvdb Company Structure
+- name: TheTVDB Company Structure
   property_count: 12
   slug: tvdb-company-structure
-- name: Tvdb Company Type Structure
+- name: TheTVDB Company Type Structure
   property_count: 2
   slug: tvdb-company-type-structure
-- name: Tvdb Content Rating Structure
+- name: TheTVDB Content Rating Structure
   property_count: 7
   slug: tvdb-content-rating-structure
-- name: Tvdb Country Structure
+- name: TheTVDB Country Structure
   property_count: 3
   slug: tvdb-country-structure
-- name: Tvdb Entity Structure
+- name: TheTVDB Entity Structure
   property_count: 3
   slug: tvdb-entity-structure
-- name: Tvdb Entity Type Structure
+- name: TheTVDB Entity Type Structure
   property_count: 3
   slug: tvdb-entity-type-structure
-- name: Tvdb Entity Update Structure
+- name: TheTVDB Entity Update Structure
   property_count: 11
   slug: tvdb-entity-update-structure
-- name: Tvdb Episode Base Record Structure
+- name: TheTVDB Episode Base Record Structure
   property_count: 23
   slug: tvdb-episode-base-record-structure
-- name: Tvdb Episode Extended Record Structure
+- name: TheTVDB Episode Extended Record Structure
   property_count: 33
   slug: tvdb-episode-extended-record-structure
-- name: Tvdb Favorite Record Structure
+- name: TheTVDB Favorite Record Structure
   property_count: 6
   slug: tvdb-favorite-record-structure
-- name: Tvdb Favorites Structure
+- name: TheTVDB Favorites Structure
   property_count: 6
   slug: tvdb-favorites-structure
-- name: Tvdb Gender Structure
+- name: TheTVDB Gender Structure
   property_count: 2
   slug: tvdb-gender-structure
-- name: Tvdb Genre Base Record Structure
+- name: TheTVDB Genre Base Record Structure
   property_count: 3
   slug: tvdb-genre-base-record-structure
-- name: Tvdb Inspiration Structure
+- name: TheTVDB Inspiration Structure
   property_count: 4
   slug: tvdb-inspiration-structure
-- name: Tvdb Inspiration Type Structure
+- name: TheTVDB Inspiration Type Structure
   property_count: 5
   slug: tvdb-inspiration-type-structure
-- name: Tvdb Language Structure
+- name: TheTVDB Language Structure
   property_count: 4
   slug: tvdb-language-structure
-- name: Tvdb Links Structure
+- name: TheTVDB Links Structure
   property_count: 5
   slug: tvdb-links-structure
-- name: Tvdb List Base Record Structure
+- name: TheTVDB List Base Record Structure
   property_count: 13
   slug: tvdb-list-base-record-structure
-- name: Tvdb List Extended Record Structure
+- name: TheTVDB List Extended Record Structure
   property_count: 12
   slug: tvdb-list-extended-record-structure
-- name: Tvdb Movie Base Record Structure
+- name: TheTVDB Movie Base Record Structure
   property_count: 12
   slug: tvdb-movie-base-record-structure
-- name: Tvdb Movie Extended Record Structure
+- name: TheTVDB Movie Extended Record Structure
   property_count: 36
   slug: tvdb-movie-extended-record-structure
-- name: Tvdb Parent Company Structure
+- name: TheTVDB Parent Company Structure
   property_count: 3
   slug: tvdb-parent-company-structure
-- name: Tvdb People Base Record Structure
+- name: TheTVDB People Base Record Structure
   property_count: 8
   slug: tvdb-people-base-record-structure
-- name: Tvdb People Extended Record Structure
+- name: TheTVDB People Extended Record Structure
   property_count: 20
   slug: tvdb-people-extended-record-structure
-- name: Tvdb People Type Structure
+- name: TheTVDB People Type Structure
   property_count: 2
   slug: tvdb-people-type-structure
-- name: Tvdb Production Country Structure
+- name: TheTVDB Production Country Structure
   property_count: 3
   slug: tvdb-production-country-structure
-- name: Tvdb Race Structure
+- name: TheTVDB Race Structure
   property_count: 0
   slug: tvdb-race-structure
-- name: Tvdb Record Info Structure
+- name: TheTVDB Record Info Structure
   property_count: 3
   slug: tvdb-record-info-structure
-- name: Tvdb Release Structure
+- name: TheTVDB Release Structure
   property_count: 3
   slug: tvdb-release-structure
-- name: Tvdb Remote Id Structure
+- name: TheTVDB Remote Id Structure
   property_count: 3
   slug: tvdb-remote-id-structure
-- name: Tvdb Search By Remote Id Result Structure
+- name: TheTVDB Search By Remote Id Result Structure
   property_count: 5
   slug: tvdb-search-by-remote-id-result-structure
-- name: Tvdb Search Result Structure
+- name: TheTVDB Search Result Structure
   property_count: 32
   slug: tvdb-search-result-structure
-- name: Tvdb Season Base Record Structure
+- name: TheTVDB Season Base Record Structure
   property_count: 12
   slug: tvdb-season-base-record-structure
-- name: Tvdb Season Extended Record Structure
+- name: TheTVDB Season Extended Record Structure
   property_count: 17
   slug: tvdb-season-extended-record-structure
-- name: Tvdb Season Type Structure
+- name: TheTVDB Season Type Structure
   property_count: 4
   slug: tvdb-season-type-structure
-- name: Tvdb Series Airs Days Structure
+- name: TheTVDB Series Airs Days Structure
   property_count: 7
   slug: tvdb-series-airs-days-structure
-- name: Tvdb Series Base Record Structure
+- name: TheTVDB Series Base Record Structure
   property_count: 21
   slug: tvdb-series-base-record-structure
-- name: Tvdb Series Extended Record Structure
+- name: TheTVDB Series Extended Record Structure
   property_count: 39
   slug: tvdb-series-extended-record-structure
-- name: Tvdb Source Type Structure
+- name: TheTVDB Source Type Structure
   property_count: 6
   slug: tvdb-source-type-structure
-- name: Tvdb Status Structure
+- name: TheTVDB Status Structure
   property_count: 4
   slug: tvdb-status-structure
-- name: Tvdb Studio Base Record Structure
+- name: TheTVDB Studio Base Record Structure
   property_count: 3
   slug: tvdb-studio-base-record-structure
-- name: Tvdb Tag Option Entity Structure
+- name: TheTVDB Tag Option Entity Structure
   property_count: 3
   slug: tvdb-tag-option-entity-structure
-- name: Tvdb Tag Option Structure
+- name: TheTVDB Tag Option Structure
   property_count: 5
   slug: tvdb-tag-option-structure
-- name: Tvdb Tag Structure
+- name: TheTVDB Tag Structure
   property_count: 5
   slug: tvdb-tag-structure
-- name: Tvdb Trailer Structure
+- name: TheTVDB Trailer Structure
   property_count: 5
   slug: tvdb-trailer-structure
-- name: Tvdb Translation Extended Structure
+- name: TheTVDB Translation Extended Structure
   property_count: 3
   slug: tvdb-translation-extended-structure
-- name: Tvdb Translation Simple Structure
+- name: TheTVDB Translation Simple Structure
   property_count: 0
   slug: tvdb-translation-simple-structure
-- name: Tvdb Translation Structure
+- name: TheTVDB Translation Structure
   property_count: 7
   slug: tvdb-translation-structure
-- name: Tvdb User Info Structure
+- name: TheTVDB User Info Structure
   property_count: 4
   slug: tvdb-user-info-structure
 jsonld:
@@ -968,7 +972,7 @@ modified: '2026-05-30'
 name: TheTVDB
 nav: Providers
 network: true
-overview: 'TheTVDB publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artwork API, Artwork Statuses API, Artwork Types API, and 26 more. Tagged areas include Entertainment, Movies, Television, Media Metadata, and Public APIs.
+overview: 'TheTVDB publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Artwork API, Artwork Statuses API, Artwork Types API, and 26 more. Tagged areas include Entertainment, Movies, Television, Media Metadata, and Public APIs.
 
 
   The TheTVDB catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -976,13 +980,13 @@ overview: 'TheTVDB publishes 29 API contracts indexed on the [APIs.io](https://a
 
   TheTVDB''s developer surface includes authentication, documentation, API reference, signup flow, pricing, support, tooling, and 14 more developer resources.'
 plans:
-- name: Tvdb Plans Pricing
+- name: TheTVDB Plans Pricing
   plan_count: 0
   slug: tvdb-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 3
-  name: Tvdb Rate Limits
+  name: TheTVDB Rate Limits
   slug: tvdb-rate-limits
 rules:
 - authorship: generated
@@ -1010,23 +1014,40 @@ rules:
   slug: tvdb-rules
 score:
   band: developing
-  composite: 42.5
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.08
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 27.3
-    contract_quality: 63.5
+    contract_quality: 69.1
     developer_ergonomics: 45.2
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 41.1
+    operational_transparency: 26.2
+  previous_composite: 42.1
   provenance:
     agentic_access: derived
     contracts:
@@ -1039,9 +1060,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1049,11 +1070,11 @@ score:
 screenshot: https://apis.io/screenshots/tvdb/tvdb-2026-06-20T195840.png
 security:
 - kind: authentication
-  name: Tvdb Authentication
+  name: TheTVDB Authentication
   slug: tvdb-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Tvdb Domain Security
+  name: TheTVDB Domain Security
   slug: tvdb-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: tvdb

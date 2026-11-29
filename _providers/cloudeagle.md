@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The CloudEagle API is an enterprise REST surface that exposes the same SaaS-management primitives as the web app: discovered applications, licenses and usage, identity and access state, onboarding/off'
@@ -172,12 +176,27 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/cloudeagle-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloudeagle/terms/cloudeagle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudeagle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloudeagle/privacy/cloudeagle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudeagle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloudeagle/eligibility/cloudeagle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cloudeagle-eligibility.yml
 created: '2026-03-16'
 description: CloudEagle.ai is an AI-powered SaaS management, procurement and identity governance platform that helps IT, security, finance and procurement teams discover, govern, optimize and renew their SaaS and AI application portfolio. It offers application discovery via 500+ integrations with SSO, HRIS, finance and CASB systems; license harvesting and spend optimization; access governance with automated access reviews; onboarding/offboarding automation; procurement and renewal orchestration; and shadow IT/shadow AI detection. CloudEagle exposes an enterprise API at api.cloudeagle.ai whose endpoints and credentials are provisioned to customers in-product rather than on a public docs site, and it operates a live OAuth-protected Model Context Protocol server at mcp.cloudeagle.ai that lets teams query their SaaS, AI, licence, contract and identity data from Claude, ChatGPT, Gemini or Copilot. That MCP server is the only machine-readable surface CloudEagle publishes.
 finops:
 - has_sources: false
   method: generated
-  name: Cloudeagle Finops
+  name: CloudEagle.ai Finops
   primary_unit: request
   service_category: API
   slug: cloudeagle-finops
@@ -195,21 +214,32 @@ network: true
 overview: 'CloudEagle.ai is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Access Governance, Cost Optimization, License Management, Procurement, and SaaS Management.
 
 
-  CloudEagle.ai''s developer surface includes pricing, engineering blog, support, signup flow, getting-started guide, authentication, changelog, and 20 more developer resources.'
+  CloudEagle.ai''s developer surface includes pricing, engineering blog, support, signup flow, getting-started guide, authentication, changelog, and 23 more developer resources.'
 plans:
-- name: Cloudeagle Plans Pricing
+- name: CloudEagle.ai Plans Pricing
   plan_count: 0
   slug: cloudeagle-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Cloudeagle Rate Limits
+  name: CloudEagle.ai Rate Limits
   slug: cloudeagle-rate-limits
 score:
   band: thin
-  composite: 33.9
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 31.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.96
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -217,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 33.9
+    operational_transparency: 14.3
+  previous_composite: 33.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -232,9 +262,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -243,11 +273,11 @@ score:
 screenshot: https://apis.io/screenshots/cloudeagle/cloudeagle-2026-06-20T174549.png
 security:
 - kind: authentication
-  name: Cloudeagle Authentication
+  name: CloudEagle.ai Authentication
   slug: cloudeagle-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Cloudeagle Domain Security
+  name: CloudEagle.ai Domain Security
   slug: cloudeagle-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: cloudeagle

@@ -14,7 +14,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: REST API for the Anomali ThreatStream Threat Intelligence Platform — manage threat intelligence, observables, investigations, imports, and integrations. Authentication uses an apikey credential in the
@@ -219,6 +222,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/anomali-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/anomali/terms/anomali-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anomali-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anomali/privacy/anomali-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anomali-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anomali/eligibility/anomali-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anomali-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/anomali/data-license/anomali-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anomali-data-license.yml
 created: '2026-07-17'
 description: Anomali is an enterprise cybersecurity vendor whose Agentic SOC Platform unifies threat intelligence, security data, and agentic AI. Its flagship ThreatStream is a leading Threat Intelligence Platform (TIP) that operationalizes indicators of compromise across a Unified Security Data Lake with SIEM, SOAR, and XDR capabilities. Anomali exposes a ThreatStream REST API (api.threatstream.com) for managing intelligence, observables, investigations, and integrations, and maintains a partner marketplace of prebuilt integrations. This API Evangelist profile was seeded from the general-catalyst portfolio and enriched from Anomali's public surfaces (status page, security/responsible-disclosure program, privacy and terms pages, GitHub organization, and blog).
 image: https://cdn.prod.website-files.com/6453db2ad32b573c40a15c49/6627ff6e7f8cb72de4b695f6_Anomali-OpenGraph-2024.webp
@@ -252,8 +275,8 @@ overview: 'Anomali is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The Anomali catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Anomali''s developer surface includes authentication, engineering blog, support, documentation, API reference, getting-started guide, changelog, and 29 more developer resources.'
-random_paper: 17
+  Anomali''s developer surface includes authentication, engineering blog, support, documentation, API reference, getting-started guide, changelog, and 33 more developer resources.'
+random_paper: 9
 rate_limits:
 - limit_count: 6
   name: Anomali Rate Limits
@@ -278,23 +301,34 @@ scopes:
   summary_line: 6 scopes
 score:
   band: developing
-  composite: 40.9
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 44.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.15
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 71.0
     catalog_earned_first_party: 12.0
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 19.7
-    contract_quality: 20.1
-    developer_ergonomics: 40.5
-    discoverability: 81.7
-    operational_transparency: 76.3
-  previous_composite: 44.9
+    contract_quality: 22.2
+    developer_ergonomics: 54.8
+    discoverability: 93.3
+    operational_transparency: 78.6
+  previous_composite: 48.1
   provenance:
     conformance: derived
     contracts:
@@ -309,12 +343,13 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/anomali/anomali-2026-07-25T200450.png
 security:
 - kind: authentication

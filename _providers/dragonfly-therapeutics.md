@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
+  score: 7.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Model Context Protocol endpoint served from the Dragonfly Therapeutics website host. This is a platform-provided surface automatically provisioned by Wix for every site it builds — not a first-party D
@@ -109,6 +113,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/dragonfly-therapeutics-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/dragonfly-therapeutics/privacy/dragonfly-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dragonfly-therapeutics-privacy-policy.yml
 coverage:
   checked: '2026-08-12'
   detail: Dragonfly Therapeutics is a clinical-stage NK-cell immunotherapy developer whose product is a drug pipeline, not software; the whole site is ten Wix pages with no developer, API or docs route, and the only machine-readable surfaces (llms.txt and a /_api/mcp endpoint) are boilerplate auto-provisioned by Wix rather than anything the company authored.
@@ -142,21 +151,32 @@ network: true
 overview: 'Dragonfly Therapeutics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Immunotherapy, and Oncology.
 
 
-  Dragonfly Therapeutics'' developer surface includes engineering blog, product news, authentication, and 11 more developer resources.'
+  Dragonfly Therapeutics'' developer surface includes engineering blog, product news, authentication, and 12 more developer resources.'
 plans:
 - name: Dragonfly Therapeutics Plans Pricing
   plan_count: 0
   slug: dragonfly-therapeutics-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Dragonfly Therapeutics Rate Limits
   slug: dragonfly-therapeutics-rate-limits
 score:
   band: emerging
-  composite: 15.0
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 12.1
+      score: 11.7
+      weight: 0.15
+    base: 14.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.87
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -164,11 +184,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
-    discoverability: 72.5
+    discoverability: 73.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -177,7 +197,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.0
+  previous_composite: 14.9
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -186,9 +206,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -13,21 +13,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-06'
+  score: 49.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Nexbid Dev Agentic Access
+  name: nexbid-dev Agentic Access
   operation_count: 9
   slug: nexbid-dev-agentic-access
   summary_line: 9 operations · 3 acting
@@ -60,11 +65,17 @@ apis:
   slug: nexbid-dev-attribution-api
 - baseURL: https://nexbid.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: Well-known capability manifests.
   name: nexbid-dev Discovery API
   slug: nexbid-dev-discovery-api
-artifact_total: 24
+artifact_total: 25
 common:
+- group: agent
+  href: https://artifacts.apis.io/nexbid-dev/mcp/nexbid-dev-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/nexbid-dev-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/nexbid-dev/agentic-access/nexbid-dev-agentic-access.yml
   title: ''
@@ -198,8 +209,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://nexbid.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/nexbid-dev/terms/nexbid-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nexbid-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nexbid-dev/privacy/nexbid-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nexbid-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nexbid-dev/eligibility/nexbid-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nexbid-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nexbid-dev/ai-preferences/nexbid-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nexbid-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nexbid-dev/data-license/nexbid-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nexbid-dev-data-license.yml
 created: '2026-10-30'
 description: Nexbid provides an open-source infrastructure for agent commerce, enabling AI agents to discover and purchase products, recipes, services, and editorial content across a federated marketplace. Operated by digital opua GmbH in Switzerland, the platform processes data within the EU, complies with GDPR and nDSG, and offers both a Model Context Protocol (MCP) JSON-RPC endpoint and a REST discovery API. It supports standards such as OpenAPI, OpenRTB, and contributes to industry protocols through IAB Tech Lab and the Linux Foundation.
+finops:
+- has_sources: true
+  method: derived
+  name: nexbid-dev Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: nexbid-dev-finops
+  template: false
 image: https://nexbid.dev/nexbid-logo.svg
 json_schemas:
 - name: AgentSnippet
@@ -240,21 +284,21 @@ modified: '2026-10-30'
 name: nexbid-dev
 nav: Providers
 network: true
-overview: 'nexbid-dev publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Agent API, Attribution API, and Discovery API. Tagged areas include Company, Artificial Intelligence, Commerce, Advertising, and Switzerland.
+overview: 'nexbid-dev publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Agent API, Attribution API, and Discovery API. Tagged areas include Company, Artificial Intelligence, Commerce, Advertising, and Switzerland.
 
 
   The nexbid-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  nexbid-dev''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  nexbid-dev''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
-- name: Nexbid Dev Plans Pricing
+- name: nexbid-dev Plans Pricing
   plan_count: 3
   slug: nexbid-dev-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Nexbid Dev Rate Limits
+  name: nexbid-dev Rate Limits
   slug: nexbid-dev-rate-limits
 rules:
 - authorship: generated
@@ -270,28 +314,45 @@ rules:
     warn: 1
   slug: nexbid-dev-rules
 scopes:
-- name: Nexbid Dev Scopes
+- name: nexbid-dev Scopes
   scope_count: 0
   slug: nexbid-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.7
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.19
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 74.8
+    artifact_dirs: 41
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 60.9
-    developer_ergonomics: 24.3
-    discoverability: 74.1
-    operational_transparency: 2.6
+    contract_quality: 68.3
+    developer_ergonomics: 42.1
+    discoverability: 76.7
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -306,7 +367,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.7
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -322,21 +383,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/nexbid-dev/nexbid-dev-2026-11-03T140153.png
 security:
 - kind: authentication
-  name: Nexbid Dev Authentication
+  name: nexbid-dev Authentication
   slug: nexbid-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Nexbid Dev Domain Security
+  name: nexbid-dev Domain Security
   slug: nexbid-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

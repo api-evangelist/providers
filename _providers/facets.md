@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.1
-  scored_at: '2026-11-06'
+  score: 42.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://{account-id}.console.facets.cloud
@@ -87,6 +91,7 @@ apis:
   slug: facets-modules-repo-api
 - baseURL: https://{account-id}.console.facets.cloud
   baseurl_source: declared
+  conformant_ops: 1
   description: The public-ap-is API from Facets — 20 operation(s) for public-ap-is.
   name: Facets Public APIs API
   slug: facets-public-ap-is-api
@@ -500,6 +505,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/facets-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/facets/terms/facets-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/facets-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/facets/privacy/facets-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/facets-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/facets/eligibility/facets-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/facets-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/facets/ai-preferences/facets-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/facets-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/facets/data-license/facets-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/facets-data-license.yml
 created: '2025-02-08'
 description: Facets is an AI-native SDLC orchestrator and platform-engineering control plane that unifies infrastructure provisioning, CI/CD and configuration management into a single declarative blueprint model, so product teams get self-serve, drift-free cloud environments without writing Terraform by hand. The Facets Control Plane exposes a 629-operation REST API - published as OpenAPI 3.0.1 at /v3/api-docs on each customer's own control-plane host - covering blueprints, projects, environments, releases, resources, artifacts, modules, notifications and access control. Facets also ships two first-party CLIs (raptor and praxis), three MCP servers, a Terraform provider, and Praxis, a set of AI agents that automate platform operations across the SDLC.
 finops:
@@ -520,13 +550,13 @@ modified: '2026-09-07'
 name: Facets
 nav: Providers
 network: true
-overview: 'Facets publishes 62 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application Controller API, Blueprint Designer V2 API, Blueprint Diff API, and 59 more. Tagged areas include Automation, Infrastructure, Orchestration, Platform Engineering, and DevOps.
+overview: 'Facets publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 62 APIs, including Application Controller API, Blueprint Designer V2 API, Blueprint Diff API, and 59 more. Tagged areas include Automation, Infrastructure, Orchestration, Platform Engineering, and DevOps.
 
 
   The Facets catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Facets'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  Facets'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Facets Plans Pricing
   plan_count: 2
@@ -554,23 +584,40 @@ rules:
   slug: facets-rules
 score:
   band: strong
-  composite: 65.0
+  composite: 64.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 57.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.97
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 60.4
+    contract_quality: 60.6
     developer_ergonomics: 66.1
     discoverability: 71.7
-    operational_transparency: 26.3
-  previous_composite: 63.7
+    operational_transparency: 26.2
+  previous_composite: 64.0
   provenance:
     conformance: derived
     contracts:
@@ -585,9 +632,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

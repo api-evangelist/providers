@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-11-06'
+  score: 15.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.pricefinder.com.au/v1
@@ -267,14 +271,14 @@ modified: '2026-07-26'
 name: Pricefinder
 nav: Providers
 network: true
-overview: 'Pricefinder publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appraisals API, Events API, Features API, and 16 more. Tagged areas include Real Estate, Australia, PropTech, Property Data, and Valuation.
+overview: 'Pricefinder publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Appraisals API, Events API, Features API, and 16 more. Tagged areas include Real Estate, Australia, PropTech, Property Data, and Valuation.
 
 
   The Pricefinder catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Pricefinder''s developer surface includes API reference, signup flow, support, documentation, authentication, and 20 more developer resources.'
-random_paper: 11
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -290,19 +294,36 @@ rules:
   slug: pricefinder-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.21
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 39.8
+    contract_quality: 43.4
     developer_ergonomics: 51.8
     discoverability: 66.1
     operational_transparency: 0.0
@@ -313,7 +334,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 35.5
+  previous_composite: 35.2
   provenance:
     conformance: derived
     contracts:
@@ -328,9 +349,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for ecomdly skills and raw markdown endpoints as documented in the developer docs.
@@ -184,7 +188,7 @@ overview: 'ecomdly is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
 
   ecomdly''s developer surface includes authentication, documentation, engineering blog, and 16 more developer resources.'
-random_paper: 9
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -200,21 +204,40 @@ rules:
   slug: ecomdly-com-rules
 score:
   band: emerging
-  composite: 23.8
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 23.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.7
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 18.9
+    contract_quality: 21.1
     developer_ergonomics: 23.8
-    discoverability: 56.7
-    operational_transparency: 5.3
+    discoverability: 66.7
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 23.7
   provenance:
     conformance: derived
     contracts:
@@ -228,20 +251,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Ecomdly Com Authentication
+  name: ecomdly Authentication
   slug: ecomdly-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ecomdly Com Domain Security
+  name: ecomdly Domain Security
   slug: ecomdly-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ecomdly-com

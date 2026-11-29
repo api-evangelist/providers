@@ -24,32 +24,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: mostly
+    operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
+- acting_count: 31
   human_in_the_loop: 3
-  name: Euler Agentic Access
-  operation_count: 91
+  name: Euler Finance Agentic Access
+  operation_count: 138
   slug: euler-agentic-access
-  summary_line: 91 operations · 19 acting · 3 human-in-the-loop
-api_count: 2
+  summary_line: 138 operations · 31 acting · 3 human-in-the-loop
+api_count: 1
 apis:
 - description: An unofficial REST endpoint for fetching USD-denominated asset prices for ERC-20 tokens across supported networks. Accepts chainId and comma-separated asset addresses. Returns prices with 18-decimal p
   name: Euler Off-Chain Prices API
@@ -72,19 +76,9 @@ apis:
   slug: euler-apys-api
 - baseURL: https://v3.euler.finance/v3
   baseurl_source: declared
-  description: Authentication and authorization conventions used across the API, including API keys, admin secrets, and rate-limit behavior.
-  name: Euler Finance Auth API
-  slug: euler-auth-api
-- baseURL: https://v3.euler.finance/v3
-  baseurl_source: declared
   description: Chain inventory and per-chain protocol summaries. These replace ad-hoc chain-level aggregates from legacy APIs with explicit, cacheable resources.
   name: Euler Finance Chains API
   slug: euler-chains-api
-- baseURL: https://v3.euler.finance/v3
-  baseurl_source: declared
-  description: Curator-managed metadata such as labels, descriptions, and visibility controls. This is the operator-owned customization surface in v3.
-  name: Euler Finance Curator API
-  slug: euler-curator-api
 - baseURL: https://v3.euler.finance/v3
   baseurl_source: declared
   description: Euler Earn vault resources and historical data. These endpoints are separate from EVK vaults and should be modeled independently in client code.
@@ -195,7 +189,7 @@ apis:
   description: Controlled GraphQL passthrough endpoints for indexer-backed data exploration and compatibility workflows.
   name: Euler Finance Graph QL API
   slug: euler-graph-ql-api
-artifact_total: 260
+artifact_total: 258
 collections:
 - collection_type: open
   name: Euler Data API (V3) Accounts API
@@ -357,6 +351,11 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.euler.finance/llms-full.txt
+- group: other
+  href: https://artifacts.apis.io/euler/privacy/euler-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/euler-privacy-policy.yml
 created: '2026-06-14'
 description: Euler is a permissionless modular lending protocol that enables users to lend, borrow, and build custom lending markets without limits. The platform provides REST APIs for querying vaults, account positions, interest rates, liquidation thresholds, token prices, APYs, reward campaigns, and lending market analytics across multiple EVM-compatible networks.
 examples:
@@ -981,21 +980,21 @@ modified: '2026-06-14'
 name: Euler Finance
 nav: Providers
 network: true
-overview: 'Euler Finance publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, APYs API, Auth API, and 27 more. Tagged areas include DeFi, Lending, Borrowing, Finance, and Ethereum.
+overview: 'Euler Finance publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Accounts API, APYs API, Chains API, and 25 more. Tagged areas include DeFi, Lending, Borrowing, Finance, and Ethereum.
 
 
   The Euler Finance catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Euler Finance''s developer surface includes authentication, documentation, engineering blog, and 19 more developer resources.'
+  Euler Finance''s developer surface includes authentication, documentation, engineering blog, and 20 more developer resources.'
 plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 2
-  name: Euler V3 Api
+  name: Euler Finance V3 Api
   slug: euler-v3-api
 rules:
 - authorship: generated
@@ -1011,38 +1010,61 @@ rules:
   slug: euler-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.2
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.68
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 49.3
     catalog_earned_first_party: 0.0
     catalog_gap: 65.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 9.8
-    contract_quality: 49.8
+    contract_quality: 54.6
     developer_ergonomics: 28.6
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 33.6
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.7
   provenance:
     agentic_access: derived
     contracts:
       callable: 0.0
       derived: 1
-      marker_coverage: 2.1
-      total: 48
+      marker_coverage: 2.2
+      total: 46
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1050,15 +1072,15 @@ score:
 screenshot: https://apis.io/screenshots/euler/euler-2026-06-20T180844.png
 security:
 - kind: authentication
-  name: Euler Authentication
+  name: Euler Finance Authentication
   slug: euler-authentication
   summary_line: apiKey/http · 5 schemes
 - kind: domain-security
-  name: Euler Domain Security
+  name: Euler Finance Domain Security
   slug: euler-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Euler Vulnerability Disclosure
+  name: Euler Finance Vulnerability Disclosure
   slug: euler-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: euler

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Paytabs Agentic Access
+  name: PayTabs Agentic Access
   operation_count: 2
   slug: paytabs-agentic-access
   summary_line: 2 operations · 1 acting
@@ -53,11 +57,21 @@ apis:
   baseurl_source: declared
   description: Create and manage transactions.
   name: PayTabs Payments API
+  phrasing_intents:
+  - id: createPaymentRequest
+    intent: Start a payment or act on a transaction
+    question: How do I start a hosted card payment page for a cart with PayTabs?
+  phrasing_ops: 1
   slug: paytabs-payments-api
 - baseURL: https://secure.paytabs.com
   baseurl_source: declared
   description: Query and manage existing transactions.
   name: PayTabs Transactions API
+  phrasing_intents:
+  - id: queryTransaction
+    intent: Check the status of a transaction
+    question: What is the current state of a transaction I already ran?
+  phrasing_ops: 1
   slug: paytabs-transactions-api
 artifact_total: 19
 asyncapis:
@@ -275,12 +289,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/paytabs/terms/paytabs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paytabs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paytabs/privacy/paytabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paytabs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/paytabs/compliance/paytabs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/paytabs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/paytabs/eligibility/paytabs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paytabs-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/paytabs/data-license/paytabs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/paytabs-data-license.yml
 created: '2026-07-17'
 description: PayTabs is a Saudi-built payment orchestration and gateway provider serving merchants across MENA. The PT2 REST API accepts cards and local methods (mada, Meeza, KNET, OmanNet, Benefit, STC Pay, urpay) plus Apple Pay, Google Pay and Samsung Pay through hosted, managed and own-form flows, with tokenization, recurring billing and invoicing. The API is served on region-specific hosts and authenticated with a merchant server key.
 finops:
 - has_sources: true
   method: derived
-  name: Paytabs Finops
+  name: PayTabs Finops
   primary_unit: transaction
   service_category: ''
   slug: paytabs-finops
@@ -291,21 +330,21 @@ modified: '2026-07-17'
 name: PayTabs
 nav: Providers
 network: true
-overview: 'PayTabs publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Payments API and Transactions API. Tagged areas include Payments, Payment Gateway, Fintech, MENA, and Saudi Arabia.
+overview: 'PayTabs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Payments API and Transactions API. Tagged areas include Payments, Payment Gateway, Fintech, MENA, and Saudi Arabia.
 
 
   The PayTabs catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  PayTabs'' developer surface includes authentication, documentation, engineering blog, getting-started guide, API reference, support, pricing, and 36 more developer resources.'
+  PayTabs'' developer surface includes authentication, documentation, engineering blog, getting-started guide, API reference, support, pricing, and 41 more developer resources.'
 plans:
-- name: Paytabs Plans Pricing
+- name: PayTabs Plans Pricing
   plan_count: 5
   slug: paytabs-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Paytabs Rate Limits
+  name: PayTabs Rate Limits
   slug: paytabs-rate-limits
 rules:
 - authorship: generated
@@ -322,9 +361,26 @@ rules:
   slug: paytabs-rules
 score:
   band: exemplar
-  composite: 67.3
+  composite: 67.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 19.5
+      score: 44.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.42
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
@@ -332,12 +388,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 31.8
     contract_quality: 55.2
     developer_ergonomics: 78.0
     discoverability: 66.1
-    operational_transparency: 34.2
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -346,7 +402,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 67.3
+  previous_composite: 67.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -363,8 +419,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 44.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -372,19 +428,19 @@ score:
 screenshot: https://apis.io/screenshots/paytabs/paytabs-2026-08-07T191705.png
 security:
 - kind: authentication
-  name: Paytabs Authentication
+  name: PayTabs Authentication
   slug: paytabs-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Paytabs Domain Security
+  name: PayTabs Domain Security
   slug: paytabs-domain-security
   summary_line: no transport/DNS hardening detected
 - kind: vulnerability-disclosure
-  name: Paytabs Vulnerability Disclosure
+  name: PayTabs Vulnerability Disclosure
   slug: paytabs-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Paytabs Trust Center
+  name: PayTabs Trust Center
   slug: paytabs-trust-center
   summary_line: PCI DSS Level 1, EMV 3-D Secure 2 (Modirum), mada / Saudi National Payment Gateway certified
 skill_count: 3

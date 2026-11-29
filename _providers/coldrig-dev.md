@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,12 +11,14 @@ access_model:
   source:
   - plans
   - authentication
+  - scopes
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,31 +27,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 55.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 41
-  human_in_the_loop: 3
-  name: Coldrig Dev Agentic Access
+  human_in_the_loop: 2
+  name: Coldrig Agentic Access
   operation_count: 64
   slug: coldrig-dev-agentic-access
-  summary_line: 64 operations · 41 acting · 3 human-in-the-loop
+  summary_line: 64 operations · 41 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.coldrig.dev
@@ -112,7 +118,7 @@ apis:
   description: The webhooks API from Coldrig — 2 operation(s) for webhooks.
   name: Coldrig Webhooks API
   slug: coldrig-dev-webhooks-api
-artifact_total: 30
+artifact_total: 70
 common:
 - group: agent
   href: https://artifacts.apis.io/coldrig-dev/agentic-access/coldrig-dev-agentic-access.yml
@@ -257,28 +263,141 @@ common:
   title: ''
   type: Website
   url: https://coldrig.dev/
+- group: commercial
+  href: https://artifacts.apis.io/coldrig-dev/terms/coldrig-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coldrig-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coldrig-dev/privacy/coldrig-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coldrig-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coldrig-dev/eligibility/coldrig-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coldrig-dev-eligibility.yml
 created: '2026-11-04'
 description: Coldrig provides AI-powered cold email infrastructure, enabling agents to manage domains, mailboxes, warmup, campaigns, and automated replies. The platform integrates with AI models like Codex, Claude Code, and Cursor, offering a unified system for outreach automation and response handling. It aims to simplify cold outreach for developers and marketers by leveraging advanced language models to generate personalized email content and manage campaign workflows.
+finops:
+- has_sources: true
+  method: derived
+  name: Coldrig Finops
+  primary_unit: seat
+  service_category: ''
+  slug: coldrig-dev-finops
+  template: false
 image: https://coldrig.dev/assets/og-image.png
 json_schemas:
+- name: AckMessageResult
+  property_count: 2
+  slug: coldrig-dev-ack-message-result
+- name: ActivityPage
+  property_count: 2
+  slug: coldrig-dev-activity-page
 - name: CampaignPreview
   property_count: 10
   slug: coldrig-dev-campaign-preview
+- name: CancelResult
+  property_count: 5
+  slug: coldrig-dev-cancel-result
+- name: CheckoutResult
+  property_count: 4
+  slug: coldrig-dev-checkout-result
+- name: ContactOperatorInput
+  property_count: 2
+  slug: coldrig-dev-contact-operator-input
+- name: ContactOperatorResult
+  property_count: 3
+  slug: coldrig-dev-contact-operator-result
+- name: DashboardSessionInput
+  property_count: 1
+  slug: coldrig-dev-dashboard-session-input
+- name: DashboardViewCreateInput
+  property_count: 3
+  slug: coldrig-dev-dashboard-view-create-input
+- name: DashboardViewDetail
+  property_count: 9
+  slug: coldrig-dev-dashboard-view-detail
+- name: DashboardViewSummary
+  property_count: 7
+  slug: coldrig-dev-dashboard-view-summary
+- name: DashboardViewUpdateInput
+  property_count: 4
+  slug: coldrig-dev-dashboard-view-update-input
 - name: LaunchCampaignInput
   property_count: 12
   slug: coldrig-dev-launch-campaign-input
 - name: LaunchedCampaign
   property_count: 11
   slug: coldrig-dev-launched-campaign
+- name: LeadDispositionView
+  property_count: 6
+  slug: coldrig-dev-lead-disposition-view
 - name: LeadInput
   property_count: 5
   slug: coldrig-dev-lead-input
+- name: LeadListPage
+  property_count: 2
+  slug: coldrig-dev-lead-list-page
 - name: MailboxBilling
   property_count: 5
   slug: coldrig-dev-mailbox-billing
+- name: MarkInput
+  property_count: 1
+  slug: coldrig-dev-mark-input
+- name: MessageListPage
+  property_count: 2
+  slug: coldrig-dev-message-list-page
+- name: ReplyInput
+  property_count: 1
+  slug: coldrig-dev-reply-input
+- name: ReplyResult
+  property_count: 2
+  slug: coldrig-dev-reply-result
 - name: SetupInfrastructureInput
   property_count: 13
   slug: coldrig-dev-setup-infrastructure-input
+- name: SignupInput
+  property_count: 3
+  slug: coldrig-dev-signup-input
+- name: SubmitFeedbackInput
+  property_count: 2
+  slug: coldrig-dev-submit-feedback-input
+- name: SubmitFeedbackResult
+  property_count: 2
+  slug: coldrig-dev-submit-feedback-result
+- name: SuppressLeadInput
+  property_count: 3
+  slug: coldrig-dev-suppress-lead-input
+- name: SuppressLeadResult
+  property_count: 2
+  slug: coldrig-dev-suppress-lead-result
+- name: ThreadLabelInput
+  property_count: 1
+  slug: coldrig-dev-thread-label-input
+- name: UpdateLeadInput
+  property_count: 6
+  slug: coldrig-dev-update-lead-input
+- name: WebhookCreateInput
+  property_count: 4
+  slug: coldrig-dev-webhook-create-input
+- name: WebhookCreateResponse
+  property_count: 10
+  slug: coldrig-dev-webhook-create-response
+- name: WebhookDetail
+  property_count: 3
+  slug: coldrig-dev-webhook-detail
+- name: WebhookSummary
+  property_count: 9
+  slug: coldrig-dev-webhook-summary
+- name: WebhookUpdateInput
+  property_count: 4
+  slug: coldrig-dev-webhook-update-input
+- name: WebhookUpdateResponse
+  property_count: 10
+  slug: coldrig-dev-webhook-update-response
 jsonld:
 - class_count: 76
   name: Coldrig Dev Context
@@ -289,18 +408,22 @@ modified: '2026-11-04'
 name: Coldrig
 nav: Providers
 network: true
-overview: 'Coldrig publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Bootstrap API, Byo Domains API, and 9 more. Tagged areas include Cold Email, Outreach, AI Agents, and Email Infrastructure.
+overview: 'Coldrig publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Account API, Bootstrap API, Byo Domains API, and 9 more. Tagged areas include Cold Email, Outreach, AI Agents, and Email Infrastructure.
 
 
   The Coldrig catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Coldrig''s developer surface includes authentication, support, signup flow, pricing, documentation, getting-started guide, API reference, and 24 more developer resources.'
+  Coldrig''s developer surface includes authentication, support, signup flow, pricing, documentation, getting-started guide, API reference, and 27 more developer resources.'
 plans:
-- name: Coldrig Dev Plans Pricing
+- name: Coldrig Plans Pricing
   plan_count: 4
   slug: coldrig-dev-plans-pricing
-random_paper: 0
+random_paper: 12
+rate_limits:
+- limit_count: 5
+  name: Coldrig Rate Limits
+  slug: coldrig-dev-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -314,23 +437,47 @@ rules:
     info: 1
     warn: 11
   slug: coldrig-dev-rules
+scopes:
+- name: Coldrig Scopes
+  scope_count: 2
+  slug: coldrig-dev-scopes
+  summary_line: 2 scopes
 score:
-  band: strong
-  composite: 60.1
+  band: exemplar
+  composite: 67.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 62.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.67
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.8
-    catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    artifact_dirs: 39
+    catalog_earned: 84.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 6.5
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 35.6
-    contract_quality: 63.4
+    contract_quality: 70.2
     developer_ergonomics: 47.0
-    discoverability: 57.1
-    operational_transparency: 26.3
+    discoverability: 64.3
+    operational_transparency: 52.4
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -346,38 +493,52 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Coldrig Dev Authentication
+  name: Coldrig Authentication
   slug: coldrig-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Coldrig Dev Domain Security
+  name: Coldrig Domain Security
   slug: coldrig-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Coldrig Dev Vulnerability Disclosure
+  name: Coldrig Vulnerability Disclosure
   slug: coldrig-dev-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Coldrig Dev Trust Center
+  name: Coldrig Trust Center
   slug: coldrig-dev-trust-center
-  summary_line: SOC 2, ISO 27001
-skill_count: 4
+  summary_line: trust center published
+skill_count: 11
 skills:
+- name: bring-your-own-domain
+  slug: coldrig-dev-bring-your-own-domain
+- name: coldrig-dev-go-live-and-manage-billing
+  slug: coldrig-dev-go-live-and-manage-billing
 - name: coldrig-dev-handle-messages
   slug: coldrig-dev-handle-messages
+- name: launch-and-monitor-campaign
+  slug: coldrig-dev-launch-and-monitor-campaign
 - name: coldrig-dev-manage-webhook-subscription
   slug: coldrig-dev-manage-webhook-subscription
+- name: provision-sending-infrastructure
+  slug: coldrig-dev-provision-sending-infrastructure
+- name: push-events-to-webhook
+  slug: coldrig-dev-push-events-to-webhook
 - name: coldrig-dev-reply-to-thread
   slug: coldrig-dev-reply-to-thread
+- name: coldrig-dev-run-the-test-mode-demo
+  slug: coldrig-dev-run-the-test-mode-demo
+- name: triage-replies
+  slug: coldrig-dev-triage-replies
 - name: coldrig-dev-view-billing
   slug: coldrig-dev-view-billing
 slug: coldrig-dev

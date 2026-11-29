@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 50
+- acting_count: 49
   human_in_the_loop: 0
-  name: Instill Ai Agentic Access
+  name: Instill AI Agentic Access
   operation_count: 102
   slug: instill-ai-agentic-access
-  summary_line: 102 operations · 50 acting
+  summary_line: 102 operations · 49 acting
 api_count: 1
 apis:
 - baseURL: https://api.instill-ai.com
@@ -374,14 +378,14 @@ modified: '2026-10-09'
 name: Instill AI
 nav: Providers
 network: true
-overview: 'Instill AI publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifact API, Connection API, Integration API, and 4 more. Tagged areas include Company, Artificial Intelligence, Unstructured Data, Data Pipeline, and RAG.
+overview: 'Instill AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Artifact API, Connection API, Integration API, and 4 more. Tagged areas include Company, Artificial Intelligence, Unstructured Data, Data Pipeline, and RAG.
 
 
   The Instill AI catalog on APIs.io includes 2 Spectral governance rulesets.
 
 
   Instill AI''s developer surface includes CLI, authentication, documentation, API reference, and 53 more developer resources.'
-random_paper: 6
+random_paper: 0
 rules:
 - authorship: provider
   effective_rule_count: 41
@@ -409,23 +413,40 @@ rules:
   slug: instill-ai-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 15.1
+      score: 14.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.22
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 42.8
+    artifact_dirs: 26
+    catalog_earned: 40.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
+    catalog_gap: 74.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: 0.0
   facets:
-    access_clarity: 3.9
-    contract_governance: 22.0
-    contract_quality: 47.8
-    developer_ergonomics: 41.1
-    discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 34.3
+    access_clarity: 6.4
+    contract_governance: 14.4
+    contract_quality: 52.0
+    developer_ergonomics: 49.4
+    discoverability: 85.0
+    operational_transparency: 4.8
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -441,9 +462,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -451,11 +472,11 @@ score:
 screenshot: https://apis.io/screenshots/instill-ai/instill-ai-2026-10-11T105750.png
 security:
 - kind: authentication
-  name: Instill Ai Authentication
+  name: Instill AI Authentication
   slug: instill-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Instill Ai Domain Security
+  name: Instill AI Domain Security
   slug: instill-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

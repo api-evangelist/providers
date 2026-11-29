@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: River's GraphQL data API secured with OAuth 2.0 authorization-code + PKCE and OpenID Connect. Read scopes cover account balances, transactions, identity, and payment networks.
@@ -137,6 +141,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/river-financial-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/river-financial/terms/river-financial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/river-financial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/river-financial/privacy/river-financial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/river-financial-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/river-financial/compliance/river-financial-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/river-financial-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/river-financial/eligibility/river-financial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/river-financial-eligibility.yml
 created: '2026-07-17'
 description: 'River Financial Inc. (river.com) is a regulated U.S.-based Bitcoin brokerage and bank for long-term investors, operating under NMLS ID #1906809. Customers can buy, sell, send, and receive bitcoin, get paid in bitcoin via direct deposit, and earn interest on cash balances paid in bitcoin. River holds 100% of customer bitcoin in full-reserve multisig cold storage, publishes monthly third-party Proof of Reserves attestations, and provides FDIC insurance on cash up to $250,000 through partner bank Lead Bank. River exposes a GraphQL data API at https://river.com/api secured by an OAuth 2.0 authorization-code + PKCE flow with OpenID Connect discovery (balances, transactions, identity, and payment network read scopes). Surfaced as a polychain portfolio company and enriched from River''s public well-known, OIDC, and security surfaces.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/river-financial.png
@@ -148,8 +172,8 @@ network: true
 overview: 'River Financial is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Bitcoin Services, Cryptocurrency, Financial Services, and Banking.
 
 
-  River Financial''s developer surface includes support, signup flow, authentication, and 17 more developer resources.'
-random_paper: 18
+  River Financial''s developer surface includes support, signup flow, authentication, and 21 more developer resources.'
+random_paper: 22
 scopes:
 - name: River Financial Scopes
   scope_count: 6
@@ -157,9 +181,20 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: thin
-  composite: 28.2
+  composite: 29.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.2
+      facet: regulatory
+      mean: 20.4
+      score: 41.7
+      weight: 0.15
+    base: 26.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.54
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -167,18 +202,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 28.2
+  previous_composite: 29.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -188,8 +223,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 41.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

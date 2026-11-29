@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 17
+- acting_count: 16
   human_in_the_loop: 5
-  name: Videosdk Agentic Access
+  name: VideoSDK Agentic Access
   operation_count: 36
   slug: videosdk-agentic-access
-  summary_line: 36 operations · 17 acting · 5 human-in-the-loop
+  summary_line: 36 operations · 16 acting · 5 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.videosdk.live
@@ -183,6 +187,11 @@ common:
   title: ''
   type: FinOps
   url: finops/videosdk-finops.yml
+- group: other
+  href: https://artifacts.apis.io/videosdk/compliance/videosdk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/videosdk-compliance.yml
 created: '2026-06-13'
 description: Real-time voice, video, and AI agent platform for developers. VideoSDK provides REST and WebSocket APIs for building video conferencing, live streaming, interactive broadcast applications, and real-time AI agent integrations with SDKs for JavaScript, React, Flutter, React Native, Android, and iOS.
 examples:
@@ -204,7 +213,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Videosdk Finops
+  name: VideoSDK Finops
   primary_unit: ''
   service_category: ''
   slug: videosdk-finops
@@ -236,21 +245,21 @@ modified: '2026-06-13'
 name: VideoSDK
 nav: Providers
 network: true
-overview: 'VideoSDK publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including HLS Streaming API, Participant Recordings API, Recordings API, and 4 more. Tagged areas include Video, Audio, WebRTC, Real-Time Communication, and Live Streaming.
+overview: 'VideoSDK publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including HLS Streaming API, Participant Recordings API, Recordings API, and 4 more. Tagged areas include Video, Audio, WebRTC, Real-Time Communication, and Live Streaming.
 
 
   The VideoSDK catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  VideoSDK''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
+  VideoSDK''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
-- name: Videosdk Plans Pricing
+- name: VideoSDK Plans Pricing
   plan_count: 3
   slug: videosdk-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Videosdk Rate Limits
+  name: VideoSDK Rate Limits
   slug: videosdk-rate-limits
 rules:
 - authorship: generated
@@ -266,9 +275,26 @@ rules:
   slug: videosdk-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.4
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.04
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
@@ -276,13 +302,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 57.4
+    contract_quality: 62.7
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 35.4
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 37.0
   provenance:
     agentic_access: derived
     contracts:
@@ -296,8 +322,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -305,19 +331,19 @@ score:
 screenshot: https://apis.io/screenshots/videosdk/videosdk-2026-06-20T201124.png
 security:
 - kind: authentication
-  name: Videosdk Authentication
+  name: VideoSDK Authentication
   slug: videosdk-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Videosdk Domain Security
+  name: VideoSDK Domain Security
   slug: videosdk-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Videosdk Vulnerability Disclosure
+  name: VideoSDK Vulnerability Disclosure
   slug: videosdk-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Videosdk Trust Center
+  name: VideoSDK Trust Center
   slug: videosdk-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: videosdk

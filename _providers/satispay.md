@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.2
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://authservices.satispay.com/g_business/v1
@@ -49,8 +53,8 @@ apis:
   description: The Authentication Keys API from Satispay — 1 operation(s) for authentication keys.
   name: Satispay Authentication Keys API
   slug: satispay-authentication-keys-api
-- baseURL: https://authservices.satispay.com/g_business/v1
-  baseurl_source: declared
+- baseURL: https://authservices.satispay.com
+  baseurl_source: contract
   description: The G Business API from Satispay — 13 operation(s) for g business.
   name: Satispay G Business API
   slug: satispay-g-business-api
@@ -75,6 +79,11 @@ asyncapis:
   name: Satispay Webhooks
   slug: satispay-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/satispay/capabilities/satispay-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/satispay-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/satispay/security/satispay-vulnerability-disclosure.yml
   title: ''
@@ -279,13 +288,13 @@ modified: '2026-08-26'
 name: Satispay
 nav: Providers
 network: true
-overview: 'Satispay publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication Keys API, G Business API, Payments API, and 2 more. Tagged areas include Payments, Mobile Payments, Fintech, E-Money, and E-Commerce.
+overview: 'Satispay publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authentication Keys API, G Business API, Payments API, and 2 more. Tagged areas include Payments, Mobile Payments, Fintech, E-Money, and E-Commerce.
 
 
   The Satispay catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Satispay''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 33 more developer resources.'
+  Satispay''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 34 more developer resources.'
 plans:
 - name: Satispay Plans Pricing
   plan_count: 8
@@ -293,7 +302,7 @@ plans:
 - name: Satispay Price Estimates
   plan_count: 0
   slug: satispay-price-estimates
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Satispay Rate Limits
@@ -313,22 +322,39 @@ rules:
   slug: satispay-rules
 score:
   band: strong
-  composite: 57.4
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.03
+      facet: regulatory
+      mean: 19.5
+      score: 33.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.07
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 53.1
+    contract_quality: 54.9
     developer_ergonomics: 73.2
     discoverability: 80.0
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -337,7 +363,13 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 53.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.1
   provenance:
     conformance: derived
     contracts:
@@ -353,8 +385,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 33.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

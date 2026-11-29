@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Splunk SOAR REST API creates, updates, queries and selectively removes the objects the platform automates against — containers, artifacts, playbooks, action runs, apps, assets, CEF fields, indicat
@@ -47,6 +51,26 @@ apis:
   slug: splunk-soar-rest-api
 artifact_total: 9
 common:
+- group: commercial
+  href: https://artifacts.apis.io/splunk-soar/finops/splunk-soar-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/splunk-soar-finops.yml
+- group: other
+  href: https://artifacts.apis.io/splunk-soar/hosts/splunk-soar-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/splunk-soar-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/splunk-soar/integrations/splunk-soar-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/splunk-soar-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/splunk-soar/vendors/splunk-soar-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/splunk-soar-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -204,17 +228,34 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/splunk-soar-security.txt
-- group: agent
-  href: https://artifacts.apis.io/splunk-soar/llms/splunk-soar-llms.txt
+- group: operate
+  href: https://artifacts.apis.io/splunk-soar/deprecation/splunk-soar-deprecation-policy.yml
   title: ''
-  type: LLMsTxt
-  url: llms/splunk-soar-llms.txt
+  type: DeprecationSchedule
+  url: deprecation/splunk-soar-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/splunk-soar/compliance/splunk-soar-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/splunk-soar-compliance.yml
+coverage:
+  checked: '2026-11-25'
+  detail: Splunk SOAR's REST API reference on help.splunk.com is public HTML only, served per customer tenant at https://{soar-host}/rest, with no OpenAPI, AsyncAPI, MCP or agent card published on any Splunk host probed.
+  evidence:
+  - status: 302
+    url: https://help.splunk.com/en/splunk-soar/soar-cloud/rest-api-reference
+  - status: 200
+    url: https://help.splunk.com/en/splunk-soar/soar-cloud/rest-api-reference/using-the-splunk-soar-rest-api/using-the-rest-api-reference-for-splunk-soar-cloud
+  - status: 200
+    url: https://www.splunk.com/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-08-19'
 description: Splunk SOAR, built on the Phantom platform Splunk acquired in 2018 and now part of Cisco through the 2024 Splunk acquisition, is a security orchestration, automation and response platform. It runs playbooks across hundreds of connected security tools, and exposes a REST API for containers, artifacts, playbooks, actions, assets, indicators, evidence, vault files, workbooks and case management, served from each customer's own tenant at https://{soar-host}/rest/ rather than a shared API host. Authentication is HTTP Basic or a ph-auth-token automation token. Splunk publishes a documented app/connector SDK on PyPI with the soarapps CLI, a first-party VS Code extension, and 529 open connector repositories, but no anonymously fetchable OpenAPI document, no MCP server for SOAR, and no published rate limits or pricing.
 finops:
 - has_sources: true
   method: derived
-  name: Splunk Soar Finops
+  name: Splunk SOAR Finops
   primary_unit: host
   service_category: ''
   slug: splunk-soar-finops
@@ -228,24 +269,35 @@ network: true
 overview: 'Splunk SOAR is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Security, SOAR, Automation, Orchestration, and Incident Response.
 
 
-  Splunk SOAR''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 29 more developer resources.'
+  Splunk SOAR''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
 plans:
-- name: Splunk Soar Plans Pricing
+- name: Splunk SOAR Plans Pricing
   plan_count: 15
   slug: splunk-soar-plans-pricing
-- name: Splunk Soar Price Estimates
+- name: Splunk SOAR Price Estimates
   plan_count: 0
   slug: splunk-soar-price-estimates
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Splunk Soar Rate Limits
+  name: Splunk SOAR Rate Limits
   slug: splunk-soar-rate-limits
 score:
   band: developing
-  composite: 52.6
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 46.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.02
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -253,13 +305,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 52.6
+    operational_transparency: 47.6
+  previous_composite: 50.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -269,8 +321,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -279,19 +331,19 @@ score:
 screenshot: https://apis.io/screenshots/splunk-soar/splunk-soar-2026-09-02T160631.png
 security:
 - kind: authentication
-  name: Splunk Soar Authentication
+  name: Splunk SOAR Authentication
   slug: splunk-soar-authentication
   summary_line: http/apiKey · 2 schemes
 - kind: domain-security
-  name: Splunk Soar Domain Security
+  name: Splunk SOAR Domain Security
   slug: splunk-soar-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Splunk Soar Vulnerability Disclosure
+  name: Splunk SOAR Vulnerability Disclosure
   slug: splunk-soar-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Splunk Soar Trust Center
+  name: Splunk SOAR Trust Center
   slug: splunk-soar-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
 slug: splunk-soar

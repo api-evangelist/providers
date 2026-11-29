@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -93,6 +97,31 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UCuTYyXkncNQce5w732w5psA
+- group: commercial
+  href: https://artifacts.apis.io/fueloyal/terms/fueloyal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fueloyal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fueloyal/privacy/fueloyal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fueloyal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fueloyal/eligibility/fueloyal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fueloyal-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fueloyal/ai-preferences/fueloyal-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fueloyal-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fueloyal/data-license/fueloyal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fueloyal-data-license.yml
 created: '2026-07-17'
 description: Fueloyal is an automotive IoT and connected-vehicle platform company that builds proprietary IoT gateway hardware and software for fleet management, fuel management, predictive maintenance, dual dash cameras, EV services, and OEM connected-vehicle solutions. Its products help fleets and vehicle manufacturers monitor, connect, and service vehicles, with an OEM connected-platform and marketplace for delivering connected-vehicle services and mobile apps. Backed by Techstars, Fueloyal was added to the API Evangelist network as a company profile; no public developer portal, API documentation, or machine-readable API specification was found during enrichment.
 image: https://www.fueloyal.com/wp-content/uploads/2020/10/social_share_home.jpg
@@ -104,13 +133,24 @@ network: true
 overview: 'Fueloyal is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fleet Management, Connected Vehicles, IoT, and Automotive.
 
 
-  Fueloyal''s developer surface includes engineering blog, support, pricing, signup flow, YouTube channel, and 8 more developer resources.'
-random_paper: 1
+  Fueloyal''s developer surface includes engineering blog, support, pricing, signup flow, YouTube channel, and 13 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 15.0
+  composite: 15.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 16.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.37
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -118,21 +158,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 15.0
+  previous_composite: 15.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

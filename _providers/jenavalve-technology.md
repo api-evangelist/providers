@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.3
-  scored_at: '2026-11-06'
+  score: 7.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the JenaValve Technology website at jenavalve.com: the route index of the site''s content management system, catalogued as one site surface rather than as sep'
@@ -180,6 +184,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/jenavalve-technology-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/jenavalve-technology/terms/jenavalve-technology-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jenavalve-technology-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jenavalve-technology/privacy/jenavalve-technology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jenavalve-technology-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jenavalve-technology/eligibility/jenavalve-technology-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jenavalve-technology-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jenavalve-technology/ai-preferences/jenavalve-technology-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jenavalve-technology-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jenavalve-technology/data-license/jenavalve-technology-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jenavalve-technology-data-license.yml
 created: '2026-08-04'
 description: JenaValve Technology, Inc. is a privately held medical-device company headquartered at 4 Cromwell, Irvine, California, with an EU headquarters in the Central Tower, Landsberger Str. 110, Munich and a UK office at Unit 9A Astley Way, Swillington, Leeds. Founded in 2006 on a concept developed in 1995 by Professors Hans Figulla and Markus Ferrari, it develops the Trilogy Heart Valve System, a transcatheter aortic valve replacement (TAVR) device purpose-built for the minimally invasive treatment of severe aortic regurgitation (AR) as well as aortic stenosis (AS), delivered transfemorally and transapically with a porcine pericardial valve. The system carries a CE mark and is an investigational device in the United States, supported by the ALIGN-AR and ARTIST clinical studies and the JENA-VAD registry. The company has raised roughly $364 million across 13 rounds from investors including Bain Capital Life Sciences, the Qatar Investment Authority, Pictet Alternative Advisors, Innovatus
   Capital Partners and Peijia Medical. JenaValve operates no developer API programme — there is no developer portal, no API documentation, no keys, no SDKs, no CLI, no MCP server, no agent card, no changelog and no status page, and no developer, api, docs, status or trust subdomain resolves. Its two corporate WordPress sites do each serve an anonymously readable REST API, and on both of them the standard content collections are wide open while the administrative routes are correctly locked to 401.
@@ -195,8 +224,8 @@ overview: 'JenaValve Technology is listed with 2 APIs on the [APIs.io](https://a
   The JenaValve Technology catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  JenaValve Technology''s developer surface includes engineering blog, product news, support, documentation, authentication, and 24 more developer resources.'
-random_paper: 21
+  JenaValve Technology''s developer surface includes engineering blog, product news, support, documentation, authentication, and 29 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -211,24 +240,35 @@ rules:
     warn: 4
   slug: jenavalve-technology-rules
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 27.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.1
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 57.1
+    access_clarity: 65.2
     contract_governance: 18.2
-    contract_quality: 1.7
-    developer_ergonomics: 25.6
+    contract_quality: 2.0
+    developer_ergonomics: 30.4
     discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 25.2
+  previous_composite: 28.1
   provenance:
     conformance: derived
     contracts:
@@ -242,9 +282,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -253,11 +293,11 @@ score:
 screenshot: https://apis.io/screenshots/jenavalve-technology/jenavalve-technology-2026-08-07T170957.png
 security:
 - kind: authentication
-  name: Jenavalve Technology Authentication
+  name: JenaValve Technology Authentication
   slug: jenavalve-technology-authentication
   summary_line: none/http · 2 schemes
 - kind: domain-security
-  name: Jenavalve Technology Domain Security
+  name: JenaValve Technology Domain Security
   slug: jenavalve-technology-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

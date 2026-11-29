@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Beatoven Agentic Access
+  name: Beatoven.ai Agentic Access
   operation_count: 2
   slug: beatoven-agentic-access
   summary_line: 2 operations · 1 acting
@@ -188,17 +192,42 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/beatoven_ai
+- group: commercial
+  href: https://artifacts.apis.io/beatoven/terms/beatoven-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beatoven-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beatoven/privacy/beatoven-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beatoven-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beatoven/eligibility/beatoven-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beatoven-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beatoven/ai-preferences/beatoven-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beatoven-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/beatoven/data-license/beatoven-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beatoven-data-license.yml
 created: '2026-05-24'
 description: Beatoven.ai is an Indian generative-music startup (Bengaluru, founded 2021) building text-to-music and text-to-sound-effects models for video creators, podcasters, game developers, and brands. Its Maestro Music and Maestro SFX models render royalty-free background tracks and foley from natural-language prompts, with downloads delivered as mp3, aac, or wav plus separately rendered stems (bass, chords, melody, percussion). Beatoven is Fairly Trained certified - musicians whose work appears in the training corpus receive equitable compensation. The company exposes a public REST Composition API (public-api.beatoven.ai) plus an open-source Python SDK (github.com/Beatoven/public-api), a Make.com integration, and a self-serve API dashboard. The company has raised an ~$1.3M pre-Series A led by Capital 2B and IvyCap Ventures, claims 2M+ creators and 15M+ tracks generated, and reports 96% of its revenue from international markets.
 examples:
 - key_count: 3
-  name: Beatoven Compose Request Example
+  name: Beatoven.ai Compose Request Example
   slug: beatoven-compose-request-example
 - key_count: 2
-  name: Beatoven Compose Response Example
+  name: Beatoven.ai Compose Response Example
   slug: beatoven-compose-response-example
 - key_count: 2
-  name: Beatoven Task Status Response Example
+  name: Beatoven.ai Task Status Response Example
   slug: beatoven-task-status-response-example
 features:
 - Maestro Music - text-to-music generation rendered as mp3, aac, or wav
@@ -216,7 +245,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Beatoven Finops
+  name: Beatoven.ai Finops
   primary_unit: minute
   service_category: AI and Machine Learning
   slug: beatoven-finops
@@ -239,21 +268,21 @@ modified: '2026-05-24'
 name: Beatoven.ai
 nav: Providers
 network: true
-overview: 'Beatoven.ai publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Tasks API and Tracks API. Tagged areas include Artificial Intelligence, Music, Music Generation, Generative Audio, and Text-to-Music.
+overview: 'Beatoven.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Tasks API and Tracks API. Tagged areas include Artificial Intelligence, Music, Music Generation, Generative Audio, and Text-to-Music.
 
 
   The Beatoven.ai catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Beatoven.ai''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, code examples, engineering blog, and 20 more developer resources.'
+  Beatoven.ai''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, code examples, engineering blog, and 25 more developer resources.'
 plans:
-- name: Beatoven Plans Pricing
+- name: Beatoven.ai Plans Pricing
   plan_count: 5
   slug: beatoven-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Beatoven Rate Limits
+  name: Beatoven.ai Rate Limits
   slug: beatoven-rate-limits
 rules:
 - authorship: unmarked
@@ -281,9 +310,26 @@ rules:
   slug: beatoven-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 44.6
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.77
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 27
     catalog_earned: 61.5
     catalog_earned_first_party: 0.0
     catalog_gap: 53.5
@@ -291,12 +337,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 13.6
-    contract_quality: 64.0
+    contract_quality: 71.7
     developer_ergonomics: 50.0
-    discoverability: 66.1
-    operational_transparency: 2.6
+    discoverability: 73.2
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -304,7 +350,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 44.6
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     contracts:
@@ -317,20 +363,20 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 security:
 - kind: authentication
-  name: Beatoven Authentication
+  name: Beatoven.ai Authentication
   slug: beatoven-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Beatoven Domain Security
+  name: Beatoven.ai Domain Security
   slug: beatoven-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: beatoven

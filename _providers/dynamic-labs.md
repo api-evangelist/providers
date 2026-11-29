@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,32 +24,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 186
-  human_in_the_loop: 20
-  name: Dynamic Labs Agentic Access
-  operation_count: 294
+- acting_count: 231
+  human_in_the_loop: 23
+  name: Dynamic Agentic Access
+  operation_count: 376
   slug: dynamic-labs-agentic-access
-  summary_line: 294 operations · 186 acting · 20 human-in-the-loop
-api_count: 31
+  summary_line: 376 operations · 231 acting · 23 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://app.dynamicauth.com/api/v0
   baseurl_source: declared
@@ -194,6 +198,7 @@ apis:
   slug: dynamic-labs-projects-api
 - baseURL: https://app.dynamicauth.com/api/v0
   baseurl_source: declared
+  conformant_ops: 1
   description: The SDK API from Dynamic — 124 operation(s) for sdk.
   name: Dynamic SDK API
   slug: dynamic-labs-sdk-api
@@ -207,11 +212,6 @@ apis:
   description: The Sessions API from Dynamic — 3 operation(s) for sessions.
   name: Dynamic Sessions API
   slug: dynamic-labs-sessions-api
-- baseURL: https://app.dynamicauth.com/api/v0
-  baseurl_source: declared
-  description: The Settings API from Dynamic — 9 operation(s) for settings.
-  name: Dynamic Settings API
-  slug: dynamic-labs-settings-api
 - baseURL: https://app.dynamicauth.com/api/v0
   baseurl_source: declared
   description: The TestAccount API from Dynamic — 1 operation(s) for testaccount.
@@ -234,11 +234,6 @@ apis:
   slug: dynamic-labs-walletconnect-api
 - baseURL: https://app.dynamicauth.com/api/v0
   baseurl_source: declared
-  description: Gate authentication with allowlists.
-  name: Dynamic Allow Lists API
-  slug: dynamic-labs-allow-lists-api
-- baseURL: https://app.dynamicauth.com/api/v0
-  baseurl_source: declared
   description: The Custom Hostnames API from Dynamic — 2 operation(s) for custom hostnames.
   name: Dynamic Custom Hostnames API
   slug: dynamic-labs-custom-hostnames-api
@@ -252,7 +247,97 @@ apis:
   description: The User API Tokens API from Dynamic — 2 operation(s) for user api tokens.
   name: Dynamic User API Tokens API
   slug: dynamic-labs-user-api-tokens-api
-artifact_total: 61
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: Manage admin action requests that require approval from another administrator.
+  name: Dynamic Admin Actions API
+  slug: dynamic-labs-adminactions-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: Manage first-party clients (CLI / MCP / demo / IDE plugins) authorized to act as a dashboard user. Surfaced under Profile → Authorized Clients.
+  name: Dynamic Authorized Clients API
+  slug: dynamic-labs-authorizedclients-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: Administer the business accounts (multi-operator wallet containers) that end users create in an environment.
+  name: Dynamic Business Accounts API
+  slug: dynamic-labs-businessaccounts-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: Configure captcha verification (provider, site key, secret key) for your environment.
+  name: Dynamic Captcha API
+  slug: dynamic-labs-captcha-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: Accept crypto payments and deposits from any wallet. Settle in any token you choose.
+  name: Dynamic Checkout API
+  slug: dynamic-labs-checkout-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: OAuth 2.0 Device Authorization Grant flow (RFC 8628) used by first-party Dynamic clients (CLI, MCP server, demo apps, IDE plugins) to obtain a revocable, 30-day client JWT without ever seeing the user
+  name: Dynamic Client Grant API
+  slug: dynamic-labs-clientgrant-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: Configure exchange integrations (Coinbase, Binance, etc.) for fiat on-ramp within your environment.
+  name: Dynamic Exchanges API
+  slug: dynamic-labs-exchanges-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: Query aggregated analytics and paginated transaction lists for the Flow product.
+  name: Dynamic Flow Analytics API
+  slug: dynamic-labs-flowanalytics-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: Query billing summaries and paginated transaction lists for sponsored (gasless) transactions.
+  name: Dynamic Gasless API
+  slug: dynamic-labs-gasless-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: Verify a business's identity via AI Prise passthrough and check KYB tier status.
+  name: Dynamic Kyb API
+  slug: dynamic-labs-kyb-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: Read and update organization-level settings such as approval workflow configuration.
+  name: Dynamic Organization Settings API
+  slug: dynamic-labs-organizationsettings-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: List, enable, disable, and configure authentication providers (OAuth, email, wallet, SMS, etc.) for your environment.
+  name: Dynamic Providers API
+  slug: dynamic-labs-providers-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: 'Author per-provider address screening policies that map TRM and Chainalysis signals to block, alert, or allow, plus per-address exceptions. The sanctions floor sits underneath every policy and is not '
+  name: Dynamic Screening Policies API
+  slug: dynamic-labs-screeningpolicies-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: Server-side SDK endpoints authenticated by environment API tokens.
+  name: Dynamic Server API
+  slug: dynamic-labs-server-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: Create and manage API tokens used to authenticate requests to the Dynamic API.
+  name: Dynamic Tokens API
+  slug: dynamic-labs-tokens-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: List yield vaults registered for your environment.
+  name: Dynamic Yield API
+  slug: dynamic-labs-yield-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: The Zendesk API from Dynamic — 1 operation(s) for zendesk.
+  name: Dynamic Zendesk API
+  slug: dynamic-labs-zendesk-api
+- baseURL: https://app.dynamicauth.com/api/v0
+  baseurl_source: declared
+  description: Gate authentication with allowlists.
+  name: Dynamic Allow Lists API
+  slug: dynamic-labs-allow-lists-api
+artifact_total: 77
 collections:
 - collection_type: open
   name: Dynamic Allowlists API
@@ -354,7 +439,7 @@ description: Dynamic is a web3 authentication and embedded wallet platform. It p
 finops:
 - has_sources: true
   method: generated
-  name: Dynamic Labs Finops
+  name: Dynamic Finops
   primary_unit: ''
   service_category: Identity and Access Management
   slug: dynamic-labs-finops
@@ -365,7 +450,7 @@ modified: '2026-07-01'
 name: Dynamic
 nav: Providers
 network: true
-overview: 'Dynamic publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, API Tokens API, Embedded Wallets API, and 38 more. Tagged areas include Web3, Authentication, Embedded Wallets, Wallets, and MPC.
+overview: 'Dynamic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Analytics API, API Tokens API, Embedded Wallets API, and 54 more. Tagged areas include Web3, Authentication, Embedded Wallets, Wallets, and MPC.
 
 
   The Dynamic catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -373,13 +458,13 @@ overview: 'Dynamic publishes 41 API contracts indexed on the [APIs.io](https://a
 
   Dynamic''s developer surface includes authentication, documentation, and 11 more developer resources.'
 plans:
-- name: Dynamic Labs Plans Pricing
+- name: Dynamic Plans Pricing
   plan_count: 3
   slug: dynamic-labs-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 4
-  name: Dynamic Labs Rate Limits
+  name: Dynamic Rate Limits
   slug: dynamic-labs-rate-limits
 rules:
 - authorship: generated
@@ -396,29 +481,52 @@ rules:
   slug: dynamic-labs-rules
 score:
   band: thin
-  composite: 35.4
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 19.5
+      score: 20.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 32.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.22
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 50.5
+    artifact_dirs: 16
+    catalog_earned: 47.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.5
+    catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 48.1
+    contract_quality: 51.6
     developer_ergonomics: 29.8
-    discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 35.3
+    discoverability: 66.1
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 7.9
+      marker_coverage: 0.0
       total: 126
   regulatory:
     applies: true
@@ -426,8 +534,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -435,19 +543,19 @@ score:
 screenshot: https://apis.io/screenshots/dynamic-labs/dynamic-labs-2026-07-25T212555.png
 security:
 - kind: authentication
-  name: Dynamic Labs Authentication
+  name: Dynamic Authentication
   slug: dynamic-labs-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dynamic Labs Domain Security
+  name: Dynamic Domain Security
   slug: dynamic-labs-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Dynamic Labs Vulnerability Disclosure
+  name: Dynamic Vulnerability Disclosure
   slug: dynamic-labs-vulnerability-disclosure
   summary_line: Bugcrowd
 - kind: trust-center
-  name: Dynamic Labs Trust Center
+  name: Dynamic Trust Center
   slug: dynamic-labs-trust-center
   summary_line: SOC 2
 slug: dynamic-labs

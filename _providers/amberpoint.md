@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,13 +36,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/amberpoint/hosts/amberpoint-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amberpoint-hosts.yml
 - group: other
   title: ''
   type: ParentCompany
@@ -53,21 +62,44 @@ common:
   title: ''
   type: Website
   url: https://amberpoint.com
+coverage:
+  checked: '2026-11-25'
+  detail: AmberPoint was absorbed into Oracle in 2010; http://www.amberpoint.com now 301s to oracle.com/amberpoint/index.html which lands on Oracle SOA Suite, and amberpoint.com/api.amberpoint.com serve nothing over HTTPS.
+  evidence:
+  - status: 301
+    url: http://www.amberpoint.com
+  - status: 0
+    url: https://amberpoint.com
+  - status: 200
+    url: https://www.oracle.com/amberpoint/index.html
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: AmberPoint was an enterprise software company founded in 2001 that provided runtime management, monitoring, and governance solutions for Service-Oriented Architecture (SOA) and distributed web-services applications. Its products let organizations discover, secure, monitor, and enforce policy across complex multi-application business processes and message flows, and competed in the SOA management space alongside vendors integrated into enterprise middleware stacks. AmberPoint was acquired by Oracle on February 8, 2010, with its technology folded into Oracle Fusion Middleware and Oracle Enterprise Manager. The company no longer operates independently; the amberpoint.com domain is held by Oracle and no longer serves a public developer surface. This profile is retained in the API Evangelist network as a historical portfolio-lead record surfaced from a venture-capital portfolio.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amberpoint.png
 layout: provider
-modified: '2026-08-21'
+modified: '2026-11-25'
 name: Amberpoint
 nav: Providers
 network: true
 overview: Amberpoint is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, SOA, API Management, Governance, and Middleware.
-random_paper: 17
+random_paper: 7
 score:
   band: minimal
-  composite: 3.4
+  composite: 2.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.56
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -81,15 +113,16 @@ score:
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 3.4
+  previous_composite: 2.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

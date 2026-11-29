@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.9
-  scored_at: '2026-11-06'
+  score: 14.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Moku Scripting API is a RESTful HTTP interface served by the Moku device itself. A client first POSTs an empty JSON object to moku/claim_ownership to mint a Moku-Client-Key, then POSTs JSON parame
@@ -195,6 +199,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/liquid-instruments-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/liquid-instruments/terms/liquid-instruments-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/liquid-instruments-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/liquid-instruments/privacy/liquid-instruments-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/liquid-instruments-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/liquid-instruments/eligibility/liquid-instruments-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/liquid-instruments-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/liquid-instruments/ai-preferences/liquid-instruments-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/liquid-instruments-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/liquid-instruments/data-license/liquid-instruments-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/liquid-instruments-data-license.yml
 created: '2026-08-04'
 description: Liquid Instruments builds Moku, a family of software-defined, FPGA-reconfigurable test-and-measurement hardware platforms (Moku:Go, Moku:Lab, Moku:Pro, Moku:Delta) that replace a bench of traditional instruments — oscilloscope, spectrum analyzer, waveform generator, lock-in amplifier, PID controller, phasemeter, laser lock box, logic analyzer, FIR/digital filter box, frequency response analyzer and more — with one reconfigurable device. Every Moku exposes a RESTful HTTP control API served by the device itself on the local network, wrapped by first-party Python, MATLAB and LabVIEW client libraries plus the MokuCLI command-line utility, and the company runs a hosted OpenID Connect identity service for Moku Cloud Compile and licensed feature access. The company was founded out of gravitational-wave detection research and is headquartered in San Diego, California with offices in Canberra and Melbourne, Australia.
 image: https://liquidinstruments.com/wp-content/uploads/2022/01/liquid-instruments-logo.svg
@@ -206,8 +235,8 @@ network: true
 overview: 'Liquid Instruments is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Test and Measurement, Instrumentation, Hardware, and Oscilloscope.
 
 
-  Liquid Instruments'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, code examples, pricing, and 26 more developer resources.'
-random_paper: 1
+  Liquid Instruments'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, code examples, pricing, and 31 more developer resources.'
+random_paper: 23
 scopes:
 - name: Liquid Instruments Scopes
   scope_count: 5
@@ -215,9 +244,20 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials/deviceCode/implicit/password
 score:
   band: thin
-  composite: 37.3
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 36.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.07
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -225,12 +265,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 4.5
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 71.4
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -238,7 +278,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.3
+  previous_composite: 38.1
   provenance:
     conformance: derived
   regulatory:
@@ -246,9 +286,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.4
-  scored_at: '2026-11-06'
+  score: 4.5
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: 'Deposit (formerly Direct Deposit Switching) lets users redirect all or part of their paycheck to a new account. Atomic connects to thousands of payroll providers and employers, signs in on the user''s '
@@ -173,10 +177,21 @@ overview: 'Atomic is listed with 7 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Atomic''s developer surface includes documentation, API reference, developer portal, signup flow, YouTube channel, support, engineering blog, and 8 more developer resources.'
-random_paper: 7
+random_paper: 3
 score:
   band: emerging
   composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.94
+      facet: regulatory
+      mean: 18.8
+      score: 5.9
+      weight: 0.15
+    base: 20.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.47
   coverage:
     artifact_dirs: 5
     catalog_earned: 35.0
@@ -190,8 +205,8 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 59.5
-    discoverability: 62.5
-    operational_transparency: 10.5
+    discoverability: 69.6
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -200,14 +215,15 @@ score:
     regions:
     - north-america
   previous_composite: 18.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -216,7 +232,7 @@ score:
 screenshot: https://apis.io/screenshots/atomic-financial/atomic-financial-2026-06-20T172532.png
 security:
 - kind: domain-security
-  name: Atomic Financial Domain Security
+  name: Atomic Domain Security
   slug: atomic-financial-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: atomic-financial

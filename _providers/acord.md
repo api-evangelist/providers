@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Acord Agentic Access
+  name: ACORD Agentic Access
   operation_count: 10
   slug: acord-agentic-access
   summary_line: 10 operations · 5 acting
@@ -249,6 +253,31 @@ common:
   title: ''
   type: Blog
   url: https://www.acord.org/ACORD-about/acord-news
+- group: commercial
+  href: https://artifacts.apis.io/acord/terms/acord-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/acord-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/acord/privacy/acord-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acord-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/acord/eligibility/acord-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/acord-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/acord/ai-preferences/acord-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/acord-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/acord/data-license/acord-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/acord-data-license.yml
 coverage:
   checked: '2026-08-30'
   detail: Every ACORD standards artifact — the NGDS schemas, Master Object List, Master Resource Definitions and Master Deprecation List — is published only as a /file-download/<uuid> link that 302s an anonymous request into Microsoft Entra member sign-in, and ACORD's own downloads page states you must first join a membership or participation program before an acord.org account will grant access; the one real REST API in the estate, ACORD Solutions Group's ADEPT, releases its specifications to GRLC members and licensed integrators at ASG's discretion.
@@ -269,10 +298,10 @@ created: '2026-04-19'
 description: 'ACORD is the global standards-setting body for the insurance industry, publishing the data standards that insurers, reinsurers, brokers, MGAs and software vendors use to exchange policy, claims, party, underwriting, accounting and settlement data: ACORD XML and AL3 for property & casualty, Life & Annuity XML and DTCC EDI, the Global Reinsurance & Large Commercial (GRLC) standards behind EBOT, ECOT, GPM and CRP, and the JSON/YAML Next-Generation Digital Standards (NGDS) aimed at REST APIs and microservices. ACORD operates no public API of its own; standards and schemas are delivered to members under licence, and its commercial subsidiary ACORD Solutions Group runs the ADEPT data exchange platform under separate agreement.'
 examples:
 - key_count: 18
-  name: Acord Claim Example
+  name: ACORD Claim Example
   slug: acord-claim-example
 - key_count: 13
-  name: Acord Policy Example
+  name: ACORD Policy Example
   slug: acord-policy-example
 - key_count: 6
   name: Ngds Address Example
@@ -330,7 +359,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Acord Finops
+  name: ACORD Finops
   primary_unit: ''
   service_category: ''
   slug: acord-finops
@@ -395,10 +424,10 @@ json_schemas:
   property_count: 5
   slug: ngds-underwriting-submission
 json_structures:
-- name: Acord Claim Structure
+- name: ACORD Claim Structure
   property_count: 18
   slug: acord-claim-structure
-- name: Acord Policy Structure
+- name: ACORD Policy Structure
   property_count: 13
   slug: acord-policy-structure
 - name: Ngds Address Structure
@@ -463,15 +492,15 @@ overview: 'ACORD is listed with 6 APIs on the [APIs.io](https://apis.io/) networ
   The ACORD catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  ACORD''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, changelog, pricing, and 28 more developer resources.'
+  ACORD''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, changelog, pricing, and 33 more developer resources.'
 plans:
-- name: Acord Plans Pricing
+- name: ACORD Plans Pricing
   plan_count: 1
   slug: acord-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Acord Rate Limits
+  name: ACORD Rate Limits
   slug: acord-rate-limits
 rules:
 - authorship: generated
@@ -498,15 +527,32 @@ rules:
     warn: 23
   slug: acord-spectral-rules
 scopes:
-- name: Acord Scopes
+- name: ACORD Scopes
   scope_count: 4
   slug: acord-scopes
   summary_line: 4 scopes · clientCredentials
 score:
   band: developing
-  composite: 50.2
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.91
+      facet: regulatory
+      mean: 16.6
+      score: 36.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.38
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 72.0
     catalog_earned_first_party: 8.0
     catalog_gap: 43.0
@@ -514,13 +560,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 74.5
     contract_governance: 27.3
-    contract_quality: 27.9
+    contract_quality: 31.9
     developer_ergonomics: 57.1
     discoverability: 69.6
-    operational_transparency: 39.5
-  previous_composite: 50.2
+    operational_transparency: 35.7
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -535,9 +581,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -545,11 +591,11 @@ score:
 screenshot: https://apis.io/screenshots/acord/acord-2026-08-17T121359.png
 security:
 - kind: authentication
-  name: Acord Authentication
+  name: ACORD Authentication
   slug: acord-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Acord Domain Security
+  name: ACORD Domain Security
   slug: acord-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: acord

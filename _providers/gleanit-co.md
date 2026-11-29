@@ -1,0 +1,181 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 2
+common:
+- group: commercial
+  href: https://artifacts.apis.io/gleanit-co/plans/gleanit-co-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/gleanit-co-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/gleanit-co/llms/gleanit-co-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/gleanit-co-llms.txt
+- group: other
+  href: https://artifacts.apis.io/gleanit-co/hosts/gleanit-co-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/gleanit-co-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/gleanit-co/vendors/gleanit-co-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/gleanit-co-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/gleanit-co/security/gleanit-co-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/gleanit-co-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://gleanit.co/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://gleanit.co/demo/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://gleanit.co/pricing/
+- group: company
+  title: ''
+  type: Blog
+  url: https://gleanit.co/blog/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://gleanit.co/tools/
+coverage:
+  checked: '2026-11-10'
+  detail: OpenAPI discovery URLs returned Access Denied (403) with no machine-readable spec.
+  evidence:
+  - status: 403
+    url: https://gleanit.co/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-10'
+description: Gleanit provides agency marketing analytics, offering insights, audits, and actionable recommendations. It captures ads, pages, emails, competitors, and customer journeys, then uncovers what works, what’s missing, and what clients should do next. The platform helps marketers identify opportunities, optimize campaigns, and deliver measurable results for their clients.
+image: https://gleanit.co/og-image.webp
+layout: provider
+modified: '2026-11-10'
+name: Gleanit
+nav: Providers
+network: true
+overview: 'Gleanit is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Marketing, Analytics, Agency, Advertising, and Software-as-a-Service.
+
+
+  Gleanit''s developer surface includes pricing, engineering blog, documentation, and 7 more developer resources.'
+plans:
+- name: Gleanit Plans Pricing
+  plan_count: 2
+  slug: gleanit-co-plans-pricing
+random_paper: 7
+score:
+  band: emerging
+  composite: 12.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 14.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.66
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 35.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 80.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 25.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 21.4
+    discoverability: 55.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 12.7
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Gleanit Domain Security
+  slug: gleanit-co-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: gleanit-co
+tags:
+- Marketing
+- Analytics
+- Agency
+- Advertising
+- Software-as-a-Service
+website: https://gleanit.co/
+---

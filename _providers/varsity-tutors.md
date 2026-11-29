@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -96,6 +100,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/varsity-tutors-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/varsity-tutors/terms/varsity-tutors-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/varsity-tutors-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/varsity-tutors/privacy/varsity-tutors-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/varsity-tutors-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/varsity-tutors/ai-preferences/varsity-tutors-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/varsity-tutors-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/varsity-tutors/data-license/varsity-tutors-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/varsity-tutors-data-license.yml
 coverage:
   checked: '2026-09-02'
   detail: 'Varsity Tutors runs a real first-party API gateway at api.varsitytutors.com (its responses carry `server: vt-apigw`), but its robots.txt reads `Allow: /vtwa/v1/link_blocks_directory/lookup` then `Disallow: /` — the gateway exists only to serve the company''s own web and mobile clients, and the company publishes no developer portal, API reference, SDK or machine-readable contract on any of its four first-party hosts; its sole documented third-party integration is a Clever app-gallery listing in which Varsity Tutors CONSUMES Clever''s Instant Login and Secure Sync rostering APIs rather than exposing one of its own.'
@@ -125,21 +149,32 @@ network: true
 overview: 'Varsity Tutors is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, E-Learning, and Tutoring.
 
 
-  Varsity Tutors'' developer surface includes engineering blog, signup flow, and 10 more developer resources.'
+  Varsity Tutors'' developer surface includes engineering blog, signup flow, and 14 more developer resources.'
 plans:
 - name: Varsity Tutors Plans Pricing
   plan_count: 0
   slug: varsity-tutors-plans-pricing
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Varsity Tutors Rate Limits
   slug: varsity-tutors-rate-limits
 score:
   band: emerging
-  composite: 15.2
+  composite: 15.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 18.4
+      score: 11.8
+      weight: 0.15
+    base: 16.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.92
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -147,13 +182,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 15.2
+    operational_transparency: 4.8
+  previous_composite: 15.9
   provenance:
     conformance: first-party
   regulatory:
@@ -169,9 +204,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

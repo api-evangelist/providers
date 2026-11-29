@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -113,6 +117,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.deduce.com/terms-and-conditions/
+- group: commercial
+  href: https://artifacts.apis.io/deduce-ai/terms/deduce-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deduce-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deduce-ai/eligibility/deduce-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deduce-ai-eligibility.yml
 created: '2026-05-25'
 description: Deduce is a New York City-based identity intelligence and fraud-prevention company focused on detecting stolen and synthetic identities, including the rapidly growing class of AI-generated identities used to bypass traditional Know Your Customer and onboarding controls. The company operates the Deduce Identity Graph, an activity-backed U.S. identity network the firm describes as covering 185 million weekly active users and 1.5 billion daily events, used to deliver real-time multi-contextual risk and fraud signals during new account opening, login, and checkout. Deduce sells a real-time API-based fraud-risk scoring product, a Multicontextual Identity Insights service, and a browser-based dashboard for traffic segmentation, anomaly detection, and forensic review, with pre-built integrations into common identity platforms (Auth0, Microsoft Entra External ID / Azure AD B2C, ForgeRock / Ping, Gluu) alongside a native REST API. The company sells to banks, fintechs, lenders, BNPL providers,
   retail, travel, and payments platforms; its commercial model is enterprise contracts, and its developer documentation, OpenAPI definitions, and integration guides sit behind an authenticated portal, with no public GitHub repositories, no public SDKs, and no published machine-readable API specification.
@@ -125,13 +139,24 @@ network: true
 overview: 'Deduce is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Identity, Fraud Prevention, Risk Scoring, Synthetic Identity, and Account Takeover.
 
 
-  Deduce''s developer surface includes engineering blog, signup flow, GitHub presence, and 15 more developer resources.'
-random_paper: 1
+  Deduce''s developer surface includes engineering blog, signup flow, GitHub presence, and 17 more developer resources.'
+random_paper: 7
 score:
   band: minimal
-  composite: 10.3
+  composite: 10.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.92
+      facet: regulatory
+      mean: 19.5
+      score: 6.7
+      weight: 0.15
+    base: 12.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.8
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -139,12 +164,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -152,15 +177,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.3
+  previous_composite: 10.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -169,7 +195,7 @@ score:
 screenshot: https://apis.io/screenshots/deduce-ai/deduce-ai-2026-06-20T175759.png
 security:
 - kind: domain-security
-  name: Deduce Ai Domain Security
+  name: Deduce Domain Security
   slug: deduce-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: deduce-ai

@@ -10,38 +10,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-aware
-  dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Businessvaluationcost Co Uk Agentic Access
+  name: Business Valuation Cost Agentic Access
   operation_count: 5
   slug: businessvaluationcost-co-uk-agentic-access
   summary_line: 5 operations · 4 acting
@@ -54,6 +26,7 @@ apis:
   slug: businessvaluationcost-co-uk-enquiry-api
 - baseURL: https://businessvaluationcost.co.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from Business Valuation Cost — 1 operation(s) for mcp.
   name: Business Valuation Cost MCP API
   slug: businessvaluationcost-co-uk-mcp-api
@@ -166,6 +139,21 @@ common:
   title: ''
   type: Support
   url: https://businessvaluationcost.co.uk/contact/
+- group: commercial
+  href: https://artifacts.apis.io/businessvaluationcost-co-uk/terms/businessvaluationcost-co-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/businessvaluationcost-co-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/businessvaluationcost-co-uk/privacy/businessvaluationcost-co-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/businessvaluationcost-co-uk-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/businessvaluationcost-co-uk/data-license/businessvaluationcost-co-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/businessvaluationcost-co-uk-data-license.yml
 created: '2026-11-03'
 description: Business Valuation Cost provides detailed information on the factors influencing the cost of business valuations in the UK. The site offers guides, calculators, and data tables to help owners, buyers, and professionals understand fee structures for various valuation purposes, including HMRC share valuations, court disputes, and formal reports. It also offers a free briefing service and contact options for personalized queries.
 image: https://businessvaluationcost.co.uk/og.png
@@ -174,17 +162,17 @@ mcp_servers:
 - description: Remote MCP server at businessvaluationcost.co.uk.
   name: Business Valuation Cost MCP Server
   slug: businessvaluationcost-co-uk-mcp-yml
-modified: '2026-11-03'
+modified: '2026-11-09'
 name: Business Valuation Cost
 nav: Providers
 network: true
-overview: 'Business Valuation Cost publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Enquiry API and MCP API. Tagged areas include Business Valuation, United Kingdom, Finance, Guidance, and Valuation.
+overview: 'Business Valuation Cost publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Enquiry API and MCP API. Tagged areas include Business Valuation, United Kingdom, Finance, Guidance, and Valuation.
 
 
   The Business Valuation Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Business Valuation Cost''s developer surface includes authentication, documentation, engineering blog, pricing, support, and 18 more developer resources.'
+  Business Valuation Cost''s developer surface includes authentication, documentation, engineering blog, pricing, support, and 21 more developer resources.'
 random_paper: 12
 rules:
 - authorship: generated
@@ -199,56 +187,17 @@ rules:
     info: 4
     warn: 1
   slug: businessvaluationcost-co-uk-rules
-score:
-  band: thin
-  composite: 30.9
-  coverage:
-    artifact_dirs: 17
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 15.8
-    contract_governance: 22.0
-    contract_quality: 47.4
-    developer_ergonomics: 22.0
-    discoverability: 65.0
-    operational_transparency: 5.3
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 2
-    mcp: first-party
-    skills: derived
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Businessvaluationcost Co Uk Authentication
+  name: Business Valuation Cost Authentication
   slug: businessvaluationcost-co-uk-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Businessvaluationcost Co Uk Domain Security
+  name: Business Valuation Cost Domain Security
   slug: businessvaluationcost-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Businessvaluationcost Co Uk Vulnerability Disclosure
+  name: Business Valuation Cost Vulnerability Disclosure
   slug: businessvaluationcost-co-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

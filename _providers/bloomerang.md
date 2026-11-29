@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,138 +38,517 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 53
   human_in_the_loop: 0
   name: Bloomerang Agentic Access
-  operation_count: 27
+  operation_count: 114
   slug: bloomerang-agentic-access
-  summary_line: 27 operations · 10 acting
+  summary_line: 114 operations · 53 acting
 api_count: 1
 apis:
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: Individuals, households, and organizations tracked as donors and contacts.
   name: Bloomerang Constituents API
+  phrasing_intents:
+  - id: getConstituents
+    intent: List constituents
+    question: How do I get a list of donors and organizations in Bloomerang?
+  - id: postConstituent
+    intent: Create a constituent
+    question: How do I add a new donor or organization to Bloomerang?
+  - id: getConstituentDuplicates
+    intent: Find duplicate constituents
+    question: How do I find possible duplicate donors before adding a new one?
+  - id: postConstituentDuplicates
+    intent: Find duplicate constituents by POST
+    question: Is there a POST version of the duplicate search that takes name and contact fields in the body?
+  - id: postConstituentMerge
+    intent: Create or merge a constituent
+    question: How do I add a new donor and merge it with an existing one if a duplicate is found?
+  - id: getConstituentsSearch
+    intent: Search constituents and households
+    question: How do I search donors and organizations by name?
+  - id: getConstituentById
+    intent: Get a constituent
+    question: How do I look up one constituent by ID?
+  - id: putConstituentById
+    intent: Update a constituent
+    question: How do I change an existing constituent's address or phone?
+  phrasing_ops: 12
   slug: bloomerang-constituents-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: Account-specific custom field definitions by object type.
   name: Bloomerang Custom Fields API
+  phrasing_intents:
+  - id: getCustomFieldCategoriesByType
+    intent: List custom field categories for an object type
+    question: Which custom field categories exist for constituent records?
+  - id: getCustomFieldsByType
+    intent: List custom fields for an object type
+    question: Which custom fields are defined for contacts?
+  - id: getCustomValuesByType
+    intent: List pick custom field values for an object type
+    question: What are the pick-list values defined for a donor field, like marital status?
+  - id: getCustomValuesByTypeByFieldId
+    intent: List pick-list values for one custom field
+    question: What values are available for a specific custom field?
+  phrasing_ops: 4
   slug: bloomerang-custom-fields-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: Family-unit grouping of individual constituents.
   name: Bloomerang Households API
+  phrasing_intents:
+  - id: getConstituentsSearch
+    intent: Search constituents and households
+    question: Can I search the contact database for individuals, organizations or households?
+  - id: getHouseholds
+    intent: List households
+    question: What households exist in the CRM?
+  - id: postHousehold
+    intent: Create a household
+    question: How do I create a new household?
+  - id: getHouseholdById
+    intent: Get a household
+    question: How do I look up a household by ID?
+  - id: deleteHouseholdById
+    intent: Delete a household
+    question: Does deleting a household also remove its members?
+  - id: putHouseholdById
+    intent: Update a household
+    question: Can I change a household's address or phone?
+  - id: putHouseholdByIdUpdateCommunicationSettings
+    intent: Update a household's communication settings
+    question: How do I stop emails going to a whole household?
+  phrasing_ops: 7
   slug: bloomerang-households-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: Logged touches between the organization and a constituent.
   name: Bloomerang Interactions API
+  phrasing_intents:
+  - id: getInteractions
+    intent: List interactions
+    question: How do I see all interactions recorded in Bloomerang?
+  - id: postInteraction
+    intent: Record an interaction
+    question: How do I log a phone call or email with a donor?
+  - id: getInteractionById
+    intent: Get an interaction
+    question: How do I look up one interaction by ID?
+  - id: putInteractionById
+    intent: Update an interaction
+    question: How do I correct a mistake on an interaction?
+  - id: deleteInteractionById
+    intent: Delete an interaction
+    question: How do I remove an interaction I recorded by mistake?
+  phrasing_ops: 5
   slug: bloomerang-interactions-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: Freeform notes attached to a constituent record.
   name: Bloomerang Notes API
+  phrasing_intents:
+  - id: getNotes
+    intent: List notes
+    question: What notes have been recorded on a constituent?
+  - id: postNote
+    intent: Create a note
+    question: How do I add a note to a constituent's record?
+  - id: getNoteById
+    intent: Get a note
+    question: What does a specific note say?
+  - id: putNoteById
+    intent: Update a note
+    question: How do I edit an existing note?
+  - id: deleteNoteById
+    intent: Delete a note
+    question: How do I remove a note from a constituent's record?
+  phrasing_ops: 5
   slug: bloomerang-notes-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: Relationships between two constituents.
   name: Bloomerang Relationships API
+  phrasing_intents:
+  - id: postRelationship
+    intent: Create a relationship between two constituents
+    question: How do I link two people who aren't a household as a relationship?
+  - id: getRelationshipById
+    intent: Get a relationship
+    question: What roles are set on a relationship?
+  - id: putRelationshipById
+    intent: Update a relationship
+    question: How do I change the roles on an existing relationship?
+  - id: deleteRelationshipById
+    intent: Delete a relationship
+    question: How do I unlink two constituents?
+  phrasing_ops: 4
   slug: bloomerang-relationships-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: Donations, pledges, pledge payments, and recurring donation designations.
   name: Bloomerang Transactions API
+  phrasing_intents:
+  - id: getTransactions
+    intent: List donation transactions
+    question: How do I pull all donations made to a particular designation?
+  - id: postTransaction
+    intent: Record a donation transaction
+    question: How do I record a new donation in the CRM?
+  - id: getTransactionById
+    intent: Get a donation transaction
+    question: What are the details of one specific donation?
+  - id: putTransactionById
+    intent: Update a donation transaction
+    question: Can I correct a donation that was recorded with the wrong amount?
+  - id: deleteTransactionById
+    intent: Delete a donation transaction
+    question: Can I delete a donation transaction?
+  - id: getTransactionsDesignations
+    intent: List donation designations
+    question: What are the available donation designations?
+  - id: getTransactionsDesignationById
+    intent: Get a donation designation
+    question: What does one donation designation include?
+  phrasing_ops: 7
   slug: bloomerang-transactions-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Addresses API from Bloomerang — 3 operation(s) for addresses.
   name: Bloomerang Addresses API
+  phrasing_intents:
+  - id: getAddresses
+    intent: List addresses
+    question: How do I list addresses for one constituent?
+  - id: postAddress
+    intent: Create an address
+    question: How do I add a new address for a constituent?
+  - id: getAddressById
+    intent: Get an address
+    question: How do I look up one address by ID?
+  - id: putAddressById
+    intent: Update an address
+    question: How do I change the street or city on an existing address?
+  - id: deleteAddressById
+    intent: Delete an address
+    question: How do I remove an address?
+  phrasing_ops: 5
   slug: bloomerang-addresses-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Appeals API from Bloomerang — 3 operation(s) for appeals.
   name: Bloomerang Appeals API
+  phrasing_intents:
+  - id: getAppeals
+    intent: List appeals
+    question: Which appeals are currently active?
+  - id: postAppeal
+    intent: Create an appeal
+    question: How do I add a new appeal to the CRM?
+  - id: getAppealById
+    intent: Get an appeal
+    question: What are the details of one appeal?
+  - id: putAppealById
+    intent: Update an appeal
+    question: How do I deactivate an appeal?
+  phrasing_ops: 4
   slug: bloomerang-appeals-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Campaigns API from Bloomerang — 4 operation(s) for campaigns.
   name: Bloomerang Campaigns API
+  phrasing_intents:
+  - id: getCampaigns
+    intent: List fundraising campaigns
+    question: Which campaigns are currently active?
+  - id: postCampaign
+    intent: Create a fundraising campaign
+    question: How do I create a new campaign?
+  - id: getCampaignById
+    intent: Get a campaign
+    question: What are the details of one campaign?
+  - id: putCampaignById
+    intent: Update a campaign
+    question: How do I rename an existing campaign?
+  - id: getCampaignsRefreshsummaries
+    intent: Refresh campaign goal totals
+    question: How do I recalculate campaign totals?
+  phrasing_ops: 5
   slug: bloomerang-campaigns-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Email Addresses API from Bloomerang — 3 operation(s) for email addresses.
   name: Bloomerang Email Addresses API
+  phrasing_intents:
+  - id: postEmail
+    intent: Add an email address to a constituent
+    question: How do I add a new email address for a constituent?
+  - id: getEmailById
+    intent: Get an email address
+    question: What email address does a given email ID point to?
+  - id: putEmailById
+    intent: Update an email address
+    question: How do I change an existing email address?
+  - id: deleteEmailById
+    intent: Delete an email address
+    question: How do I remove an email address?
+  - id: getEmails
+    intent: List email addresses
+    question: Which email addresses have been modified recently?
+  phrasing_ops: 5
   slug: bloomerang-email-addresses-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Email Interests API from Bloomerang — 2 operation(s) for email interests.
   name: Bloomerang Email Interests API
+  phrasing_intents:
+  - id: getEmailInterests
+    intent: List email interests
+    question: What email interests do we have set up for newsletters?
+  - id: getEmailInterestById
+    intent: Get an email interest
+    question: How do I look up one email interest by ID?
+  phrasing_ops: 2
   slug: bloomerang-email-interests-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Funds API from Bloomerang — 3 operation(s) for funds.
   name: Bloomerang Funds API
+  phrasing_intents:
+  - id: getFunds
+    intent: List funds
+    question: Which funds are set up in our donor management system?
+  - id: postFund
+    intent: Create a fund
+    question: How do I add a new fund for a campaign?
+  - id: getFundById
+    intent: Get a fund
+    question: What are the details of a specific fund?
+  - id: putFundById
+    intent: Update a fund
+    question: How do I change the name or settings of an existing fund?
+  phrasing_ops: 4
   slug: bloomerang-funds-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Groups API from Bloomerang — 1 operation(s) for groups.
   name: Bloomerang Groups API
+  phrasing_intents:
+  - id: getGroups
+    intent: List groups
+    question: Which groups exist in our CRM?
+  phrasing_ops: 1
   slug: bloomerang-groups-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Phones API from Bloomerang — 3 operation(s) for phones.
   name: Bloomerang Phones API
+  phrasing_intents:
+  - id: getPhones
+    intent: List constituent phone numbers
+    question: How do I get the phone numbers on file for a constituent?
+  - id: postPhone
+    intent: Add a phone number for a constituent
+    question: How do I add a phone number to a constituent's record?
+  - id: getPhoneById
+    intent: Get one phone number
+    question: What number and type is stored for a specific phone record?
+  - id: putPhoneById
+    intent: Update a phone number
+    question: How do I change the number on an existing phone record?
+  - id: deletePhoneById
+    intent: Delete a phone number
+    question: How do I remove a phone number from a constituent's record?
+  phrasing_ops: 5
   slug: bloomerang-phones-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Pledges API from Bloomerang — 5 operation(s) for pledges.
   name: Bloomerang Pledges API
+  phrasing_intents:
+  - id: getPledgeByIdInstallments
+    intent: List a pledge's installments
+    question: What installments are scheduled for a pledge?
+  - id: getPledgeGenerateInstallments
+    intent: Preview a pledge's installments
+    question: How would a pledge of a given amount and frequency break into installments?
+  - id: getPledgeByIdPayments
+    intent: List a pledge's successful payments
+    question: Which payments have cleared against a pledge?
+  - id: getPledgeByIdPaymentFailures
+    intent: List payment failures for a pledge
+    question: Why did a pledge fail to pay in a given period?
+  - id: postPledgeByIdWriteOff
+    intent: Write off a pledge
+    question: How do I write off a pledge that will never be paid?
+  phrasing_ops: 5
   slug: bloomerang-pledges-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Processors API from Bloomerang — 2 operation(s) for processors.
   name: Bloomerang Processors API
+  phrasing_intents:
+  - id: getProcessors
+    intent: List payment processors
+    question: Which payment processors are set up in my account?
+  - id: getProcessorById
+    intent: Get a payment processor
+    question: What details are stored for one payment processor?
+  phrasing_ops: 2
   slug: bloomerang-processors-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Refunds API from Bloomerang — 3 operation(s) for refunds.
   name: Bloomerang Refunds API
+  phrasing_intents:
+  - id: getRefunds
+    intent: List refunds
+    question: Which refunds have been processed in Bloomerang?
+  - id: postRefund
+    intent: Refund a transaction
+    question: How do I issue a refund for a donation transaction?
+  - id: getRefundById
+    intent: Get a refund
+    question: What are the details of a specific refund?
+  - id: putRefundById
+    intent: Update a refund
+    question: Can I change the date or note on an existing refund?
+  - id: deleteRefundById
+    intent: Delete a refund
+    question: Can I remove a refund record from Bloomerang?
+  phrasing_ops: 5
   slug: bloomerang-refunds-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Relationship Roles API from Bloomerang — 2 operation(s) for relationship roles.
   name: Bloomerang Relationship Roles API
+  phrasing_intents:
+  - id: getRelationshiproles
+    intent: List relationship roles
+    question: What relationship roles exist in our CRM?
+  - id: getRelationshiproleById
+    intent: Get a relationship role
+    question: How do I look up one relationship role by ID?
+  phrasing_ops: 2
   slug: bloomerang-relationship-roles-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Soft Credits API from Bloomerang — 3 operation(s) for soft credits.
   name: Bloomerang Soft Credits API
+  phrasing_intents:
+  - id: getSoftcredits
+    intent: List soft credits
+    question: How do I see soft credits given to a particular constituent?
+  - id: postSoftcredit
+    intent: Give a soft credit to a constituent
+    question: How do I give a donor a soft credit for a gift?
+  - id: getSoftcreditById
+    intent: Get a soft credit
+    question: How do I look up one soft credit by its ID?
+  - id: putSoftcreditById
+    intent: Update a soft credit
+    question: How do I change the amount of a soft credit?
+  - id: deleteSoftcreditById
+    intent: Delete a soft credit
+    question: How do I remove a soft credit?
+  phrasing_ops: 5
   slug: bloomerang-soft-credits-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Tasks API from Bloomerang — 4 operation(s) for tasks.
   name: Bloomerang Tasks API
+  phrasing_intents:
+  - id: getTasks
+    intent: List tasks
+    question: What tasks are assigned to a particular user?
+  - id: postTask
+    intent: Create a task
+    question: How do I create a follow-up task for a constituent?
+  - id: getTaskById
+    intent: Get a task
+    question: What are the details of one task?
+  - id: putTaskById
+    intent: Mark a task as complete
+    question: How do I mark one of my tasks as done?
+  - id: deleteTaskById
+    intent: Delete a task
+    question: How do I delete a task?
+  - id: putTaskByIdComplete
+    intent: Complete a task
+    question: How do I mark a task as done?
+  phrasing_ops: 6
   slug: bloomerang-tasks-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Tributes API from Bloomerang — 4 operation(s) for tributes.
   name: Bloomerang Tributes API
+  phrasing_intents:
+  - id: getTributes
+    intent: List tributes
+    question: Which tributes are set up in Bloomerang?
+  - id: postTribute
+    intent: Create a tribute
+    question: How do I set up a tribute for a donor?
+  - id: getTributeById
+    intent: Get a tribute
+    question: What are the details of one tribute?
+  - id: putTributeById
+    intent: Edit a tribute
+    question: Can I edit an existing tribute?
+  - id: getTributesSearch
+    intent: Search active tributes
+    question: Which active tributes mention a word?
+  phrasing_ops: 5
   slug: bloomerang-tributes-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Users API from Bloomerang — 5 operation(s) for users.
   name: Bloomerang Users API
+  phrasing_intents:
+  - id: postKeys
+    intent: Get API keys for a user
+    question: How do I get the API keys for a user?
+  - id: getDatabase
+    intent: Get organization database information
+    question: What organization information does the database endpoint return?
+  - id: getUserCurrent
+    intent: Get the user behind my API key
+    question: Which user does my private API key belong to?
+  - id: getUsers
+    intent: List users in the organization
+    question: Who are the users in my organization?
+  - id: getUsersSearch
+    intent: Search users by text
+    question: Can I search users by name, email or username?
+  phrasing_ops: 5
   slug: bloomerang-users-api
 - baseURL: https://api.bloomerang.co/v2
   baseurl_source: declared
   description: The Wallet Items API from Bloomerang — 3 operation(s) for wallet items.
   name: Bloomerang Wallet Items API
+  phrasing_intents:
+  - id: getWalletitems
+    intent: List wallet items
+    question: Which credit cards and bank accounts are saved in a constituent's wallet?
+  - id: postWalletitem
+    intent: Save a credit card or bank account
+    question: How do I save a credit card token to a constituent's wallet?
+  - id: getWalletitemById
+    intent: Get a wallet item
+    question: What card or bank account does a given wallet item ID refer to?
+  - id: deleteWalletitemById
+    intent: Delete a wallet item
+    question: How do I remove a saved card from a constituent's wallet?
+  phrasing_ops: 4
   slug: bloomerang-wallet-items-api
 artifact_total: 43
 collections:
@@ -282,7 +664,7 @@ modified: '2026-07-03'
 name: Bloomerang
 nav: Providers
 network: true
-overview: 'Bloomerang publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Constituents API, Custom Fields API, Households API, and 21 more. Tagged areas include Non-Profit, Donor Management, CRM, Fundraising, and Fundraising Software.
+overview: 'Bloomerang publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Constituents API, Custom Fields API, Households API, and 21 more. Tagged areas include Non-Profit, Donor Management, CRM, Fundraising, and Fundraising Software.
 
 
   The Bloomerang catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -293,7 +675,7 @@ plans:
 - name: Bloomerang Plans Pricing
   plan_count: 4
   slug: bloomerang-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 3
   name: Bloomerang Rate Limits
@@ -318,23 +700,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 30.6
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.09
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 48.3
+    contract_quality: 52.6
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 29.8
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
@@ -347,9 +746,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

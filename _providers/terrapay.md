@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GSMA Mobile Money API profile for account validation, FX quotations, and multi-rail money movement (wallet/bank/card) across international corridors.
@@ -145,10 +149,21 @@ overview: 'TerraPay is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   TerraPay''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, and 12 more developer resources.'
-random_paper: 8
+random_paper: 14
 score:
   band: thin
-  composite: 27.5
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    base: 28.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.6
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -163,8 +178,8 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 27.5
+    operational_transparency: 7.1
+  previous_composite: 26.6
   provenance:
     conformance: derived
     mcp: derived
@@ -173,9 +188,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -184,11 +199,11 @@ score:
 screenshot: https://apis.io/screenshots/terrapay/terrapay-2026-09-02T163159.png
 security:
 - kind: authentication
-  name: Terrapay Authentication
+  name: TerraPay Authentication
   slug: terrapay-authentication
   summary_line: apiKey/custom-signed-headers/mutualTLS · 6 schemes
 - kind: domain-security
-  name: Terrapay Domain Security
+  name: TerraPay Domain Security
   slug: terrapay-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: terrapay

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -110,6 +114,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.getmaple.ca/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/maple-health/terms/maple-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/maple-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/maple-health/privacy/maple-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/maple-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/maple-health/compliance/maple-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/maple-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/maple-health/eligibility/maple-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/maple-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/maple-health/ai-preferences/maple-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/maple-health-ai-preferences.yml
 created: '2026-07-24'
 description: Maple is a Canadian virtual-care company (getmaple.ca) headquartered in Toronto that connects patients across every Canadian province to Canadian-licensed doctors and nurse practitioners for on-demand and scheduled telehealth. Its consumer membership and B2B programs cover same-day acute care, paediatrics, mental health therapy and psychiatry, specialist consultations, chronic-condition management, prescriptions with pickup or delivery, lab requisitions, and medical notes, delivered through iOS, Android, and web apps. Maple sells to individuals and to employers, insurers, and health systems (clients include Air Canada, Blue Cross, Rogers, and Green Shield) via custom care programs rather than a self-serve technical platform. As of this review Maple publishes NO public developer portal, REST API, or HL7 FHIR endpoint; there is no documented CapabilityStatement or SMART-on-FHIR configuration. Its interoperability posture is enterprise/partner-gated, and its security program is
   SOC 2 Type II and ISO 27001 aligned with a responsible-disclosure channel at security@getmaple.ca.
@@ -122,13 +151,24 @@ network: true
 overview: 'Maple is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Canada, Telehealth, Virtual Care, and Digital Health.
 
 
-  Maple''s developer surface includes engineering blog, pricing, support, and 13 more developer resources.'
-random_paper: 2
+  Maple''s developer surface includes engineering blog, pricing, support, and 18 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 20.6
+  composite: 23.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 12.1
+      score: 19.5
+      weight: 0.15
+    base: 22.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.13
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -136,12 +176,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -149,15 +189,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.6
+  previous_composite: 23.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -166,15 +207,15 @@ score:
 screenshot: https://apis.io/screenshots/maple-health/maple-health-2026-07-25T230125.png
 security:
 - kind: domain-security
-  name: Maple Health Domain Security
+  name: Maple Domain Security
   slug: maple-health-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Maple Health Vulnerability Disclosure
+  name: Maple Vulnerability Disclosure
   slug: maple-health-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Maple Health Trust Center
+  name: Maple Trust Center
   slug: maple-health-trust-center
   summary_line: SOC 2, SOC 2 Type II, ISO 27001
 slug: maple-health

@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 40.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -319,6 +323,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/riot-public-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/riot/terms/riot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/riot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/riot/privacy/riot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/riot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/riot/compliance/riot-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/riot-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/riot/eligibility/riot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/riot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/riot/ai-preferences/riot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/riot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/riot/data-license/riot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/riot-data-license.yml
 created: '2026-08-05'
 description: Riot is a Paris-based employee security posture management (human risk management) platform that helps companies reduce the human attack surface. The product suite spans phishing and smishing simulation, security awareness training courses, credential breach monitoring, employee-reported email triage (Inbox), inbound email protection (Slash), and third-party SaaS/drive exposure monitoring (Sonar), fronted by a chat assistant that runs in Slack, Microsoft Teams and the web portal. Riot publishes a public REST API (OpenAPI 3.1.1, x-api-key authentication, cursor pagination, scoped keys) that exposes organization, employee, group, course, campaign, attack, breach and inbox data, a SCIM 2.0 provisioning surface for user and group lifecycle, and Standard-Webhooks server-to-server events whose payloads follow the OCSF Detection Finding schema so they can be ingested by a SIEM or SOAR without custom mapping.
 finops:
@@ -335,13 +369,13 @@ modified: '2026-08-05'
 name: Riot
 nav: Providers
 network: true
-overview: 'Riot publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Awareness API, Breaches API, General API, and 6 more. Tagged areas include Cybersecurity, Security Awareness, Human Risk Management, Phishing Simulation, and employee-security.
+overview: 'Riot publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Awareness API, Breaches API, General API, and 6 more. Tagged areas include Cybersecurity, Security Awareness, Human Risk Management, Phishing Simulation, and Employee Security.
 
 
   The Riot catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Riot''s developer surface includes documentation, API reference, engineering blog, support, pricing, changelog, authentication, and 31 more developer resources.'
+  Riot''s developer surface includes documentation, API reference, engineering blog, support, pricing, changelog, authentication, and 37 more developer resources.'
 plans:
 - name: Riot Plans Pricing
   plan_count: 2
@@ -349,7 +383,7 @@ plans:
 - name: Riot Price Estimates
   plan_count: 0
   slug: riot-price-estimates
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Riot Rate Limits
@@ -374,9 +408,26 @@ scopes:
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 59.6
+  composite: 63.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.47
+      facet: regulatory
+      mean: 15.1
+      score: 38.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 57.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.51
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -384,12 +435,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 57.8
+    contract_quality: 62.7
     developer_ergonomics: 47.0
-    discoverability: 66.1
-    operational_transparency: 44.7
+    discoverability: 73.2
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -398,7 +449,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 59.6
+  previous_composite: 63.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -415,8 +466,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -455,9 +506,9 @@ tags:
 - Security Awareness
 - Human Risk Management
 - Phishing Simulation
-- employee-security
+- Employee Security
 - Security Posture Management
-- breach-detection
+- Breach Detection
 - Email Security
 - SaaS Security
 - SCIM

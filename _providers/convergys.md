@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -90,6 +94,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/convergys-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/convergys/terms/convergys-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/convergys-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/convergys/eligibility/convergys-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/convergys-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/convergys/ai-preferences/convergys-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/convergys-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/convergys/data-license/convergys-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/convergys-data-license.yml
 coverage:
   checked: '2026-09-07'
   detail: Convergys was merged into Concentrix in October 2018 and its own web estate has since been switched off — www.convergys.com is an Azure App Service redirect app that now answers "403 Site Disabled" on every path (including a control path that cannot exist) behind an expired TLS certificate, and developer.convergys.com still resolves to a Concentrix CVG Brite Voice Systems address block with TCP 80 and 443 both closed, so there is no surviving Convergys host left to read a contract from.
@@ -114,7 +138,7 @@ network: true
 overview: 'Convergys is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Acquired, Analytics, Business Process Outsourcing, Concentrix, and Contact Center.
 
 
-  Convergys'' developer surface includes engineering blog and 11 more developer resources.'
+  Convergys'' developer surface includes engineering blog and 15 more developer resources.'
 press:
 - date: ''
   title: NEC to acquire Convergys data management business for US ...
@@ -131,34 +155,46 @@ press:
 - date: ''
   title: 'It''s here. #Concentrix completes the acquisition of # ...'
   url: https://www.facebook.com/convergysglobal/posts/its-here-concentrix-completes-the-acquisition-of-convergys-creating-the-worlds-g/10156626173185786/
-random_paper: 8
+random_paper: 4
 score:
   band: minimal
-  composite: 10.1
+  composite: 10.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 11.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.64
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 7.4
+  previous_composite: 10.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

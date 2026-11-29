@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Welcome to the WUD REST API documentation.
@@ -48,6 +52,11 @@ apis:
   slug: wud-rest-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/whats-up-docker/capabilities/whats-up-docker-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/whats-up-docker-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/whats-up-docker/rules/whats-up-docker-rules.yml
   title: ''
@@ -145,15 +154,15 @@ overview: 'What''s Up Docker publishes 1 API contract indexed on the [APIs.io](h
   The What''s Up Docker catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  What''s Up Docker''s developer surface includes documentation, API reference, getting-started guide, and 12 more developer resources.'
+  What''s Up Docker''s developer surface includes documentation, API reference, getting-started guide, and 13 more developer resources.'
 plans:
-- name: Whats Up Docker Plans Pricing
+- name: What's Up Docker Plans Pricing
   plan_count: 0
   slug: whats-up-docker-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Whats Up Docker Rate Limits
+  name: What's Up Docker Rate Limits
   slug: whats-up-docker-rate-limits
 rules:
 - authorship: generated
@@ -169,35 +178,52 @@ rules:
     warn: 2
   slug: whats-up-docker-rules
 scopes:
-- name: Whats Up Docker Scopes
+- name: What's Up Docker Scopes
   scope_count: 0
   slug: whats-up-docker-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 15.6
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 19.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.38
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 31
     catalog_earned: 45.8
     catalog_earned_first_party: 0.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 10.7
-    developer_ergonomics: 20.7
+    contract_quality: 12.7
+    developer_ergonomics: 35.0
     discoverability: 57.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 18.8
+  previous_composite: 18.4
   provenance:
     conformance: derived
     contracts:
@@ -212,9 +238,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -222,11 +248,11 @@ score:
 screenshot: https://apis.io/screenshots/whats-up-docker/whats-up-docker-2026-11-03T150140.png
 security:
 - kind: authentication
-  name: Whats Up Docker Authentication
+  name: What's Up Docker Authentication
   slug: whats-up-docker-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Whats Up Docker Domain Security
+  name: What's Up Docker Domain Security
   slug: whats-up-docker-domain-security
   summary_line: TLSv1.3
 skill_count: 2

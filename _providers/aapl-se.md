@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.0
-  scored_at: '2026-11-06'
+  score: 18.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Aapl.se är Sveriges ledande Apple-nyhetssajt sedan 2008. Vi aggregerar ~40 källor och sammanfattar på svenska med AI.
@@ -98,6 +102,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aapl.se/privacy
+- group: other
+  href: https://artifacts.apis.io/aapl-se/privacy/aapl-se-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aapl-se-privacy-policy.yml
 created: '2026-10-31'
 description: Apple Nyheter Sverige is a Swedish news portal delivering Apple-related news, reviews, and rumors since 2008. It provides daily updates on iPhone, iPad, Mac, and Apple Watch, offering test results, product comparisons, and community discussions. The site aims to keep Swedish-speaking Apple enthusiasts informed with timely articles and multimedia content.
 image: https://aapl.se/apple-touch-icon.png
@@ -113,38 +122,49 @@ network: true
 overview: 'Apple Nyheter Sverige is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include News, Apple, Sweden, Technology, and Reviews.
 
 
-  Apple Nyheter Sverige''s developer surface includes documentation, support, and 9 more developer resources.'
+  Apple Nyheter Sverige''s developer surface includes documentation, support, and 10 more developer resources.'
 plans:
-- name: Aapl Se Plans Pricing
+- name: Apple Nyheter Sverige Plans Pricing
   plan_count: 0
   slug: aapl-se-plans-pricing
-random_paper: 3
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Aapl Se Rate Limits
+  name: Apple Nyheter Sverige Rate Limits
   slug: aapl-se-rate-limits
 scopes:
-- name: Aapl Se Scopes
+- name: Apple Nyheter Sverige Scopes
   scope_count: 0
   slug: aapl-se-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 13.3
+  composite: 17.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 17.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.53
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.8
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 66.1
+    developer_ergonomics: 23.8
+    discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -154,7 +174,13 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 17.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 17.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -163,9 +189,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -173,11 +199,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Aapl Se Authentication
+  name: Apple Nyheter Sverige Authentication
   slug: aapl-se-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aapl Se Domain Security
+  name: Apple Nyheter Sverige Domain Security
   slug: aapl-se-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: aapl-se

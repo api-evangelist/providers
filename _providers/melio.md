@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.1
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'REST API for managing bills, vendors, payment methods, and scheduling payments. Supports ACH transfers, check payments, wire transfers, and international payments. Includes webhook support, a sandbox '
@@ -119,6 +123,11 @@ common:
   title: ''
   type: HelpCenter
   url: https://help.melio.com/hc/en-us
+- group: other
+  href: https://artifacts.apis.io/melio/privacy/melio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/melio-privacy-policy.yml
 created: '2026-06-13'
 description: Melio is a B2B payments platform for small businesses that provides a REST API for managing bills, vendors, payment methods, scheduling payments, and syncing with accounting software including QuickBooks, Xero, and NetSuite. Melio enables software companies to embed bill pay, vendor payments, and invoicing directly inside their products with ACH and card options. Founded in 2018, Melio has processed over $100B in payments for 100,000+ business users and 2M+ vendors.
 finops:
@@ -146,21 +155,32 @@ overview: 'Melio is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Melio catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Melio''s developer surface includes documentation, engineering blog, pricing, and 14 more developer resources.'
+  Melio''s developer surface includes documentation, engineering blog, pricing, and 15 more developer resources.'
 plans:
 - name: Melio Plans Pricing
   plan_count: 5
   slug: melio-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Melio Rate Limits
   slug: melio-rate-limits
 score:
   band: thin
-  composite: 34.2
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    base: 33.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.83
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 48.0
     catalog_earned_first_party: 0.0
     catalog_gap: 67.0
@@ -168,21 +188,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 0.0
-    contract_quality: 34.7
+    contract_quality: 41.3
     developer_ergonomics: 25.0
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 34.2
+    operational_transparency: 28.6
+  previous_composite: 34.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

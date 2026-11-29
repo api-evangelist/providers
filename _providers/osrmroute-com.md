@@ -19,33 +19,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 23
+- acting_count: 22
   human_in_the_loop: 0
-  name: Osrmroute Com Agentic Access
+  name: osrmroute-com Agentic Access
   operation_count: 54
   slug: osrmroute-com-agentic-access
-  summary_line: 54 operations · 23 acting
+  summary_line: 54 operations · 22 acting
 api_count: 1
 apis:
 - baseURL: https://osrmroute.com
@@ -253,7 +257,7 @@ apis:
   description: The Truck Routing API API from osrmroute-com — 1 operation(s) for truck routing api.
   name: osrmroute-com Truck Routing API
   slug: osrmroute-com-truck-routing-api-api
-artifact_total: 47
+artifact_total: 48
 common:
 - group: agent
   href: https://artifacts.apis.io/osrmroute-com/agentic-access/osrmroute-com-agentic-access.yml
@@ -389,6 +393,31 @@ common:
   title: ''
   type: SignUp
   url: https://osrmroute.com/register
+- group: commercial
+  href: https://artifacts.apis.io/osrmroute-com/terms/osrmroute-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/osrmroute-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/osrmroute-com/privacy/osrmroute-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/osrmroute-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/osrmroute-com/eligibility/osrmroute-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/osrmroute-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/osrmroute-com/ai-preferences/osrmroute-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/osrmroute-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/osrmroute-com/data-license/osrmroute-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/osrmroute-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -406,24 +435,32 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: OSRMRoute provides a suite of mapping and routing APIs, including static maps, routing, truck routing, route optimization, matrix calculations, isochrones, map matching, geocoding, and more. The platform offers developer tools, SDKs, and a map studio for creating and publishing custom map styles. It targets developers building navigation, logistics, and location‑based services, delivering high‑performance routing powered by the Open Source Routing Machine.
+finops:
+- has_sources: true
+  method: derived
+  name: osrmroute-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: osrmroute-com-finops
+  template: false
 image: https://osrmroute.com/og.png
 layout: provider
 modified: '2026-10-30'
 name: osrmroute-com
 nav: Providers
 network: true
-overview: 'osrmroute-com publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Autocomplete API, Background Jobs API, Batch Geocoding API, and 38 more. Tagged areas include Company, Mapping, Routing, and Geocoding.
+overview: 'osrmroute-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Autocomplete API, Background Jobs API, Batch Geocoding API, and 38 more. Tagged areas include Company, Mapping, Routing, and Geocoding.
 
 
   The osrmroute-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  osrmroute-com''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 22 more developer resources.'
+  osrmroute-com''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 27 more developer resources.'
 plans:
-- name: Osrmroute Com Plans Pricing
+- name: osrmroute-com Plans Pricing
   plan_count: 5
   slug: osrmroute-com-plans-pricing
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -438,24 +475,47 @@ rules:
     warn: 3
   slug: osrmroute-com-rules
 score:
-  band: developing
-  composite: 46.1
+  band: strong
+  composite: 57.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.91
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 49.8
+    artifact_dirs: 32
+    catalog_earned: 52.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 65.3
+    catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.3
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 50.8
-    developer_ergonomics: 54.0
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 57.4
+    contract_quality: 55.3
+    developer_ergonomics: 75.5
+    discoverability: 64.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -477,22 +537,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/osrmroute-com/osrmroute-com-2026-11-03T140750.png
 security:
 - kind: authentication
-  name: Osrmroute Com Authentication
+  name: osrmroute-com Authentication
   slug: osrmroute-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Osrmroute Com Domain Security
+  name: osrmroute-com Domain Security
   slug: osrmroute-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

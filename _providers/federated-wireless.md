@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The external API of the Federated Wireless Spectrum Controller, the cloud platform that manages CBRS spectrum assignment, CBSD lifecycle, monitoring and compliance. The Spectrum Controller web applica
@@ -196,6 +200,31 @@ common:
   title: ''
   type: Packages
   url: packages/federated-wireless-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/federated-wireless/terms/federated-wireless-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/federated-wireless-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/federated-wireless/privacy/federated-wireless-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/federated-wireless-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/federated-wireless/eligibility/federated-wireless-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/federated-wireless-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/federated-wireless/ai-preferences/federated-wireless-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/federated-wireless-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/federated-wireless/data-license/federated-wireless-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/federated-wireless-data-license.yml
 coverage:
   checked: '2026-08-12'
   detail: 'Federated Wireless ships real APIs and names them itself, but every one is behind a customer wall: the Spectrum Controller external SAS, IAM and KPI endpoints — whose base URLs the company''s own public configuration.js discloses — return HTTP 403 MissingAuthenticationTokenException from AWS API Gateway, the MyFederated Zendesk help center 403s to anonymous visitors and exposes only six FAQ articles about course logins, and the regulated SAS-CBSD and 6 GHz AFC hosts resolve to company AWS infrastructure that refuses TCP 443 from the public internet. There is no developer portal, no docs subdomain and no machine-readable contract anywhere public.'
@@ -228,12 +257,12 @@ network: true
 overview: 'Federated Wireless is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Spectrum, CBRS, Wireless, and Telecommunications.
 
 
-  Federated Wireless'' developer surface includes developer portal, support, engineering blog, signup flow, authentication, and 25 more developer resources.'
+  Federated Wireless'' developer surface includes developer portal, support, engineering blog, signup flow, authentication, and 30 more developer resources.'
 plans:
 - name: Federated Wireless Plans Pricing
   plan_count: 0
   slug: federated-wireless-plans-pricing
-random_paper: 7
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Federated Wireless Rate Limits
@@ -244,10 +273,21 @@ scopes:
   slug: federated-wireless-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    base: 25.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.27
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -255,12 +295,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
-    discoverability: 80.8
-    operational_transparency: 2.6
+    discoverability: 81.7
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -268,7 +308,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.4
+  previous_composite: 27.3
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -277,9 +317,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

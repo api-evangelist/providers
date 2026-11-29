@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-06'
+  score: 39.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: wss://data.infoway.io/ws
@@ -218,12 +222,37 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://infoway.io/en/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/infoway-real-time-market-data-api/terms/infoway-real-time-market-data-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/infoway-real-time-market-data-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/infoway-real-time-market-data-api/privacy/infoway-real-time-market-data-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/infoway-real-time-market-data-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/infoway-real-time-market-data-api/eligibility/infoway-real-time-market-data-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/infoway-real-time-market-data-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/infoway-real-time-market-data-api/ai-preferences/infoway-real-time-market-data-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/infoway-real-time-market-data-api-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/infoway-real-time-market-data-api/data-license/infoway-real-time-market-data-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/infoway-real-time-market-data-api-data-license.yml
 created: '2026-08-08'
 description: 'Infoway is a real-time and historical financial market-data provider covering equities (US, Hong Kong, China A-shares, Japan, South Korea, India), forex, cryptocurrencies across 30+ exchanges, and commodities/futures. It ships two surfaces from the host data.infoway.io: a REST/HTTP API for symbol reference data, trading calendars, last-trade ticks, order-book depth and candlestick (K-line) history, and a WebSocket streaming API that pushes trades, depth, candles and multilingual news with millisecond latency. Both authenticate with a single API key whose entitlements follow the plan it was issued against (Free through Professional). Infoway publishes per-endpoint OpenAPI 3.0.0 definitions on its ReadMe developer hub, official Python, Node.js and Java SDKs, an llms.txt documentation index, and a stdio MCP server exposing 17 financial-data tools with a provider-authored Agent Skill.'
 finops:
 - has_sources: true
   method: derived
-  name: Infoway Real Time Market Data Api Finops
+  name: Infoway Real-time Market Data API Finops
   primary_unit: subscription
   service_category: ''
   slug: infoway-real-time-market-data-api-finops
@@ -238,24 +267,24 @@ modified: '2026-10-06'
 name: Infoway Real-time Market Data API
 nav: Providers
 network: true
-overview: 'Infoway Real-time Market Data API publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Infoway WebSocket Streaming API, Common API, Crypto API, and 2 more. Tagged areas include stock-api, forex-api, crypto-api, commodities-api, and futures-api.
+overview: 'Infoway Real-time Market Data API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Infoway WebSocket Streaming API, Common API, Crypto API, and 2 more. Tagged areas include Stock API, Forex API, Crypto API, Commodities API, and Futures API.
 
 
   The Infoway Real-time Market Data API catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Infoway Real-time Market Data API''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 23 more developer resources.'
+  Infoway Real-time Market Data API''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 28 more developer resources.'
 plans:
-- name: Infoway Real Time Market Data Api Plans Pricing
+- name: Infoway Real-time Market Data API Plans Pricing
   plan_count: 4
   slug: infoway-real-time-market-data-api-plans-pricing
-- name: Infoway Real Time Market Data Api Price Estimates
+- name: Infoway Real-time Market Data API Price Estimates
   plan_count: 0
   slug: infoway-real-time-market-data-api-price-estimates
-random_paper: 17
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Infoway Real Time Market Data Api Rate Limits
+  name: Infoway Real-time Market Data API Rate Limits
   slug: infoway-real-time-market-data-api-rate-limits
 rules:
 - authorship: generated
@@ -272,23 +301,34 @@ rules:
   slug: infoway-real-time-market-data-api-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 57.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 57.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.76
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 55.6
+    contract_quality: 58.6
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 55.5
+    operational_transparency: 16.7
+  previous_composite: 57.8
   provenance:
     conformance: derived
     contracts:
@@ -303,9 +343,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -314,11 +354,11 @@ score:
 screenshot: https://apis.io/screenshots/infoway-real-time-market-data-api/infoway-real-time-market-data-api-2026-08-17T081000.png
 security:
 - kind: authentication
-  name: Infoway Real Time Market Data Api Authentication
+  name: Infoway Real-time Market Data API Authentication
   slug: infoway-real-time-market-data-api-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Infoway Real Time Market Data Api Domain Security
+  name: Infoway Real-time Market Data API Domain Security
   slug: infoway-real-time-market-data-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
@@ -329,11 +369,11 @@ skills:
   slug: infoway-real-time-market-data-api-quote-and-kline
 slug: infoway-real-time-market-data-api
 tags:
-- stock-api
-- forex-api
-- crypto-api
-- commodities-api
-- futures-api
+- Stock API
+- Forex API
+- Crypto API
+- Commodities API
+- Futures API
 - Market Data
 - Real-Time Data
 - WebSocket

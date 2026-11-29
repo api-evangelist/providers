@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Lindy's callable surface. There is no public REST API and no published OpenAPI. The one documented HTTP endpoint is an inbound webhook trigger at https://public.lindy.ai/api/v1/webhooks/[unique-id], a
@@ -203,6 +207,36 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/lindyai
+- group: commercial
+  href: https://artifacts.apis.io/lindy/terms/lindy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lindy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lindy/privacy/lindy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lindy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lindy/compliance/lindy-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lindy-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lindy/eligibility/lindy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lindy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lindy/ai-preferences/lindy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lindy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lindy/data-license/lindy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lindy-data-license.yml
 created: '2026-03-27'
 description: 'Lindy is an AI automation platform for building and running AI agents that do real work across a company''s tools. The current product, Lindy Teammate, lives in Slack and handles inbox triage and drafting, meeting recording, notes and scheduling, daily briefs and scheduled routines, backed by an agent builder that turns a natural-language prompt into a working agent and connects to thousands of third-party apps through OAuth integrations, stored credentials and any hosted MCP server. Lindy publishes no public REST API contract: its machine-readable surface is agent-native rather than contract-native — a live anonymous MCP server and a conformant A2A agent card on its documentation host, a published Agent Skill, llms.txt on two hosts, and a single bearer-authenticated inbound webhook endpoint that triggers an agent workflow.'
 finops:
@@ -229,7 +263,7 @@ overview: 'Lindy is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Lindy catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Lindy''s developer surface includes documentation, getting-started guide, engineering blog, changelog, pricing, signup flow, support, and 27 more developer resources.'
+  Lindy''s developer surface includes documentation, getting-started guide, engineering blog, changelog, pricing, signup flow, support, and 33 more developer resources.'
 plans:
 - name: Lindy Plans Pricing
   plan_count: 3
@@ -237,16 +271,27 @@ plans:
 - name: Lindy Price Estimates
   plan_count: 0
   slug: lindy-price-estimates
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Lindy Rate Limits
   slug: lindy-rate-limits
 score:
   band: strong
-  composite: 58.8
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 55.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.48
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -259,8 +304,8 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 47.6
     discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 58.8
+    operational_transparency: 50.0
+  previous_composite: 58.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -271,8 +316,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

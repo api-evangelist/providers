@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -279,14 +283,14 @@ modified: '2026-09-16'
 name: River Markets
 nav: Providers
 network: true
-overview: 'River Markets publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance API, Complex Orders API, Fair Values API, and 10 more. Tagged areas include Company, Prediction Markets, Trading, Prime Brokerage, and Financial Services.
+overview: 'River Markets publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Balance API, Complex Orders API, Fair Values API, and 10 more. Tagged areas include Company, Prediction Markets, Trading, Prime Brokerage, and Financial Services.
 
 
   The River Markets catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   River Markets'' developer surface includes documentation, API reference, getting-started guide, signup flow, authentication, and 19 more developer resources.'
-random_paper: 12
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -302,9 +306,26 @@ rules:
   slug: river-markets-rules
 score:
   band: thin
-  composite: 36.1
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.99
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -314,11 +335,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 63.5
+    contract_quality: 65.4
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 36.1
+    operational_transparency: 4.8
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -334,9 +355,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

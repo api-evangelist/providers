@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -204,6 +208,31 @@ common:
   title: ''
   type: Conformance
   url: conformance/napkin-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/napkin/terms/napkin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/napkin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/napkin/privacy/napkin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/napkin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/napkin/eligibility/napkin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/napkin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/napkin/ai-preferences/napkin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/napkin-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/napkin/data-license/napkin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/napkin-data-license.yml
 created: '2026-07-17'
 description: 'Napkin AI turns typed or pasted text into editable visuals — diagrams, charts, icons, and infographics — and into full presentation decks, with no prompting or design skill required. Two products share one text-to-visual engine: Napkin Visuals (standalone diagrams and graphics) and Napkin Slides (beta AI presentation agent). Napkin also ships a developer API (currently a developer preview) for generating visuals programmatically: submit text, poll the asynchronous request, and download the results as SVG, PNG, or PPT. The API authenticates with account bearer tokens or an OAuth 2.0 authorization-code flow. Napkin is an AI company backed by CRV.'
 finops:
@@ -226,7 +255,7 @@ overview: 'Napkin publishes 1 API contract indexed on the [APIs.io](https://apis
   The Napkin catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Napkin''s developer surface includes documentation, API reference, getting-started guide, changelog, support, engineering blog, pricing, and 24 more developer resources.'
+  Napkin''s developer surface includes documentation, API reference, getting-started guide, changelog, support, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: Napkin Plans Pricing
   plan_count: 4
@@ -251,10 +280,27 @@ scopes:
   slug: napkin-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.33
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -262,13 +308,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 52.0
+    contract_quality: 56.7
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 54.2
+    operational_transparency: 21.4
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -285,8 +331,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

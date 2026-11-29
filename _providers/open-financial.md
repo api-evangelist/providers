@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 46.9
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 21
+- acting_count: 18
   human_in_the_loop: 0
-  name: Open Financial Agentic Access
-  operation_count: 39
+  name: Open (open.money) Agentic Access
+  operation_count: 36
   slug: open-financial-agentic-access
-  summary_line: 39 operations · 21 acting
+  summary_line: 36 operations · 18 acting
 api_count: 12
 apis:
 - description: Programmatic creation and management of virtual accounts used as transfer wallets, collection wallets, and collection tools on top of partner-bank infrastructure. Virtual accounts give platforms a uni
@@ -134,6 +138,11 @@ apis:
   slug: open-financial-verifications-api
 artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/open-financial/capabilities/open-financial-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/open-financial-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/open-financial/plans/open-financial-plans-pricing.yml
   title: ''
@@ -265,13 +274,18 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://open.money/privacy
+- group: other
+  href: https://artifacts.apis.io/open-financial/privacy/open-financial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/open-financial-privacy-policy.yml
 created: '2026-05-24'
 description: Open is one of India's leading SMB neobanks, pioneering "connected banking" - a unified business finance platform that layers payments, automated reconciliation, accounting, payroll, expense management, vendor payouts, and GST-compliant invoicing on top of partner-bank current accounts (ICICI, SBI, Axis Bank, Yes Bank and 20+ others). Beyond its SMB application, Open also ships an embedded-finance / Banking-as-a-Service stack branded as Zwitch (zwitch.io), which exposes the same connected-banking primitives - virtual accounts, payouts via NEFT/IMPS/RTGS, UPI collect and intent flows, the Layer hosted payment gateway, beneficiary management, PAN/bank/VPA verification, webhooks, and split settlements - as REST APIs for fintechs and platforms that want to embed account-to-account payments and Indian payment rails into their own products. Open's broader portfolio also includes BankingStack (white-label connected banking for partner banks), the Open Capital lending product, and a
   suite of e-commerce plugins (WooCommerce, Magento, OpenCart, PrestaShop, CS-Cart, WHMCS) plus PHP, Java, Node.js, iOS, and Android SDKs for the Layer payment gateway.
 finops:
 - has_sources: true
   method: derived
-  name: Open Financial Finops
+  name: Open (open.money) Finops
   primary_unit: connected bank account
   service_category: ''
   slug: open-financial-finops
@@ -282,18 +296,18 @@ modified: '2026-05-24'
 name: Open (open.money)
 nav: Providers
 network: true
-overview: 'Open (open.money) publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Constants API, Events API, and 17 more. Tagged areas include Connected Banking, Neobank, Small Business, Embedded Finance, and Banking as a Service.
+overview: 'Open (open.money) publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accounts API, Constants API, Events API, and 17 more. Tagged areas include Connected Banking, Neobank, Small Business, Embedded Finance, and Banking as a Service.
 
 
   The Open (open.money) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Open (open.money)''s developer surface includes support, authentication, documentation, getting-started guide, developer console, signup flow, GitHub presence, and 23 more developer resources.'
+  Open (open.money)''s developer surface includes support, authentication, documentation, getting-started guide, developer console, signup flow, GitHub presence, and 25 more developer resources.'
 plans:
-- name: Open Financial Plans Pricing
+- name: Open (open.money) Plans Pricing
   plan_count: 5
   slug: open-financial-plans-pricing
-random_paper: 20
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -309,22 +323,39 @@ rules:
   slug: open-financial-rules
 score:
   band: developing
-  composite: 52.0
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 20.4
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.74
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 56.3
-    developer_ergonomics: 64.3
-    discoverability: 75.0
-    operational_transparency: 5.3
+    contract_quality: 63.6
+    developer_ergonomics: 66.7
+    discoverability: 87.5
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -332,7 +363,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 50.2
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -347,9 +378,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -357,11 +388,11 @@ score:
 screenshot: https://apis.io/screenshots/open-financial/open-financial-2026-06-20T190743.png
 security:
 - kind: authentication
-  name: Open Financial Authentication
+  name: Open (open.money) Authentication
   slug: open-financial-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Open Financial Domain Security
+  name: Open (open.money) Domain Security
   slug: open-financial-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: open-financial

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Per-tenant REST API for the Chariot AI operations platform, organized as versioned microservice paths under /api/{service}/{version}/ — identity, training, evaluation, notification, catalog, serve and
@@ -151,10 +155,21 @@ overview: 'Striveworks is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   Striveworks'' developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, authentication, CLI, and 14 more developer resources.'
-random_paper: 11
+random_paper: 13
 score:
   band: emerging
-  composite: 25.6
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.5
+      facet: regulatory
+      mean: 13.3
+      score: 10.0
+      weight: 0.15
+    base: 25.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.82
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -169,8 +184,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 66.7
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 25.6
+    operational_transparency: 19.0
+  previous_composite: 24.8
   provenance:
     conformance: first-party
   regulatory:
@@ -178,9 +193,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

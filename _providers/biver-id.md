@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +38,16 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.biver.id
   baseurl_source: declared
+  conformant_ops: 2
   description: 'Biver API as documented publicly: 93 operations. Contract generated from the documentation by API Evangelist (2026-11-02); not the provider''s own document.'
   name: Biver API
   slug: biver-id-api
@@ -149,6 +154,26 @@ common:
   title: ''
   type: Support
   url: https://biver.id/tentang
+- group: commercial
+  href: https://artifacts.apis.io/biver-id/terms/biver-id-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/biver-id-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/biver-id/privacy/biver-id-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/biver-id-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/biver-id/eligibility/biver-id-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/biver-id-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/biver-id/data-license/biver-id-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/biver-id-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: Documentation exists but no machine‑readable OpenAPI/AsyncAPI/GraphQL spec was found.
@@ -199,12 +224,12 @@ overview: 'Biver is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Biver catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Biver''s developer surface includes authentication, documentation, getting-started guide, pricing, support, and 17 more developer resources.'
+  Biver''s developer surface includes authentication, documentation, getting-started guide, pricing, support, and 21 more developer resources.'
 plans:
-- name: Biver Id Plans Pricing
+- name: Biver Plans Pricing
   plan_count: 3
   slug: biver-id-plans-pricing
-random_paper: 18
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -219,21 +244,33 @@ rules:
     warn: 7
   slug: biver-id-rules
 score:
-  band: thin
-  composite: 33.1
+  band: developing
+  composite: 42.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 42.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.42
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 29.8
-    discoverability: 65.0
+    contract_quality: 30.1
+    developer_ergonomics: 47.6
+    discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -242,6 +279,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
+  previous_composite: 42.4
   provenance:
     conformance: derived
     contracts:
@@ -255,20 +293,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Biver Id Authentication
+  name: Biver Authentication
   slug: biver-id-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Biver Id Domain Security
+  name: Biver Domain Security
   slug: biver-id-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: biver-id

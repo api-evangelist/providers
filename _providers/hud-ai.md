@@ -27,28 +27,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.4
-  scored_at: '2026-11-06'
+  score: 50.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 3
-  name: Hud Ai Agentic Access
+  name: HUD Agentic Access
   operation_count: 154
   slug: hud-ai-agentic-access
   summary_line: 154 operations · 71 acting · 3 human-in-the-loop
@@ -174,7 +178,7 @@ apis:
   description: The usage API from HUD — 2 operation(s) for usage.
   name: HUD Usage API
   slug: hud-ai-usage-api
-artifact_total: 43
+artifact_total: 104
 common:
 - group: other
   href: https://artifacts.apis.io/hud-ai/capabilities/hud-ai-capability-edges.yml
@@ -391,25 +395,243 @@ common:
   title: ''
   type: X
   url: https://x.com/hud_evals
+- group: commercial
+  href: https://artifacts.apis.io/hud-ai/terms/hud-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hud-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hud-ai/privacy/hud-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hud-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hud-ai/compliance/hud-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hud-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hud-ai/eligibility/hud-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hud-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hud-ai/ai-preferences/hud-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hud-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hud-ai/data-license/hud-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hud-ai-data-license.yml
 created: '2026-10-27'
 description: HUD (Human Union Data, Inc.) is a platform for building reinforcement-learning environments, tasks and benchmarks used to train and evaluate AI agents and models. Teams create environments with the open-source hud Python SDK and CLI or import Harbor tasks, run evaluations across frontier models, inspect traces, run automated QA agents that detect grader mistakes and reward hacking, train models on their own environments, and can list task data on DataVendor. The platform is exposed through a REST API at api.beta.hud.ai (routes under /v2, team API-key authentication).
+finops:
+- has_sources: true
+  method: derived
+  name: HUD Finops
+  primary_unit: ''
+  service_category: ''
+  slug: hud-ai-finops
+  template: true
 image: https://github.com/hud-evals.png
 json_schemas:
+- name: ActiveInstancesResponse
+  property_count: 5
+  slug: hud-ai-active-instances-response
+- name: AtifTrajectory
+  property_count: 10
+  slug: hud-ai-atif-trajectory
 - name: BuildRegisterResponse
   property_count: 25
   slug: hud-ai-build-register-response
 - name: BuildResponse
   property_count: 24
   slug: hud-ai-build-response
+- name: ByokCredentialCreateRequest
+  property_count: 3
+  slug: hud-ai-byok-credential-create-request
+- name: ByokCredentialItem
+  property_count: 8
+  slug: hud-ai-byok-credential-item
+- name: ByokCredentialUpdateRequest
+  property_count: 1
+  slug: hud-ai-byok-credential-update-request
+- name: ByokCredentialsListResponse
+  property_count: 2
+  slug: hud-ai-byok-credentials-list-response
+- name: CancelUserJobsResponse
+  property_count: 4
+  slug: hud-ai-cancel-user-jobs-response
+- name: CheckDefinitionResponse
+  property_count: 6
+  slug: hud-ai-check-definition-response
+- name: CheckRunRequest
+  property_count: 3
+  slug: hud-ai-check-run-request
+- name: CheckRunResponse
+  property_count: 18
+  slug: hud-ai-check-run-response
+- name: CompletionRequest
+  property_count: 3
+  slug: hud-ai-completion-request
+- name: CompletionResponse
+  property_count: 2
+  slug: hud-ai-completion-response
+- name: DataFileCreateRequest
+  property_count: 5
+  slug: hud-ai-data-file-create-request
+- name: DataFileDownloadResponse
+  property_count: 2
+  slug: hud-ai-data-file-download-response
+- name: DataFileListResponse
+  property_count: 2
+  slug: hud-ai-data-file-list-response
+- name: DataFileResponse
+  property_count: 10
+  slug: hud-ai-data-file-response
+- name: DataFileStorageUsageResponse
+  property_count: 2
+  slug: hud-ai-data-file-storage-usage-response
+- name: DataFileUploadResponse
+  property_count: 2
+  slug: hud-ai-data-file-upload-response
+- name: ImportCreateRequest
+  property_count: 3
+  slug: hud-ai-import-create-request
+- name: ImportEstimateResponse
+  property_count: 2
+  slug: hud-ai-import-estimate-response
+- name: ImportListResponse
+  property_count: 2
+  slug: hud-ai-import-list-response
+- name: ImportResponse
+  property_count: 10
+  slug: hud-ai-import-response
+- name: ImportUploadRequest
+  property_count: 4
+  slug: hud-ai-import-upload-request
+- name: InferenceUsageResponse
+  property_count: 3
+  slug: hud-ai-inference-usage-response
+- name: JobImportRequest
+  property_count: 6
+  slug: hud-ai-job-import-request
+- name: JobImportTraceResult
+  property_count: 6
+  slug: hud-ai-job-import-trace-result
+- name: JobResponse
+  property_count: 19
+  slug: hud-ai-job-response
+- name: JobSummary
+  property_count: 11
+  slug: hud-ai-job-summary
+- name: JobUsageResponse
+  property_count: 12
+  slug: hud-ai-job-usage-response
+- name: MemberSecretCreateRequest
+  property_count: 2
+  slug: hud-ai-member-secret-create-request
+- name: MemberSecretItem
+  property_count: 4
+  slug: hud-ai-member-secret-item
+- name: MemberSecretUpdateRequest
+  property_count: 1
+  slug: hud-ai-member-secret-update-request
+- name: MemberSecretsListResponse
+  property_count: 1
+  slug: hud-ai-member-secrets-list-response
 - name: ModelResponse
   property_count: 26
   slug: hud-ai-model-response
+- name: OAuthJoinResponse
+  property_count: 3
+  slug: hud-ai-oauth-join-response
+- name: PaginatedResponse[QaAgentResponse]
+  property_count: 4
+  slug: hud-ai-paginated-response-qa-agent-response
+- name: QaAgentResourceResultDetail
+  property_count: 18
+  slug: hud-ai-qa-agent-resource-result-detail
+- name: QaAgentResourceRunRequest
+  property_count: 2
+  slug: hud-ai-qa-agent-resource-run-request
+- name: QaAgentResponse
+  property_count: 21
+  slug: hud-ai-qa-agent-response
+- name: QaAgentResultResponse
+  property_count: 17
+  slug: hud-ai-qa-agent-result-response
+- name: QaCheckListResponse
+  property_count: 1
+  slug: hud-ai-qa-check-list-response
+- name: QaResultListResponse
+  property_count: 1
+  slug: hud-ai-qa-result-list-response
+- name: QaRunCreateRequest
+  property_count: 4
+  slug: hud-ai-qa-run-create-request
+- name: QcPipelineCreateRequest
+  property_count: 10
+  slug: hud-ai-qc-pipeline-create-request
+- name: QcPipelineRegistrationResponse
+  property_count: 16
+  slug: hud-ai-qc-pipeline-registration-response
 - name: RegistryDetailResponse
   property_count: 31
   slug: hud-ai-registry-detail-response
+- name: RegistryEnvVarBatchRequest
+  property_count: 2
+  slug: hud-ai-registry-env-var-batch-request
+- name: RegistryEnvVarBatchResponse
+  property_count: 3
+  slug: hud-ai-registry-env-var-batch-response
+- name: RegistryEnvVarCheckResponse
+  property_count: 1
+  slug: hud-ai-registry-env-var-check-response
+- name: RegistryEnvVarCreateRequest
+  property_count: 3
+  slug: hud-ai-registry-env-var-create-request
+- name: RegistryEnvVarItem
+  property_count: 5
+  slug: hud-ai-registry-env-var-item
+- name: RegistryEnvVarsListResponse
+  property_count: 1
+  slug: hud-ai-registry-env-vars-list-response
+- name: RolloutRunListRequest
+  property_count: 9
+  slug: hud-ai-rollout-run-list-request
+- name: RolloutRunRequest
+  property_count: 6
+  slug: hud-ai-rollout-run-request
+- name: RolloutSubmitRequest
+  property_count: 10
+  slug: hud-ai-rollout-submit-request
+- name: SpendLimitCreateRequest
+  property_count: 8
+  slug: hud-ai-spend-limit-create-request
+- name: SpendLimitItem
+  property_count: 16
+  slug: hud-ai-spend-limit-item
+- name: SpendLimitListResponse
+  property_count: 1
+  slug: hud-ai-spend-limit-list-response
+- name: SpendLimitUpdateRequest
+  property_count: 3
+  slug: hud-ai-spend-limit-update-request
+- name: StopInstancesRequest
+  property_count: 2
+  slug: hud-ai-stop-instances-request
+- name: StopInstancesResponse
+  property_count: 2
+  slug: hud-ai-stop-instances-response
 - name: TraceAnalysisContextResponse
   property_count: 23
   slug: hud-ai-trace-analysis-context-response
+- name: TraceEventsResponse
+  property_count: 6
+  slug: hud-ai-trace-events-response
 - name: TraceInfoResponse
   property_count: 37
   slug: hud-ai-trace-info-response
@@ -427,21 +649,21 @@ modified: '2026-10-27'
 name: HUD
 nav: Providers
 network: true
-overview: 'HUD publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Builds API, Byok Credentials API, Checks API, and 21 more. Tagged areas include Company, Artificial Intelligence, Reinforcement Learning, AI Evaluation, and AI Agents.
+overview: 'HUD publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Builds API, Byok Credentials API, Checks API, and 21 more. Tagged areas include Company, Artificial Intelligence, Reinforcement Learning, AI Evaluation, and AI Agents.
 
 
   The HUD catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HUD''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, engineering blog, and 39 more developer resources.'
+  HUD''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, engineering blog, and 45 more developer resources.'
 plans:
-- name: Hud Ai Plans Pricing
+- name: HUD Plans Pricing
   plan_count: 3
   slug: hud-ai-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Hud Ai Rate Limits
+  name: HUD Rate Limits
   slug: hud-ai-rate-limits
 rules:
 - authorship: generated
@@ -457,35 +679,52 @@ rules:
     warn: 12
   slug: hud-ai-rules
 scopes:
-- name: Hud Ai Scopes
+- name: HUD Scopes
   scope_count: 5
   slug: hud-ai-scopes
   summary_line: 5 scopes
 score:
-  band: strong
-  composite: 59.8
+  band: exemplar
+  composite: 70.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 7.07
+      facet: upsert
+      mean: 7.06
+      score: 77.8
+      weight: 0.1
+    base: 61.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.89
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 46
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 56.6
-    developer_ergonomics: 47.0
+    contract_quality: 63.7
+    developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 57.9
+    operational_transparency: 54.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.2
+  previous_composite: 70.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -501,21 +740,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 77.8
 screenshot: https://apis.io/screenshots/hud-ai/hud-ai-2026-11-03T133528.png
 security:
 - kind: authentication
-  name: Hud Ai Authentication
+  name: HUD Authentication
   slug: hud-ai-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Hud Ai Domain Security
+  name: HUD Domain Security
   slug: hud-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

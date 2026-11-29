@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 13.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -133,7 +137,7 @@ plans:
 - name: Paperplane Plans Pricing
   plan_count: 0
   slug: paperplane-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Paperplane Rate Limits
@@ -145,7 +149,18 @@ scopes:
   summary_line: 7 scopes · authorization_code/refresh_token
 score:
   band: emerging
-  composite: 15.8
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    base: 14.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.98
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -161,7 +176,7 @@ score:
     developer_ergonomics: 33.3
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 15.8
+  previous_composite: 15.0
   provenance:
     conformance: first-party
   regulatory:
@@ -169,9 +184,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

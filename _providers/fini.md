@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -254,6 +258,31 @@ common:
   title: ''
   type: Security
   url: security/fini-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/fini/terms/fini-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fini-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fini/privacy/fini-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fini-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fini/eligibility/fini-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fini-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fini/ai-preferences/fini-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fini-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fini/data-license/fini-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fini-data-license.yml
 created: '2026-07-17'
 description: Fini AI provides self-improving AI agents for enterprise customer support across voice, chat, and email. Built on a RAGless retrieval engine, the Fini Agent Loop, a self-updating Knowledge Atlas, and Agentic Actions, Fini understands customer intent, retrieves the right data, and takes action — resolving up to 90% of support tickets at 99% accuracy. It is purpose-built for regulated industries such as fintech, banking, healthcare, insurance, and e-commerce, with PII redaction, audit trails, and guardrails. Fini exposes a public v2 REST API for managing agents, conversations, knowledge (sources, articles, folders), rules, tags, and prompts, and for driving the agent loop through its Generate Answer endpoint. Backed by Y Combinator (S22) and Matrix Partners.
 finops:
@@ -270,18 +299,18 @@ modified: '2026-07-19'
 name: Fini
 nav: Providers
 network: true
-overview: 'Fini publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Articles API, Conversations API, and 6 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Customer Service, and Customer Experience.
+overview: 'Fini publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Agents API, Articles API, Conversations API, and 6 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Customer Service, and Customer Experience.
 
 
   The Fini catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fini''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, authentication, and 22 more developer resources.'
+  Fini''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, authentication, and 27 more developer resources.'
 plans:
 - name: Fini Plans Pricing
   plan_count: 3
   slug: fini-plans-pricing
-random_paper: 14
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -297,23 +326,40 @@ rules:
   slug: fini-rules
 score:
   band: strong
-  composite: 56.8
+  composite: 58.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.22
+      facet: regulatory
+      mean: 17.9
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 54.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.14
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 54.0
+    contract_quality: 63.5
     developer_ergonomics: 35.1
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 53.0
+    operational_transparency: 9.5
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -330,8 +376,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

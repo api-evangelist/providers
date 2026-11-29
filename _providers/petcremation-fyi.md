@@ -1,0 +1,291 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: conformant
+    agent_skills: derived
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: true
+    dynamic_client_registration: false
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: false
+    protected_resource_metadata: false
+    rate_limit_signal: verified
+    reversibility_documented: documented
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 37.1
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- baseURL: https://petcremation.fyi/api/v1
+  baseurl_source: declared
+  description: The Academy API from PetCremation — 2 operation(s) for academy.
+  name: PetCremation Academy API
+  slug: petcremation-fyi-academy-api
+- baseURL: https://petcremation.fyi/api/v1
+  baseurl_source: declared
+  description: The Admin API from PetCremation — 166 operation(s) for admin.
+  name: PetCremation Admin API
+  slug: petcremation-fyi-admin-api
+- baseURL: https://petcremation.fyi/api/v1
+  baseurl_source: declared
+  description: The Categories API from PetCremation — 1 operation(s) for categories.
+  name: PetCremation Categories API
+  slug: petcremation-fyi-categories-api
+- baseURL: https://petcremation.fyi/api/v1
+  baseurl_source: declared
+  description: The Certificates API from PetCremation — 1 operation(s) for certificates.
+  name: PetCremation Certificates API
+  slug: petcremation-fyi-certificates-api
+- baseURL: https://petcremation.fyi/api/v1
+  baseurl_source: declared
+  description: The Listings API from PetCremation — 2 operation(s) for listings.
+  name: PetCremation Listings API
+  slug: petcremation-fyi-listings-api
+- baseURL: https://petcremation.fyi/api/v1
+  baseurl_source: declared
+  description: The Places API from PetCremation — 1 operation(s) for places.
+  name: PetCremation Places API
+  slug: petcremation-fyi-places-api
+- baseURL: https://petcremation.fyi/api/v1
+  baseurl_source: declared
+  description: The Product Categories API from PetCremation — 1 operation(s) for product categories.
+  name: PetCremation Product Categories API
+  slug: petcremation-fyi-product-categories-api
+- baseURL: https://petcremation.fyi/api/v1
+  baseurl_source: declared
+  description: The Products API from PetCremation — 2 operation(s) for products.
+  name: PetCremation Products API
+  slug: petcremation-fyi-products-api
+- baseURL: https://petcremation.fyi/api/v1
+  baseurl_source: declared
+  description: The Sources API from PetCremation — 1 operation(s) for sources.
+  name: PetCremation Sources API
+  slug: petcremation-fyi-sources-api
+- baseURL: https://petcremation.fyi/api/v1
+  baseurl_source: declared
+  description: The Sponsor API from PetCremation — 2 operation(s) for sponsor.
+  name: PetCremation Sponsor API
+  slug: petcremation-fyi-sponsor-api
+- baseURL: https://petcremation.fyi/api/v1
+  baseurl_source: declared
+  description: The Stats API from PetCremation — 1 operation(s) for stats.
+  name: PetCremation Stats API
+  slug: petcremation-fyi-stats-api
+artifact_total: 14
+common:
+- group: agent
+  href: https://artifacts.apis.io/petcremation-fyi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/petcremation-fyi/data-model/petcremation-fyi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/petcremation-fyi-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/petcremation-fyi/security/petcremation-fyi-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/petcremation-fyi-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/petcremation-fyi/errors/petcremation-fyi-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/petcremation-fyi-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/petcremation-fyi/llms/petcremation-fyi-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/petcremation-fyi-llms.txt
+- group: other
+  href: https://artifacts.apis.io/petcremation-fyi/a2a/petcremation-fyi-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/petcremation-fyi-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/petcremation-fyi/well-known/petcremation-fyi-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/petcremation-fyi-security.txt
+- group: agent
+  href: https://artifacts.apis.io/petcremation-fyi/well-known/petcremation-fyi-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/petcremation-fyi-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/petcremation-fyi/hosts/petcremation-fyi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/petcremation-fyi-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/petcremation-fyi/vendors/petcremation-fyi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/petcremation-fyi-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://petcremation.fyi/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://petcremation.fyi/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://petcremation.fyi/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://petcremation.fyi/news
+- group: auth
+  href: https://artifacts.apis.io/petcremation-fyi/security/petcremation-fyi-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/petcremation-fyi-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/petcremation-fyi/security/petcremation-fyi-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/petcremation-fyi-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://petcremation.fyi
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://petcremation.fyi/developers
+coverage:
+  checked: '2026-11-16'
+  detail: The provider offers a directory service without a public API; attempts to fetch OpenAPI at known paths returned 404.
+  evidence:
+  - status: 404
+    url: https://agapepetservices.com/api/v1/openapi.json
+  reason: not-a-software-company
+  state: none
+created: '2026-11-16'
+description: PetCremation operates a directory of pet crematories and after‑care providers across multiple countries, offering free public access to listings, contact details, licensing information and price lists where available. The service aggregates data from public licensing registers and OpenStreetMap, presenting searchable listings by country, region and city, and provides guides on choosing and comparing crematories.
+image: https://petcremation.fyi/og
+layout: provider
+modified: '2026-11-16'
+name: PetCremation
+nav: Providers
+network: true
+overview: 'PetCremation publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Academy API, Admin API, Categories API, and 8 more. Tagged areas include Company, Directory, Pet Care, Aftercare, and Listings.
+
+
+  PetCremation''s developer surface includes support, documentation, and 16 more developer resources.'
+random_paper: 0
+score:
+  band: thin
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 27.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.91
+  coverage:
+    artifact_dirs: 14
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 49.2
+    developer_ergonomics: 16.1
+    discoverability: 76.8
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.9
+  provenance:
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 11
+    mcp: unknown
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: true
+    score: 61.1
+security:
+- kind: domain-security
+  name: PetCremation Domain Security
+  slug: petcremation-fyi-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: PetCremation Vulnerability Disclosure
+  slug: petcremation-fyi-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: petcremation-fyi-list-listings
+  slug: petcremation-fyi-list-listings
+slug: petcremation-fyi
+tags:
+- Company
+- Directory
+- Pet Care
+- Aftercare
+- Listings
+website: https://petcremation.fyi
+---

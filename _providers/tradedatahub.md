@@ -17,7 +17,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 40.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.tradedatahub.net
@@ -53,16 +57,23 @@ apis:
   slug: tradedatahub-commerce-api
 - baseURL: https://www.tradedatahub.net
   baseurl_source: spec
+  conformant_ops: 4
   description: Dataset metadata, pricing, masked previews.
   name: TradeDataHub Public API Datasets API
   slug: tradedatahub-datasets-api
 - baseURL: https://www.tradedatahub.net
   baseurl_source: spec
+  conformant_ops: 5
   description: Zero-knowledge inventory discovery (coverage, states, trades, cities).
   name: TradeDataHub Public API Discovery API
   slug: tradedatahub-discovery-api
 artifact_total: 22
 common:
+- group: agent
+  href: https://artifacts.apis.io/tradedatahub/mcp/tradedatahub-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/tradedatahub-hosted-mcp.yml
 - group: company
   title: ''
   type: Website
@@ -162,43 +173,63 @@ common:
   title: ''
   type: Examples
   url: examples/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/tradedatahub/terms/tradedatahub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tradedatahub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tradedatahub/privacy/tradedatahub-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tradedatahub-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tradedatahub/eligibility/tradedatahub-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tradedatahub-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tradedatahub/data-license/tradedatahub-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tradedatahub-data-license.yml
 created: '2026-08-29'
 description: A marketplace API for downloadable CSV datasets of verified U.S. contractor and trade-business listings. Offers a free, unauthenticated REST discovery API under /api/v1/ (coverage, states, trades, cities, datasets, previews, pricing) plus paid dataset retrieval via x402 (testnet-only, Base Sepolia). Backed by an OpenAPI 3.1.0 contract and llms.txt/llms-full.txt agent guides.
 examples:
 - key_count: 3
-  name: Tradedatahub Cities Texas Response
+  name: TradeDataHub Public API Cities Texas Response
   slug: tradedatahub-cities-texas-response
 - key_count: 9
-  name: Tradedatahub Coverage Response
+  name: TradeDataHub Public API Coverage Response
   slug: tradedatahub-coverage-response
 - key_count: 12
-  name: Tradedatahub Dataset Detail Response
+  name: TradeDataHub Public API Dataset Detail Response
   slug: tradedatahub-dataset-detail-response
 - key_count: 3
-  name: Tradedatahub Datasets Response
+  name: TradeDataHub Public API Datasets Response
   slug: tradedatahub-datasets-response
 - key_count: 2
-  name: Tradedatahub Error 404 Response
+  name: TradeDataHub Public API Error 404 Response
   slug: tradedatahub-error-404-response
 - key_count: 7
-  name: Tradedatahub Preview Response
+  name: TradeDataHub Public API Preview Response
   slug: tradedatahub-preview-response
 - key_count: 12
-  name: Tradedatahub Price Response
+  name: TradeDataHub Public API Price Response
   slug: tradedatahub-price-response
 - key_count: 2
-  name: Tradedatahub States Response
+  name: TradeDataHub Public API States Response
   slug: tradedatahub-states-response
 - key_count: 2
-  name: Tradedatahub Teaser Response
+  name: TradeDataHub Public API Teaser Response
   slug: tradedatahub-teaser-response
 - key_count: 2
-  name: Tradedatahub Trades Response
+  name: TradeDataHub Public API Trades Response
   slug: tradedatahub-trades-response
 finops:
 - has_sources: true
   method: derived
-  name: Tradedatahub Finops
+  name: TradeDataHub Public API Finops
   primary_unit: csv dataset
   service_category: ''
   slug: tradedatahub-finops
@@ -208,24 +239,24 @@ modified: '2026-08-29'
 name: TradeDataHub Public API
 nav: Providers
 network: true
-overview: 'TradeDataHub Public API publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Commerce API, Datasets API, and Discovery API. Tagged areas include contractor data, B2B Data, Business Listings, Datasets, and CSV.
+overview: 'TradeDataHub Public API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Commerce API, Datasets API, and Discovery API. Tagged areas include contractor data, B2B Data, Business Listings, Datasets, and CSV.
 
 
   The TradeDataHub Public API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TradeDataHub Public API''s developer surface includes support, pricing, authentication, sandbox, code examples, and 16 more developer resources.'
+  TradeDataHub Public API''s developer surface includes support, pricing, authentication, sandbox, code examples, and 21 more developer resources.'
 plans:
-- name: Tradedatahub Plans Pricing
+- name: TradeDataHub Public API Plans Pricing
   plan_count: 5
   slug: tradedatahub-plans-pricing
-- name: Tradedatahub Price Estimates
+- name: TradeDataHub Public API Price Estimates
   plan_count: 0
   slug: tradedatahub-price-estimates
 random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Tradedatahub Rate Limits
+  name: TradeDataHub Public API Rate Limits
   slug: tradedatahub-rate-limits
 rules:
 - authorship: generated
@@ -242,9 +273,20 @@ rules:
   slug: tradedatahub-rules
 score:
   band: developing
-  composite: 44.3
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 44.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.02
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 49.5
     catalog_earned_first_party: 12.0
     catalog_gap: 65.5
@@ -252,13 +294,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 46.0
+    contract_quality: 52.1
     developer_ergonomics: 44.6
-    discoverability: 60.7
+    discoverability: 63.3
     operational_transparency: 0.0
-  previous_composite: 44.3
+  previous_composite: 45.0
   provenance:
     conformance: derived
     contracts:
@@ -266,16 +308,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 3
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -284,11 +326,11 @@ score:
 screenshot: https://apis.io/screenshots/tradedatahub/tradedatahub-2026-09-02T164042.png
 security:
 - kind: authentication
-  name: Tradedatahub Authentication
+  name: TradeDataHub Public API Authentication
   slug: tradedatahub-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Tradedatahub Domain Security
+  name: TradeDataHub Public API Domain Security
   slug: tradedatahub-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 2
@@ -308,7 +350,7 @@ tags:
 - Sales Intelligence
 - x402
 - Agent-Native
-- Llms.txt
+- llms.txt
 - OpenAPI
 website: https://www.tradedatahub.net/
 ---

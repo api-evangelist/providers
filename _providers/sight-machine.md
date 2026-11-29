@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST endpoint that returns the fully-resolved values behind a Sight Machine dashboard, panel by panel, so dashboard data can be consumed by external enterprise applications. Authenticated with a tenan
@@ -187,6 +191,11 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/sight-machine-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/sight-machine/privacy/sight-machine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sight-machine-privacy-policy.yml
 coverage:
   checked: '2026-10-20'
   detail: Sight Machine documents its /v1 Dashboard and datatab endpoints only in prose at docs.sightmachine.com/docs/apis, with no published OpenAPI and the reference served inside the authenticated {tenant}.sightmachine.io environment.
@@ -210,34 +219,45 @@ overview: 'Sight Machine is listed with 2 APIs on the [APIs.io](https://apis.io/
   The Sight Machine catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Sight Machine''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, authentication, and 23 more developer resources.'
+  Sight Machine''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, authentication, and 24 more developer resources.'
 plans:
 - name: Sight Machine Plans Pricing
   plan_count: 0
   slug: sight-machine-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Sight Machine Rate Limits
   slug: sight-machine-rate-limits
 score:
   band: thin
-  composite: 38.9
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 37.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.02
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 50.0
-    discoverability: 70.5
-    operational_transparency: 28.9
+    discoverability: 71.4
+    operational_transparency: 28.6
   previous_composite: 39.0
   provenance:
     conformance: first-party
@@ -248,8 +268,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

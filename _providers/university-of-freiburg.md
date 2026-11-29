@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: OAI-PMH 2.0 metadata-harvesting endpoint for FreiDok plus, on the university's own host. Identify (probed 2026-09-01) reports repositoryName "FreiDok plus", repositoryIdentifier freidok.uni-freiburg.d
@@ -70,26 +74,35 @@ apis:
   slug: ror-record
 - baseURL: https://freidok.uni-freiburg.de/jsonApi/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The institutions API from University of Freiburg — 1 operation(s) for institutions.
   name: University of Freiburg Institutions API
   slug: university-of-freiburg-institutions-api
 - baseURL: https://freidok.uni-freiburg.de/jsonApi/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The persons API from University of Freiburg — 1 operation(s) for persons.
   name: University of Freiburg Persons API
   slug: university-of-freiburg-persons-api
 - baseURL: https://freidok.uni-freiburg.de/jsonApi/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The projects API from University of Freiburg — 1 operation(s) for projects.
   name: University of Freiburg Projects API
   slug: university-of-freiburg-projects-api
 - baseURL: https://freidok.uni-freiburg.de/jsonApi/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The publications API from University of Freiburg — 1 operation(s) for publications.
   name: University of Freiburg Publications API
   slug: university-of-freiburg-publications-api
 artifact_total: 25
 common:
+- group: other
+  href: https://artifacts.apis.io/university-of-freiburg/capabilities/university-of-freiburg-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/university-of-freiburg-capability-edges.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -176,26 +189,31 @@ common:
   title: ''
   type: SecurityTxt
   url: https://uni-freiburg.de/.well-known/security.txt
+- group: other
+  href: https://artifacts.apis.io/university-of-freiburg/privacy/university-of-freiburg-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-freiburg-privacy-policy.yml
 created: '2026-06-03'
 description: 'The University of Freiburg (Albert-Ludwigs-Universität Freiburg) is a public research university in Baden-Württemberg, Germany, founded in 1457, a member of the German U15 and ranked #212 in the QS World University Rankings 2025. Like most universities it operates no central developer portal, publishes no OpenAPI description of anything, and offers no API program, keys, plans or support channel for developers — but unlike most of the cohort a meaningful part of what it does run is genuinely its own rather than a vendor contract wearing its name. Its library (Universitätsbibliothek Freiburg) operates FreiDok plus, an institutional repository and university bibliography whose read-only JSON API and OAI-PMH 2.0 endpoint are open, anonymous and live (267,771 publications, 238,730 persons, 1,277 institutions and 10,612 projects as probed on 2026-09-01). The university also runs a FreiData research-data repository (an InvenioRDM deployment minting DataCite DOIs under its own prefix
   10.60493), a self-hosted GitLab whose REST API answers anonymously for 56 public projects, a public status page with a JSON monitor feed, and its own Shibboleth/SAML Identity Provider published into the DFN-AAI national federation. Its library discovery catalog is live but IP-blocked to automated clients, and its campus-management and LMS systems (HISinOne, ILIAS) are human-facing only. Everything programmable here is read-only metadata infrastructure built for harvesting, not a product; there is nothing to sign up for and nothing to buy.'
 examples:
 - key_count: 7
-  name: University Of Freiburg Freidok Plus Institutions Example
+  name: University of Freiburg Freidok Plus Institutions Example
   slug: university-of-freiburg-freidok-plus-institutions-example
 - key_count: 7
-  name: University Of Freiburg Freidok Plus Persons Example
+  name: University of Freiburg Freidok Plus Persons Example
   slug: university-of-freiburg-freidok-plus-persons-example
 - key_count: 7
-  name: University Of Freiburg Freidok Plus Projects Example
+  name: University of Freiburg Freidok Plus Projects Example
   slug: university-of-freiburg-freidok-plus-projects-example
 - key_count: 7
-  name: University Of Freiburg Freidok Plus Publications Example
+  name: University of Freiburg Freidok Plus Publications Example
   slug: university-of-freiburg-freidok-plus-publications-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Freiburg Finops
+  name: University of Freiburg Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-freiburg-finops
@@ -215,21 +233,21 @@ modified: '2026-10-06'
 name: University of Freiburg
 nav: Providers
 network: true
-overview: 'University of Freiburg publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Institutions API, Persons API, Projects API, and 9 more. Tagged areas include Education, Higher Education, University, Research, and Research Data.
+overview: 'University of Freiburg publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Institutions API, Persons API, Projects API, and 9 more. Tagged areas include Education, Higher Education, University, Research, and Research Data.
 
 
   The University of Freiburg catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Freiburg''s developer surface includes status page and 19 more developer resources.'
+  University of Freiburg''s developer surface includes status page and 21 more developer resources.'
 plans:
-- name: University Of Freiburg Plans Pricing
+- name: University of Freiburg Plans Pricing
   plan_count: 2
   slug: university-of-freiburg-plans-pricing
-random_paper: 23
+random_paper: 17
 rate_limits:
 - limit_count: 3
-  name: University Of Freiburg Rate Limits
+  name: University of Freiburg Rate Limits
   slug: university-of-freiburg-rate-limits
 rules:
 - authorship: generated
@@ -245,23 +263,34 @@ rules:
     warn: 1
   slug: university-of-freiburg-rules
 score:
-  band: thin
-  composite: 36.9
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 18.4
+      score: 26.5
+      weight: 0.15
+    base: 38.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.86
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 59.9
     catalog_earned_first_party: 0.0
     catalog_gap: 55.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 63.3
+    contract_quality: 73.0
     developer_ergonomics: 21.4
     discoverability: 76.8
-    operational_transparency: 23.7
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -270,7 +299,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 35.7
+  previous_composite: 39.9
   provenance:
     conformance: first-party
     contracts:
@@ -284,8 +313,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -294,15 +323,15 @@ score:
 screenshot: https://apis.io/screenshots/university-of-freiburg/university-of-freiburg-2026-06-20T200150.png
 security:
 - kind: authentication
-  name: University Of Freiburg Authentication
+  name: University of Freiburg Authentication
   slug: university-of-freiburg-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Freiburg Domain Security
+  name: University of Freiburg Domain Security
   slug: university-of-freiburg-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: University Of Freiburg Vulnerability Disclosure
+  name: University of Freiburg Vulnerability Disclosure
   slug: university-of-freiburg-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: university-of-freiburg

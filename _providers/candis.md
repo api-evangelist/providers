@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.2
-  scored_at: '2026-11-06'
+  score: 54.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.candis.io
@@ -236,6 +240,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/candis-import-core-data.md
+- group: other
+  href: https://artifacts.apis.io/candis/privacy/candis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/candis-privacy-policy.yml
 created: '2026-07-17'
 description: Candis is a Berlin-based fintech (founded 2015) offering an AI-driven financial process automation and accounts-payable platform for SMEs. It captures incoming invoices, reads invoice data via OCR (business partner, amount, date, IBAN), routes them through approval workflows, and exports approved postings to accounting systems and ERPs. As a licensed DATEV interface partner it also integrates with Sage and Wolters Kluwer, and supports three-way matching of invoices against purchase orders and goods receipts. Candis exposes a public REST API (developer.candis.io) with an Export API, Core Data API, and read-only Invoice, Reimbursement Item, and Purchase Request Data APIs, secured with OAuth2/OIDC and fronted by an official MCP server.
 image: https://assets.my.candis.io/open_graph/CANDIS-UI.jpg
@@ -248,13 +257,13 @@ modified: '2026-07-18'
 name: Candis
 nav: Providers
 network: true
-overview: 'Candis publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Core Data API, Exports API, Invoices API, and 3 more. Tagged areas include Company, Fintech, Accounts Payable, Spend Management, and Invoice Management.
+overview: 'Candis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Core Data API, Exports API, Invoices API, and 3 more. Tagged areas include Company, Fintech, Accounts Payable, Spend Management, and Invoice Management.
 
 
   The Candis catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Candis'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 24 more developer resources.'
+  Candis'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 25 more developer resources.'
 random_paper: 2
 rate_limits:
 - limit_count: 1
@@ -280,22 +289,39 @@ scopes:
   summary_line: 13 scopes · authorizationCode
 score:
   band: developing
-  composite: 51.2
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 49.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.51
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.3
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 31.8
-    contract_quality: 56.5
+    contract_quality: 61.5
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 47.4
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -304,7 +330,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 44.9
+  previous_composite: 52.5
   provenance:
     conformance: first-party
     contracts:
@@ -319,10 +345,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

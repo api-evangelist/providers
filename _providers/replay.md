@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GraphQL API for retrieving workspace and user metadata — replays/recordings, team members, and comments on a replay. POST queries to the endpoint with a Replay API key as a bearer token.
@@ -194,6 +198,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/replay-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/replay/terms/replay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/replay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/replay/privacy/replay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/replay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/replay/compliance/replay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/replay-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/replay/eligibility/replay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/replay-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/replay/ai-preferences/replay-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/replay-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/replay/data-license/replay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/replay-data-license.yml
 created: '2026-07-17'
 description: Replay is an AI-native QA and time-travel debugging platform for web applications. Replay QA autonomously explores a web app, records every session in a deterministic Replay Browser, finds real bugs, and hands a coding agent the root cause and a suggested fix. The recording is a time-travel database of everything that happened in the browser — sources, console, network, DOM, React renders — inspectable after the fact without reproducing the bug locally. Replay exposes this programmatically through a GraphQL API, a WebSocket Replay Protocol, a published Model Context Protocol (MCP) server for agent debugging, a CLI (replayio), and Playwright/Cypress recording integrations. Backed by a16z and Version One Ventures.
 finops:
@@ -217,7 +251,7 @@ network: true
 overview: 'Replay is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Debugging, Testing, Quality Assurance, and Developer Tools.
 
 
-  Replay''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 25 more developer resources.'
+  Replay''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 31 more developer resources.'
 plans:
 - name: Replay Plans Pricing
   plan_count: 5
@@ -225,12 +259,23 @@ plans:
 - name: Replay Price Estimates
   plan_count: 0
   slug: replay-price-estimates
-random_paper: 5
+random_paper: 3
 score:
   band: developing
-  composite: 52.8
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 50.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.69
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -243,8 +288,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 52.8
+    operational_transparency: 35.7
+  previous_composite: 52.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -255,8 +300,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

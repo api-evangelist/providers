@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -78,22 +82,33 @@ nav: Providers
 network: true
 overview: Avengers of Super Earth is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Gaming, Community, Helldivers, Battalion, and Super Earth.
 plans:
-- name: Avengersofsuperearth Com Plans Pricing
+- name: Avengers of Super Earth Plans Pricing
   plan_count: 0
   slug: avengersofsuperearth-com-plans-pricing
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Avengersofsuperearth Com Rate Limits
+  name: Avengers of Super Earth Rate Limits
   slug: avengersofsuperearth-com-rate-limits
 scopes:
-- name: Avengersofsuperearth Com Scopes
+- name: Avengers of Super Earth Scopes
   scope_count: 0
   slug: avengersofsuperearth-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 4.9
+  composite: 4.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.03
   coverage:
     artifact_dirs: 20
     catalog_earned: 27.0
@@ -109,7 +124,13 @@ score:
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 4.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 4.0
   provenance:
     conformance: unknown
     mcp: derived
@@ -118,9 +139,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -128,11 +149,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Avengersofsuperearth Com Authentication
+  name: Avengers of Super Earth Authentication
   slug: avengersofsuperearth-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Avengersofsuperearth Com Domain Security
+  name: Avengers of Super Earth Domain Security
   slug: avengersofsuperearth-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: avengersofsuperearth-com

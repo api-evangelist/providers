@@ -16,6 +16,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -24,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 0
-  name: 100Hires Com Agentic Access
+  name: 100Hires Agentic Access
   operation_count: 139
   slug: 100hires-com-agentic-access
   summary_line: 139 operations · 71 acting
@@ -151,7 +156,7 @@ apis:
   description: Company user directory and role-aware identity lookups.
   name: 100Hires Users API
   slug: 100hires-com-users-api
-artifact_total: 35
+artifact_total: 86
 common:
 - group: agent
   href: https://artifacts.apis.io/100hires-com/agentic-access/100hires-com-agentic-access.yml
@@ -276,19 +281,123 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://100hires.com/page/privacy
+- group: commercial
+  href: https://artifacts.apis.io/100hires-com/terms/100hires-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/100hires-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/100hires-com/privacy/100hires-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/100hires-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/100hires-com/eligibility/100hires-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/100hires-com-eligibility.yml
 created: '2026-10-31'
 description: AI-powered recruiting software built for small businesses. Post jobs, screen candidates with AI, and hire faster — all in one place. Free trial, no credit card. Built for teams that hire 5-50 roles per quarter. Forbes-rated, Capterra-rated, used by 30,000+ companies. Ask any question about your pipeline. AI takes notes, scores candidates, and ranks them automatically.
+finops:
+- has_sources: true
+  method: derived
+  name: 100Hires Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: 100hires-com-finops
+  template: false
 image: https://100hires.com/images/og/t1-brand-purple.png
 json_schemas:
+- name: AccountMessageListResponse
+  property_count: 2
+  slug: 100hires-com-account-message-list-response
+- name: ApiAttachment
+  property_count: 4
+  slug: 100hires-com-api-attachment
 - name: Application
   property_count: 25
   slug: 100hires-com-application
+- name: BatchCreateMessagesRequest
+  property_count: 1
+  slug: 100hires-com-batch-create-messages-request
+- name: BillingResponse
+  property_count: 3
+  slug: 100hires-com-billing-response
+- name: CandidateMessageListResponse
+  property_count: 2
+  slug: 100hires-com-candidate-message-list-response
 - name: Candidate
   property_count: 17
   slug: 100hires-com-candidate
 - name: CandidateWriteRequest
   property_count: 13
   slug: 100hires-com-candidate-write-request
+- name: CareerSiteApplicationRequest
+  property_count: 9
+  slug: 100hires-com-career-site-application-request
+- name: CareerSiteApplicationResponse
+  property_count: 4
+  slug: 100hires-com-career-site-application-response
+- name: CareerSiteJobDetail
+  property_count: 17
+  slug: 100hires-com-career-site-job-detail
+- name: CareerSiteJobListResponse
+  property_count: 2
+  slug: 100hires-com-career-site-job-list-response
+- name: CareerSiteSettings
+  property_count: 2
+  slug: 100hires-com-career-site-settings
+- name: CareerSiteSettingsUpdateRequest
+  property_count: 1
+  slug: 100hires-com-career-site-settings-update-request
+- name: CompanyCreateRequest
+  property_count: 11
+  slug: 100hires-com-company-create-request
+- name: Company
+  property_count: 12
+  slug: 100hires-com-company
+- name: CompanyUpdateRequest
+  property_count: 11
+  slug: 100hires-com-company-update-request
+- name: EducationLevelsResponse
+  property_count: 1
+  slug: 100hires-com-education-levels-response
+- name: EmailTemplateCreateRequest
+  property_count: 4
+  slug: 100hires-com-email-template-create-request
+- name: EmailTemplateListResponse
+  property_count: 2
+  slug: 100hires-com-email-template-list-response
+- name: EmailTemplate
+  property_count: 7
+  slug: 100hires-com-email-template
+- name: EmailTemplateUpdateRequest
+  property_count: 3
+  slug: 100hires-com-email-template-update-request
+- name: EvaluationDetail
+  property_count: 13
+  slug: 100hires-com-evaluation-detail
+- name: EvaluationListResponse
+  property_count: 1
+  slug: 100hires-com-evaluation-list-response
+- name: ExperienceLevelsResponse
+  property_count: 1
+  slug: 100hires-com-experience-levels-response
+- name: FormCreateRequest
+  property_count: 3
+  slug: 100hires-com-form-create-request
+- name: FormListResponse
+  property_count: 2
+  slug: 100hires-com-form-list-response
+- name: FormQuestionStatusRequest
+  property_count: 1
+  slug: 100hires-com-form-question-status-request
+- name: Form
+  property_count: 5
+  slug: 100hires-com-form
+- name: FormUpdateRequest
+  property_count: 2
+  slug: 100hires-com-form-update-request
 - name: JobCreateRequest
   property_count: 31
   slug: 100hires-com-job-create-request
@@ -298,6 +407,75 @@ json_schemas:
 - name: JobUpdateRequest
   property_count: 30
   slug: 100hires-com-job-update-request
+- name: LanguagesResponse
+  property_count: 1
+  slug: 100hires-com-languages-response
+- name: NotificationMessage
+  property_count: 7
+  slug: 100hires-com-notification-message
+- name: NotificationMessageUpdateRequest
+  property_count: 3
+  slug: 100hires-com-notification-message-update-request
+- name: NurtureCampaignCreateRequest
+  property_count: 11
+  slug: 100hires-com-nurture-campaign-create-request
+- name: NurtureCampaignListResponse
+  property_count: 2
+  slug: 100hires-com-nurture-campaign-list-response
+- name: NurtureCampaign
+  property_count: 8
+  slug: 100hires-com-nurture-campaign
+- name: NurtureCampaignUpdateRequest
+  property_count: 10
+  slug: 100hires-com-nurture-campaign-update-request
+- name: PreparePlaceholderRequest
+  property_count: 6
+  slug: 100hires-com-prepare-placeholder-request
+- name: QuestionCreateRequest
+  property_count: 4
+  slug: 100hires-com-question-create-request
+- name: QuestionListResponse
+  property_count: 2
+  slug: 100hires-com-question-list-response
+- name: Question
+  property_count: 5
+  slug: 100hires-com-question
+- name: QuestionTypesResponse
+  property_count: 1
+  slug: 100hires-com-question-types-response
+- name: QuestionUpdateRequest
+  property_count: 3
+  slug: 100hires-com-question-update-request
+- name: RejectionReasonsResponse
+  property_count: 1
+  slug: 100hires-com-rejection-reasons-response
+- name: ScheduledEmailCreateRequest
+  property_count: 10
+  slug: 100hires-com-scheduled-email-create-request
+- name: ScheduledEmail
+  property_count: 2
+  slug: 100hires-com-scheduled-email
+- name: ScheduledEmailUpdateRequest
+  property_count: 9
+  slug: 100hires-com-scheduled-email-update-request
+- name: SuccessResponse
+  property_count: 1
+  slug: 100hires-com-success-response
+- name: TagListResponse
+  property_count: 2
+  slug: 100hires-com-tag-list-response
+- name: TemplatePlaceholderListResponse
+  property_count: 2
+  slug: 100hires-com-template-placeholder-list-response
+- name: UploadApiAttachmentRequest
+  property_count: 4
+  slug: 100hires-com-upload-api-attachment-request
+- name: WebhookWithSecret
+  property_count: 3
+  slug: 100hires-com-webhook-with-secret
+- name: WorkflowListResponse
+  property_count: 2
+  slug: 100hires-com-workflow-list-response
 jsonld:
 - class_count: 120
   name: 100Hires Com Context
@@ -312,18 +490,18 @@ modified: '2026-10-31'
 name: 100Hires
 nav: Providers
 network: true
-overview: '100Hires publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Attachments API, Billing API, and 17 more. Tagged areas include Recruiting, Artificial Intelligence, Human Resources, Software-as-a-Service, and Small Business.
+overview: '100Hires publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Applications API, Attachments API, Billing API, and 17 more. Tagged areas include Recruiting, Artificial Intelligence, Human Resources, Software-as-a-Service, and Small Business.
 
 
   The 100Hires catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  100Hires'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 21 more developer resources.'
+  100Hires'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 24 more developer resources.'
 plans:
-- name: 100Hires Com Plans Pricing
+- name: 100Hires Plans Pricing
   plan_count: 3
   slug: 100hires-com-plans-pricing
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -338,29 +516,52 @@ rules:
     warn: 2
   slug: 100hires-com-rules
 scopes:
-- name: 100Hires Com Scopes
+- name: 100Hires Scopes
   scope_count: 0
   slug: 100hires-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 43.8
+  band: strong
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.31
+      facet: regulatory
+      mean: 18.8
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.03
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 74.8
+    artifact_dirs: 36
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 66.6
-    developer_ergonomics: 31.4
-    discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 53.8
+    contract_quality: 78.3
+    developer_ergonomics: 51.7
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -376,21 +577,20 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: 100Hires Com Authentication
+  name: 100Hires Authentication
   slug: 100hires-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: 100Hires Com Domain Security
+  name: 100Hires Domain Security
   slug: 100hires-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

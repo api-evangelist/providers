@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Awattar Agentic Access
+  name: aWATTar Agentic Access
   operation_count: 1
   slug: awattar-agentic-access
   summary_line: 1 operation
@@ -52,8 +56,14 @@ api_count: 1
 apis:
 - baseURL: https://api.awattar.at
   baseurl_source: declared
+  conformant_ops: 1
   description: EPEX Spot electricity market price data
   name: aWATTar Market Data API
+  phrasing_intents:
+  - id: getMarketData
+    intent: Get hourly electricity market prices
+    question: What is the electricity price for each hour today?
+  phrasing_ops: 1
   slug: awattar-market-data-api
 artifact_total: 11
 collections:
@@ -61,6 +71,11 @@ collections:
   name: aWATTar Market Data API
   slug: open-awattar-market-data-api
 common:
+- group: other
+  href: https://artifacts.apis.io/awattar/capabilities/awattar-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/awattar-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/awattar/agentic-access/awattar-agentic-access.yml
   title: ''
@@ -114,12 +129,12 @@ created: '2026-06-13'
 description: aWATTar provides a free, public REST API delivering real-time and next-day hourly electricity spot prices sourced from the EPEX Spot market exchange for both Austria and Germany. The API enables developers, smart home integrators, and commercial operators to build dynamic energy pricing applications that respond to market conditions. Prices are updated daily at 14:00 CET covering the following day, and the API returns JSON data including start/end timestamps and market price per MWh. No authentication token is required, making integration straightforward for any developer. The service is offered free of charge under a fair-use policy of 100 requests per day per client, supporting use cases such as EV charging optimization, smart heating control, and automated energy management systems.
 examples:
 - key_count: 2
-  name: Awattar Market Data Example
+  name: aWATTar Market Data Example
   slug: awattar-market-data-example
 finops:
 - has_sources: false
   method: generated
-  name: Awattar Finops
+  name: aWATTar Finops
   primary_unit: ''
   service_category: ''
   slug: awattar-finops
@@ -145,15 +160,15 @@ overview: 'aWATTar publishes 1 API contract indexed on the [APIs.io](https://api
   The aWATTar catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  aWATTar''s developer surface includes documentation, engineering blog, pricing, and 8 more developer resources.'
+  aWATTar''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
 plans:
-- name: Awattar Plans Pricing
+- name: aWATTar Plans Pricing
   plan_count: 1
   slug: awattar-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Awattar Rate Limits
+  name: aWATTar Rate Limits
   slug: awattar-rate-limits
 rules:
 - authorship: generated
@@ -169,9 +184,20 @@ rules:
   slug: awattar-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.37
+      facet: regulatory
+      mean: 13.2
+      score: 4.1
+      weight: 0.15
+    base: 29.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.96
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 52.3
     catalog_earned_first_party: 0.0
     catalog_gap: 62.8
@@ -179,12 +205,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 53.8
+    contract_quality: 58.6
     developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 10.5
+    discoverability: 73.2
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -194,7 +220,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 27.5
+  previous_composite: 28.0
   provenance:
     agentic_access: derived
     contracts:
@@ -207,9 +233,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -218,7 +244,7 @@ score:
 screenshot: https://apis.io/screenshots/awattar/awattar-2026-06-20T172732.png
 security:
 - kind: domain-security
-  name: Awattar Domain Security
+  name: aWATTar Domain Security
   slug: awattar-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: awattar

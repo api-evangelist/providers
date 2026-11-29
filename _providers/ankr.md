@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 49.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -381,6 +385,26 @@ common:
   title: ''
   type: SpectralRules
   url: rules/ankr-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/ankr/terms/ankr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ankr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ankr/eligibility/ankr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ankr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ankr/ai-preferences/ankr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ankr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ankr/data-license/ankr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ankr-data-license.yml
 created: '2026-05-25'
 description: Ankr is a Web3 infrastructure provider whose multichain RPC, Advanced API, liquid staking, contract automation, and Rollup-as-a-Service products serve developers, exchanges, and enterprises across 80+ blockchains. The Node API exposes JSON-RPC and WebSocket endpoints at rpc.ankr.com/{chain}; the Advanced API (AAPI) layers an indexed query surface across 19 EVM mainnets for NFT, token, and historical-data reads. Ankr also operates liquid staking pools (ankrETH, ankrBNB, ankrPOL, ankrAVAX, ankrFTM, ankrDOT, ankrFLOW), a contract automation service on BNB Smart Chain, and an enterprise Rollup-as-a-Service practice that supports OP Stack, Polygon CDK, and Arbitrum Orbit variants. Infrastructure runs as a global DePIN of bare-metal nodes in 30+ regions serving roughly 8 billion daily RPC requests.
 examples:
@@ -454,13 +478,13 @@ modified: '2026-09-16'
 name: Ankr
 nav: Providers
 network: true
-overview: 'Ankr publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metrics API, NFT API, Query API, and 5 more. Tagged areas include Web3, EVM, NFT, Real-Time, and Ethereum.
+overview: 'Ankr publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Metrics API, NFT API, Query API, and 5 more. Tagged areas include Web3, EVM, NFT, Real-Time, and Ethereum.
 
 
   The Ankr catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Ankr''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, CLI, and 40 more developer resources.'
+  Ankr''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, CLI, and 44 more developer resources.'
 plans:
 - name: Ankr Plans Pricing
   plan_count: 12
@@ -468,7 +492,7 @@ plans:
 - name: Ankr Price Estimates
   plan_count: 0
   slug: ankr-price-estimates
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Ankr Rate Limits
@@ -511,9 +535,26 @@ rules:
   slug: ankr-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 59.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.28
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
@@ -521,13 +562,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 27.3
-    contract_quality: 71.3
+    contract_quality: 73.1
     developer_ergonomics: 63.1
-    discoverability: 73.3
-    operational_transparency: 13.2
-  previous_composite: 60.3
+    discoverability: 80.0
+    operational_transparency: 11.9
+  previous_composite: 59.3
   provenance:
     agentic_access: derived
     contracts:
@@ -541,9 +582,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

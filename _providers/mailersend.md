@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.3
-  scored_at: '2026-11-06'
+  score: 56.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Mailersend Agentic Access
+  name: MailerSend Agentic Access
   operation_count: 16
   slug: mailersend-agentic-access
   summary_line: 16 operations · 7 acting
@@ -61,36 +65,98 @@ apis:
   baseurl_source: declared
   description: The Bulk Email API from MailerSend — 2 operation(s) for bulk email.
   name: MailerSend Bulk Email API
+  phrasing_intents:
+  - id: sendBulkEmail
+    intent: Send a bulk email
+    question: How do I send a batch of up to 500 emails in one request?
+  - id: getBulkEmailStatus
+    intent: Check a bulk email send status
+    question: Has my bulk email send finished?
+  phrasing_ops: 2
   slug: mailersend-bulk-email-api
 - baseURL: https://api.mailersend.com/v1
   baseurl_source: declared
   description: The Domains API from MailerSend — 2 operation(s) for domains.
   name: MailerSend Domains API
+  phrasing_intents:
+  - id: listDomains
+    intent: List sending domains
+    question: Which domains have I added for sending emails?
+  - id: addDomain
+    intent: Add a sending domain
+    question: How do I add a new domain for sending emails?
+  - id: getDomain
+    intent: Get a sending domain
+    question: What are the settings of one domain?
+  phrasing_ops: 3
   slug: mailersend-domains-api
 - baseURL: https://api.mailersend.com/v1
   baseurl_source: declared
   description: The Email API from MailerSend — 1 operation(s) for email.
   name: MailerSend Email API
+  phrasing_intents:
+  - id: sendEmail
+    intent: Send a transactional email
+    question: How do I send a single transactional email to a recipient?
+  phrasing_ops: 1
   slug: mailersend-email-api
 - baseURL: https://api.mailersend.com/v1
   baseurl_source: declared
   description: The Messages API from MailerSend — 2 operation(s) for messages.
   name: MailerSend Messages API
+  phrasing_intents:
+  - id: listMessages
+    intent: List sent messages
+    question: Which messages have I sent through MailerSend?
+  - id: getMessage
+    intent: Get a sent message
+    question: How do I look up one sent message by its ID?
+  phrasing_ops: 2
   slug: mailersend-messages-api
 - baseURL: https://api.mailersend.com/v1
   baseurl_source: declared
   description: The Sender Identities API from MailerSend — 1 operation(s) for sender identities.
   name: MailerSend Sender Identities API
+  phrasing_intents:
+  - id: listIdentities
+    intent: List sender identities
+    question: Which sender identities have I set up for sending emails?
+  - id: createIdentity
+    intent: Create a sender identity
+    question: How do I add a new sender identity for sending emails?
+  phrasing_ops: 2
   slug: mailersend-sender-identities-api
 - baseURL: https://api.mailersend.com/v1
   baseurl_source: declared
   description: The Templates API from MailerSend — 2 operation(s) for templates.
   name: MailerSend Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List email templates
+    question: What email templates do I have in MailerSend?
+  - id: getTemplate
+    intent: Get an email template
+    question: How do I fetch one email template by its ID?
+  - id: deleteTemplate
+    intent: Delete an email template
+    question: How do I delete an email template?
+  phrasing_ops: 3
   slug: mailersend-templates-api
 - baseURL: https://api.mailersend.com/v1
   baseurl_source: declared
   description: The Webhooks API from MailerSend — 2 operation(s) for webhooks.
   name: MailerSend Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are set up on my MailerSend account?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I send MailerSend events to my own URL?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I remove a webhook I no longer need?
+  phrasing_ops: 3
   slug: mailersend-webhooks-api
 artifact_total: 28
 asyncapis:
@@ -123,6 +189,11 @@ collections:
   name: MailerSend API
   slug: open-mailersend
 common:
+- group: other
+  href: https://artifacts.apis.io/mailersend/capabilities/mailersend-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/mailersend-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -281,12 +352,17 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/mailersend-webhooks.yml
+- group: other
+  href: https://artifacts.apis.io/mailersend/privacy/mailersend-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mailersend-privacy-policy.yml
 created: '2026-05-08'
 description: MailerSend is a transactional email and SMS platform built for developers. Its v1 REST API covers email sending (single, bulk to 500 objects per request, and scheduled up to 72 hours out), SMTP relay, templates, sending domains and DNS verification, sender identities, recipients and five suppression lists, inbound routing, activity and analytics, email verification, DMARC and blocklist monitoring, SMS, and account/token administration. Authentication is a domain-scoped bearer token drawn from a 30-value scope vocabulary. MailerSend ships six official SDKs, an official Laravel driver, a Go CLI with an interactive TUI, a remote OAuth-protected MCP server exposing 127 tools, and its own published Agent Skill — but no machine-readable API contract and no idempotency guarantee.
 finops:
 - has_sources: true
   method: derived
-  name: Mailersend Finops
+  name: MailerSend Finops
   primary_unit: account
   service_category: ''
   slug: mailersend-finops
@@ -301,24 +377,24 @@ modified: '2026-10-06'
 name: MailerSend
 nav: Providers
 network: true
-overview: 'MailerSend publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Email API, Domains API, Email API, and 5 more. Tagged areas include Email, Transactional Email, SMTP, Marketing, and Communications.
+overview: 'MailerSend publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Bulk Email API, Domains API, Email API, and 5 more. Tagged areas include Email, Transactional Email, SMTP, Marketing, and Communications.
 
 
   The MailerSend catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MailerSend''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 27 more developer resources.'
+  MailerSend''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 29 more developer resources.'
 plans:
-- name: Mailersend Plans Pricing
+- name: MailerSend Plans Pricing
   plan_count: 9
   slug: mailersend-plans-pricing
-- name: Mailersend Price Estimates
+- name: MailerSend Price Estimates
   plan_count: 0
   slug: mailersend-price-estimates
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 5
-  name: Mailersend Rate Limits
+  name: MailerSend Rate Limits
   slug: mailersend-rate-limits
 rules:
 - authorship: generated
@@ -334,15 +410,32 @@ rules:
     warn: 1
   slug: mailersend-rules
 scopes:
-- name: Mailersend Scopes
+- name: MailerSend Scopes
   scope_count: 30
   slug: mailersend-scopes
   summary_line: 30 scopes
 score:
   band: strong
-  composite: 59.5
+  composite: 58.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 20.4
+      score: 26.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.97
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -350,13 +443,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 54.0
+    contract_quality: 55.8
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 59.5
+    operational_transparency: 59.5
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -372,9 +465,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 31.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -382,11 +475,11 @@ score:
 screenshot: https://apis.io/screenshots/mailersend/mailersend-2026-06-20T184858.png
 security:
 - kind: authentication
-  name: Mailersend Authentication
+  name: MailerSend Authentication
   slug: mailersend-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Mailersend Domain Security
+  name: MailerSend Domain Security
   slug: mailersend-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

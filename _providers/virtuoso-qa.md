@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Virtuoso QA provides an AI-native testing platform; the public documentation does not expose a developer API or machine‑readable contract.
@@ -48,6 +52,7 @@ apis:
   slug: virtuoso-qa-api-2
 - baseURL: https://api.virtuoso.qa
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Virtuoso QA API as documented publicly: 17 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: Virtuoso QA API
   slug: virtuoso-qa-api
@@ -133,6 +138,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.virtuosoqa.com/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/virtuoso-qa/terms/virtuoso-qa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/virtuoso-qa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/virtuoso-qa/privacy/virtuoso-qa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/virtuoso-qa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/virtuoso-qa/eligibility/virtuoso-qa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/virtuoso-qa-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/virtuoso-qa/ai-preferences/virtuoso-qa-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/virtuoso-qa-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/virtuoso-qa/data-license/virtuoso-qa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/virtuoso-qa-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: The provider's public documentation and website do not offer a developer program or public API specifications.
@@ -179,15 +209,15 @@ overview: 'Virtuoso QA is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The Virtuoso QA catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Virtuoso QA''s developer surface includes documentation, engineering blog, pricing, getting-started guide, support, and 13 more developer resources.'
+  Virtuoso QA''s developer surface includes documentation, engineering blog, pricing, getting-started guide, support, and 18 more developer resources.'
 plans:
-- name: Virtuoso Qa Plans Pricing
+- name: Virtuoso QA Plans Pricing
   plan_count: 0
   slug: virtuoso-qa-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Virtuoso Qa Rate Limits
+  name: Virtuoso QA Rate Limits
   slug: virtuoso-qa-rate-limits
 rules:
 - authorship: generated
@@ -203,27 +233,38 @@ rules:
     warn: 0
   slug: virtuoso-qa-rules
 scopes:
-- name: Virtuoso Qa Scopes
+- name: Virtuoso QA Scopes
   scope_count: 0
   slug: virtuoso-qa-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 22.1
+  band: thin
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 31.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.77
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 57.0
     catalog_earned_first_party: 0.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 19.7
-    contract_quality: 26.2
-    developer_ergonomics: 19.0
-    discoverability: 58.0
+    contract_quality: 28.9
+    developer_ergonomics: 38.1
+    discoverability: 66.1
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -231,7 +272,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.7
+  previous_composite: 32.8
   provenance:
     conformance: derived
     contracts:
@@ -245,21 +286,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/virtuoso-qa/virtuoso-qa-2026-11-03T145839.png
 security:
 - kind: authentication
-  name: Virtuoso Qa Authentication
+  name: Virtuoso QA Authentication
   slug: virtuoso-qa-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Virtuoso Qa Domain Security
+  name: Virtuoso QA Domain Security
   slug: virtuoso-qa-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: virtuoso-qa

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for Calendar MCP service, documented at https://calendarmcp.ai/api/docs
@@ -142,6 +146,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://calendarmcp.ai/terms
+- group: commercial
+  href: https://artifacts.apis.io/calendarmcp-ai/terms/calendarmcp-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/calendarmcp-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/calendarmcp-ai/privacy/calendarmcp-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/calendarmcp-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/calendarmcp-ai/eligibility/calendarmcp-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/calendarmcp-ai-eligibility.yml
 coverage:
   checked: '2026-11-03'
   detail: API documentation is provided as a simple JSON description, not a machine‑readable OpenAPI/GraphQL/AsyncAPI spec.
@@ -167,8 +186,8 @@ overview: 'CalendarMCP is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The CalendarMCP catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CalendarMCP''s developer surface includes changelog, authentication, documentation, API reference, pricing, engineering blog, support, and 13 more developer resources.'
-random_paper: 1
+  CalendarMCP''s developer surface includes changelog, authentication, documentation, API reference, pricing, engineering blog, support, and 16 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 68
@@ -183,22 +202,41 @@ rules:
     warn: 1
   slug: calendarmcp-ai-rules
 score:
-  band: emerging
-  composite: 20.4
+  band: thin
+  composite: 28.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 27.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.15
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 35.8
     catalog_earned_first_party: 0.0
     catalog_gap: 79.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 11.6
-    developer_ergonomics: 23.8
-    discoverability: 53.3
-    operational_transparency: 7.9
+    contract_quality: 13.1
+    developer_ergonomics: 35.7
+    discoverability: 56.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.2
   provenance:
     conformance: derived
     contracts:
@@ -212,20 +250,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Calendarmcp Ai Authentication
+  name: CalendarMCP Authentication
   slug: calendarmcp-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Calendarmcp Ai Domain Security
+  name: CalendarMCP Domain Security
   slug: calendarmcp-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: calendarmcp-ai

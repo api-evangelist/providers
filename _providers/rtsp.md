@@ -61,7 +61,7 @@ description: Real-Time Streaming Protocol (RTSP) is an application-level network
 finops:
 - has_sources: false
   method: generated
-  name: Rtsp Finops
+  name: RTSP Finops
   primary_unit: request
   service_category: API
   slug: rtsp-finops
@@ -72,7 +72,7 @@ json_schemas:
   property_count: 8
   slug: rtsp-session
 json_structures:
-- name: Rtsp Session Structure
+- name: RTSP Session Structure
   property_count: 0
   slug: rtsp-session-structure
 jsonld:
@@ -90,13 +90,13 @@ overview: 'RTSP is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
   The RTSP catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
 plans:
-- name: Rtsp Plans Pricing
+- name: RTSP Plans Pricing
   plan_count: 3
   slug: rtsp-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Rtsp Rate Limits
+  name: RTSP Rate Limits
   slug: rtsp-rate-limits
 rules:
 - authorship: generated
@@ -113,7 +113,7 @@ rules:
 screenshot: https://apis.io/screenshots/rtsp/rtsp-2026-06-20T193241.png
 security:
 - kind: domain-security
-  name: Rtsp Domain Security
+  name: RTSP Domain Security
   slug: rtsp-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: rtsp

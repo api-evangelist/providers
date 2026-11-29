@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Collide provides AI software for oil & gas; documentation at https://collide.io/guides/ai-in-oil-and-gas
@@ -83,6 +87,31 @@ common:
   title: ''
   type: Website
   url: https://collide.io/
+- group: commercial
+  href: https://artifacts.apis.io/collide/terms/collide-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/collide-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/collide/privacy/collide-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/collide-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/collide/compliance/collide-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/collide-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/collide/eligibility/collide-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/collide-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/collide/ai-preferences/collide-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/collide-ai-preferences.yml
 coverage:
   checked: '2026-10-09'
   detail: API documentation pages return HTML shells and no machine‑readable OpenAPI spec was found.
@@ -102,27 +131,38 @@ network: true
 overview: 'Collide is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Oil and Gas, Energy Software, AI Operations, and Regulatory Filings.
 
 
-  Collide''s developer surface includes pricing, documentation, and 7 more developer resources.'
-random_paper: 12
+  Collide''s developer surface includes pricing, documentation, and 12 more developer resources.'
+random_paper: 4
 score:
-  band: minimal
-  composite: 10.0
+  band: emerging
+  composite: 16.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.2
+      score: 10.7
+      weight: 0.15
+    base: 17.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.85
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 19.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 9.5
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 15.7
+  previous_composite: 16.8
   provenance:
     mcp: derived
   regulatory:
@@ -130,10 +170,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 10.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 10.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 2
@@ -497,6 +501,26 @@ common:
   title: ''
   type: Tools
   url: https://github.com/pipeworx-io/mcp-trakt
+- group: commercial
+  href: https://artifacts.apis.io/trakt/terms/trakt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trakt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trakt/privacy/trakt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trakt-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trakt/eligibility/trakt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trakt-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/trakt/data-license/trakt-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trakt-data-license.yml
 created: '2026-05-28'
 description: Trakt is the personal media database for movies and TV. Its API v2 (api.trakt.tv) exposes ~150 endpoints across movies, shows, seasons, episodes, people, search, lists, calendars, recommendations, comments, notes, scrobble, checkin, and full per-user sync (history, watchlist, ratings, collection, favorites, playback progress). Authentication is OAuth 2.0 via Authorization Code or Device flows. The platform powers the Trakt website, official Android/iOS apps, and a large third-party ecosystem of media-center plugins and trackers.
 examples:
@@ -607,18 +631,18 @@ modified: '2026-05-30'
 name: Trakt
 nav: Providers
 network: true
-overview: 'Trakt publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calendars API, Certifications API, Comments API, and 19 more. Tagged areas include Video, Movies, Television, Media Tracking, and Scrobble.
+overview: 'Trakt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Calendars API, Certifications API, Comments API, and 19 more. Tagged areas include Video, Movies, Television, Media Tracking, and Scrobble.
 
 
   The Trakt catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Trakt''s developer surface includes authentication, documentation, signup flow, pricing, support, FAQ, engineering blog, and 40 more developer resources.'
+  Trakt''s developer surface includes authentication, documentation, signup flow, pricing, support, FAQ, engineering blog, and 44 more developer resources.'
 plans:
 - name: Trakt Plans Pricing
   plan_count: 3
   slug: trakt-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Trakt Rate Limits
@@ -649,9 +673,31 @@ rules:
   slug: trakt-rules
 score:
   band: developing
-  composite: 49.0
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: base
+      contribution: -1.04
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.21
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
@@ -659,16 +705,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 55.3
     contract_governance: 27.3
-    contract_quality: 62.0
+    contract_quality: 67.5
     developer_ergonomics: 47.6
-    discoverability: 73.2
-    operational_transparency: 23.7
+    discoverability: 66.1
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 49.0
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     contracts:
@@ -681,9 +727,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

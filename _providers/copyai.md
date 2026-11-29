@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-06'
+  score: 16.6
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Copy.ai API provides endpoints for AI‑generated content creation and related services.
@@ -203,6 +207,36 @@ common:
   title: ''
   type: Contact
   url: https://www.copy.ai/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/copyai/terms/copyai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/copyai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/copyai/privacy/copyai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/copyai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/copyai/compliance/copyai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/copyai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/copyai/eligibility/copyai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/copyai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/copyai/ai-preferences/copyai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/copyai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/copyai/data-license/copyai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/copyai-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -217,7 +251,7 @@ description: Copy.ai provides AI‑powered content generation, workflow automati
 finops:
 - has_sources: true
   method: derived
-  name: Copyai Finops
+  name: Copy.ai Finops
   primary_unit: seat
   service_category: ''
   slug: copyai-finops
@@ -258,12 +292,12 @@ overview: 'Copy.ai is listed with 4 APIs on the [APIs.io](https://apis.io/) netw
   The Copy.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Copy.ai''s developer surface includes changelog, getting-started guide, documentation, API reference, pricing, engineering blog, support, and 24 more developer resources.'
+  Copy.ai''s developer surface includes changelog, getting-started guide, documentation, API reference, pricing, engineering blog, support, and 30 more developer resources.'
 plans:
-- name: Copyai Plans Pricing
+- name: Copy.ai Plans Pricing
   plan_count: 5
   slug: copyai-plans-pricing
-- name: Copyai Price Estimates
+- name: Copy.ai Price Estimates
   plan_count: 0
   slug: copyai-price-estimates
 random_paper: 21
@@ -281,24 +315,41 @@ rules:
     warn: 1
   slug: copyai-rules
 score:
-  band: developing
-  composite: 40.8
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.77
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 34
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.6
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 100.0
     contract_governance: 35.6
-    contract_quality: 32.0
-    developer_ergonomics: 17.9
-    discoverability: 70.5
-    operational_transparency: 28.9
-  previous_composite: 53.4
+    contract_quality: 33.4
+    developer_ergonomics: 35.7
+    discoverability: 82.1
+    operational_transparency: 50.0
+  previous_composite: 54.8
   provenance:
     conformance: first-party
     contracts:
@@ -312,21 +363,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/copyai/copyai-2026-11-03T125310.png
 security:
 - kind: domain-security
-  name: Copyai Domain Security
+  name: Copy.ai Domain Security
   slug: copyai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Copyai Trust Center
+  name: Copy.ai Trust Center
   slug: copyai-trust-center
   summary_line: SOC 2
 slug: copyai

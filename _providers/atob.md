@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/AtoB-Developers
+- group: commercial
+  href: https://artifacts.apis.io/atob/terms/atob-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atob-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atob/privacy/atob-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atob-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/atob/eligibility/atob-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atob-eligibility.yml
 created: '2026-07-17'
 description: AtoB is a fleet payments platform for the trucking and transportation industry, offering fuel cards, spend-management controls, driver payouts, and trip credit to fleets of every size. Its cards work across a nationwide fuel network with truck-stop discounts, granular purchase controls (fuel-only, category/MCC restrictions, per-transaction and daily limits), telematics-aware fraud prevention, and reporting that supports IFTA fuel-tax and expense compliance. AtoB also runs partner programs for factoring companies, freight brokers, and merchants, and exposes a private Partners API used by telematics and fleet-management integrations (for example Fleetio and Oxmaint) to sync cards, drivers, vehicles, and settled fuel transactions. AtoB was surfaced as a portfolio company of Bloomberg Beta and General Catalyst; this profile has been enriched from public web sources.
 image: https://cdn.prod.website-files.com/62c496dceca674e60a6d1ecd/672a67e816ac3df1187accde_Favi%20Icon%20Atob%20Webclipp.png
@@ -92,13 +111,24 @@ network: true
 overview: 'AtoB is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fleet Management, Fuel Cards, Payments, and Fintech.
 
 
-  AtoB''s developer surface includes engineering blog, support, signup flow, and 7 more developer resources.'
-random_paper: 14
+  AtoB''s developer surface includes engineering blog, support, signup flow, and 10 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 14.4
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 17.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.23
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,21 +136,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 14.4
+    discoverability: 55.4
+    operational_transparency: 19.0
+  previous_composite: 15.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -129,7 +160,7 @@ score:
 screenshot: https://apis.io/screenshots/atob/atob-2026-07-25T201606.png
 security:
 - kind: domain-security
-  name: Atob Domain Security
+  name: AtoB Domain Security
   slug: atob-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: atob

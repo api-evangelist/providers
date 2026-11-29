@@ -4,6 +4,6 @@ layout: provider
 name: discovery
 nav: Providers
 network: true
-random_paper: 0
+random_paper: 22
 slug: discovery
 ---

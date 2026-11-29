@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.5
-  scored_at: '2026-11-06'
+  score: 58.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.withallo.com
@@ -306,6 +310,31 @@ common:
   title: ''
   type: MCPServer
   url: https://www.withallo.com/mcp
+- group: commercial
+  href: https://artifacts.apis.io/the-mobile-first-company/terms/the-mobile-first-company-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-mobile-first-company-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/the-mobile-first-company/privacy/the-mobile-first-company-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/the-mobile-first-company-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/the-mobile-first-company/eligibility/the-mobile-first-company-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-mobile-first-company-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/the-mobile-first-company/ai-preferences/the-mobile-first-company-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/the-mobile-first-company-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-mobile-first-company/data-license/the-mobile-first-company-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/the-mobile-first-company-data-license.yml
 created: '2026-07-17'
 description: The Mobile-First Company is a French / US (Miami HQ) startup building a suite of mobile-first, AI-powered business apps for small teams under a "one problem, one app" philosophy. Its flagship product, Allo, is an AI phone system used by 5,000+ businesses — an AI receptionist that answers 24/7, call recording with transcription and AI summaries, intelligent routing, spam blocking, SMS, and CRM sync. Allo ships a full REST API (calls, SMS, contacts, CRM, analytics, webhooks), a hosted Model Context Protocol (MCP) server, and OAuth 2.0. Sibling apps Due (invoicing) and Claim (expenses) extend the same approach. The company is backed by Base10 Partners and Lightspeed Venture Partners.
 finops:
@@ -329,13 +358,13 @@ modified: '2026-07-21'
 name: The Mobile First Company
 nav: Providers
 network: true
-overview: 'The Mobile First Company publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Calls API, Contacts API, and 10 more. Tagged areas include Company, Communications, Telephony, Voice, and SMS.
+overview: 'The Mobile First Company publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Analytics API, Calls API, Contacts API, and 10 more. Tagged areas include Company, Communications, Telephony, Voice, and SMS.
 
 
   The The Mobile First Company catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  The Mobile First Company''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 26 more developer resources.'
+  The Mobile First Company''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 31 more developer resources.'
 plans:
 - name: The Mobile First Company Plans Pricing
   plan_count: 10
@@ -343,7 +372,7 @@ plans:
 - name: The Mobile First Company Price Estimates
   plan_count: 0
   slug: the-mobile-first-company-price-estimates
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: The Mobile First Company Rate Limits
@@ -368,9 +397,26 @@ scopes:
   summary_line: 22 scopes
 score:
   band: strong
-  composite: 65.2
+  composite: 65.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.16
+      facet: regulatory
+      mean: 20.4
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 62.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.47
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -378,18 +424,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 62.6
+    contract_quality: 62.8
     developer_ergonomics: 58.9
     discoverability: 71.7
-    operational_transparency: 60.5
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.2
+  previous_composite: 65.5
   provenance:
     conformance: first-party
     contracts:
@@ -404,9 +450,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 471
-  human_in_the_loop: 9
-  name: Cesnet Agentic Access
+- acting_count: 470
+  human_in_the_loop: 7
+  name: CESNET Agentic Access
   operation_count: 989
   slug: cesnet-agentic-access
-  summary_line: 989 operations · 471 acting · 9 human-in-the-loop
+  summary_line: 989 operations · 470 acting · 7 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api-dev.perun-aai.org/ba/rpc
@@ -182,7 +186,7 @@ apis:
   description: VosManager RPC API in Perun
   name: CESNET Vos Manager API
   slug: cesnet-vosmanager-api
-artifact_total: 46
+artifact_total: 79
 common:
 - group: auth
   href: https://artifacts.apis.io/cesnet/well-known/cesnet-csirt-security.txt
@@ -398,15 +402,114 @@ json_schemas:
 - name: ApplicationsPageQuery
   property_count: 13
   slug: cesnet-applications-page-query
+- name: AttributeDefinition
+  property_count: 18
+  slug: cesnet-attribute-definition
+- name: AttributePolicyCollection
+  property_count: 4
+  slug: cesnet-attribute-policy-collection
+- name: Attribute
+  property_count: 23
+  slug: cesnet-attribute
+- name: AuditMessagesPageQuery
+  property_count: 4
+  slug: cesnet-audit-messages-page-query
+- name: BanOnFacility
+  property_count: 12
+  slug: cesnet-ban-on-facility
+- name: BanOnResource
+  property_count: 12
+  slug: cesnet-ban-on-resource
+- name: BanOnVo
+  property_count: 12
+  slug: cesnet-ban-on-vo
+- name: BlockedLoginsPageQuery
+  property_count: 6
+  slug: cesnet-blocked-logins-page-query
+- name: Candidate
+  property_count: 22
+  slug: cesnet-candidate
+- name: ConsentHub
+  property_count: 11
+  slug: cesnet-consent-hub
+- name: DestinationPropagationType
+  property_count: 0
+  slug: cesnet-destination-propagation-type
+- name: DestinationType
+  property_count: 0
+  slug: cesnet-destination-type
+- name: ExtSource
+  property_count: 10
+  slug: cesnet-ext-source
+- name: Facility
+  property_count: 11
+  slug: cesnet-facility
+- name: Group
+  property_count: 14
+  slug: cesnet-group
+- name: GroupsPageQuery
+  property_count: 8
+  slug: cesnet-groups-page-query
+- name: InvitationsPageQuery
+  property_count: 8
+  slug: cesnet-invitations-page-query
+- name: IPv4RuleInput
+  property_count: 13
+  slug: cesnet-ipv4-rule-input
+- name: IPv4Rule
+  property_count: 17
+  slug: cesnet-ipv4-rule
+- name: IPv6RuleInput
+  property_count: 12
+  slug: cesnet-ipv6-rule-input
+- name: IPv6Rule
+  property_count: 16
+  slug: cesnet-ipv6-rule
+- name: PerunBean
+  property_count: 2
+  slug: cesnet-perun-bean
 - name: PerunNotifTemplate
   property_count: 11
   slug: cesnet-perun-notif-template
+- name: PerunPrincipal
+  property_count: 9
+  slug: cesnet-perun-principal
 - name: Publication
   property_count: 16
   slug: cesnet-publication
 - name: RegistrarApplicationInput
   property_count: 4
   slug: cesnet-registrar-application-input
+- name: Resource
+  property_count: 13
+  slug: cesnet-resource
+- name: ResourceTag
+  property_count: 10
+  slug: cesnet-resource-tag
+- name: RichDestination
+  property_count: 16
+  slug: cesnet-rich-destination
+- name: RTBHRuleInput
+  property_count: 7
+  slug: cesnet-rtbhrule-input
+- name: RTBHRule
+  property_count: 11
+  slug: cesnet-rtbhrule
+- name: Service
+  property_count: 17
+  slug: cesnet-service
+- name: UserExtSource
+  property_count: 14
+  slug: cesnet-user-ext-source
+- name: User
+  property_count: 18
+  slug: cesnet-user
+- name: UsersPageQuery
+  property_count: 12
+  slug: cesnet-users-page-query
+- name: Vo
+  property_count: 11
+  slug: cesnet-vo
 jsonld:
 - class_count: 120
   name: Cesnet Context
@@ -417,7 +520,7 @@ modified: '2026-10-09'
 name: CESNET
 nav: Providers
 network: true
-overview: 'CESNET publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attributes Manager API, Audit Messages Manager API, Authorization API, and 24 more. Tagged areas include Company, Research and Education Network, Academic Networks, Czech Republic, and High Performance Computing.
+overview: 'CESNET publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Attributes Manager API, Audit Messages Manager API, Authorization API, and 24 more. Tagged areas include Company, Research and Education Network, Academic Networks, Czech Republic, and High Performance Computing.
 
 
   The CESNET catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -425,13 +528,13 @@ overview: 'CESNET publishes 27 API contracts indexed on the [APIs.io](https://ap
 
   CESNET''s developer surface includes CLI, changelog, getting-started guide, documentation, authentication, support, YouTube channel, and 36 more developer resources.'
 plans:
-- name: Cesnet Plans Pricing
+- name: CESNET Plans Pricing
   plan_count: 0
   slug: cesnet-plans-pricing
 random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Cesnet Rate Limits
+  name: CESNET Rate Limits
   slug: cesnet-rate-limits
 rules:
 - authorship: provider
@@ -461,28 +564,45 @@ rules:
   slug: cesnet-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 18.4
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 45.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.78
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 62.8
+    artifact_dirs: 32
+    catalog_earned: 60.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    catalog_gap: 54.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 17.1
-    contract_governance: 22.0
-    contract_quality: 56.2
-    developer_ergonomics: 41.1
-    discoverability: 67.0
-    operational_transparency: 31.6
+    access_clarity: 27.7
+    contract_governance: 14.4
+    contract_quality: 61.2
+    developer_ergonomics: 54.2
+    discoverability: 78.6
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - czech-republic
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 50.2
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -498,25 +618,25 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/cesnet/cesnet-2026-10-11T102831.png
 security:
 - kind: authentication
-  name: Cesnet Authentication
+  name: CESNET Authentication
   slug: cesnet-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Cesnet Domain Security
+  name: CESNET Domain Security
   slug: cesnet-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Cesnet Vulnerability Disclosure
+  name: CESNET Vulnerability Disclosure
   slug: cesnet-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

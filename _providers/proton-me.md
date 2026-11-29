@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 3.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Collaborate in real-time, share documents safely, work from any device, and keep your data yours with Proton Docs.
@@ -159,6 +163,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://proton.me/privacy
+- group: commercial
+  href: https://artifacts.apis.io/proton-me/terms/proton-me-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/proton-me-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/proton-me/privacy/proton-me-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/proton-me-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/proton-me/compliance/proton-me-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/proton-me-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/proton-me/eligibility/proton-me-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/proton-me-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/proton-me/ai-preferences/proton-me-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/proton-me-ai-preferences.yml
 coverage:
   checked: '2026-10-28'
   detail: Proton Drive documentation is public HTML but provides no machine‑readable OpenAPI, GraphQL, or AsyncAPI specification.
@@ -178,40 +207,51 @@ network: true
 overview: 'Proton Drive is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud Storage, Privacy, Encryption, and File Sharing.
 
 
-  Proton Drive''s developer surface includes CLI, documentation, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
+  Proton Drive''s developer surface includes CLI, documentation, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
 plans:
-- name: Proton Me Plans Pricing
+- name: Proton Drive Plans Pricing
   plan_count: 6
   slug: proton-me-plans-pricing
-random_paper: 17
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Proton Me Rate Limits
+  name: Proton Drive Rate Limits
   slug: proton-me-rate-limits
 scopes:
-- name: Proton Me Scopes
+- name: Proton Drive Scopes
   scope_count: 0
   slug: proton-me-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 28.5
+  band: developing
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.62
+      facet: regulatory
+      mean: 15.1
+      score: 39.2
+      weight: 0.15
+    base: 36.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.77
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.5
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 15.5
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 39.0
+    developer_ergonomics: 23.8
+    discoverability: 78.6
+    operational_transparency: 33.3
+  previous_composite: 39.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -226,10 +266,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 39.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -237,15 +277,15 @@ score:
 screenshot: https://apis.io/screenshots/proton-me/proton-me-2026-11-03T141652.png
 security:
 - kind: authentication
-  name: Proton Me Authentication
+  name: Proton Drive Authentication
   slug: proton-me-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Proton Me Domain Security
+  name: Proton Drive Domain Security
   slug: proton-me-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Proton Me Vulnerability Disclosure
+  name: Proton Drive Vulnerability Disclosure
   slug: proton-me-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: proton-me

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: quarter
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Programmatic access to the Lumigo observability platform, authenticated with an API token (x-api-key header) generated in Lumigo Settings. Host confirmed live (returns 401 without credentials); no pub
@@ -175,6 +179,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/lumigo-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/lumigo/terms/lumigo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lumigo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lumigo/privacy/lumigo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lumigo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lumigo/compliance/lumigo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lumigo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lumigo/eligibility/lumigo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lumigo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lumigo/ai-preferences/lumigo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lumigo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lumigo/data-license/lumigo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lumigo-data-license.yml
 created: '2026-07-17'
 description: Lumigo is an observability and troubleshooting platform for microservices and serverless environments. It provides distributed tracing, logs, and metrics with automatic, no-code instrumentation for AWS Lambda, Amazon ECS, AWS AppSync, API Gateway, Kubernetes, and OpenTelemetry workloads. Lumigo captures full request/response payloads for end-to-end traces, maps service dependencies, and offers an AI Copilot (with an IDE MCP server) to investigate and resolve production issues. First-party tracers and OpenTelemetry distributions ship for Node.js, Python, Java, Go, and .NET, alongside a CLI, a Serverless Framework plugin, CDK constructs, and a Kubernetes operator. Lumigo was surfaced as a portfolio company of Wing Venture Capital.
 finops:
@@ -201,7 +235,7 @@ overview: 'Lumigo is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Lumigo catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Lumigo''s developer surface includes documentation, engineering blog, pricing, support, CLI, authentication, changelog, and 20 more developer resources.'
+  Lumigo''s developer surface includes documentation, engineering blog, pricing, support, CLI, authentication, changelog, and 26 more developer resources.'
 plans:
 - name: Lumigo Plans Pricing
   plan_count: 6
@@ -209,26 +243,37 @@ plans:
 - name: Lumigo Price Estimates
   plan_count: 0
   slug: lumigo-price-estimates
-random_paper: 5
+random_paper: 3
 score:
   band: strong
-  composite: 57.6
+  composite: 58.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 56.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.56
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 100.0
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 52.4
     discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 55.7
+    operational_transparency: 50.0
+  previous_composite: 58.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -244,8 +289,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

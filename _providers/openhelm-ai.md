@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Drive OpenHelm Cloud from your own product, server-to-server. Author jobs and run them with parameters.
@@ -46,6 +50,11 @@ apis:
   slug: openhelm-public-api
 artifact_total: 5
 common:
+- group: agent
+  href: https://artifacts.apis.io/openhelm-ai/mcp/openhelm-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/openhelm-ai-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/openhelm-ai/plans/openhelm-ai-plans-pricing.yml
   title: ''
@@ -153,6 +162,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.openhelm.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/openhelm-ai/terms/openhelm-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openhelm-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openhelm-ai/privacy/openhelm-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openhelm-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/openhelm-ai/eligibility/openhelm-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openhelm-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/openhelm-ai/data-license/openhelm-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openhelm-ai-data-license.yml
 created: '2026-10-29'
 description: OpenHelm AI provides an operating system for AI agents that grow and look after your product. Their platform offers product templates, automated content publishing, SEO optimization, bug fixing, customer support, and analytics. Users can start for free, access pricing, changelog, and documentation, and integrate AI agents into their workflows to improve product visibility and user experience.
 image: https://www.openhelm.ai/opengraph-image?d6a0090f7dc3a76c
@@ -164,50 +193,61 @@ network: true
 overview: 'openhelm-ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Automation, Productivity, Software-as-a-Service, and Platform.
 
 
-  openhelm-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 17 more developer resources.'
+  openhelm-ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 22 more developer resources.'
 plans:
-- name: Openhelm Ai Plans Pricing
+- name: openhelm-ai Plans Pricing
   plan_count: 4
   slug: openhelm-ai-plans-pricing
-random_paper: 23
+random_paper: 11
 score:
-  band: thin
-  composite: 29.9
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 37.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.71
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.5
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 76.6
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 36.2
-    discoverability: 73.2
-    operational_transparency: 15.8
+    developer_ergonomics: 54.0
+    discoverability: 75.0
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.4
+  previous_composite: 39.7
   provenance:
     conformance: derived
-    mcp: unknown
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -215,17 +255,17 @@ score:
 screenshot: https://apis.io/screenshots/openhelm-ai/openhelm-ai-2026-11-03T140644.png
 security:
 - kind: authentication
-  name: Openhelm Ai Authentication
+  name: openhelm-ai Authentication
   slug: openhelm-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Openhelm Ai Domain Security
+  name: openhelm-ai Domain Security
   slug: openhelm-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Openhelm Ai Trust Center
+  name: openhelm-ai Trust Center
   slug: openhelm-ai-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
 slug: openhelm-ai
 tags:
 - Artificial Intelligence

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Toneperfect Agentic Access
+  name: TonePerfect (Pronunciation Assessment API) Agentic Access
   operation_count: 5
   slug: toneperfect-agentic-access
   summary_line: 5 operations · 2 acting
@@ -55,11 +59,13 @@ apis:
   slug: toneperfect-assessment-api
 - baseURL: https://api.toneperfect.app
   baseurl_source: spec
+  conformant_ops: 1
   description: The Capabilities API from TonePerfect (Pronunciation Assessment API) — 1 operation(s) for capabilities.
   name: TonePerfect (Pronunciation Assessment API) Capabilities API
   slug: toneperfect-capabilities-api
 - baseURL: https://api.toneperfect.app
   baseurl_source: spec
+  conformant_ops: 1
   description: The Utilities API from TonePerfect (Pronunciation Assessment API) — 3 operation(s) for utilities.
   name: TonePerfect (Pronunciation Assessment API) Utilities API
   slug: toneperfect-utilities-api
@@ -198,12 +204,32 @@ common:
   title: ''
   type: Documentation
   url: https://api.toneperfect.app/docs
+- group: commercial
+  href: https://artifacts.apis.io/toneperfect/terms/toneperfect-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/toneperfect-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/toneperfect/privacy/toneperfect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/toneperfect-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/toneperfect/eligibility/toneperfect-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/toneperfect-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/toneperfect/ai-preferences/toneperfect-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/toneperfect-ai-preferences.yml
 created: '2026-10-08'
 description: TonePerfect offers an AI‑powered pronunciation assessment API for language learning applications. It supports ten languages and provides a single endpoint that returns a detailed score (0‑100) for the whole sentence, each word, and individual sounds, including tone information for Mandarin. The service includes free tier credits, transparent pricing, and robust error handling, making it suitable for developers integrating speech evaluation into apps.
 finops:
 - has_sources: true
   method: derived
-  name: Toneperfect Finops
+  name: TonePerfect (Pronunciation Assessment API) Finops
   primary_unit: seat
   service_category: ''
   slug: toneperfect-finops
@@ -232,21 +258,21 @@ modified: '2026-10-08'
 name: TonePerfect (Pronunciation Assessment API)
 nav: Providers
 network: true
-overview: 'TonePerfect (Pronunciation Assessment API) publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Assessment API, Capabilities API, and Utilities API. Tagged areas include Company, Artificial Intelligence, Speech, Language Learning, and Pronunciation.
+overview: 'TonePerfect (Pronunciation Assessment API) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Assessment API, Capabilities API, and Utilities API. Tagged areas include Company, Artificial Intelligence, Speech, Language Learning, and Pronunciation.
 
 
   The TonePerfect (Pronunciation Assessment API) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TonePerfect (Pronunciation Assessment API)''s developer surface includes authentication, pricing, changelog, engineering blog, getting-started guide, documentation, and 23 more developer resources.'
+  TonePerfect (Pronunciation Assessment API)''s developer surface includes authentication, pricing, changelog, engineering blog, getting-started guide, documentation, and 27 more developer resources.'
 plans:
-- name: Toneperfect Plans Pricing
+- name: TonePerfect (Pronunciation Assessment API) Plans Pricing
   plan_count: 3
   slug: toneperfect-plans-pricing
-- name: Toneperfect Price Estimates
+- name: TonePerfect (Pronunciation Assessment API) Price Estimates
   plan_count: 0
   slug: toneperfect-price-estimates
-random_paper: 7
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -261,24 +287,41 @@ rules:
     warn: 1
   slug: toneperfect-rules
 score:
-  band: developing
-  composite: 45.4
+  band: strong
+  composite: 56.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.9
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 60.5
-    developer_ergonomics: 31.0
-    discoverability: 64.3
-    operational_transparency: 21.1
-  previous_composite: 55.5
+    contract_quality: 67.9
+    developer_ergonomics: 42.9
+    discoverability: 71.4
+    operational_transparency: 38.1
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -293,21 +336,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/toneperfect/toneperfect-2026-11-03T144851.png
 security:
 - kind: authentication
-  name: Toneperfect Authentication
+  name: TonePerfect (Pronunciation Assessment API) Authentication
   slug: toneperfect-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Toneperfect Domain Security
+  name: TonePerfect (Pronunciation Assessment API) Domain Security
   slug: toneperfect-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: toneperfect

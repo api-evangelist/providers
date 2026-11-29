@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -106,6 +110,36 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/adaptive-biotechnologies_stock/
+- group: commercial
+  href: https://artifacts.apis.io/adaptive-biotechnologies/terms/adaptive-biotechnologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adaptive-biotechnologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adaptive-biotechnologies/privacy/adaptive-biotechnologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adaptive-biotechnologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adaptive-biotechnologies/compliance/adaptive-biotechnologies-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/adaptive-biotechnologies-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/adaptive-biotechnologies/eligibility/adaptive-biotechnologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adaptive-biotechnologies-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adaptive-biotechnologies/ai-preferences/adaptive-biotechnologies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adaptive-biotechnologies-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adaptive-biotechnologies/data-license/adaptive-biotechnologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adaptive-biotechnologies-data-license.yml
 coverage:
   checked: '2026-09-07'
   detail: Adaptive markets a live clonoSEQ integration surface — "40+ direct data connections across 200+ healthcare institutions", Epic Aura, Flatiron OncoEMR Molecular Profiling Integration and Carequality result delivery — but the only door is an 8-12 week engagement arranged with integration specialists at emrsupport@adaptivebiotech.com; there is no developer page in the 35-URL sitemap, no interface specification, and /openapi.json plus every named /.well-known path 404s on all four Adaptive-controlled hosts.
@@ -136,21 +170,32 @@ network: true
 overview: 'Adaptive Biotechnologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Life Sciences, Genomics, and Immunology.
 
 
-  Adaptive Biotechnologies'' developer surface includes support, engineering blog, and 13 more developer resources.'
+  Adaptive Biotechnologies'' developer surface includes support, engineering blog, and 19 more developer resources.'
 plans:
 - name: Adaptive Biotechnologies Plans Pricing
   plan_count: 0
   slug: adaptive-biotechnologies-plans-pricing
-random_paper: 17
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Adaptive Biotechnologies Rate Limits
   slug: adaptive-biotechnologies-rate-limits
 score:
   band: emerging
-  composite: 16.5
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.3
+      facet: regulatory
+      mean: 12.1
+      score: 14.1
+      weight: 0.15
+    base: 19.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.36
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -158,13 +203,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 16.5
+  previous_composite: 19.4
   provenance:
     conformance: first-party
   regulatory:
@@ -176,9 +221,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

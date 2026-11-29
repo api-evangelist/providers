@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,21 +59,47 @@ apis:
   baseurl_source: declared
   description: Search the database of food and restaurant brands.
   name: Nutritionix Brands API
+  phrasing_intents:
+  - id: searchBrands
+    intent: Search food and restaurant brands
+    question: How do I find a restaurant or grocery brand by name?
+  phrasing_ops: 1
   slug: nutritionix-brands-api
 - baseURL: https://trackapi.nutritionix.com/v2
   baseurl_source: declared
   description: Look up detailed nutrition for branded and restaurant menu items.
   name: Nutritionix Item API
+  phrasing_intents:
+  - id: searchItem
+    intent: Look up a branded or restaurant item by ID or UPC
+    question: How do I get full nutrition details for a branded item by its Nutritionix ID?
+  - id: getItem
+    intent: Look up an item by ID, resource ID or UPC (legacy)
+    question: Is there a legacy endpoint that still accepts a resource identifier for an item?
+  phrasing_ops: 2
   slug: nutritionix-item-api
 - baseURL: https://trackapi.nutritionix.com/v2
   baseurl_source: declared
   description: Translate plain-text food and exercise phrases into structured nutrition data.
   name: Nutritionix Natural Language API
+  phrasing_intents:
+  - id: getNaturalNutrients
+    intent: Analyze a food description for nutrients
+    question: How many calories are in a grilled chicken breast with broccoli?
+  - id: getNaturalExercise
+    intent: Estimate calories burned from an exercise description
+    question: How many calories did I burn doing 30 minutes of jogging?
+  phrasing_ops: 2
   slug: nutritionix-natural-language-api
 - baseURL: https://trackapi.nutritionix.com/v2
   baseurl_source: declared
   description: Search the nutrition database for common and branded foods.
   name: Nutritionix Search API
+  phrasing_intents:
+  - id: searchInstant
+    intent: Autocomplete food and branded food search
+    question: How do I build a food autocomplete that suggests branded items as I type?
+  phrasing_ops: 1
   slug: nutritionix-search-api
 artifact_total: 74
 collections:
@@ -89,6 +119,11 @@ collections:
   name: Nutritionix Track API v2
   slug: open-nutritionix-track
 common:
+- group: other
+  href: https://artifacts.apis.io/nutritionix/capabilities/nutritionix-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/nutritionix-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/nutritionix/agentic-access/nutritionix-agentic-access.yml
   title: ''
@@ -360,12 +395,12 @@ overview: 'Nutritionix is listed with 4 APIs on the [APIs.io](https://apis.io/) 
   The Nutritionix catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Nutritionix''s developer surface includes authentication, documentation, signup flow, pricing, tooling, and 16 more developer resources.'
+  Nutritionix''s developer surface includes authentication, documentation, signup flow, pricing, tooling, and 17 more developer resources.'
 plans:
 - name: Nutritionix Plans Pricing
   plan_count: 2
   slug: nutritionix-plans-pricing
-random_paper: 5
+random_paper: 7
 rate_limits:
 - limit_count: 3
   name: Nutritionix Rate Limits
@@ -395,9 +430,26 @@ rules:
   slug: nutritionix-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.99
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 74.0
     catalog_earned_first_party: 0.0
     catalog_gap: 41.0
@@ -405,13 +457,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 31.7
+    contract_quality: 36.0
     developer_ergonomics: 42.9
-    discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 34.3
+    discoverability: 71.4
+    operational_transparency: 11.9
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
     contracts:
@@ -424,9 +476,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

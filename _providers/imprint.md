@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://dev.imprint.co
@@ -318,6 +322,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/imprint/terms/imprint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/imprint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/imprint/privacy/imprint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/imprint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/imprint/compliance/imprint-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/imprint-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/imprint/eligibility/imprint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/imprint-eligibility.yml
 created: '2026-07-17'
 description: Imprint is a financial technology company that builds bespoke co-branded credit cards, deposit accounts, and installment loans for consumer brands such as Shell, Rakuten, and Booking.com. Its Imprint Core platform powers the full lifecycle of a co-branded program - application, card issuance, transactions, rewards, and account management. The public Imprint API (v2) lets partners create customer sessions that hand a client_secret to embeddable Web/iOS/Android SDKs, manage customers and payment methods, track transaction intents and transactions, run reward programs, manage orders, and receive HMAC-signed webhook event notifications. Authentication is via environment-specific API keys (HTTP Basic or Bearer), with separate sandbox and production environments.
 image: https://framerusercontent.com/assets/CVGaxWn2JW3mV5KWWXmkzXVM.png
@@ -326,14 +350,14 @@ modified: '2026-07-19'
 name: Imprint
 nav: Providers
 network: true
-overview: 'Imprint publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Customer Links API, Customer Sessions API, Customers API, and 14 more. Tagged areas include Company, Financial Services, Fintech, Credit Cards, and Co-Branded Cards.
+overview: 'Imprint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Customer Links API, Customer Sessions API, Customers API, and 14 more. Tagged areas include Company, Financial Services, Fintech, Credit Cards, and Co-Branded Cards.
 
 
   The Imprint catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Imprint''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 24 more developer resources.'
-random_paper: 3
+  Imprint''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 28 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -349,23 +373,40 @@ rules:
   slug: imprint-rules
 score:
   band: developing
-  composite: 49.5
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 19.5
+      score: 24.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.34
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 61.4
+    contract_quality: 64.6
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 48.8
+    operational_transparency: 26.2
+  previous_composite: 51.3
   provenance:
     conformance: derived
     contracts:
@@ -380,9 +421,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

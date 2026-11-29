@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.7
-  scored_at: '2026-11-06'
+  score: 56.8
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: First-party remote Model Context Protocol server giving an agent read-only access to the caller's Northbeam dashboards — performance, attribution, spend and orders. Documented as a custom connector fo
@@ -356,6 +360,31 @@ common:
   title: ''
   type: BlogPosts
   url: blogs/blogs.json
+- group: commercial
+  href: https://artifacts.apis.io/northbeam/terms/northbeam-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/northbeam-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/northbeam/privacy/northbeam-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/northbeam-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/northbeam/compliance/northbeam-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/northbeam-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/northbeam/eligibility/northbeam-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/northbeam-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/northbeam/data-license/northbeam-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/northbeam-data-license.yml
 created: '2026-06-13'
 description: 'Northbeam is a multi-touch marketing attribution platform for e-commerce brands. It joins first-party click and view data collected by its own browser pixel to order-level revenue and to ad spend across every channel, then reports channel, campaign, adset and ad level ROAS, CAC, AOV and creative performance under a choice of attribution models and windows. The developer surface is three REST APIs published as OpenAPI: an Orders API for pushing purchase data in as the revenue ground truth, a Spend API for uploading cost from channels Northbeam does not integrate with natively, and an asynchronous Data Export API for pulling attribution metrics back out to Northbeam documents, GCS or S3. Northbeam also runs a first-party remote MCP server at mcp.northbeam.io, OAuth-secured and read-only, which it documents as a custom connector for Claude and ChatGPT.'
 finops:
@@ -381,13 +410,13 @@ modified: '2026-08-13'
 name: Northbeam
 nav: Providers
 network: true
-overview: 'Northbeam publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attribution Models API, Breakdowns API, Data Export API, and 5 more. Tagged areas include Marketing Attribution, Multi-Touch Attribution, E-Commerce, ROAS, and Media Mix Modeling.
+overview: 'Northbeam publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Attribution Models API, Breakdowns API, Data Export API, and 5 more. Tagged areas include Marketing Attribution, Multi-Touch Attribution, E-Commerce, ROAS, and Media Mix Modeling.
 
 
   The Northbeam catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Northbeam''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 40 more developer resources.'
+  Northbeam''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 45 more developer resources.'
 plans:
 - name: Northbeam Plans Pricing
   plan_count: 4
@@ -395,7 +424,7 @@ plans:
 - name: Northbeam Price Estimates
   plan_count: 0
   slug: northbeam-price-estimates
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 8
   name: Northbeam Rate Limits
@@ -415,23 +444,40 @@ rules:
   slug: northbeam-rules
 score:
   band: exemplar
-  composite: 70.6
+  composite: 70.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 65.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.11
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 87.0
     catalog_earned_first_party: 24.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 45.5
-    contract_quality: 55.9
+    contract_quality: 61.1
     developer_ergonomics: 66.1
     discoverability: 80.0
-    operational_transparency: 36.8
-  previous_composite: 68.4
+    operational_transparency: 33.3
+  previous_composite: 70.1
   provenance:
     conformance: first-party
     contracts:
@@ -446,9 +492,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

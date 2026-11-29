@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-06'
+  score: 36.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 0
   human_in_the_loop: 0
   name: Doppler Agentic Access
-  operation_count: 19
+  operation_count: 2
   slug: doppler-agentic-access
-  summary_line: 19 operations · 7 acting
+  summary_line: 2 operations
 api_count: 1
 apis:
 - description: Versioned REST API (v3) for managing Doppler workplaces, projects, environments, configs, secrets, dynamic secrets, service tokens, service accounts, integrations, audit logs, and webhooks. Authentica
@@ -151,6 +155,11 @@ common:
   title: ''
   type: Blog
   url: https://www.doppler.com/blog/rss.xml
+- group: other
+  href: https://artifacts.apis.io/doppler/compliance/doppler-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/doppler-compliance.yml
 created: '2026-05-11'
 description: Doppler is a centralized, cloud-based SecretOps platform that manages application configuration and secrets for humans, CI/CD pipelines, and AI agents across environments. It provides Git-style activity logs, rollbacks, webhooks, SDKs, and deep integrations with AWS, Azure, GCP, Kubernetes, and the major CI providers, with SOC 2 and ISO compliance. The Doppler REST API offers full programmatic control over projects, configs, secrets, tokens, service accounts, and audit logs using Bearer token authentication.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/doppler.png
@@ -159,14 +168,14 @@ modified: '2026-05-11'
 name: Doppler
 nav: Providers
 network: true
-overview: 'Doppler publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Workplace API, and 1 more. Tagged areas include Secrets Management, SecretOps, DevOps, Configuration Management, and Security.
+overview: 'Doppler publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Workplace API, and 1 more. Tagged areas include Secrets Management, Secret Ops, DevOps, Configuration Management, and Security.
 
 
   The Doppler catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Doppler''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 10 more developer resources.'
-random_paper: 14
+  Doppler''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 11 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -181,24 +190,35 @@ rules:
     warn: 1
   slug: doppler-rules
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 38.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.97
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.5
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 47.0
+    contract_quality: 53.3
     developer_ergonomics: 42.9
     discoverability: 75.0
-    operational_transparency: 13.2
-  previous_composite: 35.1
+    operational_transparency: 14.3
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
     contracts:
@@ -213,8 +233,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -241,7 +261,7 @@ security:
 slug: doppler
 tags:
 - Secrets Management
-- SecretOps
+- Secret Ops
 - DevOps
 - Configuration Management
 - Security

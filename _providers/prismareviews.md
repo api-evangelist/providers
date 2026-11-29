@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.7
-  scored_at: '2026-11-06'
+  score: 63.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Prismareviews Agentic Access
+  name: Prisma Reviews Agentic Access
   operation_count: 19
   slug: prismareviews-agentic-access
   summary_line: 19 operations · 8 acting
@@ -92,7 +96,7 @@ apis:
   description: Signed event deliveries to your HTTPS endpoints.
   name: Prisma Reviews Webhooks API
   slug: prismareviews-webhooks-api
-artifact_total: 29
+artifact_total: 34
 asyncapis:
 - description: ''
   name: Prismareviews Webhooks
@@ -257,6 +261,31 @@ common:
   title: ''
   type: Documentation
   url: https://prismareviews.com/docs
+- group: commercial
+  href: https://artifacts.apis.io/prismareviews/terms/prismareviews-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prismareviews-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prismareviews/privacy/prismareviews-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prismareviews-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prismareviews/eligibility/prismareviews-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prismareviews-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/prismareviews/ai-preferences/prismareviews-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/prismareviews-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/prismareviews/data-license/prismareviews-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/prismareviews-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -270,6 +299,14 @@ coverage:
   state: gated
 created: '2026-11-02'
 description: Prisma Reviews is a unified reviews API built by Sopa Lab SL in Madrid, Spain. It aggregates reviews from Google, App Store, Google Play, Tripadvisor, Booking.com, Yelp, Trustpilot and more, providing a single API and webhook to read, monitor and reply to reviews. The service operates under GDPR, offers free tier for two locations and paid plans starting at €49, and is independent of the platforms it connects to.
+finops:
+- has_sources: true
+  method: derived
+  name: Prisma Reviews Finops
+  primary_unit: seat
+  service_category: ''
+  slug: prismareviews-finops
+  template: false
 image: https://prismareviews.com/og/index.png
 json_schemas:
 - name: Location
@@ -290,6 +327,18 @@ json_schemas:
 - name: Usage
   property_count: 7
   slug: prismareviews-usage
+- name: WebhookCreated
+  property_count: 5
+  slug: prismareviews-webhook-created
+- name: WebhookDeleted
+  property_count: 2
+  slug: prismareviews-webhook-deleted
+- name: WebhookEventFilter
+  property_count: 0
+  slug: prismareviews-webhook-event-filter
+- name: WebhookList
+  property_count: 1
+  slug: prismareviews-webhook-list
 jsonld:
 - class_count: 24
   name: Prismareviews Context
@@ -304,21 +353,21 @@ modified: '2026-11-02'
 name: Prisma Reviews
 nav: Providers
 network: true
-overview: 'Prisma Reviews publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connections API, Locations API, Platforms API, and 5 more. Tagged areas include Company, Reviews, Software-as-a-Service, GDPR, and Spain.
+overview: 'Prisma Reviews publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Connections API, Locations API, Platforms API, and 5 more. Tagged areas include Company, Reviews, Software-as-a-Service, GDPR, and Spain.
 
 
   The Prisma Reviews catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Prisma Reviews'' developer surface includes changelog, authentication, pricing, signup flow, getting-started guide, documentation, and 28 more developer resources.'
+  Prisma Reviews'' developer surface includes changelog, authentication, pricing, signup flow, getting-started guide, documentation, and 33 more developer resources.'
 plans:
-- name: Prismareviews Plans Pricing
+- name: Prisma Reviews Plans Pricing
   plan_count: 5
   slug: prismareviews-plans-pricing
-random_paper: 9
+random_paper: 21
 rate_limits:
 - limit_count: 11
-  name: Prismareviews Rate Limits
+  name: Prisma Reviews Rate Limits
   slug: prismareviews-rate-limits
 rules:
 - authorship: generated
@@ -334,22 +383,55 @@ rules:
     warn: 4
   slug: prismareviews-rules
 score:
-  band: strong
-  composite: 57.7
+  band: exemplar
+  composite: 72.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 67.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.24
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 86.8
+    artifact_dirs: 36
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 65.8
+    access_clarity: 95.7
     contract_governance: 35.6
-    contract_quality: 76.0
-    developer_ergonomics: 24.4
-    discoverability: 65.0
-    operational_transparency: 60.5
+    contract_quality: 78.0
+    developer_ergonomics: 35.1
+    discoverability: 81.7
+    operational_transparency: 73.8
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - spain
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+    - france-iberia
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -369,30 +451,30 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 security:
 - kind: authentication
-  name: Prismareviews Authentication
+  name: Prisma Reviews Authentication
   slug: prismareviews-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Prismareviews Domain Security
+  name: Prisma Reviews Domain Security
   slug: prismareviews-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Prismareviews Vulnerability Disclosure
+  name: Prisma Reviews Vulnerability Disclosure
   slug: prismareviews-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Prismareviews Trust Center
+  name: Prisma Reviews Trust Center
   slug: prismareviews-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: GDPR
 skill_count: 4
 skills:
 - name: prismareviews-create-and-delete-connection

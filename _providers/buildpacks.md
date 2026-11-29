@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Buildpack API is the contract between a buildpack and the lifecycle. It defines the detect and build executables, layers, build-plan provisions and requirements, and image extension lifecycle that
@@ -288,6 +292,16 @@ common:
   title: ''
   type: x-RFCs
   url: https://github.com/buildpacks/rfcs
+- group: commercial
+  href: https://artifacts.apis.io/buildpacks/terms/buildpacks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buildpacks-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/buildpacks/data-license/buildpacks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/buildpacks-data-license.yml
 created: '2025-01-01'
 description: 'Cloud Native Buildpacks (CNBs) transform application source code into OCI-compliant container images that can run on any cloud, without requiring Dockerfiles. Initiated by Pivotal and Heroku in January 2018, CNB joined the CNCF as a Sandbox project in October 2018 and GRADUATED on 11 August 2026, the foundation''s highest maturity tier. It is licensed Apache-2.0. CNB is primarily a specification project: three independently versioned contracts — Buildpack API 0.12, Platform API 0.15 and Distribution API 0.3 — plus reference implementations (the pack CLI and the lifecycle). It centralizes container expertise through composable buildpacks, enables layer rebasing for efficient OS updates, and generates Software Bills of Materials in CycloneDX, SPDX and Syft formats. The pack CLI, the kpack Kubernetes operator and the public Buildpack Registry API are the primary integration points.'
 features:
@@ -329,7 +343,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Buildpacks Finops
+  name: Cloud Native Buildpacks Finops
   primary_unit: ''
   service_category: ''
   slug: buildpacks-finops
@@ -340,21 +354,21 @@ modified: '2026-09-16'
 name: Cloud Native Buildpacks
 nav: Providers
 network: true
-overview: 'Cloud Native Buildpacks publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Kpack API, and 6 more. Tagged areas include Cloud Native Buildpacks, Build Tools, CI/CD, Cloud-Native, and CNCF.
+overview: 'Cloud Native Buildpacks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Kpack API, and 6 more. Tagged areas include Cloud Native Buildpacks, Build Tools, CI/CD, Cloud-Native, and CNCF.
 
 
   The Cloud Native Buildpacks catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cloud Native Buildpacks'' developer surface includes documentation, engineering blog, CLI, authentication, changelog, API reference, getting-started guide, and 42 more developer resources.'
+  Cloud Native Buildpacks'' developer surface includes documentation, engineering blog, CLI, authentication, changelog, API reference, getting-started guide, and 44 more developer resources.'
 plans:
-- name: Buildpacks Plans Pricing
+- name: Cloud Native Buildpacks Plans Pricing
   plan_count: 0
   slug: buildpacks-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Buildpacks Rate Limits
+  name: Cloud Native Buildpacks Rate Limits
   slug: buildpacks-rate-limits
 rules:
 - authorship: generated
@@ -371,9 +385,31 @@ rules:
   slug: buildpacks-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: base
+      contribution: 1.85
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.08
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -381,16 +417,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 42.0
+    contract_quality: 45.7
     developer_ergonomics: 73.2
     discoverability: 64.3
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 49.1
+  previous_composite: 50.1
   provenance:
     conformance: first-party
     contracts:
@@ -406,8 +442,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -415,19 +451,19 @@ score:
 screenshot: https://apis.io/screenshots/buildpacks/buildpacks-2026-06-20T173752.png
 security:
 - kind: authentication
-  name: Buildpacks Authentication
+  name: Cloud Native Buildpacks Authentication
   slug: buildpacks-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Buildpacks Domain Security
+  name: Cloud Native Buildpacks Domain Security
   slug: buildpacks-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Buildpacks Vulnerability Disclosure
+  name: Cloud Native Buildpacks Vulnerability Disclosure
   slug: buildpacks-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Buildpacks Trust Center
+  name: Cloud Native Buildpacks Trust Center
   slug: buildpacks-trust-center
   summary_line: trust center published
 skill_count: 2

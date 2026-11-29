@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Startree Agentic Access
+  name: StarTree Agentic Access
   operation_count: 1
   slug: startree-agentic-access
   summary_line: 1 operation · 1 acting
@@ -202,12 +206,32 @@ common:
   title: ''
   type: Website
   url: https://startree.ai/
+- group: commercial
+  href: https://artifacts.apis.io/startree/terms/startree-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/startree-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/startree/privacy/startree-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/startree-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/startree/compliance/startree-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/startree-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/startree/eligibility/startree-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/startree-eligibility.yml
 created: '2026-07-17'
 description: StarTree is a real-time analytics platform built on Apache Pinot, the open-source OLAP database for user-facing and agent-facing analytics. StarTree Cloud is the fully managed, enterprise-grade service — sub-second queries at high concurrency, streaming and batch ingestion up to millions of events per second, scalable upserts, in-place queries on Apache Iceberg tables, and ThirdEye anomaly detection. It ships enterprise security (RBAC, SSO, encryption, SOC 2 / ISO 27001 / HIPAA) with SaaS, BYOC, and BYOK deployment options, and exposes Controller, Broker, and Query REST APIs plus an official MCP server for agents.
 finops:
 - has_sources: true
   method: derived
-  name: Startree Finops
+  name: StarTree Finops
   primary_unit: production vcpu per hour
   service_category: ''
   slug: startree-finops
@@ -228,12 +252,12 @@ overview: 'StarTree publishes 1 API contract indexed on the [APIs.io](https://ap
   The StarTree catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  StarTree''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 25 more developer resources.'
+  StarTree''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Startree Plans Pricing
+- name: StarTree Plans Pricing
   plan_count: 3
   slug: startree-plans-pricing
-random_paper: 10
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -249,23 +273,40 @@ rules:
   slug: startree-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 60.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.61
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 47.8
+    contract_quality: 52.0
     developer_ergonomics: 54.2
     discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 59.4
+    operational_transparency: 42.9
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -286,8 +327,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -295,15 +336,15 @@ score:
 screenshot: https://apis.io/screenshots/startree/startree-2026-08-17T082113.png
 security:
 - kind: authentication
-  name: Startree Authentication
+  name: StarTree Authentication
   slug: startree-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Startree Domain Security
+  name: StarTree Domain Security
   slug: startree-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Startree Vulnerability Disclosure
+  name: StarTree Vulnerability Disclosure
   slug: startree-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 1

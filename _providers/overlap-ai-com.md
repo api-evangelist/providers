@@ -1,0 +1,179 @@
+---
+access_model:
+  confidence: low
+  label: Free
+  onboarding: unknown
+  pricing: free
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.5
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API reference for Overlap platform
+  name: Overlap API
+  slug: overlap-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/overlap-ai-com/plans/overlap-ai-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/overlap-ai-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/overlap-ai-com/llms/overlap-ai-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/overlap-ai-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/overlap-ai-com/well-known/overlap-ai-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/overlap-ai-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/overlap-ai-com/hosts/overlap-ai-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/overlap-ai-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/overlap-ai-com/vendors/overlap-ai-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/overlap-ai-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://overlap-ai.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://overlap-ai.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://overlap-ai.com/pricing
+- group: auth
+  href: https://artifacts.apis.io/overlap-ai-com/security/overlap-ai-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/overlap-ai-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://overlap-ai.com/
+created: '2026-11-20'
+description: Overlap provides an AI‑driven peer‑support platform that matches adults experiencing similar life challenges, such as caregiving, grief, or career transitions. Users describe their situation in a sentence, and the system privately pairs them with another person who has indicated a comparable experience. All interactions are consent‑based, with no public posting of personal data. The service is free to join, requires users to be 18+, and integrates with Claude and ChatGPT for seamless AI‑assisted conversations.
+image: https://overlap-ai.com/og.png
+layout: provider
+modified: '2026-11-20'
+name: Overlap
+nav: Providers
+network: true
+overview: 'Overlap is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Peer Support, Mental Health, Artificial Intelligence, Community, and Adults.
+
+
+  Overlap''s developer surface includes pricing and 9 more developer resources.'
+plans:
+- name: Overlap Plans Pricing
+  plan_count: 1
+  slug: overlap-ai-com-plans-pricing
+random_paper: 20
+score:
+  band: emerging
+  composite: 14.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 12.1
+      score: 5.9
+      weight: 0.15
+    base: 14.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.02
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 42.6
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 14.0
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Health
+    regime_id: health
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Overlap Domain Security
+  slug: overlap-ai-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: overlap-ai-com
+tags:
+- Peer Support
+- Mental Health
+- Artificial Intelligence
+- Community
+- Adults
+website: https://overlap-ai.com/
+---

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for querying biomedical and genomic datasets (now the QuartzBio EDP REST API). Served per-customer on instance hosts; requires authentication.
@@ -110,10 +114,21 @@ overview: 'SolveBio is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   SolveBio''s developer surface includes CLI, authentication, and 9 more developer resources.'
-random_paper: 3
+random_paper: 9
 score:
   band: emerging
-  composite: 13.5
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.11
+      facet: regulatory
+      mean: 12.1
+      score: 4.7
+      weight: 0.15
+    base: 14.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.0
   coverage:
     artifact_dirs: 12
     catalog_earned: 37.0
@@ -128,16 +143,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 13.5
+    operational_transparency: 11.9
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -146,11 +162,11 @@ score:
 screenshot: https://apis.io/screenshots/solvebio/solvebio-2026-10-11T130105.png
 security:
 - kind: authentication
-  name: Solvebio Authentication
+  name: SolveBio Authentication
   slug: solvebio-authentication
   summary_line: oauth2/apiKey · 3 schemes
 - kind: domain-security
-  name: Solvebio Domain Security
+  name: SolveBio Domain Security
   slug: solvebio-domain-security
   summary_line: TLSv1.3
 slug: solvebio

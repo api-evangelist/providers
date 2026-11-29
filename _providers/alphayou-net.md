@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,40 +24,79 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Alphayou Net Agentic Access
-  operation_count: 13
+  name: alphayou-net Agentic Access
+  operation_count: 23
   slug: alphayou-net-agentic-access
-  summary_line: 13 operations · 1 acting
-api_count: 1
+  summary_line: 23 operations · 1 acting
+api_count: 3
 apis:
 - baseURL: https://api.alphayou.net
   baseurl_source: declared
   description: The AlphaYou API from alphayou-net — 13 operation(s) for alphayou.
   name: alphayou-net Alpha You API
   slug: alphayou-net-alphayou-api
-artifact_total: 7
+- baseURL: https://app.alphayou.net
+  baseurl_source: declared
+  description: Baskets and the consensus vault.
+  name: alphayou-net Products API
+  slug: alphayou-net-products-api
+- baseURL: https://app.alphayou.net
+  baseurl_source: declared
+  description: Scored Hyperliquid traders and their positions.
+  name: alphayou-net Traders API
+  slug: alphayou-net-traders-api
+artifact_total: 15
 common:
+- group: design
+  href: https://artifacts.apis.io/alphayou-net/json-ld/alphayou-net-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/alphayou-net-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/alphayou-net/data-model/alphayou-net-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/alphayou-net-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/alphayou-net/mcp/alphayou-net-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/alphayou-net-tool-crosswalk.yml
+- group: build
+  href: https://artifacts.apis.io/alphayou-net/packages/alphayou-net-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/alphayou-net-packages.yml
+- group: build
+  href: https://artifacts.apis.io/alphayou-net/packages/alphayou-net-packages.yml
+  title: ''
+  type: Packages
+  url: packages/alphayou-net-packages.yml
 - group: agent
   href: https://artifacts.apis.io/alphayou-net/agentic-access/alphayou-net-agentic-access.yml
   title: ''
@@ -154,56 +193,124 @@ common:
   title: ''
   type: Pricing
   url: https://alphayou.net/pricing
+- group: commercial
+  href: https://artifacts.apis.io/alphayou-net/plans/alphayou-net-api-plans.yml
+  title: ''
+  type: Plans
+  url: plans/alphayou-net-api-plans.yml
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://api.alphayou.net/api/v1/mcp
+- group: agent
+  href: https://artifacts.apis.io/alphayou-net/mcp/alphayou-net-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/alphayou-net-hosted-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/alphayou-net/terms/alphayou-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alphayou-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alphayou-net/privacy/alphayou-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alphayou-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alphayou-net/eligibility/alphayou-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alphayou-net-eligibility.yml
 created: '2026-10-29'
 description: AlphaYou provides US stock research and Hyperliquid trading tools, offering smart money alerts, insider tracking, and market analytics. The platform aggregates data on stocks, influencers, politicians, and institutional investors, delivering actionable insights for traders and investors. Users can set up custom alerts, explore detailed stock reports, and follow top traders to inform their strategies.
 image: https://alphayou.net/opengraph-image
+json_schemas:
+- name: TraderDetail
+  property_count: 1
+  slug: alphayou-net-trader-detail
+- name: TraderFeed
+  property_count: 4
+  slug: alphayou-net-trader-feed
+- name: TraderMeta
+  property_count: 4
+  slug: alphayou-net-trader-meta
+jsonld:
+- class_count: 5
+  name: Alphayou Net Context
+  property_count: 39
+  slug: alphayou-net-context
 layout: provider
+mcp_servers:
+- description: Hosted MCP server (Bearer API key)
+  name: alphayou-net MCP Server
+  slug: mcp
 modified: '2026-10-29'
 name: alphayou-net
 nav: Providers
 network: true
-overview: 'alphayou-net publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Alpha You API. Tagged areas include Finance, Stock Research, TradingTools, Market Analytics, and Alerts.
+overview: 'alphayou-net publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Alpha You API, Products API, and Traders API. Tagged areas include Finance, Stock Research, Trading Tools, Market Analytics, and Alerts.
 
 
-  The alphayou-net catalog on APIs.io includes 1 Spectral governance ruleset.
+  The alphayou-net catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  alphayou-net''s developer surface includes engineering blog, API reference, authentication, pricing, and 17 more developer resources.'
+  alphayou-net''s developer surface includes engineering blog, API reference, authentication, pricing, and 28 more developer resources.'
 plans:
-- name: Alphayou Net Plans Pricing
+- name: alphayou-net Api Plans
   plan_count: 3
+  slug: alphayou-net-api-plans
+- name: alphayou-net Plans Pricing
+  plan_count: 2
   slug: alphayou-net-plans-pricing
-random_paper: 15
+random_paper: 17
 rules:
 - authorship: generated
-  effective_rule_count: 58
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: alphayou-net API Rules
-  rule_count: 17
+  rule_count: 61
   severity_counts:
-    error: 15
+    error: 55
     hint: 0
-    info: 1
-    warn: 1
+    info: 2
+    warn: 4
   slug: alphayou-net-rules
 score:
-  band: thin
-  composite: 37.5
+  band: developing
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.6
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 54.8
+    artifact_dirs: 29
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 51.6
-    developer_ergonomics: 18.5
-    discoverability: 75.0
+    contract_quality: 69.5
+    developer_ergonomics: 30.4
+    discoverability: 83.3
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -211,7 +318,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.5
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -219,29 +326,29 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 1
-    mcp: derived
+      total: 3
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/alphayou-net/alphayou-net-2026-11-03T120720.png
 security:
 - kind: authentication
-  name: Alphayou Net Authentication
+  name: alphayou-net Authentication
   slug: alphayou-net-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Alphayou Net Domain Security
+  name: alphayou-net Domain Security
   slug: alphayou-net-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
@@ -252,7 +359,7 @@ slug: alphayou-net
 tags:
 - Finance
 - Stock Research
-- TradingTools
+- Trading Tools
 - Market Analytics
 - Alerts
 website: https://alphayou.net/

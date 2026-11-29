@@ -35,7 +35,7 @@ name: Vastera
 nav: Providers
 network: true
 overview: Vastera is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Global Trade Management, Supply Chain, Trade Compliance, and Logistics.
-random_paper: 14
+random_paper: 4
 screenshot: https://apis.io/screenshots/vastera/vastera-2026-09-02T165456.png
 security:
 - kind: domain-security

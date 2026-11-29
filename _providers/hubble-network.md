@@ -19,6 +19,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
@@ -27,31 +28,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
+- acting_count: 20
   human_in_the_loop: 0
   name: Hubble Network Agentic Access
-  operation_count: 39
+  operation_count: 40
   slug: hubble-network-agentic-access
-  summary_line: 39 operations · 19 acting
+  summary_line: 40 operations · 20 acting
 api_count: 2
 apis:
 - baseURL: https://api.hubble.com
@@ -197,6 +202,14 @@ apis:
   baseurl_source: declared
   description: The Satellite API from Hubble Network — 2 operation(s) for satellite.
   name: Hubble Network Satellite API
+  phrasing_intents:
+  - id: get-satellite-ephemeris
+    intent: Get TLE ephemeris for all satellites
+    question: Where do I get the TLE orbital data for every operational satellite in my org?
+  - id: get-upcoming-satellite-passes
+    intent: Predict upcoming satellite passes
+    question: When will a satellite pass over my ground station next?
+  phrasing_ops: 2
   slug: hubble-network-satellite-api
 artifact_total: 39
 asyncapis:
@@ -441,6 +454,16 @@ common:
   title: ''
   type: WellKnownProbe
   url: well-known/hubble-network-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/hubble-network/privacy/hubble-network-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hubble-network-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/hubble-network/deprecation/hubble-network-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/hubble-network-deprecation-policy.yml
 created: '2026-08-04'
 description: 'Hubble Network is a Seattle-based IoT connectivity company, founded in 2021 by Alex Haro (Life360) and Ben Wild (Amazon Sidewalk), building a dual-stack global network that any standard Bluetooth Low Energy 5.0+ chip can reach with no modem and no custom radio hardware. The Terrestrial Network aggregates 100M+ BLE scanning gateways across 2,500+ cities, and a low-Earth-orbit Satellite Network is rolling out on the same silicon. The platform is built API-first: the Hubble Platform (Cloud) API at api.hubble.com covers device registration and lifecycle, encrypted packet retrieval and streaming, packet webhooks, platform metrics, organization and user administration, scoped API keys, and billing. Hubble publishes a public OpenAPI definition, an open-source Device SDK in C, a Python SDK/CLI, gateway SDKs for Linux, iOS and Android, and an official Claude Code agent skill for its Cloud API.'
 finops:
@@ -488,13 +511,13 @@ modified: '2026-08-04'
 name: Hubble Network
 nav: Providers
 network: true
-overview: 'Hubble Network publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Billing API, Devices API, and 5 more. Tagged areas include Company, IoT, Bluetooth, Satellite, and Connectivity.
+overview: 'Hubble Network publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including API Keys API, Billing API, Devices API, and 5 more. Tagged areas include Company, IoT, Bluetooth, Satellite, and Connectivity.
 
 
   The Hubble Network catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hubble Network''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 40 more developer resources.'
+  Hubble Network''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 42 more developer resources.'
 plans:
 - name: Hubble Network Plans Pricing
   plan_count: 3
@@ -502,7 +525,7 @@ plans:
 - name: Hubble Network Price Estimates
   plan_count: 0
   slug: hubble-network-price-estimates
-random_paper: 9
+random_paper: 19
 rate_limits:
 - limit_count: 7
   name: Hubble Network Rate Limits
@@ -527,22 +550,39 @@ scopes:
   summary_line: 16 scopes
 score:
   band: exemplar
-  composite: 74.5
+  composite: 72.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.04
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 42
     catalog_earned: 77.5
     catalog_earned_first_party: 24.0
     catalog_gap: 37.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 69.1
+    contract_quality: 70.5
     developer_ergonomics: 85.7
     discoverability: 73.2
-    operational_transparency: 92.1
+    operational_transparency: 95.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -550,7 +590,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 73.8
+  previous_composite: 72.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -567,8 +607,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

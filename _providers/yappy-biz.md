@@ -21,30 +21,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.5
-  scored_at: '2026-11-06'
+  score: 71.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Yappy Biz Agentic Access
+  name: yappy-biz Agentic Access
   operation_count: 15
   slug: yappy-biz-agentic-access
   summary_line: 15 operations · 2 acting
@@ -57,16 +61,19 @@ apis:
   slug: yappy-biz-batch-api
 - baseURL: https://yappy.biz/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: What Yappy and its backends cost.
   name: yappy-biz Commerce API
   slug: yappy-biz-commerce-api
 - baseURL: https://yappy.biz/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Finding your way around the API.
   name: yappy-biz Discovery API
   slug: yappy-biz-discovery-api
 - baseURL: https://yappy.biz/api/v1
   baseurl_source: declared
+  conformant_ops: 3
   description: Documentation pages, FAQ, and search.
   name: yappy-biz Documentation API
   slug: yappy-biz-documentation-api
@@ -77,15 +84,17 @@ apis:
   slug: yappy-biz-exports-api
 - baseURL: https://yappy.biz/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Features, requirements, and machine compatibility.
   name: yappy-biz Product API
   slug: yappy-biz-product-api
 - baseURL: https://yappy.biz/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Yappy's macOS release history and current version.
   name: yappy-biz Releases API
   slug: yappy-biz-releases-api
-artifact_total: 26
+artifact_total: 31
 common:
 - group: agent
   href: https://artifacts.apis.io/yappy-biz/agentic-access/yappy-biz-agentic-access.yml
@@ -266,10 +275,29 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://yappy.biz/privacy
+- group: other
+  href: https://artifacts.apis.io/yappy-biz/privacy/yappy-biz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yappy-biz-privacy-policy.yml
 created: '2026-10-30'
 description: Yappy is a voice‑agent application for macOS that lets users dictate text and issue commands by holding modifier keys. It operates entirely on‑device, ensuring speech data never leaves the user’s computer. The service offers a free, read‑only public API exposing factual information about Yappy’s features, usage statistics, and supported commands, hosted at https://yappy.biz/api/v1.
+finops:
+- has_sources: true
+  method: derived
+  name: yappy-biz Finops
+  primary_unit: ''
+  service_category: ''
+  slug: yappy-biz-finops
+  template: true
 image: https://yappy.biz/og-image.png
 json_schemas:
+- name: BatchRequest
+  property_count: 1
+  slug: yappy-biz-batch-request
+- name: BatchResponse
+  property_count: 2
+  slug: yappy-biz-batch-response
 - name: Compatibility
   property_count: 5
   slug: yappy-biz-compatibility
@@ -282,6 +310,12 @@ json_schemas:
 - name: Pricing
   property_count: 6
   slug: yappy-biz-pricing
+- name: ReleaseList
+  property_count: 4
+  slug: yappy-biz-release-list
+- name: Release
+  property_count: 8
+  slug: yappy-biz-release
 - name: Requirements
   property_count: 7
   slug: yappy-biz-requirements
@@ -302,21 +336,21 @@ modified: '2026-10-30'
 name: yappy-biz
 nav: Providers
 network: true
-overview: 'yappy-biz publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Commerce API, Discovery API, and 4 more. Tagged areas include Voice, macOS, Automation, Accessibility, and Productivity.
+overview: 'yappy-biz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Batch API, Commerce API, Discovery API, and 4 more. Tagged areas include Voice, macOS, Automation, Accessibility, and Productivity.
 
 
   The yappy-biz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  yappy-biz''s developer surface includes changelog, sandbox, authentication, signup flow, documentation, API reference, getting-started guide, and 31 more developer resources.'
+  yappy-biz''s developer surface includes changelog, sandbox, authentication, signup flow, documentation, API reference, getting-started guide, and 32 more developer resources.'
 plans:
-- name: Yappy Biz Plans Pricing
+- name: yappy-biz Plans Pricing
   plan_count: 0
   slug: yappy-biz-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 3
-  name: Yappy Biz Rate Limits
+  name: yappy-biz Rate Limits
   slug: yappy-biz-rate-limits
 rules:
 - authorship: generated
@@ -332,35 +366,52 @@ rules:
     warn: 1
   slug: yappy-biz-rules
 scopes:
-- name: Yappy Biz Scopes
+- name: yappy-biz Scopes
   scope_count: 5
   slug: yappy-biz-scopes
   summary_line: 5 scopes
 score:
-  band: developing
-  composite: 49.9
+  band: strong
+  composite: 61.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.78
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 31.9
     contract_governance: 35.6
-    contract_quality: 65.8
-    developer_ergonomics: 44.5
-    discoverability: 75.0
-    operational_transparency: 55.3
+    contract_quality: 76.3
+    developer_ergonomics: 63.6
+    discoverability: 85.0
+    operational_transparency: 64.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.5
+  previous_composite: 61.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -376,25 +427,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/yappy-biz/yappy-biz-2026-11-03T150325.png
 security:
 - kind: authentication
-  name: Yappy Biz Authentication
+  name: yappy-biz Authentication
   slug: yappy-biz-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Yappy Biz Domain Security
+  name: yappy-biz Domain Security
   slug: yappy-biz-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Yappy Biz Vulnerability Disclosure
+  name: yappy-biz Vulnerability Disclosure
   slug: yappy-biz-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

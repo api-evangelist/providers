@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -84,6 +88,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/metric-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/metric/terms/metric-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/metric-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/metric/privacy/metric-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/metric-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/metric/eligibility/metric-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/metric-eligibility.yml
 created: '2026-07-17'
 description: Metric is an AI-powered financial intelligence and accounting platform built for business owners, founders, and CEOs. It replaces spreadsheets and expensive CFO teams with a real-time financial dashboard and Max, an AI co-pilot (CF-AI) that answers financial questions such as runway, hiring capacity, and spending in plain language, drawn from live financial data. Metric handles accounting and bookkeeping, payables and receivables, invoicing, eight report types, and UAE VAT compliance, and connects to QuickBooks, Zoho Books, Xero, and Shopify. Headquartered in Abu Dhabi with offices in Rawalpindi, Singapore, and Riyadh, it is backed by 500 Global and serves businesses across 190+ countries. Metric is a SaaS web application with no public developer API surface at this time.
 image: https://metricapp.co/assets/images/logo.svg
@@ -95,7 +114,7 @@ network: true
 overview: 'Metric is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Accounting, Financial Management, Fintech, and Bookkeeping.
 
 
-  Metric''s developer surface includes pricing, signup flow, engineering blog, support, and 6 more developer resources.'
+  Metric''s developer surface includes pricing, signup flow, engineering blog, support, and 9 more developer resources.'
 plans:
 - name: Metric Plans Pricing
   plan_count: 3
@@ -103,9 +122,20 @@ plans:
 random_paper: 20
 score:
   band: emerging
-  composite: 21.9
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 21.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.25
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -113,7 +143,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -127,15 +157,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 21.9
+  previous_composite: 20.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

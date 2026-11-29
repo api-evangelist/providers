@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Avnester Com Agentic Access
+  name: AVnester Agentic Access
   operation_count: 1
   slug: avnester-com-agentic-access
   summary_line: 1 operation
@@ -58,7 +62,7 @@ apis:
   description: The public API from AVnester — 1 operation(s) for public.
   name: AVnester Public API
   slug: avnester-com-public-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: agent
   href: https://artifacts.apis.io/avnester-com/agentic-access/avnester-com-agentic-access.yml
@@ -200,6 +204,31 @@ common:
   title: ''
   type: Support
   url: https://avnester.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/avnester-com/terms/avnester-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avnester-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avnester-com/privacy/avnester-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avnester-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avnester-com/eligibility/avnester-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avnester-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/avnester-com/ai-preferences/avnester-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/avnester-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/avnester-com/data-license/avnester-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/avnester-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -217,6 +246,14 @@ coverage:
   state: gated
 created: '2026-11-02'
 description: AVnester is an Indian AI‑powered real‑estate platform that helps users find verified resale properties, explore new builder projects, compare localities, track price trends, and make confident buying decisions across Tamil Nadu. It offers property listings in over 600 cities, AI tools, calculators, and market intelligence to streamline the home‑buying process.
+finops:
+- has_sources: true
+  method: derived
+  name: AVnester Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: avnester-com-finops
+  template: false
 image: https://avnester.com/og-image.png
 layout: provider
 modified: '2026-11-02'
@@ -229,15 +266,15 @@ overview: 'AVnester publishes 1 API contract indexed on the [APIs.io](https://ap
   The AVnester catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AVnester''s developer surface includes authentication, API reference, pricing, support, and 26 more developer resources.'
+  AVnester''s developer surface includes authentication, API reference, pricing, support, and 31 more developer resources.'
 plans:
-- name: Avnester Com Plans Pricing
+- name: AVnester Plans Pricing
   plan_count: 6
   slug: avnester-com-plans-pricing
-random_paper: 12
+random_paper: 14
 rate_limits:
 - limit_count: 4
-  name: Avnester Com Rate Limits
+  name: AVnester Rate Limits
   slug: avnester-com-rate-limits
 rules:
 - authorship: generated
@@ -253,28 +290,45 @@ rules:
     warn: 1
   slug: avnester-com-rules
 scopes:
-- name: Avnester Com Scopes
+- name: AVnester Scopes
   scope_count: 3
   slug: avnester-com-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: developing
-  composite: 46.4
+  band: strong
+  composite: 58.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.65
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 66.8
+    artifact_dirs: 41
+    catalog_earned: 69.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 48.3
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.9
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 45.9
-    developer_ergonomics: 17.9
-    discoverability: 66.1
-    operational_transparency: 44.7
+    contract_quality: 52.0
+    developer_ergonomics: 23.8
+    discoverability: 83.9
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -282,7 +336,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 60.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -298,29 +358,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Avnester Com Authentication
+  name: AVnester Authentication
   slug: avnester-com-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Avnester Com Domain Security
+  name: AVnester Domain Security
   slug: avnester-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Avnester Com Vulnerability Disclosure
+  name: AVnester Vulnerability Disclosure
   slug: avnester-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Avnester Com Trust Center
+  name: AVnester Trust Center
   slug: avnester-com-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 3

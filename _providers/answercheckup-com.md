@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Answercheckup Com Agentic Access
+  name: Answer Checkup Agentic Access
   operation_count: 7
   slug: answercheckup-com-agentic-access
   summary_line: 7 operations · 3 acting
@@ -54,6 +58,7 @@ api_count: 1
 apis:
 - baseURL: https://answercheckup.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pricing API from Answer Checkup — 1 operation(s) for pricing.
   name: Answer Checkup Pricing API
   slug: answercheckup-com-pricing-api
@@ -69,6 +74,7 @@ apis:
   slug: answercheckup-com-reports-api
 - baseURL: https://answercheckup.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Scan API from Answer Checkup — 2 operation(s) for scan.
   name: Answer Checkup Scan API
   slug: answercheckup-com-scan-api
@@ -77,7 +83,7 @@ apis:
   description: The Scan Details API from Answer Checkup — 1 operation(s) for scan details.
   name: Answer Checkup Scan Details API
   slug: answercheckup-com-scan-details-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/answercheckup-com/agentic-access/answercheckup-com-agentic-access.yml
@@ -202,8 +208,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://answercheckup.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/answercheckup-com/terms/answercheckup-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/answercheckup-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/answercheckup-com/privacy/answercheckup-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/answercheckup-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/answercheckup-com/eligibility/answercheckup-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/answercheckup-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/answercheckup-com/ai-preferences/answercheckup-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/answercheckup-com-ai-preferences.yml
 created: '2026-11-01'
 description: Answer Checkup provides a deep SEO and GEO test that determines whether AI models such as ChatGPT and Perplexity mention your business when users ask them. The service offers a free scan and paid reports (Lite $29, Full $49) that query multiple AI engines, aggregate results, and return a JSON report. It also exposes an OpenAPI 3.1 specification at /openapi.json and an MCP server for agents. The platform helps businesses understand AI visibility and improve their online presence.
+finops:
+- has_sources: true
+  method: derived
+  name: Answer Checkup Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: answercheckup-com-finops
+  template: false
 image: https://answercheckup.com/brand/og-c.png?v=d585a67f38
 json_schemas:
 - name: LockedScanView
@@ -229,21 +263,21 @@ modified: '2026-11-01'
 name: Answer Checkup
 nav: Providers
 network: true
-overview: 'Answer Checkup publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Pricing API, Report API, Reports API, and 2 more. Tagged areas include Artificial Intelligence, SEO, Marketing, Analytics, and Business.
+overview: 'Answer Checkup publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Pricing API, Report API, Reports API, and 2 more. Tagged areas include Artificial Intelligence, SEO, Marketing, Analytics, and Business.
 
 
   The Answer Checkup catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Answer Checkup''s developer surface includes API reference, documentation, pricing, engineering blog, and 22 more developer resources.'
+  Answer Checkup''s developer surface includes API reference, documentation, pricing, engineering blog, and 26 more developer resources.'
 plans:
-- name: Answercheckup Com Plans Pricing
+- name: Answer Checkup Plans Pricing
   plan_count: 4
   slug: answercheckup-com-plans-pricing
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Answercheckup Com Rate Limits
+  name: Answer Checkup Rate Limits
   slug: answercheckup-com-rate-limits
 rules:
 - authorship: generated
@@ -259,29 +293,52 @@ rules:
     warn: 1
   slug: answercheckup-com-rules
 scopes:
-- name: Answercheckup Com Scopes
+- name: Answer Checkup Scopes
   scope_count: 0
   slug: answercheckup-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.2
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.9
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 79.8
+    artifact_dirs: 39
+    catalog_earned: 82.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 35.3
+    catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 57.3
-    developer_ergonomics: 16.0
-    discoverability: 65.0
-    operational_transparency: 31.6
-  previous_composite: 47.8
+    contract_quality: 64.4
+    developer_ergonomics: 25.5
+    discoverability: 85.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -297,25 +354,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Answercheckup Com Authentication
+  name: Answer Checkup Authentication
   slug: answercheckup-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Answercheckup Com Domain Security
+  name: Answer Checkup Domain Security
   slug: answercheckup-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Answercheckup Com Vulnerability Disclosure
+  name: Answer Checkup Vulnerability Disclosure
   slug: answercheckup-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

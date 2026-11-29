@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: VIA Rail's complete national timetable published as a static General Transit Feed Specification (GTFS) archive, offered for download from the VIA Rail Developer Resources page with no registration, no
@@ -183,6 +187,21 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/via-rail-canada
+- group: commercial
+  href: https://artifacts.apis.io/via-rail/terms/via-rail-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/via-rail-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/via-rail/eligibility/via-rail-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/via-rail-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/via-rail/data-license/via-rail-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/via-rail-data-license.yml
 created: '2026-07-28'
 description: 'VIA Rail Canada Inc. is the federal Crown corporation that operates Canada''s national intercity passenger rail network, headquartered in Montreal and reporting to Parliament through the Minister of Transport. It runs the Quebec City - Windsor corridor plus long-distance and regional services including The Canadian (Toronto - Vancouver), The Ocean (Montreal - Halifax), Winnipeg - Churchill, Jasper - Prince Rupert, Sudbury - White River, and the jointly operated Toronto - New York Maple Leaf. In the distribution chain VIA Rail is a direct-only supplier: it sells through viarail.ca, its mobile app, its call centre, and its own Travel Agency and Tour Operator portals on reservia.viarail.ca. There is no GDS channel, no NDC, no OSDM, and no reseller API. VIA Rail''s API posture is honestly stated as an open-standard data feed and nothing else. It publishes a real, ungated Developer Resources page offering a static GTFS schedule feed licensed under the Open Government Licence - Canada
   2.0, with a dev@viarail.ca contact address - one of the very few genuinely self-serve, commercially reusable machine-readable contracts in Canadian travel. Everything transactional is unpublished: the reservation platform is Sqills S3 Passenger integrated by CGI, its API gateway at api.reservia.viarail.ca answers 403 "Missing Authentication Token" with no documentation, no terms and no published contract, and agency access is gated behind approval plus a registered IATA number, while tour operators must commit to a CAD $25,000 per year minimum revenue and may not sell VIA tickets outside packaged travel.'
@@ -199,13 +218,24 @@ network: true
 overview: 'VIA Rail Canada is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, Canada, Rail, Passenger Rail, and Transit.
 
 
-  VIA Rail Canada''s developer surface includes authentication, documentation, support, FAQ, status page, engineering blog, and 27 more developer resources.'
-random_paper: 21
+  VIA Rail Canada''s developer surface includes authentication, documentation, support, FAQ, status page, engineering blog, and 30 more developer resources.'
+random_paper: 9
 score:
   band: emerging
-  composite: 22.9
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 22.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.62
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 42.4
     catalog_earned_first_party: 0.0
     catalog_gap: 72.6
@@ -213,12 +243,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 4.5
-    contract_quality: 7.2
+    contract_quality: 8.6
     developer_ergonomics: 38.1
-    discoverability: 67.0
-    operational_transparency: 2.6
+    discoverability: 67.9
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -226,7 +256,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 22.9
+  previous_composite: 23.6
   provenance:
     conformance: derived
   regulatory:
@@ -234,9 +264,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -245,11 +275,11 @@ score:
 screenshot: https://apis.io/screenshots/via-rail/via-rail-2026-09-02T165836.png
 security:
 - kind: authentication
-  name: Via Rail Authentication
+  name: VIA Rail Canada Authentication
   slug: via-rail-authentication
   summary_line: none · 1 scheme
 - kind: domain-security
-  name: Via Rail Domain Security
+  name: VIA Rail Canada Domain Security
   slug: via-rail-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: via-rail

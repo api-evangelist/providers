@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The authenticated backend behind Celsius, SeekOps' cloud analytics and emissions-reconciliation dashboard. Observed as a Django REST Framework service at https://celsius.seekops.com/api/ — every probe
@@ -104,6 +108,16 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/seekops-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/seekops/privacy/seekops-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/seekops-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/seekops/compliance/seekops-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/seekops-compliance.yml
 coverage:
   checked: '2026-08-26'
   detail: SeekOps runs a real Django REST Framework API behind its Celsius analytics product at https://celsius.seekops.com/api/, but every collection answers HTTP 401 with no anonymous schema endpoint, and the documentation host docs.seekops.com redirects straight to a Microsoft Entra ID sign-in — so the contract is readable only by an operator who has already signed a survey contract and been issued a tenant account.
@@ -134,21 +148,32 @@ network: true
 overview: 'SeekOps is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Oil and Gas, Emissions, and Methane.
 
 
-  SeekOps'' developer surface includes engineering blog, support, FAQ, and 10 more developer resources.'
+  SeekOps'' developer surface includes engineering blog, support, FAQ, and 12 more developer resources.'
 plans:
-- name: Seekops Plans Pricing
+- name: SeekOps Plans Pricing
   plan_count: 0
   slug: seekops-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Seekops Rate Limits
+  name: SeekOps Rate Limits
   slug: seekops-rate-limits
 score:
   band: emerging
-  composite: 17.5
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.48
+      facet: regulatory
+      mean: 13.2
+      score: 16.4
+      weight: 0.15
+    base: 17.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.75
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -156,13 +181,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 17.5
+  previous_composite: 17.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -171,9 +196,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -182,11 +207,11 @@ score:
 screenshot: https://apis.io/screenshots/seekops/seekops-2026-09-02T154745.png
 security:
 - kind: authentication
-  name: Seekops Authentication
+  name: SeekOps Authentication
   slug: seekops-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Seekops Domain Security
+  name: SeekOps Domain Security
   slug: seekops-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: seekops

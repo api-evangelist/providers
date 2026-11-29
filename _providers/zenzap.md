@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-06'
+  score: 39.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
-  name: Zenzap Agentic Access
+  name: ZenZap Agentic Access
   operation_count: 28
   slug: zenzap-agentic-access
   summary_line: 28 operations · 19 acting
@@ -269,12 +273,37 @@ common:
   title: ''
   type: Website
   url: https://www.zenzap.co/
+- group: commercial
+  href: https://artifacts.apis.io/zenzap/terms/zenzap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zenzap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zenzap/privacy/zenzap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zenzap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zenzap/eligibility/zenzap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zenzap-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zenzap/ai-preferences/zenzap-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zenzap-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zenzap/data-license/zenzap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zenzap-data-license.yml
 created: '2026-07-17'
 description: 'Zenzap is an AI-native work communication platform — "Work Chat Built for the AI Era" — used by teams in healthcare, hospitality, construction, food service, retail, franchise, manufacturing, and non-profit operations. It organizes work into topics (group chats / channels / conversations) carrying messages, tasks, polls, reactions, and file attachments, with HIPAA and SOC 2 compliance, SAML SSO, and SCIM provisioning for enterprises. The Zenzap External Integration API (v2) lets external applications and AI agents act as bots: create topics, send and manage messages, run tasks and polls, manage members, and receive events by webhook or long polling. Backed by Bessemer Venture Partners.'
 finops:
 - has_sources: true
   method: derived
-  name: Zenzap Finops
+  name: ZenZap Finops
   primary_unit: workspace
   service_category: ''
   slug: zenzap-finops
@@ -285,21 +314,21 @@ modified: '2026-07-21'
 name: ZenZap
 nav: Providers
 network: true
-overview: 'ZenZap publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agentic API, Long Polling API, Members API, and 5 more. Tagged areas include Company, Artificial Intelligence, Messaging, Team Communication, and Collaboration.
+overview: 'ZenZap publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Agentic API, Long Polling API, Members API, and 5 more. Tagged areas include Company, Artificial Intelligence, Messaging, Team Communication, and Collaboration.
 
 
   The ZenZap catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ZenZap''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, engineering blog, pricing, and 25 more developer resources.'
+  ZenZap''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, engineering blog, pricing, and 30 more developer resources.'
 plans:
-- name: Zenzap Plans Pricing
+- name: ZenZap Plans Pricing
   plan_count: 4
   slug: zenzap-plans-pricing
-- name: Zenzap Price Estimates
+- name: ZenZap Price Estimates
   plan_count: 0
   slug: zenzap-price-estimates
-random_paper: 16
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -314,15 +343,32 @@ rules:
     warn: 8
   slug: zenzap-rules
 scopes:
-- name: Zenzap Scopes
+- name: ZenZap Scopes
   scope_count: 12
   slug: zenzap-scopes
   summary_line: 12 scopes · clientCredentials
 score:
   band: strong
-  composite: 63.3
+  composite: 61.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 57.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.49
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -330,13 +376,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 62.8
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 63.3
+    operational_transparency: 7.1
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -352,9 +398,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -362,15 +408,15 @@ score:
 screenshot: https://apis.io/screenshots/zenzap/zenzap-2026-08-17T083047.png
 security:
 - kind: authentication
-  name: Zenzap Authentication
+  name: ZenZap Authentication
   slug: zenzap-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Zenzap Domain Security
+  name: ZenZap Domain Security
   slug: zenzap-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Zenzap Trust Center
+  name: ZenZap Trust Center
   slug: zenzap-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 skill_count: 4

@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-06'
+  score: 43.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 42
+- acting_count: 44
   human_in_the_loop: 0
   name: Postmark Agentic Access
-  operation_count: 108
+  operation_count: 110
   slug: postmark-agentic-access
-  summary_line: 108 operations · 42 acting
+  summary_line: 110 operations · 44 acting
 api_count: 3
 apis:
 - baseURL: https://api.postmarkapp.com
@@ -1021,6 +1025,31 @@ common:
   title: ''
   type: Postman
   url: https://god.gw.postman.com/run-collection/15802082-f50b3ffc-9eee-4ab1-bdc5-8b423d19d535?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D15802082-f50b3ffc-9eee-4ab1-bdc5-8b423d19d535%26entityType%3Dcollection%26workspaceId%3D55e9c6f2-5d69-40a5-b00b-caec1640454c
+- group: commercial
+  href: https://artifacts.apis.io/postmark/terms/postmark-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/postmark-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/postmark/compliance/postmark-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/postmark-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/postmark/eligibility/postmark-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/postmark-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/postmark/ai-preferences/postmark-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/postmark-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/postmark/data-license/postmark-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/postmark-data-license.yml
 created: '2024-04-14'
 description: Postmark is an email delivery service that helps businesses send and track transactional and broadcast email reliably, replacing SMTP with a scalable service that surfaces detailed delivery analytics, bounce tracking, open and click tracking, and dedicated IP addresses.
 features:
@@ -1120,13 +1149,13 @@ modified: '2026-09-16'
 name: Postmark
 nav: Providers
 network: true
-overview: 'Postmark publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activate API, Alias API, Batch API, and 27 more. Tagged areas include Email, Messaging, Transactional Email, Deliverability, and SMTP.
+overview: 'Postmark publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Activate API, Alias API, Batch API, and 27 more. Tagged areas include Email, Messaging, Transactional Email, Deliverability, and SMTP.
 
 
   The Postmark catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  Postmark''s developer surface includes documentation, getting-started guide, pricing, signup flow, engineering blog, support, changelog, and 59 more developer resources.'
+  Postmark''s developer surface includes documentation, getting-started guide, pricing, signup flow, engineering blog, support, changelog, and 64 more developer resources.'
 plans:
 - name: Postmark Plans Pricing
   plan_count: 7
@@ -1134,7 +1163,7 @@ plans:
 - name: Postmark Price Estimates
   plan_count: 0
   slug: postmark-price-estimates
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 11
   name: Postmark Rate Limits
@@ -1165,23 +1194,40 @@ rules:
   slug: postmark-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 71.3
+  composite: 70.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.53
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 44
     catalog_earned: 76.0
     catalog_earned_first_party: 24.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 87.2
     contract_governance: 31.8
     contract_quality: 54.5
     developer_ergonomics: 90.5
     discoverability: 76.7
-    operational_transparency: 81.6
-  previous_composite: 70.3
+    operational_transparency: 76.2
+  previous_composite: 70.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1197,9 +1243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

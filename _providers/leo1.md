@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.leo1.in
@@ -434,6 +438,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/leo1-leofees-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/leo1/terms/leo1-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leo1-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leo1/privacy/leo1-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leo1-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leo1/eligibility/leo1-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leo1-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leo1/ai-preferences/leo1-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leo1-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/leo1/data-license/leo1-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leo1-data-license.yml
 created: '2026-07-17'
 description: LEO1 is a Mumbai-based education fintech founded in 2017 that operates an all-in-one campus and financial platform for Indian educational institutions. The company issues co-branded student and alumni prepaid cards, collects and reconciles institutional fees, and originates fee-financing (education loan) journeys that convert lump-sum tuition into instalments while giving institutes regularized cash flow. LEO1 exposes the LEO1 Fees SDK — a documented server-to-server and web checkout integration that lets an institute ERP start a fee transaction, embed the hosted checkout, and receive payment-gateway and fee-finance webhook notifications — backed by a public OpenAPI 3.0.2 description covering student, fee-due, fee-collection, payment, NACH/eNACH mandate, refund, penalty, waiver, settlement and institute administration operations. Backed by QED Investors, LEO1 reports partnerships with 31+ institution groups serving over half a million students across India.
 image: https://dn9oz5dl4ecgb.cloudfront.net/LEO1_Famous_card.png
@@ -442,14 +471,14 @@ modified: '2026-09-16'
 name: Leo1
 nav: Providers
 network: true
-overview: 'Leo1 publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Common Fee Type API, Communication API, and 30 more. Tagged areas include Company, Fintech, Education, Payments, and Student Loans.
+overview: 'Leo1 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Auth API, Common Fee Type API, Communication API, and 30 more. Tagged areas include Company, Fintech, Education, Payments, and Student Loans.
 
 
   The Leo1 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Leo1''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 21 more developer resources.'
-random_paper: 9
+  Leo1''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 26 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -465,22 +494,39 @@ rules:
   slug: leo1-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 35.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.56
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 52.8
     developer_ergonomics: 25.6
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -488,7 +534,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 38.3
+  previous_composite: 40.6
   provenance:
     conformance: derived
     contracts:
@@ -503,9 +549,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

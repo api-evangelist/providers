@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 3
@@ -69,6 +73,7 @@ apis:
   slug: paradex-algos-api
 - baseURL: https://api.prod.paradex.trade/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Authentication API from Paradex — 5 operation(s) for authentication.
   name: Paradex Authentication API
   slug: paradex-authentication-api
@@ -79,6 +84,7 @@ apis:
   slug: paradex-blocktrades-api
 - baseURL: https://api.prod.paradex.trade/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Insurance API from Paradex — 1 operation(s) for insurance.
   name: Paradex Insurance API
   slug: paradex-insurance-api
@@ -94,6 +100,7 @@ apis:
   slug: paradex-marketmakerprotection-api
 - baseURL: https://api.prod.paradex.trade/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Markets API from Paradex — 11 operation(s) for markets.
   name: Paradex Markets API
   slug: paradex-markets-api
@@ -114,6 +121,7 @@ apis:
   slug: paradex-rfqs-api
 - baseURL: https://api.prod.paradex.trade/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Staking API from Paradex — 5 operation(s) for staking.
   name: Paradex Staking API
   slug: paradex-staking-api
@@ -124,6 +132,7 @@ apis:
   slug: paradex-subkey-api
 - baseURL: https://api.prod.paradex.trade/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The System API from Paradex — 7 operation(s) for system.
   name: Paradex System API
   slug: paradex-system-api
@@ -152,7 +161,7 @@ apis:
   description: The XPTransfersV2 API from Paradex — 6 operation(s) for xptransfersv2.
   name: Paradex XP Transfers V2 API
   slug: paradex-xptransfersv2-api
-artifact_total: 35
+artifact_total: 86
 asyncapis:
 - description: 'Channels for real-time updates. Public market data channels are delivered as SBE binary frames. Negotiate the encoding with the sbeSchemaId and sbeSchemaVersion query parameters: wss://ws.api.prod.par'
   name: WebSocket channels
@@ -301,10 +310,134 @@ common:
   title: ''
   type: StatusPage
   url: https://status.paradex.trade
+- group: commercial
+  href: https://artifacts.apis.io/paradex/terms/paradex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paradex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paradex/privacy/paradex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paradex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/paradex/eligibility/paradex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paradex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/paradex/ai-preferences/paradex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/paradex-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/paradex/data-license/paradex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/paradex-data-license.yml
 created: '2026-10-13'
 description: Paradex is a perpetual futures decentralized exchange (perp DEX) built on its own Starknet appchain, offering zero-fee trading of crypto, equities, FX and commodity perpetuals and options. It exposes a public REST API, a WebSocket API described in AsyncAPI, official Python and TypeScript SDKs, and hosted MCP servers for AI agents.
 image: https://cdn.prod.website-files.com/632b1650d518e93de132751a/67dc06a9c7c21f316cefbf02_og%20--%20home-prdx%20-%20new.webp
 json_schemas:
+- name: requests.AccountMmpConfigRequest
+  property_count: 6
+  slug: paradex-requests-account-mmp-config-request
+- name: requests.AccountMmpResetRequest
+  property_count: 1
+  slug: paradex-requests-account-mmp-reset-request
+- name: requests.ActivateSubkey
+  property_count: 5
+  slug: paradex-requests-activate-subkey
+- name: requests.AlgoOrderRequest
+  property_count: 12
+  slug: paradex-requests-algo-order-request
+- name: requests.BlockExecuteRequest
+  property_count: 3
+  slug: paradex-requests-block-execute-request
+- name: requests.BlockOfferRequest
+  property_count: 4
+  slug: paradex-requests-block-offer-request
+- name: requests.BlockTradeRequest
+  property_count: 5
+  slug: paradex-requests-block-trade-request
+- name: requests.CreateSubkey
+  property_count: 11
+  slug: paradex-requests-create-subkey
+- name: requests.CreateToken
+  property_count: 4
+  slug: paradex-requests-create-token
+- name: requests.CreateXPTransferRequest
+  property_count: 4
+  slug: paradex-requests-create-xptransfer-request
+- name: requests.RfqCreateRequest
+  property_count: 8
+  slug: paradex-requests-rfq-create-request
+- name: requests.UpdateAccountProfileRequest
+  property_count: 15
+  slug: paradex-requests-update-account-profile-request
+- name: requests.UpdateSubkeyBlockTradeSigning
+  property_count: 1
+  slug: paradex-requests-update-subkey-block-trade-signing
+- name: requests.UpdateSubkey
+  property_count: 1
+  slug: paradex-requests-update-subkey
+- name: responses.AccountHistoricalDataResp
+  property_count: 2
+  slug: paradex-responses-account-historical-data-resp
+- name: responses.AccountMmpConfigResp
+  property_count: 13
+  slug: paradex-responses-account-mmp-config-resp
+- name: responses.AccountMmpResetResp
+  property_count: 1
+  slug: paradex-responses-account-mmp-reset-resp
+- name: responses.AccountProfileResp
+  property_count: 18
+  slug: paradex-responses-account-profile-resp
+- name: responses.AccountSummaryResponse
+  property_count: 12
+  slug: paradex-responses-account-summary-response
+- name: responses.AlgoOrderResp
+  property_count: 14
+  slug: paradex-responses-algo-order-resp
+- name: responses.ApiToken
+  property_count: 9
+  slug: paradex-responses-api-token
+- name: responses.APIResults
+  property_count: 1
+  slug: paradex-responses-apiresults
+- name: responses.AuthResp
+  property_count: 1
+  slug: paradex-responses-auth-resp
+- name: responses.BlockTradeDetailFullResponse
+  property_count: 13
+  slug: paradex-responses-block-trade-detail-full-response
+- name: responses.CreateTokenResponse
+  property_count: 2
+  slug: paradex-responses-create-token-response
+- name: responses.CreateTransferResponse
+  property_count: 1
+  slug: paradex-responses-create-transfer-response
+- name: responses.FillResult
+  property_count: 19
+  slug: paradex-responses-fill-result
+- name: responses.GetAccountMmpConfigsResp
+  property_count: 3
+  slug: paradex-responses-get-account-mmp-configs-resp
+- name: responses.GetOnboardingResp
+  property_count: 4
+  slug: paradex-responses-get-onboarding-resp
+- name: responses.GetXPBalanceResponseV2
+  property_count: 3
+  slug: paradex-responses-get-xpbalance-response-v2
+- name: responses.InsuranceAccountResp
+  property_count: 4
+  slug: paradex-responses-insurance-account-resp
+- name: responses.JwksResponse
+  property_count: 1
+  slug: paradex-responses-jwks-response
+- name: responses.LiquidationResp
+  property_count: 2
+  slug: paradex-responses-liquidation-resp
 - name: responses.MarketResp
   property_count: 34
   slug: paradex-responses-market-resp
@@ -314,15 +447,69 @@ json_schemas:
 - name: responses.OrderResp
   property_count: 23
   slug: paradex-responses-order-resp
+- name: responses.PaginatedAPIResults
+  property_count: 3
+  slug: paradex-responses-paginated-apiresults
+- name: responses.PositionResp
+  property_count: 23
+  slug: paradex-responses-position-resp
+- name: responses.ReferralsResp
+  property_count: 5
+  slug: paradex-responses-referrals-resp
+- name: responses.RevokeSubkeyResponse
+  property_count: 1
+  slug: paradex-responses-revoke-subkey-response
+- name: responses.RevokeTokenResponse
+  property_count: 1
+  slug: paradex-responses-revoke-token-response
+- name: responses.RfqAcceptedResponse
+  property_count: 2
+  slug: paradex-responses-rfq-accepted-response
+- name: responses.RfqBboResult
+  property_count: 10
+  slug: paradex-responses-rfq-bbo-result
+- name: responses.RfqDraftResult
+  property_count: 6
+  slug: paradex-responses-rfq-draft-result
+- name: responses.RfqPlatformStateResult
+  property_count: 5
+  slug: paradex-responses-rfq-platform-state-result
+- name: responses.RfqResults
+  property_count: 2
+  slug: paradex-responses-rfq-results
+- name: responses.StakingConfigResponse
+  property_count: 2
+  slug: paradex-responses-staking-config-response
+- name: responses.StakingStakeResp
+  property_count: 12
+  slug: paradex-responses-staking-stake-resp
+- name: responses.StakingSummaryResponse
+  property_count: 4
+  slug: paradex-responses-staking-summary-response
+- name: responses.Subkey
+  property_count: 10
+  slug: paradex-responses-subkey
 - name: responses.SystemConfigResponse
   property_count: 25
   slug: paradex-responses-system-config-response
+- name: responses.TradeResult
+  property_count: 8
+  slug: paradex-responses-trade-result
+- name: responses.TransactionResponse
+  property_count: 6
+  slug: paradex-responses-transaction-response
 - name: responses.TransferResult
   property_count: 20
   slug: paradex-responses-transfer-result
 - name: responses.VaultSummaryResp
   property_count: 27
   slug: paradex-responses-vault-summary-resp
+- name: responses.XPTransfer
+  property_count: 8
+  slug: paradex-responses-xptransfer
+- name: services.TransferFeeConfigResponse
+  property_count: 1
+  slug: paradex-services-transfer-fee-config-response
 jsonld:
 - class_count: 120
   name: Paradex Context
@@ -337,14 +524,14 @@ modified: '2026-10-13'
 name: Paradex
 nav: Providers
 network: true
-overview: 'Paradex publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including WebSocket API, Account API, Algos API, and 18 more. Tagged areas include Company, Cryptocurrency, Exchange, Derivatives, and Trading.
+overview: 'Paradex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including WebSocket API, Account API, Algos API, and 18 more. Tagged areas include Company, Cryptocurrency, Exchange, Derivatives, and Trading.
 
 
   The Paradex catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Paradex''s developer surface includes authentication, documentation, getting-started guide, API reference, engineering blog, changelog, pricing, and 24 more developer resources.'
-random_paper: 21
+  Paradex''s developer surface includes authentication, documentation, getting-started guide, API reference, engineering blog, changelog, pricing, and 29 more developer resources.'
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Paradex Rate Limits
@@ -363,31 +550,48 @@ rules:
     warn: 6
   slug: paradex-rules
 score:
-  band: developing
-  composite: 47.4
+  band: strong
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 57.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.22
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 76.8
     catalog_earned_first_party: 12.0
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 28.0
-    contract_quality: 69.2
-    developer_ergonomics: 34.5
-    discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 56.0
+    contract_quality: 66.3
+    developer_ergonomics: 50.0
+    discoverability: 85.0
+    operational_transparency: 66.7
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 19
     mcp: first-party
   regulatory:
@@ -395,10 +599,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

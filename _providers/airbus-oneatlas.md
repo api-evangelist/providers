@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 66
   human_in_the_loop: 3
-  name: Airbus Oneatlas Agentic Access
+  name: Airbus OneAtlas Agentic Access
   operation_count: 161
   slug: airbus-oneatlas-agentic-access
   summary_line: 161 operations · 66 acting · 3 human-in-the-loop
@@ -148,6 +152,7 @@ apis:
   slug: airbus-oneatlas-get-capabilities-api
 - baseURL: https://data.api.oneatlas.airbus.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Health API from Airbus OneAtlas — 1 operation(s) for health.
   name: Airbus OneAtlas Health API
   slug: airbus-oneatlas-health-api
@@ -208,6 +213,7 @@ apis:
   slug: airbus-oneatlas-sar-baskets-api
 - baseURL: https://sar.api.oneatlas.airbus.com/v1
   baseurl_source: spec
+  conformant_ops: 3
   description: Endpoint for SAR specific user configuration.
   name: Airbus OneAtlas Sar/Config API
   slug: airbus-oneatlas-sar-config-api
@@ -1741,13 +1747,13 @@ created: '2025-02-06'
 description: Airbus OneAtlas is the commercial geospatial platform from Airbus Defence and Space, providing developer APIs for accessing high-resolution satellite imagery, elevation data, basemaps, and radar data. The platform covers optical imagery via the Living Library and Pay-Per-Order services, satellite tasking for new acquisitions, WorldDEM global elevation data, SAR radar imagery, and seamless basemap tiles.
 examples:
 - key_count: 6
-  name: Airbus Oneatlas Get Sarcataloguereplication Example
+  name: Airbus OneAtlas Get Sarcataloguereplication Example
   slug: airbus-oneatlas-get-sarcataloguereplication-example
 - key_count: 6
-  name: Airbus Oneatlas Get Sarcataloguerevocation Example
+  name: Airbus OneAtlas Get Sarcataloguerevocation Example
   slug: airbus-oneatlas-get-sarcataloguerevocation-example
 - key_count: 6
-  name: Airbus Oneatlas Post Sarfeasibility Example
+  name: Airbus OneAtlas Post Sarfeasibility Example
   slug: airbus-oneatlas-post-sarfeasibility-example
 - key_count: 2
   name: Oneatlas Acquisition Date Example
@@ -1992,7 +1998,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Airbus Oneatlas Finops
+  name: Airbus OneAtlas Finops
   primary_unit: request
   service_category: API
   slug: airbus-oneatlas-finops
@@ -2490,7 +2496,7 @@ modified: '2026-10-06'
 name: Airbus OneAtlas
 nav: Providers
 network: true
-overview: 'Airbus OneAtlas publishes 49 API contracts indexed on the [APIs.io](https://apis.io/) network, including OneAtlas Data Living Library, OneAtlas Data Pay-Per-Order API, OneAtlas Data Pay-Per-Order Tasking API, and 46 more. Tagged areas include Imagery, Satellite, and Geospatial.
+overview: 'Airbus OneAtlas publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including OneAtlas Data Living Library, OneAtlas Data Pay-Per-Order API, OneAtlas Data Pay-Per-Order Tasking API, and 46 more. Tagged areas include Imagery, Satellite, and Geospatial.
 
 
   The Airbus OneAtlas catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -2498,13 +2504,13 @@ overview: 'Airbus OneAtlas publishes 49 API contracts indexed on the [APIs.io](h
 
   Airbus OneAtlas'' developer surface includes authentication, getting-started guide, changelog, developer portal, GitHub presence, code examples, and 255 more developer resources.'
 plans:
-- name: Airbus Oneatlas Plans Pricing
+- name: Airbus OneAtlas Plans Pricing
   plan_count: 4
   slug: airbus-oneatlas-plans-pricing
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Airbus Oneatlas Rate Limits
+  name: Airbus OneAtlas Rate Limits
   slug: airbus-oneatlas-rate-limits
 rules:
 - authorship: generated
@@ -2543,9 +2549,26 @@ rules:
   slug: oneatlas-spectral-rules
 score:
   band: thin
-  composite: 38.9
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.17
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
@@ -2553,13 +2576,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 53.8
+    contract_quality: 58.9
     developer_ergonomics: 38.1
     discoverability: 53.6
-    operational_transparency: 55.3
-  previous_composite: 38.9
+    operational_transparency: 50.0
+  previous_composite: 39.2
   provenance:
     agentic_access: derived
     contracts:
@@ -2573,8 +2596,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2582,15 +2605,15 @@ score:
 screenshot: https://apis.io/screenshots/airbus-oneatlas/airbus-oneatlas-2026-06-20T171419.png
 security:
 - kind: authentication
-  name: Airbus Oneatlas Authentication
+  name: Airbus OneAtlas Authentication
   slug: airbus-oneatlas-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Airbus Oneatlas Domain Security
+  name: Airbus OneAtlas Domain Security
   slug: airbus-oneatlas-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Airbus Oneatlas Vulnerability Disclosure
+  name: Airbus OneAtlas Vulnerability Disclosure
   slug: airbus-oneatlas-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: airbus-oneatlas

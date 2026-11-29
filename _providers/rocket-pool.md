@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.0
-  scored_at: '2026-11-06'
+  score: 18.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -353,14 +357,14 @@ modified: '2026-10-06'
 name: Rocket Pool
 nav: Providers
 network: true
-overview: 'Rocket Pool publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auction API, Deposit API, Megapool API, and 12 more. Tagged areas include Blockchain, Ethereum, Liquid Staking, Proof of Stake, and DeFi.
+overview: 'Rocket Pool publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Auction API, Deposit API, Megapool API, and 12 more. Tagged areas include Blockchain, Ethereum, Liquid Staking, Proof of Stake, and DeFi.
 
 
   The Rocket Pool catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
   Rocket Pool''s developer surface includes engineering blog, documentation, getting-started guide, and 31 more developer resources.'
-random_paper: 7
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -387,9 +391,31 @@ rules:
   slug: rocket-pool-smart-node-rules
 score:
   band: emerging
-  composite: 19.2
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: -2.51
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.32
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -399,14 +425,14 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
-    contract_quality: 42.7
+    contract_quality: 47.5
     developer_ergonomics: 14.3
-    discoverability: 57.1
-    operational_transparency: 2.6
+    discoverability: 64.3
+    operational_transparency: 4.8
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 19.2
+  previous_composite: 20.3
   provenance:
     agentic_access: derived
     contracts:
@@ -419,9 +445,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

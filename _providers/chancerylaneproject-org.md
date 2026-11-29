@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
-    consent_identity: false
-    delegated_identity: served
+    auth_clarity: false
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 4.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Simple guidance to help you create and implement climate‑aligned clauses
@@ -101,6 +105,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://chancerylaneproject.org/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/chancerylaneproject-org/terms/chancerylaneproject-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chancerylaneproject-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chancerylaneproject-org/privacy/chancerylaneproject-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chancerylaneproject-org-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chancerylaneproject-org/eligibility/chancerylaneproject-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chancerylaneproject-org-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/chancerylaneproject-org/data-license/chancerylaneproject-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chancerylaneproject-org-data-license.yml
 coverage:
   checked: '2026-11-03'
   detail: OpenAPI spec was fetched but its title and servers do not identify the Chancery Lane Project, so ownership cannot be confirmed.
@@ -120,25 +144,44 @@ network: true
 overview: 'The Chancery Lane Project is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Charity, Climate, Sustainability, Legal Tech, and Non-Profit.
 
 
-  The Chancery Lane Project''s developer surface includes documentation, getting-started guide, support, engineering blog, and 9 more developer resources.'
-random_paper: 17
+  The Chancery Lane Project''s developer surface includes documentation, getting-started guide, support, engineering blog, and 13 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 14.6
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 21.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.0
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 38.1
     discoverability: 57.1
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 22.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -151,16 +194,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Chancerylaneproject Org Domain Security
+  name: The Chancery Lane Project Domain Security
   slug: chancerylaneproject-org-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: chancerylaneproject-org

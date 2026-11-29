@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.5
-  scored_at: '2026-11-06'
+  score: 51.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 2
-  name: Arkrel Com Agentic Access
+  name: Conecta Media LLC Agentic Access
   operation_count: 88
   slug: arkrel-com-agentic-access
   summary_line: 88 operations · 51 acting · 2 human-in-the-loop
@@ -60,6 +64,7 @@ apis:
   slug: arkrel-com-auth-api
 - baseURL: https://arkrel.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The billing API from Conecta Media LLC — 6 operation(s) for billing.
   name: Conecta Media LLC Billing API
   slug: arkrel-com-billing-api
@@ -95,6 +100,7 @@ apis:
   slug: arkrel-com-mcp-api
 - baseURL: https://arkrel.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The ops API from Conecta Media LLC — 2 operation(s) for ops.
   name: Conecta Media LLC Ops API
   slug: arkrel-com-ops-api
@@ -138,7 +144,7 @@ apis:
   description: The year-overview API from Conecta Media LLC — 1 operation(s) for year-overview.
   name: Conecta Media LLC Year Overview API
   slug: arkrel-com-year-overview-api
-artifact_total: 33
+artifact_total: 55
 common:
 - group: agent
   href: https://artifacts.apis.io/arkrel-com/skills/_index.yml
@@ -285,16 +291,103 @@ common:
   title: ''
   type: SignUp
   url: https://arkrel.com/signup
+- group: commercial
+  href: https://artifacts.apis.io/arkrel-com/terms/arkrel-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arkrel-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arkrel-com/privacy/arkrel-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arkrel-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arkrel-com/eligibility/arkrel-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arkrel-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arkrel-com/ai-preferences/arkrel-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arkrel-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arkrel-com/data-license/arkrel-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arkrel-com-data-license.yml
 created: '2026-11-01'
 description: Arkrel, a product of Conecta Media LLC, provides a SaaS solution that turns a year of bank and credit card statements into a tax-ready report for self-employed individuals, freelancers, gig workers and small e-commerce sellers. Users can upload or email statements, confirm merchants once, and receive a profit-and-loss statement and Schedule C totals ready for accountants. The service offers a REST API with signed webhooks, idempotent uploads, and tiered pricing plans.
+finops:
+- has_sources: true
+  method: derived
+  name: Conecta Media LLC Finops
+  primary_unit: ''
+  service_category: ''
+  slug: arkrel-com-finops
+  template: true
 image: https://arkrel.com/assets/arkrel-wordmark-Ch7fYLqK.svg
 json_schemas:
+- name: AccountExports
+  property_count: 1
+  slug: arkrel-com-account-exports
+- name: AccountImportOutcome
+  property_count: 2
+  slug: arkrel-com-account-import-outcome
+- name: AccountInput
+  property_count: 6
+  slug: arkrel-com-account-input
+- name: Account
+  property_count: 12
+  slug: arkrel-com-account
+- name: AccountSyncOutcome
+  property_count: 5
+  slug: arkrel-com-account-sync-outcome
+- name: AccountUpdateInput
+  property_count: 5
+  slug: arkrel-com-account-update-input
+- name: BusinessDeletionResult
+  property_count: 3
+  slug: arkrel-com-business-deletion-result
+- name: Business
+  property_count: 7
+  slug: arkrel-com-business
+- name: BusinessSwitchResult
+  property_count: 2
+  slug: arkrel-com-business-switch-result
+- name: CategorizationSettings
+  property_count: 2
+  slug: arkrel-com-categorization-settings
 - name: CategorizedTransaction
   property_count: 7
   slug: arkrel-com-categorized-transaction
+- name: CategoryRuleInput
+  property_count: 11
+  slug: arkrel-com-category-rule-input
+- name: CategoryRulePatchInput
+  property_count: 10
+  slug: arkrel-com-category-rule-patch-input
+- name: CategoryRule
+  property_count: 15
+  slug: arkrel-com-category-rule
+- name: CreateBusinessInput
+  property_count: 1
+  slug: arkrel-com-create-business-input
+- name: JsonRpcRequest
+  property_count: 4
+  slug: arkrel-com-json-rpc-request
+- name: JsonRpcResponse
+  property_count: 4
+  slug: arkrel-com-json-rpc-response
 - name: Result
   property_count: 9
   slug: arkrel-com-result
+- name: SchemaInput
+  property_count: 3
+  slug: arkrel-com-schema-input
+- name: Schema
+  property_count: 5
+  slug: arkrel-com-schema
 - name: TaxReport
   property_count: 14
   slug: arkrel-com-tax-report
@@ -304,6 +397,15 @@ json_schemas:
 - name: Usage
   property_count: 17
   slug: arkrel-com-usage
+- name: WebhookInput
+  property_count: 2
+  slug: arkrel-com-webhook-input
+- name: Webhook
+  property_count: 5
+  slug: arkrel-com-webhook
+- name: WebhookWithSecret
+  property_count: 6
+  slug: arkrel-com-webhook-with-secret
 - name: YearOverview
   property_count: 13
   slug: arkrel-com-year-overview
@@ -321,21 +423,21 @@ modified: '2026-11-01'
 name: Conecta Media LLC
 nav: Providers
 network: true
-overview: 'Conecta Media LLC publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Data API, Auth API, Billing API, and 15 more. Tagged areas include Finance, Bookkeeping, Tax, Software-as-a-Service, and Self-Employed.
+overview: 'Conecta Media LLC publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Account Data API, Auth API, Billing API, and 15 more. Tagged areas include Finance, Bookkeeping, Tax, Software-as-a-Service, and Self-Employed.
 
 
   The Conecta Media LLC catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Conecta Media LLC''s developer surface includes authentication, changelog, documentation, API reference, pricing, signup flow, and 25 more developer resources.'
+  Conecta Media LLC''s developer surface includes authentication, changelog, documentation, API reference, pricing, signup flow, and 30 more developer resources.'
 plans:
-- name: Arkrel Com Plans Pricing
+- name: Conecta Media LLC Plans Pricing
   plan_count: 3
   slug: arkrel-com-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Arkrel Com Rate Limits
+  name: Conecta Media LLC Rate Limits
   slug: arkrel-com-rate-limits
 rules:
 - authorship: generated
@@ -351,24 +453,47 @@ rules:
     warn: 7
   slug: arkrel-com-rules
 score:
-  band: developing
-  composite: 46.6
+  band: strong
+  composite: 60.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 58.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.58
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 67.5
-    developer_ergonomics: 31.4
-    discoverability: 65.0
-    operational_transparency: 21.1
-  previous_composite: 55.9
+    contract_quality: 77.5
+    developer_ergonomics: 44.5
+    discoverability: 85.0
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -384,21 +509,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Arkrel Com Authentication
+  name: Conecta Media LLC Authentication
   slug: arkrel-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Arkrel Com Domain Security
+  name: Conecta Media LLC Domain Security
   slug: arkrel-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

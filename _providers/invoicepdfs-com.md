@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.2
-  scored_at: '2026-11-06'
+  score: 58.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 92
+- acting_count: 87
   human_in_the_loop: 3
-  name: Invoicepdfs Com Agentic Access
+  name: invoicepdfs-com Agentic Access
   operation_count: 161
   slug: invoicepdfs-com-agentic-access
-  summary_line: 161 operations · 92 acting · 3 human-in-the-loop
+  summary_line: 161 operations · 87 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - description: The api-keys API from invoicepdfs-com — 3 operation(s) for api-keys.
@@ -139,7 +143,7 @@ apis:
 - description: The workspaces API from invoicepdfs-com — 4 operation(s) for workspaces.
   name: invoicepdfs-com Workspaces API
   slug: invoicepdfs-com-workspaces-api
-artifact_total: 45
+artifact_total: 106
 common:
 - group: agent
   href: https://artifacts.apis.io/invoicepdfs-com/agentic-access/invoicepdfs-com-agentic-access.yml
@@ -284,14 +288,130 @@ common:
   url: https://invoicepdfs.com/docs/
 created: '2026-10-30'
 description: InvoicePDFs provides a RESTful API to generate, manage, and deliver invoices, quotes, receipts, credit notes, purchase orders, proformas, and delivery notes as PDF documents. The service supports both stateless rendering for applications that own the data and managed document lifecycle, storage, and delivery. It handles full payable lifecycle actions such as finalize, send, paid, void, and archive, covering preliminary billing documents with consistent lifecycle primitives.
+finops:
+- has_sources: true
+  method: derived
+  name: invoicepdfs-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: invoicepdfs-com-finops
+  template: true
 image: https://invoicepdfs.com/static/favicon-512.png
 json_schemas:
+- name: ApiKeyCreateRequest
+  property_count: 1
+  slug: invoicepdfs-com-api-key-create-request
+- name: ApiKeyCreateResponse
+  property_count: 1
+  slug: invoicepdfs-com-api-key-create-response
+- name: ApiKeyDetailResponse
+  property_count: 1
+  slug: invoicepdfs-com-api-key-detail-response
+- name: ApiKeyListResponse
+  property_count: 2
+  slug: invoicepdfs-com-api-key-list-response
+- name: ApiKeyPatchRequest
+  property_count: 1
+  slug: invoicepdfs-com-api-key-patch-request
+- name: ApiKeyRevokeResponse
+  property_count: 1
+  slug: invoicepdfs-com-api-key-revoke-response
+- name: ApiRequestLogsListResponse
+  property_count: 1
+  slug: invoicepdfs-com-api-request-logs-list-response
+- name: AuditEventResponse
+  property_count: 1
+  slug: invoicepdfs-com-audit-event-response
+- name: AuditEventsListResponse
+  property_count: 2
+  slug: invoicepdfs-com-audit-events-list-response
+- name: AuthForgotPasswordRequest
+  property_count: 1
+  slug: invoicepdfs-com-auth-forgot-password-request
+- name: AuthMePatchRequest
+  property_count: 2
+  slug: invoicepdfs-com-auth-me-patch-request
+- name: AuthRefreshRequest
+  property_count: 1
+  slug: invoicepdfs-com-auth-refresh-request
+- name: AuthRegisterRequest
+  property_count: 2
+  slug: invoicepdfs-com-auth-register-request
+- name: AuthResetPasswordRequest
+  property_count: 2
+  slug: invoicepdfs-com-auth-reset-password-request
+- name: AuthTokenRequest
+  property_count: 1
+  slug: invoicepdfs-com-auth-token-request
+- name: BatchCreateRequest
+  property_count: 5
+  slug: invoicepdfs-com-batch-create-request
+- name: BatchItemsListResponse
+  property_count: 2
+  slug: invoicepdfs-com-batch-items-list-response
+- name: BatchResponse
+  property_count: 1
+  slug: invoicepdfs-com-batch-response
+- name: BatchesListResponse
+  property_count: 2
+  slug: invoicepdfs-com-batches-list-response
+- name: BillingCheckoutRequest
+  property_count: 1
+  slug: invoicepdfs-com-billing-checkout-request
+- name: BillingCheckoutResponse
+  property_count: 1
+  slug: invoicepdfs-com-billing-checkout-response
+- name: BillingOverageRequest
+  property_count: 1
+  slug: invoicepdfs-com-billing-overage-request
+- name: BillingOverageResponse
+  property_count: 1
+  slug: invoicepdfs-com-billing-overage-response
+- name: BillingPlansListResponse
+  property_count: 1
+  slug: invoicepdfs-com-billing-plans-list-response
+- name: BillingSubscriptionResponse
+  property_count: 1
+  slug: invoicepdfs-com-billing-subscription-response
+- name: Body_upload_branding_logo
+  property_count: 1
+  slug: invoicepdfs-com-body-upload-branding-logo
+- name: Body_upload_file
+  property_count: 1
+  slug: invoicepdfs-com-body-upload-file
+- name: BrandingProfileCreateRequest
+  property_count: 8
+  slug: invoicepdfs-com-branding-profile-create-request
+- name: BrandingProfilePatchRequest
+  property_count: 8
+  slug: invoicepdfs-com-branding-profile-patch-request
+- name: BrandingProfileResponse
+  property_count: 1
+  slug: invoicepdfs-com-branding-profile-response
+- name: BrandingProfilesListResponse
+  property_count: 1
+  slug: invoicepdfs-com-branding-profiles-list-response
 - name: BusinessProfileCreate
   property_count: 14
   slug: invoicepdfs-com-business-profile-create
+- name: CodeListResponse
+  property_count: 3
+  slug: invoicepdfs-com-code-list-response
+- name: CurrenciesListResponse
+  property_count: 1
+  slug: invoicepdfs-com-currencies-list-response
 - name: CustomerCreate
   property_count: 9
   slug: invoicepdfs-com-customer-create
+- name: DeliveryResponse
+  property_count: 1
+  slug: invoicepdfs-com-delivery-response
+- name: DocumentComplianceRequest
+  property_count: 3
+  slug: invoicepdfs-com-document-compliance-request
+- name: DocumentComplianceResponse
+  property_count: 1
+  slug: invoicepdfs-com-document-compliance-response
 - name: DocumentCreateRequest
   property_count: 23
   slug: invoicepdfs-com-document-create-request
@@ -301,9 +421,81 @@ json_schemas:
 - name: DocumentRenderOptions
   property_count: 5
   slug: invoicepdfs-com-document-render-options
+- name: DocumentTypesListResponse
+  property_count: 1
+  slug: invoicepdfs-com-document-types-list-response
+- name: FileResponse
+  property_count: 1
+  slug: invoicepdfs-com-file-response
+- name: HealthResponse
+  property_count: 3
+  slug: invoicepdfs-com-health-response
+- name: ImportCreateRequest
+  property_count: 2
+  slug: invoicepdfs-com-import-create-request
+- name: ImportResponse
+  property_count: 1
+  slug: invoicepdfs-com-import-response
+- name: InvoiceAttachmentCreateRequest
+  property_count: 2
+  slug: invoicepdfs-com-invoice-attachment-create-request
+- name: InvoiceAttachmentResponse
+  property_count: 1
+  slug: invoicepdfs-com-invoice-attachment-response
+- name: InvoiceAttachmentsListResponse
+  property_count: 1
+  slug: invoicepdfs-com-invoice-attachments-list-response
+- name: JobResponse
+  property_count: 1
+  slug: invoicepdfs-com-job-response
+- name: JobsListResponse
+  property_count: 2
+  slug: invoicepdfs-com-jobs-list-response
+- name: NumberingSequenceCreateRequest
+  property_count: 7
+  slug: invoicepdfs-com-numbering-sequence-create-request
+- name: NumberingSequencePatchRequest
+  property_count: 6
+  slug: invoicepdfs-com-numbering-sequence-patch-request
+- name: NumberingSequencePreviewResponse
+  property_count: 1
+  slug: invoicepdfs-com-numbering-sequence-preview-response
+- name: NumberingSequenceResponse
+  property_count: 1
+  slug: invoicepdfs-com-numbering-sequence-response
+- name: NumberingSequencesListResponse
+  property_count: 2
+  slug: invoicepdfs-com-numbering-sequences-list-response
+- name: PageSizesListResponse
+  property_count: 1
+  slug: invoicepdfs-com-page-sizes-list-response
+- name: PaymentCreateRequest
+  property_count: 5
+  slug: invoicepdfs-com-payment-create-request
+- name: PaymentPatchRequest
+  property_count: 5
+  slug: invoicepdfs-com-payment-patch-request
+- name: PaymentResponse
+  property_count: 1
+  slug: invoicepdfs-com-payment-response
+- name: PaymentsListResponse
+  property_count: 2
+  slug: invoicepdfs-com-payments-list-response
+- name: ReadyResponse
+  property_count: 4
+  slug: invoicepdfs-com-ready-response
 - name: RecurringInvoiceCreateRequest
   property_count: 10
   slug: invoicepdfs-com-recurring-invoice-create-request
+- name: SimpleBoolResponse
+  property_count: 1
+  slug: invoicepdfs-com-simple-bool-response
+- name: TimezonesListResponse
+  property_count: 1
+  slug: invoicepdfs-com-timezones-list-response
+- name: VersionResponse
+  property_count: 1
+  slug: invoicepdfs-com-version-response
 jsonld:
 - class_count: 120
   name: Invoicepdfs Com Context
@@ -318,7 +510,7 @@ modified: '2026-10-30'
 name: invoicepdfs-com
 nav: Providers
 network: true
-overview: 'invoicepdfs-com publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Audit Log API, Auth API, and 26 more. Tagged areas include Company, Invoicing, PDF, and Software-as-a-Service.
+overview: 'invoicepdfs-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including API Keys API, Audit Log API, Auth API, and 26 more. Tagged areas include Company, Invoicing, PDF, and Software-as-a-Service.
 
 
   The invoicepdfs-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -326,13 +518,13 @@ overview: 'invoicepdfs-com publishes 29 API contracts indexed on the [APIs.io](h
 
   invoicepdfs-com''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 24 more developer resources.'
 plans:
-- name: Invoicepdfs Com Plans Pricing
+- name: invoicepdfs-com Plans Pricing
   plan_count: 4
   slug: invoicepdfs-com-plans-pricing
-random_paper: 6
+random_paper: 8
 rate_limits:
 - limit_count: 2
-  name: Invoicepdfs Com Rate Limits
+  name: invoicepdfs-com Rate Limits
   slug: invoicepdfs-com-rate-limits
 rules:
 - authorship: generated
@@ -348,29 +540,52 @@ rules:
     warn: 1
   slug: invoicepdfs-com-rules
 scopes:
-- name: Invoicepdfs Com Scopes
+- name: invoicepdfs-com Scopes
   scope_count: 0
   slug: invoicepdfs-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 46.2
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 51.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.95
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 72.8
     catalog_earned_first_party: 20.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 61.6
-    developer_ergonomics: 45.7
-    discoverability: 48.3
-    operational_transparency: 28.9
-  previous_composite: 54.5
+    contract_quality: 67.1
+    developer_ergonomics: 66.0
+    discoverability: 51.7
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -386,22 +601,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 screenshot: https://apis.io/screenshots/invoicepdfs-com/invoicepdfs-com-2026-11-03T134004.png
 security:
 - kind: authentication
-  name: Invoicepdfs Com Authentication
+  name: invoicepdfs-com Authentication
   slug: invoicepdfs-com-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Invoicepdfs Com Domain Security
+  name: invoicepdfs-com Domain Security
   slug: invoicepdfs-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1

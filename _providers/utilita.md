@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,43 +20,51 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 37.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://status.utilita.co.uk/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The individual Utilita services tracked on the status page.
   name: Utilita Components API
   slug: utilita-components-api
 - baseURL: https://status.utilita.co.uk/api/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: Unplanned service incidents and their update timeline.
   name: Utilita Incidents API
   slug: utilita-incidents-api
 - baseURL: https://status.utilita.co.uk/api/v2
   baseurl_source: declared
+  conformant_ops: 3
   description: Planned maintenance windows.
   name: Utilita Scheduled Maintenance API
   slug: utilita-scheduled-maintenance-api
 - baseURL: https://status.utilita.co.uk/api/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: Overall page status and rolled-up summary.
   name: Utilita Status API
   slug: utilita-status-api
@@ -212,6 +220,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/utilita-energy
+- group: commercial
+  href: https://artifacts.apis.io/utilita/terms/utilita-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/utilita-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/utilita/eligibility/utilita-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/utilita-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/utilita/ai-preferences/utilita-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/utilita-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/utilita/data-license/utilita-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/utilita-data-license.yml
 created: '2026-07-27'
 description: 'Utilita Energy is a United Kingdom household electricity and gas supplier founded in 2003 and headquartered in Eastleigh, Hampshire, specialising in smart Pay As You Go (prepayment) energy for roughly 800,000 mostly lower-income homes. It sits at the retail end of the GB energy value chain — buying wholesale, holding an Ofgem supply licence, and acceding to the Smart Energy Code as a DCC user — and it was the first company in Great Britain to install a residential smart electricity meter (2005) and a combined smart gas and electricity system (2008). Its ENERGY DATA posture is closed on every axis. Britain mandated the smart-meter INFRASTRUCTURE (the Smart DCC, the Smart Energy Code, SMETS1/SMETS2 devices) rather than a consumer data right, so no CDR- or Green-Button-style obligation compels Utilita to publish a customer data API, and it publishes none: no developer portal, no customer usage API, and no open market or grid data — developer., developers., api., docs. and data.utilita.co.uk
   do not resolve, and /developers, /api, /docs, /data and /openapi.json all return 404. Customer usage and top-up data reaches people only through the My Utilita web portal and mobile app behind an account login; third parties reach GB smart-meter data through the DCC "Other User" route under the Data Access and Privacy Framework, not through Utilita. Utilita does, however, run one genuine public API: the anonymous, CORS-open, documented Utilita Status API at status.utilita.co.uk/api/v2, which reports the live health of 21 tracked components — SMETS1/SMETS2 smart meters, Guest Payments, Open Banking, PayPoint and PayZone top-up channels, the My Utilita app and web portal, Power-up, the websites, the contact centre, smart meter installations and the smart metering network — along with incident and scheduled-maintenance history and self-serve webhook, RSS and Atom notifications. Recorded here as an honest closed-supplier baseline for the UK energy sector, with an operational-transparency surface
@@ -241,14 +269,14 @@ modified: '2026-09-16'
 name: Utilita
 nav: Providers
 network: true
-overview: 'Utilita publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Components API, Incidents API, Scheduled Maintenance API, and 1 more. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Gas.
+overview: 'Utilita publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Components API, Incidents API, Scheduled Maintenance API, and 1 more. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Gas.
 
 
   The Utilita catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Utilita''s developer surface includes documentation, API reference, code examples, authentication, signup flow, pricing, support, and 25 more developer resources.'
-random_paper: 20
+  Utilita''s developer surface includes documentation, API reference, code examples, authentication, signup flow, pricing, support, and 29 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -264,9 +292,20 @@ rules:
   slug: utilita-rules
 score:
   band: developing
-  composite: 45.9
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.34
+      facet: regulatory
+      mean: 13.2
+      score: 22.1
+      weight: 0.15
+    base: 44.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.15
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -274,12 +313,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 56.2
+    contract_quality: 59.8
     developer_ergonomics: 37.5
-    discoverability: 67.0
-    operational_transparency: 34.2
+    discoverability: 67.9
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -288,7 +327,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 45.9
+  previous_composite: 46.1
   provenance:
     conformance: derived
     contracts:
@@ -306,9 +345,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

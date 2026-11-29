@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -102,6 +106,26 @@ common:
   title: ''
   type: Investors
   url: https://www.thelotterycorporation.com/investors
+- group: commercial
+  href: https://artifacts.apis.io/the-lottery-corporation/terms/the-lottery-corporation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-lottery-corporation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/the-lottery-corporation/privacy/the-lottery-corporation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/the-lottery-corporation-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/the-lottery-corporation/eligibility/the-lottery-corporation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-lottery-corporation-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-lottery-corporation/data-license/the-lottery-corporation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/the-lottery-corporation-data-license.yml
 created: '2026-10-22'
 description: The Lottery Corporation Limited (ASX:TLC) is an Australian lottery and Keno operator, the home of The Lott and Keno brands, running Australia's biggest lottery games in every state and territory except Western Australia and describing itself as one of the world's top-performing lottery businesses, now evolving into a digitally led entertainment company. Its corporate site (thelotterycorporation.com) covers its brands, investors, ESG, careers (including tech careers) and news; no public developer API or documentation is published there.
 image: https://www.thelotterycorporation.com/content/dam/projects/tlc/page/TLC_Social-Share-FB_1200x630.png
@@ -113,26 +137,37 @@ network: true
 overview: 'The Lottery Corporation is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Lottery, Gaming, Entertainment, and Keno.
 
 
-  The Lottery Corporation''s developer surface includes support and 13 more developer resources.'
-random_paper: 22
+  The Lottery Corporation''s developer surface includes support and 17 more developer resources.'
+random_paper: 6
 score:
-  band: minimal
-  composite: 8.3
+  band: emerging
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 14.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.9
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 5.3
+    developer_ergonomics: 4.8
+    discoverability: 60.7
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -146,7 +181,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 12.2
+  previous_composite: 14.9
   provenance:
     mcp: derived
   regulatory:
@@ -154,9 +189,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

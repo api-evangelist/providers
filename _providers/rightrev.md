@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: RightRev's REST (and GraphQL) API for revenue recognition — transaction ingestion (orders, invoices, events, bulk uploads), policy-set and company configuration, Revenue Desk 360 contract search and d
@@ -124,6 +128,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/rightrev-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/rightrev/terms/rightrev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rightrev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rightrev/eligibility/rightrev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rightrev-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/rightrev/data-license/rightrev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rightrev-data-license.yml
 created: '2026-07-17'
 description: RightRev is an AI-powered revenue recognition platform that automates ASC 606 and IFRS 15 compliant accounting for subscription, usage-based, and hybrid revenue models. Its API-first architecture ingests orders, invoices, and usage events, applies configurable Standalone Selling Price (SSP) and revenue policies, and produces revenue contracts, revenue and cost schedules, journal entries, and period-close outputs. RightRev exposes REST and GraphQL APIs secured with OAuth 2.0 / OpenID Connect, alongside a Salesforce-native application and ERP integrations for finance teams.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rightrev.png
@@ -135,8 +154,8 @@ network: true
 overview: 'Rightrev is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Revenue Recognition, Accounting, Finance, and Billing.
 
 
-  Rightrev''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 12 more developer resources.'
-random_paper: 11
+  Rightrev''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 15 more developer resources.'
+random_paper: 17
 scopes:
 - name: Rightrev Scopes
   scope_count: 2
@@ -144,9 +163,20 @@ scopes:
   summary_line: 2 scopes
 score:
   band: emerging
-  composite: 22.9
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 21.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.35
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -154,13 +184,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 22.9
+  previous_composite: 23.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -169,9 +199,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

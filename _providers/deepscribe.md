@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -133,6 +137,36 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/DeepScribeAI
+- group: commercial
+  href: https://artifacts.apis.io/deepscribe/terms/deepscribe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deepscribe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deepscribe/privacy/deepscribe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deepscribe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deepscribe/compliance/deepscribe-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/deepscribe-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/deepscribe/eligibility/deepscribe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deepscribe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deepscribe/ai-preferences/deepscribe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deepscribe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/deepscribe/data-license/deepscribe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deepscribe-data-license.yml
 created: '2026-05-24'
 description: DeepScribe is a San Francisco, California ambient AI medical scribe company that automates clinical documentation and coding for specialty healthcare providers. Founded in 2017 (incorporated 2019) by Matthew Ko, Kairui Zeng, and Akilesh Bapu, DeepScribe captures the natural conversation between clinician and patient and produces structured clinical notes inside the provider's existing EHR workflow. The platform is HIPAA-compliant and is deployed across more than 1,500 healthcare organizations, with reported traction of 8 million+ visits captured and a 99.92% note-satisfaction rating. Core products include the AI Medical Scribe (ambient documentation), SmartPrep (pre-visit intelligence), AI Coding (E/M, ICD-10, and HCC automation), Customization Studio (provider-specific note personalization), and DeepScribe Assist (point-of-care insights). DeepScribe ships bi-directional EHR integrations with Epic, athenahealth, eClinicalWorks, NextGen, AdvancedMD, drchrono, ModMed, Flatiron
   (OncoEMR), Ontada (iKnowMed Generation 2), and Objective Medical Systems, with a focused practice in oncology, cardiology, gastroenterology, neurology, orthopedics, urology, and value-based care. The company partners with AWS, Anthropic, Deloitte, and Panda Health for infrastructure, model, and go-to-market support. DeepScribe is sold as enterprise SaaS through a contact-sales motion; there is no public developer API, SDK, or open-source release, and authentication into the clinician workspace happens through canvas.deepscribe.ai.
@@ -145,13 +179,24 @@ network: true
 overview: 'DeepScribe is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Clinical Documentation, Medical Scribe, Ambient AI, and Speech Recognition.
 
 
-  DeepScribe''s developer surface includes engineering blog, product news, privacy policy, and 20 more developer resources.'
-random_paper: 14
+  DeepScribe''s developer surface includes engineering blog, product news, privacy policy, and 26 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 12.9
+  composite: 15.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.29
+      facet: regulatory
+      mean: 12.1
+      score: 10.2
+      weight: 0.15
+    base: 16.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.84
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -159,21 +204,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 12.9
+  previous_composite: 15.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -182,7 +228,7 @@ score:
 screenshot: https://apis.io/screenshots/deepscribe/deepscribe-2026-06-20T175808.png
 security:
 - kind: domain-security
-  name: Deepscribe Domain Security
+  name: DeepScribe Domain Security
   slug: deepscribe-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: deepscribe

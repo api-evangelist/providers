@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -139,6 +143,26 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/klamp/workspace
+- group: commercial
+  href: https://artifacts.apis.io/klamp/terms/klamp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/klamp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/klamp/privacy/klamp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/klamp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/klamp/eligibility/klamp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/klamp-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/klamp/data-license/klamp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/klamp-data-license.yml
 coverage:
   checked: '2026-10-18'
   detail: The provider's documentation pages contain no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
@@ -158,31 +182,42 @@ network: true
 overview: 'Klamp.ai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Integration, iPaaS, Data Migration, Software-as-a-Service, and Embedded Solutions.
 
 
-  Klamp.ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 15 more developer resources.'
+  Klamp.ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 19 more developer resources.'
 plans:
-- name: Klamp Plans Pricing
+- name: Klamp.ai Plans Pricing
   plan_count: 2
   slug: klamp-plans-pricing
-random_paper: 5
+random_paper: 13
 score:
   band: thin
-  composite: 27.0
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 34.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.58
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 36.9
+    developer_ergonomics: 61.9
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 37.4
+    operational_transparency: 19.0
+  previous_composite: 34.6
   provenance:
     conformance: first-party
     mcp: unknown
@@ -195,10 +230,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -206,11 +241,11 @@ score:
 screenshot: https://apis.io/screenshots/klamp/klamp-2026-11-03T134437.png
 security:
 - kind: authentication
-  name: Klamp Authentication
+  name: Klamp.ai Authentication
   slug: klamp-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Klamp Domain Security
+  name: Klamp.ai Domain Security
   slug: klamp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: klamp

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 16.5
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Trust infrastructure API for Swiss business verification.
@@ -44,6 +48,7 @@ apis:
   slug: bumit-api
 - baseURL: https://bumit.ai
   baseurl_source: declared
+  conformant_ops: 4
   description: Trust infrastructure for business and autonomous transactions. BUMIT verifies Swiss businesses using authoritative evidence and returns deterministic, machine-readable decisions, reason codes, freshne
   name: BUMIT API V1 API
   slug: bumit-api-v1-api
@@ -132,6 +137,21 @@ common:
   title: ''
   type: Website
   url: https://bumit.ai/
+- group: commercial
+  href: https://artifacts.apis.io/bumit-ai/terms/bumit-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bumit-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bumit-ai/privacy/bumit-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bumit-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bumit-ai/eligibility/bumit-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bumit-ai-eligibility.yml
 created: '2026-11-03'
 description: BUMIT provides a trust infrastructure for business transactions, focusing on deterministic verification of Swiss companies. It offers REST/JSON APIs that return structured checks, provenance, and deterministic decisions on compliance, sanctions, and regulatory status. The platform integrates authoritative evidence sources and deterministic rule sets to deliver transparent outcomes for KYB and risk assessment use cases.
 image: https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_32e24b3qst8c0a1rj8y4h04g3r/df271b5325e304ff362db4e3b5cd3f17_1793514545052.png
@@ -164,14 +184,14 @@ modified: '2026-11-03'
 name: BUMIT
 nav: Providers
 network: true
-overview: 'BUMIT publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API V1 API, and 1 more. Tagged areas include Company, Trust, Verification, and Swiss.
+overview: 'BUMIT publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API V1 API, and 1 more. Tagged areas include Company, Trust, Verification, and Swiss.
 
 
   The BUMIT catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BUMIT''s developer surface includes support, getting-started guide, API reference, and 15 more developer resources.'
-random_paper: 0
+  BUMIT''s developer surface includes support, getting-started guide, API reference, and 18 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -187,27 +207,46 @@ rules:
   slug: bumit-ai-rules
 score:
   band: thin
-  composite: 26.5
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.31
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 11.9
-    discoverability: 57.1
-    operational_transparency: 7.9
+    contract_quality: 60.3
+    developer_ergonomics: 23.8
+    discoverability: 75.0
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - dach
     - europe
+  previous_composite: 36.3
   provenance:
     conformance: derived
   regulatory:
@@ -215,16 +254,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Bumit Ai Domain Security
+  name: BUMIT Domain Security
   slug: bumit-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bumit-ai

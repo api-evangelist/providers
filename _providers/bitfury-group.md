@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The HTTP surface an Exonum node serves. The explorer service exposes REST endpoints under /api/explorer (blocks, block, transactions, call_status) plus a WebSocket interface for submitting signed tran
@@ -268,6 +272,21 @@ common:
   title: ''
   type: Protobuf
   url: grpc/bitfury-group-exonum-common-bit_vec.proto
+- group: commercial
+  href: https://artifacts.apis.io/bitfury-group/terms/bitfury-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bitfury-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bitfury-group/privacy/bitfury-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitfury-group-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitfury-group/data-license/bitfury-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bitfury-group-data-license.yml
 created: '2026-07-31'
 description: 'Bitfury Group is a blockchain technology company founded in 2011 as one of the earliest Bitcoin mining hardware makers and full-cycle infrastructure providers, and now operating as a technology incubator headquartered in London with data-center and hardware operations behind Bitcoin transaction processing. Its developer-facing surface is Exonum, the open-source (Apache-2.0) framework Bitfury Group Limited built for private and permissioned blockchain applications: an Exonum node exposes REST and WebSocket endpoints through its explorer service, system API plugin, supervisor and time-oracle services, and ships light clients for JavaScript, Python and Java plus a Rust crate family, a node CLI and published Protobuf message definitions. Bitfury also anchors permissioned chains into the Bitcoin blockchain and incubates Cipher Mining, Crystal, LiquidStack and Axelera AI.'
 image: https://bitfury.com/assets/img/logo.svg
@@ -282,13 +301,24 @@ overview: 'BitFury is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The BitFury catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  BitFury''s developer surface includes documentation, API reference, getting-started guide, support, FAQ, engineering blog, changelog, and 41 more developer resources.'
-random_paper: 7
+  BitFury''s developer surface includes documentation, API reference, getting-started guide, support, FAQ, engineering blog, changelog, and 44 more developer resources.'
+random_paper: 23
 score:
   band: developing
-  composite: 41.5
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 41.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.78
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -296,12 +326,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 73.8
     discoverability: 57.1
-    operational_transparency: 39.5
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -310,7 +340,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 41.5
+  previous_composite: 41.8
   provenance:
     conformance: derived
   regulatory:
@@ -318,9 +348,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -329,11 +359,11 @@ score:
 screenshot: https://apis.io/screenshots/bitfury-group/bitfury-group-2026-08-07T162553.png
 security:
 - kind: authentication
-  name: Bitfury Group Authentication
+  name: BitFury Authentication
   slug: bitfury-group-authentication
   summary_line: signature/network-partition/transport-encryption · 4 schemes
 - kind: domain-security
-  name: Bitfury Group Domain Security
+  name: BitFury Domain Security
   slug: bitfury-group-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bitfury-group

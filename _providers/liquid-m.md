@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -236,7 +240,7 @@ modified: '2026-10-06'
 name: Liquid M
 nav: Providers
 network: true
-overview: 'Liquid M publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ads API, Authentication API, Budgets API, and 2 more. Tagged areas include Company, Advertising, AdTech, DSP, and Programmatic Advertising.
+overview: 'Liquid M publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Ads API, Authentication API, Budgets API, and 2 more. Tagged areas include Company, Advertising, AdTech, DSP, and Programmatic Advertising.
 
 
   The Liquid M catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -247,7 +251,7 @@ plans:
 - name: Liquid M Plans Pricing
   plan_count: 0
   slug: liquid-m-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Liquid M Rate Limits
@@ -267,9 +271,26 @@ rules:
   slug: liquid-m-rules
 score:
   band: emerging
-  composite: 25.0
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.74
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 46.5
     catalog_earned_first_party: 5.0
     catalog_gap: 68.5
@@ -279,10 +300,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 33.3
-    contract_quality: 15.7
+    contract_quality: 17.1
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -291,7 +312,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 25.0
+  previous_composite: 24.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -307,9 +328,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Facebook Pages Agentic Access
+  name: Facebook Pages API Agentic Access
   operation_count: 18
   slug: facebook-pages-agentic-access
   summary_line: 18 operations · 7 acting
@@ -206,14 +210,14 @@ modified: '2026-05-11'
 name: Facebook Pages API
 nav: Providers
 network: true
-overview: 'Facebook Pages API publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comments API, Conversations API, Feed API, and 9 more. Tagged areas include Social Media, Facebook, Meta Graph API, Pages, and Content Publishing.
+overview: 'Facebook Pages API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Comments API, Conversations API, Feed API, and 9 more. Tagged areas include Social Media, Facebook, Meta Graph API, Pages, and Content Publishing.
 
 
   The Facebook Pages API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Facebook Pages API''s developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 6 more developer resources.'
-random_paper: 7
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -228,15 +232,32 @@ rules:
     warn: 1
   slug: facebook-pages-rules
 scopes:
-- name: Facebook Pages Scopes
+- name: Facebook Pages API Scopes
   scope_count: 7
   slug: facebook-pages-scopes
   summary_line: 7 scopes · authorizationCode
 score:
   band: thin
-  composite: 31.0
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.42
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -244,13 +265,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 44.7
+    contract_quality: 46.5
     developer_ergonomics: 28.6
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 31.0
+    operational_transparency: 7.1
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
     contracts:
@@ -264,8 +285,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -273,7 +294,7 @@ score:
 screenshot: https://apis.io/screenshots/facebook-pages/facebook-pages-2026-06-20T181006.png
 security:
 - kind: authentication
-  name: Facebook Pages Authentication
+  name: Facebook Pages API Authentication
   slug: facebook-pages-authentication
   summary_line: oauth2 · 1 scheme
 slug: facebook-pages

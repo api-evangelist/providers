@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: TransUnion's API products for credit reporting, identity verification, fraud prevention and consumer risk decisioning. Access requires a business agreement with TransUnion and credentials issued by an
@@ -49,26 +53,69 @@ apis:
   baseurl_source: declared
   description: 'This API endpoint uses the following data elements (''required'' elements identified) in the REQUEST to create a SIP Identity header. Based on the HTTP header of ''Content-Type'' (e.g. json, text/plain), '
   name: TransUnion Authentication Service API
+  phrasing_intents:
+  - id: authn/identityj-j
+    intent: Generate a JSON SIP Identity header
+    question: How do I generate a SIP Identity header for a caller ID verification request?
+  - id: authn/identitys-j
+    intent: Create a SIP identity with caller name over JSON
+    question: Can I send a SIP INVITE with a caller name in JSON for identity authentication?
+  - id: authn/identitys-s
+    intent: Generate a text SIP Identity header with full SIP INVITE
+    question: Is there a text response that includes the full SIP INVITE with embedded Identity headers?
+  - id: authn/identitymps
+    intent: Generate a text SIP Identity header from multipart
+    question: Can I send a multipart message and get a text Identity header back?
+  - id: authn/identitympj
+    intent: Generate a JSON SIP Identity header from multipart
+    question: Can I send a multipart message and get a JSON Identity header back?
+  phrasing_ops: 5
   slug: transunion-authentication-service-api
 - baseURL: https://{hostname}:{port}/{optionalRoutingPath}
   baseurl_source: declared
   description: Used to construct a PASSporT "shaken" JSON Web Token, a PASSporT "div" JSON Web Token or a PASSporT "rph" JSON Web Token. Also, referred to as the Secure Telephone Identity Authentication Service (STI
   name: TransUnion Signing API
+  phrasing_intents:
+  - id: signingPOST
+    intent: Sign a call authentication request
+    question: How do I sign a call authentication request for a VoLTE call?
+  phrasing_ops: 1
   slug: transunion-signing-api
 - baseURL: https://{hostname}:{port}/{optionalRoutingPath}
   baseurl_source: declared
   description: Used to verify one or more PASSporT JSON Web Tokens (or Identity headers). Also, referred to as the STI Verification Service (STI-VS).
   name: TransUnion Verification API
+  phrasing_intents:
+  - id: verificationPost
+    intent: Verify a caller with STI-VS
+    question: Can I verify a caller's identity with the STI-VS verification request?
+  phrasing_ops: 1
   slug: transunion-verification-api
 - baseURL: https://{hostname}:{port}/{optionalRoutingPath}
   baseurl_source: declared
   description: Currently, a RESTful API client is required to provide an 'apiKey' query parameter with a pre-provisioned value to access API calls that are restricted. If the 'apiKey' parameter is not specified, the
   name: TransUnion Verification Service API
+  phrasing_intents:
+  - id: verify/identityj-j
+    intent: Verify SIP Identity headers in JSON
+    question: Can I verify SIP Identity headers from a SIP INVITE in JSON format?
+  - id: verify/identitys-j
+    intent: Verify SIP Identity headers in text
+    question: Can I verify SIP Identity headers from a SIP INVITE in text format?
+  - id: verify/identitys-s
+    intent: Verify SIP Identity headers and return full SIP INVITE
+    question: Can I verify SIP Identity headers and get the full SIP INVITE back?
+  phrasing_ops: 3
   slug: transunion-verification-service-api
 - baseURL: https://{hostname}:{port}/{optionalRoutingPath}
   baseurl_source: declared
   description: The Verification Service with Call Validation Treatment (CVT) API from TransUnion — 1 operation(s) for verification service with call validation treatment (cvt).
   name: TransUnion Verification Service with Call Validation Treatment (CVT) API
+  phrasing_intents:
+  - id: verify/identitycvt
+    intent: Verify caller identity headers in a SIP INVITE
+    question: How do I check whether the caller's identity headers in a SIP INVITE are valid?
+  phrasing_ops: 1
   slug: transunion-verification-service-with-call-validation-treatment-cvt-api
 artifact_total: 17
 collections:
@@ -79,6 +126,11 @@ collections:
   name: STIR/SHAKEN Authentication & Verification Service APIs
   slug: open-transunion-trucontact-tcs-shaken
 common:
+- group: other
+  href: https://artifacts.apis.io/transunion/capabilities/transunion-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/transunion-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/transunion/overlays/transunion-trucontact-tcs-shaken-overlay.yaml
   title: ''
@@ -207,21 +259,21 @@ modified: '2026-08-13'
 name: TransUnion
 nav: Providers
 network: true
-overview: 'TransUnion publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication Service API, Signing API, Verification API, and 4 more. Tagged areas include Finance, Credit Reporting, Risk Management, Identity, and Fraud Prevention.
+overview: 'TransUnion publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authentication Service API, Signing API, Verification API, and 4 more. Tagged areas include Finance, Credit Reporting, Risk Management, Identity, and Fraud Prevention.
 
 
   The TransUnion catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TransUnion''s developer surface includes authentication, product news, engineering blog, and 23 more developer resources.'
+  TransUnion''s developer surface includes authentication, product news, engineering blog, and 24 more developer resources.'
 plans:
-- name: Transunion Plans Pricing
+- name: TransUnion Plans Pricing
   plan_count: 0
   slug: transunion-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Transunion Rate Limits
+  name: TransUnion Rate Limits
   slug: transunion-rate-limits
 rules:
 - authorship: generated
@@ -238,9 +290,26 @@ rules:
   slug: transunion-rules
 score:
   band: thin
-  composite: 27.7
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 20.4
+      score: 19.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.93
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -250,11 +319,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 43.7
+    contract_quality: 47.6
     developer_ergonomics: 39.9
-    discoverability: 58.0
-    operational_transparency: 13.2
-  previous_composite: 27.7
+    discoverability: 58.9
+    operational_transparency: 14.3
+  previous_composite: 28.9
   provenance:
     conformance: derived
     contracts:
@@ -270,8 +339,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 19.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -279,15 +348,15 @@ score:
 screenshot: https://apis.io/screenshots/transunion/transunion-2026-06-20T195631.png
 security:
 - kind: authentication
-  name: Transunion Authentication
+  name: TransUnion Authentication
   slug: transunion-authentication
   summary_line: apiKey/ip-allowlist/mutualTLS · 3 schemes
 - kind: domain-security
-  name: Transunion Domain Security
+  name: TransUnion Domain Security
   slug: transunion-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Transunion Vulnerability Disclosure
+  name: TransUnion Vulnerability Disclosure
   slug: transunion-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 2

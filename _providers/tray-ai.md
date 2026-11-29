@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -41,21 +44,22 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.6
-  scored_at: '2026-11-06'
+  score: 60.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 64
-  human_in_the_loop: 6
-  name: Tray Ai Agentic Access
+- acting_count: 63
+  human_in_the_loop: 0
+  name: Tray.ai Agentic Access
   operation_count: 105
   slug: tray-ai-agentic-access
-  summary_line: 105 operations · 64 acting · 6 human-in-the-loop
+  summary_line: 105 operations · 63 acting
 api_count: 4
 apis:
-- baseURL: https://tray.io/graphql
-  baseurl_source: declared
+- baseURL: https://tray.io
+  baseurl_source: contract
   description: Generate and manage user tokens for authenticating API calls. The authorize mutation generates a user token from a master token.
   name: Tray.ai Authentication API
   phrasing_intents:
@@ -67,8 +71,8 @@ apis:
     question: How do I get a user-scoped token for one of my embedded end users?
   phrasing_ops: 2
   slug: tray-ai-authentication-api
-- baseURL: https://tray.io/graphql
-  baseurl_source: declared
+- baseURL: https://tray.io
+  baseurl_source: contract
   description: Create, retrieve, and delete third-party service authentications that power Tray connectors (e.g., Salesforce, Slack).
   name: Tray.ai Authentications API
   phrasing_intents:
@@ -98,8 +102,8 @@ apis:
     question: How do I create an authentication I can then use with the Call Connector endpoint?
   phrasing_ops: 16
   slug: tray-ai-authentications-api
-- baseURL: https://tray.io/graphql
-  baseurl_source: declared
+- baseURL: https://tray.io
+  baseurl_source: contract
   description: Call any Tray connector operation to pull data from a particular service and display it in your application.
   name: Tray.ai Call Connector API
   phrasing_intents:
@@ -152,8 +156,8 @@ apis:
     question: Has my connector deployment finished yet?
   phrasing_ops: 3
   slug: tray-ai-deployments-api
-- baseURL: https://api.tray.io/core/v1
-  baseurl_source: declared
+- baseURL: https://tray.io/graphql
+  baseurl_source: contract
   description: Manage projects and solutions for environment promotion, including creating, exporting, and importing project versions.
   name: Tray.ai Projects API
   phrasing_intents:
@@ -183,8 +187,8 @@ apis:
     question: Can I download the JSON for one particular saved version of a project?
   phrasing_ops: 11
   slug: tray-ai-projects-api
-- baseURL: https://tray.io/graphql
-  baseurl_source: declared
+- baseURL: https://tray.io
+  baseurl_source: contract
   description: Create, update, enable, disable, and delete solution instances for end users. Requires a user token for most operations.
   name: Tray.ai Solution Instances API
   phrasing_intents:
@@ -214,8 +218,8 @@ apis:
     question: How do I move an end user's instance onto the newest published solution version?
   phrasing_ops: 9
   slug: tray-ai-solution-instances-api
-- baseURL: https://tray.io/graphql
-  baseurl_source: declared
+- baseURL: https://tray.io
+  baseurl_source: contract
   description: Retrieve solutions (integrations) that have been built and published on the Tray platform.
   name: Tray.ai Solutions API
   phrasing_intents:
@@ -264,8 +268,8 @@ apis:
     question: What are the details of a specific trigger subscription?
   phrasing_ops: 9
   slug: tray-ai-triggers-api
-- baseURL: https://tray.io/graphql
-  baseurl_source: declared
+- baseURL: https://tray.io
+  baseurl_source: contract
   description: Manage external users of your embedded application. Requires a master token for most operations.
   name: Tray.ai Users API
   phrasing_intents:
@@ -295,8 +299,8 @@ apis:
     question: How do I get an authorization code to open the Auth or Config dialog for an end user?
   phrasing_ops: 19
   slug: tray-ai-users-api
-- baseURL: https://tray.io/graphql
-  baseurl_source: declared
+- baseURL: https://tray.io
+  baseurl_source: contract
   description: Import and export Tray workflows between embedded accounts, useful for promoting workflows from staging to production.
   name: Tray.ai Workflows API
   phrasing_intents:
@@ -345,8 +349,8 @@ apis:
     question: What role does a specific user have in a workspace?
   phrasing_ops: 11
   slug: tray-ai-workspaces-api
-- baseURL: https://tray.io/graphql
-  baseurl_source: declared
+- baseURL: https://api.tray.io
+  baseurl_source: contract
   description: '{''$ref'': ''descriptions/trayapi/tags/agent-groups.md''}'
   name: Tray.ai Agent Groups API
   phrasing_intents:
@@ -361,8 +365,8 @@ apis:
     question: Can I remove an on-prem agent group I no longer use?
   phrasing_ops: 3
   slug: tray-ai-agent-groups-api
-- baseURL: https://tray.io/graphql
-  baseurl_source: declared
+- baseURL: https://api.tray.io
+  baseurl_source: contract
   description: '{''$ref'': ''descriptions/trayapi/tags/agent-instances.md''}'
   name: Tray.ai Agent Instances API
   phrasing_intents:
@@ -383,8 +387,8 @@ apis:
     question: Can I delete a single agent without removing its whole agent group?
   phrasing_ops: 5
   slug: tray-ai-agent-instances-api
-- baseURL: https://tray.io/graphql
-  baseurl_source: declared
+- baseURL: https://api.tray.io
+  baseurl_source: contract
   description: '{''$ref'': ''descriptions/trayapi/tags/permissions.md''}'
   name: Tray.ai Permissions API
   phrasing_intents:
@@ -808,20 +812,55 @@ common:
   title: ''
   type: CapabilityMap
   url: capabilities/tray-ai-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/tray-ai/terms/tray-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tray-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tray-ai/privacy/tray-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tray-ai-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/tray-ai/deprecation/tray-ai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/tray-ai-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tray-ai/compliance/tray-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tray-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tray-ai/eligibility/tray-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tray-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tray-ai/ai-preferences/tray-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tray-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tray-ai/data-license/tray-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tray-ai-data-license.yml
 created: '2025-06-05'
 description: Tray.ai (formerly Tray.io) is an AI-ready enterprise orchestration platform for data and AI, combining a Merlin Agent Builder for no-code AI agent creation, an Agent Gateway for governed MCP server management, and an intelligent iPaaS with 700+ pre-built connectors. It exposes a REST Platform API (Connectivity API) and a GraphQL Embedded API for building, embedding, and operating AI agents and integration automations at enterprise scale.
 examples:
 - key_count: 2
-  name: Tray Ai Call Connector Example
+  name: Tray.ai Call Connector Example
   slug: tray-ai-call-connector-example
 - key_count: 2
-  name: Tray Ai Create Authentication Example
+  name: Tray.ai Create Authentication Example
   slug: tray-ai-create-authentication-example
 - key_count: 2
-  name: Tray Ai Create Solution Instance Example
+  name: Tray.ai Create Solution Instance Example
   slug: tray-ai-create-solution-instance-example
 - key_count: 2
-  name: Tray Ai List Connectors Example
+  name: Tray.ai List Connectors Example
   slug: tray-ai-list-connectors-example
 features:
 - name: 700+ Connectors
@@ -859,7 +898,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Tray Ai Finops
+  name: Tray.ai Finops
   primary_unit: subscription
   service_category: ''
   slug: tray-ai-finops
@@ -922,10 +961,10 @@ json_schemas:
   property_count: 4
   slug: workspace
 json_structures:
-- name: Tray Ai Connector Structure
+- name: Tray.ai Connector Structure
   property_count: 0
   slug: tray-ai-connector-structure
-- name: Tray Ai Solution Instance Structure
+- name: Tray.ai Solution Instance Structure
   property_count: 0
   slug: tray-ai-solution-instance-structure
 jsonld:
@@ -942,24 +981,24 @@ modified: '2026-09-02'
 name: Tray.ai
 nav: Providers
 network: true
-overview: 'Tray.ai publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Authentications API, Call Connector API, and 12 more. Tagged areas include Automation, Integration, iPaaS, AI Agents, and MCP.
+overview: 'Tray.ai publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Authentication API, Authentications API, Call Connector API, and 12 more. Tagged areas include Automation, Integration, iPaaS, AI Agents, and MCP.
 
 
   The Tray.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Tray.ai''s developer surface includes authentication, engineering blog, developer portal, code examples, tooling, documentation, API reference, and 66 more developer resources.'
+  Tray.ai''s developer surface includes authentication, engineering blog, developer portal, code examples, tooling, documentation, API reference, and 73 more developer resources.'
 plans:
-- name: Tray Ai Plans Pricing
+- name: Tray.ai Plans Pricing
   plan_count: 5
   slug: tray-ai-plans-pricing
-- name: Tray Ai Price Estimates
+- name: Tray.ai Price Estimates
   plan_count: 0
   slug: tray-ai-price-estimates
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 7
-  name: Tray Ai Rate Limits
+  name: Tray.ai Rate Limits
   slug: tray-ai-rate-limits
 rules:
 - authorship: generated
@@ -986,29 +1025,52 @@ rules:
     warn: 6
   slug: tray-ai-rules
 scopes:
-- name: Tray Ai Scopes
+- name: Tray.ai Scopes
   scope_count: 3
   slug: tray-ai-scopes
   summary_line: 3 scopes
 score:
   band: exemplar
-  composite: 89.6
+  composite: 89.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 82.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 89.51
   coverage:
-    artifact_dirs: 42
+    artifact_dirs: 53
     catalog_earned: 93.0
     catalog_earned_first_party: 24.0
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 45.5
     contract_quality: 76.5
     developer_ergonomics: 92.1
-    discoverability: 80.8
-    operational_transparency: 92.1
-  previous_composite: 89.4
+    discoverability: 81.7
+    operational_transparency: 90.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 89.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1025,8 +1087,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1034,19 +1096,19 @@ score:
 screenshot: https://apis.io/screenshots/tray-ai/tray-ai-2026-06-20T195639.png
 security:
 - kind: authentication
-  name: Tray Ai Authentication
+  name: Tray.ai Authentication
   slug: tray-ai-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Tray Ai Domain Security
+  name: Tray.ai Domain Security
   slug: tray-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tray Ai Vulnerability Disclosure
+  name: Tray.ai Vulnerability Disclosure
   slug: tray-ai-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Tray Ai Trust Center
+  name: Tray.ai Trust Center
   slug: tray-ai-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR
 skill_count: 5

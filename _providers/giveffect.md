@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Giveffect's "open API" is available on the enterprise Ultimate+ plan and provides programmatic access to platform data (donors, donations, volunteers, campaigns, and events). It is explicitly carved o
@@ -134,6 +138,26 @@ common:
   title: ''
   type: Compliance
   url: https://www.giveffect.com/security
+- group: commercial
+  href: https://artifacts.apis.io/giveffect/terms/giveffect-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/giveffect-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/giveffect/privacy/giveffect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/giveffect-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/giveffect/compliance/giveffect-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/giveffect-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/giveffect/data-license/giveffect-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/giveffect-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: Giveffect's API is a paid feature of the Ultimate+ tier only — the Ultimate pricing card reads "All system features (excludes open API)" — and https://www.giveffect.com/api 302s to the customer sign-in page, so the reference requires an active subscription; api.giveffect.com is live and answers JSON but returns its 404 envelope for /openapi.json, /swagger.json, /api-docs, /graphql, /mcp and every /.well-known/ path.
@@ -159,7 +183,7 @@ network: true
 overview: 'Giveffect is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Non-Profit, Fundraising, CRM, and Donations.
 
 
-  Giveffect''s developer surface includes changelog, engineering blog, FAQ, pricing, signup flow, support, and 14 more developer resources.'
+  Giveffect''s developer surface includes changelog, engineering blog, FAQ, pricing, signup flow, support, and 18 more developer resources.'
 plans:
 - name: Giveffect Plans Pricing
   plan_count: 3
@@ -171,9 +195,20 @@ rate_limits:
   slug: giveffect-rate-limits
 score:
   band: thin
-  composite: 32.6
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 29.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.05
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -181,13 +216,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 32.6
+    operational_transparency: 23.8
+  previous_composite: 32.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -197,8 +232,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

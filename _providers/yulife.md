@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -83,6 +87,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/yulife-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/yulife/terms/yulife-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yulife-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yulife/compliance/yulife-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/yulife-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/yulife/eligibility/yulife-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yulife-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/yulife/data-license/yulife-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/yulife-data-license.yml
 created: '2026-07-17'
 description: YuLife is a London-founded (2016) technology-driven insurtech and employee benefits platform offering group life insurance, group health insurance, income protection and a gamified wellbeing app. Employees complete everyday wellness activities to earn YuCoin rewards, with access to an EAP, telemedicine and wellbeing apps such as Meditopia. A certified B Corp, YuLife insures 400k+ lives across the UK and US and sells to employers and brokers. It publishes no public developer API or portal; api.yulife.com is the internal app backend (issuer api.uk.yulife.com), and a Vanta Trust Center is at trust.yulife.com.
 image: https://res.cloudinary.com/yu-life/image/upload/v1592578127/featured_images/og-image-home.png
@@ -94,13 +118,24 @@ network: true
 overview: 'Yulife is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurtech, Insurance, Employee Benefits, and Wellbeing.
 
 
-  Yulife''s developer surface includes engineering blog, support, pricing, and 7 more developer resources.'
-random_paper: 6
+  Yulife''s developer surface includes engineering blog, support, pricing, and 11 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 14.9
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    base: 15.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.2
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,21 +143,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 14.9
+  previous_composite: 15.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

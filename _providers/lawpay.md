@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: LawPay provides payment processing APIs for legal professionals. Documentation is available at the LLM Info page.
@@ -45,6 +49,7 @@ apis:
   slug: lawpay-api-2
 - baseURL: https://api.8am.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'LawPay API as documented publicly: 74 operations. Contract generated from the documentation by API Evangelist (2026-10-26); not the provider''s own document.'
   name: LawPay API
   slug: lawpay-api
@@ -163,6 +168,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.8am.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/lawpay/terms/lawpay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lawpay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lawpay/privacy/lawpay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lawpay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lawpay/eligibility/lawpay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lawpay-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lawpay/ai-preferences/lawpay-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lawpay-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lawpay/data-license/lawpay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lawpay-data-license.yml
 coverage:
   checked: '2026-10-26'
   detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec is publicly available.
@@ -209,12 +239,12 @@ overview: 'LawPay is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The LawPay catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LawPay''s developer surface includes getting-started guide, engineering blog, documentation, support, pricing, and 20 more developer resources.'
+  LawPay''s developer surface includes getting-started guide, engineering blog, documentation, support, pricing, and 25 more developer resources.'
 plans:
-- name: Lawpay Plans Pricing
+- name: LawPay Plans Pricing
   plan_count: 1
   slug: lawpay-plans-pricing
-random_paper: 6
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -229,30 +259,41 @@ rules:
     warn: 1
   slug: lawpay-rules
 score:
-  band: thin
-  composite: 28.3
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    base: 40.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.95
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 24
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 30.4
-    developer_ergonomics: 19.0
-    discoverability: 65.2
-    operational_transparency: 5.3
+    contract_quality: 30.1
+    developer_ergonomics: 38.1
+    discoverability: 76.8
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.9
+  previous_composite: 39.9
   provenance:
     conformance: derived
     contracts:
@@ -266,17 +307,18 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/lawpay/lawpay-2026-11-03T134729.png
 security:
 - kind: domain-security
-  name: Lawpay Domain Security
+  name: LawPay Domain Security
   slug: lawpay-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: lawpay

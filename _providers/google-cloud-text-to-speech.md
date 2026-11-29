@@ -1,63 +1,79 @@
 ---
 access_model:
-  confidence: low
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 4
   human_in_the_loop: 0
-  name: Google Cloud Text To Speech Agentic Access
-  operation_count: 2
+  name: Google Cloud Text-To-Speech Agentic Access
+  operation_count: 7
   slug: google-cloud-text-to-speech-agentic-access
-  summary_line: 2 operations · 1 acting
-api_count: 1
+  summary_line: 7 operations · 4 acting
+api_count: 4
 apis:
-- baseURL: https://texttospeech.googleapis.com
-  baseurl_source: declared
-  description: The Text:synthesize API from Google Cloud Text-To-Speech — 1 operation(s) for text:synthesize.
-  name: Google Cloud Text-To-Speech Text:synthesize API
-  slug: google-cloud-text-to-speech-text-synthesize-api
 - baseURL: https://texttospeech.googleapis.com
   baseurl_source: declared
   description: The Voices API from Google Cloud Text-To-Speech — 1 operation(s) for voices.
   name: Google Cloud Text-To-Speech Voices API
   slug: google-cloud-text-to-speech-voices-api
-artifact_total: 16
+- baseURL: https://texttospeech.googleapis.com
+  baseurl_source: declared
+  description: The Cloud Text To Speech Operations API from Google Cloud Text-To-Speech — 2 operation(s) for cloud text to speech operations.
+  name: Google Cloud Text-To-Speech Cloud Text To Speech Operations API
+  slug: google-cloud-text-to-speech-operations-api
+- baseURL: https://texttospeech.googleapis.com
+  baseurl_source: declared
+  description: The Cloud Text To Speech Projects API from Google Cloud Text-To-Speech — 3 operation(s) for cloud text to speech projects.
+  name: Google Cloud Text-To-Speech Cloud Text To Speech Projects API
+  slug: google-cloud-text-to-speech-projects-api
+- baseURL: https://texttospeech.googleapis.com
+  baseurl_source: declared
+  description: The Cloud Text To Speech Text API from Google Cloud Text-To-Speech — 1 operation(s) for cloud text to speech text.
+  name: Google Cloud Text-To-Speech Cloud Text To Speech Text API
+  slug: google-cloud-text-to-speech-text-api
+artifact_total: 31
 collections:
 - collection_type: postman
   name: Google Cloud Text-to-Speech Text:synthesize API
@@ -75,6 +91,127 @@ collections:
   name: Google Cloud Text-to-Speech API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/rules/google-cloud-text-to-speech-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-text-to-speech-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/rules/google-cloud-text-to-speech-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-text-to-speech-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/json-ld/google-cloud-text-to-speech-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-text-to-speech-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/vocabulary/google-cloud-text-to-speech-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-text-to-speech-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/data-model/google-cloud-text-to-speech-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-text-to-speech-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/changelog/google-cloud-text-to-speech-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-text-to-speech-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/conventions/google-cloud-text-to-speech-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-text-to-speech-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://cloud.google.com/text-to-speech/docs/release-notes
+- group: design
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/lifecycle/google-cloud-text-to-speech-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-text-to-speech-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/errors/google-cloud-text-to-speech-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-text-to-speech-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/conformance/google-cloud-text-to-speech-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-text-to-speech-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/overlays/google-cloud-text-to-speech-voices-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-cloud-text-to-speech-voices-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/llms/google-cloud-text-to-speech-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-text-to-speech-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/well-known/google-cloud-text-to-speech-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-text-to-speech-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/well-known/google-cloud-text-to-speech-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-text-to-speech-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/hosts/google-cloud-text-to-speech-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-text-to-speech-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/integrations/google-cloud-text-to-speech-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-cloud-text-to-speech-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/packages/google-cloud-text-to-speech-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-text-to-speech-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/packages/google-cloud-text-to-speech-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-text-to-speech-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S639346758:1794451872078546
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/scopes/google-cloud-text-to-speech-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/google-cloud-text-to-speech-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/authentication/google-cloud-text-to-speech-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/google-cloud-text-to-speech-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-text-to-speech/plans/google-cloud-text-to-speech-plans-pricing.yml
   title: ''
@@ -162,18 +299,49 @@ common:
   title: ''
   type: Blog
   url: https://cloud.google.com/feeds/tts-release-notes.xml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/terms/google-cloud-text-to-speech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-text-to-speech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-text-to-speech/eligibility/google-cloud-text-to-speech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-text-to-speech-eligibility.yml
 created: '2026-03-13'
 description: Google Cloud Text-to-Speech converts text or Speech Synthesis Markup Language (SSML) input into audio data of natural human speech. It provides access to hundreds of voices across multiple languages and variants, powered by DeepMind's WaveNet technology and Google's neural network models.
 finops:
 - has_sources: true
   method: derived
-  name: Google Cloud Text To Speech Finops
+  name: Google Cloud Text-To-Speech Finops
   primary_unit: 1 million tokens
   service_category: ''
   slug: google-cloud-text-to-speech-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-text-to-speech.png
 json_schemas:
+- name: CancelOperationRequest
+  property_count: 0
+  slug: google-cloud-text-to-speech-cancel-operation-request
+- name: Empty
+  property_count: 0
+  slug: google-cloud-text-to-speech-empty
+- name: ListOperationsResponse
+  property_count: 3
+  slug: google-cloud-text-to-speech-list-operations-response
+- name: Operation
+  property_count: 5
+  slug: google-cloud-text-to-speech-operation
+- name: SynthesizeLongAudioRequest
+  property_count: 4
+  slug: google-cloud-text-to-speech-synthesize-long-audio-request
+- name: SynthesizeSpeechRequest
+  property_count: 4
+  slug: google-cloud-text-to-speech-synthesize-speech-request
+- name: SynthesizeSpeechResponse
+  property_count: 1
+  slug: google-cloud-text-to-speech-synthesize-speech-response
 - name: Speech Synthesis Request
   property_count: 3
   slug: speech-synthesis
@@ -182,26 +350,30 @@ jsonld:
   name: context Context
   property_count: 0
   slug: context
+- class_count: 23
+  name: Google Cloud Text To Speech Context
+  property_count: 57
+  slug: google-cloud-text-to-speech-context
 layout: provider
 modified: '2026-05-19'
 name: Google Cloud Text-To-Speech
 nav: Providers
 network: true
-overview: 'Google Cloud Text-To-Speech publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Text:synthesize API and Voices API. Tagged areas include Audio, Google Cloud, Machine Learning, Speech Synthesis, and Text-to-Speech.
+overview: 'Google Cloud Text-To-Speech is listed with 4 APIs on the [APIs.io](https://apis.io/) network, including Voices API, Cloud Text To Speech Operations API, Cloud Text To Speech Projects API, and 1 more. Tagged areas include Audio, Google Cloud, Machine Learning, Speech Synthesis, and Text-to-Speech.
 
 
-  The Google Cloud Text-To-Speech catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Text-To-Speech catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Cloud Text-To-Speech''s developer surface includes developer portal, getting-started guide, documentation, authentication, pricing, support, engineering blog, and 13 more developer resources.'
+  Google Cloud Text-To-Speech''s developer surface includes changelog, sandbox, authentication, developer portal, getting-started guide, documentation, pricing, and 40 more developer resources.'
 plans:
-- name: Google Cloud Text To Speech Plans Pricing
+- name: Google Cloud Text-To-Speech Plans Pricing
   plan_count: 14
   slug: google-cloud-text-to-speech-plans-pricing
-random_paper: 0
+random_paper: 12
 rate_limits:
-- limit_count: 5
-  name: Google Cloud Text To Speech Rate Limits
+- limit_count: 13
+  name: Google Cloud Text-To-Speech Rate Limits
   slug: google-cloud-text-to-speech-rate-limits
 rules:
 - authorship: generated
@@ -215,54 +387,101 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-text-to-speech-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Google Cloud Text-To-Speech API Rules
+  rule_count: 63
+  severity_counts:
+    error: 61
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-cloud-text-to-speech-rules
+scopes:
+- name: Google Cloud Text-To-Speech Scopes
+  scope_count: 1
+  slug: google-cloud-text-to-speech-scopes
+  summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 51.3
+  band: exemplar
+  composite: 72.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.91
+      facet: regulatory
+      mean: 17.9
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.25
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 71.7
-    catalog_earned_first_party: 12.0
-    catalog_gap: 43.4
+    artifact_dirs: 42
+    catalog_earned: 92.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 53.8
-    developer_ergonomics: 51.2
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 51.3
+    access_clarity: 74.5
+    contract_governance: 22.0
+    contract_quality: 79.6
+    developer_ergonomics: 67.3
+    discoverability: 89.3
+    operational_transparency: 78.6
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 2
+      marker_coverage: 66.7
+      total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/google-cloud-text-to-speech/google-cloud-text-to-speech-2026-06-20T182149.png
 security:
+- kind: authentication
+  name: Google Cloud Text-To-Speech Authentication
+  slug: google-cloud-text-to-speech-authentication
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Google Cloud Text To Speech Domain Security
+  name: Google Cloud Text-To-Speech Domain Security
   slug: google-cloud-text-to-speech-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Cloud Text To Speech Vulnerability Disclosure
+  name: Google Cloud Text-To-Speech Vulnerability Disclosure
   slug: google-cloud-text-to-speech-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: long-audio-synthesis
+  slug: google-cloud-text-to-speech-long-audio
+- name: synthesize-speech
+  slug: google-cloud-text-to-speech-synthesize-speech
 slug: google-cloud-text-to-speech
 tags:
 - Audio

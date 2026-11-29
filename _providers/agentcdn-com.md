@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: conformant
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: AgentCDN account and public APIs for video management and AI access
@@ -154,6 +158,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://agentcdn.com/terms
+- group: other
+  href: https://artifacts.apis.io/agentcdn-com/privacy/agentcdn-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentcdn-com-privacy-policy.yml
 created: '2026-10-31'
 description: AgentCDN provides a platform that makes video libraries usable by AI assistants. Their solution enables AI applications like ChatGPT or Claude to retrieve and play specific video segments in response to user queries, enhancing content accessibility and interaction. The service offers tools for video understanding, geo-targeting, SEO, and integration via APIs, targeting creators, brands, and developers looking to embed video intelligence into their products.
 image: https://agentcdn.com/og/home.png
@@ -168,31 +177,42 @@ overview: 'AgentCDN is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The AgentCDN catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  AgentCDN''s developer surface includes authentication, API reference, documentation, pricing, getting-started guide, support, and 17 more developer resources.'
+  AgentCDN''s developer surface includes authentication, API reference, documentation, pricing, getting-started guide, support, and 18 more developer resources.'
 plans:
-- name: Agentcdn Com Plans Pricing
+- name: AgentCDN Plans Pricing
   plan_count: 3
   slug: agentcdn-com-plans-pricing
-random_paper: 0
+random_paper: 4
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 47.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 45.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.16
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 33.3
-    discoverability: 67.0
-    operational_transparency: 18.4
-  previous_composite: 47.7
+    developer_ergonomics: 54.8
+    discoverability: 85.7
+    operational_transparency: 16.7
+  previous_composite: 47.2
   provenance:
     conformance: derived
     mcp: derived
@@ -201,25 +221,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Agentcdn Com Authentication
+  name: AgentCDN Authentication
   slug: agentcdn-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agentcdn Com Domain Security
+  name: AgentCDN Domain Security
   slug: agentcdn-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agentcdn Com Vulnerability Disclosure
+  name: AgentCDN Vulnerability Disclosure
   slug: agentcdn-com-vulnerability-disclosure
   summary_line: no policy recorded
 slug: agentcdn-com

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Accordo provides a developer portal at https://accordo.dev/developers.html but no public machine‑readable contract was found.
@@ -112,6 +116,11 @@ common:
   title: ''
   type: Website
   url: https://accordo.dev/
+- group: other
+  href: https://artifacts.apis.io/accordo-dev/privacy/accordo-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accordo-dev-privacy-policy.yml
 coverage:
   checked: '2026-10-31'
   detail: Developers page provides documentation but no OpenAPI, AsyncAPI, GraphQL, or MCP spec is publicly available.
@@ -158,8 +167,8 @@ overview: 'Accordo is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Accordo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Accordo''s developer surface includes sandbox, documentation, engineering blog, and 11 more developer resources.'
-random_paper: 15
+  Accordo''s developer surface includes sandbox, documentation, engineering blog, and 12 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -175,23 +184,40 @@ rules:
   slug: accordo-dev-rules
 score:
   band: emerging
-  composite: 15.9
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 21.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.12
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 23.5
-    developer_ergonomics: 9.5
-    discoverability: 48.2
+    contract_quality: 26.1
+    developer_ergonomics: 19.0
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 19.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 20.1
   provenance:
     conformance: derived
     contracts:
@@ -205,9 +231,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -215,7 +241,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Accordo Dev Domain Security
+  name: Accordo Domain Security
   slug: accordo-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: accordo-dev

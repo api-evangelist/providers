@@ -1,35 +1,34 @@
 ---
 access_model:
-  confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Open access
-  onboarding: open
-  pricing: unknown
+  confidence: high
+  label: Free · Open public API · No registration
+  onboarding: unknown
+  pricing: free
   public: true
   source:
-  - authentication
-  - security
+  - documentation
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Openprescribing Agentic Access
+  name: OpenPrescribing Agentic Access
   operation_count: 19
   slug: openprescribing-agentic-access
   summary_line: 19 operations
@@ -209,14 +209,14 @@ modified: '2026-09-16'
 name: OpenPrescribing
 nav: Providers
 network: true
-overview: 'OpenPrescribing publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Measures API, Reference API, Spending API, and 2 more. Tagged areas include Healthcare, United Kingdom, NHS, Prescribing, and Pharmacy.
+overview: 'OpenPrescribing publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Measures API, Reference API, Spending API, and 2 more. Tagged areas include Healthcare, United Kingdom, NHS, Prescribing, and Pharmacy.
 
 
   The OpenPrescribing catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   OpenPrescribing''s developer surface includes documentation, API reference, support, engineering blog, getting-started guide, authentication, and 21 more developer resources.'
-random_paper: 2
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -232,9 +232,25 @@ rules:
   slug: openprescribing-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    - against: base
+      contribution: -0.98
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 34.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.32
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -244,10 +260,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 45.6
+    contract_quality: 51.7
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -259,7 +275,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 32.4
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -275,9 +291,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -286,11 +302,11 @@ score:
 screenshot: https://apis.io/screenshots/openprescribing/openprescribing-2026-08-07T190634.png
 security:
 - kind: authentication
-  name: Openprescribing Authentication
+  name: OpenPrescribing Authentication
   slug: openprescribing-authentication
   summary_line: none · 0 schemes
 - kind: domain-security
-  name: Openprescribing Domain Security
+  name: OpenPrescribing Domain Security
   slug: openprescribing-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

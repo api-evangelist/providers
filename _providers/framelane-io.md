@@ -16,20 +16,23 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,16 +40,17 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.6
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Framelane renders video and runs AI media tasks via a REST API.
   name: Framelane API
   slug: framelane-api
-artifact_total: 7
+artifact_total: 8
 asyncapis:
 - description: ''
   name: Framelane Io Webhooks
@@ -167,6 +171,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://framelane.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/framelane-io/terms/framelane-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/framelane-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/framelane-io/privacy/framelane-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/framelane-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/framelane-io/eligibility/framelane-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/framelane-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/framelane-io/ai-preferences/framelane-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/framelane-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/framelane-io/data-license/framelane-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/framelane-io-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -184,6 +213,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: FrameLane provides a professional video editing and rendering API designed for AI agents. It enables developers to programmatically create, preview, and render high‑quality video content at scale, supporting 4K output in seconds. Built with Rust and GPU acceleration, the service offers a stateful timeline, extensive toolset, and flexible pricing for both beta users and enterprise customers. The platform aims to simplify video production workflows for AI‑driven applications, offering a robust MCP/SDK for seamless integration.
+finops:
+- has_sources: true
+  method: derived
+  name: framelane-io Finops
+  primary_unit: seat
+  service_category: ''
+  slug: framelane-io-finops
+  template: false
 image: https://framelane.io/logo.png
 layout: provider
 modified: '2026-10-30'
@@ -196,35 +233,52 @@ overview: 'framelane-io is listed with 1 API on the [APIs.io](https://apis.io/) 
   The framelane-io catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  framelane-io''s developer surface includes changelog, authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 18 more developer resources.'
+  framelane-io''s developer surface includes changelog, authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 23 more developer resources.'
 plans:
-- name: Framelane Io Plans Pricing
+- name: framelane-io Plans Pricing
   plan_count: 3
   slug: framelane-io-plans-pricing
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Framelane Io Rate Limits
+  name: framelane-io Rate Limits
   slug: framelane-io-rate-limits
 score:
   band: developing
-  composite: 40.4
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 48.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.68
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 61.0
+    artifact_dirs: 27
+    catalog_earned: 64.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 54.0
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 27.4
-    discoverability: 66.1
-    operational_transparency: 52.6
-  previous_composite: 49.0
+    developer_ergonomics: 42.9
+    discoverability: 73.2
+    operational_transparency: 59.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.4
   provenance:
     conformance: derived
     mcp: unknown
@@ -233,10 +287,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -244,15 +298,15 @@ score:
 screenshot: https://apis.io/screenshots/framelane-io/framelane-io-2026-11-03T132338.png
 security:
 - kind: authentication
-  name: Framelane Io Authentication
+  name: framelane-io Authentication
   slug: framelane-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Framelane Io Domain Security
+  name: framelane-io Domain Security
   slug: framelane-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Framelane Io Vulnerability Disclosure
+  name: framelane-io Vulnerability Disclosure
   slug: framelane-io-vulnerability-disclosure
   summary_line: no policy recorded
 slug: framelane-io

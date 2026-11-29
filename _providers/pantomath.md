@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -89,6 +93,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/pantomath-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/pantomath/terms/pantomath-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pantomath-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pantomath/privacy/pantomath-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pantomath-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pantomath/compliance/pantomath-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pantomath-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pantomath/eligibility/pantomath-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pantomath-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/pantomath/data-license/pantomath-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pantomath-data-license.yml
 created: '2026-07-17'
 description: Pantomath is an AI-powered Data Operations Center that monitors, manages, and automatically resolves issues across an organization's entire data analytics ecosystem. The platform combines 24/7 automated data monitoring, cross-platform data lineage and impact analysis, AI-driven incident detection, and autonomous root-cause analysis and remediation to deliver full self-resolution of issues across the data stack. Pantomath integrates with 60+ platforms spanning data warehouses (Snowflake, Redshift, BigQuery, Databricks), orchestration (Airflow, dbt, Astronomer), integration (Fivetran, Informatica, Matillion), BI/reporting (Power BI, Tableau, Looker, Sigma), and notification channels (Slack, Teams, PagerDuty). It exposes a first-party API-key-authenticated ingestion API and a published JavaScript SDK for sending custom real-time job and dataset logs. Backed by General Catalyst (Series B, $30M) and Snowflake Ventures.
 image: https://cdn.prod.website-files.com/62eb9994831f69b55dba91c3/6696bce927aee1c5c91cffd8_Pantomath_Observability_Logo.png
@@ -100,13 +129,24 @@ network: true
 overview: 'Pantomath is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Observability, Data Operations, Data Pipeline Monitoring, and Data Lineage.
 
 
-  Pantomath''s developer surface includes engineering blog, signup flow, authentication, and 8 more developer resources.'
-random_paper: 12
+  Pantomath''s developer surface includes engineering blog, signup flow, authentication, and 13 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 19.3
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 19.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.47
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -114,21 +154,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 19.3
+    operational_transparency: 4.8
+  previous_composite: 20.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

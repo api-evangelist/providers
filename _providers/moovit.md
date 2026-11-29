@@ -11,33 +11,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -125,6 +130,11 @@ collections:
   name: Moovit Public Transit APIs General TripPlan API
   slug: open-moovit-tripplan-api
 common:
+- group: other
+  href: https://artifacts.apis.io/moovit/capabilities/moovit-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/moovit-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/moovit/agentic-access/moovit-agentic-access.yml
   title: ''
@@ -301,14 +311,14 @@ modified: '2026-05-25'
 name: Moovit
 nav: Providers
 network: true
-overview: 'Moovit publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including General API, GTFSRealtime API, Lines API, and 6 more. Tagged areas include Transit, Public Transit, Mobility, Mobility As A Service, and MaaS.
+overview: 'Moovit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including General API, GTFSRealtime API, Lines API, and 6 more. Tagged areas include Transit, Public Transit, Mobility, Mobility As A Service, and MaaS.
 
 
   The Moovit catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Moovit''s developer surface includes authentication, developer portal, documentation, engineering blog, support, YouTube channel, and 31 more developer resources.'
-random_paper: 22
+  Moovit''s developer surface includes authentication, developer portal, documentation, engineering blog, support, YouTube channel, and 32 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -324,9 +334,20 @@ rules:
   slug: moovit-rules
 score:
   band: thin
-  composite: 27.7
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 29.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.29
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -336,11 +357,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 47.8
+    contract_quality: 52.0
     developer_ergonomics: 38.1
-    discoverability: 67.0
-    operational_transparency: 2.6
-  previous_composite: 27.7
+    discoverability: 67.9
+    operational_transparency: 4.8
+  previous_composite: 28.3
   provenance:
     agentic_access: derived
     contracts:
@@ -353,9 +374,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -91,6 +95,11 @@ collections:
   name: Aleo Node REST Blocks Transactions API
   slug: open-aleo-transactions-api
 common:
+- group: other
+  href: https://artifacts.apis.io/aleo/capabilities/aleo-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/aleo-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -229,6 +238,11 @@ common:
   title: ''
   type: DataModel
   url: data-model/aleo-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/aleo/privacy/aleo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aleo-privacy-policy.yml
 created: '2026-07-17'
 description: Aleo is a privacy-first, zero-knowledge Layer-1 blockchain for building fully private applications. Developers write smart contracts in Leo — a purpose-built language for zero-knowledge applications — compile them with snarkVM, and run them on the decentralized snarkOS network, keeping inputs, outputs, and program state private using zk-SNARK proofs while still being publicly verifiable. The ecosystem, developed by Provable (ProvableHQ), includes the Leo language and CLI, the snarkVM zkVM and snarkOS operating system, JavaScript/TypeScript and Python SDKs, a WASM runtime for in-browser proving, the Aleo Explorer, and a public node REST API for reading on-chain state and broadcasting transactions across mainnet and testnet. Aleo is a portfolio company of a16z.
 image: https://aleo.org/social.webp
@@ -237,14 +251,14 @@ modified: '2026-09-16'
 name: Aleo
 nav: Providers
 network: true
-overview: 'Aleo publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blocks API, Chain API, Network API, and 2 more. Tagged areas include Company, Blockchain, Zero Knowledge, Cryptography, and Privacy.
+overview: 'Aleo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Blocks API, Chain API, Network API, and 2 more. Tagged areas include Company, Blockchain, Zero Knowledge, Cryptography, and Privacy.
 
 
   The Aleo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aleo''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, sandbox, CLI, and 23 more developer resources.'
-random_paper: 9
+  Aleo''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, sandbox, CLI, and 25 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -260,9 +274,26 @@ rules:
   slug: aleo-rules
 score:
   band: developing
-  composite: 42.9
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.03
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -270,13 +301,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 45.3
-    developer_ergonomics: 76.8
+    contract_quality: 49.3
+    developer_ergonomics: 80.4
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 42.9
+    operational_transparency: 33.3
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,9 +323,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

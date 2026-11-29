@@ -12,7 +12,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +20,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Casemagic Ai Agentic Access
+  name: CaseMagic Agentic Access
   operation_count: 1
   slug: casemagic-ai-agentic-access
   summary_line: 1 operation · 1 acting
@@ -137,6 +140,26 @@ common:
   title: ''
   type: Website
   url: https://casemagic.ai/
+- group: commercial
+  href: https://artifacts.apis.io/casemagic-ai/terms/casemagic-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/casemagic-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/casemagic-ai/privacy/casemagic-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/casemagic-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/casemagic-ai/eligibility/casemagic-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/casemagic-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/casemagic-ai/ai-preferences/casemagic-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/casemagic-ai-ai-preferences.yml
 created: '2026-11-04'
 description: CaseMagic provides free public access to federal court case information, allowing users to search by case number, view captions, judges, status, and latest filings without a PACER login. It offers email alerts for new filings and aims to increase transparency in the US federal court system.
 image: https://casemagic.ai/opengraph-image?12a60b36cfbac523
@@ -151,12 +174,12 @@ overview: 'CaseMagic publishes 1 API contract indexed on the [APIs.io](https://a
   The CaseMagic catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CaseMagic''s developer surface includes support, pricing, and 16 more developer resources.'
+  CaseMagic''s developer surface includes support, pricing, and 20 more developer resources.'
 plans:
-- name: Casemagic Ai Plans Pricing
+- name: CaseMagic Plans Pricing
   plan_count: 3
   slug: casemagic-ai-plans-pricing
-random_paper: 20
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -171,22 +194,47 @@ rules:
     warn: 1
   slug: casemagic-ai-rules
 score:
-  band: thin
-  composite: 35.8
+  band: developing
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.01
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 48.5
     catalog_earned_first_party: 12.0
     catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 49.6
-    developer_ergonomics: 2.4
-    discoverability: 57.1
-    operational_transparency: 5.3
+    contract_quality: 53.3
+    developer_ergonomics: 4.8
+    discoverability: 64.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -201,22 +249,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Casemagic Ai Domain Security
+  name: CaseMagic Domain Security
   slug: casemagic-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Casemagic Ai Trust Center
+  name: CaseMagic Trust Center
   slug: casemagic-ai-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA
+  summary_line: trust center published
 slug: casemagic-ai
 tags:
 - Legal Tech

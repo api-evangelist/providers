@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: served
-    consent_identity: true
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 74.4
-  scored_at: '2026-11-06'
+  score: 73.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Agent Ready Dev Agentic Access
+  name: Agent Ready Agentic Access
   operation_count: 8
   slug: agent-ready-dev-agentic-access
   summary_line: 8 operations · 4 acting
@@ -64,23 +68,49 @@ apis:
   baseurl_source: declared
   description: The MCP API from Agent Ready — 1 operation(s) for mcp.
   name: Agent Ready MCP API
+  phrasing_intents:
+  - id: scanMcp
+    intent: Score an MCP server over Streamable HTTP
+    question: How do I grade an MCP server's tools, resources and prompts against MCP best practices?
+  phrasing_ops: 1
   slug: agent-ready-dev-mcp-api
 - baseURL: https://agent-ready.dev/api/v1/mcp
   baseurl_source: declared
+  conformant_ops: 1
   description: The NLWeb API from Agent Ready — 1 operation(s) for nlweb.
   name: Agent Ready NL Web API
+  phrasing_intents:
+  - id: askGet
+    intent: Ask a natural-language question over Agent Ready content
+    question: Can I ask a natural-language question about Agent Ready's methodology or specs?
+  - id: askPost
+    intent: Ask a natural language question over JSON
+    question: Can I ask a question against the NLWeb corpus over JSON instead of the GET form?
+  phrasing_ops: 2
   slug: agent-ready-dev-nlweb-api
 - baseURL: https://agent-ready.dev/api/v1/mcp
   baseurl_source: declared
   description: The Scans API from Agent Ready — 3 operation(s) for scans.
   name: Agent Ready Scans API
+  phrasing_intents:
+  - id: startScan
+    intent: Start a scan
+    question: How do I queue a scan of a URL?
+  - id: listScans
+    intent: List recent scans
+    question: Which scans have I run recently?
+  - id: getScan
+    intent: Get a scan's results
+    question: What did a scan find?
+  - id: x402ScanChallenge
+    intent: Probe the paid scan challenge
+    question: What does the paid scan endpoint return before I pay?
+  - id: x402Scan
+    intent: Run a paid scan
+    question: How do I pay for a scan with x402?
+  phrasing_ops: 5
   slug: agent-ready-dev-scans-api
-- baseURL: https://agent-ready.dev/api/v1/mcp
-  baseurl_source: declared
-  description: The X402 API from Agent Ready — 1 operation(s) for x402.
-  name: Agent Ready X402 API
-  slug: agent-ready-dev-x402-api
-artifact_total: 21
+artifact_total: 20
 common:
 - group: other
   href: https://artifacts.apis.io/agent-ready-dev/capabilities/agent-ready-dev-capability-edges.yml
@@ -296,12 +326,32 @@ common:
   title: ''
   type: Subprocessors
   url: https://agent-ready.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/agent-ready-dev/terms/agent-ready-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agent-ready-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agent-ready-dev/privacy/agent-ready-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agent-ready-dev-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/agent-ready-dev/deprecation/agent-ready-dev-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/agent-ready-dev-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agent-ready-dev/eligibility/agent-ready-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agent-ready-dev-eligibility.yml
 created: '2026-09-19'
 description: Agent Ready (agent-ready.dev) is an independent AI agent-readability scanner built and maintained by Mark Lavercombe. It scores any public website against the Vercel Agent Readability Spec, the llmstxt.org specification and the agent-protocol manifests (MCP server cards, A2A agent cards, agents.json, agent-permissions.json, UCP, ACP, x402, MPP, AP2, NLWeb, RFC 9727 API catalog, Web Bot Auth, Agent Skills Discovery) — 72 checks plus a separate 23-check WCAG 2.2 accessibility sub-score — and returns a 0-100 score with per-check remediation. The same scanner is exposed as an OpenAPI 3.1 REST API at https://agent-ready.dev/api/v1 (Pro API keys, Idempotency-Key on writes, RFC 8594 Sunset policy), a hosted Streamable HTTP MCP server at /api/v1/mcp plus a no-auth MCP Apps endpoint, an A2A 1.0 agent card, a stdio MCP package and CLI on npm, JavaScript and Python client SDKs, a GitHub Action, and pay-per-scan x402/MPP micropayments in USDC on Base. Free ($0) and Pro ($19/month) plans.
 finops:
 - has_sources: true
   method: derived
-  name: Agent Ready Dev Finops
+  name: Agent Ready Finops
   primary_unit: scan
   service_category: ''
   slug: agent-ready-dev-finops
@@ -319,24 +369,24 @@ modified: '2026-09-19'
 name: Agent Ready
 nav: Providers
 network: true
-overview: 'Agent Ready publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including MCP API, NL Web API, Scans API, and 3 more. Tagged areas include Agents, Agent Readiness, Website Scanning, Developer Tools, and MCP.
+overview: 'Agent Ready publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including MCP API, NL Web API, Scans API, and 2 more. Tagged areas include Agents, Agent Readiness, Website Scanning, Developer Tools, and MCP.
 
 
   The Agent Ready catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agent Ready''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, CLI, and 39 more developer resources.'
+  Agent Ready''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, CLI, and 43 more developer resources.'
 plans:
-- name: Agent Ready Dev Plans Pricing
+- name: Agent Ready Plans Pricing
   plan_count: 4
   slug: agent-ready-dev-plans-pricing
-- name: Agent Ready Dev Price Estimates
+- name: Agent Ready Price Estimates
   plan_count: 0
   slug: agent-ready-dev-price-estimates
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Agent Ready Dev Rate Limits
+  name: Agent Ready Rate Limits
   slug: agent-ready-dev-rate-limits
 rules:
 - authorship: generated
@@ -352,28 +402,45 @@ rules:
     warn: 5
   slug: agent-ready-dev-rules
 scopes:
-- name: Agent Ready Dev Scopes
+- name: Agent Ready Scopes
   scope_count: 4
   slug: agent-ready-dev-scopes
   summary_line: 4 scopes
 score:
-  band: strong
-  composite: 56.9
+  band: exemplar
+  composite: 70.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.62
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 54.4
-    developer_ergonomics: 61.9
-    discoverability: 80.0
-    operational_transparency: 30.3
+    contract_quality: 65.7
+    developer_ergonomics: 83.3
+    discoverability: 90.0
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -381,14 +448,14 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 67.9
+  previous_composite: 70.6
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 75.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 75.0
       total: 4
     mcp: first-party
     skills: first-party
@@ -401,21 +468,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/agent-ready-dev/agent-ready-dev-2026-10-11T093045.png
 security:
 - kind: authentication
-  name: Agent Ready Dev Authentication
+  name: Agent Ready Authentication
   slug: agent-ready-dev-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Agent Ready Dev Domain Security
+  name: Agent Ready Domain Security
   slug: agent-ready-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4
@@ -436,7 +503,7 @@ tags:
 - Developer Tools
 - MCP
 - A2A
-- Llms.txt
+- llms.txt
 - x402
 - NLWeb
 - Accessibility

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,16 +38,17 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: On-chain market data API providing asset, token, and price information across multiple chains.
   name: Serialized Data API
   slug: serialized-data-api
-artifact_total: 8
+artifact_total: 9
 asyncapis:
 - description: ''
   name: Serialized Xyz Webhooks
@@ -170,8 +174,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://serialized.xyz/privacy
+- group: commercial
+  href: https://artifacts.apis.io/serialized-xyz/terms/serialized-xyz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/serialized-xyz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/serialized-xyz/privacy/serialized-xyz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/serialized-xyz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/serialized-xyz/eligibility/serialized-xyz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/serialized-xyz-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/serialized-xyz/data-license/serialized-xyz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/serialized-xyz-data-license.yml
 created: '2026-10-28'
 description: Serialized provides on‑chain market data and token security APIs. It offers real‑time price, metadata, wallet activity, and AI‑driven token code analysis across multiple EVM and Solana chains. The platform serves trading apps, terminals, and wallets with high‑performance REST and WebSocket endpoints, detailed documentation, and flexible pricing plans for developers and enterprises.
+finops:
+- has_sources: true
+  method: derived
+  name: Serialized Finops
+  primary_unit: ''
+  service_category: ''
+  slug: serialized-xyz-finops
+  template: true
 image: https://serialized.xyz/assets/img/og.png
 jsonld:
 - class_count: 20
@@ -189,12 +221,12 @@ overview: 'Serialized publishes 1 API contract indexed on the [APIs.io](https://
   The Serialized catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Serialized''s developer surface includes authentication, signup flow, pricing, documentation, API reference, getting-started guide, support, and 19 more developer resources.'
+  Serialized''s developer surface includes authentication, signup flow, pricing, documentation, API reference, getting-started guide, support, and 23 more developer resources.'
 plans:
-- name: Serialized Xyz Plans Pricing
+- name: Serialized Plans Pricing
   plan_count: 5
   slug: serialized-xyz-plans-pricing
-random_paper: 12
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -210,23 +242,40 @@ rules:
   slug: serialized-xyz-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.05
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 65.8
     catalog_earned_first_party: 12.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 53.2
-    developer_ergonomics: 35.1
+    developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 48.7
+    operational_transparency: 7.1
+  previous_composite: 50.1
   provenance:
     conformance: derived
     mcp: derived
@@ -236,21 +285,21 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/serialized-xyz/serialized-xyz-2026-11-03T143041.png
 security:
 - kind: authentication
-  name: Serialized Xyz Authentication
+  name: Serialized Authentication
   slug: serialized-xyz-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Serialized Xyz Domain Security
+  name: Serialized Domain Security
   slug: serialized-xyz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

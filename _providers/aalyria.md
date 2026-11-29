@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 16.7
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The Northbound Interface allows humans or applications to define and orchestrate a Spacetime network. It carries the Model API (NMTS entities and relationships describing platforms, antennas, interfac
@@ -181,6 +185,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aalyria-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/aalyria/terms/aalyria-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aalyria-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aalyria/privacy/aalyria-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aalyria-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/aalyria/deprecation/aalyria-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/aalyria-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aalyria/eligibility/aalyria-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aalyria-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aalyria/data-license/aalyria-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aalyria-data-license.yml
 created: '2026-08-02'
 description: 'Aalyria Technologies builds software and hardware for operating resilient, high-throughput networks in motion across space, air, land and sea. Its flagship platform, Spacetime, is a temporospatial software-defined networking (SDN) system that models the time-dynamic position and orientation of satellites, aircraft, ships and ground stations, then continuously plans, schedules and steers the links between them. Spacetime is programmable through three open, Apache-2.0 licensed gRPC/Protocol Buffers APIs published at github.com/aalyria/api: a Northbound Interface (NBI) for defining and orchestrating the network model and provisioning traffic-engineering policies, a Southbound Interface (SBI, also called CDPI) through which participating devices receive schedule updates and push telemetry, and a Federation (East-West) API through which peer network operators request and supply interconnections and capacity. Aalyria also produces Tightbeam, a free-space optical communications system.
   The company was spun out of Alphabet in 2022, carrying technology developed for Project Loon and Taara.'
@@ -193,13 +222,24 @@ network: true
 overview: 'Aalyria is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Networking, Satellite, Space, and Telecommunications.
 
 
-  Aalyria''s developer surface includes documentation, API reference, getting-started guide, authentication, support, CLI, changelog, and 21 more developer resources.'
-random_paper: 19
+  Aalyria''s developer surface includes documentation, API reference, getting-started guide, authentication, support, CLI, changelog, and 26 more developer resources.'
+random_paper: 11
 score:
   band: thin
-  composite: 36.3
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    base: 39.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.01
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -207,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 70.8
     discoverability: 78.6
-    operational_transparency: 26.3
-  previous_composite: 36.3
+    operational_transparency: 31.0
+  previous_composite: 39.0
   provenance:
     conformance: derived
     mcp: derived
@@ -223,9 +263,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

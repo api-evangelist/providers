@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-06'
+  score: 8.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'REST API for ambient clinical documentation: upload audio or open a WebSocket stream, generate structured SOAP / custom-template clinical notes, extract medical codes (ICD-10, CPT, SNOMED), and receiv'
@@ -176,6 +180,31 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/sullyai
+- group: commercial
+  href: https://artifacts.apis.io/sully-ai/terms/sully-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sully-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sully-ai/privacy/sully-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sully-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sully-ai/eligibility/sully-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sully-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sully-ai/ai-preferences/sully-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sully-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sully-ai/data-license/sully-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sully-ai-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Documentation exists but no OpenAPI/AsyncAPI/GraphQL spec was found.
@@ -196,35 +225,46 @@ network: true
 overview: 'Sully AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Health Tech, Medical AI, Clinical AI, and AI Scribe.
 
 
-  Sully AI''s developer surface includes pricing, getting-started guide, changelog, documentation, engineering blog, support, GitHub presence, and 23 more developer resources.'
+  Sully AI''s developer surface includes pricing, getting-started guide, changelog, documentation, engineering blog, support, GitHub presence, and 28 more developer resources.'
 plans:
-- name: Sully Ai Plans Pricing
+- name: Sully AI Plans Pricing
   plan_count: 5
   slug: sully-ai-plans-pricing
-random_paper: 0
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Sully Ai Rate Limits
+  name: Sully AI Rate Limits
   slug: sully-ai-rate-limits
 score:
-  band: thin
-  composite: 35.6
+  band: developing
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 12.1
+      score: 19.5
+      weight: 0.15
+    base: 44.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.92
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 46.4
-    discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 43.8
+    developer_ergonomics: 57.1
+    discoverability: 83.9
+    operational_transparency: 54.8
+  previous_composite: 45.9
   provenance:
     mcp: derived
   regulatory:
@@ -232,10 +272,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -243,11 +283,11 @@ score:
 screenshot: https://apis.io/screenshots/sully-ai/sully-ai-2026-06-20T194647.png
 security:
 - kind: domain-security
-  name: Sully Ai Domain Security
+  name: Sully AI Domain Security
   slug: sully-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Sully Ai Trust Center
+  name: Sully AI Trust Center
   slug: sully-ai-trust-center
   summary_line: SOC 2, ISO 27001
 slug: sully-ai

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -70,38 +74,50 @@ modified: '2026-04-28'
 name: mod_perl
 nav: Providers
 network: true
-overview: 'mod_perl is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Apache, Perl, Web Server, and CGI.
+overview: 'mod_perl is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Apache, Mod Perl, Perl, Web Server, and CGI.
 
 
   mod_perl''s developer surface includes documentation and 4 more developer resources.'
-random_paper: 10
+random_paper: 18
 score:
   band: minimal
-  composite: 6.5
+  composite: 7.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 7.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.19
   coverage:
     artifact_dirs: 3
-    catalog_earned: 17.0
+    catalog_earned: 22.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 98.0
+    catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.9
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
-    discoverability: 30.4
-    operational_transparency: 15.8
-  previous_composite: 6.5
+    discoverability: 39.3
+    operational_transparency: 14.3
+  previous_composite: 6.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -110,16 +126,17 @@ score:
 screenshot: https://apis.io/screenshots/mod_perl/mod_perl-2026-06-20T185643.png
 security:
 - kind: domain-security
-  name: Mod_Perl Domain Security
+  name: mod_perl Domain Security
   slug: mod_perl-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mod_Perl Vulnerability Disclosure
+  name: mod_perl Vulnerability Disclosure
   slug: mod_perl-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: mod_perl
 tags:
 - Apache
+- Mod Perl
 - Perl
 - Web Server
 - CGI

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The GoSite developer API, marketed at developers.gosite.com in two families — Business Growth APIs (online presence, listings, lead generation) and Business Management APIs (scheduling, invoicing, pay
@@ -121,6 +125,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/gosite-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/gosite/terms/gosite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gosite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gosite/privacy/gosite-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gosite-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gosite/eligibility/gosite-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gosite-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gosite/ai-preferences/gosite-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gosite-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gosite/data-license/gosite-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gosite-data-license.yml
 coverage:
   checked: '2026-08-22'
   detail: GoSite's developer portal requires a paid GoSite customer account plus an approved "request API access" form before it will issue the API key needed to view its Swagger reference, and the reference host that form points at (https://api.developers.gosite.com/docs/) has additionally gone to nginx 502 Bad Gateway on every path, so no contract is reachable even to a would-be applicant.
@@ -147,21 +176,32 @@ network: true
 overview: 'GoSite is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Small Business, Local Services, Website Builder, and Reputation Management.
 
 
-  GoSite''s developer surface includes getting-started guide, documentation, support, engineering blog, pricing, signup flow, authentication, and 10 more developer resources.'
+  GoSite''s developer surface includes getting-started guide, documentation, support, engineering blog, pricing, signup flow, authentication, and 15 more developer resources.'
 plans:
-- name: Gosite Plans Pricing
+- name: GoSite Plans Pricing
   plan_count: 2
   slug: gosite-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Gosite Rate Limits
+  name: GoSite Rate Limits
   slug: gosite-rate-limits
 score:
   band: thin
-  composite: 28.2
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 19.5
+      score: 12.5
+      weight: 0.15
+    base: 28.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.04
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -169,21 +209,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 50.0
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 28.2
+  previous_composite: 27.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -192,11 +233,11 @@ score:
 screenshot: https://apis.io/screenshots/gosite/gosite-2026-09-02T145626.png
 security:
 - kind: authentication
-  name: Gosite Authentication
+  name: GoSite Authentication
   slug: gosite-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Gosite Domain Security
+  name: GoSite Domain Security
   slug: gosite-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: gosite

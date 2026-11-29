@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Discgolfapi Agentic Access
+  name: DiscGolfAPI Agentic Access
   operation_count: 6
   slug: discgolfapi-agentic-access
   summary_line: 6 operations
@@ -49,6 +53,7 @@ api_count: 1
 apis:
 - baseURL: https://io.discgolfapi.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Country coverage index.
   name: DiscGolfAPI Countries API
   slug: discgolfapi-countries-api
@@ -64,11 +69,13 @@ apis:
   slug: discgolfapi-metadata-api
 - baseURL: https://io.discgolfapi.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Region, state and subdivision coverage index.
   name: DiscGolfAPI Regions API
   slug: discgolfapi-regions-api
 - baseURL: https://io.discgolfapi.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Recent public data updates.
   name: DiscGolfAPI Updates API
   slug: discgolfapi-updates-api
@@ -175,22 +182,32 @@ common:
   title: ''
   type: Use Our Data
   url: https://discgolfapi.com/use-our-data/
+- group: commercial
+  href: https://artifacts.apis.io/discgolfapi/terms/discgolfapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/discgolfapi-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/discgolfapi/data-license/discgolfapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/discgolfapi-data-license.yml
 created: '2026-05-03'
 description: DiscGolfAPI is a free, read-only public API that publishes structured JSON data about disc golf courses for developers, clubs, publishers, apps, and AI systems. It provides machine-readable course records with names, locations, countries, regions, hole counts where known, coordinates where available, operational and access fields, confidence and verification signals, update timestamps, and attribution/licence metadata. DiscGolfAPI is infrastructure and reference data — not a review site, rating platform, or social network.
 examples:
 - key_count: 4
-  name: Discgolfapi Get Course Example
+  name: DiscGolfAPI Get Course Example
   slug: discgolfapi-get-course-example
 - key_count: 4
-  name: Discgolfapi List Courses Example
+  name: DiscGolfAPI List Courses Example
   slug: discgolfapi-list-courses-example
 - key_count: 4
-  name: Discgolfapi Manifest Example
+  name: DiscGolfAPI Manifest Example
   slug: discgolfapi-manifest-example
 finops:
 - has_sources: false
   method: generated
-  name: Discgolfapi Finops
+  name: DiscGolfAPI Finops
   primary_unit: request
   service_category: Open Data API
   slug: discgolfapi-finops
@@ -204,7 +221,7 @@ json_schemas:
   property_count: 7
   slug: discgolfapi-manifest
 json_structures:
-- name: Discgolfapi Course Structure
+- name: DiscGolfAPI Course Structure
   property_count: 0
   slug: discgolfapi-course-structure
 jsonld:
@@ -217,21 +234,21 @@ modified: '2026-05-19'
 name: DiscGolfAPI
 nav: Providers
 network: true
-overview: 'DiscGolfAPI publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Countries API, Courses API, Metadata API, and 2 more. Tagged areas include Disc Golf, Sports, Courses, Open Data, and Recreation.
+overview: 'DiscGolfAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Countries API, Courses API, Metadata API, and 2 more. Tagged areas include Disc Golf, Sports, Courses, Open Data, and Recreation.
 
 
   The DiscGolfAPI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  DiscGolfAPI''s developer surface includes documentation, changelog, and 17 more developer resources.'
+  DiscGolfAPI''s developer surface includes documentation, changelog, and 19 more developer resources.'
 plans:
-- name: Discgolfapi Plans Pricing
+- name: DiscGolfAPI Plans Pricing
   plan_count: 2
   slug: discgolfapi-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 2
-  name: Discgolfapi Rate Limits
+  name: DiscGolfAPI Rate Limits
   slug: discgolfapi-rate-limits
 rules:
 - authorship: generated
@@ -258,24 +275,35 @@ rules:
     warn: 8
   slug: discgolfapi-rules
 score:
-  band: thin
-  composite: 36.8
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 13.3
+      score: 20.6
+      weight: 0.15
+    base: 38.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.86
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 27.3
-    contract_quality: 65.9
+    contract_quality: 74.2
     developer_ergonomics: 9.5
-    discoverability: 67.9
-    operational_transparency: 31.6
-  previous_composite: 35.4
+    discoverability: 75.0
+    operational_transparency: 28.6
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
     contracts:
@@ -289,8 +317,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -299,11 +327,11 @@ score:
 screenshot: https://apis.io/screenshots/discgolfapi/discgolfapi-2026-06-20T180032.png
 security:
 - kind: domain-security
-  name: Discgolfapi Domain Security
+  name: DiscGolfAPI Domain Security
   slug: discgolfapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Discgolfapi Vulnerability Disclosure
+  name: DiscGolfAPI Vulnerability Disclosure
   slug: discgolfapi-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: discgolfapi

@@ -1,49 +1,53 @@
 ---
 access_model:
-  confidence: high
-  label: Paid
+  confidence: medium
+  label: Enterprise
   onboarding: unknown
-  pricing: paid
+  pricing: enterprise
   public: false
   source:
-  - plans
   - authentication
   - scopes
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
+    agent_card: conformant
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: derived
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 50.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Sap Bydesign Agentic Access
+  name: SAP Business ByDesign Agentic Access
   operation_count: 26
   slug: sap-bydesign-agentic-access
   summary_line: 26 operations · 7 acting
@@ -98,7 +102,7 @@ apis:
   description: Manage inbound and outbound deliveries, goods receipts, goods issues, and production orders.
   name: SAP Business ByDesign Supply Chain API
   slug: sap-bydesign-supply-chain-api
-artifact_total: 29
+artifact_total: 47
 collections:
 - collection_type: open
   name: SAP Business ByDesign OData Analytics API
@@ -125,6 +129,105 @@ collections:
   name: SAP Business ByDesign OData Analytics Supply Chain API
   slug: open-sap-bydesign-supply-chain-api
 common:
+- group: design
+  href: https://artifacts.apis.io/sap-bydesign/rules/sap-bydesign-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-bydesign-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-bydesign/json-ld/sap-bydesign-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/sap-bydesign-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/sap-bydesign/vocabulary/sap-bydesign-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/sap-bydesign-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/sap-bydesign/data-model/sap-bydesign-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sap-bydesign-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/sap-bydesign/security/sap-bydesign-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/sap-bydesign-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/sap-bydesign/errors/sap-bydesign-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sap-bydesign-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sap-bydesign/conformance/sap-bydesign-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sap-bydesign-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sap-bydesign/llms/sap-bydesign-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sap-bydesign-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sap-bydesign/a2a/sap-bydesign-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/sap-bydesign-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/sap-bydesign/well-known/sap-bydesign-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-bydesign-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-bydesign/well-known/sap-bydesign-partners-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-bydesign-partners-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-bydesign/well-known/sap-bydesign-partner-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-bydesign-partner-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-bydesign/well-known/sap-bydesign-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-bydesign-help-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-bydesign/well-known/sap-bydesign-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-bydesign-developers-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-bydesign/well-known/sap-bydesign-developer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-bydesign-developer-security.txt
+- group: agent
+  href: https://artifacts.apis.io/sap-bydesign/well-known/sap-bydesign-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sap-bydesign-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sap-bydesign/hosts/sap-bydesign-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sap-bydesign-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/sap-bydesign/integrations/sap-bydesign-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/sap-bydesign-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/sap-bydesign/vendors/sap-bydesign-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sap-bydesign-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.sap.com/docs/SAP_BUSINESS_BYDESIGN/2754875d2d2a403f95e58a41a9c7d6de/9aedf29086611014a195a2585ec2eed9.html
 - group: other
   href: https://artifacts.apis.io/sap-bydesign/capabilities/sap-bydesign-capability-edges.yml
   title: ''
@@ -179,10 +282,6 @@ common:
   title: ''
   type: Blog
   url: https://community.sap.com/t5/c-khhcw49343/SAP+Business+ByDesign/pd-p/01200615320800000691
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://www.sap.com/products/erp/business-bydesign/pricing.html
 - group: operate
   title: ''
   type: StatusPage
@@ -196,11 +295,6 @@ common:
   title: ''
   type: Plans
   url: plans/sap-bydesign-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/sap-bydesign/rate-limits/sap-bydesign-rate-limits.yml
-  title: ''
-  type: RateLimits
-  url: rate-limits/sap-bydesign-rate-limits.yml
 - group: commercial
   href: https://artifacts.apis.io/sap-bydesign/finops/sap-bydesign-finops.yml
   title: ''
@@ -211,13 +305,69 @@ description: SAP Business ByDesign is a cloud ERP solution for midmarket compani
 finops:
 - has_sources: false
   method: generated
-  name: Sap Bydesign Finops
+  name: SAP Business ByDesign Finops
   primary_unit: ''
   service_category: ''
   slug: sap-bydesign-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sap-bydesign.png
+json_schemas:
+- name: CustomerInvoice
+  property_count: 8
+  slug: sap-bydesign-customer-invoice
+- name: CustomerQuoteCreate
+  property_count: 3
+  slug: sap-bydesign-customer-quote-create
+- name: CustomerQuote
+  property_count: 8
+  slug: sap-bydesign-customer-quote
+- name: HouseBankAccount
+  property_count: 5
+  slug: sap-bydesign-house-bank-account
+- name: InboundDeliveryCreate
+  property_count: 2
+  slug: sap-bydesign-inbound-delivery-create
+- name: InboundDelivery
+  property_count: 5
+  slug: sap-bydesign-inbound-delivery
+- name: Lead
+  property_count: 6
+  slug: sap-bydesign-lead
+- name: MaterialCreate
+  property_count: 4
+  slug: sap-bydesign-material-create
+- name: Material
+  property_count: 9
+  slug: sap-bydesign-material
+- name: ODataServiceDocument
+  property_count: 1
+  slug: sap-bydesign-odata-service-document
+- name: Opportunity
+  property_count: 8
+  slug: sap-bydesign-opportunity
+- name: OutboundDelivery
+  property_count: 5
+  slug: sap-bydesign-outbound-delivery
+- name: Payment
+  property_count: 6
+  slug: sap-bydesign-payment
+- name: Project
+  property_count: 7
+  slug: sap-bydesign-project
+- name: PurchaseOrder
+  property_count: 7
+  slug: sap-bydesign-purchase-order
+- name: SalesOrder
+  property_count: 9
+  slug: sap-bydesign-sales-order
+- name: SupplierInvoice
+  property_count: 7
+  slug: sap-bydesign-supplier-invoice
 jsonld:
+- class_count: 18
+  name: Sap Bydesign Context
+  property_count: 43
+  slug: sap-bydesign-context
 - class_count: 0
   name: Sap Bydesign Context
   property_count: 0
@@ -227,21 +377,21 @@ modified: '2026-08-21'
 name: SAP Business ByDesign
 nav: Providers
 network: true
-overview: 'SAP Business ByDesign publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, CRM API, Financials API, and 8 more. Tagged areas include ERP, Cloud, Mid-Market, Finance, and CRM.
+overview: 'SAP Business ByDesign publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Analytics API, CRM API, Financials API, and 8 more. Tagged areas include ERP, Cloud, Mid-Market, Finance, and CRM.
 
 
-  The SAP Business ByDesign catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The SAP Business ByDesign catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  SAP Business ByDesign''s developer surface includes authentication, documentation, engineering blog, pricing, and 14 more developer resources.'
+  SAP Business ByDesign''s developer surface includes getting-started guide, authentication, documentation, engineering blog, and 32 more developer resources.'
 plans:
-- name: Sap Bydesign Plans Pricing
-  plan_count: 4
+- name: SAP Business ByDesign Plans Pricing
+  plan_count: 0
   slug: sap-bydesign-plans-pricing
-random_paper: 22
+random_paper: 0
 rate_limits:
-- limit_count: 3
-  name: Sap Bydesign Rate Limits
+- limit_count: 0
+  name: SAP Business ByDesign Rate Limits
   slug: sap-bydesign-rate-limits
 rules:
 - authorship: generated
@@ -257,44 +407,63 @@ rules:
     warn: 6
   slug: sap-bydesign-rules
 scopes:
-- name: Sap Bydesign Scopes
+- name: SAP Business ByDesign Scopes
   scope_count: 1
   slug: sap-bydesign-scopes
   summary_line: 1 scope · clientCredentials/saml2Bearer
 score:
-  band: thin
-  composite: 36.6
+  band: developing
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.68
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 52.5
+    artifact_dirs: 32
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -3.1
   facets:
-    access_clarity: 18.4
-    contract_governance: 13.6
-    contract_quality: 51.4
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 36.6
+    access_clarity: 0.0
+    contract_governance: 22.0
+    contract_quality: 67.4
+    developer_ergonomics: 42.9
+    discoverability: 83.9
+    operational_transparency: 33.3
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -302,15 +471,15 @@ score:
 screenshot: https://apis.io/screenshots/sap-bydesign/sap-bydesign-2026-06-20T193421.png
 security:
 - kind: authentication
-  name: Sap Bydesign Authentication
+  name: SAP Business ByDesign Authentication
   slug: sap-bydesign-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Sap Bydesign Domain Security
+  name: SAP Business ByDesign Domain Security
   slug: sap-bydesign-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sap Bydesign Vulnerability Disclosure
+  name: SAP Business ByDesign Vulnerability Disclosure
   slug: sap-bydesign-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: sap-bydesign

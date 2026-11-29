@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 0
@@ -79,6 +83,7 @@ apis:
   slug: fordefi-blockchains-api
 - baseURL: https://api.fordefi.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Enclave Keys API from Fordefi — 1 operation(s) for enclave keys.
   name: Fordefi Enclave Keys API
   slug: fordefi-enclave-keys-api
@@ -349,6 +354,36 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/fordefi-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/fordefi/terms/fordefi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fordefi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fordefi/privacy/fordefi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fordefi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fordefi/compliance/fordefi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fordefi-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fordefi/eligibility/fordefi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fordefi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fordefi/ai-preferences/fordefi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fordefi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fordefi/data-license/fordefi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fordefi-data-license.yml
 created: '2026-07-17'
 description: Fordefi is an institutional MPC (multi-party computation) wallet and digital-asset security platform for DeFi, trading, and on-chain payments. Its developer API lets teams programmatically create vaults across 10+ blockchain families (EVM, Bitcoin, Solana, Cosmos and more), manage addresses and assets, and build, approve, sign, and broadcast transactions under a policy engine with built-in AML screening and audit logging. Authentication combines a Bearer JWT access token with ECDSA (NIST P-256) request signing by a registered API Signer; state-changing calls support idempotency and a signed webhook event surface for real-time monitoring. Fordefi is SOC 2 Type II certified. This profile was enriched by the API Evangelist pipeline from Fordefi's public OpenAPI and developer documentation.
 image: https://cdn.prod.website-files.com/634ff29071ccb50e6fb7f68e/6368e19b2728473fafde3adb_fordefi.jpeg
@@ -357,14 +392,14 @@ modified: '2026-10-06'
 name: Fordefi
 nav: Providers
 network: true
-overview: 'Fordefi publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address Book API, Assets API, Audit Log API, and 14 more. Tagged areas include Company, Security, Cryptocurrency, Digital Assets, and Wallets.
+overview: 'Fordefi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Address Book API, Assets API, Audit Log API, and 14 more. Tagged areas include Company, Security, Cryptocurrency, Digital Assets, and Wallets.
 
 
   The Fordefi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fordefi''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, changelog, authentication, and 28 more developer resources.'
-random_paper: 15
+  Fordefi''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, changelog, authentication, and 34 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -380,23 +415,40 @@ rules:
   slug: fordefi-rules
 score:
   band: strong
-  composite: 56.6
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 56.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.51
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 63.8
+    contract_quality: 66.2
     developer_ergonomics: 62.5
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 55.2
+    operational_transparency: 47.6
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -412,9 +464,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

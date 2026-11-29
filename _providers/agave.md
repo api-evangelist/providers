@@ -13,7 +13,8 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
-    event_surface_described: true
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.6
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 226
-  human_in_the_loop: 3
+  human_in_the_loop: 2
   name: Agave Agentic Access
   operation_count: 438
   slug: agave-agentic-access
-  summary_line: 438 operations · 226 acting · 3 human-in-the-loop
+  summary_line: 438 operations · 226 acting · 2 human-in-the-loop
 api_count: 18
 apis:
 - description: 'Agave Link is a front-end component that enables users to select source systems, authenticate with their construction software accounts, and share data with your application, handling OAuth flows for '
@@ -708,6 +713,31 @@ common:
   title: ''
   type: Website
   url: https://useagave.com
+- group: commercial
+  href: https://artifacts.apis.io/agave/terms/agave-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agave-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agave/privacy/agave-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agave-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agave/eligibility/agave-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agave-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agave/ai-preferences/agave-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agave-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agave/data-license/agave-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agave-data-license.yml
 created: '2025-03-01'
 description: Agave is a unified API platform for the construction industry, enabling software companies and contractors to read and write data across 100+ construction and accounting software systems including Procore, Autodesk Build, QuickBooks, Sage, Viewpoint, and more.
 examples:
@@ -930,12 +960,12 @@ overview: 'Agave is listed with 18 APIs on the [APIs.io](https://apis.io/) netwo
   The Agave catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Agave''s developer surface includes authentication, developer portal, getting-started guide, pricing, code examples, engineering blog, changelog, and 105 more developer resources.'
+  Agave''s developer surface includes authentication, developer portal, getting-started guide, pricing, code examples, engineering blog, changelog, and 110 more developer resources.'
 plans:
 - name: Agave Plans Pricing
   plan_count: 0
   slug: agave-plans-pricing
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Agave Rate Limits
@@ -966,9 +996,26 @@ rules:
   slug: agave-spectral-rules
 score:
   band: strong
-  composite: 59.8
+  composite: 60.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.06
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 72.0
     catalog_earned_first_party: 12.0
     catalog_gap: 43.0
@@ -976,13 +1023,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 35.6
+    contract_quality: 36.9
     developer_ergonomics: 78.0
     discoverability: 70.0
-    operational_transparency: 84.2
-  previous_composite: 59.8
+    operational_transparency: 78.6
+  previous_composite: 60.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1003,8 +1050,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

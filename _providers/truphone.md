@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Truphone Agentic Access
+  name: Truphone (1GLOBAL) Agentic Access
   operation_count: 17
   slug: truphone-agentic-access
   summary_line: 17 operations · 6 acting
@@ -154,7 +158,7 @@ description: Truphone is a global eSIM, IoT, and enterprise connectivity provide
 finops:
 - has_sources: true
   method: generated
-  name: Truphone Finops
+  name: Truphone (1GLOBAL) Finops
   primary_unit: ''
   service_category: IoT and Connectivity
   slug: truphone-finops
@@ -165,7 +169,7 @@ modified: '2026-10-06'
 name: Truphone (1GLOBAL)
 nav: Providers
 network: true
-overview: 'Truphone (1GLOBAL) publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connectivity API, Devices API, Organization API, and 2 more. Tagged areas include eSIM, IoT, Connectivity, SIM Management, and Telecommunications.
+overview: 'Truphone (1GLOBAL) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Connectivity API, Devices API, Organization API, and 2 more. Tagged areas include eSIM, IoT, Connectivity, SIM Management, and Telecommunications.
 
 
   The Truphone (1GLOBAL) catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -173,13 +177,13 @@ overview: 'Truphone (1GLOBAL) publishes 5 API contracts indexed on the [APIs.io]
 
   Truphone (1GLOBAL)''s developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Truphone Plans Pricing
+- name: Truphone (1GLOBAL) Plans Pricing
   plan_count: 4
   slug: truphone-plans-pricing
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 2
-  name: Truphone Rate Limits
+  name: Truphone (1GLOBAL) Rate Limits
   slug: truphone-rate-limits
 rules:
 - authorship: generated
@@ -196,7 +200,24 @@ rules:
   slug: truphone-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 26.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.31
+      facet: regulatory
+      mean: 20.4
+      score: 5.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.94
   coverage:
     artifact_dirs: 17
     catalog_earned: 46.5
@@ -206,13 +227,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.8
+    contract_quality: 52.0
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 26.7
+    operational_transparency: 9.5
+  previous_composite: 26.9
   provenance:
     agentic_access: derived
     contracts:
@@ -225,9 +246,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -235,11 +256,11 @@ score:
 screenshot: https://apis.io/screenshots/truphone/truphone-2026-09-02T164407.png
 security:
 - kind: authentication
-  name: Truphone Authentication
+  name: Truphone (1GLOBAL) Authentication
   slug: truphone-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Truphone Domain Security
+  name: Truphone (1GLOBAL) Domain Security
   slug: truphone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: truphone

@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.0
-  scored_at: '2026-11-06'
+  score: 56.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 47
+- acting_count: 48
   human_in_the_loop: 7
-  name: Uptimemonitoring Com Agentic Access
-  operation_count: 98
+  name: Monitive Agentic Access
+  operation_count: 100
   slug: uptimemonitoring-com-agentic-access
-  summary_line: 98 operations · 47 acting · 7 human-in-the-loop
+  summary_line: 100 operations · 48 acting · 7 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.uptimemonitoring.com
@@ -105,11 +109,13 @@ apis:
   slug: uptimemonitoring-com-monitors-api
 - baseURL: https://api.uptimemonitoring.com
   baseurl_source: declared
+  conformant_ops: 3
   description: The OAuth API from Monitive — 16 operation(s) for oauth.
   name: Monitive OAuth API
   slug: uptimemonitoring-com-oauth-api
 - baseURL: https://api.uptimemonitoring.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Public API from Monitive — 7 operation(s) for public.
   name: Monitive Public API
   slug: uptimemonitoring-com-public-api
@@ -128,7 +134,7 @@ apis:
   description: The Webhook Deliveries API from Monitive — 1 operation(s) for webhook deliveries.
   name: Monitive Webhook Deliveries API
   slug: uptimemonitoring-com-webhook-deliveries-api
-artifact_total: 31
+artifact_total: 48
 common:
 - group: agent
   href: https://artifacts.apis.io/uptimemonitoring-com/agentic-access/uptimemonitoring-com-agentic-access.yml
@@ -210,11 +216,6 @@ common:
   title: ''
   type: MCPServer
   url: mcp/uptimemonitoring-com-mcp.yml
-- group: auth
-  href: https://artifacts.apis.io/uptimemonitoring-com/well-known/uptimemonitoring-com-chatgpt-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/uptimemonitoring-com-chatgpt-security.txt
 - group: agent
   href: https://artifacts.apis.io/uptimemonitoring-com/well-known/uptimemonitoring-com-well-known.yml
   title: ''
@@ -275,28 +276,94 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://uptimemonitoring.com/
+- group: commercial
+  href: https://artifacts.apis.io/uptimemonitoring-com/terms/uptimemonitoring-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uptimemonitoring-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uptimemonitoring-com/eligibility/uptimemonitoring-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uptimemonitoring-com-eligibility.yml
 created: '2026-10-31'
 description: Monitive offers UptimeMonitoring.com, an API‑first uptime monitoring platform for developers, CI/CD pipelines, and AI agents. It provides programmable health checks, alerting, status pages, and integrates with deployment workflows. The service includes a free tier with up to 50 monitors, flexible pricing, and detailed documentation for automated monitoring of websites and endpoints.
+finops:
+- has_sources: true
+  method: derived
+  name: Monitive Finops
+  primary_unit: ''
+  service_category: ''
+  slug: uptimemonitoring-com-finops
+  template: true
 image: https://uptimemonitoring.com/og-default.png
 json_schemas:
 - name: Account
   property_count: 12
   slug: uptimemonitoring-com-account
+- name: AdminPingResponse
+  property_count: 3
+  slug: uptimemonitoring-com-admin-ping-response
+- name: AnnouncementInput
+  property_count: 4
+  slug: uptimemonitoring-com-announcement-input
+- name: AnnouncementListResponse
+  property_count: 1
+  slug: uptimemonitoring-com-announcement-list-response
+- name: Announcement
+  property_count: 6
+  slug: uptimemonitoring-com-announcement
+- name: AnnouncementUpdate
+  property_count: 4
+  slug: uptimemonitoring-com-announcement-update
+- name: APIKeyCreated
+  property_count: 7
+  slug: uptimemonitoring-com-apikey-created
+- name: APIKey
+  property_count: 8
+  slug: uptimemonitoring-com-apikey
+- name: FeedResponse
+  property_count: 2
+  slug: uptimemonitoring-com-feed-response
+- name: Incident
+  property_count: 12
+  slug: uptimemonitoring-com-incident
+- name: KillSwitchStatus
+  property_count: 2
+  slug: uptimemonitoring-com-kill-switch-status
 - name: MonitorInput
   property_count: 12
   slug: uptimemonitoring-com-monitor-input
 - name: MonitorRecipients
   property_count: 2
   slug: uptimemonitoring-com-monitor-recipients
+- name: PushSubscriptionRequest
+  property_count: 4
+  slug: uptimemonitoring-com-push-subscription-request
+- name: PushSubscriptionResponse
+  property_count: 4
+  slug: uptimemonitoring-com-push-subscription-response
 - name: RecipientPatch
   property_count: 4
   slug: uptimemonitoring-com-recipient-patch
 - name: Recipient
   property_count: 11
   slug: uptimemonitoring-com-recipient
+- name: StatusPageJSON
+  property_count: 13
+  slug: uptimemonitoring-com-status-page-json
+- name: TransitionDropsStatus
+  property_count: 4
+  slug: uptimemonitoring-com-transition-drops-status
 - name: UptimeDay
   property_count: 4
   slug: uptimemonitoring-com-uptime-day
+- name: WebhookDeliveryCursorListResponse
+  property_count: 3
+  slug: uptimemonitoring-com-webhook-delivery-cursor-list-response
+- name: WebhookDeliveryListResponse
+  property_count: 4
+  slug: uptimemonitoring-com-webhook-delivery-list-response
 jsonld:
 - class_count: 50
   name: Uptimemonitoring Com Context
@@ -311,21 +378,21 @@ modified: '2026-10-31'
 name: Monitive
 nav: Providers
 network: true
-overview: 'Monitive publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Admin API, Announcements API, and 12 more. Tagged areas include Uptime Monitoring, API-First, Developer Tools, Observability, and Software-as-a-Service.
+overview: 'Monitive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Account API, Admin API, Announcements API, and 12 more. Tagged areas include Uptime Monitoring, API-First, Developer Tools, Observability, and Software-as-a-Service.
 
 
   The Monitive catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Monitive''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 25 more developer resources.'
+  Monitive''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 26 more developer resources.'
 plans:
-- name: Uptimemonitoring Com Plans Pricing
+- name: Monitive Plans Pricing
   plan_count: 1
   slug: uptimemonitoring-com-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 2
-  name: Uptimemonitoring Com Rate Limits
+  name: Monitive Rate Limits
   slug: uptimemonitoring-com-rate-limits
 rules:
 - authorship: generated
@@ -341,29 +408,52 @@ rules:
     warn: 4
   slug: uptimemonitoring-com-rules
 scopes:
-- name: Uptimemonitoring Com Scopes
+- name: Monitive Scopes
   scope_count: 0
   slug: uptimemonitoring-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 47.9
+  band: strong
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 56.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.68
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 63.7
-    developer_ergonomics: 33.8
-    discoverability: 65.0
-    operational_transparency: 36.8
-  previous_composite: 55.4
+    contract_quality: 74.8
+    developer_ergonomics: 49.3
+    discoverability: 85.0
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -379,21 +469,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 33.3
 security:
 - kind: authentication
-  name: Uptimemonitoring Com Authentication
+  name: Monitive Authentication
   slug: uptimemonitoring-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Uptimemonitoring Com Domain Security
+  name: Monitive Domain Security
   slug: uptimemonitoring-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

@@ -20,38 +20,42 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: flavored
+    agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.4
-  scored_at: '2026-11-06'
+  score: 55.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 963
-  human_in_the_loop: 27
-  name: Anomalyarmor Ai Agentic Access
-  operation_count: 1827
+- acting_count: 396
+  human_in_the_loop: 12
+  name: AnomalyArmor Agentic Access
+  operation_count: 779
   slug: anomalyarmor-ai-agentic-access
-  summary_line: 1827 operations · 963 acting · 27 human-in-the-loop
+  summary_line: 779 operations · 396 acting · 12 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.anomalyarmor.ai
@@ -494,7 +498,7 @@ apis:
   description: The Version API from AnomalyArmor — 1 operation(s) for version.
   name: AnomalyArmor Version API
   slug: anomalyarmor-ai-version-api
-artifact_total: 105
+artifact_total: 166
 common:
 - group: agent
   href: https://artifacts.apis.io/anomalyarmor-ai/agentic-access/anomalyarmor-ai-agentic-access.yml
@@ -671,25 +675,233 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/anomalyarmor
+- group: commercial
+  href: https://artifacts.apis.io/anomalyarmor-ai/terms/anomalyarmor-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anomalyarmor-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anomalyarmor-ai/privacy/anomalyarmor-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anomalyarmor-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anomalyarmor-ai/eligibility/anomalyarmor-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anomalyarmor-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/anomalyarmor-ai/data-license/anomalyarmor-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anomalyarmor-ai-data-license.yml
 created: '2026-11-01'
 description: AnomalyArmor provides a data observability platform that monitors data pipelines, detects schema drift, stale tables, and quality anomalies before they affect downstream dashboards. With a simple five‑minute setup and transparent pricing at $5 per table per month, it helps data teams using Snowflake, BigQuery, PostgreSQL, Redshift, Databricks, and dbt maintain reliable data without sales calls. Real‑time alerts, lineage analysis, and Slack/webhook integrations keep teams proactive.
+finops:
+- has_sources: true
+  method: derived
+  name: AnomalyArmor Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: anomalyarmor-ai-finops
+  template: false
 image: https://www.anomalyarmor.ai/assets/img/homepage.png
 json_schemas:
+- name: AddDestinationRequest
+  property_count: 1
+  slug: anomalyarmor-ai-add-destination-request
+- name: AddNoteRequest
+  property_count: 1
+  slug: anomalyarmor-ai-add-note-request
+- name: AgentFeedbackRequest
+  property_count: 2
+  slug: anomalyarmor-ai-agent-feedback-request
+- name: AgentMessageRequest
+  property_count: 5
+  slug: anomalyarmor-ai-agent-message-request
+- name: AgentSessionUpdateRequest
+  property_count: 2
+  slug: anomalyarmor-ai-agent-session-update-request
+- name: BulkConnectionTestRequest
+  property_count: 1
+  slug: anomalyarmor-ai-app-domains-core-assets-api-endpoints-assets-bulk-bulk-connection-test-request
+- name: BulkDeleteRequest
+  property_count: 1
+  slug: anomalyarmor-ai-app-domains-core-assets-api-endpoints-assets-bulk-bulk-delete-request
+- name: BulkConnectionTestRequest
+  property_count: 1
+  slug: anomalyarmor-ai-app-domains-core-assets-api-endpoints-connections-bulk-connection-test-request
+- name: BulkDeleteRequest
+  property_count: 1
+  slug: anomalyarmor-ai-app-domains-feature-alerts-api-v1-alert-rules-bulk-bulk-delete-request
+- name: CreateAlertRuleRequest
+  property_count: 16
+  slug: anomalyarmor-ai-app-domains-feature-alerts-api-v1-alert-rules-create-alert-rule-request
+- name: UpdateAlertRuleRequest
+  property_count: 13
+  slug: anomalyarmor-ai-app-domains-feature-alerts-api-v1-alert-rules-update-alert-rule-request
+- name: CreateDestinationRequest
+  property_count: 4
+  slug: anomalyarmor-ai-app-domains-feature-alerts-api-v1-schemas-create-destination-request
+- name: UpdateDestinationRequest
+  property_count: 3
+  slug: anomalyarmor-ai-app-domains-feature-alerts-api-v1-schemas-update-destination-request
+- name: CreateScheduleRequest
+  property_count: 9
+  slug: anomalyarmor-ai-app-domains-feature-data-quality-freshness-models-freshness-models-create-schedule-request
+- name: UpdateScheduleRequest
+  property_count: 6
+  slug: anomalyarmor-ai-app-domains-feature-data-quality-freshness-models-freshness-models-update-schedule-request
+- name: CreateScheduleRequest
+  property_count: 6
+  slug: anomalyarmor-ai-app-domains-feature-data-quality-models-schedules-create-schedule-request
 - name: AssetResponse
   property_count: 45
   slug: anomalyarmor-ai-asset-response
+- name: BadgeCreate
+  property_count: 6
+  slug: anomalyarmor-ai-badge-create
+- name: BadgePreviewRequest
+  property_count: 5
+  slug: anomalyarmor-ai-badge-preview-request
+- name: BadgeUpdate
+  property_count: 7
+  slug: anomalyarmor-ai-badge-update
+- name: Body_test_bot_api_api_v1_alert_destinations_test_bot_api_post
+  property_count: 3
+  slug: anomalyarmor-ai-body-test-bot-api-api-v1-alert-destinations-test-bot-api-post
+- name: Body_test_unsaved_prompt_api_v1_intelligence_prompts_unsaved_tests_post
+  property_count: 2
+  slug: anomalyarmor-ai-body-test-unsaved-prompt-api-v1-intelligence-prompts-unsaved-tests-post
+- name: Body_test_webhook_proxy_api_v1_alert_destinations_test_webhook_post
+  property_count: 2
+  slug: anomalyarmor-ai-body-test-webhook-proxy-api-v1-alert-destinations-test-webhook-post
+- name: Body_verify_email_code_api_v1_alert_destinations__destination_id__verify_post
+  property_count: 1
+  slug: anomalyarmor-ai-body-verify-email-code-api-v1-alert-destinations-destination-id-verify-post
+- name: BulkActionRequest
+  property_count: 1
+  slug: anomalyarmor-ai-bulk-action-request
+- name: BulkApplyJobRequest
+  property_count: 5
+  slug: anomalyarmor-ai-bulk-apply-job-request
+- name: BulkExportJobRequest
+  property_count: 6
+  slug: anomalyarmor-ai-bulk-export-job-request
+- name: BulkGenerateRequest
+  property_count: 4
+  slug: anomalyarmor-ai-bulk-generate-request
+- name: BulkPreviewRequest
+  property_count: 1
+  slug: anomalyarmor-ai-bulk-preview-request
+- name: BulkUpdateRequest
+  property_count: 2
+  slug: anomalyarmor-ai-bulk-update-request
+- name: ChangePasswordRequest
+  property_count: 2
+  slug: anomalyarmor-ai-change-password-request
+- name: CheckScheduleUpdate
+  property_count: 4
+  slug: anomalyarmor-ai-check-schedule-update
+- name: ConnectionTestParametersRequest
+  property_count: 14
+  slug: anomalyarmor-ai-connection-test-parameters-request
+- name: ConnectionTestRequest
+  property_count: 1
+  slug: anomalyarmor-ai-connection-test-request
+- name: ConnectionTestResponse
+  property_count: 9
+  slug: anomalyarmor-ai-connection-test-response
+- name: CostEstimateRequest
+  property_count: 4
+  slug: anomalyarmor-ai-cost-estimate-request
+- name: CreateAPIKeyRequest
+  property_count: 2
+  slug: anomalyarmor-ai-create-apikey-request
+- name: CreateBlackoutRequest
+  property_count: 5
+  slug: anomalyarmor-ai-create-blackout-request
+- name: CreateCustomSqlMonitorRequest
+  property_count: 9
+  slug: anomalyarmor-ai-create-custom-sql-monitor-request
 - name: CreateDriftMonitorRequest
   property_count: 12
   slug: anomalyarmor-ai-create-drift-monitor-request
 - name: CreateRowCountScheduleRequest
   property_count: 11
   slug: anomalyarmor-ai-create-row-count-schedule-request
+- name: DismissRequest
+  property_count: 10
+  slug: anomalyarmor-ai-dismiss-request
+- name: GateEventRequest
+  property_count: 4
+  slug: anomalyarmor-ai-gate-event-request
+- name: LoginResponse
+  property_count: 6
+  slug: anomalyarmor-ai-login-response
 - name: MetricDefinitionCreate
   property_count: 10
   slug: anomalyarmor-ai-metric-definition-create
+- name: PreviewAlertTargetsRequest
+  property_count: 3
+  slug: anomalyarmor-ai-preview-alert-targets-request
+- name: PromptCreate
+  property_count: 14
+  slug: anomalyarmor-ai-prompt-create
+- name: PromptTest
+  property_count: 2
+  slug: anomalyarmor-ai-prompt-test
+- name: PromptUpdate
+  property_count: 14
+  slug: anomalyarmor-ai-prompt-update
+- name: RefreshTokenResponse
+  property_count: 3
+  slug: anomalyarmor-ai-refresh-token-response
+- name: RegisterRequest
+  property_count: 5
+  slug: anomalyarmor-ai-register-request
+- name: ResolveRequest
+  property_count: 10
+  slug: anomalyarmor-ai-resolve-request
+- name: SecuritySettingsUpdate
+  property_count: 2
+  slug: anomalyarmor-ai-security-settings-update
+- name: SettingUpdate
+  property_count: 5
+  slug: anomalyarmor-ai-setting-update
+- name: SnoozeRequest
+  property_count: 4
+  slug: anomalyarmor-ai-snooze-request
+- name: StandardResponse
+  property_count: 5
+  slug: anomalyarmor-ai-standard-response
+- name: SuggestionFeedbackRequest
+  property_count: 2
+  slug: anomalyarmor-ai-suggestion-feedback-request
+- name: TestCustomSqlRequest
+  property_count: 2
+  slug: anomalyarmor-ai-test-custom-sql-request
+- name: ToggleAlertRuleRequest
+  property_count: 1
+  slug: anomalyarmor-ai-toggle-alert-rule-request
+- name: UpdateBlackoutRequest
+  property_count: 5
+  slug: anomalyarmor-ai-update-blackout-request
+- name: UpdateCustomSqlMonitorRequest
+  property_count: 8
+  slug: anomalyarmor-ai-update-custom-sql-monitor-request
+- name: UpdateProfileRequest
+  property_count: 8
+  slug: anomalyarmor-ai-update-profile-request
+- name: UsageTracking
+  property_count: 10
+  slug: anomalyarmor-ai-usage-tracking
 - name: UserPreferencesUpdate
   property_count: 25
   slug: anomalyarmor-ai-user-preferences-update
+- name: UserResponse
+  property_count: 22
+  slug: anomalyarmor-ai-user-response
 - name: ValidityRuleCreate
   property_count: 15
   slug: anomalyarmor-ai-validity-rule-create
@@ -703,21 +915,21 @@ modified: '2026-11-01'
 name: AnomalyArmor
 nav: Providers
 network: true
-overview: 'AnomalyArmor publishes 88 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin - Prompts API, Agent API, Alert Blackouts API, and 85 more. Tagged areas include Data Observability, Data Quality, Monitoring, Anomaly Detection, and Software-as-a-Service.
+overview: 'AnomalyArmor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 88 APIs, including Admin - Prompts API, Agent API, Alert Blackouts API, and 85 more. Tagged areas include Data Observability, Data Quality, Monitoring, Anomaly Detection, and Software-as-a-Service.
 
 
   The AnomalyArmor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AnomalyArmor''s developer surface includes CLI, changelog, authentication, engineering blog, documentation, API reference, getting-started guide, and 31 more developer resources.'
+  AnomalyArmor''s developer surface includes CLI, changelog, authentication, engineering blog, documentation, API reference, getting-started guide, and 35 more developer resources.'
 plans:
-- name: Anomalyarmor Ai Plans Pricing
+- name: AnomalyArmor Plans Pricing
   plan_count: 3
   slug: anomalyarmor-ai-plans-pricing
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Anomalyarmor Ai Rate Limits
+  name: AnomalyArmor Rate Limits
   slug: anomalyarmor-ai-rate-limits
 rules:
 - authorship: generated
@@ -733,29 +945,52 @@ rules:
     warn: 3
   slug: anomalyarmor-ai-rules
 scopes:
-- name: Anomalyarmor Ai Scopes
+- name: AnomalyArmor Scopes
   scope_count: 3
   slug: anomalyarmor-ai-scopes
   summary_line: 3 scopes
 score:
-  band: strong
-  composite: 56.4
+  band: exemplar
+  composite: 73.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 70.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.39
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 86.8
+    artifact_dirs: 43
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.7
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 56.8
-    developer_ergonomics: 55.2
-    discoverability: 66.1
-    operational_transparency: 55.3
-  previous_composite: 69.1
+    contract_quality: 65.6
+    developer_ergonomics: 77.9
+    discoverability: 83.9
+    operational_transparency: 71.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 72.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -771,21 +1006,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Anomalyarmor Ai Authentication
+  name: AnomalyArmor Authentication
   slug: anomalyarmor-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Anomalyarmor Ai Domain Security
+  name: AnomalyArmor Domain Security
   slug: anomalyarmor-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

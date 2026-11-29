@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -55,51 +59,101 @@ apis:
   baseurl_source: declared
   description: Backup reserve threshold for Powerwall sites
   name: Tesla Energy Backup API
+  phrasing_intents:
+  - id: setBackupReservePercent
+    intent: Set the Powerwall outage reserve
+    question: How much of my Powerwall's charge should be kept in reserve for outages?
+  phrasing_ops: 1
   slug: tesla-energy-backup-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: Historical energy production, consumption, and battery flow
   name: Tesla Energy History API
+  phrasing_intents:
+  - id: getEnergySiteCalendarHistory
+    intent: Get an energy site's historical energy data
+    question: How much energy did my solar site produce each month last year?
+  phrasing_ops: 1
   slug: tesla-energy-history-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: Real-time power, state-of-charge, and grid status for an energy site
   name: Tesla Energy Live Status API
+  phrasing_intents:
+  - id: getEnergySiteLiveStatus
+    intent: Get real-time energy flow at a site
+    question: How much solar is my site producing right now?
+  phrasing_ops: 1
   slug: tesla-energy-live-status-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: Reserve threshold for EV charging when the site is islanded from the grid
   name: Tesla Energy Off Grid Charging API
+  phrasing_intents:
+  - id: setOffGridVehicleChargingReserve
+    intent: Set the off-grid EV charging reserve
+    question: How do I make sure my Powerwall keeps home loads during an outage while still charging my EV?
+  phrasing_ops: 1
   slug: tesla-energy-off-grid-charging-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: Operation mode — self_consumption, backup, or autonomous
   name: Tesla Energy Operation API
+  phrasing_intents:
+  - id: setSiteOperation
+    intent: Set a Powerwall site's operation mode
+    question: How do I tell a Powerwall site to use stored solar first?
+  phrasing_ops: 1
   slug: tesla-energy-operation-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: Discover energy_sites and other products owned by the authenticated account
   name: Tesla Energy Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List vehicles and energy sites
+    question: Which vehicles and energy sites can I see?
+  phrasing_ops: 1
   slug: tesla-energy-products-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: Virtual power plant and grid-services program participation
   name: Tesla Energy Programs API
+  phrasing_intents:
+  - id: getEnergySitePrograms
+    intent: List energy programs a site is enrolled in
+    question: Which virtual power plant and demand response programs is my site enrolled in?
+  phrasing_ops: 1
   slug: tesla-energy-programs-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: Static configuration of an energy site (components, address, time zone)
   name: Tesla Energy Site Info API
+  phrasing_intents:
+  - id: getEnergySiteInfo
+    intent: Get an energy site's configuration
+    question: Which Powerwall and solar components are installed at an energy site?
+  phrasing_ops: 1
   slug: tesla-energy-site-info-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: Pre-charge Powerwall to 100% ahead of severe weather alerts
   name: Tesla Energy Storm Mode API
+  phrasing_intents:
+  - id: setStormMode
+    intent: Enable or disable Storm Mode on a Powerwall site
+    question: How do I turn on Storm Mode so my Powerwall charges ahead of a storm?
+  phrasing_ops: 1
   slug: tesla-energy-storm-mode-api
 - baseURL: https://fleet-api.prd.na.vn.cloud.tesla.com/api/1
   baseurl_source: declared
   description: Tariff schedule, peak/off-peak rate plans, and TOU optimization
   name: Tesla Energy Time Of Use API
+  phrasing_intents:
+  - id: setTimeOfUseSettings
+    intent: Set time-of-use settings for an energy site
+    question: How do I set the peak and off-peak windows for my energy site?
+  phrasing_ops: 1
   slug: tesla-energy-time-of-use-api
 artifact_total: 64
 collections:
@@ -373,7 +427,7 @@ modified: '2026-05-25'
 name: Tesla Energy
 nav: Providers
 network: true
-overview: 'Tesla Energy publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Backup API, History API, Live Status API, and 7 more. Tagged areas include Energy, Clean Energy, Solar, Battery Storage, and Powerwall.
+overview: 'Tesla Energy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Backup API, History API, Live Status API, and 7 more. Tagged areas include Energy, Clean Energy, Solar, Battery Storage, and Powerwall.
 
 
   The Tesla Energy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -384,7 +438,7 @@ plans:
 - name: Tesla Energy Plans Pricing
   plan_count: 5
   slug: tesla-energy-plans-pricing
-random_paper: 8
+random_paper: 10
 rate_limits:
 - limit_count: 4
   name: Tesla Energy Rate Limits
@@ -420,9 +474,26 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 49.0
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.86
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 68.5
     catalog_earned_first_party: 0.0
     catalog_gap: 46.5
@@ -430,13 +501,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 65.9
+    contract_quality: 73.8
     developer_ergonomics: 57.1
     discoverability: 62.5
-    operational_transparency: 26.3
-  previous_composite: 49.0
+    operational_transparency: 26.2
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     contracts:
@@ -449,9 +520,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

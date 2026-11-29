@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Bol Ai Agentic Access
+  name: Bol.ai Agentic Access
   operation_count: 15
   slug: bol-ai-agentic-access
   summary_line: 15 operations · 8 acting
@@ -76,8 +80,13 @@ apis:
   description: The Usage API from Bol.ai — 1 operation(s) for usage.
   name: Bol.ai Usage API
   slug: bol-ai-usage-api
-artifact_total: 13
+artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/bol-ai/capabilities/bol-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bol-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bol-ai/agentic-access/bol-ai-agentic-access.yml
   title: ''
@@ -182,8 +191,41 @@ common:
   title: ''
   type: Website
   url: https://bol.ai/
+- group: commercial
+  href: https://artifacts.apis.io/bol-ai/terms/bol-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bol-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bol-ai/privacy/bol-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bol-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bol-ai/eligibility/bol-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bol-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bol-ai/ai-preferences/bol-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bol-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bol-ai/data-license/bol-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bol-ai-data-license.yml
 created: '2026-11-02'
 description: Bol.ai provides an AI‑powered Bill of Lading extraction service that transforms PDFs, scans or photos of freight documents into structured JSON or CSV data. It helps freight forwarders, customs brokers and logistics companies automate data entry, reducing manual re‑typing and errors. The platform offers API keys, free trial credits, and supports EU data residency. Documentation, pricing, and a machine‑readable llms.txt are publicly available.
+finops:
+- has_sources: true
+  method: derived
+  name: Bol.ai Finops
+  primary_unit: seat
+  service_category: ''
+  slug: bol-ai-finops
+  template: false
 image: https://bol.ai/img/og.png
 json_schemas:
 - name: ExtractedDocument
@@ -199,18 +241,18 @@ modified: '2026-11-02'
 name: Bol.ai
 nav: Providers
 network: true
-overview: 'Bol.ai publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Bol API, MCP API, and 2 more. Tagged areas include Freight Documents, Data Extraction, Bill of Lading, and 3PL.
+overview: 'Bol.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Billing API, Bol API, MCP API, and 2 more. Tagged areas include Freight Documents, Data Extraction, Bill of Lading, and 3PL.
 
 
   The Bol.ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bol.ai''s developer surface includes pricing, API reference, authentication, and 19 more developer resources.'
+  Bol.ai''s developer surface includes pricing, API reference, authentication, and 25 more developer resources.'
 plans:
-- name: Bol Ai Plans Pricing
+- name: Bol.ai Plans Pricing
   plan_count: 4
   slug: bol-ai-plans-pricing
-random_paper: 12
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -226,21 +268,40 @@ rules:
   slug: bol-ai-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.76
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 66.2
+    artifact_dirs: 32
+    catalog_earned: 69.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.9
+    catalog_gap: 45.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 60.3
-    developer_ergonomics: 15.5
-    discoverability: 57.1
-    operational_transparency: 5.3
+    contract_quality: 67.6
+    developer_ergonomics: 19.0
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -259,24 +320,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Bol Ai Authentication
+  name: Bol.ai Authentication
   slug: bol-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Bol Ai Domain Security
+  name: Bol.ai Domain Security
   slug: bol-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Bol Ai Vulnerability Disclosure
+  name: Bol.ai Vulnerability Disclosure
   slug: bol-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: bol-ai

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-06'
+  score: 40.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
-  name: Truelayer Agentic Access
+  name: TrueLayer Agentic Access
   operation_count: 13
   slug: truelayer-agentic-access
   summary_line: 13 operations · 6 acting · 1 human-in-the-loop
@@ -220,15 +224,15 @@ created: '2026-03-27'
 description: TrueLayer is Europe's leading open banking platform providing unified access to bank data, payments, payouts, refunds, and variable recurring payments across the UK and EU. TrueLayer connects to 69+ financial institutions and enables instant bank payments, data enrichment, and account verification through a single API.
 examples:
 - key_count: 3
-  name: Truelayer Create Mandate Example
+  name: TrueLayer Create Mandate Example
   slug: truelayer-create-mandate-example
 - key_count: 2
-  name: Truelayer Create Payment Example
+  name: TrueLayer Create Payment Example
   slug: truelayer-create-payment-example
 finops:
 - has_sources: false
   method: generated
-  name: Truelayer Finops
+  name: TrueLayer Finops
   primary_unit: request
   service_category: API
   slug: truelayer-finops
@@ -239,7 +243,7 @@ json_schemas:
   property_count: 11
   slug: truelayer-payment
 json_structures:
-- name: Truelayer Payment Structure
+- name: TrueLayer Payment Structure
   property_count: 0
   slug: truelayer-payment-structure
 jsonld:
@@ -256,7 +260,7 @@ modified: '2026-05-19'
 name: TrueLayer
 nav: Providers
 network: true
-overview: 'TrueLayer publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Mandates API, Merchant Accounts API, Payments API, and 3 more. Tagged areas include Data API, Financial Services, Open Banking, Payments, and PSD2.
+overview: 'TrueLayer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Mandates API, Merchant Accounts API, Payments API, and 3 more. Tagged areas include Data API, Financial Services, Open Banking, Payments, and PSD2.
 
 
   The TrueLayer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -264,13 +268,13 @@ overview: 'TrueLayer publishes 6 API contracts indexed on the [APIs.io](https://
 
   TrueLayer''s developer surface includes authentication, documentation, API reference, developer console, sandbox, changelog, engineering blog, and 16 more developer resources.'
 plans:
-- name: Truelayer Plans Pricing
+- name: TrueLayer Plans Pricing
   plan_count: 3
   slug: truelayer-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Truelayer Rate Limits
+  name: TrueLayer Rate Limits
   slug: truelayer-rate-limits
 rules:
 - authorship: generated
@@ -298,23 +302,40 @@ rules:
   slug: truelayer-rules
 score:
   band: developing
-  composite: 45.3
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.72
+      facet: regulatory
+      mean: 20.4
+      score: 25.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.51
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 65.4
     catalog_earned_first_party: 0.0
     catalog_gap: 49.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 27.3
     contract_quality: 58.5
     developer_ergonomics: 54.8
     discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 43.1
+    operational_transparency: 42.9
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     contracts:
@@ -329,8 +350,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 25.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -338,19 +359,19 @@ score:
 screenshot: https://apis.io/screenshots/truelayer/truelayer-2026-06-20T195753.png
 security:
 - kind: authentication
-  name: Truelayer Authentication
+  name: TrueLayer Authentication
   slug: truelayer-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Truelayer Domain Security
+  name: TrueLayer Domain Security
   slug: truelayer-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Truelayer Vulnerability Disclosure
+  name: TrueLayer Vulnerability Disclosure
   slug: truelayer-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Truelayer Trust Center
+  name: TrueLayer Trust Center
   slug: truelayer-trust-center
   summary_line: ISO 27001, GDPR
 slug: truelayer

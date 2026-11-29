@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.3
-  scored_at: '2026-11-06'
+  score: 48.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Cledara's public SaaS and AI market dataset — market share, adoption, rank movement and spend benchmarks across 9,300+ software products, built from aggregated anonymized purchasing signals from compa
@@ -236,6 +240,21 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/cledara-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/cledara/privacy/cledara-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cledara-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cledara/compliance/cledara-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cledara-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cledara/eligibility/cledara-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cledara-eligibility.yml
 created: '2026-03-16'
 description: Cledara is a SaaS management platform that helps companies manage, control, and optimize software spending. The platform provides visibility into all software subscriptions, virtual payment cards with per-vendor spending limits, approval workflows, vendor renewal tracking, usage analytics, and accounting and ERP integrations. Cledara serves finance, IT, procurement, and operations teams across companies looking to consolidate SaaS purchasing and reduce spend leakage.
 finops:
@@ -256,13 +275,13 @@ modified: '2026-09-05'
 name: Cledara
 nav: Providers
 network: true
-overview: 'Cledara publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Transactions API, and 1 more. Tagged areas include Finance, SaaS Management, Software Spending, Spend Management, and Subscription Management.
+overview: 'Cledara publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Applications API, Transactions API, and 1 more. Tagged areas include Finance, SaaS Management, Software Spending, Spend Management, and Subscription Management.
 
 
   The Cledara catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cledara''s developer surface includes documentation, pricing, engineering blog, API reference, getting-started guide, support, signup flow, and 32 more developer resources.'
+  Cledara''s developer surface includes documentation, pricing, engineering blog, API reference, getting-started guide, support, signup flow, and 35 more developer resources.'
 plans:
 - name: Cledara Plans Pricing
   plan_count: 7
@@ -270,7 +289,7 @@ plans:
 - name: Cledara Price Estimates
   plan_count: 0
   slug: cledara-price-estimates
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Cledara Rate Limits
@@ -295,9 +314,20 @@ scopes:
   summary_line: 1 scope · authorization_code/client_credentials
 score:
   band: strong
-  composite: 62.4
+  composite: 60.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.46
+      facet: regulatory
+      mean: 20.6
+      score: 37.0
+      weight: 0.15
+    base: 58.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.56
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -305,13 +335,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 44.7
+    contract_quality: 49.3
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 47.4
-  previous_composite: 62.4
+    operational_transparency: 50.0
+  previous_composite: 60.6
   provenance:
     conformance: first-party
     contracts:
@@ -326,9 +356,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 42.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

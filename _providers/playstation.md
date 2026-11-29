@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for PlayStation services and integration (details not publicly available)
@@ -104,6 +108,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.playstation.com/en-us/privacy-security-safety/
+- group: commercial
+  href: https://artifacts.apis.io/playstation/terms/playstation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/playstation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/playstation/privacy/playstation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/playstation-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/playstation/eligibility/playstation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/playstation-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/playstation/ai-preferences/playstation-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/playstation-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/playstation/data-license/playstation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/playstation-data-license.yml
 coverage:
   checked: '2026-10-13'
   detail: Developer portal pages render via JavaScript and hide API specifications.
@@ -119,30 +148,41 @@ modified: '2026-10-13'
 name: PlayStation
 nav: Providers
 network: true
-overview: 'PlayStation is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gaming, Entertainment, Console, and DigitalMarketplace.
+overview: 'PlayStation is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gaming, Entertainment, Console, and Digital Marketplace.
 
 
-  PlayStation''s developer surface includes documentation, API reference, engineering blog, support, pricing, signup flow, and 8 more developer resources.'
-random_paper: 8
+  PlayStation''s developer surface includes documentation, API reference, engineering blog, support, pricing, signup flow, and 13 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 13.1
+  composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 22.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.86
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
+    developer_ergonomics: 33.3
     discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 21.5
+  previous_composite: 21.9
   provenance:
     mcp: derived
   regulatory:
@@ -150,10 +190,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -161,7 +201,7 @@ score:
 screenshot: https://apis.io/screenshots/playstation/playstation-2026-11-03T141306.png
 security:
 - kind: domain-security
-  name: Playstation Domain Security
+  name: PlayStation Domain Security
   slug: playstation-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: playstation
@@ -170,6 +210,6 @@ tags:
 - Gaming
 - Entertainment
 - Console
-- DigitalMarketplace
+- Digital Marketplace
 website: https://www.playstation.com
 ---

@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'TeslaLogger (self-hosted) API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
@@ -144,7 +148,7 @@ overview: 'TeslaLogger (self-hosted) is listed with 1 API on the [APIs.io](https
 
 
   TeslaLogger (self-hosted)''s developer surface includes authentication, changelog, documentation, getting-started guide, and 9 more developer resources.'
-random_paper: 1
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -160,22 +164,33 @@ rules:
   slug: teslalogger-rules
 score:
   band: emerging
-  composite: 19.6
+  composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 23.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.8
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 19.6
-    developer_ergonomics: 29.0
+    contract_quality: 21.1
+    developer_ergonomics: 39.8
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -197,21 +212,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/teslalogger/teslalogger-2026-11-03T144458.png
 security:
 - kind: authentication
-  name: Teslalogger Authentication
+  name: TeslaLogger (self-hosted) Authentication
   slug: teslalogger-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Teslalogger Domain Security
+  name: TeslaLogger (self-hosted) Domain Security
   slug: teslalogger-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: teslalogger

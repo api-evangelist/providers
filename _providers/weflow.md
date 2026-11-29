@@ -17,7 +17,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -26,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Public API for the Weflow platform, documented at the Swagger UI.
@@ -177,6 +180,11 @@ common:
   title: ''
   type: SignUp
   url: https://www.weflow.ai/free-trial
+- group: other
+  href: https://artifacts.apis.io/weflow/compliance/weflow-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/weflow-compliance.yml
 coverage:
   checked: '2026-10-29'
   detail: API spec requires an authentication token, returning INVALID_TOKEN on unauthenticated requests.
@@ -199,12 +207,12 @@ overview: 'Weflow is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Weflow catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Weflow''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, support, signup flow, and 20 more developer resources.'
+  Weflow''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, support, signup flow, and 21 more developer resources.'
 plans:
 - name: Weflow Plans Pricing
   plan_count: 10
   slug: weflow-plans-pricing
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Weflow Rate Limits
@@ -228,30 +236,41 @@ scopes:
   slug: weflow-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.5
+  band: developing
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    base: 42.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.52
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.6
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 78.7
     contract_governance: 19.7
-    contract_quality: 10.5
-    developer_ergonomics: 31.0
-    discoverability: 64.3
-    operational_transparency: 26.3
+    contract_quality: 12.0
+    developer_ergonomics: 50.0
+    discoverability: 75.0
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.1
+  previous_composite: 45.5
   provenance:
     conformance: derived
     contracts:
@@ -265,14 +284,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/weflow/weflow-2026-11-03T150105.png
 security:
 - kind: authentication

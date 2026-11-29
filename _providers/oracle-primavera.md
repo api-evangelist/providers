@@ -15,33 +15,37 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -90,7 +94,7 @@ apis:
   description: Resource assignment operations
   name: Oracle Primavera Resource Assignments API
   slug: oracle-primavera-resource-assignments-api
-artifact_total: 33
+artifact_total: 42
 collections:
 - collection_type: postman
   name: Oracle Primavera P6 EPPM REST Activities API
@@ -244,6 +248,31 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/oracle-primavera-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/oracle-primavera/terms/oracle-primavera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oracle-primavera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-primavera/privacy/oracle-primavera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oracle-primavera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-primavera/eligibility/oracle-primavera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-primavera-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oracle-primavera/ai-preferences/oracle-primavera-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oracle-primavera-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-primavera/data-license/oracle-primavera-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-primavera-data-license.yml
 created: '2024-01-01'
 description: Oracle Primavera is a portfolio of project portfolio management (PPM) applications for construction, engineering, and capital project industries. Primavera APIs provide programmatic access to enterprise project portfolio management data including WBS structures, activity schedules, resource assignments, critical path analysis, and portfolio dashboards across cloud and on-premises deployments.
 finops:
@@ -256,12 +285,36 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/oracle-primavera.png
 json_schemas:
+- name: ActivityCreate
+  property_count: 7
+  slug: oracle-primavera-activity-create
 - name: Oracle Primavera P6 Activity
   property_count: 24
   slug: oracle-primavera-activity
+- name: ActivityUpdate
+  property_count: 5
+  slug: oracle-primavera-activity-update
+- name: Baseline
+  property_count: 5
+  slug: oracle-primavera-baseline
+- name: ProjectCreate
+  property_count: 5
+  slug: oracle-primavera-project-create
 - name: Oracle Primavera P6 Project
   property_count: 21
   slug: oracle-primavera-project
+- name: ProjectUpdate
+  property_count: 5
+  slug: oracle-primavera-project-update
+- name: ResourceAssignment
+  property_count: 14
+  slug: oracle-primavera-resource-assignment
+- name: Resource
+  property_count: 11
+  slug: oracle-primavera-resource
+- name: WBSElement
+  property_count: 8
+  slug: oracle-primavera-wbselement
 jsonld:
 - class_count: 0
   name: Oracle Primavera Context
@@ -272,18 +325,18 @@ modified: '2026-08-21'
 name: Oracle Primavera
 nav: Providers
 network: true
-overview: 'Oracle Primavera publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Baselines API, Projects API, and 6 more. Tagged areas include Construction, Engineering, Project Management, Scheduling, and Oracle.
+overview: 'Oracle Primavera publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Activities API, Baselines API, Projects API, and 6 more. Tagged areas include Construction, Engineering, Project Management, Scheduling, and Oracle.
 
 
-  The Oracle Primavera catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Oracle Primavera catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Oracle Primavera''s developer surface includes authentication, developer portal, documentation, changelog, getting-started guide, support, and 19 more developer resources.'
+  Oracle Primavera''s developer surface includes authentication, developer portal, documentation, changelog, getting-started guide, support, and 24 more developer resources.'
 plans:
 - name: Oracle Primavera Plans Pricing
   plan_count: 3
   slug: oracle-primavera-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Oracle Primavera Rate Limits
@@ -300,6 +353,18 @@ rules:
     info: 1
     warn: 4
   slug: oracle-primavera-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 111
+  extends:
+  - spectral:oas
+  name: Oracle Primavera API Rules
+  rule_count: 70
+  severity_counts:
+    error: 67
+    hint: 0
+    info: 2
+    warn: 1
+  slug: oracle-primavera-rules
 scopes:
 - name: Oracle Primavera Scopes
   scope_count: 2
@@ -307,25 +372,43 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 43.4
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.48
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 49.3
+    artifact_dirs: 34
+    catalog_earned: 50.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.8
+    catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.5
   facets:
-    access_clarity: 28.9
-    contract_governance: 9.8
-    contract_quality: 57.2
+    access_clarity: 38.3
+    contract_governance: 18.2
+    contract_quality: 66.3
     developer_ergonomics: 44.0
     discoverability: 57.1
-    operational_transparency: 42.1
-  previous_composite: 43.4
+    operational_transparency: 40.5
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
@@ -336,9 +419,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

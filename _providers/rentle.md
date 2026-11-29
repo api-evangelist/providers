@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -263,6 +267,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/rentle-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/rentle/terms/rentle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rentle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rentle/eligibility/rentle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rentle-eligibility.yml
 created: '2026-07-17'
 description: Rentle, now operating as Twice Commerce, is a Helsinki-founded (2018) circular-commerce platform that lets merchants run rentals, resale, and subscriptions from one system. Its Twice Admin API (OpenAPI 3.0.0, date-based version 2023-02-01) exposes categories, customers, inventory articles, SKUs, products, orders, stores, merchant details, discount codes, API keys, and webhooks over a REST interface authenticated with HTTP Basic API keys. Outbound webhooks cover nine order and product lifecycle events. This profile was enriched by the API Evangelist pipeline from Rentle/Twice Commerce public developer surfaces.
 finops:
@@ -279,13 +293,13 @@ modified: '2026-07-20'
 name: Rentle
 nav: Providers
 network: true
-overview: 'Rentle publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Categories API, Customers API, and 10 more. Tagged areas include Company, Rentals, Commerce, E-Commerce, and Circular Economy.
+overview: 'Rentle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including API Keys API, Categories API, Customers API, and 10 more. Tagged areas include Company, Rentals, Commerce, E-Commerce, and Circular Economy.
 
 
   The Rentle catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Rentle''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, changelog, and 17 more developer resources.'
+  Rentle''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, changelog, and 19 more developer resources.'
 plans:
 - name: Rentle Plans Pricing
   plan_count: 9
@@ -293,7 +307,7 @@ plans:
 - name: Rentle Price Estimates
   plan_count: 0
   slug: rentle-price-estimates
-random_paper: 2
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -309,23 +323,40 @@ rules:
   slug: rentle-rules
 score:
   band: developing
-  composite: 50.8
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.55
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 56.1
+    contract_quality: 58.4
     developer_ergonomics: 28.0
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 49.8
+    operational_transparency: 40.5
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -341,9 +372,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

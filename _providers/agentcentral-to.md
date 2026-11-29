@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: verified
+    idempotency: derived
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API for accessing Amazon Seller Central data via Agent Central. Documentation at https://agentcentral.to/docs/rest-api.
@@ -185,6 +189,31 @@ common:
   title: ''
   type: Website
   url: https://agentcentral.to/
+- group: commercial
+  href: https://artifacts.apis.io/agentcentral-to/terms/agentcentral-to-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentcentral-to-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentcentral-to/privacy/agentcentral-to-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentcentral-to-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentcentral-to/eligibility/agentcentral-to-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentcentral-to-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentcentral-to/ai-preferences/agentcentral-to-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentcentral-to-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentcentral-to/data-license/agentcentral-to-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentcentral-to-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: Documentation pages are JavaScript-rendered and no machine-readable spec was found.
@@ -235,12 +264,12 @@ overview: 'Agent Central is listed with 2 APIs on the [APIs.io](https://apis.io/
   The Agent Central catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agent Central''s developer surface includes documentation, CLI, authentication, signup flow, pricing, engineering blog, API reference, and 22 more developer resources.'
+  Agent Central''s developer surface includes documentation, CLI, authentication, signup flow, pricing, engineering blog, API reference, and 27 more developer resources.'
 plans:
-- name: Agentcentral To Plans Pricing
+- name: Agent Central Plans Pricing
   plan_count: 4
   slug: agentcentral-to-plans-pricing
-random_paper: 8
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -255,24 +284,35 @@ rules:
     warn: 1
   slug: agentcentral-to-rules
 score:
-  band: thin
-  composite: 34.6
+  band: developing
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 43.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.72
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 26.1
-    developer_ergonomics: 34.5
-    discoverability: 56.7
-    operational_transparency: 5.3
-  previous_composite: 43.5
+    contract_quality: 28.9
+    developer_ergonomics: 50.0
+    discoverability: 73.3
+    operational_transparency: 9.5
+  previous_composite: 45.7
   provenance:
     conformance: derived
     contracts:
@@ -286,25 +326,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Agentcentral To Authentication
+  name: Agent Central Authentication
   slug: agentcentral-to-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agentcentral To Domain Security
+  name: Agent Central Domain Security
   slug: agentcentral-to-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agentcentral To Vulnerability Disclosure
+  name: Agent Central Vulnerability Disclosure
   slug: agentcentral-to-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: agentcentral-to

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 15.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API reference for HL7 and FHIR integration services provided by Saga IT.
@@ -155,6 +159,11 @@ common:
   title: ''
   type: Website
   url: https://saga-it.com/
+- group: other
+  href: https://artifacts.apis.io/saga-it/privacy/saga-it-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/saga-it-privacy-policy.yml
 coverage:
   checked: '2026-10-21'
   detail: Documentation pages are HTML only and no OpenAPI/AsyncAPI/GraphQL spec was found.
@@ -201,8 +210,8 @@ overview: 'Saga IT is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Saga IT catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Saga IT''s developer surface includes CLI, authentication, documentation, changelog, engineering blog, API reference, getting-started guide, and 16 more developer resources.'
-random_paper: 6
+  Saga IT''s developer surface includes CLI, authentication, documentation, changelog, engineering blog, API reference, getting-started guide, and 17 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -217,24 +226,35 @@ rules:
     warn: 1
   slug: saga-it-rules
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.35
+      facet: regulatory
+      mean: 12.1
+      score: 21.1
+      weight: 0.15
+    base: 32.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.87
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 21.9
-    developer_ergonomics: 34.5
-    discoverability: 64.3
-    operational_transparency: 21.1
-  previous_composite: 31.4
+    contract_quality: 24.4
+    developer_ergonomics: 50.0
+    discoverability: 75.0
+    operational_transparency: 28.6
+  previous_composite: 33.9
   provenance:
     conformance: derived
     contracts:
@@ -248,25 +268,26 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/saga-it/saga-it-2026-11-03T142639.png
 security:
 - kind: authentication
-  name: Saga It Authentication
+  name: Saga IT Authentication
   slug: saga-it-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Saga It Domain Security
+  name: Saga IT Domain Security
   slug: saga-it-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Saga It Vulnerability Disclosure
+  name: Saga IT Vulnerability Disclosure
   slug: saga-it-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: saga-it

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Boston University's SAML 2.0 identity provider, publishing machine-readable entity metadata at its own host. The EntityDescriptor carries entityID https://shib.bu.edu/idp/shibboleth, the Shibboleth sc
@@ -178,13 +182,18 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/boston/privacy/boston-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boston-privacy-policy.yml
 created: '2026-06-03'
 description: 'Boston University is a private research university in Boston, Massachusetts, chartered in 1869, serving roughly 37,000 students across three campuses. Like most universities it is a federation of buyers rather than an API producer, and its programmable footprint has to be read that way. The one substantial machine-readable interface Boston University both operates AND authors is the WordPress REST API on www.bu.edu: nine of its fifteen namespaces are BU IS&T''s own plugins — bu-alert, bu-blocks, bu-navigation, bu-slideshow, bu-tts and others — open-sourced at github.com/bu-ist and documented at developer.bu.edu, with some routes public and some returning 401. Alongside it, Boston University operates a Shibboleth SAML 2.0 identity provider at shib.bu.edu whose entity metadata is public, registered by InCommon and exported to eduGAIN with the REFEDS Research & Scholarship and SIRTFI entity categories. Everything else that looks like a Boston University API is a vendor''s contract
   running under BU''s name: OpenBU is a DSpace 7.6 instance operated by Atmire (open.bu.edu CNAMEs to boston-prod.cname.atmire.com and its OAI-PMH Identify returns the vendor''s admin email), the library discovery layer is Ex Libris Primo, and the LMS is Blackboard Learn. Those are recorded here as tenant relationships, not as Boston University engineering. There is no central developer portal, no API key programme, no published API changelog, and the internal WEB APIs portal at webapi.bu.edu is NXDOMAIN.'
 finops:
 - has_sources: true
   method: generated
-  name: Boston Finops
+  name: Boston University Finops
   primary_unit: ''
   service_category: Education
   slug: boston-finops
@@ -204,27 +213,44 @@ modified: '2026-08-30'
 name: Boston University
 nav: Providers
 network: true
-overview: 'Boston University publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, United States, and Massachusetts.
+overview: 'Boston University publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs. Tagged areas include University, Higher Education, Education, United States, and Massachusetts.
 
 
   The Boston University catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Boston University''s developer surface includes documentation, support, engineering blog, authentication, and 23 more developer resources.'
+  Boston University''s developer surface includes documentation, support, engineering blog, authentication, and 24 more developer resources.'
 plans:
-- name: Boston Plans Pricing
+- name: Boston University Plans Pricing
   plan_count: 2
   slug: boston-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Boston Rate Limits
+  name: Boston University Rate Limits
   slug: boston-rate-limits
 score:
   band: emerging
-  composite: 21.1
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.86
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 40.3
     catalog_earned_first_party: 0.0
     catalog_gap: 74.8
@@ -232,12 +258,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 3.8
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 28.6
     discoverability: 48.2
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -245,7 +271,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.1
+  previous_composite: 20.9
   provenance:
     conformance: first-party
   regulatory:
@@ -253,9 +279,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -263,11 +289,11 @@ score:
 screenshot: https://apis.io/screenshots/boston/boston-2026-06-20T173612.png
 security:
 - kind: authentication
-  name: Boston Authentication
+  name: Boston University Authentication
   slug: boston-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Boston Domain Security
+  name: Boston University Domain Security
   slug: boston-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: boston

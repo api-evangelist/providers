@@ -14,32 +14,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 53.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: A live remote MCP server over streamable HTTP that gives an AI assistant operator-level control of a Revnu store — 49 documented tools across store, products, coupons, analytics, purchases, affiliates
@@ -215,6 +220,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/revnu/terms/revnu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/revnu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/revnu/privacy/revnu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/revnu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/revnu/eligibility/revnu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/revnu-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/revnu/ai-preferences/revnu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/revnu-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/revnu/data-license/revnu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/revnu-data-license.yml
 created: '2026-07-17'
 description: 'Revnu is an AI growth-automation platform for early-stage and technical founders, positioning itself as an "AI growth hire" that runs marketing work across channels so builders can stay in the codebase. The platform finds and qualifies leads from real signals, drafts cold outbound and partnership pitches, writes SEO content, runs paid ad experiments across Meta, LinkedIn, Reddit, and TikTok, turns product wins into short-form video and social posts, and tests pricing and landing-page copy. Founded in 2026 out of the Y Combinator Spring 2026 batch and based in San Francisco, Revnu is agent-first rather than API-first: it publishes no OpenAPI, but it does ship a live remote MCP server with a documented 49-tool surface, a first-party CLI, an authentication SDK for a customer''s own app, an HMAC-signed webhook catalog, an RFC 9727 api-catalog, and machine-readable llms.txt context files across its hosts.'
 finops:
@@ -241,7 +271,7 @@ overview: 'Revnu is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Revnu catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Revnu''s developer surface includes pricing, engineering blog, support, signup flow, documentation, API reference, getting-started guide, and 28 more developer resources.'
+  Revnu''s developer surface includes pricing, engineering blog, support, signup flow, documentation, API reference, getting-started guide, and 33 more developer resources.'
 plans:
 - name: Revnu Plans Pricing
   plan_count: 2
@@ -249,7 +279,7 @@ plans:
 - name: Revnu Price Estimates
   plan_count: 0
   slug: revnu-price-estimates
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Revnu Rate Limits
@@ -257,8 +287,19 @@ rate_limits:
 score:
   band: developing
   composite: 50.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 49.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.17
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -266,12 +307,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 63.7
-    discoverability: 75.0
-    operational_transparency: 28.9
+    discoverability: 85.0
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -287,9 +328,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

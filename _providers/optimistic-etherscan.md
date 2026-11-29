@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Optimistic Etherscan Agentic Access
+  name: Optimism Etherscan Agentic Access
   operation_count: 1
   slug: optimistic-etherscan-agentic-access
   summary_line: 1 operation
@@ -151,7 +155,7 @@ description: Optimism Etherscan is the official blockchain explorer and API plat
 finops:
 - has_sources: false
   method: generated
-  name: Optimistic Etherscan Finops
+  name: Optimism Etherscan Finops
   primary_unit: request
   service_category: API
   slug: optimistic-etherscan-finops
@@ -175,13 +179,13 @@ overview: 'Optimism Etherscan publishes 1 API contract indexed on the [APIs.io](
 
   Optimism Etherscan''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, sandbox, and 9 more developer resources.'
 plans:
-- name: Optimistic Etherscan Plans Pricing
+- name: Optimism Etherscan Plans Pricing
   plan_count: 7
   slug: optimistic-etherscan-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 13
-  name: Optimistic Etherscan Rate Limits
+  name: Optimism Etherscan Rate Limits
   slug: optimistic-etherscan-rate-limits
 rules:
 - authorship: generated
@@ -198,9 +202,20 @@ rules:
   slug: optimistic-etherscan-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 41.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.26
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
@@ -208,13 +223,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 27.3
-    contract_quality: 56.3
+    contract_quality: 61.3
     developer_ergonomics: 33.3
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 43.9
+    operational_transparency: 16.7
+  previous_composite: 43.3
   provenance:
     agentic_access: derived
     contracts:
@@ -228,8 +243,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -238,15 +253,15 @@ score:
 screenshot: https://apis.io/screenshots/optimistic-etherscan/optimistic-etherscan-2026-08-17T124250.png
 security:
 - kind: authentication
-  name: Optimistic Etherscan Authentication
+  name: Optimism Etherscan Authentication
   slug: optimistic-etherscan-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Optimistic Etherscan Domain Security
+  name: Optimism Etherscan Domain Security
   slug: optimistic-etherscan-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Optimistic Etherscan Vulnerability Disclosure
+  name: Optimism Etherscan Vulnerability Disclosure
   slug: optimistic-etherscan-vulnerability-disclosure
   summary_line: no policy recorded
 slug: optimistic-etherscan

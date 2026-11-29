@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-06'
+  score: 20.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
-  human_in_the_loop: 8
+  human_in_the_loop: 0
   name: Amobee Agentic Access
   operation_count: 19
   slug: amobee-agentic-access
-  summary_line: 19 operations · 8 acting · 8 human-in-the-loop
+  summary_line: 19 operations · 8 acting
 api_count: 1
 apis:
 - description: REST API for managing cross-channel advertising campaigns including advertisers, insertion orders, line items, packages, creatives, and ads across programmatic channels. Authentication uses OAuth2 cli
@@ -72,11 +76,13 @@ apis:
   slug: amobee-health-check-api
 - baseURL: https://services.amobee.com/campaign/v3/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The ip-controller API from Amobee — 1 operation(s) for ip-controller.
   name: Amobee Ip Controller API
   slug: amobee-ip-controller-api
 - baseURL: https://services.amobee.com/campaign/v3/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The tcf-disclosure-controller API from Amobee — 2 operation(s) for tcf-disclosure-controller.
   name: Amobee Tcf Disclosure Controller API
   slug: amobee-tcf-disclosure-controller-api
@@ -240,6 +246,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Amobee
+- group: commercial
+  href: https://artifacts.apis.io/amobee/terms/amobee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amobee-terms-of-service.yml
+- group: docs
+  href: https://artifacts.apis.io/amobee/ai-preferences/amobee-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amobee-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amobee/data-license/amobee-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amobee-data-license.yml
 coverage:
   checked: '2026-08-12'
   detail: Amobee is now operated as Nexxen and its developer surface went with the rebrand — the Platform API reference at services.amobee.com/campaign/v3/doc/ returns 404 while the OAuth token endpoint and DSP console still serve existing customers, and the remaining reference lives in a Zendesk help center that refuses anonymous requests (403, Help Center API 401).
@@ -259,8 +280,8 @@ coverage:
 created: '2026-06-13'
 description: Amobee (now Nexxen) is a digital advertising platform offering REST APIs for managing cross-channel programmatic campaigns, audience targeting, data management, and advertising analytics. The platform enables advertisers and agencies to plan, activate, and measure media across display, video, mobile, social, and TV channels through a unified DSP.
 finops:
-- has_sources: false
-  method: generated
+- has_sources: true
+  method: derived
   name: Finops
   primary_unit: ''
   service_category: ''
@@ -284,18 +305,18 @@ modified: '2026-08-12'
 name: Amobee
 nav: Providers
 network: true
-overview: 'Amobee publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Env Vars Test Controller API, Gateway Swagger Controller API, Health Check API, and 3 more. Tagged areas include Digital Advertising, DSP, Programmatic, Campaign Management, and Audience Targeting.
+overview: 'Amobee publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Env Vars Test Controller API, Gateway Swagger Controller API, Health Check API, and 3 more. Tagged areas include Digital Advertising, DSP, Programmatic, Campaign Management, and Audience Targeting.
 
 
   The Amobee catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Amobee''s developer surface includes engineering blog, pricing, and 31 more developer resources.'
+  Amobee''s developer surface includes engineering blog, pricing, and 34 more developer resources.'
 plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 17
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Rate Limits
@@ -315,23 +336,40 @@ rules:
   slug: amobee-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.69
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 75.2
     catalog_earned_first_party: 16.0
     catalog_gap: 39.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 74.5
     contract_governance: 35.6
-    contract_quality: 57.8
-    developer_ergonomics: 8.3
+    contract_quality: 65.2
+    developer_ergonomics: 9.5
     discoverability: 66.1
-    operational_transparency: 42.1
-  previous_composite: 48.1
+    operational_transparency: 40.5
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -346,9 +384,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

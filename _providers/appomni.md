@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 62
-  human_in_the_loop: 4
-  name: Appomni Agentic Access
-  operation_count: 132
+  human_in_the_loop: 3
+  name: AppOmni Agentic Access
+  operation_count: 131
   slug: appomni-agentic-access
-  summary_line: 132 operations · 62 acting · 4 human-in-the-loop
+  summary_line: 131 operations · 62 acting · 3 human-in-the-loop
 api_count: 6
 apis:
 - baseURL: https://{instance}.appomni.com
@@ -369,16 +373,31 @@ common:
   title: ''
   type: SpectralRules
   url: rules/appomni-spectral-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/appomni/terms/appomni-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appomni-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appomni/privacy/appomni-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appomni-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appomni/eligibility/appomni-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appomni-eligibility.yml
 created: '2026-03-27'
 description: AppOmni is a SaaS and AI security platform (SSPM) that gives security teams continuous visibility into the posture, identities, third-party connections and data exposure of the SaaS applications that run an enterprise — Salesforce, Microsoft 365, Google Workspace, Slack, ServiceNow, Okta, Workday, GitHub, Box, Zoom and custom applications built on its Developer Platform. It publishes a tenant-scoped REST API covering posture findings, policies, compliance reporting, monitored services, identity, discovery, insights, SCIM 2.0 provisioning and AI security, plus AskOmni (an MCP server) and AgentGuard runtime prompt protection for agentic AI.
 examples:
 - key_count: 12
-  name: Appomni Occurrence Example
+  name: AppOmni Occurrence Example
   slug: appomni-occurrence-example
 finops:
 - has_sources: true
   method: derived
-  name: Appomni Finops
+  name: AppOmni Finops
   primary_unit: ''
   service_category: ''
   slug: appomni-finops
@@ -395,7 +414,7 @@ json_schemas:
   property_count: 4
   slug: appomni-paginated-list
 json_structures:
-- name: Appomni Occurrence Structure
+- name: AppOmni Occurrence Structure
   property_count: 0
   slug: appomni-occurrence-structure
 jsonld:
@@ -412,21 +431,21 @@ modified: '2026-09-16'
 name: AppOmni
 nav: Providers
 network: true
-overview: 'AppOmni publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Policies API, Monitored Services API, Identity and Access API, and 15 more. Tagged areas include SaaS Security, SSPM, Compliance, Threat Detection, and CASB.
+overview: 'AppOmni publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Policies API, Monitored Services API, Identity and Access API, and 15 more. Tagged areas include SaaS Security, SSPM, Compliance, Threat Detection, and CASB.
 
 
   The AppOmni catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AppOmni''s developer surface includes authentication, documentation, API reference, support, engineering blog, signup flow, code examples, and 42 more developer resources.'
+  AppOmni''s developer surface includes authentication, documentation, API reference, support, engineering blog, signup flow, code examples, and 45 more developer resources.'
 plans:
-- name: Appomni Plans Pricing
+- name: AppOmni Plans Pricing
   plan_count: 0
   slug: appomni-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Appomni Rate Limits
+  name: AppOmni Rate Limits
   slug: appomni-rate-limits
 rules:
 - authorship: generated
@@ -454,9 +473,26 @@ rules:
   slug: appomni-spectral-rules
 score:
   band: strong
-  composite: 56.3
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.32
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
@@ -464,13 +500,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 51.1
     contract_governance: 35.6
-    contract_quality: 68.1
+    contract_quality: 76.1
     developer_ergonomics: 42.3
-    discoverability: 77.5
-    operational_transparency: 50.0
-  previous_composite: 56.3
+    discoverability: 78.3
+    operational_transparency: 47.6
+  previous_composite: 58.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -487,8 +523,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -496,19 +532,19 @@ score:
 screenshot: https://apis.io/screenshots/appomni/appomni-2026-06-20T172343.png
 security:
 - kind: authentication
-  name: Appomni Authentication
+  name: AppOmni Authentication
   slug: appomni-authentication
   summary_line: http/apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Appomni Domain Security
+  name: AppOmni Domain Security
   slug: appomni-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Appomni Vulnerability Disclosure
+  name: AppOmni Vulnerability Disclosure
   slug: appomni-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Appomni Trust Center
+  name: AppOmni Trust Center
   slug: appomni-trust-center
   summary_line: FedRAMP Moderate Authority to Operate, TX-RAMP, SOC 2 Type II, VPAT, NIST CSF, EU-US Data Privacy Framework, UK Extension to the EU-US Data Privacy Framework, Swiss-US Data Privacy Framework
 skill_count: 4

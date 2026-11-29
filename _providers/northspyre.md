@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -87,6 +91,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/northspyre-llms.txt
+- group: other
+  href: https://artifacts.apis.io/northspyre/privacy/northspyre-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/northspyre-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/northspyre/compliance/northspyre-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/northspyre-compliance.yml
 created: '2026-07-17'
 description: Northspyre is a real estate development management platform that gives owners, developers, and project teams an end-to-end system for managing deals, projects, and portfolios across the full development lifecycle — acquisition, early planning, pre-development, construction, and stabilization. It unifies siloed project data and automates routine work with tools for financial modeling and deal pipeline management, budget and cost control, vendor procurement and management, forecasting, portfolio analytics, and investor and lender reporting. Northspyre is delivered as a hosted SaaS application and is SOC 2 Type II certified. It exposes no public developer API surface at this time; this profile captures the company's public identity, compliance posture, and domain security.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/northspyre.png
@@ -98,13 +112,24 @@ network: true
 overview: 'Northspyre is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, Real Estate Development, Project Management, and Construction.
 
 
-  Northspyre''s developer surface includes pricing, engineering blog, support, and 8 more developer resources.'
-random_paper: 14
+  Northspyre''s developer surface includes pricing, engineering blog, support, and 10 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 15.6
+  composite: 15.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 16.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.8
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -112,21 +137,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 15.6
+  previous_composite: 15.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

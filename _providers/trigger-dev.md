@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 2
-  name: Trigger Dev Agentic Access
+  name: Trigger.dev Agentic Access
   operation_count: 44
   slug: trigger-dev-agentic-access
   summary_line: 44 operations · 26 acting · 2 human-in-the-loop
@@ -58,46 +62,190 @@ apis:
   baseurl_source: declared
   description: Create and retrieve large-scale batch runs.
   name: Trigger.dev Batches API
+  phrasing_intents:
+  - id: createBatch
+    intent: Create a batch of task runs
+    question: How do I start a large batch of task runs that I stream in later?
+  - id: getBatchById
+    intent: Get a batch's status and run count
+    question: Has my batch finished processing and how many runs did it have?
+  phrasing_ops: 2
   slug: trigger-dev-batches-api
 - baseURL: https://api.trigger.dev
   baseurl_source: declared
   description: List deployments and promote versions to production.
   name: Trigger.dev Deployments API
+  phrasing_intents:
+  - id: listDeployments
+    intent: List deployments in the project
+    question: Which deployments exist in my project?
+  - id: getDeploymentById
+    intent: Get a deployment
+    question: How do I see the details of one deployment?
+  - id: getLatestDeployment
+    intent: Get the most recent deployment
+    question: What is the latest deployment for my project?
+  - id: promoteDeployment
+    intent: Promote a deployment to production
+    question: How do I promote a staging deployment to production?
+  phrasing_ops: 4
   slug: trigger-dev-deployments-api
 - baseURL: https://api.trigger.dev
   baseurl_source: declared
   description: Create, read, update, delete, and import environment variables per project and environment.
   name: Trigger.dev Environment Variables API
+  phrasing_intents:
+  - id: listEnvVars
+    intent: List environment variables
+    question: Which environment variables are set in my project?
+  - id: createEnvVar
+    intent: Create an environment variable
+    question: How do I add a new environment variable to my project?
+  - id: importEnvVars
+    intent: Import many environment variables at once
+    question: Can I load a batch of environment variables in one request?
+  - id: getEnvVarByName
+    intent: Get an environment variable's value
+    question: What is the current value of a specific environment variable?
+  - id: updateEnvVar
+    intent: Update an environment variable's value
+    question: How do I change the value of an existing environment variable?
+  - id: deleteEnvVar
+    intent: Delete an environment variable
+    question: How do I remove an environment variable from my project?
+  phrasing_ops: 6
   slug: trigger-dev-environment-variables-api
 - baseURL: https://api.trigger.dev
   baseurl_source: declared
   description: Execute TRQL queries against runs, tasks, and metrics for dashboards and analytics.
   name: Trigger.dev Query API
+  phrasing_intents:
+  - id: executeQuery
+    intent: Run a TRQL query against runs, tasks and metrics
+    question: How do I query my workflow runs and tasks with TRQL?
+  phrasing_ops: 1
   slug: trigger-dev-query-api
 - baseURL: https://api.trigger.dev
   baseurl_source: declared
   description: Manage task queues including pause, resume, and concurrency overrides.
   name: Trigger.dev Queues API
+  phrasing_intents:
+  - id: listQueues
+    intent: List task queues
+    question: What task queues exist in my project?
+  - id: getQueueByName
+    intent: Get a task queue's depth and concurrency
+    question: How many tasks are waiting in a queue right now?
+  - id: pauseQueue
+    intent: Pause a task queue
+    question: How do I stop new runs from starting on a queue?
+  - id: resumeQueue
+    intent: Resume a paused task queue
+    question: How do I restart a queue that was paused?
+  - id: overrideQueueConcurrency
+    intent: Override a queue's concurrency limit
+    question: How do I temporarily raise a queue's concurrency limit?
+  - id: resetQueueConcurrency
+    intent: Reset a queue's concurrency to default
+    question: How do I restore a queue's concurrency to its default value?
+  phrasing_ops: 6
   slug: trigger-dev-queues-api
 - baseURL: https://api.trigger.dev
   baseurl_source: declared
   description: List, retrieve, cancel, replay, reschedule, tag, and inspect run events, results, and traces.
   name: Trigger.dev Runs API
+  phrasing_intents:
+  - id: listRuns
+    intent: List workflow runs
+    question: Which workflow runs failed or are still running?
+  - id: getRunById
+    intent: Get a workflow run
+    question: What status, output and cost did a specific run have?
+  - id: cancelRun
+    intent: Cancel a queued or executing run
+    question: How do I stop a run that is still queued or executing?
+  - id: replayRun
+    intent: Replay a completed run
+    question: Can I rerun a completed workflow run with the same payload?
+  - id: rescheduleRun
+    intent: Reschedule a delayed run
+    question: How do I move a delayed run to a later time?
+  - id: addTagsToRun
+    intent: Tag a workflow run
+    question: How do I tag a run so I can filter it later?
+  - id: retrieveRunEvents
+    intent: Get the events of a run
+    question: What happened inside a run, step by step?
+  - id: retrieveRunResult
+    intent: Get the result of a completed run
+    question: What did a completed run return as output?
+  phrasing_ops: 10
   slug: trigger-dev-runs-api
 - baseURL: https://api.trigger.dev
   baseurl_source: declared
   description: Create and manage cron schedules with IANA timezone support.
   name: Trigger.dev Schedules API
+  phrasing_intents:
+  - id: listSchedules
+    intent: List cron schedules
+    question: Which cron schedules are configured in my project?
+  - id: createSchedule
+    intent: Schedule a recurring task
+    question: How do I run a task on a recurring schedule?
+  - id: getScheduleById
+    intent: Get a schedule's details
+    question: When does a specific schedule run next?
+  - id: updateSchedule
+    intent: Change a schedule's cron or timezone
+    question: How do I change when an existing schedule runs?
+  - id: deleteSchedule
+    intent: Delete a schedule
+    question: How do I permanently remove a schedule?
+  - id: activateSchedule
+    intent: Reactivate a deactivated schedule
+    question: How do I turn a paused schedule back on?
+  - id: deactivateSchedule
+    intent: Pause a schedule
+    question: How do I stop a schedule from running without deleting it?
+  - id: getTimezones
+    intent: List valid timezone identifiers
+    question: Which IANA timezones can I use for schedules?
+  phrasing_ops: 8
   slug: trigger-dev-schedules-api
 - baseURL: https://api.trigger.dev
   baseurl_source: declared
   description: Trigger individual or batched task runs.
   name: Trigger.dev Tasks API
+  phrasing_intents:
+  - id: triggerTask
+    intent: Trigger a single task run
+    question: How do I kick off a single task run with a payload?
+  - id: batchTriggerTask
+    intent: Trigger many runs of the same task at once
+    question: Can I fire off a batch of task runs in one request?
+  phrasing_ops: 2
   slug: trigger-dev-tasks-api
 - baseURL: https://api.trigger.dev
   baseurl_source: declared
   description: Create, list, retrieve, and complete waitpoint tokens for human-in-the-loop workflows.
   name: Trigger.dev Waitpoints API
+  phrasing_intents:
+  - id: createWaitpointToken
+    intent: Create a waitpoint token
+    question: How do I pause a run until a human approves it?
+  - id: getWaitpointToken
+    intent: Check a waitpoint token
+    question: Has a waitpoint token been completed yet?
+  - id: completeWaitpointToken
+    intent: Complete a waitpoint token
+    question: How do I resume a run after a human-in-the-loop step?
+  - id: listWaitpointTokens
+    intent: List waitpoint tokens
+    question: Which waitpoint tokens are still pending?
+  - id: completeWaitpointTokenCallback
+    intent: Complete a waitpoint by callback
+    question: Can an external system complete a waitpoint token without the run calling it?
+  phrasing_ops: 5
   slug: trigger-dev-waitpoints-api
 artifact_total: 50
 collections:
@@ -274,31 +422,36 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/trigger-dev-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/trigger-dev/compliance/trigger-dev-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/trigger-dev-compliance.yml
 created: '2026-03-27'
 description: Trigger.dev is an open source platform for building and deploying fully-managed AI agents and background workflows in TypeScript. It provides durable task execution without timeout constraints, automatic retries, scheduled cron tasks, queues with concurrency controls, real-time observability, React hooks for streaming run status, human-in-the-loop waitpoints, batch triggering, and a comprehensive Management API. Cloud-hosted at cloud.trigger.dev and self-hostable via Docker or Fly.io.
 examples:
 - key_count: 2
-  name: Trigger Dev Create Schedule Example
+  name: Trigger.dev Create Schedule Example
   slug: trigger-dev-create-schedule-example
 - key_count: 2
-  name: Trigger Dev Create Waitpoint Example
+  name: Trigger.dev Create Waitpoint Example
   slug: trigger-dev-create-waitpoint-example
 - key_count: 2
-  name: Trigger Dev Execute Query Example
+  name: Trigger.dev Execute Query Example
   slug: trigger-dev-execute-query-example
 - key_count: 2
-  name: Trigger Dev List Runs Example
+  name: Trigger.dev List Runs Example
   slug: trigger-dev-list-runs-example
 - key_count: 2
-  name: Trigger Dev Retrieve Run Events Example
+  name: Trigger.dev Retrieve Run Events Example
   slug: trigger-dev-retrieve-run-events-example
 - key_count: 2
-  name: Trigger Dev Trigger Task Example
+  name: Trigger.dev Trigger Task Example
   slug: trigger-dev-trigger-task-example
 finops:
 - has_sources: true
   method: derived
-  name: Trigger Dev Finops
+  name: Trigger.dev Finops
   primary_unit: second (0.25 vcpu, 0.25 gb ram)
   service_category: ''
   slug: trigger-dev-finops
@@ -315,7 +468,7 @@ json_schemas:
   property_count: 10
   slug: trigger-dev-waitpoint-token
 json_structures:
-- name: Trigger Dev Run Structure
+- name: Trigger.dev Run Structure
   property_count: 0
   slug: trigger-dev-run-structure
 jsonld:
@@ -328,24 +481,24 @@ modified: '2026-05-22'
 name: Trigger.dev
 nav: Providers
 network: true
-overview: 'Trigger.dev publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batches API, Deployments API, Environment Variables API, and 7 more. Tagged areas include Developer-First, Workflow Automation, Background Jobs, Durable Execution, and TypeScript.
+overview: 'Trigger.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Batches API, Deployments API, Environment Variables API, and 7 more. Tagged areas include Workflow Automation, Background Jobs, Durable Execution, TypeScript, and AI Agents.
 
 
   The Trigger.dev catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Trigger.dev''s developer surface includes authentication, documentation, getting-started guide, GitHub presence, CLI, signup flow, pricing, and 19 more developer resources.'
+  Trigger.dev''s developer surface includes authentication, documentation, getting-started guide, GitHub presence, CLI, signup flow, pricing, and 20 more developer resources.'
 plans:
-- name: Trigger Dev Plans Pricing
+- name: Trigger.dev Plans Pricing
   plan_count: 12
   slug: trigger-dev-plans-pricing
-- name: Trigger Dev Price Estimates
+- name: Trigger.dev Price Estimates
   plan_count: 0
   slug: trigger-dev-price-estimates
-random_paper: 16
+random_paper: 2
 rate_limits:
 - limit_count: 23
-  name: Trigger Dev Rate Limits
+  name: Trigger.dev Rate Limits
   slug: trigger-dev-rate-limits
 rules:
 - authorship: generated
@@ -373,9 +526,26 @@ rules:
   slug: trigger-dev-rules
 score:
   band: strong
-  composite: 58.6
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 56.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.2
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 79.0
     catalog_earned_first_party: 12.0
     catalog_gap: 36.0
@@ -383,13 +553,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 61.7
     contract_governance: 27.3
-    contract_quality: 69.1
+    contract_quality: 75.2
     developer_ergonomics: 51.2
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 58.6
+    discoverability: 64.3
+    operational_transparency: 38.1
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     contracts:
@@ -402,9 +572,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -412,20 +582,19 @@ score:
 screenshot: https://apis.io/screenshots/trigger-dev/trigger-dev-2026-06-20T195710.png
 security:
 - kind: authentication
-  name: Trigger Dev Authentication
+  name: Trigger.dev Authentication
   slug: trigger-dev-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Trigger Dev Domain Security
+  name: Trigger.dev Domain Security
   slug: trigger-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Trigger Dev Trust Center
+  name: Trigger.dev Trust Center
   slug: trigger-dev-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: trigger-dev
 tags:
-- Developer-First
 - Workflow Automation
 - Background Jobs
 - Durable Execution

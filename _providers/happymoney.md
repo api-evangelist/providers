@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,16 @@ common:
   title: ''
   type: WellKnown
   url: well-known/happymoney-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/happymoney/privacy/happymoney-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/happymoney-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/happymoney/eligibility/happymoney-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/happymoney-eligibility.yml
 created: '2026-07-17'
 description: Happy Money is a consumer finance company offering fully digital unsecured personal loans, best known for The Payoff Loan, aimed at helping members consolidate and pay off high-interest credit card debt. Loans are funded through a network of community-focused credit unions, banks, and asset managers rather than by Happy Money itself. The company has served over 350,000 customers and facilitated more than $7 billion in personal loans, and operates the industry's first end-to-end API for unsecured lending, offered to lending partners through a gated partner portal rather than as a public self-serve developer product. This API Evangelist profile was seeded as a portfolio-company lead (Anthemis) and enriched from Happy Money's public web presence; its lending API surface is partner-gated and not publicly documented.
 image: https://happymoney.com/favicon.ico
@@ -89,13 +103,24 @@ network: true
 overview: 'Happy Money is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Lending, Personal Loans, and Debt Consolidation.
 
 
-  Happy Money''s developer surface includes engineering blog, support, and 7 more developer resources.'
-random_paper: 18
+  Happy Money''s developer surface includes engineering blog, support, and 9 more developer resources.'
+random_paper: 6
 score:
   band: minimal
-  composite: 9.1
+  composite: 8.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 10.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.81
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,21 +128,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.1
+  previous_composite: 8.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -126,7 +152,7 @@ score:
 screenshot: https://apis.io/screenshots/happymoney/happymoney-2026-07-25T220654.png
 security:
 - kind: domain-security
-  name: Happymoney Domain Security
+  name: Happy Money Domain Security
   slug: happymoney-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: happymoney

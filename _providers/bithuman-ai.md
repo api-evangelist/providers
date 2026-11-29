@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-06'
+  score: 51.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 29
+- acting_count: 27
   human_in_the_loop: 2
-  name: Bithuman Ai Agentic Access
+  name: bithuman-ai Agentic Access
   operation_count: 52
   slug: bithuman-ai-agentic-access
-  summary_line: 52 operations · 29 acting · 2 human-in-the-loop
+  summary_line: 52 operations · 27 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.bithuman.ai
@@ -65,6 +69,7 @@ apis:
   slug: bithuman-ai-agent-generation-api
 - baseURL: https://api.bithuman.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Retrieve and update existing agents.
   name: bithuman-ai Agent Management API
   slug: bithuman-ai-agent-management-api
@@ -125,6 +130,7 @@ apis:
   slug: bithuman-ai-self-hosting-api
 - baseURL: https://api.bithuman.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Is the API currently refusing work? Unauthenticated, always HTTP 200 — read the `status` field. For a fleet-wide view use [status.bithuman.ai](https://status.bithuman.ai).
   name: bithuman-ai Status API
   slug: bithuman-ai-status-api
@@ -138,8 +144,13 @@ apis:
   description: Register HTTPS endpoints to receive signed event notifications when async work finishes (`agent.ready`, `agent.failed`, `video.completed`, `video.failed`). Each delivery carries an `X-BitHuman-Signatu
   name: bithuman-ai Webhooks API
   slug: bithuman-ai-webhooks-api
-artifact_total: 33
+artifact_total: 34
 common:
+- group: agent
+  href: https://artifacts.apis.io/bithuman-ai/mcp/bithuman-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/bithuman-ai-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/bithuman-ai/agentic-access/bithuman-ai-agentic-access.yml
   title: ''
@@ -290,8 +301,36 @@ common:
   title: ''
   type: Support
   url: https://docs.bithuman.ai/support
+- group: commercial
+  href: https://artifacts.apis.io/bithuman-ai/terms/bithuman-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bithuman-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bithuman-ai/privacy/bithuman-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bithuman-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bithuman-ai/eligibility/bithuman-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bithuman-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bithuman-ai/data-license/bithuman-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bithuman-ai-data-license.yml
 created: '2026-10-29'
 description: 'bitHuman makes real-time AI avatars for your app or your enterprise: iPhone, Android, Mac, Linux and the browser, or your own servers. Every configuration we publish renders faster than playback speed.'
+finops:
+- has_sources: true
+  method: derived
+  name: bithuman-ai Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: bithuman-ai-finops
+  template: false
 image: https://www.bithuman.ai/bithuman_heroshot_image.jpg
 json_schemas:
 - name: AgentListItem
@@ -322,21 +361,21 @@ modified: '2026-10-29'
 name: bithuman-ai
 nav: Providers
 network: true
-overview: 'bithuman-ai publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agent Context API, Agent Generation API, and 15 more. Tagged areas include Company, Artificial Intelligence, Avatars, Real-Time, and Platform.
+overview: 'bithuman-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Account API, Agent Context API, Agent Generation API, and 15 more. Tagged areas include Company, Artificial Intelligence, Avatars, Real-Time, and Platform.
 
 
   The bithuman-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  bithuman-ai''s developer surface includes changelog, authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 26 more developer resources.'
+  bithuman-ai''s developer surface includes changelog, authentication, getting-started guide, API reference, documentation, pricing, engineering blog, and 31 more developer resources.'
 plans:
-- name: Bithuman Ai Plans Pricing
+- name: bithuman-ai Plans Pricing
   plan_count: 4
   slug: bithuman-ai-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Bithuman Ai Rate Limits
+  name: bithuman-ai Rate Limits
   slug: bithuman-ai-rate-limits
 rules:
 - authorship: generated
@@ -352,35 +391,52 @@ rules:
     warn: 4
   slug: bithuman-ai-rules
 scopes:
-- name: Bithuman Ai Scopes
+- name: bithuman-ai Scopes
   scope_count: 0
   slug: bithuman-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 51.1
+  band: exemplar
+  composite: 66.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.59
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 74.8
+    artifact_dirs: 42
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.2
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 66.8
-    developer_ergonomics: 48.1
-    discoverability: 73.2
-    operational_transparency: 21.1
+    contract_quality: 75.0
+    developer_ergonomics: 70.7
+    discoverability: 75.0
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 63.3
+  previous_composite: 65.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -389,28 +445,28 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 18
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/bithuman-ai/bithuman-ai-2026-11-03T121800.png
 security:
 - kind: authentication
-  name: Bithuman Ai Authentication
+  name: bithuman-ai Authentication
   slug: bithuman-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Bithuman Ai Domain Security
+  name: bithuman-ai Domain Security
   slug: bithuman-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

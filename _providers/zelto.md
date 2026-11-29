@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 41.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -103,7 +107,7 @@ apis:
   description: Human review state for conversations.
   name: Zelto Reviews API
   slug: zelto-reviews-api
-artifact_total: 27
+artifact_total: 35
 common:
 - group: commercial
   title: ''
@@ -236,6 +240,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://zelto.ai/terms
+- group: commercial
+  href: https://artifacts.apis.io/zelto/terms/zelto-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zelto-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zelto/privacy/zelto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zelto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zelto/compliance/zelto-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zelto-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zelto/eligibility/zelto-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zelto-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zelto/data-license/zelto-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zelto-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -260,9 +289,21 @@ json_schemas:
 - name: ActionCheckInput
   property_count: 5
   slug: zelto-action-check-input
+- name: Agent
+  property_count: 7
+  slug: zelto-agent
+- name: Bucket
+  property_count: 8
+  slug: zelto-bucket
 - name: CallIngest
   property_count: 9
   slug: zelto-call-ingest
+- name: Company
+  property_count: 5
+  slug: zelto-company
+- name: Conversation
+  property_count: 10
+  slug: zelto-conversation
 - name: CustomerMetric
   property_count: 13
   slug: zelto-customer-metric
@@ -275,6 +316,18 @@ json_schemas:
 - name: Finding
   property_count: 10
   slug: zelto-finding
+- name: PageEnvelope
+  property_count: 2
+  slug: zelto-page-envelope
+- name: ProvisionedOrganization
+  property_count: 5
+  slug: zelto-provisioned-organization
+- name: RegisterAgentVersion
+  property_count: 3
+  slug: zelto-register-agent-version
+- name: Review
+  property_count: 10
+  slug: zelto-review
 jsonld:
 - class_count: 21
   name: Zelto Context
@@ -285,14 +338,14 @@ modified: '2026-10-15'
 name: Zelto
 nav: Providers
 network: true
-overview: 'Zelto publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action checks API, Agents API, Buckets API, and 8 more. Tagged areas include Company, Voice AI, QA, Production, and Analytics.
+overview: 'Zelto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Action checks API, Agents API, Buckets API, and 8 more. Tagged areas include Company, Voice AI, QA, Production, and Analytics.
 
 
   The Zelto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zelto''s developer surface includes pricing, signup flow, getting-started guide, authentication, documentation, API reference, and 22 more developer resources.'
-random_paper: 6
+  Zelto''s developer surface includes pricing, signup flow, getting-started guide, authentication, documentation, API reference, and 27 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -307,24 +360,41 @@ rules:
     warn: 6
   slug: zelto-rules
 score:
-  band: developing
-  composite: 48.8
+  band: strong
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.73
+      facet: regulatory
+      mean: 17.9
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.96
+      facet: upsert
+      mean: 7.06
+      score: 66.7
+      weight: 0.1
+    base: 53.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.75
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 62.5
-    developer_ergonomics: 28.0
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 54.7
+    contract_quality: 70.0
+    developer_ergonomics: 42.3
+    discoverability: 83.9
+    operational_transparency: 9.5
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -340,10 +410,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 66.7
@@ -360,7 +430,7 @@ security:
 - kind: trust-center
   name: Zelto Trust Center
   slug: zelto-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
+  summary_line: ISO 27001, PCI DSS, HIPAA, GDPR
 skill_count: 4
 skills:
 - name: zelto-create-finding-with-conversation

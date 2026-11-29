@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: LegitFit's Model Context Protocol server — a JSON-RPC 2.0 endpoint that exposes LegitFit resources to AI agents. Protected by OAuth 2.1 (authorization_code with PKCE S256) and gated by the mcp:read an
@@ -128,6 +132,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://legitfit.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/legitfit/terms/legitfit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/legitfit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/legitfit/eligibility/legitfit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/legitfit-eligibility.yml
 created: '2026-07-17'
 description: LegitFit is an Irish gym, studio and fitness-business management platform based in Cork, serving gyms, yoga and pilates studios, CrossFit boxes, leisure centres, personal trainers and multi-location operators. The product covers class and appointment scheduling with drag-and-drop timetables and waiting lists, membership and package management with auto-renewals, integrated online and offline payments built on Stripe, client and staff management, payroll and performance tracking, exercise programming, automated communications and lead nurture, a branded member app, and an AI assistant ("Lia") for revenue forecasting and programming. LegitFit publishes no public developer portal or OpenAPI description, but it does operate an OAuth 2.1-protected Model Context Protocol (MCP) server at https://legitfit.com/api/mcp, discoverable through RFC 8414 authorization-server and RFC 9728 protected-resource metadata, with mcp:read and mcp:write scopes.
 image: https://cdn.prod.website-files.com/604d0cad0c813222fc3c19be/62cc3c109568ace3f67540e5_favicon32x32.png
@@ -143,22 +157,33 @@ network: true
 overview: 'LegitFit is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fitness, Gym Management, Studio Management, and Scheduling.
 
 
-  LegitFit''s developer surface includes authentication, support, engineering blog, pricing, signup flow, and 12 more developer resources.'
-random_paper: 16
+  LegitFit''s developer surface includes authentication, support, engineering blog, pricing, signup flow, and 14 more developer resources.'
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Legitfit Rate Limits
+  name: LegitFit Rate Limits
   slug: legitfit-rate-limits
 scopes:
-- name: Legitfit Scopes
+- name: LegitFit Scopes
   scope_count: 2
   slug: legitfit-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: emerging
-  composite: 24.3
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 19.5
+      score: 22.3
+      weight: 0.15
+    base: 22.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.17
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -166,12 +191,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 75.0
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -180,7 +205,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 24.3
+  previous_composite: 23.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -189,9 +214,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -200,11 +225,11 @@ score:
 screenshot: https://apis.io/screenshots/legitfit/legitfit-2026-07-25T224838.png
 security:
 - kind: authentication
-  name: Legitfit Authentication
+  name: LegitFit Authentication
   slug: legitfit-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Legitfit Domain Security
+  name: LegitFit Domain Security
   slug: legitfit-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: legitfit

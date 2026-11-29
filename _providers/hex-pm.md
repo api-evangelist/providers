@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 3
-  name: Hex Pm Agentic Access
+  name: Hex.pm Agentic Access
   operation_count: 45
   slug: hex-pm-agentic-access
   summary_line: 45 operations · 23 acting · 3 human-in-the-loop
@@ -68,21 +72,25 @@ apis:
   slug: hex-pm-documentation-api
 - baseURL: https://hex.pm/api
   baseurl_source: declared
+  conformant_ops: 1
   description: API index and discovery.
   name: Hex.pm Index API
   slug: hex-pm-index-api
 - baseURL: https://hex.pm/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Organization and member management.
   name: Hex.pm Organizations API
   slug: hex-pm-organizations-api
 - baseURL: https://hex.pm/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Package ownership management.
   name: Hex.pm Package Owners API
   slug: hex-pm-package-owners-api
 - baseURL: https://hex.pm/api
   baseurl_source: declared
+  conformant_ops: 2
   description: Package search and metadata.
   name: Hex.pm Packages API
   slug: hex-pm-packages-api
@@ -93,6 +101,7 @@ apis:
   slug: hex-pm-releases-api
 - baseURL: https://hex.pm/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Hex repository management.
   name: Hex.pm Repositories API
   slug: hex-pm-repositories-api
@@ -249,6 +258,11 @@ common:
   title: ''
   type: Contact
   url: mailto:support@hex.pm
+- group: other
+  href: https://artifacts.apis.io/hex-pm/privacy/hex-pm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hex-pm-privacy-policy.yml
 created: '2026-06-13'
 description: Package registry for the Erlang and Elixir ecosystems with a REST API for searching packages, accessing metadata, managing releases, user authentication, and organization management. Supports public and private packages with HexDocs integration.
 examples:
@@ -285,18 +299,18 @@ modified: '2026-06-13'
 name: Hex.pm
 nav: Providers
 network: true
-overview: 'Hex.pm publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Authentication API, Documentation API, and 9 more. Tagged areas include Package Registry, Erlang, Elixir, Gleam, and BEAM.
+overview: 'Hex.pm publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including API Keys API, Authentication API, Documentation API, and 9 more. Tagged areas include Package Registry, Erlang, Elixir, Gleam, and BEAM.
 
 
   The Hex.pm catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hex.pm''s developer surface includes authentication, pricing, status page, engineering blog, and 19 more developer resources.'
+  Hex.pm''s developer surface includes authentication, pricing, status page, engineering blog, and 20 more developer resources.'
 plans:
 - name: Plans
   plan_count: 3
   slug: plans
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -315,9 +329,26 @@ rules:
   slug: hex-pm-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.8
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.9
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 43.3
     catalog_earned_first_party: 0.0
     catalog_gap: 71.8
@@ -325,13 +356,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 38.3
     contract_governance: 9.8
-    contract_quality: 49.8
+    contract_quality: 54.3
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 31.8
+    operational_transparency: 4.8
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
     contracts:
@@ -344,9 +375,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -354,11 +385,11 @@ score:
 screenshot: https://apis.io/screenshots/hex-pm/hex-pm-2026-06-20T182659.png
 security:
 - kind: authentication
-  name: Hex Pm Authentication
+  name: Hex.pm Authentication
   slug: hex-pm-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Hex Pm Domain Security
+  name: Hex.pm Domain Security
   slug: hex-pm-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: hex-pm

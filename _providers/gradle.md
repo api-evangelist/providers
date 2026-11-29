@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://develocity.example.com/api
@@ -287,6 +291,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/gradle/terms/gradle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gradle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gradle/privacy/gradle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gradle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gradle/eligibility/gradle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gradle-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gradle/ai-preferences/gradle-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gradle-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gradle/data-license/gradle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gradle-data-license.yml
 created: '2026-07-17'
 description: Gradle Inc. (Gradle Technologies) is the company behind the open-source Gradle Build Tool, downloaded more than 25 million times a month across the Java, JVM, Android, Kotlin, C/C++, and native ecosystems, and Develocity (formerly Gradle Enterprise), its commercial Developer Productivity Engineering platform. Develocity adds Build Scan, Build Cache, Predictive Test Selection, and Test Distribution to accelerate and stabilize builds and tests. The Develocity API is a JSON REST API, described with OpenAPI, that provides programmatic access to build data, failures, tests, projects, project groups, Build Cache node configuration, Test Distribution agent pools, and short-lived access tokens on a self-hosted Develocity instance. Founded in 2009 and headquartered in San Francisco with offices in Berlin and Melbourne, Gradle raised a $27M Series C led by Triangle Peak Partners.
 image: https://assets.gradle.com/logo/develocity-logo.svg
@@ -299,14 +328,14 @@ modified: '2026-07-19'
 name: Gradle
 nav: Providers
 network: true
-overview: 'Gradle publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, BuildCache API, Builds API, and 6 more. Tagged areas include Company, Developer Tools, Build Automation, Developer Productivity, and CI/CD.
+overview: 'Gradle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Auth API, BuildCache API, Builds API, and 6 more. Tagged areas include Company, Developer Tools, Build Automation, Developer Productivity, and CI/CD.
 
 
   The Gradle catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Gradle''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 29 more developer resources.'
-random_paper: 23
+  Gradle''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 34 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 114
@@ -322,22 +351,39 @@ rules:
   slug: gradle-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 58.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.64
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 58.9
+    contract_quality: 65.2
     developer_ergonomics: 74.4
     discoverability: 71.7
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -345,7 +391,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 59.0
+  previous_composite: 62.6
   provenance:
     conformance: derived
     contracts:
@@ -365,8 +411,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

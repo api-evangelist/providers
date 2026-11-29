@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.9
-  scored_at: '2026-11-06'
+  score: 52.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://partners-api.thriveglobal.com
@@ -231,6 +235,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/thrive-global/terms/thrive-global-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thrive-global-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thrive-global/privacy/thrive-global-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thrive-global-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/thrive-global/compliance/thrive-global-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/thrive-global-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/thrive-global/eligibility/thrive-global-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thrive-global-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/thrive-global/ai-preferences/thrive-global-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/thrive-global-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/thrive-global/data-license/thrive-global-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/thrive-global-data-license.yml
 created: '2026-07-17'
 description: 'Thrive Global is the behavior-change technology company founded by Arianna Huffington that helps employers and healthcare organizations improve wellbeing through Microsteps across five daily behaviors: Connection, Food, Movement, Sleep, and Stress Management. Its Partner API (documented at developers.thriveglobal.com) serves the Thrive content library - Resets, stories, microsteps, challenges, learning courses, podcasts, meditations, soundscapes, bedtime stories, and chronic-condition programs - and an official MCP server at mcp.thriveglobal.com exposes user wellbeing data and actions to AI assistants.'
 image: https://developers.thriveglobal.com/brand-team-leaf-2.svg
@@ -243,14 +277,14 @@ modified: '2026-07-21'
 name: Thrive Global
 nav: Providers
 network: true
-overview: 'Thrive Global publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including audio experiences API, Auth API, Content API, and 5 more. Tagged areas include Company, Consumer, Wellness, Wellbeing, and Behavior Change.
+overview: 'Thrive Global publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including audio experiences API, Auth API, Content API, and 5 more. Tagged areas include Company, Consumer, Wellness, Wellbeing, and Behavior Change.
 
 
   The Thrive Global catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Thrive Global''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 20 more developer resources.'
-random_paper: 8
+  Thrive Global''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 26 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -266,23 +300,40 @@ rules:
   slug: thrive-global-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.78
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 57.7
+    contract_quality: 63.4
     developer_ergonomics: 28.0
     discoverability: 68.3
-    operational_transparency: 18.4
-  previous_composite: 39.7
+    operational_transparency: 23.8
+  previous_composite: 45.8
   provenance:
     conformance: derived
     contracts:
@@ -297,9 +348,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

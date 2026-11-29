@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'API for UAS services including flight planning, real-time tracking, airspace restrictions and UTM coordination. Reference documentation requires a sign-in with an AirWise developer account; no public '
@@ -121,6 +125,31 @@ common:
   title: ''
   type: X
   url: https://x.com/AirwiseSolution
+- group: commercial
+  href: https://artifacts.apis.io/airwise-solutions/terms/airwise-solutions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/airwise-solutions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/airwise-solutions/privacy/airwise-solutions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airwise-solutions-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/airwise-solutions/eligibility/airwise-solutions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/airwise-solutions-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/airwise-solutions/ai-preferences/airwise-solutions-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/airwise-solutions-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/airwise-solutions/data-license/airwise-solutions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/airwise-solutions-data-license.yml
 coverage:
   checked: '2026-09-20'
   detail: The airwiseOS API reference at developer.airwisesolutions.app sits behind a Cognito sign-in restricted to AirWise developer-account groups, and api.airwisesolutions.app answers 403 Forbidden to every anonymous path, so no contract was saved.
@@ -146,35 +175,46 @@ network: true
 overview: 'AirWise Solutions is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Drones, UAS, Aviation, and Airspace.
 
 
-  AirWise Solutions'' developer surface includes engineering blog, support, and 15 more developer resources.'
+  AirWise Solutions'' developer surface includes engineering blog, support, and 20 more developer resources.'
 plans:
-- name: Airwise Solutions Plans Pricing
+- name: AirWise Solutions Plans Pricing
   plan_count: 0
   slug: airwise-solutions-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Airwise Solutions Rate Limits
+  name: AirWise Solutions Rate Limits
   slug: airwise-solutions-rate-limits
 score:
   band: emerging
-  composite: 17.2
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 23.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.57
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 25.0
+    developer_ergonomics: 38.1
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 23.8
+  previous_composite: 24.6
   provenance:
     conformance: first-party
   regulatory:
@@ -182,10 +222,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -193,11 +233,11 @@ score:
 screenshot: https://apis.io/screenshots/airwise-solutions/airwise-solutions-2026-10-11T093454.png
 security:
 - kind: authentication
-  name: Airwise Solutions Authentication
+  name: AirWise Solutions Authentication
   slug: airwise-solutions-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Airwise Solutions Domain Security
+  name: AirWise Solutions Domain Security
   slug: airwise-solutions-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: airwise-solutions

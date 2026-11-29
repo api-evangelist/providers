@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,27 +38,28 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 api_count: 26
 apis:
 - description: Hosted, beta Model Context Protocol server exposing Sovrn Commerce affiliate data, campaigns and products to AI clients — twelve tools covering price search, link checking, product recommendations and
   name: Sovrn Commerce MCP Server
   slug: sovrn-commerce-mcp-server
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://rest.viglink.com/api
+  baseurl_source: contract
   description: The Account API from Sovrn — 1 operation(s) for account.
   name: Sovrn Account API
   slug: sovrn-account-api
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://shopping-gallery.prd-commerce.sovrnservices.com
+  baseurl_source: contract
   description: The Ai Orchestration API from Sovrn — 1 operation(s) for ai orchestration.
   name: Sovrn Ai Orchestration API
   slug: sovrn-ai-orchestration-api
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://api.viglink.com
+  baseurl_source: contract
   description: The Bid API from Sovrn — 1 operation(s) for bid.
   name: Sovrn Bid API
   slug: sovrn-bid-api
@@ -64,28 +68,28 @@ apis:
   description: The Link API from Sovrn — 1 operation(s) for link.
   name: Sovrn Link API
   slug: sovrn-link-api
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://viglink.io/merchants/rates
+  baseurl_source: contract
   description: The Merchant Group Summaries API from Sovrn — 2 operation(s) for merchant group summaries.
   name: Sovrn Merchant Group Summaries API
   slug: sovrn-merchant-group-summaries-api
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://viglink.io/coupons
+  baseurl_source: contract
   description: The Product Coupons API from Sovrn — 1 operation(s) for product coupons.
   name: Sovrn Product Coupons API
   slug: sovrn-product-coupons-api
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://api.sovrn.com
+  baseurl_source: contract
   description: The reporting API from Sovrn — 1 operation(s) for reporting.
   name: Sovrn Reporting API
   slug: sovrn-reporting-api
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://viglink.io/v1
+  baseurl_source: contract
   description: The reports API from Sovrn — 8 operation(s) for reports.
   name: Sovrn Reports API
   slug: sovrn-reports-api
-- baseURL: https://api.viglink.com/api
-  baseurl_source: declared
+- baseURL: https://comparisons.sovrn.com/api/affiliate/v3.5
+  baseurl_source: contract
   description: The Sites API from Sovrn — 1 operation(s) for sites.
   name: Sovrn Sites API
   slug: sovrn-sites-api
@@ -307,6 +311,26 @@ common:
   title: ''
   type: LLMsTxt
   url: https://developer.sovrn.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sovrn/terms/sovrn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sovrn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sovrn/privacy/sovrn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sovrn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sovrn/eligibility/sovrn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sovrn-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sovrn/data-license/sovrn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sovrn-data-license.yml
 created: '2026-07-17'
 description: Sovrn is an advertising technology and content monetization company that helps online publishers, advertisers, and creators earn revenue from their websites and audiences. Its platform spans Ad Exchange (an omnichannel programmatic demand pipeline connecting publisher inventory to buyers and DSPs), Signal (ad-inventory and yield optimization), Commerce (affiliate and commerce-content monetization, formerly VigLink, with access to tens of thousands of merchants), and Data solutions for first-party data activation. Sovrn publishes a ReadMe-hosted developer center at developer.sovrn.com carrying eight OpenAPI definitions across seventeen operations — affiliate link checking, real-time bid pricing on clicks, campaign management, real-time commission reporting, merchant rate summaries, product recommendations, price comparisons, promo codes, and Ad Exchange performance reporting — plus a beta hosted Commerce MCP server at mcp.sovrn.com/commerce, an Agent Skills discovery document,
   and llms.txt files on three hosts. Sovrn is headquartered in Boulder, Colorado.
@@ -328,18 +352,18 @@ modified: '2026-08-12'
 name: Sovrn
 nav: Providers
 network: true
-overview: 'Sovrn publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Ai Orchestration API, Bid API, and 7 more. Tagged areas include Company, AdTech, Advertising, Monetization, and Affiliate Marketing.
+overview: 'Sovrn publishes 26 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Ai Orchestration API, Bid API, and 7 more. Tagged areas include Company, AdTech, Advertising, Monetization, and Affiliate Marketing.
 
 
   The Sovrn catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sovrn''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 34 more developer resources.'
+  Sovrn''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 38 more developer resources.'
 plans:
 - name: Sovrn Plans Pricing
   plan_count: 0
   slug: sovrn-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Sovrn Rate Limits
@@ -358,23 +382,40 @@ rules:
     warn: 12
   slug: sovrn-rules
 score:
-  band: developing
-  composite: 53.8
+  band: strong
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.65
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 52.9
+    contract_quality: 58.0
     developer_ergonomics: 58.9
     discoverability: 90.0
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -382,7 +423,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 52.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.6
   provenance:
     conformance: derived
     contracts:
@@ -398,8 +445,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

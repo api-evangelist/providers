@@ -11,37 +11,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Zdnet Agentic Access
+  name: ZDNet Agentic Access
   operation_count: 6
   slug: zdnet-agentic-access
   summary_line: 6 operations
@@ -186,6 +191,31 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/zdnet/refs/heads/main/vocabulary/zdnet-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/zdnet/terms/zdnet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zdnet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zdnet/privacy/zdnet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zdnet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zdnet/eligibility/zdnet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zdnet-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zdnet/ai-preferences/zdnet-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zdnet-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zdnet/data-license/zdnet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zdnet-data-license.yml
 created: '2024-01-01'
 description: ZDNet is a business technology news website owned by Ziff Davis, covering enterprise IT, cybersecurity, cloud computing, hardware, software, and innovation for IT professionals and tech-savvy business leaders. ZDNet provides news, analysis, product reviews, and how-to guides. No public developer API is available; content is accessible via RSS feeds.
 examples:
@@ -205,7 +235,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Zdnet Finops
+  name: ZDNet Finops
   primary_unit: request
   service_category: API
   slug: zdnet-finops
@@ -235,18 +265,18 @@ modified: '2026-05-19'
 name: ZDNet
 nav: Providers
 network: true
-overview: 'ZDNet publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, Cloud API, News API, and 1 more. Tagged areas include Enterprise IT, Media, and Technology News.
+overview: 'ZDNet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including AI API, Cloud API, News API, and 1 more. Tagged areas include Enterprise IT, Media, and Technology News.
 
 
   The ZDNet catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.'
 plans:
-- name: Zdnet Plans Pricing
+- name: ZDNet Plans Pricing
   plan_count: 3
   slug: zdnet-plans-pricing
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 5
-  name: Zdnet Rate Limits
+  name: ZDNet Rate Limits
   slug: zdnet-rate-limits
 rules:
 - authorship: generated
@@ -273,9 +303,20 @@ rules:
   slug: zdnet-rules
 score:
   band: thin
-  composite: 28.4
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 31.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.04
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 51.2
     catalog_earned_first_party: 0.0
     catalog_gap: 63.9
@@ -283,13 +324,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 23.5
-    contract_quality: 53.9
+    contract_quality: 60.7
     developer_ergonomics: 0.0
     discoverability: 48.2
-    operational_transparency: 7.9
-  previous_composite: 28.4
+    operational_transparency: 7.1
+  previous_composite: 31.0
   provenance:
     agentic_access: derived
     contracts:
@@ -302,9 +343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -313,7 +354,7 @@ score:
 screenshot: https://apis.io/screenshots/zdnet/zdnet-2026-06-20T201804.png
 security:
 - kind: domain-security
-  name: Zdnet Domain Security
+  name: ZDNet Domain Security
   slug: zdnet-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: zdnet

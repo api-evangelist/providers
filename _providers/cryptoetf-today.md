@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-11-06'
+  score: 13.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Free REST API for US spot crypto ETF data, providing flows, fund info, pricing and analytics.
@@ -48,7 +52,7 @@ apis:
   description: 'Free REST API for US spot crypto ETF data: daily net flows for 16 assets and for every fund behind them (IBIT, FBTC, ETHA, …), a fund directory with net assets (AUM), the CEFI — Crypto ETF Flow Index,'
   name: CryptoETF API V1 API
   slug: cryptoetf-api-v1-api
-artifact_total: 12
+artifact_total: 13
 common:
 - group: design
   href: https://artifacts.apis.io/cryptoetf-today/rules/cryptoetf-today-rules.yml
@@ -155,6 +159,14 @@ common:
   url: https://cryptoetf.today/
 created: '2026-11-04'
 description: CryptoETF provides market data and analytics on US spot crypto ETFs, offering daily inflows and outflows, fund holdings, and issuer breakdowns across 16 assets including Bitcoin, Ethereum, Solana, XRP, and more. It serves worldwide users with comprehensive financial data and insights.
+finops:
+- has_sources: true
+  method: derived
+  name: CryptoETF Finops
+  primary_unit: seat
+  service_category: ''
+  slug: cryptoetf-today-finops
+  template: false
 image: https://cryptoetf.today/og?type=home
 json_schemas:
 - name: AssetFlowsDto
@@ -185,7 +197,7 @@ modified: '2026-11-04'
 name: CryptoETF
 nav: Providers
 network: true
-overview: 'CryptoETF publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API V1 API, and 1 more. Tagged areas include Cryptocurrency, ETFs, Market Data, Analytics, and Finance.
+overview: 'CryptoETF publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API V1 API, and 1 more. Tagged areas include Cryptocurrency, ETFs, Market Data, Analytics, and Finance.
 
 
   The CryptoETF catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -193,7 +205,7 @@ overview: 'CryptoETF publishes 2 API contracts indexed on the [APIs.io](https://
 
   CryptoETF''s developer surface includes support, pricing, changelog, engineering blog, documentation, API reference, and 17 more developer resources.'
 plans:
-- name: Cryptoetf Today Plans Pricing
+- name: CryptoETF Plans Pricing
   plan_count: 4
   slug: cryptoetf-today-plans-pricing
 random_paper: 22
@@ -212,38 +224,59 @@ rules:
   slug: cryptoetf-today-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.45
+      facet: regulatory
+      mean: 20.6
+      score: 17.6
+      weight: 0.15
+    base: 47.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.86
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 74.8
+    artifact_dirs: 23
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 50.7
+    contract_quality: 60.3
     developer_ergonomics: 23.8
-    discoverability: 67.9
-    operational_transparency: 31.6
+    discoverability: 75.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.6
   provenance:
     conformance: derived
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Cryptoetf Today Domain Security
+  name: CryptoETF Domain Security
   slug: cryptoetf-today-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cryptoetf-today

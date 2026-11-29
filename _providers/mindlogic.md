@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -206,6 +210,26 @@ common:
   title: ''
   type: Website
   url: https://mindlogic.ai/
+- group: commercial
+  href: https://artifacts.apis.io/mindlogic/terms/mindlogic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mindlogic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mindlogic/privacy/mindlogic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mindlogic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mindlogic/eligibility/mindlogic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mindlogic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mindlogic/ai-preferences/mindlogic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mindlogic-ai-preferences.yml
 created: '2026-07-17'
 description: Mindlogic is a South Korean generative-AI company whose products include FactChat (a multi-LLM enterprise chat platform with Studio chatbot building, deep research, meeting notes, and image/video generation), Bliss (a persona chatbot that learns a person's voice and personality for fan engagement), and Informe (a multilingual document-grounded website chatbot). For developers, Mindlogic operates the FactChat API Gateway — a unified, OpenAI- and Anthropic-compatible LLM proxy that fronts models from OpenAI, Anthropic, Google Gemini, xAI and Perplexity behind a single API key, metered in credits, with chat completions, an OpenAI Responses pass-through, an Anthropic Messages pass-through, text-to-speech, and image/video generation.
 image: https://mindlogic.ai/apple-icon.png
@@ -214,13 +238,13 @@ modified: '2026-10-06'
 name: Mindlogic
 nav: Providers
 network: true
-overview: 'Mindlogic publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Credits API, Gateway API, and 4 more. Tagged areas include Company, Artificial Intelligence, Generative AI, Conversational AI, and LLM Gateway.
+overview: 'Mindlogic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Audio API, Credits API, Gateway API, and 4 more. Tagged areas include Company, Artificial Intelligence, Generative AI, Conversational AI, and LLM Gateway.
 
 
   The Mindlogic catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mindlogic''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, and 16 more developer resources.'
+  Mindlogic''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, and 20 more developer resources.'
 random_paper: 14
 rules:
 - authorship: generated
@@ -236,10 +260,27 @@ rules:
     warn: 1
   slug: mindlogic-rules
 score:
-  band: thin
-  composite: 37.0
+  band: developing
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.33
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -247,9 +288,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 39.4
+    contract_quality: 45.0
     developer_ergonomics: 58.9
     discoverability: 73.2
     operational_transparency: 0.0
@@ -260,7 +301,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 37.0
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -276,9 +317,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 4
   human_in_the_loop: 0
   name: Fundamental Research Labs Agentic Access
-  operation_count: 10
+  operation_count: 13
   slug: fundamental-research-labs-agentic-access
-  summary_line: 10 operations · 3 acting
+  summary_line: 13 operations · 4 acting
 api_count: 1
 apis:
 - baseURL: https://api.shortcut.ai
@@ -148,11 +152,6 @@ common:
   title: ''
   type: Compliance
   url: https://shortcut.ai/pricing
-- group: docs
-  href: https://artifacts.apis.io/fundamental-research-labs/openapi/_original/fundamental-research-labs-openapi-original.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/fundamental-research-labs-openapi-original.json
 - group: auth
   href: https://artifacts.apis.io/fundamental-research-labs/authentication/fundamental-research-labs-authentication.yml
   title: ''
@@ -243,6 +242,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/fundamental-research-labs-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/fundamental-research-labs/terms/fundamental-research-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fundamental-research-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fundamental-research-labs/privacy/fundamental-research-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fundamental-research-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fundamental-research-labs/compliance/fundamental-research-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fundamental-research-labs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fundamental-research-labs/eligibility/fundamental-research-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fundamental-research-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fundamental-research-labs/ai-preferences/fundamental-research-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fundamental-research-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fundamental-research-labs/data-license/fundamental-research-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fundamental-research-labs-data-license.yml
 created: '2026-07-17'
 description: Fundamental Research Labs (formerly Altera) is an applied AI research company building autonomous, collaborative AI agents, founded by researchers from MIT EECS, the Stanford NLP Group, Google X, and Citadel and backed by Andreessen Horowitz and Prosus. Its flagship product, Shortcut, is an AI analyst for Excel that turns natural-language prompts into full spreadsheet models — LBOs, DCFs, three-statement models, waterfalls — and ships a web app, desktop app, Excel and Google Sheets plugins, a ShortcutXL terminal agent (CLI), and a Platform API. The Shortcut Platform API lets teams submit spreadsheet-automation jobs, poll status, download generated workbooks, upload context files, list agent skills, and export organization usage data programmatically using API-key bearer authentication.
 finops:
@@ -259,13 +288,13 @@ modified: '2026-07-19'
 name: Fundamental Research Labs
 nav: Providers
 network: true
-overview: 'Fundamental Research Labs publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Authentication API, Spreadsheets API, and Usage API. Tagged areas include Company, Artificial Intelligence, Spreadsheets, Excel, and Financial Modeling.
+overview: 'Fundamental Research Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Authentication API, Spreadsheets API, and Usage API. Tagged areas include Company, Artificial Intelligence, Spreadsheets, Excel, and Financial Modeling.
 
 
   The Fundamental Research Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fundamental Research Labs'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 26 more developer resources.'
+  Fundamental Research Labs'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 31 more developer resources.'
 plans:
 - name: Fundamental Research Labs Plans
   plan_count: 4
@@ -273,7 +302,7 @@ plans:
 - name: Fundamental Research Labs Price Estimates
   plan_count: 0
   slug: fundamental-research-labs-price-estimates
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Fundamental Research Labs Rate Limits
@@ -293,23 +322,40 @@ rules:
   slug: fundamental-research-labs-rules
 score:
   band: strong
-  composite: 64.4
+  composite: 63.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.44
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 31.8
     contract_quality: 50.8
     developer_ergonomics: 67.3
     discoverability: 73.2
-    operational_transparency: 57.9
-  previous_composite: 63.8
+    operational_transparency: 54.8
+  previous_composite: 63.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -325,9 +371,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

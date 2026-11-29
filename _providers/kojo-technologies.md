@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -126,6 +130,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/kojo-technologies-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/kojo-technologies/terms/kojo-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kojo-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kojo-technologies/privacy/kojo-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kojo-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kojo-technologies/compliance/kojo-technologies-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kojo-technologies-compliance.yml
 created: '2026-07-17'
 description: Kojo Technologies (formerly Agora Systems) builds construction materials management software for trade contractors — electrical, mechanical, plumbing, concrete and specialty trades. The Kojo platform centralizes procurement and purchasing, field requisitions from a mobile app, warehouse and inventory management, tool tracking, prefab workflows, project operations, and AI-assisted accounts payable invoice capture and matching. Kojo connects contractors to more than two hundred material suppliers and integrates with fifteen-plus construction accounting and project management systems including Procore, Autodesk, Sage, Acumatica, CMiC, Vista, Spectrum, FOUNDATION and QuickBooks. Kojo is backed by Battery Ventures. As of this profile Kojo publishes no public developer portal, API reference, or open API program — integration is delivered through its own supplier and ERP connectors rather than a self-serve developer API.
 image: https://cdn.prod.website-files.com/62729c594454f55c901fb1f2/62898aff50f59f2e5755fe30_Kojo%20Technologies.jpg
@@ -137,13 +156,24 @@ network: true
 overview: 'Kojo Technologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Construction, Construction Technology, Procurement, and Supply Chain.
 
 
-  Kojo Technologies'' developer surface includes pricing, support, engineering blog, and 17 more developer resources.'
-random_paper: 12
+  Kojo Technologies'' developer surface includes pricing, support, engineering blog, and 20 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 22.5
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 22.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.98
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -151,13 +181,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 22.5
+    operational_transparency: 9.5
+  previous_composite: 24.0
   provenance:
     conformance: first-party
   regulatory:
@@ -166,8 +196,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

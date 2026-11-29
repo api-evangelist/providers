@@ -19,33 +19,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 73.1
-  scored_at: '2026-11-06'
+  score: 76.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 154
+- acting_count: 153
   human_in_the_loop: 2
-  name: Beel Es Agentic Access
+  name: beel-es Agentic Access
   operation_count: 244
   slug: beel-es-agentic-access
-  summary_line: 244 operations · 154 acting · 2 human-in-the-loop
+  summary_line: 244 operations · 153 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://app.beel.es/api
@@ -318,7 +322,7 @@ apis:
   description: Outbound webhook subscriptions for real-time event notifications. Register HTTPS endpoints to receive event payloads when key actions occur (e.g. VeriFactu submission accepted/rejected by AEAT). All d
   name: beel-es Webhooks API
   slug: beel-es-webhooks-api
-artifact_total: 73
+artifact_total: 134
 asyncapis:
 - description: ''
   name: Beel Es Webhooks
@@ -509,28 +513,221 @@ common:
   title: ''
   type: Support
   url: https://beel.es/contacto
+- group: operate
+  href: https://artifacts.apis.io/beel-es/deprecation/beel-es-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/beel-es-deprecation-policy.yml
 created: '2026-10-30'
 description: BeeL (beel.es) provides a cloud‑based invoicing platform for Spanish businesses, offering the VeriFactu API that automates invoice creation, submission to the AEAT, and integration with Stripe. The service includes SDKs, CLI tools, sandbox testing, and AI‑assisted agents, supporting multi‑NIF, recurring invoices, and compliance features. Documentation, pricing, and support are publicly available.
+finops:
+- has_sources: true
+  method: derived
+  name: beel-es Finops
+  primary_unit: seat
+  service_category: ''
+  slug: beel-es-finops
+  template: false
 image: https://beel.es/opengraph-image
 json_schemas:
+- name: AccountImportResult
+  property_count: 5
+  slug: beel-es-account-import-result
+- name: AccountImportUpload
+  property_count: 3
+  slug: beel-es-account-import-upload
+- name: ActivateCompanyRequest
+  property_count: 4
+  slug: beel-es-activate-company-request
+- name: ClaimTokenResult
+  property_count: 4
+  slug: beel-es-claim-token-result
+- name: CompanyActivationResponse
+  property_count: 3
+  slug: beel-es-company-activation-response
+- name: CompanyDeactivation
+  property_count: 4
+  slug: beel-es-company-deactivation
+- name: CompanyEmailConfiguration
+  property_count: 2
+  slug: beel-es-company-email-configuration
+- name: CompanyLogo
+  property_count: 1
+  slug: beel-es-company-logo
+- name: CompanyPaymentConnectionResponse
+  property_count: 3
+  slug: beel-es-company-payment-connection-response
+- name: CompanyResponse
+  property_count: 3
+  slug: beel-es-company-response
+- name: CompanyResponse201
+  property_count: 3
+  slug: beel-es-company-response201
+- name: CreateClaimTokenRequest
+  property_count: 2
+  slug: beel-es-create-claim-token-request
+- name: CreateCompanyRequest
+  property_count: 12
+  slug: beel-es-create-company-request
 - name: CreateCorrectiveInvoiceRequest
   property_count: 12
   slug: beel-es-create-corrective-invoice-request
+- name: CreateCustomFieldOptionRequest
+  property_count: 2
+  slug: beel-es-create-custom-field-option-request
+- name: CreateCustomerRequest
+  property_count: 13
+  slug: beel-es-create-customer-request
+- name: CreateEmailDomainRequest
+  property_count: 1
+  slug: beel-es-create-email-domain-request
+- name: CreateInvoiceBatchRequest
+  property_count: 4
+  slug: beel-es-create-invoice-batch-request
+- name: CreateInvoiceDeliveryRequest
+  property_count: 6
+  slug: beel-es-create-invoice-delivery-request
+- name: CreateInvoiceExportRequest
+  property_count: 4
+  slug: beel-es-create-invoice-export-request
 - name: CreateInvoiceRequest
   property_count: 13
   slug: beel-es-create-invoice-request
+- name: CreateWebhookSubscriptionRequest
+  property_count: 3
+  slug: beel-es-create-webhook-subscription-request
+- name: CustomFieldListResponse
+  property_count: 3
+  slug: beel-es-custom-field-list-response
+- name: CustomFieldOptionListResponse
+  property_count: 3
+  slug: beel-es-custom-field-option-list-response
+- name: CustomFieldOptionResponse
+  property_count: 3
+  slug: beel-es-custom-field-option-response
+- name: CustomerBulkDeleteResult
+  property_count: 9
+  slug: beel-es-customer-bulk-delete-result
+- name: CustomerImportSource
+  property_count: 0
+  slug: beel-es-customer-import-source
+- name: Customer
+  property_count: 17
+  slug: beel-es-customer
+- name: CustomerValidationUnifiedResult
+  property_count: 3
+  slug: beel-es-customer-validation-unified-result
+- name: EmailDeliveryDetailResponse
+  property_count: 3
+  slug: beel-es-email-delivery-detail-response
+- name: EmailDeliveryIndicatorListResponse
+  property_count: 3
+  slug: beel-es-email-delivery-indicator-list-response
+- name: EmailDeliveryListResponse
+  property_count: 3
+  slug: beel-es-email-delivery-list-response
+- name: EmailDomainListResponse
+  property_count: 3
+  slug: beel-es-email-domain-list-response
+- name: EmailDomainResponse
+  property_count: 3
+  slug: beel-es-email-domain-response
+- name: FiscalSummaryResponse
+  property_count: 15
+  slug: beel-es-fiscal-summary-response
+- name: InitiatePaymentConnectionRequest
+  property_count: 2
+  slug: beel-es-initiate-payment-connection-request
+- name: InitiatePaymentConnectionResponse
+  property_count: 3
+  slug: beel-es-initiate-payment-connection-response
+- name: InvoiceCustomization
+  property_count: 6
+  slug: beel-es-invoice-customization
+- name: InvoicePdfResponse
+  property_count: 3
+  slug: beel-es-invoice-pdf-response
+- name: IssuingReadinessResponse
+  property_count: 3
+  slug: beel-es-issuing-readiness-response
+- name: ListCompanies200Response
+  property_count: 3
+  slug: beel-es-list-companies200-response
+- name: ListCompanyStats200Response
+  property_count: 3
+  slug: beel-es-list-company-stats200-response
+- name: ListManagedPaymentConnectionsResponse
+  property_count: 3
+  slug: beel-es-list-managed-payment-connections-response
+- name: ListManagedPaymentEventsResponse
+  property_count: 3
+  slug: beel-es-list-managed-payment-events-response
+- name: Pagination
+  property_count: 6
+  slug: beel-es-pagination
+- name: PatchCustomFieldOptionRequest
+  property_count: 2
+  slug: beel-es-patch-custom-field-option-request
+- name: PatchCustomerRequest
+  property_count: 14
+  slug: beel-es-patch-customer-request
 - name: PatchRecurringInvoiceRequest
   property_count: 20
   slug: beel-es-patch-recurring-invoice-request
+- name: ProvisionAccountRequest
+  property_count: 7
+  slug: beel-es-provision-account-request
+- name: ProvisionAccountResult
+  property_count: 7
+  slug: beel-es-provision-account-result
+- name: ProvisioningUsage
+  property_count: 2
+  slug: beel-es-provisioning-usage
 - name: RecurringInvoiceResponse
   property_count: 36
   slug: beel-es-recurring-invoice-response
+- name: RequestLogListResponse
+  property_count: 3
+  slug: beel-es-request-log-list-response
+- name: RequestLogSingleResponse
+  property_count: 3
+  slug: beel-es-request-log-single-response
+- name: SendEmailRequest
+  property_count: 7
+  slug: beel-es-send-email-request
+- name: SuccessResponse
+  property_count: 3
+  slug: beel-es-success-response
+- name: UpdateCompanyEmailConfigurationRequest
+  property_count: 2
+  slug: beel-es-update-company-email-configuration-request
+- name: UpdateCompanyPaymentConnectionRequest
+  property_count: 8
+  slug: beel-es-update-company-payment-connection-request
+- name: UpdateCompanyRequest
+  property_count: 22
+  slug: beel-es-update-company-request
+- name: UpdateInvoiceCustomizationRequest
+  property_count: 4
+  slug: beel-es-update-invoice-customization-request
 - name: UpdateInvoiceRequest
   property_count: 11
   slug: beel-es-update-invoice-request
 - name: UpdateRecurringInvoiceRequest
   property_count: 19
   slug: beel-es-update-recurring-invoice-request
+- name: UpsertCustomFieldRequest
+  property_count: 4
+  slug: beel-es-upsert-custom-field-request
+- name: WebhookDeliveryLog
+  property_count: 15
+  slug: beel-es-webhook-delivery-log
+- name: WebhookSubscription
+  property_count: 12
+  slug: beel-es-webhook-subscription
+- name: WebhookSubscriptionWithSecret
+  property_count: 14
+  slug: beel-es-webhook-subscription-with-secret
 jsonld:
 - class_count: 120
   name: Beel Es Context
@@ -541,18 +738,18 @@ modified: '2026-10-30'
 name: beel-es
 nav: Providers
 network: true
-overview: 'beel-es publishes 54 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Companies API, Account Email Domains API, Account Emails API, and 51 more. Tagged areas include Invoicing, Spain, Fintech, and Software-as-a-Service.
+overview: 'beel-es publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Account Companies API, Account Email Domains API, Account Emails API, and 51 more. Tagged areas include Invoicing, Spain, Fintech, and Software-as-a-Service.
 
 
   The beel-es catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  beel-es'' developer surface includes CLI, authentication, sandbox, changelog, API reference, documentation, pricing, and 32 more developer resources.'
+  beel-es'' developer surface includes CLI, authentication, sandbox, changelog, API reference, documentation, pricing, and 33 more developer resources.'
 plans:
-- name: Beel Es Plans Pricing
+- name: beel-es Plans Pricing
   plan_count: 7
   slug: beel-es-plans-pricing
-random_paper: 21
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -567,28 +764,45 @@ rules:
     warn: 1
   slug: beel-es-rules
 scopes:
-- name: Beel Es Scopes
+- name: beel-es Scopes
   scope_count: 29
   slug: beel-es-scopes
   summary_line: 29 scopes · authorizationCode
 score:
-  band: developing
-  composite: 49.4
+  band: strong
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 55.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.32
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 69.8
+    artifact_dirs: 36
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 1.3
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 74.0
-    developer_ergonomics: 43.5
-    discoverability: 57.1
-    operational_transparency: 30.3
+    contract_quality: 78.1
+    developer_ergonomics: 58.9
+    discoverability: 75.0
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -597,7 +811,13 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 56.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -614,25 +834,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 33.3
 screenshot: https://apis.io/screenshots/beel-es/beel-es-2026-11-03T121639.png
 security:
 - kind: authentication
-  name: Beel Es Authentication
+  name: beel-es Authentication
   slug: beel-es-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Beel Es Domain Security
+  name: beel-es Domain Security
   slug: beel-es-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Beel Es Vulnerability Disclosure
+  name: beel-es Vulnerability Disclosure
   slug: beel-es-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

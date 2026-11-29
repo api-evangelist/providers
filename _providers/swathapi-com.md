@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Swathapi Com Agentic Access
+  name: swathapi-com Agentic Access
   operation_count: 16
   slug: swathapi-com-agentic-access
   summary_line: 16 operations · 5 acting
@@ -57,38 +61,100 @@ apis:
   baseurl_source: declared
   description: The Billing API from swathapi-com — 1 operation(s) for billing.
   name: swathapi-com Billing API
+  phrasing_intents:
+  - id: create_checkout
+    intent: Upgrade to a paid billing plan
+    question: How do I pay for a paid Swath plan through Stripe?
+  phrasing_ops: 1
   slug: swathapi-com-billing-api
 - baseURL: https://swathapi.com
   baseurl_source: declared
   description: The Monitors API from swathapi-com — 1 operation(s) for monitors.
   name: swathapi-com Monitors API
+  phrasing_intents:
+  - id: list_monitors
+    intent: List my storm monitors
+    question: Which storm monitors have I set up?
+  - id: create_monitor
+    intent: Create a storm monitor
+    question: How do I get email alerts when a hailstorm hits a region?
+  phrasing_ops: 2
   slug: swathapi-com-monitors-api
 - baseURL: https://swathapi.com
   baseurl_source: declared
   description: The Property API from swathapi-com — 1 operation(s) for property.
   name: swathapi-com Property API
+  phrasing_intents:
+  - id: lookup_property
+    intent: Look up a property record
+    question: How do I get the property record for an address or parcel ID?
+  phrasing_ops: 1
   slug: swathapi-com-property-api
 - baseURL: https://swathapi.com
   baseurl_source: declared
   description: The Signup API from swathapi-com — 1 operation(s) for signup.
   name: swathapi-com Signup API
+  phrasing_intents:
+  - id: create_account
+    intent: Sign up for a free-tier account
+    question: How do I get a free API key to try Swath?
+  phrasing_ops: 1
   slug: swathapi-com-signup-api
 - baseURL: https://swathapi.com
   baseurl_source: declared
   description: The Storms API from swathapi-com — 3 operation(s) for storms.
   name: swathapi-com Storms API
+  phrasing_intents:
+  - id: storm_proof_document
+    intent: Print a storm proof document for an address
+    question: Can I embed a printable storm proof document in my own product?
+  - id: storms_at_point
+    intent: Get verified storm history at a coordinate
+    question: Which verified storms hit a given latitude and longitude?
+  - id: storms_at_points
+    intent: Get storm history for many coordinates
+    question: Can I look up storm history for every roof in a map box at once?
+  - id: find_storms
+    intent: List detected storms
+    question: Which storms have been detected in a bounding box?
+  phrasing_ops: 4
   slug: swathapi-com-storms-api
 - baseURL: https://swathapi.com
   baseurl_source: declared
   description: The Swaths API from swathapi-com — 6 operation(s) for swaths.
   name: swathapi-com Swaths API
+  phrasing_intents:
+  - id: swath_geometry_in_bbox
+    intent: Draw verified storm footprints on a map
+    question: Which hail and wind swaths cross a bounding box on my map?
+  - id: get_swath
+    intent: Get a storm summary by id
+    question: What does a single storm summary contain?
+  - id: get_swath_geometry
+    intent: Get a storm's damage footprint as GeoJSON
+    question: What shape did a storm's damage footprint take?
+  - id: get_swath_report
+    intent: List properties hit by a storm
+    question: Which properties were hit by a storm, and how hard?
+  - id: get_report_quote
+    intent: Preview the cost of a storm report
+    question: How many properties would a storm report return before I pay for it?
+  - id: email_report
+    intent: Email a storm report summary to my account
+    question: Can I email a storm report summary to my account email?
+  phrasing_ops: 6
   slug: swathapi-com-swaths-api
 - baseURL: https://swathapi.com
   baseurl_source: declared
   description: The Usage API from swathapi-com — 1 operation(s) for usage.
   name: swathapi-com Usage API
+  phrasing_intents:
+  - id: get_usage
+    intent: Check my current plan and credit usage
+    question: How many credits have I used this month on the Swath API?
+  phrasing_ops: 1
   slug: swathapi-com-usage-api
-artifact_total: 25
+artifact_total: 28
 common:
 - group: agent
   href: https://artifacts.apis.io/swathapi-com/agentic-access/swathapi-com-agentic-access.yml
@@ -204,6 +270,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://swathapi.com/
+- group: commercial
+  href: https://artifacts.apis.io/swathapi-com/terms/swathapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/swathapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/swathapi-com/eligibility/swathapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/swathapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/swathapi-com/ai-preferences/swathapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/swathapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/swathapi-com/data-license/swathapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/swathapi-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -217,6 +303,14 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: Swath API provides AI‑native storm intelligence by verifying hail and damaging wind events against NOAA radar and NWS storm reports. It offers a REST API that returns every affected property, enriched with parcel data, and can fire webhooks when storms cross a defined area. Free API keys are issued in seconds, and developers can explore the service via comprehensive documentation, a developer portal, and example guides.
+finops:
+- has_sources: true
+  method: derived
+  name: swathapi-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: swathapi-com-finops
+  template: true
 image: https://swathapi.com/icon-512.png
 json_schemas:
 - name: Monitor
@@ -228,6 +322,9 @@ json_schemas:
 - name: ReportQuote
   property_count: 6
   slug: swathapi-com-report-quote
+- name: SignupResult
+  property_count: 6
+  slug: swathapi-com-signup-result
 - name: StormSwath
   property_count: 11
   slug: swathapi-com-storm-swath
@@ -237,6 +334,9 @@ json_schemas:
 - name: SwathReport
   property_count: 11
   slug: swathapi-com-swath-report
+- name: Usage
+  property_count: 5
+  slug: swathapi-com-usage
 jsonld:
 - class_count: 14
   name: Swathapi Com Context
@@ -247,21 +347,21 @@ modified: '2026-10-31'
 name: swathapi-com
 nav: Providers
 network: true
-overview: 'swathapi-com publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Monitors API, Property API, and 4 more. Tagged areas include Company, Weather, Storm, Artificial Intelligence, and NOAA.
+overview: 'swathapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Billing API, Monitors API, Property API, and 4 more. Tagged areas include Company, Weather, Storm, Artificial Intelligence, and NOAA.
 
 
   The swathapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  swathapi-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 18 more developer resources.'
+  swathapi-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 22 more developer resources.'
 plans:
-- name: Swathapi Com Plans Pricing
+- name: swathapi-com Plans Pricing
   plan_count: 4
   slug: swathapi-com-plans-pricing
-random_paper: 5
+random_paper: 7
 rate_limits:
 - limit_count: 3
-  name: Swathapi Com Rate Limits
+  name: swathapi-com Rate Limits
   slug: swathapi-com-rate-limits
 rules:
 - authorship: generated
@@ -277,29 +377,52 @@ rules:
     warn: 2
   slug: swathapi-com-rules
 scopes:
-- name: Swathapi Com Scopes
+- name: swathapi-com Scopes
   scope_count: 0
   slug: swathapi-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 50.7
+  band: strong
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.65
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 62.5
-    developer_ergonomics: 39.8
+    contract_quality: 70.1
+    developer_ergonomics: 61.2
     discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 61.0
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -315,22 +438,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/swathapi-com/swathapi-com-2026-11-03T144143.png
 security:
 - kind: authentication
-  name: Swathapi Com Authentication
+  name: swathapi-com Authentication
   slug: swathapi-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Swathapi Com Domain Security
+  name: swathapi-com Domain Security
   slug: swathapi-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

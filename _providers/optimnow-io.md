@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Optimnow Io Agentic Access
+  name: optimnow-io Agentic Access
   operation_count: 2
   slug: optimnow-io-agentic-access
   summary_line: 2 operations
@@ -48,16 +52,23 @@ api_count: 1
 apis:
 - baseURL: https://optimtoken.optimnow.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Llm Models API from optimnow-io — 1 operation(s) for llm models.
   name: optimnow-io Llm Models API
   slug: optimnow-io-llm-models-api
 - baseURL: https://optimtoken.optimnow.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Pricing API from optimnow-io — 1 operation(s) for pricing.
   name: optimnow-io Pricing API
   slug: optimnow-io-pricing-api
 artifact_total: 10
 common:
+- group: agent
+  href: https://artifacts.apis.io/optimnow-io/mcp/optimnow-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/optimnow-io-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/optimnow-io/agentic-access/optimnow-io-agentic-access.yml
   title: ''
@@ -152,6 +163,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.optimnow.io/privacypolicy
+- group: commercial
+  href: https://artifacts.apis.io/optimnow-io/terms/optimnow-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/optimnow-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/optimnow-io/privacy/optimnow-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/optimnow-io-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/optimnow-io/data-license/optimnow-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/optimnow-io-data-license.yml
 created: '2026-10-30'
 description: OptimNow provides smart cloud financial operations (FinOps) services, leveraging AI-driven insights to help businesses optimize cloud spend, improve sustainability, and accelerate cost savings. Their offerings include cloud assessment, rapid optimization, governance, and ongoing enablement, targeting enterprises seeking measurable cloud cost reductions and sustainable operations.
 image: https://static.wixstatic.com/media/891cf4_2661b26bd0c846139586dd6eeab8b146%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/891cf4_2661b26bd0c846139586dd6eeab8b146%7Emv2.jpg
@@ -178,14 +204,14 @@ modified: '2026-10-30'
 name: optimnow-io
 nav: Providers
 network: true
-overview: 'optimnow-io publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Llm Models API and Pricing API. Tagged areas include Company, FinOps, Cloud Optimization, Artificial Intelligence, and Sustainability.
+overview: 'optimnow-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Llm Models API and Pricing API. Tagged areas include Company, FinOps, Cloud Optimization, Artificial Intelligence, and Sustainability.
 
 
   The optimnow-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  optimnow-io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 16 more developer resources.'
-random_paper: 2
+  optimnow-io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 20 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -200,30 +226,41 @@ rules:
     warn: 1
   slug: optimnow-io-rules
 score:
-  band: thin
-  composite: 33.7
+  band: developing
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 46.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.75
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 40.3
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.2
+  delta: 0.0
   facets:
-    access_clarity: 28.6
+    access_clarity: 56.5
     contract_governance: 22.0
-    contract_quality: 53.2
-    developer_ergonomics: 22.6
-    discoverability: 74.1
-    operational_transparency: 2.6
+    contract_quality: 59.9
+    developer_ergonomics: 45.2
+    discoverability: 76.7
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.9
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -232,16 +269,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 2
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -249,7 +286,7 @@ score:
 screenshot: https://apis.io/screenshots/optimnow-io/optimnow-io-2026-11-03T140716.png
 security:
 - kind: domain-security
-  name: Optimnow Io Domain Security
+  name: optimnow-io Domain Security
   slug: optimnow-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: optimnow-io

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 40.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Autoview's API for trading automation, accessed via the MCP endpoint.
@@ -180,6 +184,16 @@ common:
   title: ''
   type: Login
   url: https://autoview.com/login/
+- group: commercial
+  href: https://artifacts.apis.io/autoview-com/terms/autoview-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/autoview-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/autoview-com/privacy/autoview-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/autoview-com-privacy-policy.yml
 created: '2026-11-02'
 description: Autoview provides a webhook-driven automation platform that connects trading signals from sources like TradingView, custom scripts, Zapier, or AI agents to over 20 brokers and exchanges. Running in the cloud 24/7, it turns alerts into real trades instantly, offering free tiers and paid plans for traders seeking reliable, low-latency execution across crypto, forex, and futures markets.
 image: https://autoview.com/img/logo/logo-orange-white.png
@@ -210,15 +224,15 @@ overview: 'Autoview is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Autoview catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Autoview''s developer surface includes CLI, sandbox, getting-started guide, documentation, pricing, signup flow, and 21 more developer resources.'
+  Autoview''s developer surface includes CLI, sandbox, getting-started guide, documentation, pricing, signup flow, and 23 more developer resources.'
 plans:
-- name: Autoview Com Plans Pricing
+- name: Autoview Plans Pricing
   plan_count: 4
   slug: autoview-com-plans-pricing
 random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Autoview Com Rate Limits
+  name: Autoview Rate Limits
   slug: autoview-com-rate-limits
 rules:
 - authorship: generated
@@ -234,29 +248,46 @@ rules:
     warn: 1
   slug: autoview-com-rules
 scopes:
-- name: Autoview Com Scopes
+- name: Autoview Scopes
   scope_count: 0
   slug: autoview-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 33.8
+  band: developing
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.6
+      score: 43.5
+      weight: 0.15
+    base: 41.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.5
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 31
     catalog_earned: 68.8
     catalog_earned_first_party: 12.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 20.2
-    developer_ergonomics: 21.4
-    discoverability: 65.0
-    operational_transparency: 13.2
-  previous_composite: 43.4
+    contract_quality: 22.6
+    developer_ergonomics: 35.7
+    discoverability: 85.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.5
   provenance:
     conformance: derived
     contracts:
@@ -270,25 +301,25 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 39.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 43.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Autoview Com Authentication
+  name: Autoview Authentication
   slug: autoview-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Autoview Com Domain Security
+  name: Autoview Domain Security
   slug: autoview-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Autoview Com Vulnerability Disclosure
+  name: Autoview Vulnerability Disclosure
   slug: autoview-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: autoview-com

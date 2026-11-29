@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-11-06'
+  score: 18.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.amika.dev/api/v0beta1
@@ -329,6 +333,26 @@ common:
   title: ''
   type: Website
   url: https://www.amika.dev
+- group: commercial
+  href: https://artifacts.apis.io/amika/terms/amika-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amika-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amika/privacy/amika-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amika-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amika/eligibility/amika-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amika-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/amika/data-license/amika-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amika-data-license.yml
 created: '2026-07-17'
 description: Amika is a Y Combinator-backed infrastructure company for running AI coding agents in isolated cloud sandboxes. Teams spawn agents from Slack, Linear, GitHub, a CLI, a TypeScript SDK, or the hosted HTTP API to understand a codebase, run in a root-access VM, execute programmable checks (tests, linters, type checkers), and open validated pull requests autonomously. The platform exposes a REST API (v0beta1) for managing repositories, sandboxes, snapshots, agent sessions, secrets, services, storage, and Slack integration, with API-key and OAuth device-flow authentication. Core primitives are shipped open source under the gofixpoint GitHub organization, including the amika CLI, the amikalog session-capture tool, and the @amika/sdk TypeScript client.
 finops:
@@ -345,13 +369,13 @@ modified: '2026-10-06'
 name: Amika
 nav: Providers
 network: true
-overview: 'Amika publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including API keys API, Docker registries API, Downloads API, and 15 more. Tagged areas include Company, AI Agents, Coding Agents, Developer Tools, and Sandbox.
+overview: 'Amika publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including API keys API, Docker registries API, Downloads API, and 15 more. Tagged areas include Company, AI Agents, Coding Agents, Developer Tools, and Sandbox.
 
 
   The Amika catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Amika''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, CLI, pricing, and 28 more developer resources.'
+  Amika''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, CLI, pricing, and 32 more developer resources.'
 plans:
 - name: Amika Plans Pricing
   plan_count: 6
@@ -359,7 +383,7 @@ plans:
 - name: Amika Price Estimates
   plan_count: 0
   slug: amika-price-estimates
-random_paper: 11
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -375,26 +399,48 @@ rules:
   slug: amika-rules
 score:
   band: strong
-  composite: 61.1
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: base
+      contribution: 3.1
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 54.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.27
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 44.7
+    contract_quality: 51.0
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 60.5
+  previous_composite: 60.3
   provenance:
     conformance: derived
     contracts:
@@ -409,9 +455,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -442,6 +488,6 @@ tags:
 - Infrastructure
 - CI/CD
 - Automation
-- SoftwareFactory
+- Software Factory
 website: https://www.amika.dev
 ---

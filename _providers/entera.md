@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/entera-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/entera/terms/entera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/entera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/entera/privacy/entera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/entera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/entera/eligibility/entera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/entera-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/entera/data-license/entera-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/entera-data-license.yml
 created: '2026-07-17'
 description: Entera is an AI-powered SaaS and services platform for single-family rental (SFR) real estate investing, describing itself as the operating system for single-family real estate. It helps operators, funds, new-construction companies, agents, and service partners buy, sell, and operate homes at scale across 34+ U.S. residential markets. The platform spans acquisitions (asset discovery, underwriting, diligence coordination), dispositions (pricing, buyer targeting, offer management), transaction enablement, market data and intelligence, and expert brokerage services. Entera is backed by investors including Goldman Sachs Asset Management and Bullpen Capital. As of this enrichment pass Entera exposes no public developer portal, API documentation, or OpenAPI/SDK surface; this profile captures its published company, legal, and brand properties plus a live domain-security probe.
 image: https://www.entera.ai/images/entera-og-tag.png
@@ -84,13 +108,24 @@ network: true
 overview: 'Entera is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, PropTech, Single-Family Rental, and SFR.
 
 
-  Entera''s developer surface includes engineering blog, support, and 6 more developer resources.'
+  Entera''s developer surface includes engineering blog, support, and 10 more developer resources.'
 random_paper: 15
 score:
   band: emerging
-  composite: 11.9
+  composite: 13.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.85
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,21 +133,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 11.9
+    operational_transparency: 4.8
+  previous_composite: 13.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

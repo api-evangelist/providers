@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Pdfoven Com Agentic Access
+  name: pdfoven-com Agentic Access
   operation_count: 2
   slug: pdfoven-com-agentic-access
   summary_line: 2 operations · 2 acting
@@ -154,6 +158,26 @@ common:
   title: ''
   type: Support
   url: https://pdfoven.com/status
+- group: commercial
+  href: https://artifacts.apis.io/pdfoven-com/terms/pdfoven-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pdfoven-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pdfoven-com/privacy/pdfoven-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pdfoven-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pdfoven-com/eligibility/pdfoven-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pdfoven-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/pdfoven-com/data-license/pdfoven-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pdfoven-com-data-license.yml
 created: '2026-10-30'
 description: PDFOven provides a simple HTTP API that converts HTML, Markdown, URLs, or JSON templates into print‑ready PDFs and images using real Chromium rendering. Users can POST a JSON payload describing the template and receive a PDF in response, with a free tier of 100 renders per month and paid plans for higher volume. The service emphasizes fast, reliable conversion without storing files, targeting developers building invoicing, reporting, or document generation workflows.
 image: https://pdfoven.com/og.png
@@ -179,12 +203,12 @@ overview: 'pdfoven-com publishes 1 API contract indexed on the [APIs.io](https:/
   The pdfoven-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  pdfoven-com''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 15 more developer resources.'
+  pdfoven-com''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 19 more developer resources.'
 plans:
-- name: Pdfoven Com Plans Pricing
+- name: pdfoven-com Plans Pricing
   plan_count: 4
   slug: pdfoven-com-plans-pricing
-random_paper: 14
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -199,24 +223,47 @@ rules:
     warn: 1
   slug: pdfoven-com-rules
 score:
-  band: thin
-  composite: 36.4
+  band: developing
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.34
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 58.8
     catalog_earned_first_party: 12.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 52.0
-    developer_ergonomics: 16.7
-    discoverability: 56.7
-    operational_transparency: 7.9
-  previous_composite: 46.6
+    contract_quality: 58.7
+    developer_ergonomics: 33.3
+    discoverability: 66.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -231,18 +278,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/pdfoven-com/pdfoven-com-2026-11-03T141035.png
 security:
 - kind: domain-security
-  name: Pdfoven Com Domain Security
+  name: pdfoven-com Domain Security
   slug: pdfoven-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: pdfoven-com

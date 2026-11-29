@@ -19,7 +19,7 @@ name: Nuvia
 nav: Providers
 network: true
 overview: Nuvia is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, CPU, ARM, and Hardware.
-random_paper: 19
+random_paper: 1
 slug: nuvia
 tags:
 - Company

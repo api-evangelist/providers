@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,18 +38,19 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 38
+- acting_count: 51
   human_in_the_loop: 0
-  name: Amazon Workspaces Web Agentic Access
-  operation_count: 58
+  name: Amazon WorkSpaces Web Agentic Access
+  operation_count: 77
   slug: amazon-workspaces-web-agentic-access
-  summary_line: 58 operations · 38 acting
-api_count: 1
+  summary_line: 77 operations · 51 acting
+api_count: 14
 apis:
 - baseURL: https://workspaces-web.amazonaws.com
   baseurl_source: declared
@@ -118,7 +122,7 @@ apis:
   description: The Workspaces Web Sessions API from Amazon WorkSpaces Web — 2 operation(s) for workspaces web sessions.
   name: Amazon WorkSpaces Web Workspaces Web Sessions API
   slug: amazon-workspaces-web-sessions-api
-artifact_total: 528
+artifact_total: 600
 collections:
 - collection_type: postman
   name: Amazon WorkSpaces Web BrowserSettings API
@@ -181,6 +185,126 @@ collections:
   name: Amazon WorkSpaces Web BrowserSettings UserSettings API
   slug: open-amazon-workspaces-web-usersettings-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces-web/rules/amazon-workspaces-web-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-workspaces-web-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces-web/rules/amazon-workspaces-web-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-workspaces-web-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces-web/rules/amazon-workspaces-web-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-workspaces-web-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces-web/vocabulary/amazon-workspaces-web-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-workspaces-web-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces-web/data-model/amazon-workspaces-web-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-workspaces-web-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-workspaces-web/cli/amazon-workspaces-web-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-workspaces-web-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-workspaces-web/changelog/amazon-workspaces-web-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-workspaces-web-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces-web/conventions/amazon-workspaces-web-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-workspaces-web-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces-web/conventions/amazon-workspaces-web-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-workspaces-web-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/workspaces-web/latest/adminguide/doc-history.html
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces-web/lifecycle/amazon-workspaces-web-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-workspaces-web-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces-web/errors/amazon-workspaces-web-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-workspaces-web-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces-web/errors/amazon-workspaces-web-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-workspaces-web-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces-web/conformance/amazon-workspaces-web-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-workspaces-web-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-workspaces-web/llms/amazon-workspaces-web-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-workspaces-web-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-workspaces-web/well-known/amazon-workspaces-web-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-workspaces-web-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-workspaces-web/well-known/amazon-workspaces-web-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-workspaces-web-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-workspaces-web/hosts/amazon-workspaces-web-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-workspaces-web-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-workspaces-web/vendors/amazon-workspaces-web-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-workspaces-web-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-workspaces-web/packages/amazon-workspaces-web-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-workspaces-web-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-workspaces-web/packages/amazon-workspaces-web-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-workspaces-web-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/workspaces-web/latest/adminguide/setup-vpc.html
 - group: commercial
   href: https://artifacts.apis.io/amazon-workspaces-web/plans/amazon-workspaces-web-plans-pricing.yml
   title: ''
@@ -288,6 +412,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-workspaces-web-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-workspaces-web/terms/amazon-workspaces-web-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-workspaces-web-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-workspaces-web/eligibility/amazon-workspaces-web-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-workspaces-web-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-workspaces-web/ai-preferences/amazon-workspaces-web-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-workspaces-web-ai-preferences.yml
 created: '2026-03-16'
 description: Amazon WorkSpaces Web is a purpose-built, low-cost, fully managed service that enables secure browser access to internal websites and SaaS applications. It provides persistent browser sessions with built-in security controls, preventing users from downloading content to local devices while maintaining a seamless browsing experience. The service offers 58 API operations for managing portals, user settings, browser policies, network settings, trust stores, and IP access controls.
 examples:
@@ -548,13 +687,226 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Workspaces Web Finops
+  name: Amazon WorkSpaces Web Finops
   primary_unit: monthly active user
   service_category: ''
   slug: amazon-workspaces-web-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-workspaces-web.png
 json_schemas:
+- name: AssociateBrowserSettingsRequest
+  property_count: 2
+  slug: amazon-workspaces-web-associate-browser-settings-request
+- name: AssociateBrowserSettingsResponse
+  property_count: 2
+  slug: amazon-workspaces-web-associate-browser-settings-response
+- name: AssociateDataProtectionSettingsRequest
+  property_count: 2
+  slug: amazon-workspaces-web-associate-data-protection-settings-request
+- name: AssociateDataProtectionSettingsResponse
+  property_count: 2
+  slug: amazon-workspaces-web-associate-data-protection-settings-response
+- name: AssociateIpAccessSettingsRequest
+  property_count: 2
+  slug: amazon-workspaces-web-associate-ip-access-settings-request
+- name: AssociateIpAccessSettingsResponse
+  property_count: 2
+  slug: amazon-workspaces-web-associate-ip-access-settings-response
+- name: AssociateNetworkSettingsRequest
+  property_count: 2
+  slug: amazon-workspaces-web-associate-network-settings-request
+- name: AssociateNetworkSettingsResponse
+  property_count: 2
+  slug: amazon-workspaces-web-associate-network-settings-response
+- name: AssociateSessionLoggerRequest
+  property_count: 2
+  slug: amazon-workspaces-web-associate-session-logger-request
+- name: AssociateSessionLoggerResponse
+  property_count: 2
+  slug: amazon-workspaces-web-associate-session-logger-response
+- name: AssociateTrustStoreRequest
+  property_count: 2
+  slug: amazon-workspaces-web-associate-trust-store-request
+- name: AssociateTrustStoreResponse
+  property_count: 2
+  slug: amazon-workspaces-web-associate-trust-store-response
+- name: AssociateUserAccessLoggingSettingsRequest
+  property_count: 2
+  slug: amazon-workspaces-web-associate-user-access-logging-settings-request
+- name: AssociateUserAccessLoggingSettingsResponse
+  property_count: 2
+  slug: amazon-workspaces-web-associate-user-access-logging-settings-response
+- name: AssociateUserSettingsRequest
+  property_count: 2
+  slug: amazon-workspaces-web-associate-user-settings-request
+- name: AssociateUserSettingsResponse
+  property_count: 2
+  slug: amazon-workspaces-web-associate-user-settings-response
+- name: CreateBrowserSettingsRequest
+  property_count: 6
+  slug: amazon-workspaces-web-create-browser-settings-request
+- name: CreateDataProtectionSettingsRequest
+  property_count: 7
+  slug: amazon-workspaces-web-create-data-protection-settings-request
+- name: CreateIdentityProviderRequest
+  property_count: 6
+  slug: amazon-workspaces-web-create-identity-provider-request
+- name: CreateIdentityProviderResponse
+  property_count: 1
+  slug: amazon-workspaces-web-create-identity-provider-response
+- name: CreateIpAccessSettingsRequest
+  property_count: 7
+  slug: amazon-workspaces-web-create-ip-access-settings-request
+- name: CreateNetworkSettingsRequest
+  property_count: 5
+  slug: amazon-workspaces-web-create-network-settings-request
+- name: CreateSessionLoggerRequest
+  property_count: 7
+  slug: amazon-workspaces-web-create-session-logger-request
+- name: CreateTrustStoreRequest
+  property_count: 3
+  slug: amazon-workspaces-web-create-trust-store-request
+- name: CreateUserAccessLoggingSettingsRequest
+  property_count: 3
+  slug: amazon-workspaces-web-create-user-access-logging-settings-request
+- name: CreateUserSettingsRequest
+  property_count: 16
+  slug: amazon-workspaces-web-create-user-settings-request
+- name: DeleteIdentityProviderRequest
+  property_count: 1
+  slug: amazon-workspaces-web-delete-identity-provider-request
+- name: ExpireSessionRequest
+  property_count: 2
+  slug: amazon-workspaces-web-expire-session-request
+- name: ExpireSessionResponse
+  property_count: 0
+  slug: amazon-workspaces-web-expire-session-response
+- name: GetPortalServiceProviderMetadataRequest
+  property_count: 1
+  slug: amazon-workspaces-web-get-portal-service-provider-metadata-request
+- name: GetPortalServiceProviderMetadataResponse
+  property_count: 2
+  slug: amazon-workspaces-web-get-portal-service-provider-metadata-response
+- name: GetSessionRequest
+  property_count: 2
+  slug: amazon-workspaces-web-get-session-request
+- name: GetSessionResponse
+  property_count: 1
+  slug: amazon-workspaces-web-get-session-response
+- name: GetTrustStoreCertificateRequest
+  property_count: 2
+  slug: amazon-workspaces-web-get-trust-store-certificate-request
+- name: ListBrowserSettingsRequest
+  property_count: 2
+  slug: amazon-workspaces-web-list-browser-settings-request
+- name: ListBrowserSettingsResponse
+  property_count: 2
+  slug: amazon-workspaces-web-list-browser-settings-response
+- name: ListDataProtectionSettingsRequest
+  property_count: 2
+  slug: amazon-workspaces-web-list-data-protection-settings-request
+- name: ListDataProtectionSettingsResponse
+  property_count: 2
+  slug: amazon-workspaces-web-list-data-protection-settings-response
+- name: ListIdentityProvidersRequest
+  property_count: 3
+  slug: amazon-workspaces-web-list-identity-providers-request
+- name: ListIdentityProvidersResponse
+  property_count: 2
+  slug: amazon-workspaces-web-list-identity-providers-response
+- name: ListIpAccessSettingsRequest
+  property_count: 2
+  slug: amazon-workspaces-web-list-ip-access-settings-request
+- name: ListIpAccessSettingsResponse
+  property_count: 2
+  slug: amazon-workspaces-web-list-ip-access-settings-response
+- name: ListNetworkSettingsRequest
+  property_count: 2
+  slug: amazon-workspaces-web-list-network-settings-request
+- name: ListNetworkSettingsResponse
+  property_count: 2
+  slug: amazon-workspaces-web-list-network-settings-response
+- name: ListSessionLoggersRequest
+  property_count: 2
+  slug: amazon-workspaces-web-list-session-loggers-request
+- name: ListSessionLoggersResponse
+  property_count: 2
+  slug: amazon-workspaces-web-list-session-loggers-response
+- name: ListSessionsRequest
+  property_count: 7
+  slug: amazon-workspaces-web-list-sessions-request
+- name: ListSessionsResponse
+  property_count: 2
+  slug: amazon-workspaces-web-list-sessions-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-workspaces-web-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-workspaces-web-list-tags-for-resource-response
+- name: ListTrustStoreCertificatesRequest
+  property_count: 3
+  slug: amazon-workspaces-web-list-trust-store-certificates-request
+- name: ListTrustStoreCertificatesResponse
+  property_count: 3
+  slug: amazon-workspaces-web-list-trust-store-certificates-response
+- name: ListTrustStoresRequest
+  property_count: 2
+  slug: amazon-workspaces-web-list-trust-stores-request
+- name: ListTrustStoresResponse
+  property_count: 2
+  slug: amazon-workspaces-web-list-trust-stores-response
+- name: ListUserAccessLoggingSettingsRequest
+  property_count: 2
+  slug: amazon-workspaces-web-list-user-access-logging-settings-request
+- name: ListUserAccessLoggingSettingsResponse
+  property_count: 2
+  slug: amazon-workspaces-web-list-user-access-logging-settings-response
+- name: ListUserSettingsRequest
+  property_count: 2
+  slug: amazon-workspaces-web-list-user-settings-request
+- name: ListUserSettingsResponse
+  property_count: 2
+  slug: amazon-workspaces-web-list-user-settings-response
+- name: TagResourceRequest
+  property_count: 3
+  slug: amazon-workspaces-web-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-workspaces-web-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-workspaces-web-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-workspaces-web-untag-resource-response
+- name: UpdateBrowserSettingsRequest
+  property_count: 4
+  slug: amazon-workspaces-web-update-browser-settings-request
+- name: UpdateDataProtectionSettingsRequest
+  property_count: 5
+  slug: amazon-workspaces-web-update-data-protection-settings-request
+- name: UpdateIdentityProviderRequest
+  property_count: 5
+  slug: amazon-workspaces-web-update-identity-provider-request
+- name: UpdateIpAccessSettingsRequest
+  property_count: 5
+  slug: amazon-workspaces-web-update-ip-access-settings-request
+- name: UpdateNetworkSettingsRequest
+  property_count: 5
+  slug: amazon-workspaces-web-update-network-settings-request
+- name: UpdateSessionLoggerRequest
+  property_count: 4
+  slug: amazon-workspaces-web-update-session-logger-request
+- name: UpdateTrustStoreRequest
+  property_count: 4
+  slug: amazon-workspaces-web-update-trust-store-request
+- name: UpdateUserAccessLoggingSettingsRequest
+  property_count: 3
+  slug: amazon-workspaces-web-update-user-access-logging-settings-request
+- name: UpdateUserSettingsRequest
+  property_count: 14
+  slug: amazon-workspaces-web-update-user-settings-request
 - name: AccessDeniedException
   property_count: 0
   slug: workspaces-web-access-denied-exception
@@ -1736,24 +2088,24 @@ modified: '2026-05-19'
 name: Amazon WorkSpaces Web
 nav: Providers
 network: true
-overview: 'Amazon WorkSpaces Web publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Portals API, Tags API, Browser Settings API, and 11 more. Tagged areas include Amazon Web Services, End User Computing, Secure Browser, Virtual Desktop, and Zero Trust.
+overview: 'Amazon WorkSpaces Web is listed with 14 APIs on the [APIs.io](https://apis.io/) network, including Portals API, Tags API, Browser Settings API, and 11 more. Tagged areas include Amazon Web Services, End User Computing, Secure Browser, Virtual Desktop, and Zero Trust.
 
 
-  The Amazon WorkSpaces Web catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon WorkSpaces Web catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon WorkSpaces Web''s developer surface includes authentication, engineering blog, developer portal, documentation, developer console, support, signup flow, and 17 more developer resources.'
+  Amazon WorkSpaces Web''s developer surface includes CLI, changelog, getting-started guide, authentication, engineering blog, developer portal, documentation, and 45 more developer resources.'
 plans:
-- name: Amazon Workspaces Web Plans Pricing
+- name: Amazon WorkSpaces Web Plans Pricing
   plan_count: 12
   slug: amazon-workspaces-web-plans-pricing
-- name: Amazon Workspaces Web Price Estimates
+- name: Amazon WorkSpaces Web Price Estimates
   plan_count: 0
   slug: amazon-workspaces-web-price-estimates
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Amazon Workspaces Web Rate Limits
+  name: Amazon WorkSpaces Web Rate Limits
   slug: amazon-workspaces-web-rate-limits
 rules:
 - authorship: generated
@@ -1768,6 +2120,18 @@ rules:
     warn: 3
   slug: amazon-workspaces-web-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Amazon WorkSpaces Web API Rules
+  rule_count: 61
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-workspaces-web-rules
+- authorship: generated
   effective_rule_count: 63
   extends:
   - spectral:oas
@@ -1780,44 +2144,63 @@ rules:
     warn: 10
   slug: amazon-workspaces-web-spectral-rules
 score:
-  band: strong
-  composite: 64.7
+  band: exemplar
+  composite: 77.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 75.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.79
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 80.4
+    artifact_dirs: 45
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.6
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 69.9
-    developer_ergonomics: 65.5
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 85.1
+    developer_ergonomics: 79.8
+    discoverability: 91.1
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.0
+  previous_composite: 77.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 85.7
-      total: 14
+      marker_coverage: 93.3
+      total: 15
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1825,19 +2208,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-workspaces-web/amazon-workspaces-web-2026-06-20T171850.png
 security:
 - kind: authentication
-  name: Amazon Workspaces Web Authentication
+  name: Amazon WorkSpaces Web Authentication
   slug: amazon-workspaces-web-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Workspaces Web Domain Security
+  name: Amazon WorkSpaces Web Domain Security
   slug: amazon-workspaces-web-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Workspaces Web Vulnerability Disclosure
+  name: Amazon WorkSpaces Web Vulnerability Disclosure
   slug: amazon-workspaces-web-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Workspaces Web Trust Center
+  name: Amazon WorkSpaces Web Trust Center
   slug: amazon-workspaces-web-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-workspaces-web

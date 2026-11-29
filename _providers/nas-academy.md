@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 44.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,11 +57,13 @@ api_count: 1
 apis:
 - baseURL: https://nas.com
   baseurl_source: spec
+  conformant_ops: 2
   description: Public machine-readable resources for AI assistants, crawlers, and agents.
   name: Nas Academy AI discovery API
   slug: nas-academy-ai-discovery-api
 - baseURL: https://nas.com
   baseurl_source: spec
+  conformant_ops: 0
   description: Public developer and integration guidance without private API contracts.
   name: Nas Academy Developer discovery API
   slug: nas-academy-developer-discovery-api
@@ -105,11 +111,11 @@ modified: '2026-07-17'
 name: Nas Academy
 nav: Providers
 network: true
-overview: 'Nas Academy publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: AI discovery API and Developer discovery API. Tagged areas include Company.
+overview: 'Nas Academy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: AI discovery API and Developer discovery API. Tagged areas include Company.
 
 
   The Nas Academy catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 11
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -130,9 +136,20 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: emerging
-  composite: 18.5
+  composite: 20.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 20.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.97
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 19.5
     catalog_earned_first_party: 0.0
     catalog_gap: 80.5
@@ -142,11 +159,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 41.1
+    contract_quality: 46.8
     developer_ergonomics: 7.1
     discoverability: 38.3
     operational_transparency: 0.0
-  previous_composite: 18.5
+  previous_composite: 20.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -163,8 +180,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

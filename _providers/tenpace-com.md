@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-06'
+  score: 46.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 24
+- acting_count: 8
   human_in_the_loop: 0
-  name: Tenpace Com Agentic Access
-  operation_count: 30
+  name: tenpace-com Agentic Access
+  operation_count: 10
   slug: tenpace-com-agentic-access
-  summary_line: 30 operations · 24 acting
+  summary_line: 10 operations · 8 acting
 api_count: 1
 apis:
 - baseURL: https://api.tenpace.com
@@ -56,8 +60,13 @@ apis:
   description: Plan, authorize, apply, and verify a Review Router connection without exposing provider credentials to the calling agent.
   name: tenpace-com Review Router setup API
   slug: tenpace-com-review-router-setup-api
-artifact_total: 13
+artifact_total: 14
 common:
+- group: agent
+  href: https://artifacts.apis.io/tenpace-com/mcp/tenpace-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/tenpace-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/tenpace-com/agentic-access/tenpace-com-agentic-access.yml
   title: ''
@@ -166,6 +175,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://tenpace.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/tenpace-com/terms/tenpace-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tenpace-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tenpace-com/privacy/tenpace-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tenpace-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tenpace-com/eligibility/tenpace-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tenpace-com-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -185,6 +209,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: Tenpace provides a suite of web‑based tools focused on health tracking and workflow automation. Tenpace Health offers training, nutrition, shared recipes, measurements and progress tracking in a daily system, with free and paid plans. Review Router automates software team processes by sending GitHub pull requests to the appropriate Slack channels and reviewers, available in free and team tiers. The platform emphasizes private, consent‑based accountability and contributes 1 % of revenue to carbon removal. All services are delivered via secure web applications hosted on tenpace.com and its subdomains.
+finops:
+- has_sources: true
+  method: derived
+  name: tenpace-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: tenpace-com-finops
+  template: false
 image: https://tenpace.com/tenpace-og-follow-through.png
 json_schemas:
 - name: ConnectionUrl
@@ -218,12 +250,12 @@ overview: 'tenpace-com publishes 1 API contract indexed on the [APIs.io](https:/
   The tenpace-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tenpace-com''s developer surface includes authentication, API reference, support, pricing, signup flow, and 18 more developer resources.'
+  tenpace-com''s developer surface includes authentication, API reference, support, pricing, signup flow, and 22 more developer resources.'
 plans:
-- name: Tenpace Com Plans Pricing
+- name: tenpace-com Plans Pricing
   plan_count: 7
   slug: tenpace-com-plans-pricing
-random_paper: 20
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -239,21 +271,38 @@ rules:
   slug: tenpace-com-rules
 score:
   band: developing
-  composite: 39.8
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.72
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 74.8
+    artifact_dirs: 31
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 60.7
-    developer_ergonomics: 19.6
-    discoverability: 73.2
+    contract_quality: 68.1
+    developer_ergonomics: 25.6
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -261,7 +310,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.9
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -270,28 +319,28 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 1
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/tenpace-com/tenpace-com-2026-11-03T144439.png
 security:
 - kind: authentication
-  name: Tenpace Com Authentication
+  name: tenpace-com Authentication
   slug: tenpace-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Tenpace Com Domain Security
+  name: tenpace-com Domain Security
   slug: tenpace-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

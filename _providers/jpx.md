@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.0
-  scored_at: '2026-11-06'
+  score: 14.6
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: Listed issue master, daily and morning-session OHLCV, minute bars and tick trades (add-on), earnings calendar, and weekly trading by investor type for Tokyo Stock Exchange equities, under /v2/equities
@@ -210,12 +214,42 @@ common:
   title: ''
   type: Support
   url: https://jpx-jquants.com/en/help
+- group: commercial
+  href: https://artifacts.apis.io/jpx/terms/jpx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jpx-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jpx/privacy/jpx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jpx-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/jpx/deprecation/jpx-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/jpx-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jpx/eligibility/jpx-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jpx-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jpx/ai-preferences/jpx-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jpx-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jpx/data-license/jpx-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jpx-data-license.yml
 created: '2026-07-21'
 description: JPX (Japan Exchange Group) operates the Tokyo Stock Exchange, Osaka Exchange, and Tokyo Commodity Exchange, and sells Japanese market data through its JPX Market Innovation & Research arm. Its developer-facing product is the J-Quants API - a self-serve, subscription REST API (Free/Light/Standard/Premium plans, x-api-key auth, base https://api.jquants.com/v2) delivering historical equities OHLCV/minute/tick bars, indices, derivatives, financial statements, short-selling and margin data, EDINET filings, and TDnet disclosures, plus bulk CSV download, an MCP server, and a CLI - licensed to individual investors only. Institutional real-time data (FLEX Standard and FLEX MBO order-book feeds) and corporate historical data (J-Quants Pro via API/SFTP/Snowflake, J-Quants DataCube) are sales-gated services.
 finops:
 - has_sources: true
   method: derived
-  name: Jpx Finops
+  name: JPX (Japan Exchange Group) Finops
   primary_unit: add-on
   service_category: ''
   slug: jpx-finops
@@ -233,21 +267,32 @@ network: true
 overview: 'JPX (Japan Exchange Group) is listed with 8 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Market Data, Stocks, Exchange, and Trading.
 
 
-  JPX (Japan Exchange Group)''s developer surface includes CLI, authentication, changelog, release notes, getting-started guide, API reference, developer portal, and 24 more developer resources.'
+  JPX (Japan Exchange Group)''s developer surface includes CLI, authentication, changelog, release notes, getting-started guide, API reference, developer portal, and 30 more developer resources.'
 plans:
-- name: Jpx Plans
+- name: JPX (Japan Exchange Group) Plans
   plan_count: 6
   slug: jpx-plans
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 8
-  name: Jpx Rate Limits
+  name: JPX (Japan Exchange Group) Rate Limits
   slug: jpx-rate-limits
 score:
   band: developing
-  composite: 53.2
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 51.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.14
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 67.0
     catalog_earned_first_party: 24.0
     catalog_gap: 48.0
@@ -255,12 +300,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 78.6
     discoverability: 76.7
-    operational_transparency: 73.7
+    operational_transparency: 73.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -268,7 +313,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 53.2
+  previous_composite: 52.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -278,9 +323,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -289,11 +334,11 @@ score:
 screenshot: https://apis.io/screenshots/jpx/jpx-2026-07-22T202441.png
 security:
 - kind: authentication
-  name: Jpx Authentication
+  name: JPX (Japan Exchange Group) Authentication
   slug: jpx-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Jpx Domain Security
+  name: JPX (Japan Exchange Group) Domain Security
   slug: jpx-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 1

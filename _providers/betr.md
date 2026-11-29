@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 2.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -116,6 +120,26 @@ common:
   title: ''
   type: Conformance
   url: conformance/betr-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/betr/terms/betr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/betr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/betr/privacy/betr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/betr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/betr/eligibility/betr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/betr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/betr/ai-preferences/betr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/betr-ai-preferences.yml
 created: '2026-07-31'
 description: 'Betr (Betr Holdings, Inc.) is a Miami-based real-money gaming and sports media company founded in 2022 by Joey Levy and Jake Paul on a $50M Series A. Betr operates a consumer "real money gaming super app" spanning Betr Picks (real-money pick''em daily fantasy sports across NFL, NBA, MLB, NHL, UFC and golf), a micro-betting sportsbook launched in Ohio in January 2023, a social sportsbook and social casino, Betr Arcade, and Betr Media (podcasts, creator content and digital sports programming). Betr is a business-to-consumer operator: it publishes mobile apps, a Webflow marketing site, an Intercom-hosted help center and an llms.txt discovery file, but as of this profiling round it publishes no public developer API program, no OpenAPI/AsyncAPI/GraphQL contract, and no SDKs. Its API hosts (api.betr.app, and a staging back-office API documentation host) are private and return 500/403 to anonymous callers.'
 image: https://cdn.prod.website-files.com/62ed9b0abe9f7f955b2c20a8/62f1150838e3e464b61bde40_betr%20OG%20Image.jpg
@@ -127,13 +151,24 @@ network: true
 overview: 'Betr is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gaming, Sports Betting, Daily Fantasy Sports, and Sports.
 
 
-  Betr''s developer surface includes support, signup flow, and 16 more developer resources.'
-random_paper: 21
+  Betr''s developer surface includes support, signup flow, and 20 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 14.8
+  composite: 15.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 15.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.52
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -141,12 +176,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 55.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -154,7 +189,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 14.8
+  previous_composite: 15.5
   provenance:
     conformance: first-party
   regulatory:
@@ -162,9 +197,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -66,7 +70,7 @@ apis:
   description: Manage interconnect connections
   name: Google Cloud Interconnect Interconnects API
   slug: google-cloud-interconnect-interconnects-api
-artifact_total: 19
+artifact_total: 21
 collections:
 - collection_type: postman
   name: Google Cloud Interconnect InterconnectAttachments API
@@ -90,6 +94,103 @@ collections:
   name: Google Cloud Interconnect API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-interconnect/rules/google-cloud-interconnect-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-interconnect-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-interconnect/rules/google-cloud-interconnect-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-interconnect-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-interconnect/json-ld/google-cloud-interconnect-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-interconnect-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-interconnect/vocabulary/google-cloud-interconnect-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-interconnect-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-interconnect/data-model/google-cloud-interconnect-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-interconnect-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-interconnect/cli/google-cloud-interconnect-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-interconnect-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-interconnect/changelog/google-cloud-interconnect-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-interconnect-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-interconnect/conventions/google-cloud-interconnect-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/google-cloud-interconnect-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-interconnect/conventions/google-cloud-interconnect-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-interconnect-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-interconnect/lifecycle/google-cloud-interconnect-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-interconnect-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-interconnect/conformance/google-cloud-interconnect-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-interconnect-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-interconnect/llms/google-cloud-interconnect-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-interconnect-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-interconnect/well-known/google-cloud-interconnect-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-interconnect-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-interconnect/well-known/google-cloud-interconnect-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-interconnect-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-interconnect/hosts/google-cloud-interconnect-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-interconnect-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-interconnect/packages/google-cloud-interconnect-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-interconnect-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-interconnect/packages/google-cloud-interconnect-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-interconnect-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1580488676:1794450185495695
 - group: operate
   href: https://artifacts.apis.io/google-cloud-interconnect/rate-limits/google-cloud-interconnect-rate-limits.yml
   title: ''
@@ -188,6 +289,21 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/json-ld.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-interconnect/terms/google-cloud-interconnect-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-interconnect-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-interconnect/eligibility/google-cloud-interconnect-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-interconnect-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-interconnect/data-license/google-cloud-interconnect-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-interconnect-data-license.yml
 created: '2026-03-13'
 description: Google Cloud Interconnect provides high-bandwidth, low-latency connections between your on-premises network and Google Cloud, enabling hybrid cloud architectures through dedicated or partner interconnect options.
 finops:
@@ -199,23 +315,28 @@ finops:
   slug: google-cloud-interconnect-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-interconnect.png
+jsonld:
+- class_count: 5
+  name: Google Cloud Interconnect Context
+  property_count: 13
+  slug: google-cloud-interconnect-context
 layout: provider
 modified: '2026-05-19'
 name: Google Cloud Interconnect
 nav: Providers
 network: true
-overview: 'Google Cloud Interconnect publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: InterconnectAttachments API, InterconnectLocations API, and Interconnects API. Tagged areas include Dedicated Connectivity, Google Cloud, Hybrid Cloud, Interconnect, and Networking.
+overview: 'Google Cloud Interconnect publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: InterconnectAttachments API, InterconnectLocations API, and Interconnects API. Tagged areas include Dedicated Connectivity, Google Cloud, Hybrid Cloud, Interconnect, and Networking.
 
 
-  The Google Cloud Interconnect catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Cloud Interconnect catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Interconnect''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 16 more developer resources.'
+  Google Cloud Interconnect''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, getting-started guide, documentation, and 38 more developer resources.'
 plans:
 - name: Google Cloud Interconnect Plans Pricing
   plan_count: 26
   slug: google-cloud-interconnect-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Google Cloud Interconnect Rate Limits
@@ -232,45 +353,76 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-interconnect-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Google Cloud Interconnect API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-cloud-interconnect-rules
 scopes:
 - name: Google Cloud Interconnect Scopes
   scope_count: 2
   slug: google-cloud-interconnect-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 52.0
+  band: exemplar
+  composite: 66.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.82
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 63.7
+    artifact_dirs: 39
+    catalog_earned: 77.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 51.4
+    catalog_gap: 37.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 52.7
-    developer_ergonomics: 48.8
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 52.0
+    access_clarity: 76.6
+    contract_governance: 22.0
+    contract_quality: 67.5
+    developer_ergonomics: 70.2
+    discoverability: 83.9
+    operational_transparency: 50.0
+  previous_composite: 66.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

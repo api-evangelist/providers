@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -77,6 +81,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/codec-llms.txt
+- group: other
+  href: https://artifacts.apis.io/codec/privacy/codec-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/codec-privacy-policy.yml
 coverage:
   checked: '2026-08-13'
   detail: Codec sells audience-intelligence consulting delivered through a proprietary internal platform; its public presence is a seven-page Webflow marketing site with no developer, docs, pricing or sign-up path, and the only non-www host that resolves (app.codec.ai, the customer platform login) fails at the origin with a Cloudflare 525 SSL handshake error, so there is no developer program to profile.
@@ -104,21 +113,32 @@ network: true
 overview: 'Codec is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Audience Intelligence, Marketing, and Community.
 
 
-  Codec''s developer surface includes engineering blog, support, and 6 more developer resources.'
+  Codec''s developer surface includes engineering blog, support, and 7 more developer resources.'
 plans:
 - name: Codec Plans Pricing
   plan_count: 0
   slug: codec-plans-pricing
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Codec Rate Limits
   slug: codec-rate-limits
 score:
   band: minimal
-  composite: 8.2
+  composite: 7.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 15.1
+      score: 3.6
+      weight: 0.15
+    base: 9.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.8
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -126,21 +146,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 8.2
+  previous_composite: 7.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

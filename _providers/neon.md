@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 2
@@ -64,51 +68,206 @@ apis:
   baseurl_source: declared
   description: Manage API keys for authentication. API keys are used to authenticate requests to the Neon API via Bearer token.
   name: Neon API Keys API
+  phrasing_intents:
+  - id: listApiKeys
+    intent: List my API keys
+    question: Which API keys have I created for the Neon API?
+  - id: createApiKey
+    intent: Create an API key
+    question: How do I generate a new API key for my Neon account?
+  - id: revokeApiKey
+    intent: Revoke an API key
+    question: How do I stop an API key from working?
+  phrasing_ops: 3
   slug: neon-api-keys-api
 - baseURL: https://console.neon.tech/api/v2
   baseurl_source: declared
   description: Manage Neon Auth configuration for branches, including OAuth providers, webhooks, and authentication settings.
   name: Neon Auth API
+  phrasing_intents:
+  - id: getProjectBranchAuth
+    intent: Get the auth configuration of a branch
+    question: Is auth enabled on my Neon branch and what OAuth providers are configured?
+  - id: updateProjectBranchAuth
+    intent: Enable or disable auth on a branch
+    question: How do I turn on Neon Auth for a branch?
+  - id: listNeonAuthOAuthProviders
+    intent: List OAuth providers on a branch
+    question: Which OAuth providers are configured on my branch?
+  - id: createNeonAuthOAuthProvider
+    intent: Add an OAuth provider to a branch
+    question: How do I add Google or GitHub login to a branch?
+  - id: updateNeonAuthOAuthProvider
+    intent: Update an OAuth provider on a branch
+    question: How do I rotate the client secret of an OAuth provider on a branch?
+  - id: deleteNeonAuthOAuthProvider
+    intent: Remove an OAuth provider from a branch
+    question: How do I remove a login method from a branch?
+  phrasing_ops: 6
   slug: neon-auth-api
 - baseURL: https://console.neon.tech/api/v2
   baseurl_source: declared
   description: Manage branches within a project. Branches are copies of your data created using copy-on-write technology for development, testing, and preview environments.
   name: Neon Branches API
+  phrasing_intents:
+  - id: listProjectBranches
+    intent: List branches in a project
+    question: What branches exist in my Neon project?
+  - id: createProjectBranch
+    intent: Create a branch
+    question: How do I create a new branch from a parent branch?
+  - id: getProjectBranch
+    intent: Get a branch's details
+    question: What is the parent branch of a given branch?
+  - id: updateProjectBranch
+    intent: Rename or update a branch
+    question: Can I rename an existing branch?
+  - id: deleteProjectBranch
+    intent: Delete a branch
+    question: How do I delete a branch and everything in it?
+  - id: restoreProjectBranch
+    intent: Restore a branch to a point in time
+    question: How do I recover a branch to a point in time?
+  phrasing_ops: 6
   slug: neon-branches-api
 - baseURL: https://console.neon.tech/api/v2
   baseurl_source: declared
   description: Query consumption metrics for projects and accounts. Available for Scale, Business, and Enterprise plan accounts.
   name: Neon Consumption API
+  phrasing_intents:
+  - id: getConsumptionHistoryPerAccount
+    intent: Get total account consumption
+    question: How much has my whole account consumed across all projects?
+  - id: getConsumptionHistoryPerProject
+    intent: Get consumption per project
+    question: How much did each project in my account consume?
+  phrasing_ops: 2
   slug: neon-consumption-api
 - baseURL: https://console.neon.tech/api/v2
   baseurl_source: declared
   description: Manage Data API configuration for branches, including enabling and disabling the PostgREST-compatible HTTP interface.
   name: Neon Data API
+  phrasing_intents:
+  - id: getProjectBranchDataApi
+    intent: Get a branch's Data API settings
+    question: Is the Data API enabled on my branch?
+  - id: updateProjectBranchDataApi
+    intent: Update a branch's Data API settings
+    question: How do I turn the Data API on for a branch?
+  phrasing_ops: 2
   slug: neon-data-api-api
 - baseURL: https://console.neon.tech/api/v2
   baseurl_source: declared
   description: Manage databases within a branch. A branch can contain multiple databases.
   name: Neon Databases API
+  phrasing_intents:
+  - id: listProjectBranchDatabases
+    intent: List databases in a branch
+    question: Which databases exist on a Neon branch?
+  - id: createProjectBranchDatabase
+    intent: Create a database in a branch
+    question: How do I create a new database on a branch?
+  - id: getProjectBranchDatabase
+    intent: Get a database's details
+    question: Who owns a database and when was it created?
+  - id: updateProjectBranchDatabase
+    intent: Rename or reassign a database
+    question: Can I rename a database on a branch?
+  - id: deleteProjectBranchDatabase
+    intent: Delete a database from a branch
+    question: How do I drop a database from a branch?
+  phrasing_ops: 5
   slug: neon-databases-api
 - baseURL: https://console.neon.tech/api/v2
   baseurl_source: declared
   description: Manage compute endpoints for branches. Compute endpoints provide the processing resources for database queries. A branch can have one read-write and multiple read-only endpoints.
   name: Neon Endpoints API
+  phrasing_intents:
+  - id: listProjectEndpoints
+    intent: List a project's compute endpoints
+    question: Which read-write and read-only endpoints exist in my Neon project?
+  - id: createProjectEndpoint
+    intent: Create a compute endpoint on a branch
+    question: How do I add a new compute endpoint to a Neon project?
+  - id: getProjectEndpoint
+    intent: Get a compute endpoint's details
+    question: What host and autoscaling settings does a specific endpoint have?
+  - id: updateProjectEndpoint
+    intent: Update a compute endpoint's configuration
+    question: Can I change the autoscaling settings of an endpoint?
+  - id: deleteProjectEndpoint
+    intent: Delete a compute endpoint
+    question: How do I remove an endpoint I no longer need?
+  - id: startProjectEndpoint
+    intent: Start a suspended compute endpoint
+    question: How do I resume a suspended endpoint?
+  - id: suspendProjectEndpoint
+    intent: Suspend a compute endpoint
+    question: How do I stop an endpoint from consuming compute without deleting it?
+  - id: restartProjectEndpoint
+    intent: Restart a compute endpoint
+    question: How do I restart an endpoint after a configuration change?
+  phrasing_ops: 9
   slug: neon-endpoints-api
 - baseURL: https://console.neon.tech/api/v2
   baseurl_source: declared
   description: View and manage operations for a project. Operations track the progress and status of actions performed on project resources.
   name: Neon Operations API
+  phrasing_intents:
+  - id: listProjectOperations
+    intent: List operations on a project
+    question: What actions have been run on my Neon project recently?
+  - id: getProjectOperation
+    intent: Get a project operation's status
+    question: Has a particular operation on my project finished?
+  phrasing_ops: 2
   slug: neon-operations-api
 - baseURL: https://console.neon.tech/api/v2
   baseurl_source: declared
   description: Manage Neon projects. A project is the top-level object in the Neon hierarchy containing branches, databases, roles, and compute endpoints.
   name: Neon Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List my Neon projects
+    question: Which Neon projects do I have access to?
+  - id: createProject
+    intent: Create a Neon project
+    question: How do I create a new serverless Postgres project?
+  - id: getProject
+    intent: Get a Neon project's details
+    question: What region and Postgres version is my project on?
+  - id: updateProject
+    intent: Update a Neon project
+    question: Can I rename a project?
+  - id: deleteProject
+    intent: Delete a Neon project
+    question: How do I delete a project and everything in it?
+  - id: getConnectionUri
+    intent: Get a connection URI for a project
+    question: How do I get the connection URI for a project's database?
+  phrasing_ops: 6
   slug: neon-projects-api
 - baseURL: https://console.neon.tech/api/v2
   baseurl_source: declared
   description: Manage Postgres roles within a branch. Roles control database access and permissions.
   name: Neon Roles API
+  phrasing_intents:
+  - id: listProjectBranchRoles
+    intent: List roles on a branch
+    question: Which PostgreSQL roles exist on a Neon branch?
+  - id: createProjectBranchRole
+    intent: Create a role on a branch
+    question: How do I create a new PostgreSQL role on a branch?
+  - id: getProjectBranchRole
+    intent: Get a role's details
+    question: What are the details of a specific PostgreSQL role on a branch?
+  - id: deleteProjectBranchRole
+    intent: Delete a role from a branch
+    question: How do I remove a PostgreSQL role from a branch?
+  - id: resetProjectBranchRolePassword
+    intent: Reset a role's password
+    question: How do I reset a PostgreSQL role's password on a branch?
+  phrasing_ops: 5
   slug: neon-roles-api
 artifact_total: 103
 asyncapis:
@@ -285,6 +444,16 @@ common:
   title: ''
   type: LlmsText
   url: https://api-docs.neon.tech/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/neon/terms/neon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/neon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/neon/eligibility/neon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/neon-eligibility.yml
 created: '2025-03-07'
 description: Neon is a serverless Postgres platform that provides fully managed, scalable PostgreSQL databases optimized for modern cloud and edge application development. Their developer platform offers management APIs, data APIs, authentication services, and serverless drivers for building and automating database-driven workflows.
 features:
@@ -418,13 +587,13 @@ modified: '2026-09-16'
 name: Neon
 nav: Providers
 network: true
-overview: 'Neon publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth, API Keys API, Auth API, and 10 more. Tagged areas include Database, Serverless, PostgreSQL, Infrastructure, and Authentication.
+overview: 'Neon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Auth, API Keys API, Auth API, and 10 more. Tagged areas include Database, Serverless, PostgreSQL, Infrastructure, and Authentication.
 
 
   The Neon catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Neon''s developer surface includes authentication, developer portal, engineering blog, pricing, signup flow, support, and 18 more developer resources.'
+  Neon''s developer surface includes authentication, developer portal, engineering blog, pricing, signup flow, support, and 20 more developer resources.'
 plans:
 - name: Neon Plans Pricing
   plan_count: 5
@@ -432,7 +601,7 @@ plans:
 - name: Neon Price Estimates
   plan_count: 0
   slug: neon-price-estimates
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Neon Rate Limits
@@ -463,9 +632,26 @@ rules:
   slug: neon-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 56.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.45
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -473,13 +659,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 80.9
     contract_governance: 13.6
-    contract_quality: 62.7
+    contract_quality: 64.4
     developer_ergonomics: 45.7
     discoverability: 64.3
-    operational_transparency: 36.8
-  previous_composite: 57.1
+    operational_transparency: 35.7
+  previous_composite: 56.4
   provenance:
     agentic_access: derived
     contracts:
@@ -493,8 +679,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

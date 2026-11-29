@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.6
-  scored_at: '2026-11-06'
+  score: 48.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
-  human_in_the_loop: 13
-  name: Moirailabs Com Agentic Access
+  human_in_the_loop: 0
+  name: Moirai Labs Agentic Access
   operation_count: 36
   slug: moirailabs-com-agentic-access
-  summary_line: 36 operations · 13 acting · 13 human-in-the-loop
+  summary_line: 36 operations · 13 acting
 api_count: 1
 apis:
 - description: A2A 1.0 agent ("A2A-compatible analytics and contract intelligence agent", version 0.1.0) with 11 skills — analytics.cohorts/metrics/methods/methods_by_cohorts/transactions, reports.daily/weekly/month
@@ -77,6 +81,7 @@ apis:
   slug: moirailabs-com-functions-controller-api
 - baseURL: https://api.moirailabs.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The plan-controller API from Moirai Labs — 3 operation(s) for plan-controller.
   name: Moirai Labs Plan Controller API
   slug: moirailabs-com-plan-controller-api
@@ -274,12 +279,27 @@ common:
   title: ''
   type: DataSubjectRequest
   url: https://moirailabs.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/moirailabs-com/terms/moirailabs-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moirailabs-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moirailabs-com/privacy/moirailabs-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moirailabs-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moirailabs-com/eligibility/moirailabs-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moirailabs-com-eligibility.yml
 created: '2026-09-19'
 description: 'Moirai Labs is a smart-contract analytics platform for Web3 teams that turns raw EVM chain data (Ethereum, Polygon, Arbitrum, Optimism, Base, Linea) into product-grade metrics: cohort retention, method-level call breakdowns, daily reports, product dashboards and wallet profiling. The same credit-metered core is exposed three ways — a bearer-JWT REST API described by an OpenAPI 3.0.1 document with 36 operations (including durable, idempotent asynchronous analytics invocations), an A2A 1.0 agent ("Moirai Agents API", 11 skills, registered in the A2A Registry) and an MCP bridge on the agent host — alongside an OpenAI ai-plugin.json manifest, llms.txt and an RFC 9116 security.txt. Subscription plans meter contracts under analysis per 30-day period; the plan catalog is served anonymously by the API.'
 finops:
 - has_sources: true
   method: derived
-  name: Moirailabs Com Finops
+  name: Moirai Labs Finops
   primary_unit: contracts
   service_category: ''
   slug: moirailabs-com-finops
@@ -294,24 +314,24 @@ modified: '2026-09-19'
 name: Moirai Labs
 nav: Providers
 network: true
-overview: 'Moirai Labs publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics Controller API, Analytics Invocation Controller API, Contract Info Controller API, and 7 more. Tagged areas include Company, Blockchain, Smart Contracts, Web3, and Analytics.
+overview: 'Moirai Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Analytics Controller API, Analytics Invocation Controller API, Contract Info Controller API, and 7 more. Tagged areas include Company, Blockchain, Smart Contracts, Web3, and Analytics.
 
 
   The Moirai Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Moirai Labs'' developer surface includes documentation, pricing, signup flow, engineering blog, support, authentication, and 31 more developer resources.'
+  Moirai Labs'' developer surface includes documentation, pricing, signup flow, engineering blog, support, authentication, and 34 more developer resources.'
 plans:
-- name: Moirailabs Com Plans Pricing
+- name: Moirai Labs Plans Pricing
   plan_count: 5
   slug: moirailabs-com-plans-pricing
-- name: Moirailabs Com Price Estimates
+- name: Moirai Labs Price Estimates
   plan_count: 0
   slug: moirailabs-com-price-estimates
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Moirailabs Com Rate Limits
+  name: Moirai Labs Rate Limits
   slug: moirailabs-com-rate-limits
 rules:
 - authorship: generated
@@ -327,24 +347,41 @@ rules:
     warn: 5
   slug: moirailabs-com-rules
 score:
-  band: developing
-  composite: 46.7
+  band: strong
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 19.5
+      score: 31.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.51
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 54.2
-    developer_ergonomics: 22.0
-    discoverability: 75.0
-    operational_transparency: 47.4
-  previous_composite: 52.7
+    contract_quality: 59.0
+    developer_ergonomics: 30.4
+    discoverability: 85.0
+    operational_transparency: 47.6
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -360,25 +397,25 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/moirailabs-com/moirailabs-com-2026-10-11T111210.png
 security:
 - kind: authentication
-  name: Moirailabs Com Authentication
+  name: Moirai Labs Authentication
   slug: moirailabs-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Moirailabs Com Domain Security
+  name: Moirai Labs Domain Security
   slug: moirailabs-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Moirailabs Com Vulnerability Disclosure
+  name: Moirai Labs Vulnerability Disclosure
   slug: moirailabs-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
@@ -396,7 +433,7 @@ tags:
 - Smart Contracts
 - Web3
 - Analytics
-- cohort-analysis
+- Cohort Analysis
 - Wallet Profiling
 - Ethereum
 - AI Agents

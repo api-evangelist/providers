@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.0
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
@@ -60,96 +64,365 @@ apis:
   baseurl_source: declared
   description: OAuth 2.0 authorization code flow endpoints
   name: Basecamp Authorization API
+  phrasing_intents:
+  - id: authorizeUser
+    intent: Start the authorization code flow
+    question: How do I get an access token for a user's Basecamp account?
+  phrasing_ops: 1
   slug: basecamp-authorization-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage project campfire chat rooms and lines
   name: Basecamp Campfires API
+  phrasing_intents:
+  - id: listCampfires
+    intent: List chat rooms
+    question: Which chat rooms do I have access to?
+  - id: getCampfire
+    intent: Get a chat room
+    question: What are the details of one chat room?
+  - id: listCampfireLines
+    intent: List messages in a chat room
+    question: Who said what in a chat room?
+  - id: createCampfireLine
+    intent: Post a message to a chat room
+    question: How do I post a message to a campfire?
+  - id: getCampfireLine
+    intent: Get a chat message
+    question: What did a specific message in a chat room say?
+  - id: deleteCampfireLine
+    intent: Delete a chat message
+    question: Can I delete a message from a campfire?
+  phrasing_ops: 6
   slug: basecamp-campfires-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage kanban-style card tables and card movements
   name: Basecamp Card Tables API
+  phrasing_intents:
+  - id: getCardTable
+    intent: Get a card table
+    question: How many cards are in each column of a card table?
+  - id: moveCard
+    intent: Move a card to a column
+    question: How do I move a card to a different column on a card table?
+  phrasing_ops: 2
   slug: basecamp-card-tables-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage comments on any commentable recording
   name: Basecamp Comments API
+  phrasing_intents:
+  - id: listComments
+    intent: List comments on a recording
+    question: What comments have been posted on a recording?
+  - id: createComment
+    intent: Comment on a recording
+    question: How do I post a comment on a recording?
+  - id: getComment
+    intent: Get a comment
+    question: What does a specific comment say?
+  - id: updateComment
+    intent: Edit a comment
+    question: Can I edit a comment I already posted?
+  phrasing_ops: 4
   slug: basecamp-comments-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage documents stored in vaults
   name: Basecamp Documents API
+  phrasing_intents:
+  - id: listDocuments
+    intent: List documents in a vault
+    question: What documents are stored in a Basecamp vault?
+  - id: createDocument
+    intent: Create a document in a vault
+    question: How do I add a new document to a vault?
+  - id: getDocument
+    intent: Get a document
+    question: How do I read the content of a document?
+  - id: updateDocument
+    intent: Update a document
+    question: How do I edit an existing document?
+  phrasing_ops: 4
   slug: basecamp-documents-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Retrieve authenticated user identity
   name: Basecamp Identity API
+  phrasing_intents:
+  - id: getIdentity
+    intent: Get the authenticated user's identity
+    question: Which Basecamp account does my access token belong to?
+  phrasing_ops: 1
   slug: basecamp-identity-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage messages on message boards
   name: Basecamp Messages API
+  phrasing_intents:
+  - id: listMessages
+    intent: List messages on a message board
+    question: What messages are posted on a message board?
+  - id: createMessage
+    intent: Post a message to a message board
+    question: How do I post a new message to a message board?
+  - id: getMessage
+    intent: Get a message
+    question: What does a specific message say?
+  - id: updateMessage
+    intent: Edit a message's subject or content
+    question: Can I change the subject or body of a message?
+  phrasing_ops: 4
   slug: basecamp-messages-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage people, profiles, and project access
   name: Basecamp People API
+  phrasing_intents:
+  - id: listPeople
+    intent: List everyone in the account
+    question: Who are all the people in my Basecamp account?
+  - id: listProjectPeople
+    intent: List people on a project
+    question: Who has access to a particular project?
+  - id: updateProjectAccess
+    intent: Grant or revoke project access
+    question: How do I add someone to a project?
+  - id: listPingablePeople
+    intent: List people I can ping
+    question: Who can I direct message in Basecamp?
+  - id: getPerson
+    intent: Get a person's profile
+    question: What are the details of a specific person?
+  - id: getMyProfile
+    intent: Get my own profile
+    question: What name, email and title are on my profile?
+  - id: updateMyProfile
+    intent: Update my own profile
+    question: How do I change my name or time zone?
+  phrasing_ops: 7
   slug: basecamp-people-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage Basecamp projects (buckets)
   name: Basecamp Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List my projects
+    question: Which projects do I have access to?
+  - id: createProject
+    intent: Create a project
+    question: How do I create a new project?
+  - id: getProject
+    intent: Get a project and its tools
+    question: Which tools are enabled on a project?
+  - id: updateProject
+    intent: Rename or reschedule a project
+    question: How do I rename an existing project?
+  - id: deleteProject
+    intent: Trash a project
+    question: How do I delete a project?
+  phrasing_ops: 5
   slug: basecamp-projects-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Common actions for all recordable resources (archive, trash, restore)
   name: Basecamp Recordings API
+  phrasing_intents:
+  - id: listRecordings
+    intent: List recordings across projects
+    question: How do I list recordings of a given type across all projects?
+  - id: trashRecording
+    intent: Move a recording to trash
+    question: How do I move a message or to-do to the trash?
+  - id: archiveRecording
+    intent: Archive a recording
+    question: How do I archive a recording so it's hidden from views?
+  - id: unarchiveRecording
+    intent: Restore an archived recording
+    question: How do I bring an archived recording back into view?
+  phrasing_ops: 4
   slug: basecamp-recordings-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage individual schedule events and recurring entries
   name: Basecamp Schedule Entries API
+  phrasing_intents:
+  - id: listScheduleEntries
+    intent: List entries in a schedule
+    question: What events are on a particular schedule?
+  - id: createScheduleEntry
+    intent: Add an event to a schedule
+    question: How do I add a new event to a schedule?
+  - id: getScheduleEntry
+    intent: Get a schedule entry
+    question: What are the details of one schedule entry?
+  - id: updateScheduleEntry
+    intent: Update a schedule entry
+    question: How do I change the time or participants of an existing event?
+  phrasing_ops: 4
   slug: basecamp-schedule-entries-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage project schedules
   name: Basecamp Schedules API
+  phrasing_intents:
+  - id: getSchedule
+    intent: Get a schedule
+    question: What configuration does a schedule have?
+  - id: updateSchedule
+    intent: Include due dates in a schedule
+    question: Can a schedule include due dates from to-dos, cards and steps?
+  phrasing_ops: 2
   slug: basecamp-schedules-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage per-recording notification subscriptions
   name: Basecamp Subscriptions API
+  phrasing_intents:
+  - id: getSubscription
+    intent: Get a recording's subscribers
+    question: Who is subscribed to a recording right now?
+  - id: subscribeToRecording
+    intent: Subscribe the current user to a recording
+    question: How do I subscribe myself to a recording?
+  - id: unsubscribeFromRecording
+    intent: Unsubscribe the current user from a recording
+    question: How do I stop being notified on a recording?
+  - id: updateSubscription
+    intent: Bulk add or remove recording subscribers
+    question: How do I add several people to a recording's subscribers at once?
+  phrasing_ops: 4
   slug: basecamp-subscriptions-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage project templates and construct projects from them
   name: Basecamp Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List project templates
+    question: Which project templates are available to me?
+  - id: createTemplate
+    intent: Create a project template
+    question: How do I save a recurring project setup as a template?
+  - id: getTemplate
+    intent: Get a project template
+    question: What name and description does a particular template have?
+  - id: updateTemplate
+    intent: Update a project template
+    question: How do I rename an existing template?
+  - id: deleteTemplate
+    intent: Move a template to trash
+    question: How do I delete a template I no longer use?
+  - id: createProjectFromTemplate
+    intent: Start a project from a template
+    question: How do I build a new project from a template?
+  - id: getProjectConstruction
+    intent: Check a project construction job
+    question: Is my new project still being built?
+  phrasing_ops: 7
   slug: basecamp-templates-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage to-do lists within a to-do set
   name: Basecamp To-Do Lists API
+  phrasing_intents:
+  - id: listTodoLists
+    intent: List to-do lists in a to-do set
+    question: What to-do lists exist in a to-do set?
+  - id: createTodoList
+    intent: Create a to-do list
+    question: How do I create a to-do list in a to-do set?
+  - id: getTodoList
+    intent: Get a to-do list
+    question: What is in a to-do list?
+  - id: updateTodoList
+    intent: Update a to-do list
+    question: How do I rename a to-do list?
+  phrasing_ops: 4
   slug: basecamp-to-do-lists-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage individual to-do items
   name: Basecamp To-Dos API
+  phrasing_intents:
+  - id: listTodos
+    intent: List to-dos in a to-do list
+    question: What active to-dos are in a to-do list?
+  - id: createTodo
+    intent: Add a to-do to a to-do list
+    question: How do I add a to-do to a to-do list?
+  - id: getTodo
+    intent: Get a to-do
+    question: What is the content and assignees of a to-do?
+  - id: updateTodo
+    intent: Update a to-do
+    question: How do I change the due date of a to-do?
+  - id: completeTodo
+    intent: Mark a to-do as completed
+    question: How do I mark a to-do as done?
+  - id: uncompleteTodo
+    intent: Mark a to-do as incomplete
+    question: How do I undo a completed to-do?
+  - id: repositionTodo
+    intent: Move a to-do to a new position
+    question: How do I move a to-do to the top of a list?
+  phrasing_ops: 7
   slug: basecamp-to-dos-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Token exchange and refresh endpoints
   name: Basecamp Token API
+  phrasing_intents:
+  - id: exchangeCodeForToken
+    intent: Exchange an authorization code for tokens
+    question: How do I turn an authorization code into an access token?
+  - id: refreshAccessToken
+    intent: Refresh an access token
+    question: How do I get a new access token without asking the user again?
+  phrasing_ops: 2
   slug: basecamp-token-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage file uploads stored in vaults
   name: Basecamp Uploads API
+  phrasing_intents:
+  - id: listUploads
+    intent: List files in a vault
+    question: Which files are stored in a Basecamp vault?
+  - id: createUpload
+    intent: Attach a file to a vault
+    question: How do I add a file to a vault using an attachable SGID?
+  - id: getUpload
+    intent: Get a file upload
+    question: What is the description of a specific file upload?
+  - id: updateUpload
+    intent: Rename or redescribe a file upload
+    question: Can I rename an existing file upload?
+  phrasing_ops: 4
   slug: basecamp-uploads-api
 - baseURL: https://3.basecampapi.com
   baseurl_source: declared
   description: Manage webhook subscriptions for a project
   name: Basecamp Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List a project's webhooks
+    question: Which webhooks are configured for a project?
+  - id: createWebhook
+    intent: Create a webhook for a project
+    question: How do I get Basecamp events pushed to my server?
+  - id: getWebhook
+    intent: Get a webhook
+    question: What URL and types does a webhook use?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: How do I change the URL a webhook posts to?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I permanently remove a webhook?
+  phrasing_ops: 5
   slug: basecamp-webhooks-api
 artifact_total: 207
 asyncapis:
@@ -304,6 +577,26 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/basecamp-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/basecamp/terms/basecamp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/basecamp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/basecamp/privacy/basecamp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/basecamp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/basecamp/eligibility/basecamp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/basecamp-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/basecamp/data-license/basecamp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/basecamp-data-license.yml
 created: '2024-01-01'
 description: Basecamp is a project management and team collaboration platform developed by 37signals. The Basecamp REST API (bc3-api) provides programmatic access to projects, to-do lists, messages, documents, schedules, and team members. OAuth2 authentication via the 37signals Launchpad is required. The API returns JSON and is documented on GitHub at github.com/basecamp/bc3-api.
 examples:
@@ -765,13 +1058,13 @@ modified: '2026-05-19'
 name: Basecamp
 nav: Providers
 network: true
-overview: 'Basecamp publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Authorization API, Campfires API, and 17 more. Tagged areas include Collaboration, Project Management, REST, Software-as-a-Service, and Team Communication.
+overview: 'Basecamp publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Webhooks, Authorization API, Campfires API, and 17 more. Tagged areas include Collaboration, Project Management, REST, Software-as-a-Service, and Team Communication.
 
 
   The Basecamp catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Basecamp''s developer surface includes authentication, documentation, signup flow, engineering blog, and 14 more developer resources.'
+  Basecamp''s developer surface includes authentication, documentation, signup flow, engineering blog, and 18 more developer resources.'
 plans:
 - name: Basecamp Plans Pricing
   plan_count: 5
@@ -779,7 +1072,7 @@ plans:
 - name: Basecamp Price Estimates
   plan_count: 0
   slug: basecamp-price-estimates
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Basecamp Rate Limits
@@ -822,9 +1115,26 @@ rules:
   slug: basecamp-spectral-rules
 score:
   band: developing
-  composite: 49.5
+  composite: 49.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.42
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 71.0
     catalog_earned_first_party: 12.0
     catalog_gap: 44.0
@@ -832,13 +1142,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 72.3
     contract_governance: 27.3
-    contract_quality: 67.8
+    contract_quality: 69.4
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 49.5
+    operational_transparency: 14.3
+  previous_composite: 49.4
   provenance:
     agentic_access: derived
     contracts:
@@ -852,8 +1162,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

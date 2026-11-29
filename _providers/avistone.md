@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -59,6 +63,11 @@ common:
   title: ''
   type: InvestorRelations
   url: https://www.avistonebio.com/investor_index.html
+- group: other
+  href: https://artifacts.apis.io/avistone/privacy/avistone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avistone-privacy-policy.yml
 created: '2026-07-17'
 description: 'Beijing Avistone Biotechnology Co., Ltd. is a commercial-stage innovative biopharmaceutical company headquartered in Beijing, China, focused on the research, development, and commercialization of first-in-class and best-in-class oncology therapies. Founded in 2012 (originally Beijing Pearl Biotechnology) and renamed Avistone in 2018, the company has two approved cancer drugs on the market: Vebreltinib (万比锐®), a MET inhibitor approved for non-small cell lung cancer and glioma indications and included in China''s National Reimbursement Drug List, and Andamertinib (安比锐®), an EGFR exon 20 insertion inhibitor approved in 2026 for advanced NSCLC. Avistone maintains a pipeline of additional candidates (ANS01 through ANS09) across solid-tumor indications and is backed by IDG Capital. The company publishes no public developer API or programmatic surface; this profile captures its corporate and investor identity.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/avistone.png
@@ -68,12 +77,23 @@ name: Avistone
 nav: Providers
 network: true
 overview: Avistone is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Biopharmaceutical, Oncology, and Pharmaceuticals.
-random_paper: 9
+random_paper: 15
 score:
   band: minimal
-  composite: 5.6
+  composite: 6.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 8.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.75
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 4
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -81,11 +101,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -100,15 +120,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 5.6
+  previous_composite: 6.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 3.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

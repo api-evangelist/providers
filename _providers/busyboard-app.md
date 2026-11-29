@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 38.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for programmatic access to BusyBoard availability data.
@@ -49,7 +53,7 @@ apis:
   description: REST API for programmatic access to BusyBoard availability data.
   name: BusyBoard API API
   slug: busyboard-api-api
-artifact_total: 14
+artifact_total: 15
 common:
 - group: design
   href: https://artifacts.apis.io/busyboard-app/rules/busyboard-app-rules.yml
@@ -173,6 +177,31 @@ common:
   title: ''
   type: Website
   url: https://busyboard.app/
+- group: commercial
+  href: https://artifacts.apis.io/busyboard-app/terms/busyboard-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/busyboard-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/busyboard-app/privacy/busyboard-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/busyboard-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/busyboard-app/eligibility/busyboard-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/busyboard-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/busyboard-app/ai-preferences/busyboard-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/busyboard-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/busyboard-app/data-license/busyboard-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/busyboard-app-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -186,6 +215,14 @@ coverage:
   state: gated
 created: '2026-11-03'
 description: BusyBoard is a free scheduling tool that lets users share their availability without exposing calendar details. It integrates with Google Calendar and Microsoft Outlook, offers group calendar overlays, public shareable links, and a Pro plan with advanced features like event scheduling and real‑time sync. The service emphasizes privacy, encrypting calendar tokens and only showing free/busy blocks.
+finops:
+- has_sources: true
+  method: derived
+  name: BusyBoard Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: busyboard-app-finops
+  template: false
 image: https://busyboard.app/opengraph-image?89b3763a23c15e84
 json_schemas:
 - name: Block
@@ -216,18 +253,18 @@ modified: '2026-11-03'
 name: BusyBoard
 nav: Providers
 network: true
-overview: 'BusyBoard publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API API, and 1 more. Tagged areas include Scheduling, Calendar, Privacy, Free, and Software-as-a-Service.
+overview: 'BusyBoard publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API API, and 1 more. Tagged areas include Scheduling, Calendar, Privacy, Free, and Software-as-a-Service.
 
 
   The BusyBoard catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BusyBoard''s developer surface includes authentication, signup flow, pricing, documentation, getting-started guide, API reference, and 20 more developer resources.'
+  BusyBoard''s developer surface includes authentication, signup flow, pricing, documentation, getting-started guide, API reference, and 25 more developer resources.'
 plans:
-- name: Busyboard App Plans Pricing
+- name: BusyBoard Plans Pricing
   plan_count: 6
   slug: busyboard-app-plans-pricing
-random_paper: 17
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -242,22 +279,47 @@ rules:
     warn: 1
   slug: busyboard-app-rules
 score:
-  band: developing
-  composite: 43.1
+  band: strong
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.15
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 74.8
+    artifact_dirs: 29
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 58.9
-    developer_ergonomics: 26.2
-    discoverability: 66.1
-    operational_transparency: 10.5
+    contract_quality: 66.4
+    developer_ergonomics: 40.5
+    discoverability: 83.9
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.9
   provenance:
     conformance: derived
     mcp: derived
@@ -266,24 +328,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Busyboard App Authentication
+  name: BusyBoard Authentication
   slug: busyboard-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Busyboard App Domain Security
+  name: BusyBoard Domain Security
   slug: busyboard-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Busyboard App Vulnerability Disclosure
+  name: BusyBoard Vulnerability Disclosure
   slug: busyboard-app-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: busyboard-app

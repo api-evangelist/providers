@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 502
-  human_in_the_loop: 21
-  name: Callidus Legal Ai Agentic Access
+- acting_count: 497
+  human_in_the_loop: 11
+  name: Callidus Legal AI Agentic Access
   operation_count: 869
   slug: callidus-legal-ai-agentic-access
-  summary_line: 869 operations · 502 acting · 21 human-in-the-loop
+  summary_line: 869 operations · 497 acting · 11 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.app.strongsuit.com
@@ -307,7 +311,7 @@ apis:
   description: The version API from Callidus Legal AI — 1 operation(s) for version.
   name: Callidus Legal AI Version API
   slug: callidus-legal-ai-version-api
-artifact_total: 62
+artifact_total: 122
 common:
 - group: agent
   href: https://artifacts.apis.io/callidus-legal-ai/agentic-access/callidus-legal-ai-agentic-access.yml
@@ -404,21 +408,201 @@ coverage:
 created: '2026-10-06'
 description: Callidus Legal AI, now operating as StrongSuit, provides an advanced AI-driven legal research and litigation platform. It offers case law search, contract drafting, document review, oral argument simulation, and workflow automation for lawyers and legal teams. The platform integrates a comprehensive U.S. case law database with generative AI to streamline research, drafting, and risk management, targeting appellate litigators and corporate legal departments.
 json_schemas:
+- name: ActAsResponse
+  property_count: 5
+  slug: callidus-legal-ai-act-as-response
+- name: AddinBatchVerifyCitationsRequest
+  property_count: 1
+  slug: callidus-legal-ai-addin-batch-verify-citations-request
+- name: AddinCaseDetailsResponse
+  property_count: 31
+  slug: callidus-legal-ai-addin-case-details-response
+- name: AddinCaseSearchWithFiltersRequest
+  property_count: 7
+  slug: callidus-legal-ai-addin-case-search-with-filters-request
+- name: AddinFilteredCaseSearchRequest
+  property_count: 7
+  slug: callidus-legal-ai-addin-filtered-case-search-request
+- name: AddinLiveEditing
+  property_count: 5
+  slug: callidus-legal-ai-addin-live-editing
+- name: AddinNegotiate
+  property_count: 10
+  slug: callidus-legal-ai-addin-negotiate
+- name: AddinProofRead
+  property_count: 20
+  slug: callidus-legal-ai-addin-proof-read
+- name: AddinReferenceDoc
+  property_count: 19
+  slug: callidus-legal-ai-addin-reference-doc
+- name: AddinVerifyCitationRequest
+  property_count: 4
+  slug: callidus-legal-ai-addin-verify-citation-request
+- name: AttachDocHubDocumentsRequest
+  property_count: 2
+  slug: callidus-legal-ai-attach-doc-hub-documents-request
+- name: AuthorizeRequest
+  property_count: 5
+  slug: callidus-legal-ai-authorize-request
+- name: BasicBotOptionalResearchedCaseRequest
+  property_count: 9
+  slug: callidus-legal-ai-basic-bot-optional-researched-case-request
+- name: BasicBotRequestRoot
+  property_count: 6
+  slug: callidus-legal-ai-basic-bot-request-root
+- name: BasicBotResearchPrepLegalAuthorities
+  property_count: 7
+  slug: callidus-legal-ai-basic-bot-research-prep-legal-authorities
+- name: BasicBotResearchedCasesRequest
+  property_count: 3
+  slug: callidus-legal-ai-basic-bot-researched-cases-request
+- name: BasicBotResearchedRequest
+  property_count: 9
+  slug: callidus-legal-ai-basic-bot-researched-request
+- name: BatchJobQueue
+  property_count: 2
+  slug: callidus-legal-ai-batch-job-queue
+- name: BilingualRedlineRequest
+  property_count: 1
+  slug: callidus-legal-ai-bilingual-redline-request
+- name: Body_convert_to_word_addin_litigate_convert_to_word_post
+  property_count: 1
+  slug: callidus-legal-ai-body-convert-to-word-addin-litigate-convert-to-word-post
+- name: Body_negotiate_relevant_documents_addin_negotiate_relevant_documents_post
+  property_count: 10
+  slug: callidus-legal-ai-body-negotiate-relevant-documents-addin-negotiate-relevant-documents-post
+- name: Body_negotiate_relevant_documents_contract_negotiate_relevant_documents_post
+  property_count: 10
+  slug: callidus-legal-ai-body-negotiate-relevant-documents-contract-negotiate-relevant-documents-post
+- name: Body_negotiate_review_playbook_addin_negotiate_review_playbook_post
+  property_count: 1
+  slug: callidus-legal-ai-body-negotiate-review-playbook-addin-negotiate-review-playbook-post
+- name: Body_negotiate_review_process_files_addin_negotiate_review_process_files_post
+  property_count: 1
+  slug: callidus-legal-ai-body-negotiate-review-process-files-addin-negotiate-review-process-files-post
+- name: Body_negotiate_review_sections_addin_negotiate_review_post
+  property_count: 1
+  slug: callidus-legal-ai-body-negotiate-review-sections-addin-negotiate-review-post
+- name: ChatEntryResponse
+  property_count: 8
+  slug: callidus-legal-ai-chat-entry-response
+- name: ChatEntryUpdateRequest
+  property_count: 2
+  slug: callidus-legal-ai-chat-entry-update-request
+- name: ChatListResponse
+  property_count: 3
+  slug: callidus-legal-ai-chat-list-response
+- name: ChatRequest
+  property_count: 2
+  slug: callidus-legal-ai-chat-request
+- name: CitationSearchResult
+  property_count: 14
+  slug: callidus-legal-ai-citation-search-result
+- name: ContextCounts
+  property_count: 3
+  slug: callidus-legal-ai-context-counts
+- name: ContractChatWithContext
+  property_count: 9
+  slug: callidus-legal-ai-contract-chat-with-context
+- name: CourtRequest
+  property_count: 1
+  slug: callidus-legal-ai-court-request
+- name: DeepSearchRequest
+  property_count: 5
+  slug: callidus-legal-ai-deep-search-request
+- name: DeleteDispositionsRequest
+  property_count: 6
+  slug: callidus-legal-ai-delete-dispositions-request
+- name: DepositionPrepCreateRequest
+  property_count: 10
+  slug: callidus-legal-ai-deposition-prep-create-request
+- name: DepositionPrepResponse
+  property_count: 19
+  slug: callidus-legal-ai-deposition-prep-response
+- name: DepositionResponse
+  property_count: 14
+  slug: callidus-legal-ai-deposition-response
+- name: DepositionSuggestionsContext
+  property_count: 5
+  slug: callidus-legal-ai-deposition-suggestions-context
 - name: DetailDatasetResponse
   property_count: 40
   slug: callidus-legal-ai-detail-dataset-response
+- name: DetectMatterRequest
+  property_count: 3
+  slug: callidus-legal-ai-detect-matter-request
+- name: DetectMatterResponse
+  property_count: 6
+  slug: callidus-legal-ai-detect-matter-response
+- name: DraftRequest
+  property_count: 7
+  slug: callidus-legal-ai-draft-request
 - name: ExpenseRecordResponse
   property_count: 41
   slug: callidus-legal-ai-expense-record-response
+- name: FollowupQuestions
+  property_count: 12
+  slug: callidus-legal-ai-followup-questions-input
+- name: GrantPermissionRequest
+  property_count: 5
+  slug: callidus-legal-ai-grant-permission-request
+- name: GrantPermissionResponse
+  property_count: 11
+  slug: callidus-legal-ai-grant-permission-response
+- name: HydratedDisposition
+  property_count: 11
+  slug: callidus-legal-ai-hydrated-disposition
+- name: InconsistencyFindingResponse
+  property_count: 11
+  slug: callidus-legal-ai-inconsistency-finding-response
+- name: InconsistencyRunCreateRequest
+  property_count: 2
+  slug: callidus-legal-ai-inconsistency-run-create-request
+- name: InconsistencyRunStatusResponse
+  property_count: 12
+  slug: callidus-legal-ai-inconsistency-run-status-response
+- name: InheritedPermissionResponse
+  property_count: 6
+  slug: callidus-legal-ai-inherited-permission-response
 - name: LiabilityAccountResponse
   property_count: 35
   slug: callidus-legal-ai-liability-account-response
+- name: MatterFileSuggestionsResponse
+  property_count: 4
+  slug: callidus-legal-ai-matter-file-suggestions-response
+- name: OPTPFileUpdate
+  property_count: 2
+  slug: callidus-legal-ai-optpfile-update
+- name: PermissionCanResponse
+  property_count: 6
+  slug: callidus-legal-ai-permission-can-response
+- name: PermissionListResponse
+  property_count: 4
+  slug: callidus-legal-ai-permission-list-response
+- name: ProcessBatchJobVertex
+  property_count: 2
+  slug: callidus-legal-ai-process-batch-job-vertex
+- name: ProcessBatchJobs
+  property_count: 2
+  slug: callidus-legal-ai-process-batch-jobs
 - name: RentalPropertyDetailResponse
   property_count: 32
   slug: callidus-legal-ai-rental-property-detail-response
+- name: ResourceMembersResponse
+  property_count: 5
+  slug: callidus-legal-ai-resource-members-response
+- name: SuggestInstructionRequest
+  property_count: 2
+  slug: callidus-legal-ai-suggest-instruction-request
+- name: SuggestInstructionResponse
+  property_count: 2
+  slug: callidus-legal-ai-suggest-instruction-response
 - name: TaxDocumentResponse
   property_count: 39
   slug: callidus-legal-ai-tax-document-response
+- name: UploadBatchJobs
+  property_count: 2
+  slug: callidus-legal-ai-upload-batch-jobs
 - name: VehicleDetailResponse
   property_count: 38
   slug: callidus-legal-ai-vehicle-detail-response
@@ -432,14 +616,14 @@ modified: '2026-10-06'
 name: Callidus Legal AI
 nav: Providers
 network: true
-overview: 'Callidus Legal AI publishes 52 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addin Doc Utils API, Addin Litigate API, Addin Live Edit API, and 49 more. Tagged areas include Legal Tech, Artificial Intelligence, Litigation, Contract Automation, and Research.
+overview: 'Callidus Legal AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 52 APIs, including Addin Doc Utils API, Addin Litigate API, Addin Live Edit API, and 49 more. Tagged areas include Legal Tech, Artificial Intelligence, Litigation, Contract Automation, and Research.
 
 
   The Callidus Legal AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Callidus Legal AI''s developer surface includes support, getting-started guide, documentation, and 14 more developer resources.'
-random_paper: 2
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -455,23 +639,40 @@ rules:
   slug: callidus-legal-ai-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 15.1
+      score: 15.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 32.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.67
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 53.4
-    developer_ergonomics: 13.1
-    discoverability: 69.6
-    operational_transparency: 10.5
-  previous_composite: 35.0
+    contract_quality: 60.2
+    developer_ergonomics: 26.2
+    discoverability: 80.4
+    operational_transparency: 9.5
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -487,8 +688,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -496,7 +697,7 @@ score:
 screenshot: https://apis.io/screenshots/callidus-legal-ai/callidus-legal-ai-2026-11-03T123031.png
 security:
 - kind: domain-security
-  name: Callidus Legal Ai Domain Security
+  name: Callidus Legal AI Domain Security
   slug: callidus-legal-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: callidus-legal-ai

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -67,46 +71,139 @@ apis:
   baseurl_source: spec
   description: Bank account and transaction management
   name: Sage Bank Accounts API
+  phrasing_intents:
+  - id: listBankAccounts
+    intent: List bank accounts connected to the business
+    question: Which bank accounts are connected to my Sage Accounting business?
+  - id: createBankAccount
+    intent: Create a bank account record
+    question: How do I add a new bank account to Sage Accounting?
+  - id: getBankAccount
+    intent: Get one bank account
+    question: What are the details of a specific bank account?
+  phrasing_ops: 3
   slug: sage-bank-accounts-api
 - baseURL: https://api.accounting.sage.com/v3.1
   baseurl_source: spec
   description: Business settings and configuration
   name: Sage Business API
+  phrasing_intents:
+  - id: getBusinessSettings
+    intent: Get the business profile and settings
+    question: What are my business's profile settings?
+  phrasing_ops: 1
   slug: sage-business-api
 - baseURL: https://api.accounting.sage.com/v3.1
   baseurl_source: spec
   description: Customer and supplier contact management
   name: Sage Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List customers and suppliers
+    question: Who are my customers and suppliers?
+  - id: createContact
+    intent: Create a customer or supplier
+    question: How do I add a new customer?
+  - id: getContact
+    intent: Get a contact
+    question: What are the details of one contact?
+  - id: updateContact
+    intent: Update a contact
+    question: How do I change a customer's address?
+  - id: deleteContact
+    intent: Delete a contact
+    question: Can I delete a customer who has no transactions?
+  phrasing_ops: 5
   slug: sage-contacts-api
 - baseURL: https://api.accounting.sage.com/v3.1
   baseurl_source: spec
   description: Chart of accounts and ledger management
   name: Sage Ledger Accounts API
+  phrasing_intents:
+  - id: listLedgerAccounts
+    intent: List ledger accounts
+    question: What ledger accounts are set up in my Sage account?
+  phrasing_ops: 1
   slug: sage-ledger-accounts-api
 - baseURL: https://api.accounting.sage.com/v3.1
   baseurl_source: spec
   description: Customer and supplier payment recording
   name: Sage Payments API
+  phrasing_intents:
+  - id: recordSalesPayment
+    intent: Record a payment received on a sales invoice
+    question: How do I mark a customer's payment as received on their sales invoice?
+  - id: recordPurchasePayment
+    intent: Record a payment made on a purchase invoice
+    question: How do I record a payment I made against a supplier purchase invoice?
+  phrasing_ops: 2
   slug: sage-payments-api
 - baseURL: https://api.accounting.sage.com/v3.1
   baseurl_source: spec
   description: Product and service catalog management
   name: Sage Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List products and services
+    question: What products and services are set up in Sage Accounting?
+  - id: createProduct
+    intent: Create a product or service
+    question: How do I add a new product to the product catalog?
+  - id: getProduct
+    intent: Get a product or service
+    question: What are the details of one product in the catalog?
+  - id: updateProduct
+    intent: Update a product or service
+    question: How do I change the price of an existing product?
+  phrasing_ops: 4
   slug: sage-products-api
 - baseURL: https://api.accounting.sage.com/v3.1
   baseurl_source: spec
   description: Purchase invoice and supplier bill management
   name: Sage Purchase Invoices API
+  phrasing_intents:
+  - id: listPurchaseInvoices
+    intent: List supplier purchase invoices
+    question: Which supplier bills have I raised?
+  - id: createPurchaseInvoice
+    intent: Create a supplier purchase invoice
+    question: How do I raise a bill from a supplier?
+  - id: getPurchaseInvoice
+    intent: Get a purchase invoice
+    question: What are the details of one purchase invoice?
+  phrasing_ops: 3
   slug: sage-purchase-invoices-api
 - baseURL: https://api.accounting.sage.com/v3.1
   baseurl_source: spec
   description: Sales invoice creation and management
   name: Sage Sales Invoices API
+  phrasing_intents:
+  - id: listSalesInvoices
+    intent: List sales invoices
+    question: Which sales invoices have I sent to a particular customer?
+  - id: createSalesInvoice
+    intent: Create a sales invoice
+    question: How do I create a new sales invoice for a customer?
+  - id: getSalesInvoice
+    intent: Get a sales invoice
+    question: What are the details of one sales invoice?
+  - id: updateSalesInvoice
+    intent: Update a draft sales invoice
+    question: Can I edit a sales invoice that hasn't been sent yet?
+  - id: deleteSalesInvoice
+    intent: Void or delete a sales invoice
+    question: How do I cancel a sales invoice I no longer need?
+  phrasing_ops: 5
   slug: sage-sales-invoices-api
 - baseURL: https://api.accounting.sage.com/v3.1
   baseurl_source: spec
   description: Tax rate configuration
   name: Sage Tax Rates API
+  phrasing_intents:
+  - id: listTaxRates
+    intent: List tax rates configured for the business
+    question: What tax rates are configured for my business?
+  phrasing_ops: 1
   slug: sage-tax-rates-api
 artifact_total: 84
 asyncapis:
@@ -440,7 +537,7 @@ modified: '2026-05-30'
 name: Sage
 nav: Providers
 network: true
-overview: 'Sage publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bank Accounts API, Business API, Contacts API, and 10 more. Tagged areas include Accounting, Business Management, Cloud Software, ERP, and Payroll.
+overview: 'Sage publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Bank Accounts API, Business API, Contacts API, and 10 more. Tagged areas include Accounting, Business Management, Cloud Software, ERP, and Payroll.
 
 
   The Sage catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -451,7 +548,7 @@ plans:
 - name: Sage Plans Pricing
   plan_count: 1
   slug: sage-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Sage Rate Limits
@@ -499,9 +596,26 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.8
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.04
+      facet: regulatory
+      mean: 18.8
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.12
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
@@ -509,13 +623,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 66.4
+    contract_quality: 68.2
     developer_ergonomics: 57.1
     discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 41.8
+    operational_transparency: 19.0
+  previous_composite: 42.1
   provenance:
     agentic_access: derived
     contracts:
@@ -529,8 +643,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fetcher Cloud Agentic Access
+  name: fetcher-cloud Agentic Access
   operation_count: 20
   slug: fetcher-cloud-agentic-access
   summary_line: 20 operations
@@ -223,7 +227,7 @@ created: '2026-10-30'
 description: 'The ghost that fetches what your AI can''t. 20 pay-per-call HTTP tools for AI agents: render & screenshot JavaScript pages, extract clean Markdown, unfurl links, parse RSS feeds, resolve redirects, and look up domains, DNS, SSL, WHOIS and more. Works with any agent — Claude, ChatGPT, Gemini, Grok, Perplexity — via x402 micropayments in USDC on Base. No sign-up, no API keys.'
 examples:
 - key_count: 3
-  name: Fetcher Cloud Mcp
+  name: fetcher-cloud Mcp
   slug: fetcher-cloud-mcp
 image: https://fetcher.cloud/og.png
 layout: provider
@@ -235,7 +239,7 @@ modified: '2026-10-30'
 name: fetcher-cloud
 nav: Providers
 network: true
-overview: 'fetcher-cloud publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Diff API, Dns API, Domain API, and 15 more. Tagged areas include Company, Artificial Intelligence, Tools, Pay-per-call, and Micropayments.
+overview: 'fetcher-cloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Diff API, Dns API, Domain API, and 15 more. Tagged areas include Company, Artificial Intelligence, Tools, Pay-per-call, and Micropayments.
 
 
   The fetcher-cloud catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -243,13 +247,13 @@ overview: 'fetcher-cloud publishes 18 API contracts indexed on the [APIs.io](htt
 
   fetcher-cloud''s developer surface includes documentation, API reference, getting-started guide, and 13 more developer resources.'
 plans:
-- name: Fetcher Cloud Plans Pricing
+- name: fetcher-cloud Plans Pricing
   plan_count: 9
   slug: fetcher-cloud-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Fetcher Cloud Rate Limits
+  name: fetcher-cloud Rate Limits
   slug: fetcher-cloud-rate-limits
 rules:
 - authorship: generated
@@ -265,13 +269,24 @@ rules:
     warn: 1
   slug: fetcher-cloud-rules
 scopes:
-- name: Fetcher Cloud Scopes
+- name: fetcher-cloud Scopes
   scope_count: 0
   slug: fetcher-cloud-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.3
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    base: 32.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.6
   coverage:
     artifact_dirs: 27
     catalog_earned: 53.5
@@ -279,15 +294,21 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 43.5
-    developer_ergonomics: 14.3
-    discoverability: 65.0
+    contract_quality: 49.3
+    developer_ergonomics: 28.6
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 32.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,22 +323,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/fetcher-cloud/fetcher-cloud-2026-11-03T131936.png
 security:
 - kind: authentication
-  name: Fetcher Cloud Authentication
+  name: fetcher-cloud Authentication
   slug: fetcher-cloud-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Fetcher Cloud Domain Security
+  name: fetcher-cloud Domain Security
   slug: fetcher-cloud-domain-security
   summary_line: TLSv1.3
 slug: fetcher-cloud

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API services for verification, VAT checks, scrapers, and MCP servers as documented on the provider site.
@@ -51,6 +55,11 @@ apis:
   slug: agenttoolworks-com-api
 artifact_total: 9
 common:
+- group: agent
+  href: https://artifacts.apis.io/agenttoolworks-com/mcp/agenttoolworks-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/agenttoolworks-com-hosted-mcp.yml
 - group: company
   title: ''
   type: Blog
@@ -142,6 +151,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agenttoolworks.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/agenttoolworks-com/terms/agenttoolworks-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agenttoolworks-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agenttoolworks-com/privacy/agenttoolworks-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agenttoolworks-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agenttoolworks-com/eligibility/agenttoolworks-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agenttoolworks-com-eligibility.yml
 coverage:
   checked: '2026-10-29'
   detail: Provider docs list MCP servers but no OpenAPI, AsyncAPI, GraphQL, or WSDL contracts are publicly available.
@@ -176,12 +200,12 @@ overview: 'agenttoolworks-com is listed with 2 APIs on the [APIs.io](https://api
   The agenttoolworks-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  agenttoolworks-com''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, pricing, and 14 more developer resources.'
+  agenttoolworks-com''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, pricing, and 18 more developer resources.'
 plans:
-- name: Agenttoolworks Com Plans Pricing
+- name: agenttoolworks-com Plans Pricing
   plan_count: 3
   slug: agenttoolworks-com-plans-pricing
-random_paper: 7
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -197,29 +221,40 @@ rules:
   slug: agenttoolworks-com-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 37.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.27
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 23.5
-    developer_ergonomics: 27.4
-    discoverability: 57.1
-    operational_transparency: 7.9
+    contract_quality: 26.1
+    developer_ergonomics: 42.9
+    discoverability: 60.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.9
+  previous_composite: 38.3
   provenance:
     conformance: derived
     contracts:
@@ -227,27 +262,28 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/agenttoolworks-com/agenttoolworks-com-2026-11-03T120412.png
 security:
 - kind: authentication
-  name: Agenttoolworks Com Authentication
+  name: agenttoolworks-com Authentication
   slug: agenttoolworks-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agenttoolworks Com Domain Security
+  name: agenttoolworks-com Domain Security
   slug: agenttoolworks-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: agenttoolworks-com

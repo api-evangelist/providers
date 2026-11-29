@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -57,46 +61,133 @@ apis:
   baseurl_source: declared
   description: The Channels API from Pushbullet — 2 operation(s) for channels.
   name: Pushbullet Channels API
+  phrasing_intents:
+  - id: createChannel
+    intent: Create a Pushbullet channel
+    question: How do I create a new channel for my blog feed?
+  - id: getChannelInfo
+    intent: Get a channel's info
+    question: What is the feed URL of a channel with a given tag?
+  phrasing_ops: 2
   slug: pushbullet-channels-api
 - baseURL: https://api.pushbullet.com/v2
   baseurl_source: declared
   description: The Chats API from Pushbullet — 2 operation(s) for chats.
   name: Pushbullet Chats API
+  phrasing_intents:
+  - id: listChats
+    intent: List my chats
+    question: Which chats do I have set up with people?
+  - id: createChat
+    intent: Start a chat with an email
+    question: How do I start a chat with someone by their email?
+  - id: updateChat
+    intent: Mute or unmute a chat
+    question: Can I mute a chat so I stop getting notifications?
+  - id: deleteChat
+    intent: Delete a chat
+    question: How do I delete a chat I no longer need?
+  phrasing_ops: 4
   slug: pushbullet-chats-api
 - baseURL: https://api.pushbullet.com/v2
   baseurl_source: declared
   description: The Devices API from Pushbullet — 2 operation(s) for devices.
   name: Pushbullet Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List my devices
+    question: Which devices are registered to my Pushbullet account?
+  - id: createDevice
+    intent: Add a new device
+    question: How do I register a new phone or tablet as a device?
+  - id: updateDevice
+    intent: Rename or update a device
+    question: Can I rename a device I already registered?
+  - id: deleteDevice
+    intent: Remove a device
+    question: How do I unregister a device from my account?
+  phrasing_ops: 4
   slug: pushbullet-devices-api
 - baseURL: https://api.pushbullet.com/v2
   baseurl_source: declared
   description: The Ephemerals API from Pushbullet — 1 operation(s) for ephemerals.
   name: Pushbullet Ephemerals API
+  phrasing_intents:
+  - id: sendEphemeral
+    intent: Send an ephemeral push
+    question: How do I send a short-lived ephemeral notification?
+  phrasing_ops: 1
   slug: pushbullet-ephemerals-api
 - baseURL: https://api.pushbullet.com/v2
   baseurl_source: declared
   description: The Pushes API from Pushbullet — 2 operation(s) for pushes.
   name: Pushbullet Pushes API
+  phrasing_intents:
+  - id: listPushes
+    intent: List my pushes
+    question: Which pushes have I sent recently?
+  - id: createPush
+    intent: Send a push to a device or email
+    question: How do I send a link to a device?
+  - id: deleteAllPushes
+    intent: Delete all my pushes
+    question: Can I clear every push from my account?
+  - id: updatePush
+    intent: Dismiss a push
+    question: How do I dismiss a push I already sent?
+  - id: deletePush
+    intent: Delete one push
+    question: How do I delete a single push?
+  phrasing_ops: 5
   slug: pushbullet-pushes-api
 - baseURL: https://api.pushbullet.com/v2
   baseurl_source: declared
   description: The Subscriptions API from Pushbullet — 2 operation(s) for subscriptions.
   name: Pushbullet Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List my channel subscriptions
+    question: Which channels am I subscribed to?
+  - id: subscribe
+    intent: Subscribe to a channel
+    question: How do I get push notifications from a channel?
+  - id: updateSubscription
+    intent: Mute or unmute a channel subscription
+    question: Can I mute a channel I'm subscribed to?
+  - id: unsubscribe
+    intent: Unsubscribe from a channel
+    question: How do I stop following a channel?
+  phrasing_ops: 4
   slug: pushbullet-subscriptions-api
 - baseURL: https://api.pushbullet.com/v2
   baseurl_source: declared
   description: The Texts API from Pushbullet — 1 operation(s) for texts.
   name: Pushbullet Texts API
+  phrasing_intents:
+  - id: sendText
+    intent: Send an SMS or MMS text
+    question: How do I send a text message to a device or chat?
+  phrasing_ops: 1
   slug: pushbullet-texts-api
 - baseURL: https://api.pushbullet.com/v2
   baseurl_source: declared
   description: The Upload API from Pushbullet — 1 operation(s) for upload.
   name: Pushbullet Upload API
+  phrasing_intents:
+  - id: uploadRequest
+    intent: Request an upload authorization for a file
+    question: How do I get a link to upload a file to Pushbullet?
+  phrasing_ops: 1
   slug: pushbullet-upload-api
 - baseURL: https://api.pushbullet.com/v2
   baseurl_source: declared
   description: The Users API from Pushbullet — 1 operation(s) for users.
   name: Pushbullet Users API
+  phrasing_intents:
+  - id: getMe
+    intent: Get the current user
+    question: Which user is my access token signed in as?
+  phrasing_ops: 1
   slug: pushbullet-users-api
 artifact_total: 27
 collections:
@@ -134,6 +225,11 @@ collections:
   name: Pushbullet HTTP API
   slug: open-pushbullet
 common:
+- group: other
+  href: https://artifacts.apis.io/pushbullet/capabilities/pushbullet-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/pushbullet-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/pushbullet/agentic-access/pushbullet-agentic-access.yml
   title: ''
@@ -198,14 +294,14 @@ modified: '2026-05-30'
 name: Pushbullet
 nav: Providers
 network: true
-overview: 'Pushbullet publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Realtime Event Stream, Channels API, Chats API, and 8 more. Tagged areas include Notification, Messaging, Push Notifications, Device Sync, and SMS.
+overview: 'Pushbullet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Realtime Event Stream, Channels API, Chats API, and 8 more. Tagged areas include Notification, Messaging, Push Notifications, Device Sync, and SMS.
 
 
   The Pushbullet catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pushbullet''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, and 8 more developer resources.'
-random_paper: 16
+  Pushbullet''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, and 9 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -226,9 +322,26 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 31.6
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 20.4
+      score: 19.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.76
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -236,13 +349,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 54.6
+    contract_quality: 52.8
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 31.6
+    operational_transparency: 4.8
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     contracts:
@@ -255,9 +368,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

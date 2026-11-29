@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Real-time football market-intelligence API exposing valuation data (Expected Transfer Value / xTV base and development values), transfer data (availability signals, contract expiry, estimated salary b
@@ -86,6 +90,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/transferroom-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/transferroom/terms/transferroom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/transferroom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/transferroom/privacy/transferroom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/transferroom-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/transferroom/ai-preferences/transferroom-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/transferroom-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/transferroom/data-license/transferroom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/transferroom-data-license.yml
 created: '2026-07-17'
 description: 'TransferRoom is football''s real-time transfer marketplace, connecting clubs, agents and players to buy, sell and loan players and to recruit head coaches. Its API delivers verified, real-time market intelligence — Expected Transfer Value (xTV) benchmarks, player availability and deal-viability signals, contract-expiry and estimated-salary data, agent and coach representation, and head-coach ratings — returned as JSON for clubs to integrate directly into their own systems (SQL databases, BI dashboards, spreadsheets and code notebooks). Trusted by 800+ clubs across 130 leagues and 500+ agencies, covering 130,000+ players and 7,000+ head coaches, and powering 7,500+ transfer deals. The API is sales-gated: technical reference (endpoints, authentication, base URL) is provided to clubs on engagement and is not published publicly.'
 image: https://www.transferroom.com/hubfs/Featured-Images/TransferRoom_Homepage.jpg
@@ -97,13 +121,24 @@ network: true
 overview: 'TransferRoom is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Applicative Saas, Football, Soccer, and Sports.
 
 
-  TransferRoom''s developer surface includes engineering blog, documentation, and 8 more developer resources.'
-random_paper: 18
+  TransferRoom''s developer surface includes engineering blog, documentation, and 12 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 14.1
+  composite: 15.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 16.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.8
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -111,21 +146,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 14.1
+  previous_composite: 15.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -134,7 +170,7 @@ score:
 screenshot: https://apis.io/screenshots/transferroom/transferroom-2026-09-02T164123.png
 security:
 - kind: domain-security
-  name: Transferroom Domain Security
+  name: TransferRoom Domain Security
   slug: transferroom-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: transferroom

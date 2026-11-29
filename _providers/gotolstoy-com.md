@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 44.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
-  name: Gotolstoy Com Agentic Access
+  name: gotolstoy-com Agentic Access
   operation_count: 37
   slug: gotolstoy-com-agentic-access
   summary_line: 37 operations · 23 acting · 1 human-in-the-loop
@@ -77,7 +81,7 @@ apis:
   description: VOD asset search and mutations
   name: gotolstoy-com Video API
   slug: gotolstoy-com-video-api
-artifact_total: 16
+artifact_total: 17
 common:
 - group: agent
   href: https://artifacts.apis.io/gotolstoy-com/agentic-access/gotolstoy-com-agentic-access.yml
@@ -236,8 +240,41 @@ common:
   title: ''
   type: Login
   url: https://platform.gotolstoy.com/login
+- group: commercial
+  href: https://artifacts.apis.io/gotolstoy-com/terms/gotolstoy-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gotolstoy-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gotolstoy-com/privacy/gotolstoy-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gotolstoy-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gotolstoy-com/eligibility/gotolstoy-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gotolstoy-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gotolstoy-com/ai-preferences/gotolstoy-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gotolstoy-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gotolstoy-com/data-license/gotolstoy-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gotolstoy-com-data-license.yml
 created: '2026-10-29'
 description: Tolstoy (operating at gotolstoy.com) provides an AI-native ecommerce platform that empowers brands to create AI Studios and Shop Bots, offers hands‑on support through Tolstoy Forward, and publishes original AI commerce research. The platform enables merchants to build AI‑driven shopping experiences, automate product photography, and scale their brand with AI‑generated content and personalized storefronts.
+finops:
+- has_sources: true
+  method: derived
+  name: gotolstoy-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: gotolstoy-com-finops
+  template: false
 image: https://tolstoy-assets.gotolstoy.com/www/webflow/686b80fe5aeca3c0b7ff34b3/689b4f7054ff393e20a1e536_logo%20tolstoy.svg
 layout: provider
 mcp_servers:
@@ -248,21 +285,21 @@ modified: '2026-10-29'
 name: gotolstoy-com
 nav: Providers
 network: true
-overview: 'gotolstoy-com publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Tools API, Products API, Stores API, and 2 more. Tagged areas include Artificial Intelligence, E-Commerce, Platform, Automation, and Marketing.
+overview: 'gotolstoy-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including AI Tools API, Products API, Stores API, and 2 more. Tagged areas include Artificial Intelligence, E-Commerce, Platform, Automation, and Marketing.
 
 
   The gotolstoy-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  gotolstoy-com''s developer surface includes CLI, authentication, documentation, support, engineering blog, pricing, getting-started guide, and 27 more developer resources.'
+  gotolstoy-com''s developer surface includes CLI, authentication, documentation, support, engineering blog, pricing, getting-started guide, and 32 more developer resources.'
 plans:
-- name: Gotolstoy Com Plans Pricing
+- name: gotolstoy-com Plans Pricing
   plan_count: 4
   slug: gotolstoy-com-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Gotolstoy Com Rate Limits
+  name: gotolstoy-com Rate Limits
   slug: gotolstoy-com-rate-limits
 rules:
 - authorship: generated
@@ -278,35 +315,52 @@ rules:
     warn: 1
   slug: gotolstoy-com-rules
 scopes:
-- name: Gotolstoy Com Scopes
+- name: gotolstoy-com Scopes
   scope_count: 0
   slug: gotolstoy-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 46.0
+  band: strong
+  composite: 59.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.04
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 54.8
+    artifact_dirs: 43
+    catalog_earned: 57.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.3
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 1.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 46.5
-    developer_ergonomics: 51.7
-    discoverability: 75.0
-    operational_transparency: 7.9
+    contract_quality: 50.7
+    developer_ergonomics: 70.7
+    discoverability: 85.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.8
+  previous_composite: 57.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -322,25 +376,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/gotolstoy-com/gotolstoy-com-2026-11-03T132951.png
 security:
 - kind: authentication
-  name: Gotolstoy Com Authentication
+  name: gotolstoy-com Authentication
   slug: gotolstoy-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Gotolstoy Com Domain Security
+  name: gotolstoy-com Domain Security
   slug: gotolstoy-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Gotolstoy Com Vulnerability Disclosure
+  name: gotolstoy-com Vulnerability Disclosure
   slug: gotolstoy-com-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 2

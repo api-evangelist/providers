@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -308,6 +312,31 @@ common:
   title: ''
   type: HelpCenter
   url: https://www.contensis.com/support
+- group: commercial
+  href: https://artifacts.apis.io/contensis/terms/contensis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/contensis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/contensis/privacy/contensis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/contensis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/contensis/compliance/contensis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/contensis-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/contensis/eligibility/contensis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/contensis-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/contensis/data-license/contensis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/contensis-data-license.yml
 created: '2024-11-13'
 description: Contensis is an enterprise-level Content Management System (CMS) developed by Zengenti, designed to help organizations create, manage, and deliver digital content across multiple platforms and devices through HTTP, JavaScript, and .Net APIs.
 finops:
@@ -324,18 +353,18 @@ modified: '2026-09-06'
 name: Contensis
 nav: Providers
 network: true
-overview: 'Contensis publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Content Types API, Entries API, Projects API, and 4 more. Tagged areas include CMS, Content, Headless CMS, Content Management, and Digital Experience Platform.
+overview: 'Contensis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Content Types API, Entries API, Projects API, and 4 more. Tagged areas include CMS, Content, Headless CMS, Content Management, and Digital Experience Platform.
 
 
   The Contensis catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Contensis'' developer surface includes documentation, engineering blog, support, CLI, authentication, changelog, API reference, and 38 more developer resources.'
+  Contensis'' developer surface includes documentation, engineering blog, support, CLI, authentication, changelog, API reference, and 43 more developer resources.'
 plans:
 - name: Contensis Plans Pricing
   plan_count: 0
   slug: contensis-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Contensis Rate Limits
@@ -360,9 +389,20 @@ scopes:
   summary_line: 5 scopes · clientCredentials
 score:
   band: strong
-  composite: 60.3
+  composite: 63.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.01
+      facet: regulatory
+      mean: 18.4
+      score: 45.1
+      weight: 0.15
+    base: 59.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.43
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -370,13 +410,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 49.1
+    contract_quality: 50.9
     developer_ergonomics: 78.6
-    discoverability: 66.1
-    operational_transparency: 44.7
-  previous_composite: 60.3
+    discoverability: 83.9
+    operational_transparency: 42.9
+  previous_composite: 63.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -393,8 +433,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: JSON REST API for authentication, users/KYC, balances, beneficiaries, collections, collection requests, conversions, currencies, deductions, funding, internal transfers, payments, and webhook notifica
@@ -159,14 +163,25 @@ overview: 'Wallex is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Wallex''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, sandbox, and 13 more developer resources.'
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Wallex Rate Limits
   slug: wallex-rate-limits
 score:
-  band: thin
-  composite: 26.3
+  band: emerging
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    base: 26.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.16
   coverage:
     artifact_dirs: 19
     catalog_earned: 45.0
@@ -181,7 +196,7 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 28.0
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -189,7 +204,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 26.3
+  previous_composite: 25.2
   provenance:
     conformance: derived
     mcp: derived
@@ -199,9 +214,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

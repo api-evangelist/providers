@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Dog Api Agentic Access
+  name: Dog API Agentic Access
   operation_count: 24
   slug: dog-api-agentic-access
   summary_line: 24 operations
@@ -49,11 +53,13 @@ api_count: 3
 apis:
 - baseURL: https://dog.ceo/api
   baseurl_source: declared
+  conformant_ops: 4
   description: List and look up master breeds and their sub-breeds.
   name: Dog API Breeds API
   slug: dog-api-breeds-api
 - baseURL: https://dog.ceo/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Fetch random or breed-specific dog images (with optional alt text).
   name: Dog API Images API
   slug: dog-api-images-api
@@ -149,28 +155,28 @@ examples:
   name: Breed Images
   slug: breed-images
 - key_count: 2
-  name: Dog Api Alt Image Example
+  name: Dog API Alt Image Example
   slug: dog-api-alt-image-example
 - key_count: 2
-  name: Dog Api Alt Image List Response Example
+  name: Dog API Alt Image List Response Example
   slug: dog-api-alt-image-list-response-example
 - key_count: 2
-  name: Dog Api Breed List Response Example
+  name: Dog API Breed List Response Example
   slug: dog-api-breed-list-response-example
 - key_count: 3
-  name: Dog Api Error Response Example
+  name: Dog API Error Response Example
   slug: dog-api-error-response-example
 - key_count: 2
-  name: Dog Api Image List Response Example
+  name: Dog API Image List Response Example
   slug: dog-api-image-list-response-example
 - key_count: 2
-  name: Dog Api Image Response Example
+  name: Dog API Image Response Example
   slug: dog-api-image-response-example
 - key_count: 2
-  name: Dog Api String List Response Example
+  name: Dog API String List Response Example
   slug: dog-api-string-list-response-example
 - key_count: 2
-  name: Dog Api String Response Example
+  name: Dog API String Response Example
   slug: dog-api-string-response-example
 - key_count: 2
   name: List All Breeds
@@ -181,7 +187,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Dog Api Finops
+  name: Dog API Finops
   primary_unit: request
   service_category: API
   slug: dog-api-finops
@@ -213,28 +219,28 @@ json_schemas:
   property_count: 2
   slug: dog-api-string-response
 json_structures:
-- name: Dog Api Alt Image List Response Structure
+- name: Dog API Alt Image List Response Structure
   property_count: 2
   slug: dog-api-alt-image-list-response-structure
-- name: Dog Api Alt Image Structure
+- name: Dog API Alt Image Structure
   property_count: 2
   slug: dog-api-alt-image-structure
-- name: Dog Api Breed List Response Structure
+- name: Dog API Breed List Response Structure
   property_count: 2
   slug: dog-api-breed-list-response-structure
-- name: Dog Api Error Response Structure
+- name: Dog API Error Response Structure
   property_count: 3
   slug: dog-api-error-response-structure
-- name: Dog Api Image List Response Structure
+- name: Dog API Image List Response Structure
   property_count: 2
   slug: dog-api-image-list-response-structure
-- name: Dog Api Image Response Structure
+- name: Dog API Image Response Structure
   property_count: 2
   slug: dog-api-image-response-structure
-- name: Dog Api String List Response Structure
+- name: Dog API String List Response Structure
   property_count: 2
   slug: dog-api-string-list-response-structure
-- name: Dog Api String Response Structure
+- name: Dog API String Response Structure
   property_count: 2
   slug: dog-api-string-response-structure
 jsonld:
@@ -259,13 +265,13 @@ overview: 'Dog API is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
 
   Dog API''s developer surface includes documentation, GitHub presence, tooling, code examples, and 11 more developer resources.'
 plans:
-- name: Dog Api Plans Pricing
+- name: Dog API Plans Pricing
   plan_count: 3
   slug: dog-api-plans-pricing
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Dog Api Rate Limits
+  name: Dog API Rate Limits
   slug: dog-api-rate-limits
 rules:
 - authorship: generated
@@ -293,7 +299,18 @@ rules:
   slug: dog-api-rules
 score:
   band: emerging
-  composite: 20.6
+  composite: 20.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 13.3
+      score: 4.9
+      weight: 0.15
+    base: 21.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.22
   coverage:
     artifact_dirs: 16
     catalog_earned: 63.4
@@ -303,13 +320,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 25.2
+    contract_quality: 28.9
     developer_ergonomics: 9.5
     discoverability: 62.5
-    operational_transparency: 13.2
-  previous_composite: 20.6
+    operational_transparency: 11.9
+  previous_composite: 20.2
   provenance:
     agentic_access: derived
     contracts:
@@ -322,9 +339,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -333,7 +350,7 @@ score:
 screenshot: https://apis.io/screenshots/dog-api/dog-api-2026-06-20T180122.png
 security:
 - kind: domain-security
-  name: Dog Api Domain Security
+  name: Dog API Domain Security
   slug: dog-api-domain-security
   summary_line: TLSv1.3
 slug: dog-api

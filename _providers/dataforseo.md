@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.3
-  scored_at: '2026-11-06'
+  score: 60.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 257
-  human_in_the_loop: 3
-  name: Dataforseo Agentic Access
+  human_in_the_loop: 1
+  name: DataForSEO Agentic Access
   operation_count: 554
   slug: dataforseo-agentic-access
-  summary_line: 554 operations · 257 acting · 3 human-in-the-loop
+  summary_line: 554 operations · 257 acting · 1 human-in-the-loop
 api_count: 12
 apis:
 - baseURL: https://api.dataforseo.com
@@ -680,12 +684,32 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/dataforseo-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/dataforseo/terms/dataforseo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dataforseo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dataforseo/privacy/dataforseo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dataforseo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dataforseo/compliance/dataforseo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dataforseo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dataforseo/eligibility/dataforseo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dataforseo-eligibility.yml
 created: '2026-06-13'
 description: DataForSEO is an SEO data platform offering REST APIs for SERP results, keyword data, backlink analysis, on-page audits, domain analytics, and competitor research across 100+ search engines. It provides pay-as-you-go access to structured SEO and digital marketing data for software developers, agencies, and enterprise teams.
 finops:
 - has_sources: true
   method: derived
-  name: Dataforseo Finops
+  name: DataForSEO Finops
   primary_unit: task
   service_category: ''
   slug: dataforseo-finops
@@ -748,18 +772,18 @@ overview: 'DataForSEO publishes 12 API contracts indexed on the [APIs.io](https:
   The DataForSEO catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  DataForSEO''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 42 more developer resources.'
+  DataForSEO''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, getting-started guide, support, and 46 more developer resources.'
 plans:
-- name: Dataforseo Plans Pricing
+- name: DataForSEO Plans Pricing
   plan_count: 11
   slug: dataforseo-plans-pricing
-- name: Dataforseo Price Estimates
+- name: DataForSEO Price Estimates
   plan_count: 0
   slug: dataforseo-price-estimates
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Dataforseo Rate Limits
+  name: DataForSEO Rate Limits
   slug: dataforseo-rate-limits
 rules:
 - authorship: generated
@@ -774,15 +798,32 @@ rules:
     warn: 5
   slug: dataforseo-jsonschema-spectral-rules
 scopes:
-- name: Dataforseo Scopes
+- name: DataForSEO Scopes
   scope_count: 2
   slug: dataforseo-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 73.6
+  composite: 71.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.9
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 82.8
     catalog_earned_first_party: 12.0
     catalog_gap: 32.3
@@ -790,13 +831,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 41.7
     contract_quality: 72.3
     developer_ergonomics: 90.5
     discoverability: 80.0
-    operational_transparency: 34.2
-  previous_composite: 73.6
+    operational_transparency: 38.1
+  previous_composite: 71.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -816,9 +857,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -826,11 +867,11 @@ score:
 screenshot: https://apis.io/screenshots/dataforseo/dataforseo-2026-06-20T175648.png
 security:
 - kind: authentication
-  name: Dataforseo Authentication
+  name: DataForSEO Authentication
   slug: dataforseo-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Dataforseo Domain Security
+  name: DataForSEO Domain Security
   slug: dataforseo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

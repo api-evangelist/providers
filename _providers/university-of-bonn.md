@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: University Of Bonn Agentic Access
+  name: University of Bonn Agentic Access
   operation_count: 7
   slug: university-of-bonn-agentic-access
   summary_line: 7 operations
@@ -56,16 +60,19 @@ apis:
   slug: university-of-bonn-datasets-api
 - baseURL: https://bonndata.uni-bonn.de/api/info/version
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Repository version and software information for bonndata. Re-verified live 2026-09-01: GET /info/version returned {"status":"OK","data":{"version":"6.7.1","build":"1955-8e18f64"}}. The OpenAPI server '
   name: University of Bonn Info API
   slug: university-of-bonn-info-api
 - baseURL: https://bonndata.uni-bonn.de/api/info/metrics/datasets
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Aggregate repository metrics for bonndata. Re-verified live 2026-09-01: GET /info/metrics/datasets returned {"status":"OK","data":{"count":376}}. Note the path is /info/metrics/datasets — a bare /metr'
   name: University of Bonn Metrics API
   slug: university-of-bonn-metrics-api
 - baseURL: https://bonndata.uni-bonn.de/api/search?q=*&type=dataset
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Search the published catalog of datasets, dataverses and files in bonndata. Re-verified live 2026-09-01: /search?q=*&type=dataset returned total_count 376 (362 at first profiling on 2026-06-03), and /'
   name: University of Bonn Search API
   slug: university-of-bonn-search-api
@@ -105,6 +112,11 @@ collections:
   name: bonndata Dataverse Native REST API (Public Read Subset) Datasets Search API
   slug: open-university-of-bonn-search-api
 common:
+- group: other
+  href: https://artifacts.apis.io/university-of-bonn/capabilities/university-of-bonn-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/university-of-bonn-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -219,24 +231,39 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-bonn/terms/university-of-bonn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-bonn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-bonn/privacy/university-of-bonn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-bonn-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-bonn/data-license/university-of-bonn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-bonn-data-license.yml
 created: '2026-06-03'
 description: 'The University of Bonn (Rheinische Friedrich-Wilhelms-Universitaet Bonn), founded in 1818, is a public research university in North Rhine-Westphalia, Germany, and a member of the German Universities Excellence Initiative. Like every institution it is a federation of buyers rather than an API producer, but it is an unusually self-hosted one: the surfaces in this profile run on the university''s own hosts, inside its own computing centre, rather than on a vendor''s multi-tenant platform. bonndata, the institutional cross-disciplinary research data repository, runs Dataverse 6.7.1 at bonndata.uni-bonn.de (CNAME bonndata-produktiv.rhrz.uni-bonn.de, 131.220.213.19) and exposes a genuinely public, anonymous, read-only REST API — /search, /datasets, /datasets/export, /info/version, /info/metrics — plus a full OAI-PMH 2.0 endpoint; every documented path was re-verified live on 2026-09-01 and /search returned 376 indexed datasets. bonndoc, the university publication server at bonndoc.ulb.uni-bonn.de,
   answers OAI-PMH in ten metadata formats. The university runs its own Shibboleth Identity Provider at shibboleth.uni-bonn.de and is the only uni-bonn.de entity in the 11,457-entity DFN-AAI federation aggregate. It self-hosts GitLab at gitlab.uni-bonn.de, whose REST API v4 answers anonymously across 195 public projects, and keeps a GitHub organization at github.com/unibonn. It is a DataCite member (BXBQ) minting DOIs under prefix 10.60507 through the bonndata repository client, is registered in ROR as 041nas322 and in re3data as r3d100014222. What it does NOT have is equally clear and is stated here rather than padded: no central developer portal, no institution-authored OpenAPI or AsyncAPI, no llms.txt, sitemap.xml, apis.json or agent card on any host it controls, no public course, timetable or student-information API (BASIS runs HISinOne behind sign-in, eCampus runs ILIAS), and no institutional open-data portal — opendata.bonn.de belongs to the City of Bonn, not the university. Library
   discovery (bonnus) is Ex Libris Primo, self-hosted on a university IP, with no public API. The four OpenAPI documents in this repo are API-Evangelist-authored descriptions of the public read subset of the Dataverse Native API as deployed by Bonn; the Dataverse contract itself belongs to the Dataverse project, and no vendor specification is saved under this institution.'
 examples:
 - key_count: 2
-  name: University Of Bonn Info Version Example
+  name: University of Bonn Info Version Example
   slug: university-of-bonn-info-version-example
 - key_count: 2
-  name: University Of Bonn Metrics Datasets Example
+  name: University of Bonn Metrics Datasets Example
   slug: university-of-bonn-metrics-datasets-example
 - key_count: 2
-  name: University Of Bonn Search Example
+  name: University of Bonn Search Example
   slug: university-of-bonn-search-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Bonn Finops
+  name: University of Bonn Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-bonn-finops
@@ -250,7 +277,7 @@ json_schemas:
   property_count: 2
   slug: university-of-bonn-search-response
 json_structures:
-- name: University Of Bonn Dataset Structure
+- name: University of Bonn Dataset Structure
   property_count: 22
   slug: university-of-bonn-dataset-structure
 jsonld:
@@ -263,21 +290,21 @@ modified: '2026-09-01'
 name: University of Bonn
 nav: Providers
 network: true
-overview: 'University of Bonn publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datasets API, Info API, Metrics API, and 9 more. Tagged areas include University, Higher Education, Education, Germany, and Public Research University.
+overview: 'University of Bonn publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Datasets API, Info API, Metrics API, and 9 more. Tagged areas include University, Higher Education, Education, Germany, and Public Research University.
 
 
   The University of Bonn catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of Bonn''s developer surface includes documentation, support, engineering blog, authentication, and 22 more developer resources.'
+  University of Bonn''s developer surface includes documentation, support, engineering blog, authentication, and 26 more developer resources.'
 plans:
-- name: University Of Bonn Plans Pricing
+- name: University of Bonn Plans Pricing
   plan_count: 2
   slug: university-of-bonn-plans-pricing
-random_paper: 6
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: University Of Bonn Rate Limits
+  name: University of Bonn Rate Limits
   slug: university-of-bonn-rate-limits
 rules:
 - authorship: generated
@@ -304,9 +331,20 @@ rules:
   slug: university-of-bonn-rules
 score:
   band: developing
-  composite: 42.7
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 18.4
+      score: 38.2
+      weight: 0.15
+    base: 42.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.0
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 57.7
     catalog_earned_first_party: 0.0
     catalog_gap: 57.4
@@ -314,12 +352,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 42.6
     contract_governance: 28.0
-    contract_quality: 50.9
+    contract_quality: 57.1
     developer_ergonomics: 28.6
     discoverability: 76.8
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -328,7 +366,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 42.7
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -343,8 +381,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -353,15 +391,15 @@ score:
 screenshot: https://apis.io/screenshots/university-of-bonn/university-of-bonn-2026-06-20T200139.png
 security:
 - kind: authentication
-  name: University Of Bonn Authentication
+  name: University of Bonn Authentication
   slug: university-of-bonn-authentication
   summary_line: none/saml2/api_key · 4 schemes
 - kind: domain-security
-  name: University Of Bonn Domain Security
+  name: University of Bonn Domain Security
   slug: university-of-bonn-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: University Of Bonn Vulnerability Disclosure
+  name: University of Bonn Vulnerability Disclosure
   slug: university-of-bonn-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: university-of-bonn

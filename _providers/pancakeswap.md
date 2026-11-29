@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Pancakeswap Agentic Access
+  name: PancakeSwap Agentic Access
   operation_count: 10
   slug: pancakeswap-agentic-access
   summary_line: 10 operations · 1 acting
@@ -201,6 +205,31 @@ common:
   title: ''
   type: FinancialOperations
   url: https://raw.githubusercontent.com/api-evangelist/pancakeswap/refs/heads/main/finops/finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/pancakeswap/terms/pancakeswap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pancakeswap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pancakeswap/privacy/pancakeswap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pancakeswap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pancakeswap/eligibility/pancakeswap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pancakeswap-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pancakeswap/ai-preferences/pancakeswap-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pancakeswap-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pancakeswap/data-license/pancakeswap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pancakeswap-data-license.yml
 created: '2026-06-13'
 description: PancakeSwap is the largest decentralized exchange (DEX) on BNB Chain, operating across ten blockchains including Ethereum, Arbitrum, Base, Solana, zkSync, Linea, Polygon zkEVM, opBNB, and Aptos. It provides REST and GraphQL APIs for accessing token prices, liquidity pool data, swap routing, farm yields, trading pair statistics, NFT market data, and prediction markets. Developers can query on-chain data via hosted subgraphs on The Graph Protocol and NodeReal.
 examples:
@@ -246,18 +275,18 @@ modified: '2026-06-13'
 name: PancakeSwap
 nav: Providers
 network: true
-overview: 'PancakeSwap publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Leaderboard API, Miscellaneous API, Pairs API, and 10 more. Tagged areas include DeFi, Decentralized Exchange, BNB Chain, Blockchain, and Swap.
+overview: 'PancakeSwap publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Leaderboard API, Miscellaneous API, Pairs API, and 10 more. Tagged areas include DeFi, Decentralized Exchange, BNB Chain, Blockchain, and Swap.
 
 
   The PancakeSwap catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PancakeSwap''s developer surface includes documentation, engineering blog, and 17 more developer resources.'
+  PancakeSwap''s developer surface includes documentation, engineering blog, and 22 more developer resources.'
 plans:
 - name: Plans
   plan_count: 4
   slug: plans
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -276,9 +305,26 @@ rules:
   slug: pancakeswap-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.9
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.45
+      facet: regulatory
+      mean: 20.6
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.23
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 51.3
     catalog_earned_first_party: 0.0
     catalog_gap: 63.8
@@ -286,13 +332,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 9.8
-    contract_quality: 55.7
+    contract_quality: 60.2
     developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 31.9
+    operational_transparency: 11.9
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     contracts:
@@ -305,9 +351,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -315,7 +361,7 @@ score:
 screenshot: https://apis.io/screenshots/pancakeswap/pancakeswap-2026-06-20T191335.png
 security:
 - kind: domain-security
-  name: Pancakeswap Domain Security
+  name: PancakeSwap Domain Security
   slug: pancakeswap-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: pancakeswap

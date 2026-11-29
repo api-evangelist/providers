@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Sitetracker''s programmable surface is the Salesforce Platform API over the Sitetracker managed package''s standard and custom objects. Sitetracker states: "You can build apps, automations, and integrat'
@@ -146,6 +150,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sitetracker-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sitetracker/terms/sitetracker-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sitetracker-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sitetracker/privacy/sitetracker-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sitetracker-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sitetracker/eligibility/sitetracker-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sitetracker-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sitetracker/ai-preferences/sitetracker-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sitetracker-ai-preferences.yml
 coverage:
   checked: '2026-08-27'
   detail: Sitetracker markets REST, SOAP and Bulk APIs over its Salesforce managed package but operates no API host of its own and publishes no reference — both help.sitetracker.com and community.sitetracker.com hand every request, including every /.well-known path, to a Salesforce Customer Secure Login page, so the object model and integration guide are readable only inside an existing customer tenant.
@@ -178,21 +202,32 @@ network: true
 overview: 'Sitetracker is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Telecommunications, Utilities, Energy, and EV Charging.
 
 
-  Sitetracker''s developer surface includes engineering blog, support, authentication, and 19 more developer resources.'
+  Sitetracker''s developer surface includes engineering blog, support, authentication, and 23 more developer resources.'
 plans:
 - name: Sitetracker Plans Pricing
   plan_count: 0
   slug: sitetracker-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Sitetracker Rate Limits
   slug: sitetracker-rate-limits
 score:
   band: thin
-  composite: 28.1
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    base: 27.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.17
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -200,13 +235,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 28.1
+    operational_transparency: 14.3
+  previous_composite: 30.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -216,8 +251,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

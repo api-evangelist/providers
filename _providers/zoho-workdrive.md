@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Zoho WorkDrive provides file management and collaboration features, but no public developer API is documented.
@@ -129,6 +133,11 @@ common:
   title: ''
   type: Website
   url: https://www.zoho.com/workdrive/
+- group: other
+  href: https://artifacts.apis.io/zoho-workdrive/privacy/zoho-workdrive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zoho-workdrive-privacy-policy.yml
 created: '2026-10-27'
 description: Zoho WorkDrive is an online file management and content collaboration platform designed for teams to store, share, manage, and work together on files of any size. It provides secure cloud storage, real-time collaboration, and integration with other Zoho applications, enabling businesses to streamline document workflows and improve productivity across the organization.
 image: https://www.zohowebstatic.com/sites/zweb/images/ogimage/workdrive-logo.png
@@ -140,33 +149,38 @@ network: true
 overview: 'Zoho Docs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Cloud Storage, Collaboration, File Management, Zoho, and Software-as-a-Service.
 
 
-  Zoho Docs'' developer surface includes authentication, support, signup flow, pricing, engineering blog, documentation, and 12 more developer resources.'
-random_paper: 18
+  Zoho Docs'' developer surface includes authentication, support, signup flow, pricing, engineering blog, documentation, and 13 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 19.2
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 15.1
+      score: 21.6
+      weight: 0.15
+    base: 22.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.71
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 29.8
-    discoverability: 64.3
-    operational_transparency: 10.5
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 23.2
+    developer_ergonomics: 38.1
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 23.7
   provenance:
     mcp: unknown
   regulatory:
@@ -175,8 +189,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -185,15 +199,15 @@ score:
 screenshot: https://apis.io/screenshots/zoho-workdrive/zoho-workdrive-2026-11-03T150540.png
 security:
 - kind: authentication
-  name: Zoho Workdrive Authentication
+  name: Zoho Docs Authentication
   slug: zoho-workdrive-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Zoho Workdrive Domain Security
+  name: Zoho Docs Domain Security
   slug: zoho-workdrive-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Zoho Workdrive Vulnerability Disclosure
+  name: Zoho Docs Vulnerability Disclosure
   slug: zoho-workdrive-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: zoho-workdrive

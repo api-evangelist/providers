@@ -20,102 +20,242 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
+- acting_count: 21
   human_in_the_loop: 0
-  name: Mistral Agentic Access
-  operation_count: 29
+  name: Mistral AI Agentic Access
+  operation_count: 33
   slug: mistral-agentic-access
-  summary_line: 29 operations · 19 acting
+  summary_line: 33 operations · 21 acting
 api_count: 13
 apis:
 - baseURL: https://api.mistral.ai/v1
   baseurl_source: declared
   description: Agent completion operations
   name: Mistral AI Agents API
+  phrasing_intents:
+  - id: createAgentCompletion
+    intent: Send a message to a configured agent
+    question: How do I get a configured agent to respond to a prompt?
+  phrasing_ops: 1
   slug: mistral-agents-api
 - baseURL: https://api.mistral.ai/v1
   baseurl_source: declared
   description: Audio transcription operations
   name: Mistral AI Audio API
+  phrasing_intents:
+  - id: createTranscription
+    intent: Transcribe an audio file to text
+    question: How do I turn a voice recording into text?
+  phrasing_ops: 1
   slug: mistral-audio-api
 - baseURL: https://api.mistral.ai/v1
   baseurl_source: declared
   description: Batch inference job operations
   name: Mistral AI Batch Jobs API
+  phrasing_intents:
+  - id: listBatchJobs
+    intent: List batch inference jobs
+    question: Which batch jobs have I submitted and what are their statuses?
+  - id: createBatchJob
+    intent: Submit a batch inference job
+    question: How do I run a million requests asynchronously at a lower cost?
+  - id: getBatchJob
+    intent: Get a batch job's status
+    question: Has my batch job finished yet?
+  - id: cancelBatchJob
+    intent: Cancel a batch job
+    question: Can I stop a batch job that is still running?
+  phrasing_ops: 4
   slug: mistral-batch-jobs-api
 - baseURL: https://api.mistral.ai/v1
   baseurl_source: declared
   description: Text embedding operations
   name: Mistral AI Embeddings API
+  phrasing_intents:
+  - id: createEmbedding
+    intent: Generate vector embeddings for text
+    question: How do I turn a piece of text into a vector embedding?
+  phrasing_ops: 1
   slug: mistral-embeddings-api
 - baseURL: https://api.mistral.ai/v1
   baseurl_source: declared
   description: File management operations
   name: Mistral AI Files API
+  phrasing_intents:
+  - id: listFiles
+    intent: List uploaded files
+    question: Which files have I uploaded to Mistral for fine-tuning?
+  - id: uploadFile
+    intent: Upload a file for fine-tuning or OCR
+    question: How do I upload a dataset file for fine-tuning?
+  - id: getFile
+    intent: Get details of an uploaded file
+    question: How do I check the status of a file I uploaded?
+  - id: deleteFile
+    intent: Delete an uploaded file
+    question: How do I delete a file I no longer need?
+  - id: downloadFile
+    intent: Download the content of an uploaded file
+    question: How do I download the actual content of a file I uploaded?
+  - id: getFileSignedUrl
+    intent: Get a time-limited download link for a file
+    question: How do I get a temporary link to download an uploaded file?
+  phrasing_ops: 6
   slug: mistral-files-api
 - baseURL: https://api.mistral.ai/v1
   baseurl_source: declared
   description: Fill-in-the-Middle code completion operations
   name: Mistral AI FIM API
+  phrasing_intents:
+  - id: createFimCompletion
+    intent: Fill in the middle of a code prompt
+    question: How do I generate code to fill the gap between a prefix and suffix?
+  phrasing_ops: 1
   slug: mistral-fim-api
 - baseURL: https://api.mistral.ai/v1
   baseurl_source: declared
   description: Create and manage fine-tuning jobs
   name: Mistral AI Fine-Tuning Jobs API
+  phrasing_intents:
+  - id: listFineTuningJobs
+    intent: List my fine-tuning jobs
+    question: Which fine-tuning jobs have I run on my account?
+  - id: createFineTuningJob
+    intent: Start a fine-tuning job
+    question: How do I fine-tune a Mistral model on my own training data?
+  - id: getFineTuningJob
+    intent: Get a fine-tuning job
+    question: What are the details of one fine-tuning job?
+  - id: cancelFineTuningJob
+    intent: Cancel a fine-tuning job
+    question: How do I stop a fine-tuning job that is still running?
+  - id: startFineTuningJob
+    intent: Start a validated fine-tuning job
+    question: How do I kick off training for a fine-tuning job that has passed validation?
+  phrasing_ops: 5
   slug: mistral-fine-tuning-jobs-api
 - baseURL: https://api.mistral.ai/v1
   baseurl_source: declared
   description: Model management operations
   name: Mistral AI Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List available models
+    question: Which Mistral models are available to me?
+  - id: getModel
+    intent: Get a model's details
+    question: What are the details of a specific model?
+  - id: updateModel
+    intent: Rename or redescribe a fine-tuned model
+    question: Can I rename a fine-tuned model?
+  - id: deleteModel
+    intent: Delete a fine-tuned model
+    question: Can I delete a fine-tuned model I no longer use?
+  - id: archiveModel
+    intent: Archive a fine-tuned model
+    question: Can I archive a fine-tuned model so it can't be used for inference?
+  - id: unarchiveModel
+    intent: Restore an archived fine-tuned model
+    question: Can I bring an archived model back into use?
+  phrasing_ops: 6
   slug: mistral-models-api
 - baseURL: https://api.mistral.ai/v1
   baseurl_source: declared
   description: Content moderation and classification operations
   name: Mistral AI Moderation API
+  phrasing_intents:
+  - id: createModeration
+    intent: Moderate text for policy violations
+    question: Can I check a single piece of text for hate speech or violence?
+  - id: createChatModeration
+    intent: Moderate a chat conversation
+    question: Can I moderate a multi-turn chat for policy violations?
+  phrasing_ops: 2
   slug: mistral-moderation-api
 - baseURL: https://api.mistral.ai/v1
   baseurl_source: declared
   description: Document OCR and text extraction operations
   name: Mistral AI OCR API
+  phrasing_intents:
+  - id: processDocument
+    intent: Extract text, tables and images from a document
+    question: How do I turn a scanned PDF into searchable text with Mistral AI?
+  phrasing_ops: 1
   slug: mistral-ocr-api
 - baseURL: https://api.mistral.ai/v1
   baseurl_source: declared
   description: Endpoints for generating chat completions using Mistral language models in a conversational format.
   name: Mistral AI Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Get a chat completion for a conversation
+    question: How do I get a model response to a chat conversation?
+  phrasing_ops: 1
   slug: mistral-chat-completions-api
-- baseURL: https://api.mistral.ai/v1
-  baseurl_source: declared
+- baseURL: https://api.mistral.ai
+  baseurl_source: contract
   description: Endpoints for creating and managing training jobs including pre-training, supervised fine-tuning, and reinforcement learning pipelines.
   name: Mistral AI Training Jobs API
+  phrasing_intents:
+  - id: createTrainingJob
+    intent: Create a training job
+    question: How do I start pre-training a model on Forge?
+  - id: listTrainingJobs
+    intent: List training jobs
+    question: Which training jobs are running in my organization?
+  - id: getTrainingJob
+    intent: Get a training job
+    question: What is the status and metrics of one training job?
+  - id: cancelTrainingJob
+    intent: Cancel a training job
+    question: How do I stop a training job that is taking too long?
+  phrasing_ops: 4
   slug: mistral-training-jobs-api
 - baseURL: https://api.mistral.ai/v1
   baseurl_source: declared
   description: Generate vector embeddings for text and code for retrieval, clustering, classification, and semantic search.
   name: Mistral Embeddings API
+  phrasing_intents:
+  - id: createEmbedding
+    intent: Generate vector embeddings for text
+    question: How do I turn a piece of text into a vector embedding?
+  phrasing_ops: 1
   slug: mistral-embeddings-api
 - baseURL: https://api.mistral.ai/v1
   baseurl_source: declared
   description: Content moderation and classification API for detecting harmful content across nine safety categories for text and chat.
   name: Mistral Moderation API
+  phrasing_intents:
+  - id: createModeration
+    intent: Moderate text for policy violations
+    question: Can I check a single piece of text for hate speech or violence?
+  - id: createChatModeration
+    intent: Moderate a chat conversation
+    question: Can I moderate a multi-turn chat for policy violations?
+  phrasing_ops: 2
   slug: mistral-moderation-api
 - description: Fine-tuning API for customizing Mistral models on your own datasets, supporting text, vision, and classifier fine-tuning.
   name: Mistral AI Fine-Tuning API
@@ -413,7 +553,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Mistral Finops
+  name: Mistral AI Finops
   primary_unit: ''
   service_category: ''
   slug: mistral-finops
@@ -619,7 +759,7 @@ json_schemas:
   property_count: 4
   slug: mistral-word
 json_structures:
-- name: Mistral Structure
+- name: Mistral AI Structure
   property_count: 0
   slug: mistral-structure
 jsonld:
@@ -632,7 +772,7 @@ modified: '2026-09-16'
 name: Mistral AI
 nav: Providers
 network: true
-overview: 'Mistral AI publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Audio API, Batch Jobs API, and 14 more. Tagged areas include Embeddings, Machine Learning, Agents, OCR, and LLM.
+overview: 'Mistral AI publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Agents API, Audio API, Batch Jobs API, and 14 more. Tagged areas include Embeddings, Machine Learning, Agents, OCR, and LLM.
 
 
   The Mistral AI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -640,13 +780,13 @@ overview: 'Mistral AI publishes 17 API contracts indexed on the [APIs.io](https:
 
   Mistral AI''s developer surface includes authentication, documentation, getting-started guide, pricing, GitHub presence, developer portal, engineering blog, and 29 more developer resources.'
 plans:
-- name: Mistral Plans Pricing
+- name: Mistral AI Plans Pricing
   plan_count: 0
   slug: mistral-plans-pricing
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 4
-  name: Mistral Rate Limits
+  name: Mistral AI Rate Limits
   slug: mistral-rate-limits
 rules:
 - authorship: generated
@@ -674,9 +814,26 @@ rules:
   slug: mistral-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 17.9
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.32
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
@@ -684,13 +841,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 64.9
+    contract_quality: 68.0
     developer_ergonomics: 58.3
-    discoverability: 76.8
-    operational_transparency: 42.1
-  previous_composite: 47.7
+    discoverability: 69.6
+    operational_transparency: 45.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.3
   provenance:
     agentic_access: derived
     contracts:
@@ -703,9 +866,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -713,11 +876,11 @@ score:
 screenshot: https://apis.io/screenshots/mistral/mistral-2026-06-20T185616.png
 security:
 - kind: authentication
-  name: Mistral Authentication
+  name: Mistral AI Authentication
   slug: mistral-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Mistral Domain Security
+  name: Mistral AI Domain Security
   slug: mistral-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: mistral

@@ -19,68 +19,52 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: true
+    spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
-api_count: 3
+  score: 11.8
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
-- baseURL: https://risc.googleapis.com
-  baseurl_source: spec
-  description: Programmatic access to Google Patents data via Google APIs.
-  name: Google Patents API
-  slug: google-patents-api
-- baseURL: https://risc.googleapis.com
-  baseurl_source: declared
-  description: The Repos API from Google Patents — 1 operation(s) for repos.
-  name: Google Patents Repos API
-  slug: google-patents-repos-api
-- baseURL: https://risc.googleapis.com
-  baseurl_source: declared
-  description: The V1Beta API from Google Patents — 2 operation(s) for v1beta.
-  name: Google Patents V1Beta API
-  slug: google-patents-v1beta-api
-artifact_total: 8
+- description: Google Patents publishes no REST API of its own. Its programmatic route is the Google Patents Public Datasets on BigQuery (patents-public-data), queried with SQL through the Google Cloud BigQuery API;
+  name: Google Patents Public Datasets
+  slug: google-patents-public-datasets
+artifact_total: 6
 common:
-- group: design
-  href: https://artifacts.apis.io/google-patents/rules/google-patents-rules.yml
+- group: start
   title: ''
-  type: Spectral
-  url: rules/google-patents-rules.yml
-- group: design
-  href: https://artifacts.apis.io/google-patents/json-ld/google-patents-context.jsonld
+  type: GettingStarted
+  url: https://developers.googleblog.com/getting-started-is-the-hardest-part-find-inspiration-with-apps-script-samples/
+- group: start
   title: ''
-  type: JSONLD
-  url: json-ld/google-patents-context.jsonld
-- group: design
-  href: https://artifacts.apis.io/google-patents/vocabulary/google-patents-vocabulary.yml
+  type: DeveloperPortal
+  url: https://developers.googleblog.com/
+- group: auth
   title: ''
-  type: Vocabulary
-  url: vocabulary/google-patents-vocabulary.yml
-- group: design
-  href: https://artifacts.apis.io/google-patents/data-model/google-patents-data-model.yml
+  type: Security
+  url: https://g.co/vrp
+- group: other
+  href: https://artifacts.apis.io/google-patents/vendors/google-patents-vendors.yml
   title: ''
-  type: DataModel
-  url: data-model/google-patents-data-model.yml
-- group: design
-  href: https://artifacts.apis.io/google-patents/conformance/google-patents-conformance.yml
-  title: ''
-  type: Conformance
-  url: conformance/google-patents-conformance.yml
+  type: Vendors
+  url: vendors/google-patents-vendors.yml
 - group: auth
   href: https://artifacts.apis.io/google-patents/well-known/google-patents-google-security.txt
   title: ''
@@ -100,30 +84,10 @@ common:
   title: ''
   type: TermsOfService
   url: https://policies.google.com/terms
-- group: auth
-  title: ''
-  type: Security
-  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
-- group: start
-  title: ''
-  type: Sandbox
-  url: https://play.google.com/console/about/
 - group: commercial
   title: ''
   type: PrivacyPolicy
   url: https://policies.google.com/privacy
-- group: start
-  title: ''
-  type: Login
-  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-939064257:1791850558360691
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://developers.google.com/
-- group: start
-  title: ''
-  type: DeveloperPortal
-  url: https://developers.googleblog.com/
 - group: auth
   href: https://artifacts.apis.io/google-patents/security/google-patents-vulnerability-disclosure.yml
   title: ''
@@ -138,16 +102,50 @@ common:
   title: ''
   type: Website
   url: https://patents.google.com/
+- group: commercial
+  href: https://artifacts.apis.io/google-patents/terms/google-patents-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-patents-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-patents/eligibility/google-patents-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-patents-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-patents/ai-preferences/google-patents-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-patents-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-patents/data-license/google-patents-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-patents-data-license.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://github.com/google/patents-public-data
+- group: build
+  title: ''
+  type: GitHubRepository
+  url: https://github.com/google/patents-public-data
+- group: company
+  title: ''
+  type: Blog
+  url: https://cloud.google.com/blog/topics/public-datasets/google-patents-public-datasets-connecting-public-paid-and-private-patent-data
 coverage:
-  checked: '2026-10-12'
-  detail: The Google Patents site returns only a JavaScript shell with no machine‑readable API specification.
+  checked: '2026-11-12'
+  detail: patents.google.com serves a search UI only (no openapi.json, llms.txt or agent card; developers.google.com/patents is a 404); bulk access is the BigQuery patents-public-data dataset, not a Google Patents API.
   evidence:
-  - status: 200
-    url: https://patents.google.com/
-  - status: 200
+  - status: 404
     url: https://developers.google.com/patents
-  reason: js-rendered-docs
-  state: unreadable
+  - status: 404
+    url: https://patents.google.com/openapi.json
+  - status: 200
+    url: https://github.com/google/patents-public-data
+  reason: no-developer-program
+  state: none
 created: '2026-10-12'
 description: Google Patents is a free public search engine provided by Google that allows users to search the full text of patents and patent applications from around the world. It aggregates data from multiple patent offices, offering advanced search filters, citation analysis, and the ability to view legal status and family information. The service is accessible via a web interface and supports programmatic access through Google’s broader APIs ecosystem, enabling developers to integrate patent data into their applications for research, analytics, and intellectual property management.
 json_schemas:
@@ -160,18 +158,18 @@ jsonld:
   property_count: 1
   slug: google-patents-context
 layout: provider
-modified: '2026-10-12'
+modified: '2026-11-12'
 name: Google Patents
 nav: Providers
 network: true
-overview: 'Google Patents is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Repos API, V1Beta API, and 1 more. Tagged areas include Company, Patents, Search, Intellectual Property, and Google.
+overview: 'Google Patents is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Patents, Search, Intellectual Property, and Google.
 
 
   The Google Patents catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Google Patents'' developer surface includes sandbox, documentation, and 16 more developer resources.'
-random_paper: 9
+  Google Patents'' developer surface includes getting-started guide, documentation, engineering blog, and 16 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -186,24 +184,41 @@ rules:
     warn: 1
   slug: google-patents-rules
 score:
-  band: emerging
-  composite: 25.6
+  band: thin
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.56
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 49.2
+    artifact_dirs: 21
+    catalog_earned: 44.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.9
+    catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
-    access_clarity: 27.6
-    contract_governance: 22.0
-    contract_quality: 19.0
-    developer_ergonomics: 22.6
-    discoverability: 58.9
-    operational_transparency: 5.3
-  previous_composite: 28.3
+    access_clarity: 27.7
+    contract_governance: 18.2
+    contract_quality: 9.9
+    developer_ergonomics: 33.3
+    discoverability: 62.5
+    operational_transparency: 14.3
+  previous_composite: 26.6
   provenance:
     conformance: derived
     contracts:
@@ -218,8 +233,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -229,7 +244,7 @@ security:
 - kind: domain-security
   name: Google Patents Domain Security
   slug: google-patents-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Google Patents Vulnerability Disclosure
   slug: google-patents-vulnerability-disclosure

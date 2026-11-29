@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 251
   human_in_the_loop: 10
@@ -580,6 +584,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/user/WowzaMediaSystems
+- group: commercial
+  href: https://artifacts.apis.io/wowza/terms/wowza-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wowza-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wowza/privacy/wowza-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wowza-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wowza/eligibility/wowza-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wowza-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wowza/data-license/wowza-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wowza-data-license.yml
 created: '2026-05-25'
 description: Wowza is a Denver, Colorado-based video streaming infrastructure provider that has been simplifying live and on-demand streaming since 2007. The platform spans three flagship products — Wowza Streaming Engine (a self-hosted, on-prem/cloud/edge media server supporting RTMP, RTSP, SRT, WebRTC, HLS, and MPEG-DASH), Wowza Video (a fully managed, cloud-based streaming platform with a v2.0 REST API for live streams, transcoders, stream sources, stream targets, schedules, real-time streams, videos, categories, viewer analytics, ingest data, engagement, popularity, and quality-of-experience monitoring), and Wowza Flowplayer (a commercial-grade HTML5 video player with iOS, tvOS, and Android SDKs, DRM, ad insertion, and 30+ modular plugins). Wowza powers over 200,000 streaming instances across 140 countries, serving security and surveillance, law enforcement, government and defense, sports and live events, smart cities, industrial monitoring, healthcare, and OTT customers. Developer surface
   includes a public OpenAPI 3.0 specification for Wowza Video, a Swagger-derived OpenAPI 3.0 specification for Wowza Streaming Engine's REST API (default base http://localhost:8087), a Java API for extending Streaming Engine via plugins, a Wowza IDE, Postman collections, and a large public WowzaMediaSystems GitHub organization of plugins, modules, sample apps, and language SDKs.
@@ -653,13 +677,13 @@ modified: '2026-05-25'
 name: Wowza
 nav: Providers
 network: true
-overview: 'Wowza publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advanced Token Authentication API, Analytics Engagement API, Analytics Ingest API, and 45 more. Tagged areas include Video, Streaming, Live Streaming, Video-on-Demand, and Transcoding.
+overview: 'Wowza publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Advanced Token Authentication API, Analytics Engagement API, Analytics Ingest API, and 45 more. Tagged areas include Video, Streaming, Live Streaming, Video-on-Demand, and Transcoding.
 
 
   The Wowza catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Wowza''s developer surface includes pricing, authentication, developer portal, documentation, API reference, signup flow, developer console, and 31 more developer resources.'
+  Wowza''s developer surface includes pricing, authentication, developer portal, documentation, API reference, signup flow, developer console, and 35 more developer resources.'
 plans:
 - name: Wowza Plans Pricing
   plan_count: 3
@@ -667,7 +691,7 @@ plans:
 - name: Wowza Price Estimates
   plan_count: 0
   slug: wowza-price-estimates
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Wowza Rate Limits
@@ -687,22 +711,39 @@ rules:
   slug: wowza-rules
 score:
   band: strong
-  composite: 57.9
+  composite: 58.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.03
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 26
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 80.9
     contract_governance: 13.6
-    contract_quality: 55.4
+    contract_quality: 56.7
     developer_ergonomics: 81.0
-    discoverability: 57.1
-    operational_transparency: 36.8
+    discoverability: 64.3
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -710,7 +751,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 58.2
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     contracts:
@@ -723,9 +764,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

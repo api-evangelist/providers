@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Zartico operates a public, anonymously readable GeoServer instance at geoserver.zartico.com serving OGC Web Services over its destination geospatial estate. The WMS 1.3.0 capabilities document adverti
@@ -157,6 +161,11 @@ common:
   title: ''
   type: ErrorCatalog
   url: errors/zartico-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/zartico/privacy/zartico-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zartico-privacy-policy.yml
 created: '2026-09-05'
 description: Zartico is a Salt Lake City based destination-intelligence software company, founded in 2019, that operates the Zartico Destination Operating System (ZDOS) for destination marketing and management organizations, states, airports, attractions and ski resorts. The platform fuses daily geolocation observations, credit-card spending data, lodging and short-term-rental data, event demand and DMO digital analytics into a single integrated data model, and surfaces it through the Z5 visualization suite, Event Pulse and visitor-journey modules. Zartico publishes no general-purpose developer portal or REST API reference; its public machine-readable surface is an anonymously readable OGC GeoServer estate (WMS 1.3.0, WFS 2.0.0, WCS 2.0.1) at geoserver.zartico.com and two Okta-hosted OpenID Connect / OAuth 2.0 authorization servers at login.zartico.com and platform.zartico.com. Customer-facing integration is inbound rather than outbound - Zartico is granted read access to a destination's
   Google Analytics, ad server and CRM, and deploys a per-client geolocation attribution pixel.
@@ -173,12 +182,12 @@ network: true
 overview: 'Zartico is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Travel, Tourism, Destination Marketing, and Location Intelligence.
 
 
-  Zartico''s developer surface includes support, engineering blog, signup flow, authentication, and 19 more developer resources.'
+  Zartico''s developer surface includes support, engineering blog, signup flow, authentication, and 20 more developer resources.'
 plans:
 - name: Zartico Plans Pricing
   plan_count: 0
   slug: zartico-plans-pricing
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Zartico Rate Limits
@@ -190,9 +199,20 @@ scopes:
   summary_line: 7 scopes
 score:
   band: emerging
-  composite: 20.0
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 17.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.31
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -200,13 +220,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 20.0
+    operational_transparency: 4.8
+  previous_composite: 19.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -215,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

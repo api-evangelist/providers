@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
@@ -238,6 +242,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/delos-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/delos/terms/delos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/delos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/delos/privacy/delos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/delos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/delos/eligibility/delos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/delos-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/delos/ai-preferences/delos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/delos-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/delos/data-license/delos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/delos-data-license.yml
 created: '2026-08-12'
 description: Delos Living LLC is a New York-based wellness real estate and technology company that applies building science and evidence-based research to indoor environments across commercial, residential, hospitality, education, senior living and transportation. Delos is the founder of the WELL Building Standard (now administered by the International WELL Building Institute) and co-founder of the Well Living Lab with Mayo Clinic. Its product line spans Intellipure advanced air purification, indoor environmental quality (IEQ) sensing, the Stay Well hospitality program, and WellCube — a connected system of localized air purifiers and multi-sensor devices for the modern office, backed by the "Cloud BE" / Darwin Cloud platform that handles installations, products, device actions and account federation.
 image: https://a-us.storyblok.com/f/1016757/200x62/8b73c5475d/logo_delos_layer_1.svg
@@ -246,18 +275,18 @@ modified: '2026-09-16'
 name: Delos
 nav: Providers
 network: true
-overview: 'Delos publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Admin/installations API, Admin/products API, and 8 more. Tagged areas include wellness-real-estate, Indoor Air Quality, indoor-environmental-quality, IoT, and Smart Buildings.
+overview: 'Delos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Actions API, Admin/installations API, Admin/products API, and 8 more. Tagged areas include Wellness Real Estate, Indoor Air Quality, Indoor Environmental Quality, IoT, and Smart Buildings.
 
 
   The Delos catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Delos'' developer surface includes documentation, API reference, support, engineering blog, authentication, and 22 more developer resources.'
+  Delos'' developer surface includes documentation, API reference, support, engineering blog, authentication, and 27 more developer resources.'
 plans:
 - name: Delos Plans Pricing
   plan_count: 0
   slug: delos-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Delos Rate Limits
@@ -277,9 +306,26 @@ rules:
   slug: delos-rules
 score:
   band: thin
-  composite: 35.2
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.63
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -287,12 +333,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 49.5
     developer_ergonomics: 37.5
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -300,7 +346,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 35.2
+  previous_composite: 37.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -316,9 +362,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -343,16 +389,16 @@ skills:
   slug: delos-invite-user-to-product
 slug: delos
 tags:
-- wellness-real-estate
+- Wellness Real Estate
 - Indoor Air Quality
-- indoor-environmental-quality
+- Indoor Environmental Quality
 - IoT
 - Smart Buildings
 - Building Automation
 - Air Purification
-- environmental-sensors
+- Environmental Sensors
 - Commercial Real Estate
-- healthy-buildings
+- Healthy Buildings
 - Hospitality
 - ESG
 website: https://delos.com/

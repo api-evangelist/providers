@@ -12,40 +12,44 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 46.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 190
+- acting_count: 188
   human_in_the_loop: 0
-  name: Adako Ai Agentic Access
+  name: Adako Agentic Access
   operation_count: 235
   slug: adako-ai-agentic-access
-  summary_line: 235 operations · 190 acting
+  summary_line: 235 operations · 188 acting
 api_count: 1
 apis:
 - baseURL: https://adako.ai
@@ -83,7 +87,7 @@ apis:
   description: The TikTok Ads API from Adako — 30 operation(s) for tiktok ads.
   name: Adako TikTok Ads API
   slug: adako-ai-tiktok-ads-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/adako-ai/agentic-access/adako-ai-agentic-access.yml
@@ -220,6 +224,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://adako.ai/sign-up
+- group: commercial
+  href: https://artifacts.apis.io/adako-ai/terms/adako-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adako-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adako-ai/privacy/adako-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adako-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adako-ai/eligibility/adako-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adako-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adako-ai/ai-preferences/adako-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adako-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adako-ai/data-license/adako-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adako-ai-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -231,6 +260,14 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: Adako provides an MCP server that connects AI agents like Claude, ChatGPT, and Cursor to major advertising platforms such as Google Ads, Meta Ads, LinkedIn Ads, and ChatGPT Ads. It offers free audits, transparent fix proposals, and a REST API for seamless integration, enabling advertisers to automate ad operations and improve ROI through AI-driven insights.
+finops:
+- has_sources: true
+  method: derived
+  name: Adako Finops
+  primary_unit: seat
+  service_category: ''
+  slug: adako-ai-finops
+  template: false
 image: https://adako.ai/opengraph-image.png
 json_schemas:
 - name: SuccessEnvelope
@@ -252,18 +289,18 @@ modified: '2026-10-31'
 name: Adako
 nav: Providers
 network: true
-overview: 'Adako publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Adako API, ChatGPT Ads API, Discovery API, and 4 more. Tagged areas include Advertising, Artificial Intelligence, Marketing, MCP, and Automation.
+overview: 'Adako publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Adako API, ChatGPT Ads API, Discovery API, and 4 more. Tagged areas include Advertising, Artificial Intelligence, Marketing, MCP, and Automation.
 
 
   The Adako catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Adako''s developer surface includes authentication, API reference, documentation, pricing, engineering blog, getting-started guide, and 23 more developer resources.'
+  Adako''s developer surface includes authentication, API reference, documentation, pricing, engineering blog, getting-started guide, and 28 more developer resources.'
 plans:
-- name: Adako Ai Plans Pricing
+- name: Adako Plans Pricing
   plan_count: 4
   slug: adako-ai-plans-pricing
-random_paper: 15
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -278,24 +315,47 @@ rules:
     warn: 1
   slug: adako-ai-rules
 score:
-  band: developing
-  composite: 44.1
+  band: strong
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 55.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.18
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 74.8
+    artifact_dirs: 33
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.8
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 64.6
-    developer_ergonomics: 29.2
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 52.9
+    contract_quality: 72.1
+    developer_ergonomics: 44.6
+    discoverability: 83.9
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,25 +371,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Adako Ai Authentication
+  name: Adako Authentication
   slug: adako-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Adako Ai Domain Security
+  name: Adako Domain Security
   slug: adako-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Adako Ai Vulnerability Disclosure
+  name: Adako Vulnerability Disclosure
   slug: adako-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.1
-  scored_at: '2026-11-06'
+  score: 50.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
-  name: Benjipays Com Agentic Access
-  operation_count: 57
+  name: Benji Pays Agentic Access
+  operation_count: 56
   slug: benjipays-com-agentic-access
-  summary_line: 57 operations · 23 acting
+  summary_line: 56 operations · 23 acting
 api_count: 2
 apis:
 - baseURL: https://api.benjipays.com
@@ -150,8 +154,13 @@ apis:
   description: Authentication verification and testing endpoints
   name: Benji Pays Whoami API
   slug: benjipays-com-whoami-api
-artifact_total: 42
+artifact_total: 65
 common:
+- group: other
+  href: https://artifacts.apis.io/benjipays-com/capabilities/benjipays-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/benjipays-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/benjipays-com/agentic-access/benjipays-com-agentic-access.yml
   title: ''
@@ -317,16 +326,63 @@ common:
   title: ''
   type: Roadmap
   url: https://feedback.benjipays.com/roadmap
+- group: commercial
+  href: https://artifacts.apis.io/benjipays-com/terms/benjipays-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/benjipays-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/benjipays-com/privacy/benjipays-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/benjipays-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/benjipays-com/compliance/benjipays-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/benjipays-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/benjipays-com/eligibility/benjipays-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/benjipays-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/benjipays-com/ai-preferences/benjipays-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/benjipays-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/benjipays-com/data-license/benjipays-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/benjipays-com-data-license.yml
 created: '2026-11-02'
 description: Benji Pays connects QuickBooks Online, QuickBooks Desktop, Xero, and Business Central to Benji Payments and other gateways so invoice payments post to your books automatically. Not a general ledger. Benji Pays is invoice-to-cash software that sits between your accounting system and your payment rails, automating collections for managed service providers.
+finops:
+- has_sources: true
+  method: derived
+  name: Benji Pays Finops
+  primary_unit: ''
+  service_category: ''
+  slug: benjipays-com-finops
+  template: true
 image: https://benjipays.com/wp-content/uploads/2026/10/benji-mark-512.png
 json_schemas:
 - name: BillingResponse
   property_count: 2
   slug: benjipays-com-billing-response
+- name: CreateAppliedPaymentLinkResponse
+  property_count: 2
+  slug: benjipays-com-create-applied-payment-link-response
 - name: CreatePartnerResponse
   property_count: 1
   slug: benjipays-com-create-partner-response
+- name: CreateTransactionResponse
+  property_count: 2
+  slug: benjipays-com-create-transaction-response
+- name: CreateUnappliedPaymentLinkResponse
+  property_count: 2
+  slug: benjipays-com-create-unapplied-payment-link-response
 - name: CustomerNoteComment
   property_count: 11
   slug: benjipays-com-customer-note-comment
@@ -339,18 +395,75 @@ json_schemas:
 - name: EchoResponse
   property_count: 3
   slug: benjipays-com-echo-response
+- name: GetCustomerResponse
+  property_count: 1
+  slug: benjipays-com-get-customer-response
+- name: GetEmailResponse
+  property_count: 1
+  slug: benjipays-com-get-email-response
+- name: GetInvoiceResponse
+  property_count: 1
+  slug: benjipays-com-get-invoice-response
+- name: GetPlanResponse
+  property_count: 1
+  slug: benjipays-com-get-plan-response
+- name: ListAccountingAccountsResponse
+  property_count: 2
+  slug: benjipays-com-list-accounting-accounts-response
+- name: ListAutoprocessingForecastResponse
+  property_count: 2
+  slug: benjipays-com-list-autoprocessing-forecast-response
+- name: ListCustomersResponse
+  property_count: 2
+  slug: benjipays-com-list-customers-response
+- name: ListEmailsResponse
+  property_count: 2
+  slug: benjipays-com-list-emails-response
+- name: ListInvoicesResponse
+  property_count: 2
+  slug: benjipays-com-list-invoices-response
+- name: ListOrganizationGatewayCapabilitiesResponse
+  property_count: 2
+  slug: benjipays-com-list-organization-gateway-capabilities-response
+- name: ListOrganizationGatewaysResponse
+  property_count: 1
+  slug: benjipays-com-list-organization-gateways-response
+- name: ListOrganizationUsersResponse
+  property_count: 2
+  slug: benjipays-com-list-organization-users-response
 - name: ListOrganizationsResponse
   property_count: 2
   slug: benjipays-com-list-organizations-response
+- name: ListPaymentMethodRequestsResponse
+  property_count: 2
+  slug: benjipays-com-list-payment-method-requests-response
+- name: ListPlansResponse
+  property_count: 2
+  slug: benjipays-com-list-plans-response
+- name: ListTransactionsResponse
+  property_count: 2
+  slug: benjipays-com-list-transactions-response
 - name: OrganizationProfileResponse
   property_count: 1
   slug: benjipays-com-organization-profile-response
 - name: OrganizationSettingsResponse
   property_count: 1
   slug: benjipays-com-organization-settings-response
+- name: PaymentMethodRequest
+  property_count: 8
+  slug: benjipays-com-payment-method-request
 - name: PaymentMethodWithMandate
   property_count: 25
   slug: benjipays-com-payment-method-with-mandate
+- name: ResendTransactionReceiptResponse
+  property_count: 2
+  slug: benjipays-com-resend-transaction-receipt-response
+- name: RetryChargeAccountingResponse
+  property_count: 2
+  slug: benjipays-com-retry-charge-accounting-response
+- name: UpdateCustomerSettingsBody
+  property_count: 3
+  slug: benjipays-com-update-customer-settings-body
 - name: UsageResponse
   property_count: 2
   slug: benjipays-com-usage-response
@@ -371,21 +484,21 @@ modified: '2026-11-02'
 name: Benji Pays
 nav: Providers
 network: true
-overview: 'Benji Pays publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting Accounts API, Autoprocessing API, Billing API, and 17 more. Tagged areas include Payments, Accounting, Integration, QuickBooks, and Xero.
+overview: 'Benji Pays publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accounting Accounts API, Autoprocessing API, Billing API, and 17 more. Tagged areas include Payments, Accounting, Integration, QuickBooks, and Xero.
 
 
   The Benji Pays catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Benji Pays'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 29 more developer resources.'
+  Benji Pays'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 36 more developer resources.'
 plans:
-- name: Benjipays Com Plans Pricing
+- name: Benji Pays Plans Pricing
   plan_count: 4
   slug: benjipays-com-plans-pricing
-random_paper: 9
+random_paper: 3
 rate_limits:
 - limit_count: 2
-  name: Benjipays Com Rate Limits
+  name: Benji Pays Rate Limits
   slug: benjipays-com-rate-limits
 rules:
 - authorship: generated
@@ -401,27 +514,52 @@ rules:
     warn: 14
   slug: benjipays-com-rules
 scopes:
-- name: Benjipays Com Scopes
+- name: Benji Pays Scopes
   scope_count: 0
   slug: benjipays-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 52.7
+  band: exemplar
+  composite: 70.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.43
+      facet: regulatory
+      mean: 19.5
+      score: 35.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 66.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.65
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 41
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 73.5
-    developer_ergonomics: 34.5
-    discoverability: 65.8
-    operational_transparency: 36.8
+    contract_quality: 82.5
+    developer_ergonomics: 57.1
+    discoverability: 86.7
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 70.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -436,26 +574,26 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 29.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 security:
 - kind: authentication
-  name: Benjipays Com Authentication
+  name: Benji Pays Authentication
   slug: benjipays-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Benjipays Com Domain Security
+  name: Benji Pays Domain Security
   slug: benjipays-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Benjipays Com Trust Center
+  name: Benji Pays Trust Center
   slug: benjipays-com-trust-center
-  summary_line: SOC 2, PCI DSS, GDPR
+  summary_line: PCI DSS, GDPR
 slug: benjipays-com
 tags:
 - Payments

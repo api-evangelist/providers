@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -63,6 +67,20 @@ apis:
   baseurl_source: declared
   description: The Messages API from Pushwoosh — 4 operation(s) for messages.
   name: Pushwoosh Messages API
+  phrasing_intents:
+  - id: createMessage
+    intent: Create a message (deprecated)
+    question: Can I still create a message with the older createMessage endpoint?
+  - id: createTargetedMessage
+    intent: Send a targeted message
+    question: How do I send a message to a specific user or group?
+  - id: deleteMessage
+    intent: Delete a queued message
+    question: Can I delete a message that is still queued?
+  - id: getMessageDetails
+    intent: Get a message's details
+    question: How do I see the details of a message I sent?
+  phrasing_ops: 4
   slug: pushwoosh-messages-api
 artifact_total: 15
 collections:
@@ -123,6 +141,11 @@ common:
   title: ''
   type: Blog
   url: https://www.pushwoosh.com/blog/
+- group: other
+  href: https://artifacts.apis.io/pushwoosh/compliance/pushwoosh-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pushwoosh-compliance.yml
 created: '2026-05-08'
 description: Pushwoosh is a customer engagement platform offering push notifications, in-app messaging, email, SMS, and Live Activities for mobile and web. Strong segmentation and journey-builder.
 finops:
@@ -143,18 +166,18 @@ modified: '2026-05-08'
 name: Pushwoosh
 nav: Providers
 network: true
-overview: 'Pushwoosh publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Messages API, and 4 more. Tagged areas include Notification, Push, Email, SMS, and Multi-Channel.
+overview: 'Pushwoosh publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Messages API, and 4 more. Tagged areas include Notification, Push, Email, SMS, and Multi-Channel.
 
 
   The Pushwoosh catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pushwoosh''s developer surface includes engineering blog and 10 more developer resources.'
+  Pushwoosh''s developer surface includes engineering blog and 11 more developer resources.'
 plans:
 - name: Pushwoosh Plans Pricing
   plan_count: 1
   slug: pushwoosh-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Pushwoosh Rate Limits
@@ -174,9 +197,26 @@ rules:
   slug: pushwoosh-rules
 score:
   band: emerging
-  composite: 22.2
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.43
+      facet: regulatory
+      mean: 20.4
+      score: 4.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.44
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 40.5
     catalog_earned_first_party: 0.0
     catalog_gap: 74.5
@@ -184,13 +224,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 41.0
+    contract_quality: 46.7
     developer_ergonomics: 11.9
     discoverability: 66.7
-    operational_transparency: 7.9
-  previous_composite: 22.2
+    operational_transparency: 9.5
+  previous_composite: 23.4
   provenance:
     agentic_access: derived
     contracts:
@@ -204,9 +244,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 9.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Btcmarkets Agentic Access
+  name: BTC Markets Agentic Access
   operation_count: 35
   slug: btcmarkets-agentic-access
   summary_line: 35 operations · 8 acting
@@ -59,16 +63,19 @@ apis:
   slug: btcmarkets-batch-order-apis-api
 - baseURL: https://api.btcmarkets.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Fund Management APIs API from BTC Markets — 9 operation(s) for fund management apis.
   name: BTC Markets Fund Management APIs API
   slug: btcmarkets-fund-management-apis-api
 - baseURL: https://api.btcmarkets.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Market Data APIs API from BTC Markets — 7 operation(s) for market data apis.
   name: BTC Markets Market Data APIs API
   slug: btcmarkets-market-data-apis-api
 - baseURL: https://api.btcmarkets.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Misc APIs API from BTC Markets — 1 operation(s) for misc apis.
   name: BTC Markets Misc APIs API
   slug: btcmarkets-misc-apis-api
@@ -89,6 +96,11 @@ apis:
   slug: btcmarkets-trade-apis-api
 artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/btcmarkets/capabilities/btcmarkets-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/btcmarkets-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/btcmarkets/rate-limits/btcmarkets-rate-limits.yml
   title: ''
@@ -247,6 +259,26 @@ common:
   title: ''
   type: Support
   url: https://support.btcmarkets.net/
+- group: commercial
+  href: https://artifacts.apis.io/btcmarkets/terms/btcmarkets-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/btcmarkets-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/btcmarkets/privacy/btcmarkets-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/btcmarkets-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/btcmarkets/compliance/btcmarkets-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/btcmarkets-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/btcmarkets/eligibility/btcmarkets-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/btcmarkets-eligibility.yml
 created: '2026-10-13'
 description: BTC Markets is an Australian cryptocurrency exchange. Its public v3 REST API at api.btcmarkets.net covers market data (markets, tickers, order books, trades, candles), trading (orders, batch orders, trades), funding (deposits, withdrawals, transfers, addresses) and account data (balances, fees, transactions, reports), with a WebSocket feed at wss://socket.btcmarkets.net/v2 and a FIX API.
 image: https://assets.btcmarkets.net/images/marketing/og-images/og-default.jpg
@@ -279,17 +311,17 @@ modified: '2026-10-13'
 name: BTC Markets
 nav: Providers
 network: true
-overview: 'BTC Markets publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account APIs API, Batch Order APIs API, Fund Management APIs API, and 5 more. Tagged areas include Company, Cryptocurrency, Exchange, Trading, and Market Data.
+overview: 'BTC Markets publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account APIs API, Batch Order APIs API, Fund Management APIs API, and 5 more. Tagged areas include Company, Cryptocurrency, Exchange, Trading, and Market Data.
 
 
   The BTC Markets catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BTC Markets'' developer surface includes pricing, documentation, engineering blog, support, and 30 more developer resources.'
-random_paper: 16
+  BTC Markets'' developer surface includes pricing, documentation, engineering blog, support, and 35 more developer resources.'
+random_paper: 6
 rate_limits:
 - limit_count: 8
-  name: Btcmarkets Rate Limits
+  name: BTC Markets Rate Limits
   slug: btcmarkets-rate-limits
 rules:
 - authorship: generated
@@ -306,22 +338,39 @@ rules:
   slug: btcmarkets-rules
 score:
   band: developing
-  composite: 40.7
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.08
+      facet: regulatory
+      mean: 20.6
+      score: 27.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.94
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.8
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 63.5
-    developer_ergonomics: 15.5
-    discoverability: 66.1
-    operational_transparency: 47.4
+    contract_quality: 69.2
+    developer_ergonomics: 23.8
+    discoverability: 76.8
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -329,7 +378,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 49.5
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -344,25 +393,25 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/btcmarkets/btcmarkets-2026-11-03T122710.png
 security:
 - kind: domain-security
-  name: Btcmarkets Domain Security
+  name: BTC Markets Domain Security
   slug: btcmarkets-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Btcmarkets Vulnerability Disclosure
+  name: BTC Markets Vulnerability Disclosure
   slug: btcmarkets-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Btcmarkets Trust Center
+  name: BTC Markets Trust Center
   slug: btcmarkets-trust-center
   summary_line: ISO 27001
 slug: btcmarkets

@@ -14,41 +14,108 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
-    spec_presence: false
+    spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
-api_count: 1
+  score: 22.8
+  scored_at: '2026-11-28'
+api_count: 2
 apis:
 - description: The Nominal Core REST API (Conjure-generated) for test data storage, ingest, streaming, compute, and asset/run/checklist management.
   name: Nominal Core API
   slug: nominal-core-api
-artifact_total: 5
+- baseURL: https://api.gov.nominal.io
+  baseurl_source: declared
+  description: 'Nominal API as documented publicly: 52 operations. Contract generated from the documentation by API Evangelist (2026-11-09); not the provider''s own document.'
+  name: Nominal API
+  slug: nominal-api
+artifact_total: 18
 common:
+- group: agent
+  href: https://artifacts.apis.io/nominal/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/nominal/rules/nominal-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/nominal-rules.yml
+- group: design
+  href: https://artifacts.apis.io/nominal/json-ld/nominal-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/nominal-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/nominal/vocabulary/nominal-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/nominal-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/nominal/data-model/nominal-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/nominal-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/nominal/security/nominal-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/nominal-trust-center.yml
+- group: operate
+  href: https://artifacts.apis.io/nominal/lifecycle/nominal-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/nominal-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/nominal/hosts/nominal-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nominal-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/nominal/integrations/nominal-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/nominal-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/nominal/vendors/nominal-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/nominal-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://nominal.io/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://docs.nominal.io/privacy-policy
 - group: company
   title: ''
   type: Website
-  url: https://www.nominal.io
+  url: https://nominal.io
 - group: start
   title: ''
   type: DeveloperPortal
@@ -149,9 +216,46 @@ common:
   title: ''
   type: DomainSecurity
   url: security/nominal-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/nominal/compliance/nominal-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nominal-compliance.yml
+coverage:
+  checked: '2026-11-09'
+  detail: Documentation pages require login via Okta, blocking access to API specs.
+  evidence:
+  - status: 200
+    url: https://docs.nominal.io/api-reference
+  reason: auth-required
+  state: gated
 created: '2026-07-17'
 description: Nominal is the unified software suite for testing and operating advanced hardware — flight systems, satellites, robotics, energy, and other mission-critical engineering programs. Nominal Core is a collaborative workspace that captures, monitors, and analyzes multimodal test data (telemetry, logs, video, and simulation results) across datasets, runs, assets, channels, workbooks, and checklists, while Nominal Connect runs at the edge to read from and write to instruments in real time from Python. Nominal exposes an open Conjure-based REST API at api.gov.nominal.io/api, with first-party SDKs for Python, Rust (and the nom CLI), Go, and LabVIEW, plus a documentation MCP server for AI clients. Backed by Founders Fund, General Catalyst, Lightspeed Venture Partners, and Lux Capital.
 image: https://nominal.io/favicon.ico
+json_schemas:
+- name: PostApiComputeV2ComputeBatchRequest
+  property_count: 1
+  slug: nominal-post-api-compute-v2-compute-batch-request
+- name: PostApiComputeV2ComputeParameterizedRequest
+  property_count: 5
+  slug: nominal-post-api-compute-v2-compute-parameterized-request
+- name: PostApiComputeV2ComputewithunitsRequest
+  property_count: 4
+  slug: nominal-post-api-compute-v2-computewithunits-request
+- name: PostComputeV2ComputeParameterizedRequest
+  property_count: 19
+  slug: nominal-post-compute-v2-compute-parameterized-request
+- name: PostComputeV2ComputeRequest
+  property_count: 24
+  slug: nominal-post-compute-v2-compute-request
+- name: PutApiDataSourceConnectionV1ConnectionRidRequest
+  property_count: 9
+  slug: nominal-put-api-data-source-connection-v1-connection-rid-request
+jsonld:
+- class_count: 53
+  name: Nominal Context
+  property_count: 59
+  slug: nominal-context
 layout: provider
 mcp_servers:
 - description: Nominal's hosted documentation MCP server for AI clients (Claude Code, Cursor, etc.). Serves the Nominal docs corpus over MCP so agents can retrieve product, SDK, and API-reference guidance. This is a
@@ -161,33 +265,66 @@ modified: '2026-07-20'
 name: Nominal
 nav: Providers
 network: true
-overview: 'Nominal is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Deep Tech, Test and Measurement, Hardware, and Aerospace.
+overview: 'Nominal is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Deep Tech, Test and Measurement, Hardware, and Aerospace.
 
 
-  Nominal''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, CLI, authentication, and 16 more developer resources.'
-random_paper: 6
+  The Nominal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Nominal''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, CLI, authentication, and 29 more developer resources.'
+random_paper: 22
+rules:
+- authorship: generated
+  effective_rule_count: 86
+  extends:
+  - spectral:oas
+  name: Nominal API Rules
+  rule_count: 45
+  severity_counts:
+    error: 39
+    hint: 0
+    info: 1
+    warn: 5
+  slug: nominal-rules
 score:
-  band: thin
-  composite: 32.5
+  band: developing
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 45.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.86
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 37.0
+    artifact_dirs: 28
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.0
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 18.2
-    contract_quality: 0.0
-    developer_ergonomics: 59.5
-    discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 32.5
+    access_clarity: 36.2
+    contract_governance: 35.6
+    contract_quality: 30.1
+    developer_ergonomics: 61.3
+    discoverability: 75.0
+    operational_transparency: 50.0
+  previous_composite: 46.9
   provenance:
     conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -197,9 +334,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -219,6 +356,16 @@ security:
   name: Nominal Trust Center
   slug: nominal-trust-center
   summary_line: SOC 2 Type II, CMMC Level 1, CMMC Level 2 Self-Assessment, NIST 800-171 (SPRS submission)
+skill_count: 4
+skills:
+- name: nominal-compute-graph-with-units
+  slug: nominal-compute-graph-with-units
+- name: nominal-create-and-retrieve-connection
+  slug: nominal-create-and-retrieve-connection
+- name: nominal-create-and-retrieve-extractor
+  slug: nominal-create-and-retrieve-extractor
+- name: nominal-submit-and-retrieve-compute
+  slug: nominal-submit-and-retrieve-compute
 slug: nominal
 tags:
 - Company
@@ -231,5 +378,5 @@ tags:
 - Industrial Data
 - Data Platform
 - SDK
-website: https://www.nominal.io
+website: https://nominal.io
 ---

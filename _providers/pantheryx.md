@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Relesium direct-to-consumer storefront (a PanTheryx consumer brand, named on pantheryx.com/consumer-brands/) exposes a Universal Commerce Protocol shopping service over MCP. An anonymous POST of t
@@ -130,6 +134,26 @@ common:
   title: ''
   type: OAuthScopes
   url: scopes/pantheryx-scopes.yml
+- group: commercial
+  href: https://artifacts.apis.io/pantheryx/terms/pantheryx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pantheryx-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pantheryx/privacy/pantheryx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pantheryx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pantheryx/eligibility/pantheryx-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pantheryx-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pantheryx/ai-preferences/pantheryx-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pantheryx-ai-preferences.yml
 created: '2026-08-26'
 description: 'PanTheryx, Inc. is a Boulder, Colorado nutrition and biotechnology company, founded in 2007, that commercializes bovine colostrum-based products for human and animal health. Its proprietary ColostrumOne ingredient underpins DiaResQ, a Food for Special Dietary Use for acute infectious diarrhea, alongside the consumer brands Relesium, Life''s First Naturals and TruBiotics (acquired from Bayer HealthCare). PanTheryx sells physical nutrition products and publishes no developer program, OpenAPI, SDK or API reference of any kind; its corporate site is a WordPress marketing and news property. It does, however, operate two Shopify-hosted direct-to-consumer storefronts that expose a live, anonymous agentic-commerce surface: both relesium.com and lifesfirstnaturals.com serve an llms.txt, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, and a working MCP endpoint at /api/ucp/mcp answering tools/list with 13 catalog, cart, checkout and order tools.'
 image: https://pantheryx.com/wp-content/uploads/2020/08/logo.svg
@@ -148,26 +172,37 @@ network: true
 overview: 'PanTheryx is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Nutrition, Biotechnology, Life Sciences, and Consumer Health.
 
 
-  PanTheryx''s developer surface includes engineering blog, support, authentication, and 14 more developer resources.'
+  PanTheryx''s developer surface includes engineering blog, support, authentication, and 18 more developer resources.'
 plans:
-- name: Pantheryx Plans Pricing
+- name: PanTheryx Plans Pricing
   plan_count: 0
   slug: pantheryx-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Pantheryx Rate Limits
+  name: PanTheryx Rate Limits
   slug: pantheryx-rate-limits
 scopes:
-- name: Pantheryx Scopes
+- name: PanTheryx Scopes
   scope_count: 4
   slug: pantheryx-scopes
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 21.2
+  composite: 22.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 19.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.2
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -175,13 +210,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 20.8
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 21.2
+  previous_composite: 22.2
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -191,9 +226,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -202,11 +237,11 @@ score:
 screenshot: https://apis.io/screenshots/pantheryx/pantheryx-2026-09-02T150905.png
 security:
 - kind: authentication
-  name: Pantheryx Authentication
+  name: PanTheryx Authentication
   slug: pantheryx-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Pantheryx Domain Security
+  name: PanTheryx Domain Security
   slug: pantheryx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

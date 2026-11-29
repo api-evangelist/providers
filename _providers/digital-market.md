@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,17 +35,31 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
 - group: other
+  href: https://artifacts.apis.io/digital-market/hosts/digital-market-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/digital-market-hosts.yml
+- group: other
   title: ''
   type: ParentCompany
   url: https://apis.io/providers/agile-software/
+coverage:
+  checked: '2026-11-25'
+  detail: Digital Market was acquired by Agile Software and runs no host of its own; the only name-matching domain, digitalmarket.org, is an unrelated organisation and was not adopted, and digitalmarket.com did not answer.
+  evidence:
+  - status: 0
+    url: https://www.digitalmarket.com/
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Digital Market was an enterprise-software company that built electronic-components B2B commerce software, backed by Trinity Ventures. It was acquired by Agile Software and no longer operates as an independent provider. It is not an API provider and publishes no live developer surface, documentation, or specifications; this profile is retained in the API Evangelist network as a historical portfolio record rather than an active, enrichable API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/digital-market.png
@@ -52,12 +69,12 @@ name: Digital Market
 nav: Providers
 network: true
 overview: Digital Market is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise Software, E-Commerce, Electronic Components, and B2B.
-random_paper: 7
+random_paper: 19
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 1
+    artifact_dirs: 3
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -81,14 +98,15 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

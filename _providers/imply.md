@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for Imply Polaris, the managed Apache Druid DBaaS. Manage tables, files, streaming/batch ingestion jobs, SQL and native queries, dashboards, data cubes, alerts, collections, API keys, network
@@ -192,6 +196,31 @@ common:
   title: ''
   type: Compliance
   url: https://imply.io/trust-center
+- group: commercial
+  href: https://artifacts.apis.io/imply/terms/imply-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/imply-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/imply/compliance/imply-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/imply-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/imply/eligibility/imply-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/imply-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/imply/ai-preferences/imply-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/imply-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/imply/data-license/imply-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/imply-data-license.yml
 created: '2026-07-17'
 description: Imply is the real-time analytics company founded by the original creators of Apache Druid. Its flagship product, Imply Polaris, is a fully managed database-as-a-service for building real-time analytics applications at scale, offering a REST API to manage tables, files, streaming and batch ingestion, SQL and native queries, dashboards, alerts, collections, and access control. Imply also provides Imply Enterprise and Hybrid for self-managed Apache Druid deployments, backed by SOC 2 Type II, ISO 27001, and HIPAA compliance.
 finops:
@@ -211,7 +240,7 @@ network: true
 overview: 'Imply is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Real-Time Analytics, Database, and Apache Druid.
 
 
-  Imply''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 25 more developer resources.'
+  Imply''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Imply Plans Pricing
   plan_count: 10
@@ -219,12 +248,23 @@ plans:
 - name: Imply Price Estimates
   plan_count: 0
   slug: imply-price-estimates
-random_paper: 3
+random_paper: 9
 score:
   band: developing
-  composite: 49.5
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 45.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.93
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 25
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -232,13 +272,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 69.0
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 49.5
+    operational_transparency: 42.9
+  previous_composite: 48.9
   provenance:
     conformance: first-party
   regulatory:
@@ -255,8 +295,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

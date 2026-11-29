@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-11-06'
+  score: 50.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 120
   human_in_the_loop: 1
@@ -113,8 +117,8 @@ apis:
     question: Which cloud credentials are saved on my Lucid account?
   phrasing_ops: 50
   slug: lucid-cloud-api
-- baseURL: https://api.lucid.co
-  baseurl_source: declared
+- baseURL: https://data.lucid.app
+  baseurl_source: contract
   description: Create, retrieve, update, and delete collections within a data source. A collection is a named group of data items that share a common schema (similar to a database table).
   name: Lucid Collection API
   phrasing_intents:
@@ -144,8 +148,8 @@ apis:
     question: How do I attach a metadata collection to an existing collection?
   phrasing_ops: 8
   slug: lucid-collection-api
-- baseURL: https://api.lucid.co
-  baseurl_source: declared
+- baseURL: https://data.lucid.app
+  baseurl_source: contract
   description: Read and update metadata properties on a collection, such as display name and configuration.
   name: Lucid Collection Properties API
   phrasing_intents:
@@ -160,8 +164,8 @@ apis:
     question: Can I remove specific properties from a collection?
   phrasing_ops: 3
   slug: lucid-collection-properties-api
-- baseURL: https://api.lucid.co
-  baseurl_source: declared
+- baseURL: https://mlai.lucid.app
+  baseurl_source: contract
   description: The CreateDiagram API from Lucid — 1 operation(s) for creatediagram.
   name: Lucid Create Diagram API
   phrasing_intents:
@@ -170,8 +174,8 @@ apis:
     question: Can Lucid turn Mermaid code into a diagram image?
   phrasing_ops: 1
   slug: lucid-creatediagram-api
-- baseURL: https://api.lucid.co
-  baseurl_source: declared
+- baseURL: https://data.lucid.app
+  baseurl_source: contract
   description: Create, retrieve, update, and delete individual data items within a collection. A data item is a single record conforming to the collection's schema.
   name: Lucid Data Item API
   phrasing_intents:
@@ -201,8 +205,8 @@ apis:
     question: How do I change the values of one specific item in a collection?
   phrasing_ops: 11
   slug: lucid-data-item-api
-- baseURL: https://api.lucid.co
-  baseurl_source: declared
+- baseURL: https://data.lucid.app
+  baseurl_source: contract
   description: Manage access grants on data sets to control which users or applications can read or write data.
   name: Lucid Data Set Grant API
   phrasing_intents:
@@ -220,8 +224,8 @@ apis:
     question: How do I share a data set with another user or team?
   phrasing_ops: 4
   slug: lucid-data-set-grant-api
-- baseURL: https://api.lucid.co
-  baseurl_source: declared
+- baseURL: https://data.lucid.app
+  baseurl_source: contract
   description: Read and update metadata properties on a data set, such as display name and configuration.
   name: Lucid Data Set Properties API
   phrasing_intents:
@@ -236,8 +240,8 @@ apis:
     question: Can I remove selected properties from a data set?
   phrasing_ops: 3
   slug: lucid-data-set-properties-api
-- baseURL: https://api.lucid.co
-  baseurl_source: declared
+- baseURL: https://data.lucid.app
+  baseurl_source: contract
   description: Create, retrieve, update, and delete data sources within a data set. A data source represents an external system whose data is synced into Lucid.
   name: Lucid Data Source API
   phrasing_intents:
@@ -490,8 +494,8 @@ apis:
     question: How do I generate a shareable link to a Lucid folder?
   phrasing_ops: 4
   slug: lucid-folders-sharing-api
-- baseURL: https://api.lucid.co
-  baseurl_source: declared
+- baseURL: https://users.lucid.app/scim/v2
+  baseurl_source: contract
   description: Endpoints that deal with org groups or teams (dependent on which bearer token is used).
   name: Lucid Groups API
   phrasing_intents:
@@ -578,8 +582,8 @@ apis:
     question: How do I revoke a user's OAuth token when they disconnect my app?
   phrasing_ops: 3
   slug: lucid-oauth-2-0-tokens-api
-- baseURL: https://api.lucid.co
-  baseurl_source: declared
+- baseURL: https://data.lucid.app
+  baseurl_source: contract
   description: Retrieve current rate limit thresholds and quotas for the authenticated user.
   name: Lucid Rate Limits API
   phrasing_intents:
@@ -619,8 +623,8 @@ apis:
     question: How do I give a whole group member access to a repository?
   phrasing_ops: 9
   slug: lucid-repositories-api
-- baseURL: https://api.lucid.co
-  baseurl_source: declared
+- baseURL: https://data.lucid.app
+  baseurl_source: contract
   description: Define and retrieve the schema for a collection, specifying the fields, types, and constraints for its data items.
   name: Lucid Schema API
   phrasing_intents:
@@ -644,8 +648,8 @@ apis:
     question: Can I remove multiple fields from a collection schema in one request?
   phrasing_ops: 6
   slug: lucid-schema-api
-- baseURL: https://api.lucid.co
-  baseurl_source: declared
+- baseURL: https://users.lucid.app/scim/v2
+  baseurl_source: contract
   description: Endpoints that deal with lucid resource schemas.
   name: Lucid Schemas API
   phrasing_intents:
@@ -657,8 +661,8 @@ apis:
     question: Which SCIM resource schemas does Lucid support?
   phrasing_ops: 2
   slug: lucid-schemas-api
-- baseURL: https://api.lucid.co
-  baseurl_source: declared
+- baseURL: https://users.lucid.app/scim/v2
+  baseurl_source: contract
   description: Retrieve the SCIM service provider configuration, describing supported operations, authentication schemes, and bulk/filter capabilities.
   name: Lucid Service Provider Config API
   phrasing_intents:
@@ -1014,6 +1018,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/lucid_stock/
+- group: commercial
+  href: https://artifacts.apis.io/lucid/terms/lucid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lucid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lucid/compliance/lucid-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lucid-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lucid/eligibility/lucid-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lucid-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lucid/ai-preferences/lucid-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lucid-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lucid/data-license/lucid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lucid-data-license.yml
 created: '2026-08-01'
 description: 'Lucid Software Inc. is the visual collaboration company behind the Lucid Suite — Lucidchart (intelligent diagramming), Lucidspark (virtual whiteboarding) and Lucidscale (cloud visualization) — plus the Lucid Cloud, Process and Enterprise Shield accelerators and airfocus. The Lucid Developer Platform at developer.lucid.co publishes three OpenAPI-described surfaces: the Lucid REST API on api.lucid.co for documents, folders, sharing, embeds, comments, teams, repositories, legal holds, licenses and audit logs; the Lucid Data API on data.lucid.app for the structured data sets, collections, schemas and data items that back data-linked diagrams; and a SCIM 2.0 API on users.lucid.app for enterprise user and group provisioning. Lucid also ships an in-editor Extension API (lucid-extension-sdk plus the lucid-package CLI), an Embed SDK, and an OAuth-gated remote MCP server at mcp.lucid.app that lets AI clients search, read, edit and create Lucid documents. Lucid is privately held and trades
   on secondary markets.'
@@ -1035,13 +1064,13 @@ modified: '2026-10-06'
 name: Lucid
 nav: Providers
 network: true
-overview: 'Lucid publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Audit Logs API, Cloud API, and 34 more. Tagged areas include Visual Collaboration, Diagramming, Whiteboarding, Productivity, and Software-as-a-Service.
+overview: 'Lucid publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Accounts API, Audit Logs API, Cloud API, and 34 more. Tagged areas include Visual Collaboration, Diagramming, Whiteboarding, Productivity, and Software-as-a-Service.
 
 
   The Lucid catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lucid''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 37 more developer resources.'
+  Lucid''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 42 more developer resources.'
 plans:
 - name: Lucid Plans Pricing
   plan_count: 4
@@ -1049,7 +1078,7 @@ plans:
 - name: Lucid Price Estimates
   plan_count: 0
   slug: lucid-price-estimates
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Lucid Rate Limits
@@ -1074,23 +1103,46 @@ scopes:
   summary_line: 143 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 79.4
+  composite: 79.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 70.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.52
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 18.2
-    contract_quality: 63.6
+    contract_quality: 69.9
     developer_ergonomics: 73.2
     discoverability: 80.0
-    operational_transparency: 76.3
-  previous_composite: 78.0
+    operational_transparency: 71.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 79.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1107,8 +1159,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

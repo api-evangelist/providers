@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.3
-  scored_at: '2026-11-06'
+  score: 14.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://clarity-data-api.clarity.io
@@ -152,6 +156,11 @@ common:
   title: ''
   type: Website
   url: https://www.clarity.io
+- group: other
+  href: https://artifacts.apis.io/claritymovement/privacy/claritymovement-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/claritymovement-privacy-policy.yml
 coverage:
   checked: '2026-10-08'
   detail: Homepage loads content via JavaScript, preventing machine‑readable spec discovery.
@@ -183,8 +192,8 @@ overview: 'Claritymovement is listed with 2 APIs on the [APIs.io](https://apis.i
   The Claritymovement catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Claritymovement''s developer surface includes changelog, support, signup flow, engineering blog, getting-started guide, documentation, and 16 more developer resources.'
-random_paper: 3
+  Claritymovement''s developer surface includes changelog, support, signup flow, engineering blog, getting-started guide, documentation, and 17 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -199,24 +208,41 @@ rules:
     warn: 1
   slug: claritymovement-rules
 score:
-  band: emerging
-  composite: 21.9
+  band: thin
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.74
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 17.8
-    developer_ergonomics: 14.3
-    discoverability: 65.2
-    operational_transparency: 31.6
-  previous_composite: 28.5
+    contract_quality: 20.4
+    developer_ergonomics: 28.6
+    discoverability: 66.1
+    operational_transparency: 35.7
+  previous_composite: 27.7
   provenance:
     conformance: derived
     contracts:
@@ -230,10 +256,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -36,107 +39,108 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 api_count: 24
 apis:
 - description: A credit platform used by banks and financial institutions in 20+ countries to manage virtually any type of credit, organised around loan origination, loan life cycle and collection. The developer por
   name: Tietoevry Credit Cloud
   slug: tietoevry-credit-cloud
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://aggregation.api.tieto.com
+  baseurl_source: contract
   description: Operations for establish and managing account information consent.
   name: TietoEVRY Account consent service API
   slug: tietoevry-account-consent-service-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://aggregation.api.tieto.com
+  baseurl_source: contract
   description: Operations for managing account information.
   name: TietoEVRY Account Information Service API
   slug: tietoevry-account-information-service-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://aggregation.api.tieto.com
+  baseurl_source: contract
   description: Operations, which are executed for multiple destination providers.
   name: TietoEVRY Aggregated services API
   slug: tietoevry-aggregated-services-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: http://openbanking.api.tieto.com
+  baseurl_source: contract
   description: Operations for bulk payments.
   name: TietoEVRY Bulk Payment Initiation Service API
   slug: tietoevry-bulk-payment-initiation-service-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: http://openbanking.api.tieto.com
+  baseurl_source: contract
   description: Operations for managing card account information.
   name: TietoEVRY Card account information service API
   slug: tietoevry-card-account-information-service-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: http://openbanking.api.tieto.com
+  baseurl_source: contract
   description: Operations for managing card information.
   name: TietoEVRY Card information service API
   slug: tietoevry-card-information-service-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://aggregation.api.tieto.com
+  baseurl_source: contract
   description: Operations for receiving funds confirmation.
   name: TietoEVRY Confirmation of Funds Service API
   slug: tietoevry-confirmation-of-funds-service-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: http://openbanking.api.tieto.com
+  baseurl_source: contract
   description: Operations for establish and managing confirmation of funds consent.
   name: TietoEVRY Confirmation of Funds Service consent API
   slug: tietoevry-confirmation-of-funds-service-consent-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://payments.api.tieto.com/sandbox/v1/sepadd
+  baseurl_source: contract
   description: Operation for creditors
   name: TietoEVRY Creditor API
   slug: tietoevry-creditor-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://payments.api.tieto.com/sandbox/v1/sepadd
+  baseurl_source: contract
   description: Operation for debtors
   name: TietoEVRY Debtor API
   slug: tietoevry-debtor-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://aggregation.api.tieto.com
+  baseurl_source: contract
   description: Operations for managing anonymous End Users.
   name: TietoEVRY End User management API
   slug: tietoevry-end-user-management-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://aggregation.api.tieto.com
+  baseurl_source: contract
   description: Operations for payments.
   name: TietoEVRY Payment Initiation Service API
   slug: tietoevry-payment-initiation-service-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://openbanking.api.tieto.com/sandbox
+  baseurl_source: contract
   description: Operations for recalling the payments.
   name: TietoEVRY Payment Recall Initiation Service API
   slug: tietoevry-payment-recall-initiation-service-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://openbanking.api.tieto.com
+  baseurl_source: contract
   description: Operations for periodic payments.
   name: TietoEVRY Periodic Payment Initiation Service API
   slug: tietoevry-periodic-payment-initiation-service-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://aggregation.api.tieto.com
+  baseurl_source: contract
   description: Operations for establishing Pre-step SCA
   name: TietoEVRY Pre-step SCA service API
   slug: tietoevry-pre-step-sca-service-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://aggregation.api.tieto.com
+  baseurl_source: contract
   description: Retrieve information about providers.
   name: TietoEVRY Provider information API
   slug: tietoevry-provider-information-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://openbanking.api.tieto.com/sandbox
+  baseurl_source: contract
   description: Operations to request for payments.
   name: TietoEVRY Request to pay Initiation Service API
   slug: tietoevry-request-to-pay-initiation-service-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://openbanking.api.tieto.com
+  baseurl_source: contract
   description: Signing Baskets Service
   name: TietoEVRY Signing Baskets Service API
   slug: tietoevry-signing-baskets-service-api
-- baseURL: https://openbanking.api.tietoevry.com
-  baseurl_source: declared
+- baseURL: https://openbanking.api.tieto.com/sandbox
+  baseurl_source: contract
   description: Operations to create subscription.
   name: TietoEVRY Subscription Initiation Service API
   slug: tietoevry-subscription-initiation-service-api
@@ -156,6 +160,11 @@ asyncapis:
   name: Tietoevry Sepa Direct Debit Webhooks
   slug: tietoevry-sepa-direct-debit-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/tietoevry/capabilities/tietoevry-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tietoevry-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/tietoevry/overlays/tietoevry-tieto-xs2a-accounts-v1-3-overlay.yaml
   title: ''
@@ -316,13 +325,23 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/tietoevry-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/tietoevry/terms/tietoevry-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tietoevry-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tietoevry/privacy/tietoevry-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tietoevry-privacy-policy.yml
 created: '2026-09-02'
 description: 'TietoEVRY (Tietoevry Corporation, listed as TIETO on Nasdaq Helsinki and Stockholm, rebranded to "Tieto" in 2026) is a Nordic software and technology company of roughly 14,000 people operating in 20+ countries, serving banking, healthcare, public sector and industry. Its public API surface is published by the banking business (Tieto Banktech / Tietoevry Banking) through the Tietoevry Banking API Hub at api.tietoevry.com, which fronts three developer portals: an Open Banking PSD2/XS2A platform built on the Berlin Group NextGenPSD2 framework with a free self-service sandbox, a Financial API Aggregation service offering one integration to Nordic and Baltic banks, and a Credit Cloud platform for loan origination and loan life-cycle management. 24 machine-readable Swagger 2.0 / OpenAPI 3.0 contracts covering 211 operations are published unauthenticated from the Open Banking and Aggregation portals, including account information, payment initiation, confirmation of funds, bulk and
   periodic payments, payment recall, request-to-pay, signing baskets, virtual account management, card account information and a SEPA Direct Debits gateway with a webhook event-notification surface.'
 finops:
 - has_sources: true
   method: derived
-  name: Tietoevry Finops
+  name: TietoEVRY Finops
   primary_unit: ''
   service_category: ''
   slug: tietoevry-finops
@@ -333,21 +352,21 @@ modified: '2026-09-02'
 name: TietoEVRY
 nav: Providers
 network: true
-overview: 'TietoEVRY publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account consent service API, Account Information Service API, Aggregated services API, and 19 more. Tagged areas include Company, Banking, Open Banking, PSD2, and XS2A.
+overview: 'TietoEVRY publishes 24 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Account consent service API, Account Information Service API, Aggregated services API, and 19 more. Tagged areas include Company, Banking, Open Banking, PSD2, and XS2A.
 
 
   The TietoEVRY catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  TietoEVRY''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 28 more developer resources.'
+  TietoEVRY''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 31 more developer resources.'
 plans:
-- name: Tietoevry Plans Pricing
+- name: TietoEVRY Plans Pricing
   plan_count: 0
   slug: tietoevry-plans-pricing
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Tietoevry Rate Limits
+  name: TietoEVRY Rate Limits
   slug: tietoevry-rate-limits
 rules:
 - authorship: generated
@@ -364,22 +383,39 @@ rules:
   slug: tietoevry-rules
 score:
   band: developing
-  composite: 45.6
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.48
+      facet: regulatory
+      mean: 20.4
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.3
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 47.5
     catalog_earned_first_party: 8.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.5
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 30.9
     contract_governance: 31.8
-    contract_quality: 54.8
+    contract_quality: 55.1
     developer_ergonomics: 44.6
     discoverability: 69.6
-    operational_transparency: 47.4
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -388,7 +424,13 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 41.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.3
   provenance:
     conformance: first-party
     contracts:
@@ -403,9 +445,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 28.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -413,11 +455,11 @@ score:
 screenshot: https://apis.io/screenshots/tietoevry/tietoevry-2026-10-11T130940.png
 security:
 - kind: authentication
-  name: Tietoevry Authentication
+  name: TietoEVRY Authentication
   slug: tietoevry-authentication
   summary_line: apiKey/openIdConnect/mutualTLS · 7 schemes
 - kind: domain-security
-  name: Tietoevry Domain Security
+  name: TietoEVRY Domain Security
   slug: tietoevry-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

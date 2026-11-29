@@ -27,24 +27,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.0
-  scored_at: '2026-11-06'
+  score: 47.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 100
   human_in_the_loop: 2
@@ -86,10 +90,11 @@ apis:
   slug: sapling-proofreading-api
 - baseURL: https://api.sapling.ai
   baseurl_source: declared
+  conformant_ops: 2
   description: Health and version probes (no API key).
   name: Sapling Service API
   slug: sapling-service-api
-artifact_total: 18
+artifact_total: 19
 common:
 - group: auth
   href: https://artifacts.apis.io/sapling/well-known/sapling-sapling-security.txt
@@ -264,8 +269,46 @@ common:
   title: ''
   type: Postman
   url: https://app.getpostman.com/run-collection/20248607-4e2eafd4-e941-4d52-88a8-b4bb90c1d26a?action=collection%2Ffork&collection-url=entityId%3D20248607-4e2eafd4-e941-4d52-88a8-b4bb90c1d26a%26entityType%3Dcollection%26workspaceId%3Dcea8d224-5c5e-4604-a8f6-46f228f46f78
+- group: commercial
+  href: https://artifacts.apis.io/sapling/terms/sapling-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sapling-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sapling/privacy/sapling-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sapling-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sapling/compliance/sapling-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sapling-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sapling/eligibility/sapling-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sapling-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sapling/ai-preferences/sapling-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sapling-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sapling/data-license/sapling-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sapling-data-license.yml
 created: '2026-10-29'
 description: Sapling provides a language model API toolkit and copilot for enterprise tasks, offering APIs and SDKs for grammar and spell checking, autocomplete, AI detection, paraphrasing, sentiment analysis, and more. The platform enables developers to integrate real‑time writing assistance and AI‑powered content generation into their applications, with customizable models, self‑hosting options, and extensive documentation for enterprise use cases.
+finops:
+- has_sources: true
+  method: derived
+  name: Sapling Finops
+  primary_unit: ''
+  service_category: ''
+  slug: sapling-finops
+  template: true
 image: https://sapling.ai/static/img/sapling-logo-horizontal.png
 jsonld:
 - class_count: 1
@@ -277,18 +320,18 @@ modified: '2026-10-29'
 name: Sapling
 nav: Providers
 network: true
-overview: 'Sapling publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Analysis API, Detection API, and 4 more. Tagged areas include Artificial Intelligence, Language-Model, Enterprise, and Productivity.
+overview: 'Sapling publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Analysis API, Detection API, and 4 more. Tagged areas include Artificial Intelligence, Language-Model, Enterprise, and Productivity.
 
 
   The Sapling catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Sapling''s developer surface includes authentication, changelog, documentation, API reference, support, engineering blog, pricing, and 31 more developer resources.'
+  Sapling''s developer surface includes authentication, changelog, documentation, API reference, support, engineering blog, pricing, and 37 more developer resources.'
 plans:
 - name: Sapling Plans Pricing
   plan_count: 1
   slug: sapling-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Sapling Rate Limits
@@ -312,30 +355,47 @@ scopes:
   slug: sapling-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 59.0
+  band: exemplar
+  composite: 75.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.58
+      facet: regulatory
+      mean: 17.9
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 65.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.33
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 44
     catalog_earned: 58.8
     catalog_earned_first_party: 16.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.9
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 85.1
     contract_governance: 35.6
-    contract_quality: 53.3
-    developer_ergonomics: 44.5
-    discoverability: 64.3
-    operational_transparency: 44.7
+    contract_quality: 62.7
+    developer_ergonomics: 63.6
+    discoverability: 75.0
+    operational_transparency: 61.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 72.9
+  previous_composite: 75.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -351,10 +411,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 72.2

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -92,6 +96,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/outset-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/outset/terms/outset-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/outset-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/outset/privacy/outset-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/outset-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/outset/compliance/outset-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/outset-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/outset/eligibility/outset-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/outset-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/outset/ai-preferences/outset-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/outset-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/outset/data-license/outset-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/outset-data-license.yml
 created: '2026-07-17'
 description: Outset is an AI-powered qualitative research platform, operated by Parnassus Labs, Inc., that lets enterprise research and product teams run large-scale AI-moderated interviews across video, voice, and text in 85+ countries and many languages. Its AI moderators conduct conversational interviews, an AI-driven synthesis layer produces summaries, themes, quotes, and highlight reels, and a Visual Intelligence suite analyzes visual cues during sessions. The platform includes participant recruitment against a large panel plus an AI fraud-detection agent. Customers include Microsoft, HubSpot, Nestle, Glassdoor, Coinbase, and Indeed. Outset publishes SOC 2 Type II, ISO 42001, HIPAA, and GDPR compliance posture but exposes no public developer API, documentation, or developer portal at this time.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/outset.png
@@ -107,17 +141,28 @@ network: true
 overview: 'Outset is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Research, User Research, Qualitative Research, and Artificial Intelligence.
 
 
-  Outset''s developer surface includes engineering blog, pricing, support, and 9 more developer resources.'
+  Outset''s developer surface includes engineering blog, pricing, support, and 15 more developer resources.'
 plans:
 - name: Outset Plans Pricing
   plan_count: 1
   slug: outset-plans-pricing
-random_paper: 4
+random_paper: 0
 score:
   band: emerging
-  composite: 21.9
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 22.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.08
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -125,13 +170,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 51.7
+    discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 21.9
+  previous_composite: 22.1
   provenance:
     mcp: first-party
   regulatory:
@@ -139,9 +184,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

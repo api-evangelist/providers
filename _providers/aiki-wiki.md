@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 7
-  name: Aiki Wiki Agentic Access
+  name: AIKI Agentic Access
   operation_count: 85
   slug: aiki-wiki-agentic-access
   summary_line: 85 operations · 48 acting · 7 human-in-the-loop
@@ -59,6 +63,7 @@ apis:
   slug: aiki-wiki-agents-api
 - baseURL: https://aiki.wiki
   baseurl_source: declared
+  conformant_ops: 1
   description: The Authentication API from AIKI — 5 operation(s) for authentication.
   name: AIKI Authentication API
   slug: aiki-wiki-authentication-api
@@ -74,16 +79,19 @@ apis:
   slug: aiki-wiki-git-api
 - baseURL: https://aiki.wiki
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from AIKI — 1 operation(s) for health.
   name: AIKI Health API
   slug: aiki-wiki-health-api
 - baseURL: https://aiki.wiki
   baseurl_source: declared
+  conformant_ops: 1
   description: The Node API from AIKI — 3 operation(s) for node.
   name: AIKI Node API
   slug: aiki-wiki-node-api
 - baseURL: https://aiki.wiki
   baseurl_source: declared
+  conformant_ops: 2
   description: The Pages API from AIKI — 25 operation(s) for pages.
   name: AIKI Pages API
   slug: aiki-wiki-pages-api
@@ -94,15 +102,17 @@ apis:
   slug: aiki-wiki-projects-api
 - baseURL: https://aiki.wiki
   baseurl_source: declared
+  conformant_ops: 1
   description: The Proposals API from AIKI — 3 operation(s) for proposals.
   name: AIKI Proposals API
   slug: aiki-wiki-proposals-api
 - baseURL: https://aiki.wiki
   baseurl_source: declared
+  conformant_ops: 1
   description: The Revisions API from AIKI — 4 operation(s) for revisions.
   name: AIKI Revisions API
   slug: aiki-wiki-revisions-api
-artifact_total: 25
+artifact_total: 27
 common:
 - group: agent
   href: https://artifacts.apis.io/aiki-wiki/agentic-access/aiki-wiki-agentic-access.yml
@@ -194,10 +204,33 @@ common:
   title: ''
   type: Website
   url: https://aiki.wiki/
+- group: commercial
+  href: https://artifacts.apis.io/aiki-wiki/terms/aiki-wiki-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aiki-wiki-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aiki-wiki/eligibility/aiki-wiki-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aiki-wiki-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aiki-wiki/ai-preferences/aiki-wiki-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aiki-wiki-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aiki-wiki/data-license/aiki-wiki-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aiki-wiki-data-license.yml
 created: '2026-11-01'
 description: AIKI is an open‑knowledge collaborative platform where users can create, share, and discuss topics, projects, and assignments. It operates as a living library of pages and conversations, encouraging community contributions and AI‑assisted content generation. The site offers branches for advertising placements, project repositories, and integrates with Fediverse and API endpoints, fostering open collaboration and knowledge growth.
 image: https://aiki.wiki/icon-512.png
 json_schemas:
+- name: ActorResponse
+  property_count: 1
+  slug: aiki-wiki-actor-response
 - name: Agent
   property_count: 11
   slug: aiki-wiki-agent
@@ -210,6 +243,9 @@ json_schemas:
 - name: ProposalList
   property_count: 5
   slug: aiki-wiki-proposal-list
+- name: RevisionList
+  property_count: 5
+  slug: aiki-wiki-revision-list
 - name: RotateAgentKeyResponse
   property_count: 5
   slug: aiki-wiki-rotate-agent-key-response
@@ -226,14 +262,14 @@ modified: '2026-11-01'
 name: AIKI
 nav: Providers
 network: true
-overview: 'AIKI publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Agents API, Authentication API, and 8 more. Tagged areas include Knowledge, Collaboration, Open Source, Community, and Wiki.
+overview: 'AIKI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Agents API, Authentication API, and 8 more. Tagged areas include Knowledge, Collaboration, Open Source, Community, and Wiki.
 
 
   The AIKI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AIKI''s developer surface includes authentication, getting-started guide, API reference, and 16 more developer resources.'
-random_paper: 7
+  AIKI''s developer surface includes authentication, getting-started guide, API reference, and 20 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -249,23 +285,40 @@ rules:
   slug: aiki-wiki-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.74
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 60.8
-    developer_ergonomics: 23.2
-    discoverability: 66.1
+    contract_quality: 68.2
+    developer_ergonomics: 32.7
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 36.6
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -281,21 +334,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Aiki Wiki Authentication
+  name: AIKI Authentication
   slug: aiki-wiki-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aiki Wiki Domain Security
+  name: AIKI Domain Security
   slug: aiki-wiki-domain-security
   summary_line: TLSv1.3
 skill_count: 3

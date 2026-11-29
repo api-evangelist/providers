@@ -19,26 +19,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 0
@@ -347,6 +351,16 @@ common:
   title: ''
   type: Pricing
   url: https://dojo.tech/pricing/
+- group: commercial
+  href: https://artifacts.apis.io/dojo/terms/dojo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dojo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dojo/eligibility/dojo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dojo-eligibility.yml
 created: '2026-07-24'
 description: Dojo is a United Kingdom payments company (Paymentsense trading as Dojo, headquartered in London) that provides card acquiring and payment processing for in-person, online, and omnichannel merchants. It combines Dojo card machines and terminals, a payment gateway, and merchant tooling (bookings, EPOS integrations, business banking-style accounts) into a single acquirer-processor stack aimed at UK small and mid-market businesses and hospitality. Dojo is genuinely API-native and publishes a public developer portal at docs.dojo.tech with a REST API for payment intents, customers, refunds, captures, terminals, and webhooks, alongside separate specs for transactions, EPOS data ingestion, and Tap to Pay on iPhone. Authentication is a secret API key sent in the Authorization header (sandbox sk_sandbox_ and production sk_prod_ prefixes), and the platform supports webhook event subscriptions. Positioned within the UK's dense card-acquiring and PSP cluster alongside players like Checkout.com
   and SumUp.
@@ -356,14 +370,14 @@ modified: '2026-07-24'
 name: Dojo
 nav: Providers
 network: true
-overview: 'Dojo publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Areas API, Capabilities API, Captures API, and 16 more. Tagged areas include Payments, United Kingdom, Payment Gateway, Payment Processing, and Acquiring.
+overview: 'Dojo publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Areas API, Capabilities API, Captures API, and 16 more. Tagged areas include Payments, United Kingdom, Payment Gateway, Payment Processing, and Acquiring.
 
 
   The Dojo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Dojo''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, sandbox, engineering blog, and 33 more developer resources.'
-random_paper: 20
+  Dojo''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, sandbox, engineering blog, and 35 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -378,10 +392,27 @@ rules:
     warn: 11
   slug: dojo-rules
 score:
-  band: strong
-  composite: 54.7
+  band: developing
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 50.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.44
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -389,12 +420,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 58.6
+    contract_quality: 59.8
     developer_ergonomics: 61.3
     discoverability: 78.6
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -403,7 +434,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 54.7
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -420,8 +451,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

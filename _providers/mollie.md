@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,16 +43,43 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 73.2
-  scored_at: '2026-11-06'
+  score: 71.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.mollie.com
   baseurl_source: declared
   description: The Mollie API is a REST API using HAL (application/hal+json) over HTTPS at api.mollie.com. It covers 124 documented operations across 33 API groups — Payments, Payment Links, Refunds, Chargebacks, Ca
   name: Mollie API
+  phrasing_intents:
+  - id: oauth-generate-tokens
+    intent: Exchange an OAuth code for access tokens
+    question: How does my Mollie Connect app swap an authorization code for an access token?
+  - id: oauth-revoke-tokens
+    intent: Revoke an OAuth access or refresh token
+    question: Can I revoke an OAuth token so my app loses access to a merchant account?
+  - id: list-balances
+    intent: List my account balances
+    question: Which balances does my account hold across currencies?
+  - id: get-balance
+    intent: Get a specific balance
+    question: How much is currently available versus pending in one of my balances?
+  - id: get-primary-balance
+    intent: Get my primary balance
+    question: What is in my primary balance right now?
+  - id: get-balance-report
+    intent: Get a balance report for a period
+    question: Can I get a summary of what moved in and out of a balance over a date range?
+  - id: list-balance-transactions
+    intent: List the transactions on a balance
+    question: Which individual movements made up the changes to one of my balances?
+  - id: list-settlements
+    intent: List my settlements
+    question: Which payouts has Mollie settled to my bank account so far?
+  phrasing_ops: 124
   slug: mollie-api
 - description: Mollie's official hosted Model Context Protocol server at mcp.mollie.com/mcp. It exposes Mollie API capabilities to AI agents over streamable HTTP, authenticated with an OAuth 2.0 advanced access toke
   name: Mollie MCP Server
@@ -60,6 +90,11 @@ asyncapis:
   name: Mollie Webhooks
   slug: mollie-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/mollie/capabilities/mollie-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/mollie-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/mollie/plans/mollie-plans-pricing.yml
   title: ''
@@ -262,6 +297,26 @@ common:
   title: ''
   type: OpenAPI
   url: openapi/mollie-openapi-original.yml
+- group: commercial
+  href: https://artifacts.apis.io/mollie/terms/mollie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mollie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mollie/privacy/mollie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mollie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mollie/compliance/mollie-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mollie-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mollie/eligibility/mollie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mollie-eligibility.yml
 created: '2026-08-01'
 description: Mollie B.V. is a Dutch payment service provider headquartered in Amsterdam that lets businesses across Europe accept online, point-of-sale and recurring payments through a single REST API and hosted checkout. The Mollie API is an HTTP+HAL (application/hal+json) interface at api.mollie.com covering Payments, Payment Links, Refunds, Chargebacks, Captures, Customers, Mandates, Subscriptions, Methods, Sessions, Terminals, Balances, Settlements, Payouts, Invoices, Sales Invoices, Business Accounts, Transfers, Onboarding, Capabilities, Clients, Client Links, Profiles, Organizations, Permissions, Delayed Routing, Verify Payee, Wallets, Webhooks and Webhook Events. Mollie supports European payment methods including iDEAL, Bancontact, SEPA Direct Debit, Klarna, PayPal, Apple Pay, Google Pay, BLIK, Przelewy24, TWINT, Vipps, MobilePay, Swish and cards. Mollie publishes an OpenAPI 3.1 specification, official SDKs for PHP, Node/TypeScript, Python, Ruby, Go, Java and C#/.NET, an OAuth 2.0
   Connect platform for marketplaces, next-gen webhook subscriptions, and a hosted Model Context Protocol server plus an official agent toolkit and Agent Skill for AI-driven integrations.
@@ -289,7 +344,7 @@ overview: 'Mollie is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Mollie catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Mollie''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
+  Mollie''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
 plans:
 - name: Mollie Plans Pricing
   plan_count: 10
@@ -305,22 +360,39 @@ scopes:
   summary_line: 61 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 68.2
+  composite: 68.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.12
+      facet: regulatory
+      mean: 19.5
+      score: 53.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.76
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 54.0
     catalog_earned_first_party: 12.0
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 24.2
-    contract_quality: 58.1
+    contract_quality: 63.4
     developer_ergonomics: 61.9
-    discoverability: 75.0
-    operational_transparency: 44.7
+    discoverability: 85.0
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -329,7 +401,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 67.5
+  previous_composite: 68.8
   provenance:
     conformance: first-party
     contracts:
@@ -351,13 +423,12 @@ score:
     regime: Payments
     regime_id: payments
     score: 53.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/mollie/mollie-2026-08-07T184112.png
 security:
 - kind: authentication

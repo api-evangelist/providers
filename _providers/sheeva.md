@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 28
+- acting_count: 27
   human_in_the_loop: 0
   name: Sheeva Agentic Access
   operation_count: 53
   slug: sheeva-agentic-access
-  summary_line: 53 operations · 28 acting
+  summary_line: 53 operations · 27 acting
 api_count: 1
 apis:
 - baseURL: https://us-apis.sheeva.ai
@@ -311,6 +315,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/sheeva-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/sheeva/terms/sheeva-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sheeva-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sheeva/privacy/sheeva-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sheeva-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sheeva/eligibility/sheeva-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sheeva-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sheeva/ai-preferences/sheeva-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sheeva-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sheeva/data-license/sheeva-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sheeva-data-license.yml
 created: '2026-07-17'
 description: Sheeva.AI (legally Parkofon Inc.) builds transaction infrastructure for connected vehicles. Its SheevaConnect platform lets a vehicle discover nearby Sheeva Pay outlets, authenticate the driver, and pay for real-world services - fueling, EV charging, parking, tolling, QSR and curbside pickup, and car wash - directly from the infotainment system, using patented location intelligence (SheevaLocate, SheevaFence) and tokenized in-vehicle payments (SheevaPay). The SheevaConnect partner API 2.0 exposes drivers, vehicles, sessions, service hubs, payments, wallets and cards, loyalty, feedback, and HMAC-signed status webhooks across US and India regions.
 image: https://cdn.prod.website-files.com/66e526d793f281dac248b0c4/677c3e75f423e08e3219b26e_SheevaLogowebclip.png
@@ -319,13 +348,13 @@ modified: '2026-07-21'
 name: Sheeva
 nav: Providers
 network: true
-overview: 'Sheeva publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Credit Cards API, Driver Alerts API, and 12 more. Tagged areas include Company, Connected Vehicles, Automotive, Payments, and Fintech.
+overview: 'Sheeva publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Authentication API, Credit Cards API, Driver Alerts API, and 12 more. Tagged areas include Company, Connected Vehicles, Automotive, Payments, and Fintech.
 
 
   The Sheeva catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sheeva''s developer surface includes documentation, API reference, engineering blog, support, signup flow, YouTube channel, authentication, and 22 more developer resources.'
+  Sheeva''s developer surface includes documentation, API reference, engineering blog, support, signup flow, YouTube channel, authentication, and 27 more developer resources.'
 random_paper: 12
 rules:
 - authorship: generated
@@ -342,9 +371,26 @@ rules:
   slug: sheeva-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.38
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -352,13 +398,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 56.0
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 43.5
+    operational_transparency: 7.1
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -374,9 +420,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

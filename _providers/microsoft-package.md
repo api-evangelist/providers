@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -24,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -78,12 +83,13 @@ apis:
   description: The Search API from Microsoft Package — 1 operation(s) for search.
   name: Microsoft Package Search API
   slug: microsoft-package-search-api
-- baseURL: https://api.nuget.org/v3/index.json
+- baseURL: https://api.nuget.org/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Service Index API from Microsoft Package — 1 operation(s) for service index.
   name: Microsoft Package Service Index API
   slug: microsoft-package-service-index-api
-artifact_total: 21
+artifact_total: 25
 collections:
 - collection_type: open
   name: NuGet Server API (V3) PackageContent API
@@ -101,6 +107,113 @@ collections:
   name: NuGet Server API (V3)
   slug: open-microsoft-package
 common:
+- group: agent
+  href: https://artifacts.apis.io/microsoft-package/well-known/microsoft-package-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/microsoft-package-well-known.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-package/rules/microsoft-package-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-package-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-package/json-ld/microsoft-package-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/microsoft-package-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/microsoft-package/vocabulary/microsoft-package-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/microsoft-package-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-package/data-model/microsoft-package-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/microsoft-package-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.microsoft.com/en-us/trust-center
+- group: design
+  href: https://artifacts.apis.io/microsoft-package/errors/microsoft-package-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/microsoft-package-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-package/conformance/microsoft-package-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/microsoft-package-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-package/llms/microsoft-package-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/microsoft-package-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/microsoft-package/well-known/microsoft-package-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-package-security.txt
+- group: other
+  href: https://artifacts.apis.io/microsoft-package/hosts/microsoft-package-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/microsoft-package-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-package/vendors/microsoft-package-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/microsoft-package-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-package/packages/microsoft-package-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/microsoft-package-packages.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-package/packages/microsoft-package-packages.yml
+  title: ''
+  type: Packages
+  url: packages/microsoft-package-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.microsoft.com/security
+- group: other
+  title: ''
+  type: Leadership
+  url: https://news.microsoft.com/leadership
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.microsoft.com/en-us/changelog
+- group: company
+  title: ''
+  type: Blog
+  url: https://techcommunity.microsoft.com/category/azure/blog/azurenetworkingblog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://learn.microsoft.com/en-us/adaptive-cards/sdk/rendering-cards/android/getting-started
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.nuget.org/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/microsoft
+- group: auth
+  href: https://artifacts.apis.io/microsoft-package/security/microsoft-package-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/microsoft-package-trust-center.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-package/capabilities/microsoft-package-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/microsoft-package-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/microsoft-package/plans/microsoft-package-plans-pricing.yml
   title: ''
@@ -156,6 +269,46 @@ common:
   title: ''
   type: Support
   url: https://support.microsoft.com/
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-package/terms/microsoft-package-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-package-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-package/privacy/microsoft-package-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-package-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-package/compliance/microsoft-package-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-package-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-package/eligibility/microsoft-package-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-package-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-package/ai-preferences/microsoft-package-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-package-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-package/data-license/microsoft-package-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-package-data-license.yml
+coverage:
+  checked: '2026-11-12'
+  detail: NuGet's V3 protocol is documented in prose on learn.microsoft.com and served from the api.nuget.org service index, but Microsoft publishes no OpenAPI for it, so the repo's contracts are docs-generated and this pass found nothing new since the 2026-11-04 profile.
+  evidence:
+  - status: 200
+    url: https://api.nuget.org/v3/index.json
+  - status: 200
+    url: https://learn.microsoft.com/en-us/nuget/api/rate-limits
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-01-15'
 description: A collection of Microsoft package management APIs covering NuGet, Windows Package Manager (WinGet), Microsoft Store, and Azure Artifacts for managing and distributing software packages across Microsoft platforms.
 finops:
@@ -167,6 +320,18 @@ finops:
   slug: microsoft-package-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/microsoft-package.png
+json_schemas:
+- name: SearchResponse
+  property_count: 2
+  slug: microsoft-package-search-response
+- name: ServiceIndex
+  property_count: 2
+  slug: microsoft-package-service-index
+jsonld:
+- class_count: 2
+  name: Microsoft Package Context
+  property_count: 4
+  slug: microsoft-package-context
 layout: provider
 modified: '2026-04-28'
 name: Microsoft Package
@@ -175,17 +340,17 @@ network: true
 overview: 'Microsoft Package is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including PackageContent API, Registration API, Search API, and 5 more. Tagged areas include Azure Artifacts, Developer Tools, Microsoft, NuGet, and Package Management.
 
 
-  The Microsoft Package catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Microsoft Package catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Package''s developer surface includes authentication, developer portal, support, and 9 more developer resources.'
+  Microsoft Package''s developer surface includes changelog, engineering blog, getting-started guide, documentation, authentication, developer portal, support, and 34 more developer resources.'
 plans:
 - name: Microsoft Package Plans Pricing
   plan_count: 3
   slug: microsoft-package-plans-pricing
-random_paper: 15
+random_paper: 1
 rate_limits:
-- limit_count: 5
+- limit_count: 7
   name: Microsoft Package Rate Limits
   slug: microsoft-package-rate-limits
 rules:
@@ -202,39 +367,52 @@ rules:
     warn: 1
   slug: microsoft-package-rules
 score:
-  band: thin
-  composite: 34.9
+  band: strong
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 54.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.05
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 50.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 64.5
+    artifact_dirs: 34
+    catalog_earned: 71.2
+    catalog_earned_first_party: 12.0
+    catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 13.6
-    contract_quality: 42.2
-    developer_ergonomics: 23.8
-    discoverability: 78.6
-    operational_transparency: 21.1
-  previous_composite: 34.9
+    access_clarity: 55.3
+    contract_governance: 22.0
+    contract_quality: 59.0
+    developer_ergonomics: 45.2
+    discoverability: 91.1
+    operational_transparency: 57.1
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -254,6 +432,10 @@ security:
   name: Microsoft Package Vulnerability Disclosure
   slug: microsoft-package-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Microsoft Package Trust Center
+  slug: microsoft-package-trust-center
+  summary_line: GDPR
 slug: microsoft-package
 tags:
 - Azure Artifacts
@@ -261,6 +443,6 @@ tags:
 - Microsoft
 - NuGet
 - Package Management
-- WinGet
+- Win Get
 website: https://www.microsoft.com/
 ---

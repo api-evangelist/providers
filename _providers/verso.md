@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Coated groundwood and coated freesheet paper grades used by magazine publishers, catalog retailers, and commercial printers. Legacy Verso brands and grades are now produced and sold through Billerud A
@@ -100,10 +104,21 @@ overview: 'Verso Corporation is listed with 3 APIs on the [APIs.io](https://apis
 
 
   Verso Corporation''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 7
+random_paper: 13
 score:
   band: minimal
-  composite: 9.5
+  composite: 9.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 9.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.37
   coverage:
     artifact_dirs: 4
     catalog_earned: 35.0
@@ -118,7 +133,7 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 62.5
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -126,15 +141,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 9.5
+  previous_composite: 9.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -143,11 +159,11 @@ score:
 screenshot: https://apis.io/screenshots/verso/verso-2026-06-20T200945.png
 security:
 - kind: domain-security
-  name: Verso Domain Security
+  name: Verso Corporation Domain Security
   slug: verso-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Verso Vulnerability Disclosure
+  name: Verso Corporation Vulnerability Disclosure
   slug: verso-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: verso

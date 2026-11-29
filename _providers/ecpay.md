@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Developer portal providing API technical documentation overview for payment, logistics, e‑invoice and ticket services.
@@ -101,6 +105,11 @@ common:
   title: ''
   type: Website
   url: https://ecpay.com.tw/
+- group: other
+  href: https://artifacts.apis.io/ecpay/privacy/ecpay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ecpay-privacy-policy.yml
 coverage:
   checked: '2026-10-27'
   detail: The developer portal provides only HTML documentation without a published OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec.
@@ -120,26 +129,37 @@ network: true
 overview: 'ECPay is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Fintech, Taiwan, and E-Commerce.
 
 
-  ECPay''s developer surface includes support, engineering blog, documentation, and 10 more developer resources.'
-random_paper: 2
+  ECPay''s developer surface includes support, engineering blog, documentation, and 11 more developer resources.'
+random_paper: 10
 score:
-  band: minimal
-  composite: 9.7
+  band: emerging
+  composite: 13.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 15.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.67
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 15.5
-    discoverability: 58.0
-    operational_transparency: 2.6
+    developer_ergonomics: 23.8
+    discoverability: 58.9
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -153,7 +173,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 14.5
+  previous_composite: 13.7
   provenance:
     mcp: derived
   regulatory:
@@ -161,9 +181,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 8.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -172,7 +192,7 @@ score:
 screenshot: https://apis.io/screenshots/ecpay/ecpay-2026-11-03T131312.png
 security:
 - kind: domain-security
-  name: Ecpay Domain Security
+  name: ECPay Domain Security
   slug: ecpay-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ecpay

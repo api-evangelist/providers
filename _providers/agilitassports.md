@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The agent-facing commerce surface for the Agilitas store, implementing the Universal Commerce Protocol (dev.ucp.shopping) over the Model Context Protocol. Thirteen tools cover catalog search and looku
@@ -157,6 +161,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/agilitassports-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/agilitassports/terms/agilitassports-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agilitassports-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agilitassports/privacy/agilitassports-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agilitassports-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agilitassports/eligibility/agilitassports-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agilitassports-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/agilitassports/data-license/agilitassports-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agilitassports-data-license.yml
 created: '2026-09-12'
 description: 'Agilitas Sports Private Limited is a Bengaluru-based sports and athleisure company founded in February 2023 by former Puma India leaders Abhishek Ganguly, Atul Bajaj and Amit Prabhu, built as a vertically integrated manufacture-brand-retail ecosystem rather than a software business. It acquired Mochiko Shoes, one of India''s largest sports footwear manufacturers, holds the exclusive India licence for Lotto, and runs the one8 brand with Virat Kohli. It publishes no developer program and no OpenAPI, but its Shopify storefront at agilitas.com serves a real agent-facing commerce surface: /llms.txt and /agents.md, a /.well-known/ucp Universal Commerce Protocol merchant profile (UCP 2026-08-25), and two live unauthenticated Model Context Protocol endpoints — a thirteen-tool catalog/cart/checkout/order server and a one-tool policy-and-FAQ server.'
 image: https://agilitas.com/cdn/shop/files/512.jpg?v=1782028242
@@ -172,26 +196,37 @@ network: true
 overview: 'Agilitas Sports is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Commerce, E-Commerce, Retail, and Sportswear.
 
 
-  Agilitas Sports'' developer surface includes documentation, support, engineering blog, authentication, and 18 more developer resources.'
+  Agilitas Sports'' developer surface includes documentation, support, engineering blog, authentication, and 22 more developer resources.'
 plans:
-- name: Agilitassports Plans Pricing
+- name: Agilitas Sports Plans Pricing
   plan_count: 0
   slug: agilitassports-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Agilitassports Rate Limits
+  name: Agilitas Sports Rate Limits
   slug: agilitassports-rate-limits
 scopes:
-- name: Agilitassports Scopes
+- name: Agilitas Sports Scopes
   scope_count: 4
   slug: agilitassports-scopes
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 24.8
+  composite: 25.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 23.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.36
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
@@ -199,12 +234,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
     discoverability: 66.7
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -212,7 +247,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 24.8
+  previous_composite: 25.4
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -222,9 +257,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -233,11 +268,11 @@ score:
 screenshot: https://apis.io/screenshots/agilitassports/agilitassports-2026-10-11T093131.png
 security:
 - kind: authentication
-  name: Agilitassports Authentication
+  name: Agilitas Sports Authentication
   slug: agilitassports-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Agilitassports Domain Security
+  name: Agilitas Sports Domain Security
   slug: agilitassports-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

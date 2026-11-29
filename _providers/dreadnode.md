@@ -19,14 +19,17 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for Dreadnode platform providing AI‑driven cybersecurity services.
@@ -145,6 +149,26 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.dreadnode.io/getting-started/quickstart/
+- group: commercial
+  href: https://artifacts.apis.io/dreadnode/terms/dreadnode-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dreadnode-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dreadnode/privacy/dreadnode-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dreadnode-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dreadnode/eligibility/dreadnode-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dreadnode-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dreadnode/data-license/dreadnode-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dreadnode-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: OpenAPI endpoint returned HTML page instead of a machine‑readable spec
@@ -167,12 +191,12 @@ overview: 'Dreadnode is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Dreadnode catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dreadnode''s developer surface includes changelog, documentation, engineering blog, pricing, getting-started guide, and 16 more developer resources.'
+  Dreadnode''s developer surface includes changelog, documentation, engineering blog, pricing, getting-started guide, and 20 more developer resources.'
 plans:
 - name: Dreadnode Plans Pricing
   plan_count: 2
   slug: dreadnode-plans-pricing
-random_paper: 22
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -187,30 +211,41 @@ rules:
     warn: 1
   slug: dreadnode-rules
 score:
-  band: emerging
-  composite: 24.3
+  band: thin
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 32.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.36
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 45.8
     catalog_earned_first_party: 8.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 10.7
-    developer_ergonomics: 19.0
-    discoverability: 65.2
-    operational_transparency: 10.5
+    contract_quality: 12.2
+    developer_ergonomics: 31.0
+    discoverability: 66.1
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.8
+  previous_composite: 32.4
   provenance:
     conformance: derived
     contracts:
@@ -224,13 +259,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/dreadnode/dreadnode-2026-11-03T131026.png
 security:
 - kind: domain-security

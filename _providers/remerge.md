@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: JSON reporting API that lets Remerge advertisers pull daily (or hourly) campaign performance for their active campaigns into their own BI systems. A POST to /report with a start_date and end_date retu
@@ -171,6 +175,16 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/remerge-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/remerge/terms/remerge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/remerge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/remerge/privacy/remerge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/remerge-privacy-policy.yml
 created: '2026-07-17'
 description: 'Remerge is a mobile demand-side platform (DSP) specializing in app retargeting, re-engagement, and user acquisition for mobile apps. The Berlin-based company (Remerge GmbH) helps advertisers in gaming, e-commerce, and delivery build in-app audience segments, run programmatic re-engagement and acquisition campaigns across millions of ad placements, and validate results with incrementality measurement. Onboarding is account-managed rather than self-service, but Remerge does publish two documented HTTP APIs: a JSON Reporting API at api.remerge.io for pulling daily campaign performance into a client''s BI stack, and an Event Tracking API at remerge.events for forwarding in-app event, attribution, BI and SKAdNetwork data into Remerge. It operates an ISO/IEC 27001:2022-aligned ISMS and publishes a public Trust Center and vulnerability disclosure policy.'
 finops:
@@ -193,21 +207,32 @@ overview: 'Remerge is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Remerge catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Remerge''s developer surface includes support, engineering blog, documentation, API reference, authentication, and 21 more developer resources.'
+  Remerge''s developer surface includes support, engineering blog, documentation, API reference, authentication, and 23 more developer resources.'
 plans:
 - name: Remerge Plans Pricing
   plan_count: 0
   slug: remerge-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Remerge Rate Limits
   slug: remerge-rate-limits
 score:
   band: developing
-  composite: 46.8
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 44.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.6
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -215,13 +240,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 45.2
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 46.8
+    operational_transparency: 50.0
+  previous_composite: 47.6
   provenance:
     conformance: first-party
   regulatory:
@@ -230,8 +255,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

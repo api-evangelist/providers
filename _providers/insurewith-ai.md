@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Provides Medicare Part D coverage simulation and drug coverage restriction tools via MCP JSON‑RPC endpoint.
@@ -97,6 +101,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://insurewith.ai/about
+- group: commercial
+  href: https://artifacts.apis.io/insurewith-ai/terms/insurewith-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/insurewith-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/insurewith-ai/privacy/insurewith-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/insurewith-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/insurewith-ai/eligibility/insurewith-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/insurewith-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/insurewith-ai/ai-preferences/insurewith-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/insurewith-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/insurewith-ai/data-license/insurewith-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/insurewith-ai-data-license.yml
 created: '2026-10-30'
 description: InsureWith.ai provides a searchable platform that aggregates prescription drug formulary and coverage data from Medicare Part D, ACA Marketplace plans, and commercial insurers. By combining CMS Medicare Plan Finder data, state marketplace feeds, Humana FHIR formulary API, Medicaid NADAC pricing, and FDA OpenFDA drug identifiers, the service makes drug coverage, cost estimates, and prior‑authorization requirements transparent for patients, benefits managers, and pharmacists. The company is a property of BuiltForAI, LLC, a healthcare technology firm building AI‑powered health intelligence platforms.
 image: https://placehold.co/600x400?text=InsureWith.ai
@@ -112,30 +141,41 @@ network: true
 overview: 'insurewith-ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Insurance, Pharmacy, and Data.
 
 
-  insurewith-ai''s developer surface includes support, getting-started guide, and 9 more developer resources.'
-random_paper: 9
+  insurewith-ai''s developer surface includes support, getting-started guide, and 14 more developer resources.'
+random_paper: 1
 scopes:
-- name: Insurewith Ai Scopes
+- name: insurewith-ai Scopes
   scope_count: 0
   slug: insurewith-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 11.3
+  composite: 17.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.58
+      facet: regulatory
+      mean: 16.6
+      score: 20.5
+      weight: 0.15
+    base: 16.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.14
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 67.5
+    developer_ergonomics: 16.7
+    discoverability: 68.3
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -143,7 +183,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.7
+  previous_composite: 17.1
   provenance:
     conformance: unknown
     mcp: first-party
@@ -152,9 +192,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -163,11 +203,11 @@ score:
 screenshot: https://apis.io/screenshots/insurewith-ai/insurewith-ai-2026-11-03T133911.png
 security:
 - kind: authentication
-  name: Insurewith Ai Authentication
+  name: insurewith-ai Authentication
   slug: insurewith-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Insurewith Ai Domain Security
+  name: insurewith-ai Domain Security
   slug: insurewith-ai-domain-security
   summary_line: TLSv1.3
 slug: insurewith-ai

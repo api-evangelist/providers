@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -70,7 +74,7 @@ apis:
   description: Partition state operations
   name: Apache Helix State API
   slug: apache-helix-state-api
-artifact_total: 54
+artifact_total: 58
 collections:
 - collection_type: open
   name: Apache Helix REST Clusters API
@@ -168,6 +172,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apache-helix-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apache-helix/terms/apache-helix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-helix-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-helix/data-license/apache-helix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-helix-data-license.yml
 created: '2026-03-16'
 description: Apache Helix is a generic cluster management framework for partitioned and replicated distributed resources. It automates partition management, replication, fault tolerance, and cluster expansion for distributed systems, providing a REST API for cluster administration and a Java API for participant, spectator, and controller roles.
 examples:
@@ -225,6 +239,18 @@ integrations:
 - description: Venice feature store uses Helix for managing data store partition assignments.
   name: LinkedIn Venice
 json_schemas:
+- name: ExternalView
+  property_count: 2
+  slug: apache-helix-external-view
+- name: IdealState
+  property_count: 3
+  slug: apache-helix-ideal-state
+- name: Instance
+  property_count: 5
+  slug: apache-helix-instance
+- name: Resource
+  property_count: 5
+  slug: apache-helix-resource
 - name: Cluster
   property_count: 5
   slug: helix-rest-cluster
@@ -272,18 +298,18 @@ modified: '2026-05-19'
 name: Apache Helix
 nav: Providers
 network: true
-overview: 'Apache Helix publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clusters API, Instances API, Resources API, and 2 more. Tagged areas include Apache, Cluster Management, Distributed Systems, Open Source, and Partitioning.
+overview: 'Apache Helix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Clusters API, Instances API, Resources API, and 2 more. Tagged areas include Apache, Cluster Management, Distributed Systems, Open Source, and Partitioning.
 
 
   The Apache Helix catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apache Helix''s developer surface includes documentation, getting-started guide, and 16 more developer resources.'
+  Apache Helix''s developer surface includes documentation, getting-started guide, and 18 more developer resources.'
 plans:
 - name: Apache Helix Plans Pricing
   plan_count: 3
   slug: apache-helix-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 5
   name: Apache Helix Rate Limits
@@ -313,27 +339,49 @@ rules:
     warn: 9
   slug: apache-helix-spectral-rules
 score:
-  band: thin
-  composite: 37.1
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 3.85
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.87
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 60.4
+    artifact_dirs: 19
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.6
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 49.5
+    contract_quality: 58.3
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 37.1
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
     contracts:
@@ -347,8 +395,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

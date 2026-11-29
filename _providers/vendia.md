@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.3
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Every Vendia project (Uni) is provisioned with an auto-generated GraphQL API derived from its JSON Schema data model — get_X / list_XItems / list_XVersions queries and add_X / create_X / put_X / updat
@@ -229,6 +233,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/vendia-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/vendia/terms/vendia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vendia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vendia/privacy/vendia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vendia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vendia/compliance/vendia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vendia-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/vendia/eligibility/vendia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vendia-eligibility.yml
 created: '2026-08-05'
 description: Vendia is an enterprise data platform company founded by Tim Wagner (creator of AWS Lambda) and Shruthi Rao (founder of the AWS blockchain practice). Its flagship product is the Vendia MCP Gateway — a managed, multi-tenant Model Context Protocol server that gives AI agents governed, audited access to Amazon S3 buckets, third-party REST APIs described by OpenAPI/Swagger ("API Catalogs"), and remote MCP servers behind a single OAuth-protected endpoint. Underneath sits Vendia Share, a real-time distributed data platform that exposes each project as an auto-generated GraphQL API over a consensus-backed ledger, with fine-grained permissions, RBAC, schema evolution, file and folder APIs, block/dead-letter notifications, and analytical data products ingested from S3, Snowflake, Databricks, BigQuery, Cloudera, MySQL and PostgreSQL.
 finops:
@@ -255,7 +279,7 @@ overview: 'Vendia is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Vendia catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Vendia''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Vendia''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Vendia Plans
   plan_count: 3
@@ -275,9 +299,20 @@ scopes:
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 66.4
+  composite: 64.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    base: 61.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.92
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -285,13 +320,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 84.2
-  previous_composite: 66.4
+    operational_transparency: 83.3
+  previous_composite: 64.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -301,8 +336,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

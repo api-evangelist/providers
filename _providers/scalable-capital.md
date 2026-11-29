@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -66,6 +70,11 @@ common:
   title: ''
   type: WellKnown
   url: well-known/scalable-capital-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/scalable-capital/privacy/scalable-capital-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scalable-capital-privacy-policy.yml
 created: '2026-07-17'
 description: Scalable Capital is a Munich-based digital investment platform and licensed bank operating across Germany, Austria, Italy, France, Spain and the Netherlands. It offers a self-directed neobroker for trading stocks, ETFs, bonds, funds, crypto and derivatives, automated Wealth (robo-advisory) portfolio management, ETF and stock savings plans, an interest-bearing overnight cash account, and credit services. Backed by Balderton Capital and HV Capital, Scalable Capital serves retail investors through consumer web and mobile applications; it does not currently publish a public developer API, developer portal, or OpenAPI specification. This profile was added to the API Evangelist network as a portfolio-lead stub and enriched via public-surface probes.
 image: https://de.scalable.capital/favicon.ico
@@ -81,13 +90,24 @@ network: true
 overview: 'Scalable Capital is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fintech, Neobroker, and Wealth Management.
 
 
-  Scalable Capital''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 18
+  Scalable Capital''s developer surface includes engineering blog, support, and 5 more developer resources.'
+random_paper: 16
 score:
   band: minimal
-  composite: 5.9
+  composite: 6.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.59
+      facet: regulatory
+      mean: 20.4
+      score: 3.1
+      weight: 0.15
+    base: 8.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.28
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -95,11 +115,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 51.7
+    discoverability: 58.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -109,7 +129,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 5.9
+  previous_composite: 6.3
   provenance:
     mcp: first-party
   regulatory:
@@ -117,9 +137,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 7.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

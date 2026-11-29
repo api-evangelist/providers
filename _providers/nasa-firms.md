@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Nasa Firms Agentic Access
+  name: NASA FIRMS Agentic Access
   operation_count: 6
   slug: nasa-firms-agentic-access
   summary_line: 6 operations
@@ -153,6 +157,16 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/nasa-firms-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/nasa-firms/terms/nasa-firms-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nasa-firms-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nasa-firms/eligibility/nasa-firms-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nasa-firms-eligibility.yml
 created: '2026-06-13'
 description: NASA Fire Information for Resource Management System (FIRMS) REST API providing near-real-time satellite fire detections globally from MODIS (Terra/Aqua), VIIRS (S-NPP, NOAA-20, NOAA-21), and LANDSAT instruments. Data is available within 3 hours of satellite observation worldwide, with Ultra Real-Time detections available within 60 seconds for the US and Canada. Supports area-based bounding box queries, KML fire footprints by region, data availability checks, and missing data identification. Free MAP_KEY registration required.
 examples:
@@ -168,7 +182,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Nasa Firms Finops
+  name: NASA FIRMS Finops
   primary_unit: ''
   service_category: ''
   slug: nasa-firms-finops
@@ -191,21 +205,21 @@ modified: '2026-06-13'
 name: NASA FIRMS
 nav: Providers
 network: true
-overview: 'NASA FIRMS publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Area Fire Detections API, Data Availability API, KML Fire Footprints API, and 1 more. Tagged areas include NASA, Fire Detection, Satellite, MODIS, and VIIRS.
+overview: 'NASA FIRMS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Area Fire Detections API, Data Availability API, KML Fire Footprints API, and 1 more. Tagged areas include NASA, Fire Detection, Satellite, MODIS, and VIIRS.
 
 
   The NASA FIRMS catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NASA FIRMS''s developer surface includes documentation, getting-started guide, authentication, pricing, engineering blog, and 11 more developer resources.'
+  NASA FIRMS''s developer surface includes documentation, getting-started guide, authentication, pricing, engineering blog, and 13 more developer resources.'
 plans:
-- name: Nasa Firms Plans Pricing
+- name: NASA FIRMS Plans Pricing
   plan_count: 2
   slug: nasa-firms-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Nasa Firms Rate Limits
+  name: NASA FIRMS Rate Limits
   slug: nasa-firms-rate-limits
 rules:
 - authorship: generated
@@ -221,9 +235,20 @@ rules:
   slug: nasa-firms-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 38.3
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 13.3
+      score: 14.7
+      weight: 0.15
+    base: 38.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.16
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -231,13 +256,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 23.5
-    contract_quality: 59.7
+    contract_quality: 66.0
     developer_ergonomics: 35.7
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 38.3
+    operational_transparency: 9.5
+  previous_composite: 39.2
   provenance:
     agentic_access: derived
     contracts:
@@ -250,9 +275,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -261,7 +286,7 @@ score:
 screenshot: https://apis.io/screenshots/nasa-firms/nasa-firms-2026-06-20T185947.png
 security:
 - kind: domain-security
-  name: Nasa Firms Domain Security
+  name: NASA FIRMS Domain Security
   slug: nasa-firms-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: nasa-firms

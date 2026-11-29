@@ -12,32 +12,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 44.5
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - baseURL: https://api.fetchlayer.dev
@@ -80,8 +85,13 @@ apis:
   description: The Weibo API from HootCodes — 1 operation(s) for weibo.
   name: HootCodes Weibo API
   slug: fetchlayer-weibo-api
-artifact_total: 21
+artifact_total: 24
 common:
+- group: agent
+  href: https://artifacts.apis.io/fetchlayer/mcp/fetchlayer-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/fetchlayer-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/fetchlayer/plans/fetchlayer-plans-pricing.yml
   title: ''
@@ -219,6 +229,31 @@ common:
   title: ''
   type: Support
   url: https://fetchlayer.dev/enterprise
+- group: commercial
+  href: https://artifacts.apis.io/fetchlayer/terms/fetchlayer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fetchlayer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fetchlayer/privacy/fetchlayer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fetchlayer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fetchlayer/eligibility/fetchlayer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fetchlayer-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fetchlayer/ai-preferences/fetchlayer-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fetchlayer-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fetchlayer/data-license/fetchlayer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fetchlayer-data-license.yml
 coverage:
   checked: '2026-10-16'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec found on API host or docs.
@@ -234,13 +269,16 @@ description: HootCodes, operating as FetchLayer, provides a multi‑platform soc
 finops:
 - has_sources: true
   method: derived
-  name: Fetchlayer Finops
+  name: HootCodes Finops
   primary_unit: ''
   service_category: ''
   slug: fetchlayer-finops
   template: true
 image: https://fetchlayer.dev/og.png?p=%2F&t=Multi-Platform+Social+Media+Scraping+API+%7C+FetchLayer&s=Access+structured+data+from+social+platforms+and+popular+websites+through+one+web+scraping+API.+Clean+JSON+with+no+scrapers+or+proxies+to+maintain.
 json_schemas:
+- name: PostAirbnbAirbnbidRequest
+  property_count: 2
+  slug: fetchlayer-post-airbnb-airbnbid-request
 - name: PostBingBingidResponse
   property_count: 11
   slug: fetchlayer-post-bing-bingid-response
@@ -259,6 +297,12 @@ json_schemas:
 - name: PostTemuTemuidResponse
   property_count: 4
   slug: fetchlayer-post-temu-temuid-response
+- name: PostWeiboWeiboidRequest
+  property_count: 2
+  slug: fetchlayer-post-weibo-weiboid-request
+- name: PostWeiboWeiboidResponse
+  property_count: 2
+  slug: fetchlayer-post-weibo-weiboid-response
 jsonld:
 - class_count: 13
   name: Fetchlayer Context
@@ -275,15 +319,15 @@ overview: 'HootCodes is listed with 8 APIs on the [APIs.io](https://apis.io/) ne
   The HootCodes catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HootCodes'' developer surface includes sandbox, getting-started guide, API reference, documentation, pricing, engineering blog, support, and 23 more developer resources.'
+  HootCodes'' developer surface includes sandbox, getting-started guide, API reference, documentation, pricing, engineering blog, support, and 29 more developer resources.'
 plans:
-- name: Fetchlayer Plans Pricing
+- name: HootCodes Plans Pricing
   plan_count: 4
   slug: fetchlayer-plans-pricing
-- name: Fetchlayer Price Estimates
+- name: HootCodes Price Estimates
   plan_count: 0
   slug: fetchlayer-price-estimates
-random_paper: 7
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -298,24 +342,41 @@ rules:
     warn: 1
   slug: fetchlayer-rules
 score:
-  band: thin
-  composite: 35.5
+  band: developing
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.58
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 28.6
-    discoverability: 60.7
-    operational_transparency: 21.1
-  previous_composite: 46.2
+    contract_quality: 29.5
+    developer_ergonomics: 50.0
+    discoverability: 73.3
+    operational_transparency: 33.3
+  previous_composite: 48.6
   provenance:
     conformance: derived
     contracts:
@@ -323,27 +384,27 @@ score:
       derived: 8
       marker_coverage: 100.0
       total: 8
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/fetchlayer/fetchlayer-2026-11-03T131940.png
 security:
 - kind: domain-security
-  name: Fetchlayer Domain Security
+  name: HootCodes Domain Security
   slug: fetchlayer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Fetchlayer Vulnerability Disclosure
+  name: HootCodes Vulnerability Disclosure
   slug: fetchlayer-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: fetchlayer

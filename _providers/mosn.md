@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: MOSN is a cloud-native network proxy that supports multiple protocols (HTTP/1.1, HTTP/2, gRPC), dynamic routing, load balancing, observability via Prometheus metrics, TLS, and WASM-based custom extens
@@ -89,12 +93,22 @@ common:
   title: ''
   type: Blog
   url: https://mosn.io/index.xml
+- group: commercial
+  href: https://artifacts.apis.io/mosn/terms/mosn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mosn-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/mosn/data-license/mosn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mosn-data-license.yml
 created: '2026-04-28'
 description: MOSN (Modular Open Smart Network) is a cloud-native network proxy written in Go, open-sourced by Ant Group. It serves as a Service Mesh data plane and can function as L4/L7 load balancer, API gateway, and cloud-native ingress, with multi-protocol support including HTTP/1.1, HTTP/2, and gRPC.
 finops:
 - has_sources: false
   method: generated
-  name: Mosn Finops
+  name: MOSN Finops
   primary_unit: request
   service_category: API
   slug: mosn-finops
@@ -108,21 +122,37 @@ network: true
 overview: 'MOSN is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Service Mesh, Proxy, API Gateway, Cloud-Native, and Open Source.
 
 
-  MOSN''s developer surface includes engineering blog and 9 more developer resources.'
+  MOSN''s developer surface includes engineering blog and 11 more developer resources.'
 plans:
-- name: Mosn Plans Pricing
+- name: MOSN Plans Pricing
   plan_count: 3
   slug: mosn-plans-pricing
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 5
-  name: Mosn Rate Limits
+  name: MOSN Rate Limits
   slug: mosn-rate-limits
 score:
   band: emerging
-  composite: 15.7
+  composite: 15.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: base
+      contribution: 3.59
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    base: 14.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.39
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -130,24 +160,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 57.1
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 15.7
+  previous_composite: 15.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -156,7 +187,7 @@ score:
 screenshot: https://apis.io/screenshots/mosn/mosn-2026-06-20T185820.png
 security:
 - kind: domain-security
-  name: Mosn Domain Security
+  name: MOSN Domain Security
   slug: mosn-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: mosn

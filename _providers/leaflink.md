@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 165
   human_in_the_loop: 0
-  name: Leaflink Agentic Access
+  name: LeafLink Agentic Access
   operation_count: 380
   slug: leaflink-agentic-access
   summary_line: 380 operations · 165 acting
@@ -55,8 +59,8 @@ apis:
   description: The ActiveEntry API from LeafLink — 2 operation(s) for activeentry.
   name: LeafLink Active Entry API
   slug: leaflink-activeentry-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The `CompanyActivityEntry` model represents a CRM action taken by a staff member that relates to a customer, with an optional description.
   name: LeafLink Activity Entries API
   slug: leaflink-activity-entries-api
@@ -65,8 +69,8 @@ apis:
   description: The batch API from LeafLink — 2 operation(s) for batch.
   name: LeafLink Batch API
   slug: leaflink-batch-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The batch-documents API from LeafLink — 2 operation(s) for batch-documents.
   name: LeafLink Batch Documents API
   slug: leaflink-batch-documents-api
@@ -85,8 +89,8 @@ apis:
   description: The brands API from LeafLink — 3 operation(s) for brands.
   name: LeafLink Brands API
   slug: leaflink-brands-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The buyer-orders API from LeafLink — 1 operation(s) for buyer-orders.
   name: LeafLink Buyer Orders API
   slug: leaflink-buyer-orders-api
@@ -100,8 +104,8 @@ apis:
   description: The chats API from LeafLink — 4 operation(s) for chats.
   name: LeafLink Chats API
   slug: leaflink-chats-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The companies API from LeafLink — 2 operation(s) for companies.
   name: LeafLink Companies API
   slug: leaflink-companies-api
@@ -115,8 +119,8 @@ apis:
   description: The company_messages API from LeafLink — 2 operation(s) for company_messages.
   name: LeafLink Company Messages API
   slug: leaflink-company-messages-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The company-staff API from LeafLink — 2 operation(s) for company-staff.
   name: LeafLink Company Staff API
   slug: leaflink-company-staff-api
@@ -135,8 +139,8 @@ apis:
   description: The contacts API from LeafLink — 4 operation(s) for contacts.
   name: LeafLink Contacts API
   slug: leaflink-contacts-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The Credit model represents credits granted by a seller company to a customer for use in future purchases. Read-only.
   name: LeafLink Credits API
   slug: leaflink-credits-api
@@ -155,8 +159,8 @@ apis:
   description: The customer_statuses API from LeafLink — 4 operation(s) for customer_statuses.
   name: LeafLink Customer Statuses API
   slug: leaflink-customer-statuses-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The `CompanyCustomerTier` represents a set of read only objects depicting a customer's tier in relationship to a company.
   name: LeafLink Customer Tiers API
   slug: leaflink-customer-tiers-api
@@ -200,8 +204,8 @@ apis:
   description: The inventory-command API from LeafLink — 13 operation(s) for inventory-command.
   name: LeafLink Inventory Command API
   slug: leaflink-inventory-command-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The `InventoryItem` model represents items of a particular inventory batch at a given facility.
   name: LeafLink Inventory Items API
   slug: leaflink-inventory-items-api
@@ -220,18 +224,18 @@ apis:
   description: The Invoice Recorded Payment API from LeafLink — 1 operation(s) for invoice recorded payment.
   name: LeafLink Invoice Recorded Payment API
   slug: leaflink-invoice-recorded-payment-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The LicenseType model represents a category of state-issued licenses.
   name: LeafLink License Types API
   slug: leaflink-license-types-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The License model represents a single state-issued license held by a Company.
   name: LeafLink Licenses API
   slug: leaflink-licenses-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The LineItem model represents a single entry in an itemized purchase order.
   name: LeafLink Line Items API
   slug: leaflink-line-items-api
@@ -260,28 +264,28 @@ apis:
   description: The Notification Preferences API from LeafLink — 2 operation(s) for notification preferences.
   name: LeafLink Notification Preferences API
   slug: leaflink-notification-preferences-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The order-comments API from LeafLink — 1 operation(s) for order-comments.
   name: LeafLink Order Comments API
   slug: leaflink-order-comments-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The order-event-logs API from LeafLink — 2 operation(s) for order-event-logs.
   name: LeafLink Order Event Logs API
   slug: leaflink-order-event-logs-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The order-payments API from LeafLink — 3 operation(s) for order-payments.
   name: LeafLink Order Payments API
   slug: leaflink-order-payments-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The order-sales-reps API from LeafLink — 2 operation(s) for order-sales-reps.
   name: LeafLink Order Sales Reps API
   slug: leaflink-order-sales-reps-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: Access the order object
   name: LeafLink Orders Received API
   slug: leaflink-orders-received-api
@@ -325,13 +329,13 @@ apis:
   description: The product-assignment-products API from LeafLink — 1 operation(s) for product-assignment-products.
   name: LeafLink Product Assignment Products API
   slug: leaflink-product-assignment-products-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: Manage assignments.
   name: LeafLink Product Batches API
   slug: leaflink-product-batches-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The product-categories API from LeafLink — 2 operation(s) for product-categories.
   name: LeafLink Product Categories API
   slug: leaflink-product-categories-api
@@ -355,8 +359,8 @@ apis:
   description: The Product Image API from LeafLink — 4 operation(s) for product image.
   name: LeafLink Product Image API
   slug: leaflink-product-image-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: Product images for display in the marketplace. Each product may have up to 5 images.
   name: LeafLink Product Images API
   slug: leaflink-product-images-api
@@ -365,8 +369,8 @@ apis:
   description: The Product Line API from LeafLink — 2 operation(s) for product line.
   name: LeafLink Product Line API
   slug: leaflink-product-line-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The product-lines API from LeafLink — 2 operation(s) for product-lines.
   name: LeafLink Product Lines API
   slug: leaflink-product-lines-api
@@ -395,8 +399,8 @@ apis:
   description: The Product Specification API from LeafLink — 2 operation(s) for product specification.
   name: LeafLink Product Specification API
   slug: leaflink-product-specification-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The product-subcategories API from LeafLink — 2 operation(s) for product-subcategories.
   name: LeafLink Product Subcategories API
   slug: leaflink-product-subcategories-api
@@ -415,13 +419,13 @@ apis:
   description: The products API from LeafLink — 4 operation(s) for products.
   name: LeafLink Products API
   slug: leaflink-products-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The Report model represents a report download initiated by a User
   name: LeafLink Reports API
   slug: leaflink-reports-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: Product information for a retailer company.
   name: LeafLink Retailer Inventory API
   slug: leaflink-retailer-inventory-api
@@ -450,8 +454,8 @@ apis:
   description: The Strain API from LeafLink — 3 operation(s) for strain.
   name: LeafLink Strain API
   slug: leaflink-strain-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The strains API from LeafLink — 2 operation(s) for strains.
   name: LeafLink Strains API
   slug: leaflink-strains-api
@@ -485,8 +489,8 @@ apis:
   description: The vendors API from LeafLink — 3 operation(s) for vendors.
   name: LeafLink Vendors API
   slug: leaflink-vendors-api
-- baseURL: https://api.leaflink.com
-  baseurl_source: declared
+- baseURL: https://app.leaflink.com/api/v2
+  baseurl_source: contract
   description: The Promocode model represents a promotional discount code for a specific Brand.
   name: LeafLink Promo Codes API
   slug: leaflink-promo-codes-api
@@ -673,13 +677,38 @@ common:
   title: ''
   type: TrustCenter
   url: https://trust.leaflink.com/
+- group: commercial
+  href: https://artifacts.apis.io/leaflink/terms/leaflink-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leaflink-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leaflink/privacy/leaflink-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leaflink-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leaflink/eligibility/leaflink-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leaflink-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leaflink/ai-preferences/leaflink-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leaflink-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/leaflink/data-license/leaflink-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leaflink-data-license.yml
 created: '2026-08-01'
 description: LeafLink is the wholesale cannabis marketplace and B2B commerce platform connecting licensed cannabis brands, distributors and retailers across roughly 30 US markets. The platform bundles a wholesale marketplace, order management, payments and net terms (LeafLink Financial), logistics and transportation, inventory management, seed-to-sale traceability integration, compliance and licensing, advertising and market insights into one system of record for regulated cannabis wholesale. LeafLink publishes a public REST API at api.leaflink.com — the current dated version 2022-10-31, authenticated with JWT bearer tokens, spanning 182 paths and 269 operations across products, orders, customers, inventory, payments, logistics, traceability, compliance, taxes and messaging — alongside a legacy Marketplace V2 API at app.leaflink.com/api/v2 with 66 paths and 111 operations. Both are documented with OpenAPI on the LeafLink Developer Hub, and the platform supports HMAC-signed webhooks for order
   and product events.
 finops:
 - has_sources: true
   method: derived
-  name: Leaflink Finops
+  name: LeafLink Finops
   primary_unit: ''
   service_category: ''
   slug: leaflink-finops
@@ -690,21 +719,21 @@ modified: '2026-10-06'
 name: LeafLink
 nav: Providers
 network: true
-overview: 'LeafLink publishes 88 API contracts indexed on the [APIs.io](https://apis.io/) network, including Active Entry API, Activity Entries API, Batch API, and 85 more. Tagged areas include Cannabis, Wholesale, B2B Marketplace, Supply Chain, and Payments.
+overview: 'LeafLink publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 88 APIs, including Active Entry API, Activity Entries API, Batch API, and 85 more. Tagged areas include Cannabis, Wholesale, B2B Marketplace, Supply Chain, and Payments.
 
 
   The LeafLink catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LeafLink''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 32 more developer resources.'
+  LeafLink''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 37 more developer resources.'
 plans:
-- name: Leaflink Plans Pricing
+- name: LeafLink Plans Pricing
   plan_count: 2
   slug: leaflink-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 3
-  name: Leaflink Rate Limits
+  name: LeafLink Rate Limits
   slug: leaflink-rate-limits
 rules:
 - authorship: generated
@@ -721,9 +750,26 @@ rules:
   slug: leaflink-rules
 score:
   band: strong
-  composite: 63.2
+  composite: 62.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 59.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.23
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
@@ -731,13 +777,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 60.1
+    contract_quality: 60.5
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 57.9
-  previous_composite: 63.2
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -753,9 +805,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -763,15 +815,15 @@ score:
 screenshot: https://apis.io/screenshots/leaflink/leaflink-2026-08-07T171512.png
 security:
 - kind: authentication
-  name: Leaflink Authentication
+  name: LeafLink Authentication
   slug: leaflink-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Leaflink Domain Security
+  name: LeafLink Domain Security
   slug: leaflink-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Leaflink Trust Center
+  name: LeafLink Trust Center
   slug: leaflink-trust-center
   summary_line: trust center published
 skill_count: 6

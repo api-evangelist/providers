@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The University's own Shibboleth identity provider, entityID https://idp.unimelb.edu.au/idp/shibboleth, serving public SAML 2.0 metadata at that URL (verified 200 application/xml, 2026-08-19) with an I
@@ -54,8 +58,9 @@ apis:
 - description: TENANT RELATIONSHIP, and a weak one. The University of Melbourne runs a Boomi-based internal API management programme and developer portal for staff and students. It is gated behind University authent
   name: Internal API Management Programme (Boomi tenancy) — Gated
   slug: boomi-internal-api-portal
-- baseURL: https://sudo.eresearch.unimelb.edu.au/api/v2
-  baseurl_source: declared
+- baseURL: https://minerva-access.unimelb.edu.au/server/api
+  baseurl_source: contract
+  conformant_ops: 0
   description: Repository content hierarchy
   name: University of Melbourne Core API
   slug: university-of-melbourne-core-api
@@ -64,8 +69,9 @@ apis:
   description: Spatial datasets held in the observatory
   name: University of Melbourne Datasets API
   slug: university-of-melbourne-datasets-api
-- baseURL: https://sudo.eresearch.unimelb.edu.au/api/v2
-  baseurl_source: declared
+- baseURL: https://minerva-access.unimelb.edu.au/server/api
+  baseurl_source: contract
+  conformant_ops: 1
   description: HAL root document
   name: University of Melbourne Discovery API
   slug: university-of-melbourne-discovery-api
@@ -229,24 +235,24 @@ description: 'The University of Melbourne is Australia''s leading research unive
   no status page, no rate-limit signal and no support channel for any of them, and the University publishes no machine-readable contract for anything it runs. Everything else that looks like a University of Melbourne API is a tenancy — Melbourne Data on Figshare, the open spatial portal on Esri ArcGIS Hub, web SSO on Okta, the internal API programme on Boomi. Those relationships are recorded here with `x-operator: tenant` and no vendor contract is stored under this slug.'
 examples:
 - key_count: 4
-  name: University Of Melbourne Arcgis Hub Ogc Records Example
+  name: University of Melbourne Arcgis Hub Ogc Records Example
   slug: university-of-melbourne-arcgis-hub-ogc-records-example
 - key_count: 3
-  name: University Of Melbourne Minerva Access Communities Example
+  name: University of Melbourne Minerva Access Communities Example
   slug: university-of-melbourne-minerva-access-communities-example
 - key_count: 6
-  name: University Of Melbourne Minerva Access Root Example
+  name: University of Melbourne Minerva Access Root Example
   slug: university-of-melbourne-minerva-access-root-example
 - key_count: 31
-  name: University Of Melbourne Sso Openid Configuration Example
+  name: University of Melbourne Sso Openid Configuration Example
   slug: university-of-melbourne-sso-openid-configuration-example
 - key_count: 5
-  name: University Of Melbourne Sudo Datasets Example
+  name: University of Melbourne Sudo Datasets Example
   slug: university-of-melbourne-sudo-datasets-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Melbourne Finops
+  name: University of Melbourne Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-melbourne-finops
@@ -277,7 +283,7 @@ modified: '2026-09-16'
 name: University of Melbourne
 nav: Providers
 network: true
-overview: 'University of Melbourne publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Core API, Datasets API, Discovery API, and 6 more. Tagged areas include University, Higher Education, Education, Australia, and Group of Eight.
+overview: 'University of Melbourne publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Core API, Datasets API, Discovery API, and 6 more. Tagged areas include University, Higher Education, Education, Australia, and Group of Eight.
 
 
   The University of Melbourne catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
@@ -285,13 +291,13 @@ overview: 'University of Melbourne publishes 9 API contracts indexed on the [API
 
   University of Melbourne''s developer surface includes authentication, GitHub presence, code examples, and 29 more developer resources.'
 plans:
-- name: University Of Melbourne Plans Pricing
+- name: University of Melbourne Plans Pricing
   plan_count: 2
   slug: university-of-melbourne-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: University Of Melbourne Rate Limits
+  name: University of Melbourne Rate Limits
   slug: university-of-melbourne-rate-limits
 rules:
 - authorship: derived
@@ -306,13 +312,24 @@ rules:
     warn: 0
   slug: university-of-melbourne-rules
 scopes:
-- name: University Of Melbourne Scopes
+- name: University of Melbourne Scopes
   scope_count: 7
   slug: university-of-melbourne-scopes
   summary_line: 7 scopes
 score:
   band: thin
-  composite: 29.6
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.68
+      facet: regulatory
+      mean: 18.4
+      score: 36.3
+      weight: 0.15
+    base: 26.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.29
   coverage:
     artifact_dirs: 22
     catalog_earned: 54.5
@@ -322,12 +339,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 33.3
-    contract_quality: 26.7
+    contract_quality: 29.1
     developer_ergonomics: 19.0
     discoverability: 65.0
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -335,7 +352,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 29.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.3
   provenance:
     conformance: first-party
     contracts:
@@ -350,8 +373,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -360,15 +383,15 @@ score:
 screenshot: https://apis.io/screenshots/university-of-melbourne/university-of-melbourne-2026-06-20T200206.png
 security:
 - kind: authentication
-  name: University Of Melbourne Authentication
+  name: University of Melbourne Authentication
   slug: university-of-melbourne-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Melbourne Domain Security
+  name: University of Melbourne Domain Security
   slug: university-of-melbourne-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: University Of Melbourne Vulnerability Disclosure
+  name: University of Melbourne Vulnerability Disclosure
   slug: university-of-melbourne-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: university-of-melbourne

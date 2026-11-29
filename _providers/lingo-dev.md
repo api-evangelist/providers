@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 3
   human_in_the_loop: 0
-  name: Lingo Dev Agentic Access
+  name: Lingo.dev Agentic Access
   operation_count: 7
   slug: lingo-dev-agentic-access
-  summary_line: 7 operations · 4 acting
+  summary_line: 7 operations · 3 acting
 api_count: 1
 apis:
 - description: Open-source command-line tool that localizes JSON, YAML, Markdown, CSV, and PO files in one command, tracking a lockfile so only new or changed content is processed. Connects to the Lingo.dev engine b
@@ -61,16 +65,43 @@ apis:
   baseurl_source: declared
   description: The Account API from Lingo.dev — 1 operation(s) for account.
   name: Lingo.dev Account API
+  phrasing_intents:
+  - id: whoami
+    intent: Get the account behind my API key
+    question: Which account does my API key belong to?
+  phrasing_ops: 1
   slug: lingo-dev-account-api
 - baseURL: https://api.lingo.dev
   baseurl_source: declared
   description: The Asynchronous API from Lingo.dev — 2 operation(s) for asynchronous.
   name: Lingo.dev Asynchronous API
+  phrasing_intents:
+  - id: createLocalizationJobGroup
+    intent: Submit content for localization to many locales
+    question: How do I translate a document into several languages at once?
+  - id: listLocalizationJobs
+    intent: List localization jobs
+    question: Which localization jobs have I submitted?
+  - id: getLocalizationJobGroup
+    intent: Check a localization job group's status
+    question: Has each locale finished translating my content?
+  phrasing_ops: 3
   slug: lingo-dev-asynchronous-api
 - baseURL: https://api.lingo.dev
   baseurl_source: declared
   description: The Synchronous API from Lingo.dev — 3 operation(s) for synchronous.
   name: Lingo.dev Synchronous API
+  phrasing_intents:
+  - id: localize
+    intent: Translate key-value content into a locale
+    question: How do I translate a JSON object of strings from English into French?
+  - id: recognize
+    intent: Detect the language of a text string
+    question: How do I tell which language a customer's message is in?
+  - id: estimate
+    intent: Estimate the cost of localizing content
+    question: How many tokens will localizing this content cost?
+  phrasing_ops: 3
   slug: lingo-dev-synchronous-api
 artifact_total: 17
 collections:
@@ -87,6 +118,11 @@ collections:
   name: Lingo.dev Engine API
   slug: open-lingo-dev
 common:
+- group: other
+  href: https://artifacts.apis.io/lingo-dev/capabilities/lingo-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lingo-dev-capability-edges.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -151,7 +187,7 @@ description: Lingo.dev (formerly Replexica) is an AI localization platform for s
 finops:
 - has_sources: true
   method: generated
-  name: Lingo Dev Finops
+  name: Lingo.dev Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: lingo-dev-finops
@@ -162,21 +198,21 @@ modified: '2026-09-16'
 name: Lingo.dev
 nav: Providers
 network: true
-overview: 'Lingo.dev publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Asynchronous API, Synchronous API, and 2 more. Tagged areas include Artificial Intelligence, Localization, Translation, i18n, and Developer Tools.
+overview: 'Lingo.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Asynchronous API, Synchronous API, and 2 more. Tagged areas include Artificial Intelligence, Localization, Translation, i18n, and Developer Tools.
 
 
   The Lingo.dev catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lingo.dev''s developer surface includes pricing, authentication, documentation, engineering blog, and 9 more developer resources.'
+  Lingo.dev''s developer surface includes pricing, authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Lingo Dev Plans Pricing
+- name: Lingo.dev Plans Pricing
   plan_count: 3
   slug: lingo-dev-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 3
-  name: Lingo Dev Rate Limits
+  name: Lingo.dev Rate Limits
   slug: lingo-dev-rate-limits
 rules:
 - authorship: generated
@@ -192,24 +228,41 @@ rules:
     warn: 1
   slug: lingo-dev-rules
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.93
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 50.8
+    contract_quality: 56.2
     developer_ergonomics: 39.3
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 39.5
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
     contracts:
@@ -223,8 +276,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -232,15 +285,15 @@ score:
 screenshot: https://apis.io/screenshots/lingo-dev/lingo-dev-2026-07-25T225242.png
 security:
 - kind: authentication
-  name: Lingo Dev Authentication
+  name: Lingo.dev Authentication
   slug: lingo-dev-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Lingo Dev Domain Security
+  name: Lingo.dev Domain Security
   slug: lingo-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Lingo Dev Vulnerability Disclosure
+  name: Lingo.dev Vulnerability Disclosure
   slug: lingo-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: lingo-dev

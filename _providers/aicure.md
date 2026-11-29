@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The OpenDBM REST API is a self-hosted FastAPI service published inside AiCure''s open-source OpenDBM repository (rest_api/). It exposes the OpenDBM digital-biomarker pipeline over HTTP: an OAuth2 passw'
@@ -174,6 +178,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aicure-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/aicure/terms/aicure-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aicure-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aicure/privacy/aicure-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aicure-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aicure/compliance/aicure-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aicure-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aicure/eligibility/aicure-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aicure-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aicure/data-license/aicure-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aicure-data-license.yml
 created: '2026-09-14'
 description: 'AiCure (AICure Corporation, New York) builds AI-driven patient engagement and medication-adherence software for clinical trials. Its H.Code platform uses smartphone computer vision to confirm dosing, captures audio and video for digital phenotyping, and feeds predictive analytics, ePRO and site dashboards for sponsors, CROs and investigative sites. The commercial platform is sold to sponsors and CROs and has no public self-serve developer program: the production host api.aicure.com is an AWS API Gateway that answers every anonymous path with 403 Missing Authentication Token, and login.aicure.com is a customer sign-in SPA. AiCure''s one public, machine-readable API surface is OpenDBM, the AGPL-3.0 open-source digital-behavioral-measurement toolkit it publishes at github.com/AiCure/open_dbm, which ships a self-hosted FastAPI REST service (POST /odbm/v1/*) with OAuth2 password-grant JWT auth alongside a Python library on PyPI.'
 image: https://aicure.com/img/favicon/apple-touch-icon.png
@@ -185,21 +214,32 @@ network: true
 overview: 'AiCure is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Clinical Trials, Medication Adherence, and Digital Biomarkers.
 
 
-  AiCure''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 21 more developer resources.'
+  AiCure''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 26 more developer resources.'
 plans:
-- name: Aicure Plans Pricing
+- name: AiCure Plans Pricing
   plan_count: 0
   slug: aicure-plans-pricing
 random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Aicure Rate Limits
+  name: AiCure Rate Limits
   slug: aicure-rate-limits
 score:
   band: thin
-  composite: 35.6
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 12.1
+      score: 17.6
+      weight: 0.15
+    base: 37.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.85
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -207,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 35.6
+    operational_transparency: 19.0
+  previous_composite: 37.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -228,9 +268,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -239,15 +279,15 @@ score:
 screenshot: https://apis.io/screenshots/aicure/aicure-2026-10-11T093446.png
 security:
 - kind: authentication
-  name: Aicure Authentication
+  name: AiCure Authentication
   slug: aicure-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Aicure Domain Security
+  name: AiCure Domain Security
   slug: aicure-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Aicure Trust Center
+  name: AiCure Trust Center
   slug: aicure-trust-center
   summary_line: ISO/IEC 27001, SOC 2
 slug: aicure

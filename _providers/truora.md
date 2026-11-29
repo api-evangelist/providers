@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
-  human_in_the_loop: 4
+  human_in_the_loop: 1
   name: Truora Agentic Access
-  operation_count: 12
+  operation_count: 16
   slug: truora-agentic-access
-  summary_line: 12 operations · 6 acting · 4 human-in-the-loop
+  summary_line: 16 operations · 6 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.checks.truora.com
@@ -297,6 +301,31 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/truora-api-docs/workspace/truora-api-docs
+- group: commercial
+  href: https://artifacts.apis.io/truora/terms/truora-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/truora-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/truora/privacy/truora-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/truora-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/truora/compliance/truora-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/truora-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/truora/eligibility/truora-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/truora-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/truora/ai-preferences/truora-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/truora-ai-preferences.yml
 created: '2026-07-17'
 description: Truora is a Latin American identity verification and fraud-prevention platform. Its REST APIs run background checks on people, vehicles, and companies across LatAm, validate documents/faces/email/phone for KYC, and orchestrate web and WhatsApp conversational onboarding flows. All requests authenticate with a Truora-API-Key header.
 finops:
@@ -313,18 +342,18 @@ modified: '2026-10-06'
 name: Truora
 nav: Providers
 network: true
-overview: 'Truora publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Checks API, Continuous Monitoring API, and 2 more. Tagged areas include Identity Verification, KYC, Background Checks, Fraud Prevention, and Latin America.
+overview: 'Truora publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Checks API, Continuous Monitoring API, and 2 more. Tagged areas include Identity Verification, KYC, Background Checks, Fraud Prevention, and Latin America.
 
 
   The Truora catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Truora''s developer surface includes engineering blog, authentication, documentation, getting-started guide, API reference, pricing, signup flow, and 34 more developer resources.'
+  Truora''s developer surface includes engineering blog, authentication, documentation, getting-started guide, API reference, pricing, signup flow, and 39 more developer resources.'
 plans:
 - name: Truora Plans Pricing
   plan_count: 1
   slug: truora-plans-pricing
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Truora Rate Limits
@@ -349,9 +378,26 @@ scopes:
   summary_line: 14 scopes · authorizationCode/ciba/refreshToken
 score:
   band: strong
-  composite: 60.0
+  composite: 59.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.07
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 51.5
     catalog_earned_first_party: 8.0
     catalog_gap: 63.5
@@ -359,18 +405,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 63.8
     contract_governance: 31.8
     contract_quality: 57.1
     developer_ergonomics: 68.5
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 60.0
+  previous_composite: 59.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -391,8 +437,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

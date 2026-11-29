@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -55,26 +59,75 @@ apis:
   baseurl_source: declared
   description: Customer records and addresses.
   name: Revel Systems Customers API
+  phrasing_intents:
+  - id: getCustomers
+    intent: List loyalty customers
+    question: How do I find a guest by email?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer to the loyalty program?
+  - id: getCustomer
+    intent: Get a customer
+    question: How do I look up one customer's record by id?
+  phrasing_ops: 3
   slug: revel-systems-customers-api
 - baseURL: https://yoursubdomain.revelup.com/resources
   baseurl_source: declared
   description: Establishment (location) resources.
   name: Revel Systems Establishments API
+  phrasing_intents:
+  - id: getEstablishments
+    intent: List locations
+    question: Which locations are set up in my Revel account?
+  phrasing_ops: 1
   slug: revel-systems-establishments-api
 - baseURL: https://yoursubdomain.revelup.com/resources
   baseurl_source: declared
   description: Order and order-item resources.
   name: Revel Systems Orders API
+  phrasing_intents:
+  - id: getOrders
+    intent: List orders
+    question: Which orders have been placed at a restaurant?
+  - id: createOrder
+    intent: Create an order
+    question: How do I create a new order for a customer?
+  - id: getOrder
+    intent: Get an order
+    question: What are the details of one order?
+  - id: updateOrder
+    intent: Update an order
+    question: How do I change the dining option on an existing order?
+  phrasing_ops: 4
   slug: revel-systems-orders-api
 - baseURL: https://yoursubdomain.revelup.com/resources
   baseurl_source: declared
   description: Product catalog and modifier resources.
   name: Revel Systems Products API
+  phrasing_intents:
+  - id: getProducts
+    intent: List products
+    question: How do I list all products in a Revel restaurant?
+  - id: createProduct
+    intent: Create a product
+    question: How do I add a new menu item or product?
+  - id: getProduct
+    intent: Get a product
+    question: How do I look up one product by id?
+  phrasing_ops: 3
   slug: revel-systems-products-api
 - baseURL: https://yoursubdomain.revelup.com/resources
   baseurl_source: declared
   description: Labor scheduling and timesheet resources.
   name: Revel Systems Scheduling API
+  phrasing_intents:
+  - id: getTimeSchedules
+    intent: List employee shift schedules
+    question: What employee shifts are scheduled at my restaurant?
+  - id: createTimeSchedule
+    intent: Create an employee shift schedule
+    question: How do I schedule an employee for a shift?
+  phrasing_ops: 2
   slug: revel-systems-scheduling-api
 - description: REST API for the Revel Systems iPad POS platform, covering orders, payments, products, inventory, customers, employees, scheduling, cash management, discounts, tax, tables, purchase orders, house acco
   name: Revel Systems API
@@ -104,6 +157,11 @@ collections:
   name: Revel Open Customers Scheduling API
   slug: open-revel-systems-scheduling-api
 common:
+- group: other
+  href: https://artifacts.apis.io/revel-systems/capabilities/revel-systems-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/revel-systems-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/revel-systems/agentic-access/revel-systems-agentic-access.yml
   title: ''
@@ -382,12 +440,12 @@ overview: 'Revel Systems is listed with 7 APIs on the [APIs.io](https://apis.io/
   The Revel Systems catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Revel Systems'' developer surface includes authentication, FAQ, engineering blog, and 11 more developer resources.'
+  Revel Systems'' developer surface includes authentication, FAQ, engineering blog, and 12 more developer resources.'
 plans:
 - name: Revel Systems Plans Pricing
   plan_count: 1
   slug: revel-systems-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Revel Systems Rate Limits
@@ -430,9 +488,26 @@ rules:
   slug: revel-systems-rules
 score:
   band: emerging
-  composite: 20.5
+  composite: 19.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.9
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
@@ -440,13 +515,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 39.9
+    contract_quality: 41.1
     developer_ergonomics: 1.2
     discoverability: 53.6
-    operational_transparency: 7.9
-  previous_composite: 20.5
+    operational_transparency: 9.5
+  previous_composite: 19.9
   provenance:
     agentic_access: derived
     contracts:
@@ -459,9 +534,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

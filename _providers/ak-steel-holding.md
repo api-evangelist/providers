@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: AK Steel Holding Corporation investor relations portal providing access to financial reports, SEC filings, news releases, and shareholder information. Following acquisition by Cleveland-Cliffs in 2020
@@ -112,7 +116,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Ak Steel Holding Finops
+  name: AK Steel Holding Finops
   primary_unit: ''
   service_category: Steel / Manufacturing
   slug: ak-steel-holding-finops
@@ -125,7 +129,7 @@ nav: Providers
 network: true
 overview: AK Steel Holding publishes no API. The 1 entry listed on the [APIs.io](https://apis.io/) network are product areas recorded for completeness, each marked as not an API. Tagged areas include Automotive, Manufacturing, Materials, Steel, and Metals.
 plans:
-- name: Ak Steel Holding Plans Pricing
+- name: AK Steel Holding Plans Pricing
   plan_count: 0
   slug: ak-steel-holding-plans-pricing
 press:
@@ -147,7 +151,7 @@ press:
 random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Ak Steel Holding Rate Limits
+  name: AK Steel Holding Rate Limits
   slug: ak-steel-holding-rate-limits
 score:
   band: minimal
@@ -169,14 +173,15 @@ score:
     operational_transparency: 0.0
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -185,7 +190,7 @@ score:
 screenshot: https://apis.io/screenshots/ak-steel-holding/ak-steel-holding-2026-06-20T171441.png
 security:
 - kind: domain-security
-  name: Ak Steel Holding Domain Security
+  name: AK Steel Holding Domain Security
   slug: ak-steel-holding-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: ak-steel-holding

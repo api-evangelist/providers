@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The files API from Bunch — 2 operation(s) for files.
@@ -89,6 +93,31 @@ common:
   title: ''
   type: Documentation
   url: https://www.bunch.capital/library-category/guides
+- group: commercial
+  href: https://artifacts.apis.io/bunch/terms/bunch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bunch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bunch/privacy/bunch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bunch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bunch/eligibility/bunch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bunch-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bunch/ai-preferences/bunch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bunch-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bunch/data-license/bunch-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bunch-data-license.yml
 created: '2026-07-17'
 description: Bunch is a Berlin-based financial technology company building AI-native infrastructure for private markets. Its all-in-one platform combines secure data infrastructure, AI-powered workflows, and expert fund services so venture capital and private equity funds and investors can seamlessly transact, close, and securely operate — spanning fund administration, SPV and vehicle setup, investor onboarding and KYC, capital calls, and reporting. Bunch was surfaced as a portfolio company of 500 Global and Northzone and profiled into the API Evangelist network. Bunch operates a private, customer-facing product at app.bunch.capital and does not publish a public API, developer portal, or SDKs at this time.
 image: https://cdn.prod.website-files.com/66768f27014cdc6878a27095/68f1ef65b00c7d1da8e88167_bunch.capital.webp
@@ -100,26 +129,37 @@ network: true
 overview: 'Bunch is listed with 1 API on the [APIs.io](https://apis.io/) network: Files API. Tagged areas include Company, Fintech, Private Markets, Fund Administration, and Fund Operations.
 
 
-  Bunch''s developer surface includes engineering blog, documentation, and 9 more developer resources.'
-random_paper: 0
+  Bunch''s developer surface includes engineering blog, documentation, and 14 more developer resources.'
+random_paper: 8
 score:
-  band: emerging
-  composite: 22.5
+  band: thin
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 28.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.69
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 46.0
     catalog_earned_first_party: 0.0
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.6
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
-    contract_quality: 36.0
-    developer_ergonomics: 7.1
+    contract_quality: 42.9
+    developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -128,16 +168,17 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 10.9
+  previous_composite: 27.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

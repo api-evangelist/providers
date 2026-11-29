@@ -4,6 +4,6 @@ layout: provider
 name: zero-trust
 nav: Providers
 network: true
-random_paper: 15
+random_paper: 5
 slug: zero-trust
 ---

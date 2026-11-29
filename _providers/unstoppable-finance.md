@@ -22,52 +22,142 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-06'
+  score: 47.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 31
+- acting_count: 38
   human_in_the_loop: 2
-  name: Unstoppable Finance Agentic Access
-  operation_count: 69
+  name: Unstoppable Finance (Iron) Agentic Access
+  operation_count: 80
   slug: unstoppable-finance-agentic-access
-  summary_line: 69 operations · 31 acting · 2 human-in-the-loop
+  summary_line: 80 operations · 38 acting · 2 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.iron.xyz/api
   baseurl_source: declared
   description: Wallet and bank account registration Every wallet address that interacts with Iron must be registered (linked) to a customer **before** it can be used in any flow — onramp, offramp, or swap. This is a
   name: Unstoppable Finance (Iron) Addresses API
+  phrasing_intents:
+  - id: registerAttestedWalletAddress
+    intent: Register a self-attested wallet address
+    question: How do I register a self-hosted wallet address without a cryptographic signature?
+  - id: registerHostedWallet
+    intent: Register a custodied wallet address
+    question: How do I register a wallet hosted by a VASP like Coinbase?
+  - id: searchHostedVasps
+    intent: Look up hosted wallet providers by name
+    question: Which VASP DID should I use when registering a hosted wallet?
+  - id: registerSelfHostedWalletAddress
+    intent: Register a self-hosted wallet with proof of ownership
+    question: How do I prove I control a self-hosted wallet before using it?
+  - id: getWalletAddresses
+    intent: List a customer's registered wallet addresses
+    question: Which crypto wallets has a customer registered?
+  - id: updateDisabledStatus
+    intent: Enable or disable a verified crypto address
+    question: How do I disable a wallet so it can't be used for transactions?
+  - id: getFiatAddressesByStatus
+    intent: List a partner's fiat addresses by status
+    question: Which bank accounts does my partner have registered?
+  - id: registerFiatAddress
+    intent: Register a bank account for a customer
+    question: How do I register a customer's bank account?
+  phrasing_ops: 18
   slug: unstoppable-finance-addresses-api
 - baseURL: https://api.iron.xyz/api
   baseurl_source: declared
   description: Operations on Autoramp
   name: Unstoppable Finance (Iron) Autoramp API
+  phrasing_intents:
+  - id: getAutorampTransactions
+    intent: List autoramp transactions
+    question: Which autoramp transactions have been processed for a customer?
+  - id: getAutorampTransactionsByIds
+    intent: Get autoramp transactions by ID
+    question: Can I fetch several autoramp transactions by their IDs at once?
+  - id: getAutoramps
+    intent: List autoramps for a customer
+    question: What autoramps exist for a customer?
+  - id: createAutoramp
+    intent: Create an autoramp
+    question: How do I set up a recurring autoramp from a customer's bank to a crypto wallet?
+  - id: checkAutorampLimit
+    intent: Check how many autoramps a customer can create
+    question: Has a customer reached their autoramp creation limit?
+  - id: getAutorampOpenBankingPayment
+    intent: Get an autoramp open banking payment
+    question: What happened to the open banking payment for an autoramp?
+  - id: getAutorampQuote
+    intent: Get a quote for an autoramp
+    question: What will a customer pay to send a fixed amount out of an autoramp?
+  - id: getAutorampQuotePreview
+    intent: Preview an autoramp price before a recipient
+    question: Can I price an autoramp without knowing the recipient account yet?
+  phrasing_ops: 18
   slug: unstoppable-finance-autoramp-api
 - baseURL: https://api.iron.xyz/api
   baseurl_source: declared
   description: Operations on Currencies
   name: Unstoppable Finance (Iron) Currencies API
+  phrasing_intents:
+  - id: listCryptoCurrencies
+    intent: List supported crypto currencies
+    question: Which cryptocurrencies can I send or receive on Iron?
+  - id: listFiatCurrencies
+    intent: List supported fiat currencies
+    question: Which fiat currencies does Iron support?
+  phrasing_ops: 2
   slug: unstoppable-finance-currencies-api
 - baseURL: https://api.iron.xyz/api
   baseurl_source: declared
   description: Operations on Customers
   name: Unstoppable Finance (Iron) Customer API
+  phrasing_intents:
+  - id: getPendingAuthenticationCode
+    intent: Get the pending authentication code for an entity
+    question: What authentication code is pending for an Autoramp or FiatAddress in AuthorizationRequired state?
+  - id: submitAuthenticationCode
+    intent: Submit an authentication code
+    question: How do I submit the code I received for an entity?
+  - id: getAllCustomers
+    intent: List customers
+    question: Which customers does my partner have?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I create a new business or person customer?
+  - id: listCustomerRfis
+    intent: List a customer's RFIs
+    question: What requests for information has a customer received?
+  - id: getCustomerByExternalId
+    intent: Get a customer by external ID
+    question: How do I look up a customer using the external ID I stored?
+  - id: getCustomerById
+    intent: Get a customer
+    question: How do I retrieve a customer's profile by ID?
+  - id: updateCustomer
+    intent: Update a customer's email
+    question: How do I change a customer's email address?
+  phrasing_ops: 28
   slug: unstoppable-finance-customer-api
 - baseURL: https://api.iron.xyz/api
   baseurl_source: declared
@@ -78,21 +168,50 @@ apis:
   baseurl_source: declared
   description: Operations on Webhooks
   name: Unstoppable Finance (Iron) Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List my partner webhooks
+    question: Which webhooks are registered for my partner?
+  - id: updateWebhook
+    intent: Update a webhook's URL or topics
+    question: How do I change the URL a webhook posts to?
+  - id: pingWebhook
+    intent: Send a test ping to a webhook
+    question: How do I test that my webhook URL is receiving events?
+  phrasing_ops: 3
   slug: unstoppable-finance-webhooks-api
 - baseURL: https://api.iron.xyz/api
   baseurl_source: declared
   description: Operations on Exchange Rate
   name: Unstoppable Finance (Iron) Exchange Rate API
+  phrasing_intents:
+  - id: getExchangeRate
+    intent: Get a payment exchange rate
+    question: How many stablecoins will a customer get for a given amount of US dollars?
+  phrasing_ops: 1
   slug: unstoppable-finance-exchange-rate-api
 - baseURL: https://api.iron.xyz/api
   baseurl_source: declared
   description: Operations on Fee Profiles
   name: Unstoppable Finance (Iron) Fee Profiles API
+  phrasing_intents:
+  - id: getFeeProfiles
+    intent: Get a partner's fee profile
+    question: What transaction fees does my partner pay?
+  - id: createFeeProfile
+    intent: Create a transaction fee profile
+    question: How do I set a partner's transaction fees?
+  phrasing_ops: 2
   slug: unstoppable-finance-fee-profiles-api
 - baseURL: https://api.iron.xyz/api
   baseurl_source: declared
   description: Operations on Terms and Conditions
   name: Unstoppable Finance (Iron) Terms And Conditions API
+  phrasing_intents:
+  - id: getAllCurrentTermsAndConditions
+    intent: Get the terms and conditions for a country
+    question: What terms and conditions must I accept before using the network in a given country?
+  phrasing_ops: 1
   slug: unstoppable-finance-terms-and-conditions-api
 artifact_total: 73
 asyncapis:
@@ -371,7 +490,7 @@ description: Unstoppable Finance is the Berlin fintech behind Iron (iron.xyz), t
 finops:
 - has_sources: true
   method: derived
-  name: Unstoppable Finance Finops
+  name: Unstoppable Finance (Iron) Finops
   primary_unit: ''
   service_category: ''
   slug: unstoppable-finance-finops
@@ -484,7 +603,7 @@ modified: '2026-10-12'
 name: Unstoppable Finance (Iron)
 nav: Providers
 network: true
-overview: 'Unstoppable Finance (Iron) publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Autoramp API, Currencies API, and 6 more. Tagged areas include Company, Stablecoins, Payments, On-Ramp, and Off-Ramp.
+overview: 'Unstoppable Finance (Iron) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Addresses API, Autoramp API, Currencies API, and 6 more. Tagged areas include Company, Stablecoins, Payments, On-Ramp, and Off-Ramp.
 
 
   The Unstoppable Finance (Iron) catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -492,13 +611,13 @@ overview: 'Unstoppable Finance (Iron) publishes 9 API contracts indexed on the [
 
   Unstoppable Finance (Iron)''s developer surface includes changelog, engineering blog, documentation, getting-started guide, authentication, sandbox, CLI, and 38 more developer resources.'
 plans:
-- name: Unstoppable Finance Plans Pricing
+- name: Unstoppable Finance (Iron) Plans Pricing
   plan_count: 0
   slug: unstoppable-finance-plans-pricing
-random_paper: 22
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Unstoppable Finance Rate Limits
+  name: Unstoppable Finance (Iron) Rate Limits
   slug: unstoppable-finance-rate-limits
 rules:
 - authorship: generated
@@ -515,9 +634,26 @@ rules:
   slug: unstoppable-finance-rules
 score:
   band: exemplar
-  composite: 67.2
+  composite: 66.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 63.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.6
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 42
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
@@ -525,13 +661,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 71.6
+    contract_quality: 74.4
     developer_ergonomics: 72.0
     discoverability: 73.2
-    operational_transparency: 71.1
-  previous_composite: 67.2
+    operational_transparency: 69.0
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -552,8 +688,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 28.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -561,19 +697,19 @@ score:
 screenshot: https://apis.io/screenshots/unstoppable-finance/unstoppable-finance-2026-08-17T082634.png
 security:
 - kind: authentication
-  name: Unstoppable Finance Authentication
+  name: Unstoppable Finance (Iron) Authentication
   slug: unstoppable-finance-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Unstoppable Finance Domain Security
+  name: Unstoppable Finance (Iron) Domain Security
   slug: unstoppable-finance-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Unstoppable Finance Vulnerability Disclosure
+  name: Unstoppable Finance (Iron) Vulnerability Disclosure
   slug: unstoppable-finance-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Unstoppable Finance Trust Center
+  name: Unstoppable Finance (Iron) Trust Center
   slug: unstoppable-finance-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27701, ISO 27018, PCI DSS, CMMC, GDPR
 skill_count: 3

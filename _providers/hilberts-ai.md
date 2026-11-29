@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app-api.hilberts.ai/api/v1
@@ -107,6 +111,36 @@ common:
   title: ''
   type: Blog
   url: https://hilberts.ai/growth-hub
+- group: commercial
+  href: https://artifacts.apis.io/hilberts-ai/terms/hilberts-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hilberts-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hilberts-ai/privacy/hilberts-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hilberts-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hilberts-ai/compliance/hilberts-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hilberts-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hilberts-ai/eligibility/hilberts-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hilberts-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hilberts-ai/ai-preferences/hilberts-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hilberts-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hilberts-ai/data-license/hilberts-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hilberts-ai-data-license.yml
 created: '2026-07-17'
 description: 'Hilbert''s AI is an AI-native growth infrastructure platform for B2C companies, backed by a16z. It unifies fragmented product, marketing, and finance data into a single source of truth and layers agentic automation on top through four intelligence stages: Detect (anomalies, churn signals, and behavioral shifts), Reason (ML/deep-learning root-cause analysis and forecasting), Act (autonomous growth interventions such as churn plays and channel adjustments), and Optimize (continuous budget and strategy tuning). A natural-language interface lets growth, product, and finance teams collapse months-long decision cycles into minutes without writing code or navigating dashboards. Hilbert connects to existing data and paid-media stacks via prebuilt integrations (Meta, Google, Pinterest, Snapchat, Reddit, Google Analytics 4, Triple Whale, Klaviyo, Braze) and states SOC 2 on its own site. The product is delivered as a hosted application. There is no public developer program, but the application
   backend does publish a reachable Swagger UI and an OpenAPI 3.0.0 document at https://app-api.hilberts.ai/api-docs, which declares the platform''s security schemes and core data models while shipping an empty paths object, so no operations are documented.'
@@ -119,26 +153,37 @@ network: true
 overview: 'Hilbert''s AI publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Hilbert''s Program API. Tagged areas include Company, Artificial Intelligence, Growth, Analytics, and Marketing.
 
 
-  Hilbert''s AI''s developer surface includes signup flow, engineering blog, and 11 more developer resources.'
+  Hilbert''s AI''s developer surface includes signup flow, engineering blog, and 17 more developer resources.'
 plans:
-- name: Hilberts Ai Plans Pricing
+- name: Hilbert's AI Plans Pricing
   plan_count: 0
   slug: hilberts-ai-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Hilberts Ai Rate Limits
+  name: Hilbert's AI Rate Limits
   slug: hilberts-ai-rate-limits
 scopes:
-- name: Hilberts Ai Scopes
+- name: Hilbert's AI Scopes
   scope_count: 14
   slug: hilberts-ai-scopes
   summary_line: 14 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: thin
-  composite: 36.9
+  composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 36.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.11
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -146,13 +191,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 4.5
-    contract_quality: 36.8
+    contract_quality: 41.1
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 36.9
+    operational_transparency: 19.0
+  previous_composite: 39.1
   provenance:
     conformance: derived
     contracts:
@@ -165,9 +210,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -176,11 +221,11 @@ score:
 screenshot: https://apis.io/screenshots/hilberts-ai/hilberts-ai-2026-07-25T221242.png
 security:
 - kind: authentication
-  name: Hilberts Ai Authentication
+  name: Hilbert's AI Authentication
   slug: hilberts-ai-authentication
   summary_line: apiKey/http/oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Hilberts Ai Domain Security
+  name: Hilbert's AI Domain Security
   slug: hilberts-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: hilberts-ai

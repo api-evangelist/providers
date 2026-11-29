@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Domob's mobile ad exchange, supporting RTB, PMP, PD and PDB buying. Listed on the Domob developer platform's API docking page with a docking document updated 2025-06-13, but that document is hosted on
@@ -199,13 +203,18 @@ common:
   title: ''
   type: DomainSecurity
   url: security/domob-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/domob/privacy/domob-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/domob-privacy-policy.yml
 created: '2026-07-17'
 description: 'Domob (多盟) is a Beijing-based mobile intelligent marketing and advertising technology company founded in September 2010, positioned as one of China''s early smartphone advertising DSP and mobile ad-network platforms. It provides data-technology and content services spanning programmatic buying (DSP), the UGdesk user-growth platform, the BidMaster preferred buying platform, and the BlueNova traffic-monetization platform, alongside agency and short-video services partnered with ByteDance, Tencent, Kuaishou, Microsoft Advertising and Xiaohongshu. For developers and app publishers, Domob distributes first-party iOS and Android ad SDKs (banner, interstitial, splash, native and offerwall formats) plus Unity3D and Cocos2d-x game-engine plugins via its Domob-SDK and domob-inc GitHub accounts; publishers obtain a Publisher ID and Placement ID from the Domob platform to monetize apps. Its public API surface is narrow: one documented and live publisher reporting operation (the Media Data
   API on developer.domob.cn), an ad exchange at adx.domob.cn whose docking document sits behind a BlueFocus Feishu login, an undocumented "Domob Open API" gateway at open.domob.cn, and a retired Reporting API whose documentation is still published even though its host no longer resolves. No machine-readable specification is published on any host. In 2025 the Domob SDK passed CAICT dual-end (iOS/Android) security certification. This profile was surfaced as a portfolio company of Qiming Venture Partners and enriched from public sources.'
 finops:
 - has_sources: true
   method: derived
-  name: Domob Finops
+  name: domob Finops
   primary_unit: ''
   service_category: ''
   slug: domob-finops
@@ -216,21 +225,21 @@ modified: '2026-08-12'
 name: domob
 nav: Providers
 network: true
-overview: 'domob publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Reporting API, and 1 more. Tagged areas include Company, Advertising, Mobile, AdTech, and Marketing.
+overview: 'domob publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Reporting API, and 1 more. Tagged areas include Company, Advertising, Mobile, AdTech, and Marketing.
 
 
   The domob catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  domob''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 24 more developer resources.'
+  domob''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 25 more developer resources.'
 plans:
-- name: Domob Plans Pricing
+- name: domob Plans Pricing
   plan_count: 0
   slug: domob-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Domob Rate Limits
+  name: domob Rate Limits
   slug: domob-rate-limits
 rules:
 - authorship: generated
@@ -247,9 +256,26 @@ rules:
   slug: domob-rules
 score:
   band: developing
-  composite: 44.8
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.48
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -257,12 +283,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 26.6
     contract_governance: 13.6
-    contract_quality: 53.3
+    contract_quality: 60.0
     developer_ergonomics: 69.6
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -270,7 +296,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 44.8
+  previous_composite: 45.5
   provenance:
     conformance: derived
     contracts:
@@ -285,9 +311,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -295,11 +321,11 @@ score:
 screenshot: https://apis.io/screenshots/domob/domob-2026-07-25T212250.png
 security:
 - kind: authentication
-  name: Domob Authentication
+  name: domob Authentication
   slug: domob-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Domob Domain Security
+  name: domob Domain Security
   slug: domob-domain-security
   summary_line: TLSv1.2 · HSTS
 skill_count: 1

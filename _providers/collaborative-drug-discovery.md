@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 2
@@ -204,6 +208,11 @@ apis:
   slug: collaborative-drug-discovery-vaults-api
 artifact_total: 43
 common:
+- group: other
+  href: https://artifacts.apis.io/collaborative-drug-discovery/capabilities/collaborative-drug-discovery-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/collaborative-drug-discovery-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/collaborative-drug-discovery/agentic-access/collaborative-drug-discovery-agentic-access.yml
   title: ''
@@ -323,6 +332,11 @@ common:
   title: ''
   type: Website
   url: https://www.collaborativedrug.com/
+- group: other
+  href: https://artifacts.apis.io/collaborative-drug-discovery/compliance/collaborative-drug-discovery-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/collaborative-drug-discovery-compliance.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -347,14 +361,14 @@ modified: '2026-10-09'
 name: Collaborative Drug Discovery
 nav: Providers
 network: true
-overview: 'Collaborative Drug Discovery publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Executions API, Batch Move Jobs API, Batches API, and 28 more. Tagged areas include Scientific Data Management, Lab Informatics, Pharmaceuticals, Academic Research, and Collaboration.
+overview: 'Collaborative Drug Discovery publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including API Executions API, Batch Move Jobs API, Batches API, and 28 more. Tagged areas include Scientific Data Management, Lab Informatics, Pharmaceuticals, Academic Research, and Collaboration.
 
 
   The Collaborative Drug Discovery catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Collaborative Drug Discovery''s developer surface includes authentication, support, getting-started guide, API reference, and 21 more developer resources.'
-random_paper: 11
+  Collaborative Drug Discovery''s developer surface includes authentication, support, getting-started guide, API reference, and 23 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -369,24 +383,41 @@ rules:
     warn: 2
   slug: collaborative-drug-discovery-rules
 score:
-  band: thin
-  composite: 34.3
+  band: developing
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 18.4
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.13
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 60.3
-    developer_ergonomics: 25.6
-    discoverability: 74.1
-    operational_transparency: 10.5
-  previous_composite: 37.9
+    contract_quality: 68.8
+    developer_ergonomics: 37.5
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 40.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -402,9 +433,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
